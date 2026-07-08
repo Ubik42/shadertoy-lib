@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/4dlyWX
 local_folder: assets/love-top-1000/000400-4dlyWX-Meta_CRT
 thumbnail: assets/love-top-1000/000400-4dlyWX-Meta_CRT/thumbnail.jpg
 render_sample: artifacts/render-samples/4dlyWX-Meta_CRT.png
-deep_status: reviewed_visual_and_code_crt_screen_pipeline
+deep_status: reviewed_visual_and_code_crt_screen_pipeline_preview_issue
 draft_source: curation/generated/shaders/4dlyWX-Meta_CRT.md
 ```
 
@@ -82,3 +82,14 @@ Cube A 把 Shadertoy LDR cubemap 预处理成 HDR-like 过滤环境：读取 cub
 - 源码关键点：`init_screen` / `parse` / `print` / `list` 文本状态机，`PixelAddress` / `AttributeAddress` / `GetCharPixel` 屏幕内容生成，`Scene_GetCRT` 弧面屏幕 SDF，`SampleScreen` RGB matrix + scanline + interference，Buffer D history reprojection + color clamp，Image 64 tap DOF/motion blur。
 - 资源判断：没有模型资源；几何和屏幕效果来自程序。外部资源包括 keyboard、texture、cubemap，其中当前元数据存在部分 previz cubemap 404 记录，仍需 viewer 链路核对。
 - 后续可扩展笔记：拆成“shader 文本显存与 BASIC 状态机”“CRT 子像素/scanline 材质”“复杂 shader 的 TAA 历史重投影”“DOF 与 motion blur 后处理”四个教学条目。
+
+## 质量审计记录
+
+复查日期：2026-07-08
+
+- 分类结论：归入“程序化屏幕内容 / 三维 CRT 电视物体 / 屏幕材质 / TAA 历史重投影 / 摄影后处理”。它不是流体模拟，也不是单层 CRT 滤镜；重点是把屏幕内容、电视外壳、曲面玻璃、历史缓冲和镜头效果拆成完整渲染管线。
+- 内容层证据：Buffer A 的 `init_screen`、`parse`、`print`、`list` 把 texel 当字符显存和 BASIC 命令状态；Buffer B 的 `PixelAddress`、`AttributeAddress`、`GetCharPixel` 生成低分辨率屏幕内容。屏幕里显示的内容是程序生成的，不是贴一张图片。
+- 物体与材质证据：Buffer C 的 `Scene_GetCRT` 建 CRT 曲面屏幕和外壳，`SampleScreen` 叠加 RGB pixel matrix、scanline、interference、黑电平和 emissive；Cube A 预处理 cubemap 供玻璃、chrome 和环境反射使用。
+- 时域与镜头证据：Buffer D 做当前/历史相机重投影和颜色包围盒 clamp；Image pass 用 `GetCoC`、golden angle taps、motion vector、vignette 和 tonemap 形成缩略图里的景深与运动模糊。
+- 预览状态：当前本地 render sample 仍是近黑屏，不能代表原作；保留 `preview_issue`，后续需要单独调试 cubemap 预处理、屏幕初始化和 TAA 历史链路。
+- 教学拆法：按“字符显存 -> 屏幕内容 -> CRT 几何/材质 -> TAA -> DOF/motion blur”五层拆课，避免把它简化成 scanline 后处理。

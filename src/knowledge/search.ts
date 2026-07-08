@@ -33,6 +33,7 @@ export interface KnowledgeRecord {
   reusable_tips: string[];
   limitations: string[];
   second_pass_review?: string;
+  quality_audit?: string;
   ai_context: string;
 }
 
@@ -115,6 +116,7 @@ export interface CompactShaderContext {
   reusable_tips: string[];
   limitations: string[];
   second_pass_review?: string;
+  quality_audit?: string;
   paths: {
     document_path: string;
     local_folder: string;
@@ -355,6 +357,7 @@ function recordSearchText(record: KnowledgeRecord): string {
     record.reusable_tips.join(' '),
     record.limitations.join(' '),
     record.second_pass_review ?? '',
+    record.quality_audit ?? '',
   ].join('\n'));
 }
 
@@ -594,6 +597,7 @@ export function toCompactContext(record: KnowledgeRecord): CompactShaderContext 
     reusable_tips: record.reusable_tips,
     limitations: record.limitations,
     second_pass_review: record.second_pass_review,
+    quality_audit: record.quality_audit,
     paths: {
       document_path: record.document_path,
       local_folder: record.local_folder,

@@ -232,7 +232,7 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 
 **对照阅读**
 
-#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#398 [SH16C] Contra / 这是一个把 Contra 横版动作游戏压进 Shadertoy...
+#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...、#398 [SH16C] Contra / 这是一个把 Contra 横版动作游戏压进 Shadertoy...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
 
 **边界与注意**
 
@@ -459,7 +459,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 
 **对照阅读**
 
-#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器
+#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器
 
 **边界与注意**
 
@@ -535,7 +535,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 
 **对照阅读**
 
-#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...
+#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...、#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...
 
 **边界与注意**
 

@@ -7,7 +7,7 @@ author: flockaroo
 source_url: https://www.shadertoy.com/view/WdVXWy
 local_folder: assets/love-top-1000/000469-WdVXWy-molten_bismuth
 render_sample: artifacts/render-samples/WdVXWy-molten_bismuth.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_metallic_feedback_fluid_material
 ```
 
 ## 视觉判断
@@ -46,3 +46,13 @@ Image pass 把 Buffer A 当作高度/颜色场。`getVal` 取颜色长度，`get
 - 资源判断：没有模型资源；依赖 feedback buffer、keyboard、随机纹理和 cubemap。默认截图可看视觉，但无法覆盖按键初始化、鼠标扰动和长时间演化。
 - 当前预览问题：需要记录 settle 帧数和是否按 `I` 初始化；否则同一 shader 在不同运行时段会呈现不同流纹。
 - 后续排查动作：导出初始、按键初始化后、鼠标扰动后三组序列；知识库拆“rotational self-advection without pressure solve”“screen-field gradient to metallic normal”“keyboard initialized feedback fluid”三个条目。
+
+## 质量审计记录
+
+复查日期：2026-07-08
+
+- 分类结论：归入“旋度反馈流体 / 金属材质表面 / 屏幕场梯度法线 / cubemap 环境反射”。它不是体积液体，也不是真实 3D 液面；核心是 2D feedback 场被解释成带金属反射的表面。
+- 源码证据：Buffer A 注释明确说 self-advection 通过多尺度 rotational sampling 完成；`getRot` 在多个尺度估算局部旋转，累积速度 `v` 后对上一帧做反向 advection，并把少量速度写回状态。`KEY_I` 和鼠标运动提供初始化与扰动入口。
+- 材质证据：Image pass 的 `getVal/getGrad` 从 Buffer A 估计高度梯度，构造法线后用 `reflect` 和 `myenv` 采样 cubemap；银绿熔融铋质感主要来自“卷曲反馈纹理 + 梯度法线 + 环境反射”三者叠加。
+- 预览状态：本地 render sample 可用，已经能显示银绿金属旋涡；后续若做教学动图，应补初始帧、按 `I` 后帧和鼠标扰动帧，说明反馈场如何积累出材质纹理。
+- 教学拆法：先关掉环境反射只看 Buffer A 流纹，再打开梯度法线，最后叠加 cubemap。这样能看清“模拟层”和“材质层”的职责分界。

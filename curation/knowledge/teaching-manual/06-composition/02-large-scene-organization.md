@@ -76,8 +76,8 @@
 | 技术实现/状态与模拟/多 Pass 管线 | 23 |
 | 技术实现/程序信号/Hash_随机 | 22 |
 | 技术实现/状态与模拟/反馈 Buffer | 21 |
+| 技术实现/渲染与材质/体积渲染 | 20 |
 | 技术实现/后处理/色调映射 | 19 |
-| 技术实现/渲染与材质/体积渲染 | 19 |
 
 ## 技术簇与合并阅读
 
@@ -417,7 +417,7 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#595 Elephant / 复杂的 procedural SDF 象群场景、#29 Selfie Girl / 复杂的程序化角色 SDF shader、#836 You Are Here / 程序化沙发静物场景
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#836 You Are Here / 程序化沙发静物场景、#595 Elephant / 复杂的 procedural SDF 象群场景、#29 Selfie Girl / 复杂的程序化角色 SDF shader
 
 **边界与注意**
 
@@ -683,7 +683,7 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#101 Tree in the wind / 全程序的风中枫树场景、#871 Non-Euclidean world / 以 face traversal 和 portal trans...
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景、#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 
@@ -963,7 +963,7 @@ I've seen... 是一个 Blade Runner 氛围的外星前哨/体素城市场景。�
 - 深读：[doc](../../../deep-generated/shaders/4dlyWX-Meta_CRT.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_crt_screen_pipeline）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_crt_screen_pipeline_preview_issue）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、键盘、鼠标、抗锯齿
 - Pass/Input：pass buffer 4，common 1，cubemap 1，image 1；input buffer 6，cubemap 2，keyboard 2，texture 2；预览 视觉可预览
 
@@ -987,7 +987,7 @@ CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/�
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#726 ValleyRace / 面向速度感的多 pass 程序场景、#327 Morning Commute / 清晨列车通勤场景
+#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景、#327 Morning Commute / 清晨列车通勤场景
 
 **边界与注意**
 

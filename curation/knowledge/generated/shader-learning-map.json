@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T09:53:20.098Z",
+  "generated_at": "2026-07-08T10:02:18.661Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -74,7 +74,6 @@
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -102,21 +101,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
@@ -140,6 +124,21 @@
             "chapter": "systems.multipass-feedback",
             "score": 20,
             "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 8,
+            "reason": "水体/地形 topic"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
           }
         ],
         "manual_reasons": [
@@ -970,7 +969,8 @@
         "postprocessing",
         "simulation-fluid",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "material.reflection-refraction-fresnel",
       "primary_chapter_title": "反射、折射、Fresnel 与玻璃/水/晶体",
@@ -1273,7 +1273,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/音乐 FFT",
@@ -3014,7 +3014,7 @@
         "给水面加 Fresnel",
         "做 RGB 色散对比"
       ],
-      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
@@ -3027,7 +3027,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -3055,26 +3054,6 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 16,
-            "reason": "主分类是透明/液体材质"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
-          },
-          {
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
@@ -3093,6 +3072,26 @@
             "chapter": "systems.multipass-feedback",
             "score": 5,
             "reason": "pass 数量 2"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
           }
         ],
         "manual_reasons": [
@@ -3291,8 +3290,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -3430,7 +3428,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -3463,21 +3460,6 @@
             "reason": "pass 数量 6"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "material.pbr-brdf",
             "score": 22,
             "reason": "技术是 PBR/BRDF"
@@ -3496,6 +3478,21 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
           }
         ],
         "manual_reasons": [
@@ -3568,28 +3565,12 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -3634,6 +3615,21 @@
             "chapter": "natural.water-ocean",
             "score": 14,
             "reason": "文本强调水体"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
           }
         ],
         "manual_reasons": [
@@ -3932,7 +3928,9 @@
         "patterns-geometry",
         "space-energy",
         "audio-sound",
-        "interaction-game-ui"
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "systems.audio-interaction",
       "primary_chapter_title": "音频、鼠标、键盘与交互控制",
@@ -3972,12 +3970,15 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互"
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/反馈 Buffer"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -4025,6 +4026,11 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
           },
@@ -4037,11 +4043,6 @@
             "chapter": "foundation.shaping-2d",
             "score": 8,
             "reason": "图案几何 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 14,
-            "reason": "技术是 2D SDF/线段距离"
           }
         ],
         "manual_reasons": [
@@ -4374,14 +4375,14 @@
         "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
+        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
       ],
@@ -4389,26 +4390,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
           {
             "chapter": "systems.multipass-feedback",
             "score": 10,
@@ -4448,6 +4429,26 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 14,
+            "reason": "文本强调音频/交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 6,
+            "reason": "输入类型 keyboard"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
           }
         ],
         "manual_reasons": [
@@ -5466,7 +5467,6 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
@@ -5515,11 +5515,6 @@
           },
           {
             "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
             "score": 18,
             "reason": "文本强调模拟系统"
           },
@@ -5532,6 +5527,11 @@
             "chapter": "foundation.coordinates-color",
             "score": 30,
             "reason": "文本强调调色/颜色函数"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
           }
         ],
         "manual_reasons": [
@@ -6146,8 +6146,7 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/依赖 Volume 资源"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
@@ -6199,19 +6198,19 @@
             "reason": "输入类型 keyboard"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "文本强调模拟系统"
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
@@ -7190,7 +7189,6 @@
         "procedural-noise",
         "multi-pass-feedback",
         "simulation-fluid",
-        "space-energy",
         "interaction-game-ui"
       ],
       "primary_chapter": "systems.simulation-fluid-particles",
@@ -7231,6 +7229,7 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/麦克风_摄像头",
+        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
@@ -7269,6 +7268,26 @@
             "reason": "pass 数量 6"
           },
           {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
@@ -7282,26 +7301,6 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 14,
-            "reason": "文本强调音频/交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 6,
-            "reason": "输入类型 keyboard"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
           }
         ],
         "manual_reasons": [
@@ -9007,7 +9006,6 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "visual-only",
@@ -10228,7 +10226,6 @@
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -10739,7 +10736,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -12764,7 +12761,6 @@
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
-        "simulation-fluid",
         "patterns-geometry",
         "space-energy",
         "interaction-game-ui",
@@ -12804,7 +12800,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -13237,8 +13233,7 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/依赖 Volume 资源"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -13374,7 +13369,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/反应扩散"
       ],
@@ -13419,11 +13413,6 @@
           },
           {
             "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
             "score": 18,
             "reason": "文本强调模拟系统"
           },
@@ -13441,6 +13430,11 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
           }
         ],
         "manual_reasons": [
@@ -14609,7 +14603,6 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "visual-only",
@@ -14672,9 +14665,9 @@
             "reason": "pass 数量 2"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
           }
         ],
         "manual_reasons": [
@@ -15122,8 +15115,7 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/依赖 Volume 资源"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -15824,8 +15816,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/状态与模拟/反馈 Buffer"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -18278,7 +18269,6 @@
         "技术实现/后处理/Bloom_Glow",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -18422,7 +18412,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
@@ -18433,11 +18422,6 @@
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
           },
           {
             "chapter": "systems.simulation-fluid-particles",
@@ -18488,6 +18472,11 @@
             "chapter": "geometry.space-repetition-folding",
             "score": 8,
             "reason": "重复几何 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 20,
+            "reason": "技术是分形/折叠"
           }
         ],
         "manual_reasons": [
@@ -20217,7 +20206,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
@@ -20228,11 +20216,6 @@
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
           },
           {
             "chapter": "systems.simulation-fluid-particles",
@@ -20283,6 +20266,11 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
           }
         ],
         "manual_reasons": [
@@ -20492,6 +20480,7 @@
       ],
       "visual_category": "主分类/图像后处理/色彩校正_Tone Mapping",
       "technique_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/纹理采样",
@@ -20504,7 +20493,6 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
@@ -20544,26 +20532,6 @@
             "reason": "pass 数量 3"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -20572,6 +20540,26 @@
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
           }
         ],
         "manual_reasons": [
@@ -21689,6 +21677,7 @@
       "likes": 294,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "fractal-folding",
         "volumetric-clouds",
         "multi-pass-feedback",
@@ -21730,6 +21719,7 @@
       ],
       "visual_category": "主分类/宇宙与科幻/星云",
       "technique_paths": [
+        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
@@ -22001,7 +21991,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -22287,8 +22277,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/依赖 Volume 资源"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -22315,21 +22304,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
@@ -22353,6 +22327,21 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 18,
             "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 8,
+            "reason": "构图风格 topic"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 22,
+            "reason": "文本强调风格化"
           }
         ],
         "manual_reasons": [
@@ -22782,7 +22771,6 @@
         "lighting-materials",
         "multi-pass-feedback",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -22828,12 +22816,10 @@
         "技术实现/几何生成/体素_网格遍历",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
@@ -22846,19 +22832,34 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "systems.audio-interaction",
-            "score": 8,
-            "reason": "音频 topic"
+            "chapter": "systems.multipass-feedback",
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 7,
+            "reason": "pass 数量 5"
           },
           {
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
           },
           {
             "chapter": "systems.audio-interaction",
@@ -22886,24 +22887,9 @@
             "reason": "输入类型 musicstream"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 10,
-            "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
           }
         ],
         "manual_reasons": [
@@ -24859,7 +24845,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
@@ -24931,9 +24917,9 @@
             "reason": "文本强调调色/颜色函数"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 7,
-            "reason": "UI/游戏 topic"
+            "chapter": "systems.audio-interaction",
+            "score": 4,
+            "reason": "交互 topic"
           }
         ],
         "manual_reasons": [
@@ -24965,7 +24951,6 @@
         "simulation-fluid",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "texture-media",
         "visual-composition"
       ],
@@ -25005,14 +24990,13 @@
       "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖 Volume 资源",
@@ -25072,6 +25056,11 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
           },
@@ -25079,11 +25068,6 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
           }
         ],
         "manual_reasons": [
@@ -25424,7 +25408,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/UI_游戏_教学/字体_文字",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/2D SDF 图形",
@@ -25435,6 +25419,7 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/运行能力/本地预览异常待排查",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -26114,7 +26099,6 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -26167,19 +26151,19 @@
             "reason": "文本强调音频/交互"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "文本强调模拟系统"
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
@@ -26524,7 +26508,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/分形_空间折叠",
@@ -26938,6 +26922,7 @@
         "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/鼠标",
         "技术实现/后处理/色调映射",
+        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/依赖外部媒体",
@@ -27508,7 +27493,6 @@
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/元胞自动机",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/反应扩散"
       ],
@@ -27520,11 +27504,6 @@
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
           },
           {
             "chapter": "systems.simulation-fluid-particles",
@@ -27575,6 +27554,11 @@
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
           }
         ],
         "manual_reasons": [
@@ -27638,7 +27622,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -27705,14 +27689,14 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "natural.water-ocean",
-            "score": 8,
-            "reason": "水体/地形 topic"
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "纹理/媒体 topic"
           },
           {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
           }
         ],
         "manual_reasons": [
@@ -27772,7 +27756,7 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/Hash_随机",
@@ -27815,6 +27799,11 @@
           },
           {
             "chapter": "composition.large-scene-organization",
+            "score": 12,
+            "reason": "主分类是复杂对象/场景"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
             "score": 10,
             "reason": "文本强调完整场景组织"
           },
@@ -27822,11 +27811,6 @@
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "主分类是有机/半透明材质"
           },
           {
             "chapter": "foundation.shaping-2d",
@@ -29257,7 +29241,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -29290,21 +29273,6 @@
             "reason": "pass 数量 5"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -29323,6 +29291,21 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
           }
         ],
         "manual_reasons": [
@@ -29793,8 +29776,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/依赖 Volume 资源"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -29826,21 +29808,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
@@ -29859,6 +29826,21 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
           }
         ],
         "manual_reasons": [
@@ -32493,7 +32475,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -32541,24 +32522,24 @@
             "reason": "pass 数量 3"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
           },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 8,
+            "reason": "音频 topic"
           }
         ],
         "manual_reasons": [
@@ -35839,11 +35820,13 @@
       "likes": 232,
       "topics": [
         "shader-fundamentals",
+        "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
         "patterns-geometry",
         "audio-sound",
         "interaction-game-ui",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "systems.simulation-fluid-particles",
@@ -35885,13 +35868,13 @@
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
       ],
@@ -35925,26 +35908,6 @@
             "reason": "pass 数量 5"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "systems.audio-interaction",
             "score": 8,
             "reason": "音频 topic"
@@ -35958,6 +35921,26 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 6,
+            "reason": "输入类型 musicstream"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
           }
         ],
         "manual_reasons": [
@@ -40005,7 +39988,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -40038,21 +40020,6 @@
             "reason": "pass 数量 2"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
@@ -40063,6 +40030,16 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
+          },
+          {
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
@@ -40071,6 +40048,11 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
           }
         ],
         "manual_reasons": [
@@ -41229,7 +41211,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
       ],
@@ -41237,26 +41218,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
           {
             "chapter": "systems.multipass-feedback",
             "score": 10,
@@ -41296,6 +41257,26 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 18,
             "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
           }
         ],
         "manual_reasons": [
@@ -41368,7 +41349,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -41431,9 +41411,9 @@
             "reason": "文本强调光学透明"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
           }
         ],
         "manual_reasons": [
@@ -45222,7 +45202,7 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/图像后处理/CRT_VHS_故障艺术",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
@@ -45240,11 +45220,6 @@
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
           },
           {
             "chapter": "material.postprocess-color",
@@ -45277,6 +45252,21 @@
             "reason": "文本强调 2D/形状"
           },
           {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 12,
+            "reason": "主分类是复杂对象/场景"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 10,
+            "reason": "文本强调完整场景组织"
+          },
+          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
@@ -45285,16 +45275,6 @@
             "chapter": "systems.texture-media",
             "score": 14,
             "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [
@@ -47462,7 +47442,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -47734,7 +47714,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -49869,7 +49849,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -51871,7 +51851,6 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "visual-only",
@@ -51929,14 +51908,14 @@
             "reason": "输入类型 keyboard"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
           }
         ],
         "manual_reasons": [
@@ -52276,7 +52255,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "complete",
@@ -53872,7 +53850,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/键盘",
@@ -54017,10 +53995,13 @@
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
+        "技术实现/后处理/色调映射",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/路径追踪",
+        "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
@@ -54030,6 +54011,31 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -54064,31 +54070,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 16,
             "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 6,
-            "reason": "pass 数量 3"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
           }
         ],
         "manual_reasons": [
@@ -55891,8 +55872,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -55919,21 +55899,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "natural.water-ocean",
             "score": 8,
             "reason": "水体/地形 topic"
@@ -55957,6 +55922,21 @@
             "chapter": "geometry.space-repetition-folding",
             "score": 20,
             "reason": "技术是分形/折叠"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
           }
         ],
         "manual_reasons": [
@@ -56779,6 +56759,7 @@
       "topics": [
         "shader-fundamentals",
         "procedural-noise",
+        "volumetric-clouds",
         "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
@@ -56831,7 +56812,6 @@
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -56884,19 +56864,19 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "文本强调模拟系统"
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
@@ -61471,7 +61451,6 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "visual-only",
@@ -67377,6 +67356,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "volumetric-clouds",
         "lighting-materials",
         "multi-pass-feedback",
         "interaction-game-ui"
@@ -67424,6 +67404,7 @@
         "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
@@ -73200,7 +73181,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -73453,28 +73433,12 @@
       "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
           {
             "chapter": "foundation.coordinates-color",
             "score": 16,
@@ -73506,6 +73470,16 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
+          },
+          {
             "chapter": "natural.water-ocean",
             "score": 22,
             "reason": "主分类是水体"
@@ -73519,6 +73493,11 @@
             "chapter": "systems.shader-app-game-ui",
             "score": 12,
             "reason": "文本强调应用/UI/复刻"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 8,
+            "reason": "构图风格 topic"
           }
         ],
         "manual_reasons": [
@@ -74125,7 +74104,6 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "visual-only",
@@ -74158,21 +74136,6 @@
             "reason": "pass 数量 6"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -74191,6 +74154,21 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
           }
         ],
         "manual_reasons": [
@@ -78446,7 +78424,7 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/图像后处理/CRT_VHS_故障艺术",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/音视频与输入/视频输入",
         "技术实现/后处理/色散_RGB Shift",
@@ -78462,31 +78440,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -78508,6 +78461,36 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 12,
+            "reason": "主分类是复杂对象/场景"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 10,
+            "reason": "文本强调完整场景组织"
+          },
+          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
@@ -78516,11 +78499,6 @@
             "chapter": "systems.texture-media",
             "score": 14,
             "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 video"
           }
         ],
         "manual_reasons": [
@@ -80182,7 +80160,7 @@
         "识别哪些部分是可学习结构",
         "写一份改写边界说明"
       ],
-      "visual_category": "主分类/UI_游戏_教学/字体_文字",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/音视频与输入/Sound Pass 合成声音",
         "技术实现/后处理/CRT_Glitch_扫描线",
@@ -80236,24 +80214,24 @@
             "reason": "文本强调音频/交互"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 7,
-            "reason": "UI/游戏 topic"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 18,
-            "reason": "主分类是 UI/游戏/教学"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 12,
-            "reason": "文本强调应用/UI/复刻"
-          },
-          {
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 8,
+            "reason": "构图风格 topic"
           }
         ],
         "manual_reasons": [
@@ -83036,8 +83014,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -84162,33 +84139,12 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
           {
             "chapter": "foundation.shaping-2d",
             "score": 6,
@@ -84210,6 +84166,21 @@
             "reason": "文本强调 2D/形状"
           },
           {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
+          },
+          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -84228,6 +84199,11 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
           }
         ],
         "manual_reasons": [
@@ -84300,6 +84276,7 @@
         "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/反射_折射_Fresnel",
@@ -84309,13 +84286,37 @@
         "技术实现/运行能力/仅视觉预览",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
           {
             "chapter": "systems.multipass-feedback",
             "score": 10,
@@ -84350,31 +84351,6 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "主分类是天空大气"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
           }
         ],
         "manual_reasons": [
@@ -84582,7 +84558,7 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/抗锯齿",
@@ -84593,21 +84569,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
-          },
           {
             "chapter": "foundation.shaping-2d",
             "score": 6,
@@ -84634,6 +84595,31 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 12,
+            "reason": "主分类是复杂对象/场景"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 10,
+            "reason": "文本强调完整场景组织"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 12,
+            "reason": "宇宙能量 topic"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 14,
+            "reason": "文本强调宇宙"
+          },
+          {
             "chapter": "systems.shader-app-game-ui",
             "score": 7,
             "reason": "UI/游戏 topic"
@@ -84642,16 +84628,6 @@
             "chapter": "systems.shader-app-game-ui",
             "score": 12,
             "reason": "文本强调应用/UI/复刻"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
           }
         ],
         "manual_reasons": [
@@ -86499,7 +86475,6 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
@@ -86510,11 +86485,6 @@
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
           },
           {
             "chapter": "systems.simulation-fluid-particles",
@@ -86565,6 +86535,11 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
           }
         ],
         "manual_reasons": [
@@ -87856,7 +87831,6 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -87919,9 +87893,9 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
           }
         ],
         "manual_reasons": [
@@ -88123,8 +88097,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/依赖 Volume 资源"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -88176,19 +88149,19 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
           }
         ],
         "manual_reasons": [
@@ -88388,8 +88361,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/状态与模拟/反馈 Buffer"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -88431,21 +88403,6 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
@@ -88454,6 +88411,21 @@
             "chapter": "systems.multipass-feedback",
             "score": 20,
             "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [
@@ -90715,6 +90687,7 @@
       ],
       "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
+        "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/鼠标",
@@ -90727,7 +90700,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
       ],
@@ -91408,6 +91380,7 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
+        "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
@@ -91416,7 +91389,6 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
@@ -91481,9 +91453,9 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
+            "chapter": "systems.audio-interaction",
+            "score": 4,
+            "reason": "交互 topic"
           }
         ],
         "manual_reasons": [
@@ -92370,7 +92342,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/反应扩散",
@@ -92380,31 +92351,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
           {
             "chapter": "systems.multipass-feedback",
             "score": 10,
@@ -92436,9 +92382,34 @@
             "reason": "pass 数量 5"
           },
           {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
+          },
+          {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
           }
         ],
         "manual_reasons": [
@@ -92941,7 +92912,6 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
@@ -92985,11 +92955,6 @@
           },
           {
             "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
             "score": 18,
             "reason": "文本强调模拟系统"
           },
@@ -93007,6 +92972,11 @@
             "chapter": "material.postprocess-color",
             "score": 14,
             "reason": "文本强调后处理"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
           }
         ],
         "manual_reasons": [
@@ -94648,7 +94618,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/色调映射",
@@ -94715,19 +94685,19 @@
             "reason": "文本强调多 pass/反馈"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 16,
-            "reason": "主分类是透明/液体材质"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
@@ -98000,7 +97970,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
       ],
@@ -100149,7 +100118,7 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -100182,21 +100151,6 @@
             "reason": "文本强调 2D/形状"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 7,
-            "reason": "UI/游戏 topic"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 18,
-            "reason": "主分类是 UI/游戏/教学"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 12,
-            "reason": "文本强调应用/UI/复刻"
-          },
-          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -100215,6 +100169,21 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 12,
+            "reason": "主分类是复杂对象/场景"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 10,
+            "reason": "文本强调完整场景组织"
           },
           {
             "chapter": "foundation.reading-debugging",
@@ -100991,7 +100960,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -101059,19 +101028,19 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "主分类是有机/半透明材质"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
           },
           {
-            "chapter": "material.transparency-sss",
-            "score": 20,
-            "reason": "技术是次表面散射"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
           },
           {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
@@ -101703,7 +101672,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -102257,12 +102225,12 @@
         "技术实现/后处理/色散_RGB Shift",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
       ],
@@ -103494,7 +103462,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/生物与角色/人物_人脸",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
@@ -103899,7 +103867,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/UI_游戏_教学/字体_文字",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/后处理/CRT_Glitch_扫描线",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -103923,21 +103891,6 @@
             "chapter": "material.postprocess-color",
             "score": 14,
             "reason": "文本强调后处理"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 7,
-            "reason": "UI/游戏 topic"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 18,
-            "reason": "主分类是 UI/游戏/教学"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 12,
-            "reason": "文本强调应用/UI/复刻"
           },
           {
             "chapter": "foundation.shaping-2d",
@@ -103968,6 +103921,21 @@
             "chapter": "composition.style-illustration",
             "score": 8,
             "reason": "构图风格 topic"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 22,
+            "reason": "文本强调风格化"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 12,
+            "reason": "主分类是复杂对象/场景"
           }
         ],
         "manual_reasons": [
@@ -104180,7 +104148,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -104233,19 +104200,19 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "文本强调模拟系统"
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
@@ -106836,6 +106803,7 @@
       ],
       "visual_category": "主分类/宇宙与科幻/星云",
       "technique_paths": [
+        "技术实现/几何生成/2D SDF 图形",
         "技术实现/音视频与输入/Cubemap",
         "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/视频输入",
@@ -106845,9 +106813,9 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
+        "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
@@ -106887,26 +106855,6 @@
             "reason": "pass 数量 5"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -106915,6 +106863,26 @@
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
           }
         ],
         "manual_reasons": [
@@ -107253,7 +107221,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/UI_游戏_教学/字体_文字",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -107326,14 +107294,14 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "分形/折叠 topic"
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 20,
-            "reason": "技术是分形/折叠"
+            "chapter": "composition.large-scene-organization",
+            "score": 12,
+            "reason": "主分类是复杂对象/场景"
           }
         ],
         "manual_reasons": [
@@ -107516,6 +107484,7 @@
       "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/几何生成/体素_网格遍历",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
         "技术实现/后处理/色调映射",
@@ -107527,7 +107496,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -109122,7 +109090,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/分形_空间折叠",
@@ -109185,14 +109153,14 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 18,
-            "reason": "主分类是 UI/游戏/教学"
-          },
-          {
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 12,
+            "reason": "主分类是复杂对象/场景"
           }
         ],
         "manual_reasons": [
@@ -110644,8 +110612,6 @@
       ],
       "visual_category": "主分类/宇宙与科幻/行星_卫星",
       "technique_paths": [
-        "技术实现/几何生成/解析几何求交",
-        "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
@@ -110654,12 +110620,14 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖 Volume 资源",
+        "技术实现/状态与模拟/流体模拟"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
@@ -112362,6 +112330,7 @@
       "document_path": "curation/deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md",
       "likes": 128,
       "topics": [
+        "shader-fundamentals",
         "procedural-noise",
         "multi-pass-feedback",
         "simulation-fluid",
@@ -112412,6 +112381,7 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
+        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
@@ -113102,7 +113072,7 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/视频输入",
@@ -113162,19 +113132,19 @@
             "reason": "pass 数量 3"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 7,
-            "reason": "UI/游戏 topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 18,
-            "reason": "主分类是 UI/游戏/教学"
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 12,
-            "reason": "文本强调应用/UI/复刻"
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
           }
         ],
         "manual_reasons": [
@@ -115141,7 +115111,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -115212,9 +115182,9 @@
             "reason": "文本强调性能/短代码"
           },
           {
-            "chapter": "geometry.ray-setup-intersections",
-            "score": 4,
-            "reason": "三维射线 topic"
+            "chapter": "composition.large-scene-organization",
+            "score": 12,
+            "reason": "主分类是复杂对象/场景"
           }
         ],
         "manual_reasons": [
@@ -115569,7 +115539,6 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
@@ -115618,11 +115587,6 @@
           },
           {
             "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
             "score": 18,
             "reason": "文本强调模拟系统"
           },
@@ -115635,6 +115599,11 @@
             "chapter": "foundation.coordinates-color",
             "score": 30,
             "reason": "文本强调调色/颜色函数"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
           }
         ],
         "manual_reasons": [
@@ -116945,7 +116914,7 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/生物与角色/人物_人脸",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/音视频与输入/纹理采样",
         "技术实现/音视频与输入/视频输入",
@@ -117220,8 +117189,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/状态与模拟/反馈 Buffer"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -117253,21 +117221,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
@@ -117286,6 +117239,21 @@
             "chapter": "systems.multipass-feedback",
             "score": 16,
             "reason": "文本强调多 pass/反馈"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
           }
         ],
         "manual_reasons": [
@@ -120003,33 +119971,12 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -120051,6 +119998,21 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
+          },
+          {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
@@ -120069,6 +120031,11 @@
             "chapter": "natural.space-planet-nebula",
             "score": 12,
             "reason": "宇宙能量 topic"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 22,
+            "reason": "主分类是宇宙/行星"
           }
         ],
         "manual_reasons": [
@@ -122344,7 +122311,7 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/图像后处理/CRT_VHS_故障艺术",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/曲线_线段距离",
@@ -122368,11 +122335,6 @@
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
           },
           {
             "chapter": "material.postprocess-color",
@@ -122423,6 +122385,11 @@
             "chapter": "foundation.shaping-2d",
             "score": 8,
             "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
           }
         ],
         "manual_reasons": [
@@ -123844,8 +123811,7 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -123892,24 +123858,24 @@
             "reason": "文本强调 2D/形状"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 8,
+            "reason": "重复几何 topic"
           }
         ],
         "manual_reasons": [
@@ -125978,7 +125944,6 @@
       ],
       "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
         "技术实现/后处理/Bloom_Glow",
@@ -125993,6 +125958,7 @@
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "visual-only",
@@ -126030,6 +125996,26 @@
             "reason": "pass 数量 6"
           },
           {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
+          },
+          {
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
@@ -126038,26 +126024,6 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 14,
-            "reason": "文本强调音频/交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 6,
-            "reason": "输入类型 keyboard"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
           }
         ],
         "manual_reasons": [
@@ -128474,28 +128440,12 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/状态与模拟/反馈 Buffer"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -128540,6 +128490,21 @@
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
           }
         ],
         "manual_reasons": [
@@ -129694,7 +129659,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -129740,21 +129705,6 @@
             "reason": "文本强调调色/颜色函数"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 7,
-            "reason": "UI/游戏 topic"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 18,
-            "reason": "主分类是 UI/游戏/教学"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 12,
-            "reason": "文本强调应用/UI/复刻"
-          },
-          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -129768,6 +129718,21 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 16,
             "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 12,
+            "reason": "主分类是复杂对象/场景"
           }
         ],
         "manual_reasons": [
@@ -131557,6 +131522,7 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/纹理采样",
+        "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
@@ -131566,7 +131532,6 @@
         "技术实现/运行能力/仅视觉预览",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
@@ -133370,7 +133335,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
+      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/Bloom_Glow",
@@ -134083,12 +134048,12 @@
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
@@ -134153,9 +134118,9 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
+            "chapter": "systems.audio-interaction",
+            "score": 4,
+            "reason": "交互 topic"
           }
         ],
         "manual_reasons": [
@@ -135026,7 +134991,6 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
       ],
@@ -135038,11 +135002,6 @@
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
           },
           {
             "chapter": "systems.simulation-fluid-particles",
@@ -135093,6 +135052,11 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
           }
         ],
         "manual_reasons": [

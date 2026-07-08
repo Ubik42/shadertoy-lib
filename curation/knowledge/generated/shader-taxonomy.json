@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T09:53:20.146Z",
+  "generated_at": "2026-07-08T10:02:08.976Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -14,20 +14,20 @@
       "visual.abstract-pattern.kaleidoscope-mirror": 6,
       "visual.abstract-pattern.noise-texture": 11,
       "visual.abstract-pattern.tiling-voronoi": 21,
-      "visual.cosmic-sci-fi": 139,
+      "visual.cosmic-sci-fi": 138,
       "visual.cosmic-sci-fi.black-hole-gravity": 4,
       "visual.cosmic-sci-fi.energy-laser-plasma": 39,
       "visual.cosmic-sci-fi.nebula": 43,
-      "visual.cosmic-sci-fi.planet-moon": 38,
+      "visual.cosmic-sci-fi.planet-moon": 37,
       "visual.cosmic-sci-fi.stars-galaxy": 15,
-      "visual.material-object": 237,
-      "visual.material-object.architecture-city-interior": 99,
-      "visual.material-object.glass-crystal-gem": 59,
-      "visual.material-object.liquid-slime-gel": 9,
-      "visual.material-object.mechanical-device": 28,
+      "visual.material-object": 259,
+      "visual.material-object.architecture-city-interior": 93,
+      "visual.material-object.glass-crystal-gem": 58,
+      "visual.material-object.liquid-slime-gel": 8,
+      "visual.material-object.mechanical-device": 58,
       "visual.material-object.metal-pbr": 25,
       "visual.material-object.wax-skin-sss": 17,
-      "visual.nature": 172,
+      "visual.nature": 171,
       "visual.nature.sky-atmosphere": 69,
       "visual.nature.sky-atmosphere.aurora": 5,
       "visual.nature.sky-atmosphere.cloud-sea": 49,
@@ -41,82 +41,82 @@
       "visual.nature.vegetation.forest": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 83,
-      "visual.nature.water.ocean-sea": 56,
+      "visual.nature.water": 82,
+      "visual.nature.water.ocean-sea": 55,
       "visual.nature.water.river-lake": 27,
-      "visual.organic-character": 130,
-      "visual.organic-character.cell-biological": 85,
+      "visual.organic-character": 122,
+      "visual.organic-character.cell-biological": 82,
       "visual.organic-character.creature-animal": 10,
-      "visual.organic-character.human-face": 11,
-      "visual.organic-character.skeleton-motion": 24,
-      "visual.postprocess-media": 98,
+      "visual.organic-character.human-face": 9,
+      "visual.organic-character.skeleton-motion": 21,
+      "visual.postprocess-media": 95,
       "visual.postprocess-media.bloom-glow": 12,
       "visual.postprocess-media.blur-dof-bokeh": 35,
       "visual.postprocess-media.color-tonemapping": 7,
-      "visual.postprocess-media.crt-vhs-glitch": 8,
+      "visual.postprocess-media.crt-vhs-glitch": 5,
       "visual.postprocess-media.pixel-ascii-lofi": 18,
       "visual.postprocess-media.watercolor-sketch-stylization": 18,
-      "visual.ui-game-education": 93,
-      "visual.ui-game-education.font-text": 35,
+      "visual.ui-game-education": 84,
+      "visual.ui-game-education.font-text": 32,
       "visual.ui-game-education.game": 8,
       "visual.ui-game-education.icon-interface": 7,
       "visual.ui-game-education.interaction-demo": 1,
-      "visual.ui-game-education.tutorial-reference": 42
+      "visual.ui-game-education.tutorial-reference": 36
     },
     "all_paths": {
-      "technique": 9807,
-      "technique.geometry": 1337,
-      "technique.geometry.analytic-intersection": 168,
+      "technique": 9766,
+      "technique.geometry": 1339,
+      "technique.geometry.analytic-intersection": 167,
       "technique.geometry.curve-segment": 179,
-      "technique.geometry.heightfield": 101,
+      "technique.geometry.heightfield": 102,
       "technique.geometry.sdf-raymarching": 767,
-      "technique.geometry.two-d-sdf": 67,
-      "technique.geometry.voxel-grid": 55,
-      "technique.media-input": 1173,
+      "technique.geometry.two-d-sdf": 68,
+      "technique.geometry.voxel-grid": 56,
+      "technique.media-input": 1175,
       "technique.media-input.cubemap": 101,
       "technique.media-input.keyboard": 95,
       "technique.media-input.mic-webcam": 59,
       "technique.media-input.mouse": 275,
-      "technique.media-input.music-fft": 63,
+      "technique.media-input.music-fft": 61,
       "technique.media-input.sound-pass": 53,
-      "technique.media-input.texture-sampling": 426,
-      "technique.media-input.video": 101,
-      "technique.postprocess": 984,
+      "technique.media-input.texture-sampling": 428,
+      "technique.media-input.video": 103,
+      "technique.postprocess": 986,
       "technique.postprocess.antialiasing": 189,
-      "technique.postprocess.bloom-glow": 218,
+      "technique.postprocess.bloom-glow": 219,
       "technique.postprocess.blur-gaussian-bokeh": 232,
       "technique.postprocess.chromatic-rgb-shift": 64,
       "technique.postprocess.crt-glitch-scanline": 39,
-      "technique.postprocess.tonemapping": 242,
-      "technique.procedural-signal": 1485,
+      "technique.postprocess.tonemapping": 243,
+      "technique.procedural-signal": 1491,
       "technique.procedural-signal.domain-warp": 50,
       "technique.procedural-signal.fbm": 208,
       "technique.procedural-signal.fractal-folding": 205,
-      "technique.procedural-signal.hash-random": 397,
-      "technique.procedural-signal.noise": 554,
-      "technique.procedural-signal.voronoi-cellular": 71,
-      "technique.rendering-material": 1655,
-      "technique.rendering-material.normal-shadow-ao": 595,
-      "technique.rendering-material.path-tracing": 85,
-      "technique.rendering-material.pbr-brdf": 81,
+      "technique.procedural-signal.hash-random": 399,
+      "technique.procedural-signal.noise": 555,
+      "technique.procedural-signal.voronoi-cellular": 74,
+      "technique.rendering-material": 1659,
+      "technique.rendering-material.normal-shadow-ao": 597,
+      "technique.rendering-material.path-tracing": 86,
+      "technique.rendering-material.pbr-brdf": 82,
       "technique.rendering-material.reflection-refraction-fresnel": 383,
       "technique.rendering-material.subsurface-scattering": 63,
       "technique.rendering-material.volumetric-rendering": 448,
-      "technique.runtime": 2207,
-      "technique.runtime.audio-dependent": 104,
+      "technique.runtime": 2209,
+      "technique.runtime.audio-dependent": 102,
       "technique.runtime.complete-preview": 914,
       "technique.runtime.external-media": 517,
-      "technique.runtime.keyboard-mouse": 322,
+      "technique.runtime.keyboard-mouse": 323,
       "technique.runtime.permission-input": 1,
-      "technique.runtime.preview-issue": 48,
+      "technique.runtime.preview-issue": 49,
       "technique.runtime.visual-only": 86,
-      "technique.runtime.volume-resource": 215,
-      "technique.state-simulation": 966,
+      "technique.runtime.volume-resource": 217,
+      "technique.state-simulation": 907,
       "technique.state-simulation.cellular-automata": 6,
-      "technique.state-simulation.feedback-buffer": 279,
-      "technique.state-simulation.fluid": 134,
+      "technique.state-simulation.feedback-buffer": 280,
+      "technique.state-simulation.fluid": 73,
       "technique.state-simulation.multi-pass": 302,
-      "technique.state-simulation.particles": 124,
+      "technique.state-simulation.particles": 125,
       "technique.state-simulation.reaction-diffusion": 13,
       "technique.state-simulation.temporal-accumulation": 108,
       "visual": 1000,
@@ -127,20 +127,20 @@
       "visual.abstract-pattern.kaleidoscope-mirror": 6,
       "visual.abstract-pattern.noise-texture": 11,
       "visual.abstract-pattern.tiling-voronoi": 21,
-      "visual.cosmic-sci-fi": 139,
+      "visual.cosmic-sci-fi": 138,
       "visual.cosmic-sci-fi.black-hole-gravity": 4,
       "visual.cosmic-sci-fi.energy-laser-plasma": 39,
       "visual.cosmic-sci-fi.nebula": 43,
-      "visual.cosmic-sci-fi.planet-moon": 38,
+      "visual.cosmic-sci-fi.planet-moon": 37,
       "visual.cosmic-sci-fi.stars-galaxy": 15,
-      "visual.material-object": 237,
-      "visual.material-object.architecture-city-interior": 99,
-      "visual.material-object.glass-crystal-gem": 59,
-      "visual.material-object.liquid-slime-gel": 9,
-      "visual.material-object.mechanical-device": 28,
+      "visual.material-object": 259,
+      "visual.material-object.architecture-city-interior": 93,
+      "visual.material-object.glass-crystal-gem": 58,
+      "visual.material-object.liquid-slime-gel": 8,
+      "visual.material-object.mechanical-device": 58,
       "visual.material-object.metal-pbr": 25,
       "visual.material-object.wax-skin-sss": 17,
-      "visual.nature": 172,
+      "visual.nature": 171,
       "visual.nature.sky-atmosphere": 69,
       "visual.nature.sky-atmosphere.aurora": 5,
       "visual.nature.sky-atmosphere.cloud-sea": 49,
@@ -154,27 +154,27 @@
       "visual.nature.vegetation.forest": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 83,
-      "visual.nature.water.ocean-sea": 56,
+      "visual.nature.water": 82,
+      "visual.nature.water.ocean-sea": 55,
       "visual.nature.water.river-lake": 27,
-      "visual.organic-character": 130,
-      "visual.organic-character.cell-biological": 85,
+      "visual.organic-character": 122,
+      "visual.organic-character.cell-biological": 82,
       "visual.organic-character.creature-animal": 10,
-      "visual.organic-character.human-face": 11,
-      "visual.organic-character.skeleton-motion": 24,
-      "visual.postprocess-media": 98,
+      "visual.organic-character.human-face": 9,
+      "visual.organic-character.skeleton-motion": 21,
+      "visual.postprocess-media": 95,
       "visual.postprocess-media.bloom-glow": 12,
       "visual.postprocess-media.blur-dof-bokeh": 35,
       "visual.postprocess-media.color-tonemapping": 7,
-      "visual.postprocess-media.crt-vhs-glitch": 8,
+      "visual.postprocess-media.crt-vhs-glitch": 5,
       "visual.postprocess-media.pixel-ascii-lofi": 18,
       "visual.postprocess-media.watercolor-sketch-stylization": 18,
-      "visual.ui-game-education": 93,
-      "visual.ui-game-education.font-text": 35,
+      "visual.ui-game-education": 84,
+      "visual.ui-game-education.font-text": 32,
       "visual.ui-game-education.game": 8,
       "visual.ui-game-education.icon-interface": 7,
       "visual.ui-game-education.interaction-demo": 1,
-      "visual.ui-game-education.tutorial-reference": 42
+      "visual.ui-game-education.tutorial-reference": 36
     }
   },
   "records": [
@@ -199,7 +199,6 @@
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -212,7 +211,6 @@
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -225,7 +223,6 @@
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.nature.water.ocean-sea"
       ],
@@ -234,8 +231,6 @@
         "visual_score": 26,
         "matched_terms": [
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -248,7 +243,8 @@
           "topic:raymarching-sdf",
           "noise|simplex|perlin|value noise|噪声",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "subsurface|SSS|translucency|次表面|透光|thickness"
+          "subsurface|SSS|translucency|次表面|透光|thickness",
+          "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪"
         ],
         "topics": [
           "shader-fundamentals",
@@ -865,7 +861,8 @@
           "postprocessing",
           "simulation-fluid",
           "interaction-game-ui",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "drop",
@@ -979,8 +976,8 @@
       "sequence": 10,
       "source_url": "https://www.shadertoy.com/view/XsBXWt",
       "document_path": "curation/deep-generated/shaders/XsBXWt-Fractal_Land.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.music-fft",
@@ -1016,13 +1013,13 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.material-object.architecture-city-interior"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 44,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "input:music",
@@ -2154,8 +2151,8 @@
       "sequence": 23,
       "source_url": "https://www.shadertoy.com/view/llK3Dy",
       "document_path": "curation/deep-generated/shaders/llK3Dy-Rhodium_liquid_carbon.md",
-      "primary_visual_path": "visual.material-object.liquid-slime-gel",
-      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
@@ -2168,7 +2165,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.volume-resource",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -2183,7 +2179,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -2198,21 +2193,18 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.volume-resource",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.liquid-slime-gel"
+        "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "液体|黏液|凝胶|slime|gel|liquid",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "bloom|glow|辉光|光晕",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
@@ -2221,7 +2213,9 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "noise|simplex|perlin|value noise|噪声",
-          "topic:procedural-noise"
+          "topic:procedural-noise",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "2D SDF|二维 SDF|sdCircle|sdBox|shape function|glyph"
         ],
         "topics": [
           "raymarching-sdf",
@@ -2346,8 +2340,7 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid"
+        "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -2357,8 +2350,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -2369,7 +2361,6 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid",
         "visual.nature.sky-atmosphere.cloud-sea"
       ],
       "confidence": 0.79,
@@ -2379,8 +2370,6 @@
           "云层|云海|云雾|cloud|clouds|cloudy",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
@@ -2438,7 +2427,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -2452,7 +2440,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -2466,7 +2453,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.material-object.liquid-slime-gel"
       ],
@@ -2483,13 +2469,13 @@
           "topic:lighting-materials",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "mic|webcam|麦克风|摄像头",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "texture (|textureLod|texelFetch (|纹理采样|贴图采样"
+          "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
+          "topic:texture-media",
+          "hash|random|rand (|随机"
         ],
         "topics": [
           "shader-fundamentals",
@@ -2547,8 +2533,7 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid"
+        "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/高度场追踪",
@@ -2559,8 +2544,7 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
         "technique.geometry.heightfield",
@@ -2572,7 +2556,6 @@
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid",
         "visual.nature.water.ocean-sea"
       ],
       "confidence": 0.82,
@@ -2580,8 +2563,6 @@
         "visual_score": 26,
         "matched_terms": [
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -2830,36 +2811,45 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
         "technique.media-input.music-fft",
+        "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.voronoi-cellular",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.keyboard-mouse"
+        "technique.runtime.keyboard-mouse",
+        "technique.state-simulation.feedback-buffer"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互"
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/反馈 Buffer"
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
         "technique.media-input.music-fft",
+        "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.voronoi-cellular",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
+        "technique.state-simulation.feedback-buffer",
         "visual.organic-character.cell-biological"
       ],
       "confidence": 0.95,
@@ -2873,6 +2863,10 @@
           "topic:interaction-game-ui",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
+          "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
+          "topic:texture-media",
+          "voronoi|cellular|worley|iqnoise",
+          "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "segment|bezier|curve|line distance|线段距离|曲线",
           "bloom|glow|辉光|光晕",
           "raymarch|spheretrac|sdf|distancefield|距离场|map ("
@@ -2883,7 +2877,9 @@
           "patterns-geometry",
           "space-energy",
           "audio-sound",
-          "interaction-game-ui"
+          "interaction-game-ui",
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "blockchain",
@@ -3101,14 +3097,14 @@
         "technique.media-input.mic-webcam",
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
+        "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles"
       ],
@@ -3118,14 +3114,14 @@
         "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
+        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
       ],
@@ -3135,14 +3131,14 @@
         "technique.media-input.mic-webcam",
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
+        "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "visual.material-object.glass-crystal-gem"
@@ -3160,13 +3156,13 @@
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "mic|webcam|麦克风|摄像头",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪"
         ],
         "topics": [
           "lighting-materials",
@@ -3192,7 +3188,7 @@
           "texture": 2
         },
         "preview_capability": "visual-only",
-        "deep_status": "reviewed_visual_and_code_rotational_feedback_fluid"
+        "deep_status": "reviewed_visual_and_code_rotational_feedback_fluid_init_limited"
       }
     },
     {
@@ -3891,7 +3887,6 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
@@ -3903,7 +3898,6 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
@@ -3915,7 +3909,6 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.particles",
         "visual.abstract-pattern.noise-texture"
       ],
@@ -3926,10 +3919,9 @@
           "噪声纹理|程序纹理|noise texture|procedural texture|fbm|domain warp",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "hash|random|rand (|随机",
           "noise|simplex|perlin|value noise|噪声",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
@@ -4340,8 +4332,7 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
-        "technique.runtime.volume-resource",
-        "technique.state-simulation.fluid"
+        "technique.runtime.volume-resource"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/解析几何求交",
@@ -4357,8 +4348,7 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/依赖 Volume 资源"
       ],
       "all_paths": [
         "technique.geometry.analytic-intersection",
@@ -4375,7 +4365,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.runtime.volume-resource",
-        "technique.state-simulation.fluid",
         "visual.cosmic-sci-fi.nebula"
       ],
       "confidence": 0.85,
@@ -4385,8 +4374,6 @@
           "星云|nebula",
           "input:keyboard",
           "keyboard|键盘",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
@@ -4397,7 +4384,9 @@
           "input:texture",
           "topic:texture-media",
           "noise|simplex|perlin|value noise|噪声",
-          "bloom|glow|辉光|光晕"
+          "bloom|glow|辉光|光晕",
+          "tonemap|tonemap|ACES|gamma|色调映射",
+          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
         "topics": [
           "raymarching-sdf",
@@ -5085,6 +5074,7 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mic-webcam",
+        "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
@@ -5098,6 +5088,7 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/麦克风_摄像头",
+        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
@@ -5111,6 +5102,7 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mic-webcam",
+        "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
@@ -5136,8 +5128,9 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "mic|webcam|麦克风|摄像头",
-          "noise|simplex|perlin|value noise|噪声",
+          "hash|random|rand (|随机",
           "topic:procedural-noise",
+          "noise|simplex|perlin|value noise|噪声",
           "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
@@ -5146,7 +5139,6 @@
           "procedural-noise",
           "multi-pass-feedback",
           "simulation-fluid",
-          "space-energy",
           "interaction-game-ui"
         ],
         "shadertoy_tags": [
@@ -5164,7 +5156,7 @@
           "keyboard": 1
         },
         "preview_capability": "visual-only",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_generative_line_feedback"
       }
     },
     {
@@ -6299,7 +6291,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -6315,7 +6306,6 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -6331,7 +6321,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.material-object.metal-pbr"
       ],
@@ -6350,11 +6339,11 @@
           "topic:lighting-materials",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "mouse|iMouse|鼠标",
-          "topic:interaction-game-ui"
+          "topic:interaction-game-ui",
+          "input:texture",
+          "topic:texture-media"
         ],
         "topics": [
           "shader-fundamentals",
@@ -6384,7 +6373,7 @@
           "texture": 2
         },
         "preview_capability": "visual-only",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_metallic_feedback_fluid_material"
       }
     },
     {
@@ -7144,7 +7133,6 @@
         "technique.runtime.preview-issue",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -7162,7 +7150,6 @@
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -7180,7 +7167,6 @@
         "technique.runtime.preview-issue",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.material-object.liquid-slime-gel"
       ],
@@ -7195,15 +7181,15 @@
           "topic:postprocessing",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
-          "input:texture"
+          "input:texture",
+          "topic:texture-media",
+          "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "shader-fundamentals",
@@ -7475,8 +7461,8 @@
       "sequence": 80,
       "source_url": "https://www.shadertoy.com/view/4sjSW1",
       "document_path": "curation/deep-generated/shaders/4sjSW1-Remnant_X.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -7521,13 +7507,13 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.volume-resource",
-        "visual.material-object.architecture-city-interior"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 44,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -8953,8 +8939,8 @@
       "sequence": 95,
       "source_url": "https://www.shadertoy.com/view/4dlyWX",
       "document_path": "curation/deep-generated/shaders/4dlyWX-Meta_CRT.md",
-      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -9008,13 +8994,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.ui-game-education.tutorial-reference"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 44,
         "matched_terms": [
-          "教程|课件|技法图鉴|函数(图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -9038,7 +9024,6 @@
           "lighting-materials",
           "postprocessing",
           "multi-pass-feedback",
-          "simulation-fluid",
           "patterns-geometry",
           "space-energy",
           "interaction-game-ui",
@@ -9066,7 +9051,7 @@
           "texture": 2
         },
         "preview_capability": "visual-only",
-        "deep_status": "reviewed_visual_and_code_crt_screen_pipeline"
+        "deep_status": "reviewed_visual_and_code_crt_screen_pipeline_preview_issue"
       }
     },
     {
@@ -9271,8 +9256,7 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.volume-resource",
-        "technique.state-simulation.fluid"
+        "technique.runtime.volume-resource"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
@@ -9287,8 +9271,7 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/依赖 Volume 资源"
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
@@ -9304,7 +9287,6 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.volume-resource",
-        "technique.state-simulation.fluid",
         "visual.nature.water.ocean-sea"
       ],
       "confidence": 0.82,
@@ -9312,8 +9294,6 @@
         "visual_score": 26,
         "matched_terms": [
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -9326,7 +9306,9 @@
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "subsurface|SSS|translucency|次表面|透光|thickness",
+          "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
           "shader-fundamentals",
@@ -9378,7 +9360,6 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.reaction-diffusion"
       ],
@@ -9392,7 +9373,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/反应扩散"
       ],
@@ -9406,7 +9386,6 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.reaction-diffusion",
         "visual.organic-character.cell-biological"
@@ -9424,7 +9403,6 @@
           "topic:postprocessing",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "input:texture",
@@ -9813,11 +9791,11 @@
         "technique.runtime.complete-preview",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "CRT|glitch|scanline|VHS|VCR|故障|扫描线",
           "topic:postprocessing",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -10220,7 +10198,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -10235,7 +10212,6 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -10250,7 +10226,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.material-object.liquid-slime-gel"
       ],
@@ -10265,15 +10240,15 @@
           "keyboard|键盘",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "mic|webcam|麦克风|摄像头",
           "input:texture",
           "topic:texture-media",
           "noise|simplex|perlin|value noise|噪声",
-          "topic:procedural-noise"
+          "topic:procedural-noise",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials"
         ],
         "topics": [
           "shader-fundamentals",
@@ -10509,8 +10484,7 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.volume-resource",
-        "technique.state-simulation.fluid"
+        "technique.runtime.volume-resource"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -10525,8 +10499,7 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/依赖 Volume 资源"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -10542,7 +10515,6 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.volume-resource",
-        "technique.state-simulation.fluid",
         "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
       "confidence": 0.71,
@@ -10550,8 +10522,6 @@
         "visual_score": 18,
         "matched_terms": [
           "能量|激光|等离子|闪电|火焰|energy|laser|plasma|lightning|electric|fire|flame|lava",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "fbm|多层噪声|octave",
@@ -10564,7 +10534,8 @@
           "input:texture",
           "topic:texture-media",
           "hash|random|rand (|随机",
-          "noise|simplex|perlin|value noise|噪声"
+          "noise|simplex|perlin|value noise|噪声",
+          "mouse|iMouse|鼠标"
         ],
         "topics": [
           "shader-fundamentals",
@@ -11073,8 +11044,7 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid"
+        "technique.state-simulation.feedback-buffer"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/高度场追踪",
@@ -11083,8 +11053,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/状态与模拟/反馈 Buffer"
       ],
       "all_paths": [
         "technique.geometry.heightfield",
@@ -11094,7 +11063,6 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "visual.abstract-pattern.noise-texture"
       ],
       "confidence": 0.68,
@@ -11104,8 +11072,6 @@
           "噪声纹理|程序纹理|noise texture|procedural texture|fbm|domain warp",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "noise|simplex|perlin|value noise|噪声",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
@@ -12713,7 +12679,6 @@
         "technique.postprocess.bloom-glow",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -12722,7 +12687,6 @@
         "技术实现/后处理/Bloom_Glow",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -12731,7 +12695,6 @@
         "technique.postprocess.bloom-glow",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.postprocess-media.bloom-glow"
       ],
@@ -12740,8 +12703,6 @@
         "visual_score": 18,
         "matched_terms": [
           "bloom|glow|辉光|光晕",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "buffer [a-d]|multipass|多 pass",
@@ -12795,7 +12756,6 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
@@ -12809,7 +12769,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
@@ -12823,7 +12782,6 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.particles",
         "visual.cosmic-sci-fi.planet-moon"
       ],
@@ -12834,11 +12792,10 @@
           "行星|地球|卫星|月亮|planet|earth|moon|saturn",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture",
@@ -12846,7 +12803,8 @@
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "topic:lighting-materials",
           "subsurface|SSS|translucency|次表面|透光|thickness",
-          "bloom|glow|辉光|光晕"
+          "bloom|glow|辉光|光晕",
+          "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "shader-fundamentals",
@@ -14022,7 +13980,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
@@ -14036,7 +13993,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
@@ -14050,7 +14006,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.particles",
         "visual.abstract-pattern.geometry-array"
       ],
@@ -14061,11 +14016,10 @@
           "fallback:default-visual",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "topic:path-tracing",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -14229,6 +14183,7 @@
       "primary_visual_path": "visual.postprocess-media.color-tonemapping",
       "primary_visual_label_path": "主分类/图像后处理/色彩校正_Tone Mapping",
       "secondary_paths": [
+        "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.texture-sampling",
@@ -14241,12 +14196,12 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/纹理采样",
@@ -14259,12 +14214,12 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
+        "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.texture-sampling",
@@ -14277,7 +14232,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation",
@@ -14292,17 +14246,17 @@
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "input:texture"
+          "input:texture",
+          "topic:texture-media"
         ],
         "topics": [
           "raymarching-sdf",
@@ -15015,11 +14969,11 @@
         "technique.runtime.volume-resource",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
@@ -15076,6 +15030,7 @@
       "primary_visual_path": "visual.cosmic-sci-fi.nebula",
       "primary_visual_label_path": "主分类/宇宙与科幻/星云",
       "secondary_paths": [
+        "technique.geometry.sdf-raymarching",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
@@ -15084,6 +15039,7 @@
         "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
+        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
@@ -15092,6 +15048,7 @@
         "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
+        "technique.geometry.sdf-raymarching",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
@@ -15112,10 +15069,13 @@
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
-          "topic:multi-pass-feedback"
+          "topic:multi-pass-feedback",
+          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
+          "topic:raymarching-sdf"
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "fractal-folding",
           "volumetric-clouds",
           "multi-pass-feedback",
@@ -15199,6 +15159,8 @@
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
+          "input:texture",
+          "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "RGB shift|chromatic|色散|色差",
           "topic:postprocessing",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -15209,8 +15171,6 @@
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "input:texture",
-          "topic:texture-media",
           "hash|random|rand (|随机"
         ],
         "topics": [
@@ -15258,8 +15218,8 @@
       "sequence": 162,
       "source_url": "https://www.shadertoy.com/view/4s3SRN",
       "document_path": "curation/deep-generated/shaders/4s3SRN-Fractal_Flythrough.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -15292,13 +15252,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.material-object.architecture-city-interior"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 44,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "cubemap|环境贴图",
           "input:cubemap",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -15447,8 +15407,7 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.volume-resource",
-        "technique.state-simulation.fluid"
+        "technique.runtime.volume-resource"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
@@ -15460,8 +15419,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/依赖 Volume 资源"
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
@@ -15474,7 +15432,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.volume-resource",
-        "technique.state-simulation.fluid",
         "visual.nature.water.river-lake"
       ],
       "confidence": 0.85,
@@ -15482,8 +15439,6 @@
         "visual_score": 28,
         "matched_terms": [
           "河流|湖泊|湖水|river|lake|stream",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -15766,12 +15721,10 @@
         "technique.geometry.voxel-grid",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.preview-issue",
@@ -15785,12 +15738,10 @@
         "技术实现/几何生成/体素_网格遍历",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
@@ -15804,12 +15755,10 @@
         "technique.geometry.voxel-grid",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.preview-issue",
@@ -15823,8 +15772,6 @@
         "visual_score": 28,
         "matched_terms": [
           "行星|地球|卫星|月亮|planet|earth|moon|saturn",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -15837,7 +15784,9 @@
           "topic:raymarching-sdf",
           "input:texture",
           "topic:texture-media",
-          "noise|simplex|perlin|value noise|噪声"
+          "noise|simplex|perlin|value noise|噪声",
+          "topic:procedural-noise",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "shader-fundamentals",
@@ -15846,7 +15795,6 @@
           "lighting-materials",
           "multi-pass-feedback",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -16673,11 +16621,11 @@
         "technique.runtime.complete-preview",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -17004,11 +16952,11 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -17064,8 +17012,8 @@
       "sequence": 183,
       "source_url": "https://www.shadertoy.com/view/msVXWD",
       "document_path": "curation/deep-generated/shaders/msVXWD-Handwritten_Digit_Recognizer_CNN.md",
-      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
@@ -17098,13 +17046,13 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "visual.ui-game-education.tutorial-reference"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 44,
         "matched_terms": [
-          "教程|课件|技法图鉴|函数(图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -17169,14 +17117,13 @@
       "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.procedural-signal.voronoi-cellular",
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.volume-resource",
@@ -17187,14 +17134,13 @@
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖 Volume 资源",
@@ -17205,14 +17151,13 @@
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.procedural-signal.voronoi-cellular",
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.volume-resource",
@@ -17227,8 +17172,6 @@
         "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -17241,7 +17184,9 @@
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
           "topic:simulation-fluid",
-          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
+          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
+          "topic:raymarching-sdf"
         ],
         "topics": [
           "shader-fundamentals",
@@ -17255,7 +17200,6 @@
           "simulation-fluid",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -17499,6 +17443,7 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
+        "technique.runtime.preview-issue",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass"
       ],
@@ -17512,6 +17457,7 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/运行能力/本地预览异常待排查",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -17525,6 +17471,7 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
+        "technique.runtime.preview-issue",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "visual.ui-game-education.font-text"
@@ -17936,7 +17883,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -17952,7 +17898,6 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -17968,7 +17913,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.nature.terrain.snow-ice"
       ],
@@ -17981,8 +17925,6 @@
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "mouse|iMouse|鼠标",
@@ -17991,7 +17933,9 @@
           "topic:texture-media",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "topic:lighting-materials",
-          "keyboard|键盘"
+          "keyboard|键盘",
+          "video|视频",
+          "bloom|glow|辉光|光晕"
         ],
         "topics": [
           "shader-fundamentals",
@@ -18231,8 +18175,8 @@
       "sequence": 195,
       "source_url": "https://www.shadertoy.com/view/wsGczG",
       "document_path": "curation/deep-generated/shaders/wsGczG-ED-209.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.procedural-signal.fractal-folding",
@@ -18256,13 +18200,13 @@
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
-        "visual.material-object.architecture-city-interior"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 44,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -18502,6 +18446,7 @@
         "technique.media-input.mic-webcam",
         "technique.media-input.mouse",
         "technique.postprocess.tonemapping",
+        "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.external-media",
@@ -18516,6 +18461,7 @@
         "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/鼠标",
         "技术实现/后处理/色调映射",
+        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/依赖外部媒体",
@@ -18530,6 +18476,7 @@
         "technique.media-input.mic-webcam",
         "technique.media-input.mouse",
         "technique.postprocess.tonemapping",
+        "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.external-media",
@@ -18559,7 +18506,7 @@
           "mic|webcam|麦克风|摄像头",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "topic:lighting-materials",
-          "noise|simplex|perlin|value noise|噪声"
+          "hash|random|rand (|随机"
         ],
         "topics": [
           "lighting-materials",
@@ -18757,11 +18704,11 @@
         "technique.runtime.external-media",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "input:music",
           "music|FFT|spectrum|音频|频谱",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -18932,7 +18879,6 @@
         "technique.runtime.volume-resource",
         "technique.state-simulation.cellular-automata",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.reaction-diffusion"
       ],
@@ -18950,7 +18896,6 @@
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/元胞自动机",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/反应扩散"
       ],
@@ -18968,7 +18913,6 @@
         "technique.runtime.volume-resource",
         "technique.state-simulation.cellular-automata",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.reaction-diffusion",
         "visual.material-object.liquid-slime-gel"
@@ -18987,12 +18931,12 @@
           "reactiondiffusion|反应扩散",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "input:texture",
           "topic:texture-media",
           "video|视频",
           "voronoi|cellular|worley|iqnoise",
-          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射"
+          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
+          "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "multi-pass-feedback",
@@ -19030,8 +18974,8 @@
       "sequence": 203,
       "source_url": "https://www.shadertoy.com/view/332XWd",
       "document_path": "curation/deep-generated/shaders/332XWd-Undulating_Urchin.md",
-      "primary_visual_path": "visual.nature.water.ocean-sea",
-      "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -19064,13 +19008,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.nature.water.ocean-sea"
+        "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.82,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 44,
         "matched_terms": [
-          "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "cubemap|环境贴图",
           "input:cubemap",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -19119,8 +19063,8 @@
       "sequence": 204,
       "source_url": "https://www.shadertoy.com/view/llSyDh",
       "document_path": "curation/deep-generated/shaders/llSyDh-Hexagonal_Maze_Flow.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.procedural-signal.hash-random",
@@ -19138,13 +19082,13 @@
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
-        "visual.organic-character.cell-biological"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 44,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
@@ -20064,7 +20008,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -20074,7 +20017,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -20084,7 +20026,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.abstract-pattern.glow-neon-abstract"
       ],
@@ -20097,8 +20038,6 @@
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "mouse|iMouse|鼠标",
@@ -20423,8 +20362,7 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.volume-resource",
-        "technique.state-simulation.fluid"
+        "technique.runtime.volume-resource"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/高度场追踪",
@@ -20437,8 +20375,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/依赖 Volume 资源"
       ],
       "all_paths": [
         "technique.geometry.heightfield",
@@ -20452,7 +20389,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.volume-resource",
-        "technique.state-simulation.fluid",
         "visual.abstract-pattern.geometry-array"
       ],
       "confidence": 0.45,
@@ -20460,8 +20396,6 @@
         "visual_score": 0,
         "matched_terms": [
           "fallback:default-visual",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
@@ -21371,11 +21305,11 @@
         "technique.runtime.complete-preview",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -21988,11 +21922,11 @@
         "technique.runtime.complete-preview",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -22154,7 +22088,6 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -22168,7 +22101,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -22182,7 +22114,6 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.material-object.glass-crystal-gem"
       ],
@@ -22195,8 +22126,6 @@
           "sound pass|mainSound|合成声音",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -23523,11 +23452,11 @@
         "technique.runtime.complete-preview",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -24030,11 +23959,11 @@
         "technique.runtime.complete-preview",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "bloom|glow|辉光|光晕",
@@ -24404,13 +24333,13 @@
         "technique.geometry.curve-segment",
         "technique.media-input.mouse",
         "technique.media-input.music-fft",
+        "technique.media-input.texture-sampling",
         "technique.procedural-signal.voronoi-cellular",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles"
       ],
@@ -24418,13 +24347,13 @@
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
       ],
@@ -24432,13 +24361,13 @@
         "technique.geometry.curve-segment",
         "technique.media-input.mouse",
         "technique.media-input.music-fft",
+        "technique.media-input.texture-sampling",
         "technique.procedural-signal.voronoi-cellular",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "visual.organic-character.cell-biological"
@@ -24454,21 +24383,24 @@
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
+          "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
+          "topic:texture-media",
           "voronoi|cellular|worley|iqnoise",
           "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
           "shader-fundamentals",
+          "postprocessing",
           "multi-pass-feedback",
           "simulation-fluid",
           "patterns-geometry",
           "audio-sound",
           "interaction-game-ui",
+          "texture-media",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -26138,11 +26070,11 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -26228,11 +26160,11 @@
         "technique.runtime.complete-preview",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -27229,7 +27161,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -27238,7 +27169,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -27247,7 +27177,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.organic-character.cell-biological"
       ],
@@ -27260,8 +27189,6 @@
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "hash|random|rand (|随机"
@@ -27966,11 +27893,11 @@
         "technique.runtime.external-media",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -28027,7 +27954,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles"
       ],
@@ -28040,7 +27966,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
       ],
@@ -28053,7 +27978,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "visual.material-object.glass-crystal-gem"
@@ -28067,13 +27991,12 @@
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
@@ -28129,7 +28052,6 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -28143,7 +28065,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -28157,7 +28078,6 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.nature.water.ocean-sea"
       ],
@@ -28172,8 +28092,6 @@
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
@@ -30717,8 +30635,8 @@
       "sequence": 333,
       "source_url": "https://www.shadertoy.com/view/XsjSzR",
       "document_path": "curation/deep-generated/shaders/XsjSzR-FixingPixelArt.md",
-      "primary_visual_path": "visual.postprocess-media.crt-vhs-glitch",
-      "primary_visual_label_path": "主分类/图像后处理/CRT_VHS_故障艺术",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.media-input.texture-sampling",
         "technique.postprocess.blur-gaussian-bokeh",
@@ -30745,13 +30663,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.postprocess-media.crt-vhs-glitch"
+        "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 44,
         "matched_terms": [
-          "CRT|VHS|VCR|故障|glitch|scanline|old screen|rgb shift",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
           "CRT|glitch|scanline|VHS|VCR|故障|扫描线",
@@ -31402,11 +31320,11 @@
         "technique.runtime.complete-preview",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "noise|simplex|perlin|value noise|噪声",
           "topic:procedural-noise"
         ],
@@ -32134,8 +32052,8 @@
       "sequence": 350,
       "source_url": "https://www.shadertoy.com/view/3tX3R4",
       "document_path": "curation/deep-generated/shaders/3tX3R4-Hologram_Boxes.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -32165,13 +32083,13 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.material-object.architecture-city-interior"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 44,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "fbm|多层噪声|octave",
@@ -32242,11 +32160,11 @@
         "technique.runtime.external-media",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture",
@@ -32294,8 +32212,8 @@
       "sequence": 352,
       "source_url": "https://www.shadertoy.com/view/4tySDW",
       "document_path": "curation/deep-generated/shaders/4tySDW-Blueprint_of_the_Architekt.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -32337,13 +32255,13 @@
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.architecture-city-interior"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 44,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
@@ -33689,8 +33607,8 @@
       "sequence": 368,
       "source_url": "https://www.shadertoy.com/view/WtXcWB",
       "document_path": "curation/deep-generated/shaders/WtXcWB-Whack-A-Mole_Pistons.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -33735,13 +33653,13 @@
         "technique.runtime.external-media",
         "technique.runtime.preview-issue",
         "technique.runtime.volume-resource",
-        "visual.organic-character.cell-biological"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 44,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -34967,7 +34885,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -34982,7 +34899,6 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -34997,7 +34913,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
@@ -35018,9 +34933,9 @@
           "topic:fractal-folding",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
-          "reflection|refraction|fresnel|reflect|refract|反射|折射"
+          "reflection|refraction|fresnel|reflect|refract|反射|折射",
+          "topic:lighting-materials",
+          "mic|webcam|麦克风|摄像头"
         ],
         "topics": [
           "shader-fundamentals",
@@ -35243,7 +35158,6 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
@@ -35255,7 +35169,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
@@ -35267,7 +35180,6 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.temporal-accumulation",
         "visual.nature.sky-atmosphere.cloud-sea"
       ],
@@ -35280,8 +35192,6 @@
           "topic:procedural-noise",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "topic:volumetric-clouds",
@@ -35528,11 +35438,11 @@
         "technique.runtime.complete-preview",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -36214,8 +36124,8 @@
       "sequence": 398,
       "source_url": "https://www.shadertoy.com/view/XltGDr",
       "document_path": "curation/deep-generated/shaders/XltGDr-_SH16C_Contra.md",
-      "primary_visual_path": "visual.organic-character.skeleton-motion",
-      "primary_visual_label_path": "主分类/生物与角色/骨骼_动作_程序角色",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.media-input.keyboard",
@@ -36257,13 +36167,13 @@
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.organic-character.skeleton-motion"
+        "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 44,
         "matched_terms": [
-          "骨骼|动作|舞蹈|mocap|skeleton|bone|animation|humanimation|dance",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
@@ -36325,10 +36235,13 @@
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
+        "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
+        "technique.postprocess.tonemapping",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.path-tracing",
+        "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
@@ -36337,10 +36250,13 @@
       "secondary_label_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
+        "技术实现/后处理/色调映射",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/路径追踪",
+        "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
@@ -36349,10 +36265,13 @@
       "all_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
+        "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
+        "technique.postprocess.tonemapping",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.path-tracing",
+        "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
@@ -36370,14 +36289,15 @@
           "topic:path-tracing",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
-          "reflection|refraction|fresnel|reflect|refract|反射|折射",
+          "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
+          "bloom|glow|辉光|光晕",
+          "tonemap|tonemap|ACES|gamma|色调映射",
+          "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
-          "topic:procedural-noise",
-          "noise|simplex|perlin|value noise|噪声",
-          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
+          "topic:procedural-noise"
         ],
         "topics": [
           "raymarching-sdf",
@@ -37131,11 +37051,11 @@
         "technique.runtime.volume-resource",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -37503,8 +37423,7 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid"
+        "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/解析几何求交",
@@ -37516,8 +37435,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
         "technique.geometry.analytic-intersection",
@@ -37530,7 +37448,6 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid",
         "visual.nature.water.ocean-sea"
       ],
       "confidence": 0.82,
@@ -37540,8 +37457,6 @@
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -38080,7 +37995,6 @@
         "technique.runtime.preview-issue",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -38096,7 +38010,6 @@
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -38112,7 +38025,6 @@
         "technique.runtime.preview-issue",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
@@ -38125,20 +38037,20 @@
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
+          "topic:volumetric-clouds",
+          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "noise|simplex|perlin|value noise|噪声",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "topic:lighting-materials",
           "bloom|glow|辉光|光晕",
-          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "mouse|iMouse|鼠标"
         ],
         "topics": [
           "shader-fundamentals",
           "procedural-noise",
+          "volumetric-clouds",
           "lighting-materials",
           "multi-pass-feedback",
           "simulation-fluid",
@@ -39350,11 +39262,11 @@
         "technique.state-simulation.particles",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "particle|particles|粒子",
           "topic:simulation-fluid",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -41175,7 +41087,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -41190,7 +41101,6 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -41205,7 +41115,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.material-object.glass-crystal-gem"
       ],
@@ -41222,13 +41131,13 @@
           "keyboard|键盘",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
+          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
+          "topic:raymarching-sdf",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "raymarching-sdf",
@@ -42753,11 +42662,11 @@
         "technique.runtime.external-media",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "cubemap|环境贴图",
@@ -43774,11 +43683,11 @@
         "technique.runtime.keyboard-mouse",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -45030,6 +44939,7 @@
         "technique.postprocess.antialiasing",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.preview-issue",
@@ -45046,6 +44956,7 @@
         "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
@@ -45062,6 +44973,7 @@
         "technique.postprocess.antialiasing",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.preview-issue",
@@ -45081,20 +44993,21 @@
           "keyboard|键盘",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
+          "topic:volumetric-clouds",
+          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
-          "noise|simplex|perlin|value noise|噪声",
-          "segment|bezier|curve|line distance|线段距离|曲线",
-          "2D SDF|二维 SDF|sdCircle|sdBox|shape function|glyph"
+          "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
+          "volumetric-clouds",
           "lighting-materials",
           "multi-pass-feedback",
           "interaction-game-ui"
@@ -48700,7 +48613,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -48712,7 +48624,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -48724,7 +48635,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.nature.sky-atmosphere.cloud-sea"
       ],
@@ -48737,8 +48647,6 @@
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
@@ -48857,18 +48765,15 @@
       "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
       "secondary_paths": [
         "technique.procedural-signal.noise",
-        "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid"
+        "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid",
         "visual.nature.water.ocean-sea"
       ],
       "confidence": 0.82,
@@ -48876,8 +48781,6 @@
         "visual_score": 26,
         "matched_terms": [
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
@@ -49254,7 +49157,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -49271,7 +49173,6 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -49288,7 +49189,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.abstract-pattern.geometry-array"
       ],
@@ -49307,11 +49207,11 @@
           "topic:lighting-materials",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "antialias|AA|FXAA|抗锯齿",
           "topic:volumetric-clouds",
-          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射"
+          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
+          "noise|simplex|perlin|value noise|噪声",
+          "topic:procedural-noise"
         ],
         "topics": [
           "procedural-noise",
@@ -52049,8 +51949,8 @@
       "sequence": 580,
       "source_url": "https://www.shadertoy.com/view/ldXGW4",
       "document_path": "curation/deep-generated/shaders/ldXGW4-Distorted_TV.md",
-      "primary_visual_path": "visual.postprocess-media.crt-vhs-glitch",
-      "primary_visual_label_path": "主分类/图像后处理/CRT_VHS_故障艺术",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.media-input.video",
         "technique.postprocess.chromatic-rgb-shift",
@@ -52083,13 +51983,13 @@
         "technique.runtime.external-media",
         "technique.runtime.preview-issue",
         "technique.runtime.volume-resource",
-        "visual.postprocess-media.crt-vhs-glitch"
+        "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 44,
         "matched_terms": [
-          "CRT|VHS|VCR|故障|glitch|scanline|old screen|rgb shift",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "input:video",
           "video|视频",
           "RGB shift|chromatic|色散|色差",
@@ -52243,11 +52143,11 @@
         "technique.runtime.external-media",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -53124,8 +53024,8 @@
       "sequence": 593,
       "source_url": "https://www.shadertoy.com/view/XlBGz3",
       "document_path": "curation/deep-generated/shaders/XlBGz3-SHTOY128.md",
-      "primary_visual_path": "visual.ui-game-education.font-text",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/字体_文字",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.media-input.sound-pass",
         "technique.postprocess.crt-glitch-scanline",
@@ -53149,13 +53049,13 @@
         "technique.procedural-signal.noise",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
-        "visual.ui-game-education.font-text"
+        "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 44,
         "matched_terms": [
-          "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "CRT|glitch|scanline|VHS|VCR|故障|扫描线",
@@ -54957,8 +54857,7 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.keyboard-mouse",
-        "technique.state-simulation.fluid"
+        "technique.runtime.keyboard-mouse"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -54972,8 +54871,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -54988,7 +54886,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.state-simulation.fluid",
         "visual.abstract-pattern.fractal"
       ],
       "confidence": 0.74,
@@ -55000,8 +54897,6 @@
           "input:cubemap",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "bloom|glow|辉光|光晕",
           "topic:postprocessing",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -55010,7 +54905,8 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射"
+          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
+          "mouse|iMouse|鼠标"
         ],
         "topics": [
           "raymarching-sdf",
@@ -55792,7 +55688,6 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
@@ -55802,7 +55697,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
@@ -55812,7 +55706,6 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.particles",
         "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
@@ -55821,11 +55714,10 @@
         "visual_score": 18,
         "matched_terms": [
           "能量|激光|等离子|闪电|火焰|energy|laser|plasma|lightning|electric|fire|flame|lava",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "noise|simplex|perlin|value noise|噪声",
           "topic:procedural-noise",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -55873,6 +55765,7 @@
         "technique.media-input.video",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.noise",
+        "technique.procedural-signal.voronoi-cellular",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
@@ -55882,7 +55775,6 @@
         "technique.runtime.visual-only",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -55891,6 +55783,7 @@
         "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/反射_折射_Fresnel",
@@ -55900,7 +55793,6 @@
         "技术实现/运行能力/仅视觉预览",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -55909,6 +55801,7 @@
         "technique.media-input.video",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.noise",
+        "technique.procedural-signal.voronoi-cellular",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
@@ -55918,7 +55811,6 @@
         "technique.runtime.visual-only",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.nature.sky-atmosphere.cloud-sea"
       ],
@@ -55935,13 +55827,13 @@
           "topic:lighting-materials",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:volumetric-clouds",
-          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射"
+          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
+          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
+          "topic:raymarching-sdf"
         ],
         "topics": [
           "raymarching-sdf",
@@ -56105,8 +55997,8 @@
       "sequence": 625,
       "source_url": "https://www.shadertoy.com/view/MsGczV",
       "document_path": "curation/deep-generated/shaders/MsGczV-Planetary_gears.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.antialiasing",
@@ -56124,13 +56016,13 @@
         "technique.postprocess.antialiasing",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.85,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 28,
+        "visual_score": 44,
         "matched_terms": [
-          "行星|地球|卫星|月亮|planet|earth|moon|saturn",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
@@ -57318,7 +57210,6 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
@@ -57329,7 +57220,6 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
@@ -57340,7 +57230,6 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.particles",
         "visual.abstract-pattern.geometry-array"
       ],
@@ -57349,11 +57238,10 @@
         "visual_score": 14,
         "matched_terms": [
           "几何阵列|几何|geometry|lattice|grid|array|polyhedron|primitive",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "antialias|AA|FXAA|抗锯齿",
           "topic:postprocessing",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture",
@@ -58189,7 +58077,6 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -58200,7 +58087,6 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -58211,7 +58097,6 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.nature.sky-atmosphere.fog-mist"
       ],
@@ -58224,8 +58109,6 @@
           "pass:buffer",
           "RGB shift|chromatic|色散|色差",
           "topic:postprocessing",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -58351,8 +58234,7 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.volume-resource",
-        "technique.state-simulation.fluid"
+        "technique.runtime.volume-resource"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -58364,8 +58246,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/依赖 Volume 资源"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -58378,7 +58259,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.volume-resource",
-        "technique.state-simulation.fluid",
         "visual.nature.sky-atmosphere.fog-mist"
       ],
       "confidence": 0.68,
@@ -58388,8 +58268,6 @@
           "雾|烟霾|薄雾|fog|mist|haze|smoke",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
@@ -58517,8 +58395,7 @@
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid"
+        "technique.state-simulation.feedback-buffer"
       ],
       "secondary_label_paths": [
         "技术实现/音视频与输入/纹理采样",
@@ -58528,8 +58405,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/状态与模拟/反馈 Buffer"
       ],
       "all_paths": [
         "technique.media-input.texture-sampling",
@@ -58540,7 +58416,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "visual.nature.sky-atmosphere.fog-mist"
       ],
       "confidence": 0.68,
@@ -58550,8 +58425,6 @@
           "雾|烟霾|薄雾|fog|mist|haze|smoke",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "input:texture",
           "topic:texture-media",
           "hash|random|rand (|随机",
@@ -60068,6 +59941,7 @@
       "primary_visual_path": "visual.nature.water.ocean-sea",
       "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
       "secondary_paths": [
+        "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mic-webcam",
         "technique.media-input.mouse",
@@ -60080,11 +59954,11 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
+        "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/鼠标",
@@ -60097,11 +59971,11 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
+        "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mic-webcam",
         "technique.media-input.mouse",
@@ -60114,7 +59988,6 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
         "visual.nature.water.ocean-sea"
@@ -60132,13 +60005,13 @@
           "topic:postprocessing",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf"
+          "topic:raymarching-sdf",
+          "mic|webcam|麦克风|摄像头",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "raymarching-sdf",
@@ -60547,6 +60420,7 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
+        "technique.media-input.video",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
@@ -60555,7 +60429,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation"
@@ -60564,6 +60437,7 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
+        "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
@@ -60572,7 +60446,6 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
@@ -60581,6 +60454,7 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
+        "technique.media-input.video",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
@@ -60589,7 +60463,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation",
@@ -60606,15 +60479,15 @@
           "keyboard|键盘",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
-          "mouse|iMouse|鼠标"
+          "mouse|iMouse|鼠标",
+          "topic:interaction-game-ui"
         ],
         "topics": [
           "raymarching-sdf",
@@ -61194,7 +61067,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.reaction-diffusion",
@@ -61210,7 +61082,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/反应扩散",
@@ -61226,7 +61097,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.reaction-diffusion",
@@ -61246,13 +61116,13 @@
           "topic:fractal-folding",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
           "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mouse|iMouse|鼠标",
-          "topic:interaction-game-ui"
+          "topic:interaction-game-ui",
+          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
         ],
         "topics": [
           "raymarching-sdf",
@@ -61609,7 +61479,6 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
@@ -61624,7 +61493,6 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
@@ -61639,7 +61507,6 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.particles",
         "visual.material-object.architecture-city-interior"
       ],
@@ -61652,17 +61519,17 @@
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
-          "noise|simplex|perlin|value noise|噪声"
+          "noise|simplex|perlin|value noise|噪声",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "shader-fundamentals",
@@ -62850,8 +62717,8 @@
       "sequence": 698,
       "source_url": "https://www.shadertoy.com/view/lt3cz7",
       "document_path": "curation/deep-generated/shaders/lt3cz7-Polyhedral_Gears.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.tonemapping",
@@ -62899,13 +62766,13 @@
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.temporal-accumulation",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 44,
         "matched_terms": [
-          "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "topic:path-tracing",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -65184,7 +65051,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles"
       ],
@@ -65199,7 +65065,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
       ],
@@ -65214,7 +65079,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "visual.organic-character.cell-biological"
@@ -65230,15 +65094,15 @@
           "topic:postprocessing",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "mic|webcam|麦克风|摄像头",
-          "hash|random|rand (|随机"
+          "hash|random|rand (|随机",
+          "topic:procedural-noise"
         ],
         "topics": [
           "shader-fundamentals",
@@ -66549,8 +66413,8 @@
       "sequence": 738,
       "source_url": "https://www.shadertoy.com/view/Xd2XWR",
       "document_path": "curation/deep-generated/shaders/Xd2XWR-Time_Coordinates.md",
-      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -66571,13 +66435,13 @@
         "technique.postprocess.antialiasing",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
-        "visual.ui-game-education.tutorial-reference"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 44,
         "matched_terms": [
-          "教程|课件|技法图鉴|函数(图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "segment|bezier|curve|line distance|线段距离|曲线",
@@ -67112,8 +66976,8 @@
       "sequence": 744,
       "source_url": "https://www.shadertoy.com/view/ttlGR4",
       "document_path": "curation/deep-generated/shaders/ttlGR4-Flying_Centipede.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -67164,13 +67028,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.organic-character.cell-biological"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 44,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -67618,7 +67482,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -67633,7 +67496,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -67648,7 +67510,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.cosmic-sci-fi.planet-moon"
       ],
@@ -67661,8 +67522,6 @@
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -67671,7 +67530,9 @@
           "noise|simplex|perlin|value noise|噪声",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "topic:lighting-materials",
-          "texture (|textureLod|texelFetch (|纹理采样|贴图采样"
+          "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
+          "topic:texture-media",
+          "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪"
         ],
         "topics": [
           "shader-fundamentals",
@@ -67988,12 +67849,12 @@
         "technique.postprocess.chromatic-rgb-shift",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation"
       ],
@@ -68005,12 +67866,12 @@
         "技术实现/后处理/色散_RGB Shift",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
       ],
@@ -68022,12 +67883,12 @@
         "technique.postprocess.chromatic-rgb-shift",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
         "visual.organic-character.skeleton-motion"
@@ -68046,12 +67907,12 @@
           "RGB shift|chromatic|色散|色差",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
-          "mouse|iMouse|鼠标"
+          "mouse|iMouse|鼠标",
+          "topic:interaction-game-ui",
+          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
         ],
         "topics": [
           "shader-fundamentals",
@@ -68398,11 +68259,11 @@
         "technique.runtime.complete-preview",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -68830,8 +68691,8 @@
       "sequence": 762,
       "source_url": "https://www.shadertoy.com/view/Xd2GW3",
       "document_path": "curation/deep-generated/shaders/Xd2GW3-Industry_II_sound_.md",
-      "primary_visual_path": "visual.organic-character.human-face",
-      "primary_visual_label_path": "主分类/生物与角色/人物_人脸",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
@@ -68867,13 +68728,13 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
-        "visual.organic-character.human-face"
+        "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.82,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 44,
         "matched_terms": [
-          "人物|人脸|人头|human|person|face|head|portrait|girl|boy",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -69073,8 +68934,8 @@
       "sequence": 765,
       "source_url": "https://www.shadertoy.com/view/Mt2GWD",
       "document_path": "curation/deep-generated/shaders/Mt2GWD-96-bit_8x12_Font.md",
-      "primary_visual_path": "visual.ui-game-education.font-text",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/字体_文字",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.postprocess.crt-glitch-scanline",
         "technique.rendering-material.normal-shadow-ao",
@@ -69089,13 +68950,13 @@
         "technique.postprocess.crt-glitch-scanline",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
-        "visual.ui-game-education.font-text"
+        "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 44,
         "matched_terms": [
-          "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "CRT|glitch|scanline|VHS|VCR|故障|扫描线",
           "topic:postprocessing",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
@@ -69253,7 +69114,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -69265,7 +69125,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -69277,7 +69136,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.postprocess-media.watercolor-sketch-stylization"
       ],
@@ -69290,8 +69148,6 @@
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "mouse|iMouse|鼠标",
@@ -71069,11 +70925,11 @@
         "technique.runtime.complete-preview",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "voronoi|cellular|worley|iqnoise",
@@ -71112,6 +70968,7 @@
       "primary_visual_path": "visual.cosmic-sci-fi.nebula",
       "primary_visual_label_path": "主分类/宇宙与科幻/星云",
       "secondary_paths": [
+        "technique.geometry.two-d-sdf",
         "technique.media-input.cubemap",
         "technique.media-input.mic-webcam",
         "technique.media-input.video",
@@ -71121,14 +70978,15 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
+        "technique.runtime.keyboard-mouse",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
+        "技术实现/几何生成/2D SDF 图形",
         "技术实现/音视频与输入/Cubemap",
         "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/视频输入",
@@ -71138,14 +70996,15 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
+        "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
+        "technique.geometry.two-d-sdf",
         "technique.media-input.cubemap",
         "technique.media-input.mic-webcam",
         "technique.media-input.video",
@@ -71155,9 +71014,9 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
+        "technique.runtime.keyboard-mouse",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation",
@@ -71174,15 +71033,15 @@
           "input:cubemap",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mic|webcam|麦克风|摄像头",
           "hash|random|rand (|随机",
-          "topic:procedural-noise"
+          "topic:procedural-noise",
+          "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "procedural-noise",
@@ -71410,8 +71269,8 @@
       "sequence": 789,
       "source_url": "https://www.shadertoy.com/view/tlcXWX",
       "document_path": "curation/deep-generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md",
-      "primary_visual_path": "visual.ui-game-education.font-text",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/字体_文字",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -71462,13 +71321,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.volume-resource",
-        "visual.ui-game-education.font-text"
+        "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 44,
         "matched_terms": [
-          "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -71579,6 +71438,7 @@
       "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
+        "technique.geometry.voxel-grid",
         "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
         "technique.postprocess.tonemapping",
@@ -71590,11 +71450,11 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/几何生成/体素_网格遍历",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
         "技术实现/后处理/色调映射",
@@ -71606,11 +71466,11 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
+        "technique.geometry.voxel-grid",
         "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
         "technique.postprocess.tonemapping",
@@ -71622,7 +71482,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "visual.ui-game-education.tutorial-reference"
       ],
@@ -71637,15 +71496,15 @@
           "topic:procedural-noise",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "antialias|AA|FXAA|抗锯齿",
           "topic:postprocessing",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "fbm|多层噪声|octave",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "input:texture"
+          "input:texture",
+          "topic:texture-media",
+          "hash|random|rand (|随机"
         ],
         "topics": [
           "shader-fundamentals",
@@ -72588,8 +72447,8 @@
       "sequence": 803,
       "source_url": "https://www.shadertoy.com/view/Mds3Rn",
       "document_path": "curation/deep-generated/shaders/Mds3Rn-The_road_to_Hell.md",
-      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.procedural-signal.fractal-folding",
@@ -72610,13 +72469,13 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
-        "visual.ui-game-education.tutorial-reference"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 44,
         "matched_terms": [
-          "教程|课件|技法图鉴|函数(图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -73618,8 +73477,6 @@
       "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
       "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
       "secondary_paths": [
-        "technique.geometry.analytic-intersection",
-        "technique.geometry.curve-segment",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
@@ -73628,16 +73485,16 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.path-tracing",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
-        "technique.runtime.volume-resource"
+        "technique.runtime.volume-resource",
+        "technique.state-simulation.fluid"
       ],
       "secondary_label_paths": [
-        "技术实现/几何生成/解析几何求交",
-        "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
@@ -73646,16 +73503,16 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖 Volume 资源",
+        "技术实现/状态与模拟/流体模拟"
       ],
       "all_paths": [
-        "technique.geometry.analytic-intersection",
-        "technique.geometry.curve-segment",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
@@ -73664,12 +73521,14 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.path-tracing",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.runtime.volume-resource",
+        "technique.state-simulation.fluid",
         "visual.cosmic-sci-fi.planet-moon"
       ],
       "confidence": 0.85,
@@ -73691,7 +73550,7 @@
           "topic:procedural-noise",
           "noise|simplex|perlin|value noise|噪声",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "video|视频"
+          "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪"
         ],
         "topics": [
           "procedural-noise",
@@ -74779,6 +74638,7 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
+        "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
@@ -74794,6 +74654,7 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
+        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
@@ -74809,6 +74670,7 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
+        "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
@@ -74837,6 +74699,7 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map ("
         ],
         "topics": [
+          "shader-fundamentals",
           "procedural-noise",
           "multi-pass-feedback",
           "simulation-fluid",
@@ -75270,8 +75133,8 @@
       "sequence": 832,
       "source_url": "https://www.shadertoy.com/view/DtscRf",
       "document_path": "curation/deep-generated/shaders/DtscRf-GM_Shaders_CRT.md",
-      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.media-input.mic-webcam",
         "technique.media-input.video",
@@ -75298,13 +75161,13 @@
         "technique.postprocess.crt-glitch-scanline",
         "technique.runtime.complete-preview",
         "technique.state-simulation.multi-pass",
-        "visual.ui-game-education.tutorial-reference"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 44,
         "matched_terms": [
-          "教程|课件|技法图鉴|函数(图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "RGB shift|chromatic|色散|色差",
@@ -75516,11 +75379,11 @@
         "technique.runtime.keyboard-mouse",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -75619,11 +75482,11 @@
         "technique.runtime.keyboard-mouse",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "topic:path-tracing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -76004,11 +75867,11 @@
         "technique.runtime.complete-preview",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
@@ -76437,11 +76300,11 @@
         "technique.runtime.external-media",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -76576,8 +76439,8 @@
       "sequence": 847,
       "source_url": "https://www.shadertoy.com/view/Msc3z8",
       "document_path": "curation/deep-generated/shaders/Msc3z8-Shadering_Chameleon_V2.0.md",
-      "primary_visual_path": "visual.organic-character.skeleton-motion",
-      "primary_visual_label_path": "主分类/生物与角色/骨骼_动作_程序角色",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -76607,13 +76470,13 @@
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
-        "visual.organic-character.skeleton-motion"
+        "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 44,
         "matched_terms": [
-          "骨骼|动作|舞蹈|mocap|skeleton|bone|animation|humanimation|dance",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "RGB shift|chromatic|色散|色差",
           "topic:postprocessing",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -76866,7 +76729,6 @@
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
@@ -76879,7 +76741,6 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
@@ -76892,7 +76753,6 @@
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.particles",
         "visual.organic-character.skeleton-motion"
       ],
@@ -76907,12 +76767,11 @@
           "topic:procedural-noise",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "fbm|多层噪声|octave",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "hash|random|rand (|随机",
           "noise|simplex|perlin|value noise|噪声"
         ],
@@ -77821,8 +77680,8 @@
       "sequence": 860,
       "source_url": "https://www.shadertoy.com/view/XtK3W3",
       "document_path": "curation/deep-generated/shaders/XtK3W3-Video_Glitch.md",
-      "primary_visual_path": "visual.organic-character.human-face",
-      "primary_visual_label_path": "主分类/生物与角色/人物_人脸",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.media-input.texture-sampling",
         "technique.media-input.video",
@@ -77855,13 +77714,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
-        "visual.organic-character.human-face"
+        "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.82,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 44,
         "matched_terms": [
-          "人物|人脸|人头|human|person|face|head|portrait|girl|boy",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "input:video",
           "video|视频",
           "RGB shift|chromatic|色散|色差",
@@ -78001,8 +77860,7 @@
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid"
+        "technique.state-simulation.feedback-buffer"
       ],
       "secondary_label_paths": [
         "技术实现/音视频与输入/纹理采样",
@@ -78012,8 +77870,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/状态与模拟/反馈 Buffer"
       ],
       "all_paths": [
         "technique.media-input.texture-sampling",
@@ -78024,7 +77881,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "visual.organic-character.skeleton-motion"
       ],
       "confidence": 0.88,
@@ -78036,8 +77892,6 @@
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "noise|simplex|perlin|value noise|噪声",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -79901,7 +79755,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.volume-resource",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
@@ -79914,7 +79767,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
@@ -79927,7 +79779,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.volume-resource",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.particles",
         "visual.cosmic-sci-fi.nebula"
       ],
@@ -79938,13 +79789,12 @@
           "星云|nebula",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture",
@@ -81452,8 +81302,8 @@
       "sequence": 899,
       "source_url": "https://www.shadertoy.com/view/tt3yR2",
       "document_path": "curation/deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md",
-      "primary_visual_path": "visual.postprocess-media.crt-vhs-glitch",
-      "primary_visual_label_path": "主分类/图像后处理/CRT_VHS_故障艺术",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.curve-segment",
@@ -81498,13 +81348,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.multi-pass",
-        "visual.postprocess-media.crt-vhs-glitch"
+        "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 44,
         "matched_terms": [
-          "CRT|VHS|VCR|故障|glitch|scanline|old screen|rgb shift",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
@@ -82427,8 +82277,7 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
-        "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid"
+        "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
@@ -82439,8 +82288,7 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
@@ -82452,7 +82300,6 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid",
         "visual.ui-game-education.interaction-demo"
       ],
       "confidence": 0.66,
@@ -82462,8 +82309,6 @@
           "交互演示|interactive|keyboard|mouse|input",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "antialias|AA|FXAA|抗锯齿",
           "topic:postprocessing",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -82569,6 +82414,8 @@
           "河流|湖泊|湖水|river|lake|stream",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
+          "input:texture",
+          "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
           "bloom|glow|辉光|光晕",
@@ -82579,8 +82426,6 @@
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "input:texture",
-          "topic:texture-media",
           "hash|random|rand (|随机"
         ],
         "topics": [
@@ -83960,7 +83805,6 @@
       "primary_visual_path": "visual.material-object.architecture-city-interior",
       "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
       "secondary_paths": [
-        "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
         "technique.postprocess.bloom-glow",
@@ -83975,10 +83819,10 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
+        "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
         "技术实现/后处理/Bloom_Glow",
@@ -83993,10 +83837,10 @@
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
-        "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
         "technique.postprocess.bloom-glow",
@@ -84011,6 +83855,7 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
+        "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
@@ -85645,8 +85490,7 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid"
+        "technique.state-simulation.feedback-buffer"
       ],
       "secondary_label_paths": [
         "技术实现/音视频与输入/纹理采样",
@@ -85654,8 +85498,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/状态与模拟/反馈 Buffer"
       ],
       "all_paths": [
         "technique.media-input.texture-sampling",
@@ -85664,7 +85507,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "visual.postprocess-media.watercolor-sketch-stylization"
       ],
       "confidence": 0.74,
@@ -85676,8 +85518,6 @@
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "noise|simplex|perlin|value noise|噪声",
@@ -86399,8 +86239,8 @@
       "sequence": 952,
       "source_url": "https://www.shadertoy.com/view/mtKGDw",
       "document_path": "curation/deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md",
-      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -86430,13 +86270,13 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.multi-pass",
-        "visual.ui-game-education.tutorial-reference"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 44,
         "matched_terms": [
-          "教程|课件|技法图鉴|函数(图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:texture",
@@ -87744,6 +87584,7 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.texture-sampling",
+        "technique.media-input.video",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
@@ -87753,7 +87594,6 @@
         "technique.runtime.visual-only",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation"
@@ -87762,6 +87602,7 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/纹理采样",
+        "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
@@ -87771,7 +87612,6 @@
         "技术实现/运行能力/仅视觉预览",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
@@ -87780,6 +87620,7 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.texture-sampling",
+        "technique.media-input.video",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
@@ -87789,7 +87630,6 @@
         "technique.runtime.visual-only",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation",
@@ -87806,15 +87646,15 @@
           "keyboard|键盘",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
+          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
+          "topic:raymarching-sdf"
         ],
         "topics": [
           "shader-fundamentals",
@@ -88988,8 +88828,8 @@
       "sequence": 978,
       "source_url": "https://www.shadertoy.com/view/NsdXzf",
       "document_path": "curation/deep-generated/shaders/NsdXzf-Torus_Hive.md",
-      "primary_visual_path": "visual.organic-character.skeleton-motion",
-      "primary_visual_label_path": "主分类/生物与角色/骨骼_动作_程序角色",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.bloom-glow",
@@ -89016,13 +88856,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.organic-character.skeleton-motion"
+        "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 44,
         "matched_terms": [
-          "骨骼|动作|舞蹈|mocap|skeleton|bone|animation|humanimation|dance",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "bloom|glow|辉光|光晕",
@@ -89104,11 +88944,11 @@
         "technique.runtime.external-media",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "bloom|glow|辉光|光晕",
           "topic:postprocessing",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -89215,11 +89055,11 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "cubemap|环境贴图",
@@ -89457,12 +89297,12 @@
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation"
@@ -89474,12 +89314,12 @@
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
@@ -89491,12 +89331,12 @@
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation",
@@ -89513,15 +89353,15 @@
           "keyboard|键盘",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
-          "mouse|iMouse|鼠标"
+          "mouse|iMouse|鼠标",
+          "topic:interaction-game-ui"
         ],
         "topics": [
           "shader-fundamentals",
@@ -90053,7 +89893,6 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles"
       ],
@@ -90067,7 +89906,6 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
       ],
@@ -90081,7 +89919,6 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "visual.nature.water.river-lake"
@@ -90095,17 +89932,17 @@
           "topic:fractal-folding",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "particle|particles|粒子",
+          "topic:simulation-fluid",
           "buffer [a-d]|multipass|多 pass",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "cubemap|环境贴图",
-          "video|视频"
+          "video|视频",
+          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射"
         ],
         "topics": [
           "shader-fundamentals",

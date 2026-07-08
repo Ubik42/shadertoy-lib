@@ -67,7 +67,7 @@
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/渲染与材质/体积渲染 | 34 |
-| 技术实现/几何生成/SDF_Raymarching | 32 |
+| 技术实现/几何生成/SDF_Raymarching | 33 |
 | 技术实现/运行能力/可完整预览 | 31 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 30 |
 | 技术实现/运行能力/依赖外部媒体 | 28 |
@@ -227,7 +227,7 @@ Buffer A 是核心，接近 1800 行。它声明自己是 Kerr-Newman 时空实�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：5 / 参考，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_orbital_atmosphere_camera_paths）
-- 技术标签：云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、曲线_线段距离、键盘、鼠标、纹理采样
+- 技术标签：云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、键盘、鼠标、纹理采样、视频输入、分形_空间折叠
 - Pass/Input：pass image 1；input keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
@@ -1247,7 +1247,7 @@ code-golf 场景常把“噪声 + gyroid + 反比分母”压成一行来生成�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、纹理采样、fBM_多层噪声
+- 技术标签：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、纹理采样、视频输入
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
@@ -1361,7 +1361,7 @@ Image pass 加一个 Sound pass。Image 里有两套求交：球体用解析 shp
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fractal_galaxy_energy_accumulation）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制、分形_空间折叠、体积渲染、可完整预览、依赖外部媒体、多 Pass 管线、时间累积
+- 技术标签：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制、SDF_Raymarching、分形_空间折叠、体积渲染、可完整预览、依赖外部媒体、多 Pass 管线
 - Pass/Input：pass buffer 1，image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -1384,7 +1384,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 
 **对照阅读**
 
-#38 Simplicity Galaxy / 音乐响应的分形星云 shader、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#733 Warp Speed 2 / 太空、星云或天体视觉效果、#916 Night's Backbone / 纯程序化银河生成样本
+#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#733 Warp Speed 2 / 太空、星云或天体视觉效果、#38 Simplicity Galaxy / 音乐响应的分形星云 shader、#916 Night's Backbone / 纯程序化银河生成样本
 
 **边界与注意**
 

@@ -7,7 +7,7 @@ author: FabriceNeyret2
 source_url: https://www.shadertoy.com/view/ssjyWc
 local_folder: assets/love-top-1000/000513-ssjyWc-Lover_2
 render_sample: artifacts/render-samples/ssjyWc-Lover_2.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_generative_line_feedback
 ```
 
 ## 视觉判断
@@ -45,3 +45,13 @@ Common 定义 texture 访问宏 `A/B/C/D`、高斯核 `G1/G2`、`heart` 目标�
 - 资源判断：没有模型、贴图或外部音频；核心依赖是多帧 feedback 和 keyboard 输入。没有按空格时也会在首帧初始化，但交互 reset 是分析复现的重要能力。
 - 当前预览问题：静帧可信但只代表某个迭代状态；需要 settle 帧数和 reset 时刻记录，否则不同运行会有形态差异。
 - 后续排查动作：导出 reset 后 1/60/300 帧演化序列；知识库拆“feedback point-chain relaxation”“nearest-point buffer line rendering”“keyboard reset for generative state shaders”三个条目。
+
+## 质量审计记录
+
+复查日期：2026-07-08
+
+- 分类结论：归入“生成式点链反馈 / 曲线松弛 / 最近点线稿渲染 / 键盘 reset”。它不是流体材质案例；多 buffer 的价值在于把一组点持续迭代成一笔画结构，再把点链投影为线宽和亮度场。
+- 源码证据：Buffer A 在首帧或 `keyClick(32)` 时重置点列，随后读取相邻 A texel、D buffer 和 `heart`/noise 梯度更新位置；这说明视觉主体来自状态迭代，而不是一次性解析曲线。Buffer B 在局部窗口里搜索最近点和线段，把距离信息写成可显示的线稿场。
+- 扩散链路：Buffer C/D 用 `G1` 做横向与纵向扩散混合，让离散点链转成连续、柔和的白线。Image pass 只取 `B(U).z`，最终黑底白线来自中间 buffer 的状态场。
+- 预览状态：本地 render sample 与缩略图一致，能代表作品；但不同 settle 帧数会改变曲线纠缠程度，教学截图最好记录 reset 后帧号。
+- 教学拆法：先看 Buffer A 的点列如何从随机/目标场收敛，再看 Buffer B 的最近线段查询，最后看 C/D 如何把离散距离场变成屏幕上的一笔画。

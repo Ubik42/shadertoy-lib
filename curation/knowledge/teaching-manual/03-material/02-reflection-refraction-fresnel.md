@@ -539,7 +539,7 @@ Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF 
 
 **对照阅读**
 
-#686 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现、#149 Spout / 折射水柱 raymarch 实验、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#23 Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader
+#149 Spout / 折射水柱 raymarch 实验、#686 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#23 Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader
 
 **边界与注意**
 
@@ -1258,7 +1258,7 @@ Buffer A 是主要三维渲染 pass，包含 opIcosahedron、map、trace、softS
 
 **对照阅读**
 
-#193 Traced Tunnel / 粗糙反射方形隧道 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#70 Let's self reflect / 多面体镜盒 shader
+#193 Traced Tunnel / 粗糙反射方形隧道 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#8 Heartfelt / 屏幕空间雨窗 shader
 
 **边界与注意**
 
@@ -1675,7 +1675,7 @@ DragonBall 是一个极简透明橙色球 SDF shader。它用 32 步 sphere trac
 
 **对照阅读**
 
-#668 Crystal Drops / 多 pass 透明液滴光学 shader、#114 Abstract Glassy Field / 发热玻璃 blob 通道、#8 Heartfelt / 屏幕空间雨窗 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader
+#668 Crystal Drops / 多 pass 透明液滴光学 shader、#8 Heartfelt / 屏幕空间雨窗 shader、#114 Abstract Glassy Field / 发热玻璃 blob 通道、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader
 
 **边界与注意**
 

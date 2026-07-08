@@ -76,7 +76,7 @@
 | 技术实现/状态与模拟/多 Pass 管线 | 8 |
 | 技术实现/渲染与材质/路径追踪 | 7 |
 | 技术实现/状态与模拟/时间累积 | 7 |
-| 技术实现/程序信号/Hash_随机 | 5 |
+| 技术实现/程序信号/Hash_随机 | 6 |
 
 ## 技术簇与合并阅读
 
@@ -240,7 +240,7 @@
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_screen_space_horizon_gi）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、键盘、麦克风_摄像头、鼠标、色调映射、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、键盘、麦克风_摄像头、鼠标、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 12，keyboard 1；预览 视觉可预览
 
 **为什么读它**

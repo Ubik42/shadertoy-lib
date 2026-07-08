@@ -73,11 +73,11 @@
 | 技术实现/运行能力/依赖外部媒体 | 17 |
 | 技术实现/渲染与材质/法线_阴影_AO | 16 |
 | 技术实现/程序信号/分形_空间折叠 | 14 |
+| 技术实现/后处理/Bloom_Glow | 13 |
 | 技术实现/状态与模拟/反馈 Buffer | 13 |
 | 技术实现/程序信号/Hash_随机 | 12 |
-| 技术实现/后处理/Bloom_Glow | 12 |
+| 技术实现/后处理/色调映射 | 10 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 10 |
-| 技术实现/音视频与输入/纹理采样 | 10 |
 
 ## 技术簇与合并阅读
 
@@ -325,7 +325,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...
+#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader
 
 **边界与注意**
 
@@ -363,7 +363,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader
+#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader
 
 **边界与注意**
 
@@ -378,7 +378,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：5 / 封顶，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1，musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -416,7 +416,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：5 / 封顶，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_pc4k_timeline_madtracing_deep）
-- 技术标签：大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、地形、山谷、沙漠与自然场景、SDF_Raymarching、音乐 FFT、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、地形、山谷、沙漠与自然场景、SDF_Raymarching、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -553,7 +553,7 @@ livecoding shader 往往用少数短函数承担多种形态，读时要按距�
 
 **对照阅读**
 
-#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader
+#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...
 
 **边界与注意**
 
@@ -741,7 +741,7 @@ Image pass 引入 music 输入，但主图像代码主要使用 iTime、BPM 修�
 
 **对照阅读**
 
-#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader
+#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader
 
 **边界与注意**
 

@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/MsGSRd
 local_folder: assets/love-top-1000/000623-MsGSRd-spilled
 thumbnail: assets/love-top-1000/000623-MsGSRd-spilled/thumbnail.jpg
 render_sample: artifacts/render-samples/MsGSRd-spilled.png
-deep_status: reviewed_visual_and_code_rotational_feedback_fluid
+deep_status: reviewed_visual_and_code_rotational_feedback_fluid_init_limited
 draft_source: curation/generated/shaders/MsGSRd-spilled.md
 ```
 
@@ -74,3 +74,13 @@ Image pass 很短，但决定了“液体表面”的观感。`getVal` 读取 Bu
 - 源码关键点：`RotNum=5`、`getRot` 环形旋度采样、`randS` 每帧随机角、20 层尺度翻倍、`iFrame<=4 || KEY_I>0.5` 初始化、`getGrad` 伪法线。
 - 资源判断：没有模型资源；外部纹理用于初始化/噪声，视觉主体来自反馈模拟和着色。
 - 后续可扩展笔记：拆成“旋度驱动 self-advection”“反馈 shader 初始化策略”“标量场法线与湿润高光”三个教学条目。
+
+## 质量审计记录
+
+复查日期：2026-07-08
+
+- 分类结论：归入“旋度驱动 feedback fluid / self-advection / 初始化纹理 / 高度场湿润高光”。不归入体积渲染或真实 Navier-Stokes；它是 2D 反馈场加表面着色，不是沿射线积分的 volume。
+- 源码证据：Buffer A 的 `RotNum=5`、`getRot`、20 层尺度翻倍和 `randS` 随机角度构成旋度估计；`texture(iChannel0, fract((pos+v*vec2(-1,1)*2.0)/Res.xy))` 是反向回采 self-advection；`iFrame<=4 || KEY_I>0.5` 决定从 `iChannel2` 初始化状态。
+- 着色证据：Image pass 的 `getVal/getGrad` 把 Buffer A 颜色长度当标量高度，再用 `vec3(getGrad(...),150.0)` 构造法线，最后叠加强 specular。缩略图中的黏稠玻璃胶质感主要来自这层高光。
+- 预览状态：当前本地 render sample 是纯深蓝空状态，和缩略图差异很大，说明初始化或 settle 帧没有跑到位。因此保留 `init_limited` 状态；后续需要固定初始化帧、按 `I` 重置和长帧数序列。
+- 教学拆法：先直接看 Buffer A 状态，再开启 Image 高光；这样能分清“反馈模拟负责卷曲纹理”，“梯度法线负责湿润材质”。这是反馈流体近似教学，不是物理流体课程。

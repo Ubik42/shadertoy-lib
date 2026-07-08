@@ -1,7 +1,7 @@
 # Audio / Sound
 
 - Topic ID: `audio-sound`
-- Indexed shaders: 104
+- Indexed shaders: 102
 - Query: `npm run knowledge:query -- --topic=audio-sound --limit=12`
 
 ## Learning Use
@@ -37,8 +37,6 @@ Sound pass、GPU 合成音乐、频谱输入和音画同步。
 | sound - acid jam | 完整的 Shadertoy Sound pass acid t... | `ldfSW2` | srtuss | 336 | [doc](../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) | 一个完整的 Shadertoy Sound pass acid techno 小合成器。Sound 端用纯 GLSL 生成 303 风格低音线、909 倾向底鼓、开镲、噪声特效和带 echo 的高音线；Image 端用 SDF 按钮、旋钮、电路线和点阵示波器画出同步的硬件面板。它展示了 Sha... |
 | Trailing the Twinkling Tunnel .. | 极简 gyroid 隧道 audiovis shader | `WfcGWj` | mrange | 335 | [doc](../../deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md) | 一个极简 gyroid 隧道 audiovis shader。Image pass 用紧凑的距离函数 raymarch 周期性曲面，并通过深度扭转、镜像反射、暖色调光照和雾化做出发光洞穴隧道；Sound pass 用短小表达式补上同步音轨。 |
 | Sphere Gears | 高度优化的球面齿轮 SDF shader | `tt2XzG` | iq | 295 | [doc](../../deep-generated/shaders/tt2XzG-Sphere_Gears.md) | 一个高度优化的球面齿轮 SDF shader：单个齿轮由环、齿、球壳切片、支架和轴组合而成，整个齿轮球通过对称坐标变换只评估少数代表齿轮，再用 bounding sphere、AO、soft shadow、金属高光和程序音效做成完整机械演示。 |
-| [SH16C] Voxel Game | 在 Shadertoy 多 pass 中运行的微型 Minec... | `MtcGDH` | fb39ca4 | 289 | [doc](../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) | 一个在 Shadertoy 多 pass 中运行的微型 Minecraft-like 体素引擎。Buffer A 保存玩家输入、物理和选择状态，Buffer B 在二维反馈纹理里生成和维护三维 voxel 世界与光照，Buffer C 生成方块纹理图集，Buffer D 用 DDA rayca... |
-| Then and Before - PC4k by Altair | PC 4k intro 式的灰阶多场景 madtracing... | `3ddGzn` | KK | 275 | [doc](../../deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) | 一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 map 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 Voronoi 破坏，再用 forward marchi... |
 | Circuits | 短小的 2D 分形线路 shader | `XlX3Rj` | Kali | 264 | [doc](../../deep-generated/shaders/XlX3Rj-Circuits.md) | 一个短小的 2D 分形线路 shader。它用反复的 abs/inversion 迭代生成细线网络和圆形节点，再把图案投影到弯曲视角中，并通过多重采样、纹理配色和音频响应做出电路板式发光纹样。 |
 | [SH16B] WIP: Warp Tunnel | 音乐驱动的太空 warp tunnel shader | `XtdGR7` | stubbe | 259 | [doc](../../deep-generated/shaders/XtdGR7-_SH16B_WIP_Warp_Tunnel.md) | 一个音乐驱动的太空 warp tunnel shader。它用随 z 摆动的隧道中心和音频 FFT 调制半径，把三臂角向波纹渲染成紫金色液态管壁，并叠加星云背景、行星反射和镜头 flare。 |
 | Power (Chainsaw Man) | 用 2D SDF 分层绘制的 Power 角色肖像 shader | `cljGR3` | panna_pudi | 257 | [doc](../../deep-generated/shaders/cljGR3-Power_Chainsaw_Man_.md) | 一个用 2D SDF 分层绘制的 Power 角色肖像 shader。它把动漫头像拆成头发、脸、嘴、牙齿、身体和液滴等矢量层，通过 Bezier 距离场、遮罩和 alpha 合成还原粗黑描边的手绘插画效果。 |
@@ -66,3 +64,5 @@ Sound pass、GPU 合成音乐、频谱输入和音画同步。
 | [NV15] Impact | 包含自生成音频的行星撞击短片 | `ltj3zR` | cabbibo | 196 | [doc](../../deep-generated/shaders/ltj3zR-_NV15_Impact.md) | 一个包含自生成音频的行星撞击短片。视觉上用 SDF 行星、小行星轨道、体积 corona、星云噪声和手写像素标题表现从宁静到撞击的过程；声音 pass 用合成 chime、bass、和弦与噪声爆炸同步构成完整的音画循环。 |
 | E1M1 - Hangar | 用 GLSL 复刻 Doom E1M1 起始房间的 shader | `lsSXzD` | P_Malin | 195 | [doc](../../deep-generated/shaders/lsSXzD-E1M1_-_Hangar.md) | 一个用 GLSL 复刻 Doom E1M1 起始房间的 shader。它把关卡拆成 sector、墙面、地板、sprite 和相机控制，并额外用 sound pass 合成音乐，适合作为“在片元着色器里重建老游戏场景和交互”的复杂案例。 |
 | Hexagone | 音频反应的六角线网 shader | `wsl3WB` | BigWIngs | 192 | [doc](../../deep-generated/shaders/wsl3WB-Hexagone.md) | 一个音频反应的六角线网 shader。它用六角坐标系生成 cell-local 距离场，通过 XOR 组合多组邻近六角，再把音频和时间映射到层级缩放、旋转、颜色和亮度，得到迷幻发光网格。 |
+| [SH16C] Contra | 这是一个把 Contra 横版动作游戏压进 Shadertoy... | `XltGDr` | knarkowicz | 189 | [doc](../../deep-generated/shaders/XltGDr-_SH16C_Contra.md) | 这是一个把 Contra 横版动作游戏压进 Shadertoy 的多 pass 作品。它用 Buffer A 的固定像素保存玩家、敌人、子弹、Boss、桥和关卡状态，用 keyboard 驱动移动、跳跃、趴下、潜水和射击，用三个渲染 buffer 分层绘制背景、角色、特效和 UI，最后在 Im... |
+| 4D Beats | 音频同步的 4D 网格发光 shader | `tfK3Dy` | mrange | 187 | [doc](../../deep-generated/shaders/tfK3Dy-4D_Beats.md) | 一个音频同步的 4D 网格发光 shader。它用 BPM 驱动时间相位，在反演折叠空间里累积球点、圆环和轴线 glow，生成随节拍展开的对称能量结构。 |

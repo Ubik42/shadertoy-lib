@@ -68,16 +68,16 @@
 |---|---:|
 | 技术实现/状态与模拟/多 Pass 管线 | 58 |
 | 技术实现/状态与模拟/反馈 Buffer | 58 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 45 |
-| 技术实现/状态与模拟/流体模拟 | 45 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 46 |
 | 技术实现/运行能力/可完整预览 | 41 |
 | 技术实现/运行能力/依赖外部媒体 | 36 |
 | 技术实现/音视频与输入/鼠标 | 34 |
-| 技术实现/状态与模拟/粒子系统 | 32 |
-| 技术实现/程序信号/Hash_随机 | 30 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 30 |
-| 技术实现/渲染与材质/体积渲染 | 30 |
-| 技术实现/几何生成/SDF_Raymarching | 28 |
+| 技术实现/状态与模拟/粒子系统 | 33 |
+| 技术实现/程序信号/Hash_随机 | 31 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 31 |
+| 技术实现/渲染与材质/体积渲染 | 29 |
+| 技术实现/几何生成/SDF_Raymarching | 27 |
+| 技术实现/渲染与材质/法线_阴影_AO | 27 |
 
 ## 技术簇与合并阅读
 
@@ -85,7 +85,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（51）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/状态与模拟/多 Pass 管线、技术实现/状态与模拟/反馈 Buffer、技术实现/运行能力/可完整预览。 本章目标仍然是：学习如何把状态压进纹理，在 GPU 上推进动态系统。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/状态与模拟/多 Pass 管线、技术实现/状态与模拟/反馈 Buffer、技术实现/运行能力/依赖键盘_鼠标交互。 本章目标仍然是：学习如何把状态压进纹理，在 GPU 上推进动态系统。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -98,7 +98,7 @@
 
 ### 水体与海面（4）
 
-合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/状态与模拟/多 Pass 管线、技术实现/状态与模拟/反馈 Buffer。 本章目标仍然是：学习如何把状态压进纹理，在 GPU 上推进动态系统。
+合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览、技术实现/状态与模拟/多 Pass 管线。 本章目标仍然是：学习如何把状态压进纹理，在 GPU 上推进动态系统。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -116,7 +116,7 @@
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 封顶，优先级 98
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_global_ecology_simulation）
-- 技术标签：星空、星云、行星与宇宙尺度、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、云、雾、烟与体积积分、SDF_Raymarching、键盘、鼠标、Bloom_Glow
+- 技术标签：星空、星云、行星与宇宙尺度、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、云、雾、烟与体积积分、键盘、鼠标、Bloom_Glow、色调映射
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 15，keyboard 2，musicstream 1；预览 视觉可预览
 
 **为什么读它**
@@ -458,7 +458,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、鼠标、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、依赖键盘_鼠标交互、反馈 Buffer、流体模拟
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、鼠标、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、依赖键盘_鼠标交互、反馈 Buffer、多 Pass 管线
 - Pass/Input：pass buffer 4，image 1；input buffer 9；预览 完整可预览
 
 **为什么读它**
@@ -519,7 +519,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 
 **对照阅读**
 
-#855 The Chaos Factory / 太空、星云或天体视觉效果、#54 Lover 2 / 多 buffer 的生成式一笔画曲线 shader、#917 3D Water Box / 程序化水体或海面效果、#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...
+#855 The Chaos Factory / 太空、星云或天体视觉效果、#917 3D Water Box / 程序化水体或海面效果、#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#202 Viscous Fingering / 流体感连续元胞自动机 shader
 
 **边界与注意**
 
@@ -934,7 +934,7 @@ Fluid solver 是一个压缩到单 buffer 的流体模拟参考。它不追求�
 
 **对照阅读**
 
-#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#108 Suture Fluid / 二维反馈状态场的假流体系统、#541 Curling Smoke / curl noise 反馈烟雾 shader、#99 Rock-Paper-Scissor-4D / 四通道循环反应扩散反馈系统
+#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#108 Suture Fluid / 二维反馈状态场的假流体系统、#264 Fluid Mosaic / 流体驱动的自修复 Voronoi 粒子 shader、#541 Curling Smoke / curl noise 反馈烟雾 shader
 
 **边界与注意**
 
@@ -987,7 +987,7 @@ Buffer A 存储 1-bit 海陆地图，数据由压缩位图和调色板解码。B
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fluid_voronoi_mosaic_deep）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、曲线_线段距离、鼠标、音乐 FFT、Voronoi_Cellular、依赖音频
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、曲线_线段距离、鼠标、音乐 FFT、纹理采样、Voronoi_Cellular
 - Pass/Input：pass buffer 4，image 1；input buffer 12，musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -1010,7 +1010,7 @@ Buffer A 存储 1-bit 海陆地图，数据由压缩位图和调色板解码。B
 
 **对照阅读**
 
-#99 Rock-Paper-Scissor-4D / 四通道循环反应扩散反馈系统、#108 Suture Fluid / 二维反馈状态场的假流体系统、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#964 Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机
+#99 Rock-Paper-Scissor-4D / 四通道循环反应扩散反馈系统、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#108 Suture Fluid / 二维反馈状态场的假流体系统、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader
 
 **边界与注意**
 
@@ -1403,7 +1403,7 @@ Lava blaster 是一个流体、烟雾或粒子类动态效果。代码结构属�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_conservative_sph_like_fluid_musicstream_metadata）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、Cubemap、麦克风_摄像头、视频输入、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、2D SDF 图形、Cubemap、麦克风_摄像头、视频输入、Hash_随机
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，cubemap 1，musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -1630,7 +1630,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、高度场追踪：海面、地形与单值表面、SDF_Raymarching、麦克风_摄像头、鼠标、纹理采样、视频输入
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、高度场追踪：海面、地形与单值表面、高度场追踪、SDF_Raymarching、麦克风_摄像头、鼠标、纹理采样
 - Pass/Input：pass buffer 2，image 1；input buffer 5，video 1；预览 完整可预览
 
 **为什么读它**
@@ -1729,7 +1729,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#108 Suture Fluid / 二维反馈状态场的假流体系统、#964 Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机、#264 Fluid Mosaic / 流体驱动的自修复 Voronoi 粒子 shader
+#264 Fluid Mosaic / 流体驱动的自修复 Voronoi 粒子 shader、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#108 Suture Fluid / 二维反馈状态场的假流体系统、#964 Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机
 
 **边界与注意**
 
@@ -1782,7 +1782,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、键盘、纹理采样、视频输入、fBM_多层噪声、Value_Perlin_Simplex 噪声
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、键盘、纹理采样、视频输入、fBM_多层噪声
 - Pass/Input：pass buffer 2，image 1；input buffer 4，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -2010,7 +2010,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、鼠标、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、鼠标、视频输入、fBM_多层噪声、Hash_随机
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 6，keyboard 2；预览 视觉可预览
 
 **为什么读它**
@@ -2109,7 +2109,7 @@ FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 mul
 
 **对照阅读**
 
-#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#964 Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机、#541 Curling Smoke / curl noise 反馈烟雾 shader、#99 Rock-Paper-Scissor-4D / 四通道循环反应扩散反馈系统
+#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#964 Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机、#541 Curling Smoke / curl noise 反馈烟雾 shader、#264 Fluid Mosaic / 流体驱动的自修复 Voronoi 粒子 shader
 
 **边界与注意**
 
@@ -2124,7 +2124,7 @@ FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 mul
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、鼠标、Hash_随机、可完整预览、依赖键盘_鼠标交互、反馈 Buffer、流体模拟、多 Pass 管线
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、鼠标、Hash_随机、可完整预览、依赖键盘_鼠标交互、反馈 Buffer、多 Pass 管线
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -2237,8 +2237,8 @@ textureLod + mipmap 可以把同一局部 kernel 扩展成多尺度分析。；t
 - 深读：[doc](../../../deep-generated/shaders/MsGSRd-spilled.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 86
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_rotational_feedback_fluid）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、高度场追踪、键盘、麦克风_摄像头、纹理采样、Hash_随机、法线_阴影_AO
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_rotational_feedback_fluid_init_limited）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、高度场追踪、键盘、麦克风_摄像头、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -2275,7 +2275,7 @@ textureLod + mipmap 可以把同一局部 kernel 扩展成多尺度分析。；t
 - 深读：[doc](../../../deep-generated/shaders/WdVXWy-molten_bismuth.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 86
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_metallic_feedback_fluid_material）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、Cubemap、键盘、鼠标、纹理采样、Hash_随机、法线_阴影_AO
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，texture 2，cubemap 1，keyboard 1；预览 视觉可预览
 
@@ -2313,8 +2313,8 @@ textureLod + mipmap 可以把同一局部 kernel 扩展成多尺度分析。；t
 - 深读：[doc](../../../deep-generated/shaders/ssjyWc-Lover_2.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 84
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、键盘、麦克风_摄像头、Value_Perlin_Simplex 噪声、依赖外部媒体
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_generative_line_feedback）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、键盘、麦克风_摄像头、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 14，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -2337,7 +2337,7 @@ Common 定义 texture 访问宏 A/B/C/D、高斯核 G1/G2、heart 目标函数�
 
 **对照阅读**
 
-#855 The Chaos Factory / 太空、星云或天体视觉效果、#463 Lover / 用反馈 buffer 模拟纸面曲线被心形场约束的情人节 shader、#458 SmoothLife(L) / SmoothLife 连续细胞自动机实现、#108 Suture Fluid / 二维反馈状态场的假流体系统
+#463 Lover / 用反馈 buffer 模拟纸面曲线被心形场约束的情人节 shader、#855 The Chaos Factory / 太空、星云或天体视觉效果、#458 SmoothLife(L) / SmoothLife 连续细胞自动机实现、#190 Interactive Shoal of fish / 交互式二维鱼群 shader
 
 **边界与注意**
 

@@ -16,6 +16,22 @@
         "volumetric-clouds"
       ]
     },
+    "MsGSRd": {
+      "remove": [
+        "volumetric-clouds"
+      ]
+    },
+    "4dlyWX": {
+      "remove": [
+        "simulation-fluid"
+      ]
+    },
+    "ssjyWc": {
+      "remove": [
+        "lighting-materials",
+        "space-energy"
+      ]
+    },
     "dsGBzW": {
       "remove": [
         "path-tracing",
@@ -61,6 +77,11 @@
       ]
     },
     "MlVfDR": {
+      "remove": [
+        "volumetric-clouds"
+      ]
+    },
+    "WdVXWy": {
       "remove": [
         "volumetric-clouds"
       ]

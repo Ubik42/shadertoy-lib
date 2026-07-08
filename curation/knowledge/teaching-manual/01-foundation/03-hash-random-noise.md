@@ -896,7 +896,7 @@ Simplex noise 的核心是 skew lattice、选择 simplex 三角形、顶点梯�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：4 / 核心，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_feedback_simulation）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、抗锯齿、色调映射、Domain Warping
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机、法线、阴影、AO 与基础光照、SDF_Raymarching、体素_网格遍历、纹理采样、抗锯齿、色调映射
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
 **为什么读它**

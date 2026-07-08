@@ -107,7 +107,7 @@ const visualRules: Rule[] = [
   { path: 'visual.material-object.metal-pbr', topicBoosts: ['lighting-materials'], signals: terms([['金属|金属感|metal|metallic|\\bgold\\b|\\bsilver\\b', 24]]) },
   { path: 'visual.material-object.wax-skin-sss', signals: terms([['蜡质|皮肤|次表面|skin|wax', 30]]) },
   { path: 'visual.material-object.liquid-slime-gel', signals: terms([['液体|黏液|凝胶|\\bslime\\b|\\bgel\\b|\\bliquid\\b', 24]]) },
-  { path: 'visual.material-object.mechanical-device', signals: terms([['机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device', 24]]) },
+  { path: 'visual.material-object.mechanical-device', signals: terms([['机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device', 44]]) },
   { path: 'visual.material-object.architecture-city-interior', signals: terms([['建筑|城市|室内|走廊|房间|拱门|柱子|architecture|\\bcity\\b|building|\\broom\\b|corridor|temple|castle|\\barch(?:es)?\\b|pillar', 38]]) },
   { path: 'visual.organic-character.human-face', signals: terms([['人物|人脸|人头|\\bhuman\\b|\\bperson\\b|\\bface\\b|\\bhead\\b|portrait|\\bgirl\\b|\\bboy\\b', 26]]) },
   { path: 'visual.organic-character.creature-animal', signals: terms([['动物|怪物|生物角色|猫|蜗牛|creature|animal|dragon|fish|rabbit|fox|kitty|kitties|furball|snail', 26]]) },
@@ -240,9 +240,16 @@ function pathTracingMarkedNegative(text: string): boolean {
 
 function volumetricMarkedNegative(text: string): boolean {
   return [
-    /(?:不是|并非|非|not)[^。；\n]{0,30}(?:volumetric|clouds?|fog|mist|云|云雾|体积(?:渲染|云|雾|场|密度|散射))/i,
-    /(?:不是|并非|非|not)\s*(?:volumetric|volume\s+rendering|体积(?:渲染|云|雾|场|密度|散射))/i,
-    /(?:volumetric|volume\s+rendering|体积(?:渲染|云|雾|场|密度|散射))[^。；\n]{0,80}(?:不是|并非|非|not|误判)/i,
+    /(?:不是|并非|非|不归入|不属于|不应归入|不要归入|not)[^。；\n]{0,30}(?:volumetric|clouds?|fog|mist|云|云雾|体积(?:渲染|液体|云|雾|场|密度|散射))/i,
+    /(?:不是|并非|非|不归入|不属于|不应归入|不要归入|not)\s*(?:volumetric|volume\s+rendering|体积(?:渲染|液体|云|雾|场|密度|散射))/i,
+    /(?:volumetric|volume\s+rendering|体积(?:渲染|液体|云|雾|场|密度|散射))[^。；\n]{0,80}(?:不是|并非|非|不归入|不属于|不应归入|不要归入|not|误判)/i,
+  ].some((pattern) => pattern.test(text));
+}
+
+function fluidMarkedNegative(text: string): boolean {
+  return [
+    /(?:不是|并非|非|不归入|不属于|不应归入|不要归入|not)[^。；\n]{0,30}(?:fluid|流体)/i,
+    /(?:fluid|流体)[^。；\n]{0,80}(?:不是|并非|非|不归入|不属于|不应归入|不要归入|not|误判)/i,
   ].some((pattern) => pattern.test(text));
 }
 
@@ -292,6 +299,7 @@ function recordHaystack(record: KnowledgeRecord): string {
     ...(record.reusable_tips ?? []),
     ...(record.limitations ?? []),
     record.second_pass_review ?? '',
+    record.quality_audit ?? '',
     record.deep_status ?? '',
     ...(record.rights_flags ?? []),
     Object.keys(record.pass_types ?? {}).join(' '),
@@ -338,6 +346,12 @@ function scoreRule(rule: Rule, record: KnowledgeRecord, haystack: string, includ
     rule.path === 'technique.state-simulation.feedback-buffer'
     && !(record.topics ?? []).includes('multi-pass-feedback')
     && feedbackMarkedNegative(haystack)
+  ) {
+    return { path: rule.path, score: 0, matched_terms: [] };
+  }
+  if (
+    rule.path === 'technique.state-simulation.fluid'
+    && fluidMarkedNegative(haystack)
   ) {
     return { path: rule.path, score: 0, matched_terms: [] };
   }

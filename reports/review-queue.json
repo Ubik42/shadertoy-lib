@@ -5,264 +5,35 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 243,
+    "queued_count": 241,
     "p0": 0,
-    "p1": 14,
-    "p2": 229,
+    "p1": 10,
+    "p2": 231,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 37,
-    "needs_quality_audit": 240
+    "quality_audited": 41,
+    "needs_quality_audit": 236
   },
   "counts_by_category": {
-    "top-200-audit": 185,
-    "complex-technique": 159,
-    "multi-pass-feedback": 102,
+    "top-200-audit": 181,
+    "complex-technique": 155,
+    "multi-pass-feedback": 98,
     "media-runtime-audit": 44,
-    "preview-capability-gap": 43,
-    "interaction-audit": 42,
-    "preview-or-render-issue": 30,
+    "preview-capability-gap": 41,
+    "interaction-audit": 38,
+    "preview-or-render-issue": 32,
     "rights-risk-review": 6
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 14,
-    "P2": 229
+    "P1": 10,
+    "P2": 231
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 240,
-    "quality-audited": 3
+    "needs-quality-audit": 236,
+    "quality-audited": 5
   },
   "queue": [
-    {
-      "id": "MsGSRd",
-      "name": "spilled",
-      "zh_subtitle": "用反馈纹理做出的快速黏稠流体 shader",
-      "author": "flockaroo",
-      "likes": 623,
-      "sequence": 33,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 33).",
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MsGSRd",
-      "document_path": "curation/deep-generated/shaders/MsGSRd-spilled.md",
-      "local_folder": "assets/love-top-1000/000623-MsGSRd-spilled",
-      "render_sample": "artifacts/render-samples/MsGSRd-spilled.png",
-      "deep_status": "reviewed_visual_and_code_rotational_feedback_fluid",
-      "preview_capability": "visual-only",
-      "topics": [
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "ssjyWc",
-      "name": "Lover 2",
-      "zh_subtitle": "多 buffer 的生成式一笔画曲线 shader",
-      "author": "FabriceNeyret2",
-      "likes": 513,
-      "sequence": 54,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 54).",
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ssjyWc",
-      "document_path": "curation/deep-generated/shaders/ssjyWc-Lover_2.md",
-      "local_folder": "assets/love-top-1000/000513-ssjyWc-Lover_2",
-      "render_sample": "artifacts/render-samples/ssjyWc-Lover_2.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 14,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "WdVXWy",
-      "name": "molten bismuth",
-      "zh_subtitle": "自反馈的金属流体表面 shader",
-      "author": "flockaroo",
-      "likes": 469,
-      "sequence": 67,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 67).",
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WdVXWy",
-      "document_path": "curation/deep-generated/shaders/WdVXWy-molten_bismuth.md",
-      "local_folder": "assets/love-top-1000/000469-WdVXWy-molten_bismuth",
-      "render_sample": "artifacts/render-samples/WdVXWy-molten_bismuth.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "cubemap": 1,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "4dlyWX",
-      "name": "Meta CRT",
-      "zh_subtitle": "把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...",
-      "author": "P_Malin",
-      "likes": 400,
-      "sequence": 95,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 95).",
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dlyWX",
-      "document_path": "curation/deep-generated/shaders/4dlyWX-Meta_CRT.md",
-      "local_folder": "assets/love-top-1000/000400-4dlyWX-Meta_CRT",
-      "render_sample": "artifacts/render-samples/4dlyWX-Meta_CRT.png",
-      "deep_status": "reviewed_visual_and_code_crt_screen_pipeline",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 6,
-        "cubemap": 2,
-        "keyboard": 2,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "XddSRX",
       "name": "Suture Fluid",
@@ -2672,6 +2443,110 @@
       "review_state": "needs-quality-audit"
     },
     {
+      "id": "MsGSRd",
+      "name": "spilled",
+      "zh_subtitle": "用反馈纹理做出的快速黏稠流体 shader",
+      "author": "flockaroo",
+      "likes": 623,
+      "sequence": 33,
+      "priority": "P2",
+      "score": 29,
+      "categories": [
+        "preview-capability-gap",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_visual_and_code_rotational_feedback_fluid_init_limited.",
+        "Preview capability is visual-only."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MsGSRd",
+      "document_path": "curation/deep-generated/shaders/MsGSRd-spilled.md",
+      "local_folder": "assets/love-top-1000/000623-MsGSRd-spilled",
+      "render_sample": "artifacts/render-samples/MsGSRd-spilled.png",
+      "deep_status": "reviewed_visual_and_code_rotational_feedback_fluid_init_limited",
+      "preview_capability": "visual-only",
+      "topics": [
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true,
+      "quality_audited": true,
+      "review_state": "quality-audited"
+    },
+    {
+      "id": "4dlyWX",
+      "name": "Meta CRT",
+      "zh_subtitle": "把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...",
+      "author": "P_Malin",
+      "likes": 400,
+      "sequence": 95,
+      "priority": "P2",
+      "score": 29,
+      "categories": [
+        "preview-capability-gap",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_visual_and_code_crt_screen_pipeline_preview_issue.",
+        "Preview capability is visual-only."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dlyWX",
+      "document_path": "curation/deep-generated/shaders/4dlyWX-Meta_CRT.md",
+      "local_folder": "assets/love-top-1000/000400-4dlyWX-Meta_CRT",
+      "render_sample": "artifacts/render-samples/4dlyWX-Meta_CRT.png",
+      "deep_status": "reviewed_visual_and_code_crt_screen_pipeline_preview_issue",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "cubemap": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 6,
+        "cubemap": 2,
+        "keyboard": 2,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true,
+      "quality_audited": true,
+      "review_state": "quality-audited"
+    },
+    {
       "id": "lsVXRh",
       "name": "Lightsaber Duel",
       "zh_subtitle": "程序动画光剑对决 shader",
@@ -2793,6 +2668,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "volumetric-clouds",
         "lighting-materials",
         "multi-pass-feedback",
         "interaction-game-ui"
@@ -7697,6 +7573,7 @@
       "topics": [
         "shader-fundamentals",
         "procedural-noise",
+        "volumetric-clouds",
         "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",

@@ -69,7 +69,7 @@
 | 技术实现/运行能力/可完整预览 | 28 |
 | 技术实现/运行能力/依赖音频 | 26 |
 | 技术实现/运行能力/依赖外部媒体 | 22 |
-| 技术实现/音视频与输入/纹理采样 | 18 |
+| 技术实现/音视频与输入/纹理采样 | 19 |
 | 技术实现/音视频与输入/音乐 FFT | 18 |
 | 技术实现/几何生成/SDF_Raymarching | 16 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 13 |
@@ -900,7 +900,7 @@ HexCoords 是六角图案的核心，可复用于蜂窝 UI、地板网格和节�
 
 **对照阅读**
 
-#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#129 sound - acid jam / 完整的 Shadertoy Sound pass acid t...、#418 Starleidoscope / 音乐驱动的星空万花筒、#884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader
+#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#30 The Universe Within / 音乐响应的抽象网络飞行 shader、#129 sound - acid jam / 完整的 Shadertoy Sound pass acid t...、#418 Starleidoscope / 音乐驱动的星空万花筒
 
 **边界与注意**
 
@@ -938,7 +938,7 @@ Star + StarLayer + Hash21 是构建程序星空的基础三件套。；万花筒
 
 **对照阅读**
 
-#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#405 4D Beats / 音频同步的 4D 网格发光 shader
+#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#30 The Universe Within / 音乐响应的抽象网络飞行 shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果
 
 **边界与注意**
 
@@ -1067,7 +1067,7 @@ floor(uv*res)/res 是实现低分辨率屏幕的基础写法。；音频纹理�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：3 / 核心，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_fft_cc_by_nc_sa）
-- 技术标签：2D 形状函数、mask 与抗锯齿、星空、星云、行星与宇宙尺度、曲线_线段距离、SDF_Raymarching、鼠标、音乐 FFT、Bloom_Glow、Hash_随机
+- 技术标签：2D 形状函数、mask 与抗锯齿、星空、星云、行星与宇宙尺度、曲线_线段距离、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、Bloom_Glow
 - Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -1090,7 +1090,7 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 
 **对照阅读**
 
-#418 Starleidoscope / 音乐驱动的星空万花筒、#388 Hexagone / 音频反应的六角线网 shader、#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线、#884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader
+#418 Starleidoscope / 音乐驱动的星空万花筒、#388 Hexagone / 音频反应的六角线网 shader、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线
 
 **边界与注意**
 

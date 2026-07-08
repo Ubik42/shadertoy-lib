@@ -110,6 +110,7 @@ interface KnowledgeRecord {
   reusable_tips: string[];
   limitations: string[];
   second_pass_review: string;
+  quality_audit: string;
   ai_context: string;
 }
 
@@ -902,6 +903,7 @@ async function buildRecord(file: string, sequence: number, mediaMap: MediaMap): 
   const reusableTips = parseList(sections['可复用技巧'] ?? '');
   const limitations = parseList(sections['局限'] ?? '');
   const secondPassReview = sections['二次复查记录'] ?? '';
+  const qualityAudit = sections['质量审计记录'] ?? '';
   const sourceFiles = await listSourceFiles(localFolder);
   const haystack = [
     name,
@@ -915,6 +917,7 @@ async function buildRecord(file: string, sequence: number, mediaMap: MediaMap): 
     reusableTips.join(' '),
     limitations.join(' '),
     secondPassReview,
+    qualityAudit,
     passNames.join(' '),
     Object.keys(passTypes).join(' '),
     Object.keys(inputTypes).join(' '),
@@ -950,6 +953,7 @@ async function buildRecord(file: string, sequence: number, mediaMap: MediaMap): 
     reusableTips.length ? `tips: ${reusableTips.join(' | ')}` : '',
     limitations.length ? `limits: ${limitations.join(' | ')}` : '',
     secondPassReview ? `second_pass_review: ${secondPassReview}` : '',
+    qualityAudit ? `quality_audit: ${qualityAudit}` : '',
   ].join('\n'));
 
   return {
@@ -987,6 +991,7 @@ async function buildRecord(file: string, sequence: number, mediaMap: MediaMap): 
     reusable_tips: reusableTips,
     limitations,
     second_pass_review: secondPassReview,
+    quality_audit: qualityAudit,
     ai_context: aiContext,
   };
 }
@@ -1031,6 +1036,7 @@ function buildSearchIndex(records: KnowledgeRecord[]): { records: SearchRecord[]
     addWeightedTerms(termMap, record.id, record.reusable_tips.join(' '), 4);
     addWeightedTerms(termMap, record.id, record.code_understanding, 2);
     addWeightedTerms(termMap, record.id, record.second_pass_review, 2);
+    addWeightedTerms(termMap, record.id, record.quality_audit, 2);
     addWeightedTerms(termMap, record.id, record.visual_summary, 1);
     addWeightedTerms(termMap, record.id, record.limitations.join(' '), 1);
 
@@ -1396,7 +1402,7 @@ function renderAiContextPack(records: KnowledgeRecord[], topics: TopicRecord[]):
     '- `source_files`: local GLSL files under `local_folder`.',
     '- `topics`: normalized learning/search topics.',
     '- `preview_capability`, `preview_capability_label`, `preview_capability_notes`: current local preview support state.',
-    '- `rewritten_summary`, `visual_summary`, `code_understanding`, `reusable_tips`, `limitations`, `second_pass_review`: curated analysis sections.',
+    '- `rewritten_summary`, `visual_summary`, `code_understanding`, `reusable_tips`, `limitations`, `second_pass_review`, `quality_audit`: curated analysis sections.',
     '- `rights_flags`: local reuse and attribution flags extracted from deep status.',
     '',
     '## Taxonomy Files',

@@ -77,7 +77,7 @@
 | 技术实现/程序信号/Hash_随机 | 5 |
 | 技术实现/音视频与输入/鼠标 | 5 |
 | 技术实现/音视频与输入/纹理采样 | 5 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 5 |
+| 技术实现/运行能力/依赖 Volume 资源 | 5 |
 
 ## 技术簇与合并阅读
 
@@ -465,7 +465,7 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 
 **对照阅读**
 
-#76 Liquid Toy / 这是一个“假流体高度场”范例、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例
+#76 Liquid Toy / 这是一个“假流体高度场”范例、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器
 
 **边界与注意**
 
@@ -503,7 +503,7 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 
 **对照阅读**
 
-#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#421 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...
+#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#827 ♫ Neuron proximitors / ♫ Neuron proximitors 是一个音频驱动的 G...
 
 **边界与注意**
 
