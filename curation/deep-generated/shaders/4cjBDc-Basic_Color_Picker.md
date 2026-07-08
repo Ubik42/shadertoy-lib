@@ -97,3 +97,11 @@ vec3 color = pow(picker_getRGB(iChannel0), vec3(2.2));
 - 依赖 self-feedback buffer，离线截图或无状态渲染环境需要单独初始化。
 - 只存一个颜色状态；多个 picker 需要扩展像素布局或结构编码。
 - 函数名 `piker_draw` 保留了源码拼写，移植时可以统一重命名但要同步调用点。
+
+## 二次复查记录
+
+这条应该作为“shader 内工具 UI 与持久状态”的重点案例。它的三维球体只是预览，真正的技术是 Common/Buffer/Image 分层：Common 定义取色器 API，Buffer A 只调用 `picker_do()` 更新状态，Image 通过 `picker_getRGB()` 使用颜色并调用 `piker_draw()` 叠加 UI。这个结构比把鼠标逻辑混在主渲染里更适合复用。
+
+最关键的是一个像素状态表。`picker_do()` 每帧读取 `texelFetch(sam, ivec2(0,0), 0)`，首次初始化为 HSV，之后 `data.xyz` 存 hue/saturation/value，`data.w` 存拖动模式。返回时只有 `(0,0)` 像素写入状态，其他像素写 0。对于 Shadertoy 这种没有传统 UI 控件和持久 CPU 侧状态的环境，这是极低成本的参数保存方式。
+
+UI 绘制同样适合教学。`sdBox` 判定 hue 竖条和 SV 方块，marker 用两个圆环距离叠出黑白边，保证在亮色/暗色背景上都能看清。Image pass 先把 HSV 转 RGB 后转线性空间参与 sphere/plane 渲染，最后 gamma 回显示空间，再叠加 picker。改写时可以把 `(0,0)` 扩展成多像素状态表，用来保存多组颜色、滑杆或枚举参数。

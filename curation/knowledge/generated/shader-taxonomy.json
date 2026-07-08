@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:56:55.597Z",
+  "generated_at": "2026-07-08T06:00:37.173Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -67615,10 +67615,13 @@
         "visual_score": 42,
         "matched_terms": [
           "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
-          "RGB shift|chromatic|色散|色差"
+          "RGB shift|chromatic|色散|色差",
+          "topic:postprocessing"
         ],
         "topics": [
           "shader-fundamentals",
+          "fractal-folding",
+          "postprocessing",
           "patterns-geometry",
           "interaction-game-ui",
           "visual-composition"
@@ -83833,9 +83836,11 @@
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
+          "multi-pass-feedback",
           "audio-sound",
           "optimization-code-golf",
           "visual-composition"
@@ -84185,17 +84190,19 @@
           "texture (|textureLod|纹理采样|贴图",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
+          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
+          "topic:simulation-fluid",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "noise|simplex|perlin|value noise|噪声",
-          "topic:procedural-noise",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场"
+          "topic:procedural-noise"
         ],
         "topics": [
           "shader-fundamentals",
           "procedural-noise",
           "volumetric-clouds",
           "multi-pass-feedback",
+          "simulation-fluid",
           "texture-media",
           "visual-composition"
         ],

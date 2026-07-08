@@ -53,6 +53,14 @@ Pass 结构如下：
 - 与真实流体/feedback smoke 条目区分：本条是 layered 2D mask。
 - 在索引里标明外部资源为噪声 texture，不是模型或照片主体。
 
+## 二次复查记录
+
+这条应放在“纹理驱动的 2D layered mask”章节。它的烟环不是体积流体，也没有 feedback 速度场；核心是 `ringMultiplier()` 根据当前坐标和噪声纹理生成一个被扰动的软环 mask，然后主函数循环 30 层，把这些轻微不同的环用乘法叠到白底上，得到绿色和黑色墨迹边缘。
+
+噪声纹理在这里不是直接当颜色，而是作为参数源。`texture(iChannel0, sampleLocation1/2)` 得到两组噪声后，用不同通道控制 `waves()` 的频率、相位和扭曲方向；`distortAmount` 随层数增加，让外层烟丝更飘散。环本身由 `pow(abs(length(distortedCoord)-radius), falloffPower)` 和 `smoothstep` 控制，`falloffPower=0.3` 让边缘更宽、更像扩散介质。
+
+教学时要把它和真实烟雾模拟区分开。它适合做静态烟圈、墨迹、腐蚀边和程序笔刷，不适合讲 Navier-Stokes、advection 或体积散射。改写练习可以把 `RING_COUNT` 从 1 提到 30，观察单环如何变成厚烟；再固定噪声采样，观察缺少参数扰动后边缘会变得机械。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4dVXDt-smoke_rings.md`

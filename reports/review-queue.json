@@ -5,14 +5,14 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 309,
+    "queued_count": 308,
     "p0": 0,
     "p1": 57,
-    "p2": 252
+    "p2": 251
   },
   "counts_by_category": {
     "second-pass-reviewed": 301,
-    "complex-technique": 218,
+    "complex-technique": 217,
     "top-200-audit": 200,
     "multi-pass-feedback": 153,
     "preview-capability-gap": 112,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 0,
     "P1": 57,
-    "P2": 252
+    "P2": 251
   },
   "queue": [
     {
@@ -9622,48 +9622,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "3dVfDc",
-      "name": "Decorated Christmas Spiral",
-      "zh_subtitle": "阿基米德螺旋装饰 SDF shader",
-      "author": "sylvain69780",
-      "likes": 115,
-      "sequence": 982,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3dVfDc",
-      "document_path": "curation/deep-generated/shaders/3dVfDc-Decorated_Christmas_Spiral.md",
-      "local_folder": "assets/love-top-1000/000115-3dVfDc-Decorated_Christmas_Spiral",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_archimedean_spiral_decorated_sdf_deep",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "patterns-geometry",
-        "space-energy"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "4djSRW",

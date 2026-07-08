@@ -69,7 +69,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 29，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 30，二次审计候选 26
 
 高频辅助技术：
 
@@ -845,7 +845,7 @@ Ohanami Stipple 是一个“程序樱花树 + 点描绘画后处理”的多 pas
 - 深读：[doc](../../../deep-generated/shaders/3dtBWX-Cube_Circle_Sketch.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_2d_isometric_cube_circle_pencil_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_2d_isometric_cube_circle_pencil_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、2D SDF 图形、色调映射、fBM_多层噪声、Hash_随机
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 

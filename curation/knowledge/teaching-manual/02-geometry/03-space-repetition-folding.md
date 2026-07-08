@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 77，二次审计候选 48
+- 整理质量：初次深读 92，二次复查 78，二次审计候选 48
 
 高频辅助技术：
 
@@ -3521,7 +3521,7 @@ Iterations - inversion 2 是一个纯 2D 螺旋反演迭代 shader。它对输�
 - 深读：[doc](../../../deep-generated/shaders/33VGzW-Mycorrhizae_294_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_codegolf_fungal_tunnel_density_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_codegolf_fungal_tunnel_density_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM、SDF_Raymarching、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3545,7 +3545,7 @@ code-golf shader 要先还原变量职责，再谈视觉。；旋转隧道可由
 
 **对照阅读**
 
-#857 Server Room / 无贴图的分形科幻通道 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#455 Warp speed / 极简的 warp speed shader
+#857 Server Room / 无贴图的分形科幻通道 shader、#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#455 Warp speed / 极简的 warp speed shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader
 
 **边界与注意**
 

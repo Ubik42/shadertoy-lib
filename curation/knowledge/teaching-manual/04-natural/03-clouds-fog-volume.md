@@ -61,7 +61,6 @@
 | #796 hypertexture - trabeculum 2 / 纯程序 hypertexture 体积 shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_component） | 一个纯程序 hypertexture 体积 shader。它用 Worley 近邻距离差构造 trabeculum 密度场，再沿视线做固定步长体积采样和 alpha 累积，得到类似骨小梁、纤维网或多孔材料的彩色体积视觉。 | [doc](../../../deep-generated/shaders/MlB3Wt-hypertexture_-_trabeculum_2.md) |
 | #889 Sky001 / 单 pass 体积云入门 shader | 已深读，建议二次审计（reviewed_visual_and_code_single_pass_volume_cloud_sky_deep） | Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一个水平云层：用噪声纹理构造 3D fbm 密度，沿视线从云底开始采样，按 alpha 前向合成颜色，再用方向密度差分模拟太阳照亮云边。它的优点是结构清晰，适合… | [doc](../../../deep-generated/shaders/XsVGz3-Sky001_.md) |
 | #887 Fur Distance Field / SDF 表面毛发壳 shader | 已深读，建议二次审计（reviewed_visual_and_code_sdf_radial_fur_density_deep） | Fur Distance Field 是一个 SDF 表面毛发壳 shader。它先 raymarch 一个带三角扰动的球形距离场，再把命中点周围的径向空间解释成毛发层：球面纹理决定毛发密度，径向深度决定透明度衰减，密度差分提供毛发法线，… | [doc](../../../deep-generated/shaders/XsfSR8-Fur_Distance_Field.md) |
-| #943 smoke rings / 2D 程序烟环 | 已深读，建议二次审计（reviewed_visual_and_code_smoke_ring_texture_noise） | 一个 2D 程序烟环。它用噪声纹理决定每层环的波形参数和扭曲方向，重复叠加 30 个轻微错位的软环，通过乘法染色得到水墨式烟圈边缘。 | [doc](../../../deep-generated/shaders/4dVXDt-smoke_rings.md) |
 
 本章学习目标：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
@@ -71,7 +70,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 43，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 44，二次审计候选 49
 
 高频辅助技术：
 
@@ -1883,7 +1882,7 @@ Fur Distance Field 是一个 SDF 表面毛发壳 shader。它先 raymarch 一个
 - 深读：[doc](../../../deep-generated/shaders/4dVXDt-smoke_rings.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_smoke_ring_texture_noise）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_smoke_ring_texture_noise）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、纹理采样、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1907,7 +1906,7 @@ Fur Distance Field 是一个 SDF 表面毛发壳 shader。它先 raymarch 一个
 
 **对照阅读**
 
-#495 Above the clouds / 经典体积云海 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#889 Sky001 / 单 pass 体积云入门 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader
+#495 Above the clouds / 经典体积云海 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#889 Sky001 / 单 pass 体积云入门 shader、#651 smoke columns / 体积烟柱 raymarch shader
 
 **边界与注意**
 

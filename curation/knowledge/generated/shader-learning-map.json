@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:56:56.339Z",
+  "generated_at": "2026-07-08T06:00:37.887Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -103598,6 +103598,8 @@
       "likes": 136,
       "topics": [
         "shader-fundamentals",
+        "fractal-folding",
+        "postprocessing",
         "patterns-geometry",
         "interaction-game-ui",
         "visual-composition"
@@ -103653,6 +103655,26 @@
             "reason": "文本强调调色/颜色函数"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 8,
+            "reason": "重复几何 topic"
+          },
+          {
             "chapter": "foundation.reading-debugging",
             "score": 20,
             "reason": "文本说明是教程/参考"
@@ -103681,26 +103703,6 @@
             "chapter": "material.transparency-sss",
             "score": 16,
             "reason": "主分类是有机/半透明材质"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "composition.performance-codegolf",
-            "score": 14,
-            "reason": "文本强调性能/短代码"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
@@ -127750,9 +127752,11 @@
       "document_path": "curation/deep-generated/shaders/33VGzW-Mycorrhizae_294_.md",
       "likes": 119,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
+        "multi-pass-feedback",
         "audio-sound",
         "optimization-code-golf",
         "visual-composition"
@@ -128305,6 +128309,7 @@
         "procedural-noise",
         "volumetric-clouds",
         "multi-pass-feedback",
+        "simulation-fluid",
         "texture-media",
         "visual-composition"
       ],
@@ -128387,6 +128392,16 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
@@ -128405,16 +128420,6 @@
             "chapter": "foundation.shaping-2d",
             "score": 22,
             "reason": "文本强调 2D/形状"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
           }
         ],
         "manual_reasons": [

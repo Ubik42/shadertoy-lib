@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 655
+        "count": 656
       },
       {
         "id": "raymarching-sdf",
@@ -432,7 +432,7 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 199
+        "count": 200
       },
       {
         "id": "volumetric-clouds",
@@ -457,17 +457,17 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 433
+        "count": 434
       },
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 345
+        "count": 346
       },
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 232
+        "count": 233
       },
       {
         "id": "patterns-geometry",

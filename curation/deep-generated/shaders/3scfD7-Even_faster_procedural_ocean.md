@@ -57,6 +57,14 @@ Pass 结构如下：
 - 前端索引加入 `heightfield water`, `fast ocean`, `fresnel reflection`。
 - 如果做 shader 改写，可优先暴露 sun direction、wave iterations、water depth。
 
+## 二次复查记录
+
+这条适合放在“高度场水面交点搜索”的章节。它的海面没有 SDF 体积，也没有真实网格，`getwaves()` 只给 xz 位置返回一个高度。`raymarchwater()` 在水面上界和水底平面之间沿射线推进，每步计算当前位置的海面高度 `h`，用 `pos.y - h` 估计还差多少，再继续向前走。这是 heightfield intersection，而不是普通 sphere tracing。
+
+波函数的学习点在 `wavedx()` 和 position 拖拽。每层波用 `exp(sin(x)-1.0)` 形成更尖的波峰，再根据导数 `dx` 微调 position，产生 choppy wave 的横向挤压感。`ITERATIONS_RAYMARCH=13` 和 `ITERATIONS_NORMAL=48` 分开设置也很实用：交点搜索用较少层数保速度，法线用更多层数保证反射高光稳定。
+
+渲染层非常克制：天空来自 `extra_cheap_atmosphere()`，太阳是小型高亮函数，水面颜色主要由 Fresnel 反射天空和太阳，再走 ACES tonemap。教学时应把它和 Seascape 这类完整海景区分开：它是快速背景海面的算法参考，适合讲 heightfield、法线、Fresnel 和 tonemap；泡沫、岸线、水下散射、折射物体都不是它的重点。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/3scfD7-Even_faster_procedural_ocean.md`

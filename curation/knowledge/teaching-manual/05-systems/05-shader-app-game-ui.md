@@ -60,8 +60,8 @@
 | #985 SDF Texture Font / 高价值的 SDF 字体参考 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_texture_font_cc0） | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学… | [doc](../../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
 | #761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本 | 已深读，建议二次审计（reviewed_visual_and_code_sound_animation） | Rubik's Ball 是一个“魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本。它把 Rubik's cube 的层旋转逻辑压缩成位置判断和四元数变换，再把每个块做成球面圆角壳体，视觉上比普通 cube 更柔和。 | [doc](../../../deep-generated/shaders/tslfWs-Rubik_s_Ball.md) |
 | #772 UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader | 已深读，建议二次审计（reviewed_visual_and_code_sci_fi_ui_sound） | 一个纯 GLSL 的科幻 HUD 组件库式 shader。它通过解析几何和 SDF 组合出多块 UI 面板，同时附带一个很轻的 sound pass 测试音频输出。 | [doc](../../../deep-generated/shaders/7t3fzs-UI_Test_4.md) |
-| #968 Basic Color Picker / Shadertoy 内可复用 HSV 取色器 | 已深读，建议二次审计（reviewed_visual_and_code_one_pixel_hsv_picker_deep） | 一个 Shadertoy 内可复用 HSV 取色器。Common 提供 picker_do、piker_draw、picker_getRGB 三个接口；Buffer A 通过自反馈只用第一个像素保存 HSV 和拖动状态；Image pas… | [doc](../../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md) |
 | #838 Input - Keyboard / Shadertoy 键盘输入纹理的最小可视化示例 | 已深读，建议二次审计（reviewed_visual_and_code_keyboard_input_demo） | 一个 Shadertoy 键盘输入纹理的最小可视化示例。它展示了如何用 texelFetch(iChannel0, ivec2(key, row), 0) 读取当前按下、单次按下和 toggle 三类状态，并把它们映射成稳定的 UI 反馈。 | [doc](../../../deep-generated/shaders/lsXGzf-Input_-_Keyboard.md) |
+| #840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果 | 已深读，建议二次审计（reviewed_visual_and_code_matrix_video_overlay） | Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用哈希生成伪字符块，按列滚动两层雨幕，再用输入视频亮度调制数字雨强度，让人物剪影隐藏在代码雨后。适合作为“Matrix 数字雨”“视频亮度遮罩”“程序字符方块”的… | [doc](../../../deep-generated/shaders/lsXSDn-Matrix_Rain_Shader.md) |
 
 本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 40，二次审计候选 40
+- 整理质量：初次深读 59，二次复查 41，二次审计候选 40
 
 高频辅助技术：
 
@@ -1319,7 +1319,7 @@ Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()
 - 深读：[doc](../../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_one_pixel_hsv_picker_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_one_pixel_hsv_picker_deep）
 - 技术标签：坐标系统、时间驱动与调色、多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、2D SDF 图形、鼠标、抗锯齿
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 

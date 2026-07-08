@@ -68,7 +68,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 47，二次审计候选 16
+- 整理质量：初次深读 58，二次复查 49，二次审计候选 16
 
 高频辅助技术：
 
@@ -1508,7 +1508,7 @@ exp(log(r)/e) 比直接 pow(r,1/e) 更便于在极端指数下控制。；ceil(r
 - 深读：[doc](../../../deep-generated/shaders/4cVfWG-Hexagon_X5.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_hex_truchet_log_polar_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_hex_truchet_log_polar_deep）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、纹理采样、抗锯齿、色调映射、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1872,7 +1872,7 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 
 **对照阅读**
 
-#141 Discoteq 2 / 18 行的极简发光线条 shader、#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#364 Pretty Hip / 极简 2D 菱形方格动效、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
+#141 Discoteq 2 / 18 行的极简发光线条 shader、#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#364 Pretty Hip / 极简 2D 菱形方格动效、#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader
 
 **边界与注意**
 
@@ -2225,7 +2225,7 @@ fract 方格坐标加中心距离相位，能快速做可循环的网格波纹�
 - 深读：[doc](../../../deep-generated/shaders/4dGGzc-Flower_of_life_RGB.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_hex_rgb_flower_pattern_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_hex_rgb_flower_pattern_deep）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、色散_RGB Shift、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2249,7 +2249,7 @@ cube hex 坐标适合生成六边形、三角、花形和晶格类图案。；�
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡、#738 Time Coordinates / Doctor Who 风格的时间坐标线框 shader
+#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡
 
 **边界与注意**
 
