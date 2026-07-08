@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 12，二次审计候选 30
+- 整理质量：初次深读 47，二次复查 13，二次审计候选 30
 
 高频辅助技术：
 
@@ -1827,7 +1827,7 @@ domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。�
 - 深读：[doc](../../../deep-generated/shaders/NdscDf-Playing_around_shader.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 案例，优先级 87
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、性能、压缩表达、Code Golf 与 Demoscene 技巧、纹理采样、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射、分形_空间折叠
 - Pass/Input：pass buffer 1，image 1；input buffer 1，texture 1；预览 完整可预览
 

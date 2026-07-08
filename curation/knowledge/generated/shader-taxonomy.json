@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:09:16.248Z",
+  "generated_at": "2026-07-08T03:12:12.920Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -21095,6 +21095,7 @@
           "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
@@ -50800,6 +50801,7 @@
         "topics": [
           "shader-fundamentals",
           "procedural-noise",
+          "volumetric-clouds",
           "postprocessing",
           "multi-pass-feedback",
           "simulation-fluid",
@@ -86091,6 +86093,7 @@
           "lighting-materials",
           "postprocessing",
           "multi-pass-feedback",
+          "patterns-geometry",
           "texture-media",
           "visual-composition"
         ],

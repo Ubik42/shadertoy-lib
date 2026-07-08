@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 612
+        "count": 613
       },
       {
         "id": "raymarching-sdf",
@@ -437,7 +437,7 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 408
+        "count": 409
       },
       {
         "id": "water-terrain-nature",
@@ -472,7 +472,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 420
+        "count": 421
       },
       {
         "id": "space-energy",

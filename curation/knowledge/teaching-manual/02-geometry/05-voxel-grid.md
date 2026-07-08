@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
-- 整理质量：初次深读 27，二次复查 8，二次审计候选 20
+- 整理质量：初次深读 27，二次复查 9，二次审计候选 20
 
 高频辅助技术：
 
@@ -438,7 +438,7 @@ Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。�
 
 **对照阅读**
 
-#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景
+#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap、#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap
 
 **边界与注意**
 
@@ -628,7 +628,7 @@ Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的�
 
 **对照阅读**
 
-#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader
+#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader
 
 **边界与注意**
 
@@ -666,7 +666,7 @@ Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的�
 
 **对照阅读**
 
-#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#553 A lot of spheres / 用规则网格加速的动态球体光线追踪 shader、#793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin...
+#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#553 A lot of spheres / 用规则网格加速的动态球体光线追踪 shader、#793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin...
 
 **边界与注意**
 
@@ -756,7 +756,7 @@ Sparse grid marching 是一个稀疏重复网格 marching 技术示例。它把�
 - 深读：[doc](../../../deep-generated/shaders/4dSGW1-Grid_of_Cylinders.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 进阶，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、抗锯齿
 - Pass/Input：pass image 1；input texture 4；预览 完整可预览
 
@@ -894,7 +894,7 @@ DDA 的状态核心是当前格子、每轴步长、每轴到边界距离和步�
 
 **对照阅读**
 
-#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...、#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin...、#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...
+#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...、#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin...
 
 **边界与注意**
 

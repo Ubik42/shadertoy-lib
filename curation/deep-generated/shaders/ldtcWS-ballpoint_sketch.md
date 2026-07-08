@@ -36,3 +36,17 @@ Buffer A 读取当前粒子和上一批粒子位置，用 `sdLine`/`segDist` 把
 - 源码标注 CC BY-NC-SA 3.0。
 - 全屏高粒子数不算快，作者也提示高 PNUM 时性能较重。
 - 依赖输入图片/纹理，换源图后效果语义会完全变化。
+
+## 二次复查记录
+
+ballpoint sketch 应放在“反馈绘画 / 粒子笔尖 / 图像梯度导向 stroke”的分支。它不是普通边缘检测，也不是一次性 hatch filter；它把一组粒子当成笔尖，让粒子在源图像梯度附近游走，把相邻帧位置连成线段，再把线段缓慢累积成纸面墨迹。
+
+Common 里 `Particle` 保存位置、速度和编号，`PNUM` 默认 200。Buffer B 是状态更新：`propagate` 从源图像取亮度梯度 `getGrad`，混合随机扰动、梯度方向和法线方向，让粒子既贴着轮廓走，又保留手绘抖动。每帧还会重置少量粒子，避免所有笔尖最终卡死在同一区域。
+
+Buffer A 把当前粒子与上一批粒子位置连成短线段，`sdLine/segDist` 负责计算像素到 stroke 的距离。Buffer C 将新线段和旧墨迹相加并缓慢衰减，Image pass 再反相、加纸张噪声和暗角。教学上要强调 stroke 的时间性：手绘感来自“笔尖连续移动的痕迹”，不是某个静态边缘公式。
+
+## 后续复查重点
+
+- 教学书中可与 `watercolor`、`tripney spears` 同列为媒体风格化，但本条主轴是粒子笔迹。
+- 可补 pass 图：Buffer B 更新笔尖 -> Buffer A 栅格化线段 -> Buffer C 墨迹累积 -> Image 纸面合成。
+- 前端可在源码入口优先展示 Buffer B 的 `propagate` 和 Buffer A 的 `segDist`。

@@ -59,11 +59,22 @@ Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导
 - 镜头固定，适合作为岩壁风格样本，不是完整开放地形系统。
 - 如果关闭云层，画面构图和阴影气氛会明显变化。
 
+## 二次复查记录
+
+Paroi Jaune 应放在“电影感地貌特写 + 多 pass 镜头后期”的分支。它不是开放世界地形，也不是物理反馈模拟；它更像一个固定镜头下的岩壁摄影练习：主 pass 负责岩面、云影、AO 和材质，后续 pass 专门负责 bloom、景深和调色。
+
+最值得学习的是导数噪声在岩石中的用法。Common 里的 `noised()` 能返回噪声和导数，Buffer A 的 `displacement` 反复累加导数噪声生成黄色岩壁起伏，`map` 近似为 `p.y * .5 + displacement(p*.1) * 10.3`。这让岩面不是高度图平铺，而是拥有方向性、粗糙度和可被法线/bump 继续利用的结构。
+
+云层和后期共同决定画面气氛。`ENABLE_CLOUDS` 下，主 pass 会在 raymarch 命中和 sky 之间混合体积云，云影也参与光照；Buffer A 输出的 alpha 是 circle-of-confusion，Image pass 用 `farBlur` 做景深，并叠加 Buffer B/C 的双向 bloom。ACES/filmic tone mapping 让高亮的黄色岩面不容易炸白。
+
+教学上可以把它拆成“形体、天气、镜头”三段：形体是导数 FBM 岩壁，天气是云和云影，镜头是 DOF/bloom/ACES。这样比只讲 raymarch 更接近这个 shader 的真实价值。
+
 ## 后续复查重点
 
 - 二次深读时重点拆 `displacement()`、`clouds()`、`shade()` 和 Image pass 的 DOF/Bloom。
 - 可作为“黄色岩壁/火星地貌/噪声导数岩石”的参考样本。
 - 需要抽检不同分辨率下的 bloom 和景深，避免本地查看器缩放后过糊。
+- 教学书中应和 `Sphere FBM Terrain`、`Terrian` 区分：本条重在固定镜头地貌特写和后期，而不是地形系统。
 
 ## 结构化初稿来源
 

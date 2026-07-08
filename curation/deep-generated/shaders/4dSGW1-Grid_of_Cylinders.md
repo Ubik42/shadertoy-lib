@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 源码有非常严格的作者声明：不能托管、分发、商用或非商用项目使用，也不能用于训练 AI 模型；本记录只做本地理解和技法说明。
 - 适用于规则网格里的局部几何，不适合任意散乱物体。
 - 高度来自纹理输入，换数据后画面语义会完全变化。
+
+## 二次复查记录
+
+Grid of Cylinders 应作为“规则网格加速结构”的重点案例，而不是普通圆柱阵列。它的难点不是圆柱求交本身，而是如何在无限重复场景中避免测试所有圆柱。作者把 xz 平面看成 regular grid，射线沿网格 DDA 前进，每进入一个 cell 只测试该 cell 的 capped cylinder。
+
+`map(vec2 p)` 从纹理和噪声得到当前 cell 的柱高。`raycast` 在 2D 网格中最多走 200 个 cell，每格根据局部坐标测试圆柱侧面二次方程和顶盖平面，找到最近有效命中后立即停止。`castShadowRay` 复用同样的遍历逻辑做阴影，只是步数更少。这个结构非常适合规则城市、柱阵、体素柱、高度离散地貌等场景。
+
+材质阶段用命中类型区分顶盖与侧面法线，`texcyl` 做圆柱投影，邻近四个 cell 的高度差估算局部 occlusion。相机沿 `cameraPath` 在阵列上方飞行，雾和景深把无限柱阵变成地貌。教学上应强调：这里的“多物体”不是靠 BVH，而是靠规则网格天然索引。
+
+## 后续复查重点
+
+- 作为“DDA traversal / regular grid acceleration”章节样本，与 SDF sphere tracing 分开讲。
+- 保留 restricted 标记，只总结算法结构，不生成可复制源码。
+- 可补图：ray 在 xz 网格穿格，每格只测试一个 capped cylinder。

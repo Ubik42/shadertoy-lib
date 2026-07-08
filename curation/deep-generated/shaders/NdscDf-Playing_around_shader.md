@@ -36,3 +36,17 @@ Image pass 先用 `blur2` 做 150 点黄金角散布的能量加权模糊，再�
 - 原始描述和标签几乎无信息，语义分类只能依赖源码和截图。
 - Buffer A 里大量函数是实验残留，可读性和可复用性较弱。
 - 后处理非常重，150 次 blur 加 20 次径向采样成本高。
+
+## 二次复查记录
+
+Playing around shader 应放在“实验性图案发生器 + 强镜头后期”的分支。它不像命名清楚的场景 shader，有大量分形 DE、fold、Voronoi 和 ring 函数残留；当前有效主线是 Buffer A 生成高能 lens/ring/分形光斑，Image pass 用大半径 blur 和径向色散把它压成彩色爆发。
+
+Buffer A 的 `lens` 是学习重点：它把 ring、box、分形项、Voronoi 点亮和纹理反馈混在一个局部图案函数里。`mainImage` 对 15 个随机 offset 做旋转和 lens 累加，因此中心和周边会出现像眼睛、光环、粒子喷发的结构。那些更复杂的 DE 函数虽然存在，但不是当前视觉路径的唯一核心。
+
+Image pass 才真正决定最终观感。`blur2` 用 150 次近似黄金角散布采样做 bokeh/能量扩散；随后 20 次沿中心方向采样，并对 RGB 使用不同偏移，制造强烈 chromatic aberration。最后指数曝光、smoothstep、sigmoid、ACESFilm 和 gamma 把亮度压进屏幕范围。教学上它适合说明“后期可以把普通抽象图案变成强镜头效果”，但也要指出成本很高。
+
+## 后续复查重点
+
+- 前端源码入口应标注当前主路径是 `lens` 和 Image 后期，避免读者误以为所有 DE 函数都参与主效果。
+- 可作为“实验草稿型 shader 如何阅读”的案例：先找 main path，再判断未使用/弱使用函数。
+- 教学书中可放到 postprocess/color grading 章节，而不是纯分形章节。

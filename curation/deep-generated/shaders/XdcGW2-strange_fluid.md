@@ -35,3 +35,17 @@ Image pass 读取 Buffer A 的标量值并做颜色映射；注释提到有部�
 - 源码中未看到明确许可声明，且注释说明部分代码取自另一个 shader。
 - 它不应被标为物理流体模拟，更接近 feedback texture automaton。
 - 输出高度依赖历史帧，单张截图不是完整行为。
+
+## 二次复查记录
+
+strange fluid 应放在“feedback texture automaton / 非物理流体错觉”的分支。它看起来像流体，但源码没有速度场、散度、压力投影或 Navier-Stokes 求解；整个系统只有 Buffer A 的标量反馈，Image pass 再把标量映射成高饱和颜色。
+
+`step_simulation` 先读取当前像素 `val`，加入随机 erosion，然后把 `val` 作为下一次采样偏移的尺度。偏移本身来自周围像素差值的 `sin/cos`：例如沿 x 方向读 `get_pixel(val,0)` 和 `get_pixel(-val,0)`，再用它们的差构造新采样位置。也就是说，场值既是颜色/密度，又控制下一帧如何扭曲采样自己。
+
+这种方法的教学价值在于说明：很多“流体感”来自反馈、非线性采样和颜色映射，不一定来自物理方程。鼠标输入只是在局部写入扰动，后续复杂边界由反馈自动扩散。复刻时应把它叫作 feedback field 或 texture automaton，避免误导成可控流体模拟。
+
+## 后续复查重点
+
+- 分类上归到 simulation-fluid 的“非物理反馈流体错觉”子类。
+- 可补一张状态图：上一帧标量 -> 自身偏移采样 -> erosion/mouse -> 颜色映射。
+- 后续若做教学演示，应提供暂停/重置按钮，因为历史帧决定最终图案。

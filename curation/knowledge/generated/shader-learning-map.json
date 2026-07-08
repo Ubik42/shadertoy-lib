@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:09:17.048Z",
+  "generated_at": "2026-07-08T03:12:13.629Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -31997,6 +31997,7 @@
       "document_path": "curation/deep-generated/shaders/4dSGW1-Grid_of_Cylinders.md",
       "likes": 241,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
@@ -78492,6 +78493,7 @@
       "topics": [
         "shader-fundamentals",
         "procedural-noise",
+        "volumetric-clouds",
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
@@ -131083,6 +131085,7 @@
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
+        "patterns-geometry",
         "texture-media",
         "visual-composition"
       ],

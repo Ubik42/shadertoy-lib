@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本 | 已深读，建议二次审计（reviewed_visual_and_code_sound） | Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audiovis 样本。它用简单平面求交组织远近层次，再在每层内部用 SDF 拼管道、齿轮、人物和机甲；声音侧用噪声和 echo 合成蒸汽机械感。适合… | [doc](../../../deep-generated/shaders/Xd2GW3-Industry_II_sound_.md) |
 | #465 Painting with Code Demo / 纯 2D 程序绘画 demo | 已深读，建议二次审计（reviewed_visual_and_code） | 一个纯 2D 程序绘画 demo。它把插画拆成天空、云、山、田地和多层向日葵 field，用线段、极坐标花瓣、三角波山脉、重复格和噪声纹理逐层叠色，展示如何不用几何/模型也能写出完整风景图。 | [doc](../../../deep-generated/shaders/dtSfzR-Painting_with_Code_Demo.md) |
-| #242 ballpoint sketch / 粒子笔尖驱动的圆珠笔速写 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个粒子笔尖驱动的圆珠笔速写 shader。它让大量粒子沿源图像亮度梯度和法线方向游走，把连续位置连成短线段并在 buffer 中累积，最后叠加纸张噪声与暗角，生成手绘街景草图。 | [doc](../../../deep-generated/shaders/ldtcWS-ballpoint_sketch.md) |
 | #763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本 | 已深读，建议二次审计（reviewed_visual_and_code_creepy_mountains_2d） | 一个很适合学习 2D 氛围剪影的样本。它不用真实体积光，而是多次缩放采样剪影场，把遮挡图案积累成逆光雾效；树、鸟和山脊都由小函数程序化生成。 | [doc](../../../deep-generated/shaders/Xlf3Rj-Creepy_Mountains.md) |
 | #851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader | 已深读，建议二次审计（reviewed_visual_and_code_stippled_ohanami_tree_buffer_paint_deep） | Ohanami Stipple 是一个“程序樱花树 + 点描绘画后处理”的多 pass shader。Buffer A 用 SDF/raymarch 生成树、地面和基础光照；Image pass 读取这张底图，再用随机圆点、亮度驱动半透明… | [doc](../../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
 | #298 Miracle Snowflakes / 带程序化音乐的雪花场景 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个带程序化音乐的雪花场景 shader。它用径向噪声和多层 raycast 生成大量六角冰晶雪花，按深度和旋转叠加在蓝色夜空中，同时用长 sound pass 合成节日感音乐。 | [doc](../../../deep-generated/shaders/Xsd3zf-Miracle_Snowflakes.md) |
+| #543 Balatro Background Shaders / Balatro 风格的程序化旋涡背景 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 Balatro 风格的程序化旋涡背景。它先像素化屏幕坐标，再用半径相关角度扭曲和多次正弦域变形制造流动感，最后按变形后半径混合红蓝黑三色。 | [doc](../../../deep-generated/shaders/XXtBRr-Balatro_Background_Shaders.md) |
 
 本章学习目标：学习如何用有限形状、线条、色板和后期构成明确风格。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 17，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 18，二次审计候选 26
 
 高频辅助技术：
 
@@ -545,7 +545,7 @@ Buffer A 负责完整绘制，Image 只是输出。noise、fbm 和 fbm2 生成�
 - 深读：[doc](../../../deep-generated/shaders/ldtcWS-ballpoint_sketch.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：流体、粒子、反应扩散与元胞自动机、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，texture 5；预览 完整可预览
 

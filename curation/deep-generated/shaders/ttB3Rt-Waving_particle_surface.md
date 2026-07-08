@@ -40,3 +40,17 @@ Common 的 `blur` 是 3x3 采样，blurStrength 随离屏幕中心距离增加�
 - 多 pass blur 成本和延迟都高于单 pass 粒子。
 - 粒子没有持久状态，运动完全由噪声场决定。
 - 颜色和粒子参数固定，缺少交互或音频响应。
+
+## 二次复查记录
+
+Waving particle surface 应放在“无状态程序粒子表面 + 多级 glow blur”的分支。它看起来像一张流动粒子网，但 Buffer A 并不保存粒子状态；每帧都按网格 cell 和时间噪声重新计算粒子中心。后续多 pass blur 才把点阵扩成柔和发光波面。
+
+`surfaceParticles` 先把 uv 放大并取 `rootUV=floor(uv)`，再遍历周围 `[-PARTICLE_ITERATIONS, PARTICLE_ITERATIONS]` 的邻近 cell。每个 cell 的粒子中心由 `cellPointFromRootUV` 计算：`noise2_3(vec3(rootUV*.07 + iTime*.3, ...))` 给出随时间变化的 displacement，乘以迭代尺度后加回 cell。`particleFromUVAndPoint` 用当前像素到中心的距离和 `smoothstep` 生成软圆点，并可用 hash 扰动粒子大小。
+
+Buffer B/C/D/Image 都调用 Common 里的 `blur`，每次只是 3x3 采样，但连续四级叠加后形成更宽的 glow。`blurStrength` 随离屏幕中心距离增长，所以中心保留更多点状结构，边缘更雾化。教学上应强调：主体运动来自噪声位移，发光体积感来自多 pass blur，而不是真实粒子历史或物理波面。
+
+## 后续复查重点
+
+- 可作为“stateless particles”样本，与反馈粒子/物理粒子分开归类。
+- 教学书中补一张对比：单 pass 点阵、一级 blur、四级 blur 的视觉差异。
+- 如果要扩展交互，可优先把 `cellPointFromRootUV` 的噪声场接入鼠标或音频。

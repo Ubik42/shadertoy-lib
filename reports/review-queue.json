@@ -5,27 +5,27 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 325,
+    "queued_count": 317,
     "p0": 0,
     "p1": 57,
-    "p2": 268
+    "p2": 260
   },
   "counts_by_category": {
     "second-pass-reviewed": 275,
-    "complex-technique": 231,
+    "complex-technique": 223,
     "top-200-audit": 200,
-    "multi-pass-feedback": 162,
+    "multi-pass-feedback": 155,
     "preview-capability-gap": 112,
     "media-runtime-audit": 102,
     "missing-media": 65,
     "interaction-audit": 58,
     "preview-or-render-issue": 25,
-    "rights-risk-review": 14
+    "rights-risk-review": 13
   },
   "counts_by_priority": {
     "P0": 0,
     "P1": 57,
-    "P2": 268
+    "P2": 260
   },
   "queue": [
     {
@@ -8196,58 +8196,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "XdycWG",
-      "name": "Paroi Jaune",
-      "zh_subtitle": "黄色岩壁/地貌特写 shader",
-      "author": "XT95",
-      "likes": 116,
-      "sequence": 966,
-      "priority": "P2",
-      "score": 26,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdycWG",
-      "document_path": "curation/deep-generated/shaders/XdycWG-Paroi_Jaune.md",
-      "local_folder": "assets/love-top-1000/000116-XdycWG-Paroi_Jaune",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_paroi_jaune_multi_buffer_cc_by_nc_sa",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "sls3WM",
       "name": "Techno Song (sound)",
       "zh_subtitle": "GPU techno song + 可视化界面",
@@ -8761,96 +8709,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "4dSGW1",
-      "name": "Grid of Cylinders",
-      "zh_subtitle": "用 2D regular grid 作为加速结构的无限圆柱地形...",
-      "author": "iq",
-      "likes": 241,
-      "sequence": 238,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dSGW1",
-      "document_path": "curation/deep-generated/shaders/4dSGW1-Grid_of_Cylinders.md",
-      "local_folder": "assets/love-top-1000/000241-4dSGW1-Grid_of_Cylinders",
-      "render_sample": "artifacts/render-samples/4dSGW1-Grid_of_Cylinders.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 4
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ldtcWS",
-      "name": "ballpoint sketch",
-      "zh_subtitle": "粒子笔尖驱动的圆珠笔速写 shader",
-      "author": "flockaroo",
-      "likes": 240,
-      "sequence": 242,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldtcWS",
-      "document_path": "curation/deep-generated/shaders/ldtcWS-ballpoint_sketch.md",
-      "local_folder": "assets/love-top-1000/000240-ldtcWS-ballpoint_sketch",
-      "render_sample": "artifacts/render-samples/ldtcWS-ballpoint_sketch.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "texture": 5
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "lsBfDz",
       "name": "[SH17A] Tiny Clouds",
       "zh_subtitle": "极短体积云 shader",
@@ -8905,137 +8763,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "XdcGW2",
-      "name": "strange fluid",
-      "zh_subtitle": "反馈采样式“怪流体” shader",
-      "author": "capsadmin",
-      "likes": 223,
-      "sequence": 294,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdcGW2",
-      "document_path": "curation/deep-generated/shaders/XdcGW2-strange_fluid.md",
-      "local_folder": "assets/love-top-1000/000223-XdcGW2-strange_fluid",
-      "render_sample": "artifacts/render-samples/XdcGW2-strange_fluid.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ts33DS",
-      "name": "Branching Paths",
-      "zh_subtitle": "多 buffer 反馈式分叉路径模拟",
-      "author": "wyatt",
-      "likes": 202,
-      "sequence": 356,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ts33DS",
-      "document_path": "curation/deep-generated/shaders/ts33DS-Branching_Paths.md",
-      "local_folder": "assets/love-top-1000/000202-ts33DS-Branching_Paths",
-      "render_sample": "artifacts/render-samples/ts33DS-Branching_Paths.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "NdscDf",
-      "name": "Playing around shader",
-      "zh_subtitle": "实验性 buffer 光斑/分形后处理 shader",
-      "author": "MinimilisticBits",
-      "likes": 183,
-      "sequence": 435,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/NdscDf",
-      "document_path": "curation/deep-generated/shaders/NdscDf-Playing_around_shader.md",
-      "local_folder": "assets/love-top-1000/000183-NdscDf-Playing_around_shader",
-      "render_sample": "artifacts/render-samples/NdscDf-Playing_around_shader.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "fractal-folding",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "4t2cR1",
       "name": "♫ Sailing Beyond - Hyper Tunnel",
       "zh_subtitle": "demoscene 风格的音乐隧道 shader",
@@ -9087,51 +8814,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "fsjyR3",
-      "name": "Lover",
-      "zh_subtitle": "用反馈 buffer 模拟纸面曲线被心形场约束的情人节 shader",
-      "author": "wyatt",
-      "likes": 177,
-      "sequence": 463,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/fsjyR3",
-      "document_path": "curation/deep-generated/shaders/fsjyR3-Lover.md",
-      "local_folder": "assets/love-top-1000/000177-fsjyR3-Lover",
-      "render_sample": "artifacts/render-samples/fsjyR3-Lover.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 14
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "llcSz8",
@@ -9291,52 +8973,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "ttB3Rt",
-      "name": "Waving particle surface",
-      "zh_subtitle": "多 pass 粒子波面 shader",
-      "author": "jaszunio15",
-      "likes": 156,
-      "sequence": 585,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ttB3Rt",
-      "document_path": "curation/deep-generated/shaders/ttB3Rt-Waving_particle_surface.md",
-      "local_folder": "assets/love-top-1000/000156-ttB3Rt-Waving_particle_surface",
-      "render_sample": "artifacts/render-samples/ttB3Rt-Waving_particle_surface.png",
-      "deep_status": "reviewed_visual_and_code_cc_by_3",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "tXtyW8",
