@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T07:34:48.983Z",
+  "generated_at": "2026-07-08T08:04:51.145Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -73460,17 +73460,19 @@
           "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
+          "antialias|AA|FXAA|抗锯齿",
+          "topic:postprocessing",
           "temporal|accumulat|reproject|iFrame|时间累积",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "segment|bezier|curve|line distance|线段距离|曲线",
-          "antialias|AA|FXAA|抗锯齿"
+          "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
           "fractal-folding",
+          "postprocessing",
           "multi-pass-feedback",
           "patterns-geometry",
           "interaction-game-ui",
@@ -79385,6 +79387,7 @@
           "water-terrain-nature",
           "lighting-materials",
           "multi-pass-feedback",
+          "patterns-geometry",
           "texture-media",
           "visual-composition"
         ],
@@ -82850,6 +82853,7 @@
           "volumetric-clouds",
           "lighting-materials",
           "audio-sound",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -82926,6 +82930,8 @@
           "黑洞|引力|blackhole|gravity|gravitational",
           "input:texture",
           "texture (|textureLod|纹理采样|贴图",
+          "bloom|glow|辉光|光晕",
+          "topic:postprocessing",
           "particle|particles|粒子",
           "topic:simulation-fluid",
           "mouse|iMouse|鼠标",
@@ -82933,14 +82939,14 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "topic:lighting-materials",
-          "bloom|glow|辉光|光晕"
+          "topic:lighting-materials"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "lighting-materials",
+          "postprocessing",
           "simulation-fluid",
           "space-energy",
           "interaction-game-ui",
@@ -87177,6 +87183,8 @@
           "shader-fundamentals",
           "procedural-noise",
           "lighting-materials",
+          "postprocessing",
+          "patterns-geometry",
           "texture-media",
           "visual-composition"
         ],

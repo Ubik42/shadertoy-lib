@@ -60,7 +60,6 @@
 | #789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本 | 已深读，建议二次审计（reviewed_visual_and_code_alien_orb_cc_by_nc_sa） | 一个高质量 gyroid 形体展示样本。它把薄壳球、gyroid 花纹、中心点光、地面闪点、近似体积星芒和红色 SSS 结合在一个单 pass 中，适合学习“数学形体如何包装成强视觉对象”。 | [doc](../../../deep-generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md) |
 | #873 Flying into digital tunnel / 清楚的程序化数字隧道 | 已深读，建议二次审计（reviewed_visual_and_code_digital_tunnel_cc_by_3） | 一个清楚的程序化数字隧道。它用重复细 box 作为光线段，再通过圆柱边界裁剪成管道，最后在 raymarch 过程中累积颜色和雾，制造高速飞行的运动图形效果。 | [doc](../../../deep-generated/shaders/wsGSRz-Flying_into_digital_tunnel.md) |
 | #950 Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra... | 已深读，建议二次审计（reviewed_visual_and_code_moebius_sdf_ibl_reflection_deep） | 一个结合 Möbius 带造型、环形球重复和 IBL 材质的 raymarch shader。几何上，它用极坐标截面半扭转构造 Möbius 带，用角度重复生成 12 个小球，再和中心球做距离场并集；材质上，它用 cubemap 模糊采样… | [doc](../../../deep-generated/shaders/ldl3zr-M_bius_balls.md) |
-| #828 String theory / 极短的 2D 迭代线网 shader | 已深读，建议二次审计（reviewed_visual_and_code_2d_iterative_string_lattice_deep） | String theory 是一个极短的 2D 迭代线网 shader。它用一个波形线距离函数作为基本图元，在 26 次循环中不断平移、旋转、镜像折叠坐标，并用 max 方式累积不同颜色层。它说明复杂几何感不一定需要 SDF 或 raym… | [doc](../../../deep-generated/shaders/XdSSz1-String_theory.md) |
 
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
 
@@ -70,7 +69,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 86，二次审计候选 49
+- 整理质量：初次深读 92，二次复查 87，二次审计候选 49
 
 高频辅助技术：
 
@@ -3634,7 +3633,7 @@ Image + Sound pass，输入包括 music 和 texture。源码注释称它原本�
 - 深读：[doc](../../../deep-generated/shaders/XdSSz1-String_theory.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_2d_iterative_string_lattice_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_2d_iterative_string_lattice_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、SDF_Raymarching、抗锯齿、分形_空间折叠、可完整预览、时间累积
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3658,7 +3657,7 @@ String theory 是一个极短的 2D 迭代线网 shader。它用一个波形线�
 
 **对照阅读**
 
-#200 Circuits / 短小的 2D 分形线路 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...
+#200 Circuits / 短小的 2D 分形线路 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#521 Path to the colorful infinity / 极简分形层叠飞行 shader
 
 **边界与注意**
 

@@ -60,7 +60,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：初次深读 46，二次复查 42，二次审计候选 28
+- 整理质量：初次深读 46，二次复查 43，二次审计候选 28
 
 高频辅助技术：
 
@@ -1185,7 +1185,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 
 **对照阅读**
 
-#106 Digital Brain / Voronoi 科技网络纹理、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
+#106 Digital Brain / Voronoi 科技网络纹理、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#974 Noise Holes / 把 simplex noise 转成“彩色纸层洞”的 2D s...
 
 **边界与注意**
 
@@ -1223,7 +1223,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 
 **对照阅读**
 
-#681 Blocks / 纹理化二维 Voronoi 方块 shader、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#117 Warping - procedural 1 / 经典二维域扭曲纹理
+#681 Blocks / 纹理化二维 Voronoi 方块 shader、#974 Noise Holes / 把 simplex noise 转成“彩色纸层洞”的 2D s...、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader
 
 **边界与注意**
 
@@ -1450,7 +1450,7 @@ Voronoi 函数可以同时返回距离、cell id、局部 uv 和邻近距离差�
 
 **对照阅读**
 
-#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质、#974 Noise Holes / 把 simplex noise 转成“彩色纸层洞”的 2D s...、#106 Digital Brain / Voronoi 科技网络纹理
+#974 Noise Holes / 把 simplex noise 转成“彩色纸层洞”的 2D s...、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质、#106 Digital Brain / Voronoi 科技网络纹理
 
 **边界与注意**
 
@@ -1564,7 +1564,7 @@ Voronoi 边界天然适合做裂纹，距离到边界可直接转为 crack mask�
 
 **对照阅读**
 
-#681 Blocks / 纹理化二维 Voronoi 方块 shader、#106 Digital Brain / Voronoi 科技网络纹理、#974 Noise Holes / 把 simplex noise 转成“彩色纸层洞”的 2D s...、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡
+#681 Blocks / 纹理化二维 Voronoi 方块 shader、#974 Noise Holes / 把 simplex noise 转成“彩色纸层洞”的 2D s...、#106 Digital Brain / Voronoi 科技网络纹理、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡
 
 **边界与注意**
 
@@ -1692,7 +1692,7 @@ sqrt(16*x*y*(1-x)*(1-y)) 是便宜的方形 cell 中心窗函数。；先累积�
 - 深读：[doc](../../../deep-generated/shaders/XdyXz3-Noise_Holes.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_topographic_noise_paper_holes_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_topographic_noise_paper_holes_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1716,7 +1716,7 @@ Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader�
 
 **对照阅读**
 
-#681 Blocks / 纹理化二维 Voronoi 方块 shader、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例
+#681 Blocks / 纹理化二维 Voronoi 方块 shader、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
 
 **边界与注意**
 

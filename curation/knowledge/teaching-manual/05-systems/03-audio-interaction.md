@@ -41,7 +41,7 @@
 | #760 Music - Always With Me / Music - Always With Me 的价值在两个方向 | 已深读，建议二次审计（reviewed_visual_and_code_sound_fanart_rights_sensitive） | Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”… | [doc](../../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
 | #417 Techno Song (sound) / GPU techno song + 可视化界面 | 已深读，已有二次复查记录（reviewed_visual_and_code_sound_limited） | 一个 GPU techno song + 可视化界面。Common 中实现鼓、贝斯、琶音、lead、verse/drop/chorus 编排，Sound pass 输出整首歌，Image pass 绘制唱盘、pad 和波形作为音乐 UI；… | [doc](../../../deep-generated/shaders/sls3WM-Techno_Song_sound_.md) |
 | #766 The Sanctuary / “氛围音乐驱动视觉”的代表样本 | 已深读，已有二次复查记录（reviewed_visual_and_code_sanctuary_sound_texture） | 一个“氛围音乐驱动视觉”的代表样本。视觉侧是中等复杂度 SDF 室内空间和 triplanar 纹理，音频侧则有清晰的乐器、音阶、合唱、鼓和 echo 结构，适合作为 sound pass 支持能力的重点参考。 | [doc](../../../deep-generated/shaders/4ddfWX-The_Sanctuary.md) |
-| #928 Cell / 受音乐频段驱动的有机细胞管线 shader | 已深读，建议二次审计（reviewed_visual_and_code_cell_restricted_music） | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞… | [doc](../../../deep-generated/shaders/Xdl3R4-Cell.md) |
+| #928 Cell / 受音乐频段驱动的有机细胞管线 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_cell_restricted_music） | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞… | [doc](../../../deep-generated/shaders/Xdl3R4-Cell.md) |
 | #129 sound - acid jam / 完整的 Shadertoy Sound pass acid t... | 已深读，已有二次复查记录（reviewed_visual_and_code_sound_pass_acid_synth_deep） | 一个完整的 Shadertoy Sound pass acid techno 小合成器。Sound 端用纯 GLSL 生成 303 风格低音线、909 倾向底鼓、开镲、噪声特效和带 echo 的高音线；Image 端用 SDF 按钮、旋钮… | [doc](../../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) |
 
 ### 横向比较顺序
@@ -57,9 +57,7 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #760 Music - Always With Me / Music - Always With Me 的价值在两个方向 | 已深读，建议二次审计（reviewed_visual_and_code_sound_fanart_rights_sensitive） | Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”… | [doc](../../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
-| #928 Cell / 受音乐频段驱动的有机细胞管线 shader | 已深读，建议二次审计（reviewed_visual_and_code_cell_restricted_music） | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞… | [doc](../../../deep-generated/shaders/Xdl3R4-Cell.md) |
 | #806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化 | 已深读，建议二次审计（reviewed_visual_and_code_music_ribbons） | 一个音乐 FFT 驱动的 SDF ribbon 可视化。核心在 Buffer A：音乐频段决定 ribbon 发光和相机微动；最终 Image pass 只负责 FXAA 后处理。 | [doc](../../../deep-generated/shaders/lds3zr-Ribbons.md) |
-| #884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader | 已深读，建议二次审计（reviewed_visual_and_code_gameboy_fft_screen_deep） | 一个复古 Game Boy 屏幕风格的音频可视化 shader。它先把屏幕量化成约 60 列的低分辨率网格，再从音乐纹理读取频谱和波形：频谱画成底部柱状像素块，波形画成中部横向亮线；顶部文字通过浮点常数编码的位图字体绘制，左右边框用程序网… | [doc](../../../deep-generated/shaders/XdlGzr-Gameboy_.md) |
 
 本章学习目标：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
@@ -69,7 +67,7 @@
 - 难度范围：1-5
 - 角色结构：核心 12，参考 6，案例 5，进阶 3，教程 2
 - 预览能力：完整可预览 20，媒体缺失 8
-- 整理质量：初次深读 28，二次复查 23，二次审计候选 27
+- 整理质量：初次深读 28，二次复查 25，二次审计候选 27
 
 高频辅助技术：
 
@@ -392,7 +390,7 @@ scene() 返回 material id，可在单次 SDF 命中后区分建筑和悬浮物�
 - 深读：[doc](../../../deep-generated/shaders/Xdl3R4-Cell.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 核心，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cell_restricted_music）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cell_restricted_music）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、Cubemap、音乐 FFT
 - Pass/Input：pass image 1；input texture 2，cubemap 1，music 1；预览 完整可预览
 
@@ -416,7 +414,7 @@ Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复�
 
 **对照阅读**
 
-#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#480 Abandoned base / 带程序化音频的废弃基地走廊、#766 The Sanctuary / “氛围音乐驱动视觉”的代表样本、#863 3D Audio Visualizer / 火焰、能量或发光体效果
+#480 Abandoned base / 带程序化音频的废弃基地走廊、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#766 The Sanctuary / “氛围音乐驱动视觉”的代表样本
 
 **边界与注意**
 
@@ -643,7 +641,7 @@ Image pass 加 Sound pass。Image 中 xoffset(z) 让走廊中心随 z 缓慢左�
 
 **对照阅读**
 
-#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化、#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线、#949 My First Shader Sound / 完整的 shader sound 示例
+#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化、#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线、#928 Cell / 受音乐频段驱动的有机细胞管线 shader
 
 **边界与注意**
 
@@ -1037,7 +1035,7 @@ Star + StarLayer + Hash21 是构建程序星空的基础三件套。；万花筒
 - 深读：[doc](../../../deep-generated/shaders/XdlGzr-Gameboy_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：2 / 案例，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_gameboy_fft_screen_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_gameboy_fft_screen_deep）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、音乐 FFT、抗锯齿、依赖音频、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 

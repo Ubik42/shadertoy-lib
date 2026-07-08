@@ -35,7 +35,7 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #892 Creation Stone / 透明蓝色宝石/水晶 shader | 已深读，建议二次审计（reviewed_visual_and_code_creation_stone_density_feedback） | Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A raymarch 多面体外壳并缓存法线与距离，再在 Image pass 中折射进入内部密度场，混合 cubemap 反射、Fresnel、蓝… | [doc](../../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
+| #892 Creation Stone / 透明蓝色宝石/水晶 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_creation_stone_density_feedback） | Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A raymarch 多面体外壳并缓存法线与距离，再在 Image pass 中折射进入内部密度场，混合 cubemap 反射、Fresnel、蓝… | [doc](../../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
 | #963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例 | 已深读，已有二次复查记录（reviewed_visual_and_code_refraction_fresnel） | 透明玻璃材质的反射折射与菲涅耳教学案例。它用 cubemap 作为环境、checkerboard 作为参照平面，主物体默认是玻璃球；相机光线命中玻璃后按 Fresnel 权重混合外部反射和内部折射路径，内部路径会多次反射并按距离累积吸收。… | [doc](../../../deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
 | #607 Multiple Transparency / 手动 ray stack 的多透明物体实验 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个手动 ray stack 的多透明物体实验。它在 Buffer A 中构造反射/折射子光线栈，反向累积颜色和吸收，再由 Image pass 做景深和调色，展示多层玻璃、酒液和高光互相穿透的效果。 | [doc](../../../deep-generated/shaders/XtyGWD-Multiple_Transparency.md) |
 | #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 已深读，建议二次审计（reviewed_visual_and_code_refractive_crystal_volume） | 一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积… | [doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #892 Creation Stone / 透明蓝色宝石/水晶 shader | 已深读，建议二次审计（reviewed_visual_and_code_creation_stone_density_feedback） | Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A raymarch 多面体外壳并缓存法线与距离，再在 Image pass 中折射进入内部密度场，混合 cubemap 反射、Fresnel、蓝… | [doc](../../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
 | #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 已深读，建议二次审计（reviewed_visual_and_code_refractive_crystal_volume） | 一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积… | [doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
 | #932 A lonely diamond... / raymarch 透明钻石 shader | 已深读，建议二次审计（reviewed_visual_and_code_transparent_diamond_refraction_deep） | 一个 raymarch 透明钻石 shader。几何上，它用多组平面半空间交集构造可变切面数的钻石形体；材质上，它在命中表面后对 R/G/B 通道分别进行多次折射和反射，使用不同折射率模拟色散，并在射线逃出时采样 cubemap 环境。最… | [doc](../../../deep-generated/shaders/ltfXDM-A_lonely_diamond.md) |
 
@@ -68,7 +67,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 35，二次审计候选 30
+- 整理质量：初次深读 40，二次复查 36，二次审计候选 30
 
 高频辅助技术：
 
@@ -182,7 +181,7 @@
 - 深读：[doc](../../../deep-generated/shaders/XdcyDM-Creation_Stone.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 参考，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_creation_stone_density_feedback）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_creation_stone_density_feedback）
 - 技术标签：半透明、次表面散射与有机材质、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、纹理采样、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input texture 2，buffer 1，cubemap 1；预览 完整可预览
 
@@ -206,7 +205,7 @@ Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A ra
 
 **对照阅读**
 
-#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#402 marble / 玻璃弹珠 raymarch shader、#290 IcePrimitives / 可调参数的 SDF 冰材质基元展示
+#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#402 marble / 玻璃弹珠 raymarch shader、#290 IcePrimitives / 可调参数的 SDF 冰材质基元展示、#668 Crystal Drops / 多 pass 透明液滴光学 shader
 
 **边界与注意**
 
@@ -358,7 +357,7 @@ Image pass 基于 IQ primitives 的 SDF 集合，包含 plane、sphere、box、r
 
 **对照阅读**
 
-#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#197 Fractured Orb / 碎裂透明球体 shader、#668 Crystal Drops / 多 pass 透明液滴光学 shader
+#892 Creation Stone / 透明蓝色宝石/水晶 shader、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#197 Fractured Orb / 碎裂透明球体 shader、#668 Crystal Drops / 多 pass 透明液滴光学 shader
 
 **边界与注意**
 
@@ -622,7 +621,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 
 **对照阅读**
 
-#932 A lonely diamond... / raymarch 透明钻石 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#402 marble / 玻璃弹珠 raymarch shader、#321 Fast Thin-Film Interference / 快速薄膜干涉和色散模拟 shader
+#932 A lonely diamond... / raymarch 透明钻石 shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#402 marble / 玻璃弹珠 raymarch shader
 
 **边界与注意**
 
@@ -810,7 +809,7 @@ Refractive Index 是一个“先追激光路径，再从相机看折射场”的
 
 **对照阅读**
 
-#290 IcePrimitives / 可调参数的 SDF 冰材质基元展示、#114 Abstract Glassy Field / 发热玻璃 blob 通道、#512 Refraction + post proc / 实时 SDF 折射和后处理示例、#189 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader
+#892 Creation Stone / 透明蓝色宝石/水晶 shader、#290 IcePrimitives / 可调参数的 SDF 冰材质基元展示、#114 Abstract Glassy Field / 发热玻璃 blob 通道、#512 Refraction + post proc / 实时 SDF 折射和后处理示例
 
 **边界与注意**
 
@@ -1000,7 +999,7 @@ Buffer A 和 Buffer B 都在生成随时间演化的向量/状态场。Buffer A 
 
 **对照阅读**
 
-#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例
+#892 Creation Stone / 透明蓝色宝石/水晶 shader、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例
 
 **边界与注意**
 
@@ -1380,7 +1379,7 @@ abs(sd)-thickness 是把实体 SDF 变成薄壳玻璃的快捷方法。；简单
 
 **对照阅读**
 
-#663 Cloudy crystal / CC0 云晶体 shader、#70 Let's self reflect / 多面体镜盒 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader
+#663 Cloudy crystal / CC0 云晶体 shader、#70 Let's self reflect / 多面体镜盒 shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例
 
 **边界与注意**
 
@@ -1456,7 +1455,7 @@ effect 从 2D texture 生成动态图案，displacement(p) 把这个图案映射
 
 **对照阅读**
 
-#402 marble / 玻璃弹珠 raymarch shader、#975 DragonBall / 极简透明橙色球 SDF shader、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#936 simple refraction test / SDF 透明折射路径测试
+#402 marble / 玻璃弹珠 raymarch shader、#975 DragonBall / 极简透明橙色球 SDF shader、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#892 Creation Stone / 透明蓝色宝石/水晶 shader
 
 **边界与注意**
 
@@ -1645,7 +1644,7 @@ DragonBall 是一个极简透明橙色球 SDF shader。它用 32 步 sphere trac
 
 **对照阅读**
 
-#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#402 marble / 玻璃弹珠 raymarch shader、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...
+#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#402 marble / 玻璃弹珠 raymarch shader
 
 **边界与注意**
 

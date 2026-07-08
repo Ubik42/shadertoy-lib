@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T07:34:49.753Z",
+  "generated_at": "2026-07-08T08:04:51.892Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -112387,6 +112387,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
+        "postprocessing",
         "multi-pass-feedback",
         "patterns-geometry",
         "interaction-game-ui",
@@ -121227,6 +121228,7 @@
         "water-terrain-nature",
         "lighting-materials",
         "multi-pass-feedback",
+        "patterns-geometry",
         "texture-media",
         "visual-composition"
       ],
@@ -126253,6 +126255,7 @@
         "volumetric-clouds",
         "lighting-materials",
         "audio-sound",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -126355,24 +126358,24 @@
             "reason": "文本强调半透明/SSS"
           },
           {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
-          {
             "chapter": "systems.audio-interaction",
             "score": 8,
             "reason": "音频 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 4,
+            "reason": "交互 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 14,
+            "reason": "文本强调音频/交互"
           }
         ],
         "manual_reasons": [
@@ -126397,6 +126400,7 @@
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
+        "postprocessing",
         "simulation-fluid",
         "space-energy",
         "interaction-game-ui",
@@ -126495,6 +126499,16 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
@@ -126503,16 +126517,6 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
           }
         ],
         "manual_reasons": [
@@ -132682,6 +132686,8 @@
         "shader-fundamentals",
         "procedural-noise",
         "lighting-materials",
+        "postprocessing",
+        "patterns-geometry",
         "texture-media",
         "visual-composition"
       ],
@@ -132785,9 +132791,9 @@
             "reason": "输入类型 texture"
           },
           {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           }
         ],
         "manual_reasons": [

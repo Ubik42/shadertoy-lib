@@ -5,27 +5,27 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 306,
+    "queued_count": 305,
     "p0": 0,
     "p1": 57,
-    "p2": 249
+    "p2": 248
   },
   "counts_by_category": {
     "second-pass-reviewed": 301,
-    "complex-technique": 215,
+    "complex-technique": 214,
     "top-200-audit": 200,
     "multi-pass-feedback": 152,
     "preview-capability-gap": 112,
-    "media-runtime-audit": 102,
+    "media-runtime-audit": 101,
     "missing-media": 65,
     "interaction-audit": 58,
     "preview-or-render-issue": 25,
-    "rights-risk-review": 13
+    "rights-risk-review": 12
   },
   "counts_by_priority": {
     "P0": 0,
     "P1": 57,
-    "P2": 249
+    "P2": 248
   },
   "queue": [
     {
@@ -9423,54 +9423,6 @@
         "image": 1
       },
       "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Xdl3R4",
-      "name": "Cell",
-      "zh_subtitle": "受音乐频段驱动的有机细胞管线 shader",
-      "author": "iq",
-      "likes": 119,
-      "sequence": 928,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xdl3R4",
-      "document_path": "curation/deep-generated/shaders/Xdl3R4-Cell.md",
-      "local_folder": "assets/love-top-1000/000119-Xdl3R4-Cell",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_cell_restricted_music",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 1,
-        "music": 1,
-        "texture": 2
-      },
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
