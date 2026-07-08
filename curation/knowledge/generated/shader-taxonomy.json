@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:44:31.007Z",
+  "generated_at": "2026-07-08T04:47:18.931Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -43542,6 +43542,7 @@
           "bloom|glow|辉光|光晕"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "lighting-materials",
@@ -44045,8 +44046,11 @@
         "topics": [
           "shader-fundamentals",
           "volumetric-clouds",
+          "simulation-fluid",
+          "patterns-geometry",
           "space-energy",
           "audio-sound",
+          "interaction-game-ui",
           "visual-composition"
         ],
         "shadertoy_tags": [

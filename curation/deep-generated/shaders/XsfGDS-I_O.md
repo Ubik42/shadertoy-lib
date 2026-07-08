@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 没有音乐或频谱输入时画面会暗很多。
 - 方块轨迹不保存历史，视觉复杂度完全来自同一帧的 70 个实例。
 - 左右分区依赖 `sign(uv.x)`，中心附近有手写避零修正。
+
+## 二次复查记录
+
+这条应放进“音频响应 UI/抽象可视化”章节。它只采音乐纹理的两个频段 `x=0.15` 和 `x=0.30`，用平均值作为 `pulse`。这个选择很务实：不是完整频谱分析，而是找稳定能驱动画面亮度的能量信号。
+
+方块雨的结构适合讲实例循环。70 个 block 没有状态缓存，每帧通过 `tickTime = iTime*z*speed + i*1.23753` 重新计算生命周期；`floor(tickTime)` 作为随机 seed，`fract(tickTime)` 决定 y 位置。`z` 同时控制速度、尺寸、亮度和层级，形成 2D depth illusion。
+
+每个矩形的显示分成三层：`box` 圆角矩形 SDF 得到主体，`dust = smoothstep(0.22,0,b)*pulse` 做软光晕，`shine` 做边缘高光。手册中可把它作为前端音频支持的轻量验证例子：没有音频时仍能显示结构，但缺少 pulse 后效果明显变弱。
+
+## 后续复查重点
+
+- 标签建议：audio reactive、frequency texture、rect SDF、falling blocks、UI visualization、pulse。
+- 手册中应写清楚 `iChannel0` 是音乐输入，前端预览要有音频纹理或 fallback。
+- 可与 Sound pass 区分：本条读取音乐输入，不自己合成声音。

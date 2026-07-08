@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：初次深读 39，二次复查 27，二次审计候选 37
+- 整理质量：初次深读 39，二次复查 28，二次审计候选 37
 
 高频辅助技术：
 
@@ -1052,7 +1052,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#437 Sparks from fire / 纯 2D 火星素材生成 shader、#330 Ball Of Fire / 紧凑的程序火球/日冕 shader、#394 Torus_Thingy_8 / raymarched 发光 torus/knot 小品、#503 Rainbow Laser Beam / 屏幕空间彩虹激光特效
+#503 Rainbow Laser Beam / 屏幕空间彩虹激光特效、#437 Sparks from fire / 纯 2D 火星素材生成 shader、#330 Ball Of Fire / 紧凑的程序火球/日冕 shader、#394 Torus_Thingy_8 / raymarched 发光 torus/knot 小品
 
 **边界与注意**
 
@@ -1520,7 +1520,7 @@ vec2(length(p.xy)-R, p.z) 是 torus 类 SDF 的核心截面变换。；对截面
 - 深读：[doc](../../../deep-generated/shaders/XtBXW3-Rainbow_Laser_Beam.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：1 / 案例，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、曲线_线段距离、Bloom_Glow、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1544,7 +1544,7 @@ vec2(length(p.xy)-R, p.z) 是 torus 类 SDF 的核心截面变换。；对截面
 
 **对照阅读**
 
-#798 Disco Sun Vortex / 暖色抽象太阳涡旋、#517 Plasma Waves / 纯 2D 的发光曲线壁纸 shader、#437 Sparks from fire / 纯 2D 火星素材生成 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader
+#437 Sparks from fire / 纯 2D 火星素材生成 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#876 Bim Boom Bam / 程序爆炸 atlas generator、#517 Plasma Waves / 纯 2D 的发光曲线壁纸 shader
 
 **边界与注意**
 

@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 
 - 几何构造高度绑定二十面体折叠，迁移到其他拓扑时需要重写对称群和索引逻辑。
 - 视觉上主要依赖单一主体形变，场景叙事和环境层次较少。
+
+## 二次复查记录
+
+这条应放进“对称折叠、多面体索引与拓扑变形”章节。`initIcosahedron` 建立二十面体折叠平面，`pModIcosahedron` 把任意点折回基本域，`pModIcosahedronIndexed` 在折叠的同时返回面片/区域索引。这个索引后续进入 `spectrum(idx)`，让几何对称域直接驱动调色。
+
+变形部分不是普通绕 y 轴 twist。`icosahedronVertex` 和 `icosahedronAxisDistance` 找离当前点最近的二十面体顶点方向，`pTwistIcosahedron` 围绕该局部顶点轴做扭转，因此面团的形变贴合多面体拓扑。`SEAMLESS_LOOP` 还通过时间和空间重复处理让动画首尾连续。
+
+渲染仍然是标准 SDF 管线：`model` 做全局旋转和 twist，`map` 返回距离、颜色和 id，`calcIntersection` raymarch，后面接 normal、AO、soft shadow、directional/ambient/back light 和 Fresnel。手册中应强调它是“折叠几何 + 材质索引 + 常规渲染管线”的组合。
+
+## 后续复查重点
+
+- 标签建议：icosahedron folding、symmetry domain、face index、topology twist、soft SDF material、seamless loop。
+- 手册中应画出折叠域如何同时产生距离场和颜色索引。
+- 可与普通 noise twist 区分：本条 twist 轴由多面体最近顶点决定。

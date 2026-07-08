@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:44:31.698Z",
+  "generated_at": "2026-07-08T04:47:19.616Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -67006,6 +67006,7 @@
       "document_path": "curation/deep-generated/shaders/WcdczB-Dark_Transit.md",
       "likes": 169,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
@@ -67093,6 +67094,16 @@
             "reason": "文本强调性能/短代码"
           },
           {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
@@ -67103,19 +67114,9 @@
             "reason": "文本强调完整场景组织"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 14,
-            "reason": "技术是 2D SDF/线段距离"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
           }
         ],
         "manual_reasons": [
@@ -67813,8 +67814,11 @@
       "topics": [
         "shader-fundamentals",
         "volumetric-clouds",
+        "simulation-fluid",
+        "patterns-geometry",
         "space-energy",
         "audio-sound",
+        "interaction-game-ui",
         "visual-composition"
       ],
       "primary_chapter": "natural.fire-energy",
@@ -67902,6 +67906,11 @@
           },
           {
             "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
             "score": 14,
             "reason": "技术是 2D SDF/线段距离"
           },
@@ -67914,11 +67923,6 @@
             "chapter": "material.postprocess-color",
             "score": 15,
             "reason": "技术是后处理"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
           }
         ],
         "manual_reasons": [

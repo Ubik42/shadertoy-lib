@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 光束完全是 2D 屏幕空间，没有遮挡、深度或真实体积散射。
 - 亮度直接累加，局部容易过曝。
 - `floor(iTime*20)` 会带来刻意的跳帧闪烁，平滑动画需求下要调整。
+
+## 二次复查记录
+
+这条应放进“屏幕空间能量束与曲线 glow”章节。`Strand` 是核心小函数：用 `sin(fragCoord.x*hscale + iTime*timescale + hoffset)` 得到中心线 y，再用 `1.0-abs(fragCoord.y-center)` 转成线条亮度。外层 `glow = 0.06*iResolution.y` 给中心线加分辨率相关的软光。
+
+主函数叠了 6 条不同颜色、频率、幅度和速度的 strand，并用共同的 `sin(iTime)*30` 推动相位，使整个彩虹束一起扭动。这个方法非常适合 2D UI/VFX：没有 geometry，也不需要粒子，只要多条参数略不同的曲线。
+
+`Muzzle` 用右侧屏幕位置和极角 `theta` 生成发射口。`sin(theta*20 + floor(iTime*20)*-35)` 改变径向长度，RGB 三通道各自用不同频率闪烁。教学中应说明它是屏幕空间装饰型发光，不处理遮挡和体积。
+
+## 后续复查重点
+
+- 标签建议：laser beam、screen-space VFX、sine strand、glow、muzzle flare、rainbow。
+- 手册中应把 strand 和 muzzle 分成两张小图讲：曲线发光 + 端点发射口。
+- 可与体积光束区分：本条是 2D 特效，适合 HUD/技能效果原型。

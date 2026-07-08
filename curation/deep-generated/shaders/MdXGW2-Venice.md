@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 反射只追一次，水体没有折射或真实深度。
 - 建筑块沿运河重复，远处会有模式感。
 - 纹理资源参与材质和云/月效果，缺资源时真实感会明显下降。
+
+## 二次复查记录
+
+这条应放进“程序城市与水面反射场景”章节。城市组织来自建筑索引：`getBuildingInfo` 根据 `pos.z/BUILDINGSPACING` 找当前楼块，并用左右河岸符号区分；`getBuildingParams` 通过 hash 给每栋楼高度、内缩、是否有 gallery/阳台等参数。这样重复街景既有秩序，又能逐栋变化。
+
+几何层由几类 SDF 模块构成。`baseBuilding` 做带窗洞和窗格的主楼，`baseGallery` 做拱廊和三角屋檐，`baseBridge` 做桥；`mapTerrain` 把桥、地面、路灯、建筑、gallery 合并，并返回 material id。命中后根据材质 id 和楼层/窗格 hash 决定墙面、廊道、路灯、窗灯亮灭。
+
+水面是单独的解析反射路径。主 ray 先检查是否击中 `y=0` 平面，如果击中且比城市命中近，就用 `waterHeightMap` 扰动法线，反射 ray 后再调用 `intersect` 追城市场景。教学上应把它作为“平面水反射比把水建成复杂 SDF 更划算”的案例。
+
+## 后续复查重点
+
+- 标签建议：程序城市、建筑索引、SDF 运河、水面反射、窗灯 hash、Venice。
+- 手册中应画出 `building index -> params -> SDF modules -> water reflection ray`。
+- 可与自然水体区分：本条水面服务城市镜头和灯光反射。

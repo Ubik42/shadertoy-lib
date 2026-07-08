@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：初次深读 37，二次复查 26，二次审计候选 31
+- 整理质量：初次深读 37，二次复查 27，二次审计候选 31
 
 高频辅助技术：
 
@@ -790,7 +790,7 @@ Image pass 引入 music 输入，但主图像代码主要使用 iTime、BPM 修�
 
 **对照阅读**
 
-#792 Aurora [399 chars] / 极短 volumetric godray 参考、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch
+#792 Aurora [399 chars] / 极短 volumetric godray 参考、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#497 Dark Transit / 极短的低步数隧道 raymarch
 
 **边界与注意**
 
@@ -1055,7 +1055,7 @@ mainImage 只有 20 步主循环。每步从屏幕方向得到采样点 p，再�
 
 **对照阅读**
 
-#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#380 [TWITCH] Mandelbox Sweeper / Twitch live coding 产物的 Mandelbo...
+#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#497 Dark Transit / 极短的低步数隧道 raymarch
 
 **边界与注意**
 
@@ -1145,7 +1145,7 @@ code-golf 光效常用多层累积替代显式体积 raymarch。；sqrt(1-dot(p,
 - 深读：[doc](../../../deep-generated/shaders/WcdczB-Dark_Transit.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、曲线_线段距离、SDF_Raymarching、Bloom_Glow、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1169,7 +1169,7 @@ code-golf 光效常用多层累积替代显式体积 raymarch。；sqrt(1-dot(p,
 
 **对照阅读**
 
-#792 Aurora [399 chars] / 极短 volumetric godray 参考、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
+#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
 
 **边界与注意**
 

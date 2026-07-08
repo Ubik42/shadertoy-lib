@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 代码主要是多来源 shader 的整合，参数耦合很强，维护和移植成本高。
 - 大量宏默认关闭，单帧截图不能代表全部功能。
 - 物理量和美术调参混在一起，调太阳高度会连带影响散射、海面和星空可见度。
+
+## 二次复查记录
+
+这条应放进“环境系统拼装：大气、云、海和天气模块”章节。它不是单一效果，而是一个单 pass 环境实验合集。`densities` 把 Rayleigh、Mie、云层、雨雾和高云密度塞进同一个高度函数，`scatter` 再用 8 步视线积分和 4 步朝光源积分把太阳、月亮、云和 aurora 的贡献混起来。
+
+海面部分应单独讲。`seaMap/seaMapHigh` 使用 Seascape 风格 choppy wave，`seaheightMapTracing` 用 height-field tracing 找水面交点，`seaGetNormal` 通过高频高度差分取法线，`getSeaColor` 再用 Fresnel、sky reflection、specular、月光高光和散射颜色合成水色。它和天空散射不是一套算法，只是在主函数里按视线落点拼接。
+
+教学上要强调它的价值和风险：价值在于展示真实环境 shader 常常是多个模块的组合，风险在于宏、物理参数、美术参数和来源代码强耦合。手册中适合作为“系统集成案例”，不适合作为初学者直接复刻的基础模板。
+
+## 后续复查重点
+
+- 标签建议：大气散射、天气合集、云密度、Seascape 海面、aurora、rainbow、模块耦合。
+- 手册中应画出 `densities -> scatter` 与 `sea tracing -> sea color` 两条主链路。
+- 前端可标注“当前截图只代表默认海面日出组合，源码含多个关闭模块”。

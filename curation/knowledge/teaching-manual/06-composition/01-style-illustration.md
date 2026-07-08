@@ -60,7 +60,6 @@
 | #763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本 | 已深读，建议二次审计（reviewed_visual_and_code_creepy_mountains_2d） | 一个很适合学习 2D 氛围剪影的样本。它不用真实体积光，而是多次缩放采样剪影场，把遮挡图案积累成逆光雾效；树、鸟和山脊都由小函数程序化生成。 | [doc](../../../deep-generated/shaders/Xlf3Rj-Creepy_Mountains.md) |
 | #851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader | 已深读，建议二次审计（reviewed_visual_and_code_stippled_ohanami_tree_buffer_paint_deep） | Ohanami Stipple 是一个“程序樱花树 + 点描绘画后处理”的多 pass shader。Buffer A 用 SDF/raymarch 生成树、地面和基础光照；Image pass 读取这张底图，再用随机圆点、亮度驱动半透明… | [doc](../../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
 | #543 Balatro Background Shaders / Balatro 风格的程序化旋涡背景 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 Balatro 风格的程序化旋涡背景。它先像素化屏幕坐标，再用半径相关角度扭曲和多次正弦域变形制造流动感，最后按变形后半径混合红蓝黑三色。 | [doc](../../../deep-generated/shaders/XXtBRr-Balatro_Background_Shaders.md) |
-| #499 Toon Cloud / 纯 2D 卡通云 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个纯 2D 卡通云 shader。它用正弦曲线和重复圆盘构造云边界，再叠加多层不同速度和颜色的云带，得到平面动画云海。 | [doc](../../../deep-generated/shaders/4t23RR-Toon_Cloud.md) |
 | #987 Just snow / 纯程序多层视差降雪 shader | 已深读，建议二次审计（reviewed_visual_and_code_hash_parallax_snow_dof_deep） | 一个纯程序多层视差降雪 shader。它把屏幕切成许多随深度缩放的格子层，每层用 hash 在格子内放置随机雪片，再用层编号控制风向、下落速度、大小、亮度和虚焦程度。视觉上看似简单白点，技术上是一个完整的 2D parallax part… | [doc](../../../deep-generated/shaders/ldsGDn-Just_snow.md) |
 
 本章学习目标：学习如何用有限形状、线条、色板和后期构成明确风格。
@@ -71,7 +70,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 25，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 26，二次审计候选 26
 
 高频辅助技术：
 
@@ -1300,7 +1299,7 @@ Voronoi line 不只适合噪声，也适合彩色玻璃、马赛克和地图分�
 - 深读：[doc](../../../deep-generated/shaders/4t23RR-Toon_Cloud.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：2 / 教程，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、云、雾、烟与体积积分、曲线_线段距离、SDF_Raymarching、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

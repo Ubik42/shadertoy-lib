@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 仍会有轻微 ghost/crossfade，作者也说明 mipmap 结果只是折中。
 - 需要额外低频随机纹理通道。
 - 对带方向性或结构语义强的贴图，offset 混合可能产生不合理局部结构。
+
+## 二次复查记录
+
+这条应放进“纹理去平铺与 mipmap 保持”章节。`textureNoTile(x,v)` 的思路非常工程化：先用低频随机纹理 `texture(iChannel1,0.005*x).x` 选出当前位置属于哪个 offset 区域，再把 `k*8` 拆成 `ia/ib/f`，也就是两个相邻 offset 和混合权重。
+
+最重要的细节是 `textureGrad`。函数在 offset 前先保存 `duvdx=dFdx(x)`、`duvdy=dFdy(x)`，再用原始导数采样主纹理 `iChannel0`。这样采样坐标虽然被随机 offset，但 mipmap 选择仍然接近原始缩放，不会像普通 `texture(x+offset)` 那样破坏导数。
+
+混合权重 `smoothstep(0.2,0.8,f-0.1*sum(cola-colb))` 不是纯粹按随机值过渡，还略受两次采样颜色差影响，减少高反差 crossfade。手册中应把它作为贴图工程技巧，和程序噪声、tri-planar、atlas 等放在纹理章节。
+
+## 后续复查重点
+
+- 标签建议：texture de-tiling、random offset、textureGrad、mipmap、crossfade、iq。
+- 手册中应画出 `low-frequency random -> two offsets -> gradient-preserved blend`。
+- 可与简单 noise overlay 区分：本条重点是保持原纹理细节而减弱重复。

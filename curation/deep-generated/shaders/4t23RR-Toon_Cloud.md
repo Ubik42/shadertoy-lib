@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 这是 2D 图案，没有透视、体积厚度或真实光照。
 - 云形由几组正弦控制，长时间观看会暴露周期性。
 - 层数和 blur 都是固定调参，适配不同画幅时需重看构图。
+
+## 二次复查记录
+
+这条应放进“2D 风格化云层：曲线、圆盘和视差层”章节。它完全不依赖 noise 或体积积分，而是用 `Func(x)` 生成云带中心曲线，用 `FuncR(x)` 给每个重复圆盘一个半径。`Layer` 先用 `step(Qt.y, Func(Qt.x))` 得到底部云带，再检查当前、前一个、后一个 cell 的圆盘距离，保证圆润云边在 cell 边界处连续。
+
+多层结构很适合教学。主函数让 `J` 从 0 到 1 每 0.2 递增，共 6 层；每层有不同时间速度、垂直偏移、blur 宽度和颜色。`mix(CloudColor, vec3(1), J)` 让远层偏青蓝、近层偏白，速度差制造简单视差。
+
+它适合提醒学习者：卡通云可以先从稳定的 2D 形状函数做起，不必一开始就做 3D density 和 scattering。手册中可把它放在体积云章节前面，作为风格化云的轻量路径。
+
+## 后续复查重点
+
+- 标签建议：2D toon cloud、正弦云带、重复圆盘、parallax layers、smoothstep 边缘。
+- 手册中应画出 `Func baseline + neighbor disks -> Layer alpha -> multi-layer color`。
+- 可与体积云区分：本条是平面图形合成，适合 UI/插画背景。
