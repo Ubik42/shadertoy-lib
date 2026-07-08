@@ -51,11 +51,20 @@ Pass 结构如下：
 - Buffer A 虽然是自输入结构，但主要用途是预计算当前噪声，不是传统时间反馈积累。
 - 当前本地源码未见明确开源许可证，知识库中按学习分析条目处理。
 
+## 二次复查记录
+
+Noise Flow Lines 应放在“流场线条渲染 / 预计算噪声角度图”的分支。它不是粒子模拟，也不是严格 line integral convolution；它在每个 cell 局部重建短流线段，并把昂贵的 fBm 角度场提前写到 Buffer A，换取 Image pass 的实时性。
+
+Buffer A 把 `fBm(uv, 6., iTime/1.5)` 转成角度写入 R 通道，同时把更高尺度的静态 fBm 作为颜色噪声写入其他通道。Image pass 把屏幕映射到约 72 格的网格，每个像素只检查附近 7x7 cell。每个 cell 取随机 offset 后，连续 6 次读取角度、转成方向 `vec2(cos(a), sin(a))`，用 `distLine` 把短线段画出来。
+
+这条最适合教“固定预算近似流线”。真正的粒子积分会维护粒子状态，LIC 会沿向量场做较长积分；这里每个像素只看邻近 cell 和固定段数，因此成本稳定、实现短，但会有局部重复和网格结构。对毛发、风场、纤维背景、抽象流线图，它是很实用的近似。
+
 ## 后续复查重点
 
 - 生成一张“Buffer A 角度图 vs 最终流线图”的对照截图。
 - 与 2D Vector Field Flow 交叉引用：一个画箭头，一个画流线。
 - 在前端索引中加入 `flow field`, `fiber`, `line rendering`, `precomputed noise buffer`。
+- 教学书中和 `Visualizing Curl Noise` 对比：一个画静态重建流线，一个用 curl feedback 积分历史纹理。
 
 ## 结构化初稿来源
 

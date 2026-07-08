@@ -81,11 +81,20 @@ Triangulated Heightfield Trick 2 的价值在 traversal 算法：它不是普通
 - 二次 shadow trace 成本不低，复杂场景可能需要降低步数或简化阴影。
 - thumbnail: assets/love-top-1000/000139-tlXSzB-Triangulated_Heightfield_Trick_2/thumbnail.jpg
 
+## 二次复查记录
+
+Triangulated Heightfield Trick 2 是第一版算法的更规整版本，适合放在同一系列的进阶小节。它把高度场组织到等边三角形 tiling 上，而不是方格对角线三角；这样三角形更均匀，视觉上更像自然 low-poly 地形，也便于画 wireframe 边线。
+
+`trace` 的主线是：先进入 heightfield 的 y slab，确定当前等边三角形的三个角点，采样初始高度；随后把 ray 投影到三组三角网格线坐标，计算下一条边的距离。每次跨边，只把对侧角点 mirror 到邻接三角形并重新采样高度，另外两个点复用。命中后用三角面积算 barycentric，用 `min(bary)` 直接强化边线。
+
+教学上可以把它与 `XlcBRX` 对照：第一版强调方格对角线和 rolling vertex update，第二版强调等边三角网格、barycentric 边线和纹理高度输入。两者共同说明，高度场不只有 raymarch 一条路，也可以按实际三角网格做精确 traversal。
+
 ## 后续复查重点
 
 - 适合与 `Triangulated Heightfield Trick` 系列和 voxel traversal 样本建立相似关系。
 - 可作为 AI 生成“低多边形地形 / 三角网格高度场”时的算法参考。
 - 前端源码面板可突出 `trace` 函数和 `sampleHeightfield` 的关系。
+- 教学书中补一个“第一版 vs 第二版”的对照表：square diagonal grid 与 equilateral triangle grid。
 
 ## 结构化初稿来源
 

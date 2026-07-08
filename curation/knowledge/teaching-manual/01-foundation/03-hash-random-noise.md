@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：初次深读 46，二次复查 12，二次审计候选 25
+- 整理质量：初次深读 46，二次复查 14，二次审计候选 25
 
 高频辅助技术：
 
@@ -906,7 +906,7 @@ Simplex noise 的核心是 skew lattice、选择 simplex 三角形、顶点梯�
 - 深读：[doc](../../../deep-generated/shaders/mlsSWH-Visualizing_Curl_Noise.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：4 / 核心，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_feedback_simulation）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_feedback_simulation）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、抗锯齿、色调映射、Domain Warping
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -1285,7 +1285,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 - 深读：[doc](../../../deep-generated/shaders/lsyfDV-Noise_Flow_Lines.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_noise_flow_lines_feedback）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_noise_flow_lines_feedback）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机、2D 形状函数、mask 与抗锯齿、曲线_线段距离、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 

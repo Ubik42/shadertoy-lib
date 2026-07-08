@@ -82,10 +82,21 @@ Procedural Swords 是一个完整的像素剑生成管线。它把“形状生�
 - thumbnail: assets/love-top-1000/000140-slBXWc-Procedural_Swords/thumbnail.jpg
 - no external media dependency detected
 
+## 二次复查记录
+
+Procedural Swords 应放在“程序化 2D sprite 生成器 / 像素艺术 mask 管线”的分支。它和多数 3D shader 完全不同：重点不是光照或 raymarch，而是如何把一个低分辨率武器 sprite 拆成多个可组合的离散通道。
+
+Buffer A 生成剑刃和宝石。`hexagon` 与尺寸参数决定剑尖、斜切、方头等轮廓，输出通道区分外轮廓、内轮廓和实体；`stepHole/chooseN` 进一步生成条纹式高光与暗部。Buffer B 生成手柄/护手：先用镜像随机噪声初始化，再多帧运行 cellular automata，并清理孤立点、内外角和 outline。Buffer C 生成左右镜像的噪声纹理，专门服务手柄内部材质。
+
+Image pass 才负责“像素艺术”观感：屏幕坐标被映射到低分辨率 sprite 网格，并用 `ceil` 保持硬边；`darkMap/lightMap/handleMap` 将离散 mask 值映射到不同调色板。这个设计非常适合教学“先做结构 mask，最后统一配色”的 2D 程序生成策略。
+
+复刻时可以不碰完整 fork 源码，而是学习架构：mask pass、CA shape pass、noise material pass、palette compose pass。把剑换成盾牌、徽章或道具时，保留 pass 分工，重写 mask 规则即可。
+
 ## 后续复查重点
 
 - 可作为 procedural pixel art、multi-buffer generator、cellular automata sprite 的重点样本。
 - AI 检索时适合用来回答“生成像素武器/道具”的需求，但应返回流程和结构，不直接复制 fork 源码。
+- 前端预览应支持等待/跳到稳定帧，因为生成过程跨 120 帧。
 
 ## 结构化初稿来源
 

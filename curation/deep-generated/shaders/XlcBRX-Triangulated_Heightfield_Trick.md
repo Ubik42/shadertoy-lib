@@ -49,11 +49,20 @@ Pass 结构如下：
 - `tr2()` 最多 450 步，远距离或低角度视线仍可能成本较高。
 - 法线来自命中三角面，刻意保留 low-poly 外观，不适合光滑地形材质。
 
+## 二次复查记录
+
+Triangulated Heightfield Trick 是“高度场精确三角遍历”的基础算法条目，应放在地形章节的核心位置。它既不是 SDF sphere tracing，也不是普通 height raymarch；它把规则高度场当成真实三角网格，沿 xz grid 做 traversal，每一步只测试当前三角面。
+
+`tr2` 的关键是状态复用。每个方格拆成两个三角形，初始三角需要三个高度样本；之后每跨到相邻三角，只更新新进入的那个顶点高度，另外两个顶点复用。因此 `SINGLE_SAMPLE` 模式下，每一步只调用一次 `height()`，但仍然得到 ray-plane 交点和三角面法线。命中判断不是“高度差足够小”，而是 ray 与当前三角平面的交点是否落在当前 traversal 区间内。
+
+教学上它适合回答“为什么低多边形地形不一定要 mesh buffer”。只要地形是规则高度网格，就可以在 shader 内按 grid cell 逐步穿越，并用同一个 `tr2` 做主射线和 shadow ray。局限也清楚：它不能表达悬垂、洞穴或多层地貌。
+
 ## 后续复查重点
 
 - 和 Triangulated Heightfield Trick 2/3、Tetrahedral Voxel Traversal 建立系列引用。
 - 把 `SINGLE_SAMPLE` 和三采样版本的差异写成算法说明。
 - 对 AI 检索增加“heightfield DDA / ray-plane triangle trick”关键词。
+- 教学书中应与 `Terrian` 的 log-bisection height tracing 对照：一个追连续高度函数，一个追三角网格面。
 
 ## 结构化初稿来源
 

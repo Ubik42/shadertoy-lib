@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 23，二次审计候选 45
+- 整理质量：初次深读 91，二次复查 24，二次审计候选 45
 
 高频辅助技术：
 
@@ -1381,7 +1381,7 @@ metaballs 的 field 函数要关注导数连续性，quintic 比 cubic 更适合
 - 深读：[doc](../../../deep-generated/shaders/W3VXWc-Random_Subdivision_Traversal.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：PBR、BRDF、粗糙度与金属度、半透明、次表面散射与有机材质、Hash、随机、噪声与 fBM、SDF_Raymarching、麦克风_摄像头、Hash_随机、法线_阴影_AO、路径追踪
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 

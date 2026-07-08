@@ -78,11 +78,22 @@ Visualizing Curl Noise 是一个“curl 场驱动坐标反馈”的视觉化样�
 - 参数和光照是审美调参，迁移到别的场景时需要重新平衡 curl 步长、积累帧数和曲率强度。
 - thumbnail: assets/love-top-1000/000133-mlsSWH-Visualizing_Curl_Noise/thumbnail.jpg
 
+## 二次复查记录
+
+Visualizing Curl Noise 应放在“curl 场反馈可视化 / 非物理流体视觉”的核心章节。它比 `strange fluid` 更有明确数学结构：先从标量噪声场求梯度，再把梯度旋转 90 度得到二维 curl 方向，用这个方向推动上一帧纹理坐标。
+
+Buffer A 的关键代码就是 `dx = df/dx`、`dy = df/dy`、`curl = vec2(dy, -dx)`。随后 `uv += curl * .006` 读取上一帧自身纹理，把三角函数色彩图样不断卷曲积累。默认约 16 帧，`LONGER` 可加长历史。这里的“涡旋丝带”来自时间积分后的 domain warp，而不是单帧噪声图。
+
+Image pass 把 Buffer A 当高度图再次解释。`getHeight` 从颜色取亮度，四邻域高度差生成 bump 法线，`center*4-neighborSum` 近似曲率，随机纹理只用于扰动采样距离，避免规则条纹。红蓝方向高光、曲率乘法和 gamma 让平面反馈纹理看起来像浮雕材质。
+
+教学上它是解释 curl noise 的好入口：先展示标量 noise，接着展示梯度，接着展示 `vec2(dy,-dx)` 的旋转流向，最后展示 feedback 积分和 height shading。它应该明确标为“视觉流”，不应归为真实流体 solver。
+
 ## 后续复查重点
 
 - 可在本地 viewer 中和流体模拟类区分标注为“curl feedback visualizer”。
 - 适合放入 procedural-noise、multi-pass-feedback、simulation-fluid 交叉专题，但文案要说明它是视觉流而非真实 fluid solver。
 - 如后续录屏，建议展示前几秒如何从初始纹理逐步卷曲成稳定丝带。
+- 教学书中可与 `Noise Flow Lines` 对照：本条积分历史纹理，后者局部重建短线段。
 
 ## 结构化初稿来源
 

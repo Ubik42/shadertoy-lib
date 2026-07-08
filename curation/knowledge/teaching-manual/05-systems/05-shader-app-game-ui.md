@@ -59,9 +59,9 @@
 | #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 已深读，建议二次审计（reviewed_visual_and_code_humanimation_mocap_feedback） | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加… | [doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | #985 SDF Texture Font / 高价值的 SDF 字体参考 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_texture_font_cc0） | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学… | [doc](../../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
 | #630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库 | 已深读，建议二次审计（reviewed_visual_and_code_public_domain） | Cairo 风格 GLSL 2D 矢量绘图库。它在 fragment shader 中维护绘图上下文、路径距离场、渐变/纹理 source、抗锯齿 stroke/fill、变换栈和查询接口，用一个 demo 展示图表、文字、圆角矩形、曲线… | [doc](../../../deep-generated/shaders/lslXW8-2D_Vector_Graphics_Library.md) |
-| #723 Procedural Swords / 完整的像素剑生成管线 | 已深读，建议二次审计（reviewed_visual_and_code_pixelart_generator） | Procedural Swords 是一个完整的像素剑生成管线。它把“形状生成”和“上色”拆开：Buffer A 负责剑刃/宝石几何，Buffer B 用 cellular automata 生成手柄，Buffer C 生成对称噪声纹理，… | [doc](../../../deep-generated/shaders/slBXWc-Procedural_Swords.md) |
 | #761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本 | 已深读，建议二次审计（reviewed_visual_and_code_sound_animation） | Rubik's Ball 是一个“魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本。它把 Rubik's cube 的层旋转逻辑压缩成位置判断和四元数变换，再把每个块做成球面圆角壳体，视觉上比普通 cube 更柔和。 | [doc](../../../deep-generated/shaders/tslfWs-Rubik_s_Ball.md) |
 | #772 UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader | 已深读，建议二次审计（reviewed_visual_and_code_sci_fi_ui_sound） | 一个纯 GLSL 的科幻 HUD 组件库式 shader。它通过解析几何和 SDF 组合出多块 UI 面板，同时附带一个很轻的 sound pass 测试音频输出。 | [doc](../../../deep-generated/shaders/7t3fzs-UI_Test_4.md) |
+| #968 Basic Color Picker / Shadertoy 内可复用 HSV 取色器 | 已深读，建议二次审计（reviewed_visual_and_code_one_pixel_hsv_picker_deep） | 一个 Shadertoy 内可复用 HSV 取色器。Common 提供 picker_do、piker_draw、picker_getRGB 三个接口；Buffer A 通过自反馈只用第一个像素保存 HSV 和拖动状态；Image pas… | [doc](../../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md) |
 
 本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 26，二次审计候选 39
+- 整理质量：初次深读 59，二次复查 27，二次审计候选 39
 
 高频辅助技术：
 
@@ -901,7 +901,7 @@ GPU framebuffer Tetris 状态机 shader。它把每个 Tetris 棋盘压成 bit-p
 - 深读：[doc](../../../deep-generated/shaders/slBXWc-Procedural_Swords.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_pixelart_generator）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_pixelart_generator）
 - 技术标签：2D 形状函数、mask 与抗锯齿、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5；预览 完整可预览
 

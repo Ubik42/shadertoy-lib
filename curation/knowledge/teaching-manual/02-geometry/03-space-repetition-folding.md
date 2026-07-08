@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 23，二次审计候选 46
+- 整理质量：初次深读 92，二次复查 25，二次审计候选 46
 
 高频辅助技术：
 
@@ -2308,7 +2308,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 - 深读：[doc](../../../deep-generated/shaders/tXtyW8-tm_gyroid_2.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、色调映射、法线_阴影_AO、路径追踪、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2761,7 +2761,7 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 - 深读：[doc](../../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_livecoded_fractal_flythrough_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_livecoded_fractal_flythrough_deep）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Bloom_Glow、分形_空间折叠、法线_阴影_AO、路径追踪、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

@@ -58,11 +58,20 @@ Pass 结构如下：
 - 假 SSS 只是视觉近似，不能代表真实体积散射。
 - 当前预览完整，但没有对宏 `DISPLAY_HOLES`、`SOFT_RELECTIONS`、`SUB` 的不同组合做截图对比。
 
+## 二次复查记录
+
+Random Subdivision Traversal 应作为“程序细分结构 + traversal-aware raymarch”的高级案例。它不是在规则格子里简单放 box，而是在每个 offset grid cell 内做多轮随机 split，得到不同尺寸的 subdivision cell，再把这些 cell 挤出成 rounded box。真正的学习点是：raymarch 时不只看 SDF 距离，还利用 cell wall distance 加速穿越。
+
+`map` 会维护 `left/right/dim/idd` 等局部细分状态，最终得到当前点所在 subdivision cell 的局部位置 `gP`、尺寸 `gDim` 和 cell id。`DISPLAY_HOLES` 下会在顶部或侧面挖槽。`trace` 中每步调用 `map` 后，不是直接 `t += d`，而是 `t += min(d, gCD)`；`gCD` 是到当前 cell 边界的距离。这能避免在空旷区域被局部小几何的保守距离拖慢。
+
+材质部分也值得拆：Common 里放 GGX/Schlick/Smith 相关函数，Image 里叠加 soft shadow、AO、soft reflection 和假 subsurface scattering。SSS 不是物理体积积分，而是沿方向采样少量距离场，让糖果色方块边缘有半透明暖光。教学上可把它写成“空间细分算法 + 近似材质摄影”的组合，而不是只归为 SDF box。
+
 ## 后续复查重点
 
 - 提炼 `map()` 中随机 split traversal 的伪代码，写入 subdivision 知识页。
 - 把 `fldXWS` 和本条建立成互相关联的学习路径。
 - 检查 soft reflections 对性能和视觉的具体影响。
+- 教学书中补充 `t += min(d, gCD)` 的意义：结合 SDF 距离与 cell 边界距离。
 
 ## 结构化初稿来源
 

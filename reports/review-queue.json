@@ -5,16 +5,16 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 317,
+    "queued_count": 309,
     "p0": 0,
     "p1": 57,
-    "p2": 260
+    "p2": 252
   },
   "counts_by_category": {
     "second-pass-reviewed": 275,
-    "complex-technique": 223,
+    "complex-technique": 215,
     "top-200-audit": 200,
-    "multi-pass-feedback": 155,
+    "multi-pass-feedback": 152,
     "preview-capability-gap": 112,
     "media-runtime-audit": 102,
     "missing-media": 65,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 0,
     "P1": 57,
-    "P2": 260
+    "P2": 252
   },
   "queue": [
     {
@@ -8975,88 +8975,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "tXtyW8",
-      "name": "tm gyroid 2",
-      "zh_subtitle": "双 gyroid 周期曲面 raymarch shader",
-      "author": "tubeman",
-      "likes": 155,
-      "sequence": 588,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tXtyW8",
-      "document_path": "curation/deep-generated/shaders/tXtyW8-tm_gyroid_2.md",
-      "local_folder": "assets/love-top-1000/000155-tXtyW8-tm_gyroid_2",
-      "render_sample": "artifacts/render-samples/tXtyW8-tm_gyroid_2.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "W3VXWc",
-      "name": "Random Subdivision Traversal",
-      "zh_subtitle": "随机细分透光方块 traversal shader",
-      "author": "Shane",
-      "likes": 149,
-      "sequence": 642,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/W3VXWc",
-      "document_path": "curation/deep-generated/shaders/W3VXWc-Random_Subdivision_Traversal.md",
-      "local_folder": "assets/love-top-1000/000149-W3VXWc-Random_Subdivision_Traversal",
-      "render_sample": "artifacts/render-samples/W3VXWc-Random_Subdivision_Traversal.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "patterns-geometry",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "WtjGRc",
       "name": "Paper scroll",
       "zh_subtitle": "文字、UI 或交互游戏类 shader",
@@ -9113,56 +9031,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "slBXWc",
-      "name": "Procedural Swords",
-      "zh_subtitle": "完整的像素剑生成管线",
-      "author": "SnoopethDuckDuck",
-      "likes": 140,
-      "sequence": 723,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/slBXWc",
-      "document_path": "curation/deep-generated/shaders/slBXWc-Procedural_Swords.md",
-      "local_folder": "assets/love-top-1000/000140-slBXWc-Procedural_Swords",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_pixelart_generator",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "4tjSDt",
       "name": "Warp Speed 2",
       "zh_subtitle": "太空、星云或天体视觉效果",
@@ -9215,231 +9083,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "XlcBRX",
-      "name": "Triangulated Heightfield Trick",
-      "zh_subtitle": "针对规则高度场三角网格的 ray traversal 技巧演示",
-      "author": "fizzer",
-      "likes": 139,
-      "sequence": 737,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XlcBRX",
-      "document_path": "curation/deep-generated/shaders/XlcBRX-Triangulated_Heightfield_Trick.md",
-      "local_folder": "assets/love-top-1000/000139-XlcBRX-Triangulated_Heightfield_Trick",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_triangulated_heightfield",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "patterns-geometry",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lsyfDV",
-      "name": "Noise Flow Lines",
-      "zh_subtitle": "二维噪声流线实时近似方案",
-      "author": "Shane",
-      "likes": 139,
-      "sequence": 741,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsyfDV",
-      "document_path": "curation/deep-generated/shaders/lsyfDV-Noise_Flow_Lines.md",
-      "local_folder": "assets/love-top-1000/000139-lsyfDV-Noise_Flow_Lines",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_noise_flow_lines_feedback",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "tlXSzB",
-      "name": "Triangulated Heightfield Trick 2",
-      "zh_subtitle": "三角网格高度场 ray tracing 技巧演示",
-      "author": "fizzer",
-      "likes": 139,
-      "sequence": 743,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tlXSzB",
-      "document_path": "curation/deep-generated/shaders/tlXSzB-Triangulated_Heightfield_Trick_2.md",
-      "local_folder": "assets/love-top-1000/000139-tlXSzB-Triangulated_Heightfield_Trick_2",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_heightfield_traversal",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "csjGDD",
-      "name": "[Inércia 2022] Energetic Flyby",
-      "zh_subtitle": "高速飞过一个发光、反射、带孔洞的分形隧道",
-      "author": "Kali",
-      "likes": 137,
-      "sequence": 758,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/csjGDD",
-      "document_path": "curation/deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md",
-      "local_folder": "assets/love-top-1000/000137-csjGDD-_In_rcia_2022_Energetic_Flyby",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_livecoded_fractal_flythrough_deep",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "mlsSWH",
-      "name": "Visualizing Curl Noise",
-      "zh_subtitle": "“curl 场驱动坐标反馈”的视觉化样本",
-      "author": "Shane",
-      "likes": 133,
-      "sequence": 791,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/mlsSWH",
-      "document_path": "curation/deep-generated/shaders/mlsSWH-Visualizing_Curl_Noise.md",
-      "local_folder": "assets/love-top-1000/000133-mlsSWH-Visualizing_Curl_Noise",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_feedback_simulation",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "tlX3zs",

@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code
 - `map` 通过全局变量记录材质，差分法线时会多次改写，复杂扩展要谨慎。
 - gyroid 距离不是严格 SDF，raymarch 步进依赖参数保守。
 - 场景主要靠材质和相机运动变化，几何拓扑固定。
+
+## 二次复查记录
+
+tm gyroid 2 应放在“周期隐式曲面 / gyroid 空间 / 少量反射增强深度”的分支。它的核心公式 `dot(cos(p), sin(p.zxy)) + 1` 不是严格 signed distance，却能稳定产生类似极小曲面的连续通道。学习者应把它当作“可 raymarch 的周期场”而不是精确几何 primitive。
+
+最值得学的是双相位结构：`map` 同时评估原点 gyroid 和 `p - vec3(0,0,PI)` 的 gyroid，通过最近距离选择材质 id。这样只用同一个公式就得到两套交错壳层，后续着色可以一套偏蓝紫、一套偏棕橙。高频 `pow(abs(cos(p*64)),16)` 被加到法线上，制造颗粒 bump；`freck=dot(cos(p*23),vec3(1))` 再提供斑点材质。
+
+`trace` 只做 2 次 bounce，但对这类周期管道非常有效。第一次命中提供主要材质和 AO，第二次反射把周围通道颜色带回表面，再用 Fresnel/throughput 控制强度。教学上可以用它说明：周期空间不一定需要复杂几何，公式、材质相位和少量反射就能制造“深处还有结构”的感觉。
+
+## 后续复查重点
+
+- 教学书中可作为 gyroid/TPMS 入门样本，和 Menger/Kleinian 这类折叠分形区分。
+- 可补“gyroid 标量场不是严格 SDF”的说明，提示步长需要保守。
+- 前端源码入口优先指向 `gyroid`、`map` 和 `trace`。
