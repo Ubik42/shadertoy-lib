@@ -85,6 +85,14 @@ Desert Passage II 是一个把“昂贵程序表面函数”提前塞进 cubemap
 - 本地预览需要确认 cubemap pass 是否与 Shadertoy 一致，否则 Image pass 会读到空函数缓存。
 - 可和 PBR + IBL 的 cubemap 用法对照：一个把 cubemap 当照明环境，一个把 cubemap 当函数数据库。
 
+## 二次复查记录
+
+这条是知识库里很重要的“用纹理/缓存换算力”的案例。Cube A 不是环境贴图，而是函数数据库：`funcFace0(convert2DTo3D(uv))` 把 3D 表面函数编码进 cubemap face，`funcFace1(uv)` 存 2D 沙地/切片函数；Image pass 的 `surfFunc3D`、`surfFunc2D` 再通过 `texMapCh`/`texMapSmoothCh` 读回这些预计算值。学习者应先看 pass 数据流，再看最终沙漠画面，否则会误以为它只是一个复杂 tunnel shader。
+
+渲染端的结构仍然是经典 flythrough：`path(z)` 定义通道中心线并同步驱动相机和 lookAt，`map` 组合岩壁截面、cubemap 查表的表面函数、沙层距离和局部细节，`trace` 在走廊中推进。命中后 `normal`、`doBumpMap`、`softShadow`、`calcAO`、`GrungeTex`、`sand`、`getSky` 分别负责表面法线、沙纹、阴影、岩壁脏污、天空太阳和远雾。它复杂，但复杂是分层工程，而不是单个神秘函数。
+
+教学上要强调它和普通 cubemap 反射完全不同：这里 cubemap 是多张 2D 存储面，承担 LUT/体素函数缓存角色。适合迁移到昂贵 noise/Voronoi、地形高度、材质 mask、程序 LUT 的预计算。边界是本地渲染器必须正确支持 cubemap pass 和 cubemap 输入；分辨率、通道打包和插值质量会直接影响最终画面。手册应配一张“Cube A 生成函数缓存 -> Image 查表 raymarch”的流程图。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/WdGcDt-Desert_Passage_II.md`

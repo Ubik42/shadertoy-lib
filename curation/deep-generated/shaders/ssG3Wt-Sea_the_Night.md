@@ -57,6 +57,14 @@ Pass 结构如下：
 - 做一张 Buffer A 深度图和最终 DOF 对比图。
 - 与 Seascape、Foamy water 等水面条目区分：本条重点是夜景近景波峰和后处理景深。
 
+## 二次复查记录
+
+这条适合放在“水面高度场 + 摄影后处理”的节点。Common 里的 `wavedx` 和 `getwaves` 是核心：多方向指数正弦波叠加形成尖锐波峰，`DRAG_MULT` 根据当前波形位移继续拖动采样坐标，让波浪之间有牵引和涌动感。Buffer A 的 `map` 把水面写成 `p.y - finalWaveHeight`，`rayMarch` 再沿视线最多 200 步寻找与高度场的交点。
+
+Buffer A 不只输出颜色，还把 ray distance 写入 alpha。Image pass 的 `depthOfField` 读取这个 alpha，根据 focusPoint/focusScale 得到 circle of confusion，并用黄金角采样在圆盘内累积 bokeh。这个 pass 分工很清楚：前一阶段负责近景夜海和深度，后一阶段负责摄影感虚化、tone mapping 和 gamma。学习者能直接看到为什么景深需要深度信息，而不是简单全屏 blur。
+
+它与 `Seascape` 这类大尺度海洋不同，重点是低机位、夜景、近景波峰和强 DOF。可迁移到“月光海浪、暗背景水面、摄影感水体广告图”等效果。边界是水体没有真实反射/折射环境，DOF 采样成本受 `MAX_BLUR_SIZE` 影响，静态图也很难表达波函数随时间的手感。手册中建议配 Buffer A 原图和最终 DOF 对比。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/ssG3Wt-Sea_the_Night.md`

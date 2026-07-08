@@ -85,6 +85,14 @@ Pass 结构如下：
 - 适合作为 `knowledge:query "SDF 教程 / sphere tracing / box SDF / 法线"` 的强匹配结果。
 - 可在前端详情里突出 CC0 和 tutorial 属性。
 
+## 二次复查记录
+
+这条是 CC0 SDF 入门教学的核心条目，适合放在 `Ray Marching: Part 2` 旁边，但定位略有不同：`lt33z7` 是短小标准模板，这条则是“把每一步讲清楚”的长注释教程。`calculateEyeRayTransformationMatrix` 解释相机基向量，`sdfBalloon` 和 `sdfBox` 分别给出球和盒子距离，`mapTheWorld` 返回 `vec2(distance,id)`，`checkRayHit` 做最多 100 步 sphere tracing，`getNormalOfSurface` 用中心差分求梯度。
+
+教学上最重要的是材质 id 的出现。很多入门 SDF 只返回距离，导致学习者不知道多个物体如何分开着色；这条通过 `whichThingAmICloserTo` 和 `colorTheWorld` 明确展示“距离合并”和“材质分派”可以一起做。球用 Lambert 漫反射，盒子直接显示 normal 颜色，这也很好地把最终渲染和调试可视化区分开来。
+
+它的价值不是画面，而是可读性和授权：CC0、长变量名、注释完整，非常适合人类学习和内部教学引用。手册中应把它拆成几个练习：只渲染球、加入盒子和 id、输出 normal、加入简单光照。局限是代码很长且功能基础，没有阴影、AO、反射或复杂组合，但这正是它适合作为第一课的原因。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/Xl2XWt-SDF_Tutorial_1_box_balloon.md`

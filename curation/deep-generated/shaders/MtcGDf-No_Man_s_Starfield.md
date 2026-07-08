@@ -79,6 +79,14 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 画出 ray chunk traversal 的流程，作为稀疏程序星场教程。
 - 如果后续做星图生成，应把 `hasStar` 阈值、cluster scale 和 draw distance 暴露为可调参数。
 
+## 二次复查记录
+
+这条适合放入“稀疏空间按需生成”的学习节点。它没有预先生成星星数组，而是把宇宙拆成 unit chunk grid，视线在网格中逐格前进。`hasStar(chunk)` 和 `hasBlackHole(chunk)` 用 chunk 坐标、hash 和 Buffer A 里的平铺噪声决定当前格是否有对象；`getStarPosition` 再在格内给星点一个确定位置。这样星场可以无限延展，但每一帧只检查射线穿过的有限 chunk。
+
+Buffer A 负责一个可平铺 noise atlas，既能控制星团密度，也能给星云背景提供连续层次。Image pass 的关键不是 raymarch SDF，而是 voxel traversal：`move` 找下一个格边界，`moveInsideBox` 更新 chunk 坐标，最多遍历 200 个格。星体本身是解析 billboard/glow：通过 ray 到星心的最近距离决定星核和十字/蝶形辉光；黑洞则是少量特殊 chunk，对 rayDirection 做扰动或吸黑核心。
+
+它的教学亮点是“稀疏对象场景不用每步采样密度场”。如果要做银河地图、航行星场、粒子云、太空背景，这种 chunk + hash/noise 的按需生成比维护大数组更适合 shader。边界是星星不是真实 3D 天体，黑洞是视觉扭曲近似，密度和性能受 traversal 上限、阈值和噪声尺度强烈控制。Buffer A 的 simplex noise 组件有 MIT 来源，复用要保留来源说明。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/MtcGDf-No_Man_s_Starfield.md`

@@ -82,6 +82,14 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 - 如果前端展示源码入口，应高亮 `deAnt`、`deAntLeg`、`de`、`computeColor`。
 - 后续可补一张 Moebius 坐标变换示意图，帮助人类学习者理解带面和蚂蚁排布。
 
+## 二次复查记录
+
+这条应放在“复杂 SDF 小模型 + 拓扑坐标排布”的高阶学习节点。蚂蚁本身由 `deAnt` 管理，腹部、胸部、头、触角、腿、眼睛等都拆成 ellipsoid、capsule、box 和 smooth min/max；`deAntLeg` 更有学习价值，它把腿转到局部平面，用两段长度求交的方式确定关节点，再用三段 capsule 连接，近似一个轻量 IK 腿。
+
+莫比乌斯带部分在 `de` 中完成：世界点先进入柱坐标/带面坐标，`theta` 控制半扭转，蚂蚁位置和带面格纹都在这个局部系统中计算。这样不需要显式 mesh，也能把多个程序蚂蚁排布在循环扭转曲面上。渲染上，`computeSoftShadows` 做 cone trace 软阴影，`computeColor` 混合太阳光、补光、环境、specular 和假 SSS，march 过程中的 `borderAcc` 则产生黑色漫画描边。
+
+教学手册里可以把它拆成两条线：一条是“如何用 SDF 原语搭一个可读生物”，另一条是“如何把对象放到非平凡坐标域上”。它和 `Impossible Ring` 的关系是从简单视觉错觉升级到真实拓扑坐标。局限是单 pass 内模型、动画、材质、描边高度耦合，抗锯齿也偏 sketch 风格；复用时应抽象方法，而不是直接复制完整 `de`。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/XssczX-Moebius_Ants.md`

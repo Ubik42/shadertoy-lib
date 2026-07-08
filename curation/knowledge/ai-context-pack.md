@@ -49,7 +49,7 @@ npm run taxonomy:build
 - `path-tracing` (108): Path Tracing / Ray Tracing
 - `postprocessing` (433): Postprocess / Image Filter
 - `multi-pass-feedback` (345): Multi-pass / Feedback
-- `simulation-fluid` (229): Simulation / Fluid State
+- `simulation-fluid` (230): Simulation / Fluid State
 - `patterns-geometry` (440): Patterns / Geometry / Tiling
 - `space-energy` (352): Space / Fire / Energy
 - `audio-sound` (225): Audio / Sound

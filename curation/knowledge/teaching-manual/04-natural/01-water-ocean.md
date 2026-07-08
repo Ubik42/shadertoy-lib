@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... | 已深读，建议二次审计（reviewed_visual_and_code_rough_seas_sound） | 一个把 procedural ocean、舷窗 SDF、泡沫/水下特效和 GPU sound 合成在一起的完整场景 shader。视觉上是“船舱里看风暴海面”，工程上则是单 Image 重逻辑 + 独立 sound pass。 | [doc](../../../deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md) |
 | #898 Even faster procedural ocean / 追求速度的单 pass 程序海面 | 已深读，建议二次审计（reviewed_visual_and_code_fast_procedural_ocean） | 一个追求速度的单 pass 程序海面。它用多层指数正弦波构造高度场，用快速 heightfield raymarch 找交点，再用 Fresnel 反射天空和太阳。适合作海面算法的轻量参考。 | [doc](../../../deep-generated/shaders/3scfD7-Even_faster_procedural_ocean.md) |
-| #701 Sea the Night / 夜色海面摄影感 shader | 已深读，建议二次审计（reviewed_visual_and_code_night_sea_dof） | 一个夜色海面摄影感 shader。它先用多方向波函数 raymarch 出近景海浪，并把距离写入 alpha；再用单独 Image pass 做黄金角景深采样、tone mapping 和 gamma，得到月光下低机位海浪的虚化效果。 | [doc](../../../deep-generated/shaders/ssG3Wt-Sea_the_Night.md) |
 | #754 Xor - Cool Lake / 短小的水面折射/反射参考 | 已深读，建议二次审计（reviewed_visual_and_code_cool_lake_refraction） | 一个短小的水面折射/反射参考。它把水面建成单一高度场 SDF，背景函数同时提供天空、云和底部纹理，再通过反射/折射方向复用同一背景采样。 | [doc](../../../deep-generated/shaders/MlXGWf-Xor_-_Cool_Lake.md) |
 | #775 Underwater Sun Rays / 水下仰视场景 shader | 已深读，建议二次审计（reviewed_visual_and_code_underwater_surface_shafts_deep） | 一个水下仰视场景 shader。它用程序波形高度场表示水面，通过二分式 raymarch 找到水面交点，再用近似法线、折射项和高光模拟水波聚光；屏幕空间 fbm 负责柔软光束，气泡函数负责局部折射扰动，最终用青蓝色调和暗角组织成完整的 u… | [doc](../../../deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md) |
 | #858 Beneath the Sea / 海底高度场场景 shader | 已深读，建议二次审计（reviewed_visual_and_code_underwater_terrain_caustics_godrays_deep） | 一个海底高度场场景 shader。它用纹理噪声 fBm 生成海床高度，通过高度场 raymarch 找到地形交点；命中后用有限差分法线、贴图 diffuse 和程序焦散给海床着色；没有命中时渲染蓝绿色水体背景。额外的 GodRays 生成… | [doc](../../../deep-generated/shaders/4ljXWh-Beneath_the_Sea.md) |
+| #981 Storm in a teacup / 单 pass 微缩 SDF 场景 | 已深读，建议二次审计（reviewed_visual_and_code_teacup_sdf_cloud_sea_micro_scene_deep） | Storm in a teacup 是一个单 pass 微缩 SDF 场景：茶杯/碟子、杯中程序海面、小飞机、体积云和闪电 glow 都在同一个 map 中组织。它的亮点不是某一个公式，而是场景工程取舍：硬物体直接 raymarch，云命… | [doc](../../../deep-generated/shaders/tsVcWt-Storm_in_a_teacup.md) |
 
 本章学习目标：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 25，二次审计候选 34
+- 整理质量：初次深读 39，二次复查 26，二次审计候选 34
 
 高频辅助技术：
 
@@ -752,7 +752,7 @@ Submerge 是一个水下氛围 shader，包含视觉多 buffer 和 Sound pass。
 - 深读：[doc](../../../deep-generated/shaders/ssG3Wt-Sea_the_Night.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_night_sea_dof）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_night_sea_dof）
 - 技术标签：高度场追踪：海面、地形与单值表面、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1；预览 完整可预览
 

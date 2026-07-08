@@ -80,6 +80,14 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 - 可作为 SDF ground truth、distance transform、multi-pass feedback 的核心算法样本。
 - AI 调用时适合提炼成“输入 mask -> seed coords -> JFA propagation -> distance visualization”流程。
 
+## 二次复查记录
+
+这条应放在“shader 里的算法与数据流”章节，而不是普通视觉特效章节。它的核心教学价值是把 Jump Flooding Algorithm 拆成可观察的 buffer 状态：Buffer A 不存最终距离，而是存“当前像素认为最近的种子坐标”；每 13 帧循环一次，第一帧从输入图初始化种子，后续 12 轮以 `2^(11-level)` 的大到小步长检查 3x3 邻居，把最近种子坐标传播到整张图。
+
+Buffer B 的作用也很重要，它不是算法必需，而是教学演示必需：根据当前时间抓取某一轮 Buffer A 快照，让 Image pass 可以稳定展示某个迭代阶段。Image 再从最近种子坐标计算 `normalize(uv-p)` 和距离 `d`，所以同一份 JFA 数据既能显示方向场，也能显示彩虹距离环和边界。这个结构非常适合讲“中间数据比最终颜色更重要”：颜色只是调试视图，核心资产是最近点场。
+
+学习者需要注意 JFA 是近似距离变换，适合实时和教学，不等同严格欧氏距离变换。它依赖反馈 buffer 和帧序，截图或本地 viewer 必须等待迭代完成。可迁移用途包括字体/图标 SDF 预计算、2D mask 边界距离、UI 外发光、流场初始化等。手册中应把它作为“mask -> seed coords -> jump propagation -> distance/gradient visualization”的标准流程页。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4syGWK-Jump_Flooding.md`

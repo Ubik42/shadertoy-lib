@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:36:00.205Z",
+  "generated_at": "2026-07-08T05:39:00.938Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -60071,6 +60071,7 @@
           "volumetric-clouds",
           "lighting-materials",
           "multi-pass-feedback",
+          "simulation-fluid",
           "patterns-geometry",
           "space-energy",
           "texture-media",
