@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:40:24.533Z",
+  "generated_at": "2026-07-08T04:42:27.262Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -64470,6 +64470,7 @@
         "raymarching-sdf",
         "procedural-noise",
         "water-terrain-nature",
+        "simulation-fluid",
         "patterns-geometry",
         "space-energy",
         "optimization-code-golf",
@@ -64601,6 +64602,7 @@
         "procedural-noise",
         "lighting-materials",
         "patterns-geometry",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "foundation.shaping-2d",
@@ -64727,6 +64729,7 @@
       "document_path": "curation/deep-generated/shaders/XsSSRW-Abandoned_base.md",
       "likes": 173,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "water-terrain-nature",
@@ -65406,6 +65409,7 @@
         "raymarching-sdf",
         "lighting-materials",
         "postprocessing",
+        "multi-pass-feedback",
         "patterns-geometry",
         "interaction-game-ui",
         "optimization-code-golf"

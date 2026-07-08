@@ -59,9 +59,9 @@
 | #602 Synthwave song (sound) / 完整 GPU synthwave 音画 demo | 已深读，建议二次审计（reviewed_visual_and_code） | 一个完整 GPU synthwave 音画 demo。音频部分在 Common 中手写鼓、bass、pad、lead、riser 和编曲结构；画面部分按乐曲阶段切换 synthwave 网格太阳和跑车场景，并让 kick/snare/ar… | [doc](../../../deep-generated/shaders/NddSzl-Synthwave_song_sound_.md) |
 | #760 Music - Always With Me / Music - Always With Me 的价值在两个方向 | 已深读，建议二次审计（reviewed_visual_and_code_sound_fanart_rights_sensitive） | Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”… | [doc](../../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
 | #928 Cell / 受音乐频段驱动的有机细胞管线 shader | 已深读，建议二次审计（reviewed_visual_and_code_cell_restricted_music） | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞… | [doc](../../../deep-generated/shaders/Xdl3R4-Cell.md) |
-| #480 Abandoned base / 带程序化音频的废弃基地走廊 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个带程序化音频的废弃基地走廊。它按 z 方向重复 sector，用 SDF 组合通道、管道、水面和随机天花结构，再通过一次反射 ray、sector 灯光、雾和 sound pass 建立潮湿地下空间感。 | [doc](../../../deep-generated/shaders/XsSSRW-Abandoned_base.md) |
 | #806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化 | 已深读，建议二次审计（reviewed_visual_and_code_music_ribbons） | 一个音乐 FFT 驱动的 SDF ribbon 可视化。核心在 Buffer A：音乐频段决定 ribbon 发光和相机微动；最终 Image pass 只负责 FXAA 后处理。 | [doc](../../../deep-generated/shaders/lds3zr-Ribbons.md) |
 | #584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_cc0） | 一个 CC0 的演出 VJ raymarch shader。它用 beat time 驱动四维旋转结构、周期折叠球场和激光管，并在命中时按条件继续反射 ray，同时累积 glow 与 fog，形成高饱和音乐会视觉。 | [doc](../../../deep-generated/shaders/WtscW4-_Party_Concert_Visuals_2020.md) |
+| #501 I/O / 音频响应的抽象 I/O 可视化 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个音频响应的抽象 I/O 可视化。它用音乐频谱控制左右通道方块雨的亮度，用随机深度和时间 tick 生成不断下落的矩形块。 | [doc](../../../deep-generated/shaders/XsfGDS-I_O.md) |
 
 本章学习目标：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 12，参考 6，案例 5，进阶 3，教程 2
 - 预览能力：完整可预览 20，媒体缺失 8
-- 整理质量：初次深读 28，二次复查 17，二次审计候选 27
+- 整理质量：初次深读 28，二次复查 18，二次审计候选 27
 
 高频辅助技术：
 
@@ -304,7 +304,7 @@ Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SV
 
 **对照阅读**
 
-#129 sound - acid jam / 完整的 Shadertoy Sound pass acid t...、#501 I/O / 音频响应的抽象 I/O 可视化、#884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader、#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线
+#129 sound - acid jam / 完整的 Shadertoy Sound pass acid t...、#501 I/O / 音频响应的抽象 I/O 可视化、#884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader、#480 Abandoned base / 带程序化音频的废弃基地走廊
 
 **边界与注意**
 
@@ -545,7 +545,7 @@ Homecomputer 是一个 SoundCloud 音乐可视化 shader。它把音频频谱先
 - 深读：[doc](../../../deep-generated/shaders/XsSSRW-Abandoned_base.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、鼠标、音乐 FFT、Sound Pass 合成声音
 - Pass/Input：pass image 1，sound 1；input texture 2；预览 完整可预览
 
@@ -835,7 +835,7 @@ TunnelCenter(z) 用正弦函数让隧道中心随 z 摆动，GetAngle 把角度�
 
 **对照阅读**
 
-#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#480 Abandoned base / 带程序化音频的废弃基地走廊
+#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#480 Abandoned base / 带程序化音频的废弃基地走廊、#863 3D Audio Visualizer / 火焰、能量或发光体效果
 
 **边界与注意**
 
@@ -1139,7 +1139,7 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 
 **对照阅读**
 
-#616 Homecomputer / SoundCloud 音乐可视化 shader、#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线、#973 Audio Eclipse / 最小化的音频日食可视化、#806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化
+#616 Homecomputer / SoundCloud 音乐可视化 shader、#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线、#973 Audio Eclipse / 最小化的音频日食可视化、#480 Abandoned base / 带程序化音频的废弃基地走廊
 
 **边界与注意**
 

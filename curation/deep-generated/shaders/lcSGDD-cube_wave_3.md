@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 没有透视、遮挡和深度排序，线框只是 2D 绘制结果。
 - 立方体边没有材质或颜色编码，视觉重点单一。
 - 适合作短代码图案，不适合作复杂 3D 场景基础。
+
+## 二次复查记录
+
+这条应放进“2D 线段绘制伪 3D 线框”章节。它并不做真正的 3D rasterization，而是把立方体 8 个顶点通过 `T(vec3 p)` 做几次固定旋转后取 `p.xy`，再用 `segment` 计算当前像素到投影线段的距离。线宽由 `smoothstep(15./R.y, 0., distance)` 控制，所有 cube 边都是 2D 线段累加。
+
+tile 组织很简洁。屏幕坐标按 `M=vec2(2,2.3)` 切成网格，外层 `k<4` 检查当前 tile 周围 2x2 个 cell，避免跨 tile 的 cube 边被裁掉。每个 cell 的相位 `t = tanh(-.2*(J.x+J.y)+mod(2*iTime,10.)-1.6)*.785`，让旋转从一侧传播到另一侧，并在 tanh 饱和后停在稳定角度。
+
+内层每 90 度取一次 `A/B`，宏 `L(A,B)` 画前后面和连接边，组合出完整线框 cube。它适合教“很多 3D-looking 小品其实是 3D 顶点投影到 2D 后画线”，也是理解 shader 矢量绘图的短例子。
+
+## 后续复查重点
+
+- 标签建议：线框 cube、2D segment distance、伪 3D 投影、tile 邻域、tanh wave、短代码图形。
+- 手册中应画出 `3D corner -> T projection -> segment distance -> line alpha`。
+- 可与真实 3D raymarch/mesh 区分：本条只做无深度的线段绘制。

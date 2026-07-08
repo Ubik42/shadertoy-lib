@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 640
+        "count": 641
       },
       {
         "id": "raymarching-sdf",
@@ -462,12 +462,12 @@
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 342
+        "count": 343
       },
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 226
+        "count": 227
       },
       {
         "id": "patterns-geometry",
@@ -492,7 +492,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 778
+        "count": 779
       },
       {
         "id": "optimization-code-golf",

@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 29，二次审计候选 15
+- 整理质量：初次深读 58，二次复查 32，二次审计候选 16
 
 高频辅助技术：
 
@@ -323,7 +323,7 @@
 
 **对照阅读**
 
-#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#429 Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader
+#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#479 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例
 
 **边界与注意**
 
@@ -437,7 +437,7 @@
 
 **对照阅读**
 
-#341 Overly satisfying / 极坐标同心弧动画 shader、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#657 Straight Flagstone Tiles / 非对称矩形石板 tiling shader、#122 isovalues 3 / 短小的噪声等值线反馈 shader
+#341 Overly satisfying / 极坐标同心弧动画 shader、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#657 Straight Flagstone Tiles / 非对称矩形石板 tiling shader、#479 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例
 
 **边界与注意**
 
@@ -589,7 +589,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 
 **对照阅读**
 
-#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#78 2d signed distance functions / 2D SDF 教程型 shader、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
+#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#78 2d signed distance functions / 2D SDF 教程型 shader、#479 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader
 
 **边界与注意**
 
@@ -664,7 +664,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 
 **对照阅读**
 
-#153 square wave / Fourier epicycle 方波/三角波构造示意 shader、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#364 Pretty Hip / 极简 2D 菱形方格动效
+#153 square wave / Fourier epicycle 方波/三角波构造示意 shader、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#479 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例
 
 **边界与注意**
 
@@ -740,7 +740,7 @@ fwidth 可以用来给程序化阶梯、fract、floor、grid line 做屏幕空�
 
 **对照阅读**
 
-#694 Favela / “六边形网格里的等距城市生成器”、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#341 Overly satisfying / 极坐标同心弧动画 shader、#173 Hexagons - distance / 二维六边形距离函数演示
+#479 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例、#694 Favela / “六边形网格里的等距城市生成器”、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#341 Overly satisfying / 极坐标同心弧动画 shader
 
 **边界与注意**
 
@@ -792,7 +792,7 @@ Favela 是一个“六边形网格里的等距城市生成器”。它没有真�
 - 深读：[doc](../../../deep-generated/shaders/4sdXDX-Smooth_Voronoi_Contours.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、高度场追踪、SDF_Raymarching、抗锯齿、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -981,7 +981,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 - 深读：[doc](../../../deep-generated/shaders/MdfBzl-ice_and_fire.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、Hash、随机、噪声与 fBM、抗锯齿、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1005,7 +1005,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 
 **对照阅读**
 
-#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#344 Isoline triangle / fwidth 等值线三角图案 shader、#657 Straight Flagstone Tiles / 非对称矩形石板 tiling shader、#479 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例
+#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#344 Isoline triangle / fwidth 等值线三角图案 shader、#657 Straight Flagstone Tiles / 非对称矩形石板 tiling shader
 
 **边界与注意**
 
@@ -1081,7 +1081,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 
 **对照阅读**
 
-#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#122 isovalues 3 / 短小的噪声等值线反馈 shader、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡
+#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#478 ice and fire / 抖动三角晶格着色器、#122 isovalues 3 / 短小的噪声等值线反馈 shader
 
 **边界与注意**
 
@@ -1385,7 +1385,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 
 **对照阅读**
 
-#694 Favela / “六边形网格里的等距城市生成器”、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#122 isovalues 3 / 短小的噪声等值线反馈 shader、#341 Overly satisfying / 极坐标同心弧动画 shader
+#694 Favela / “六边形网格里的等距城市生成器”、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#479 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例、#122 isovalues 3 / 短小的噪声等值线反馈 shader
 
 **边界与注意**
 
@@ -1648,7 +1648,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 
 **对照阅读**
 
-#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#478 ice and fire / 抖动三角晶格着色器、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#424 Heart - 2D / 极简 2D 心形公式 shader
+#478 ice and fire / 抖动三角晶格着色器、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#424 Heart - 2D / 极简 2D 心形公式 shader
 
 **边界与注意**
 
@@ -1776,7 +1776,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 - 深读：[doc](../../../deep-generated/shaders/lcSGDD-cube_wave_3.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2290,7 +2290,7 @@ atan + 1/r 是 tunnel/极坐标变形的基本公式。；高阶 Lp norm 可以�
 
 **对照阅读**
 
-#959 Light Circles / 19 行极简日食 halo shader、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#854 Hexagon X5 / log-polar 六边形 Truchet 图案 shader
+#959 Light Circles / 19 行极简日食 halo shader、#479 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader
 
 **边界与注意**
 

@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 迭代深度固定，极小圆层级会被截断。
 - 图案是局部判定绘制，不保留全局圆对象列表，做选择或编号不方便。
 - 色彩和主题强绑定钟表装饰，作为通用 packing 可视化还要重写绘制层。
+
+## 二次复查记录
+
+这条应放进“圆反演、Apollonian packing 与语义绘制”章节。`apollonian` 不预生成全局圆列表，而是对当前像素局部求所属圆。初始四圆来自 Descartes configuration，一个外圆使用负 bend，三个内圆构成对称 Steiner chain；之后最多 7 次迭代，每次替换离当前点最远的圆，求 Descartes 新解。
+
+绘制层的设计很值得学习。`apollonian` 返回的是当前点在所属圆局部坐标中的 `uvApo.xy` 和半径 `uvApo.z`，`scene` 再按半径分级：大圆画钟表，包含外圈、刻度、小时/分钟指针；中圆用角度 modulo 做齿轮；小圆画螺丝。这是“数学结构只提供层级和局部坐标，主题图案由后续语义层决定”的好例子。
+
+鼠标交互通过 `inversion(uv, cos(radians(60.)))` 做 circle inversion，改变 packing 在平面上的映射。手册中应把它和普通 tiling 区分：这里的重复来自相切圆递归和反演几何，不是 `mod` 网格。
+
+## 后续复查重点
+
+- 标签建议：Apollonian packing、Descartes configuration、circle inversion、钟表、齿轮、2D SDF 绘制。
+- 手册中应画出 bend、外圆负曲率、替换最远圆的迭代思路。
+- 可作为数学图案如何转成语义插画的案例。

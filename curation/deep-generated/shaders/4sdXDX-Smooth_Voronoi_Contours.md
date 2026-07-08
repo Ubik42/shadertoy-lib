@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 每像素会多次调用 4x4 邻域 Voronoi，虽然是 2D，成本仍高于普通噪声。
 - 颜色是展示型调色，不包含材质或空间信息。
 - 数值梯度 epsilon 与分辨率、频率相关，换尺度后要重调平滑因子。
+
+## 二次复查记录
+
+这条应放进“连续标量场 contour 的梯度抗锯齿”章节。`smoothVoronoi` 没有取 feature point 距离的硬 min，而是对 4x4 邻域累加 `1.0/pow(d, falloff)`，最后取反幂得到连续的 metaball-like Voronoi 场。这个场比普通 Voronoi 更适合做平滑等值线。
+
+抗锯齿主线要讲清楚：`func2D` 先混合两层 smooth Voronoi，主函数对 `uv-e.xy` 和 `uv-e.yx` 再采两次来估算数值梯度长度 `g`。等值线来自 `cos(f*freq*TAU)`，但亮度会乘上 `g*smoothFactor`，让函数变化快的地方线条变窄，变化慢的地方线条变宽，避免 contour 粗细随场变化乱跳。
+
+它可以和 `Smooth Noise Contours` 配成一组：前者强调对 `fract/floor` 跳变做导数平滑，这条强调对连续场的等值线宽度做梯度补偿。两者都属于程序纹理 AA，但处理的问题不同。
+
+## 后续复查重点
+
+- 标签建议：smooth Voronoi、inverse power field、contour AA、数值梯度、等值线、Shane。
+- 手册中应对比硬 Voronoi min 与 inverse-power smooth Voronoi 的场形状。
+- 可作为“contour 线宽等于像素宽度除以标量场梯度”的公式案例。

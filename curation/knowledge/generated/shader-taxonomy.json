@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:40:23.864Z",
+  "generated_at": "2026-07-08T04:42:26.618Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -41973,6 +41973,7 @@
           "raymarching-sdf",
           "procedural-noise",
           "water-terrain-nature",
+          "simulation-fluid",
           "patterns-geometry",
           "space-energy",
           "optimization-code-golf",
@@ -42052,6 +42053,7 @@
           "procedural-noise",
           "lighting-materials",
           "patterns-geometry",
+          "texture-media",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -42150,6 +42152,7 @@
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "water-terrain-nature",
@@ -42537,6 +42540,7 @@
           "raymarching-sdf",
           "lighting-materials",
           "postprocessing",
+          "multi-pass-feedback",
           "patterns-geometry",
           "interaction-game-ui",
           "optimization-code-golf"

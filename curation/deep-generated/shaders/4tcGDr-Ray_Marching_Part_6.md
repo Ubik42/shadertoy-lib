@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 没有阴影、AO、环境和材质纹理，视觉目标是教学清晰而不是写实。
 - `sceneSDF` 只返回距离，没有材质 ID，扩展多材质要改结构。
 - CSG 交界是硬 min/max，缺少 smooth blend。
+
+## 二次复查记录
+
+这条应放进“raymarching 教程骨架：primitive、CSG、camera、Phong”章节。它的价值是结构清楚：`sphereSDF`、`boxSDF`、`cylinderSDF` 提供 primitive，`unionSDF`、`intersectSDF`、`differenceSDF` 对应 min、max、subtract，`shortestDistanceToSurface` 是标准 sphere tracing，`estimateNormal` 是中心差分。
+
+`sceneSDF` 是 CSG 教学最直接的例子。采样点先绕 Y 轴旋转，然后用 cube 与 sphere 的交集做主体，再减去三个互相垂直的 cylinder，形成三向穿孔的 csg nut；六个小球沿 xyz 正负轴 union 到外侧，用来展示平移和 union。这个组合比复杂场景更适合讲布尔逻辑。
+
+渲染端同样完整但不过度复杂：`viewMatrix` 从 eye/center/up 构造 camera basis，命中点法线映射成 ambient debug color，两盏移动点光走 Phong。手册中应把它作为基础章节的“可运行最小完整项目”，供后面的 smooth blend、材质 ID、阴影、AO 逐步扩展。
+
+## 后续复查重点
+
+- 标签建议：raymarch 教程、SDF primitive、CSG difference、中心差分法线、Phong、view matrix。
+- 手册中应把这条放在早期基础章节，作为 SDF/CSG 的清晰参考。
+- 可与艺术型 raymarch 区分：本条优先教概念分层和函数边界。

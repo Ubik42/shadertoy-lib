@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 这是 2D triangulation 演示，没有真实 Delaunay 翻边优化。
 - 颜色完全由 hash 和 palette 决定，语义层次较少。
 - 三角邻域范围固定，极端扰动或尺度变化时需要重新验证覆盖范围。
+
+## 二次复查记录
+
+这条应放进“三角晶格、重心坐标与程序 AA”章节。它先用 `tri2cart/cart2tri` 在三角晶格和笛卡尔坐标之间切换，定位当前像素附近的 lattice cell，再用 3x3 邻域缓存扰动后的顶点位置。这样主循环只需要检查周围 2x2 个 quad 拆成的三角形，结构比直接在屏幕空间找三角更清楚。
+
+动画的关键是 `randCircleSpline`。每个整数格点不是逐帧 hash 跳动，而是在整数时间采随机圆内点，再通过 Catmull-Rom 一类 spline 做平滑过渡。顶点位置因此像动态流体网格一样连续移动，适合讲“随机程序动画也需要时间连续性”。
+
+`tri_color` 是最值得拆解的函数：用三角顶点差向量算 barycentric 坐标，既判断当前点是否在三角内部，又用重心权重插值每个顶点的 palette index。边界 AA 则来自到三条边的有符号距离和 `smoothstep(0.5*scl, -0.5*scl, d)`。它适合放在 2D 几何章节，和普通矩形 grid、Voronoi cell 对照。
+
+## 后续复查重点
+
+- 标签建议：三角晶格、Catmull-Rom 随机动画、barycentric、程序 AA、palette interpolation。
+- 手册中应画出 `cart2tri 定位 -> 邻域顶点 -> quad 拆三角 -> barycentric 上色`。
+- 可与 Delaunay/Voronoi 区分：本条是扰动规则三角格，不是拓扑会翻边的剖分。

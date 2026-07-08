@@ -36,3 +36,17 @@ Image pass 加 Sound pass。Image 中 `xoffset(z)` 让走廊中心随 z 缓慢�
 - 反射只追一次，水面多次反射和折射被简化。
 - 固定镜头和黑边构图很强，交互自由视角下可能暴露重复结构。
 - Sound pass 与画面参数耦合，单独复用画面时需要清理音频逻辑。
+
+## 二次复查记录
+
+这条应放进“走廊 sector 场景与程序化声音同步”章节。视觉空间由 `xoffset(z)` 和 `getSectorId(z)` 组织：z 方向每 12 个单位重复一个 sector，坐标先通过 `mod(p.z+6,12)-6` 折回局部段，再用 sector hash 决定是否出现天花圆柱缺口、旋转十字结构、灯光闪烁等变化。
+
+几何层适合当 SDF 走廊教学样板：外层倾斜盒壳提供通道截面，内盒差集挖出空间，`sdPPipe/sdPipe` 做管道，`p.y+2.03` 做水面，`dropPosition` 周围用衰减正弦加入滴水波纹。`intersect` 主命中后立即用法线反射 ray，再跑 64 步找反射命中，最终用湿度/反射系数把第二次 shade 加回来。
+
+Sound pass 的价值很高。它复用同样的 `getSectorId`，根据 sector 决定 lamp buzz、ceiling wind，再把当前 z 前后多个 sector 的声音按距离平方衰减混合。这样画面中走过灯、管道和空洞时，声音也沿空间变化。手册中应把它作为音频支持章节的重点案例。
+
+## 后续复查重点
+
+- 标签建议：sector corridor、SDF 走廊、水面反射、程序化声音、空间音频同步、黑边短片。
+- 手册中应画出视觉 sector 与 sound sector 共享 `getSectorId` 的关系。
+- 可与纯视觉 tunnel 区分：本条重点是场景重复、反射和 sound pass 联动。
