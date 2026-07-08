@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/wt3XDj
 local_folder: assets/love-top-1000/000150-wt3XDj-Castaway
 thumbnail: assets/love-top-1000/000150-wt3XDj-Castaway/thumbnail.jpg
 render_sample: artifacts/render-samples/wt3XDj-Castaway.png
-deep_status: reviewed_visual_and_code_audio_input
+deep_status: reviewed_visual_and_code_castaway_coastal_scene
 draft_source: curation/generated/shaders/wt3XDj-Castaway.md
 ```
 
@@ -16,7 +16,7 @@ draft_source: curation/generated/shaders/wt3XDj-Castaway.md
 
 本地截图是明亮海滩视角：前景沙滩、浅水、远处海平面和云层天空构成宽银幕画面，太阳反射在海面上形成一条亮带。它不是简单海面 shader，而是带相机状态、地形、岸线泡沫、水下折射和景深后处理的完整海滩场景。
 
-应归入 water-terrain-nature、volumetric-clouds、lighting-materials、postprocessing、multi-pass-feedback、interaction-game-ui 和 audio-sound。
+应归入 water-terrain-nature、volumetric-clouds、lighting-materials、postprocessing、multi-pass-feedback 和 interaction-game-ui；musicstream 只作为海浪环境声记录，不作为画面生成主分类。
 
 ## 代码理解
 
@@ -40,7 +40,7 @@ Castaway 是一个海滩与浅海完整场景 shader。它把相机状态、程�
 
 ## 局限
 
-- SoundCloud 海浪声输入没有本地可解码镜像，当前预览使用 musicstream fallback，不能还原原始环境声。
+- SoundCloud 海浪声输入没有本地可解码镜像，但源码未采样该通道；当前预览的画面不依赖海浪声。
 - 默认截图只覆盖 WanderCam，不覆盖 FlyCam 的键盘/鼠标交互。
 - 水面是高度场加折射近似，不处理真正浪花粒子或飞溅。
 - 源码整体许可证未在本地文件中明确标注，Common 中包含 CC0/MIT 来源片段，复用时需要保留来源链接并核对限制。
@@ -50,7 +50,7 @@ Castaway 是一个海滩与浅海完整场景 shader。它把相机状态、程�
 
 - 本地截图：`artifacts/render-samples/wt3XDj-Castaway.png`
 - 本地源码：`assets/love-top-1000/000150-wt3XDj-Castaway/common.glsl`、`buffer_a.glsl`、`buffer_c.glsl`、`image.glsl`
-- 输入资源：`buffer` x5、`texture` x2、`keyboard` x1、`musicstream` x1；musicstream 当前走 fallback。
+- 输入资源：`buffer` x5、`texture` x2、`keyboard` x1、`musicstream` x1；musicstream 当前只作为页面环境声元数据记录。
 
 ## 二次复查记录
 
@@ -60,3 +60,11 @@ Castaway 是一个海滩与浅海完整场景 shader。它把相机状态、程�
 - 资源判断：没有模型资源。Image ch2 声明了外部海浪 musicstream，但源码中没有实际采样该通道；海浪声缺失主要影响原页面听感，不影响本地画面。真实视觉资源是岩石/噪声 texture、状态 buffer 和程序水体地形。
 - 当前预览问题：默认截图覆盖 WanderCam 的一个时间点，未覆盖 FlyCam 输入、不同潮线位置和 DOF 焦平面变化。
 - 后续排查动作：导出 WanderCam/FlyCam 两组相机状态，补岸线泡沫、浅水折射、天空云和 DOF 的分阶段截图；知识库拆“海岸高度场组织”“岸线泡沫与湿沙”“状态 buffer 驱动相机模式”三个条目。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：这条应作为完整海岸自然场景、浅水透明材质和相机状态 buffer 的重点案例。缩略图确认它的主轴是宽银幕海滩、低角度阳光、云层和岸线浪，而不是音频驱动效果。
+- 技术定位：Buffer A 管理 WanderCam / FlyCam 状态；Buffer C 组合地形高度、岸线波、浅水折射、foam、caustics、Fresnel、湿沙和云天空；Image 用 Buffer C 的颜色/深度做 DOF、曝光、暗角和 gamma。
+- 运行依赖判断：Image ch2 的 musicstream 没有被采样，真实视觉依赖是岩石/噪声纹理、键鼠输入、状态 buffer 和程序水体/地形；没有模型资源。
+- 学习拆解建议：先固定 WanderCam 与 FlyCam 两种状态，再分阶段输出水面高度、地形高度差、foam mask、折射海床、caustics 与 DOF 前后对比，用它解释“海岸线”比“无限海面”多出的技术组织成本。

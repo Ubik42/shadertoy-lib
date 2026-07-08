@@ -7,34 +7,34 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 ## Summary
 
 - Shader records: 1000
-- Queued records: 297
+- Queued records: 294
 - P0: 0
-- P1: 45
+- P1: 42
 - P2: 252
 - Second-pass reviewed in corpus: 1000
 - Needs second-pass review in corpus: 0
-- Quality-audited in corpus: 12
-- Needs quality audit in queue: 297
+- Quality-audited in corpus: 15
+- Needs quality audit in queue: 294
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 45 |
+| P1 | 42 |
 | P2 | 252 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 202 |
+| complex-technique | 199 |
 | top-200-audit | 191 |
-| multi-pass-feedback | 140 |
-| preview-capability-gap | 100 |
-| media-runtime-audit | 94 |
-| interaction-audit | 55 |
-| missing-media | 54 |
+| multi-pass-feedback | 137 |
+| preview-capability-gap | 97 |
+| media-runtime-audit | 91 |
+| interaction-audit | 53 |
+| missing-media | 51 |
 | preview-or-render-issue | 33 |
 | rights-risk-review | 11 |
 
@@ -42,15 +42,12 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 
 | Review State | Count |
 |---|---:|
-| needs-quality-audit | 297 |
+| needs-quality-audit | 294 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Review State | Audit Categories | Reasons |
 |---|---:|---|---|---|---|---|
-| P1 | 52 | [in my crawl space<br>4k intro 移植的灰度通道 raymarch shader](../curation/deep-generated/shaders/ttlXRf-in_my_crawl_space.md) | ttlXRf | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs technique audit and exercise design. |
-| P1 | 52 | [Fractal Explorer Multi-res.<br>可交互的 Mandalay 分形浏览器](../curation/deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) | MdV3Wz | needs-quality-audit | complex-technique, interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
-| P1 | 52 | [Castaway<br>海滩与浅海完整场景 shader](../curation/deep-generated/shaders/wt3XDj-Castaway.md) | wt3XDj | needs-quality-audit | complex-technique, interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
 | P1 | 52 | [Rhodium Fractalscape<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/ltKGzc-Rhodium_Fractalscape.md) | ltKGzc | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs technique audit and exercise design. |
 | P1 | 52 | [[SH18] Humanity<br>[SH18] Humanity 是一个程序化水体或海面效果](../curation/deep-generated/shaders/XttcWn-_SH18_Humanity.md) | XttcWn | needs-quality-audit | complex-technique, interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
 | P1 | 52 | [I've seen...<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/ll3fz4-I_ve_seen.md) | ll3fz4 | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs technique audit and exercise design. |
@@ -128,4 +125,7 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 30 | [Frozen wasteland<br>寒冷荒原 raymarch 场景](../curation/deep-generated/shaders/Xls3D2-Frozen_wasteland.md) | Xls3D2 | needs-quality-audit | complex-technique, media-runtime-audit, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 107).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 30 | [Wythoff explorer<br>Wythoff 构造交互探索器](../curation/deep-generated/shaders/Md3yRB-Wythoff_explorer.md) | Md3yRB | needs-quality-audit | interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 125).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [Pacman Game<br>在 Shadertoy 多 pass 中实现的完整 Pacma...](../curation/deep-generated/shaders/Ms3XWN-Pacman_Game.md) | Ms3XWN | needs-quality-audit | interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 137).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
-| ... | ... | ... | ... | ... | ... | 217 more in JSON report |
+| P2 | 30 | [Voxel game Evolution<br>这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例](../curation/deep-generated/shaders/wsByWV-Voxel_game_Evolution.md) | wsByWV | needs-quality-audit | interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 142).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 30 | [Emergence of life<br>粒子-流体-黏菌混合的多 buffer 生命涌现模拟](../curation/deep-generated/shaders/Wt2BR1-Emergence_of_life.md) | Wt2BR1 | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 30 | [Weather<br>快速海上天气 shader](../curation/deep-generated/shaders/4dsXWn-Weather.md) | 4dsXWn | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, rights-risk-review | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| ... | ... | ... | ... | ... | ... | 214 more in JSON report |

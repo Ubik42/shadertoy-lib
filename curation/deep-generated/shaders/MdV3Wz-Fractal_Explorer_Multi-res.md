@@ -12,7 +12,7 @@ deep_status: reviewed_visual_and_code
 
 ## 视觉判断
 
-截图是明亮的分形建筑/遗迹场景，近处有柱状结构，远处雾化成城市废墟般的空间。渲染效果完整，本地预览里交互相机停在默认位置，没有验证键鼠移动和音乐输入。
+截图是明亮的分形建筑/遗迹场景，近处有柱状结构，远处雾化成城市废墟般的空间。渲染效果完整，本地预览里交互相机停在默认位置，没有验证键鼠移动过程；musicstream 元数据没有参与画面生成。
 
 ## 代码理解
 
@@ -36,7 +36,7 @@ Image pass 负责最终光照：用 noise texture 生成雾状 sky，`Shadow` �
 
 ## 局限
 
-- 本地渲染只验证默认视角，键鼠浏览和音乐输入没有在截图里体现。
+- 本地渲染只验证默认视角，键鼠浏览没有在截图里体现；musicstream 元数据未被源码采样。
 - 这条素材在 Windows 下原索引把文件夹写成尾随点号，本批已修正为实际目录名 `_`。
 
 ## 二次复查记录
@@ -47,3 +47,11 @@ Image pass 负责最终光照：用 noise texture 生成雾状 sky，`Shadow` �
 - 资源判断：没有模型资源。Image ch3 声明了外部 musicstream，但源码没有采样 `iChannel3` 作为音频；Buffer A 的 ch3 是 keyboard。真正影响视觉的是噪声 texture、Buffer A 状态和 Buffer B 粗距离缓存。
 - 当前预览问题：默认截图没有验证交互相机、碰撞回退和多分辨率加速在移动中的稳定性；musicstream 缺口不应被视为视觉阻塞项。
 - 后续排查动作：加 scripted camera path，导出低分辨率距离缓存可视化和最终 Image 对比；知识库拆“shader 相机状态寄存器”“low-res distance cache 加速 raymarch”“orbit trap 3D 分形材质”三个条目。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：这条应作为可交互 3D 分形浏览器与 multi-res raymarch 加速案例进入教学手册。缩略图里的巨型分形空间、逆光雾化和密集结构层次，比默认截图更能说明它的“可探索空间”价值。
+- 技术定位：Common 负责 Mandalay/Mandelbox 距离估计和 orbit trap 材质信号；Buffer A 把相机位置、旋转、速度、时间写入固定 texel，并处理键鼠输入与碰撞回退；Buffer B 输出低分辨率距离缓存；Image 从 `recDis` 附近继续 march 并完成光照、雾化和后期。
+- 运行依赖判断：Image ch3 的 musicstream 没有被采样，Buffer A ch3 实际是 keyboard。视觉依赖是噪声 texture、状态 buffer、低分辨率距离缓存和交互输入，没有模型资源。
+- 学习拆解建议：把 Buffer A 的状态寄存器可视化出来，再对比启用/禁用 Buffer B `recDis` 的步数与画质；单独输出 `orbitTrap` 的各通道，可帮助理解分形折叠如何同时生成形体和材质。

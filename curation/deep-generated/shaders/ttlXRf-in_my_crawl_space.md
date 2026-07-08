@@ -45,3 +45,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：没有模型资源。Image ch1 声明了外部 musicstream，但 Image 代码没有采样该通道，Buffer A 也只读取自身 feedback；缺失音频不会影响当前本地画面，只影响原 Shadertoy 页面可能带的背景播放体验。
 - 当前预览问题：当前截图是完整 intro 的单一时间片，无法表达 24/32/48/64/96/128/160 秒等时间阈值触发的镜头和结构变化。
 - 后续排查动作：导出多个固定时间点的 storyboard；知识库拆“4k intro timeline-driven SDF”“反射/散射累积 + feedback blur”“压缩式 demoscene 场景复用”三个条目。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：这条适合作为 4k intro 式 timeline-driven SDF 走廊案例，而不是音频响应案例。缩略图显示完整时间线里存在更丰富的彩色灯光、发光环形结构和白色面光，本地单帧灰度预览只覆盖了其中一个段落。
+- 技术定位：核心是 Buffer A 中由时间阈值驱动的 `map` / `pattern` / `vines` 组合、150 步主 march、约 100 步反射/散射累积，以及上一帧 feedback 混合。Image pass 只承担显示。
+- 运行依赖判断：musicstream 只是原页面元数据，源码没有采样音频；视觉运行依赖 Buffer A feedback、时间推进和程序距离场，没有模型资源。
+- 学习拆解建议：先固定多个关键时间点观察几何重组，再分别输出 `map` 距离、法线、`pattern` 墙面纹理和 `vines` 结构；最后关闭 feedback 对比运动模糊/残影对空间压迫感的贡献。
