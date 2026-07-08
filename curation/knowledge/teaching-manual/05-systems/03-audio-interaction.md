@@ -60,8 +60,8 @@
 | #760 Music - Always With Me / Music - Always With Me 的价值在两个方向 | 已深读，建议二次审计（reviewed_visual_and_code_sound_fanart_rights_sensitive） | Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”… | [doc](../../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
 | #928 Cell / 受音乐频段驱动的有机细胞管线 shader | 已深读，建议二次审计（reviewed_visual_and_code_cell_restricted_music） | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞… | [doc](../../../deep-generated/shaders/Xdl3R4-Cell.md) |
 | #806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化 | 已深读，建议二次审计（reviewed_visual_and_code_music_ribbons） | 一个音乐 FFT 驱动的 SDF ribbon 可视化。核心在 Buffer A：音乐频段决定 ribbon 发光和相机微动；最终 Image pass 只负责 FXAA 后处理。 | [doc](../../../deep-generated/shaders/lds3zr-Ribbons.md) |
-| #584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_cc0） | 一个 CC0 的演出 VJ raymarch shader。它用 beat time 驱动四维旋转结构、周期折叠球场和激光管，并在命中时按条件继续反射 ray，同时累积 glow 与 fog，形成高饱和音乐会视觉。 | [doc](../../../deep-generated/shaders/WtscW4-_Party_Concert_Visuals_2020.md) |
 | #884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader | 已深读，建议二次审计（reviewed_visual_and_code_gameboy_fft_screen_deep） | 一个复古 Game Boy 屏幕风格的音频可视化 shader。它先把屏幕量化成约 60 列的低分辨率网格，再从音乐纹理读取频谱和波形：频谱画成底部柱状像素块，波形画成中部横向亮线；顶部文字通过浮点常数编码的位图字体绘制，左右边框用程序网… | [doc](../../../deep-generated/shaders/XdlGzr-Gameboy_.md) |
+| #973 Audio Eclipse / 最小化的音频日食可视化 | 已深读，建议二次审计（reviewed_visual_and_code_audio_eclipse_hsl_ring_deep） | 一个最小化的音频日食可视化。它把音乐频谱分成 40 个采样点，沿圆周放置 40 个彩色点光源；每个点的亮度由对应频段音量控制，颜色沿 HSV 色环分布并随时间旋转；最后用黑色圆盘遮住灯珠本体，只保留向外扩散的彩色辉光。 在学习地图里，它是… | [doc](../../../deep-generated/shaders/MdsXWM-Audio_Eclipse.md) |
 
 本章学习目标：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 12，参考 6，案例 5，进阶 3，教程 2
 - 预览能力：完整可预览 20，媒体缺失 8
-- 整理质量：初次深读 28，二次复查 20，二次审计候选 27
+- 整理质量：初次深读 28，二次复查 21，二次审计候选 27
 
 高频辅助技术：
 
@@ -849,7 +849,7 @@ TunnelCenter(z) 用正弦函数让隧道中心随 z 摆动，GetAngle 把角度�
 - 深读：[doc](../../../deep-generated/shaders/WtscW4-_Party_Concert_Visuals_2020.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 案例，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc0）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc0）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、音乐 FFT、Bloom_Glow、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -949,7 +949,7 @@ Star + StarLayer + Hash21 是构建程序星空的基础三件套。；万花筒
 
 **对照阅读**
 
-#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#405 4D Beats / 音频同步的 4D 网格发光 shader、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader
+#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#405 4D Beats / 音频同步的 4D 网格发光 shader
 
 **边界与注意**
 

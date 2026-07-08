@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：初次深读 39，二次复查 29，二次审计候选 37
+- 整理质量：初次深读 39，二次复查 30，二次审计候选 37
 
 高频辅助技术：
 
@@ -574,7 +574,7 @@ flare 不一定需要光线几何，径向坐标加 domain-warped FBM 就能形�
 - 深读：[doc](../../../deep-generated/shaders/ctd3Rl-AI_not_included.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc0）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc0）
 - 技术标签：2D 形状函数、mask 与抗锯齿、法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、SDF_Raymarching、2D SDF 图形、抗锯齿、Bloom_Glow
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

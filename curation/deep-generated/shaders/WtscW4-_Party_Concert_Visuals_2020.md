@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code_cc0
 - 代码为演出快速写作，变量语义压缩，维护成本较高。
 - 没有真实音频输入，只是按固定 BPM 自走。
 - 高度依赖后处理压缩，局部容易过曝。
+
+## 二次复查记录
+
+这条应放进“现场/VJ shader：BPM 时间轴、反射 raymarch 与 march 内 glow 累积”章节。它用 `bpm=125` 把 `iTime` 转为 beat time，`bp` 再混合 beat pulse 和线性时间，驱动 `scene` 中的四维旋转、周期折叠和中心结构变化。它是音乐会自走视觉，不依赖真实音频纹理。
+
+`scene` 由三类距离组成：`comp` 对空间做 `asin(sin(p)*.9)` 周期折叠并形成重复球状结构；`doodad` 通过 `wrot` 的四维旋转和 box-like 距离生成中心对象；`lazors` 在折叠后的 yz 平面生成激光管。主循环 raymarch 时同时累积 `glo` 和 `dlglo`，让激光和中心物体即使未直接命中也有光雾。
+
+特殊之处是命中后不一定终止。满足条纹/结构条件时，它求 normal、衰减 `atten`，再 `reflect` ray 继续推进，形成镜面隧道感。手册中适合把它作为 VJ 快速创作案例：技术目标是节奏、反射、glow 和饱和色，而不是可维护几何系统。
+
+## 后续复查重点
+
+- 标签建议：VJ visuals、BPM time、reflective raymarch、laser glow、4D rotation、CC0。
+- 手册中建议写出 `beat time -> scene modulation -> ray reflection -> glow accumulation`。
+- 可标注“固定 BPM/无真实音频输入”，和 Waves Remix 的音频纹理驱动区分。

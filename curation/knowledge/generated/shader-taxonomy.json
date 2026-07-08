@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:05:31.856Z",
+  "generated_at": "2026-07-08T05:08:19.903Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -50467,6 +50467,7 @@
           "shader-fundamentals",
           "fractal-folding",
           "lighting-materials",
+          "interaction-game-ui",
           "texture-media"
         ],
         "shadertoy_tags": [
@@ -50904,6 +50905,7 @@
           "subsurface|SSS|translucency|次表面|透光|thickness"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
@@ -50997,6 +50999,7 @@
           "postprocessing",
           "space-energy",
           "audio-sound",
+          "texture-media",
           "visual-composition"
         ],
         "shadertoy_tags": [

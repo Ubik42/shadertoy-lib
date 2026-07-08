@@ -40,3 +40,17 @@ Mobius 物体分两部分。rail section 对连续局部坐标做 `p=abs(abs(p)-
 - 作者说明拓扑命名不严格，文档应按“Mobius-based object”理解。
 - 大量纹理 bump、Voronoi bump、soft shadow 和 AO 让单 pass 成本偏高。
 - 场景风格受输入纹理影响明显。
+
+## 二次复查记录
+
+这条应放进“拓扑启发 SDF：toroidal sweep、poloidal twist 与量化横梁”章节。`Mobius(q)` 先把点投到 xz 平面取得圆环角 `a`，再把坐标扫到 toroidal 局部截面：旋转到圆环半径、减去 `toroidRadius`，再按 `a*polRot` 对截面做扭转。这是 Mobius-like 形体的核心。
+
+物体由连续 rail 和量化 ring 两层组成。rail 对连续局部坐标做 `abs(abs(p)-.25)`，生成多条平行轨道；ring 则把角度量化为 `ringNum=32` 个 cell，用 cell 中心角重新构造局部坐标，得到一圈离散横梁。`mObjID` 区分 rail/ring，材质阶段可以分别处理。
+
+场景包装也值得讲：`terrain` 用 triangle function 多层折叠做岩石地形，`map` 用 smooth max/min 做基座融合；命中后 `getNormal` 同时估计 edge/curvature，terrain 和物体再叠 triplanar texture、Voronoi bump、soft shadow、AO、Fresnel 和雾。手册中应按“Mobius-inspired object”而非严格数学莫比乌斯带来介绍。
+
+## 后续复查重点
+
+- 标签建议：Mobius-like object、toroidal sweep、poloidal twist、quantized rings、terrain base、triplanar bump。
+- 手册中建议画出连续 rail 与角度量化 ring 的同源坐标体系。
+- 可与 Shaderdough/多面体 twist 对比：本条 twist 沿圆环参数，Shaderdough 沿多面体顶点轴。

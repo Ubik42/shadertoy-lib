@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code
 - 当前只启用 fake light，真实太阳穿透被编译开关关闭。
 - 只有 25 个主步，云层细节依赖噪声和后续混合掩盖。
 - 多平台宏让源码较长，核心云算法反而埋得较深。
+
+## 二次复查记录
+
+这条应放进“地平线体积云：大气球交、coverage 密度与 Beer-Lambert 累积”章节。它不是全空间无界云，而是先把云层绑定到一个大气球壳附近：`intersect_sphere` 求 ray 与 `atmosphere` 的入口，`render_clouds` 从命中点开始按 `THICKNESS/STEPS` 做固定步长 march。
+
+`density` 把世界位置缩放到噪声域，叠加 `WIND` 后调用 `get_noise`，再用 `smoothstep(cov,cov+.05,dens)` 按 `COVERAGE` 截断低密度区域。每步用 `T_i=exp(-ABSORPTION*dens*march_step)` 更新透射率，累积云色和 alpha；这条链路是体积云基础模板。
+
+当前启用的是 `FAKE_LIGHT`，按层内高度指数增强亮度；`SIMULATE_LIGHT` 的二级光线采样被关闭。手册中应明确它是地平线视角的低成本云教程，优点是结构清楚、步数少，缺点是光照不是物理透射。
+
+## 后续复查重点
+
+- 标签建议：horizon clouds、volume raymarch、atmosphere sphere、coverage、Beer-Lambert、fake light。
+- 手册中建议把 `sphere entry -> density -> T_i -> color/alpha` 画成体积云流程。
+- 可与基础 `Volume raycasting` 对比：本条多了云层边界和天空/地面混合。

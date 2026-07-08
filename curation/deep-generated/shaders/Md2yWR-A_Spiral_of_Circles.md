@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 - 圆数量固定，分辨率和缩放参数硬编码。
 - 只是 2D SDF 动画，没有物理粒子或轨迹缓存。
 - 参考 GIF 风格明显，复用时应视为学习时间/构图技巧。
+
+## 二次复查记录
+
+这条应放进“极简 2D 动画：错相生命周期、圆 SDF 与局部方向色差”章节。它的结构非常适合入门：固定循环 63 个圆，用 `circleN=iCircle/(16*4-1)` 给每个元素分配相位，再用 `t=fract(circleN+iTime*.2)` 做生命周期。
+
+圆的位置由两个量决定：`offset=-180-330*t` 给径向距离，`angle=fract(iCircle/16+iTime*.01+circleN/8)` 给旋转角。把像素旋回局部坐标后计算 `length(p2)-radius`，并取所有圆的最小 SDF，得到不需要数组、不需要粒子状态的螺旋圆点动画。
+
+颜色上的小技巧是记录最近圆的 `dirX=p2.x/radius`，边缘附近按局部 x 正负混入橙色或蓝色，形成轻微 chromatic aberration。手册中应把它当成时间函数和构图案例，而不是粒子系统或物理轨迹。
+
+## 后续复查重点
+
+- 标签建议：2D SDF animation、spiral circles、phase offset、chromatic edge、minimal GIF style。
+- 手册中建议展示 `index -> phase -> offset/angle/radius` 三个时间函数。
+- 可和 KITTIES 对比：两者都是 2D 阵列/动画，本条极简几何，KITTIES 是参数化角色。

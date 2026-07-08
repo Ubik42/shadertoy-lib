@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code
 - 依赖 `iChannel0` 输入；输入本身暗时输出也会偏暗。
 - 没有模拟 CRT 曲面、磷光衰减或真实模拟信号链。
 - 参数全是硬编码 float，缺少运行时 UI。
+
+## 二次复查记录
+
+这条应放进“图像后处理故障：TV static、vertical jerk、RGB offset 与 scanline”章节。它是模块化后处理，不是场景 shader。开头一组 `vertJerkOpt`、`vertMovementOpt`、`bottomStaticOpt`、`scalinesOpt` 等开关让每个故障层可以单独启停，适合教学拆解。
+
+`staticV` 使用 Ashima simplex noise 生成静电高度、强度和阈值，主函数在当前 uv.y 附近多行累积静电，形成横向雪花。垂直方向由 `vertMovementOn`、`vertJerk`、`vertJerk2` 决定 `yOffset`，再 `mod` 到 0..1；水平方向由行相关 `fuzzOffset` 和 `largeFuzzOffset` 共同生成。
+
+最后的老电视感来自分通道采样：red/green/blue 用不同 x 偏移读取 `iChannel0`，再减去 `sin(uv.y*800)` scanline。手册中应把它作为“故障后处理由多个简单偏移/噪声层叠成”的案例，而不是 CRT 物理模拟。
+
+## 后续复查重点
+
+- 标签建议：TV glitch、static noise、vertical jerk、RGB offset、scanline、postprocess。
+- 手册中建议逐层截图或说明：原图、x fuzz、y jerk、static、RGB split、scanline。
+- 前端可标注“依赖 iChannel0 输入图像”，避免空输入时误判为黑屏。

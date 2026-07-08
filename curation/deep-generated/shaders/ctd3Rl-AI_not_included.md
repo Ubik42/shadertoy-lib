@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code_cc0
 - 心形只是 2.5D height field，不是真正可旋转 3D 模型。
 - 闪电来自噪声等值线，缺少真实分叉拓扑控制。
 - 作者自嘲式标题不是功能标记，分类时应按 2D SDF / neon lightning 处理。
+
+## 二次复查记录
+
+这条应放进“2D SDF 到 2.5D 徽章：height field 法线、霓虹边缘与噪声闪电”章节。`df` 先基于 IQ heart SDF 得到二维距离，`hf` 再用 `tanh_approx(-20*d)` 把距离转为高度，`nf` 对高度场做差分得到伪 3D 法线，因此心形能有漫反射和高光。
+
+`effect` 的合成层次很清楚：心形内部按 SDF mask 混入实体材质，边缘用 `abs(d+0.01)-0.01` 生成发光描边，背景和边缘电弧由 `lightning` 提供。`lightning` 用 simplex/fbm 标量场和 `offset/divf(...)` 形式制造倒数亮线，offset 来自心形距离，所以闪电自然贴合轮廓。
+
+教学上要忽略标题里的“AI”玩笑，把它按 CC0 的 SDF/霓虹技术案例处理。它适合说明 2D logo 如何通过高度场、法线和 tone mapping 获得立体感，但不应归为真正 3D 建模或物理电弧模拟。
+
+## 后续复查重点
+
+- 标签建议：2D SDF logo、height field normal、neon lightning、ACES tone mapping、CC0。
+- 手册中建议画出 `heart SDF -> height -> normal -> material/lightning`。
+- 可和 TextCandy 对比：两者都是短文字/图形徽章，本条更专注 SDF 高度场和电弧。

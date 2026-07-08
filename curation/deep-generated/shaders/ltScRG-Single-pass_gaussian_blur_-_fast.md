@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 - 依赖输入纹理有 mipmap；没有 mip 时效果不成立。
 - mip 预过滤会牺牲精确高斯，适合视觉 blur，不适合严格图像处理。
 - 单 pass 仍是二维核采样，极大半径时可考虑 separable 或 multi-pass。
+
+## 二次复查记录
+
+这条应放进“图像滤波优化：mip-assisted Gaussian blur 与采样数折中”章节。它不是传统 35x35 全核采样，而是选择 `LOD=2`，令 `sLOD=4`，在 mip level 2 上以 4 像素步长覆盖原始高斯核。硬件 mipmap 预先把 4x4 细节过滤掉，相当于替代一大批近邻采样。
+
+`blur` 中实际循环次数是 `(samples/sLOD)^2`，每个采样偏移 `d` 仍按原始像素单位计算高斯权重 `gaussian(d)`，但读取使用 `textureLod(sp, U + scale*d, float(LOD))`。最后 `O/O.a` 用累计权重归一化，避免核权重总和变化导致亮度偏移。
+
+教学上它适合说明图像处理中的“近似换性能”：大半径视觉 blur 对精确核不敏感，可以借 mip 预过滤降低采样数；但如果输入没有 mipmap，或需要严格数值高斯，这个方法就不成立。
+
+## 后续复查重点
+
+- 标签建议：Gaussian blur、mipmap、textureLod、single pass、filter optimization、sampling tradeoff。
+- 手册中建议写出采样数从 `samples^2` 到 `(samples/2^LOD)^2` 的变化。
+- 可和 Three Pass DOF 对比：本条优化单张图模糊，DOF 条目用 alpha 控制空间可变模糊。

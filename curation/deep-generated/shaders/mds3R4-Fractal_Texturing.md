@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code_tutorial
 - 作者说明砖块等结构性纹理不一定适合，会破坏固定尺度语义。
 - 需要额外 3 次纹理采样，成本高于普通 mip。
 - 这只是平面伪透视示例，实际 3D 材质还要接入真实深度或 footprint。
+
+## 二次复查记录
+
+这条应放进“纹理采样与 LOD：fractal texturing、三尺度混合与显式梯度”章节。`fractal_texture` 的核心是把 `depth` 转成连续尺度 `LOD=log(depth)`，用 `floor(LOD)` 和小数部分生成三个指数尺度的 uv，并在当前尺度、前一尺度、后一尺度之间平滑混合。
+
+更实用的是 `fractal_texture_mip`。它不只缩放 uv，还用 `dFdx(uv)/depth*exp(1)` 与 `dFdy(uv)/depth*exp(1)` 构造显式梯度，再交给 `textureGrad`。这避免多尺度 uv 让硬件自动 LOD 推断混乱，也是它比普通三次 texture 更稳定的原因。
+
+教学上应强调它解决的是自然纹理的尺度连续性，不是所有纹理的通用增强。草、泥、噪声类材质可以接受尺度混合；砖、字、UI 这类具有固定语义尺寸的纹理会被破坏。左右分屏是非常好的算法展示形式。
+
+## 后续复查重点
+
+- 标签建议：fractal texturing、LOD blending、textureGrad、mipmap、procedural material scale、tutorial。
+- 手册中建议配 `log(depth) -> floor/fract -> uv/exp(level)` 的示意。
+- 可和 Filtered Grid 对比：一个混合尺度，一个解析过滤周期线条。

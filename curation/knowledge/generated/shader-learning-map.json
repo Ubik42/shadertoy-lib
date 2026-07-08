@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:05:32.597Z",
+  "generated_at": "2026-07-08T05:08:20.631Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -77928,6 +77928,7 @@
         "shader-fundamentals",
         "fractal-folding",
         "lighting-materials",
+        "interaction-game-ui",
         "texture-media"
       ],
       "primary_chapter": "systems.texture-media",
@@ -78014,6 +78015,11 @@
             "reason": "光照材质 topic"
           },
           {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
@@ -78022,6 +78028,11 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 4,
+            "reason": "交互 topic"
           }
         ],
         "manual_reasons": [
@@ -78583,6 +78594,7 @@
       "document_path": "curation/deep-generated/shaders/XtBXDw-Horizon_Clouds.md",
       "likes": 156,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
@@ -78729,6 +78741,7 @@
         "postprocessing",
         "space-energy",
         "audio-sound",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "systems.audio-interaction",
