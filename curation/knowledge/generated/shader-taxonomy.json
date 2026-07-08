@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T06:14:35.182Z",
+  "generated_at": "2026-07-08T07:25:00.922Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -71189,6 +71189,7 @@
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "fractal-folding",
           "lighting-materials",
           "texture-media",
           "visual-composition"
@@ -71660,6 +71661,7 @@
           "procedural-noise",
           "lighting-materials",
           "patterns-geometry",
+          "texture-media",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -72605,7 +72607,9 @@
           "raymarching-sdf",
           "procedural-noise",
           "fractal-folding",
+          "volumetric-clouds",
           "lighting-materials",
+          "postprocessing",
           "texture-media",
           "visual-composition"
         ],
@@ -79455,6 +79459,7 @@
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
           "fractal-folding",
           "lighting-materials",
           "path-tracing",

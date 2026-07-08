@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T06:14:35.891Z",
+  "generated_at": "2026-07-08T07:25:01.683Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -108958,6 +108958,7 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "fractal-folding",
         "lighting-materials",
         "texture-media",
         "visual-composition"
@@ -109047,6 +109048,11 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
+          },
+          {
             "chapter": "systems.shader-app-game-ui",
             "score": 18,
             "reason": "主分类是 UI/游戏/教学"
@@ -109060,11 +109066,6 @@
             "chapter": "systems.texture-media",
             "score": 14,
             "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [
@@ -109650,6 +109651,7 @@
         "procedural-noise",
         "lighting-materials",
         "patterns-geometry",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "foundation.hash-random-noise",
@@ -111029,7 +111031,9 @@
         "raymarching-sdf",
         "procedural-noise",
         "fractal-folding",
+        "volumetric-clouds",
         "lighting-materials",
+        "postprocessing",
         "texture-media",
         "visual-composition"
       ],
@@ -111128,14 +111132,14 @@
             "reason": "技术是高度场追踪"
           },
           {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
             "chapter": "systems.shader-app-game-ui",
             "score": 18,
             "reason": "主分类是 UI/游戏/教学"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
           }
         ],
         "manual_reasons": [
@@ -121354,6 +121358,7 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "fractal-folding",
         "lighting-materials",
         "path-tracing",
@@ -121461,9 +121466,9 @@
             "reason": "文本强调完整场景组织"
           },
           {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
           }
         ],
         "manual_reasons": [

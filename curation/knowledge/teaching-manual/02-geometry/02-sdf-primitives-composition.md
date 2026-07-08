@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 72，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 73，二次审计候选 46
 
 高频辅助技术：
 
@@ -3607,7 +3607,7 @@ hexa(vec2 p) 是关键基础： 它不是 length(p)，而是六边形范数。�
 - 深读：[doc](../../../deep-generated/shaders/Mds3Rn-The_road_to_Hell.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_periodic_boolean_tube_tunnel_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_periodic_boolean_tube_tunnel_deep）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3631,7 +3631,7 @@ mod 加圆形距离是周期管道和孔洞的基础。；不同平面的周期�
 
 **对照阅读**
 
-#225 Just another cube / 极简但完整的发光圆角立方体 raymarch shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#897 Neon Tunnel / 以 SDF 路径和 glow accumulation 为核心...、#978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构
+#978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#225 Just another cube / 极简但完整的发光圆角立方体 raymarch shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道
 
 **边界与注意**
 

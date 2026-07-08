@@ -60,7 +60,6 @@
 | #928 Cell / 受音乐频段驱动的有机细胞管线 shader | 已深读，建议二次审计（reviewed_visual_and_code_cell_restricted_music） | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞… | [doc](../../../deep-generated/shaders/Xdl3R4-Cell.md) |
 | #806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化 | 已深读，建议二次审计（reviewed_visual_and_code_music_ribbons） | 一个音乐 FFT 驱动的 SDF ribbon 可视化。核心在 Buffer A：音乐频段决定 ribbon 发光和相机微动；最终 Image pass 只负责 FXAA 后处理。 | [doc](../../../deep-generated/shaders/lds3zr-Ribbons.md) |
 | #884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader | 已深读，建议二次审计（reviewed_visual_and_code_gameboy_fft_screen_deep） | 一个复古 Game Boy 屏幕风格的音频可视化 shader。它先把屏幕量化成约 60 列的低分辨率网格，再从音乐纹理读取频谱和波形：频谱画成底部柱状像素块，波形画成中部横向亮线；顶部文字通过浮点常数编码的位图字体绘制，左右边框用程序网… | [doc](../../../deep-generated/shaders/XdlGzr-Gameboy_.md) |
-| #973 Audio Eclipse / 最小化的音频日食可视化 | 已深读，建议二次审计（reviewed_visual_and_code_audio_eclipse_hsl_ring_deep） | 一个最小化的音频日食可视化。它把音乐频谱分成 40 个采样点，沿圆周放置 40 个彩色点光源；每个点的亮度由对应频段音量控制，颜色沿 HSV 色环分布并随时间旋转；最后用黑色圆盘遮住灯珠本体，只保留向外扩散的彩色辉光。 在学习地图里，它是… | [doc](../../../deep-generated/shaders/MdsXWM-Audio_Eclipse.md) |
 
 本章学习目标：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
@@ -70,7 +69,7 @@
 - 难度范围：1-5
 - 角色结构：核心 12，参考 6，案例 5，进阶 3，教程 2
 - 预览能力：完整可预览 20，媒体缺失 8
-- 整理质量：初次深读 28，二次复查 22，二次审计候选 27
+- 整理质量：初次深读 28，二次复查 23，二次审计候选 27
 
 高频辅助技术：
 
@@ -1190,7 +1189,7 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 - 深读：[doc](../../../deep-generated/shaders/MdsXWM-Audio_Eclipse.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_audio_eclipse_hsl_ring_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_eclipse_hsl_ring_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、纹理、Cubemap、视频与外部媒体、音乐 FFT、Bloom_Glow、体积渲染、依赖音频、可完整预览
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 

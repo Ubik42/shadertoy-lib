@@ -68,7 +68,7 @@
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
-- 整理质量：初次深读 27，二次复查 20，二次审计候选 20
+- 整理质量：初次深读 27，二次复查 21，二次审计候选 20
 
 高频辅助技术：
 
@@ -1019,7 +1019,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 - 深读：[doc](../../../deep-generated/shaders/MdVSDh-Voxel_Corridor.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_voxel_dda_corridor_brick_bump_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_voxel_dda_corridor_brick_bump_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、体素_网格遍历、纹理采样、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

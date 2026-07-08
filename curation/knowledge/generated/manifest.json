@@ -427,17 +427,17 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 556
+        "count": 557
       },
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 201
+        "count": 202
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 426
+        "count": 427
       },
       {
         "id": "water-terrain-nature",
@@ -457,7 +457,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 434
+        "count": 435
       },
       {
         "id": "multi-pass-feedback",
@@ -492,7 +492,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 785
+        "count": 786
       },
       {
         "id": "optimization-code-golf",
