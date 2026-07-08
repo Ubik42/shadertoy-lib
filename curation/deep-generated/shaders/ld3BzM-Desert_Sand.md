@@ -39,3 +39,17 @@ deep_status: reviewed_visual_and_code
 
 - 沙丘形态是视觉近似，没有风向、颗粒搬运或真实 dune physics。
 - 近处沙纹成本不低，作者也在注释中提到可继续优化但会牺牲可读性。
+
+## 二次复查记录
+
+这条应放进“程序化地貌：高度场、微表面纹理与空气透视”章节。它的主体是 height-field raymarch：`surfFunc` 用低频噪声和三角形态叠出大沙丘，`trace` 沿视线找地表，远处命中阈值随距离放宽，避免为了地平线细节消耗过多步数。
+
+独特亮点是沙纹不是贴图，而是函数式 bump 系统。`sandL` 生成两组轻微旋转的重复渐变线，`sand` 再旋转和叠频，`bumpSurf3D` 通过 `surfFunc` 的局部差分把沙纹坐标拖到大地形坡度上，`doBumpMap` 最后把函数梯度投到切平面修正法线。这样近处既有细密风纹，又不会完全脱离大沙丘结构。
+
+环境层也很完整：`path` 和 `camSurfFunc` 让相机随沙丘起伏，`softShadow`、AO、Fresnel、天空反射、`getSky` 太阳/云和 `getMist` 尘雾共同提供尺度感。手册里可以把它作为“自然地貌不是只做高度场，还要同时管理微法线、远景衰减和空气颜色”的案例。
+
+## 后续复查重点
+
+- 标签建议：height-field raymarch、dune noise、procedural sand ripple、function bump、dust mist、camera path。
+- 手册中应对比“地形高度法线”和“沙纹 bump 法线”两层法线来源。
+- 可记录远处降低 bump 强度这一点，用于说明周期细纹的 Moire 控制。

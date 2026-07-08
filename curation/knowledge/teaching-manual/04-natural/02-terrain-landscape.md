@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #773 grass field with blades / SDF 独立草叶草场 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_grass_taa） | 一个 SDF 独立草叶草场。Buffer A raymarch 重复 cell 中的随机草叶和 FBM 地形，并写出深度与相机状态；Buffer B/C 做带重投影、Catmull-Rom 采样和 neighborhood clamp 的… | [doc](../../../deep-generated/shaders/dd2cWh-grass_field_with_blades.md) |
 | #859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra... | 已深读，建议二次审计（reviewed_visual_and_code_eroded_terrain_noise_mit_mixed） | 一个用解析导数噪声模拟侵蚀沟壑的 procedural terrain noise 样本。Buffer A 负责生成高度和导数，Image 默认展示灰度 heightmap，也可切换为简单 3D terrain 或着色高度图。 | [doc](../../../deep-generated/shaders/MtGcWh-Eroded_Terrain_Noise.md) |
-| #516 Desert Sand / 程序化沙漠地形 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个程序化沙漠地形 shader。它用噪声高度场生成大沙丘，用重复渐变线生成近景沙纹，再通过函数式 bump、尘雾和天空混合补足尺度感。 | [doc](../../../deep-generated/shaders/ld3BzM-Desert_Sand.md) |
 | #751 [SH16B] valley flight / 山谷飞行 raymarch | 已深读，建议二次审计（reviewed_visual_and_code_valley_flight_motionblur） | 一个山谷飞行 raymarch。Buffer A 用纹理高度场和 Voronoi 云生成峡谷/天空，并把距离写入 alpha；Image pass 根据相机运动方向和深度做方向性 motion blur，形成贴地高速飞行的冲击感。 | [doc](../../../deep-generated/shaders/XldGR7-_SH16B_valley_flight.md) |
 | #779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Dry Rocky Gorge 是一个单 pass 的峡谷飞行 terrain shader。它用一条二维路径控制相机和峡谷中心线，把平面切成沿路径弯曲的峡谷，再叠加噪声、岩石纹理、bump、AO、软阴影、天空云层和雾。知识库中它适合作为… | [doc](../../../deep-generated/shaders/lslfRN-Dry_Rocky_Gorge.md) |
 | #626 Bridge / 单 pass raymarch 雪地桥梁场景 | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | Bridge 是一个单 pass raymarch 雪地桥梁场景。它用 SDF 组合桥梁结构，用噪声纹理生成雪地高度和树林分布，再通过软阴影、AO、云影、雾化和后处理塑造完整冬季环境。适合学习 SDF 场景组织、程序地形与三平面纹理采样，… | [doc](../../../deep-generated/shaders/Mds3z2-Bridge.md) |
+| #810 Terrain Tubes / “高度场地形 + SDF 管道”的完整场景 shader | 已深读，建议二次审计（reviewed_visual_and_code_heightfield_tubes_terrain_deep） | Terrain Tubes 是一个“高度场地形 + SDF 管道”的完整场景 shader。它的核心不是某个孤立公式，而是一套自然场景工程方法：用便宜噪声生成大地形，用 SDF 插入可识别的大结构，用多级精度控制性能，再用材质 mask、… | [doc](../../../deep-generated/shaders/4sjXzG-Terrain_Tubes.md) |
 
 本章学习目标：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
 
@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
 - 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
-- 整理质量：初次深读 34，二次复查 22，二次审计候选 31
+- 整理质量：初次深读 34，二次复查 23，二次审计候选 31
 
 高频辅助技术：
 
@@ -728,7 +728,7 @@ Buffer A 是主场景。Terrain 生成起伏雪地高度，Scene 把地形距离
 - 深读：[doc](../../../deep-generated/shaders/ld3BzM-Desert_Sand.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、高度场追踪、SDF_Raymarching、色调映射、fBM_多层噪声、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

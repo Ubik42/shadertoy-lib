@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 
 - 这里只覆盖二次 Bezier，三次 Bezier 或 spline 需要不同的最近点求解策略。
 - `solveCubic` 的数值稳定性足够教学和实时视觉，但工程字体渲染场景仍需更严格测试。
+
+## 二次复查记录
+
+这条应放进“解析几何 SDF：曲线、最近点与符号判定”章节。它是少见的非常干净的二次 Bezier signed distance 教材：`sdBezier` 不是采样曲线，而是对点到曲线距离的导数建三次方程，再用 `solveCubic` 得到候选参数并选择最近点。
+
+符号部分也值得单独讲。`signBezier` 结合控制三角形的 cross 测试和参数关系，解决“离曲线最近”之外的“点在曲线哪一侧”问题；`B = mix(B + vec2(1e-4), B, step(...))` 则展示了 shader 里处理近共线退化的工程手段。画面中的橙蓝两侧、白色曲线、控制点和等距线都直接服务算法验证。
+
+教学上它应作为曲线 SDF 的解析入口，而不是 UI 字体的完整方案。学习者可以先掌握二次 Bezier 的候选根、端点 clamp 和符号逻辑，再讨论三次曲线、多段 spline 或字体轮廓需要更复杂的稳定性处理。
+
+## 后续复查重点
+
+- 标签建议：Bezier SDF、closest point、cubic equation、signed distance、degenerate case、iso-line debug。
+- 手册中建议配公式说明“距离平方求导 -> 三次方程 -> 候选 t -> 最近点”。
+- 前端可标注“算法教学型 shader”，避免被误归到普通抽象图案。

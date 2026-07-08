@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 34，二次审计候选 40
+- 整理质量：初次深读 59，二次复查 35，二次审计候选 40
 
 高频辅助技术：
 
@@ -1229,7 +1229,7 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 
 **对照阅读**
 
-#886 Pangram / 无纹理的程序线段字体 shader、#776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架
+#886 Pangram / 无纹理的程序线段字体 shader、#776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#520 A quine / 在黑底左上角显示一大块细小灰白文字、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
 
 **边界与注意**
 
@@ -2153,7 +2153,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 深读：[doc](../../../deep-generated/shaders/llcyD2-A_quine.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2177,7 +2177,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#886 Pangram / 无纹理的程序线段字体 shader、#666 The Typist / 紧凑的字符散景 shader
+#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader
 
 **边界与注意**
 

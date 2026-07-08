@@ -34,3 +34,17 @@ deep_status: reviewed_visual_and_code
 
 - 没有明确几何深度和遮挡，画面更接近抽象分形贴片。
 - 参数很少，风格调整主要靠迭代偏移和色彩缩放。
+
+## 二次复查记录
+
+这条应放进“分形纹理、层叠切片与伪飞行”章节。它的核心不是 raymarch，而是 `tex(vec3 p)` 里的 4D 反演折叠：`o.xzyw = abs(o/dot(o,o)-dec)` 迭代 23 次，把一个输入点变成丰富的彩色分形信号。
+
+飞行感来自层叠，而不是真实相机穿越体积。主函数按 `NUM_LAYERS=16` 取多层缩放切片，用 `fract(i+t)` 让层深循环推进，用 `smoothstep` 控制层的出现和淡出，再把不同 z 切片平均叠加。最终的平方根校正和偏紫色放大负责柔和的发光质感。
+
+教学上它适合说明“空间感可以由时间循环的多层 2D/3D 切片制造”。它比体积 raymarch 便宜、代码短、节奏连续，但没有真实遮挡和几何命中点；学习者应把它归为抽象分形合成，而不是云、雾或隧道 SDF。
+
+## 后续复查重点
+
+- 标签建议：fractal inversion、4D fold、layer compositing、pseudo flight、abstract texture、non-raymarch depth。
+- 手册中建议和 Mandelbox/体积分形 raymarch 区分，强调本条是层叠切片。
+- 可补充参数实验：`NUM_LAYERS` 提高会更密，但成本和糊感也会增加。

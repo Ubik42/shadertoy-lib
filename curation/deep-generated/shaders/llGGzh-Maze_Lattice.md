@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 
 - 边缘检测和 bump 都要额外 distance/function tap，成本不低。
 - 反射是短步近似，主要增加质感，不是严格几何可见性。
+
+## 二次复查记录
+
+这条应放进“重复晶格、随机拓扑与程序化贴面”章节。`map` 的核心不是复杂建模，而是把空间分成 cube cell，再从最近 cube face 推导一个稳定 cell id，用 hash 决定当前方管沿哪个轴向摆放。少量 SDF 表达式就能产生无限迷宫晶格。
+
+表面处理比形体更值得细讲。`normal` 在求法线时先用较大 epsilon 做二阶差异得到 `edge`，再用曲率过滤掉不想要的内边，之后用小 epsilon 重新求精确法线。`texFaces` 按主法线轴选择 2D 投影面，铺上 `hexTruchet` 纹理；`texEdges`、`bumpMap` 和 `bumpMap2` 再把面和边分成不同材质层。
+
+教学上它是“几何简单，表面复杂”的好案例：底层 lattice 只是随机朝向方管，但边缘检测、投影贴面、bump、AO、软阴影和一次短程反射让它看起来像精细建筑空间。手册中应强调这些细节是额外采样换来的，不是免费效果。
+
+## 后续复查重点
+
+- 标签建议：maze lattice、cell hash、axis-aligned tube、edge detection、hex Truchet、procedural bump、cheap reflection。
+- 手册中建议拆成“拓扑生成”和“表面包装”两张图。
+- 可对比纯 SDF 结构条目，说明同样的几何复杂度如何被材质层次放大。

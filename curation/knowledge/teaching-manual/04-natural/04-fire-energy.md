@@ -61,7 +61,7 @@
 | #882 Promethean / 无状态体积火焰/粒子感 shader | 已深读，建议二次审计（reviewed_visual_and_code_inverted_volume_flame_particle_deep） | 一个无状态体积火焰/粒子感 shader。它用纹理 LUT 生成 3D fbm，再以变形球面距离为基础对空间做多次反演和旋转，得到放射状火焰丝密度；vmarch 从相机出发进行前向体积积分，按 alpha 累积颜色，并在高密度区域减小步长… | [doc](../../../deep-generated/shaders/4tB3zV-Promethean.md) |
 | #632 Electro / 横向电弧 glow shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3） | Electro 是一个横向电弧 glow shader。它用 3D simplex fBM 生成随时间变化的线条扰动，把像素到噪声中心线的距离转成 glow falloff，再用高次颜色压缩得到紫色电流高光。适合学习闪电、电流、能量束和 … | [doc](../../../deep-generated/shaders/4scGWj-Electro.md) |
 | #601 Blue Red Shiny 2 / 极简霓虹隧道 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个极简霓虹隧道 raymarch shader。它沿弯曲路径飞行，在周期盒状隧道中放置两条发光曲线，用全局光累积和一次反射 march 生成强烈红蓝高光。 | [doc](../../../deep-generated/shaders/7cjGRR-Blue_Red_Shiny_2.md) |
-| #517 Plasma Waves / 纯 2D 的发光曲线壁纸 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个纯 2D 的发光曲线壁纸 shader。它用余弦叠加当平滑随机源，驱动多条不同宽度的曲线、空间扭曲和移动亮点，得到流动的 plasma wave 效果。 | [doc](../../../deep-generated/shaders/ltXczj-Plasma_Waves.md) |
+| #768 Flame in the wind / 低成本程序火焰 shader | 已深读，建议二次审计（reviewed_visual_and_code_wind_flame_texture_fbm_deep） | 一个低成本程序火焰 shader。它用噪声纹理构造三层 fbm，让火焰高度和火舌轮廓随时间变化；再用基于噪声的坐标旋转制造风吹弯曲；火焰主体由横向距离场、smoothstep 高度裁切和幂函数亮度曲线组成。颜色上用白黄核心、红橙外焰、底部… | [doc](../../../deep-generated/shaders/4tXXRn-Flame_in_the_wind.md) |
 
 本章学习目标：学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：初次深读 39，二次复查 28，二次审计候选 37
+- 整理质量：初次深读 39，二次复查 29，二次审计候选 37
 
 高频辅助技术：
 
@@ -1028,7 +1028,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 - 深读：[doc](../../../deep-generated/shaders/ltXczj-Plasma_Waves.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、坐标系统、时间驱动与调色、曲线_线段距离、音乐 FFT、抗锯齿、Bloom_Glow、Hash_随机、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1052,7 +1052,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#503 Rainbow Laser Beam / 屏幕空间彩虹激光特效、#437 Sparks from fire / 纯 2D 火星素材生成 shader、#330 Ball Of Fire / 紧凑的程序火球/日冕 shader、#394 Torus_Thingy_8 / raymarched 发光 torus/knot 小品
+#437 Sparks from fire / 纯 2D 火星素材生成 shader、#394 Torus_Thingy_8 / raymarched 发光 torus/knot 小品、#503 Rainbow Laser Beam / 屏幕空间彩虹激光特效、#579 AI not included / CC0 的霓虹心形 shader
 
 **边界与注意**
 

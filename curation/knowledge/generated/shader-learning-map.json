@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:47:19.616Z",
+  "generated_at": "2026-07-08T04:51:06.242Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -68900,7 +68900,8 @@
       "document_path": "curation/deep-generated/shaders/ltXSDB-Bezier_-_Signed_Distance.md",
       "likes": 166,
       "topics": [
-        "raymarching-sdf"
+        "raymarching-sdf",
+        "interaction-game-ui"
       ],
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
@@ -68977,6 +68978,11 @@
           },
           {
             "chapter": "systems.audio-interaction",
+            "score": 4,
+            "reason": "交互 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
           },
@@ -68984,6 +68990,11 @@
             "chapter": "composition.large-scene-organization",
             "score": 10,
             "reason": "文本强调完整场景组织"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
           }
         ],
         "manual_reasons": [
@@ -69689,6 +69700,7 @@
       "likes": 165,
       "topics": [
         "shader-fundamentals",
+        "postprocessing",
         "simulation-fluid",
         "space-energy",
         "visual-composition"
@@ -69760,6 +69772,21 @@
             "reason": "文本强调模拟系统"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
@@ -69768,16 +69795,6 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
           },
           {
             "chapter": "natural.space-planet-nebula",
@@ -69793,11 +69810,6 @@
             "chapter": "natural.fire-energy",
             "score": 8,
             "reason": "能量效果 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 14,
-            "reason": "文本强调发光能量"
           }
         ],
         "manual_reasons": [
@@ -70103,6 +70115,7 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "lighting-materials",
         "interaction-game-ui"
       ],
       "primary_chapter": "systems.shader-app-game-ui",
@@ -70181,9 +70194,19 @@
             "reason": "文本强调性能/短代码"
           },
           {
+            "chapter": "material.normals-shadows-ao",
+            "score": 10,
+            "reason": "光照材质 topic"
+          },
+          {
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
           },
           {
             "chapter": "geometry.ray-setup-intersections",

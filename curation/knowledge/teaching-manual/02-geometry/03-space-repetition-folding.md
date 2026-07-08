@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 54，二次审计候选 48
+- 整理质量：初次深读 92，二次复查 55，二次审计候选 48
 
 高频辅助技术：
 
@@ -2724,7 +2724,7 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 - 深读：[doc](../../../deep-generated/shaders/WtjyzR-Path_to_the_colorful_infinity.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、星空、星云、行星与宇宙尺度、SDF_Raymarching、色调映射、分形_空间折叠、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

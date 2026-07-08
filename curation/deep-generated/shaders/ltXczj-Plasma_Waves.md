@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 
 - 这是屏幕空间曲线合成，不适合表达真实流体或三维能量场。
 - 颜色和构图比较单一，主要价值在低成本动态线束的实现。
+
+## 二次复查记录
+
+这条应放进“屏幕空间图形合成：波形、辉光线束与动态壁纸”章节。它没有真实几何，也不做后处理 bloom，而是在单个片元里把坐标扰动、曲线距离和颜色累加做成发光线束。`random(t)` 用多频余弦当连续伪随机源，保证动画平滑而不是跳变。
+
+结构上很适合教学拆解：先用 `horizontalFade` 和 `verticalFade` 控制边缘收束，再对 `space.x/y` 做两次互相依赖的 warp，随后循环 `linesPerGroup=16` 条线。每条线由 `getPlasmaY` 给出中心位置，`drawSmoothLine` 生成宽能量带，`drawCrispLine` 叠中心亮线，移动小圆点再提供节奏感。
+
+它的亮点是“廉价但稳定”的层次：一条线被拆成软边、硬芯和粒子点，十几条线通过不同 offset/width 混成 plasma wave。手册中可用它说明 2D shader 也需要信号设计、边缘 fade 和层级叠加，而不是只画一条 `sin` 曲线。
+
+## 后续复查重点
+
+- 标签建议：screen-space line、cosine random、coordinate warp、soft line、crisp line、animated wallpaper。
+- 手册中建议列出单条线的三层构成：宽线、中心线、移动亮点。
+- 前端可标注“非物理流体”，避免和体积云、流体模拟混在一起。

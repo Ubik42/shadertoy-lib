@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:47:18.931Z",
+  "generated_at": "2026-07-08T04:51:05.500Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -44733,14 +44733,16 @@
         "visual_score": 0,
         "matched_terms": [
           "fallback:default-visual",
+          "mouse|iMouse|鼠标",
+          "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "segment|bezier|curve|line distance|线段距离|曲线",
-          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection",
-          "mouse|iMouse|鼠标"
+          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
         "topics": [
-          "raymarching-sdf"
+          "raymarching-sdf",
+          "interaction-game-ui"
         ],
         "shadertoy_tags": [
           "2d",
@@ -45248,15 +45250,17 @@
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
+          "antialias|AA|FXAA|抗锯齿",
+          "topic:postprocessing",
+          "bloom|glow|辉光|光晕",
           "particle|particles|粒子",
           "music|FFT|spectrum|音频|频谱",
           "segment|bezier|curve|line distance|线段距离|曲线",
-          "antialias|AA|FXAA|抗锯齿",
-          "bloom|glow|辉光|光晕",
           "hash|random|rand (|随机"
         ],
         "topics": [
           "shader-fundamentals",
+          "postprocessing",
           "simulation-fluid",
           "space-energy",
           "visual-composition"
@@ -45515,6 +45519,7 @@
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "lighting-materials",
           "interaction-game-ui"
         ],
         "shadertoy_tags": [
