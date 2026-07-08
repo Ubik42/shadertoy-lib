@@ -87,3 +87,23 @@ float roughness = 0.7 - clamp(0.5 - dot(albedo, albedo), 0.05, 0.95);
 - 源码注释也提到 attenuation 还需要完善，场景中的光照衰减比较简化。
 - 主要演示地面 glossy，不是复杂多物体 PBR 渲染器。
 - 代码来源包含 CC0 和 iq CC BY-NC-SA 片段，复用时要按各自许可处理。
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“面积光高光近似 / Karis 风格 glossy reflection”这一类。它的重点不是完整 PBR，而是把点光源 specular 扩展到球形光和管状光：反射方向不再只找光源中心，而是在光源形体上找最接近反射射线的位置。
+
+### 源码确认
+
+面积光核心由三项组成：`specTrowbridgeReitz`、`visSchlickSmithMod`、`fresSchlickSmith`。`sphereLight` 先计算表面点到球心的向量 `L`，再用反射方向 `r` 找球心到反射射线的最近偏移 `centerToRay`，最后按 `sphereRad` clamp 到球面附近。`alphaPrime = sphereRad/(distL*2.0) + alpha` 把光源角半径折算进有效粗糙度。
+
+`tubeLight` 把同样思路推广到线段光：先在线段 `tubeStart -> tubeEnd` 上找最接近反射射线的点，再按 `tubeRad` 推到管状光源表面。`areaLights` 把两个光源的 diffuse 和 specular 加到地面材质上，albedo/bump 来自纹理，roughness 则由 albedo 亮度经验推导。`map` 同时包含地面、球灯和管灯，灯本身命中时直接显示白色。
+
+### 和相邻案例的区别
+
+它和 `Analytic Direct Lighting` 都研究面积光，但一个是 2D 角域可见性积分，一个是 3D glossy 表面的微表面近似。这里最值得学的是“有尺寸的光如何改变高光形状”，不是 shadow 或全局照明。
+
+### 学习建议
+
+建议先只读 `sphereLight`，确认 closest point 和 `alphaPrime` 的意义；再读 `tubeLight`。改参数时先固定 roughness 和 albedo，只改 `sphereRad/tubeRad`，这样能直接看到光源尺寸如何扩宽高光。

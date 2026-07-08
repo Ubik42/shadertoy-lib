@@ -63,3 +63,23 @@ VCR distortion 是一个单 pass 老录像带劣化滤镜。它对视频 uv 做�
 - Generated card: `curation/generated/shaders/ldjGzV-VCR_distortion.md`
 - Local folder: `assets/love-top-1000/000129-ldjGzV-VCR_distortion`
 - Thumbnail: `assets/love-top-1000/000129-ldjGzV-VCR_distortion/thumbnail.jpg`
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“VHS/VCR 单帧视频后处理”这一类。它不使用反馈 buffer，而是用当前视频帧、噪声纹理和一组时间函数模拟录像带的水平拉扯、垂直同步跳动、噪声条、雪花、暗角和扫描线。
+
+### 源码确认
+
+源码声明 CC BY-NC-SA 4.0。`noise(p)` 从 `iChannel1` 噪声纹理采样，并让采样坐标随 `iTime` 滚动。`onOff(a,b,c)` 用嵌套 sin/cos 生成偶发开关，驱动 glitch 发生时机。`stripes(uv)` 用 `ramp(mod(...), .5, .6)` 生成横向磁带噪声条，再乘噪声强度。
+
+`getVideo(uv)` 是核心失真层。它构造一个随时间沿 y 移动的 window，在该局部区域内把 x 加上正弦扰动；同时 `vShift` 对 y 做周期跳动并 `mod` 回 0..1，模拟垂直同步不稳。主函数先用 `screenDistort` 做桶形曲率，再按顺序叠加条纹、噪声、暗角和扫描线亮度调制。
+
+### 和相邻案例的区别
+
+它和 `Video Glitch` 都是视频故障，但 `Video Glitch` 更强调按扫描线的 RGB shift 和横向撕裂；这个案例更像旧录像带/CRT 屏幕整体劣化，包含屏幕曲率、暗角和同步跳动。它没有时间反馈，所以真实拖影和磁带残留感有限。
+
+### 学习建议
+
+读它时把 `getVideo` 和后处理层分开。先关闭噪声、扫描线和暗角，只观察 uv shift；再逐层打开 `stripes`、`noise`、vignette。复用时可再补 chroma shift 和 frame feedback，让 VHS 感更完整。

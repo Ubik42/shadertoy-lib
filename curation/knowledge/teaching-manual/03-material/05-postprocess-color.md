@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 40，二次审计候选 31
+- 整理质量：初次深读 47，二次复查 41，二次审计候选 32
 
 高频辅助技术：
 
@@ -920,7 +920,7 @@ Image pass 输入三类资源：iChannel0 是视频，iChannel1 是随机/噪声
 - 深读：[doc](../../../deep-generated/shaders/ldjGzV-VCR_distortion.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_vcr_video_cc_by_nc_sa_4）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_vcr_video_cc_by_nc_sa_4）
 - 技术标签：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、纹理采样、视频输入、色散_RGB Shift、CRT_Glitch_扫描线、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input texture 1，video 1；预览 完整可预览
 

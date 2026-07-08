@@ -52,12 +52,6 @@
 - Bloom、景深、运动模糊、色调映射与风格化后期：3 个。先读 #957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#124 Noise Contour / 多 pass 非真实感轮廓渲染、#45 notebook drawings / 视频到手绘笔记本风格的后处理 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例、#452 Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #987 Just snow / 纯程序多层视差降雪 shader | 已深读，建议二次审计（reviewed_visual_and_code_hash_parallax_snow_dof_deep） | 一个纯程序多层视差降雪 shader。它把屏幕切成许多随深度缩放的格子层，每层用 hash 在格子内放置随机雪片，再用层编号控制风向、下落速度、大小、亮度和虚焦程度。视觉上看似简单白点，技术上是一个完整的 2D parallax part… | [doc](../../../deep-generated/shaders/ldsGDn-Just_snow.md) |
-
 本章学习目标：学习如何用有限形状、线条、色板和后期构成明确风格。
 
 ## 本章技术分布
@@ -66,7 +60,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 36，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 37，二次审计候选 26
 
 高频辅助技术：
 
@@ -1561,7 +1555,7 @@ Windows 95 是一个纯 2D 程序图形 shader，用矩形 mask 组合出复古�
 - 深读：[doc](../../../deep-generated/shaders/ldsGDn-Just_snow.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：1 / 案例，优先级 83
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_hash_parallax_snow_dof_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_hash_parallax_snow_dof_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、云、雾、烟与体积积分、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

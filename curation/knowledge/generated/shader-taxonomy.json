@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T08:17:44.027Z",
+  "generated_at": "2026-07-08T08:20:49.573Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -71470,6 +71470,7 @@
         ],
         "topics": [
           "raymarching-sdf",
+          "fractal-folding",
           "lighting-materials",
           "postprocessing",
           "multi-pass-feedback",
@@ -72752,16 +72753,18 @@
           "RGB shift|chromatic|色散|色差",
           "topic:postprocessing",
           "CRT|glitch|scanline|VHS|VCR|故障|扫描线",
+          "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
+          "topic:multi-pass-feedback",
           "input:texture",
           "topic:texture-media",
           "noise|simplex|perlin|value noise|噪声",
-          "topic:procedural-noise",
-          "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0"
+          "topic:procedural-noise"
         ],
         "topics": [
           "shader-fundamentals",
           "procedural-noise",
           "postprocessing",
+          "multi-pass-feedback",
           "texture-media",
           "visual-composition"
         ],

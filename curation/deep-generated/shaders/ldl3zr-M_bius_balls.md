@@ -126,3 +126,23 @@ sum += (len - f(v + n * len).x) * att;
 - 多次反射、80 步 raymarch 和 AO 采样叠加后成本较高。
 - `smin/smax` 这里是硬选择，没有平滑混合半径，局部过渡可能偏硬。
 - 材质强依赖外部 cubemap 和纹理，换资源会改变整体观感。
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“拓扑 SDF 造型 / Möbius 带与 IBL 材质”这一类。它的价值不只是 Möbius 带公式，而是把拓扑造型、环形重复球、中心球、cubemap 环境光、Fresnel、多次反射和 AO 做成完整雕塑。
+
+### 源码确认
+
+`rp(p,n)` 把 `p.xz` 转成极角并按 `2*pi/n` 折叠，是一圈小球的重复基础。`moebius(p,q)` 先取绕 y 轴角度 `a = atan(p.z,p.x)`，再把点转到“半径-高度”截面，关键一步是 `p2 = r(p2, a*0.5)`：绕环一圈截面只旋转半圈，从而形成 Möbius 扭转。`dualmoebius` 用内外两个带状距离裁出厚度。
+
+`f(p)` 将中心球、`spheres(q)` 和 `dualmoebius(q)` 组合。材质在 `getcolor`：miss 时直接采 cubemap；hit 时用 `iChannel1` 调颜色、`iChannel2` 调 roughness，`textureBlured(iChannel0, normal)` 近似漫环境光，再用 Fresnel 生成反射权重。主循环最多做 3 次反射，并用距离场 AO 压暗接触区域。
+
+### 和相邻案例的区别
+
+它和普通 domain repetition 的区别在于重复球只是配角，Möbius 截面半角旋转才是主造型；和数学 SDF demo 的区别在于材质完成度较高，IBL 和反射让形体像真实物体。
+
+### 学习建议
+
+先单独返回 `dualmoebius(q)` 观察半扭转，再加入 `spheres(q)` 和中心球。材质部分建议先关闭反射 bounce，只看 cubemap diffuse，再逐步加 Fresnel 和 AO，理解真实感来自哪些层。

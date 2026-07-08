@@ -59,7 +59,6 @@
 | #846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim... | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样本。它通过解析导数追踪幂迭代的距离估计，用包围球裁剪 raymarch 区间，再用 orbit trap、软阴… | [doc](../../../deep-generated/shaders/ltfSWn-Mandelbulb_-_derivative.md) |
 | #789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本 | 已深读，建议二次审计（reviewed_visual_and_code_alien_orb_cc_by_nc_sa） | 一个高质量 gyroid 形体展示样本。它把薄壳球、gyroid 花纹、中心点光、地面闪点、近似体积星芒和红色 SSS 结合在一个单 pass 中，适合学习“数学形体如何包装成强视觉对象”。 | [doc](../../../deep-generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md) |
 | #873 Flying into digital tunnel / 清楚的程序化数字隧道 | 已深读，建议二次审计（reviewed_visual_and_code_digital_tunnel_cc_by_3） | 一个清楚的程序化数字隧道。它用重复细 box 作为光线段，再通过圆柱边界裁剪成管道，最后在 raymarch 过程中累积颜色和雾，制造高速飞行的运动图形效果。 | [doc](../../../deep-generated/shaders/wsGSRz-Flying_into_digital_tunnel.md) |
-| #950 Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra... | 已深读，建议二次审计（reviewed_visual_and_code_moebius_sdf_ibl_reflection_deep） | 一个结合 Möbius 带造型、环形球重复和 IBL 材质的 raymarch shader。几何上，它用极坐标截面半扭转构造 Möbius 带，用角度重复生成 12 个小球，再和中心球做距离场并集；材质上，它用 cubemap 模糊采样… | [doc](../../../deep-generated/shaders/ldl3zr-M_bius_balls.md) |
 
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
 
@@ -69,7 +68,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 88，二次审计候选 49
+- 整理质量：初次深读 92，二次复查 89，二次审计候选 49
 
 高频辅助技术：
 
@@ -2382,7 +2381,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 - 深读：[doc](../../../deep-generated/shaders/ldl3zr-M_bius_balls.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_moebius_sdf_ibl_reflection_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_moebius_sdf_ibl_reflection_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、纹理采样、Blur_Gaussian_Bokeh、分形_空间折叠
 - Pass/Input：pass image 1；input texture 2，cubemap 1；预览 完整可预览
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T08:17:44.857Z",
+  "generated_at": "2026-07-08T08:20:50.364Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -109369,6 +109369,7 @@
       "likes": 130,
       "topics": [
         "raymarching-sdf",
+        "fractal-folding",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
@@ -111298,6 +111299,7 @@
         "shader-fundamentals",
         "procedural-noise",
         "postprocessing",
+        "multi-pass-feedback",
         "texture-media",
         "visual-composition"
       ],
@@ -111389,24 +111391,24 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "systems.multipass-feedback",
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
+          },
+          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
           }
         ],
         "manual_reasons": [

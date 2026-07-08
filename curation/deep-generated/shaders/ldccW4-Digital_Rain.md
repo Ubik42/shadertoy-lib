@@ -103,3 +103,23 @@ fragColor = vec4(text(fragCoord)*rain(fragCoord),1.0);
 - 没有多层景深、模糊、bloom 或屏幕后处理。
 - 亮度函数在 `y` 接近 0 时可能非常亮，依赖显示范围裁剪。
 - 字符内容随机，不表达真实文本。
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“字体图集字符雨 / 列式 UI 动画”这一类。它是 Matrix rain 的最小可读实现：字符形状和下落亮度完全分离，`text` 只负责图集采样，`rain` 只负责每列速度、相位和尾迹亮度。
+
+### 源码确认
+
+`text(fragCoord)` 把屏幕按 16 像素切成字符格。`mod(fragCoord.xy, 16.)*.0625` 是格内 uv，`fragCoord*.0625 - uv` 是 block 坐标。字符 id 来自 `iChannel1` 随机纹理，乘 16 后 `floor` 得到 16x16 字体图集 tile，再加回格内 uv 去采 `iChannel0`。`uv.x = -uv.x` 做水平翻转。
+
+`rain(fragCoord)` 先把 x 锁到 16 像素列宽，再用 `sin(fragCoord.x*15.)` 和 `cos(fragCoord.x*3.)` 为每列生成相位和速度。`y = fract(fragCoord.y/iResolution.y + iTime*speed + offset)` 是列内下落周期，颜色 `vec3(.1,1,.35)/(y*20.)` 形成亮头和尾迹。最后 `text * rain` 把字符 mask 乘到绿色列亮度上。
+
+### 和相邻案例的区别
+
+它和 `Decodering` 同样用字体图集，但这里没有透视平面和高饱和数据墙，只保留最核心的列式字符动画。它也比 `"Sprite Sheet" Text Rendering` 更偏视觉滤镜，不承载可读文本。
+
+### 学习建议
+
+读它时可以先让 `text` 恒为 1，只看列亮度；再恢复字体图集。扩展时优先加三层：列深度权重、亮头 bloom、尾迹指数衰减。这样能从极短 demo 逐步走向可用的 Matrix rain 组件。

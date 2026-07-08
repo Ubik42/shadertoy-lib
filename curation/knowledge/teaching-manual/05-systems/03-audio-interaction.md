@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #760 Music - Always With Me / Music - Always With Me 的价值在两个方向 | 已深读，建议二次审计（reviewed_visual_and_code_sound_fanart_rights_sensitive） | Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”… | [doc](../../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
-| #806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化 | 已深读，建议二次审计（reviewed_visual_and_code_music_ribbons） | 一个音乐 FFT 驱动的 SDF ribbon 可视化。核心在 Buffer A：音乐频段决定 ribbon 发光和相机微动；最终 Image pass 只负责 FXAA 后处理。 | [doc](../../../deep-generated/shaders/lds3zr-Ribbons.md) |
 
 本章学习目标：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
@@ -67,7 +66,7 @@
 - 难度范围：1-5
 - 角色结构：核心 12，参考 6，案例 5，进阶 3，教程 2
 - 预览能力：完整可预览 20，媒体缺失 8
-- 整理质量：初次深读 28，二次复查 25，二次审计候选 27
+- 整理质量：初次深读 28，二次复查 27，二次审计候选 27
 
 高频辅助技术：
 
@@ -579,7 +578,7 @@ Image pass 加 Sound pass。Image 中 xoffset(z) 让走廊中心随 z 缓慢左�
 - 深读：[doc](../../../deep-generated/shaders/lds3zr-Ribbons.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_music_ribbons）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_music_ribbons）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、音乐 FFT、抗锯齿、Bloom_Glow、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 1，music 1；预览 完整可预览
 
@@ -1149,7 +1148,7 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 - 深读：[doc](../../../deep-generated/shaders/llB3W1-Fractal_Audio_01.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mic_julia_audio_reactive_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mic_julia_audio_reactive_deep）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、麦克风_摄像头、音乐 FFT、纹理采样、分形_空间折叠、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input mic 1；预览 完整可预览
 

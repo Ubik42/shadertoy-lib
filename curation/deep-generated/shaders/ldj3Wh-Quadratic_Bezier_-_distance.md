@@ -65,3 +65,23 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md`
 - Local folder: `assets/love-top-1000/000137-ldj3Wh-Quadratic_Bezier_-_distance`
 - Thumbnail: `assets/love-top-1000/000137-ldj3Wh-Quadratic_Bezier_-_distance/thumbnail.jpg`
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“解析曲线距离函数 / 二次 Bezier SDF”这一类。它非常适合作为曲线 SDF 的核心教材，因为源码明确把最近点求解、连续曲线段生成、局部 UV、纹理 bump、包围盒裁剪和最终 shading 串起来。
+
+### 源码确认
+
+`sdBezier(pos,A,B,C)` 是核心。二次 Bezier 到点的最近距离需要解三次方程，源码里用 `cos_acos_3` 近似处理三根分支，返回距离和曲线参数。`mapD` 从起始三点出发，循环生成 8 段连续 Bezier，每段的下一控制点由 hash 和上一段方向决定，半径沿段序变化，让曲线有有机软管感。
+
+`mapDUV` 在距离之外还返回曲线参数和环向角，用于后续贴图。`mapB` 读取 `iChannel0` 纹理做微小 displacement，`calcNormal` 对带 bump 的距离场求法线。`intersect` 先处理地面，再用 `iBox` 裁剪曲线区域，只有进入包围盒后才做最多 128 步 sphere tracing。
+
+### 和相邻案例的区别
+
+它和普通 capsule/line SDF 的区别是曲线真正弯曲，并且最近点参数可用于材质；和纯程序藤蔓/管线不同，它给出了可复用的解析 Bezier 距离。源码为 MIT，复用价值高。
+
+### 学习建议
+
+读它时先把 `sdBezier` 单独拿出来画 2D 最近点图，再回到 3D 场景。真正复用时要注意半径变化会让距离不再严格保守，复杂曲线或更大 bump 下需要检查 raymarch 步长安全性。

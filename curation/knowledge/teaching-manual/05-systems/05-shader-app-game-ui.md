@@ -70,7 +70,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 51，二次审计候选 41
+- 整理质量：初次深读 59，二次复查 52，二次审计候选 41
 
 高频辅助技术：
 
@@ -2341,7 +2341,7 @@ SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变�
 - 深读：[doc](../../../deep-generated/shaders/ldccW4-Digital_Rain.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_matrix_font_atlas_rain_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_matrix_font_atlas_rain_deep）
 - 技术标签：纹理、Cubemap、视频与外部媒体、风格化插画、海报、笔触与非真实感渲染、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 

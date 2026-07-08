@@ -61,3 +61,23 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/lds3zr-Ribbons.md`
 - Local folder: `assets/love-top-1000/000130-lds3zr-Ribbons`
 - Thumbnail: `assets/love-top-1000/000130-lds3zr-Ribbons/thumbnail.jpg`
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“音乐频谱驱动 SDF 轨迹 / ribbon 可视化”这一类。它是音频输入在 shader 里的典型用法：从 music texture 读取几个固定频段，把低频、中频分别映射到相机和不同颜色 ribbon 的发光强度。
+
+### 源码确认
+
+Buffer A 是主体。`ribbon1` 到 `ribbon4` 都是沿 z 方向延伸的窄 box SDF，中心位置由不同的 `sin/cos` 曲线摆动。`scene` 取地面和四条 ribbon 的最小距离，`Raymarche` 用固定 64 次以内的 SDF 前进，`getN` 做差分法线，`AO` 沿法线采样遮蔽。
+
+音乐采样集中在 Buffer A 的 `mainImage`：`texture(iChannel0, vec2(20./256., .25))` 和 `50./256.` 组成 bass，其他频段 `32.4/256`、`64.8/256`、`80./256` 控制不同 ribbon 颜色。发光项是 `color/(ribbon(p-n*.01)*20.+.75)*pow(freq,2.)`，距离越近越亮，音频越强越亮。Image pass 只对 Buffer A 做 FXAA。
+
+### 和相邻案例的区别
+
+它和 `Fractal Audio 01` 都依赖音频，但映射方式不同：这里是频谱驱动多个可识别对象的亮度和相机微动；Fractal Audio 是音频进入分形参数空间。它更适合学习音频可视化的频段分配和物体绑定。
+
+### 学习建议
+
+读它时先用常数替代所有音频采样，确认四条 ribbon 的几何；再恢复各个频段。当前工程音频支持验证时，这类 `music` 输入样本很适合作为测试用例，因为静音和有声画面差异非常明显。
