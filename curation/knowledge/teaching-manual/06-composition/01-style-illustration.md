@@ -68,7 +68,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 31，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 32，二次审计候选 26
 
 高频辅助技术：
 
@@ -882,7 +882,7 @@ Common pass 提供了大部分 2D 工具：sdHexagon 画六边形，sdPoly4 画�
 - 深读：[doc](../../../deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_portrait_ink_npr_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sdf_portrait_ink_npr_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、SDF_Raymarching、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、PBR_BRDF
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

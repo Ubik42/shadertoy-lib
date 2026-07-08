@@ -68,7 +68,7 @@
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
-- 整理质量：初次深读 27，二次复查 21，二次审计候选 20
+- 整理质量：初次深读 27，二次复查 22，二次审计候选 20
 
 高频辅助技术：
 
@@ -677,7 +677,7 @@ Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的�
 - 深读：[doc](../../../deep-generated/shaders/MlfGR4-Voxel_Pac-Man.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 核心，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_voxel_pacman）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_voxel_pacman）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、体素_网格遍历、鼠标、Bloom_Glow、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

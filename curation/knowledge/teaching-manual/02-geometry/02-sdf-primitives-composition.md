@@ -59,9 +59,9 @@
 | #774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本 | 已深读，建议二次审计（reviewed_visual_and_code_truchet_brdf） | Extruded Bauhaus Truchet Pattern 是一个完整的程序材质/几何构图样本：先在 2D cell 中生成 Bauhaus/Truchet 距离场，再挤出成有厚度的 3D tile，最后用 tri-planar t… | [doc](../../../deep-generated/shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md) |
 | #756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... | 已深读，建议二次审计（reviewed_visual_and_code_mit） | 一个用解析二次 Bezier 距离函数构造三维有机曲线的 raymarch shader。它把曲线最近点、连续段生成、曲线表面 UV、纹理位移、法线、阴影和 AO 放在一个单 pass 里，是学习“程序曲线变成可渲染 SDF”的高价值样本。 | [doc](../../../deep-generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md) |
 | #866 Abandoned Construction / 程序化 herringbone 建筑场景 shader | 已深读，建议二次审计（reviewed_visual_and_code_procedural_grid） | 程序化 herringbone 建筑场景 shader。它先在二维 skewed grid 中构造 3x2 砖块人字纹，再用高度图挤出成三维砌块，并结合路径挖空、砂石材质、软阴影、AO、天空云层和体积尘雾，形成穿越废弃建筑的动态镜头。 | [doc](../../../deep-generated/shaders/wdVGD3-Abandoned_Construction.md) |
-| #962 Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验 | 已深读，建议二次审计（reviewed_visual_and_code_blobby_sdf_reflections） | 一个软融合 RGB SDF 球体的 raymarch 光照实验。它在重复 cell 中放置三颗随时间振荡的彩色球，用 soft-min 融合成 blobby 形体，并叠加 GGX/Fresnel、cone trace AO、雾和多次镜面反… | [doc](../../../deep-generated/shaders/MlSXzG-Are_Gee_Be.md) |
 | #783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar... | 已深读，建议二次审计（reviewed_visual_and_code_commented_tile_dna_raymarch_deep） | GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景。它用 mod 重复圆角盒生成厚地砖，用高度相关旋转生成双螺旋 DNA，再通过路径相机、鱼眼投影、AO、cubemap 环境反… | [doc](../../../deep-generated/shaders/Mt33W2-GCLH_Commented_.md) |
 | #914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个交互式多面体编织链 SD... | 已深读，建议二次审计（reviewed_visual_and_code_polyhedral_braided_yoke_mouse_modes_deep） | yoke 枷锁 - mouse 是一个交互式多面体编织链 SDF shader。它用正二十面体/十二面体对称平面把空间折到基本域，在折叠后的局部边线坐标中生成 braid、chain 和表面条纹，再用 raymarch、软阴影和 Phon… | [doc](../../../deep-generated/shaders/X3GGW3-yoke_-_mouse.md) |
+| #897 Neon Tunnel / 以 SDF 路径和 glow accumulation 为核心... | 已深读，建议二次审计（reviewed_visual_and_code_sdf_neon_tunnel_glow_accumulation_deep） | Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧道 shader。它用同一条 displacement 曲线驱动相机、管线、圆环和周期立方体；raymarch 过程中不断调用 SDF，并… | [doc](../../../deep-generated/shaders/wl2SRK-Neon_Tunnel.md) |
 
 本章学习目标：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 73，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 75，二次审计候选 46
 
 高频辅助技术：
 
@@ -873,7 +873,7 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 
 **对照阅读**
 
-#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#962 Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验
+#962 Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景
 
 **边界与注意**
 
@@ -1153,7 +1153,7 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 - 深读：[doc](../../../deep-generated/shaders/MlSXzG-Are_Gee_Be.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 93
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_blobby_sdf_reflections）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_blobby_sdf_reflections）
 - 技术标签：PBR、BRDF、粗糙度与金属度、空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、抗锯齿、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1405,7 +1405,7 @@ metaballs 的 field 函数要关注导数连续性，quintic 比 cubic 更适合
 
 **对照阅读**
 
-#744 Flying Centipede / 单 pass 程序生物 shader、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...
+#744 Flying Centipede / 单 pass 程序生物 shader、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#962 Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验
 
 **边界与注意**
 
@@ -2737,7 +2737,7 @@ Page Curl Effect on Ball 是一个把 2D 卷页算法嵌入 3D SDF 球体的 sha
 - 深读：[doc](../../../deep-generated/shaders/Mly3WV-Oldschool_Tube.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cylindrical_voronoi_tunnel_bump_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cylindrical_voronoi_tunnel_bump_deep）
 - 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2913,7 +2913,7 @@ Raymarch 重复 hex 网格时要同时检查错位候选 cell，否则容易跨 
 
 **对照阅读**
 
-#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#351 Dual 3D Truchet Tiles / 高密度 3D Truchet 管道迷宫、#342 Truchet Tentacles / 3D Truchet 管道场景
+#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#351 Dual 3D Truchet Tiles / 高密度 3D Truchet 管道迷宫、#962 Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验
 
 **边界与注意**
 
@@ -2951,7 +2951,7 @@ spiral(p, t, m, scale, size, expand) 是核心形状函数：它在二维截面�
 
 **对照阅读**
 
-#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader
+#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#962 Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验
 
 **边界与注意**
 
@@ -3102,7 +3102,7 @@ mod(p, cell)-cell/2 是快速生成重复空间结构的基础，适合洞穴、
 
 **对照阅读**
 
-#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#639 Bacterium / 显微镜风格 SDF 细菌场景、#228 Spiraled Layers / 用 SDF 生成卷曲层片阵列的 raymarch shader
+#962 Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#639 Bacterium / 显微镜风格 SDF 细菌场景
 
 **边界与注意**
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T07:25:00.922Z",
+  "generated_at": "2026-07-08T07:27:33.301Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -66735,6 +66735,7 @@
           "volumetric-clouds",
           "water-terrain-nature",
           "lighting-materials",
+          "multi-pass-feedback",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -74716,6 +74717,7 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "fractal-folding",
+          "lighting-materials",
           "texture-media",
           "visual-composition"
         ],
@@ -85670,6 +85672,7 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "volumetric-clouds",
           "lighting-materials",
           "postprocessing",
@@ -85993,12 +85996,14 @@
           "topic:procedural-noise"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
           "lighting-materials",
           "path-tracing",
           "postprocessing",
+          "patterns-geometry",
           "visual-composition"
         ],
         "shadertoy_tags": [

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T07:25:01.683Z",
+  "generated_at": "2026-07-08T07:27:34.211Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -102217,6 +102217,7 @@
         "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
+        "multi-pass-feedback",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -114200,6 +114201,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
+        "lighting-materials",
         "texture-media",
         "visual-composition"
       ],
@@ -114302,9 +114304,9 @@
             "reason": "基础 shader topic"
           },
           {
-            "chapter": "composition.style-illustration",
-            "score": 8,
-            "reason": "构图风格 topic"
+            "chapter": "material.normals-shadows-ao",
+            "score": 10,
+            "reason": "光照材质 topic"
           }
         ],
         "manual_reasons": [
@@ -130544,6 +130546,7 @@
       "likes": 116,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "volumetric-clouds",
         "lighting-materials",
         "postprocessing",
@@ -130968,12 +130971,14 @@
       "document_path": "curation/deep-generated/shaders/MlSXzG-Are_Gee_Be.md",
       "likes": 116,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
         "path-tracing",
         "postprocessing",
+        "patterns-geometry",
         "visual-composition"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",

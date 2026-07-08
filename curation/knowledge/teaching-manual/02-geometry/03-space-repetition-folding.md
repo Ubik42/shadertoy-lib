@@ -70,7 +70,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 85，二次审计候选 49
+- 整理质量：初次深读 92，二次复查 86，二次审计候选 49
 
 高频辅助技术：
 
@@ -2874,7 +2874,7 @@ map(vec3 p) 同时做分形几何和通道边界。开头把点放入齐次坐�
 - 深读：[doc](../../../deep-generated/shaders/MlsfR4-fractal_pulse.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_kifs_fractal_pulse_ao_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_kifs_fractal_pulse_ao_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input buffer 1；预览 完整可预览
 

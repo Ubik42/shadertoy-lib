@@ -49,6 +49,14 @@ Pass 结构如下：
 - 很多高级开关默认关闭，缩略图只能代表当前配置，不代表所有源码能力。
 - 源码中未看到明确授权，复用前需要回查页面和作者信息。
 
+## 二次复查记录
+
+这个条目适合放在“完整 SDF 小渲染器模板”章节，而不是只按 metaball 分类。它同时覆盖了软融合几何、材质插值、空间重复、多 bounce 镜面、GGX/Fresnel、AO、fog 和实验开关，是一个从短 demo 过渡到结构化 raymarch renderer 的好样本。
+
+最值得讲的是 `SdfSoftMin` 不只是融合距离，也在融合材质信息。RGB 三个球体的颜色不是后期随便涂上去的，而是跟随 soft-min 一起参与 blobby 形体生成，因此融合区域自然出现颜色过渡。这个思路可以作为“metaball 材质怎么跟几何一起混合”的教学重点。
+
+`PosWrap` 与 `DSCellEdge` 是另一个亮点。重复空间中的 SDF 很容易因为一步跨过 cell 边界而漏检，这里用到 cell edge 的距离来限制前进，说明空间重复不仅是造型技巧，也会影响 raymarch 的数值安全。手册里可以把它和无限重复地面、mod tunnel、voxel grid 放在一起，专门讲“重复坐标下的步进约束”。
+
 ## 后续复查重点
 
 - 分别开启 DOF、motion blur、importance sampling 做本地对比截图。

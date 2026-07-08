@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_smoothstep_integral_motion_deep） | 一个用蝴蝶振翅演示 smoothstep 积分的动画教学 shader。左侧把 smoothstep 直接乘以时间作为位置，右侧先把 smoothstep 视为速度曲线并积分成位置曲线。对比说明：想从静止平滑进入匀速运动，必须积分速度，而… | [doc](../../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) |
 | #813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目 | 已深读，建议二次审计（reviewed_visual_and_code_sigmoids_sines_2d） | 一个纯数学 2D procedural 条目。它的重点是用 sigmoid 限幅、sine 相位组、手写递归式变量依赖和多采样时间偏移，制造类似反馈/液体的迷幻结构，而不需要真正的 buffer feedback。 | [doc](../../../deep-generated/shaders/ltfXzj-_SIG15_sigmoids_n_sines.md) |
-| #959 Light Circles / 19 行极简日食 halo shader | 已深读，建议二次审计（reviewed_visual_and_code_minimal_eclipse_halo_deep） | Light Circles 是一个 19 行极简日食 halo shader。它用 distance(normalize(uv), uv) 得到像素到单位圆边缘的距离，再用倒数函数把圆边变成强光环；圆盘内部通过第二个带鼠标偏移的倒数距离项… | [doc](../../../deep-generated/shaders/MlyGzW-Light_Circles.md) |
 
 本章学习目标：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
@@ -68,7 +67,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 50，二次审计候选 16
+- 整理质量：初次深读 58，二次复查 52，二次审计候选 16
 
 高频辅助技术：
 
@@ -964,7 +963,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 
 **对照阅读**
 
-#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#959 Light Circles / 19 行极简日食 halo shader、#141 Discoteq 2 / 18 行的极简发光线条 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环
+#959 Light Circles / 19 行极简日食 halo shader、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#141 Discoteq 2 / 18 行的极简发光线条 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环
 
 **边界与注意**
 
@@ -2175,7 +2174,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader
+#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#959 Light Circles / 19 行极简日食 halo shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环
 
 **边界与注意**
 
@@ -2263,7 +2262,7 @@ cube hex 坐标适合生成六边形、三角、花形和晶格类图案。；�
 - 深读：[doc](../../../deep-generated/shaders/Ms2SWW-Deform_-_square_tunnel.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_square_tunnel_texturegrad_derivatives_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_square_tunnel_texturegrad_derivatives_deep）
 - 技术标签：纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、分形_空间折叠、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -2377,7 +2376,7 @@ atan + 1/r 是 tunnel/极坐标变形的基本公式。；高阶 Lp norm 可以�
 - 深读：[doc](../../../deep-generated/shaders/MlyGzW-Light_Circles.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 82
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_minimal_eclipse_halo_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_minimal_eclipse_halo_deep）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、鼠标、Bloom_Glow、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2401,7 +2400,7 @@ Light Circles 是一个 19 行极简日食 halo shader。它用 distance(normali
 
 **对照阅读**
 
-#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#153 square wave / Fourier epicycle 方波/三角波构造示意 shader、#552 Waves / 极简发光波形 shader
+#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#841 Deform - square tunnel / 2D 方形 tunnel 平面变形 shader、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader
 
 **边界与注意**
 

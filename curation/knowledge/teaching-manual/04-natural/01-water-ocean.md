@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #754 Xor - Cool Lake / 短小的水面折射/反射参考 | 已深读，建议二次审计（reviewed_visual_and_code_cool_lake_refraction） | 一个短小的水面折射/反射参考。它把水面建成单一高度场 SDF，背景函数同时提供天空、云和底部纹理，再通过反射/折射方向复用同一背景采样。 | [doc](../../../deep-generated/shaders/MlXGWf-Xor_-_Cool_Lake.md) |
 | #775 Underwater Sun Rays / 水下仰视场景 shader | 已深读，建议二次审计（reviewed_visual_and_code_underwater_surface_shafts_deep） | 一个水下仰视场景 shader。它用程序波形高度场表示水面，通过二分式 raymarch 找到水面交点，再用近似法线、折射项和高光模拟水波聚光；屏幕空间 fbm 负责柔软光束，气泡函数负责局部折射扰动，最终用青蓝色调和暗角组织成完整的 u… | [doc](../../../deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md) |
 | #981 Storm in a teacup / 单 pass 微缩 SDF 场景 | 已深读，建议二次审计（reviewed_visual_and_code_teacup_sdf_cloud_sea_micro_scene_deep） | Storm in a teacup 是一个单 pass 微缩 SDF 场景：茶杯/碟子、杯中程序海面、小飞机、体积云和闪电 glow 都在同一个 map 中组织。它的亮点不是某一个公式，而是场景工程取舍：硬物体直接 raymarch，云命… | [doc](../../../deep-generated/shaders/tsVcWt-Storm_in_a_teacup.md) |
 | #850 Noise animation - Watery / 域旋转 ridged fbm 动画 shader | 已深读，建议二次审计（reviewed_visual_and_code_domain_rotated_ridged_fbm_deep） | 一个域旋转 ridged fbm 动画 shader。它用噪声纹理作为基础随机源，先通过 ridged fbm 计算局部旋转强度，再结合极角把坐标空间扭成旋涡状；随后在扭曲坐标中再次采样 ridged fbm，并用径向权重、正弦波带和 r… | [doc](../../../deep-generated/shaders/MssSRS-Noise_animation_-_Watery.md) |
@@ -69,7 +68,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 33，二次审计候选 34
+- 整理质量：初次深读 39，二次复查 34，二次审计候选 34
 
 高频辅助技术：
 
@@ -433,7 +432,7 @@ Image pass 是主体，包含海面、舷窗和船舱三部分。oceanFundamenta
 
 **对照阅读**
 
-#1 Seascape / 完全程序生成的海面 shader、#649 La calanque / 峡湾浅海 raymarch shader、#623 Moana Water Shader / 可交互的体积水体 shader、#177 Misty Lake / 湖面晨雾风景 shader
+#1 Seascape / 完全程序生成的海面 shader、#649 La calanque / 峡湾浅海 raymarch shader、#754 Xor - Cool Lake / 短小的水面折射/反射参考、#623 Moana Water Shader / 可交互的体积水体 shader
 
 **边界与注意**
 
@@ -1129,7 +1128,7 @@ Image pass 加 Common，输入一张噪声纹理作为抖动采样。Common 提�
 - 深读：[doc](../../../deep-generated/shaders/MlXGWf-Xor_-_Cool_Lake.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cool_lake_refraction）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cool_lake_refraction）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪：海面、地形与单值表面、纹理、Cubemap、视频与外部媒体、解析几何求交、高度场追踪、SDF_Raymarching、鼠标、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
