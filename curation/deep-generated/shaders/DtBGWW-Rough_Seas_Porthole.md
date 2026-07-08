@@ -56,6 +56,14 @@ Pass 结构如下：
 - 记录舷窗内外两套 raymarch 的切换逻辑，归入“场景裁剪优化”技巧。
 - 与 Seascape、Rough Seas 原版和其他 ocean shader 做技术对照。
 
+## 二次复查记录
+
+这条应放在“完整场景：海面、舱体和 sound pass 分工”的章节。Image pass 不是单纯海面，而是两个空间系统：圆形舷窗外走 `rayMarchSea()` 找粗浪高度场，舱内/窗框走 `marchCabin()` 处理 SDF 金属结构。主函数根据舷窗区域和射线方向切换这两套路径，避免对整屏都做昂贵海面计算。
+
+海面由 `oceanFundamental()`、`waveDepth()`、`waterPattern()`、`surfFoam()` 和 `bubbles()` 分层组成：高度场负责浪形，泡沫和水痕负责暴风感，`underWaterAtTime()` 和上一秒 `cameraLocation()` 判断是否刚入水，进而控制玻璃水痕和水下泡泡。这是很好的“镜头叙事状态”案例。
+
+Sound pass 使用多频段噪声叠加，320 到 10000 Hz 附近的不同层模拟海浪、风和高频喷溅，再用 `fader()` 控制淡入淡出。教学时应把它作为少见的“视觉海况 + 合成音频”样本，但也提醒 CC BY-NC-SA 3.0 和浏览器 WebAudio 用户手势限制。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/DtBGWW-Rough_Seas_Porthole.md`

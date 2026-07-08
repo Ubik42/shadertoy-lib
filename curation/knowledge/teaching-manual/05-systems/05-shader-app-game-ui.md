@@ -59,7 +59,6 @@
 | #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 已深读，建议二次审计（reviewed_visual_and_code_humanimation_mocap_feedback） | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加… | [doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | #985 SDF Texture Font / 高价值的 SDF 字体参考 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_texture_font_cc0） | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学… | [doc](../../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
 | #761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本 | 已深读，建议二次审计（reviewed_visual_and_code_sound_animation） | Rubik's Ball 是一个“魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本。它把 Rubik's cube 的层旋转逻辑压缩成位置判断和四元数变换，再把每个块做成球面圆角壳体，视觉上比普通 cube 更柔和。 | [doc](../../../deep-generated/shaders/tslfWs-Rubik_s_Ball.md) |
-| #772 UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader | 已深读，建议二次审计（reviewed_visual_and_code_sci_fi_ui_sound） | 一个纯 GLSL 的科幻 HUD 组件库式 shader。它通过解析几何和 SDF 组合出多块 UI 面板，同时附带一个很轻的 sound pass 测试音频输出。 | [doc](../../../deep-generated/shaders/7t3fzs-UI_Test_4.md) |
 | #838 Input - Keyboard / Shadertoy 键盘输入纹理的最小可视化示例 | 已深读，建议二次审计（reviewed_visual_and_code_keyboard_input_demo） | 一个 Shadertoy 键盘输入纹理的最小可视化示例。它展示了如何用 texelFetch(iChannel0, ivec2(key, row), 0) 读取当前按下、单次按下和 toggle 三类状态，并把它们映射成稳定的 UI 反馈。 | [doc](../../../deep-generated/shaders/lsXGzf-Input_-_Keyboard.md) |
 | #840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果 | 已深读，建议二次审计（reviewed_visual_and_code_matrix_video_overlay） | Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用哈希生成伪字符块，按列滚动两层雨幕，再用输入视频亮度调制数字雨强度，让人物剪影隐藏在代码雨后。适合作为“Matrix 数字雨”“视频亮度遮罩”“程序字符方块”的… | [doc](../../../deep-generated/shaders/lsXSDn-Matrix_Rain_Shader.md) |
 
@@ -71,7 +70,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 43，二次审计候选 40
+- 整理质量：初次深读 59，二次复查 44，二次审计候选 40
 
 高频辅助技术：
 
@@ -1039,7 +1038,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 
 **对照阅读**
 
-#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#295 synthetic aperture / 合成孔径/相控阵干涉可视化 shader、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#886 Pangram / 无纹理的程序线段字体 shader
+#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#295 synthetic aperture / 合成孔径/相控阵干涉可视化 shader、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#772 UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader
 
 **边界与注意**
 
@@ -1243,7 +1242,7 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 - 深读：[doc](../../../deep-generated/shaders/7t3fzs-UI_Test_4.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sci_fi_ui_sound）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sci_fi_ui_sound）
 - 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、抗锯齿、Hash_随机、体积渲染
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -1267,7 +1266,7 @@ Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()
 
 **对照阅读**
 
-#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#295 synthetic aperture / 合成孔径/相控阵干涉可视化 shader、#523 TextCandy / 文字特效 shader
+#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#523 TextCandy / 文字特效 shader、#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#295 synthetic aperture / 合成孔径/相控阵干涉可视化 shader
 
 **边界与注意**
 

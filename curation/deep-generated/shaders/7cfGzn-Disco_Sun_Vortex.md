@@ -55,6 +55,14 @@ Pass 结构如下：
 - 记录 palette 参数对视觉的影响，适合作为调色学习样本。
 - 与 abstract tunnel、volumetric glow 和 audio-reactive 可视化条目建立联系。
 
+## 二次复查记录
+
+这条适合放在“抽象 tunnel 的 glow 累积与后处理”章节。它的 march 场不是严格 SDF，而是一个随深度旋转的圆柱/波形步长场：`p.xy *= R(-p.z*.01-t*.05)` 让射线位置不断拧成 corkscrew，`s` 由圆柱约束和 `sin(t-p.x*.5)` 扰动共同决定。步长越小，`1/(s*.2)` 累积越亮，于是形成太阳涡旋。
+
+调色和屏幕层是画面风格的另一半。命中后没有材质法线，而是用 `palette(length(p)/...)` 根据最终距离做暖色循环；随后叠加 `sin(uv*200)` 的高频点阵/干涉层、暗角、中心 glow，并用 `tanh()` 压缩高光。教学时可以先关掉后处理，只看 vortex 场，再逐步恢复 palette、点阵和 center glow。
+
+它适合和严格 raymarch tunnel 区分：这里学习的是如何用很短的步长场和体积发光制造 demo 视觉，不是几何精确性。源码为 CC-BY-NC-SA-4.0，并基于 Abstract Shine，复用时要保留非商用和相同方式共享约束。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/7cfGzn-Disco_Sun_Vortex.md`

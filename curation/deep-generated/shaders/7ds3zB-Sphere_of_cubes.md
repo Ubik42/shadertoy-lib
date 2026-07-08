@@ -81,6 +81,14 @@ Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的�
 - 可作为“网格 DDA / voxel traversal”检索入口，和 jump flooding、heightfield traversal、voxel terrain 类 shader 建立关联。
 - 如果后续做改写，可把 `length(roundpoint) < cubesRad` 替换成任意 occupancy 函数，保留相同穿越框架。
 
+## 二次复查记录
+
+这条应放在“体素网格 traversal 的最小几何样本”章节。它先用 `intersect_sphere()` 和单位包围球求出射线进入/离开范围，再只在这段范围里做规则网格 DDA。这样教学者可以清楚看到：包围体裁剪负责限定工作范围，DDA 负责逐 cell 前进，占用函数负责决定哪些 cell 可见。
+
+`step_forward()` 是核心。它计算当前点到 x/y/z 三个体素出口面的参数，选择最小轴推进，并更新 `roundpoint` 到相邻体素中心。命中判断只是 `length(roundpoint) < cubesRad`，也就是“体素中心是否位于球内”。这比 SDF sphere tracing 更接近 voxel engine 的思路。
+
+颜色按 `coord` 轴写 RGB，是很好的调试可视化：命中 x/y/z 面会显示不同颜色，球面上出现的环状错觉来自规则立方体切片和观察角度。改写时可以保留 DDA 框架，把 occupancy 换成噪声体、迷宫、稀疏 voxel 模型或距离场阈值。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/7ds3zB-Sphere_of_cubes.md`

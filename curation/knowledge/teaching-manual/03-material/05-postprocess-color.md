@@ -57,11 +57,11 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab … | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
-| #832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程 | 已深读，建议二次审计（reviewed_visual_and_code_crt_multipass_tutorial） | 一个结构清楚的 CRT 后处理教程。它把“源图”“屏幕模拟”“bloom”拆成三个 pass，适合学习 CRT 效果的组成部分，也适合作为 GameMaker/2D 游戏画面后处理的参考。 | [doc](../../../deep-generated/shaders/DtscRf-GM_Shaders_CRT.md) |
 | #933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理 | 已深读，建议二次审计（reviewed_visual_and_code_multipass_octagon_bokeh_blur_deep） | 一个四 buffer 的八边形 bokeh blur 后处理。它把复杂 aperture 分解为两组可分离线性 blur：水平/垂直一组，对角/反对角一组；每组先阈值强化亮部，再做 16 sample 线性采样；最终 Image pass… | [doc](../../../deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
 | #899 Pixel Art Aesthetics / 把 3D 解析几何转译成手绘像素艺术的多 pass shader | 已深读，建议二次审计（reviewed_visual_and_code_3d_to_pixel_art_crt_deep） | Pixel Art Aesthetics 是一个把 3D 解析几何转译成手绘像素艺术的多 pass shader。Buffer A 只负责求交并输出材质、亮度、抖动和高光数据；Buffer B 根据邻域和调色板规则生成像素描边、离散明暗和… | [doc](../../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md) |
 | #995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例 | 已深读，建议二次审计（reviewed_visual_and_code_bufferless_dither_godrays_deep） | 一个单 pass、无 buffer 的屏幕空间 god rays 示例。它用 BA(uv) 程序生成光源和遮挡 mask，然后在 main pass 中沿当前像素到光源的位置做多次径向采样、衰减累加，并用 Bayer dither 打散采… | [doc](../../../deep-generated/shaders/ltsyWl-Simpler_dither_godrays.md) |
 | #801 Light rays / 非常干净的 2D light rays 函数样本 | 已深读，建议二次审计（reviewed_visual_and_code_light_rays_2d） | 一个非常干净的 2D light rays 函数样本。它适合用作后处理层或背景层：给定光源位置、主方向、seed 和速度，就能产生可动画的斜向光束。 | [doc](../../../deep-generated/shaders/lljGDt-Light_rays.md) |
+| #862 liquid warp / 基于多层 domain warping 的液态抽象纹理 shader | 已深读，建议二次审计（reviewed_visual_and_code_domain_warp_fbm_liquid_deep） | 一个基于多层 domain warping 的液态抽象纹理 shader。它用纹理 value noise 构造 fbm，再用 q、r、g 三层 fbm 向量场逐级扭曲输入坐标，最终生成卷曲的主噪声；颜色由主噪声和中间 warp 场共同控… | [doc](../../../deep-generated/shaders/wtXXD2-liquid_warp.md) |
 
 本章学习目标：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 37，二次审计候选 31
+- 整理质量：初次深读 47，二次复查 38，二次审计候选 31
 
 高频辅助技术：
 
@@ -616,7 +616,7 @@ Analytical Motionblur 3D 可作为“无需时间超采样的几何运动模糊�
 - 深读：[doc](../../../deep-generated/shaders/DtscRf-GM_Shaders_CRT.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 93
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_crt_multipass_tutorial）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_crt_multipass_tutorial）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、麦克风_摄像头、纹理采样、视频输入、Bloom_Glow、色散_RGB Shift、CRT_Glitch_扫描线
 - Pass/Input：pass buffer 2，image 1；input buffer 3；预览 完整可预览
 

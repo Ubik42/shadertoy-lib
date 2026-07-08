@@ -57,8 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #815 Stormy Torus [527] / code golf 风格的体积环面风暴样本 | 已深读，建议二次审计（reviewed_visual_and_code_stormy_torus_golf_cc_by_nc_sa） | 一个 code golf 风格的体积环面风暴样本。它适合学习如何用极少变量把 torus 距离、湍流扰动、体积累积和色相变化压在一个 march 循环里。 | [doc](../../../deep-generated/shaders/tcccRl-Stormy_Torus_527_.md) |
-| #792 Aurora [399 chars] / 极短 volumetric godray 参考 | 已深读，建议二次审计（reviewed_visual_and_code_aurora_blue_noise_cc_by_nc_sa） | 一个极短 volumetric godray 参考。它用少量 raymarch 步进、blue noise 抖动和相位色彩函数，快速制造彩色棱镜极光。 | [doc](../../../deep-generated/shaders/M3dSzs-Aurora_399_chars_.md) |
-| #902 Microraymarcher (156 chars) / code-golf 版微型 raymarcher | 已深读，建议二次审计（reviewed_visual_and_code_micro_raymarch_codegolf_deep） | 一个 code-golf 版微型 raymarcher。它只使用 mainImage 的两个输入输出变量：p 同时充当颜色、位置和迭代状态，f.x 同时充当屏幕坐标和循环次数。空间函数由三角函数组合构成，循环中不断对状态做收缩和乘法调制，… | [doc](../../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) |
 | #970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch | 已深读，建议二次审计（reviewed_visual_and_code_codegolf_phosphor_ring_raymarch_deep） | 一个 code-golf 风格的发光体积 raymarch。它沿屏幕射线推进 z，在每个采样点用动态轴变换和多层 sine 湍流扭曲坐标，再以球壳距离和湍流 y 分量共同决定步长；颜色按距离反比累积，并用相位错开的 cosine 生成金蓝… | [doc](../../../deep-generated/shaders/WXKGRd-Phosphor_2_318_.md) |
 
 本章学习目标：学习短代码、高性价比近似、循环预算和视觉错觉。
@@ -69,7 +67,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：初次深读 37，二次复查 33，二次审计候选 31
+- 整理质量：初次深读 37，二次复查 35，二次审计候选 31
 
 高频辅助技术：
 
@@ -839,7 +837,7 @@ Image pass 引入 music 输入，但主图像代码主要使用 iTime、BPM 修�
 - 深读：[doc](../../../deep-generated/shaders/M3dSzs-Aurora_399_chars_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_aurora_blue_noise_cc_by_nc_sa）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_aurora_blue_noise_cc_by_nc_sa）
 - 技术标签：云、雾、烟与体积积分、火焰、极光、闪电、等离子与能量线、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、体素_网格遍历、纹理采样、抗锯齿、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -877,7 +875,7 @@ Blue noise 可直接参与步进扰动，减少短循环体积光的条带感。
 - 深读：[doc](../../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 87
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_micro_raymarch_codegolf_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_micro_raymarch_codegolf_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、SDF_Raymarching、麦克风_摄像头、法线_阴影_AO、可完整预览、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

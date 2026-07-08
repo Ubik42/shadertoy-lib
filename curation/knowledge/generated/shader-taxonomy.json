@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T06:11:30.181Z",
+  "generated_at": "2026-07-08T06:14:35.182Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -68408,6 +68408,7 @@
           "antialias|AA|FXAA|抗锯齿"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
@@ -70832,6 +70833,7 @@
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "lighting-materials",
           "postprocessing",
           "space-energy",
           "texture-media",

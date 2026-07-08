@@ -68,7 +68,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：初次深读 39，二次复查 35，二次审计候选 37
+- 整理质量：初次深读 39，二次复查 36，二次审计候选 37
 
 高频辅助技术：
 
@@ -595,7 +595,7 @@ flare 不一定需要光线几何，径向坐标加 domain-warped FBM 就能形�
 
 **对照阅读**
 
-#437 Sparks from fire / 纯 2D 火星素材生成 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#632 Electro / 横向电弧 glow shader、#450 Flaring / 用 ridged/domain-warped FBM 生成程序...
+#437 Sparks from fire / 纯 2D 火星素材生成 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#632 Electro / 横向电弧 glow shader、#798 Disco Sun Vortex / 暖色抽象太阳涡旋
 
 **边界与注意**
 
@@ -1138,7 +1138,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 - 深读：[doc](../../../deep-generated/shaders/7cfGzn-Disco_Sun_Vortex.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_abstract_vortex_restricted）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_abstract_vortex_restricted）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、麦克风_摄像头、Bloom_Glow、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1162,7 +1162,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#136 Hot Shower / 短小的热流冲刷行星 shader、#632 Electro / 横向电弧 glow shader、#57 Hell / 体积地狱/火焰云 shader
+#136 Hot Shower / 短小的热流冲刷行星 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#57 Hell / 体积地狱/火焰云 shader、#299 Chain Spell / 魔法链环 raymarch 草图
 
 **边界与注意**
 

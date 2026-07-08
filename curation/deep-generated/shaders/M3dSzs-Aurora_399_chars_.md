@@ -54,6 +54,14 @@ Pass 结构如下：
 - 与其它 volumetric light 和 aurora 条目建立交叉引用。
 - 可补一版去 golf 的伪代码，方便 AI 生成时引用。
 
+## 二次复查记录
+
+这条应放在“短代码体积光与 blue-noise 抖动”的章节。主循环只有 44 步，但每步都构造一个朝向中心的采样点 `p = R*normalize(...)`，推进距离 `R += o`，再用三角函数、半径衰减和彩色相位累积光。它不是真实极光模拟，而是短循环 godray/prism 视觉公式。
+
+`iChannel3` 的 blue noise 是关键依赖。步进量 `o = min(r-.3, texture(iChannel3,F/1024.).r*.1)+.1` 把蓝噪声引入采样距离，能在短步数下打散体积条带和边缘硬感。对 code-golf 体积 shader 来说，这比增加大量步数更划算。
+
+颜色由 `1.+cos(R*3.+vec4(0,1,2,0))` 做相位分离，`smoothstep(5.,0.,r)` 控制远处消失，中心则靠 `1/(.4+o)` 类项积亮。教学建议先还原为 ray setup、step jitter、density mask、phase color 四段，再讨论如何用 blue noise 优化低步数体积光。源码为 CC BY-NC-SA 4.0。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/M3dSzs-Aurora_399_chars_.md`

@@ -59,6 +59,14 @@ Pass 结构如下：
 - 增加 `crt`, `rgb-mask`, `bloom`, `chromatic-aberration` 检索标签。
 - 对比其它 CRT/VCR 条目，区分像素 mask、扫描线和模拟故障三类技术。
 
+## 二次复查记录
+
+这条应放在“后处理管线拆 pass 教学”的章节。Buffer A 只是源图案生成器，负责提供高亮彩色内容；Buffer B 才是 CRT 核心，负责曲率、暗角、子像素 mask、色差和横向 pulse；Image pass 最后做 bloom。三个 pass 的职责分离很适合前端展示中间结果。
+
+Buffer B 的 CRT 逻辑可以拆成四块。第一，`uv *= 1+(dot(uv,uv)-1)*SCREEN_CURVATURE` 做桶形屏幕曲率；第二，`pow(edge.x*edge.y, SCREEN_VIGNETTE)` 压暗边缘；第三，`subcoord = coord*vec2(3,1)` 和 `mod(floor(subcoord.x),3)` 生成 RGB 子像素 mask；第四，左右偏移采样制造 chromatic aberration。
+
+Image pass 的 bloom 用 golden-angle 旋转采样 32 个点，把 CRT 之后的亮部继续扩散。教学时要说明 Buffer A 可以替换为任意游戏/视频源，这条的可复用价值在 Buffer B 和 Image 的后处理结构，而不是源图案本身。当前 Image 声明了未使用的 Buffer A 输入，也应作为文档中的小瑕疵记录。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/DtscRf-GM_Shaders_CRT.md`

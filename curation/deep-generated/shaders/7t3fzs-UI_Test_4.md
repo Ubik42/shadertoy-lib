@@ -56,6 +56,14 @@ Pass 结构如下：
 - 对 sound pass 做一次听感抽检，确认本地 WebAudio 输出不是静音。
 - 可把 `drawFont()` 和 `circleUI()` 抽成 UI SDF 学习条目。
 
+## 二次复查记录
+
+这条适合放在“程序 HUD 组件库”的章节。Image pass 不是单个图形，而是一组 SDF UI 组件：`B` 画矩形距离，`Tri` 画三角形/箭头，`DF` 做极坐标重复刻度，`seg0..seg9` 和 `drawFont()` 画七段数字。后面的 `barCode`、`circleUI`、`mainWave`、`graph`、`slider` 等都围绕这些 primitive 组合。
+
+主函数展示了典型 HUD 合成方式：每个组件返回距离场，主函数把组件放到不同位置，用 `min`/覆盖逻辑合并，然后用 `smoothstep` 转成白色细线。这里没有真实数据模型，所有读数和图表都由时间、hash 和三角函数驱动，因此教学重点应是 UI 造型语言，而不是应用交互。
+
+Sound pass 很轻，只输出低音量正弦，功能上更像本地 sound 管线 smoke test。手册里应把它标成“带 sound pass 的 UI 样本”，但不要误导成音乐可视化。改写时可先抽 `drawFont()`、`circleUI()` 和 `slider()` 三个模块，做成可复用 HUD primitive。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/7t3fzs-UI_Test_4.md`
