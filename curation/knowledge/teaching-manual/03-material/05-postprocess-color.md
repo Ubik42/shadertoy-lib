@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 17，二次审计候选 30
+- 整理质量：初次深读 47，二次复查 18，二次审计候选 30
 
 高频辅助技术：
 
@@ -564,7 +564,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 
 **对照阅读**
 
-#505 [SH16B]Escape / 高速隧道逃离场景、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#559 Three Pass DOF Example / 多 pass 景深示例、#109 Glitch transform / 物体驱动的 glitch 变形 shader
+#505 [SH16B]Escape / 高速隧道逃离场景、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#559 Three Pass DOF Example / 多 pass 景深示例、#302 Palette Dithering Test / C64 调色板抖动实验
 
 **边界与注意**
 
@@ -1110,7 +1110,7 @@ Buffer A 维护一个二维向量场，注释里可以看到 reverse advection�
 - 深读：[doc](../../../deep-generated/shaders/MtjGRd-Palette_Dithering_Test.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

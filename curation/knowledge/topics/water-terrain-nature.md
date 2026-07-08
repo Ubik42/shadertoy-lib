@@ -1,7 +1,7 @@
 # Water / Terrain / Nature
 
 - Topic ID: `water-terrain-nature`
-- Indexed shaders: 262
+- Indexed shaders: 263
 - Query: `npm run knowledge:query -- --topic=water-terrain-nature --limit=12`
 
 ## Learning Use

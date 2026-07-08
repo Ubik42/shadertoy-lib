@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:53:30.282Z",
+  "generated_at": "2026-07-08T03:57:32.007Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -39884,6 +39884,10 @@
       "document_path": "curation/deep-generated/shaders/ldlSzX-synthetic_aperture.md",
       "likes": 223,
       "topics": [
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "patterns-geometry",
         "space-energy",
         "audio-sound",
         "interaction-game-ui",
@@ -39961,6 +39965,11 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
           },
@@ -39968,6 +39977,16 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 8,
+            "reason": "水体/地形 topic"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
           },
           {
             "chapter": "natural.fire-energy",
@@ -39978,21 +39997,6 @@
             "chapter": "natural.fire-energy",
             "score": 14,
             "reason": "文本强调发光能量"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 7,
-            "reason": "UI/游戏 topic"
           }
         ],
         "manual_reasons": [
@@ -40156,9 +40160,11 @@
       "document_path": "curation/deep-generated/shaders/fdSGWw-Reclaim_the_streets.md",
       "likes": 222,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
         "lighting-materials",
+        "space-energy",
         "visual-composition"
       ],
       "primary_chapter": "composition.performance-codegolf",
@@ -40244,24 +40250,24 @@
             "reason": "文本强调完整场景组织"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
             "chapter": "composition.performance-codegolf",
             "score": 14,
             "reason": "文本强调性能/短代码"
           },
           {
+            "chapter": "natural.space-planet-nebula",
+            "score": 12,
+            "reason": "宇宙能量 topic"
+          },
+          {
             "chapter": "material.normals-shadows-ao",
             "score": 10,
             "reason": "光照材质 topic"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 8,
-            "reason": "构图风格 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
           }
         ],
         "manual_reasons": [
@@ -40276,7 +40282,7 @@
       "sequence": 298,
       "id": "Xsd3zf",
       "name": "Miracle Snowflakes",
-      "zh_subtitle": "带程序化音乐的雪花场景 shader",
+      "zh_subtitle": "带静音 sound 草稿遗留的雪花场景 shader",
       "author": "foxes",
       "source_url": "https://www.shadertoy.com/view/Xsd3zf",
       "document_path": "curation/deep-generated/shaders/Xsd3zf-Miracle_Snowflakes.md",
@@ -40285,6 +40291,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "fractal-folding",
         "lighting-materials",
         "postprocessing",
         "patterns-geometry",
@@ -40309,7 +40316,7 @@
       "difficulty": 4,
       "role": "core",
       "priority": 89,
-      "why_learn": "一个带程序化音乐的雪花场景 shader。它用径向噪声和多层 raycast 生成大量六角冰晶雪花，按深度和旋转叠加在蓝色夜空中，同时用长 sound pass 合成节日感音乐。",
+      "why_learn": "一个带静音 sound 草稿遗留的雪花场景 shader。它用径向噪声和多层 raycast 生成大量六角冰晶雪花，按深度和旋转叠加在蓝色夜空中；sound pass 保留了歌曲改编和合成器结构，但当前版本实际未输出音乐。",
       "key_takeaways": [
         "单个雪花可由径向坐标、噪声和六角对称组合生成。",
         "多层随机 seed、旋转和深度排序能把少量雪花函数扩展成丰富雪景。",
@@ -40405,7 +40412,7 @@
           "程序雪花与音乐场景",
           "径向六角雪花、多层透明冰晶和长 Sound pass 组成节日风格化作品"
         ],
-        "summary_excerpt": "一个带程序化音乐的雪花场景 shader。它用径向噪声和多层 raycast 生成大量六角冰晶雪花，按深度和旋转叠加在蓝色夜空中，同时用长 sound pass 合成节日感音乐。"
+        "summary_excerpt": "一个带静音 sound 草稿遗留的雪花场景 shader。它用径向噪声和多层 raycast 生成大量六角冰晶雪花，按深度和旋转叠加在蓝色夜空中；sound pass 保留了歌曲改编和合成器结构，但当前版本实际未输出音乐。"
       }
     },
     {
@@ -40419,8 +40426,11 @@
       "document_path": "curation/deep-generated/shaders/Ms2BRz-Chain_Spell.md",
       "likes": 221,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
+        "volumetric-clouds",
         "lighting-materials",
+        "multi-pass-feedback",
         "simulation-fluid",
         "space-energy",
         "interaction-game-ui",
@@ -40488,14 +40498,9 @@
             "reason": "文本强调模拟系统"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "reason": "体积云雾 topic"
           },
           {
             "chapter": "natural.clouds-fog-volume",
@@ -40506,6 +40511,21 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 14,
             "reason": "文本强调体积云雾"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
           },
           {
             "chapter": "natural.fire-energy",
@@ -40521,16 +40541,6 @@
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
           }
         ],
         "manual_reasons": [
@@ -40553,9 +40563,11 @@
       "topics": [
         "raymarching-sdf",
         "procedural-noise",
+        "simulation-fluid",
         "patterns-geometry",
         "space-energy",
         "audio-sound",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "composition.remake-demoscene",
@@ -40814,8 +40826,10 @@
       "document_path": "curation/deep-generated/shaders/MtjGRd-Palette_Dithering_Test.md",
       "likes": 220,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
+        "patterns-geometry",
         "texture-media",
         "visual-composition"
       ],
@@ -40867,6 +40881,36 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
@@ -40895,36 +40939,6 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 14,
             "reason": "文本强调光学透明"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 14,
-            "reason": "技术是 2D SDF/线段距离"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 22,
-            "reason": "文本强调 2D/形状"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 8,
-            "reason": "构图风格 topic"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 22,
-            "reason": "文本强调风格化"
           }
         ],
         "manual_reasons": [
@@ -41089,6 +41103,7 @@
         "water-terrain-nature",
         "lighting-materials",
         "multi-pass-feedback",
+        "simulation-fluid",
         "texture-media"
       ],
       "primary_chapter": "systems.simulation-fluid-particles",

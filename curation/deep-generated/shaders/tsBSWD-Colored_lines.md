@@ -34,3 +34,19 @@ Buffer A 负责主体渲染。`sd2d` 对平面坐标反复做折叠、旋转、�
 
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
 - 静帧已经能看出结构，但动画里折叠旋转和景深变化更关键。
+
+## 二次复查记录
+
+Colored lines 是“2D IFS 距离场切片放进 3D raymarch，再用后期做 bloom/DOF”的清晰案例。它适合教学一个很实用的思路：复杂空间线束不一定要先设计 3D 函数，可以从 2D 折叠图案出发，把第三维当作时间/偏移参数，让图案沿空间变化。
+
+Buffer A 的 `sd2d(vec2 p,float o)` 是核心。它先用 `time=.2*o+.6*iTime`，因此三维点的 `p.y` 会改变局部 2D 图案的相位；然后循环 `NIFS=6` 次做三种折叠：`p.x<0` 翻 x 并累积 red，`p.y<0` 翻 y 并累积 green，`p.x-p.y<0` 交换 xy 并累积 blue。每轮还旋转、缩放 `SCALE=2.3`、平移 `TRANSLATE=3.5`。折叠次数自然变成颜色统计，几何和调色绑定得很紧。
+
+距离值 `d=0.425*(length(p)-RADIUS)*pow(SCALE,-i)/s` 是把最终 IFS 点到半径的距离按缩放层级还原，`map(vec3 p)` 只把三维 `p.xz` 交给这个 2D 距离函数。Buffer A 做 AA=2 的 raymarch，记录最近距离点、颜色、软阴影，并把最终 ray distance 存在 alpha `fragColor=vec4(col,t)`。
+
+Image pass 只做后期：一个 13x13 权重 blur 得到 `blr`，用 alpha 深度 `buf.w` 通过 `smoothstep(0,near)*smoothstep(far,mid)` 计算清晰区间，再在模糊图和原图之间混合，最后加 `0.5*blr` 作为 bloom。独特亮点是它用很少的 buffer 数据实现“发光线束 + 景深”，非常适合作为前端预览多 pass 示例。
+
+## 后续复查重点
+
+- 教学书中与 Apollian with a twist 对照：2D 距离场可做平面发光，也可嵌入 3D raymarch。
+- 可补 alpha 存深度后做 DOF 的简图。
+- 前端标签建议补 2d-ifs-in-3d、fold-count-coloring、buffer-depth-dof、bloom-postprocess。

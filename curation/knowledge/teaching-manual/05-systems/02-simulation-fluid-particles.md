@@ -37,7 +37,7 @@
 |---|---|---|---|
 | #925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | [SH18] Humanity 是一个程序化水体或海面效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal iteration /… | [doc](../../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
 | #917 3D Water Box / 程序化水体或海面效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 3D Water Box 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / m… | [doc](../../../deep-generated/shaders/dscfRf-3D_Water_Box.md) |
-| #304 Wave Propagation Effect / 经典二维水波传播示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
+| #304 Wave Propagation Effect / 经典二维水波传播示例 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
 | #621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密度、力和协方差，把每个粒子重建成沿局部协方差拉伸的椭球，再通过密度法线、折射、吸收和 cubemap 反射得到透明液体表面。 | [doc](../../../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) |
 | #682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 已深读，已有二次复查记录（reviewed_visual_and_code） | Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的基础案例。它不依赖外部纹理，只依赖反馈顺序和鼠标输入；复刻时优先保留状态打包、三次 solver 推进和鼠标 trail … | [doc](../../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) |
 | #722 Biological Particles / 高度压缩的多缓冲生态模拟 | 已深读，已有二次复查记录（reviewed_visual_and_code_simulation） | Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 s… | [doc](../../../deep-generated/shaders/3tBGzh-Biological_Particles.md) |
@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #304 Wave Propagation Effect / 经典二维水波传播示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
 | #805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本 | 已深读，建议二次审计（reviewed_visual_and_code_simulation） | Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本。它的重点不是复杂函数，而是把同一更新 pass 串联多次：浓度扩散、反应项、梯度平流和高度化着色层层叠加，最终形成明亮的蜂窝/裂纹网络。 | [doc](../../../deep-generated/shaders/tlX3zs-Lattice_Reaction.md) |
 | #964 Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机 | 已深读，建议二次审计（reviewed_visual_and_code_feedback_cellular_fluid） | 一个带鼠标双涡旋扰动的连续元胞自动机。Buffer A 用 3x3 邻域计算 laplacian、curl 和 divergence 来演化三通道状态；Buffer D 记录上一帧鼠标；拖动时坐标场先被双涡旋 warp，再继续反馈演化，I… | [doc](../../../deep-generated/shaders/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md) |
 | #740 Squishy balls / 把简化物理状态写进 feedback buffer | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | Squishy balls 是一个把简化物理状态写进 feedback buffer，再用 SDF 变形渲染软球碰撞的 shader。它的价值不只是“几个球在盒子里动”，而是展示了 Shadertoy 中如何用纹理像素保存对象状态，并把状… | [doc](../../../deep-generated/shaders/ltjBzK-Squishy_balls.md) |
@@ -70,7 +69,7 @@
 - 难度范围：3-5
 - 角色结构：进阶 18，参考 17，核心 16，教程 7，封顶 2
 - 预览能力：完整可预览 39，视觉可预览 18，媒体缺失 3
-- 整理质量：初次深读 60，二次复查 55，二次审计候选 60
+- 整理质量：初次深读 60，二次复查 56，二次审计候选 60
 
 高频辅助技术：
 
@@ -201,7 +200,7 @@
 - 深读：[doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 教程，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、Hash_随机、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass buffer 2，image 1；input buffer 5，texture 1；预览 完整可预览
 

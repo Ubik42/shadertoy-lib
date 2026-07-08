@@ -60,8 +60,8 @@
 | #465 Painting with Code Demo / 纯 2D 程序绘画 demo | 已深读，建议二次审计（reviewed_visual_and_code） | 一个纯 2D 程序绘画 demo。它把插画拆成天空、云、山、田地和多层向日葵 field，用线段、极坐标花瓣、三角波山脉、重复格和噪声纹理逐层叠色，展示如何不用几何/模型也能写出完整风景图。 | [doc](../../../deep-generated/shaders/dtSfzR-Painting_with_Code_Demo.md) |
 | #763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本 | 已深读，建议二次审计（reviewed_visual_and_code_creepy_mountains_2d） | 一个很适合学习 2D 氛围剪影的样本。它不用真实体积光，而是多次缩放采样剪影场，把遮挡图案积累成逆光雾效；树、鸟和山脊都由小函数程序化生成。 | [doc](../../../deep-generated/shaders/Xlf3Rj-Creepy_Mountains.md) |
 | #851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader | 已深读，建议二次审计（reviewed_visual_and_code_stippled_ohanami_tree_buffer_paint_deep） | Ohanami Stipple 是一个“程序樱花树 + 点描绘画后处理”的多 pass shader。Buffer A 用 SDF/raymarch 生成树、地面和基础光照；Image pass 读取这张底图，再用随机圆点、亮度驱动半透明… | [doc](../../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
-| #298 Miracle Snowflakes / 带程序化音乐的雪花场景 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个带程序化音乐的雪花场景 shader。它用径向噪声和多层 raycast 生成大量六角冰晶雪花，按深度和旋转叠加在蓝色夜空中，同时用长 sound pass 合成节日感音乐。 | [doc](../../../deep-generated/shaders/Xsd3zf-Miracle_Snowflakes.md) |
 | #543 Balatro Background Shaders / Balatro 风格的程序化旋涡背景 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 Balatro 风格的程序化旋涡背景。它先像素化屏幕坐标，再用半径相关角度扭曲和多次正弦域变形制造流动感，最后按变形后半径混合红蓝黑三色。 | [doc](../../../deep-generated/shaders/XXtBRr-Balatro_Background_Shaders.md) |
+| #499 Toon Cloud / 纯 2D 卡通云 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个纯 2D 卡通云 shader。它用正弦曲线和重复圆盘构造云边界，再叠加多层不同速度和颜色的云带，得到平面动画云海。 | [doc](../../../deep-generated/shaders/4t23RR-Toon_Cloud.md) |
 
 本章学习目标：学习如何用有限形状、线条、色板和后期构成明确风格。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 22，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 23，二次审计候选 26
 
 高频辅助技术：
 
@@ -303,7 +303,7 @@ Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audi
 
 **对照阅读**
 
-#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#217 Power (Chainsaw Man) / 用 2D SDF 分层绘制的 Power 角色肖像 shader、#298 Miracle Snowflakes / 带程序化音乐的雪花场景 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader
+#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#217 Power (Chainsaw Man) / 用 2D SDF 分层绘制的 Power 角色肖像 shader、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader
 
 **边界与注意**
 
@@ -341,7 +341,7 @@ Common pass 提供了一套 2D SDF 插画工具箱，包括圆、盒、线段、
 
 **对照阅读**
 
-#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#298 Miracle Snowflakes / 带程序化音乐的雪花场景 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader
+#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader
 
 **边界与注意**
 
@@ -493,7 +493,7 @@ Buffer A 负责完整绘制，Image 只是输出。noise、fbm 和 fbm2 生成�
 
 **对照阅读**
 
-#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#784 Brush Experiment 2 / 2D 程序笔刷实验
+#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo
 
 **边界与注意**
 
@@ -607,7 +607,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#716 Paper scroll / 文字、UI 或交互游戏类 shader
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader
 
 **边界与注意**
 
@@ -644,7 +644,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画
 
 **边界与注意**
 
@@ -757,7 +757,7 @@ deadly_halftones 是一个以程序几何为核心的三维 shader。代码结�
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader
 
 **边界与注意**
 
@@ -993,23 +993,23 @@ NPR 轮廓最好从 normal/depth buffer 检测，而不是只看颜色差。；�
 - 轮廓参数与分辨率相关，换画幅需要调 Sensitivity。
 - 当前没有材质纹理，手绘感主要来自边缘扰动和明暗分区。
 
-### #298 Miracle Snowflakes / 带程序化音乐的雪花场景 shader
+### #298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader
 
 - 原站：https://www.shadertoy.com/view/Xsd3zf
 - 深读：[doc](../../../deep-generated/shaders/Xsd3zf-Miracle_Snowflakes.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Sound Pass 合成声音、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-一个带程序化音乐的雪花场景 shader。它用径向噪声和多层 raycast 生成大量六角冰晶雪花，按深度和旋转叠加在蓝色夜空中，同时用长 sound pass 合成节日感音乐。
+一个带静音 sound 草稿遗留的雪花场景 shader。它用径向噪声和多层 raycast 生成大量六角冰晶雪花，按深度和旋转叠加在蓝色夜空中；sound pass 保留了歌曲改编和合成器结构，但当前版本实际未输出音乐。
 
 **做法拆解**
 
-Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad) 负责生成单个雪花的二维径向/六角纹理，distObj 根据位置、射线和随机 seed 找到雪花距离/交点，filterFlake 对当前雪花做法线、光照和透明叠加。主函数在多个空间层中旋转、平移、缩放雪花，让近大远小的冰晶填满画面。 Sound pass 非常长，注释开头写了 Katy Perry - Firework，后面有音符常量、FM/operator 合成器、filter、pattern 和多个 instrument 函数。它不是简单音效，而是程序化重建/改编一段音乐结构。
+Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad) 负责生成单个雪花的二维径向/六角纹理，distObj 根据位置、射线和随机 seed 找到雪花距离/交点，filterFlake 对当前雪花做法线、光照和透明叠加。主函数在多个空间层中旋转、平移、缩放雪花，让近大远小的冰晶填满画面。 Sound pass 非常长，注释开头写了 Katy Perry - Firework，后面保留音符常量、FM/operator 合成器、filter、pattern 和多个 instrument 函数。不过当前归档源码里 mainSound 的主要 pattern 调用都被注释，最后返回初始化的 r=vec2(0)，所以它更像“保留了歌曲改编草稿的静音 sound pass”，不能当作当前可播放音乐。
 
 **独特亮点**
 
@@ -1029,7 +1029,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 
 - 源码中未看到明确许可声明。
 - Sound pass 明确引用 Katy Perry
-- Firework，存在歌曲/旋律版权语境，不能当作无约束音乐素材。
+- Firework，即使当前近似静音，也存在歌曲/旋律版权语境，不能当作无约束音乐素材。
 
 ### #308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画
 
@@ -1400,7 +1400,7 @@ Paper scroll 是一个文字、UI 或交互游戏类 shader。代码结构属于
 
 **对照阅读**
 
-#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#298 Miracle Snowflakes / 带程序化音乐的雪花场景 shader
+#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader
 
 **边界与注意**
 
@@ -1476,7 +1476,7 @@ Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#298 Miracle Snowflakes / 带程序化音乐的雪花场景 shader、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本
 
 **边界与注意**
 

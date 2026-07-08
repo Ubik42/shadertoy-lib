@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 623
+        "count": 626
       },
       {
         "id": "raymarching-sdf",
@@ -427,27 +427,27 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 549
+        "count": 550
       },
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 192
+        "count": 193
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 414
+        "count": 415
       },
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 262
+        "count": 263
       },
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 759
+        "count": 760
       },
       {
         "id": "path-tracing",
@@ -462,22 +462,22 @@
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 338
+        "count": 339
       },
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 220
+        "count": 222
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 424
+        "count": 426
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 344
+        "count": 345
       },
       {
         "id": "audio-sound",
@@ -492,7 +492,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 770
+        "count": 771
       },
       {
         "id": "optimization-code-golf",

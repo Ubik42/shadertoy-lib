@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：初次深读 37，二次复查 21，二次审计候选 30
+- 整理质量：初次深读 37，二次复查 22，二次审计候选 30
 
 高频辅助技术：
 
@@ -502,7 +502,7 @@ demoscene 风格可以用少量 SDF 基元加时间阈值制造多个镜头段�
 - 深读：[doc](../../../deep-generated/shaders/fdSGWw-Reclaim_the_streets.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：5 / 封顶，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -526,7 +526,7 @@ livecoding shader 往往用少数短函数承担多种形态，读时要按距�
 
 **对照阅读**
 
-#746 One Way Trip / 太空、星云或天体视觉效果、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch
+#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#746 One Way Trip / 太空、星云或天体视觉效果
 
 **边界与注意**
 

@@ -34,3 +34,19 @@ deep_status: reviewed_visual_and_code
 
 - 依赖一张 Bayer matrix 纹理。
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
+
+## 二次复查记录
+
+Palette Dithering Test 是“raymarch 结果后接有限调色板 Bayer dithering”的教材型 shader。它的几何并不复杂，重点在把连续光照强度压到 Commodore 64 风格的 16 色/8 色子调色板，并用有序抖动保留渐变信息。教学时应放在 palette quantization / ordered dithering，而不是普通材质渲染。
+
+`InitPalette` 定义完整 16 色 C64 palette，`subPalette` 选出 8 个偏金属感的颜色。`GetDitheredPalette(float x, vec2 pixel)` 先把连续强度 `x` 映射到 `[0, SUB_PALETTE_SIZE-1]` 的浮点索引，再取 `c1=subPalette[int(idx)]`、`c2=subPalette[int(idx)+1]`。如果启用 `DITHER`，就从 `iChannel0` 的 Bayer matrix 纹理取阈值，比较 `fract(idx)>dith` 来决定用相邻两色中的哪一个。
+
+SDF 场景由大负 sphere 包围盒、重复球、盒体交集和三轴 cylinder grid 构成。`Scene` 里 `opRep(pos-2,vec3(4))` 创建重复 cell，`opI(sdBox(pos,vec3(5.5)), sdSphere(rep,1.0))` 得到限制在盒内的重复球，grid 则由三个方向的 cylinder union 后再与盒体 intersection。这个结构足够产生丰富明暗，服务于调色板测试。
+
+`DOWN_SCALE=2.0` 会先把 `fragCoord` 像素化，`AUTO_MODE` 自动旋转相机。`Shade` 计算漫反射、高光和距离衰减后立即调用 `GetDitheredPalette`，左侧 `uv.x<.05` 还显示调色板色条，方便确认映射是否正常。独特亮点是它把“渲染 -> 量化 -> 有序抖动 -> 自检色条”做成完整小链路。
+
+## 后续复查重点
+
+- 教学书中放入“后处理/复古色彩量化”章节，和普通 noise dithering 区分。
+- 可补 Bayer matrix threshold 与随机噪声 dithering 的差异。
+- 前端标签建议补 c64-palette、ordered-dithering、bayer-threshold-texture、palette-preview。

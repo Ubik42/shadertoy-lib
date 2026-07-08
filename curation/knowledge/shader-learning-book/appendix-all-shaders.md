@@ -301,7 +301,7 @@
 | 295 | synthetic aperture / 合成孔径/相控阵干涉可视化 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | reference | 88 | [doc](../../deep-generated/shaders/ldlSzX-synthetic_aperture.md) |
 | 296 | Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验 | 纹理、Cubemap、视频与外部媒体 | 5 | advanced | 92 | [doc](../../deep-generated/shaders/WljSWz-Copper_Flesh.md) |
 | 297 | Reclaim the streets / live-coded 正交城市 morph shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 5 | capstone | 89 | [doc](../../deep-generated/shaders/fdSGWw-Reclaim_the_streets.md) |
-| 298 | Miracle Snowflakes / 带程序化音乐的雪花场景 shader | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 89 | [doc](../../deep-generated/shaders/Xsd3zf-Miracle_Snowflakes.md) |
+| 298 | Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 89 | [doc](../../deep-generated/shaders/Xsd3zf-Miracle_Snowflakes.md) |
 | 299 | Chain Spell / 魔法链环 raymarch 草图 | 火焰、极光、闪电、等离子与能量线 | 4 | case-study | 88 | [doc](../../deep-generated/shaders/Ms2BRz-Chain_Spell.md) |
 | 300 | starDust / 很暗，画面像穿过黑色几何隧道或星尘通道，右下角有像素字体 AN... | 复刻、致敬、完整 demo 与工程案例 | 4 | capstone | 90 | [doc](../../deep-generated/shaders/4sSSWz-starDust.md) |
 | 301 | Colored lines / 把 2D IFS 折叠图案转成空间线束的 raymarch s... | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 89 | [doc](../../deep-generated/shaders/tsBSWD-Colored_lines.md) |

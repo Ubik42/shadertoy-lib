@@ -35,3 +35,19 @@ deep_status: reviewed_visual_and_code
 - 依赖一张背景纹理。
 - 作者注释说明算法基于 Hugo Elias 的老水波教程和 PolyCube 版本，整理时应保留来源链。
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
+
+## 二次复查记录
+
+Wave Propagation Effect 是“二维离散波方程 + ping-pong buffer + 假折射”的基础样本。它不是 Navier-Stokes 流体，也不是真实水面几何；它只存一个高度场标量，但足以演示涟漪传播、阻尼、鼠标/雨滴注入和基于梯度的屏幕空间折射。教学时应放在 feedback simulation fundamentals。
+
+Buffer A 和 Buffer B 代码完全相同，但输入互相交叉：A 从 A 当前和 B 邻域读，B 从 B 当前和 A 邻域读。这相当于保存当前步和上一步波场。每个像素读取中心 `p11` 和四邻域 `p10/p01/p21/p12`，传播式为 `d += -(p11-.5)*2. + (p10+p01+p21+p12-2.)`。因为高度以 0.5 为静止基线，`p11-.5` 表示中心偏移，四邻域和减 2 表示邻域偏移总和。
+
+扰动注入有两类：鼠标按下时以鼠标位置写入 `smoothstep(4.5,.5,length(...))` 的圆形脉冲；否则用 `floor(iTime*2.)` 生成伪随机雨滴位置，在每个整数时间附近用 `amp=1.-step(.05,fract(t))` 注入短脉冲。传播后乘 `.99` 做阻尼，再 `d=d*.5+.5` 映射回 0..1；`d *= min(1.,float(iFrame))` 用于第 0 帧清空。
+
+Image pass 从当前波场取四邻域差分构造 `grad=normalize(vec3(p21-p01,p12-p10,1.))`，用 `grad.xy*.35` 偏移背景纹理采样，制造水面折射；再用固定 light 计算 diffuse 和 specular。作者注释明确说明有一 buffer 版本，但这里用 A/B 两个 buffer 是为了每两步更新更动态，也更适合教学。
+
+## 后续复查重点
+
+- 教学书中作为反馈模拟基础案例，后接更复杂的流体、反应扩散和粒子反馈。
+- 可补 0.5 基线高度、当前/上一帧 ping-pong 的数据流示意。
+- 前端标签建议补 wave-equation-feedback、ping-pong-buffer、heightfield-refraction、hugo-elias-water。

@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码中未看到明确许可声明。
 - 代码为现场压缩写法，可读性和可维护性不高。
 - 本地截图只是一帧，无法覆盖 62 秒转场。
+
+## 二次复查记录
+
+Reclaim the streets 是 demoscene live coding 语境下的“压缩 SDF 城市/有机体转场”。源码开头记录了 Revision 2021 Shader Showdown 半决赛、25 分钟现场创作和获胜背景，这个上下文很重要：它的代码不是工程化清晰结构，而是为现场速度和视觉冲击服务。教学时应放在 live-coded demoscene SDF / urban morph。
+
+`bo` 是 box SDF，`r2` 是 2D 旋转，`fb` 是主要局部形体生成器。`fb` 会根据传入层级 `i` 和缩放 `s` 生成环状管、垂直柱、路灯、灯泡 glow、黑色有机结构，并通过 `max` 裁剪在局部高度范围内。变量 `b` 由 `cos(op.z*.1+tt*.4)` 得到，会在城市/自然形态之间调制；`g += 0.1/(0.1+la*la*40.)` 累积路灯光晕。
+
+`mp` 是主距离场。它先按时间参数 `bb` 旋转空间，再把 `p.z=mod(p.z-tt,10.)-5.` 做前后重复；循环 5 次执行 `np.xz=abs(np.xz)-2.1+sin(np.y*.5)*.5*b`、旋转、放大 `np*=2.1`，再调用 `fb`。这让同一局部模块在空间中递归生成城市网格、桥架、藤蔓/管线混合形态。地面/墙面由 `p.y+2.+3.*cos(p.x*.35)` 等项补上。
+
+渲染是正交相机：`ro=vec3(uv*8.,-8.)`，`rd=vec3(0,0,1)`。`tr` march 到距离场，命中后用四面体偏移估算法线，宏 `a(d)` 做 AO 近似，`s(d)` 做沿光方向的 soft shadow。材质 id `z.y` 区分黑色有机部分、白色建筑/街道、灯光等。独特亮点是“少数 SDF 函数通过折叠递归和时间参数完成城市被重新占据的叙事”。
+
+## 后续复查重点
+
+- 教学书中和 Descent 3D 对照：一个是网格 DDA 城市，一个是 live-coded SDF 城市 morph。
+- 可补 live coding 读法：先找距离场角色，再理解压缩变量。
+- 前端标签建议补 livecoding-sdf、urban-organic-morph、orthographic-demoscene、revision-2021。

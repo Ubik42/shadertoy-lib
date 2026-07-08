@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:53:29.560Z",
+  "generated_at": "2026-07-08T03:57:31.236Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -26203,9 +26203,14 @@
           "keyboard|键盘",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
-          "hash|random|rand (|随机"
+          "hash|random|rand (|随机",
+          "topic:procedural-noise"
         ],
         "topics": [
+          "procedural-noise",
+          "water-terrain-nature",
+          "lighting-materials",
+          "patterns-geometry",
           "space-energy",
           "audio-sound",
           "interaction-game-ui",
@@ -26382,9 +26387,11 @@
           "topic:lighting-materials"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "fractal-folding",
           "lighting-materials",
+          "space-energy",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -26412,7 +26419,7 @@
     {
       "id": "Xsd3zf",
       "name": "Miracle Snowflakes",
-      "zh_subtitle": "带程序化音乐的雪花场景 shader",
+      "zh_subtitle": "带静音 sound 草稿遗留的雪花场景 shader",
       "author": "foxes",
       "likes": 222,
       "sequence": 298,
@@ -26472,6 +26479,7 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
+          "fractal-folding",
           "lighting-materials",
           "postprocessing",
           "patterns-geometry",
@@ -26541,17 +26549,21 @@
         "visual_score": 18,
         "matched_terms": [
           "能量|激光|等离子|闪电|火焰|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "topic:volumetric-clouds",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
           "topic:simulation-fluid",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
-          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
+          "topic:raymarching-sdf"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
+          "volumetric-clouds",
           "lighting-materials",
+          "multi-pass-feedback",
           "simulation-fluid",
           "space-energy",
           "interaction-game-ui",
@@ -26623,9 +26635,11 @@
         "topics": [
           "raymarching-sdf",
           "procedural-noise",
+          "simulation-fluid",
           "patterns-geometry",
           "space-energy",
           "audio-sound",
+          "texture-media",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -26789,8 +26803,10 @@
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "lighting-materials",
+          "patterns-geometry",
           "texture-media",
           "visual-composition"
         ],
@@ -26973,6 +26989,7 @@
           "water-terrain-nature",
           "lighting-materials",
           "multi-pass-feedback",
+          "simulation-fluid",
           "texture-media"
         ],
         "shadertoy_tags": [

@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码中未看到明确许可声明。
 - 画面不是自然图像，而是干涉/波场算法可视化。
 - 交互按键会显著改变结果，本地截图只是默认模式。
+
+## 二次复查记录
+
+synthetic aperture 是“相控阵/合成孔径波场聚焦”的小型物理可视化。它不是图形材质，也不是自然波浪，而是把多个发射源的相位按目标点校准，让目标处发生相干叠加。教学时应放在 wave interference / signal-processing visualization，而不是水波或普通 procedural pattern。
+
+源码的核心变量很直接：`N=23` 个源，波数 `k=2*pi/.04`，波速 `c=.1`。每个像素先根据键盘纹理 `iChannel2` 读取交互开关：`DISPLAY` 切换显示瞬时 wave 还是 time-averaged energy，`RND` 控制源阵列是否随机，`MODE` 在线阵、圆阵、网格/随机阵列之间变化，`POW` 控制是否按距离做 `1/r` 衰减。没有鼠标时 target 会自动运动，鼠标按下时 target 就是鼠标位置。
+
+每个源点 `P` 的相位校准是关键：当前像素到源的距离为 `d`，目标点到源的距离为 `dm`，源码用 `Phi[i] = k*((d-c*t)-dm)`。也就是说每个源都减掉“到目标点的相位”，因此在目标位置所有 `Phi` 会对齐，叠加能量集中。显示 wave 时是 `sum cos(Phi[i])/D2[i]`；显示 energy 时是双重循环 `sum cos(Phi[j]-Phi[i])/(D2[i]*D2[j])`，等价于时间平均后的干涉强度。
+
+独特亮点是它把“为什么相控阵能把能量打到某一点”讲成了可互动图像。蓝色点标出源位置，橙色干涉图显示聚焦结果，键盘可以对比不同阵列形状。前端能力上它依赖 keyboard input，本地预览若没有键盘纹理状态，只能展示默认配置。
+
+## 后续复查重点
+
+- 教学书中放入“波动/干涉/反馈模拟”章节，和水波传播、声音可视化区分。
+- 可补公式解释：目标相位校准 `phi - phi_target` 如何制造相干聚焦。
+- 前端标签建议补 synthetic-aperture、phased-array-interference、keyboard-controlled-demo、wave-energy-view。

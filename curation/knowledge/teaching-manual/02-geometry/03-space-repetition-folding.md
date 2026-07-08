@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 39，二次审计候选 46
+- 整理质量：初次深读 92，二次复查 40，二次审计候选 46
 
 高频辅助技术：
 
@@ -2197,7 +2197,7 @@ Truchet tile 适合生成“局部随机但整体连续”的路径图案。；k
 - 深读：[doc](../../../deep-generated/shaders/tsBSWD-Colored_lines.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、分形_空间折叠、法线_阴影_AO、体积渲染
 - Pass/Input：pass buffer 1，image 1；input buffer 1；预览 完整可预览
 

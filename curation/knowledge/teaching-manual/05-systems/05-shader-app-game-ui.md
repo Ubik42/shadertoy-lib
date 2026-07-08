@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 31，二次审计候选 40
+- 整理质量：初次深读 59，二次复查 32，二次审计候选 40
 
 高频辅助技术：
 
@@ -1039,7 +1039,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 
 **对照阅读**
 
-#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#886 Pangram / 无纹理的程序线段字体 shader、#776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...
+#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#295 synthetic aperture / 合成孔径/相控阵干涉可视化 shader、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#886 Pangram / 无纹理的程序线段字体 shader
 
 **边界与注意**
 
@@ -1267,7 +1267,7 @@ Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()
 
 **对照阅读**
 
-#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#523 TextCandy / 文字特效 shader、#295 synthetic aperture / 合成孔径/相控阵干涉可视化 shader
+#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#295 synthetic aperture / 合成孔径/相控阵干涉可视化 shader、#523 TextCandy / 文字特效 shader
 
 **边界与注意**
 
@@ -2078,7 +2078,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 深读：[doc](../../../deep-generated/shaders/ldlSzX-synthetic_aperture.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 参考，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、键盘、鼠标、Hash_随机、依赖外部媒体、依赖键盘_鼠标交互、仅视觉预览
 - Pass/Input：pass image 1；input keyboard 1；预览 视觉可预览
 
@@ -2102,7 +2102,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#772 UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
+#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#723 Procedural Swords / 完整的像素剑生成管线
 
 **边界与注意**
 

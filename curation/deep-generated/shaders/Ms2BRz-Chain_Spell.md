@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码中未看到明确许可声明。
 - 作者说明使用了多位 shader 作者代码片段，后续复用需追踪来源。
 - 当前截图是灰度版本，可能没有覆盖动态相机和粒子变化。
+
+## 二次复查记录
+
+Chain Spell 是“魔法阵题材的体积式 SDF 草图”。它没有传统表面光照，也几乎没有颜色，画面主要由 raymarch 过程中穿过薄距离场时累积的灰度 shade 组成。教学时应放在 magical SDF assembly / volumetric accumulation，而不是普通实体建模。
+
+结构分成三块。`mapSpell` 把空间按球面角 `a=atan(p.z,p.x)` 和长度 `l=length(p)` warp 到环绕中心的圆柱带：`p.z=l-1.+.1*lw`，再用 `p.yz *= rot(t+a*2.)` 做 torsade 扭转，最后用长 box 减去 cylinder 得到旋转能量带。`mapChain` 通过 `moda(p.xz,count)` 做极坐标重复，把 torus 链环沿圆周排列，两组链条交错旋转，`posChain` 还会根据 `getLocalWave` 把链条断裂、外推、扭动。
+
+中心核心 `mapCore` 把空间做极坐标重复和线性重复，叠加多个 torus，再用 `max(-scene, sdSphere(p,.6))` 把这些扰动限制在球形核心内，形成“storm trapped in a sphere”。`getLocalWave` 和 `getWorldWave` 让 spell、chain、core 都带有统一节奏，虽然当前输出是灰度，运动中会比静帧更可读。
+
+主循环 `STEPS=30` 每步同时查询 `distSpell=min(mapSpell,pos,mapCore)` 和 `distChain=mapChain`。如果 `dist < BIAS` 就增加 shade；如果链条比 spell 更近，认为命中非透明体，直接把 shade 设为剩余步数并 break。之后步长取 `abs(dist)` 加随机 dithering，再至少走 `DIST_MIN`。这种写法把透明能量带和实体链条放进同一个 march 过程，简洁但容易有噪声/厚度依赖。
+
+## 后续复查重点
+
+- 教学书中与魔法阵/能量环/链条 SDF 归并，拆出 chain repetition 和 volume threshold 两个技巧。
+- 可补 `moda` 极坐标重复如何把一个 torus 变成一圈链条。
+- 前端标签建议补 magic-circle-sdf、polar-chain-repetition、volumetric-gray-accumulation、borrowed-code-caveat。

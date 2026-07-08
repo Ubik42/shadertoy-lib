@@ -36,3 +36,19 @@ Sound pass 是完整 chiptune/acid 风格合成器：有 drum/snare/bass/lead pa
 - 源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。
 - 本地截图偏暗，完整效果需要看时间轴和听声音。
 - 分类时应标为 demoscene intro / shader sound / bitmap logo。
+
+## 二次复查记录
+
+starDust 是真正的 Shadertoy demoscene intro，而不是普通星空。它有视觉时间轴、像素 logo、完整 sound pass、pattern sequencer、delay 和 64 秒左右的段落设计。教学时应按 audiovisual shader production 分析，单帧截图只能说明很少一部分。
+
+Image pass 分为 `drawEffect` 和 `drawLogo`。`drawLogo` 用几行常数位图把 `AND'14` 画在右下角，典型 intro 做法是把 logo 数据直接编码进 shader。`drawEffect` 则使用两组平面 `pn=vec3(±1,0,0)` 和 `isectPlane`，在 64 层平面上生成粒子通道；粒子位置通过 `ceil(p/100.)*100.` 量化成 lanes，再用 pseudo random `q/q2` 控制闪烁、颜色和粒子密度。
+
+视觉时间轴由 `mtime = SOUND_OFFSET + time*2./SPEED` 驱动。前 16 秒只画少量 layers，8 秒后开始允许 bass-flash 粒子，15 秒后加入 snare horizon flash，16 秒有 initial flash，32-48 秒用 `mutes` 做左右平面静音/闪动，64 秒结束并 final flash。FOV、tilt、view direction 和两段 bend 变换也都随时间变化，因此截图偏暗并不代表效果单调。
+
+Sound pass 是完整电子音乐结构。`PATLEN` 由 `iSampleRate*SPEED` 定义，`drum_pat/snare_pat/bass_pat/lead_pat` 和对应 seq 函数负责 pattern，`note2Freq` 把音符编号转频率，`saw/square/noise` 提供波形，`Resonator` 是 AND intro 里常用的 IIR filter，`synthWave` 混合 lead、bass、hihat、snare、drum、crash。`DO_DELAY` 会用不同 mixer 权重再次调用 `synthWave(i-DELAY,m)` 做 echo/delay。源码 CC BY-NC-SA 3.0，且音画要一起索引。
+
+## 后续复查重点
+
+- 教学书中单列 demoscene intro 音画结构：视觉时间轴、logo、sequencer、合成器。
+- 可补 64 秒时间轴节点，解释为什么静帧不足以评价该 shader。
+- 前端标签建议补 demoscene-intro、procedural-soundtrack、bitmap-logo、timeline-visuals、cc-by-nc-sa。
