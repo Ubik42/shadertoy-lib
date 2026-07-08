@@ -1143,7 +1143,7 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_blobby_sdf_reflections）
-- 技术标签：PBR、BRDF、粗糙度与金属度、空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、体素_网格遍历、抗锯齿、Blur_Gaussian_Bokeh、色调映射
+- 技术标签：PBR、BRDF、粗糙度与金属度、空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、抗锯齿、Blur_Gaussian_Bokeh、色调映射、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -3673,7 +3673,7 @@ cables2 是一个极坐标多股线束 raymarch。它在距离场中循环枚举
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 案例，优先级 82
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：大型场景组织、材质 ID、模块化与镜头、半透明、次表面散射与有机材质、曲线_线段距离、SDF_Raymarching、法线_阴影_AO、体积渲染、可完整预览
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、半透明、次表面散射与有机材质、曲线_线段距离、SDF_Raymarching、法线_阴影_AO、体积渲染、可完整预览、布料_软体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

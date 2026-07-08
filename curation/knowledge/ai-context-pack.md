@@ -45,7 +45,7 @@ npm run taxonomy:build
 - `fractal-folding` (203): Fractal / Folding
 - `volumetric-clouds` (421): Volumetric / Clouds / Atmosphere
 - `water-terrain-nature` (265): Water / Terrain / Nature
-- `lighting-materials` (774): Lighting / Materials
+- `lighting-materials` (775): Lighting / Materials
 - `path-tracing` (78): Path Tracing / Ray Tracing
 - `postprocessing` (442): Postprocess / Image Filter
 - `multi-pass-feedback` (349): Multi-pass / Feedback

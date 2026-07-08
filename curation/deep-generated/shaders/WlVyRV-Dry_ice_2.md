@@ -6,8 +6,9 @@ name: Dry ice 2
 author: xjorma
 source_url: https://www.shadertoy.com/view/WlVyRV
 local_folder: assets/love-top-1000/000476-WlVyRV-Dry_ice_2
+thumbnail: assets/love-top-1000/000476-WlVyRV-Dry_ice_2/thumbnail.jpg
 render_sample: artifacts/render-samples/WlVyRV-Dry_ice_2.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_dry_ice_2d_fluid_to_ground_fog
 ```
 
 ## 视觉判断
@@ -48,3 +49,12 @@ Image pass 不是直接显示密度，而是把密度场当作地面上的雾高
 - 资源判断：没有模型、贴图、视频、musicstream、sound、volume 或 keyboard；小球、地面和雾都是程序生成。
 - 当前预览状态：本地预览可看，但需要足够 settle time 才能形成稳定干冰纹理；批量截图应避免只取初始化阶段。
 - 知识库用途：适合作为“2D fluid density to 3D fog”“divergence/pressure split passes”“低矮体积雾 shadow integration”“运动物体作为扰动源和光源”的案例。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：本条目已完成视觉、源码与教学质量审计，可作为“2D 不可压流体密度转贴地体积雾”的高级案例进入教学手册。
+- 视觉定位：主视觉是贴地干冰雾和红白小球，不是普通云层贴图，也不是单纯烟雾噪声；缩略图和本地样本都能看到稳定的雾面厚度、卷曲纹理和小球照明。
+- 技术定位：Buffer A 维护速度/密度并从压力场减梯度，Buffer B 计算 divergence，Buffer C/D 用大核权重近似多轮压力求解，Image 通过 `sampleFog()` 和 `Render()` 把 2D 密度解释为地面上方的体积高度。
+- 学习边界：它适合讲 Shadertoy 多 pass 流体架构和“2D 状态场驱动 3D 体积观感”，不适合当作严格 CFD 或真实干冰物理教材。
+- 练习建议：先切换到密度调试输出，再观察压力 solve 前后的速度变化；修改 `nbSlice`、`fogDensity`、`shadowDensity` 和小球轨迹，比较雾层厚度、遮光与扰动源之间的关系。

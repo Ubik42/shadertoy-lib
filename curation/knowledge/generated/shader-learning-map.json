@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T11:34:30.659Z",
+  "generated_at": "2026-07-08T11:40:46.414Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -1687,7 +1687,8 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -1954,7 +1955,8 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/次表面散射",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体"
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -5850,7 +5852,7 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/图像后处理/CRT_VHS_故障艺术",
+      "visual_category": "主分类/抽象与图案/拓扑_高维几何",
       "technique_paths": [
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
@@ -5872,11 +5874,6 @@
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
           },
           {
             "chapter": "material.postprocess-color",
@@ -5927,6 +5924,11 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
           }
         ],
         "manual_reasons": [
@@ -6802,12 +6804,12 @@
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/布料_软体模拟",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -7209,6 +7211,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
+        "技术实现/状态与模拟/布料_软体模拟",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
@@ -8295,7 +8298,8 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -8693,7 +8697,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/自然与环境/地形/雪地_冰面",
+      "visual_category": "主分类/自然与环境/天空与大气/雾_烟霾",
       "technique_paths": [
         "技术实现/音视频与输入/键盘",
         "技术实现/程序信号/Hash_随机",
@@ -8736,6 +8740,26 @@
             "reason": "pass 数量 6"
           },
           {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -8749,26 +8773,6 @@
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
           }
         ],
         "manual_reasons": [
@@ -10843,7 +10847,8 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/仅视觉预览"
+        "技术实现/运行能力/仅视觉预览",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
@@ -11260,7 +11265,8 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -13177,7 +13183,8 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互"
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -15613,6 +15620,7 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
+        "技术实现/状态与模拟/布料_软体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "visual-only",
@@ -16394,6 +16402,7 @@
         "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/布料_软体模拟",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -17493,6 +17502,7 @@
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
+        "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
@@ -17503,8 +17513,7 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/粒子系统"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -17556,19 +17565,19 @@
             "reason": "pass 数量 4"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "文本强调模拟系统"
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
@@ -17912,7 +17921,8 @@
         "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -18142,6 +18152,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "volumetric-clouds",
+        "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
         "space-energy",
@@ -18181,11 +18192,12 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/图像后处理/Bloom_Glow",
+      "visual_category": "主分类/抽象与图案/拓扑_高维几何",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/Bloom_Glow",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -18235,24 +18247,24 @@
             "reason": "文本强调多 pass/反馈"
           },
           {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [
@@ -18876,7 +18888,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/材质与物体/布料_织物_软体",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/体素_网格遍历",
@@ -18887,6 +18899,7 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/布料_软体模拟",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
@@ -33158,6 +33171,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
+        "技术实现/状态与模拟/布料_软体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "visual-only",
@@ -39306,7 +39320,7 @@
         "给水面加 Fresnel",
         "做 RGB 色散对比"
       ],
-      "visual_category": "主分类/自然与环境/地形/雪地_冰面",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -39580,7 +39594,8 @@
         "技术实现/后处理/抗锯齿",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互"
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -39963,7 +39978,8 @@
         "技术实现/音视频与输入/鼠标",
         "技术实现/程序信号/Hash_随机",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/仅视觉预览"
+        "技术实现/运行能力/仅视觉预览",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
@@ -41447,7 +41463,8 @@
         "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体"
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -42942,7 +42959,8 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -45288,7 +45306,8 @@
       ],
       "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
-        "技术实现/运行能力/可完整预览"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -46862,6 +46881,7 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
+        "技术实现/状态与模拟/布料_软体模拟",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -48600,12 +48620,13 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
+      "visual_category": "主分类/材质与物体/布料_织物_软体",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/Hash_随机",
         "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/布料_软体模拟",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
@@ -51146,6 +51167,7 @@
         "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
+        "技术实现/状态与模拟/布料_软体模拟",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -55533,7 +55555,8 @@
         "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -57291,7 +57314,8 @@
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互"
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -59442,7 +59466,8 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -63266,7 +63291,8 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体"
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -64493,7 +64519,7 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/自然与环境/地形/雪地_冰面",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Hash_随机",
@@ -64542,6 +64568,21 @@
             "reason": "文本强调调色/颜色函数"
           },
           {
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 14,
+            "reason": "文本强调发光能量"
+          },
+          {
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
@@ -64550,21 +64591,6 @@
             "chapter": "systems.simulation-fluid-particles",
             "score": 22,
             "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 10,
-            "reason": "自然场景 topic"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 20,
-            "reason": "主分类是地形/植被"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 8,
-            "reason": "能量效果 topic"
           }
         ],
         "manual_reasons": [
@@ -65302,6 +65328,7 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
+        "技术实现/状态与模拟/布料_软体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -65558,7 +65585,8 @@
       "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -66476,6 +66504,7 @@
       "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
         "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/布料_软体模拟",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -72124,7 +72153,8 @@
         "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -73582,7 +73612,8 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体"
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -73709,7 +73740,8 @@
         "技术实现/后处理/抗锯齿",
         "技术实现/后处理/色调映射",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -73837,7 +73869,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_category": "主分类/材质与物体/布料_织物_软体",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/音视频与输入/键盘",
@@ -73848,10 +73880,10 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/元胞自动机",
+        "技术实现/状态与模拟/布料_软体模拟",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/反应扩散"
       ],
       "preview_capability": "visual-only",
@@ -73862,11 +73894,6 @@
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
           },
           {
             "chapter": "systems.simulation-fluid-particles",
@@ -73917,6 +73944,11 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
           }
         ],
         "manual_reasons": [
@@ -76563,7 +76595,8 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体"
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -78291,6 +78324,7 @@
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
+        "技术实现/状态与模拟/布料_软体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -88596,7 +88630,7 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "visual_category": "主分类/材质与物体/布料_织物_软体",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/音视频与输入/纹理采样",
@@ -88604,7 +88638,8 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体"
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -88636,21 +88671,6 @@
             "reason": "文本强调调色/颜色函数"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
-          },
-          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
@@ -88669,6 +88689,21 @@
             "chapter": "geometry.ray-setup-intersections",
             "score": 18,
             "reason": "技术是解析几何求交"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
@@ -89564,7 +89599,8 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互"
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -95403,7 +95439,8 @@
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Voronoi_Cellular",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -98452,7 +98489,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/材质与物体/布料_织物_软体",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
@@ -98460,7 +98497,8 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互"
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -100060,6 +100098,7 @@
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/布料_软体模拟",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
@@ -107800,7 +107839,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/材质与物体/布料_织物_软体",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -107810,7 +107849,8 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互"
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -107857,24 +107897,24 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
             "chapter": "foundation.shaping-2d",
             "score": 8,
             "reason": "图案几何 topic"
           },
           {
             "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
             "score": 22,
             "reason": "文本强调 2D/形状"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
@@ -112974,7 +113014,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
+      "visual_category": "主分类/材质与物体/布料_织物_软体",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -112987,7 +113027,8 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互"
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -113259,7 +113300,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/材质与物体/布料_织物_软体",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/色调映射",
@@ -113267,11 +113308,11 @@
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Hash_随机",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/布料_软体模拟",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -113332,13 +113373,13 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
           }
         ],
         "manual_reasons": [
@@ -118181,7 +118222,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/材质与物体/布料_织物_软体",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/Bloom_Glow",
@@ -118189,7 +118230,8 @@
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体"
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -118236,24 +118278,24 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
-          },
-          {
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
@@ -128699,7 +128741,8 @@
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体"
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -130651,7 +130694,6 @@
       "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/几何生成/体素_网格遍历",
         "技术实现/后处理/抗锯齿",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色调映射",
@@ -130662,7 +130704,8 @@
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/布料_软体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -131096,6 +131139,7 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
+        "技术实现/状态与模拟/布料_软体模拟",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",

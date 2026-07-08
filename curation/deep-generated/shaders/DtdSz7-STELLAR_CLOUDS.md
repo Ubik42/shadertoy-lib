@@ -9,7 +9,7 @@ local_folder: assets/love-top-1000/000336-DtdSz7-STELLAR_CLOUDS
 thumbnail: assets/love-top-1000/000336-DtdSz7-STELLAR_CLOUDS/thumbnail.jpg
 render_sample: artifacts/render-samples/DtdSz7-STELLAR_CLOUDS.png
 draft_source: manual_code_visual_review
-deep_status: reviewed_visual_and_code_volumetric_nebula
+deep_status: reviewed_visual_and_code_volumetric_nebula_preview_issue
 ```
 
 ## 视觉判断
@@ -90,3 +90,12 @@ Henyey-Greenstein phase function 用视线和光线夹角 `mu` 决定散射强�
 - 资源判断：没有模型资源；外部 2D 纹理是 blue noise 辅助输入，星云主体由程序密度生成。
 - 当前预览问题：白屏与历史 buffer、分 tile settle、blue noise 尺寸检测有关，单帧截图不可信。
 - 教学定位：放入“体积 raymarch / 星云云体 / 散射与透射 / 分帧高质量渲染”章节。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：本条目已完成视觉、源码与教学质量审计，可作为“有限 AABB 体积星云 + 散射积分 + 分 tile 累积”的高阶体积案例；本地预览白屏问题需继续保留在运行风险里。
+- 视觉定位：源站缩略图是粉紫、蓝白、暗红混合的电影感星云云体，主体不是 2D 背景贴图，也不是粒子星场；星点由空间 hash 嵌入云体，云形来自 gyroid/fbm 密度。
+- 技术定位：Buffer A 只存相机/分辨率/鼠标状态，Buffer B 才是主体渲染；`getCloudIntersection()` 限定 AABB，`clouds()` 构建密度，`mainRay()` 沿视线积分，`lightRay()` 沿太阳方向估计透光和阴影。
+- 预览定位：当前本地 render sample 是白屏，和源码视觉价值不一致；原因集中在 blue noise 尺寸检测、历史 Buffer B、分 tile settle 与首帧低质量路径。前端应优先展示源站缩略图并提示本地样本异常。
+- 练习建议：先关闭分 tile 复用，强制全屏低步数输出确认相机与 AABB；再打开/关闭 blue noise offset 对比 banding；最后调 `STEPS_PRIMARY`、phase function 和 `sigmaE` 观察厚云透光。

@@ -61,7 +61,7 @@
       "reviewed_code_preview_limited": 1,
       "reviewed_code_preview_limited_radiance_cascades_cubemap": 1,
       "reviewed_code_preview_limited_water_elemental": 1,
-      "reviewed_visual_and_code": 502,
+      "reviewed_visual_and_code": 499,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
       "reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep": 1,
@@ -72,6 +72,7 @@
       "reviewed_visual_and_code_2d_spiral_inversion_iteration_deep": 1,
       "reviewed_visual_and_code_3d_noise_flythrough_cc_by_nc_sa_deep": 1,
       "reviewed_visual_and_code_3d_to_pixel_art_crt_deep": 1,
+      "reviewed_visual_and_code_4d_clifford_torus_projection": 1,
       "reviewed_visual_and_code_abstract_vortex_restricted": 1,
       "reviewed_visual_and_code_alien_orb_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_analytic_2d_lighting": 1,
@@ -124,6 +125,7 @@
       "reviewed_visual_and_code_cinematic_timeline_sound_pass": 1,
       "reviewed_visual_and_code_cineshader_poster_sdf_spotlight_silhouette_deep": 1,
       "reviewed_visual_and_code_clickable_starfield_navigation": 1,
+      "reviewed_visual_and_code_cloth_gpgpu_point_raycast": 1,
       "reviewed_visual_and_code_cloudy_tunnel_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_codegolf_dust_volume_deep": 1,
       "reviewed_visual_and_code_codegolf_fungal_tunnel_density_deep": 1,
@@ -155,6 +157,7 @@
       "reviewed_visual_and_code_domain_warp_fbm_liquid_deep": 1,
       "reviewed_visual_and_code_doom_sector_engine": 1,
       "reviewed_visual_and_code_drwho_time_coordinates_deep": 1,
+      "reviewed_visual_and_code_dry_ice_2d_fluid_to_ground_fog": 1,
       "reviewed_visual_and_code_dynamical_flame_feedback": 1,
       "reviewed_visual_and_code_elephant_sdf_restricted_runtime_issue": 1,
       "reviewed_visual_and_code_elevated_coast_cc_by_nc_sa": 1,
@@ -436,7 +439,7 @@
       "reviewed_visual_and_code_volumetric_cloud_keyboard": 1,
       "reviewed_visual_and_code_volumetric_cloud_runtime": 1,
       "reviewed_visual_and_code_volumetric_clouds": 1,
-      "reviewed_visual_and_code_volumetric_nebula": 1,
+      "reviewed_visual_and_code_volumetric_nebula_preview_issue": 1,
       "reviewed_visual_and_code_volumetric_raymarch": 2,
       "reviewed_visual_and_code_voronoi_blocks_iq_restricted": 1,
       "reviewed_visual_and_code_voronoi_metrics_restricted_deep": 1,
@@ -507,7 +510,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 774
+        "count": 775
       },
       {
         "id": "path-tracing",

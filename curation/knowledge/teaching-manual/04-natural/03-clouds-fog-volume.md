@@ -98,7 +98,7 @@
 
 ### 星空、星云、行星与宇宙尺度（5）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览、技术实现/后处理/Bloom_Glow。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -1001,8 +1001,8 @@ d<阈值 后再积累密度，比全程固定步长积分更便宜。；用 pos+
 - 深读：[doc](../../../deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 进阶，优先级 92
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_volumetric_nebula）
-- 技术标签：星空、星云、行星与宇宙尺度、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、纹理采样、抗锯齿、fBM_多层噪声
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_volumetric_nebula_preview_issue）
+- 技术标签：星空、星云、行星与宇宙尺度、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、纹理采样、抗锯齿、Bloom_Glow
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -2025,7 +2025,7 @@ Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 案例，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、法线_阴影_AO、体积渲染、可完整预览
+- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、法线_阴影_AO、体积渲染、可完整预览、布料_软体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

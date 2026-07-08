@@ -6,8 +6,9 @@ name: Bubble rings
 author: tdhooper
 source_url: https://www.shadertoy.com/view/WdB3Dw
 local_folder: assets/love-top-1000/000328-WdB3Dw-Bubble_rings
+thumbnail: assets/love-top-1000/000328-WdB3Dw-Bubble_rings/thumbnail.jpg
 render_sample: artifacts/render-samples/WdB3Dw-Bubble_rings.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_4d_clifford_torus_projection
 ```
 
 ## 视觉判断
@@ -44,3 +45,12 @@ deep_status: reviewed_visual_and_code
 距离修正很关键。直接拿 4D torus 距离 march 会因为 stereographic 投影的尺度变化而失真，所以 `fixDistance` 用 `k` 对距离做非线性压缩和恢复；随后 `abs(d)-0.2` 把 torus 变成厚壁，`smax(d, length(p)-1.85, .2)` 再与球边界做平滑相交。这个组合让结构有球形外壳和内部缠绕的环带。
 
 渲染并不追求精确命中。循环只走 82 步，使用 `abs(distance)*0.8` 慢慢推进，同时每步根据距离接近程度累积青绿/紫色 glow，再按 ray length 和光谱调色变化颜色。它的亮点是“把 SDF 当半透明介质积累”，适合教学透明抽象形体：准确表面不是目标，穿过复杂拓扑时的近表面发光才是视觉核心。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：本条目已完成视觉、源码与教学质量审计，可作为“4D Clifford torus 反立体投影 + 半透明 glow 积累”的抽象几何案例进入教学手册。
+- 视觉定位：主视觉是彩虹透明拓扑泡泡环，不是真实流体泡环，也没有泡泡物理模拟；“Bubble”更像视觉比喻，分类时应优先进入抽象几何/高维投影。
+- 技术定位：`inverseStereographic()` 把 3D 采样点投到 4D，`fTorus()` 计算 Clifford torus 隐式距离，`fixDistance()` 用投影缩放因子修正 march 距离，`smax()` 把厚壁 torus 与球壳平滑相交。
+- 渲染定位：它故意不追求精确表面命中，而是用低步数 raymarch 穿过模型、按近表面距离累积 glow 和光谱颜色，因此“透明感”来自体积式累加而不是折射/反射材质。
+- 练习建议：去掉球形 `smax` 裁切观察纯 torus 投影；禁用 `fixDistance()` 看步长失真；把 glow 累积改成硬命中 shading，对比透明拓扑感如何消失。

@@ -6,8 +6,9 @@ name: curtain and ball
 author: archee
 source_url: https://www.shadertoy.com/view/MldXWX
 local_folder: assets/love-top-1000/000324-MldXWX-curtain_and_ball
+thumbnail: assets/love-top-1000/000324-MldXWX-curtain_and_ball/thumbnail.jpg
 render_sample: artifacts/render-samples/MldXWX-curtain_and_ball.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cloth_gpgpu_point_raycast
 ```
 
 ## 视觉判断
@@ -46,3 +47,12 @@ deep_status: reviewed_visual_and_code
 - 资源判断：没有模型、视频、musicstream、sound、volume 或 keyboard；一张 texture 主要用于布料/背景着色。物理状态全部来自反馈 buffer。
 - 当前预览状态：需要多帧 settle 后才体现球体压布和下垂；单帧截图可看默认构型，但不能代表碰撞时间过程。
 - 知识库用途：适合作为“Shadertoy cloth GPGPU”“位置/速度打包纹理”“弹簧布料 + 球碰撞”“无网格点云 raycast 布料”的案例。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：本条目已完成视觉、源码与教学质量审计，可作为“纹理状态布料模拟 + 无网格点云/raycast 渲染”的高阶 GPGPU 案例进入教学手册。
+- 视觉定位：源站缩略图展示成熟布料褶皱、球体接触和布面纹理；本地 render sample 更接近点云/体素阶段，能说明模拟状态已启动，但不代表最终稳定视觉。
+- 技术定位：Buffer A-D 复制同一套更新代码并串联，相当于一帧内多次 relaxation；纹理左半保存 `getpos()` 位置，右半保存 `getvel()` 速度，`edge()` 做弹簧和阻尼，`ballcollis()` 处理球体接触，Image 的 `raytrace_curtain_background_rail()` 搜索离射线最近的布点。
+- 学习边界：它不是网格三角布料渲染教材，而是 Shadertoy 约束下用纹理存状态、用线性过滤/点云近似连续布面的实验方案。工程迁移时应拆成“物理更新”和“布面重建/渲染”两层。
+- 练习建议：先单独显示位置/速度纹理，再减少 Buffer 链数量观察稳定性；禁用球碰撞看自然下垂；把 Image pass 的点云搜索替换为更简单的顶点可视化，理解模拟和渲染的耦合点。

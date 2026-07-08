@@ -87,10 +87,10 @@ const visualRules: Rule[] = [
   { path: 'visual.nature.water.caustics', signals: terms([['焦散|水光|caustic|caustics', 18]]) },
   { path: 'visual.nature.terrain.mountain-canyon', topicBoosts: ['water-terrain-nature'], signals: terms([['体素地形|voxel terrain|程序地形|地形|山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky|terrain', 32]]) },
   { path: 'visual.nature.terrain.desert-wasteland', signals: terms([['沙漠|荒原|desert|wasteland|dune', 18]]) },
-  { path: 'visual.nature.terrain.snow-ice', signals: terms([['Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|\\bice\\b|\\bicy\\b', 50]]) },
+  { path: 'visual.nature.terrain.snow-ice', signals: terms([['Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice surface|icy terrain|\\bicy\\b', 50]]) },
   { path: 'visual.nature.terrain.cave-rock-wall', signals: terms([['洞穴|岩壁|石壁|cave|rock wall|paroi|cliff', 16]]) },
   { path: 'visual.nature.sky-atmosphere.cloud-sea', topicBoosts: ['volumetric-clouds'], signals: terms([['月光星空体积云|月光云层|moonlit clouds?|starry night sky with moonlit clouds', 74], ['云层|云海|云雾|cloud|clouds|cloudy', 24]]) },
-  { path: 'visual.nature.sky-atmosphere.fog-mist', topicBoosts: ['volumetric-clouds'], signals: terms([['Chimera.s Breath|2D fluid smoke|smoke plume|彩色烟雾|烟雾流体|流体烟雾|plume', 96], ['雾|烟霾|薄雾|fog|mist|haze|smoke', 16]]) },
+  { path: 'visual.nature.sky-atmosphere.fog-mist', topicBoosts: ['volumetric-clouds'], signals: terms([['Dry ice 2|dry ice|干冰雾|贴地体积雾|ground fog|low fog|Chimera.s Breath|2D fluid smoke|smoke plume|彩色烟雾|烟雾流体|流体烟雾|plume', 96], ['雾|烟霾|薄雾|fog|mist|haze|smoke', 16]]) },
   { path: 'visual.nature.sky-atmosphere.sunset', signals: terms([['日出|日落|夕阳|sunset|sunrise|dawn|dusk', 18]]) },
   { path: 'visual.nature.sky-atmosphere.aurora', signals: terms([['极光|aurora', 28]]) },
   { path: 'visual.nature.sky-atmosphere.atmospheric-scattering', topicBoosts: ['volumetric-clouds'], signals: terms([['生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering', 82]]) },
@@ -107,6 +107,7 @@ const visualRules: Rule[] = [
   { path: 'visual.material-object.metal-pbr', topicBoosts: ['lighting-materials'], signals: terms([['PBR材质|材质球|Disney BRDF|\\bPBR\\b|\\bBRDF\\b|\\bGGX\\b|roughness|metallic|金属|金属感|metal|\\bgold\\b|\\bsilver\\b', 38]]) },
   { path: 'visual.material-object.wax-skin-sss', signals: terms([['Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质|\\bsss\\b', 74], ['蜡质|皮肤|次表面|skin|wax', 30]]) },
   { path: 'visual.material-object.liquid-slime-gel', signals: terms([['Goo|\\bgoo\\b|半透明黏液|黏液材质|soft goo|slime material', 118], ['水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|\\bslime\\b|\\bgel\\b|\\bliquid\\b|liquid toy', 82]]) },
+  { path: 'visual.material-object.fabric-cloth', signals: terms([['curtain and ball|cloth simulation|cloth GPGPU|fabric|curtain|布料|织物|布帘|帘布|软体布料|弹簧布料', 116]]) },
   { path: 'visual.material-object.mechanical-device', signals: terms([['超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|\\bcar\\b|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device', 54]]) },
   { path: 'visual.material-object.architecture-city-interior', signals: terms([['建筑|城市|室内|走廊|房间|拱门|柱子|architecture|\\bcity\\b|building|\\broom\\b|corridor|temple|castle|\\barch(?:es)?\\b|pillar', 38]]) },
   { path: 'visual.organic-character.human-face', signals: terms([['人物|人脸|人头|\\bhuman\\b|\\bperson\\b|\\bface\\b|\\bhead\\b|portrait|\\bgirl\\b|\\bboy\\b', 26]]) },
@@ -117,6 +118,7 @@ const visualRules: Rule[] = [
   { path: 'visual.abstract-pattern.kaleidoscope-mirror', signals: terms([['万花筒|镜像|kaleidoscope|mirror|symmetry', 18]]) },
   { path: 'visual.abstract-pattern.tiling-voronoi', topicBoosts: ['patterns-geometry'], signals: terms([['平铺|truchet|voronoi|tiling|tiles?|cellular|hex', 18]]) },
   { path: 'visual.abstract-pattern.geometry-array', topicBoosts: ['patterns-geometry'], signals: terms([['几何阵列|几何|geometry|lattice|grid|array|polyhedron|primitive', 14]]) },
+  { path: 'visual.abstract-pattern.topology-4d', topicBoosts: ['patterns-geometry'], signals: terms([['Bubble rings|Clifford torus|inverseStereographic|stereographic projection|4D torus|4D Clifford|高维几何|拓扑泡泡|反立体投影|克利福德环面', 116]]) },
   { path: 'visual.abstract-pattern.noise-texture', topicBoosts: ['procedural-noise'], signals: terms([['Satin Flow|single pass CFD|FFT Fluid|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|频域流体|FFT 频域|烟雾流场|纤维状流场|CFD|curvature-driven advection|fluid texture|dye field|self-advection|spectral fluid|frequency-domain fluid', 60], ['噪声纹理|程序纹理|noise texture|procedural texture|fbm|domain warp', 16], ['反应扩散|reaction.?diffusion', 22]]) },
   { path: 'visual.abstract-pattern.glow-neon-abstract', topicBoosts: ['space-energy'], signals: terms([['发光抽象|霓虹|glow|neon|abstract|orb|vortex', 15]]) },
   { path: 'visual.postprocess-media.blur-dof-bokeh', signals: terms([['模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field', 20]]) },
@@ -148,7 +150,7 @@ const techniqueRules: Rule[] = [
   { path: 'technique.rendering-material.normal-shadow-ao', topicBoosts: ['lighting-materials'], signals: terms([['normal|shadow|AO|ambient.?occlusion|法线|阴影|遮蔽', 12]]) },
   { path: 'technique.rendering-material.reflection-refraction-fresnel', topicBoosts: ['lighting-materials'], signals: terms([['reflection|refraction|fresnel|reflect|refract|反射|折射', 16]]) },
   { path: 'technique.rendering-material.pbr-brdf', topicBoosts: ['lighting-materials'], signals: terms([['PBR|BRDF|GGX|microfacet|roughness|metallic', 18]]) },
-  { path: 'technique.rendering-material.subsurface-scattering', signals: terms([['subsurface|SSS|translucency|次表面|透光|thickness', 18]]) },
+  { path: 'technique.rendering-material.subsurface-scattering', signals: terms([['subsurface|\\bSSS\\b|translucency|次表面|半透明材质|蜡质透光|皮肤透光|thickness', 18]]) },
   { path: 'technique.rendering-material.volumetric-rendering', topicBoosts: ['volumetric-clouds'], signals: terms([['volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射', 16]]) },
   { path: 'technique.rendering-material.path-tracing', topicBoosts: ['path-tracing'], signals: terms([['path.?trac|ray.?tracer|monte.?carlo|importance.?sampl|global illumination|路径追踪', 20]]) },
   { path: 'technique.postprocess.blur-gaussian-bokeh', topicBoosts: ['postprocessing'], signals: terms([['motion blur|gaussian blur|blur pass|post.?process[^。；\\n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；\\n]{0,30}模糊|散景|景深', 18]]) },
@@ -161,6 +163,7 @@ const techniqueRules: Rule[] = [
   { path: 'technique.state-simulation.feedback-buffer', topicBoosts: ['multi-pass-feedback'], signals: terms([['feedback|previous frame|self buffer|上一帧|反馈|texelFetch\\s*\\(\\s*iChannel0', 18]]) },
   { path: 'technique.state-simulation.temporal-accumulation', topicBoosts: ['multi-pass-feedback'], signals: terms([['temporal|accumulat|reproject|history buffer|时间累积|历史缓冲', 16]]) },
   { path: 'technique.state-simulation.fluid', topicBoosts: ['simulation-fluid'], signals: terms([['fluid|advection|velocity|pressure|navier|流体|速度场|压力场', 18]]) },
+  { path: 'technique.state-simulation.cloth-softbody', topicBoosts: ['simulation-fluid'], signals: terms([['cloth|fabric|curtain|spring cloth|softbody|soft body|布料|织物|布帘|弹簧布料|软体', 24]]) },
   { path: 'technique.state-simulation.particles', topicBoosts: ['simulation-fluid'], signals: terms([['particle|particles|粒子', 16]]) },
   { path: 'technique.state-simulation.reaction-diffusion', topicBoosts: ['simulation-fluid'], signals: terms([['reaction.?diffusion|反应扩散', 20]]) },
   { path: 'technique.state-simulation.cellular-automata', topicBoosts: ['simulation-fluid'], signals: terms([['cellular automata|game of life|元胞自动机|life board', 20]]) },
@@ -299,6 +302,20 @@ function feedbackMarkedNegative(text: string): boolean {
   ].some((pattern) => pattern.test(text));
 }
 
+function keyboardMarkedNegative(text: string): boolean {
+  return [
+    /(?:没有|无|不依赖|不使用|无需|without|no)[^。；\n]{0,80}(?:keyboard|键盘)/i,
+    /(?:keyboard|键盘)[^。；\n]{0,80}(?:没有|无|不依赖|不使用|无需)/i,
+  ].some((pattern) => pattern.test(text));
+}
+
+function mouseMarkedNegative(text: string): boolean {
+  return [
+    /(?:没有|无|不依赖|不使用|无需|without|no)[^。；\n]{0,80}(?:mouse|iMouse|鼠标)/i,
+    /(?:mouse|iMouse|鼠标)[^。；\n]{0,80}(?:没有|无|不依赖|不使用|无需)/i,
+  ].some((pattern) => pattern.test(text));
+}
+
 function labelFor(nodeByPath: Map<string, FlatNode>, path: string): string {
   return nodeByPath.get(path)?.label_path ?? path;
 }
@@ -399,6 +416,19 @@ function scoreRule(rule: Rule, record: KnowledgeRecord, haystack: string, includ
     return { path: rule.path, score: 0, matched_terms: [] };
   }
   if (
+    rule.path === 'technique.media-input.keyboard'
+    && (record.input_types?.keyboard ?? 0) === 0
+    && keyboardMarkedNegative(haystack)
+  ) {
+    return { path: rule.path, score: 0, matched_terms: [] };
+  }
+  if (
+    rule.path === 'technique.media-input.mouse'
+    && mouseMarkedNegative(haystack)
+  ) {
+    return { path: rule.path, score: 0, matched_terms: [] };
+  }
+  if (
     rule.path === 'technique.state-simulation.feedback-buffer'
     && !(record.topics ?? []).includes('multi-pass-feedback')
     && feedbackMarkedNegative(haystack)
@@ -489,6 +519,8 @@ function runtimePaths(record: KnowledgeRecord, haystack: string): string[] {
   const inputTypes = record.input_types ?? {};
   const passTypes = record.pass_types ?? {};
   const preview = record.preview_capability ?? '';
+  const hasKeyboard = (inputTypes.keyboard ?? 0) > 0 || (/keyboard|键盘/i.test(haystack) && !keyboardMarkedNegative(haystack));
+  const hasMouse = /iMouse|mouse|鼠标/i.test(haystack) && !mouseMarkedNegative(haystack);
 
   if (preview === 'complete') paths.add('technique.runtime.complete-preview');
   if (preview === 'visual-only') paths.add('technique.runtime.visual-only');
@@ -501,7 +533,7 @@ function runtimePaths(record: KnowledgeRecord, haystack: string): string[] {
     paths.add('technique.runtime.audio-dependent');
   }
   if ((inputTypes.mic ?? 0) > 0 || (inputTypes.webcam ?? 0) > 0) paths.add('technique.runtime.permission-input');
-  if ((inputTypes.keyboard ?? 0) > 0 || /iMouse|mouse|keyboard|键盘|鼠标/i.test(haystack)) paths.add('technique.runtime.keyboard-mouse');
+  if (hasKeyboard || hasMouse) paths.add('technique.runtime.keyboard-mouse');
   if ((inputTypes.volume ?? 0) > 0 || /sampler3D|体积资源/i.test(haystack)) paths.add('technique.runtime.volume-resource');
 
   return [...paths].sort();

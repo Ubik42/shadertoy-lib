@@ -74,6 +74,7 @@
             { "id": "metal-pbr", "label": "金属_PBR 材质" },
             { "id": "wax-skin-sss", "label": "蜡质_皮肤_次表面散射" },
             { "id": "liquid-slime-gel", "label": "液体_黏液_凝胶" },
+            { "id": "fabric-cloth", "label": "布料_织物_软体" },
             { "id": "mechanical-device", "label": "机械_装置_显示设备" },
             { "id": "architecture-city-interior", "label": "建筑_城市_室内" }
           ]
@@ -96,6 +97,7 @@
             { "id": "kaleidoscope-mirror", "label": "万花筒_镜像" },
             { "id": "tiling-voronoi", "label": "平铺_Truchet_Voronoi" },
             { "id": "geometry-array", "label": "几何阵列" },
+            { "id": "topology-4d", "label": "拓扑_高维几何" },
             { "id": "noise-texture", "label": "噪声纹理" },
             { "id": "glow-neon-abstract", "label": "发光抽象_霓虹" }
           ]
@@ -185,6 +187,7 @@
             { "id": "feedback-buffer", "label": "反馈 Buffer" },
             { "id": "temporal-accumulation", "label": "时间累积" },
             { "id": "fluid", "label": "流体模拟" },
+            { "id": "cloth-softbody", "label": "布料_软体模拟" },
             { "id": "particles", "label": "粒子系统" },
             { "id": "reaction-diffusion", "label": "反应扩散" },
             { "id": "cellular-automata", "label": "元胞自动机" }

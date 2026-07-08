@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T11:34:30.659Z",
+  "generated_at": "2026-07-08T11:40:46.414Z",
   "source": {
     "learning_map": "curation/knowledge/generated/shader-learning-map.json",
     "shader_index": "curation/knowledge/generated/shader-index.json",
@@ -24,7 +24,7 @@
     "render_available": 663,
     "complete_preview": 914,
     "preview_gap": 86,
-    "preview_issue": 30,
+    "preview_issue": 31,
     "missing_media": 0
   },
   "entry": "curation/knowledge/teaching-manual/README.md",

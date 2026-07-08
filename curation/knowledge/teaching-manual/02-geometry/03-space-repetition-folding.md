@@ -70,7 +70,7 @@
 | 技术实现/几何生成/SDF_Raymarching | 86 |
 | 技术实现/程序信号/分形_空间折叠 | 77 |
 | 技术实现/渲染与材质/法线_阴影_AO | 65 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 45 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 46 |
 | 技术实现/渲染与材质/体积渲染 | 36 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 33 |
 | 技术实现/程序信号/Hash_随机 | 27 |
@@ -882,7 +882,7 @@ Gyroid 可作为距离扰动，也可作为发光/星芒/vein mask 多处复用�
 
 **对照阅读**
 
-#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#28 fractal pyramid / 短小的分形 raymarch shader、#135 Bubble rings / 用 stereographic projection 渲染 4...
+#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#135 Bubble rings / 用 stereographic projection 渲染 4...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#28 fractal pyramid / 短小的分形 raymarch shader
 
 **边界与注意**
 
@@ -1944,7 +1944,7 @@ SDF box 经过旋转、重复和对称排列，可以形成复杂纹样。；mod
 
 **对照阅读**
 
-#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...
+#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#135 Bubble rings / 用 stereographic projection 渲染 4...、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
 
 **边界与注意**
 
@@ -3054,8 +3054,8 @@ Common 里提供几个工具：pal 是 IQ 风格余弦调色板，thc/ths 是 ta
 - 深读：[doc](../../../deep-generated/shaders/WdB3Dw-Bubble_rings.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 87
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、火焰、极光、闪电、等离子与能量线、解析几何求交、SDF_Raymarching、Bloom_Glow、体积渲染、可完整预览
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_4d_clifford_torus_projection）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、火焰、极光、闪电、等离子与能量线、解析几何求交、SDF_Raymarching、Bloom_Glow、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -3078,7 +3078,7 @@ Common 里提供几个工具：pal 是 IQ 风格余弦调色板，thc/ths 是 ta
 
 **对照阅读**
 
-#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#873 Flying into digital tunnel / 清楚的程序化数字隧道、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#372 Shaderdough fairy / 二十面体折叠和扭曲生成的霓虹抽象体
+#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#873 Flying into digital tunnel / 清楚的程序化数字隧道、#372 Shaderdough fairy / 二十面体折叠和扭曲生成的霓虹抽象体
 
 **边界与注意**
 
