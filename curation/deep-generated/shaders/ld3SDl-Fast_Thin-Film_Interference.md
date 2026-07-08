@@ -34,3 +34,17 @@ shader 用 `sdf` raymarch 一个被噪声扰动的泡状体，`calcNormal` 求�
 
 - 依赖 cubemap 和膜厚纹理。
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
+
+## 二次复查记录
+
+这条应作为“光学材质近似 / 薄膜干涉”的重点教学案例。它的彩虹不是后期 hue shift，而是把可见光离散成 6 个 wavelength sample：`wavelengths0 = 1.0, 0.8, 0.6` 与 `wavelengths1 = 0.4, 0.2, 0.0`，分别计算波长相关 IOR、反射强度、折射方向，最后重采样回 RGB。这个结构能让读者理解为什么薄膜彩色会随视角、法线和背景变化。
+
+不过它也是性能优先的近似。`iorCurve` 当前只是 identity，`attenuation` 用膜厚、波长和 `dot(normal, rd)` 的 cosine 生成干涉条纹，并不是完整物理相位公式。泡泡形体也只是半径 3.5 的球加少量 3D noise warp，膜厚来自 `fancyCube(iChannel1, normal, ...)` 的法线方向纹理采样。也就是说，视觉可信度主要来自“多波长采样 + cubemap 背景 + 膜厚纹理”，不是复杂几何。
+
+教学手册里应把它放在 Fresnel/refraction 之后。先学会反射和折射方向，再看这条如何把 RGB 拆成多个光谱样本，并用 `resampleColor` 折回显示器 RGB。`REFLECTANCE_ONLY` 开关也值得强调，它是调试复杂材质时隔离反射/透射贡献的好习惯。
+
+## 后续复查重点
+
+- 标签建议：薄膜干涉、色散、Fresnel、cubemap 反射折射、多波长采样、膜厚纹理。
+- 教学中应注明这是 fast approximation，适合实时 shader，不是完整光学模拟。
+- 可与普通玻璃、彩虹油膜、soap bubble、chromatic aberration 案例互相索引。

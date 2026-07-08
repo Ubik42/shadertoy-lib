@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:02:14.883Z",
+  "generated_at": "2026-07-08T04:05:38.289Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -28444,6 +28444,7 @@
         ],
         "topics": [
           "raymarching-sdf",
+          "lighting-materials",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -28525,14 +28526,16 @@
           "topic:raymarching-sdf",
           "input:texture",
           "topic:texture-media",
+          "noise|simplex|perlin|value noise|噪声",
+          "topic:procedural-noise",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "RGB shift|chromatic|色散|色差",
           "subsurface|SSS|translucency|次表面|透光|thickness",
-          "segment|bezier|curve|line distance|线段距离|曲线",
-          "noise|simplex|perlin|value noise|噪声"
+          "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
           "raymarching-sdf",
+          "procedural-noise",
           "lighting-materials",
           "texture-media",
           "optimization-code-golf"
@@ -28609,11 +28612,13 @@
           "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "fractal-folding",
           "volumetric-clouds",
-          "lighting-materials"
+          "lighting-materials",
+          "optimization-code-golf"
         ],
         "shadertoy_tags": [
           "3d",
@@ -28807,7 +28812,8 @@
           "patterns-geometry",
           "interaction-game-ui",
           "texture-media",
-          "optimization-code-golf"
+          "optimization-code-golf",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "2d"
@@ -29261,16 +29267,18 @@
           "能量|激光|等离子|闪电|火焰|energy|laser|plasma|lightning|electric|fire|flame|lava",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
+          "topic:volumetric-clouds",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
-          "noise|simplex|perlin|value noise|噪声",
-          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
+          "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
+          "volumetric-clouds",
           "space-energy",
           "visual-composition"
         ],

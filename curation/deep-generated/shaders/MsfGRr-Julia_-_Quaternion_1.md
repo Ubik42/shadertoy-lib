@@ -34,3 +34,17 @@ deep_status: reviewed_visual_and_code_restricted
 
 - 源码明确限制托管、展示、分发、商业/非商业项目使用、NFT 和 AI 训练；本条仅作为个人理解资料，不作为训练候选。
 - 静帧不能体现 quaternion 参数随时间变化的结构演化。
+
+## 二次复查记录
+
+这条应放在“高阶分形距离估计 / 四元数 Julia”的核心位置。它和普通 SDF 的根本区别是：距离不是由几何 primitive 组合出来的，而是由四元数迭代 `z = z^2 + c` 的逃逸行为估计出来。`map` 同时传播导数长度 `md2`，最后用 `0.25 * sqrt(mz2/md2) * log(mz2)` 得到可用于 sphere tracing 的距离估计。
+
+源码保留了四种 normal 计算方法，当前选择 `METHOD 3`，也就是优化后的 Green function 解析梯度。它不对距离场做六次采样差分，而是在迭代过程中传播 Jacobian 的三行，最后把导数投到 `z` 上得到法线方向。这一点非常适合教学：复杂分形表面如果只用数值差分，噪声和成本都会高；解析梯度让金属感高光稳定很多。
+
+orbit trap 在这里也不是装饰。循环记录 `trap = min(trap, vec4(abs(z.xyz), dot(z,z)))`，后续用 `tra.w` 做 ambient occlusion 近似，也可以扩展为材质变化。学习者应把它看成“迭代过程中的历史特征”，而不是普通世界坐标噪声。
+
+## 后续复查重点
+
+- 标签建议：受限源码、四元数 Julia、距离估计、Green function 法线、orbit trap、解析梯度。
+- 授权处理：只保留来源链接和文字分析，不进入源码模板、训练集或可复用片段库。
+- 教学中可与 Mandelbulb、Menger sponge、折叠分形并列，突出“迭代公式不同，距离估计策略也不同”。

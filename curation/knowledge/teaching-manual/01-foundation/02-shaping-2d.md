@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 17，二次审计候选 15
+- 整理质量：初次深读 58，二次复查 20，二次审计候选 15
 
 高频辅助技术：
 
@@ -778,7 +778,7 @@ Favela 是一个“六边形网格里的等距城市生成器”。它没有真�
 
 **对照阅读**
 
-#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
+#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader
 
 **边界与注意**
 
@@ -854,7 +854,7 @@ Favela 是一个“六边形网格里的等距城市生成器”。它没有真�
 
 **对照阅读**
 
-#694 Favela / “六边形网格里的等距城市生成器”、#110 Triangle Grid Contouring / 三角网格等值线绘制实验、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#344 Isoline triangle / fwidth 等值线三角图案 shader
+#694 Favela / “六边形网格里的等距城市生成器”、#110 Triangle Grid Contouring / 三角网格等值线绘制实验、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习
 
 **边界与注意**
 
@@ -1195,7 +1195,7 @@ x/(1+abs(x)) 是便宜稳定的软限幅函数，适合把激烈函数压回可�
 
 **对照阅读**
 
-#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#110 Triangle Grid Contouring / 三角网格等值线绘制实验、#694 Favela / “六边形网格里的等距城市生成器”、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例
+#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#110 Triangle Grid Contouring / 三角网格等值线绘制实验、#694 Favela / “六边形网格里的等距城市生成器”
 
 **边界与注意**
 
@@ -1271,7 +1271,7 @@ sin(k * scalarField) 的零交叉可以快速生成等值线。；fwidth 是屏�
 
 **对照阅读**
 
-#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#694 Favela / “六边形网格里的等距城市生成器”、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习
+#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#694 Favela / “六边形网格里的等距城市生成器”、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader
 
 **边界与注意**
 
@@ -1398,7 +1398,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 - 深读：[doc](../../../deep-generated/shaders/4ccfRn-Weird_Truchet_New_Keyboard.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、键盘、抗锯齿、Hash_随机、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1422,7 +1422,7 @@ Truchet tile 不必只画弧线；用 SDF box/切口组合也能产生很强的�
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#694 Favela / “六边形网格里的等距城市生成器”、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#694 Favela / “六边形网格里的等距城市生成器”、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市
 
 **边界与注意**
 
@@ -1573,7 +1573,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 
 **对照阅读**
 
-#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#694 Favela / “六边形网格里的等距城市生成器”、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#738 Time Coordinates / Doctor Who 风格的时间坐标线框 shader
+#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#694 Favela / “六边形网格里的等距城市生成器”、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习
 
 **边界与注意**
 
@@ -1762,7 +1762,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader、#930 2D SDF Toy / 2D SDF 调试与教学 shader
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader
 
 **边界与注意**
 
@@ -2065,7 +2065,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#110 Triangle Grid Contouring / 三角网格等值线绘制实验、#442 Ring Twister / 完全 2D 的扭转环带 shader
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#110 Triangle Grid Contouring / 三角网格等值线绘制实验
 
 **边界与注意**
 
@@ -2117,7 +2117,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 - 深读：[doc](../../../deep-generated/shaders/Xs2GDd-_SH2014_Cellular.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、抗锯齿、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2154,7 +2154,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 - 深读：[doc](../../../deep-generated/shaders/7tyyDy-Supah_frosted_glass.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、Shader 内应用、小游戏、GUI 与文字系统、解析几何求交、SDF_Raymarching、Blur_Gaussian_Bokeh、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

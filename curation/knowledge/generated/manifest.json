@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 626
+        "count": 627
       },
       {
         "id": "raymarching-sdf",
@@ -427,7 +427,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 550
+        "count": 551
       },
       {
         "id": "fractal-folding",
@@ -437,7 +437,7 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 415
+        "count": 416
       },
       {
         "id": "water-terrain-nature",
@@ -447,7 +447,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 760
+        "count": 761
       },
       {
         "id": "path-tracing",
@@ -497,12 +497,12 @@
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 145
+        "count": 146
       },
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 682
+        "count": 683
       }
     ],
     "pass_types": [

@@ -34,3 +34,17 @@ deep_status: reviewed_visual_and_code
 
 - 源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。
 - 视觉重点是装饰性图案，没有物理光照、材质或空间结构。
+
+## 二次复查记录
+
+这条应放进“Truchet / tile grammar / 坐标变换”的图案章节。`pattern` 先在普通二维平面里完成 tile 语法：按 cell id hash 随机旋转、选择拼块类型，再用 box SDF、abs 外扩和切口组合出 L 形通道、短杠、方块和黑色描边。函数返回两个距离，一个用于填充，一个用于外轮廓，说明复杂图案最好保留结构化距离，而不是直接返回颜色。
+
+主函数的关键是 log-polar 变换。普通 `uv` 先旋转，再变成 `vec2(log(length(uv)), atan(uv.y, uv.x)*6/PI2)`；原本平铺的 tile 因此被卷成向中心收束的螺旋隧道。后面四层 scale 叠加并沿 `uv.x` 随时间漂移，让同一个 tile grammar 产生纵深运动。
+
+这条的教学价值在于把“局部图案设计”和“全局坐标变换”分开。学习者可以先在平面中调清楚 Truchet tile，再套 log-polar 得到完全不同的构图。它也说明 fwidth 抗锯齿对高对比黑边图案很关键。
+
+## 后续复查重点
+
+- 标签建议：CC BY-NC-SA、Truchet tile、log-polar、SDF 描边、图案语法、多层缩放。
+- 教学中可把 `pattern` 与主函数坐标变换分成两个小节。
+- 可与 tunnel shader、kaleidoscope、polar repeat 放在同一坐标变换谱系里。

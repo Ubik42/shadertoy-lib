@@ -61,7 +61,7 @@
 | #438 Portal 1 / 把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起来的 portal shader。它先渲染荒漠地形与天空，再用门框反射和屏幕空间递归映射制造 Escher 式无限嵌套。 | [doc](../../../deep-generated/shaders/tl3GW2-Portal_1.md) |
 | #789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本 | 已深读，建议二次审计（reviewed_visual_and_code_alien_orb_cc_by_nc_sa） | 一个高质量 gyroid 形体展示样本。它把薄壳球、gyroid 花纹、中心点光、地面闪点、近似体积星芒和红色 SSS 结合在一个单 pass 中，适合学习“数学形体如何包装成强视觉对象”。 | [doc](../../../deep-generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md) |
 | #617 Lindenmayer Systems / 2D L-system 分形树 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码遍历分支规则，用旋转/平移矩阵把采样点映射到每一级枝条局部空间，再以 capped cylinder 距离场画出树干和枝条。适合学习… | [doc](../../../deep-generated/shaders/XtyGzh-Lindenmayer_Systems.md) |
-| #322 Julia - Quaternion 1 / 四元数 Julia 集 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | 一个四元数 Julia 集 raymarch shader。它用四元数迭代和距离估计生成三维分形，并用 Green function 梯度计算解析法线，再通过 orbit trap、软阴影和高光塑造金属雕塑质感。 | [doc](../../../deep-generated/shaders/MsfGRr-Julia_-_Quaternion_1.md) |
+| #434 Plants growing from nowhere / 用 log-spherical 映射生成螺旋植物的单 pass... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个用 log-spherical 映射生成螺旋植物的单 pass raymarch shader。它把局部花瓣 SDF 放进对数极坐标重复域中，让叶片/花瓣沿空间螺旋自然生长出来。 | [doc](../../../deep-generated/shaders/cdVXDK-Plants_growing_from_nowhere.md) |
 
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 41，二次审计候选 46
+- 整理质量：初次深读 92，二次复查 42，二次审计候选 46
 
 高频辅助技术：
 
@@ -1021,7 +1021,7 @@ fract 空间折叠加 p *= s/dot(p,p) 是 Apollonian 类分形的核心套路。
 - 深读：[doc](../../../deep-generated/shaders/MsfGRr-Julia_-_Quaternion_1.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 进阶，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted）
 - 技术标签：法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1045,7 +1045,7 @@ fract 空间折叠加 p *= s/dot(p,p) 是 Apollonian 类分形的核心套路。
 
 **对照阅读**
 
-#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#318 Monster / 受限授权的有机分形角色/雕塑 shader、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...
+#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#205 Apollonian / 经典 Apollonian/Kleinian 分形 rayma...
 
 **边界与注意**
 
@@ -1575,7 +1575,7 @@ Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；�
 
 **对照阅读**
 
-#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#205 Apollonian / 经典 Apollonian/Kleinian 分形 rayma...、#695 Rhodium Fractalscape / 分形结构或迭代形体效果
+#322 Julia - Quaternion 1 / 四元数 Julia 集 raymarch shader、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#205 Apollonian / 经典 Apollonian/Kleinian 分形 rayma...
 
 **边界与注意**
 

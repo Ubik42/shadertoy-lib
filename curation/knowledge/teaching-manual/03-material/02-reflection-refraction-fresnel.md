@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 23，二次审计候选 29
+- 整理质量：初次深读 40，二次复查 24，二次审计候选 29
 
 高频辅助技术：
 
@@ -564,7 +564,7 @@ Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF 
 - 深读：[doc](../../../deep-generated/shaders/ld3SDl-Fast_Thin-Film_Interference.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 进阶，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、Cubemap、纹理采样、色散_RGB Shift、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input cubemap 1，texture 1；预览 完整可预览
 
@@ -588,7 +588,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 
 **对照阅读**
 
-#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#459 Shuffle box / 透明盒体色散实验、#932 A lonely diamond... / raymarch 透明钻石 shader、#307 [SH18] The Eye / 程序化眼部特写
+#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#459 Shuffle box / 透明盒体色散实验、#307 [SH18] The Eye / 程序化眼部特写、#668 Crystal Drops / 多 pass 透明液滴光学 shader
 
 **边界与注意**
 

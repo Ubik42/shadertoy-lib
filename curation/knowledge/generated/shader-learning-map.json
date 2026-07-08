@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:02:15.606Z",
+  "generated_at": "2026-07-08T04:05:38.988Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -43264,6 +43264,7 @@
       "likes": 216,
       "topics": [
         "raymarching-sdf",
+        "lighting-materials",
         "visual-composition"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",
@@ -43350,9 +43351,19 @@
             "reason": "技术是 2D SDF/线段距离"
           },
           {
+            "chapter": "material.normals-shadows-ao",
+            "score": 10,
+            "reason": "光照材质 topic"
+          },
+          {
             "chapter": "composition.style-illustration",
             "score": 8,
             "reason": "构图风格 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
           },
           {
             "chapter": "geometry.ray-setup-intersections",
@@ -43379,6 +43390,7 @@
       "likes": 214,
       "topics": [
         "raymarching-sdf",
+        "procedural-noise",
         "lighting-materials",
         "texture-media",
         "optimization-code-golf"
@@ -43433,6 +43445,21 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
@@ -43476,21 +43503,6 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "composition.performance-codegolf",
-            "score": 18,
-            "reason": "性能/短代码 topic"
-          },
-          {
-            "chapter": "composition.performance-codegolf",
-            "score": 14,
-            "reason": "文本强调性能/短代码"
           }
         ],
         "manual_reasons": [
@@ -43511,11 +43523,13 @@
       "document_path": "curation/deep-generated/shaders/MsfGRr-Julia_-_Quaternion_1.md",
       "likes": 214,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "fractal-folding",
         "volumetric-clouds",
-        "lighting-materials"
+        "lighting-materials",
+        "optimization-code-golf"
       ],
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
@@ -43870,7 +43884,8 @@
         "patterns-geometry",
         "interaction-game-ui",
         "texture-media",
-        "optimization-code-golf"
+        "optimization-code-golf",
+        "visual-composition"
       ],
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
@@ -43956,6 +43971,16 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "composition.style-illustration",
+            "score": 8,
+            "reason": "构图风格 topic"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 22,
+            "reason": "文本强调风格化"
+          },
+          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
@@ -43964,16 +43989,6 @@
             "chapter": "material.postprocess-color",
             "score": 15,
             "reason": "技术是后处理"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 22,
-            "reason": "文本强调风格化"
-          },
-          {
-            "chapter": "composition.performance-codegolf",
-            "score": 18,
-            "reason": "性能/短代码 topic"
           }
         ],
         "manual_reasons": [
@@ -44543,6 +44558,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "volumetric-clouds",
         "space-energy",
         "visual-composition"
       ],
@@ -44616,6 +44632,21 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
@@ -44627,28 +44658,13 @@
           },
           {
             "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
             "score": 8,
             "reason": "能量效果 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 20,
-            "reason": "主分类是能量/等离子"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 14,
-            "reason": "文本强调发光能量"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
           }
         ],
         "manual_reasons": [

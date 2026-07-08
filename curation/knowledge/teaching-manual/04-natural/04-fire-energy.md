@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：初次深读 39，二次复查 20，二次审计候选 36
+- 整理质量：初次深读 39，二次复查 21，二次审计候选 37
 
 高频辅助技术：
 
@@ -954,7 +954,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 - 深读：[doc](../../../deep-generated/shaders/lsf3RH-Ball_Of_Fire.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、坐标系统、时间驱动与调色、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1468,7 +1468,7 @@ vec2(length(p.xy)-R, p.z) 是 torus 类 SDF 的核心截面变换。；对截面
 
 **对照阅读**
 
-#299 Chain Spell / 魔法链环 raymarch 草图、#882 Promethean / 无状态体积火焰/粒子感 shader、#181 Campfire at night / 高完成度的夜间篝火 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader
+#299 Chain Spell / 魔法链环 raymarch 草图、#882 Promethean / 无状态体积火焰/粒子感 shader、#330 Ball Of Fire / 紧凑的程序火球/日冕 shader、#181 Campfire at night / 高完成度的夜间篝火 shader
 
 **边界与注意**
 
