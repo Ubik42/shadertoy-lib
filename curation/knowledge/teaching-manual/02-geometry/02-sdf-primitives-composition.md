@@ -59,9 +59,9 @@
 | #774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本 | 已深读，建议二次审计（reviewed_visual_and_code_truchet_brdf） | Extruded Bauhaus Truchet Pattern 是一个完整的程序材质/几何构图样本：先在 2D cell 中生成 Bauhaus/Truchet 距离场，再挤出成有厚度的 3D tile，最后用 tri-planar t… | [doc](../../../deep-generated/shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md) |
 | #924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre... | 已深读，建议二次审计（reviewed_visual_and_code_split4_greeble_cc_by_nc_sa） | 一个用 Split4 shape grammar 生成科幻 greeble 的战壕飞行 shader。它把矩形 tile 随机切成 4 个子块并局部递归，挤出为不同高度的科技细节，再用 raymarch、分析阴影、AO、星空和激光做成死亡… | [doc](../../../deep-generated/shaders/4tXcRl-Simple_Greeble_-_Split4.md) |
 | #756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... | 已深读，建议二次审计（reviewed_visual_and_code_mit） | 一个用解析二次 Bezier 距离函数构造三维有机曲线的 raymarch shader。它把曲线最近点、连续段生成、曲线表面 UV、纹理位移、法线、阴影和 AO 放在一个单 pass 里，是学习“程序曲线变成可渲染 SDF”的高价值样本。 | [doc](../../../deep-generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md) |
-| #744 Flying Centipede / 单 pass 程序生物 shader | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 21 个身体节段，再用 SDF/capped cylinder 组合出腿、触须、甲壳和有机组织。视觉上是暗色飞行蜈蚣，技术上是“沿参数曲线复制局… | [doc](../../../deep-generated/shaders/ttlGR4-Flying_Centipede.md) |
 | #866 Abandoned Construction / 程序化 herringbone 建筑场景 shader | 已深读，建议二次审计（reviewed_visual_and_code_procedural_grid） | 程序化 herringbone 建筑场景 shader。它先在二维 skewed grid 中构造 3x2 砖块人字纹，再用高度图挤出成三维砌块，并结合路径挖空、砂石材质、软阴影、AO、天空云层和体积尘雾，形成穿越废弃建筑的动态镜头。 | [doc](../../../deep-generated/shaders/wdVGD3-Abandoned_Construction.md) |
 | #962 Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验 | 已深读，建议二次审计（reviewed_visual_and_code_blobby_sdf_reflections） | 一个软融合 RGB SDF 球体的 raymarch 光照实验。它在重复 cell 中放置三颗随时间振荡的彩色球，用 soft-min 融合成 blobby 形体，并叠加 GGX/Fresnel、cone trace AO、雾和多次镜面反… | [doc](../../../deep-generated/shaders/MlSXzG-Are_Gee_Be.md) |
+| #783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar... | 已深读，建议二次审计（reviewed_visual_and_code_commented_tile_dna_raymarch_deep） | GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景。它用 mod 重复圆角盒生成厚地砖，用高度相关旋转生成双螺旋 DNA，再通过路径相机、鱼眼投影、AO、cubemap 环境反… | [doc](../../../deep-generated/shaders/Mt33W2-GCLH_Commented_.md) |
 
 本章学习目标：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 69，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 70，二次审计候选 46
 
 高频辅助技术：
 
@@ -811,7 +811,7 @@ Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景。它把角色建�
 - 深读：[doc](../../../deep-generated/shaders/ttlGR4-Flying_Centipede.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_texture_input）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_texture_input）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、PBR、BRDF、粗糙度与金属度、半透明、次表面散射与有机材质、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、2D SDF 图形、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -911,7 +911,7 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 
 **对照阅读**
 
-#484 tardigrade / 多 pass 的程序化水熊虫模型、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader
+#484 tardigrade / 多 pass 的程序化水熊虫模型、#744 Flying Centipede / 单 pass 程序生物 shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景
 
 **边界与注意**
 
@@ -949,7 +949,7 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 
 **对照阅读**
 
-#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#744 Flying Centipede / 单 pass 程序生物 shader、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景
+#744 Flying Centipede / 单 pass 程序生物 shader、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景
 
 **边界与注意**
 
@@ -987,7 +987,7 @@ Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄影感”的高�
 
 **对照阅读**
 
-#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景
+#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#744 Flying Centipede / 单 pass 程序生物 shader
 
 **边界与注意**
 
@@ -1632,7 +1632,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#708 Mike / 高质量的 SDF 角色建模案例、#195 ED-209 / 用 SDF 手工建模的 ED-209 机器人 shader、#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader、#370 Insect / 固定输入纹理驱动的程序化昆虫动画
+#708 Mike / 高质量的 SDF 角色建模案例、#195 ED-209 / 用 SDF 手工建模的 ED-209 机器人 shader、#744 Flying Centipede / 单 pass 程序生物 shader、#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader
 
 **边界与注意**
 
@@ -1855,7 +1855,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 
 **对照阅读**
 
-#170 Fish swimming / 用骨架式 SDF 建模的游鱼 shader、#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#847 Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景
+#170 Fish swimming / 用骨架式 SDF 建模的游鱼 shader、#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#744 Flying Centipede / 单 pass 程序生物 shader
 
 **边界与注意**
 
@@ -1892,7 +1892,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 
 **对照阅读**
 
-#185 Dolphin / 无模型的程序化海豚 shader、#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列
+#185 Dolphin / 无模型的程序化海豚 shader、#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader、#744 Flying Centipede / 单 pass 程序生物 shader、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...
 
 **边界与注意**
 
@@ -2231,7 +2231,7 @@ Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 
 
 **对照阅读**
 
-#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#639 Bacterium / 显微镜风格 SDF 细菌场景
+#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#744 Flying Centipede / 单 pass 程序生物 shader、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...
 
 **边界与注意**
 
@@ -3479,7 +3479,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#847 Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景、#924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...、#708 Mike / 高质量的 SDF 角色建模案例
+#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#744 Flying Centipede / 单 pass 程序生物 shader、#847 Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景、#924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...
 
 **边界与注意**
 

@@ -78,6 +78,14 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 - 画出 `path -> segment basis -> body/leg -> lighting` 的结构图，作为程序生物建模参考。
 - 若后续索引用于生成 shader，应把关键词侧重在 segmented creature / insect SDF / fake SSS，而不是泛泛的 raymarch。
 
+## 二次复查记录
+
+这条适合放在“程序生物：路径骨架、局部坐标与重复部件”的进阶章节。它的复杂度不是来自 mesh，而是来自一条随时间摆动的 `path()` 脊柱，以及沿脊柱重复放置的 body segment 和 leg SDF。学习时要先把它看成“曲线骨架上的多段局部坐标系”，再看每个局部坐标系里如何拼出虫身、足、壳和细节。
+
+`de()` 的优化思路很值得记录。源码先沿路径寻找离当前采样点最近的 segment 参数，然后只评估最近的两个 body 段，而不是把 21 段全部精确计算一遍。`body()` 内部再调用 `leg()`，并根据 segment index、phase 和路径尺度调整腿的姿态。这个结构说明程序生物的重复模块必须配合空间剪枝，否则 raymarch 每一步都会变得很贵。
+
+材质层也不是普通 lambert。源码包含 GGX 分布、几何项、Fresnel、shadow trace 和伪 SSS，`getLighting()` 把硬壳高光、半透明次表面感和局部 albedo alpha 混在一起，使昆虫身体既有湿润外壳又有肉感。教学时可以把它与简单 SDF 玩具区分开：这里已经是“骨架动画 + 局部部件建模 + PBR-like/SSS 风格着色”的组合案例。前端可把它归为高复杂度 creature shader，而不是普通 tunnel 或 fractal。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/ttlGR4-Flying_Centipede.md`

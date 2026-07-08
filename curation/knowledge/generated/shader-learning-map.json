@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:51:02.092Z",
+  "generated_at": "2026-07-08T05:56:56.339Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -100096,6 +100096,7 @@
       "document_path": "curation/deep-generated/shaders/4tX3Rj-Britney_s_Spaceship.md",
       "likes": 139,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
         "lighting-materials",
@@ -100238,6 +100239,7 @@
         "procedural-noise",
         "lighting-materials",
         "multi-pass-feedback",
+        "simulation-fluid",
         "space-energy",
         "texture-media",
         "visual-composition"
@@ -100807,10 +100809,12 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "fractal-folding",
         "volumetric-clouds",
         "lighting-materials",
         "patterns-geometry",
         "texture-media",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",
@@ -101372,6 +101376,7 @@
       "document_path": "curation/deep-generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md",
       "likes": 138,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "volumetric-clouds",
         "lighting-materials",
@@ -101442,14 +101447,9 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
             "chapter": "foundation.shaping-2d",
@@ -101460,6 +101460,16 @@
             "chapter": "foundation.shaping-2d",
             "score": 22,
             "reason": "文本强调 2D/形状"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -101480,11 +101490,6 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
           }
         ],
         "manual_reasons": [
@@ -101508,9 +101513,11 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
         "multi-pass-feedback",
+        "simulation-fluid",
         "space-energy",
         "texture-media"
       ],

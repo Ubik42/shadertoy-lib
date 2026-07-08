@@ -55,6 +55,14 @@ Pass 结构如下：
 - 尝试把 height map 输出为可复用纹理，用于其他球体材质。
 - 与 Jupiter/planet 类 shader 建立交叉引用，区分 gas giant 纹理和固态 crater 地貌。
 
+## 二次复查记录
+
+这条应放在“多 pass 程序材质：先生成高度场，再渲染物体”的章节。它没有用真实行星贴图，而是 Buffer A 把球面经纬度 texel 转回单位球坐标，在表面预计算 crater height map；Image pass 再把这个 buffer 当高度纹理采样。这样昂贵的 crater 生成只在前几帧完成，之后主渲染可以专心做球体求交、法线扰动和光照。
+
+Buffer A 的 crater 算法适合单独拆课。`craters()` 在 5x5x5 cell 邻域中查 hash 随机点，用到点的距离形成撞击坑环，`sin(2.*PI*sqrt(d))` 给坑壁带来环形起伏。外层再按 `pow(2.2, i)` 叠 5 个尺度，并加少量 FBM，让表面既有大坑也有碎裂噪声。`iFrame > 10` 后直接回读上一帧 buffer，说明它把生成结果缓存起来，而不是每帧重算。
+
+Image pass 的关键是“几何轮廓和材质高度分离”。`iSphere()` 命中的是完全球体，`normal(q)` 通过高度差扰动法线，crater 只影响 shading，不改变 silhouette。`heat = clamp(2. / pow(iTime, 2.), 0., 1.)` 让早期画面有熔融红光，随后随时间冷却。教学时可以把它和气态行星纹理案例区分开：这里是固态天体的程序撞击坑和热演化视觉，而不是云带流体。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/XsGBDt-Protoplanet.md`

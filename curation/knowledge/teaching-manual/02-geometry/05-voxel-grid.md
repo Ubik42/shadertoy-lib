@@ -61,7 +61,6 @@
 | #839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr... | 已深读，建议二次审计（reviewed_visual_and_code_grid_lanterns_restricted） | 一个使用 2D grid DDA 加速程序化灯笼场景的 raytracing 示例。每个格子隐式生成一盏灯，射线按格子遍历，只测试当前格子的球/杆，再用邻域解析公式近似 AO 和发光贡献。 | [doc](../../../deep-generated/shaders/4sB3D1-Lanterns.md) |
 | #793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin... | 已深读，建议二次审计（reviewed_visual_and_code_grid_traversal） | Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的小型 ray tracing 样本。它先用解析球体裁剪射线范围，再在规则立方体网格中逐格前进，找到第一个中心落入球体内部的立方体并按命中面轴上色。适合学习 DDA/… | [doc](../../../deep-generated/shaders/7ds3zB-Sphere_of_cubes.md) |
 | #946 Sparse grid marching / 稀疏重复网格 marching 技术示例 | 已深读，建议二次审计（reviewed_visual_and_code_sparse_grid_cell_exit_marching_deep） | Sparse grid marching 是一个稀疏重复网格 marching 技术示例。它把空间划成 cell，绝大多数 cell 为空；空 cell 返回当前射线到 cell 边界的退出距离，少数 cell 才返回球、四面体或盒形物体… | [doc](../../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
-| #748 Outline #1: Voxel tunnel / live-coding 风格的体素隧道 shader | 已深读，建议二次审计（reviewed_visual_and_code_voxel_tunnel_dda_livecoding_deep） | 一个 live-coding 风格的体素隧道 shader。它沿弯曲路径放置相机，用简短的距离函数定义 inverted cylinder tunnel 和移动 octahedron，但射线推进不是普通 sphere tracing，而是… | [doc](../../../deep-generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md) |
 
 本章学习目标：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
@@ -71,7 +70,7 @@
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
-- 整理质量：初次深读 27，二次复查 17，二次审计候选 20
+- 整理质量：初次深读 27，二次复查 18，二次审计候选 20
 
 高频辅助技术：
 
@@ -742,7 +741,7 @@ Sparse grid marching 是一个稀疏重复网格 marching 技术示例。它把�
 
 **对照阅读**
 
-#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#20 Voxel Edges / 体素边缘检测 shader、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader
+#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#748 Outline #1: Voxel tunnel / live-coding 风格的体素隧道 shader、#20 Voxel Edges / 体素边缘检测 shader
 
 **边界与注意**
 
@@ -1098,7 +1097,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 - 深读：[doc](../../../deep-generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：2 / 案例，优先级 87
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_voxel_tunnel_dda_livecoding_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_voxel_tunnel_dda_livecoding_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、体素_网格遍历、Bloom_Glow、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

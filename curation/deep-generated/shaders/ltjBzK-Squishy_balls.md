@@ -78,6 +78,14 @@ Squishy balls 是一个把简化物理状态写进 feedback buffer，再用 SDF 
 - 单独整理“前两行 buffer 像素保存对象状态”的示意图，便于后续写 Shadertoy feedback simulation 教程。
 - 如果扩展为更多球，需要评估距离场组合和纹理 fetch 成本。
 
+## 二次复查记录
+
+这条应放在“反馈 buffer 作为小型模拟状态”的章节。它表面上是软球 raymarch，真正重要的是 Buffer A 把 5 个球的位置/半径和速度写进纹理的前几行：渲染 pass 不负责更新物理，只读取这些状态来构建场景。Shadertoy 没有普通意义上的结构化 uniform 数组持久化，这里用 feedback texture 充当简化的粒子状态表。
+
+Buffer A 的更新逻辑适合拆成三个层次读。第一层是状态布局，超出少数像素直接 `discard`，只保留需要写的状态 texel；第二层是周期 reset，`iFrame%1800` 附近重新给球体位置和速度；第三层是动力学，利用其它球体构成的隐式场、表面 normal、距离和盒体边界来计算挤压、反弹、重力和阻尼。它不是通用刚体求解器，但足够产生“挤在盒子里的软球”错觉。
+
+Image pass 则展示状态如何转成视觉：`map()` 读取当前球状态，把多个球的距离用 `smax`/soft composition 混成一个可变形体，再用透明盒体、AO、shadow 和基于 PBR 笔记的 shading 做出玻璃盒与半透明软材质。教学时应强调“模拟 pass”和“渲染 pass”的职责边界。改写时可以先把 Buffer A 可视化成二维状态条，再调球数、半径和 reset 周期，这比直接改渲染颜色更能理解它的结构。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/ltjBzK-Squishy_balls.md`

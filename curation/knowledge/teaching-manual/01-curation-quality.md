@@ -10,7 +10,7 @@
 - 初次深读完成：1000
 - 结构化草稿待补写：0
 - 其他生成/未知状态：0
-- 已有二次复查记录：816
+- 已有二次复查记录：824
 - 二次审计候选：732
 - 有本地源码：1000
 - 有本地渲染样张：663
@@ -23,11 +23,11 @@
 
 | 阶段 | 总数 | 初次深读 | 二次复查 | 二次审计候选 | 完整可预览 | 下一步方向 |
 |---|---:|---:|---:|---:|---:|---|
-| 基础语言：坐标、形状、随机与读代码 | 118 | 118 | 96 | 50 | 115 | 二次审计 #967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader |
-| 程序几何：射线、SDF、高度场、体素与空间折叠 | 233 | 233 | 180 | 130 | 223 | 二次审计 #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 |
+| 基础语言：坐标、形状、随机与读代码 | 118 | 118 | 97 | 50 | 115 | 二次审计 #967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader |
+| 程序几何：射线、SDF、高度场、体素与空间折叠 | 233 | 233 | 184 | 130 | 223 | 二次审计 #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 |
 | 材质与画面可信度：光照、透明、PBR 与后处理 | 138 | 138 | 117 | 105 | 118 | 二次审计 #900 subsurface lighting model / SSS 近似材质测试 shader |
-| 自然与能量现象：水、地形、云、火焰、宇宙 | 201 | 201 | 162 | 192 | 173 | 二次审计 #773 grass field with blades / SDF 独立草叶草场 |
-| 状态系统：多 Pass、反馈、模拟、音频与交互 | 176 | 176 | 146 | 145 | 120 | 二次审计 #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... |
+| 自然与能量现象：水、地形、云、火焰、宇宙 | 201 | 201 | 164 | 192 | 173 | 二次审计 #773 grass field with blades / SDF 独立草叶草场 |
+| 状态系统：多 Pass、反馈、模拟、音频与交互 | 176 | 176 | 147 | 145 | 120 | 二次审计 #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... |
 | 完整作品：风格、工程组织、性能与改写 | 134 | 134 | 115 | 110 | 100 | 二次审计 #830 Wonderland / 单 pass SDF 童话 diorama |
 
 ## 按章节看质量
@@ -35,26 +35,26 @@
 | 章节 | 总数 | 初次深读 | 二次复查 | 二次审计候选 | 完整可预览 | 优先二次审计样本 |
 |---|---:|---:|---:|---:|---:|---|
 | 基础语言：坐标、形状、随机与读代码/坐标系统、时间驱动与调色 | 9 | 9 | 7 | 3 | 9 | 暂无未复查候选 |
-| 基础语言：坐标、形状、随机与读代码/2D 形状函数、mask 与抗锯齿 | 58 | 58 | 46 | 16 | 57 | #967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader |
+| 基础语言：坐标、形状、随机与读代码/2D 形状函数、mask 与抗锯齿 | 58 | 58 | 47 | 16 | 57 | #967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader |
 | 基础语言：坐标、形状、随机与读代码/Hash、随机、噪声与 fBM | 46 | 46 | 38 | 28 | 45 | #826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader |
 | 基础语言：坐标、形状、随机与读代码/读 ShaderToy 工程、拆函数与调试 | 5 | 5 | 5 | 3 | 4 | 暂无未复查候选 |
 | 程序几何：射线、SDF、高度场、体素与空间折叠/相机射线与解析几何求交 | 18 | 18 | 14 | 13 | 18 | #755 CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader |
-| 程序几何：射线、SDF、高度场、体素与空间折叠/SDF 基元、布尔组合与 Raymarching | 91 | 91 | 69 | 46 | 86 | #756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... |
-| 程序几何：射线、SDF、高度场、体素与空间折叠/空间重复、镜像、折叠与分形距离估计 | 92 | 92 | 75 | 48 | 89 | #846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim... |
+| 程序几何：射线、SDF、高度场、体素与空间折叠/SDF 基元、布尔组合与 Raymarching | 91 | 91 | 70 | 46 | 86 | #756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... |
+| 程序几何：射线、SDF、高度场、体素与空间折叠/空间重复、镜像、折叠与分形距离估计 | 92 | 92 | 77 | 48 | 89 | #846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim... |
 | 程序几何：射线、SDF、高度场、体素与空间折叠/高度场追踪：海面、地形与单值表面 | 5 | 5 | 5 | 3 | 5 | 暂无未复查候选 |
-| 程序几何：射线、SDF、高度场、体素与空间折叠/体素、网格遍历与离散空间 | 27 | 27 | 17 | 20 | 25 | #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 |
+| 程序几何：射线、SDF、高度场、体素与空间折叠/体素、网格遍历与离散空间 | 27 | 27 | 18 | 20 | 25 | #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 |
 | 材质与画面可信度：光照、透明、PBR 与后处理/法线、阴影、AO 与基础光照 | 15 | 15 | 13 | 11 | 14 | #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo |
 | 材质与画面可信度：光照、透明、PBR 与后处理/反射、折射、Fresnel 与玻璃/水/晶体 | 40 | 40 | 34 | 30 | 34 | #892 Creation Stone / 透明蓝色宝石/水晶 shader |
 | 材质与画面可信度：光照、透明、PBR 与后处理/PBR、BRDF、粗糙度与金属度 | 20 | 20 | 19 | 18 | 15 | 暂无未复查候选 |
 | 材质与画面可信度：光照、透明、PBR 与后处理/半透明、次表面散射与有机材质 | 16 | 16 | 14 | 15 | 11 | #900 subsurface lighting model / SSS 近似材质测试 shader |
 | 材质与画面可信度：光照、透明、PBR 与后处理/Bloom、景深、运动模糊、色调映射与风格化后期 | 47 | 47 | 37 | 31 | 44 | #941 oklab - optimized color mix / OKLab 感知混色优化演示 |
-| 自然与能量现象：水、地形、云、火焰、宇宙/水体与海面 | 39 | 39 | 28 | 34 | 34 | #895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... |
+| 自然与能量现象：水、地形、云、火焰、宇宙/水体与海面 | 39 | 39 | 29 | 34 | 34 | #895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... |
 | 自然与能量现象：水、地形、云、火焰、宇宙/地形、山谷、沙漠与自然场景 | 34 | 34 | 26 | 32 | 31 | #773 grass field with blades / SDF 独立草叶草场 |
 | 自然与能量现象：水、地形、云、火焰、宇宙/云、雾、烟与体积积分 | 49 | 49 | 43 | 49 | 44 | #812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区 |
 | 自然与能量现象：水、地形、云、火焰、宇宙/火焰、极光、闪电、等离子与能量线 | 39 | 39 | 33 | 37 | 38 | #971 Anatomy of an explosion / 体积爆炸入门 shader |
-| 自然与能量现象：水、地形、云、火焰、宇宙/星空、星云、行星与宇宙尺度 | 40 | 40 | 32 | 40 | 26 | #749 Protoplanet / 程序 crater 行星 |
+| 自然与能量现象：水、地形、云、火焰、宇宙/星空、星云、行星与宇宙尺度 | 40 | 40 | 33 | 40 | 26 | #916 Night's Backbone / 纯程序化银河生成样本 |
 | 状态系统：多 Pass、反馈、模拟、音频与交互/多 Pass 管线、反馈 Buffer 与时间累积 | 11 | 11 | 11 | 11 | 7 | 暂无未复查候选 |
-| 状态系统：多 Pass、反馈、模拟、音频与交互/流体、粒子、反应扩散与元胞自动机 | 60 | 60 | 57 | 60 | 39 | #805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本 |
+| 状态系统：多 Pass、反馈、模拟、音频与交互/流体、粒子、反应扩散与元胞自动机 | 60 | 60 | 58 | 60 | 39 | #805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本 |
 | 状态系统：多 Pass、反馈、模拟、音频与交互/音频、鼠标、键盘与交互控制 | 28 | 28 | 22 | 27 | 20 | #760 Music - Always With Me / Music - Always With Me 的价值在两个方向 |
 | 状态系统：多 Pass、反馈、模拟、音频与交互/纹理、Cubemap、视频与外部媒体 | 18 | 18 | 16 | 7 | 17 | 暂无未复查候选 |
 | 状态系统：多 Pass、反馈、模拟、音频与交互/Shader 内应用、小游戏、GUI 与文字系统 | 59 | 59 | 40 | 40 | 37 | #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... |
@@ -88,7 +88,6 @@
 | 895 | Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... | 水体与海面 | 95 | 已深读，建议二次审计（reviewed_visual_and_code_rough_seas_sound） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/Sound Pass 合成声音 是否真的构成画面… | [doc](../../deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md) |
 | 898 | Even faster procedural ocean / 追求速度的单 pass 程序海面 | 水体与海面 | 95 | 已深读，建议二次审计（reviewed_visual_and_code_fast_procedural_ocean） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预… | [doc](../../deep-generated/shaders/3scfD7-Even_faster_procedural_ocean.md) |
 | 755 | CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader | 相机射线与解析几何求交 | 95 | 已深读，建议二次审计（reviewed_visual_and_code_coord_system_intersection_mit） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow 是否真的构成画面主体；结合本地预览能… | [doc](../../deep-generated/shaders/lsfGDB-CoordSys_-_intersection.md) |
-| 744 | Flying Centipede / 单 pass 程序生物 shader | SDF 基元、布尔组合与 Raymarching | 94 | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对 DistributionGGX、GeometrySchlickGGX、GeometrySmith、body、computeLighting、computeSSS 的职责；确认 技术实现/几何生成/曲线_线段… | [doc](../../deep-generated/shaders/ttlGR4-Flying_Centipede.md) |
 | 757 | Alien Space Jockey / 单 pass 高复杂度 SDF 电影场景 | 大型场景组织、材质 ID、模块化与镜头 | 94 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_alien_scene_restricted） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/法线_阴影_AO 是… | [doc](../../deep-generated/shaders/mdB3Rh-Alien_Space_Jockey.md) |
 | 761 | Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本 | Shader 内应用、小游戏、GUI 与文字系统 | 94 | 已深读，建议二次审计（reviewed_visual_and_code_sound_animation） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对 applyMomentum、applyMove、mapBox、map、momentumLoop、qmul 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术… | [doc](../../deep-generated/shaders/tslfWs-Rubik_s_Ball.md) |
 | 835 | Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景 | 相机射线与解析几何求交 | 94 | 已深读，建议二次审计（reviewed_visual_and_code_raytracer_ik） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对 iPlane、iSphere、iCylinder、iCone、iBox、initDynamics 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现… | [doc](../../deep-generated/shaders/tlSSDV-Robotic_Arm_Hunting_Lights.md) |
@@ -99,8 +98,6 @@
 | 964 | Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机 | 流体、粒子、反应扩散与元胞自动机 | 94 | 已深读，建议二次审计（reviewed_visual_and_code_feedback_cellular_fluid） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/鼠标、技术实现/音视频与输入/纹理采样、技术实现/程序信号/Domain Warping 是否真的构成画面主体；结合本地预览能力“完整可预… | [doc](../../deep-generated/shaders/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md) |
 | 941 | oklab - optimized color mix / OKLab 感知混色优化演示 | Bloom、景深、运动模糊、色调映射与风格化后期 | 94 | 已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/后处理/色散_RGB Shift、技术实现/后处理/色调映射、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图… | [doc](../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | 866 | Abandoned Construction / 程序化 herringbone 建筑场景 shader | SDF 基元、布尔组合与 Raymarching | 93 | 已深读，建议二次审计（reviewed_visual_and_code_procedural_grid） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形 是否真的构成画面主体；结合本地预览能力… | [doc](../../deep-generated/shaders/wdVGD3-Abandoned_Construction.md) |
-| 740 | Squishy balls / 把简化物理状态写进 feedback buffer | 流体、粒子、反应扩散与元胞自动机 | 93 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对 calcAO、hash3、iBox、mainImage、map、march 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Hash_… | [doc](../../deep-generated/shaders/ltjBzK-Squishy_balls.md) |
-| 749 | Protoplanet / 程序 crater 行星 | 星空、星云、行星与宇宙尺度 | 93 | 已深读，建议二次审计（reviewed_visual_and_code_crater_planet_buffer） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预… | [doc](../../deep-generated/shaders/XsGBDt-Protoplanet.md) |
 | 839 | Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr... | 体素、网格遍历与离散空间 | 93 | 已深读，建议二次审计（reviewed_visual_and_code_grid_lanterns_restricted） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/体素_网格遍历、技术实现/后处理/Blur_Gaussian_Bokeh 是否真的构成画面主体；结合本地预览… | [doc](../../deep-generated/shaders/4sB3D1-Lanterns.md) |
 | 962 | Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验 | SDF 基元、布尔组合与 Raymarching | 93 | 已深读，建议二次审计（reviewed_visual_and_code_blobby_sdf_reflections） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/后处理/抗锯齿 是否真的构成画面主体；结合本地预览能力“完整可预览… | [doc](../../deep-generated/shaders/MlSXzG-Are_Gee_Be.md) |
 | 793 | Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin... | 体素、网格遍历与离散空间 | 93 | 已深读，建议二次审计（reviewed_visual_and_code_grid_traversal） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对 camera、launch、intersect_sphere、step_forward、mysmoothstep、mainImage 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SD… | [doc](../../deep-generated/shaders/7ds3zB-Sphere_of_cubes.md) |
@@ -160,7 +157,6 @@
 | 884 | Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader | 音频、鼠标、键盘与交互控制 | 88 | 已深读，建议二次审计（reviewed_visual_and_code_gameboy_fft_screen_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/音乐 FFT、技术实现/后处理/抗锯齿、技术实现/运行能力/依赖音频 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。 | [doc](../../deep-generated/shaders/XdlGzr-Gameboy_.md) |
 | 913 | desert / 轻量沙丘高度场 shader | 地形、山谷、沙漠与自然场景 | 88 | 已深读，建议二次审计（reviewed_visual_and_code_lightweight_dune_heightfield_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对 hash、noise、terrainH、interesct、calcNormal、softShadow 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/曲线_线段距离、技术实现/几何生成… | [doc](../../deep-generated/shaders/ltcGDl-desert.md) |
 | 943 | smoke rings / 2D 程序烟环 | 云、雾、烟与体积积分 | 88 | 已深读，建议二次审计（reviewed_visual_and_code_smoke_ring_texture_noise） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/纹理采样、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/体积渲染 是否真的构成画面主体；结合本… | [doc](../../deep-generated/shaders/4dVXDt-smoke_rings.md) |
-| 748 | Outline #1: Voxel tunnel / live-coding 风格的体素隧道 shader | 体素、网格遍历与离散空间 | 87 | 已深读，建议二次审计（reviewed_visual_and_code_voxel_tunnel_dda_livecoding_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/后处理/Bloom_Glow 是否真的构成画面主体；结合本地预览… | [doc](../../deep-generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md) |
 | 842 | The Eye / 极坐标重复盒子加时间采样模糊的 2D shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 87 | 已深读，建议二次审计（reviewed_visual_and_code_polar_box_motion_blur_eye_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/后处理/色散_RGB Shift、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预… | [doc](../../deep-generated/shaders/Xd2XDm-The_Eye.md) |
 | 902 | Microraymarcher (156 chars) / code-golf 版微型 raymarcher | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 87 | 已深读，建议二次审计（reviewed_visual_and_code_micro_raymarch_codegolf_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/麦克风_摄像头、技术实现/渲染与材质/法线_阴影_AO 是否真的构成画面主体；结合本地… | [doc](../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) |
 | 935 | in space / 极坐标线场与行星地平线合成的太空图形 shader | 星空、星云、行星与宇宙尺度 | 87 | 已深读，建议二次审计（reviewed_visual_and_code_polar_space_lines_planet_horizon_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/抗锯齿、技术实现/后处理/Bloom_Glow 是否真的构成画面主体；结合本地预览能力“完整… | [doc](../../deep-generated/shaders/sldGDf-in_space.md) |
@@ -177,6 +173,5 @@
 | 850 | Noise animation - Watery / 域旋转 ridged fbm 动画 shader | 水体与海面 | 84 | 已深读，建议二次审计（reviewed_visual_and_code_domain_rotated_ridged_fbm_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/纹理采样、技术实现/后处理/色调映射、技术实现/程序信号/Domain Warping 是否真的构成画面主体；结合本地预览能力“完整可预览… | [doc](../../deep-generated/shaders/MssSRS-Noise_animation_-_Watery.md) |
 | 973 | Audio Eclipse / 最小化的音频日食可视化 | 音频、鼠标、键盘与交互控制 | 84 | 已深读，建议二次审计（reviewed_visual_and_code_audio_eclipse_hsl_ring_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/音乐 FFT、技术实现/后处理/Bloom_Glow、技术实现/渲染与材质/体积渲染 是否真的构成画面主体；结合本地预览能力“完整可预览”… | [doc](../../deep-generated/shaders/MdsXWM-Audio_Eclipse.md) |
 | 987 | Just snow / 纯程序多层视差降雪 shader | 风格化插画、海报、笔触与非真实感渲染 | 83 | 已深读，建议二次审计（reviewed_visual_and_code_hash_parallax_snow_dof_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/后处理/Blur_Gaussian_Bokeh 是否真的构成画面主体；… | [doc](../../deep-generated/shaders/ldsGDn-Just_snow.md) |
-| 747 | crumpledWave / 极简坐标反馈 shader | 水体与海面 | 82 | 已深读，建议二次审计（reviewed_visual_and_code_iterative_sine_crumple_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/后处理/抗锯齿、技术实现/后处理/色调映射、技术实现/程序信号/分形_空间折叠 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。 | [doc](../../deep-generated/shaders/3ttSzr-crumpledWave.md) |
 | 959 | Light Circles / 19 行极简日食 halo shader | 2D 形状函数、mask 与抗锯齿 | 82 | 已深读，建议二次审计（reviewed_visual_and_code_minimal_eclipse_halo_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对 mainImage 的职责；确认 技术实现/音视频与输入/鼠标、技术实现/后处理/Bloom_Glow、技术实现/后处理/Blur_Gaussian_Bokeh 是否真的构成画面主体；结合本地预览能力“完整… | [doc](../../deep-generated/shaders/MlyGzW-Light_Circles.md) |
 | 991 | Fur Space 3 / 用重复横截面和半透明累积构造的空间光丝 shader | 星空、星云、行星与宇宙尺度 | 82 | 已深读，建议二次审计（reviewed_visual_and_code_repeated_fur_space_volume_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染 是否真的构成画面主体；结合本地预览能力“完… | [doc](../../deep-generated/shaders/4ddSDS-Fur_Space_3.md) |

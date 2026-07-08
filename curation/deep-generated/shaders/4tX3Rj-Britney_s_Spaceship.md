@@ -55,6 +55,14 @@ Pass 结构如下：
 - 与其他 video/media shader 统一记录“视频作为动态材质”的检索标签。
 - 可补一张屏幕命中 `hid` 分支和普通船体分支的材质流程说明。
 
+## 二次复查记录
+
+这条的教学位置应是“分形 raymarch + 动态媒体材质”。它不是传统飞船模型，也不是单纯把视频铺满屏幕；几何主体来自 Amazing Surface 类 `formula()` 反复迭代，`de()` 对 z 方向做周期折叠后构造出无限延伸的分形船体/通道。视频输入只是在命中屏幕和表面发光纹理时被采样，因此它应被标成 video texture material，而不是模型资源案例。
+
+`hid` 是这条里很实用的架构点。`de()` 返回 `vec2(distance, hitId)`，当距离接近 `screen()` 的薄屏幕 SDF 时把 `hid` 置为 1；后续 `light()` 根据这个标记走两套材质分支。屏幕分支高亮、增强 specular，并用视频坐标采样；船体分支使用 `colorize()` 的 orbit trap 结果和低强度视频条纹。这是学习“一个 raymarch 场景里如何区分材质类别”的好例子。
+
+相机部分也值得单独讲。`path()` 定义飞行路线，`move()` 根据前方路径点构造方向，再把鼠标旋转叠到默认飞行上。教学时可以先关闭视频采样，只看分形体和 `hid` 材质差异；再打开视频，观察动态素材如何给屏幕和船体带来叙事性。复用风险主要来自视频内容和授权，也来自这种 surreal 语义和原素材强绑定。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4tX3Rj-Britney_s_Spaceship.md`

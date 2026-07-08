@@ -37,7 +37,7 @@
 |---|---|---|---|
 | #240 Kerr Newman Black Hole / 以 Kerr-Newman 时空为核心的实时黑洞渲染器 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个以 Kerr-Newman 时空为核心的实时黑洞渲染器。它用 RK4 积分追踪弯曲时空中的光线，结合吸积盘体积采样、Kepler 运动、温度颜色、Doppler/引力红移、光子环增强、星空背景和 HDR bloom，生成接近物理解释的… | [doc](../../../deep-generated/shaders/wXdfzj-Kerr_Newman_Black_Hole.md) |
 | #814 Orbital Flights / 太空、星云或天体视觉效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / fold… | [doc](../../../deep-generated/shaders/4lVGRy-Orbital_Flights.md) |
-| #749 Protoplanet / 程序 crater 行星 | 已深读，建议二次审计（reviewed_visual_and_code_crater_planet_buffer） | 一个程序 crater 行星。Buffer A 预计算球面高度贴图，把多尺度撞击坑和 FBM 存成可复用 height map；Image pass 对球体求交、读取高度扰动法线，再用光照和早期热色项渲染原行星。 | [doc](../../../deep-generated/shaders/XsGBDt-Protoplanet.md) |
+| #749 Protoplanet / 程序 crater 行星 | 已深读，已有二次复查记录（reviewed_visual_and_code_crater_planet_buffer） | 一个程序 crater 行星。Buffer A 预计算球面高度贴图，把多尺度撞击坑和 FBM 存成可复用 height map；Image pass 对球体求交、读取高度扰动法线，再用光照和早期热色项渲染原行星。 | [doc](../../../deep-generated/shaders/XsGBDt-Protoplanet.md) |
 | #916 Night's Backbone / 纯程序化银河生成样本 | 已深读，建议二次审计（reviewed_visual_and_code_galactic_backbone_kaliset） | 一个纯程序化银河生成样本。它把 Kaliset 折叠分形当作星点密度源，再用 fbm 和屏幕空间带状遮罩做星云尘埃，适合学习“分形细节 + 大尺度云带”的组合方式。 | [doc](../../../deep-generated/shaders/fdyfDm-Night_s_Backbone.md) |
 | #158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个球面地形与体积云结合的 tiny planet shader。它把星球看成带高度噪声的球体，把云看成包裹星球的体积壳层，用 Beer-Lambert 体积积分累积云的遮挡与亮度，再把地形、水面、云影和背景合成为可旋转的小行星画面。 | [doc](../../../deep-generated/shaders/ldyXRw-Tiny_Planet_Clouds.md) |
 | #685 No Man's Starfield / 程序化星图飞行 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_mit_component） | No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺噪声纹理，再沿视线遍历 3D chunk grid，用噪声和 hash 决定每个 chunk 是否含星星或黑洞，并以解析方式绘制星核、辉光、黑洞扭曲和… | [doc](../../../deep-generated/shaders/MtcGDf-No_Man_s_Starfield.md) |
@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #749 Protoplanet / 程序 crater 行星 | 已深读，建议二次审计（reviewed_visual_and_code_crater_planet_buffer） | 一个程序 crater 行星。Buffer A 预计算球面高度贴图，把多尺度撞击坑和 FBM 存成可复用 height map；Image pass 对球体求交、读取高度扰动法线，再用光照和早期热色项渲染原行星。 | [doc](../../../deep-generated/shaders/XsGBDt-Protoplanet.md) |
 | #916 Night's Backbone / 纯程序化银河生成样本 | 已深读，建议二次审计（reviewed_visual_and_code_galactic_backbone_kaliset） | 一个纯程序化银河生成样本。它把 Kaliset 折叠分形当作星点密度源，再用 fbm 和屏幕空间带状遮罩做星云尘埃，适合学习“分形细节 + 大尺度云带”的组合方式。 | [doc](../../../deep-generated/shaders/fdyfDm-Night_s_Backbone.md) |
 | #821 Kepler 256o / 解析球体行星渲染样本 | 已深读，建议二次审计（reviewed_visual_and_code_kepler_planet_cc0） | 一个解析球体行星渲染样本。它适合学习行星纹理合成、双恒星光照、背景星空、简单大气边缘和水面反射的组合方式。 | [doc](../../../deep-generated/shaders/XsjGRd-Kepler_256o.md) |
 | #831 Space Orb / 2D 风格化行星 renderer | 已深读，建议二次审计（reviewed_visual_and_code_stylized_space_orb） | 一个 2D 风格化行星 renderer。Buffer A 用球面坐标、domain-warped FBM、分层阈值和云影生成 toon planet；Image pass 做 blur glow、暗角、ACES 和噪声，得到发光太空球体。 | [doc](../../../deep-generated/shaders/4fsXDj-Space_Orb.md) |
 | #935 in space / 极坐标线场与行星地平线合成的太空图形 shader | 已深读，建议二次审计（reviewed_visual_and_code_polar_space_lines_planet_horizon_deep） | 一个极坐标线场与行星地平线合成的太空图形 shader。它在屏幕空间把坐标转成极坐标，用分区编号、fbm、fwidth 抗锯齿和多频 palette 生成弧形轨道线；再用视线方向构造行星地平线 glow，最后通过 ACES 风格调色把线场… | [doc](../../../deep-generated/shaders/sldGDf-in_space.md) |
 | #929 BlackHole / 朴素黑洞引力弯曲 shader | 已深读，建议二次审计（reviewed_visual_and_code_naive_gravity_bent_blackhole_deep） | 一个朴素黑洞引力弯曲 shader。它把每条屏幕射线当作粒子路径，固定步长积分位置，并用指向黑洞中心的 1/r 项不断改变射线方向；当路径穿过被压扁的 torus 吸积盘时，根据极坐标纹理和半径衰减累积金色光，进入黑洞球体后停止贡献。结果… | [doc](../../../deep-generated/shaders/XdjXDy-BlackHole.md) |
+| #853 Starship_reentry / 屏幕空间高速光轨 shader | 已深读，建议二次审计（reviewed_visual_and_code_screen_space_reentry_streaks_deep） | Starship_reentry 是一个屏幕空间高速光轨 shader。它没有真实飞船和大气，而是把屏幕坐标拉成斜向运动空间，再用 50 次循环叠加受 fbm 扰动的亮度奇异点，最后通过 tanh 压缩得到再入火光的白芯、橙色尾焰和烟雾拖… | [doc](../../../deep-generated/shaders/XX3fDH-Starship_reentry.md) |
 
 本章学习目标：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
-- 整理质量：初次深读 40，二次复查 32，二次审计候选 40
+- 整理质量：初次深读 40，二次复查 33，二次审计候选 40
 
 高频辅助技术：
 
@@ -275,7 +275,7 @@ Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/XsGBDt-Protoplanet.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 93
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_crater_planet_buffer）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_crater_planet_buffer）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪：海面、地形与单值表面、Hash、随机、噪声与 fBM、高度场追踪、SDF_Raymarching、鼠标、纹理采样、fBM_多层噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
@@ -299,7 +299,7 @@ Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属�
 
 **对照阅读**
 
-#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#685 No Man's Starfield / 程序化星图飞行 shader、#365 Jupiter and Io / billboard 行星渲染示例
+#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#685 No Man's Starfield / 程序化星图飞行 shader、#831 Space Orb / 2D 风格化行星 renderer、#365 Jupiter and Io / billboard 行星渲染示例
 
 **边界与注意**
 
@@ -413,7 +413,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 
 **对照阅读**
 
-#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#365 Jupiter and Io / billboard 行星渲染示例、#697 Type 2 Supernova / 太空、星云或天体视觉效果
+#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#749 Protoplanet / 程序 crater 行星、#365 Jupiter and Io / billboard 行星渲染示例
 
 **边界与注意**
 
@@ -679,7 +679,7 @@ SpiralNoiseC 是主要噪声来源：它反复叠加旋转后的 sin/cos 波，�
 
 **对照阅读**
 
-#685 No Man's Starfield / 程序化星图飞行 shader、#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader
+#685 No Man's Starfield / 程序化星图飞行 shader、#749 Protoplanet / 程序 crater 行星、#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理
 
 **边界与注意**
 
@@ -1281,7 +1281,7 @@ galaxy spirals: ellipmod +Perlin 是一个程序化水体或海面效果。代�
 
 **对照阅读**
 
-#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#527 Cartoon Galaxy / 可调参数的体积卡通星系、#685 No Man's Starfield / 程序化星图飞行 shader、#697 Type 2 Supernova / 太空、星云或天体视觉效果
+#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#527 Cartoon Galaxy / 可调参数的体积卡通星系、#749 Protoplanet / 程序 crater 行星、#685 No Man's Starfield / 程序化星图飞行 shader
 
 **边界与注意**
 
@@ -1471,7 +1471,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 
 **对照阅读**
 
-#199 Dusty nebula 4 / 体积星云 shader、#371 [NV15] Impact / 包含自生成音频的行星撞击短片、#685 No Man's Starfield / 程序化星图飞行 shader、#289 Star Nursery / 基于 IQ Clouds 的星云育星区 shader
+#199 Dusty nebula 4 / 体积星云 shader、#371 [NV15] Impact / 包含自生成音频的行星撞击短片、#749 Protoplanet / 程序 crater 行星、#685 No Man's Starfield / 程序化星图飞行 shader
 
 **边界与注意**
 

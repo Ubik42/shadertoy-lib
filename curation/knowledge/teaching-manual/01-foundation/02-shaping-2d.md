@@ -68,7 +68,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 46，二次审计候选 16
+- 整理质量：初次深读 58，二次复查 47，二次审计候选 16
 
 高频辅助技术：
 
@@ -2038,7 +2038,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 - 深读：[doc](../../../deep-generated/shaders/Xd2XWR-Time_Coordinates.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_drwho_time_coordinates_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_drwho_time_coordinates_deep）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、曲线_线段距离、SDF_Raymarching、抗锯齿、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

@@ -55,6 +55,14 @@ Pass 结构如下：
 - 在前端主题中标注 `MIT`, `menger`, `raymarching-sdf`, `vr-entry`。
 - 以后可补一张图标注外包盒、递归孔洞和材质层级通道。
 
+## 二次复查记录
+
+这条是“经典分形 SDF 模板”的基准案例。`map(p)` 先用 `sdBox` 定义外部立方，再循环 4 次进行 Menger 递归：空间按 3 倍缩放，`mod(p*s, 2.0)-1.0` 得到重复单元，三组 `da/db/dc` 表示沿不同轴向挖出的十字通道，最后用 max/min 组合把孔洞从实体里切出来。它适合用来讲分形 SDF 的递归空间折叠，而不是讲随机噪声。
+
+工程结构上也很干净。`intersect()` 先通过 `iBox()` 求射线与外包盒交段，只在 `vec3(1.05)` 附近的有限空间里 sphere trace；`softshadow()` 同样先裁剪到外包盒。对有限分形来说，这是很重要的性能模式，因为大量屏幕射线根本不会碰到物体，先做包围盒可以避免在空空间浪费步进。
+
+`map()` 返回 `vec4` 而不只是 float，教学时也要强调：x 是距离，y/z 存遮蔽和层级类信息，`render()` 用 `tmat.z` 做 cosine 材质色，用 `tmat.y` 参与 occ/ambient。它展示了“距离场查询同时返回材质线索”的常见写法。由于源码带 MIT License，这条还适合在本地教学库中作为可改写参考模板，用来对照其它授权更受限的 Shadertoy 案例。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4sX3Rn-Menger_Sponge.md`

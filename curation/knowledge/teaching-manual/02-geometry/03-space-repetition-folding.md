@@ -36,7 +36,7 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim... | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样本。它通过解析导数追踪幂迭代的距离估计，用包围球裁剪 raymarch 区间，再用 orbit trap、软阴… | [doc](../../../deep-generated/shaders/ltfSWn-Mandelbulb_-_derivative.md) |
-| #750 Menger Sponge / 标准、清晰、可复用的 Menger Sponge raymar... | 已深读，可直接学习（reviewed_visual_and_code_menger_sponge_mit） | 一个标准、清晰、可复用的 Menger Sponge raymarch 参考。它把“外包盒裁剪”“递归距离场”“材质层级返回值”“阴影二次 march”都写得比较干净，适合作为分形 SDF 的基础模板。 | [doc](../../../deep-generated/shaders/4sX3Rn-Menger_Sponge.md) |
+| #750 Menger Sponge / 标准、清晰、可复用的 Menger Sponge raymar... | 已深读，已有二次复查记录（reviewed_visual_and_code_menger_sponge_mit） | 一个标准、清晰、可复用的 Menger Sponge raymarch 参考。它把“外包盒裁剪”“递归距离场”“材质层级返回值”“阴影二次 march”都写得比较干净，适合作为分形 SDF 的基础模板。 | [doc](../../../deep-generated/shaders/4sX3Rn-Menger_Sponge.md) |
 | #564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个递归拓扑几何的无限缩放 shader。它用 bit stack 表示当前递归分支，在左右子球和父空间之间变换射线，命中局部管状 SDF 后按递归深度着色，并在后处理加入雾与边缘描线。 | [doc](../../../deep-generated/shaders/ttyGzW-Alexander_horned_sphere_zoom.md) |
 | #565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s... | 已深读，已有二次复查记录（reviewed_visual_and_code_restricted） | 一个带时间重投影的四元数 Julia path tracing shader。它用 z^3+c 迭代和导数传播得到分形距离估计，叠加 orbit trap 与切割平面塑造表面，再通过三次漫反射 bounce 和历史帧累积得到柔和 GI。 | [doc](../../../deep-generated/shaders/3tsyzl-Julia_-_Quaternion_3.md) |
 | #698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械... | 已深读，已有二次复查记录（reviewed_visual_and_code） | Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。复刻不必一开始照搬 884 行完整源码，可以先做：icosahedron 折叠坐标、一个可旋转齿轮 SDF、球面裁剪、对象 ID 材质；再逐步补小齿轮、软阴影、环… | [doc](../../../deep-generated/shaders/lt3cz7-Polyhedral_Gears.md) |
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 75，二次审计候选 48
+- 整理质量：初次深读 92，二次复查 77，二次审计候选 48
 
 高频辅助技术：
 
@@ -261,7 +261,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 - 深读：[doc](../../../deep-generated/shaders/4sX3Rn-Menger_Sponge.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 教程，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_menger_sponge_mit）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_menger_sponge_mit）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、2D SDF 图形、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -513,7 +513,7 @@ Droste 效果核心是对屏幕坐标做 log -> fract scale -> exp，与场景�
 
 **对照阅读**
 
-#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#134 Inside the mandelbulb II / CC0 的玻璃 Mandelbulb 内外边界渲染、#713 Fractal Explorer / 太空、星云或天体视觉效果
+#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#739 Britney's Spaceship / video texture 驱动的分形飞船 raymarch...、#134 Inside the mandelbulb II / CC0 的玻璃 Mandelbulb 内外边界渲染
 
 **边界与注意**
 
@@ -1158,7 +1158,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **对照阅读**
 
-#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴、#953 More Fractal Ropes / 分形绳索 raymarch shader
+#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#739 Britney's Spaceship / video texture 驱动的分形飞船 raymarch...、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴
 
 **边界与注意**
 
@@ -1361,7 +1361,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 - 深读：[doc](../../../deep-generated/shaders/4tX3Rj-Britney_s_Spaceship.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_video_fractal_spaceship）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_video_fractal_spaceship）
 - 技术标签：纹理、Cubemap、视频与外部媒体、星空、星云、行星与宇宙尺度、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、鼠标、纹理采样、视频输入、色调映射
 - Pass/Input：pass image 1；input video 1；预览 完整可预览
 
@@ -1385,7 +1385,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **对照阅读**
 
-#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#713 Fractal Explorer / 太空、星云或天体视觉效果、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#614 Larval / KIFS 外星分形发光体
+#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴、#438 Portal 1 / 把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起...
 
 **边界与注意**
 
@@ -3621,7 +3621,7 @@ Image + Sound pass，输入包括 music 和 texture。源码注释称它原本�
 
 **对照阅读**
 
-#617 Lindenmayer Systems / 2D L-system 分形树 shader、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...、#574 Linear To Hilbert / Hilbert 曲线重排可视化 shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
+#617 Lindenmayer Systems / 2D L-system 分形树 shader、#739 Britney's Spaceship / video texture 驱动的分形飞船 raymarch...、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...、#574 Linear To Hilbert / Hilbert 曲线重排可视化 shader
 
 **边界与注意**
 

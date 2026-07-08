@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 28，二次审计候选 34
+- 整理质量：初次深读 39，二次复查 29，二次审计候选 34
 
 高频辅助技术：
 
@@ -1624,7 +1624,7 @@ noise 函数非常短： 这里没有 hash，也没有插值噪声实现，所�
 - 深读：[doc](../../../deep-generated/shaders/3ttSzr-crumpledWave.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：1 / 案例，优先级 82
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_iterative_sine_crumple_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_iterative_sine_crumple_deep）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、2D 形状函数、mask 与抗锯齿、抗锯齿、色调映射、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

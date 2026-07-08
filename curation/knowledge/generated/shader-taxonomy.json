@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:51:01.424Z",
+  "generated_at": "2026-07-08T05:56:55.597Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -65239,6 +65239,7 @@
           "tonemap|tonemap|ACES|gamma|色调映射"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "fractal-folding",
           "lighting-materials",
@@ -65338,6 +65339,7 @@
           "procedural-noise",
           "lighting-materials",
           "multi-pass-feedback",
+          "simulation-fluid",
           "space-energy",
           "texture-media",
           "visual-composition"
@@ -65769,10 +65771,12 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
+          "fractal-folding",
           "volumetric-clouds",
           "lighting-materials",
           "patterns-geometry",
           "texture-media",
+          "optimization-code-golf",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -66156,6 +66160,7 @@
           "bloom|glow|辉光|光晕"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "volumetric-clouds",
           "lighting-materials",
@@ -66254,9 +66259,11 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
+          "volumetric-clouds",
           "water-terrain-nature",
           "lighting-materials",
           "multi-pass-feedback",
+          "simulation-fluid",
           "space-energy",
           "texture-media"
         ],
