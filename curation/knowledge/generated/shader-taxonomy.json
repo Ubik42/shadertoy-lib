@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:51:02.212Z",
+  "generated_at": "2026-07-08T03:53:29.560Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -25518,6 +25518,7 @@
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
         ],
         "topics": [
+          "shader-fundamentals",
           "procedural-noise",
           "lighting-materials",
           "patterns-geometry",
@@ -25653,11 +25654,15 @@
           "bloom|glow|辉光|光晕"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
+          "lighting-materials",
+          "simulation-fluid",
           "space-energy",
-          "texture-media"
+          "texture-media",
+          "optimization-code-golf"
         ],
         "shadertoy_tags": [
           "fire",
@@ -26063,6 +26068,7 @@
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "fractal-folding",
           "lighting-materials",
           "visual-composition"
         ],

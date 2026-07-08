@@ -39,7 +39,7 @@
 | #963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例 | 已深读，已有二次复查记录（reviewed_visual_and_code_refraction_fresnel） | 透明玻璃材质的反射折射与菲涅耳教学案例。它用 cubemap 作为环境、checkerboard 作为参照平面，主物体默认是玻璃球；相机光线命中玻璃后按 Fresnel 权重混合外部反射和内部折射路径，内部路径会多次反射并按距离累积吸收。… | [doc](../../../deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
 | #607 Multiple Transparency / 手动 ray stack 的多透明物体实验 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个手动 ray stack 的多透明物体实验。它在 Buffer A 中构造反射/折射子光线栈，反向累积颜色和吸收，再由 Image pass 做景深和调色，展示多层玻璃、酒液和高光互相穿透的效果。 | [doc](../../../deep-generated/shaders/XtyGWD-Multiple_Transparency.md) |
 | #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 已深读，建议二次审计（reviewed_visual_and_code_refractive_crystal_volume） | 一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积… | [doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
-| #290 IcePrimitives / 可调参数的 SDF 冰材质基元展示 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个可调参数的 SDF 冰材质基元展示。它把多种 raymarched primitives 组合在同一场景里，通过内部 sphere tracing、折射出口追踪、反射、三平面噪声法线和 slider UI 演示半透明冰块的近似渲染。 | [doc](../../../deep-generated/shaders/MscXzn-IcePrimitives.md) |
+| #290 IcePrimitives / 可调参数的 SDF 冰材质基元展示 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个可调参数的 SDF 冰材质基元展示。它把多种 raymarched primitives 组合在同一场景里，通过内部 sphere tracing、折射出口追踪、反射、三平面噪声法线和 slider UI 演示半透明冰块的近似渲染。 | [doc](../../../deep-generated/shaders/MscXzn-IcePrimitives.md) |
 | #307 [SH18] The Eye / 程序化眼部特写 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个程序化眼部特写。它用 SDF 拼出脸部和眼球结构，用折射 raymarch 找虹膜位置，再叠加虹膜噪声、血丝、皮肤 bump、环境反射、眨眼动画和后期色差，形成接近写实的单眼近景。 | [doc](../../../deep-generated/shaders/MsKBDG-_SH18_The_Eye.md) |
 | #454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的... | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的 shader。它用少量 texel 保存简化物理状态，用 SDF 描述可替换容器和水体，再在 raymarch 中按 air/glass/water 状态机处理反射、折射、… | [doc](../../../deep-generated/shaders/3tfcRS-Liquid_in_glass.md) |
 | #492 a study of glass / 多阶段玻璃折射研究 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个多阶段玻璃折射研究 shader。它把不同 SDF impulse 作为周期性实验对象，在 raymarch 循环中追踪反射、折射、Fresnel、透射和 Beer-Lambert 吸收，展示透明物体内部结构与环境折射。 | [doc](../../../deep-generated/shaders/lttBzN-a_study_of_glass.md) |
@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #892 Creation Stone / 透明蓝色宝石/水晶 shader | 已深读，建议二次审计（reviewed_visual_and_code_creation_stone_density_feedback） | Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A raymarch 多面体外壳并缓存法线与距离，再在 Image pass 中折射进入内部密度场，混合 cubemap 反射、Fresnel、蓝… | [doc](../../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
 | #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 已深读，建议二次审计（reviewed_visual_and_code_refractive_crystal_volume） | 一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积… | [doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
-| #290 IcePrimitives / 可调参数的 SDF 冰材质基元展示 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个可调参数的 SDF 冰材质基元展示。它把多种 raymarched primitives 组合在同一场景里，通过内部 sphere tracing、折射出口追踪、反射、三平面噪声法线和 slider UI 演示半透明冰块的近似渲染。 | [doc](../../../deep-generated/shaders/MscXzn-IcePrimitives.md) |
 | #307 [SH18] The Eye / 程序化眼部特写 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个程序化眼部特写。它用 SDF 拼出脸部和眼球结构，用折射 raymarch 找虹膜位置，再叠加虹膜噪声、血丝、皮肤 bump、环境反射、眨眼动画和后期色差，形成接近写实的单眼近景。 | [doc](../../../deep-generated/shaders/MsKBDG-_SH18_The_Eye.md) |
 | #668 Crystal Drops / 多 pass 透明液滴光学 shader | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF raymarch 出晶体水滴，通过 cubemap 做环境折射/反射，再把深度交给后处理 pass 生成锐化、景深、bokeh、色… | [doc](../../../deep-generated/shaders/XlSBRW-Crystal_Drops.md) |
 | #459 Shuffle box / 透明盒体色散实验 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个透明盒体色散实验。它用 SDF 生成动态扰动的 box/line 结构，并把渲染写成多波长、多 bounce 的折射循环，通过每个波长不同 IOR、环境光和全反射分支制造出 shuffle box 的玻璃色散效果。 | [doc](../../../deep-generated/shaders/7t3SW8-Shuffle_box.md) |
+| #663 Cloudy crystal / CC0 云晶体 shader | 已深读，建议二次审计（reviewed_visual_and_code_cc0_crystal） | CC0 云晶体 shader。它用四次球体解析求交生成圆角玻璃晶体外壳，用折射 ray 在内部 marble fractal 密度场中 marching 出青蓝/洋红云团，再叠加 sky reflection、Fresnel、高光和后处理。 | [doc](../../../deep-generated/shaders/fdlSDl-Cloudy_crystal.md) |
 
 本章学习目标：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
 
@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 20，二次审计候选 29
+- 整理质量：初次深读 40，二次复查 22，二次审计候选 29
 
 高频辅助技术：
 
@@ -337,7 +337,7 @@ GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成
 - 深读：[doc](../../../deep-generated/shaders/MscXzn-IcePrimitives.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、PBR_BRDF
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
@@ -1435,7 +1435,7 @@ abs(sd)-thickness 是把实体 SDF 变成薄壳玻璃的快捷方法。；简单
 - 深读：[doc](../../../deep-generated/shaders/4t2SWW-Ray_Marching_Experiment_n_35.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、PBR_BRDF
 - Pass/Input：pass image 1；input cubemap 1，texture 1；预览 完整可预览
 

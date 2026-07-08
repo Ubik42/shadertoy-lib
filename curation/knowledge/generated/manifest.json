@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 621
+        "count": 623
       },
       {
         "id": "raymarching-sdf",
@@ -432,7 +432,7 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 191
+        "count": 192
       },
       {
         "id": "volumetric-clouds",
@@ -447,7 +447,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 758
+        "count": 759
       },
       {
         "id": "path-tracing",
@@ -467,7 +467,7 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 219
+        "count": 220
       },
       {
         "id": "patterns-geometry",
@@ -497,7 +497,7 @@
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 144
+        "count": 145
       },
       {
         "id": "visual-composition",

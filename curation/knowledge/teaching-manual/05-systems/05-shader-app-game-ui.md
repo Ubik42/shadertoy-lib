@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 30，二次审计候选 40
+- 整理质量：初次深读 59，二次复查 31，二次审计候选 40
 
 高频辅助技术：
 
@@ -1585,7 +1585,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 - 深读：[doc](../../../deep-generated/shaders/XsVcDy-glyphspinner.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 参考，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、2D SDF 图形、鼠标、纹理采样、Blur_Gaussian_Bokeh、可完整预览
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 

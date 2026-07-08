@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。
 - 这是 2D 程序纹理，不是体积火焰。
 - 后续分类应与 `lslXRS` 合并到 nimitz flow-noise animation 系列。
+
+## 二次复查记录
+
+Noise animation - Flow 是 nimitz flow-noise 系列里偏“旋涡图形化”的版本。它和 Lava 使用相近的 ridged fBm 与红橙倒数调色，但位移场不是噪声梯度，而是 `grid(p)=sin(p.x)*cos(p.y)` 组成的简单方向场，并且主动 `normalize(gr)` 来强化 swirl。教学时应和 Lava 成对讲：同一 flow-noise 框架如何因为位移场选择而变成不同气质。
+
+`flow` 中每个 octave 都先让基础坐标 `bp += time*1.5`，再构造 `gr = vec2(grid(p*3.-time*2.), grid(p*3.+4.-time*2.))*0.4`。这两个 grid 采样相当于一个人造二维向量场，`normalize(gr)*0.4` 会把方向信息保留、幅度统一，导致纹理更容易形成卷涡而不是自然湍流。随后 `gr` 还会被位置和时间驱动的旋转矩阵扭转。
+
+噪声本体仍来自 `texture(iChannel0, x*.01).x`，每层用 `sin(noise(p)*8.)*.5+.5` 变成 ridged 亮暗，再按 `1/z` 累加。`p = mix(bp,p,.5)` 比 Lava 的 0.77 更弱，说明这个版本虽然有强方向场，但每层会更快回到基础坐标，避免完全失控。尺度上 `p *= 2.5` 和矩阵 `m2` 让细节持续旋转放大。
+
+主函数额外加入 `spiral(p,3.)`：用 `log(r)` 和 `atan` 构造对数螺旋距离，再乘到 `rz` 上，形成画面中明亮的螺旋火线。独特亮点是“把无主题的 flow noise 变成明确图形主体”。源码为 CC BY-NC-SA 3.0，教学书应把它归入 animated procedural texture 而不是 3D fire。
+
+## 后续复查重点
+
+- 教学书中建立 nimitz flow-noise 小节，对照 gradient advection、normalized grid swirl、spiral mask 三个要素。
+- 可补参数对照表：Lava 的 `.77` 平流强度 vs Flow 的 `.5` 和 normalize。
+- 前端标签建议补 flow-noise-series、normalized-vector-field、spiral-mask、cc-by-nc-sa。

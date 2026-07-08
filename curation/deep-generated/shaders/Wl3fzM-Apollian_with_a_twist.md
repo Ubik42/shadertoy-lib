@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码标注 CC0。
 - 这是 2D 分形可视化，不是三维 Apollonian raymarch。
 - 标题里 Apollian 应视作 Apollonian 相关拼写变体保留。
+
+## 二次复查记录
+
+Apollian with a twist 是“4D Apollonian fold 生成 2D 发光图案”的 CC0 样本。它没有沿三维空间 raymarch 一个实体，而是把屏幕平面点映射进四维分形距离函数，再把距离场当作平面装饰线条渲染。教学时应放在 2D fractal distance-field visualization，而不是 3D fractal object。
+
+`apollian(vec4 p,s)` 里最关键的是两步：`p=-1.+2.*fract(.5*p+.5)` 把四维点折回 `[-1,1]` 周期盒；`k=s/dot(p,p)` 做反演缩放，并把总 scale 累乘起来。循环 7 次后返回 `abs(p.y)/scale`，形成类似 Apollonian packing 的距离层次。因为输入是 vec4，它可以通过额外维度和旋转得到比普通二维公式更丰富的变化。
+
+`weird(vec2 p)` 把 2D 屏幕点扩展成 `vec4(p.x,p.y,0,0)`，加入四维时间 offset，并在 `yz`、`xz` 平面旋转。`pp.w = .125*(1.-tanh(length(pp.xyz)))` 让第四维与离中心距离相关，避免只是固定切片。`df` 包装缩放后，`color` 直接使用这个距离值画线、投影和 glow。
+
+渲染层有两个虚拟光源 `lp1/lp2`，通过平面交点 `bp/sp1/sp2` 和再次查询 `df` 来估计类似阴影/投影的贡献；主体颜色用 HSV 随半径和时间变化，边缘 glow 使用 `exp(-(10.+100.*tanh(l))*max(d,0.))`。独特亮点是它把分形距离场处理成 UI/星图式发光装饰，而不是传统黑底 fractal explorer。
+
+## 后续复查重点
+
+- 教学书中与 3D Apollonian/raymarch 分形区分，补“距离场也可以只做平面图案”的说明。
+- 可补 `fract fold + inversion scale` 的公式拆解。
+- 前端标签建议补 apollonian-4d-fold、2d-fractal-distance-field、glowing-ui-pattern、cc0。

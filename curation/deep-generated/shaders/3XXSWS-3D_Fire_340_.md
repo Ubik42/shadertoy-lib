@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码中未看到明确许可声明。
 - 短代码重可读性较低，不适合作为工程模板直接复用。
 - 没有物理燃烧、温度或烟雾模拟，重点是视觉近似。
+
+## 二次复查记录
+
+3D Fire [340] 是 Xor 的“短代码 3D turbulence 火柱”样本。它没有噪声纹理、没有流体模拟、没有温度场，却用 50 步 raymarch、坐标扭转、多频 cosine turbulence 和距离倒数 glow 做出了立体火焰。教学时应放在 compact volumetric fire / code-golf turbulence。
+
+主循环把像素转成射线采样点：`p = z * normalize(vec3(I+I,0)-iResolution.xyy)`，然后 `p.z += 5.+cos(t)` 把火柱推到视野前方。`p.xz *= mat2(cos(p.y*.5+vec4(...))) / max(p.y*.1+1.,.1)` 同时做两件事：高度越高旋转角越变，产生火焰扭动；再除以高度相关因子，让形体向上变窄/扩展，接近火舌形状。
+
+内部 turbulence loop `for(d=2.; d<15.; d/= .6)` 实际上频率不断升高，因为除以 0.6 等于乘 1.67。每层把 `cos((p.yzx - vec3(t/.1,t,d))*d)/d` 加到 `p`，相当于用几组相位不同的 cosine 波替代传统噪声。短代码里这比 fBm 噪声函数更省字符，也更适合形成卷曲火焰。
+
+距离步进使用 `d=.01+abs(length(p.xz)+p.y*.3-.5)/7.`，可理解为一个被扰动的空心锥/火焰壳距离。颜色累积 `O += (sin(z/3.+vec4(7,2,3,0))+1.1)/d`，越靠近壳面越亮，`sin` 相位给出黄橙红层次，最后 `tanh(O/1e3)` 做 HDR 压缩。独特亮点是它展示了 2D turbulence 技法如何迁移到 3D 采样空间。
+
+## 后续复查重点
+
+- 教学书中与 Combustible Voronoi、Noise animation Lava/Flow 对照，区分 2D texture fire、3D raymarched fire、Voronoi smoke fire。
+- 可补“cosine turbulence 替代噪声”的短代码技巧。
+- 前端标签建议补 compact-3d-fire、cosine-turbulence、distance-glow-accumulation、tanh-tonemap。

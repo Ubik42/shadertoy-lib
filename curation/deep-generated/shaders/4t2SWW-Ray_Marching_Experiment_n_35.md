@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。
 - 位移基于 `p.xz`，不是严格无缝球面 UV，特定角度可能有拉伸。
 - 分类时应标为 displaced SDF sphere / reflective refractive material。
+
+## 二次复查记录
+
+Ray Marching Experiment n°35 是“2D 程序图案驱动 3D SDF 位移材质”的案例。它的基础几何非常简单，几乎就是一个被半径扰动的球，但通过 cubemap 反射、折射和位移颜色混合，做出了半透明凝胶/玻璃虫壳的质感。教学时应放在 displaced SDF sphere / refractive material，而不是复杂物体建模。
+
+`effect(vec2 g)` 来自作者旧的 2D shader 思路：把坐标缩小、随时间横向漂移、加入正弦扭曲，再从 `iChannel1` 纹理采样并经过 `smoothstep` 得到高对比图案。`displacement(vec3 p)` 直接取 `effect(p.xz)`，用颜色点积得到 `dist`，并把颜色一起返回给 `map`。因此几何位移和最终表面颜色来自同一份 2D 图案，视觉上会保持一致。
+
+`map` 仍是球体 SDF：`dist = osphere(p, 5.-y)`，其中 `y=1.-smoothstep(...disp.x)`。这意味着纹理高低不是在真实球面 UV 上采样，而是在世界空间 `xz` 平面投影到球体上，优点是简单，缺点是某些角度会有拉伸/接缝感。raymarch 命中后 `calcNormal(p,0.1)` 用差分包含位移后的法线，`calcAO` 用 5 次外推采样增强凹凸层次。
+
+材质层同时使用 `iChannel0` cubemap：先 `reflect(rd,n)` 得到环境反射，再用 `refract(ray,n,refr_a)` 加一层折射采样，随后乘上 BRDF 近似项，最后和 `map(p).yzw` 的位移颜色混合。这个 shader 的独特亮点是把“图案位移、环境反射、折射、AO、Fresnel”压在一个小型实验里。源码为 CC BY-NC-SA 3.0，复用需要遵守非商业和相同方式共享。
+
+## 后续复查重点
+
+- 教学书中与 IcePrimitives 对照：一个是位移球的表面折射，一个是透明 SDF 内部出口追踪。
+- 可补“平面投影位移 vs 球面 UV 位移”的局限示意。
+- 前端标签建议补 displaced-sdf-sphere、cubemap-refraction、texture-driven-geometry、cc-by-nc-sa。

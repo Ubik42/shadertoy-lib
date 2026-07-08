@@ -1,7 +1,7 @@
 # Optimization / Code Golf
 
 - Topic ID: `optimization-code-golf`
-- Indexed shaders: 144
+- Indexed shaders: 145
 - Query: `npm run knowledge:query -- --topic=optimization-code-golf --limit=12`
 
 ## Learning Use
@@ -55,6 +55,7 @@
 | Descent 3D | 基于 grid marching 的程序化霓虹城市俯冲 shader | `wdfGW4` | mhnewman | 232 | [doc](../../deep-generated/shaders/wdfGW4-Descent_3D.md) | 一个基于 grid marching 的程序化霓虹城市俯冲 shader。它用哈希生成楼块高度、窗带和竖向招牌，用 DDA 穿越城市格子求交，再叠加紫蓝雾和水平光束，形成高速下降穿楼群的赛博夜景。 |
 | Noise - value - 3D | MIT 许可的 3D value noise 教程 shader | `4sfGzS` | iq | 227 | [doc](../../deep-generated/shaders/4sfGzS-Noise_-_value_-_3D.md) | 一个 MIT 许可的 3D value noise 教程 shader。它实现 integer hash、float hash 和 texture LUT 三种取随机 lattice 值的方法，并在球体和平面上对比单层 3D value noise 与多层 fBm 的颗粒和平滑效果。 |
 | [SH17A] Tiny Clouds | 极短体积云 shader | `lsBfDz` | stubbe | 227 | [doc](../../deep-generated/shaders/lsBfDz-_SH17A_Tiny_Clouds.md) | 一个极短体积云 shader。它用宏反复采样同一噪声纹理的不同尺度，在约 200 次步进中估计云密度，并把负密度区域累积成柔和白色云海。 |
+| 3D Fire [340] | 340 字符级 3D 火焰 raymarch | `3XXSWS` | Xor | 224 | [doc](../../deep-generated/shaders/3XXSWS-3D_Fire_340_.md) | 一个 340 字符级 3D 火焰 raymarch。它在射线采样点上做高度相关旋转、向上扩展和多频 cosine turbulence，再按距离倒数累积暖色 glow，生成一束卷曲的金色火柱。 |
 | glyphspinner | 基于 glyph atlas 距离采样的 3D 字体旋转 sh... | `XsVcDy` | mattz | 224 | [doc](../../deep-generated/shaders/XsVcDy-glyphspinner.md) | 一个基于 glyph atlas 距离采样的 3D 字体旋转 shader。它把 2D 字形近似成可 raymarch 的距离场，在字母之间随时间插值，并用高饱和轮廓色和符号背景做成复古 glyph spinner。 |
 | [SH18] The Eye | 程序化眼部特写 | `MsKBDG` | knarkowicz | 219 | [doc](../../deep-generated/shaders/MsKBDG-_SH18_The_Eye.md) | 一个程序化眼部特写。它用 SDF 拼出脸部和眼球结构，用折射 raymarch 找虹膜位置，再叠加虹膜噪声、血丝、皮肤 bump、环境反射、眨眼动画和后期色差，形成接近写实的单眼近景。 |
 | 1D, 2D & 3D Value Noise | value noise 教学 shader | `4dS3Wd` | morgan3d | 218 | [doc](../../deep-generated/shaders/4dS3Wd-_1D_2D_3D_Value_Noise.md) | 一个 value noise 教学 shader。它实现 1D、2D、3D 三个版本的整数格 value noise 和 fbm，并在同一画面里分别展示曲线、平面纹理和三维球体/地面材质效果。 |
@@ -65,4 +66,3 @@
 | [SH18] Woman | 固定视角的程序人体雕塑 shader | `4tdcWS` | reinder | 207 | [doc](../../deep-generated/shaders/4tdcWS-_SH18_Woman.md) | 一个固定视角的程序人体雕塑 shader。它用 capsule、圆角盒、smooth min 和大量局部姿态矩阵拼出坐姿女性、手指、脚趾和头发，再用 AO、软阴影、背光、发丝噪声高光与胶片噪点做成黑白摄影质感。 |
 | Dual 3D Truchet Tiles | 高密度 3D Truchet 管道迷宫 | `4l2cD3` | Shane | 205 | [doc](../../deep-generated/shaders/4l2cD3-Dual_3D_Truchet_Tiles.md) | 一个高密度 3D Truchet 管道迷宫。它把空间切成随机旋转的立方体 tile，并混合两种连接块来生成看似无穷延伸的科幻管线，再用八边形管体、内发光管、装饰 band、假焦散、雾和 glow 做出机械隧道质感。 |
 | Stars and galaxy | CC0 的程序星空与银河背景 shader | `stBcW1` | mrange | 196 | [doc](../../deep-generated/shaders/stBcW1-Stars_and_galaxy.md) | 一个 CC0 的程序星空与银河背景 shader。它用球面天空坐标、hash 星点、fbm 星云和 ACES 调色组合出带经纬网格、星团和大气渐变的天文视觉，可作为无贴图太空背景和星图式 UI 的参考。 |
-| Sphere FBM | 用 sphere fields 构造 FBM 距离场的 SDF 示例 | `Ws3XWl` | iq | 192 | [doc](../../deep-generated/shaders/Ws3XWl-Sphere_FBM.md) | 一个用 sphere fields 构造 FBM 距离场的 SDF 示例。它不是对实体表面做噪声 displacement，而是把多尺度球场作为有界距离场逐层雕刻，因此孔洞细节仍可被 raymarch 和阴影正确处理。 |

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:51:02.949Z",
+  "generated_at": "2026-07-08T03:53:30.282Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -38697,6 +38697,7 @@
       "document_path": "curation/deep-generated/shaders/MdlXRS-Noise_animation_-_Flow.md",
       "likes": 225,
       "topics": [
+        "shader-fundamentals",
         "procedural-noise",
         "lighting-materials",
         "patterns-geometry",
@@ -38772,6 +38773,11 @@
           },
           {
             "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
             "score": 30,
             "reason": "文本强调调色/颜色函数"
           },
@@ -38787,6 +38793,11 @@
           },
           {
             "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
             "score": 8,
             "reason": "图案几何 topic"
           },
@@ -38799,16 +38810,6 @@
             "chapter": "natural.fire-energy",
             "score": 8,
             "reason": "能量效果 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 14,
-            "reason": "文本强调发光能量"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
           }
         ],
         "manual_reasons": [
@@ -38961,11 +38962,15 @@
       "document_path": "curation/deep-generated/shaders/3XXSWS-3D_Fire_340_.md",
       "likes": 224,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
+        "lighting-materials",
+        "simulation-fluid",
         "space-energy",
-        "texture-media"
+        "texture-media",
+        "optimization-code-golf"
       ],
       "primary_chapter": "natural.fire-energy",
       "primary_chapter_title": "火焰、极光、闪电、等离子与能量线",
@@ -39056,19 +39061,19 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "composition.performance-codegolf",
+            "score": 18,
+            "reason": "性能/短代码 topic"
+          },
+          {
+            "chapter": "composition.performance-codegolf",
+            "score": 14,
+            "reason": "文本强调性能/短代码"
+          },
+          {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [
@@ -39629,6 +39634,7 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "fractal-folding",
         "lighting-materials",
         "visual-composition"
       ],
@@ -39685,6 +39691,11 @@
             "chapter": "foundation.reading-debugging",
             "score": 20,
             "reason": "文本说明是教程/参考"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
           },
           {
             "chapter": "systems.shader-app-game-ui",

@@ -36,3 +36,21 @@ Image pass 基于 IQ primitives 的 SDF 集合，包含 plane、sphere、box、r
 - 源码标注 Creative Commons Non-commercial (NC) license。
 - 作者也说明散射/消光是粗略近似，不是严格物理模型。
 - UI slider 状态会影响外观，本地截图只是默认参数。
+
+## 二次复查记录
+
+IcePrimitives 是“透明 SDF 材质实验台”的高价值样本。它不只是摆了一组 IQ primitive，而是围绕冰/玻璃的核心问题组织代码：外表面命中、粗糙法线、反射、折射进入、内部 travel distance、出口方向、环境二次追踪、近似吸收/内散射和可调参数 UI。教学时应放在 transparent SDF material / refraction pipeline。
+
+Buffer A 是四个 slider 的状态管理。左上/右上 UI 不只是装饰，像素 `(0,0)` 会存 `sliderVal`，Image pass 再通过 `iChannel2` 读取并映射到 `ROUGHNESS`、`ISOVALUE`、`ICE_COLOR`、`REFRACTION_IDX`。这说明 Shadertoy 里简单交互参数可以用 feedback buffer 保存，不需要外部 UI 系统。
+
+几何 `map` 使用 plane、sphere、round box、torus、tri prism、cylinder、torus88、box、twisted torus 和 smooth subtract 组合成展示台，最后 `outData.d = dist - ISOVALUE`。`ISOVALUE` 实际控制等值面厚度/膨胀程度。`sphereTracing` 加了 `bInternal` 参数，内部追踪时把距离符号翻转：外部找进入点，内部找离开点，这是理解透明 SDF 的关键。
+
+`renderIce` 先用三平面噪声 `normalMap` 扰动外表面法线，再算 `refract(dir, normal, 1./REFRACTION_IDX)` 和 `reflect(dir, normal)`。反射只走 `TRACE_reflexion/TRACE_cheap` 到地面或天空；折射会调用 `TRACE_translucentDensity` 在冰体内部 march 到出口，再用出口法线计算二次折射方向，如果发生近似全反射就退回 `reflect`。之后 `TRACE_cheap` 追出射方向看到的地面/天空。
+
+材质合成不是严格物理，但结构完整：内部颜色由 `ICE_COLOR` 在白、灰、蓝、绿、红之间切换，旅行距离 `fTrav` 同时增加雾化和消光感，反射 alpha 使用近似 Fresnel `0.5*(1-abs(dot(dir,n)))`。源码标注 Creative Commons Non-commercial，且作者明确承认内散射/消光是近似；教学书应把它作为透明材质结构教材，而不是物理正确冰模拟。
+
+## 后续复查重点
+
+- 教学书中与 Ray Marching Experiment n°35、Frozen Barrens 的冰材质对照，建立“表面折射、内部出口追踪、场景级冰雪”的层级。
+- 可补透明 SDF 的数据流图：outer hit -> refract -> internal trace -> exit normal -> environment trace。
+- 前端标签建议补 transparent-sdf-material、internal-sphere-tracing、ice-primitives、slider-buffer-ui、noncommercial-license。

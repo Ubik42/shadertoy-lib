@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码中未看到明确许可声明。
 - 依赖外部字体/符号纹理，字体来源也需要追踪。
 - 近似字体距离不等于高质量 SDF 字体，边缘在极端视角下可能不稳定。
+
+## 二次复查记录
+
+glyphspinner 是“glyph atlas 距离采样做可 raymarch 字体玩具”的案例。它不是简单把字体贴到屏幕上，而是把 atlas alpha/距离信息变成三维距离场，在两个正交平面上取字母距离并求交，形成可旋转的厚字母。教学时应放在 typography shader / glyph distance field，而不是普通 2D text effect。
+
+源码标注 CC BY-NC-SA 3.0。`iChannel0` 是 1024x1024、16x16 glyph atlas，`sample_dist_gaussian` 对 alpha/w 通道做 3x3 高斯采样，并减去 `TEX_BIAS=127/255` 得到近似距离。`approx_font_dist` 先用一个矩形外框限制字形区域，再从 atlas 中取指定 ASCII 字符，`max(d,fd)` 把 glyph 距离和外框合成。
+
+`map(vec3 pos)` 选择当前字母 `ca`、下一个 `cb`、再下一个 `cc`。`da` 来自 `pos.xy` 平面的当前/过渡字母，`db` 来自 `pos.zy` 平面的下一个字母，返回 `max(da,db)`。这相当于把两个二维字形距离场正交相交，做出一种 3D 字母截面。`ft>0.9/0.95` 时会用 `min(da,dc)` 平滑加入再切到下一字母，避免硬跳。
+
+交互上，自动时间 `t=0.45*max(0,iTime-2)` 让字母持续旋转，鼠标可以沿屏幕上的 zig-zag 字母路径选择索引。`shade` 用 `d.y/d.z` 的比较决定两种主色，并在 `abs(d.y-d.z)` 边界混入 outline。背景 `scribble` 使用噪声纹理生成方形、线、圆、三角符号，让字体和背景保持同一“符号玩具”语言。边缘抗锯齿不完美，作者也在注释中说明把背景保持粗糙来统一风格。
+
+## 后续复查重点
+
+- 教学书中和 text/glyph atlas、SDF font、distance-field typography 放在同一小节。
+- 可补“两个正交 2D 字形距离场求交得到 3D 字母”的示意。
+- 前端标签建议补 glyph-distance-field、typography-raymarch、atlas-texture-input、cc-by-nc-sa。

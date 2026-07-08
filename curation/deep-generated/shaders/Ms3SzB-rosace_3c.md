@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码中未看到明确许可声明。
 - 它是 2D 伪 3D ribbon，不是真正管线 raymarch。
 - 分类时应标为 polar ribbon / rosace short-code。
+
+## 二次复查记录
+
+rosace 3c 是“极坐标公式族一屏展示”的短代码图案。它不是 raymarch 管状绳结，而是在每个屏幕格子里用极坐标半径公式直接画 ribbon，并用余弦相位伪造深度明暗。教学时应放在 polar formula pattern / short-code ribbon。
+
+主函数先 `U=4.*(U+iMouse.xy)/h` 把屏幕归一化并支持鼠标平移，再 `K=ceil(U)` 取当前格子索引，`U=2.*fract(U)-1.` 得到格子内局部坐标。`K.x/K.y` 是每个格子的参数，决定角度倍频和闭合路径的翼数/绕数，因此同一份公式能在一屏生成多种 rosace 变体。
+
+每个格子把局部坐标转成 `a=atan(U.y,U.x)` 和 `r=length(U)`。循环 7 次，每次用 `A=K.x/K.y*a+iTime` 计算 ribbon 中心半径 `.2*sin(A)+.5`，再用 `smoothstep(1.,1.-120./h,8.*abs(r-center))` 得到抗锯齿带状遮罩。循环末尾 `a += 6.28`，相当于检查多圈 turn，让分数倍频也能闭合成复杂花结。
+
+亮度 `(1.+.8*cos(A))/1.8` 是伪深度：同一条 ribbon 随相位明暗起伏，产生类似绳子前后穿插的错觉。最后 `v*vec4(.8,1,.3,1)` 固定成绿色，`O.g=sqrt(O.g)` 提亮绿通道。独特亮点是短小、公式化、可批量展示参数空间，适合作为“用格子索引生成公式族”的教材。
+
+## 后续复查重点
+
+- 教学书中与其他 polar/parametric/ribbon shader 合并，讲公式图案和伪 3D 阴影。
+- 可补 `K.x/K.y` 对闭合花结的影响表。
+- 前端标签建议补 polar-ribbon、rosace-pattern、formula-family-grid、short-code-2d。
