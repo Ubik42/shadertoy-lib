@@ -34,3 +34,15 @@ deep_status: reviewed_visual_and_code
 
 - 场景复杂度固定，没有加速结构，扩展到大量物体会很慢。
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
+
+## 二次复查记录
+
+这篇应放在“BRDF 参数教学 / 传统 ray tracer”的基础到中级衔接处。它不像现代 PBR demo 那样依赖环境贴图，而是在一个棋盘房间里用大量球体把 roughness、density、reflection、refraction 的变化直接排成矩阵。对学习者来说，这比单个漂亮材质球更适合观察参数如何改变高光形状、反射强度和透明感。
+
+`shadeCookTorrance()` 是核心公式。它先计算光线、视线、半程向量和 NdotL/NdotH/NdotV/VdotH；几何项用 `min(1, 2*NdotH*NdotV/VdotH, 2*NdotH*NdotL/VdotH)`，粗糙项用 Beckmann distribution，Fresnel 用 Schlick 五次方近似。最终颜色是 `NdotL * ((1-K)*spec + K*diffuseColor)`，其中 `density` 在这里更像 diffuse/specular 混合权重，不是物理体积密度。
+
+场景组织是这篇的教学亮点。地面 5x5 球阵逐行/逐列改变 `roughness` 和 `density`；蓝墙方向一组球开启 reflection，用来比较反射材质在不同粗糙度/密度下的表现；橙墙方向一组球开启 refraction，展示折射率和透明贡献；中心青色大球同时开启反射和折射，成为综合例子。它用重复摆放替代 UI，读图成本很低。
+
+`raytrace()` 不是路径追踪，而是有限深度的传统递归式 ray tracing 展开。第一次命中后先算直接光和硬阴影；如果材质允许 reflection，就最多追 3 次反射光线，并按 `1-density` 衰减；如果允许 refraction，就用 Snell 公式计算透射方向、根据 inside 状态切换折射率，也最多追 3 次。它没有能量严格守恒和随机采样，但逻辑足够清楚，适合讲反射/折射递归的基本控制流。
+
+手册中应把它作为 `Image Based PBR Material` 之前的“公式实验室”。先在这里看 Cook-Torrance 公式如何影响直接光，再到 IBL/PBR 条目看环境采样和 roughness map 如何让同一类材质走向实时引擎实践。它的缺点也正好清楚：没有 BVH、没有复杂几何、透明不是物理路径追踪，但教学对比度很高。

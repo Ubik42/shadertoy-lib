@@ -5,10 +5,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Queued records: 386
+- Queued records: 380
 - P0: 0
 - P1: 65
-- P2: 321
+- P2: 315
 
 ## Priority Counts
 
@@ -16,16 +16,16 @@ Source index: `curation/knowledge/generated/shader-index.json`
 |---|---:|
 | P0 | 0 |
 | P1 | 65 |
-| P2 | 321 |
+| P2 | 315 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 281 |
+| complex-technique | 275 |
 | second-pass-reviewed | 254 |
-| multi-pass-feedback | 202 |
 | top-200-audit | 200 |
+| multi-pass-feedback | 197 |
 | preview-capability-gap | 124 |
 | media-runtime-audit | 119 |
 | missing-media | 73 |
@@ -117,5 +117,5 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 34 | [Surfer Boy<br>为固定镜头精心建模的多 pass SDF 卡通人物场景](../curation/deep-generated/shaders/ldd3DX-Surfer_Boy.md) | ldd3DX | complex-technique, multi-pass-feedback, rights-risk-review | Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes.<br>Rights/status flags require reuse caution. |
 | P2 | 34 | [Spectral Path Tracer Test<br>Shadertoy 上的光谱路径追踪实验](../curation/deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md) | 4s3cRr | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 34 | [[SH18] BabyToy<br>胎儿羊膜 SDF 有机体 shader](../curation/deep-generated/shaders/lldyWn-_SH18_BabyToy.md) | lldyWn | media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, rights-risk-review, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
-| ... | ... | ... | ... | ... | 306 more in JSON report |
+| ... | ... | ... | ... | ... | 300 more in JSON report |
 

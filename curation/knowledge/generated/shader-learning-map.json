@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:41:44.456Z",
+  "generated_at": "2026-07-08T02:24:04.116Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -42090,8 +42090,10 @@
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
+        "patterns-geometry",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "material.pbr-brdf",
       "primary_chapter_title": "PBR、BRDF、粗糙度与金属度",
@@ -45476,7 +45478,9 @@
         "volumetric-clouds",
         "lighting-materials",
         "path-tracing",
-        "patterns-geometry"
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media"
       ],
       "primary_chapter": "material.pbr-brdf",
       "primary_chapter_title": "PBR、BRDF、粗糙度与金属度",
@@ -57041,7 +57045,8 @@
         "lighting-materials",
         "path-tracing",
         "postprocessing",
-        "multi-pass-feedback"
+        "multi-pass-feedback",
+        "texture-media"
       ],
       "primary_chapter": "material.normals-shadows-ao",
       "primary_chapter_title": "法线、阴影、AO 与基础光照",
@@ -81368,6 +81373,8 @@
       "likes": 152,
       "topics": [
         "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
         "path-tracing",

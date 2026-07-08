@@ -38,3 +38,15 @@ deep_status: reviewed_visual_and_code
 - `RAY_STACK_SIZE` 固定为 12，多层复杂透明会被截断。
 - 折射、吸收和景深均为演示级近似，不是完整 path tracing。
 - 代码把材质、场景和 stack 调度放在一个大 Buffer 中，后续维护成本高。
+
+## 二次复查记录
+
+这篇适合放在“多层透明 / GLSL 无递归 ray tree”的高级材质章节。它的画面里有蓝色玻璃球、红色透明碗、酒杯、酒液和反射地面，重点不是单个折射公式，而是多个透明物体互相遮挡、反射、折射时，如何在 Shadertoy 的固定循环和无递归限制下管理光线分支。
+
+核心结构是 `RayInfo rayStack[12]`。每个 `RayInfo` 保存 origin、direction、剩余长度、当前介质折射率、所在物体 id、当前颜色、能量权重以及两个 child index。`Scene_GetColorAndDepth()` 先从主相机光线开始向前遍历 stack：每条光线命中表面后计算 surfaceInfo、Fresnel、直接光，并按透明度创建折射 child，按反射率创建反射 child。这样它实际生成了一棵被固定数组截断的反射/折射树。
+
+前向生成之后，代码从 stack 尾部倒序合成颜色。父 ray 会读取 `iChild0/iChild1` 指向的子 ray，把子 ray 颜色按 `vAmount` 累加回来，再对本 ray 应用 atmosphere 和 FX。这个“先展开树、再反向折叠”的模式，是 GLSL 中替代递归函数的关键技巧。它比简单循环 bounce 更适合多个透明物体，因为每次命中都可以同时保留反射与折射两条贡献。
+
+材质层也支撑了多透明表现。`Scene_GetSurfaceInfo()` 为 glass、wine、gloss paint 等物体设置不同 R0、smoothness、transparency 和 refractive index；玻璃区域还会根据局部位置和纹理调整透明度，酒液单独使用高透明度和颜色。Image pass 再读取 Buffer A 的颜色与 CoC，使用黄金角 32 taps 做景深 gather，最后用暖色 tonemap/color grade 把技术 demo 变成静物摄影感。
+
+手册中可把它和 `Refraction + post proc` 对照：`Refraction + post proc` 是单条光线在一个抽象玻璃体内有限反弹，代码短、流程集中；本篇是多个透明对象的栈式分支和反向合成，代码更重，但更接近真实场景里“杯子、液体、玻璃球同时出现”的问题。学习重点应是 ray tree 管理，而不是把它误读成完整 path tracing。

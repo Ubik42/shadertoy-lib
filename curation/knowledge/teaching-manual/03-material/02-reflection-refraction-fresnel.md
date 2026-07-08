@@ -37,7 +37,7 @@
 |---|---|---|---|
 | #892 Creation Stone / 透明蓝色宝石/水晶 shader | 已深读，建议二次审计（reviewed_visual_and_code_creation_stone_density_feedback） | Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A raymarch 多面体外壳并缓存法线与距离，再在 Image pass 中折射进入内部密度场，混合 cubemap 反射、Fresnel、蓝… | [doc](../../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
 | #963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例 | 已深读，已有二次复查记录（reviewed_visual_and_code_refraction_fresnel） | 透明玻璃材质的反射折射与菲涅耳教学案例。它用 cubemap 作为环境、checkerboard 作为参照平面，主物体默认是玻璃球；相机光线命中玻璃后按 Fresnel 权重混合外部反射和内部折射路径，内部路径会多次反射并按距离累积吸收。… | [doc](../../../deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
-| #607 Multiple Transparency / 手动 ray stack 的多透明物体实验 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个手动 ray stack 的多透明物体实验。它在 Buffer A 中构造反射/折射子光线栈，反向累积颜色和吸收，再由 Image pass 做景深和调色，展示多层玻璃、酒液和高光互相穿透的效果。 | [doc](../../../deep-generated/shaders/XtyGWD-Multiple_Transparency.md) |
+| #607 Multiple Transparency / 手动 ray stack 的多透明物体实验 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个手动 ray stack 的多透明物体实验。它在 Buffer A 中构造反射/折射子光线栈，反向累积颜色和吸收，再由 Image pass 做景深和调色，展示多层玻璃、酒液和高光互相穿透的效果。 | [doc](../../../deep-generated/shaders/XtyGWD-Multiple_Transparency.md) |
 | #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 已深读，建议二次审计（reviewed_visual_and_code_refractive_crystal_volume） | 一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积… | [doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
 | #290 IcePrimitives / 可调参数的 SDF 冰材质基元展示 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个可调参数的 SDF 冰材质基元展示。它把多种 raymarched primitives 组合在同一场景里，通过内部 sphere tracing、折射出口追踪、反射、三平面噪声法线和 slider UI 演示半透明冰块的近似渲染。 | [doc](../../../deep-generated/shaders/MscXzn-IcePrimitives.md) |
 | #307 [SH18] The Eye / 程序化眼部特写 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个程序化眼部特写。它用 SDF 拼出脸部和眼球结构，用折射 raymarch 找虹膜位置，再叠加虹膜噪声、血丝、皮肤 bump、环境反射、眨眼动画和后期色差，形成接近写实的单眼近景。 | [doc](../../../deep-generated/shaders/MsKBDG-_SH18_The_Eye.md) |
@@ -57,11 +57,11 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #892 Creation Stone / 透明蓝色宝石/水晶 shader | 已深读，建议二次审计（reviewed_visual_and_code_creation_stone_density_feedback） | Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A raymarch 多面体外壳并缓存法线与距离，再在 Image pass 中折射进入内部密度场，混合 cubemap 反射、Fresnel、蓝… | [doc](../../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
-| #607 Multiple Transparency / 手动 ray stack 的多透明物体实验 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个手动 ray stack 的多透明物体实验。它在 Buffer A 中构造反射/折射子光线栈，反向累积颜色和吸收，再由 Image pass 做景深和调色，展示多层玻璃、酒液和高光互相穿透的效果。 | [doc](../../../deep-generated/shaders/XtyGWD-Multiple_Transparency.md) |
 | #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 已深读，建议二次审计（reviewed_visual_and_code_refractive_crystal_volume） | 一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积… | [doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
 | #290 IcePrimitives / 可调参数的 SDF 冰材质基元展示 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个可调参数的 SDF 冰材质基元展示。它把多种 raymarched primitives 组合在同一场景里，通过内部 sphere tracing、折射出口追踪、反射、三平面噪声法线和 slider UI 演示半透明冰块的近似渲染。 | [doc](../../../deep-generated/shaders/MscXzn-IcePrimitives.md) |
 | #307 [SH18] The Eye / 程序化眼部特写 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个程序化眼部特写。它用 SDF 拼出脸部和眼球结构，用折射 raymarch 找虹膜位置，再叠加虹膜噪声、血丝、皮肤 bump、环境反射、眨眼动画和后期色差，形成接近写实的单眼近景。 | [doc](../../../deep-generated/shaders/MsKBDG-_SH18_The_Eye.md) |
 | #668 Crystal Drops / 多 pass 透明液滴光学 shader | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF raymarch 出晶体水滴，通过 cubemap 做环境折射/反射，再把深度交给后处理 pass 生成锐化、景深、bokeh、色… | [doc](../../../deep-generated/shaders/XlSBRW-Crystal_Drops.md) |
+| #459 Shuffle box / 透明盒体色散实验 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个透明盒体色散实验。它用 SDF 生成动态扰动的 box/line 结构，并把渲染写成多波长、多 bounce 的折射循环，通过每个波长不同 IOR、环境光和全反射分支制造出 shuffle box 的玻璃色散效果。 | [doc](../../../deep-generated/shaders/7t3SW8-Shuffle_box.md) |
 
 本章学习目标：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
 
@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 14，二次审计候选 29
+- 整理质量：初次深读 40，二次复查 16，二次审计候选 29
 
 高频辅助技术：
 
@@ -261,7 +261,7 @@ Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A ra
 - 深读：[doc](../../../deep-generated/shaders/XtyGWD-Multiple_Transparency.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、纹理采样、Blur_Gaussian_Bokeh、色调映射、路径追踪
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，cubemap 1；预览 完整可预览
 
@@ -285,7 +285,7 @@ GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成
 
 **对照阅读**
 
-#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#197 Fractured Orb / 碎裂透明球体 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例
+#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#197 Fractured Orb / 碎裂透明球体 shader
 
 **边界与注意**
 
@@ -323,7 +323,7 @@ GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成
 
 **对照阅读**
 
-#892 Creation Stone / 透明蓝色宝石/水晶 shader、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#16 Playing marble / 玻璃弹珠/大理石球 shader
+#892 Creation Stone / 透明蓝色宝石/水晶 shader、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#607 Multiple Transparency / 手动 ray stack 的多透明物体实验
 
 **边界与注意**
 
@@ -663,7 +663,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 
 **对照阅读**
 
-#224 Displacement with Dispersion / 由反馈动力系统驱动的色散位移 shader、#607 Multiple Transparency / 手动 ray stack 的多透明物体实验、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader
+#607 Multiple Transparency / 手动 ray stack 的多透明物体实验、#224 Displacement with Dispersion / 由反馈动力系统驱动的色散位移 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader
 
 **边界与注意**
 
@@ -714,7 +714,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 - 深读：[doc](../../../deep-generated/shaders/flGyDd-Refraction_post_proc.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、路径追踪
 - Pass/Input：pass buffer 2，image 1；input buffer 3；预览 完整可预览
 
@@ -1497,7 +1497,7 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 
 **对照阅读**
 
-#193 Traced Tunnel / 粗糙反射方形隧道 shader、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#663 Cloudy crystal / CC0 云晶体 shader、#464 Desire Crystal / 短代码透明晶体 raymarcher
+#193 Traced Tunnel / 粗糙反射方形隧道 shader、#607 Multiple Transparency / 手动 ray stack 的多透明物体实验、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#663 Cloudy crystal / CC0 云晶体 shader
 
 **边界与注意**
 

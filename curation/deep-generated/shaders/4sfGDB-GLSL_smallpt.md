@@ -38,3 +38,15 @@ deep_status: reviewed_visual_and_code
 - 需要多帧收敛，自动截图仍有明显噪声。
 - 原注释说明不支持 resize，累积 buffer 尺寸变化会破坏结果。
 - 只支持固定球场景，不是通用 mesh/path tracing 管线。
+
+## 二次复查记录
+
+这篇适合放在“渐进式 path tracing / smallpt 移植”的基础章节。它的价值不在画面干净，而在把经典 smallpt 的核心结构搬到 GLSL：球体解析求交、Cornell box、大球模拟墙面、漫反射/镜面/折射三种材质、随机路径和 feedback buffer 跨帧累积。
+
+场景由 9 个 sphere 构成。前 6 个半径 `1e5` 的巨大球模拟左右墙、前后墙、地面和天花板；第 6 个小球是镜面， 第 7 个小球是折射玻璃，第 8 个大球/光源提供顶灯。用球模拟平面让 `intersect()` 只需要一种解析求交函数，这正是 smallpt 适合教学的原因：几何系统极简，注意力集中在路径采样。
+
+`radiance()` 是路径循环。每次命中后根据材质分三支：`DIFF` 用余弦半球随机方向，并可选 next event prediction 直接采样顶灯球体；`SPEC` 只做完美反射；`REFR` 计算折射方向、Fresnel 反射概率和 Russian roulette，在反射与折射之间随机选择。`mask` 保存路径 throughput，`acc` 累积发光和直接采样贡献。
+
+Buffer A 负责 progressive accumulation。每帧每像素跑 `SAMPLES=4` 条路径，从 iChannel0 读取上一帧累计均值和样本数 `accum.a`，再用 `(accum.rgb * accum.a + color) / samples` 更新平均值。Image pass 只把 buffer 结果 clamp 后做 `pow(1/2.2)` 显示。这个结构能解释为什么截图有噪声：它依赖时间收敛，单帧或少帧预览不会干净。
+
+手册中可把它和 `Path tracing cornellbox with MIS` 对照：`smallpt` 用 feedback buffer 累积、多材质和折射，适合讲路径状态；`MIS Cornell` 单 pass、无累积、材质简单，但重点讲面积光直接采样和 MIS 权重。二者合起来能构成“从最小 path tracer 到降噪采样策略”的学习路线。

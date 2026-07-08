@@ -5,16 +5,16 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 386,
+    "queued_count": 380,
     "p0": 0,
     "p1": 65,
-    "p2": 321
+    "p2": 315
   },
   "counts_by_category": {
-    "complex-technique": 281,
+    "complex-technique": 275,
     "second-pass-reviewed": 254,
-    "multi-pass-feedback": 202,
     "top-200-audit": 200,
+    "multi-pass-feedback": 197,
     "preview-capability-gap": 124,
     "media-runtime-audit": 119,
     "missing-media": 73,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 0,
     "P1": 65,
-    "P2": 321
+    "P2": 315
   },
   "queue": [
     {
@@ -8799,54 +8799,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "ld3SRr",
-      "name": "Image Based PBR Material",
-      "zh_subtitle": "Shadertoy 版 image based PBR 材质实验",
-      "author": "Bers",
-      "likes": 218,
-      "sequence": 313,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ld3SRr",
-      "document_path": "curation/deep-generated/shaders/ld3SRr-Image_Based_PBR_Material.md",
-      "local_folder": "assets/love-top-1000/000218-ld3SRr-Image_Based_PBR_Material",
-      "render_sample": "artifacts/render-samples/ld3SRr-Image_Based_PBR_Material.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "cubemap": 2,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "wdKBz1",
       "name": "Morning Commute",
       "zh_subtitle": "清晨列车通勤场景",
@@ -8948,49 +8900,6 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "4sfGDB",
-      "name": "GLSL smallpt",
-      "zh_subtitle": "GLSL 版 smallpt path tracer",
-      "author": "Zavie",
-      "likes": 184,
-      "sequence": 426,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4sfGDB",
-      "document_path": "curation/deep-generated/shaders/4sfGDB-GLSL_smallpt.md",
-      "local_folder": "assets/love-top-1000/000184-4sfGDB-GLSL_smallpt",
-      "render_sample": "artifacts/render-samples/4sfGDB-GLSL_smallpt.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "ts2cWD",
       "name": "Waterfall - Procedural GFX",
       "zh_subtitle": "用 SDF 和渐进采样重现 Escher《Waterfall》...",
@@ -9030,51 +8939,6 @@
       },
       "input_types": {
         "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "flGyDd",
-      "name": "Refraction + post proc",
-      "zh_subtitle": "实时 SDF 折射和后处理示例",
-      "author": "mrange",
-      "likes": 166,
-      "sequence": 512,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/flGyDd",
-      "document_path": "curation/deep-generated/shaders/flGyDd-Refraction_post_proc.md",
-      "local_folder": "assets/love-top-1000/000166-flGyDd-Refraction_post_proc",
-      "render_sample": "artifacts/render-samples/flGyDd-Refraction_post_proc.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "optimization-code-golf"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 3
       },
       "missing_media_inputs": [],
       "rights_flags": [
@@ -9141,54 +9005,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "XtyGWD",
-      "name": "Multiple Transparency",
-      "zh_subtitle": "手动 ray stack 的多透明物体实验",
-      "author": "P_Malin",
-      "likes": 152,
-      "sequence": 607,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XtyGWD",
-      "document_path": "curation/deep-generated/shaders/XtyGWD-Multiple_Transparency.md",
-      "local_folder": "assets/love-top-1000/000152-XtyGWD-Multiple_Transparency",
-      "render_sample": "artifacts/render-samples/XtyGWD-Multiple_Transparency.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "cubemap": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "DstcWn",
       "name": "Raytraced Rolling Ball",
       "zh_subtitle": "实时伪路径追踪走廊场景",
@@ -9229,48 +9045,6 @@
         "buffer": 2,
         "texture": 2
       },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4lfcDr",
-      "name": "Path tracing cornellbox with MIS",
-      "zh_subtitle": "Cornell Box MIS 路径追踪 shader",
-      "author": "cschied",
-      "likes": 149,
-      "sequence": 640,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4lfcDr",
-      "document_path": "curation/deep-generated/shaders/4lfcDr-Path_tracing_cornellbox_with_MIS.md",
-      "local_folder": "assets/love-top-1000/000149-4lfcDr-Path_tracing_cornellbox_with_MIS",
-      "render_sample": "artifacts/render-samples/4lfcDr-Path_tracing_cornellbox_with_MIS.png",
-      "deep_status": "reviewed_visual_and_code_path_tracing",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
@@ -11765,45 +11539,6 @@
       "input_types": {
         "buffer": 2
       },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XsXXDB",
-      "name": "Cook-Torrance",
-      "zh_subtitle": "Cook-Torrance 材质教学 ray tracer",
-      "author": "xbe",
-      "likes": 208,
-      "sequence": 339,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XsXXDB",
-      "document_path": "curation/deep-generated/shaders/XsXXDB-Cook-Torrance.md",
-      "local_folder": "assets/love-top-1000/000208-XsXXDB-Cook-Torrance",
-      "render_sample": "artifacts/render-samples/XsXXDB-Cook-Torrance.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "patterns-geometry"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"

@@ -57,6 +57,18 @@ Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求
 - 场景几何是硬编码 Cornell Box，不包含复杂材质、纹理、BVH、折射或 Russian roulette。
 - `NUM_SAMPLES = 32` 与 `NUM_BOUNCES = 3` 对实时预览尚可，但不代表收敛质量。
 
+## 二次复查记录
+
+这篇应放在“path tracing 采样策略 / MIS”的章节。它和 `GLSL smallpt` 都是 Cornell box，但教学重点完全不同：`smallpt` 讲路径状态、材质分支和跨帧累积；本篇把材质简化到漫反射，把精力集中在 next event estimation 与 BRDF sampling 的权重组合上。
+
+`pt_mis()` 是核心。第一次相交如果直接打到面积光，就返回光源辐射；否则每个 bounce 先构建基于法线的正交基，再执行两种采样。第一种是 NEE：`sample_light()` 在矩形面积光上取一点，计算到该点方向、几何项 `G`、light pdf 和 brdf pdf，如果 `test_visibility()` 没被遮挡，就把 `Le * brdf / light_pdf` 按 MIS 权重加入贡献。第二种是 BRDF sampling：按余弦半球采样下一条路径，如果下一次命中光源，再用 brdf pdf 与 light pdf 计算另一侧权重。
+
+这里的 MIS 权重是 balance heuristic 的简化形式：NEE 分支使用 `light_pdf / (light_pdf + brdf_pdf)`，BRDF 命中光源分支使用 `brdf_pdf / (light_pdf + brdf_pdf)`。虽然示例把漫反射 brdf pdf 写成常量 `1/PI`，没有完整表达余弦加权 pdf 的所有细节，但它清楚展示了一个核心思想：同一条光路可能被“采光源”或“采 BRDF”两种策略采到，不能简单相加，需要按各自概率分配贡献。
+
+场景求交全部手写。`intersect_plane()`、`intersect_box()`、`intersect_light()` 构成 Cornell box、两个盒子和矩形灯；`test_visibility()` 用二次求交判断阴影线段是否被挡；`encrypt_tea()` 和 `get_random()` 给每像素每 sample 提供随机数；`dFdx/dFdy` 用于亚像素 jitter。没有 buffer 累积，所以它用 `NUM_SAMPLES=32` 尽量在单帧内压低噪声。
+
+手册中应强调它是“采样策略样本”，不是完整渲染器。想理解 path tracing 全局光，可以先看 `GLSL smallpt`；想理解为什么小面积光噪声大、为什么要直接采光、为什么 MIS 能合并两种估计器，再看本篇。后续如果做工程扩展，最自然的方向是加 feedback buffer 累积、Russian roulette、更多 BSDF 和 BVH，但教学核心已经在 `pt_mis()` 里。
+
 ## 后续复查重点
 
 - 做一个累积版 variant，用 buffer 保存 progressive sampling。

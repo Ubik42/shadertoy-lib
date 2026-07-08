@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:41:43.771Z",
+  "generated_at": "2026-07-08T02:24:03.363Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -27626,8 +27626,10 @@
           "path-tracing",
           "postprocessing",
           "multi-pass-feedback",
+          "patterns-geometry",
           "interaction-game-ui",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "hdr",
@@ -29801,18 +29803,21 @@
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
+          "mouse|iMouse|鼠标",
+          "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection",
-          "mouse|iMouse|鼠标"
+          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
         "topics": [
           "raymarching-sdf",
           "volumetric-clouds",
           "lighting-materials",
           "path-tracing",
-          "patterns-geometry"
+          "patterns-geometry",
+          "interaction-game-ui",
+          "texture-media"
         ],
         "shadertoy_tags": [
           "3d",
@@ -37081,7 +37086,8 @@
           "lighting-materials",
           "path-tracing",
           "postprocessing",
-          "multi-pass-feedback"
+          "multi-pass-feedback",
+          "texture-media"
         ],
         "shadertoy_tags": [
           "3d",
@@ -52524,6 +52530,8 @@
         ],
         "topics": [
           "raymarching-sdf",
+          "fractal-folding",
+          "volumetric-clouds",
           "water-terrain-nature",
           "lighting-materials",
           "path-tracing",
