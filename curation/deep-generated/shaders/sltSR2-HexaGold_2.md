@@ -55,6 +55,14 @@ Pass 结构如下：
 - 和其它 hex/tunnel 条目做交叉索引，整理“重复空间 + 隧道镜头”的常用写法。
 - 前端展示中补充授权标识，避免被误认为无限制素材。
 
+## 二次复查记录
+
+这条适合放在“重复空间隧道 + 金属材质”的学习节点。`common_map` 是关键，它同时服务几何和材质：先对空间做随 z 变化的旋转和上下镜像，再用两排错位的 `sdHexPrism` 在 x/z 上重复出蜂巢结构；`map` 对波动隧道壁和 hex pattern 做 smooth max，形成六边形镂空/凸起关系。
+
+材质和运动也很清楚。`mat` 复用 `common_map` 的 df0/df1 判断面与侧边，避免几何和材质漂移；相机沿 z 方向高速前进，命中后做 normal、AO、soft shadow，再用 cubemap 反射乘以金色基色。它不是复杂 PBR，但“cubemap 反射 + 金色调 + 距离雾”足够让隧道像金属蜂巢。
+
+教学手册里可以把它作为 hex tunnel 的标准拆解：hex prism 重复、波动通道、几何/材质共享 map、cubemap 金属反射。授权为 CC BY-NC-SA 3.0，复用需要署名、非商业和相同方式共享；内部学习可抽象方法，不直接搬代码。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/sltSR2-HexaGold_2.md`

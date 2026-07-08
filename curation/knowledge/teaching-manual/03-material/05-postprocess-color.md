@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab … | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | #832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程 | 已深读，建议二次审计（reviewed_visual_and_code_crt_multipass_tutorial） | 一个结构清楚的 CRT 后处理教程。它把“源图”“屏幕模拟”“bloom”拆成三个 pass，适合学习 CRT 效果的组成部分，也适合作为 GameMaker/2D 游戏画面后处理的参考。 | [doc](../../../deep-generated/shaders/DtscRf-GM_Shaders_CRT.md) |
-| #724 Unstable Universe / 多 pass 后处理链条示例 | 已深读，建议二次审计（reviewed_visual_and_code_unstable_universe_multipass_dof） | 一个多 pass 后处理链条示例。它把 SDF 场景渲染、深度写出、景深采样、径向模糊和色差分成独立 pass，适合学习“把空间场景结果变成电影感画面”的基本管线。 | [doc](../../../deep-generated/shaders/wtlfz8-Unstable_Universe.md) |
 | #729 Blurry Spheres / 紧凑的单 pass 景深示例 | 已深读，建议二次审计（reviewed_visual_and_code_blurry_spheres_cone_dof） | 一个紧凑的单 pass 景深示例。它没有先渲染深度再做后处理，而是在 marching 过程中把像素射线扩展成 cone，根据焦距改变命中半径和 alpha，从而直接得到失焦球阵。 | [doc](../../../deep-generated/shaders/4scBW8-Blurry_Spheres.md) |
 | #933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理 | 已深读，建议二次审计（reviewed_visual_and_code_multipass_octagon_bokeh_blur_deep） | 一个四 buffer 的八边形 bokeh blur 后处理。它把复杂 aperture 分解为两组可分离线性 blur：水平/垂直一组，对角/反对角一组；每组先阈值强化亮部，再做 16 sample 线性采样；最终 Image pass… | [doc](../../../deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
 | #899 Pixel Art Aesthetics / 把 3D 解析几何转译成手绘像素艺术的多 pass shader | 已深读，建议二次审计（reviewed_visual_and_code_3d_to_pixel_art_crt_deep） | Pixel Art Aesthetics 是一个把 3D 解析几何转译成手绘像素艺术的多 pass shader。Buffer A 只负责求交并输出材质、亮度、抖动和高光数据；Buffer B 根据邻域和调色板规则生成像素描边、离散明暗和… | [doc](../../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md) |
+| #995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例 | 已深读，建议二次审计（reviewed_visual_and_code_bufferless_dither_godrays_deep） | 一个单 pass、无 buffer 的屏幕空间 god rays 示例。它用 BA(uv) 程序生成光源和遮挡 mask，然后在 main pass 中沿当前像素到光源的位置做多次径向采样、衰减累加，并用 Bayer dither 打散采… | [doc](../../../deep-generated/shaders/ltsyWl-Simpler_dither_godrays.md) |
 
 本章学习目标：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 35，二次审计候选 31
+- 整理质量：初次深读 47，二次复查 36，二次审计候选 31
 
 高频辅助技术：
 
@@ -564,7 +564,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 
 **对照阅读**
 
-#505 [SH16B]Escape / 高速隧道逃离场景、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#559 Three Pass DOF Example / 多 pass 景深示例、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader
+#505 [SH16B]Escape / 高速隧道逃离场景、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#559 Three Pass DOF Example / 多 pass 景深示例、#724 Unstable Universe / 多 pass 后处理链条示例
 
 **边界与注意**
 
@@ -806,7 +806,7 @@ Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构
 - 深读：[doc](../../../deep-generated/shaders/wtlfz8-Unstable_Universe.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_unstable_universe_multipass_dof）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_unstable_universe_multipass_dof）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、色散_RGB Shift、分形_空间折叠
 - Pass/Input：pass buffer 3，image 1；input buffer 3；预览 完整可预览
 
@@ -1361,7 +1361,7 @@ Buffer A 是完整的 SDF 隧道场景。path(z) 用正弦横向摆动定义轨�
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#559 Three Pass DOF Example / 多 pass 景深示例、#724 Unstable Universe / 多 pass 后处理链条示例、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#724 Unstable Universe / 多 pass 后处理链条示例、#559 Three Pass DOF Example / 多 pass 景深示例、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo
 
 **边界与注意**
 
@@ -1775,7 +1775,7 @@ Circle & Polygon Lens Flare 是一个图像后处理或屏幕滤镜效果。代�
 
 **对照阅读**
 
-#17 The Drive Home / 雨夜驾驶镜头 shader、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader
+#17 The Drive Home / 雨夜驾驶镜头 shader、#724 Unstable Universe / 多 pass 后处理链条示例、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader
 
 **边界与注意**
 
@@ -1927,7 +1927,7 @@ glitch 不必全屏均匀应用，可以通过二次 raymarch 做对象遮罩。
 
 **对照阅读**
 
-#559 Three Pass DOF Example / 多 pass 景深示例、#505 [SH16B]Escape / 高速隧道逃离场景、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
+#559 Three Pass DOF Example / 多 pass 景深示例、#724 Unstable Universe / 多 pass 后处理链条示例、#505 [SH16B]Escape / 高速隧道逃离场景、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo
 
 **边界与注意**
 

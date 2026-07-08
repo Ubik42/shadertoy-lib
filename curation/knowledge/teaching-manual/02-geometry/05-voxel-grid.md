@@ -39,7 +39,7 @@
 | #837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap | 已深读，已有二次复查记录（reviewed_visual_and_code_voxel_cone_tracing） | 一个把 SDF 场景离散成体素 mipmap，再在最终 pass 中用 cone tracing 近似全局光照的 Shadertoy 工程样本。重点不在几何复杂度，而在“如何用 cubemap pass 当作 3D voxel textu… | [doc](../../../deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md) |
 | #896 Cube Castle / 程序化体素城堡生成器 | 已深读，已有二次复查记录（reviewed_visual_and_code_procedural_voxel_castle_feedback） | 一个程序化体素城堡生成器。它先在 Buffer A/B 里生成建筑、窗户、树木和旗帜语义，再在 Buffer C 中用 voxel DDA、AO、DOF 和时间积累渲染成玩具模型般的城堡场景。 | [doc](../../../deep-generated/shaders/DtBGzt-Cube_Castle.md) |
 | #554 Minecraft / 完整的程序化 Minecraft 体素渲染器 | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_4） | 一个完整的程序化 Minecraft 体素渲染器。它用高度场和 hash 生成地形、树和云，再用整数格 DDA 沿射线逐块遍历，命中后按方块材质、面方向、阴影和邻居 AO 着色。 | [doc](../../../deep-generated/shaders/4ds3WS-Minecraft.md) |
-| #720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minmax mipmap/quadtree traversal 加速体素地形求交的复杂地形 shader。画面上是块状峡谷、草地、蓝… | [doc](../../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md) |
+| #720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap | 已深读，已有二次复查记录（reviewed_visual_and_code_texture_input） | Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minmax mipmap/quadtree traversal 加速体素地形求交的复杂地形 shader。画面上是块状峡谷、草地、蓝… | [doc](../../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md) |
 | #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image p… | [doc](../../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
 | #867 Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本 | 已深读，可直接学习（reviewed_visual_and_code_geometric_cellular_cubemap） | 一个非常有工程价值的 cubemap 体数据打包样本。它展示了如何把昂贵的 3D cellular/Voronoi isosurface 预计算到 cubemap，再在 Image pass 中以平滑采样方式实时 raymarch。 | [doc](../../../deep-generated/shaders/Wt33zH-Geometric_Cellular_Surfaces.md) |
 | #969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distanc… | [doc](../../../deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minmax mipmap/quadtree traversal 加速体素地形求交的复杂地形 shader。画面上是块状峡谷、草地、蓝… | [doc](../../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md) |
 | #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image p… | [doc](../../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
 | #999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景 | 已深读，建议二次审计（reviewed_visual_and_code_snub_polygon_raymarch_traversal） | 一个基于 snub polygon 镶嵌的 raymarch 城市场景。它把空间划分为非正交多边形单元，每个单元按噪声高度挤出成建筑或塔，再用 cell 边界约束步长来稳定遍历复杂镶嵌结构。 | [doc](../../../deep-generated/shaders/W3V3zR-Snub_Polygon_Raymarch_Traversal.md) |
 | #839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr... | 已深读，建议二次审计（reviewed_visual_and_code_grid_lanterns_restricted） | 一个使用 2D grid DDA 加速程序化灯笼场景的 raytracing 示例。每个格子隐式生成一盏灯，射线按格子遍历，只测试当前格子的球/杆，再用邻域解析公式近似 AO 和发光贡献。 | [doc](../../../deep-generated/shaders/4sB3D1-Lanterns.md) |
 | #793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin... | 已深读，建议二次审计（reviewed_visual_and_code_grid_traversal） | Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的小型 ray tracing 样本。它先用解析球体裁剪射线范围，再在规则立方体网格中逐格前进，找到第一个中心落入球体内部的立方体并按命中面轴上色。适合学习 DDA/… | [doc](../../../deep-generated/shaders/7ds3zB-Sphere_of_cubes.md) |
 | #946 Sparse grid marching / 稀疏重复网格 marching 技术示例 | 已深读，建议二次审计（reviewed_visual_and_code_sparse_grid_cell_exit_marching_deep） | Sparse grid marching 是一个稀疏重复网格 marching 技术示例。它把空间划成 cell，绝大多数 cell 为空；空 cell 返回当前射线到 cell 边界的退出距离，少数 cell 才返回球、四面体或盒形物体… | [doc](../../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
+| #748 Outline #1: Voxel tunnel / live-coding 风格的体素隧道 shader | 已深读，建议二次审计（reviewed_visual_and_code_voxel_tunnel_dda_livecoding_deep） | 一个 live-coding 风格的体素隧道 shader。它沿弯曲路径放置相机，用简短的距离函数定义 inverted cylinder tunnel 和移动 octahedron，但射线推进不是普通 sphere tracing，而是… | [doc](../../../deep-generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md) |
 
 本章学习目标：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
-- 整理质量：初次深读 27，二次复查 16，二次审计候选 20
+- 整理质量：初次深读 27，二次复查 17，二次审计候选 20
 
 高频辅助技术：
 
@@ -300,7 +300,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 - 深读：[doc](../../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_texture_input）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_texture_input）
 - 技术标签：地形、山谷、沙漠与自然场景、高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、高度场追踪、SDF_Raymarching、体素_网格遍历、Cubemap
 - Pass/Input：pass common 1，cubemap 1，image 1；input texture 5，cubemap 2；预览 完整可预览
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:43:22.179Z",
+  "generated_at": "2026-07-08T05:46:41.106Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -96808,6 +96808,7 @@
         "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
+        "patterns-geometry",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -96909,14 +96910,14 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
@@ -98075,6 +98076,7 @@
       "document_path": "curation/deep-generated/shaders/wtlfz8-Unstable_Universe.md",
       "likes": 140,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
         "lighting-materials",
@@ -98214,6 +98216,7 @@
       "document_path": "curation/deep-generated/shaders/lcfXD8-kbmarcher_genuary14_2024.md",
       "likes": 140,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "volumetric-clouds",
         "lighting-materials",

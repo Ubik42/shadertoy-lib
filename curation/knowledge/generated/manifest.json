@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 651
+        "count": 653
       },
       {
         "id": "raymarching-sdf",
@@ -472,7 +472,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 440
+        "count": 441
       },
       {
         "id": "space-energy",

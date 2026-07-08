@@ -53,6 +53,14 @@ Pass 结构如下：
 - 增加不同 tile size 和颜色编码方式的对比截图。
 - 与流体模拟条目交叉引用，作为“如何看懂速度场”的基础工具。
 
+## 二次复查记录
+
+这条应放在“调试可视化工具”章节。它的价值不是最终视觉，而是把二维向量场转成人能读懂的图：`field(pos)` 当前生成示例向量，但也可以替换成 flow map、velocity buffer 或光流纹理；背景逐像素显示 `field*0.5+0.5` 的方向/强度编码，箭头则按 tile 中心采样，避免每个像素都画一个方向。
+
+`arrowTileCenterCoord` 和 `arrow` 是核心。每个 64px tile 只取一个中心向量，长度 clamp 后用隐式线段和箭头头部距离构造抗锯齿 mask。`ARROW_LINE_STYLE` 让箭头有杆和头，另一个分支可以画 V 形方向符号。这个结构很适合前端/渲染器调试：既能看连续背景，又能看到离散方向。
+
+教学手册里应把它列为“如何看懂速度场”的基础工具。它可以服务后续 fluid、motion vector、flow map、屏幕空间速度 buffer 等条目。边界也明确：默认 `field` 只是 cos 示例，输入纹理没有参与默认输出；如果要做真实工具，应把 tile size、颜色编码、向量尺度和数据源做成可调参数。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4s23DG-2D_Vector_Field_Flow.md`

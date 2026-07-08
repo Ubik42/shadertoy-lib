@@ -55,6 +55,14 @@ Pass 结构如下：
 - 在知识索引里标注 analytic intersection、pairwise collision、triplanar texture。
 - 前端卡片上显示原始 URL 和限制授权提示。
 
+## 二次复查记录
+
+这条是“已知 primitive 优先解析求交”的好例子，但仍要保持 IQ restricted 标记。它没有用通用 SDF raymarch 球群，而是为 sphere 写了完整 analytic 工具链：`sphIntersect` 求交、`sphNormal` 求法线、`sphSoftShadow` 和 `sphOcclusion` 做球体之间的阴影/遮蔽，`trace` 只是在 15 个球里选最近解析命中。
+
+运动部分 `animate` 也很值得学习。球的位置和半径先由 hash/cos 生成，再做 `NUMPASES` 次两两排斥，把相互重叠的球沿球心方向推开。它不是物理模拟，没有速度、质量或稳定约束，但足以产生“软性堆叠且不互穿”的视觉。`textureBox` 再把纹理用 triplanar 方式投到球面上，避免显式 UV。
+
+教学手册里可以把它与 raymarched sphere cluster 对照：当物体是球、平面、盒这类有 closed-form intersection 的 primitive 时，解析路线通常更稳定。局限是 O(n^2) 排斥扩展性差，授权限制严格，且碰撞只是视觉排布。它适合讲方法，不适合直接复用源码。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/XdjXWK-Repelling.md`

@@ -39,19 +39,13 @@
 | #646 [SH17C] Let's Make A Ray Marcher / 交互式 raymarching 教程 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_tutorial） | 交互式 raymarching 教程 shader。它用 Buffer A 绘制教程文字、按钮、示意图和预览框状态，Image pass 保留用户可编辑的 _mainImage()，让学习者逐步实现 SDF、sphere tracing、… | [doc](../../../deep-generated/shaders/MdBfRK-_SH17C_Let_s_Make_A_Ray_Marcher.md) |
 | #395 SDF Tracing Visualization / 用于解释 SDF sphere tracing 的可视化 sh... | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个用于解释 SDF sphere tracing 的可视化 shader。它先在 GLSL 中搭建 2D 矢量绘图层，再把 SDF 场景、射线步进、当前安全半径、等值线和方向箭头画成教学图。 | [doc](../../../deep-generated/shaders/lslXD8-SDF_Tracing_Visualization.md) |
 | #152 Raymarching in Raymarching / 把 raymarching 过程本身 raymarch 出来的... | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个把 raymarching 过程本身 raymarch 出来的教学 shader。它先渲染球体和地板场景，再在同一 3D 空间中构造屏幕平面、射线方向、步进圆球、步长半径和路径线段，并对这些教学 gizmo 再次 raymarch，从… | [doc](../../../deep-generated/shaders/wlSGWy-Raymarching_in_Raymarching.md) |
-| #711 2D Vector Field Flow / 矢量场/速度场可视化工具 | 已深读，建议二次审计（reviewed_visual_and_code_vector_field_visualization） | 一个矢量场/速度场可视化工具。它按固定 tile 采样向量，用隐式距离绘制抗锯齿箭头，同时把逐像素向量映射成背景颜色，适合调试流体、光流、速度 buffer 或 flow map。 | [doc](../../../deep-generated/shaders/4s23DG-2D_Vector_Field_Flow.md) |
+| #711 2D Vector Field Flow / 矢量场/速度场可视化工具 | 已深读，已有二次复查记录（reviewed_visual_and_code_vector_field_visualization） | 一个矢量场/速度场可视化工具。它按固定 tile 采样向量，用隐式距离绘制抗锯齿箭头，同时把逐像素向量映射成背景颜色，适合调试流体、光流、速度 buffer 或 flow map。 | [doc](../../../deep-generated/shaders/4s23DG-2D_Vector_Field_Flow.md) |
 
 ### 横向比较顺序
 
 - SDF 基元、布尔组合与 Raymarching：3 个。先读 #91 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程、#395 SDF Tracing Visualization / 用于解释 SDF sphere tracing 的可视化 sh...、#152 Raymarching in Raymarching / 把 raymarching 过程本身 raymarch 出来的...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Shader 内应用、小游戏、GUI 与文字系统：1 个。先读 #646 [SH17C] Let's Make A Ray Marcher / 交互式 raymarching 教程 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 2D 形状函数、mask 与抗锯齿：1 个。先读 #711 2D Vector Field Flow / 矢量场/速度场可视化工具，比较它们的几何入口、材质项、pass 分工和性能取舍。
-
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #711 2D Vector Field Flow / 矢量场/速度场可视化工具 | 已深读，建议二次审计（reviewed_visual_and_code_vector_field_visualization） | 一个矢量场/速度场可视化工具。它按固定 tile 采样向量，用隐式距离绘制抗锯齿箭头，同时把逐像素向量映射成背景颜色，适合调试流体、光流、速度 buffer 或 flow map。 | [doc](../../../deep-generated/shaders/4s23DG-2D_Vector_Field_Flow.md) |
 
 本章学习目标：建立读源码顺序：先找 pass、入口、相机、map、shade、后处理，再记录可复用函数。
 
@@ -61,7 +55,7 @@
 - 难度范围：2-3
 - 角色结构：教程 5
 - 预览能力：完整可预览 4，视觉可预览 1
-- 整理质量：初次深读 5，二次复查 4，二次审计候选 3
+- 整理质量：初次深读 5，二次复查 5，二次审计候选 3
 
 高频辅助技术：
 
@@ -254,7 +248,7 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 - 深读：[doc](../../../deep-generated/shaders/4s23DG-2D_Vector_Field_Flow.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 读 ShaderToy 工程、拆函数与调试
 - 难度与角色：2 / 教程，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_vector_field_visualization）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_vector_field_visualization）
 - 技术标签：2D 形状函数、mask 与抗锯齿、流体、粒子、反应扩散与元胞自动机、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、抗锯齿、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

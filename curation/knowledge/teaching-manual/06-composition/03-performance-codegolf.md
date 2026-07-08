@@ -59,7 +59,6 @@
 | #815 Stormy Torus [527] / code golf 风格的体积环面风暴样本 | 已深读，建议二次审计（reviewed_visual_and_code_stormy_torus_golf_cc_by_nc_sa） | 一个 code golf 风格的体积环面风暴样本。它适合学习如何用极少变量把 torus 距离、湍流扰动、体积累积和色相变化压在一个 march 循环里。 | [doc](../../../deep-generated/shaders/tcccRl-Stormy_Torus_527_.md) |
 | #792 Aurora [399 chars] / 极短 volumetric godray 参考 | 已深读，建议二次审计（reviewed_visual_and_code_aurora_blue_noise_cc_by_nc_sa） | 一个极短 volumetric godray 参考。它用少量 raymarch 步进、blue noise 抖动和相位色彩函数，快速制造彩色棱镜极光。 | [doc](../../../deep-generated/shaders/M3dSzs-Aurora_399_chars_.md) |
 | #902 Microraymarcher (156 chars) / code-golf 版微型 raymarcher | 已深读，建议二次审计（reviewed_visual_and_code_micro_raymarch_codegolf_deep） | 一个 code-golf 版微型 raymarcher。它只使用 mainImage 的两个输入输出变量：p 同时充当颜色、位置和迭代状态，f.x 同时充当屏幕坐标和循环次数。空间函数由三角函数组合构成，循环中不断对状态做收缩和乘法调制，… | [doc](../../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) |
-| #725 kbmarcher genuary14 2024 / 997B 级别的 gyroid 标量场 marching sh... | 已深读，建议二次审计（reviewed_visual_and_code_kilobyte_gyroid_field_march_deep） | kbmarcher genuary14 2024 是一个 997B 级别的 gyroid 标量场 marching shader。它用极短的 gyr 函数和几组高频正弦把空间变成黑白抽象内腔，再用非严格的 marching 方式穿过这个场… | [doc](../../../deep-generated/shaders/lcfXD8-kbmarcher_genuary14_2024.md) |
 | #970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch | 已深读，建议二次审计（reviewed_visual_and_code_codegolf_phosphor_ring_raymarch_deep） | 一个 code-golf 风格的发光体积 raymarch。它沿屏幕射线推进 z，在每个采样点用动态轴变换和多层 sine 湍流扭曲坐标，再以球壳距离和湍流 y 分量共同决定步长；颜色按距离反比累积，并用相位错开的 cosine 生成金蓝… | [doc](../../../deep-generated/shaders/WXKGRd-Phosphor_2_318_.md) |
 
 本章学习目标：学习短代码、高性价比近似、循环预算和视觉错觉。
@@ -70,7 +69,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：初次深读 37，二次复查 32，二次审计候选 31
+- 整理质量：初次深读 37，二次复查 33，二次审计候选 31
 
 高频辅助技术：
 
@@ -902,7 +901,7 @@ code-golf 可以用输出颜色变量暂存 raymarch 状态。；f.x-- > 0. 这�
 
 **对照阅读**
 
-#497 Dark Transit / 极短的低步数隧道 raymarch、#598 AsciiArt Teapot -  1117ch / code-golf 风格 Utah teapot SDF、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader
+#497 Dark Transit / 极短的低步数隧道 raymarch、#598 AsciiArt Teapot -  1117ch / code-golf 风格 Utah teapot SDF、#725 kbmarcher genuary14 2024 / 997B 级别的 gyroid 标量场 marching sh...、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...
 
 **边界与注意**
 
@@ -1295,7 +1294,7 @@ Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标�
 - 深读：[doc](../../../deep-generated/shaders/lcfXD8-kbmarcher_genuary14_2024.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_kilobyte_gyroid_field_march_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_kilobyte_gyroid_field_march_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、CRT_Glitch_扫描线、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1319,7 +1318,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 
 **对照阅读**
 
-#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader
+#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader、#598 AsciiArt Teapot -  1117ch / code-golf 风格 Utah teapot SDF
 
 **边界与注意**
 

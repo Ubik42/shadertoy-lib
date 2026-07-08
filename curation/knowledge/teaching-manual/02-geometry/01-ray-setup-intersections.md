@@ -57,7 +57,6 @@
 |---|---|---|---|
 | #755 CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_coord_system_intersection_mit） | 一个展示“射线与任意局部二维坐标系相交”的 iq 教学 shader。它不需要 SDF，直接把射线交点变成 disk 局部坐标，再在局部坐标中画环形纹理。 | [doc](../../../deep-generated/shaders/lsfGDB-CoordSys_-_intersection.md) |
 | #835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景 | 已深读，建议二次审计（reviewed_visual_and_code_raytracer_ik） | Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂场景。它用显式 primitive intersection 拼出机器人、球阵列和底座，用解析 IK 让机械臂追踪随机… | [doc](../../../deep-generated/shaders/tlSSDV-Robotic_Arm_Hunting_Lights.md) |
-| #712 Repelling / 解析球体渲染和简易碰撞排斥案例 | 已深读，建议二次审计（reviewed_visual_and_code_repelling_spheres_iq_restricted） | 一个解析球体渲染和简易碰撞排斥案例。它适合学习“已知 primitive 时不必 raymarch”的思路：球体可以直接求交、求法线、求阴影，再把简单的 pairwise separation 当作视觉上的碰撞响应。 | [doc](../../../deep-generated/shaders/XdjXWK-Repelling.md) |
 | #874 Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader | 已深读，建议二次审计（reviewed_visual_and_code_interactive_curve_reflection_feedback_deep） | Curved Surface Reflection 是一个交互式 2D 曲面反射模拟 shader。它用反馈 buffer 存储曲线采样、控制点和历史光照；每帧随机发射少量彩色光线，计算与曲线折线段的最近交点，用切线法线做反射，并通过时间… | [doc](../../../deep-generated/shaders/msjXDR-Curved_Surface_Reflection.md) |
 | #881 Stateless Fight / 无历史状态的多球碰撞渲染案例 | 已深读，建议二次审计（reviewed_visual_and_code_stateless_sphere_collision_motionblur_deep） | Stateless Fight 是一个无历史状态的多球碰撞渲染案例。它每帧用 hash 和时间公式生成 40 个球，在 Buffer A 中即时做 3 轮 pairwise repulsion，并保存当前/前一时刻位置；Image pas… | [doc](../../../deep-generated/shaders/tslGz7-Stateless_Fight.md) |
 
@@ -69,7 +68,7 @@
 - 难度范围：2-5
 - 角色结构：教程 7，参考 6，核心 4，案例 1
 - 预览能力：完整可预览 18
-- 整理质量：初次深读 18，二次复查 12，二次审计候选 13
+- 整理质量：初次深读 18，二次复查 13，二次审计候选 13
 
 高频辅助技术：
 
@@ -563,7 +562,7 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 - 深读：[doc](../../../deep-generated/shaders/XdjXWK-Repelling.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_repelling_spheres_iq_restricted）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_repelling_spheres_iq_restricted）
 - 技术标签：流体、粒子、反应扩散与元胞自动机、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、鼠标、纹理采样、色调映射
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

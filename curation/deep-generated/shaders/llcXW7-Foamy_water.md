@@ -53,6 +53,14 @@ Pass 结构如下：
 - 生成几组 `MAX_ITER` 对比图，标注从水泡沫到烟雾的变化。
 - 与 3D water / ocean shader 区分：本条是 2D texture layer。
 
+## 二次复查记录
+
+这条属于“2D 水面表层纹理”，不要和几何海洋混在一起。`waterHighlight` 通过 8 次三角坐标反馈生成卷曲亮丝：每轮根据当前坐标的 sin/cos 继续扰动累积变量，再用与长度反比的项加亮，得到泡沫/烟雾式细丝。`MAX_ITER` 是质量和成本旋钮，迭代越多纹理越密。
+
+`mainImage` 的控制逻辑很清楚：屏幕坐标先周期化到 `TAU*TILING_FACTOR`，`dist_center` 决定中心清澈、边缘泡沫更强，`foaminess` 控制高亮复杂度，`clearness` 控制水色与白色泡沫的混合比例。默认泡沫分布是径向的，因此适合水池/圆形边界或抽象液体背景。
+
+教学上它适合说明“水面可以只是一层 foam mask”。如果要接入真实岸线或物体边缘，应把 `foaminess` 从径向距离替换成 SDF、深度差、流速或 flow map。它没有法线、反射、折射、真实流速，只提供颜色层，但作为低成本水泡沫材质层很实用。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/llcXW7-Foamy_water.md`

@@ -79,6 +79,14 @@ Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minm
 - 画一张 `Cube A -> Image.trace -> shade` 的数据流图，便于后续 AI 检索时快速定位核心算法。
 - 如果做教学文档，可单独拆出“minmax traversal 如何下降/上升 LOD”的伪代码。
 
+## 二次复查记录
+
+这条是“GPU 数据结构辅助 ray traversal”的重点案例，不能只当 voxel terrain 看。Cube A 先把高度/标记写入 cubemap face 0，再在 face 1 逐级从上一 LOD 采样 2x2 邻域写入 max 值，形成 minmax mip/quadtree 数据。`common.glsl` 的 `cubePosToUV`、`cubeUVToPos`、`SampleCubemapLod` 等函数把 cubemap 变成可寻址数据容器。
+
+Image pass 的 `trace` 是核心学习点：从较粗 LOD 出发，用当前 cell 的 minmax 高度判断射线是否可能命中；可能命中就下降 LOD，确认空区域就跨过 cell 并回升。相比固定步长高度场 march，这种 traversal 用层级信息跳过大量空空间。命中后 `getVoxel`、`voxelAo` 和 `intersectObject` 把高度场转成块状地形、草和局部物件，再由 `shade` 处理纹理、雾、假云和 ACES。
+
+教学上它和 `Desert Passage II` 可以组成“cubemap 不是只能做环境贴图”的专题：一个缓存表面函数，一个缓存地形 minmax 层。迁移到普通工程时更建议用 2D texture array 或显式 mip texture 管理数据，调试比 cubemap hack 更直观。它的难点在 LOD 下降/上升状态机，手册应配伪代码和数据流图。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md`

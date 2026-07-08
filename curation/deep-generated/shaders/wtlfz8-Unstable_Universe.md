@@ -60,6 +60,14 @@ Pass 结构如下：
 - 在知识库中标注 `multipass`, `dof`, `radial blur`, `chromatic aberration`。
 - 如果以后支持调参，可以把焦平面、aperture、radial blur scale 暴露到前端。
 
+## 二次复查记录
+
+这条应放在“空间渲染结果如何进入电影化后处理链”的章节。Buffer A 是主场景：`GetDist` 组合地面、octahedron、box、sphere、capsule 和噪声位移，`RayMarch` 输出颜色和深度，`traceRef` 做短反射补光，并用全局累积量记录近场辉光。关键是 alpha/w 通道写入距离，后面 pass 都围绕这个深度工作。
+
+Buffer B 是景深层：`getCoC` 使用类似 GPU Gems 的 circle of confusion 公式，焦平面随时间变化，32 个 golden-angle taps 根据采样点自身 CoC 加权。Buffer D 再对 Buffer B 做 20 步径向 blur，并对 RGB 采样坐标做轻微偏移形成 chromatic aberration。Image pass 只是输出 Buffer D，这让整条管线结构非常清楚。
+
+教学手册里要强调它的优缺点：优点是 pass 职责明确，主渲染、深度、DOF、径向模糊和色差可以分开调试；缺点是 Buffer A 手调全局累积和反射步进较多，原描述也提示跨机器黑屏，说明兼容性和 NaN/精度风险要记录。它适合作为多 pass 后处理链，而不是单个可复用材质。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/wtlfz8-Unstable_Universe.md`
