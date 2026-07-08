@@ -45,15 +45,15 @@
       "unsupported-volume": 0
     },
     "status_counts": {
-      "reviewed_code_local_preview_issue": 12,
+      "reviewed_code_local_preview_issue": 11,
       "reviewed_code_local_preview_issue_cc_by_nc_sa_3": 1,
       "reviewed_code_local_preview_issue_production_sky": 1,
       "reviewed_code_local_preview_issue_restricted_source": 1,
       "reviewed_code_musicstream_missing_media": 1,
-      "reviewed_code_preview_failed": 4,
+      "reviewed_code_preview_failed": 3,
       "reviewed_code_preview_failed_cc0": 1,
       "reviewed_code_preview_failed_restricted": 1,
-      "reviewed_code_preview_limited": 6,
+      "reviewed_code_preview_limited": 5,
       "reviewed_code_render_input_limited": 1,
       "reviewed_visual_and_code": 535,
       "reviewed_visual_and_code_2d_foam": 1,
@@ -111,6 +111,7 @@
       "reviewed_visual_and_code_cell_restricted_music": 1,
       "reviewed_visual_and_code_chameleon_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_cheap_sdf_curvature": 1,
+      "reviewed_visual_and_code_cinematic_timeline_sound_pass": 1,
       "reviewed_visual_and_code_cineshader_poster_sdf_spotlight_silhouette_deep": 1,
       "reviewed_visual_and_code_clickable_starfield_navigation": 1,
       "reviewed_visual_and_code_cloudy_tunnel_cc_by_nc_sa": 1,
@@ -276,6 +277,7 @@
       "reviewed_visual_and_code_procedural_tree_daynight_deep": 1,
       "reviewed_visual_and_code_procedural_voxel_castle_feedback": 1,
       "reviewed_visual_and_code_procedural_win95_logo_wave_deep": 1,
+      "reviewed_visual_and_code_programmatic_anime_portrait_preview_issue": 1,
       "reviewed_visual_and_code_proportional_shadertext_deep": 1,
       "reviewed_visual_and_code_public_domain": 1,
       "reviewed_visual_and_code_pyroclastic_noise_displaced_sphere_deep": 1,
@@ -296,6 +298,7 @@
       "reviewed_visual_and_code_refraction_fresnel": 1,
       "reviewed_visual_and_code_refraction_raymarch": 1,
       "reviewed_visual_and_code_refractive_crystal_volume": 1,
+      "reviewed_visual_and_code_refractive_polyhedron_preview_failed": 1,
       "reviewed_visual_and_code_repeated_fur_space_volume_deep": 1,
       "reviewed_visual_and_code_repeated_smoothmin_organic_creature_deep": 1,
       "reviewed_visual_and_code_repelling_spheres_iq_restricted": 1,
@@ -343,7 +346,7 @@
       "reviewed_visual_and_code_sound": 1,
       "reviewed_visual_and_code_sound_animation": 1,
       "reviewed_visual_and_code_sound_fanart_rights_sensitive": 1,
-      "reviewed_visual_and_code_sound_limited": 3,
+      "reviewed_visual_and_code_sound_limited": 2,
       "reviewed_visual_and_code_sound_pass_acid_synth_deep": 1,
       "reviewed_visual_and_code_sound_simulation": 1,
       "reviewed_visual_and_code_sparse_grid_cell_exit_marching_deep": 1,
@@ -403,6 +406,7 @@
       "reviewed_visual_and_code_voxel_outpost_scene": 1,
       "reviewed_visual_and_code_voxel_pacman": 1,
       "reviewed_visual_and_code_voxel_tunnel_dda_livecoding_deep": 1,
+      "reviewed_visual_and_code_vt220_crt_terminal_dark_preview": 1,
       "reviewed_visual_and_code_watercolor_video_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_wave_feedback_blackholes": 1,
       "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa": 1,
@@ -414,7 +418,7 @@
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 971
+        "count": 974
       },
       {
         "id": "cc_by_nc_sa",
@@ -449,12 +453,12 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 424
+        "count": 423
       },
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 268
+        "count": 267
       },
       {
         "id": "lighting-materials",
@@ -479,7 +483,7 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 229
+        "count": 228
       },
       {
         "id": "patterns-geometry",
@@ -504,7 +508,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 491
+        "count": 490
       },
       {
         "id": "optimization-code-golf",

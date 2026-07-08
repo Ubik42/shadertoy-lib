@@ -1158,7 +1158,7 @@ SDF 透明体可以通过“外部 march + 内部反向 march”找到出射点�
 - 深读：[doc](../../../deep-generated/shaders/DtjSWh-Refractive_Polyhedron.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_failed）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_refractive_polyhedron_preview_failed）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、纹理采样、抗锯齿、Bloom_Glow
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，cubemap 1；预览 完整可预览
 

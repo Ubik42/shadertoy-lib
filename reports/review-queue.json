@@ -5,237 +5,35 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 245,
+    "queued_count": 243,
     "p0": 0,
-    "p1": 18,
-    "p2": 227,
+    "p1": 14,
+    "p2": 229,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 33,
-    "needs_quality_audit": 244
+    "quality_audited": 37,
+    "needs_quality_audit": 240
   },
   "counts_by_category": {
-    "top-200-audit": 187,
-    "complex-technique": 160,
-    "multi-pass-feedback": 105,
-    "media-runtime-audit": 45,
-    "interaction-audit": 43,
+    "top-200-audit": 185,
+    "complex-technique": 159,
+    "multi-pass-feedback": 102,
+    "media-runtime-audit": 44,
     "preview-capability-gap": 43,
-    "preview-or-render-issue": 32,
+    "interaction-audit": 42,
+    "preview-or-render-issue": 30,
     "rights-risk-review": 6
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 18,
-    "P2": 227
+    "P1": 14,
+    "P2": 229
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 244,
-    "quality-audited": 1
+    "needs-quality-audit": 240,
+    "quality-audited": 3
   },
   "queue": [
-    {
-      "id": "lcV3Dt",
-      "name": "Ishigami Kouko",
-      "zh_subtitle": "大型程序化漫画角色 shader",
-      "author": "SL0ANE",
-      "likes": 169,
-      "sequence": 498,
-      "priority": "P1",
-      "score": 45,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lcV3Dt",
-      "document_path": "curation/deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md",
-      "local_folder": "assets/love-top-1000/000169-lcV3Dt-Ishigami_Kouko",
-      "render_sample": "artifacts/render-samples/lcV3Dt-Ishigami_Kouko.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "ltlXzl",
-      "name": "[SIG15] Fight Club End Scene",
-      "zh_subtitle": "Fight Club 结尾音画场景 shader",
-      "author": "movAX13h",
-      "likes": 150,
-      "sequence": 631,
-      "priority": "P1",
-      "score": 45,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_visual_and_code_sound_limited.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ltlXzl",
-      "document_path": "curation/deep-generated/shaders/ltlXzl-_SIG15_Fight_Club_End_Scene.md",
-      "local_folder": "assets/love-top-1000/000150-ltlXzl-_SIG15_Fight_Club_End_Scene",
-      "render_sample": "artifacts/render-samples/ltlXzl-_SIG15_Fight_Club_End_Scene.png",
-      "deep_status": "reviewed_visual_and_code_sound_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "texture": 5
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "XdtfzX",
-      "name": "vt220 coding at night edition",
-      "zh_subtitle": "复古 VT220 夜间编码 shader",
-      "author": "sprash3",
-      "likes": 273,
-      "sequence": 187,
-      "priority": "P1",
-      "score": 43,
-      "categories": [
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 187).",
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdtfzX",
-      "document_path": "curation/deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md",
-      "local_folder": "assets/love-top-1000/000273-XdtfzX-vt220_coding_at_night_edition",
-      "render_sample": "artifacts/render-samples/XdtfzX-vt220_coding_at_night_edition.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "interaction-game-ui",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "DtjSWh",
-      "name": "Refractive Polyhedron",
-      "zh_subtitle": "以折射多面体为主体的玻璃感 shader",
-      "author": "Shane",
-      "likes": 272,
-      "sequence": 189,
-      "priority": "P1",
-      "score": 43,
-      "categories": [
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 189).",
-        "Deep status needs follow-up: reviewed_code_preview_failed.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/DtjSWh",
-      "document_path": "curation/deep-generated/shaders/DtjSWh-Refractive_Polyhedron.md",
-      "local_folder": "assets/love-top-1000/000272-DtjSWh-Refractive_Polyhedron",
-      "render_sample": "artifacts/render-samples/DtjSWh-Refractive_Polyhedron.png",
-      "deep_status": "reviewed_code_preview_failed",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "cubemap": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "MsGSRd",
       "name": "spilled",
@@ -2967,6 +2765,54 @@
       "second_pass_reviewed": true,
       "quality_audited": false,
       "review_state": "needs-quality-audit"
+    },
+    {
+      "id": "lcV3Dt",
+      "name": "Ishigami Kouko",
+      "zh_subtitle": "大型程序化漫画角色 shader",
+      "author": "SL0ANE",
+      "likes": 169,
+      "sequence": 498,
+      "priority": "P2",
+      "score": 29,
+      "categories": [
+        "preview-capability-gap",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_visual_and_code_programmatic_anime_portrait_preview_issue.",
+        "Preview capability is visual-only."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lcV3Dt",
+      "document_path": "curation/deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md",
+      "local_folder": "assets/love-top-1000/000169-lcV3Dt-Ishigami_Kouko",
+      "render_sample": "artifacts/render-samples/lcV3Dt-Ishigami_Kouko.png",
+      "deep_status": "reviewed_visual_and_code_programmatic_anime_portrait_preview_issue",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "interaction-game-ui"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "keyboard": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true,
+      "quality_audited": true,
+      "review_state": "quality-audited"
     },
     {
       "id": "4dKGWm",
@@ -7781,6 +7627,51 @@
       "second_pass_reviewed": true,
       "quality_audited": false,
       "review_state": "needs-quality-audit"
+    },
+    {
+      "id": "DtjSWh",
+      "name": "Refractive Polyhedron",
+      "zh_subtitle": "以折射多面体为主体的玻璃感 shader",
+      "author": "Shane",
+      "likes": 272,
+      "sequence": 189,
+      "priority": "P2",
+      "score": 11,
+      "categories": [
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_visual_and_code_refractive_polyhedron_preview_failed."
+      ],
+      "source_url": "https://www.shadertoy.com/view/DtjSWh",
+      "document_path": "curation/deep-generated/shaders/DtjSWh-Refractive_Polyhedron.md",
+      "local_folder": "assets/love-top-1000/000272-DtjSWh-Refractive_Polyhedron",
+      "render_sample": "artifacts/render-samples/DtjSWh-Refractive_Polyhedron.png",
+      "deep_status": "reviewed_visual_and_code_refractive_polyhedron_preview_failed",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "cubemap": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true,
+      "quality_audited": true,
+      "review_state": "quality-audited"
     },
     {
       "id": "sdGBzt",

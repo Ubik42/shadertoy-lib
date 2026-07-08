@@ -7,7 +7,7 @@ author: Shane
 source_url: https://www.shadertoy.com/view/DtjSWh
 local_folder: assets/love-top-1000/000272-DtjSWh-Refractive_Polyhedron
 render_sample: artifacts/render-samples/DtjSWh-Refractive_Polyhedron.png
-deep_status: reviewed_code_preview_failed
+deep_status: reviewed_visual_and_code_refractive_polyhedron_preview_failed
 ```
 
 ## 视觉判断
@@ -45,3 +45,13 @@ Image pass 更偏后期摄影效果，包含 `DpthFld`、`bloomBlur`、`bokeh` �
 - 资源判断：没有模型资源；依赖本地 texture x2、cubemap x1 和 Buffer A 反馈。视觉失败更可能来自初始帧、分辨率、反馈状态或后期曝光，而不是缺少外部媒体。
 - 当前预览问题：本地样张近黑，不足以验证最终外观；源码足以确认目标是暗场折射/反射多面体摄影效果。
 - 后续排查动作：固定时间导出 Buffer A 原始图、Image 后期图和禁用反馈图；知识库拆“refractive ray state inside SDF object”“cubemap reflection with texture bump”“bokeh post pass over buffer render”三个条目。
+
+## 质量审计记录
+
+复查日期：2026-07-08
+
+- 分类结论：归入“折射/反射玻璃多面体 / cubemap 环境反射 / SDF icosahedron / bokeh 后期”。不归入模型资源案例；几何由 `opIcosahedron` 和 SDF/raymarch 构造。
+- 源码证据：Buffer A 是主渲染，`opIcosahedron` 生成多面体空间，`map/trace/getNormal/texBump/softShadow/calcAO` 做几何命中、扰动、阴影和 AO；命中后在 `reflection` 与 `refraction` 间切换 ray direction，并用 cubemap `iChannel3` 和纹理 bump 增强玻璃/金属边缘。
+- 后期证据：Image pass 读取 Buffer A 后做 `DpthFld`、`bloomBlur`、`bokeh` 等摄影式后期；当前启用的是 bokeh 路径，bloom/depth-field 有注释切换痕迹。
+- 预览状态：本地 render sample 仍是近黑，和缩略图中的明亮折射多面体不一致。因此保留 preview failed，后续应导出 Buffer A 原始输出、Image 后期输出和禁用上一帧反馈的对照图。
+- 教学拆法：适合作为折射 ray 状态机和后期摄影链路案例。学习时不要只看最终截图，要拆 Buffer A 中“进入/离开玻璃体时 refractionRatio 翻转”和 Image 中“bokeh 放大高光”的关系。

@@ -41,7 +41,7 @@
 | #471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个时间轴驱动的程序化科幻短片 shader。它用 SDF 建模无人机，用 cue 系统编排飞入、威胁、扫描和飞离镜头，并用多层 stack raymarch 处理复杂金属外壳与发光部件。 | [doc](../../../deep-generated/shaders/XtfXDN-_SIG15_Oblivion.md) |
 | #534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 ShaderToy 版 Unreal 1998 intro 复刻。它把城堡关卡 brush 转成大规模 SDF/CSG，配合程序化砖墙、旗帜、火焰、云层和手写飞行镜头，重建复古游戏开场。 | [doc](../../../deep-generated/shaders/ls2SDD-Unreal_Intro.md) |
 | #593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器 | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa） | 一个音画同步的 ZX Spectrum loader 模拟器。Image pass 用压缩字体和字符流重建装载画面、滚动文字、编辑器和 CRT 后处理；Sound pass 用三通道 AY 芯片模型合成复古音乐。 | [doc](../../../deep-generated/shaders/XlBGz3-SHTOY128.md) |
-| #631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_sound_limited） | Fight Club 结尾音画场景 shader。它把室内 SDF、窗外 2D 城市、程序爆炸、人物剪影、字幕、画面震动和程序音轨组合在一个时间轴里，形成完整电影片段式 shader。 | [doc](../../../deep-generated/shaders/ltlXzl-_SIG15_Fight_Club_End_Scene.md) |
+| #631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_cinematic_timeline_sound_pass） | Fight Club 结尾音画场景 shader。它把室内 SDF、窗外 2D 城市、程序爆炸、人物剪影、字幕、画面震动和程序音轨组合在一个时间轴里，形成完整电影片段式 shader。 | [doc](../../../deep-generated/shaders/ltlXzl-_SIG15_Fight_Club_End_Scene.md) |
 | #699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_pathtraced_intro_sound） | 一个 4k intro 级的程序化路径追踪音画 shader。它用 quadtree cell traversal 生成黑色盒体城市、发光符号面板和金属反弹，并用单 Buffer A 逐帧积累低采样 path tracing；Sound … | [doc](../../../deep-generated/shaders/lctGRB-20240331_Brainfiller.md) |
 
 ### 横向比较顺序
@@ -146,7 +146,7 @@
 
 **对照阅读**
 
-#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器
+#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader
 
 **边界与注意**
 
@@ -260,7 +260,7 @@ Image pass 加 Sound pass。Image 代码用 cueINCLOUDS、cueFLYIN、cueFRONTOF�
 
 **对照阅读**
 
-#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader
+#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader
 
 **边界与注意**
 
@@ -298,7 +298,7 @@ Image pass 加 Sound pass。Image 代码用 cueINCLOUDS、cueFLYIN、cueFRONTOF�
 
 **对照阅读**
 
-#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader
+#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader
 
 **边界与注意**
 
@@ -349,7 +349,7 @@ Image pass 是完整的 256x192 ZX Spectrum 屏幕模拟。顶部大量 fnt* 常
 - 深读：[doc](../../../deep-generated/shaders/ltlXzl-_SIG15_Fight_Club_End_Scene.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound_limited）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cinematic_timeline_sound_pass）
 - 技术标签：音频、鼠标、键盘与交互控制、大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Sound Pass 合成声音、纹理采样、视频输入、色调映射
 - Pass/Input：pass image 1，sound 1；input texture 5；预览 完整可预览
 
@@ -373,7 +373,7 @@ Image pass 开头用宏开关组织模块：ROOM、CITY、EXPLOSIONS、PARTICLES
 
 **对照阅读**
 
-#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#300 starDust / 很暗，画面像穿过黑色几何隧道或星尘通道，右下角有像素字体 AN...
+#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader
 
 **边界与注意**
 
@@ -486,7 +486,7 @@ Image pass 超过 1400 行，Sound pass 431 行。视觉部分用 SPRITE_DEC 宏
 
 **对照阅读**
 
-#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader
+#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...
 
 **边界与注意**
 

@@ -7,7 +7,7 @@ author: SL0ANE
 source_url: https://www.shadertoy.com/view/lcV3Dt
 local_folder: assets/love-top-1000/000169-lcV3Dt-Ishigami_Kouko
 render_sample: artifacts/render-samples/lcV3Dt-Ishigami_Kouko.png
-deep_status: reviewed_code_local_preview_issue
+deep_status: reviewed_visual_and_code_programmatic_anime_portrait_preview_issue
 ```
 
 ## 视觉判断
@@ -24,7 +24,7 @@ Image pass 的基础身体由 `animeHead`、`neck`、`body` 组成。头部用�
 
 ## 重写简介
 
-一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发体积，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。
+一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发块面，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。
 
 ## 可复用技巧
 
@@ -47,3 +47,12 @@ Image pass 的基础身体由 `animeHead`、`neck`、`body` 组成。头部用�
 - 资源判断：没有模型、贴图或音频资源；角色、五官、头发和漫画线条全部由程序 SDF/Bezier 生成。keyboard/mouse/buffer 只用于交互旋转状态。
 - 当前预览问题：本地黑屏可能来自 Buffer B 状态初始化、Image pass 高复杂度或分辨率/AA 条件；需要导出 Buffer B 指针状态和 Image 分阶段结果。
 - 后续排查动作：拆“quaternion pointer state buffer”“3D SDF 头身 + 2D 局部线稿”“双向 hair marching”三个条目；预览器应支持默认 pointer state 注入和较长编译/settle。
+
+## 质量审计记录
+
+复查日期：2026-07-08
+
+- 分类结论：归入“程序漫画角色 / 3D SDF 头身 / 2D SDF-Bezier 五官线稿 / quaternion 鼠标旋转状态”。不归入自然水体、外部纹理采样或体积渲染；`getEyeTexture/getHairTexture` 是程序线稿函数，不是贴图资源。
+- 源码证据：Common 的 `POINTER_ROT/TIME/PRESS/MOUSE` 把 Buffer B 当小型状态内存；Buffer B 在拖动时写 quaternion，释放后用 `quaternionLerp` 在 `RECOVER_TIME=2` 秒内回正；Image 中 `animeHead`、`animeHair`、`getEyeTexture`、`getHairTexture`、`marchHair` 构成角色几何和线稿层。
+- 预览状态：本地 render sample 仍为黑屏，和缩略图中的黑白漫画半身像不一致。因此保留 preview issue，后续要优先导出 Buffer B 状态 texel 和 Image 的基础头身/头发/线稿分层。
+- 教学拆法：先学习“少量 buffer texel 作为交互状态”，再看 3D 头身 SDF，最后看局部 2D 坐标里的眼睛、嘴、疤痕、头发线条。它适合角色 shader 建模课程，不适合作为运行稳定样本。

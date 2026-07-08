@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T09:48:09.434Z",
+  "generated_at": "2026-07-08T09:53:20.146Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -20,8 +20,8 @@
       "visual.cosmic-sci-fi.nebula": 43,
       "visual.cosmic-sci-fi.planet-moon": 38,
       "visual.cosmic-sci-fi.stars-galaxy": 15,
-      "visual.material-object": 232,
-      "visual.material-object.architecture-city-interior": 94,
+      "visual.material-object": 237,
+      "visual.material-object.architecture-city-interior": 99,
       "visual.material-object.glass-crystal-gem": 59,
       "visual.material-object.liquid-slime-gel": 9,
       "visual.material-object.mechanical-device": 28,
@@ -56,15 +56,15 @@
       "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 18,
       "visual.postprocess-media.watercolor-sketch-stylization": 18,
-      "visual.ui-game-education": 98,
-      "visual.ui-game-education.font-text": 38,
+      "visual.ui-game-education": 93,
+      "visual.ui-game-education.font-text": 35,
       "visual.ui-game-education.game": 8,
       "visual.ui-game-education.icon-interface": 7,
       "visual.ui-game-education.interaction-demo": 1,
-      "visual.ui-game-education.tutorial-reference": 44
+      "visual.ui-game-education.tutorial-reference": 42
     },
     "all_paths": {
-      "technique": 9810,
+      "technique": 9807,
       "technique.geometry": 1337,
       "technique.geometry.analytic-intersection": 168,
       "technique.geometry.curve-segment": 179,
@@ -72,14 +72,14 @@
       "technique.geometry.sdf-raymarching": 767,
       "technique.geometry.two-d-sdf": 67,
       "technique.geometry.voxel-grid": 55,
-      "technique.media-input": 1174,
+      "technique.media-input": 1173,
       "technique.media-input.cubemap": 101,
       "technique.media-input.keyboard": 95,
       "technique.media-input.mic-webcam": 59,
       "technique.media-input.mouse": 275,
       "technique.media-input.music-fft": 63,
       "technique.media-input.sound-pass": 53,
-      "technique.media-input.texture-sampling": 427,
+      "technique.media-input.texture-sampling": 426,
       "technique.media-input.video": 101,
       "technique.postprocess": 984,
       "technique.postprocess.antialiasing": 189,
@@ -95,13 +95,13 @@
       "technique.procedural-signal.hash-random": 397,
       "technique.procedural-signal.noise": 554,
       "technique.procedural-signal.voronoi-cellular": 71,
-      "technique.rendering-material": 1656,
+      "technique.rendering-material": 1655,
       "technique.rendering-material.normal-shadow-ao": 595,
       "technique.rendering-material.path-tracing": 85,
       "technique.rendering-material.pbr-brdf": 81,
       "technique.rendering-material.reflection-refraction-fresnel": 383,
       "technique.rendering-material.subsurface-scattering": 63,
-      "technique.rendering-material.volumetric-rendering": 449,
+      "technique.rendering-material.volumetric-rendering": 448,
       "technique.runtime": 2207,
       "technique.runtime.audio-dependent": 104,
       "technique.runtime.complete-preview": 914,
@@ -111,12 +111,12 @@
       "technique.runtime.preview-issue": 48,
       "technique.runtime.visual-only": 86,
       "technique.runtime.volume-resource": 215,
-      "technique.state-simulation": 967,
+      "technique.state-simulation": 966,
       "technique.state-simulation.cellular-automata": 6,
       "technique.state-simulation.feedback-buffer": 279,
       "technique.state-simulation.fluid": 134,
       "technique.state-simulation.multi-pass": 302,
-      "technique.state-simulation.particles": 125,
+      "technique.state-simulation.particles": 124,
       "technique.state-simulation.reaction-diffusion": 13,
       "technique.state-simulation.temporal-accumulation": 108,
       "visual": 1000,
@@ -133,8 +133,8 @@
       "visual.cosmic-sci-fi.nebula": 43,
       "visual.cosmic-sci-fi.planet-moon": 38,
       "visual.cosmic-sci-fi.stars-galaxy": 15,
-      "visual.material-object": 232,
-      "visual.material-object.architecture-city-interior": 94,
+      "visual.material-object": 237,
+      "visual.material-object.architecture-city-interior": 99,
       "visual.material-object.glass-crystal-gem": 59,
       "visual.material-object.liquid-slime-gel": 9,
       "visual.material-object.mechanical-device": 28,
@@ -169,12 +169,12 @@
       "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 18,
       "visual.postprocess-media.watercolor-sketch-stylization": 18,
-      "visual.ui-game-education": 98,
-      "visual.ui-game-education.font-text": 38,
+      "visual.ui-game-education": 93,
+      "visual.ui-game-education.font-text": 35,
       "visual.ui-game-education.game": 8,
       "visual.ui-game-education.icon-interface": 7,
       "visual.ui-game-education.interaction-demo": 1,
-      "visual.ui-game-education.tutorial-reference": 44
+      "visual.ui-game-education.tutorial-reference": 42
     }
   },
   "records": [
@@ -1018,9 +1018,9 @@
         "technique.runtime.external-media",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "pass:sound",
@@ -1916,9 +1916,9 @@
         "technique.runtime.external-media",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "bloom|glow|辉光|光晕",
@@ -2660,9 +2660,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -4659,9 +4659,9 @@
         "technique.runtime.external-media",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:musicstream",
@@ -7523,9 +7523,9 @@
         "technique.runtime.volume-resource",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "pass:sound",
@@ -8027,9 +8027,9 @@
         "technique.runtime.external-media",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "cubemap|环境贴图",
@@ -8344,9 +8344,9 @@
         "technique.runtime.external-media",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -9123,9 +9123,9 @@
         "technique.state-simulation.fluid",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -9895,9 +9895,9 @@
         "technique.runtime.external-media",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:texture",
@@ -10147,9 +10147,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "pass:sound",
@@ -10875,9 +10875,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -12064,9 +12064,9 @@
         "technique.state-simulation.feedback-buffer",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:keyboard",
@@ -15192,9 +15192,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -15294,9 +15294,9 @@
         "technique.runtime.external-media",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "cubemap|环境贴图",
@@ -16405,9 +16405,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -16797,9 +16797,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -17222,9 +17222,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:musicstream",
@@ -17577,7 +17577,7 @@
           "buffer": 1
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_code_preview_limited"
+        "deep_status": "reviewed_visual_and_code_vt220_crt_terminal_dark_preview"
       }
     },
     {
@@ -17748,7 +17748,7 @@
           "texture": 2
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_code_preview_failed"
+        "deep_status": "reviewed_visual_and_code_refractive_polyhedron_preview_failed"
       }
     },
     {
@@ -18258,9 +18258,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -18333,9 +18333,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -18540,9 +18540,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -19210,9 +19210,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -19385,9 +19385,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -19466,9 +19466,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
@@ -22080,9 +22080,9 @@
         "technique.runtime.external-media",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -22456,9 +22456,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -22545,9 +22545,9 @@
         "technique.state-simulation.particles",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "topic:volumetric-clouds",
@@ -22625,9 +22625,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -24526,9 +24526,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "topic:volumetric-clouds",
@@ -25014,9 +25014,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -25427,9 +25427,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:texture",
@@ -26033,9 +26033,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:musicstream",
@@ -28653,8 +28653,8 @@
       "sequence": 310,
       "source_url": "https://www.shadertoy.com/view/MsdGzl",
       "document_path": "curation/deep-generated/shaders/MsdGzl-Basic_Montecarlo.md",
-      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "primary_visual_path": "visual.material-object.architecture-city-interior",
+      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -28699,13 +28699,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.ui-game-education.tutorial-reference"
+        "visual.material-object.architecture-city-interior"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 38,
         "matched_terms": [
-          "教程|课件|技法图鉴|函数(图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -28994,9 +28994,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -30249,9 +30249,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:musicstream",
@@ -30663,9 +30663,9 @@
         "technique.runtime.external-media",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:texture",
@@ -31267,9 +31267,9 @@
         "technique.runtime.keyboard-mouse",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -32167,9 +32167,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -32339,9 +32339,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:musicstream",
@@ -32897,9 +32897,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -33563,9 +33563,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -34222,9 +34222,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "cubemap|环境贴图",
@@ -34308,9 +34308,9 @@
         "technique.runtime.keyboard-mouse",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "pass:sound",
@@ -34388,9 +34388,9 @@
         "technique.runtime.external-media",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:texture",
@@ -35102,9 +35102,9 @@
         "technique.state-simulation.particles",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:texture",
@@ -36512,9 +36512,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -36790,9 +36790,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -41001,9 +41001,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -43105,9 +43105,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -43554,9 +43554,9 @@
         "technique.runtime.keyboard-mouse",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "pass:sound",
@@ -45027,11 +45027,9 @@
         "technique.geometry.two-d-sdf",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
-        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.preview-issue",
@@ -45045,11 +45043,9 @@
         "技术实现/几何生成/2D SDF 图形",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
@@ -45063,11 +45059,9 @@
         "technique.geometry.two-d-sdf",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
-        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.preview-issue",
@@ -45094,18 +45088,16 @@
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "noise|simplex|perlin|value noise|噪声",
-          "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
-          "topic:texture-media"
+          "segment|bezier|curve|line distance|线段距离|曲线",
+          "2D SDF|二维 SDF|sdCircle|sdBox|shape function|glyph"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
-          "water-terrain-nature",
           "lighting-materials",
           "multi-pass-feedback",
-          "interaction-game-ui",
-          "texture-media"
+          "interaction-game-ui"
         ],
         "shadertoy_tags": [
           "3d",
@@ -45129,7 +45121,7 @@
           "keyboard": 1
         },
         "preview_capability": "visual-only",
-        "deep_status": "reviewed_code_local_preview_issue"
+        "deep_status": "reviewed_visual_and_code_programmatic_anime_portrait_preview_issue"
       }
     },
     {
@@ -45260,9 +45252,9 @@
         "technique.runtime.volume-resource",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "fbm|多层噪声|octave",
@@ -45667,9 +45659,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -45818,9 +45810,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -46519,9 +46511,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -46801,9 +46793,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -46896,9 +46888,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -47105,9 +47097,9 @@
         "technique.runtime.external-media",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:texture",
@@ -47257,9 +47249,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -48390,9 +48382,9 @@
         "technique.runtime.external-media",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:texture",
@@ -49040,9 +49032,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "antialias|AA|FXAA|抗锯齿",
@@ -50107,9 +50099,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:musicstream",
@@ -51021,9 +51013,9 @@
         "technique.runtime.volume-resource",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -52168,9 +52160,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:texture",
@@ -53785,9 +53777,9 @@
         "technique.state-simulation.particles",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "particle|particles|粒子",
@@ -55501,9 +55493,9 @@
         "technique.runtime.keyboard-mouse",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -55611,9 +55603,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -56616,8 +56608,8 @@
       "sequence": 631,
       "source_url": "https://www.shadertoy.com/view/ltlXzl",
       "document_path": "curation/deep-generated/shaders/ltlXzl-_SIG15_Fight_Club_End_Scene.md",
-      "primary_visual_path": "visual.ui-game-education.font-text",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/字体_文字",
+      "primary_visual_path": "visual.material-object.architecture-city-interior",
+      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.sound-pass",
@@ -56630,8 +56622,7 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
-        "technique.runtime.external-media",
-        "technique.state-simulation.particles"
+        "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -56645,8 +56636,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/粒子系统"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -56661,37 +56651,34 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.state-simulation.particles",
-        "visual.ui-game-education.font-text"
+        "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 38,
         "matched_terms": [
-          "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
+          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
-          "particle|particles|粒子",
-          "topic:simulation-fluid",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture",
           "topic:texture-media",
           "hash|random|rand (|随机",
           "noise|simplex|perlin|value noise|噪声",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials",
+          "video|视频"
         ],
         "topics": [
           "raymarching-sdf",
           "procedural-noise",
-          "volumetric-clouds",
           "lighting-materials",
           "postprocessing",
-          "simulation-fluid",
           "patterns-geometry",
           "space-energy",
           "audio-sound",
@@ -56713,7 +56700,7 @@
           "texture": 5
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_visual_and_code_sound_limited"
+        "deep_status": "reviewed_visual_and_code_cinematic_timeline_sound_pass"
       }
     },
     {
@@ -56758,9 +56745,9 @@
         "technique.state-simulation.particles",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
@@ -57452,9 +57439,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -58311,9 +58298,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -58828,9 +58815,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -60026,9 +60013,9 @@
         "technique.runtime.external-media",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:texture",
@@ -60892,9 +60879,9 @@
         "technique.runtime.external-media",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -61656,9 +61643,9 @@
         "technique.state-simulation.particles",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:texture",
@@ -62303,9 +62290,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "cubemap|环境贴图",
@@ -63135,9 +63122,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -64668,8 +64655,8 @@
       "sequence": 717,
       "source_url": "https://www.shadertoy.com/view/wlG3RW",
       "document_path": "curation/deep-generated/shaders/wlG3RW-Volumetric_3D_fluid.md",
-      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "primary_visual_path": "visual.material-object.architecture-city-interior",
+      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.voxel-grid",
@@ -64723,13 +64710,13 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation",
-        "visual.ui-game-education.tutorial-reference"
+        "visual.material-object.architecture-city-interior"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 38,
         "matched_terms": [
-          "教程|课件|技法图鉴|函数(图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "cubemap|环境贴图",
           "input:cubemap",
           "input:keyboard",
@@ -65606,9 +65593,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -69198,9 +69185,9 @@
         "technique.state-simulation.particles",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "pass:sound",
@@ -71876,8 +71863,8 @@
       "sequence": 794,
       "source_url": "https://www.shadertoy.com/view/4sSXWt",
       "document_path": "curation/deep-generated/shaders/4sSXWt-Direct_Light_using_MIS.md",
-      "primary_visual_path": "visual.ui-game-education.font-text",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/字体_文字",
+      "primary_visual_path": "visual.material-object.architecture-city-interior",
+      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -71922,13 +71909,13 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.volume-resource",
         "technique.state-simulation.temporal-accumulation",
-        "visual.ui-game-education.font-text"
+        "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 38,
         "matched_terms": [
-          "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
+          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "topic:path-tracing",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
@@ -72182,9 +72169,9 @@
         "technique.runtime.external-media",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -72338,9 +72325,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -75006,9 +74993,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -75100,9 +75087,9 @@
         "technique.state-simulation.feedback-buffer",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -75854,9 +75841,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -77094,9 +77081,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "bloom|glow|辉光|光晕",
@@ -77577,9 +77564,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -78446,9 +78433,9 @@
         "technique.runtime.external-media",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "topic:volumetric-clouds",
@@ -78918,9 +78905,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -81217,9 +81204,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -81724,9 +81711,9 @@
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -82284,9 +82271,9 @@
         "technique.runtime.keyboard-mouse",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -83597,9 +83584,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -83814,9 +83801,9 @@
         "technique.state-simulation.reaction-diffusion",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -83970,8 +83957,8 @@
       "sequence": 925,
       "source_url": "https://www.shadertoy.com/view/XttcWn",
       "document_path": "curation/deep-generated/shaders/XttcWn-_SH18_Humanity.md",
-      "primary_visual_path": "visual.ui-game-education.font-text",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/字体_文字",
+      "primary_visual_path": "visual.material-object.architecture-city-interior",
+      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
@@ -84025,13 +84012,13 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.ui-game-education.font-text"
+        "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 38,
         "matched_terms": [
-          "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
+          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -84697,9 +84684,9 @@
         "technique.runtime.keyboard-mouse",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "cubemap|环境贴图",
@@ -85591,9 +85578,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -85870,9 +85857,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -87259,9 +87246,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
@@ -90273,9 +90260,9 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "pass:sound",

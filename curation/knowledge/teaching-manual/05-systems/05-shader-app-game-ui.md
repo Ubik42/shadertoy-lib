@@ -1384,7 +1384,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 - 深读：[doc](../../../deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 参考，优先级 91
-- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_limited）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_vt220_crt_terminal_dark_preview）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、2D SDF 图形、鼠标、Bloom_Glow、Blur_Gaussian_Bokeh、CRT_Glitch_扫描线
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1；预览 完整可预览
 

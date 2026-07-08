@@ -7,51 +7,47 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 ## Summary
 
 - Shader records: 1000
-- Queued records: 245
+- Queued records: 243
 - P0: 0
-- P1: 18
-- P2: 227
+- P1: 14
+- P2: 229
 - Second-pass reviewed in corpus: 1000
 - Needs second-pass review in corpus: 0
-- Quality-audited in corpus: 33
-- Needs quality audit in queue: 244
+- Quality-audited in corpus: 37
+- Needs quality audit in queue: 240
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 18 |
-| P2 | 227 |
+| P1 | 14 |
+| P2 | 229 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| top-200-audit | 187 |
-| complex-technique | 160 |
-| multi-pass-feedback | 105 |
-| media-runtime-audit | 45 |
-| interaction-audit | 43 |
+| top-200-audit | 185 |
+| complex-technique | 159 |
+| multi-pass-feedback | 102 |
+| media-runtime-audit | 44 |
 | preview-capability-gap | 43 |
-| preview-or-render-issue | 32 |
+| interaction-audit | 42 |
+| preview-or-render-issue | 30 |
 | rights-risk-review | 6 |
 
 ## Review State Counts
 
 | Review State | Count |
 |---|---:|
-| needs-quality-audit | 244 |
-| quality-audited | 1 |
+| needs-quality-audit | 240 |
+| quality-audited | 3 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Review State | Audit Categories | Reasons |
 |---|---:|---|---|---|---|---|
-| P1 | 45 | [Ishigami Kouko<br>大型程序化漫画角色 shader](../curation/deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) | lcV3Dt | needs-quality-audit | interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
-| P1 | 45 | [[SIG15] Fight Club End Scene<br>Fight Club 结尾音画场景 shader](../curation/deep-generated/shaders/ltlXzl-_SIG15_Fight_Club_End_Scene.md) | ltlXzl | needs-quality-audit | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_sound_limited.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| P1 | 43 | [vt220 coding at night edition<br>复古 VT220 夜间编码 shader](../curation/deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md) | XdtfzX | needs-quality-audit | multi-pass-feedback, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 187).<br>Deep status needs follow-up: reviewed_code_preview_limited.<br>Multi-pass feedback or two-plus buffer passes. |
-| P1 | 43 | [Refractive Polyhedron<br>以折射多面体为主体的玻璃感 shader](../curation/deep-generated/shaders/DtjSWh-Refractive_Polyhedron.md) | DtjSWh | needs-quality-audit | multi-pass-feedback, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 189).<br>Deep status needs follow-up: reviewed_code_preview_failed.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 42 | [spilled<br>用反馈纹理做出的快速黏稠流体 shader](../curation/deep-generated/shaders/MsGSRd-spilled.md) | MsGSRd | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 33).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
 | P1 | 42 | [Lover 2<br>多 buffer 的生成式一笔画曲线 shader](../curation/deep-generated/shaders/ssjyWc-Lover_2.md) | ssjyWc | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 54).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
 | P1 | 42 | [molten bismuth<br>自反馈的金属流体表面 shader](../curation/deep-generated/shaders/WdVXWy-molten_bismuth.md) | WdVXWy | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 67).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
@@ -102,6 +98,7 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 30 | [anime water splash FX<br>程序化水体或海面效果](../curation/deep-generated/shaders/wldcW2-anime_water_splash_FX.md) | wldcW2 | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 29 | [Lightsaber Duel<br>程序动画光剑对决 shader](../curation/deep-generated/shaders/lsVXRh-Lightsaber_Duel.md) | lsVXRh | needs-quality-audit | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_failed.<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Uses volume input. |
 | P2 | 29 | [Subsurface lattice<br>体积纹理驱动的 SDF lattice 材质实验](../curation/deep-generated/shaders/wljSz1-Subsurface_lattice.md) | wljSz1 | needs-quality-audit | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Uses volume input. |
+| P2 | 29 | [Ishigami Kouko<br>大型程序化漫画角色 shader](../curation/deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) | lcV3Dt | quality-audited | preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_programmatic_anime_portrait_preview_issue.<br>Preview capability is visual-only. |
 | P2 | 29 | [Elephant<br>复杂的 procedural SDF 象群场景](../curation/deep-generated/shaders/4dKGWm-Elephant.md) | 4dKGWm | needs-quality-audit | multi-pass-feedback, preview-or-render-issue, rights-risk-review | Deep status needs follow-up: reviewed_code_local_preview_issue_restricted_source.<br>Multi-pass feedback or two-plus buffer passes.<br>Rights/status flags require reuse caution. |
 | P2 | 29 | [One Sample Blur<br>利用硬件双线性过滤做 2x2 box blur 的教学 shader](../curation/deep-generated/shaders/MsdGD2-One_Sample_Blur.md) | MsdGD2 | needs-quality-audit | multi-pass-feedback, preview-or-render-issue, rights-risk-review | Deep status needs follow-up: reviewed_code_local_preview_issue_cc_by_nc_sa_3.<br>Multi-pass feedback or two-plus buffer passes.<br>Rights/status flags require reuse caution. |
 | P2 | 28 | [Seascape<br>完全程序生成的海面 shader](../curation/deep-generated/shaders/Ms2SD1-Seascape.md) | Ms2SD1 | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 1).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
@@ -128,4 +125,7 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 26 | [Orbital Megastructure<br>用单个 GLSL shader 程序化建模的轨道环形城市](../curation/deep-generated/shaders/WlKXzm-Orbital_Megastructure.md) | WlKXzm | needs-quality-audit | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 128).<br>Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 26 | [Dusty nebula 4<br>体积星云 shader](../curation/deep-generated/shaders/MsVXWW-Dusty_nebula_4.md) | MsVXWW | needs-quality-audit | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 199).<br>Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 26 | [Marble Marcher: SE<br>把 Marble Marcher 移植到 Shadertoy...](../curation/deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md) | 3lKyDR | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
-| ... | ... | ... | ... | ... | ... | 165 more in JSON report |
+| P2 | 26 | [Radiance Cascades<br>这是一个把 Radiance Cascades 论文思路压进...](../curation/deep-generated/shaders/mtlBzX-Radiance_Cascades.md) | mtlBzX | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 26 | [Path Tracing (Disney BSDF)<br>Disney BSDF 茶具 path tracing shader](../curation/deep-generated/shaders/Dtl3WS-Path_Tracing_Disney_BSDF_.md) | Dtl3WS | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 26 | [Voxel Cone Tracing<br>把 SDF 场景离散成体素 mipmap](../curation/deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md) | WdlyWs | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| ... | ... | ... | ... | ... | ... | 163 more in JSON report |

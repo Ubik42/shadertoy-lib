@@ -41,7 +41,7 @@
 | #619 Shuto Highway 83 / 单 pass 程序化城市/高速道路 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3） | Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把城市拆成规则网格 DDA、建筑包围盒 raytrace、建筑内部 SDF、全局高速路 SDF、手写天空和多机位调度，最终在一个 Image pa… | [doc](../../../deep-generated/shaders/XdyyDV-Shuto_Highway_83.md) |
 | #811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层 | 已深读，已有二次复查记录（reviewed_visual_and_code） | Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云层。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal… | [doc](../../../deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md) |
 | #871 Non-Euclidean world / 以 face traversal 和 portal trans... | 已深读，已有二次复查记录（reviewed_visual_and_code_non_euclidean_keyboard_feedback） | Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的非欧几里得走廊场景。Buffer A 在多个 face 之间追踪射线和相机路径，生成柱体、拱门、地形、水面、激光… | [doc](../../../deep-generated/shaders/WsXcWn-Non-Euclidean_world.md) |
-| #498 Ishigami Kouko / 大型程序化漫画角色 shader | 已深读，已有二次复查记录（reviewed_code_local_preview_issue） | 一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发体积，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。 | [doc](../../../deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) |
+| #498 Ishigami Kouko / 大型程序化漫画角色 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_programmatic_anime_portrait_preview_issue） | 一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发块面，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。 | [doc](../../../deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) |
 | #830 Wonderland / 单 pass SDF 童话 diorama | 已深读，已有二次复查记录（reviewed_visual_and_code_wonderland_sdf_diorama） | 一个单 pass SDF 童话 diorama。它用大量对象级 SDF 函数搭建 Alice/Wonderland 场景，通过 portal plane 在前景世界和传送门世界之间切换，并用 bounding-box bitmask、材质… | [doc](../../../deep-generated/shaders/W3fBR7-Wonderland.md) |
 
 ### 横向比较顺序
@@ -72,12 +72,12 @@
 | 技术实现/运行能力/依赖外部媒体 | 31 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 28 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 27 |
-| 技术实现/音视频与输入/纹理采样 | 26 |
+| 技术实现/音视频与输入/纹理采样 | 25 |
 | 技术实现/状态与模拟/多 Pass 管线 | 23 |
 | 技术实现/程序信号/Hash_随机 | 22 |
 | 技术实现/状态与模拟/反馈 Buffer | 21 |
-| 技术实现/渲染与材质/体积渲染 | 20 |
 | 技术实现/后处理/色调映射 | 19 |
+| 技术实现/渲染与材质/体积渲染 | 19 |
 
 ## 技术簇与合并阅读
 
@@ -393,13 +393,13 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 - 深读：[doc](../../../deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 95
-- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_programmatic_anime_portrait_preview_issue）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、2D 形状函数、mask 与抗锯齿、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、SDF_Raymarching、2D SDF 图形、键盘、鼠标
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发体积，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。
+一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发块面，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。
 
 **做法拆解**
 
@@ -417,7 +417,7 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#595 Elephant / 复杂的 procedural SDF 象群场景、#29 Selfie Girl / 复杂的程序化角色 SDF shader、#353 Surfer Boy / 为固定镜头精心建模的多 pass SDF 卡通人物场景
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#595 Elephant / 复杂的 procedural SDF 象群场景、#29 Selfie Girl / 复杂的程序化角色 SDF shader、#836 You Are Here / 程序化沙发静物场景
 
 **边界与注意**
 

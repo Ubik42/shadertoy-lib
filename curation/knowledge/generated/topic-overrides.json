@@ -39,6 +39,18 @@
         "simulation-fluid"
       ]
     },
+    "lcV3Dt": {
+      "remove": [
+        "texture-media",
+        "water-terrain-nature"
+      ]
+    },
+    "ltlXzl": {
+      "remove": [
+        "simulation-fluid",
+        "volumetric-clouds"
+      ]
+    },
     "lscczl": {
       "add": [
         "patterns-geometry"
