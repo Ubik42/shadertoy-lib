@@ -34,3 +34,21 @@ Buffer B 是 sharpen pass，用中心减四邻域的方式增强纹理细节。I
 
 - 是固定构图的 billboard 插画，不适合近距离绕行星飞行。
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
+
+## 二次复查记录
+
+这篇适合放在“远景行星 billboard / 纹理反馈流动”的章节。它不是 raymarch 一个真实巨大星球，而是先在 buffer 里生成 Jupiter 云带纹理，再把纹理投到屏幕圆盘恢复出的球面法线上。对远景行星镜头来说，这种 billboard 技法成本低且视觉足够强。
+
+`Buffer A` 是 Jupiter 云层动态的来源。它先用 `sourceNoise` 在两张内嵌 16x16 Jupiter 调色表之间混合，得到基本红橙云带；再通过 `QuakeLavaUV()`、simplex noise 和纹理噪声导数构造两组 turbulence velocity。`combinedVelocity` 包含涡流扰动和沿纬线方向的缓慢漂移。
+
+反馈让云层“活”起来。首帧或分辨率变化时写入 source color；之后从上一帧 `iChannel1` 按 `previousUV + combinedVelocity` 回采样，再用小比例 `dots` 把新的 source color 混回去。这样云带不会每帧完全重算跳动，而是像被速度场持续 advect。
+
+`Buffer B` 是简单 sharpen：中心样本减四邻域，clamp 后加回原图，提升云带细节。`Image` 里 `generateSphereSurfaceWithMask()` 从屏幕圆盘恢复球面坐标和 mask，`generateSphericalUV()` 生成经纬 UV，再采样 Buffer A/B 的 Jupiter 纹理。Io 则用静态纹理做小球，星空和 nebula 也以贴图/程序扰动完成。
+
+大气层是屏幕空间球面 Fresnel/halo。`atmosphere()` 对球内边缘和球外 halo 分别计算吸收色和透明度，所以行星边缘有暖色辉光。手册中可把这篇作为“远景星球够用技巧”：圆盘法线、纬线云带反馈、sharpen、Fresnel halo，比完整体积大气便宜很多。
+
+## 后续复查重点
+
+- 与真实 planet atmosphere、ray-sphere 大气散射条目做层级区分。
+- 可抽取“上一帧纹理 advect 行星云带”的技术页。
+- 检查外部 Io/star/nebula 纹理在本地 viewer 的媒体状态。

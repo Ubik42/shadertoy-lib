@@ -60,6 +60,18 @@ Submerge 是一个水下氛围 shader，包含视觉多 buffer 和 Sound pass。
 - 如果查看器没有启用 sound pass 或浏览器音频未授权，只能看到视觉部分。
 - 大半径 blur 对分辨率和采样实现比较敏感，本地预览需要抽检实际表现。
 
+## 二次复查记录
+
+这篇适合放在“水下氛围 / 后处理 bloom / shader sound”的章节。它不是完整海洋模拟，而是把一个噪声水面距离函数、折射高光、多级 blur 和低频声音拼成“沉入水中”的感受。学习重点应放在管线合成，而不是寻找复杂水波物理。
+
+`Buffer A` 的 `dist(p)` 用 10 层 value noise 近似水面高度，返回 `water + 0.5 - p.y`。这不是严格 SDF，但足够让 50 步 march 接近水面。命中后 `normal()` 对 `dist` 做四点采样，`refract(ray,nor,1.333)` 用水折射率近似折射方向，`spec = exp(dot(ref,sun)*9-9)` 只保留靠近光源方向的亮斑，再乘以随距离衰减的 fog。
+
+气氛主要由 `fibonacci_blur()` 完成。Common 里用 64 个样本按旋转矩阵和递增半径分布采样；`Buffer B` 小半径 blur，`Buffer C` 用负半径方向做更大尺度扩散，`Image` 再对第三层做 216 半径的最终 bloom。结果是强光不只停在命中点，而是像水体散射一样铺开。
+
+Sound pass 很简单但分类上重要。`mainSound()` 不是外部 musicstream，也不分析 FFT，而是把 280Hz 正弦和噪声纹理采样混合成 rumble。它说明 Shadertoy 的 sound pass 可以作为氛围层独立合成，但这类声音和视觉没有严格同步逻辑。
+
+手册中可把它与真实水体章节区分：如果目标是海面几何、反射和波浪，应该看 ocean/water surface 条目；如果目标是水下包裹感、柔光扩散和声音氛围，本篇的多级后处理更直接。
+
 ## 后续复查重点
 
 - 用本地 WebAudio 播放确认 sound pass 输出音量、左右声道和点击授权流程。

@@ -57,6 +57,18 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 - 非欧效果来自离散 face 跳转，和物理意义上的连续曲率空间不是同一层级。
 - 依赖纹理输入生成地面材质，缺失时地面细节会变弱。
 
+## 二次复查记录
+
+这篇适合放在“离散拓扑空间 / portal traversal”的高级章节。它最值得学习的不是单个拱门或柱子的 SDF，而是把场景拆成多个 face，再让射线、相机和激光都遵守同一套 face transition 规则。视觉上的非欧几里得感来自连接关系，而不是某个扭曲后处理滤镜。
+
+源码里 face 是核心抽象。`sdFace0()` 到 `sdFace3()` 定义不同面内的柱、拱、地形和水面；`traverseFace0()` 到 `traverseFace3()` 负责在当前 face 内推进，检测 SDF 命中、loop portal、side portal、inner/outer portal，并在穿越边界时改写位置、方向和 face 编号。`castRay()` 只是不断根据当前 face 调用对应 traversal。
+
+`navigate()` 和 `castRay()` 共享这套规则非常关键。相机沿闭合测地线移动时也调用 traversal，所以“人眼位置”和“渲染光线”处在同一个离散空间里。如果只对图像做 portal 后处理，相机运动和射线命中会不一致，空间感就会崩。
+
+渲染管线也有教学价值。`Buffer A` 把颜色压成 RGB565 风格的两通道数据，用额外通道保存 glow 和 depth；`Image` 再解包，做 SSAO、outline、overlay、vignette，并用键盘 S/D/F 控制调试层、glow 和 light 显示。复杂空间先输出可复用的 screen-space G-buffer，再统一后处理，是工程上可借鉴的拆法。
+
+手册里应明确它的“非欧”是离散面图和 portal transform，不是连续黎曼几何模拟。这个客观边界反而有价值：游戏里很多“非欧空间”“不可能建筑”“门后空间”正是用这种拓扑拼接实现的，成本和可控性都比真实曲率空间更适合实时效果。
+
 ## 后续复查重点
 
 - 作为“非欧几里得/portal 空间”的高优先参考样本保留。

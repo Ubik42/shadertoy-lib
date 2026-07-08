@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 606
+        "count": 607
       },
       {
         "id": "raymarching-sdf",
@@ -457,7 +457,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 410
+        "count": 411
       },
       {
         "id": "multi-pass-feedback",
@@ -492,7 +492,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 761
+        "count": 762
       },
       {
         "id": "optimization-code-golf",
@@ -502,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 671
+        "count": 672
       }
     ],
     "pass_types": [

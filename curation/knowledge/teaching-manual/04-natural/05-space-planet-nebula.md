@@ -60,8 +60,8 @@
 | #916 Night's Backbone / 纯程序化银河生成样本 | 已深读，建议二次审计（reviewed_visual_and_code_galactic_backbone_kaliset） | 一个纯程序化银河生成样本。它把 Kaliset 折叠分形当作星点密度源，再用 fbm 和屏幕空间带状遮罩做星云尘埃，适合学习“分形细节 + 大尺度云带”的组合方式。 | [doc](../../../deep-generated/shaders/fdyfDm-Night_s_Backbone.md) |
 | #685 No Man's Starfield / 程序化星图飞行 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit_component） | No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺噪声纹理，再沿视线遍历 3D chunk grid，用噪声和 hash 决定每个 chunk 是否含星星或黑洞，并以解析方式绘制星核、辉光、黑洞扭曲和… | [doc](../../../deep-generated/shaders/MtcGDf-No_Man_s_Starfield.md) |
 | #821 Kepler 256o / 解析球体行星渲染样本 | 已深读，建议二次审计（reviewed_visual_and_code_kepler_planet_cc0） | 一个解析球体行星渲染样本。它适合学习行星纹理合成、双恒星光照、背景星空、简单大气边缘和水面反射的组合方式。 | [doc](../../../deep-generated/shaders/XsjGRd-Kepler_256o.md) |
-| #365 Jupiter and Io / billboard 行星渲染示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 billboard 行星渲染示例。它先在 buffer 中用低分辨率调色表、噪声 mask 和 curl-like 速度场生成会流动的 Jupiter 云带，再把该纹理投影到屏幕圆盘恢复的球面上，同时渲染 Io、星空、星云和大气辉光。 | [doc](../../../deep-generated/shaders/XXjSRc-Jupiter_and_Io.md) |
 | #527 Cartoon Galaxy / 可调参数的体积卡通星系 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个可调参数的体积卡通星系。它用 slider buffer 存交互参数，用螺旋臂距离场和噪声 dust 做体积 raymarch，生成可旋转、可调厚度和模糊风格的星系盘。 | [doc](../../../deep-generated/shaders/4lGGRG-Cartoon_Galaxy.md) |
+| #544 Black hole with accretion disk / 近似黑洞透镜 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个近似黑洞透镜 shader。它在循环中持续把射线朝黑洞中心弯曲，遇到盘面时分层采样噪声吸积盘，并把逃逸射线与星云背景混合。 | [doc](../../../deep-generated/shaders/tsBXW3-Black_hole_with_accretion_disk.md) |
 
 本章学习目标：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
-- 整理质量：初次深读 40，二次复查 24，二次审计候选 39
+- 整理质量：初次深读 40，二次复查 25，二次审计候选 39
 
 高频辅助技术：
 
@@ -655,7 +655,7 @@ SpiralNoiseC 是主要噪声来源：它反复叠加旋转后的 sin/cos 波，�
 - 深读：[doc](../../../deep-generated/shaders/XXjSRc-Jupiter_and_Io.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Bloom_Glow、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass buffer 2，common 1，image 1；input texture 5，buffer 3；预览 完整可预览
 

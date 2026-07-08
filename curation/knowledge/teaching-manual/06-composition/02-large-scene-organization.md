@@ -40,7 +40,7 @@
 | #595 Elephant / 复杂的 procedural SDF 象群场景 | 已深读，已有二次复查记录（reviewed_code_local_preview_issue_restricted_source） | 一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differential… | [doc](../../../deep-generated/shaders/4dKGWm-Elephant.md) |
 | #619 Shuto Highway 83 / 单 pass 程序化城市/高速道路 shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3） | Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把城市拆成规则网格 DDA、建筑包围盒 raytrace、建筑内部 SDF、全局高速路 SDF、手写天空和多机位调度，最终在一个 Image pa… | [doc](../../../deep-generated/shaders/XdyyDV-Shuto_Highway_83.md) |
 | #811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层 | 已深读，已有二次复查记录（reviewed_visual_and_code） | Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云层。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal… | [doc](../../../deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md) |
-| #871 Non-Euclidean world / 以 face traversal 和 portal trans... | 已深读，建议二次审计（reviewed_visual_and_code_non_euclidean_keyboard_feedback） | Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的非欧几里得走廊场景。Buffer A 在多个 face 之间追踪射线和相机路径，生成柱体、拱门、地形、水面、激光… | [doc](../../../deep-generated/shaders/WsXcWn-Non-Euclidean_world.md) |
+| #871 Non-Euclidean world / 以 face traversal 和 portal trans... | 已深读，已有二次复查记录（reviewed_visual_and_code_non_euclidean_keyboard_feedback） | Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的非欧几里得走廊场景。Buffer A 在多个 face 之间追踪射线和相机路径，生成柱体、拱门、地形、水面、激光… | [doc](../../../deep-generated/shaders/WsXcWn-Non-Euclidean_world.md) |
 | #498 Ishigami Kouko / 大型程序化漫画角色 shader | 已深读，已有二次复查记录（reviewed_code_local_preview_issue） | 一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发体积，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。 | [doc](../../../deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) |
 | #830 Wonderland / 单 pass SDF 童话 diorama | 已深读，建议二次审计（reviewed_visual_and_code_wonderland_sdf_diorama） | 一个单 pass SDF 童话 diorama。它用大量对象级 SDF 函数搭建 Alice/Wonderland 场景，通过 portal plane 在前景世界和传送门世界之间切换，并用 bounding-box bitmask、材质… | [doc](../../../deep-generated/shaders/W3fBR7-Wonderland.md) |
 
@@ -57,11 +57,11 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #619 Shuto Highway 83 / 单 pass 程序化城市/高速道路 shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3） | Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把城市拆成规则网格 DDA、建筑包围盒 raytrace、建筑内部 SDF、全局高速路 SDF、手写天空和多机位调度，最终在一个 Image pa… | [doc](../../../deep-generated/shaders/XdyyDV-Shuto_Highway_83.md) |
-| #871 Non-Euclidean world / 以 face traversal 和 portal trans... | 已深读，建议二次审计（reviewed_visual_and_code_non_euclidean_keyboard_feedback） | Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的非欧几里得走廊场景。Buffer A 在多个 face 之间追踪射线和相机路径，生成柱体、拱门、地形、水面、激光… | [doc](../../../deep-generated/shaders/WsXcWn-Non-Euclidean_world.md) |
 | #830 Wonderland / 单 pass SDF 童话 diorama | 已深读，建议二次审计（reviewed_visual_and_code_wonderland_sdf_diorama） | 一个单 pass SDF 童话 diorama。它用大量对象级 SDF 函数搭建 Alice/Wonderland 场景，通过 portal plane 在前景世界和传送门世界之间切换，并用 bounding-box bitmask、材质… | [doc](../../../deep-generated/shaders/W3fBR7-Wonderland.md) |
 | #436 Green Field Diorama / 多 pass 的 stylized SDF diorama | 已深读，建议二次审计（reviewed_visual_and_code） | 一个多 pass 的 stylized SDF diorama。它把树、草、土块、水坑和石头都写成距离场，并通过独立水体 marching、材质 id 着色、bloom 与 ACES tonemap 得到玩具模型感的绿色小场景。 | [doc](../../../deep-generated/shaders/7dSGW1-Green_Field_Diorama.md) |
 | #496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把多个 Shadertoy 天气/天空/海面技巧拼成单 pass 的环境系统。当前画面是海面日出，但代码内部实际包含大气散射、云层、海面反射、月亮、星空、极光、彩虹、雨雪和烟花等模块。 | [doc](../../../deep-generated/shaders/cdlyWr-Imposter_Syndrome.md) |
 | #726 ValleyRace / 面向速度感的多 pass 程序场景 | 已深读，建议二次审计（reviewed_visual_and_code_texture_input_motion_blur） | ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形、UFO SDF、相机追逐路径和 motion blur 拆成主渲染/模糊/后处理三层。相比“单张峡谷图”，它更值得学习的是镜头编排和后处理如何放大飞行速度。 | [doc](../../../deep-generated/shaders/MlKGWK-ValleyRace.md) |
+| #757 Alien Space Jockey / 单 pass 高复杂度 SDF 电影场景 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_alien_scene_restricted） | 一个单 pass 高复杂度 SDF 电影场景。它用大量基础距离体组合出 Alien 风格驾驶舱、座椅和机械管线，通过 bounding early return 控制成本，再用雾、AO、shadow、SSS 近似、颗粒和相机动画塑造暗色科… | [doc](../../../deep-generated/shaders/mdB3Rh-Alien_Space_Jockey.md) |
 
 本章学习目标：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：初次深读 47，二次复查 25，二次审计候选 42
+- 整理质量：初次深读 47，二次复查 27，二次审计候选 42
 
 高频辅助技术：
 
@@ -366,7 +366,7 @@ Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云�
 - 深读：[doc](../../../deep-generated/shaders/WsXcWn-Non-Euclidean_world.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_non_euclidean_keyboard_feedback）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_non_euclidean_keyboard_feedback）
 - 技术标签：相机射线与解析几何求交、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、鼠标、纹理采样
 - Pass/Input：pass buffer 1，common 1，image 1；input keyboard 2，buffer 1，texture 1；预览 视觉可预览
 
@@ -1615,7 +1615,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 深读：[doc](../../../deep-generated/shaders/ldd3DX-Surfer_Boy.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 3，texture 3；预览 完整可预览
 

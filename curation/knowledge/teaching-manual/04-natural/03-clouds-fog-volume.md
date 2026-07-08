@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 22，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 23，二次审计候选 49
 
 高频辅助技术：
 
@@ -1680,7 +1680,7 @@ Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一
 
 **对照阅读**
 
-#889 Sky001 / 单 pass 体积云入门 shader、#164 jetstream / 圆柱壳体积云隧道 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现
+#889 Sky001 / 单 pass 体积云入门 shader、#164 jetstream / 圆柱壳体积云隧道 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#386 Chill Smoke Orb / 短小的单 pass 体积烟雾球
 
 **边界与注意**
 
@@ -1997,7 +1997,7 @@ Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿�
 - 深读：[doc](../../../deep-generated/shaders/tflBDM-Chill_Smoke_Orb.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、Domain Warping、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、反馈 Buffer
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2021,7 +2021,7 @@ Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿�
 
 **对照阅读**
 
-#1000 Nox / 单 pass 短代码月夜云雾 shader、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#164 jetstream / 圆柱壳体积云隧道 shader
+#1000 Nox / 单 pass 短代码月夜云雾 shader、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#889 Sky001 / 单 pass 体积云入门 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例
 
 **边界与注意**
 

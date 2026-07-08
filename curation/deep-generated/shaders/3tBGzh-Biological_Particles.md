@@ -83,6 +83,18 @@ Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 f
 - thumbnail: assets/love-top-1000/000140-3tBGzh-Biological_Particles/thumbnail.jpg
 - no external media dependency detected
 
+## 二次复查记录
+
+这篇适合放在“反馈模拟 / 粒子群落与扩散场”的高级章节。它的代码行数不长，但系统复杂度来自四个 buffer 形成闭环：速度场推动粒子，粒子产生 hormone 场，hormone 梯度反过来推动速度场，最终形成类似细胞群落的竞争边界。
+
+`Buffer A` 是速度/流体状态。`T(U)=A(U-A(U).xy)` 先按上一帧速度回溯采样，类似半拉格朗日 advection；随后用上下左右邻域更新速度和两个辅助通道。接着读取 `Buffer D` 的四通道 hormone 梯度，并用当前最近粒子的 `hash(b.w)` signature 加权，把不同个体对不同 hormone 的吸引/排斥写回 `Q.xy`。
+
+`Buffer B` 是粒子归属传播。`swap()` 在 8 邻域中选择离当前像素最近的粒子站点，形成 Voronoi-like 的归属区域；然后 `Q.xy += A(mix(U,Q.xy,0.7)).xy` 让粒子随速度场移动，同时注释明确说明会留下 clone trail。鼠标或首帧会把局部像素重置成新粒子，并用坐标和日期生成 id。
+
+`Buffer C/D` 是 hormone 扩散。C 沿 x 方向对附近粒子的 `hash(b.w)` 做多尺度高斯累加，D 再沿 y 方向 blur，并保留 `0.5*D(U)` 的上一帧记忆。四个通道扩散半径不同，所以不同粒子 signature 会形成不同作用范围和竞争图案。
+
+Image pass 只显示结果：取 `B(U)` 的最近粒子，hash id 得到颜色，用粒子位置到当前像素的距离做 smooth mask。真正的“自然选择感”不在 Image，而在 A/B/C/D 的反馈闭环。手册中必须按 pass 状态图解释，否则读者会误以为这只是彩色 Voronoi。
+
 ## 后续复查重点
 
 - 本地 viewer 应确认四个 buffer 都按上一帧读取并正确 ping-pong。

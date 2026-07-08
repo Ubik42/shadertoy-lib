@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T02:40:30.908Z",
+  "generated_at": "2026-07-08T02:45:45.924Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -45082,11 +45082,13 @@
       "document_path": "curation/deep-generated/shaders/wdGSzw-Sand_Rain.md",
       "likes": 209,
       "topics": [
+        "shader-fundamentals",
         "procedural-noise",
         "fractal-folding",
         "multi-pass-feedback",
         "simulation-fluid",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "systems.simulation-fluid-particles",
       "primary_chapter_title": "流体、粒子、反应扩散与元胞自动机",
@@ -51706,6 +51708,7 @@
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
+        "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
         "texture-media",
@@ -103808,6 +103811,7 @@
         "multi-pass-feedback",
         "simulation-fluid",
         "space-energy",
+        "texture-media",
         "optimization-code-golf"
       ],
       "primary_chapter": "systems.simulation-fluid-particles",

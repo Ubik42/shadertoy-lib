@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T02:40:30.149Z",
+  "generated_at": "2026-07-08T02:45:44.623Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -29551,11 +29551,13 @@
           "topic:procedural-noise"
         ],
         "topics": [
+          "shader-fundamentals",
           "procedural-noise",
           "fractal-folding",
           "multi-pass-feedback",
           "simulation-fluid",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "particles"
@@ -33744,6 +33746,7 @@
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
+          "postprocessing",
           "multi-pass-feedback",
           "simulation-fluid",
           "texture-media",
@@ -67709,6 +67712,7 @@
           "multi-pass-feedback",
           "simulation-fluid",
           "space-energy",
+          "texture-media",
           "optimization-code-golf"
         ],
         "shadertoy_tags": [

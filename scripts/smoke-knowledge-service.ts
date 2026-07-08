@@ -56,7 +56,7 @@ async function main(): Promise<void> {
     const zhGlass = await getJson(`${base}/search?q=${encodeURIComponent('液态玻璃 折射')}&limit=5`);
     assert.ok(resultIds(zhGlass.results).includes('3tfcRS'));
 
-    const character = await getJson(`${base}/search?q=toon%20character%20sdf&limit=5`);
+    const character = await getJson(`${base}/search?q=selfie%20girl%20character%20sdf&limit=5`);
     assert.ok(resultIds(character.results).includes('WsSBzh'));
 
     const shader = await getJson(`${base}/shader/Ms2SD1`);

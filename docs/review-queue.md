@@ -5,10 +5,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Queued records: 368
+- Queued records: 360
 - P0: 0
 - P1: 65
-- P2: 303
+- P2: 295
 
 ## Priority Counts
 
@@ -16,22 +16,22 @@ Source index: `curation/knowledge/generated/shader-index.json`
 |---|---:|
 | P0 | 0 |
 | P1 | 65 |
-| P2 | 303 |
+| P2 | 295 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 263 |
 | second-pass-reviewed | 262 |
+| complex-technique | 256 |
 | top-200-audit | 200 |
-| multi-pass-feedback | 187 |
-| preview-capability-gap | 123 |
-| media-runtime-audit | 119 |
+| multi-pass-feedback | 179 |
+| preview-capability-gap | 122 |
+| media-runtime-audit | 117 |
 | missing-media | 73 |
-| interaction-audit | 61 |
+| interaction-audit | 60 |
 | preview-or-render-issue | 25 |
-| rights-risk-review | 25 |
+| rights-risk-review | 24 |
 
 ## Top Queue
 
@@ -114,8 +114,8 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 34 | [Sphere Gears<br>高度优化的球面齿轮 SDF shader](../curation/deep-generated/shaders/tt2XzG-Sphere_Gears.md) | tt2XzG | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 159).<br>Contains sound pass; needs audio render/listening sample. |
 | P2 | 34 | [Bidirectional Laser Tracer<br>带相机控制的双向激光路径追踪 shader](../curation/deep-generated/shaders/7tjSDh-Bidirectional_Laser_Tracer.md) | 7tjSDh | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 34 | [Star Nursery<br>基于 IQ Clouds 的星云育星区 shader](../curation/deep-generated/shaders/XsfGzH-Star_Nursery.md) | XsfGzH | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| P2 | 34 | [Surfer Boy<br>为固定镜头精心建模的多 pass SDF 卡通人物场景](../curation/deep-generated/shaders/ldd3DX-Surfer_Boy.md) | ldd3DX | complex-technique, multi-pass-feedback, rights-risk-review | Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes.<br>Rights/status flags require reuse caution. |
 | P2 | 34 | [Spectral Path Tracer Test<br>Shadertoy 上的光谱路径追踪实验](../curation/deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md) | 4s3cRr | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 34 | [[SH18] BabyToy<br>胎儿羊膜 SDF 有机体 shader](../curation/deep-generated/shaders/lldyWn-_SH18_BabyToy.md) | lldyWn | media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, rights-risk-review, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
-| ... | ... | ... | ... | ... | 288 more in JSON report |
+| P2 | 34 | [Advanced Terrain Erosion Filter<br>程序化水体或海面效果](../curation/deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md) | wXcfWn | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| ... | ... | ... | ... | ... | 280 more in JSON report |
 
