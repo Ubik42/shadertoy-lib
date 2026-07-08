@@ -91,6 +91,24 @@ Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本
 - 适合归入 reaction-diffusion、simulation-fluid、multi-pass-feedback 专题。
 - 后续可录制鼠标清空后的再生过程，用于解释 feedback simulation。
 
+## 二次复查记录
+
+### 学习定位
+
+这个条目应放在“多 pass feedback simulation”和“反应扩散视觉化”章节。它的重点不是标准 Gray-Scott 模型，而是 RGBA 状态如何同时保存浓度与位移场，并通过一帧内多次迭代长出晶格纹理。
+
+### 源码确认
+
+源码中 A/B/C 三个 buffer 公式相同，只是输入输出串成连续迭代。每次更新先循环 5 次 `U -= a.x*a.zw` 做沿位移场的反向采样，然后用八邻域平均 `dQ` 扩散，`Q.xy` 做反应转移与增长，`Q.zw` 由 `Q.y` 的梯度更新成位移场。鼠标按下会在 40 像素范围清空状态。Buffer D 把 `-10*state.x` 当高度做简化表面追踪、反射和阴影，Image 再沿旋转方向多采样形成拖影。
+
+### 和相邻案例的区别
+
+它和普通单 pass procedural pattern 的区别是画面来自历史状态演化；它和流体模拟的区别是没有速度压力求解，只有经验化的梯度平流与反应扩散耦合。分类上应贴近 simulation / reaction-diffusion / feedback，而不是静态噪声图案。
+
+### 学习建议
+
+教学时先只看 A/B/C 的 RGBA 状态，分别显示 `Q.x`、`Q.y`、`Q.zw`；再接 Buffer D 的高度渲染。练习可以关掉 `Q.zw` 更新，观察没有 advection 时纹理是否变成更普通的扩散斑点。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/tlX3zs-Lattice_Reaction.md`

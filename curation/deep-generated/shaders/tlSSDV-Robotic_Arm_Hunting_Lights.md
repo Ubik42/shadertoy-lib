@@ -83,6 +83,24 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 - 可作为 analytic primitive intersection、inverse kinematics、non-SDF ray tracer 三个主题的交叉样本。
 - 如果后续做改写，适合替换目标选择和颜色逻辑，保留 IK + primitive intersection 框架。
 
+## 二次复查记录
+
+### 学习定位
+
+这个条目应放在“非 SDF 的 shader ray tracing”和“程序机械臂 IK”章节。它非常适合帮助学习者意识到 Shadertoy 3D 场景不只有 raymarch 一条路，解析 primitive intersection 也能搭出复杂动态场景。
+
+### 源码确认
+
+源码标注 CC BY-NC-SA 4.0，并在注释中说明这是 ray tracer proof of concept。前半部分是 `iPlane/iSphere/iCylinder/iCone/iBox` 解析求交库；`initDynamics` 通过目标球位置算水平旋转和三个关节坐标；`traceSphereGrid` 对地面球阵列做网格候选穿越；`worldhit` 组合地面、球、底座和机械臂 primitive；`render` 以 `PATH_LENGTH=3` 做固定次数镜面反射，`getLighting/getEmissive` 提供激活球和机械臂光源。
+
+### 和相邻案例的区别
+
+它和复杂 SDF 场景相比，primitive 命中精确且适合规则物体，但组合逻辑更冗长，缺少 smooth boolean 的灵活性。它和真实 path tracer 也不同，反射路径固定很短，光照是直接光与 emissive 近似。
+
+### 学习建议
+
+教学时先单独抽出求交库，画出每种 primitive 的输入和输出法线；再讲 IK 如何生成局部坐标。练习可以把机械臂保留、球阵列移除，先做单目标追踪，再恢复 `traceSphereGrid` 学习重复物体加速。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/tlSSDV-Robotic_Arm_Hunting_Lights.md`

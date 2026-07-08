@@ -52,12 +52,6 @@
 - 空间重复、镜像、折叠与分形距离估计：4 个。先读 #916 Night's Backbone / 纯程序化银河生成样本、#7 Star Nest / 体积化的 kaliset 分形星云 shader、#160 Galaxy of Universes / 极简的分形星系 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 多 Pass 管线、反馈 Buffer 与时间累积：3 个。先读 #749 Protoplanet / 程序 crater 行星、#59 Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader、#365 Jupiter and Io / billboard 行星渲染示例，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #935 in space / 极坐标线场与行星地平线合成的太空图形 shader | 已深读，建议二次审计（reviewed_visual_and_code_polar_space_lines_planet_horizon_deep） | 一个极坐标线场与行星地平线合成的太空图形 shader。它在屏幕空间把坐标转成极坐标，用分区编号、fbm、fwidth 抗锯齿和多频 palette 生成弧形轨道线；再用视线方向构造行星地平线 glow，最后通过 ACES 风格调色把线场… | [doc](../../../deep-generated/shaders/sldGDf-in_space.md) |
-
 本章学习目标：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 ## 本章技术分布
@@ -66,7 +60,7 @@
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
-- 整理质量：初次深读 40，二次复查 39，二次审计候选 40
+- 整理质量：初次深读 40，二次复查 40，二次审计候选 40
 
 高频辅助技术：
 
@@ -1480,7 +1474,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 - 深读：[doc](../../../deep-generated/shaders/sldGDf-in_space.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 核心，优先级 87
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_polar_space_lines_planet_horizon_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_polar_space_lines_planet_horizon_deep）
 - 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、抗锯齿、Bloom_Glow、色调映射、fBM_多层噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

@@ -58,6 +58,24 @@ Pass 结构如下：
 - 标注哪些函数是可复用 SDF primitive，哪些是场景特定造型。
 - 与其他 cineshader/Alien 场景条目建立“电影级 SDF 场景”集合。
 
+## 二次复查记录
+
+### 学习定位
+
+这个条目应归入“电影级 SDF 场景搭建”和“生物机械形体组合”。它的学习重点不是单个 primitive，而是如何把多个语义部件组织成完整空间：墙体、平台、座椅、瞄具和连接支架共同服务同一电影氛围。
+
+### 源码确认
+
+源码许可标注为 CC BY-NC-SA 3.0。`map` 直接串联 `walls`、`dais`、`chair`、`scope`、`mounts`，这些函数内部大量使用 capsule、cylinder、torus、box、smooth min、bend 和 polar repetition。`scene` 最多 120 步推进，命中后由 `N` 求法线，`lights` 组合 shadow、AO、SSS 近似和方向光，`fog` 再把空间推向冷蓝色恐怖科幻气氛。
+
+### 和相邻案例的区别
+
+它和抽象 SDF 物体不同，几何都带明确叙事职责；也和 `Robotic Arm Hunting Lights` 不同，本条目是 SDF/raymarch 场景建模，机器人条目是解析 primitive ray tracing。它适合作为“复杂场景靠分块命名函数维持可读性”的案例。
+
+### 学习建议
+
+教学时先不要从 `map` 的最终结果读起，而是逐个屏蔽 `walls/dais/chair/scope/mounts`。练习可以先复刻墙体肋骨和管线，再加入座椅，最后才处理雾、颗粒和暗角。这样能把“造型结构”和“电影气氛”分开吸收。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/mdB3Rh-Alien_Space_Jockey.md`

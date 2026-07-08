@@ -58,6 +58,24 @@ Pass 结构如下：
 - 做外形 SDF、normal map、内部密度三张调试图。
 - 与液态玻璃/透明材质条目建立直接参考关系。
 
+## 二次复查记录
+
+### 学习定位
+
+这个条目应放在“透明介质 + 内部体积”的进阶章节。它比单纯玻璃/钻石多了一层内部散射密度：外表用切面 SDF 和 Fresnel 建立晶体边界，内部用 3D 噪声 atlas 和短步数积分制造彩色云雾。
+
+### 源码确认
+
+源码中 Buffer A 只写前四个像素，保存鼠标、极角、相机位置、分辨率变化和鼠标状态。Buffer B 首帧或分辨率变化时生成 6x6 tile 的 3D Perlin atlas，R/G 通道表示相邻 z 层，B 通道给表面 normal detail。Image pass 的 `getSDF` 用球体减 7 组旋转平面，`distanceToScene` 先找近表面，再在 `getEnvironment` 中用负 SDF 找远表面；`getInterior` 20 步采样内部密度并做 Beer-Lambert 衰减。
+
+### 和相邻案例的区别
+
+它和 `A lonely diamond...` 都是透明宝石方向，但钻石强调多次切面折射和色散，本条目强调体积内容与表面细节。它也和普通体积云不同，体积被限制在晶体外壳内部，并通过 IOR/Fresnel 与环境贴图耦合。
+
+### 学习建议
+
+教学时建议分三层输出：只显示 SDF 命中外形，只显示 Buffer B normal/noise atlas，只显示 `getInterior` 的颜色。练习可以把 `STEP_COUNT`、`DENSITY` 和 `IOR` 分别调低，理解体积密度、折射强度和表面反射之间的平衡。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/slccDX-CURIOUS_CRYSTAL.md`

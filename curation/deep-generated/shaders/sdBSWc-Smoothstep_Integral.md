@@ -98,3 +98,21 @@ vec2 pl = vec2(sign(p.x)*sin(an), -cos(an));
 - 该积分只对应 smoothstep 速度，换成其他 easing 需要重新积分。
 - 它讲运动曲线，不是生物学翅膀模拟或物理动力学。
 - 虽然源码为 MIT License，复用蝴蝶图形和教学代码仍应保留版权说明。
+
+## 二次复查记录
+
+### 学习定位
+
+这个条目是时间函数章节里的基础必读项。它用很具体的动画错误说明：在 shader 动画里，`smoothstep` 经常描述速度门控，而不是位置本身；把速度门控直接乘到时间上会得到相位和速度都不正确的运动。
+
+### 源码确认
+
+源码为 MIT License。真正核心只有 `position_bad` 和 `position_good`：前者返回 `smoothstep(0,T,t)*t`，后者在 `t<T` 时返回 smoothstep 速度曲线的积分，在 `t>=T` 后返回带 `-0.5*T` 偏移的线性位置。`mainImage` 左右分支只替换 position function，蝴蝶绘制和振翅公式共用同一套代码。
+
+### 和相邻案例的区别
+
+它和 `Smoothsteps` 都讲 smoothstep，但本条目聚焦“速度积分成位移”的动画语义；`Smoothsteps` 聚焦不同过渡函数及其导数图谱。两个条目应在教学手册中前后关联：先认识函数族，再理解某个函数在运动里的积分用法。
+
+### 学习建议
+
+练习时把蝴蝶替换成水平移动的点，分别画出位置和速度曲线，更容易看到错误写法的问题。随后可把 smoothstep 换成 quintic smootherstep，手推或数值积分它的 position 版本。

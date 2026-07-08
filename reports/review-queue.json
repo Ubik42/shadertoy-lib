@@ -5,16 +5,16 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 304,
+    "queued_count": 302,
     "p0": 0,
     "p1": 57,
-    "p2": 247
+    "p2": 245
   },
   "counts_by_category": {
     "second-pass-reviewed": 301,
-    "complex-technique": 213,
+    "complex-technique": 211,
     "top-200-audit": 200,
-    "multi-pass-feedback": 152,
+    "multi-pass-feedback": 150,
     "preview-capability-gap": 112,
     "media-runtime-audit": 101,
     "missing-media": 65,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 0,
     "P1": 57,
-    "P2": 247
+    "P2": 245
   },
   "queue": [
     {
@@ -9085,53 +9085,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "tlX3zs",
-      "name": "Lattice Reaction",
-      "zh_subtitle": "短代码但结构清晰的多 pass 反应扩散样本",
-      "author": "wyatt",
-      "likes": 130,
-      "sequence": 805,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tlX3zs",
-      "document_path": "curation/deep-generated/shaders/tlX3zs-Lattice_Reaction.md",
-      "local_folder": "assets/love-top-1000/000130-tlX3zs-Lattice_Reaction",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_simulation",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "Xdf3zB",
       "name": "Equi-Angular Sampling",
       "zh_subtitle": "参与介质重要性采样教学 shader",
@@ -9295,52 +9248,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "msjXDR",
-      "name": "Curved Surface Reflection",
-      "zh_subtitle": "交互式 2D 曲面反射模拟 shader",
-      "author": "NuSan",
-      "likes": 123,
-      "sequence": 874,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/msjXDR",
-      "document_path": "curation/deep-generated/shaders/msjXDR-Curved_Surface_Reflection.md",
-      "local_folder": "assets/love-top-1000/000123-msjXDR-Curved_Surface_Reflection",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_interactive_curve_reflection_feedback_deep",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "tslGz7",

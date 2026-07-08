@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T08:28:44.920Z",
+  "generated_at": "2026-07-08T08:32:51.894Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -109231,6 +109231,7 @@
       "likes": 130,
       "topics": [
         "raymarching-sdf",
+        "procedural-noise",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
@@ -110630,8 +110631,10 @@
       "document_path": "curation/deep-generated/shaders/tcccRl-Stormy_Torus_527_.md",
       "likes": 130,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "volumetric-clouds",
+        "lighting-materials",
         "texture-media",
         "optimization-code-golf",
         "visual-composition"
@@ -110695,6 +110698,21 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -110723,21 +110741,6 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 16,
-            "reason": "主分类是透明/液体材质"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [
@@ -113099,6 +113102,7 @@
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
+        "patterns-geometry",
         "texture-media",
         "visual-composition"
       ],
@@ -127253,6 +127257,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "volumetric-clouds",
         "simulation-fluid",
         "patterns-geometry",
         "space-energy",
@@ -127351,24 +127356,24 @@
             "reason": "文本强调模拟系统"
           },
           {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
             "chapter": "natural.space-planet-nebula",
             "score": 12,
             "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
           }
         ],
         "manual_reasons": [

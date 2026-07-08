@@ -88,3 +88,21 @@ p = fract(p*3.0);
 - 这是函数图谱，不是最终视觉效果案例，需要结合其它 shader 才能看到实际美术影响。
 - 部分 inverse 没有闭式解，源码用 `-1` 占位，不能直接用于所有变体。
 - Piecewise 变体在中点可能有导数连续性问题，使用时要根据视觉需求选择。
+
+## 二次复查记录
+
+### 学习定位
+
+这个条目是基础塑形函数章节的索引型教材。它帮助学习者把 `smoothstep` 从“一个 GLSL 内置函数”扩展为“一类 0..1 过渡函数”，并通过导数理解边缘、速度、曲率和手感差异。
+
+### 源码确认
+
+源码为 MIT License。`my_smoothstep(x,id)` 同时返回函数值、反函数和一阶导数，九个 id 覆盖 cubic、quartic、quintic、quadratic/cubic/general rational、piecewise polynomial、piecewise quadratic 和 trigonometric。`mainImage` 把画面切成 3x3，每格左侧画函数和 inverse，右侧用有限差分画一阶、二阶导数，并用斜率修正距离保持曲线线宽稳定。
+
+### 和相邻案例的区别
+
+它和 `Smoothstep Integral` 一起构成时间函数基础，但本条目偏函数族比较，Integral 偏具体运动错误修正。它也应该和 SDF 软边、材质混合、体积淡出条目建立交叉引用，因为这些高级效果本质都在选择合适的 0..1 映射。
+
+### 学习建议
+
+教学时可以要求学习者先只看黄色导数曲线，再猜蓝色曲线的“运动手感”。实践练习是把某个 shader 的 `smoothstep` 换成 trigonometric 或 quintic，比较边缘厚度、动画缓入和高光淡出的变化。

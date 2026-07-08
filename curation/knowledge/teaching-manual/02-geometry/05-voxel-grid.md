@@ -66,7 +66,7 @@
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
-- 整理质量：初次深读 27，二次复查 25，二次审计候选 21
+- 整理质量：初次深读 27，二次复查 26，二次审计候选 21
 
 高频辅助技术：
 
@@ -523,7 +523,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 - 深读：[doc](../../../deep-generated/shaders/mltyDX-2D_SDF_Quadtree_Prisms.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 教程，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_quadtree_sdf）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_quadtree_sdf）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、体素_网格遍历、Cubemap、纹理采样
 - Pass/Input：pass image 1；input texture 2，cubemap 1；预览 完整可预览
 

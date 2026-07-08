@@ -38,7 +38,7 @@
 | #892 Creation Stone / 透明蓝色宝石/水晶 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_creation_stone_density_feedback） | Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A raymarch 多面体外壳并缓存法线与距离，再在 Image pass 中折射进入内部密度场，混合 cubemap 反射、Fresnel、蓝… | [doc](../../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
 | #963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例 | 已深读，已有二次复查记录（reviewed_visual_and_code_refraction_fresnel） | 透明玻璃材质的反射折射与菲涅耳教学案例。它用 cubemap 作为环境、checkerboard 作为参照平面，主物体默认是玻璃球；相机光线命中玻璃后按 Fresnel 权重混合外部反射和内部折射路径，内部路径会多次反射并按距离累积吸收。… | [doc](../../../deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
 | #607 Multiple Transparency / 手动 ray stack 的多透明物体实验 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个手动 ray stack 的多透明物体实验。它在 Buffer A 中构造反射/折射子光线栈，反向累积颜色和吸收，再由 Image pass 做景深和调色，展示多层玻璃、酒液和高光互相穿透的效果。 | [doc](../../../deep-generated/shaders/XtyGWD-Multiple_Transparency.md) |
-| #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 已深读，建议二次审计（reviewed_visual_and_code_refractive_crystal_volume） | 一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积… | [doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
+| #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 已深读，已有二次复查记录（reviewed_visual_and_code_refractive_crystal_volume） | 一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积… | [doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
 | #290 IcePrimitives / 可调参数的 SDF 冰材质基元展示 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个可调参数的 SDF 冰材质基元展示。它把多种 raymarched primitives 组合在同一场景里，通过内部 sphere tracing、折射出口追踪、反射、三平面噪声法线和 slider UI 演示半透明冰块的近似渲染。 | [doc](../../../deep-generated/shaders/MscXzn-IcePrimitives.md) |
 | #307 [SH18] The Eye / 程序化眼部特写 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个程序化眼部特写。它用 SDF 拼出脸部和眼球结构，用折射 raymarch 找虹膜位置，再叠加虹膜噪声、血丝、皮肤 bump、环境反射、眨眼动画和后期色差，形成接近写实的单眼近景。 | [doc](../../../deep-generated/shaders/MsKBDG-_SH18_The_Eye.md) |
 | #454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的... | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的 shader。它用少量 texel 保存简化物理状态，用 SDF 描述可替换容器和水体，再在 raymarch 中按 air/glass/water 状态机处理反射、折射、… | [doc](../../../deep-generated/shaders/3tfcRS-Liquid_in_glass.md) |
@@ -52,12 +52,6 @@
 - 相机射线与解析几何求交：3 个。先读 #963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#207 Corridor Travel / 低采样路径追踪风格的赛博走廊 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 云、雾、烟与体积积分：3 个。先读 #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#663 Cloudy crystal / CC0 云晶体 shader、#16 Playing marble / 玻璃弹珠/大理石球 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 已深读，建议二次审计（reviewed_visual_and_code_refractive_crystal_volume） | 一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积… | [doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
-
 本章学习目标：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
 
 ## 本章技术分布
@@ -66,7 +60,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 39，二次审计候选 30
+- 整理质量：初次深读 40，二次复查 40，二次审计候选 30
 
 高频辅助技术：
 
@@ -294,7 +288,7 @@ GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成
 - 深读：[doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_refractive_crystal_volume）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_refractive_crystal_volume）
 - 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、半透明、次表面散射与有机材质、SDF_Raymarching、Cubemap、纹理采样、抗锯齿
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，cubemap 1，texture 1；预览 完整可预览
 
@@ -356,7 +350,7 @@ Image pass 基于 IQ primitives 的 SDF 集合，包含 plane、sphere、box、r
 
 **对照阅读**
 
-#892 Creation Stone / 透明蓝色宝石/水晶 shader、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#197 Fractured Orb / 碎裂透明球体 shader、#668 Crystal Drops / 多 pass 透明液滴光学 shader
+#892 Creation Stone / 透明蓝色宝石/水晶 shader、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#197 Fractured Orb / 碎裂透明球体 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例
 
 **边界与注意**
 
@@ -507,7 +501,7 @@ Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF 
 
 **对照阅读**
 
-#197 Fractured Orb / 碎裂透明球体 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#193 Traced Tunnel / 粗糙反射方形隧道 shader
+#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#197 Fractured Orb / 碎裂透明球体 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#193 Traced Tunnel / 粗糙反射方形隧道 shader
 
 **边界与注意**
 
@@ -998,7 +992,7 @@ Buffer A 和 Buffer B 都在生成随时间演化的向量/状态场。Buffer A 
 
 **对照阅读**
 
-#892 Creation Stone / 透明蓝色宝石/水晶 shader、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例
+#892 Creation Stone / 透明蓝色宝石/水晶 shader、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验
 
 **边界与注意**
 
@@ -1112,7 +1106,7 @@ Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。复刻�
 
 **对照阅读**
 
-#8 Heartfelt / 屏幕空间雨窗 shader、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#39 Perspex Web Lattice / 二阶 Voronoi 高度场晶格 shader
+#8 Heartfelt / 屏幕空间雨窗 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例
 
 **边界与注意**
 
@@ -1226,7 +1220,7 @@ Buffer A 是主要三维渲染 pass，包含 opIcosahedron、map、trace、softS
 
 **对照阅读**
 
-#207 Corridor Travel / 低采样路径追踪风格的赛博走廊 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#936 simple refraction test / SDF 透明折射路径测试
+#207 Corridor Travel / 低采样路径追踪风格的赛博走廊 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例
 
 **边界与注意**
 
@@ -1378,7 +1372,7 @@ abs(sd)-thickness 是把实体 SDF 变成薄壳玻璃的快捷方法。；简单
 
 **对照阅读**
 
-#663 Cloudy crystal / CC0 云晶体 shader、#70 Let's self reflect / 多面体镜盒 shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例
+#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#663 Cloudy crystal / CC0 云晶体 shader、#70 Let's self reflect / 多面体镜盒 shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader
 
 **边界与注意**
 

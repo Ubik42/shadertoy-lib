@@ -84,6 +84,24 @@ Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SV
 - 可拆成两个学习条目：`Bezier path SDF rendering` 和 `procedural piano from encoded score`。
 - 若后续做相似检索，应该和 SVG/vector shader、sound shader、fan-art rights-risk 分别关联。
 
+## 二次复查记录
+
+### 学习定位
+
+这个条目应作为“矢量图编码渲染”和“程序音乐合成”的双主题样本，同时标记为 rights-sensitive。它的技术价值很高，但教学材料中应只讲机制，不把具体图像和旋律当作可复用素材。
+
+### 源码确认
+
+Image pass 注释说明画面来自手工 InkScape 矢量化，数据为 845 个 cubic Bezier、116 条 path、2999 个 int。`bezier` 把三次曲线细分成 10 段，`line` 同时更新距离和 winding number，`mainImage` 先用 path bounding box 剔除，再用 SDF 距离和 winding 填充路径。Sound pass 中 `kMusic[1573]` 存乐谱，`play` 解码 delta time、sustain 和 MIDI note，`piano` 用多谐波、非谐性、detune、hammer transient 合成钢琴近似音色。
+
+### 和相邻案例的区别
+
+它和普通 SDF 字体/图标不同，路径数据规模大且来自完整插画；它和音频可视化 shader 也不同，声音不是从外部音频纹理读取，而是在 Sound pass 中直接生成。它是 audio-visual shader 中少见的“图像和音乐都内嵌编码”的复杂案例。
+
+### 学习建议
+
+教学手册应拆成两节：先用一个小三次 Bezier path 讲 winding fill 和 SDF AA，再用三四个音符讲 `kMusic` 编码和 `piano` 合成。完整条目适合作为最终案例，不适合作为入门直接阅读。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/t3cfWf-Music_-_Always_With_Me.md`

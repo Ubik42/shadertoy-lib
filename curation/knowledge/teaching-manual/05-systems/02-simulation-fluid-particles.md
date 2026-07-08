@@ -52,12 +52,6 @@
 - 体素、网格遍历与离散空间：1 个。先读 #923 Towers of Life / 把 Conway's Game of Life 历史堆叠成三维...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 云、雾、烟与体积积分：1 个。先读 #717 Volumetric 3D fluid / 太空、星云或天体视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本 | 已深读，建议二次审计（reviewed_visual_and_code_simulation） | Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本。它的重点不是复杂函数，而是把同一更新 pass 串联多次：浓度扩散、反应项、梯度平流和高度化着色层层叠加，最终形成明亮的蜂窝/裂纹网络。 | [doc](../../../deep-generated/shaders/tlX3zs-Lattice_Reaction.md) |
-
 本章学习目标：学习如何把状态压进纹理，在 GPU 上推进动态系统。
 
 ## 本章技术分布
@@ -66,7 +60,7 @@
 - 难度范围：3-5
 - 角色结构：进阶 18，参考 17，核心 16，教程 7，封顶 2
 - 预览能力：完整可预览 39，视觉可预览 18，媒体缺失 3
-- 整理质量：初次深读 60，二次复查 59，二次审计候选 60
+- 整理质量：初次深读 60，二次复查 60，二次审计候选 60
 
 高频辅助技术：
 
@@ -653,7 +647,7 @@ My virtual slime molds 是一个二维黏菌反馈系统：粒子被编码在像
 - 深读：[doc](../../../deep-generated/shaders/tlX3zs-Lattice_Reaction.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_simulation）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_simulation）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、SDF_Raymarching、鼠标、Bloom_Glow、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，image 1；input buffer 5；预览 完整可预览
 
@@ -677,7 +671,7 @@ Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本
 
 **对照阅读**
 
-#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#958 Dynamical Flame / 太空、星云或天体视觉效果、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#855 The Chaos Factory / 太空、星云或天体视觉效果
+#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#855 The Chaos Factory / 太空、星云或天体视觉效果、#742 Lava blaster / 流体、烟雾或粒子类动态效果、#958 Dynamical Flame / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -1243,7 +1237,7 @@ Shadertoy 可以把每个像素当作一个粒子，利用 _12/_21 做粒子 id 
 
 **对照阅读**
 
-#54 Lover 2 / 多 buffer 的生成式一笔画曲线 shader、#855 The Chaos Factory / 太空、星云或天体视觉效果、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#11 expansive reaction-diffusion / 这是一个“扩张式反应扩散”案例
+#54 Lover 2 / 多 buffer 的生成式一笔画曲线 shader、#855 The Chaos Factory / 太空、星云或天体视觉效果、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本、#777 Vein Melter / Vein Melter 相关的程序视觉效果
 
 **边界与注意**
 

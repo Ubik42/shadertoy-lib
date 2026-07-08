@@ -38,7 +38,7 @@
 | #305 Input - Sound / Shadertoy 声音输入教学 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_audio_contract） | 一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为 waveform，并把频谱转成彩色竖条，把 waveform 叠成白色曲线。适合学习 Shadertoy 音频输入契… | [doc](../../../deep-generated/shaders/Xds3Rr-Input_-_Sound.md) |
 | #602 Synthwave song (sound) / 完整 GPU synthwave 音画 demo | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个完整 GPU synthwave 音画 demo。音频部分在 Common 中手写鼓、bass、pad、lead、riser 和编曲结构；画面部分按乐曲阶段切换 synthwave 网格太阳和跑车场景，并让 kick/snare/ar… | [doc](../../../deep-generated/shaders/NddSzl-Synthwave_song_sound_.md) |
 | #949 My First Shader Sound / 完整的 shader sound 示例 | 已深读，已有二次复查记录（reviewed_visual_and_code_shader_sound） | 一个完整的 shader sound 示例。Image pass 用 144 BPM 驱动重复 hex 几何的呼吸动画，Sound pass 用 GLSL 直接合成鼓、贝斯、lead、pad 和噪声效果，并通过宏编排成循环音乐。 | [doc](../../../deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) |
-| #760 Music - Always With Me / Music - Always With Me 的价值在两个方向 | 已深读，建议二次审计（reviewed_visual_and_code_sound_fanart_rights_sensitive） | Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”… | [doc](../../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
+| #760 Music - Always With Me / Music - Always With Me 的价值在两个方向 | 已深读，已有二次复查记录（reviewed_visual_and_code_sound_fanart_rights_sensitive） | Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”… | [doc](../../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
 | #417 Techno Song (sound) / GPU techno song + 可视化界面 | 已深读，已有二次复查记录（reviewed_visual_and_code_sound_limited） | 一个 GPU techno song + 可视化界面。Common 中实现鼓、贝斯、琶音、lead、verse/drop/chorus 编排，Sound pass 输出整首歌，Image pass 绘制唱盘、pad 和波形作为音乐 UI；… | [doc](../../../deep-generated/shaders/sls3WM-Techno_Song_sound_.md) |
 | #766 The Sanctuary / “氛围音乐驱动视觉”的代表样本 | 已深读，已有二次复查记录（reviewed_visual_and_code_sanctuary_sound_texture） | 一个“氛围音乐驱动视觉”的代表样本。视觉侧是中等复杂度 SDF 室内空间和 triplanar 纹理，音频侧则有清晰的乐器、音阶、合唱、鼓和 echo 结构，适合作为 sound pass 支持能力的重点参考。 | [doc](../../../deep-generated/shaders/4ddfWX-The_Sanctuary.md) |
 | #928 Cell / 受音乐频段驱动的有机细胞管线 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_cell_restricted_music） | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞… | [doc](../../../deep-generated/shaders/Xdl3R4-Cell.md) |
@@ -52,12 +52,6 @@
 - Shader 内应用、小游戏、GUI 与文字系统：3 个。先读 #417 Techno Song (sound) / GPU techno song + 可视化界面、#129 sound - acid jam / 完整的 Shadertoy Sound pass acid t...、#884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 纹理、Cubemap、视频与外部媒体：2 个。先读 #305 Input - Sound / Shadertoy 声音输入教学 shader、#123 oilArt / 把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #760 Music - Always With Me / Music - Always With Me 的价值在两个方向 | 已深读，建议二次审计（reviewed_visual_and_code_sound_fanart_rights_sensitive） | Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”… | [doc](../../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
-
 本章学习目标：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
 ## 本章技术分布
@@ -66,7 +60,7 @@
 - 难度范围：1-5
 - 角色结构：核心 12，参考 6，案例 5，进阶 3，教程 2
 - 预览能力：完整可预览 20，媒体缺失 8
-- 整理质量：初次深读 28，二次复查 27，二次审计候选 27
+- 整理质量：初次深读 28，二次复查 28，二次审计候选 27
 
 高频辅助技术：
 
@@ -275,7 +269,7 @@
 - 深读：[doc](../../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sound_fanart_rights_sensitive）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound_fanart_rights_sensitive）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、风格化插画、海报、笔触与非真实感渲染、曲线_线段距离、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、抗锯齿
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 

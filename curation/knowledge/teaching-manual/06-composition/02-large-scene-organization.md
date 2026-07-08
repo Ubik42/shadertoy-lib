@@ -52,12 +52,6 @@
 - 云、雾、烟与体积积分：3 个。先读 #496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#327 Morning Commute / 清晨列车通勤场景、#865 Rainy London / 太空、星云或天体视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 水体与海面：2 个。先读 #500 Venice / 夜间运河城市 SDF 场景、#83 Enscape Cube / 海面体积云与漂浮立方体的综合渲染器，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #757 Alien Space Jockey / 单 pass 高复杂度 SDF 电影场景 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_alien_scene_restricted） | 一个单 pass 高复杂度 SDF 电影场景。它用大量基础距离体组合出 Alien 风格驾驶舱、座椅和机械管线，通过 bounding early return 控制成本，再用雾、AO、shadow、SSS 近似、颗粒和相机动画塑造暗色科… | [doc](../../../deep-generated/shaders/mdB3Rh-Alien_Space_Jockey.md) |
-
 本章学习目标：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 ## 本章技术分布
@@ -66,7 +60,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：初次深读 47，二次复查 46，二次审计候选 42
+- 整理质量：初次深读 47，二次复查 47，二次审计候选 42
 
 高频辅助技术：
 
@@ -703,7 +697,7 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 - 深读：[doc](../../../deep-generated/shaders/mdB3Rh-Alien_Space_Jockey.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sdf_alien_scene_restricted）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sdf_alien_scene_restricted）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、半透明、次表面散射与有机材质、SDF_Raymarching、Value_Perlin_Simplex 噪声、法线_阴影_AO、次表面散射、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #775 Underwater Sun Rays / 水下仰视场景 shader | 已深读，建议二次审计（reviewed_visual_and_code_underwater_surface_shafts_deep） | 一个水下仰视场景 shader。它用程序波形高度场表示水面，通过二分式 raymarch 找到水面交点，再用近似法线、折射项和高光模拟水波聚光；屏幕空间 fbm 负责柔软光束，气泡函数负责局部折射扰动，最终用青蓝色调和暗角组织成完整的 u… | [doc](../../../deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md) |
 | #981 Storm in a teacup / 单 pass 微缩 SDF 场景 | 已深读，建议二次审计（reviewed_visual_and_code_teacup_sdf_cloud_sea_micro_scene_deep） | Storm in a teacup 是一个单 pass 微缩 SDF 场景：茶杯/碟子、杯中程序海面、小飞机、体积云和闪电 glow 都在同一个 map 中组织。它的亮点不是某一个公式，而是场景工程取舍：硬物体直接 raymarch，云命… | [doc](../../../deep-generated/shaders/tsVcWt-Storm_in_a_teacup.md) |
 
 本章学习目标：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
@@ -67,7 +66,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 37，二次审计候选 34
+- 整理质量：初次深读 39，二次复查 38，二次审计候选 34
 
 高频辅助技术：
 
@@ -1316,7 +1315,7 @@ Image pass 的海面来自“畸变网格的 Voronoi 图”。grid 对当前平�
 - 深读：[doc](../../../deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_underwater_surface_shafts_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_underwater_surface_shafts_deep）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、SDF_Raymarching、色调映射、fBM_多层噪声、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

@@ -60,6 +60,24 @@ Pass 结构如下：
 - 和 `Abandoned Construction` 建立“2D SDF 图案挤出”专题。
 - 本地实现一个可调 `GSCALE` / subdivision 层级的变体，便于学习 quadtree 视觉效果。
 
+## 二次复查记录
+
+### 学习定位
+
+这个条目应放在“结构化空间划分 + SDF raymarch”章节。它不是纯视觉网格，而是在距离函数里携带 cell 尺寸、cell ID、局部坐标和到边界的距离，让学习者理解 SDF 与离散网格结构可以协同工作。
+
+### 源码确认
+
+源码中 `hm` 生成每个 cell 的高度并写入 `gBx`，`getGrid` 从 `GSCALE` 开始按高度规则有限细分，`map` 再用 `sBoxS` 和 `opExtrusion` 把 2D 方形挤成 prism。关键全局量是 `gCD`：它记录当前点到 cell 边界的距离，`rayMarch` 用 `t += min(d*.9, gCD)` 防止跨过 cell 边界产生漏判。
+
+### 和相邻案例的区别
+
+它和常规 raymarched box field 的区别是“准遍历”思想：步长不仅由几何距离决定，也受 cell boundary 限制。它和真正 voxel DDA 不同，没有显式访问体素数据结构，而是在程序函数中即时决定 quadtree 层级。
+
+### 学习建议
+
+建议先把 shading 全部换成 cell ID 彩色，确认细分结构；再显示 `gCD`，观察边界附近步长为何变小。练习时可以把 quadtree 层数减少到一级，比较闪烁、边缘线和棱柱密度如何变化。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/mltyDX-2D_SDF_Quadtree_Prisms.md`

@@ -54,6 +54,24 @@ Pass 结构如下：
 - 与其它 compact volumetric 和 torus raymarch 条目建立交叉引用。
 - 可把注释里的非 golf 版本转成伪代码，方便 AI 解释。
 
+## 二次复查记录
+
+### 学习定位
+
+这个条目应放在“compact volumetric / code golf”章节，而不是常规 SDF 教程。它的价值是展示少量表达式如何把环面边界、体积湍流、颜色累积和 tone map 压进一个循环。
+
+### 源码确认
+
+源码标注 CC BY-NC-SA 4.0，并保留了未压缩解释版。主循环最多 100 次，采样点 `k` 从屏幕射线构造，`k.xz` 随时间旋转；距离/密度项把 torus 距离与两类 `sin(length(...))` 云状扰动混合，内部循环反复扭动 `p.yz` 生成风暴感。颜色按步数用正弦色相累积，最终 `tanh(O*O/1e6)*m` 压缩高亮。
+
+### 和相邻案例的区别
+
+它和 `CURIOUS CRYSTAL` 都有内部云雾感，但晶体条目是显式折射介质加体积积分，本条目是经验化的 volumetric torus 累积。它适合讲“读 code golf 要借助未压缩版本还原意图”。
+
+### 学习建议
+
+学习时先读注释中的非 golf 版本，提取四个变量：射线点、torus 约束、湍流扰动、累积颜色。练习可以只保留 torus 距离，再逐步加入 `p.yz` 扰动和 `tanh`，避免被压缩变量名干扰。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/tcccRl-Stormy_Torus_527_.md`
