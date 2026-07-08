@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：初次深读 39，二次复查 22，二次审计候选 37
+- 整理质量：初次深读 39，二次复查 23，二次审计候选 37
 
 高频辅助技术：
 
@@ -1127,7 +1127,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#876 Bim Boom Bam / 程序爆炸 atlas generator、#882 Promethean / 无状态体积火焰/粒子感 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#288 3D Fire [340] / 340 字符级 3D 火焰 raymarch
+#876 Bim Boom Bam / 程序爆炸 atlas generator、#882 Promethean / 无状态体积火焰/粒子感 shader、#384 301's Fire Shader - Remix 3 / 短小的 plasma-fire remix shader、#971 Anatomy of an explosion / 体积爆炸入门 shader
 
 **边界与注意**
 
@@ -1406,7 +1406,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 - 深读：[doc](../../../deep-generated/shaders/4ttGWM-301_s_Fire_Shader_-_Remix_3.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 核心，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、曲线_线段距离、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1430,7 +1430,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 
 **对照阅读**
 
-#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#768 Flame in the wind / 低成本程序火焰 shader、#876 Bim Boom Bam / 程序爆炸 atlas generator
+#882 Promethean / 无状态体积火焰/粒子感 shader、#768 Flame in the wind / 低成本程序火焰 shader、#876 Bim Boom Bam / 程序爆炸 atlas generator、#971 Anatomy of an explosion / 体积爆炸入门 shader
 
 **边界与注意**
 

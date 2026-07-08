@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:17:23.954Z",
+  "generated_at": "2026-07-08T04:21:52.840Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -51721,8 +51721,10 @@
       "likes": 193,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
+        "simulation-fluid",
         "space-energy",
         "texture-media"
       ],
@@ -52122,6 +52124,7 @@
         "shader-fundamentals",
         "fractal-folding",
         "volumetric-clouds",
+        "lighting-materials",
         "space-energy",
         "interaction-game-ui",
         "texture-media",
@@ -52391,6 +52394,7 @@
       "document_path": "curation/deep-generated/shaders/MdcXzn-Geomechanical.md",
       "likes": 192,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "volumetric-clouds",
         "lighting-materials",
@@ -52530,6 +52534,7 @@
         "lighting-materials",
         "patterns-geometry",
         "texture-media",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",
@@ -52662,6 +52667,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
+        "space-energy",
         "texture-media"
       ],
       "primary_chapter": "geometry.ray-setup-intersections",
@@ -52749,6 +52755,11 @@
             "reason": "文本强调性能/短代码"
           },
           {
+            "chapter": "natural.space-planet-nebula",
+            "score": 12,
+            "reason": "宇宙能量 topic"
+          },
+          {
             "chapter": "composition.large-scene-organization",
             "score": 10,
             "reason": "文本强调完整场景组织"
@@ -52759,14 +52770,9 @@
             "reason": "光照材质 topic"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
           }
         ],
         "manual_reasons": [

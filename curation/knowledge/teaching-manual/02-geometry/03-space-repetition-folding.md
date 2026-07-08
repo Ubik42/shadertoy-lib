@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 44，二次审计候选 47
+- 整理质量：初次深读 92，二次复查 45，二次审计候选 47
 
 高频辅助技术：
 
@@ -3393,7 +3393,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 
 **对照阅读**
 
-#241 Simplicity / 极简分形场 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#203 Undulating Urchin / 彩色极坐标管束 shader、#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景
+#241 Simplicity / 极简分形场 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#203 Undulating Urchin / 彩色极坐标管束 shader、#387 Ethereal / 短代码的体积分形渲染
 
 **边界与注意**
 
@@ -3445,7 +3445,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 - 深读：[doc](../../../deep-generated/shaders/ltB3DG-Ethereal.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、性能、压缩表达、Code Golf 与 Demoscene 技巧、解析几何求交、鼠标、纹理采样、分形_空间折叠、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -3469,7 +3469,7 @@ Kaliset 迭代适合快速生成细碎、星尘状的体积纹理。；用球形
 
 **对照阅读**
 
-#241 Simplicity / 极简分形场 shader、#455 Warp speed / 极简的 warp speed shader、#521 Path to the colorful infinity / 极简分形层叠飞行 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道
+#241 Simplicity / 极简分形场 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#455 Warp speed / 极简的 warp speed shader、#521 Path to the colorful infinity / 极简分形层叠飞行 shader
 
 **边界与注意**
 

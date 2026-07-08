@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 23，二次审计候选 15
+- 整理质量：初次深读 58，二次复查 24，二次审计候选 15
 
 高频辅助技术：
 
@@ -2003,7 +2003,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 - 深读：[doc](../../../deep-generated/shaders/ltBXRc-Shiny_Circle.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 85
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、2D SDF 图形、鼠标、音乐 FFT、抗锯齿、Bloom_Glow
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

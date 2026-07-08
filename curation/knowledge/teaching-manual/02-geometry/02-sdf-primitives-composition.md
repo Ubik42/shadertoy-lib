@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 44，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 46，二次审计候选 46
 
 高频辅助技术：
 
@@ -2231,7 +2231,7 @@ Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 
 
 **对照阅读**
 
-#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#639 Bacterium / 显微镜风格 SDF 细菌场景、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...
+#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#639 Bacterium / 显微镜风格 SDF 细菌场景
 
 **边界与注意**
 
@@ -2548,7 +2548,7 @@ opRep 重复空间适合制作无限通道、柱廊和科幻走廊。；命中 i
 - 深读：[doc](../../../deep-generated/shaders/MscSDB-Cellular_Tiled_Tunnel.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、Hash_随机、Voronoi_Cellular、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -2572,7 +2572,7 @@ opRep 重复空间适合制作无限通道、柱廊和科幻走廊。；命中 i
 
 **对照阅读**
 
-#639 Bacterium / 显微镜风格 SDF 细菌场景、#408 Steel Lattice / raymarched 钢铁晶格通道、#334 Worms / 程序化 SDF 蠕虫/软管场景、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...
+#639 Bacterium / 显微镜风格 SDF 细菌场景、#408 Steel Lattice / raymarched 钢铁晶格通道、#334 Worms / 程序化 SDF 蠕虫/软管场景、#647 Entangled Vines / Log-bisection 藤蔓穿行 shader
 
 **边界与注意**
 
@@ -2586,7 +2586,7 @@ opRep 重复空间适合制作无限通道、柱廊和科幻走廊。；命中 i
 - 深读：[doc](../../../deep-generated/shaders/Ws3XWl-Sphere_FBM.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、2D SDF 图形、纹理采样、fBM_多层噪声、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2837,7 +2837,7 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 
 **对照阅读**
 
-#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#195 ED-209 / 用 SDF 手工建模的 ED-209 机器人 shader、#345 [SH18] Woman / 固定视角的程序人体雕塑 shader、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...
+#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#195 ED-209 / 用 SDF 手工建模的 ED-209 机器人 shader、#345 [SH18] Woman / 固定视角的程序人体雕塑 shader
 
 **边界与注意**
 

@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 - 单文件全局状态较多，抽出到引擎项目时需要重新梳理数据流。
 - 70 步级别 raymarch 加 AO/阴影采样，成本明显高于普通几何 demo。
 - 权利标记含 creative commons/commercial restriction，训练或再分发要单独过滤。
+
+## 二次复查记录
+
+这条应作为“复杂 SDF 单文件工程架构”的重点样例。它不是单个漂亮 primitive，而是把距离场、raymarch、材质、动画、相机和后期拆成了清晰模块：`DF_*` 负责几何，`RAYMARCH_*` 负责求交、AO 和软阴影，`MAT_*` 负责塑料材质与雾化，`ANIM_main` 和 `CAM_*` 负责时间驱动的镜头路径。
+
+几何核心是重复六边形柱阵。`DF_repeatHex` 把世界坐标折回周期单元，同时记录 anchor 位置；`DF_RoundedHex` 在普通六棱柱基础上加入竖边圆滑，解决蜂窝柱体在 60 度边缘处过硬的问题；`DF_composition` 再用两组错位六边形重复层填补图案。这套结构比单纯 `mod` 重复更适合讲“重复空间中如何保留对象身份和局部动画”。
+
+着色层也有教学价值。它使用两路距离场软阴影、两次带 jitter 的 DFAO，以及简化 Cook-Torrance 风格高光来塑造陶瓷/塑料感。`TRACE_zprime` 先与几何上界平面求交，减少从远处天空一路 march 的浪费；`RAYMARCH_isosurface` 还做了过冲补偿，应结合周期距离场容易 overstep 的问题讲解。源码标注为 Creative Commons Non-commercial，手册中保留学习分析即可。
+
+## 后续复查重点
+
+- 标签建议：复杂 SDF 工程、六边形重复、圆角棱柱、DFAO、距离场软阴影、PBR 近似、Catmull-Rom 相机。
+- 手册中应把它作为“单 pass 工程化组织”示例，重点讲模块边界和调试枚举。
+- 可补一个结构图，把 `DF_composition -> TRACE_geometry -> MAT_apply -> POST_ProcessFX` 串起来。

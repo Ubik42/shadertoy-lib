@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:17:23.178Z",
+  "generated_at": "2026-07-08T04:21:52.111Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -33793,8 +33793,10 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
+          "simulation-fluid",
           "space-energy",
           "texture-media"
         ],
@@ -34044,6 +34046,7 @@
           "shader-fundamentals",
           "fractal-folding",
           "volumetric-clouds",
+          "lighting-materials",
           "space-energy",
           "interaction-game-ui",
           "texture-media",
@@ -34208,6 +34211,7 @@
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "volumetric-clouds",
           "lighting-materials",
@@ -34289,6 +34293,7 @@
           "lighting-materials",
           "patterns-geometry",
           "texture-media",
+          "optimization-code-golf",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -34358,6 +34363,7 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "lighting-materials",
+          "space-energy",
           "texture-media"
         ],
         "shadertoy_tags": [

@@ -52,12 +52,6 @@
 - Shader 内应用、小游戏、GUI 与文字系统：2 个。先读 #36 [SH17C] Physically Based Shading / 完整的 PBR 教学 shader/课件、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 水体与海面：1 个。先读 #937 RiverScape / 水体峡湾 progressive path tracer，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #389 Geomechanical / 工程化的距离场六边形柱阵 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个工程化的距离场六边形柱阵。它以圆角 hex prism 为基础 primitive，组合 raymarch、DFAO/DFSS、塑料 PBR 和雾化后期，生成密集的 geomechanical 地表。 | [doc](../../../deep-generated/shaders/MdcXzn-Geomechanical.md) |
-
 本章学习目标：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
 
 ## 本章技术分布
@@ -66,7 +60,7 @@
 - 难度范围：3-5
 - 角色结构：参考 11，教程 7，封顶 1，核心 1
 - 预览能力：完整可预览 15，视觉可预览 5
-- 整理质量：初次深读 20，二次复查 17，二次审计候选 18
+- 整理质量：初次深读 20，二次复查 18，二次审计候选 18
 
 高频辅助技术：
 
@@ -858,7 +852,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 - 深读：[doc](../../../deep-generated/shaders/MdcXzn-Geomechanical.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：4 / 参考，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、Blur_Gaussian_Bokeh、法线_阴影_AO、PBR_BRDF、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 - 单 pass 中包含 tracing、AO、bump 和完整着色，阅读和移植成本较高。
 - 近似 cellular tile 不是严格二阶 Voronoi，特定角度会出现重复结构。
 - 外部纹理影响表面质感，换资源时需要复查 bump 强度和色阶。
+
+## 二次复查记录
+
+这条应放在“程序隧道与廉价 cellular/Voronoi 表面”章节。作者在注释里明确说明目标是模仿二阶 Voronoi 表面的外观，但避免在 raymarch 循环里做完整 3D Voronoi 的大量邻域检查。`cellTile` 只在可重复立方体 tile 中放置少量包裹球形距离，并通过最近和次近距离的组合得到倒角细胞块的感觉。
+
+`map` 把这个 cellular 表面嵌入弯曲隧道。`path(z)` 同时影响距离场中心线、相机位置、lookAt 和灯光位置，因此隧道转弯时画面、光照和几何保持同步。`trace` 使用随距离放宽的命中阈值和 0.8 步长系数，是典型演示：为了实时效果接受少量精度损失，把预算留给表面 bump、AO、曲率线和双光源着色。
+
+后半段的三向投影纹理与 `doBumpMap` 很适合教学。SDF 表面没有传统 UV，`tex3D` 根据法线权重混合三个平面采样，随后用灰度梯度扰动法线。`cellTileID` 只在命中后调用一次，用来给局部块赋色，这体现了一个重要优化原则：raymarch 循环里只做距离，材质 ID 和贵的视觉细节尽量放到命中之后。
+
+## 后续复查重点
+
+- 标签建议：cellular tile、近似二阶 Voronoi、弯曲隧道、path 同步、triplanar bump、AO、曲率线。
+- 可与真正 Voronoi shader 对照，说明视觉相似、成本差异和重复伪影。
+- 教学中建议单列“距离循环只算必要信息，命中后再做材质”的优化原则。
