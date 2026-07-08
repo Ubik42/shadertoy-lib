@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code_mit
 - 当前过滤核是 box filter，视觉上稳定但不一定最锐利。
 - 只演示 2D grid，对更复杂的程序化图案需要重新推导积分。
 - 手动 ray differentials 会增加场景代码复杂度。
+
+## 二次复查记录
+
+这条应放进“程序化纹理抗锯齿：footprint、box filter 与 ray differential”章节。它的重点不是球和平面场景，而是对比 `gridTexture` 的朴素 `fract+step` 与 `gridTextureGradBox` 的解析过滤。后者先用 `ddx/ddy` 估计像素在网格纹理空间里的覆盖宽度，再直接积分格线覆盖率。
+
+源码里最值得学习的是 ray differential 的来源。因为这是解析 raytrace 而不是传统 rasterizer，主函数对当前像素、右邻像素、上邻像素分别调用 `calcRayForPixel`，再把邻近射线与当前命中点切平面求交，得到 `ddx_pos/ddy_pos`，最后转成 `ddx_uv/ddy_uv` 提供给 grid filter。
+
+教学上它应作为“程序图案也要采样理论”的核心案例。屏幕分割 `iMouse.x` 让 naive 和 filtered 结果同屏对比，能直接说明远处格线 alias 的原因。局限是 box filter 只适用于这类周期网格，复杂图案需要重新推导 footprint 积分。
+
+## 后续复查重点
+
+- 标签建议：procedural AA、ray differentials、box filter、grid texture、MIT、sampling theory。
+- 手册中建议配公式说明 `p +- w/2` 的 box 覆盖率如何替代 `step(fract(p))`。
+- 可和 Sphere antialias 对比：一个过滤纹理，一个估计几何轮廓覆盖率。

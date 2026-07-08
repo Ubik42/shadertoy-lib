@@ -42,7 +42,7 @@
 | #591 Buffer pass bloom / buffer atlas 版 bloom pipeline | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 buffer atlas 版 bloom pipeline：先生成高亮几何源图，再按多个 mip/lod 做模糊并存进 tile，最后把多尺度 bloom 与原图合成并 tonemap。 | [doc](../../../deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md) |
 | #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab … | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | #333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个公共领域 CRT 像素艺术后处理 shader。它把输入图按低分辨率网格重新采样，用横向高斯、三线扫描线权重、屏幕弯曲和 RGB shadow mask 模拟街机 CRT，并把原图/扫描线/完整 CRT 三种效果并排比较。 | [doc](../../../deep-generated/shaders/XsjSzR-FixingPixelArt.md) |
-| #559 Three Pass DOF Example / 多 pass 景深示例 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | 一个多 pass 景深示例。它先 raymarch 渲染反射球并在 alpha 中保存离焦半径，再用三次方向不同的 separable blur 累积大光斑，最后叠加轻微色差、tone mapping 和 gamma。 | [doc](../../../deep-generated/shaders/MsG3Dz-Three_Pass_DOF_Example.md) |
+| #559 Three Pass DOF Example / 多 pass 景深示例 | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa） | 一个多 pass 景深示例。它先 raymarch 渲染反射球并在 alpha 中保存离焦半径，再用三次方向不同的 separable blur 累积大光斑，最后叠加轻微色差、tone mapping 和 gamma。 | [doc](../../../deep-generated/shaders/MsG3Dz-Three_Pass_DOF_Example.md) |
 
 ### 横向比较顺序
 
@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #591 Buffer pass bloom / buffer atlas 版 bloom pipeline | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 buffer atlas 版 bloom pipeline：先生成高亮几何源图，再按多个 mip/lod 做模糊并存进 tile，最后把多尺度 bloom 与原图合成并 tonemap。 | [doc](../../../deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md) |
 | #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab … | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
-| #559 Three Pass DOF Example / 多 pass 景深示例 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | 一个多 pass 景深示例。它先 raymarch 渲染反射球并在 alpha 中保存离焦半径，再用三次方向不同的 separable blur 累积大光斑，最后叠加轻微色差、tone mapping 和 gamma。 | [doc](../../../deep-generated/shaders/MsG3Dz-Three_Pass_DOF_Example.md) |
 | #832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程 | 已深读，建议二次审计（reviewed_visual_and_code_crt_multipass_tutorial） | 一个结构清楚的 CRT 后处理教程。它把“源图”“屏幕模拟”“bloom”拆成三个 pass，适合学习 CRT 效果的组成部分，也适合作为 GameMaker/2D 游戏画面后处理的参考。 | [doc](../../../deep-generated/shaders/DtscRf-GM_Shaders_CRT.md) |
-| #561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | 一个把 SDF、体素 DDA 和图像排线结合的 shader。第一 pass 同时追踪光滑 torus SDF 与体素化版本，第二 pass 根据亮度和图像梯度叠加轮廓、纸张噪声和多方向 crosshatch。 | [doc](../../../deep-generated/shaders/MsKfRw-when_voxels_wed_pixels.md) |
 | #724 Unstable Universe / 多 pass 后处理链条示例 | 已深读，建议二次审计（reviewed_visual_and_code_unstable_universe_multipass_dof） | 一个多 pass 后处理链条示例。它把 SDF 场景渲染、深度写出、景深采样、径向模糊和色差分成独立 pass，适合学习“把空间场景结果变成电影感画面”的基本管线。 | [doc](../../../deep-generated/shaders/wtlfz8-Unstable_Universe.md) |
+| #729 Blurry Spheres / 紧凑的单 pass 景深示例 | 已深读，建议二次审计（reviewed_visual_and_code_blurry_spheres_cone_dof） | 一个紧凑的单 pass 景深示例。它没有先渲染深度再做后处理，而是在 marching 过程中把像素射线扩展成 cone，根据焦距改变命中半径和 alpha，从而直接得到失焦球阵。 | [doc](../../../deep-generated/shaders/4scBW8-Blurry_Spheres.md) |
+| #933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理 | 已深读，建议二次审计（reviewed_visual_and_code_multipass_octagon_bokeh_blur_deep） | 一个四 buffer 的八边形 bokeh blur 后处理。它把复杂 aperture 分解为两组可分离线性 blur：水平/垂直一组，对角/反对角一组；每组先阈值强化亮部，再做 16 sample 线性采样；最终 Image pass… | [doc](../../../deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
 
 本章学习目标：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 24，二次审计候选 31
+- 整理质量：初次深读 47，二次复查 26，二次审计候选 31
 
 高频辅助技术：
 
@@ -464,7 +464,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 - 深读：[doc](../../../deep-generated/shaders/MsG3Dz-Three_Pass_DOF_Example.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 教程，优先级 93
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射
 - Pass/Input：pass buffer 4，image 1；input buffer 4；预览 完整可预览
 
@@ -730,7 +730,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 - 深读：[doc](../../../deep-generated/shaders/MsKfRw-when_voxels_wed_pixels.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：5 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：体素、网格遍历与离散空间、SDF 基元、布尔组合与 Raymarching、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、体素_网格遍历、纹理采样、视频输入、Hash_随机
 - Pass/Input：pass buffer 1，image 1；input texture 2，buffer 1；预览 完整可预览
 

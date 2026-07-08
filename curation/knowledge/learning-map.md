@@ -123,7 +123,7 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Procedural Noise / fBM | 554 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 196 | [open](topics/fractal-folding.md) |
 | Volumetric / Clouds / Atmosphere | 421 | [open](topics/volumetric-clouds.md) |
-| Water / Terrain / Nature | 266 | [open](topics/water-terrain-nature.md) |
+| Water / Terrain / Nature | 267 | [open](topics/water-terrain-nature.md) |
 | Lighting / Materials | 768 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 108 | [open](topics/path-tracing.md) |
 | Postprocess / Image Filter | 430 | [open](topics/postprocessing.md) |

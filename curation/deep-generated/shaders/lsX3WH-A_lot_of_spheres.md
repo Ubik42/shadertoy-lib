@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_4
 - 加速结构固定为规则网格，对非均匀分布或大尺寸对象不够通用。
 - 阴影只检查局部邻域，远距离遮挡不会参与。
 - 反射只有一次，主要服务视觉丰富度而不追求物理准确。
+
+## 二次复查记录
+
+这条应放进“大量实例渲染：规则网格、hash 实例化与 DDA 光线遍历”章节。它不把所有球体存成数组，而是用 `GRIDSIZE` 将地面划成格子，`getSphereOffset`、`getSpherePosition` 和 `getMovingSpherePosition` 由格子 id hash 出静态球与跳动发光球的位置。
+
+`trace` 是核心教学点。它先确定地面交点作为最大距离，再从当前格开始维护 `pos`、`ri=1/rd`、下一格边界距离 `dis`，每步用 `step(dis.xyz, dis.zyx)` 选择跨越方向。进入一个格子只解析测试该格里的静态球和移动球，避免全局遍历；光照阶段也只查命中点附近 3x3 格的移动灯和静态遮挡。
+
+手册中应突出“无限程序化场景也能做局部查询”。移动球同时是几何和点光源，地面与球体再做一次反射追踪，形成大量物体的空间感。局限是规则网格只适合局部均匀、小尺度实例，远处阴影和多次反射都被有意省略。
+
+## 后续复查重点
+
+- 标签建议：grid acceleration、DDA traversal、procedural instancing、moving point lights、sphere tracing、local shadows。
+- 手册中建议画出 `cell hash -> object candidate -> DDA step -> local lighting`。
+- 可和 Minecraft 体素 DDA 对比：本条 DDA 用来访问实例格，Minecraft 用来命中实体方块。

@@ -40,3 +40,17 @@ Image pass 从最终 blur buffer 读取三次略微缩放的 UV，形成简单 c
 - 景深是后处理近似，不是真实透镜积分。
 - 多 pass blur 成本较高，分辨率越高越明显。
 - alpha 同时承担 blur 半径，若后续需要透明度要另存通道。
+
+## 二次复查记录
+
+这条应放进“后处理景深：场景 pass、defocus alpha 与多方向 blur”章节。Buffer A 先做 raymarch 反射球/盒场景，并把焦点信息写到 alpha：`abs(distance(p,pos)-FOCUS_DISTANCE)*DEFOCUS_PER_UNIT` 经 `BLUR_LIMIT` 截断后成为后续 pass 的散焦半径。
+
+Buffer B/C/D 是三个方向的 blur pass，方向分别是 `(0.02,0.02)`、`(0.02,-0.02)`、`(0,0.04)`。每个 pass 采样 21 tap，偏移量由 alpha 控制，权重近似 `1-x^4`。采样时比较邻居 alpha，避免前景清晰区域被背景大模糊半径过度污染，这一点比普通均匀 blur 更值得讲。
+
+Image pass 只做最后包装：三次轻微缩放 UV 得到色差，随后 tone mapping 和 `DISPLAY_GAMMA`。手册中应明确这是实用后处理 DOF 近似，不是真实光圈积分；但“把 defocus 存 alpha，再多 pass 近似散焦核”的架构非常适合学习。
+
+## 后续复查重点
+
+- 标签建议：depth of field、multi-pass blur、defocus alpha、chromatic aberration、raymarch reflection、CC BY-NC-SA。
+- 手册中建议画出 Buffer A/B/C/D/Image 的数据流，标明 alpha 含义。
+- 可补充透明度通道冲突风险：alpha 被占用后不适合同时表达物体透明。

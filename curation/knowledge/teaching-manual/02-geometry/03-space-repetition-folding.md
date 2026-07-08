@@ -37,7 +37,7 @@
 |---|---|---|---|
 | #846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim... | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样本。它通过解析导数追踪幂迭代的距离估计，用包围球裁剪 raymarch 区间，再用 orbit trap、软阴… | [doc](../../../deep-generated/shaders/ltfSWn-Mandelbulb_-_derivative.md) |
 | #750 Menger Sponge / 标准、清晰、可复用的 Menger Sponge raymar... | 已深读，可直接学习（reviewed_visual_and_code_menger_sponge_mit） | 一个标准、清晰、可复用的 Menger Sponge raymarch 参考。它把“外包盒裁剪”“递归距离场”“材质层级返回值”“阴影二次 march”都写得比较干净，适合作为分形 SDF 的基础模板。 | [doc](../../../deep-generated/shaders/4sX3Rn-Menger_Sponge.md) |
-| #564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个递归拓扑几何的无限缩放 shader。它用 bit stack 表示当前递归分支，在左右子球和父空间之间变换射线，命中局部管状 SDF 后按递归深度着色，并在后处理加入雾与边缘描线。 | [doc](../../../deep-generated/shaders/ttyGzW-Alexander_horned_sphere_zoom.md) |
+| #564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个递归拓扑几何的无限缩放 shader。它用 bit stack 表示当前递归分支，在左右子球和父空间之间变换射线，命中局部管状 SDF 后按递归深度着色，并在后处理加入雾与边缘描线。 | [doc](../../../deep-generated/shaders/ttyGzW-Alexander_horned_sphere_zoom.md) |
 | #565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s... | 已深读，已有二次复查记录（reviewed_visual_and_code_restricted） | 一个带时间重投影的四元数 Julia path tracing shader。它用 z^3+c 迭代和导数传播得到分形距离估计，叠加 orbit trap 与切割平面塑造表面，再通过三次漫反射 bounce 和历史帧累积得到柔和 GI。 | [doc](../../../deep-generated/shaders/3tsyzl-Julia_-_Quaternion_3.md) |
 | #698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械... | 已深读，已有二次复查记录（reviewed_visual_and_code） | Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。复刻不必一开始照搬 884 行完整源码，可以先做：icosahedron 折叠坐标、一个可旋转齿轮 SDF、球面裁剪、对象 ID 材质；再逐步补小齿轮、软阴影、环… | [doc](../../../deep-generated/shaders/lt3cz7-Polyhedral_Gears.md) |
 | #875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马 | 已深读，已有二次复查记录（reviewed_visual_and_code_kleinian_path_traced_feedback） | 一个带路径追踪积累的 Kleinian 分形海马。Buffer A 对分形距离场做多次采样、景深和直接光阴影，Image pass 再把累积结果 tone map 成柔焦的粉紫分形照片效果。 | [doc](../../../deep-generated/shaders/Ns2fzy-Kleinian_Seahorse.md) |
@@ -57,11 +57,11 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim... | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样本。它通过解析导数追踪幂迭代的距离估计，用包围球裁剪 raymarch 区间，再用 orbit trap、软阴… | [doc](../../../deep-generated/shaders/ltfSWn-Mandelbulb_-_derivative.md) |
-| #564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个递归拓扑几何的无限缩放 shader。它用 bit stack 表示当前递归分支，在左右子球和父空间之间变换射线，命中局部管状 SDF 后按递归深度着色，并在后处理加入雾与边缘描线。 | [doc](../../../deep-generated/shaders/ttyGzW-Alexander_horned_sphere_zoom.md) |
 | #789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本 | 已深读，建议二次审计（reviewed_visual_and_code_alien_orb_cc_by_nc_sa） | 一个高质量 gyroid 形体展示样本。它把薄壳球、gyroid 花纹、中心点光、地面闪点、近似体积星芒和红色 SSS 结合在一个单 pass 中，适合学习“数学形体如何包装成强视觉对象”。 | [doc](../../../deep-generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md) |
 | #617 Lindenmayer Systems / 2D L-system 分形树 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码遍历分支规则，用旋转/平移矩阵把采样点映射到每一级枝条局部空间，再以 capped cylinder 距离场画出树干和枝条。适合学习… | [doc](../../../deep-generated/shaders/XtyGzh-Lindenmayer_Systems.md) |
 | #636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | 三维交织 Truchet 管线 shader。它用六边形 cell 坐标和随机弧线组合生成一组互相穿插的管状路径，再用 raymarch 渲染主体、tri-planar 纹理和程序 bump 强化表面细节，适合作为“二维图案立体化”和“复… | [doc](../../../deep-generated/shaders/4lSBzm-Weaved_3D_Truchet.md) |
 | #873 Flying into digital tunnel / 清楚的程序化数字隧道 | 已深读，建议二次审计（reviewed_visual_and_code_digital_tunnel_cc_by_3） | 一个清楚的程序化数字隧道。它用重复细 box 作为光线段，再通过圆柱边界裁剪成管道，最后在 raymarch 过程中累积颜色和雾，制造高速飞行的运动图形效果。 | [doc](../../../deep-generated/shaders/wsGSRz-Flying_into_digital_tunnel.md) |
+| #614 Larval / KIFS 外星分形发光体 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3） | Larval 是一个 KIFS 外星分形发光体。它用折叠迭代生成软膜状三维结构，用 orbit trap 值驱动内部橙色亮点和发光，再用 cubemap 反射制造冷色环境包围感。适合学习分形折叠、低步数 raymarch、轮廓 glow … | [doc](../../../deep-generated/shaders/ldB3Rz-Larval.md) |
 
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 56，二次审计候选 48
+- 整理质量：初次深读 92，二次复查 57，二次审计候选 48
 
 高频辅助技术：
 
@@ -299,7 +299,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 - 深读：[doc](../../../deep-generated/shaders/ttyGzW-Alexander_horned_sphere_zoom.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、法线_阴影_AO、PBR_BRDF、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，image 1；input buffer 1；预览 完整可预览
 

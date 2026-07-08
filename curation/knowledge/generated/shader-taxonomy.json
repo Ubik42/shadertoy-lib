@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:59:47.789Z",
+  "generated_at": "2026-07-08T05:02:23.014Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -48450,6 +48450,7 @@
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
+          "water-terrain-nature",
           "postprocessing",
           "space-energy",
           "interaction-game-ui",

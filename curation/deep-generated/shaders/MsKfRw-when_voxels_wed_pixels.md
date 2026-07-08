@@ -40,3 +40,17 @@ Image pass 读取 Buffer A，并用随机纹理扰动采样位置。`getGrad` �
 - 真实 AO 采样较贵，复杂场景需要控制采样数。
 - 排线来自屏幕空间，物体移动时可能出现贴屏感。
 - 体素和连续 SDF 的边界关系依赖参数微调。
+
+## 二次复查记录
+
+这条应放进“混合表达与风格化后处理：连续 SDF、体素 DDA 与 crosshatch”章节。Buffer A 的同一个 `distTor` 距离场被两套方式消费：连续 `march` 得到光滑 torus，`checkSolid` 在体素中心采样同一距离场，`gridStep` 以 `GRID=.05` 做体素 DDA，得到块状版本。
+
+`stepAny` 是统一接口。它先走体素路径，再把 `distGradX` 改为不同值走连续 SDF 路径，最后按命中距离返回背景、光滑命中或体素命中。阴影、AO 和主可见性都调用这个接口，因此两种几何表达能共用照明管线，而不是两套完全分离的 renderer。
+
+Image pass 则完全转成屏幕空间风格化：`getGrad` 从 Buffer A 亮度估计轮廓，几层 outline 按梯度压暗，5 个方向的 hatch pattern 按亮度阈值逐层启用，再叠纸张噪声和 vignette。手册中应强调“几何混合”和“图像风格化”是两个阶段。
+
+## 后续复查重点
+
+- 标签建议：SDF voxel hybrid、DDA voxelization、crosshatch、screen-space outline、stylized rendering、CC BY-NC-SA。
+- 手册中建议画出 Buffer A 几何混合与 Image pass 排线后处理两张图。
+- 可和 Minecraft 对比：Minecraft 是原生整数体素，本条是 SDF 派生体素化。

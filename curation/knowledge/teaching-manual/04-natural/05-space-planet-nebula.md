@@ -61,7 +61,7 @@
 | #685 No Man's Starfield / 程序化星图飞行 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit_component） | No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺噪声纹理，再沿视线遍历 3D chunk grid，用噪声和 hash 决定每个 chunk 是否含星星或黑洞，并以解析方式绘制星核、辉光、黑洞扭曲和… | [doc](../../../deep-generated/shaders/MtcGDf-No_Man_s_Starfield.md) |
 | #821 Kepler 256o / 解析球体行星渲染样本 | 已深读，建议二次审计（reviewed_visual_and_code_kepler_planet_cc0） | 一个解析球体行星渲染样本。它适合学习行星纹理合成、双恒星光照、背景星空、简单大气边缘和水面反射的组合方式。 | [doc](../../../deep-generated/shaders/XsjGRd-Kepler_256o.md) |
 | #831 Space Orb / 2D 风格化行星 renderer | 已深读，建议二次审计（reviewed_visual_and_code_stylized_space_orb） | 一个 2D 风格化行星 renderer。Buffer A 用球面坐标、domain-warped FBM、分层阈值和云影生成 toon planet；Image pass 做 blur glow、暗角、ACES 和噪声，得到发光太空球体。 | [doc](../../../deep-generated/shaders/4fsXDj-Space_Orb.md) |
-| #555 Awesome star / 程序化恒星 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个程序化恒星 shader。它用动画 4D 噪声塑造发光球壳，用角向噪声生成日冕射线，再把巨大背景球上的噪声当成星云空间，形成明亮核心、火焰表面和辐射光环。 | [doc](../../../deep-generated/shaders/4lfSzS-Awesome_star.md) |
+| #935 in space / 极坐标线场与行星地平线合成的太空图形 shader | 已深读，建议二次审计（reviewed_visual_and_code_polar_space_lines_planet_horizon_deep） | 一个极坐标线场与行星地平线合成的太空图形 shader。它在屏幕空间把坐标转成极坐标，用分区编号、fbm、fwidth 抗锯齿和多频 palette 生成弧形轨道线；再用视线方向构造行星地平线 glow，最后通过 ACES 风格调色把线场… | [doc](../../../deep-generated/shaders/sldGDf-in_space.md) |
 
 本章学习目标：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
-- 整理质量：初次深读 40，二次复查 30，二次审计候选 40
+- 整理质量：初次深读 40，二次复查 31，二次审计候选 40
 
 高频辅助技术：
 
@@ -841,7 +841,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 - 深读：[doc](../../../deep-generated/shaders/4lfSzS-Awesome_star.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、Bloom_Glow、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -865,7 +865,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#113 Supernova remnant / 超新星残骸体积云渲染器、#853 Starship_reentry / 屏幕空间高速光轨 shader、#199 Dusty nebula 4 / 体积星云 shader
+#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#113 Supernova remnant / 超新星残骸体积云渲染器、#853 Starship_reentry / 屏幕空间高速光轨 shader
 
 **边界与注意**
 

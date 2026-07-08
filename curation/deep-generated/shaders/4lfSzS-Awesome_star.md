@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code
 - 恒星是视觉模型，不模拟真实等离子体或散射。
 - 高亮主要靠直接叠加，缺少独立 bloom pass。
 - 背景空间与前景恒星共享风格化噪声，复用到真实天文场景时需要重新调色。
+
+## 二次复查记录
+
+这条应放进“程序化天体：解析球交、4D 噪声表面与日冕射线”章节。它没有 raymarch 恒星体积，而是用射线与球体的解析关系得到表面方向，再在 `noiseSpere` 里用 `noise4q(vec4(..., time))` 做多层动画噪声，构造恒星表面与火焰层。
+
+主函数的 `s1`、`s2` 是两套球面噪声层：一套偏黄白核心，一套偏红紫火焰，半径和缩放略不同。`ring` 提供基础光环，`ringRayNoise` 则把射线投影到星体附近平面，按角向噪声和距离衰减生成日冕射线；中间再扣暗带，让核心、表面和外环有层次。
+
+背景 `noiseSpace` 用巨大球体方向噪声做星云，不是独立天文模拟。手册中应强调它是“解析球体 + 噪声着色 + 光环叠加”的风格化恒星方案，适合做游戏/海报式星体，不适合当真实太阳物理模型。
+
+## 后续复查重点
+
+- 标签建议：procedural star、4D noise、analytic sphere、corona rays、nebula background、stylized astronomy。
+- 手册中建议拆开讲 `noiseSpere` 表面层、`ringRayNoise` 日冕层和 `noiseSpace` 背景层。
+- 可对比黑洞条目：两者都是宇宙视觉近似，但黑洞靠弯曲 ray，本条靠球面噪声。

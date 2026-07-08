@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_4
 - 世界内容是函数生成，缺少编辑、破坏、加载区块等游戏系统。
 - 阴影步数短，主要是视觉提示，不是全局光照。
 - 纹理依赖噪声输入，本地渲染要保证输入通道完整。
+
+## 二次复查记录
+
+这条应放进“体素世界渲染：整数格 map、DDA 命中与方块材质”章节。它把 Minecraft 风格世界压成 `map(c)` 这个整数格占用函数：`mapTerrain` 给地形高度，hash 决定树干/树叶位置，高空条件生成云，海平面 `SEALEVEL` 决定低处水体。
+
+`castRay` 是标准体素 DDA：从相机所在格开始，计算射线到 x/y/z 格边界的距离，每次跨到最近边界的相邻格，直到 `map(pos)` 命中或超过 `MAXSTEPS`。这个过程天然给出命中方块坐标 `vos` 和面方向 `dir/nor`，后续 `mapMaterial` 与 `getMaterialColor` 才能按顶面、侧面、树叶、水、云等不同规则采样颜色。
+
+教学上它比普通 raymarch 更适合讲“方块世界为什么不需要 SDF”。邻居查询 `edges` 和 `corners` 给方块接缝做低成本 AO，`castVRay` 用短 DDA 处理太阳阴影，相机 `path` 随地形高度抬升。它是完整体素渲染器雏形，但不是可编辑游戏引擎。
+
+## 后续复查重点
+
+- 标签建议：voxel DDA、Minecraft terrain、integer occupancy、block material、neighbor AO、procedural trees。
+- 手册中建议和连续 SDF raymarch 并列，说明命中条件和法线来源完全不同。
+- 前端可标注“纹理/噪声通道敏感”，便于排查本地预览差异。

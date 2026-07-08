@@ -42,3 +42,17 @@ Buffer A 把递归分支编码为整数 bit stack。`pushBranch`/`popBranch` 记
 - 几何与变换关系高度特化，复用到其他递归结构需要重新推导。
 - 分支深度有限，远处无限细节仍需截断。
 - 交互鼠标路径只影响观察，不改变拓扑本身。
+
+## 二次复查记录
+
+这条应放进“递归几何追踪：分支 bit stack、子空间变换与后处理深度”章节。它不把 Alexander horned sphere 展开成大量实例，而是用 `pushBranch/popBranch` 维护左/右递归路径，用整数 bit stack 表示当前位于哪条子球分支。
+
+`makeT` 根据分支路径累积正/逆变换和 origin；`march` 在根球、左右子球和父空间出口之间切换。进入子球时 push branch 并把射线变换到缩放后的子空间，离开时 pop 回父空间。局部几何由 `sdBaseUV` 和 `cpCirc` 描述管状连接，命中后再把位置、法线和 UV 变回世界空间。
+
+Image pass 的职责也清楚：Buffer A 把颜色和递归深度写出，alpha 用作 depth/log 信息；Image pass 用 alpha 做 fog，邻域比较 alpha 做黑色 outline，再叠 vignette。手册中应把它列为“无限/自相似几何不能靠暴力展开，必须在射线追踪过程中管理层级状态”的高级案例。
+
+## 后续复查重点
+
+- 标签建议：recursive geometry、Alexander horned sphere、bit stack、subspace transform、infinite zoom、outline postprocess。
+- 手册中建议画出 branch stack 进入左/右子球和返回父空间的状态机。
+- 可与普通 fractal folding 区分：本条显式管理层级入口/出口，不只是重复折叠坐标。

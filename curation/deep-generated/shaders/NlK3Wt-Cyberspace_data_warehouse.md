@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code
 - 等距立体是 2D 构造，不是真实 3D camera 或 raymarch 场景。
 - 视觉依赖蓝色发光调色，换主题需要重写 face lightness 和 ramp。
 - 局部遮挡关系由绘制顺序近似，复杂物体叠加会受限制。
+
+## 二次复查记录
+
+这条应放进“2D 等距系统：hex cell、伪 cube 面与数据动画”章节。它不是 3D 场景，而是把 `getHex` 返回的六边形 cell 局部坐标交给 `HexToSqr`，再把一个 hex tile 划分成 cube 的 top/right/left 三个面。立体感来自面划分、明暗和绘制顺序。
+
+`sphere` 与 `pixel` 是两个数据化动效模块。`sphere` 用 cell hash 错开局部时间 `T`，让孔洞按打开、保持、关闭循环，发光球同步升降并绘制高光/内壁/孔边；`pixel` 在 cube 面上用小网格 id 和 hash 生成闪烁数据块，并根据面方向调整颜色和反射。
+
+教学上它适合放在 UI/信息可视化类 shader，而不是几何 raymarch。主函数只做缩放脉冲、径向畸变和平移滚动，复杂感完全来自 cell id、hash 和局部动画相位。它说明 2D tile 系统也能做出“无限数据仓库”的空间叙事。
+
+## 后续复查重点
+
+- 标签建议：isometric tile、hex grid、cyberspace UI、cell hash animation、data pixels、fake cube。
+- 手册中建议画出 `hex local coord -> cube face -> sphere/pixel modules`。
+- 可和 Isometric City 对比：本条是 hex/cube 数据空间，城市条目是正交等距 tile 物件排序。
