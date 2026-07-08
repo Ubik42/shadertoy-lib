@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 构图固定，主要服务演示和插画，不适合自由相机。
 - 函数名清晰但参数很多，艺术调参仍然是手工过程。
 - 依赖纹理输入提供颗粒感；缺失纹理时画面会更平。
+
+## 二次复查记录
+
+这条应放进“2D 程序绘画与分层插画”章节。它完全绕开 raymarch 和 3D 几何，用绘画函数组织画面：天空渐变、云层、四层山、田地底色、九层向日葵 field。手册中适合用它提醒学习者，shader 不一定都要从光线和空间开始，也可以像画布一样从背景到前景逐层覆盖。
+
+向日葵的局部结构很完整。`DrawSunFlower` 先用向量 stroke 画茎和叶，再把花头转成极坐标，`DrawPetals` 在角度方向用 `fract/floor` 重复花瓣，最后用多个半径 smoothstep 混出花盘。每朵花的 seed 影响叶片方向、花瓣偏移和内部噪声，所以重复 field 不会像直接复制贴图。
+
+景深感来自多层 tiling 和 offset。`DrawSunFlowerField` 被调用多次，远处使用更高 tiling、更小 flower repetition，近处逐渐变成低 tiling 大花；山脉用 concatenated triangular waves 和不同移动速度做出视差层；云和纸面颗粒来自同一张噪声纹理，统一画面质感。这是很好的“程序插画不是一个公式，而是一套分层绘制系统”的案例。
+
+## 后续复查重点
+
+- 标签建议：2D 程序绘画、分层插画、极坐标花瓣、重复花田、三角波山脉、噪声纸感。
+- 手册中应把它放在 raymarch 之外，作为 shader 绘画路径的完整样本。
+- 可与 SDF 2D 图形区分：本条更像 painterly compositing pipeline。

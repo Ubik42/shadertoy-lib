@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 800 步 marching 加多波长多 bounce 成本高。
 - `invert *= -1` 是作者也承认不完全物理正确的视觉取舍。
 - SDF 几何和材质 id 交织在一起，扩展成通用玻璃 renderer 需要重构。
+
+## 二次复查记录
+
+这条应放进“透明材质与色散近似”章节。它不是只给表面加 Fresnel 的假玻璃，而是显式写了外层波长循环和内层 bounce 循环。每个 `disperse` 采样得到一个 `wavelength`，再通过 `ior = mix(1.2, 1.8, wavelength)` 让不同波长的折射方向不同，最后用 `spectrum(-wavelength + .25)` 把样本映射回 RGB。
+
+`invertg` 是理解它的关键。SDF marcher 在外部和内部追踪时会把距离符号翻转，进入盒体后能继续找内部界面，遇到全反射或折射后在 `invert` 正负之间切换。这个写法不是严谨的实体 CSG 追踪，但教学上能说明薄壳/玻璃 raymarch 为什么需要“当前在介质外还是介质内”的状态。
+
+画面成立还依赖背景参照物。背景里的线框、hex pattern 和浅灰场景不是装饰，而是给折射提供可读的扭曲对象。没有这些参照，透明盒的轮廓和色散会弱很多。手册中应把它作为“色散效果等于几何、介质状态、背景信息三者共同作用”的例子，而不是孤立讲 `refract` 函数。
+
+## 后续复查重点
+
+- 标签建议：玻璃折射、光谱色散、多 bounce、内部界面追踪、SDF 符号反转、全反射。
+- 手册中应画出 `first hit -> wavelength loop -> bounce loop -> invert sign -> spectrum accumulate`。
+- 需要注明它是视觉近似，不适合作为物理准确的玻璃路径追踪模板。

@@ -59,9 +59,9 @@
 | #892 Creation Stone / 透明蓝色宝石/水晶 shader | 已深读，建议二次审计（reviewed_visual_and_code_creation_stone_density_feedback） | Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A raymarch 多面体外壳并缓存法线与距离，再在 Image pass 中折射进入内部密度场，混合 cubemap 反射、Fresnel、蓝… | [doc](../../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
 | #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 已深读，建议二次审计（reviewed_visual_and_code_refractive_crystal_volume） | 一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积… | [doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
 | #668 Crystal Drops / 多 pass 透明液滴光学 shader | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF raymarch 出晶体水滴，通过 cubemap 做环境折射/反射，再把深度交给后处理 pass 生成锐化、景深、bokeh、色… | [doc](../../../deep-generated/shaders/XlSBRW-Crystal_Drops.md) |
-| #459 Shuffle box / 透明盒体色散实验 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个透明盒体色散实验。它用 SDF 生成动态扰动的 box/line 结构，并把渲染写成多波长、多 bounce 的折射循环，通过每个波长不同 IOR、环境光和全反射分支制造出 shuffle box 的玻璃色散效果。 | [doc](../../../deep-generated/shaders/7t3SW8-Shuffle_box.md) |
 | #663 Cloudy crystal / CC0 云晶体 shader | 已深读，建议二次审计（reviewed_visual_and_code_cc0_crystal） | CC0 云晶体 shader。它用四次球体解析求交生成圆角玻璃晶体外壳，用折射 ray 在内部 marble fractal 密度场中 marching 出青蓝/洋红云团，再叠加 sky reflection、Fresnel、高光和后处理。 | [doc](../../../deep-generated/shaders/fdlSDl-Cloudy_crystal.md) |
 | #704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass... | 已深读，建议二次审计（reviewed_visual_and_code_feedback_refraction） | Refractive Index 是一个“先追激光路径，再从相机看折射场”的小型 multipass 折射样本。它用随机 IOR 近似色散，用 capsule SDF 表示激光线段，用上一帧反馈稳定噪声。适合作为折射、色散、体积光和 fe… | [doc](../../../deep-generated/shaders/fljGWV-Refractive_Index.md) |
+| #686 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现 | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。复刻时只需要一张背景图、droplet height function 和法线差分；无需 buffer、物理水流或真实粒子系统。 | [doc](../../../deep-generated/shaders/4ljXDy-Rain_Screen.md) |
 
 本章学习目标：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
 
@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 26，二次审计候选 30
+- 整理质量：初次深读 40，二次复查 28，二次审计候选 30
 
 高频辅助技术：
 
@@ -601,7 +601,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 - 深读：[doc](../../../deep-generated/shaders/7t3SW8-Shuffle_box.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 进阶，优先级 93
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、PBR、BRDF、粗糙度与金属度、SDF_Raymarching、音乐 FFT、纹理采样、色散_RGB Shift、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1359,7 +1359,7 @@ Buffer A 是主渲染。map(p) 先用 moda 对 xz 做角向重复，生成棱镜
 - 深读：[doc](../../../deep-generated/shaders/flfyRS-Desire_Crystal.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 案例，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、半透明、次表面散射与有机材质、SDF_Raymarching、Cubemap、纹理采样、Bloom_Glow、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

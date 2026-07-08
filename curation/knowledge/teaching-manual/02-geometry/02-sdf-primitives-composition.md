@@ -41,7 +41,7 @@
 | #693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目 | 已深读，可直接学习（reviewed_visual_and_code_cc0_tutorial） | 这是一个非常适合人类学习的 SDF 教程条目。它没有炫技压缩，反而把 raymarching 的每一步用长变量名和注释展开：如何生成相机射线，如何用 SDF 表示球和盒子，如何用距离作为步长前进，如何求法线和上色。 | [doc](../../../deep-generated/shaders/Xl2XWt-SDF_Tutorial_1_box_balloon.md) |
 | #804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架 | 已深读，可直接学习（reviewed_visual_and_code_raymarch_template_mit） | 一个结构清晰的 SDF raymarch 入门骨架。它把 shape、distance query、march、normal、camera ray 和 basic shading 都拆成独立函数，适合作为新 shader 的最小起点。 | [doc](../../../deep-generated/shaders/WtGXDD-RayMarching_starting_point.md) |
 | #672 Ray Marching: Part 2 / ray marching 教程 shader | 已深读，可直接学习（reviewed_visual_and_code_raymarching_tutorial_part2） | 一个 ray marching 教程 shader。它用最小 SDF 场景渲染单个球体，完整展示从相机射线、sphere tracing、有限差分法线到 Phong 光照的基础流程。 | [doc](../../../deep-generated/shaders/lt33z7-Ray_Marching_Part_2.md) |
-| #461 Raymarching Basic / 极简 raymarching 基础示例 | 已深读，可直接学习（reviewed_visual_and_code） | 一个极简 raymarching 基础示例。它用一个 map 函数混合重复圆管和正弦墙面，沿时间前进的相机做 sphere tracing，再用距离和 ray 方向直接上色，展示 SDF marcher 的最小可运行结构。 | [doc](../../../deep-generated/shaders/Ml2XRD-Raymarching_Basic.md) |
+| #461 Raymarching Basic / 极简 raymarching 基础示例 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个极简 raymarching 基础示例。它用一个 map 函数混合重复圆管和正弦墙面，沿时间前进的相机做 sphere tracing，再用距离和 ray 方向直接上色，展示 SDF marcher 的最小可运行结构。 | [doc](../../../deep-generated/shaders/Ml2XRD-Raymarching_Basic.md) |
 | #756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... | 已深读，建议二次审计（reviewed_visual_and_code_mit） | 一个用解析二次 Bezier 距离函数构造三维有机曲线的 raymarch shader。它把曲线最近点、连续段生成、曲线表面 UV、纹理位移、法线、阴影和 AO 放在一个单 pass 里，是学习“程序曲线变成可渲染 SDF”的高价值样本。 | [doc](../../../deep-generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md) |
 
 ### 横向比较顺序
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 49，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 51，二次审计候选 46
 
 高频辅助技术：
 
@@ -507,7 +507,7 @@ shortestDistanceToSurface 是最标准的 SDF march 模板，适合新 shader �
 - 深读：[doc](../../../deep-generated/shaders/Ml2XRD-Raymarching_Basic.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 教程，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1719,7 +1719,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - 深读：[doc](../../../deep-generated/shaders/4XsfDs-DULL_SKULL_-_Prologue.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 教程，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、色调映射、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 

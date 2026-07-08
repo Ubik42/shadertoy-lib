@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个用于体积云的 tileable 3D Perlin-Worley noise 生成器和诊断视图。它把多个三维噪声通道打包到 2D buffer 的 RGBA 中，通过鼠标切换切片，展示 Perlin-Worley 主体形状和高频 Wo… | [doc](../../../deep-generated/shaders/3dVXDc-Tileable_Perlin-Worley_3D.md) |
 | #652 3d simplex noise / MIT 许可的 3D simplex noise 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit_noise_reference） | MIT 许可的 3D simplex noise 教学 shader。它完整实现 random3、skew/unskew、四面体 surflet 权重和 4 octave fractal simplex，对比展示基础 simplex 与旋… | [doc](../../../deep-generated/shaders/XsX3zB-3d_simplex_noise.md) |
 | #613 Noise - value - 2D / 这是一个 2D value noise 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | 这是一个 2D value noise 教学 shader：左边展示单层 value noise 的块状插值结果，右边展示相同噪声函数经过 4 层 fBM 后的自然纹理效果。代码短、依赖少，特别适合学习程序噪声从格点 hash 到平滑插值… | [doc](../../../deep-generated/shaders/lsf3WH-Noise_-_value_-_2D.md) |
 | #637 Noise - gradient - 2D / gradient noise 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | Noise - gradient - 2D 是一个 gradient noise 教学 shader。它用格点随机梯度向量和局部位移点积生成连续噪声，并展示单层 noise 与 4 octave fBM 的差异。适合和 lsf3WH 的 … | [doc](../../../deep-generated/shaders/XdXGW8-Noise_-_gradient_-_2D.md) |
 | #671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono... | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | 3D Cellular Tiling 是一个用可重复 cellular tile 伪造 3D Voronoi 表面的 raymarched 通道场景。它不跑标准 3D Voronoi，而是在 tile 内摆少量球形 blob 得到可重复细… | [doc](../../../deep-generated/shaders/ld3Szs-3D_Cellular_Tiling.md) |
 | #826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_3d_noise_flythrough_cc_by_nc_sa_deep） | 一个三维噪声等值面飞行 raymarch shader。它用三层 fbm 构造 blob 状隐式表面，用正弦路径构造弯曲 tunnel，并通过 smooth max 把噪声表面与隧道空间平滑结合；相机沿路径飞行，命中后用差分法线、AO、软… | [doc](../../../deep-generated/shaders/4ddXW4-Noise_3D_Fly_Through.md) |
+| #944 Snowy / 纯程序 2D 雪景 shader | 已深读，建议二次审计（reviewed_visual_and_code_worley_snow_slope_moon_deep） | 一个纯程序 2D 雪景 shader。它用距离场圆形光斑制造虚化月亮，用斜线 mask 加 simplex fbm 做雪坡，用五组 Worley/cellular 点状层生成不同尺度和速度的飘雪；最后把雪坡、光源和雪粒直接加成成冷蓝白色调… | [doc](../../../deep-generated/shaders/4dl3R4-Snowy.md) |
 
 本章学习目标：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：初次深读 46，二次复查 27，二次审计候选 27
+- 整理质量：初次深读 46，二次复查 28，二次审计候选 27
 
 高频辅助技术：
 
@@ -489,7 +489,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 - 深读：[doc](../../../deep-generated/shaders/3dVXDc-Tileable_Perlin-Worley_3D.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：4 / 参考，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、fBM_多层噪声、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1；预览 完整可预览
 

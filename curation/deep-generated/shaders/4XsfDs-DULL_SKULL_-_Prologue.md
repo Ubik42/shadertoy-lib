@@ -36,3 +36,17 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 - 这是特定骷髅雕刻，不是通用人体骨骼库。
 - 视觉很依赖手调参数和固定相机，移动过大容易暴露简化。
 - 只有简单 fresnel/雾，没有完整 AO、阴影或材质层。
+
+## 二次复查记录
+
+这条应放进“SDF 角色形体雕刻”章节。它的重点不是材质，而是把复杂头骨拆成可控的解剖部件：头颅 ellipsoid、额头和底部切割、太阳穴 capsule subtraction、上颌 hollow sphere、颧骨 ellipsoid、鼻骨/鼻孔、下颌、眼窝、眼球和上下牙齿。每个部件都通过 `sMin`、`sMax`、`min/max` 与主体融合或切除。
+
+牙齿是最好的局部教学点。源码没有逐颗摆放牙齿，而是把 `p_tooth.xz` 送进 `pModPolar(..., 32.0)`，把一个 ellipsoid tooth 原型沿口腔弧线重复，再用裁剪平面和 sphere subtraction 收窄前牙。下颌的牙齿又绑定到带动画旋转的 `pN`，因此嘴部运动时牙齿会跟着下颌走。
+
+渲染故意很克制：`MAX_STEPS 32`、四面体法线、Fresnel 加眼球亮度和距离雾。这样做的教学价值是把注意力留给 SDF 建模本身。需要指出一个代码层面的取舍：主函数对 `RM(ro, rd)` 调了两次分别取距离和材质，清晰但不省成本，作为学习雕刻结构可以接受，生产代码应缓存结果。
+
+## 后续复查重点
+
+- 标签建议：SDF 角色雕刻、解剖分块、smooth boolean、polar repetition、头骨、牙齿重复。
+- 手册中应把头骨拆成“脑颅、面中部、颌骨、孔洞、牙齿”五类 SDF 操作讲。
+- 可与材质型骷髅 shader 区分：本条主要教形体建模，不教骨质 PBR。

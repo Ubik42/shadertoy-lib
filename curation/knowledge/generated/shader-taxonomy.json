@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:34:59.272Z",
+  "generated_at": "2026-07-08T04:38:14.704Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -40096,6 +40096,7 @@
           "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
@@ -40521,19 +40522,21 @@
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
+          "topic:volumetric-clouds",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture",
           "topic:texture-media",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
+          "volumetric-clouds",
           "lighting-materials",
           "postprocessing",
           "multi-pass-feedback",

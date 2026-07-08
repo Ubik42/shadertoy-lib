@@ -36,3 +36,17 @@ Image pass 才是作品重点。它从当前像素 `uv` 出发，计算指向伪
 - 焦点跟随的是伪光源屏幕偏移，不是真实投影出来的灯位。
 - 后处理不会考虑遮挡体积，只是屏幕空间拖影。
 - 24 次采样对全屏后处理仍有成本，移动端需要降样本或分辨率。
+
+## 二次复查记录
+
+这条应放进“屏幕空间后处理与径向采样”章节。它的结构非常适合教学：Buffer A 只提供一个高对比底图，Image pass 才是主题。后处理从当前 `uv` 出发，计算 `tuv = uv - .5 - l.xy*.45`，再用 `dTuv = tuv*density/SAMPLES` 得到每次回采样的步长，循环 24 次向焦点方向取样并乘以递减权重。
+
+Buffer A 本身也有可讲点。底图是一个正弦 lattice 表面，`map` 使用超越函数，不是标准 signed distance。作者因此采用 Nimitz 风格 `logBisectTrace`，当符号跨越但没有准确命中时再用二分 refine。这个部分可以作为“复杂隐式曲面不一定能用普通 sphere tracing”的旁支案例。
+
+不过手册主线应强调后处理的可移植性：径向 blur 不关心底图来自 raymarch、模型渲染还是贴图，只要有高对比输入即可。`hash(uv + fract(iTime))` 的 jitter 用于打散 24 样本产生的条带，最后的 spotlight 乘法把注意力压回焦点附近。它适合说明很多 demo 风格 god rays 其实是屏幕空间采样，不是体积光照。
+
+## 后续复查重点
+
+- 标签建议：radial blur、god rays 近似、屏幕空间后处理、sample jitter、log bisection、lattice 底图。
+- 手册中应用一张采样路径图解释 `uv -> dTuv -> weighted accumulation`。
+- 可与真实体积光区分：本条没有深度遮挡和散射积分。

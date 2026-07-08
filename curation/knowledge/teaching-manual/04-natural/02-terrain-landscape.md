@@ -61,7 +61,7 @@
 | #516 Desert Sand / 程序化沙漠地形 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个程序化沙漠地形 shader。它用噪声高度场生成大沙丘，用重复渐变线生成近景沙纹，再通过函数式 bump、尘雾和天空混合补足尺度感。 | [doc](../../../deep-generated/shaders/ld3BzM-Desert_Sand.md) |
 | #751 [SH16B] valley flight / 山谷飞行 raymarch | 已深读，建议二次审计（reviewed_visual_and_code_valley_flight_motionblur） | 一个山谷飞行 raymarch。Buffer A 用纹理高度场和 Voronoi 云生成峡谷/天空，并把距离写入 alpha；Image pass 根据相机运动方向和深度做方向性 motion blur，形成贴地高速飞行的冲击感。 | [doc](../../../deep-generated/shaders/XldGR7-_SH16B_valley_flight.md) |
 | #779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Dry Rocky Gorge 是一个单 pass 的峡谷飞行 terrain shader。它用一条二维路径控制相机和峡谷中心线，把平面切成沿路径弯曲的峡谷，再叠加噪声、岩石纹理、bump、AO、软阴影、天空云层和雾。知识库中它适合作为… | [doc](../../../deep-generated/shaders/lslfRN-Dry_Rocky_Gorge.md) |
-| #457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个沿正弦路径前进的沙漠洞穴 raymarch 场景。它用 gyroid 生成洞体，用快速 cellular tile 破坏洞壁规则性，再通过路径同步相机、岩石纹理 bump、雾和暖色光照做出沙岩通道的深度感。 | [doc](../../../deep-generated/shaders/XtyGzc-Desert_Passage.md) |
+| #476 Underground Passageway / 路径同步的地下通道 raymarch 场景 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个路径同步的地下通道 raymarch 场景。它先在 buffer 中生成可重复岩石高度图，再把该纹理包到弯曲隧道 SDF 上，结合通风井、地面、bump、曲率和雾做出潮湿岩洞通道。 | [doc](../../../deep-generated/shaders/XdcfDf-Underground_Passageway.md) |
 
 本章学习目标：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
 
@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
 - 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
-- 整理质量：初次深读 34，二次复查 19，二次审计候选 31
+- 整理质量：初次深读 34，二次复查 20，二次审计候选 31
 
 高频辅助技术：
 
@@ -752,7 +752,7 @@ Buffer A 是主场景。Terrain 生成起伏雪地高度，Scene 把地形距离
 
 **对照阅读**
 
-#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#626 Bridge / 单 pass raymarch 雪地桥梁场景、#913 desert / 轻量沙丘高度场 shader、#571 RME4 - Crater / 程序化陨石坑地貌 shader
+#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#626 Bridge / 单 pass raymarch 雪地桥梁场景、#913 desert / 轻量沙丘高度场 shader、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景
 
 **边界与注意**
 
@@ -827,7 +827,7 @@ Dry Rocky Gorge 是一个单 pass 的峡谷飞行 terrain shader。它用一条�
 
 **对照阅读**
 
-#626 Bridge / 单 pass raymarch 雪地桥梁场景、#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景、#476 Underground Passageway / 路径同步的地下通道 raymarch 场景
+#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景、#626 Bridge / 单 pass raymarch 雪地桥梁场景、#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#476 Underground Passageway / 路径同步的地下通道 raymarch 场景
 
 **边界与注意**
 
@@ -1029,7 +1029,7 @@ Image pass 的核心是带 stack 的 sphere tracing。Terrain 从多张纹理取
 - 深读：[doc](../../../deep-generated/shaders/XtyGzc-Desert_Passage.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、纹理采样、Hash_随机、Voronoi_Cellular
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1053,7 +1053,7 @@ Image pass 的核心是带 stack 的 sphere tracing。Terrain 从多张纹理取
 
 **对照阅读**
 
-#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#516 Desert Sand / 程序化沙漠地形 shader、#476 Underground Passageway / 路径同步的地下通道 raymarch 场景、#571 RME4 - Crater / 程序化陨石坑地貌 shader
+#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#516 Desert Sand / 程序化沙漠地形 shader、#476 Underground Passageway / 路径同步的地下通道 raymarch 场景、#626 Bridge / 单 pass raymarch 雪地桥梁场景
 
 **边界与注意**
 
@@ -1091,7 +1091,7 @@ Image pass 的核心是带 stack 的 sphere tracing。Terrain 从多张纹理取
 
 **对照阅读**
 
-#688 Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形”、#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#773 grass field with blades / SDF 独立草叶草场、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景
+#688 Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形”、#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景、#773 grass field with blades / SDF 独立草叶草场
 
 **边界与注意**
 
@@ -1167,7 +1167,7 @@ Bridge 是一个单 pass raymarch 雪地桥梁场景。它用 SDF 组合桥梁�
 
 **对照阅读**
 
-#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#516 Desert Sand / 程序化沙漠地形 shader、#688 Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形”、#810 Terrain Tubes / “高度场地形 + SDF 管道”的完整场景 shader
+#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#516 Desert Sand / 程序化沙漠地形 shader、#688 Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形”、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景
 
 **边界与注意**
 
@@ -1395,7 +1395,7 @@ Buffer A 是主渲染，Image 只是把 Buffer A 输出到屏幕。terrain 用�
 
 **对照阅读**
 
-#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#476 Underground Passageway / 路径同步的地下通道 raymarch 场景、#516 Desert Sand / 程序化沙漠地形 shader、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景
+#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景、#476 Underground Passageway / 路径同步的地下通道 raymarch 场景、#516 Desert Sand / 程序化沙漠地形 shader
 
 **边界与注意**
 
