@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：初次深读 37，二次复查 20，二次审计候选 30
+- 整理质量：初次深读 37，二次复查 21，二次审计候选 30
 
 高频辅助技术：
 
@@ -1069,7 +1069,7 @@ mainImage 只有 20 步主循环。每步从屏幕方向得到采样点 p，再�
 - 深读：[doc](../../../deep-generated/shaders/ctGyWK-Origami_318_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、抗锯齿、法线_阴影_AO、路径追踪、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1093,7 +1093,7 @@ mat2(cos(angle + vec4(...))) 是极短的 2D 旋转写法。；用 clamp 到盒�
 
 **对照阅读**
 
-#667 Waveform [315] / 极短的霓虹波形 raymarch、#485 Shield [284] / 极短的科幻 hex shield shader、#406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader、#5 Creation by Silexars / 极简 demoscene 风格的抽象光学 shader
+#667 Waveform [315] / 极短的霓虹波形 raymarch、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#5 Creation by Silexars / 极简 demoscene 风格的抽象光学 shader、#485 Shield [284] / 极短的科幻 hex shield shader
 
 **边界与注意**
 
@@ -1586,7 +1586,7 @@ Image pass 只有一个高度压缩的 mainImage，Common 只提供一个安全�
 
 **对照阅读**
 
-#406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader、#32 Zippy Zaps [394 Chars] / 394 字符级别的压缩闪电 shader、#246 Sunset [280] / 极短代码的日落云带 raymarch shader、#485 Shield [284] / 极短的科幻 hex shield shader
+#406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader、#32 Zippy Zaps [394 Chars] / 394 字符级别的压缩闪电 shader、#246 Sunset [280] / 极短代码的日落云带 raymarch shader、#260 Origami [318] / 318 字符级别的软阴影纸片 shader
 
 **边界与注意**
 

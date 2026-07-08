@@ -427,17 +427,17 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 547
+        "count": 548
       },
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 190
+        "count": 191
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 413
+        "count": 414
       },
       {
         "id": "water-terrain-nature",
@@ -447,7 +447,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 756
+        "count": 757
       },
       {
         "id": "path-tracing",
@@ -457,7 +457,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 421
+        "count": 422
       },
       {
         "id": "multi-pass-feedback",
@@ -467,7 +467,7 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 218
+        "count": 219
       },
       {
         "id": "patterns-geometry",
@@ -492,12 +492,12 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 769
+        "count": 770
       },
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 143
+        "count": 144
       },
       {
         "id": "visual-composition",

@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码中未看到明确许可声明。
 - 这是视觉化燃烧纹理，不是物理火焰模拟。
 - 分类时应标为 Voronoi fire palette / procedural smoke，而不是一般云雾。
+
+## 二次复查记录
+
+Combustible Voronoi 是“多层 3D Voronoi 噪声加火焰调色”的纹理型 shader。它没有做体积光线积分，也没有流体速度场，但通过细胞噪声的时间错动和热色映射，形成了爆燃云团的直觉。教学时应放在 procedural fire texture / Voronoi fBm，而不是物理火焰或烟雾模拟。
+
+源码的 `voronoi(vec3 p)` 在 3D 网格邻域里寻找最近随机点，输出细胞距离。`noiseLayers` 把它按 fBm 思路叠加 5 层：每层空间频率翻倍、振幅减半，时间参数 `t` 也按不同速度变化。这样细胞边界不会整体同步缩放，而会形成内外错动的燃烧组织。画面中心黑红、边缘黄亮和外侧灰紫都来自同一个标量场的不同区间。
+
+最值得拆出来的是 `firePalette`。它使用温度和 RGB 波长近似黑体辐射色，来自 Hugo Elias 火焰调色思路。相比手写几段橙红渐变，这类 palette 更容易得到“暗红到橙黄再到冷烟”的连续热感。主函数还加入 hash dust 和 vignette，让纯净 Voronoi 细胞变得像带颗粒的烟团。
+
+独特亮点是把通常用于晶格、细胞、裂纹的 Voronoi 转成燃烧纹理。复用时可以把它当成全屏或体积 billboard 的程序纹理基础；如果目标是真实火焰，后续还需要速度场、密度积累、遮挡和光照，而不是只换 palette。
+
+## 后续复查重点
+
+- 教学书中和 cloud/noise/fbm 章节联动，强调 Voronoi 也能做烟火而不只是蜂窝。
+- 可补火焰 palette 与普通线性渐变的效果对比。
+- 前端标签建议补 voronoi-fire、blackbody-fire-palette、procedural-smoke-texture。

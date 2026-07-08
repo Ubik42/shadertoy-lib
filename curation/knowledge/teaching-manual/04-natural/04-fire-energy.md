@@ -61,7 +61,7 @@
 | #864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader | 已深读，建议二次审计（reviewed_visual_and_code_pyroclastic_noise_displaced_sphere_deep） | 一个 pyroclastic noise 爆炸表面 shader。它从动画球体距离场出发，用 3D fbm 噪声扰动距离场表面，得到块状、翻滚的爆炸轮廓；sphere tracing 命中后，用同一个噪声位移值查白黄红灰的颜色梯度，并用距… | [doc](../../../deep-generated/shaders/XdfGz8-pyroclastic_explosion.md) |
 | #882 Promethean / 无状态体积火焰/粒子感 shader | 已深读，建议二次审计（reviewed_visual_and_code_inverted_volume_flame_particle_deep） | 一个无状态体积火焰/粒子感 shader。它用纹理 LUT 生成 3D fbm，再以变形球面距离为基础对空间做多次反演和旋转，得到放射状火焰丝密度；vmarch 从相机出发进行前向体积积分，按 alpha 累积颜色，并在高密度区域减小步长… | [doc](../../../deep-generated/shaders/4tB3zV-Promethean.md) |
 | #632 Electro / 横向电弧 glow shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3） | Electro 是一个横向电弧 glow shader。它用 3D simplex fBM 生成随时间变化的线条扰动，把像素到噪声中心线的距离转成 glow falloff，再用高次颜色压缩得到紫色电流高光。适合学习闪电、电流、能量束和 … | [doc](../../../deep-generated/shaders/4scGWj-Electro.md) |
-| #266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个用多层 3D Voronoi 噪声生成的燃烧烟云 shader。它把不同频率和时间偏移的 Voronoi 层叠成细胞状湍流，再用近似黑体温度的火焰调色板映射出橙黄火芯、暗红烟团和灰紫外缘。 | [doc](../../../deep-generated/shaders/4tlSzl-Combustible_Voronoi.md) |
+| #437 Sparks from fire / 纯 2D 火星素材生成 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个纯 2D 火星素材生成 shader。它用多层 Voronoi cell 粒子模拟上升火星，用分层噪声生成烟雾和遮挡，再通过暖色 bloom 与 vignette 得到接近视频素材的火堆火星画面。 | [doc](../../../deep-generated/shaders/wl2Gzc-Sparks_from_fire.md) |
 
 本章学习目标：学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：初次深读 39，二次复查 17，二次审计候选 36
+- 整理质量：初次深读 39，二次复查 18，二次审计候选 36
 
 高频辅助技术：
 
@@ -183,7 +183,7 @@
 
 **对照阅读**
 
-#876 Bim Boom Bam / 程序爆炸 atlas generator、#632 Electro / 横向电弧 glow shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#14 Flame / 简洁的距离场火焰 shader
+#876 Bim Boom Bam / 程序爆炸 atlas generator、#632 Electro / 横向电弧 glow shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader
 
 **边界与注意**
 
@@ -259,7 +259,7 @@
 
 **对照阅读**
 
-#181 Campfire at night / 高完成度的夜间篝火 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#14 Flame / 简洁的距离场火焰 shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader
+#181 Campfire at night / 高完成度的夜间篝火 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#14 Flame / 简洁的距离场火焰 shader
 
 **边界与注意**
 
@@ -372,7 +372,7 @@ Common 只放 EncodeForce、DecodeForce、旋转矩阵和 linearStep。Buffer A 
 
 **对照阅读**
 
-#271 Flames / 空间反演和体积噪声结合的火焰 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#14 Flame / 简洁的距离场火焰 shader
+#271 Flames / 空间反演和体积噪声结合的火焰 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader
 
 **边界与注意**
 
@@ -410,7 +410,7 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 
 **对照阅读**
 
-#176 Sun surface / 太阳表面体积 raymarch shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#14 Flame / 简洁的距离场火焰 shader
+#176 Sun surface / 太阳表面体积 raymarch shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader
 
 **边界与注意**
 
@@ -523,7 +523,7 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 
 **对照阅读**
 
-#176 Sun surface / 太阳表面体积 raymarch shader、#14 Flame / 简洁的距离场火焰 shader、#57 Hell / 体积地狱/火焰云 shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader
+#176 Sun surface / 太阳表面体积 raymarch shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#14 Flame / 简洁的距离场火焰 shader、#57 Hell / 体积地狱/火焰云 shader
 
 **边界与注意**
 
@@ -726,7 +726,7 @@ Pyroclastic 爆炸可从“球体 SDF + 噪声位移”开始。；噪声位移�
 - 深读：[doc](../../../deep-generated/shaders/4tlSzl-Combustible_Voronoi.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、云、雾、烟与体积积分、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -750,7 +750,7 @@ Voronoi 不只适合做晶格，也能通过多层时间错动表现燃烧细胞
 
 **对照阅读**
 
-#176 Sun surface / 太阳表面体积 raymarch shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#46 Volumetric explosion / 球形体积爆炸 shader、#14 Flame / 简洁的距离场火焰 shader
+#14 Flame / 简洁的距离场火焰 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader、#882 Promethean / 无状态体积火焰/粒子感 shader
 
 **边界与注意**
 
@@ -788,7 +788,7 @@ Image + Common。Common 提供 hash1_2、hash2_2、noise1_2、noise2_2，都是 
 
 **对照阅读**
 
-#46 Volumetric explosion / 球形体积爆炸 shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader
+#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#46 Volumetric explosion / 球形体积爆炸 shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader、#882 Promethean / 无状态体积火焰/粒子感 shader
 
 **边界与注意**
 
@@ -826,7 +826,7 @@ Image + Common。Common 提供 hash1_2、hash2_2、noise1_2、noise2_2，都是 
 
 **对照阅读**
 
-#271 Flames / 空间反演和体积噪声结合的火焰 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#437 Sparks from fire / 纯 2D 火星素材生成 shader
+#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#437 Sparks from fire / 纯 2D 火星素材生成 shader
 
 **边界与注意**
 
@@ -1015,7 +1015,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#46 Volumetric explosion / 球形体积爆炸 shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#437 Sparks from fire / 纯 2D 火星素材生成 shader
+#46 Volumetric explosion / 球形体积爆炸 shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader
 
 **边界与注意**
 
@@ -1203,7 +1203,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#882 Promethean / 无状态体积火焰/粒子感 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader
+#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader
 
 **边界与注意**
 
@@ -1240,7 +1240,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#882 Promethean / 无状态体积火焰/粒子感 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader
+#882 Promethean / 无状态体积火焰/粒子感 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader
 
 **边界与注意**
 

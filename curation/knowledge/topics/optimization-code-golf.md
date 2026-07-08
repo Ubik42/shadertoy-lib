@@ -1,7 +1,7 @@
 # Optimization / Code Golf
 
 - Topic ID: `optimization-code-golf`
-- Indexed shaders: 143
+- Indexed shaders: 144
 - Query: `npm run knowledge:query -- --topic=optimization-code-golf --limit=12`
 
 ## Learning Use
@@ -51,6 +51,7 @@
 | Cosmic [256 Chars] | 256 字符级别的彩色宇宙轨道 shader | `msjXRK` | Xor | 237 | [doc](../../deep-generated/shaders/msjXRK-Cosmic_256_Chars_.md) | 一个 256 字符级别的彩色宇宙轨道 shader。它用坐标矩阵变换和 30 层 ring attenuation 构造倾斜圆盘，再用角度余弦截断成发光弧段，并用相位错开的 cos 生成霓虹色。 |
 | Mouse-Paint Eroded Mountains | 可鼠标绘制的实时侵蚀山地 shader | `sf23W1` | runevision | 237 | [doc](../../deep-generated/shaders/sf23W1-Mouse-Paint_Eroded_Mountains.md) | 一个可鼠标绘制的实时侵蚀山地 shader。用户先用笔刷塑造高度场，缓冲区再通过堆叠沟壑式侵蚀滤镜生成山脊、排水沟、雪线和植被分布，最后用地形 raymarch、海水反射和大气光照渲染成孤岛山脉。 |
 | Turn n' Burn | 多 pass 飞行演示 shader | `MlscWX` | ingagard | 236 | [doc](../../deep-generated/shaders/MlscWX-Turn_n_Burn.md) | 一个多 pass 飞行演示 shader。数据 buffer 管理飞机、键盘和导弹状态，地形 buffer 渲染森林湖泊、云、烟迹和爆炸，飞机 buffer 用 SDF 构建高细节机体，最终由后期合成成带眩光和色散的黄昏低空飞行画面。 |
+| Origami [318] | 318 字符级别的软阴影纸片 shader | `ctGyWK` | Xor | 235 | [doc](../../deep-generated/shaders/ctGyWK-Origami_318_.md) | 一个 318 字符级别的软阴影纸片 shader。它在循环中绘制多个旋转的圆角方形，用 SDF 抗锯齿、正弦调色和距离驱动的亮度衰减制造出彩色纸片层层叠放的折纸/软垫效果。 |
 | Descent 3D | 基于 grid marching 的程序化霓虹城市俯冲 shader | `wdfGW4` | mhnewman | 232 | [doc](../../deep-generated/shaders/wdfGW4-Descent_3D.md) | 一个基于 grid marching 的程序化霓虹城市俯冲 shader。它用哈希生成楼块高度、窗带和竖向招牌，用 DDA 穿越城市格子求交，再叠加紫蓝雾和水平光束，形成高速下降穿楼群的赛博夜景。 |
 | Noise - value - 3D | MIT 许可的 3D value noise 教程 shader | `4sfGzS` | iq | 227 | [doc](../../deep-generated/shaders/4sfGzS-Noise_-_value_-_3D.md) | 一个 MIT 许可的 3D value noise 教程 shader。它实现 integer hash、float hash 和 texture LUT 三种取随机 lattice 值的方法，并在球体和平面上对比单层 3D value noise 与多层 fBm 的颗粒和平滑效果。 |
 | [SH17A] Tiny Clouds | 极短体积云 shader | `lsBfDz` | stubbe | 227 | [doc](../../deep-generated/shaders/lsBfDz-_SH17A_Tiny_Clouds.md) | 一个极短体积云 shader。它用宏反复采样同一噪声纹理的不同尺度，在约 200 次步进中估计云密度，并把负密度区域累积成柔和白色云海。 |
@@ -65,4 +66,3 @@
 | Dual 3D Truchet Tiles | 高密度 3D Truchet 管道迷宫 | `4l2cD3` | Shane | 205 | [doc](../../deep-generated/shaders/4l2cD3-Dual_3D_Truchet_Tiles.md) | 一个高密度 3D Truchet 管道迷宫。它把空间切成随机旋转的立方体 tile，并混合两种连接块来生成看似无穷延伸的科幻管线，再用八边形管体、内发光管、装饰 band、假焦散、雾和 glow 做出机械隧道质感。 |
 | Stars and galaxy | CC0 的程序星空与银河背景 shader | `stBcW1` | mrange | 196 | [doc](../../deep-generated/shaders/stBcW1-Stars_and_galaxy.md) | 一个 CC0 的程序星空与银河背景 shader。它用球面天空坐标、hash 星点、fbm 星云和 ACES 调色组合出带经纬网格、星团和大气渐变的天文视觉，可作为无贴图太空背景和星图式 UI 的参考。 |
 | Sphere FBM | 用 sphere fields 构造 FBM 距离场的 SDF 示例 | `Ws3XWl` | iq | 192 | [doc](../../deep-generated/shaders/Ws3XWl-Sphere_FBM.md) | 一个用 sphere fields 构造 FBM 距离场的 SDF 示例。它不是对实体表面做噪声 displacement，而是把多尺度球场作为有界距离场逐层雕刻，因此孔洞细节仍可被 raymarch 和阴影正确处理。 |
-| Branchless Voxel Raycasting | branchless DDA 体素 raycaster | `4dX3zl` | fb39ca4 | 188 | [doc](../../deep-generated/shaders/4dX3zl-Branchless_Voxel_Raycasting.md) | 一个 branchless DDA 体素 raycaster。它把体素遍历中的“选择下一个轴”改写成向量 mask 运算，减少 GPU 上的分支分歧，并用程序体素场渲染灰白方块通道。 |

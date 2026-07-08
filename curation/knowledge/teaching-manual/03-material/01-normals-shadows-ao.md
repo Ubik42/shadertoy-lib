@@ -36,7 +36,7 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo | 已深读，建议二次审计（reviewed_visual_and_code_analytic_2d_lighting） | 一个 2D 解析直接光照和软阴影 demo。它把所有线段端点按角度排序，对每个角区间判断首个遮挡/发光线段，再解析积分天空光和 area line light，Buffer A 让线段端点可拖动。 | [doc](../../../deep-generated/shaders/dlcXR4-Analytic_Direct_Lighting.md) |
-| #263 Soft Shadow Variation / raymarch 软阴影算法对照 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 raymarch 软阴影算法对照 shader。它用重复盒子和平面构造简单测试场景，在传统 h/(w*t) 阴影估计和 Sebastian Aaltonen 的三角修正版之间切换，用长投影展示改进后的软阴影质量。 | [doc](../../../deep-generated/shaders/lsKcDD-Soft_Shadow_Variation.md) |
+| #263 Soft Shadow Variation / raymarch 软阴影算法对照 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 raymarch 软阴影算法对照 shader。它用重复盒子和平面构造简单测试场景，在传统 h/(w*t) 阴影估计和 Sebastian Aaltonen 的三角修正版之间切换，用长投影展示改进后的软阴影质量。 | [doc](../../../deep-generated/shaders/lsKcDD-Soft_Shadow_Variation.md) |
 | #426 GLSL smallpt / GLSL 版 smallpt path tracer | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 GLSL 版 smallpt path tracer。它用解析 sphere 场景构造 Cornell box，在 buffer 中进行多材质路径追踪并跨帧累积样本，Image pass 只负责 gamma 校正显示。 | [doc](../../../deep-generated/shaders/4sfGDB-GLSL_smallpt.md) |
 | #198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI... | 已深读，已有二次复查记录（reviewed_visual_and_code_screen_space_horizon_gi） | 一个基于屏幕空间 horizon integral 的多反弹 GI shader。它先生成 G-buffer，再沿屏幕方向用 32-bit bitmask 累积可见 horizon 角度贡献，最后通过重投影、双边/自适应空间滤波和时域累积… | [doc](../../../deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md) |
 | #220 Radiance Cascades 3D / 把 Radiance Cascades 思路扩展到 3D 的实... | 已深读，已有二次复查记录（reviewed_code_preview_limited） | 一个把 Radiance Cascades 思路扩展到 3D 的实时全局光照实验。它用 cubemap pass 存储多级方向探针，再在主画面中把探针间接光、太阳直射、材质和反射合并，用 shader 展示多次反弹光照的近似方案。 | [doc](../../../deep-generated/shaders/X3XfRM-Radiance_Cascades_3D.md) |
@@ -66,7 +66,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 5，核心 4
 - 预览能力：完整可预览 14，视觉可预览 1
-- 整理质量：初次深读 15，二次复查 11，二次审计候选 11
+- 整理质量：初次深读 15，二次复查 12，二次审计候选 11
 
 高频辅助技术：
 
@@ -170,7 +170,7 @@
 - 深读：[doc](../../../deep-generated/shaders/lsKcDD-Soft_Shadow_Variation.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：3 / 教程，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、2D SDF 图形、抗锯齿、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

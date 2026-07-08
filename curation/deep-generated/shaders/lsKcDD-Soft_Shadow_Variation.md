@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码中没有看到明确许可声明。
 - 这不是完整渲染作品，而是特定软阴影公式的实验台。
 - 分类时应优先标为 raymarch soft-shadow technique / rendering algorithm demo。
+
+## 二次复查记录
+
+Soft Shadow Variation 是“raymarch 软阴影公式对照”的教学型 shader。它的视觉很克制，只有重复盒子和平面，因为目标不是展示复杂材质，而是让观察者直接看到软阴影边缘在不同算法下的差异。教学时应放在 rendering algorithm lab / SDF soft shadow，而不是场景作品分类。
+
+传统方法 `technique==0` 使用经典 `h/(w*t)`：沿光线 march 时，`h` 是当前点到场景的距离，`t` 是从着色点走出的距离，`w` 控制光源宽度。这个估计便宜、稳定，但只看当前采样点，可能错过采样点之间更靠近遮挡物的情况，导致软影边缘不够准确。
+
+改进方法 `technique==1` 保存上一段距离 `ph`，用当前 `h` 与上一点距离构成一个三角近似。`y=h*h/(2.0*ph)` 和 `d=sqrt(h*h-y*y)` 估算光线段上离遮挡物更近的位置，再用 `d/(w*max(0.0,t-y))` 更新阴影。这不是增加大量采样，而是用相邻两次 SDF 信息推断“最近接近点”，所以很适合在实时 raymarch 里学习算法性改良。
+
+`mainImage` 按时间在两种 technique 之间切换，重复 box 阵列提供多个距离、角度和投影长度。这个 shader 的独特亮点是把一个很小的公式差异做成可观察实验：如果画面只看起来像“几个盒子”，就错过了它作为算法比较仪器的价值。
+
+## 后续复查重点
+
+- 教学书中和 IQ soft shadow、AO、penumbra 相关条目归并，形成 SDF 光照算法章节。
+- 可补一张 `h/ph/y/d` 的几何示意，帮助理解三角改进。
+- 前端标签建议补 raymarch-soft-shadow、algorithm-comparison、sebastian-aaltonen-shadow。

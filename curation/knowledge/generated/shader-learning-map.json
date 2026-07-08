@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:43:08.530Z",
+  "generated_at": "2026-07-08T03:47:20.917Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -35130,8 +35130,11 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
         "lighting-materials",
         "path-tracing",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "composition.performance-codegolf",
@@ -35225,19 +35228,19 @@
             "reason": "技术是后处理"
           },
           {
+            "chapter": "composition.performance-codegolf",
+            "score": 18,
+            "reason": "性能/短代码 topic"
+          },
+          {
+            "chapter": "composition.performance-codegolf",
+            "score": 14,
+            "reason": "文本强调性能/短代码"
+          },
+          {
             "chapter": "natural.clouds-fog-volume",
             "score": 16,
             "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "路径追踪工程 topic"
           }
         ],
         "manual_reasons": [
@@ -35405,6 +35408,7 @@
         "postprocessing",
         "space-energy",
         "audio-sound",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "composition.style-illustration",
@@ -35928,6 +35932,8 @@
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
+        "lighting-materials",
+        "simulation-fluid",
         "patterns-geometry",
         "space-energy",
         "texture-media",
@@ -36911,7 +36917,9 @@
       "likes": 230,
       "topics": [
         "raymarching-sdf",
+        "volumetric-clouds",
         "lighting-materials",
+        "postprocessing",
         "multi-pass-feedback",
         "space-energy",
         "texture-media"
@@ -36968,6 +36976,11 @@
         "score_signals": [
           {
             "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
             "score": 18,
             "reason": "主分类是后处理"
           },
@@ -37020,11 +37033,6 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 14,
             "reason": "文本强调光学透明"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [

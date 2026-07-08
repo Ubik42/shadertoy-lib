@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 20，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 21，二次审计候选 26
 
 高频辅助技术：
 
@@ -265,7 +265,7 @@
 
 **对照阅读**
 
-#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader
+#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader
 
 **边界与注意**
 
@@ -379,7 +379,7 @@ Common pass 提供了一套 2D SDF 插画工具箱，包括圆、盒、线段、
 
 **对照阅读**
 
-#780 deadly_halftones / 以程序几何为核心的三维 shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader
+#780 deadly_halftones / 以程序几何为核心的三维 shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -417,7 +417,7 @@ Buffer A 负责完整绘制，Image 只是输出。noise、fbm 和 fbm2 生成�
 
 **对照阅读**
 
-#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#40 Coastal Landscape / 完全程序绘制的梵高风海岸景观 shader
+#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader
 
 **边界与注意**
 
@@ -644,7 +644,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本
 
 **边界与注意**
 
@@ -909,7 +909,7 @@ distScene(vec3 pos, out float colorVariation) 是整幅画的核心。它返回�
 
 **对照阅读**
 
-#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#990 [twitch] Ink & Silver / [twitch] Ink & Silver 是一个 livec...、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验
+#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#990 [twitch] Ink & Silver / [twitch] Ink & Silver 是一个 livec...
 
 **边界与注意**
 
@@ -1186,7 +1186,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 - 深读：[doc](../../../deep-generated/shaders/tsScRK-another_synthwave_sunset_thing.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、音频、鼠标、键盘与交互控制、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、音乐 FFT、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1210,7 +1210,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader
 
 **边界与注意**
 

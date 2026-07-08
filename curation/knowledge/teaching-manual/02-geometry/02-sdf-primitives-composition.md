@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 33，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 34，二次审计候选 46
 
 高频辅助技术：
 
@@ -1706,7 +1706,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#273 Neon World / 重复 SDF 构建的霓虹通道 shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...
+#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#273 Neon World / 重复 SDF 构建的霓虹通道 shader、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...
 
 **边界与注意**
 
@@ -2435,7 +2435,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 - 深读：[doc](../../../deep-generated/shaders/MlscDj-Neon_World.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、火焰、极光、闪电、等离子与能量线、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、色散_RGB Shift、法线_阴影_AO
 - Pass/Input：pass buffer 2，image 1；input buffer 3，texture 1；预览 完整可预览
 
@@ -2459,7 +2459,7 @@ opRep 重复空间适合制作无限通道、柱廊和科幻走廊。；命中 i
 
 **对照阅读**
 
-#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#367 Wait.. what? CyberTruck! / 手工 SDF 建模的 Cybertruck 霓虹展示、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面
+#367 Wait.. what? CyberTruck! / 手工 SDF 建模的 Cybertruck 霓虹展示、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面
 
 **边界与注意**
 
@@ -3064,7 +3064,7 @@ pow(dot(p*p,p*p), 0.25) 是快速得到圆角方块感的超二次体写法。�
 
 **对照阅读**
 
-#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#897 Neon Tunnel / 以 SDF 路径和 glow accumulation 为核心...、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本
+#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#273 Neon World / 重复 SDF 构建的霓虹通道 shader、#897 Neon Tunnel / 以 SDF 路径和 glow accumulation 为核心...
 
 **边界与注意**
 

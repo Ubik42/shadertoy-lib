@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
-- 整理质量：初次深读 27，二次复查 10，二次审计候选 20
+- 整理质量：初次深读 27，二次复查 11，二次审计候选 20
 
 高频辅助技术：
 
@@ -984,7 +984,7 @@ Image + Common 两个 pass。map 用体积噪声 iChannel1 生成基础距离场
 - 深读：[doc](../../../deep-generated/shaders/wdfGW4-Descent_3D.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、体素_网格遍历、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

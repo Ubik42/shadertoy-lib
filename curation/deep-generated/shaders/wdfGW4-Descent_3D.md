@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码中未看到明确许可声明。
 - 几何主要是格子楼块，不适合归为自由形态建筑建模。
 - 画面强依赖雾和霓虹调色，换色后识别度会下降。
+
+## 二次复查记录
+
+Descent 3D 是“用网格 DDA 穿越程序化城市峡谷”的样本。它看上去像 SDF 霓虹城市，但核心求交并不是对每栋楼做传统 sphere tracing，而是沿 block 网格逐格穿行。教学定位应是 grid marching city / procedural cyberpunk composition。
+
+`castRay` 从相机所在格子开始，计算射线进入下一个 x/y 网格边界所需距离，逐格推进并测试当前 block 的建筑高度、侧面和楼顶。楼高来自 `hash1(block)` 与距离中心的衰减，城市因此有随机天际线但仍围绕中心形成可读构图。这个方法比逐个 box 遍历更适合无限城市：楼块天然落在规则网格上，DDA 只访问射线真正穿过的格子。
+
+视觉复杂度来自命中后的程序化贴花，而不是真实模型数量。`window` 按局部楼面坐标生成横向窗带，颜色和亮灭受 hash 控制；`addSign` 在楼块上随机挂出发光竖牌；`addLight` 在多个高度平面上叠加水平光束。雾色把远楼压成紫蓝块面，近处窗带和招牌提供城市尺度细节。
+
+独特亮点是“结构简单，城市感强”：几何只是哈希楼块，但 DDA、窗带、招牌、光束和雾一起让观众相信镜头在高速下坠。学习时可以把它和 repeated SDF tunnel 区分开：这里的空间组织是格子导航和 block 命中，更接近体素/瓦片城市。
+
+## 后续复查重点
+
+- 教学书中和 Neon World、cityscape 类条目对照：grid city、SDF corridor、heightfield city 的空间组织差异。
+- 可补 DDA 穿格子的二维示意，用于解释为什么它适合城市楼块。
+- 前端标签建议补 grid-marching-city、procedural-neon-windows、cyberpunk-descent。

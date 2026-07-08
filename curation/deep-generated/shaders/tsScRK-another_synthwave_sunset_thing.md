@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码中未看到明确许可声明。
 - 这是风格化视觉，不追求真实地形或真实光照。
 - 自动标签不能只写 sunset，还应包括 synthwave、wireframe terrain、music visualizer。
+
+## 二次复查记录
+
+another synthwave sunset thing 是“程序化 synthwave 地形构图”的完整样本。它把远山线框、地面透视网格、条纹太阳、星空、霓虹调色和可选音频幅度都塞进一个风格明确的画面里。教学定位应是 stylized procedural terrain / retro visualizer，而不是真实山体渲染。
+
+核心地形来自 `trinoise` 与 `edgeMin`。代码并没有加载三角网格模型，而是在噪声空间里制造类似三角剖分边缘的距离信号，`map` 返回高度和边缘信息，`intersect` 沿视线最多 500 步推进到高度场。山体线框感来自噪声边界，地面网格来自坐标周期线，两者都属于“在函数空间里画结构”，不是 mesh wireframe。
+
+画面风格由多层 2D/3D 规则拼起来：`gsky`、`starnoise` 和 `addsun` 负责天空、星点和条纹太阳；低机位地面网格负责透视速度感；紫粉和青蓝色相承担复古未来风格。源码中有 motion blur 相关的时间扰动，像素使用 hash 得到不同 `dt`，让画面在运动时不那么硬。
+
+音频部分需要谨慎标注：源码保留了 `iChannel0` 采样与 `audio_vibration_amplitude` 的设计，但顶部宏 `disable_sound_texture_sampling` 默认禁用了声纹采样。因此它可以归入“可接音频 visualizer 的 shader”，但本地当前渲染不等于已经有实时音乐输入。学习时应重点看它如何给视觉强度预留音频驱动参数，而不是把它当成完整音频播放器。
+
+## 后续复查重点
+
+- 教学书中和其他 synthwave/网格地面条目合并，讲风格化构图的固定组件。
+- 可补“真实 mesh wireframe 与噪声边缘 wireframe”的区别。
+- 前端标签建议补 pseudo-tessellation-noise、synthwave-terrain、optional-audio-visualizer。

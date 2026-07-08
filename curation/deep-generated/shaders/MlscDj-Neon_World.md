@@ -36,3 +36,21 @@ Buffer A 是主 raymarch。`distfunc` 通过 `opRep` 重复空间，并把 cylin
 - 源码中未看到明确许可声明。
 - 视觉高度依赖后期模糊和高亮，静态几何本身相对简单。
 - 分类时应标为 neon tunnel / repeated SDF corridor / reflective raymarch。
+
+## 二次复查记录
+
+Neon World 是“重复 SDF 霓虹通道加后期拖影”的典型样本。它不是贴图隧道，也不是导入模型，而是在距离场里重复圆柱、盒子、平面和 tunnel 结构，再用反射 raymarch 与后期模糊把简单几何扩展成高速科幻空间。教学定位应是 repeated SDF corridor / neon post-processing。
+
+Buffer A 是主场景。`distfunc` 通过 `opRep` 把空间折成周期走廊，并组合 cylinders、tube、walls、lights 和 tunnel planes。返回的 `vec4` 不只包含距离，还包含材质 id、发光强度和遮蔽信息；当 `lightsGeom < epsilon` 时会标成灯体。`rayMarch` 走 100 步命中主表面，`rayMarchReflection` 再沿反射方向走 30 步，让墙面和柱体拥有金属/玻璃式二次深度。
+
+光照层使用多个近似技巧。`AOandFakeAreaLights` 沿法线方向采样三次，组合 AO 与伪面积光；`norcurv` 用 tetra offset 同时估算法线和曲率，让弯曲边缘更容易吃到高光。雾和发光通过 `dist.z`、`fog` 与 alpha 输出给后期，说明这个 shader 的亮度结构从主 pass 就为模糊链路做了准备。
+
+Buffer B 以主 pass 为输入做径向模糊和跨帧运动拖影：模糊中心随时间摆动，上一帧 alpha 混入形成 persistent glow，并把拖影转成蓝色光。Image pass 再加入扫描线、轻微横向色偏、vignette、滚动 grain 和 pow 增强。最终的“高速穿越感”很大一部分来自后期，而不是几何本身。
+
+独特亮点是它把 SDF 通道、反射、伪面积光和屏幕后期串成一个完整效果。学习时可以把 Buffer A 当作空间生成教材，把 Buffer B/Image 当作霓虹后期教材；两者缺一，最终质感都会明显下降。
+
+## 后续复查重点
+
+- 教学书中和 Descent 3D 对照：重复 SDF 隧道 vs grid marching 城市。
+- 可补主 pass alpha 如何服务后期 glow/motion blur 的说明。
+- 前端标签建议补 neon-tunnel、repeated-sdf-corridor、reflective-raymarch、post-motion-blur。

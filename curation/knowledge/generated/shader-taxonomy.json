@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:43:07.841Z",
+  "generated_at": "2026-07-08T03:47:20.144Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -23121,8 +23121,11 @@
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
+          "fractal-folding",
           "lighting-materials",
           "path-tracing",
+          "optimization-code-golf",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -23299,6 +23302,7 @@
           "postprocessing",
           "space-energy",
           "audio-sound",
+          "texture-media",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -23611,6 +23615,8 @@
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
+          "lighting-materials",
+          "simulation-fluid",
           "patterns-geometry",
           "space-energy",
           "texture-media",
@@ -24306,17 +24312,20 @@
           "pass:buffer",
           "input:texture",
           "texture (|textureLod|纹理采样|贴图",
+          "blur|gaussian|bokeh|dof|模糊|散景|景深",
+          "topic:postprocessing",
+          "RGB shift|chromatic|色散|色差",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "blur|gaussian|bokeh|dof|模糊|散景|景深",
-          "RGB shift|chromatic|色散|色差"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "raymarching-sdf",
+          "volumetric-clouds",
           "lighting-materials",
+          "postprocessing",
           "multi-pass-feedback",
           "space-energy",
           "texture-media"
