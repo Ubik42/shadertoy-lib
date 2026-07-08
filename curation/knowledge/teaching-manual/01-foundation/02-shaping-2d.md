@@ -67,7 +67,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 52，二次审计候选 16
+- 整理质量：初次深读 58，二次复查 53，二次审计候选 16
 
 高频辅助技术：
 
@@ -561,7 +561,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 - 深读：[doc](../../../deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_analytic_checker_filtering_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_analytic_checker_filtering_deep）
 - 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、鼠标、纹理采样、抗锯齿
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

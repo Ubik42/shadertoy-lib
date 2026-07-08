@@ -50,6 +50,14 @@ Pass 结构如下：
 - 地形和云的 raymarch 步数较高，移动端压力大。
 - 后处理 motion blur 是屏幕空间近似，不能处理真实遮挡重投影。
 
+## 二次复查记录
+
+这个条目应放在“地形飞行 + 后处理运动模糊”章节。它的价值不是单独的高度场，也不是单独的 blur，而是两 pass 配合：Buffer A 渲染地形/云并把 `totalDistance` 写到 alpha，Image pass 再根据距离和相机方向做方向性采样模糊。
+
+Buffer A 的结构适合讲自然场景分层：先用纹理高度场和 bump 组成山谷，再在 miss terrain 后走云层 raymarch。地形和云不是同一个密度场，而是两套路径：近处峡谷承担速度感，远处云和天空补完整体空间。这样比单纯 heightfield 更像飞行镜头。
+
+Image pass 的 blur 是教学重点。它不是通用 motion vectors，也没有历史帧，而是从当前相机射线估计一个屏幕方向 `bdir`，再用 alpha 距离控制模糊强度，采样 Buffer A 多次。手册里应把它定位为“高速飞行感的屏幕空间近似”，并和真实重投影 motion blur 区分开。
+
 ## 后续复查重点
 
 - 做关闭 motion blur 的对比截图，便于学习地形本体。

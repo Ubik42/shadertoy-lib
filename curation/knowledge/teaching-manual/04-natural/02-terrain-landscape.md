@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #773 grass field with blades / SDF 独立草叶草场 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_grass_taa） | 一个 SDF 独立草叶草场。Buffer A raymarch 重复 cell 中的随机草叶和 FBM 地形，并写出深度与相机状态；Buffer B/C 做带重投影、Catmull-Rom 采样和 neighborhood clamp 的… | [doc](../../../deep-generated/shaders/dd2cWh-grass_field_with_blades.md) |
-| #751 [SH16B] valley flight / 山谷飞行 raymarch | 已深读，建议二次审计（reviewed_visual_and_code_valley_flight_motionblur） | 一个山谷飞行 raymarch。Buffer A 用纹理高度场和 Voronoi 云生成峡谷/天空，并把距离写入 alpha；Image pass 根据相机运动方向和深度做方向性 motion blur，形成贴地高速飞行的冲击感。 | [doc](../../../deep-generated/shaders/XldGR7-_SH16B_valley_flight.md) |
 | #779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Dry Rocky Gorge 是一个单 pass 的峡谷飞行 terrain shader。它用一条二维路径控制相机和峡谷中心线，把平面切成沿路径弯曲的峡谷，再叠加噪声、岩石纹理、bump、AO、软阴影、天空云层和雾。知识库中它适合作为… | [doc](../../../deep-generated/shaders/lslfRN-Dry_Rocky_Gorge.md) |
 | #913 desert / 轻量沙丘高度场 shader | 已深读，建议二次审计（reviewed_visual_and_code_lightweight_dune_heightfield_deep） | desert 是一个轻量沙丘高度场 shader。它的亮点不是复杂材质，而是把沙漠拆成清晰的层级：大尺度噪声形成沙丘，中尺度噪声形成坡面，小尺度扰动形成风纹，软阴影和颗粒高光负责把沙面读成真实材质。它是学习自然地形 shader 的很好起… | [doc](../../../deep-generated/shaders/ltcGDl-desert.md) |
 
@@ -69,7 +68,7 @@
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
 - 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
-- 整理质量：初次深读 34，二次复查 30，二次审计候选 32
+- 整理质量：初次深读 34，二次复查 31，二次审计候选 32
 
 高频辅助技术：
 
@@ -763,7 +762,7 @@ Buffer A 是主场景。Terrain 生成起伏雪地高度，Scene 把地形距离
 - 深读：[doc](../../../deep-generated/shaders/XldGR7-_SH16B_valley_flight.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_valley_flight_motionblur）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_valley_flight_motionblur）
 - 技术标签：云、雾、烟与体积积分、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪：海面、地形与单值表面、高度场追踪、SDF_Raymarching、鼠标、纹理采样
 - Pass/Input：pass buffer 1，image 1；input texture 3，buffer 1；预览 完整可预览
 

@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image p… | [doc](../../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
-| #946 Sparse grid marching / 稀疏重复网格 marching 技术示例 | 已深读，建议二次审计（reviewed_visual_and_code_sparse_grid_cell_exit_marching_deep） | Sparse grid marching 是一个稀疏重复网格 marching 技术示例。它把空间划成 cell，绝大多数 cell 为空；空 cell 返回当前射线到 cell 边界的退出距离，少数 cell 才返回球、四面体或盒形物体… | [doc](../../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
 
 本章学习目标：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
@@ -67,7 +66,7 @@
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
-- 整理质量：初次深读 27，二次复查 24，二次审计候选 21
+- 整理质量：初次深读 27，二次复查 25，二次审计候选 21
 
 高频辅助技术：
 
@@ -714,7 +713,7 @@ distScene 返回距离 + hue，可以把材质类别压进一个 vec2，适合�
 - 深读：[doc](../../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：3 / 教程，优先级 93
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sparse_grid_cell_exit_marching_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sparse_grid_cell_exit_marching_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、空间重复、镜像、折叠与分形距离估计、解析几何求交、SDF_Raymarching、体素_网格遍历、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -738,7 +737,7 @@ Sparse grid marching 是一个稀疏重复网格 marching 技术示例。它把�
 
 **对照阅读**
 
-#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#748 Outline #1: Voxel tunnel / live-coding 风格的体素隧道 shader、#20 Voxel Edges / 体素边缘检测 shader
+#748 Outline #1: Voxel tunnel / live-coding 风格的体素隧道 shader、#20 Voxel Edges / 体素边缘检测 shader、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景
 
 **边界与注意**
 
@@ -1004,7 +1003,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 
 **对照阅读**
 
-#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader
+#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#946 Sparse grid marching / 稀疏重复网格 marching 技术示例、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场
 
 **边界与注意**
 
@@ -1118,7 +1117,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 
 **对照阅读**
 
-#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#946 Sparse grid marching / 稀疏重复网格 marching 技术示例、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场
+#946 Sparse grid marching / 稀疏重复网格 marching 技术示例、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场
 
 **边界与注意**
 
@@ -1156,7 +1155,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 
 **对照阅读**
 
-#843 Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#946 Sparse grid marching / 稀疏重复网格 marching 技术示例、#867 Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本
+#946 Sparse grid marching / 稀疏重复网格 marching 技术示例、#843 Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#867 Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本
 
 **边界与注意**
 

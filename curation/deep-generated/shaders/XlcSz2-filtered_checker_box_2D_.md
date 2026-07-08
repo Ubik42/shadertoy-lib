@@ -103,3 +103,11 @@ vec2 ddy_uv = texCoords(ddy_pos, mid) - uv;
 - 经纬球面 UV 在极区和 seam 仍有映射问题，滤波不能解决所有畸变。
 - 只演示 checker，一般 procedural noise/图案需要各自推导滤波方式。
 - 源码为 MIT License，但描述提到参考 GPU Gems，复用文档时应保留来源说明。
+
+## 二次复查记录
+
+这个条目应放在“程序纹理过滤”章节的关键位置。它不是在讲 checker 怎么画，而是在讲 shader 里最容易被忽视的采样问题：程序图案没有硬件 mipmap，远处和斜视角如果仍然点采样，就一定会 alias。教学书里应把它作为程序纹理进入工程质量的第一课。
+
+最重要的是 ray differentials 的构造。代码并不只依赖当前像素的 `dFdx/dFdy`，而是为当前像素、右侧像素和上方像素分别构造相机射线，再把相邻射线投到当前命中点的切平面上，得到表面位置差分和 UV footprint。这个步骤直接展示 ray traced 表面如何估算“一个像素覆盖多少纹理空间”。
+
+`checkersTextureGradBox` 的教学价值在于它把 footprint 变成解析 box filter。`w` 越大，结果越接近 0.5，说明一个像素里黑白格平均掉了；`w` 越小，才保留锐利棋盘格。后续讲 grid、stripes、procedural brick、toon hatch 时都可以引用它：程序纹理函数最好从一开始就设计导数/footprint 入口。

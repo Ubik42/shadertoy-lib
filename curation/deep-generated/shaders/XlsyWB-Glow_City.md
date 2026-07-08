@@ -132,3 +132,23 @@ color = mix(fogColor, color, fog);
 - 窗户是基于世界坐标 hash 的发光格，不考虑室内空间。
 - 雾是解析指数近似，不是真正体积散射。
 - `1.0/ray` 对接近 0 的射线分量需要移植时加保护。
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“大规模程序城市与 grid DDA”这一类。它的价值不是单栋建筑细节，而是用很低的几何成本做出可延伸的夜间城市：射线只沿着经过的街区移动，每个街区即时生成建筑高度、体块、窗户、街道 glow 和 beacon。
+
+### 源码确认
+
+核心函数是 `castRay(eye, ray)`。它先用 `floor(eye.xy)` 得到当前城市 block，再用 `ri = 1.0 / ray` 和 `dis` 计算到下一个 x/y 网格边界的参数距离。循环中只检查当前 block 的建筑，没命中就用 `step(dis.xy, dis.yx)` 选择跨 x 还是跨 y。这是城市能够扩展到远景的关键。
+
+每个 block 内部不是加载模型，而是用 hash 和低频 `noise1(0.1 * block)` 生成高度，再测试三层 axis-aligned box。命中后，窗户来自 `floor(p / windowSize)` 的世界坐标量化，亮灭和颜色由 hash 控制。`streetLevel = streetColor * exp(-p.z / streetDistance)` 给楼群底部加青色地面辉光，beacon 则在命中建筑前沿路累计，给远处楼顶提供红色闪点。
+
+### 和相邻案例的区别
+
+它和 `Morning city` 都利用城市网格，但侧重点不同。`Glow City` 的建筑形体更抽象，优势在指数雾、街道辉光、beacon 和大尺度夜景氛围；`Morning city` 的优势是解析墙面、屋顶、地面纹理更细。两者一起看，可以把“城市规模遍历”和“建筑表面细节”拆成两条学习线。
+
+### 学习建议
+
+读它时建议先把 fog、street glow、beacon 暂时当成后处理层，集中看 `castRay` 的 block 遍历和三层 box slab 求交。等“射线如何穿过城市网格”清楚后，再恢复窗户、地面辉光和 beacon，理解这些局部规则如何把简单盒子城市变成夜景城市。

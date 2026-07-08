@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #757 Alien Space Jockey / 单 pass 高复杂度 SDF 电影场景 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_alien_scene_restricted） | 一个单 pass 高复杂度 SDF 电影场景。它用大量基础距离体组合出 Alien 风格驾驶舱、座椅和机械管线，通过 bounding early return 控制成本，再用雾、AO、shadow、SSS 近似、颗粒和相机动画塑造暗色科… | [doc](../../../deep-generated/shaders/mdB3Rh-Alien_Space_Jockey.md) |
 | #879 Space Race / 大型单 pass 太空赛车 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_raymarch_vehicle） | 一个大型单 pass 太空赛车 raymarch shader。它用 path() 驱动赛道和相机，用 SDF/DE 写出车体、分形赛道、隧道和发光管，并在 raymarch() 中叠加一次反射、glow trap、星空、行星和 HUD，… | [doc](../../../deep-generated/shaders/XtfGzj-Space_Race.md) |
-| #852 Glow City / 基于 grid DDA 的程序城市夜景 shader | 已深读，建议二次审计（reviewed_visual_and_code_grid_dda_glow_city_fog_windows_deep） | 一个基于 grid DDA 的程序城市夜景 shader。它让射线在 xy 街区网格中逐格前进，每个格子用 hash/noise 生成随机高度和多层盒体，命中后用世界坐标量化生成窗格；街道 glow、指数雾和随机楼顶 beacon 共同塑… | [doc](../../../deep-generated/shaders/XlsyWB-Glow_City.md) |
 
 本章学习目标：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
@@ -68,7 +67,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：初次深读 47，二次复查 43，二次审计候选 42
+- 整理质量：初次深读 47，二次复查 45，二次审计候选 42
 
 高频辅助技术：
 
@@ -1837,7 +1836,7 @@ Rainy London 是一个太空、星云或天体视觉效果。代码结构属于 
 - 深读：[doc](../../../deep-generated/shaders/XlsyWB-Glow_City.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_grid_dda_glow_city_fog_windows_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_grid_dda_glow_city_fog_windows_deep）
 - 技术标签：火焰、极光、闪电、等离子与能量线、云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、Bloom_Glow
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1861,7 +1860,7 @@ castRay(vec3 eye, vec3 ray) 是主渲染器。它先确定相机所在 grid cell
 
 **对照阅读**
 
-#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#865 Rainy London / 太空、星云或天体视觉效果、#878 Morning city / 无 SDF、无贴图的程序城市 shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
+#865 Rainy London / 太空、星云或天体视觉效果、#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#878 Morning city / 无 SDF、无贴图的程序城市 shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
 
 **边界与注意**
 
@@ -1875,7 +1874,7 @@ castRay(vec3 eye, vec3 ray) 是主渲染器。它先确定相机所在 grid cell
 - 深读：[doc](../../../deep-generated/shaders/XsBSRG-Morning_city.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_grid_polygon_city_windows_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_grid_polygon_city_windows_deep）
 - 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、抗锯齿、Bloom_Glow
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

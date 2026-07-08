@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本 | 已深读，建议二次审计（reviewed_visual_and_code_creepy_mountains_2d） | 一个很适合学习 2D 氛围剪影的样本。它不用真实体积光，而是多次缩放采样剪影场，把遮挡图案积累成逆光雾效；树、鸟和山脊都由小函数程序化生成。 | [doc](../../../deep-generated/shaders/Xlf3Rj-Creepy_Mountains.md) |
 | #987 Just snow / 纯程序多层视差降雪 shader | 已深读，建议二次审计（reviewed_visual_and_code_hash_parallax_snow_dof_deep） | 一个纯程序多层视差降雪 shader。它把屏幕切成许多随深度缩放的格子层，每层用 hash 在格子内放置随机雪片，再用层编号控制风向、下落速度、大小、亮度和虚焦程度。视觉上看似简单白点，技术上是一个完整的 2D parallax part… | [doc](../../../deep-generated/shaders/ldsGDn-Just_snow.md) |
 
 本章学习目标：学习如何用有限形状、线条、色板和后期构成明确风格。
@@ -67,7 +66,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 34，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 35，二次审计候选 26
 
 高频辅助技术：
 
@@ -413,7 +412,7 @@ Buffer A 负责完整绘制，Image 只是输出。noise、fbm 和 fbm2 生成�
 
 **对照阅读**
 
-#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader
+#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo
 
 **边界与注意**
 
@@ -691,7 +690,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 - 深读：[doc](../../../deep-generated/shaders/Xlf3Rj-Creepy_Mountains.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_creepy_mountains_2d）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_creepy_mountains_2d）
 - 技术标签：地形、山谷、沙漠与自然场景、云、雾、烟与体积积分、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、纹理采样、抗锯齿、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -715,7 +714,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 
 **对照阅读**
 
-#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#499 Toon Cloud / 纯 2D 卡通云 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#499 Toon Cloud / 纯 2D 卡通云 shader、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader
 
 **边界与注意**
 
@@ -829,7 +828,7 @@ Ohanami Stipple 是一个“程序樱花树 + 点描绘画后处理”的多 pas
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#48 up in the cloud sea / 分层插画云海 shader
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#465 Painting with Code Demo / 纯 2D 程序绘画 demo
 
 **边界与注意**
 
@@ -1586,7 +1585,7 @@ Windows 95 是一个纯 2D 程序图形 shader，用矩形 mask 组合出复古�
 
 **对照阅读**
 
-#499 Toon Cloud / 纯 2D 卡通云 shader、#784 Brush Experiment 2 / 2D 程序笔刷实验、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#716 Paper scroll / 文字、UI 或交互游戏类 shader
+#499 Toon Cloud / 纯 2D 卡通云 shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#784 Brush Experiment 2 / 2D 程序笔刷实验、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验
 
 **边界与注意**
 

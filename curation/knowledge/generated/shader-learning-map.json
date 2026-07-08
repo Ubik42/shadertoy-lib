@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T08:04:51.892Z",
+  "generated_at": "2026-07-08T08:09:19.231Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -103465,6 +103465,8 @@
         "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
         "patterns-geometry",
         "texture-media",
         "visual-composition"
@@ -115698,6 +115700,7 @@
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
+        "postprocessing",
         "patterns-geometry",
         "space-energy",
         "texture-media"
@@ -115797,19 +115800,19 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
             "chapter": "composition.large-scene-organization",
             "score": 12,
             "reason": "主分类是复杂对象/场景"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 22,
-            "reason": "文本强调风格化"
           }
         ],
         "manual_reasons": [
@@ -128765,6 +128768,7 @@
         "volumetric-clouds",
         "lighting-materials",
         "patterns-geometry",
+        "space-energy",
         "optimization-code-golf",
         "visual-composition"
       ],

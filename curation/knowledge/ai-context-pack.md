@@ -47,11 +47,11 @@ npm run taxonomy:build
 - `water-terrain-nature` (268): Water / Terrain / Nature
 - `lighting-materials` (772): Lighting / Materials
 - `path-tracing` (108): Path Tracing / Ray Tracing
-- `postprocessing` (439): Postprocess / Image Filter
-- `multi-pass-feedback` (349): Multi-pass / Feedback
+- `postprocessing` (441): Postprocess / Image Filter
+- `multi-pass-feedback` (350): Multi-pass / Feedback
 - `simulation-fluid` (233): Simulation / Fluid State
 - `patterns-geometry` (445): Patterns / Geometry / Tiling
-- `space-energy` (353): Space / Fire / Energy
+- `space-energy` (354): Space / Fire / Energy
 - `audio-sound` (225): Audio / Sound
 - `interaction-game-ui` (387): Interaction / Game / UI
 - `texture-media` (786): Texture / Media Sampling
