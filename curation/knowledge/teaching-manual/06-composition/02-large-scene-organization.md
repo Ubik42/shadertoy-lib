@@ -60,24 +60,24 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：初次深读 47，二次复查 47，二次审计候选 42
+- 整理质量：初次深读 47，二次复查 47，二次审计候选 41
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/几何生成/SDF_Raymarching | 42 |
+| 技术实现/几何生成/SDF_Raymarching | 44 |
 | 技术实现/渲染与材质/法线_阴影_AO | 36 |
 | 技术实现/运行能力/可完整预览 | 34 |
-| 技术实现/音视频与输入/纹理采样 | 31 |
 | 技术实现/运行能力/依赖外部媒体 | 31 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 26 |
-| 技术实现/渲染与材质/体积渲染 | 25 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 24 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 27 |
+| 技术实现/渲染与材质/体积渲染 | 27 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 26 |
+| 技术实现/音视频与输入/纹理采样 | 26 |
 | 技术实现/状态与模拟/多 Pass 管线 | 23 |
-| 技术实现/程序信号/Hash_随机 | 21 |
-| 技术实现/后处理/Bloom_Glow | 16 |
-| 技术实现/后处理/色调映射 | 15 |
+| 技术实现/程序信号/Hash_随机 | 22 |
+| 技术实现/状态与模拟/反馈 Buffer | 21 |
+| 技术实现/后处理/色调映射 | 19 |
 
 ## 技术簇与合并阅读
 
@@ -98,7 +98,7 @@
 
 ### 地形、山谷、沙漠与自然场景（8）
 
-合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/状态与模拟/多 Pass 管线。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -111,7 +111,7 @@
 
 ### 星空、星云、行星与宇宙尺度（4）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/后处理/Bloom_Glow、技术实现/运行能力/依赖键盘_鼠标交互。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/后处理/Bloom_Glow、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -122,7 +122,7 @@
 
 ### 云、雾、烟与体积积分（3）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/音视频与输入/纹理采样、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/音视频与输入/纹理采样、技术实现/运行能力/依赖外部媒体、技术实现/程序信号/fBM_多层噪声。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -141,7 +141,7 @@
 
 ### Shader 内应用、小游戏、GUI 与文字系统（2）
 
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/音视频与输入/键盘、技术实现/音视频与输入/鼠标。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -150,7 +150,7 @@
 
 ### Hash、随机、噪声与 fBM（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Hash_随机、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Hash_随机、技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -417,7 +417,7 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#595 Elephant / 复杂的 procedural SDF 象群场景、#29 Selfie Girl / 复杂的程序化角色 SDF shader、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#595 Elephant / 复杂的 procedural SDF 象群场景、#29 Selfie Girl / 复杂的程序化角色 SDF shader、#353 Surfer Boy / 为固定镜头精心建模的多 pass SDF 卡通人物场景
 
 **边界与注意**
 
@@ -470,7 +470,7 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：星空、星云、行星与宇宙尺度、水体与海面、地形、山谷、沙漠与自然场景、高度场追踪、体素_网格遍历、Sound Pass 合成声音、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：星空、星云、行星与宇宙尺度、水体与海面、地形、山谷、沙漠与自然场景、高度场追踪、SDF_Raymarching、体素_网格遍历、Sound Pass 合成声音、色调映射
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -493,7 +493,7 @@ Image pass 超过 1400 行，Sound pass 生成风声。场景由多个成熟模�
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#6 Rainforest / 程序化山地雨林渲染器
 
 **边界与注意**
 
@@ -531,7 +531,7 @@ Buffer A 是主渲染，Image pass 做景深后处理。mapLadyBug 用多个 ell
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#115 Greek Temple / 程序希腊神庙场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#29 Selfie Girl / 复杂的程序化角色 SDF shader
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#115 Greek Temple / 程序希腊神庙场景、#29 Selfie Girl / 复杂的程序化角色 SDF shader、#436 Green Field Diorama / 多 pass 的 stylized SDF diorama
 
 **边界与注意**
 
@@ -546,7 +546,7 @@ Buffer A 是主渲染，Image pass 做景深后处理。mapLadyBug 用多个 ell
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、鼠标、Bloom_Glow、色调映射
+- 技术标签：SDF 基元、布尔组合与 Raymarching、水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、鼠标、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4；预览 完整可预览
 
 **为什么读它**
@@ -683,7 +683,7 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#101 Tree in the wind / 全程序的风中枫树场景
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#101 Tree in the wind / 全程序的风中枫树场景、#871 Non-Euclidean world / 以 face traversal 和 portal trans...
 
 **边界与注意**
 
@@ -698,7 +698,7 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sdf_alien_scene_restricted）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、半透明、次表面散射与有机材质、SDF_Raymarching、Value_Perlin_Simplex 噪声、法线_阴影_AO、次表面散射、体积渲染
+- 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、半透明、次表面散射与有机材质、解析几何求交、SDF_Raymarching、Value_Perlin_Simplex 噪声、法线_阴影_AO、次表面散射
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -736,7 +736,7 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、色调映射、Domain Warping、Hash_随机
+- 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、色调映射、Domain Warping、fBM_多层噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -797,7 +797,7 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 
 **对照阅读**
 
-#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
 
 **边界与注意**
 
@@ -812,7 +812,7 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_eve_sdf_scene）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh
+- 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、解析几何求交、高度场追踪、SDF_Raymarching、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -835,7 +835,7 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 
 **对照阅读**
 
-#115 Greek Temple / 程序希腊神庙场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#332 Columns and Lights / 程序化地下柱廊 raymarch
+#115 Greek Temple / 程序希腊神庙场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#332 Columns and Lights / 程序化地下柱廊 raymarch
 
 **边界与注意**
 
@@ -850,7 +850,7 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_voxel_outpost_scene）
-- 技术标签：星空、星云、行星与宇宙尺度、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、体素_网格遍历、鼠标
+- 技术标签：星空、星云、行星与宇宙尺度、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样
 - Pass/Input：pass buffer 1，image 1；input texture 3，musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -964,7 +964,7 @@ I've seen... 是一个 Blade Runner 氛围的外星前哨/体素城市场景。�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_crt_screen_pipeline）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、Cubemap、键盘、鼠标、纹理采样、抗锯齿
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、键盘、鼠标、抗锯齿
 - Pass/Input：pass buffer 4，common 1，cubemap 1，image 1；input buffer 6，cubemap 2，keyboard 2，texture 2；预览 视觉可预览
 
 **为什么读它**
@@ -1002,7 +1002,7 @@ CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、2D SDF 图形、纹理采样、法线_阴影_AO
+- 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、SDF_Raymarching、2D SDF 图形、纹理采样、视频输入、抗锯齿
 - Pass/Input：pass buffer 1，image 1；input texture 3，buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -1025,7 +1025,7 @@ CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/�
 
 **对照阅读**
 
-#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#595 Elephant / 复杂的 procedural SDF 象群场景、#665 On the salt lake / 单 pass SDF 人物步行动画
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#595 Elephant / 复杂的 procedural SDF 象群场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -1040,7 +1040,7 @@ CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、键盘、纹理采样、色调映射
+- 技术标签：SDF 基元、布尔组合与 Raymarching、星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照、SDF_Raymarching、键盘、纹理采样、视频输入、抗锯齿
 - Pass/Input：pass common 1，image 1；input keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
@@ -1078,7 +1078,7 @@ Image + Common。Common 里放旋转、随机哈希、面板/太阳能板/六边
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、云、雾、烟与体积积分、解析几何求交、SDF_Raymarching、Blur_Gaussian_Bokeh、法线_阴影_AO、反射_折射_Fresnel
+- 技术标签：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、云、雾、烟与体积积分、解析几何求交、SDF_Raymarching、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1115,8 +1115,8 @@ Image + Common。Common 里放旋转、随机哈希、面板/太阳能板/六边
 - 深读：[doc](../../../deep-generated/shaders/Xllfzl-Homeward.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：地形、山谷、沙漠与自然场景、音频、鼠标、键盘与交互控制、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样、Bloom_Glow
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
+- 技术标签：地形、山谷、沙漠与自然场景、音频、鼠标、键盘与交互控制、多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪、SDF_Raymarching、Sound Pass 合成声音、纹理采样、Bloom_Glow
 - Pass/Input：pass buffer 2，common 1，image 1，sound 1；input buffer 4，texture 4，musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -1154,7 +1154,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、纹理采样、Blur_Gaussian_Bokeh、色散_RGB Shift
+- 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，musicstream 1，texture 1；预览 媒体缺失
 
 **为什么读它**
@@ -1214,7 +1214,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#230 Abstract Terrain Objects / 抽象科幻地形装置 shader、#678 Piano / 用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景、#836 You Are Here / 程序化沙发静物场景
+#230 Abstract Terrain Objects / 抽象科幻地形装置 shader、#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#678 Piano / 用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景、#836 You Are Here / 程序化沙发静物场景
 
 **边界与注意**
 
@@ -1228,7 +1228,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow、色调映射
+- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、抗锯齿、Bloom_Glow、色调映射、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1251,7 +1251,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#115 Greek Temple / 程序希腊神庙场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#678 Piano / 用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景
+#230 Abstract Terrain Objects / 抽象科幻地形装置 shader、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市
 
 **边界与注意**
 
@@ -1265,7 +1265,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow、法线_阴影_AO、体积渲染
+- 技术标签：地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、Bloom_Glow、色调映射、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 2，musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -1288,7 +1288,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -1302,7 +1302,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、SDF_Raymarching、鼠标、Voronoi_Cellular、法线_阴影_AO、体积渲染
+- 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、Hash_随机、Voronoi_Cellular
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 6；预览 完整可预览
 
 **为什么读它**
@@ -1340,7 +1340,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：地形、山谷、沙漠与自然场景、SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 技术标签：地形、山谷、沙漠与自然场景、SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、视频输入、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -1401,7 +1401,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **对照阅读**
 
-#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#524 The Popular Shader / demoscene 风格的机器人舞台 shader、#836 You Are Here / 程序化沙发静物场景
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#208 Tokyo / 雨夜东京街景 shader、#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#230 Abstract Terrain Objects / 抽象科幻地形装置 shader
 
 **边界与注意**
 
@@ -1439,7 +1439,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **对照阅读**
 
-#595 Elephant / 复杂的 procedural SDF 象群场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#836 You Are Here / 程序化沙发静物场景、#115 Greek Temple / 程序希腊神庙场景
+#595 Elephant / 复杂的 procedural SDF 象群场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#115 Greek Temple / 程序希腊神庙场景、#101 Tree in the wind / 全程序的风中枫树场景
 
 **边界与注意**
 
@@ -1454,7 +1454,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：4 / 案例，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、Cubemap、Hash_随机、法线_阴影_AO、反射_折射_Fresnel
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、体素_网格遍历、Cubemap、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
 **为什么读它**
@@ -1477,7 +1477,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **对照阅读**
 
-#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#726 ValleyRace / 面向速度感的多 pass 程序场景、#836 You Are Here / 程序化沙发静物场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
+#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#726 ValleyRace / 面向速度感的多 pass 程序场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市
 
 **边界与注意**
 
@@ -1591,7 +1591,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **对照阅读**
 
-#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#537 Industrial Complex / 重复工业走廊 raymarch 场景
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#537 Industrial Complex / 重复工业走廊 raymarch 场景、#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader
 
 **边界与注意**
 
@@ -1605,7 +1605,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 3，texture 3；预览 完整可预览
 
 **为什么读它**
@@ -1665,7 +1665,7 @@ Buffer A 负责真正的 raymarch。distfunc 先按 z 轴扭曲坐标，把平�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#436 Green Field Diorama / 多 pass 的 stylized SDF diorama、#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#836 You Are Here / 程序化沙发静物场景
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#436 Green Field Diorama / 多 pass 的 stylized SDF diorama、#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...
 
 **边界与注意**
 
@@ -1830,7 +1830,7 @@ Rainy London 是一个太空、星云或天体视觉效果。代码结构属于 
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_grid_dda_glow_city_fog_windows_deep）
-- 技术标签：火焰、极光、闪电、等离子与能量线、云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、Bloom_Glow
+- 技术标签：火焰、极光、闪电、等离子与能量线、云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、体素_网格遍历、Bloom_Glow、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1868,7 +1868,7 @@ castRay(vec3 eye, vec3 ray) 是主渲染器。它先确定相机所在 grid cell
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：4 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_grid_polygon_city_windows_deep）
-- 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、抗锯齿、Bloom_Glow
+- 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、体素_网格遍历、抗锯齿、Bloom_Glow、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

@@ -68,16 +68,16 @@
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 9 |
 | 技术实现/几何生成/SDF_Raymarching | 6 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 4 |
 | 技术实现/音视频与输入/鼠标 | 4 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 4 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 3 |
 | 技术实现/后处理/Bloom_Glow | 3 |
+| 技术实现/几何生成/曲线_线段距离 | 3 |
 | 技术实现/程序信号/分形_空间折叠 | 2 |
 | 技术实现/后处理/抗锯齿 | 2 |
-| 技术实现/几何生成/曲线_线段距离 | 2 |
-| 技术实现/音视频与输入/纹理采样 | 2 |
+| 技术实现/渲染与材质/法线_阴影_AO | 2 |
 | 技术实现/状态与模拟/反馈 Buffer | 2 |
-| 技术实现/程序信号/fBM_多层噪声 | 1 |
+| 技术实现/状态与模拟/粒子系统 | 2 |
 
 ## 技术簇与合并阅读
 
@@ -112,7 +112,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：1 / 教程，优先级 99
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Bloom_Glow、分形_空间折叠、可完整预览、多 Pass 管线
+- 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Bloom_Glow、分形_空间折叠、法线_阴影_AO、可完整预览、多 Pass 管线
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -172,7 +172,7 @@
 
 **对照阅读**
 
-#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader、#951 Sphere mappings / 球面 UV/投影方案对比 shader、#9 Shader Art Coding Introduction / shader art 入门型发光图案、#165 [SIG2014] - Total Noob / 极坐标入门 shader
+#951 Sphere mappings / 球面 UV/投影方案对比 shader、#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader、#9 Shader Art Coding Introduction / shader art 入门型发光图案、#165 [SIG2014] - Total Noob / 极坐标入门 shader
 
 **边界与注意**
 
@@ -187,7 +187,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：1 / 教程，优先级 98
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、分形_空间折叠、可完整预览、粒子系统
+- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -210,7 +210,7 @@
 
 **对照阅读**
 
-#9 Shader Art Coding Introduction / shader art 入门型发光图案、#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集、#951 Sphere mappings / 球面 UV/投影方案对比 shader、#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader
+#9 Shader Art Coding Introduction / shader art 入门型发光图案、#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集、#165 [SIG2014] - Total Noob / 极坐标入门 shader、#951 Sphere mappings / 球面 UV/投影方案对比 shader
 
 **边界与注意**
 
@@ -225,7 +225,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：2 / 参考，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、鼠标、可完整预览、依赖键盘_鼠标交互
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、鼠标、可完整预览、依赖键盘_鼠标交互、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -338,7 +338,7 @@ atan + length 是做环形 UI、雷达、色相环的基本模板。；角度归
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：2 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sphere_uv_projection_study_deep）
-- 技术标签：相机射线与解析几何求交、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、Cubemap、鼠标、纹理采样、Blur_Gaussian_Bokeh、可完整预览
+- 技术标签：相机射线与解析几何求交、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、Cubemap、鼠标、Blur_Gaussian_Bokeh、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

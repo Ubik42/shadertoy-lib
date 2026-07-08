@@ -68,16 +68,16 @@
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 45 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 44 |
-| 技术实现/程序信号/Hash_随机 | 35 |
-| 技术实现/程序信号/fBM_多层噪声 | 30 |
-| 技术实现/渲染与材质/法线_阴影_AO | 22 |
-| 技术实现/音视频与输入/纹理采样 | 16 |
+| 技术实现/程序信号/Hash_随机 | 38 |
+| 技术实现/程序信号/fBM_多层噪声 | 33 |
+| 技术实现/渲染与材质/法线_阴影_AO | 24 |
+| 技术实现/几何生成/SDF_Raymarching | 19 |
+| 技术实现/渲染与材质/体积渲染 | 18 |
 | 技术实现/程序信号/Voronoi_Cellular | 15 |
-| 技术实现/几何生成/SDF_Raymarching | 15 |
-| 技术实现/渲染与材质/体积渲染 | 15 |
 | 技术实现/程序信号/Domain Warping | 14 |
 | 技术实现/运行能力/依赖外部媒体 | 13 |
-| 技术实现/程序信号/分形_空间折叠 | 9 |
+| 技术实现/音视频与输入/纹理采样 | 12 |
+| 技术实现/后处理/抗锯齿 | 11 |
 
 ## 技术簇与合并阅读
 
@@ -132,7 +132,7 @@
 
 ### 火焰、极光、闪电、等离子与能量线（3）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/音视频与输入/纹理采样。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/体积渲染。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -161,7 +161,7 @@
 
 ### 云、雾、烟与体积积分（2）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/体积渲染。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -177,7 +177,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 参考，优先级 97
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、纹理、Cubemap、视频与外部媒体、音乐 FFT、Sound Pass 合成声音、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、依赖音频
+- 技术标签：读 ShaderToy 工程、拆函数与调试、纹理、Cubemap、视频与外部媒体、Sound Pass 合成声音、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、路径追踪、依赖音频
 - Pass/Input：pass common 1，image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -200,7 +200,7 @@
 
 **对照阅读**
 
-#653 Swirly Thing / Curl noise 纹理流动 shader、#210 Hash Functions for GPU Rendering / GPU hash 函数论文配套可视化 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader
+#653 Swirly Thing / Curl noise 纹理流动 shader、#210 Hash Functions for GPU Rendering / GPU hash 函数论文配套可视化 shader、#681 Blocks / 纹理化二维 Voronoi 方块 shader、#974 Noise Holes / 把 simplex noise 转成“彩色纸层洞”的 2D s...
 
 **边界与注意**
 
@@ -214,7 +214,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 参考，优先级 97
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：读 ShaderToy 工程、拆函数与调试、Hash_随机、Value_Perlin_Simplex 噪声、路径追踪、可完整预览、粒子系统
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -252,7 +252,7 @@ Common 文件实现和列出大量 GPU hash/RNG：hashwithoutsine*、pcg3d/pcg4d
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 97
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：相机射线与解析几何求交、解析几何求交、曲线_线段距离、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：相机射线与解析几何求交、解析几何求交、曲线_线段距离、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -289,7 +289,7 @@ Common 文件实现和列出大量 GPU hash/RNG：hashwithoutsine*、pcg3d/pcg4d
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 教程，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：法线、阴影、AO 与基础光照、Domain Warping、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、反馈 Buffer、流体模拟
+- 技术标签：法线、阴影、AO 与基础光照、高度场追踪、Domain Warping、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -312,7 +312,7 @@ Common 文件实现和列出大量 GPU hash/RNG：hashwithoutsine*、pcg3d/pcg4d
 
 **对照阅读**
 
-#117 Warping - procedural 1 / 经典二维域扭曲纹理、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例
+#117 Warping - procedural 1 / 经典二维域扭曲纹理、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#428 Analytic Normals 3D / 3D value noise 解析法线教学 shader、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质
 
 **边界与注意**
 
@@ -327,7 +327,7 @@ Common 文件实现和列出大量 GPU hash/RNG：hashwithoutsine*、pcg3d/pcg4d
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 教程，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：法线、阴影、AO 与基础光照、Domain Warping、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、反馈 Buffer、流体模拟
+- 技术标签：法线、阴影、AO 与基础光照、高度场追踪、Domain Warping、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、反馈 Buffer
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -426,7 +426,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 
 **对照阅读**
 
-#311 1D, 2D & 3D Value Noise / value noise 教学 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#448 Spherical voronoi / 球面 Voronoi 分布算法可视化、#94 Base warp fBM / domain-warped fBM 基础纹理
+#311 1D, 2D & 3D Value Noise / value noise 教学 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#94 Base warp fBM / domain-warped fBM 基础纹理、#448 Spherical voronoi / 球面 Voronoi 分布算法可视化
 
 **边界与注意**
 
@@ -441,7 +441,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、云、雾、烟与体积积分、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
+- 技术标签：读 ShaderToy 工程、拆函数与调试、云、雾、烟与体积积分、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -479,7 +479,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：4 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、fBM_多层噪声、Value_Perlin_Simplex 噪声、Voronoi_Cellular
+- 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1；预览 完整可预览
 
 **为什么读它**
@@ -593,7 +593,7 @@ Common 是核心，包含 tileable 版本的 gradientNoise、worleyNoise、perli
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、Domain Warping、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
+- 技术标签：读 ShaderToy 工程、拆函数与调试、曲线_线段距离、Domain Warping、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -631,7 +631,7 @@ Gradient noise 的核心不是随机值，而是格点随机方向与局部位�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit_noise_reference）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、Domain Warping、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：读 ShaderToy 工程、拆函数与调试、Domain Warping、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -669,7 +669,7 @@ MIT 许可的 3D simplex noise 教学 shader。它完整实现 random3、skew/un
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览、依赖外部媒体
+- 技术标签：2D 形状函数、mask 与抗锯齿、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -692,7 +692,7 @@ MIT 许可的 3D simplex noise 教学 shader。它完整实现 random3、skew/un
 
 **对照阅读**
 
-#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#906 Voronoi - smooth / smooth Voronoi 教学 shader
+#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader、#974 Noise Holes / 把 simplex noise 转成“彩色纸层洞”的 2D s...、#106 Digital Brain / Voronoi 科技网络纹理、#681 Blocks / 纹理化二维 Voronoi 方块 shader
 
 **边界与注意**
 
@@ -707,7 +707,7 @@ MIT 许可的 3D simplex noise 教学 shader。它完整实现 random3、skew/un
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、纹理采样、Domain Warping、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、依赖外部媒体
+- 技术标签：坐标系统、时间驱动与调色、SDF_Raymarching、纹理采样、Domain Warping、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -730,7 +730,7 @@ fbm(p + fbm(p + fbm(p))) 是生成柔软有机纹理的经典结构。；噪声�
 
 **对照阅读**
 
-#431 Noise Lab (3D) / 3D noise lab 教学 shader、#25 2D Clouds / 轻量 2D 程序云 shader、#68 Noise animation - Electric / 二维电场噪声动画、#826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader
+#431 Noise Lab (3D) / 3D noise lab 教学 shader、#25 2D Clouds / 轻量 2D 程序云 shader、#68 Noise animation - Electric / 二维电场噪声动画、#279 Noise animation - Lava / 基于 flow noise 的二维熔岩动画
 
 **边界与注意**
 
@@ -782,7 +782,7 @@ fbm(p + fbm(p + fbm(p))) 是生成柔软有机纹理的经典结构。；噪声�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_simplex_noise_2d）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿、抗锯齿、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿、视频输入、抗锯齿、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -919,7 +919,7 @@ Visualizing Curl Noise 是一个“curl 场驱动坐标反馈”的视觉化样�
 
 **对照阅读**
 
-#741 Noise Flow Lines / 二维噪声流线实时近似方案、#653 Swirly Thing / Curl noise 纹理流动 shader、#41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡
+#741 Noise Flow Lines / 二维噪声流线实时近似方案、#653 Swirly Thing / Curl noise 纹理流动 shader、#41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#279 Noise animation - Lava / 基于 flow noise 的二维熔岩动画
 
 **边界与注意**
 
@@ -934,7 +934,7 @@ Visualizing Curl Noise 是一个“curl 场驱动坐标反馈”的视觉化样�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_triangle_noise_distribution_deep）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：读 ShaderToy 工程、拆函数与调试、抗锯齿、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1010,7 +1010,7 @@ Voronoi 的本质是“遍历邻域特征点并聚合距离”。；把 min 换�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 教程，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：火焰、极光、闪电、等离子与能量线、流体、粒子、反应扩散与元胞自动机、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
+- 技术标签：火焰、极光、闪电、等离子与能量线、流体、粒子、反应扩散与元胞自动机、SDF_Raymarching、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1033,7 +1033,7 @@ Voronoi 的本质是“遍历邻域特征点并聚合距离”。；把 min 换�
 
 **对照阅读**
 
-#431 Noise Lab (3D) / 3D noise lab 教学 shader、#68 Noise animation - Electric / 二维电场噪声动画、#106 Digital Brain / Voronoi 科技网络纹理、#653 Swirly Thing / Curl noise 纹理流动 shader
+#68 Noise animation - Electric / 二维电场噪声动画、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#106 Digital Brain / Voronoi 科技网络纹理、#653 Swirly Thing / Curl noise 纹理流动 shader
 
 **边界与注意**
 
@@ -1048,7 +1048,7 @@ Voronoi 的本质是“遍历邻域特征点并聚合距离”。；把 min 换�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：火焰、极光、闪电、等离子与能量线、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、纹理采样、Domain Warping、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：火焰、极光、闪电、等离子与能量线、空间重复、镜像、折叠与分形距离估计、曲线_线段距离、SDF_Raymarching、纹理采样、抗锯齿、Domain Warping、fBM_多层噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1124,7 +1124,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_voronoi_metrics_restricted_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1185,7 +1185,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 
 **对照阅读**
 
-#106 Digital Brain / Voronoi 科技网络纹理、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#974 Noise Holes / 把 simplex noise 转成“彩色纸层洞”的 2D s...
+#106 Digital Brain / Voronoi 科技网络纹理、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#974 Noise Holes / 把 simplex noise 转成“彩色纸层洞”的 2D s...、#68 Noise animation - Electric / 二维电场噪声动画
 
 **边界与注意**
 
@@ -1275,7 +1275,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_noise_flow_lines_feedback）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机、2D 形状函数、mask 与抗锯齿、曲线_线段距离、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机、2D 形状函数、mask 与抗锯齿、曲线_线段距离、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -1313,7 +1313,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、纹理采样、分形_空间折叠、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览、依赖外部媒体
+- 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、纹理采样、fBM_多层噪声、分形_空间折叠、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1336,7 +1336,7 @@ nearest2；nearest1 的 Voronoi 差值适合画细胞边和电路线。；高频
 
 **对照阅读**
 
-#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader、#474 Fractal Tiling / 六层随机 cell tiling、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#431 Noise Lab (3D) / 3D noise lab 教学 shader
+#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader、#474 Fractal Tiling / 六层随机 cell tiling、#68 Noise animation - Electric / 二维电场噪声动画、#681 Blocks / 纹理化二维 Voronoi 方块 shader
 
 **边界与注意**
 
@@ -1374,7 +1374,7 @@ nearest2；nearest1 的 Voronoi 差值适合画细胞边和电路线。；高频
 
 **对照阅读**
 
-#826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader、#671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono...、#283 Noise - value - 3D / MIT 许可的 3D value noise 教程 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader
+#826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader、#671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono...、#428 Analytic Normals 3D / 3D value noise 解析法线教学 shader、#283 Noise - value - 3D / MIT 许可的 3D value noise 教程 shader
 
 **边界与注意**
 
@@ -1389,7 +1389,7 @@ nearest2；nearest1 的 Voronoi 差值适合画细胞边和电路线。；高频
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_texture_input_cc_by_nc_sa_component）
-- 技术标签：流体、粒子、反应扩散与元胞自动机、纹理、Cubemap、视频与外部媒体、纹理采样、Value_Perlin_Simplex 噪声、可完整预览、依赖外部媒体、反馈 Buffer、流体模拟
+- 技术标签：流体、粒子、反应扩散与元胞自动机、纹理、Cubemap、视频与外部媒体、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**
@@ -1412,7 +1412,7 @@ Curl noise 纹理流动 shader。它用 simplex noise 构造势函数，通过�
 
 **对照阅读**
 
-#453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle...、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#741 Noise Flow Lines / 二维噪声流线实时近似方案、#279 Noise animation - Lava / 基于 flow noise 的二维熔岩动画
+#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle...、#279 Noise animation - Lava / 基于 flow noise 的二维熔岩动画、#741 Noise Flow Lines / 二维噪声流线实时近似方案
 
 **边界与注意**
 
@@ -1450,7 +1450,7 @@ Voronoi 函数可以同时返回距离、cell id、局部 uv 和邻近距离差�
 
 **对照阅读**
 
-#974 Noise Holes / 把 simplex noise 转成“彩色纸层洞”的 2D s...、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质、#106 Digital Brain / Voronoi 科技网络纹理
+#974 Noise Holes / 把 simplex noise 转成“彩色纸层洞”的 2D s...、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#106 Digital Brain / Voronoi 科技网络纹理、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质
 
 **边界与注意**
 
@@ -1465,7 +1465,7 @@ Voronoi 函数可以同时返回距离、cell id、局部 uv 和邻近距离差�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_soap_bubbles_sound）
-- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、Blur_Gaussian_Bokeh、Hash_随机
+- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、Sound Pass 合成声音、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1526,7 +1526,7 @@ Image pass 的核心是 Cells(p, move, numCells, count, blur)。它在当前网�
 
 **对照阅读**
 
-#453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle...、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#68 Noise animation - Electric / 二维电场噪声动画
+#453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle...、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#68 Noise animation - Electric / 二维电场噪声动画、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例
 
 **边界与注意**
 
@@ -1617,7 +1617,7 @@ Rorschach test 是一个镜像阈值噪声生成墨迹图案的 shader。它用 
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_3d_noise_flythrough_cc_by_nc_sa_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、纹理采样、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1640,7 +1640,7 @@ Rorschach test 是一个镜像阈值噪声生成墨迹图案的 shader。它用 
 
 **对照阅读**
 
-#448 Spherical voronoi / 球面 Voronoi 分布算法可视化、#671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono...、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#94 Base warp fBM / domain-warped fBM 基础纹理
+#448 Spherical voronoi / 球面 Voronoi 分布算法可视化、#671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono...、#428 Analytic Normals 3D / 3D value noise 解析法线教学 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader
 
 **边界与注意**
 
@@ -1716,7 +1716,7 @@ Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader�
 
 **对照阅读**
 
-#681 Blocks / 纹理化二维 Voronoi 方块 shader、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
+#681 Blocks / 纹理化二维 Voronoi 方块 shader、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#106 Digital Brain / Voronoi 科技网络纹理
 
 **边界与注意**
 
@@ -1731,7 +1731,7 @@ Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 87
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、坐标系统、时间驱动与调色、纹理采样、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 技术标签：云、雾、烟与体积积分、坐标系统、时间驱动与调色、SDF_Raymarching、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1769,7 +1769,7 @@ Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_worley_snow_slope_moon_deep）
-- 技术标签：地形、山谷、沙漠与自然场景、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、色调映射、fBM_多层噪声、Hash_随机
+- 技术标签：地形、山谷、沙漠与自然场景、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1845,7 +1845,7 @@ Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 案例，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、CRT_Glitch_扫描线、Domain Warping、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel、体积渲染
+- 技术标签：2D 形状函数、mask 与抗锯齿、CRT_Glitch_扫描线、Domain Warping、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

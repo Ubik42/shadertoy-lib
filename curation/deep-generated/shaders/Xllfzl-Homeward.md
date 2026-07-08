@@ -7,7 +7,7 @@ author: Dave_Hoskins
 source_url: https://www.shadertoy.com/view/Xllfzl
 local_folder: assets/love-top-1000/000235-Xllfzl-Homeward
 render_sample: artifacts/render-samples/Xllfzl-Homeward.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ Sound pass 还用声道合成风声和鸟叫，`Tract`/`crow` 一类函数让声
 - 资源判断：没有模型资源；岩壁/噪声 texture 是材质辅助。Image ch2 声明了外部 musicstream，但源码未采样 `iChannel2`；画面真正依赖 Buffer A/B、纹理和程序动画。声音支持应优先渲染内置 Sound pass，而不是等待外部音频流。
 - 当前预览问题：静帧能说明飞鸟与峡谷构图，但无法覆盖镜头路径、拍翼节奏、地面投影变化和 sound pass。
 - 后续排查动作：导出 3 个时间点的峡谷/飞鸟/合成图，并生成 sound pass WAV；知识库拆“单像素动画状态缓存”“分 pass 主体投影融合”“SDF 飞鸟剪影 + 程序音效”三个条目。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：这条应作为多 pass 电影化自然场景、SDF 飞鸟剪影和内置程序声音的综合案例。它确实属于音频相关条目，但音频来源是 Sound pass 合成风声/鸟叫，不是外部 musicstream 驱动画面。
+- 技术定位：Buffer A 把相机、太阳、飞鸟位置/朝向/拍翼/头部倾斜缓存到单像素状态；Buffer B 渲染峡谷高度场、云、岩壁材质、远雾和鸟投影；Image pass 用 `featherBox`、`featherTailBox`、`marchScene` 补飞鸟 SDF 并叠加 lens flare；Sound pass 用 `Tract()` 和 `crow()` 合成主题声音。
+- 运行依赖判断：没有模型资源；视觉依赖 texture、Buffer A/B 状态和程序动画。外部 musicstream 未被源码采样，缺失只影响页面环境音乐；Sound pass 可独立生成本地音频样本。源码标注 CC BY-NC-SA，复用需保留非商业和相同方式共享限制。
+- 学习拆解建议：先可视化 Buffer A 的状态 texel，再分别导出 Buffer B 峡谷、Image 飞鸟覆盖和最终合成；同时生成一小段 sound pass WAV，把“画面主体运动”和“声音语义补足”作为独立教学小节。

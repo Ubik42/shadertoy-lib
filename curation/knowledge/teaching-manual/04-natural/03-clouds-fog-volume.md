@@ -69,15 +69,15 @@
 | 技术实现/渲染与材质/体积渲染 | 49 |
 | 技术实现/运行能力/可完整预览 | 44 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 40 |
-| 技术实现/几何生成/SDF_Raymarching | 38 |
-| 技术实现/渲染与材质/法线_阴影_AO | 30 |
-| 技术实现/运行能力/依赖 Volume 资源 | 30 |
+| 技术实现/几何生成/SDF_Raymarching | 39 |
+| 技术实现/运行能力/依赖 Volume 资源 | 34 |
+| 技术实现/渲染与材质/法线_阴影_AO | 33 |
+| 技术实现/程序信号/fBM_多层噪声 | 30 |
 | 技术实现/运行能力/依赖外部媒体 | 30 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 27 |
-| 技术实现/程序信号/fBM_多层噪声 | 26 |
 | 技术实现/音视频与输入/鼠标 | 26 |
-| 技术实现/程序信号/Hash_随机 | 14 |
+| 技术实现/程序信号/Hash_随机 | 17 |
 
 ## 技术簇与合并阅读
 
@@ -122,7 +122,7 @@
 
 ### 水体与海面（4）
 
-合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/渲染与材质/反射_折射_Fresnel、技术实现/渲染与材质/体积渲染、技术实现/音视频与输入/鼠标。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
+合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/反射_折射_Fresnel、技术实现/渲染与材质/体积渲染。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -182,7 +182,7 @@
 
 ### 空间重复、镜像、折叠与分形距离估计（2）
 
-合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
+合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -191,7 +191,7 @@
 
 ### 大型场景组织、材质 ID、模块化与镜头（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -245,7 +245,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 教程，优先级 97
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_volumetric_cloud_runtime）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、体素_网格遍历、麦克风_摄像头、鼠标、纹理采样
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、麦克风_摄像头、鼠标、纹理采样、抗锯齿
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 7，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -283,7 +283,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 教程，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：法线、阴影、AO 与基础光照、读 ShaderToy 工程、拆函数与调试、解析几何求交、SDF_Raymarching、纹理采样、色调映射、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 技术标签：法线、阴影、AO 与基础光照、读 ShaderToy 工程、拆函数与调试、解析几何求交、曲线_线段距离、SDF_Raymarching、纹理采样、抗锯齿、色调映射
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -306,7 +306,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 
 **对照阅读**
 
-#495 Above the clouds / 经典体积云海 shader、#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#807 Equi-Angular Sampling / 参与介质重要性采样教学 shader、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区
+#495 Above the clouds / 经典体积云海 shader、#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区、#583 Horizon Clouds / 地平线体积云 raymarch shader
 
 **边界与注意**
 
@@ -610,7 +610,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 
 **对照阅读**
 
-#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例
+#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例
 
 **边界与注意**
 
@@ -624,7 +624,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：2 / 教程，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、依赖 Volume 资源
+- 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、依赖 Volume 资源、时间累积
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -684,7 +684,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 
 **对照阅读**
 
-#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#164 jetstream / 圆柱壳体积云隧道 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#889 Sky001 / 单 pass 体积云入门 shader
+#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#164 jetstream / 圆柱壳体积云隧道 shader、#889 Sky001 / 单 pass 体积云入门 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader
 
 **边界与注意**
 
@@ -722,7 +722,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 
 **对照阅读**
 
-#495 Above the clouds / 经典体积云海 shader、#583 Horizon Clouds / 地平线体积云 raymarch shader、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区、#445 Photoreal Clouds / 用随机路径追踪思路渲染云体多次散射的 shader
+#495 Above the clouds / 经典体积云海 shader、#583 Horizon Clouds / 地平线体积云 raymarch shader、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader
 
 **边界与注意**
 
@@ -737,7 +737,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照、Bloom_Glow、法线_阴影_AO、体积渲染、可完整预览
+- 技术标签：星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照、Bloom_Glow、法线_阴影_AO、体积渲染、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -775,7 +775,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：星空、星云、行星与宇宙尺度、鼠标、Bloom_Glow、法线_阴影_AO、体积渲染、可完整预览、依赖键盘_鼠标交互、依赖 Volume 资源
+- 技术标签：星空、星云、行星与宇宙尺度、鼠标、Bloom_Glow、色调映射、法线_阴影_AO、体积渲染、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -798,7 +798,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 
 **对照阅读**
 
-#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#275 The sun, the sky and the clouds / 天空现象混合实验 shader、#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader
+#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#275 The sun, the sky and the clouds / 天空现象混合实验 shader
 
 **边界与注意**
 
@@ -836,7 +836,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 
 **对照阅读**
 
-#807 Equi-Angular Sampling / 参与介质重要性采样教学 shader、#243 attic / 阁楼体积光场景 shader、#707 Real time PBR Volumetric Clouds / 实时体积云学习案例、#245 textured ellipsoids / 当前截图是渐变天空中的一团柔软灰白椭球云状物
+#243 attic / 阁楼体积光场景 shader、#807 Equi-Angular Sampling / 参与介质重要性采样教学 shader、#707 Real time PBR Volumetric Clouds / 实时体积云学习案例、#889 Sky001 / 单 pass 体积云入门 shader
 
 **边界与注意**
 
@@ -889,7 +889,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_textureless_overcast_clouds）
-- 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、SDF_Raymarching、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、次表面散射、体积渲染
+- 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、SDF_Raymarching、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、PBR_BRDF、次表面散射
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -950,7 +950,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 
 **对照阅读**
 
-#532 STARRY NIGHT / 月光星空体积云 shader、#662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader
+#532 STARRY NIGHT / 月光星空体积云 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#495 Above the clouds / 经典体积云海 shader
 
 **边界与注意**
 
@@ -1025,7 +1025,7 @@ d<阈值 后再积累密度，比全程固定步长积分更便宜。；用 pos+
 
 **对照阅读**
 
-#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#532 STARRY NIGHT / 月光星空体积云 shader、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现
+#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#532 STARRY NIGHT / 月光星空体积云 shader、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现
 
 **边界与注意**
 
@@ -1078,7 +1078,7 @@ d<阈值 后再积累密度，比全程固定步长积分更便宜。；用 pos+
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3）
-- 技术标签：水体与海面、火焰、极光、闪电、等离子与能量线、鼠标、音乐 FFT、纹理采样、色调映射、fBM_多层噪声、分形_空间折叠
+- 技术标签：水体与海面、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、色调映射、fBM_多层噪声
 - Pass/Input：pass image 1；input musicstream 1，texture 1；预览 媒体缺失
 
 **为什么读它**
@@ -1101,7 +1101,7 @@ d<阈值 后再积累密度，比全程固定步长积分更便宜。；用 pos+
 
 **对照阅读**
 
-#612 Postcard / 动态云层明信片风景、#275 The sun, the sky and the clouds / 天空现象混合实验 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#889 Sky001 / 单 pass 体积云入门 shader
+#612 Postcard / 动态云层明信片风景、#275 The sun, the sky and the clouds / 天空现象混合实验 shader、#889 Sky001 / 单 pass 体积云入门 shader、#164 jetstream / 圆柱壳体积云隧道 shader
 
 **边界与注意**
 
@@ -1115,7 +1115,7 @@ d<阈值 后再积累密度，比全程固定步长积分更便宜。；用 pos+
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、Voronoi_Cellular
+- 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、鼠标、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1153,7 +1153,7 @@ d<阈值 后再积累密度，比全程固定步长积分更便宜。；用 pos+
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_nox_cloud_tunnel）
-- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM、星空、星云、行星与宇宙尺度、SDF_Raymarching、Bloom_Glow、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM、星空、星云、行星与宇宙尺度、SDF_Raymarching、Bloom_Glow、色调映射、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1176,7 +1176,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 
 **对照阅读**
 
-#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#495 Above the clouds / 经典体积云海 shader
+#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#284 [SH17A] Tiny Clouds / 极短体积云 shader
 
 **边界与注意**
 
@@ -1191,7 +1191,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 进阶，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、鼠标、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、依赖键盘_鼠标交互
+- 技术标签：空间重复、镜像、折叠与分形距离估计、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、鼠标、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1267,7 +1267,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
+- 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、抗锯齿、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1305,7 +1305,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 参考，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：水体与海面、星空、星云、行星与宇宙尺度、反射、折射、Fresnel 与玻璃/水/晶体、鼠标、纹理采样、反射_折射_Fresnel、体积渲染、可完整预览
+- 技术标签：水体与海面、星空、星云、行星与宇宙尺度、反射、折射、Fresnel 与玻璃/水/晶体、鼠标、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1343,7 +1343,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
-- 技术标签：水体与海面、地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、高度场追踪、SDF_Raymarching、麦克风_摄像头、鼠标、纹理采样
+- 技术标签：水体与海面、地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、麦克风_摄像头、鼠标、纹理采样、抗锯齿
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1480,7 +1480,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 
 **对照阅读**
 
-#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#796 hypertexture - trabeculum 2 / 纯程序 hypertexture 体积 shader、#889 Sky001 / 单 pass 体积云入门 shader、#633 Single Scattering / 均匀介质单次散射教学 shader
+#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#243 attic / 阁楼体积光场景 shader、#796 hypertexture - trabeculum 2 / 纯程序 hypertexture 体积 shader、#889 Sky001 / 单 pass 体积云入门 shader
 
 **边界与注意**
 
@@ -1669,7 +1669,7 @@ Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一
 
 **对照阅读**
 
-#889 Sky001 / 单 pass 体积云入门 shader、#164 jetstream / 圆柱壳体积云隧道 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#386 Chill Smoke Orb / 短小的单 pass 体积烟雾球
+#889 Sky001 / 单 pass 体积云入门 shader、#164 jetstream / 圆柱壳体积云隧道 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现
 
 **边界与注意**
 
@@ -1684,7 +1684,7 @@ Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、纹理采样、Blur_Gaussian_Bokeh、fBM_多层噪声、Hash_随机、反射_折射_Fresnel
+- 技术标签：火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、纹理采样、Blur_Gaussian_Bokeh、fBM_多层噪声、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1707,7 +1707,7 @@ Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一
 
 **对照阅读**
 
-#707 Real time PBR Volumetric Clouds / 实时体积云学习案例、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#495 Above the clouds / 经典体积云海 shader、#219 Storm / 基于体积 raymarch 的风暴云 shader
+#707 Real time PBR Volumetric Clouds / 实时体积云学习案例、#495 Above the clouds / 经典体积云海 shader、#219 Storm / 基于体积 raymarch 的风暴云 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本
 
 **边界与注意**
 
@@ -1722,7 +1722,7 @@ Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染、可完整预览
+- 技术标签：Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1797,7 +1797,7 @@ Fur Distance Field 是一个 SDF 表面毛发壳 shader。它先 raymarch 一个
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM、音乐 FFT、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
+- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM、音乐 FFT、Sound Pass 合成声音、纹理采样、视频输入、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input musicstream 1，texture 1；预览 媒体缺失
 
 **为什么读它**
@@ -1820,7 +1820,7 @@ Fur Distance Field 是一个 SDF 表面毛发壳 shader。它先 raymarch 一个
 
 **对照阅读**
 
-#1000 Nox / 单 pass 短代码月夜云雾 shader、#386 Chill Smoke Orb / 短小的单 pass 体积烟雾球、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#495 Above the clouds / 经典体积云海 shader
+#1000 Nox / 单 pass 短代码月夜云雾 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#495 Above the clouds / 经典体积云海 shader、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现
 
 **边界与注意**
 
@@ -1911,7 +1911,7 @@ Fur Distance Field 是一个 SDF 表面毛发壳 shader。它先 raymarch 一个
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 案例，优先级 87
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：大型场景组织、材质 ID、模块化与镜头、Hash、随机、噪声与 fBM、SDF_Raymarching、Sound Pass 合成声音、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声、反射_折射_Fresnel
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、Hash、随机、噪声与 fBM、SDF_Raymarching、Sound Pass 合成声音、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1972,7 +1972,7 @@ Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿�
 
 **对照阅读**
 
-#807 Equi-Angular Sampling / 参与介质重要性采样教学 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#612 Postcard / 动态云层明信片风景、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本
+#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#612 Postcard / 动态云层明信片风景、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#807 Equi-Angular Sampling / 参与介质重要性采样教学 shader
 
 **边界与注意**
 
@@ -1987,7 +1987,7 @@ Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、Domain Warping、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、反馈 Buffer
+- 技术标签：Hash、随机、噪声与 fBM、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、色调映射、Domain Warping、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2010,7 +2010,7 @@ Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿�
 
 **对照阅读**
 
-#1000 Nox / 单 pass 短代码月夜云雾 shader、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#889 Sky001 / 单 pass 体积云入门 shader、#338 Cheap Cloud Flythrough / 低成本云层穿飞 shader
+#1000 Nox / 单 pass 短代码月夜云雾 shader、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#468 Cloud raymarching / 教学型体积云 marcher、#889 Sky001 / 单 pass 体积云入门 shader
 
 **边界与注意**
 

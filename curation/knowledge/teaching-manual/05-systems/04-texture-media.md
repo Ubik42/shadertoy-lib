@@ -67,17 +67,17 @@
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 17 |
-| 技术实现/音视频与输入/纹理采样 | 15 |
+| 技术实现/音视频与输入/纹理采样 | 14 |
 | 技术实现/运行能力/依赖外部媒体 | 14 |
 | 技术实现/几何生成/SDF_Raymarching | 11 |
-| 技术实现/渲染与材质/法线_阴影_AO | 9 |
+| 技术实现/渲染与材质/法线_阴影_AO | 10 |
 | 技术实现/程序信号/Hash_随机 | 7 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 7 |
+| 技术实现/后处理/Blur_Gaussian_Bokeh | 6 |
+| 技术实现/渲染与材质/体积渲染 | 5 |
+| 技术实现/音视频与输入/鼠标 | 5 |
 | 技术实现/音视频与输入/Cubemap | 5 |
-| 技术实现/后处理/色调映射 | 4 |
-| 技术实现/后处理/Blur_Gaussian_Bokeh | 4 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 3 |
-| 技术实现/后处理/抗锯齿 | 3 |
-| 技术实现/几何生成/高度场追踪 | 3 |
+| 技术实现/运行能力/依赖 Volume 资源 | 5 |
 
 ## 技术簇与合并阅读
 
@@ -85,7 +85,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（6）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/依赖外部媒体、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -98,7 +98,7 @@
 
 ### Hash、随机、噪声与 fBM（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -108,7 +108,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/程序信号/Domain Warping。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/运行能力/可完整预览、技术实现/程序信号/Domain Warping。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -127,7 +127,7 @@
 
 ### 相机射线与解析几何求交（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -204,7 +204,7 @@ textureNice 是核心：它先根据纹理尺寸把 uv 转到 texel 空间，拆
 
 **对照阅读**
 
-#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader
+#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
 
 **边界与注意**
 
@@ -219,7 +219,7 @@ textureNice 是核心：它先根据纹理尺寸把 uv 转到 texel 空间，拆
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 教程，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_tutorial）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、读 ShaderToy 工程、拆函数与调试、纹理采样、分形_空间折叠、可完整预览、依赖外部媒体
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、读 ShaderToy 工程、拆函数与调试、纹理采样、分形_空间折叠、Value_Perlin_Simplex 噪声、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -280,7 +280,7 @@ hash4(vec2 p) 给每个网格 cell 生成 4 个随机数。前两个随机数 o.
 
 **对照阅读**
 
-#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#502 Texture Repetition V / iq 的纹理去重复示例、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader
+#502 Texture Repetition V / iq 的纹理去重复示例、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader
 
 **边界与注意**
 
@@ -295,7 +295,7 @@ hash4(vec2 p) 给每个网格 cell 生成 4 个随机数。前两个随机数 o.
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：4 / 参考，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
-- 技术标签：Hash、随机、噪声与 fBM、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、纹理采样、抗锯齿、法线_阴影_AO、反射_折射_Fresnel
+- 技术标签：Hash、随机、噪声与 fBM、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、纹理采样、抗锯齿、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -597,7 +597,7 @@ Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、Cubemap、纹理采样、Blur_Gaussian_Bokeh、色调映射
+- 技术标签：相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、Cubemap、鼠标、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass image 1；input cubemap 2；预览 完整可预览
 
 **为什么读它**
@@ -635,7 +635,7 @@ Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 教程，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue）
-- 技术标签：星空、星云、行星与宇宙尺度、相机射线与解析几何求交、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、Bloom_Glow、色调映射、法线_阴影_AO
+- 技术标签：星空、星云、行星与宇宙尺度、相机射线与解析几何求交、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、视频输入、Bloom_Glow、色调映射
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -673,7 +673,7 @@ Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 案例，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
-- 技术标签：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash_随机、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -696,7 +696,7 @@ Gabor 函数适合表达局部方向纹理，可用于压缩/重建具有明确�
 
 **对照阅读**
 
-#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader
+#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader
 
 **边界与注意**
 
@@ -711,7 +711,7 @@ Gabor 函数适合表达局部方向纹理，可用于压缩/重建具有明确�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、SDF_Raymarching、纹理采样、可完整预览、依赖外部媒体、时间累积
+- 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、SDF_Raymarching、鼠标、纹理采样、法线_阴影_AO、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -749,7 +749,7 @@ GetDistanceScene 定义了若干 box/墙面/路面组成的简单距离场，并
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 核心，优先级 87
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：相机射线与解析几何求交、云、雾、烟与体积积分、高度场追踪、纹理采样、Hash_随机、体积渲染、可完整预览、依赖外部媒体
+- 技术标签：相机射线与解析几何求交、云、雾、烟与体积积分、高度场追踪、体素_网格遍历、纹理采样、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -810,7 +810,7 @@ GetDistanceScene 定义了若干 box/墙面/路面组成的简单距离场，并
 
 **对照阅读**
 
-#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
+#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
 
 **边界与注意**
 

@@ -46,6 +46,14 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 - 复查日期：2026-07-02
 - 队列原因：P0 来自 missing musicstream、rights-risk-review、暗画面预览、解析粒子/反射地面技术和 CC BY-NC-SA 标注；需要确认音乐是否参与 shader 计算。
 - Pass / 状态结构：单 Image pass。`Star` 用 seed 生成 100 个星点的位置、颜色、大小和 bounce fade，`ClosestPoint` 计算 camera ray 到星点的最近点并用距离平方倒数得到亮度；`CalcStarPos` 给 `Ground` 复用同一批星点位置。`Ground` 与 y=0 平面求交后，对每颗星做弱 diffuse 和 `FLOOR_REFLECT` specular/fresnel，最终加上 `Stars(cam.ray)`。
-- 资源判断：没有模型、贴图或真实音频采样参与画面。shader.json 声明了外部 musicstream ch0，但源码没有采样 `iChannel0`，音乐只是作品说明/观看语境，不是视觉依赖。
+- 资源判断：没有模型资源、外部图片资源或真实音频采样参与画面。shader.json 声明了外部 musicstream ch0，但源码没有采样 `iChannel0`，音乐只是作品说明/观看语境，不是视觉依赖。
 - 当前预览问题：静帧偏暗属于效果风格和缺少曝光校正共同造成；真正需要补的是多时间点粒子弹跳和地面反射变化。
 - 后续排查动作：导出高/低相机高度和星点弹跳峰值三帧；知识库拆“ray-to-point star rendering”“normalized bounce animation”“cheap reflective ground for point lights”三个条目。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：这条应作为解析粒子/点光渲染与低成本反射地面案例，而不是音频响应或常规 SDF 场景。缩略图和本地帧都显示黑暗地平面、稀疏亮点和拉长反射，视觉重点是“少量数学点光构成宇宙舞台”。
+- 技术定位：`NUM_STARS=100`，`Star()` 用 ray 到点的最近距离生成亮度，`BounceNorm()` 控制星点弹跳和 fade，`CalcStarPos()` 复用同一批星点位置给 `Ground()`；地面通过 y=0 平面求交、点光 diffuse、`FLOOR_REFLECT` specular 与 Fresnel 做廉价反射。
+- 运行依赖判断：没有模型资源、外部图片资源或音频采样；musicstream 只是作品配乐语境。源码标注 CC BY-NC-SA，复用和再发布需要按非商业/相同方式共享约束处理。
+- 学习拆解建议：分别输出 star-only、ground diffuse-only、specular reflection-only 和最终合成；再调 `NUM_STARS`、`STARSIZE`、`BounceNorm` decay 与相机高度，观察暗画面中亮度密度和反射长度如何变化。

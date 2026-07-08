@@ -7,50 +7,47 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 ## Summary
 
 - Shader records: 1000
-- Queued records: 291
+- Queued records: 286
 - P0: 0
-- P1: 39
-- P2: 252
+- P1: 36
+- P2: 250
 - Second-pass reviewed in corpus: 1000
 - Needs second-pass review in corpus: 0
-- Quality-audited in corpus: 18
-- Needs quality audit in queue: 291
+- Quality-audited in corpus: 21
+- Needs quality audit in queue: 286
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 39 |
-| P2 | 252 |
+| P1 | 36 |
+| P2 | 250 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 196 |
 | top-200-audit | 191 |
-| multi-pass-feedback | 134 |
-| preview-capability-gap | 94 |
-| media-runtime-audit | 88 |
-| interaction-audit | 52 |
-| missing-media | 48 |
-| preview-or-render-issue | 33 |
-| rights-risk-review | 11 |
+| complex-technique | 190 |
+| multi-pass-feedback | 132 |
+| preview-capability-gap | 89 |
+| media-runtime-audit | 84 |
+| interaction-audit | 51 |
+| missing-media | 44 |
+| preview-or-render-issue | 32 |
+| rights-risk-review | 10 |
 
 ## Review State Counts
 
 | Review State | Count |
 |---|---:|
-| needs-quality-audit | 291 |
+| needs-quality-audit | 286 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Review State | Audit Categories | Reasons |
 |---|---:|---|---|---|---|---|
-| P1 | 51 | [[4k] Fantasy Escape<br>Pico-8 风格 4k intro 时间轴 shader](../curation/deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md) | 7lcczj | needs-quality-audit | media-runtime-audit, missing-media, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_musicstream_limited.<br>Preview capability is missing-media.<br>1 missing media input(s). |
-| P1 | 50 | [Homeward<br>多 pass 峡谷飞行短片 shader](../curation/deep-generated/shaders/Xllfzl-Homeward.md) | Xllfzl | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
-| P1 | 50 | [Dying Universe<br>解析星点和反射地面的宇宙粒子 shader](../curation/deep-generated/shaders/MllSDX-Dying_Universe.md) | MllSDX | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, rights-risk-review | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs technique audit and exercise design. |
 | P1 | 48 | [The Universe Within<br>音乐响应的抽象网络飞行 shader](../curation/deep-generated/shaders/lscczl-The_Universe_Within.md) | lscczl | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 30).<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P1 | 48 | [iResolution, iMouse, iDate, etc<br>Shadertoy 调试与工具面板](../curation/deep-generated/shaders/llySRh-iResolution_iMouse_iDate_etc.md) | llySRh | needs-quality-audit | interaction-audit, media-runtime-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 116).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 48 | [oilArt<br>把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成...](../curation/deep-generated/shaders/lsKGDW-oilArt.md) | lsKGDW | needs-quality-audit | media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 123).<br>Preview capability is missing-media.<br>2 missing media input(s). |
@@ -108,7 +105,6 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 32 | [Sunset Drive Unlimited<br>Shadertoy 内的可玩 synthwave endles...](../curation/deep-generated/shaders/wtS3W3-Sunset_Drive_Unlimited.md) | wtS3W3 | needs-quality-audit | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 32 | [[SH16C] Contra<br>这是一个把 Contra 横版动作游戏压进 Shadertoy...](../curation/deep-generated/shaders/XltGDr-_SH16C_Contra.md) | XltGDr | needs-quality-audit | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 32 | [Crossy Penguin [MIGJRV]<br>这是一个把 Crossy Road 类型玩法改写成 Shade...](../curation/deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md) | 4dKXDG | needs-quality-audit | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 32 | [a study of glass<br>多阶段玻璃折射研究 shader](../curation/deep-generated/shaders/lttBzN-a_study_of_glass.md) | lttBzN | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs technique audit and exercise design. |
 | P2 | 32 | [[SH16C] Doom<br>这是一个把 Doom 式 2.5D 关卡、sector/sid...](../curation/deep-generated/shaders/lldGDr-_SH16C_Doom.md) | lldGDr | needs-quality-audit | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 32 | [Matroshka!<br>音频生成或音画同步](../curation/deep-generated/shaders/XlcSzM-Matroshka_.md) | XlcSzM | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs technique audit and exercise design. |
 | P2 | 32 | [[SH16B] Mach 1<br>[SH16B] Mach 1 是一个程序化水体或海面效果](../curation/deep-generated/shaders/MttGz4-_SH16B_Mach_1.md) | MttGz4 | needs-quality-audit | complex-technique, media-runtime-audit, multi-pass-feedback | Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
@@ -128,4 +124,8 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 30 | [single pass CFD<br>这是一个单 buffer 的二维流体近似](../curation/deep-generated/shaders/MdKXRy-single_pass_CFD.md) | MdKXRy | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [Satin Flow<br>多 buffer 曲率驱动流动纹理](../curation/deep-generated/shaders/Mstczn-Satin_Flow.md) | Mstczn | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [Mist by Ohno! - part2<br>4KB demo 风格的时间编排 raymarch shader](../curation/deep-generated/shaders/wdBGWD-Mist_by_Ohno_-_part2.md) | wdBGWD | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, rights-risk-review | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| ... | ... | ... | ... | ... | ... | 211 more in JSON report |
+| P2 | 30 | [Anisotropic surface reconstruct<br>SPH 粒子各向异性液体重建 shader](../curation/deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) | csdfD2 | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 30 | [Moana Water Shader<br>可交互的体积水体 shader](../curation/deep-generated/shaders/wlsyzH-Moana_Water_Shader.md) | wlsyzH | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 30 | [Alien cocoons<br>外星生物茧 raymarch shader](../curation/deep-generated/shaders/MsdGz2-Alien_cocoons.md) | MsdGz2 | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, rights-risk-review | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P2 | 30 | [FFT Fluid<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/wdBGWG-FFT_Fluid.md) | wdBGWG | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| ... | ... | ... | ... | ... | ... | 206 more in JSON report |

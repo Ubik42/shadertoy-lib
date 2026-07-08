@@ -69,15 +69,15 @@
 | 技术实现/几何生成/SDF_Raymarching | 30 |
 | 技术实现/运行能力/可完整预览 | 30 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 28 |
-| 技术实现/程序信号/Hash_随机 | 21 |
+| 技术实现/程序信号/Hash_随机 | 22 |
+| 技术实现/渲染与材质/法线_阴影_AO | 18 |
 | 技术实现/运行能力/依赖外部媒体 | 17 |
-| 技术实现/渲染与材质/法线_阴影_AO | 16 |
-| 技术实现/音视频与输入/纹理采样 | 15 |
+| 技术实现/音视频与输入/纹理采样 | 13 |
+| 技术实现/几何生成/2D SDF 图形 | 12 |
+| 技术实现/渲染与材质/体积渲染 | 12 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 12 |
-| 技术实现/几何生成/2D SDF 图形 | 11 |
 | 技术实现/音视频与输入/鼠标 | 11 |
-| 技术实现/渲染与材质/体积渲染 | 10 |
-| 技术实现/运行能力/依赖音频 | 9 |
+| 技术实现/状态与模拟/多 Pass 管线 | 10 |
 
 ## 技术簇与合并阅读
 
@@ -98,7 +98,7 @@
 
 ### 地形、山谷、沙漠与自然场景（4）
 
-合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
+合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -139,7 +139,7 @@
 
 ### 音频、鼠标、键盘与交互控制（2）
 
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/运行能力/依赖音频。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/依赖音频、技术实现/状态与模拟/反馈 Buffer。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -231,7 +231,7 @@
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、地形、山谷、沙漠与自然场景、Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、地形、山谷、沙漠与自然场景、Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -254,7 +254,7 @@
 
 **对照阅读**
 
-#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader
+#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#499 Toon Cloud / 纯 2D 卡通云 shader
 
 **边界与注意**
 
@@ -269,7 +269,7 @@
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：4 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound）
-- 技术标签：音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、2D SDF 图形、麦克风_摄像头、音乐 FFT、Sound Pass 合成声音
+- 技术标签：音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、2D SDF 图形、麦克风_摄像头、Sound Pass 合成声音、Hash_随机
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -307,7 +307,7 @@ Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audi
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、曲线_线段距离、SDF_Raymarching、2D SDF 图形、音乐 FFT、纹理采样、fBM_多层噪声
+- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、曲线_线段距离、SDF_Raymarching、2D SDF 图形、音乐 FFT、抗锯齿、fBM_多层噪声
 - Pass/Input：pass common 1，image 1；input musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -368,7 +368,7 @@ Common pass 提供了一套 2D SDF 插画工具箱，包括圆、盒、线段、
 
 **对照阅读**
 
-#780 deadly_halftones / 以程序几何为核心的三维 shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader
+#780 deadly_halftones / 以程序几何为核心的三维 shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画
 
 **边界与注意**
 
@@ -633,7 +633,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本
 
 **边界与注意**
 
@@ -723,7 +723,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：5 / 参考，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、视频输入、Bloom_Glow、CRT_Glitch_扫描线
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow、CRT_Glitch_扫描线
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -746,7 +746,7 @@ deadly_halftones 是一个以程序几何为核心的三维 shader。代码结�
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader、#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例、#124 Noise Contour / 多 pass 非真实感轮廓渲染
 
 **边界与注意**
 
@@ -761,7 +761,7 @@ deadly_halftones 是一个以程序几何为核心的三维 shader。代码结�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_2d_industrial_voronoi）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、大型场景组织、材质 ID、模块化与镜头、纹理采样、Hash_随机、Voronoi_Cellular、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、大型场景组织、材质 ID、模块化与镜头、曲线_线段距离、Hash_随机、Voronoi_Cellular、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -898,7 +898,7 @@ distScene(vec3 pos, out float colorVariation) 是整幅画的核心。它返回�
 
 **对照阅读**
 
-#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#990 [twitch] Ink & Silver / [twitch] Ink & Silver 是一个 livec...
+#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader
 
 **边界与注意**
 
@@ -989,7 +989,7 @@ NPR 轮廓最好从 normal/depth buffer 检测，而不是只看颜色差。；�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：4 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Sound Pass 合成声音、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Sound Pass 合成声音、Blur_Gaussian_Bokeh、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1050,7 +1050,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#530 For the neon style enjoyers / 程序化 synthwave 霓虹场景
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本
 
 **边界与注意**
 
@@ -1124,7 +1124,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 
 **对照阅读**
 
-#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#499 Toon Cloud / 纯 2D 卡通云 shader
+#499 Toon Cloud / 纯 2D 卡通云 shader、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#465 Painting with Code Demo / 纯 2D 程序绘画 demo
 
 **边界与注意**
 
@@ -1161,7 +1161,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#278 generative art deco 4 / 2D 迭代 art deco 图案 shader、#716 Paper scroll / 文字、UI 或交互游戏类 shader
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#278 generative art deco 4 / 2D 迭代 art deco 图案 shader、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例
 
 **边界与注意**
 
@@ -1176,7 +1176,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：地形、山谷、沙漠与自然场景、音频、鼠标、键盘与交互控制、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：地形、山谷、沙漠与自然场景、音频、鼠标、键盘与交互控制、Hash、随机、噪声与 fBM、解析几何求交、高度场追踪、SDF_Raymarching、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1214,7 +1214,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted_source）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Blur_Gaussian_Bokeh、色散_RGB Shift、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、色散_RGB Shift、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1237,7 +1237,7 @@ getColorComponent 在局部重复坐标 modSt 里根据半径、角度和正弦�
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#465 Painting with Code Demo / 纯 2D 程序绘画 demo
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本
 
 **边界与注意**
 
@@ -1328,7 +1328,7 @@ Voronoi line 不只适合噪声，也适合彩色玻璃、马赛克和地图分�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：2 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
-- 技术标签：2D 形状函数、mask 与抗锯齿、星空、星云、行星与宇宙尺度、SDF_Raymarching、2D SDF 图形、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机
+- 技术标签：2D 形状函数、mask 与抗锯齿、星空、星云、行星与宇宙尺度、SDF_Raymarching、2D SDF 图形、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -1351,7 +1351,7 @@ Voronoi line 不只适合噪声，也适合彩色玻璃、马赛克和地图分�
 
 **对照阅读**
 
-#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报
+#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#499 Toon Cloud / 纯 2D 卡通云 shader
 
 **边界与注意**
 
@@ -1366,7 +1366,7 @@ Voronoi line 不只适合噪声，也适合彩色玻璃、马赛克和地图分�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Bloom_Glow
+- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、视频输入、Bloom_Glow、色调映射
 - Pass/Input：pass image 1；input musicstream 1，texture 1；预览 媒体缺失
 
 **为什么读它**
@@ -1389,7 +1389,7 @@ Paper scroll 是一个文字、UI 或交互游戏类 shader。代码结构属于
 
 **对照阅读**
 
-#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本
+#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#465 Painting with Code Demo / 纯 2D 程序绘画 demo
 
 **边界与注意**
 
@@ -1404,7 +1404,7 @@ Paper scroll 是一个文字、UI 或交互游戏类 shader。代码结构属于
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：2 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_distance_brush_stroke_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、2D SDF 图形、鼠标、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、2D SDF 图形、鼠标、抗锯齿、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1442,7 +1442,7 @@ Brush Experiment 2 是一个 2D 程序笔刷实验。它把任意线段旋转到
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射
+- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、SDF_Raymarching、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -1480,7 +1480,7 @@ Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：2 / 案例，优先级 85
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_reflective_ink_silver_cage_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、纹理采样、视频输入、分形_空间折叠、法线_阴影_AO
+- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、视频输入、分形_空间折叠、法线_阴影_AO、PBR_BRDF
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1503,7 +1503,7 @@ Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#452 Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》...
+#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#124 Noise Contour / 多 pass 非真实感轮廓渲染
 
 **边界与注意**
 
@@ -1518,7 +1518,7 @@ Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：1 / 案例，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_procedural_win95_logo_wave_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、抗锯齿、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、2D SDF 图形、抗锯齿、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1541,7 +1541,7 @@ Windows 95 是一个纯 2D 程序图形 shader，用矩形 mask 组合出复古�
 
 **对照阅读**
 
-#716 Paper scroll / 文字、UI 或交互游戏类 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#784 Brush Experiment 2 / 2D 程序笔刷实验、#543 Balatro Background Shaders / Balatro 风格的程序化旋涡背景
+#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#543 Balatro Background Shaders / Balatro 风格的程序化旋涡背景、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#499 Toon Cloud / 纯 2D 卡通云 shader
 
 **边界与注意**
 

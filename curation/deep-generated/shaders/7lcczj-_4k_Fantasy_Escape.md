@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/7lcczj
 local_folder: assets/love-top-1000/000148-7lcczj-_4k_Fantasy_Escape
 thumbnail: assets/love-top-1000/000148-7lcczj-_4k_Fantasy_Escape/thumbnail.jpg
 render_sample: artifacts/render-samples/7lcczj-_4k_Fantasy_Escape.png
-deep_status: reviewed_visual_and_code_musicstream_limited
+deep_status: reviewed_visual_and_code_timeline_intro
 draft_source: curation/generated/shaders/7lcczj-_4k_Fantasy_Escape.md
 ```
 
@@ -20,7 +20,7 @@ draft_source: curation/generated/shaders/7lcczj-_4k_Fantasy_Escape.md
 
 ## 代码理解
 
-这是 single image pass 的 demoscene 时间轴 shader，外部 `musicstream` 主要用于原始 Shadertoy/音乐同步环境，本地缺少 SoundCloud 可解码音频时只能使用 synthetic fallback。
+这是 single image pass 的 demoscene 时间轴 shader，外部 `musicstream` 主要用于原始 Shadertoy/音乐同步环境；源码没有采样音频通道，本地缺少 SoundCloud 可解码音频不影响画面按 `iTime` 推进。
 
 关键路径：
 
@@ -52,7 +52,7 @@ Pico-8 风格 4k intro 时间轴 shader。它用整数编码像素字体和 16 �
 
 ## 局限
 
-- SoundCloud musicstream 没有本地音频镜像，当前预览只能用时间推进和 synthetic fallback，不能验证原曲同步。
+- SoundCloud musicstream 没有本地音频镜像，但源码未采样该通道；当前预览能按时间推进画面，不能验证原曲同步。
 - 截图只覆盖 intro 文本阶段，未抽取中后段几何和 outro 画面。
 - 4k intro 代码为压缩/竞赛导向，可读性不适合直接作为普通工程模板。
 
@@ -70,6 +70,14 @@ Pico-8 风格 4k intro 时间轴 shader。它用整数编码像素字体和 16 �
 - 资源判断：没有模型资源，也没有贴图资源；SoundCloud musicstream 在 metadata 里存在，但当前源码没有采样 `iChannel0`，并明确用 `iTime` 替代 `iChannelTime[0]`。缺音乐会影响原始演出同步验证，不阻止画面按时间推进。
 - 当前预览问题：截图停在前几秒 PICO-8 文本阶段，不能代表后续 SDF 几何、palette 解锁、glitch 和 outro。
 - 后续排查动作：为 renderer 增加固定 time offset 批量截图，至少抽 5s/25s/45s/70s/95s；知识库拆“整数字体压缩”“Pico-8 palette quantization”“beatid 时间轴编排”条目。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：这条应作为 Pico-8 风格 4k intro 时间轴案例，而不是音频响应案例。缩略图显示中段已经进入像素化 KIFS/盒子场景，本地静帧只停在开场命令行文本，预览覆盖不足。
+- 技术定位：单 Image pass 串起 `Letters[]` / `String6()` 整数字体、`Pal[16]` 固定调色板、`beatid` / `mesureid` 时间轴、KIFS 式盒子 `map()`、palette quantization、glitch 和 intro/outro 字幕。
+- 运行依赖判断：metadata 有 SoundCloud musicstream，但 `musictime=iTime`，源码没有采样 `iChannel0`；没有模型资源、外部图片资源或真实音频输入参与画面。
+- 学习拆解建议：按 5s/25s/45s/70s/95s 导出 storyboard，把“文本终端”“Pico-8 调色限制”“SDF 盒子场景”“调色板解锁 wave”“outro 字幕”拆成时间轴章节；再单独提取 `String6()` 和 palette quantization 作为复古 UI 技巧。
 
 ## 结构化初稿来源
 

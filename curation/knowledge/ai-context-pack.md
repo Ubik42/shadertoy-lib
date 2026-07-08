@@ -46,7 +46,7 @@ npm run taxonomy:build
 - `volumetric-clouds` (429): Volumetric / Clouds / Atmosphere
 - `water-terrain-nature` (268): Water / Terrain / Nature
 - `lighting-materials` (778): Lighting / Materials
-- `path-tracing` (109): Path Tracing / Ray Tracing
+- `path-tracing` (84): Path Tracing / Ray Tracing
 - `postprocessing` (441): Postprocess / Image Filter
 - `multi-pass-feedback` (351): Multi-pass / Feedback
 - `simulation-fluid` (234): Simulation / Fluid State
@@ -54,7 +54,7 @@ npm run taxonomy:build
 - `space-energy` (354): Space / Fire / Energy
 - `audio-sound` (107): Audio / Sound
 - `interaction-game-ui` (391): Interaction / Game / UI
-- `texture-media` (788): Texture / Media Sampling
+- `texture-media` (491): Texture / Media Sampling
 - `optimization-code-golf` (154): Optimization / Code Golf
 - `visual-composition` (701): Visual Composition / Style
 

@@ -67,16 +67,16 @@
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 14 |
 | 技术实现/几何生成/SDF_Raymarching | 12 |
-| 技术实现/渲染与材质/法线_阴影_AO | 10 |
-| 技术实现/几何生成/解析几何求交 | 9 |
-| 技术实现/渲染与材质/路径追踪 | 9 |
-| 技术实现/状态与模拟/反馈 Buffer | 9 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 8 |
+| 技术实现/渲染与材质/法线_阴影_AO | 12 |
+| 技术实现/状态与模拟/反馈 Buffer | 11 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 9 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 8 |
+| 技术实现/几何生成/解析几何求交 | 8 |
 | 技术实现/运行能力/依赖外部媒体 | 8 |
 | 技术实现/状态与模拟/多 Pass 管线 | 8 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 7 |
-| 技术实现/程序信号/Hash_随机 | 6 |
-| 技术实现/状态与模拟/时间累积 | 6 |
+| 技术实现/渲染与材质/路径追踪 | 7 |
+| 技术实现/状态与模拟/时间累积 | 7 |
+| 技术实现/程序信号/Hash_随机 | 5 |
 
 ## 技术簇与合并阅读
 
@@ -84,7 +84,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（6）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/渲染与材质/路径追踪、技术实现/状态与模拟/多 Pass 管线、技术实现/状态与模拟/时间累积。 本章目标仍然是：掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/状态与模拟/多 Pass 管线、技术实现/状态与模拟/反馈 Buffer、技术实现/状态与模拟/时间累积。 本章目标仍然是：掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -225,7 +225,7 @@
 
 **对照阅读**
 
-#475 stochastic path tracer v1 / 教学型随机路径追踪器、#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo、#250 Path traced GI / 多 buffer path traced GI 实验
+#475 stochastic path tracer v1 / 教学型随机路径追踪器、#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo、#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...
 
 **边界与注意**
 
@@ -278,7 +278,7 @@
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_code_preview_limited）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、解析几何求交、Cubemap、路径追踪、PBR_BRDF、反射_折射_Fresnel、可完整预览
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、解析几何求交、Cubemap、PBR_BRDF、反射_折射_Fresnel、可完整预览、依赖外部媒体
 - Pass/Input：pass common 1，cubemap 1，image 1；input cubemap 2，buffer 1；预览 完整可预览
 
 **为什么读它**
@@ -301,7 +301,7 @@ Common pass 定义了场景几何、材质、天空光、太阳光、相交函�
 
 **对照阅读**
 
-#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI...、#250 Path traced GI / 多 buffer path traced GI 实验、#475 stochastic path tracer v1 / 教学型随机路径追踪器
+#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#250 Path traced GI / 多 buffer path traced GI 实验、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI...
 
 **边界与注意**
 
@@ -354,7 +354,7 @@ GI 的历史累积可以按命中点位置重投影，而不是简单屏幕空�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：4 / 教程，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、解析几何求交、SDF_Raymarching、色调映射、分形_空间折叠、Hash_随机、路径追踪
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、解析几何求交、SDF_Raymarching、色调映射、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -391,7 +391,7 @@ path tracing 示例可拆成随机数、采样方向、SDF 求交、显式光源
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、水体与海面、解析几何求交、SDF_Raymarching、Cubemap、纹理采样
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、水体与海面、SDF_Raymarching、Cubemap、抗锯齿、色散_RGB Shift
 - Pass/Input：pass buffer 1，image 1；input buffer 2，cubemap 1；预览 完整可预览
 
 **为什么读它**
@@ -414,7 +414,7 @@ path tracing 示例可拆成随机数、采样方向、SDF 求交、显式光源
 
 **对照阅读**
 
-#426 GLSL smallpt / GLSL 版 smallpt path tracer、#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#250 Path traced GI / 多 buffer path traced GI 实验、#198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI...
+#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#426 GLSL smallpt / GLSL 版 smallpt path tracer、#250 Path traced GI / 多 buffer path traced GI 实验、#799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo
 
 **边界与注意**
 
@@ -452,7 +452,7 @@ AO 可以理解为半球方向中被遮挡的比例。；简单几何体的遮�
 
 **对照阅读**
 
-#799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo、#209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#426 GLSL smallpt / GLSL 版 smallpt path tracer
+#799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo、#209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#475 stochastic path tracer v1 / 教学型随机路径追踪器
 
 **边界与注意**
 
@@ -490,7 +490,7 @@ SDF 曲率可以从邻域采样估计，不一定需要解析二阶导数。；�
 
 **对照阅读**
 
-#426 GLSL smallpt / GLSL 版 smallpt path tracer、#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#75 Wet stone / 程序化湿石材质/形体 shader
+#426 GLSL smallpt / GLSL 版 smallpt path tracer、#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader
 
 **边界与注意**
 
@@ -528,7 +528,7 @@ Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析
 
 **对照阅读**
 
-#250 Path traced GI / 多 buffer path traced GI 实验、#198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI...、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#426 GLSL smallpt / GLSL 版 smallpt path tracer
+#250 Path traced GI / 多 buffer path traced GI 实验、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI...、#426 GLSL smallpt / GLSL 版 smallpt path tracer
 
 **边界与注意**
 
@@ -642,7 +642,7 @@ Image pass 维护 SPH 27 个球。每一秒用 spI = floor(mod(time, float(SPH))
 
 **对照阅读**
 
-#209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#263 Soft Shadow Variation / raymarch 软阴影算法对照 shader、#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...
+#209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader、#263 Soft Shadow Variation / raymarch 软阴影算法对照 shader、#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...
 
 **边界与注意**
 

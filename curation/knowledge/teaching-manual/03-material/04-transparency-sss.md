@@ -68,15 +68,15 @@
 |---|---:|
 | 技术实现/几何生成/SDF_Raymarching | 16 |
 | 技术实现/渲染与材质/体积渲染 | 15 |
-| 技术实现/渲染与材质/法线_阴影_AO | 13 |
+| 技术实现/渲染与材质/法线_阴影_AO | 14 |
 | 技术实现/渲染与材质/次表面散射 | 12 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 11 |
 | 技术实现/运行能力/可完整预览 | 11 |
+| 技术实现/运行能力/依赖 Volume 资源 | 11 |
 | 技术实现/程序信号/Hash_随机 | 9 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 9 |
-| 技术实现/音视频与输入/纹理采样 | 9 |
 | 技术实现/运行能力/依赖外部媒体 | 9 |
-| 技术实现/运行能力/依赖 Volume 资源 | 7 |
+| 技术实现/音视频与输入/纹理采样 | 7 |
 | 技术实现/后处理/色调映射 | 6 |
 
 ## 技术簇与合并阅读
@@ -163,7 +163,7 @@
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、Shader 内应用、小游戏、GUI 与文字系统、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、键盘、鼠标、纹理采样
+- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、Shader 内应用、小游戏、GUI 与文字系统、Hash、随机、噪声与 fBM、解析几何求交、曲线_线段距离、SDF_Raymarching、键盘、鼠标
 - Pass/Input：pass image 1；input keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
@@ -186,7 +186,7 @@ Realistic Eye 是一个眼球材质 R&D shader。它用 raymarch 生成角膜鼓
 
 **对照阅读**
 
-#877 Wax (fake subsurface) / SDF 蜡质材质演示、#355 Biomine / gyroid 驱动的有机矿洞 raymarch、#251 Sea Creature / 递归 SDF 海洋生物 shader、#98 Luminescence / 程序深海水母群渲染器
+#877 Wax (fake subsurface) / SDF 蜡质材质演示、#635 Alien cocoons / 外星生物茧 raymarch shader、#355 Biomine / gyroid 驱动的有机矿洞 raymarch、#425 enlightened dark cloud / 解析薄层散射实验
 
 **边界与注意**
 
@@ -277,7 +277,7 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头、曲线_线段距离、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、法线_阴影_AO、反射_折射_Fresnel
+- 技术标签：SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头、曲线_线段距离、SDF_Raymarching、Cubemap、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
 **为什么读它**
@@ -414,7 +414,7 @@ SDF 软体材质可以用噪声扰动体积边界。；次表面散射可通过�
 
 **对照阅读**
 
-#251 Sea Creature / 递归 SDF 海洋生物 shader、#98 Luminescence / 程序深海水母群渲染器、#51 Goo / 半透明黏液材质 shader、#635 Alien cocoons / 外星生物茧 raymarch shader
+#635 Alien cocoons / 外星生物茧 raymarch shader、#251 Sea Creature / 递归 SDF 海洋生物 shader、#98 Luminescence / 程序深海水母群渲染器、#51 Goo / 半透明黏液材质 shader
 
 **边界与注意**
 
@@ -467,7 +467,7 @@ SDF 软体材质可以用噪声扰动体积边界。；次表面散射可通过�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_input_cc_by_nc_sa_3）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、Hash、随机、噪声与 fBM、SDF_Raymarching、音乐 FFT、纹理采样、色调映射、Hash_随机
+- 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、Hash、随机、噪声与 fBM、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、色调映射
 - Pass/Input：pass image 1；input musicstream 1，texture 1；预览 媒体缺失
 
 **为什么读它**
@@ -490,7 +490,7 @@ thickness 可以通过沿反法线方向探测距离场近似，不必真实体�
 
 **对照阅读**
 
-#98 Luminescence / 程序深海水母群渲染器、#51 Goo / 半透明黏液材质 shader、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#251 Sea Creature / 递归 SDF 海洋生物 shader
+#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#98 Luminescence / 程序深海水母群渲染器、#51 Goo / 半透明黏液材质 shader、#546 protoplasm / 透明壳层原生质 shader
 
 **边界与注意**
 
@@ -543,7 +543,7 @@ SDF 返回距离和颜色，可在 smooth min 中同时混合形状与材质。�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 进阶，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、纹理采样、色调映射、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO
+- 技术标签：空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、色调映射、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -566,7 +566,7 @@ Gyroid 值既能当隐式表面，也能通过 smooth min/max 分裂成墙体和
 
 **对照阅读**
 
-#251 Sea Creature / 递归 SDF 海洋生物 shader、#627 Realistic Eye / 眼球材质 R&D shader、#752 Transparent Lattice / 透明晶格体积累积 shader、#877 Wax (fake subsurface) / SDF 蜡质材质演示
+#251 Sea Creature / 递归 SDF 海洋生物 shader、#752 Transparent Lattice / 透明晶格体积累积 shader、#627 Realistic Eye / 眼球材质 R&D shader、#877 Wax (fake subsurface) / SDF 蜡质材质演示
 
 **边界与注意**
 
@@ -654,7 +654,7 @@ abs(mod(length(p),period)-period/2) 是生成同心薄壳的紧凑写法。；�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_jellyfish_volume_tentacles）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、水体与海面、曲线_线段距离、SDF_Raymarching、鼠标、纹理采样、色调映射、Hash_随机
+- 技术标签：SDF 基元、布尔组合与 Raymarching、水体与海面、曲线_线段距离、SDF_Raymarching、鼠标、色调映射、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -715,7 +715,7 @@ abs(mod(length(p),period)-period/2) 是生成同心薄壳的紧凑写法。；�
 
 **对照阅读**
 
-#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#309 Transparent Cube Field / 低成本透明立方体体积场、#546 protoplasm / 透明壳层原生质 shader、#251 Sea Creature / 递归 SDF 海洋生物 shader
+#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#309 Transparent Cube Field / 低成本透明立方体体积场、#546 protoplasm / 透明壳层原生质 shader、#425 enlightened dark cloud / 解析薄层散射实验
 
 **边界与注意**
 

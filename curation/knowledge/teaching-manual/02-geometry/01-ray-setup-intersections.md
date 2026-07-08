@@ -66,17 +66,17 @@
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 18 |
-| 技术实现/几何生成/SDF_Raymarching | 16 |
+| 技术实现/几何生成/SDF_Raymarching | 17 |
 | 技术实现/渲染与材质/法线_阴影_AO | 16 |
-| 技术实现/几何生成/解析几何求交 | 15 |
+| 技术实现/几何生成/解析几何求交 | 14 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 12 |
 | 技术实现/后处理/色调映射 | 10 |
 | 技术实现/程序信号/Hash_随机 | 8 |
 | 技术实现/音视频与输入/纹理采样 | 8 |
+| 技术实现/后处理/抗锯齿 | 7 |
+| 技术实现/后处理/Blur_Gaussian_Bokeh | 7 |
 | 技术实现/运行能力/依赖外部媒体 | 7 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 6 |
-| 技术实现/后处理/抗锯齿 | 6 |
-| 技术实现/后处理/Blur_Gaussian_Bokeh | 6 |
 
 ## 技术簇与合并阅读
 
@@ -138,7 +138,7 @@
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、色调映射、Hash_随机
+- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、鼠标、抗锯齿、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -213,7 +213,7 @@ Common tab 是核心资产，收集了 ray-primitive intersection 例程：plane
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：2 / 教程，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_ray_tracing_tutorial）
-- 技术标签：法线、阴影、AO 与基础光照、解析几何求交、色调映射、Hash_随机、法线_阴影_AO、路径追踪、PBR_BRDF、反射_折射_Fresnel
+- 技术标签：法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、色调映射、Hash_随机、法线_阴影_AO、路径追踪、PBR_BRDF
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -274,7 +274,7 @@ Common tab 是核心资产，收集了 ray-primitive intersection 例程：plane
 
 **对照阅读**
 
-#12 Cube lines / 可配置的发光线条立方体 shader、#629 Sphere - projection / 解析投影教学 shader、#148 Starry planes / CC0 的星形平面隧道、#874 Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader
+#12 Cube lines / 可配置的发光线条立方体 shader、#148 Starry planes / CC0 的星形平面隧道、#629 Sphere - projection / 解析投影教学 shader、#874 Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader
 
 **边界与注意**
 
@@ -327,7 +327,7 @@ Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + �
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：5 / 参考，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_bspline_quartic_surface）
-- 技术标签：PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、曲线_线段距离、SDF_Raymarching、Cubemap、纹理采样
+- 技术标签：PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、Cubemap、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass image 1；input texture 2，cubemap 1；预览 完整可预览
 
 **为什么读它**
@@ -350,7 +350,7 @@ Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + �
 
 **对照阅读**
 
-#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景、#12 Cube lines / 可配置的发光线条立方体 shader
+#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#12 Cube lines / 可配置的发光线条立方体 shader、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例
 
 **边界与注意**
 
@@ -365,7 +365,7 @@ Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + �
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：3 / 教程，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、曲线_线段距离、SDF_Raymarching、纹理采样、抗锯齿、法线_阴影_AO
+- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、曲线_线段距离、SDF_Raymarching、抗锯齿、法线_阴影_AO、次表面散射
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -388,7 +388,7 @@ Sphere - projection 是一个解析投影教学 shader：它同时渲染 3D 球�
 
 **对照阅读**
 
-#12 Cube lines / 可配置的发光线条立方体 shader、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...
+#12 Cube lines / 可配置的发光线条立方体 shader、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#148 Starry planes / CC0 的星形平面隧道、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader
 
 **边界与注意**
 
@@ -426,7 +426,7 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 
 **对照阅读**
 
-#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#391 Rasterizer - Object / 片元着色器实现的软件三角形光栅器、#732 Traced Minkowski Tube / 解析求交的圆角方形 tunnel shader
+#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#732 Traced Minkowski Tube / 解析求交的圆角方形 tunnel shader、#391 Rasterizer - Object / 片元着色器实现的软件三角形光栅器
 
 **边界与注意**
 
@@ -501,7 +501,7 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 
 **对照阅读**
 
-#712 Repelling / 解析球体渲染和简易碰撞排斥案例、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例
+#712 Repelling / 解析球体渲染和简易碰撞排斥案例、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例
 
 **边界与注意**
 
@@ -577,7 +577,7 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 
 **对照阅读**
 
-#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#391 Rasterizer - Object / 片元着色器实现的软件三角形光栅器、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景
+#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#391 Rasterizer - Object / 片元着色器实现的软件三角形光栅器、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#654 Annotated Ray Tracing / 带大量注释的基础 ray tracing 教学 shader
 
 **边界与注意**
 
@@ -615,7 +615,7 @@ Shadertoy buffer 可以当状态纹理使用，保存 UI 和模拟数据。；�
 
 **对照阅读**
 
-#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#12 Cube lines / 可配置的发光线条立方体 shader、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#314 Ray Tracing - Primitives / ray-primitive intersection 函数库加...
+#314 Ray Tracing - Primitives / ray-primitive intersection 函数库加...、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#12 Cube lines / 可配置的发光线条立方体 shader、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例
 
 **边界与注意**
 
@@ -691,7 +691,7 @@ Shadertoy buffer 可以当状态纹理使用，保存 UI 和模拟数据。；�
 
 **对照阅读**
 
-#629 Sphere - projection / 解析投影教学 shader、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#755 CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader
+#629 Sphere - projection / 解析投影教学 shader、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例
 
 **边界与注意**
 
@@ -728,7 +728,7 @@ Shadertoy buffer 可以当状态纹理使用，保存 UI 和模拟数据。；�
 
 **对照阅读**
 
-#12 Cube lines / 可配置的发光线条立方体 shader、#732 Traced Minkowski Tube / 解析求交的圆角方形 tunnel shader、#629 Sphere - projection / 解析投影教学 shader、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...
+#12 Cube lines / 可配置的发光线条立方体 shader、#732 Traced Minkowski Tube / 解析求交的圆角方形 tunnel shader、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例
 
 **边界与注意**
 
@@ -743,7 +743,7 @@ Shadertoy buffer 可以当状态纹理使用，保存 UI 和模拟数据。；�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_stateless_sphere_collision_motionblur_deep）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、抗锯齿、Blur_Gaussian_Bokeh、Hash_随机
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、纹理采样、抗锯齿、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1；预览 完整可预览
 
 **为什么读它**
@@ -781,7 +781,7 @@ Buffer 不只用于反馈，也可以当每帧重算的数据表。；“无状�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：2 / 教程，优先级 87
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、星空、星云、行星与宇宙尺度、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、2D SDF 图形、色调映射、体积渲染、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、星空、星云、行星与宇宙尺度、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、2D SDF 图形、Blur_Gaussian_Bokeh、色调映射、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

@@ -306,10 +306,14 @@ function audioInputMarkedMetadataOnly(text: string): boolean {
   ].some((pattern) => pattern.test(text));
 }
 
-function hasActiveAudioInput(record: KnowledgeRecord, text: string): boolean {
-  if ((record.pass_types?.sound ?? 0) > 0) return true;
+function hasActiveMusicInput(record: KnowledgeRecord, text: string): boolean {
   if (!hasMusicLikeInput(record.input_types ?? {})) return false;
   return !audioInputMarkedMetadataOnly(text);
+}
+
+function hasActiveAudioInput(record: KnowledgeRecord, text: string): boolean {
+  if ((record.pass_types?.sound ?? 0) > 0) return true;
+  return hasActiveMusicInput(record, text);
 }
 
 async function main(): Promise<void> {
@@ -406,15 +410,17 @@ function classifyRecord(
     record.code_understanding,
     ...(record.reusable_tips ?? []),
     ...(record.limitations ?? []),
+    record.second_pass_review ?? '',
     ...(record.shadertoy_tags ?? []),
   ].join(' ');
   const audioInputActive = hasActiveAudioInput(record, text);
+  const musicInputActive = hasActiveMusicInput(record, text);
   for (const [pattern, signals] of textSignals) {
     if (pattern.test(text)) for (const signal of signals) add(signal);
   }
 
   for (const inputType of Object.keys(record.input_types ?? {})) {
-    if (['music', 'musicstream'].includes(inputType) && !audioInputActive) continue;
+    if (['music', 'musicstream'].includes(inputType) && !musicInputActive) continue;
     if (['music', 'musicstream', 'mic', 'keyboard', 'webcam'].includes(inputType)) add(score('systems.audio-interaction', 6, `输入类型 ${inputType}`));
     if (['texture', 'cubemap', 'video', 'volume'].includes(inputType)) add(score('systems.texture-media', 4, `输入类型 ${inputType}`));
   }

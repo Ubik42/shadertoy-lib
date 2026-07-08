@@ -66,17 +66,17 @@
 
 | 技术路径 | 数量 |
 |---|---:|
+| 技术实现/渲染与材质/反射_折射_Fresnel | 19 |
+| 技术实现/渲染与材质/PBR_BRDF | 18 |
 | 技术实现/几何生成/SDF_Raymarching | 17 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 17 |
-| 技术实现/渲染与材质/PBR_BRDF | 17 |
+| 技术实现/渲染与材质/路径追踪 | 16 |
 | 技术实现/运行能力/可完整预览 | 15 |
-| 技术实现/渲染与材质/路径追踪 | 14 |
-| 技术实现/渲染与材质/法线_阴影_AO | 13 |
+| 技术实现/后处理/色调映射 | 13 |
 | 技术实现/运行能力/依赖外部媒体 | 13 |
-| 技术实现/后处理/色调映射 | 12 |
 | 技术实现/状态与模拟/多 Pass 管线 | 12 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 10 |
-| 技术实现/音视频与输入/纹理采样 | 10 |
+| 技术实现/渲染与材质/法线_阴影_AO | 11 |
+| 技术实现/状态与模拟/反馈 Buffer | 11 |
+| 技术实现/状态与模拟/时间累积 | 11 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 10 |
 
 ## 技术簇与合并阅读
@@ -85,7 +85,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（7）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/渲染与材质/路径追踪、技术实现/运行能力/依赖外部媒体、技术实现/状态与模拟/多 Pass 管线。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/后处理/色调映射、技术实现/渲染与材质/反射_折射_Fresnel、技术实现/渲染与材质/路径追踪。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -98,7 +98,7 @@
 
 ### 相机射线与解析几何求交（4）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/解析几何求交、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/PBR_BRDF。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/解析几何求交、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/路径追踪。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -159,7 +159,7 @@
 
 **对照阅读**
 
-#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果
+#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -235,7 +235,7 @@ Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 rend
 
 **对照阅读**
 
-#829 Simple path tracer / 教学型单 pass path tracer、#640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader、#937 RiverScape / 水体峡湾 progressive path tracer、#339 Cook-Torrance / Cook-Torrance 材质教学 ray tracer
+#829 Simple path tracer / 教学型单 pass path tracer、#937 RiverScape / 水体峡湾 progressive path tracer、#640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader、#339 Cook-Torrance / Cook-Torrance 材质教学 ray tracer
 
 **边界与注意**
 
@@ -250,7 +250,7 @@ Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 rend
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 98
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、Bloom_Glow、色调映射、fBM_多层噪声
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、鼠标、Bloom_Glow、色调映射
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -311,7 +311,7 @@ Path Tracing (Disney BRDF) 是一个以程序几何为核心的三维 shader。�
 
 **对照阅读**
 
-#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#937 RiverScape / 水体峡湾 progressive path tracer、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader
+#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#937 RiverScape / 水体峡湾 progressive path tracer、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader
 
 **边界与注意**
 
@@ -363,7 +363,7 @@ Disney BSDF 茶具 path tracing shader。它用 SDF 建模茶壶、玻璃杯、�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 教程，优先级 97
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、视频输入、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 2，image 1；input buffer 5，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -424,7 +424,7 @@ Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小
 
 **对照阅读**
 
-#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader
+#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader
 
 **边界与注意**
 
@@ -462,7 +462,7 @@ Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求
 
 **对照阅读**
 
-#794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#829 Simple path tracer / 教学型单 pass path tracer、#477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay、#937 RiverScape / 水体峡湾 progressive path tracer
+#829 Simple path tracer / 教学型单 pass path tracer、#794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay、#937 RiverScape / 水体峡湾 progressive path tracer
 
 **边界与注意**
 
@@ -515,7 +515,7 @@ Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_path_tracing_accumulation）
-- 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、分形_空间折叠
+- 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、fBM_多层噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -576,7 +576,7 @@ Path tracing 放在 feedback buffer 中累积，Image pass 只做平均和 tone 
 
 **对照阅读**
 
-#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果
+#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#174 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader
 
 **边界与注意**
 
@@ -590,7 +590,7 @@ Path tracing 放在 feedback buffer 中累积，Image pass 只做平均和 tone 
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：4 / 参考，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、纹理采样、色调映射、法线_阴影_AO、PBR_BRDF
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、色调映射、法线_阴影_AO、PBR_BRDF、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -613,7 +613,7 @@ scene 只包含 plane 和 sphere，traceRay 做 sphere tracing，normal 用差�
 
 **对照阅读**
 
-#700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#389 Geomechanical / 工程化的距离场六边形柱阵
+#700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#389 Geomechanical / 工程化的距离场六边形柱阵、#174 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader
 
 **边界与注意**
 
@@ -627,7 +627,7 @@ scene 只包含 plane 和 sphere，traceRay 做 sphere tracing，normal 用差�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、纹理采样、法线_阴影_AO、PBR_BRDF
+- 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，texture 3，cubemap 1；预览 完整可预览
 
 **为什么读它**
@@ -650,7 +650,7 @@ scene 只包含 plane 和 sphere，traceRay 做 sphere tracing，normal 用差�
 
 **对照阅读**
 
-#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验
+#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader
 
 **边界与注意**
 
@@ -665,7 +665,7 @@ scene 只包含 plane 和 sphere，traceRay 做 sphere tracing，normal 用差�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_texture_input）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow、色调映射
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
 **为什么读它**
@@ -688,7 +688,7 @@ Pseudo Realtime Path Tracing 可作为“少样本伪路径追踪”的工程参
 
 **对照阅读**
 
-#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果
+#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#174 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader
 
 **边界与注意**
 
@@ -726,7 +726,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 
 **对照阅读**
 
-#937 RiverScape / 水体峡湾 progressive path tracer、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验
+#937 RiverScape / 水体峡湾 progressive path tracer、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...
 
 **边界与注意**
 
@@ -741,7 +741,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：4 / 教程，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、鼠标、法线_阴影_AO、PBR_BRDF、反射_折射_Fresnel
+- 技术标签：相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、Cubemap、鼠标、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -815,7 +815,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：3 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_karis_area_lights_gloss_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、纹理采样、抗锯齿、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、纹理采样、抗锯齿、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**
@@ -838,7 +838,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 
 **对照阅读**
 
-#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#174 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader
+#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#174 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验
 
 **边界与注意**
 

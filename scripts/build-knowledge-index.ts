@@ -288,7 +288,6 @@ const topicRules: TopicRule[] = [
       /ray.?trac(?:ing|e)?\b.{0,80}\b(?:bounce|monte|sample|accumul|global|reflect|refract)/i,
       /monte.?carlo/i,
       /importance.?sampl/i,
-      /bounce/i,
       /global illumination/i,
       /\bgi\b/i,
     ],
@@ -362,7 +361,7 @@ const topicRules: TopicRule[] = [
     title: 'Texture / Media Sampling',
     description: 'iChannel 纹理、cubemap、视频/音乐输入、采样和媒体资源依赖。',
     learning_use: '用于区分纯程序 shader 与依赖外部资源的 shader。',
-    terms: [/iChannel/i, /texture\s*\(/i, /textureLod/i, /cubemap/i, /sampler/i, /media/i, /纹理/i, /贴图/i],
+    terms: [/texture\s*\(/i, /textureLod/i, /texelFetch\s*\(/i, /cubemap/i, /sampler/i, /纹理采样/i, /贴图采样/i, /环境贴图/i],
   },
   {
     id: 'optimization-code-golf',
@@ -517,7 +516,7 @@ function derivePreviewCapability(input: {
   passTypes: Record<string, number>;
   inputTypes: Record<string, number>;
   mediaMap: MediaMap;
-  audioInputActive?: boolean;
+  musicInputActive?: boolean;
 }): PreviewCapabilityRecord {
   const allInputs = input.passes.flatMap((pass) => pass.inputs ?? []);
   const missingMediaInputs = allInputs
@@ -531,7 +530,7 @@ function derivePreviewCapability(input: {
     notes.push('包含 sound pass，查看器可生成并播放 shader 合成声音。');
   }
   if ((input.inputTypes.music ?? 0) > 0 || (input.inputTypes.musicstream ?? 0) > 0) {
-    if (input.audioInputActive === false) {
+    if (input.musicInputActive === false) {
       notes.push('包含 music/musicstream 元数据，但复核显示 GLSL 未采样音频；这里只作为外部媒体缺口记录。');
     } else {
       notes.push('依赖 music/musicstream，查看器可生成 WebAudio FFT/waveform 纹理；缺失外部流时使用 synthetic fallback。');
@@ -619,14 +618,18 @@ function audioInputMarkedMetadataOnly(text: string): boolean {
   ].some((pattern) => pattern.test(text));
 }
 
+function hasActiveMusicInput(text: string, inputTypes: Record<string, number>): boolean {
+  if (!hasMusicLikeInput(inputTypes)) return false;
+  return !audioInputMarkedMetadataOnly(text);
+}
+
 function hasActiveAudioInput(
   text: string,
   passTypes: Record<string, number>,
   inputTypes: Record<string, number>,
 ): boolean {
   if ((passTypes.sound ?? 0) > 0) return true;
-  if (!hasMusicLikeInput(inputTypes)) return false;
-  return !audioInputMarkedMetadataOnly(text);
+  return hasActiveMusicInput(text, inputTypes);
 }
 
 function recordAudioUsageText(record: KnowledgeRecord): string {
@@ -906,7 +909,7 @@ async function buildRecord(file: string, sequence: number, mediaMap: MediaMap): 
     Object.keys(passTypes).join(' '),
     Object.keys(inputTypes).join(' '),
   ].join('\n');
-  const audioInputActive = hasActiveAudioInput(haystack, passTypes, inputTypes);
+  const musicInputActive = hasActiveMusicInput(haystack, inputTypes);
   const capability = derivePreviewCapability({
     id,
     name,
@@ -915,7 +918,7 @@ async function buildRecord(file: string, sequence: number, mediaMap: MediaMap): 
     passTypes,
     inputTypes,
     mediaMap,
-    audioInputActive,
+    musicInputActive,
   });
   const topics = inferTopics(haystack, passTypes, inputTypes);
   const zhSubtitle = buildChineseSubtitle({
@@ -1107,7 +1110,7 @@ async function buildSubtitleRecords(records: KnowledgeRecord[]): Promise<Subtitl
 
 async function buildPreviewCapabilities(
   mediaMap: MediaMap,
-  audioInputActiveById = new Map<string, boolean>(),
+  musicInputActiveById = new Map<string, boolean>(),
 ): Promise<PreviewCapabilityFile> {
   const catalog = await readJson<CatalogFile>(catalogFile);
   const catalogDir = dirname(catalogFile);
@@ -1127,7 +1130,7 @@ async function buildPreviewCapabilities(
       passTypes,
       inputTypes,
       mediaMap,
-      audioInputActive: audioInputActiveById.get(entry.id),
+      musicInputActive: musicInputActiveById.get(entry.id),
     }));
   }
 
@@ -1430,13 +1433,13 @@ async function main(): Promise<void> {
   const topicOverrides = normalizeTopicOverrides(await readJson<TopicOverrideFile>(topicOverridesFile));
   applyTopicOverrides(records, topicOverrides);
 
-  const audioInputActiveById = new Map(
+  const musicInputActiveById = new Map(
     records.map((record): [string, boolean] => [
       record.id,
-      hasActiveAudioInput(recordAudioUsageText(record), record.pass_types, record.input_types),
+      hasActiveMusicInput(recordAudioUsageText(record), record.input_types),
     ]),
   );
-  const previewCapabilities = await buildPreviewCapabilities(mediaMap, audioInputActiveById);
+  const previewCapabilities = await buildPreviewCapabilities(mediaMap, musicInputActiveById);
   const topics = buildTopicRecords(records);
   const searchIndex = buildSearchIndex(records);
   const subtitleRecords = await buildSubtitleRecords(records);

@@ -150,7 +150,7 @@ const techniqueRules: Rule[] = [
   { path: 'technique.rendering-material.pbr-brdf', topicBoosts: ['lighting-materials'], signals: terms([['PBR|BRDF|GGX|microfacet|roughness|metallic', 18]]) },
   { path: 'technique.rendering-material.subsurface-scattering', signals: terms([['subsurface|SSS|translucency|次表面|透光|thickness', 18]]) },
   { path: 'technique.rendering-material.volumetric-rendering', topicBoosts: ['volumetric-clouds'], signals: terms([['volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射', 16]]) },
-  { path: 'technique.rendering-material.path-tracing', topicBoosts: ['path-tracing'], signals: terms([['path.?trac|monte.?carlo|importance.?sampl|bounce|路径追踪', 20]]) },
+  { path: 'technique.rendering-material.path-tracing', topicBoosts: ['path-tracing'], signals: terms([['path.?trac|ray.?tracer|monte.?carlo|importance.?sampl|global illumination|路径追踪', 20]]) },
   { path: 'technique.postprocess.blur-gaussian-bokeh', topicBoosts: ['postprocessing'], signals: terms([['blur|gaussian|bokeh|dof|模糊|散景|景深', 18]]) },
   { path: 'technique.postprocess.bloom-glow', topicBoosts: ['postprocessing'], signals: terms([['bloom|glow|辉光|光晕', 16]]) },
   { path: 'technique.postprocess.tonemapping', topicBoosts: ['postprocessing'], signals: terms([['tonemap|tone.?map|ACES|gamma|色调映射', 16]]) },
@@ -164,7 +164,7 @@ const techniqueRules: Rule[] = [
   { path: 'technique.state-simulation.particles', topicBoosts: ['simulation-fluid'], signals: terms([['particle|particles|粒子', 16]]) },
   { path: 'technique.state-simulation.reaction-diffusion', topicBoosts: ['simulation-fluid'], signals: terms([['reaction.?diffusion|反应扩散', 20]]) },
   { path: 'technique.state-simulation.cellular-automata', topicBoosts: ['simulation-fluid'], signals: terms([['cellular automata|game of life|元胞自动机|life board', 20]]) },
-  { path: 'technique.media-input.texture-sampling', topicBoosts: ['texture-media'], inputBoosts: ['texture'], signals: terms([['texture\\s*\\(|textureLod|纹理采样|贴图', 10]]) },
+  { path: 'technique.media-input.texture-sampling', topicBoosts: ['texture-media'], inputBoosts: ['texture'], signals: terms([['texture\\s*\\(|textureLod|texelFetch\\s*\\(|纹理采样|贴图采样', 10]]) },
   { path: 'technique.media-input.cubemap', inputBoosts: ['cubemap'], signals: terms([['cubemap|环境贴图', 18]]) },
   { path: 'technique.media-input.video', inputBoosts: ['video'], signals: terms([['video|视频', 18]]) },
   { path: 'technique.media-input.music-fft', topicBoosts: ['audio-sound'], inputBoosts: ['music', 'musicstream'], signals: terms([['music|FFT|spectrum|音频|频谱', 18]]) },
@@ -218,10 +218,14 @@ function audioInputMarkedMetadataOnly(text: string): boolean {
   ].some((pattern) => pattern.test(text));
 }
 
-function hasActiveAudioInput(record: KnowledgeRecord, haystack: string): boolean {
-  if ((record.pass_types?.sound ?? 0) > 0) return true;
+function hasActiveMusicInput(record: KnowledgeRecord, haystack: string): boolean {
   if (!hasMusicLikeInput(record.input_types ?? {})) return false;
   return !audioInputMarkedMetadataOnly(haystack);
+}
+
+function hasActiveAudioInput(record: KnowledgeRecord, haystack: string): boolean {
+  if ((record.pass_types?.sound ?? 0) > 0) return true;
+  return hasActiveMusicInput(record, haystack);
 }
 
 function labelFor(nodeByPath: Map<string, FlatNode>, path: string): string {
@@ -262,6 +266,7 @@ function recordHaystack(record: KnowledgeRecord): string {
     record.rewritten_summary,
     ...(record.reusable_tips ?? []),
     ...(record.limitations ?? []),
+    record.second_pass_review ?? '',
     record.deep_status ?? '',
     ...(record.rights_flags ?? []),
     Object.keys(record.pass_types ?? {}).join(' '),
@@ -280,7 +285,7 @@ function visualHaystack(record: KnowledgeRecord): string {
 }
 
 function scoreRule(rule: Rule, record: KnowledgeRecord, haystack: string, includeBoosts = true): RuleResult {
-  if (rule.path === 'technique.media-input.music-fft' && !hasActiveAudioInput(record, haystack)) {
+  if (rule.path === 'technique.media-input.music-fft' && !hasActiveMusicInput(record, haystack)) {
     return { path: rule.path, score: 0, matched_terms: [] };
   }
 

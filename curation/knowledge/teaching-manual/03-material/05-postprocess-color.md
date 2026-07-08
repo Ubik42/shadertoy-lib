@@ -67,17 +67,17 @@
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 44 |
-| 技术实现/后处理/Blur_Gaussian_Bokeh | 29 |
+| 技术实现/后处理/Blur_Gaussian_Bokeh | 32 |
 | 技术实现/运行能力/依赖外部媒体 | 28 |
 | 技术实现/音视频与输入/纹理采样 | 25 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 22 |
-| 技术实现/程序信号/Hash_随机 | 17 |
-| 技术实现/几何生成/SDF_Raymarching | 16 |
-| 技术实现/状态与模拟/多 Pass 管线 | 16 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 23 |
+| 技术实现/状态与模拟/多 Pass 管线 | 19 |
+| 技术实现/程序信号/Hash_随机 | 18 |
+| 技术实现/几何生成/SDF_Raymarching | 17 |
+| 技术实现/音视频与输入/视频输入 | 16 |
+| 技术实现/渲染与材质/法线_阴影_AO | 15 |
 | 技术实现/后处理/色散_RGB Shift | 14 |
-| 技术实现/渲染与材质/法线_阴影_AO | 13 |
-| 技术实现/音视频与输入/视频输入 | 13 |
-| 技术实现/音视频与输入/鼠标 | 12 |
+| 技术实现/音视频与输入/鼠标 | 13 |
 
 ## 技术簇与合并阅读
 
@@ -111,7 +111,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（5）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -135,7 +135,7 @@
 
 ### 坐标系统、时间驱动与调色（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/色散_RGB Shift、技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/色调映射、技术实现/后处理/色散_RGB Shift、技术实现/运行能力/可完整预览。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -155,7 +155,7 @@
 
 ### 相机射线与解析几何求交（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -164,7 +164,7 @@
 
 ### 火焰、极光、闪电、等离子与能量线（2）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/后处理/色散_RGB Shift、技术实现/后处理/Bloom_Glow。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/后处理/Bloom_Glow、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -173,7 +173,7 @@
 
 ### 云、雾、烟与体积积分（2）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览、技术实现/后处理/抗锯齿。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -227,7 +227,7 @@
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：1 / 教程，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
-- 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、曲线_线段距离、Bloom_Glow、色调映射、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、曲线_线段距离、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -265,7 +265,7 @@ pow(radius / distance, intensity) 是快速做 UI 光点、法术光晕、metaba
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 教程，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue_cc_by_nc_sa_3）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、分形_空间折叠、可完整预览、本地预览异常待排查
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、视频输入、Blur_Gaussian_Bokeh、分形_空间折叠、体积渲染
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -288,7 +288,7 @@ One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 s
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程
 
 **边界与注意**
 
@@ -326,7 +326,7 @@ Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按
 
 **对照阅读**
 
-#333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
+#333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#860 Video Glitch / 经典视频故障后处理 shader
 
 **边界与注意**
 
@@ -364,7 +364,7 @@ Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按
 
 **对照阅读**
 
-#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
+#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程
 
 **边界与注意**
 
@@ -530,7 +530,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、抗锯齿、Hash_随机、法线_阴影_AO、反射_折射_Fresnel、可完整预览
+- 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、抗锯齿、分形_空间折叠、Hash_随机、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -591,7 +591,7 @@ Analytical Motionblur 3D 可作为“无需时间超采样的几何运动模糊�
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader
+#559 Three Pass DOF Example / 多 pass 景深示例、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例、#505 [SH16B]Escape / 高速隧道逃离场景
 
 **边界与注意**
 
@@ -606,7 +606,7 @@ Analytical Motionblur 3D 可作为“无需时间超采样的几何运动模糊�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_crt_multipass_tutorial）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、麦克风_摄像头、纹理采样、视频输入、Bloom_Glow、色散_RGB Shift、CRT_Glitch_扫描线
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、麦克风_摄像头、视频输入、Bloom_Glow、色散_RGB Shift、CRT_Glitch_扫描线、可完整预览
 - Pass/Input：pass buffer 2，image 1；input buffer 3；预览 完整可预览
 
 **为什么读它**
@@ -644,7 +644,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、鼠标、Blur_Gaussian_Bokeh、可完整预览、依赖键盘_鼠标交互、流体模拟
+- 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、鼠标、Blur_Gaussian_Bokeh、可完整预览、依赖键盘_鼠标交互、流体模拟、时间累积
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -743,7 +743,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 
 **对照阅读**
 
-#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#899 Pixel Art Aesthetics / 把 3D 解析几何转译成手绘像素艺术的多 pass shader、#505 [SH16B]Escape / 高速隧道逃离场景
+#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#559 Three Pass DOF Example / 多 pass 景深示例
 
 **边界与注意**
 
@@ -758,7 +758,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_video_gaussian_blur）
-- 技术标签：纹理、Cubemap、视频与外部媒体、鼠标、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh、可完整预览、依赖外部媒体、依赖键盘_鼠标交互
+- 技术标签：纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input video 1；预览 完整可预览
 
 **为什么读它**
@@ -781,7 +781,7 @@ Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构
 
 **对照阅读**
 
-#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#581 Single-pass gaussian blur - fast / 单 pass 大半径高斯模糊优化 shader、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#513 edge glow / 视频后处理边缘发光 shader
+#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#581 Single-pass gaussian blur - fast / 单 pass 大半径高斯模糊优化 shader、#513 edge glow / 视频后处理边缘发光 shader、#628 Photoshop blends / GLSL 图层混合公式库
 
 **边界与注意**
 
@@ -819,7 +819,7 @@ Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构
 
 **对照阅读**
 
-#505 [SH16B]Escape / 高速隧道逃离场景、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#559 Three Pass DOF Example / 多 pass 景深示例、#561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader
+#505 [SH16B]Escape / 高速隧道逃离场景、#559 Three Pass DOF Example / 多 pass 景深示例、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo
 
 **边界与注意**
 
@@ -948,7 +948,7 @@ noise(p) 从噪声纹理 iChannel1 采样，并用 iTime 滚动坐标制造时�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_multipass_octagon_bokeh_blur_deep）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、Blur_Gaussian_Bokeh、Hash_随机、可完整预览、依赖外部媒体
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、可完整预览
 - Pass/Input：pass buffer 4，image 1；input buffer 6，texture 6；预览 完整可预览
 
 **为什么读它**
@@ -986,7 +986,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声、可完整预览、流体模拟
+- 技术标签：2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、抗锯齿、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1024,7 +1024,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、Blur_Gaussian_Bokeh、色散_RGB Shift、可完整预览、依赖外部媒体、依赖键盘_鼠标交互
+- 技术标签：纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、视频输入、Blur_Gaussian_Bokeh、色散_RGB Shift、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
 **为什么读它**
@@ -1047,7 +1047,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 
 **对照阅读**
 
-#628 Photoshop blends / GLSL 图层混合公式库、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
+#628 Photoshop blends / GLSL 图层混合公式库、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#710 Gaussian Blur / 单 pass 视频高斯模糊示例
 
 **边界与注意**
 
@@ -1062,7 +1062,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 进阶，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：流体、粒子、反应扩散与元胞自动机、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、键盘、鼠标、纹理采样、Blur_Gaussian_Bokeh、Domain Warping
+- 技术标签：流体、粒子、反应扩散与元胞自动机、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、键盘、鼠标、纹理采样、视频输入、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 2，image 1；input buffer 4，keyboard 2，texture 2；预览 视觉可预览
 
 **为什么读它**
@@ -1085,7 +1085,7 @@ Buffer A 维护一个二维向量场，注释里可以看到 reverse advection�
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
 
 **边界与注意**
 
@@ -1100,7 +1100,7 @@ Buffer A 维护一个二维向量场，注释里可以看到 reverse advection�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、2D SDF 图形、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1160,7 +1160,7 @@ Buffer A 维护一个二维向量场，注释里可以看到 reverse advection�
 
 **对照阅读**
 
-#590 GLOW TUTORIAL / 极简 glow 教学 shader、#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...、#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例
+#590 GLOW TUTORIAL / 极简 glow 教学 shader、#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例、#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...
 
 **边界与注意**
 
@@ -1236,7 +1236,7 @@ Pixel Art Aesthetics 是一个把 3D 解析几何转译成手绘像素艺术的�
 
 **对照阅读**
 
-#561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#559 Three Pass DOF Example / 多 pass 景深示例、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
+#559 Three Pass DOF Example / 多 pass 景深示例、#561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
 
 **边界与注意**
 
@@ -1274,7 +1274,7 @@ Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向
 
 **对照阅读**
 
-#801 Light rays / 非常干净的 2D light rays 函数样本、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#44 Hex Glitch / 复杂的六边形故障/干扰 shader、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader
+#801 Light rays / 非常干净的 2D light rays 函数样本、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#44 Hex Glitch / 复杂的六边形故障/干扰 shader、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader
 
 **边界与注意**
 
@@ -1289,7 +1289,7 @@ Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 参考，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、鼠标、纹理采样、色散_RGB Shift、Value_Perlin_Simplex 噪声、可完整预览、依赖外部媒体、依赖键盘_鼠标交互
+- 技术标签：坐标系统、时间驱动与调色、鼠标、纹理采样、Bloom_Glow、色散_RGB Shift、色调映射、Value_Perlin_Simplex 噪声、反射_折射_Fresnel
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1312,7 +1312,7 @@ Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向
 
 **对照阅读**
 
-#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#17 The Drive Home / 雨夜驾驶镜头 shader、#628 Photoshop blends / GLSL 图层混合公式库、#333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader
+#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#628 Photoshop blends / GLSL 图层混合公式库、#333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader、#941 oklab - optimized color mix / OKLab 感知混色优化演示
 
 **边界与注意**
 
@@ -1327,7 +1327,7 @@ Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、性能、压缩表达、Code Golf 与 Demoscene 技巧、解析几何求交、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、色调映射
+- 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、性能、压缩表达、Code Golf 与 Demoscene 技巧、解析几何求交、曲线_线段距离、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 1，image 1；input texture 3，buffer 1；预览 完整可预览
 
 **为什么读它**
@@ -1350,7 +1350,7 @@ Buffer A 是完整的 SDF 隧道场景。path(z) 用正弦横向摆动定义轨�
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#724 Unstable Universe / 多 pass 后处理链条示例、#559 Three Pass DOF Example / 多 pass 景深示例、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#559 Three Pass DOF Example / 多 pass 景深示例、#724 Unstable Universe / 多 pass 后处理链条示例、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo
 
 **边界与注意**
 
@@ -1440,7 +1440,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 教程，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_light_rays_2d）
-- 技术标签：云、雾、烟与体积积分、2D 形状函数、mask 与抗锯齿、体积渲染、可完整预览、依赖 Volume 资源
+- 技术标签：云、雾、烟与体积积分、2D 形状函数、mask 与抗锯齿、Blur_Gaussian_Bokeh、体积渲染、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1478,7 +1478,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 案例，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、音频、鼠标、键盘与交互控制、曲线_线段距离、鼠标、音乐 FFT、视频输入、Blur_Gaussian_Bokeh、依赖音频
+- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、音频、鼠标、键盘与交互控制、曲线_线段距离、鼠标、视频输入、Blur_Gaussian_Bokeh、Hash_随机、反射_折射_Fresnel
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -1501,7 +1501,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...、#559 Three Pass DOF Example / 多 pass 景深示例、#218 Lens Flare Example / 可复用的程序化镜头光斑 shader、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader
+#559 Three Pass DOF Example / 多 pass 景深示例、#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#218 Lens Flare Example / 可复用的程序化镜头光斑 shader
 
 **边界与注意**
 
@@ -1515,7 +1515,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 进阶，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、纹理采样、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh、CRT_Glitch_扫描线、Hash_随机
+- 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、纹理采样、视频输入、抗锯齿、Bloom_Glow、Blur_Gaussian_Bokeh、CRT_Glitch_扫描线
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 3，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1553,7 +1553,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 进阶，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：相机射线与解析几何求交、鼠标、Blur_Gaussian_Bokeh、可完整预览、依赖键盘_鼠标交互
+- 技术标签：相机射线与解析几何求交、鼠标、Blur_Gaussian_Bokeh、法线_阴影_AO、可完整预览、依赖键盘_鼠标交互、多 Pass 管线
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1666,7 +1666,7 @@ TV glitch 可拆成可开关的 vertical jerk、movement、static、scanline、R
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1741,7 +1741,7 @@ noise 是简单 value noise。map(vec2 p, float offset) 先用正弦扰动坐标
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、视频输入、Value_Perlin_Simplex 噪声、体积渲染、依赖音频
+- 技术标签：火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、SDF_Raymarching、鼠标、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -1754,7 +1754,7 @@ Circle & Polygon Lens Flare 是一个图像后处理或屏幕滤镜效果。代�
 
 **独特亮点**
 
-把外部纹理/音频/视频等输入当作可替换资源层。；Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。；技术实现/几何生成/SDF_Raymarching；技术实现/音视频与输入/音乐 FFT
+把外部纹理/音频/视频等输入当作可替换资源层。；Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。；技术实现/几何生成/SDF_Raymarching；技术实现/音视频与输入/鼠标
 
 **学习动作**
 
@@ -1764,7 +1764,7 @@ Circle & Polygon Lens Flare 是一个图像后处理或屏幕滤镜效果。代�
 
 **对照阅读**
 
-#17 The Drive Home / 雨夜驾驶镜头 shader、#724 Unstable Universe / 多 pass 后处理链条示例、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader
+#590 GLOW TUTORIAL / 极简 glow 教学 shader、#17 The Drive Home / 雨夜驾驶镜头 shader、#724 Unstable Universe / 多 pass 后处理链条示例、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader
 
 **边界与注意**
 
@@ -1855,7 +1855,7 @@ domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 案例，优先级 87
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_polar_box_motion_blur_eye_deep）
-- 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射、Hash_随机、可完整预览、时间累积
+- 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射、Hash_随机、可完整预览、反馈 Buffer
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1931,7 +1931,7 @@ glitch 不必全屏均匀应用，可以通过二次 raymarch 做对象遮罩。
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 核心，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、Blur_Gaussian_Bokeh、Hash_随机、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

@@ -67,17 +67,17 @@
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 10 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 9 |
 | 技术实现/几何生成/SDF_Raymarching | 9 |
 | 技术实现/运行能力/依赖音频 | 9 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 8 |
-| 技术实现/音视频与输入/纹理采样 | 8 |
-| 技术实现/音视频与输入/音乐 FFT | 8 |
 | 技术实现/音视频与输入/Sound Pass 合成声音 | 8 |
+| 技术实现/音视频与输入/纹理采样 | 7 |
 | 技术实现/渲染与材质/法线_阴影_AO | 6 |
 | 技术实现/运行能力/依赖外部媒体 | 6 |
 | 技术实现/后处理/CRT_Glitch_扫描线 | 5 |
-| 技术实现/渲染与材质/体积渲染 | 5 |
+| 技术实现/程序信号/Hash_随机 | 4 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 4 |
+| 技术实现/渲染与材质/体积渲染 | 4 |
 
 ## 技术簇与合并阅读
 
@@ -96,7 +96,7 @@
 
 ### Shader 内应用、小游戏、GUI 与文字系统（3）
 
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/后处理/CRT_Glitch_扫描线、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/后处理/CRT_Glitch_扫描线、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -146,7 +146,7 @@
 
 **对照阅读**
 
-#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader
+#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器
 
 **边界与注意**
 
@@ -184,7 +184,7 @@ Buffer A 是超过千行的主场景 tracing。它定义了大量 SDF 基元和�
 
 **对照阅读**
 
-#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader
+#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻
 
 **边界与注意**
 
@@ -199,7 +199,7 @@ Buffer A 是超过千行的主场景 tracing。它定义了大量 SDF 基元和�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、相机射线与解析几何求交、SDF_Raymarching、鼠标、音乐 FFT、Sound Pass 合成声音、抗锯齿
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、相机射线与解析几何求交、SDF_Raymarching、鼠标、Sound Pass 合成声音、抗锯齿、Hash_随机
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -237,7 +237,7 @@ Buffer A 是超过千行的主场景 tracing。它定义了大量 SDF 基元和�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Cubemap、音乐 FFT、Sound Pass 合成声音、纹理采样
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Cubemap、Sound Pass 合成声音、纹理采样、抗锯齿
 - Pass/Input：pass image 1，sound 1；input texture 5，cubemap 1；预览 完整可预览
 
 **为什么读它**
@@ -260,7 +260,7 @@ Image pass 加 Sound pass。Image 代码用 cueINCLOUDS、cueFLYIN、cueFRONTOF�
 
 **对照阅读**
 
-#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader
+#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader
 
 **边界与注意**
 
@@ -312,7 +312,7 @@ Image pass 加 Sound pass。Image 代码用 cueINCLOUDS、cueFLYIN、cueFRONTOF�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
-- 技术标签：音频、鼠标、键盘与交互控制、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、音乐 FFT、Sound Pass 合成声音、CRT_Glitch_扫描线、色调映射、Value_Perlin_Simplex 噪声
+- 技术标签：音频、鼠标、键盘与交互控制、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、Sound Pass 合成声音、CRT_Glitch_扫描线、色调映射、Value_Perlin_Simplex 噪声、依赖音频
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -350,7 +350,7 @@ Image pass 是完整的 256x192 ZX Spectrum 屏幕模拟。顶部大量 fnt* 常
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound_limited）
-- 技术标签：音频、鼠标、键盘与交互控制、大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样、视频输入
+- 技术标签：音频、鼠标、键盘与交互控制、大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Sound Pass 合成声音、纹理采样、视频输入、色调映射
 - Pass/Input：pass image 1，sound 1；input texture 5；预览 完整可预览
 
 **为什么读它**
@@ -388,7 +388,7 @@ Image pass 开头用宏开关组织模块：ROOM、CITY、EXPLOSIONS、PARTICLES
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_pathtraced_intro_sound）
-- 技术标签：PBR、BRDF、粗糙度与金属度、音频、鼠标、键盘与交互控制、多 Pass 管线、反馈 Buffer 与时间累积、体素、网格遍历与离散空间、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样
+- 技术标签：PBR、BRDF、粗糙度与金属度、音频、鼠标、键盘与交互控制、多 Pass 管线、反馈 Buffer 与时间累积、体素、网格遍历与离散空间、解析几何求交、SDF_Raymarching、Sound Pass 合成声音、纹理采样
 - Pass/Input：pass buffer 1，image 1，sound 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -426,7 +426,7 @@ Image pass 开头用宏开关组织模块：ROOM、CITY、EXPLOSIONS、PARTICLES
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 参考，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound_limited）
-- 技术标签：音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、音乐 FFT、Sound Pass 合成声音、纹理采样、CRT_Glitch_扫描线、Value_Perlin_Simplex 噪声
+- 技术标签：音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、麦克风_摄像头、Sound Pass 合成声音、纹理采样、视频输入、CRT_Glitch_扫描线
 - Pass/Input：pass image 1，sound 1；input texture 2；预览 完整可预览
 
 **为什么读它**
@@ -463,7 +463,7 @@ Image pass 的重点是样本块图像压缩/合成。decodeBlock(bits) 从一�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、音乐 FFT、Sound Pass 合成声音、纹理采样、视频输入
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、Sound Pass 合成声音、视频输入、CRT_Glitch_扫描线、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -501,7 +501,7 @@ Image pass 超过 1400 行，Sound pass 431 行。视觉部分用 SPRITE_DEC 宏
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：4 / 封顶，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：音频、鼠标、键盘与交互控制、性能、压缩表达、Code Golf 与 Demoscene 技巧、解析几何求交、SDF_Raymarching、Sound Pass 合成声音、Value_Perlin_Simplex 噪声、依赖音频、可完整预览
+- 技术标签：音频、鼠标、键盘与交互控制、性能、压缩表达、Code Golf 与 Demoscene 技巧、解析几何求交、SDF_Raymarching、Sound Pass 合成声音、Hash_随机、Value_Perlin_Simplex 噪声、依赖音频
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -524,7 +524,7 @@ intro 类 shader 应把视觉、logo 和声音一起分析，而不是只看静�
 
 **对照阅读**
 
-#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader
+#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...
 
 **边界与注意**
 

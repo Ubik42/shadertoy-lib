@@ -64,15 +64,15 @@
 | 技术实现/几何生成/SDF_Raymarching | 5 |
 | 技术实现/运行能力/可完整预览 | 4 |
 | 技术实现/音视频与输入/纹理采样 | 3 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 3 |
 | 技术实现/运行能力/依赖外部媒体 | 3 |
+| 技术实现/后处理/抗锯齿 | 2 |
 | 技术实现/渲染与材质/法线_阴影_AO | 2 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 2 |
+| 技术实现/音视频与输入/鼠标 | 2 |
 | 技术实现/状态与模拟/多 Pass 管线 | 2 |
-| 技术实现/后处理/抗锯齿 | 1 |
+| 技术实现/后处理/色调映射 | 1 |
 | 技术实现/后处理/Blur_Gaussian_Bokeh | 1 |
 | 技术实现/几何生成/解析几何求交 | 1 |
-| 技术实现/音视频与输入/键盘 | 1 |
-| 技术实现/音视频与输入/鼠标 | 1 |
 
 ## 技术簇与合并阅读
 
@@ -80,7 +80,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（3）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/后处理/Blur_Gaussian_Bokeh。 本章目标仍然是：建立读源码顺序：先找 pass、入口、相机、map、shade、后处理，再记录可复用函数。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖键盘_鼠标交互。 本章目标仍然是：建立读源码顺序：先找 pass、入口、相机、map、shade、后处理，再记录可复用函数。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -97,7 +97,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 读 ShaderToy 工程、拆函数与调试
 - 难度与角色：3 / 教程，优先级 100
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、键盘、纹理采样、法线_阴影_AO
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、键盘、纹理采样、视频输入
 - Pass/Input：pass buffer 4，image 1；input buffer 11，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -135,7 +135,7 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 读 ShaderToy 工程、拆函数与调试
 - 难度与角色：3 / 教程，优先级 97
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_tutorial）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、纹理采样、法线_阴影_AO、可完整预览
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、纹理采样、色调映射、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -173,7 +173,7 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 读 ShaderToy 工程、拆函数与调试
 - 难度与角色：3 / 教程，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、Blur_Gaussian_Bokeh、可完整预览
+- 技术标签：SDF 基元、布尔组合与 Raymarching、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、鼠标、抗锯齿、Blur_Gaussian_Bokeh、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

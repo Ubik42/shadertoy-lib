@@ -69,12 +69,12 @@
 | 技术实现/渲染与材质/法线_阴影_AO | 25 |
 | 技术实现/运行能力/可完整预览 | 25 |
 | 技术实现/几何生成/体素_网格遍历 | 24 |
-| 技术实现/几何生成/SDF_Raymarching | 23 |
-| 技术实现/音视频与输入/纹理采样 | 17 |
+| 技术实现/几何生成/SDF_Raymarching | 24 |
+| 技术实现/音视频与输入/纹理采样 | 18 |
 | 技术实现/运行能力/依赖外部媒体 | 17 |
 | 技术实现/程序信号/Hash_随机 | 13 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 13 |
-| 技术实现/渲染与材质/体积渲染 | 12 |
+| 技术实现/渲染与材质/体积渲染 | 13 |
 | 技术实现/几何生成/解析几何求交 | 11 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 8 |
 | 技术实现/运行能力/依赖 Volume 资源 | 8 |
@@ -85,7 +85,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（9）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/体素_网格遍历、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -111,7 +111,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（4）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/几何生成/体素_网格遍历。 本章目标仍然是：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/音视频与输入/纹理采样。 本章目标仍然是：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -138,7 +138,7 @@
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 98
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_isosurface_sss_cubemap）
-- 技术标签：半透明、次表面散射与有机材质、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、体素_网格遍历、Cubemap、键盘、鼠标
+- 技术标签：半透明、次表面散射与有机材质、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、体素_网格遍历、Cubemap、键盘
 - Pass/Input：pass buffer 2，common 1，cubemap 1，image 1；input cubemap 5，buffer 3，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -176,7 +176,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 97
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_voxel_cone_tracing）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、体素_网格遍历、Cubemap、键盘、鼠标
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、Cubemap、键盘、鼠标、纹理采样
 - Pass/Input：pass buffer 1，common 1，cubemap 1，image 1；input buffer 3，cubemap 2，keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
@@ -214,7 +214,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 97
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_procedural_voxel_castle_feedback）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、体素_网格遍历、鼠标、抗锯齿、Blur_Gaussian_Bokeh
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、体素_网格遍历、鼠标、纹理采样、抗锯齿
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 7；预览 完整可预览
 
 **为什么读它**
@@ -366,7 +366,7 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_geometric_cellular_cubemap）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、体素_网格遍历、Cubemap、纹理采样、色调映射
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、高度场追踪、SDF_Raymarching、体素_网格遍历、Cubemap、纹理采样
 - Pass/Input：pass common 1，cubemap 1，image 1；input cubemap 2，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -404,7 +404,7 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、Bloom_Glow、Blur_Gaussian_Bokeh
+- 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、Cubemap、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 1，common 1，image 1；input texture 2，buffer 1，cubemap 1；预览 完整可预览
 
 **为什么读它**
@@ -442,7 +442,7 @@ Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_snub_polygon_raymarch_traversal）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、色调映射、Hash_随机
+- 技术标签：SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、体素_网格遍历、纹理采样、色调映射
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -594,7 +594,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：3 / 教程，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_grid_traversal）
-- 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、视频输入、Value_Perlin_Simplex 噪声
+- 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、体素_网格遍历、视频输入、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -617,7 +617,7 @@ Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的�
 
 **对照阅读**
 
-#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader
+#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...
 
 **边界与注意**
 
@@ -708,7 +708,7 @@ distScene 返回距离 + hue，可以把材质类别压进一个 vec2，适合�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：3 / 教程，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sparse_grid_cell_exit_marching_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、空间重复、镜像、折叠与分形距离估计、解析几何求交、SDF_Raymarching、体素_网格遍历、分形_空间折叠、Hash_随机
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、空间重复、镜像、折叠与分形距离估计、解析几何求交、SDF_Raymarching、体素_网格遍历、Bloom_Glow、分形_空间折叠
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -769,7 +769,7 @@ Sparse grid marching 是一个稀疏重复网格 marching 技术示例。它把�
 
 **对照阅读**
 
-#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin...、#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...
+#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果
 
 **边界与注意**
 
@@ -807,7 +807,7 @@ DDA 的状态核心是当前格子、每轴步长、每轴到边界距离和步�
 
 **对照阅读**
 
-#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin...、#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...
+#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...、#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin...、#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...
 
 **边界与注意**
 
@@ -860,7 +860,7 @@ DDA 的状态核心是当前格子、每轴步长、每轴到边界距离和步�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_4）
-- 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、解析几何求交、体素_网格遍历、Hash_随机、法线_阴影_AO、反射_折射_Fresnel、可完整预览
+- 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、解析几何求交、体素_网格遍历、Hash_随机、法线_阴影_AO、路径追踪、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -936,7 +936,7 @@ Image + Common 两个 pass。map 用体积噪声 iChannel1 生成基础距离场
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：3 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿、解析几何求交、体素_网格遍历、纹理采样、视频输入、Hash_随机、法线_阴影_AO
+- 技术标签：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、视频输入、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1126,7 +1126,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：3 / 核心，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、Bloom_Glow、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1149,7 +1149,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 
 **对照阅读**
 
-#946 Sparse grid marching / 稀疏重复网格 marching 技术示例、#843 Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#867 Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本
+#946 Sparse grid marching / 稀疏重复网格 marching 技术示例、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#843 Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景、#867 Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本
 
 **边界与注意**
 
