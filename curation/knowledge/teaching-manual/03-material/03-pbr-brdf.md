@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #316 Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个极简 SDF 场景上的 PBR 管线示例。shader 用球和地面验证 GGX、Smith visibility、Schlick Fresnel、Burley diffuse、spherical harmonics 间接光、Karis… | [doc](../../../deep-generated/shaders/XlKSDR-Physically-based_SDF.md) |
-| #700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作... | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Pseudo Realtime Path Tracing 可作为“少样本伪路径追踪”的工程参考。它牺牲物理严谨性，用窄 cone 反射、低分辨率渲染、时间混合、随机发光 tile 和 bloom 换取实时可看的彩色 GI。 | [doc](../../../deep-generated/shaders/ssycDR-Pseudo_Realtime_Path_Tracing.md) |
 | #389 Geomechanical / 工程化的距离场六边形柱阵 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个工程化的距离场六边形柱阵。它以圆角 hex prism 为基础 primitive，组合 raymarch、DFAO/DFSS、塑料 PBR 和雾化后期，生成密集的 geomechanical 地表。 | [doc](../../../deep-generated/shaders/MdcXzn-Geomechanical.md) |
 
 本章学习目标：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
@@ -68,7 +67,7 @@
 - 难度范围：3-5
 - 角色结构：参考 11，教程 7，封顶 1，核心 1
 - 预览能力：完整可预览 15，视觉可预览 5
-- 整理质量：初次深读 20，二次复查 15，二次审计候选 18
+- 整理质量：初次深读 20，二次复查 16，二次审计候选 18
 
 高频辅助技术：
 
@@ -672,7 +671,7 @@ scene 只包含 plane 和 sphere，traceRay 做 sphere tracing，normal 用差�
 - 深读：[doc](../../../deep-generated/shaders/ssycDR-Pseudo_Realtime_Path_Tracing.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_texture_input）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_texture_input）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow、色调映射
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2；预览 完整可预览
 

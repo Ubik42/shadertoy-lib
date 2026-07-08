@@ -5,18 +5,18 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 341,
+    "queued_count": 333,
     "p0": 0,
     "p1": 57,
-    "p2": 284
+    "p2": 276
   },
   "counts_by_category": {
     "second-pass-reviewed": 275,
-    "complex-technique": 245,
+    "complex-technique": 238,
     "top-200-audit": 200,
-    "multi-pass-feedback": 173,
+    "multi-pass-feedback": 166,
     "preview-capability-gap": 112,
-    "media-runtime-audit": 107,
+    "media-runtime-audit": 106,
     "missing-media": 65,
     "interaction-audit": 58,
     "preview-or-render-issue": 25,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 0,
     "P1": 57,
-    "P2": 284
+    "P2": 276
   },
   "queue": [
     {
@@ -7215,53 +7215,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "DstcWn",
-      "name": "Raytraced Rolling Ball",
-      "zh_subtitle": "实时伪路径追踪走廊场景",
-      "author": "Shane",
-      "likes": 151,
-      "sequence": 620,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/DstcWn",
-      "document_path": "curation/deep-generated/shaders/DstcWn-Raytraced_Rolling_Ball.md",
-      "local_folder": "assets/love-top-1000/000151-DstcWn-Raytraced_Rolling_Ball",
-      "render_sample": "artifacts/render-samples/DstcWn-Raytraced_Rolling_Ball.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "3dlSzs",
       "name": "GLSL Auto Tetris",
       "zh_subtitle": "GPU framebuffer Tetris 状态机 shader",
@@ -7314,106 +7267,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "wllczX",
-      "name": "Phyllotaxes",
-      "zh_subtitle": "Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...",
-      "author": "tdhooper",
-      "likes": 143,
-      "sequence": 690,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wllczX",
-      "document_path": "curation/deep-generated/shaders/wllczX-Phyllotaxes.md",
-      "local_folder": "assets/love-top-1000/000143-wllczX-Phyllotaxes",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ssycDR",
-      "name": "Pseudo Realtime Path Tracing",
-      "zh_subtitle": "Pseudo Realtime Path Tracing 可作...",
-      "author": "Shane",
-      "likes": 143,
-      "sequence": 700,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ssycDR",
-      "document_path": "curation/deep-generated/shaders/ssycDR-Pseudo_Realtime_Path_Tracing.md",
-      "local_folder": "assets/love-top-1000/000143-ssycDR-Pseudo_Realtime_Path_Tracing",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_texture_input",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "MddcRr",
@@ -7530,57 +7383,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "3dXGWB",
-      "name": "Stop Motion Fox",
-      "zh_subtitle": "“shader 内嵌低模网格 + buffer 顶点动画 +...",
-      "author": "iq",
-      "likes": 129,
-      "sequence": 824,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3dXGWB",
-      "document_path": "curation/deep-generated/shaders/3dXGWB-Stop_Motion_Fox.md",
-      "local_folder": "assets/love-top-1000/000129-3dXGWB-Stop_Motion_Fox",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_multipass_mesh_animation",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "dtl3Dr",
       "name": "3D Audio Visualizer",
       "zh_subtitle": "火焰、能量或发光体效果",
@@ -7635,142 +7437,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "Ns2fzy",
-      "name": "Kleinian Seahorse",
-      "zh_subtitle": "带路径追踪积累的 Kleinian 分形海马",
-      "author": "tdhooper",
-      "likes": 123,
-      "sequence": 875,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Ns2fzy",
-      "document_path": "curation/deep-generated/shaders/Ns2fzy-Kleinian_Seahorse.md",
-      "local_folder": "assets/love-top-1000/000123-Ns2fzy-Kleinian_Seahorse",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_kleinian_path_traced_feedback",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "audio-sound",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XsGyDh",
-      "name": "Raytraced Quartic Surface",
-      "zh_subtitle": "解析四次曲面 ray tracing shader",
-      "author": "Shane",
-      "likes": 120,
-      "sequence": 921,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XsGyDh",
-      "document_path": "curation/deep-generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md",
-      "local_folder": "assets/love-top-1000/000120-XsGyDh-Raytraced_Quartic_Surface",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_quartic_raytrace",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "wsB3Rz",
-      "name": "[twitch] Ink & Silver",
-      "zh_subtitle": "[twitch] Ink & Silver 是一个 livec...",
-      "author": "yx",
-      "likes": 114,
-      "sequence": 990,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wsB3Rz",
-      "document_path": "curation/deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md",
-      "local_folder": "assets/love-top-1000/000114-wsB3Rz-_twitch_Ink_Silver",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_reflective_ink_silver_cage_deep",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "path-tracing",
-        "simulation-fluid",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "Mss3zM",
@@ -8243,50 +7909,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "WtSBzh",
-      "name": "prism liquid",
-      "zh_subtitle": "透明棱镜与液滴的 raymarch 小品",
-      "author": "louis_C",
-      "likes": 241,
-      "sequence": 239,
-      "priority": "P2",
-      "score": 26,
-      "categories": [
-        "media-runtime-audit",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WtSBzh",
-      "document_path": "curation/deep-generated/shaders/WtSBzh-prism_liquid.md",
-      "local_folder": "assets/love-top-1000/000241-WtSBzh-prism_liquid",
-      "render_sample": "artifacts/render-samples/WtSBzh-prism_liquid.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "buffer": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "3lKyDR",

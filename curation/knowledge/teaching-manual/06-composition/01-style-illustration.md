@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 16，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 17，二次审计候选 26
 
 高频辅助技术：
 
@@ -1490,7 +1490,7 @@ Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属
 - 深读：[doc](../../../deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_reflective_ink_silver_cage_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_reflective_ink_silver_cage_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、纹理采样、视频输入、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1514,7 +1514,7 @@ Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader
+#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#452 Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》...
 
 **边界与注意**
 

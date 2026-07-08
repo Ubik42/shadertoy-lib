@@ -80,10 +80,22 @@ Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + �
 - 景深 gather 用固定屏幕步长，分辨率变化时视觉强度可能需要重新调。
 - thumbnail: assets/love-top-1000/000129-3dXGWB-Stop_Motion_Fox/thumbnail.jpg
 
+## 二次复查记录
+
+Stop Motion Fox 是教学地图里非常重要的“非 SDF 几何路线”样本。很多 Shadertoy 学习会默认把 3D 等同于 raymarch SDF，但这条使用的是内嵌低模 mesh、buffer 顶点缓存、暴力三角形求交和三角地形 traversal。它证明 Shadertoy 也能承载小型传统几何管线。
+
+数据流是这条的重点。Common 存 290 个顶点和 576 个面；Buffer A 按 face/vertex 把原始顶点取出，经过 `animate` 之后写入 64x64 texture。动画本身先把时间量化到 8 fps，再按身体部位做胸腔、尾巴和头部的局部形变，停格质感由时间量化直接产生。Buffer B 再从这张 texture 读取动画后的三角形顶点，做 ray-triangle intersection。
+
+渲染上，`intersectMesh` 先用包围盒裁剪，再遍历所有面；`intersectTerrain` 走的是 triangulated heightfield traversal，而不是高度场固定步进。狐狸按三角 face id 分配白色、棕色、深色块，雪地按法线和 hash 生成颗粒与斑驳，最终 Image pass 用输出 alpha/depth 做景深 gather、胶片噪声和调色。
+
+教学上它可以连接两个世界：一边是 Shadertoy 的多 pass texture 数据流，另一边是传统图形学的 mesh、triangle intersection、barycentric、heightfield、depth postprocess。它不适合直接扩展到复杂模型，但非常适合说明“当模型足够小且风格低模时，暴力三角求交是可接受的”。
+
 ## 后续复查重点
 
 - 可作为“shader 内 mesh 编码”“多 pass 几何缓存”“低 FPS 风格动画”的重点样本。
 - 和 Triangulated Heightfield Trick、mesh/voxel 类样本建立关联，便于 AI 检索到非 SDF 的几何渲染路线。
+- 教学书中应单独标出资源/许可来源，避免把外部狐狸模型误认为纯程序生成。
+- 可补数据流图：Common packed mesh -> Buffer A animated vertices -> Buffer B ray tracing -> Image DOF。
 
 ## 结构化初稿来源
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:02:32.985Z",
+  "generated_at": "2026-07-08T03:06:00.755Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -32137,9 +32137,11 @@
       "document_path": "curation/deep-generated/shaders/WtSBzh-prism_liquid.md",
       "likes": 241,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
         "multi-pass-feedback",
+        "simulation-fluid",
         "audio-sound",
         "texture-media"
       ],
@@ -134391,6 +134393,7 @@
         "fractal-folding",
         "lighting-materials",
         "path-tracing",
+        "multi-pass-feedback",
         "simulation-fluid",
         "texture-media",
         "visual-composition"

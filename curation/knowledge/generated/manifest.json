@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 611
+        "count": 612
       },
       {
         "id": "raymarching-sdf",
@@ -462,12 +462,12 @@
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 336
+        "count": 337
       },
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 209
+        "count": 210
       },
       {
         "id": "patterns-geometry",

@@ -46,6 +46,22 @@ Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析
 - 源码没有明确整体许可证标记，后续复用应保留来源链接。
 - 本条目已完成源码和本地截图复核。
 
+## 二次复查记录
+
+Raytraced Rolling Ball 在教学地图里应归入“实时伪路径追踪小场景”的分支，适合放在基础 ray tracer 与完整 path tracer 之间。它的场景非常克制：一个解析球和一个盒状走廊，但作者把预算花在 12 samples、3 bounce、程序化 emissive tile、粗糙反射和时间累积上，所以画面看起来有彩色全局光、反射和摄影后期，而不是普通 raymarch demo。
+
+最值得拆的是光如何进入系统。球面和墙面都不是放了真实灯具，而是用 `distField` / `distField2` 生成方格距离场，再按 cell id 随机决定哪些格子发光。路径循环每次命中表面先 `sCol += emissive * through`，再 `through *= oCol`，下一跳方向在镜面反射和余弦半球采样之间按 roughness 混合。这样发光格子的颜色会通过 throughput 被带到后续表面，形成“像 GI 一样”的染色。
+
+和 `Pseudo Realtime Path Tracing` 相比，这条更强调滚动球作为反射主体，以及 Image pass 的镜头后处理。Buffer A 的 alpha 存第一跳平均距离，Image pass 用它做 25 taps 景深；随后 `HARDWARE_BLOOM` 用 mip/jitter 采样叠出亮部扩散。教学上要把它拆成两个阶段：Buffer A 负责光线与能量传播，Image 负责摄影感。
+
+它的独特点是工程取舍非常清楚：解析求交节省几何成本，发光图案节省光源管理成本，时间累积节省单帧采样成本，后处理弥补低样本噪声。缺点也同样清楚：没有重投影，所以相机和球运动会产生 temporal smear；粗糙反射是艺术混合，不是严谨 BRDF。
+
+## 后续复查重点
+
+- 教学书中可和 `Pseudo Realtime Path Tracing` 放成一组，说明同类架构如何换主体和后期。
+- 可补一张数据流图：Buffer A path trace/alpha depth -> Image DOF -> hardware bloom -> grade。
+- 前端源码入口应优先跳到 Buffer A 的 bounce loop 和 Image pass 的 `DpthFld`。
+
 ## 复核证据
 
 - 本地截图：`artifacts/render-samples/DstcWn-Raytraced_Rolling_Ball.png`

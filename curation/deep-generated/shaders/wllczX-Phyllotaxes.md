@@ -80,11 +80,23 @@ Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄影感”的高�
 - thumbnail: assets/love-top-1000/000143-wllczX-Phyllotaxes/thumbnail.jpg
 - no external media dependency detected
 
+## 二次复查记录
+
+Phyllotaxes 是“程序化植物建模 + 路径追踪摄影感”的高级样本。它不是用噪声堆出一团植物，而是先建立叶序坐标系统，再在每个 cell 中生成单片叶子的 SDF。教学上应该先讲 phyllotaxis 布局，再讲叶片造型，最后才讲多 bounce 和调色。
+
+`calcPhyllotaxis` 用 `vec2(5,8)` 构造旋转与缩放矩阵，把球面角坐标变成近似斐波那契/叶序格。`mBloom` 把点转成经纬角后，只遍历附近 3x3 cell；每个 cell 通过 `calcCellData` 得到叶片中心和生长时间，再把当前点旋到叶片局部空间交给 `leaf`。这说明复杂植物不一定要生成 mesh，局部坐标和邻域查询就能在 SDF 中隐式铺开大量叶片。
+
+`leaf` 是本条最值得教学拆解的函数。它用长度、生长时间、厚度、宽度、pointy、slice、wedge、smooth min/max 控制叶片从核心到尖端的轮廓、弯曲、边缘和厚度。`BloomSpec` 则把不同莲座的尺寸、拉伸、厚度、颜色倾向分离出来，最终 `map` 组合三团 bloom，形成多肉盆栽式构图。
+
+材质不是后贴贴图，而是从叶片的 `edge`、`slice`、`cellt`、`uv` 和 Voronoi/fbm 噪声生成粉霜、斑点、边缘染色和品种差异。路径追踪部分再用 bokeh 抖动相机原点、太阳 cone sample、阴影 march 和多 bounce 累积，把程序模型拍成一张“微距照片”。这条适合用来说明：高质量自然物体往往是结构规律、局部形态和摄影采样共同作用的结果。
+
 ## 后续复查重点
 
 - 可抽取 `calcPhyllotaxis`、`leaf`、`mBloom` 为“程序化叶序建模”技术页。
 - 前端源码入口应优先展示 `buffer_a.glsl` 的 modeling 区和 `Image` 的 ACES 调色。
 - 如果做生成任务，可把它标记为“植物/多肉/叶片 SDF/路径追踪”参考。
+- 教学书中应和普通 terrain/noise 自然景观区分，单独归入“程序化器官/植物结构”。
+- 可补一张叶片 SDF 示意：cell -> local leaf frame -> slice/wedge/thickness -> material attributes。
 
 ## 结构化初稿来源
 

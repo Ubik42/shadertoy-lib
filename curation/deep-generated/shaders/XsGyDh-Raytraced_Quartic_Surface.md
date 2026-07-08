@@ -55,11 +55,22 @@ Pass 结构如下：
 - 作者也在注释中说明折射/反射 loop 是快速拼接版本，没有严格介质栈。
 - jittered shadows 和 temporal blur 是视觉 hack，单帧或不同帧率下可能有抖动。
 
+## 二次复查记录
+
+Raytraced Quartic Surface 是“解析隐式曲面 ray tracing”的关键案例，应和普通 SDF raymarch 分开讲。它的技术价值在于：当物体可以写成四次隐式方程时，射线相交不必步进，可以把 `ro + rd * t` 代入方程，得到关于 `t` 的四次多项式，再求实根。
+
+`quarticIntersect` 的代码很长，但概念很清楚。先选择曲面系数，默认是 Goursat / tangle cube-like surface；再把 ray origin 和 direction 变换到物体局部空间；随后展开 `C4*t^4 + C3*t^3 + C2*t^2 + C1*t + C0 = 0`。`solve_quartic` 返回最多 4 个根，代码排序后取最近正根，并用根序号奇偶判断命中的是外表面还是内表面。这一点对折射非常重要。
+
+法线同样不是差分，而是 `quarticNorm` 对隐式方程求偏导，再通过逆变换回世界空间。渲染循环在命中四次曲面时根据 outer/inner 翻转法线，尝试 `refract`，失败或命中墙面时改走反射，并在每次折射后反转折射率。作者自己也说明这不是完整介质栈，而是快速拼接的反射/折射 loop，但足以产生玻璃数学物体的视觉。
+
+教学上，这条最适合作为“数学曲面和工程后期的组合”：Buffer A 负责解析相交、解析法线、透明 bounce、墙地贴图、jittered shadow 和轻微 temporal blur；Image pass 再以伪光源为中心做 radial blur/godray。学习者要注意，最终冲击力有一半来自后期，关闭 radial blur 才能真正观察四次曲面本体。
+
 ## 后续复查重点
 
 - 把 `quarticIntersect()` 拆成“隐式曲面 ray 代入 -> 多项式求根”的数学图解。
 - 做一个关闭 radial blur 的预览，便于检查主体四次曲面。
 - 与基础 sphere/plane ray tracer 和 Cornell path tracer 条目形成 ray tracing 学习阶梯。
+- 教学书中应明确“解析求根”和“SDF sphere tracing”的成本、稳定性和可编辑性差异。
 
 ## 结构化初稿来源
 

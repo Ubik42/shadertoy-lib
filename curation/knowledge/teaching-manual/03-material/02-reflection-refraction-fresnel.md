@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 17，二次审计候选 29
+- 整理质量：初次深读 40，二次复查 18，二次审计候选 29
 
 高频辅助技术：
 
@@ -851,7 +851,7 @@ Bubble Buckey Balls 是一个重复 buckyball SDF 场景，亮点在“几何对
 
 **对照阅读**
 
-#402 marble / 玻璃弹珠 raymarch shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#975 DragonBall / 极简透明橙色球 SDF shader
+#402 marble / 玻璃弹珠 raymarch shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#239 prism liquid / 透明棱镜与液滴的 raymarch 小品、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验
 
 **边界与注意**
 
@@ -1003,7 +1003,7 @@ Buffer A 和 Buffer B 都在生成随时间演化的向量/状态场。Buffer A 
 
 **对照阅读**
 
-#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#975 DragonBall / 极简透明橙色球 SDF shader
+#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#239 prism liquid / 透明棱镜与液滴的 raymarch 小品
 
 **边界与注意**
 
@@ -1283,7 +1283,7 @@ Buffer A 是主要三维渲染 pass，包含 opIcosahedron、map、trace、softS
 - 深读：[doc](../../../deep-generated/shaders/WtSBzh-prism_liquid.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、半透明、次表面散射与有机材质、SDF_Raymarching、Sound Pass 合成声音、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1，sound 1；input buffer 1；预览 完整可预览
 
@@ -1307,7 +1307,7 @@ Buffer A 是主渲染。map(p) 先用 moda 对 xz 做角向重复，生成棱镜
 
 **对照阅读**
 
-#892 Creation Stone / 透明蓝色宝石/水晶 shader、#492 a study of glass / 多阶段玻璃折射研究 shader、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#402 marble / 玻璃弹珠 raymarch shader
+#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#402 marble / 玻璃弹珠 raymarch shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#492 a study of glass / 多阶段玻璃折射研究 shader
 
 **边界与注意**
 

@@ -77,11 +77,22 @@ Pseudo Realtime Path Tracing 可作为“少样本伪路径追踪”的工程参
 - 时间混合无 reprojection，摄像机或灯光快速变化会拖影。
 - thumbnail: assets/love-top-1000/000143-ssycDR-Pseudo_Realtime_Path_Tracing/thumbnail.jpg
 
+## 二次复查记录
+
+Pseudo Realtime Path Tracing 是理解“为什么很多 Shadertoy path tracing 叫 pseudo”的好案例。它确实有 path loop、throughput、emissive contribution 和多 bounce，但它并不追求严格能量守恒或无偏采样。作者明确采用窄 cone 反射、低分辨率 buffer、固定混合和廉价 bloom，让少样本也能实时可看。
+
+Buffer A 的几何只有中央球和房间盒体，全部用解析相交。复杂感来自表面 pattern：`distField` 把墙面划成错行、随机细分、圆角方块，部分 cell 从纹理取色后变成 emissive tile；球面也用类似网格随机点亮。路径循环每帧 16 samples、最多 4 bounce，命中后先累加 `emissive * through`，再用 `through *= oCol` 把表面颜色带给后续反弹。
+
+它的关键近似是反弹方向：不是对半球 BRDF 做完整采样，而是 `rd = normalize(ref + rrd * rough)`，围绕理想反射方向加一点随机扰动。这样更像“模糊反射 cone tracing”，噪声比漫反射半球采样低，画面也更亮、更 demo scene，但物理意义弱。教学上要把它当作实时视觉策略，而不是严谨 path tracing 公式。
+
+Image pass 进一步说明这种工程取舍：Buffer A 限制渲染高度，再由 Image 上采样；硬件 bloom 用随机纹理和 mip 采样扩散亮部；`tanh` tone 和 gamma 让发光 tile 的高动态范围更容易看。它适合教“实时小场景 GI 的拼装思维”：几何要简单，光源要程序化，采样要集中，后期要补足。
+
 ## 后续复查重点
 
 - 前端源码入口应优先跳到 `buffer_a.glsl` 的 `intersect`、`distField` 和 bounce loop。
 - 可抽取“narrow-cone reflection path tracing”与“emissive tile room”两个技术点。
 - 本地预览需检查两个 texture 是否都已拉取并能被 renderer 采样。
+- 教学书里应明确它与无偏 path tracing、screen-space bloom、temporal accumulation 的区别。
 
 ## 结构化初稿来源
 

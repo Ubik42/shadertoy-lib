@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:02:32.196Z",
+  "generated_at": "2026-07-08T03:05:59.946Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -21192,9 +21192,11 @@
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "lighting-materials",
           "multi-pass-feedback",
+          "simulation-fluid",
           "audio-sound",
           "texture-media"
         ],
@@ -88239,6 +88241,7 @@
           "fractal-folding",
           "lighting-materials",
           "path-tracing",
+          "multi-pass-feedback",
           "simulation-fluid",
           "texture-media",
           "visual-composition"

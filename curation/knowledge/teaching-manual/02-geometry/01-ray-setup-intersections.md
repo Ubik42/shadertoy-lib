@@ -35,10 +35,10 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #314 Ray Tracing - Primitives / ray-primitive intersection 函数库加... | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 ray-primitive intersection 函数库加可视化 path tracer。Common tab 汇总多种解析相交例程，Buffer A 用它们搭出 primitive 展台，并通过反射、折射、景深和帧累积展示这些… | [doc](../../../deep-generated/shaders/tl23Rm-Ray_Tracing_-_Primitives.md) |
-| #921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader | 已深读，建议二次审计（reviewed_visual_and_code_quartic_raytrace） | 解析四次曲面 ray tracing shader。它把 ray 代入一般四次曲面方程求四次根，使用解析偏导法线做透明曲面的折射/反射，再通过 buffer temporal blur 和 image radial blur 得到玻璃曲面… | [doc](../../../deep-generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md) |
+| #921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader | 已深读，已有二次复查记录（reviewed_visual_and_code_quartic_raytrace） | 解析四次曲面 ray tracing shader。它把 ray 代入一般四次曲面方程求四次根，使用解析偏导法线做透明曲面的折射/反射，再通过 buffer temporal blur 和 image radial blur 得到玻璃曲面… | [doc](../../../deep-generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md) |
 | #654 Annotated Ray Tracing / 带大量注释的基础 ray tracing 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_ray_tracing_tutorial） | 带大量注释的基础 ray tracing 教学 shader。它用 sphere/plane intersection、shadow ray、镜面反射 bounce、diffuse/specular 材质和 epsilon 偏移构建三球一… | [doc](../../../deep-generated/shaders/4ljGRd-Annotated_Ray_Tracing.md) |
 | #755 CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_coord_system_intersection_mit） | 一个展示“射线与任意局部二维坐标系相交”的 iq 教学 shader。它不需要 SDF，直接把射线交点变成 disk 局部坐标，再在局部坐标中画环形纹理。 | [doc](../../../deep-generated/shaders/lsfGDB-CoordSys_-_intersection.md) |
-| #824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +... | 已深读，建议二次审计（reviewed_visual_and_code_multipass_mesh_animation） | Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + 三角地形 ray tracing + 后期景深”的完整风格化场景。它的重点不是 SDF，而是如何把小型 mesh 和地形追踪塞进 Shad… | [doc](../../../deep-generated/shaders/3dXGWB-Stop_Motion_Fox.md) |
+| #824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +... | 已深读，已有二次复查记录（reviewed_visual_and_code_multipass_mesh_animation） | Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + 三角地形 ray tracing + 后期景深”的完整风格化场景。它的重点不是 SDF，而是如何把小型 mesh 和地形追踪塞进 Shad… | [doc](../../../deep-generated/shaders/3dXGWB-Stop_Motion_Fox.md) |
 | #918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例 | 已深读，已有二次复查记录（reviewed_visual_and_code_bspline_quartic_surface） | 解析求交的 B-spline 旋转曲面器皿案例。它用二次 B-spline 控制点定义酒杯、酒瓶和玻璃壶的侧面轮廓，把每段轮廓旋转成曲面后通过四次方程直接求交，再叠加 Fresnel、折射、液体吸收、环境贴图和桌面反射。适合学习“曲线建模… | [doc](../../../deep-generated/shaders/wlBcWc-Raytraced_Swept_BSpline_Surfaces.md) |
 | #629 Sphere - projection / 解析投影教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | Sphere - projection 是一个解析投影教学 shader：它同时渲染 3D 球体和该球体在屏幕上的椭圆投影，并给出屏幕像素覆盖面积。它适合作为 LOD、屏幕空间估算和几何调试可视化参考，而不是作为自然天体或 SDF 场景参… | [doc](../../../deep-generated/shaders/XdBGzd-Sphere_-_projection.md) |
 | #835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景 | 已深读，建议二次审计（reviewed_visual_and_code_raytracer_ik） | Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂场景。它用显式 primitive intersection 拼出机器人、球阵列和底座，用解析 IK 让机械臂追踪随机… | [doc](../../../deep-generated/shaders/tlSSDV-Robotic_Arm_Hunting_Lights.md) |
@@ -55,12 +55,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader | 已深读，建议二次审计（reviewed_visual_and_code_quartic_raytrace） | 解析四次曲面 ray tracing shader。它把 ray 代入一般四次曲面方程求四次根，使用解析偏导法线做透明曲面的折射/反射，再通过 buffer temporal blur 和 image radial blur 得到玻璃曲面… | [doc](../../../deep-generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md) |
-| #824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +... | 已深读，建议二次审计（reviewed_visual_and_code_multipass_mesh_animation） | Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + 三角地形 ray tracing + 后期景深”的完整风格化场景。它的重点不是 SDF，而是如何把小型 mesh 和地形追踪塞进 Shad… | [doc](../../../deep-generated/shaders/3dXGWB-Stop_Motion_Fox.md) |
 | #654 Annotated Ray Tracing / 带大量注释的基础 ray tracing 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_ray_tracing_tutorial） | 带大量注释的基础 ray tracing 教学 shader。它用 sphere/plane intersection、shadow ray、镜面反射 bounce、diffuse/specular 材质和 epsilon 偏移构建三球一… | [doc](../../../deep-generated/shaders/4ljGRd-Annotated_Ray_Tracing.md) |
 | #755 CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_coord_system_intersection_mit） | 一个展示“射线与任意局部二维坐标系相交”的 iq 教学 shader。它不需要 SDF，直接把射线交点变成 disk 局部坐标，再在局部坐标中画环形纹理。 | [doc](../../../deep-generated/shaders/lsfGDB-CoordSys_-_intersection.md) |
 | #835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景 | 已深读，建议二次审计（reviewed_visual_and_code_raytracer_ik） | Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂场景。它用显式 primitive intersection 拼出机器人、球阵列和底座，用解析 IK 让机械臂追踪随机… | [doc](../../../deep-generated/shaders/tlSSDV-Robotic_Arm_Hunting_Lights.md) |
 | #629 Sphere - projection / 解析投影教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | Sphere - projection 是一个解析投影教学 shader：它同时渲染 3D 球体和该球体在屏幕上的椭圆投影，并给出屏幕像素覆盖面积。它适合作为 LOD、屏幕空间估算和几何调试可视化参考，而不是作为自然天体或 SDF 场景参… | [doc](../../../deep-generated/shaders/XdBGzd-Sphere_-_projection.md) |
+| #712 Repelling / 解析球体渲染和简易碰撞排斥案例 | 已深读，建议二次审计（reviewed_visual_and_code_repelling_spheres_iq_restricted） | 一个解析球体渲染和简易碰撞排斥案例。它适合学习“已知 primitive 时不必 raymarch”的思路：球体可以直接求交、求法线、求阴影，再把简单的 pairwise separation 当作视觉上的碰撞响应。 | [doc](../../../deep-generated/shaders/XdjXWK-Repelling.md) |
+| #874 Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader | 已深读，建议二次审计（reviewed_visual_and_code_interactive_curve_reflection_feedback_deep） | Curved Surface Reflection 是一个交互式 2D 曲面反射模拟 shader。它用反馈 buffer 存储曲线采样、控制点和历史光照；每帧随机发射少量彩色光线，计算与曲线折线段的最近交点，用切线法线做反射，并通过时间… | [doc](../../../deep-generated/shaders/msjXDR-Curved_Surface_Reflection.md) |
 
 本章学习目标：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。
 
@@ -70,7 +70,7 @@
 - 难度范围：2-5
 - 角色结构：教程 7，参考 6，核心 4，案例 1
 - 预览能力：完整可预览 18
-- 整理质量：初次深读 18，二次复查 3，二次审计候选 13
+- 整理质量：初次深读 18，二次复查 5，二次审计候选 13
 
 高频辅助技术：
 
@@ -185,7 +185,7 @@ Common tab 是核心资产，收集了 ray-primitive intersection 例程：plane
 - 深读：[doc](../../../deep-generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_quartic_raytrace）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_quartic_raytrace）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -299,7 +299,7 @@ Common tab 是核心资产，收集了 ray-primitive intersection 例程：plane
 - 深读：[doc](../../../deep-generated/shaders/3dXGWB-Stop_Motion_Fox.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_multipass_mesh_animation）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_multipass_mesh_animation）
 - 技术标签：高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、风格化插画、海报、笔触与非真实感渲染、解析几何求交、高度场追踪、SDF_Raymarching、纹理采样
 - Pass/Input：pass buffer 2，common 1，image 1；input texture 3，buffer 2；预览 完整可预览
 
