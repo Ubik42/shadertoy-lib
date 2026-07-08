@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T11:01:22.834Z",
+  "generated_at": "2026-07-08T11:04:17.108Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -16795,7 +16795,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/抽象与图案/万花筒_镜像",
+      "visual_category": "主分类/UI_游戏_教学/交互演示",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
@@ -18461,6 +18461,7 @@
       "visual_category": "主分类/UI_游戏_教学/小游戏",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/几何生成/2D SDF 图形",
         "技术实现/音视频与输入/键盘",
         "技术实现/后处理/CRT_Glitch_扫描线",
         "技术实现/渲染与材质/体积渲染",
@@ -18499,6 +18500,21 @@
             "reason": "pass 数量 4"
           },
           {
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
+          {
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
@@ -18517,21 +18533,6 @@
             "chapter": "systems.audio-interaction",
             "score": 6,
             "reason": "输入类型 keyboard"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
           }
         ],
         "manual_reasons": [
@@ -19152,12 +19153,38 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/仅视觉预览",
+        "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 7,
+            "reason": "pass 数量 6"
+          },
           {
             "chapter": "systems.audio-interaction",
             "score": 4,
@@ -19184,26 +19211,6 @@
             "reason": "输入类型 keyboard"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 10,
-            "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 7,
-            "reason": "pass 数量 6"
-          },
-          {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
@@ -19212,11 +19219,6 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 18,
             "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
           }
         ],
         "manual_reasons": [
@@ -61482,7 +61484,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
+      "visual_category": "主分类/UI_游戏_教学/交互演示",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
@@ -69833,7 +69835,7 @@
         "把场景和后期拆成两个 pass",
         "写一个简单 TAA/累积 buffer"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/UI_游戏_教学/交互演示",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
@@ -96345,7 +96347,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/UI_游戏_教学/交互演示",
       "technique_paths": [
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
@@ -126350,7 +126352,7 @@
         "把分形场做成星云",
         "给行星加大气边缘"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/UI_游戏_教学/交互演示",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",

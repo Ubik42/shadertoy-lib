@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T11:01:23.118Z",
+  "generated_at": "2026-07-08T11:04:17.380Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 117,
+      "visual.abstract-pattern": 123,
       "visual.abstract-pattern.fractal": 28,
-      "visual.abstract-pattern.geometry-array": 52,
+      "visual.abstract-pattern.geometry-array": 51,
       "visual.abstract-pattern.glow-neon-abstract": 6,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
-      "visual.abstract-pattern.noise-texture": 9,
+      "visual.abstract-pattern.noise-texture": 16,
       "visual.abstract-pattern.tiling-voronoi": 17,
-      "visual.cosmic-sci-fi": 154,
+      "visual.cosmic-sci-fi": 152,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 72,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 71,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 46,
+      "visual.cosmic-sci-fi.planet-moon": 45,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 10,
-      "visual.material-object": 226,
+      "visual.material-object": 223,
       "visual.material-object.architecture-city-interior": 48,
       "visual.material-object.glass-crystal-gem": 29,
-      "visual.material-object.liquid-slime-gel": 40,
+      "visual.material-object.liquid-slime-gel": 39,
       "visual.material-object.mechanical-device": 64,
-      "visual.material-object.metal-pbr": 36,
+      "visual.material-object.metal-pbr": 34,
       "visual.material-object.wax-skin-sss": 9,
       "visual.nature": 205,
       "visual.nature.sky-atmosphere": 57,
@@ -46,8 +46,8 @@
       "visual.nature.water.caustics": 1,
       "visual.nature.water.ocean-sea": 32,
       "visual.nature.water.river-lake": 6,
-      "visual.organic-character": 83,
-      "visual.organic-character.cell-biological": 61,
+      "visual.organic-character": 82,
+      "visual.organic-character.cell-biological": 60,
       "visual.organic-character.creature-animal": 7,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 10,
@@ -122,26 +122,26 @@
       "technique.state-simulation.reaction-diffusion": 13,
       "technique.state-simulation.temporal-accumulation": 109,
       "visual": 1000,
-      "visual.abstract-pattern": 117,
+      "visual.abstract-pattern": 123,
       "visual.abstract-pattern.fractal": 28,
-      "visual.abstract-pattern.geometry-array": 52,
+      "visual.abstract-pattern.geometry-array": 51,
       "visual.abstract-pattern.glow-neon-abstract": 6,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
-      "visual.abstract-pattern.noise-texture": 9,
+      "visual.abstract-pattern.noise-texture": 16,
       "visual.abstract-pattern.tiling-voronoi": 17,
-      "visual.cosmic-sci-fi": 154,
+      "visual.cosmic-sci-fi": 152,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 72,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 71,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 46,
+      "visual.cosmic-sci-fi.planet-moon": 45,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 10,
-      "visual.material-object": 226,
+      "visual.material-object": 223,
       "visual.material-object.architecture-city-interior": 48,
       "visual.material-object.glass-crystal-gem": 29,
-      "visual.material-object.liquid-slime-gel": 40,
+      "visual.material-object.liquid-slime-gel": 39,
       "visual.material-object.mechanical-device": 64,
-      "visual.material-object.metal-pbr": 36,
+      "visual.material-object.metal-pbr": 34,
       "visual.material-object.wax-skin-sss": 9,
       "visual.nature": 205,
       "visual.nature.sky-atmosphere": 57,
@@ -161,8 +161,8 @@
       "visual.nature.water.caustics": 1,
       "visual.nature.water.ocean-sea": 32,
       "visual.nature.water.river-lake": 6,
-      "visual.organic-character": 83,
-      "visual.organic-character.cell-biological": 61,
+      "visual.organic-character": 82,
+      "visual.organic-character.cell-biological": 60,
       "visual.organic-character.creature-animal": 7,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 10,
@@ -5648,8 +5648,8 @@
       "sequence": 61,
       "source_url": "https://www.shadertoy.com/view/4dXGR4",
       "document_path": "curation/deep-generated/shaders/4dXGR4-Main_Sequence_Star.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.abstract-pattern.noise-texture",
+      "primary_visual_label_path": "主分类/抽象与图案/噪声纹理",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.music-fft",
@@ -5685,13 +5685,13 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.abstract-pattern.noise-texture"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 60,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "Satin Flow|single pass CFD|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|CFD|curvature-driven advection|fluid texture|dye field|self-advection",
           "input:music",
           "music|FFT|spectrum|音频|频谱",
           "input:texture",
@@ -6179,8 +6179,8 @@
       "sequence": 67,
       "source_url": "https://www.shadertoy.com/view/WdVXWy",
       "document_path": "curation/deep-generated/shaders/WdVXWy-molten_bismuth.md",
-      "primary_visual_path": "visual.material-object.metal-pbr",
-      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
+      "primary_visual_path": "visual.abstract-pattern.noise-texture",
+      "primary_visual_label_path": "主分类/抽象与图案/噪声纹理",
       "secondary_paths": [
         "technique.media-input.cubemap",
         "technique.media-input.keyboard",
@@ -6228,13 +6228,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.metal-pbr"
+        "visual.abstract-pattern.noise-texture"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 60,
         "matched_terms": [
-          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
+          "Satin Flow|single pass CFD|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|CFD|curvature-driven advection|fluid texture|dye field|self-advection",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -9178,8 +9178,8 @@
       "sequence": 99,
       "source_url": "https://www.shadertoy.com/view/4sK3RD",
       "document_path": "curation/deep-generated/shaders/4sK3RD-Rock-Paper-Scissor-4D.md",
-      "primary_visual_path": "visual.material-object.liquid-slime-gel",
-      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
+      "primary_visual_path": "visual.abstract-pattern.noise-texture",
+      "primary_visual_label_path": "主分类/抽象与图案/噪声纹理",
       "secondary_paths": [
         "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
@@ -9221,13 +9221,14 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.reaction-diffusion",
-        "visual.material-object.liquid-slime-gel"
+        "visual.abstract-pattern.noise-texture"
       ],
       "confidence": 0.95,
       "evidence": {
         "visual_score": 82,
         "matched_terms": [
-          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
+          "Satin Flow|single pass CFD|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|CFD|curvature-driven advection|fluid texture|dye field|self-advection",
+          "反应扩散|reactiondiffusion",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "reactiondiffusion|反应扩散",
@@ -9241,8 +9242,7 @@
           "topic:interaction-game-ui",
           "input:texture",
           "topic:texture-media",
-          "domain warp|warping|warp|域扭曲",
-          "noise|simplex|perlin|value noise|噪声"
+          "domain warp|warping|warp|域扭曲"
         ],
         "topics": [
           "shader-fundamentals",
@@ -10859,10 +10859,11 @@
         "technique.state-simulation.fluid",
         "visual.abstract-pattern.noise-texture"
       ],
-      "confidence": 0.68,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 16,
+        "visual_score": 76,
         "matched_terms": [
+          "Satin Flow|single pass CFD|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|CFD|curvature-driven advection|fluid texture|dye field|self-advection",
           "噪声纹理|程序纹理|noise texture|procedural texture|fbm|domain warp",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "domain warp|warping|warp|域扭曲",
@@ -20430,8 +20431,8 @@
       "sequence": 224,
       "source_url": "https://www.shadertoy.com/view/4ldGDB",
       "document_path": "curation/deep-generated/shaders/4ldGDB-Displacement_with_Dispersion.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.abstract-pattern.noise-texture",
+      "primary_visual_label_path": "主分类/抽象与图案/噪声纹理",
       "secondary_paths": [
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
@@ -20479,13 +20480,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.abstract-pattern.geometry-array"
+        "visual.abstract-pattern.noise-texture"
       ],
-      "confidence": 0.45,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 60,
         "matched_terms": [
-          "fallback:default-visual",
+          "Satin Flow|single pass CFD|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|CFD|curvature-driven advection|fluid texture|dye field|self-advection",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -26676,8 +26677,8 @@
       "sequence": 294,
       "source_url": "https://www.shadertoy.com/view/XdcGW2",
       "document_path": "curation/deep-generated/shaders/XdcGW2-strange_fluid.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.abstract-pattern.noise-texture",
+      "primary_visual_label_path": "主分类/抽象与图案/噪声纹理",
       "secondary_paths": [
         "technique.media-input.mouse",
         "technique.procedural-signal.hash-random",
@@ -26704,13 +26705,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.organic-character.cell-biological"
+        "visual.abstract-pattern.noise-texture"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 60,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "Satin Flow|single pass CFD|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|CFD|curvature-driven advection|fluid texture|dye field|self-advection",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -34285,8 +34286,8 @@
       "sequence": 383,
       "source_url": "https://www.shadertoy.com/view/MdKXRy",
       "document_path": "curation/deep-generated/shaders/MdKXRy-single_pass_CFD.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.abstract-pattern.noise-texture",
+      "primary_visual_label_path": "主分类/抽象与图案/噪声纹理",
       "secondary_paths": [
         "technique.media-input.keyboard",
         "technique.media-input.texture-sampling",
@@ -34325,13 +34326,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.abstract-pattern.noise-texture"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 60,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "Satin Flow|single pass CFD|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|CFD|curvature-driven advection|fluid texture|dye field|self-advection",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -48354,8 +48355,8 @@
       "sequence": 548,
       "source_url": "https://www.shadertoy.com/view/Mstczn",
       "document_path": "curation/deep-generated/shaders/Mstczn-Satin_Flow.md",
-      "primary_visual_path": "visual.material-object.metal-pbr",
-      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
+      "primary_visual_path": "visual.abstract-pattern.noise-texture",
+      "primary_visual_label_path": "主分类/抽象与图案/噪声纹理",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.heightfield",
@@ -48403,13 +48404,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.metal-pbr"
+        "visual.abstract-pattern.noise-texture"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 60,
         "matched_terms": [
-          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
+          "Satin Flow|single pass CFD|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|CFD|curvature-driven advection|fluid texture|dye field|self-advection",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",

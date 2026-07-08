@@ -63,7 +63,7 @@
       "reviewed_code_preview_limited": 2,
       "reviewed_code_preview_limited_radiance_cascades_cubemap": 1,
       "reviewed_code_preview_limited_water_elemental": 1,
-      "reviewed_visual_and_code": 517,
+      "reviewed_visual_and_code": 515,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
       "reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep": 1,
@@ -156,6 +156,7 @@
       "reviewed_visual_and_code_doom_sector_engine": 1,
       "reviewed_visual_and_code_drwho_time_coordinates_deep": 1,
       "reviewed_visual_and_code_elevated_coast_cc_by_nc_sa": 1,
+      "reviewed_visual_and_code_emergent_life_particle_slime_fluid": 1,
       "reviewed_visual_and_code_encoded_sprite_text_sdf_deep": 1,
       "reviewed_visual_and_code_equiangular_volume_sampling_deep": 1,
       "reviewed_visual_and_code_eroded_terrain_noise_mit_mixed": 1,
@@ -332,6 +333,7 @@
       "reviewed_visual_and_code_rotational_self_advection_cfd": 1,
       "reviewed_visual_and_code_rough_seas_sound": 1,
       "reviewed_visual_and_code_sanctuary_sound_texture": 1,
+      "reviewed_visual_and_code_satin_flow_curvature_advection": 1,
       "reviewed_visual_and_code_sci_fi_ui_sound": 1,
       "reviewed_visual_and_code_screen_space_horizon_gi": 1,
       "reviewed_visual_and_code_screen_space_reentry_streaks_deep": 1,
@@ -515,7 +517,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 446
+        "count": 448
       },
       {
         "id": "space-energy",
@@ -545,7 +547,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 694
+        "count": 695
       }
     ],
     "pass_types": [

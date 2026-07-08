@@ -71,9 +71,9 @@
 | 技术实现/几何生成/SDF_Raymarching | 36 |
 | 技术实现/运行能力/依赖外部媒体 | 32 |
 | 技术实现/音视频与输入/纹理采样 | 31 |
+| 技术实现/状态与模拟/反馈 Buffer | 31 |
 | 技术实现/音视频与输入/鼠标 | 30 |
 | 技术实现/状态与模拟/多 Pass 管线 | 30 |
-| 技术实现/状态与模拟/反馈 Buffer | 30 |
 | 技术实现/音视频与输入/键盘 | 23 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 21 |
 | 技术实现/运行能力/仅视觉预览 | 21 |
@@ -701,7 +701,7 @@ common.glsl 集中定义几何、颜色编码、PBR 和关卡基础函数。de_f
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_pacman_game_cc_by_nc_sa）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、CRT_Glitch_扫描线、体积渲染、依赖键盘_鼠标交互
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、2D SDF 图形、键盘、CRT_Glitch_扫描线、体积渲染
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，keyboard 1；预览 视觉可预览
 
 **为什么读它**

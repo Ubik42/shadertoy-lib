@@ -7,7 +7,7 @@ author: cornusammonis
 source_url: https://www.shadertoy.com/view/Mstczn
 local_folder: assets/love-top-1000/000161-Mstczn-Satin_Flow
 render_sample: artifacts/render-samples/Mstczn-Satin_Flow.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_satin_flow_curvature_advection
 ```
 
 ## 视觉判断
@@ -63,3 +63,11 @@ Image pass 把 Buffer D 的 x 通道当高度场。它读取 3x3 邻域构造多
 - 适合索引为 curvature-driven advection、Poisson smoothing、procedural satin material。
 - 这条说明“视觉材质”可以来自数值场，不一定来自真实物理模型。
 - 若后续做本地 renderer 回归，必须保证多 buffer 顺序和 mipmap 采样一致。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 本地样张和源码一致：样张是红色缎面/流动褶皱纹理，亮暗来自高度场法线和 GGX 高光；它不是金属 PBR 材质球，也不是布料力学模拟。
+- 分类结论：视觉主分类应是“抽象与图案 / 噪声纹理”或“程序流动纹理”，学习主章节“流体、粒子、反应扩散与元胞自动机”正确。PBR/BRDF 只出现在最终高光函数里，不应该成为主视觉分类。
+- 源码证据：Buffer B 用 gaussian blur 和 `TIMESTEP` 推进位置场；Buffer A 通过 12 个邻域角度亏损得到 `gcurve`，再用 `advect()` 反馈到速度/导数场；Buffer C 输出拉普拉斯，Buffer D 用 Poisson solver kernel 平滑成高度/密度场；Image 从 Buffer D 做 3x3 bump normal、mipmap occlusion 和 `ggx()` 高光。
+- 运行能力：依赖 keyboard 与多级反馈 buffer，对 pass 顺序、mipmap 和 reset 状态敏感；本地样张可代表视觉风格，但不能展示流动演化过程。

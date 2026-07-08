@@ -7,7 +7,7 @@ author: michael0884
 source_url: https://www.shadertoy.com/view/Wt2BR1
 local_folder: assets/love-top-1000/000206-Wt2BR1-Emergence_of_life
 render_sample: artifacts/render-samples/Wt2BR1-Emergence_of_life.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_emergent_life_particle_slime_fluid
 ```
 
 ## 视觉判断
@@ -54,3 +54,11 @@ Buffer B 计算动力：压力梯度来自邻近密度，速度场可算 div/cur
 - 很适合讲解“fragment shader 如何实现保守搬运”。
 - `PACK/UNPACK` 是本库后续做 shader 状态数据库时值得重点索引的技巧。
 - 这条的视觉结果强依赖时间演化，单帧截图只能当作状态样本。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 本地样张和源码一致：样张是蓝色浮雕状群体纹理，带黄绿色局部高亮和斜向分叉；它更像粒子/流体/黏菌反馈模拟的一个时间截面，不是静态噪声贴图。
+- 分类结论：学习主章节“流体、粒子、反应扩散与元胞自动机”正确；视觉上可保留在“液体_黏液_凝胶/有机流体纹理”一侧，但知识库讲解必须强调状态打包、保守搬运和 slime mold sensor，而不是只讲材质表面。
+- 源码证据：Common 的 `PACK/UNPACK`、`ENCODE/DECODE` 把二维 offset/velocity 打入 float；Buffer A 反向收集邻域质量并归一化到 `density_target`；Buffer B 计算压力梯度、`div`/`curl` 和 `sense_num=12` 的黏菌感知力；Buffer C 平滑速度/密度，Buffer D 做颜色/normal advection。
+- 运行能力：依赖 keyboard、cubemap/texture 和多级反馈 buffer；Space/reset 与足够帧数会显著影响状态。后续前端预览应支持 settle 帧和重置键，而不是只抓单帧。
