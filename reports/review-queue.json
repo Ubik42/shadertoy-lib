@@ -5,18 +5,18 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 352,
+    "queued_count": 348,
     "p0": 0,
     "p1": 57,
-    "p2": 295
+    "p2": 291
   },
   "counts_by_category": {
-    "second-pass-reviewed": 270,
-    "complex-technique": 256,
+    "second-pass-reviewed": 274,
+    "complex-technique": 252,
     "top-200-audit": 200,
-    "multi-pass-feedback": 179,
+    "multi-pass-feedback": 175,
     "preview-capability-gap": 114,
-    "media-runtime-audit": 109,
+    "media-runtime-audit": 108,
     "missing-media": 65,
     "interaction-audit": 60,
     "preview-or-render-issue": 25,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 0,
     "P1": 57,
-    "P2": 295
+    "P2": 291
   },
   "queue": [
     {
@@ -3768,141 +3768,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "4sjSW1",
-      "name": "Remnant X",
-      "zh_subtitle": "带音乐的分形机械飞行场景",
-      "author": "Dave_Hoskins",
-      "likes": 438,
-      "sequence": 80,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "media-runtime-audit",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 80).",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4sjSW1",
-      "document_path": "curation/deep-generated/shaders/4sjSW1-Remnant_X.md",
-      "local_folder": "assets/love-top-1000/000438-4sjSW1-Remnant_X",
-      "render_sample": "artifacts/render-samples/4sjSW1-Remnant_X.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "postprocessing",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ldfSW2",
-      "name": "sound - acid jam",
-      "zh_subtitle": "完整的 Shadertoy Sound pass acid t...",
-      "author": "srtuss",
-      "likes": 336,
-      "sequence": 129,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "media-runtime-audit",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 129).",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldfSW2",
-      "document_path": "curation/deep-generated/shaders/ldfSW2-sound_-_acid_jam.md",
-      "local_folder": "assets/love-top-1000/000336-ldfSW2-sound_-_acid_jam",
-      "render_sample": "artifacts/render-samples/ldfSW2-sound_-_acid_jam.png",
-      "deep_status": "reviewed_visual_and_code_sound_pass_acid_synth_deep",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "tt2XzG",
-      "name": "Sphere Gears",
-      "zh_subtitle": "高度优化的球面齿轮 SDF shader",
-      "author": "iq",
-      "likes": 295,
-      "sequence": 159,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "media-runtime-audit",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 159).",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tt2XzG",
-      "document_path": "curation/deep-generated/shaders/tt2XzG-Sphere_Gears.md",
-      "local_folder": "assets/love-top-1000/000295-tt2XzG-Sphere_Gears",
-      "render_sample": "artifacts/render-samples/tt2XzG-Sphere_Gears.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "postprocessing",
-        "audio-sound",
-        "texture-media",
-        "optimization-code-golf"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "7tjSDh",
       "name": "Bidirectional Laser Tracer",
       "zh_subtitle": "带相机控制的双向激光路径追踪 shader",
@@ -4821,107 +4686,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "MsVfWy",
-      "name": "Sinking",
-      "zh_subtitle": "反馈驱动的蓝绿色星云/下沉空间 shader",
-      "author": "zguerrero",
-      "likes": 159,
-      "sequence": 562,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MsVfWy",
-      "document_path": "curation/deep-generated/shaders/MsVfWy-Sinking.md",
-      "local_folder": "assets/love-top-1000/000159-MsVfWy-Sinking",
-      "render_sample": "artifacts/render-samples/MsVfWy-Sinking.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4sKGWw",
-      "name": "Bloody",
-      "zh_subtitle": "Bloody 可以作为“外部媒体驱动的 2D 波动方程",
-      "author": "huwb",
-      "likes": 146,
-      "sequence": 670,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses video input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4sKGWw",
-      "document_path": "curation/deep-generated/shaders/4sKGWw-Bloody.md",
-      "local_folder": "assets/love-top-1000/000146-4sKGWw-Bloody",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "video": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "XlcSzM",
       "name": "Matroshka!",
       "zh_subtitle": "音频生成或音画同步",
@@ -4974,109 +4738,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "MlKGWK",
-      "name": "ValleyRace",
-      "zh_subtitle": "面向速度感的多 pass 程序场景",
-      "author": "kuvkar",
-      "likes": 140,
-      "sequence": 726,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MlKGWK",
-      "document_path": "curation/deep-generated/shaders/MlKGWK-ValleyRace.md",
-      "local_folder": "assets/love-top-1000/000140-MlKGWK-ValleyRace",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_texture_input_motion_blur",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "cubemap": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MstGWX",
-      "name": "Drippy Room",
-      "zh_subtitle": "早期 multipass 水面房间示例",
-      "author": "fizzer",
-      "likes": 118,
-      "sequence": 945,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MstGWX",
-      "document_path": "curation/deep-generated/shaders/MstGWX-Drippy_Room.md",
-      "local_folder": "assets/love-top-1000/000118-MstGWX-Drippy_Room",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_feedback_water_room",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "MttGz4",
@@ -5449,50 +5110,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "Msl3Rr",
-      "name": "Cubescape",
-      "zh_subtitle": "音乐响应的圆角方块地景 shader",
-      "author": "iq",
-      "likes": 497,
-      "sequence": 58,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "media-runtime-audit",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 58).",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Msl3Rr",
-      "document_path": "curation/deep-generated/shaders/Msl3Rr-Cubescape.md",
-      "local_folder": "assets/love-top-1000/000497-Msl3Rr-Cubescape",
-      "render_sample": "artifacts/render-samples/Msl3Rr-Cubescape.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "music": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "4dSfRc",
@@ -15100,6 +14717,147 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "4sjSW1",
+      "name": "Remnant X",
+      "zh_subtitle": "带音乐的分形机械飞行场景",
+      "author": "Dave_Hoskins",
+      "likes": 438,
+      "sequence": 80,
+      "priority": "P2",
+      "score": 10,
+      "categories": [
+        "media-runtime-audit",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 80).",
+        "Contains sound pass; needs audio render/listening sample.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4sjSW1",
+      "document_path": "curation/deep-generated/shaders/4sjSW1-Remnant_X.md",
+      "local_folder": "assets/love-top-1000/000438-4sjSW1-Remnant_X",
+      "render_sample": "artifacts/render-samples/4sjSW1-Remnant_X.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "lighting-materials",
+        "postprocessing",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "ldfSW2",
+      "name": "sound - acid jam",
+      "zh_subtitle": "完整的 Shadertoy Sound pass acid t...",
+      "author": "srtuss",
+      "likes": 336,
+      "sequence": 129,
+      "priority": "P2",
+      "score": 10,
+      "categories": [
+        "media-runtime-audit",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 129).",
+        "Contains sound pass; needs audio render/listening sample.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ldfSW2",
+      "document_path": "curation/deep-generated/shaders/ldfSW2-sound_-_acid_jam.md",
+      "local_folder": "assets/love-top-1000/000336-ldfSW2-sound_-_acid_jam",
+      "render_sample": "artifacts/render-samples/ldfSW2-sound_-_acid_jam.png",
+      "deep_status": "reviewed_visual_and_code_sound_pass_acid_synth_deep",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "tt2XzG",
+      "name": "Sphere Gears",
+      "zh_subtitle": "高度优化的球面齿轮 SDF shader",
+      "author": "iq",
+      "likes": 295,
+      "sequence": 159,
+      "priority": "P2",
+      "score": 10,
+      "categories": [
+        "media-runtime-audit",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 159).",
+        "Contains sound pass; needs audio render/listening sample.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/tt2XzG",
+      "document_path": "curation/deep-generated/shaders/tt2XzG-Sphere_Gears.md",
+      "local_folder": "assets/love-top-1000/000295-tt2XzG-Sphere_Gears",
+      "render_sample": "artifacts/render-samples/tt2XzG-Sphere_Gears.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "lighting-materials",
+        "postprocessing",
+        "audio-sound",
+        "texture-media",
+        "optimization-code-golf"
+      ],
+      "pass_types": {
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "mtyGWy",
       "name": "Shader Art Coding Introduction",
       "zh_subtitle": "shader art 入门型发光图案",
@@ -15707,6 +15465,52 @@
         "buffer": 5,
         "cubemap": 1,
         "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Msl3Rr",
+      "name": "Cubescape",
+      "zh_subtitle": "音乐响应的圆角方块地景 shader",
+      "author": "iq",
+      "likes": 497,
+      "sequence": 58,
+      "priority": "P2",
+      "score": 6,
+      "categories": [
+        "media-runtime-audit",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 58).",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Msl3Rr",
+      "document_path": "curation/deep-generated/shaders/Msl3Rr-Cubescape.md",
+      "local_folder": "assets/love-top-1000/000497-Msl3Rr-Cubescape",
+      "render_sample": "artifacts/render-samples/Msl3Rr-Cubescape.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "music": 1,
+        "texture": 1
       },
       "missing_media_inputs": [],
       "rights_flags": [

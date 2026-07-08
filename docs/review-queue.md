@@ -5,10 +5,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Queued records: 352
+- Queued records: 348
 - P0: 0
 - P1: 57
-- P2: 295
+- P2: 291
 
 ## Priority Counts
 
@@ -16,18 +16,18 @@ Source index: `curation/knowledge/generated/shader-index.json`
 |---|---:|
 | P0 | 0 |
 | P1 | 57 |
-| P2 | 295 |
+| P2 | 291 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| second-pass-reviewed | 270 |
-| complex-technique | 256 |
+| second-pass-reviewed | 274 |
+| complex-technique | 252 |
 | top-200-audit | 200 |
-| multi-pass-feedback | 179 |
+| multi-pass-feedback | 175 |
 | preview-capability-gap | 114 |
-| media-runtime-audit | 109 |
+| media-runtime-audit | 108 |
 | missing-media | 65 |
 | interaction-audit | 60 |
 | preview-or-render-issue | 25 |
@@ -101,9 +101,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 36 | [Warp speed<br>极简的 warp speed shader](../curation/deep-generated/shaders/Msl3WH-Warp_speed.md) | Msl3WH | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 36 | [One Way Trip<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/WlSSWV-One_Way_Trip.md) | WlSSWV | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 36 | [Rainy London<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/XdSGDc-Rainy_London.md) | XdSGDc | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 34 | [Remnant X<br>带音乐的分形机械飞行场景](../curation/deep-generated/shaders/4sjSW1-Remnant_X.md) | 4sjSW1 | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 80).<br>Contains sound pass; needs audio render/listening sample. |
-| P2 | 34 | [sound - acid jam<br>完整的 Shadertoy Sound pass acid t...](../curation/deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) | ldfSW2 | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 129).<br>Contains sound pass; needs audio render/listening sample. |
-| P2 | 34 | [Sphere Gears<br>高度优化的球面齿轮 SDF shader](../curation/deep-generated/shaders/tt2XzG-Sphere_Gears.md) | tt2XzG | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 159).<br>Contains sound pass; needs audio render/listening sample. |
 | P2 | 34 | [Bidirectional Laser Tracer<br>带相机控制的双向激光路径追踪 shader](../curation/deep-generated/shaders/7tjSDh-Bidirectional_Laser_Tracer.md) | 7tjSDh | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 34 | [Star Nursery<br>基于 IQ Clouds 的星云育星区 shader](../curation/deep-generated/shaders/XsfGzH-Star_Nursery.md) | XsfGzH | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 34 | [Spectral Path Tracer Test<br>Shadertoy 上的光谱路径追踪实验](../curation/deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md) | 4s3cRr | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
@@ -117,5 +114,8 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 32 | [Red Crash - Procedural GFX<br>程序化科幻坠毁场景](../curation/deep-generated/shaders/ssBGRG-Red_Crash_-_Procedural_GFX.md) | ssBGRG | complex-technique, multi-pass-feedback, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 182).<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 32 | [Sunset Drive Unlimited<br>Shadertoy 内的可玩 synthwave endles...](../curation/deep-generated/shaders/wtS3W3-Sunset_Drive_Unlimited.md) | wtS3W3 | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 32 | [[SH16C] Contra<br>这是一个把 Contra 横版动作游戏压进 Shadertoy...](../curation/deep-generated/shaders/XltGDr-_SH16C_Contra.md) | XltGDr | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
-| ... | ... | ... | ... | ... | 272 more in JSON report |
+| P2 | 32 | [Crossy Penguin [MIGJRV]<br>这是一个把 Crossy Road 类型玩法改写成 Shade...](../curation/deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md) | 4dKXDG | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 32 | [a study of glass<br>多阶段玻璃折射研究 shader](../curation/deep-generated/shaders/lttBzN-a_study_of_glass.md) | lttBzN | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs second-pass explanation. |
+| P2 | 32 | [[SH16C] Doom<br>这是一个把 Doom 式 2.5D 关卡、sector/sid...](../curation/deep-generated/shaders/lldGDr-_SH16C_Doom.md) | lldGDr | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
+| ... | ... | ... | ... | ... | 268 more in JSON report |
 

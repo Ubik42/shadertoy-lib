@@ -36,3 +36,21 @@ deep_status: reviewed_visual_and_code
 - 场景结构局限于规则网格。
 - 音频影响主要在高度/节奏，不是完整音乐分析。
 - 方块材质和布局依赖固定 hash 规则。
+
+## 二次复查记录
+
+这篇适合放在“网格 DDA + cell 内 SDF / 音频驱动几何”的章节。它的学习价值很明确：大量圆角方块不靠全场景盲 raymarch，而是先遍历规则网格，再只在可能命中的 cell 内做局部距离求交。
+
+`mapH(pos)` 是 cell 数据生成器。它用 `floor(pos)` 得到 cell id，再用 hash 值选择性响应四个音频频段 `freqs[0..3]`。不同 hash 区间对应不同频段，最后 `h=2.5*pow(f,2)` 变成方块高度，同时返回随机 id 和音频强度。
+
+`trace()` 是核心。它把射线推进到 `tmin`，在 xz 平面上建立 2D DDA：`pos=floor(ro.xz)`、`rds=sign(rd.xz)`、`dis` 记录到下一条网格线的距离。每个 cell 先用包围盒快速求 `tN/tF`，只有射线穿过这个 cell 的 rounded box 扩展体时，才在局部做最多 24 步 `udBox()` raymarch。
+
+这种结构比普通重复 SDF 更适合大范围地景。它可以跳过大量空 cell，并且每格高度和材质由 `mapH()` 独立决定。命中后 `calcNormal()`、`softshadow()`、`doLighting()` 和 `texcube()` 补上法线、阴影和三平面纹理。
+
+它也是音乐响应几何的好案例。`mainImage()` 从 `iChannel0` 的四个频段读取 FFT，几何高度、颜色和材质随频段变化；`mainVR()` 说明这种规则网格地景也能直接进入 VR 入口。
+
+## 后续复查重点
+
+- 前端源码重点跳转 `mapH()`、`trace()` 的 DDA、cell 内 `udBox()` raymarch、`mainVR()`。
+- 可补“规则网格 DDA 和全局 raymarch 的成本对比”说明。
+- 音频输入缺失时应说明高度会退化为低响应，而不是 shader 结构失效。

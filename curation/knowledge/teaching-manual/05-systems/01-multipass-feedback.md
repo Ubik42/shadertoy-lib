@@ -59,7 +59,6 @@
 | #683 Jump Flooding / 多 buffer 的 2D 距离场生成演示 | 已深读，建议二次审计（reviewed_visual_and_code_jfa_distance_transform） | Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像素图中的轮廓点初始化为种子坐标，再通过 12 轮 3x3 大步长传播快速得到每个像素的最近种子点，最终可视化为方向场或彩虹距离场。适合学习 JFA、图… | [doc](../../../deep-generated/shaders/4syGWK-Jump_Flooding.md) |
 | #692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 已深读，建议二次审计（reviewed_visual_and_code_cubemap_precompute） | Desert Passage II 是一个把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 raymarch demo。它对 AI 检索的价值不只是沙漠视觉，而是展示 Shadertoy 多 pass 中如何用 cubemap … | [doc](../../../deep-generated/shaders/WdGcDt-Desert_Passage_II.md) |
 | #539 Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | 一个把小型 FFHQ 生成器完整写进 GLSL 的 shader。它用多 pass 纹理保存中间特征图，将 32 维潜变量经过 dense、三层上采样卷积和 1x1 RGB 卷积，生成一格格 32x32 人脸。 | [doc](../../../deep-generated/shaders/WtXfDs-Face_Generator_.md) |
-| #562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个反馈驱动的蓝绿色星云/下沉空间 shader。它把多层 hash 星点、扭曲 UV、中心放射光和上一帧反馈叠加起来，再用距离相关 mip 采样让边缘漂移模糊。 | [doc](../../../deep-generated/shaders/MsVfWy-Sinking.md) |
 
 本章学习目标：掌握 Buffer A/B/C/D、上一帧反馈、历史累积、重投影和 pass 分工。
 
@@ -69,7 +68,7 @@
 - 难度范围：3-5
 - 角色结构：参考 6，核心 2，封顶 1，教程 1，进阶 1
 - 预览能力：完整可预览 7，媒体缺失 2，视觉可预览 2
-- 整理质量：初次深读 11，二次复查 7，二次审计候选 11
+- 整理质量：初次深读 11，二次复查 8，二次审计候选 11
 
 高频辅助技术：
 
@@ -412,7 +411,7 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 - 深读：[doc](../../../deep-generated/shaders/MsVfWy-Sinking.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、Bloom、景深、运动模糊、色调映射与风格化后期、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 2；预览 完整可预览
 

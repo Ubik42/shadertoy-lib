@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
-- 整理质量：初次深读 27，二次复查 7，二次审计候选 20
+- 整理质量：初次深读 27，二次复查 8，二次审计候选 20
 
 高频辅助技术：
 
@@ -1060,7 +1060,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 - 深读：[doc](../../../deep-generated/shaders/Msl3Rr-Cubescape.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 进阶，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、解析几何求交、SDF_Raymarching、体素_网格遍历、音乐 FFT、纹理采样、Hash_随机
 - Pass/Input：pass image 1；input music 1，texture 1；预览 完整可预览
 

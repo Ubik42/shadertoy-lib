@@ -79,6 +79,18 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 - 作者也提到仍有 aliasing；高速低机位下岩壁和地面高频纹理容易闪烁。
 - thumbnail: assets/love-top-1000/000140-MlKGWK-ValleyRace/thumbnail.jpg
 
+## 二次复查记录
+
+这篇适合放在“路径驱动飞行场景 / 多 pass motion blur”的章节。它最值得学的不是单个峡谷 SDF，而是同一条路径如何同时约束地形、飞船、相机和后处理，让画面具有持续追逐感。
+
+路径系统从 `getPathOffset(x)` 开始。峡谷地形在 `_mapEnv()` 里先把 `rp.z += getPathOffset(rp.x)`，相机 `getCamPos()` 和飞船 `getShipPos()` 也都按这个 offset 修正 z 坐标。这样地形弯曲、镜头前进和飞船位置天然同步。
+
+飞船是局部 SDF，小而精。`map()` 先把点变换到飞船局部空间，再把 xz 转极坐标，用 `repeatPolarAngle()` 做扇形重复，主要体块是 box、第二 box 和 sphere-like 形体混合。`doShip()` 先 `traceBox()` 做包围盒求交，只在盒内调用 `traceShip()` 的 25 步局部 raymarch。
+
+峡谷用 `_mapEnv()` 做负空间：根据层高、倾斜和路径曲率构造两侧岩壁，再用 `fbm`、`groundDetail()`、三平面贴图和 `shadowEnv()` 加层纹、沙地和曲率亮边。`doEnv()` 先走低频 `mapEnvLO()` 快速接近，再用 `mapEnv()` 做 detail steps。
+
+motion blur 是 Shadertoy 工程技巧重点。Buffer A 在底部几个像素存上一帧/当前帧相机方向和 look-at 矩阵，Buffer B 读取这些像素，计算方向差 `dif`，再按深度 alpha 沿屏幕方向多次采样当前图像。这要求本地渲染器不能裁掉底部数据像素。
+
 ## 后续复查重点
 
 - 前端分类应改为 terrain/flythrough/vehicle，而不是 space 或 architecture。

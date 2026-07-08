@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 18，二次审计候选 46
+- 整理质量：初次深读 92，二次复查 20，二次审计候选 46
 
 高频辅助技术：
 
@@ -1969,7 +1969,7 @@ SDF box 经过旋转、重复和对称排列，可以形成复杂纹样。；mod
 - 深读：[doc](../../../deep-generated/shaders/4sjSW1-Remnant_X.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 进阶，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、SDF_Raymarching、鼠标、音乐 FFT、Sound Pass 合成声音、纹理采样、Bloom_Glow
 - Pass/Input：pass image 1，sound 1；input texture 1；预览 完整可预览
 
@@ -2045,7 +2045,7 @@ Mandelbulb 的距离估计需要同步维护导数 dr，否则 raymarch 不稳�
 - 深读：[doc](../../../deep-generated/shaders/tt2XzG-Sphere_Gears.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、音频、鼠标、键盘与交互控制、解析几何求交、SDF_Raymarching、Sound Pass 合成声音、纹理采样、抗锯齿
 - Pass/Input：pass image 1，sound 1；input texture 1；预览 完整可预览
 

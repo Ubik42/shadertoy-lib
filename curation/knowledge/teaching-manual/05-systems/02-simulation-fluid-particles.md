@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #304 Wave Propagation Effect / 经典二维水波传播示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
 | #805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本 | 已深读，建议二次审计（reviewed_visual_and_code_simulation） | Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本。它的重点不是复杂函数，而是把同一更新 pass 串联多次：浓度扩散、反应项、梯度平流和高度化着色层层叠加，最终形成明亮的蜂窝/裂纹网络。 | [doc](../../../deep-generated/shaders/tlX3zs-Lattice_Reaction.md) |
-| #945 Drippy Room / 早期 multipass 水面房间示例 | 已深读，建议二次审计（reviewed_visual_and_code_feedback_water_room） | 一个早期 multipass 水面房间示例。Buffer A 用 self-feedback 维护水面高度波，Image pass 把高度场当作可折反射水面，在盒子房间中追踪反射和折射，组合出木纹房间、旋转内盒、滴水扰动和水面镜像。 | [doc](../../../deep-generated/shaders/MstGWX-Drippy_Room.md) |
 | #964 Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机 | 已深读，建议二次审计（reviewed_visual_and_code_feedback_cellular_fluid） | 一个带鼠标双涡旋扰动的连续元胞自动机。Buffer A 用 3x3 邻域计算 laplacian、curl 和 divergence 来演化三通道状态；Buffer D 记录上一帧鼠标；拖动时坐标场先被双涡旋 warp，再继续反馈演化，I… | [doc](../../../deep-generated/shaders/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md) |
 | #740 Squishy balls / 把简化物理状态写进 feedback buffer | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | Squishy balls 是一个把简化物理状态写进 feedback buffer，再用 SDF 变形渲染软球碰撞的 shader。它的价值不只是“几个球在盒子里动”，而是展示了 Shadertoy 中如何用纹理像素保存对象状态，并把状… | [doc](../../../deep-generated/shaders/ltjBzK-Squishy_balls.md) |
 | #463 Lover / 用反馈 buffer 模拟纸面曲线被心形场约束的情人节 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个用反馈 buffer 模拟纸面曲线被心形场约束的情人节 shader。它把整屏像素映射成链上粒子，Buffer A 更新粒子位置，Buffer B 把粒子链栅格化成线条和心形约束，Image 再加入纸纹理、彩色墨线和阴影。 | [doc](../../../deep-generated/shaders/fsjyR3-Lover.md) |
+| #356 Branching Paths / 多 buffer 反馈式分叉路径模拟 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个多 buffer 反馈式分叉路径模拟。它让每个像素携带最近路径中心和两层强度场，在四个缓冲区间反复扩散、衰减和沿梯度漂移，最后把这些场解释为法线与颜色，生成类似河网、裂缝或黏菌路径的蓝黑分叉结构。 | [doc](../../../deep-generated/shaders/ts33DS-Branching_Paths.md) |
 
 本章学习目标：学习如何把状态压进纹理，在 GPU 上推进动态系统。
 
@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：进阶 18，参考 17，核心 16，教程 7，封顶 2
 - 预览能力：完整可预览 39，视觉可预览 18，媒体缺失 3
-- 整理质量：初次深读 60，二次复查 48，二次审计候选 60
+- 整理质量：初次深读 60，二次复查 50，二次审计候选 60
 
 高频辅助技术：
 
@@ -883,7 +883,7 @@ Fluid solver 是一个压缩到单 buffer 的流体模拟参考。它不追求�
 - 深读：[doc](../../../deep-generated/shaders/MstGWX-Drippy_Room.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 教程，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_feedback_water_room）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_feedback_water_room）
 - 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、相机射线与解析几何求交、解析几何求交、高度场追踪、SDF_Raymarching、纹理采样
 - Pass/Input：pass buffer 1，image 1；input texture 3，buffer 2；预览 完整可预览
 
@@ -1640,7 +1640,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/4sKGWw-Bloody.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、高度场追踪：海面、地形与单值表面、SDF_Raymarching、麦克风_摄像头、鼠标、音乐 FFT、视频输入
 - Pass/Input：pass buffer 2，image 1；input buffer 5，video 1；预览 完整可预览
 

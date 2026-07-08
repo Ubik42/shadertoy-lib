@@ -36,3 +36,20 @@ Image pass 是 Mandelbox/boxplorer 风格的分形距离估计。`Map` 对四维
 - 采样和后处理较重，批量渲染成本高。
 - 许可证为 CC BY-NC-SA，后续用途要过滤。
 
+## 二次复查记录
+
+这篇适合放在“分形距离估计 / demoscene 飞行场景 / Sound pass 配乐”的综合章节。它的核心是 Mandelbox 风格折叠：`Map()` 把 `pos` 扩展成 `vec4(p,1)`，9 次执行 box fold、sphere inversion、scale + translate，最后用 `p.w` 缩放得到距离估计。
+
+`Scene()` 是学习分形 raymarch 的重点。它从一个带纹理扰动的初始 `t` 出发，最多 100 步前进；如果 `h<0.0005` 就记录上一段和当前段，再交给 `BinarySubdivision()` 做 6 次二分细化。这个结构说明非严格距离估计的分形场景为什么常需要命中后细化。
+
+材质来自 orbit trap。`Colour()` 重复一部分折叠过程，记录 `trap=min(trap,r2)`，再把最终 `log(dot(p,p))` 和 `sqrt(trap)` 映射到三组材质色。它不是给“物体表面贴图”，而是用迭代轨迹给分形内部结构上色。
+
+画面气氛由三层组成：`renderColour()` 做分形法线、spot/sun 双光、shadow 和高光；`Scene()` 同时累计 near-surface glow；`mainImage()` 的 `CameraPath()` 让镜头在分形内部穿行，鼠标 x 还能 time warp。Sound pass 则合成 bass、kick、snare、cymbal 和 lead，其中 lead 用 `Tract()` 模拟元音/formant，和视觉的机械残响很匹配。
+
+手册中应把它和 `Menger Journey` 对照：Menger 更适合讲规则建筑折叠，Remnant X 更适合讲 Mandelbox 式折叠、orbit trap 上色、glow 和配乐整合。
+
+## 后续复查重点
+
+- 前端源码重点跳转 `Map()`、`Scene()`、`BinarySubdivision()`、`Colour()`、Sound pass 的 `Lead()`。
+- 可以补“分形 distance estimate 为什么要二分细化”的小节。
+- 许可为 CC BY-NC-SA，教学引用和工程复用要分开标记。

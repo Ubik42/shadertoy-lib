@@ -78,6 +78,18 @@ Bloody 可以作为“外部媒体驱动的 2D 波动方程，再提升成 3D �
 - thumbnail: assets/love-top-1000/000146-4sKGWw-Bloody/thumbnail.jpg
 - preview support limited by video input
 
+## 二次复查记录
+
+这篇适合放在“媒体输入驱动模拟 / heightfield 液面 raymarch”的章节。它不是把视频直接染红，而是把视频亮度变成波动方程的外部力，再把波动高度场提升成 3D 液面渲染。
+
+Buffer B 是媒体力场入口。它采样 `iChannel2` 的视频亮度，计算 `d_vid=.06*(texture(...).x-0.7)`，同时读上一状态和四邻域做一次波动传播，输出 `vec4(d,d_vid,0,0)`。鼠标也会被相机投到液面平面附近，向局部像素注入扰动。
+
+Buffer A 再读 Buffer B 的 `y` 通道作为外部力，走相同的传播公式。源码注释说这样是为了避开 video sync 问题；教学上可以理解为“视频 force 先隔离，再进入主高度场模拟”。双 buffer 交替后得到更稳定的液面状态。
+
+Image pass 把 Buffer A 的红色通道当高度：`h(p)=hscale*texture(iChannel0,p.xz/HEIGHTMAPSCALE+0.5).x`，`DE(p)=1.2*(p.y-h(p))`。raymarch 只有少量步数，但如果 `dNext/d<0` 检测到穿过表面，就用 secant correction 修正交点。
+
+材质刻意夸张。法线由高度场有限差分得到，diffuse/subsurface 给红色液体厚重感，specular 指数高达 4000，形成截图里尖锐高光。手册中应把它作为“视频 -> 力场 -> 波面 -> 高光液体”的完整链路案例。
+
 ## 后续复查重点
 
 - 用本地 viewer 验证视频输入路径和 `webm` 解码是否稳定。

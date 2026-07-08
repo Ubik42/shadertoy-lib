@@ -42,7 +42,7 @@
 | #417 Techno Song (sound) / GPU techno song + 可视化界面 | 已深读，已有二次复查记录（reviewed_visual_and_code_sound_limited） | 一个 GPU techno song + 可视化界面。Common 中实现鼓、贝斯、琶音、lead、verse/drop/chorus 编排，Sound pass 输出整首歌，Image pass 绘制唱盘、pad 和波形作为音乐 UI；… | [doc](../../../deep-generated/shaders/sls3WM-Techno_Song_sound_.md) |
 | #766 The Sanctuary / “氛围音乐驱动视觉”的代表样本 | 已深读，建议二次审计（reviewed_visual_and_code_sanctuary_sound_texture） | 一个“氛围音乐驱动视觉”的代表样本。视觉侧是中等复杂度 SDF 室内空间和 triplanar 纹理，音频侧则有清晰的乐器、音阶、合唱、鼓和 echo 结构，适合作为 sound pass 支持能力的重点参考。 | [doc](../../../deep-generated/shaders/4ddfWX-The_Sanctuary.md) |
 | #928 Cell / 受音乐频段驱动的有机细胞管线 shader | 已深读，建议二次审计（reviewed_visual_and_code_cell_restricted_music） | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞… | [doc](../../../deep-generated/shaders/Xdl3R4-Cell.md) |
-| #129 sound - acid jam / 完整的 Shadertoy Sound pass acid t... | 已深读，建议二次审计（reviewed_visual_and_code_sound_pass_acid_synth_deep） | 一个完整的 Shadertoy Sound pass acid techno 小合成器。Sound 端用纯 GLSL 生成 303 风格低音线、909 倾向底鼓、开镲、噪声特效和带 echo 的高音线；Image 端用 SDF 按钮、旋钮… | [doc](../../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) |
+| #129 sound - acid jam / 完整的 Shadertoy Sound pass acid t... | 已深读，已有二次复查记录（reviewed_visual_and_code_sound_pass_acid_synth_deep） | 一个完整的 Shadertoy Sound pass acid techno 小合成器。Sound 端用纯 GLSL 生成 303 风格低音线、909 倾向底鼓、开镲、噪声特效和带 echo 的高音线；Image 端用 SDF 按钮、旋钮… | [doc](../../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) |
 
 ### 横向比较顺序
 
@@ -60,8 +60,8 @@
 | #760 Music - Always With Me / Music - Always With Me 的价值在两个方向 | 已深读，建议二次审计（reviewed_visual_and_code_sound_fanart_rights_sensitive） | Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”… | [doc](../../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
 | #766 The Sanctuary / “氛围音乐驱动视觉”的代表样本 | 已深读，建议二次审计（reviewed_visual_and_code_sanctuary_sound_texture） | 一个“氛围音乐驱动视觉”的代表样本。视觉侧是中等复杂度 SDF 室内空间和 triplanar 纹理，音频侧则有清晰的乐器、音阶、合唱、鼓和 echo 结构，适合作为 sound pass 支持能力的重点参考。 | [doc](../../../deep-generated/shaders/4ddfWX-The_Sanctuary.md) |
 | #928 Cell / 受音乐频段驱动的有机细胞管线 shader | 已深读，建议二次审计（reviewed_visual_and_code_cell_restricted_music） | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞… | [doc](../../../deep-generated/shaders/Xdl3R4-Cell.md) |
-| #129 sound - acid jam / 完整的 Shadertoy Sound pass acid t... | 已深读，建议二次审计（reviewed_visual_and_code_sound_pass_acid_synth_deep） | 一个完整的 Shadertoy Sound pass acid techno 小合成器。Sound 端用纯 GLSL 生成 303 风格低音线、909 倾向底鼓、开镲、噪声特效和带 echo 的高音线；Image 端用 SDF 按钮、旋钮… | [doc](../../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) |
 | #480 Abandoned base / 带程序化音频的废弃基地走廊 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个带程序化音频的废弃基地走廊。它按 z 方向重复 sector，用 SDF 组合通道、管道、水面和随机天花结构，再通过一次反射 ray、sector 灯光、雾和 sound pass 建立潮湿地下空间感。 | [doc](../../../deep-generated/shaders/XsSSRW-Abandoned_base.md) |
+| #806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化 | 已深读，建议二次审计（reviewed_visual_and_code_music_ribbons） | 一个音乐 FFT 驱动的 SDF ribbon 可视化。核心在 Buffer A：音乐频段决定 ribbon 发光和相机微动；最终 Image pass 只负责 FXAA 后处理。 | [doc](../../../deep-generated/shaders/lds3zr-Ribbons.md) |
 
 本章学习目标：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 12，参考 6，案例 5，进阶 3，教程 2
 - 预览能力：完整可预览 20，媒体缺失 8
-- 整理质量：初次深读 28，二次复查 13，二次审计候选 27
+- 整理质量：初次深读 28，二次复查 14，二次审计候选 27
 
 高频辅助技术：
 
@@ -432,7 +432,7 @@ Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复�
 - 深读：[doc](../../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 核心，优先级 93
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sound_pass_acid_synth_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound_pass_acid_synth_deep）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、2D SDF 图形、音乐 FFT、Sound Pass 合成声音、Bloom_Glow
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 

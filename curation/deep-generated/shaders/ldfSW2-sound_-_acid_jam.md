@@ -129,3 +129,21 @@ et += tm;
 - 音序、段落和 UI 参数都写死在 shader 里，交互编辑能力有限。
 - 静态截图只能验证界面，不能评估实际声音的混音、响度和失真舒适度。
 - echo 通过重复计算过去声音实现，结构清晰但不适合复杂长反馈。
+
+## 二次复查记录
+
+这篇适合放在“GLSL Sound pass 入门到完整合成器”的核心章节。它已经不是普通音频可视化，而是一个完整的纯函数电子乐 loop：`mainSound(samp,time)` 直接返回左右声道，Image pass 只是用同一套节拍语言画合成器面板。
+
+Sound 端最适合按信号链拆。`tb=mod(time*9.0,16.0)` 是全曲节拍网格；`synth()` 用 `nse(floor(tseq))` 生成随机 acid bass 音序，`ntof()` 把 MIDI note 转频率，256 个谐波按 `1/h` 衰减并经过 `_filter()`，最后用 `dist()` 硬削波形成 303 式粗糙低音。
+
+鼓声和 echo 都很适合教学。`kick()` 是快速下滑低频正弦加噪声瞬态，`hat()` 是高频噪声包络，`expl()` 是 oldschool 噪声爆发。由于 Sound pass 没有延迟缓冲，`synth1_echo()` 和 `synth2_echo()` 通过反复调用 `time-et` 的旧时间点来“重算过去声音”，这是 Shadertoy 产声里非常实用的模式。
+
+Image pass 的价值在“视觉同步但不采样声音”。`button()`、`knob()`、`circuit()`、点阵示波器都由时间和节拍控制，形成硬件合成器界面。它说明 sound shader 的视觉不一定要分析声波，也可以把编曲结构可视化成控制面板。
+
+手册中应把它作为音频章节的实操起点：读者可以先静音理解 `mainSound` 的声部结构，再逐个 solo bass/kick/hat/synth2，最后把 Image 的按钮节奏和 Sound 的门控对应起来。
+
+## 后续复查重点
+
+- 前端最好提供 Sound pass 播放/静音按钮，否则这篇的核心学习价值会缺一半。
+- 源码重点跳转 `mainSound()`、`synth()`、`kick()`、`synth1_echo()`、Image 的 `pixel()`。
+- 可加练习：降低 `NSPC`、单独输出每个声部、修改 `nse()` 音序范围。
