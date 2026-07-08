@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 代码是“dirty maths”风格，偏数学技巧展示，不是完整 UI 组件。
 - 只做二维图案，没有交互选格、寻路或语义数据绑定。
 
+## 二次复查记录
+
+Hexagons - distance 是二维六边形网格距离函数的高质量学习条目，但同样属于受限源码，只能做机制总结和链接引用。它的核心价值在于一个 `hexagon` 函数同时返回 cell id、到边界的距离、到中心的距离，让颜色、阴影、内部纹理和区域遮罩都能建立在同一套坐标上。
+
+`hexagon` 先把平面点变成倾斜坐标 `q`，通过 `floor(q)` 得到格子整数 id，通过 `fract(q)` 得到局部坐标。`mod(pi.x + pi.y, 3.0)` 把六边形网格拆成三种错位情况，`ca/cb/ma` 决定当前点在格子内属于哪条边界关系。返回的 `h.z` 控制边缘距离，`h.w` 控制中心距离。
+
+主图展示了这个返回值的多用途：灰层用边界/中心距离画蜂窝和同心线；噪声层用 cell id 做红色区域遮罩；再用偏移后的六边形采样做阴影，形成类似地图热区的深度。它说明好的坐标函数不只是“画一个六边形”，而是提供后续所有图层共用的语义坐标。
+
+复用时应重新实现同类数学思路，而不是复制源码。工程化版本应输出稳定 cell id、局部 uv、边界距离、中心距离，并对坐标缩放、选中状态、hover、数据值做 uniform/属性输入。
+
+## 后续复查重点
+
+- 教学书中标注 restricted，保留机制解释，不派生源码模板。
+- 可和 Full Spectrum Cyber、Hexagonal Maze Flow、Digital Brain 对照，整理 hex/Voronoi/grid 三类程序网络。
+- 前端标签建议增加 restricted、hex-grid-distance、cell-id-coordinate。

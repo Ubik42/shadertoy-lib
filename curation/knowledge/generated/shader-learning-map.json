@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:22:12.940Z",
+  "generated_at": "2026-07-08T03:24:43.202Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -22836,6 +22836,7 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "lighting-materials",
         "postprocessing",
         "interaction-game-ui",
@@ -22890,6 +22891,21 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
@@ -22933,21 +22949,6 @@
             "chapter": "composition.style-illustration",
             "score": 8,
             "reason": "构图风格 topic"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 22,
-            "reason": "文本强调风格化"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
           }
         ],
         "manual_reasons": [
@@ -22973,6 +22974,7 @@
         "procedural-noise",
         "water-terrain-nature",
         "lighting-materials",
+        "postprocessing",
         "texture-media",
         "visual-composition"
       ],
@@ -23238,6 +23240,7 @@
         "fractal-folding",
         "lighting-materials",
         "patterns-geometry",
+        "space-energy",
         "audio-sound",
         "texture-media",
         "visual-composition"
@@ -23640,6 +23643,7 @@
         "fractal-folding",
         "lighting-materials",
         "space-energy",
+        "audio-sound",
         "visual-composition"
       ],
       "primary_chapter": "geometry.space-repetition-folding",
@@ -24050,7 +24054,8 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
-        "lighting-materials"
+        "lighting-materials",
+        "visual-composition"
       ],
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
@@ -24128,6 +24133,11 @@
           },
           {
             "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
             "score": 12,
             "reason": "主分类是复杂对象/场景"
           },
@@ -24150,11 +24160,6 @@
             "chapter": "material.normals-shadows-ao",
             "score": 10,
             "reason": "光照材质 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
           }
         ],
         "manual_reasons": [

@@ -1,7 +1,7 @@
 # Visual Composition / Style
 
 - Topic ID: `visual-composition`
-- Indexed shaders: 674
+- Indexed shaders: 675
 - Query: `npm run knowledge:query -- --topic=visual-composition --limit=12`
 
 ## Learning Use

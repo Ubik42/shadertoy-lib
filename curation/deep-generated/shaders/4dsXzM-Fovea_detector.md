@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 作品依赖观看距离、屏幕尺寸和全屏模式。
 - 它是感知检测工具，不是通用视觉特效。
 
+## 二次复查记录
+
+Fovea detector 是“视觉感知实验也可以是 shader”的代表。它的核心不是画漂亮图案，而是利用密集旋转小十字测试人眼中央凹范围：盯住一点时，中央可以辨别旋转方向，外围只能感到闪烁和运动噪声。手册里应把它归入视觉实验/感知工具，而不是普通图案 shader。
+
+`field1` 把坐标分到网格 cell，每个 cell 用 `hash22` 得到局部偏移，用 `hash21` 决定旋转相位。局部坐标 `r` 乘以 `makem2(time + hash21(n)*3.14)` 后，再用两条细矩形 mask 组成十字。`thickness`、`lengt` 和 `scale` 控制十字粗细、长度和屏幕密度。
+
+`mainImage` 叠加 15 个 layer，每层用不同 `ds` 偏移和颜色，最终用 `max` 合成。max 合成保持高对比度，不会像 alpha 累加那样发灰，也让所有局部运动都很清晰。源码注释明确 `scale` 需要根据显示器 PPI 调整，这说明这个 shader 的效果依赖物理观看条件。
+
+复用时应保留它的实验属性：动态播放、全屏观看、固定注视点和可调 scale 都很重要。静态截图只能证明图案存在，不能证明 fovea 测试成立。
+
+## 后续复查重点
+
+- 教学书中可开一个“视觉感知与屏幕实验”小节，把它和 anti-aliasing、moire、flicker 类样本联系起来。
+- 前端预览页应提示动态观看与 scale/PPI 调整，否则学习者容易误解为装饰图案。
+- 标签建议增加 perception-test、fovea、rotating-cross-field。

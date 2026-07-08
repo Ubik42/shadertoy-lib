@@ -427,7 +427,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 538
+        "count": 539
       },
       {
         "id": "fractal-folding",
@@ -457,7 +457,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 414
+        "count": 415
       },
       {
         "id": "multi-pass-feedback",
@@ -477,12 +477,12 @@
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 339
+        "count": 340
       },
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 221
+        "count": 222
       },
       {
         "id": "interaction-game-ui",
@@ -502,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 674
+        "count": 675
       }
     ],
     "pass_types": [

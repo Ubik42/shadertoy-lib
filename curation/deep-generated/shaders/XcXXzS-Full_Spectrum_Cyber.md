@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 视觉是强风格化赛博空间，不是物理准确的材质/照明。
 - 粉紫色调和反射结构绑定很紧，换主题需要重调整体 palette。
 
+## 二次复查记录
+
+Full Spectrum Cyber 是“六边形通道 + 球面多面体线框 + 一次反射”的复合科幻样本。它不是单一 hex tile 练习，而是把通道、中心镜面物、反射空间和 KIFS 纹理叠在一起，形成高亮赛博飞行感。教学时应拆开成几何、命中状态、反射和调色四层。
+
+通道层由 `path` 和 `de` 控制。点先减去路径偏移，`hexagon(pt.xy, 3.+fparam)` 得到管道墙面距离，`hex(pt.yz)` 记录蜂窝细节和 `tcol`。中心物体则通过 `icosahedronVerts` 找到最近的二十面体面与三个顶点，在该三角面内取六个三分点，再用 `sphereLineAB` 连接成球面六边形线框。
+
+渲染层的特殊点是两段 march。第一段找主命中并累积中心物体 glow；命中后 `dir=reflect(dir,n)`，第二段沿反射方向再次 march。反射命中后把 `pt` 送进 KIFS 式折叠循环生成纹理强度 `m`，再叠加 hexpos 驱动的闪烁格线。一次反射足以让通道和球体互相“看见”，但成本仍控制在单 pass 内。
+
+这篇的可迁移点是“全局命中信息驱动材质”。`hitbol`、`hexpos`、`tcol`、`bcol` 这些变量虽然不够纯函数化，却方便在 shading 中区分墙面、球体、线框和反射内容。重构时应把它们显式变成 hit record，而不是继续依赖全局副作用。
+
+## 后续复查重点
+
+- 教学书中可和 Hexagons - distance、Digital Brain、Warped Grid 组成科幻图案/通道专题。
+- 可补“hit record 设计”建议，把全局变量改成结构体。
+- 前端标签建议增加 cyber-tunnel、icosahedron-lines、single-bounce-reflection。

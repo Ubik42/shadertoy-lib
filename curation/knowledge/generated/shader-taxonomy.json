@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:22:12.227Z",
+  "generated_at": "2026-07-08T03:24:42.384Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -15380,12 +15380,14 @@
           "topic:raymarching-sdf",
           "input:texture",
           "topic:texture-media",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "hash|random|rand (|随机"
+          "hash|random|rand (|随机",
+          "topic:procedural-noise",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
           "lighting-materials",
           "postprocessing",
           "interaction-game-ui",
@@ -15470,6 +15472,7 @@
           "procedural-noise",
           "water-terrain-nature",
           "lighting-materials",
+          "postprocessing",
           "texture-media",
           "visual-composition"
         ],
@@ -15621,6 +15624,7 @@
           "fractal-folding",
           "lighting-materials",
           "patterns-geometry",
+          "space-energy",
           "audio-sound",
           "texture-media",
           "visual-composition"
@@ -15856,6 +15860,7 @@
           "fractal-folding",
           "lighting-materials",
           "space-energy",
+          "audio-sound",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -16117,7 +16122,8 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "fractal-folding",
-          "lighting-materials"
+          "lighting-materials",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "cineshader",

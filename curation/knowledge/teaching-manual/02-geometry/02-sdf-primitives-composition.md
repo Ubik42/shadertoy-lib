@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 26，二次审计候选 45
+- 整理质量：初次深读 91，二次复查 29，二次审计候选 45
 
 高频辅助技术：
 
@@ -341,7 +341,7 @@
 
 **对照阅读**
 
-#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#482 Ray Marching: Part 6 / ray marching 教程第六部分的 CSG 示例、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架
+#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#482 Ray Marching: Part 6 / ray marching 教程第六部分的 CSG 示例、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...
 
 **边界与注意**
 
@@ -1706,7 +1706,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#273 Neon World / 重复 SDF 构建的霓虹通道 shader、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...
+#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#273 Neon World / 重复 SDF 构建的霓虹通道 shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...
 
 **边界与注意**
 
@@ -1906,7 +1906,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 - 深读：[doc](../../../deep-generated/shaders/ldj3Dm-Fish_swimming.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：水体与海面、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、反射_折射_Fresnel、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 4；预览 完整可预览
 
@@ -1930,7 +1930,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 
 **对照阅读**
 
-#549 Puffy / SDF 河豚角色 shader、#185 Dolphin / 无模型的程序化海豚 shader、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#370 Insect / 固定输入纹理驱动的程序化昆虫动画
+#549 Puffy / SDF 河豚角色 shader、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#185 Dolphin / 无模型的程序化海豚 shader、#708 Mike / 高质量的 SDF 角色建模案例
 
 **边界与注意**
 
@@ -2459,7 +2459,7 @@ opRep 重复空间适合制作无限通道、柱廊和科幻走廊。；命中 i
 
 **对照阅读**
 
-#367 Wait.. what? CyberTruck! / 手工 SDF 建模的 Cybertruck 霓虹展示、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面
+#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#367 Wait.. what? CyberTruck! / 手工 SDF 建模的 Cybertruck 霓虹展示、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面
 
 **边界与注意**
 
@@ -2799,7 +2799,7 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 
 **对照阅读**
 
-#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader
+#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader
 
 **边界与注意**
 
@@ -2875,7 +2875,7 @@ Raymarch 重复 hex 网格时要同时检查错位候选 cell，否则容易跨 
 
 **对照阅读**
 
-#351 Dual 3D Truchet Tiles / 高密度 3D Truchet 管道迷宫、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#639 Bacterium / 显微镜风格 SDF 细菌场景、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader
+#351 Dual 3D Truchet Tiles / 高密度 3D Truchet 管道迷宫、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#639 Bacterium / 显微镜风格 SDF 细菌场景
 
 **边界与注意**
 
@@ -2889,7 +2889,7 @@ Raymarch 重复 hex 网格时要同时检查错位候选 cell，否则容易跨 
 - 深读：[doc](../../../deep-generated/shaders/XcXXzS-Full_Spectrum_Cyber.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、音乐 FFT、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2913,7 +2913,7 @@ Raymarch 重复 hex 网格时要同时检查错位候选 cell，否则容易跨 
 
 **对照阅读**
 
-#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#351 Dual 3D Truchet Tiles / 高密度 3D Truchet 管道迷宫、#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader
+#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#351 Dual 3D Truchet Tiles / 高密度 3D Truchet 管道迷宫、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道
 
 **边界与注意**
 
@@ -3267,7 +3267,7 @@ spiralUV2 是几何入口。它使用阿基米德螺旋关系，把点 p.xz 转�
 - 深读：[doc](../../../deep-generated/shaders/fslcDS-Trippy_Triangle.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 案例，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、Hash、随机、噪声与 fBM、SDF_Raymarching、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO、次表面散射、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3329,7 +3329,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#803 The road to Hell / 周期 tube/hole 布尔隧道 shader、#507 Structures / 极简 SDF 结构实验、#978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构
+#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#803 The road to Hell / 周期 tube/hole 布尔隧道 shader、#507 Structures / 极简 SDF 结构实验、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader
 
 **边界与注意**
 
@@ -3593,7 +3593,7 @@ hexa(vec2 p) 是关键基础： 它不是 length(p)，而是六边形范数。�
 
 **对照阅读**
 
-#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#919 Ray Marching Experiment 43 / 纹理位移的反射/折射球壳 raymarch 实验、#195 ED-209 / 用 SDF 手工建模的 ED-209 机器人 shader
+#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#919 Ray Marching Experiment 43 / 纹理位移的反射/折射球壳 raymarch 实验
 
 **边界与注意**
 

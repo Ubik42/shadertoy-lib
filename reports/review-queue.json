@@ -11,7 +11,7 @@
     "p2": 252
   },
   "counts_by_category": {
-    "second-pass-reviewed": 291,
+    "second-pass-reviewed": 299,
     "complex-technique": 218,
     "top-200-audit": 200,
     "multi-pass-feedback": 153,
@@ -10164,326 +10164,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "MsSGD1",
-      "name": "Hand-drawn Sketch",
-      "zh_subtitle": "把简单 SDF 静物渲染成铅笔素描的 shader",
-      "author": "HLorenzi",
-      "likes": 288,
-      "sequence": 169,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 169)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MsSGD1",
-      "document_path": "curation/deep-generated/shaders/MsSGD1-Hand-drawn_Sketch.md",
-      "local_folder": "assets/love-top-1000/000288-MsSGD1-Hand-drawn_Sketch",
-      "render_sample": "artifacts/render-samples/MsSGD1-Hand-drawn_Sketch.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "postprocessing",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ldj3Dm",
-      "name": "Fish swimming",
-      "zh_subtitle": "用骨架式 SDF 建模的游鱼 shader",
-      "author": "iq",
-      "likes": 287,
-      "sequence": 170,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 170)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldj3Dm",
-      "document_path": "curation/deep-generated/shaders/ldj3Dm-Fish_swimming.md",
-      "local_folder": "assets/love-top-1000/000287-ldj3Dm-Fish_swimming",
-      "render_sample": "artifacts/render-samples/ldj3Dm-Fish_swimming.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 4
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "fslcDS",
-      "name": "Trippy Triangle",
-      "zh_subtitle": "用 box SDF 和旋转坐标拼出的彩色 Penrose tr...",
-      "author": "Tater",
-      "likes": 287,
-      "sequence": 171,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 171)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/fslcDS",
-      "document_path": "curation/deep-generated/shaders/fslcDS-Trippy_Triangle.md",
-      "local_folder": "assets/love-top-1000/000287-fslcDS-Trippy_Triangle",
-      "render_sample": "artifacts/render-samples/fslcDS-Trippy_Triangle.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XcXXzS",
-      "name": "Full Spectrum Cyber",
-      "zh_subtitle": "赛博蜂巢隧道 shader",
-      "author": "Kali",
-      "likes": 286,
-      "sequence": 172,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 172)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XcXXzS",
-      "document_path": "curation/deep-generated/shaders/XcXXzS-Full_Spectrum_Cyber.md",
-      "local_folder": "assets/love-top-1000/000286-XcXXzS-Full_Spectrum_Cyber",
-      "render_sample": "artifacts/render-samples/XcXXzS-Full_Spectrum_Cyber.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Xd2GR3",
-      "name": "Hexagons - distance",
-      "zh_subtitle": "二维六边形距离函数演示",
-      "author": "iq",
-      "likes": 286,
-      "sequence": 173,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 173)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xd2GR3",
-      "document_path": "curation/deep-generated/shaders/Xd2GR3-Hexagons_-_distance.md",
-      "local_folder": "assets/love-top-1000/000286-Xd2GR3-Hexagons_-_distance",
-      "render_sample": "artifacts/render-samples/Xd2GR3-Hexagons_-_distance.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "NlsXDH",
-      "name": "Exit the Matrix",
-      "zh_subtitle": "Matrix 风格的 KIFS 体积空间 shader",
-      "author": "Kali",
-      "likes": 283,
-      "sequence": 175,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 175)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/NlsXDH",
-      "document_path": "curation/deep-generated/shaders/NlsXDH-Exit_the_Matrix.md",
-      "local_folder": "assets/love-top-1000/000283-NlsXDH-Exit_the_Matrix",
-      "render_sample": "artifacts/render-samples/NlsXDH-Exit_the_Matrix.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "space-energy",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MdXSWn",
-      "name": "mandelbulb_",
-      "zh_subtitle": "经典 power-8 Mandelbulb shader",
-      "author": "EvilRyu",
-      "likes": 281,
-      "sequence": 178,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 178)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdXSWn",
-      "document_path": "curation/deep-generated/shaders/MdXSWn-mandelbulb_.md",
-      "local_folder": "assets/love-top-1000/000281-MdXSWn-mandelbulb_",
-      "render_sample": "artifacts/render-samples/MdXSWn-mandelbulb_.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4dsXzM",
-      "name": "Fovea detector",
-      "zh_subtitle": "用于观察中央凹视觉范围的感知实验 shader",
-      "author": "nimitz",
-      "likes": 280,
-      "sequence": 179,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 179)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dsXzM",
-      "document_path": "curation/deep-generated/shaders/4dsXzM-Fovea_detector.md",
-      "local_folder": "assets/love-top-1000/000280-4dsXzM-Fovea_detector",
-      "render_sample": "artifacts/render-samples/4dsXzM-Fovea_detector.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "patterns-geometry",
-        "space-energy"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "XlfBR7",
       "name": "Tribute to Marc-Antoine Mathieu",
       "zh_subtitle": "用 SDF 构造的黑白建筑悖论 shader",
@@ -15854,6 +15534,347 @@
         "space-energy",
         "interaction-game-ui",
         "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MsSGD1",
+      "name": "Hand-drawn Sketch",
+      "zh_subtitle": "把简单 SDF 静物渲染成铅笔素描的 shader",
+      "author": "HLorenzi",
+      "likes": 288,
+      "sequence": 169,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 169).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MsSGD1",
+      "document_path": "curation/deep-generated/shaders/MsSGD1-Hand-drawn_Sketch.md",
+      "local_folder": "assets/love-top-1000/000288-MsSGD1-Hand-drawn_Sketch",
+      "render_sample": "artifacts/render-samples/MsSGD1-Hand-drawn_Sketch.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "postprocessing",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "ldj3Dm",
+      "name": "Fish swimming",
+      "zh_subtitle": "用骨架式 SDF 建模的游鱼 shader",
+      "author": "iq",
+      "likes": 287,
+      "sequence": 170,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 170).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ldj3Dm",
+      "document_path": "curation/deep-generated/shaders/ldj3Dm-Fish_swimming.md",
+      "local_folder": "assets/love-top-1000/000287-ldj3Dm-Fish_swimming",
+      "render_sample": "artifacts/render-samples/ldj3Dm-Fish_swimming.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 4
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "fslcDS",
+      "name": "Trippy Triangle",
+      "zh_subtitle": "用 box SDF 和旋转坐标拼出的彩色 Penrose tr...",
+      "author": "Tater",
+      "likes": 287,
+      "sequence": 171,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 171).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/fslcDS",
+      "document_path": "curation/deep-generated/shaders/fslcDS-Trippy_Triangle.md",
+      "local_folder": "assets/love-top-1000/000287-fslcDS-Trippy_Triangle",
+      "render_sample": "artifacts/render-samples/fslcDS-Trippy_Triangle.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "patterns-geometry",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XcXXzS",
+      "name": "Full Spectrum Cyber",
+      "zh_subtitle": "赛博蜂巢隧道 shader",
+      "author": "Kali",
+      "likes": 286,
+      "sequence": 172,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 172).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XcXXzS",
+      "document_path": "curation/deep-generated/shaders/XcXXzS-Full_Spectrum_Cyber.md",
+      "local_folder": "assets/love-top-1000/000286-XcXXzS-Full_Spectrum_Cyber",
+      "render_sample": "artifacts/render-samples/XcXXzS-Full_Spectrum_Cyber.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "lighting-materials",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Xd2GR3",
+      "name": "Hexagons - distance",
+      "zh_subtitle": "二维六边形距离函数演示",
+      "author": "iq",
+      "likes": 286,
+      "sequence": 173,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 173).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xd2GR3",
+      "document_path": "curation/deep-generated/shaders/Xd2GR3-Hexagons_-_distance.md",
+      "local_folder": "assets/love-top-1000/000286-Xd2GR3-Hexagons_-_distance",
+      "render_sample": "artifacts/render-samples/Xd2GR3-Hexagons_-_distance.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "NlsXDH",
+      "name": "Exit the Matrix",
+      "zh_subtitle": "Matrix 风格的 KIFS 体积空间 shader",
+      "author": "Kali",
+      "likes": 283,
+      "sequence": 175,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 175).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/NlsXDH",
+      "document_path": "curation/deep-generated/shaders/NlsXDH-Exit_the_Matrix.md",
+      "local_folder": "assets/love-top-1000/000283-NlsXDH-Exit_the_Matrix",
+      "render_sample": "artifacts/render-samples/NlsXDH-Exit_the_Matrix.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "lighting-materials",
+        "space-energy",
+        "audio-sound",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MdXSWn",
+      "name": "mandelbulb_",
+      "zh_subtitle": "经典 power-8 Mandelbulb shader",
+      "author": "EvilRyu",
+      "likes": 281,
+      "sequence": 178,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 178).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdXSWn",
+      "document_path": "curation/deep-generated/shaders/MdXSWn-mandelbulb_.md",
+      "local_folder": "assets/love-top-1000/000281-MdXSWn-mandelbulb_",
+      "render_sample": "artifacts/render-samples/MdXSWn-mandelbulb_.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "lighting-materials",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4dsXzM",
+      "name": "Fovea detector",
+      "zh_subtitle": "用于观察中央凹视觉范围的感知实验 shader",
+      "author": "nimitz",
+      "likes": 280,
+      "sequence": 179,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 179).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dsXzM",
+      "document_path": "curation/deep-generated/shaders/4dsXzM-Fovea_detector.md",
+      "local_folder": "assets/love-top-1000/000280-4dsXzM-Fovea_detector",
+      "render_sample": "artifacts/render-samples/4dsXzM-Fovea_detector.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "patterns-geometry",
+        "space-energy"
       ],
       "pass_types": {
         "image": 1

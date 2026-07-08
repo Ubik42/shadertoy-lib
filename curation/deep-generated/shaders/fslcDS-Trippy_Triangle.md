@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - `map` 中历史尝试痕迹较多，可读性不算干净。
 - 破碎效果更偏装饰遮罩，不是物理碎裂模拟。
 
+## 二次复查记录
+
+Trippy Triangle 是“不可能物体如何用 SDF 和相机约束成立”的样本。它不是构造了真实可转动的 Penrose triangle，而是在固定正交视角下，用几条 box 梁、tip 切割和强颜色遮挡拼出局部自洽的错觉。教学时应把它归入视觉构图/错觉几何，而不是物理三维建模。
+
+`map` 先把坐标偏移、旋转，然后用长 box 拼出三条梁和一段 tip。相机使用近似正交方式：`rd=f` 固定，`ro+=(rd-f)*17.0` 让屏幕 uv 只改变射线起点。这种投影让三角错觉更容易维持，因为每条梁只需要对一个方向的观察成立。
+
+破碎层依赖 `hitonce` 后的二次推进。第一次命中主体后，`vorMap` 以局部位置和 ray length 参与计算，把 Voronoi 差值当作 cut/mask，使部分表面出现碎裂和内侧黑块。它并没有生成真实碎片拓扑，但与旋转小 blocks 和强烈渐变配色叠在一起，足够制造“迷幻破碎”的视觉。
+
+这篇适合讲一个重要经验：某些 shader art 不是为了做可验证的 3D 模型，而是为了从目标视角得到强图像。复用时可以保留 box 梁、固定视角、Voronoi mask 和高饱和渐变的组合，但如果要自由视角不可能物体，需要另做多视角约束或直接接受错觉失效。
+
+## 后续复查重点
+
+- 教学书中和 Refractive Polyhedron、Tribute to Marc-Antoine Mathieu 等构图型几何对照。
+- 可补“固定视角错觉 vs 真实拓扑模型”的说明。
+- 前端标签建议增加 impossible-object、orthographic-sdf、voronoi-crumble。

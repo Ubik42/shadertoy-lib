@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 27，二次审计候选 46
+- 整理质量：初次深读 92，二次复查 29，二次审计候选 46
 
 高频辅助技术：
 
@@ -945,7 +945,7 @@ Gyroid 可作为距离扰动，也可作为发光/星芒/vein mask 多处复用�
 - 深读：[doc](../../../deep-generated/shaders/MdXSWn-mandelbulb_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、性能、压缩表达、Code Golf 与 Demoscene 技巧、解析几何求交、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1007,7 +1007,7 @@ fract 空间折叠加 p *= s/dot(p,p) 是 Apollonian 类分形的核心套路。
 
 **对照阅读**
 
-#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
+#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#178 mandelbulb_ / 经典 power-8 Mandelbulb shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
 
 **边界与注意**
 
@@ -1499,7 +1499,7 @@ Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；�
 
 **对照阅读**
 
-#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#178 mandelbulb_ / 经典 power-8 Mandelbulb shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
+#178 mandelbulb_ / 经典 power-8 Mandelbulb shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
 
 **边界与注意**
 
@@ -2258,7 +2258,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 
 **对照阅读**
 
-#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#175 Exit the Matrix / Matrix 风格的 KIFS 体积空间 shader
+#175 Exit the Matrix / Matrix 风格的 KIFS 体积空间 shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...
 
 **边界与注意**
 
@@ -2460,7 +2460,7 @@ Mandelbrot/Julia 不只能按迭代次数上色，也可以把最终 z 当作 pa
 - 深读：[doc](../../../deep-generated/shaders/NlsXDH-Exit_the_Matrix.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Bloom_Glow、分形_空间折叠、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2484,7 +2484,7 @@ KIFS 折叠结构很适合做数字空间、城市内部和电路通道。；用
 
 **对照阅读**
 
-#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#372 Shaderdough fairy / 二十面体折叠和扭曲生成的霓虹抽象体、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#103 Generators / 抽象科幻发生器场景
+#372 Shaderdough fairy / 二十面体折叠和扭曲生成的霓虹抽象体、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#80 Remnant X / 带音乐的分形机械飞行场景
 
 **边界与注意**
 

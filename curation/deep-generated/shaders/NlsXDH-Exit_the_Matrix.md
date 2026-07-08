@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 颜色和主题高度绑定，改成其他风格需要重调 `fractal` 累积与 palette。
 - 没有单独的透明材质模型，中央盒更像发光体积线框。
 
+## 二次复查记录
+
+Exit the Matrix 是“KIFS 折叠空间 + 步进过程 glow 积累”的短而完整样本。它的视觉不像传统表面 raymarch，只靠命中点 shading；更多亮度来自沿射线每一步对二维 fractal 投影的累计，因此看起来像绿色代码流和透明结构填满空间。
+
+`de` 中有两套对象。中央旋转盒 `b` 由 `box(p2, vec3(1.))` 得到，并通过 `boxhit` 标记；背景空间先减去 `path(p.z).xy`，再做 `p.y=-abs(p.y)-3`、`p.z=mod(p.z,20)-10` 和 5 次 `abs(p)-1` 加旋转，形成 KIFS 式折叠通道。`min(f,b)` 把中央盒和背景结构放到同一个距离场里。
+
+`march` 的重点是每步都算 `fractal(p.xy)+fractal(p.xz)+fractal(p.yz)`。这些 2D fractal 被投射到三个坐标平面，再按距离、行进深度和 `boxhit` 分别累计绿色背景 glow 或橙色盒子 glow。即使命中条件没有立刻结束，沿途能量也会逐步叠起来，形成体积感。
+
+复用时应把它看成风格化体积场，而不是透明材质模板。若要真实透明玻璃，需要折射、排序或体积吸收模型；这篇更适合做数字空间、HUD 背景、代码流隧道和音乐/数据场景的视觉参考。
+
+## 后续复查重点
+
+- 教学书中和 Full Spectrum Cyber、Digital Brain 组成“数字空间/赛博通道”组。
+- 可补“surface hit shading vs marching accumulation glow”的对照。
+- 前端标签建议增加 KIFS-space、march-accumulation、matrix-glow。

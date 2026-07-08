@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 阴影逻辑在源码里被关闭，画面主要靠 diffuse 和排线表现明暗。
 - 排线是屏幕空间效果，极端视角或缩放下不一定像真实铅笔纹理。
 
+## 二次复查记录
+
+Hand-drawn Sketch 是“3D SDF 场景 + 屏幕空间素描化”的基础样本。它的几何很普通：球、圆角盒、胶囊和 torus 拼成静物；真正值得学的是如何把 raymarch 结果转成手绘线稿。教学时应把它放在非真实感渲染/NPR，而不是复杂建模章节。
+
+`raymarch` 除了找命中，还记录 `edge`：如果距离场曾经小于 `EDGE_WIDTH`，随后又开始变大，就认为射线擦过了轮廓或内边缘。这个信号在 `getPixel` 里把颜色压暗，形成线稿感。它不是严格的几何 silhouette 算法，但在 SDF 场景里很便宜，能捕捉很多局部轮廓。
+
+排线层完全在屏幕空间完成。`diffuse` 被转成阈值，两组斜向 `sin(p.x*... + p.y*...)` 根据明暗决定是否显线；亮部线少，暗部线密。`time = floor(iTime*16.0)/16.0` 把动画降到 16fps，再加三角波和 hash 坐标抖动，让线条像手绘动画那样轻微跳动。
+
+复用时要把几何层和风格层分开。SDF 静物可以替换，排线、纸色、抖动和轮廓检测可以保留；如果用于真实场景后处理，最好把深度/法线/亮度作为输入，而不是强行把所有几何都改成 SDF。
+
+## 后续复查重点
+
+- 教学书中和 Brush Experiment 3、watercolor、notebook drawings 组成手绘/NPR 章节。
+- 可补“raymarch edge signal vs Sobel edge detection”的对照。
+- 前端标签建议增加 hatching、NPR-sketch、SDF-edge-detection。
