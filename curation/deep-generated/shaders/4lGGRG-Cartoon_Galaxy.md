@@ -36,3 +36,17 @@ Image pass 读取 Buffer A 到 `sliderVal`，如果当前像素在 slider 区域
 
 - slider 交互在本地截图中只显示默认值，没有系统验证鼠标拖动。
 - 体积密度是视觉模型，不模拟真实星系动力学或物理散射。
+
+## 二次复查记录
+
+这条应放进“交互式体积场：参数 buffer、螺旋臂距离与 alpha 累积”章节。Buffer A 是完整教学点：`sliderVal` 默认存四个参数，`SLIDER_init` 从反馈首像素恢复状态，鼠标拖动时更新对应分量，Image pass 再从 `iChannel2` 读取这些参数控制星系厚度、噪声比例、噪声量和视角旋转。
+
+星系主体由距离场和体积累积组成。`spiralArm` 用角度、半径和对数半径构造螺旋臂距离，`fbmdust` 给径向 blur 增加尘埃扰动，`dfGalaxy` 合并两组旋转的 spiral arm。`map` 用 slider 参数调节这些项，`computeColor` 再按密度、半径和 id 区分星核、旋臂和尘埃颜色。
+
+渲染上它先求射线与包围球、薄盒的有效区间，只在星系体积内 march；命中密度后按 alpha 累积，并叠加中心点光。手册中应把它作为“可调体积效果”的案例：重点不是天体物理，而是怎样把 UI 状态、距离场、噪声尘埃和体积合成接起来。
+
+## 后续复查重点
+
+- 标签建议：feedback slider、interactive shader、spiral galaxy、volume march、dust noise、alpha compositing。
+- 手册中建议画出 Buffer A 状态回读与 Image pass 参数消费关系。
+- 前端可标注“交互依赖 Buffer A feedback”，便于排查本地预览能力。

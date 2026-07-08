@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 
 - 机器人结构绑定当前骨骼和比例，不是通用角色系统。
 - 注释提到 mosaic/faceted 效果因编译成本被禁用，最终版本少了一层原计划细节。
+
+## 二次复查记录
+
+这条应放进“混合渲染管线：SDF 角色、解析房间与 demoscene 动画”章节。机器人由 capsule、box、sphere 和 `smin` 软并集组成，`solve` 负责二维两段 IK，`pyramid` 与 `circ` 提供周期步态信号。它展示了 SDF 并不只能做静态雕塑，也可以承担角色肢体动画。
+
+房间部分故意不用 SDF raymarch。`room` 通过解析 slab、circle/box 交点求墙、地、柱体，再用 `squaresTex` 和 `squaresColours` 生成 disco 方格灯墙。`scene` 先求机器人距离，再求房间命中；如果机器人更近，就用机器人法线和房间反射颜色着色，否则直接渲染房间并追加反射采样。
+
+教学上应突出它的工程取舍：角色是适合 sphere tracing 的软形体，房间是适合解析求交的规则环境，两者在同一个 `scene` 里按距离合成。它比“所有东西都 raymarch”更高效，也更接近 demoscene 里按对象选择最便宜表示法的思路。
+
+## 后续复查重点
+
+- 标签建议：SDF character、two-bone IK、hybrid intersection、disco room、procedural reflection、demoscene robot。
+- 手册中建议对比 robot SDF 管线和 room analytic intersection 管线。
+- 可补充说明反射是二次房间采样近似，不是完整递归路径追踪。

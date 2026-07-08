@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code_mit
 
 - 这是 2D image fitting，不包含 3D 相机、深度排序或现代 3DGS 的协方差投影。
 - 500 splat 全量循环对 fragment shader 来说仍有固定成本，适合 demo 和压缩研究。
+
+## 二次复查记录
+
+这条应放进“图像重构与数据打包：2D anisotropic Gaussian splats”章节。必须明确：它和现代 3D Gaussian Splatting 不是同一类渲染系统。这里没有三维点云、相机投影、深度排序或协方差屏幕投影，而是用 500 个二维椭圆高斯重构一张头像图。
+
+每个 splat 用两个 `uint` 编码，合计 8 字节：位置、宽高、角度、绿色通道和红/蓝相对绿色的差值都被 bit-packed。`clamp8` 处理颜色差值的 under/overflow，`gaussian` 执行平移、旋转、半径归一化和 `exp(-4*dot(p,p))` 衰减，主循环再用权重把背景逐步 `mix` 到 splat 颜色。
+
+教学上它的亮点是“数据表示决定 shader 结构”。大块 `uint data[]` 本身就是模型；时间参数 `base=max(0,500-125*t)` 展示从少量 splat 到完整 500 splat 的渐进拟合过程。手册中适合放在压缩、图像拟合和 impostor 表示法附近。
+
+## 后续复查重点
+
+- 标签建议：2D Gaussian splat、image fitting、bit packing、anisotropic kernel、progressive reveal、data-driven shader。
+- 手册中需要明确写“非 3DGS”，避免用户按游戏捕获/模型重建方向误解。
+- 可补充一张单个 splat 的解包字段表：center、radius、angle、color delta。

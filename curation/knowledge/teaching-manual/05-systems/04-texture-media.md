@@ -42,7 +42,7 @@
 | #363 Filtering procedurals / 程序纹理抗锯齿教学 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_mit） | 一个程序纹理抗锯齿教学 shader。它用 ray differentials 估计每个像素在命中表面的纹理覆盖范围，并只对程序纹理做自适应 supersampling，而不是对整个渲染和光照做高倍采样，从而以更低成本降低远处纹理闪烁。 | [doc](../../../deep-generated/shaders/MdjGR1-Filtering_procedurals.md) |
 | #488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个预计算 cubemap 距离场驱动的非对称六边形地景。它先把 offset hex cell 的 2D 距离和高度烘到 cubemap，再在 Image pass 中挤出成可 raymarch 的块状城市/地形，并沿路径让相机穿行。 | [doc](../../../deep-generated/shaders/tdtyDs-Asymmetric_Hexagon_Landscape.md) |
 | #296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验。它先在 Cube pass 中生成头部距离场，再在 Image pass 中读取体数据、叠加 fBm 表面位移、重算法线、AO 和软阴影，并支持铜质与 flesh … | [doc](../../../deep-generated/shaders/WljSWz-Copper_Flesh.md) |
-| #528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个 2D 各向异性 Gaussian splat 图像重构 demo。它把人脸拟合成 500 个椭圆 gaussian，并用紧凑 bit packing 保存中心、半径、角度和颜色。 | [doc](../../../deep-generated/shaders/dtSfDD-Gaussian_Splatting_3.md) |
+| #528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo | 已深读，已有二次复查记录（reviewed_visual_and_code_mit） | 一个 2D 各向异性 Gaussian splat 图像重构 demo。它把人脸拟合成 500 个椭圆 gaussian，并用紧凑 bit packing 保存中心、半径、角度和颜色。 | [doc](../../../deep-generated/shaders/dtSfDD-Gaussian_Splatting_3.md) |
 
 ### 横向比较顺序
 
@@ -60,7 +60,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 4，核心 4，案例 2，进阶 2
 - 预览能力：完整可预览 17，视觉可预览 1
-- 整理质量：初次深读 18，二次复查 12，二次审计候选 5
+- 整理质量：初次深读 18，二次复查 13，二次审计候选 6
 
 高频辅助技术：
 
@@ -407,7 +407,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 - 深读：[doc](../../../deep-generated/shaders/dtSfDD-Gaussian_Splatting_3.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：4 / 参考，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
 - 技术标签：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧、Blur_Gaussian_Bokeh、色散_RGB Shift、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -431,7 +431,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 
 **对照阅读**
 
-#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景
+#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#504 Load Custom Textures / 自定义纹理加载示例和地球渲染 demo
 
 **边界与注意**
 

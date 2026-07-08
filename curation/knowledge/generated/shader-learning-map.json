@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:51:06.242Z",
+  "generated_at": "2026-07-08T04:53:50.321Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -70767,6 +70767,7 @@
       "likes": 164,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "procedural-noise",
         "patterns-geometry",
         "texture-media"
@@ -70841,6 +70842,11 @@
           },
           {
             "chapter": "geometry.ray-setup-intersections",
+            "score": 4,
+            "reason": "三维射线 topic"
+          },
+          {
+            "chapter": "geometry.ray-setup-intersections",
             "score": 18,
             "reason": "技术是解析几何求交"
           },
@@ -70865,14 +70871,9 @@
             "reason": "基础 shader topic"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 8,
-            "reason": "重复几何 topic"
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
@@ -71172,7 +71173,9 @@
       "document_path": "curation/deep-generated/shaders/dtSfDD-Gaussian_Splatting_3.md",
       "likes": 164,
       "topics": [
-        "shader-fundamentals"
+        "shader-fundamentals",
+        "volumetric-clouds",
+        "postprocessing"
       ],
       "primary_chapter": "systems.texture-media",
       "primary_chapter_title": "纹理、Cubemap、视频与外部媒体",
@@ -71218,6 +71221,11 @@
         "score_signals": [
           {
             "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
             "score": 15,
             "reason": "技术是后处理"
           },
@@ -71240,6 +71248,11 @@
             "chapter": "composition.large-scene-organization",
             "score": 10,
             "reason": "文本强调完整场景组织"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
           },
           {
             "chapter": "foundation.coordinates-color",

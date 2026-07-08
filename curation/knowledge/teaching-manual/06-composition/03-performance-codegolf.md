@@ -57,11 +57,11 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #815 Stormy Torus [527] / code golf 风格的体积环面风暴样本 | 已深读，建议二次审计（reviewed_visual_and_code_stormy_torus_golf_cc_by_nc_sa） | 一个 code golf 风格的体积环面风暴样本。它适合学习如何用极少变量把 torus 距离、湍流扰动、体积累积和色相变化压在一个 march 循环里。 | [doc](../../../deep-generated/shaders/tcccRl-Stormy_Torus_527_.md) |
-| #529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 399 字符 Matrix 隧道。它把 3D 空间折叠成推进中的离散字符网格，用纹理 alpha 作为字形遮罩，再沿射线累积绿色发光字符。 | [doc](../../../deep-generated/shaders/cl3XRX-Enter_The_Matrix_399_chars_.md) |
 | #792 Aurora [399 chars] / 极短 volumetric godray 参考 | 已深读，建议二次审计（reviewed_visual_and_code_aurora_blue_noise_cc_by_nc_sa） | 一个极短 volumetric godray 参考。它用少量 raymarch 步进、blue noise 抖动和相位色彩函数，快速制造彩色棱镜极光。 | [doc](../../../deep-generated/shaders/M3dSzs-Aurora_399_chars_.md) |
 | #902 Microraymarcher (156 chars) / code-golf 版微型 raymarcher | 已深读，建议二次审计（reviewed_visual_and_code_micro_raymarch_codegolf_deep） | 一个 code-golf 版微型 raymarcher。它只使用 mainImage 的两个输入输出变量：p 同时充当颜色、位置和迭代状态，f.x 同时充当屏幕坐标和循环次数。空间函数由三角函数组合构成，循环中不断对状态做收缩和乘法调制，… | [doc](../../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) |
-| #531 Rocaille [200] / 200 字符级别的抽象光流 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 200 字符级别的抽象光流 shader。它用嵌套正弦坐标扰动制造多层弯曲场，再按扰动后坐标长度反比累积彩色光。 | [doc](../../../deep-generated/shaders/WXyczK-Rocaille_200_.md) |
 | #622 Plasma [238] / 短代码 plasma 能量球案例 | 已深读，建议二次审计（reviewed_visual_and_code） | Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标、球形深度权重、8 次三角函数反馈迭代和 tanh/exp 调色，在单 pass 中生成红蓝双色的流动亮带。适合作为“少量代码生成强风格抽象能量效果”的学习样… | [doc](../../../deep-generated/shaders/WfS3Dd-Plasma_238_.md) |
+| #725 kbmarcher genuary14 2024 / 997B 级别的 gyroid 标量场 marching sh... | 已深读，建议二次审计（reviewed_visual_and_code_kilobyte_gyroid_field_march_deep） | kbmarcher genuary14 2024 是一个 997B 级别的 gyroid 标量场 marching shader。它用极短的 gyr 函数和几组高频正弦把空间变成黑白抽象内腔，再用非严格的 marching 方式穿过这个场… | [doc](../../../deep-generated/shaders/lcfXD8-kbmarcher_genuary14_2024.md) |
+| #970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch | 已深读，建议二次审计（reviewed_visual_and_code_codegolf_phosphor_ring_raymarch_deep） | 一个 code-golf 风格的发光体积 raymarch。它沿屏幕射线推进 z，在每个采样点用动态轴变换和多层 sine 湍流扭曲坐标，再以球壳距离和湍流 y 分量共同决定步长；颜色按距离反比累积，并用相位错开的 cosine 生成金蓝… | [doc](../../../deep-generated/shaders/WXKGRd-Phosphor_2_318_.md) |
 
 本章学习目标：学习短代码、高性价比近似、循环预算和视觉错觉。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：初次深读 37，二次复查 27，二次审计候选 31
+- 整理质量：初次深读 37，二次复查 29，二次审计候选 31
 
 高频辅助技术：
 
@@ -766,7 +766,7 @@ Image pass 引入 music 输入，但主图像代码主要使用 iTime、BPM 修�
 - 深读：[doc](../../../deep-generated/shaders/cl3XRX-Enter_The_Matrix_399_chars_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：3 / 案例，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、火焰、极光、闪电、等离子与能量线、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、纹理采样、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1183,7 +1183,7 @@ code-golf 光效常用多层累积替代显式体积 raymarch。；sqrt(1-dot(p,
 - 深读：[doc](../../../deep-generated/shaders/WXyczK-Rocaille_200_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：1 / 案例，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿、曲线_线段距离、Bloom_Glow、色调映射、可完整预览、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

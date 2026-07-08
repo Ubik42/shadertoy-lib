@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 
 - 注释也指出 tetrahedron 面太少会产生重变形，因此没有纳入。
 - 旋转参数手工硬编码，扩展到任意球面 tiling 需要额外生成工具。
+
+## 二次复查记录
+
+这条应放进“球面投影与正多面体分片”章节。它不是构建球面 mesh，也不是 SDF 多面体；核心是把观察方向或球面命中点旋转到若干正多面体面朝向，再用 `uv = vec2(p.z,p.y)/p.x` 得到面内坐标。
+
+`dod`、`ico`、`octa`、`cub` 分别封装十二面体、二十面体、八面体和立方体的面投影循环，`texpent`、`textri`、`textri2`、`texcub` 负责在五边形、三角形或方形面坐标中画线条和颜色。多个面投影用 `min` 合并，得到透明球面上的霓虹分片图案。
+
+主函数先用 `iSphere2` 做 ray-sphere intersection。未命中时仍按方向画背景投影；命中时同时采样前表面 `pos` 和后表面 `pos2`，因此画面有透明球体内外两层结构。手册中可把它作为“方向空间贴图/球面 tiling”案例，而不是几何建模案例。
+
+## 后续复查重点
+
+- 标签建议：spherical projection、regular polyhedra、face UV、transparent sphere、dodecahedron、icosahedron。
+- 手册中建议说明“旋转到面朝向”如何替代显式面网格。
+- 可和对称折叠 SDF 区分：本条产生的是球面纹理投影，不是实体距离场。

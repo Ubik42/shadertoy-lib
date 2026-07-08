@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 
 - 场景规则固定，建筑类型和城市布局变化有限。
 - 手写 zbuffer 只覆盖预设元素，扩展到复杂遮挡需要继续增加规则。
+
+## 二次复查记录
+
+这条应放进“片元内 2.5D 绘制：tile、等距坐标与手写深度”章节。它完全绕开 mesh、raymarch 和真实 rasterizer，而是在 fragment shader 里把屏幕像素反推成等距 tile 坐标，再用规则决定水、草、道路、建筑和树木。
+
+`TileID` 是城市生成的入口：纹理采样给出水/草/岛屿基础，tile 坐标上的周期规则再生成 x/y 道路和交叉口。主函数同时计算 `iso`、`waterIso` 和 `isoR`，分别服务普通 tile、水岸接缝和右移半格的建筑候选。海岸阴影、道路线、建筑 AO 都是邻域 tile id 推出来的。
+
+教学上最值得讲的是 `DrawBuilding` 和 `DrawTree` 的手写 zbuffer。每个候选对象都把像素重新投影到自身局部等距坐标，判断 roof/left/right face 或树冠/树干，再用 `tile.x+tile.y` 更新深度。它是“在一个片元里实现小型 2.5D 绘制管线”的好案例。
+
+## 后续复查重点
+
+- 标签建议：isometric tile、2.5D rendering、manual zbuffer、tile rules、water edge、procedural city。
+- 手册中建议拆出“屏幕坐标 -> 等距 tile -> tile 类型 -> 对象候选 -> zbuffer”流程。
+- 前端可标注“非 raymarch/非 mesh”，方便和 SDF 城市、体素城市区分。

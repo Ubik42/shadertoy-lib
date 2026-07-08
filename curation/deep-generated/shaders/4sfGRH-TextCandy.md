@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 
 - 字体只手写了 `CPU` 三个字母，复用到任意文本需要重建字形系统。
 - 时间阶段很多，单张截图只能代表某一瞬间效果。
+
+## 二次复查记录
+
+这条应放进“Logo/文字特效：手写 SDF 字形、伪法线与时间轴包装”章节。它不是通用字体渲染器，而是把 `CPU` 三个字母拆成圆角矩形和矩形布尔组合，`cpu(p)` 输出字形 mask，`dp` 和 `pw` 控制边缘硬度与厚度。
+
+`main_` 是它比普通文字 SDF 更有价值的地方：55 秒循环被拆成多段 `vr1..vr10` 参数插值，统一驱动缩放、透视、扭曲、颜色、火焰、体积背景和边缘形态。这样主渲染逻辑不需要散落大量时间分支，文字效果可以像 motion design 时间轴一样被调度。
+
+材质层由三部分组成：先对 `cpu` 做邻域差分得到伪法线，再用 `flx` 的 3D value noise fBm 做糖果/火焰纹理，最后用 64 步体积循环叠加烟雾或火焰背景。手册中适合强调“短文字 logo 可手写字形，但完整作品的质感来自时间控制、法线和背景体积共同作用”。
+
+## 后续复查重点
+
+- 标签建议：text SDF、logo shader、rounded rectangle、pseudo normal、timeline control、volumetric flame。
+- 手册中建议把 `cpu mask -> normal -> flx material -> volume background` 画成层级图。
+- 前端可提示“只支持 CPU 字样”，避免被误解成任意中文/英文字体系统。
