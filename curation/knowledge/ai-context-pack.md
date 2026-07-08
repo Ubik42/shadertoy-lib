@@ -45,7 +45,7 @@ npm run taxonomy:build
 - `fractal-folding` (196): Fractal / Folding
 - `volumetric-clouds` (421): Volumetric / Clouds / Atmosphere
 - `water-terrain-nature` (267): Water / Terrain / Nature
-- `lighting-materials` (768): Lighting / Materials
+- `lighting-materials` (769): Lighting / Materials
 - `path-tracing` (108): Path Tracing / Ray Tracing
 - `postprocessing` (430): Postprocess / Image Filter
 - `multi-pass-feedback` (344): Multi-pass / Feedback
@@ -54,8 +54,8 @@ npm run taxonomy:build
 - `space-energy` (350): Space / Fire / Energy
 - `audio-sound` (225): Audio / Sound
 - `interaction-game-ui` (379): Interaction / Game / UI
-- `texture-media` (780): Texture / Media Sampling
+- `texture-media` (781): Texture / Media Sampling
 - `optimization-code-golf` (148): Optimization / Code Golf
-- `visual-composition` (690): Visual Composition / Style
+- `visual-composition` (691): Visual Composition / Style
 
 Indexed shader count: 1000

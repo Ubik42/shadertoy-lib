@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
 - 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
-- 整理质量：初次深读 34，二次复查 23，二次审计候选 31
+- 整理质量：初次深读 34，二次复查 24，二次审计候选 31
 
 高频辅助技术：
 
@@ -1105,7 +1105,7 @@ Image pass 的核心是带 stack 的 sphere tracing。Terrain 从多张纹理取
 - 深读：[doc](../../../deep-generated/shaders/MlSBDt-RME4_-_Crater.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、高度场追踪、SDF_Raymarching、音乐 FFT、色调映射、fBM_多层噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

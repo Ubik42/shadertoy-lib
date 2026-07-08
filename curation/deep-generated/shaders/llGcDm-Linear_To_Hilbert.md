@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code
 - 这是教学/调试图，截图字节小但画面有效。
 - 只展示 2D buffer reorder，不涉及缓存性能或实际图像压缩应用。
 - `TRANSFORM` 需要改源码切换，运行时没有 UI 控制。
+
+## 二次复查记录
+
+这条应放进“空间填充曲线与 buffer 重排：Hilbert index、反向映射和局部性可视化”章节。它是纯算法可视化，核心是 `hilbert(ivec2 p, int level)` 把二维整数坐标转成 Hilbert 序号，`ihilbert(int i, int level)` 做反向转换，二者都依赖 bit shift、象限旋转和整数运算。
+
+主函数根据屏幕宽度选择 `level`，得到 `res=1<<level`，再摆放左右两个 `res x res` 方框。右框用 raster 坐标直接采样图案；左框默认 `TRANSFORM=0`，先把左框坐标转 Hilbert 序号，再当成 raster 坐标读取同一图案。这样能直观看到线、圆、波形在 Hilbert order 下的局部性变化。
+
+教学上它适合放在“数据布局/采样路径”旁边，而不是视觉材质章节。它帮助理解为什么 Hilbert 曲线常用于空间局部性保存，但源码没有展示缓存性能、纹理压缩或实际存储系统，只做概念级映射演示。
+
+## 后续复查重点
+
+- 标签建议：Hilbert curve、space-filling curve、integer mapping、buffer reorder、algorithm visualization。
+- 手册中建议用一段伪代码说明 `hilbert` 与 `ihilbert` 的互逆关系。
+- 前端可标注“教学图/非场景渲染”，避免视觉弱条目被误判为低价值。

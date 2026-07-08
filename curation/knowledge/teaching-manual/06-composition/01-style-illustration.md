@@ -69,7 +69,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 28，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 29，二次审计候选 26
 
 高频辅助技术：
 
@@ -655,7 +655,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 - 深读：[doc](../../../deep-generated/shaders/7lcyz8-KITTIES_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、2D SDF 图形、鼠标、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

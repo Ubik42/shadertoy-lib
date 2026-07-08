@@ -59,9 +59,9 @@
 | #720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minmax mipmap/quadtree traversal 加速体素地形求交的复杂地形 shader。画面上是块状峡谷、草地、蓝… | [doc](../../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md) |
 | #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image p… | [doc](../../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
 | #999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景 | 已深读，建议二次审计（reviewed_visual_and_code_snub_polygon_raymarch_traversal） | 一个基于 snub polygon 镶嵌的 raymarch 城市场景。它把空间划分为非正交多边形单元，每个单元按噪声高度挤出成建筑或塔，再用 cell 边界约束步长来稳定遍历复杂镶嵌结构。 | [doc](../../../deep-generated/shaders/W3V3zR-Snub_Polygon_Raymarch_Traversal.md) |
-| #568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素... | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | 一个混合 voxel DDA 与 cell 内 SDF 的圆角体素 renderer。它先用整数网格快速找到被占用 voxel，再在当前 cell 中 raymarch 圆角盒距离场，让每个方块拥有圆润边缘、局部法线和更丰富的光照。 | [doc](../../../deep-generated/shaders/4djGWR-Rounded_Voxels.md) |
 | #839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr... | 已深读，建议二次审计（reviewed_visual_and_code_grid_lanterns_restricted） | 一个使用 2D grid DDA 加速程序化灯笼场景的 raytracing 示例。每个格子隐式生成一盏灯，射线按格子遍历，只测试当前格子的球/杆，再用邻域解析公式近似 AO 和发光贡献。 | [doc](../../../deep-generated/shaders/4sB3D1-Lanterns.md) |
 | #793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin... | 已深读，建议二次审计（reviewed_visual_and_code_grid_traversal） | Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的小型 ray tracing 样本。它先用解析球体裁剪射线范围，再在规则立方体网格中逐格前进，找到第一个中心落入球体内部的立方体并按命中面轴上色。适合学习 DDA/… | [doc](../../../deep-generated/shaders/7ds3zB-Sphere_of_cubes.md) |
+| #946 Sparse grid marching / 稀疏重复网格 marching 技术示例 | 已深读，建议二次审计（reviewed_visual_and_code_sparse_grid_cell_exit_marching_deep） | Sparse grid marching 是一个稀疏重复网格 marching 技术示例。它把空间划成 cell，绝大多数 cell 为空；空 cell 返回当前射线到 cell 边界的退出距离，少数 cell 才返回球、四面体或盒形物体… | [doc](../../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
 
 本章学习目标：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
-- 整理质量：初次深读 27，二次复查 15，二次审计候选 20
+- 整理质量：初次深读 27，二次复查 16，二次审计候选 20
 
 高频辅助技术：
 
@@ -490,7 +490,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 - 深读：[doc](../../../deep-generated/shaders/4djGWR-Rounded_Voxels.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、视频输入
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 

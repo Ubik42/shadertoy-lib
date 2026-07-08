@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_4
 - 递归层数在源码中手动限制为两次命中放大。
 - 画廊模型为低多边形/SDF 近似，服务变形效果而非建筑细节。
 - 作者注释里说源码较乱，后续维护成本偏高。
+
+## 二次复查记录
+
+这条应放进“空间变换与递归画中画：复平面 Droste、SDF 场景与 fast hit test”章节。它不是靠真实递归渲染完整 3D 场景，而是先用 `escherDeformation` 把屏幕 uv 转到 log-polar 风格的旋转缩放域，再用 `drosteTransformation` 把尺度折回固定范围，形成可循环的 Droste 映射。
+
+3D 部分是一个用于承载变形的 SDF 画廊：`objPrentenTentoonstelling`、`objB1`、`objB2` 组合出主画廊、背景建筑和画框。真正的“递归进入画中画”由 `hitDrostePicture` 控制，它使用 `fastMap/fastCastRay` 只测试 picture plane 和画框区域；命中后把 uv 乘以 256，源码显式最多执行两次。
+
+教学上应强调这是“域变形驱动的递归错觉”。SDF 场景负责提供画廊内容，Droste/Escher 公式负责把画面嵌入自身，fast pass 负责判断是否进入更深层。它适合作为复变换和画中画系统案例，不适合作为结构清晰的通用场景框架。
+
+## 后续复查重点
+
+- 标签建议：Droste effect、complex plane deformation、Escher、SDF gallery、fast hit test、limited recursion。
+- 手册中建议画出 `uv -> escherDeformation -> drosteTransformation -> hit picture -> uv*=256`。
+- 可和 Alexander horned sphere 区分：本条递归在 uv/画面域，horned sphere 递归在几何层级。

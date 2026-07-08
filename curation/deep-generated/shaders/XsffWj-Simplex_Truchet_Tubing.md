@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code
 - 四面体几何推导较专门，直接改 tile 连接关系需要重新验证。
 - 大量 texture、shadow、AO 和 bump 采样让单 pass 成本偏高。
 - 作者注释提到动画版本存在边界问题，当前版本主要是飞行相机。
+
+## 二次复查记录
+
+这条应放进“3D Truchet 与非立方剖分：simplex/tetrahedral tile、torus 管道和金属表面”章节。`simplexTruchet` 不是普通 cube repeat，而是用 simplex noise 的 skew/unskew 思路把空间拆成 packed tetrahedrons，通过 `i1/i2` 判断当前点落在哪个四面体。
+
+每个 tetrahedron 的随机性来自 `hash31`。随机值决定四个顶点的重排，也就是 Truchet tile 的连接方式。两对顶点各生成一段 torus 管：代码取边中点作为 torus center，用 `basis(normalize(t0-t1))` 对齐局部坐标，再调用 `tor(q, rad, rad2)` 得到管道和 bolt 距离，`objID` 记录主管/螺栓材质。
+
+渲染侧是完整硬表面包装：`path(p.z)` 让空间随飞行路径弯曲，`getNormal` 同时估计 edge/curvature，`bumpMap` 做三平面纹理扰动，`doColor` 组合 AO、soft shadow、specular、Fresnel、fake env 和边缘暗化。手册中应强调它是“复杂空间剖分 + 标准材质管线”的案例。
+
+## 后续复查重点
+
+- 标签建议：simplex grid、tetrahedral Truchet、torus tubing、bolt detail、triplanar bump、metal tunnel。
+- 手册中建议先解释四面体剖分，再解释两对顶点如何转成 torus 管。
+- 可和 Maze Lattice 区分：Maze 偏 cell hash 方管，本条偏 simplex/tetrahedral 曲管。

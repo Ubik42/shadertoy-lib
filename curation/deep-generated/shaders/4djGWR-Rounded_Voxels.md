@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code_restricted
 - 源码包含严格限制声明，本条仅作为个人理解资料，不作为训练候选。
 - 多重 Monte Carlo 与光照采样成本高，低质量模式才适合实时预览。
 - 依赖多个纹理通道，输入不完整会改变地形和材质。
+
+## 二次复查记录
+
+这条应放进“软体素渲染：DDA 宏观遍历、cell 内 SDF 与局部 GI”章节。它的核心不是普通 cube voxel，而是“先用 `map(c)` 判断整数 cell 是否占用，再在命中 cell 里用 `map2` 做圆角盒 SDF 细查”。`hash31(pos)` 控制每个 voxel 的圆角半径，让规则网格保持体素结构但边缘有几何法线和高光。
+
+`castRay` 先做 256 步体素 DDA，遇到占用 cell 后求 ray 进入该 cube 的局部位置，再连续执行几步 `map2` 内部 sphere tracing。`castShadowRay` 也分层处理：近处用内部圆角 SDF 细查，远处退回粗体素占用，避免阴影成本失控。
+
+渲染上它比普通体素多一层局部光照系统。`render` 在命中点周围用 `LIG_SAMPLES` 半球采样周围发光 voxel，通过 `getVoxelColor` 的 hash/闪烁/高度生成间接光和 specular response；`VIS_SAMPLES` 则给主视线做 Monte Carlo 抖动。手册中必须保留受限授权提示，只作为阅读分析，不作为可复用代码模板。
+
+## 后续复查重点
+
+- 标签建议：rounded voxel、cell SDF、voxel DDA、local GI、Monte Carlo samples、restricted license。
+- 手册中建议与 Minecraft 对比：Minecraft 命中 cube 面，本条进入 cell 后继续求圆角几何。
+- 前端可醒目标注“restricted”，避免被纳入训练或复用素材。

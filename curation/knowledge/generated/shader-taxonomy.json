@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:02:23.014Z",
+  "generated_at": "2026-07-08T05:05:31.856Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -49562,7 +49562,8 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "lighting-materials",
-          "optimization-code-golf"
+          "optimization-code-golf",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "distancefields",
@@ -50157,8 +50158,10 @@
         "topics": [
           "shader-fundamentals",
           "fractal-folding",
+          "lighting-materials",
           "patterns-geometry",
-          "interaction-game-ui"
+          "interaction-game-ui",
+          "texture-media"
         ],
         "shadertoy_tags": [
           "2d",

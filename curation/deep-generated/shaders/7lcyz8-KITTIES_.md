@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code
 - 画面受原设计参考影响，复用时要注意素材风格来源。
 - SDF 部件按绘制顺序混色，不是真正分层矢量图系统。
 - 随机种子依赖鼠标值参与 `FBMRandom`，交互状态会改变猫咪分布。
+
+## 二次复查记录
+
+这条应放进“程序化 2D 角色贴纸：参数结构体、SDF 部件与随机外观组合”章节。`Cat` 结构体把每只猫的体型、旋转、毛色、眼色、肚皮色、outline、斑纹、tabby 开关等集中保存；`GetCat` 用格子 id 和 `FBMRandom` 生成这些参数，让画面成为无限滚动的小猫阵列。
+
+几何由一组语义清楚的 2D SDF 组成：身体是 `UnevenCapsule`，头和耳朵用 `Egg`，鼻子/嘴/眼睛用三角形和圆形，`Heart`、spots、tabby stripes 构成脸部和背部纹理。尾巴不是贴图，而是用 `interpolate` 采样曲线点，再以 `Spline` 到线段距离的 min 得到连续曲线 SDF。
+
+教学上它适合说明“可爱角色生成器”如何从基础 SDF 过渡到参数化设计系统。`DoOutline` 给所有部件统一描边，`SceneSDF` 负责按身体、肚皮、头、尾巴、阴影的顺序混合颜色。局限是它更像按顺序绘制的 shader 插画，不是完整矢量图层或骨骼系统。
+
+## 后续复查重点
+
+- 标签建议：2D character generator、SDF sticker、Cat struct、random palette、Bezier tail、outline compositing。
+- 手册中建议列出“参数生成 -> 部件 SDF -> 斑纹 mask -> outline -> 阵列滚动”流程。
+- 前端可标注“风格参考敏感”，避免直接把设计风格当通用素材复用。

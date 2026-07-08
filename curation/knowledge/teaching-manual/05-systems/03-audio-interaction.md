@@ -61,7 +61,7 @@
 | #928 Cell / 受音乐频段驱动的有机细胞管线 shader | 已深读，建议二次审计（reviewed_visual_and_code_cell_restricted_music） | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞… | [doc](../../../deep-generated/shaders/Xdl3R4-Cell.md) |
 | #806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化 | 已深读，建议二次审计（reviewed_visual_and_code_music_ribbons） | 一个音乐 FFT 驱动的 SDF ribbon 可视化。核心在 Buffer A：音乐频段决定 ribbon 发光和相机微动；最终 Image pass 只负责 FXAA 后处理。 | [doc](../../../deep-generated/shaders/lds3zr-Ribbons.md) |
 | #584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_cc0） | 一个 CC0 的演出 VJ raymarch shader。它用 beat time 驱动四维旋转结构、周期折叠球场和激光管，并在命中时按条件继续反射 ray，同时累积 glow 与 fog，形成高饱和音乐会视觉。 | [doc](../../../deep-generated/shaders/WtscW4-_Party_Concert_Visuals_2020.md) |
-| #569 Waves Remix / 音频响应版发光波形 shader | 已深读，建议二次审计（reviewed_visual_and_code_audio_input） | 一个音频响应版发光波形 shader。它保留 1/abs(Y) 亮线核心，用音频频谱和波形纹理扰动每条线的位置，再叠加沿 x 方向移动的脉冲和缓慢色彩循环。 | [doc](../../../deep-generated/shaders/4ljGD1-Waves_Remix.md) |
+| #884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader | 已深读，建议二次审计（reviewed_visual_and_code_gameboy_fft_screen_deep） | 一个复古 Game Boy 屏幕风格的音频可视化 shader。它先把屏幕量化成约 60 列的低分辨率网格，再从音乐纹理读取频谱和波形：频谱画成底部柱状像素块，波形画成中部横向亮线；顶部文字通过浮点常数编码的位图字体绘制，左右边框用程序网… | [doc](../../../deep-generated/shaders/XdlGzr-Gameboy_.md) |
 
 本章学习目标：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 12，参考 6，案例 5，进阶 3，教程 2
 - 预览能力：完整可预览 20，媒体缺失 8
-- 整理质量：初次深读 28，二次复查 19，二次审计候选 27
+- 整理质量：初次深读 28，二次复查 20，二次审计候选 27
 
 高频辅助技术：
 
@@ -1001,7 +1001,7 @@ Star + StarLayer + Hash21 是构建程序星空的基础三件套。；万花筒
 - 深读：[doc](../../../deep-generated/shaders/4ljGD1-Waves_Remix.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_audio_input）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_input）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、音乐 FFT、纹理采样、色调映射、依赖音频、可完整预览
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 

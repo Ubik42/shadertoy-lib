@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 57，二次审计候选 48
+- 整理质量：初次深读 92，二次复查 61，二次审计候选 48
 
 高频辅助技术：
 
@@ -527,7 +527,7 @@ Droste 效果核心是对屏幕坐标做 log -> fract scale -> exp，与场景�
 - 深读：[doc](../../../deep-generated/shaders/Mdf3zM-Escher_s_prentententoonstelling.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 进阶，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_4）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_4）
 - 技术标签：复刻、致敬、完整 demo 与工程案例、SDF 基元、布尔组合与 Raymarching、坐标系统、时间驱动与调色、SDF_Raymarching、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -551,7 +551,7 @@ Droste 效果核心是对屏幕坐标做 log -> fract scale -> exp，与场景�
 
 **对照阅读**
 
-#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#159 Sphere Gears / 高度优化的球面齿轮 SDF shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#203 Undulating Urchin / 彩色极坐标管束 shader
+#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#203 Undulating Urchin / 彩色极坐标管束 shader、#159 Sphere Gears / 高度优化的球面齿轮 SDF shader
 
 **边界与注意**
 
@@ -603,7 +603,7 @@ Droste 效果核心是对屏幕坐标做 log -> fract scale -> exp，与场景�
 - 深读：[doc](../../../deep-generated/shaders/XsffWj-Simplex_Truchet_Tubing.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -641,7 +641,7 @@ Simplex grid 不只适合噪声，也可作为 3D Truchet tile 的空间剖分�
 - 深读：[doc](../../../deep-generated/shaders/llGcDm-Linear_To_Hilbert.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、分形_空间折叠、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -665,7 +665,7 @@ Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差
 
 **对照阅读**
 
-#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#64 Geodesic tiling / 基于二十面体折叠的球面测地线铺砖 shader、#576 Tilings / 白底黑线的圆盘 tiling
+#617 Lindenmayer Systems / 2D L-system 分形树 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...、#64 Geodesic tiling / 基于二十面体折叠的球面测地线铺砖 shader、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...
 
 **边界与注意**
 
@@ -679,7 +679,7 @@ Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差
 - 深读：[doc](../../../deep-generated/shaders/4sf3zX-Tilings.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 教程，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_free）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_free）
 - 技术标签：2D 形状函数、mask 与抗锯齿、坐标系统、时间驱动与调色、曲线_线段距离、抗锯齿、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -703,7 +703,7 @@ Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差
 
 **对照阅读**
 
-#605 Poincare Disc Animation / 基于圆反演的 Poincare disc 平铺动画、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
+#605 Poincare Disc Animation / 基于圆反演的 Poincare disc 平铺动画、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#574 Linear To Hilbert / Hilbert 曲线重排可视化 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹
 
 **边界与注意**
 
@@ -741,7 +741,7 @@ Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差
 
 **对照阅读**
 
-#576 Tilings / 白底黑线的圆盘 tiling、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹
+#576 Tilings / 白底黑线的圆盘 tiling、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#567 Escher's prentententoonstelling / Escher Droste 画廊 shader
 
 **边界与注意**
 
@@ -3621,7 +3621,7 @@ Image + Sound pass，输入包括 music 和 texture。源码注释称它原本�
 
 **对照阅读**
 
-#617 Lindenmayer Systems / 2D L-system 分形树 shader、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#739 Britney's Spaceship / video texture 驱动的分形飞船 raymarch...
+#617 Lindenmayer Systems / 2D L-system 分形树 shader、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...、#574 Linear To Hilbert / Hilbert 曲线重排可视化 shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
 
 **边界与注意**
 

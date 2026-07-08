@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:02:23.722Z",
+  "generated_at": "2026-07-08T05:05:32.597Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -76451,7 +76451,8 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
-        "optimization-code-golf"
+        "optimization-code-golf",
+        "visual-composition"
       ],
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
@@ -76519,6 +76520,11 @@
           },
           {
             "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
             "score": 12,
             "reason": "主分类是复杂对象/场景"
           },
@@ -76538,6 +76544,11 @@
             "reason": "光照材质 topic"
           },
           {
+            "chapter": "composition.style-illustration",
+            "score": 8,
+            "reason": "构图风格 topic"
+          },
+          {
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
@@ -76546,11 +76557,6 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "geometry.ray-setup-intersections",
-            "score": 4,
-            "reason": "三维射线 topic"
           }
         ],
         "manual_reasons": [
@@ -77391,8 +77397,10 @@
       "topics": [
         "shader-fundamentals",
         "fractal-folding",
+        "lighting-materials",
         "patterns-geometry",
-        "interaction-game-ui"
+        "interaction-game-ui",
+        "texture-media"
       ],
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",

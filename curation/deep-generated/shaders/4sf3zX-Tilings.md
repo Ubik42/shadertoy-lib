@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code_free
 - 当前输出是黑白线稿，材质和填色需要另加规则。
 - 参数变化会改变空间类型，部分组合需要重新调线宽和抗锯齿。
 - 代码依赖非欧度量推导，阅读门槛高于普通 2D tiling。
+
+## 二次复查记录
+
+这条应放进“非欧 tiling：Coxeter 三角群、反射折叠与 Poincare disk”章节。`init` 根据 `p/q/r` 计算反射平面法线 `nb/nc` 和基本三角形顶点，并通过 `1/p+1/q+1/r` 判断球面、欧氏或双曲空间。当前参数落在双曲 Poincare disk 风格。
+
+`fold(pos)` 是算法核心：反复对 x 取绝对值，再对 `nb`、`nc` 半空间做反射，把任意点折回基本三角域。`color(pos)` 将屏幕 uv 映射到对应几何模型坐标，圆盘外直接返回背景，圆盘内先 `fold`，再用 `dist2Segments` 到三条基本域边的距离绘制抗锯齿线。
+
+教学上它说明“tiling 不一定靠显式画所有 tile，而是把点折回基本域再画边界”。`animUVW` 用 barycentric 权重移动三角形内部基点，让数学图案有连续动画。手册中应把它和普通 Euclidean repeat/mod tiling 区分，突出空间类型和度量变化。
+
+## 后续复查重点
+
+- 标签建议：Coxeter group、triangle tiling、hyperbolic geometry、Poincare disk、reflection folding、free license。
+- 手册中建议画出 `p/q/r -> reflection planes -> fold -> edge distance`。
+- 可与 Escher/Droste 放在相邻高级章节：两者都用非普通平面几何，但技术路径不同。

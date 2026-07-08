@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code
 - 场景主要是一个中心 crater，缺少多层地貌变化。
 - 材质较简单，岩石纹理主要来自几何噪声和光照。
 - `vol` 从音频/纹理通道读取但实际视觉贡献很弱。
+
+## 二次复查记录
+
+这条应放进“地貌距离场：噪声平面、径向坑壁与 over-relaxed sphere tracing”章节。`scene(p)` 先用 `fbm(p/10)` 给平面高度加局部扰动，再用指数 `smin` 把平面和 `length(p)-25` 的大圆形坑壁融合，最后用外部 `max` 裁出环形 crater 结构。
+
+最值得教学的是 `enchancedRayMarcher`。它使用 `omega=1.3` 做 over-relaxation，但会检测 SOR 失败：若当前步长和上一半径关系说明跨过了表面，就回退步长并把 `omega` 降回 1。它还维护 `candidate_error/candidate_t`，最终返回误差最小的候选命中，改善远距离地形闪烁和效率。
+
+光照链路比较基础但完整：`softShadow` 沿光线多步采样 crater 距离，`getNormalHex` 用单边差分求法线，`getAO` 沿法线外推，`Sky` 给暖色天空和太阳方向，最后按距离雾混合天空。手册中应把它作为“地貌 march 稳定性”案例，而不是复杂岩石材质案例。
+
+## 后续复查重点
+
+- 标签建议：crater landscape、terrain SDF、smooth min、over-relaxed sphere tracing、candidate error、distance fog。
+- 手册中建议单独解释 SOR 失败回退和 candidate hit 的意义。
+- 可和 Desert Sand 对比：沙丘偏 height-field 和微表面，本条偏径向地貌 SDF 和 marcher 稳定性。

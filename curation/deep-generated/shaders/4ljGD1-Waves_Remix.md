@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code_audio_input
 - 依赖 Shadertoy 音频通道；本地静态样本没有真实音乐语义。
 - 高亮无 tonemapping，容易过曝。
 - 与原版 Waves 一样，它是 2D 发光曲线，不模拟真实水波。
+
+## 二次复查记录
+
+这条应放进“音频驱动 2D 信号：频谱采样、波形扰动与 traveling pulse”章节。它继承原版 Waves 的 `1/abs(Y)` 发光线核心，但把 `Y` 变成音频响应变量：`getAmp` 从 `iChannel0` 取频谱，`getWeight` 对相邻 5 个频点平均，减少单点跳变。
+
+五条线用 `i*i*20` 分配不同频段，同时从 `texture(iChannel0, vec2(uvTrue.x,1)).x` 取波形行做横向相关扰动。`lineIntensity` 由横向 `mod(uvTrue.x+i/1.3+iTime,2)` 构造移动脉冲，因此音频负责线的位置/弯曲，pulse 负责沿线亮度节奏。
+
+教学上它适合说明“音频输入不一定要重写图形结构，只要把核心距离函数的参数接到频谱/波形”。局限是本地静态截图无法验证音乐语义，高亮也没有 AA/tonemap，视觉上更像音频 reactive demo 而非完整可控 VJ 系统。
+
+## 后续复查重点
+
+- 标签建议：audio reactive、frequency spectrum、waveform texture、inverse-distance glow、traveling pulse、Waves remix。
+- 手册中建议与 `4dsGzH Waves` 配对讲：一个是纯数学波线，一个是音频驱动变体。
+- 前端可标注“需要 music/musicstream 输入”，方便音频支持功能排查。
