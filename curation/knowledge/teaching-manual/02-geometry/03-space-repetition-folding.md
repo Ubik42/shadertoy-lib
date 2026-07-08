@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 36，二次审计候选 46
+- 整理质量：初次深读 92，二次复查 38，二次审计候选 46
 
 高频辅助技术：
 
@@ -2536,7 +2536,7 @@ displaceLoop 可把直线建筑网格弯成环形/管状建筑空间。；角向
 - 深读：[doc](../../../deep-generated/shaders/tlGfzd-Liberation_of_the_True_Self.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、路径追踪
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3217,7 +3217,7 @@ abs(p)/dot(p,p)+offset 是少量代码生成复杂分形云纹的高性价比公
 - 深读：[doc](../../../deep-generated/shaders/4dsGD7-The_Inversion_Machine.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 87
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、Sound Pass 合成声音、Bloom_Glow、CRT_Glitch_扫描线、分形_空间折叠
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 

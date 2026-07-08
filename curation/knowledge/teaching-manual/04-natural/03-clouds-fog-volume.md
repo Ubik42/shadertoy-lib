@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 27，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 28，二次审计候选 49
 
 高频辅助技术：
 
@@ -1112,7 +1112,7 @@ d<阈值 后再积累密度，比全程固定步长积分更便宜。；用 pos+
 
 **对照阅读**
 
-#612 Postcard / 动态云层明信片风景、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#889 Sky001 / 单 pass 体积云入门 shader、#164 jetstream / 圆柱壳体积云隧道 shader
+#612 Postcard / 动态云层明信片风景、#275 The sun, the sky and the clouds / 天空现象混合实验 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#889 Sky001 / 单 pass 体积云入门 shader
 
 **边界与注意**
 
@@ -1315,7 +1315,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 - 深读：[doc](../../../deep-generated/shaders/tdSXzD-The_sun_the_sky_and_the_clouds.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 参考，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：水体与海面、星空、星云、行星与宇宙尺度、反射、折射、Fresnel 与玻璃/水/晶体、鼠标、纹理采样、反射_折射_Fresnel、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1339,7 +1339,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 
 **对照阅读**
 
-#268 doski canady / 球形大气散射和反射云海 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader
+#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#354 Weather / 快速海上天气 shader、#612 Postcard / 动态云层明信片风景
 
 **边界与注意**
 

@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 21，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 22，二次审计候选 26
 
 高频辅助技术：
 
@@ -1172,7 +1172,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#278 generative art deco 4 / 2D 迭代 art deco 图案 shader、#716 Paper scroll / 文字、UI 或交互游戏类 shader
 
 **边界与注意**
 
@@ -1224,7 +1224,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 - 深读：[doc](../../../deep-generated/shaders/mds3DX-generative_art_deco_4.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted_source）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted_source）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、Blur_Gaussian_Bokeh、色散_RGB Shift、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1248,7 +1248,7 @@ getColorComponent 在局部重复坐标 modSt 里根据半径、角度和正弦�
 
 **对照阅读**
 
-#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#217 Power (Chainsaw Man) / 用 2D SDF 分层绘制的 Power 角色肖像 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#217 Power (Chainsaw Man) / 用 2D SDF 分层绘制的 Power 角色肖像 shader
 
 **边界与注意**
 

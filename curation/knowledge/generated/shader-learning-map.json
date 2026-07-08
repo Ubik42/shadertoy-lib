@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:47:20.917Z",
+  "generated_at": "2026-07-08T03:51:02.949Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -37055,6 +37055,7 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "lighting-materials",
         "patterns-geometry",
         "texture-media",
         "visual-composition"
@@ -37182,12 +37183,15 @@
       "document_path": "curation/deep-generated/shaders/tdSXzD-The_sun_the_sky_and_the_clouds.md",
       "likes": 229,
       "topics": [
+        "procedural-noise",
         "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
+        "postprocessing",
         "space-energy",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
@@ -37323,6 +37327,7 @@
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
+        "space-energy",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -37612,7 +37617,9 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "postprocessing",
         "patterns-geometry",
+        "audio-sound",
         "texture-media",
         "visual-composition"
       ],
@@ -37660,14 +37667,9 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 30,
-            "reason": "文本强调调色/颜色函数"
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
           },
           {
             "chapter": "material.postprocess-color",
@@ -37683,6 +37685,16 @@
             "chapter": "material.postprocess-color",
             "score": 14,
             "reason": "文本强调后处理"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
           },
           {
             "chapter": "foundation.shaping-2d",
@@ -37713,11 +37725,6 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 16,
             "reason": "主分类是透明/液体材质"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
           }
         ],
         "manual_reasons": [
@@ -37739,6 +37746,7 @@
       "likes": 228,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
         "simulation-fluid",

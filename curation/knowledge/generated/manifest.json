@@ -422,12 +422,12 @@
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 770
+        "count": 771
       },
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 548
+        "count": 549
       },
       {
         "id": "fractal-folding",
@@ -447,7 +447,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 757
+        "count": 758
       },
       {
         "id": "path-tracing",
@@ -457,7 +457,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 422
+        "count": 424
       },
       {
         "id": "multi-pass-feedback",
@@ -477,12 +477,12 @@
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 343
+        "count": 344
       },
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 222
+        "count": 223
       },
       {
         "id": "interaction-game-ui",
@@ -502,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 680
+        "count": 681
       }
     ],
     "pass_types": [

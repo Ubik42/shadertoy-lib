@@ -60,7 +60,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 4，核心 4，案例 2，进阶 2
 - 预览能力：完整可预览 17，视觉可预览 1
-- 整理质量：初次深读 18，二次复查 6，二次审计候选 5
+- 整理质量：初次深读 18，二次复查 7，二次审计候选 5
 
 高频辅助技术：
 
@@ -318,7 +318,7 @@ hash4(vec2 p) 给每个网格 cell 生成 4 个随机数。前两个随机数 o.
 
 **对照阅读**
 
-#374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景
+#374 Reprojection II / cubemap 重投影实验、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数
 
 **边界与注意**
 
@@ -506,7 +506,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 
 **对照阅读**
 
-#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
+#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader
 
 **边界与注意**
 
@@ -544,7 +544,7 @@ Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位�
 
 **对照阅读**
 
-#504 Load Custom Textures / 自定义纹理加载示例和地球渲染 demo、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader
+#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#504 Load Custom Textures / 自定义纹理加载示例和地球渲染 demo、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader
 
 **边界与注意**
 
@@ -658,7 +658,7 @@ Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位�
 
 **对照阅读**
 
-#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader
+#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#374 Reprojection II / cubemap 重投影实验、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
 
 **边界与注意**
 
@@ -710,7 +710,7 @@ Gabor 函数适合表达局部方向纹理，可用于压缩/重建具有明确�
 - 深读：[doc](../../../deep-generated/shaders/XdlGzH-Reprojection.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、SDF_Raymarching、纹理采样、可完整预览、依赖外部媒体、时间累积
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -772,7 +772,7 @@ GetDistanceScene 定义了若干 box/墙面/路面组成的简单距离场，并
 
 **对照阅读**
 
-#374 Reprojection II / cubemap 重投影实验、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例
+#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#374 Reprojection II / cubemap 重投影实验、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例
 
 **边界与注意**
 

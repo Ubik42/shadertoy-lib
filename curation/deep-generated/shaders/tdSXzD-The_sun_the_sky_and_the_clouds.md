@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码中未看到统一明确许可声明，且作者说明它是多 shader mash up。
 - 代码较杂，适合做效果集合参考，不适合作为单一干净架构模板。
 - 分类时应标为 sky system / atmospheric scattering mashup / weather and reflection。
+
+## 二次复查记录
+
+The sun, the sky and the clouds 是“天空现象拼装实验”，作者自己也在注释里说是 messy hack，并列出 Day/Night sky、David Hoskins Weather、Edge of atmosphere、nimitz Aurora 等来源。教学价值不在代码架构优雅，而在看多种天空模块如何被放进同一个 Image pass：大气散射、云密度、太阳盘、星空、极光、水面反射和可选雨滴。
+
+物理启发部分使用球形大气常量：`R0/Ra`、`Hr/Hm`、`bR/bM`、Mie 相函数参数 `g`。`densities` 按高度计算 Rayleigh/Mie 密度，并在 `mincloudheight` 到 `maxcloudheight` 的云层高度范围内调用 `cloud`，把 fBm 云噪声加进 Mie 项。`scatter` 沿视线走 `steps=16`，每个采样点再沿太阳方向走 `stepss=16`，用累计光学深度得到透射和散射颜色。和更干净的天空实现相比，这里的采样数较低、hack 较多，但结构仍可读。
+
+风格模块很多：`aurora` 使用 nimitz 风格的 tri noise 层叠；`stars` 用 3D hash 在视线方向生成星点；`getAtmosphericScattering` 是另一套屏幕空间太阳吸收模型；`GetDrops` 是 David Hoskins 式雨滴折射偏移。宏 `ENABLE_RAIN` 默认为 0，`SIMPLE_SUN` 默认为 0，当前截图主要来自散射、云和反射，而不是所有模块同时启用。
+
+水面倒影由视线方向判断完成：当 `D.y < -ts` 时求与相机高度水平面的交点，翻转 `D.y`，再用噪声扰动反射方向并把亮度 `att` 降到 0.6。这个做法没有海浪几何，但可以把天空/云层自然镜像到下半屏。鼠标控制太阳方向 `Ds`，因此它适合做“太阳位置如何联动天空、云和水面反射”的交互教材。整体许可未统一声明，mashup 来源应在教学书中保留。
+
+## 后续复查重点
+
+- 教学书中和 doski canady 对照：一个更像散射实验，一个是多天气天空系统 mashup。
+- 可补“哪些宏默认关闭”的运行能力注释，防止前端误以为雨滴/极光一定显示。
+- 前端标签建议补 sky-system-mashup、atmospheric-scattering、aurora-stars-rain-modules、water-reflection-hack。

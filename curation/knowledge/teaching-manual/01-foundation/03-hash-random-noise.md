@@ -41,7 +41,7 @@
 | #41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 IQ 的 domain warping 教学型 shader。它用多层 fbm 输出去扭曲下一层 fbm 的输入坐标，生成类似大理石、烟雾和流体颜料的连续纹理，再用手动导数法线做浅浮雕光照。适合学习程序纹理中“噪声驱动噪声”的域扭曲。 | [doc](../../../deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md) |
 | #117 Warping - procedural 1 / 经典二维域扭曲纹理 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个经典二维域扭曲纹理。它用多层 fbm 先生成低频偏移，再用偏移后的坐标生成二级位移和最终强度场，配合差分法线与调色，把纯噪声变成类似大理石、云纹或流体褶皱的程序图案。 | [doc](../../../deep-generated/shaders/4s23zz-Warping_-_procedural_1.md) |
 | #126 Voronoise / Voronoi 与噪声之间的连续泛化函数 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 Voronoi 与噪声之间的连续泛化函数。它对邻近网格 feature point 的随机值按距离加权平均，并用两个参数控制点的抖动程度和距离权重尖锐度，从而在细胞噪声、平滑噪声和 Voronoi 感之间过渡。 | [doc](../../../deep-generated/shaders/Xd23Dh-Voronoise.md) |
-| #283 Noise - value - 3D / MIT 许可的 3D value noise 教程 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 MIT 许可的 3D value noise 教程 shader。它实现 integer hash、float hash 和 texture LUT 三种取随机 lattice 值的方法，并在球体和平面上对比单层 3D value … | [doc](../../../deep-generated/shaders/4sfGzS-Noise_-_value_-_3D.md) |
+| #283 Noise - value - 3D / MIT 许可的 3D value noise 教程 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 MIT 许可的 3D value noise 教程 shader。它实现 integer hash、float hash 和 texture LUT 三种取随机 lattice 值的方法，并在球体和平面上对比单层 3D value … | [doc](../../../deep-generated/shaders/4sfGzS-Noise_-_value_-_3D.md) |
 | #431 Noise Lab (3D) / 3D noise lab 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 3D noise lab 教学 shader。它在同一场景中实现 value/perlin/simplex noise，并展示普通累加、绝对值累加、sin 变体等组合如何生成云、火、大理石和球体纹理。 | [doc](../../../deep-generated/shaders/4sc3z2-Noise_Lab_3D_.md) |
 
 ### 横向比较顺序
@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：初次深读 46，二次复查 17，二次审计候选 27
+- 整理质量：初次深读 46，二次复查 19，二次审计候选 27
 
 高频辅助技术：
 
@@ -413,7 +413,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 - 深读：[doc](../../../deep-generated/shaders/4sfGzS-Noise_-_value_-_3D.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、解析几何求交、SDF_Raymarching、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -475,7 +475,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 
 **对照阅读**
 
-#68 Noise animation - Electric / 二维电场噪声动画、#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#637 Noise - gradient - 2D / gradient noise 教学 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
+#68 Noise animation - Electric / 二维电场噪声动画、#279 Noise animation - Lava / 基于 flow noise 的二维熔岩动画、#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#637 Noise - gradient - 2D / gradient noise 教学 shader
 
 **边界与注意**
 
@@ -1020,7 +1020,7 @@ Voronoi 的本质是“遍历邻域特征点并聚合距离”。；把 min 换�
 - 深读：[doc](../../../deep-generated/shaders/lslXRS-Noise_animation_-_Lava.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 教程，优先级 93
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、流体、粒子、反应扩散与元胞自动机、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1044,7 +1044,7 @@ Voronoi 的本质是“遍历邻域特征点并聚合距离”。；把 min 换�
 
 **对照阅读**
 
-#68 Noise animation - Electric / 二维电场噪声动画、#653 Swirly Thing / Curl noise 纹理流动 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#741 Noise Flow Lines / 二维噪声流线实时近似方案
+#68 Noise animation - Electric / 二维电场噪声动画、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#106 Digital Brain / Voronoi 科技网络纹理、#653 Swirly Thing / Curl noise 纹理流动 shader
 
 **边界与注意**
 
@@ -1082,7 +1082,7 @@ Voronoi 的本质是“遍历邻域特征点并聚合距离”。；把 min 换�
 
 **对照阅读**
 
-#431 Noise Lab (3D) / 3D noise lab 教学 shader、#106 Digital Brain / Voronoi 科技网络纹理、#279 Noise animation - Lava / 基于 flow noise 的二维熔岩动画、#94 Base warp fBM / domain-warped fBM 基础纹理
+#431 Noise Lab (3D) / 3D noise lab 教学 shader、#279 Noise animation - Lava / 基于 flow noise 的二维熔岩动画、#106 Digital Brain / Voronoi 科技网络纹理、#94 Base warp fBM / domain-warped fBM 基础纹理
 
 **边界与注意**
 
