@@ -63,6 +63,14 @@ Pass 结构如下：
 - 抽出 ray-plane + 2D SDF 的通用模板，用于快速搭建游戏菜单或飞行 HUD。
 - 检查是否需要在 viewer 中标注“图形设计参考”而不是“物理渲染参考”。
 
+## 二次复查记录
+
+这篇应归到“2D 图形设计投进 3D 透视空间”的章节。它的高速科幻感不是来自真实 3D 几何或 raymarch，而是把 Voronoi、圆环、条带、box SDF 等 2D 图形放到不同的平面上，再用 ray-plane intersection 建立透视关系。学习它能打破一个误区：强空间感不一定需要完整 3D 场景。
+
+关键模板是 `intersect(o,d,c,u,v)`：一条相机 ray 和一个带局部坐标轴的平面求交，得到平面上的二维坐标。地面层用这个坐标采 Voronoi，门形符号用 `circles`，飞行条带用 `box`，再通过红橙色过曝和相机 shake 统一成高速镜头语言。
+
+这篇很适合前端标为“视觉设计参考”。它的可学重点是构图、层叠、运动节奏和 2D SDF 图形库，不是物理照明。后续和 HUD、菜单背景、赛博高速公路类 shader 放在一起会更有学习价值。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/lss3WS-Relentless.md`

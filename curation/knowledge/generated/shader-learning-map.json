@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:25:04.360Z",
+  "generated_at": "2026-07-08T05:27:31.527Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -88280,6 +88280,7 @@
       "likes": 147,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "lighting-materials",
         "path-tracing",
         "postprocessing"
@@ -88408,6 +88409,7 @@
       "document_path": "curation/deep-generated/shaders/4sdGzs-Radiolarian_3.md",
       "likes": 147,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
         "lighting-materials",
@@ -88507,6 +88509,11 @@
           },
           {
             "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
             "score": 10,
             "reason": "主分类是图案几何"
           },
@@ -88514,11 +88521,6 @@
             "chapter": "foundation.shaping-2d",
             "score": 14,
             "reason": "技术是 2D SDF/线段距离"
-          },
-          {
-            "chapter": "geometry.ray-setup-intersections",
-            "score": 4,
-            "reason": "三维射线 topic"
           }
         ],
         "manual_reasons": [

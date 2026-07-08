@@ -69,7 +69,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 42，二次审计候选 16
+- 整理质量：初次深读 58，二次复查 43，二次审计候选 16
 
 高频辅助技术：
 
@@ -714,7 +714,7 @@ fwidth 可以用来给程序化阶梯、fract、floor、grid line 做屏幕空�
 - 深读：[doc](../../../deep-generated/shaders/7tKGRc-Straight_Flagstone_Tiles.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input_mit_component）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_texture_input_mit_component）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、解析几何求交、纹理采样、Bloom_Glow、Hash_随机、法线_阴影_AO、可完整预览
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 

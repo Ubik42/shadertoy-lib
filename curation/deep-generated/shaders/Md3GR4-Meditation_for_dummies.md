@@ -64,6 +64,14 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - 对比 `Face Generator`、`Realistic Eye` 等样本，整理角色/眼睛/皮肤的实现谱系。
 - 抽取一个最小头部 SDF demo，去掉时间轴和后处理，验证建模核心是否清晰可复用。
 
+## 二次复查记录
+
+这篇应放在“程序化角色 SDF 建模”的核心章节。它不是一个普通头部模型，而是把人脸拆成大量局部距离场：头骨/脸颊/下颌/耳朵/眼球/嘴/衣领分别由椭球、胶囊、圆角盒和平滑布尔组合出来。学习时应从 `dSkinPart`、`dEye`、`colorField`、`Shade` 四个入口读，而不是在整段 `map` 里找单个“人头公式”。
+
+最有价值的是角色建模和材质 id 的并行组织。`map` 负责距离，`colorField` 用类似逻辑返回部件 id；命中后 `Shade` 根据 id 选择皮肤、眼睛、衣服，再叠加 AO、透射、Fresnel、双光源和虹膜 fbm。这样说明复杂 SDF 角色需要“几何、材质、动画、光照”同时分层，不能只靠 primitive 堆形体。
+
+动画层也值得教学。头部转动通过 `g_headRot/g_headRotH` 变换采样空间实现，眨眼和鼻尖灯光通过时间轴状态驱动。它不是 mesh rig，但已经展示了 SDF 角色如何用空间变换和参数变化做表演。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/Md3GR4-Meditation_for_dummies.md`

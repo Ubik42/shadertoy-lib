@@ -63,6 +63,14 @@ Pass 结构如下：
 - 抽出 `Density + March + BlendUnder` 最小模板，作为体积烟知识页。
 - 检查 `iChannel1` 噪声纹理在本地镜像缺失时的 fallback 质量。
 
+## 二次复查记录
+
+这篇适合放在“简化体积烟：密度场与 alpha 合成”的基础案例。它没有流体速度场，也没有多重散射；核心就是 `Density(p)` 定义烟柱在哪、哪里浓、哪里破碎，`March` 沿视线采样这个密度场，`BlendUnder` 把半透明烟雾叠到地面上。
+
+教学时应把 `PhaseShift2` 单独拎出来。低频 turbulence 扭曲 `p.xz`，让烟柱横向摆动和卷曲；高频噪声则破坏边缘。这个“先扭曲 domain，再查密度”的方法是烟、云、火和魔法雾都很常见的基础套路。
+
+它的价值在于足够小：地面平面求交、噪声纹理、密度函数、固定步数 raymarch、alpha under 合成，几件事就能组成可读的烟柱。手册里可作为进入更复杂体积光之前的最低可用模板。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/MdjGWc-smoke_columns.md`

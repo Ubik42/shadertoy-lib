@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 67，二次审计候选 48
+- 整理质量：初次深读 92，二次复查 68，二次审计候选 48
 
 高频辅助技术：
 
@@ -1196,7 +1196,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **对照阅读**
 
-#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...
+#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#655 Radiolarian #3 / 二十面体折叠的放射虫 SDF shader
 
 **边界与注意**
 
@@ -1285,7 +1285,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 - 深读：[doc](../../../deep-generated/shaders/4sdGzs-Radiolarian_3.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_geodesic）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sdf_geodesic）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、解析几何求交、曲线_线段距离、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

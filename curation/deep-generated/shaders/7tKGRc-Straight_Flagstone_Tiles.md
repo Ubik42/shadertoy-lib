@@ -65,6 +65,14 @@ Pass 结构如下：
 - 抽出 tile id/uv 计算函数，供地面、墙砖、玻璃格栅和 UI mosaics 复用。
 - 给 viewer 增加可切换宏/variant 的实验入口，方便查看 `SHOW_ID`、`SHOW_UV` 调试视图。
 
+## 二次复查记录
+
+这篇应放在“程序化 tiling 输出结构”的章节。它的核心不只是画矩形石板，而是对任意位置求出当前 tile 的 `id`、`size`、`local UV` 和边界距离。只要有这些数据，颜色、纹理、缝隙、调试视图和后续材质都能稳定接上。
+
+`randSpan` 决定不规则矩形的分割位置，主函数通过两次 span 判断当前点属于哪个 tile，再从 tile id 周围四个 corner span 推导尺寸。`puv = (uv - id - s0) / s` 是关键：纹理在每块砖内重新归一化，避免输入纹理跨越所有砖块而削弱分块感。
+
+这篇很适合教学“调试视图也是算法的一部分”。`SHOW_ID`、`SHOW_UV`、`SHOW_GRID` 这些宏能直接验证 tile identity 和局部坐标是否正确。对于材质类 shader，能看到 id/uv 往往比最终颜色更重要。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/7tKGRc-Straight_Flagstone_Tiles.md`

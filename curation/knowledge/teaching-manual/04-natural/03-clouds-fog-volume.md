@@ -57,11 +57,11 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #707 Real time PBR Volumetric Clouds / 实时体积云学习案例 | 已深读，建议二次审计（reviewed_visual_and_code_volumetric_clouds） | 一个实时体积云学习案例。它把云层建成地球周围的球壳，在球壳内采 packed 3D noise 得到密度，再分别对视线散射、太阳可见性、体积光和大气散射做低步数积分，通过 Bayer dither 和 tone mapping 获得可实时… | [doc](../../../deep-generated/shaders/MstBWs-Real_time_PBR_Volumetric_Clouds.md) |
-| #658 Volumetric Raymarching Sample / 多点光体积 raymarch 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_volumetric_raymarch） | 多点光体积 raymarch 教学 shader。它用 SDF 球体和平滑并集定义烟雾体积，用 fbm 扰动密度边界，在 opaque scene 深度前方做 Beer-Lambert 积分，并为每个采样点朝彩色点光二次 marching… | [doc](../../../deep-generated/shaders/tsScDG-Volumetric_Raymarching_Sample.md) |
 | #812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区 | 已深读，建议二次审计（reviewed_visual_and_code_textureless_overcast_clouds） | 一个 textureless overcast volumetric cloud shader。它用内置 simplex/fbm 噪声生成大面积云层密度，在单 pass 中沿视线做 50 步 Beer-Lambert 积分，再和解析天空色… | [doc](../../../deep-generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md) |
 | #1000 Nox / 单 pass 短代码月夜云雾 shader | 已深读，建议二次审计（reviewed_visual_and_code_nox_cloud_tunnel） | Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作为基础空间，通过多尺度 sine 扰动和 1./s 密度累积形成隧道状云层，再用中心长度制造月亮/中心光晕。适合作为“短代码体积云”“月夜雾场”“压缩表达式教学”… | [doc](../../../deep-generated/shaders/WfKGRD-Nox.md) |
 | #796 hypertexture - trabeculum 2 / 纯程序 hypertexture 体积 shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_component） | 一个纯程序 hypertexture 体积 shader。它用 Worley 近邻距离差构造 trabeculum 密度场，再沿视线做固定步长体积采样和 alpha 累积，得到类似骨小梁、纤维网或多孔材料的彩色体积视觉。 | [doc](../../../deep-generated/shaders/MlB3Wt-hypertexture_-_trabeculum_2.md) |
-| #651 smoke columns / 体积烟柱 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | 体积烟柱 raymarch shader。它用纹理噪声和 turbulence 扭曲烟柱密度场，沿视线积分半透明白灰烟雾，再用 alpha under 合成到干裂地面纹理上，是学习 domain distortion 烟雾的简洁样本。 | [doc](../../../deep-generated/shaders/MdjGWc-smoke_columns.md) |
+| #735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本 | 已深读，建议二次审计（reviewed_visual_and_code_cloudy_tunnel_cc_by_nc_sa） | 一个基于噪声纹理的体积云隧道样本。它适合学习“沿路径飞行的 tunnel camera”和“无明确表面的密度累积”两类技巧，尤其适合作为云雾、洞穴和高速通道的参考。 | [doc](../../../deep-generated/shaders/XlSSzV-Another_Cloudy_Tunnel_2.md) |
+| #889 Sky001 / 单 pass 体积云入门 shader | 已深读，建议二次审计（reviewed_visual_and_code_single_pass_volume_cloud_sky_deep） | Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一个水平云层：用噪声纹理构造 3D fbm 密度，沿视线从云底开始采样，按 alpha 前向合成颜色，再用方向密度差分模拟太阳照亮云边。它的优点是结构清晰，适合… | [doc](../../../deep-generated/shaders/XsVGz3-Sky001_.md) |
 
 本章学习目标：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 39，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 41，二次审计候选 49
 
 高频辅助技术：
 
@@ -861,7 +861,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 - 深读：[doc](../../../deep-generated/shaders/tsScDG-Volumetric_Raymarching_Sample.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_volumetric_raymarch）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_volumetric_raymarch）
 - 技术标签：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、解析几何求交、SDF_Raymarching、鼠标、fBM_多层噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1542,7 +1542,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 - 深读：[doc](../../../deep-generated/shaders/MdjGWc-smoke_columns.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_texture_input）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_texture_input）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Domain Warping、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 

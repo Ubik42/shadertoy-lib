@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:25:03.636Z",
+  "generated_at": "2026-07-08T05:27:30.754Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -57151,6 +57151,7 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "lighting-materials",
           "path-tracing",
           "postprocessing"
@@ -57226,6 +57227,7 @@
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "fractal-folding",
           "lighting-materials",

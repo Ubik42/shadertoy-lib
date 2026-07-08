@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 62，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 63，二次审计候选 46
 
 高频辅助技术：
 
@@ -1419,7 +1419,7 @@ metaballs 的 field 函数要关注导数连续性，quintic 比 cubic 更适合
 - 深读：[doc](../../../deep-generated/shaders/Md3GR4-Meditation_for_dummies.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_sdf_character）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_sdf_character）
 - 技术标签：半透明、次表面散射与有机材质、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、纹理采样、抗锯齿、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

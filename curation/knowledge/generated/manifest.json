@@ -417,12 +417,12 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 650
+        "count": 651
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 777
+        "count": 778
       },
       {
         "id": "procedural-noise",

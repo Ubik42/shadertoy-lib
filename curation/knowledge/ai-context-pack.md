@@ -39,8 +39,8 @@ npm run taxonomy:build
 
 ## Available Topics
 
-- `shader-fundamentals` (650): Shader 基础与坐标系统
-- `raymarching-sdf` (777): Raymarching / SDF
+- `shader-fundamentals` (651): Shader 基础与坐标系统
+- `raymarching-sdf` (778): Raymarching / SDF
 - `procedural-noise` (555): Procedural Noise / fBM
 - `fractal-folding` (198): Fractal / Folding
 - `volumetric-clouds` (424): Volumetric / Clouds / Atmosphere

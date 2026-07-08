@@ -64,6 +64,14 @@ Pass 结构如下：
 - 抽出 opaque-depth-clamped volume marching 模板。
 - 给 viewer 加一个体积类 shader 的步数/性能标记。
 
+## 二次复查记录
+
+这篇应作为“体积 raymarch 与普通几何共存”的教学样本。它比 `smoke columns` 更系统：先用 `IntersectOpaqueScene` 得到地面和灯球等不透明深度，再用 `IntersectVolumetric` 找视线进入体积的起点，最终在 opaque depth 之前积分雾体，避免体积错误覆盖前景几何。
+
+体积本体由 `QueryVolumetricDistanceField` 定义，多个 SDF 球平滑合并再叠加 fbm 扰动；`GetFogDensity` 把 SDF 距离转成密度；`BeerLambert` 负责吸收。更进一步，每个体积采样点都会向彩色点光再走一条短 ray，通过 `GetLightVisiblity` 估计光在雾中被遮挡的程度。这就是它比普通屏幕雾更有层次的原因。
+
+教学时应强调它的成本结构：主视线 marching 乘以灯光 visibility marching，点光越多、步数越高越贵。它适合当体积渲染基础骨架，不是生产级多重散射方案。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/tsScDG-Volumetric_Raymarching_Sample.md`

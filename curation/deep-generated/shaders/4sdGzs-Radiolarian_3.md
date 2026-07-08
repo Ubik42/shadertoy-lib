@@ -64,6 +64,14 @@ Pass 结构如下：
 - 抽出 `pModIcosahedron()` 作为多面体折叠知识点。
 - 做一份“孔洞壳体 SDF 建模”示意图，说明 shell/holes/spikes 的布尔关系。
 
+## 二次复查记录
+
+这篇应放在“多面体对称折叠 + 局部 SDF 建模”的高级几何章节。它的复杂球壳不是逐个复制杆件和孔洞，而是先用 `pModIcosahedron` 把空间折到二十面体基本域，在这个局部域里构造壳、孔和尖刺，再由对称折叠复制到整个球面。
+
+教学重点是布尔关系：`shell` 先生成基础壳体和 `spikes`，`holes` 用多个 `fHole` 切出孔洞，`fOpUnionRound` 和 `fOpIntersectionRound` 让杆件连接和孔边更圆润。这个案例很好地说明“有机几何感”可以来自精心设计的布尔组合，而不一定来自噪声或分形。
+
+它也适合和 `Icosahedron twist` 对照。二者都用 icosahedron folding，但一个用于局部形变，一个用于复制生物壳结构。放在同一小节能帮助读者理解多面体对称不只是一个造型技巧，而是组织复杂几何的坐标系统。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4sdGzs-Radiolarian_3.md`

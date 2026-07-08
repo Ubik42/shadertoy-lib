@@ -64,6 +64,14 @@ MIT 许可的 3D simplex noise 教学 shader。它完整实现 `random3`、skew/
 - 增加一份“simplex vs value vs gradient vs voronoi”中文对照表。
 - 在知识库里标记为可复用算法模块，而不是只按视觉主题归类。
 
+## 二次复查记录
+
+这篇应放在“程序噪声算法模块”的核心位置。它不是展示某种材质，而是提供一个带注释的 3D simplex noise 实现：`random3` 生成梯度，`F3/G3` 做 skew/unskew，`simplex3d` 找到所在四面体，评估 4 个 surflet 的梯度点积与衰减权重。
+
+与 2D value/gradient noise 相比，simplex 的教学重点是 lattice 结构变化。规则方格噪声在高维会采更多角点，而 3D simplex 只评估 4 个四面体顶点，结构更适合扩展到三维动画、体积和 domain warp。右侧 `simplex3d_fractal` 再展示了 octave 旋转如何降低方向性 artifact。
+
+它还应该被前端标成“可复用算法参考”。很多 shader 的烟、云、墨迹、电弧都引用或改写 simplex noise；把这篇作为来源节点，有助于后续教学手册解释噪声函数如何流入各种视觉效果。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/XsX3zB-3d_simplex_noise.md`

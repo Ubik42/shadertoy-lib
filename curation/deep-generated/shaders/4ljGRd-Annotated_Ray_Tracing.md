@@ -63,6 +63,14 @@ Pass 结构如下：
 - 抽出最小 “sphere + plane + shadow ray + reflection” 教程模板。
 - 在知识库里给它标注为“教学结构优先”。
 
+## 二次复查记录
+
+这篇应作为“ray tracing 入门控制流”的标准案例。它的画面很简单，但代码结构非常适合教学：Ray、Material、Intersect、Sphere、Plane 都用结构体表达，`trace` 只负责找最近交点，`radiance` 负责光照、shadow ray 和反射 bounce。这种分层比很多短小 ray tracer 更适合初学者。
+
+核心学习顺序应该是：先看 sphere/plane intersection，理解命中距离和法线；再看 shadow ray，理解为什么从命中点沿光源方向再 trace 一次能得到硬阴影；最后看 `reflect` 和固定 bounce loop，理解镜面反射如何递归地“继续追光线”。它不是 path tracing，也没有随机采样，因此更像 deterministic ray tracer 课。
+
+它的独特价值是注释密度高、概念名清晰。手册里可以把它作为 raymarch/SDF 之外的另一条基础线：解析求交、显式 primitive、shadow ray、reflection bounce。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4ljGRd-Annotated_Ray_Tracing.md`

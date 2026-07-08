@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 38，二次审计候选 40
+- 整理质量：初次深读 59，二次复查 39，二次审计候选 40
 
 高频辅助技术：
 
@@ -1850,7 +1850,7 @@ Buffer A 负责 slider 管理。SLIDER_init 从上一帧第一个像素读取四
 - 深读：[doc](../../../deep-generated/shaders/lss3WS-Relentless.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、解析几何求交、SDF_Raymarching、2D SDF 图形、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
