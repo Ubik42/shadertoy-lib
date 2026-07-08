@@ -84,6 +84,24 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 - 检索系统应把它标成 restricted，只允许总结机制，不输出可复制源码片段。
 - 可和 Mandelbrot distance、Julia quaternion、Menger/Apollonian 类分形条目建立关联。
 
+## 二次复查记录
+
+### 学习定位
+
+这个条目应作为 Mandelbulb distance estimator 的机制学习样本保留，同时在教学手册中明确其受限属性。它适合讲解析导数、包围体裁剪、orbit trap 调色和分形 raymarch 的关系，不适合作为可直接移植的代码模板。
+
+### 源码确认
+
+源码开头有明确版权与使用限制。机制上，`isphere` 先把 raymarch 限制在半径 1.25 的包围球内；`map` 在幂迭代中维护 `w`、`m`、`dz` 和 `trap`，并用 `0.25*log(m)*sqrt(m)/dz` 返回距离估计。`raycast` 根据像素 footprint 调整命中阈值，`calcNormal`、`softshadow` 和 `render` 再把 orbit trap 色彩、主光、bounce、sky、specular、雾和 gamma 组合成雕塑感画面。
+
+### 和相邻案例的区别
+
+它和普通 SDF 几何不同，距离不是由显式几何拼接得到，而是来自分形迭代的距离估计。它和 `Ray Marching Experiment 43` 的球壳也不同：球壳是明确的厚壳距离场加纹理位移，Mandelbulb 的细节来自迭代轨道和导数尺度。
+
+### 学习建议
+
+学习时先只理解四个量：`w` 是当前迭代点，`m` 是半径平方，`dz` 是导数尺度，`trap` 是调色记忆。教学文档可以用伪代码解释，不放可复制实现。练习方向建议选择开源/可复用的 Mandelbulb 实现另行实验，本条目只用来帮助读懂思想。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/ltfSWn-Mandelbulb_-_derivative.md`

@@ -37,7 +37,7 @@
 |---|---|---|---|
 | #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 已深读，已有二次复查记录（reviewed_visual_and_code_interactive_game_buffer） | 一个在 Shadertoy 里实现完整 Battleship 玩法的交互 shader。Buffer A 把船只、棋盘、按钮、回合状态和最近射击编码为纹理状态，Image pass 读取这些状态并渲染 3D 舰船、海面、战争迷雾、火箭、爆… | [doc](../../../deep-generated/shaders/7dscD2-BattleShips.md) |
 | #556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid... | 已深读，已有二次复查记录（reviewed_visual_and_code_doom_sector_engine） | 这是一个把 Doom 式 2.5D 关卡、sector/sidedef 地图、实体系统、武器、敌人、门、HUD、地图和输入控制塞进 Shadertoy 的旗舰级游戏 shader。它的核心不是 SDF 场景，而是 Doom 风格的非 SD… | [doc](../../../deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
-| #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 已深读，建议二次审计（reviewed_visual_and_code_humanimation_mocap_feedback） | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加… | [doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
+| #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 已深读，已有二次复查记录（reviewed_visual_and_code_humanimation_mocap_feedback） | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加… | [doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | #359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个在 Shadertoy 内实现的 Win98 风格 GUI 框架。它用 buffer 像素地址保存 UI 状态和窗口数据，在 shader 中处理鼠标、窗口拖拽、按钮、复选框、滑块、滚动区域与 HSV 色盘，最终由 Image pas… | [doc](../../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
 | #776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | 已深读，已有二次复查记录（reviewed_visual_and_code_c64_basic_keyboard） | 一个在 Shadertoy buffer 中实现的简化 Commodore 64 BASIC。Buffer A 同时保存字符屏幕、光标、程序行、解析状态和键盘输入；Image pass 用内置 8x8 字模和 C64 调色板渲染蓝底终端。 | [doc](../../../deep-generated/shaders/Xs3XW4-Commodore_64.md) |
 | #952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器 | 已深读，已有二次复查记录（reviewed_visual_and_code_shader_cnn_app） | Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游戏状态和鼠标绘制输入，用 Buffer B/C/D 将 28x28 画布送入硬编码卷积网络、池化、全连接和 softmax，再由 Image pass 同时绘… | [doc](../../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 已深读，建议二次审计（reviewed_visual_and_code_humanimation_mocap_feedback） | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加… | [doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | #761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本 | 已深读，建议二次审计（reviewed_visual_and_code_sound_animation） | Rubik's Ball 是一个“魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本。它把 Rubik's cube 的层旋转逻辑压缩成位置判断和四元数变换，再把每个块做成球面圆角壳体，视觉上比普通 cube 更柔和。 | [doc](../../../deep-generated/shaders/tslfWs-Rubik_s_Ball.md) |
 
 本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
@@ -67,7 +66,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 56，二次审计候选 41
+- 整理质量：初次深读 59，二次复查 58，二次审计候选 41
 
 高频辅助技术：
 
@@ -253,7 +252,7 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 - 深读：[doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 97
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_humanimation_mocap_feedback）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_humanimation_mocap_feedback）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、法线_阴影_AO
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
@@ -2300,7 +2299,7 @@ iDate.w 适合真实时间，iTime 适合相对运行时间。；周期刻度可
 - 深读：[doc](../../../deep-generated/shaders/ltcXzs-font_morph.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 案例，优先级 85
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_font_morph_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sdf_font_morph_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

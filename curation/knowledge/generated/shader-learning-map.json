@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T08:23:34.103Z",
+  "generated_at": "2026-07-08T08:28:44.920Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -106412,6 +106412,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "lighting-materials",
         "patterns-geometry",
         "interaction-game-ui",
         "texture-media"
@@ -110351,6 +110352,7 @@
         "procedural-noise",
         "postprocessing",
         "multi-pass-feedback",
+        "simulation-fluid",
         "patterns-geometry",
         "visual-composition"
       ],
@@ -123297,9 +123299,11 @@
       "likes": 121,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "water-terrain-nature",
         "lighting-materials",
         "patterns-geometry",
+        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -124997,6 +125001,7 @@
         "raymarching-sdf",
         "volumetric-clouds",
         "lighting-materials",
+        "path-tracing",
         "space-energy",
         "interaction-game-ui",
         "texture-media",

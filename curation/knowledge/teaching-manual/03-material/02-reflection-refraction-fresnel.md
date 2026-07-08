@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 已深读，建议二次审计（reviewed_visual_and_code_refractive_crystal_volume） | 一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积… | [doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
-| #932 A lonely diamond... / raymarch 透明钻石 shader | 已深读，建议二次审计（reviewed_visual_and_code_transparent_diamond_refraction_deep） | 一个 raymarch 透明钻石 shader。几何上，它用多组平面半空间交集构造可变切面数的钻石形体；材质上，它在命中表面后对 R/G/B 通道分别进行多次折射和反射，使用不同折射率模拟色散，并在射线逃出时采样 cubemap 环境。最… | [doc](../../../deep-generated/shaders/ltfXDM-A_lonely_diamond.md) |
 
 本章学习目标：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
 
@@ -67,7 +66,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 38，二次审计候选 30
+- 整理质量：初次深读 40，二次复查 39，二次审计候选 30
 
 高频辅助技术：
 
@@ -1393,7 +1392,7 @@ abs(sd)-thickness 是把实体 SDF 变成薄壳玻璃的快捷方法。；简单
 - 深读：[doc](../../../deep-generated/shaders/ltfXDM-A_lonely_diamond.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_transparent_diamond_refraction_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_transparent_diamond_refraction_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、鼠标、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 

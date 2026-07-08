@@ -60,7 +60,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 37，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 38，二次审计候选 26
 
 高频辅助技术：
 
@@ -482,7 +482,7 @@ Buffer A 负责完整绘制，Image 只是输出。noise、fbm 和 fbm2 生成�
 
 **对照阅读**
 
-#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#785 Industry / 纯程序 2D 工业场景、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader
+#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#784 Brush Experiment 2 / 2D 程序笔刷实验、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#785 Industry / 纯程序 2D 工业场景
 
 **边界与注意**
 
@@ -784,7 +784,7 @@ deadly_halftones 是一个以程序几何为核心的三维 shader。代码结�
 
 **对照阅读**
 
-#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader
+#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#784 Brush Experiment 2 / 2D 程序笔刷实验、#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader
 
 **边界与注意**
 
@@ -1403,7 +1403,7 @@ Paper scroll 是一个文字、UI 或交互游戏类 shader。代码结构属于
 - 深读：[doc](../../../deep-generated/shaders/lt23D3-Brush_Experiment_2.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：2 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_distance_brush_stroke_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_distance_brush_stroke_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、2D SDF 图形、鼠标、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1427,7 +1427,7 @@ Brush Experiment 2 是一个 2D 程序笔刷实验。它把任意线段旋转到
 
 **对照阅读**
 
-#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#785 Industry / 纯程序 2D 工业场景
+#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#785 Industry / 纯程序 2D 工业场景、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader
 
 **边界与注意**
 
@@ -1541,7 +1541,7 @@ Windows 95 是一个纯 2D 程序图形 shader，用矩形 mask 组合出复古�
 
 **对照阅读**
 
-#716 Paper scroll / 文字、UI 或交互游戏类 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#543 Balatro Background Shaders / Balatro 风格的程序化旋涡背景、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
+#716 Paper scroll / 文字、UI 或交互游戏类 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#784 Brush Experiment 2 / 2D 程序笔刷实验、#543 Balatro Background Shaders / Balatro 风格的程序化旋涡背景
 
 **边界与注意**
 

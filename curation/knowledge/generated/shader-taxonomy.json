@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T08:23:33.352Z",
+  "generated_at": "2026-07-08T08:28:44.152Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -69609,6 +69609,7 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
+          "lighting-materials",
           "patterns-geometry",
           "interaction-game-ui",
           "texture-media"
@@ -72136,6 +72137,7 @@
           "procedural-noise",
           "postprocessing",
           "multi-pass-feedback",
+          "simulation-fluid",
           "patterns-geometry",
           "visual-composition"
         ],
@@ -80749,9 +80751,11 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "water-terrain-nature",
           "lighting-materials",
           "patterns-geometry",
+          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -81937,6 +81941,8 @@
           "input:cubemap",
           "input:texture",
           "texture (|textureLod|纹理采样|贴图",
+          "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
+          "topic:path-tracing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "mouse|iMouse|鼠标",
@@ -81944,16 +81950,15 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
           "RGB shift|chromatic|色散|色差",
-          "bloom|glow|辉光|光晕",
-          "noise|simplex|perlin|value noise|噪声"
+          "bloom|glow|辉光|光晕"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
           "volumetric-clouds",
           "lighting-materials",
+          "path-tracing",
           "space-energy",
           "interaction-game-ui",
           "texture-media",

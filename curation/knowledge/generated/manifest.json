@@ -422,7 +422,7 @@
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 783
+        "count": 784
       },
       {
         "id": "procedural-noise",
@@ -447,12 +447,12 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 775
+        "count": 776
       },
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 108
+        "count": 109
       },
       {
         "id": "postprocessing",
@@ -467,7 +467,7 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 233
+        "count": 234
       },
       {
         "id": "patterns-geometry",
@@ -482,7 +482,7 @@
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 225
+        "count": 226
       },
       {
         "id": "interaction-game-ui",

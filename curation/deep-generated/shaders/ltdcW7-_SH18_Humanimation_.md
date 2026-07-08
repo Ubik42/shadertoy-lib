@@ -64,6 +64,24 @@ Pass 结构：
 - 如果要做“shader 角色舞蹈”参考，优先阅读 `common.glsl` 的 pin 定义、`buffer_a.glsl` 的数据解码和 `buffer_b.glsl` 的 `sdHuman()`。
 - 可以作为“无模型资源人形动画”的重要样本，但不应把硬编码动画表当作高可维护方案。
 
+## 二次复查记录
+
+### 学习定位
+
+这个条目是“程序角色动画”章节里的重案例，应当和普通 SDF 静态角色区分开。它的学习对象不是某个单独胶囊公式，而是完整分层：Common 定义 20 个关节点，Buffer A 把硬编码 mocap 采样解码成姿态纹理，Buffer B 用姿态构造 SDF 人体并渲染舞台，Image pass 再做后期合成。
+
+### 源码确认
+
+源码确认 `PINS_DATA_NUM` 为 6020，`totsecs=716./30.`，运行时采样 200 帧并在相邻帧间插值。`sdHuman` 从 ROOT、SPINE、NECK、HEAD、肩肘手、髋膝踝脚等 pin 读取位置，用 `sdCap2`、球体和 smooth union 拼人形；`sdFat`、`sdTrail`、`springs`、`faceted` 等变体由场景时间段控制。`Raymarcher` 有球形包围裁剪，`EvaluateMaterials` 负责地面、墙面、皮肤和纹理混合，Image pass 根据镜头段切换 bloom、glow、radial blur。
+
+### 和相邻案例的区别
+
+它和“模型资源驱动角色”不同，运行时没有读取 mesh 或骨骼文件，动作已经被压成 GLSL 整数数组。它和常规 SDF 胶囊小人也不同：姿态来自真实舞蹈采样，因此动作可信度远高于纯程序摆动，但可编辑性也更差。
+
+### 学习建议
+
+教学手册里建议用三张图讲：pin 数据纹理、胶囊骨架、最终舞台合成。源码阅读顺序应固定为 `common.glsl -> buffer_a.glsl -> buffer_b.glsl -> image.glsl`。练习时可以只保留上半身 pin 和 `sdHuman` 的手臂部分，先做一个可跳舞的 SDF 骨架，再逐步加入材质和后期。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/ltdcW7-_SH18_Humanimation_.md`

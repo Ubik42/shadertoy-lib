@@ -55,6 +55,24 @@ Pass 结构如下：
 - 归到 2D procedural / psychedelic / sigmoid-shaping 主题。
 - 若做前端展示，可补充动态预览，因为静态缩略图很难表现时间流动。
 
+## 二次复查记录
+
+### 学习定位
+
+这个条目适合放在“2D 数学形变与信号塑形”章节。它的价值不是可复用场景建模，而是展示单 pass 内如何通过软限幅、正弦相位组和手工变量依赖制造强烈的反馈感。对学习者来说，它是理解“数学递归感”和“真实历史 buffer feedback”差异的好反例。
+
+### 源码确认
+
+源码核心只有 `sigmoid`、`iter`、`scene` 和 `mainImage`。`iter` 用四组 phase、时间频率、空间频率、zoom 和 stereo/pan 偏移生成 sine 叠加，再用 `x/(1+abs(x))` 限幅。`scene` 手写串联 `p0` 到 `p13`，反复把前一层输出作为后一层的参数或除数。`mainImage` 采样 9 次，叠加轻微空间和时间偏移，兼做抗锯齿与 motion blur。
+
+### 和相邻案例的区别
+
+它看起来像反馈流体，但没有读写历史 buffer；所有结构都在当前帧函数链里完成。它和 `Brush Experiment 2` 都是 2D 程序效果，但笔刷有清晰几何距离语义，本条目更偏信号合成和视觉实验。
+
+### 学习建议
+
+教学时建议先把 `scene` 的 p 链缩短到三四层，观察图案如何从简单条纹变成复杂形变。练习可以替换 `sigmoid` 为 `tanh` 或 `clamp`，比较边界强度；再关闭 9 次采样，观察 motion blur 对迷幻图案稳定性的作用。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/ltfXzj-_SIG15_sigmoids_n_sines.md`

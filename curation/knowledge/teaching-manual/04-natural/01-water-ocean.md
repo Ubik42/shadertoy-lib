@@ -67,7 +67,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 36，二次审计候选 34
+- 整理质量：初次深读 39，二次复查 37，二次审计候选 34
 
 高频辅助技术：
 
@@ -1165,7 +1165,7 @@ doBackground() 同时服务天空、地面和水材质，可减少环境逻辑�
 - 深读：[doc](../../../deep-generated/shaders/ltfGD7-Wind_Waker_Ocean.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：2 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_wind_waker_ocean_foam_pattern_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_wind_waker_ocean_foam_pattern_deep）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、2D 形状函数、mask 与抗锯齿、高度场追踪、纹理采样、抗锯齿、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1189,7 +1189,7 @@ doBackground() 同时服务天空、地面和水材质，可减少环境逻辑�
 
 **对照阅读**
 
-#715 Foamy water / 低成本 2D 水面泡沫纹理、#747 crumpledWave / 极简坐标反馈 shader、#56 Tileable Water Caustic / 极简可平铺水下焦散 shader、#303 Outrun The Rain / 雨中 synthwave 驾驶场景
+#715 Foamy water / 低成本 2D 水面泡沫纹理、#983 anime water splash FX / 程序化水体或海面效果、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...、#303 Outrun The Rain / 雨中 synthwave 驾驶场景
 
 **边界与注意**
 
