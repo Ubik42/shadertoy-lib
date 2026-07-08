@@ -61,7 +61,7 @@
 | #928 Cell / 受音乐频段驱动的有机细胞管线 shader | 已深读，建议二次审计（reviewed_visual_and_code_cell_restricted_music） | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞… | [doc](../../../deep-generated/shaders/Xdl3R4-Cell.md) |
 | #480 Abandoned base / 带程序化音频的废弃基地走廊 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个带程序化音频的废弃基地走廊。它按 z 方向重复 sector，用 SDF 组合通道、管道、水面和随机天花结构，再通过一次反射 ray、sector 灯光、雾和 sound pass 建立潮湿地下空间感。 | [doc](../../../deep-generated/shaders/XsSSRW-Abandoned_base.md) |
 | #806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化 | 已深读，建议二次审计（reviewed_visual_and_code_music_ribbons） | 一个音乐 FFT 驱动的 SDF ribbon 可视化。核心在 Buffer A：音乐频段决定 ribbon 发光和相机微动；最终 Image pass 只负责 FXAA 后处理。 | [doc](../../../deep-generated/shaders/lds3zr-Ribbons.md) |
-| #405 4D Beats / 音频同步的 4D 网格发光 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个音频同步的 4D 网格发光 shader。它用 BPM 驱动时间相位，在反演折叠空间里累积球点、圆环和轴线 glow，生成随节拍展开的对称能量结构。 | [doc](../../../deep-generated/shaders/tfK3Dy-4D_Beats.md) |
+| #584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_cc0） | 一个 CC0 的演出 VJ raymarch shader。它用 beat time 驱动四维旋转结构、周期折叠球场和激光管，并在命中时按条件继续反射 ray，同时累积 glow 与 fog，形成高饱和音乐会视觉。 | [doc](../../../deep-generated/shaders/WtscW4-_Party_Concert_Visuals_2020.md) |
 
 本章学习目标：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 12，参考 6，案例 5，进阶 3，教程 2
 - 预览能力：完整可预览 20，媒体缺失 8
-- 整理质量：初次深读 28，二次复查 15，二次审计候选 27
+- 整理质量：初次深读 28，二次复查 16，二次审计候选 27
 
 高频辅助技术：
 
@@ -683,7 +683,7 @@ Inercia Royaliptic 是一个依赖外部 musicstream 的抽象音频反应 rayma
 
 **对照阅读**
 
-#863 3D Audio Visualizer / 火焰、能量或发光体效果、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader、#418 Starleidoscope / 音乐驱动的星空万花筒、#405 4D Beats / 音频同步的 4D 网格发光 shader
+#863 3D Audio Visualizer / 火焰、能量或发光体效果、#405 4D Beats / 音频同步的 4D 网格发光 shader、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader、#418 Starleidoscope / 音乐驱动的星空万花筒
 
 **边界与注意**
 
@@ -773,7 +773,7 @@ TunnelCenter(z) 用正弦函数让隧道中心随 z 摆动，GetAngle 把角度�
 - 深读：[doc](../../../deep-generated/shaders/tfK3Dy-4D_Beats.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 进阶，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、音乐 FFT、Bloom_Glow、分形_空间折叠、体积渲染、依赖音频
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
@@ -797,7 +797,7 @@ TunnelCenter(z) 用正弦函数让隧道中心随 z 摆动，GetAngle 把角度�
 
 **对照阅读**
 
-#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader、#418 Starleidoscope / 音乐驱动的星空万花筒、#863 3D Audio Visualizer / 火焰、能量或发光体效果
+#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#418 Starleidoscope / 音乐驱动的星空万花筒
 
 **边界与注意**
 
@@ -949,7 +949,7 @@ Star + StarLayer + Hash21 是构建程序星空的基础三件套。；万花筒
 
 **对照阅读**
 
-#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#388 Hexagone / 音频反应的六角线网 shader、#30 The Universe Within / 音乐响应的抽象网络飞行 shader
+#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#405 4D Beats / 音频同步的 4D 网格发光 shader、#388 Hexagone / 音频反应的六角线网 shader
 
 **边界与注意**
 

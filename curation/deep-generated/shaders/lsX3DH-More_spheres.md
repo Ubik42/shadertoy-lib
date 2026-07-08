@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 - 单 pass 没有跨帧累积，截图噪声明显。
 - 场景几何简单，重点在采样算法而非复杂材质。
 - 权利标记含 creative commons/commercial restriction，公开用途要过滤。
+
+## 二次复查记录
+
+这条应放在“解析求交 path tracing 入门”章节，不能归成 SDF 球群。它用 `intersectPlane` 和 `intersectUnitSphere` 做精确几何求交，`trace` 在空间网格中遍历候选 cell，每个 cell 测一个静态球和一个随时间下落的运动球。这样大量球体不需要全量遍历，而是沿 ray 的网格路径逐格测试。
+
+采样部分很完整。`SAMPLES=8` 控制每像素多次随机采样，`PATHDEPTH=4` 控制最多反弹次数；`MOTIONBLUR` 通过每个 sample 使用略微不同的 `time` 实现，`DEPTHOFFIELD` 通过镜头孔径随机偏移 ray origin 并重新瞄准焦平面实现。每次 diffuse bounce 用余弦加权半球采样更新方向，颜色以 throughput 形式连乘。
+
+教学时应强调它展示的是 path tracing 的骨架：解析求交、空间加速、DOF、motion blur、随机半球反弹、有限 samples 带来的噪声。它没有跨帧累积，所以单帧会粗糙，但这恰好适合说明采样数和噪声的关系。源码为 Creative Commons Attribution-NonCommercial-ShareAlike 4.0，复用和发布要受 NC-SA 约束。
+
+## 后续复查重点
+
+- 标签建议：path tracing、解析球求交、空间网格、DOF、motion blur、cosine hemisphere、NC-SA。
+- 手册中应与 SDF raymarch 章节分开，突出“解析交点一次求准”和“距离场逐步逼近”的差异。
+- 可补一张路径示意：camera ray、lens jitter、first hit、diffuse bounce、sky miss。

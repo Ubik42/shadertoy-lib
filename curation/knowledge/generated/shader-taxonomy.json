@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:24:43.732Z",
+  "generated_at": "2026-07-08T04:27:13.453Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -35547,18 +35547,21 @@
           "music|FFT|spectrum|音频|频谱",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
+          "bloom|glow|辉光|光晕",
+          "topic:postprocessing",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "bloom|glow|辉光|光晕",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
           "fractal-folding",
+          "postprocessing",
           "patterns-geometry",
           "space-energy",
-          "audio-sound"
+          "audio-sound",
+          "texture-media"
         ],
         "shadertoy_tags": [
           "glow"
@@ -35625,6 +35628,7 @@
           "shader-fundamentals",
           "procedural-noise",
           "lighting-materials",
+          "patterns-geometry",
           "space-energy",
           "texture-media",
           "visual-composition"
@@ -35700,6 +35704,7 @@
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "lighting-materials",
           "path-tracing",
@@ -35859,12 +35864,15 @@
           "topic:raymarching-sdf",
           "input:texture",
           "topic:texture-media",
+          "noise|simplex|perlin|value noise|噪声",
+          "topic:procedural-noise",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "topic:lighting-materials",
-          "noise|simplex|perlin|value noise|噪声"
+          "topic:lighting-materials"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
           "volumetric-clouds",
           "lighting-materials",
           "texture-media",
@@ -35937,7 +35945,9 @@
           "raymarching-sdf",
           "procedural-noise",
           "postprocessing",
-          "interaction-game-ui"
+          "space-energy",
+          "interaction-game-ui",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "2d",

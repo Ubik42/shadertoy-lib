@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:24:44.456Z",
+  "generated_at": "2026-07-08T04:27:14.162Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -54550,9 +54550,11 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
+        "postprocessing",
         "patterns-geometry",
         "space-energy",
-        "audio-sound"
+        "audio-sound",
+        "texture-media"
       ],
       "primary_chapter": "systems.audio-interaction",
       "primary_chapter_title": "音频、鼠标、键盘与交互控制",
@@ -54683,6 +54685,7 @@
         "shader-fundamentals",
         "procedural-noise",
         "lighting-materials",
+        "patterns-geometry",
         "space-energy",
         "texture-media",
         "visual-composition"
@@ -54810,6 +54813,7 @@
       "document_path": "curation/deep-generated/shaders/lsX3DH-More_spheres.md",
       "likes": 187,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
         "path-tracing",
@@ -55080,7 +55084,9 @@
       "document_path": "curation/deep-generated/shaders/MljXDw-Cloudy_spikeball.md",
       "likes": 187,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
         "texture-media",
@@ -55154,19 +55160,9 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "foundation.hash-random-noise",
             "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 30,
-            "reason": "文本强调调色/颜色函数"
+            "reason": "程序噪声 topic"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -55179,19 +55175,29 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
           }
         ],
         "manual_reasons": [
@@ -55216,7 +55222,9 @@
         "raymarching-sdf",
         "procedural-noise",
         "postprocessing",
-        "interaction-game-ui"
+        "space-energy",
+        "interaction-game-ui",
+        "visual-composition"
       ],
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",

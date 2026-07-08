@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 - 只处理 Mandelbrot，Julia 或其他复映射要重写导数递推。
 - 高迭代数在深 zoom 时仍有性能和精度压力。
 - 权利标记含再分发限制，训练/公开数据集应过滤。
+
+## 二次复查记录
+
+这条应作为“2D 分形 distance estimation”基础案例。它和常见 escape-time Mandelbrot 的区别在于同时传播复导数 `dz`：每次 `z = z^2 + c` 前后都维护 `dz = 2*z*dz + 1`。当轨道逃逸后，用 `|z|*log|z|/|z'|` 估算当前复平面点到集合边界的距离。
+
+`mainImage` 还包含一个随时间变化的 zoom：`zoo = pow(0.5, 13*tz)` 把屏幕尺度压到局部细节，再用 `4*d/zoo` 把距离按当前缩放归一化。这样灰阶不是单纯迭代次数，而是尺度相关的连续边界距离，适合做抗锯齿轮廓、外发光、等距线或后续 SDF 混合。
+
+教学时应把公式和代码逐行对应，否则读者容易把 `dz` 当成普通变量。源码版权限制明确，适合链接和公式讲解，不适合作为可复制训练素材。它可以作为后续 Mandelbox、Julia、Kleinian 等 distance estimator 的数学入口。
+
+## 后续复查重点
+
+- 标签建议：Mandelbrot、distance estimation、复导数、Hubbard-Douady potential、分形距离场、版权受限学习材料。
+- 手册中应给出复数形式和 vec2 GLSL 形式的对应关系。
+- 可与 iteration count 彩色 Mandelbrot 对比，说明连续距离为何更适合几何化处理。

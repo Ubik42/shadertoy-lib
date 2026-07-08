@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：初次深读 37，二次复查 23，二次审计候选 30
+- 整理质量：初次深读 37，二次复查 24，二次审计候选 30
 
 高频辅助技术：
 
@@ -1244,7 +1244,7 @@ Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标�
 
 **对照阅读**
 
-#531 Rocaille [200] / 200 字符级别的抽象光流 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#485 Shield [284] / 极短的科幻 hex shield shader
+#531 Rocaille [200] / 200 字符级别的抽象光流 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch、#406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道
 
 **边界与注意**
 
@@ -1410,7 +1410,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 - 深读：[doc](../../../deep-generated/shaders/WtdXR8-glowingMarblingBlack.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、抗锯齿、Bloom_Glow、Domain Warping、Value_Perlin_Simplex 噪声、可完整预览、反馈 Buffer
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1434,7 +1434,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 
 **对照阅读**
 
-#622 Plasma [238] / 短代码 plasma 能量球案例、#667 Waveform [315] / 极短的霓虹波形 raymarch、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#5 Creation by Silexars / 极简 demoscene 风格的抽象光学 shader
+#622 Plasma [238] / 短代码 plasma 能量球案例、#5 Creation by Silexars / 极简 demoscene 风格的抽象光学 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch
 
 **边界与注意**
 

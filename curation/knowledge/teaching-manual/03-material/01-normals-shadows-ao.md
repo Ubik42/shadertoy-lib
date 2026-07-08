@@ -56,7 +56,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo | 已深读，建议二次审计（reviewed_visual_and_code_analytic_2d_lighting） | 一个 2D 解析直接光照和软阴影 demo。它把所有线段端点按角度排序，对每个角区间判断首个遮挡/发光线段，再解析积分天空光和 area line light，Buffer A 让线段端点可拖动。 | [doc](../../../deep-generated/shaders/dlcXR4-Analytic_Direct_Lighting.md) |
-| #407 More spheres / 简单但完整的彩球 path tracer | 已深读，建议二次审计（reviewed_visual_and_code） | 一个简单但完整的彩球 path tracer。它用解析球/平面求交生成大量随机球体，结合 DOF、motion blur、余弦半球采样和多次反弹，展示 path tracing 基础效果。 | [doc](../../../deep-generated/shaders/lsX3DH-More_spheres.md) |
 
 本章学习目标：掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。
 
@@ -66,7 +65,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 5，核心 4
 - 预览能力：完整可预览 14，视觉可预览 1
-- 整理质量：初次深读 15，二次复查 12，二次审计候选 11
+- 整理质量：初次深读 15，二次复查 13，二次审计候选 11
 
 高频辅助技术：
 
@@ -549,7 +548,7 @@ Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析
 - 深读：[doc](../../../deep-generated/shaders/lsX3DH-More_spheres.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -687,7 +686,7 @@ W(vec2 p) 是核心 warp：坐标先放大，然后三轮叠加 cos(p.yx*3...) �
 
 **对照阅读**
 
-#75 Wet stone / 程序化湿石材质/形体 shader、#823 Sphere - occlusion / 解析球体环境遮蔽教学 shader、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo
+#75 Wet stone / 程序化湿石材质/形体 shader、#823 Sphere - occlusion / 解析球体环境遮蔽教学 shader、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#407 More spheres / 简单但完整的彩球 path tracer
 
 **边界与注意**
 

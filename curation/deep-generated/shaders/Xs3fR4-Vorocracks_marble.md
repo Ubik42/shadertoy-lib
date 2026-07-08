@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 - 当前是纯 2D 纹理，没有真实材质法线或体积厚度。
 - 黑白棋盘分块很强，作为自然石材使用时需要减弱规则块感。
 - 参数多且互相影响，重用时应先固定 Voronoi 裂纹再逐步加 warp。
+
+## 二次复查记录
+
+这条应归入“Voronoi 裂纹与多层程序材质”章节。`voronoiB` 不是只返回最近 cell 中心，而是先找最近中心，再遍历邻居估计到 cell 边界的距离；这个边界距离就是 crack mask 的核心。`VARIANT` 扩大中心 jitter 范围，让裂纹更不规则。
+
+裂纹层级来自 `CRACK_depth` 循环。每一层先用 `fbm22` 生成二维位移 `D`，把坐标扭曲后送入 `voronoiB`，再用 `CRACK_slope`、`CRACK_width` 和 `CRACK_profile` 把边界距离压成裂缝强度。之后 `U *= 1.5 * rot(.37)` 改变下一层尺度和方向，形成主裂缝叠细裂缝的分形效果。
+
+最终棋盘反相只是 demo 配色，不是裂纹算法本身。教学中应把它拆成三层：Voronoi border distance 产生裂缝骨架，FBM domain warp 破坏直线人工感，多层缩放叠加生成粗细层级。这样读者可以把同一裂纹骨架迁移到石材、干土、冰裂或陶瓷釉裂。
+
+## 后续复查重点
+
+- 标签建议：Voronoi border、crack mask、fbm22 warp、多层裂纹、程序 marble、材质纹理。
+- 手册中应区别 `voronoi` 最近中心距离和 `voronoiB` 边界距离。
+- 可补一个参数表，解释 `CRACK_slope/width/profile/depth` 各自控制什么。

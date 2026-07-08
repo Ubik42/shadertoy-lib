@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 - 单 pass 包含 tracing、bump、AO、shadow 和调色，成本中等偏高。
 - 外部纹理强烈影响金属表面，资源替换需要重新校正 bump/反射。
 - 场景重复结构密集，低分辨率下容易出现细节噪声。
+
+## 二次复查记录
+
+这条应归入“重复 SDF lattice 与金属表面工程”章节。`map` 的结构很有教学价值：第一层把空间 `mod(p,2)-1` 后，用 `length(p.xy)`、`length(p.yz)`、`length(p.xz)` 的 smooth minimum 生成三轴互穿管线；第二层用更小的 `mod(p,0.5)` 得到细密抽象孔洞；最后用 `sqrt(x1*x1+x2*x2)-.05` 把两套重复场组合成 steel lattice。
+
+表面质感来自多条链路叠加。`tex3D` 做三向投影纹理，解决 SDF 没有 UV 的问题；`bumpSurf3D` 用微小重复盒和高频正弦噪声生成函数式 bump；`doBumpMap` 再用差分把 bump 转成法线扰动。主着色还包含 AO、16 步软阴影、曲率估计和 specular，因此几何虽简单，最终呈现有工业金属的粗糙边缘和暗部层次。
+
+黑体反射部分不要误读成真实火焰。代码只是用反射向量采样移动噪声纹理，再结合曲率送入 `blackbodyPalette`，给高曲率位置加微弱橙红 afterglow。教学上可以把它作为“物理概念启发的艺术近似”，而不是 physically based fire reflection。
+
+## 后续复查重点
+
+- 标签建议：SDF lattice、三轴管线、smooth min、triplanar texture、函数 bump、曲率、blackbody afterglow。
+- 可在手册中拆出 `map` 的三段组合，展示大结构和细孔洞如何混合。
+- 输入纹理应在前端索引里保留，因为材质观感严重依赖 iChannel0/iChannel1。
