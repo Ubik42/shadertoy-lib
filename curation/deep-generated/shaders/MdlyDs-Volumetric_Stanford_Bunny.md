@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 - 巨大的常量数组对编译器和驱动都敏感，原作者也标注了平台兼容问题。
 - 单 pass 同时做体积、阴影和地面，步数高，移动端风险较大。
 - bunny 数据是固定资产，泛化到任意模型需要外部 3D texture 或预处理管线。
+
+## 二次复查记录
+
+这条应放进“离散体素资产与参与介质渲染”章节。它的技术亮点是把 32 立方 Stanford Bunny 体素压进 `packedBunny[1024]`：x/z 定位到数组项，y 方向由同一个 `uint` 的 32 个 bit 表示。`sampleBunny` 再在这些 bit occupancy 上做近邻或手写三线性过滤，把离散模型变成可采样密度。
+
+体积渲染路径很完整。主 pass 先用 `cube` 求 ray 与单位体积盒的 near/far，只在 bunny 包围盒内步进；每个 sample 通过 `getDensity` 把体素占据和噪声侵蚀结合起来，再调用 `getShadowTransmittance` 沿光源方向估算体积阴影。最后用视线 transmittance 混合地面颜色和 `scatteredLuminance`。
+
+教学上应强调它和普通 mesh bunny 的差异：这里没有表面三角形，也没有 SDF 表面命中，而是把模型当作参与介质密度场。它适合接在基础云之后，说明体积渲染不仅能渲云，也能渲体素化物体，并引出“资产编码、包围盒裁剪、体积阴影、实体地面合成”四个工程问题。
+
+## 后续复查重点
+
+- 标签建议：bit-packed volume、Stanford Bunny、体素密度、体积阴影、包围盒裁剪、Frostbite 散射。
+- 手册中应画出 `uint bit occupancy -> density sample -> shadow transmittance -> surface composite`。
+- 可与 3D texture 管线对比：本条把固定小体素资产直接硬编码进 shader。

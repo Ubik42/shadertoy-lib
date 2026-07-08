@@ -61,7 +61,7 @@
 | #516 Desert Sand / 程序化沙漠地形 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个程序化沙漠地形 shader。它用噪声高度场生成大沙丘，用重复渐变线生成近景沙纹，再通过函数式 bump、尘雾和天空混合补足尺度感。 | [doc](../../../deep-generated/shaders/ld3BzM-Desert_Sand.md) |
 | #751 [SH16B] valley flight / 山谷飞行 raymarch | 已深读，建议二次审计（reviewed_visual_and_code_valley_flight_motionblur） | 一个山谷飞行 raymarch。Buffer A 用纹理高度场和 Voronoi 云生成峡谷/天空，并把距离写入 alpha；Image pass 根据相机运动方向和深度做方向性 motion blur，形成贴地高速飞行的冲击感。 | [doc](../../../deep-generated/shaders/XldGR7-_SH16B_valley_flight.md) |
 | #779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Dry Rocky Gorge 是一个单 pass 的峡谷飞行 terrain shader。它用一条二维路径控制相机和峡谷中心线，把平面切成沿路径弯曲的峡谷，再叠加噪声、岩石纹理、bump、AO、软阴影、天空云层和雾。知识库中它适合作为… | [doc](../../../deep-generated/shaders/lslfRN-Dry_Rocky_Gorge.md) |
-| #476 Underground Passageway / 路径同步的地下通道 raymarch 场景 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个路径同步的地下通道 raymarch 场景。它先在 buffer 中生成可重复岩石高度图，再把该纹理包到弯曲隧道 SDF 上，结合通风井、地面、bump、曲率和雾做出潮湿岩洞通道。 | [doc](../../../deep-generated/shaders/XdcfDf-Underground_Passageway.md) |
+| #626 Bridge / 单 pass raymarch 雪地桥梁场景 | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | Bridge 是一个单 pass raymarch 雪地桥梁场景。它用 SDF 组合桥梁结构，用噪声纹理生成雪地高度和树林分布，再通过软阴影、AO、云影、雾化和后处理塑造完整冬季环境。适合学习 SDF 场景组织、程序地形与三平面纹理采样，… | [doc](../../../deep-generated/shaders/Mds3z2-Bridge.md) |
 
 本章学习目标：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
 
@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
 - 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
-- 整理质量：初次深读 34，二次复查 20，二次审计候选 31
+- 整理质量：初次深读 34，二次复查 22，二次审计候选 31
 
 高频辅助技术：
 
@@ -917,7 +917,7 @@ Buffer A 是主渲染，Image pass 做运动模糊和暗角。envelope 用纹理
 - 深读：[doc](../../../deep-generated/shaders/XsfGD4-Woods.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、火焰、极光、闪电、等离子与能量线、解析几何求交、SDF_Raymarching、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass image 1；input texture 4；预览 完整可预览
 
@@ -1067,7 +1067,7 @@ Image pass 的核心是带 stack 的 sphere tracing。Terrain 从多张纹理取
 - 深读：[doc](../../../deep-generated/shaders/XdcfDf-Underground_Passageway.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、曲线_线段距离、SDF_Raymarching、纹理采样、法线_阴影_AO、可完整预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 

@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 云只有一个球状密度团，没有高度剖面、天气图、风场和多重散射。
 - 默认 `USE_LIGHT=0`，截图没有真实太阳透射阴影。
 - 固定步长容易在厚云和近景出现采样带状，需要 jitter 或自适应步长改进。
+
+## 二次复查记录
+
+这条应放进“体积渲染入门：密度、吸收和透射率”章节。它最适合作为体积云第一课，因为 `scene(pos)` 明确返回 density：`0.1 - length(pos)*0.05 + fbm(pos*0.3)`，大于 0 才参与积分。这里没有 SDF surface，也没有 sphere tracing，学习时必须把“距离场推进”和“体积固定步长积分”分开。
+
+主循环结构可以直接作为教材伪代码。64 个视线 sample 按固定 `zstep` 前进，命中密度后计算 `tmp = density/sampleCount`，用 `T *= 1.0 - tmp*absorption` 更新透射率，再把 `opacity * tmp * T` 作为白色云贡献累积。`T` 小到阈值后 early out，是体积渲染最直观的性能优化。
+
+`USE_LIGHT` 宏打开后会沿太阳方向再采 6 次 `scene(lp)`，得到光路透射率 `Tl`，再把 `T*Tl` 乘进光色。默认关掉光照反而更利于教学：先只看密度和 alpha 积分是否正确，再单独开启 light marching 观察云内阴影。
+
+## 后续复查重点
+
+- 标签建议：体积云入门、density field、固定步长积分、transmittance、absorption、light marching。
+- 手册中应把它和 Perlin-Worley shape texture 放在相邻小节：一个讲密度资产，一个讲体积积分。
+- 需要补图说明 `ray sample` 与 `light sample` 是两条不同积分路径。

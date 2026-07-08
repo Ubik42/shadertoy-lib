@@ -36,3 +36,17 @@ Buffer A 并不是 raymarch 3D 物体，而是把相机 ray 投到多个不同�
 - 多 buffer 只是做 blur 链，效果依赖 pass 顺序和分辨率。
 - HUD 形态高度硬编码，通用编辑性不强。
 - glow 没有 HDR 管线，只是多次模糊和 smoothstep 的视觉近似。
+
+## 二次复查记录
+
+这条应放进“伪 3D HUD 与多 pass glow”章节。Buffer A 的核心不是三维建模，而是把相机 ray 与多个 y 高度接近的水平 plane 求交。`raycastPlane` 返回平面 UV 和距离，随后同一套圆、虚线、点阵、网格、扇区、伪文字函数在不同 plane 高度上重复绘制，形成有透视差的科技圆盘。
+
+HUD 元素的拆法很适合教学：`dottedCircle` 用角度量化放点，`dashedCircle` 用极角 `fract` 切出虚线，`cutSector` 按角度裁扇区，`writingsGrid` 用 hash 控制行块闪动。它说明 UI shader 不一定要准备贴图资产，很多“数据界面感”来自小型 2D primitive 的组合。
+
+发光链路同样清晰。Buffer B、C、D 都只是对上一层调用 3x3 `blur`，blur 半径又随像素到屏幕中心距离增强。最终 Image 再 blur 一次并 `smoothstep(-0.2, 0.7, col)` 压阈值。手册里应把它作为“原始线稿 pass”和“多级后处理 pass”分离的例子，而不是把 glow 写进绘制函数内部。
+
+## 后续复查重点
+
+- 标签建议：HUD、ray-plane projection、多 pass blur、dotted circle、pseudo writing、blue glow。
+- 手册中应画出 `Buffer A line art -> B/C/D blur cascade -> Image threshold` 的 pass 管线。
+- 可与真实 3D UI 区分：本条是平面投影叠层，不是 mesh 或 SDF 立体结构。

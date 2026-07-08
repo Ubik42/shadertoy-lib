@@ -36,3 +36,17 @@ Image pass 中 `path(z)` 定义隧道中心线，相机、灯光和 SDF 都沿�
 - Buffer A 初始生成逻辑和主 pass 强耦合，换分辨率或输入时需要验证缓存刷新。
 - 纹理和 bump 采样较多，实时性能压力不小。
 - 视觉围绕固定前进镜头设计，自由视角下重复通风结构会更明显。
+
+## 二次复查记录
+
+这条应放进“预计算程序纹理驱动的场景细节”章节。Buffer A 是核心教学点：`splatter` 在 7x7 邻域 cell 中摆放带旋转、缩放、偏移的楔形/方形 rock，高成本地生成岩石高度图；主 pass 只在 `iFrame < 10` 或分辨率变化时重算，后续把 alpha 通道当作可重复 rock texture 使用。
+
+Image pass 是路径通道场景的完整版本。`path(z)` 同时作用于相机、lookAt、灯光和 SDF，`p.xy -= path(p.z).xy` 把隧道几何包到弯曲中心线上。`map` 中把岩洞、vent shaft、shaft holes、vent grid、ground 四类候选距离分别保存在 `vObjID`，命中后再从 `svVobjID` 判断材质，比单纯返回最小距离更利于交界过渡。
+
+材质和光照细节很多，但主线应抓住三层：预计算岩石高度图负责宏观表面，函数 bump 与 tri-planar texture bump 增加近景细节，`curve`、AO、soft shadow 和 vent 灯光塑造潮湿地下通道氛围。它可以和 `Desert Passage` 对照：两者都用路径隧道，本文更强调 buffer 预计算和人工结构嵌入。
+
+## 后续复查重点
+
+- 标签建议：预计算高度图、rock splatter、路径通道、vent shaft、vObjID 材质识别、tri-planar bump。
+- 手册中应画出 `Buffer A rock heightmap -> Image tunnel SDF -> bump/material/lighting`。
+- 可与纯函数洞穴区分：本条展示何时值得把高成本程序纹理缓存到 buffer。

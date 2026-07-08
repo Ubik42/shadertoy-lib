@@ -118,7 +118,7 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 
 | Topic | Count | Page |
 |---|---:|---|
-| Shader 基础与坐标系统 | 639 | [open](topics/shader-fundamentals.md) |
+| Shader 基础与坐标系统 | 640 | [open](topics/shader-fundamentals.md) |
 | Raymarching / SDF | 773 | [open](topics/raymarching-sdf.md) |
 | Procedural Noise / fBM | 553 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 195 | [open](topics/fractal-folding.md) |
@@ -133,6 +133,6 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Space / Fire / Energy | 350 | [open](topics/space-energy.md) |
 | Audio / Sound | 225 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 377 | [open](topics/interaction-game-ui.md) |
-| Texture / Media Sampling | 777 | [open](topics/texture-media.md) |
+| Texture / Media Sampling | 778 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 148 | [open](topics/optimization-code-golf.md) |
 | Visual Composition / Style | 690 | [open](topics/visual-composition.md) |

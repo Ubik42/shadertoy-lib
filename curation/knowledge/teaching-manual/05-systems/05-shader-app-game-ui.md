@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 33，二次审计候选 40
+- 整理质量：初次深读 59，二次复查 34，二次审计候选 40
 
 高频辅助技术：
 
@@ -849,7 +849,7 @@ Common tab 是库主体，开头列出公开 API：set_source_* 设置颜色、�
 
 **对照阅读**
 
-#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#723 Procedural Swords / 完整的像素剑生成管线、#456 Fractal Explorer DOF / 交互式分形浏览器、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果
+#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果、#723 Procedural Swords / 完整的像素剑生成管线、#456 Fractal Explorer DOF / 交互式分形浏览器
 
 **边界与注意**
 
@@ -925,7 +925,7 @@ Procedural Swords 是一个完整的像素剑生成管线。它把“形状生�
 
 **对照阅读**
 
-#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果
+#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...
 
 **边界与注意**
 
@@ -1433,7 +1433,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 - 深读：[doc](../../../deep-generated/shaders/WsG3D3-Futuristic_3D_circle.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 4；预览 完整可预览
 
@@ -1495,7 +1495,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 
 **对照阅读**
 
-#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#723 Procedural Swords / 完整的像素剑生成管线、#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#955 Decodering / 透视字体图集数据墙 shader
+#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#723 Procedural Swords / 完整的像素剑生成管线、#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果
 
 **边界与注意**
 
@@ -1647,7 +1647,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 
 **对照阅读**
 
-#650 Relentless / 科幻高速 UI/场景 shader、#166 UI noise halo / UI 风格的噪声发光环、#723 Procedural Swords / 完整的像素剑生成管线、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...
+#650 Relentless / 科幻高速 UI/场景 shader、#166 UI noise halo / UI 风格的噪声发光环、#723 Procedural Swords / 完整的像素剑生成管线、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果
 
 **边界与注意**
 
@@ -2026,7 +2026,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#650 Relentless / 科幻高速 UI/场景 shader、#723 Procedural Swords / 完整的像素剑生成管线、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果、#523 TextCandy / 文字特效 shader
+#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果、#650 Relentless / 科幻高速 UI/场景 shader、#723 Procedural Swords / 完整的像素剑生成管线、#523 TextCandy / 文字特效 shader
 
 **边界与注意**
 
@@ -2214,7 +2214,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#809 runes / 程序符文生成 shader、#597 Ascii Art / 经典 bitmap-to-ASCII shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果
+#809 runes / 程序符文生成 shader、#597 Ascii Art / 经典 bitmap-to-ASCII shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果
 
 **边界与注意**
 

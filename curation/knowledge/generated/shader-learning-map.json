@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:38:15.417Z",
+  "generated_at": "2026-07-08T04:40:24.533Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -62820,7 +62820,8 @@
         "multi-pass-feedback",
         "patterns-geometry",
         "space-energy",
-        "interaction-game-ui"
+        "interaction-game-ui",
+        "texture-media"
       ],
       "primary_chapter": "systems.shader-app-game-ui",
       "primary_chapter_title": "Shader 内应用、小游戏、GUI 与文字系统",
@@ -63090,6 +63091,7 @@
       "document_path": "curation/deep-generated/shaders/WslGWl-Cloud_raymarching.md",
       "likes": 176,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",

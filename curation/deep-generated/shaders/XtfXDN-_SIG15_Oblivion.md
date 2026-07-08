@@ -36,3 +36,17 @@ Image pass 加 Sound pass。Image 代码用 `cueINCLOUDS`、`cueFLYIN`、`cueFRO
 - 镜头和模型高度绑定，单独抽出无人机模型并不容易。
 - SDF 分支很多，局部修改容易影响材质识别和动画时间点。
 - 画面依赖声音和完整时序，单张截图只能代表短片中的一个阶段。
+
+## 二次复查记录
+
+这条应放进“时间轴驱动的 cinematic shader”章节。源码最值得学的是 cue sheet：`cueINCLOUDS`、`cueFLYIN`、`cueFRONTOF`、`cueTHREAT`、`cueFLYOFF` 先定义叙事阶段，`dronePath`、`droneRotations`、`droneGunAni`、`cameraAni`、`scannerOn` 再全部用这些时间点插值。短片 shader 的可维护性来自统一时间轴，而不是每个特效各写一套时间判断。
+
+无人机渲染是复杂 SDF 的工程化写法。`rayMarch` 不在整个世界里盲目 marching，而是根据相机到 drone 的距离，从包围区间前后裁剪，只在无人机附近收集若干 `dStack/eStack` 近表面样本。主渲染再遍历这些样本，取法线、材质、发光类型并按 alpha 合成，适合处理薄壳、切割和局部透明的金属结构。
+
+Sound pass 不是附属品。它复用同一套 cue 和 `dronePath/cameraAni`，用距离衰减、echo、scanner、engine、gun 等函数同步画面节奏。手册中应把它作为“画面和声音共享事件表”的案例，并标注我们的前端音频支持要优先保证这种 Shadertoy sound pass 能被索引和预览。
+
+## 后续复查重点
+
+- 标签建议：cinematic shader、cue sheet、SDF drone、stack raymarch、emission material、sound pass。
+- 手册中应画出 `cue -> path/rotation/camera/sound/effects` 的统一时间轴。
+- 可与单帧 SDF 角色区分：本条重点是镜头编排和多媒体同步。
