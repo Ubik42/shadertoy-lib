@@ -8,25 +8,23 @@ source_url: https://www.shadertoy.com/view/Ms3czX
 local_folder: assets/love-top-1000/000116-Ms3czX-galaxy_spirals_ellipmod_Perlin
 thumbnail: assets/love-top-1000/000116-Ms3czX-galaxy_spirals_ellipmod_Perlin/thumbnail.jpg
 render_sample:
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_galaxy_spiral_elliptic_density
 draft_source: curation/generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：galaxy spirals: ellipmod +Perlin 主要归入 water-ocean: 水体 / 海面；space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理。
+这是一个程序化星系旋臂/密度波 shader。缩略图呈现灰度银河旋臂结构，主体是由多层倾斜椭圆壳和噪声扰动形成的星系密度分布，不是水体、烟雾、行星表面或真实流体模拟。
 
 原始标签包括：galaxy, quadratic, ellipse, short, form。
 
 原始描述线索：Theory of density wave as tilted bounding ellipses. cf [url]https://www.shadertoy.com/view/4dcyzX[/url] Playing with procedural noise. M: multiplicative vs additive Perlin noise. SPACE: signed, unsigned, abs, 1.-abs change density in exp(-O/d)
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+学习分类建议：主视觉归入“宇宙与科幻 / 星系与银河”，技术重点归入“解析几何密度场 / 椭圆二次型 / 程序噪声调制 / 键盘状态 buffer”。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
-
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；texture-sampling: texture / media sampling。
+代码结构是轻量 keyboard-state buffer + image，复杂度为 medium。Buffer A 只保存两个 UI 模式值，Image pass 才是真正的星系生成逻辑：逐层构造椭圆壳，沿椭圆局部坐标读取噪声纹理，用 `smoothstep()` 和指数衰减形成柔和的旋臂密度。
 
 - GLSL 行数：86
 - GLSL 字节数：3135
@@ -50,26 +48,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-galaxy spirals: ellipmod +Perlin 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 procedural noise / fbm、volumetric rendering、temporal feedback / accumulation、simulation / iterative state。它还会采样 keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+galaxy spirals: ellipmod +Perlin 用“倾斜椭圆边界 + 噪声调制”生成星系旋臂。它的核心想法很教学化：把星系亮带理解成一组缩放、旋转、变形的椭圆壳，每一层在自己的局部坐标里采样噪声，噪声再扰动密度和亮度。最终通过指数映射把密度累积变成柔和星系图案。
+
+这条适合放在“解析几何生成自然图案”的章节里，作为不依赖 raymarch、粒子或三维模拟也能生成宇宙尺度图像的例子。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用椭圆二次型 `dot(V,V)` 判断像素到某一层椭圆壳的距离。
+- 用 `smoothstep(e, 0., abs(sqrt(d)-l))` 把亮度集中在壳边附近，形成银河旋臂的窄带结构。
+- 在椭圆局部坐标中读取外部噪声纹理，让旋臂有碎裂和颗粒感。
+- 用乘法噪声强化局部结构，用加法噪声得到更平滑的密度变化。
+- Buffer A 只保存键盘模式：Space 切换四种纹理解释方式，M 键切换 additive / multiplicative noise。
 
-## 局限
+## 质量审计记录
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-Ms3czX-galaxy_spirals_ellipmod_Perlin/thumbnail.jpg
+复查日期：2026-07-08
 
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 旧摘要把它写成水体/海面，是明显误判；当前按星系旋臂处理。
+- 它没有真正的时间反馈模拟，buffer 只保存键盘状态。
+- 标题里写 Perlin，但源码注释说明使用的是 value noise texture，并非真正 Perlin 函数。
+- 技术主线是解析几何密度场，不是体积 raymarch 或流体模拟。
 
 ## 二次复查记录
 

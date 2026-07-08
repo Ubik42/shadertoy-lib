@@ -63,7 +63,7 @@
       "reviewed_code_preview_limited": 2,
       "reviewed_code_preview_limited_radiance_cascades_cubemap": 1,
       "reviewed_code_preview_limited_water_elemental": 1,
-      "reviewed_visual_and_code": 509,
+      "reviewed_visual_and_code": 506,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
       "reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep": 1,
@@ -156,6 +156,7 @@
       "reviewed_visual_and_code_domain_warp_fbm_liquid_deep": 1,
       "reviewed_visual_and_code_doom_sector_engine": 1,
       "reviewed_visual_and_code_drwho_time_coordinates_deep": 1,
+      "reviewed_visual_and_code_dynamical_flame_feedback": 1,
       "reviewed_visual_and_code_elevated_coast_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_emergent_life_particle_slime_fluid": 1,
       "reviewed_visual_and_code_encoded_sprite_text_sdf_deep": 1,
@@ -186,6 +187,7 @@
       "reviewed_visual_and_code_free": 1,
       "reviewed_visual_and_code_frozen_wasteland_soundscape": 1,
       "reviewed_visual_and_code_galactic_backbone_kaliset": 1,
+      "reviewed_visual_and_code_galaxy_spiral_elliptic_density": 1,
       "reviewed_visual_and_code_gameboy_fft_screen_deep": 1,
       "reviewed_visual_and_code_generative_line_feedback": 1,
       "reviewed_visual_and_code_geodesic_voronoi_sphere": 1,
@@ -378,6 +380,7 @@
       "reviewed_visual_and_code_sound_simulation": 1,
       "reviewed_visual_and_code_sparse_grid_cell_exit_marching_deep": 1,
       "reviewed_visual_and_code_spectral_path_tracer": 1,
+      "reviewed_visual_and_code_sph_water_box_refraction": 1,
       "reviewed_visual_and_code_sphere_uv_projection_study_deep": 1,
       "reviewed_visual_and_code_spherical_harmonics_mit": 1,
       "reviewed_visual_and_code_split4_greeble_cc_by_nc_sa": 1,
@@ -468,7 +471,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 663
+        "count": 664
       },
       {
         "id": "raymarching-sdf",

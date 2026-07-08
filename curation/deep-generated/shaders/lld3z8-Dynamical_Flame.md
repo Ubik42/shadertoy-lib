@@ -8,25 +8,23 @@ source_url: https://www.shadertoy.com/view/lld3z8
 local_folder: assets/love-top-1000/000116-lld3z8-Dynamical_Flame
 thumbnail: assets/love-top-1000/000116-lld3z8-Dynamical_Flame/thumbnail.jpg
 render_sample:
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_dynamical_flame_feedback
 draft_source: curation/generated/shaders/lld3z8-Dynamical_Flame.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Dynamical Flame 主要归入 space-astronomy: 太空 / 星云 / 行星；fire-energy: 火焰 / 能量 / 发光体；fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+这是一个动态火焰/岩浆感的反馈场 shader。缩略图呈现红橙色高亮脉络和暗部涡旋，视觉上更接近燃烧、熔融、能量纹理，而不是行星或星云。
 
 原始标签包括：flame, diffusion, advection, reaction。
 
 原始描述线索：A flaming dynamical system. Click to interact, press spacebar to reset.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+学习分类建议：主视觉归入“能量、火焰与熔融流动”，技术重点归入“自反馈状态场 / advection-reaction / 纹理折射后处理”。它不是音频响应 shader。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
-
-主要技术归类为：lighting-materials: lighting / material shading；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+代码结构是 self-feedback buffer + image，复杂度为 medium。Buffer A 保存二维位移/速度状态场，Image pass 读取这个状态场去偏移底图采样，再用红橙调色和对比度处理得到火焰亮部。
 
 - GLSL 行数：221
 - GLSL 字节数：7545
@@ -50,24 +48,25 @@ Pass 结构如下：
 
 ## 重写简介
 
-Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 lighting / material shading、simulation / iterative state、postprocess / screen filter、audio / sound reactive。它还会采样 keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Dynamical Flame 是一个用非线性反馈场做出来的火焰动态系统。它没有真实粒子，也没有三维体渲染，而是在一张 RGBA buffer 里保存图像空间的位移场，通过邻域传播、高斯模糊、advection 和 reaction 迭代让场产生持续翻卷。最终画面只是把这个场当作折射/扰动坐标，去采样底图并映射成红橙火焰。
+
+它适合放进教学手册的“反馈模拟如何产生生命感运动”章节：同样是火焰，重点不是噪声叠加，而是状态场每帧被自己推进。
 
 ## 可复用技巧
 
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用一个 buffer 同时保存局部位移和速度，形成可被下一帧继续推进的状态场。
+- `advect()` 从上一帧读取状态并做 Gaussian 邻域混合，负责让扰动随场迁移。
+- `nl()`、`diagH()`、`diagV()` 把相邻向量差变成非线性传播项，使纹理出现火焰式卷曲和分叉。
+- 鼠标交互不直接画颜色，而是向动力系统注入局部位移，适合做可扰动火焰、熔岩、能量膜。
+- Image pass 的色彩工作相对轻：位移折射底图后，用红橙混合和 contrast/sigmoid 强化亮区。
 
-## 局限
+## 质量审计记录
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-lld3z8-Dynamical_Flame/thumbnail.jpg
+复查日期：2026-07-08
 
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 旧摘要把它写成太空/星云/天体效果，会干扰分类；当前按火焰反馈场处理。
+- `iChannel3` 是 keyboard，Space 用于 reset；没有 music、musicstream 或 mic 输入。
+- 这条更适合当作“图像空间反馈模拟”案例，不适合作为物理燃烧或真实流体求解案例。
 
 ## 二次复查记录
 

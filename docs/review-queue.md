@@ -7,14 +7,14 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 ## Summary
 
 - Shader records: 1000
-- Queued records: 210
+- Queued records: 207
 - P0: 0
 - P1: 0
-- P2: 210
+- P2: 207
 - Second-pass reviewed in corpus: 1000
 - Needs second-pass review in corpus: 0
-- Quality-audited in corpus: 81
-- Needs quality audit in queue: 196
+- Quality-audited in corpus: 84
+- Needs quality audit in queue: 193
 
 ## Priority Counts
 
@@ -22,35 +22,32 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 |---|---:|
 | P0 | 0 |
 | P1 | 0 |
-| P2 | 210 |
+| P2 | 207 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
 | top-200-audit | 165 |
-| complex-technique | 123 |
-| multi-pass-feedback | 63 |
+| complex-technique | 120 |
+| multi-pass-feedback | 60 |
 | media-runtime-audit | 36 |
 | preview-or-render-issue | 30 |
-| preview-capability-gap | 19 |
-| interaction-audit | 16 |
+| preview-capability-gap | 16 |
+| interaction-audit | 13 |
 | rights-risk-review | 5 |
 
 ## Review State Counts
 
 | Review State | Count |
 |---|---:|
-| needs-quality-audit | 196 |
+| needs-quality-audit | 193 |
 | quality-audited | 14 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Review State | Audit Categories | Reasons |
 |---|---:|---|---|---|---|---|
-| P2 | 30 | [3D Water Box<br>程序化水体或海面效果](../curation/deep-generated/shaders/dscfRf-3D_Water_Box.md) | dscfRf | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 30 | [Dynamical Flame<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/lld3z8-Dynamical_Flame.md) | lld3z8 | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 30 | [galaxy spirals: ellipmod +Perlin<br>噪声函数与程序纹理](../curation/deep-generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md) | Ms3czX | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [anime water splash FX<br>程序化水体或海面效果](../curation/deep-generated/shaders/wldcW2-anime_water_splash_FX.md) | wldcW2 | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 29 | [spilled<br>用反馈纹理做出的快速黏稠流体 shader](../curation/deep-generated/shaders/MsGSRd-spilled.md) | MsGSRd | quality-audited | preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_rotational_feedback_fluid_init_limited.<br>Preview capability is visual-only. |
 | P2 | 29 | [Meta CRT<br>把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...](../curation/deep-generated/shaders/4dlyWX-Meta_CRT.md) | 4dlyWX | quality-audited | preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_crt_screen_pipeline_preview_issue.<br>Preview capability is visual-only. |
@@ -128,4 +125,7 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 16 | [2D Clouds<br>轻量 2D 程序云 shader](../curation/deep-generated/shaders/4tdSWr-2D_Clouds.md) | 4tdSWr | needs-quality-audit | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 25).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 16 | [Very fast procedural ocean<br>追求速度的程序海面 shader](../curation/deep-generated/shaders/MdXyzX-Very_fast_procedural_ocean.md) | MdXyzX | needs-quality-audit | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 27).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 16 | [Sirenian Dawn<br>程序化外星黎明地形 shader](../curation/deep-generated/shaders/XsyGWV-Sirenian_Dawn.md) | XsyGWV | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 37).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| ... | ... | ... | ... | ... | ... | 130 more in JSON report |
+| P2 | 16 | [Warping - procedural 2<br>IQ 的 domain warping 教学型 shader](../curation/deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md) | lsl3RH | needs-quality-audit | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 41).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P2 | 16 | [Palettes<br>余弦调色板公式演示 shader](../curation/deep-generated/shaders/ll2GD3-Palettes.md) | ll2GD3 | needs-quality-audit | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 43).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P2 | 16 | [up in the cloud sea<br>分层插画云海 shader](../curation/deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md) | Ndc3zl | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 48).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| ... | ... | ... | ... | ... | ... | 127 more in JSON report |

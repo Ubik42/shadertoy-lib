@@ -5,211 +5,35 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 210,
+    "queued_count": 207,
     "p0": 0,
     "p1": 0,
-    "p2": 210,
+    "p2": 207,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 81,
-    "needs_quality_audit": 196
+    "quality_audited": 84,
+    "needs_quality_audit": 193
   },
   "counts_by_category": {
     "top-200-audit": 165,
-    "complex-technique": 123,
-    "multi-pass-feedback": 63,
+    "complex-technique": 120,
+    "multi-pass-feedback": 60,
     "media-runtime-audit": 36,
     "preview-or-render-issue": 30,
-    "preview-capability-gap": 19,
-    "interaction-audit": 16,
+    "preview-capability-gap": 16,
+    "interaction-audit": 13,
     "rights-risk-review": 5
   },
   "counts_by_priority": {
     "P0": 0,
     "P1": 0,
-    "P2": 210
+    "P2": 207
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 196,
+    "needs-quality-audit": 193,
     "quality-audited": 14
   },
   "queue": [
-    {
-      "id": "dscfRf",
-      "name": "3D Water Box",
-      "zh_subtitle": "程序化水体或海面效果",
-      "author": "michael0884",
-      "likes": 120,
-      "sequence": 917,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/dscfRf",
-      "document_path": "curation/deep-generated/shaders/dscfRf-3D_Water_Box.md",
-      "local_folder": "assets/love-top-1000/000120-dscfRf-3D_Water_Box",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 6,
-        "cubemap": 1,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "lld3z8",
-      "name": "Dynamical Flame",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "cornusammonis",
-      "likes": 116,
-      "sequence": 958,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lld3z8",
-      "document_path": "curation/deep-generated/shaders/lld3z8-Dynamical_Flame.md",
-      "local_folder": "assets/love-top-1000/000116-lld3z8-Dynamical_Flame",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "Ms3czX",
-      "name": "galaxy spirals: ellipmod +Perlin",
-      "zh_subtitle": "噪声函数与程序纹理",
-      "author": "FabriceNeyret2",
-      "likes": 116,
-      "sequence": 965,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Ms3czX",
-      "document_path": "curation/deep-generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md",
-      "local_folder": "assets/love-top-1000/000116-Ms3czX-galaxy_spirals_ellipmod_Perlin",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "wldcW2",
       "name": "anime water splash FX",

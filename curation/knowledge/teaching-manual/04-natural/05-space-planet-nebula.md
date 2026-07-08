@@ -68,14 +68,14 @@
 |---|---:|
 | 技术实现/渲染与材质/体积渲染 | 34 |
 | 技术实现/几何生成/SDF_Raymarching | 33 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 31 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 32 |
 | 技术实现/运行能力/可完整预览 | 31 |
 | 技术实现/运行能力/依赖外部媒体 | 27 |
 | 技术实现/音视频与输入/纹理采样 | 22 |
 | 技术实现/后处理/Bloom_Glow | 20 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 19 |
-| 技术实现/程序信号/fBM_多层噪声 | 17 |
-| 技术实现/程序信号/Hash_随机 | 17 |
+| 技术实现/程序信号/fBM_多层噪声 | 16 |
+| 技术实现/程序信号/Hash_随机 | 16 |
 | 技术实现/状态与模拟/多 Pass 管线 | 13 |
 | 技术实现/后处理/色调映射 | 12 |
 
@@ -85,7 +85,7 @@
 
 ### 云、雾、烟与体积积分（8）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -93,19 +93,19 @@
 | #158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader | 4 | 核心 | 微型星球可以用“球体半径 + 高度噪声”替代平面高度场。；云层适合限定在球体外部的高度带里，而不是直接贴图到地表。；clouds_march 和 clouds_shadow_ma… |
 | #199 Dusty nebula 4 / 体积星云 shader | 4 | 核心 | 星云丝状结构可以由旋转 sin/cos 噪声叠加得到，不一定要昂贵 hash noise。；用球体相交限制体积采样范围，能减少无效步进。；密度和半径共同决定颜色，可以形成中心亮、… |
 | #289 Star Nursery / 基于 IQ Clouds 的星云育星区 shader | 4 | 核心 | 云体积算法可以通过调色和星点后期转成星云视觉。；pow(abs(target-noise), high) 能从连续噪声中提取稀疏亮点。；体积 march 的 alpha earl… |
-| #697 Type 2 Supernova / 太空、星云或天体视觉效果 | 4 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。；用上一帧… |
+| #697 Type 2 Supernova / 单 pass 超新星残骸体积渲染 | 4 | 核心 | 先用包围球裁剪 raymarch 范围，是体积爆炸/星云类 shader 的基础优化。；Spiral noise 适合制造丝状、卷曲、放射性的星云尘埃结构。；半径与密度一起调色，… |
 | #931 Aurora Explorer [re] / 交互式体积分形探索 shader | 4 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 保存相机位置、速度、旋转和鼠标状态，搭出 sha… |
 
 ### Hash、随机、噪声与 fBM（6）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/程序信号/fBM_多层噪声、技术实现/运行能力/可完整预览。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #831 Space Orb / 2D 风格化行星 renderer | 4 | 核心 | 对行星贴图做 posterize/floor，可以快速得到 toon 地貌。；云层和云影用同一噪声的偏移采样，能低成本制造厚度感。；2D sphere coordinate ma… |
 | #234 Pegasus Galaxy / 4k intro 风格的银河生成 shader | 4 | 核心 | 星点可以用噪声的高次幂阈值化生成，越高次越稀疏锐利。；银河盘适合分为背景星云、盘面尘埃、核心高光和细星点多层叠加。；用不同频率的 fbm 控制大云雾和小颗粒，能避免单尺度噪声感。… |
 | #373 Stars and galaxy / CC0 的程序星空与银河背景 shader | 3 | 核心 | 球面坐标适合做全天空星图、圆顶投影和行星边缘。；hash 星点与 fbm 星云分层，可以同时表现清晰恒星和弥散星尘。；黑体/HSV/ACES 组合能让高亮星体不过度死白。；经纬网… |
-| #965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理 | 3 | 核心 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把外部纹理/音频/视频… |
+| #965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader | 3 | 核心 | 用椭圆二次型 dot(V,V) 判断像素到某一层椭圆壳的距离。；用 smoothstep(e, 0., abs(sqrt(d)-l)) 把亮度集中在壳边附近，形成银河旋臂的窄带结… |
 | #61 Main Sequence Star / 音乐响应的程序化恒星 | 3 | 核心 | 用极坐标噪声制作火球、星云、能量盾等圆形发光体。；用音频频段驱动半径和噪声强度，可以很低成本获得“活着”的感觉。；圆盘内部的纹理加径向遮罩，比直接画纯色圆更容易读成球面。 |
 | #935 in space / 极坐标线场与行星地平线合成的太空图形 shader | 2 | 核心 | 极坐标是构造轨道、雷达、星环和科幻 UI 线条的核心工具。；对高频 sine 线条使用 fwidth 可以显著减少闪烁。；多层 pow(hori,n) 能构造锐边 + 宽光晕的地… |
 
@@ -250,7 +250,7 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#527 Cartoon Galaxy / 可调参数的体积卡通星系、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理
+#527 Cartoon Galaxy / 可调参数的体积卡通星系、#697 Type 2 Supernova / 单 pass 超新星残骸体积渲染、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader
 
 **边界与注意**
 
@@ -288,7 +288,7 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **对照阅读**
 
-#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#831 Space Orb / 2D 风格化行星 renderer、#685 No Man's Starfield / 程序化星图飞行 shader、#365 Jupiter and Io / billboard 行星渲染示例
+#965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader、#831 Space Orb / 2D 风格化行星 renderer、#685 No Man's Starfield / 程序化星图飞行 shader、#365 Jupiter and Io / billboard 行星渲染示例
 
 **边界与注意**
 
@@ -326,7 +326,7 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **对照阅读**
 
-#199 Dusty nebula 4 / 体积星云 shader、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer
+#199 Dusty nebula 4 / 体积星云 shader、#697 Type 2 Supernova / 单 pass 超新星残骸体积渲染、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer
 
 **边界与注意**
 
@@ -364,7 +364,7 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **对照阅读**
 
-#86 Tiny Planet: Earth / 小型地球隐式表面渲染器、#289 Star Nursery / 基于 IQ Clouds 的星云育星区 shader、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理
+#86 Tiny Planet: Earth / 小型地球隐式表面渲染器、#289 Star Nursery / 基于 IQ Clouds 的星云育星区 shader、#965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader、#527 Cartoon Galaxy / 可调参数的体积卡通星系
 
 **边界与注意**
 
@@ -402,7 +402,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 
 **对照阅读**
 
-#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#749 Protoplanet / 程序 crater 行星、#365 Jupiter and Io / billboard 行星渲染示例
+#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader、#749 Protoplanet / 程序 crater 行星、#365 Jupiter and Io / billboard 行星渲染示例
 
 **边界与注意**
 
@@ -516,7 +516,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader
+#831 Space Orb / 2D 风格化行星 renderer、#697 Type 2 Supernova / 单 pass 超新星残骸体积渲染、#965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader、#158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader
 
 **边界与注意**
 
@@ -554,7 +554,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#113 Supernova remnant / 超新星残骸体积云渲染器、#929 BlackHole / 朴素黑洞引力弯曲 shader
+#697 Type 2 Supernova / 单 pass 超新星残骸体积渲染、#831 Space Orb / 2D 风格化行星 renderer、#113 Supernova remnant / 超新星残骸体积云渲染器、#929 BlackHole / 朴素黑洞引力弯曲 shader
 
 **边界与注意**
 
@@ -592,7 +592,7 @@ SpiralNoiseC 是主要噪声来源：它反复叠加旋转后的 sin/cos 波，�
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#113 Supernova remnant / 超新星残骸体积云渲染器、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#831 Space Orb / 2D 风格化行星 renderer
+#697 Type 2 Supernova / 单 pass 超新星残骸体积渲染、#113 Supernova remnant / 超新星残骸体积云渲染器、#965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader、#831 Space Orb / 2D 风格化行星 renderer
 
 **边界与注意**
 
@@ -630,7 +630,7 @@ SpiralNoiseC 是主要噪声来源：它反复叠加旋转后的 sin/cos 波，�
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer、#113 Supernova remnant / 超新星残骸体积云渲染器、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理
+#697 Type 2 Supernova / 单 pass 超新星残骸体积渲染、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer、#113 Supernova remnant / 超新星残骸体积云渲染器、#965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader
 
 **边界与注意**
 
@@ -668,7 +668,7 @@ SpiralNoiseC 是主要噪声来源：它反复叠加旋转后的 sin/cos 波，�
 
 **对照阅读**
 
-#749 Protoplanet / 程序 crater 行星、#685 No Man's Starfield / 程序化星图飞行 shader、#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理
+#749 Protoplanet / 程序 crater 行星、#685 No Man's Starfield / 程序化星图飞行 shader、#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader
 
 **边界与注意**
 
@@ -780,7 +780,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 
 **对照阅读**
 
-#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer
+#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader、#831 Space Orb / 2D 风格化行星 renderer、#697 Type 2 Supernova / 单 pass 超新星残骸体积渲染
 
 **边界与注意**
 
@@ -854,7 +854,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 
 **对照阅读**
 
-#831 Space Orb / 2D 风格化行星 renderer、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#113 Supernova remnant / 超新星残骸体积云渲染器、#853 Starship_reentry / 屏幕空间高速光轨 shader
+#831 Space Orb / 2D 风格化行星 renderer、#697 Type 2 Supernova / 单 pass 超新星残骸体积渲染、#113 Supernova remnant / 超新星残骸体积云渲染器、#853 Starship_reentry / 屏幕空间高速光轨 shader
 
 **边界与注意**
 
@@ -862,27 +862,27 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 - 高亮主要靠直接叠加，缺少独立 bloom pass。
 - 背景空间与前景恒星共享风格化噪声，复用到真实天文场景时需要重新调色。
 
-### #697 Type 2 Supernova / 太空、星云或天体视觉效果
+### #697 Type 2 Supernova / 单 pass 超新星残骸体积渲染
 
 - 原站：https://www.shadertoy.com/view/lsyXDK
 - 深读：[doc](../../../deep-generated/shaders/lsyXDK-Type_2_Supernova.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、纹理采样、Bloom_Glow、色调映射
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_type2_supernova_volumetric_remnant）
+- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、键盘、纹理采样、Bloom_Glow
 - Pass/Input：pass image 1；input texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它还会采样 keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Type 2 Supernova 是一个单 pass 超新星残骸体积渲染。它用球形边界限制 raymarch 范围，在包围球内部用噪声、fBM 和 spiral noise 生成爆炸密度，再沿射线累积发光、吸收、尘埃边缘和 filmic tone mapping，形成橙红色超新星/星云 remnant。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：255 - GLSL 字节数：7436 - 主要函数名：RaySphereIntersect, Sphere, SpiralNoiseC, ToneMapFilmicALU, VolumetricExplosion, computeColor, fbm, mainImage, map, noise - bufferReads: 0 - textureSamples: 5 - loops: 2 - noiseMentions: 15 - raymarchMentions: 1 - sdfMentions: 2 - lightingMentions: 1 - derivativeMentions: 0 Pass …
+这是单 Image pass 的体积爆炸 shader。RaySphereIntersect 先求相机射线与爆炸包围球的 near/far，让主循环只在球体内部采样，避免无效步进。VolumetricExplosion 把球形距离、纹理噪声、fbm 和 SpiralNoiseC 混合成带丝状涡旋的密度场，map() 再随时间缩放爆炸结构。 主循环沿射线累积密度、发光和吸收。computeColor() 根据密度与半径把内核、外壳和尘埃层染成黄白到橙红的渐变；iChannel0 参与基础噪声，iChannel2 扰动碎片/尘埃边缘。末尾叠加星空噪声，用 ToneMapFilmicALU 做 filmic tone mapping。iChannel1 是 keyboard，1/2/3 会改变视角/状态强度。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 2:texture /media/a/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png<br>0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png<br>1:keyboard /presets/tex00.jpg | 0:4dfGRr |
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+先用包围球裁剪 raymarch 范围，是体积爆炸/星云类 shader 的基础优化。；Spiral noise 适合制造丝状、卷曲、放射性的星云尘埃结构。；半径与密度一起调色，可以让中心白热、外层橙红、暗部尘埃同时成立。；单 pass 体积效果也能保留键盘预设，用少量状态切换不同镜头/强度。
 
 **学习动作**
 
@@ -892,13 +892,13 @@ Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#113 Supernova remnant / 超新星残骸体积云渲染器、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器
+#113 Supernova remnant / 超新星残骸体积云渲染器、#831 Space Orb / 2D 风格化行星 renderer、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer、#199 Dusty nebula 4 / 体积星云 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000143-lsyXDK-Type_2_Supernova/thumbnail.jpg
+- 当前缺本地 render sample，视觉证据来自缩略图和源码；后续应补默认帧和键盘状态样张。
+- 这是经验式体积爆炸，不是物理超新星模拟；密度、颜色和发光都以视觉控制为主。
+- 依赖两张噪声/扰动纹理，移植时需要替换对应随机纹理输入。
 
 ### #831 Space Orb / 2D 风格化行星 renderer
 
@@ -930,7 +930,7 @@ Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#749 Protoplanet / 程序 crater 行星、#685 No Man's Starfield / 程序化星图飞行 shader
+#965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader、#749 Protoplanet / 程序 crater 行星、#685 No Man's Starfield / 程序化星图飞行 shader、#697 Type 2 Supernova / 单 pass 超新星残骸体积渲染
 
 **边界与注意**
 
@@ -968,7 +968,7 @@ Aurora Explorer [re] 是一个交互式体积分形探索 shader。Buffer A 保�
 
 **对照阅读**
 
-#527 Cartoon Galaxy / 可调参数的体积卡通星系、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer
+#527 Cartoon Galaxy / 可调参数的体积卡通星系、#965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader、#831 Space Orb / 2D 风格化行星 renderer、#240 Kerr Newman Black Hole / 以 Kerr-Newman 时空为核心的实时黑洞渲染器
 
 **边界与注意**
 
@@ -1006,7 +1006,7 @@ Aurora Explorer [re] 是一个交互式体积分形探索 shader。Buffer A 保�
 
 **对照阅读**
 
-#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#916 Night's Backbone / 纯程序化银河生成样本、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理
+#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#916 Night's Backbone / 纯程序化银河生成样本、#965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader、#158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader
 
 **边界与注意**
 
@@ -1081,7 +1081,7 @@ Aurora Explorer [re] 是一个交互式体积分形探索 shader。Buffer A 保�
 
 **对照阅读**
 
-#831 Space Orb / 2D 风格化行星 renderer、#240 Kerr Newman Black Hole / 以 Kerr-Newman 时空为核心的实时黑洞渲染器、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#59 Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader
+#831 Space Orb / 2D 风格化行星 renderer、#240 Kerr Newman Black Hole / 以 Kerr-Newman 时空为核心的实时黑洞渲染器、#59 Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader、#685 No Man's Starfield / 程序化星图飞行 shader
 
 **边界与注意**
 
@@ -1118,7 +1118,7 @@ Aurora Explorer [re] 是一个交互式体积分形探索 shader。Buffer A 保�
 
 **对照阅读**
 
-#831 Space Orb / 2D 风格化行星 renderer、#113 Supernova remnant / 超新星残骸体积云渲染器、#81 galaxy3 / 二维程序化旋涡星系、#935 in space / 极坐标线场与行星地平线合成的太空图形 shader
+#697 Type 2 Supernova / 单 pass 超新星残骸体积渲染、#831 Space Orb / 2D 风格化行星 renderer、#113 Supernova remnant / 超新星残骸体积云渲染器、#81 galaxy3 / 二维程序化旋涡星系
 
 **边界与注意**
 
@@ -1156,7 +1156,7 @@ Aurora Explorer [re] 是一个交互式体积分形探索 shader。Buffer A 保�
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#113 Supernova remnant / 超新星残骸体积云渲染器、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#929 BlackHole / 朴素黑洞引力弯曲 shader
+#697 Type 2 Supernova / 单 pass 超新星残骸体积渲染、#113 Supernova remnant / 超新星残骸体积云渲染器、#965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader、#929 BlackHole / 朴素黑洞引力弯曲 shader
 
 **边界与注意**
 
@@ -1194,7 +1194,7 @@ Aurora Explorer [re] 是一个交互式体积分形探索 shader。Buffer A 保�
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#199 Dusty nebula 4 / 体积星云 shader、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理
+#697 Type 2 Supernova / 单 pass 超新星残骸体积渲染、#199 Dusty nebula 4 / 体积星云 shader、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer、#965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader
 
 **边界与注意**
 
@@ -1232,7 +1232,7 @@ code-golf 场景常把“噪声 + gyroid + 反比分母”压成一行来生成�
 
 **对照阅读**
 
-#527 Cartoon Galaxy / 可调参数的体积卡通星系、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#100 Interstellar / 高效的星场穿越效果
+#527 Cartoon Galaxy / 可调参数的体积卡通星系、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader、#100 Interstellar / 高效的星场穿越效果
 
 **边界与注意**
 
@@ -1240,27 +1240,27 @@ code-golf 场景常把“噪声 + gyroid + 反比分母”压成一行来生成�
 - 代码高尔夫写法可读性低，很多构造依赖 GLSL 构造器和隐式类型细节。
 - 画面强依赖外部 3D volume 噪声，不能仅靠源码完整复现。
 
-### #965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理
+### #965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader
 
 - 原站：https://www.shadertoy.com/view/Ms3czX
 - 深读：[doc](../../../deep-generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、纹理采样、fBM_多层噪声
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_galaxy_spiral_elliptic_density）
+- 技术标签：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、纹理采样、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
 
-galaxy spirals: ellipmod +Perlin 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 procedural noise / fbm、volumetric rendering、temporal feedback / accumulation、simulation / iterative state。它还会采样 keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+galaxy spirals: ellipmod +Perlin 用“倾斜椭圆边界 + 噪声调制”生成星系旋臂。它的核心想法很教学化：把星系亮带理解成一组缩放、旋转、变形的椭圆壳，每一层在自己的局部坐标里采样噪声，噪声再扰动密度和亮度。最终通过指数映射把密度累积变成柔和星系图案。 这条适合放在“解析几何生成自然图案”的章节里，作为不依赖 raymarch、粒子或三维模拟也能生成宇宙尺度图像的例子。
 
 **做法拆解**
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；texture-sampling: texture / media sampling。 - GLSL 行数：86 - GLSL 字节数：3135 - 主要函数名：T, mainImage, t - bufferReads: 3 - textureSamples: 1 - loops: 1 - noiseMentions: 7 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png<br>3:buffer /media/previz/buffer00.pn…
+代码结构是轻量 keyboard-state buffer + image，复杂度为 medium。Buffer A 只保存两个 UI 模式值，Image pass 才是真正的星系生成逻辑：逐层构造椭圆壳，沿椭圆局部坐标读取噪声纹理，用 smoothstep() 和指数衰减形成柔和的旋臂密度。 - GLSL 行数：86 - GLSL 字节数：3135 - 主要函数名：T, mainImage, t - bufferReads: 3 - textureSamples: 1 - loops: 1 - noiseMentions: 7 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png<br>3:buffer /media/previz/buffer00.png | 0:4dfGRr | | Buffer A | buffer | buffer_a.glsl | 3:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把外部纹理/音频/视频等输入当作可替换资源层。
+用椭圆二次型 dot(V,V) 判断像素到某一层椭圆壳的距离。；用 smoothstep(e, 0., abs(sqrt(d)-l)) 把亮度集中在壳边附近，形成银河旋臂的窄带结构。；在椭圆局部坐标中读取外部噪声纹理，让旋臂有碎裂和颗粒感。；用乘法噪声强化局部结构，用加法噪声得到更平滑的密度变化。；Buffer A 只保存键盘模式：Space 切换四种纹理解释方式，M 键切换 additive / multiplicative noise。
 
 **学习动作**
 
@@ -1271,12 +1271,6 @@ galaxy spirals: ellipmod +Perlin 是一个程序化水体或海面效果。代�
 **对照阅读**
 
 #831 Space Orb / 2D 风格化行星 renderer、#527 Cartoon Galaxy / 可调参数的体积卡通星系、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#749 Protoplanet / 程序 crater 行星
-
-**边界与注意**
-
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-Ms3czX-galaxy_spirals_ellipmod_Perlin/thumbnail.jpg
 
 ### #31 [NV15] Space Curvature / 空间弯曲主题的科幻 shader
 
@@ -1346,7 +1340,7 @@ Image pass 加一个 Sound pass。Image 里有两套求交：球体用解析 shp
 
 **对照阅读**
 
-#831 Space Orb / 2D 风格化行星 renderer、#199 Dusty nebula 4 / 体积星云 shader、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#373 Stars and galaxy / CC0 的程序星空与银河背景 shader
+#831 Space Orb / 2D 风格化行星 renderer、#199 Dusty nebula 4 / 体积星云 shader、#697 Type 2 Supernova / 单 pass 超新星残骸体积渲染、#373 Stars and galaxy / CC0 的程序星空与银河背景 shader
 
 **边界与注意**
 
@@ -1498,7 +1492,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#685 No Man's Starfield / 程序化星图飞行 shader
+#697 Type 2 Supernova / 单 pass 超新星残骸体积渲染、#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader、#685 No Man's Starfield / 程序化星图飞行 shader
 
 **边界与注意**
 
@@ -1574,7 +1568,7 @@ Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer、#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer
+#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer、#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#697 Type 2 Supernova / 单 pass 超新星残骸体积渲染、#831 Space Orb / 2D 风格化行星 renderer
 
 **边界与注意**
 

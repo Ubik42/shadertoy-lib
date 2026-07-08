@@ -8,25 +8,23 @@ source_url: https://www.shadertoy.com/view/dscfRf
 local_folder: assets/love-top-1000/000120-dscfRf-3D_Water_Box
 thumbnail: assets/love-top-1000/000120-dscfRf-3D_Water_Box/thumbnail.jpg
 render_sample:
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_sph_water_box_refraction
 draft_source: curation/generated/shaders/dscfRf-3D_Water_Box.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：3D Water Box 主要归入 water-ocean: 水体 / 海面；geometry-sdf-demo: 程序几何 / SDF 示例；fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+这是一个透明水箱中的 3D 粒子/SPH 液体模拟。画面主体不是普通海面，而是一个可见边界的玻璃水箱：蓝色液体粒子被聚合成连续水面，背景 cubemap 通过反射和折射进入水体，形成有厚度的透明液体观感。
 
 原始标签包括：particle, sph。
 
-原始描述线索：Tried to actually finalize the render somewhat, and use proper SPH kernels. Turns out gaussian wins in terms of smoothness, oh well.
+原始描述线索：作者强调尝试使用 proper SPH kernels，并比较 Gaussian kernel 与 Poly6 kernel 的平滑度。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+学习分类建议：主视觉归入“自然与环境 / 水体 / 水箱与液体体积”，技术重点归入“流体粒子模拟 / SPH / 多 pass 状态更新 / 折射材质”。
 
 ## 代码理解
 
-代码结构初判为 multi-buffer renderer，复杂度为 high。
-
-主要技术归类为：sdf-distance-field: SDF / distance field；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+代码结构是高复杂度 multi-buffer 3D 粒子流体：Common 定义粒子数据结构和 SPH 核函数，三个 buffer 负责粒子迁移、密度计算、受力积分，Image pass 再把粒子密度追踪成透明水体。
 
 - GLSL 行数：955
 - GLSL 字节数：24260
@@ -53,27 +51,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-3D Water Box 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / material shading、temporal feedback / accumulation。它还会采样 cubemap、keyboard 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+3D Water Box 是一个 3D SPH 水箱流体模拟。它最有价值的地方不是单纯画出蓝色水面，而是展示了如何在二维贴图里编码三维网格、每格压缩多个粒子、分阶段计算密度和受力，再在最终 pass 中用密度追踪、法线估计、反射折射和吸收衰减把模拟结果渲染成透明水体。
+
+这类 shader 适合放在教学手册的“GPU 状态模拟”和“透明液体材质”交叉章节里：前半部分学习 SPH 数据结构与状态迭代，后半部分学习体密度如何变成可见的折射表面。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用 `dim3from2` / `dim2from3` 把 3D 体素网格铺到 2D buffer，适合 Shadertoy 里没有 3D storage texture 时保存体数据。
+- 用 `packParticles` / `unpackParticles` 在一个 texel 里编码两个粒子的局部位置、速度和质量，减少粒子状态贴图数量。
+- 用 Buffer A 做粒子搬运和聚类，Buffer B 做密度，Buffer C 做压力、黏性、表面张力、边界力和积分，把 SPH 拆成可维护的阶段。
+- 渲染时先用 `iBox` 限定水箱体积，再用 `TraceCells` / `TraceDensity` 查找液体密度，用 `ParticleGradient` 与 `calcNormal` 得到折射法线。
+- 透明水体不是只调 alpha，而是要组合 cubemap 反射、折射路径、液体密度和 Beer-like 衰减。
 
-## 局限
+## 质量审计记录
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000120-dscfRf-3D_Water_Box/thumbnail.jpg
-- large shader; manual follow-up recommended
+复查日期：2026-07-08
 
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 缩略图与源码一致：它是水箱/液体体积，不是开放海面。
+- 自动技术标签里的 volumetric / SDF 只能作为渲染辅助理解，主线应是 SPH 粒子流体。
+- 该 shader 没有音频输入；keyboard 只用于控制 emitter、void 和扰动。
+- 文档可作为“复杂多 pass 状态模拟”的重点案例，后续教学书中应配合源码片段拆解。
 
 ## 二次复查记录
 
