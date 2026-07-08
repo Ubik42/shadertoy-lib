@@ -66,7 +66,7 @@
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/音视频与输入/音乐 FFT | 28 |
+| 技术实现/音视频与输入/音乐 FFT | 26 |
 | 技术实现/运行能力/依赖音频 | 26 |
 | 技术实现/运行能力/依赖外部媒体 | 22 |
 | 技术实现/运行能力/可完整预览 | 20 |
@@ -110,7 +110,7 @@
 
 ### 空间重复、镜像、折叠与分形距离估计（4）
 
-合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/程序信号/分形_空间折叠、技术实现/音视频与输入/音乐 FFT、技术实现/后处理/Bloom_Glow。 本章目标仍然是：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
+合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/程序信号/分形_空间折叠、技术实现/后处理/Bloom_Glow、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -179,7 +179,7 @@
 
 **对照阅读**
 
-#884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader、#973 Audio Eclipse / 最小化的音频日食可视化、#993 Fractal Audio 01 / 麦克风驱动的三次 Julia 分形、#760 Music - Always With Me / Music - Always With Me 的价值在两个方向
+#884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader、#973 Audio Eclipse / 最小化的音频日食可视化、#760 Music - Always With Me / Music - Always With Me 的价值在两个方向、#129 sound - acid jam / 完整的 Shadertoy Sound pass acid t...
 
 **边界与注意**
 
@@ -839,7 +839,7 @@ TunnelCenter(z) 用正弦函数让隧道中心随 z 摆动，GetAngle 把角度�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 案例，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc0）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、音乐 FFT、Bloom_Glow、分形_空间折叠、法线_阴影_AO
+- 技术标签：空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、Bloom_Glow、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -938,7 +938,7 @@ Star + StarLayer + Hash21 是构建程序星空的基础三件套。；万花筒
 
 **对照阅读**
 
-#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#405 4D Beats / 音频同步的 4D 网格发光 shader
+#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#405 4D Beats / 音频同步的 4D 网格发光 shader、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader
 
 **边界与注意**
 
@@ -1143,7 +1143,7 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mic_julia_audio_reactive_deep）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、麦克风_摄像头、音乐 FFT、纹理采样、分形_空间折叠、可完整预览、依赖外部媒体
+- 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、麦克风_摄像头、纹理采样、分形_空间折叠、可完整预览、依赖外部媒体、依赖摄像头_麦克风权限
 - Pass/Input：pass image 1；input mic 1；预览 完整可预览
 
 **为什么读它**

@@ -71,7 +71,7 @@
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 29 |
 | 技术实现/运行能力/依赖外部媒体 | 28 |
 | 技术实现/运行能力/可完整预览 | 26 |
-| 技术实现/音视频与输入/纹理采样 | 24 |
+| 技术实现/音视频与输入/纹理采样 | 25 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 19 |
 | 技术实现/后处理/Bloom_Glow | 18 |
 | 技术实现/程序信号/fBM_多层噪声 | 16 |
@@ -516,7 +516,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#814 Orbital Flights / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#931 Aurora Explorer [re] / 太空、星云或天体视觉效果
+#814 Orbital Flights / 太空、星云或天体视觉效果、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#931 Aurora Explorer [re] / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -630,7 +630,7 @@ SpiralNoiseC 是主要噪声来源：它反复叠加旋转后的 sin/cos 波，�
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#113 Supernova remnant / 超新星残骸体积云渲染器、#916 Night's Backbone / 纯程序化银河生成样本、#199 Dusty nebula 4 / 体积星云 shader
+#697 Type 2 Supernova / 太空、星云或天体视觉效果、#916 Night's Backbone / 纯程序化银河生成样本、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer、#113 Supernova remnant / 超新星残骸体积云渲染器
 
 **边界与注意**
 
@@ -869,7 +869,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、麦克风_摄像头、音乐 FFT、Bloom_Glow
+- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、麦克风_摄像头、纹理采样、Bloom_Glow
 - Pass/Input：pass image 1；input texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -892,7 +892,7 @@ Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#814 Orbital Flights / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器、#113 Supernova remnant / 超新星残骸体积云渲染器
+#814 Orbital Flights / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器
 
 **边界与注意**
 
@@ -1043,7 +1043,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 
 **对照阅读**
 
-#289 Star Nursery / 基于 IQ Clouds 的星云育星区 shader、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#113 Supernova remnant / 超新星残骸体积云渲染器、#81 galaxy3 / 二维程序化旋涡星系
+#289 Star Nursery / 基于 IQ Clouds 的星云育星区 shader、#916 Night's Backbone / 纯程序化银河生成样本、#685 No Man's Starfield / 程序化星图飞行 shader、#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader
 
 **边界与注意**
 
@@ -1247,7 +1247,7 @@ code-golf 场景常把“噪声 + gyroid + 反比分母”压成一行来生成�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、音乐 FFT、纹理采样
+- 技术标签：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、纹理采样、视频输入
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
@@ -1308,7 +1308,7 @@ Image pass 加一个 Sound pass。Image 里有两套求交：球体用解析 shp
 
 **对照阅读**
 
-#821 Kepler 256o / 解析球体行星渲染样本、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器、#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#572 Dying Universe / 解析星点和反射地面的宇宙粒子 shader
+#821 Kepler 256o / 解析球体行星渲染样本、#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#929 BlackHole / 朴素黑洞引力弯曲 shader、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器
 
 **边界与注意**
 
@@ -1346,7 +1346,7 @@ Image pass 加一个 Sound pass。Image 里有两套求交：球体用解析 shp
 
 **对照阅读**
 
-#199 Dusty nebula 4 / 体积星云 shader、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#373 Stars and galaxy / CC0 的程序星空与银河背景 shader
+#831 Space Orb / 2D 风格化行星 renderer、#373 Stars and galaxy / CC0 的程序星空与银河背景 shader、#916 Night's Backbone / 纯程序化银河生成样本、#685 No Man's Starfield / 程序化星图飞行 shader
 
 **边界与注意**
 
@@ -1361,7 +1361,7 @@ Image pass 加一个 Sound pass。Image 里有两套求交：球体用解析 shp
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fractal_galaxy_energy_accumulation）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制、音乐 FFT、分形_空间折叠、体积渲染、依赖音频、依赖外部媒体、缺失媒体资源
+- 技术标签：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制、分形_空间折叠、体积渲染、依赖外部媒体、缺失媒体资源、多 Pass 管线、时间累积
 - Pass/Input：pass buffer 1，image 1；input musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -1384,7 +1384,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 
 **对照阅读**
 
-#38 Simplicity Galaxy / 音乐响应的分形星云 shader、#733 Warp Speed 2 / 太空、星云或天体视觉效果、#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#916 Night's Backbone / 纯程序化银河生成样本
+#38 Simplicity Galaxy / 音乐响应的分形星云 shader、#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#733 Warp Speed 2 / 太空、星云或天体视觉效果、#916 Night's Backbone / 纯程序化银河生成样本
 
 **边界与注意**
 
@@ -1422,7 +1422,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 
 **对照阅读**
 
-#733 Warp Speed 2 / 太空、星云或天体视觉效果、#371 [NV15] Impact / 包含自生成音频的行星撞击短片、#31 [NV15] Space Curvature / 空间弯曲主题的科幻 shader、#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader
+#733 Warp Speed 2 / 太空、星云或天体视觉效果、#371 [NV15] Impact / 包含自生成音频的行星撞击短片、#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#31 [NV15] Space Curvature / 空间弯曲主题的科幻 shader
 
 **边界与注意**
 
@@ -1460,7 +1460,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 
 **对照阅读**
 
-#199 Dusty nebula 4 / 体积星云 shader、#371 [NV15] Impact / 包含自生成音频的行星撞击短片、#749 Protoplanet / 程序 crater 行星、#916 Night's Backbone / 纯程序化银河生成样本
+#371 [NV15] Impact / 包含自生成音频的行星撞击短片、#749 Protoplanet / 程序 crater 行星、#916 Night's Backbone / 纯程序化银河生成样本、#685 No Man's Starfield / 程序化星图飞行 shader
 
 **边界与注意**
 
@@ -1536,7 +1536,7 @@ Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#160 Galaxy of Universes / 极简的分形星系 shader、#572 Dying Universe / 解析星点和反射地面的宇宙粒子 shader、#371 [NV15] Impact / 包含自生成音频的行星撞击短片、#100 Interstellar / 高效的星场穿越效果
+#160 Galaxy of Universes / 极简的分形星系 shader、#371 [NV15] Impact / 包含自生成音频的行星撞击短片、#100 Interstellar / 高效的星场穿越效果、#61 Main Sequence Star / 音乐响应的程序化恒星
 
 **边界与注意**
 

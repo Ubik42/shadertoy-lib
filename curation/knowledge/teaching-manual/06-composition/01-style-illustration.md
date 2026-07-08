@@ -73,11 +73,11 @@
 | 技术实现/运行能力/依赖外部媒体 | 17 |
 | 技术实现/渲染与材质/法线_阴影_AO | 16 |
 | 技术实现/音视频与输入/纹理采样 | 15 |
-| 技术实现/音视频与输入/音乐 FFT | 12 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 12 |
 | 技术实现/几何生成/2D SDF 图形 | 11 |
 | 技术实现/音视频与输入/鼠标 | 11 |
-| 技术实现/运行能力/依赖音频 | 11 |
+| 技术实现/渲染与材质/体积渲染 | 10 |
+| 技术实现/运行能力/依赖音频 | 9 |
 
 ## 技术簇与合并阅读
 
@@ -292,7 +292,7 @@ Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audi
 
 **对照阅读**
 
-#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#217 Power (Chainsaw Man) / 用 2D SDF 分层绘制的 Power 角色肖像 shader、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader
+#217 Power (Chainsaw Man) / 用 2D SDF 分层绘制的 Power 角色肖像 shader、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader
 
 **边界与注意**
 
@@ -330,7 +330,7 @@ Common pass 提供了一套 2D SDF 插画工具箱，包括圆、盒、线段、
 
 **对照阅读**
 
-#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader
+#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader
 
 **边界与注意**
 
@@ -368,7 +368,7 @@ Common pass 提供了一套 2D SDF 插画工具箱，包括圆、盒、线段、
 
 **对照阅读**
 
-#780 deadly_halftones / 以程序几何为核心的三维 shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
+#780 deadly_halftones / 以程序几何为核心的三维 shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader
 
 **边界与注意**
 
@@ -406,7 +406,7 @@ Buffer A 负责完整绘制，Image 只是输出。noise、fbm 和 fbm2 生成�
 
 **对照阅读**
 
-#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo
+#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#40 Coastal Landscape / 完全程序绘制的梵高风海岸景观 shader
 
 **边界与注意**
 
@@ -444,7 +444,7 @@ Buffer A 负责完整绘制，Image 只是输出。noise、fbm 和 fbm2 生成�
 
 **对照阅读**
 
-#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#499 Toon Cloud / 纯 2D 卡通云 shader、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader
+#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#499 Toon Cloud / 纯 2D 卡通云 shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#465 Painting with Code Demo / 纯 2D 程序绘画 demo
 
 **边界与注意**
 
@@ -596,7 +596,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -610,7 +610,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc0）
-- 技术标签：火焰、极光、闪电、等离子与能量线、地形、山谷、沙漠与自然场景、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、曲线_线段距离、SDF_Raymarching、2D SDF 图形、音乐 FFT
+- 技术标签：火焰、极光、闪电、等离子与能量线、地形、山谷、沙漠与自然场景、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、曲线_线段距离、SDF_Raymarching、2D SDF 图形、Bloom_Glow
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -633,7 +633,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader
 
 **边界与注意**
 
@@ -746,7 +746,7 @@ deadly_halftones 是一个以程序几何为核心的三维 shader。代码结�
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader、#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例
 
 **边界与注意**
 
@@ -1050,7 +1050,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#530 For the neon style enjoyers / 程序化 synthwave 霓虹场景、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#530 For the neon style enjoyers / 程序化 synthwave 霓虹场景
 
 **边界与注意**
 
@@ -1176,7 +1176,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：地形、山谷、沙漠与自然场景、音频、鼠标、键盘与交互控制、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、音乐 FFT、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：地形、山谷、沙漠与自然场景、音频、鼠标、键盘与交互控制、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1199,7 +1199,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -1214,7 +1214,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted_source）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、Blur_Gaussian_Bokeh、色散_RGB Shift、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Blur_Gaussian_Bokeh、色散_RGB Shift、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1237,7 +1237,7 @@ getColorComponent 在局部重复坐标 modSt 里根据半径、角度和正弦�
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#217 Power (Chainsaw Man) / 用 2D SDF 分层绘制的 Power 角色肖像 shader
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#465 Painting with Code Demo / 纯 2D 程序绘画 demo
 
 **边界与注意**
 
@@ -1328,7 +1328,7 @@ Voronoi line 不只适合噪声，也适合彩色玻璃、马赛克和地图分�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：2 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
-- 技术标签：2D 形状函数、mask 与抗锯齿、星空、星云、行星与宇宙尺度、SDF_Raymarching、2D SDF 图形、音乐 FFT、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
+- 技术标签：2D 形状函数、mask 与抗锯齿、星空、星云、行星与宇宙尺度、SDF_Raymarching、2D SDF 图形、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -1351,7 +1351,7 @@ Voronoi line 不只适合噪声，也适合彩色玻璃、马赛克和地图分�
 
 **对照阅读**
 
-#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本
+#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报
 
 **边界与注意**
 
@@ -1389,7 +1389,7 @@ Paper scroll 是一个文字、UI 或交互游戏类 shader。代码结构属于
 
 **对照阅读**
 
-#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#298 Miracle Snowflakes / 带静音 sound 草稿遗留的雪花场景 shader
+#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本
 
 **边界与注意**
 

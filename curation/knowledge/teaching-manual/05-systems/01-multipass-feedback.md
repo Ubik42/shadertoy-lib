@@ -292,7 +292,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、鼠标、音乐 FFT、纹理采样
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、鼠标、纹理采样、色调映射
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，keyboard 1，musicstream 1，texture 1；预览 媒体缺失
 
 **为什么读它**

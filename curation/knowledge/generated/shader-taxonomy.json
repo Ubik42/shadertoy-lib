@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T09:06:22.558Z",
+  "generated_at": "2026-07-08T09:14:51.544Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -63,62 +63,62 @@
       "visual.ui-game-education.tutorial-reference": 151
     },
     "all_paths": {
-      "technique": 9307,
-      "technique.geometry": 1259,
+      "technique": 9249,
+      "technique.geometry": 1262,
       "technique.geometry.analytic-intersection": 166,
       "technique.geometry.curve-segment": 158,
-      "technique.geometry.heightfield": 90,
-      "technique.geometry.sdf-raymarching": 731,
+      "technique.geometry.heightfield": 91,
+      "technique.geometry.sdf-raymarching": 733,
       "technique.geometry.two-d-sdf": 61,
       "technique.geometry.voxel-grid": 53,
-      "technique.media-input": 1254,
+      "technique.media-input": 1196,
       "technique.media-input.cubemap": 97,
       "technique.media-input.keyboard": 89,
       "technique.media-input.mic-webcam": 53,
-      "technique.media-input.mouse": 260,
-      "technique.media-input.music-fft": 172,
+      "technique.media-input.mouse": 262,
+      "technique.media-input.music-fft": 109,
       "technique.media-input.sound-pass": 43,
-      "technique.media-input.texture-sampling": 484,
-      "technique.media-input.video": 56,
-      "technique.postprocess": 889,
-      "technique.postprocess.antialiasing": 163,
-      "technique.postprocess.bloom-glow": 196,
+      "technique.media-input.texture-sampling": 485,
+      "technique.media-input.video": 58,
+      "technique.postprocess": 891,
+      "technique.postprocess.antialiasing": 164,
+      "technique.postprocess.bloom-glow": 197,
       "technique.postprocess.blur-gaussian-bokeh": 209,
       "technique.postprocess.chromatic-rgb-shift": 59,
       "technique.postprocess.crt-glitch-scanline": 38,
       "technique.postprocess.tonemapping": 224,
-      "technique.procedural-signal": 1345,
+      "technique.procedural-signal": 1350,
       "technique.procedural-signal.domain-warp": 42,
       "technique.procedural-signal.fbm": 184,
       "technique.procedural-signal.fractal-folding": 182,
-      "technique.procedural-signal.hash-random": 364,
-      "technique.procedural-signal.noise": 504,
+      "technique.procedural-signal.hash-random": 365,
+      "technique.procedural-signal.noise": 508,
       "technique.procedural-signal.voronoi-cellular": 69,
-      "technique.rendering-material": 1552,
-      "technique.rendering-material.normal-shadow-ao": 560,
+      "technique.rendering-material": 1554,
+      "technique.rendering-material.normal-shadow-ao": 561,
       "technique.rendering-material.path-tracing": 97,
       "technique.rendering-material.pbr-brdf": 70,
-      "technique.rendering-material.reflection-refraction-fresnel": 351,
+      "technique.rendering-material.reflection-refraction-fresnel": 352,
       "technique.rendering-material.subsurface-scattering": 56,
       "technique.rendering-material.volumetric-rendering": 418,
-      "technique.runtime": 2168,
-      "technique.runtime.audio-dependent": 136,
+      "technique.runtime": 2154,
+      "technique.runtime.audio-dependent": 121,
       "technique.runtime.complete-preview": 849,
       "technique.runtime.external-media": 517,
-      "technique.runtime.keyboard-mouse": 309,
+      "technique.runtime.keyboard-mouse": 310,
       "technique.runtime.missing-media": 76,
       "technique.runtime.permission-input": 1,
       "technique.runtime.preview-issue": 47,
       "technique.runtime.visual-only": 75,
       "technique.runtime.volume-resource": 158,
-      "technique.state-simulation": 840,
+      "technique.state-simulation": 842,
       "technique.state-simulation.cellular-automata": 5,
       "technique.state-simulation.feedback-buffer": 216,
       "technique.state-simulation.fluid": 118,
-      "technique.state-simulation.multi-pass": 293,
+      "technique.state-simulation.multi-pass": 294,
       "technique.state-simulation.particles": 100,
       "technique.state-simulation.reaction-diffusion": 10,
-      "technique.state-simulation.temporal-accumulation": 98,
+      "technique.state-simulation.temporal-accumulation": 99,
       "visual": 1000,
       "visual.abstract-pattern": 120,
       "visual.abstract-pattern.fractal": 34,
@@ -777,7 +777,6 @@
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.tonemapping",
@@ -785,7 +784,6 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
@@ -795,7 +793,6 @@
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色调映射",
@@ -803,7 +800,6 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/缺失媒体资源",
@@ -813,7 +809,6 @@
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.tonemapping",
@@ -821,7 +816,6 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
@@ -833,8 +827,6 @@
         "visual_score": 30,
         "matched_terms": [
           "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "input:texture",
           "texture (|textureLod|纹理采样|贴图",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
@@ -847,7 +839,9 @@
           "particle|particles|粒子",
           "topic:simulation-fluid",
           "mouse|iMouse|鼠标",
-          "topic:interaction-game-ui"
+          "topic:interaction-game-ui",
+          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
+          "topic:raymarching-sdf"
         ],
         "topics": [
           "shader-fundamentals",
@@ -858,7 +852,6 @@
           "lighting-materials",
           "postprocessing",
           "simulation-fluid",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -1629,7 +1622,6 @@
           "shader-fundamentals",
           "lighting-materials",
           "postprocessing",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -1816,7 +1808,6 @@
           "water-terrain-nature",
           "lighting-materials",
           "postprocessing",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -2123,14 +2114,12 @@
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
@@ -2140,14 +2129,12 @@
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
@@ -2157,14 +2144,12 @@
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
@@ -2177,8 +2162,6 @@
         "visual_score": 24,
         "matched_terms": [
           "液体|黏液|凝胶|slime|gel|liquid",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
@@ -2191,7 +2174,9 @@
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf"
+          "topic:raymarching-sdf",
+          "noise|simplex|perlin|value noise|噪声",
+          "topic:procedural-noise"
         ],
         "topics": [
           "raymarching-sdf",
@@ -2202,7 +2187,6 @@
           "multi-pass-feedback",
           "simulation-fluid",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "visual-composition"
         ],
@@ -3432,7 +3416,6 @@
           "lighting-materials",
           "multi-pass-feedback",
           "patterns-geometry",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "optimization-code-golf",
@@ -4483,7 +4466,6 @@
           "water-terrain-nature",
           "postprocessing",
           "multi-pass-feedback",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -4771,7 +4753,6 @@
           "postprocessing",
           "multi-pass-feedback",
           "simulation-fluid",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -5577,7 +5558,6 @@
           "volumetric-clouds",
           "multi-pass-feedback",
           "simulation-fluid",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "optimization-code-golf",
@@ -5996,7 +5976,6 @@
           "multi-pass-feedback",
           "simulation-fluid",
           "patterns-geometry",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -6460,12 +6439,11 @@
         "technique.geometry.two-d-sdf",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
+        "technique.postprocess.bloom-glow",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
@@ -6478,12 +6456,11 @@
         "技术实现/几何生成/2D SDF 图形",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/缺失媒体资源",
@@ -6496,12 +6473,11 @@
         "technique.geometry.two-d-sdf",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
+        "technique.postprocess.bloom-glow",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
@@ -6514,8 +6490,6 @@
         "visual_score": 32,
         "matched_terms": [
           "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -6528,7 +6502,9 @@
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "hash|random|rand (|随机"
+          "hash|random|rand (|随机",
+          "topic:procedural-noise",
+          "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "raymarching-sdf",
@@ -6536,7 +6512,6 @@
           "lighting-materials",
           "multi-pass-feedback",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -6627,7 +6602,6 @@
           "lighting-materials",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "visual-composition"
         ],
@@ -6713,7 +6687,6 @@
           "volumetric-clouds",
           "water-terrain-nature",
           "lighting-materials",
-          "audio-sound",
           "texture-media",
           "optimization-code-golf",
           "visual-composition"
@@ -7418,7 +7391,6 @@
           "volumetric-clouds",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -7911,7 +7883,6 @@
           "postprocessing",
           "multi-pass-feedback",
           "space-energy",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -8366,7 +8337,6 @@
           "raymarching-sdf",
           "lighting-materials",
           "multi-pass-feedback",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -8664,7 +8634,7 @@
       "secondary_paths": [
         "technique.media-input.cubemap",
         "technique.media-input.keyboard",
-        "technique.media-input.music-fft",
+        "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
         "technique.postprocess.blur-gaussian-bokeh",
@@ -8682,7 +8652,7 @@
       "secondary_label_paths": [
         "技术实现/音视频与输入/Cubemap",
         "技术实现/音视频与输入/键盘",
-        "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
@@ -8700,7 +8670,7 @@
       "all_paths": [
         "technique.media-input.cubemap",
         "technique.media-input.keyboard",
-        "technique.media-input.music-fft",
+        "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
         "technique.postprocess.blur-gaussian-bokeh",
@@ -8729,13 +8699,13 @@
           "keyboard|键盘",
           "input:texture",
           "texture (|textureLod|纹理采样|贴图",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
           "CRT|glitch|scanline|VHS|VCR|故障|扫描线",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
-          "topic:multi-pass-feedback"
+          "topic:multi-pass-feedback",
+          "antialias|AA|FXAA|抗锯齿",
+          "tonemap|tonemap|ACES|gamma|色调映射"
         ],
         "topics": [
           "shader-fundamentals",
@@ -8747,7 +8717,6 @@
           "simulation-fluid",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -8956,14 +8925,12 @@
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
@@ -8974,14 +8941,12 @@
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/缺失媒体资源",
@@ -8992,14 +8957,12 @@
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
@@ -9012,8 +8975,6 @@
         "visual_score": 26,
         "matched_terms": [
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -9026,7 +8987,9 @@
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "hash|random|rand (|随机"
+          "hash|random|rand (|随机",
+          "topic:procedural-noise",
+          "texture (|textureLod|纹理采样|贴图"
         ],
         "topics": [
           "shader-fundamentals",
@@ -9037,7 +9000,6 @@
           "lighting-materials",
           "postprocessing",
           "simulation-fluid",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -10314,7 +10276,6 @@
           "postprocessing",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "optimization-code-golf",
@@ -10511,7 +10472,6 @@
           "path-tracing",
           "postprocessing",
           "multi-pass-feedback",
-          "audio-sound",
           "texture-media",
           "optimization-code-golf",
           "visual-composition"
@@ -11366,7 +11326,6 @@
           "multi-pass-feedback",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -11641,7 +11600,6 @@
           "water-terrain-nature",
           "lighting-materials",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -12205,7 +12163,6 @@
           "path-tracing",
           "postprocessing",
           "multi-pass-feedback",
-          "audio-sound",
           "interaction-game-ui",
           "visual-composition"
         ],
@@ -12453,7 +12410,6 @@
           "multi-pass-feedback",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -12748,7 +12704,6 @@
           "postprocessing",
           "multi-pass-feedback",
           "simulation-fluid",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -12785,19 +12740,16 @@
       "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.curve-segment",
-        "technique.media-input.music-fft",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
-        "technique.media-input.music-fft",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.runtime.complete-preview",
         "visual.ui-game-education.tutorial-reference"
@@ -12807,8 +12759,6 @@
         "visual_score": 36,
         "matched_terms": [
           "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
           "segment|bezier|curve|line distance|线段距离|曲线"
@@ -12818,7 +12768,6 @@
           "lighting-materials",
           "postprocessing",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "visual-composition"
         ],
@@ -13654,7 +13603,6 @@
           "volumetric-clouds",
           "water-terrain-nature",
           "lighting-materials",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -13760,7 +13708,6 @@
           "multi-pass-feedback",
           "simulation-fluid",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -13849,21 +13796,18 @@
       "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
       "secondary_paths": [
         "technique.geometry.curve-segment",
-        "technique.media-input.music-fft",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.runtime.complete-preview",
         "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/运行能力/可完整预览",
         "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
-        "technique.media-input.music-fft",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.runtime.complete-preview",
         "technique.state-simulation.temporal-accumulation",
@@ -13878,7 +13822,6 @@
           "topic:postprocessing",
           "temporal|accumulat|reproject|iFrame|时间累积",
           "topic:multi-pass-feedback",
-          "music|FFT|spectrum|音频|频谱",
           "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
@@ -14523,30 +14466,24 @@
       "primary_visual_path": "visual.cosmic-sci-fi.nebula",
       "primary_visual_label_path": "主分类/宇宙与科幻/星云",
       "secondary_paths": [
-        "technique.media-input.music-fft",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.missing-media",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
-        "technique.media-input.music-fft",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.missing-media",
         "technique.state-simulation.multi-pass",
@@ -14558,8 +14495,6 @@
         "visual_score": 28,
         "matched_terms": [
           "星云|nebula",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -14576,7 +14511,6 @@
           "multi-pass-feedback",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -14608,14 +14542,12 @@
       "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.chromatic-rgb-shift",
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
@@ -14624,14 +14556,12 @@
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/色散_RGB Shift",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
@@ -14640,14 +14570,12 @@
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.chromatic-rgb-shift",
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
@@ -14660,8 +14588,6 @@
         "visual_score": 30,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:texture",
@@ -14674,7 +14600,9 @@
           "topic:multi-pass-feedback",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
+          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
+          "topic:raymarching-sdf",
+          "hash|random|rand (|随机"
         ],
         "topics": [
           "shader-fundamentals",
@@ -14684,7 +14612,6 @@
           "lighting-materials",
           "postprocessing",
           "multi-pass-feedback",
-          "audio-sound",
           "texture-media",
           "optimization-code-golf",
           "visual-composition"
@@ -15580,7 +15507,6 @@
       "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
@@ -15588,7 +15514,6 @@
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
@@ -15596,7 +15521,6 @@
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
@@ -15608,8 +15532,6 @@
         "visual_score": 30,
         "matched_terms": [
           "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -15625,7 +15547,6 @@
           "lighting-materials",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -15860,7 +15781,6 @@
           "fractal-folding",
           "lighting-materials",
           "space-energy",
-          "audio-sound",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -16346,7 +16266,6 @@
           "multi-pass-feedback",
           "simulation-fluid",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -16443,7 +16362,6 @@
           "postprocessing",
           "multi-pass-feedback",
           "patterns-geometry",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -17371,7 +17289,6 @@
           "simulation-fluid",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -17803,7 +17720,6 @@
           "path-tracing",
           "postprocessing",
           "multi-pass-feedback",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "optimization-code-golf"
@@ -18014,7 +17930,6 @@
           "postprocessing",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -18308,7 +18223,6 @@
           "simulation-fluid",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "optimization-code-golf"
@@ -20086,7 +20000,6 @@
           "multi-pass-feedback",
           "simulation-fluid",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -21011,7 +20924,6 @@
           "raymarching-sdf",
           "procedural-noise",
           "lighting-materials",
-          "audio-sound",
           "texture-media"
         ],
         "shadertoy_tags": [
@@ -21386,7 +21298,6 @@
           "simulation-fluid",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -22911,7 +22822,6 @@
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.fractal-folding",
@@ -22923,7 +22833,6 @@
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/程序信号/分形_空间折叠",
@@ -22935,7 +22844,6 @@
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.fractal-folding",
@@ -22954,8 +22862,6 @@
           "texture (|textureLod|纹理采样|贴图",
           "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
           "topic:path-tracing",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -22972,7 +22878,6 @@
           "lighting-materials",
           "path-tracing",
           "simulation-fluid",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -23261,21 +23166,18 @@
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
         "visual.nature.water.ocean-sea"
@@ -23285,8 +23187,6 @@
         "visual_score": 26,
         "matched_terms": [
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "noise|simplex|perlin|value noise|噪声",
@@ -23301,7 +23201,6 @@
           "lighting-materials",
           "postprocessing",
           "space-energy",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -23716,7 +23615,6 @@
           "multi-pass-feedback",
           "simulation-fluid",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -23914,7 +23812,6 @@
           "postprocessing",
           "multi-pass-feedback",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -23998,10 +23895,10 @@
         "visual_score": 30,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
+          "input:musicstream",
+          "music|FFT|spectrum|音频|频谱",
           "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
           "topic:path-tracing",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
@@ -24026,7 +23923,6 @@
           "multi-pass-feedback",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -24764,21 +24660,18 @@
       "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.chromatic-rgb-shift",
         "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色散_RGB Shift",
         "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.chromatic-rgb-shift",
         "technique.runtime.complete-preview",
@@ -24789,8 +24682,6 @@
         "visual_score": 30,
         "matched_terms": [
           "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
           "RGB shift|chromatic|色散|色差",
@@ -24802,7 +24693,6 @@
           "raymarching-sdf",
           "postprocessing",
           "patterns-geometry",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -26212,7 +26102,6 @@
           "lighting-materials",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -26900,7 +26789,6 @@
           "lighting-materials",
           "multi-pass-feedback",
           "simulation-fluid",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -29776,7 +29664,6 @@
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.fbm",
         "technique.rendering-material.normal-shadow-ao",
@@ -29788,7 +29675,6 @@
       "secondary_label_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -29800,7 +29686,6 @@
       "all_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.fbm",
         "technique.rendering-material.normal-shadow-ao",
@@ -29815,8 +29700,6 @@
         "visual_score": 26,
         "matched_terms": [
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -29836,7 +29719,6 @@
           "volumetric-clouds",
           "water-terrain-nature",
           "lighting-materials",
-          "audio-sound",
           "optimization-code-golf"
         ],
         "shadertoy_tags": [
@@ -30112,17 +29994,14 @@
       "primary_visual_path": "visual.material-object.mechanical-device",
       "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
       "secondary_paths": [
-        "technique.media-input.music-fft",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
-        "technique.media-input.music-fft",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
         "visual.material-object.mechanical-device"
@@ -30132,8 +30011,6 @@
         "visual_score": 24,
         "matched_terms": [
           "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "noise|simplex|perlin|value noise|噪声",
           "topic:procedural-noise"
         ],
@@ -30142,7 +30019,6 @@
           "procedural-noise",
           "lighting-materials",
           "patterns-geometry",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -30854,7 +30730,6 @@
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.noise",
@@ -30864,7 +30739,6 @@
       "secondary_label_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
@@ -30874,7 +30748,6 @@
       "all_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.noise",
@@ -30894,7 +30767,6 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "noise|simplex|perlin|value noise|噪声",
-          "music|FFT|spectrum|音频|频谱",
           "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
         ],
@@ -31546,7 +31418,6 @@
           "fractal-folding",
           "lighting-materials",
           "space-energy",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -32099,7 +31970,6 @@
           "lighting-materials",
           "postprocessing",
           "patterns-geometry",
-          "audio-sound",
           "interaction-game-ui",
           "visual-composition"
         ],
@@ -32361,7 +32231,6 @@
           "lighting-materials",
           "postprocessing",
           "space-energy",
-          "audio-sound",
           "texture-media"
         ],
         "shadertoy_tags": [
@@ -32462,7 +32331,6 @@
           "procedural-noise",
           "lighting-materials",
           "patterns-geometry",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -32743,21 +32611,18 @@
       "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.fractal-folding",
         "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.fractal-folding",
         "technique.runtime.complete-preview",
@@ -32768,8 +32633,6 @@
         "visual_score": 30,
         "matched_terms": [
           "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -32783,7 +32646,6 @@
           "lighting-materials",
           "multi-pass-feedback",
           "space-energy",
-          "audio-sound",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -33297,7 +33159,6 @@
           "lighting-materials",
           "path-tracing",
           "multi-pass-feedback",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -33830,7 +33691,6 @@
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.postprocess.antialiasing",
         "technique.postprocess.bloom-glow",
         "technique.runtime.complete-preview",
@@ -33840,7 +33700,6 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/抗锯齿",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/运行能力/可完整预览",
@@ -33850,7 +33709,6 @@
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.postprocess.antialiasing",
         "technique.postprocess.bloom-glow",
         "technique.runtime.complete-preview",
@@ -33866,7 +33724,6 @@
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "music|FFT|spectrum|音频|频谱",
           "2D SDF|二维 SDF|sdCircle|sdBox|shape function|glyph",
           "antialias|AA|FXAA|抗锯齿",
           "bloom|glow|辉光|光晕"
@@ -35021,10 +34878,10 @@
         "visual_score": 20,
         "matched_terms": [
           "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
+          "input:musicstream",
+          "music|FFT|spectrum|音频|频谱",
           "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
           "topic:path-tracing",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
@@ -35046,7 +34903,6 @@
           "multi-pass-feedback",
           "simulation-fluid",
           "space-energy",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -36336,7 +36192,6 @@
           "procedural-noise",
           "postprocessing",
           "patterns-geometry",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -37711,21 +37566,18 @@
       "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
@@ -37741,8 +37593,7 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "noise|simplex|perlin|value noise|噪声",
-          "topic:procedural-noise",
-          "music|FFT|spectrum|音频|频谱"
+          "topic:procedural-noise"
         ],
         "topics": [
           "shader-fundamentals",
@@ -39263,7 +39114,6 @@
       "primary_visual_path": "visual.postprocess-media.pixel-ascii-lofi",
       "primary_visual_label_path": "主分类/图像后处理/像素_ASCII_低保真",
       "secondary_paths": [
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
         "technique.postprocess.chromatic-rgb-shift",
@@ -39275,7 +39125,6 @@
         "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
         "技术实现/后处理/色散_RGB Shift",
@@ -39287,7 +39136,6 @@
         "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
         "technique.postprocess.chromatic-rgb-shift",
@@ -39313,8 +39161,7 @@
           "topic:texture-media",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
-          "noise|simplex|perlin|value noise|噪声",
-          "music|FFT|spectrum|音频|频谱"
+          "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "shader-fundamentals",
@@ -39493,7 +39340,6 @@
           "lighting-materials",
           "postprocessing",
           "patterns-geometry",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -39900,7 +39746,6 @@
           "volumetric-clouds",
           "multi-pass-feedback",
           "space-energy",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -40249,7 +40094,6 @@
       "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.chromatic-rgb-shift",
         "technique.procedural-signal.hash-random",
@@ -40262,7 +40106,6 @@
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/色散_RGB Shift",
         "技术实现/程序信号/Hash_随机",
@@ -40275,7 +40118,6 @@
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.chromatic-rgb-shift",
         "technique.procedural-signal.hash-random",
@@ -40294,8 +40136,6 @@
           "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
           "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
           "topic:path-tracing",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -40312,7 +40152,6 @@
           "lighting-materials",
           "path-tracing",
           "patterns-geometry",
-          "audio-sound",
           "texture-media"
         ],
         "shadertoy_tags": [
@@ -42463,7 +42302,6 @@
           "lighting-materials",
           "postprocessing",
           "multi-pass-feedback",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -44049,7 +43887,6 @@
           "simulation-fluid",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "visual-composition"
         ],
@@ -44132,7 +43969,6 @@
           "water-terrain-nature",
           "lighting-materials",
           "postprocessing",
-          "audio-sound",
           "texture-media"
         ],
         "shadertoy_tags": [
@@ -44266,7 +44102,6 @@
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.normal-shadow-ao",
@@ -44276,7 +44111,6 @@
       "secondary_label_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -44286,7 +44120,6 @@
       "all_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.normal-shadow-ao",
@@ -44299,8 +44132,6 @@
         "visual_score": 16,
         "matched_terms": [
           "色彩校正|调色|tonemap|tonemap|color grading|ACES|gamma",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -44318,7 +44149,6 @@
           "fractal-folding",
           "lighting-materials",
           "postprocessing",
-          "audio-sound",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -44975,7 +44805,6 @@
         "topics": [
           "shader-fundamentals",
           "postprocessing",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -45086,7 +44915,6 @@
           "path-tracing",
           "postprocessing",
           "multi-pass-feedback",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -45214,7 +45042,6 @@
       "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
       "secondary_paths": [
         "technique.geometry.curve-segment",
-        "technique.media-input.music-fft",
         "technique.postprocess.antialiasing",
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.hash-random",
@@ -45224,7 +45051,6 @@
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/抗锯齿",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/Hash_随机",
@@ -45234,7 +45060,6 @@
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
-        "technique.media-input.music-fft",
         "technique.postprocess.antialiasing",
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.hash-random",
@@ -45254,7 +45079,6 @@
           "topic:postprocessing",
           "bloom|glow|辉光|光晕",
           "particle|particles|粒子",
-          "music|FFT|spectrum|音频|频谱",
           "segment|bezier|curve|line distance|线段距离|曲线",
           "hash|random|rand (|随机"
         ],
@@ -45294,14 +45118,12 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
@@ -45312,14 +45134,12 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/缺失媒体资源",
@@ -45330,14 +45150,12 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
@@ -45350,8 +45168,6 @@
         "visual_score": 30,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -45364,7 +45180,9 @@
           "topic:postprocessing",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "mouse|iMouse|鼠标"
+          "mouse|iMouse|鼠标",
+          "topic:interaction-game-ui",
+          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
         ],
         "topics": [
           "raymarching-sdf",
@@ -45376,7 +45194,6 @@
           "multi-pass-feedback",
           "simulation-fluid",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -46267,7 +46084,6 @@
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
@@ -46275,7 +46091,6 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.missing-media"
       ],
@@ -46284,7 +46099,6 @@
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/fBM_多层噪声",
@@ -46292,7 +46106,6 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/缺失媒体资源"
       ],
@@ -46301,7 +46114,6 @@
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
@@ -46309,7 +46121,6 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.missing-media",
         "visual.material-object.glass-crystal-gem"
@@ -46319,8 +46130,6 @@
         "visual_score": 30,
         "matched_terms": [
           "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "fbm|多层噪声|octave",
@@ -46333,7 +46142,9 @@
           "noise|simplex|perlin|value noise|噪声",
           "segment|bezier|curve|line distance|线段距离|曲线",
           "2D SDF|二维 SDF|sdCircle|sdBox|shape function|glyph",
-          "bloom|glow|辉光|光晕"
+          "bloom|glow|辉光|光晕",
+          "tonemap|tonemap|ACES|gamma|色调映射",
+          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
         "topics": [
           "shader-fundamentals",
@@ -46343,7 +46154,6 @@
           "water-terrain-nature",
           "lighting-materials",
           "space-energy",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -49197,7 +49007,6 @@
           "procedural-noise",
           "lighting-materials",
           "patterns-geometry",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -49503,7 +49312,6 @@
           "procedural-noise",
           "lighting-materials",
           "patterns-geometry",
-          "audio-sound",
           "texture-media",
           "optimization-code-golf",
           "visual-composition"
@@ -49861,7 +49669,6 @@
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.noise",
@@ -49871,7 +49678,6 @@
       "secondary_label_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
@@ -49881,7 +49687,6 @@
       "all_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.noise",
@@ -49903,7 +49708,6 @@
           "noise|simplex|perlin|value noise|噪声",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "topic:lighting-materials",
-          "music|FFT|spectrum|音频|频谱",
           "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪"
         ],
         "topics": [
@@ -50003,7 +49807,6 @@
           "path-tracing",
           "simulation-fluid",
           "space-energy",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -50943,7 +50746,6 @@
       "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.normal-shadow-ao",
@@ -50953,7 +50755,6 @@
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -50963,7 +50764,6 @@
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.normal-shadow-ao",
@@ -50977,8 +50777,6 @@
         "visual_score": 18,
         "matched_terms": [
           "能量|激光|等离子|闪电|火焰|energy|laser|plasma|lightning|electric|fire|flame|lava",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "bloom|glow|辉光|光晕",
@@ -50998,7 +50796,6 @@
           "lighting-materials",
           "postprocessing",
           "space-energy",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -51027,7 +50824,6 @@
       "primary_visual_path": "visual.nature.water.ocean-sea",
       "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
       "secondary_paths": [
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.hash-random",
@@ -51037,7 +50833,6 @@
         "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/程序信号/Hash_随机",
@@ -51047,7 +50842,6 @@
         "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.hash-random",
@@ -51071,8 +50865,7 @@
           "topic:simulation-fluid",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
-          "noise|simplex|perlin|value noise|噪声",
-          "music|FFT|spectrum|音频|频谱"
+          "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "shader-fundamentals",
@@ -52079,7 +51872,6 @@
         "topics": [
           "shader-fundamentals",
           "volumetric-clouds",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -53088,42 +52880,36 @@
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.missing-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/缺失媒体资源"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.missing-media",
         "visual.cosmic-sci-fi.stars-galaxy"
@@ -53133,8 +52919,6 @@
         "visual_score": 24,
         "matched_terms": [
           "星空|星系|银河|starfield|stars|galax|cosmic",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
@@ -53154,7 +52938,6 @@
           "water-terrain-nature",
           "lighting-materials",
           "space-energy",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -53225,7 +53008,6 @@
           "lighting-materials",
           "simulation-fluid",
           "patterns-geometry",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -53557,14 +53339,12 @@
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
@@ -53574,14 +53354,12 @@
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/缺失媒体资源",
@@ -53591,14 +53369,12 @@
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
@@ -53611,8 +53387,6 @@
         "visual_score": 30,
         "matched_terms": [
           "蜡质|皮肤|次表面|skin|wax",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -53625,7 +53399,8 @@
           "topic:procedural-noise",
           "noise|simplex|perlin|value noise|噪声",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "subsurface|SSS|translucency|次表面|透光|thickness"
+          "subsurface|SSS|translucency|次表面|透光|thickness",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
         ],
         "topics": [
           "raymarching-sdf",
@@ -53633,7 +53408,6 @@
           "lighting-materials",
           "multi-pass-feedback",
           "patterns-geometry",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "optimization-code-golf",
@@ -53780,7 +53554,6 @@
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
-        "technique.media-input.music-fft",
         "technique.postprocess.antialiasing",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.volumetric-rendering",
@@ -53790,7 +53563,6 @@
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/体积渲染",
@@ -53800,7 +53572,6 @@
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
-        "technique.media-input.music-fft",
         "technique.postprocess.antialiasing",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.volumetric-rendering",
@@ -53819,7 +53590,6 @@
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "music|FFT|spectrum|音频|频谱",
           "2D SDF|二维 SDF|sdCircle|sdBox|shape function|glyph",
           "antialias|AA|FXAA|抗锯齿"
         ],
@@ -53921,7 +53691,6 @@
           "postprocessing",
           "multi-pass-feedback",
           "patterns-geometry",
-          "audio-sound",
           "texture-media",
           "optimization-code-golf",
           "visual-composition"
@@ -54260,7 +54029,6 @@
           "lighting-materials",
           "multi-pass-feedback",
           "simulation-fluid",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -54462,7 +54230,6 @@
           "multi-pass-feedback",
           "simulation-fluid",
           "patterns-geometry",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -54495,16 +54262,15 @@
       "primary_visual_path": "visual.nature.water.ocean-sea",
       "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
       "secondary_paths": [
+        "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
@@ -54514,16 +54280,15 @@
         "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
+        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/缺失媒体资源",
@@ -54533,16 +54298,15 @@
         "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
+        "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
@@ -54557,8 +54321,6 @@
         "visual_score": 26,
         "matched_terms": [
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -54571,7 +54333,9 @@
           "topic:multi-pass-feedback",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "fbm|多层噪声|octave",
-          "topic:procedural-noise"
+          "topic:procedural-noise",
+          "reflection|refraction|fresnel|reflect|refract|反射|折射",
+          "topic:volumetric-clouds"
         ],
         "topics": [
           "raymarching-sdf",
@@ -54583,7 +54347,6 @@
           "multi-pass-feedback",
           "simulation-fluid",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "optimization-code-golf",
@@ -56413,7 +56176,6 @@
           "fractal-folding",
           "postprocessing",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -57340,7 +57102,6 @@
           "multi-pass-feedback",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -57747,7 +57508,6 @@
         "technique.geometry.analytic-intersection",
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
@@ -57761,7 +57521,6 @@
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
@@ -57775,7 +57534,6 @@
         "technique.geometry.analytic-intersection",
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
@@ -57793,8 +57551,6 @@
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -57805,7 +57561,9 @@
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪",
-          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
+          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection",
+          "hash|random|rand (|随机",
+          "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "shader-fundamentals",
@@ -57814,7 +57572,6 @@
           "lighting-materials",
           "postprocessing",
           "multi-pass-feedback",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -58277,7 +58034,6 @@
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.fractal-folding",
@@ -58288,7 +58044,6 @@
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/分形_空间折叠",
@@ -58299,7 +58054,6 @@
       "all_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.fractal-folding",
@@ -58313,8 +58067,6 @@
         "visual_score": 26,
         "matched_terms": [
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -58333,7 +58085,6 @@
           "fractal-folding",
           "lighting-materials",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "optimization-code-golf",
@@ -58576,10 +58327,10 @@
       "primary_visual_path": "visual.nature.water.ocean-sea",
       "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
       "secondary_paths": [
+        "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mic-webcam",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.media-input.video",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.rendering-material.normal-shadow-ao",
@@ -58593,10 +58344,10 @@
         "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
+        "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/视频输入",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -58610,10 +58361,10 @@
         "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
+        "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mic-webcam",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.media-input.video",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.rendering-material.normal-shadow-ao",
@@ -59055,7 +58806,7 @@
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
-        "technique.media-input.music-fft",
+        "technique.media-input.video",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
@@ -59072,7 +58823,7 @@
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
-        "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
@@ -59089,7 +58840,7 @@
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
-        "technique.media-input.music-fft",
+        "technique.media-input.video",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
@@ -59113,8 +58864,6 @@
           "pass:buffer",
           "input:keyboard",
           "keyboard|键盘",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -59123,7 +58872,9 @@
           "topic:procedural-noise",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "particle|particles|粒子"
+          "particle|particles|粒子",
+          "temporal|accumulat|reproject|iFrame|时间累积",
+          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
         ],
         "topics": [
           "raymarching-sdf",
@@ -59133,7 +58884,6 @@
           "multi-pass-feedback",
           "simulation-fluid",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -59355,7 +59105,6 @@
       "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.noise",
@@ -59368,7 +59117,6 @@
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
@@ -59381,7 +59129,6 @@
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.noise",
@@ -59402,8 +59149,6 @@
           "texture (|textureLod|纹理采样|贴图",
           "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
           "topic:path-tracing",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -59412,7 +59157,8 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "noise|simplex|perlin|value noise|噪声",
-          "topic:procedural-noise"
+          "topic:procedural-noise",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "raymarching-sdf",
@@ -59420,7 +59166,6 @@
           "lighting-materials",
           "path-tracing",
           "postprocessing",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -59981,7 +59726,6 @@
           "multi-pass-feedback",
           "simulation-fluid",
           "patterns-geometry",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -60214,43 +59958,6 @@
       "primary_visual_label_path": "主分类/宇宙与科幻/星云",
       "secondary_paths": [
         "technique.media-input.keyboard",
-        "technique.media-input.music-fft",
-        "technique.postprocess.bloom-glow",
-        "technique.postprocess.tonemapping",
-        "technique.procedural-signal.fbm",
-        "technique.procedural-signal.fractal-folding",
-        "technique.rendering-material.path-tracing",
-        "technique.rendering-material.pbr-brdf",
-        "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
-        "technique.runtime.keyboard-mouse",
-        "technique.runtime.visual-only",
-        "technique.runtime.volume-resource",
-        "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.multi-pass"
-      ],
-      "secondary_label_paths": [
-        "技术实现/音视频与输入/键盘",
-        "技术实现/音视频与输入/音乐 FFT",
-        "技术实现/后处理/Bloom_Glow",
-        "技术实现/后处理/色调映射",
-        "技术实现/程序信号/fBM_多层噪声",
-        "技术实现/程序信号/分形_空间折叠",
-        "技术实现/渲染与材质/路径追踪",
-        "技术实现/渲染与材质/PBR_BRDF",
-        "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/多 Pass 管线"
-      ],
-      "all_paths": [
-        "technique.media-input.keyboard",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
@@ -60265,6 +59972,43 @@
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
+        "technique.state-simulation.temporal-accumulation"
+      ],
+      "secondary_label_paths": [
+        "技术实现/音视频与输入/键盘",
+        "技术实现/后处理/Bloom_Glow",
+        "技术实现/后处理/色调映射",
+        "技术实现/程序信号/fBM_多层噪声",
+        "技术实现/程序信号/分形_空间折叠",
+        "技术实现/渲染与材质/路径追踪",
+        "技术实现/渲染与材质/PBR_BRDF",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/运行能力/仅视觉预览",
+        "技术实现/运行能力/依赖 Volume 资源",
+        "技术实现/状态与模拟/反馈 Buffer",
+        "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/时间累积"
+      ],
+      "all_paths": [
+        "technique.media-input.keyboard",
+        "technique.postprocess.bloom-glow",
+        "technique.postprocess.tonemapping",
+        "technique.procedural-signal.fbm",
+        "technique.procedural-signal.fractal-folding",
+        "technique.rendering-material.path-tracing",
+        "technique.rendering-material.pbr-brdf",
+        "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.external-media",
+        "technique.runtime.keyboard-mouse",
+        "technique.runtime.visual-only",
+        "technique.runtime.volume-resource",
+        "technique.state-simulation.feedback-buffer",
+        "technique.state-simulation.multi-pass",
+        "technique.state-simulation.temporal-accumulation",
         "visual.cosmic-sci-fi.nebula"
       ],
       "confidence": 0.85,
@@ -60278,15 +60022,15 @@
           "keyboard|键盘",
           "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
           "topic:path-tracing",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "bloom|glow|辉光|光晕"
+          "bloom|glow|辉光|光晕",
+          "topic:postprocessing",
+          "tonemap|tonemap|ACES|gamma|色调映射"
         ],
         "topics": [
           "raymarching-sdf",
@@ -60300,7 +60044,6 @@
           "multi-pass-feedback",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "optimization-code-golf",
@@ -60948,39 +60691,33 @@
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
-        "technique.media-input.music-fft",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.missing-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/缺失媒体资源"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
-        "technique.media-input.music-fft",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.missing-media",
         "visual.organic-character.cell-biological"
@@ -60990,8 +60727,6 @@
         "visual_score": 42,
         "matched_terms": [
           "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -61010,7 +60745,6 @@
           "lighting-materials",
           "postprocessing",
           "patterns-geometry",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -61034,7 +60768,7 @@
     {
       "id": "ltKGzc",
       "name": "Rhodium Fractalscape",
-      "zh_subtitle": "分形结构或迭代形体效果",
+      "zh_subtitle": "4k intro 移植的 KIFS 水晶分形场景",
       "author": "Virgill",
       "likes": 143,
       "sequence": 695,
@@ -61044,7 +60778,6 @@
       "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.tonemapping",
@@ -61054,15 +60787,14 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
+        "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.missing-media",
         "technique.runtime.volume-resource"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色调映射",
@@ -61072,15 +60804,14 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/路径追踪",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.tonemapping",
@@ -61090,8 +60821,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
+        "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
@@ -61102,8 +60833,6 @@
         "visual_score": 30,
         "matched_terms": [
           "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
           "topic:path-tracing",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
@@ -61114,6 +60843,8 @@
           "tonemap|tonemap|ACES|gamma|色调映射",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
+          "reflection|refraction|fresnel|reflect|refract|反射|折射",
+          "topic:lighting-materials",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map ("
@@ -61128,7 +60859,6 @@
           "postprocessing",
           "multi-pass-feedback",
           "patterns-geometry",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -61149,7 +60879,7 @@
           "musicstream": 1
         },
         "preview_capability": "missing-media",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_kifs_fractalscape"
       }
     },
     {
@@ -61271,7 +61001,7 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mic-webcam",
-        "technique.media-input.music-fft",
+        "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
@@ -61289,7 +61019,7 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/麦克风_摄像头",
-        "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/fBM_多层噪声",
@@ -61307,7 +61037,7 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mic-webcam",
-        "technique.media-input.music-fft",
+        "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
@@ -61329,8 +61059,6 @@
           "星云|nebula",
           "input:keyboard",
           "keyboard|键盘",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -61341,7 +61069,9 @@
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
-          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
+          "particle|particles|粒子",
+          "temporal|accumulat|reproject|iFrame|时间累积"
         ],
         "topics": [
           "raymarching-sdf",
@@ -61353,7 +61083,6 @@
           "simulation-fluid",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -61690,7 +61419,6 @@
           "postprocessing",
           "multi-pass-feedback",
           "patterns-geometry",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -61819,7 +61547,6 @@
       "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
@@ -61830,7 +61557,6 @@
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
@@ -61841,7 +61567,6 @@
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
@@ -61858,8 +61583,6 @@
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -61875,7 +61598,6 @@
           "water-terrain-nature",
           "lighting-materials",
           "multi-pass-feedback",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -61909,7 +61631,6 @@
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.antialiasing",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
@@ -61921,7 +61642,6 @@
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
@@ -61933,7 +61653,6 @@
       "all_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.antialiasing",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
@@ -61948,8 +61667,6 @@
         "visual_score": 26,
         "matched_terms": [
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "antialias|AA|FXAA|抗锯齿",
           "topic:postprocessing",
           "fbm|多层噪声|octave",
@@ -61971,7 +61688,6 @@
           "lighting-materials",
           "postprocessing",
           "patterns-geometry",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -62911,7 +62627,7 @@
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
-        "technique.media-input.music-fft",
+        "technique.media-input.video",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
@@ -62929,7 +62645,7 @@
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
-        "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -62947,7 +62663,7 @@
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
-        "technique.media-input.music-fft",
+        "technique.media-input.video",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
@@ -62974,15 +62690,15 @@
           "keyboard|键盘",
           "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
           "topic:path-tracing",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积"
+          "temporal|accumulat|reproject|iFrame|时间累积",
+          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
+          "topic:raymarching-sdf"
         ],
         "topics": [
           "raymarching-sdf",
@@ -62993,7 +62709,6 @@
           "postprocessing",
           "multi-pass-feedback",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -63174,7 +62889,6 @@
           "water-terrain-nature",
           "lighting-materials",
           "postprocessing",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -63212,8 +62926,8 @@
         "technique.media-input.cubemap",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.media-input.video",
+        "technique.postprocess.antialiasing",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
@@ -63230,8 +62944,8 @@
         "技术实现/音视频与输入/Cubemap",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/视频输入",
+        "技术实现/后处理/抗锯齿",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
@@ -63248,8 +62962,8 @@
         "technique.media-input.cubemap",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.media-input.video",
+        "technique.postprocess.antialiasing",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
@@ -65469,9 +65183,9 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mic-webcam",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
+        "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
@@ -65487,9 +65201,9 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/麦克风_摄像头",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/色调映射",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
@@ -65505,9 +65219,9 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mic-webcam",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
+        "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
@@ -65529,8 +65243,6 @@
           "pass:buffer",
           "input:keyboard",
           "keyboard|键盘",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -65539,7 +65251,9 @@
           "topic:postprocessing",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:volumetric-clouds",
-          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
+          "particle|particles|粒子",
+          "temporal|accumulat|reproject|iFrame|时间累积"
         ],
         "topics": [
           "raymarching-sdf",
@@ -65551,7 +65265,6 @@
           "simulation-fluid",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "optimization-code-golf",
@@ -65592,7 +65305,6 @@
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
         "technique.geometry.voxel-grid",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.media-input.video",
         "technique.postprocess.tonemapping",
@@ -65607,7 +65319,6 @@
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/体素_网格遍历",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/音视频与输入/视频输入",
         "技术实现/后处理/色调映射",
@@ -65622,7 +65333,6 @@
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
         "technique.geometry.voxel-grid",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.media-input.video",
         "technique.postprocess.tonemapping",
@@ -65649,10 +65359,10 @@
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "topic:lighting-materials",
           "voxel|DDA|grid traversal|体素|网格遍历",
-          "music|FFT|spectrum|音频|频谱",
           "video|视频",
           "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪",
-          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
+          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection",
+          "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "shader-fundamentals",
@@ -66451,7 +66161,6 @@
           "postprocessing",
           "multi-pass-feedback",
           "patterns-geometry",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -68847,7 +68556,6 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mic-webcam",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.media-input.video",
         "technique.postprocess.bloom-glow",
@@ -68863,7 +68571,6 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/麦克风_摄像头",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/音视频与输入/视频输入",
         "技术实现/后处理/Bloom_Glow",
@@ -68879,7 +68586,6 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mic-webcam",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.media-input.video",
         "technique.postprocess.bloom-glow",
@@ -68899,8 +68605,6 @@
           "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
           "input:keyboard",
           "keyboard|键盘",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "bloom|glow|辉光|光晕",
@@ -68911,7 +68615,9 @@
           "mic|webcam|麦克风|摄像头",
           "input:texture",
           "topic:texture-media",
-          "pass:buffer"
+          "pass:buffer",
+          "video|视频",
+          "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "shader-fundamentals",
@@ -68921,7 +68627,6 @@
           "multi-pass-feedback",
           "simulation-fluid",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -69428,7 +69133,6 @@
           "postprocessing",
           "multi-pass-feedback",
           "space-energy",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -69464,7 +69168,6 @@
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
-        "technique.media-input.music-fft",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
@@ -69476,7 +69179,6 @@
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -69488,7 +69190,6 @@
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
-        "technique.media-input.music-fft",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
@@ -69507,8 +69208,6 @@
           "input:cubemap",
           "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
           "topic:path-tracing",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -69525,7 +69224,6 @@
           "lighting-materials",
           "path-tracing",
           "patterns-geometry",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -72493,7 +72191,6 @@
         "technique.geometry.curve-segment",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.postprocess.antialiasing",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
@@ -72505,7 +72202,6 @@
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
@@ -72517,7 +72213,6 @@
         "technique.geometry.curve-segment",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.postprocess.antialiasing",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
@@ -72531,8 +72226,6 @@
         "visual_score": 36,
         "matched_terms": [
           "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "hash|random|rand (|随机",
@@ -72546,7 +72239,6 @@
         "topics": [
           "shader-fundamentals",
           "procedural-noise",
-          "audio-sound",
           "interaction-game-ui"
         ],
         "shadertoy_tags": [
@@ -72658,7 +72350,6 @@
         "technique.geometry.curve-segment",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.preview-issue"
@@ -72667,7 +72358,6 @@
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查"
@@ -72676,7 +72366,6 @@
         "technique.geometry.curve-segment",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.preview-issue",
@@ -72690,7 +72379,6 @@
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "keyboard|键盘",
-          "music|FFT|spectrum|音频|频谱",
           "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
@@ -75360,7 +75048,6 @@
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
@@ -75373,7 +75060,6 @@
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -75386,7 +75072,6 @@
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
@@ -75404,8 +75089,6 @@
           "input:cubemap",
           "input:texture",
           "texture (|textureLod|纹理采样|贴图",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -75420,7 +75103,6 @@
           "raymarching-sdf",
           "water-terrain-nature",
           "lighting-materials",
-          "audio-sound",
           "texture-media"
         ],
         "shadertoy_tags": [
@@ -75907,11 +75589,11 @@
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mic-webcam",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
@@ -75924,11 +75606,11 @@
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/麦克风_摄像头",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
@@ -75941,11 +75623,11 @@
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mic-webcam",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
@@ -75965,8 +75647,6 @@
           "pass:buffer",
           "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
           "topic:path-tracing",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -75975,7 +75655,9 @@
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "temporal|accumulat|reproject|iFrame|时间累积",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf"
+          "topic:raymarching-sdf",
+          "mic|webcam|麦克风|摄像头",
+          "input:texture"
         ],
         "topics": [
           "raymarching-sdf",
@@ -75989,7 +75671,6 @@
           "simulation-fluid",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -77602,7 +77283,6 @@
           "postprocessing",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -77814,7 +77494,6 @@
       "primary_visual_label_path": "主分类/抽象与图案/分形",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fractal-folding",
@@ -77829,7 +77508,6 @@
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/分形_空间折叠",
@@ -77844,7 +77522,6 @@
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fractal-folding",
@@ -77867,8 +77544,6 @@
           "pass:buffer",
           "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
           "topic:path-tracing",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -77877,7 +77552,9 @@
           "topic:multi-pass-feedback",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
-          "topic:lighting-materials"
+          "topic:lighting-materials",
+          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
+          "topic:raymarching-sdf"
         ],
         "topics": [
           "raymarching-sdf",
@@ -77887,7 +77564,6 @@
           "path-tracing",
           "postprocessing",
           "multi-pass-feedback",
-          "audio-sound",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -78642,7 +78318,6 @@
           "postprocessing",
           "multi-pass-feedback",
           "patterns-geometry",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -80762,7 +80437,6 @@
           "water-terrain-nature",
           "lighting-materials",
           "patterns-geometry",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -81670,8 +81344,8 @@
         "technique.media-input.cubemap",
         "technique.media-input.keyboard",
         "technique.media-input.mic-webcam",
-        "technique.media-input.music-fft",
         "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
@@ -81688,8 +81362,8 @@
         "技术实现/音视频与输入/Cubemap",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/麦克风_摄像头",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
@@ -81706,8 +81380,8 @@
         "technique.media-input.cubemap",
         "technique.media-input.keyboard",
         "technique.media-input.mic-webcam",
-        "technique.media-input.music-fft",
         "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
@@ -81731,15 +81405,15 @@
           "input:cubemap",
           "input:keyboard",
           "keyboard|键盘",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "particle|particles|粒子"
+          "particle|particles|粒子",
+          "temporal|accumulat|reproject|iFrame|时间累积",
+          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
         ],
         "topics": [
           "raymarching-sdf",
@@ -81751,7 +81425,6 @@
           "simulation-fluid",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -82508,7 +82181,7 @@
     {
       "id": "XttcWn",
       "name": "[SH18] Humanity",
-      "zh_subtitle": "[SH18] Humanity 是一个程序化水体或海面效果",
+      "zh_subtitle": "[SH18] Humanity 是一个全球尺度生态/气候叙事模拟",
       "author": "davidar",
       "likes": 120,
       "sequence": 925,
@@ -82519,13 +82192,12 @@
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.fractal-folding",
+        "technique.procedural-signal.hash-random",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
@@ -82538,13 +82210,12 @@
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/分形_空间折叠",
+        "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/缺失媒体资源",
@@ -82557,13 +82228,12 @@
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.fractal-folding",
+        "technique.procedural-signal.hash-random",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
@@ -82579,8 +82249,6 @@
         "visual_score": 32,
         "matched_terms": [
           "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -82593,7 +82261,9 @@
           "topic:simulation-fluid",
           "bloom|glow|辉光|光晕",
           "topic:postprocessing",
-          "tonemap|tonemap|ACES|gamma|色调映射"
+          "tonemap|tonemap|ACES|gamma|色调映射",
+          "fbm|多层噪声|octave",
+          "topic:procedural-noise"
         ],
         "topics": [
           "raymarching-sdf",
@@ -82607,7 +82277,6 @@
           "simulation-fluid",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -82638,7 +82307,7 @@
           "musicstream": 1
         },
         "preview_capability": "missing-media",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_global_ecology_simulation"
       }
     },
     {
@@ -83902,7 +83571,6 @@
           "procedural-noise",
           "volumetric-clouds",
           "multi-pass-feedback",
-          "audio-sound",
           "optimization-code-golf",
           "visual-composition"
         ],
@@ -85558,7 +85226,6 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mic-webcam",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
@@ -85569,13 +85236,13 @@
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
+        "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/麦克风_摄像头",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
@@ -85586,13 +85253,13 @@
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
+        "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mic-webcam",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
@@ -85603,6 +85270,7 @@
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
+        "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "visual.cosmic-sci-fi.nebula"
       ],
@@ -85613,8 +85281,6 @@
           "星云|nebula",
           "input:keyboard",
           "keyboard|键盘",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -85625,7 +85291,9 @@
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "particle|particles|粒子"
+          "particle|particles|粒子",
+          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
+          "topic:raymarching-sdf"
         ],
         "topics": [
           "raymarching-sdf",
@@ -85635,7 +85303,6 @@
           "multi-pass-feedback",
           "simulation-fluid",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -85755,7 +85422,7 @@
     {
       "id": "ll3fz4",
       "name": "I've seen...",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "Blade Runner 氛围的外星前哨/体素城市场景",
       "author": "ocb",
       "likes": 116,
       "sequence": 960,
@@ -85767,7 +85434,7 @@
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
         "technique.geometry.voxel-grid",
-        "technique.media-input.music-fft",
+        "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
         "technique.media-input.video",
         "technique.postprocess.antialiasing",
@@ -85775,8 +85442,8 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
+        "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
         "technique.state-simulation.multi-pass"
       ],
@@ -85784,7 +85451,7 @@
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/体素_网格遍历",
-        "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/音视频与输入/视频输入",
         "技术实现/后处理/抗锯齿",
@@ -85792,8 +85459,8 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
+        "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -85801,7 +85468,7 @@
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
         "technique.geometry.voxel-grid",
-        "technique.media-input.music-fft",
+        "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
         "technique.media-input.video",
         "technique.postprocess.antialiasing",
@@ -85809,8 +85476,8 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
+        "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
@@ -85820,8 +85487,6 @@
         "visual_score": 30,
         "matched_terms": [
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
@@ -85834,7 +85499,9 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture",
-          "topic:texture-media"
+          "topic:texture-media",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials"
         ],
         "topics": [
           "raymarching-sdf",
@@ -85845,7 +85512,6 @@
           "multi-pass-feedback",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -85867,7 +85533,7 @@
           "texture": 3
         },
         "preview_capability": "missing-media",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_voxel_outpost_scene"
       }
     },
     {
@@ -86313,7 +85979,6 @@
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.media-input.video",
         "technique.procedural-signal.fbm",
@@ -86331,7 +85996,6 @@
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/fBM_多层噪声",
@@ -86349,7 +86013,6 @@
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.media-input.video",
         "technique.procedural-signal.fbm",
@@ -86715,8 +86378,8 @@
       "primary_visual_path": "visual.organic-character.skeleton-motion",
       "primary_visual_label_path": "主分类/生物与角色/骨骼_动作_程序角色",
       "secondary_paths": [
+        "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.tonemapping",
@@ -86732,8 +86395,8 @@
         "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
+        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色调映射",
@@ -86749,8 +86412,8 @@
         "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
+        "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.tonemapping",
@@ -86777,15 +86440,15 @@
           "input:cubemap",
           "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
           "topic:path-tracing",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "bloom|glow|辉光|光晕"
+          "bloom|glow|辉光|光晕",
+          "tonemap|tonemap|ACES|gamma|色调映射",
+          "fbm|多层噪声|octave"
         ],
         "topics": [
           "shader-fundamentals",
@@ -86798,7 +86461,6 @@
           "multi-pass-feedback",
           "simulation-fluid",
           "patterns-geometry",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -88013,9 +87675,9 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
@@ -88030,9 +87692,9 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
@@ -88047,9 +87709,9 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
@@ -88070,8 +87732,6 @@
           "pass:buffer",
           "input:keyboard",
           "keyboard|键盘",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -88080,7 +87740,9 @@
           "topic:procedural-noise",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "particle|particles|粒子"
+          "particle|particles|粒子",
+          "temporal|accumulat|reproject|iFrame|时间累积",
+          "mouse|iMouse|鼠标"
         ],
         "topics": [
           "shader-fundamentals",
@@ -88092,7 +87754,6 @@
           "multi-pass-feedback",
           "simulation-fluid",
           "patterns-geometry",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -88883,7 +88544,6 @@
       "primary_visual_label_path": "主分类/抽象与图案/分形",
       "secondary_paths": [
         "technique.media-input.mic-webcam",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.fractal-folding",
         "technique.runtime.complete-preview",
@@ -88892,7 +88552,6 @@
       ],
       "secondary_label_paths": [
         "技术实现/音视频与输入/麦克风_摄像头",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/运行能力/可完整预览",
@@ -88901,7 +88560,6 @@
       ],
       "all_paths": [
         "technique.media-input.mic-webcam",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.fractal-folding",
         "technique.runtime.complete-preview",
@@ -88916,8 +88574,6 @@
           "分形|fractal|mandel|julia|menger|apollonian|kleinian",
           "input:mic",
           "mic|webcam|麦克风|摄像头",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "texture (|textureLod|纹理采样|贴图",
@@ -88926,7 +88582,6 @@
         "topics": [
           "shader-fundamentals",
           "fractal-folding",
-          "audio-sound",
           "texture-media",
           "optimization-code-golf",
           "visual-composition"
@@ -89239,11 +88894,11 @@
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.noise",
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.pbr-brdf",
         "technique.runtime.external-media",
@@ -89256,11 +88911,11 @@
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/运行能力/依赖外部媒体",
@@ -89273,11 +88928,11 @@
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
-        "technique.media-input.music-fft",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.noise",
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.pbr-brdf",
         "technique.runtime.external-media",
@@ -89299,15 +88954,15 @@
           "keyboard|键盘",
           "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
           "topic:path-tracing",
-          "music|FFT|spectrum|音频|频谱",
-          "topic:audio-sound",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "bloom|glow|辉光|光晕",
           "topic:postprocessing",
-          "tonemap|tonemap|ACES|gamma|色调映射"
+          "tonemap|tonemap|ACES|gamma|色调映射",
+          "fbm|多层噪声|octave",
+          "topic:procedural-noise"
         ],
         "topics": [
           "raymarching-sdf",
@@ -89319,7 +88974,6 @@
           "simulation-fluid",
           "patterns-geometry",
           "space-energy",
-          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"

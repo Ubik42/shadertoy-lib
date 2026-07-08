@@ -111,14 +111,14 @@
 
 ### 星空、星云、行星与宇宙尺度（4）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/后处理/Bloom_Glow、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/后处理/Bloom_Glow、技术实现/运行能力/依赖键盘_鼠标交互。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层 | 5 | 封顶 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bl… |
 | #63 Planet Shadertoy / 程序化行星飞行 demo | 5 | 封顶 | 大场景可以拆成独立求交模块，再由 maxd 控制遮挡顺序。；根据相机高度切换远景球体和近景地形，是行星 shader 的关键技巧。；环带可以用 hash + 体素步进生成小行星群… |
 | #879 Space Race / 大型单 pass 太空赛车 raymarch shader | 5 | 参考 | 同一条 path() 可以同时驱动镜头、主体运动、赛道坐标变换和 HUD 曲线，能让复杂场景保持同步。；glow trap 不需要真实体积光：在 raymarch 中记录到发光部… |
-| #960 I've seen... / 太空、星云或天体视觉效果 | 5 | 参考 | 把外部纹理/音频/视频等输入当作可替换资源层。；大型场景组织、材质 ID、模块化与镜头：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。；技术实现/几何生成/解… |
+| #960 I've seen... / Blade Runner 氛围的外星前哨/体素城市场景 | 5 | 参考 | 把外部纹理/音频/视频等输入当作可替换资源层。；大型场景组织、材质 ID、模块化与镜头：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。；技术实现/几何生成/解… |
 
 ### 云、雾、烟与体积积分（3）
 
@@ -141,7 +141,7 @@
 
 ### Shader 内应用、小游戏、GUI 与文字系统（2）
 
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/音视频与输入/键盘、技术实现/音视频与输入/纹理采样。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/音视频与输入/键盘、技术实现/音视频与输入/鼠标。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -189,7 +189,7 @@
 
 **对照阅读**
 
-#865 Rainy London / 太空、星云或天体视觉效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#960 I've seen... / 太空、星云或天体视觉效果、#257 Homeward / 多 pass 峡谷飞行短片 shader
+#865 Rainy London / 太空、星云或天体视觉效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#257 Homeward / 多 pass 峡谷飞行短片 shader、#327 Morning Commute / 清晨列车通勤场景
 
 **边界与注意**
 
@@ -493,7 +493,7 @@ Image pass 超过 1400 行，Sound pass 生成风声。场景由多个成熟模�
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市
 
 **边界与注意**
 
@@ -843,19 +843,19 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 - 角色不是骨骼模型或 mesh，没有真实拓扑、绑定和复杂姿态，只适合学习 SDF 角色造型思路。
 - 地形高度非常简化，残骸也是低成本圆角盒实例；近看不会有完整环境资产的细节量。
 
-### #960 I've seen... / 太空、星云或天体视觉效果
+### #960 I've seen... / Blade Runner 氛围的外星前哨/体素城市场景
 
 - 原站：https://www.shadertoy.com/view/ll3fz4
 - 深读：[doc](../../../deep-generated/shaders/ll3fz4-I_ve_seen.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：星空、星云、行星与宇宙尺度、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、体素_网格遍历、音乐 FFT
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_voxel_outpost_scene）
+- 技术标签：星空、星云、行星与宇宙尺度、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、体素_网格遍历、鼠标
 - Pass/Input：pass buffer 1，image 1；input texture 3，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-I've seen... 是一个太空、星云或天体视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、path tracing / ray tracing、texture / media sampling。它还会采样 musicstream、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+I've seen... 是一个 Blade Runner 氛围的外星前哨/体素城市场景。主要视觉都在 Image pass 中完成，技术线索包括 analytic ray tracing、三套交错体素网格、窗口/金属/地面材质、星空月面、lava emissive 和 lens flare。Buffer A 只是 musicstream stub，占位输出蓝色，不参与 Image pass。
 
 **做法拆解**
 
@@ -877,8 +877,8 @@ I've seen... 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 这条记录已完成源码主路径复核，仍需要补鼠标视角和远近景截图。
+- 如果后续用于 shader 生成参考，应重点复用 voxel grid traversal、窗口发光和星体/尘埃后处理；musicstream 不是渲染依赖。
 - thumbnail: assets/love-top-1000/000116-ll3fz4-I_ve_seen.../thumbnail.jpg
 
 ### #256 Turn n' Burn / 多 pass 飞行演示 shader
@@ -964,7 +964,7 @@ I've seen... 是一个太空、星云或天体视觉效果。代码结构属于 
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_crt_screen_pipeline）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、Cubemap、键盘、音乐 FFT、纹理采样、抗锯齿
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、Cubemap、键盘、鼠标、纹理采样、抗锯齿
 - Pass/Input：pass buffer 4，common 1，cubemap 1，image 1；input buffer 6，cubemap 2，keyboard 2，texture 2；预览 视觉可预览
 
 **为什么读它**
@@ -1025,7 +1025,7 @@ CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/�
 
 **对照阅读**
 
-#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#595 Elephant / 复杂的 procedural SDF 象群场景、#101 Tree in the wind / 全程序的风中枫树场景
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#595 Elephant / 复杂的 procedural SDF 象群场景、#665 On the salt lake / 单 pass SDF 人物步行动画
 
 **边界与注意**
 
@@ -1063,7 +1063,7 @@ Image + Common。Common 里放旋转、随机哈希、面板/太阳能板/六边
 
 **对照阅读**
 
-#879 Space Race / 大型单 pass 太空赛车 raymarch shader、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
+#879 Space Race / 大型单 pass 太空赛车 raymarch shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#332 Columns and Lights / 程序化地下柱廊 raymarch
 
 **边界与注意**
 
@@ -1177,7 +1177,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -1288,7 +1288,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
 
 **边界与注意**
 
@@ -1363,7 +1363,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
 
 **边界与注意**
 
@@ -1378,7 +1378,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、音乐 FFT、纹理采样、色调映射、Value_Perlin_Simplex 噪声
+- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、纹理采样、色调映射、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1401,7 +1401,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **对照阅读**
 
-#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#673 Matroshka! / 音频生成或音画同步、#524 The Popular Shader / demoscene 风格的机器人舞台 shader
+#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#524 The Popular Shader / demoscene 风格的机器人舞台 shader、#836 You Are Here / 程序化沙发静物场景
 
 **边界与注意**
 
@@ -1777,7 +1777,7 @@ Matroshka! 是一个以程序几何为核心的三维 shader。代码结构属�
 
 **对照阅读**
 
-#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#836 You Are Here / 程序化沙发静物场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#960 I've seen... / 太空、星云或天体视觉效果
+#836 You Are Here / 程序化沙发静物场景、#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#865 Rainy London / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -1815,7 +1815,7 @@ Rainy London 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#960 I've seen... / 太空、星云或天体视觉效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
+#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#960 I've seen... / Blade Runner 氛围的外星前哨/体素城市场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 

@@ -744,7 +744,7 @@ fwidth 可以用来给程序化阶梯、fract、floor、grid line 做屏幕空�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：4 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3_musicstream_unused）
-- 技术标签：Hash、随机、噪声与 fBM、大型场景组织、材质 ID、模块化与镜头、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、音乐 FFT、fBM_多层噪声、Hash_随机
+- 技术标签：Hash、随机、噪声与 fBM、大型场景组织、材质 ID、模块化与镜头、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass common 1，image 1；input musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -1275,7 +1275,7 @@ sin(k * scalarField) 的零交叉可以快速生成等值线。；fwidth 是屏�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、音乐 FFT、Blur_Gaussian_Bokeh、可完整预览、时间累积
+- 技术标签：坐标系统、时间驱动与调色、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、Blur_Gaussian_Bokeh、可完整预览、时间累积
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1577,7 +1577,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 核心，优先级 87
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、Shader 内应用、小游戏、GUI 与文字系统、音乐 FFT、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：Hash、随机、噪声与 fBM、Shader 内应用、小游戏、GUI 与文字系统、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1652,7 +1652,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、SDF_Raymarching、2D SDF 图形、音乐 FFT、纹理采样、Blur_Gaussian_Bokeh、分形_空间折叠、路径追踪
+- 技术标签：坐标系统、时间驱动与调色、SDF_Raymarching、2D SDF 图形、纹理采样、Blur_Gaussian_Bokeh、分形_空间折叠、路径追踪、反射_折射_Fresnel
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1675,7 +1675,7 @@ dvd_d、dvd_v、dvd_c 和 dvd 用 2D SDF 拼出 DVD 字样和下方椭圆盘。c
 
 **对照阅读**
 
-#364 Pretty Hip / 极简 2D 菱形方格动效、#611 70s Melt / 正弦迭代 warp 的迷幻色场、#442 Ring Twister / 完全 2D 的扭转环带 shader、#487 Jeweled Vortex / 以复平面/极坐标幂变换为核心的 2D 数学漩涡
+#442 Ring Twister / 完全 2D 的扭转环带 shader、#487 Jeweled Vortex / 以复平面/极坐标幂变换为核心的 2D 数学漩涡、#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#364 Pretty Hip / 极简 2D 菱形方格动效
 
 **边界与注意**
 
@@ -1902,7 +1902,7 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 
 **对照阅读**
 
-#694 Favela / “六边形网格里的等距城市生成器”、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
+#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习
 
 **边界与注意**
 
@@ -1955,7 +1955,7 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 85
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、音乐 FFT、Blur_Gaussian_Bokeh、可完整预览
+- 技术标签：火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、Blur_Gaussian_Bokeh、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1993,7 +1993,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 85
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：火焰、极光、闪电、等离子与能量线、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、2D SDF 图形、鼠标、音乐 FFT、抗锯齿、Bloom_Glow
+- 技术标签：火焰、极光、闪电、等离子与能量线、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、2D SDF 图形、鼠标、抗锯齿、Bloom_Glow、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2204,7 +2204,7 @@ fract 方格坐标加中心距离相位，能快速做可循环的网格波纹�
 
 **对照阅读**
 
-#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#442 Ring Twister / 完全 2D 的扭转环带 shader、#611 70s Melt / 正弦迭代 warp 的迷幻色场
+#442 Ring Twister / 完全 2D 的扭转环带 shader、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#959 Light Circles / 19 行极简日食 halo shader
 
 **边界与注意**
 

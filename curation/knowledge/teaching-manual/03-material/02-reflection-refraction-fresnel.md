@@ -463,7 +463,7 @@ Buffer A 是完整主体渲染。Scene 用 Sphere、Box、UnionSoft、SubstractR
 
 **对照阅读**
 
-#197 Fractured Orb / 碎裂透明球体 shader、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#402 marble / 玻璃弹珠 raymarch shader、#239 prism liquid / 透明棱镜与液滴的 raymarch 小品
+#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#402 marble / 玻璃弹珠 raymarch shader、#239 prism liquid / 透明棱镜与液滴的 raymarch 小品、#197 Fractured Orb / 碎裂透明球体 shader
 
 **边界与注意**
 
@@ -516,7 +516,7 @@ Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF 
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：3 / 核心，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_heartfelt_rain_window_deep）
-- 技术标签：水体与海面、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、Blur_Gaussian_Bokeh
+- 技术标签：水体与海面、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、SDF_Raymarching、鼠标、纹理采样、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass image 1；input musicstream 2，texture 1；预览 媒体缺失
 
 **为什么读它**
@@ -539,7 +539,7 @@ Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF 
 
 **对照阅读**
 
-#686 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现、#23 Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader、#149 Spout / 折射水柱 raymarch 实验、#224 Displacement with Dispersion / 由反馈动力系统驱动的色散位移 shader
+#686 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现、#149 Spout / 折射水柱 raymarch 实验、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#23 Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader
 
 **边界与注意**
 
@@ -591,7 +591,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 进阶，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、PBR、BRDF、粗糙度与金属度、SDF_Raymarching、音乐 FFT、纹理采样、色散_RGB Shift、Hash_随机
+- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、PBR、BRDF、粗糙度与金属度、SDF_Raymarching、纹理采样、色散_RGB Shift、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -652,7 +652,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 
 **对照阅读**
 
-#607 Multiple Transparency / 手动 ray stack 的多透明物体实验、#224 Displacement with Dispersion / 由反馈动力系统驱动的色散位移 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader
+#607 Multiple Transparency / 手动 ray stack 的多透明物体实验、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#224 Displacement with Dispersion / 由反馈动力系统驱动的色散位移 shader
 
 **边界与注意**
 
@@ -916,7 +916,7 @@ Buffer A 负责主渲染。map 先把空间缩放和旋转，再用 icosahedronV
 
 **对照阅读**
 
-#512 Refraction + post proc / 实时 SDF 折射和后处理示例、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#189 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader
+#512 Refraction + post proc / 实时 SDF 折射和后处理示例、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#189 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader、#607 Multiple Transparency / 手动 ray stack 的多透明物体实验
 
 **边界与注意**
 
@@ -954,7 +954,7 @@ Buffer A 和 Buffer B 都在生成随时间演化的向量/状态场。Buffer A 
 
 **对照阅读**
 
-#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#197 Fractured Orb / 碎裂透明球体 shader、#454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#668 Crystal Drops / 多 pass 透明液滴光学 shader
+#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#197 Fractured Orb / 碎裂透明球体 shader
 
 **边界与注意**
 
@@ -1652,7 +1652,7 @@ DragonBall 是一个极简透明橙色球 SDF shader。它用 32 步 sphere trac
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 案例，优先级 82
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_liquid_carbon_demoscene_dof）
-- 技术标签：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、2D SDF 图形、音乐 FFT、Bloom_Glow、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声
+- 技术标签：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、2D SDF 图形、Bloom_Glow、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 1，musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -1675,7 +1675,7 @@ DragonBall 是一个极简透明橙色球 SDF shader。它用 32 步 sphere trac
 
 **对照阅读**
 
-#668 Crystal Drops / 多 pass 透明液滴光学 shader、#8 Heartfelt / 屏幕空间雨窗 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#114 Abstract Glassy Field / 发热玻璃 blob 通道
+#668 Crystal Drops / 多 pass 透明液滴光学 shader、#114 Abstract Glassy Field / 发热玻璃 blob 通道、#8 Heartfelt / 屏幕空间雨窗 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader
 
 **边界与注意**
 

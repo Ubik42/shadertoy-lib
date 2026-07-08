@@ -75,9 +75,9 @@
 | 技术实现/运行能力/依赖外部媒体 | 13 |
 | 技术实现/后处理/色调映射 | 12 |
 | 技术实现/状态与模拟/多 Pass 管线 | 12 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 10 |
 | 技术实现/音视频与输入/纹理采样 | 10 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 10 |
-| 技术实现/状态与模拟/反馈 Buffer | 10 |
 
 ## 技术簇与合并阅读
 
@@ -159,7 +159,7 @@
 
 **对照阅读**
 
-#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果
+#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -250,7 +250,7 @@ Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 rend
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 98
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、音乐 FFT、Bloom_Glow、色调映射
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、Bloom_Glow、色调映射、fBM_多层噪声
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -348,7 +348,7 @@ Disney BSDF 茶具 path tracing shader。它用 SDF 建模茶壶、玻璃杯、�
 
 **对照阅读**
 
-#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果
+#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#937 RiverScape / 水体峡湾 progressive path tracer、#700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...
 
 **边界与注意**
 
@@ -363,7 +363,7 @@ Disney BSDF 茶具 path tracing shader。它用 SDF 建模茶壶、玻璃杯、�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 教程，优先级 97
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、音乐 FFT、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、视频输入、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 2，image 1；input buffer 5，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -386,7 +386,7 @@ Veach 1997 Fig 9.4 是一个太空、星云或天体视觉效果。代码结构�
 
 **对照阅读**
 
-#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验
+#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验
 
 **边界与注意**
 
@@ -688,7 +688,7 @@ Pseudo Realtime Path Tracing 可作为“少样本伪路径追踪”的工程参
 
 **对照阅读**
 
-#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验
+#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果
 
 **边界与注意**
 

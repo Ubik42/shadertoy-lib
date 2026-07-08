@@ -441,7 +441,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、云、雾、烟与体积积分、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、音乐 FFT、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
+- 技术标签：读 ShaderToy 工程、拆函数与调试、云、雾、烟与体积积分、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1488,7 +1488,7 @@ Image pass 的核心是 Cells(p, move, numCells, count, blur)。它在当前网�
 
 **对照阅读**
 
-#106 Digital Brain / Voronoi 科技网络纹理、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#906 Voronoi - smooth / smooth Voronoi 教学 shader
+#106 Digital Brain / Voronoi 科技网络纹理、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#906 Voronoi - smooth / smooth Voronoi 教学 shader、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader
 
 **边界与注意**
 
@@ -1807,7 +1807,7 @@ Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 案例，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_simplex_noise_wave_contours_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、音乐 FFT、抗锯齿、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、抗锯齿、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1830,7 +1830,7 @@ Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader�
 
 **对照阅读**
 
-#944 Snowy / 纯程序 2D 雪景 shader、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#906 Voronoi - smooth / smooth Voronoi 教学 shader
+#944 Snowy / 纯程序 2D 雪景 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#906 Voronoi - smooth / smooth Voronoi 教学 shader、#808 Voronoi - metrics / 展示 Voronoi 距离度量影响的基础 shader
 
 **边界与注意**
 

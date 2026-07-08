@@ -239,7 +239,7 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：5 / 参考，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、鼠标、音乐 FFT、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、鼠标、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -262,7 +262,7 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 
 **对照阅读**
 
-#51 Goo / 半透明黏液材质 shader、#15 Snail / 高度完整的程序化微距自然场景、#98 Luminescence / 程序深海水母群渲染器、#877 Wax (fake subsurface) / SDF 蜡质材质演示
+#15 Snail / 高度完整的程序化微距自然场景、#51 Goo / 半透明黏液材质 shader、#877 Wax (fake subsurface) / SDF 蜡质材质演示、#251 Sea Creature / 递归 SDF 海洋生物 shader
 
 **边界与注意**
 
@@ -338,7 +338,7 @@ SDF 软体材质可以用噪声扰动体积边界。；次表面散射可通过�
 
 **对照阅读**
 
-#98 Luminescence / 程序深海水母群渲染器、#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader、#635 Alien cocoons / 外星生物茧 raymarch shader、#877 Wax (fake subsurface) / SDF 蜡质材质演示
+#98 Luminescence / 程序深海水母群渲染器、#877 Wax (fake subsurface) / SDF 蜡质材质演示、#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader、#251 Sea Creature / 递归 SDF 海洋生物 shader
 
 **边界与注意**
 
@@ -490,7 +490,7 @@ thickness 可以通过沿反法线方向探测距离场近似，不必真实体�
 
 **对照阅读**
 
-#98 Luminescence / 程序深海水母群渲染器、#51 Goo / 半透明黏液材质 shader、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader
+#98 Luminescence / 程序深海水母群渲染器、#51 Goo / 半透明黏液材质 shader、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#251 Sea Creature / 递归 SDF 海洋生物 shader
 
 **边界与注意**
 
@@ -654,7 +654,7 @@ abs(mod(length(p),period)-period/2) 是生成同心薄壳的紧凑写法。；�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_jellyfish_volume_tentacles）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、水体与海面、曲线_线段距离、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、色调映射
+- 技术标签：SDF 基元、布尔组合与 Raymarching、水体与海面、曲线_线段距离、SDF_Raymarching、鼠标、纹理采样、色调映射、Hash_随机
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -677,7 +677,7 @@ abs(mod(length(p),period)-period/2) 是生成同心薄壳的紧凑写法。；�
 
 **对照阅读**
 
-#251 Sea Creature / 递归 SDF 海洋生物 shader、#51 Goo / 半透明黏液材质 shader、#635 Alien cocoons / 外星生物茧 raymarch shader、#877 Wax (fake subsurface) / SDF 蜡质材质演示
+#251 Sea Creature / 递归 SDF 海洋生物 shader、#51 Goo / 半透明黏液材质 shader、#877 Wax (fake subsurface) / SDF 蜡质材质演示、#15 Snail / 高度完整的程序化微距自然场景
 
 **边界与注意**
 

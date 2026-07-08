@@ -203,6 +203,27 @@ function cleanText(value: unknown): string {
   return String(value ?? '').replace(/\r/g, '').replace(/\s+/g, ' ').trim();
 }
 
+function hasMusicLikeInput(inputTypes: Record<string, number>): boolean {
+  return (inputTypes.music ?? 0) > 0 || (inputTypes.musicstream ?? 0) > 0;
+}
+
+function audioInputMarkedMetadataOnly(text: string): boolean {
+  return [
+    /(?:musicstream|music|音频|SoundCloud|配乐|海浪声)[^。；\n]{0,120}(?:未|没有|不)(?:实际)?(?:被)?(?:采样|读取|参与|依赖|驱动)/i,
+    /(?:未|没有|不)(?:实际)?(?:采样|读取|依赖|驱动)[^。；\n]{0,120}(?:musicstream|music|音频|SoundCloud|配乐|该通道)/i,
+    /本地\s*GLSL[^。；\n]{0,80}未采样音频/i,
+    /不是音频响应/i,
+    /不作为画面生成主分类/i,
+    /画面(?:核心)?不依赖音频/i,
+  ].some((pattern) => pattern.test(text));
+}
+
+function hasActiveAudioInput(record: KnowledgeRecord, haystack: string): boolean {
+  if ((record.pass_types?.sound ?? 0) > 0) return true;
+  if (!hasMusicLikeInput(record.input_types ?? {})) return false;
+  return !audioInputMarkedMetadataOnly(haystack);
+}
+
 function labelFor(nodeByPath: Map<string, FlatNode>, path: string): string {
   return nodeByPath.get(path)?.label_path ?? path;
 }
@@ -259,6 +280,10 @@ function visualHaystack(record: KnowledgeRecord): string {
 }
 
 function scoreRule(rule: Rule, record: KnowledgeRecord, haystack: string, includeBoosts = true): RuleResult {
+  if (rule.path === 'technique.media-input.music-fft' && !hasActiveAudioInput(record, haystack)) {
+    return { path: rule.path, score: 0, matched_terms: [] };
+  }
+
   let score = 0;
   const matched = new Set<string>();
 
@@ -320,7 +345,7 @@ function runtimePaths(record: KnowledgeRecord, haystack: string): string[] {
 
   const externalInputTypes = Object.keys(inputTypes).filter((type) => type !== 'buffer');
   if (externalInputTypes.length > 0) paths.add('technique.runtime.external-media');
-  if ((inputTypes.music ?? 0) > 0 || (inputTypes.musicstream ?? 0) > 0 || (passTypes.sound ?? 0) > 0) {
+  if (hasActiveAudioInput(record, haystack)) {
     paths.add('technique.runtime.audio-dependent');
   }
   if ((inputTypes.mic ?? 0) > 0 || (inputTypes.webcam ?? 0) > 0) paths.add('technique.runtime.permission-input');

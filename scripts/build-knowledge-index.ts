@@ -517,6 +517,7 @@ function derivePreviewCapability(input: {
   passTypes: Record<string, number>;
   inputTypes: Record<string, number>;
   mediaMap: MediaMap;
+  audioInputActive?: boolean;
 }): PreviewCapabilityRecord {
   const allInputs = input.passes.flatMap((pass) => pass.inputs ?? []);
   const missingMediaInputs = allInputs
@@ -530,7 +531,11 @@ function derivePreviewCapability(input: {
     notes.push('包含 sound pass，查看器可生成并播放 shader 合成声音。');
   }
   if ((input.inputTypes.music ?? 0) > 0 || (input.inputTypes.musicstream ?? 0) > 0) {
-    notes.push('依赖 music/musicstream，查看器可生成 WebAudio FFT/waveform 纹理；缺失外部流时使用 synthetic fallback。');
+    if (input.audioInputActive === false) {
+      notes.push('包含 music/musicstream 元数据，但复核显示 GLSL 未采样音频；这里只作为外部媒体缺口记录。');
+    } else {
+      notes.push('依赖 music/musicstream，查看器可生成 WebAudio FFT/waveform 纹理；缺失外部流时使用 synthetic fallback。');
+    }
   }
   if ((input.inputTypes.mic ?? 0) > 0) {
     notes.push('依赖麦克风输入，查看器可在浏览器授权后生成实时 FFT/waveform 纹理。');
@@ -599,6 +604,47 @@ function sortTopics(topics: string[]): string[] {
   });
 }
 
+function hasMusicLikeInput(inputTypes: Record<string, number>): boolean {
+  return (inputTypes.music ?? 0) > 0 || (inputTypes.musicstream ?? 0) > 0;
+}
+
+function audioInputMarkedMetadataOnly(text: string): boolean {
+  return [
+    /(?:musicstream|music|音频|SoundCloud|配乐|海浪声)[^。；\n]{0,120}(?:未|没有|不)(?:实际)?(?:被)?(?:采样|读取|参与|依赖|驱动)/i,
+    /(?:未|没有|不)(?:实际)?(?:采样|读取|依赖|驱动)[^。；\n]{0,120}(?:musicstream|music|音频|SoundCloud|配乐|该通道)/i,
+    /本地\s*GLSL[^。；\n]{0,80}未采样音频/i,
+    /不是音频响应/i,
+    /不作为画面生成主分类/i,
+    /画面(?:核心)?不依赖音频/i,
+  ].some((pattern) => pattern.test(text));
+}
+
+function hasActiveAudioInput(
+  text: string,
+  passTypes: Record<string, number>,
+  inputTypes: Record<string, number>,
+): boolean {
+  if ((passTypes.sound ?? 0) > 0) return true;
+  if (!hasMusicLikeInput(inputTypes)) return false;
+  return !audioInputMarkedMetadataOnly(text);
+}
+
+function recordAudioUsageText(record: KnowledgeRecord): string {
+  return [
+    record.name,
+    record.zh_subtitle,
+    record.original_description,
+    ...(record.shadertoy_tags ?? []),
+    record.visual_summary,
+    record.code_understanding,
+    record.rewritten_summary,
+    ...(record.reusable_tips ?? []),
+    ...(record.limitations ?? []),
+    record.second_pass_review,
+    record.ai_context,
+  ].join('\n');
+}
+
 function cleanTopicOverrideList(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   return sortTopics(value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0));
@@ -626,13 +672,15 @@ function applyTopicOverrides(records: KnowledgeRecord[], overrides: Record<strin
 }
 
 function inferTopics(haystack: string, passTypes: Record<string, number>, inputTypes: Record<string, number>): string[] {
-  const topics = topicRules
+  let topics = topicRules
     .filter((rule) => rule.terms.some((term) => term.test(haystack)))
     .map((rule) => rule.id);
 
   if ((passTypes.buffer ?? 0) > 0) topics.push('multi-pass-feedback');
-  if ((passTypes.sound ?? 0) > 0 || (inputTypes.music ?? 0) > 0 || (inputTypes.musicstream ?? 0) > 0) {
+  if (hasActiveAudioInput(haystack, passTypes, inputTypes)) {
     topics.push('audio-sound');
+  } else {
+    topics = topics.filter((topic) => topic !== 'audio-sound');
   }
   if ((inputTypes.texture ?? 0) > 0 || (inputTypes.cubemap ?? 0) > 0 || (inputTypes.video ?? 0) > 0) {
     topics.push('texture-media');
@@ -843,16 +891,6 @@ async function buildRecord(file: string, sequence: number, mediaMap: MediaMap): 
   const limitations = parseList(sections['局限'] ?? '');
   const secondPassReview = sections['二次复查记录'] ?? '';
   const sourceFiles = await listSourceFiles(localFolder);
-  const capability = derivePreviewCapability({
-    id,
-    name,
-    localFolder,
-    passes,
-    passTypes,
-    inputTypes,
-    mediaMap,
-  });
-
   const haystack = [
     name,
     author,
@@ -868,6 +906,17 @@ async function buildRecord(file: string, sequence: number, mediaMap: MediaMap): 
     Object.keys(passTypes).join(' '),
     Object.keys(inputTypes).join(' '),
   ].join('\n');
+  const audioInputActive = hasActiveAudioInput(haystack, passTypes, inputTypes);
+  const capability = derivePreviewCapability({
+    id,
+    name,
+    localFolder,
+    passes,
+    passTypes,
+    inputTypes,
+    mediaMap,
+    audioInputActive,
+  });
   const topics = inferTopics(haystack, passTypes, inputTypes);
   const zhSubtitle = buildChineseSubtitle({
     name,
@@ -1056,7 +1105,10 @@ async function buildSubtitleRecords(records: KnowledgeRecord[]): Promise<Subtitl
   return subtitles;
 }
 
-async function buildPreviewCapabilities(mediaMap: MediaMap): Promise<PreviewCapabilityFile> {
+async function buildPreviewCapabilities(
+  mediaMap: MediaMap,
+  audioInputActiveById = new Map<string, boolean>(),
+): Promise<PreviewCapabilityFile> {
   const catalog = await readJson<CatalogFile>(catalogFile);
   const catalogDir = dirname(catalogFile);
   const capabilities: PreviewCapabilityRecord[] = [];
@@ -1075,6 +1127,7 @@ async function buildPreviewCapabilities(mediaMap: MediaMap): Promise<PreviewCapa
       passTypes,
       inputTypes,
       mediaMap,
+      audioInputActive: audioInputActiveById.get(entry.id),
     }));
   }
 
@@ -1377,7 +1430,13 @@ async function main(): Promise<void> {
   const topicOverrides = normalizeTopicOverrides(await readJson<TopicOverrideFile>(topicOverridesFile));
   applyTopicOverrides(records, topicOverrides);
 
-  const previewCapabilities = await buildPreviewCapabilities(mediaMap);
+  const audioInputActiveById = new Map(
+    records.map((record): [string, boolean] => [
+      record.id,
+      hasActiveAudioInput(recordAudioUsageText(record), record.pass_types, record.input_types),
+    ]),
+  );
+  const previewCapabilities = await buildPreviewCapabilities(mediaMap, audioInputActiveById);
   const topics = buildTopicRecords(records);
   const searchIndex = buildSearchIndex(records);
   const subtitleRecords = await buildSubtitleRecords(records);

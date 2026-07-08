@@ -1018,7 +1018,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、坐标系统、时间驱动与调色、曲线_线段距离、音乐 FFT、抗锯齿、Bloom_Glow、Hash_随机、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、坐标系统、时间驱动与调色、曲线_线段距离、抗锯齿、Bloom_Glow、Hash_随机、可完整预览、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1381,7 +1381,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 
 **对照阅读**
 
-#57 Hell / 体积地狱/火焰云 shader、#21 Plasma Globe / 程序化等离子球 shader、#181 Campfire at night / 高完成度的夜间篝火 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader
+#57 Hell / 体积地狱/火焰云 shader、#21 Plasma Globe / 程序化等离子球 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader
 
 **边界与注意**
 

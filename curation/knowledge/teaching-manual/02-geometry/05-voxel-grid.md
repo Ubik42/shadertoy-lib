@@ -69,7 +69,7 @@
 | 技术实现/渲染与材质/法线_阴影_AO | 25 |
 | 技术实现/运行能力/可完整预览 | 25 |
 | 技术实现/几何生成/体素_网格遍历 | 24 |
-| 技术实现/几何生成/SDF_Raymarching | 22 |
+| 技术实现/几何生成/SDF_Raymarching | 23 |
 | 技术实现/音视频与输入/纹理采样 | 17 |
 | 技术实现/运行能力/依赖外部媒体 | 17 |
 | 技术实现/程序信号/Hash_随机 | 13 |
@@ -85,7 +85,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（9）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -404,7 +404,7 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、Cubemap、音乐 FFT、Bloom_Glow、Blur_Gaussian_Bokeh
+- 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 1，common 1，image 1；input texture 2，buffer 1，cubemap 1；预览 完整可预览
 
 **为什么读它**

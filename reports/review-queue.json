@@ -5,227 +5,35 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 294,
+    "queued_count": 291,
     "p0": 0,
-    "p1": 42,
+    "p1": 39,
     "p2": 252,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 15,
-    "needs_quality_audit": 294
+    "quality_audited": 18,
+    "needs_quality_audit": 291
   },
   "counts_by_category": {
-    "complex-technique": 199,
+    "complex-technique": 196,
     "top-200-audit": 191,
-    "multi-pass-feedback": 137,
-    "preview-capability-gap": 97,
-    "media-runtime-audit": 91,
-    "interaction-audit": 53,
-    "missing-media": 51,
+    "multi-pass-feedback": 134,
+    "preview-capability-gap": 94,
+    "media-runtime-audit": 88,
+    "interaction-audit": 52,
+    "missing-media": 48,
     "preview-or-render-issue": 33,
     "rights-risk-review": 11
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 42,
+    "P1": 39,
     "P2": 252
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 294
+    "needs-quality-audit": 291
   },
   "queue": [
-    {
-      "id": "ltKGzc",
-      "name": "Rhodium Fractalscape",
-      "zh_subtitle": "分形结构或迭代形体效果",
-      "author": "Virgill",
-      "likes": 143,
-      "sequence": 695,
-      "priority": "P1",
-      "score": 52,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Path tracing / ray tracing topic needs technique audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ltKGzc",
-      "document_path": "curation/deep-generated/shaders/ltKGzc-Rhodium_Fractalscape.md",
-      "local_folder": "assets/love-top-1000/000143-ltKGzc-Rhodium_Fractalscape",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/virgill/4klang-rhodium"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "XttcWn",
-      "name": "[SH18] Humanity",
-      "zh_subtitle": "[SH18] Humanity 是一个程序化水体或海面效果",
-      "author": "davidar",
-      "likes": 120,
-      "sequence": 925,
-      "priority": "P1",
-      "score": 52,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XttcWn",
-      "document_path": "curation/deep-generated/shaders/XttcWn-_SH18_Humanity.md",
-      "local_folder": "assets/love-top-1000/000120-XttcWn-_SH18_Humanity",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 15,
-        "keyboard": 2,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/john-murphy-composer/adagio-in-d-minor-2014"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "ll3fz4",
-      "name": "I've seen...",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "ocb",
-      "likes": 116,
-      "sequence": 960,
-      "priority": "P1",
-      "score": 52,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Path tracing / ray tracing topic needs technique audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ll3fz4",
-      "document_path": "curation/deep-generated/shaders/ll3fz4-I_ve_seen.md",
-      "local_folder": "assets/love-top-1000/000116-ll3fz4-I_ve_seen...",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1,
-        "texture": 3
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/analogsweden/the-escape-moment-lost?in=jack-pittorino/sets/blade-runner-1"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "7lcczj",
       "name": "[4k] Fantasy Escape",
@@ -259,7 +67,6 @@
         "fractal-folding",
         "postprocessing",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -377,7 +184,6 @@
         "path-tracing",
         "simulation-fluid",
         "space-energy",
-        "audio-sound",
         "texture-media",
         "visual-composition"
       ],
@@ -1240,7 +1046,6 @@
         "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -1297,7 +1102,6 @@
         "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
-        "audio-sound",
         "texture-media",
         "optimization-code-golf",
         "visual-composition"
@@ -1355,7 +1159,6 @@
         "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -1738,7 +1541,6 @@
         "simulation-fluid",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -2397,7 +2199,6 @@
         "simulation-fluid",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -2450,7 +2251,6 @@
         "shader-fundamentals",
         "lighting-materials",
         "postprocessing",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -2678,7 +2478,6 @@
         "volumetric-clouds",
         "multi-pass-feedback",
         "space-energy",
-        "audio-sound",
         "texture-media",
         "visual-composition"
       ],
@@ -2849,7 +2648,6 @@
         "postprocessing",
         "multi-pass-feedback",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -2963,7 +2761,6 @@
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -3022,7 +2819,6 @@
         "lighting-materials",
         "multi-pass-feedback",
         "patterns-geometry",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "optimization-code-golf",
@@ -3088,7 +2884,6 @@
         "multi-pass-feedback",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "optimization-code-golf",
@@ -3148,7 +2943,6 @@
         "postprocessing",
         "multi-pass-feedback",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -3255,7 +3049,6 @@
         "postprocessing",
         "multi-pass-feedback",
         "space-energy",
-        "audio-sound",
         "texture-media",
         "visual-composition"
       ],
@@ -3416,7 +3209,6 @@
         "postprocessing",
         "multi-pass-feedback",
         "patterns-geometry",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -4133,7 +3925,6 @@
         "lighting-materials",
         "multi-pass-feedback",
         "patterns-geometry",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "optimization-code-golf",
@@ -4189,7 +3980,6 @@
         "raymarching-sdf",
         "lighting-materials",
         "multi-pass-feedback",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -4298,7 +4088,6 @@
         "multi-pass-feedback",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -4354,7 +4143,6 @@
         "multi-pass-feedback",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -4754,7 +4542,6 @@
         "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -4814,7 +4601,6 @@
         "multi-pass-feedback",
         "simulation-fluid",
         "patterns-geometry",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -4928,7 +4714,6 @@
         "multi-pass-feedback",
         "simulation-fluid",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -4987,7 +4772,6 @@
         "simulation-fluid",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -5100,7 +4884,6 @@
         "simulation-fluid",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "optimization-code-golf",
@@ -5161,7 +4944,6 @@
         "simulation-fluid",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -5220,7 +5002,6 @@
         "multi-pass-feedback",
         "simulation-fluid",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -5339,7 +5120,6 @@
         "multi-pass-feedback",
         "simulation-fluid",
         "patterns-geometry",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -5541,7 +5321,6 @@
         "postprocessing",
         "multi-pass-feedback",
         "patterns-geometry",
-        "audio-sound",
         "texture-media",
         "optimization-code-golf",
         "visual-composition"
@@ -5695,7 +5474,6 @@
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -5745,7 +5523,6 @@
         "volumetric-clouds",
         "multi-pass-feedback",
         "simulation-fluid",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "optimization-code-golf",
@@ -5801,7 +5578,6 @@
         "multi-pass-feedback",
         "simulation-fluid",
         "patterns-geometry",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -5958,7 +5734,6 @@
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -6012,7 +5787,6 @@
         "multi-pass-feedback",
         "simulation-fluid",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -6067,7 +5841,6 @@
         "multi-pass-feedback",
         "simulation-fluid",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -6125,7 +5898,6 @@
         "simulation-fluid",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -6408,7 +6180,6 @@
         "postprocessing",
         "multi-pass-feedback",
         "space-energy",
-        "audio-sound",
         "texture-media",
         "visual-composition"
       ],
@@ -6559,7 +6330,6 @@
       "topics": [
         "shader-fundamentals",
         "volumetric-clouds",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -6659,7 +6429,6 @@
         "volumetric-clouds",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -6824,7 +6593,6 @@
         "postprocessing",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "optimization-code-golf",
@@ -6881,7 +6649,6 @@
         "water-terrain-nature",
         "lighting-materials",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -6937,7 +6704,6 @@
         "postprocessing",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -6989,7 +6755,6 @@
         "lighting-materials",
         "path-tracing",
         "multi-pass-feedback",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -7160,7 +6925,6 @@
         "multi-pass-feedback",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -7421,7 +7185,6 @@
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
-        "audio-sound",
         "texture-media",
         "optimization-code-golf",
         "visual-composition"
@@ -7475,7 +7238,6 @@
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
-        "audio-sound",
         "interaction-game-ui",
         "visual-composition"
       ],
@@ -7628,7 +7390,6 @@
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "optimization-code-golf"
@@ -8054,7 +7815,6 @@
         "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -8217,7 +7977,6 @@
         "simulation-fluid",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -8275,7 +8034,6 @@
         "postprocessing",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "texture-media",
         "visual-composition"
       ],
@@ -8331,7 +8089,6 @@
         "multi-pass-feedback",
         "simulation-fluid",
         "patterns-geometry",
-        "audio-sound",
         "texture-media",
         "visual-composition"
       ],
@@ -8382,7 +8139,6 @@
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -8523,7 +8279,6 @@
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
-        "audio-sound",
         "texture-media"
       ],
       "pass_types": {
@@ -8569,7 +8324,6 @@
         "procedural-noise",
         "lighting-materials",
         "patterns-geometry",
-        "audio-sound",
         "texture-media",
         "visual-composition"
       ],
@@ -9169,7 +8923,6 @@
         "lighting-materials",
         "postprocessing",
         "patterns-geometry",
-        "audio-sound",
         "texture-media",
         "visual-composition"
       ],
@@ -9216,7 +8969,6 @@
         "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
-        "audio-sound",
         "texture-media"
       ],
       "pass_types": {
@@ -9298,7 +9050,6 @@
       "topics": [
         "shader-fundamentals",
         "postprocessing",
-        "audio-sound",
         "texture-media",
         "visual-composition"
       ],
@@ -9343,7 +9094,6 @@
         "procedural-noise",
         "lighting-materials",
         "patterns-geometry",
-        "audio-sound",
         "texture-media",
         "visual-composition"
       ],
@@ -10029,7 +9779,6 @@
         "water-terrain-nature",
         "postprocessing",
         "multi-pass-feedback",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -12449,7 +12198,6 @@
         "lighting-materials",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "visual-composition"
       ],
@@ -14204,7 +13952,6 @@
         "lighting-materials",
         "postprocessing",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "visual-composition"
       ],
@@ -14673,7 +14420,6 @@
         "lighting-materials",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "texture-media",
         "visual-composition"
       ],
@@ -14759,7 +14505,6 @@
         "fractal-folding",
         "lighting-materials",
         "space-energy",
-        "audio-sound",
         "visual-composition"
       ],
       "pass_types": {

@@ -938,7 +938,7 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 
 **对照阅读**
 
-#744 Flying Centipede / 单 pass 程序生物 shader、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...
+#744 Flying Centipede / 单 pass 程序生物 shader、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景
 
 **边界与注意**
 
@@ -1029,7 +1029,7 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_escherwave_feedback）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、音乐 FFT、法线_阴影_AO、反射_折射_Fresnel、体积渲染
+- 技术标签：空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、法线_阴影_AO、反射_折射_Fresnel、体积渲染、可完整预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -1052,7 +1052,7 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 
 **对照阅读**
 
-#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader、#484 tardigrade / 多 pass 的程序化水熊虫模型
+#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#228 Spiraled Layers / 用 SDF 生成卷曲层片阵列的 raymarch shader、#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader
 
 **边界与注意**
 
@@ -1204,7 +1204,7 @@ Soft-min 不只融合距离，也可以同步插值材质，适合做多色 meta
 
 **对照阅读**
 
-#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...
+#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#708 Mike / 高质量的 SDF 角色建模案例
 
 **边界与注意**
 
@@ -1280,7 +1280,7 @@ Common 收集基础 SDF：smooth min/max、sphere、ellipsoid、rounded box、ca
 
 **对照阅读**
 
-#708 Mike / 高质量的 SDF 角色建模案例、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#367 Wait.. what? CyberTruck! / 手工 SDF 建模的 Cybertruck 霓虹展示
+#708 Mike / 高质量的 SDF 角色建模案例、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#460 DULL SKULL - Prologue / SDF 骷髅头解剖练习
 
 **边界与注意**
 
@@ -1318,7 +1318,7 @@ Common 收集基础 SDF：smooth min/max、sphere、ellipsoid、rounded box、ca
 
 **对照阅读**
 
-#847 Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...
+#847 Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...
 
 **边界与注意**
 
@@ -1546,7 +1546,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#639 Bacterium / 显微镜风格 SDF 细菌场景、#377 Sculpture III / 单 pass 的抽象程序雕塑 shader、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...
+#639 Bacterium / 显微镜风格 SDF 细菌场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#377 Sculpture III / 单 pass 的抽象程序雕塑 shader、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...
 
 **边界与注意**
 
@@ -1695,7 +1695,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#273 Neon World / 重复 SDF 构建的霓虹通道 shader、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...
+#273 Neon World / 重复 SDF 构建的霓虹通道 shader、#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景
 
 **边界与注意**
 
@@ -1957,7 +1957,7 @@ Image pass 用 SDF 拼出完整场景。Map 中组合了球体、圆柱、线段
 
 **对照阅读**
 
-#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader
+#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader、#88 Abstract Corridor / 抽象破碎隧道 raymarch、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...
 
 **边界与注意**
 
@@ -1995,7 +1995,7 @@ Spherical Fibonacci 点适合在球面上均匀放置触须、刺、毛发或采
 
 **对照阅读**
 
-#744 Flying Centipede / 单 pass 程序生物 shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader
+#744 Flying Centipede / 单 pass 程序生物 shader、#370 Insect / 固定输入纹理驱动的程序化昆虫动画、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本
 
 **边界与注意**
 
@@ -2273,7 +2273,7 @@ Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 教程，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_commented_tile_dna_raymarch_deep）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、音乐 FFT、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass common 1，image 1；input cubemap 1；预览 完整可预览
 
 **为什么读它**
@@ -2879,7 +2879,7 @@ Raymarch 重复 hex 网格时要同时检查错位候选 cell，否则容易跨 
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、音乐 FFT、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel
+- 技术标签：空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -3333,7 +3333,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 87
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、高度场追踪、SDF_Raymarching、音乐 FFT、色调映射、fBM_多层噪声、Value_Perlin_Simplex 噪声
+- 技术标签：火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、高度场追踪、SDF_Raymarching、色调映射、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -3393,7 +3393,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#870 Crypt Roots / 程序根系洞穴 raymarch
+#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#870 Crypt Roots / 程序根系洞穴 raymarch
 
 **边界与注意**
 

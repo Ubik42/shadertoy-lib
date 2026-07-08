@@ -291,6 +291,27 @@ const textSignals: Array<[RegExp, ScoreSignal[]]> = [
   [/复刻|致敬|remake|tribute|game|GUI|UI|界面|课件/i, [score('systems.shader-app-game-ui', 12, '文本强调应用/UI/复刻')]],
 ];
 
+function hasMusicLikeInput(inputTypes: Record<string, number>): boolean {
+  return (inputTypes.music ?? 0) > 0 || (inputTypes.musicstream ?? 0) > 0;
+}
+
+function audioInputMarkedMetadataOnly(text: string): boolean {
+  return [
+    /(?:musicstream|music|音频|SoundCloud|配乐|海浪声)[^。；\n]{0,120}(?:未|没有|不)(?:实际)?(?:被)?(?:采样|读取|参与|依赖|驱动)/i,
+    /(?:未|没有|不)(?:实际)?(?:采样|读取|依赖|驱动)[^。；\n]{0,120}(?:musicstream|music|音频|SoundCloud|配乐|该通道)/i,
+    /本地\s*GLSL[^。；\n]{0,80}未采样音频/i,
+    /不是音频响应/i,
+    /不作为画面生成主分类/i,
+    /画面(?:核心)?不依赖音频/i,
+  ].some((pattern) => pattern.test(text));
+}
+
+function hasActiveAudioInput(record: KnowledgeRecord, text: string): boolean {
+  if ((record.pass_types?.sound ?? 0) > 0) return true;
+  if (!hasMusicLikeInput(record.input_types ?? {})) return false;
+  return !audioInputMarkedMetadataOnly(text);
+}
+
 async function main(): Promise<void> {
   const [taxonomy, records, shaderTaxonomy, overrides] = await Promise.all([
     readJson<LearningTaxonomy>(taxonomyPath),
@@ -387,11 +408,13 @@ function classifyRecord(
     ...(record.limitations ?? []),
     ...(record.shadertoy_tags ?? []),
   ].join(' ');
+  const audioInputActive = hasActiveAudioInput(record, text);
   for (const [pattern, signals] of textSignals) {
     if (pattern.test(text)) for (const signal of signals) add(signal);
   }
 
   for (const inputType of Object.keys(record.input_types ?? {})) {
+    if (['music', 'musicstream'].includes(inputType) && !audioInputActive) continue;
     if (['music', 'musicstream', 'mic', 'keyboard', 'webcam'].includes(inputType)) add(score('systems.audio-interaction', 6, `输入类型 ${inputType}`));
     if (['texture', 'cubemap', 'video', 'volume'].includes(inputType)) add(score('systems.texture-media', 4, `输入类型 ${inputType}`));
   }

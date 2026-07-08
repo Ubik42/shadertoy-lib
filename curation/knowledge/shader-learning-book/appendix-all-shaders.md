@@ -698,7 +698,7 @@
 | 692 | Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 94 | [doc](../../deep-generated/shaders/WdGcDt-Desert_Passage_II.md) |
 | 693 | SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目 | SDF 基元、布尔组合与 Raymarching | 2 | tutorial | 98 | [doc](../../deep-generated/shaders/Xl2XWt-SDF_Tutorial_1_box_balloon.md) |
 | 694 | Favela / “六边形网格里的等距城市生成器” | 2D 形状函数、mask 与抗锯齿 | 4 | core | 92 | [doc](../../deep-generated/shaders/ldGcDh-Favela.md) |
-| 695 | Rhodium Fractalscape / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 5 | reference | 90 | [doc](../../deep-generated/shaders/ltKGzc-Rhodium_Fractalscape.md) |
+| 695 | Rhodium Fractalscape / 4k intro 移植的 KIFS 水晶分形场景 | 空间重复、镜像、折叠与分形距离估计 | 5 | reference | 90 | [doc](../../deep-generated/shaders/ltKGzc-Rhodium_Fractalscape.md) |
 | 696 | Moebius Ants / Moebius Ants 是纯程序 SDF 场景 | SDF 基元、布尔组合与 Raymarching | 5 | reference | 93 | [doc](../../deep-generated/shaders/XssczX-Moebius_Ants.md) |
 | 697 | Type 2 Supernova / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 4 | core | 91 | [doc](../../deep-generated/shaders/lsyXDK-Type_2_Supernova.md) |
 | 698 | Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械... | 空间重复、镜像、折叠与分形距离估计 | 5 | reference | 94 | [doc](../../deep-generated/shaders/lt3cz7-Polyhedral_Gears.md) |
@@ -928,7 +928,7 @@
 | 922 | Terrian / 程序雪山峡谷与水面场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 94 | [doc](../../deep-generated/shaders/Xd3fR7-Terrian.md) |
 | 923 | Towers of Life / 把 Conway's Game of Life 历史堆叠成三维... | 流体、粒子、反应扩散与元胞自动机 | 5 | tutorial | 96 | [doc](../../deep-generated/shaders/MsXfRH-Towers_of_Life.md) |
 | 924 | Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre... | SDF 基元、布尔组合与 Raymarching | 5 | reference | 95 | [doc](../../deep-generated/shaders/4tXcRl-Simple_Greeble_-_Split4.md) |
-| 925 | [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果 | 流体、粒子、反应扩散与元胞自动机 | 5 | capstone | 98 | [doc](../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
+| 925 | [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟 | 流体、粒子、反应扩散与元胞自动机 | 5 | capstone | 98 | [doc](../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
 | 926 | [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md) |
 | 927 | Beautypi / 居中的程序化虹膜/眼睛 logo | Hash、随机、噪声与 fBM | 1 | case-study | 84 | [doc](../../deep-generated/shaders/lsfGRr-Beautypi.md) |
 | 928 | Cell / 受音乐频段驱动的有机细胞管线 shader | 音频、鼠标、键盘与交互控制 | 4 | core | 94 | [doc](../../deep-generated/shaders/Xdl3R4-Cell.md) |
@@ -963,7 +963,7 @@
 | 957 | 80's raymarching / 经典 synthwave 网格日落 raymarch shader | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 91 | [doc](../../deep-generated/shaders/lsVSRt-80_s_raymarching.md) |
 | 958 | Dynamical Flame / 太空、星云或天体视觉效果 | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 92 | [doc](../../deep-generated/shaders/lld3z8-Dynamical_Flame.md) |
 | 959 | Light Circles / 19 行极简日食 halo shader | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/MlyGzW-Light_Circles.md) |
-| 960 | I've seen... / 太空、星云或天体视觉效果 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../deep-generated/shaders/ll3fz4-I_ve_seen.md) |
+| 960 | I've seen... / Blade Runner 氛围的外星前哨/体素城市场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../deep-generated/shaders/ll3fz4-I_ve_seen.md) |
 | 961 | Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例 | 风格化插画、海报、笔触与非真实感渲染 | 5 | reference | 95 | [doc](../../deep-generated/shaders/tsfGW4-Paper-cut_Light_Box.md) |
 | 962 | Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验 | SDF 基元、布尔组合与 Raymarching | 4 | core | 93 | [doc](../../deep-generated/shaders/MlSXzG-Are_Gee_Be.md) |
 | 963 | Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例 | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | tutorial | 96 | [doc](../../deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |

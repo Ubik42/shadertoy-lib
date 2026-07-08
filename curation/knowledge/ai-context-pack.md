@@ -52,7 +52,7 @@ npm run taxonomy:build
 - `simulation-fluid` (234): Simulation / Fluid State
 - `patterns-geometry` (447): Patterns / Geometry / Tiling
 - `space-energy` (354): Space / Fire / Energy
-- `audio-sound` (225): Audio / Sound
+- `audio-sound` (107): Audio / Sound
 - `interaction-game-ui` (391): Interaction / Game / UI
 - `texture-media` (788): Texture / Media Sampling
 - `optimization-code-golf` (154): Optimization / Code Golf

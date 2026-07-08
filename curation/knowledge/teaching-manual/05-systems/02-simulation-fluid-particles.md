@@ -35,7 +35,7 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | [SH18] Humanity 是一个程序化水体或海面效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal iteration /… | [doc](../../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
+| #925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟 | 已深读，已有二次复查记录（reviewed_visual_and_code_global_ecology_simulation） | [SH18] Humanity 是一个全球尺度生态/气候叙事模拟。代码结构属于 multi-buffer feedback renderer，主要技术线索包括板块与水力侵蚀、气压/温度/风场、水汽与 CO2 平流、生态种群迭代、键盘可视化… | [doc](../../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
 | #917 3D Water Box / 程序化水体或海面效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 3D Water Box 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / m… | [doc](../../../deep-generated/shaders/dscfRf-3D_Water_Box.md) |
 | #304 Wave Propagation Effect / 经典二维水波传播示例 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
 | #621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密度、力和协方差，把每个粒子重建成沿局部协方差拉伸的椭球，再通过密度法线、折射、吸收和 cubemap 反射得到透明液体表面。 | [doc](../../../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) |
@@ -48,7 +48,7 @@
 
 - 多 Pass 管线、反馈 Buffer 与时间累积：51 个。先读 #917 3D Water Box / 程序化水体或海面效果、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 水体与海面：4 个。先读 #304 Wave Propagation Effect / 经典二维水波传播示例、#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 星空、星云、行星与宇宙尺度：1 个。先读 #925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 星空、星云、行星与宇宙尺度：1 个。先读 #925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 体素、网格遍历与离散空间：1 个。先读 #923 Towers of Life / 把 Conway's Game of Life 历史堆叠成三维...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 云、雾、烟与体积积分：1 个。先读 #717 Volumetric 3D fluid / 太空、星云或天体视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
@@ -66,15 +66,15 @@
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/状态与模拟/多 Pass 管线 | 58 |
+| 技术实现/状态与模拟/多 Pass 管线 | 59 |
 | 技术实现/状态与模拟/反馈 Buffer | 54 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 41 |
 | 技术实现/运行能力/可完整预览 | 39 |
 | 技术实现/状态与模拟/流体模拟 | 39 |
 | 技术实现/运行能力/依赖外部媒体 | 36 |
 | 技术实现/音视频与输入/纹理采样 | 30 |
+| 技术实现/程序信号/Hash_随机 | 28 |
 | 技术实现/音视频与输入/鼠标 | 28 |
-| 技术实现/程序信号/Hash_随机 | 27 |
 | 技术实现/几何生成/SDF_Raymarching | 27 |
 | 技术实现/渲染与材质/体积渲染 | 27 |
 | 技术实现/状态与模拟/粒子系统 | 27 |
@@ -109,23 +109,23 @@
 
 ## 案例详解
 
-### #925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果
+### #925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟
 
 - 原站：https://www.shadertoy.com/view/XttcWn
 - 深读：[doc](../../../deep-generated/shaders/XttcWn-_SH18_Humanity.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 封顶，优先级 98
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：星空、星云、行星与宇宙尺度、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、云、雾、烟与体积积分、SDF_Raymarching、键盘、音乐 FFT、Bloom_Glow
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_global_ecology_simulation）
+- 技术标签：星空、星云、行星与宇宙尺度、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、云、雾、烟与体积积分、SDF_Raymarching、键盘、Bloom_Glow、色调映射
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 15，keyboard 2，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-[SH18] Humanity 是一个程序化水体或海面效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 keyboard、musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+[SH18] Humanity 是一个全球尺度生态/气候叙事模拟。代码结构属于 multi-buffer feedback renderer，主要技术线索包括板块与水力侵蚀、气压/温度/风场、水汽与 CO2 平流、生态种群迭代、键盘可视化层切换，以及地图展开/球体重包裹的叙事镜头。musicstream 是外部配乐元数据，本地 GLSL 未采样音频。
 
 **做法拆解**
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：1465 - GLSL 字节数：48668 - 主要函数名：FBM, Noise, background, climate, craters, density, edge, fromlatlon, getPosition, getVelocity, hash11, hash12, hash13, hash21, hash22, hash23, hash31, hash32, hash33, hash41, hash42, hash43, hash44, in_scatter, mainImage,…
+代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；keyboard-interaction: keyboard interaction；texture-sampling: texture / media sampling。 - GLSL 行数：1465 - GLSL 字节数：48668 - 主要函数名：FBM, Noise, background, climate, craters, density, edge, fromlatlon, getPosition, getVelocity, hash11, hash12, hash13, hash21, hash22, hash23, hash31, hash32, hash33, hash41, hash42, hash43, hash44, in_scatter, mainIm…
 
 **独特亮点**
 
@@ -139,12 +139,12 @@
 
 **对照阅读**
 
-#742 Lava blaster / 流体、烟雾或粒子类动态效果、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#917 3D Water Box / 程序化水体或海面效果、#855 The Chaos Factory / 太空、星云或天体视觉效果
+#742 Lava blaster / 流体、烟雾或粒子类动态效果、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#917 3D Water Box / 程序化水体或海面效果
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 这条记录已完成源码主路径复核，但仍需要长时间 storyboard 来覆盖从造陆、气候、生物、人类扩张到恢复的完整叙事。
+- 如果后续用于 shader 生成参考，应按 Buffer A/B/C/D 的状态场分层复用，不要把它简化成普通海面或音频响应 shader。
 - thumbnail: assets/love-top-1000/000120-XttcWn-_SH18_Humanity/thumbnail.jpg
 
 ### #917 3D Water Box / 程序化水体或海面效果
@@ -177,7 +177,7 @@
 
 **对照阅读**
 
-#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader、#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果
+#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟
 
 **边界与注意**
 
@@ -291,7 +291,7 @@ Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的
 
 **对照阅读**
 
-#958 Dynamical Flame / 太空、星云或天体视觉效果、#855 The Chaos Factory / 太空、星云或天体视觉效果、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果
+#958 Dynamical Flame / 太空、星云或天体视觉效果、#855 The Chaos Factory / 太空、星云或天体视觉效果、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟
 
 **边界与注意**
 
@@ -382,7 +382,7 @@ Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、麦克风_摄像头、音乐 FFT、纹理采样、分形_空间折叠
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、麦克风_摄像头、纹理采样、分形_空间折叠、Hash_随机
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 6，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -405,7 +405,7 @@ The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构�
 
 **对照阅读**
 
-#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#742 Lava blaster / 流体、烟雾或粒子类动态效果、#958 Dynamical Flame / 太空、星云或天体视觉效果
+#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#742 Lava blaster / 流体、烟雾或粒子类动态效果、#958 Dynamical Flame / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -481,7 +481,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#722 Biological Particles / 高度压缩的多缓冲生态模拟、#855 The Chaos Factory / 太空、星云或天体视觉效果、#742 Lava blaster / 流体、烟雾或粒子类动态效果
+#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#722 Biological Particles / 高度压缩的多缓冲生态模拟、#855 The Chaos Factory / 太空、星云或天体视觉效果、#742 Lava blaster / 流体、烟雾或粒子类动态效果
 
 **边界与注意**
 
@@ -557,7 +557,7 @@ Volumetric 3D fluid 是一个太空、星云或天体视觉效果。代码结构
 
 **对照阅读**
 
-#742 Lava blaster / 流体、烟雾或粒子类动态效果、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#786 Everflow / 程序化水体或海面效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader
+#742 Lava blaster / 流体、烟雾或粒子类动态效果、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#786 Everflow / 程序化水体或海面效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader
 
 **边界与注意**
 
@@ -595,7 +595,7 @@ Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。
 
 **对照阅读**
 
-#917 3D Water Box / 程序化水体或海面效果、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#945 Drippy Room / 早期 multipass 水面房间示例
+#917 3D Water Box / 程序化水体或海面效果、#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#945 Drippy Room / 早期 multipass 水面房间示例、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟
 
 **边界与注意**
 
@@ -709,7 +709,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 
 **对照阅读**
 
-#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟、#786 Everflow / 程序化水体或海面效果、#777 Vein Melter / Vein Melter 相关的程序视觉效果
+#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟、#717 Volumetric 3D fluid / 太空、星云或天体视觉效果、#786 Everflow / 程序化水体或海面效果
 
 **边界与注意**
 
@@ -784,7 +784,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#917 3D Water Box / 程序化水体或海面效果、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#742 Lava blaster / 流体、烟雾或粒子类动态效果
+#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#917 3D Water Box / 程序化水体或海面效果、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#742 Lava blaster / 流体、烟雾或粒子类动态效果
 
 **边界与注意**
 
@@ -972,7 +972,7 @@ Buffer A 存储 1-bit 海陆地图，数据由压缩位图和调色板解码。B
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#786 Everflow / 程序化水体或海面效果、#917 3D Water Box / 程序化水体或海面效果
+#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#786 Everflow / 程序化水体或海面效果、#917 3D Water Box / 程序化水体或海面效果
 
 **边界与注意**
 
@@ -1010,7 +1010,7 @@ Buffer A 存储 1-bit 海陆地图，数据由压缩位图和调色板解码。B
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#99 Rock-Paper-Scissor-4D / 四通道循环反应扩散反馈系统、#108 Suture Fluid / 二维反馈状态场的假流体系统
+#99 Rock-Paper-Scissor-4D / 四通道循环反应扩散反馈系统、#108 Suture Fluid / 二维反馈状态场的假流体系统、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#722 Biological Particles / 高度压缩的多缓冲生态模拟
 
 **边界与注意**
 
@@ -1048,7 +1048,7 @@ Squishy balls 是一个把简化物理状态写进 feedback buffer，再用 SDF 
 
 **对照阅读**
 
-#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#917 3D Water Box / 程序化水体或海面效果、#742 Lava blaster / 流体、烟雾或粒子类动态效果
+#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#917 3D Water Box / 程序化水体或海面效果、#742 Lava blaster / 流体、烟雾或粒子类动态效果
 
 **边界与注意**
 
@@ -1086,7 +1086,7 @@ curl 存 alpha 通道，可以在同一个速度 buffer 中携带旋度信息。
 
 **对照阅读**
 
-#742 Lava blaster / 流体、烟雾或粒子类动态效果、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#65 Dry ice 2 / 完整的干冰雾模拟和渲染 demo、#140 curtain and ball / 多 buffer 布料物理实验
+#742 Lava blaster / 流体、烟雾或粒子类动态效果、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#717 Volumetric 3D fluid / 太空、星云或天体视觉效果、#541 Curling Smoke / curl noise 反馈烟雾 shader
 
 **边界与注意**
 
@@ -1124,7 +1124,7 @@ Common 里定义基础常量，Buffer A 保存每条鱼的位置和速度。每�
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#855 The Chaos Factory / 太空、星云或天体视觉效果、#786 Everflow / 程序化水体或海面效果
+#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#855 The Chaos Factory / 太空、星云或天体视觉效果、#786 Everflow / 程序化水体或海面效果
 
 **边界与注意**
 
@@ -1162,7 +1162,7 @@ Buffer A 是连续元胞自动机反馈。每个像素保存三通道状态，�
 
 **对照阅读**
 
-#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#151 Sinuous / 用粒子和反馈伪装流体的多 pass shader、#108 Suture Fluid / 二维反馈状态场的假流体系统、#742 Lava blaster / 流体、烟雾或粒子类动态效果
+#108 Suture Fluid / 二维反馈状态场的假流体系统、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#151 Sinuous / 用粒子和反馈伪装流体的多 pass shader、#722 Biological Particles / 高度压缩的多缓冲生态模拟
 
 **边界与注意**
 
@@ -1275,7 +1275,7 @@ curl noise 可以由标量噪声的二维偏导组合得到，适合做不会快
 
 **对照阅读**
 
-#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#722 Biological Particles / 高度压缩的多缓冲生态模拟、#787 My virtual slime molds / 二维黏菌反馈系统
+#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#722 Biological Particles / 高度压缩的多缓冲生态模拟、#787 My virtual slime molds / 二维黏菌反馈系统
 
 **边界与注意**
 
@@ -1327,7 +1327,7 @@ Raymarched reaction-diffusion 可作为“2D 模拟纹理驱动 3D SDF”的清�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、云、雾、烟与体积积分、SDF_Raymarching、键盘、麦克风_摄像头、音乐 FFT、Bloom_Glow
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、云、雾、烟与体积积分、SDF_Raymarching、键盘、麦克风_摄像头、Bloom_Glow、色调映射
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 10，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -1350,7 +1350,7 @@ Lava blaster 是一个流体、烟雾或粒子类动态效果。代码结构属�
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#958 Dynamical Flame / 太空、星云或天体视觉效果、#917 3D Water Box / 程序化水体或海面效果、#855 The Chaos Factory / 太空、星云或天体视觉效果
+#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#958 Dynamical Flame / 太空、星云或天体视觉效果、#917 3D Water Box / 程序化水体或海面效果、#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...
 
 **边界与注意**
 
@@ -1388,7 +1388,7 @@ Lava blaster 是一个流体、烟雾或粒子类动态效果。代码结构属�
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#917 3D Water Box / 程序化水体或海面效果、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader
+#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#917 3D Water Box / 程序化水体或海面效果、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader
 
 **边界与注意**
 
@@ -1426,7 +1426,7 @@ Everflow 是一个程序化水体或海面效果。代码结构属于 multi-buff
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#675 FFT Fluid / 太空、星云或天体视觉效果、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader
+#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#675 FFT Fluid / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -1441,7 +1441,7 @@ Everflow 是一个程序化水体或海面效果。代码结构属于 multi-buff
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：火焰、极光、闪电、等离子与能量线、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、麦克风_摄像头、音乐 FFT
+- 技术标签：火焰、极光、闪电、等离子与能量线、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、麦克风_摄像头、纹理采样
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -1464,7 +1464,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 
 **对照阅读**
 
-#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#742 Lava blaster / 流体、烟雾或粒子类动态效果、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#855 The Chaos Factory / 太空、星云或天体视觉效果
+#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#742 Lava blaster / 流体、烟雾或粒子类动态效果、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#573 Magic Particles Multi-Pass / feedback motion blur 的魔法粒子 shader
 
 **边界与注意**
 
@@ -1502,7 +1502,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#742 Lava blaster / 流体、烟雾或粒子类动态效果、#541 Curling Smoke / curl noise 反馈烟雾 shader、#917 3D Water Box / 程序化水体或海面效果
+#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#541 Curling Smoke / curl noise 反馈烟雾 shader、#742 Lava blaster / 流体、烟雾或粒子类动态效果、#722 Biological Particles / 高度压缩的多缓冲生态模拟
 
 **边界与注意**
 
@@ -1615,7 +1615,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 
 **对照阅读**
 
-#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果
+#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟
 
 **边界与注意**
 
@@ -1630,7 +1630,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、高度场追踪：海面、地形与单值表面、SDF_Raymarching、麦克风_摄像头、鼠标、音乐 FFT、视频输入
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、高度场追踪：海面、地形与单值表面、高度场追踪、SDF_Raymarching、麦克风_摄像头、鼠标、视频输入
 - Pass/Input：pass buffer 2，image 1；input buffer 5，video 1；预览 完整可预览
 
 **为什么读它**
@@ -1668,7 +1668,7 @@ Bloody 可以作为“外部媒体驱动的 2D 波动方程，再提升成 3D �
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、麦克风_摄像头、音乐 FFT、纹理采样
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、麦克风_摄像头、纹理采样、视频输入
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -1691,7 +1691,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#958 Dynamical Flame / 太空、星云或天体视觉效果、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本
+#958 Dynamical Flame / 太空、星云或天体视觉效果、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本、#670 Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程
 
 **边界与注意**
 
@@ -1767,7 +1767,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#383 single pass CFD / 这是一个单 buffer 的二维流体近似、#945 Drippy Room / 早期 multipass 水面房间示例、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader
+#383 single pass CFD / 这是一个单 buffer 的二维流体近似、#945 Drippy Room / 早期 multipass 水面房间示例、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader
 
 **边界与注意**
 
@@ -1805,7 +1805,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#787 My virtual slime molds / 二维黏菌反馈系统、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#917 3D Water Box / 程序化水体或海面效果
+#787 My virtual slime molds / 二维黏菌反馈系统、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#722 Biological Particles / 高度压缩的多缓冲生态模拟、#767 Fluid solver / 压缩到单 buffer 的流体模拟参考
 
 **边界与注意**
 
@@ -1972,7 +1972,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_3）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、火焰、极光、闪电、等离子与能量线、音乐 FFT、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、火焰、极光、闪电、等离子与能量线、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 4；预览 完整可预览
 
 **为什么读它**
@@ -2010,7 +2010,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、音乐 FFT、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、视频输入、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 6，keyboard 2；预览 视觉可预览
 
 **为什么读它**
@@ -2033,7 +2033,7 @@ FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 mul
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#786 Everflow / 程序化水体或海面效果、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#917 3D Water Box / 程序化水体或海面效果
+#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#786 Everflow / 程序化水体或海面效果、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#917 3D Water Box / 程序化水体或海面效果
 
 **边界与注意**
 
@@ -2071,7 +2071,7 @@ FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 mul
 
 **对照阅读**
 
-#140 curtain and ball / 多 buffer 布料物理实验、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader
+#140 curtain and ball / 多 buffer 布料物理实验、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader
 
 **边界与注意**
 

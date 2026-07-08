@@ -610,7 +610,7 @@ common.glsl 集中定义几何、颜色编码、PBR 和关卡基础函数。de_f
 
 **对照阅读**
 
-#125 Wythoff explorer / Wythoff 构造交互探索器、#456 Fractal Explorer DOF / 交互式分形浏览器、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
+#456 Fractal Explorer DOF / 交互式分形浏览器、#125 Wythoff explorer / Wythoff 构造交互探索器、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
 
 **边界与注意**
 
@@ -1028,7 +1028,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 
 **对照阅读**
 
-#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#295 synthetic aperture / 合成孔径/相控阵干涉可视化 shader、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#772 UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader
+#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#772 UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader、#886 Pangram / 无纹理的程序线段字体 shader
 
 **边界与注意**
 
@@ -1256,7 +1256,7 @@ Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()
 
 **对照阅读**
 
-#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#523 TextCandy / 文字特效 shader、#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#295 synthetic aperture / 合成孔径/相控阵干涉可视化 shader
+#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#523 TextCandy / 文字特效 shader、#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...
 
 **边界与注意**
 
@@ -1370,7 +1370,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 
 **对照阅读**
 
-#456 Fractal Explorer DOF / 交互式分形浏览器、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#378 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy...
+#456 Fractal Explorer DOF / 交互式分形浏览器、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...
 
 **边界与注意**
 
@@ -1878,7 +1878,7 @@ Buffer A 负责 slider 管理。SLIDER_init 从上一帧第一个像素读取四
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 教程，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_input_mouse_events_restricted_deep）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿、曲线_线段距离、键盘、鼠标、音乐 FFT、可完整预览、依赖键盘_鼠标交互
+- 技术标签：读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿、曲线_线段距离、键盘、鼠标、可完整预览、依赖键盘_鼠标交互、本地预览异常待排查
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1954,7 +1954,7 @@ abs(iMouse.zw) 才是点击位置，符号位承载状态。；交互调试时�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_bricks_game_state_sdf_deep）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、2D SDF 图形、键盘、鼠标、音乐 FFT
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、2D SDF 图形、键盘、鼠标、Bloom_Glow
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -1977,7 +1977,7 @@ Shadertoy 没有普通内存，但可以用小尺寸 buffer 纹理当游戏状�
 
 **对照阅读**
 
-#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#723 Procedural Swords / 完整的像素剑生成管线、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
+#723 Procedural Swords / 完整的像素剑生成管线、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
 
 **边界与注意**
 
@@ -2091,7 +2091,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#723 Procedural Swords / 完整的像素剑生成管线
+#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#723 Procedural Swords / 完整的像素剑生成管线、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...
 
 **边界与注意**
 
@@ -2256,7 +2256,7 @@ ThickLine 是基础笔画函数。它计算点 uv 到线段 posA-posB 的最近�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 教程，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_input_time_watch_restricted_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、键盘、鼠标、音乐 FFT、抗锯齿、Hash_随机
+- 技术标签：2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、键盘、鼠标、抗锯齿、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2279,7 +2279,7 @@ iDate.w 适合真实时间，iTime 适合相对运行时间。；周期刻度可
 
 **对照阅读**
 
-#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#986 Numbers / 无贴图数字打印和调试图表 shader、#819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程、#886 Pangram / 无纹理的程序线段字体 shader
+#986 Numbers / 无贴图数字打印和调试图表 shader、#819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程、#886 Pangram / 无纹理的程序线段字体 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
 
 **边界与注意**
 

@@ -105,7 +105,7 @@
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 高度场追踪：海面、地形与单值表面
 - 难度与角色：5 / 教程，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_heightfield_traversal）
-- 技术标签：相机射线与解析几何求交、地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、解析几何求交、高度场追踪、SDF_Raymarching、体素_网格遍历、音乐 FFT
+- 技术标签：相机射线与解析几何求交、地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、解析几何求交、高度场追踪、SDF_Raymarching、体素_网格遍历、纹理采样
 - Pass/Input：pass common 1，image 1；input texture 2；预览 完整可预览
 
 **为什么读它**

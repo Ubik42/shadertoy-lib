@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/ll3fz4
 local_folder: assets/love-top-1000/000116-ll3fz4-I_ve_seen...
 thumbnail: assets/love-top-1000/000116-ll3fz4-I_ve_seen.../thumbnail.jpg
 render_sample:
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_voxel_outpost_scene
 draft_source: curation/generated/shaders/ll3fz4-I_ve_seen.md
 ```
 
@@ -50,7 +50,7 @@ Pass 结构如下：
 
 ## 重写简介
 
-I've seen... 是一个太空、星云或天体视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、path tracing / ray tracing、texture / media sampling。它还会采样 musicstream、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+I've seen... 是一个 Blade Runner 氛围的外星前哨/体素城市场景。主要视觉都在 Image pass 中完成，技术线索包括 analytic ray tracing、三套交错体素网格、窗口/金属/地面材质、星空月面、lava emissive 和 lens flare。Buffer A 只是 musicstream stub，占位输出蓝色，不参与 Image pass。
 
 ## 可复用技巧
 
@@ -58,10 +58,10 @@ I've seen... 是一个太空、星云或天体视觉效果。代码结构属于 
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 这条记录已完成源码主路径复核，仍需要补鼠标视角和远近景截图。
+- 如果后续用于 shader 生成参考，应重点复用 voxel grid traversal、窗口发光和星体/尘埃后处理；musicstream 不是渲染依赖。
 - thumbnail: assets/love-top-1000/000116-ll3fz4-I_ve_seen.../thumbnail.jpg
-- preview support limited by musicstream input
+- preview support: musicstream 缺失不阻断静态画面学习；尾随点目录在 Windows 普通路径下不稳。
 
 ## 后续复查重点
 
@@ -72,10 +72,18 @@ I've seen... 是一个太空、星云或天体视觉效果。代码结构属于 
 ## 二次复查记录
 
 - 复查日期：2026-07-03
-- 复查结论：这是 Blade Runner 氛围的太空/外星前哨 raytracing 场景，主要实现都在 Image pass；Buffer A 只挂了 musicstream 但代码量很小，不是核心反馈链路。
+- 复查结论：这是 Blade Runner 氛围的太空/外星前哨 raytracing 场景，主要实现都在 Image pass；Buffer A 只挂了 musicstream stub 并输出蓝色占位，不是核心反馈链路，也没有被 Image 消费。
 - 核心路径：Image pass 通过 `voxInfo()`、`voxInfoBis()` 生成三组相交网格与变尺寸 voxel，`trace()`、`traceBis()`、`traceGround()`、`traceWindow()` 分别处理体素结构、远处球体/天体、地面和窗格；`stars()`、`fewStars()`、`starGlow()`、`lensflare3D()` 与 `lava()` 负责星空、镜头光斑和地表发光细节。
 - 预览缺口：missing-media 主要来自 SoundCloud musicstream；当前主视觉使用本地纹理通道和程序 tracing，音乐缺失不应阻止静态画面学习。另一个工程注意点是本地 raw 目录名来自标题 `I've seen...`，尾部点在 Windows shell 下不稳，抓取器已修正后续目录清洗规则。
 - 可复用价值：适合作为“程序体素城市/前哨 + 星体背景 + 强氛围后处理”的参考。AI 生成相似场景时可复用 voxel 网格划分、窗口检查、星光方向、lava emissive 和 lens flare 层，而不是只描述“太空城市”。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：这条应作为程序体素前哨/科幻城市氛围案例进入教学手册，而不是 audio 或常规 multi-pass feedback 案例。缩略图显示低太阳/月面、黑色地表、红色熔岩裂缝和远处建筑剪影，视觉重点是空间布局与气氛。
+- 技术定位：Image pass 用 `voxInfo()` / `voxInfoBis()` 在多套网格中生成可变尺寸体素与大 dome，用 `trace()`、`traceBis()`、`traceGround()`、`traceWindow()` 分离城市结构、球体、地面和窗格；`stars()`、`moonGlow()`、`lava()`、`lensflare3D()` 和 `winGlow()` 负责背景与发光层。
+- 运行依赖判断：Image pass 依赖三张本地 texture；Buffer A 的 musicstream stub 没有被 Image 读取。没有模型资源；尾随点目录需要用扩展路径或清洗后的目录名访问。
+- 学习拆解建议：先关闭天空/镜头光斑只看体素网格命中，再单独打开 window glow、lava emissive、moon/stars 和 lens flare；再比较鼠标默认相机与自动相机的城市尺度感。
 
 ## 结构化初稿来源
 

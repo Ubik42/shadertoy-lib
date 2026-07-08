@@ -72,12 +72,12 @@
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 18 |
 | 技术实现/运行能力/依赖外部媒体 | 17 |
 | 技术实现/渲染与材质/法线_阴影_AO | 14 |
-| 技术实现/音视频与输入/音乐 FFT | 13 |
 | 技术实现/程序信号/分形_空间折叠 | 12 |
 | 技术实现/后处理/Bloom_Glow | 12 |
-| 技术实现/运行能力/依赖音频 | 12 |
 | 技术实现/程序信号/Hash_随机 | 11 |
+| 技术实现/音视频与输入/音乐 FFT | 11 |
 | 技术实现/运行能力/缺失媒体资源 | 11 |
+| 技术实现/运行能力/依赖音频 | 11 |
 
 ## 技术簇与合并阅读
 
@@ -325,7 +325,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...
+#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader
 
 **边界与注意**
 
@@ -363,7 +363,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...
+#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader
 
 **边界与注意**
 
@@ -439,7 +439,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
+#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
 
 **边界与注意**
 
@@ -477,7 +477,7 @@ demoscene 风格可以用少量 SDF 基元加时间阈值制造多个镜头段�
 
 **对照阅读**
 
-#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...
+#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...
 
 **边界与注意**
 
@@ -741,7 +741,7 @@ Image pass 引入 music 输入，但主图像代码主要使用 iTime、BPM 修�
 
 **对照阅读**
 
-#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...
+#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader
 
 **边界与注意**
 
@@ -945,7 +945,7 @@ code-golf 可以用输出颜色变量暂存 raymarch 状态。；f.x-- > 0. 这�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：4 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_codegolf_dust_volume_deep）
-- 技术标签：云、雾、烟与体积积分、空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、音乐 FFT、纹理采样、色散_RGB Shift、分形_空间折叠
+- 技术标签：云、雾、烟与体积积分、空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、纹理采样、色散_RGB Shift、分形_空间折叠、Hash_随机
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1，texture 1；预览 媒体缺失
 
 **为什么读它**
@@ -968,7 +968,7 @@ code-golf 可以用输出颜色变量暂存 raymarch 状态。；f.x-- > 0. 这�
 
 **对照阅读**
 
-#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#746 One Way Trip / 太空、星云或天体视觉效果
+#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本
 
 **边界与注意**
 
@@ -1248,7 +1248,7 @@ Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_codegolf_waveform）
-- 技术标签：火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow、分形_空间折叠
+- 技术标签：火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、纹理采样、Bloom_Glow、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1271,7 +1271,7 @@ Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标�
 
 **对照阅读**
 
-#485 Shield [284] / 极短的科幻 hex shield shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
+#485 Shield [284] / 极短的科幻 hex shield shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#792 Aurora [399 chars] / 极短 volumetric godray 参考
 
 **边界与注意**
 
@@ -1461,7 +1461,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 
 **对照阅读**
 
-#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch
+#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本
 
 **边界与注意**
 

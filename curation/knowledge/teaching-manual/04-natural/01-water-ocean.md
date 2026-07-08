@@ -68,9 +68,9 @@
 |---|---:|
 | 技术实现/渲染与材质/反射_折射_Fresnel | 35 |
 | 技术实现/运行能力/可完整预览 | 34 |
+| 技术实现/几何生成/SDF_Raymarching | 30 |
 | 技术实现/渲染与材质/法线_阴影_AO | 30 |
-| 技术实现/几何生成/SDF_Raymarching | 29 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 26 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 27 |
 | 技术实现/运行能力/依赖外部媒体 | 21 |
 | 技术实现/几何生成/高度场追踪 | 20 |
 | 技术实现/音视频与输入/纹理采样 | 20 |
@@ -98,7 +98,7 @@
 
 ### 地形、山谷、沙漠与自然场景（7）
 
-合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/渲染与材质/反射_折射_Fresnel、技术实现/运行能力/可完整预览。 本章目标仍然是：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
+合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/渲染与材质/反射_折射_Fresnel、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -147,7 +147,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（3）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/状态与模拟/多 Pass 管线、技术实现/程序信号/Hash_随机、技术实现/后处理/Blur_Gaussian_Bokeh。 本章目标仍然是：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/状态与模拟/多 Pass 管线、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -272,7 +272,7 @@ Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面�
 
 **对照阅读**
 
-#624 Castaway / 海滩与浅海完整场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#303 Outrun The Rain / 雨中 synthwave 驾驶场景
+#624 Castaway / 海滩与浅海完整场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#649 La calanque / 峡湾浅海 raymarch shader、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果
 
 **边界与注意**
 
@@ -287,7 +287,7 @@ Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 参考，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_castaway_coastal_scene）
-- 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、键盘、鼠标、音乐 FFT、Blur_Gaussian_Bokeh、色调映射
+- 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、鼠标、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，texture 2，keyboard 1，musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -310,7 +310,7 @@ Common 提供相机、hash/noise、天空、地形高度和岩石/沙地采样�
 
 **对照阅读**
 
-#623 Moana Water Shader / 可交互的体积水体 shader、#983 anime water splash FX / 程序化水体或海面效果、#660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader、#649 La calanque / 峡湾浅海 raymarch shader
+#623 Moana Water Shader / 可交互的体积水体 shader、#660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader、#649 La calanque / 峡湾浅海 raymarch shader、#983 anime water splash FX / 程序化水体或海面效果
 
 **边界与注意**
 
@@ -515,7 +515,7 @@ Nimitz 风格 cyclic noise 湖景 shader。它用无 hash 的 cyclic noise 同�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc0_water_heightmap）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪：海面、地形与单值表面、SDF 基元、布尔组合与 Raymarching、解析几何求交、高度场追踪、SDF_Raymarching、音乐 FFT、Blur_Gaussian_Bokeh
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪：海面、地形与单值表面、SDF 基元、布尔组合与 Raymarching、解析几何求交、高度场追踪、SDF_Raymarching、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4；预览 完整可预览
 
 **为什么读它**
@@ -538,7 +538,7 @@ CC0 折纸船水面 heightmap shader。它用 Buffer A 在 128 帧内渐进生�
 
 **对照阅读**
 
-#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#624 Castaway / 海滩与浅海完整场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#623 Moana Water Shader / 可交互的体积水体 shader
+#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#624 Castaway / 海滩与浅海完整场景 shader、#660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader、#701 Sea the Night / 夜色海面摄影感 shader
 
 **边界与注意**
 
@@ -576,7 +576,7 @@ Submerge 是一个水下氛围 shader，包含视觉多 buffer 和 Sound pass。
 
 **对照阅读**
 
-#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader、#467 Kelp Forest / 程序化水下生态 raymarch 场景、#623 Moana Water Shader / 可交互的体积水体 shader
+#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader、#467 Kelp Forest / 程序化水下生态 raymarch 场景、#775 Underwater Sun Rays / 水下仰视场景 shader
 
 **边界与注意**
 
@@ -993,7 +993,7 @@ Buffer A 是低成本粒子和水痕模拟。前 64 个 texel 保存雨滴状态
 
 **对照阅读**
 
-#623 Moana Water Shader / 可交互的体积水体 shader、#649 La calanque / 峡湾浅海 raymarch shader、#983 anime water splash FX / 程序化水体或海面效果、#624 Castaway / 海滩与浅海完整场景 shader
+#649 La calanque / 峡湾浅海 raymarch shader、#623 Moana Water Shader / 可交互的体积水体 shader、#1 Seascape / 完全程序生成的海面 shader、#983 anime water splash FX / 程序化水体或海面效果
 
 **边界与注意**
 
@@ -1182,7 +1182,7 @@ doBackground() 同时服务天空、地面和水材质，可减少环境逻辑�
 
 **对照阅读**
 
-#715 Foamy water / 低成本 2D 水面泡沫纹理、#983 anime water splash FX / 程序化水体或海面效果、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...、#303 Outrun The Rain / 雨中 synthwave 驾驶场景
+#715 Foamy water / 低成本 2D 水面泡沫纹理、#747 crumpledWave / 极简坐标反馈 shader、#983 anime water splash FX / 程序化水体或海面效果、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...
 
 **边界与注意**
 
@@ -1197,7 +1197,7 @@ doBackground() 同时服务天空、地面和水材质，可减少环境逻辑�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、Hash、随机、噪声与 fBM、相机射线与解析几何求交、SDF_Raymarching、键盘、鼠标、音乐 FFT
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、Hash、随机、噪声与 fBM、相机射线与解析几何求交、SDF_Raymarching、键盘、鼠标、fBM_多层噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -1220,7 +1220,7 @@ anime water splash FX 是一个程序化水体或海面效果。代码结构属�
 
 **对照阅读**
 
-#623 Moana Water Shader / 可交互的体积水体 shader、#624 Castaway / 海滩与浅海完整场景 shader、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#303 Outrun The Rain / 雨中 synthwave 驾驶场景
+#623 Moana Water Shader / 可交互的体积水体 shader、#624 Castaway / 海滩与浅海完整场景 shader、#649 La calanque / 峡湾浅海 raymarch shader、#775 Underwater Sun Rays / 水下仰视场景 shader
 
 **边界与注意**
 
@@ -1235,7 +1235,7 @@ anime water splash FX 是一个程序化水体或海面效果。代码结构属�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、SDF_Raymarching、音乐 FFT、Bloom_Glow、fBM_多层噪声、法线_阴影_AO
+- 技术标签：云、雾、烟与体积积分、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、SDF_Raymarching、Bloom_Glow、fBM_多层噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1258,7 +1258,7 @@ anime water splash FX 是一个程序化水体或海面效果。代码结构属�
 
 **对照阅读**
 
-#139 Oceanic / 早期 Shadertoy 程序海洋场景、#177 Misty Lake / 湖面晨雾风景 shader、#898 Even faster procedural ocean / 追求速度的单 pass 程序海面、#977 Submerge / 水下氛围 shader
+#139 Oceanic / 早期 Shadertoy 程序海洋场景、#177 Misty Lake / 湖面晨雾风景 shader、#898 Even faster procedural ocean / 追求速度的单 pass 程序海面、#1 Seascape / 完全程序生成的海面 shader
 
 **边界与注意**
 
@@ -1295,7 +1295,7 @@ Image pass 的海面来自“畸变网格的 Voronoi 图”。grid 对当前平�
 
 **对照阅读**
 
-#983 anime water splash FX / 程序化水体或海面效果、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader、#775 Underwater Sun Rays / 水下仰视场景 shader
+#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader、#983 anime water splash FX / 程序化水体或海面效果、#775 Underwater Sun Rays / 水下仰视场景 shader
 
 **边界与注意**
 
@@ -1500,7 +1500,7 @@ Storm in a teacup 是一个单 pass 微缩 SDF 场景：茶杯/碟子、杯中�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：2 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_heightfield_raymarch_river_reflection_deep）
-- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、解析几何求交、高度场追踪、SDF_Raymarching、Cubemap、音乐 FFT
+- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、解析几何求交、高度场追踪、SDF_Raymarching、Cubemap、纹理采样
 - Pass/Input：pass image 1；input texture 2，cubemap 1；预览 完整可预览
 
 **为什么读它**

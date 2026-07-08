@@ -308,7 +308,7 @@
 | 674 | Root Sanctum / 沿弯曲路径飞行的分形根系洞穴 | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 90 | [doc](../../deep-generated/shaders/3c2fz1-Root_Sanctum.md) |
 | 728 | Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 90 | [doc](../../deep-generated/shaders/4t3BW4-Quadtree_Truchet.md) |
 | 795 | kali-traps d / 以 Kali-set surface trap 为主体的体积穿行样本 | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 90 | [doc](../../deep-generated/shaders/4lX3RB-kali-traps_d.md) |
-| 695 | Rhodium Fractalscape / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 5 | reference | 90 | [doc](../../deep-generated/shaders/ltKGzc-Rhodium_Fractalscape.md) |
+| 695 | Rhodium Fractalscape / 4k intro 移植的 KIFS 水晶分形场景 | 空间重复、镜像、折叠与分形距离估计 | 5 | reference | 90 | [doc](../../deep-generated/shaders/ltKGzc-Rhodium_Fractalscape.md) |
 | 53 | Octagrams / 短小的 octagram/arabesque 风格 rayma... | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 89 | [doc](../../deep-generated/shaders/tlVGDt-Octagrams.md) |
 | 188 | Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 89 | [doc](../../deep-generated/shaders/7lKSWW-Truchet_Kaleidoscope_FTW.md) |
 | 525 | Spherical polyhedra / 球面正多面体投影 demo | 空间重复、镜像、折叠与分形距离估计 | 3 | tutorial | 89 | [doc](../../deep-generated/shaders/4dBXWD-Spherical_polyhedra.md) |

@@ -189,7 +189,7 @@
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、Hash、随机、噪声与 fBM、音乐 FFT、纹理采样、抗锯齿、色散_RGB Shift、CRT_Glitch_扫描线、色调映射
+- 技术标签：坐标系统、时间驱动与调色、Hash、随机、噪声与 fBM、纹理采样、抗锯齿、色散_RGB Shift、CRT_Glitch_扫描线、色调映射、Hash_随机
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
 **为什么读它**

@@ -339,7 +339,7 @@ Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、云、雾、烟与体积积分、键盘、音乐 FFT、Bloom_Glow、色调映射
+- 技术标签：高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、云、雾、烟与体积积分、键盘、Bloom_Glow、色调映射、fBM_多层噪声
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -627,7 +627,7 @@ terrain heightfield 可以用 distance-like map 做 raymarch，不必是真正�
 
 **对照阅读**
 
-#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#107 Frozen wasteland / 寒冷荒原 raymarch 场景、#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#55 Volcanic / 外星火山地形 shader
+#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#55 Volcanic / 外星火山地形 shader、#107 Frozen wasteland / 寒冷荒原 raymarch 场景
 
 **边界与注意**
 
@@ -778,7 +778,7 @@ Buffer A 是主场景。Terrain 生成起伏雪地高度，Scene 把地形距离
 
 **对照阅读**
 
-#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra...
+#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra...
 
 **边界与注意**
 
@@ -968,7 +968,7 @@ Image pass 的核心是带 stack 的 sphere tracing。Terrain 从多张纹理取
 
 **对照阅读**
 
-#150 Mountains / 程序山脉/森林海岸地形 shader、#751 [SH16B] valley flight / 山谷飞行 raymarch、#107 Frozen wasteland / 寒冷荒原 raymarch 场景、#37 Sirenian Dawn / 程序化外星黎明地形 shader
+#107 Frozen wasteland / 寒冷荒原 raymarch 场景、#150 Mountains / 程序山脉/森林海岸地形 shader、#751 [SH16B] valley flight / 山谷飞行 raymarch、#37 Sirenian Dawn / 程序化外星黎明地形 shader
 
 **边界与注意**
 
@@ -1095,7 +1095,7 @@ Image pass 的核心是带 stack 的 sphere tracing。Terrain 从多张纹理取
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、高度场追踪、SDF_Raymarching、音乐 FFT、色调映射、fBM_多层噪声
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、高度场追踪、SDF_Raymarching、色调映射、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1232,7 +1232,7 @@ Terrain Tubes 是一个“高度场地形 + SDF 管道”的完整场景 shader�
 
 **对照阅读**
 
-#150 Mountains / 程序山脉/森林海岸地形 shader、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#751 [SH16B] valley flight / 山谷飞行 raymarch、#966 Paroi Jaune / 黄色岩壁/地貌特写 shader
+#150 Mountains / 程序山脉/森林海岸地形 shader、#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#82 Himalayas / 雪山与实时体积云综合场景、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader
 
 **边界与注意**
 
