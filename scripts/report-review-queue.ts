@@ -25,10 +25,11 @@ interface ReviewQueueItem {
   missing_media_inputs?: string[];
   rights_flags: string[];
   second_pass_reviewed?: boolean;
+  review_state: 'second-pass-reviewed' | 'needs-second-pass-review';
 }
 
 interface ReviewQueueReport {
-  schema_version: 2;
+  schema_version: 3;
   source: {
     knowledge_index: string;
   };
@@ -38,9 +39,12 @@ interface ReviewQueueReport {
     p0: number;
     p1: number;
     p2: number;
+    second_pass_reviewed: number;
+    needs_second_pass_review: number;
   };
   counts_by_category: Record<string, number>;
   counts_by_priority: Record<string, number>;
+  counts_by_review_state: Record<string, number>;
   queue: ReviewQueueItem[];
 }
 
@@ -120,10 +124,10 @@ function classify(record: KnowledgeRecord, documentText: string): ReviewQueueIte
   }
 
   if (hasTopic(record, 'path-tracing')) {
-    addReason(state, 'complex-technique', 16, 'Path tracing / ray tracing topic needs second-pass explanation.');
+    addReason(state, 'complex-technique', 16, 'Path tracing / ray tracing topic needs technique audit and exercise design.');
   }
   if (hasTopic(record, 'simulation-fluid')) {
-    addReason(state, 'complex-technique', 12, 'Simulation / fluid topic needs second-pass explanation.');
+    addReason(state, 'complex-technique', 12, 'Simulation / fluid topic needs runtime behavior audit and exercise design.');
   }
   if (hasTopic(record, 'multi-pass-feedback') || passCount(record, 'buffer') >= 2) {
     addReason(state, 'multi-pass-feedback', 12, 'Multi-pass feedback or two-plus buffer passes.');
@@ -154,8 +158,6 @@ function classify(record: KnowledgeRecord, documentText: string): ReviewQueueIte
 
   if (secondPassReviewed) {
     state.score = Math.max(0, state.score - 24);
-    state.categories.add('second-pass-reviewed');
-    state.reasons.push('Second-pass review notes already exist in deep document.');
   }
 
   if (state.categories.size === 0) return undefined;
@@ -192,6 +194,7 @@ function classify(record: KnowledgeRecord, documentText: string): ReviewQueueIte
     missing_media_inputs: record.missing_media_inputs,
     rights_flags: record.rights_flags,
     second_pass_reviewed: secondPassReviewed,
+    review_state: secondPassReviewed ? 'second-pass-reviewed' : 'needs-second-pass-review',
   };
 }
 
@@ -200,16 +203,20 @@ function renderMarkdown(report: ReviewQueueReport): string {
     .map(([priority, count]) => `| ${priority} | ${count} |`);
   const categoryRows = Object.entries(report.counts_by_category)
     .map(([category, count]) => `| ${category} | ${count} |`);
+  const reviewStateRows = Object.entries(report.counts_by_review_state)
+    .map(([state, count]) => `| ${state} | ${count} |`);
   const topRows = report.queue.slice(0, 80).map((item) => {
     const title = item.zh_subtitle ? `${item.name}<br>${item.zh_subtitle}` : item.name;
     const reasons = item.reasons.slice(0, 3).join('<br>');
-    return `| ${item.priority} | ${item.score} | [${title}](${markdownDocPath(item.document_path)}) | ${item.id} | ${item.categories.join(', ')} | ${reasons} |`;
+    return `| ${item.priority} | ${item.score} | [${title}](${markdownDocPath(item.document_path)}) | ${item.id} | ${item.review_state} | ${item.categories.join(', ')} | ${reasons} |`;
   });
 
-  return [
-    '# Review Queue',
+  const lines = [
+    '# Quality Audit Queue',
     '',
     `Source index: \`${report.source.knowledge_index}\``,
+    '',
+    'This queue tracks remaining quality-audit work after the 1000-shader deep-reading pass: complex technique verification, local preview/runtime gaps, missing media, interaction coverage and rights-risk checks.',
     '',
     '## Summary',
     '',
@@ -218,6 +225,8 @@ function renderMarkdown(report: ReviewQueueReport): string {
     `- P0: ${report.totals.p0}`,
     `- P1: ${report.totals.p1}`,
     `- P2: ${report.totals.p2}`,
+    `- Second-pass reviewed in queue: ${report.totals.second_pass_reviewed}`,
+    `- Needs second-pass review in queue: ${report.totals.needs_second_pass_review}`,
     '',
     '## Priority Counts',
     '',
@@ -231,14 +240,22 @@ function renderMarkdown(report: ReviewQueueReport): string {
     '|---|---:|',
     ...categoryRows,
     '',
+    '## Review State Counts',
+    '',
+    '| Review State | Count |',
+    '|---|---:|',
+    ...reviewStateRows,
+    '',
     '## Top Queue',
     '',
-    '| Priority | Score | Shader | ID | Categories | Reasons |',
-    '|---|---:|---|---|---|---|',
+    '| Priority | Score | Shader | ID | Review State | Audit Categories | Reasons |',
+    '|---|---:|---|---|---|---|---|',
     ...topRows,
-    report.queue.length > topRows.length ? `| ... | ... | ... | ... | ... | ${report.queue.length - topRows.length} more in JSON report |` : '',
-    '',
-  ].join('\n') + '\n';
+  ];
+  if (report.queue.length > topRows.length) {
+    lines.push(`| ... | ... | ... | ... | ... | ... | ${report.queue.length - topRows.length} more in JSON report |`);
+  }
+  return `${lines.join('\n')}\n`;
 }
 
 async function main(): Promise<void> {
@@ -253,7 +270,7 @@ async function main(): Promise<void> {
     );
 
   const report: ReviewQueueReport = {
-    schema_version: 2,
+    schema_version: 3,
     source: {
       knowledge_index: knowledgeIndexPath,
     },
@@ -263,6 +280,8 @@ async function main(): Promise<void> {
       p0: queue.filter((item) => item.priority === 'P0').length,
       p1: queue.filter((item) => item.priority === 'P1').length,
       p2: queue.filter((item) => item.priority === 'P2').length,
+      second_pass_reviewed: queue.filter((item) => item.second_pass_reviewed).length,
+      needs_second_pass_review: queue.filter((item) => !item.second_pass_reviewed).length,
     },
     counts_by_category: countBy(queue.flatMap((item) => item.categories)),
     counts_by_priority: {
@@ -270,6 +289,7 @@ async function main(): Promise<void> {
       P1: queue.filter((item) => item.priority === 'P1').length,
       P2: queue.filter((item) => item.priority === 'P2').length,
     },
+    counts_by_review_state: countBy(queue.map((item) => item.review_state)),
     queue,
   };
 

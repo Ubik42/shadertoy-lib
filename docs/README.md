@@ -7,6 +7,7 @@
 
 ## 稳定文档
 
+- [文档与知识库信息架构](information-architecture.md)
 - [工程架构](architecture.md)
 - [数据与知识库流程](pipeline.md)
 - [知识系统结构](knowledge-system.md)
@@ -28,7 +29,7 @@
 - `top-1000-crawl-log.md`
 - `media-gap-report.md`
 - `initial-analysis-queue.md`
-- `review-queue.md`
+- `review-queue.md`：二次复查完成后的质量审计队列。
 - `local-rendering-validation.md`
 - `rendering-comparison.md`
 - `renderdoc-integration-analysis.md`

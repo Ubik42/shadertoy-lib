@@ -118,7 +118,7 @@ npm run media:gaps
 - `reports/media-gap-report.json`：机器可读的缺失输入、镜像失败和补资源队列。
 - `docs/media-gap-report.md`：人工阅读的缺口清单。
 
-生成二次深读/排查队列：
+生成质量审计队列：
 
 ```powershell
 npm run curation:review-queue
@@ -126,8 +126,8 @@ npm run curation:review-queue
 
 输出：
 
-- `reports/review-queue.json`：机器可读的复查优先级、分类和原因。
-- `docs/review-queue.md`：人工阅读的 P0/P1/P2 队列。
+- `reports/review-queue.json`：机器可读的质量审计优先级、分类、状态和原因。
+- `docs/review-queue.md`：人工阅读的 P0/P1/P2 质量审计队列。
 
 带监督重启的长任务：
 
@@ -288,6 +288,7 @@ npm run render:samples
 
 - `docs/cloudflare-and-crawl-strategy.md`
 - `docs/README.md`
+- `docs/information-architecture.md`
 - `docs/architecture.md`
 - `docs/knowledge-system.md`
 - `docs/teaching-manual.md`

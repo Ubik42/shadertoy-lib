@@ -30,6 +30,7 @@
 整理流程见：
 
 ```text
+docs/information-architecture.md
 docs/shader-curation-workflow.md
 ```
 

@@ -1,21 +1,20 @@
 # Shadertoy Lib 开发计划
 
-更新日期：2026-07-07
+更新日期：2026-07-08
 
 ## 当前基线
 
 - 本地工程已重命名为 `shadertoy-lib`。
 - 主数据集 `assets/love-top-1000` 当前 catalog 为 1000 个 shader，Shadertoy love 排序前 1000 的本地数据已入库。
-- 中文深读知识库当前覆盖 1000 个 shader：其中 131 条仍是 `structured_draft_from_generated_card` 结构化草稿，需要先升级为初次人工分析。
+- 中文深读知识库当前覆盖 1000 个 shader，1000 条均已完成初次深读和二次复查记录。
 - 已生成 1000 条中文副标题：`curation/knowledge/generated/shader-subtitles.json`。
 - 已生成 1000 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
 - 已生成 1000 条静态相似关系索引：`curation/knowledge/generated/related-index.json`。
 - 已生成 1000 条中文树形分类：`curation/knowledge/generated/shader-taxonomy.json`、`curation/knowledge/generated/taxonomy-tree.json` 和 `curation/knowledge/taxonomy-map.md`。分类用于视觉/技术浏览，当前学习主线以 `shader-learning-map.json` 为准。
 - 已生成 1000 条学习分类：`curation/knowledge/generated/shader-learning-map.json`，覆盖学习阶段、章节、难度、角色、练习方向和对照阅读上下文。
 - 已生成深度教学手册：`curation/knowledge/teaching-manual/README.md`，拆成 28 个学习章节，包含整理质量分层、导学路线、技术分布、同类 shader 合并阅读和逐个 shader 做法拆解。
-- 已生成初次分析队列：131 条进入队列，其中 P0 0、P1 0、P2 131。主入口为 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
-- 已生成二次深读/排查队列：425 条进入队列，其中 P0 2、P1 137、P2 286。初次分析队列清完前，二次复查降为次要任务。
-- 当前 1000 个 shader 都已有知识库记录、中文副标题、来源 URL、深读文档入口和树形分类；剩余未完成项不是“缺失分析入口”，而是 131 条 P2 初次深读增强和 425 条复查/运行时抽检。
+- 初次分析队列已清空，主线转为质量审计队列：`docs/review-queue.md` / `reports/review-queue.json` 当前 301 条，其中 P0 0、P1 57、P2 244。
+- 当前 1000 个 shader 都已有知识库记录、中文副标题、来源 URL、深读文档入口、树形分类、学习分类和二次复查记录；剩余工作集中在复杂技术核验、媒体/预览运行时、交互覆盖、授权风险和教学练习质量。
 - Web 查看器已支持本地渲染、中文分析、GLSL 源码、深读原文和原始信息查看。
 - Web 查看器已接入静态相似关系索引，详情页可查看同类 shader、匹配依据、Shadertoy URL 和深读跳转。
 - Web 查看器已支持预览能力 badge、能力筛选和详情说明。
@@ -27,44 +26,20 @@
 
 ## P0：当前明确未完成
 
-### 1. 新增 337 条 shader 初次分析（当前剩余 131，P0/P1 已清零）
+### 1. 质量审计队列与教学深化
 
 当前状态：
 
-- Top 1000 已入库，新增段从 sequence 664 到 1000 仍有 131 条停留在 `structured_draft_from_generated_card`。
-- 这些草稿已有机器整理卡、pass 结构、源码路径和索引字段，但还没有完成“截图/视觉判断 + 源码核心路径 + 可复用技巧 + 限制”的初次人工分析。
-- 已新增 `npm run curation:initial-analysis-queue`，输出 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
-- `npm run corpus:refresh-love-top-1000` 已接入初次分析队列刷新。
-- 2026-07-03 本轮已同步 35 条既有复查文档状态，并完成 10 条新增 shader 初次分析：`4sKGWw`、`lt3cz7`、`lctGRB`、`XtGcDK`、`MstXWS`、`tl33Rn`、`MdB3Dw`、`wllczX`、`ssycDR`、`4ljXDy`。
-- 2026-07-03 继续完成 5 条 P0 初次分析：`csscD4`、`ts2cWm`、`ltjBzK`、`ttlGR4`、`3tlBW7`。
-- 2026-07-03 继续完成 5 条 P0 初次分析：`lcfSRl`、`lslfRN`、`Xtt3Wn`、`Xdf3zB`、`tsGXWm`。
-- 2026-07-03 继续完成 5 条 P0 初次分析：`fdSGRy`、`4dtGWM`、`XlSBRW`、`ld3Szs`、`MtcGDf`。
-- 2026-07-03 继续完成 5 条 P0 初次分析：`3dGSWR`、`WdGcDt`、`XssczX`、`3tBGzh`、`MlKGWK`。
-- 2026-07-03 继续完成 5 条 P0 初次分析：`WdBGDm`、`t3cfWf`、`XlsBDf`、`7tSSDD`、`WtBcDG`。
-- 2026-07-03 继续完成 5 条 P0 初次分析：`mlsSWH`、`tlX3zs`、`4ssBWS`、`ldGcDh`、`Xd2GW3`。
-- 2026-07-03 继续完成 5 条 P0 初次分析：`tslfWs`、`Xl2XWt`、`fljGWV`、`tlXSzB`、`dl2fzz`。
-- 2026-07-03 继续完成 5 条 P0 初次分析：`7ds3zB`、`4sSXWt`、`3dXGWB`、`tlSSDV`、`ltfSWn`。
-- 2026-07-03 继续完成 5 条 P0 初次分析：`fsXcR8`、`ldyGWm`、`ldl3zN`、`4syGWK`、`slBXWc`。
-- 2026-07-03 继续完成最后 9 条 P0 初次分析：`ldj3Wh`、`MlB3Wt`、`wdVGD3`、`XtfGzj`、`mltyDX`、`XsGyDh`、`dlSGWD`、`7dscD2`、`7lsGRf`。当轮初次分析队列 P0 清零，并进入 P1/P2 阶段。
-- 2026-07-03 继续完成 9 条 P1 初次分析：`Wcc3z2`、`llSSWW`、`MstBWs`、`4s23DG`、`llcXW7`、`Msf3D7`、`4dVXDt`、`MstGWX`、`MsscD4`。当轮初次分析队列进入 P1 98、P2 131。
-- 2026-07-03 继续完成 10 条 P1 初次分析：`ssG3Wt`、`XsGBDt`、`XldGR7`、`Xd3SDs`、`mdB3Rh`、`ldy3zK`、`3sffzj`、`dd2cWh`、`4dXSzn`、`7cfGzn`。当轮初次分析队列剩余 P1 88、P2 131。
-- 2026-07-03 继续完成 8 条 P1 初次分析：`dlcXR4`、`Xttcz2`、`lsfXWH`、`W3fBR7`、`4fsXDj`、`slccDX`、`3dl3RH`、`Xs3XW4`。当轮初次分析队列剩余 P1 80、P2 131。
-- 2026-07-03 继续完成 8 条 P1 初次分析：`WdlyWs`、`lsXGzf`、`7t3fzs`、`lds3zr`、`DtBGWW`、`4ldGRf`、`WdjfDG`、`4tX3Rj`。当轮初次分析队列剩余 P1 72、P2 131。
-- 2026-07-03 继续完成 8 条 P1 初次分析：`4lSXzh`、`XlcBRX`、`lsfGDB`、`XlccWH`、`4tl3z4`、`NddGzH`、`4sB3D1`、`MtGcWh`。当轮初次分析队列剩余 P1 64、P2 131。
-- 2026-07-03 继续完成 8 条 P1 初次分析：`Ns2fzy`、`DtBGzt`、`flt3zl`、`W3V3zR`、`tljyRR`、`sd3czM`、`lt33z7`、`3c2fz1`。当轮初次分析队列剩余 P1 56、P2 131。
-- 2026-07-03 继续完成 8 条 P1 初次分析：`4sfGRn`、`lsSGRc`、`WslyzX`、`MlfGR4`、`dltGWl`、`4tXcRl`、`MtGSWc`、`MlSXzG`。当前初次分析队列剩余 P1 48、P2 131。
-- 2026-07-03 继续完成 8 条 P1 初次分析：`llcXRl`、`wtf3RM`、`MsXGWr`、`XdjXWK`、`sltSR2`、`wtlfz8`、`4scBW8`、`lsyfDV`。当前初次分析队列剩余 P1 40、P2 131。
-- 2026-07-03 继续完成 8 条 P1 初次分析：`4sX3Rn`、`ltfXzj`、`DtscRf`、`4lGSDw`、`Msc3z8`、`wsGSRz`、`3scfD7`、`4dGyRh`。当前初次分析队列剩余 P1 32、P2 131。
-- 2026-07-03 继续完成 8 条 P1 初次分析：`fdyfDm`、`4l23Rh`、`llsSDf`、`XlSSzV`、`MlXGWf`、`Xlf3Rj`、`4ddfWX`、`tlcXWX`。当前初次分析队列剩余 P1 24、P2 131。
-- 2026-07-03 继续完成 8 条 P1 初次分析：`M3dSzs`、`4lX3RB`、`lljGDt`、`WtGXDD`、`tcccRl`、`XsjGRd`、`XtSGDK`、`Wt33zH`。当前初次分析队列剩余 P1 16、P2 131。
-- 2026-07-03 继续完成 8 条 P1 初次分析：`ltdcW7`、`XdcyDM`、`Xd3fR7`、`XdycWG`、`NdBBzm`、`WfKGRD`、`WsXcWn`、`MsXfRH`。当前初次分析队列剩余 P1 8、P2 131。
-- 2026-07-03 继续完成最后 8 条 P1 初次分析：`XdfGDH`、`ltyGRV`、`ldjGzV`、`lsXSDn`、`lsVSRt`、`md2GDD`、`lslXRj`、`Xdl3R4`。当前初次分析队列 P1 清零，剩余 P2 131。
+- 初次深读已覆盖 1000/1000。
+- 二次复查记录已覆盖 1000/1000。
+- `docs/review-queue.md` 是当前主队列，定位为质量审计：复杂技术核验、预览/媒体缺口、运行时抽检、交互覆盖、授权风险和教学练习质量。
+- 当前队列 301 条，其中 P0 0、P1 57、P2 244；队列中的 301 条均已有二次复查记录。
 
 待做：
 
-- 按 `docs/initial-analysis-queue.md` 继续推进 P2，将剩余 131 条草稿逐批升级为 `reviewed_visual_and_code`、`reviewed_code_preview_limited`、`reviewed_visual_and_code_sound_limited` 等明确状态。
-- 每批完成后运行 `npm run knowledge:build`、`npm run curation:initial-analysis-queue`、`npm run corpus:refresh-love-top-1000`，确保前端、AI 检索和队列统计同步更新。
-- 初次分析队列清完前，`docs/review-queue.md` 的二次复查只处理阻塞运行时或资源能力判断的特殊问题。
+- 按 `docs/review-queue.md` 从 P1 开始推进质量审计，优先处理 `missing-media`、`preview-or-render-issue`、`media-runtime-audit` 和 `multi-pass-feedback` 交叉项。
+- 对 path tracing、fluid simulation、volumetric clouds、multi-pass feedback 等复杂专题补充教学练习、对照阅读和运行时边界说明。
+- 每批完成后运行 `knowledge:build`、`taxonomy:build`、`learning:build`、`curation:review-queue` 和知识库校验命令，保持前端、AI 索引和教学手册同步。
 
 ### 2. 声音与媒体运行时
 
@@ -91,9 +66,9 @@
 - 补一组音频、音乐流、视频、webcam、mic 和 volume shader 的人工验证样本。
 - 继续评估外部 SoundCloud `musicstream` 的可替代镜像方案，减少 synthetic fallback；Shadertoy 静态媒体可在会话恢复后重跑 asset backfill。
 
-### 3. 中文深读质量抽检与二次深读
+### 3. 中文深读质量抽检与二次审计
 
-当前 1000 个 shader 都已有 `curation/deep-generated/shaders/*.md` 文档，但仍有 131 条是 `structured_draft_from_generated_card`。当前顺序应先清 `docs/initial-analysis-queue.md`，再回到 `docs/review-queue.md` 做术语统一、复杂条目二次深读和本地预览异常排查。
+当前 1000 个 shader 都已有 `curation/deep-generated/shaders/*.md` 文档，并且均包含 `## 二次复查记录`。当前顺序是按 `docs/review-queue.md` 推进质量审计，重点做术语统一、复杂技术核验、运行时/媒体抽检、预览异常排查和教学练习补强。
 
 已完成：
 
@@ -120,7 +95,7 @@
 - 为新增复核样本补充本地渲染截图，写入 `artifacts/render-samples/` 并回填 `render_sample`。
 - 刷新 `curation/deep-generated/README.md`，状态更新为 663 / 663。
 - 重新生成 AI 知识索引，`shader-index.json/jsonl` 已包含 1000 条记录。
-- 增加 `npm run curation:review-queue`，按 Top 200、预览异常、path tracing/fluid/multi-pass/audio/volume 等复杂特征生成二次深读和排查队列。
+- 增加 `npm run curation:review-queue`，按 Top 200、预览异常、path tracing/fluid/multi-pass/audio/volume 等复杂特征生成质量审计队列。
 - 2026-07-03 同步 35 条已完成复查但仍标记为结构化草稿的状态，避免初次分析队列误收录。
 - 2026-07-03 完成新增段首批 10 条初次分析：Bloody、Polyhedral Gears、20240331_Brainfiller、Interactive Fluid Simulation、Raymarched reaction-diffusion、Overcast Cloud、Analytical Motionblur 3D、Phyllotaxes、Pseudo Realtime Path Tracing、Rain Screen。
 - 2026-07-03 继续完成 5 条新增段 P0 初次分析：Voxel Terrain Minmax Traversal、Primitive Portrait、Squishy balls、Flying Centipede、PBR + IBL。
@@ -149,9 +124,9 @@
 
 待做：
 
-- 先按 `docs/initial-analysis-queue.md` 的 P2 队列推进剩余 131 条初次分析。
-- 初次分析队列清完后，再按 `docs/review-queue.md` 推进 Top 200 抽检、术语统一和复杂样本二次深读。
+- 按 `docs/review-queue.md` 推进 Top 200 抽检、术语统一、复杂样本技术核验和教学练习补强。
 - 单独排查本地预览异常样本，优先看 `slSXRW`、`MsdGD2` 等 buffer/LUT/feedback 案例。
+- 把质量审计中确认的新结论回写到对应 `curation/deep-generated/shaders/*.md`，再重建教学手册。
 
 ### 4. 学习分类与教学手册长期校准
 
@@ -161,13 +136,13 @@
 - `learning-overrides.json` 保存人工阅读后的学习分类覆盖，当前 1000 条均已纳入学习路线。
 - `shader-learning-book.md` 是轻量学习路线索引。
 - `teaching-manual/README.md` 是深度教学手册入口，每章自动生成导学路线、技术簇、案例详解、独特亮点和对照阅读。
-- `teaching-manual/01-curation-quality.md` 记录已深读/草稿分布和下一批补写队列。
+- `teaching-manual/01-curation-quality.md` 记录已深读、二次复查覆盖和下一批质量审计队列。
 - Web 查看器已使用学习分类作为主要学习属性，并提供教学手册入口。
 
 待做：
 
 - 继续人工阅读深读文档，对学习章节、难度、角色和优先级做精修。
-- 针对低质量结构化草稿，先补强 `curation/deep-generated/shaders/*.md`，再重建教学手册。
+- 针对质量审计发现的薄弱条目，先补强 `curation/deep-generated/shaders/*.md`，再重建教学手册。
 - 为重点章节继续写人工导读，例如水体、SDF、体积云、透明材质、多 pass 模拟和大型场景组织。
 - 后续可把 `teaching-manual-manifest.json` 接入前端目录导航，而不是只作为顶部外链。
 
@@ -305,10 +280,10 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 
 ## 建议执行顺序
 
-1. 先按 `docs/initial-analysis-queue.md` 清理新增 shader 初次分析队列，当前 P0/P1 已清零，剩余 P2 131。
-2. 每批完成初次分析后跑 `knowledge:build`、`taxonomy:build`、`curation:initial-analysis-queue`、`knowledge:validate`，需要全量刷新时跑 `corpus:refresh-love-top-1000`。
+1. 按 `docs/review-queue.md` 对 P1 质量审计项分批处理，先看媒体缺口、预览异常、多 pass 和复杂技术交叉样本。
+2. 每批审计后回写对应深读文档，运行 `knowledge:build`、`taxonomy:build`、`learning:build`、`curation:review-queue`、`knowledge:validate`、`knowledge:regression`、`knowledge:smoke`。
 3. 持续精修 `learning-overrides.json`，让学习章节、难度、角色和优先级更贴近真实学习路径。
-4. 初次分析队列清完后，再按 `docs/review-queue.md` 对 Top 200 和复杂/异常样本做分批人工抽检，统一术语、学习分类和可复用技巧写法。
+4. 针对重点章节继续补人工导读和练习设计，优先水体、SDF、体积云、透明材质、多 pass 模拟和大型场景组织。
 5. 拆分 `build-knowledge-index.ts`，避免知识库逻辑继续膨胀。
 6. 继续拆分 `preview/main.ts`，把 data loading、search/filter、renderer lifecycle、source/markdown/related panels 拆成模块。
 7. 给 Web 查看器补列表虚拟滚动、源码搜索、pass 快速跳转和截图/实时渲染/中文分析同屏视图。

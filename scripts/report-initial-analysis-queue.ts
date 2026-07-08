@@ -173,7 +173,7 @@ function renderMarkdown(report: InitialAnalysisQueueReport): string {
     return `| ${item.priority} | ${item.score} | ${item.sequence} | [${title}](${markdownDocPath(item.document_path)}) | ${item.id} | ${item.categories.join(', ')} | ${reasons} |`;
   });
 
-  return [
+  const lines = [
     '# Initial Analysis Queue',
     '',
     `Source index: \`${report.source.knowledge_index}\``,
@@ -205,9 +205,11 @@ function renderMarkdown(report: InitialAnalysisQueueReport): string {
     '| Priority | Score | Sequence | Shader | ID | Categories | Reasons |',
     '|---|---:|---:|---|---|---|---|',
     ...topRows,
-    report.queue.length > topRows.length ? `| ... | ... | ... | ... | ... | ... | ${report.queue.length - topRows.length} more in JSON report |` : '',
-    '',
-  ].join('\n') + '\n';
+  ];
+  if (report.queue.length > topRows.length) {
+    lines.push(`| ... | ... | ... | ... | ... | ... | ${report.queue.length - topRows.length} more in JSON report |`);
+  }
+  return `${lines.join('\n')}\n`;
 }
 
 async function main(): Promise<void> {

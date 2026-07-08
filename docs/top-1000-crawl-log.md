@@ -37,13 +37,13 @@ assets/love-top-1000
 }
 ```
 
-本地整理状态：
+当时本地整理状态：
 
 - 663 个 shader 已全部生成中文深读文档。
 - 663 条知识索引、相似索引和本地预览能力记录已生成。
-- 当前无 `structured_draft_from_generated_card` 草稿遗留。
-- 当前媒体缺口报告已生成：57 个 shader 缺少 60 个 `musicstream` 外部流；历史静态资源镜像失败集中在 5 个 previz cubemap 面。
-- 当前二次深读/排查队列已生成：361 条进入队列，P0 110、P1 115、P2 136，覆盖 Top 200 抽检池。
+- 当时无 `structured_draft_from_generated_card` 草稿遗留。
+- 当时媒体缺口报告已生成：57 个 shader 缺少 60 个 `musicstream` 外部流；历史静态资源镜像失败集中在 5 个 previz cubemap 面。
+- 当时二次深读/排查队列已生成：361 条进入队列，P0 110、P1 115、P2 136，覆盖 Top 200 抽检池。
 
 ## 过程中发现的问题
 
