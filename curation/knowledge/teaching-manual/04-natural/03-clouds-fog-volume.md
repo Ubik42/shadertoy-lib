@@ -42,7 +42,7 @@
 | #468 Cloud raymarching / 教学型体积云 marcher | 已深读，建议二次审计（reviewed_visual_and_code） | 一个教学型体积云 marcher。它用 FBM 密度函数定义球状云团，沿视线固定步长积分密度和透射率，必要时再沿太阳方向做短距离 light marching，展示云体渲染中 density、absorption、transmittanc… | [doc](../../../deep-generated/shaders/WslGWl-Cloud_raymarching.md) |
 | #644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系数、臭氧吸收和双层积分计算视线上的天空颜色，代码注释直接解释 optical depth、phase function、scale height 和 li… | [doc](../../../deep-generated/shaders/wlBXWK-Atmospheric_scattering_explained.md) |
 | #662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader | 已深读，已有二次复查记录（reviewed_code_local_preview_issue_production_sky） | Hillaire 2020 风格生产天空 LUT shader。它把大气渲染拆成 transmittance LUT、multiple-scattering LUT、sky-view LUT 和最终 tonemap 输出，适合学习 Ray… | [doc](../../../deep-generated/shaders/slSXRW-Production_Sky_Rendering.md) |
-| #689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例 | 已深读，建议二次审计（reviewed_visual_and_code_volumetric_raymarch） | Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复刻时不要直接照搬 1800 行，而是拆成四层：云高度缓存、云层距离/密度函数、大气散射积分、前景窗口和镜头 flare 合成。 | [doc](../../../deep-generated/shaders/tl33Rn-Overcast_Cloud.md) |
+| #689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例 | 已深读，已有二次复查记录（reviewed_visual_and_code_volumetric_raymarch） | Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复刻时不要直接照搬 1800 行，而是拆成四层：云高度缓存、云层距离/密度函数、大气散射积分、前景窗口和镜头 flare 合成。 | [doc](../../../deep-generated/shaders/tl33Rn-Overcast_Cloud.md) |
 
 ### 横向比较顺序
 
@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例 | 已深读，建议二次审计（reviewed_visual_and_code_volumetric_raymarch） | Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复刻时不要直接照搬 1800 行，而是拆成四层：云高度缓存、云层距离/密度函数、大气散射积分、前景窗口和镜头 flare 合成。 | [doc](../../../deep-generated/shaders/tl33Rn-Overcast_Cloud.md) |
 | #644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系数、臭氧吸收和双层积分计算视线上的天空颜色，代码注释直接解释 optical depth、phase function、scale height 和 li… | [doc](../../../deep-generated/shaders/wlBXWK-Atmospheric_scattering_explained.md) |
-| #912 Volumetric cloud / 球形包围体内的体积云 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_volumetric_cloud_keyboard） | 一个球形包围体内的体积云 raymarch shader。密度由 sphere SDF + spiral/ridged noise 生成，光照用 HG phase、Beer-Lambert 和 powder effect 组合出柔软云边。 | [doc](../../../deep-generated/shaders/4ldGRf-Volumetric_cloud.md) |
 | #468 Cloud raymarching / 教学型体积云 marcher | 已深读，建议二次审计（reviewed_visual_and_code） | 一个教学型体积云 marcher。它用 FBM 密度函数定义球状云团，沿视线固定步长积分密度和透射率，必要时再沿太阳方向做短距离 light marching，展示云体渲染中 density、absorption、transmittanc… | [doc](../../../deep-generated/shaders/WslGWl-Cloud_raymarching.md) |
 | #707 Real time PBR Volumetric Clouds / 实时体积云学习案例 | 已深读，建议二次审计（reviewed_visual_and_code_volumetric_clouds） | 一个实时体积云学习案例。它把云层建成地球周围的球壳，在球壳内采 packed 3D noise 得到密度，再分别对视线散射、太阳可见性、体积光和大气散射做低步数积分，通过 Bayer dither 和 tone mapping 获得可实时… | [doc](../../../deep-generated/shaders/MstBWs-Real_time_PBR_Volumetric_Clouds.md) |
 | #551 Volume raycasting / 基础体积 raycasting 示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个基础体积 raycasting 示例。它用球形衰减叠加 fbm 作为密度场，沿视线积分吸收和发光，并用少量光线采样估计太阳方向透射。 | [doc](../../../deep-generated/shaders/lss3zr-Volume_raycasting.md) |
+| #396 Atmosphere system test / 真实尺度参数的大气散射测试 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个真实尺度参数的大气散射测试。它把地球和大气都建成球体，先求射线穿过大气的区间，再沿视线和太阳方向双重积分 Rayleigh/Mie 密度，得到行星边缘和天空透射色。 | [doc](../../../deep-generated/shaders/XtBXDz-Atmosphere_system_test.md) |
+| #658 Volumetric Raymarching Sample / 多点光体积 raymarch 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_volumetric_raymarch） | 多点光体积 raymarch 教学 shader。它用 SDF 球体和平滑并集定义烟雾体积，用 fbm 扰动密度边界，在 opaque scene 深度前方做 Beer-Lambert 积分，并为每个采样点朝彩色点光二次 marching… | [doc](../../../deep-generated/shaders/tsScDG-Volumetric_Raymarching_Sample.md) |
 
 本章学习目标：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 20，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 22，二次审计候选 49
 
 高频辅助技术：
 
@@ -483,7 +483,7 @@ Hillaire 2020 风格生产天空 LUT shader。它把大气渲染拆成 transmitt
 - 深读：[doc](../../../deep-generated/shaders/tl33Rn-Overcast_Cloud.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 封顶，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_volumetric_raymarch）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_volumetric_raymarch）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、SDF_Raymarching、鼠标、Bloom_Glow、色散_RGB Shift、色调映射
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 6；预览 完整可预览
 
@@ -559,7 +559,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 深读：[doc](../../../deep-generated/shaders/4ldGRf-Volumetric_cloud.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_volumetric_cloud_keyboard）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_volumetric_cloud_keyboard）
 - 技术标签：Hash、随机、噪声与 fBM、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、键盘、鼠标、纹理采样
 - Pass/Input：pass image 1；input texture 2，keyboard 1；预览 视觉可预览
 
@@ -583,7 +583,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 
 **对照阅读**
 
-#495 Above the clouds / 经典体积云海 shader、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#889 Sky001 / 单 pass 体积云入门 shader
+#495 Above the clouds / 经典体积云海 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#889 Sky001 / 单 pass 体积云入门 shader、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现
 
 **边界与注意**
 
@@ -961,7 +961,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 
 **对照阅读**
 
-#532 STARRY NIGHT / 月光星空体积云 shader、#662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#495 Above the clouds / 经典体积云海 shader
+#532 STARRY NIGHT / 月光星空体积云 shader、#662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader
 
 **边界与注意**
 
@@ -998,7 +998,7 @@ d<阈值 后再积累密度，比全程固定步长积分更便宜。；用 pos+
 
 **对照阅读**
 
-#889 Sky001 / 单 pass 体积云入门 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#887 Fur Distance Field / SDF 表面毛发壳 shader
+#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#889 Sky001 / 单 pass 体积云入门 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#887 Fur Distance Field / SDF 表面毛发壳 shader
 
 **边界与注意**
 
@@ -1187,7 +1187,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 
 **对照阅读**
 
-#284 [SH17A] Tiny Clouds / 极短体积云 shader、#495 Above the clouds / 经典体积云海 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#386 Chill Smoke Orb / 短小的单 pass 体积烟雾球
+#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#495 Above the clouds / 经典体积云海 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例
 
 **边界与注意**
 
@@ -1225,7 +1225,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 
 **对照阅读**
 
-#1000 Nox / 单 pass 短代码月夜云雾 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例
+#1000 Nox / 单 pass 短代码月夜云雾 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader
 
 **边界与注意**
 
@@ -1377,7 +1377,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 
 **对照阅读**
 
-#354 Weather / 快速海上天气 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#889 Sky001 / 单 pass 体积云入门 shader、#495 Above the clouds / 经典体积云海 shader
+#354 Weather / 快速海上天气 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#889 Sky001 / 单 pass 体积云入门 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader
 
 **边界与注意**
 
@@ -1415,7 +1415,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 
 **对照阅读**
 
-#495 Above the clouds / 经典体积云海 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader
+#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#495 Above the clouds / 经典体积云海 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例
 
 **边界与注意**
 
@@ -1604,7 +1604,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 
 **对照阅读**
 
-#495 Above the clouds / 经典体积云海 shader、#889 Sky001 / 单 pass 体积云入门 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#317 Cloudy Shapes / 程序化体积云形态实验
+#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#495 Above the clouds / 经典体积云海 shader、#889 Sky001 / 单 pass 体积云入门 shader、#317 Cloudy Shapes / 程序化体积云形态实验
 
 **边界与注意**
 
@@ -1642,7 +1642,7 @@ Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一
 
 **对照阅读**
 
-#495 Above the clouds / 经典体积云海 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#612 Postcard / 动态云层明信片风景、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader
+#495 Above the clouds / 经典体积云海 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#612 Postcard / 动态云层明信片风景
 
 **边界与注意**
 
@@ -1756,7 +1756,7 @@ Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一
 
 **对照阅读**
 
-#495 Above the clouds / 经典体积云海 shader、#889 Sky001 / 单 pass 体积云入门 shader、#1000 Nox / 单 pass 短代码月夜云雾 shader、#3 Clouds / 基于 fbm 密度场的体积云 raymarcher
+#495 Above the clouds / 经典体积云海 shader、#889 Sky001 / 单 pass 体积云入门 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#1000 Nox / 单 pass 短代码月夜云雾 shader
 
 **边界与注意**
 
@@ -1793,7 +1793,7 @@ Fur Distance Field 是一个 SDF 表面毛发壳 shader。它先 raymarch 一个
 
 **对照阅读**
 
-#495 Above the clouds / 经典体积云海 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#658 Volumetric Raymarching Sample / 多点光体积 raymarch 教学 shader、#243 attic / 阁楼体积光场景 shader
+#495 Above the clouds / 经典体积云海 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#658 Volumetric Raymarching Sample / 多点光体积 raymarch 教学 shader
 
 **边界与注意**
 
@@ -1907,7 +1907,7 @@ Fur Distance Field 是一个 SDF 表面毛发壳 shader。它先 raymarch 一个
 
 **对照阅读**
 
-#495 Above the clouds / 经典体积云海 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#889 Sky001 / 单 pass 体积云入门 shader、#651 smoke columns / 体积烟柱 raymarch shader
+#495 Above the clouds / 经典体积云海 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#889 Sky001 / 单 pass 体积云入门 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader
 
 **边界与注意**
 
@@ -1945,7 +1945,7 @@ Image pass 是 raymarch 几何 + 7 层体积雾。map 把基础地面高度、�
 
 **对照阅读**
 
-#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区、#495 Above the clouds / 经典体积云海 shader
+#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区
 
 **边界与注意**
 
@@ -1983,7 +1983,7 @@ Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿�
 
 **对照阅读**
 
-#807 Equi-Angular Sampling / 参与介质重要性采样教学 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#532 STARRY NIGHT / 月光星空体积云 shader、#612 Postcard / 动态云层明信片风景
+#807 Equi-Angular Sampling / 参与介质重要性采样教学 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#532 STARRY NIGHT / 月光星空体积云 shader
 
 **边界与注意**
 

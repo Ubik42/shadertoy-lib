@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T02:30:08.217Z",
+  "generated_at": "2026-07-08T02:36:44.680Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -36449,9 +36449,11 @@
       "document_path": "curation/deep-generated/shaders/MsXGRf-Flames.md",
       "likes": 230,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
+        "lighting-materials",
         "simulation-fluid",
         "space-energy",
         "texture-media"
@@ -52640,7 +52642,8 @@
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "natural.terrain-landscape",
       "primary_chapter_title": "地形、山谷、沙漠与自然场景",
@@ -123464,6 +123467,7 @@
       "document_path": "curation/deep-generated/shaders/4ldGRf-Volumetric_cloud.md",
       "likes": 121,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
@@ -123472,7 +123476,8 @@
         "patterns-geometry",
         "interaction-game-ui",
         "texture-media",
-        "optimization-code-golf"
+        "optimization-code-golf",
+        "visual-composition"
       ],
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",

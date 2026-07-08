@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
 - 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
-- 整理质量：初次深读 34，二次复查 11，二次审计候选 31
+- 整理质量：初次深读 34，二次复查 12，二次审计候选 31
 
 高频辅助技术：
 
@@ -449,7 +449,7 @@ Sphere FBM Terrain 的核心不是“噪声高度地形”，而是“由随机�
 
 **对照阅读**
 
-#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#922 Terrian / 程序雪山峡谷与水面场景、#751 [SH16B] valley flight / 山谷飞行 raymarch
+#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#922 Terrian / 程序雪山峡谷与水面场景、#393 Terrain Erosion Noise / 多 pass 地形侵蚀噪声示例
 
 **边界与注意**
 
@@ -690,7 +690,7 @@ Buffer A 是主场景。Terrain 生成起伏雪地高度，Scene 把地形距离
 - 深读：[doc](../../../deep-generated/shaders/7ljcRW-Terrain_Erosion_Noise.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、PBR、BRDF、粗糙度与金属度、高度场追踪、SDF_Raymarching、纹理采样、色调映射、fBM_多层噪声
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，texture 2；预览 完整可预览
 

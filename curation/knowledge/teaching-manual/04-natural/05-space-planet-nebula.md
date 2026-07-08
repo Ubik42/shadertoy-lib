@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
-- 整理质量：初次深读 40，二次复查 23，二次审计候选 39
+- 整理质量：初次深读 40，二次复查 24，二次审计候选 39
 
 高频辅助技术：
 
@@ -1068,7 +1068,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 深读：[doc](../../../deep-generated/shaders/DldXDX-Sunrise_on_saturn.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、法线_阴影_AO
 - Pass/Input：pass buffer 2，image 1；input buffer 3；预览 完整可预览
 

@@ -83,6 +83,18 @@ Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复�
 - no external media dependency detected
 - large shader; manual follow-up recommended
 
+## 二次复查记录
+
+这篇适合放在“云海大气 / 复杂镜头合成”的高级章节。它不是单一 cloud raymarch demo，而是把云高度缓存、大气散射、云相函数、降采样缓存、太阳 flare 和舷窗前景都组合成一个飞机窗口镜头。学习时应拆成管线，而不是逐行读 1800 行 common 文件。
+
+三段 pass 分工是理解入口。`Buffer A` 通过 `calcCloudHeightMap_bufA()` 生成云高度/噪声贴图，并在分辨率没变时复用上一帧，避免每次云采样都重新算多层 alligator noise；`Buffer B` 用 `calcCloudsAndSky_bufB()` 在降采样区域预计算云和天空；`Image` 的 `calcFinalImage()` 读取 Buffer B，上采样后叠加窗口 SDF、太阳光晕、flare、tonemap 和 gamma。这个分层正是高成本云 shader 的工程折中。
+
+云密度不是直接 3D 噪声体，而是平面缓存投射到大气高度带。`getCloudDist()` 把世界点投到以局部坐标系为中心的云 texture 平面，采样多层高度值，再在 `cloud_start/cloud_end` 之间构造距离；`getCloudDensityAndDistance()` 把负距离转成密度。`getCloudTraceRange()` 又用地球半径和云层起止半径求视线与云壳的有效区间，减少无意义步进。
+
+视觉辨识度来自 `CloudPhaseFunction()`。它不是只用一个 Henyey-Greenstein；代码在前向峰、前向 ramp、尾部波纹、fogbow 和 glory 位置手工叠加多段曲线，并给部分角度加入轻微 spectralized 波动。缩略图里的云海、窗口和底部彩色辉光，正是这种云相函数加合成层共同形成的。
+
+手册中可把它和 `Volumetric cloud` 对照：后者是球形包围体内的单团云，适合学习 density + HG + Beer/Powder 的体积基础；本篇是大型镜头工程，适合学习缓存、球壳区间、大气积分和前景合成。它的局限也应客观说明：云层是 flat band 参数化，不是完整全球天气系统。
+
 ## 后续复查重点
 
 - 可单独抽取 `CloudPhaseFunction`、`calcCloudHeightMap_bufA`、`atmEval_WithClouds` 三个技术页。

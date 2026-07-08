@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 604
+        "count": 606
       },
       {
         "id": "raymarching-sdf",
@@ -447,7 +447,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 743
+        "count": 744
       },
       {
         "id": "path-tracing",
@@ -502,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 669
+        "count": 671
       }
     ],
     "pass_types": [
