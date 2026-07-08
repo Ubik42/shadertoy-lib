@@ -10912,7 +10912,7 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 98,
-      "reasons": ["SH16B Mach 1 大型音画/高速场景系统", "4289 行 cubemap + 四 Buffer + Sound 组织相机、车辆动力、环境雾光、烟、水、后期和音乐输入，是大型 shader 工程参考"],
+      "reasons": ["SH16B Mach 1 大型音画/高速场景系统", "4289 行 cubemap + 四 Buffer + Sound 组织相机、车辆动力、沙漠尾尘、景深、运动模糊、bloom 和程序音频，是大型 shader 工程参考"],
       "review_status": "manual_deep_read"
     },
     {

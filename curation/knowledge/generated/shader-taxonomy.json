@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T10:37:22.623Z",
+  "generated_at": "2026-07-08T10:45:56.692Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -14,20 +14,21 @@
       "visual.abstract-pattern.kaleidoscope-mirror": 6,
       "visual.abstract-pattern.noise-texture": 9,
       "visual.abstract-pattern.tiling-voronoi": 19,
-      "visual.cosmic-sci-fi": 170,
+      "visual.cosmic-sci-fi": 174,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 78,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 75,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 66,
+      "visual.cosmic-sci-fi.planet-moon": 63,
+      "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 10,
-      "visual.material-object": 248,
-      "visual.material-object.architecture-city-interior": 74,
-      "visual.material-object.glass-crystal-gem": 36,
-      "visual.material-object.liquid-slime-gel": 31,
-      "visual.material-object.mechanical-device": 57,
-      "visual.material-object.metal-pbr": 39,
+      "visual.material-object": 251,
+      "visual.material-object.architecture-city-interior": 69,
+      "visual.material-object.glass-crystal-gem": 30,
+      "visual.material-object.liquid-slime-gel": 40,
+      "visual.material-object.mechanical-device": 64,
+      "visual.material-object.metal-pbr": 37,
       "visual.material-object.wax-skin-sss": 11,
-      "visual.nature": 152,
+      "visual.nature": 150,
       "visual.nature.sky-atmosphere": 35,
       "visual.nature.sky-atmosphere.aurora": 1,
       "visual.nature.sky-atmosphere.cloud-sea": 27,
@@ -41,31 +42,31 @@
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 45,
+      "visual.nature.water": 43,
       "visual.nature.water.caustics": 1,
-      "visual.nature.water.ocean-sea": 36,
+      "visual.nature.water.ocean-sea": 34,
       "visual.nature.water.river-lake": 8,
-      "visual.organic-character": 89,
-      "visual.organic-character.cell-biological": 68,
+      "visual.organic-character": 88,
+      "visual.organic-character.cell-biological": 67,
       "visual.organic-character.creature-animal": 7,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 9,
-      "visual.postprocess-media": 118,
+      "visual.postprocess-media": 117,
       "visual.postprocess-media.bloom-glow": 13,
       "visual.postprocess-media.blur-dof-bokeh": 32,
       "visual.postprocess-media.color-tonemapping": 7,
       "visual.postprocess-media.crt-vhs-glitch": 4,
       "visual.postprocess-media.pixel-ascii-lofi": 17,
-      "visual.postprocess-media.watercolor-sketch-stylization": 45,
-      "visual.ui-game-education": 106,
+      "visual.postprocess-media.watercolor-sketch-stylization": 44,
+      "visual.ui-game-education": 103,
       "visual.ui-game-education.font-text": 18,
-      "visual.ui-game-education.game": 48,
+      "visual.ui-game-education.game": 45,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 1,
       "visual.ui-game-education.tutorial-reference": 33
     },
     "all_paths": {
-      "technique": 9354,
+      "technique": 9355,
       "technique.geometry": 1360,
       "technique.geometry.analytic-intersection": 171,
       "technique.geometry.curve-segment": 181,
@@ -78,9 +79,9 @@
       "technique.media-input.keyboard": 95,
       "technique.media-input.mic-webcam": 1,
       "technique.media-input.mouse": 277,
-      "technique.media-input.music-fft": 61,
+      "technique.media-input.music-fft": 60,
       "technique.media-input.sound-pass": 53,
-      "technique.media-input.texture-sampling": 430,
+      "technique.media-input.texture-sampling": 431,
       "technique.media-input.video": 16,
       "technique.postprocess": 897,
       "technique.postprocess.antialiasing": 189,
@@ -100,9 +101,9 @@
       "technique.rendering-material.normal-shadow-ao": 604,
       "technique.rendering-material.path-tracing": 86,
       "technique.rendering-material.pbr-brdf": 82,
-      "technique.rendering-material.reflection-refraction-fresnel": 383,
+      "technique.rendering-material.reflection-refraction-fresnel": 384,
       "technique.rendering-material.subsurface-scattering": 50,
-      "technique.rendering-material.volumetric-rendering": 452,
+      "technique.rendering-material.volumetric-rendering": 451,
       "technique.runtime": 1984,
       "technique.runtime.audio-dependent": 102,
       "technique.runtime.complete-preview": 914,
@@ -112,14 +113,14 @@
       "technique.runtime.preview-issue": 50,
       "technique.runtime.visual-only": 86,
       "technique.runtime.volume-resource": 15,
-      "technique.state-simulation": 920,
+      "technique.state-simulation": 921,
       "technique.state-simulation.cellular-automata": 6,
       "technique.state-simulation.feedback-buffer": 279,
-      "technique.state-simulation.fluid": 121,
+      "technique.state-simulation.fluid": 120,
       "technique.state-simulation.multi-pass": 303,
       "technique.state-simulation.particles": 91,
       "technique.state-simulation.reaction-diffusion": 13,
-      "technique.state-simulation.temporal-accumulation": 107,
+      "technique.state-simulation.temporal-accumulation": 109,
       "visual": 1000,
       "visual.abstract-pattern": 117,
       "visual.abstract-pattern.fractal": 27,
@@ -128,20 +129,21 @@
       "visual.abstract-pattern.kaleidoscope-mirror": 6,
       "visual.abstract-pattern.noise-texture": 9,
       "visual.abstract-pattern.tiling-voronoi": 19,
-      "visual.cosmic-sci-fi": 170,
+      "visual.cosmic-sci-fi": 174,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 78,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 75,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 66,
+      "visual.cosmic-sci-fi.planet-moon": 63,
+      "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 10,
-      "visual.material-object": 248,
-      "visual.material-object.architecture-city-interior": 74,
-      "visual.material-object.glass-crystal-gem": 36,
-      "visual.material-object.liquid-slime-gel": 31,
-      "visual.material-object.mechanical-device": 57,
-      "visual.material-object.metal-pbr": 39,
+      "visual.material-object": 251,
+      "visual.material-object.architecture-city-interior": 69,
+      "visual.material-object.glass-crystal-gem": 30,
+      "visual.material-object.liquid-slime-gel": 40,
+      "visual.material-object.mechanical-device": 64,
+      "visual.material-object.metal-pbr": 37,
       "visual.material-object.wax-skin-sss": 11,
-      "visual.nature": 152,
+      "visual.nature": 150,
       "visual.nature.sky-atmosphere": 35,
       "visual.nature.sky-atmosphere.aurora": 1,
       "visual.nature.sky-atmosphere.cloud-sea": 27,
@@ -155,25 +157,25 @@
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 45,
+      "visual.nature.water": 43,
       "visual.nature.water.caustics": 1,
-      "visual.nature.water.ocean-sea": 36,
+      "visual.nature.water.ocean-sea": 34,
       "visual.nature.water.river-lake": 8,
-      "visual.organic-character": 89,
-      "visual.organic-character.cell-biological": 68,
+      "visual.organic-character": 88,
+      "visual.organic-character.cell-biological": 67,
       "visual.organic-character.creature-animal": 7,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 9,
-      "visual.postprocess-media": 118,
+      "visual.postprocess-media": 117,
       "visual.postprocess-media.bloom-glow": 13,
       "visual.postprocess-media.blur-dof-bokeh": 32,
       "visual.postprocess-media.color-tonemapping": 7,
       "visual.postprocess-media.crt-vhs-glitch": 4,
       "visual.postprocess-media.pixel-ascii-lofi": 17,
-      "visual.postprocess-media.watercolor-sketch-stylization": 45,
-      "visual.ui-game-education": 106,
+      "visual.postprocess-media.watercolor-sketch-stylization": 44,
+      "visual.ui-game-education": 103,
       "visual.ui-game-education.font-text": 18,
-      "visual.ui-game-education.game": 48,
+      "visual.ui-game-education.game": 45,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 1,
       "visual.ui-game-education.tutorial-reference": 33
@@ -1016,7 +1018,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "input:music",
@@ -1120,9 +1122,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "reactiondiffusion|反应扩散",
@@ -2182,9 +2184,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
@@ -2441,9 +2443,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -3125,9 +3127,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -3320,9 +3322,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "reactiondiffusion|反应扩散",
@@ -4781,9 +4783,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "RGB shift|chromatic|色散|色差",
@@ -7012,8 +7014,8 @@
       "sequence": 76,
       "source_url": "https://www.shadertoy.com/view/fljBWc",
       "document_path": "curation/deep-generated/shaders/fljBWc-Liquid_Toy.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.media-input.mouse",
@@ -7061,13 +7063,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 68,
+        "visual_score": 82,
         "matched_terms": [
-          "假玻璃|玻璃状|玻璃材质|透明介质|玻璃球|色散折射|酒液|反射折射|glassy|glassy field|glass|crystal|gem|diamond|jewel|chromatic dispersion",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -7394,7 +7396,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -7840,8 +7842,8 @@
       "sequence": 85,
       "source_url": "https://www.shadertoy.com/view/XtsSWs",
       "document_path": "curation/deep-generated/shaders/XtsSWs-Skyline.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_装置_显示设备",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -7874,13 +7876,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.material-object.architecture-city-interior"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 54,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "cubemap|环境贴图",
           "input:cubemap",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -8233,8 +8235,8 @@
       "sequence": 89,
       "source_url": "https://www.shadertoy.com/view/l3cfW4",
       "document_path": "curation/deep-generated/shaders/l3cfW4-Starship_320_.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.cosmic-sci-fi.spacecraft-structure",
+      "primary_visual_label_path": "主分类/宇宙与科幻/飞船_太空结构",
       "secondary_paths": [
         "technique.media-input.texture-sampling",
         "technique.postprocess.tonemapping",
@@ -8255,13 +8257,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.particles",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.cosmic-sci-fi.spacecraft-structure"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 72,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "飞船残骸|飞船坠毁|坠毁飞船|太空飞船|飞船|太空结构|crashed spaceship|spacecraft wreck|spaceship|spacecraft|starship|space station",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "particle|particles|粒子",
@@ -8719,9 +8721,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
           "fbm|多层噪声|octave",
@@ -8830,7 +8832,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -9222,9 +9224,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "reactiondiffusion|反应扩散",
@@ -9621,7 +9623,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "CRT|glitch|scanline|VHS|VCR|故障|扫描线",
           "topic:postprocessing",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -10054,9 +10056,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -10498,8 +10500,8 @@
       "sequence": 114,
       "source_url": "https://www.shadertoy.com/view/4ttGDH",
       "document_path": "curation/deep-generated/shaders/4ttGDH-Abstract_Glassy_Field.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -10529,13 +10531,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 68,
+        "visual_score": 82,
         "matched_terms": [
-          "假玻璃|玻璃状|玻璃材质|透明介质|玻璃球|色散折射|酒液|反射折射|glassy|glassy field|glass|crystal|gem|diamond|jewel|chromatic dispersion",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "bloom|glow|辉光|光晕",
@@ -14661,7 +14663,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
@@ -14715,8 +14717,8 @@
       "sequence": 160,
       "source_url": "https://www.shadertoy.com/view/MdXSzS",
       "document_path": "curation/deep-generated/shaders/MdXSzS-Galaxy_of_Universes.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.cosmic-sci-fi.spacecraft-structure",
+      "primary_visual_label_path": "主分类/宇宙与科幻/飞船_太空结构",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.procedural-signal.fractal-folding",
@@ -14743,13 +14745,13 @@
         "technique.runtime.external-media",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.cosmic-sci-fi.spacecraft-structure"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 72,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "飞船残骸|飞船坠毁|坠毁飞船|太空飞船|飞船|太空结构|crashed spaceship|spacecraft wreck|spaceship|spacecraft|starship|space station",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -14943,7 +14945,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "cubemap|环境贴图",
           "input:cubemap",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -16302,7 +16304,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -16581,8 +16583,8 @@
       "sequence": 182,
       "source_url": "https://www.shadertoy.com/view/ssBGRG",
       "document_path": "curation/deep-generated/shaders/ssBGRG-Red_Crash_-_Procedural_GFX.md",
-      "primary_visual_path": "visual.material-object.mechanical-device",
-      "primary_visual_label_path": "主分类/材质与物体/机械_装置_显示设备",
+      "primary_visual_path": "visual.cosmic-sci-fi.spacecraft-structure",
+      "primary_visual_label_path": "主分类/宇宙与科幻/飞船_太空结构",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.tonemapping",
@@ -16590,10 +16592,12 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
+        "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.multi-pass"
+        "technique.state-simulation.multi-pass",
+        "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -16602,10 +16606,12 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/路径追踪",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/多 Pass 管线"
+        "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -16614,17 +16620,19 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
+        "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.mechanical-device"
+        "technique.state-simulation.temporal-accumulation",
+        "visual.cosmic-sci-fi.spacecraft-structure"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 72,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "飞船残骸|飞船坠毁|坠毁飞船|太空飞船|飞船|太空结构|crashed spaceship|spacecraft wreck|spaceship|spacecraft|starship|space station",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -16633,13 +16641,13 @@
           "topic:multi-pass-feedback",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
+          "reflection|refraction|fresnel|reflect|refract|反射|折射",
+          "topic:lighting-materials",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
-          "hash|random|rand (|随机",
-          "topic:procedural-noise",
-          "noise|simplex|perlin|value noise|噪声"
+          "topic:raymarching-sdf"
         ],
         "topics": [
           "shader-fundamentals",
@@ -16652,6 +16660,7 @@
           "postprocessing",
           "multi-pass-feedback",
           "patterns-geometry",
+          "space-energy",
           "interaction-game-ui",
           "visual-composition"
         ],
@@ -16668,7 +16677,7 @@
           "buffer": 2
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_stochastic_crash_scene"
       }
     },
     {
@@ -16720,7 +16729,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -16897,8 +16906,8 @@
       "sequence": 185,
       "source_url": "https://www.shadertoy.com/view/4sS3zG",
       "document_path": "curation/deep-generated/shaders/4sS3zG-Dolphin.md",
-      "primary_visual_path": "visual.nature.water.ocean-sea",
-      "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.curve-segment",
@@ -16940,13 +16949,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.fluid",
-        "visual.nature.water.ocean-sea"
+        "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.82,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 82,
         "matched_terms": [
-          "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
           "fbm|多层噪声|octave",
@@ -17860,7 +17869,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -18344,7 +18353,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "input:music",
           "music|FFT|spectrum|音频|频谱",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -18552,9 +18561,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -18647,7 +18656,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "cubemap|环境贴图",
           "input:cubemap",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -18721,7 +18730,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
@@ -19010,8 +19019,8 @@
       "sequence": 208,
       "source_url": "https://www.shadertoy.com/view/Xtf3zn",
       "document_path": "curation/deep-generated/shaders/Xtf3zn-Tokyo.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_装置_显示设备",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -19041,13 +19050,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.material-object.architecture-city-interior"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 54,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -19424,8 +19433,8 @@
       "sequence": 213,
       "source_url": "https://www.shadertoy.com/view/XdcGWS",
       "document_path": "curation/deep-generated/shaders/XdcGWS-Shader_Rally.md",
-      "primary_visual_path": "visual.ui-game-education.game",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/小游戏",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_装置_显示设备",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -19473,13 +19482,13 @@
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.ui-game-education.game"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 50,
+        "visual_score": 54,
         "matched_terms": [
-          "Quake|第一人称|FPS|HUD|gameplay|小游戏|游戏|game|pacman|battle|chess|pong",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -19830,9 +19839,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "fbm|多层噪声|octave",
@@ -20917,7 +20926,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -21518,7 +21527,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -21667,8 +21676,8 @@
       "sequence": 239,
       "source_url": "https://www.shadertoy.com/view/WtSBzh",
       "document_path": "curation/deep-generated/shaders/WtSBzh-prism_liquid.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.sound-pass",
@@ -21707,13 +21716,13 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 68,
+        "visual_score": 82,
         "matched_terms": [
-          "假玻璃|玻璃状|玻璃材质|透明介质|玻璃球|色散折射|酒液|反射折射|glassy|glassy field|glass|crystal|gem|diamond|jewel|chromatic dispersion",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "buffer [a-d]|multipass|多 pass",
@@ -23008,7 +23017,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -23511,7 +23520,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "bloom|glow|辉光|光晕",
@@ -23922,9 +23931,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
@@ -25144,8 +25153,8 @@
       "sequence": 277,
       "source_url": "https://www.shadertoy.com/view/NdS3zK",
       "document_path": "curation/deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md",
-      "primary_visual_path": "visual.material-object.metal-pbr",
-      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -25199,13 +25208,13 @@
         "technique.runtime.preview-issue",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.metal-pbr"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 82,
         "matched_terms": [
-          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -25230,6 +25239,7 @@
           "water-terrain-nature",
           "lighting-materials",
           "multi-pass-feedback",
+          "patterns-geometry",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -25261,7 +25271,7 @@
           "cubemap": 1
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_code_preview_limited"
+        "deep_status": "reviewed_code_preview_limited_water_elemental"
       }
     },
     {
@@ -25430,8 +25440,8 @@
       "sequence": 280,
       "source_url": "https://www.shadertoy.com/view/4ldGz4",
       "document_path": "curation/deep-generated/shaders/4ldGz4-_SH16B_Speed_Drive_80.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_装置_显示设备",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.music-fft",
@@ -25482,13 +25492,13 @@
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.architecture-city-interior"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 54,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
@@ -25593,7 +25603,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -25683,7 +25693,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -27390,7 +27400,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -27887,8 +27897,8 @@
       "sequence": 308,
       "source_url": "https://www.shadertoy.com/view/7dGfWW",
       "document_path": "curation/deep-generated/shaders/7dGfWW-Giant_Ventifacts_Of_Calientis_V.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.cosmic-sci-fi.spacecraft-structure",
+      "primary_visual_label_path": "主分类/宇宙与科幻/飞船_太空结构",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
@@ -27927,13 +27937,13 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.cosmic-sci-fi.spacecraft-structure"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 72,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "飞船残骸|飞船坠毁|坠毁飞船|太空飞船|飞船|太空结构|crashed spaceship|spacecraft wreck|spaceship|spacecraft|starship|space station",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "input:texture",
@@ -28968,7 +28978,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "input:music",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
@@ -29451,8 +29461,8 @@
       "sequence": 326,
       "source_url": "https://www.shadertoy.com/view/wtS3W3",
       "document_path": "curation/deep-generated/shaders/wtS3W3-Sunset_Drive_Unlimited.md",
-      "primary_visual_path": "visual.ui-game-education.game",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/小游戏",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_装置_显示设备",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
@@ -29503,13 +29513,13 @@
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.ui-game-education.game"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 50,
+        "visual_score": 54,
         "matched_terms": [
-          "Quake|第一人称|FPS|HUD|gameplay|小游戏|游戏|game|pacman|battle|chess|pong",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
@@ -30118,7 +30128,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "CRT|glitch|scanline|VHS|VCR|故障|扫描线",
           "topic:postprocessing",
           "input:texture",
@@ -30758,7 +30768,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "noise|simplex|perlin|value noise|噪声",
           "topic:procedural-noise"
         ],
@@ -31352,9 +31362,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -31516,7 +31526,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
@@ -31591,7 +31601,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture",
@@ -31639,8 +31649,8 @@
       "sequence": 352,
       "source_url": "https://www.shadertoy.com/view/4tySDW",
       "document_path": "curation/deep-generated/shaders/4tySDW-Blueprint_of_the_Architekt.md",
-      "primary_visual_path": "visual.material-object.mechanical-device",
-      "primary_visual_label_path": "主分类/材质与物体/机械_装置_显示设备",
+      "primary_visual_path": "visual.cosmic-sci-fi.spacecraft-structure",
+      "primary_visual_label_path": "主分类/宇宙与科幻/飞船_太空结构",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -31682,13 +31692,13 @@
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.mechanical-device"
+        "visual.cosmic-sci-fi.spacecraft-structure"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 72,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "飞船残骸|飞船坠毁|坠毁飞船|太空飞船|飞船|太空结构|crashed spaceship|spacecraft wreck|spaceship|spacecraft|starship|space station",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
@@ -32197,8 +32207,8 @@
       "sequence": 358,
       "source_url": "https://www.shadertoy.com/view/4slyRs",
       "document_path": "curation/deep-generated/shaders/4slyRs-Alien_corridor.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.cosmic-sci-fi.spacecraft-structure",
+      "primary_visual_label_path": "主分类/宇宙与科幻/飞船_太空结构",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -32234,13 +32244,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.architecture-city-interior"
+        "visual.cosmic-sci-fi.spacecraft-structure"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 72,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "飞船残骸|飞船坠毁|坠毁飞船|太空飞船|飞船|太空结构|crashed spaceship|spacecraft wreck|spaceship|spacecraft|starship|space station",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -32940,8 +32950,8 @@
       "sequence": 367,
       "source_url": "https://www.shadertoy.com/view/wdGXzK",
       "document_path": "curation/deep-generated/shaders/wdGXzK-Wait.._what_CyberTruck_.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_装置_显示设备",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -32971,13 +32981,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 54,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -33070,7 +33080,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -34834,7 +34844,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -35555,7 +35565,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
@@ -36263,9 +36273,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
           "fbm|多层噪声|octave",
@@ -36426,7 +36436,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -38607,7 +38617,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "particle|particles|粒子",
           "topic:simulation-fluid",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -39474,7 +39484,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -40375,8 +40385,8 @@
       "sequence": 454,
       "source_url": "https://www.shadertoy.com/view/3tfcRS",
       "document_path": "curation/deep-generated/shaders/3tfcRS-Liquid_in_glass.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -40418,13 +40428,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 68,
+        "visual_score": 82,
         "matched_terms": [
-          "假玻璃|玻璃状|玻璃材质|透明介质|玻璃球|色散折射|酒液|反射折射|glassy|glassy field|glass|crystal|gem|diamond|jewel|chromatic dispersion",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -41943,7 +41953,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "cubemap|环境贴图",
@@ -42961,7 +42971,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -44761,7 +44771,6 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.preview-issue",
@@ -44778,7 +44787,6 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/本地预览异常待排查",
@@ -44795,7 +44803,6 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.preview-issue",
@@ -44810,6 +44817,8 @@
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
+          "input:texture",
+          "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -44817,17 +44826,14 @@
           "tonemap|tonemap|ACES|gamma|色调映射",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
-          "topic:volumetric-clouds",
-          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "input:texture",
-          "topic:texture-media"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
-          "volumetric-clouds",
           "lighting-materials",
           "postprocessing",
           "multi-pass-feedback",
@@ -44847,7 +44853,7 @@
           "texture": 3
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_code_local_preview_issue"
+        "deep_status": "reviewed_code_local_preview_issue_depth_blur"
       }
     },
     {
@@ -47833,9 +47839,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -47973,9 +47979,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
@@ -48214,9 +48220,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "fbm|多层噪声|octave",
@@ -51119,7 +51125,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "input:video",
           "video|视频",
           "RGB shift|chromatic|色散|色差",
@@ -51277,7 +51283,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -52157,7 +52163,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "CRT|glitch|scanline|VHS|VCR|故障|扫描线",
@@ -52900,8 +52906,8 @@
       "sequence": 602,
       "source_url": "https://www.shadertoy.com/view/NddSzl",
       "document_path": "curation/deep-generated/shaders/NddSzl-Synthwave_song_sound_.md",
-      "primary_visual_path": "visual.nature.water.ocean-sea",
-      "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_装置_显示设备",
       "secondary_paths": [
         "technique.media-input.sound-pass",
         "technique.postprocess.crt-glitch-scanline",
@@ -52928,13 +52934,13 @@
         "technique.rendering-material.subsurface-scattering",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
-        "visual.nature.water.ocean-sea"
+        "visual.material-object.mechanical-device"
       ],
-      "confidence": 0.82,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 54,
         "matched_terms": [
-          "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "CRT|glitch|scanline|VHS|VCR|故障|扫描线",
@@ -54703,9 +54709,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -54842,8 +54848,8 @@
       "sequence": 623,
       "source_url": "https://www.shadertoy.com/view/wlsyzH",
       "document_path": "curation/deep-generated/shaders/wlsyzH-Moana_Water_Shader.md",
-      "primary_visual_path": "visual.ui-game-education.game",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/小游戏",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
@@ -54891,13 +54897,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.ui-game-education.game"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 50,
+        "visual_score": 82,
         "matched_terms": [
-          "Quake|第一人称|FPS|HUD|gameplay|小游戏|游戏|game|pacman|battle|chess|pong",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -57460,9 +57466,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -58752,8 +58758,8 @@
       "sequence": 668,
       "source_url": "https://www.shadertoy.com/view/XlSBRW",
       "document_path": "curation/deep-generated/shaders/XlSBRW-Crystal_Drops.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -58804,13 +58810,13 @@
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 68,
+        "visual_score": 82,
         "matched_terms": [
-          "假玻璃|玻璃状|玻璃材质|透明介质|玻璃球|色散折射|酒液|反射折射|glassy|glassy field|glass|crystal|gem|diamond|jewel|chromatic dispersion",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -59019,9 +59025,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -63351,9 +63357,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "topic:volumetric-clouds",
@@ -64355,8 +64361,8 @@
       "sequence": 726,
       "source_url": "https://www.shadertoy.com/view/MlKGWK",
       "document_path": "curation/deep-generated/shaders/MlKGWK-ValleyRace.md",
-      "primary_visual_path": "visual.postprocess-media.watercolor-sketch-stylization",
-      "primary_visual_label_path": "主分类/图像后处理/水彩_素描_风格化",
+      "primary_visual_path": "visual.cosmic-sci-fi.spacecraft-structure",
+      "primary_visual_label_path": "主分类/宇宙与科幻/飞船_太空结构",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -64404,13 +64410,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.postprocess-media.watercolor-sketch-stylization"
+        "visual.cosmic-sci-fi.spacecraft-structure"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 46,
+        "visual_score": 72,
         "matched_terms": [
-          "视频输入后处理|手绘|素描|线稿|方格纸|铅笔|炭笔|水彩|风格化|watercolor|sketch|stylization|paint|ink|drawing|drawings",
+          "飞船残骸|飞船坠毁|坠毁飞船|太空飞船|飞船|太空结构|crashed spaceship|spacecraft wreck|spaceship|spacecraft|starship|space station",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -65372,7 +65378,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "segment|bezier|curve|line distance|线段距离|曲线",
@@ -65407,8 +65413,8 @@
       "sequence": 739,
       "source_url": "https://www.shadertoy.com/view/4tX3Rj",
       "document_path": "curation/deep-generated/shaders/4tX3Rj-Britney_s_Spaceship.md",
-      "primary_visual_path": "visual.material-object.metal-pbr",
-      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
+      "primary_visual_path": "visual.cosmic-sci-fi.spacecraft-structure",
+      "primary_visual_label_path": "主分类/宇宙与科幻/飞船_太空结构",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -65444,13 +65450,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.material-object.metal-pbr"
+        "visual.cosmic-sci-fi.spacecraft-structure"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 72,
         "matched_terms": [
-          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
+          "飞船残骸|飞船坠毁|坠毁飞船|太空飞船|飞船|太空结构|crashed spaceship|spacecraft wreck|spaceship|spacecraft|starship|space station",
           "input:video",
           "video|视频",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -65950,7 +65956,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -67174,7 +67180,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -67639,7 +67645,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -67857,7 +67863,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "CRT|glitch|scanline|VHS|VCR|故障|扫描线",
           "topic:postprocessing",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
@@ -68474,9 +68480,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -69812,7 +69818,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "voronoi|cellular|worley|iqnoise",
@@ -70011,9 +70017,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cellular automata|game of life|元胞自动机|life board",
@@ -70104,9 +70110,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -70204,7 +70210,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -71318,7 +71324,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -72263,9 +72269,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -72721,9 +72727,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
@@ -73964,7 +73970,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "RGB shift|chromatic|色散|色差",
@@ -74175,7 +74181,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -74275,7 +74281,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "topic:path-tracing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -74653,7 +74659,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
@@ -75086,7 +75092,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -75258,7 +75264,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "RGB shift|chromatic|色散|色差",
           "topic:postprocessing",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -75540,9 +75546,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "domain warp|warping|warp|域扭曲",
@@ -75776,8 +75782,8 @@
       "sequence": 853,
       "source_url": "https://www.shadertoy.com/view/XX3fDH",
       "document_path": "curation/deep-generated/shaders/XX3fDH-Starship_reentry.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.cosmic-sci-fi.spacecraft-structure",
+      "primary_visual_label_path": "主分类/宇宙与科幻/飞船_太空结构",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.tonemapping",
@@ -75804,13 +75810,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.state-simulation.particles",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.cosmic-sci-fi.spacecraft-structure"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 72,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "飞船残骸|飞船坠毁|坠毁飞船|太空飞船|飞船|太空结构|crashed spaceship|spacecraft wreck|spaceship|spacecraft|starship|space station",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
@@ -76495,7 +76501,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "input:video",
           "video|视频",
           "RGB shift|chromatic|色散|色差",
@@ -76660,9 +76666,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "domain warp|warping|warp|域扭曲",
@@ -78150,8 +78156,8 @@
       "sequence": 878,
       "source_url": "https://www.shadertoy.com/view/XsBSRG",
       "document_path": "curation/deep-generated/shaders/XsBSRG-Morning_city.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_装置_显示设备",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -78178,13 +78184,13 @@
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.hash-random",
         "technique.runtime.complete-preview",
-        "visual.organic-character.cell-biological"
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 54,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
@@ -80074,7 +80080,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "CRT|glitch|scanline|VHS|VCR|故障|扫描线",
@@ -81819,9 +81825,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "cubemap|环境贴图",
           "input:cubemap",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -81877,8 +81883,8 @@
       "sequence": 919,
       "source_url": "https://www.shadertoy.com/view/lstXRl",
       "document_path": "curation/deep-generated/shaders/lstXRl-Ray_Marching_Experiment_43.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -81920,13 +81926,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 68,
+        "visual_score": 82,
         "matched_terms": [
-          "假玻璃|玻璃状|玻璃材质|透明介质|玻璃球|色散折射|酒液|反射折射|glassy|glassy field|glass|crystal|gem|diamond|jewel|chromatic dispersion",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "cubemap|环境贴图",
           "input:cubemap",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -82386,8 +82392,8 @@
       "sequence": 924,
       "source_url": "https://www.shadertoy.com/view/4tXcRl",
       "document_path": "curation/deep-generated/shaders/4tXcRl-Simple_Greeble_-_Split4.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.cosmic-sci-fi.spacecraft-structure",
+      "primary_visual_label_path": "主分类/宇宙与科幻/飞船_太空结构",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -82426,13 +82432,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.cosmic-sci-fi.spacecraft-structure"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 72,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "飞船残骸|飞船坠毁|坠毁飞船|太空飞船|飞船|太空结构|crashed spaceship|spacecraft wreck|spaceship|spacecraft|starship|space station",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -84920,7 +84926,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:texture",
@@ -86157,9 +86163,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cellular automata|game of life|元胞自动机|life board",
@@ -87474,7 +87480,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "bloom|glow|辉光|光晕",
@@ -87560,7 +87566,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "bloom|glow|辉光|光晕",
           "topic:postprocessing",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -87671,7 +87677,7 @@
       "evidence": {
         "visual_score": 54,
         "matched_terms": [
-          "LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "cubemap|环境贴图",
@@ -88516,9 +88522,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 56,
+        "visual_score": 82,
         "matched_terms": [
-          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
+          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -88621,18 +88627,18 @@
     {
       "id": "MttGz4",
       "name": "[SH16B] Mach 1",
-      "zh_subtitle": "[SH16B] Mach 1 是一个程序化水体或海面效果",
+      "zh_subtitle": "超音速车音画短片 shader",
       "author": "P_Malin",
       "likes": 114,
       "sequence": 992,
       "source_url": "https://www.shadertoy.com/view/MttGz4",
       "document_path": "curation/deep-generated/shaders/MttGz4-_SH16B_Mach_1.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.material-object.mechanical-device",
+      "primary_visual_label_path": "主分类/材质与物体/机械_装置_显示设备",
       "secondary_paths": [
         "technique.media-input.cubemap",
-        "technique.media-input.music-fft",
         "technique.media-input.sound-pass",
+        "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.tonemapping",
@@ -88643,13 +88649,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
-        "technique.state-simulation.multi-pass"
+        "technique.state-simulation.multi-pass",
+        "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
         "技术实现/音视频与输入/Cubemap",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/Sound Pass 合成声音",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色调映射",
@@ -88660,13 +88666,13 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线"
+        "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
         "technique.media-input.cubemap",
-        "technique.media-input.music-fft",
         "technique.media-input.sound-pass",
+        "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.tonemapping",
@@ -88677,19 +88683,17 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.architecture-city-interior"
+        "technique.state-simulation.temporal-accumulation",
+        "visual.material-object.mechanical-device"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 54,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
           "pass:sound",
           "sound pass|mainSound|合成声音",
-          "input:music",
-          "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -88698,20 +88702,19 @@
           "topic:postprocessing",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
-          "bloom|glow|辉光|光晕"
+          "bloom|glow|辉光|光晕",
+          "tonemap|tonemap|ACES|gamma|色调映射",
+          "reflection|refraction|fresnel|reflect|refract|反射|折射",
+          "topic:lighting-materials",
+          "topic:volumetric-clouds"
         ],
         "topics": [
-          "raymarching-sdf",
-          "procedural-noise",
           "volumetric-clouds",
           "water-terrain-nature",
           "lighting-materials",
           "postprocessing",
           "multi-pass-feedback",
-          "simulation-fluid",
-          "patterns-geometry",
+          "space-energy",
           "audio-sound",
           "texture-media",
           "visual-composition"
@@ -88732,7 +88735,7 @@
           "texture": 9
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_mach1_shortfilm_sound"
       }
     },
     {

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T10:37:28.854Z",
+  "generated_at": "2026-07-08T10:46:01.124Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -10173,7 +10173,7 @@
         "把场景和后期拆成两个 pass",
         "写一个简单 TAA/累积 buffer"
       ],
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/音视频与输入/鼠标",
@@ -11382,7 +11382,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -11932,7 +11932,7 @@
         "比较快版和高质量版",
         "记录一个可复用近似"
       ],
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/宇宙与科幻/飞船_太空结构",
       "technique_paths": [
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/色调映射",
@@ -11985,24 +11985,24 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.fire-energy",
-            "score": 4,
-            "reason": "发光介质邻近 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 8,
-            "reason": "能量效果 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 20,
-            "reason": "主分类是能量/等离子"
-          },
-          {
             "chapter": "natural.space-planet-nebula",
             "score": 12,
             "reason": "宇宙能量 topic"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 14,
+            "reason": "文本强调宇宙"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "纹理/媒体 topic"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
           }
         ],
         "manual_reasons": [
@@ -15314,7 +15314,7 @@
         "给水面加 Fresnel",
         "做 RGB 色散对比"
       ],
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -21611,7 +21611,7 @@
         "把分形场做成星云",
         "给行星加大气边缘"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/宇宙与科幻/飞船_太空结构",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/分形_空间折叠",
@@ -21666,24 +21666,24 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
-          },
-          {
             "chapter": "geometry.space-repetition-folding",
             "score": 18,
             "reason": "分形/折叠 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 8,
+            "reason": "重复几何 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 20,
+            "reason": "技术是分形/折叠"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
@@ -24559,6 +24559,7 @@
         "postprocessing",
         "multi-pass-feedback",
         "patterns-geometry",
+        "space-energy",
         "interaction-game-ui",
         "visual-composition"
       ],
@@ -24595,7 +24596,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
+      "visual_category": "主分类/宇宙与科幻/飞船_太空结构",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/色调映射",
@@ -24603,10 +24604,12 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/路径追踪",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/多 Pass 管线"
+        "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -24616,6 +24619,11 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -24666,11 +24674,6 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 16,
             "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
@@ -25017,7 +25020,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/曲线_线段距离",
@@ -25037,6 +25040,26 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
+          },
+          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -25052,36 +25075,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "natural.water-ocean",
-            "score": 8,
-            "reason": "水体/地形 topic"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 14,
-            "reason": "文本强调水体"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
-          },
-          {
             "chapter": "material.transparency-sss",
             "score": 20,
             "reason": "技术是次表面散射"
@@ -25095,6 +25088,16 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
           }
         ],
         "manual_reasons": [
@@ -28165,7 +28168,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -28832,7 +28835,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/UI_游戏_教学/小游戏",
+      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -32327,7 +32330,7 @@
         "给水面加 Fresnel",
         "做 RGB 色散对比"
       ],
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Sound Pass 合成声音",
@@ -37492,6 +37495,7 @@
         "water-terrain-nature",
         "lighting-materials",
         "multi-pass-feedback",
+        "patterns-geometry",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -37530,7 +37534,7 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -37604,14 +37608,14 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.pbr-brdf",
-            "score": 18,
-            "reason": "主分类是 PBR/金属材质"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
           },
           {
-            "chapter": "material.pbr-brdf",
-            "score": 22,
-            "reason": "技术是 PBR/BRDF"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
           }
         ],
         "manual_reasons": [
@@ -37938,7 +37942,7 @@
         "识别哪些部分是可学习结构",
         "写一份改写边界说明"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/音乐 FFT",
@@ -41704,7 +41708,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/宇宙与科幻/飞船_太空结构",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
@@ -41738,21 +41742,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
-          },
-          {
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
@@ -41781,6 +41770,21 @@
             "chapter": "systems.audio-interaction",
             "score": 8,
             "reason": "音频 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 6,
+            "reason": "输入类型 musicstream"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 8,
+            "reason": "构图风格 topic"
           }
         ],
         "manual_reasons": [
@@ -44077,7 +44081,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/UI_游戏_教学/小游戏",
+      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
@@ -47516,7 +47520,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
+      "visual_category": "主分类/宇宙与科幻/飞船_太空结构",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -48324,7 +48328,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/宇宙与科幻/飞船_太空结构",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -49514,7 +49518,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -49545,21 +49549,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "natural.fire-energy",
-            "score": 8,
-            "reason": "能量效果 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 20,
-            "reason": "主分类是能量/等离子"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 14,
-            "reason": "文本强调发光能量"
-          },
-          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
@@ -49588,6 +49577,21 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 14,
             "reason": "文本强调光学透明"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
           }
         ],
         "manual_reasons": [
@@ -61198,7 +61202,7 @@
         "给水面加 Fresnel",
         "做 RGB 色散对比"
       ],
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -68037,7 +68041,6 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
-        "volumetric-clouds",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
@@ -68088,7 +68091,6 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/本地预览异常待排查",
@@ -68145,19 +68147,19 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "natural.clouds-fog-volume",
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 18,
-            "reason": "体积云雾 topic"
+            "reason": "技术是反射/折射/Fresnel"
           },
           {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 14,
-            "reason": "文本强调体积云雾"
+            "reason": "文本强调光学透明"
           }
         ],
         "manual_reasons": [
@@ -81083,7 +81085,7 @@
         "用鼠标注入流体",
         "用键盘切换调试视图"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
       "technique_paths": [
         "技术实现/音视频与输入/Sound Pass 合成声音",
         "技术实现/后处理/CRT_Glitch_扫描线",
@@ -83967,7 +83969,7 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/UI_游戏_教学/小游戏",
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
@@ -84039,14 +84041,14 @@
             "reason": "pass 数量 2"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
           }
         ],
         "manual_reasons": [
@@ -90085,7 +90087,7 @@
         "给水面加 Fresnel",
         "做 RGB 色散对比"
       ],
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -98163,7 +98165,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/宇宙与科幻/飞船_太空结构",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -98184,31 +98186,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
           {
             "chapter": "systems.multipass-feedback",
             "score": 10,
@@ -98243,6 +98220,31 @@
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [
@@ -99898,7 +99900,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/宇宙与科幻/飞船_太空结构",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -115542,7 +115544,7 @@
         "把分形场做成星云",
         "给行星加大气边缘"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/宇宙与科幻/飞船_太空结构",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/色调映射",
@@ -119001,7 +119003,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -119051,6 +119053,16 @@
             "reason": "技术是后处理"
           },
           {
+            "chapter": "composition.large-scene-organization",
+            "score": 12,
+            "reason": "主分类是复杂对象/场景"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 10,
+            "reason": "文本强调完整场景组织"
+          },
+          {
             "chapter": "geometry.ray-setup-intersections",
             "score": 4,
             "reason": "三维射线 topic"
@@ -119064,16 +119076,6 @@
             "chapter": "geometry.voxel-grid",
             "score": 22,
             "reason": "技术是体素/网格遍历"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "主分类是有机/半透明材质"
           }
         ],
         "manual_reasons": [
@@ -124660,7 +124662,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -125370,7 +125372,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/宇宙与科幻/飞船_太空结构",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -125424,29 +125426,29 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.fire-energy",
-            "score": 4,
-            "reason": "发光介质邻近 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 8,
-            "reason": "能量效果 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 20,
-            "reason": "主分类是能量/等离子"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 14,
-            "reason": "文本强调发光能量"
-          },
-          {
             "chapter": "material.pbr-brdf",
             "score": 22,
             "reason": "技术是 PBR/BRDF"
+          },
+          {
+            "chapter": "material.pbr-brdf",
+            "score": 18,
+            "reason": "文本强调 PBR/BRDF"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
           }
         ],
         "manual_reasons": [
@@ -134747,21 +134749,18 @@
       "sequence": 992,
       "id": "MttGz4",
       "name": "[SH16B] Mach 1",
-      "zh_subtitle": "[SH16B] Mach 1 是一个程序化水体或海面效果",
+      "zh_subtitle": "超音速车音画短片 shader",
       "author": "P_Malin",
       "source_url": "https://www.shadertoy.com/view/MttGz4",
       "document_path": "curation/deep-generated/shaders/MttGz4-_SH16B_Mach_1.md",
       "likes": 114,
       "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
         "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
+        "space-energy",
         "audio-sound",
         "texture-media",
         "visual-composition"
@@ -134785,12 +134784,12 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 98,
-      "why_learn": "[SH16B] Mach 1 是一个程序化水体或海面效果。代码结构属于 cubemap + buffer + image，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它还会采样 cu…",
+      "why_learn": "一个超音速车音画短片 shader。它用 cubemap、四个 buffer、image 后期和 Sound pass 组织 Thrust SSC 风格车辆、沙漠跑道、镜头时间轴、尾尘、景深、运动模糊、bloom 和程序合成音，展示 shader 内完成短片级音画工程的做法。",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "用密度场积分塑造云、雾、烟或体积光。",
-        "用上一帧 buffer 做时间积累、反馈或稳定采样。"
+        "用一份 SceneState 同步车辆动力、相机剪辑、尾尘强度和音频参数，能避免音画各自漂移。",
+        "把相机状态写进 buffer 的前几个像素，可让后续 pass 做 reprojection、motion blur 和景深。",
+        "高速感不只靠模型移动，还要叠加低 FOV 长焦、相机抖动、深度景深、尾尘和径向/时间模糊。",
+        "Sound pass 可以直接复用视觉里的时间轴和物理量，生成与画面一致的发动机声、喷射声和音爆。"
       ],
       "prerequisites": [
         "能读懂主要函数边界",
@@ -134801,11 +134800,11 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
       "technique_paths": [
         "技术实现/音视频与输入/Cubemap",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/Sound Pass 合成声音",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色调映射",
@@ -134816,8 +134815,8 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线"
+        "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -134827,6 +134826,11 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -134874,21 +134878,16 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "systems.audio-interaction",
-            "score": 8,
-            "reason": "音频 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "技术是音频/输入交互"
+            "reason": "体积云雾 topic"
           }
         ],
         "manual_reasons": [
           "SH16B Mach 1 大型音画/高速场景系统",
-          "4289 行 cubemap + 四 Buffer + Sound 组织相机、车辆动力、环境雾光、烟、水、后期和音乐输入，是大型 shader 工程参考"
+          "4289 行 cubemap + 四 Buffer + Sound 组织相机、车辆动力、沙漠尾尘、景深、运动模糊、bloom 和程序音频，是大型 shader 工程参考"
         ],
-        "summary_excerpt": "[SH16B] Mach 1 是一个程序化水体或海面效果。代码结构属于 cubemap + buffer + image，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它还会采样 cubemap、music、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个超音速车音画短片 shader。它用 cubemap、四个 buffer、image 后期和 Sound pass 组织 Thrust SSC 风格车辆、沙漠跑道、镜头时间轴、尾尘、景深、运动模糊、bloom 和程序合成音，展示 shader 内完成短片级音画工程的做法。"
       }
     },
     {

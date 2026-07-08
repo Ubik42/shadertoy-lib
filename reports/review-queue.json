@@ -5,20 +5,20 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 227,
+    "queued_count": 225,
     "p0": 0,
     "p1": 0,
-    "p2": 227,
+    "p2": 225,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 59,
-    "needs_quality_audit": 218
+    "quality_audited": 63,
+    "needs_quality_audit": 214
   },
   "counts_by_category": {
-    "top-200-audit": 172,
-    "complex-technique": 140,
-    "multi-pass-feedback": 85,
-    "media-runtime-audit": 38,
+    "top-200-audit": 171,
+    "complex-technique": 136,
+    "multi-pass-feedback": 81,
+    "media-runtime-audit": 37,
     "preview-capability-gap": 33,
     "interaction-audit": 30,
     "preview-or-render-issue": 30,
@@ -27,230 +27,13 @@
   "counts_by_priority": {
     "P0": 0,
     "P1": 0,
-    "P2": 227
+    "P2": 225
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 218,
-    "quality-audited": 9
+    "needs-quality-audit": 214,
+    "quality-audited": 11
   },
   "queue": [
-    {
-      "id": "ssBGRG",
-      "name": "Red Crash - Procedural GFX",
-      "zh_subtitle": "程序化科幻坠毁场景",
-      "author": "NuSan",
-      "likes": 278,
-      "sequence": 182,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 182).",
-        "Path tracing / ray tracing topic needs technique audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ssBGRG",
-      "document_path": "curation/deep-generated/shaders/ssBGRG-Red_Crash_-_Procedural_GFX.md",
-      "local_folder": "assets/love-top-1000/000278-ssBGRG-Red_Crash_-_Procedural_GFX",
-      "render_sample": "artifacts/render-samples/ssBGRG-Red_Crash_-_Procedural_GFX.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "MttGz4",
-      "name": "[SH16B] Mach 1",
-      "zh_subtitle": "[SH16B] Mach 1 是一个程序化水体或海面效果",
-      "author": "P_Malin",
-      "likes": 114,
-      "sequence": 992,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Contains sound pass; needs audio render/listening sample.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MttGz4",
-      "document_path": "curation/deep-generated/shaders/MttGz4-_SH16B_Mach_1.md",
-      "local_folder": "assets/love-top-1000/000114-MttGz4-_SH16B_Mach_1",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "cubemap": 1,
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "buffer": 8,
-        "cubemap": 1,
-        "music": 1,
-        "texture": 9
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "NdS3zK",
-      "name": "OCEAN ELEMENTAL",
-      "zh_subtitle": "MIT 许可的水元素实体 shader",
-      "author": "alro",
-      "likes": 229,
-      "sequence": 277,
-      "priority": "P2",
-      "score": 31,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/NdS3zK",
-      "document_path": "curation/deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md",
-      "local_folder": "assets/love-top-1000/000229-NdS3zK-OCEAN_ELEMENTAL",
-      "render_sample": "artifacts/render-samples/NdS3zK-OCEAN_ELEMENTAL.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "cubemap": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "4lcGWr",
-      "name": "[SH16B]Escape",
-      "zh_subtitle": "高速隧道逃离场景",
-      "author": "EvilRyu",
-      "likes": 168,
-      "sequence": 505,
-      "priority": "P2",
-      "score": 31,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4lcGWr",
-      "document_path": "curation/deep-generated/shaders/4lcGWr-_SH16B_Escape.md",
-      "local_folder": "assets/love-top-1000/000168-4lcGWr-_SH16B_Escape",
-      "render_sample": "artifacts/render-samples/4lcGWr-_SH16B_Escape.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1,
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "3dlfWs",
       "name": "STARRY NIGHT",
@@ -6667,6 +6450,55 @@
       "review_state": "quality-audited"
     },
     {
+      "id": "NdS3zK",
+      "name": "OCEAN ELEMENTAL",
+      "zh_subtitle": "MIT 许可的水元素实体 shader",
+      "author": "alro",
+      "likes": 229,
+      "sequence": 277,
+      "priority": "P2",
+      "score": 11,
+      "categories": [
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited_water_elemental."
+      ],
+      "source_url": "https://www.shadertoy.com/view/NdS3zK",
+      "document_path": "curation/deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md",
+      "local_folder": "assets/love-top-1000/000229-NdS3zK-OCEAN_ELEMENTAL",
+      "render_sample": "artifacts/render-samples/NdS3zK-OCEAN_ELEMENTAL.png",
+      "deep_status": "reviewed_code_preview_limited_water_elemental",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "cubemap": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true,
+      "quality_audited": true,
+      "review_state": "quality-audited"
+    },
+    {
       "id": "sdGBzt",
       "name": "Fire!Fire!",
       "zh_subtitle": "三 buffer 假流体火焰 shader",
@@ -6798,6 +6630,50 @@
       },
       "input_types": {
         "buffer": 2,
+        "texture": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true,
+      "quality_audited": true,
+      "review_state": "quality-audited"
+    },
+    {
+      "id": "4lcGWr",
+      "name": "[SH16B]Escape",
+      "zh_subtitle": "高速隧道逃离场景",
+      "author": "EvilRyu",
+      "likes": 168,
+      "sequence": 505,
+      "priority": "P2",
+      "score": 11,
+      "categories": [
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue_depth_blur."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4lcGWr",
+      "document_path": "curation/deep-generated/shaders/4lcGWr-_SH16B_Escape.md",
+      "local_folder": "assets/love-top-1000/000168-4lcGWr-_SH16B_Escape",
+      "render_sample": "artifacts/render-samples/4lcGWr-_SH16B_Escape.png",
+      "deep_status": "reviewed_code_local_preview_issue_depth_blur",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 1,
         "texture": 3
       },
       "missing_media_inputs": [],

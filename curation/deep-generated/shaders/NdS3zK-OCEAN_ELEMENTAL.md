@@ -7,7 +7,7 @@ author: alro
 source_url: https://www.shadertoy.com/view/NdS3zK
 local_folder: assets/love-top-1000/000229-NdS3zK-OCEAN_ELEMENTAL
 render_sample: artifacts/render-samples/NdS3zK-OCEAN_ELEMENTAL.png
-deep_status: reviewed_code_preview_limited
+deep_status: reviewed_code_preview_limited_water_elemental
 ```
 
 ## 视觉判断
@@ -45,3 +45,13 @@ Image pass 的渲染不只是透明水壳。它有 `getDetailNormal`、Pixar ONB
 - 资源判断：没有模型资源；依赖 cubemap、两个 buffer 和程序噪声 buffer。源码许可友好，但需要保留 MIT 版权/许可声明。
 - 当前预览问题：历史样张白屏，视觉归纳仍主要来自源码；需要重新验证 cubemap、Buffer A 状态像素和 Buffer B 噪声是否在 viewer 中正确连通。
 - 后续排查动作：导出 Buffer A 状态像素、Buffer B 噪声、Image 主体和禁用 HQ_LIGHT 对照；知识库拆“SDF water humanoid from cones and spheres”“participating medium water absorption/scattering”“buffer-generated triplanar wave detail”三个条目。
+
+## 质量审计记录
+
+审计日期：2026-07-08
+
+主分类应归入“材质与物体 / 液体_黏液_凝胶”，学习地图归入“水体 / 透明介质角色”。它不应因为代码里出现 GGX、BRDF、roughness 就被放到“金属_PBR 材质”：这里的 PBR 是水表面高光和 Fresnel 的渲染方法，视觉主体是透明水构成的人形实体。
+
+技术标签保留“SDF_Raymarching”“PBR_BRDF”“反射_折射_Fresnel”“体积渲染/参与介质散射”“fBM_多层噪声”“Voronoi_Cellular”“三平面细节法线”“多 Pass 管线”“反馈 Buffer”“Cubemap”“鼠标”。预览状态仍标记为异常待排查：当前本地样张是白屏，thumbnail 和源码证明原作是水元素角色。
+
+教学定位：这条适合作为高级透明材质案例。读者应先拆形体，再拆材质：形体由 round cone、sphere、smooth min 和 AABB 加速组成；材质由折射路径、吸收颜色、Henyey-Greenstein 相函数、反射环境和波峰泡沫共同成立。

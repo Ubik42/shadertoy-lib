@@ -41,7 +41,7 @@
 | #624 Castaway / 海滩与浅海完整场景 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_castaway_coastal_scene） | Castaway 是一个海滩与浅海完整场景 shader。它把相机状态、程序地形、岸线波、透明海水、泡沫、湿沙、云层天空和景深后处理拆到多个 pass 中，形成可游走的海岸线演示。适合学习自然场景组织、海水折射和互动相机 buffer 状… | [doc](../../../deep-generated/shaders/wt3XDj-Castaway.md) |
 | #895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... | 已深读，已有二次复查记录（reviewed_visual_and_code_rough_seas_sound） | 一个把 procedural ocean、舷窗 SDF、泡沫/水下特效和 GPU sound 合成在一起的完整场景 shader。视觉上是“船舱里看风暴海面”，工程上则是单 Image 重逻辑 + 独立 sound pass。 | [doc](../../../deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md) |
 | #898 Even faster procedural ocean / 追求速度的单 pass 程序海面 | 已深读，已有二次复查记录（reviewed_visual_and_code_fast_procedural_ocean） | 一个追求速度的单 pass 程序海面。它用多层指数正弦波构造高度场，用快速 heightfield raymarch 找交点，再用 Fresnel 反射天空和太阳。适合作海面算法的轻量参考。 | [doc](../../../deep-generated/shaders/3scfD7-Even_faster_procedural_ocean.md) |
-| #277 OCEAN ELEMENTAL / MIT 许可的水元素实体 shader | 已深读，已有二次复查记录（reviewed_code_preview_limited） | 一个 MIT 许可的水元素实体 shader。它用 SDF 圆锥和球体拼出人形水体轮廓，再叠加波浪位移、三平面细节法线、PBR 反射、折射吸收和 Henyey-Greenstein 体散射，表现半透明水构成的角色。 | [doc](../../../deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md) |
+| #277 OCEAN ELEMENTAL / MIT 许可的水元素实体 shader | 已深读，已有二次复查记录（reviewed_code_preview_limited_water_elemental） | 一个 MIT 许可的水元素实体 shader。它用 SDF 圆锥和球体拼出人形水体轮廓，再叠加波浪位移、三平面细节法线、PBR 反射、折射吸收和 Henyey-Greenstein 体散射，表现半透明水构成的角色。 | [doc](../../../deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md) |
 | #589 Malmousque / 多 pass 海岸 raymarch shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个多 pass 海岸 raymarch shader：预计算物理感天空，在主 pass 中渲染岩石、水面、泡沫、反射折射和景深累积，最后用简单后处理把它调成暖色电影感海岸画面。 | [doc](../../../deep-generated/shaders/fldSRB-Malmousque.md) |
 
 ### 横向比较顺序
@@ -400,7 +400,7 @@ Image pass 是主体，包含海面、舷窗和船舱三部分。oceanFundamenta
 - 深读：[doc](../../../deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_limited）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_limited_water_elemental）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、半透明、次表面散射与有机材质、PBR、BRDF、粗糙度与金属度、SDF_Raymarching、Cubemap、鼠标、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，cubemap 1；预览 完整可预览
 
@@ -424,7 +424,7 @@ Image pass 是主体，包含海面、舷窗和船舱三部分。oceanFundamenta
 
 **对照阅读**
 
-#1 Seascape / 完全程序生成的海面 shader、#754 Xor - Cool Lake / 短小的水面折射/反射参考、#177 Misty Lake / 湖面晨雾风景 shader、#649 La calanque / 峡湾浅海 raymarch shader
+#1 Seascape / 完全程序生成的海面 shader、#754 Xor - Cool Lake / 短小的水面折射/反射参考、#983 anime water splash FX / 程序化水体或海面效果、#623 Moana Water Shader / 可交互的体积水体 shader
 
 **边界与注意**
 

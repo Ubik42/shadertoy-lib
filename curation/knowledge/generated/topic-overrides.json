@@ -193,6 +193,16 @@
         "visual-composition",
         "volumetric-clouds"
       ]
+    },
+    "MttGz4": {
+      "remove": [
+        "simulation-fluid"
+      ]
+    },
+    "4lcGWr": {
+      "remove": [
+        "volumetric-clouds"
+      ]
     }
   }
 }

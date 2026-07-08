@@ -7,7 +7,7 @@ author: EvilRyu
 source_url: https://www.shadertoy.com/view/4lcGWr
 local_folder: assets/love-top-1000/000168-4lcGWr-_SH16B_Escape
 render_sample: artifacts/render-samples/4lcGWr-_SH16B_Escape.png
-deep_status: reviewed_code_local_preview_issue
+deep_status: reviewed_code_local_preview_issue_depth_blur
 ```
 
 ## 视觉判断
@@ -45,3 +45,13 @@ Image pass 不重新渲染几何，而是读取 `iChannel2` 的 Buffer A。它�
 - 资源判断：没有模型资源；依赖两张纹理、Buffer A 颜色+alpha 深度和 Image pass 后处理。白屏更像 alpha/depth、buffer channel 或 post 输入顺序问题。
 - 当前预览问题：需要先看 Buffer A 原始输出是否正常，再看 Image pass 的 `fb.w` 是否接近 0 造成过曝/过强 blur。
 - 后续排查动作：导出 Buffer A RGB/alpha、Image 禁用 blur 版和原始 blur 版；知识库拆“curved path SDF tunnel”“depth alpha as motion-blur control”“post pass failure diagnosis for feedback buffers”三个条目。
+
+## 质量审计记录
+
+审计日期：2026-07-08
+
+主分类保持“材质与物体 / 建筑_城市_室内”下的隧道/通道场景；学习地图更适合放在“后处理 / 深度驱动速度感”节点。它的价值不在复杂建筑建模，而在 Buffer A 的 SDF 通道与 Image pass 的深度径向拖影如何组合。
+
+技术标签保留“SDF_Raymarching”“曲线_线段距离/路径中心线”“纹理采样”“Blur_Gaussian_Bokeh / motion blur”“色调映射”“法线_阴影_AO”“多 Pass 管线”“反馈 Buffer”“预览异常待排查”。移除体积云/体积散射误判：源码只有按 `tdist` 做的指数雾化和后处理拖影，没有云层密度积分或参与介质光照。
+
+教学定位：这条适合和普通 tunnel raymarch 分开讲。普通隧道案例重点是 `path(z)` 和局部坐标，这条的重点是把 raymarch 命中距离写入 alpha，再让后处理根据 `1/fb.w` 控制径向采样幅度。它也适合作为本地渲染器调试样本：白屏能直接暴露 buffer channel、alpha depth 和 pass 输入顺序问题。

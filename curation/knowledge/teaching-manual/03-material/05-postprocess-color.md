@@ -705,7 +705,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 
 **对照阅读**
 
-#505 [SH16B]Escape / 高速隧道逃离场景、#559 Three Pass DOF Example / 多 pass 景深示例、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
+#559 Three Pass DOF Example / 多 pass 景深示例、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
 
 **边界与注意**
 
@@ -1326,7 +1326,7 @@ Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向
 - 深读：[doc](../../../deep-generated/shaders/4lcGWr-_SH16B_Escape.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue_depth_blur）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、性能、压缩表达、Code Golf 与 Demoscene 技巧、解析几何求交、曲线_线段距离、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 1，image 1；input texture 3，buffer 1；预览 完整可预览
 

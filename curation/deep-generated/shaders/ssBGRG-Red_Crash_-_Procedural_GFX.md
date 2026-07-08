@@ -7,7 +7,7 @@ author: NuSan
 source_url: https://www.shadertoy.com/view/ssBGRG
 local_folder: assets/love-top-1000/000278-ssBGRG-Red_Crash_-_Procedural_GFX
 render_sample: artifacts/render-samples/ssBGRG-Red_Crash_-_Procedural_GFX.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_stochastic_crash_scene
 ```
 
 ## 视觉判断
@@ -46,3 +46,13 @@ deep_status: reviewed_visual_and_code
 - 资源判断：没有模型、贴图、视频、音乐、声音或 volume；科幻残骸、地形、烟雾和天空全部由 GLSL 程序生成。
 - 当前预览状态：本地预览完整，但要理解它的最佳状态应等待 progressive tile 累积；早期帧会比最终图更粗糙。
 - 知识库用途：适合作为“4k executable graphics 叙事图像”“程序飞船残骸 SDF”“分块渐进渲染”“无资产电影感场景”的案例。
+
+## 质量审计记录
+
+审计日期：2026-07-08
+
+主分类应优先归入“宇宙与科幻 / 飞船_太空结构”，辅助归入“自然与环境 / 地形 / 沙漠_荒原”。画面主体不是普通机械装置，而是坠毁飞船残骸与末日荒原叙事；飞船的机械细节只是组成残骸的建模手段。
+
+技术标签保留“SDF_Raymarching”“路径追踪/随机多 bounce 近似”“体积渲染/烟尘”“反馈 Buffer”“时间累积”“Hash_随机”“噪声”“色调映射”。这里的 path tracing 不是完整物理材质求解，但源码确实在命中表面后做 4 次随机反射 bounce，并通过 tile accumulation 累积结果，适合作为“可执行图像里的低成本随机光路”案例。
+
+教学定位：这条应放在“大型场景组织 / 叙事海报”章节。它最值得学的是无资产场景构成：SDF 残骸负责主体，噪声地形负责空间，烟尘和火光负责动势，小人剪影负责尺度，渐进分块负责把高采样成本摊到多帧。

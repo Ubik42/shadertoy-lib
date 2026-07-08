@@ -35,7 +35,7 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | [SH16B] Mach 1 是一个程序化水体或海面效果。代码结构属于 cubemap + buffer + image，主要技术线索包括 raymarching / sphere tracing、procedural noise / f… | [doc](../../../deep-generated/shaders/MttGz4-_SH16B_Mach_1.md) |
+| #992 [SH16B] Mach 1 / 超音速车音画短片 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_mach1_shortfilm_sound） | 一个超音速车音画短片 shader。它用 cubemap、四个 buffer、image 后期和 Sound pass 组织 Thrust SSC 风格车辆、沙漠跑道、镜头时间轴、尾尘、景深、运动模糊、bloom 和程序合成音，展示 sh… | [doc](../../../deep-generated/shaders/MttGz4-_SH16B_Mach_1.md) |
 | #6 Rainforest / 程序化山地雨林渲染器 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个程序化山地雨林渲染器。它用 fbm 高度场塑造山谷和崖壁，用椭球 SDF 加噪声伪装远景树冠，用解析导数计算地形和云的法线，再通过云影、雾、调色和上一帧重投影形成稳定的摄影感画面。它不是多 pass 分层画山和树，而是一个大 Buff… | [doc](../../../deep-generated/shaders/4ttSWf-Rainforest.md) |
 | #595 Elephant / 复杂的 procedural SDF 象群场景 | 已深读，已有二次复查记录（reviewed_code_local_preview_issue_restricted_source） | 一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differential… | [doc](../../../deep-generated/shaders/4dKGWm-Elephant.md) |
 | #619 Shuto Highway 83 / 单 pass 程序化城市/高速道路 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3） | Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把城市拆成规则网格 DDA、建筑包围盒 raytrace、建筑内部 SDF、全局高速路 SDF、手写天空和多机位调度，最终在一个 Image pa… | [doc](../../../deep-generated/shaders/XdyyDV-Shuto_Highway_83.md) |
@@ -71,8 +71,8 @@
 | 技术实现/渲染与材质/法线_阴影_AO | 36 |
 | 技术实现/运行能力/依赖外部媒体 | 30 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 29 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 27 |
-| 技术实现/音视频与输入/纹理采样 | 25 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 28 |
+| 技术实现/音视频与输入/纹理采样 | 26 |
 | 技术实现/渲染与材质/体积渲染 | 23 |
 | 技术实现/状态与模拟/多 Pass 管线 | 23 |
 | 技术实现/程序信号/Hash_随机 | 21 |
@@ -159,27 +159,27 @@
 
 ## 案例详解
 
-### #992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果
+### #992 [SH16B] Mach 1 / 超音速车音画短片 shader
 
 - 原站：https://www.shadertoy.com/view/MttGz4
 - 深读：[doc](../../../deep-generated/shaders/MttGz4-_SH16B_Mach_1.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 98
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、云、雾、烟与体积积分、纹理、Cubemap、视频与外部媒体、Cubemap、音乐 FFT、Sound Pass 合成声音、Bloom_Glow
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mach1_shortfilm_sound）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、云、雾、烟与体积积分、纹理、Cubemap、视频与外部媒体、Cubemap、Sound Pass 合成声音、纹理采样、Bloom_Glow
 - Pass/Input：pass buffer 4，cubemap 1，image 1，sound 1；input texture 9，buffer 8，cubemap 1，music 1；预览 完整可预览
 
 **为什么读它**
 
-[SH16B] Mach 1 是一个程序化水体或海面效果。代码结构属于 cubemap + buffer + image，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它还会采样 cubemap、music、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个超音速车音画短片 shader。它用 cubemap、四个 buffer、image 后期和 Sound pass 组织 Thrust SSC 风格车辆、沙漠跑道、镜头时间轴、尾尘、景深、运动模糊、bloom 和程序合成音，展示 shader 内完成短片级音画工程的做法。
 
 **做法拆解**
 
-代码结构初判为 cubemap + buffer + image，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：4289 - GLSL 字节数：124737 - 主要函数名：AtAddress, Blueprint, Blueprint_Grid, Blueprint_SampleDepth, Cam_GetCameraRay, Cam_GetUVFromWindowCoord, Cam_GetViewCoordFromUV, Cam_GetWorldToCameraRotMatrix, Cam_LoadState, Cam_StoreState, Cam_WorldToWindowCoord, CarInt_GetDispla…
+这是一个 cubemap + 四个 buffer + image + sound 的大型 shader 工程，GLSL 总量约 4k 行。Cube A 先生成环境贴图；Buffer B 是主场景，Scene_GetDistance、Scene_Trace、Scene_GetSurfaceInfo 和 Scene_GetColorAndDepth 负责车辆、沙漠、天空、反射和尾尘；Buffer C 根据当前/上一帧相机状态做 reprojection、motion blur 和 CoC 景深；Buffer D 做低分辨率 bloom 并带历史衰减；Image pass 合成主画面、bloom、蓝图过场、tone map、暗角和轻微 RGB 偏移。 GetSceneState 是全片核心调度器。它用 Sequence_Next 把时间切成多个镜头段，CarInt_Update、CarInt_GetDisplacement 和 CarInt_GetVelocity 维护车辆位置与速度，再同步设置 fThruster、fDustTrail、相机位置、FOV、光圈和抖动。也就是说，车辆运动、镜头剪辑、尾尘和声音不是彼此独立的特效，而是由同一份时间轴状态驱动。 Sound pass 是程序音频。GetMixerValues 根据摄像机、声源和耳朵位置计算距离衰减、左右声道 pan 和每耳 Doppler offset；GetSource0Sample 用车速调制发动机噪声与锯齿波，GetSource1Sample 用推进器强度调制喷射噪声，FBoom(time - 61.85) 生成音爆。metadata 里有 music 输…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+用一份 SceneState 同步车辆动力、相机剪辑、尾尘强度和音频参数，能避免音画各自漂移。；把相机状态写进 buffer 的前几个像素，可让后续 pass 做 reprojection、motion blur 和景深。；高速感不只靠模型移动，还要叠加低 FOV 长焦、相机抖动、深度景深、尾尘和径向/时间模糊。；Sound pass 可以直接复用视觉里的时间轴和物理量，生成与画面一致的发动机声、喷射声和音爆。；蓝图过场、主渲染、bloom 和最终调色分 pass 组织，适合大型 shader 短片维护。
 
 **学习动作**
 
@@ -189,13 +189,13 @@
 
 **对照阅读**
 
-#865 Rainy London / 太空、星云或天体视觉效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#257 Homeward / 多 pass 峡谷飞行短片 shader、#327 Morning Commute / 清晨列车通勤场景
+#865 Rainy London / 太空、星云或天体视觉效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#257 Homeward / 多 pass 峡谷飞行短片 shader、#101 Tree in the wind / 全程序的风中枫树场景
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-MttGz4-_SH16B_Mach_1/thumbnail.jpg
+- 工程体量很大，适合作为 capstone 读法，不适合初学者逐行照抄。
+- 视觉预览即使可跑，也只能验证图像部分；Sound pass 需要单独导出或监听才能完整评估。
+- metadata 中存在 music 输入槽，但当前代码没有把它作为视觉 FFT 采样，不能按音乐可视化案例来学。
 
 ### #6 Rainforest / 程序化山地雨林渲染器
 
@@ -303,7 +303,7 @@ Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把�
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#836 You Are Here / 程序化沙发静物场景、#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#836 You Are Here / 程序化沙发静物场景、#119 English Lane / 无限英式乡间小路场景系统
 
 **边界与注意**
 
@@ -341,7 +341,7 @@ Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#101 Tree in the wind / 全程序的风中枫树场景
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#101 Tree in the wind / 全程序的风中枫树场景、#256 Turn n' Burn / 多 pass 飞行演示 shader
 
 **边界与注意**
 
@@ -455,7 +455,7 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#208 Tokyo / 雨夜东京街景 shader、#726 ValleyRace / 面向速度感的多 pass 程序场景、#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#208 Tokyo / 雨夜东京街景 shader、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -493,7 +493,7 @@ Image pass 超过 1400 行，Sound pass 生成风声。场景由多个成熟模�
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#6 Rainforest / 程序化山地雨林渲染器
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -607,7 +607,7 @@ Buffer A 是主渲染，Image pass 做景深后处理。mapLadyBug 用多个 ell
 
 **对照阅读**
 
-#83 Enscape Cube / 海面体积云与漂浮立方体的综合渲染器、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#830 Wonderland / 单 pass SDF 童话 diorama
+#83 Enscape Cube / 海面体积云与漂浮立方体的综合渲染器、#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#830 Wonderland / 单 pass SDF 童话 diorama
 
 **边界与注意**
 
@@ -683,7 +683,7 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景、#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#101 Tree in the wind / 全程序的风中枫树场景、#871 Non-Euclidean world / 以 face traversal 和 portal trans...
 
 **边界与注意**
 
@@ -797,7 +797,7 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 
 **对照阅读**
 
-#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
+#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -873,7 +873,7 @@ I've seen... 是一个 Blade Runner 氛围的外星前哨/体素城市场景。�
 
 **对照阅读**
 
-#865 Rainy London / 太空、星云或天体视觉效果、#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
+#865 Rainy London / 太空、星云或天体视觉效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 
@@ -1139,7 +1139,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#101 Tree in the wind / 全程序的风中枫树场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#101 Tree in the wind / 全程序的风中枫树场景、#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -1177,7 +1177,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#726 ValleyRace / 面向速度感的多 pass 程序场景、#992 [SH16B] Mach 1 / 超音速车音画短片 shader
 
 **边界与注意**
 
@@ -1339,7 +1339,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 深读：[doc](../../../deep-generated/shaders/ssBGRG-Red_Crash_-_Procedural_GFX.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 91
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_stochastic_crash_scene）
 - 技术标签：地形、山谷、沙漠与自然场景、SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、色调映射、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1363,7 +1363,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景
 
 **边界与注意**
 
@@ -1777,7 +1777,7 @@ Matroshka! 是一个以程序几何为核心的三维 shader。代码结构属�
 
 **对照阅读**
 
-#836 You Are Here / 程序化沙发静物场景、#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#865 Rainy London / 太空、星云或天体视觉效果
+#836 You Are Here / 程序化沙发静物场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#865 Rainy London / 太空、星云或天体视觉效果、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 
@@ -1815,7 +1815,7 @@ Rainy London 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#960 I've seen... / Blade Runner 氛围的外星前哨/体素城市场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
+#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#960 I've seen... / Blade Runner 氛围的外星前哨/体素城市场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 
@@ -1853,7 +1853,7 @@ castRay(vec3 eye, vec3 ray) 是主渲染器。它先确定相机所在 grid cell
 
 **对照阅读**
 
-#865 Rainy London / 太空、星云或天体视觉效果、#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#878 Morning city / 无 SDF、无贴图的程序城市 shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
+#865 Rainy London / 太空、星云或天体视觉效果、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#878 Morning city / 无 SDF、无贴图的程序城市 shader
 
 **边界与注意**
 
@@ -1929,7 +1929,7 @@ castRay(vec3 eye, vec3 ray) 是主渲染器。它先确定相机所在 grid cell
 
 **对照阅读**
 
-#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#208 Tokyo / 雨夜东京街景 shader、#496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#208 Tokyo / 雨夜东京街景 shader、#496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#865 Rainy London / 太空、星云或天体视觉效果
 
 **边界与注意**
 

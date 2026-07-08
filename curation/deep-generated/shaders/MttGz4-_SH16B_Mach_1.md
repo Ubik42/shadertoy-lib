@@ -8,38 +8,23 @@ source_url: https://www.shadertoy.com/view/MttGz4
 local_folder: assets/love-top-1000/000114-MttGz4-_SH16B_Mach_1
 thumbnail: assets/love-top-1000/000114-MttGz4-_SH16B_Mach_1/thumbnail.jpg
 render_sample:
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_mach1_shortfilm_sound
 draft_source: curation/generated/shaders/MttGz4-_SH16B_Mach_1.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：[SH16B] Mach 1 主要归入 water-ocean: 水体 / 海面；cloud-sky-atmosphere: 云 / 天空 / 大气；abstract-pattern: 抽象图案 / 程序纹理；fluid-smoke-particles: 流体 / 烟雾 / 粒子；architecture-city: 建筑 / 城市 / 室内。
+缩略图是一辆黑色 Thrust SSC 风格超音速车在沙漠跑道上高速掠过，背景有强烈运动模糊、日光雾化和低角度镜头。它不是水体、海面或建筑室内场景，而是 Shader Showdown 风格的高速车辆短片：车辆、沙漠、尾尘、镜头剪辑、景深、bloom 和程序音频共同构成完整音画系统。
 
-原始标签包括：speed。
-
-原始描述线索：Thrust SSC (SuperSonic Car) https://en.wikipedia.org/wiki/ThrustSSC First car to officially break the sound barrier. Youtube video here: https://www.youtube.com/watch?v=hliTD0YGq1Q
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+前 8 秒还有蓝图/技术图纸式过场，之后进入沙漠高速段。视觉主题应理解为“超音速车演示短片”和“大型多 pass 场景工程”，而不是单一材质或单一后处理。
 
 ## 代码理解
 
-代码结构初判为 cubemap + buffer + image，复杂度为 high。
+这是一个 cubemap + 四个 buffer + image + sound 的大型 shader 工程，GLSL 总量约 4k 行。Cube A 先生成环境贴图；Buffer B 是主场景，`Scene_GetDistance`、`Scene_Trace`、`Scene_GetSurfaceInfo` 和 `Scene_GetColorAndDepth` 负责车辆、沙漠、天空、反射和尾尘；Buffer C 根据当前/上一帧相机状态做 reprojection、motion blur 和 CoC 景深；Buffer D 做低分辨率 bloom 并带历史衰减；Image pass 合成主画面、bloom、蓝图过场、tone map、暗角和轻微 RGB 偏移。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+`GetSceneState` 是全片核心调度器。它用 `Sequence_Next` 把时间切成多个镜头段，`CarInt_Update`、`CarInt_GetDisplacement` 和 `CarInt_GetVelocity` 维护车辆位置与速度，再同步设置 `fThruster`、`fDustTrail`、相机位置、FOV、光圈和抖动。也就是说，车辆运动、镜头剪辑、尾尘和声音不是彼此独立的特效，而是由同一份时间轴状态驱动。
 
-- GLSL 行数：4289
-- GLSL 字节数：124737
-- 主要函数名：`AtAddress`, `Blueprint`, `Blueprint_Grid`, `Blueprint_SampleDepth`, `Cam_GetCameraRay`, `Cam_GetUVFromWindowCoord`, `Cam_GetViewCoordFromUV`, `Cam_GetWorldToCameraRotMatrix`, `Cam_LoadState`, `Cam_StoreState`, `Cam_WorldToWindowCoord`, `CarInt_GetDisplacement`, `CarInt_GetVelocity`, `CarInt_Update`, `ConcaveCurveSectionDist`, `ConvexCurveSectionDist`, `Cos`, `Env_AddDirectionalLightFlareToFog`, `Env_AddPointLightFlare`, `Env_ApplyAtmosphere`, `Env_GetFogColor`, `Env_GetFogFactor`, `Env_GetSkyColor`, `Envelope`, `FBM`, `FBM_DXY`, `FBoom`, `FX_Apply`, `FX_ColDensity`, `FX_Noise`, `FX_SmokeDensity`, `GetCoC`, `GetMixerValues`, `GetSceneState`, `GetSource0Pos`, `GetSource0Sample`, `GetSource1Pos`, `GetSource1Sample`, `GetWaterExtinction`, `Hash`, `Hash23`, `Light_Add`, `Light_AddDirectional`, `Light_AddPoint`, `Light_GIV`, `Light_GetFresnel`, `LoadVec3`, `LoadVec4`
-
-- bufferReads: 0
-- textureSamples: 46
-- loops: 22
-- noiseMentions: 43
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 3
-- derivativeMentions: 0
+Sound pass 是程序音频。`GetMixerValues` 根据摄像机、声源和耳朵位置计算距离衰减、左右声道 pan 和每耳 Doppler offset；`GetSource0Sample` 用车速调制发动机噪声与锯齿波，`GetSource1Sample` 用推进器强度调制喷射噪声，`FBoom(time - 61.85)` 生成音爆。metadata 里有 music 输入槽，但当前 GLSL 没有把它作为视觉 FFT 驱动；实际要学习的是 Sound pass 合成与音画同步。
 
 Pass 结构如下：
 
@@ -55,31 +40,22 @@ Pass 结构如下：
 
 ## 重写简介
 
-[SH16B] Mach 1 是一个程序化水体或海面效果。代码结构属于 cubemap + buffer + image，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它还会采样 cubemap、music、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个超音速车音画短片 shader。它用 cubemap、四个 buffer、image 后期和 Sound pass 组织 Thrust SSC 风格车辆、沙漠跑道、镜头时间轴、尾尘、景深、运动模糊、bloom 和程序合成音，展示 shader 内完成短片级音画工程的做法。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用一份 `SceneState` 同步车辆动力、相机剪辑、尾尘强度和音频参数，能避免音画各自漂移。
+- 把相机状态写进 buffer 的前几个像素，可让后续 pass 做 reprojection、motion blur 和景深。
+- 高速感不只靠模型移动，还要叠加低 FOV 长焦、相机抖动、深度景深、尾尘和径向/时间模糊。
+- Sound pass 可以直接复用视觉里的时间轴和物理量，生成与画面一致的发动机声、喷射声和音爆。
+- 蓝图过场、主渲染、bloom 和最终调色分 pass 组织，适合大型 shader 短片维护。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-MttGz4-_SH16B_Mach_1/thumbnail.jpg
-- preview support limited by music input
-- contains sound pass; visual-only renderer will not fully validate it
-- large shader; manual follow-up recommended
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 工程体量很大，适合作为 capstone 读法，不适合初学者逐行照抄。
+- 视觉预览即使可跑，也只能验证图像部分；Sound pass 需要单独导出或监听才能完整评估。
+- metadata 中存在 music 输入槽，但当前代码没有把它作为视觉 FFT 采样，不能按音乐可视化案例来学。
+- 车辆形体和物理是 demo 级可信近似，不是工程 CAD 或真实空气动力模拟。
 
 ## 二次复查记录
 
@@ -90,8 +66,12 @@ Pass 结构如下：
 - 声音系统：Sound pass 不是简单背景音乐，而是程序化引擎声。`GetMixerValues` 根据摄像机和声源位置计算左右声道距离衰减与 Doppler offset；`GetSource0Sample` 用车辆速度调制噪声/锯齿发动机音，`GetSource1Sample` 用喷射器强度调制喷气音，`FBoom` 做音爆。
 - 学习价值：适合作为“shader 内完整短片工程”的样本。后续研究多 pass 场景状态、程序镜头、车速物理、景深/运动模糊、bloom、程序音频和音画同步时优先索引。
 
-## 结构化初稿来源
+## 质量审计记录
 
-- Generated card: `curation/generated/shaders/MttGz4-_SH16B_Mach_1.md`
-- Local folder: `assets/love-top-1000/000114-MttGz4-_SH16B_Mach_1`
-- Thumbnail: `assets/love-top-1000/000114-MttGz4-_SH16B_Mach_1/thumbnail.jpg`
+审计日期：2026-07-08
+
+主分类应进入“材质与物体 / 机械_装置_显示设备”，更具体地说是高速车辆/机械短片；在学习地图中则应归入“大型场景组织”。它不是水体海面、流体模拟或建筑室内。沙漠、天空、尾尘和蓝图界面都是服务 Thrust SSC 高速演示的组成部分。
+
+技术标签保留“多 Pass 管线”“反馈 Buffer”“Sound Pass 合成声音”“Cubemap”“Bloom_Glow”“Blur_Gaussian_Bokeh”“色调映射”“反射_折射_Fresnel”“fBM_多层噪声”“体积渲染/尾尘”。移除流体模拟误判：`fDustTrail` 和 `FX_SmokeDensity` 是尾尘密度效果，没有速度场、压力投影或 advection 求解。music 输入槽未实际采样或驱动画面；音频依赖来自 Sound pass 自身。
+
+教学定位：这是“shader 内短片工程”的高价值 capstone。读法应从时间轴和状态像素开始，再看主场景、后处理、Sound pass，而不是从某一个材质函数切入。
