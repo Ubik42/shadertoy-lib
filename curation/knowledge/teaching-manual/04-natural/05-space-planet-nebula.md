@@ -36,7 +36,7 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #240 Kerr Newman Black Hole / 以 Kerr-Newman 时空为核心的实时黑洞渲染器 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个以 Kerr-Newman 时空为核心的实时黑洞渲染器。它用 RK4 积分追踪弯曲时空中的光线，结合吸积盘体积采样、Kepler 运动、温度颜色、Doppler/引力红移、光子环增强、星空背景和 HDR bloom，生成接近物理解释的… | [doc](../../../deep-generated/shaders/wXdfzj-Kerr_Newman_Black_Hole.md) |
-| #814 Orbital Flights / 太空、星云或天体视觉效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / fold… | [doc](../../../deep-generated/shaders/4lVGRy-Orbital_Flights.md) |
+| #814 Orbital Flights / 单 Image pass 的地球轨道飞行 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_orbital_atmosphere_camera_paths） | Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地球、大气层、云层、太阳/月球遮挡和 8 条慢速镜头路径放进同一套空间尺度里，通过 Rayleigh/Mie 相位函数、云层贴图和 Kepl… | [doc](../../../deep-generated/shaders/4lVGRy-Orbital_Flights.md) |
 | #749 Protoplanet / 程序 crater 行星 | 已深读，已有二次复查记录（reviewed_visual_and_code_crater_planet_buffer） | 一个程序 crater 行星。Buffer A 预计算球面高度贴图，把多尺度撞击坑和 FBM 存成可复用 height map；Image pass 对球体求交、读取高度扰动法线，再用光照和早期热色项渲染原行星。 | [doc](../../../deep-generated/shaders/XsGBDt-Protoplanet.md) |
 | #916 Night's Backbone / 纯程序化银河生成样本 | 已深读，已有二次复查记录（reviewed_visual_and_code_galactic_backbone_kaliset） | 一个纯程序化银河生成样本。它把 Kaliset 折叠分形当作星点密度源，再用 fbm 和屏幕空间带状遮罩做星云尘埃，适合学习“分形细节 + 大尺度云带”的组合方式。 | [doc](../../../deep-generated/shaders/fdyfDm-Night_s_Backbone.md) |
 | #158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个球面地形与体积云结合的 tiny planet shader。它把星球看成带高度噪声的球体，把云看成包裹星球的体积壳层，用 Beer-Lambert 体积积分累积云的遮挡与亮度，再把地形、水面、云影和背景合成为可旋转的小行星画面。 | [doc](../../../deep-generated/shaders/ldyXRw-Tiny_Planet_Clouds.md) |
@@ -46,7 +46,7 @@
 
 ### 横向比较顺序
 
-- 云、雾、烟与体积积分：8 个。先读 #814 Orbital Flights / 太空、星云或天体视觉效果、#158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader、#199 Dusty nebula 4 / 体积星云 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 云、雾、烟与体积积分：8 个。先读 #814 Orbital Flights / 单 Image pass 的地球轨道飞行 shader、#158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader、#199 Dusty nebula 4 / 体积星云 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Hash、随机、噪声与 fBM：6 个。先读 #831 Space Orb / 2D 风格化行星 renderer、#234 Pegasus Galaxy / 4k intro 风格的银河生成 shader、#373 Stars and galaxy / CC0 的程序星空与银河背景 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 相机射线与解析几何求交：5 个。先读 #821 Kepler 256o / 解析球体行星渲染样本、#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#544 Black hole with accretion disk / 近似黑洞透镜 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 空间重复、镜像、折叠与分形距离估计：4 个。先读 #916 Night's Backbone / 纯程序化银河生成样本、#7 Star Nest / 体积化的 kaliset 分形星云 shader、#160 Galaxy of Universes / 极简的分形星系 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
@@ -69,15 +69,15 @@
 | 技术实现/渲染与材质/体积渲染 | 34 |
 | 技术实现/几何生成/SDF_Raymarching | 32 |
 | 技术实现/运行能力/可完整预览 | 31 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 29 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 30 |
 | 技术实现/运行能力/依赖外部媒体 | 28 |
-| 技术实现/后处理/Bloom_Glow | 21 |
-| 技术实现/音视频与输入/纹理采样 | 21 |
+| 技术实现/音视频与输入/纹理采样 | 22 |
+| 技术实现/后处理/Bloom_Glow | 20 |
 | 技术实现/运行能力/依赖 Volume 资源 | 19 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 19 |
 | 技术实现/程序信号/fBM_多层噪声 | 17 |
 | 技术实现/程序信号/Hash_随机 | 16 |
-| 技术实现/后处理/色调映射 | 13 |
+| 技术实现/状态与模拟/多 Pass 管线 | 13 |
 
 ## 技术簇与合并阅读
 
@@ -85,16 +85,16 @@
 
 ### 云、雾、烟与体积积分（8）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/依赖 Volume 资源。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #814 Orbital Flights / 太空、星云或天体视觉效果 | 5 | 参考 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用密度场积分塑造云、雾、烟或体积光。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部… |
+| #814 Orbital Flights / 单 Image pass 的地球轨道飞行 shader | 5 | 参考 | 用解析球体交点、大气层高度和云层高度组织行星级空间尺度。；把 Rayleigh/Mie 相位函数、地影/月影和云影拆开，分别控制蓝边大气、日辉和云层遮挡。；用 Kepler or… |
 | #158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader | 4 | 核心 | 微型星球可以用“球体半径 + 高度噪声”替代平面高度场。；云层适合限定在球体外部的高度带里，而不是直接贴图到地表。；clouds_march 和 clouds_shadow_ma… |
 | #199 Dusty nebula 4 / 体积星云 shader | 4 | 核心 | 星云丝状结构可以由旋转 sin/cos 噪声叠加得到，不一定要昂贵 hash noise。；用球体相交限制体积采样范围，能减少无效步进。；密度和半径共同决定颜色，可以形成中心亮、… |
 | #289 Star Nursery / 基于 IQ Clouds 的星云育星区 shader | 4 | 核心 | 云体积算法可以通过调色和星点后期转成星云视觉。；pow(abs(target-noise), high) 能从连续噪声中提取稀疏亮点。；体积 march 的 alpha earl… |
 | #697 Type 2 Supernova / 太空、星云或天体视觉效果 | 4 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。；用上一帧… |
-| #931 Aurora Explorer [re] / 太空、星云或天体视觉效果 | 4 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、… |
+| #931 Aurora Explorer [re] / 交互式体积分形探索 shader | 4 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 保存相机位置、速度、旋转和鼠标状态，搭出 sha… |
 
 ### Hash、随机、噪声与 fBM（6）
 
@@ -212,7 +212,7 @@ Buffer A 是核心，接近 1800 行。它声明自己是 Kerr-Newman 时空实�
 
 **对照阅读**
 
-#814 Orbital Flights / 太空、星云或天体视觉效果、#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#527 Cartoon Galaxy / 可调参数的体积卡通星系、#831 Space Orb / 2D 风格化行星 renderer
+#527 Cartoon Galaxy / 可调参数的体积卡通星系、#831 Space Orb / 2D 风格化行星 renderer、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#59 Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader
 
 **边界与注意**
 
@@ -220,27 +220,27 @@ Buffer A 是核心，接近 1800 行。它声明自己是 Kerr-Newman 时空实�
 - Buffer B/C/D 和 Image 注释说明改编自 Sonic Ether 的 Gargantua With HDR Bloom，复用需要追溯其授权。
 - 本地截图能验证视觉输出，但没有验证所有键盘控制、白洞/裸奇点/网格等模式。
 
-### #814 Orbital Flights / 太空、星云或天体视觉效果
+### #814 Orbital Flights / 单 Image pass 的地球轨道飞行 shader
 
 - 原站：https://www.shadertoy.com/view/4lVGRy
 - 深读：[doc](../../../deep-generated/shaders/4lVGRy-Orbital_Flights.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、鼠标、纹理采样、Bloom_Glow
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_orbital_atmosphere_camera_paths）
+- 技术标签：云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、曲线_线段距离、键盘、鼠标、纹理采样
 - Pass/Input：pass image 1；input keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
 
-Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地球、大气层、云层、太阳/月球遮挡和 8 条慢速镜头路径放进同一套空间尺度里，通过 Rayleigh/Mie 相位函数、云层贴图和 Kepler 轨道相机营造近地轨道电影感。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：1342 - GLSL 字节数：45786 - 主要函数名：CornetteSingleScatteringPhaseFunction, HenyeyGreensteinPhaseFunction, Ie_ie_params_init, RayleighScattering, add_vec6, bounce_time, calcFallOff, calc_Fr_m, calc_Fr_r, calc_Ie_shaderfunc, calc_Iv, calc_angle, calc_rho, cloudMap, cloudSphereMap, contrast, earthShader, fbm5_tiled_cloud…
+代码结构初判为 single image pass，复杂度为 high。 主要技术归类为：planet-atmosphere: analytic sphere / atmosphere scattering；volumetric-rendering: cloud layer / atmospheric integration；lighting-materials: Rayleigh/Mie phase functions, shadowing and exposure；camera-paths: Kepler orbit and cinematic path scheduling；texture-sampling: cloud/noise texture sampling；interaction: keyboard fast-forward and mouse look offset。 - GLSL 行数：1342 - GLSL 字节数：45786 - 主要函数名：CornetteSingleScatteringPhaseFunction, HenyeyGreensteinPhaseFunction, Ie_ie_params_init, RayleighScattering, add_vec6, bounce_time, calcFallOff, calc_Fr_m, calc_Fr_r, calc_Ie_shaderfunc, calc_Iv, calc_angle, calc_rho, cloudMap, cloudSphereMap, contrast, earthShader, fbm5_tiled_cl…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用密度场积分塑造云、雾、烟或体积光。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+用解析球体交点、大气层高度和云层高度组织行星级空间尺度。；把 Rayleigh/Mie 相位函数、地影/月影和云影拆开，分别控制蓝边大气、日辉和云层遮挡。；用 Kepler orbit 和手写 look-at path 生成慢速轨道镜头，比自由相机更适合展示大尺度景观。；把外部纹理/音频/视频等输入当作可替换资源层。
 
 **学习动作**
 
@@ -250,7 +250,7 @@ Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属�
 
 **对照阅读**
 
-#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器、#527 Cartoon Galaxy / 可调参数的体积卡通星系
+#697 Type 2 Supernova / 太空、星云或天体视觉效果、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器、#527 Cartoon Galaxy / 可调参数的体积卡通星系、#931 Aurora Explorer [re] / 交互式体积分形探索 shader
 
 **边界与注意**
 
@@ -326,7 +326,7 @@ Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属�
 
 **对照阅读**
 
-#199 Dusty nebula 4 / 体积星云 shader、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer
+#199 Dusty nebula 4 / 体积星云 shader、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer
 
 **边界与注意**
 
@@ -478,7 +478,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 
 **对照阅读**
 
-#831 Space Orb / 2D 风格化行星 renderer、#240 Kerr Newman Black Hole / 以 Kerr-Newman 时空为核心的实时黑洞渲染器、#346 Sunrise on saturn / CC0 的环状行星日出 shader、#814 Orbital Flights / 太空、星云或天体视觉效果
+#831 Space Orb / 2D 风格化行星 renderer、#240 Kerr Newman Black Hole / 以 Kerr-Newman 时空为核心的实时黑洞渲染器、#346 Sunrise on saturn / CC0 的环状行星日出 shader、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器
 
 **边界与注意**
 
@@ -516,7 +516,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 
 **对照阅读**
 
-#814 Orbital Flights / 太空、星云或天体视觉效果、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#931 Aurora Explorer [re] / 太空、星云或天体视觉效果
+#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader、#527 Cartoon Galaxy / 可调参数的体积卡通星系
 
 **边界与注意**
 
@@ -554,7 +554,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 
 **对照阅读**
 
-#814 Orbital Flights / 太空、星云或天体视觉效果、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#113 Supernova remnant / 超新星残骸体积云渲染器
+#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#113 Supernova remnant / 超新星残骸体积云渲染器、#929 BlackHole / 朴素黑洞引力弯曲 shader
 
 **边界与注意**
 
@@ -780,7 +780,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 
 **对照阅读**
 
-#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#814 Orbital Flights / 太空、星云或天体视觉效果、#697 Type 2 Supernova / 太空、星云或天体视觉效果
+#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer
 
 **边界与注意**
 
@@ -892,7 +892,7 @@ Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#814 Orbital Flights / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器
+#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器、#113 Supernova remnant / 超新星残骸体积云渲染器
 
 **边界与注意**
 
@@ -938,27 +938,27 @@ Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属
 - 鼠标旋转本质是采样偏移，不是完整球面姿态控制。
 - 噪声纹理只作为细节后处理，不提供真实星图或地貌数据。
 
-### #931 Aurora Explorer [re] / 太空、星云或天体视觉效果
+### #931 Aurora Explorer [re] / 交互式体积分形探索 shader
 
 - 原站：https://www.shadertoy.com/view/4dtSzX
 - 深读：[doc](../../../deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、键盘、鼠标、Bloom_Glow、色调映射
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_interactive_volumetric_fractal_camera）
+- 技术标签：云、雾、烟与体积积分、空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、鼠标、纹理采样
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、volumetric rendering。它还会采样 keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Aurora Explorer [re] 是一个交互式体积分形探索 shader。Buffer A 保存相机位置、速度、旋转和鼠标状态；Image pass 读取这些状态后，对 map / ROSA 定义的彩色体积场做 raymarch，并在地面、反射球体和远景中混合高饱和辉光。
 
 **做法拆解**
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：336 - GLSL 字节数：11053 - 主要函数名：ROSA, csqr, getAcceleration, getValue, linearAngle, mainImage, map, raymarch, rotateXY, traceScene, vRotateY - bufferReads: 0 - textureSamples: 12 - loops: 2 - noiseMentions: 1 -…
+代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：raymarching: volumetric raymarching；sdf-distance-field: scene collision / ground hit；fractal-iteration: map / ROSA field；volumetric-rendering: additive aurora/plasma accumulation；temporal-feedback: camera state buffer；interaction: keyboard/mouse flight controls；texture-sampling: ground/detail textures。 - GLSL 行数：336 - GLSL 字节数：11053 - 主要函数名：ROSA, csqr, getAcceleration, getValue, linearAngle, mainImage, map, raymarch, rotateXY, traceScene, vRotateY - bufferReads: 0 - textureSamples: 12 - loops: 2 - noiseMentions: 1 - raymarchMentions: 2 - sdfMentions: 5 - lightingMentions: 10 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |-…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+用距离场或 raymarching 把几何体直接写在片元着色器里。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 保存相机位置、速度、旋转和鼠标状态，搭出 shader 内飞行控制器。；用体积 raymarch 叠加彩色密度场，再用地面与反射球体提供尺度参照。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
 
 **学习动作**
 
@@ -968,7 +968,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 
 **对照阅读**
 
-#814 Orbital Flights / 太空、星云或天体视觉效果、#527 Cartoon Galaxy / 可调参数的体积卡通星系、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#697 Type 2 Supernova / 太空、星云或天体视觉效果
+#527 Cartoon Galaxy / 可调参数的体积卡通星系、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer
 
 **边界与注意**
 
@@ -1006,7 +1006,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 
 **对照阅读**
 
-#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#916 Night's Backbone / 纯程序化银河生成样本、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理
+#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#916 Night's Backbone / 纯程序化银河生成样本、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理
 
 **边界与注意**
 
@@ -1081,7 +1081,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 
 **对照阅读**
 
-#831 Space Orb / 2D 风格化行星 renderer、#240 Kerr Newman Black Hole / 以 Kerr-Newman 时空为核心的实时黑洞渲染器、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#931 Aurora Explorer [re] / 太空、星云或天体视觉效果
+#831 Space Orb / 2D 风格化行星 renderer、#240 Kerr Newman Black Hole / 以 Kerr-Newman 时空为核心的实时黑洞渲染器、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#59 Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader
 
 **边界与注意**
 
@@ -1232,7 +1232,7 @@ code-golf 场景常把“噪声 + gyroid + 反比分母”压成一行来生成�
 
 **对照阅读**
 
-#527 Cartoon Galaxy / 可调参数的体积卡通星系、#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#814 Orbital Flights / 太空、星云或天体视觉效果
+#527 Cartoon Galaxy / 可调参数的体积卡通星系、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器
 
 **边界与注意**
 
@@ -1270,7 +1270,7 @@ galaxy spirals: ellipmod +Perlin 是一个程序化水体或海面效果。代�
 
 **对照阅读**
 
-#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#527 Cartoon Galaxy / 可调参数的体积卡通星系、#749 Protoplanet / 程序 crater 行星
+#831 Space Orb / 2D 风格化行星 renderer、#527 Cartoon Galaxy / 可调参数的体积卡通星系、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#749 Protoplanet / 程序 crater 行星
 
 **边界与注意**
 
@@ -1384,7 +1384,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 
 **对照阅读**
 
-#38 Simplicity Galaxy / 音乐响应的分形星云 shader、#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#733 Warp Speed 2 / 太空、星云或天体视觉效果、#916 Night's Backbone / 纯程序化银河生成样本
+#38 Simplicity Galaxy / 音乐响应的分形星云 shader、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#733 Warp Speed 2 / 太空、星云或天体视觉效果、#916 Night's Backbone / 纯程序化银河生成样本
 
 **边界与注意**
 
@@ -1650,7 +1650,7 @@ Starship_reentry 是一个屏幕空间高速光轨 shader。它没有真实飞�
 
 **对照阅读**
 
-#160 Galaxy of Universes / 极简的分形星系 shader、#371 [NV15] Impact / 包含自生成音频的行星撞击短片、#916 Night's Backbone / 纯程序化银河生成样本、#931 Aurora Explorer [re] / 太空、星云或天体视觉效果
+#160 Galaxy of Universes / 极简的分形星系 shader、#371 [NV15] Impact / 包含自生成音频的行星撞击短片、#916 Night's Backbone / 纯程序化银河生成样本、#733 Warp Speed 2 / 太空、星云或天体视觉效果
 
 **边界与注意**
 

@@ -817,7 +817,7 @@
 | 811 | Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 96 | [doc](../../deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md) |
 | 812 | Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区 | 云、雾、烟与体积积分 | 4 | tutorial | 94 | [doc](../../deep-generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md) |
 | 813 | [SIG15] sigmoids n sines / 纯数学 2D procedural 条目 | 2D 形状函数、mask 与抗锯齿 | 2 | case-study | 89 | [doc](../../deep-generated/shaders/ltfXzj-_SIG15_sigmoids_n_sines.md) |
-| 814 | Orbital Flights / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 5 | reference | 95 | [doc](../../deep-generated/shaders/4lVGRy-Orbital_Flights.md) |
+| 814 | Orbital Flights / 单 Image pass 的地球轨道飞行 shader | 星空、星云、行星与宇宙尺度 | 5 | reference | 95 | [doc](../../deep-generated/shaders/4lVGRy-Orbital_Flights.md) |
 | 815 | Stormy Torus [527] / code golf 风格的体积环面风暴样本 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 3 | case-study | 89 | [doc](../../deep-generated/shaders/tcccRl-Stormy_Torus_527_.md) |
 | 816 | Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 体素、网格遍历与离散空间 | 5 | reference | 96 | [doc](../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
 | 817 | Input - Time / 用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程 | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 88 | [doc](../../deep-generated/shaders/lsXGz8-Input_-_Time.md) |
@@ -934,7 +934,7 @@
 | 928 | Cell / 受音乐频段驱动的有机细胞管线 shader | 音频、鼠标、键盘与交互控制 | 4 | core | 94 | [doc](../../deep-generated/shaders/Xdl3R4-Cell.md) |
 | 929 | BlackHole / 朴素黑洞引力弯曲 shader | 星空、星云、行星与宇宙尺度 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/XdjXDy-BlackHole.md) |
 | 930 | 2D SDF Toy / 2D SDF 调试与教学 shader | 2D 形状函数、mask 与抗锯齿 | 2 | tutorial | 93 | [doc](../../deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
-| 931 | Aurora Explorer [re] / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 4 | core | 91 | [doc](../../deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md) |
+| 931 | Aurora Explorer [re] / 交互式体积分形探索 shader | 星空、星云、行星与宇宙尺度 | 4 | core | 91 | [doc](../../deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md) |
 | 932 | A lonely diamond... / raymarch 透明钻石 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 3 | core | 90 | [doc](../../deep-generated/shaders/ltfXDM-A_lonely_diamond.md) |
 | 933 | post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
 | 934 | filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 93 | [doc](../../deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md) |

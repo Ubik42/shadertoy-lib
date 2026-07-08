@@ -38,7 +38,7 @@
 | #97 Fires / 二维程序火焰对照实验 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个二维程序火焰对照实验。它用向上滚动的 fbm 噪声扰动基础火焰轮廓，并在同一画面里展示从低扰动烛火到高扰动火舌的五种强度，适合学习火焰形状、噪声位移和强度到颜色的映射。 | [doc](../../../deep-generated/shaders/XsXSWS-Fires.md) |
 | #181 Campfire at night / 高完成度的夜间篝火 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个高完成度的夜间篝火 shader。它用 SDF 生成木柴、火坑石块和煤炭，用重复空间与噪声扰动塑造火焰体积，再在 raymarch 中同时积分实体表面和发光介质，配合 TAA、bloom 和区域光形成真实的夜间火光。 | [doc](../../../deep-generated/shaders/Wtc3W2-Campfire_at_night.md) |
 | #538 LIGHTNING / 雷暴体积云 shader | 已深读，已有二次复查记录（reviewed_code_local_preview_issue） | 一个雷暴体积云 shader。它用噪声扭曲的 capped cylinder 表示闪电主干，用 glow raymarch 累积电光，再在 anvil cloud 体积 raymarch 中加入雷击出口点和内部闪光照明。 | [doc](../../../deep-generated/shaders/WscyWB-LIGHTNING.md) |
-| #420 Fire!Fire! / 三 buffer 假流体火焰 shader | 已深读，已有二次复查记录（reviewed_code_preview_limited） | 一个三 buffer 假流体火焰 shader。它不解 Navier-Stokes，而是用噪声、mask、邻域平均、回采样 advection 和力场旋转制造火焰运动；最终以 force magnitude 和 glow mask 生成火… | [doc](../../../deep-generated/shaders/sdGBzt-Fire_Fire_.md) |
+| #420 Fire!Fire! / 三 buffer 假流体火焰 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_fake_fluid_fire_preview_issue） | 一个三 buffer 假流体火焰 shader。它不解 Navier-Stokes，而是用噪声、mask、邻域平均、回采样 advection 和力场旋转制造火焰运动；最终以 force magnitude 和 glow mask 生成火… | [doc](../../../deep-generated/shaders/sdGBzt-Fire_Fire_.md) |
 | #904 Re-entry / 单 pass 的重返大气体积火球 | 已深读，已有二次复查记录（reviewed_visual_and_code_reentry_volume_cc_by_nc_sa） | 一个单 pass 的重返大气体积火球。它把可 raymarch 的燃烧核心、主尾焰体积、粒子体积和星空背景叠在同一条射线路径上，适合学习“几何命中距离如何限制体积合成”的写法。 | [doc](../../../deep-generated/shaders/4dGyRh-Re-entry.md) |
 | #176 Sun surface / 太阳表面体积 raymarch shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个太阳表面体积 raymarch shader。它用噪声高度场和周期 torus 结构构造喷发起伏，再在射线接近表面时按密度累积颜色，最后用火焰/黑体色板把密度映射为高亮等离子体。 | [doc](../../../deep-generated/shaders/XlSSzK-Sun_surface.md) |
 | #271 Flames / 空间反演和体积噪声结合的火焰 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_restricted_source） | 一个空间反演和体积噪声结合的火焰 shader。它把采样空间反演、扭转并用多层上升噪声扰动，再通过固定步长体积积分累积暖白、橙色和暗紫的火焰云纹。 | [doc](../../../deep-generated/shaders/MsXGRf-Flames.md) |
@@ -261,7 +261,7 @@
 - 深读：[doc](../../../deep-generated/shaders/sdGBzt-Fire_Fire_.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：4 / 进阶，优先级 92
-- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_limited）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fake_fluid_fire_preview_issue）
 - 技术标签：流体、粒子、反应扩散与元胞自动机、多 Pass 管线、反馈 Buffer 与时间累积、鼠标、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 6，volume 3；预览 完整可预览
 

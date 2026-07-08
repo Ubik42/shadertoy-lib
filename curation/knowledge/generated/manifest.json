@@ -53,9 +53,9 @@
       "reviewed_code_preview_failed": 4,
       "reviewed_code_preview_failed_cc0": 1,
       "reviewed_code_preview_failed_restricted": 1,
-      "reviewed_code_preview_limited": 7,
+      "reviewed_code_preview_limited": 6,
       "reviewed_code_render_input_limited": 1,
-      "reviewed_visual_and_code": 537,
+      "reviewed_visual_and_code": 535,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
       "reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep": 1,
@@ -151,6 +151,7 @@
       "reviewed_visual_and_code_eve_sdf_scene": 1,
       "reviewed_visual_and_code_expansive_reaction_diffusion": 1,
       "reviewed_visual_and_code_explosion_atlas_gyroid_sprite_deep": 1,
+      "reviewed_visual_and_code_fake_fluid_fire_preview_issue": 1,
       "reviewed_visual_and_code_fake_liquid_heightmap": 1,
       "reviewed_visual_and_code_fast_procedural_ocean": 1,
       "reviewed_visual_and_code_feedback_cellular_fluid": 1,
@@ -196,6 +197,7 @@
       "reviewed_visual_and_code_interactive_curve_reflection_feedback_deep": 1,
       "reviewed_visual_and_code_interactive_game_buffer": 1,
       "reviewed_visual_and_code_interactive_note": 1,
+      "reviewed_visual_and_code_interactive_volumetric_fractal_camera": 1,
       "reviewed_visual_and_code_inverted_volume_flame_particle_deep": 1,
       "reviewed_visual_and_code_isosurface_sss_cubemap": 1,
       "reviewed_visual_and_code_iterative_cosine_glossy_gradient_deep": 1,
@@ -247,6 +249,7 @@
       "reviewed_visual_and_code_ocean_cloud_cube_taa": 1,
       "reviewed_visual_and_code_one_pixel_hsv_picker_deep": 1,
       "reviewed_visual_and_code_optimized_oklab_color_mix_deep": 1,
+      "reviewed_visual_and_code_orbital_atmosphere_camera_paths": 1,
       "reviewed_visual_and_code_page_curl_on_displaced_sphere_deep": 1,
       "reviewed_visual_and_code_papercut_lightbox": 1,
       "reviewed_visual_and_code_parallax_snow_particles_deep": 1,
@@ -411,7 +414,7 @@
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 970
+        "count": 971
       },
       {
         "id": "cc_by_nc_sa",
@@ -431,7 +434,7 @@
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 781
+        "count": 780
       },
       {
         "id": "procedural-noise",
@@ -441,7 +444,7 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 205
+        "count": 204
       },
       {
         "id": "volumetric-clouds",
@@ -461,27 +464,27 @@
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 83
+        "count": 81
       },
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 441
+        "count": 440
       },
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 351
+        "count": 350
       },
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 231
+        "count": 229
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 447
+        "count": 446
       },
       {
         "id": "space-energy",
@@ -506,7 +509,7 @@
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 154
+        "count": 153
       },
       {
         "id": "visual-composition",

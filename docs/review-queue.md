@@ -7,33 +7,33 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 ## Summary
 
 - Shader records: 1000
-- Queued records: 247
+- Queued records: 245
 - P0: 0
-- P1: 21
-- P2: 226
+- P1: 18
+- P2: 227
 - Second-pass reviewed in corpus: 1000
 - Needs second-pass review in corpus: 0
-- Quality-audited in corpus: 30
-- Needs quality audit in queue: 247
+- Quality-audited in corpus: 33
+- Needs quality audit in queue: 244
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 21 |
-| P2 | 226 |
+| P1 | 18 |
+| P2 | 227 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
 | top-200-audit | 187 |
-| complex-technique | 163 |
-| multi-pass-feedback | 108 |
-| media-runtime-audit | 46 |
-| interaction-audit | 45 |
-| preview-capability-gap | 45 |
+| complex-technique | 160 |
+| multi-pass-feedback | 105 |
+| media-runtime-audit | 45 |
+| interaction-audit | 43 |
+| preview-capability-gap | 43 |
 | preview-or-render-issue | 32 |
 | rights-risk-review | 6 |
 
@@ -41,15 +41,13 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 
 | Review State | Count |
 |---|---:|
-| needs-quality-audit | 247 |
+| needs-quality-audit | 244 |
+| quality-audited | 1 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Review State | Audit Categories | Reasons |
 |---|---:|---|---|---|---|---|
-| P1 | 46 | [Orbital Flights<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/4lVGRy-Orbital_Flights.md) | 4lVGRy | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
-| P1 | 46 | [Aurora Explorer [re]<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md) | 4dtSzX | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
-| P1 | 45 | [Fire!Fire!<br>三 buffer 假流体火焰 shader](../curation/deep-generated/shaders/sdGBzt-Fire_Fire_.md) | sdGBzt | needs-quality-audit | complex-technique, media-runtime-audit, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 45 | [Ishigami Kouko<br>大型程序化漫画角色 shader](../curation/deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) | lcV3Dt | needs-quality-audit | interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 45 | [[SIG15] Fight Club End Scene<br>Fight Club 结尾音画场景 shader](../curation/deep-generated/shaders/ltlXzl-_SIG15_Fight_Club_End_Scene.md) | ltlXzl | needs-quality-audit | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_sound_limited.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 43 | [vt220 coding at night edition<br>复古 VT220 夜间编码 shader](../curation/deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md) | XdtfzX | needs-quality-audit | multi-pass-feedback, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 187).<br>Deep status needs follow-up: reviewed_code_preview_limited.<br>Multi-pass feedback or two-plus buffer passes. |
@@ -127,4 +125,7 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 26 | [Enscape Cube<br>海面体积云与漂浮立方体的综合渲染器](../curation/deep-generated/shaders/4dSBDt-Enscape_Cube.md) | 4dSBDt | needs-quality-audit | complex-technique, media-runtime-audit, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 83).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 26 | [Volumetric lighting<br>体积数据光照实验](../curation/deep-generated/shaders/tdjBR1-Volumetric_lighting.md) | tdjBR1 | needs-quality-audit | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 87).<br>Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 26 | [Supernova remnant<br>超新星残骸体积云渲染器](../curation/deep-generated/shaders/MdKXzc-Supernova_remnant.md) | MdKXzc | needs-quality-audit | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 113).<br>Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| ... | ... | ... | ... | ... | ... | 167 more in JSON report |
+| P2 | 26 | [Orbital Megastructure<br>用单个 GLSL shader 程序化建模的轨道环形城市](../curation/deep-generated/shaders/WlKXzm-Orbital_Megastructure.md) | WlKXzm | needs-quality-audit | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 128).<br>Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P2 | 26 | [Dusty nebula 4<br>体积星云 shader](../curation/deep-generated/shaders/MsVXWW-Dusty_nebula_4.md) | MsVXWW | needs-quality-audit | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 199).<br>Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P2 | 26 | [Marble Marcher: SE<br>把 Marble Marcher 移植到 Shadertoy...](../curation/deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md) | 3lKyDR | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| ... | ... | ... | ... | ... | ... | 165 more in JSON report |

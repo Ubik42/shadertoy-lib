@@ -99,7 +99,7 @@ const visualRules: Rule[] = [
   { path: 'visual.nature.vegetation.plants-flowers', signals: terms([['植物|花|花朵|plant|flower|flora', 18]]) },
   { path: 'visual.cosmic-sci-fi.stars-galaxy', topicBoosts: ['space-energy'], signals: terms([['星空|星系|银河|starfield|stars?|galax|cosmic', 24]]) },
   { path: 'visual.cosmic-sci-fi.nebula', topicBoosts: ['space-energy'], signals: terms([['星云|nebula', 28]]) },
-  { path: 'visual.cosmic-sci-fi.planet-moon', topicBoosts: ['space-energy'], signals: terms([['行星|卫星|月亮|planet|moon|saturn', 18]]) },
+  { path: 'visual.cosmic-sci-fi.planet-moon', topicBoosts: ['space-energy'], signals: terms([['行星|地球|卫星|月亮|planet|earth|moon|saturn', 28]]) },
   { path: 'visual.cosmic-sci-fi.black-hole-gravity', signals: terms([['黑洞|引力|black.?hole|gravity|gravitational', 20]]) },
   { path: 'visual.cosmic-sci-fi.spacecraft-structure', signals: terms([['飞船|太空结构|spaceship|spacecraft|starship|space station', 18]]) },
   { path: 'visual.cosmic-sci-fi.energy-laser-plasma', topicBoosts: ['space-energy'], signals: terms([['能量|激光|等离子|闪电|火焰|energy|laser|plasma|lightning|electric|fire|flame|lava', 18]]) },
@@ -129,7 +129,7 @@ const visualRules: Rule[] = [
   { path: 'visual.ui-game-education.icon-interface', topicBoosts: ['interaction-game-ui'], signals: terms([['图标|界面|\\bUI\\b|\\bGUI\\b|\\binterface\\b|\\bmenu\\b|\\bbutton\\b|\\bpicker\\b', 18]]) },
   { path: 'visual.ui-game-education.game', topicBoosts: ['interaction-game-ui'], signals: terms([['小游戏|游戏|game|pac.?man|battle|chess|pong', 20]]) },
   { path: 'visual.ui-game-education.interaction-demo', topicBoosts: ['interaction-game-ui'], signals: terms([['交互演示|interactive|keyboard|mouse|input', 15]]) },
-  { path: 'visual.ui-game-education.tutorial-reference', signals: terms([['教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library', 36]]) },
+  { path: 'visual.ui-game-education.tutorial-reference', signals: terms([['教程|课件|技法图鉴|函数(?:图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library', 36]]) },
 ];
 
 const techniqueRules: Rule[] = [
@@ -246,6 +246,13 @@ function volumetricMarkedNegative(text: string): boolean {
   ].some((pattern) => pattern.test(text));
 }
 
+function feedbackMarkedNegative(text: string): boolean {
+  return [
+    /(?:不需要|不使用|不依赖|无需|not\s+using|no)\s*(?:buffer\s*)?feedback/i,
+    /(?:buffer\s*)?feedback[^。；\n]{0,50}(?:不需要|不使用|不依赖|无需|否定|误判)/i,
+  ].some((pattern) => pattern.test(text));
+}
+
 function labelFor(nodeByPath: Map<string, FlatNode>, path: string): string {
   return nodeByPath.get(path)?.label_path ?? path;
 }
@@ -324,6 +331,13 @@ function scoreRule(rule: Rule, record: KnowledgeRecord, haystack: string, includ
     rule.path.startsWith('visual.nature.sky-atmosphere')
     && !(record.topics ?? []).includes('volumetric-clouds')
     && volumetricMarkedNegative(haystack)
+  ) {
+    return { path: rule.path, score: 0, matched_terms: [] };
+  }
+  if (
+    rule.path === 'technique.state-simulation.feedback-buffer'
+    && !(record.topics ?? []).includes('multi-pass-feedback')
+    && feedbackMarkedNegative(haystack)
   ) {
     return { path: rule.path, score: 0, matched_terms: [] };
   }

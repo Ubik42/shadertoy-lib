@@ -5,207 +5,35 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 247,
+    "queued_count": 245,
     "p0": 0,
-    "p1": 21,
-    "p2": 226,
+    "p1": 18,
+    "p2": 227,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 30,
-    "needs_quality_audit": 247
+    "quality_audited": 33,
+    "needs_quality_audit": 244
   },
   "counts_by_category": {
     "top-200-audit": 187,
-    "complex-technique": 163,
-    "multi-pass-feedback": 108,
-    "media-runtime-audit": 46,
-    "interaction-audit": 45,
-    "preview-capability-gap": 45,
+    "complex-technique": 160,
+    "multi-pass-feedback": 105,
+    "media-runtime-audit": 45,
+    "interaction-audit": 43,
+    "preview-capability-gap": 43,
     "preview-or-render-issue": 32,
     "rights-risk-review": 6
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 21,
-    "P2": 226
+    "P1": 18,
+    "P2": 227
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 247
+    "needs-quality-audit": 244,
+    "quality-audited": 1
   },
   "queue": [
-    {
-      "id": "4lVGRy",
-      "name": "Orbital Flights",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "blackjero",
-      "likes": 130,
-      "sequence": 814,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs technique audit and exercise design.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4lVGRy",
-      "document_path": "curation/deep-generated/shaders/4lVGRy-Orbital_Flights.md",
-      "local_folder": "assets/love-top-1000/000130-4lVGRy-Orbital_Flights",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "4dtSzX",
-      "name": "Aurora Explorer [re]",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "KylBlz",
-      "likes": 119,
-      "sequence": 931,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs technique audit and exercise design.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dtSzX",
-      "document_path": "curation/deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md",
-      "local_folder": "assets/love-top-1000/000119-4dtSzX-Aurora_Explorer_re_",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "sdGBzt",
-      "name": "Fire!Fire!",
-      "zh_subtitle": "三 buffer 假流体火焰 shader",
-      "author": "zguerrero",
-      "likes": 184,
-      "sequence": 420,
-      "priority": "P1",
-      "score": 45,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/sdGBzt",
-      "document_path": "curation/deep-generated/shaders/sdGBzt-Fire_Fire_.md",
-      "local_folder": "assets/love-top-1000/000184-sdGBzt-Fire_Fire_",
-      "render_sample": "artifacts/render-samples/sdGBzt-Fire_Fire_.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 6,
-        "volume": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "lcV3Dt",
       "name": "Ishigami Kouko",
@@ -7953,6 +7781,53 @@
       "second_pass_reviewed": true,
       "quality_audited": false,
       "review_state": "needs-quality-audit"
+    },
+    {
+      "id": "sdGBzt",
+      "name": "Fire!Fire!",
+      "zh_subtitle": "三 buffer 假流体火焰 shader",
+      "author": "zguerrero",
+      "likes": 184,
+      "sequence": 420,
+      "priority": "P2",
+      "score": 11,
+      "categories": [
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_visual_and_code_fake_fluid_fire_preview_issue."
+      ],
+      "source_url": "https://www.shadertoy.com/view/sdGBzt",
+      "document_path": "curation/deep-generated/shaders/sdGBzt-Fire_Fire_.md",
+      "local_folder": "assets/love-top-1000/000184-sdGBzt-Fire_Fire_",
+      "render_sample": "artifacts/render-samples/sdGBzt-Fire_Fire_.png",
+      "deep_status": "reviewed_visual_and_code_fake_fluid_fire_preview_issue",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 6,
+        "volume": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true,
+      "quality_audited": true,
+      "review_state": "quality-audited"
     },
     {
       "id": "4sjSW1",

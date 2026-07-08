@@ -7,7 +7,7 @@ author: zguerrero
 source_url: https://www.shadertoy.com/view/sdGBzt
 local_folder: assets/love-top-1000/000184-sdGBzt-Fire_Fire_
 render_sample: artifacts/render-samples/sdGBzt-Fire_Fire_.png
-deep_status: reviewed_code_preview_limited
+deep_status: reviewed_visual_and_code_fake_fluid_fire_preview_issue
 ```
 
 ## 视觉判断
@@ -47,3 +47,12 @@ Buffer B 是移动阶段：读取 source 和上一帧 force，加入 gravity 后
 - 资源判断：没有模型资源；唯一外部资源是 volume noise `.bin`，不是几何资产。火焰是 buffer force field 与 source mask 的反馈视觉。
 - 当前预览问题：本地黑屏/编译问题集中在 volume texture 和 texture overload；修好 volume sampler 后还需要等待 feedback 稳定。
 - 后续排查动作：补 renderer 的 volume texture 回归样例，导出 Buffer A source/force、Buffer B advection、Buffer C turbulence 和 Image；知识库拆“有符号 force 编码”“fake-fluid fire advection”“force-as-normal 着色”条目。
+
+## 质量审计记录
+
+复查日期：2026-07-08
+
+- 分类结论：归入“fake-fluid fire / force-field feedback / volume-noise input / glow fire shading”。这是视觉驱动的力场反馈火焰，不是完整 Navier-Stokes 流体，也不是模型或贴图火焰素材。
+- 源码证据：Buffer A 从 volume noise、鼠标/自动圆形 mask 生成 source 与 force；Buffer B 用 `uv - force` 回采样 source/force，形成简化 advection；Buffer C 用 5x5 邻域按 force magnitude 做平均、damping，再用 volume noise 旋转 totalForce 制造 turbulence；Image 以 force length 映射 `gradient`，叠加 source glow，并把 force 当伪 normal 做光照。
+- 预览状态：当前 preview capability 已能识别 volume 输入，但本地 render sample 仍是黑屏，和原作缩略图的暖色烟火效果不一致。因此 `deep_status` 保留 preview issue，后续应继续排查 volume sampler、feedback 初始化和渲染帧数。
+- 教学拆法：先讲 `EncodeForce/DecodeForce` 如何把有符号力塞进 RG，再讲 Buffer B 的回采样移动，最后讲 Buffer C 的邻域平均与 turbulence。这个案例适合学习“看起来像流体”的工程近似，而不是学习物理正确流体。

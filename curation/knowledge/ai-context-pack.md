@@ -40,22 +40,22 @@ npm run taxonomy:build
 ## Available Topics
 
 - `shader-fundamentals` (661): Shader 基础与坐标系统
-- `raymarching-sdf` (781): Raymarching / SDF
+- `raymarching-sdf` (780): Raymarching / SDF
 - `procedural-noise` (562): Procedural Noise / fBM
-- `fractal-folding` (205): Fractal / Folding
+- `fractal-folding` (204): Fractal / Folding
 - `volumetric-clouds` (424): Volumetric / Clouds / Atmosphere
 - `water-terrain-nature` (268): Water / Terrain / Nature
 - `lighting-materials` (777): Lighting / Materials
-- `path-tracing` (83): Path Tracing / Ray Tracing
-- `postprocessing` (441): Postprocess / Image Filter
-- `multi-pass-feedback` (351): Multi-pass / Feedback
-- `simulation-fluid` (231): Simulation / Fluid State
-- `patterns-geometry` (447): Patterns / Geometry / Tiling
+- `path-tracing` (81): Path Tracing / Ray Tracing
+- `postprocessing` (440): Postprocess / Image Filter
+- `multi-pass-feedback` (350): Multi-pass / Feedback
+- `simulation-fluid` (229): Simulation / Fluid State
+- `patterns-geometry` (446): Patterns / Geometry / Tiling
 - `space-energy` (352): Space / Fire / Energy
 - `audio-sound` (104): Audio / Sound
 - `interaction-game-ui` (391): Interaction / Game / UI
 - `texture-media` (491): Texture / Media Sampling
-- `optimization-code-golf` (154): Optimization / Code Golf
+- `optimization-code-golf` (153): Optimization / Code Golf
 - `visual-composition` (701): Visual Composition / Style
 
 Indexed shader count: 1000

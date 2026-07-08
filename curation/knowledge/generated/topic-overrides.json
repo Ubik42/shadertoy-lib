@@ -22,6 +22,23 @@
         "space-energy"
       ]
     },
+    "4lVGRy": {
+      "remove": [
+        "fractal-folding",
+        "multi-pass-feedback",
+        "optimization-code-golf",
+        "path-tracing",
+        "patterns-geometry",
+        "raymarching-sdf",
+        "simulation-fluid"
+      ]
+    },
+    "4dtSzX": {
+      "remove": [
+        "path-tracing",
+        "simulation-fluid"
+      ]
+    },
     "lscczl": {
       "add": [
         "patterns-geometry"
