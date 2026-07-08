@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:21:52.111Z",
+  "generated_at": "2026-07-08T04:24:43.732Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -34633,7 +34633,9 @@
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "fractal-folding",
           "volumetric-clouds",
+          "lighting-materials",
           "postprocessing",
           "space-energy",
           "visual-composition"
@@ -34758,8 +34760,10 @@
         ],
         "topics": [
           "volumetric-clouds",
+          "water-terrain-nature",
           "space-energy",
-          "interaction-game-ui"
+          "interaction-game-ui",
+          "texture-media"
         ],
         "shadertoy_tags": [
           "atmosphere",
@@ -35115,6 +35119,7 @@
           "raymarching-sdf",
           "simulation-fluid",
           "patterns-geometry",
+          "space-energy",
           "interaction-game-ui",
           "visual-composition"
         ],
@@ -35258,17 +35263,19 @@
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
+          "topic:volumetric-clouds",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
           "noise|simplex|perlin|value noise|噪声",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
+          "volumetric-clouds",
           "lighting-materials",
           "patterns-geometry",
           "texture-media"
@@ -35340,13 +35347,16 @@
           "fbm|多层噪声|octave",
           "hash|random|rand (|随机",
           "noise|simplex|perlin|value noise|噪声",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials"
         ],
         "topics": [
           "shader-fundamentals",
           "procedural-noise",
           "volumetric-clouds",
+          "lighting-materials",
           "simulation-fluid",
+          "patterns-geometry",
           "texture-media",
           "visual-composition"
         ],

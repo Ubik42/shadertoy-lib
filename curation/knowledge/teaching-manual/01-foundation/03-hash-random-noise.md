@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：初次深读 46，二次复查 21，二次审计候选 27
+- 整理质量：初次深读 46，二次复查 22，二次审计候选 27
 
 高频辅助技术：
 
@@ -323,7 +323,7 @@ Common 文件实现和列出大量 GPU hash/RNG：hashwithoutsine*、pcg3d/pcg4d
 
 **对照阅读**
 
-#117 Warping - procedural 1 / 经典二维域扭曲纹理、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质、#681 Blocks / 纹理化二维 Voronoi 方块 shader
+#117 Warping - procedural 1 / 经典二维域扭曲纹理、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例
 
 **边界与注意**
 
@@ -361,7 +361,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 
 **对照阅读**
 
-#41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#25 2D Clouds / 轻量 2D 程序云 shader、#681 Blocks / 纹理化二维 Voronoi 方块 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
+#41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#25 2D Clouds / 轻量 2D 程序云 shader、#681 Blocks / 纹理化二维 Voronoi 方块 shader
 
 **边界与注意**
 
@@ -399,7 +399,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 
 **对照阅读**
 
-#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader、#474 Fractal Tiling / 六层随机 cell tiling
+#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader
 
 **边界与注意**
 
@@ -551,7 +551,7 @@ Common 是核心，包含 tileable 版本的 gradientNoise、worleyNoise、perli
 
 **对照阅读**
 
-#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader、#474 Fractal Tiling / 六层随机 cell tiling、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader
+#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader、#474 Fractal Tiling / 六层随机 cell tiling、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例
 
 **边界与注意**
 
@@ -703,7 +703,7 @@ MIT 许可的 3D simplex noise 教学 shader。它完整实现 random3、skew/un
 
 **对照阅读**
 
-#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质
+#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader
 
 **边界与注意**
 
@@ -830,7 +830,7 @@ Simplex noise 的核心是 skew lattice、选择 simplex 三角形、顶点梯�
 - 深读：[doc](../../../deep-generated/shaders/MdSXzz-Warping_-_procedural_4.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 教程，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、Domain Warping、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -854,7 +854,7 @@ Simplex noise 的核心是 skew lattice、选择 simplex 三角形、顶点梯�
 
 **对照阅读**
 
-#944 Snowy / 纯程序 2D 雪景 shader、#927 Beautypi / 居中的程序化虹膜/眼睛 logo、#906 Voronoi - smooth / smooth Voronoi 教学 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
+#927 Beautypi / 居中的程序化虹膜/眼睛 logo、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#106 Digital Brain / Voronoi 科技网络纹理、#944 Snowy / 纯程序 2D 雪景 shader
 
 **边界与注意**
 
@@ -1006,7 +1006,7 @@ Voronoi 的本质是“遍历邻域特征点并聚合距离”。；把 min 换�
 
 **对照阅读**
 
-#927 Beautypi / 居中的程序化虹膜/眼睛 logo、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡
+#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#927 Beautypi / 居中的程序化虹膜/眼睛 logo、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡
 
 **边界与注意**
 
@@ -1120,7 +1120,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 
 **对照阅读**
 
-#681 Blocks / 纹理化二维 Voronoi 方块 shader、#117 Warping - procedural 1 / 经典二维域扭曲纹理、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本
+#681 Blocks / 纹理化二维 Voronoi 方块 shader、#117 Warping - procedural 1 / 经典二维域扭曲纹理、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质
 
 **边界与注意**
 
@@ -1196,7 +1196,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 
 **对照阅读**
 
-#106 Digital Brain / Voronoi 科技网络纹理、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#474 Fractal Tiling / 六层随机 cell tiling、#68 Noise animation - Electric / 二维电场噪声动画
+#106 Digital Brain / Voronoi 科技网络纹理、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#474 Fractal Tiling / 六层随机 cell tiling
 
 **边界与注意**
 
@@ -1499,7 +1499,7 @@ Image pass 的核心是 Cells(p, move, numCells, count, blur)。它在当前网�
 
 **对照阅读**
 
-#106 Digital Brain / Voronoi 科技网络纹理、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质
+#106 Digital Brain / Voronoi 科技网络纹理、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例
 
 **边界与注意**
 
@@ -1537,7 +1537,7 @@ Image pass 的核心是 Cells(p, move, numCells, count, blur)。它在当前网�
 
 **对照阅读**
 
-#453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle...、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#68 Noise animation - Electric / 二维电场噪声动画、#906 Voronoi - smooth / smooth Voronoi 教学 shader
+#453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle...、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#68 Noise animation - Electric / 二维电场噪声动画
 
 **边界与注意**
 
@@ -1689,7 +1689,7 @@ sqrt(16*x*y*(1-x)*(1-y)) 是便宜的方形 cell 中心窗函数。；先累积�
 
 **对照阅读**
 
-#106 Digital Brain / Voronoi 科技网络纹理、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader
+#106 Digital Brain / Voronoi 科技网络纹理、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例
 
 **边界与注意**
 
@@ -1727,7 +1727,7 @@ Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader�
 
 **对照阅读**
 
-#681 Blocks / 纹理化二维 Voronoi 方块 shader、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader
+#681 Blocks / 纹理化二维 Voronoi 方块 shader、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例
 
 **边界与注意**
 
@@ -1803,7 +1803,7 @@ Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader�
 
 **对照阅读**
 
-#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#106 Digital Brain / Voronoi 科技网络纹理、#861 Gradient Flow / 纯 2D mesh gradient / wave warp...
+#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#106 Digital Brain / Voronoi 科技网络纹理
 
 **边界与注意**
 
@@ -1917,7 +1917,7 @@ Beautypi 是一个 2D procedural iris shader。它用极坐标组织虹膜半径
 
 **对照阅读**
 
-#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#906 Voronoi - smooth / smooth Voronoi 教学 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例
+#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#906 Voronoi - smooth / smooth Voronoi 教学 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
 
 **边界与注意**
 

@@ -60,8 +60,8 @@
 | #813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目 | 已深读，建议二次审计（reviewed_visual_and_code_sigmoids_sines_2d） | 一个纯数学 2D procedural 条目。它的重点是用 sigmoid 限幅、sine 相位组、手写递归式变量依赖和多采样时间偏移，制造类似反馈/液体的迷幻结构，而不需要真正的 buffer feedback。 | [doc](../../../deep-generated/shaders/ltfXzj-_SIG15_sigmoids_n_sines.md) |
 | #487 Jeweled Vortex / 以复平面/极坐标幂变换为核心的 2D 数学漩涡 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个以复平面/极坐标幂变换为核心的 2D 数学漩涡。它用指数参数控制 zoom 和螺旋密度，结合 ceil 分段、三角调制和颜色映射，生成宝石点阵般的 vortex。 | [doc](../../../deep-generated/shaders/fdjfDc-Jeweled_Vortex.md) |
 | #586 A Spiral of Circles / 极简螺旋圆点动画 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个极简螺旋圆点动画 shader。它遍历 63 个圆，根据序号和时间计算旋转角、径向偏移和半径，用最小圆 SDF 画出螺旋点阵，并按局部 x 方向给圆边加橙蓝色差。 | [doc](../../../deep-generated/shaders/Md2yWR-A_Spiral_of_Circles.md) |
-| #400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个短小的极坐标分段 SDF 漩涡。它把空间坐标映射为角度/半径，再沿角度和半径重复圆角盒，raymarch 后得到发光点阵般的螺旋 whirlpool。 | [doc](../../../deep-generated/shaders/4ctcRl-Segmented_spiral_whirlpool.md) |
 | #611 70s Melt / 正弦迭代 warp 的迷幻色场 | 已深读，建议二次审计（reviewed_visual_and_code_restricted_source） | 一个正弦迭代 warp 的迷幻色场。它不断用当前坐标交叉扰动自身，再把最终坐标映射到 RGB 正弦调色，形成 70 年代熔融海报感。 | [doc](../../../deep-generated/shaders/XsX3zl-70s_Melt.md) |
+| #736 Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader | 已深读，建议二次审计（reviewed_visual_and_code_parallax_snow_particles_deep） | 一个无状态的 2D 多层降雪 shader。它用多组 cell grid 和 hash 在不同尺度上生成雪点，每个 cell 随时间整体下落并带有横向摆动；只有少量随机 cell 被激活成雪粒，雪粒亮度由到随机中心的距离衰减得到。多层不同… | [doc](../../../deep-generated/shaders/Mdt3Df-Snow_as_shown_in_sweden_.md) |
 
 本章学习目标：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 24，二次审计候选 15
+- 整理质量：初次深读 58，二次复查 25，二次审计候选 15
 
 高频辅助技术：
 
@@ -891,7 +891,7 @@ Planetary gears 是一个 2D 程序齿轮动画。它用极坐标 sine 周期函
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#854 Hexagon X5 / log-polar 六边形 Truchet 图案 shader、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡、#854 Hexagon X5 / log-polar 六边形 Truchet 图案 shader
 
 **边界与注意**
 
@@ -1738,7 +1738,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 - 深读：[doc](../../../deep-generated/shaders/4ctcRl-Segmented_spiral_whirlpool.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、空间重复、镜像、折叠与分形距离估计、曲线_线段距离、SDF_Raymarching、法线_阴影_AO、可完整预览、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1762,7 +1762,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader
+#625 Planetary gears / 2D 程序齿轮动画、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习
 
 **边界与注意**
 

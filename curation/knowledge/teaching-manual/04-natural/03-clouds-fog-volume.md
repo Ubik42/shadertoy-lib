@@ -60,8 +60,8 @@
 | #468 Cloud raymarching / 教学型体积云 marcher | 已深读，建议二次审计（reviewed_visual_and_code） | 一个教学型体积云 marcher。它用 FBM 密度函数定义球状云团，沿视线固定步长积分密度和透射率，必要时再沿太阳方向做短距离 light marching，展示云体渲染中 density、absorption、transmittanc… | [doc](../../../deep-generated/shaders/WslGWl-Cloud_raymarching.md) |
 | #707 Real time PBR Volumetric Clouds / 实时体积云学习案例 | 已深读，建议二次审计（reviewed_visual_and_code_volumetric_clouds） | 一个实时体积云学习案例。它把云层建成地球周围的球壳，在球壳内采 packed 3D noise 得到密度，再分别对视线散射、太阳可见性、体积光和大气散射做低步数积分，通过 Bayer dither 和 tone mapping 获得可实时… | [doc](../../../deep-generated/shaders/MstBWs-Real_time_PBR_Volumetric_Clouds.md) |
 | #551 Volume raycasting / 基础体积 raycasting 示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个基础体积 raycasting 示例。它用球形衰减叠加 fbm 作为密度场，沿视线积分吸收和发光，并用少量光线采样估计太阳方向透射。 | [doc](../../../deep-generated/shaders/lss3zr-Volume_raycasting.md) |
-| #396 Atmosphere system test / 真实尺度参数的大气散射测试 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个真实尺度参数的大气散射测试。它把地球和大气都建成球体，先求射线穿过大气的区间，再沿视线和太阳方向双重积分 Rayleigh/Mie 密度，得到行星边缘和天空透射色。 | [doc](../../../deep-generated/shaders/XtBXDz-Atmosphere_system_test.md) |
 | #658 Volumetric Raymarching Sample / 多点光体积 raymarch 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_volumetric_raymarch） | 多点光体积 raymarch 教学 shader。它用 SDF 球体和平滑并集定义烟雾体积，用 fbm 扰动密度边界，在 opaque scene 深度前方做 Beer-Lambert 积分，并为每个采样点朝彩色点光二次 marching… | [doc](../../../deep-generated/shaders/tsScDG-Volumetric_Raymarching_Sample.md) |
+| #812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区 | 已深读，建议二次审计（reviewed_visual_and_code_textureless_overcast_clouds） | 一个 textureless overcast volumetric cloud shader。它用内置 simplex/fbm 噪声生成大面积云层密度，在单 pass 中沿视线做 50 步 Beer-Lambert 积分，再和解析天空色… | [doc](../../../deep-generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md) |
 
 本章学习目标：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 31，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 32，二次审计候选 49
 
 高频辅助技术：
 
@@ -785,7 +785,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 深读：[doc](../../../deep-generated/shaders/XtBXDz-Atmosphere_system_test.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、鼠标、Bloom_Glow、法线_阴影_AO、体积渲染、可完整预览、依赖键盘_鼠标交互、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -809,7 +809,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 
 **对照阅读**
 
-#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#532 STARRY NIGHT / 月光星空体积云 shader
+#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#275 The sun, the sky and the clouds / 天空现象混合实验 shader、#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader
 
 **边界与注意**
 

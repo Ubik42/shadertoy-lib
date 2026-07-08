@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 - 当前示例只展示占用体素，没有纹理、AO 或复杂光照。
 - branchless 写法可读性低于传统 if DDA。
 - 性能收益依赖硬件和编译器，实际项目中仍需 profiling。
+
+## 二次复查记录
+
+这条应作为“体素 DDA traversal”与 SDF raymarch 的对照案例。它不使用距离场步进，而是维护当前体素 `mapPos`、每轴穿过一个格子的距离 `deltaDist`、射线步进方向 `rayStep`、以及到下一条 x/y/z 网格边界的距离 `sideDist`。每一步只跨到最近的下一个体素边界，因此适合离散网格世界。
+
+branchless 部分的核心是 `lessThanEqual(sideDist.xyz, min(sideDist.yzx, sideDist.zxy))`。这个 mask 选出当前最小的 side distance，也就是射线下一次撞到的轴向网格面，然后用向量乘法同时更新 `sideDist` 和 `mapPos`。源码注释中有一句把它说成 largest component，这里按实际表达式应理解为最小轴选择。
+
+命中逻辑也值得说明：`getVoxel(mapPos)` 为真时循环 `continue`，没有立即 `break`，相当于命中后冻结 traversal 状态，保留进入该体素前的 axis mask，最后用 mask 给可见面上色。这个写法很短，但教学中最好改写成传统 `break` 版本和 branchless 版本并列，读者更容易理解状态更新顺序。
+
+## 后续复查重点
+
+- 标签建议：voxel raycasting、DDA、branchless mask、离散网格、axis face shading、SDF 对照。
+- 手册中应画出 `sideDist.x/y/z` 哪个最小就跨哪个网格面的示意。
+- 可补充一个传统 if DDA 伪代码，再映射到 mask 写法，降低理解门槛。

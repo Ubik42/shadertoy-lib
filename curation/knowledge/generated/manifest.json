@@ -432,22 +432,22 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 193
+        "count": 194
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 416
+        "count": 417
       },
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 264
+        "count": 265
       },
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 764
+        "count": 766
       },
       {
         "id": "path-tracing",
@@ -472,12 +472,12 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 428
+        "count": 429
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 348
+        "count": 349
       },
       {
         "id": "audio-sound",
@@ -492,7 +492,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 773
+        "count": 774
       },
       {
         "id": "optimization-code-golf",

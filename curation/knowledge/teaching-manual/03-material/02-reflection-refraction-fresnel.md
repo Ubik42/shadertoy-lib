@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 25，二次审计候选 29
+- 整理质量：初次深读 40，二次复查 26，二次审计候选 30
 
 高频辅助技术：
 
@@ -209,7 +209,7 @@ Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A ra
 
 **对照阅读**
 
-#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#290 IcePrimitives / 可调参数的 SDF 冰材质基元展示、#668 Crystal Drops / 多 pass 透明液滴光学 shader
+#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#402 marble / 玻璃弹珠 raymarch shader、#290 IcePrimitives / 可调参数的 SDF 冰材质基元展示
 
 **边界与注意**
 
@@ -701,7 +701,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 
 **对照阅读**
 
-#307 [SH18] The Eye / 程序化眼部特写、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#114 Abstract Glassy Field / 发热玻璃 blob 通道、#936 simple refraction test / SDF 透明折射路径测试
+#307 [SH18] The Eye / 程序化眼部特写、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#402 marble / 玻璃弹珠 raymarch shader、#114 Abstract Glassy Field / 发热玻璃 blob 通道
 
 **边界与注意**
 
@@ -979,7 +979,7 @@ Buffer A 和 Buffer B 都在生成随时间演化的向量/状态场。Buffer A 
 - 深读：[doc](../../../deep-generated/shaders/XsSGDh-marble.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：半透明、次表面散射与有机材质、纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Cubemap、纹理采样、Domain Warping、Hash_随机
 - Pass/Input：pass image 1；input cubemap 2，texture 1；预览 完整可预览
 
@@ -1003,7 +1003,7 @@ Buffer A 和 Buffer B 都在生成随时间演化的向量/状态场。Buffer A 
 
 **对照阅读**
 
-#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#239 prism liquid / 透明棱镜与液滴的 raymarch 小品
+#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例
 
 **边界与注意**
 
@@ -1611,7 +1611,7 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 
 **对照阅读**
 
-#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#663 Cloudy crystal / CC0 云晶体 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例
+#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#663 Cloudy crystal / CC0 云晶体 shader、#402 marble / 玻璃弹珠 raymarch shader
 
 **边界与注意**
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:21:52.840Z",
+  "generated_at": "2026-07-08T04:24:44.456Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -53074,7 +53074,9 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "fractal-folding",
         "volumetric-clouds",
+        "lighting-materials",
         "postprocessing",
         "space-energy",
         "visual-composition"
@@ -53329,8 +53331,10 @@
       "likes": 190,
       "topics": [
         "volumetric-clouds",
+        "water-terrain-nature",
         "space-energy",
-        "interaction-game-ui"
+        "interaction-game-ui",
+        "texture-media"
       ],
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
@@ -53432,9 +53436,9 @@
             "reason": "能量效果 topic"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 7,
-            "reason": "UI/游戏 topic"
+            "chapter": "natural.terrain-landscape",
+            "score": 10,
+            "reason": "自然场景 topic"
           }
         ],
         "manual_reasons": [
@@ -53871,6 +53875,7 @@
         "raymarching-sdf",
         "simulation-fluid",
         "patterns-geometry",
+        "space-energy",
         "interaction-game-ui",
         "visual-composition"
       ],
@@ -53973,9 +53978,9 @@
             "reason": "文本强调性能/短代码"
           },
           {
-            "chapter": "composition.style-illustration",
-            "score": 8,
-            "reason": "构图风格 topic"
+            "chapter": "natural.space-planet-nebula",
+            "score": 12,
+            "reason": "宇宙能量 topic"
           }
         ],
         "manual_reasons": [
@@ -54126,6 +54131,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "volumetric-clouds",
         "lighting-materials",
         "patterns-geometry",
         "texture-media"
@@ -54264,7 +54270,9 @@
         "shader-fundamentals",
         "procedural-noise",
         "volumetric-clouds",
+        "lighting-materials",
         "simulation-fluid",
+        "patterns-geometry",
         "texture-media",
         "visual-composition"
       ],

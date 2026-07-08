@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 - 代码大量篇幅用于绘图 API，真正 tracing 逻辑被包在后半部分，阅读入口较深。
 - 不是高性能渲染写法，更偏解释器/教学风格。
 - 当前截图是默认状态，交互或时间变化下的步进过程还需要录制才能完整说明。
+
+## 二次复查记录
+
+这条应作为“SDF 算法可视化工具”重点收录。前 300 多行不是场景渲染，而是在 GLSL 里实现了一个极简矢量绘图库：`Context` 保存当前变换、source color、线宽、blur、路径距离；`circle`、`rectangle`、`line_to`、`curve_to` 都把当前片元到图形的距离写进 `_stack.shape`；`fill` 和 `stroke` 再根据这个距离做抗锯齿混合。
+
+后半段才是 sphere tracing 教学内容。`map` 合成平面、带挖洞的球和 cone，`paint` 先画距离场填充和等值线，再从左侧 ray origin 向鼠标方向推进。每一步都会画上一段 ray、一个以当前距离为半径的圆，并尝试一次 over-relaxation：如果前探位置的距离没有变小，就额外前进一小段。最终还用 `grad2d` 画出命中附近的梯度箭头。
+
+手册里应把它当成“如何解释算法”的案例，而不是效果案例。它证明很多 shader 知识库条目不必只展示最终画面，也可以展示算法状态：当前点、安全半径、等值线、梯度和失败边界。对于初学者，这类图比直接看 3D raymarch 场景更容易理解为什么 SDF 步长是安全的。
+
+## 后续复查重点
+
+- 标签建议：SDF 可视化、sphere tracing 教学、矢量绘图 DSL、等值线、梯度、over-relaxation。
+- 可在手册中抽出 `map -> distance circle -> t += h` 的流程图。
+- 后续前端若支持动图，可录制鼠标移动时 tracing 圆如何变化。

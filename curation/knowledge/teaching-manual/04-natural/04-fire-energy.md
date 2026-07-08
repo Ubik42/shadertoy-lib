@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：初次深读 39，二次复查 23，二次审计候选 37
+- 整理质量：初次深读 39，二次复查 24，二次审计候选 37
 
 高频辅助技术：
 
@@ -940,7 +940,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#181 Campfire at night / 高完成度的夜间篝火 shader、#136 Hot Shower / 短小的热流冲刷行星 shader、#904 Re-entry / 单 pass 的重返大气体积火球、#271 Flames / 空间反演和体积噪声结合的火焰 shader
+#181 Campfire at night / 高完成度的夜间篝火 shader、#136 Hot Shower / 短小的热流冲刷行星 shader、#394 Torus_Thingy_8 / raymarched 发光 torus/knot 小品、#904 Re-entry / 单 pass 的重返大气体积火球
 
 **边界与注意**
 
@@ -1444,7 +1444,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 - 深读：[doc](../../../deep-generated/shaders/lt2fDz-Torus_Thingy_8.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 案例，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、坐标系统、时间驱动与调色、曲线_线段距离、SDF_Raymarching、Bloom_Glow、体积渲染、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1468,7 +1468,7 @@ vec2(length(p.xy)-R, p.z) 是 torus 类 SDF 的核心截面变换。；对截面
 
 **对照阅读**
 
-#299 Chain Spell / 魔法链环 raymarch 草图、#882 Promethean / 无状态体积火焰/粒子感 shader、#330 Ball Of Fire / 紧凑的程序火球/日冕 shader、#181 Campfire at night / 高完成度的夜间篝火 shader
+#299 Chain Spell / 魔法链环 raymarch 草图、#882 Promethean / 无状态体积火焰/粒子感 shader、#181 Campfire at night / 高完成度的夜间篝火 shader、#136 Hot Shower / 短小的热流冲刷行星 shader
 
 **边界与注意**
 
