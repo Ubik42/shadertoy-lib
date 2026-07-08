@@ -74,6 +74,16 @@ Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景。它把角色建�
 - 材质依赖三张纹理输入；本地渲染要确保资源完整。
 - 单 pass 高耦合，拆成教学材料时应按 geometry、terrain、filtering、lighting 分段讲。
 
+## 二次复查记录
+
+Arlo 是“复杂 SDF 角色场景”的高价值案例，应该放在教学书的高级章节。它不是靠一个巧妙公式生成图案，而是把角色建模、地形、天空、纹理过滤、阴影和调色全部压进单个 Image pass。学习者不应先复制代码，而应先学它的分层组织方式。
+
+角色建模可以拆成几个模块：身体是多个 ellipsoid 的平滑组合，四肢由 segment/ellipsoid/paw/nail 组成，尾巴和脖子用 Bezier tube，头部先通过 `headTransform` 进入局部坐标再构建嘴、眉、眼窝、鼻孔和眼球。`leg` 函数尤其适合教学，因为它展示了一个肢体如何由上肢、下肢、膝盖、脚掌、脚趾和指甲多个 SDF 小件组合成有角色感的结构。
+
+渲染链路上，`raycast` 先用 Arlo 的 bounding sphere 避免无意义地评估复杂角色 SDF；阴影使用 `mapArloSimple` 的简化版本降低成本；地形由 height field 和纹理输入构建。最值得单独成章的是 ray differentials：`render` 计算相邻屏幕射线，`shade` 把命中点差分 `dposdx/dposdy` 传入 `textureGrad` 和 tri-planar `texcube`，让 raymarched 物体上的贴图过滤不至于在边缘和远处严重闪烁。
+
+材质也不是单一 cartoon diffuse。皮肤有腹部、鼻子、背部斑纹、纹理扰动和近似 SSS；眼睛有独立材质和高光；地形有石头/草地混合；整体光照包含太阳、天空 dome、地面 bounce、背光、AO、软阴影和雾。它的独特亮点是“用 SDF 做到接近完整角色镜头”，但也正因为如此，高耦合和许可限制都很强。教学书中应强调机制提炼，不把它当模板工程。
+
 ## 后续复查重点
 
 - 在 UI/检索结果中保留 restricted 标记，AI 调用时只总结机制，不生成可复制源码。

@@ -5,27 +5,27 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 348,
+    "queued_count": 341,
     "p0": 0,
     "p1": 57,
-    "p2": 291
+    "p2": 284
   },
   "counts_by_category": {
-    "second-pass-reviewed": 274,
-    "complex-technique": 252,
+    "second-pass-reviewed": 275,
+    "complex-technique": 245,
     "top-200-audit": 200,
-    "multi-pass-feedback": 175,
-    "preview-capability-gap": 114,
-    "media-runtime-audit": 108,
+    "multi-pass-feedback": 173,
+    "preview-capability-gap": 112,
+    "media-runtime-audit": 107,
     "missing-media": 65,
-    "interaction-audit": 60,
+    "interaction-audit": 58,
     "preview-or-render-issue": 25,
-    "rights-risk-review": 23
+    "rights-risk-review": 20
   },
   "counts_by_priority": {
     "P0": 0,
     "P1": 57,
-    "P2": 291
+    "P2": 284
   },
   "queue": [
     {
@@ -5385,94 +5385,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "XlX3Rj",
-      "name": "Circuits",
-      "zh_subtitle": "短小的 2D 分形线路 shader",
-      "author": "Kali",
-      "likes": 264,
-      "sequence": 200,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "media-runtime-audit",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 200).",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XlX3Rj",
-      "document_path": "curation/deep-generated/shaders/XlX3Rj-Circuits.md",
-      "local_folder": "assets/love-top-1000/000264-XlX3Rj-Circuits",
-      "render_sample": "artifacts/render-samples/XlX3Rj-Circuits.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "fractal-folding",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "music": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XsfXW8",
-      "name": "textured ellipsoids",
-      "zh_subtitle": "当前截图是渐变天空中的一团柔软灰白椭球云状物",
-      "author": "FabriceNeyret2",
-      "likes": 239,
-      "sequence": 245,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XsfXW8",
-      "document_path": "curation/deep-generated/shaders/XsfXW8-textured_ellipsoids.md",
-      "local_folder": "assets/love-top-1000/000239-XsfXW8-textured_ellipsoids",
-      "render_sample": "artifacts/render-samples/XsfXW8-textured_ellipsoids.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "space-energy",
-        "interaction-game-ui"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "Wt2BR1",
       "name": "Emergence of life",
       "zh_subtitle": "粒子-流体-黏菌混合的多 buffer 生命涌现模拟",
@@ -5649,46 +5561,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "ltjGDd",
-      "name": "Shiny sphere lights",
-      "zh_subtitle": "解析几何灯光 demo",
-      "author": "shaderology",
-      "likes": 184,
-      "sequence": 430,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ltjGDd",
-      "document_path": "curation/deep-generated/shaders/ltjGDd-Shiny_sphere_lights.md",
-      "local_folder": "assets/love-top-1000/000184-ltjGDd-Shiny_sphere_lights",
-      "render_sample": "artifacts/render-samples/ltjGDd-Shiny_sphere_lights.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "audio-sound"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "Mstczn",
       "name": "Satin Flow",
       "zh_subtitle": "多 buffer 曲率驱动流动纹理",
@@ -5742,54 +5614,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "ld3GWS",
-      "name": "Magic Particles Multi-Pass",
-      "zh_subtitle": "feedback motion blur 的魔法粒子 shader",
-      "author": "TambakoJaguar",
-      "likes": 157,
-      "sequence": 573,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ld3GWS",
-      "document_path": "curation/deep-generated/shaders/ld3GWS-Magic_Particles_Multi-Pass.md",
-      "local_folder": "assets/love-top-1000/000157-ld3GWS-Magic_Particles_Multi-Pass",
-      "render_sample": "artifacts/render-samples/ld3GWS-Magic_Particles_Multi-Pass.png",
-      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "wdBGWD",
@@ -5963,55 +5787,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "XsfGWj",
-      "name": "Realistic Eye",
-      "zh_subtitle": "眼球材质 R&D shader",
-      "author": "TekF",
-      "likes": 150,
-      "sequence": 627,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XsfGWj",
-      "document_path": "curation/deep-generated/shaders/XsfGWj-Realistic_Eye.md",
-      "local_folder": "assets/love-top-1000/000150-XsfGWj-Realistic_Eye",
-      "render_sample": "artifacts/render-samples/XsfGWj-Realistic_Eye.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "MsdGz2",
@@ -6301,100 +6076,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "NddGzH",
-      "name": "UV Mapping Truchet Tiles",
-      "zh_subtitle": "重点研究 Truchet 管段 UV mapping 的 ra...",
-      "author": "byt3_m3chanic",
-      "likes": 128,
-      "sequence": 834,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "complex-technique",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/NddGzH",
-      "document_path": "curation/deep-generated/shaders/NddGzH-UV_Mapping_Truchet_Tiles.md",
-      "local_folder": "assets/love-top-1000/000128-NddGzH-UV_Mapping_Truchet_Tiles",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_uv_truchet_tiles_restricted",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4dtGWM",
-      "name": "Arlo",
-      "zh_subtitle": "Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景",
-      "author": "iq",
-      "likes": 126,
-      "sequence": 848,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "complex-technique",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dtGWM",
-      "document_path": "curation/deep-generated/shaders/4dtGWM-Arlo.md",
-      "local_folder": "assets/love-top-1000/000126-4dtGWM-Arlo",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_restricted",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "dscfRf",
@@ -7474,50 +7155,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "ss3SD8",
-      "name": "20210930_CLUB-CAVE-09",
-      "zh_subtitle": "现场 live-coded 的反馈路径追踪洞穴",
-      "author": "0b5vr",
-      "likes": 212,
-      "sequence": 328,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ss3SD8",
-      "document_path": "curation/deep-generated/shaders/ss3SD8-20210930_CLUB-CAVE-09.md",
-      "local_folder": "assets/love-top-1000/000212-ss3SD8-20210930_CLUB-CAVE-09",
-      "render_sample": "artifacts/render-samples/ss3SD8-20210930_CLUB-CAVE-09.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "lX2GzD",
@@ -15504,6 +15141,53 @@
         "patterns-geometry",
         "audio-sound",
         "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "music": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XlX3Rj",
+      "name": "Circuits",
+      "zh_subtitle": "短小的 2D 分形线路 shader",
+      "author": "Kali",
+      "likes": 264,
+      "sequence": 200,
+      "priority": "P2",
+      "score": 6,
+      "categories": [
+        "media-runtime-audit",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 200).",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XlX3Rj",
+      "document_path": "curation/deep-generated/shaders/XlX3Rj-Circuits.md",
+      "local_folder": "assets/love-top-1000/000264-XlX3Rj-Circuits",
+      "render_sample": "artifacts/render-samples/XlX3Rj-Circuits.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
       ],
       "pass_types": {
         "image": 1

@@ -57,11 +57,11 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #815 Stormy Torus [527] / code golf 风格的体积环面风暴样本 | 已深读，建议二次审计（reviewed_visual_and_code_stormy_torus_golf_cc_by_nc_sa） | 一个 code golf 风格的体积环面风暴样本。它适合学习如何用极少变量把 torus 距离、湍流扰动、体积累积和色相变化压在一个 march 循环里。 | [doc](../../../deep-generated/shaders/tcccRl-Stormy_Torus_527_.md) |
-| #328 20210930_CLUB-CAVE-09 / 现场 live-coded 的反馈路径追踪洞穴 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个现场 live-coded 的反馈路径追踪洞穴。它用盒体相交和递归式空间切分生成块状隧道，再用红白发光材质、随机反射和上一帧反馈累积，形成噪点丰富的俱乐部视觉场景。 | [doc](../../../deep-generated/shaders/ss3SD8-20210930_CLUB-CAVE-09.md) |
 | #380 [TWITCH] Mandelbox Sweeper / Twitch live coding 产物的 Mandelbo... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 Twitch live coding 产物的 Mandelbox 分形飞行 shader。它用压缩的 raymarch/距离场函数生成黑蓝色管廊和金色分形核心，再通过发光、雾和后处理制造高速穿梭的 demoscene 视觉。 | [doc](../../../deep-generated/shaders/3lyXDm-_TWITCH_Mandelbox_Sweeper.md) |
 | #419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 live coding 风格的发光纤维 raycasting shader。它把空间中的许多局部平面当作纤维截面，沿时间函数弯曲纤维曲线，并用多次时间/焦距采样制造运动模糊和景深，最终得到灰阶发光丝束。 | [doc](../../../deep-generated/shaders/md2GWW-_In_rcia_2022_Glowing_Fibers.md) |
 | #529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 399 字符 Matrix 隧道。它把 3D 空间折叠成推进中的离散字符网格，用纹理 alpha 作为字形遮罩，再沿射线累积绿色发光字符。 | [doc](../../../deep-generated/shaders/cl3XRX-Enter_The_Matrix_399_chars_.md) |
 | #792 Aurora [399 chars] / 极短 volumetric godray 参考 | 已深读，建议二次审计（reviewed_visual_and_code_aurora_blue_noise_cc_by_nc_sa） | 一个极短 volumetric godray 参考。它用少量 raymarch 步进、blue noise 抖动和相位色彩函数，快速制造彩色棱镜极光。 | [doc](../../../deep-generated/shaders/M3dSzs-Aurora_399_chars_.md) |
+| #902 Microraymarcher (156 chars) / code-golf 版微型 raymarcher | 已深读，建议二次审计（reviewed_visual_and_code_micro_raymarch_codegolf_deep） | 一个 code-golf 版微型 raymarcher。它只使用 mainImage 的两个输入输出变量：p 同时充当颜色、位置和迭代状态，f.x 同时充当屏幕坐标和循环次数。空间函数由三角函数组合构成，循环中不断对状态做收缩和乘法调制，… | [doc](../../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) |
 
 本章学习目标：学习短代码、高性价比近似、循环预算和视觉错觉。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：初次深读 37，二次复查 15，二次审计候选 28
+- 整理质量：初次深读 37，二次复查 16，二次审计候选 28
 
 高频辅助技术：
 
@@ -653,7 +653,7 @@ demo shader 可用绝对时间戳控制结构变化，接近音乐时间线思�
 - 深读：[doc](../../../deep-generated/shaders/ss3SD8-20210930_CLUB-CAVE-09.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：4 / 案例，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、多 Pass 管线、反馈 Buffer 与时间累积、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、路径追踪、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -677,7 +677,7 @@ Live coding 场景可以牺牲可读性，优先用短函数和反馈累积快�
 
 **对照阅读**
 
-#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader
+#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...
 
 **边界与注意**
 

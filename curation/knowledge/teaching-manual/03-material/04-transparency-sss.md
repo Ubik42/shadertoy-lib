@@ -36,7 +36,7 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #900 subsurface lighting model / SSS 近似材质测试 shader | 已深读，建议二次审计（reviewed_visual_and_code_subsurface_lighting_model） | 一个 SSS 近似材质测试 shader。它用 10 个解析球体对比皮肤和叶片材质，通过 Lambert、preintegrated-style SSS、GGX 高光和 Schlick Fresnel 展示不同 subsurface 半径… | [doc](../../../deep-generated/shaders/dltGWl-subsurface_lighting_model.md) |
-| #627 Realistic Eye / 眼球材质 R&D shader | 已深读，建议二次审计（reviewed_visual_and_code） | Realistic Eye 是一个眼球材质 R&D shader。它用 raymarch 生成角膜鼓包和眼球轮廓，程序化构造虹膜、瞳孔、巩膜血丝、折射、反射、Fresnel、眼睑遮蔽和近似次表面散射。适合学习复杂有机材质如何在单 pass… | [doc](../../../deep-generated/shaders/XsfGWj-Realistic_Eye.md) |
+| #627 Realistic Eye / 眼球材质 R&D shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | Realistic Eye 是一个眼球材质 R&D shader。它用 raymarch 生成角膜鼓包和眼球轮廓，程序化构造虹膜、瞳孔、巩膜血丝、折射、反射、Fresnel、眼睑遮蔽和近似次表面散射。适合学习复杂有机材质如何在单 pass… | [doc](../../../deep-generated/shaders/XsfGWj-Realistic_Eye.md) |
 | #877 Wax (fake subsurface) / SDF 蜡质材质演示 | 已深读，已有二次复查记录（reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa） | Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance field 组合物体，通过距离场 AO、反射遮蔽、Fresnel、镜头光晕和沿光方向的 thickness 近似制造假次表面散射。适合作… | [doc](../../../deep-generated/shaders/lslXRj-Wax_fake_subsurface_.md) |
 | #615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3） | 胎儿羊膜 SDF 有机体 shader。它用软并集胶囊和球体搭出胎儿、四肢、五官和脐带，再用球形边界、折射式射线弯曲、AO、Fresnel 和简化次表面散射塑造子宫中的半透明红光。适合学习复杂 SDF 角色拆件、包围体优化和廉价 SSS。 | [doc](../../../deep-generated/shaders/lldyWn-_SH18_BabyToy.md) |
 | #15 Snail / 高度完整的程序化微距自然场景 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个高度完整的程序化微距自然场景。它用 SDF 构造蜗牛身体、壳、触角、叶片和水滴，并把不透明材质、透明水滴、SSS、软阴影、纹理细节和背景虚化组合成摄影感画面。适合学习复杂有机体建模、透明/不透明分层和微距构图。 | [doc](../../../deep-generated/shaders/ld3Gz2-Snail.md) |
@@ -57,11 +57,11 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #900 subsurface lighting model / SSS 近似材质测试 shader | 已深读，建议二次审计（reviewed_visual_and_code_subsurface_lighting_model） | 一个 SSS 近似材质测试 shader。它用 10 个解析球体对比皮肤和叶片材质，通过 Lambert、preintegrated-style SSS、GGX 高光和 Schlick Fresnel 展示不同 subsurface 半径… | [doc](../../../deep-generated/shaders/dltGWl-subsurface_lighting_model.md) |
-| #627 Realistic Eye / 眼球材质 R&D shader | 已深读，建议二次审计（reviewed_visual_and_code） | Realistic Eye 是一个眼球材质 R&D shader。它用 raymarch 生成角膜鼓包和眼球轮廓，程序化构造虹膜、瞳孔、巩膜血丝、折射、反射、Fresnel、眼睑遮蔽和近似次表面散射。适合学习复杂有机材质如何在单 pass… | [doc](../../../deep-generated/shaders/XsfGWj-Realistic_Eye.md) |
 | #752 Transparent Lattice / 透明晶格体积累积 shader | 已深读，建议二次审计（reviewed_visual_and_code_transparent_lattice） | 一个透明晶格体积累积 shader。它用重复 SDF 生成方管 lattice，但渲染时不只取最近命中，而是在沿 ray 靠近表面的多个层次上累积点光、Fresnel 和高光，形成玻璃迷宫般的半透明厚度。 | [doc](../../../deep-generated/shaders/Xd3SDs-Transparent_Lattice.md) |
 | #425 enlightened dark cloud / 解析薄层散射实验 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个解析薄层散射实验。它用噪声扰动的球体近似云/烟的表面，用闭式公式估计薄层内的光透射，再把结果混合到天空色中，用来观察不同光照方向下的半透明云层亮边与暗部。 | [doc](../../../deep-generated/shaders/4slGWM-enlightened_dark_cloud.md) |
 | #251 Sea Creature / 递归 SDF 海洋生物 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个递归 SDF 海洋生物 shader。它通过重复旋转、镜像、缩放和 smooth min 生成触手/鞭毛状有机体，并在包围球内做半透明体积累积、AO 与次表面散射，得到柔软的红白浮游生物画面。 | [doc](../../../deep-generated/shaders/csB3zy-Sea_Creature.md) |
 | #355 Biomine / gyroid 驱动的有机矿洞 raymarch | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 gyroid 驱动的有机矿洞 raymarch。它用同一个周期曲面同时生成隧道墙和内部生物管，再用函数式细胞纹理、bump、假反射/折射和厚度采样表现红色湿润、半透明、矿物与生物混合的异星地下空间。 | [doc](../../../deep-generated/shaders/4lyGzR-Biomine.md) |
+| #309 Transparent Cube Field / 低成本透明立方体体积场 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个低成本透明立方体体积场。shader 在重复空间生成带轻微随机偏移的圆角立方体，raymarch 时不只找最近命中，而是在靠近表面时持续累积颜色和雾化，从而得到穿透多个透明方块的效果。 | [doc](../../../deep-generated/shaders/ll2SRy-Transparent_Cube_Field.md) |
 
 本章学习目标：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。
 
@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：核心 6，教程 3，进阶 3，参考 2，案例 1，封顶 1
 - 预览能力：完整可预览 11，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 16，二次复查 8，二次审计候选 15
+- 整理质量：初次深读 16，二次复查 9，二次审计候选 15
 
 高频辅助技术：
 
@@ -173,7 +173,7 @@
 - 深读：[doc](../../../deep-generated/shaders/XsfGWj-Realistic_Eye.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、Shader 内应用、小游戏、GUI 与文字系统、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、键盘、鼠标、纹理采样
 - Pass/Input：pass image 1；input keyboard 1，texture 1；预览 视觉可预览
 

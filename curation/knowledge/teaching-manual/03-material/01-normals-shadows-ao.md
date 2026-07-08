@@ -58,7 +58,6 @@
 | #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo | 已深读，建议二次审计（reviewed_visual_and_code_analytic_2d_lighting） | 一个 2D 解析直接光照和软阴影 demo。它把所有线段端点按角度排序，对每个角区间判断首个遮挡/发光线段，再解析积分天空光和 area line light，Buffer A 让线段端点可拖动。 | [doc](../../../deep-generated/shaders/dlcXR4-Analytic_Direct_Lighting.md) |
 | #620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景 | 已深读，建议二次审计（reviewed_visual_and_code） | Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析球体/盒体求交、程序化 emissive 方格、多跳粗糙反射和 temporal accumulation 生成彩色全局光照，再用深度场景深和硬件 blo… | [doc](../../../deep-generated/shaders/DstcWn-Raytraced_Rolling_Ball.md) |
 | #407 More spheres / 简单但完整的彩球 path tracer | 已深读，建议二次审计（reviewed_visual_and_code） | 一个简单但完整的彩球 path tracer。它用解析球/平面求交生成大量随机球体，结合 DOF、motion blur、余弦半球采样和多次反弹，展示 path tracing 基础效果。 | [doc](../../../deep-generated/shaders/lsX3DH-More_spheres.md) |
-| #430 Shiny sphere lights / 解析几何灯光 demo | 已深读，建议二次审计（reviewed_visual_and_code） | 一个解析几何灯光 demo。它用 27 个球构成阵列，每秒选一个球作为发光球，结合解析相交、面积阴影、环境遮蔽和一次反射，展示球面光源在简单几何场景中的柔和阴影与高光。 | [doc](../../../deep-generated/shaders/ltjGDd-Shiny_sphere_lights.md) |
 
 本章学习目标：掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。
 
@@ -68,7 +67,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 5，核心 4
 - 预览能力：完整可预览 14，视觉可预览 1
-- 整理质量：初次深读 15，二次复查 8，二次审计候选 11
+- 整理质量：初次深读 15，二次复查 9，二次审计候选 11
 
 高频辅助技术：
 
@@ -589,7 +588,7 @@ Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析
 - 深读：[doc](../../../deep-generated/shaders/ltjGDd-Shiny_sphere_lights.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、音频、鼠标、键盘与交互控制、解析几何求交、SDF_Raymarching、Sound Pass 合成声音、Value_Perlin_Simplex 噪声、法线_阴影_AO、路径追踪
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 

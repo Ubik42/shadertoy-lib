@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T02:57:12.905Z",
+  "generated_at": "2026-07-08T03:02:32.985Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -26996,6 +26996,7 @@
       "likes": 264,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "fractal-folding",
         "patterns-geometry",
         "audio-sound",
@@ -32950,8 +32951,12 @@
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "simulation-fluid",
         "space-energy",
-        "interaction-game-ui"
+        "interaction-game-ui",
+        "texture-media"
       ],
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
@@ -44072,6 +44077,8 @@
       "document_path": "curation/deep-generated/shaders/ss3SD8-20210930_CLUB-CAVE-09.md",
       "likes": 212,
       "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
         "lighting-materials",
         "path-tracing",
         "multi-pass-feedback",
@@ -44157,6 +44164,11 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
           },
@@ -44179,11 +44191,6 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 18,
             "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
           }
         ],
         "manual_reasons": [
@@ -112761,6 +112768,7 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "fractal-folding",
         "volumetric-clouds",
         "lighting-materials",
@@ -114644,6 +114652,7 @@
       "document_path": "curation/deep-generated/shaders/4dtGWM-Arlo.md",
       "likes": 126,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
@@ -114731,19 +114740,9 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
             "chapter": "foundation.shaping-2d",
@@ -114761,14 +114760,24 @@
             "reason": "文本强调 2D/形状"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
             "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
+            "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
           }
         ],
         "manual_reasons": [

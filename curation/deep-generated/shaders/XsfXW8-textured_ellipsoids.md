@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码包含 IQ 噪声片段，标注 CC BY-NC-SA 3.0。
 - 这是假体积，不会产生真实多重散射或复杂遮挡。
 - 当前截图只展示默认合成模式，未验证键盘切换模式。
+
+## 二次复查记录
+
+从教学角度看，textured ellipsoids 是“半透明材质近似”的非常清晰样本。它的目标不是做一个真正的体积云 raymarch，而是复现 Gardner textured ellipsoids 的思路：用解析椭球交点拿到射线穿过对象的厚度，再用厚度、轮廓角度和噪声组合出类似云团、烟雾或凝胶的透明体。
+
+`intersect_ellipsoid` 的价值在于它一次返回了三个教学变量：表面命中点 `P`、表面法线 `N`、穿透厚度 `l`。真实体积渲染通常需要沿射线多次采样并积分密度；这里直接把 `l` 当成“在物体内部走了多长”，用它估计吸收。这样虽然物理不完整，但实现短、稳定、容易解释。
+
+材质拆分也很适合教学。`As = pow(ks * nd, ps)` 处理 silhouette：视线越贴着表面，轮廓越像云边一样显现。`Ai = 1 - pow(.7, pi * l)` 处理 interior：射线穿得越厚，内部越不透明。作者还分别在表面点和椭球中点采 fbm，让外边缘噪声与内部纹理不是同一层东西。空格键的分屏/切换模式也说明这不是只追求最终画面，而是一个算法说明型 shader。
+
+这条最适合教“便宜的假体积如何成立”。它的独特点不是效果最炫，而是把半透明对象拆成 silhouette opacity、interior opacity、noise perturbation 三个可调旋钮。学习者理解后，可以把椭球换成胶囊、云朵 impostor、烟团粒子或 stylized VFX billboard。
+
+## 后续复查重点
+
+- 教学书中应归入“透明/半透明近似”而不是“真实体积渲染”。
+- 可补一个对比小节：textured ellipsoid、shell rendering、raymarched volume 三者成本与可信度差异。
+- 后续本地预览应验证空格键切换的 interior/silhouette 分离显示。

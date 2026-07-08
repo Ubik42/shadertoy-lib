@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T02:57:12.195Z",
+  "generated_at": "2026-07-08T03:02:32.196Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -18059,6 +18059,7 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "fractal-folding",
           "patterns-geometry",
           "audio-sound",
@@ -21694,15 +21695,20 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "noise|simplex|perlin|value noise|噪声",
-          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials",
+          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
         "topics": [
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
+          "lighting-materials",
+          "postprocessing",
+          "simulation-fluid",
           "space-energy",
-          "interaction-game-ui"
+          "interaction-game-ui",
+          "texture-media"
         ],
         "shadertoy_tags": [
           "cloud",
@@ -28956,9 +28962,12 @@
           "input:texture",
           "topic:texture-media",
           "hash|random|rand (|随机",
+          "topic:procedural-noise",
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
+          "raymarching-sdf",
+          "procedural-noise",
           "lighting-materials",
           "path-tracing",
           "multi-pass-feedback",
@@ -73729,6 +73738,7 @@
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
           "fractal-folding",
           "volumetric-clouds",
           "lighting-materials",
@@ -74922,6 +74932,7 @@
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",

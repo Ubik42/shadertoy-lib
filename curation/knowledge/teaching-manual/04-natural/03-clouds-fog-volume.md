@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 23，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 24，二次审计候选 49
 
 高频辅助技术：
 
@@ -847,7 +847,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 
 **对照阅读**
 
-#807 Equi-Angular Sampling / 参与介质重要性采样教学 shader、#243 attic / 阁楼体积光场景 shader、#707 Real time PBR Volumetric Clouds / 实时体积云学习案例、#889 Sky001 / 单 pass 体积云入门 shader
+#807 Equi-Angular Sampling / 参与介质重要性采样教学 shader、#243 attic / 阁楼体积光场景 shader、#707 Real time PBR Volumetric Clouds / 实时体积云学习案例、#245 textured ellipsoids / 当前截图是渐变天空中的一团柔软灰白椭球云状物
 
 **边界与注意**
 
@@ -1467,7 +1467,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 - 深读：[doc](../../../deep-generated/shaders/XsfXW8-textured_ellipsoids.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 教程，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：半透明、次表面散射与有机材质、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、键盘、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input keyboard 1；预览 视觉可预览
 
@@ -1491,7 +1491,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 
 **对照阅读**
 
-#796 hypertexture - trabeculum 2 / 纯程序 hypertexture 体积 shader、#243 attic / 阁楼体积光场景 shader、#889 Sky001 / 单 pass 体积云入门 shader、#4 Protean clouds / 完全程序化的三维体积云/星云 shader
+#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#796 hypertexture - trabeculum 2 / 纯程序 hypertexture 体积 shader、#889 Sky001 / 单 pass 体积云入门 shader、#633 Single Scattering / 均匀介质单次散射教学 shader
 
 **边界与注意**
 

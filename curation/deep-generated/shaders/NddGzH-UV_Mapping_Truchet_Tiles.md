@@ -49,6 +49,16 @@ Pass 结构如下：
 - 源码大量依赖全局变量承载命中状态，可读性不如显式结构体。
 - `^^` 写法依赖 GLSL 布尔异或语义，本地编译链需要确认兼容。
 
+## 二次复查记录
+
+UV Mapping Truchet Tiles 是“在 SDF 曲面上建立稳定局部 UV”的核心案例。很多 raymarch shader 命中后只根据法线、位置或噪声上色，这条的重点更进一步：它先用 SDF 生成重复 Truchet 管道，再从命中点反推出曲面自己的二维坐标，让复杂图案真正贴在管子表面。
+
+`map` 里有两个互相错位/旋转的 repeated domain。每个格子里用两个 torus SDF 组成 Truchet arc，并通过 hash、checker 和方向翻转制造变化。更重要的是，`map` 在返回距离的同时保存 `hit`、`sid`、`sdir`、`chx` 等命中状态。这个全局变量写法不够工程化，但在 Shadertoy 中很常见，因为材质阶段需要知道“刚才到底命中了哪个局部 tile、哪个方向的 arc”。
+
+`render` 命中后，先根据局部点比较 `hp - hlf` 和 `hp + hlf`，判断它更接近哪一个 arc center；再用 `atan(g3.y, g3.x)` 得到管截面角，用 `atan(hp.z, length(g3.yx) - hlf)` 得到沿 Truchet 弧线方向的角。两个角组成 `uv`，后面的圆点、齿轮、棋盘和 hue pattern 才能稳定地跟着管面走。这里的难点不是 raymarch，而是“曲线管道的局部参数化”。
+
+教学上它特别适合放在“从世界坐标噪声到表面 UV”的进阶节点：世界坐标纹理会在弯曲表面上显得漂浮或切割，而局部 UV 能让图案真正属于表面。它还加入 inversion 和二次反射，使空间结构更复杂，但主线仍是 SDF hit metadata -> local arc frame -> UV -> procedural pattern。
+
 ## 后续复查重点
 
 - 将该条纳入“procedural UV mapping on SDF surfaces”学习路径。
