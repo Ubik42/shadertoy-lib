@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T09:34:31.161Z",
+  "generated_at": "2026-07-08T09:43:28.577Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 120,
-      "visual.abstract-pattern.fractal": 34,
-      "visual.abstract-pattern.geometry-array": 46,
+      "visual.abstract-pattern": 118,
+      "visual.abstract-pattern.fractal": 32,
+      "visual.abstract-pattern.geometry-array": 47,
       "visual.abstract-pattern.glow-neon-abstract": 4,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
       "visual.abstract-pattern.noise-texture": 9,
-      "visual.abstract-pattern.tiling-voronoi": 22,
+      "visual.abstract-pattern.tiling-voronoi": 21,
       "visual.cosmic-sci-fi": 106,
       "visual.cosmic-sci-fi.black-hole-gravity": 4,
       "visual.cosmic-sci-fi.energy-laser-plasma": 33,
       "visual.cosmic-sci-fi.nebula": 41,
       "visual.cosmic-sci-fi.planet-moon": 4,
       "visual.cosmic-sci-fi.stars-galaxy": 24,
-      "visual.material-object": 215,
+      "visual.material-object": 212,
       "visual.material-object.architecture-city-interior": 86,
       "visual.material-object.glass-crystal-gem": 55,
-      "visual.material-object.liquid-slime-gel": 9,
+      "visual.material-object.liquid-slime-gel": 6,
       "visual.material-object.mechanical-device": 27,
       "visual.material-object.metal-pbr": 22,
       "visual.material-object.wax-skin-sss": 16,
-      "visual.nature": 145,
-      "visual.nature.sky-atmosphere": 70,
+      "visual.nature": 156,
+      "visual.nature.sky-atmosphere": 64,
       "visual.nature.sky-atmosphere.aurora": 5,
-      "visual.nature.sky-atmosphere.cloud-sea": 53,
+      "visual.nature.sky-atmosphere.cloud-sea": 47,
       "visual.nature.sky-atmosphere.fog-mist": 10,
       "visual.nature.sky-atmosphere.sunset": 2,
       "visual.nature.terrain": 10,
@@ -41,29 +41,29 @@
       "visual.nature.vegetation.forest": 1,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 62,
-      "visual.nature.water.ocean-sea": 57,
-      "visual.nature.water.river-lake": 5,
-      "visual.organic-character": 125,
+      "visual.nature.water": 79,
+      "visual.nature.water.ocean-sea": 54,
+      "visual.nature.water.river-lake": 25,
+      "visual.organic-character": 124,
       "visual.organic-character.cell-biological": 85,
-      "visual.organic-character.creature-animal": 9,
+      "visual.organic-character.creature-animal": 8,
       "visual.organic-character.human-face": 11,
       "visual.organic-character.skeleton-motion": 20,
-      "visual.postprocess-media": 90,
+      "visual.postprocess-media": 87,
       "visual.postprocess-media.bloom-glow": 10,
-      "visual.postprocess-media.blur-dof-bokeh": 36,
+      "visual.postprocess-media.blur-dof-bokeh": 34,
       "visual.postprocess-media.color-tonemapping": 7,
       "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 15,
-      "visual.postprocess-media.watercolor-sketch-stylization": 14,
-      "visual.ui-game-education": 199,
+      "visual.postprocess-media.watercolor-sketch-stylization": 13,
+      "visual.ui-game-education": 197,
       "visual.ui-game-education.font-text": 31,
-      "visual.ui-game-education.game": 10,
+      "visual.ui-game-education.game": 8,
       "visual.ui-game-education.icon-interface": 7,
       "visual.ui-game-education.tutorial-reference": 151
     },
     "all_paths": {
-      "technique": 9816,
+      "technique": 9810,
       "technique.geometry": 1335,
       "technique.geometry.analytic-intersection": 167,
       "technique.geometry.curve-segment": 178,
@@ -76,10 +76,10 @@
       "technique.media-input.keyboard": 95,
       "technique.media-input.mic-webcam": 59,
       "technique.media-input.mouse": 275,
-      "technique.media-input.music-fft": 64,
+      "technique.media-input.music-fft": 63,
       "technique.media-input.sound-pass": 53,
       "technique.media-input.texture-sampling": 426,
-      "technique.media-input.video": 99,
+      "technique.media-input.video": 100,
       "technique.postprocess": 986,
       "technique.postprocess.antialiasing": 189,
       "technique.postprocess.bloom-glow": 219,
@@ -87,63 +87,62 @@
       "technique.postprocess.chromatic-rgb-shift": 64,
       "technique.postprocess.crt-glitch-scanline": 39,
       "technique.postprocess.tonemapping": 243,
-      "technique.procedural-signal": 1482,
+      "technique.procedural-signal": 1484,
       "technique.procedural-signal.domain-warp": 50,
       "technique.procedural-signal.fbm": 208,
       "technique.procedural-signal.fractal-folding": 205,
-      "technique.procedural-signal.hash-random": 396,
-      "technique.procedural-signal.noise": 552,
+      "technique.procedural-signal.hash-random": 397,
+      "technique.procedural-signal.noise": 553,
       "technique.procedural-signal.voronoi-cellular": 71,
-      "technique.rendering-material": 1661,
-      "technique.rendering-material.normal-shadow-ao": 593,
-      "technique.rendering-material.path-tracing": 89,
+      "technique.rendering-material": 1657,
+      "technique.rendering-material.normal-shadow-ao": 594,
+      "technique.rendering-material.path-tracing": 87,
       "technique.rendering-material.pbr-brdf": 81,
       "technique.rendering-material.reflection-refraction-fresnel": 383,
       "technique.rendering-material.subsurface-scattering": 63,
-      "technique.rendering-material.volumetric-rendering": 452,
-      "technique.runtime": 2209,
-      "technique.runtime.audio-dependent": 105,
-      "technique.runtime.complete-preview": 849,
+      "technique.rendering-material.volumetric-rendering": 449,
+      "technique.runtime": 2207,
+      "technique.runtime.audio-dependent": 104,
+      "technique.runtime.complete-preview": 914,
       "technique.runtime.external-media": 517,
       "technique.runtime.keyboard-mouse": 322,
-      "technique.runtime.missing-media": 76,
       "technique.runtime.permission-input": 1,
       "technique.runtime.preview-issue": 48,
-      "technique.runtime.visual-only": 75,
-      "technique.runtime.volume-resource": 216,
-      "technique.state-simulation": 971,
+      "technique.runtime.visual-only": 86,
+      "technique.runtime.volume-resource": 215,
+      "technique.state-simulation": 969,
       "technique.state-simulation.cellular-automata": 6,
       "technique.state-simulation.feedback-buffer": 280,
-      "technique.state-simulation.fluid": 136,
+      "technique.state-simulation.fluid": 135,
       "technique.state-simulation.multi-pass": 302,
-      "technique.state-simulation.particles": 126,
+      "technique.state-simulation.particles": 125,
       "technique.state-simulation.reaction-diffusion": 13,
       "technique.state-simulation.temporal-accumulation": 108,
       "visual": 1000,
-      "visual.abstract-pattern": 120,
-      "visual.abstract-pattern.fractal": 34,
-      "visual.abstract-pattern.geometry-array": 46,
+      "visual.abstract-pattern": 118,
+      "visual.abstract-pattern.fractal": 32,
+      "visual.abstract-pattern.geometry-array": 47,
       "visual.abstract-pattern.glow-neon-abstract": 4,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
       "visual.abstract-pattern.noise-texture": 9,
-      "visual.abstract-pattern.tiling-voronoi": 22,
+      "visual.abstract-pattern.tiling-voronoi": 21,
       "visual.cosmic-sci-fi": 106,
       "visual.cosmic-sci-fi.black-hole-gravity": 4,
       "visual.cosmic-sci-fi.energy-laser-plasma": 33,
       "visual.cosmic-sci-fi.nebula": 41,
       "visual.cosmic-sci-fi.planet-moon": 4,
       "visual.cosmic-sci-fi.stars-galaxy": 24,
-      "visual.material-object": 215,
+      "visual.material-object": 212,
       "visual.material-object.architecture-city-interior": 86,
       "visual.material-object.glass-crystal-gem": 55,
-      "visual.material-object.liquid-slime-gel": 9,
+      "visual.material-object.liquid-slime-gel": 6,
       "visual.material-object.mechanical-device": 27,
       "visual.material-object.metal-pbr": 22,
       "visual.material-object.wax-skin-sss": 16,
-      "visual.nature": 145,
-      "visual.nature.sky-atmosphere": 70,
+      "visual.nature": 156,
+      "visual.nature.sky-atmosphere": 64,
       "visual.nature.sky-atmosphere.aurora": 5,
-      "visual.nature.sky-atmosphere.cloud-sea": 53,
+      "visual.nature.sky-atmosphere.cloud-sea": 47,
       "visual.nature.sky-atmosphere.fog-mist": 10,
       "visual.nature.sky-atmosphere.sunset": 2,
       "visual.nature.terrain": 10,
@@ -154,24 +153,24 @@
       "visual.nature.vegetation.forest": 1,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 62,
-      "visual.nature.water.ocean-sea": 57,
-      "visual.nature.water.river-lake": 5,
-      "visual.organic-character": 125,
+      "visual.nature.water": 79,
+      "visual.nature.water.ocean-sea": 54,
+      "visual.nature.water.river-lake": 25,
+      "visual.organic-character": 124,
       "visual.organic-character.cell-biological": 85,
-      "visual.organic-character.creature-animal": 9,
+      "visual.organic-character.creature-animal": 8,
       "visual.organic-character.human-face": 11,
       "visual.organic-character.skeleton-motion": 20,
-      "visual.postprocess-media": 90,
+      "visual.postprocess-media": 87,
       "visual.postprocess-media.bloom-glow": 10,
-      "visual.postprocess-media.blur-dof-bokeh": 36,
+      "visual.postprocess-media.blur-dof-bokeh": 34,
       "visual.postprocess-media.color-tonemapping": 7,
       "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 15,
-      "visual.postprocess-media.watercolor-sketch-stylization": 14,
-      "visual.ui-game-education": 199,
+      "visual.postprocess-media.watercolor-sketch-stylization": 13,
+      "visual.ui-game-education": 197,
       "visual.ui-game-education.font-text": 31,
-      "visual.ui-game-education.game": 10,
+      "visual.ui-game-education.game": 8,
       "visual.ui-game-education.icon-interface": 7,
       "visual.ui-game-education.tutorial-reference": 151
     }
@@ -797,9 +796,9 @@
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
@@ -812,9 +811,9 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
@@ -827,9 +826,9 @@
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.state-simulation.particles",
         "visual.material-object.glass-crystal-gem"
       ],
@@ -885,7 +884,7 @@
           "musicstream": 2,
           "texture": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_heartfelt_rain_window_deep"
       }
     },
@@ -1609,9 +1608,9 @@
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media"
+        "technique.runtime.keyboard-mouse"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
@@ -1620,9 +1619,9 @@
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
@@ -1631,9 +1630,9 @@
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "visual.ui-game-education.tutorial-reference"
       ],
       "confidence": 0.95,
@@ -1671,7 +1670,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -1797,8 +1796,8 @@
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
-        "technique.runtime.external-media",
-        "technique.runtime.missing-media"
+        "technique.runtime.complete-preview",
+        "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -1807,8 +1806,8 @@
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -1817,8 +1816,8 @@
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "visual.nature.sky-atmosphere.cloud-sea"
       ],
       "confidence": 0.79,
@@ -1866,7 +1865,7 @@
           "musicstream": 1,
           "texture": 2
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -2164,8 +2163,8 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
@@ -2179,8 +2178,8 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -2194,8 +2193,8 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
@@ -2251,7 +2250,7 @@
           "buffer": 1,
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_liquid_carbon_demoscene_dof"
       }
     },
@@ -2832,9 +2831,9 @@
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.hash-random",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media"
+        "technique.runtime.keyboard-mouse"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
@@ -2844,9 +2843,9 @@
         "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/Hash_随机",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
@@ -2856,9 +2855,9 @@
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.hash-random",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "visual.organic-character.cell-biological"
       ],
       "confidence": 0.95,
@@ -2904,7 +2903,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_audio_fft_cc_by_nc_sa"
       }
     },
@@ -3296,8 +3295,8 @@
       "sequence": 35,
       "source_url": "https://www.shadertoy.com/view/WtfyDj",
       "document_path": "curation/deep-generated/shaders/WtfyDj-Paint_streams.md",
-      "primary_visual_path": "visual.material-object.liquid-slime-gel",
-      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.media-input.mic-webcam",
@@ -3345,13 +3344,13 @@
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.reaction-diffusion",
-        "visual.material-object.liquid-slime-gel"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.79,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 28,
         "matched_terms": [
-          "液体|黏液|凝胶|slime|gel|liquid",
+          "河流|湖泊|湖水|river|lake|stream",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "reactiondiffusion|反应扩散",
@@ -4632,8 +4631,8 @@
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.audio-dependent",
-        "technique.runtime.external-media",
-        "technique.runtime.missing-media"
+        "technique.runtime.complete-preview",
+        "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -4643,8 +4642,8 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/依赖音频",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -4654,8 +4653,8 @@
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "visual.material-object.architecture-city-interior"
       ],
       "confidence": 0.88,
@@ -4698,7 +4697,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -6676,7 +6675,7 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
+        "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass"
       ],
@@ -6693,7 +6692,7 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -6710,7 +6709,7 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
+        "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "visual.ui-game-education.font-text"
@@ -6762,7 +6761,7 @@
           "keyboard": 1,
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "visual-only",
         "deep_status": "reviewed_visual_and_code_bricks_game_state_sdf_deep"
       }
     },
@@ -6868,8 +6867,8 @@
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
-        "technique.runtime.missing-media"
+        "technique.runtime.complete-preview",
+        "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/高度场追踪",
@@ -6879,8 +6878,8 @@
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
         "technique.geometry.heightfield",
@@ -6890,8 +6889,8 @@
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "visual.postprocess-media.blur-dof-bokeh"
       ],
       "confidence": 0.74,
@@ -6936,7 +6935,7 @@
           "musicstream": 1,
           "texture": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -9267,9 +9266,9 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.fluid"
       ],
@@ -9283,9 +9282,9 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/流体模拟"
       ],
@@ -9299,9 +9298,9 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.fluid",
         "visual.nature.water.ocean-sea"
@@ -9352,7 +9351,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_jellyfish_volume_tentacles"
       }
     },
@@ -9573,8 +9572,8 @@
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass"
@@ -9591,8 +9590,8 @@
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -9609,8 +9608,8 @@
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
@@ -9668,7 +9667,7 @@
           "texture": 2,
           "volume": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_procedural_tree_daynight_deep"
       }
     },
@@ -11532,15 +11531,15 @@
       "sequence": 123,
       "source_url": "https://www.shadertoy.com/view/lsKGDW",
       "document_path": "curation/deep-generated/shaders/lsKGDW-oilArt.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.noise",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.preview-issue",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass"
@@ -11550,8 +11549,8 @@
         "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -11561,18 +11560,18 @@
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.noise",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.preview-issue",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.79,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 28,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "河流|湖泊|湖水|river|lake|stream",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
@@ -11607,7 +11606,7 @@
           "musicstream": 2,
           "texture": 2
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_audio_image_codec_cc_by_nc_sa"
       }
     },
@@ -14125,9 +14124,9 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource"
       ],
       "secondary_label_paths": [
@@ -14142,9 +14141,9 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
       "all_paths": [
@@ -14159,9 +14158,9 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "visual.nature.sky-atmosphere.cloud-sea"
       ],
@@ -14212,7 +14211,7 @@
           "musicstream": 1,
           "texture": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -15077,24 +15076,24 @@
       "secondary_paths": [
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
         "visual.cosmic-sci-fi.nebula"
@@ -15133,7 +15132,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_fractal_galaxy_energy_accumulation"
       }
     },
@@ -15156,8 +15155,8 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass"
@@ -15170,8 +15169,8 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -15184,8 +15183,8 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
@@ -15244,7 +15243,7 @@
           "musicstream": 1,
           "texture": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_codegolf_dust_volume_deep"
       }
     },
@@ -15434,8 +15433,8 @@
       "sequence": 164,
       "source_url": "https://www.shadertoy.com/view/XlsGRs",
       "document_path": "curation/deep-generated/shaders/XlsGRs-jetstream.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.media-input.texture-sampling",
@@ -15474,13 +15473,13 @@
         "technique.runtime.external-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.fluid",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.79,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 28,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "河流|湖泊|湖水|river|lake|stream",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
           "fbm|多层噪声|octave",
@@ -15773,8 +15772,8 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.preview-issue",
+        "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass"
       ],
@@ -15792,8 +15791,8 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/本地预览异常待排查",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -15811,8 +15810,8 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.preview-issue",
+        "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "visual.ui-game-education.game"
@@ -15868,7 +15867,7 @@
           "musicstream": 1,
           "texture": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "visual-only",
         "deep_status": "reviewed_visual_and_code_voxel_game_engine"
       }
     },
@@ -16385,7 +16384,6 @@
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.noise",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
@@ -16394,7 +16392,6 @@
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
@@ -16403,7 +16400,6 @@
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.noise",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "visual.material-object.architecture-city-interior"
       ],
@@ -16419,7 +16415,6 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "bloom|glow|辉光|光晕",
-          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
@@ -16547,8 +16542,8 @@
       "sequence": 177,
       "source_url": "https://www.shadertoy.com/view/MsB3WR",
       "document_path": "curation/deep-generated/shaders/MsB3WR-Misty_Lake.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -16590,13 +16585,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.79,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 28,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "河流|湖泊|湖水|river|lake|stream",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -17180,8 +17175,8 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
@@ -17198,8 +17193,8 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
@@ -17216,8 +17211,8 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
@@ -17278,7 +17273,7 @@
           "buffer": 2,
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_pc4k_timeline_madtracing_deep"
       }
     },
@@ -18566,10 +18561,8 @@
         ],
         "topics": [
           "lighting-materials",
-          "path-tracing",
           "postprocessing",
           "multi-pass-feedback",
-          "space-energy",
           "interaction-game-ui",
           "visual-composition"
         ],
@@ -19769,8 +19762,8 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource"
       ],
       "secondary_label_paths": [
@@ -19786,8 +19779,8 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
       "all_paths": [
@@ -19803,8 +19796,8 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "visual.cosmic-sci-fi.nebula"
       ],
@@ -19849,7 +19842,7 @@
           "musicstream": 1,
           "texture": 3
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -20244,8 +20237,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.audio-dependent",
-        "technique.runtime.external-media",
-        "technique.runtime.missing-media"
+        "technique.runtime.complete-preview",
+        "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
@@ -20257,8 +20250,8 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/依赖音频",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
@@ -20270,8 +20263,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "visual.material-object.wax-skin-sss"
       ],
       "confidence": 0.88,
@@ -20314,7 +20307,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -21696,8 +21689,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource"
       ],
       "secondary_label_paths": [
@@ -21710,8 +21703,8 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
       "all_paths": [
@@ -21724,8 +21717,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "visual.cosmic-sci-fi.nebula"
       ],
@@ -21768,7 +21761,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -23583,7 +23576,7 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
+        "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass"
       ],
@@ -23595,7 +23588,7 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -23607,7 +23600,7 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
+        "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "visual.ui-game-education.game"
@@ -23656,7 +23649,7 @@
           "musicstream": 1,
           "texture": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "visual-only",
         "deep_status": "reviewed_visual_and_code_shader_dungeon_game"
       }
     },
@@ -23669,8 +23662,8 @@
       "sequence": 256,
       "source_url": "https://www.shadertoy.com/view/MlscWX",
       "document_path": "curation/deep-generated/shaders/MlscWX-Turn_n_Burn.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -23715,13 +23708,13 @@
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.79,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 28,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "河流|湖泊|湖水|river|lake|stream",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -23800,8 +23793,8 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -23814,8 +23807,8 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -23828,8 +23821,8 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.multi-pass",
         "visual.nature.terrain.cave-rock-wall"
       ],
@@ -23885,7 +23878,7 @@
           "musicstream": 1,
           "texture": 4
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_cc_by_nc_sa"
       }
     },
@@ -24171,9 +24164,9 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer"
       ],
       "secondary_label_paths": [
@@ -24186,9 +24179,9 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
       "all_paths": [
@@ -24201,9 +24194,9 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
         "visual.material-object.wax-skin-sss"
       ],
@@ -24250,7 +24243,7 @@
           "cubemap": 2,
           "musicstream": 2
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -24411,9 +24404,9 @@
         "technique.media-input.music-fft",
         "technique.procedural-signal.voronoi-cellular",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
@@ -24425,9 +24418,9 @@
         "技术实现/音视频与输入/音乐 FFT",
         "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
@@ -24439,9 +24432,9 @@
         "technique.media-input.music-fft",
         "technique.procedural-signal.voronoi-cellular",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
@@ -24488,7 +24481,7 @@
           "buffer": 12,
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_fluid_voronoi_mosaic_deep"
       }
     },
@@ -24984,8 +24977,8 @@
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass"
@@ -24998,8 +24991,8 @@
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -25012,8 +25005,8 @@
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
@@ -25069,7 +25062,7 @@
           "buffer": 2,
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -25995,8 +25988,8 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass"
@@ -26013,8 +26006,8 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -26031,8 +26024,8 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
@@ -26088,7 +26081,7 @@
           "musicstream": 1,
           "texture": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -26376,8 +26369,8 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource"
       ],
       "secondary_label_paths": [
@@ -26390,8 +26383,8 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
       "all_paths": [
@@ -26404,8 +26397,8 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "visual.nature.sky-atmosphere.cloud-sea"
       ],
@@ -26451,7 +26444,7 @@
           "musicstream": 1,
           "texture": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -26809,8 +26802,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource"
       ],
       "secondary_label_paths": [
@@ -26822,8 +26815,8 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
       "all_paths": [
@@ -26835,8 +26828,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "visual.cosmic-sci-fi.nebula"
       ],
@@ -26884,7 +26877,7 @@
           "texture": 2,
           "volume": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -27569,8 +27562,8 @@
       "sequence": 298,
       "source_url": "https://www.shadertoy.com/view/Xsd3zf",
       "document_path": "curation/deep-generated/shaders/Xsd3zf-Miracle_Snowflakes.md",
-      "primary_visual_path": "visual.postprocess-media.blur-dof-bokeh",
-      "primary_visual_label_path": "主分类/图像后处理/模糊_景深_散景",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.sound-pass",
@@ -27606,13 +27599,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
-        "visual.postprocess-media.blur-dof-bokeh"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.74,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 28,
         "matched_terms": [
-          "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
+          "河流|湖泊|湖水|river|lake|stream",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
@@ -28488,8 +28481,8 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
-        "technique.runtime.external-media",
-        "technique.runtime.missing-media"
+        "technique.runtime.complete-preview",
+        "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -28501,8 +28494,8 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -28514,8 +28507,8 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "visual.cosmic-sci-fi.stars-galaxy"
       ],
       "confidence": 0.79,
@@ -28565,7 +28558,7 @@
           "musicstream": 1,
           "texture": 3
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -30084,7 +30077,7 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
+        "technique.runtime.visual-only",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass"
@@ -30103,7 +30096,7 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -30122,7 +30115,7 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
+        "technique.runtime.visual-only",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
@@ -30184,7 +30177,7 @@
           "musicstream": 1,
           "texture": 3
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "visual-only",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -30210,8 +30203,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
@@ -30228,8 +30221,8 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
@@ -30246,8 +30239,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
@@ -30299,7 +30292,7 @@
           "musicstream": 1,
           "texture": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -32309,9 +32302,9 @@
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass"
       ],
@@ -32323,9 +32316,9 @@
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -32337,9 +32330,9 @@
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
@@ -32395,7 +32388,7 @@
           "buffer": 2,
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -32527,9 +32520,9 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource"
       ],
       "secondary_label_paths": [
@@ -32546,9 +32539,9 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
       "all_paths": [
@@ -32565,9 +32558,9 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "visual.ui-game-education.tutorial-reference"
       ],
@@ -32620,7 +32613,7 @@
           "musicstream": 1,
           "texture": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_3"
       }
     },
@@ -33622,8 +33615,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
-        "technique.runtime.missing-media"
+        "technique.runtime.complete-preview",
+        "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
@@ -33632,8 +33625,8 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
@@ -33642,8 +33635,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "visual.material-object.glass-crystal-gem"
       ],
       "confidence": 0.88,
@@ -33681,7 +33674,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_3"
       }
     },
@@ -35427,9 +35420,9 @@
         "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media"
+        "technique.runtime.keyboard-mouse"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -35438,9 +35431,9 @@
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -35449,9 +35442,9 @@
         "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "visual.organic-character.cell-biological"
       ],
       "confidence": 0.95,
@@ -35490,7 +35483,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -35867,9 +35860,9 @@
         "technique.state-simulation.particles",
         "visual.nature.water.river-lake"
       ],
-      "confidence": 0.71,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 28,
         "matched_terms": [
           "河流|湖泊|湖水|river|lake|stream",
           "buffer [a-d]|multipass|多 pass",
@@ -36230,8 +36223,8 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.preview-issue",
+        "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass"
       ],
@@ -36244,8 +36237,8 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/本地预览异常待排查",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -36258,8 +36251,8 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.preview-issue",
+        "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "visual.ui-game-education.tutorial-reference"
@@ -36312,7 +36305,7 @@
           "keyboard": 1,
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "visual-only",
         "deep_status": "reviewed_visual_and_code_contra_sprite_game"
       }
     },
@@ -36325,8 +36318,8 @@
       "sequence": 399,
       "source_url": "https://www.shadertoy.com/view/Ws2cDD",
       "document_path": "curation/deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md",
-      "primary_visual_path": "visual.postprocess-media.blur-dof-bokeh",
-      "primary_visual_label_path": "主分类/图像后处理/模糊_景深_散景",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -36335,8 +36328,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -36347,8 +36340,8 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -36359,16 +36352,16 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.multi-pass",
-        "visual.postprocess-media.blur-dof-bokeh"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.74,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 28,
         "matched_terms": [
-          "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
+          "河流|湖泊|湖水|river|lake|stream",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -36410,7 +36403,7 @@
           "buffer": 1,
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -39881,8 +39874,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer"
       ],
@@ -39896,8 +39889,8 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
@@ -39911,15 +39904,15 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "visual.nature.water.river-lake"
       ],
-      "confidence": 0.71,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 28,
         "matched_terms": [
           "河流|湖泊|湖水|river|lake|stream",
           "input:musicstream",
@@ -39958,7 +39951,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -40475,8 +40468,8 @@
       "sequence": 447,
       "source_url": "https://www.shadertoy.com/view/4dKXDG",
       "document_path": "curation/deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md",
-      "primary_visual_path": "visual.ui-game-education.game",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/小游戏",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
@@ -40488,8 +40481,8 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.preview-issue",
+        "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
@@ -40505,8 +40498,8 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/本地预览异常待排查",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -40522,18 +40515,18 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.preview-issue",
+        "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.ui-game-education.game"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.74,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 28,
         "matched_terms": [
-          "小游戏|游戏|game|pacman|battle|chess|pong",
+          "河流|湖泊|湖水|river|lake|stream",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
@@ -40584,7 +40577,7 @@
           "musicstream": 1,
           "texture": 2
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "visual-only",
         "deep_status": "reviewed_visual_and_code_crossy_sdf_game"
       }
     },
@@ -41284,8 +41277,8 @@
         "technique.procedural-signal.domain-warp",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
@@ -41294,8 +41287,8 @@
         "技术实现/程序信号/Domain Warping",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
@@ -41304,8 +41297,8 @@
         "technique.procedural-signal.domain-warp",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.temporal-accumulation",
         "visual.cosmic-sci-fi.nebula"
       ],
@@ -41346,7 +41339,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -42102,7 +42095,6 @@
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.normal-shadow-ao",
-        "technique.rendering-material.path-tracing",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
@@ -42114,7 +42106,6 @@
         "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
@@ -42126,7 +42117,6 @@
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.normal-shadow-ao",
-        "technique.rendering-material.path-tracing",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
@@ -42145,7 +42135,6 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "cubemap|环境贴图",
           "subsurface|SSS|translucency|次表面|透光|thickness",
           "bloom|glow|辉光|光晕",
@@ -42367,9 +42356,9 @@
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource"
       ],
       "secondary_label_paths": [
@@ -42383,9 +42372,9 @@
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
       "all_paths": [
@@ -42399,9 +42388,9 @@
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "visual.organic-character.cell-biological"
       ],
@@ -42450,7 +42439,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -44245,8 +44234,8 @@
       "sequence": 489,
       "source_url": "https://www.shadertoy.com/view/MsXyzN",
       "document_path": "curation/deep-generated/shaders/MsXyzN-Frozen_Lake.md",
-      "primary_visual_path": "visual.abstract-pattern.tiling-voronoi",
-      "primary_visual_label_path": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.media-input.texture-sampling",
         "technique.postprocess.tonemapping",
@@ -44279,13 +44268,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.abstract-pattern.tiling-voronoi"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.71,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 28,
         "matched_terms": [
-          "平铺|truchet|voronoi|tiling|tiles|cellular|hex",
+          "河流|湖泊|湖水|river|lake|stream",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "fbm|多层噪声|octave",
@@ -44510,8 +44499,8 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.preview-issue",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer"
@@ -44524,8 +44513,8 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer"
@@ -44538,8 +44527,8 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.preview-issue",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
@@ -44578,7 +44567,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -45877,8 +45866,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer"
       ],
       "secondary_label_paths": [
@@ -45889,8 +45878,8 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
       "all_paths": [
@@ -45901,8 +45890,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
         "visual.abstract-pattern.geometry-array"
       ],
@@ -45942,7 +45931,7 @@
           "musicstream": 1,
           "texture": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -46070,9 +46059,9 @@
         "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
         "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass"
       ],
@@ -46081,9 +46070,9 @@
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -46092,9 +46081,9 @@
         "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
         "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "visual.ui-game-education.game"
@@ -46140,7 +46129,7 @@
           "musicstream": 1,
           "texture": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_match3_buffer_game_musicstream_metadata"
       }
     },
@@ -46771,7 +46760,7 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
+        "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass"
@@ -46788,7 +46777,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -46805,7 +46794,7 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
+        "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
@@ -46863,7 +46852,7 @@
           "musicstream": 1,
           "texture": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "visual-only",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -47748,8 +47737,8 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.runtime.external-media",
-        "technique.runtime.missing-media"
+        "technique.runtime.complete-preview",
+        "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/解析几何求交",
@@ -47763,8 +47752,8 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
         "technique.geometry.analytic-intersection",
@@ -47778,8 +47767,8 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "visual.material-object.glass-crystal-gem"
       ],
       "confidence": 0.88,
@@ -47822,7 +47811,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_cc0"
       }
     },
@@ -49382,9 +49371,9 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource"
       ],
       "secondary_label_paths": [
@@ -49399,9 +49388,9 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
       "all_paths": [
@@ -49416,9 +49405,9 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "visual.abstract-pattern.fractal"
       ],
@@ -49462,7 +49451,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -49956,8 +49945,8 @@
       "sequence": 556,
       "source_url": "https://www.shadertoy.com/view/lldGDr",
       "document_path": "curation/deep-generated/shaders/lldGDr-_SH16C_Doom.md",
-      "primary_visual_path": "visual.ui-game-education.game",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/小游戏",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
@@ -49967,8 +49956,8 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.preview-issue",
+        "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass"
       ],
@@ -49981,8 +49970,8 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/本地预览异常待排查",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -49995,17 +49984,17 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.preview-issue",
+        "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.ui-game-education.game"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.74,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 28,
         "matched_terms": [
-          "小游戏|游戏|game|pacman|battle|chess|pong",
+          "河流|湖泊|湖水|river|lake|stream",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
@@ -50047,7 +50036,7 @@
           "keyboard": 1,
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "visual-only",
         "deep_status": "reviewed_visual_and_code_doom_sector_engine"
       }
     },
@@ -50074,8 +50063,8 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass"
@@ -50092,8 +50081,8 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -50110,8 +50099,8 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
@@ -50162,7 +50151,7 @@
           "buffer": 2,
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_cc0"
       }
     },
@@ -50929,9 +50918,9 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource"
       ],
       "secondary_label_paths": [
@@ -50943,9 +50932,9 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
       "all_paths": [
@@ -50957,9 +50946,9 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "visual.organic-character.cell-biological"
       ],
@@ -51000,7 +50989,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_cc_by_nc_sa"
       }
     },
@@ -51425,8 +51414,8 @@
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
@@ -51436,8 +51425,8 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
@@ -51447,8 +51436,8 @@
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.particles",
         "visual.cosmic-sci-fi.stars-galaxy"
       ],
@@ -51486,7 +51475,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_cc_by_nc_sa"
       }
     },
@@ -51663,8 +51652,8 @@
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer"
       ],
@@ -51678,8 +51667,8 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
@@ -51693,8 +51682,8 @@
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "visual.ui-game-education.tutorial-reference"
@@ -51741,7 +51730,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_cc_by_nc_sa"
       }
     },
@@ -54613,8 +54602,8 @@
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
-        "technique.runtime.missing-media"
+        "technique.runtime.complete-preview",
+        "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -54624,8 +54613,8 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -54635,8 +54624,8 @@
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "visual.cosmic-sci-fi.stars-galaxy"
       ],
       "confidence": 0.79,
@@ -54678,7 +54667,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_cc_by_nc_sa"
       }
     },
@@ -55075,9 +55064,9 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.multi-pass"
       ],
@@ -55090,9 +55079,9 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -55105,9 +55094,9 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.multi-pass",
         "visual.material-object.wax-skin-sss"
@@ -55159,7 +55148,7 @@
           "buffer": 2,
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_3"
       }
     },
@@ -55181,8 +55170,8 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
@@ -55195,8 +55184,8 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
@@ -55209,8 +55198,8 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
@@ -55265,7 +55254,7 @@
           "musicstream": 1,
           "texture": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_audio_input_cc_by_nc_sa_3"
       }
     },
@@ -55999,8 +55988,8 @@
       "sequence": 624,
       "source_url": "https://www.shadertoy.com/view/wt3XDj",
       "document_path": "curation/deep-generated/shaders/wt3XDj-Castaway.md",
-      "primary_visual_path": "visual.nature.water.ocean-sea",
-      "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
@@ -56013,7 +56002,7 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
+        "technique.runtime.visual-only",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
@@ -56031,7 +56020,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
@@ -56049,18 +56038,18 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
+        "technique.runtime.visual-only",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "visual.nature.water.ocean-sea"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.82,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 28,
         "matched_terms": [
-          "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
+          "河流|湖泊|湖水|river|lake|stream",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -56110,7 +56099,7 @@
           "musicstream": 1,
           "texture": 2
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "visual-only",
         "deep_status": "reviewed_visual_and_code_castaway_coastal_scene"
       }
     },
@@ -56999,8 +56988,8 @@
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer"
       ],
@@ -57016,8 +57005,8 @@
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
@@ -57033,8 +57022,8 @@
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "visual.material-object.wax-skin-sss"
@@ -57084,7 +57073,7 @@
           "musicstream": 1,
           "texture": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_audio_input_cc_by_nc_sa_3"
       }
     },
@@ -57873,8 +57862,8 @@
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
-        "technique.runtime.missing-media"
+        "technique.runtime.complete-preview",
+        "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -57882,8 +57871,8 @@
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -57891,8 +57880,8 @@
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "visual.ui-game-education.font-text"
       ],
       "confidence": 0.91,
@@ -57929,7 +57918,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_timeline_intro"
       }
     },
@@ -59147,8 +59136,8 @@
       "sequence": 660,
       "source_url": "https://www.shadertoy.com/view/wl3czN",
       "document_path": "curation/deep-generated/shaders/wl3czN-Day_at_the_Lake.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.blur-gaussian-bokeh",
@@ -59199,13 +59188,13 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.volume-resource",
         "technique.state-simulation.multi-pass",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.79,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 28,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "河流|湖泊|湖水|river|lake|stream",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -60373,8 +60362,8 @@
       "sequence": 673,
       "source_url": "https://www.shadertoy.com/view/XlcSzM",
       "document_path": "curation/deep-generated/shaders/XlcSzM-Matroshka_.md",
-      "primary_visual_path": "visual.organic-character.creature-animal",
-      "primary_visual_label_path": "主分类/生物与角色/动物_怪物",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -60389,8 +60378,8 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
         "technique.runtime.audio-dependent",
-        "technique.runtime.external-media",
-        "technique.runtime.missing-media"
+        "technique.runtime.complete-preview",
+        "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/解析几何求交",
@@ -60406,8 +60395,8 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/运行能力/依赖音频",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
         "technique.geometry.analytic-intersection",
@@ -60423,15 +60412,15 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
-        "visual.organic-character.creature-animal"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.82,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 28,
         "matched_terms": [
-          "动物|怪物|生物角色|猫|蜗牛|creature|animal|dragon|fish|rabbit|fox|kitty|kitties|furball|snail",
+          "河流|湖泊|湖水|river|lake|stream",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -60470,7 +60459,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -61896,9 +61885,9 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.nature.water.river-lake"
       ],
-      "confidence": 0.71,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 28,
         "matched_terms": [
           "河流|湖泊|湖水|river|lake|stream",
           "buffer [a-d]|multipass|多 pass",
@@ -62458,8 +62447,8 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
-        "technique.runtime.external-media",
-        "technique.runtime.missing-media"
+        "technique.runtime.complete-preview",
+        "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -62468,8 +62457,8 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -62478,8 +62467,8 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "visual.organic-character.cell-biological"
       ],
       "confidence": 0.95,
@@ -62519,7 +62508,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_3_musicstream_unused"
       }
     },
@@ -62546,8 +62535,8 @@
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.multi-pass"
       ],
@@ -62563,8 +62552,8 @@
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -62580,8 +62569,8 @@
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.multi-pass",
         "visual.material-object.glass-crystal-gem"
@@ -62635,7 +62624,7 @@
           "buffer": 1,
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_kifs_fractalscape"
       }
     },
@@ -64284,7 +64273,7 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
+        "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation"
@@ -64302,7 +64291,7 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -64320,7 +64309,7 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
+        "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
@@ -64379,7 +64368,7 @@
           "musicstream": 1,
           "texture": 2
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "visual-only",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -64598,8 +64587,8 @@
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
-        "technique.runtime.external-media",
-        "technique.runtime.missing-media"
+        "technique.runtime.complete-preview",
+        "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -64609,8 +64598,8 @@
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -64620,8 +64609,8 @@
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "visual.ui-game-education.font-text"
       ],
       "confidence": 0.91,
@@ -64665,7 +64654,7 @@
           "musicstream": 1,
           "texture": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -66154,8 +66143,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
-        "technique.runtime.external-media",
-        "technique.runtime.missing-media"
+        "technique.runtime.complete-preview",
+        "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -66167,8 +66156,8 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -66180,8 +66169,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "visual.cosmic-sci-fi.nebula"
       ],
       "confidence": 0.85,
@@ -66225,7 +66214,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -67384,8 +67373,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.temporal-accumulation"
       ],
@@ -67397,8 +67386,8 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/时间累积"
       ],
@@ -67410,8 +67399,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.temporal-accumulation",
         "visual.cosmic-sci-fi.nebula"
@@ -67456,7 +67445,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -69686,8 +69675,8 @@
       "sequence": 771,
       "source_url": "https://www.shadertoy.com/view/7tSSDD",
       "document_path": "curation/deep-generated/shaders/7tSSDD-Mountains_Lakes.md",
-      "primary_visual_path": "visual.material-object.liquid-slime-gel",
-      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.heightfield",
@@ -69738,13 +69727,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.liquid-slime-gel"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.79,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 28,
         "matched_terms": [
-          "液体|黏液|凝胶|slime|gel|liquid",
+          "河流|湖泊|湖水|river|lake|stream",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -70578,8 +70567,8 @@
       "sequence": 780,
       "source_url": "https://www.shadertoy.com/view/MddcRr",
       "document_path": "curation/deep-generated/shaders/MddcRr-deadly_halftones.md",
-      "primary_visual_path": "visual.abstract-pattern.fractal",
-      "primary_visual_label_path": "主分类/抽象与图案/分形",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.music-fft",
@@ -70593,8 +70582,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -70610,8 +70599,8 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -70627,16 +70616,16 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.multi-pass",
-        "visual.abstract-pattern.fractal"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.74,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 28,
         "matched_terms": [
-          "分形|fractal|mandel|julia|menger|apollonian|kleinian",
+          "河流|湖泊|湖水|river|lake|stream",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
@@ -70684,7 +70673,7 @@
           "buffer": 2,
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -70814,8 +70803,8 @@
       "sequence": 782,
       "source_url": "https://www.shadertoy.com/view/Xlc3D2",
       "document_path": "curation/deep-generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md",
-      "primary_visual_path": "visual.postprocess-media.watercolor-sketch-stylization",
-      "primary_visual_label_path": "主分类/图像后处理/水彩_素描_风格化",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -70823,9 +70812,9 @@
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.noise",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer"
       ],
       "secondary_label_paths": [
@@ -70835,9 +70824,9 @@
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
       "all_paths": [
@@ -70847,17 +70836,17 @@
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.noise",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
-        "visual.postprocess-media.watercolor-sketch-stylization"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.74,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 28,
         "matched_terms": [
-          "水彩|素描|风格化|手绘|watercolor|sketch|stylization|paint|ink|drawing|drawings",
+          "河流|湖泊|湖水|river|lake|stream",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -70892,7 +70881,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -70913,7 +70902,6 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
-        "technique.rendering-material.path-tracing",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media"
@@ -70924,7 +70912,6 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体"
@@ -70935,7 +70922,6 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
-        "technique.rendering-material.path-tracing",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
@@ -70955,8 +70941,7 @@
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "noise|simplex|perlin|value noise|噪声",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "shader-fundamentals",
@@ -71147,8 +71132,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
@@ -71164,8 +71149,8 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
@@ -71181,8 +71166,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
@@ -71234,7 +71219,7 @@
           "cubemap": 1,
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_conservative_sph_like_fluid_musicstream_metadata"
       }
     },
@@ -74797,14 +74782,14 @@
     {
       "id": "XlsBDj",
       "name": "♫ Neuron proximitors",
-      "zh_subtitle": "♫ Neuron proximitors 是一个♫ Neuro...",
+      "zh_subtitle": "♫ Neuron proximitors 是一个音频驱动的 G...",
       "author": "patu",
       "likes": 128,
       "sequence": 827,
       "source_url": "https://www.shadertoy.com/view/XlsBDj",
       "document_path": "curation/deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md",
-      "primary_visual_path": "visual.nature.water.river-lake",
-      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
+      "primary_visual_path": "visual.abstract-pattern.geometry-array",
+      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -74812,11 +74797,9 @@
         "technique.media-input.video",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
-        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
-        "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
@@ -74829,11 +74812,9 @@
         "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
@@ -74846,43 +74827,38 @@
         "technique.media-input.video",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
-        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
-        "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation",
-        "visual.nature.water.river-lake"
+        "visual.abstract-pattern.geometry-array"
       ],
-      "confidence": 0.71,
+      "confidence": 0.65,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 14,
         "matched_terms": [
-          "河流|湖泊|湖水|river|lake|stream",
+          "几何阵列|几何|geometry|lattice|grid|array|polyhedron|primitive",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "topic:volumetric-clouds",
-          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
           "topic:simulation-fluid",
           "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
           "hash|random|rand (|随机",
-          "topic:procedural-noise"
+          "topic:procedural-noise",
+          "noise|simplex|perlin|value noise|噪声",
+          "video|视频",
+          "segment|bezier|curve|line distance|线段距离|曲线",
+          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
         ],
         "topics": [
-          "raymarching-sdf",
           "procedural-noise",
-          "volumetric-clouds",
-          "lighting-materials",
           "multi-pass-feedback",
           "simulation-fluid",
           "audio-sound"
@@ -74899,8 +74875,8 @@
           "buffer": 2,
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
-        "deep_status": "reviewed_visual_and_code"
+        "preview_capability": "complete",
+        "deep_status": "reviewed_visual_and_code_audio_nearest_neighbor_points"
       }
     },
     {
@@ -76812,8 +76788,8 @@
       "sequence": 849,
       "source_url": "https://www.shadertoy.com/view/MsSGWK",
       "document_path": "curation/deep-generated/shaders/MsSGWK-A_river.md",
-      "primary_visual_path": "visual.nature.water.ocean-sea",
-      "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.heightfield",
@@ -76849,13 +76825,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.nature.water.ocean-sea"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.82,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 28,
         "matched_terms": [
-          "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
+          "河流|湖泊|湖水|river|lake|stream",
           "cubemap|环境贴图",
           "input:cubemap",
           "input:texture",
@@ -78138,8 +78114,8 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.temporal-accumulation"
@@ -78156,8 +78132,8 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/时间累积"
@@ -78174,8 +78150,8 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.temporal-accumulation",
@@ -78233,7 +78209,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -78340,8 +78316,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.temporal-accumulation"
       ],
@@ -78357,8 +78333,8 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/时间累积"
       ],
@@ -78374,8 +78350,8 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.temporal-accumulation",
         "visual.cosmic-sci-fi.nebula"
@@ -78429,7 +78405,7 @@
           "musicstream": 1,
           "texture": 2
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -78746,8 +78722,8 @@
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -78761,8 +78737,8 @@
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -78776,14 +78752,14 @@
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "technique.state-simulation.multi-pass",
         "visual.nature.water.river-lake"
       ],
-      "confidence": 0.71,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 28,
         "matched_terms": [
           "河流|湖泊|湖水|river|lake|stream",
           "input:musicstream",
@@ -78826,7 +78802,7 @@
           "buffer": 2,
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -79023,8 +78999,8 @@
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.noise",
-        "technique.runtime.external-media",
-        "technique.runtime.missing-media"
+        "technique.runtime.complete-preview",
+        "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -79033,8 +79009,8 @@
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -79043,8 +79019,8 @@
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.noise",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
         "visual.cosmic-sci-fi.nebula"
       ],
       "confidence": 0.85,
@@ -79088,7 +79064,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code"
       }
     },
@@ -82550,98 +82526,91 @@
     {
       "id": "XdG3zd",
       "name": "Where the River Goes (+ PostFX)",
-      "zh_subtitle": "程序水体与波浪效果",
+      "zh_subtitle": "视觉判断：Where the River Goes (+ Po...",
       "author": "P_Malin",
       "likes": 121,
       "sequence": 911,
       "source_url": "https://www.shadertoy.com/view/XdG3zd",
       "document_path": "curation/deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md",
-      "primary_visual_path": "visual.nature.water.ocean-sea",
-      "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
+        "technique.media-input.video",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
+        "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
-        "technique.state-simulation.fluid",
-        "technique.state-simulation.multi-pass",
-        "technique.state-simulation.particles"
+        "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
+        "技术实现/音视频与输入/视频输入",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/fBM_多层噪声",
+        "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
-        "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/粒子系统"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
+        "technique.media-input.video",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
+        "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.particles",
-        "visual.nature.water.ocean-sea"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.82,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 28,
         "matched_terms": [
-          "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
-          "input:musicstream",
-          "music|FFT|spectrum|音频|频谱",
+          "河流|湖泊|湖水|river|lake|stream",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "bloom|glow|辉光|光晕",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
-          "topic:volumetric-clouds"
+          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
+          "topic:raymarching-sdf",
+          "input:texture",
+          "topic:texture-media",
+          "hash|random|rand (|随机"
         ],
         "topics": [
           "raymarching-sdf",
           "procedural-noise",
-          "volumetric-clouds",
           "water-terrain-nature",
           "lighting-materials",
           "postprocessing",
           "multi-pass-feedback",
-          "simulation-fluid",
-          "patterns-geometry",
-          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -82659,8 +82628,8 @@
           "musicstream": 1,
           "texture": 2
         },
-        "preview_capability": "missing-media",
-        "deep_status": "reviewed_visual_and_code"
+        "preview_capability": "complete",
+        "deep_status": "reviewed_visual_and_code_heightfield_river_postfx"
       }
     },
     {
@@ -84022,7 +83991,7 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
+        "technique.runtime.visual-only",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
@@ -84040,7 +84009,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
@@ -84058,7 +84027,7 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
+        "technique.runtime.visual-only",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
@@ -84127,7 +84096,7 @@
           "keyboard": 2,
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "visual-only",
         "deep_status": "reviewed_visual_and_code_global_ecology_simulation"
       }
     },
@@ -85144,8 +85113,8 @@
       "sequence": 937,
       "source_url": "https://www.shadertoy.com/view/dlSGWD",
       "document_path": "curation/deep-generated/shaders/dlSGWD-RiverScape.md",
-      "primary_visual_path": "visual.abstract-pattern.fractal",
-      "primary_visual_label_path": "主分类/抽象与图案/分形",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.blur-gaussian-bokeh",
@@ -85190,13 +85159,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.abstract-pattern.fractal"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.74,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 28,
         "matched_terms": [
-          "分形|fractal|mandel|julia|menger|apollonian|kleinian",
+          "河流|湖泊|湖水|river|lake|stream",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -87259,9 +87228,9 @@
         "technique.postprocess.bloom-glow",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass"
       ],
@@ -87276,9 +87245,9 @@
         "技术实现/后处理/Bloom_Glow",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/路径追踪",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -87293,9 +87262,9 @@
         "technique.postprocess.bloom-glow",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "visual.material-object.architecture-city-interior"
@@ -87350,7 +87319,7 @@
           "musicstream": 1,
           "texture": 3
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_visual_and_code_voxel_outpost_scene"
       }
     },
@@ -90095,8 +90064,8 @@
       "sequence": 990,
       "source_url": "https://www.shadertoy.com/view/wsB3Rz",
       "document_path": "curation/deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md",
-      "primary_visual_path": "visual.material-object.liquid-slime-gel",
-      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -90138,13 +90107,13 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "visual.material-object.liquid-slime-gel"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.79,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 28,
         "matched_terms": [
-          "液体|黏液|凝胶|slime|gel|liquid",
+          "河流|湖泊|湖水|river|lake|stream",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -90619,8 +90588,8 @@
       "sequence": 996,
       "source_url": "https://www.shadertoy.com/view/md2GDD",
       "document_path": "curation/deep-generated/shaders/md2GDD-Inercia_Royaliptic.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.music-fft",
@@ -90635,8 +90604,8 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.audio-dependent",
-        "technique.runtime.external-media",
-        "technique.runtime.missing-media"
+        "technique.runtime.complete-preview",
+        "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -90652,8 +90621,8 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖音频",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -90669,15 +90638,15 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.audio-dependent",
+        "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.missing-media",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.79,
+      "confidence": 0.85,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 28,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "河流|湖泊|湖水|river|lake|stream",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
@@ -90716,7 +90685,7 @@
         "input_types": {
           "musicstream": 1
         },
-        "preview_capability": "missing-media",
+        "preview_capability": "complete",
         "deep_status": "reviewed_code_musicstream_missing_media"
       }
     },

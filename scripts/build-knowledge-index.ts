@@ -504,7 +504,14 @@ function inputLabel(input: NonNullable<PassInfo['inputs']>[number]): string {
 
 function mediaInputMissing(input: NonNullable<PassInfo['inputs']>[number], mediaMap: MediaMap): boolean {
   if (!input.filepath) return false;
-  if (input.type === 'buffer' || input.type === 'keyboard' || input.type === 'mic' || input.type === 'webcam') return false;
+  if (
+    input.type === 'buffer'
+    || input.type === 'keyboard'
+    || input.type === 'mic'
+    || input.type === 'webcam'
+    || input.type === 'music'
+    || input.type === 'musicstream'
+  ) return false;
   return !mappedMedia(mediaMap, input.filepath);
 }
 

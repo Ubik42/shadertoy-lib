@@ -59,15 +59,15 @@
 - Shader 数量：38
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
-- 预览能力：完整可预览 30，媒体缺失 8
+- 预览能力：完整可预览 38
 - 整理质量：初次深读 38，二次复查 38，二次审计候选 26
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
+| 技术实现/运行能力/可完整预览 | 38 |
 | 技术实现/几何生成/SDF_Raymarching | 30 |
-| 技术实现/运行能力/可完整预览 | 30 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 28 |
 | 技术实现/程序信号/Hash_随机 | 22 |
 | 技术实现/渲染与材质/法线_阴影_AO | 18 |
@@ -85,7 +85,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（20）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -98,7 +98,7 @@
 
 ### 地形、山谷、沙漠与自然场景（4）
 
-合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
+合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -139,7 +139,7 @@
 
 ### 音频、鼠标、键盘与交互控制（2）
 
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/依赖音频、技术实现/状态与模拟/反馈 Buffer。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖音频。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -308,7 +308,7 @@ Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audi
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、曲线_线段距离、SDF_Raymarching、2D SDF 图形、音乐 FFT、抗锯齿、fBM_多层噪声
-- Pass/Input：pass common 1，image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass common 1，image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -574,7 +574,7 @@ Common 定义 Particle，每个粒子存位置、速度和编号。Buffer B 是�
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、鼠标、音乐 FFT、色调映射、分形_空间折叠
-- Pass/Input：pass buffer 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 1，image 1；input buffer 2，musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -611,7 +611,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc0）
 - 技术标签：火焰、极光、闪电、等离子与能量线、地形、山谷、沙漠与自然场景、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、曲线_线段距离、SDF_Raymarching、2D SDF 图形、Bloom_Glow
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -724,7 +724,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 - 难度与角色：5 / 参考，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow、CRT_Glitch_扫描线
-- Pass/Input：pass buffer 2，common 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 2，common 1，image 1；input buffer 2，musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1028,7 +1028,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 - 难度与角色：4 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、音频、鼠标、键盘与交互控制、SDF_Raymarching、2D SDF 图形、音乐 FFT、纹理采样、色调映射、fBM_多层噪声
-- Pass/Input：pass image 1；input texture 3，musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input texture 3，musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1329,7 +1329,7 @@ Voronoi line 不只适合噪声，也适合彩色玻璃、马赛克和地图分�
 - 难度与角色：2 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：2D 形状函数、mask 与抗锯齿、星空、星云、行星与宇宙尺度、SDF_Raymarching、2D SDF 图形、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、法线_阴影_AO
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1367,7 +1367,7 @@ Voronoi line 不只适合噪声，也适合彩色玻璃、马赛克和地图分�
 - 难度与角色：3 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、视频输入、Bloom_Glow、色调映射
-- Pass/Input：pass image 1；input musicstream 1，texture 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1443,7 +1443,7 @@ Brush Experiment 2 是一个 2D 程序笔刷实验。它把任意线段旋转到
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、SDF_Raymarching、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 

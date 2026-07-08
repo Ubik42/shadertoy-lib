@@ -40,7 +40,7 @@
 | 692 | Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 5 | reference | Desert Passage II 是一个把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 raymarch demo。它对 AI 检索的价值不只是沙漠视觉，而是展示 Shadertoy 多 pass 中如何用 cubemap face 模拟体素/函数缓存，用额外显存换 Image pass 运行速度。 | [doc](../../deep-generated/shaders/WdGcDt-Desert_Passage_II.md) |
 | 539 | Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 5 | reference | 一个把小型 FFHQ 生成器完整写进 GLSL 的 shader。它用多 pass 纹理保存中间特征图，将 32 维潜变量经过 dense、三层上采样卷积和 1x1 RGB 卷积，生成一格格 32x32 人脸。 | [doc](../../deep-generated/shaders/WtXfDs-Face_Generator_.md) |
 | 562 | Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader | 3 | core | 一个反馈驱动的蓝绿色星云/下沉空间 shader。它把多层 hash 星点、扭曲 UV、中心放射光和上一帧反馈叠加起来，再用距离相关 mip 采样让边缘漂移模糊。 | [doc](../../deep-generated/shaders/MsVfWy-Sinking.md) |
-| 827 | ♫ Neuron proximitors / ♫ Neuron proximitors 是一个♫ Neuro... | 4 | core | ♫ Neuron proximitors 是一个♫ Neuron proximitors 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 volumetric rendering、temporal feedback / accumulation、audio / sound reactive。它还… | [doc](../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) |
+| 827 | ♫ Neuron proximitors / ♫ Neuron proximitors 是一个音频驱动的 G... | 4 | core | ♫ Neuron proximitors 是一个音频驱动的 GPU 点状态网络。Buffer A 用前 64 行维护点的位置、速度、最近邻目标和音量采样；Image pass 读取这些状态，把点和最近邻线段画成会随音乐触发的发光关系图。它适合作为“buffer 存粒子状态 + 音频控制拓扑连接”的学习案例。 | [doc](../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) |
 | 76 | Liquid Toy / 这是一个“假流体高度场”范例 | 4 | advanced | 这是一个“假流体高度场”范例。它没有解 Navier-Stokes，也没有速度场、压力投影或不可压约束，而是把单通道灰度当成液体厚度：每帧向高度图注入一个圆，用上一帧高度梯度推挤采样坐标，再叠加噪声流场和时间衰减。最后通过差分法线、高光、背光和薄膜彩边，把灰度反馈图伪装成一团油墨状液体。 学习时可以把它看作三层： 1. 状态层：Buffer A 保存会衰减… | [doc](../../deep-generated/shaders/fljBWc-Liquid_Toy.md) |
 
 ### 本章完整索引
@@ -56,7 +56,7 @@
 | 692 | Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 94 | [doc](../../deep-generated/shaders/WdGcDt-Desert_Passage_II.md) |
 | 539 | Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 93 | [doc](../../deep-generated/shaders/WtXfDs-Face_Generator_.md) |
 | 562 | Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 3 | core | 89 | [doc](../../deep-generated/shaders/MsVfWy-Sinking.md) |
-| 827 | ♫ Neuron proximitors / ♫ Neuron proximitors 是一个♫ Neuro... | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | core | 89 | [doc](../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) |
+| 827 | ♫ Neuron proximitors / ♫ Neuron proximitors 是一个音频驱动的 G... | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | core | 89 | [doc](../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) |
 | 76 | Liquid Toy / 这是一个“假流体高度场”范例 | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/fljBWc-Liquid_Toy.md) |
 
 ## 5.2 流体、粒子、反应扩散与元胞自动机

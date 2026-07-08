@@ -59,16 +59,16 @@
 - Shader 数量：28
 - 难度范围：1-5
 - 角色结构：核心 12，参考 6，案例 5，进阶 3，教程 2
-- 预览能力：完整可预览 20，媒体缺失 8
+- 预览能力：完整可预览 28
 - 整理质量：初次深读 28，二次复查 28，二次审计候选 27
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
+| 技术实现/运行能力/可完整预览 | 28 |
 | 技术实现/运行能力/依赖音频 | 26 |
 | 技术实现/运行能力/依赖外部媒体 | 22 |
-| 技术实现/运行能力/可完整预览 | 20 |
 | 技术实现/音视频与输入/纹理采样 | 18 |
 | 技术实现/音视频与输入/音乐 FFT | 18 |
 | 技术实现/几何生成/SDF_Raymarching | 16 |
@@ -85,7 +85,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（6）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/依赖音频、技术实现/音视频与输入/音乐 FFT、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/运行能力/依赖音频、技术实现/音视频与输入/音乐 FFT。 本章目标仍然是：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -98,7 +98,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（5）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/依赖音频、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖音频。 本章目标仍然是：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -110,7 +110,7 @@
 
 ### 空间重复、镜像、折叠与分形距离估计（4）
 
-合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/程序信号/分形_空间折叠、技术实现/后处理/Bloom_Glow、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
+合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/程序信号/分形_空间折叠、技术实现/运行能力/可完整预览、技术实现/后处理/Bloom_Glow。 本章目标仍然是：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -131,7 +131,7 @@
 
 ### 纹理、Cubemap、视频与外部媒体（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/音视频与输入/纹理采样、技术实现/音视频与输入/音乐 FFT、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/音视频与输入/纹理采样、技术实现/音视频与输入/音乐 FFT、技术实现/运行能力/可完整预览。 本章目标仍然是：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -498,7 +498,7 @@ Hilbert curve 可把一维音频频谱铺到二维 LED 屏，保留局部连续�
 - 难度与角色：4 / 参考，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_input_cc_by_nc_sa_3）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机、Bloom、景深、运动模糊、色调映射与风格化后期、音乐 FFT、纹理采样、CRT_Glitch_扫描线、Hash_随机、Value_Perlin_Simplex 噪声
-- Pass/Input：pass buffer 3，image 1；input buffer 7，musicstream 1，texture 1；预览 媒体缺失
+- Pass/Input：pass buffer 3，image 1；input buffer 7，musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
 
@@ -612,7 +612,7 @@ Image pass 加 Sound pass。Image 中 xoffset(z) 让走廊中心随 z 缓慢左�
 - 难度与角色：4 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、2D SDF 图形、音乐 FFT、纹理采样、视频输入
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -650,7 +650,7 @@ Image pass 加 Sound pass。Image 中 xoffset(z) 让走廊中心随 z 缓慢左�
 - 难度与角色：4 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_code_musicstream_missing_media）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -726,7 +726,7 @@ Sound pass 可以用 duration 累加宏压缩长乐谱。；图像不必复杂�
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、星空、星云、行星与宇宙尺度、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样
-- Pass/Input：pass image 1；input texture 3，musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input texture 3，musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -802,7 +802,7 @@ TunnelCenter(z) 用正弦函数让隧道中心随 z 摆动，GetAngle 把角度�
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样、视频输入
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -878,7 +878,7 @@ VJ shader 可直接以 BPM beat time 作为主时间轴，而不是连续秒数�
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、Bloom_Glow、依赖音频
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1068,7 +1068,7 @@ floor(uv*res)/res 是实现低分辨率屏幕的基础写法。；音频纹理�
 - 难度与角色：3 / 核心，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_fft_cc_by_nc_sa）
 - 技术标签：2D 形状函数、mask 与抗锯齿、星空、星云、行星与宇宙尺度、曲线_线段距离、SDF_Raymarching、鼠标、音乐 FFT、Bloom_Glow、Hash_随机
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1105,8 +1105,8 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：5 / 进阶，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_image_codec_cc_by_nc_sa）
-- 技术标签：纹理、Cubemap、视频与外部媒体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、音乐 FFT、纹理采样、Value_Perlin_Simplex 噪声、依赖音频、依赖外部媒体
-- Pass/Input：pass buffer 3，image 1；input buffer 7，musicstream 2，texture 2；预览 媒体缺失
+- 技术标签：纹理、Cubemap、视频与外部媒体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、音乐 FFT、纹理采样、Value_Perlin_Simplex 噪声、依赖音频、可完整预览
+- Pass/Input：pass buffer 3，image 1；input buffer 7，musicstream 2，texture 2；预览 完整可预览
 
 **为什么读它**
 

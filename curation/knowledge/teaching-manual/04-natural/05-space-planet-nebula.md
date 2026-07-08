@@ -59,7 +59,7 @@
 - Shader 数量：40
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
-- 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
+- 预览能力：完整可预览 31，视觉可预览 9
 - 整理质量：初次深读 40，二次复查 40，二次审计候选 40
 
 高频辅助技术：
@@ -68,9 +68,9 @@
 |---|---:|
 | 技术实现/渲染与材质/体积渲染 | 34 |
 | 技术实现/几何生成/SDF_Raymarching | 32 |
+| 技术实现/运行能力/可完整预览 | 31 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 29 |
 | 技术实现/运行能力/依赖外部媒体 | 28 |
-| 技术实现/运行能力/可完整预览 | 26 |
 | 技术实现/后处理/Bloom_Glow | 21 |
 | 技术实现/音视频与输入/纹理采样 | 21 |
 | 技术实现/运行能力/依赖 Volume 资源 | 19 |
@@ -98,7 +98,7 @@
 
 ### Hash、随机、噪声与 fBM（6）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/程序信号/Hash_随机。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -111,7 +111,7 @@
 
 ### 相机射线与解析几何求交（5）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/依赖外部媒体、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -144,7 +144,7 @@
 
 ### 性能、压缩表达、Code Golf 与 Demoscene 技巧（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/体积渲染、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -608,7 +608,7 @@ SpiralNoiseC 是主要噪声来源：它反复叠加旋转后的 sin/cos 波，�
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、音乐 FFT、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声
-- Pass/Input：pass image 1；input texture 2，musicstream 1，volume 1；预览 媒体缺失
+- Pass/Input：pass image 1；input texture 2，musicstream 1，volume 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1021,7 +1021,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、性能、压缩表达、Code Golf 与 Demoscene 技巧、音乐 FFT、Sound Pass 合成声音、视频输入、Bloom_Glow、CRT_Glitch_扫描线、fBM_多层噪声
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1361,8 +1361,8 @@ Image pass 加一个 Sound pass。Image 里有两套求交：球体用解析 shp
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fractal_galaxy_energy_accumulation）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制、分形_空间折叠、体积渲染、依赖外部媒体、缺失媒体资源、多 Pass 管线、时间累积
-- Pass/Input：pass buffer 1，image 1；input musicstream 1；预览 媒体缺失
+- 技术标签：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制、分形_空间折叠、体积渲染、可完整预览、依赖外部媒体、多 Pass 管线、时间累积
+- Pass/Input：pass buffer 1，image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1400,7 +1400,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 - 难度与角色：3 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：相机射线与解析几何求交、音频、鼠标、键盘与交互控制、曲线_线段距离、SDF_Raymarching、色调映射、Hash_随机、法线_阴影_AO、反射_折射_Fresnel
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1514,7 +1514,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制、SDF_Raymarching、麦克风_摄像头、音乐 FFT、视频输入、Domain Warping、分形_空间折叠
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 

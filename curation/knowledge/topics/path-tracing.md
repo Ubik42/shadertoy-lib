@@ -1,7 +1,7 @@
 # Path Tracing / Ray Tracing
 
 - Topic ID: `path-tracing`
-- Indexed shaders: 84
+- Indexed shaders: 83
 - Query: `npm run knowledge:query -- --topic=path-tracing --limit=12`
 
 ## Learning Use
@@ -26,7 +26,6 @@
 | Red Crash - Procedural GFX | 程序化科幻坠毁场景 | `ssBGRG` | NuSan | 278 | [doc](../../deep-generated/shaders/ssBGRG-Red_Crash_-_Procedural_GFX.md) | 一个程序化科幻坠毁场景。它用噪声地形、SDF 飞船残骸、烟尘和红色夕阳组合出“飞船坠落后燃烧”的画面，核心价值在于用极少资产生成完整叙事图像，而不是依赖模型或贴图。 |
 | Then and Before - PC4k by Altair | PC 4k intro 式的灰阶多场景 madtracing... | `3ddGzn` | KK | 275 | [doc](../../deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) | 一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 map 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 Voronoi 破坏，再用 forward marchi... |
 | Traced Tunnel | 粗糙反射方形隧道 shader | `tdjfDR` | Shane | 271 | [doc](../../deep-generated/shaders/tdjfDR-Traced_Tunnel.md) | 一个粗糙反射方形隧道 shader。它用四个平面构成无限方管，给墙面做方形极坐标纹理和发光格子，再用多次反射 bounce、随机散射、运动模糊和景深制造出类似 path tracing 的玻璃砖隧道。 |
-| Screen Space Horizon GI | 基于屏幕空间 horizon integral 的多反弹 GI... | `dsGBzW` | Mathis | 268 | [doc](../../deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md) | 一个基于屏幕空间 horizon integral 的多反弹 GI shader。它先生成 G-buffer，再沿屏幕方向用 32-bit bitmask 累积可见 horizon 角度贡献，最后通过重投影、双边/自适应空间滤波和时域累积降噪，在动态室内场景中展示彩色间接光。学习价值在于“如何... |
 | Corridor Travel | 低采样路径追踪风格的赛博走廊 shader | `3sXyRN` | NuSan | 262 | [doc](../../deep-generated/shaders/3sXyRN-Corridor_Travel.md) | 一个低采样路径追踪风格的赛博走廊 shader。它用盒形墙面交点构造无限隧道，用哈希网格生成发光块，再通过三次粗糙反射 bounce、DOF 和 motion blur 制造高速穿梭的反射空间。 |
 | Radiance Cascades 3D | 把 Radiance Cascades 思路扩展到 3D 的实... | `X3XfRM` | Mathis | 255 | [doc](../../deep-generated/shaders/X3XfRM-Radiance_Cascades_3D.md) | 一个把 Radiance Cascades 思路扩展到 3D 的实时全局光照实验。它用 cubemap pass 存储多级方向探针，再在主画面中把探针间接光、太阳直射、材质和反射合并，用 shader 展示多次反弹光照的近似方案。 |
 | Grid of Cylinders | 用 2D regular grid 作为加速结构的无限圆柱地形... | `4dSGW1` | iq | 241 | [doc](../../deep-generated/shaders/4dSGW1-Grid_of_Cylinders.md) | 一个用 2D regular grid 作为加速结构的无限圆柱地形 raytracer。它沿射线在 xz 网格中 DDA 前进，每格只与当前柱体求交，首次命中即停止，从而高效渲染大量高度不同的圆柱阵列。 |
@@ -66,3 +65,4 @@
 | Advanced Terrain Erosion Filter | 程序化水体或海面效果 | `wXcfWn` | runevision | 144 | [doc](../../deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md) | Advanced Terrain Erosion Filter 是一个程序化水体或海面效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、height-field / terrain tracing、procedural... |
 | Phyllotaxes | Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄... | `wllczX` | tdhooper | 143 | [doc](../../deep-generated/shaders/wllczX-Phyllotaxes.md) | Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄影感”的高质量案例。复刻时建议先做 phyllotaxis cell 布局和单片叶 SDF，再做多 bloom 组合；路径追踪、bokeh 和后期调色可以后置。 |
 | Rhodium Fractalscape | 4k intro 移植的 KIFS 水晶分形场景 | `ltKGzc` | Virgill | 143 | [doc](../../deep-generated/shaders/ltKGzc-Rhodium_Fractalscape.md) | Rhodium Fractalscape 是一个 4k intro 移植的 KIFS 水晶分形场景。代码结构属于 buffer + image，主要技术线索包括 sphere tracing、KIFS/fractal folding、彩色折射、体积雾和 DOF 后处理。metadata 带 m... |
+| Polyhedral Gears | Polyhedral Gears 可作为“在球面拓扑上铺设机械... | `lt3cz7` | Shane | 143 | [doc](../../deep-generated/shaders/lt3cz7-Polyhedral_Gears.md) | Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。复刻不必一开始照搬 884 行完整源码，可以先做：icosahedron 折叠坐标、一个可旋转齿轮 SDF、球面裁剪、对象 ID 材质；再逐步补小齿轮、软阴影、环境反射和边缘线。 |

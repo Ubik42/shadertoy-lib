@@ -37,9 +37,9 @@
     "render_available": 663,
     "source_available": 1000,
     "preview_capability_counts": {
-      "complete": 849,
-      "visual-only": 75,
-      "missing-media": 76,
+      "complete": 914,
+      "visual-only": 86,
+      "missing-media": 0,
       "unsupported-audio": 0,
       "unsupported-video": 0,
       "unsupported-volume": 0
@@ -55,7 +55,7 @@
       "reviewed_code_preview_failed_restricted": 1,
       "reviewed_code_preview_limited": 7,
       "reviewed_code_render_input_limited": 1,
-      "reviewed_visual_and_code": 539,
+      "reviewed_visual_and_code": 537,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
       "reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep": 1,
@@ -80,6 +80,7 @@
       "reviewed_visual_and_code_audio_input": 1,
       "reviewed_visual_and_code_audio_input_cc_by_nc_sa_3": 2,
       "reviewed_visual_and_code_audio_motion_blur": 1,
+      "reviewed_visual_and_code_audio_nearest_neighbor_points": 1,
       "reviewed_visual_and_code_audio_volumetric_lines_restricted": 1,
       "reviewed_visual_and_code_aurora_blue_noise_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_bitpacked_font_8x12_deep": 1,
@@ -179,6 +180,7 @@
       "reviewed_visual_and_code_hash_parallax_snow_dof_deep": 1,
       "reviewed_visual_and_code_heartfelt_rain_window_deep": 1,
       "reviewed_visual_and_code_heightfield_raymarch_river_reflection_deep": 1,
+      "reviewed_visual_and_code_heightfield_river_postfx": 1,
       "reviewed_visual_and_code_heightfield_traversal": 1,
       "reviewed_visual_and_code_heightfield_tubes_terrain_deep": 1,
       "reviewed_visual_and_code_hex_rgb_flower_pattern_deep": 1,
@@ -429,7 +431,7 @@
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 782
+        "count": 781
       },
       {
         "id": "procedural-noise",
@@ -444,7 +446,7 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 426
+        "count": 424
       },
       {
         "id": "water-terrain-nature",
@@ -454,12 +456,12 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 778
+        "count": 777
       },
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 84
+        "count": 83
       },
       {
         "id": "postprocessing",
@@ -474,22 +476,22 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 232
+        "count": 231
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 448
+        "count": 447
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 353
+        "count": 352
       },
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 105
+        "count": 104
       },
       {
         "id": "interaction-game-ui",

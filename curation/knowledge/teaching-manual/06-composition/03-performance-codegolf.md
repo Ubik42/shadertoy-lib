@@ -59,15 +59,15 @@
 - Shader 数量：37
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
-- 预览能力：完整可预览 26，媒体缺失 11
+- 预览能力：完整可预览 37
 - 整理质量：初次深读 37，二次复查 37，二次审计候选 30
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
+| 技术实现/运行能力/可完整预览 | 37 |
 | 技术实现/几何生成/SDF_Raymarching | 31 |
-| 技术实现/运行能力/可完整预览 | 26 |
 | 技术实现/渲染与材质/体积渲染 | 20 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 19 |
 | 技术实现/运行能力/依赖外部媒体 | 17 |
@@ -76,8 +76,8 @@
 | 技术实现/状态与模拟/反馈 Buffer | 13 |
 | 技术实现/程序信号/Hash_随机 | 12 |
 | 技术实现/后处理/Bloom_Glow | 12 |
-| 技术实现/运行能力/缺失媒体资源 | 11 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 10 |
+| 技术实现/音视频与输入/纹理采样 | 10 |
 
 ## 技术簇与合并阅读
 
@@ -85,7 +85,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（7）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。 本章目标仍然是：学习短代码、高性价比近似、循环预算和视觉错觉。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习短代码、高性价比近似、循环预算和视觉错觉。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -133,7 +133,7 @@
 
 ### 音频、鼠标、键盘与交互控制（3）
 
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/缺失媒体资源、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：学习短代码、高性价比近似、循环预算和视觉错觉。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：学习短代码、高性价比近似、循环预算和视觉错觉。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -143,7 +143,7 @@
 
 ### 空间重复、镜像、折叠与分形距离估计（3）
 
-合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow。 本章目标仍然是：学习短代码、高性价比近似、循环预算和视觉错觉。
+合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览。 本章目标仍然是：学习短代码、高性价比近似、循环预算和视觉错觉。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -172,7 +172,7 @@
 
 ### 大型场景组织、材质 ID、模块化与镜头（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Hash_随机。 本章目标仍然是：学习短代码、高性价比近似、循环预算和视觉错觉。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/分形_空间折叠。 本章目标仍然是：学习短代码、高性价比近似、循环预算和视觉错觉。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -189,7 +189,7 @@
 - 难度与角色：5 / 参考，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc0）
 - 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、高度场追踪、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、视频输入
-- Pass/Input：pass buffer 2，common 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 2，common 1，image 1；input buffer 2，musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -227,7 +227,7 @@
 - 难度与角色：5 / 参考，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_timeline_intro）
 - 技术标签：音频、鼠标、键盘与交互控制、Shader 内应用、小游戏、GUI 与文字系统、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、CRT_Glitch_扫描线、分形_空间折叠、Hash_随机、体积渲染
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -303,7 +303,7 @@ Primitive Portrait 是一个用少量多面体和路径追踪阴影生成肖像�
 - 难度与角色：5 / 参考，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制、星空、星云、行星与宇宙尺度、SDF_Raymarching、音乐 FFT、视频输入、分形_空间折叠、Value_Perlin_Simplex 噪声
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -341,7 +341,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 - 难度与角色：5 / 参考，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、PBR、BRDF、粗糙度与金属度、解析几何求交、SDF_Raymarching、音乐 FFT、视频输入、Bloom_Glow
-- Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -379,7 +379,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 - 难度与角色：5 / 封顶，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声
-- Pass/Input：pass buffer 1，common 1，image 1；input buffer 1，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 1，common 1，image 1；input buffer 1，musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -417,7 +417,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 - 难度与角色：5 / 封顶，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_pc4k_timeline_madtracing_deep）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、地形、山谷、沙漠与自然场景、SDF_Raymarching、音乐 FFT、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声
-- Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -455,7 +455,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 - 难度与角色：5 / 封顶，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、SDF_Raymarching、Blur_Gaussian_Bokeh、分形_空间折叠、法线_阴影_AO、路径追踪
-- Pass/Input：pass buffer 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 1，image 1；input buffer 2，musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -531,7 +531,7 @@ livecoding shader 往往用少数短函数承担多种形态，读时要按距�
 - 难度与角色：4 / 案例，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、音乐 FFT、纹理采样、Value_Perlin_Simplex 噪声
-- Pass/Input：pass image 1；input cubemap 1，musicstream 1，texture 1；预览 媒体缺失
+- Pass/Input：pass image 1；input cubemap 1，musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
 
@@ -568,7 +568,7 @@ livecoding shader 往往用少数短函数承担多种形态，读时要按距�
 - 难度与角色：4 / 案例，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、视频输入、Bloom_Glow、CRT_Glitch_扫描线
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -946,7 +946,7 @@ code-golf 可以用输出颜色变量暂存 raymarch 状态。；f.x-- > 0. 这�
 - 难度与角色：4 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_codegolf_dust_volume_deep）
 - 技术标签：云、雾、烟与体积积分、空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、纹理采样、色散_RGB Shift、分形_空间折叠、Hash_随机
-- Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1，texture 1；预览 媒体缺失
+- Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1439,7 +1439,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 - 难度与角色：4 / 案例，优先级 82
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、高度场追踪、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、fBM_多层噪声、分形_空间折叠、体积渲染
-- Pass/Input：pass image 1；input musicstream 1，texture 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
 

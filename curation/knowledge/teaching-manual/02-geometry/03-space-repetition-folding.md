@@ -59,19 +59,19 @@
 - Shader 数量：92
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
-- 预览能力：完整可预览 89，媒体缺失 3
+- 预览能力：完整可预览 91，视觉可预览 1
 - 整理质量：初次深读 92，二次复查 92，二次审计候选 46
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/运行能力/可完整预览 | 89 |
+| 技术实现/运行能力/可完整预览 | 91 |
 | 技术实现/几何生成/SDF_Raymarching | 86 |
 | 技术实现/程序信号/分形_空间折叠 | 77 |
 | 技术实现/渲染与材质/法线_阴影_AO | 65 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 45 |
-| 技术实现/渲染与材质/体积渲染 | 37 |
+| 技术实现/渲染与材质/体积渲染 | 36 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 33 |
 | 技术实现/程序信号/Hash_随机 | 27 |
 | 技术实现/后处理/Bloom_Glow | 24 |
@@ -124,7 +124,7 @@
 
 ### 云、雾、烟与体积积分（6）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/程序信号/分形_空间折叠、技术实现/渲染与材质/体积渲染、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/程序信号/分形_空间折叠、技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -822,7 +822,7 @@ Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码�
 - 难度与角色：5 / 参考，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、键盘、鼠标、音乐 FFT、纹理采样
-- Pass/Input：pass buffer 2，image 1；input buffer 4，keyboard 2，texture 2，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 2，image 1；input buffer 4，keyboard 2，texture 2，musicstream 1；预览 视觉可预览
 
 **为什么读它**
 
@@ -1770,7 +1770,7 @@ P(z) 路径函数同时驱动相机和场景反向偏移，是飞行隧道类 sh
 - 难度与角色：5 / 参考，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_kifs_fractalscape）
 - 技术标签：云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射
-- Pass/Input：pass buffer 1，image 1；input buffer 1，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 1，image 1；input buffer 1，musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -2450,7 +2450,7 @@ Mandelbrot/Julia 不只能按迭代次数上色，也可以把最终 z 当作 pa
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：火焰、极光、闪电、等离子与能量线、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Bloom_Glow、分形_空间折叠、Value_Perlin_Simplex 噪声、反射_折射_Fresnel、体积渲染
+- 技术标签：火焰、极光、闪电、等离子与能量线、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Bloom_Glow、分形_空间折叠、Value_Perlin_Simplex 噪声、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2677,7 +2677,7 @@ orbit trap 不只可用于贴图式调色，也可以记录首次命中迭代数
 - 难度与角色：2 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制、视频输入、Blur_Gaussian_Bokeh、Domain Warping、分形_空间折叠、体积渲染
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 

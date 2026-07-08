@@ -78,3 +78,13 @@ Buffer B 采样的是 G-buffer 里已编码的光照/材质信息，而 Buffer C
 - 资源判断：没有模型、贴图或音频资源；所有几何和光源都是程序测试场。真实依赖是 keyboard/mouse 状态、多个 feedback buffer 和稳定的历史帧。
 - 当前预览问题：默认截图偏暗且不覆盖交互相机/参数；要看算法效果，应比较 direct-only、horizon trace、temporal accumulation 的分阶段输出。
 - 教学定位：放入“屏幕空间 GI / Horizon Integral / Bitmask Visibility / Temporal Denoise”章节；后续导出 Buffer A/B/C/Image 对比和 keyboard 参数切换样例。
+
+## 质量审计记录
+
+复查日期：2026-07-08
+
+- 分类结论：归入“屏幕空间 GI / G-buffer / horizon visibility bitmask / temporal denoise / keyboard-mouse interaction”。不归入 path tracing；它虽然做 global illumination 近似，但没有世界空间随机路径采样、Monte Carlo bounce 或 progressive path tracer 结构。
+- 源码证据：Common 的 `Trace` 只服务于程序测试场和 G-buffer 生成；GI 主体在 Buffer B 读取 Buffer A 的屏幕空间属性，沿屏幕方向走样本，把样本遮挡角度写入 32-bit `BitMask`，用 `CountBits(SBitMask & (~BitMask))` 只累加新可见 horizon 区间。
+- 多 pass 重点：Buffer A 写材质/发光、法线、深度和相机状态；Buffer B 做 horizon light gathering；Buffer C 做上一帧重投影、空间 denoise 和最多 64 帧累积；Buffer D 保存上一帧 G-buffer；Image 只做 ACES/gamma 输出。
+- 运行与预览：不依赖外部媒体资源。默认静帧偏暗会低估间接光效果，教学截图应同时展示 Buffer B 的单帧噪声、Buffer C 的累积降噪和最终 Image。
+- 学习拆法：先解释 G-buffer 里存的 packed color/normal/depth，再解释 horizon bitmask 如何近似遮挡，最后对比 path tracing 的差异：本例速度来自“只看屏幕已有信息”，代价是屏幕外光源、遮挡和历史错配不可避免。

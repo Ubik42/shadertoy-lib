@@ -59,7 +59,7 @@
 - Shader 数量：16
 - 难度范围：3-5
 - 角色结构：核心 6，教程 3，进阶 3，参考 2，案例 1，封顶 1
-- 预览能力：完整可预览 11，媒体缺失 3，视觉可预览 2
+- 预览能力：完整可预览 14，视觉可预览 2
 - 整理质量：初次深读 16，二次复查 16，二次审计候选 15
 
 高频辅助技术：
@@ -69,9 +69,9 @@
 | 技术实现/几何生成/SDF_Raymarching | 16 |
 | 技术实现/渲染与材质/体积渲染 | 15 |
 | 技术实现/渲染与材质/法线_阴影_AO | 14 |
+| 技术实现/运行能力/可完整预览 | 14 |
 | 技术实现/渲染与材质/次表面散射 | 12 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 11 |
-| 技术实现/运行能力/可完整预览 | 11 |
 | 技术实现/运行能力/依赖 Volume 资源 | 11 |
 | 技术实现/程序信号/Hash_随机 | 9 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 9 |
@@ -85,7 +85,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（8）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染、技术实现/程序信号/Hash_随机。 本章目标仍然是：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览。 本章目标仍然是：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -240,7 +240,7 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 - 难度与角色：5 / 参考，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、鼠标、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
-- Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -468,7 +468,7 @@ SDF 软体材质可以用噪声扰动体积边界。；次表面散射可通过�
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_input_cc_by_nc_sa_3）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、Hash、随机、噪声与 fBM、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、色调映射
-- Pass/Input：pass image 1；input musicstream 1，texture 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
 
@@ -655,7 +655,7 @@ abs(mod(length(p),period)-period/2) 是生成同心薄壳的紧凑写法。；�
 - 难度与角色：4 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_jellyfish_volume_tentacles）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、水体与海面、曲线_线段距离、SDF_Raymarching、鼠标、色调映射、Hash_随机、法线_阴影_AO
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 

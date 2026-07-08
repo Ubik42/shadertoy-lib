@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T09:34:31.927Z",
+  "generated_at": "2026-07-08T09:42:53.440Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -1015,12 +1015,12 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/粒子系统"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -2216,11 +2216,11 @@
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -2486,10 +2486,10 @@
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -3024,13 +3024,13 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -3975,11 +3975,11 @@
         "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/Hash_随机",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -6554,10 +6554,10 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/依赖音频",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -9551,11 +9551,11 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -9816,10 +9816,10 @@
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -13234,13 +13234,13 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/流体模拟"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -13656,13 +13656,13 @@
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -16609,13 +16609,13 @@
         "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -20360,12 +20360,12 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -21732,12 +21732,12 @@
       "technique_paths": [
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -21873,13 +21873,13 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -22836,12 +22836,12 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/本地预览异常待排查",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -23775,7 +23775,6 @@
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
@@ -25014,15 +25013,15 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -26896,10 +26895,8 @@
       "likes": 268,
       "topics": [
         "lighting-materials",
-        "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
-        "space-energy",
         "interaction-game-ui",
         "visual-composition"
       ],
@@ -28847,11 +28844,11 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -29527,10 +29524,10 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/依赖音频",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -31808,11 +31805,11 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -34677,11 +34674,11 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -34958,11 +34955,11 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -35499,12 +35496,12 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -35890,15 +35887,15 @@
         "技术实现/音视频与输入/音乐 FFT",
         "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -36728,13 +36725,13 @@
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -38130,13 +38127,13 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -38676,11 +38673,11 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -39350,11 +39347,11 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -41905,10 +41902,10 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -44296,12 +44293,12 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -44437,14 +44434,14 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -47746,13 +47743,13 @@
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -48031,12 +48028,12 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -49747,10 +49744,10 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -52550,11 +52547,11 @@
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -53885,12 +53882,12 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/本地预览异常待排查",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -54025,11 +54022,11 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -59552,12 +59549,12 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -60506,13 +60503,13 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/本地预览异常待排查",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -61608,11 +61605,11 @@
         "技术实现/程序信号/Domain Warping",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/时间累积"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -62830,7 +62827,6 @@
         "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
@@ -63246,12 +63242,12 @@
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -66609,13 +66605,13 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -68773,11 +68769,11 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -69046,13 +69042,13 @@
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -70131,12 +70127,12 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -71727,10 +71723,10 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -74274,12 +74270,12 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -75208,12 +75204,12 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/本地预览异常待排查",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -75353,13 +75349,13 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -76588,12 +76584,12 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -77393,11 +77389,11 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/粒子系统"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -77797,12 +77793,12 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -82495,10 +82491,10 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -83183,13 +83179,13 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -83324,14 +83320,14 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -84464,13 +84460,13 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -85973,12 +85969,12 @@
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -87321,10 +87317,10 @@
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -91152,10 +91148,10 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/运行能力/依赖音频",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -94091,10 +94087,10 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -94235,12 +94231,12 @@
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -96738,12 +96734,12 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -97158,10 +97154,10 @@
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -99500,10 +99496,10 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -101299,12 +101295,12 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/时间累积"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -106035,11 +106031,11 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -106318,12 +106314,12 @@
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -106455,7 +106451,6 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体"
@@ -106510,19 +106505,19 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "composition.large-scene-organization",
+            "chapter": "foundation.shaping-2d",
             "score": 6,
-            "reason": "完整作品 topic"
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 12,
-            "reason": "技术是路径追踪工程"
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           },
           {
-            "chapter": "composition.large-scene-organization",
+            "chapter": "foundation.shaping-2d",
             "score": 10,
-            "reason": "文本强调完整场景组织"
+            "reason": "主分类是图案几何"
           }
         ],
         "manual_reasons": [
@@ -106855,8 +106850,8 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
@@ -106864,7 +106859,7 @@
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -112376,16 +112371,13 @@
       "sequence": 827,
       "id": "XlsBDj",
       "name": "♫ Neuron proximitors",
-      "zh_subtitle": "♫ Neuron proximitors 是一个♫ Neuro...",
+      "zh_subtitle": "♫ Neuron proximitors 是一个音频驱动的 G...",
       "author": "patu",
       "source_url": "https://www.shadertoy.com/view/XlsBDj",
       "document_path": "curation/deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md",
       "likes": 128,
       "topics": [
-        "raymarching-sdf",
         "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
         "audio-sound"
@@ -112407,10 +112399,11 @@
       "difficulty": 4,
       "role": "core",
       "priority": 89,
-      "why_learn": "♫ Neuron proximitors 是一个♫ Neuron proximitors 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 volumetric rendering、temporal feedback / accumulation、audio / sound reactive。它还…",
+      "why_learn": "♫ Neuron proximitors 是一个音频驱动的 GPU 点状态网络。Buffer A 用前 64 行维护点的位置、速度、最近邻目标和音量采样；Image pass 读取这些状态，把点和最近邻线段画成会随音乐触发的发光关系图。它适合作为“buffer 存粒子状态 + 音频控制拓扑连接”的学习案例。",
       "key_takeaways": [
-        "用密度场积分塑造云、雾、烟或体积光。",
-        "用上一帧 buffer 做时间积累、反馈或稳定采样。",
+        "用上一帧 buffer 保存点的位置、速度和触发强度，让 fragment shader 形成小型状态系统。",
+        "用音频频谱/波形改变连接阈值和发光强度，得到节拍驱动的拓扑变化。",
+        "用点到线段距离函数把最近邻关系渲染为细线，比直接画粒子更容易读出结构。",
         "把外部纹理/音频/视频等输入当作可替换资源层。"
       ],
       "prerequisites": [
@@ -112423,7 +112416,7 @@
         "把场景和后期拆成两个 pass",
         "写一个简单 TAA/累积 buffer"
       ],
-      "visual_category": "主分类/自然与环境/水体/河流_湖泊",
+      "visual_category": "主分类/抽象与图案/几何阵列",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -112431,17 +112424,15 @@
         "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -112510,7 +112501,7 @@
           "音乐驱动的 neuron/proximity feedback",
           "Buffer A 自反馈维护点/线段距离场并采样 musicstream，Image 展示累积结构，适合音频 feedback 粒子路线"
         ],
-        "summary_excerpt": "♫ Neuron proximitors 是一个♫ Neuron proximitors 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 volumetric rendering、temporal feedback / accumulation、audio / sound reactive。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "♫ Neuron proximitors 是一个音频驱动的 GPU 点状态网络。Buffer A 用前 64 行维护点的位置、速度、最近邻目标和音量采样；Image pass 读取这些状态，把点和最近邻线段画成会随音乐触发的发光关系图。它适合作为“buffer 存粒子状态 + 音频控制拓扑连接”的学习案例。"
       }
     },
     {
@@ -117389,13 +117380,13 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/时间累积"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -117671,12 +117662,12 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/时间累积"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -118229,11 +118220,11 @@
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -118640,10 +118631,10 @@
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -123948,7 +123939,7 @@
       "sequence": 911,
       "id": "XdG3zd",
       "name": "Where the River Goes (+ PostFX)",
-      "zh_subtitle": "程序水体与波浪效果",
+      "zh_subtitle": "视觉判断：Where the River Goes (+ Po...",
       "author": "P_Malin",
       "source_url": "https://www.shadertoy.com/view/XdG3zd",
       "document_path": "curation/deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md",
@@ -123956,14 +123947,10 @@
       "topics": [
         "raymarching-sdf",
         "procedural-noise",
-        "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "audio-sound",
         "texture-media",
         "visual-composition"
       ],
@@ -123986,10 +123973,10 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 97,
-      "why_learn": "Where the River Goes (+ PostFX) 是一个程序化水体或海面效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、height-field / terrain tracing、procedural noise / fbm、lighting / material…",
+      "why_learn": "Where the River Goes (+ PostFX) 是一个程序化河流漫游场景。Buffer A 负责高度场河谷、水面求交、泡沫、反射折射和 CoC 输出；Buffer B 做 golden-angle DOF；Image pass 做 bloom、tonemap 和暗角。Buffer A 使用两张纹理作为地表/天空云纹理，Image pass …",
       "key_takeaways": [
         "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "用高度场求交和法线估计构造地形、水面或海面。",
+        "用高度场求交和法线估计构造地形、河床和浅水面。",
         "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
         "把最终调色、暗角、bloom、gamma 等放在末端 pass。"
       ],
@@ -124006,44 +123993,48 @@
       "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
+        "技术实现/音视频与输入/视频输入",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/fBM_多层噪声",
+        "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖音频",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源",
-        "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/粒子系统"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
+            "chapter": "foundation.hash-random-noise",
             "score": 18,
-            "reason": "文本强调模拟系统"
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
           },
           {
             "chapter": "material.postprocess-color",
@@ -124079,18 +124070,13 @@
             "chapter": "systems.multipass-feedback",
             "score": 20,
             "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
           }
         ],
         "manual_reasons": [
           "河流地形、水面流动和 PostFX",
           "TraceWater/GetBaseFlow/GetRiverMeander/SampleWaterFoam 与 Buffer/PostFX/musicstream 组合完整河流场景，是自然水体高级参考"
         ],
-        "summary_excerpt": "Where the River Goes (+ PostFX) 是一个程序化水体或海面效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、height-field / terrain tracing、procedural noise / fbm、lighting / material shading。它还会采样 musicstream、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Where the River Goes (+ PostFX) 是一个程序化河流漫游场景。Buffer A 负责高度场河谷、水面求交、泡沫、反射折射和 CoC 输出；Buffer B 做 golden-angle DOF；Image pass 做 bloom、tonemap 和暗角。Buffer A 使用两张纹理作为地表/天空云纹理，Image pass metadata 中带有 musicstream，但源码未采样该音频通道。"
       }
     },
     {
@@ -126017,14 +126003,14 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
+        "技术实现/运行能力/仅视觉预览",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -130869,13 +130855,13 @@
         "技术实现/后处理/Bloom_Glow",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/路径追踪",
+        "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
@@ -135882,10 +135868,10 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖音频",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖外部媒体"
       ],
-      "preview_capability": "missing-media",
+      "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [

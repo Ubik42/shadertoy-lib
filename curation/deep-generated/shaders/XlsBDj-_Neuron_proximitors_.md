@@ -8,13 +8,13 @@ source_url: https://www.shadertoy.com/view/XlsBDj
 local_folder: assets/love-top-1000/000128-XlsBDj-_Neuron_proximitors_
 thumbnail: assets/love-top-1000/000128-XlsBDj-_Neuron_proximitors_/thumbnail.jpg
 render_sample:
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_audio_nearest_neighbor_points
 draft_source: curation/generated/shaders/XlsBDj-_Neuron_proximitors_.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：♫ Neuron proximitors  主要归入 uncategorized: 未归类视觉效果。
+视觉判断：♫ Neuron proximitors 是一个暗色背景上的音频响应点图。画面由几十个彩色发光点、最近邻连接线和随节拍开合的亮度组成，像神经元关系图或粒子网络，不是云雾、体积场或真实几何场景。
 
 原始标签包括：points, buffer。
 
@@ -24,9 +24,9 @@ draft_source: curation/generated/shaders/XlsBDj-_Neuron_proximitors_.md
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 high。
+代码结构为 self-feedback buffer + image，复杂度为 medium-high。
 
-主要技术归类为：volumetric-rendering: volumetric rendering；temporal-feedback: temporal feedback / accumulation；audio-reactive: audio / sound reactive。
+主要技术归类为：temporal-feedback: temporal feedback / accumulation；particle-state: GPU buffer point state；audio-reactive: audio / sound reactive；curve-segment: nearest-neighbor line rendering。
 
 - GLSL 行数：127
 - GLSL 字节数：3857
@@ -50,12 +50,13 @@ Pass 结构如下：
 
 ## 重写简介
 
-♫ Neuron proximitors  是一个♫ Neuron proximitors  相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 volumetric rendering、temporal feedback / accumulation、audio / sound reactive。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+♫ Neuron proximitors 是一个音频驱动的 GPU 点状态网络。Buffer A 用前 64 行维护点的位置、速度、最近邻目标和音量采样；Image pass 读取这些状态，把点和最近邻线段画成会随音乐触发的发光关系图。它适合作为“buffer 存粒子状态 + 音频控制拓扑连接”的学习案例。
 
 ## 可复用技巧
 
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 用上一帧 buffer 保存点的位置、速度和触发强度，让 fragment shader 形成小型状态系统。
+- 用音频频谱/波形改变连接阈值和发光强度，得到节拍驱动的拓扑变化。
+- 用点到线段距离函数把最近邻关系渲染为细线，比直接画粒子更容易读出结构。
 - 把外部纹理/音频/视频等输入当作可替换资源层。
 
 ## 局限
@@ -79,6 +80,15 @@ Pass 结构如下：
 - 关键实现：Buffer A 第 0 列保存点的位置和速度，第 1 列保存最近邻点位置和触发强度，第 2 列复制 musicstream 中的音量采样；每帧从上一帧 buffer 读回点状态并推进位置。第 1 列会遍历 64 个点，用 `distance` 找最近邻，并用音量 `vol` 改变连接阈值和触发状态。
 - 绘制方式：Image pass 遍历 64 个点，读取两列点数据和第 2 列音量，用 `SqDistancePtSegment` 把最近邻连接画成细线，同时叠加点的光斑和颜色。它不是体积渲染，而是“buffer computed points + audio reactive nearest-neighbor graph”。
 - 学习价值：适合作为“GPU buffer 存点状态、用音频控制拓扑连接”的小型案例。后续可复用到神经网络视觉、粒子关系图、节拍驱动线段生长等效果。
+
+## 质量审计记录
+
+复查日期：2026-07-08
+
+- 分类结论：归入“多 pass 反馈 / 粒子状态 / 音频响应 / 线段距离渲染”。不归入 raymarching、SDF、体积云或材质光照案例；旧草稿里的 volumetric 判断来自机器误判。
+- 源码证据：Buffer A 的第 0 列保存点位置和速度，第 1 列保存最近邻点与触发衰减，第 2 列复制 `musicstream` 采样。最近邻搜索只遍历 64 个点，核心控制是 `d < 1. - vol`，所以音量越高，连接阈值和触发状态越明显改变。
+- 预览要求：需要连续帧让 Buffer A 状态稳定；音频通道可用 WebAudio/synthetic fallback 生成 FFT/waveform 纹理，但精确听感取决于原 SoundCloud 流是否可用。
+- 教学拆法：先把 Buffer A 当成 64x3 的小数据表讲清楚，再看 Image pass 如何用 `SqDistancePtSegment` 把“数据关系”变成线段视觉。这个例子比大规模粒子系统更适合入门理解“buffer 即状态表”。
 
 ## 结构化初稿来源
 

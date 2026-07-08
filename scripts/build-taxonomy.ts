@@ -81,7 +81,7 @@ const markdownOutFile = resolve(repoRoot, 'curation/knowledge/taxonomy-map.md');
 
 const visualRules: Rule[] = [
   { path: 'visual.nature.water.ocean-sea', topicBoosts: ['water-terrain-nature'], signals: terms([['海面|海浪|海洋|大海|\\bsea\\b|ocean|waves?|seascape', 26]]) },
-  { path: 'visual.nature.water.river-lake', topicBoosts: ['water-terrain-nature'], signals: terms([['河流|湖泊|湖水|river|lake|stream', 18]]) },
+  { path: 'visual.nature.water.river-lake', topicBoosts: ['water-terrain-nature'], signals: terms([['河流|湖泊|湖水|river|lake|stream', 28]]) },
   { path: 'visual.nature.water.underwater', signals: terms([['水下|潜水|underwater|submerge|submerged', 18]]) },
   { path: 'visual.nature.water.rain-droplets', signals: terms([['雨滴|水珠|玻璃水|raindrop|rain drop|droplet|wet glass', 18]]) },
   { path: 'visual.nature.water.caustics', signals: terms([['焦散|水光|caustic|caustics', 18]]) },
@@ -104,7 +104,7 @@ const visualRules: Rule[] = [
   { path: 'visual.cosmic-sci-fi.spacecraft-structure', signals: terms([['飞船|太空结构|spaceship|spacecraft|starship|space station', 18]]) },
   { path: 'visual.cosmic-sci-fi.energy-laser-plasma', topicBoosts: ['space-energy'], signals: terms([['能量|激光|等离子|闪电|火焰|energy|laser|plasma|lightning|electric|fire|flame|lava', 18]]) },
   { path: 'visual.material-object.glass-crystal-gem', signals: terms([['玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel', 30]]) },
-  { path: 'visual.material-object.metal-pbr', topicBoosts: ['lighting-materials'], signals: terms([['金属|金属感|metal|metallic|gold|silver', 24]]) },
+  { path: 'visual.material-object.metal-pbr', topicBoosts: ['lighting-materials'], signals: terms([['金属|金属感|metal|metallic|\\bgold\\b|\\bsilver\\b', 24]]) },
   { path: 'visual.material-object.wax-skin-sss', signals: terms([['蜡质|皮肤|次表面|skin|wax', 30]]) },
   { path: 'visual.material-object.liquid-slime-gel', signals: terms([['液体|黏液|凝胶|\\bslime\\b|\\bgel\\b|\\bliquid\\b', 24]]) },
   { path: 'visual.material-object.mechanical-device', signals: terms([['机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device', 24]]) },
@@ -230,6 +230,22 @@ function hasActiveAudioInput(record: KnowledgeRecord, haystack: string): boolean
   return hasActiveMusicInput(record, haystack);
 }
 
+function pathTracingMarkedNegative(text: string): boolean {
+  return [
+    /screen[-\s]?space[^。；\n]{0,100}(?:GI|global illumination|horizon)/i,
+    /(?:不是|并非|非|not)\s*(?:path[-\s]?tracing|ray[-\s]?tracing|路径追踪|光线追踪)/i,
+    /(?:path[-\s]?tracing|ray[-\s]?tracing|路径追踪|光线追踪)[^。；\n]{0,80}(?:不是|并非|非|not)/i,
+  ].some((pattern) => pattern.test(text));
+}
+
+function volumetricMarkedNegative(text: string): boolean {
+  return [
+    /(?:不是|并非|非|not)[^。；\n]{0,30}(?:volumetric|clouds?|fog|mist|云|云雾|体积(?:渲染|云|雾|场|密度|散射))/i,
+    /(?:不是|并非|非|not)\s*(?:volumetric|volume\s+rendering|体积(?:渲染|云|雾|场|密度|散射))/i,
+    /(?:volumetric|volume\s+rendering|体积(?:渲染|云|雾|场|密度|散射))[^。；\n]{0,80}(?:不是|并非|非|not|误判)/i,
+  ].some((pattern) => pattern.test(text));
+}
+
 function labelFor(nodeByPath: Map<string, FlatNode>, path: string): string {
   return nodeByPath.get(path)?.label_path ?? path;
 }
@@ -288,6 +304,27 @@ function visualHaystack(record: KnowledgeRecord): string {
 
 function scoreRule(rule: Rule, record: KnowledgeRecord, haystack: string, includeBoosts = true): RuleResult {
   if (rule.path === 'technique.media-input.music-fft' && !hasActiveMusicInput(record, haystack)) {
+    return { path: rule.path, score: 0, matched_terms: [] };
+  }
+  if (
+    rule.path === 'technique.rendering-material.path-tracing'
+    && !(record.topics ?? []).includes('path-tracing')
+    && pathTracingMarkedNegative(haystack)
+  ) {
+    return { path: rule.path, score: 0, matched_terms: [] };
+  }
+  if (
+    rule.path === 'technique.rendering-material.volumetric-rendering'
+    && !(record.topics ?? []).includes('volumetric-clouds')
+    && volumetricMarkedNegative(haystack)
+  ) {
+    return { path: rule.path, score: 0, matched_terms: [] };
+  }
+  if (
+    rule.path.startsWith('visual.nature.sky-atmosphere')
+    && !(record.topics ?? []).includes('volumetric-clouds')
+    && volumetricMarkedNegative(haystack)
+  ) {
     return { path: rule.path, score: 0, matched_terms: [] };
   }
   if (rule.path === 'technique.state-simulation.particles' && !(record.topics ?? []).includes('simulation-fluid')) {

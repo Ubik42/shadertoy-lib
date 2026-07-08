@@ -59,7 +59,7 @@
 - Shader 数量：60
 - 难度范围：3-5
 - 角色结构：进阶 18，参考 17，核心 16，教程 7，封顶 2
-- 预览能力：完整可预览 39，视觉可预览 18，媒体缺失 3
+- 预览能力：完整可预览 41，视觉可预览 19
 - 整理质量：初次深读 60，二次复查 60，二次审计候选 60
 
 高频辅助技术：
@@ -70,7 +70,7 @@
 | 技术实现/状态与模拟/反馈 Buffer | 58 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 45 |
 | 技术实现/状态与模拟/流体模拟 | 45 |
-| 技术实现/运行能力/可完整预览 | 39 |
+| 技术实现/运行能力/可完整预览 | 41 |
 | 技术实现/运行能力/依赖外部媒体 | 36 |
 | 技术实现/音视频与输入/鼠标 | 34 |
 | 技术实现/状态与模拟/粒子系统 | 32 |
@@ -85,7 +85,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（51）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/状态与模拟/多 Pass 管线、技术实现/状态与模拟/反馈 Buffer、技术实现/运行能力/依赖键盘_鼠标交互。 本章目标仍然是：学习如何把状态压进纹理，在 GPU 上推进动态系统。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/状态与模拟/多 Pass 管线、技术实现/状态与模拟/反馈 Buffer、技术实现/运行能力/可完整预览。 本章目标仍然是：学习如何把状态压进纹理，在 GPU 上推进动态系统。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -117,7 +117,7 @@
 - 难度与角色：5 / 封顶，优先级 98
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_global_ecology_simulation）
 - 技术标签：星空、星云、行星与宇宙尺度、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、云、雾、烟与体积积分、SDF_Raymarching、键盘、鼠标、Bloom_Glow
-- Pass/Input：pass buffer 4，common 1，image 1；input buffer 15，keyboard 2，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 4，common 1，image 1；input buffer 15，keyboard 2，musicstream 1；预览 视觉可预览
 
 **为什么读它**
 
@@ -988,7 +988,7 @@ Buffer A 存储 1-bit 海陆地图，数据由压缩位图和调色板解码。B
 - 难度与角色：5 / 进阶，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fluid_voronoi_mosaic_deep）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、曲线_线段距离、鼠标、音乐 FFT、Voronoi_Cellular、依赖音频
-- Pass/Input：pass buffer 4，image 1；input buffer 12，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 4，image 1；input buffer 12，musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1404,7 +1404,7 @@ Lava blaster 是一个流体、烟雾或粒子类动态效果。代码结构属�
 - 难度与角色：5 / 参考，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_conservative_sph_like_fluid_musicstream_metadata）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、Cubemap、麦克风_摄像头、视频输入、Hash_随机、Value_Perlin_Simplex 噪声
-- Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，cubemap 1，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，cubemap 1，musicstream 1；预览 完整可预览
 
 **为什么读它**
 

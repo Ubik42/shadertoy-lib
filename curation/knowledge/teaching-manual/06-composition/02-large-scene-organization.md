@@ -59,7 +59,7 @@
 - Shader 数量：47
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
-- 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
+- 预览能力：完整可预览 41，视觉可预览 6
 - 整理质量：初次深读 47，二次复查 47，二次审计候选 41
 
 高频辅助技术：
@@ -67,8 +67,8 @@
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/几何生成/SDF_Raymarching | 44 |
+| 技术实现/运行能力/可完整预览 | 41 |
 | 技术实现/渲染与材质/法线_阴影_AO | 36 |
-| 技术实现/运行能力/可完整预览 | 34 |
 | 技术实现/运行能力/依赖外部媒体 | 31 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 28 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 27 |
@@ -85,7 +85,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（22）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -98,7 +98,7 @@
 
 ### 地形、山谷、沙漠与自然场景（8）
 
-合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -122,7 +122,7 @@
 
 ### 云、雾、烟与体积积分（3）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/音视频与输入/纹理采样、技术实现/运行能力/依赖外部媒体、技术实现/程序信号/fBM_多层噪声。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -851,7 +851,7 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_voxel_outpost_scene）
 - 技术标签：星空、星云、行星与宇宙尺度、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、体素_网格遍历、鼠标
-- Pass/Input：pass buffer 1，image 1；input texture 3，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 1，image 1；input texture 3，musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1117,7 +1117,7 @@ Image + Common。Common 里放旋转、随机哈希、面板/太阳能板/六边
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：地形、山谷、沙漠与自然场景、音频、鼠标、键盘与交互控制、多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪、SDF_Raymarching、Sound Pass 合成声音、纹理采样、Bloom_Glow
-- Pass/Input：pass buffer 2，common 1，image 1，sound 1；input buffer 4，texture 4，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 2，common 1，image 1，sound 1；input buffer 4，texture 4，musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1155,7 +1155,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样、Blur_Gaussian_Bokeh
-- Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，musicstream 1，texture 1；预览 媒体缺失
+- Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1266,7 +1266,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 难度与角色：5 / 封顶，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、Bloom_Glow、色调映射、Value_Perlin_Simplex 噪声、法线_阴影_AO
-- Pass/Input：pass image 1；input texture 2，musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input texture 2，musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1493,7 +1493,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 难度与角色：5 / 封顶，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_procedural_tree_daynight_deep）
 - 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、音乐 FFT、纹理采样、抗锯齿、色调映射、Hash_随机
-- Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，texture 2，musicstream 1，volume 1；预览 媒体缺失
+- Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，texture 2，musicstream 1，volume 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1755,7 +1755,7 @@ Voronoi 最近点可以给对象 id，次近距离差可以给街道/边界。�
 - 难度与角色：5 / 参考，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、风格化插画、海报、笔触与非真实感渲染、解析几何求交、SDF_Raymarching、音乐 FFT、视频输入、抗锯齿
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1793,7 +1793,7 @@ Matroshka! 是一个以程序几何为核心的三维 shader。代码结构属�
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
-- Pass/Input：pass image 1；input texture 2，musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input texture 2，musicstream 1；预览 完整可预览
 
 **为什么读它**
 

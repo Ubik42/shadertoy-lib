@@ -59,14 +59,14 @@
 - Shader 数量：58
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
-- 预览能力：完整可预览 57，媒体缺失 1
+- 预览能力：完整可预览 58
 - 整理质量：初次深读 58，二次复查 58，二次审计候选 16
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/运行能力/可完整预览 | 57 |
+| 技术实现/运行能力/可完整预览 | 58 |
 | 技术实现/几何生成/SDF_Raymarching | 39 |
 | 技术实现/后处理/抗锯齿 | 27 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 23 |
@@ -98,7 +98,7 @@
 
 ### Hash、随机、噪声与 fBM（10）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -745,7 +745,7 @@ fwidth 可以用来给程序化阶梯、fract、floor、grid line 做屏幕空�
 - 难度与角色：4 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3_musicstream_unused）
 - 技术标签：Hash、随机、噪声与 fBM、大型场景组织、材质 ID、模块化与镜头、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
-- Pass/Input：pass common 1，image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass common 1，image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 

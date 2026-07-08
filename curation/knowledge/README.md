@@ -43,7 +43,7 @@ npm run learning:build
 - Active topics: 18
 - With render samples: 663
 - With local source folders: 1000
-- Complete preview records: 849
+- Complete preview records: 914
 
 ## AI Entry Points
 

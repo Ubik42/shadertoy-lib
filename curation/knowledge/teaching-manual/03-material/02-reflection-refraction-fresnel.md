@@ -59,7 +59,7 @@
 - Shader 数量：40
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
-- 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
+- 预览能力：完整可预览 37，视觉可预览 3
 - 整理质量：初次深读 40，二次复查 40，二次审计候选 28
 
 高频辅助技术：
@@ -68,8 +68,8 @@
 |---|---:|
 | 技术实现/渲染与材质/反射_折射_Fresnel | 40 |
 | 技术实现/几何生成/SDF_Raymarching | 38 |
+| 技术实现/运行能力/可完整预览 | 37 |
 | 技术实现/渲染与材质/法线_阴影_AO | 34 |
-| 技术实现/运行能力/可完整预览 | 34 |
 | 技术实现/运行能力/依赖外部媒体 | 29 |
 | 技术实现/音视频与输入/Cubemap | 20 |
 | 技术实现/音视频与输入/纹理采样 | 19 |
@@ -441,7 +441,7 @@ Buffer A 是完整主体渲染。Scene 用 Sphere、Box、UnionSoft、SubstractR
 - 难度与角色：5 / 进阶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、SDF_Raymarching、音乐 FFT、视频输入、分形_空间折叠、反射_折射_Fresnel、体积渲染
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -517,7 +517,7 @@ Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF 
 - 难度与角色：3 / 核心，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_heartfelt_rain_window_deep）
 - 技术标签：水体与海面、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、SDF_Raymarching、鼠标、纹理采样、Blur_Gaussian_Bokeh、色调映射
-- Pass/Input：pass image 1；input musicstream 2，texture 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 2，texture 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1349,7 +1349,7 @@ Buffer A 是主渲染。map(p) 先用 moda 对 xz 做角向重复，生成棱镜
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 案例，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、半透明、次表面散射与有机材质、SDF_Raymarching、Cubemap、Bloom_Glow、分形_空间折叠、法线_阴影_AO、路径追踪
+- 技术标签：空间重复、镜像、折叠与分形距离估计、半透明、次表面散射与有机材质、SDF_Raymarching、Cubemap、Bloom_Glow、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1653,7 +1653,7 @@ DragonBall 是一个极简透明橙色球 SDF shader。它用 32 步 sphere trac
 - 难度与角色：4 / 案例，优先级 82
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_liquid_carbon_demoscene_dof）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、2D SDF 图形、Bloom_Glow、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、法线_阴影_AO
-- Pass/Input：pass buffer 1，image 1；input buffer 1，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 1，image 1；input buffer 1，musicstream 1；预览 完整可预览
 
 **为什么读它**
 

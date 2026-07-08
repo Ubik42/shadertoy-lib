@@ -59,7 +59,7 @@
 - Shader 数量：91
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
-- 预览能力：完整可预览 86，媒体缺失 5
+- 预览能力：完整可预览 91
 - 整理质量：初次深读 91，二次复查 91，二次审计候选 45
 
 高频辅助技术：
@@ -67,7 +67,7 @@
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/几何生成/SDF_Raymarching | 91 |
-| 技术实现/运行能力/可完整预览 | 86 |
+| 技术实现/运行能力/可完整预览 | 91 |
 | 技术实现/渲染与材质/法线_阴影_AO | 84 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 56 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 41 |
@@ -124,7 +124,7 @@
 
 ### 法线、阴影、AO 与基础光照（7）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -916,7 +916,7 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 - 难度与角色：5 / 参考，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、解析几何求交、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、Hash_随机
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1524,7 +1524,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - 难度与角色：4 / 进阶，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、鼠标、音乐 FFT、Hash_随机、Value_Perlin_Simplex 噪声
-- Pass/Input：pass image 1；input cubemap 2，musicstream 2；预览 媒体缺失
+- Pass/Input：pass image 1；input cubemap 2，musicstream 2；预览 完整可预览
 
 **为什么读它**
 
@@ -1673,7 +1673,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - 难度与角色：5 / 进阶，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、火焰、极光、闪电、等离子与能量线、大型场景组织、材质 ID、模块化与镜头、曲线_线段距离、SDF_Raymarching、色调映射、Value_Perlin_Simplex 噪声、反射_折射_Fresnel
-- Pass/Input：pass common 1，image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass common 1，image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1822,7 +1822,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 - 难度与角色：5 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：水体与海面、大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、SDF_Raymarching、鼠标、音乐 FFT、Sound Pass 合成声音、视频输入
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -3371,7 +3371,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 - 难度与角色：4 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、Hash、随机、噪声与 fBM、SDF_Raymarching、2D SDF 图形、音乐 FFT、纹理采样、Hash_随机、法线_阴影_AO
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 

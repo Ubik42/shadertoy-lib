@@ -1,7 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "",
+  "updated_at": "2026-07-08",
   "overrides": {
+    "XlsBDj": {
+      "remove": [
+        "lighting-materials",
+        "raymarching-sdf",
+        "volumetric-clouds"
+      ]
+    },
+    "XdG3zd": {
+      "remove": [
+        "audio-sound",
+        "simulation-fluid",
+        "volumetric-clouds"
+      ]
+    },
+    "dsGBzW": {
+      "remove": [
+        "path-tracing",
+        "space-energy"
+      ]
+    },
     "lscczl": {
       "add": [
         "patterns-geometry"

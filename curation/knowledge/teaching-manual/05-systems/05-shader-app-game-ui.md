@@ -59,7 +59,7 @@
 - Shader 数量：59
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
-- 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
+- 预览能力：完整可预览 38，视觉可预览 21
 - 整理质量：初次深读 59，二次复查 59，二次审计候选 41
 
 高频辅助技术：
@@ -67,8 +67,8 @@
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/依赖外部媒体 | 39 |
+| 技术实现/运行能力/可完整预览 | 38 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 38 |
-| 技术实现/运行能力/可完整预览 | 37 |
 | 技术实现/几何生成/SDF_Raymarching | 36 |
 | 技术实现/音视频与输入/鼠标 | 30 |
 | 技术实现/音视频与输入/纹理采样 | 30 |
@@ -76,8 +76,8 @@
 | 技术实现/状态与模拟/反馈 Buffer | 30 |
 | 技术实现/音视频与输入/键盘 | 23 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 21 |
+| 技术实现/运行能力/仅视觉预览 | 21 |
 | 技术实现/程序信号/Hash_随机 | 19 |
-| 技术实现/渲染与材质/法线_阴影_AO | 18 |
 
 ## 技术簇与合并阅读
 
@@ -210,7 +210,7 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 - 难度与角色：5 / 封顶，优先级 97
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_doom_sector_engine）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、鼠标、音乐 FFT、Hash_随机
-- Pass/Input：pass buffer 4，common 1，image 1；input buffer 13，keyboard 1，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 4，common 1，image 1；input buffer 13，keyboard 1，musicstream 1；预览 视觉可预览
 
 **为什么读它**
 
@@ -437,7 +437,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 - 难度与角色：5 / 封顶，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_voxel_game_engine）
 - 技术标签：体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、体素_网格遍历、键盘、鼠标
-- Pass/Input：pass buffer 4，image 1；input buffer 14，keyboard 2，musicstream 1，texture 1；预览 媒体缺失
+- Pass/Input：pass buffer 4，image 1；input buffer 14，keyboard 2，musicstream 1，texture 1；预览 视觉可预览
 
 **为什么读它**
 
@@ -513,7 +513,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 - 难度与角色：5 / 封顶，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_shader_dungeon_game）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、音频、鼠标、键盘与交互控制、键盘、音乐 FFT、纹理采样、体积渲染、依赖音频
-- Pass/Input：pass buffer 4，image 1；input buffer 12，keyboard 1，musicstream 1，texture 1；预览 媒体缺失
+- Pass/Input：pass buffer 4，image 1；input buffer 12，keyboard 1，musicstream 1，texture 1；预览 视觉可预览
 
 **为什么读它**
 
@@ -551,7 +551,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 - 难度与角色：5 / 封顶，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、键盘、音乐 FFT、Sound Pass 合成声音、纹理采样
-- Pass/Input：pass buffer 4，common 1，image 1；input buffer 6，texture 3，keyboard 1，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 4，common 1，image 1；input buffer 6，texture 3，keyboard 1，musicstream 1；预览 视觉可预览
 
 **为什么读它**
 
@@ -626,7 +626,7 @@ common.glsl 集中定义几何、颜色编码、PBR 和关卡基础函数。de_f
 - 难度与角色：5 / 封顶，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_contra_sprite_game）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、键盘、音乐 FFT、色散_RGB Shift、CRT_Glitch_扫描线
-- Pass/Input：pass buffer 4，image 1；input buffer 7，keyboard 1，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 4，image 1；input buffer 7，keyboard 1，musicstream 1；预览 视觉可预览
 
 **为什么读它**
 
@@ -663,8 +663,8 @@ common.glsl 集中定义几何、颜色编码、PBR 和关卡基础函数。de_f
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_match3_buffer_game_musicstream_metadata）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、Cubemap、鼠标、纹理采样、反射_折射_Fresnel、依赖外部媒体
-- Pass/Input：pass buffer 3，image 1；input buffer 9，cubemap 1，musicstream 1，texture 1；预览 媒体缺失
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、Cubemap、鼠标、纹理采样、反射_折射_Fresnel、可完整预览
+- Pass/Input：pass buffer 3，image 1；input buffer 9，cubemap 1，musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
 
@@ -778,7 +778,7 @@ Common 定义所有状态纹理地址：Pacman 位置、下一移动方向、剩
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_crossy_sdf_game）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、音乐 FFT、纹理采样、Hash_随机
-- Pass/Input：pass buffer 2，image 1；input buffer 4，texture 2，keyboard 1，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 2，image 1；input buffer 4，texture 2，keyboard 1，musicstream 1；预览 视觉可预览
 
 **为什么读它**
 
@@ -1955,7 +1955,7 @@ abs(iMouse.zw) 才是点击位置，符号位承载状态。；交互调试时�
 - 难度与角色：5 / 封顶，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_bricks_game_state_sdf_deep）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、2D SDF 图形、键盘、鼠标、Bloom_Glow
-- Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，musicstream 1；预览 视觉可预览
 
 **为什么读它**
 

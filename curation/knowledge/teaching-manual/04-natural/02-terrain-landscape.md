@@ -59,15 +59,15 @@
 - Shader 数量：34
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
-- 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
+- 预览能力：完整可预览 32，视觉可预览 2
 - 整理质量：初次深读 34，二次复查 34，二次审计候选 32
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
+| 技术实现/运行能力/可完整预览 | 32 |
 | 技术实现/几何生成/SDF_Raymarching | 31 |
-| 技术实现/运行能力/可完整预览 | 31 |
 | 技术实现/渲染与材质/法线_阴影_AO | 29 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 28 |
 | 技术实现/运行能力/依赖外部媒体 | 27 |
@@ -605,7 +605,7 @@ terrain heightfield 可以用 distance-like map 做 raymarch，不必是真正�
 - 难度与角色：4 / 核心，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：高度场追踪：海面、地形与单值表面、云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、高度场追踪、SDF_Raymarching、鼠标、纹理采样、视频输入
-- Pass/Input：pass image 1；input musicstream 1，texture 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
 

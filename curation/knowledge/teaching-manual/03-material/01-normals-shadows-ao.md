@@ -263,7 +263,7 @@
 
 **对照阅读**
 
-#250 Path traced GI / 多 buffer path traced GI 实验、#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#426 GLSL smallpt / GLSL 版 smallpt path tracer
+#250 Path traced GI / 多 buffer path traced GI 实验、#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo
 
 **边界与注意**
 
@@ -301,7 +301,7 @@ Common pass 定义了场景几何、材质、天空光、太阳光、相交函�
 
 **对照阅读**
 
-#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#250 Path traced GI / 多 buffer path traced GI 实验、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI...
+#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#250 Path traced GI / 多 buffer path traced GI 实验、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#426 GLSL smallpt / GLSL 版 smallpt path tracer
 
 **边界与注意**
 
@@ -339,7 +339,7 @@ GI 的历史累积可以按命中点位置重投影，而不是简单屏幕空�
 
 **对照阅读**
 
-#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI...、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...
+#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI...、#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...
 
 **边界与注意**
 
@@ -528,7 +528,7 @@ Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析
 
 **对照阅读**
 
-#250 Path traced GI / 多 buffer path traced GI 实验、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI...、#426 GLSL smallpt / GLSL 版 smallpt path tracer
+#250 Path traced GI / 多 buffer path traced GI 实验、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#426 GLSL smallpt / GLSL 版 smallpt path tracer、#407 More spheres / 简单但完整的彩球 path tracer
 
 **边界与注意**
 
@@ -566,7 +566,7 @@ Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析
 
 **对照阅读**
 
-#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#250 Path traced GI / 多 buffer path traced GI 实验、#426 GLSL smallpt / GLSL 版 smallpt path tracer、#198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI...
+#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#250 Path traced GI / 多 buffer path traced GI 实验、#426 GLSL smallpt / GLSL 版 smallpt path tracer、#475 stochastic path tracer v1 / 教学型随机路径追踪器
 
 **边界与注意**
 

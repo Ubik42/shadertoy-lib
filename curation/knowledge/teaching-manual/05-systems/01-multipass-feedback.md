@@ -59,7 +59,7 @@
 - Shader 数量：11
 - 难度范围：3-5
 - 角色结构：参考 6，核心 2，封顶 1，教程 1，进阶 1
-- 预览能力：完整可预览 7，媒体缺失 2，视觉可预览 2
+- 预览能力：完整可预览 8，视觉可预览 3
 - 整理质量：初次深读 11，二次复查 11，二次审计候选 11
 
 高频辅助技术：
@@ -70,14 +70,14 @@
 | 技术实现/状态与模拟/反馈 Buffer | 10 |
 | 技术实现/运行能力/依赖外部媒体 | 9 |
 | 技术实现/几何生成/SDF_Raymarching | 8 |
+| 技术实现/运行能力/可完整预览 | 8 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 7 |
-| 技术实现/运行能力/可完整预览 | 7 |
 | 技术实现/后处理/色调映射 | 6 |
 | 技术实现/渲染与材质/法线_阴影_AO | 6 |
 | 技术实现/程序信号/Hash_随机 | 5 |
-| 技术实现/渲染与材质/体积渲染 | 5 |
 | 技术实现/音视频与输入/鼠标 | 5 |
 | 技术实现/音视频与输入/纹理采样 | 5 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 5 |
 
 ## 技术簇与合并阅读
 
@@ -293,7 +293,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、鼠标、纹理采样、色调映射
-- Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，keyboard 1，musicstream 1，texture 1；预览 媒体缺失
+- Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，keyboard 1，musicstream 1，texture 1；预览 视觉可预览
 
 **为什么读它**
 
@@ -435,27 +435,27 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 - 需要噪声输入通道配合，输入缺失会明显改变画面。
 - 不是真实粒子系统，粒子位置由屏幕空间函数近似。
 
-### #827 ♫ Neuron proximitors / ♫ Neuron proximitors 是一个♫ Neuro...
+### #827 ♫ Neuron proximitors / ♫ Neuron proximitors 是一个音频驱动的 G...
 
 - 原站：https://www.shadertoy.com/view/XlsBDj
 - 深读：[doc](../../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_nearest_neighbor_points）
 - 技术标签：音频、鼠标、键盘与交互控制、流体、粒子、反应扩散与元胞自动机、云、雾、烟与体积积分、曲线_线段距离、SDF_Raymarching、音乐 FFT、视频输入、Hash_随机
-- Pass/Input：pass buffer 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
+- Pass/Input：pass buffer 1，image 1；input buffer 2，musicstream 1；预览 完整可预览
 
 **为什么读它**
 
-♫ Neuron proximitors 是一个♫ Neuron proximitors 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 volumetric rendering、temporal feedback / accumulation、audio / sound reactive。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+♫ Neuron proximitors 是一个音频驱动的 GPU 点状态网络。Buffer A 用前 64 行维护点的位置、速度、最近邻目标和音量采样；Image pass 读取这些状态，把点和最近邻线段画成会随音乐触发的发光关系图。它适合作为“buffer 存粒子状态 + 音频控制拓扑连接”的学习案例。
 
 **做法拆解**
 
-代码结构初判为 self-feedback buffer + image，复杂度为 high。 主要技术归类为：volumetric-rendering: volumetric rendering；temporal-feedback: temporal feedback / accumulation；audio-reactive: audio / sound reactive。 - GLSL 行数：127 - GLSL 字节数：3857 - 主要函数名：SqDistancePtSegment, hash12, mainImage - bufferReads: 8 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer00.png | 0:4dfGRr | | Buf A | buffer | buffer_a.glsl | 0:buffer /media/previz/buffer00.png<br>1:musicstream https://soundcloud.com/talayotiksound-recording/humanon-…
+代码结构为 self-feedback buffer + image，复杂度为 medium-high。 主要技术归类为：temporal-feedback: temporal feedback / accumulation；particle-state: GPU buffer point state；audio-reactive: audio / sound reactive；curve-segment: nearest-neighbor line rendering。 - GLSL 行数：127 - GLSL 字节数：3857 - 主要函数名：SqDistancePtSegment, hash12, mainImage - bufferReads: 8 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer00.png | 0:4dfGRr | | Buf A | buffer | buffer_a.glsl | 0:buffer /media/previz/buffer00.png<br>1:musicstream https://…
 
 **独特亮点**
 
-用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把外部纹理/音频/视频等输入当作可替换资源层。
+用上一帧 buffer 保存点的位置、速度和触发强度，让 fragment shader 形成小型状态系统。；用音频频谱/波形改变连接阈值和发光强度，得到节拍驱动的拓扑变化。；用点到线段距离函数把最近邻关系渲染为细线，比直接画粒子更容易读出结构。；把外部纹理/音频/视频等输入当作可替换资源层。
 
 **学习动作**
 
@@ -465,7 +465,7 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 
 **对照阅读**
 
-#76 Liquid Toy / 这是一个“假流体高度场”范例、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader
+#76 Liquid Toy / 这是一个“假流体高度场”范例、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例
 
 **边界与注意**
 
@@ -503,7 +503,7 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 
 **对照阅读**
 
-#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#827 ♫ Neuron proximitors / ♫ Neuron proximitors 是一个♫ Neuro...
+#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#421 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...
 
 **边界与注意**
 

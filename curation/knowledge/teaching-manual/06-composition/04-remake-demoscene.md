@@ -59,14 +59,14 @@
 - Shader 数量：12
 - 难度范围：4-5
 - 角色结构：封顶 9，参考 3
-- 预览能力：完整可预览 10，媒体缺失 1，视觉可预览 1
+- 预览能力：完整可预览 11，视觉可预览 1
 - 整理质量：初次深读 12，二次复查 12，二次审计候选 11
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/运行能力/可完整预览 | 10 |
+| 技术实现/运行能力/可完整预览 | 11 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 9 |
 | 技术实现/几何生成/SDF_Raymarching | 9 |
 | 技术实现/运行能力/依赖音频 | 9 |
@@ -162,7 +162,7 @@
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
-- Pass/Input：pass buffer 2，image 1；input buffer 2，musicstream 1，texture 1；预览 媒体缺失
+- Pass/Input：pass buffer 2，image 1；input buffer 2，musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
 

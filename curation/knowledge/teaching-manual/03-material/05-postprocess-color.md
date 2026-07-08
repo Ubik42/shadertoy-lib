@@ -59,14 +59,14 @@
 - Shader 数量：47
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
-- 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
+- 预览能力：完整可预览 46，视觉可预览 1
 - 整理质量：初次深读 47，二次复查 47，二次审计候选 32
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/运行能力/可完整预览 | 44 |
+| 技术实现/运行能力/可完整预览 | 46 |
 | 技术实现/后处理/Blur_Gaussian_Bokeh | 32 |
 | 技术实现/运行能力/依赖外部媒体 | 28 |
 | 技术实现/音视频与输入/纹理采样 | 25 |
@@ -164,7 +164,7 @@
 
 ### 火焰、极光、闪电、等离子与能量线（2）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/后处理/Bloom_Glow、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/后处理/Bloom_Glow、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/运行能力/可完整预览。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -1479,7 +1479,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 难度与角色：3 / 案例，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、音频、鼠标、键盘与交互控制、曲线_线段距离、鼠标、视频输入、Blur_Gaussian_Bokeh、Hash_随机、反射_折射_Fresnel
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
@@ -1742,7 +1742,7 @@ noise 是简单 value noise。map(vec2 p, float offset) 先用正弦扰动坐标
 - 难度与角色：2 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、SDF_Raymarching、鼠标、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声
-- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+- Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
 
