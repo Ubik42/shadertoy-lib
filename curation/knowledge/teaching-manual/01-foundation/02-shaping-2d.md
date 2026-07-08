@@ -69,7 +69,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 41，二次审计候选 16
+- 整理质量：初次深读 58，二次复查 42，二次审计候选 16
 
 高频辅助技术：
 
@@ -865,7 +865,7 @@ Favela 是一个“六边形网格里的等距城市生成器”。它没有真�
 - 深读：[doc](../../../deep-generated/shaders/MsGczV-Planetary_gears.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、抗锯齿、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -889,7 +889,7 @@ Planetary gears 是一个 2D 程序齿轮动画。它用极坐标 sine 周期函
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡、#854 Hexagon X5 / log-polar 六边形 Truchet 图案 shader
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader
 
 **边界与注意**
 

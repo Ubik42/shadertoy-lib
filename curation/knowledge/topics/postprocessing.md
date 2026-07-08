@@ -1,7 +1,7 @@
 # Postprocess / Image Filter
 
 - Topic ID: `postprocessing`
-- Indexed shaders: 431
+- Indexed shaders: 432
 - Query: `npm run knowledge:query -- --topic=postprocessing --limit=12`
 
 ## Learning Use

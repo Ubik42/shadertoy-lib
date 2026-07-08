@@ -50,3 +50,17 @@ Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按
 - 本地截图：`artifacts/render-samples/XdS3RW-Photoshop_blends.png`
 - 本地源码：`assets/love-top-1000/000150-XdS3RW-Photoshop_blends/image.glsl`
 - 输入资源：`texture` x2，均已在 `assets/love-top-1000/_media/` 镜像。
+
+## 二次复查记录
+
+这篇应放在“图像合成/后处理工具函数”的章节，而不是视觉效果案例。它提供的是一组可复查的 Photoshop 类 blend mode 公式，并用 5x5 网格把同一 source/destination 组合下的差异并排展示。学习它的正确方式是按模式家族理解：变暗、变亮、对比、差值、算术、颜色属性替换。
+
+最值得教学的是 source/destination 语义。许多 blend bug 来自把上下层弄反，或者在伽马空间/线性空间、预乘 alpha/非预乘 alpha 间混用。这个 shader 只处理 RGB，不处理 alpha 和颜色空间，因此适合当公式索引，但不能直接代表完整合成管线。手册里应把“公式”和“实际引擎集成注意事项”分开。
+
+它也适合作为工具型 shader 的样本：画面本身只是表格，但知识价值在函数库。我们的前端如果能按源码章节或函数名索引，这类 shader 会比按视觉缩略图更容易被找到。
+
+## 后续复查重点
+
+- 在 texture-media 章节增加 blend mode 家族表，并标出 source/destination。
+- 补 alpha、premultiplied alpha、linear/gamma space 的注意事项。
+- 前端索引可给工具库类 shader 增加“函数库/公式库”提示。

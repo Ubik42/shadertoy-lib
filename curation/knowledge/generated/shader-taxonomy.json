@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:19:33.462Z",
+  "generated_at": "2026-07-08T05:22:38.818Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -54331,17 +54331,19 @@
           "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
+          "topic:volumetric-clouds",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
           "noise|simplex|perlin|value noise|噪声",
           "topic:procedural-noise",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "segment|bezier|curve|line distance|线段距离|曲线",
-          "tonemap|tonemap|ACES|gamma|色调映射",
-          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
+          "tonemap|tonemap|ACES|gamma|色调映射"
         ],
         "topics": [
           "shader-fundamentals",
           "procedural-noise",
+          "volumetric-clouds",
           "simulation-fluid",
           "patterns-geometry",
           "space-energy",
@@ -54656,6 +54658,7 @@
           "lighting-materials",
           "patterns-geometry",
           "space-energy",
+          "interaction-game-ui",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -54980,6 +54983,8 @@
         "visual_score": 18,
         "matched_terms": [
           "像素|ASCII|低保真|pixel|ascii|lofi|8bit|8-bit",
+          "antialias|AA|FXAA|抗锯齿",
+          "topic:postprocessing",
           "particle|particles|粒子",
           "topic:simulation-fluid",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -54990,12 +54995,12 @@
           "topic:texture-media",
           "subsurface|SSS|translucency|次表面|透光|thickness",
           "segment|bezier|curve|line distance|线段距离|曲线",
-          "antialias|AA|FXAA|抗锯齿",
           "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
         "topics": [
           "raymarching-sdf",
           "lighting-materials",
+          "postprocessing",
           "simulation-fluid",
           "patterns-geometry",
           "space-energy",
@@ -55274,9 +55279,11 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
           "postprocessing",
+          "simulation-fluid",
           "space-energy",
           "interaction-game-ui",
           "visual-composition"

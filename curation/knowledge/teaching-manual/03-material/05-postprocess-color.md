@@ -38,7 +38,7 @@
 | #449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个专门展示色带消除方法的诊断 shader。它把同一条低幅度灰阶渐变分成多行，逐行应用 ordered、screen-space、blue-noise、hash-noise、triangular PDF 和 RGB offset 等策略… | [doc](../../../deep-generated/shaders/MslGR8-dithering_Color_Banding_Removal.md) |
 | #590 GLOW TUTORIAL / 极简 glow 教学 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_mit） | 一个极简 glow 教学 shader。它把点光源亮度写成 radius / distance 的幂函数，再乘颜色并做指数 tonemap，用最少代码展示半径、强度和颜色如何控制 2D 辉光。 | [doc](../../../deep-generated/shaders/3s3GDn-GLOW_TUTORIAL.md) |
 | #618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader | 已深读，已有二次复查记录（reviewed_code_local_preview_issue_cc_by_nc_sa_3） | One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 shader。它把采样点放在 texel 角点，让一次 texture sample 等价于四个邻居的平均，并通过 feedback buffe… | [doc](../../../deep-generated/shaders/MsdGD2-One_Sample_Blur.md) |
-| #628 Photoshop blends / GLSL 图层混合公式库 | 已深读，可直接学习（reviewed_visual_and_code_cc0） | Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按 25 种 Photoshop 类混合模式组合，并用 5x5 网格一次性展示差异。它适合在后处理、纹理合成、UI 特效和工具型 shader 中复用，重点… | [doc](../../../deep-generated/shaders/XdS3RW-Photoshop_blends.md) |
+| #628 Photoshop blends / GLSL 图层混合公式库 | 已深读，已有二次复查记录（reviewed_visual_and_code_cc0） | Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按 25 种 Photoshop 类混合模式组合，并用 5x5 网格一次性展示差异。它适合在后处理、纹理合成、UI 特效和工具型 shader 中复用，重点… | [doc](../../../deep-generated/shaders/XdS3RW-Photoshop_blends.md) |
 | #591 Buffer pass bloom / buffer atlas 版 bloom pipeline | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 buffer atlas 版 bloom pipeline：先生成高亮几何源图，再按多个 mip/lod 做模糊并存进 tile，最后把多尺度 bloom 与原图合成并 tonemap。 | [doc](../../../deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md) |
 | #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab … | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | #333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个公共领域 CRT 像素艺术后处理 shader。它把输入图按低分辨率网格重新采样，用横向高斯、三线扫描线权重、屏幕弯曲和 RGB shadow mask 模拟街机 CRT，并把原图/扫描线/完整 CRT 三种效果并排比较。 | [doc](../../../deep-generated/shaders/XsjSzR-FixingPixelArt.md) |
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 31，二次审计候选 31
+- 整理质量：初次深读 47，二次复查 32，二次审计候选 31
 
 高频辅助技术：
 
@@ -313,7 +313,7 @@ One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 s
 - 深读：[doc](../../../deep-generated/shaders/XdS3RW-Photoshop_blends.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc0）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc0）
 - 技术标签：纹理、Cubemap、视频与外部媒体、Shader 内应用、小游戏、GUI 与文字系统、纹理采样、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 

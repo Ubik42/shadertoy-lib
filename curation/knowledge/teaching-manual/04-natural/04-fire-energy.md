@@ -59,9 +59,9 @@
 | #971 Anatomy of an explosion / 体积爆炸入门 shader | 已深读，建议二次审计（reviewed_visual_and_code_volume_explosion_bounding_sphere_deep） | 一个体积爆炸入门 shader。它先用包围球裁剪射线，只在爆炸体内部采样；密度函数由径向衰减加多层 3D 噪声组成，并在球边界羽化；颜色根据密度和半径在白热、橙红和灰烟之间变化；raymarch 使用噪声起点抖动、前向 alpha 合成，… | [doc](../../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md) |
 | #864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader | 已深读，建议二次审计（reviewed_visual_and_code_pyroclastic_noise_displaced_sphere_deep） | 一个 pyroclastic noise 爆炸表面 shader。它从动画球体距离场出发，用 3D fbm 噪声扰动距离场表面，得到块状、翻滚的爆炸轮廓；sphere tracing 命中后，用同一个噪声位移值查白黄红灰的颜色梯度，并用距… | [doc](../../../deep-generated/shaders/XdfGz8-pyroclastic_explosion.md) |
 | #882 Promethean / 无状态体积火焰/粒子感 shader | 已深读，建议二次审计（reviewed_visual_and_code_inverted_volume_flame_particle_deep） | 一个无状态体积火焰/粒子感 shader。它用纹理 LUT 生成 3D fbm，再以变形球面距离为基础对空间做多次反演和旋转，得到放射状火焰丝密度；vmarch 从相机出发进行前向体积积分，按 alpha 累积颜色，并在高密度区域减小步长… | [doc](../../../deep-generated/shaders/4tB3zV-Promethean.md) |
-| #632 Electro / 横向电弧 glow shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3） | Electro 是一个横向电弧 glow shader。它用 3D simplex fBM 生成随时间变化的线条扰动，把像素到噪声中心线的距离转成 glow falloff，再用高次颜色压缩得到紫色电流高光。适合学习闪电、电流、能量束和 … | [doc](../../../deep-generated/shaders/4scGWj-Electro.md) |
 | #768 Flame in the wind / 低成本程序火焰 shader | 已深读，建议二次审计（reviewed_visual_and_code_wind_flame_texture_fbm_deep） | 一个低成本程序火焰 shader。它用噪声纹理构造三层 fbm，让火焰高度和火舌轮廓随时间变化；再用基于噪声的坐标旋转制造风吹弯曲；火焰主体由横向距离场、smoothstep 高度裁切和幂函数亮度曲线组成。颜色上用白黄核心、红橙外焰、底部… | [doc](../../../deep-generated/shaders/4tXXRn-Flame_in_the_wind.md) |
 | #719 Electric Eel Universe / 圆柱坐标电弧光轨 shader | 已深读，建议二次审计（reviewed_visual_and_code_cylindrical_electric_light_trails_deep） | 一个圆柱坐标电弧光轨 shader。它让相机沿 z 方向飞行，对每条射线和多层随机半径圆柱求交；把交点展开成 (z, angle) 坐标后，用角度重复和周期 cosine 距离场画出细长电弧；距离电弧越近亮度越高，并用随机 hue、断续门… | [doc](../../../deep-generated/shaders/cdV3DW-Electric_Eel_Universe.md) |
+| #876 Bim Boom Bam / 程序爆炸 atlas generator | 已深读，建议二次审计（reviewed_visual_and_code_explosion_atlas_gyroid_sprite_deep） | Bim Boom Bam 是一个程序爆炸 atlas generator。它把屏幕分成多个 cell，每个 cell 用 hash 得到独立时间偏移和随机种子；格子内部把 2D 坐标嵌入 3D gyroid fbm，按生命周期控制生长、燃… | [doc](../../../deep-generated/shaders/lcKGRc-Bim_Boom_Bam.md) |
 
 本章学习目标：学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：初次深读 39，二次复查 31，二次审计候选 37
+- 整理质量：初次深读 39，二次复查 32，二次审计候选 37
 
 高频辅助技术：
 
@@ -183,7 +183,7 @@
 
 **对照阅读**
 
-#876 Bim Boom Bam / 程序爆炸 atlas generator、#632 Electro / 横向电弧 glow shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader
+#632 Electro / 横向电弧 glow shader、#876 Bim Boom Bam / 程序爆炸 atlas generator、#882 Promethean / 无状态体积火焰/粒子感 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader
 
 **边界与注意**
 
@@ -598,7 +598,7 @@ flare 不一定需要光线几何，径向坐标加 domain-warped FBM 就能形�
 
 **对照阅读**
 
-#437 Sparks from fire / 纯 2D 火星素材生成 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#450 Flaring / 用 ridged/domain-warped FBM 生成程序...、#876 Bim Boom Bam / 程序爆炸 atlas generator
+#437 Sparks from fire / 纯 2D 火星素材生成 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#632 Electro / 横向电弧 glow shader、#450 Flaring / 用 ridged/domain-warped FBM 生成程序...
 
 **边界与注意**
 
@@ -612,7 +612,7 @@ flare 不一定需要光线几何，径向坐标加 domain-warped FBM 就能形�
 - 深读：[doc](../../../deep-generated/shaders/4scGWj-Electro.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 教程，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3）
 - 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、Bloom_Glow、Blur_Gaussian_Bokeh、fBM_多层噪声、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -636,7 +636,7 @@ Electro 是一个横向电弧 glow shader。它用 3D simplex fBM 生成随时�
 
 **对照阅读**
 
-#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#450 Flaring / 用 ridged/domain-warped FBM 生成程序...、#97 Fires / 二维程序火焰对照实验、#876 Bim Boom Bam / 程序爆炸 atlas generator
+#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#876 Bim Boom Bam / 程序爆炸 atlas generator、#97 Fires / 二维程序火焰对照实验、#450 Flaring / 用 ridged/domain-warped FBM 生成程序...
 
 **边界与注意**
 
@@ -978,7 +978,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#882 Promethean / 无状态体积火焰/粒子感 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#876 Bim Boom Bam / 程序爆炸 atlas generator
+#882 Promethean / 无状态体积火焰/粒子感 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#632 Electro / 横向电弧 glow shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader
 
 **边界与注意**
 
@@ -1165,7 +1165,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#136 Hot Shower / 短小的热流冲刷行星 shader、#57 Hell / 体积地狱/火焰云 shader、#299 Chain Spell / 魔法链环 raymarch 草图
+#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#136 Hot Shower / 短小的热流冲刷行星 shader、#632 Electro / 横向电弧 glow shader、#57 Hell / 体积地狱/火焰云 shader
 
 **边界与注意**
 
@@ -1354,7 +1354,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 
 **对照阅读**
 
-#876 Bim Boom Bam / 程序爆炸 atlas generator、#450 Flaring / 用 ridged/domain-warped FBM 生成程序...、#882 Promethean / 无状态体积火焰/粒子感 shader、#632 Electro / 横向电弧 glow shader
+#876 Bim Boom Bam / 程序爆炸 atlas generator、#632 Electro / 横向电弧 glow shader、#450 Flaring / 用 ridged/domain-warped FBM 生成程序...、#882 Promethean / 无状态体积火焰/粒子感 shader
 
 **边界与注意**
 

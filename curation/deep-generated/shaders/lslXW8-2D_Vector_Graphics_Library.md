@@ -50,3 +50,17 @@ Cairo 风格 GLSL 2D 矢量绘图库。它在 fragment shader 中维护绘图上
 - 本地截图：`artifacts/render-samples/lslXW8-2D_Vector_Graphics_Library.png`
 - 本地源码：`assets/love-top-1000/000150-lslXW8-2D_Vector_Graphics_Library/common.glsl`、`image.glsl`
 - 输入资源：`texture` x2，本地预览可加载。
+
+## 二次复查记录
+
+这篇应放在“shader 内 2D 绘图 API/工具库”章节。它不是一个单一效果，而是在 fragment shader 中模拟 Cairo 式 immediate drawing：有 Context，有 source，有 path，有 fill/stroke，有变换栈，有 blur、depth test、premultiplied alpha 和查询接口。学习价值在于 API 设计，而不是某个图形本身。
+
+库内部用距离场统一 path 表达。`circle`、`ellipse`、`rounded_rectangle`、`line_to`、`curve_to` 等函数都把当前像素到形状的距离写入上下文，`fill` 和 `stroke` 再用距离、线宽和 AA 宽度产生覆盖率。`in_fill`、`in_stroke` 让 shader 可以根据当前 query point 做 hover 式反馈，这对 UI 原型和交互图表很有启发。
+
+这篇也提醒我们，ShaderToy 知识库不能只按“像什么”分类。它看起来是一张 demo 面板，但本质是一个 2D 绘图库和 API 样例。前端索引最好能突出 Common tab 中的库函数，否则用户只看缩略图很难知道它能解决 UI/图表/路径绘制问题。
+
+## 后续复查重点
+
+- 在手册里新增“工具库型 shader 如何阅读”的说明：先看 Common API，再看 Image demo。
+- 把 Context、path distance、source、fill/stroke 的数据流画出来。
+- 标注公共领域声明和第三方 estimator 注释并存，复用时需逐段核对来源。

@@ -50,3 +50,17 @@ Sphere - projection 是一个解析投影教学 shader：它同时渲染 3D 球�
 - 本地截图：`artifacts/render-samples/XdBGzd-Sphere_-_projection.png`
 - 本地源码：`assets/love-top-1000/000150-XdBGzd-Sphere_-_projection/image.glsl`
 - Pass：single image pass，无外部输入。
+
+## 二次复查记录
+
+这篇是“解析投影/屏幕空间估算”的核心教学样本。它不只是把 3D 球画出来，而是同时展示球在相机平面上的投影椭圆、中心、轴向和像素面积。学习它时应把 `projectSphere` 的输出理解成调试数据：面积可服务 LOD，椭圆可服务遮挡/覆盖范围，中心和轴可服务屏幕空间标注或 impostor。
+
+它的好处在于把数学结果落回画面验证。`iSphere` 负责真实 ray-sphere 命中，`projectSphere` 负责解析覆盖，主函数再把隐式椭圆方程、主轴副轴和数字面积覆盖到同一张图上。读者可以直接比较红色椭圆是否包住真实球体，这比单纯列公式更适合学习。
+
+边界也要讲清楚：这是球体专用解析式，接近相机或跨过近裁剪面时需要额外保护；对 mesh、非均匀缩放体或凹形物体不能直接套用。它适合放在相机、投影、LOD 与调试可视化章节，而不是自然天体分类。
+
+## 后续复查重点
+
+- 补一页说明 camera space 下球心/半径如何推导屏幕椭圆。
+- 把计算函数和 debug overlay 绘制拆开讲，便于工程复用。
+- 与包围盒投影、屏幕空间 AABB、粒子 impostor 做对照。

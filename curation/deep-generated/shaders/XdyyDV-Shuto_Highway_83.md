@@ -53,3 +53,17 @@ Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把�
 - 本地截图：`artifacts/render-samples/XdyyDV-Shuto_Highway_83.png`
 - 本地源码：`assets/love-top-1000/000151-XdyyDV-Shuto_Highway_83/image.glsl`
 - 输入资源：无外部媒体依赖；源码中 sky reference texture 代码位于禁用分支。
+
+## 二次复查记录
+
+这篇应作为“大型单 pass 场景工程”的重点案例，而不是普通城市题材样本。源码开头已经把架构说明得很直接：先用地面/道路求交关闭远处破洞，再用 3D DDA 遍历城市网格，命中 cell 内建筑包围盒后才进入局部 SDF march，同时把高速路、灯杆、LCD 牌、桥墩等全局结构独立 march。教学时应把它当作空间加速与场景分层课，而不是从某个建筑细节开始读。
+
+最值得拆的是三层 trace：`traceBuildings` 负责网格遍历，`rayMarchParametricBuilding` 负责每个 cell 内的楼体细节，`traceCity` 把地面、高速路、建筑和阴影 trace 串起来。`evalHighway` 则是全场景的骨架函数，路面、标线、桥墩、建筑裁切和灯具都围绕道路中心线距离组织。这种“中心线驱动城市部件”的做法，比单独摆放模型更适合程序化道路系统。
+
+它也很适合讲大型 shader 的维护边界。`surfaceColor` 集中处理材质和图案，`shadeCity` 集中处理天空探针、反射、阴影、雾和建筑反弹光，`getCamera` 用多个段落把同一城市包装成 cine shader。学习手册里应把它拆成“加速结构、道路骨架、材质系统、相机叙事”四节，否则 2686 行源码会让读者失去入口。
+
+## 后续复查重点
+
+- 为手册补一张 DDA cell -> 建筑包围盒 -> 局部 SDF 的流程图。
+- 单独抽出 `evalHighway`，说明中心线距离如何复用到道路、桥墩、标线和裁切。
+- 在大型场景章节标注它没有 AA，细线闪烁是该实现的重要限制。

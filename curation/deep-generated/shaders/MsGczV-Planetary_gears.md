@@ -50,3 +50,17 @@ Planetary gears 是一个 2D 程序齿轮动画。它用极坐标 sine 周期函
 - 本地截图：`artifacts/render-samples/MsGczV-Planetary_gears.png`
 - 本地源码：`assets/love-top-1000/000150-MsGczV-Planetary_gears/image.glsl`
 - Pass：single image pass，无外部输入。
+
+## 二次复查记录
+
+这篇应放在“2D 隐式形状/极坐标机械图案”的教学路径。它不是物理齿轮模拟，而是用极坐标角度 `a` 和半径 `r` 构造齿形边界。`GearFunction` 里 `sin(teethCount*a + t)` 生成齿周期，再用 logistic 压缩把正弦波变成更硬的齿顶/齿根；这比直接画三角齿更平滑，也更适合抗锯齿。
+
+教学重点是从隐式函数到可绘制距离的转换。`GearFunction` 本身不是严格 SDF，只是一个边界函数；`GearDe` 通过数值梯度近似 `f/|grad(f)|`，把它转成可用于 `smoothstep` 的边界距离。这个技巧很通用：当你能写出“内外判定函数”但没有解析 SDF 时，可以用局部梯度得到屏幕空间稳定边缘。
+
+它还适合讲 2D 遮挡顺序。多个内齿轮先画，再画外圈，阴影和颜色通过 back-to-front 的顺序叠加完成，而不是建立真实层级深度。对 UI、机械图标、程序 SVG 风格图形来说，这种组织方式比 3D 建模更直接。
+
+## 后续复查重点
+
+- 补一节“隐式函数、距离估计、抗锯齿覆盖率”的小教程。
+- 对比 polar gear、regular polygon、flower/rose curve 的共同写法。
+- 标注它是视觉啮合，不是严格机械运动约束。

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:19:34.242Z",
+  "generated_at": "2026-07-08T05:22:39.536Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -83908,6 +83908,7 @@
       "topics": [
         "shader-fundamentals",
         "procedural-noise",
+        "volumetric-clouds",
         "simulation-fluid",
         "patterns-geometry",
         "space-energy",
@@ -83997,6 +83998,21 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
@@ -84005,21 +84021,6 @@
             "chapter": "foundation.coordinates-color",
             "score": 30,
             "reason": "文本强调调色/颜色函数"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "composition.performance-codegolf",
-            "score": 18,
-            "reason": "性能/短代码 topic"
           }
         ],
         "manual_reasons": [
@@ -84346,6 +84347,7 @@
         "lighting-materials",
         "patterns-geometry",
         "space-energy",
+        "interaction-game-ui",
         "visual-composition"
       ],
       "primary_chapter": "foundation.shaping-2d",
@@ -84425,6 +84427,11 @@
           },
           {
             "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
             "score": 18,
             "reason": "主分类是 UI/游戏/教学"
           },
@@ -84442,11 +84449,6 @@
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [
@@ -84880,6 +84882,7 @@
       "topics": [
         "raymarching-sdf",
         "lighting-materials",
+        "postprocessing",
         "simulation-fluid",
         "patterns-geometry",
         "space-energy",
@@ -84950,6 +84953,21 @@
             "reason": "文本强调模拟系统"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
             "chapter": "material.transparency-sss",
             "score": 20,
             "reason": "技术是次表面散射"
@@ -84970,16 +84988,6 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
             "chapter": "natural.space-planet-nebula",
             "score": 12,
             "reason": "宇宙能量 topic"
@@ -84988,11 +84996,6 @@
             "chapter": "natural.space-planet-nebula",
             "score": 14,
             "reason": "文本强调宇宙"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
@@ -85299,9 +85302,11 @@
       "likes": 150,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
         "postprocessing",
+        "simulation-fluid",
         "space-energy",
         "interaction-game-ui",
         "visual-composition"
