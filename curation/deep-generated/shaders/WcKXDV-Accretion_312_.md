@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 未在源码中看到明确许可声明。
 - 这是艺术化短码效果，不是物理准确吸积盘。
 - 参数高度压缩，微小改动可能显著改变画面。
+
+## 二次复查记录
+
+Accretion [312] 是“短码吸积盘/折射环”的公式样本。它不做光线弯曲、黑洞物理或真实体积盘，而是在 20 步循环中把采样点压成极坐标环空间，再让迭代号参与 turbulence 相位，制造沿深度变化的折射错觉。教学时应和 Singularity、Sunset、Cosmic 这类 code-golf atmospheric/space formula 放在一起。
+
+每步的 `p = z*normalize(vec3(I+I,0)-iResolution.xyx)+.1` 先从像素方向取样，然后 `p = vec3(atan(p.y/.2,p.x)*2., p.z/3., length(p.xy)-5.-z*.2)` 把世界点变成角度、压缩深度和半径偏移。这里的 `length(p.xy)-5.-z*.2` 是吸积盘环带/深度偏移的骨架，`atan` 提供沿环的相位。
+
+内层 7 次 `p += sin(p.yzx*d+iTime+.3*i)/d` 是整条的亮点：`i` 是外层 raymarch 迭代号，被加入扰动相位后，不同深度的正弦噪声错位，视觉上像折射或流体扭曲。距离 `length(vec4(.4*cos(p)-.4, p.z))` 把三通道余弦波和 z 组合成环状亮场，颜色 `cos(p.x+i*.4+z+vec4(6,1,2,0))` 又用角度、迭代和深度调色。
+
+复用时不要追求物理解释，应提取三个公式思路：极坐标环空间、深度相关 turbulence、tanh 高亮压缩。若要真实黑洞吸积盘，需要完全不同的光线弯曲、盘密度、温度和相机模型。源码未见明确许可证。
+
+## 后续复查重点
+
+- 教学书中建立“公式吸积盘 vs 物理吸积盘”的对照小节。
+- 可补“把迭代号加入 turbulence 为何产生折射感”的文字示意。
+- 前端标签建议补 code-golf-accretion、polar-ring-formula、iteration-phase-refraction。

@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码有 IQ 严格声明：不能托管、分发、商用/非商用项目使用，也不能用于训练 AI 模型；本记录只做本地理解。
 - 属于单个生物姿态，不是可控生物动画系统。
 - 背景颗粒是辅助气氛，不是完整生态模拟。
+
+## 二次复查记录
+
+Sea Creature 是“递归有机 SDF + 半透明体积累积”的高质量参考。它的主体像水母/浮游生物，但技术上不是 mesh、粒子或贴图，而是 20 次 KIFS 风格的旋转、smooth mirror、缩放和 smooth min，把一串球状/鞭毛结构融合成一个透明有机体。教学时应放在 organic fractal SDF / translucent volume，而不是普通 opaque raymarch。
+
+`map(p,time)` 同时返回距离和颜色。每轮先按 `sc` 和时间项旋转 xz/yz，`p.x = sabs(p.x, 0.0001*sc) - 0.22*sc` 做平滑镜像与平移；非最后一轮使用 `length(p) - (0.1*sc + 微小高频)` 生成柔毛状球节，最后一轮用 `length(p*vec3(1,1,.1))-0.1*sc` 拉成长鞭毛。`smin(vec4 distance,color)` 同时混合几何与颜色，所以颜色随着距离融合自然过渡。
+
+渲染侧先用 `sphIntersect(ro,rd,1.2)` 限制计算范围。进入包围球后，外部距离为正时用 `dis*0.8+0.001` 前进；内部距离为负时用 `-dis+0.002` 小步穿过体内，并把 `20*dt` 当 alpha。每个内部采样点都会算法线、AO、主光衰减、Fresnel 次表面透光和前向 alpha 合成，直到 alpha 足够高。这就是柔软半透明的来源。
+
+背景 CITA 是另一个小系统：`mapCITA` 在 1.5 间距的 3D grid 中只查 8 个邻近 cell，放置抖动小球；`raycastCITA` 在主生物前方追这些颗粒，用 fog 和法线方向淡入。它强化水中微生物/悬浮颗粒的尺度感。授权边界非常严格：IQ 明确禁止托管、分发、改作、项目使用和 AI 训练，本知识库只能做学习分析和链接引用。
+
+## 后续复查重点
+
+- 教学书中和 Robin、Undulating Urchin、Tissue 对比：SDF 生物、极坐标有机体、纹理体积组织。
+- 可补“正距离外部步进 / 负距离内部透明累积”的流程图。
+- 前端标签建议补 translucent-organic-sdf、kifs-creature、restricted-iq-reference。

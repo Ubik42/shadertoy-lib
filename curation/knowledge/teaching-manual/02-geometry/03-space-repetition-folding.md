@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 35，二次审计候选 46
+- 整理质量：初次深读 92，二次复查 36，二次审计候选 46
 
 高频辅助技术：
 
@@ -1499,7 +1499,7 @@ Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；�
 
 **对照阅读**
 
-#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#178 mandelbulb_ / 经典 power-8 Mandelbulb shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
+#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#178 mandelbulb_ / 经典 power-8 Mandelbulb shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道
 
 **边界与注意**
 
@@ -1955,7 +1955,7 @@ SDF box 经过旋转、重复和对称排列，可以形成复杂纹样。；mod
 
 **对照阅读**
 
-#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景
+#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...
 
 **边界与注意**
 
@@ -2183,7 +2183,7 @@ Truchet tile 适合生成“局部随机但整体连续”的路径图案。；k
 
 **对照阅读**
 
-#28 fractal pyramid / 短小的分形 raymarch shader、#196 Menger Journey / 经典 Menger/KIFS 分形飞行 shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道
+#28 fractal pyramid / 短小的分形 raymarch shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#196 Menger Journey / 经典 Menger/KIFS 分形飞行 shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
 
 **边界与注意**
 
@@ -2598,7 +2598,7 @@ apollian(vec4 p,s) 是核心：它在 7 次循环中把四维点折回 [-1,1] �
 
 **对照阅读**
 
-#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...、#614 Larval / KIFS 外星分形发光体
+#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...
 
 **边界与注意**
 
@@ -2785,7 +2785,7 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 
 **对照阅读**
 
-#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#521 Path to the colorful infinity / 极简分形层叠飞行 shader
+#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#237 Flux Core / CC0 的科幻能量核心 raymarch shader
 
 **边界与注意**
 
@@ -3241,7 +3241,7 @@ de 直接体现标题里的 inversion。它先计算 dotp=dot(p,p)，再做 p = 
 
 **对照阅读**
 
-#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#455 Warp speed / 极简的 warp speed shader、#200 Circuits / 短小的 2D 分形线路 shader
+#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#455 Warp speed / 极简的 warp speed shader
 
 **边界与注意**
 
@@ -3355,7 +3355,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 
 **对照阅读**
 
-#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#455 Warp speed / 极简的 warp speed shader、#80 Remnant X / 带音乐的分形机械飞行场景
+#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#455 Warp speed / 极简的 warp speed shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道
 
 **边界与注意**
 
@@ -3407,7 +3407,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 - 深读：[doc](../../../deep-generated/shaders/33cGDj-Clearly_a_bug.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、Bloom_Glow、分形_空间折叠、Hash_随机、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3431,7 +3431,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 
 **对照阅读**
 
-#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#28 fractal pyramid / 短小的分形 raymarch shader
+#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader
 
 **边界与注意**
 
@@ -3659,7 +3659,7 @@ String theory 是一个极短的 2D 迭代线网 shader。它用一个波形线�
 
 **对照阅读**
 
-#200 Circuits / 短小的 2D 分形线路 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...、#455 Warp speed / 极简的 warp speed shader
+#200 Circuits / 短小的 2D 分形线路 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道
 
 **边界与注意**
 
@@ -3697,7 +3697,7 @@ abs 折叠空间可以用很少代码制造镜像重复结构。；把 raymarch 
 
 **对照阅读**
 
-#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader
+#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader
 
 **边界与注意**
 

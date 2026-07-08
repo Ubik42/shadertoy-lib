@@ -37,7 +37,7 @@
 |---|---|---|---|
 | #743 Triangulated Heightfield Trick 2 / 三角网格高度场 ray tracing 技巧演示 | 已深读，已有二次复查记录（reviewed_visual_and_code_heightfield_traversal） | Triangulated Heightfield Trick 2 的价值在 traversal 算法：它不是普通 height raymarch，也不是逐点采样 signed distance，而是在等边三角网格上逐 cell 前进，每跨… | [doc](../../../deep-generated/shaders/tlXSzB-Triangulated_Heightfield_Trick_2.md) |
 | #737 Triangulated Heightfield Trick / 针对规则高度场三角网格的 ray traversal 技巧演示 | 已深读，已有二次复查记录（reviewed_visual_and_code_triangulated_heightfield） | 一个针对规则高度场三角网格的 ray traversal 技巧演示。它把 grid DDA、对角线划分和滚动更新三角顶点结合起来，实现每步单 height sample 的 ray-triangle 测试。 | [doc](../../../deep-generated/shaders/XlcBRX-Triangulated_Heightfield_Trick.md) |
-| #248 Precalculated Voronoi Heightmap / 把多尺度 Voronoi 预计算成 heightmap 再 r... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把多尺度 Voronoi 预计算成 heightmap 再 raymarch 的石材 shader。它先在 buffer 中生成可重复的抽象岩石高度图，再把高度图当作凹凸平面渲染，配合 tri-planar 纹理、曲率暗化、AO 和高… | [doc](../../../deep-generated/shaders/ldtGWj-Precalculated_Voronoi_Heightmap.md) |
+| #248 Precalculated Voronoi Heightmap / 把多尺度 Voronoi 预计算成 heightmap 再 r... | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个把多尺度 Voronoi 预计算成 heightmap 再 raymarch 的石材 shader。它先在 buffer 中生成可重复的抽象岩石高度图，再把高度图当作凹凸平面渲染，配合 tri-planar 纹理、曲率暗化、AO 和高… | [doc](../../../deep-generated/shaders/ldtGWj-Precalculated_Voronoi_Heightmap.md) |
 | #343 Abstract Plane / 随机 3D tile 抽象地表 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个随机 3D tile 抽象地表 shader。它在重复空间里用四个局部形状做二阶距离差，生成带倒角的 Voronoi/晶体块，再把它作为高度扰动铺到弯曲平面上，叠加 triplanar 纹理、bump、AO、曲率阴影和假环境反射。 | [doc](../../../deep-generated/shaders/4sGSRV-Abstract_Plane.md) |
 | #540 sin_wave / 黑白正弦高度场切片 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个黑白正弦高度场切片 shader。它用随 z 和时间变化的高度函数定义波面，再用周期 z 条带只保留细线，raymarch 出线框式波浪。 | [doc](../../../deep-generated/shaders/tsKSzR-sin_wave.md) |
 
@@ -47,12 +47,6 @@
 - Hash、随机、噪声与 fBM：2 个。先读 #248 Precalculated Voronoi Heightmap / 把多尺度 Voronoi 预计算成 heightmap 再 r...、#343 Abstract Plane / 随机 3D tile 抽象地表 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 2D 形状函数、mask 与抗锯齿：1 个。先读 #540 sin_wave / 黑白正弦高度场切片 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #248 Precalculated Voronoi Heightmap / 把多尺度 Voronoi 预计算成 heightmap 再 r... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把多尺度 Voronoi 预计算成 heightmap 再 raymarch 的石材 shader。它先在 buffer 中生成可重复的抽象岩石高度图，再把高度图当作凹凸平面渲染，配合 tri-planar 纹理、曲率暗化、AO 和高… | [doc](../../../deep-generated/shaders/ldtGWj-Precalculated_Voronoi_Heightmap.md) |
-
 本章学习目标：掌握海面、山地、沙丘等单值表面如何用高度函数和区间搜索快速求交。
 
 ## 本章技术分布
@@ -61,7 +55,7 @@
 - 难度范围：2-5
 - 角色结构：教程 3，核心 2
 - 预览能力：完整可预览 5
-- 整理质量：初次深读 5，二次复查 2，二次审计候选 3
+- 整理质量：初次深读 5，二次复查 3，二次审计候选 3
 
 高频辅助技术：
 
@@ -134,7 +128,7 @@ Triangulated Heightfield Trick 2 的价值在 traversal 算法：它不是普通
 
 **对照阅读**
 
-#737 Triangulated Heightfield Trick / 针对规则高度场三角网格的 ray traversal 技巧演示、#343 Abstract Plane / 随机 3D tile 抽象地表 shader、#248 Precalculated Voronoi Heightmap / 把多尺度 Voronoi 预计算成 heightmap 再 r...、#540 sin_wave / 黑白正弦高度场切片 shader
+#737 Triangulated Heightfield Trick / 针对规则高度场三角网格的 ray traversal 技巧演示、#248 Precalculated Voronoi Heightmap / 把多尺度 Voronoi 预计算成 heightmap 再 r...、#343 Abstract Plane / 随机 3D tile 抽象地表 shader、#540 sin_wave / 黑白正弦高度场切片 shader
 
 **边界与注意**
 
@@ -186,7 +180,7 @@ Triangulated Heightfield Trick 2 的价值在 traversal 算法：它不是普通
 - 深读：[doc](../../../deep-generated/shaders/ldtGWj-Precalculated_Voronoi_Heightmap.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 高度场追踪：海面、地形与单值表面
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、曲线_线段距离、高度场追踪、SDF_Raymarching、纹理采样、Voronoi_Cellular
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2；预览 完整可预览
 

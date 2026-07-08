@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：初次深读 37，二次复查 18，二次审计候选 29
+- 整理质量：初次深读 37，二次复查 20，二次审计候选 30
 
 高频辅助技术：
 
@@ -714,7 +714,7 @@ Mandelbox 类折叠分形适合做无模型的宏大机械/峡谷空间。；短
 
 **对照阅读**
 
-#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道
+#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
 
 **边界与注意**
 
@@ -790,7 +790,7 @@ Image pass 引入 music 输入，但主图像代码主要使用 iTime、BPM 修�
 
 **对照阅读**
 
-#792 Aurora [399 chars] / 极短 volumetric godray 参考、#667 Waveform [315] / 极短的霓虹波形 raymarch、#622 Plasma [238] / 短代码 plasma 能量球案例、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch
+#792 Aurora [399 chars] / 极短 volumetric godray 参考、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch、#622 Plasma [238] / 短代码 plasma 能量球案例
 
 **边界与注意**
 
@@ -865,7 +865,7 @@ Blue noise 可直接参与步进扰动，减少短循环体积光的条带感。
 
 **对照阅读**
 
-#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#246 Sunset [280] / 极短代码的日落云带 raymarch shader、#497 Dark Transit / 极短的低步数隧道 raymarch、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader
+#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#246 Sunset [280] / 极短代码的日落云带 raymarch shader、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#497 Dark Transit / 极短的低步数隧道 raymarch
 
 **边界与注意**
 
@@ -941,7 +941,7 @@ code-golf 可以用输出颜色变量暂存 raymarch 状态。；f.x-- > 0. 这�
 
 **对照阅读**
 
-#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#89 Starship [320] / 320/512 字符风格的飞船残骸发光轨迹 shader、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader
+#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#252 Cosmic [256 Chars] / 256 字符级别的彩色宇宙轨道 shader、#89 Starship [320] / 320/512 字符风格的飞船残骸发光轨迹 shader
 
 **边界与注意**
 
@@ -1031,7 +1031,7 @@ code-golf 可以用输出颜色变量暂存 raymarch 状态。；f.x-- > 0. 这�
 - 深读：[doc](../../../deep-generated/shaders/WcKXDV-Accretion_312_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、反射_折射_Fresnel、可完整预览、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1055,7 +1055,7 @@ mainImage 只有 20 步主循环。每步从屏幕方向得到采样点 p，再�
 
 **对照阅读**
 
-#667 Waveform [315] / 极短的霓虹波形 raymarch、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#380 [TWITCH] Mandelbox Sweeper / Twitch live coding 产物的 Mandelbo...、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道
+#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#105 Singularity [381] / 极短公式写成的旋转黑洞视觉
 
 **边界与注意**
 
@@ -1169,7 +1169,7 @@ code-golf 光效常用多层累积替代显式体积 raymarch。；sqrt(1-dot(p,
 
 **对照阅读**
 
-#792 Aurora [399 chars] / 极短 volumetric godray 参考、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#902 Microraymarcher (156 chars) / code-golf 版微型 raymarcher
+#792 Aurora [399 chars] / 极短 volumetric godray 参考、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
 
 **边界与注意**
 
@@ -1207,7 +1207,7 @@ v += sin(v.yx*f + phase)/f 是很紧凑的二维湍流写法。；多层颜色�
 
 **对照阅读**
 
-#485 Shield [284] / 极短的科幻 hex shield shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#667 Waveform [315] / 极短的霓虹波形 raymarch、#89 Starship [320] / 320/512 字符风格的飞船残骸发光轨迹 shader
+#485 Shield [284] / 极短的科幻 hex shield shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#667 Waveform [315] / 极短的霓虹波形 raymarch、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader
 
 **边界与注意**
 
@@ -1358,7 +1358,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 
 **对照阅读**
 
-#746 One Way Trip / 太空、星云或天体视觉效果、#246 Sunset [280] / 极短代码的日落云带 raymarch shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader
+#746 One Way Trip / 太空、星云或天体视觉效果、#246 Sunset [280] / 极短代码的日落云带 raymarch shader、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...
 
 **边界与注意**
 
@@ -1372,7 +1372,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 - 深读：[doc](../../../deep-generated/shaders/msjXRK-Cosmic_256_Chars_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、2D 形状函数、mask 与抗锯齿、曲线_线段距离、麦克风_摄像头、Bloom_Glow、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1396,7 +1396,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 
 **对照阅读**
 
-#105 Singularity [381] / 极短公式写成的旋转黑洞视觉、#622 Plasma [238] / 短代码 plasma 能量球案例、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#485 Shield [284] / 极短的科幻 hex shield shader
+#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#105 Singularity [381] / 极短公式写成的旋转黑洞视觉、#485 Shield [284] / 极短的科幻 hex shield shader
 
 **边界与注意**
 
@@ -1510,7 +1510,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 
 **对照阅读**
 
-#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#622 Plasma [238] / 短代码 plasma 能量球案例、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#105 Singularity [381] / 极短公式写成的旋转黑洞视觉
+#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#792 Aurora [399 chars] / 极短 volumetric godray 参考
 
 **边界与注意**
 

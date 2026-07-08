@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:39:51.956Z",
+  "generated_at": "2026-07-08T03:43:07.841Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -21931,9 +21931,12 @@
           "video|视频"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
           "lighting-materials",
           "space-energy",
+          "texture-media",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -22015,12 +22018,14 @@
           "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "lighting-materials",
           "multi-pass-feedback",
           "patterns-geometry",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "heightmap",
@@ -22087,9 +22092,12 @@
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "volumetric-clouds",
           "water-terrain-nature",
           "lighting-materials",
           "simulation-fluid",
+          "space-energy",
+          "optimization-code-golf",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -22295,7 +22303,11 @@
           "fractal-folding",
           "volumetric-clouds",
           "water-terrain-nature",
-          "lighting-materials"
+          "lighting-materials",
+          "simulation-fluid",
+          "patterns-geometry",
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "3d",
@@ -22356,7 +22368,10 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
+          "volumetric-clouds",
           "space-energy",
+          "interaction-game-ui",
           "optimization-code-golf"
         ],
         "shadertoy_tags": [
@@ -22956,6 +22971,7 @@
           "fractal-folding",
           "lighting-materials",
           "path-tracing",
+          "simulation-fluid",
           "audio-sound",
           "texture-media",
           "visual-composition"
@@ -23020,15 +23036,19 @@
           "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
+          "bloom|glow|辉光|光晕",
+          "topic:postprocessing",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "bloom|glow|辉光|光晕",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "hash|random|rand (|随机"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "fractal-folding",
+          "lighting-materials",
+          "postprocessing",
           "patterns-geometry",
           "space-energy",
           "visual-composition"

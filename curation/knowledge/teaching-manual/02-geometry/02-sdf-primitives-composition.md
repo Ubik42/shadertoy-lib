@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 32，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 33，二次审计候选 46
 
 高频辅助技术：
 
@@ -1101,7 +1101,7 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 
 **对照阅读**
 
-#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#340 Bender / 教育用途的 SDF 卡通角色建模示例、#533 Echeveria / SDF 多肉植物生成器、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader
+#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#340 Bender / 教育用途的 SDF 卡通角色建模示例、#533 Echeveria / SDF 多肉植物生成器
 
 **边界与注意**
 
@@ -1595,7 +1595,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#825 [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader、#334 Worms / 程序化 SDF 蠕虫/软管场景
+#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader、#825 [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader、#334 Worms / 程序化 SDF 蠕虫/软管场景
 
 **边界与注意**
 
@@ -1818,7 +1818,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 
 **对照阅读**
 
-#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#825 [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader、#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader、#914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个交互式多面体编织链 SD...
+#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#825 [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader、#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader
 
 **边界与注意**
 
@@ -1968,7 +1968,7 @@ Image pass 用 SDF 拼出完整场景。Map 中组合了球体、圆柱、线段
 
 **对照阅读**
 
-#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#88 Abstract Corridor / 抽象破碎隧道 raymarch
+#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader
 
 **边界与注意**
 
@@ -2020,7 +2020,7 @@ Spherical Fibonacci 点适合在球面上均匀放置触须、刺、毛发或采
 - 深读：[doc](../../../deep-generated/shaders/lt2fD3-Kirby_Jump.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、法线、阴影、AO 与基础光照、SDF_Raymarching、视频输入、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2044,7 +2044,7 @@ sceneDist 用基本 SDF 拼角色：shoesDist 处理两只红鞋，主体是球�
 
 **对照阅读**
 
-#825 [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader、#340 Bender / 教育用途的 SDF 卡通角色建模示例、#533 Echeveria / SDF 多肉植物生成器、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景
+#825 [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#340 Bender / 教育用途的 SDF 卡通角色建模示例、#222 Robin / 用 SDF 建模、raymarch 渲染并带合成声音的知更鸟场景
 
 **边界与注意**
 
@@ -2269,7 +2269,7 @@ Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 
 
 **对照阅读**
 
-#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景
+#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本
 
 **边界与注意**
 

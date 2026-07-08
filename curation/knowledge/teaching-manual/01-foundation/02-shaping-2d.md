@@ -60,8 +60,8 @@
 | #813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目 | 已深读，建议二次审计（reviewed_visual_and_code_sigmoids_sines_2d） | 一个纯数学 2D procedural 条目。它的重点是用 sigmoid 限幅、sine 相位组、手写递归式变量依赖和多采样时间偏移，制造类似反馈/液体的迷幻结构，而不需要真正的 buffer feedback。 | [doc](../../../deep-generated/shaders/ltfXzj-_SIG15_sigmoids_n_sines.md) |
 | #487 Jeweled Vortex / 以复平面/极坐标幂变换为核心的 2D 数学漩涡 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个以复平面/极坐标幂变换为核心的 2D 数学漩涡。它用指数参数控制 zoom 和螺旋密度，结合 ceil 分段、三角调制和颜色映射，生成宝石点阵般的 vortex。 | [doc](../../../deep-generated/shaders/fdjfDc-Jeweled_Vortex.md) |
 | #586 A Spiral of Circles / 极简螺旋圆点动画 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个极简螺旋圆点动画 shader。它遍历 63 个圆，根据序号和时间计算旋转角、径向偏移和半径，用最小圆 SDF 画出螺旋点阵，并按局部 x 方向给圆边加橙蓝色差。 | [doc](../../../deep-generated/shaders/Md2yWR-A_Spiral_of_Circles.md) |
-| #258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader。它用 SDF 绘制 logo，用解析公式计算边界撞击点，并通过镜像坐标和扩散波形生成模糊反射轨迹。 | [doc](../../../deep-generated/shaders/wtcSzN-DVD_Bounce.md) |
 | #400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个短小的极坐标分段 SDF 漩涡。它把空间坐标映射为角度/半径，再沿角度和半径重复圆角盒，raymarch 后得到发光点阵般的螺旋 whirlpool。 | [doc](../../../deep-generated/shaders/4ctcRl-Segmented_spiral_whirlpool.md) |
+| #611 70s Melt / 正弦迭代 warp 的迷幻色场 | 已深读，建议二次审计（reviewed_visual_and_code_restricted_source） | 一个正弦迭代 warp 的迷幻色场。它不断用当前坐标交叉扰动自身，再把最终坐标映射到 RGB 正弦调色，形成 70 年代熔融海报感。 | [doc](../../../deep-generated/shaders/XsX3zl-70s_Melt.md) |
 
 本章学习目标：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 14，二次审计候选 15
+- 整理质量：初次深读 58，二次复查 15，二次审计候选 15
 
 高频辅助技术：
 
@@ -1648,7 +1648,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 
 **对照阅读**
 
-#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#478 ice and fire / 抖动三角晶格着色器、#424 Heart - 2D / 极简 2D 心形公式 shader、#442 Ring Twister / 完全 2D 的扭转环带 shader
+#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#478 ice and fire / 抖动三角晶格着色器、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#424 Heart - 2D / 极简 2D 心形公式 shader
 
 **边界与注意**
 
@@ -1662,7 +1662,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 - 深读：[doc](../../../deep-generated/shaders/wtcSzN-DVD_Bounce.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、SDF_Raymarching、2D SDF 图形、音乐 FFT、纹理采样、Blur_Gaussian_Bokeh、分形_空间折叠、路径追踪
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1686,7 +1686,7 @@ dvd_d、dvd_v、dvd_c 和 dvd 用 2D SDF 拼出 DVD 字样和下方椭圆盘。c
 
 **对照阅读**
 
-#442 Ring Twister / 完全 2D 的扭转环带 shader、#364 Pretty Hip / 极简 2D 菱形方格动效、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#586 A Spiral of Circles / 极简螺旋圆点动画 shader
+#442 Ring Twister / 完全 2D 的扭转环带 shader、#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#364 Pretty Hip / 极简 2D 菱形方格动效、#611 70s Melt / 正弦迭代 warp 的迷幻色场
 
 **边界与注意**
 
@@ -1913,7 +1913,7 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 
 **对照阅读**
 
-#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#694 Favela / “六边形网格里的等距城市生成器”、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader
+#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#694 Favela / “六边形网格里的等距城市生成器”、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader
 
 **边界与注意**
 
@@ -2103,7 +2103,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#611 70s Melt / 正弦迭代 warp 的迷幻色场、#78 2d signed distance functions / 2D SDF 教程型 shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader、#625 Planetary gears / 2D 程序齿轮动画
+#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#611 70s Melt / 正弦迭代 warp 的迷幻色场、#78 2d signed distance functions / 2D SDF 教程型 shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader
 
 **边界与注意**
 

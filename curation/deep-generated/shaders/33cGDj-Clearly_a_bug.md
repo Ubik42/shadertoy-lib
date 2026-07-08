@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码标注 CC0。
 - 作者注释是教学式说明，但效果本身缺少明确具象语义。
 - 适合归入 accidental abstract raymarch / glowing tunnel，而不是具体物体建模。
+
+## 二次复查记录
+
+Clearly a bug 是“短码 raymarch 中错误矩阵变换产生抽象结构”的有趣样本。作者明确称它是 Happy Accident，教学价值在于说明：程序 shader 的可探索性不只来自严格建模，也来自保留某些意外空间变换，再把它们稳定整理成可控画面。它适合放在 accidental abstract raymarch / compact tunnel。
+
+主循环 77 步，`z` 初值带 `fract(dot(C,sin(C)))-.5` 的像素随机，减轻 banding。每步 `p = vec4(z*normalize(vec3(C-.5*r,r.y)), .1*iTime)` 建立射线位置，再 `p.z += iTime` 让相机穿行。第一层 `p.xy *= mat2(cos(2.+O.z+vec4(0,11,33,0)))` 类似随深度旋转，第二层 `p.xy *= mat2(cos(O+vec4(0,11,33,0)))` 是作者保留的错误矩阵，它让空间产生非正交、非稳定的折叠扭曲。
+
+几何非常少：`p = abs(fract(p)-.5)` 做无限重复折叠，距离 `d = abs(min(length(p.xy)-.125, min(p.x,p.y)+1e-3))+1e-3` 混合一个小圆柱和两片靠近坐标轴的平面/薄片。颜色 `O = (1+sin(.5*O.z+length(p-O)+vec4(...)))/(.5+2*dot(O.xy,O.xy))` 用原位置、扭曲后位置差和屏幕中心衰减调色；`o += O.w/d*O` 按距离倒数累积亮度。
+
+最后 `tanh(o/2e4)` 把极高动态范围压回屏幕。复用时，最有价值的不是具体距离场，而是“重复折叠 + 非正交矩阵扰动 + 距离倒数 glow + tanh tonemap”的组合。源码 CC0，适合拆成实验模板。
+
+## 后续复查重点
+
+- 教学书中和 Just another cube、Sunset、Accretion 一起讲短码中 HDR 累积与 tanh/sqrt 压缩。
+- 可补“保留错误变换时如何判断可控性”的经验段落。
+- 前端标签建议补 accidental-raymarch、folded-repeat-tunnel、cc0-template。

@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - Kirby 是 Nintendo 既有角色，本地理解可以，公开复用需注意 IP。
 - 作者说明“只为这张构图和光照建模”，模型不具备通用动画骨架。
 - 未在源码中看到明确许可声明。
+
+## 二次复查记录
+
+Kirby Jump 是“少量 SDF primitive 组织卡通角色静帧”的清楚样本。它不是可泛化角色系统，也没有骨骼、贴图或多姿态动画；作者为了这张构图直接手调身体、手、鞋、嘴、舌头、眼睛和背景星星。教学时应放在 procedural character/icon modeling，而不是通用 3D 角色管线。
+
+几何层很集中：`sceneDist` 先取 `shoesDist`，再把地面 `p.y`、身体球、左右手臂椭球、嘴巴切口和舌头合成。鞋子用两个经过旋转/缩放的椭球与平面平滑组合；嘴巴用 `smax` 从球体里切出非对称凹口，再用小球状舌头补回。这里最值得学习的是 smooth min 和 smooth max 的角色建模分工：`smin` 负责软连接，`smax` 负责柔和切割。
+
+材质层并没有对象 ID，而是再次用几何距离和局部坐标做 mask。`shoesDist(rp)` 既参与模型，也在着色时决定鞋子红色；眼睛、腮红、反光、高光都在命中点局部坐标中用 smoothstep 画出来。地面命中由 `rp.y<1e-3` 判断，背景则在 raymarch 未命中或远处时用粉色渐变和 `starShape` 合成。
+
+光照虽简洁但完成度高：80 步主 raymarch，20 步 shadow ray，4 次 AO 采样，外加地面软阴影、地面绿色反弹光、Fresnel 边缘亮和眼睛 emissive。它说明卡通 SDF 并不只靠颜色，阴影、AO 和反弹光决定了角色是否“站在场景里”。复用时可学习组织方式，但 Kirby 形象是 Nintendo 既有 IP，源码也未见明确许可。
+
+## 后续复查重点
+
+- 教学书中和 Smiley Tutorial、Robin 对照：2D 表情、SDF 卡通角色、完整 SDF 生物场景。
+- 可补“smin 软连接 vs smax 软切割”的角色造型示意。
+- 前端标签建议补 sdf-cartoon-character、smooth-boolean-modeling、ip-reference。

@@ -36,3 +36,19 @@ Image pass 的 `heightMap(p)` 从 buffer 取高度，`map(vec3 p)` 把一个 XY 
 - 注释引用了 tri-planar/GPU Gems 和 IQ Voronoi 思路，复用时要保留来源。
 - 这是局部材质表面，不是完整地形系统。
 - Heightmap buffer 不 wrap，需要手动 `fract` 处理重复。
+
+## 二次复查记录
+
+Precalculated Voronoi Heightmap 是“把昂贵程序纹理移到 buffer，再作为 heightfield 渲染”的非常实用样本。它不是完整地形，也不是普通材质贴图展示；核心价值在于把多层 Voronoi 先烘到 Buffer A，每帧主 pass 只做一次 height lookup，从而让复杂高度纹理可以参与 raymarch、法线、AO 和曲率计算。
+
+Buffer A 的 `hash22` 先 `mod(p,5.0)`，这是 tileable Voronoi 的关键；`voronoi` 返回二阶距离差 `d.y-d.x`，适合产生石块边界和裂纹。初始化逻辑用 `iFrame==0`、buffer 尺寸和 alpha 中存的 `iResolution.y` 判断是否重算，重算时把 UV 轻微周期扰动，再混合 `voronoi(p*5-.35)`、`voronoi((p.yx+.5)*10)`、`1-voronoi(p*25)`、`voronoi(p*60)` 和输入纹理灰度细节。`fragColor.w` 存分辨率标记，不是高度。
+
+Image pass 的 `heightMap(p)` 只采 `texture(iChannel0, fract(p/2.), -100.).x`，说明 buffer 不自动 wrap，需要手动 `fract`。`map` 则是一个 z 向平面高度场：`1.0 - p.z - c*.1`。因为几何只是近景 height plane，32 步 raymarch 足够。命中后用 IQ 四面体法线、5 次 AO、Nimitz curvature 暗化沟槽，再用 GPU Gems 风格的 `tex3D` 做 tri-planar 纹理混合。
+
+教学时要强调它是“工作流样本”：预计算、可重复纹理、heightfield raymarch、曲率/AO、三平面贴图共同构成了近景石材表面。复用时可以替换 Voronoi 为其他重纹理，例如地形、裂纹、侵蚀或模拟缓存；如果要大地形，需要 LOD、mipmap、跨 tile 连续性和更明确的高度单位。
+
+## 后续复查重点
+
+- 教学书中和 Texture Better Filtering、terrain heightfield、Voronoi pattern 交叉引用。
+- 可补“Buffer A 预计算 heightmap -> Image pass heightfield raymarch”的数据流图。
+- 前端标签建议补 precalculated-heightmap、tileable-voronoi、triplanar-material。

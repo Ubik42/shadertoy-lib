@@ -39,23 +39,23 @@ npm run taxonomy:build
 
 ## Available Topics
 
-- `shader-fundamentals` (618): Shader 基础与坐标系统
-- `raymarching-sdf` (769): Raymarching / SDF
-- `procedural-noise` (546): Procedural Noise / fBM
+- `shader-fundamentals` (621): Shader 基础与坐标系统
+- `raymarching-sdf` (770): Raymarching / SDF
+- `procedural-noise` (547): Procedural Noise / fBM
 - `fractal-folding` (190): Fractal / Folding
-- `volumetric-clouds` (411): Volumetric / Clouds / Atmosphere
+- `volumetric-clouds` (413): Volumetric / Clouds / Atmosphere
 - `water-terrain-nature` (262): Water / Terrain / Nature
-- `lighting-materials` (755): Lighting / Materials
+- `lighting-materials` (756): Lighting / Materials
 - `path-tracing` (108): Path Tracing / Ray Tracing
-- `postprocessing` (420): Postprocess / Image Filter
+- `postprocessing` (421): Postprocess / Image Filter
 - `multi-pass-feedback` (338): Multi-pass / Feedback
-- `simulation-fluid` (216): Simulation / Fluid State
-- `patterns-geometry` (423): Patterns / Geometry / Tiling
-- `space-energy` (342): Space / Fire / Energy
+- `simulation-fluid` (218): Simulation / Fluid State
+- `patterns-geometry` (424): Patterns / Geometry / Tiling
+- `space-energy` (343): Space / Fire / Energy
 - `audio-sound` (222): Audio / Sound
-- `interaction-game-ui` (373): Interaction / Game / UI
-- `texture-media` (767): Texture / Media Sampling
-- `optimization-code-golf` (142): Optimization / Code Golf
-- `visual-composition` (678): Visual Composition / Style
+- `interaction-game-ui` (374): Interaction / Game / UI
+- `texture-media` (769): Texture / Media Sampling
+- `optimization-code-golf` (143): Optimization / Code Golf
+- `visual-composition` (680): Visual Composition / Style
 
 Indexed shader count: 1000

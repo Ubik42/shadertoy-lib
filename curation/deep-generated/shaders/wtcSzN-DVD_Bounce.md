@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码中未看到明确许可声明。
 - DVD 标志本身涉及真实品牌/格式标识，后续用于素材库时应作为复刻/致敬类处理。
 - 视觉重点是屏保运动和碰撞痕迹，不适合归为一般 logo shader。
+
+## 二次复查记录
+
+DVD Bounce 是“解析边界反弹 + 事件波纹 + SDF logo”的 2D 运动系统样本。它不靠历史 buffer 存轨迹，也不逐帧积分；所有当前 logo 位置和过去几次撞墙点都由时间、方向、屏幕尺寸和解析公式重新算出。这一点比普通屏保复刻更值得学。
+
+Logo 层由 `dvd_d`、`dvd_v`、`dvd_c` 和 `dvd` 拼出 DVD 字样与椭圆盘，全部是 2D SDF，没有贴图。运动层先取固定方向 `dir=normalize(vec2(9,16)*screenSize)`，`move=dir*t/1.5`，再按可移动区域 `size=screenSize-logoSize*2` 归一化。`flip` 把每个第二格镜像，使无限直线运动折叠成屏幕内反弹，这比写 if 判断反向更紧凑。
+
+撞墙事件由 `calcHitPos` 解析求解：它比较到 x/y cell 边界的交点，返回上一次穿越边界的位置。循环 5 次向前追溯历史 hit，`drawReflectedHit` 再把 hit 点反射到上下左右边界，`drawHit` 将每个事件绘制成扩散波前。波纹不只是颜色，`col.a` 还被当成高度场，后面通过 `col.a-colFx.a/colFy.a` 估计 normal，做 specular 和 bump 光照。
+
+最终画面是两层：背景是碰撞波纹造成的彩色折射/反射高度场，前景是当前位置的白色 DVD logo。复用时可以替换 logo 或把事件点换成鼠标点击、粒子碰撞、节拍触发；但 DVD 标志是现实品牌/格式标识，公开素材库中应避免直接当通用 logo 资产。源码未见明确许可证。
+
+## 后续复查重点
+
+- 教学书中和 2D SDF UI、event ripple、analytic motion 放在交互/小系统章节。
+- 可补“无限直线运动通过 mirror cell 折叠成屏幕反弹”的图解。
+- 前端标签建议补 analytic-bounce-motion、event-ripple-heightfield、sdf-logo-reference。

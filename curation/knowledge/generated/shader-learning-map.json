@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:39:52.682Z",
+  "generated_at": "2026-07-08T03:43:08.530Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -33354,9 +33354,12 @@
       "document_path": "curation/deep-generated/shaders/lt2fD3-Kirby_Jump.md",
       "likes": 238,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "lighting-materials",
         "space-energy",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",
@@ -33403,14 +33406,9 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
             "chapter": "foundation.shaping-2d",
@@ -33423,6 +33421,16 @@
             "reason": "文本强调 2D/形状"
           },
           {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
             "chapter": "composition.style-illustration",
             "score": 8,
             "reason": "构图风格 topic"
@@ -33433,6 +33441,21 @@
             "reason": "文本强调风格化"
           },
           {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "纹理/媒体 topic"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
+          },
+          {
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
@@ -33441,26 +33464,6 @@
             "chapter": "composition.large-scene-organization",
             "score": 10,
             "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
           }
         ],
         "manual_reasons": [
@@ -33481,12 +33484,14 @@
       "document_path": "curation/deep-generated/shaders/ldtGWj-Precalculated_Voronoi_Heightmap.md",
       "likes": 237,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
         "multi-pass-feedback",
         "patterns-geometry",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "geometry.heightfield-tracing",
       "primary_chapter_title": "高度场追踪：海面、地形与单值表面",
@@ -33575,29 +33580,29 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 10,
+            "reason": "主分类是图案几何"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
           }
         ],
         "manual_reasons": [
@@ -33620,9 +33625,12 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
         "simulation-fluid",
+        "space-energy",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "composition.performance-codegolf",
@@ -33668,6 +33676,21 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "natural.space-planet-nebula",
+            "score": 12,
+            "reason": "宇宙能量 topic"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 22,
+            "reason": "主分类是宇宙/行星"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 14,
+            "reason": "文本强调宇宙"
+          },
+          {
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
@@ -33693,16 +33716,6 @@
             "reason": "文本强调光学透明"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
-          },
-          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -33713,19 +33726,14 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
+            "chapter": "composition.performance-codegolf",
+            "score": 18,
+            "reason": "性能/短代码 topic"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 8,
-            "reason": "水体/地形 topic"
+            "chapter": "composition.performance-codegolf",
+            "score": 14,
+            "reason": "文本强调性能/短代码"
           }
         ],
         "manual_reasons": [
@@ -33898,7 +33906,11 @@
         "fractal-folding",
         "volumetric-clouds",
         "water-terrain-nature",
-        "lighting-materials"
+        "lighting-materials",
+        "simulation-fluid",
+        "patterns-geometry",
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "material.transparency-sss",
       "primary_chapter_title": "半透明、次表面散射与有机材质",
@@ -33986,6 +33998,11 @@
           },
           {
             "chapter": "geometry.space-repetition-folding",
+            "score": 8,
+            "reason": "重复几何 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
             "score": 20,
             "reason": "技术是分形/折叠"
           },
@@ -34003,11 +34020,6 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 14,
             "reason": "文本强调光学透明"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
@@ -34029,7 +34041,10 @@
       "likes": 237,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
+        "volumetric-clouds",
         "space-energy",
+        "interaction-game-ui",
         "optimization-code-golf"
       ],
       "primary_chapter": "composition.performance-codegolf",
@@ -34100,6 +34115,16 @@
             "reason": "文本强调性能/短代码"
           },
           {
+            "chapter": "systems.audio-interaction",
+            "score": 4,
+            "reason": "交互 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
@@ -34110,9 +34135,9 @@
             "reason": "技术是 2D SDF/线段距离"
           },
           {
-            "chapter": "systems.audio-interaction",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "技术是音频/输入交互"
+            "reason": "体积云雾 topic"
           },
           {
             "chapter": "foundation.coordinates-color",
@@ -34120,19 +34145,9 @@
             "reason": "基础 shader topic"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 8,
-            "reason": "能量效果 topic"
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
@@ -34850,6 +34865,7 @@
         "fractal-folding",
         "lighting-materials",
         "path-tracing",
+        "simulation-fluid",
         "audio-sound",
         "texture-media",
         "visual-composition"
@@ -34979,8 +34995,11 @@
       "document_path": "curation/deep-generated/shaders/33cGDj-Clearly_a_bug.md",
       "likes": 235,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
+        "lighting-materials",
+        "postprocessing",
         "patterns-geometry",
         "space-energy",
         "visual-composition"
@@ -35031,6 +35050,16 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "geometry.space-repetition-folding",
             "score": 18,
             "reason": "分形/折叠 topic"
@@ -35056,11 +35085,6 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "foundation.coordinates-color",
-            "score": 30,
-            "reason": "文本强调调色/颜色函数"
-          },
-          {
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
@@ -35084,11 +35108,6 @@
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 12,
-            "reason": "主分类是复杂对象/场景"
           }
         ],
         "manual_reasons": [

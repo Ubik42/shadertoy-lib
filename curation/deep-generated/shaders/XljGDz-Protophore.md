@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码标注 CC0，可自由复用但仍应保留作者信息以便追踪来源。
 - 主要价值在几何和布光，不适合训练为真实物理材质范例。
 - 分形结构语义抽象，分类时应标为 reflective fractal object / studio lighting。
+
+## 二次复查记录
+
+Protophore 是“分形硬表面物体 + 程序摄影棚环境光”的优秀 CC0 样本。它的第一印象是黑白金属/陶瓷壳体，但真正决定效果的是几何折叠和 softbox 反射共同工作：如果没有 `GetEnvColor2` 的大面积光源，分形外壳不会有这种产品摄影式高光。
+
+几何由 `sphereIter` 生成。每轮从当前球体出发，计算主球距离，再用 `corners = abs(p)+diagN*radius` 得到立方体八顶点镜像空间；`subtracter` 先挖出内部小球，再用 `abs(ap.x-ap.y)`、`abs(ap.y-ap.z)`、`abs(ap.z-ap.x)` 形成穿过顶点的薄 fin，最后通过 `-smin(-d, subtracter, blender)` 做平滑差集。每轮把 `corners` 旋转并重排，缩小 radius、teeth、finWidth 和 blender，形成递归壳层。
+
+性能结构也很值得讲。主 raymarch 前先用 `SphereIntersect(camPos, rayVec, vec3(0), 5.6)` 裁掉完全错过包围球的射线；命中后最多 290 步，步长乘 0.7，因为分形变形破坏了严格距离估计。`distAndMat.y` 记录迭代层/material，着色时用它给不同层微调颜色，最内层 `y==6.0` 变成粉紫高亮。
+
+布光层是教学重点：`GetEnvColor2` 人工构造顶部矩形 softbox、侧向紫灯、侧向黄灯和底部反弹渐变。命中表面后计算多尺度 AO、反射方向，并沿反射方向做一小段二次 march 得到自遮挡 `sunShadow`，然后把环境反射乘 AO 加回。它说明不使用 HDR 贴图也能做出强烈 studio lighting，只要环境函数足够有形状。
+
+## 后续复查重点
+
+- 教学书中和 Flux Core、Reflective fractal、lighting/material 章节交叉引用。
+- 可补“程序 softbox 环境贴图如何塑造反射材质”的示意。
+- 前端标签建议补 reflective-fractal-object、studio-lighting-envmap、cc0-template。
