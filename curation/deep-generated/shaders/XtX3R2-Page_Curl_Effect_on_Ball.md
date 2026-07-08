@@ -98,3 +98,23 @@ Page Curl Effect on Ball 是一个把 2D 卷页算法嵌入 3D SDF 球体的 sha
 - 球体位移来自颜色亮度，不是物理纸张厚度模拟。
 - march 精度和 normal epsilon 较粗，细纸边在近景下可能不够稳定。
 - 代码把 2D page curl、SDF、材质和光照写在一个 pass 中，可读性和复用性有限。
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“2D 图像变形驱动 3D SDF 位移”这一类。它的独特性不在普通卷页，也不在普通反射球，而是在二者之间搭桥：先在 2D UV 空间计算 page curl 的正面、背面、透视和阴影，再把结果转换成球体 SDF 的位移和材质。
+
+### 源码确认
+
+`effect(uv)` 是完整的 2D page curl。它根据时间或鼠标计算 `curlExtent`，再推导 `amount`、`cylinderCenter`、`cylinderAngle` 和固定 `cylinderRadius`，把页面卷曲建模为圆柱局部空间。分支中 `seeThrough`、`seeThroughWithShadow`、`backside`、`antiAlias` 分别处理看到背景、边缘阴影、纸张背面和边界抗锯齿。
+
+3D 接入点是 `displacement(p)` 和 `map(p)`。`displacement` 用球体表面位置 `p.xz` 调用 `effect`，再用颜色亮度得到 `dist`；`map` 把这个位移变成球半径变化：`osphere(p, +5. - y)`。因此 page curl 不只是贴图颜色，它会改变最终 marching 命中的表面。命中后，`calcNormal` 对最终 `map` 差分，cubemap 反射/折射、AO 和 soft shadow 再把这个位移球渲染出玻璃感。
+
+### 和相邻案例的区别
+
+它和普通 2D page curl 的区别是结果会进入三维几何距离场；它和普通 SDF displacement 的区别是 displacement 来源不是噪声，而是一套带语义的 2D 图像变形算法。这个思路可以迁移到贴纸翘边、UI 面片卷曲、表面贴图剥离等效果，但原 shader 授权为 CC BY-NC-SA，复用时要保留归因和非商业/相同方式共享限制。
+
+### 学习建议
+
+读这个案例时先把 `effect(uv)` 当成独立 2D shader 理解，不要一开始进入 raymarch。等卷页分支清楚后，再看 `displacement` 如何把颜色压成几何位移，最后才读 cubemap 材质。这样能避免被 2D 卷页、SDF、反射折射三套逻辑同时干扰。

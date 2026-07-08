@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #971 Anatomy of an explosion / 体积爆炸入门 shader | 已深读，建议二次审计（reviewed_visual_and_code_volume_explosion_bounding_sphere_deep） | 一个体积爆炸入门 shader。它先用包围球裁剪射线，只在爆炸体内部采样；密度函数由径向衰减加多层 3D 噪声组成，并在球边界羽化；颜色根据密度和半径在白热、橙红和灰烟之间变化；raymarch 使用噪声起点抖动、前向 alpha 合成，… | [doc](../../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md) |
 | #876 Bim Boom Bam / 程序爆炸 atlas generator | 已深读，建议二次审计（reviewed_visual_and_code_explosion_atlas_gyroid_sprite_deep） | Bim Boom Bam 是一个程序爆炸 atlas generator。它把屏幕分成多个 cell，每个 cell 用 hash 得到独立时间偏移和随机种子；格子内部把 2D 坐标嵌入 3D gyroid fbm，按生命周期控制生长、燃… | [doc](../../../deep-generated/shaders/lcKGRc-Bim_Boom_Bam.md) |
 
 本章学习目标：学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。
@@ -67,7 +66,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：初次深读 39，二次复查 37，二次审计候选 37
+- 整理质量：初次深读 39，二次复查 38，二次审计候选 37
 
 高频辅助技术：
 
@@ -179,7 +178,7 @@
 
 **对照阅读**
 
-#632 Electro / 横向电弧 glow shader、#876 Bim Boom Bam / 程序爆炸 atlas generator、#882 Promethean / 无状态体积火焰/粒子感 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader
+#632 Electro / 横向电弧 glow shader、#876 Bim Boom Bam / 程序爆炸 atlas generator、#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader
 
 **边界与注意**
 
@@ -217,7 +216,7 @@
 
 **对照阅读**
 
-#538 LIGHTNING / 雷暴体积云 shader、#904 Re-entry / 单 pass 的重返大气体积火球、#331 Lightsaber Duel / 程序动画光剑对决 shader、#882 Promethean / 无状态体积火焰/粒子感 shader
+#538 LIGHTNING / 雷暴体积云 shader、#904 Re-entry / 单 pass 的重返大气体积火球、#331 Lightsaber Duel / 程序动画光剑对决 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader
 
 **边界与注意**
 
@@ -255,7 +254,7 @@
 
 **对照阅读**
 
-#181 Campfire at night / 高完成度的夜间篝火 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#14 Flame / 简洁的距离场火焰 shader
+#181 Campfire at night / 高完成度的夜间篝火 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader
 
 **边界与注意**
 
@@ -368,7 +367,7 @@ Common 只放 EncodeForce、DecodeForce、旋转矩阵和 linearStep。Buffer A 
 
 **对照阅读**
 
-#271 Flames / 空间反演和体积噪声结合的火焰 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader
+#971 Anatomy of an explosion / 体积爆炸入门 shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader
 
 **边界与注意**
 
@@ -444,7 +443,7 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 
 **对照阅读**
 
-#882 Promethean / 无状态体积火焰/粒子感 shader、#181 Campfire at night / 高完成度的夜间篝火 shader、#904 Re-entry / 单 pass 的重返大气体积火球、#971 Anatomy of an explosion / 体积爆炸入门 shader
+#882 Promethean / 无状态体积火焰/粒子感 shader、#181 Campfire at night / 高完成度的夜间篝火 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#904 Re-entry / 单 pass 的重返大气体积火球
 
 **边界与注意**
 
@@ -457,7 +456,7 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 - 深读：[doc](../../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_volume_explosion_bounding_sphere_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_volume_explosion_bounding_sphere_deep）
 - 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、鼠标、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -519,7 +518,7 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 
 **对照阅读**
 
-#176 Sun surface / 太阳表面体积 raymarch shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#14 Flame / 简洁的距离场火焰 shader、#57 Hell / 体积地狱/火焰云 shader
+#176 Sun surface / 太阳表面体积 raymarch shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#14 Flame / 简洁的距离场火焰 shader
 
 **边界与注意**
 
@@ -974,7 +973,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#882 Promethean / 无状态体积火焰/粒子感 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#632 Electro / 横向电弧 glow shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader
+#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#632 Electro / 横向电弧 glow shader
 
 **边界与注意**
 
@@ -1085,7 +1084,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#394 Torus_Thingy_8 / raymarched 发光 torus/knot 小品、#181 Campfire at night / 高完成度的夜间篝火 shader、#299 Chain Spell / 魔法链环 raymarch 草图、#904 Re-entry / 单 pass 的重返大气体积火球
+#394 Torus_Thingy_8 / raymarched 发光 torus/knot 小品、#971 Anatomy of an explosion / 体积爆炸入门 shader、#181 Campfire at night / 高完成度的夜间篝火 shader、#299 Chain Spell / 魔法链环 raymarch 草图
 
 **边界与注意**
 
@@ -1199,7 +1198,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader
+#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#176 Sun surface / 太阳表面体积 raymarch shader
 
 **边界与注意**
 
@@ -1388,7 +1387,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 
 **对照阅读**
 
-#57 Hell / 体积地狱/火焰云 shader、#21 Plasma Globe / 程序化等离子球 shader、#181 Campfire at night / 高完成度的夜间篝火 shader、#882 Promethean / 无状态体积火焰/粒子感 shader
+#57 Hell / 体积地狱/火焰云 shader、#21 Plasma Globe / 程序化等离子球 shader、#181 Campfire at night / 高完成度的夜间篝火 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader
 
 **边界与注意**
 
@@ -1464,7 +1463,7 @@ vec2(length(p.xy)-R, p.z) 是 torus 类 SDF 的核心截面变换。；对截面
 
 **对照阅读**
 
-#299 Chain Spell / 魔法链环 raymarch 草图、#882 Promethean / 无状态体积火焰/粒子感 shader、#601 Blue Red Shiny 2 / 极简霓虹隧道 raymarch shader、#181 Campfire at night / 高完成度的夜间篝火 shader
+#299 Chain Spell / 魔法链环 raymarch 草图、#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#601 Blue Red Shiny 2 / 极简霓虹隧道 raymarch shader
 
 **边界与注意**
 
@@ -1578,7 +1577,7 @@ Bim Boom Bam 是一个程序爆炸 atlas generator。它把屏幕分成多个 ce
 
 **对照阅读**
 
-#882 Promethean / 无状态体积火焰/粒子感 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#768 Flame in the wind / 低成本程序火焰 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader
+#882 Promethean / 无状态体积火焰/粒子感 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#768 Flame in the wind / 低成本程序火焰 shader
 
 **边界与注意**
 

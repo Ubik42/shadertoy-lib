@@ -60,3 +60,23 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/XtSGDK-Rotating_Structure.md`
 - Local folder: `assets/love-top-1000/000127-XtSGDK-Rotating_Structure`
 - Thumbnail: `assets/love-top-1000/000127-XtSGDK-Rotating_Structure/thumbnail.jpg`
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“空间变形 distance field / 无限重复结构”这一类。它的学习价值很高，但授权限制也很强，适合作为概念阅读和截图引用的参考案例。技术上，它展示了如何先构造一个简单重复单元，再通过非线性空间变形把无限网格扭成复杂旋转结构。
+
+### 源码确认
+
+`shape(p)` 在 `q = mod(p+1.0, 2.0) - 1.0` 的重复单元里组合三根方向不同的 rounded box 和一个中心 rounded box。单看这一层，它只是一个规整的无限梁架。复杂性来自 `deform(p, time, out sca)`：代码用 `s = 0.34 * sqrt(dot(p*p, p*p))` 计算位置相关缩放，先把空间除以 `s`，再叠加三轴正弦偏移，并把 `sca = s` 传出。`map(p,t)` 调用 `shape(deformedP) * s`，用乘回 scale 的方式维持 distance field 的可 march 性。
+
+着色也分两套空间：`calcNormal` 对最终 `map` 求法线，用于真实光照；`calcNormal2` 对局部 `shape` 求法线，用于纹理投影和 AO。`texcube` 做三向纹理投影，避免显式 UV。AA 分支还用 `iChannel1` 噪声给子采样时间轻微扰动，让旋转结构边缘更平滑。
+
+### 和相邻案例的区别
+
+它和普通 domain repetition 的区别在于，重复单元本身很简单，视觉复杂度主要来自空间变形。它也不同于 `Sparse grid marching`：后者重点是空 cell 跳跃和稀疏加速，这里重点是连续空间被非线性缩放、偏移后仍然保持可追踪。学习时要把“形状复杂”和“空间复杂”分开看。
+
+### 学习建议
+
+读它时先只看 `shape`，确认局部重复梁架是什么；再看 `deform` 如何改变空间；最后看 `map` 为什么要乘回 `s`。授权上应把它标记为受限案例：可以学习结构思想和写法模式，但不要直接复用、改写或作为生成训练素材。

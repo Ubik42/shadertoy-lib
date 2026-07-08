@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T08:09:18.516Z",
+  "generated_at": "2026-07-08T08:11:56.401Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -75017,6 +75017,7 @@
           "antialias|AA|FXAA|抗锯齿"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "fractal-folding",
@@ -76442,7 +76443,8 @@
           "procedural-noise",
           "postprocessing",
           "patterns-geometry",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "displacement",
@@ -83024,13 +83026,15 @@
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials",
           "segment|bezier|curve|line distance|线段距离|曲线",
           "2D SDF|二维 SDF|sdCircle|sdBox|shape function|glyph",
-          "antialias|AA|FXAA|抗锯齿",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
+          "antialias|AA|FXAA|抗锯齿"
         ],
         "topics": [
           "raymarching-sdf",
+          "lighting-materials",
           "patterns-geometry",
           "interaction-game-ui",
           "visual-composition"
@@ -84590,7 +84594,9 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "water-terrain-nature",
+          "lighting-materials",
           "interaction-game-ui",
+          "texture-media",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -86962,7 +86968,8 @@
           "lighting-materials",
           "space-energy",
           "texture-media",
-          "optimization-code-golf"
+          "optimization-code-golf",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "3d",

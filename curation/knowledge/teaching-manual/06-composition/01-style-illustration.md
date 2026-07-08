@@ -66,7 +66,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 35，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 36，二次审计候选 26
 
 高频辅助技术：
 
@@ -1523,7 +1523,7 @@ Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属
 - 深读：[doc](../../../deep-generated/shaders/XstXR2-Windows_95.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_procedural_win95_logo_wave_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_procedural_win95_logo_wave_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、抗锯齿、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1547,7 +1547,7 @@ Windows 95 是一个纯 2D 程序图形 shader，用矩形 mask 组合出复古�
 
 **对照阅读**
 
-#543 Balatro Background Shaders / Balatro 风格的程序化旋涡背景、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#499 Toon Cloud / 纯 2D 卡通云 shader
+#716 Paper scroll / 文字、UI 或交互游戏类 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#543 Balatro Background Shaders / Balatro 风格的程序化旋涡背景、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
 
 **边界与注意**
 

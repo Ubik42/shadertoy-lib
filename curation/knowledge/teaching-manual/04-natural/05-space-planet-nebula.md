@@ -41,7 +41,7 @@
 | #916 Night's Backbone / 纯程序化银河生成样本 | 已深读，建议二次审计（reviewed_visual_and_code_galactic_backbone_kaliset） | 一个纯程序化银河生成样本。它把 Kaliset 折叠分形当作星点密度源，再用 fbm 和屏幕空间带状遮罩做星云尘埃，适合学习“分形细节 + 大尺度云带”的组合方式。 | [doc](../../../deep-generated/shaders/fdyfDm-Night_s_Backbone.md) |
 | #158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个球面地形与体积云结合的 tiny planet shader。它把星球看成带高度噪声的球体，把云看成包裹星球的体积壳层，用 Beer-Lambert 体积积分累积云的遮挡与亮度，再把地形、水面、云影和背景合成为可旋转的小行星画面。 | [doc](../../../deep-generated/shaders/ldyXRw-Tiny_Planet_Clouds.md) |
 | #685 No Man's Starfield / 程序化星图飞行 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_mit_component） | No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺噪声纹理，再沿视线遍历 3D chunk grid，用噪声和 hash 决定每个 chunk 是否含星星或黑洞，并以解析方式绘制星核、辉光、黑洞扭曲和… | [doc](../../../deep-generated/shaders/MtcGDf-No_Man_s_Starfield.md) |
-| #821 Kepler 256o / 解析球体行星渲染样本 | 已深读，建议二次审计（reviewed_visual_and_code_kepler_planet_cc0） | 一个解析球体行星渲染样本。它适合学习行星纹理合成、双恒星光照、背景星空、简单大气边缘和水面反射的组合方式。 | [doc](../../../deep-generated/shaders/XsjGRd-Kepler_256o.md) |
+| #821 Kepler 256o / 解析球体行星渲染样本 | 已深读，已有二次复查记录（reviewed_visual_and_code_kepler_planet_cc0） | 一个解析球体行星渲染样本。它适合学习行星纹理合成、双恒星光照、背景星空、简单大气边缘和水面反射的组合方式。 | [doc](../../../deep-generated/shaders/XsjGRd-Kepler_256o.md) |
 | #59 Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个四 pass 的 Gargantua 黑洞复刻 shader。它用迭代引力透镜近似弯曲射线，采样噪声吸积盘和 haze，再通过 temporal AA、分层 HDR bloom、横纵向模糊和 bicubic 合成得到强烈发光的电影式黑… | [doc](../../../deep-generated/shaders/lstSRS-Gargantua_With_HDR_Bloom.md) |
 
 ### 横向比较顺序
@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #916 Night's Backbone / 纯程序化银河生成样本 | 已深读，建议二次审计（reviewed_visual_and_code_galactic_backbone_kaliset） | 一个纯程序化银河生成样本。它把 Kaliset 折叠分形当作星点密度源，再用 fbm 和屏幕空间带状遮罩做星云尘埃，适合学习“分形细节 + 大尺度云带”的组合方式。 | [doc](../../../deep-generated/shaders/fdyfDm-Night_s_Backbone.md) |
-| #821 Kepler 256o / 解析球体行星渲染样本 | 已深读，建议二次审计（reviewed_visual_and_code_kepler_planet_cc0） | 一个解析球体行星渲染样本。它适合学习行星纹理合成、双恒星光照、背景星空、简单大气边缘和水面反射的组合方式。 | [doc](../../../deep-generated/shaders/XsjGRd-Kepler_256o.md) |
 | #935 in space / 极坐标线场与行星地平线合成的太空图形 shader | 已深读，建议二次审计（reviewed_visual_and_code_polar_space_lines_planet_horizon_deep） | 一个极坐标线场与行星地平线合成的太空图形 shader。它在屏幕空间把坐标转成极坐标，用分区编号、fbm、fwidth 抗锯齿和多频 palette 生成弧形轨道线；再用视线方向构造行星地平线 glow，最后通过 ACES 风格调色把线场… | [doc](../../../deep-generated/shaders/sldGDf-in_space.md) |
 
 本章学习目标：学习星点、分形星云、球面行星、大气边缘和空间构图。
@@ -68,7 +67,7 @@
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
-- 整理质量：初次深读 40，二次复查 37，二次审计候选 40
+- 整理质量：初次深读 40，二次复查 38，二次审计候选 40
 
 高频辅助技术：
 
@@ -424,7 +423,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 深读：[doc](../../../deep-generated/shaders/XsjGRd-Kepler_256o.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_kepler_planet_cc0）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_kepler_planet_cc0）
 - 技术标签：相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、纹理采样、Bloom_Glow、Hash_随机
 - Pass/Input：pass image 1；input texture 4；预览 完整可预览
 

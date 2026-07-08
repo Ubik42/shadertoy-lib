@@ -60,3 +60,23 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/XsjGRd-Kepler_256o.md`
 - Local folder: `assets/love-top-1000/000129-XsjGRd-Kepler_256o`
 - Thumbnail: `assets/love-top-1000/000129-XsjGRd-Kepler_256o/thumbnail.jpg`
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“解析行星球体 / 大气边缘 / 多纹理合成”这一类。它不是 raymarch 行星，而是用两个球体求交组织画面：半径 1.0 的地表球负责陆地、云、水面反射，半径 1.05 的外层球负责大气路径、边缘 glow 和太阳方向散射。
+
+### 源码确认
+
+源码开头声明 CC0。核心求交函数是 `IntersectSphereAndRay`，主流程先求大气球 `hit2`，再求行星球 `hit`。命中地表后，`normal = normalize(iA - planetPos)` 提供球面法线，但代码随后把 `polar.xy = iA.xy`，所以它并不是严格标准经纬 UV，而是更偏视觉映射的行星纹理投影。
+
+地表层由多张纹理混合：`iChannel0` 提供云和基础纹理，`iChannel1` 提供陆地遮罩，`iChannel2` 提供噪声与星点随机，`iChannel3` 提供银河/细节。双恒星通过 `sunDir` 和 `sunDir2` 两套随时间摆动的方向实现；水面反射使用扰动后的 `noiseNormal` 计算 `reflect`，再调用 `GetSunColorReflection`。背景星空、银河和太阳光都集中在 `GetSunColor` 里。
+
+### 和相邻案例的区别
+
+它适合和体积大气、程序星云、SDF 星球分开看。这里的大气不是完整物理散射，而是外层球路径长度、视线与太阳方向夹角、边缘距离共同构成的经验效果。它的强项是“用解析几何和纹理层快速搭出完整行星叙事”，不是生成真实地貌或严格大气模型。
+
+### 学习建议
+
+读它时先忽略银河和 lens flare 相关函数，只看两个 sphere intersection 如何把画面分成地表命中、外层大气命中、背景三种情况。然后再读 `finalLand`、`sunRef/sunRef2` 和 `outerGlow/scattering`，把陆地、水面反射和大气边缘逐层打开。这个案例的代码可复用性较好，但纹理依赖很强，换资源后视觉会大幅变化。

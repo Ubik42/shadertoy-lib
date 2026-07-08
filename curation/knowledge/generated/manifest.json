@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 658
+        "count": 659
       },
       {
         "id": "raymarching-sdf",
@@ -447,7 +447,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 772
+        "count": 774
       },
       {
         "id": "path-tracing",
@@ -492,7 +492,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 786
+        "count": 787
       },
       {
         "id": "optimization-code-golf",
@@ -502,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 697
+        "count": 699
       }
     ],
     "pass_types": [

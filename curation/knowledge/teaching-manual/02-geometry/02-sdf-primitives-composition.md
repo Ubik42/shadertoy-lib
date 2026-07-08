@@ -70,7 +70,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 81，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 82，二次审计候选 46
 
 高频辅助技术：
 
@@ -2698,7 +2698,7 @@ length(vec2(baseDistance, patternField))-radius 可以把几何外形和程序�
 - 深读：[doc](../../../deep-generated/shaders/XtX3R2-Page_Curl_Effect_on_Ball.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_page_curl_on_displaced_sphere_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_page_curl_on_displaced_sphere_deep）
 - 技术标签：纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、鼠标、纹理采样、抗锯齿
 - Pass/Input：pass image 1；input texture 2，cubemap 1；预览 完整可预览
 

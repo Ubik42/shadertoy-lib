@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T08:09:19.231Z",
+  "generated_at": "2026-07-08T08:11:57.169Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -114719,6 +114719,7 @@
       "document_path": "curation/deep-generated/shaders/XtSGDK-Rotating_Structure.md",
       "likes": 127,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "fractal-folding",
@@ -116810,7 +116811,8 @@
         "procedural-noise",
         "postprocessing",
         "patterns-geometry",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
@@ -126541,6 +126543,7 @@
       "likes": 119,
       "topics": [
         "raymarching-sdf",
+        "lighting-materials",
         "patterns-geometry",
         "interaction-game-ui",
         "visual-composition"
@@ -128904,7 +128907,9 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "water-terrain-nature",
+        "lighting-materials",
         "interaction-game-ui",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "composition.style-illustration",
@@ -132282,7 +132287,8 @@
         "lighting-materials",
         "space-energy",
         "texture-media",
-        "optimization-code-golf"
+        "optimization-code-golf",
+        "visual-composition"
       ],
       "primary_chapter": "natural.fire-energy",
       "primary_chapter_title": "火焰、极光、闪电、等离子与能量线",

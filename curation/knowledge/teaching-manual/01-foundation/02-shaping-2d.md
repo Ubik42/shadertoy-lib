@@ -67,7 +67,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 53，二次审计候选 16
+- 整理质量：初次深读 58，二次复查 54，二次审计候选 16
 
 高频辅助技术：
 
@@ -244,7 +244,7 @@
 
 **对照阅读**
 
-#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例
+#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader
 
 **边界与注意**
 
@@ -509,7 +509,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现
+#78 2d signed distance functions / 2D SDF 教程型 shader、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现
 
 **边界与注意**
 
@@ -523,7 +523,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 - 深读：[doc](../../../deep-generated/shaders/XsyGRW-2D_SDF_Toy.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_2d_sdf_debug_distance_trace_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_2d_sdf_debug_distance_trace_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、2D SDF 图形、鼠标、抗锯齿、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -547,7 +547,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 
 **对照阅读**
 
-#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#78 2d signed distance functions / 2D SDF 教程型 shader、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
+#78 2d signed distance functions / 2D SDF 教程型 shader、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader
 
 **边界与注意**
 

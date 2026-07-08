@@ -69,7 +69,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 87，二次审计候选 49
+- 整理质量：初次深读 92，二次复查 88，二次审计候选 49
 
 高频辅助技术：
 
@@ -397,7 +397,7 @@ Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。
 
 **对照阅读**
 
-#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...
+#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#845 Rotating Structure / 高质量 distance field 空间变形样本、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
 
 **边界与注意**
 
@@ -625,7 +625,7 @@ Simplex grid 不只适合噪声，也可作为 3D Truchet tile 的空间剖分�
 
 **对照阅读**
 
-#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#845 Rotating Structure / 高质量 distance field 空间变形样本、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...
+#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#845 Rotating Structure / 高质量 distance field 空间变形样本、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...
 
 **边界与注意**
 
@@ -905,7 +905,7 @@ Gyroid 可作为距离扰动，也可作为发光/星芒/vein mask 多处复用�
 - 深读：[doc](../../../deep-generated/shaders/XtSGDK-Rotating_Structure.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 参考，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_rotating_structure_restricted_iq）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_rotating_structure_restricted_iq）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、分形_空间折叠
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -1043,7 +1043,7 @@ fract 空间折叠加 p *= s/dot(p,p) 是 Apollonian 类分形的核心套路。
 
 **对照阅读**
 
-#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#205 Apollonian / 经典 Apollonian/Kleinian 分形 rayma...
+#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#845 Rotating Structure / 高质量 distance field 空间变形样本
 
 **边界与注意**
 
@@ -1080,7 +1080,7 @@ Spherical Fibonacci 点适合在球面均匀撒布细节，比经纬网重复更
 
 **对照阅读**
 
-#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#880 fractal pulse / 灰度 KIFS/Julia 风格分形 raymarch、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
+#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#845 Rotating Structure / 高质量 distance field 空间变形样本、#880 fractal pulse / 灰度 KIFS/Julia 风格分形 raymarch
 
 **边界与注意**
 
@@ -1269,7 +1269,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **对照阅读**
 
-#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
+#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#845 Rotating Structure / 高质量 distance field 空间变形样本、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景
 
 **边界与注意**
 
@@ -1725,7 +1725,7 @@ Menger 类距离场可逐层 max 叠加挖洞，每层尺度不必都严格除�
 
 **对照阅读**
 
-#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...
+#845 Rotating Structure / 高质量 distance field 空间变形样本、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
 
 **边界与注意**
 
@@ -1763,7 +1763,7 @@ P(z) 路径函数同时驱动相机和场景反向偏移，是飞行隧道类 sh
 
 **对照阅读**
 
-#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#953 More Fractal Ropes / 分形绳索 raymarch shader、#950 Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra...
+#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#953 More Fractal Ropes / 分形绳索 raymarch shader、#845 Rotating Structure / 高质量 distance field 空间变形样本
 
 **边界与注意**
 
@@ -2897,7 +2897,7 @@ fractal pulse 是一个灰度 KIFS/Julia 风格分形 raymarch。它用 28 次 a
 
 **对照阅读**
 
-#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
+#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#845 Rotating Structure / 高质量 distance field 空间变形样本
 
 **边界与注意**
 
@@ -2935,7 +2935,7 @@ KIFS 可从“旋转 + abs 折叠 + 平移 + 缩放”四步理解。；折叠�
 
 **对照阅读**
 
-#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader
+#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#845 Rotating Structure / 高质量 distance field 空间变形样本、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
 
 **边界与注意**
 
@@ -2973,7 +2973,7 @@ Ancient Temple 是一个“分形距离估计伪装成古代神庙长廊”的 s
 
 **对照阅读**
 
-#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader
+#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#845 Rotating Structure / 高质量 distance field 空间变形样本
 
 **边界与注意**
 

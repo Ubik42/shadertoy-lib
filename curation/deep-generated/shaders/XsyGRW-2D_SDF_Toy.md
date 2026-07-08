@@ -110,3 +110,23 @@ for (int i = 0; i < TRACE_STEPS; i++) {
 - 宏切换需要改源码，前端没有运行时菜单。
 - `draw_trace` 是 2D 演示，不包含 3D 法线、阴影或相机问题。
 - 当前默认只展示 hard union，smooth union 需要切换 `SCENE`。
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“2D SDF 概念可视化 / 距离场调试工具”这一类。它不是为了做一个漂亮成品，而是把 signed distance 的数值意义画出来：正负区域、零等值线、等距线、实体 mask、smooth union，以及 sphere tracing 每一步的安全半径。
+
+### 源码确认
+
+源码通过 `SCENE` 和 `DISPLAY` 两组宏组织实验。当前 `SCENE == 3` 使用两个运动圆的 hard union：`min(shape_circle(...), shape_circle(...))`；`SCENE == 4` 则切到 `smin` 平滑并集。基础形状包括 circle、sine、box、line、segment，这些都保持为短小的 2D 距离函数。
+
+显示层是这个案例的重点。`draw_distance` 用距离值混合蓝黄渐变，并用 `mod(d, interval)` 画粗细不同的等距线，其中 `draw_line(d)` 标出零边界。`draw_polarity` 用正负区域的移动小图案强调 inside/outside。`draw_trace` 从鼠标位置出发，每一步读取当前距离 `t`，画出半径为 `abs(t)` 的圆，然后沿 ray 前进 `t`，这就是 sphere tracing 的 2D 直观解释。
+
+### 和相邻案例的区别
+
+它和 3D SDF 场景的区别在于，它不隐藏中间量。很多复杂 raymarch shader 只给最终光照结果，初学者很难理解距离值怎么工作；这个案例直接把距离场本身作为画面内容，因此更适合放在学习路径早期。它也和普通 2D logo mask 不同，因为这里的核心不是形状填充，而是 signed distance 的连续数值。
+
+### 学习建议
+
+读它时建议先固定单圆，再切到两个圆 hard union，最后改成 smooth union。每一步都观察零等值线和等距线如何变化。按住鼠标看 trace 时，要注意每个步进圆都不能穿过表面，这正是 SDF 能支持 sphere tracing 的原因。这个案例应该作为后续 3D SDF、soft shadow、AO 的前置概念图。
