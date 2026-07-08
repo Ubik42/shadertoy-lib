@@ -64,6 +64,14 @@ Pass 结构如下：
 - 抽出 2D-SDF-to-extrusion 最小模板，用于 UI 图标、装饰纹样和 logo relief。
 - 对比平面 Truchet 与挤出 Truchet 的可读性差异。
 
+## 二次复查记录
+
+从学习路径看，这条应放在“2D 距离场如何进入 3D 渲染”的节点，而不是只归到 Truchet 图案。它的核心价值是把 `dist(vec2)`/`tr(vec2)` 里已经很清楚的平面 blobby tile 转成 `m(vec3)` 里的可 raymarch 体积：先让图案在 2D 中闭合、可重复、可随机旋转，再用 `opExtrusion` 负责厚度、倒角和上下表面的过渡。这样学习者能看到一个重要范式：许多复杂 3D 装饰并不是从 3D 建模开始，而是从稳定的 2D SDF 语言开始。
+
+实现上，`hash21` 决定格子内的方向变化，`tr` 把局部 tile 组织成圆弧、圆点和边界，`m` 再把它和背板、灯点等对象放进同一距离场。raymarch 命中后并没有追求物理写实，而是用 `nr`、`calcAO`、`softShadow` 加上对象 id/距离分层做插画式上色。它的亮点在“工程取舍”：距离场负责形状和遮挡，颜色负责可读性，软阴影和 AO 负责厚度感，不把所有视觉任务都塞进几何函数。
+
+和纯平面的 Truchet shader 相比，它更适合教学“花纹 relief”的构建方法；和大型三维 Truchet 迷宫相比，它又更容易拆成最小模板。可以把它迁移到 logo、图标、地砖、UI 装饰纹样：替换 2D SDF，保留 extrusion、法线、AO、边缘高光和描边结构即可。需要提醒的是，它不是通用字体/SVG 挤出器，局部比例和 magic numbers 与当前 square-grid pattern 绑定较深，换图案时要重新校准倒角、厚度和分层阈值。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/ttVBzd-Extruded_Truchet_Pattern.md`

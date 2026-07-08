@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... | 已深读，建议二次审计（reviewed_visual_and_code_rough_seas_sound） | 一个把 procedural ocean、舷窗 SDF、泡沫/水下特效和 GPU sound 合成在一起的完整场景 shader。视觉上是“船舱里看风暴海面”，工程上则是单 Image 重逻辑 + 独立 sound pass。 | [doc](../../../deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md) |
 | #898 Even faster procedural ocean / 追求速度的单 pass 程序海面 | 已深读，建议二次审计（reviewed_visual_and_code_fast_procedural_ocean） | 一个追求速度的单 pass 程序海面。它用多层指数正弦波构造高度场，用快速 heightfield raymarch 找交点，再用 Fresnel 反射天空和太阳。适合作海面算法的轻量参考。 | [doc](../../../deep-generated/shaders/3scfD7-Even_faster_procedural_ocean.md) |
-| #661 International Shipping / CC0 折纸船水面 heightmap shader | 已深读，建议二次审计（reviewed_visual_and_code_cc0_water_heightmap） | CC0 折纸船水面 heightmap shader。它用 Buffer A 在 128 帧内渐进生成 Phillips spectrum 波浪高度图，Buffer B 在该 heightmap 上 raycast 水面和折纸船 SDF，… | [doc](../../../deep-generated/shaders/tlXyzr-International_Shipping.md) |
 | #701 Sea the Night / 夜色海面摄影感 shader | 已深读，建议二次审计（reviewed_visual_and_code_night_sea_dof） | 一个夜色海面摄影感 shader。它先用多方向波函数 raymarch 出近景海浪，并把距离写入 alpha；再用单独 Image pass 做黄金角景深采样、tone mapping 和 gamma，得到月光下低机位海浪的虚化效果。 | [doc](../../../deep-generated/shaders/ssG3Wt-Sea_the_Night.md) |
 | #754 Xor - Cool Lake / 短小的水面折射/反射参考 | 已深读，建议二次审计（reviewed_visual_and_code_cool_lake_refraction） | 一个短小的水面折射/反射参考。它把水面建成单一高度场 SDF，背景函数同时提供天空、云和底部纹理，再通过反射/折射方向复用同一背景采样。 | [doc](../../../deep-generated/shaders/MlXGWf-Xor_-_Cool_Lake.md) |
 | #775 Underwater Sun Rays / 水下仰视场景 shader | 已深读，建议二次审计（reviewed_visual_and_code_underwater_surface_shafts_deep） | 一个水下仰视场景 shader。它用程序波形高度场表示水面，通过二分式 raymarch 找到水面交点，再用近似法线、折射项和高光模拟水波聚光；屏幕空间 fbm 负责柔软光束，气泡函数负责局部折射扰动，最终用青蓝色调和暗角组织成完整的 u… | [doc](../../../deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md) |
+| #858 Beneath the Sea / 海底高度场场景 shader | 已深读，建议二次审计（reviewed_visual_and_code_underwater_terrain_caustics_godrays_deep） | 一个海底高度场场景 shader。它用纹理噪声 fBm 生成海床高度，通过高度场 raymarch 找到地形交点；命中后用有限差分法线、贴图 diffuse 和程序焦散给海床着色；没有命中时渲染蓝绿色水体背景。额外的 GodRays 生成… | [doc](../../../deep-generated/shaders/4ljXWh-Beneath_the_Sea.md) |
 
 本章学习目标：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 24，二次审计候选 34
+- 整理质量：初次深读 39，二次复查 25，二次审计候选 34
 
 高频辅助技术：
 
@@ -245,7 +245,7 @@ Where the River Goes (+ PostFX) 是一个程序化水体或海面效果。代码
 
 **对照阅读**
 
-#977 Submerge / 水下氛围 shader、#623 Moana Water Shader / 可交互的体积水体 shader、#624 Castaway / 海滩与浅海完整场景 shader、#983 anime water splash FX / 程序化水体或海面效果
+#977 Submerge / 水下氛围 shader、#623 Moana Water Shader / 可交互的体积水体 shader、#624 Castaway / 海滩与浅海完整场景 shader、#661 International Shipping / CC0 折纸船水面 heightmap shader
 
 **边界与注意**
 
@@ -525,7 +525,7 @@ Nimitz 风格 cyclic noise 湖景 shader。它用无 hash 的 cyclic noise 同�
 - 深读：[doc](../../../deep-generated/shaders/tlXyzr-International_Shipping.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc0_water_heightmap）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc0_water_heightmap）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪：海面、地形与单值表面、SDF 基元、布尔组合与 Raymarching、解析几何求交、高度场追踪、SDF_Raymarching、音乐 FFT、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4；预览 完整可预览
 
@@ -549,7 +549,7 @@ CC0 折纸船水面 heightmap shader。它用 Buffer A 在 128 帧内渐进生�
 
 **对照阅读**
 
-#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#983 anime water splash FX / 程序化水体或海面效果、#624 Castaway / 海滩与浅海完整场景 shader、#660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader
+#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#624 Castaway / 海滩与浅海完整场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#623 Moana Water Shader / 可交互的体积水体 shader
 
 **边界与注意**
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:27:30.754Z",
+  "generated_at": "2026-07-08T05:33:02.192Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -57595,6 +57595,7 @@
           "postprocessing",
           "patterns-geometry",
           "space-energy",
+          "interaction-game-ui",
           "texture-media"
         ],
         "shadertoy_tags": [
@@ -57794,6 +57795,8 @@
           "pass:buffer",
           "music|FFT|spectrum|音频|频谱",
           "topic:audio-sound",
+          "blur|gaussian|bokeh|dof|模糊|散景|景深",
+          "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "temporal|accumulat|reproject|iFrame|时间累积",
@@ -57801,18 +57804,18 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪",
-          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection",
-          "hash|random|rand (|随机"
+          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
           "water-terrain-nature",
           "lighting-materials",
+          "postprocessing",
           "multi-pass-feedback",
           "audio-sound",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -57976,11 +57979,13 @@
         ],
         "topics": [
           "raymarching-sdf",
+          "procedural-noise",
           "fractal-folding",
           "volumetric-clouds",
           "lighting-materials",
           "postprocessing",
           "space-energy",
+          "texture-media",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -58156,6 +58161,7 @@
           "lighting-materials",
           "postprocessing",
           "texture-media",
+          "optimization-code-golf",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -58233,8 +58239,11 @@
           "shader-fundamentals",
           "procedural-noise",
           "postprocessing",
+          "patterns-geometry",
           "interaction-game-ui",
-          "texture-media"
+          "texture-media",
+          "optimization-code-golf",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "3d",
@@ -58327,6 +58336,7 @@
           "audio-sound",
           "interaction-game-ui",
           "texture-media",
+          "optimization-code-golf",
           "visual-composition"
         ],
         "shadertoy_tags": [

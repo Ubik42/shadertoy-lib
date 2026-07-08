@@ -56,6 +56,14 @@ Pass 结构如下：
 - 拆出“随机字符选择”“散景采样”“LCD 色散”三个可学习片段。
 - 记录 Common 中旧版两 pass 写法是否还有文档价值。
 
+## 二次复查记录
+
+这条属于“字体 atlas + 屏幕空间散景”的紧凑 shader。它不是在 3D 场景里摆字符，而是把字符贴图当成被采样的亮点图案：`iChannel0` 是 font texture，`iChannel1` 是 blue noise，坐标经过旋转、透视感偏移和滚动后落到 atlas 上，再用 blue noise 决定字符随机性。Common 里还保留了分 pass 写法说明，Image 版则把核心逻辑压进单 pass，便于观察作者如何压缩表达。
+
+最值得讲的是采样循环 `for(float i=1.; i<16.; i+=1./i)`。这个步进会产生大约 256 次采样量，用越来越密的偏移模拟 bokeh/defocus 的累积；每次采样并非简单 blur，而是在偏移后重新取字符 atlas，于是画面像一层层失焦的发光字符。`sin(p*=16e2)` 与 `sin(p.x+vec4(0,2,4,6))` 叠出 LCD 子像素色彩，最后再做 gamma/brightness 调整，让文字亮点更像屏幕/镜头里的发光物。
+
+教学价值在于它把“文字”当作纹理采样语言，而不是排版系统。学习者可以从这条理解：字体 atlas、随机蓝噪、透视滚动、色差/LCD 和高采样散景组合起来，可以快速得到“字符雨、打字机、屏幕失焦”的视觉。但它对外部资源依赖明显，如果 font 或 blue noise 没有正确拉取，本地效果会严重退化；同时它偏 codegolf 风格，变量压缩较重，适合先看结构化解释再读源码。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/sd3czM-The_Typist.md`

@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 63，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 64，二次审计候选 46
 
 高频辅助技术：
 
@@ -1818,7 +1818,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 
 **对照阅读**
 
-#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#825 [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader、#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader
+#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#825 [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader、#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader
 
 **边界与注意**
 
@@ -2245,7 +2245,7 @@ Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 
 - 深读：[doc](../../../deep-generated/shaders/ttVBzd-Extruded_Truchet_Pattern.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_truchet）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sdf_truchet）
 - 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、纹理采样、Bloom_Glow、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2269,7 +2269,7 @@ Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 
 
 **对照阅读**
 
-#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader、#342 Truchet Tentacles / 3D Truchet 管道场景、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader
+#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader、#342 Truchet Tentacles / 3D Truchet 管道场景
 
 **边界与注意**
 

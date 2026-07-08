@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 39，二次审计候选 40
+- 整理质量：初次深读 59，二次复查 40，二次审计候选 40
 
 高频辅助技术：
 
@@ -849,7 +849,7 @@ Common tab 是库主体，开头列出公开 API：set_source_* 设置颜色、�
 
 **对照阅读**
 
-#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果、#723 Procedural Swords / 完整的像素剑生成管线、#456 Fractal Explorer DOF / 交互式分形浏览器
+#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果、#666 The Typist / 紧凑的字符散景 shader、#723 Procedural Swords / 完整的像素剑生成管线
 
 **边界与注意**
 
@@ -1229,7 +1229,7 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 
 **对照阅读**
 
-#886 Pangram / 无纹理的程序线段字体 shader、#776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#520 A quine / 在黑底左上角显示一大块细小灰白文字、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
+#666 The Typist / 紧凑的字符散景 shader、#886 Pangram / 无纹理的程序线段字体 shader、#776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#520 A quine / 在黑底左上角显示一大块细小灰白文字
 
 **边界与注意**
 
@@ -1495,7 +1495,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 
 **对照阅读**
 
-#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#723 Procedural Swords / 完整的像素剑生成管线、#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果
+#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#723 Procedural Swords / 完整的像素剑生成管线、#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#666 The Typist / 紧凑的字符散景 shader
 
 **边界与注意**
 
@@ -1533,7 +1533,7 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **对照阅读**
 
-#600 Inside the Matrix / 真正 3D 的 Matrix 数字雨 shader、#955 Decodering / 透视字体图集数据墙 shader、#597 Ascii Art / 经典 bitmap-to-ASCII shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库
+#600 Inside the Matrix / 真正 3D 的 Matrix 数字雨 shader、#666 The Typist / 紧凑的字符散景 shader、#955 Decodering / 透视字体图集数据墙 shader、#597 Ascii Art / 经典 bitmap-to-ASCII shader
 
 **边界与注意**
 
@@ -1684,7 +1684,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 
 **对照阅读**
 
-#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#666 The Typist / 紧凑的字符散景 shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
+#666 The Typist / 紧凑的字符散景 shader、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
 
 **边界与注意**
 
@@ -2190,7 +2190,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 深读：[doc](../../../deep-generated/shaders/sd3czM-The_Typist.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_typist_bokeh_font_texture）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_typist_bokeh_font_texture）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、纹理、Cubemap、视频与外部媒体、性能、压缩表达、Code Golf 与 Demoscene 技巧、纹理采样、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射、Hash_随机
 - Pass/Input：pass common 1，image 1；input texture 2；预览 完整可预览
 
@@ -2214,7 +2214,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#809 runes / 程序符文生成 shader、#597 Ascii Art / 经典 bitmap-to-ASCII shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果
+#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#809 runes / 程序符文生成 shader、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果
 
 **边界与注意**
 
@@ -2252,7 +2252,7 @@ ThickLine 是基础笔画函数。它计算点 uv 到线段 posA-posB 的最近�
 
 **对照阅读**
 
-#948 font morph / SDF 字体 morph 小品、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#666 The Typist / 紧凑的字符散景 shader、#955 Decodering / 透视字体图集数据墙 shader
+#666 The Typist / 紧凑的字符散景 shader、#948 font morph / SDF 字体 morph 小品、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#955 Decodering / 透视字体图集数据墙 shader
 
 **边界与注意**
 
@@ -2366,7 +2366,7 @@ text(vec2 fragCoord) 先把屏幕像素划成 16x16 的字符格： uv 是当前
 
 **对照阅读**
 
-#955 Decodering / 透视字体图集数据墙 shader、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#809 runes / 程序符文生成 shader、#666 The Typist / 紧凑的字符散景 shader
+#955 Decodering / 透视字体图集数据墙 shader、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#666 The Typist / 紧凑的字符散景 shader、#809 runes / 程序符文生成 shader
 
 **边界与注意**
 
@@ -2404,7 +2404,7 @@ text(vec2 fragCoord) 先把屏幕像素划成 16x16 的字符格： uv 是当前
 
 **对照阅读**
 
-#903 Digital Rain / 最小 Matrix 数字雨 shader、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#809 runes / 程序符文生成 shader、#723 Procedural Swords / 完整的像素剑生成管线
+#903 Digital Rain / 最小 Matrix 数字雨 shader、#666 The Typist / 紧凑的字符散景 shader、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#809 runes / 程序符文生成 shader
 
 **边界与注意**
 

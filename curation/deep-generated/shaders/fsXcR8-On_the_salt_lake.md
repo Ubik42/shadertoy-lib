@@ -83,6 +83,14 @@ On the salt lake 是一个单 pass SDF 人物步行动画。它把关键帧骨�
 - 可归入 SDF character、procedural animation、water-terrain-nature/salt-flat material 三类检索入口。
 - 如果后续做“人物走路 shader”生成，应优先复用骨骼关键帧思路，而不是复制具体数组。
 
+## 二次复查记录
+
+这条应放在“SDF 角色与程序动画”的章节，而且非常适合讲“没有骨骼系统时如何手写一套小型骨架”。源码顶部的 `HEAD`、`SHOULDER`、`ELBOW`、`WRIST`、`HIP`、`KNEE`、`ANKLE`、`FOOT` 数组不是随意参数，而是二维关键帧表；`getPos` 根据步态时间插值出当前关节位置，再在 `mainImage` 中为左右手脚错相采样。换句话说，这个 shader 把动画数据直接塞进 GLSL 常量数组，用非常原始但可控的方式实现循环步行动画。
+
+几何构造集中在 `sdMan`。肢体主要由 `sdCap`/`sdCap2` 连接关节点，头、帽子、背包、鞋、茶壶等小物件由 capsule、cylinder、Bezier SDF 和 smooth min 拼出来。`map` 做了一个实用优化：先用接近髋部的粗包围判断是否进入人物细节，避免每个远处采样点都展开完整人体 SDF。渲染层面则用 `Trace`、`normal`、`calcAO`、`doBumpMap` 和 `doColor` 完成 raymarch、盐湖地面 bump、材质分组和接触阴影。
+
+这条的独特亮点是“角色可读性来自关节关系，而不来自模型资源”。它没有 mesh、skin、动画曲线资源，却用少量关节表、局部基向量和胶囊体让人物走起来，还通过茶壶/背包等道具强化轮廓。教学时可以让学习者按三步拆：先只画 stick figure capsule，再加 torso/head/props，最后加地面材质和相机跟随。它的边界是动画维护成本高，关键帧数组不可视化，复杂动作和自碰撞很难扩展；但作为“纯 shader 角色动画”的学习样本非常清晰。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/fsXcR8-On_the_salt_lake.md`

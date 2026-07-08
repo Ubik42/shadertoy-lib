@@ -69,6 +69,14 @@ CC0 折纸船水面 heightmap shader。它用 Buffer A 在 128 帧内渐进生�
 - 把 “multi-frame precompute buffer” 整理成工程模式页。
 - 为 render:samples 增加按 shader id 配置 settle 时间，避免预计算样本误判。
 
+## 二次复查记录
+
+这条最适合放进“多 pass 状态工程”和“水面高度场”章节。它不是单 pass 里即时算一点波纹，而是明确把渲染分成三段：Buffer A 用 `WAVE_DEPTH 128` 帧逐步生成 Phillips spectrum 风格的波浪高度数据；Buffer B 等待高度图可用后，围绕 `heightmap`、`heightmapNormal`、`wake` 和折纸船 SDF 做主渲染；Image pass 则负责加载期提示和最终显示。这种结构能教会学习者：Shadertoy 的 buffer 不只是后处理，也可以承担预计算缓存和跨帧状态。
+
+Buffer A 的重点是“先把海面当数据生产出来”。`phillips_spectrum`、随机种子数组和帧索引一起把频谱层分摊到多个 frame，避免一帧内完成全部海浪合成。Buffer B 再把这个高度场当作可查询表面：`castRay` 同时判断船体 SDF 距离和水面高度差，命中水面后走 `heightmapNormal` 做反射/折射倾向，命中船体后走 `sceneGrad` 和 `shadeBoat`。`recursivelyRender` 用固定深度队列模拟有限反射，而不是递归调用，这对 GLSL 环境尤其实际。
+
+教学上要强调它的独特亮点是“水体 + 物体 + 反射队列 + 加载流程”的完整工程组合。很多 ocean shader 只展示漂亮海面，这条把一个小折纸船放到水面里，还用 `wake` 在高度图上补船尾扰动，学习价值更接近可交互场景。它的限制也清楚：128 帧预计算意味着首屏不是即时结果；船体是简化三角片 SDF；反射是有限近似，不是通用路径追踪。作为 CC0 参考，它很适合拆出一个“离线/跨帧生成水面数据，然后主 pass 查询”的模板。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/tlXyzr-International_Shipping.md`

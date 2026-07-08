@@ -80,6 +80,14 @@ Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF 
 - 可把 A/B/Image 三段整理成“液滴渲染 -> DOF -> 电影化后处理”的流程图。
 - 若用户要求“液态玻璃”，这条可以作为透明液滴/折射材质的重要参考。
 
+## 二次复查记录
+
+这条是“液态玻璃/透明液滴”方向里非常完整的多 pass 样本。Buffer A 负责真实主体：`map` 以一个主球为基础，用 12 个移动小球和 `smin` 拼成 metaball 液滴群，再叠加微小 sine 扰动让表面不完全光滑。raymarch 命中后，`calcNormal` 给法线，`env` 从 cubemap 取环境，反射 `rl` 与折射 `rr` 通过内部步进得到的吸收 mask 混合，第四通道写入深度。这个 pass 可以独立当作“透明液滴近似渲染”的模板。
+
+Buffer B 是景深/锐化层。`sharpen` 先增强主体边缘，`depthToMask` 把 Buffer A 的深度转成 DOF 半径，`bokeh` 用 80 次 golden angle spiral 采样扩散高光，并用 alpha 记录深度差异造成的散景强度。Image pass 再做镜头语言：`barrelDistortion`、RGB 分离采样形成色差，`filmGrainColor` 加胶片颗粒，letterbox/crop 避免边缘污染。这种分工非常适合教学“主体渲染和镜头后处理不要混在一个函数里”。
+
+它的独特亮点是把近似透明材质做成完整镜头结果，而不是只停留在折射球。学习者可以从它拆出三套可复用模块：metaball 液滴形体、cubemap 环境反射/折射、depth-aware bokeh 后处理。客观边界也要写清：它不是物理正确玻璃，没有焦散、没有严格能量守恒，液滴内部折射是有限步进近似；cubemap 质量和 DOF 采样成本会强烈影响观感。作为“液态玻璃”参考时，它适合提供材质和镜头味道，不适合宣称能真实模拟复杂光学。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/XlSBRW-Crystal_Drops.md`

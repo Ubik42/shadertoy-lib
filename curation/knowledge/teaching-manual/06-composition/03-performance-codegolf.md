@@ -70,7 +70,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：初次深读 37，二次复查 31，二次审计候选 31
+- 整理质量：初次深读 37，二次复查 32，二次审计候选 31
 
 高频辅助技术：
 
@@ -789,7 +789,7 @@ Image pass 引入 music 输入，但主图像代码主要使用 iTime、BPM 修�
 
 **对照阅读**
 
-#792 Aurora [399 chars] / 极短 volumetric godray 参考、#622 Plasma [238] / 短代码 plasma 能量球案例、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader
+#792 Aurora [399 chars] / 极短 volumetric godray 参考、#667 Waveform [315] / 极短的霓虹波形 raymarch、#622 Plasma [238] / 短代码 plasma 能量球案例、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
 
 **边界与注意**
 
@@ -1130,7 +1130,7 @@ code-golf 光效常用多层累积替代显式体积 raymarch。；sqrt(1-dot(p,
 
 **对照阅读**
 
-#531 Rocaille [200] / 200 字符级别的抽象光流 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch、#622 Plasma [238] / 短代码 plasma 能量球案例、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
+#667 Waveform [315] / 极短的霓虹波形 raymarch、#531 Rocaille [200] / 200 字符级别的抽象光流 shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
 
 **边界与注意**
 
@@ -1168,7 +1168,7 @@ code-golf 光效常用多层累积替代显式体积 raymarch。；sqrt(1-dot(p,
 
 **对照阅读**
 
-#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
+#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch
 
 **边界与注意**
 
@@ -1243,7 +1243,7 @@ Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标�
 
 **对照阅读**
 
-#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#531 Rocaille [200] / 200 字符级别的抽象光流 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch、#792 Aurora [399 chars] / 极短 volumetric godray 参考
+#667 Waveform [315] / 极短的霓虹波形 raymarch、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#531 Rocaille [200] / 200 字符级别的抽象光流 shader、#792 Aurora [399 chars] / 极短 volumetric godray 参考
 
 **边界与注意**
 
@@ -1257,7 +1257,7 @@ Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标�
 - 深读：[doc](../../../deep-generated/shaders/Wcc3z2-Waveform_315_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_codegolf_waveform）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_codegolf_waveform）
 - 技术标签：火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow、分形_空间折叠
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1281,7 +1281,7 @@ Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标�
 
 **对照阅读**
 
-#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#485 Shield [284] / 极短的科幻 hex shield shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道
+#485 Shield [284] / 极短的科幻 hex shield shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
 
 **边界与注意**
 
@@ -1395,7 +1395,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 
 **对照阅读**
 
-#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#105 Singularity [381] / 极短公式写成的旋转黑洞视觉、#485 Shield [284] / 极短的科幻 hex shield shader
+#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#105 Singularity [381] / 极短公式写成的旋转黑洞视觉
 
 **边界与注意**
 
@@ -1471,7 +1471,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 
 **对照阅读**
 
-#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#746 One Way Trip / 太空、星云或天体视觉效果
+#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch
 
 **边界与注意**
 

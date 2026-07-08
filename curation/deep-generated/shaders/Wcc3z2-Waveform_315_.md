@@ -53,6 +53,14 @@ Pass 结构如下：
 - 拆出“波形函数、倒影距离、霓虹调色”三个独立片段，便于前端效果库调用。
 - 记录它与其他 audio visualizer 条目的差异：本条是 audio-like，不是 audio-reactive。
 
+## 二次复查记录
+
+这条要明确标成“音频视觉语言”，而不是当前可用的真实音频响应。源码里有一行 `texture(iChannel0...)` 的音频采样被注释掉，实际画面主要靠 nested sine/cosine 生成波形。主循环是极短 codegolf raymarch：外层推进 z/depth，内层用 `for(d=1.; d<3e1; d+=d)` 累加不同频率的余弦位移，把空间中的线不断弯成类似示波器/声波的形状。
+
+颜色上，`O += (cos(z*.5+iTime+vec4(0,2,4,3))+1.3)/d/z` 把深度、距离和相位直接合成霓虹亮度，最后 `tanh(O/9e2)` 压高光，得到比较稳定的 glow。`reflect` 相关坐标让下半部分像柔和反射，而不是再独立画一条线。它的独特亮点是用极短代码把“波形、霓虹、反射、空间推进”合成在一个循环里，适合讲 codegolf shader 如何用数学相位替代显式几何。
+
+教学时需要把它和真正 audio-reactive shader 分开：当前本地版本没有活跃音频输入，波形不会随 music/musicstream/mic 数据变化。如果未来给 viewer 接入音频通道，可以把被注释的采样线恢复或改写成输入调制，让频谱控制波形振幅/频率。现在更适合作为“如何生成类似音频波形的程序图形”案例，而不是音频系统验证样本。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/Wcc3z2-Waveform_315_.md`

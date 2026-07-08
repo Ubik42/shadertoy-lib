@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:27:31.527Z",
+  "generated_at": "2026-07-08T05:33:02.863Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -88962,6 +88962,7 @@
         "postprocessing",
         "patterns-geometry",
         "space-energy",
+        "interaction-game-ui",
         "texture-media"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",
@@ -89241,8 +89242,10 @@
         "raymarching-sdf",
         "water-terrain-nature",
         "lighting-materials",
+        "postprocessing",
         "multi-pass-feedback",
         "audio-sound",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -89355,9 +89358,9 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
           }
         ],
         "manual_reasons": [
@@ -89515,11 +89518,13 @@
       "likes": 146,
       "topics": [
         "raymarching-sdf",
+        "procedural-noise",
         "fractal-folding",
         "volumetric-clouds",
         "lighting-materials",
         "postprocessing",
         "space-energy",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "material.reflection-refraction-fresnel",
@@ -89792,6 +89797,7 @@
         "lighting-materials",
         "postprocessing",
         "texture-media",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "composition.large-scene-organization",
@@ -89923,8 +89929,11 @@
         "shader-fundamentals",
         "procedural-noise",
         "postprocessing",
+        "patterns-geometry",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
       ],
       "primary_chapter": "systems.shader-app-game-ui",
       "primary_chapter_title": "Shader 内应用、小游戏、GUI 与文字系统",
@@ -90021,19 +90030,19 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "composition.performance-codegolf",
+            "score": 18,
+            "reason": "性能/短代码 topic"
+          },
+          {
+            "chapter": "composition.performance-codegolf",
+            "score": 14,
+            "reason": "文本强调性能/短代码"
+          },
+          {
             "chapter": "systems.shader-app-game-ui",
             "score": 7,
             "reason": "UI/游戏 topic"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 18,
-            "reason": "主分类是 UI/游戏/教学"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
           }
         ],
         "manual_reasons": [
@@ -90062,6 +90071,7 @@
         "audio-sound",
         "interaction-game-ui",
         "texture-media",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "composition.performance-codegolf",
@@ -90142,6 +90152,16 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "composition.performance-codegolf",
+            "score": 18,
+            "reason": "性能/短代码 topic"
+          },
+          {
+            "chapter": "composition.performance-codegolf",
+            "score": 14,
+            "reason": "文本强调性能/短代码"
+          },
+          {
             "chapter": "systems.audio-interaction",
             "score": 8,
             "reason": "音频 topic"
@@ -90160,16 +90180,6 @@
             "chapter": "natural.water-ocean",
             "score": 22,
             "reason": "主分类是水体"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 14,
-            "reason": "技术是 2D SDF/线段距离"
           }
         ],
         "manual_reasons": [

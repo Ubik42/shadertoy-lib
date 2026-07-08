@@ -70,7 +70,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：初次深读 47，二次复查 40，二次审计候选 42
+- 整理质量：初次深读 47，二次复查 41，二次审计候选 42
 
 高频辅助技术：
 
@@ -631,7 +631,7 @@ Buffer A 是主渲染，Image pass 做景深后处理。mapLadyBug 用多个 ell
 - 深读：[doc](../../../deep-generated/shaders/fsXcR8-On_the_salt_lake.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_character_walk）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sdf_character_walk）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、曲线_线段距离、SDF_Raymarching、色调映射、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -655,7 +655,7 @@ On the salt lake 是一个单 pass SDF 人物步行动画。它把关键帧骨�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
+#115 Greek Temple / 程序希腊神庙场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
 
 **边界与注意**
 
