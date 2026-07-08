@@ -5,229 +5,35 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 239,
+    "queued_count": 237,
     "p0": 0,
-    "p1": 6,
-    "p2": 233,
+    "p1": 2,
+    "p2": 235,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 45,
-    "needs_quality_audit": 232
+    "quality_audited": 49,
+    "needs_quality_audit": 228
   },
   "counts_by_category": {
-    "top-200-audit": 178,
-    "complex-technique": 152,
-    "multi-pass-feedback": 95,
-    "media-runtime-audit": 42,
-    "preview-capability-gap": 39,
-    "interaction-audit": 36,
-    "preview-or-render-issue": 32,
+    "top-200-audit": 176,
+    "complex-technique": 149,
+    "multi-pass-feedback": 93,
+    "media-runtime-audit": 41,
+    "preview-capability-gap": 38,
+    "interaction-audit": 35,
+    "preview-or-render-issue": 31,
     "rights-risk-review": 6
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 6,
-    "P2": 233
+    "P1": 2,
+    "P2": 235
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 232,
-    "quality-audited": 7
+    "needs-quality-audit": 228,
+    "quality-audited": 9
   },
   "queue": [
-    {
-      "id": "XtVGD1",
-      "name": "notebook drawings",
-      "zh_subtitle": "视频到手绘笔记本风格的后处理 shader",
-      "author": "flockaroo",
-      "likes": 572,
-      "sequence": 45,
-      "priority": "P1",
-      "score": 39,
-      "categories": [
-        "media-runtime-audit",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 45).",
-        "Deep status needs follow-up: reviewed_code_render_input_limited.",
-        "Uses video input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XtVGD1",
-      "document_path": "curation/deep-generated/shaders/XtVGD1-notebook_drawings.md",
-      "local_folder": "assets/love-top-1000/000572-XtVGD1-notebook_drawings",
-      "render_sample": "artifacts/render-samples/XtVGD1-notebook_drawings.png",
-      "deep_status": "reviewed_code_render_input_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "postprocessing",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1,
-        "video": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "X3XfRM",
-      "name": "Radiance Cascades 3D",
-      "zh_subtitle": "把 Radiance Cascades 思路扩展到 3D 的实...",
-      "author": "Mathis",
-      "likes": 255,
-      "sequence": 220,
-      "priority": "P1",
-      "score": 39,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Path tracing / ray tracing topic needs technique audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/X3XfRM",
-      "document_path": "curation/deep-generated/shaders/X3XfRM-Radiance_Cascades_3D.md",
-      "local_folder": "assets/love-top-1000/000255-X3XfRM-Radiance_Cascades_3D",
-      "render_sample": "artifacts/render-samples/X3XfRM-Radiance_Cascades_3D.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "common": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1,
-        "cubemap": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "MsXfz4",
-      "name": "Path Tracer MIS (progressive)",
-      "zh_subtitle": "本地截图是黑屏，只显示画布边框和 preview overlay",
-      "author": "koiava",
-      "likes": 174,
-      "sequence": 477,
-      "priority": "P1",
-      "score": 39,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Path tracing / ray tracing topic needs technique audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MsXfz4",
-      "document_path": "curation/deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md",
-      "local_folder": "assets/love-top-1000/000174-MsXfz4-Path_Tracer_MIS_progressive_",
-      "render_sample": "artifacts/render-samples/MsXfz4-Path_Tracer_MIS_progressive_.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "lsySzd",
-      "name": "Volumetric explosion",
-      "zh_subtitle": "球形体积爆炸 shader",
-      "author": "Duke",
-      "likes": 569,
-      "sequence": 46,
-      "priority": "P1",
-      "score": 38,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 46).",
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsySzd",
-      "document_path": "curation/deep-generated/shaders/lsySzd-Volumetric_explosion.md",
-      "local_folder": "assets/love-top-1000/000569-lsySzd-Volumetric_explosion",
-      "render_sample": "artifacts/render-samples/lsySzd-Volumetric_explosion.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "fljBWc",
       "name": "Liquid Toy",
@@ -7377,6 +7183,49 @@
       "review_state": "quality-audited"
     },
     {
+      "id": "X3XfRM",
+      "name": "Radiance Cascades 3D",
+      "zh_subtitle": "把 Radiance Cascades 思路扩展到 3D 的实...",
+      "author": "Mathis",
+      "likes": 255,
+      "sequence": 220,
+      "priority": "P2",
+      "score": 11,
+      "categories": [
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited_radiance_cascades_cubemap."
+      ],
+      "source_url": "https://www.shadertoy.com/view/X3XfRM",
+      "document_path": "curation/deep-generated/shaders/X3XfRM-Radiance_Cascades_3D.md",
+      "local_folder": "assets/love-top-1000/000255-X3XfRM-Radiance_Cascades_3D",
+      "render_sample": "artifacts/render-samples/X3XfRM-Radiance_Cascades_3D.png",
+      "deep_status": "reviewed_code_preview_limited_radiance_cascades_cubemap",
+      "preview_capability": "complete",
+      "topics": [
+        "lighting-materials",
+        "path-tracing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "texture-media"
+      ],
+      "pass_types": {
+        "common": 1,
+        "cubemap": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 1,
+        "cubemap": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true,
+      "quality_audited": true,
+      "review_state": "quality-audited"
+    },
+    {
       "id": "sdGBzt",
       "name": "Fire!Fire!",
       "zh_subtitle": "三 buffer 假流体火焰 shader",
@@ -7462,6 +7311,53 @@
         "buffer": 2,
         "texture": 1,
         "volume": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true,
+      "quality_audited": true,
+      "review_state": "quality-audited"
+    },
+    {
+      "id": "MsXfz4",
+      "name": "Path Tracer MIS (progressive)",
+      "zh_subtitle": "本地截图是黑屏，只显示画布边框和 preview overlay",
+      "author": "koiava",
+      "likes": 174,
+      "sequence": 477,
+      "priority": "P2",
+      "score": 11,
+      "categories": [
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue_progressive_mis_path_tracer."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MsXfz4",
+      "document_path": "curation/deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md",
+      "local_folder": "assets/love-top-1000/000174-MsXfz4-Path_Tracer_MIS_progressive_",
+      "render_sample": "artifacts/render-samples/MsXfz4-Path_Tracer_MIS_progressive_.png",
+      "deep_status": "reviewed_code_local_preview_issue_progressive_mis_path_tracer",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 3
       },
       "missing_media_inputs": [],
       "rights_flags": [],

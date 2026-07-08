@@ -102,7 +102,7 @@ const visualRules: Rule[] = [
   { path: 'visual.cosmic-sci-fi.planet-moon', topicBoosts: ['space-energy'], signals: terms([['行星|地球|卫星|月亮|planet|earth|moon|saturn', 28]]) },
   { path: 'visual.cosmic-sci-fi.black-hole-gravity', signals: terms([['黑洞|引力|black.?hole|gravity|gravitational', 20]]) },
   { path: 'visual.cosmic-sci-fi.spacecraft-structure', signals: terms([['飞船|太空结构|spaceship|spacecraft|starship|space station', 18]]) },
-  { path: 'visual.cosmic-sci-fi.energy-laser-plasma', topicBoosts: ['space-energy'], signals: terms([['能量|激光|等离子|闪电|火焰|energy|laser|plasma|lightning|electric|fire|flame|lava', 18]]) },
+  { path: 'visual.cosmic-sci-fi.energy-laser-plasma', topicBoosts: ['space-energy'], signals: terms([['爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava', 36]]) },
   { path: 'visual.material-object.glass-crystal-gem', signals: terms([['玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel', 30]]) },
   { path: 'visual.material-object.metal-pbr', topicBoosts: ['lighting-materials'], signals: terms([['金属|金属感|metal|metallic|\\bgold\\b|\\bsilver\\b', 24]]) },
   { path: 'visual.material-object.wax-skin-sss', signals: terms([['蜡质|皮肤|次表面|skin|wax', 30]]) },
@@ -122,7 +122,7 @@ const visualRules: Rule[] = [
   { path: 'visual.postprocess-media.blur-dof-bokeh', signals: terms([['模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field', 20]]) },
   { path: 'visual.postprocess-media.bloom-glow', signals: terms([['bloom|glow|辉光|光晕', 18]]) },
   { path: 'visual.postprocess-media.crt-vhs-glitch', signals: terms([['CRT|VHS|VCR|故障|glitch|scanline|old screen|rgb shift', 20]]) },
-  { path: 'visual.postprocess-media.watercolor-sketch-stylization', signals: terms([['水彩|素描|风格化|手绘|watercolor|sketch|stylization|paint|ink|drawing|drawings', 20]]) },
+  { path: 'visual.postprocess-media.watercolor-sketch-stylization', signals: terms([['视频输入后处理|手绘|素描|线稿|方格纸|铅笔|炭笔|水彩|风格化|watercolor|sketch|stylization|paint|ink|drawing|drawings', 46]]) },
   { path: 'visual.postprocess-media.pixel-ascii-lofi', signals: terms([['像素|ASCII|低保真|pixel|ascii|lofi|8bit|8-bit', 18]]) },
   { path: 'visual.postprocess-media.color-tonemapping', signals: terms([['色彩校正|调色|tone.?map|tonemap|color grading|ACES|gamma', 16]]) },
   { path: 'visual.ui-game-education.font-text', topicBoosts: ['interaction-game-ui'], signals: terms([['字体|文字|\\bfont\\b|\\btext\\b|alphabet|\\bstring\\b|matrix rain|digital rain|代码雨|字符雨', 32]]) },
@@ -354,6 +354,13 @@ function scoreRule(rule: Rule, record: KnowledgeRecord, haystack: string, includ
   ) {
     return { path: rule.path, score: 0, matched_terms: [] };
   }
+  if (
+    rule.path === 'technique.media-input.mic-webcam'
+    && (record.input_types?.mic ?? 0) === 0
+    && (record.input_types?.webcam ?? 0) === 0
+  ) {
+    return { path: rule.path, score: 0, matched_terms: [] };
+  }
   let score = 0;
   const matched = new Set<string>();
 
@@ -420,7 +427,7 @@ function runtimePaths(record: KnowledgeRecord, haystack: string): string[] {
   }
   if ((inputTypes.mic ?? 0) > 0 || (inputTypes.webcam ?? 0) > 0) paths.add('technique.runtime.permission-input');
   if ((inputTypes.keyboard ?? 0) > 0 || /iMouse|mouse|keyboard|键盘|鼠标/i.test(haystack)) paths.add('technique.runtime.keyboard-mouse');
-  if ((inputTypes.volume ?? 0) > 0 || /volume|sampler3D|BIN|体积资源/i.test(haystack)) paths.add('technique.runtime.volume-resource');
+  if ((inputTypes.volume ?? 0) > 0 || /sampler3D|体积资源/i.test(haystack)) paths.add('technique.runtime.volume-resource');
 
   return [...paths].sort();
 }

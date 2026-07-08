@@ -1248,7 +1248,7 @@ Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_codegolf_waveform）
-- 技术标签：火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、麦克风_摄像头、纹理采样、Bloom_Glow、分形_空间折叠
+- 技术标签：火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、纹理采样、Bloom_Glow、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

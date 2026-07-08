@@ -42,7 +42,7 @@
 | #515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 Shadertoy 上的光谱路径追踪实验。它把波长采样、CIE/XYZ/sRGB 转换、色散折射、吸收散射、景深、bloom 和飞行相机都塞进多 pass 渐进渲染流程。 | [doc](../../../deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md) |
 | #656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader | 已深读，已有二次复查记录（reviewed_visual_and_code_path_tracing_visual_only） | Disney BSDF 茶具 path tracing shader。它用 SDF 建模茶壶、玻璃杯、茶水和面光，在 Buffer A 中按 diffuse/specular/refraction lobe 采样 Disney 风格 BS… | [doc](../../../deep-generated/shaders/Dtl3WS-Path_Tracing_Disney_BSDF_.md) |
 | #714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | Veach 1997 Fig 9.4 是一个太空、星云或天体视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / dist… | [doc](../../../deep-generated/shaders/lsV3zV-Veach_1997_Fig_9.4.md) |
-| #477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay | 已深读，已有二次复查记录（reviewed_code_local_preview_issue） | 一个 progressive MIS path tracer。它在 Buffer A 中维护相机状态和累积颜色，使用 sphere/plane/cylinder/AABB 场景、纹理材质、GGX BRDF、球光采样和 BSDF 采样的 M… | [doc](../../../deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md) |
+| #477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay | 已深读，已有二次复查记录（reviewed_code_local_preview_issue_progressive_mis_path_tracer） | 一个 progressive MIS path tracer。它在 Buffer A 中维护相机状态和累积颜色，使用 sphere/plane/cylinder/AABB 场景、纹理材质、GGX BRDF、球光采样和 BSDF 采样的 M… | [doc](../../../deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md) |
 
 ### 横向比较顺序
 
@@ -67,8 +67,8 @@
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/渲染与材质/反射_折射_Fresnel | 19 |
+| 技术实现/几何生成/SDF_Raymarching | 18 |
 | 技术实现/渲染与材质/PBR_BRDF | 18 |
-| 技术实现/几何生成/SDF_Raymarching | 17 |
 | 技术实现/渲染与材质/路径追踪 | 16 |
 | 技术实现/运行能力/可完整预览 | 15 |
 | 技术实现/后处理/色调映射 | 13 |
@@ -197,7 +197,7 @@ PBR + IBL 是一个在 Shadertoy 中实现完整 PBR/image-based lighting 管线
 
 **对照阅读**
 
-#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay
+#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验
 
 **边界与注意**
 
@@ -400,8 +400,8 @@ Veach 1997 Fig 9.4 是一个太空、星云或天体视觉效果。代码结构�
 - 深读：[doc](../../../deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、纹理采样、抗锯齿、色调映射、法线_阴影_AO、路径追踪
+- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue_progressive_mis_path_tracer）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass buffer 1，common 1，image 1；input texture 3，buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -424,7 +424,7 @@ Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小
 
 **对照阅读**
 
-#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader
+#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader
 
 **边界与注意**
 
@@ -576,7 +576,7 @@ Path tracing 放在 feedback buffer 中累积，Image pass 只做平均和 tone 
 
 **对照阅读**
 
-#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#174 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader
+#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay
 
 **边界与注意**
 
@@ -876,7 +876,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 
 **对照阅读**
 
-#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#316 Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例、#700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...
+#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay、#316 Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例
 
 **边界与注意**
 

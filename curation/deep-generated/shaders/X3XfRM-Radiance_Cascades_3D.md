@@ -7,7 +7,7 @@ author: Mathis
 source_url: https://www.shadertoy.com/view/X3XfRM
 local_folder: assets/love-top-1000/000255-X3XfRM-Radiance_Cascades_3D
 render_sample: artifacts/render-samples/X3XfRM-Radiance_Cascades_3D.png
-deep_status: reviewed_code_preview_limited
+deep_status: reviewed_code_preview_limited_radiance_cascades_cubemap
 ```
 
 ## 视觉判断
@@ -45,3 +45,13 @@ Image pass 负责相机视图：先 ray trace 场景，如果命中表面，就�
 - 资源判断：没有模型、贴图或音频资源；几何、材质和光照探针都是程序生成。唯一特殊依赖是本地 renderer 对 cubemap pass、mipmap/lod 和 temporal merge 的支持。
 - 当前预览问题：本地截图像 cubemap/debug 切片，说明 Image 对 Cube A 的采样链路或累计状态没有完全稳定；这条不适合用单帧截图训练视觉标签。
 - 后续排查动作：导出 Cube A 各 cascade 层和 Image 对照，加入 cubemap pass 回归；知识库拆“surface probe cubemap layout”“visibility weighted radiance cascade merge”“GI 预览失败诊断”三个条目。
+
+## 质量审计记录
+
+复查日期：2026-07-08
+
+- 分类结论：归入“3D Radiance Cascades / surface probe cubemap cache / 可见性加权间接光 / temporal merge GI”。它不是 path tracer，也不是普通抽象几何图；当前本地样张只显示黑白遮挡/切片，不能代表缩略图里的绿色房间全局光照效果。
+- 源码证据：Common 提供解析几何相交、天空光、太阳光和 `BRDF_GGX`。Cube A 是核心，`mainCubemap` 按 `probeCascade`、`probeSize`、probe position 和 theta/phi 方向铺排 5 级 cascade；`WeightedSample` 用上一层 probe 的 hit distance 估算可见性权重并合并 radiance。
+- Image 证据：Image pass ray trace 相机视图，命中表面后用 `TextureCube` 从 cubemap probe 读取间接光，并叠加太阳直射；反射物体还会沿反射方向再次追踪并采样 cascades。源码注释明确讨论 temporal merging、static probe flicker 和插值限制。
+- 预览状态：当前 render sample 是黑白几何遮挡和切片形态，缩略图才显示房间 GI 目标；保留 `preview_limited_radiance_cascades_cubemap`，后续应导出 Cube A 分层和稳定后的 Image。
+- 教学拆法：把它放在“实时 GI / radiance probe”章节，先讲 probe 布局和 ray interval，再讲 cascade merge 和 visibility weight，最后讲 Image 如何读取 probe 间接光；不要把当前黑白预览当视觉主体。

@@ -73,11 +73,11 @@
 | 技术实现/运行能力/依赖外部媒体 | 28 |
 | 技术实现/音视频与输入/纹理采样 | 22 |
 | 技术实现/后处理/Bloom_Glow | 20 |
-| 技术实现/运行能力/依赖 Volume 资源 | 19 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 19 |
 | 技术实现/程序信号/fBM_多层噪声 | 17 |
 | 技术实现/程序信号/Hash_随机 | 17 |
 | 技术实现/渲染与材质/法线_阴影_AO | 13 |
+| 技术实现/状态与模拟/多 Pass 管线 | 13 |
 
 ## 技术簇与合并阅读
 
@@ -1665,7 +1665,7 @@ Starship_reentry 是一个屏幕空间高速光轨 shader。它没有真实飞�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：1 / 案例，优先级 82
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_repeated_fur_space_volume_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、SDF_Raymarching、体积渲染、可完整预览、依赖 Volume 资源
+- 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、SDF_Raymarching、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

@@ -7,51 +7,47 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 ## Summary
 
 - Shader records: 1000
-- Queued records: 239
+- Queued records: 237
 - P0: 0
-- P1: 6
-- P2: 233
+- P1: 2
+- P2: 235
 - Second-pass reviewed in corpus: 1000
 - Needs second-pass review in corpus: 0
-- Quality-audited in corpus: 45
-- Needs quality audit in queue: 232
+- Quality-audited in corpus: 49
+- Needs quality audit in queue: 228
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 6 |
-| P2 | 233 |
+| P1 | 2 |
+| P2 | 235 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| top-200-audit | 178 |
-| complex-technique | 152 |
-| multi-pass-feedback | 95 |
-| media-runtime-audit | 42 |
-| preview-capability-gap | 39 |
-| interaction-audit | 36 |
-| preview-or-render-issue | 32 |
+| top-200-audit | 176 |
+| complex-technique | 149 |
+| multi-pass-feedback | 93 |
+| media-runtime-audit | 41 |
+| preview-capability-gap | 38 |
+| interaction-audit | 35 |
+| preview-or-render-issue | 31 |
 | rights-risk-review | 6 |
 
 ## Review State Counts
 
 | Review State | Count |
 |---|---:|
-| needs-quality-audit | 232 |
-| quality-audited | 7 |
+| needs-quality-audit | 228 |
+| quality-audited | 9 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Review State | Audit Categories | Reasons |
 |---|---:|---|---|---|---|---|
-| P1 | 39 | [notebook drawings<br>视频到手绘笔记本风格的后处理 shader](../curation/deep-generated/shaders/XtVGD1-notebook_drawings.md) | XtVGD1 | needs-quality-audit | media-runtime-audit, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 45).<br>Deep status needs follow-up: reviewed_code_render_input_limited.<br>Uses video input. |
-| P1 | 39 | [Radiance Cascades 3D<br>把 Radiance Cascades 思路扩展到 3D 的实...](../curation/deep-generated/shaders/X3XfRM-Radiance_Cascades_3D.md) | X3XfRM | needs-quality-audit | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
-| P1 | 39 | [Path Tracer MIS (progressive)<br>本地截图是黑屏，只显示画布边框和 preview overlay](../curation/deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md) | MsXfz4 | needs-quality-audit | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
-| P1 | 38 | [Volumetric explosion<br>球形体积爆炸 shader](../curation/deep-generated/shaders/lsySzd-Volumetric_explosion.md) | lsySzd | needs-quality-audit | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 46).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
 | P1 | 38 | [Liquid Toy<br>这是一个“假流体高度场”范例](../curation/deep-generated/shaders/fljBWc-Liquid_Toy.md) | fljBWc | needs-quality-audit | complex-technique, media-runtime-audit, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 76).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 38 | [Path Tracing (Disney BRDF)<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/cll3R4-Path_Tracing_Disney_BRDF_.md) | cll3R4 | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
 | P2 | 34 | [Bidirectional Laser Tracer<br>带相机控制的双向激光路径追踪 shader](../curation/deep-generated/shaders/7tjSDh-Bidirectional_Laser_Tracer.md) | 7tjSDh | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
@@ -128,4 +124,8 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 24 | [Greek Temple<br>程序希腊神庙场景](../curation/deep-generated/shaders/ldScDh-Greek_Temple.md) | ldScDh | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 115).<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 24 | [Spout<br>折射水柱 raymarch 实验](../curation/deep-generated/shaders/lsXGzH-Spout.md) | lsXGzH | needs-quality-audit | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 149).<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
 | P2 | 24 | [Old watch (IBL)<br>多 pass 的 PBR 怀表静物 shader](../curation/deep-generated/shaders/lscBW4-Old_watch_IBL_.md) | lscBW4 | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 174).<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
-| ... | ... | ... | ... | ... | ... | 159 more in JSON report |
+| P2 | 24 | [stochastic path tracer v1<br>教学型随机路径追踪器](../curation/deep-generated/shaders/4ddcRn-stochastic_path_tracer_v1.md) | 4ddcRn | needs-quality-audit | complex-technique, multi-pass-feedback | Path tracing / ray tracing topic needs technique audit and exercise design.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 24 | [Equi-Angular Sampling<br>参与介质重要性采样教学 shader](../curation/deep-generated/shaders/Xdf3zB-Equi-Angular_Sampling.md) | Xdf3zB | needs-quality-audit | complex-technique, multi-pass-feedback | Path tracing / ray tracing topic needs technique audit and exercise design.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 24 | [The Chaos Factory<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) | XfdyRX | needs-quality-audit | complex-technique, multi-pass-feedback | Path tracing / ray tracing topic needs technique audit and exercise design.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 24 | [Polar Grid Raymarch Traversal<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) | XXscRs | needs-quality-audit | complex-technique, multi-pass-feedback | Path tracing / ray tracing topic needs technique audit and exercise design.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| ... | ... | ... | ... | ... | ... | 157 more in JSON report |

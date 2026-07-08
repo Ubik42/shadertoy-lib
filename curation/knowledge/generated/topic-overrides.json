@@ -80,6 +80,11 @@
         "volumetric-clouds"
       ]
     },
+    "lsySzd": {
+      "remove": [
+        "simulation-fluid"
+      ]
+    },
     "lscczl": {
       "add": [
         "patterns-geometry"

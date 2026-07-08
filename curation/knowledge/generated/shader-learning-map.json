@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T10:08:33.241Z",
+  "generated_at": "2026-07-08T10:14:30.403Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -468,7 +468,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -476,8 +476,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -519,21 +518,6 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
-          },
-          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -542,6 +526,21 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "composition.performance-codegolf",
+            "score": 18,
+            "reason": "性能/短代码 topic"
+          },
+          {
+            "chapter": "composition.performance-codegolf",
+            "score": 14,
+            "reason": "文本强调性能/短代码"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
           }
         ],
         "manual_reasons": [
@@ -876,8 +875,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -1005,7 +1003,7 @@
         "给水面加 Fresnel",
         "做 RGB 色散对比"
       ],
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -1024,26 +1022,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 16,
-            "reason": "主分类是透明/液体材质"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
-          },
           {
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
@@ -1083,6 +1061,26 @@
             "chapter": "material.postprocess-color",
             "score": 15,
             "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
           }
         ],
         "manual_reasons": [
@@ -1141,7 +1139,7 @@
         "写一个随时间变化的调色函数",
         "把画面拆成前景/背景两层"
       ],
-      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/Bloom_Glow",
@@ -1205,14 +1203,14 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "foundation.reading-debugging",
-            "score": 20,
-            "reason": "文本说明是教程/参考"
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 18,
-            "reason": "主分类是 UI/游戏/教学"
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [
@@ -1273,7 +1271,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/音乐 FFT",
@@ -1316,6 +1314,21 @@
             "reason": "输入类型 music"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
             "chapter": "geometry.space-repetition-folding",
             "score": 18,
             "reason": "分形/折叠 topic"
@@ -1334,21 +1347,6 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 8,
-            "reason": "构图风格 topic"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 22,
-            "reason": "文本强调风格化"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [
@@ -2086,8 +2084,7 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -2745,7 +2742,7 @@
         "用曲线距离生成电弧",
         "写一个极光帘幕"
       ],
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -2757,8 +2754,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -2800,29 +2796,29 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 16,
-            "reason": "主分类是透明/液体材质"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
-          },
-          {
             "chapter": "natural.fire-energy",
             "score": 4,
             "reason": "发光介质邻近 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 14,
+            "reason": "文本强调发光能量"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
@@ -3026,7 +3022,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -3149,39 +3144,18 @@
         "用曲线距离生成电弧",
         "写一个极光帘幕"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/极光",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "主分类是天空大气"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -3203,24 +3177,44 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 14,
+            "reason": "文本强调发光能量"
+          },
+          {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 8,
-            "reason": "构图风格 topic"
           }
         ],
         "manual_reasons": [
@@ -4241,7 +4235,7 @@
         "比较快版和高质量版",
         "记录一个可复用近似"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/运行能力/可完整预览",
@@ -4273,21 +4267,6 @@
             "reason": "pass 数量 2"
           },
           {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "主分类是天空大气"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
-          {
             "chapter": "geometry.space-repetition-folding",
             "score": 18,
             "reason": "分形/折叠 topic"
@@ -4296,6 +4275,21 @@
             "chapter": "geometry.space-repetition-folding",
             "score": 20,
             "reason": "技术是分形/折叠"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 14,
+            "reason": "文本强调发光能量"
           },
           {
             "chapter": "composition.performance-codegolf",
@@ -4308,9 +4302,9 @@
             "reason": "文本强调性能/短代码"
           },
           {
-            "chapter": "natural.fire-energy",
-            "score": 4,
-            "reason": "发光介质邻近 topic"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
           }
         ],
         "manual_reasons": [
@@ -4381,7 +4375,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
@@ -4640,7 +4633,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/自然与环境/水体/河流_湖泊",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/鼠标",
@@ -4795,7 +4788,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -5072,7 +5064,6 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
@@ -5329,7 +5320,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/后处理/抗锯齿",
         "技术实现/后处理/色散_RGB Shift",
@@ -5341,6 +5332,31 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -5362,26 +5378,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
@@ -5395,11 +5391,6 @@
             "chapter": "natural.water-ocean",
             "score": 8,
             "reason": "水体/地形 topic"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
           }
         ],
         "manual_reasons": [
@@ -5594,7 +5585,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -5606,33 +5597,12 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "主分类是天空大气"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -5654,6 +5624,36 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -5662,16 +5662,6 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 8,
-            "reason": "构图风格 topic"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 22,
-            "reason": "文本强调风格化"
           }
         ],
         "manual_reasons": [
@@ -5999,7 +5989,6 @@
       ],
       "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
-        "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/Hash_随机",
@@ -6093,7 +6082,7 @@
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
-        "simulation-fluid",
+        "postprocessing",
         "patterns-geometry",
         "space-energy",
         "interaction-game-ui",
@@ -6131,7 +6120,7 @@
         "用曲线距离生成电弧",
         "写一个极光帘幕"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -6144,9 +6133,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/流体模拟"
+        "技术实现/运行能力/仅视觉预览"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
@@ -6173,21 +6160,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
@@ -6203,14 +6175,29 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 14,
+            "reason": "文本强调发光能量"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
           }
         ],
         "manual_reasons": [
@@ -6282,8 +6269,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -6688,7 +6674,6 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
@@ -6829,7 +6814,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -7223,7 +7207,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -7650,7 +7634,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟"
       ],
@@ -8058,7 +8041,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -8730,7 +8712,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -9131,7 +9112,7 @@
         "把单层 noise 叠成 fBM",
         "用噪声驱动颜色、法线或位移"
       ],
-      "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -9206,9 +9187,9 @@
             "reason": "文本强调调色/颜色函数"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
           }
         ],
         "manual_reasons": [
@@ -9950,8 +9931,7 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -10210,7 +10190,7 @@
         "把场景和后期拆成两个 pass",
         "写一个简单 TAA/累积 buffer"
       ],
-      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/音视频与输入/鼠标",
@@ -10604,7 +10584,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/宇宙与科幻/星空_星系",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/分形_空间折叠",
@@ -10652,14 +10632,19 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
           },
           {
             "chapter": "material.reflection-refraction-fresnel",
@@ -10670,11 +10655,6 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 14,
             "reason": "文本强调光学透明"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
           }
         ],
         "manual_reasons": [
@@ -10748,8 +10728,7 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -10882,8 +10861,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/仅视觉预览"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
@@ -11022,7 +11000,6 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -11578,7 +11555,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -11724,7 +11700,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
       "preview_capability": "visual-only",
@@ -11979,7 +11954,7 @@
         "比较快版和高质量版",
         "记录一个可复用近似"
       ],
-      "visual_category": "主分类/宇宙与科幻/星空_星系",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/色调映射",
@@ -12007,21 +11982,6 @@
             "reason": "文本强调模拟系统"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
-          },
-          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
@@ -12047,9 +12007,24 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "systems.texture-media",
+            "chapter": "natural.fire-energy",
             "score": 4,
-            "reason": "纹理/媒体 topic"
+            "reason": "发光介质邻近 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 12,
+            "reason": "宇宙能量 topic"
           }
         ],
         "manual_reasons": [
@@ -12123,7 +12098,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/本地预览异常待排查",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
@@ -12261,7 +12235,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -12394,8 +12367,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -12534,7 +12506,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -13230,8 +13201,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -14846,7 +14816,7 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览"
@@ -14871,19 +14841,19 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "natural.terrain-landscape",
-            "score": 10,
-            "reason": "自然场景 topic"
+            "chapter": "natural.water-ocean",
+            "score": 8,
+            "reason": "水体/地形 topic"
           },
           {
-            "chapter": "natural.terrain-landscape",
-            "score": 20,
-            "reason": "主分类是地形/植被"
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
           },
           {
-            "chapter": "natural.terrain-landscape",
-            "score": 12,
-            "reason": "文本强调地形自然"
+            "chapter": "natural.water-ocean",
+            "score": 14,
+            "reason": "文本强调水体"
           },
           {
             "chapter": "foundation.coordinates-color",
@@ -14891,14 +14861,14 @@
             "reason": "文本强调调色/颜色函数"
           },
           {
-            "chapter": "natural.water-ocean",
-            "score": 8,
-            "reason": "水体/地形 topic"
+            "chapter": "natural.terrain-landscape",
+            "score": 10,
+            "reason": "自然场景 topic"
           },
           {
-            "chapter": "natural.water-ocean",
-            "score": 14,
-            "reason": "文本强调水体"
+            "chapter": "natural.terrain-landscape",
+            "score": 12,
+            "reason": "文本强调地形自然"
           },
           {
             "chapter": "systems.shader-app-game-ui",
@@ -14911,9 +14881,9 @@
             "reason": "文本强调应用/UI/复刻"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
           }
         ],
         "manual_reasons": [
@@ -15109,7 +15079,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/流体模拟"
       ],
       "preview_capability": "complete",
@@ -15237,7 +15206,7 @@
         "把分形场做成星云",
         "给行星加大气边缘"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/曲线_线段距离",
@@ -15251,8 +15220,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/仅视觉预览"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
@@ -15294,29 +15262,29 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
           },
           {
-            "chapter": "natural.space-planet-nebula",
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
+            "chapter": "natural.fire-energy",
             "score": 14,
-            "reason": "文本强调宇宙"
+            "reason": "文本强调发光能量"
           },
           {
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
           }
         ],
         "manual_reasons": [
@@ -15533,7 +15501,6 @@
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -16331,8 +16298,7 @@
         "技术实现/后处理/Bloom_Glow",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -16588,7 +16554,7 @@
         "用鼠标注入流体",
         "用键盘切换调试视图"
       ],
-      "visual_category": "主分类/自然与环境/水体/河流_湖泊",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
@@ -16879,7 +16845,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -17291,7 +17256,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
       "preview_capability": "visual-only",
@@ -17574,7 +17538,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
       ],
@@ -18126,7 +18089,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -18543,7 +18505,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -18684,8 +18645,7 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -18825,8 +18785,7 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -18966,7 +18925,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
@@ -19642,7 +19600,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -19655,6 +19613,26 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
           {
             "chapter": "geometry.space-repetition-folding",
             "score": 18,
@@ -19669,21 +19647,6 @@
             "chapter": "geometry.space-repetition-folding",
             "score": 20,
             "reason": "技术是分形/折叠"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
           },
           {
             "chapter": "geometry.sdf-primitives-composition",
@@ -19709,11 +19672,6 @@
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
@@ -20337,8 +20295,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -20477,7 +20434,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
@@ -20864,7 +20820,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -21013,7 +20969,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -21435,8 +21390,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -21579,8 +21533,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -21706,7 +21659,7 @@
         "把分形场做成星云",
         "给行星加大气边缘"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/分形_空间折叠",
@@ -21761,24 +21714,24 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
-          },
-          {
             "chapter": "geometry.space-repetition-folding",
             "score": 18,
             "reason": "分形/折叠 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 8,
+            "reason": "重复几何 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 20,
+            "reason": "技术是分形/折叠"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
@@ -21854,7 +21807,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -22255,7 +22207,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/自然与环境/水体/河流_湖泊",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/纹理采样",
@@ -22265,7 +22217,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/流体模拟"
       ],
       "preview_capability": "complete",
@@ -23606,7 +23557,7 @@
         "做 roughness 参数网格",
         "比较金属与非金属材质"
       ],
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -23624,26 +23575,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 16,
-            "reason": "主分类是透明/液体材质"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
-          },
           {
             "chapter": "systems.multipass-feedback",
             "score": 10,
@@ -23683,6 +23614,26 @@
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "输入类型 cubemap"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "输入类型 texture"
           }
         ],
         "manual_reasons": [
@@ -23889,8 +23840,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -24560,7 +24510,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
@@ -24705,7 +24654,6 @@
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -24987,7 +24935,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
@@ -25260,7 +25207,7 @@
         "用 cubemap 做环境反射",
         "把纹理当状态表读取"
       ],
-      "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -26083,7 +26030,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -26778,7 +26724,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -27057,8 +27002,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/仅视觉预览"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
@@ -27475,7 +27419,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/元胞自动机",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
@@ -28815,8 +28758,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -29095,8 +29037,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -29483,7 +29424,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -29557,9 +29498,9 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "主分类是有机/半透明材质"
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
           }
         ],
         "manual_reasons": [
@@ -29617,7 +29558,7 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/图像后处理/色彩校正_Tone Mapping",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
@@ -29638,11 +29579,6 @@
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
           },
           {
             "chapter": "material.postprocess-color",
@@ -29693,6 +29629,11 @@
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
           }
         ],
         "manual_reasons": [
@@ -29762,8 +29703,7 @@
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -29890,6 +29830,7 @@
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/音视频与输入/Cubemap",
+        "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
@@ -30173,8 +30114,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -30441,7 +30381,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -31774,8 +31713,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -31900,7 +31838,7 @@
         "把单层 noise 叠成 fBM",
         "用噪声驱动颜色、法线或位移"
       ],
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/程序信号/fBM_多层噪声",
@@ -31969,9 +31907,9 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
           }
         ],
         "manual_reasons": [
@@ -32601,7 +32539,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
@@ -32857,7 +32794,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/Hash_随机",
@@ -33003,7 +32940,6 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
@@ -33807,7 +33743,7 @@
         "比较快版和高质量版",
         "记录一个可复用近似"
       ],
-      "visual_category": "主分类/宇宙与科幻/黑洞_引力",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
@@ -33835,21 +33771,6 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 14,
             "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
           },
           {
             "chapter": "foundation.coordinates-color",
@@ -33880,6 +33801,21 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "composition.performance-codegolf",
+            "score": 18,
+            "reason": "性能/短代码 topic"
+          },
+          {
+            "chapter": "composition.performance-codegolf",
+            "score": 14,
+            "reason": "文本强调性能/短代码"
           }
         ],
         "manual_reasons": [
@@ -33958,7 +33894,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/本地预览异常待排查",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -34101,7 +34036,6 @@
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
@@ -34358,7 +34292,7 @@
         "加远景雾和云影",
         "用简单形状伪装远景森林"
       ],
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -34418,24 +34352,24 @@
             "reason": "输入类型 keyboard"
           },
           {
-            "chapter": "natural.terrain-landscape",
-            "score": 10,
-            "reason": "自然场景 topic"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 20,
-            "reason": "主分类是地形/植被"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
+            "chapter": "material.postprocess-color",
             "score": 12,
-            "reason": "文本强调地形自然"
+            "reason": "后处理 topic"
           },
           {
-            "chapter": "material.pbr-brdf",
-            "score": 22,
-            "reason": "技术是 PBR/BRDF"
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 8,
+            "reason": "水体/地形 topic"
           }
         ],
         "manual_reasons": [
@@ -34767,7 +34701,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -36268,7 +36202,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -36547,7 +36480,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -36692,7 +36624,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -36831,7 +36762,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/流体模拟"
       ],
       "preview_capability": "complete",
@@ -36978,7 +36908,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -37106,7 +37035,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -37130,11 +37059,6 @@
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
           },
           {
             "chapter": "material.postprocess-color",
@@ -37185,6 +37109,11 @@
             "chapter": "systems.multipass-feedback",
             "score": 6,
             "reason": "pass 数量 3"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
           }
         ],
         "manual_reasons": [
@@ -37539,7 +37468,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
       ],
@@ -37942,7 +37870,7 @@
         "把单层 noise 叠成 fBM",
         "用噪声驱动颜色、法线或位移"
       ],
-      "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -38094,7 +38022,6 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -38639,8 +38566,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -38899,7 +38825,7 @@
         "把单层 noise 叠成 fBM",
         "用噪声驱动颜色、法线或位移"
       ],
-      "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/纹理采样",
@@ -38945,6 +38871,21 @@
             "reason": "文本强调调色/颜色函数"
           },
           {
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 14,
+            "reason": "文本强调发光能量"
+          },
+          {
             "chapter": "natural.clouds-fog-volume",
             "score": 16,
             "reason": "技术是体积渲染"
@@ -38958,21 +38899,6 @@
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 14,
-            "reason": "技术是 2D SDF/线段距离"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 8,
-            "reason": "能量效果 topic"
           }
         ],
         "manual_reasons": [
@@ -39175,7 +39101,6 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/流体模拟"
       ],
       "preview_capability": "complete",
@@ -39454,7 +39379,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -40094,7 +40018,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
@@ -40148,24 +40072,24 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "natural.water-ocean",
-            "score": 8,
-            "reason": "水体/地形 topic"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
-          },
-          {
             "chapter": "natural.fire-energy",
             "score": 8,
             "reason": "能量效果 topic"
           },
           {
             "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
+            "chapter": "natural.fire-energy",
             "score": 14,
             "reason": "文本强调发光能量"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 12,
+            "reason": "宇宙能量 topic"
           }
         ],
         "manual_reasons": [
@@ -40245,7 +40169,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -40651,7 +40574,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
       ],
@@ -41853,7 +41775,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
@@ -41887,21 +41809,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
-          },
-          {
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
@@ -41927,9 +41834,24 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
             "chapter": "systems.audio-interaction",
             "score": 8,
             "reason": "音频 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
           }
         ],
         "manual_reasons": [
@@ -41995,8 +41917,7 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -42819,7 +42740,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "complete",
@@ -43084,8 +43004,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -44246,7 +44165,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -44388,7 +44306,6 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -45437,8 +45354,7 @@
       "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
         "技术实现/音视频与输入/视频输入",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -45831,7 +45747,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
       ],
@@ -47682,7 +47597,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -47961,7 +47876,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -47978,8 +47893,7 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -48114,7 +48028,6 @@
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/流体模拟"
       ],
       "preview_capability": "complete",
@@ -48235,7 +48148,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -48305,9 +48218,9 @@
             "reason": "技术是高度场追踪"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
           }
         ],
         "manual_reasons": [
@@ -49428,7 +49341,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -49683,7 +49595,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -49699,26 +49611,6 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 16,
-            "reason": "主分类是透明/液体材质"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
-          },
-          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -49732,6 +49624,21 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 14,
+            "reason": "文本强调发光能量"
           },
           {
             "chapter": "material.postprocess-color",
@@ -49749,14 +49656,19 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
           }
         ],
         "manual_reasons": [
@@ -50218,7 +50130,7 @@
         "把分形场做成星云",
         "给行星加大气边缘"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Sound Pass 合成声音",
@@ -50229,7 +50141,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
@@ -50292,9 +50203,9 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
+            "chapter": "systems.audio-interaction",
+            "score": 8,
+            "reason": "音频 topic"
           }
         ],
         "manual_reasons": [
@@ -51172,7 +51083,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -52357,8 +52267,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -53303,8 +53212,7 @@
         "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -53560,8 +53468,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -54638,7 +54545,6 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -55179,8 +55085,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -55313,8 +55218,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -56351,13 +56255,11 @@
       ],
       "visual_category": "主分类/UI_游戏_教学/图标_界面",
       "technique_paths": [
-        "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/Sound Pass 合成声音",
         "技术实现/音视频与输入/视频输入",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -56372,11 +56274,6 @@
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
           },
           {
             "chapter": "systems.audio-interaction",
@@ -56422,6 +56319,11 @@
             "chapter": "composition.large-scene-organization",
             "score": 10,
             "reason": "文本强调完整场景组织"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 6,
+            "reason": "pass 数量 3"
           }
         ],
         "manual_reasons": [
@@ -57204,7 +57106,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/本地预览异常待排查",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -57466,8 +57367,7 @@
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -58533,8 +58433,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -58942,7 +58841,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -59495,7 +59393,6 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
       "preview_capability": "complete",
@@ -60032,8 +59929,7 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -60995,8 +60891,7 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -61124,7 +61019,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -61188,19 +61083,19 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "路径追踪工程 topic"
+            "chapter": "natural.water-ocean",
+            "score": 8,
+            "reason": "水体/地形 topic"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 12,
-            "reason": "主分类是复杂对象/场景"
+            "chapter": "natural.water-ocean",
+            "score": 14,
+            "reason": "文本强调水体"
           }
         ],
         "manual_reasons": [
@@ -61274,7 +61169,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -62899,7 +62793,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -62934,24 +62828,14 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "natural.terrain-landscape",
-            "score": 10,
-            "reason": "自然场景 topic"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 20,
-            "reason": "主分类是地形/植被"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 12,
-            "reason": "文本强调地形自然"
-          },
-          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
           },
           {
             "chapter": "material.postprocess-color",
@@ -62972,6 +62856,16 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
@@ -63184,8 +63078,7 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -63456,8 +63349,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -64498,6 +64390,7 @@
       "document_path": "curation/deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md",
       "likes": 174,
       "topics": [
+        "raymarching-sdf",
         "lighting-materials",
         "path-tracing",
         "postprocessing",
@@ -64543,8 +64436,10 @@
       ],
       "visual_category": "主分类/抽象与图案/几何阵列",
       "technique_paths": [
+        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
+        "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色调映射",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/路径追踪",
@@ -64592,21 +64487,6 @@
             "reason": "pass 数量 3"
           },
           {
-            "chapter": "material.pbr-brdf",
-            "score": 5,
-            "reason": "真实感渲染 topic"
-          },
-          {
-            "chapter": "material.pbr-brdf",
-            "score": 22,
-            "reason": "技术是 PBR/BRDF"
-          },
-          {
-            "chapter": "material.pbr-brdf",
-            "score": 18,
-            "reason": "文本强调 PBR/BRDF"
-          },
-          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
@@ -64620,6 +64500,21 @@
             "chapter": "material.postprocess-color",
             "score": 15,
             "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.pbr-brdf",
+            "score": 5,
+            "reason": "真实感渲染 topic"
+          },
+          {
+            "chapter": "material.pbr-brdf",
+            "score": 22,
+            "reason": "技术是 PBR/BRDF"
           }
         ],
         "manual_reasons": [
@@ -65094,8 +64989,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -65492,7 +65386,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -65618,7 +65511,7 @@
         "比较快版和高质量版",
         "记录一个可复用近似"
       ],
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/抗锯齿",
@@ -66545,7 +66438,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/本地预览异常待排查",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
       "preview_capability": "complete",
@@ -66956,8 +66848,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -67084,7 +66975,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/音视频与输入/鼠标",
@@ -67117,19 +67008,24 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
           },
           {
-            "chapter": "natural.space-planet-nebula",
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
+            "chapter": "natural.fire-energy",
             "score": 14,
-            "reason": "文本强调宇宙"
+            "reason": "文本强调发光能量"
           },
           {
             "chapter": "material.reflection-refraction-fresnel",
@@ -67155,11 +67051,6 @@
             "chapter": "composition.style-illustration",
             "score": 22,
             "reason": "文本强调风格化"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 4,
-            "reason": "发光介质邻近 topic"
           }
         ],
         "manual_reasons": [
@@ -67352,7 +67243,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/生物与角色/人物_人脸",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -67638,8 +67529,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -68165,8 +68055,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/本地预览异常待排查",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/本地预览异常待排查"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -69499,8 +69388,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/本地预览异常待排查",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/本地预览异常待排查"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -69645,7 +69533,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -69908,7 +69795,7 @@
         "用曲线距离生成电弧",
         "写一个极光帘幕"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/后处理/抗锯齿",
@@ -69979,9 +69866,9 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
           }
         ],
         "manual_reasons": [
@@ -70710,7 +70597,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/UI_游戏_教学/字体_文字",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/Domain Warping",
@@ -70775,14 +70662,14 @@
             "reason": "文本强调调色/颜色函数"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
           }
         ],
         "manual_reasons": [
@@ -71105,7 +70992,6 @@
       ],
       "visual_category": "主分类/图像后处理/CRT_VHS_故障艺术",
       "technique_paths": [
-        "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/Sound Pass 合成声音",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/音视频与输入/视频输入",
@@ -71115,8 +71001,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -71143,26 +71028,6 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "systems.audio-interaction",
-            "score": 8,
-            "reason": "音频 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 14,
-            "reason": "文本强调音频/交互"
-          },
-          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -71181,6 +71046,26 @@
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 8,
+            "reason": "音频 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 14,
+            "reason": "文本强调音频/交互"
           }
         ],
         "manual_reasons": [
@@ -71930,7 +71815,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -72727,7 +72611,7 @@
         "用曲线距离生成电弧",
         "写一个极光帘幕"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -72743,7 +72627,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -74202,8 +74085,7 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -74466,7 +74348,6 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "complete",
@@ -74861,8 +74742,7 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -74988,7 +74868,7 @@
         "把分形场做成星云",
         "给行星加大气边缘"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -75033,19 +74913,24 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
           },
           {
-            "chapter": "natural.space-planet-nebula",
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
+            "chapter": "natural.fire-energy",
             "score": 14,
-            "reason": "文本强调宇宙"
+            "reason": "文本强调发光能量"
           },
           {
             "chapter": "material.postprocess-color",
@@ -75056,11 +74941,6 @@
             "chapter": "material.postprocess-color",
             "score": 15,
             "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
           }
         ],
         "manual_reasons": [
@@ -75281,7 +75161,6 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -75951,7 +75830,7 @@
         "把场景和后期拆成两个 pass",
         "写一个简单 TAA/累积 buffer"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Bloom_Glow",
@@ -75969,6 +75848,31 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
           {
             "chapter": "systems.multipass-feedback",
             "score": 10,
@@ -76003,31 +75907,6 @@
             "chapter": "systems.simulation-fluid-particles",
             "score": 22,
             "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
           }
         ],
         "manual_reasons": [
@@ -76098,8 +75977,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/本地预览异常待排查",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/本地预览异常待排查"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -76514,8 +76392,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -76643,8 +76520,7 @@
       "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -77050,8 +76926,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -77723,7 +77598,6 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
       "preview_capability": "complete",
@@ -78387,8 +78261,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/本地预览异常待排查",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/本地预览异常待排查"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -78796,8 +78669,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -79579,7 +79451,7 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -80673,8 +80545,7 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/本地预览异常待排查",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/本地预览异常待排查"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -81204,8 +81075,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -82950,7 +82820,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -82970,26 +82840,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "分形/折叠 topic"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 8,
-            "reason": "重复几何 topic"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "主分类是分形"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 20,
-            "reason": "技术是分形/折叠"
-          },
           {
             "chapter": "material.postprocess-color",
             "score": 12,
@@ -83011,6 +82861,36 @@
             "reason": "文本强调后处理"
           },
           {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 8,
+            "reason": "重复几何 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 20,
+            "reason": "技术是分形/折叠"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 14,
+            "reason": "文本强调发光能量"
+          },
+          {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
@@ -83019,16 +82899,6 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 18,
             "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
@@ -83105,7 +82975,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -83384,8 +83253,7 @@
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -83522,7 +83390,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/本地预览异常待排查",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -83952,7 +83819,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
@@ -84234,7 +84100,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -84384,7 +84249,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
@@ -84652,8 +84516,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -85617,7 +85480,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
@@ -85890,7 +85752,6 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
       "preview_capability": "complete",
@@ -88048,7 +87909,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/流体模拟"
       ],
       "preview_capability": "complete",
@@ -88720,7 +88580,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -88989,8 +88848,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -89270,7 +89128,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -89546,7 +89403,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/本地预览异常待排查",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -89809,7 +89665,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -89944,7 +89800,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -89981,19 +89837,34 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "主分类是有机/半透明材质"
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
           },
           {
-            "chapter": "material.transparency-sss",
-            "score": 20,
-            "reason": "技术是次表面散射"
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
           },
           {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 8,
+            "reason": "水体/地形 topic"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 14,
+            "reason": "文本强调水体"
           },
           {
             "chapter": "material.reflection-refraction-fresnel",
@@ -90004,21 +89875,6 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 18,
             "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
           }
         ],
         "manual_reasons": [
@@ -90221,7 +90077,6 @@
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/分形_空间折叠",
@@ -90358,7 +90213,7 @@
         "给水面加 Fresnel",
         "做 RGB 色散对比"
       ],
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -90637,16 +90492,16 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/音视频与输入/视频输入",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/次表面散射",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
@@ -90690,34 +90545,34 @@
             "reason": "pass 数量 3"
           },
           {
-            "chapter": "natural.water-ocean",
-            "score": 8,
-            "reason": "水体/地形 topic"
+            "chapter": "material.transparency-sss",
+            "score": 20,
+            "reason": "技术是次表面散射"
           },
           {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "文本强调半透明/SSS"
           },
           {
-            "chapter": "natural.water-ocean",
-            "score": 14,
-            "reason": "文本强调水体"
-          },
-          {
-            "chapter": "systems.audio-interaction",
+            "chapter": "systems.texture-media",
             "score": 4,
-            "reason": "交互 topic"
+            "reason": "纹理/媒体 topic"
           },
           {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
           },
           {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "输入类型 video"
           }
         ],
         "manual_reasons": [
@@ -90794,8 +90649,7 @@
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -92011,7 +91865,7 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
@@ -92026,11 +91880,6 @@
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
           },
           {
             "chapter": "material.postprocess-color",
@@ -92056,6 +91905,11 @@
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "输入类型 texture"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
           },
           {
             "chapter": "composition.large-scene-organization",
@@ -92710,7 +92564,7 @@
         "把分形场做成星云",
         "给行星加大气边缘"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -93014,7 +92868,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -93160,7 +93013,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -93310,7 +93162,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -94147,7 +93998,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -94422,7 +94272,7 @@
         "把分形场做成星云",
         "给行星加大气边缘"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
@@ -94435,7 +94285,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统",
@@ -94582,7 +94431,6 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/时间累积"
       ],
@@ -95135,7 +94983,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/抗锯齿",
@@ -95406,7 +95254,7 @@
         "给水面加 Fresnel",
         "做 RGB 色散对比"
       ],
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/Bloom_Glow",
@@ -95482,9 +95330,9 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
           }
         ],
         "manual_reasons": [
@@ -95823,8 +95671,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -96794,7 +96641,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -97210,7 +97056,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统",
@@ -98464,7 +98309,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -98485,6 +98330,31 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
           {
             "chapter": "systems.multipass-feedback",
             "score": 10,
@@ -98519,31 +98389,6 @@
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [
@@ -100616,7 +100461,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
@@ -100628,7 +100473,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
@@ -101055,7 +100899,7 @@
         "做 roughness 参数网格",
         "比较金属与非金属材质"
       ],
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -101109,11 +100953,6 @@
           },
           {
             "chapter": "material.pbr-brdf",
-            "score": 18,
-            "reason": "主分类是 PBR/金属材质"
-          },
-          {
-            "chapter": "material.pbr-brdf",
             "score": 22,
             "reason": "技术是 PBR/BRDF"
           },
@@ -101136,6 +100975,11 @@
             "chapter": "material.postprocess-color",
             "score": 15,
             "reason": "技术是后处理"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
           }
         ],
         "manual_reasons": [
@@ -102851,7 +102695,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/Bloom_Glow",
@@ -102867,21 +102711,6 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "分形/折叠 topic"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "主分类是分形"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 20,
-            "reason": "技术是分形/折叠"
-          },
-          {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
@@ -102895,6 +102724,16 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 14,
             "reason": "文本强调体积云雾"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 20,
+            "reason": "技术是分形/折叠"
           },
           {
             "chapter": "material.reflection-refraction-fresnel",
@@ -102925,6 +102764,11 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
           }
         ],
         "manual_reasons": [
@@ -103136,7 +102980,7 @@
         "用鼠标注入流体",
         "用键盘切换调试视图"
       ],
-      "visual_category": "主分类/生物与角色/人物_人脸",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -103206,9 +103050,9 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "composition.performance-codegolf",
+            "chapter": "material.postprocess-color",
             "score": 18,
-            "reason": "性能/短代码 topic"
+            "reason": "主分类是后处理"
           }
         ],
         "manual_reasons": [
@@ -103284,8 +103128,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -103562,7 +103405,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "complete",
@@ -104524,7 +104366,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -104808,8 +104649,7 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -105502,7 +105342,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
@@ -105525,29 +105365,14 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
           },
           {
             "chapter": "material.postprocess-color",
@@ -105570,14 +105395,29 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "systems.multipass-feedback",
+            "chapter": "systems.simulation-fluid-particles",
             "score": 10,
-            "reason": "多 pass/反馈 topic"
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
           },
           {
             "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -105647,7 +105487,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -105688,21 +105528,6 @@
             "reason": "pass 数量 2"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "分形/折叠 topic"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "主分类是分形"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 20,
-            "reason": "技术是分形/折叠"
-          },
-          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
@@ -105718,9 +105543,24 @@
             "reason": "文本强调后处理"
           },
           {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 20,
+            "reason": "技术是分形/折叠"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
           }
         ],
         "manual_reasons": [
@@ -106087,7 +105927,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -106215,7 +106054,7 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/自然与环境/水体/河流_湖泊",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -106236,6 +106075,11 @@
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
           },
           {
             "chapter": "material.postprocess-color",
@@ -106286,11 +106130,6 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
           }
         ],
         "manual_reasons": [
@@ -106750,7 +106589,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/2D SDF 图形",
         "技术实现/音视频与输入/Cubemap",
@@ -106762,7 +106601,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
@@ -107185,8 +107023,7 @@
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -107582,8 +107419,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -107857,7 +107693,6 @@
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "complete",
@@ -107989,8 +107824,7 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -108651,7 +108485,7 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/生物与角色/人物_人脸",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/音视频与输入/纹理采样",
         "技术实现/音视频与输入/视频输入",
@@ -108666,6 +108500,36 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 8,
+            "reason": "水体/地形 topic"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 14,
+            "reason": "文本强调水体"
+          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 12,
@@ -108695,36 +108559,6 @@
             "chapter": "systems.texture-media",
             "score": 14,
             "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 video"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 8,
-            "reason": "构图风格 topic"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 22,
-            "reason": "文本强调风格化"
           }
         ],
         "manual_reasons": [
@@ -108787,8 +108621,7 @@
       "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
       "technique_paths": [
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -109458,7 +109291,6 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -109601,7 +109433,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
       ],
@@ -110297,7 +110128,6 @@
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -110571,7 +110401,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/流体模拟"
       ],
       "preview_capability": "visual-only",
@@ -110701,8 +110530,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -110848,7 +110676,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer"
       ],
       "preview_capability": "complete",
@@ -111104,7 +110931,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -111365,7 +111192,7 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/图像后处理/CRT_VHS_故障艺术",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/音视频与输入/纹理采样",
         "技术实现/音视频与输入/视频输入",
@@ -111514,8 +111341,7 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -112325,7 +112151,6 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
@@ -112877,7 +112702,7 @@
         "把分形场做成星云",
         "给行星加大气边缘"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -112899,6 +112724,36 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -112928,36 +112783,6 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 10,
-            "reason": "多 pass/反馈 topic"
           }
         ],
         "manual_reasons": [
@@ -113171,7 +112996,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -113744,7 +113568,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -115470,7 +115293,7 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/色调映射",
@@ -116172,7 +115995,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -117277,7 +117099,6 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/时间累积"
       ],
@@ -117413,8 +117234,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -117839,7 +117659,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -119902,7 +119721,7 @@
         "用曲线距离生成电弧",
         "写一个极光帘幕"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -119912,7 +119731,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/粒子系统"
       ],
@@ -119976,9 +119794,9 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
           }
         ],
         "manual_reasons": [
@@ -120877,8 +120695,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -121137,7 +120954,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -121178,6 +120995,21 @@
             "reason": "pass 数量 4"
           },
           {
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 14,
+            "reason": "文本强调发光能量"
+          },
+          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
@@ -121196,21 +121028,6 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "主分类是有机/半透明材质"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
           }
         ],
         "manual_reasons": [
@@ -121700,8 +121517,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -122251,7 +122067,7 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/材质与物体/机械_齿轮_装置",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/曲线_线段距离",
@@ -122274,6 +122090,11 @@
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
           },
           {
             "chapter": "material.postprocess-color",
@@ -122324,11 +122145,6 @@
             "chapter": "foundation.shaping-2d",
             "score": 14,
             "reason": "技术是 2D SDF/线段距离"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 22,
-            "reason": "文本强调 2D/形状"
           }
         ],
         "manual_reasons": [
@@ -122404,8 +122220,7 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -122665,7 +122480,7 @@
         "比较快版和高质量版",
         "记录一个可复用近似"
       ],
-      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -122717,24 +122532,24 @@
             "reason": "文本强调风格化"
           },
           {
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
+          },
+          {
             "chapter": "foundation.reading-debugging",
             "score": 20,
             "reason": "文本说明是教程/参考"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
+            "chapter": "material.postprocess-color",
             "score": 18,
-            "reason": "主分类是 UI/游戏/教学"
+            "reason": "主分类是后处理"
           },
           {
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
           }
         ],
         "manual_reasons": [
@@ -122940,7 +122755,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
@@ -124036,8 +123850,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/仅视觉预览"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
@@ -124742,7 +124555,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
@@ -125731,7 +125543,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/宇宙与科幻/星空_星系",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -125785,29 +125597,29 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
           },
           {
-            "chapter": "natural.space-planet-nebula",
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
+            "chapter": "natural.fire-energy",
             "score": 14,
-            "reason": "文本强调宇宙"
+            "reason": "文本强调发光能量"
           },
           {
             "chapter": "material.pbr-brdf",
             "score": 22,
             "reason": "技术是 PBR/BRDF"
-          },
-          {
-            "chapter": "material.pbr-brdf",
-            "score": 18,
-            "reason": "文本强调 PBR/BRDF"
           }
         ],
         "manual_reasons": [
@@ -125890,7 +125702,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
@@ -126020,7 +125831,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/生物与角色/人物_人脸",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/fBM_多层噪声",
@@ -126054,6 +125865,21 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
             "chapter": "material.pbr-brdf",
             "score": 22,
             "reason": "技术是 PBR/BRDF"
@@ -126077,21 +125903,6 @@
             "chapter": "composition.style-illustration",
             "score": 8,
             "reason": "构图风格 topic"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 22,
-            "reason": "文本强调风格化"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 12,
-            "reason": "主分类是复杂对象/场景"
           }
         ],
         "manual_reasons": [
@@ -126709,7 +126520,7 @@
         "把分形场做成星云",
         "给行星加大气边缘"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
@@ -126723,7 +126534,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -127970,7 +127780,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -128094,7 +127903,7 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/后处理/色散_RGB Shift",
         "技术实现/后处理/色调映射",
@@ -128105,19 +127914,24 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
           },
           {
-            "chapter": "natural.space-planet-nebula",
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
+            "chapter": "natural.fire-energy",
             "score": 14,
-            "reason": "文本强调宇宙"
+            "reason": "文本强调发光能量"
           },
           {
             "chapter": "material.postprocess-color",
@@ -128150,19 +127964,14 @@
             "reason": "文本强调调色/颜色函数"
           },
           {
-            "chapter": "natural.fire-energy",
-            "score": 4,
-            "reason": "发光介质邻近 topic"
+            "chapter": "natural.space-planet-nebula",
+            "score": 12,
+            "reason": "宇宙能量 topic"
           },
           {
-            "chapter": "natural.fire-energy",
-            "score": 8,
-            "reason": "能量效果 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
+            "chapter": "natural.space-planet-nebula",
             "score": 14,
-            "reason": "文本强调发光能量"
+            "reason": "文本强调宇宙"
           }
         ],
         "manual_reasons": [
@@ -128238,7 +128047,6 @@
         "技术实现/渲染与材质/路径追踪",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -129881,7 +129689,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
@@ -130290,7 +130097,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/音乐 FFT",
@@ -130317,6 +130124,11 @@
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
           },
           {
             "chapter": "material.postprocess-color",
@@ -130367,11 +130179,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 20,
             "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
           }
         ],
         "manual_reasons": [
@@ -130439,7 +130246,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
@@ -131023,8 +130830,7 @@
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -131460,7 +131266,6 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
@@ -131741,7 +131546,6 @@
         "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Hash_随机",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/流体模拟"
       ],
       "preview_capability": "complete",
@@ -132030,7 +131834,6 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -132161,7 +131964,7 @@
         "比较快版和高质量版",
         "记录一个可复用近似"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/Bloom_Glow",
@@ -132213,21 +132016,6 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
-          },
-          {
             "chapter": "geometry.space-repetition-folding",
             "score": 18,
             "reason": "分形/折叠 topic"
@@ -132236,6 +132024,21 @@
             "chapter": "geometry.space-repetition-folding",
             "score": 20,
             "reason": "技术是分形/折叠"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "composition.performance-codegolf",
+            "score": 18,
+            "reason": "性能/短代码 topic"
           }
         ],
         "manual_reasons": [
@@ -132314,8 +132117,7 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -132991,8 +132793,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -133688,7 +133489,7 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/体素_网格遍历",
@@ -133740,29 +133541,29 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.water-ocean",
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
             "score": 8,
-            "reason": "水体/地形 topic"
+            "reason": "能量效果 topic"
           },
           {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
           },
           {
-            "chapter": "natural.water-ocean",
+            "chapter": "natural.fire-energy",
             "score": 14,
-            "reason": "文本强调水体"
+            "reason": "文本强调发光能量"
           },
           {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [
@@ -134383,8 +134184,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -134782,8 +134582,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -134908,7 +134707,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/自然与环境/水体/河流_湖泊",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -135043,13 +134842,12 @@
         "把分形场做成星云",
         "给行星加大气边缘"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -135069,21 +134867,6 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 14,
             "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
           },
           {
             "chapter": "foundation.coordinates-color",
@@ -135114,6 +134897,21 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
           }
         ],
         "manual_reasons": [
@@ -135196,7 +134994,6 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -136149,7 +135946,7 @@
         "给体素块加边线",
         "把 hash cell 变成随机城市/方块地形"
       ],
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/体素_网格遍历",
@@ -136218,14 +136015,14 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "geometry.voxel-grid",
-            "score": 22,
-            "reason": "技术是体素/网格遍历"
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
           },
           {
-            "chapter": "natural.terrain-landscape",
-            "score": 10,
-            "reason": "自然场景 topic"
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [

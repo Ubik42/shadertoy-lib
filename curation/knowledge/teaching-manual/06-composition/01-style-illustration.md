@@ -60,7 +60,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 38
-- 整理质量：初次深读 38，二次复查 38，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 38，二次审计候选 25
 
 高频辅助技术：
 
@@ -1137,8 +1137,8 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 - 深读：[doc](../../../deep-generated/shaders/XtVGD1-notebook_drawings.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 案例，优先级 88
-- 整理质量：已深读，已有二次复查记录（reviewed_code_render_input_limited）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、纹理、Cubemap、视频与外部媒体、麦克风_摄像头、纹理采样、视频输入、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_video_sketch_filter）
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、纹理、Cubemap、视频与外部媒体、纹理采样、视频输入、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1，video 1；预览 完整可预览
 
 **为什么读它**

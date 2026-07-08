@@ -73,11 +73,11 @@
 | 技术实现/后处理/Bloom_Glow | 22 |
 | 技术实现/程序信号/fBM_多层噪声 | 21 |
 | 技术实现/程序信号/Hash_随机 | 20 |
-| 技术实现/运行能力/依赖 Volume 资源 | 20 |
 | 技术实现/运行能力/依赖外部媒体 | 18 |
 | 技术实现/音视频与输入/纹理采样 | 16 |
 | 技术实现/状态与模拟/粒子系统 | 16 |
 | 技术实现/渲染与材质/法线_阴影_AO | 15 |
+| 技术实现/几何生成/曲线_线段距离 | 13 |
 
 ## 技术簇与合并阅读
 
@@ -248,7 +248,7 @@
 
 **对照阅读**
 
-#181 Campfire at night / 高完成度的夜间篝火 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader
+#181 Campfire at night / 高完成度的夜间篝火 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#46 Volumetric explosion / 球形体积爆炸 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader
 
 **边界与注意**
 
@@ -489,7 +489,7 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、水体与海面、fBM_多层噪声、Value_Perlin_Simplex 噪声、反射_折射_Fresnel、体积渲染、可完整预览、依赖 Volume 资源
+- 技术标签：云、雾、烟与体积积分、水体与海面、fBM_多层噪声、Value_Perlin_Simplex 噪声、反射_折射_Fresnel、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -791,7 +791,7 @@ Image + Common。Common 提供 hash1_2、hash2_2、noise1_2、noise2_2，都是 
 - 深读：[doc](../../../deep-generated/shaders/lsySzd-Volumetric_explosion.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：4 / 核心，优先级 88
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_bounded_volumetric_explosion）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、键盘、纹理采样、Bloom_Glow、色调映射
 - Pass/Input：pass image 1；input texture 2，keyboard 1；预览 视觉可预览
 
@@ -815,7 +815,7 @@ Image + Common。Common 提供 hash1_2、hash2_2、noise1_2、noise2_2，都是 
 
 **对照阅读**
 
-#882 Promethean / 无状态体积火焰/粒子感 shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#437 Sparks from fire / 纯 2D 火星素材生成 shader
+#538 LIGHTNING / 雷暴体积云 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#437 Sparks from fire / 纯 2D 火星素材生成 shader、#176 Sun surface / 太阳表面体积 raymarch shader
 
 **边界与注意**
 
@@ -1004,7 +1004,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#271 Flames / 空间反演和体积噪声结合的火焰 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#46 Volumetric explosion / 球形体积爆炸 shader、#14 Flame / 简洁的距离场火焰 shader
+#271 Flames / 空间反演和体积噪声结合的火焰 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#14 Flame / 简洁的距离场火焰 shader、#176 Sun surface / 太阳表面体积 raymarch shader
 
 **边界与注意**
 
@@ -1495,7 +1495,7 @@ vec2(length(p.xy)-R, p.z) 是 torus 类 SDF 的核心截面变换。；对截面
 
 **对照阅读**
 
-#437 Sparks from fire / 纯 2D 火星素材生成 shader、#538 LIGHTNING / 雷暴体积云 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader
+#437 Sparks from fire / 纯 2D 火星素材生成 shader、#538 LIGHTNING / 雷暴体积云 shader、#46 Volumetric explosion / 球形体积爆炸 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader
 
 **边界与注意**
 

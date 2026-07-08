@@ -7,7 +7,7 @@ author: Duke
 source_url: https://www.shadertoy.com/view/lsySzd
 local_folder: assets/love-top-1000/000569-lsySzd-Volumetric_explosion
 render_sample: artifacts/render-samples/lsySzd-Volumetric_explosion.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_bounded_volumetric_explosion
 ```
 
 ## 视觉判断
@@ -45,3 +45,13 @@ deep_status: reviewed_visual_and_code
 - 资源判断：没有模型资源；需要两张噪声/抖动纹理和 keyboard ch1。键 1/2/3 只改变观察距离/缩放，不改变核心体积结构。
 - 当前预览问题：静帧可信，但默认截图没有覆盖键盘缩放和质量宏差异。
 - 后续排查动作：导出不同 key 缩放和 LOW_QUALITY 开关对照；知识库拆“bounded sphere volumetric integration”“spiral noise explosion density”“density-radius fire color ramp”三个条目。
+
+## 质量审计记录
+
+复查日期：2026-07-08
+
+- 分类结论：归入“包围球体积积分 / 爆炸火焰烟团 / spiral noise 密度 / density-radius 颜色映射”。它不是流体求解器，也不依赖 BIN volume 资源；`volumetric` 在这里指沿射线积分程序密度场。
+- 源码证据：`VolumetricExplosion` 从 `Sphere(p,4.)` 开始，把 `fbm` 和 `SpiralNoiseC` 加到距离/密度场，形成翻滚破碎的烟团。`RaySphereIntersect` 先求包围球近远交点，主循环只在球内步进，避免全空间积分。
+- 着色证据：`computeColor(density, radius)` 同时用局部密度和到中心半径混合黑烟、红焰和黄白核心；`DITHERING` 用纹理扰动步进条带，最后 `ToneMapFilmicALU` 压高亮。本地样张的橙黄色核心、黑烟遮挡和外缘 glow 与源码链路一致。
+- 交互与资源：输入只有两张 2D 噪声/抖动纹理和 keyboard；键 1/2/3 改变观察缩放，不改变核心体积算法。没有模型、没有 3D volume texture。
+- 教学拆法：先讲包围球求交限定积分范围，再拆 `fbm + SpiralNoiseC` 如何塑造烟团，最后解释 density/radius 双变量 color ramp。它适合放进“体积火焰/爆炸”，不是星云章节。

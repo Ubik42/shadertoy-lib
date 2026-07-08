@@ -45,9 +45,10 @@
       "unsupported-volume": 0
     },
     "status_counts": {
-      "reviewed_code_local_preview_issue": 10,
+      "reviewed_code_local_preview_issue": 9,
       "reviewed_code_local_preview_issue_cc_by_nc_sa_3": 1,
       "reviewed_code_local_preview_issue_production_sky": 1,
+      "reviewed_code_local_preview_issue_progressive_mis_path_tracer": 1,
       "reviewed_code_local_preview_issue_restricted_source": 1,
       "reviewed_code_local_preview_issue_volume_feedback_nebula": 1,
       "reviewed_code_musicstream_missing_media": 1,
@@ -55,9 +56,9 @@
       "reviewed_code_preview_failed_cc0": 1,
       "reviewed_code_preview_failed_restricted": 1,
       "reviewed_code_preview_failed_volume_sampler": 1,
-      "reviewed_code_preview_limited": 5,
-      "reviewed_code_render_input_limited": 1,
-      "reviewed_visual_and_code": 532,
+      "reviewed_code_preview_limited": 4,
+      "reviewed_code_preview_limited_radiance_cascades_cubemap": 1,
+      "reviewed_visual_and_code": 531,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
       "reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep": 1,
@@ -88,6 +89,7 @@
       "reviewed_visual_and_code_bitpacked_font_8x12_deep": 1,
       "reviewed_visual_and_code_blobby_sdf_reflections": 1,
       "reviewed_visual_and_code_blurry_spheres_cone_dof": 1,
+      "reviewed_visual_and_code_bounded_volumetric_explosion": 1,
       "reviewed_visual_and_code_bricks_game_state_sdf_deep": 1,
       "reviewed_visual_and_code_bspline_quartic_surface": 1,
       "reviewed_visual_and_code_buckyball_sdf_plausible_shading_deep": 1,
@@ -395,6 +397,7 @@
       "reviewed_visual_and_code_video_fractal_spaceship": 1,
       "reviewed_visual_and_code_video_gaussian_blur": 1,
       "reviewed_visual_and_code_video_glitch_rgb_shift_deep": 1,
+      "reviewed_visual_and_code_video_sketch_filter": 1,
       "reviewed_visual_and_code_volume_explosion_bounding_sphere_deep": 1,
       "reviewed_visual_and_code_volumetric_cloud_keyboard": 1,
       "reviewed_visual_and_code_volumetric_cloud_runtime": 1,
@@ -423,7 +426,7 @@
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 974
+        "count": 975
       },
       {
         "id": "cc_by_nc_sa",
@@ -443,7 +446,7 @@
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 781
+        "count": 782
       },
       {
         "id": "procedural-noise",
@@ -478,7 +481,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 441
+        "count": 442
       },
       {
         "id": "multi-pass-feedback",
@@ -488,7 +491,7 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 226
+        "count": 225
       },
       {
         "id": "patterns-geometry",

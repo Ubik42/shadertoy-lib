@@ -7,12 +7,12 @@ author: flockaroo
 source_url: https://www.shadertoy.com/view/XtVGD1
 local_folder: assets/love-top-1000/000572-XtVGD1-notebook_drawings
 render_sample: artifacts/render-samples/XtVGD1-notebook_drawings.png
-deep_status: reviewed_code_render_input_limited
+deep_status: reviewed_visual_and_code_video_sketch_filter
 ```
 
 ## 视觉判断
 
-本地历史截图只显示纸张网格和轻微噪声，不足以代表作品。源码依赖 `iChannel0` video 输入，描述也提到可以用 webcam；当前 capability 报告显示 video/webcam 已可作为动态 texture，但这个条目还需要用真实视频帧重新导出代表性样张。
+当前本地样张可信：画面是一张淡色方格纸，上面有视频人物被转换成模糊的铅笔/炭笔线稿，纸面颗粒和网格都能看见。它不是从零生成手绘人物，而是一个视频/摄像头输入的实时风格化后处理；如果没有有效视频帧，画面会退化成空纸张和噪声。
 
 ## 代码理解
 
@@ -43,5 +43,15 @@ deep_status: reviewed_code_render_input_limited
 - 队列原因：P0 来自 Top 审计、video input、历史 render input limited 和手绘后处理主题；需要把算法价值和旧样张缺输入的问题拆开。
 - Pass / 状态结构：单 Image pass。`getCol` 按输入视频宽高比采样并压灰，`getVal/getGrad` 取亮度与梯度；主循环用 `AngleNum=3` 个方向、每方向 `SampNum=16` 个样本，比较梯度在笔触方向与垂直方向上的投影，把视频边缘转成线条强度；`getColHT` 用随机纹理做半调/颗粒，最后乘 `karo` 方格纸纹和 vignette。
 - 资源判断：没有模型资源；核心依赖 video/webcam ch0 和随机纹理 ch1。当前 capability 报告已标记 video 可支持，但历史截图仍缺少有效主体输入。
-- 当前预览问题：需要用本地视频帧或摄像头授权重新导出样张；没有输入主体时只能验证纸张纹理，不能判断手绘转换质量。
+- 当前预览问题：当前样张已有视频主体，可用于视觉索引；后续若做教学对照，应保存输入原帧与输出帧，避免只看最终纸面效果。
 - 后续排查动作：选 2-3 个高对比视频帧导出 before/after；知识库拆“multi-direction gradient stroke extraction”“video aspect-ratio preserving sampler”“paper-grid compositing for sketch filter”三个条目。
+
+## 质量审计记录
+
+复查日期：2026-07-08
+
+- 分类结论：归入“视频输入后处理 / 多方向梯度笔触 / 半调颗粒 / 方格纸合成”。它不是语义级绘画生成，也不是摄像头权限案例；当前 Shadertoy 元数据是 video 输入，核心是把已有视频帧转换为线稿。
+- 源码证据：`getCol` 从 `iChannel0` 采样视频并做宽高比修正，`getVal/getGrad` 提取亮度和梯度。主循环用 `AngleNum=3`、`SampNum=16`，沿多个方向比较梯度投影，把边缘变成铅笔线强度。
+- 质感证据：`getColHT` 用 `iChannel1` 随机纹理做半调/颗粒，`karo` 生成方格纸纹，最后叠加 vignette。本地样张中的纸张网格、人物轮廓和抖动线条都与这条链路一致。
+- 预览状态：当前 render sample 可用于索引，但教学上仍要保留 video-dependent 说明；同一 shader 换输入视频会得到完全不同的线稿。
+- 教学拆法：先看原视频帧，再打开梯度线稿，最后叠加半调和纸张网格。练习题可以调 `AngleNum/SampNum` 和 `getColHT` 阈值，观察线条密度与纸面噪声如何变化。

@@ -7,7 +7,7 @@ author: koiava
 source_url: https://www.shadertoy.com/view/MsXfz4
 local_folder: assets/love-top-1000/000174-MsXfz4-Path_Tracer_MIS_progressive_
 render_sample: artifacts/render-samples/MsXfz4-Path_Tracer_MIS_progressive_.png
-deep_status: reviewed_code_local_preview_issue
+deep_status: reviewed_code_local_preview_issue_progressive_mis_path_tracer
 ```
 
 ## 视觉判断
@@ -47,3 +47,13 @@ deep_status: reviewed_code_local_preview_issue
 - 资源判断：没有模型资源；依赖 texture x3 和 Buffer A 自反馈累积。当前 capability 报告显示输入链路可支持，但历史预览仍是黑屏，需要重跑足够帧数。
 - 当前预览问题：`PIXEL_SAMPLES=1` 需要多帧渐进累积，截图前必须 settle；还要检查前三个状态像素是否被 viewer 当普通颜色污染或未正确保留。
 - 后续排查动作：导出 Buffer A 第 1/16/128/512 帧、状态像素和 Image pass；知识库拆“Shadertoy progressive path tracer state pixels”“direct lighting MIS light-vs-BSDF sampling”“GGX material sampling in GLSL”三个条目。
+
+## 质量审计记录
+
+复查日期：2026-07-08
+
+- 分类结论：归入“progressive path tracer / MIS 直接光 / GGX microfacet / 状态像素累积 / 景深相机”。它不是普通 raymarch 场景，也不是静态材质 demo；重点是采样器、PDF、MIS 权重和多帧累积如何组合。
+- 源码证据：Common 的 `misWeight`、PDF 转换、hemisphere sampling 和几何相交是采样基础；Buffer A 用 `PIXEL_SAMPLES=1`、`DL_SAMPLES=1`、`MAX_DEPTH=4`、`LENS_SIZE=0.3` 控制渐进采样，并把 accumulation start、camera pos、camera dir 存在前三个像素。
+- 光照证据：`initScene` 创建球光、平面、圆柱、球体和 AABB，材质支持 diffuse/specular/roughness/normal map。`Radiance` 每个 bounce 同时调用 `salmpleLight` 和 `sampleBSDF`，分别走 light sampling 与 BSDF sampling，再用 `misWeight` 合并贡献。
+- 预览状态：当前 render sample 仍是黑屏，说明 Buffer A 自反馈累积、状态像素或足够帧数 settle 仍未被本地 viewer 正确验证；保留 `local_preview_issue_progressive_mis_path_tracer`。
+- 教学拆法：先单独讲状态像素和累积帧，再讲 direct lighting MIS 的两条采样路径，最后讲 GGX visible normal sampling 与材质贴图；视觉样张要等 128/512 帧以上再用于手册。
