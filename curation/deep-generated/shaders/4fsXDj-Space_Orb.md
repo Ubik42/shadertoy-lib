@@ -55,6 +55,14 @@ Pass 结构如下：
 - 与 Protoplanet 对照：一个是 crater height sphere，一个是 toon 2D orb。
 - 前端交互说明中标注可拖拽改变采样/视角。
 
+## 二次复查记录
+
+这条适合放在“2D 球面映射 + toon 行星后处理”的章节。Buffer A 是主体生成 pass：屏幕 uv 先通过 `sp = uv/(sqrt(1.3-dduv)+.85)` 近似映射到球面采样坐标，鼠标拖动时改变 `spm` 的采样偏移。它不是完整三维球体旋转，而是用屏幕空间球面坐标制造可拖动的风格化行星。
+
+地貌和云层来自 `wn()`，也就是 domain-warped FBM。terrain、cloud、cloud shadow 三组噪声分别用不同尺度和偏移采样，再通过 `floor`/阈值做 posterized 分层：深海、浅海、陆地、植被、白云和云影都像海报色块一样叠上去。球外的 Voronoi 星点、边缘 atmosphere、outer glow 和阴影高光一起建立太空球体读法。
+
+Image pass 是这条完成度的另一半。它读取 Buffer A 后叠两层 `blur()`，把蓝色边缘和亮部扩成 glow，再加 vignette、ACES tone mapping 和 `iChannel1` 细噪声。教学时应和 `Protoplanet` 对照：`Protoplanet` 是高度场 crater 影响法线的球体材质，这条是 2D/toon compositing + 后处理发光，更适合作 UI/插画式行星生成。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4fsXDj-Space_Orb.md`

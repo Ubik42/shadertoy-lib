@@ -52,13 +52,6 @@
 - 多 Pass 管线、反馈 Buffer 与时间累积：3 个。先读 #791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#741 Noise Flow Lines / 二维噪声流线实时近似方案、#235 Dynamism / “噪声梯度的散度”可视化 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 火焰、极光、闪电、等离子与能量线：3 个。先读 #279 Noise animation - Lava / 基于 flow noise 的二维熔岩动画、#68 Noise animation - Electric / 二维电场噪声动画、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_3d_noise_flythrough_cc_by_nc_sa_deep） | 一个三维噪声等值面飞行 raymarch shader。它用三层 fbm 构造 blob 状隐式表面，用正弦路径构造弯曲 tunnel，并通过 smooth max 把噪声表面与隧道空间平滑结合；相机沿路径飞行，命中后用差分法线、AO、软… | [doc](../../../deep-generated/shaders/4ddXW4-Noise_3D_Fly_Through.md) |
-| #944 Snowy / 纯程序 2D 雪景 shader | 已深读，建议二次审计（reviewed_visual_and_code_worley_snow_slope_moon_deep） | 一个纯程序 2D 雪景 shader。它用距离场圆形光斑制造虚化月亮，用斜线 mask 加 simplex fbm 做雪坡，用五组 Worley/cellular 点状层生成不同尺度和速度的飘雪；最后把雪坡、光源和雪粒直接加成成冷蓝白色调… | [doc](../../../deep-generated/shaders/4dl3R4-Snowy.md) |
-
 本章学习目标：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 ## 本章技术分布
@@ -67,7 +60,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：初次深读 46，二次复查 38，二次审计候选 28
+- 整理质量：初次深读 46，二次复查 40，二次审计候选 28
 
 高频辅助技术：
 
@@ -1623,7 +1616,7 @@ Rorschach test 是一个镜像阈值噪声生成墨迹图案的 shader。它用 
 - 深读：[doc](../../../deep-generated/shaders/4ddXW4-Noise_3D_Fly_Through.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_3d_noise_flythrough_cc_by_nc_sa_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_3d_noise_flythrough_cc_by_nc_sa_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、纹理采样、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1775,7 +1768,7 @@ Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader�
 - 深读：[doc](../../../deep-generated/shaders/4dl3R4-Snowy.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_worley_snow_slope_moon_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_worley_snow_slope_moon_deep）
 - 技术标签：地形、山谷、沙漠与自然场景、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、色调映射、fBM_多层噪声、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

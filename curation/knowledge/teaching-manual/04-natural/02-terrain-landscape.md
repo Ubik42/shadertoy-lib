@@ -61,7 +61,7 @@
 | #751 [SH16B] valley flight / 山谷飞行 raymarch | 已深读，建议二次审计（reviewed_visual_and_code_valley_flight_motionblur） | 一个山谷飞行 raymarch。Buffer A 用纹理高度场和 Voronoi 云生成峡谷/天空，并把距离写入 alpha；Image pass 根据相机运动方向和深度做方向性 motion blur，形成贴地高速飞行的冲击感。 | [doc](../../../deep-generated/shaders/XldGR7-_SH16B_valley_flight.md) |
 | #779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Dry Rocky Gorge 是一个单 pass 的峡谷飞行 terrain shader。它用一条二维路径控制相机和峡谷中心线，把平面切成沿路径弯曲的峡谷，再叠加噪声、岩石纹理、bump、AO、软阴影、天空云层和雾。知识库中它适合作为… | [doc](../../../deep-generated/shaders/lslfRN-Dry_Rocky_Gorge.md) |
 | #810 Terrain Tubes / “高度场地形 + SDF 管道”的完整场景 shader | 已深读，建议二次审计（reviewed_visual_and_code_heightfield_tubes_terrain_deep） | Terrain Tubes 是一个“高度场地形 + SDF 管道”的完整场景 shader。它的核心不是某个孤立公式，而是一套自然场景工程方法：用便宜噪声生成大地形，用 SDF 插入可识别的大结构，用多级精度控制性能，再用材质 mask、… | [doc](../../../deep-generated/shaders/4sjXzG-Terrain_Tubes.md) |
-| #956 Haunted Forest / 2D 树剪影加程序大气的月夜森林 shader | 已深读，建议二次审计（reviewed_visual_and_code_2d_forest_moon_fog_deep） | 一个 2D 树剪影加程序大气的月夜森林 shader。它用手工组合的枝干函数绘制多层树木，用高次幂方向光画月亮和月晕，用噪声生成星星，用 60 层 fbm 透明累积生成云，再把远树、中树、前景树和移动雾按景深顺序合成。结果虽然没有真实 3… | [doc](../../../deep-generated/shaders/4dl3z7-Haunted_Forest.md) |
+| #920 Foggy Mountains 2 / 短代码雾山 raycast shader | 已深读，建议二次审计（reviewed_visual_and_code_foggy_mountains_noise_raycast_deep） | 一个短代码雾山 raycast shader。它用 2D 噪声纹理切片构造 3D noise，用多层噪声生成山体高度和云雾密度；相机沿山脊前进并贴合地形高度；raymarch 时同时寻找地形和累积云雾，最终按距离和雾量在地面、天空、云色之… | [doc](../../../deep-generated/shaders/Msf3zX-Foggy_Mountains_2.md) |
 
 本章学习目标：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
 
@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
 - 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
-- 整理质量：初次深读 34，二次复查 26，二次审计候选 32
+- 整理质量：初次深读 34，二次复查 27，二次审计候选 32
 
 高频辅助技术：
 
@@ -1295,7 +1295,7 @@ noise(vec3 x) 用 2D 纹理模拟 3D noise。它把 z 方向乘 64，取相邻�
 - 深读：[doc](../../../deep-generated/shaders/4dl3z7-Haunted_Forest.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_2d_forest_moon_fog_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_2d_forest_moon_fog_deep）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、fBM_多层噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

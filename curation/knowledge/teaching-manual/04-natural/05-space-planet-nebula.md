@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #916 Night's Backbone / 纯程序化银河生成样本 | 已深读，建议二次审计（reviewed_visual_and_code_galactic_backbone_kaliset） | 一个纯程序化银河生成样本。它把 Kaliset 折叠分形当作星点密度源，再用 fbm 和屏幕空间带状遮罩做星云尘埃，适合学习“分形细节 + 大尺度云带”的组合方式。 | [doc](../../../deep-generated/shaders/fdyfDm-Night_s_Backbone.md) |
 | #821 Kepler 256o / 解析球体行星渲染样本 | 已深读，建议二次审计（reviewed_visual_and_code_kepler_planet_cc0） | 一个解析球体行星渲染样本。它适合学习行星纹理合成、双恒星光照、背景星空、简单大气边缘和水面反射的组合方式。 | [doc](../../../deep-generated/shaders/XsjGRd-Kepler_256o.md) |
-| #831 Space Orb / 2D 风格化行星 renderer | 已深读，建议二次审计（reviewed_visual_and_code_stylized_space_orb） | 一个 2D 风格化行星 renderer。Buffer A 用球面坐标、domain-warped FBM、分层阈值和云影生成 toon planet；Image pass 做 blur glow、暗角、ACES 和噪声，得到发光太空球体。 | [doc](../../../deep-generated/shaders/4fsXDj-Space_Orb.md) |
 | #935 in space / 极坐标线场与行星地平线合成的太空图形 shader | 已深读，建议二次审计（reviewed_visual_and_code_polar_space_lines_planet_horizon_deep） | 一个极坐标线场与行星地平线合成的太空图形 shader。它在屏幕空间把坐标转成极坐标，用分区编号、fbm、fwidth 抗锯齿和多频 palette 生成弧形轨道线；再用视线方向构造行星地平线 glow，最后通过 ACES 风格调色把线场… | [doc](../../../deep-generated/shaders/sldGDf-in_space.md) |
 | #929 BlackHole / 朴素黑洞引力弯曲 shader | 已深读，建议二次审计（reviewed_visual_and_code_naive_gravity_bent_blackhole_deep） | 一个朴素黑洞引力弯曲 shader。它把每条屏幕射线当作粒子路径，固定步长积分位置，并用指向黑洞中心的 1/r 项不断改变射线方向；当路径穿过被压扁的 torus 吸积盘时，根据极坐标纹理和半径衰减累积金色光，进入黑洞球体后停止贡献。结果… | [doc](../../../deep-generated/shaders/XdjXDy-BlackHole.md) |
 | #853 Starship_reentry / 屏幕空间高速光轨 shader | 已深读，建议二次审计（reviewed_visual_and_code_screen_space_reentry_streaks_deep） | Starship_reentry 是一个屏幕空间高速光轨 shader。它没有真实飞船和大气，而是把屏幕坐标拉成斜向运动空间，再用 50 次循环叠加受 fbm 扰动的亮度奇异点，最后通过 tanh 压缩得到再入火光的白芯、橙色尾焰和烟雾拖… | [doc](../../../deep-generated/shaders/XX3fDH-Starship_reentry.md) |
@@ -71,15 +70,15 @@
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
-- 整理质量：初次深读 40，二次复查 33，二次审计候选 40
+- 整理质量：初次深读 40，二次复查 35，二次审计候选 40
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/渲染与材质/体积渲染 | 31 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 30 |
 | 技术实现/几何生成/SDF_Raymarching | 30 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 29 |
 | 技术实现/运行能力/依赖外部媒体 | 28 |
 | 技术实现/运行能力/可完整预览 | 26 |
 | 技术实现/音视频与输入/纹理采样 | 24 |
@@ -109,7 +108,7 @@
 
 ### Hash、随机、噪声与 fBM（6）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/程序信号/fBM_多层噪声、技术实现/渲染与材质/体积渲染。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/体积渲染。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -223,7 +222,7 @@ Buffer A 是核心，接近 1800 行。它声明自己是 Kerr-Newman 时空实�
 
 **对照阅读**
 
-#814 Orbital Flights / 太空、星云或天体视觉效果、#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#527 Cartoon Galaxy / 可调参数的体积卡通星系、#697 Type 2 Supernova / 太空、星云或天体视觉效果
+#814 Orbital Flights / 太空、星云或天体视觉效果、#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#527 Cartoon Galaxy / 可调参数的体积卡通星系、#831 Space Orb / 2D 风格化行星 renderer
 
 **边界与注意**
 
@@ -603,7 +602,7 @@ SpiralNoiseC 是主要噪声来源：它反复叠加旋转后的 sin/cos 波，�
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#113 Supernova remnant / 超新星残骸体积云渲染器、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#916 Night's Backbone / 纯程序化银河生成样本
+#697 Type 2 Supernova / 太空、星云或天体视觉效果、#113 Supernova remnant / 超新星残骸体积云渲染器、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#831 Space Orb / 2D 风格化行星 renderer
 
 **边界与注意**
 
@@ -865,7 +864,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#113 Supernova remnant / 超新星残骸体积云渲染器、#853 Starship_reentry / 屏幕空间高速光轨 shader
+#831 Space Orb / 2D 风格化行星 renderer、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#113 Supernova remnant / 超新星残骸体积云渲染器、#853 Starship_reentry / 屏幕空间高速光轨 shader
 
 **边界与注意**
 
@@ -903,7 +902,7 @@ Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#814 Orbital Flights / 太空、星云或天体视觉效果、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器、#831 Space Orb / 2D 风格化行星 renderer、#113 Supernova remnant / 超新星残骸体积云渲染器
+#814 Orbital Flights / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器、#113 Supernova remnant / 超新星残骸体积云渲染器
 
 **边界与注意**
 
@@ -917,8 +916,8 @@ Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属
 - 深读：[doc](../../../deep-generated/shaders/4fsXDj-Space_Orb.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_stylized_space_orb）
-- 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow、Blur_Gaussian_Bokeh
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_stylized_space_orb）
+- 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、纹理采样、抗锯齿、Bloom_Glow
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -941,7 +940,7 @@ Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#685 No Man's Starfield / 程序化星图飞行 shader、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#749 Protoplanet / 程序 crater 行星
+#697 Type 2 Supernova / 太空、星云或天体视觉效果、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#685 No Man's Starfield / 程序化星图飞行 shader、#749 Protoplanet / 程序 crater 行星
 
 **边界与注意**
 
@@ -1129,7 +1128,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 
 **对照阅读**
 
-#113 Supernova remnant / 超新星残骸体积云渲染器、#81 galaxy3 / 二维程序化旋涡星系、#916 Night's Backbone / 纯程序化银河生成样本、#685 No Man's Starfield / 程序化星图飞行 shader
+#831 Space Orb / 2D 风格化行星 renderer、#113 Supernova remnant / 超新星残骸体积云渲染器、#81 galaxy3 / 二维程序化旋涡星系、#916 Night's Backbone / 纯程序化银河生成样本
 
 **边界与注意**
 
@@ -1281,7 +1280,7 @@ galaxy spirals: ellipmod +Perlin 是一个程序化水体或海面效果。代�
 
 **对照阅读**
 
-#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#527 Cartoon Galaxy / 可调参数的体积卡通星系、#749 Protoplanet / 程序 crater 行星、#685 No Man's Starfield / 程序化星图飞行 shader
+#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#527 Cartoon Galaxy / 可调参数的体积卡通星系、#749 Protoplanet / 程序 crater 行星
 
 **边界与注意**
 
@@ -1357,7 +1356,7 @@ Image pass 加一个 Sound pass。Image 里有两套求交：球体用解析 shp
 
 **对照阅读**
 
-#199 Dusty nebula 4 / 体积星云 shader、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#373 Stars and galaxy / CC0 的程序星空与银河背景 shader、#113 Supernova remnant / 超新星残骸体积云渲染器
+#199 Dusty nebula 4 / 体积星云 shader、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#373 Stars and galaxy / CC0 的程序星空与银河背景 shader
 
 **边界与注意**
 
@@ -1675,7 +1674,7 @@ Starship_reentry 是一个屏幕空间高速光轨 shader。它没有真实飞�
 - 深读：[doc](../../../deep-generated/shaders/4ddSDS-Fur_Space_3.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：1 / 案例，优先级 82
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_repeated_fur_space_volume_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_repeated_fur_space_volume_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、SDF_Raymarching、体积渲染、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

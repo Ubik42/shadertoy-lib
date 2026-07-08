@@ -60,7 +60,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 4，核心 4，案例 2，进阶 2
 - 预览能力：完整可预览 17，视觉可预览 1
-- 整理质量：初次深读 18，二次复查 16，二次审计候选 7
+- 整理质量：初次深读 18，二次复查 17，二次审计候选 7
 
 高频辅助技术：
 
@@ -520,7 +520,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 - 深读：[doc](../../../deep-generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 教程，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_raymarch_texture_displacement_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_raymarch_texture_displacement_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、相机射线与解析几何求交、SDF_Raymarching、鼠标、纹理采样、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

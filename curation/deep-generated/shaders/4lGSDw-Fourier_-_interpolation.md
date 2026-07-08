@@ -55,6 +55,14 @@ Pass 结构如下：
 - 和 epicycle / Fourier drawing 类条目建立关联。
 - 可在前端加一张原始点、折线、插值线的对比说明。
 
+## 二次复查记录
+
+这条应作为“数学可视化：DFT 曲线插值”的基础案例。它把 `kPath[38]` 这组 2D 离散点当成周期信号，x 坐标和 y 坐标分别做 DFT：对每个频率 `k`，遍历 38 个点并投影到 `vec2(cos(an), sin(an))`，得到 `fcsX[k]` 和 `fcsY[k]` 两组复系数。学习时可以把它理解为“用一组正弦/余弦频率描述路径”。
+
+反变换部分在每个像素里重建 256 个路径采样点。对每个参数 `h`，循环 20 个频率项，把 x/y 系数分别 dot 回复指数，得到当前曲线点 `q`，再用 `sdSegmentSq(p,q,oq)` 画出连续线段。`ani` 控制重建进度，所以曲线会随时间逐渐被描出来。
+
+它的教学价值很高，但也要说明性能边界：每个像素都重新计算 DFT 和 256 段距离，完全是小数据教学写法；生产工具应预计算 Fourier 系数，再只做反变换或直接画 polyline。它适合和 epicycle 类 shader、字体/路径插值、线段 SDF 绘制放在一起讲，帮助学习者理解“数学变换如何变成可视曲线”。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4lGSDw-Fourier_-_interpolation.md`

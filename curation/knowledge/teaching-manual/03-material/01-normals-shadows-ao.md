@@ -65,7 +65,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 5，核心 4
 - 预览能力：完整可预览 14，视觉可预览 1
-- 整理质量：初次深读 15，二次复查 13，二次审计候选 11
+- 整理质量：初次深读 15，二次复查 14，二次审计候选 11
 
 高频辅助技术：
 
@@ -434,7 +434,7 @@ path tracing 示例可拆成随机数、采样方向、SDF 求交、显式光源
 - 深读：[doc](../../../deep-generated/shaders/4djSDy-Sphere_-_occlusion.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：2 / 教程，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_analytic_sphere_ambient_occlusion_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_analytic_sphere_ambient_occlusion_deep）
 - 技术标签：相机射线与解析几何求交、纹理、Cubemap、视频与外部媒体、解析几何求交、鼠标、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

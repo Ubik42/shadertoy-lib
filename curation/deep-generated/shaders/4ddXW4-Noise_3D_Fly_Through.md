@@ -93,3 +93,11 @@ d  = smax(d, -d2, TunnelSmoothFactor);
 - `noiseDist` 不是严格 SDF，raymarch 参数需要经验调节。
 - 没有真实体积散射，雾化主要是距离 fade。
 - 单 pass 128 步 raymarch 加 AO/shadow，性能成本高于普通 2D 噪声。
+
+## 二次复查记录
+
+这条应放在“3D 噪声作为隐式几何”的核心章节。`fbm(p)` 不是用来给表面上色，而是通过 `noiseDist(p) = (fbm(p)-NoiseIsoline)*NoiseScale` 变成一个可 march 的等值面信号；当噪声场接近 isoline 时，空间里就出现湿润的 blob 表面。学习者要把 noise 从 texture thinking 转成 field thinking。
+
+隧道来自另一层基础场：`path(z)` 给出中心线，`d2 = length(p.xy-path(p.z))-TunnelRadius` 给出弯曲圆柱；`smax(d, -d2, TunnelSmoothFactor)` 把噪声 blob 和 tunnel 空间平滑合并。这里的教学重点是布尔组合的语义：不是在噪声表面外面贴一个隧道，而是让 `map(p)` 同时描述“可飞行空间”和“有机边界”。
+
+渲染管线是完整 raymarch 教材：`castRay` 对非严格距离场使用 `MarchDumping` 保守推进，命中后中心差分求 normal，沿法线采样 AO，沿光线采样 soft shadow，再叠 Fresnel 和两层 specular。它适合和 2D noise、纯体积云、严格 SDF primitive 对照，帮助学习者理解 noise field 在几何、材质和飞行相机中的不同角色。

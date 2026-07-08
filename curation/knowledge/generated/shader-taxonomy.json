@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T06:00:37.173Z",
+  "generated_at": "2026-07-08T06:04:22.479Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -71,11 +71,11 @@
       "technique.geometry.sdf-raymarching": 731,
       "technique.geometry.two-d-sdf": 61,
       "technique.geometry.voxel-grid": 53,
-      "technique.media-input": 1254,
+      "technique.media-input": 1255,
       "technique.media-input.cubemap": 97,
       "technique.media-input.keyboard": 89,
       "technique.media-input.mic-webcam": 53,
-      "technique.media-input.mouse": 259,
+      "technique.media-input.mouse": 260,
       "technique.media-input.music-fft": 173,
       "technique.media-input.sound-pass": 43,
       "technique.media-input.texture-sampling": 484,
@@ -87,12 +87,12 @@
       "technique.postprocess.chromatic-rgb-shift": 59,
       "technique.postprocess.crt-glitch-scanline": 38,
       "technique.postprocess.tonemapping": 224,
-      "technique.procedural-signal": 1346,
+      "technique.procedural-signal": 1345,
       "technique.procedural-signal.domain-warp": 42,
       "technique.procedural-signal.fbm": 184,
       "technique.procedural-signal.fractal-folding": 182,
       "technique.procedural-signal.hash-random": 364,
-      "technique.procedural-signal.noise": 505,
+      "technique.procedural-signal.noise": 504,
       "technique.procedural-signal.voronoi-cellular": 69,
       "technique.rendering-material": 1552,
       "technique.rendering-material.normal-shadow-ao": 560,
@@ -73703,6 +73703,7 @@
       "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
+        "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
         "technique.postprocess.bloom-glow",
@@ -73711,7 +73712,6 @@
         "technique.procedural-signal.domain-warp",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
-        "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
@@ -73720,6 +73720,7 @@
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
         "技术实现/后处理/Bloom_Glow",
@@ -73728,7 +73729,6 @@
         "技术实现/程序信号/Domain Warping",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
@@ -73737,6 +73737,7 @@
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
+        "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
         "technique.postprocess.bloom-glow",
@@ -73745,7 +73746,6 @@
         "technique.procedural-signal.domain-warp",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
-        "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
@@ -73772,7 +73772,7 @@
           "fbm|多层噪声|octave",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
+          "mouse|iMouse|鼠标"
         ],
         "topics": [
           "shader-fundamentals",
@@ -73785,6 +73785,7 @@
           "multi-pass-feedback",
           "patterns-geometry",
           "space-energy",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -74915,6 +74916,7 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "texture-media",
           "visual-composition"
         ],
