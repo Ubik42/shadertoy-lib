@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码标注 CC BY-NC-SA 3.0。
 - 这是教学示例，功能集中在一个表情，不是完整表情库。
 - 适合 2D 图标/教程，不提供 3D 光照或真实材质。
+
+## 二次复查记录
+
+Smiley Tutorial 是“2D procedural illustration”最适合作为入门教学的样本之一。它没有 raymarch、没有纹理、没有复杂噪声，而是用局部坐标、smoothstep mask、范围 remap、alpha 混合和镜像，把一个干净的卡通表情拆成可读的语义部件。它适合放在 2D shaping/UI icon 章节，作为从函数画圆到可维护插画 shader 的桥。
+
+源码结构非常教学化：`Head` 负责脸部圆形、边缘阴影、rim 和高光；`Eye` 负责眼白、虹膜、瞳孔、反光和视线跟随；`Mouth` 根据 `smile` 改变嘴形和牙齿/舌头位置；`Brow` 根据表情调整眉毛角度和阴影；`Smiley` 用 `within` 把全局 uv 映射到各部件局部矩形，并用 alpha 把返回的 `vec4` 合成。每个部件都有提前的 bounding 判断，避免对不相关区域做复杂计算。
+
+交互层也值得讲：鼠标位置转成 `m` 后既影响视线，也通过 `uv -= m*sat(.23-d)` 让脸部整体产生轻微跟随偏移；未移动鼠标时，用 sin/cos 自动环视。`smile = sin(t*.5)*.5+.5` 不是只切换表情，而是连续驱动眉毛、瞳孔大小、嘴部曲率和高光抖动，这说明一个表情参数可以贯穿多个局部部件，形成统一情绪。
+
+复用上，它最适合作为 2D shader 组件化范式：把图形按语义函数拆开，每个函数返回颜色和 alpha，最后由主组合函数混合。它不适合直接当商业表情库，因为源码是 CC BY-NC-SA 3.0；但作为学习如何组织 2D procedural illustration，非常清楚。
+
+## 后续复查重点
+
+- 教学书中和 2D SDF glyph、UI HUD、logo shader 放在同一大章。
+- 可补“全局 uv -> 局部 rect -> 部件 alpha 合成”的流程图。
+- 前端标签建议补 procedural-2d-illustration、smoothstep-mask、noncommercial-license。

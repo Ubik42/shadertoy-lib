@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:33:14.597Z",
+  "generated_at": "2026-07-08T03:36:55.517Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -19914,7 +19914,9 @@
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
           "lighting-materials",
           "audio-sound",
           "texture-media",
@@ -19976,7 +19978,11 @@
           "topic:interaction-game-ui"
         ],
         "topics": [
-          "interaction-game-ui"
+          "lighting-materials",
+          "postprocessing",
+          "simulation-fluid",
+          "interaction-game-ui",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "blending",
@@ -20152,17 +20158,20 @@
           "tonemap|tonemap|ACES|gamma|色调映射",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
+          "topic:volumetric-clouds",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "volumetric-clouds",
           "lighting-materials",
           "postprocessing",
-          "space-energy"
+          "space-energy",
+          "optimization-code-golf"
         ],
         "shadertoy_tags": [
           "glow"
@@ -20222,6 +20231,7 @@
         "topics": [
           "shader-fundamentals",
           "postprocessing",
+          "patterns-geometry",
           "texture-media"
         ],
         "shadertoy_tags": [
@@ -20289,8 +20299,10 @@
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
           "lighting-materials",
-          "interaction-game-ui"
+          "interaction-game-ui",
+          "texture-media"
         ],
         "shadertoy_tags": [
           "2d",
@@ -20358,6 +20370,8 @@
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
+          "fractal-folding",
           "lighting-materials",
           "patterns-geometry",
           "visual-composition"
@@ -20425,6 +20439,7 @@
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "space-energy",
           "interaction-game-ui",
           "visual-composition"
         ],
@@ -20491,10 +20506,12 @@
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "water-terrain-nature",
           "lighting-materials",
+          "postprocessing",
           "patterns-geometry",
           "visual-composition"
         ],

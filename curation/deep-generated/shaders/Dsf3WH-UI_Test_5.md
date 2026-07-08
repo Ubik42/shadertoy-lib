@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 代码更像 UI 组件库草图，缺少数据绑定或真实交互状态。
 - 大量函数手写，复用时应拆成更清晰的模块。
 - 未在源码中看到明确许可声明，公开复用前需要回到原页面确认。
+
+## 二次复查记录
+
+UI Test 5 是“屏幕空间 HUD + raymarched 3D UI 元件”的组件库式样本。它不是游戏 UI 系统，也没有真实数据输入；价值在于把一整套科幻界面常见元素拆成纯 shader 函数：数字、分段字形、圆形仪表、点阵背景、箭头、侧边框、图表条、旋转环和中心 3D 组件。
+
+2D 部分的基础是 signed distance mask。宏 `B` 画矩形框，`Tri` 画三角箭头，`DF` 做径向重复；`seg0` 到 `seg9` 手写数字笔画，`drawFont` 通过 int 选择字形。`overlayUI` 把 `numberWithCIrcleUI`、`blockUI`、`smallCircleUI`、`rectUI`、`graphUI`、`staticUI`、`arrowUI`、`sideUI` 等函数按屏幕坐标叠加，最终用 `S(d,0.0)` 混成白线。它是典型“距离场组件拼装 HUD”的写法。
+
+3D 部分则把同样的 2D ring SDF 扩展成有厚度的 z 层。`GetDist` 把 `ring0` 到 `ring6` 放在不同 z 深度，每层用 `max(abs(p.z)-thickness, ringD)` 形成薄片；`RayMarch` 不追求硬表面命中，而是沿射线累计 `1.0 - smoothstep(0.0, glowVal, d)`，得到中心环组的灰白半透明 glow。镜头在 30 秒周期内从倾斜视角切到正面，也可以由鼠标控制。
+
+教学手册要把它拆成两个学习目标：一是 HUD primitive 的组织方式，二是 2D SDF 元件如何变成 3D 薄片和发光体。它没有数据绑定、布局系统、事件状态和可访问性，因此不等同于前端 UI 框架；但很适合做 shader HUD 视觉素材库的原型。源码未见明确许可证，公开复用需确认授权。
+
+## 后续复查重点
+
+- 教学书中和 Smiley Tutorial、Bezier neon、debug overlay 分在 2D/interface 技法下。
+- 可补一页“2D SDF HUD component -> z-thickened raymarch element”的对照。
+- 前端标签建议补 shader-hud、sdf-ui-components、raymarched-interface。

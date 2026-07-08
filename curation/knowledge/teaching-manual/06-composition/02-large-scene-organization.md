@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：初次深读 47，二次复查 29，二次审计候选 42
+- 整理质量：初次深读 47，二次复查 30，二次审计候选 42
 
 高频辅助技术：
 
@@ -1225,7 +1225,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#678 Piano / 用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景、#836 You Are Here / 程序化沙发静物场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
+#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#230 Abstract Terrain Objects / 抽象科幻地形装置 shader、#678 Piano / 用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景、#836 You Are Here / 程序化沙发静物场景
 
 **边界与注意**
 
@@ -1540,7 +1540,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 深读：[doc](../../../deep-generated/shaders/ttXGWH-Abstract_Terrain_Objects.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

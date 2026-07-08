@@ -36,3 +36,21 @@ Image pass 用 SDF 拼出完整场景。`Map` 中组合了球体、圆柱、线�
 - 源码标注 CC BY-NC-SA 3.0。
 - 模型是手调 SDF 结构，扩展到其他姿态或动画需要大量重新建模。
 - 声音合成和画面共享部分函数，移植时要注意 pass 之间的依赖。
+
+## 二次复查记录
+
+Robin 是这批里很适合放入“完整小场景”章节的例子：它不是单个 SDF 物体，而是角色建模、材质分区、环境光、柔边 sphere tracing、动画状态和 Sound pass 合成同时成立的作品。学习价值不只在知更鸟造型，而在于它展示了 Shadertoy 如何把视觉和声音做成一个有情绪的微型场景。
+
+图像侧的 `Map` 用 `Sphere`、`RoundBox`、`Cylinder`、`Segment` 和 `sMin` 组合身体、头、翅膀、尾巴、鸟嘴、眼睛、腿、脚趾与木桩。`animParts` 和 `body` 是全局动画状态：胸口鼓起、头部倾斜、点头、张嘴、跳跃和转身都在距离函数采样前修改局部坐标。它说明 SDF 角色动画往往不是骨骼动画，而是“局部坐标变换 + primitive 参数变化”。
+
+渲染侧最值得讲的是柔边命中。`Scene` 不是简单命中一次就返回，而是把随距离增大的 `SphereRadius(t)` 当成相机发出的采样球，记录最多 8 次 alpha 与距离栈；之后再逐个栈元素重新求法线、材质和光照。这是一种用 sphere tracing 做近似景深/柔边/抗锯齿的思路。`Colour` 根据部位距离混合羽毛、红胸、鸟嘴、眼睛、木桩和腿部颜色；`DoLighting` 加太阳光、cubemap 环境光、阴影和 specular。
+
+Sound pass 也有独立学习价值。`TweetVolume` 用 `NoiseSlope` 和高频正弦控制鸣叫包络，`Tweet` 按三种 phrase 生成不同音高运动和 warble，`mainSound` 再叠加 FBM 树叶风噪以及左右声道延迟的应答鸟叫。图像中的 `animParts.w` 也调用同类 `TweetVolume` 控制张嘴，因此声音和表演在节奏上是相互呼应的。
+
+复用时应把它当作 SDF 角色场景参考，而不是通用动物生成器。它的造型高度手调，改成其他鸟或其他姿态成本较高；源码是 CC BY-NC-SA 3.0，商业复用和再分发需要遵守非商业与相同方式共享条款。
+
+## 后续复查重点
+
+- 教学书中放入“procedural character scene”章节，和纯几何 SDF、纯 Sound pass 分开讲。
+- 可补“动画状态如何同时驱动 SDF 造型和声音包络”的示意。
+- 前端标签建议补 sdf-character、sound-pass-scene、soft-sphere-tracing、noncommercial-license。

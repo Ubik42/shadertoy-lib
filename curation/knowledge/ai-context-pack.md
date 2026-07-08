@@ -39,23 +39,23 @@ npm run taxonomy:build
 
 ## Available Topics
 
-- `shader-fundamentals` (615): Shader 基础与坐标系统
+- `shader-fundamentals` (617): Shader 基础与坐标系统
 - `raymarching-sdf` (768): Raymarching / SDF
-- `procedural-noise` (541): Procedural Noise / fBM
-- `fractal-folding` (189): Fractal / Folding
-- `volumetric-clouds` (410): Volumetric / Clouds / Atmosphere
+- `procedural-noise` (544): Procedural Noise / fBM
+- `fractal-folding` (190): Fractal / Folding
+- `volumetric-clouds` (411): Volumetric / Clouds / Atmosphere
 - `water-terrain-nature` (262): Water / Terrain / Nature
-- `lighting-materials` (751): Lighting / Materials
+- `lighting-materials` (752): Lighting / Materials
 - `path-tracing` (108): Path Tracing / Ray Tracing
-- `postprocessing` (417): Postprocess / Image Filter
+- `postprocessing` (419): Postprocess / Image Filter
 - `multi-pass-feedback` (338): Multi-pass / Feedback
-- `simulation-fluid` (215): Simulation / Fluid State
-- `patterns-geometry` (422): Patterns / Geometry / Tiling
-- `space-energy` (341): Space / Fire / Energy
+- `simulation-fluid` (216): Simulation / Fluid State
+- `patterns-geometry` (423): Patterns / Geometry / Tiling
+- `space-energy` (342): Space / Fire / Energy
 - `audio-sound` (222): Audio / Sound
 - `interaction-game-ui` (373): Interaction / Game / UI
-- `texture-media` (766): Texture / Media Sampling
-- `optimization-code-golf` (140): Optimization / Code Golf
-- `visual-composition` (675): Visual Composition / Style
+- `texture-media` (767): Texture / Media Sampling
+- `optimization-code-golf` (141): Optimization / Code Golf
+- `visual-composition` (676): Visual Composition / Style
 
 Indexed shader count: 1000

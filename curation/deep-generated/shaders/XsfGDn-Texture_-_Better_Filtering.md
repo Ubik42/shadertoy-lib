@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码标注 MIT。
 - 改进的是视觉平滑度，不是完整 bicubic 或各向异性过滤。
 - 对高频纹理可能变软，不能无脑替代所有采样。
+
+## 二次复查记录
+
+Texture - Better Filtering 是非常适合作为“纹理采样基础”章节的小而准的技术样本。它解决的问题不是 mipmap、各向异性或高质量重建，而是在放大低分辨率纹理时，用一次硬件 bilinear fetch 获得比默认线性权重更柔和的过渡。它的学习价值在于让用户看到：采样坐标在 texel 内的 fractional 部分也可以被设计。
+
+`textureNice` 的流程很短。先用 `textureSize(sam,0).x` 把 uv 映射到 texel 坐标，并加 `0.5` 对齐 texel center；`iuv=floor(uv)` 保留整数 texel，`fuv=fract(uv)` 得到 texel 内部位置；然后用 `fuv*fuv*(3.0-2.0*fuv)` 把线性权重变成三次 smoothstep 权重；最后再转回归一化 uv，交给硬件 `texture` 做一次 bilinear。因为硬件仍然只采一次，所以成本极低。
+
+关键直觉是：普通 bilinear 在 texel 之间按直线过渡，导数在 texel 中心和边界会显得突兀；smoothstep 在 0 和 1 两端导数为 0，因此放大时块感更弱。主函数用 `sin(PI*p.x + 0.7*iTime)` 做移动分界线，一侧是默认采样，一侧是 `textureNice`，这比单独展示最终图更能说明算法收益。
+
+复用边界也要明确：它适合 magnification 场景、低成本像素艺术柔化、远不够预算做 bicubic 的实时 shader；它不能替代 mipmap minification、不能解决斜视角纹理走样，也可能让高频图案变软。源码是 MIT，保留版权声明后可以作为工程工具函数。
+
+## 后续复查重点
+
+- 教学书中放在 texture sampling 章节，和 nearest、bilinear、bicubic、mipmap 对照。
+- 可补“texel fractional coordinate remapping”的一维曲线图。
+- 前端标签建议补 texture-filtering、single-fetch-smoothing、mit-reference。

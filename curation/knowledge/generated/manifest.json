@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 615
+        "count": 617
       },
       {
         "id": "raymarching-sdf",
@@ -427,17 +427,17 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 541
+        "count": 544
       },
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 189
+        "count": 190
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 410
+        "count": 411
       },
       {
         "id": "water-terrain-nature",
@@ -447,7 +447,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 751
+        "count": 752
       },
       {
         "id": "path-tracing",
@@ -457,7 +457,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 417
+        "count": 419
       },
       {
         "id": "multi-pass-feedback",
@@ -467,17 +467,17 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 215
+        "count": 216
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 422
+        "count": 423
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 341
+        "count": 342
       },
       {
         "id": "audio-sound",
@@ -492,17 +492,17 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 766
+        "count": 767
       },
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 140
+        "count": 141
       },
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 675
+        "count": 676
       }
     ],
     "pass_types": [

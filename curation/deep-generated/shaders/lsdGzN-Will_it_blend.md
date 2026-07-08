@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 这是教学/比较型 shader，画面本身不是最终作品。
 - CIE Lch 转换代码较长，移植到性能敏感 shader 时要考虑成本。
 - 自定义混合是经验修正，不等同于严格感知一致的色彩模型。
+
+## 二次复查记录
+
+Will it blend 应归入“颜色空间与渐变质量”章节。它不是为了做一个漂亮场景，而是把 RGB lerp、HSV blending、CIE Lch blending 和作者自定义的 improved RGB blending 放到同屏对比。对 shader 学习很重要的一点是：颜色插值不是无关紧要的后处理细节，错误的空间会让高饱和颜色中途变灰、变脏或亮度跳变。
+
+源码前半部分是颜色工具库。Lch 路径先用矩阵把 RGB 转 XYZ，再经 Lab 得到 Lch，用 `lerpAng` 处理 hue 环绕；HSV 路径用 Sam Hocevar/IQ 风格的 `rgb2hsv/hsv2rgb`，同样要处理 hue 的圆周插值。`iLerp` 则是折中方案：先 `mix(a,b,x)` 得到 RGB 中点，再比较当前饱和度与两端饱和度插值的差 `sd`，沿远离 RGB 灰轴的方向 `dir` 做位移，尽量避免中间掉饱和。
+
+画面设计也很有教学性。左侧 3D 圆柱/切片对象用 Lch 和 HSV 生成空间色彩，右侧四条竖向矩形分别显示 RGB、HSV、Lch 和 improved RGB；鼠标会改变两端色相、饱和度和亮度，因此用户能直接看到算法在不同端点组合下的弱点。作者注释还给出大致指令成本：RGB 最便宜，HSV 中等，Lch 最贵，自定义方法在质量和成本之间折中。
+
+教学手册应强调它的复用单位不是整幅画，而是“颜色混合策略选择”。做 UI 渐变、粒子色带、热力图、材质 ramp、调色器时，可以按需求选择 RGB、HSV、Lch 或便宜的饱和度补偿。源码注释引用了 improved color blending 思路和色彩空间资料，但头部没有明确开源许可证，公开复用前要回到原页面确认授权。
+
+## 后续复查重点
+
+- 教学书中建立“什么时候 RGB lerp 足够，什么时候要 HSV/Lch”的决策表。
+- 可和 palette/ramp、tone mapping、gradient UI 条目交叉引用。
+- 前端标签建议补 color-space-blending、lch-hsv-rgb、technical-comparison。

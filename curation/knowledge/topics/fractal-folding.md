@@ -1,7 +1,7 @@
 # Fractal / Folding
 
 - Topic ID: `fractal-folding`
-- Indexed shaders: 189
+- Indexed shaders: 190
 - Query: `npm run knowledge:query -- --topic=fractal-folding --limit=12`
 
 ## Learning Use
@@ -61,8 +61,8 @@ Mandelbulb、Julia、Menger、Apollonian、IFS、空间折叠和迭代构型。
 | Circuits | 短小的 2D 分形线路 shader | `XlX3Rj` | Kali | 264 | [doc](../../deep-generated/shaders/XlX3Rj-Circuits.md) | 一个短小的 2D 分形线路 shader。它用反复的 abs/inversion 迭代生成细线网络和圆形节点，再把图案投影到弯曲视角中，并通过多重采样、纹理配色和音频响应做出电路板式发光纹样。 |
 | Undulating Urchin | 彩色极坐标管束 shader | `332XWd` | ChunderFPV | 264 | [doc](../../deep-generated/shaders/332XWd-Undulating_Urchin.md) | 一个彩色极坐标管束 shader。它把空间转成角度和半径，按半径层生成随时间波动和旋转的细管，再用 raymarch 与彩虹相位着色渲染成发光、旋转、像海胆一样的有机刺球。 |
 | Apollonian | 经典 Apollonian/Kleinian 分形 rayma... | `4ds3zn` | iq | 263 | [doc](../../deep-generated/shaders/4ds3zn-Apollonian.md) | 一个经典 Apollonian/Kleinian 分形 raymarch shader。它通过重复空间折叠和球反演生成无限多孔结构，用 orbit trap 控制金色材质和遮蔽，再用高步数距离估计和简单光照渲染出金属蜂窝般的分形空间。 |
+| Spiraled Layers | 用 SDF 生成卷曲层片阵列的 raymarch shader | `Ns3XWf` | Tater | 250 | [doc](../../deep-generated/shaders/Ns3XWf-Spiraled_Layers.md) | 一个用 SDF 生成卷曲层片阵列的 raymarch shader。它把二维螺旋截面扩展成带厚度的 3D 卷层，通过坐标限制和重复铺满平台，再用柔和光照与 pastel 配色形成纸卷/螺旋地貌般的场景。 |
 | Flux Core | CC0 的科幻能量核心 raymarch shader | `ltlSWf` | otaviogood | 243 | [doc](../../deep-generated/shaders/ltlSWf-Flux_Core.md) | 一个 CC0 的科幻能量核心 raymarch shader。它通过螺旋空间重映射、网格切片、三轴圆柱挖空、旋转 torus 和中心 glow 生成复杂机械结构，再用 AO、阴影、锈蚀噪声和多色补光渲染成高速穿越的能源隧道。 |
 | Simplicity | 极简分形场 shader | `lslGWr` | JoshP | 240 | [doc](../../deep-generated/shaders/lslGWr-Simplicity.md) | 一个极简分形场 shader。它用 abs 折叠和球面反演迭代 3D 点，再根据连续迭代半径变化的稳定程度累积亮度，最终把场值映射成金白到深蓝的电浆云雾。 |
 | Path traced GI | 多 buffer path traced GI 实验 | `Wt3XRX` | loicvdb | 237 | [doc](../../deep-generated/shaders/Wt3XRX-Path_traced_GI.md) | 一个多 buffer path traced GI 实验。它把命中位置、间接光重投影、直接光/体积雾合成和最终 DOF/bloom 分成不同 pass，只对 GI 部分做历史累积，以避免整个画面被时域混合拖糊。它适合学习“世界空间 hit reprojection”和“把 noisy GI 与... |
 | Sea Creature | 递归 SDF 海洋生物 shader | `csB3zy` | iq | 237 | [doc](../../deep-generated/shaders/csB3zy-Sea_Creature.md) | 一个递归 SDF 海洋生物 shader。它通过重复旋转、镜像、缩放和 smooth min 生成触手/鞭毛状有机体，并在包围球内做半透明体积累积、AO 与次表面散射，得到柔软的红白浮游生物画面。 |
-| Protophore | 摄影棚布光的反射分形物体 | `XljGDz` | otaviogood | 236 | [doc](../../deep-generated/shaders/XljGDz-Protophore.md) | 一个摄影棚布光的反射分形物体。shader 用球形折叠距离场生成多层嵌套外壳，再用程序化 softbox、侧向彩色灯和一次反射 raymarch 把它渲染成黑白高光强烈的概念产品模型。 |

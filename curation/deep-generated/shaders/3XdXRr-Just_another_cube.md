@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码标注 CC0。
 - 代码高度压缩，可读性不如教学版本。
 - 场景只有一个主体，复用时需要重新组织相机、材质和背景。
+
+## 二次复查记录
+
+Just another cube 是“短代码 SDF 完整渲染”的好样本。它看起来只是一个发光圆角立方体，但短短一段里包含空间旋转、Lp norm 超椭球、表面细节、raymarch、差分法线、反射、Fresnel/rim、环境色和体积 glow。教学时不应只按“cube”主题归档，而要把它放在 compact raymarcher / glow tracer 里拆解。
+
+核心 `D(vec3 p)` 先用同一个 2D 旋转矩阵作用到 `p.xy` 与 `p.xz`，让简单形体获得旋转动画。`pow(dot(p*=p*p*p,p), .125)-.5` 是高尔夫写法的 L8 norm：约等于 `(x^8+y^8+z^8)^(1/8)-0.5`，因此形体介于球和盒之间，形成圆角立方体。`pow(1.+S.x*S.y*S.z,8.)/1e5` 只是很小的正弦扰动，用来打破完全光滑的表面反射。
+
+`G` 是视觉亮点：它在距离函数里持续取射线接近发光壳层的最小值，最后输出 `sqrt(O+B/G)`。也就是说，即使射线没有真正命中表面，只要路过物体附近，就会得到蓝色 glow。这个做法比完整体积散射便宜很多，适合小型 neon SDF demo，但它是经验式距离累积，不是物理体积光。
+
+命中后，代码用三轴中心差分求法线，反射向量若朝上就采样程序天空/亮斑，朝下则采样暗蓝 floor 衰减，再加 `pow(1.+O.y,5.)` 的 rim。源码是 CC0，适合作为可改写模板；但因为变量名和表达式都为 code golf 压缩，教学版最好先展开成可读函数。
+
+## 后续复查重点
+
+- 教学书中和 glow tracer、superquadric SDF、compact shader 三类交叉引用。
+- 可补“Lp norm 从球到盒”的形状示意。
+- 前端标签建议补 superquadric-cube、compact-raymarcher、distance-glow、cc0-template。

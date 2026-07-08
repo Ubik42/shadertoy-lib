@@ -36,3 +36,21 @@ deep_status: reviewed_visual_and_code
 - 注释说明灵感来自 Beeple/Mike Winkelmann 图像，公开使用时注意风格来源和素材边界。
 - 代码较长且全局状态较多，直接改造需要先拆分场景、材质、后期。
 - 反射 pass 是效果优先的近似，不是物理精确光线追踪。
+
+## 二次复查记录
+
+Abstract Terrain Objects 是“程序地形 + 重复抽象装置 + 选择性反射 pass”的完整场景样本。它不是单纯地形 shader，也不是单个金属物体 demo，而是把 camera path、terrain height、对象重复、材质 ID、阴影/AO、bump、天空和二次反射组织到一个 Beeple 式科幻地景里。教学时应放在 scene composition / terrain with objects，而不只是 SDF primitive。
+
+地形由 `h/hLow/surfaceFunc` 生成。`h` 叠加 triangle noise 层，`surfaceFunc` 把高度转成地表距离并额外挖出 trench；`surfaceFuncCam` 用更平滑的低频高度驱动相机高度，避免镜头跟随高频地形抖动。`path(z)` 同步偏移相机、look-at、灯光和 `map` 里的世界坐标，让镜头沿弯曲路线前进时，地形和对象始终在同一条路径空间里。
+
+对象部分的关键是 `objects(p)`。空间先按 `sc=vec3(16,4,4)` 在 z 方向重复，取 cell center 的地形高度 `surfaceFunc(ip)`，把金属装置放到地面附近；`distT` 定义大半径截面的 diamond/square-like toroidal axis，`distP` 定义小半径倒角方形截面，组合后形成类似倒角方环/抽象 torus 的 chrome 装置。`map` 同时保存 terrain/object 两个距离到 `objID`，后续通过 `svObjID` 判断材质和是否需要反射。
+
+反射是这条最值得学习的工程取舍。第一 pass 做完整 trace、法线、bump、soft shadow 和 AO；如果命中 chrome 对象或对象/地形边界附近，再沿 `reflect(rd,sn)` 做较低精度 `traceRef`，得到反射颜色；若没有开启 `THIRD_PASS`，第三次反射用 sky 近似。这样能在金属装置上得到明显环境反射，同时避免对全场都做多弹光追。地形 bump 只在 `svObjID==0` 时启用，金属保持光滑。
+
+复用时应先拆模块：terrain height、object repetition、material/object ID、first pass lighting、reflection pass、sky/postprocess。注释明确说明灵感来自 Beeple/Mike Winkelmann 图像，教学书里可以作为“风格参考如何转成程序场景结构”的案例，但公开作品需要注意风格来源和授权边界。
+
+## 后续复查重点
+
+- 教学书中和 Seascape/Terrain heightfield、chrome object、selective reflection pass 交叉引用。
+- 可补“保存 objID 后如何驱动材质与反射分支”的流程图。
+- 前端标签建议补 terrain-scene-composition、repeated-chrome-objects、selective-reflection-pass。

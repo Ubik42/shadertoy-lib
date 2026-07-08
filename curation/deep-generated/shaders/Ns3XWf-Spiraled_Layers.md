@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 形体依赖 raymarch，直接转成传统 mesh 需要重新建模。
 - 当前说明没有完整拆解每个参数的语义，后续可单独补一篇 spiral SDF 文档。
 - 画面偏抽象地貌/装置，不是物理真实材料模拟。
+
+## 二次复查记录
+
+Spiraled Layers 是“参数螺旋截面 + 坐标限制重复 + SDF 厚度扩展”的抽象几何样本。它看起来像一排卷纸或层状地貌，但机制不是 mesh 复制，而是在 `map` 里把二维截面反复折叠到局部单元，再用 `ext` 给截面加宽度和高度，最后 raymarch 出完整空间厚度。教学时应放在 procedural SDF modeling 的“可展开曲线/卷曲结构”小节。
+
+`spiral(vec2 p, float t, float m, float scale, float size, float expand)` 是核心。它先根据时间 `t` 平移和旋转局部坐标，然后转成极坐标 `(theta, radius)`；`p.y += theta*scale*0.5` 把半径和角度耦合成阿基米德式卷曲；`lim(p.y,m,0,floor(t))` 把多圈层片限制到当前展开范围。后面又计算正在移动的外圈段和未卷起的直线段，让“卷起来”和“还在展开”的部分能共存。
+
+`map` 里有三组 spiral，分别错开 `ltime/3`，形成交错的层片节奏。`idlim/idlim2/lim/lim2` 不只重复坐标，还保留重复单元 id，用来让不同 z lane 和 y stack 的时间相位不同；`diplane` 结合全局 `rdg` 做重复边界的 artifact removal，这是这类重复 SDF 场景里很实际的处理。`d.y` 保存未交界版本的距离，后面 AO 和 shadow 会用它减少边界错误。
+
+渲染层比较朴素，但适合教学：200 步 raymarch、中心差分法线、单方向阴影、两次 AO 采样、法线调色和 pastel 背景。它的亮点不是材质，而是参数化几何本身。源码头部没有明确许可证，公开复用前需要确认；作为学习资料可重点拆 `spiral` 和重复限制函数。
+
+## 后续复查重点
+
+- 教学书中补一个 spiral SDF 参数表：size、scale、m、expand、ltime、lane width。
+- 和 polar modeling、repetition/id、artifact removal 三个知识点交叉引用。
+- 前端标签建议补 spiral-sdf、repetition-with-id、abstract-layered-geometry。

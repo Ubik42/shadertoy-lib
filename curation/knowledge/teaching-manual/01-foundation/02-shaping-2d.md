@@ -38,7 +38,7 @@
 | #78 2d signed distance functions / 2D SDF 教程型 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 2D SDF 教程型 shader。它集中展示基本 2D 距离函数、布尔组合、圆角/平滑合并、填充/边框 mask、环境遮蔽和 cone-marched 软阴影，适合作为构建 2D shader UI、图标和小游戏光照的基础参考。 | [doc](../../../deep-generated/shaders/4dfXDn-2d_signed_distance_functions.md) |
 | #511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现 | 已深读，可直接学习（reviewed_visual_and_code） | 一个二次 Bezier SDF 的教学实现。它完整展示了如何通过三次方程求最近点，并补上曲线两侧符号、控制点和等距线可视化。 | [doc](../../../deep-generated/shaders/ltXSDB-Bezier_-_Signed_Distance.md) |
 | #560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个解析抗锯齿程序化网格教学 shader。它通过射线微分估计每个像素覆盖的纹理空间范围，再对格线做 box filter 积分，和朴素 fract + step 网格进行左右对比。 | [doc](../../../deep-generated/shaders/XtBfzz-Filtered_grid_box_2D_.md) |
-| #227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 2D 卡通笑脸绘制教程 shader。它把头、眼睛、眉毛、嘴和腮红拆成独立函数，用局部坐标、smoothstep mask、渐变和镜像组合出干净的表情图标，并保留鼠标驱动的简单互动。 | [doc](../../../deep-generated/shaders/lsXcWn-Smiley_Tutorial.md) |
+| #227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 2D 卡通笑脸绘制教程 shader。它把头、眼睛、眉毛、嘴和腮红拆成独立函数，用局部坐标、smoothstep mask、渐变和镜像组合出干净的表情图标，并保留鼠标驱动的简单互动。 | [doc](../../../deep-generated/shaders/lsXcWn-Smiley_Tutorial.md) |
 | #844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader | 已深读，可直接学习（reviewed_visual_and_code_fourier_interpolation_mit） | 一个很适合作教学的 DFT 曲线插值 shader。它把离散点路径拆成 Fourier 系数，再在片元里重建连续曲线，显示“有限点集如何变成平滑周期曲线”。 | [doc](../../../deep-generated/shaders/4lGSDw-Fourier_-_interpolation.md) |
 | #173 Hexagons - distance / 二维六边形距离函数演示 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个二维六边形距离函数演示。它把屏幕坐标映射到斜六边形网格，一次返回 cell id、边界距离和中心距离，再用这些距离画出蜂窝边、同心纹和噪声驱动的红色区域。 | [doc](../../../deep-generated/shaders/Xd2GR3-Hexagons_-_distance.md) |
 | #730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例 | 已深读，可直接学习（reviewed_visual_and_code_glorious_line_sdf_cc0_deep） | 一个面向实用绘制的 2D SDF 线段库示例。它用 LineDistField 将任意端点线段转换到局部坐标，统一处理线宽、长度、圆角端点和虚线切分，再通过导数 dFdy 把距离场转成抗锯齿覆盖率。包装函数分别提供像素单位线、UV 单位线… | [doc](../../../deep-generated/shaders/4tc3DX-Glorious_Line_Algorithm.md) |
@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 13，二次审计候选 15
+- 整理质量：初次深读 58，二次复查 14，二次审计候选 15
 
 高频辅助技术：
 
@@ -337,7 +337,7 @@
 - 深读：[doc](../../../deep-generated/shaders/lsXcWn-Smiley_Tutorial.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、鼠标、法线_阴影_AO、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -361,7 +361,7 @@
 
 **对照阅读**
 
-#385 Shiny Circle / 低复杂度的 2D 发光圆环、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#329 Supah frosted glass / 极简 frosted glass 遮罩实验、#487 Jeweled Vortex / 以复平面/极坐标幂变换为核心的 2D 数学漩涡
+#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#341 Overly satisfying / 极坐标同心弧动画 shader、#173 Hexagons - distance / 二维六边形距离函数演示、#385 Shiny Circle / 低复杂度的 2D 发光圆环
 
 **边界与注意**
 
@@ -1459,7 +1459,7 @@ Truchet tile 不必只画弧线；用 SDF box/切口组合也能产生很强的�
 
 **对照阅读**
 
-#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#442 Ring Twister / 完全 2D 的扭转环带 shader、#478 ice and fire / 抖动三角晶格着色器
+#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#442 Ring Twister / 完全 2D 的扭转环带 shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader
 
 **边界与注意**
 
@@ -1497,7 +1497,7 @@ exp(log(r)/e) 比直接 pow(r,1/e) 更便于在极端指数下控制。；ceil(r
 
 **对照阅读**
 
-#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#341 Overly satisfying / 极坐标同心弧动画 shader、#442 Ring Twister / 完全 2D 的扭转环带 shader、#173 Hexagons - distance / 二维六边形距离函数演示
+#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#341 Overly satisfying / 极坐标同心弧动画 shader、#442 Ring Twister / 完全 2D 的扭转环带 shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader
 
 **边界与注意**
 

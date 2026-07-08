@@ -35,7 +35,7 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #226 Texture - Better Filtering / 单次纹理采样的改进滤波演示 | 已深读，可直接学习（reviewed_visual_and_code） | 一个单次纹理采样的改进滤波演示。它在采样前重映射 texel 内部的小数坐标，让普通双线性采样获得更平滑的过渡，并用左右分屏展示与默认纹理过滤的差异。 | [doc](../../../deep-generated/shaders/XsfGDn-Texture_-_Better_Filtering.md) |
+| #226 Texture - Better Filtering / 单次纹理采样的改进滤波演示 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个单次纹理采样的改进滤波演示。它在采样前重映射 texel 内部的小数坐标，让普通双线性采样获得更平滑的过渡，并用左右分屏展示与默认纹理过滤的差异。 | [doc](../../../deep-generated/shaders/XsfGDn-Texture_-_Better_Filtering.md) |
 | #502 Texture Repetition V / iq 的纹理去重复示例 | 已深读，可直接学习（reviewed_visual_and_code） | 一个 iq 的纹理去重复示例。它用低频随机纹理选择两个主纹理 offset，并在两者之间平滑混合，同时保留显式梯度以维持 mipmap。 | [doc](../../../deep-generated/shaders/Xtl3zf-Texture_Repetition_V.md) |
 | #578 Fractal Texturing / 多尺度纹理采样教学 shader | 已深读，可直接学习（reviewed_visual_and_code_tutorial） | 一个多尺度纹理采样教学 shader。它根据像素深度在三个指数尺度上采样同一纹理，并用 LOD 小数部分平滑混合，从而让自然纹理在远近尺度上保持相对一致的细节密度。 | [doc](../../../deep-generated/shaders/mds3R4-Fractal_Texturing.md) |
 | #989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数 | 已深读，可直接学习（reviewed_visual_and_code_voronoi_texture_notile_deep） | 一个用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数。它对当前 UV 附近 3x3 cell 生成随机点和随机纹理偏移，按距离权重混合多次 textureGrad 采样，并通过对比度保持归一化减少平均采样带来的发灰问题。它… | [doc](../../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
@@ -60,7 +60,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 4，核心 4，案例 2，进阶 2
 - 预览能力：完整可预览 17，视觉可预览 1
-- 整理质量：初次深读 18，二次复查 5，二次审计候选 5
+- 整理质量：初次深读 18，二次复查 6，二次审计候选 5
 
 高频辅助技术：
 
@@ -142,7 +142,7 @@
 - 深读：[doc](../../../deep-generated/shaders/XsfGDn-Texture_-_Better_Filtering.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：2 / 教程，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、纹理采样、Blur_Gaussian_Bokeh、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -166,7 +166,7 @@ textureNice 是核心：它先根据纹理尺寸把 uv 转到 texel 空间，拆
 
 **对照阅读**
 
-#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#578 Fractal Texturing / 多尺度纹理采样教学 shader、#504 Load Custom Textures / 自定义纹理加载示例和地球渲染 demo、#502 Texture Repetition V / iq 的纹理去重复示例
+#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#578 Fractal Texturing / 多尺度纹理采样教学 shader、#502 Texture Repetition V / iq 的纹理去重复示例、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数
 
 **边界与注意**
 
@@ -204,7 +204,7 @@ textureNice 是核心：它先根据纹理尺寸把 uv 转到 texel 空间，拆
 
 **对照阅读**
 
-#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader
+#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
 
 **边界与注意**
 
@@ -810,7 +810,7 @@ GetDistanceScene 定义了若干 box/墙面/路面组成的简单距离场，并
 
 **对照阅读**
 
-#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
+#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
 
 **边界与注意**
 

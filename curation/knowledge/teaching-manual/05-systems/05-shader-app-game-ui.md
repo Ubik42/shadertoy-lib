@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 29，二次审计候选 40
+- 整理质量：初次深读 59，二次复查 30，二次审计候选 40
 
 高频辅助技术：
 
@@ -1129,7 +1129,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 - 深读：[doc](../../../deep-generated/shaders/Dsf3WH-UI_Test_5.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 参考，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、SDF 基元、布尔组合与 Raymarching、曲线_线段距离、SDF_Raymarching、鼠标、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1153,7 +1153,7 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 
 **对照阅读**
 
-#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#723 Procedural Swords / 完整的像素剑生成管线、#291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
+#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#723 Procedural Swords / 完整的像素剑生成管线、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...
 
 **边界与注意**
 

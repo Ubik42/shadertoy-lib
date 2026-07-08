@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 29，二次审计候选 45
+- 整理质量：初次深读 91，二次复查 32，二次审计候选 46
 
 高频辅助技术：
 
@@ -1944,7 +1944,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 - 深读：[doc](../../../deep-generated/shaders/4tl3RM-Robin_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、Sound Pass 合成声音、纹理采样、抗锯齿、法线_阴影_AO
 - Pass/Input：pass image 1，sound 1；input cubemap 2，texture 2；预览 完整可预览
 
@@ -1968,7 +1968,7 @@ Image pass 用 SDF 拼出完整场景。Map 中组合了球体、圆柱、线段
 
 **对照阅读**
 
-#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...
+#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#88 Abstract Corridor / 抽象破碎隧道 raymarch
 
 **边界与注意**
 
@@ -2927,7 +2927,7 @@ Raymarch 重复 hex 网格时要同时检查错位候选 cell，否则容易跨 
 - 深读：[doc](../../../deep-generated/shaders/Ns3XWf-Spiraled_Layers.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、解析几何求交、SDF_Raymarching、鼠标、法线_阴影_AO、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2951,7 +2951,7 @@ spiral(p, t, m, scale, size, expand) 是核心形状函数：它在二维截面�
 
 **对照阅读**
 
-#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#639 Bacterium / 显微镜风格 SDF 细菌场景、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader
+#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader
 
 **边界与注意**
 
@@ -3305,7 +3305,7 @@ spiralUV2 是几何入口。它使用阿基米德螺旋关系，把点 p.xz 转�
 - 深读：[doc](../../../deep-generated/shaders/3XdXRr-Just_another_cube.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 核心，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、Bloom_Glow、色调映射、法线_阴影_AO、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3329,7 +3329,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#803 The road to Hell / 周期 tube/hole 布尔隧道 shader、#507 Structures / 极简 SDF 结构实验、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader
+#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#507 Structures / 极简 SDF 结构实验、#351 Dual 3D Truchet Tiles / 高密度 3D Truchet 管道迷宫、#803 The road to Hell / 周期 tube/hole 布尔隧道 shader
 
 **边界与注意**
 
