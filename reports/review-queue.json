@@ -5,221 +5,35 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 300,
+    "queued_count": 297,
     "p0": 0,
-    "p1": 48,
+    "p1": 45,
     "p2": 252,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 9,
-    "needs_quality_audit": 300
+    "quality_audited": 12,
+    "needs_quality_audit": 297
   },
   "counts_by_category": {
-    "complex-technique": 203,
-    "top-200-audit": 193,
-    "multi-pass-feedback": 143,
-    "preview-capability-gap": 103,
-    "media-runtime-audit": 97,
-    "interaction-audit": 57,
-    "missing-media": 57,
+    "complex-technique": 202,
+    "top-200-audit": 191,
+    "multi-pass-feedback": 140,
+    "preview-capability-gap": 100,
+    "media-runtime-audit": 94,
+    "interaction-audit": 55,
+    "missing-media": 54,
     "preview-or-render-issue": 33,
-    "rights-risk-review": 12
+    "rights-risk-review": 11
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 48,
+    "P1": 45,
     "P2": 252
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 300
+    "needs-quality-audit": 297
   },
   "queue": [
-    {
-      "id": "XdVGWt",
-      "name": "Homecomputer",
-      "zh_subtitle": "SoundCloud 音乐可视化 shader",
-      "author": "nimitz",
-      "likes": 151,
-      "sequence": 616,
-      "priority": "P1",
-      "score": 54,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdVGWt",
-      "document_path": "curation/deep-generated/shaders/XdVGWt-Homecomputer.md",
-      "local_folder": "assets/love-top-1000/000151-XdVGWt-Homecomputer",
-      "render_sample": "artifacts/render-samples/XdVGWt-Homecomputer.png",
-      "deep_status": "reviewed_visual_and_code_audio_input_cc_by_nc_sa_3",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 7,
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/dubmood/kraftwerk-heimcomputer-dubmood-gem-tos-remix"
-      ],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "MddGzf",
-      "name": "Bricks Game",
-      "zh_subtitle": "完整的 Shadertoy 打砖块游戏",
-      "author": "iq",
-      "likes": 460,
-      "sequence": 71,
-      "priority": "P1",
-      "score": 52,
-      "categories": [
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 71).",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MddGzf",
-      "document_path": "curation/deep-generated/shaders/MddGzf-Bricks_Game.md",
-      "local_folder": "assets/love-top-1000/000460-MddGzf-Bricks_Game",
-      "render_sample": "artifacts/render-samples/MddGzf-Bricks_Game.png",
-      "deep_status": "reviewed_visual_and_code_bricks_game_state_sdf_deep",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/algoritmos666/tron-legacy-soundtrack-ost-03"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "MtcGDH",
-      "name": "[SH16C] Voxel Game",
-      "zh_subtitle": "在 Shadertoy 多 pass 中运行的微型 Minec...",
-      "author": "fb39ca4",
-      "likes": 289,
-      "sequence": 168,
-      "priority": "P1",
-      "score": 52,
-      "categories": [
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 168).",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MtcGDH",
-      "document_path": "curation/deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md",
-      "local_folder": "assets/love-top-1000/000289-MtcGDH-_SH16C_Voxel_Game",
-      "render_sample": "artifacts/render-samples/MtcGDH-_SH16C_Voxel_Game.png",
-      "deep_status": "reviewed_visual_and_code_voxel_game_engine",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 14,
-        "keyboard": 2,
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/bitesizekid/minecraft-background-music"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "ttlXRf",
       "name": "in my crawl space",

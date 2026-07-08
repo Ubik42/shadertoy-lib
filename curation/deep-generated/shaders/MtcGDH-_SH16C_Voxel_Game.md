@@ -75,5 +75,14 @@ Image pass 负责最终合成。它读取 Buffer D 的世界画面，再用 `dra
 - 视觉复查：Minecraft-like 夜景体素地形、发光方块、月亮和底部物品栏热栏，主题是可交互方块世界。
 - Pass / 状态结构：Buffer A 保存玩家输入和状态；Buffer B 维护 chunk/voxel 世界、方块修改和 sunlight/torchlight；Buffer C 生成方块纹理图集；Buffer D 用 DDA raycasting 渲染世界；Image 合成热栏 GUI。
 - 源码关键点：固定像素变量 `_pos` / `_angle` / `_vel` / `_pick` / `_selectedInventory`，`voxToTexCoord` 映射三维体素到二维 buffer，`overworld` 程序生成地形，Buffer B 光照传播，Buffer D `rayCast` 逐格 DDA，`calcLightingFancy` 采样邻域做平滑光照和 AO。
-- 资源判断：没有模型资源；体素世界、材质图集、光照和 GUI 均为程序生成。外部缺口主要是 keyboard 通道、反馈 buffer、texture 输入和 `musicstream`。
+- 资源判断：没有模型资源；体素世界、材质图集、光照和 GUI 均为程序生成。真正影响本地复现的是 keyboard 通道、反馈 buffer、texture 输入、足够的 warm-up 帧和 buffer 尺寸；`musicstream` 是背景音乐槽，当前源码没有把它接入世界状态或渲染逻辑。
 - 后续可扩展笔记：拆成“Shadertoy 中的三维体素内存布局”“DDA 体素 raycasting”“反馈 buffer 世界更新”“shader 游戏 GUI 与交互状态”四个教学条目。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：本条目已经完成源码与教学质量审计，可作为“GPU 体素存储 / DDA voxel raycasting / shader 游戏引擎”案例进入教学手册；musicstream 缺口不应继续阻塞核心技术学习。
+- 技术定位：这是多 pass 体素游戏原型。Buffer A 存玩家状态、输入、移动、碰撞、pick 和放置/破坏；Buffer B 把 voxel/chunk 映射到二维 texture 并更新世界与光照；Buffer C 生成方块纹理图集；Buffer D 用 DDA `rayCast` 和 `calcLightingFancy` 渲染体素世界；Image 合成热栏、选中框和调试文字。
+- 运行依赖判断：musicstream 在 Buffer A 的 ch3 metadata 中，但 Buffer A 源码没有读取 `iChannel3`；Image 中的 `iChannel3` 是 Buffer D。视觉和玩法路径依赖 buffer/keyboard/texture，而不是音频。
+- 预览风险：最终 Image 能画 GUI 并不代表体素世界已完成 warm-up。前端应展示中间 buffer 诊断入口，尤其是 Buffer B voxel id、Buffer D raycast 输出和 Image GUI，避免只用最终截图判断失败点。
+- 教学练习：显示 Buffer B 的 packed voxel texture；固定相机只输出 DDA 命中距离和法线；关闭 smooth lighting/AO 对比块状光照；用 scripted key/mouse 输入测试选择、破坏和放置；调整 render scale 观察分辨率与性能。

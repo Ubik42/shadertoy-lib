@@ -71,3 +71,12 @@ Image pass 只负责渲染。它从 Buffer A 取状态，用 2D SDF 画边框、
 - 教学定位：多 pass 2D 游戏案例，重点是 texel 状态内存、输入处理、sweep collision、状态写回和 2D SDF present。
 - 当前预览问题：默认截图只能看到初始或自动进行中的局面，不能覆盖键盘/鼠标控制、game over、restart 和 win state。
 - 后续排查动作：为预览器增加 scripted paddle/space 输入，导出初始、击砖、game over 三个状态；知识库拆“texel 游戏内存布局”“shader 内 sweep collision”“2D SDF 游戏 UI + glow”三个条目。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：本条目已经完成源码与教学质量审计，可作为“Shadertoy 多 pass 2D 游戏状态机”案例进入教学手册；musicstream 缺口不应继续阻塞玩法和渲染结构学习。
+- 技术定位：核心是 14x14 Buffer A 游戏内存。`txBallPosVel`、`txPaddlePos`、`txPoints`、`txState`、`txLastHit` 和 `txBricks` 是寄存器布局；`iPlane` / `iBox` 做 sweep collision；Image pass 只读取状态纹理，用 2D SDF、bit 字体和 glow 渲染界面。
+- 运行依赖判断：Image metadata 有 SoundCloud musicstream，但源码未采样 `iChannel1` 音频；Buffer A 的 `iChannel1` 是 keyboard。玩法真正依赖上一帧 Buffer A、键盘、鼠标和时间步。
+- 预览风险：默认截图不能覆盖玩家输入、失误、重开和胜利状态。前端应将它标成“可静态预览 + 需要 scripted input 才能完整演示”的交互游戏。
+- 教学练习：直接可视化 14x14 状态纹理；把 collision sweep 循环从 3 次降到 1 次观察漏碰；手动设置 `txState` 到 game over/win；只输出 `txBricks` alpha 学习逻辑层和表现层的分离。
