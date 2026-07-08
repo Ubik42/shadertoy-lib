@@ -5,215 +5,35 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 306,
+    "queued_count": 303,
     "p0": 0,
-    "p1": 54,
+    "p1": 51,
     "p2": 252,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 3,
-    "needs_quality_audit": 306
+    "quality_audited": 6,
+    "needs_quality_audit": 303
   },
   "counts_by_category": {
-    "complex-technique": 209,
-    "top-200-audit": 197,
-    "multi-pass-feedback": 147,
-    "preview-capability-gap": 109,
-    "media-runtime-audit": 103,
-    "missing-media": 62,
+    "complex-technique": 206,
+    "top-200-audit": 194,
+    "multi-pass-feedback": 146,
+    "preview-capability-gap": 106,
+    "media-runtime-audit": 100,
+    "missing-media": 59,
     "interaction-audit": 58,
     "preview-or-render-issue": 33,
     "rights-risk-review": 12
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 54,
+    "P1": 51,
     "P2": 252
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 306
+    "needs-quality-audit": 303
   },
   "queue": [
-    {
-      "id": "ltffzl",
-      "name": "Heartfelt",
-      "zh_subtitle": "屏幕空间雨窗 shader",
-      "author": "BigWings",
-      "likes": 1086,
-      "sequence": 8,
-      "priority": "P1",
-      "score": 56,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 8).",
-        "Preview capability is missing-media.",
-        "2 missing media input(s).",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ltffzl",
-      "document_path": "curation/deep-generated/shaders/ltffzl-Heartfelt.md",
-      "local_folder": "assets/love-top-1000/001086-ltffzl-Heartfelt",
-      "render_sample": "artifacts/render-samples/ltffzl-Heartfelt.png",
-      "deep_status": "reviewed_visual_and_code_heartfelt_rain_window_deep",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "simulation-fluid",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/daklakwarriors/sleeping-sound-rain-and-thunder-1-hours",
-        "musicstream:ch2:https://soundcloud.com/ahmed-gado-1/sad-piano-alone-in-the-dark"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "4sXBRn",
-      "name": "Luminescence",
-      "zh_subtitle": "程序深海水母群渲染器",
-      "author": "BigWIngs",
-      "likes": 385,
-      "sequence": 98,
-      "priority": "P1",
-      "score": 56,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 98).",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4sXBRn",
-      "document_path": "curation/deep-generated/shaders/4sXBRn-Luminescence.md",
-      "local_folder": "assets/love-top-1000/000385-4sXBRn-Luminescence",
-      "render_sample": "artifacts/render-samples/4sXBRn-Luminescence.png",
-      "deep_status": "reviewed_visual_and_code_jellyfish_volume_tentacles",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "simulation-fluid",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/klauslunde/zebra-tribute"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "MdXSzS",
-      "name": "Galaxy of Universes",
-      "zh_subtitle": "极简的分形星系 shader",
-      "author": "Dave_Hoskins",
-      "likes": 294,
-      "sequence": 160,
-      "priority": "P1",
-      "score": 56,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 160).",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdXSzS",
-      "document_path": "curation/deep-generated/shaders/MdXSzS-Galaxy_of_Universes.md",
-      "local_folder": "assets/love-top-1000/000294-MdXSzS-Galaxy_of_Universes",
-      "render_sample": "artifacts/render-samples/MdXSzS-Galaxy_of_Universes.png",
-      "deep_status": "reviewed_visual_and_code_fractal_galaxy_energy_accumulation",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "fractal-folding",
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/paper-bag-records/young-galaxy-new-summer"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "cdG3Wd",
       "name": "Dust [417 Chars]",
