@@ -81,11 +81,22 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - thumbnail: assets/love-top-1000/000145-4ssBWS-tripney_spears/thumbnail.jpg
 - preview support depends on local video input
 
+## 二次复查记录
+
+tripney spears 应放在“媒体输入风格化 -> 视频亮度高度场 -> 程序版画/浮雕重绘”的分支里。它的核心不是画某个具体人物，而是把视频帧转成可计算的高度层，再用 Truchet/halftone 图案、伪 AO 和 cubemap 反射把视频重绘成金属版画。教学时应把算法和肖像素材分开讲。
+
+多 pass 设计很清楚：Buffer A 做横向 5 tap blur，Buffer B 做纵向 5 tap blur，Image 只处理已经平滑过的视频亮度。这个 separable blur 的目的不是纯粹柔化，而是为后续量化、梯度法线和轮廓检测提供更稳定的输入。未平滑的视频边缘会让 `squantize` 的层级闪烁，也会让法线估计产生破碎高光。
+
+Image pass 的学习重点是把灰度当高度。`quantize` 把亮度切成离散浮雕层，`sFloor` 用 `fwidth` 平滑层边，`bsgrad` 从平滑量化结果求屏幕法线。随后 24 次随机方向采样统计邻域是否比当前层更高，得到两组从不同方向来的伪 AO/side lighting。`htPattern` 再在每一层里生成三角 Truchet 线纹，`REFLECTION` 让这些“高度层”有轻微金属反射。
+
+复刻它的最小路径是：自有视频输入 -> 分离模糊 -> 灰度量化 -> 平滑层级梯度 -> 程序填纹 -> 伪 AO/轮廓 -> 可选反射。这样可以避开原视频素材权利风险，同时保留最有价值的风格化流程。
+
 ## 后续复查重点
 
 - 本地 viewer 应在详情里清楚展示 video/cubemap/texture 输入，并保留 Shadertoy URL 方便追溯。
 - 如果做 shader 改写实验，应换成自有视频素材，再复用同样的 halftone 流程。
 - 可放入 texture-media、postprocessing、visual-composition、rights-sensitive 样本集合。
+- 教学书中可和 `watercolor` 形成一组：一个偏量化浮雕/版画，一个偏梯度扩散/纸面水彩。
 
 ## 结构化初稿来源
 

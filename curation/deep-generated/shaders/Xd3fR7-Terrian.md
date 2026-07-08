@@ -56,11 +56,22 @@ Terrian 是一个程序雪山峡谷与水面场景。Buffer A 里完成高度场
 - 场景是固定自然镜头，不是可自由编辑的大型地形系统。
 - 代码综合了多个经典景观 shader 思路，作为学习样本很好，直接复制需保留来源和许可判断。
 
+## 二次复查记录
+
+Terrian 应放在“height-field 自然景观 + 水面合成”的学习分支，并可作为 `Sphere FBM Terrain` 的对照。它不是三维 SDF 体积地形，而是经典高度场：`terrian(vec2 p)` 用多 octave noise 生成高度，`march_terrian` 沿射线寻找 `p.y - terrian(p.xz)` 的零点。它能表现山谷、雪线和水面，但不表达真正悬垂洞穴。
+
+`march_terrian` 的 log-bisection tracing 是重点。远离地表时根据高度差加速推进，靠近或跨过地表符号变化时进入 6 次二分，得到稳定交点。相比固定步进，它更适合大尺度山地；相比 SDF sphere tracing，它依赖“高度场只有一个高度”的前提。
+
+水面是单独求交的平面/波面系统：`intersect_water` 先求水面距离，`water` 用噪声生成波形，`water_normal` 给反射/折射法线。主渲染先得到水面 `t0` 和地形 `t1`，如果水在地形前就调用 `render_water`；水中再追一次反射方向地形，并把地形折射色、天空反射、Fresnel 和高光混合。这种结构比把水写进地形高度函数更清晰。
+
+材质层次来自高度、坡度、纹理和雪/植被概率：`terrian_material` 用 triplanar `texcube` 和法线高度混合植被与岩石，`bump_mapping` 增加局部粗糙，`terrian_shadow` 提供太阳遮挡，`render_sky` 与雾化补远景空间。教学上它适合做“中型自然场景的完整流水线”：高度场 -> 交点 -> 法线/材质 -> 水面 -> 天空雾 -> vignette。
+
 ## 后续复查重点
 
 - 二次深读可重点拆 `march_terrian()`、水面求交和材质混合。
 - 可作为“地形 + 水面 + 雪线”的基准参考，和 Seascape、Dry Rocky Gorge、Mountains & Lakes 对照学习。
 - 如果后续本地预览出现差异，先检查自反馈 buffer 初始化和 AA 宏。
+- 教学书中应与 `Sphere FBM Terrain` 对照：height-field 稳定易控，SDF terrain 体积感更强但成本更高。
 
 ## 结构化初稿来源
 

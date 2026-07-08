@@ -50,11 +50,22 @@ Pass 结构如下：
 - 颜色和高光主要依赖经验噪声，真实肥皂膜干涉效果有限。
 - Sound pass 能生成音乐，但本地听感还需要在浏览器播放链路中单独抽检。
 
+## 二次复查记录
+
+Soap bubbles 2D 应放在“2D cellular pattern + 程序音乐”的学习分支。它不是物理泡泡模拟，而是用 Voronoi/cell 查找快速生成漂浮泡泡群；Sound pass 则是独立的 GLSL 音乐合成。对学习者来说，它适合先学视觉层，再学音频层如何组织乐句。
+
+视觉核心 `Cells` 会把屏幕坐标乘以 `numCells`，检查当前 cell 及 3x3 邻居。每个 cell 的泡泡中心由 `hash2a(rr, iTime * 0.1)` 和相位偏移平滑移动，`count` 决定该 cell 是否出现泡泡，`blur` 决定是否用多次偏移采样柔化边缘。这个结构比随机撒点更稳定，因为每个泡泡天然绑定在一个 cell 里，不会突然跳变。
+
+`booble` 负责把局部泡泡坐标变成膜色、高光和折射感。它用点到中心的距离控制边缘，用多层 `noise2/noise3` 生成彩色膜纹，用高次 `pow` 压出尖锐亮点和细线。`mainImage` 叠加 6 组不同密度、速度、偏移和 blur 的 `Cells`，因此画面有大泡泡、中泡泡和细小泡泡的层次。
+
+Sound pass 是另一个可教学点。`Instr1/2/3` 分别承担钢琴式音色、低频和另一种衰减音色；`PI1/PI2/PI3` 宏把固定时间段映射到乐器触发；`PathPiano1/2` 组织循环乐句，`mainSound` 再叠加延迟和左右声道偏移。它说明 Shadertoy 音频可以从“蜂鸣声”进阶到完整小段音乐。
+
 ## 后续复查重点
 
 - 前端主题补充 `sound-pass`, `cellular-bubbles`, `procedural-music`, `2d-refraction`。
 - 抽样验证 WebAudio 播放状态，确认音频 buffer 与画面可同时运行。
 - 与其它 cell / Voronoi 粒子类 shader 建立相似参考。
+- 教学书中应明确这类泡泡是屏幕空间视觉特效，不是 Navier-Stokes 或 SPH 模拟。
 
 ## 结构化初稿来源
 

@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：初次深读 46，二次复查 11，二次审计候选 25
+- 整理质量：初次深读 46，二次复查 12，二次审计候选 25
 
 高频辅助技术：
 
@@ -1475,7 +1475,7 @@ Voronoi 函数可以同时返回距离、cell id、局部 uv 和邻近距离差�
 - 深读：[doc](../../../deep-generated/shaders/llsSDf-Soap_bubbles_2D.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_soap_bubbles_sound）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_soap_bubbles_sound）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 

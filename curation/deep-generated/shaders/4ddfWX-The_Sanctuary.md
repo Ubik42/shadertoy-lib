@@ -50,11 +50,22 @@ Pass 结构如下：
 - 纹理只提供表面细节，不包含真实法线贴图或 PBR 材质。
 - 音乐结构较完整，但本地实际听感仍依赖浏览器 WebAudio 启动、buffer 生成时间和用户播放授权。
 
+## 二次复查记录
+
+The Sanctuary 应放在“shader music 主导的氛围场景”章节。它不是视觉复杂度最高的 SDF 神殿，而是一个声音先行的作品：作者先做 soundshader，再把音乐唤起的空间感落成暗色圣所、悬浮球、中心光和漂浮粒子。教学时应把它作为音画一体样本，而不是只看 Image pass。
+
+视觉侧的 `scene(p, details)` 用少量 SDF 组成空间：倾斜墙面、地板、横梁、圆孔和随时间摆动的球体，并返回 material id。`trip` 对石材纹理做 triplanar 投影，命中后再用相邻采样差分轻微扰动法线，让简单墙面获得粗糙石材质感。两盏灯、specular、环境遮蔽、中心强光和 20 个小光点共同建立“暗处有体积”的氛围。
+
+音频侧更值得拆。`inst0` 是 FM bell，`inst2` 通过多个 `voc` 叠出 vowel choir，`inst4` 生成 squarewave-ish 泛音；`penta` 把随机数约束到五声音阶，`choir` 叠两个八度和泛音，`snare` 加入假混响尾巴，`echo` 做 tempo-synced 多 tap delay。整个 Sound pass 有乐器、音阶、和声、节奏和空间延迟，结构完整。
+
+复刻学习路径应该是：先做一个简单 SDF 室内空间；加 triplanar 纹理和两盏灯；再写一个最小 FM bell/choir；最后用 echo 和视觉光点把声音空间感反馈到画面。这样比直接看完整代码更容易理解为什么画面“像圣所”。
+
 ## 后续复查重点
 
 - 前端主题补充 `sound-pass`, `shader-music`, `temple-sdf`, `triplanar-texture`, `ambient-music`。
 - 抽样验证本地 WebAudio 播放和音频状态栏显示。
 - 与其它 sound/music shader 建立专题索引，分出“视觉为主”和“音乐为主”样本。
+- 教学书中可将它列为“音乐为主、视觉配景”的代表，与纯视觉 raymarch 场景分开。
 
 ## 结构化初稿来源
 
