@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:08:20.631Z",
+  "generated_at": "2026-07-08T05:12:56.641Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -79139,6 +79139,7 @@
       "topics": [
         "shader-fundamentals",
         "fractal-folding",
+        "lighting-materials",
         "postprocessing",
         "patterns-geometry",
         "visual-composition"
@@ -79538,9 +79539,11 @@
       "likes": 154,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "postprocessing",
         "space-energy",
-        "interaction-game-ui"
+        "interaction-game-ui",
+        "visual-composition"
       ],
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
@@ -79664,10 +79667,12 @@
       "document_path": "curation/deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md",
       "likes": 154,
       "topics": [
+        "shader-fundamentals",
         "fractal-folding",
         "postprocessing",
         "multi-pass-feedback",
         "patterns-geometry",
+        "space-energy",
         "texture-media"
       ],
       "primary_chapter": "material.postprocess-color",
@@ -79798,6 +79803,7 @@
       "topics": [
         "shader-fundamentals",
         "procedural-noise",
+        "patterns-geometry",
         "texture-media",
         "optimization-code-golf",
         "visual-composition"
@@ -79888,19 +79894,19 @@
             "reason": "基础 shader topic"
           },
           {
-            "chapter": "composition.style-illustration",
-            "score": 8,
-            "reason": "构图风格 topic"
-          },
-          {
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 8,
+            "reason": "构图风格 topic"
           }
         ],
         "manual_reasons": [
@@ -80064,6 +80070,7 @@
         "space-energy",
         "audio-sound",
         "interaction-game-ui",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "natural.water-ocean",
@@ -80342,6 +80349,7 @@
       "document_path": "curation/deep-generated/shaders/4df3DS-Infinite_City.md",
       "likes": 153,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",

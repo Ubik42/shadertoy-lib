@@ -42,7 +42,7 @@
 | #895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... | 已深读，建议二次审计（reviewed_visual_and_code_rough_seas_sound） | 一个把 procedural ocean、舷窗 SDF、泡沫/水下特效和 GPU sound 合成在一起的完整场景 shader。视觉上是“船舱里看风暴海面”，工程上则是单 Image 重逻辑 + 独立 sound pass。 | [doc](../../../deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md) |
 | #898 Even faster procedural ocean / 追求速度的单 pass 程序海面 | 已深读，建议二次审计（reviewed_visual_and_code_fast_procedural_ocean） | 一个追求速度的单 pass 程序海面。它用多层指数正弦波构造高度场，用快速 heightfield raymarch 找交点，再用 Fresnel 反射天空和太阳。适合作海面算法的轻量参考。 | [doc](../../../deep-generated/shaders/3scfD7-Even_faster_procedural_ocean.md) |
 | #277 OCEAN ELEMENTAL / MIT 许可的水元素实体 shader | 已深读，已有二次复查记录（reviewed_code_preview_limited） | 一个 MIT 许可的水元素实体 shader。它用 SDF 圆锥和球体拼出人形水体轮廓，再叠加波浪位移、三平面细节法线、PBR 反射、折射吸收和 Henyey-Greenstein 体散射，表现半透明水构成的角色。 | [doc](../../../deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md) |
-| #589 Malmousque / 多 pass 海岸 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个多 pass 海岸 raymarch shader：预计算物理感天空，在主 pass 中渲染岩石、水面、泡沫、反射折射和景深累积，最后用简单后处理把它调成暖色电影感海岸画面。 | [doc](../../../deep-generated/shaders/fldSRB-Malmousque.md) |
+| #589 Malmousque / 多 pass 海岸 raymarch shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个多 pass 海岸 raymarch shader：预计算物理感天空，在主 pass 中渲染岩石、水面、泡沫、反射折射和景深累积，最后用简单后处理把它调成暖色电影感海岸画面。 | [doc](../../../deep-generated/shaders/fldSRB-Malmousque.md) |
 
 ### 横向比较顺序
 
@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... | 已深读，建议二次审计（reviewed_visual_and_code_rough_seas_sound） | 一个把 procedural ocean、舷窗 SDF、泡沫/水下特效和 GPU sound 合成在一起的完整场景 shader。视觉上是“船舱里看风暴海面”，工程上则是单 Image 重逻辑 + 独立 sound pass。 | [doc](../../../deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md) |
 | #898 Even faster procedural ocean / 追求速度的单 pass 程序海面 | 已深读，建议二次审计（reviewed_visual_and_code_fast_procedural_ocean） | 一个追求速度的单 pass 程序海面。它用多层指数正弦波构造高度场，用快速 heightfield raymarch 找交点，再用 Fresnel 反射天空和太阳。适合作海面算法的轻量参考。 | [doc](../../../deep-generated/shaders/3scfD7-Even_faster_procedural_ocean.md) |
-| #589 Malmousque / 多 pass 海岸 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个多 pass 海岸 raymarch shader：预计算物理感天空，在主 pass 中渲染岩石、水面、泡沫、反射折射和景深累积，最后用简单后处理把它调成暖色电影感海岸画面。 | [doc](../../../deep-generated/shaders/fldSRB-Malmousque.md) |
 | #661 International Shipping / CC0 折纸船水面 heightmap shader | 已深读，建议二次审计（reviewed_visual_and_code_cc0_water_heightmap） | CC0 折纸船水面 heightmap shader。它用 Buffer A 在 128 帧内渐进生成 Phillips spectrum 波浪高度图，Buffer B 在该 heightmap 上 raycast 水面和折纸船 SDF，… | [doc](../../../deep-generated/shaders/tlXyzr-International_Shipping.md) |
 | #701 Sea the Night / 夜色海面摄影感 shader | 已深读，建议二次审计（reviewed_visual_and_code_night_sea_dof） | 一个夜色海面摄影感 shader。它先用多方向波函数 raymarch 出近景海浪，并把距离写入 alpha；再用单独 Image pass 做黄金角景深采样、tone mapping 和 gamma，得到月光下低机位海浪的虚化效果。 | [doc](../../../deep-generated/shaders/ssG3Wt-Sea_the_Night.md) |
 | #754 Xor - Cool Lake / 短小的水面折射/反射参考 | 已深读，建议二次审计（reviewed_visual_and_code_cool_lake_refraction） | 一个短小的水面折射/反射参考。它把水面建成单一高度场 SDF，背景函数同时提供天空、云和底部纹理，再通过反射/折射方向复用同一背景采样。 | [doc](../../../deep-generated/shaders/MlXGWf-Xor_-_Cool_Lake.md) |
+| #775 Underwater Sun Rays / 水下仰视场景 shader | 已深读，建议二次审计（reviewed_visual_and_code_underwater_surface_shafts_deep） | 一个水下仰视场景 shader。它用程序波形高度场表示水面，通过二分式 raymarch 找到水面交点，再用近似法线、折射项和高光模拟水波聚光；屏幕空间 fbm 负责柔软光束，气泡函数负责局部折射扰动，最终用青蓝色调和暗角组织成完整的 u… | [doc](../../../deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md) |
 
 本章学习目标：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 22，二次审计候选 34
+- 整理质量：初次深读 39，二次复查 24，二次审计候选 34
 
 高频辅助技术：
 
@@ -359,7 +359,7 @@ Image pass 是主体，包含海面、舷窗和船舱三部分。oceanFundamenta
 
 **对照阅读**
 
-#467 Kelp Forest / 程序化水下生态 raymarch 场景、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...、#858 Beneath the Sea / 海底高度场场景 shader
+#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...、#467 Kelp Forest / 程序化水下生态 raymarch 场景、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#858 Beneath the Sea / 海底高度场场景 shader
 
 **边界与注意**
 
@@ -449,7 +449,7 @@ Image pass 是主体，包含海面、舷窗和船舱三部分。oceanFundamenta
 - 深读：[doc](../../../deep-generated/shaders/fldSRB-Malmousque.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、色散_RGB Shift
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，texture 1；预览 完整可预览
 
@@ -890,7 +890,7 @@ map() 返回 min 距离时额外保留两个场的差值，可在 shading 阶段
 
 **对照阅读**
 
-#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader、#775 Underwater Sun Rays / 水下仰视场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#27 Very fast procedural ocean / 追求速度的程序海面 shader
+#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader、#775 Underwater Sun Rays / 水下仰视场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...
 
 **边界与注意**
 
@@ -966,7 +966,7 @@ map() 返回 min 距离时额外保留两个场的差值，可在 shading 阶段
 
 **对照阅读**
 
-#983 anime water splash FX / 程序化水体或海面效果、#489 Frozen Lake / 平面冰湖 shader、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...、#1 Seascape / 完全程序生成的海面 shader
+#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...、#983 anime water splash FX / 程序化水体或海面效果、#489 Frozen Lake / 平面冰湖 shader、#1 Seascape / 完全程序生成的海面 shader
 
 **边界与注意**
 
@@ -1282,7 +1282,7 @@ anime water splash FX 是一个程序化水体或海面效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/4l2XWh-Cross-Galactic_Ocean.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、星空、星云、行星与宇宙尺度、高度场追踪、SDF_Raymarching、鼠标、Sound Pass 合成声音、CRT_Glitch_扫描线
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -1458,7 +1458,7 @@ hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，
 
 **对照阅读**
 
-#983 anime water splash FX / 程序化水体或海面效果、#775 Underwater Sun Rays / 水下仰视场景 shader、#858 Beneath the Sea / 海底高度场场景 shader、#56 Tileable Water Caustic / 极简可平铺水下焦散 shader
+#983 anime water splash FX / 程序化水体或海面效果、#775 Underwater Sun Rays / 水下仰视场景 shader、#858 Beneath the Sea / 海底高度场场景 shader、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...
 
 **边界与注意**
 

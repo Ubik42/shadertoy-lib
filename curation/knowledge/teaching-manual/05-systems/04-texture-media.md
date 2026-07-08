@@ -60,7 +60,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 4，核心 4，案例 2，进阶 2
 - 预览能力：完整可预览 17，视觉可预览 1
-- 整理质量：初次深读 18，二次复查 14，二次审计候选 6
+- 整理质量：初次深读 18，二次复查 15，二次审计候选 6
 
 高频辅助技术：
 
@@ -204,7 +204,7 @@ textureNice 是核心：它先根据纹理尺寸把 uv 转到 texel 空间，拆
 
 **对照阅读**
 
-#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
+#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader
 
 **边界与注意**
 
@@ -280,7 +280,7 @@ hash4(vec2 p) 给每个网格 cell 生成 4 个随机数。前两个随机数 o.
 
 **对照阅读**
 
-#502 Texture Repetition V / iq 的纹理去重复示例、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader
+#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#502 Texture Repetition V / iq 的纹理去重复示例、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader
 
 **边界与注意**
 
@@ -672,7 +672,7 @@ Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位�
 - 深读：[doc](../../../deep-generated/shaders/4ljSRR-Gabor_2.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 案例，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash_随机、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -696,7 +696,7 @@ Gabor 函数适合表达局部方向纹理，可用于压缩/重建具有明确�
 
 **对照阅读**
 
-#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader
+#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader
 
 **边界与注意**
 
@@ -810,7 +810,7 @@ GetDistanceScene 定义了若干 box/墙面/路面组成的简单距离场，并
 
 **对照阅读**
 
-#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
+#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
 
 **边界与注意**
 

@@ -39,3 +39,17 @@ deep_status: reviewed_visual_and_code
 - 源码作者也说明数学可能比需要的复杂；这一版更像视觉实验。
 - `edge/edge` 在 edge 接近 0 时数值不稳，依赖 GPU 容忍。
 - 没有抗锯齿控制，高频方块在缩放时可能闪烁。
+
+## 二次复查记录
+
+从教学角度看，这个 shader 适合放在“程序化图案/网格坐标入门”的最前段。它没有复杂材质，也没有真正的场景建模，价值集中在 `fract` 与 `floor` 的双重坐标拆分：`fract(scaled_uv)` 负责 tile 内部形状，`floor(scaled_uv)` 负责每个 tile 的身份和相位。学这类短代码时，重点不是记住这一套图案，而是理解“同一个 uv 可以同时服务于局部图形和全局节奏”。
+
+它的独特亮点是用 tile id 到中心的距离 `square_dist` 驱动径向波，再让方块在边缘距离和中心距离之间切换。这样看起来像一个不断翻转的方形波纹场。`edge = mod(edge * edge, edge / edge)` 是很 shader toy 的写法：它把一个不稳定表达式用作视觉折叠，效果能跑，但不适合作为稳健模板。整理成学习案例时，可以把它和更规范的 `fract`、`smoothstep`、`abs(sin())` 写法并排比较。
+
+这个案例最适合做练习：先固定旋转矩阵，观察 tile 网格如何成形；再只看 `tile_dist`，理解边缘距离；最后恢复 `square_dist` 相位，看局部图形如何被全局节奏调制。它说明短 shader 的核心经常不是“画了什么物体”，而是“坐标被怎样折叠和重解释”。
+
+## 后续复查重点
+
+- 补一张教学示意图，拆成 `uv`、`fract`、`floor`、`square_dist` 四个中间结果。
+- 给出一个稳定版改写，替换掉 `edge/edge`，用于教学手册里的可复现练习。
+- 对比 checker、polar tiling、Voronoi tiling，说明 grid pattern 与 cell pattern 的学习边界。

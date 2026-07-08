@@ -40,7 +40,7 @@
 | #375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个用 GLSL 复刻 Doom E1M1 起始房间的 shader。它把关卡拆成 sector、墙面、地板、sprite 和相机控制，并额外用 sound pass 合成音乐，适合作为“在片元着色器里重建老游戏场景和交互”的复杂案例。 | [doc](../../../deep-generated/shaders/lsSXzD-E1M1_-_Hangar.md) |
 | #471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个时间轴驱动的程序化科幻短片 shader。它用 SDF 建模无人机，用 cue 系统编排飞入、威胁、扫描和飞离镜头，并用多层 stack raymarch 处理复杂金属外壳与发光部件。 | [doc](../../../deep-generated/shaders/XtfXDN-_SIG15_Oblivion.md) |
 | #534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 ShaderToy 版 Unreal 1998 intro 复刻。它把城堡关卡 brush 转成大规模 SDF/CSG，配合程序化砖墙、旗帜、火焰、云层和手写飞行镜头，重建复古游戏开场。 | [doc](../../../deep-generated/shaders/ls2SDD-Unreal_Intro.md) |
-| #593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | 一个音画同步的 ZX Spectrum loader 模拟器。Image pass 用压缩字体和字符流重建装载画面、滚动文字、编辑器和 CRT 后处理；Sound pass 用三通道 AY 芯片模型合成复古音乐。 | [doc](../../../deep-generated/shaders/XlBGz3-SHTOY128.md) |
+| #593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器 | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa） | 一个音画同步的 ZX Spectrum loader 模拟器。Image pass 用压缩字体和字符流重建装载画面、滚动文字、编辑器和 CRT 后处理；Sound pass 用三通道 AY 芯片模型合成复古音乐。 | [doc](../../../deep-generated/shaders/XlBGz3-SHTOY128.md) |
 | #631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_sound_limited） | Fight Club 结尾音画场景 shader。它把室内 SDF、窗外 2D 城市、程序爆炸、人物剪影、字幕、画面震动和程序音轨组合在一个时间轴里，形成完整电影片段式 shader。 | [doc](../../../deep-generated/shaders/ltlXzl-_SIG15_Fight_Club_End_Scene.md) |
 | #699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_pathtraced_intro_sound） | 一个 4k intro 级的程序化路径追踪音画 shader。它用 quadtree cell traversal 生成黑色盒体城市、发光符号面板和金属反弹，并用单 Buffer A 逐帧积累低采样 path tracing；Sound … | [doc](../../../deep-generated/shaders/lctGRB-20240331_Brainfiller.md) |
 
@@ -52,12 +52,6 @@
 - PBR、BRDF、粗糙度与金属度：1 个。先读 #699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - SDF 基元、布尔组合与 Raymarching：1 个。先读 #901 The Exorcist / 电影海报复刻 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | 一个音画同步的 ZX Spectrum loader 模拟器。Image pass 用压缩字体和字符流重建装载画面、滚动文字、编辑器和 CRT 后处理；Sound pass 用三通道 AY 芯片模型合成复古音乐。 | [doc](../../../deep-generated/shaders/XlBGz3-SHTOY128.md) |
-
 本章学习目标：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
 
 ## 本章技术分布
@@ -66,7 +60,7 @@
 - 难度范围：4-5
 - 角色结构：封顶 9，参考 3
 - 预览能力：完整可预览 10，媒体缺失 1，视觉可预览 1
-- 整理质量：初次深读 12，二次复查 10，二次审计候选 11
+- 整理质量：初次深读 12，二次复查 11，二次审计候选 11
 
 高频辅助技术：
 
@@ -317,7 +311,7 @@ Image pass 加 Sound pass。Image 代码用 cueINCLOUDS、cueFLYIN、cueFRONTOF�
 - 深读：[doc](../../../deep-generated/shaders/XlBGz3-SHTOY128.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：音频、鼠标、键盘与交互控制、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、音乐 FFT、Sound Pass 合成声音、CRT_Glitch_扫描线、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 

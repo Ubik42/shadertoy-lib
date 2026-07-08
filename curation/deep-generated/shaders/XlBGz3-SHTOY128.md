@@ -40,3 +40,17 @@ Sound pass 是 AY-3-8910/AY-3-8912/YM2149 芯片模拟。三个通道分别用 p
 - 大量画面内容由常量表驱动，修改文字或字体需要重新编码。
 - 静态截图只能看到某个时间点，无法体现完整 loader/editor 流程和音频。
 - 源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，复用需遵守授权限制。
+
+## 二次复查记录
+
+`SHTOY128` 应放在“复古硬件模拟/音画同步 demo”的学习单元里。它的价值不是某个单独画面效果，而是完整复刻了 ZX Spectrum 风格的显示模型和 AY 声音模型。Image pass 先在 256x192 的低分辨率逻辑屏幕里工作，再映射到实际分辨率并加 CRT mask、暗角和 gamma；Sound pass 则独立实现三通道 chiptune 合成。教学时应强调它是“模拟一套设备约束”，不是普通 UI 字体渲染。
+
+视觉部分最值得拆的是文本数据的编码方式。系统字体被塞进 `fnt*` 常量，滚动文字被塞进 `ch*` 常量，再通过 `fetchChrBitmap`、`fetchRunningChar`、`fetchBit` 解码成 8x8 字符。它展示了无纹理文本的一种极端做法：用浮点常量存 bitfield，在 shader 内部恢复像素。配合 Spectrum 的 ink/paper 颜色属性，画面才有老机器的块状、跳色和低分辨率感。
+
+声音部分是这篇区别于普通视觉 shader 的重点。`sound.glsl` 里用 pattern/subpattern 描述音符序列，`ornament` 做装饰音，`synthAY` 合成带噪声的方波通道，最后混合 A/B/C 三路。前端或教学手册如果只显示静态截图，会严重低估这个 shader 的内容；它应该被标记为“需要音频播放和时间轴观察”的案例。
+
+## 后续复查重点
+
+- 在手册里补“低分辨率逻辑屏幕 -> CRT 后处理”的流程图。
+- 为前端增加声音通道提示，让 `sound.glsl` 不被当成附属文件隐藏。
+- 后续和其他 `music/sound` shader 一起总结 Shadertoy 音频 pass 的学习路径。

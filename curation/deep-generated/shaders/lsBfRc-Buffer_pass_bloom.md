@@ -37,3 +37,17 @@ Buffer B 负责模糊。`makeBloom` 接收 lod 和 tile offset，从 Buffer A �
 - Tile offset 和 lod 权重都是硬编码，换分辨率或换布局需要同步修改。
 - 这个 demo 的源形状非常干净；真实场景还需要亮部阈值、曝光和抗闪烁策略。
 - gamma/linear 转换分散在多个 pass 中，移植时容易重复或漏做。
+
+## 二次复查记录
+
+这个 shader 是学习 bloom 管线的好基准，因为它几乎把真实引擎里的 bloom 拆成了 Shadertoy 能承载的最小版本：HDR 源图、模糊金字塔、多尺度合成、tonemap。和 `GLOW TUTORIAL` 相比，它的发光不是解析距离函数，而是从已经画好的高亮几何体扩散出来。学习时应把它归在“屏幕后处理/多 pass 图像处理”，不是单纯的图案 shader。
+
+Buffer A 的关键是用 `colorRange` 在 LDR buffer 中存下超出 1 的高亮信息。Buffer B 的关键是 atlas：不同 lod 的 blur 被摆在同一张 buffer 的不同区域里，避免 Shadertoy 没法自由创建多张 mip 链的限制。Image pass 再从这些 tile 采回多个尺度，并把小半径和大半径 glow 累加。这个设计很适合说明“工程限制会改变算法表达形式”，也就是在 Shadertoy 里用 atlas 手工模拟引擎资源。
+
+这篇还可以用于讲颜色空间。源图和 bloom 合成都在做 gamma/linear 的来回转换，最后用 Jodie Reinhard tonemap 收束亮度。教学时需要提醒：如果只复制模糊核但忽略线性空间和曝光，bloom 往往会变脏、发灰或过曝。
+
+## 后续复查重点
+
+- 和 `3s3GDn` 做一页并列案例，标出“解析辉光”和“后处理 bloom”的流程差异。
+- 拆出 bloom atlas 布局示意，解释每个 lod tile 的位置和权重。
+- 复查是否能在本地查看器里展示 Buffer A、Buffer B、Final 三个阶段截图。

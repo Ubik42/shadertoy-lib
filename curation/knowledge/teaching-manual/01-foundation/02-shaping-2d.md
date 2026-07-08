@@ -70,7 +70,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 39，二次审计候选 16
+- 整理质量：初次深读 58，二次复查 40，二次审计候选 16
 
 高频辅助技术：
 
@@ -1799,7 +1799,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#364 Pretty Hip / 极简 2D 菱形方格动效、#153 square wave / Fourier epicycle 方波/三角波构造示意 shader、#586 A Spiral of Circles / 极简螺旋圆点动画 shader
+#587 tiles, interesting patterns / 短小的旋转 tile pattern shader、#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#364 Pretty Hip / 极简 2D 菱形方格动效、#153 square wave / Fourier epicycle 方波/三角波构造示意 shader
 
 **边界与注意**
 
@@ -1850,7 +1850,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 - 深读：[doc](../../../deep-generated/shaders/mdBSRt-tiles_interesting_patterns.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、抗锯齿、分形_空间折叠、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1874,7 +1874,7 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 
 **对照阅读**
 
-#141 Discoteq 2 / 18 行的极简发光线条 shader、#292 rosace 3c / 短代码极坐标花结 shader、#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#736 Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader
+#141 Discoteq 2 / 18 行的极简发光线条 shader、#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#364 Pretty Hip / 极简 2D 菱形方格动效、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
 
 **边界与注意**
 
@@ -1988,7 +1988,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader
+#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#587 tiles, interesting patterns / 短小的旋转 tile pattern shader
 
 **边界与注意**
 

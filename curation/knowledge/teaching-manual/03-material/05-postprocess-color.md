@@ -36,10 +36,10 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个专门展示色带消除方法的诊断 shader。它把同一条低幅度灰阶渐变分成多行，逐行应用 ordered、screen-space、blue-noise、hash-noise、triangular PDF 和 RGB offset 等策略… | [doc](../../../deep-generated/shaders/MslGR8-dithering_Color_Banding_Removal.md) |
-| #590 GLOW TUTORIAL / 极简 glow 教学 shader | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个极简 glow 教学 shader。它把点光源亮度写成 radius / distance 的幂函数，再乘颜色并做指数 tonemap，用最少代码展示半径、强度和颜色如何控制 2D 辉光。 | [doc](../../../deep-generated/shaders/3s3GDn-GLOW_TUTORIAL.md) |
+| #590 GLOW TUTORIAL / 极简 glow 教学 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_mit） | 一个极简 glow 教学 shader。它把点光源亮度写成 radius / distance 的幂函数，再乘颜色并做指数 tonemap，用最少代码展示半径、强度和颜色如何控制 2D 辉光。 | [doc](../../../deep-generated/shaders/3s3GDn-GLOW_TUTORIAL.md) |
 | #618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader | 已深读，已有二次复查记录（reviewed_code_local_preview_issue_cc_by_nc_sa_3） | One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 shader。它把采样点放在 texel 角点，让一次 texture sample 等价于四个邻居的平均，并通过 feedback buffe… | [doc](../../../deep-generated/shaders/MsdGD2-One_Sample_Blur.md) |
 | #628 Photoshop blends / GLSL 图层混合公式库 | 已深读，可直接学习（reviewed_visual_and_code_cc0） | Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按 25 种 Photoshop 类混合模式组合，并用 5x5 网格一次性展示差异。它适合在后处理、纹理合成、UI 特效和工具型 shader 中复用，重点… | [doc](../../../deep-generated/shaders/XdS3RW-Photoshop_blends.md) |
-| #591 Buffer pass bloom / buffer atlas 版 bloom pipeline | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 buffer atlas 版 bloom pipeline：先生成高亮几何源图，再按多个 mip/lod 做模糊并存进 tile，最后把多尺度 bloom 与原图合成并 tonemap。 | [doc](../../../deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md) |
+| #591 Buffer pass bloom / buffer atlas 版 bloom pipeline | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 buffer atlas 版 bloom pipeline：先生成高亮几何源图，再按多个 mip/lod 做模糊并存进 tile，最后把多尺度 bloom 与原图合成并 tonemap。 | [doc](../../../deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md) |
 | #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab … | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | #333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个公共领域 CRT 像素艺术后处理 shader。它把输入图按低分辨率网格重新采样，用横向高斯、三线扫描线权重、屏幕弯曲和 RGB shadow mask 模拟街机 CRT，并把原图/扫描线/完整 CRT 三种效果并排比较。 | [doc](../../../deep-generated/shaders/XsjSzR-FixingPixelArt.md) |
 | #559 Three Pass DOF Example / 多 pass 景深示例 | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa） | 一个多 pass 景深示例。它先 raymarch 渲染反射球并在 alpha 中保存离焦半径，再用三次方向不同的 separable blur 累积大光斑，最后叠加轻微色差、tone mapping 和 gamma。 | [doc](../../../deep-generated/shaders/MsG3Dz-Three_Pass_DOF_Example.md) |
@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #591 Buffer pass bloom / buffer atlas 版 bloom pipeline | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 buffer atlas 版 bloom pipeline：先生成高亮几何源图，再按多个 mip/lod 做模糊并存进 tile，最后把多尺度 bloom 与原图合成并 tonemap。 | [doc](../../../deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md) |
 | #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab … | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | #832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程 | 已深读，建议二次审计（reviewed_visual_and_code_crt_multipass_tutorial） | 一个结构清楚的 CRT 后处理教程。它把“源图”“屏幕模拟”“bloom”拆成三个 pass，适合学习 CRT 效果的组成部分，也适合作为 GameMaker/2D 游戏画面后处理的参考。 | [doc](../../../deep-generated/shaders/DtscRf-GM_Shaders_CRT.md) |
 | #724 Unstable Universe / 多 pass 后处理链条示例 | 已深读，建议二次审计（reviewed_visual_and_code_unstable_universe_multipass_dof） | 一个多 pass 后处理链条示例。它把 SDF 场景渲染、深度写出、景深采样、径向模糊和色差分成独立 pass，适合学习“把空间场景结果变成电影感画面”的基本管线。 | [doc](../../../deep-generated/shaders/wtlfz8-Unstable_Universe.md) |
 | #729 Blurry Spheres / 紧凑的单 pass 景深示例 | 已深读，建议二次审计（reviewed_visual_and_code_blurry_spheres_cone_dof） | 一个紧凑的单 pass 景深示例。它没有先渲染深度再做后处理，而是在 marching 过程中把像素射线扩展成 cone，根据焦距改变命中半径和 alpha，从而直接得到失焦球阵。 | [doc](../../../deep-generated/shaders/4scBW8-Blurry_Spheres.md) |
 | #933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理 | 已深读，建议二次审计（reviewed_visual_and_code_multipass_octagon_bokeh_blur_deep） | 一个四 buffer 的八边形 bokeh blur 后处理。它把复杂 aperture 分解为两组可分离线性 blur：水平/垂直一组，对角/反对角一组；每组先阈值强化亮部，再做 16 sample 线性采样；最终 Image pass… | [doc](../../../deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
+| #899 Pixel Art Aesthetics / 把 3D 解析几何转译成手绘像素艺术的多 pass shader | 已深读，建议二次审计（reviewed_visual_and_code_3d_to_pixel_art_crt_deep） | Pixel Art Aesthetics 是一个把 3D 解析几何转译成手绘像素艺术的多 pass shader。Buffer A 只负责求交并输出材质、亮度、抖动和高光数据；Buffer B 根据邻域和调色板规则生成像素描边、离散明暗和… | [doc](../../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md) |
 
 本章学习目标：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 28，二次审计候选 31
+- 整理质量：初次深读 47，二次复查 30，二次审计候选 31
 
 高频辅助技术：
 
@@ -237,7 +237,7 @@
 - 深读：[doc](../../../deep-generated/shaders/3s3GDn-GLOW_TUTORIAL.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：1 / 教程，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
 - 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、曲线_线段距离、Bloom_Glow、色调映射、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
@@ -261,7 +261,7 @@ pow(radius / distance, intensity) 是快速做 UI 光点、法术光晕、metaba
 
 **对照阅读**
 
-#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#513 edge glow / 视频后处理边缘发光 shader、#410 Bokeh Paralax / 程序化 2D bokeh 背景、#427 Motion Blur Visualization / 极简 motion blur 教学 shader
+#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#410 Bokeh Paralax / 程序化 2D bokeh 背景、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例、#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...
 
 **边界与注意**
 
@@ -351,7 +351,7 @@ Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按
 - 深读：[doc](../../../deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、麦克风_摄像头、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、分形_空间折叠
 - Pass/Input：pass buffer 2，image 1；input buffer 3，texture 1；预览 完整可预览
 
@@ -526,7 +526,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 
 **对照阅读**
 
-#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#710 Gaussian Blur / 单 pass 视频高斯模糊示例、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程
+#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#710 Gaussian Blur / 单 pass 视频高斯模糊示例、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo
 
 **边界与注意**
 
@@ -640,7 +640,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 
 **对照阅读**
 
-#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
+#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
 
 **边界与注意**
 
@@ -678,7 +678,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 
 **对照阅读**
 
-#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#628 Photoshop blends / GLSL 图层混合公式库、#410 Bokeh Paralax / 程序化 2D bokeh 背景
+#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#628 Photoshop blends / GLSL 图层混合公式库
 
 **边界与注意**
 
@@ -982,7 +982,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#267 Anisotropic Blur Image Warp / 由向量场驱动的各向异性图像模糊/扭曲 shader、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#267 Anisotropic Blur Image Warp / 由向量场驱动的各向异性图像模糊/扭曲 shader
 
 **边界与注意**
 
@@ -1020,7 +1020,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 
 **对照阅读**
 
-#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#410 Bokeh Paralax / 程序化 2D bokeh 背景、#729 Blurry Spheres / 紧凑的单 pass 景深示例、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader
+#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#410 Bokeh Paralax / 程序化 2D bokeh 背景、#729 Blurry Spheres / 紧凑的单 pass 景深示例
 
 **边界与注意**
 
@@ -1096,7 +1096,7 @@ Buffer A 维护一个二维向量场，注释里可以看到 reverse advection�
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程
 
 **边界与注意**
 
@@ -1775,7 +1775,7 @@ Circle & Polygon Lens Flare 是一个图像后处理或屏幕滤镜效果。代�
 
 **对照阅读**
 
-#17 The Drive Home / 雨夜驾驶镜头 shader、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#724 Unstable Universe / 多 pass 后处理链条示例
+#17 The Drive Home / 雨夜驾驶镜头 shader、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader
 
 **边界与注意**
 
@@ -1965,7 +1965,7 @@ Bokeh 背景可用 cell 随机圆形 SDF 实现，不需要输入照片。；多
 
 **对照阅读**
 
-#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader
+#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
 
 **边界与注意**
 

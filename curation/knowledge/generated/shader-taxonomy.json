@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:08:19.903Z",
+  "generated_at": "2026-07-08T05:12:55.861Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -51209,6 +51209,7 @@
         "topics": [
           "shader-fundamentals",
           "fractal-folding",
+          "lighting-materials",
           "postprocessing",
           "patterns-geometry",
           "visual-composition"
@@ -51463,9 +51464,11 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "postprocessing",
           "space-energy",
-          "interaction-game-ui"
+          "interaction-game-ui",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "bloom",
@@ -51544,10 +51547,12 @@
           "mic|webcam|麦克风|摄像头"
         ],
         "topics": [
+          "shader-fundamentals",
           "fractal-folding",
           "postprocessing",
           "multi-pass-feedback",
           "patterns-geometry",
+          "space-energy",
           "texture-media"
         ],
         "shadertoy_tags": [
@@ -51612,6 +51617,7 @@
         "topics": [
           "shader-fundamentals",
           "procedural-noise",
+          "patterns-geometry",
           "texture-media",
           "optimization-code-golf",
           "visual-composition"
@@ -51794,6 +51800,7 @@
           "space-energy",
           "audio-sound",
           "interaction-game-ui",
+          "texture-media",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -51999,6 +52006,7 @@
           "mouse|iMouse|鼠标"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
