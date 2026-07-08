@@ -1004,7 +1004,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 - 深读：[doc](../../../deep-generated/shaders/llySRh-iResolution_iMouse_iDate_etc.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 参考，优先级 92
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_input_debug_hud）
 - 技术标签：音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、Cubemap、键盘、鼠标、音乐 FFT
 - Pass/Input：pass buffer 1，cubemap 1，image 1；input keyboard 1，music 1，texture 1，video 1；预览 视觉可预览
 

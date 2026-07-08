@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T09:25:07.344Z",
+  "generated_at": "2026-07-08T09:30:06.095Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -3930,9 +3930,8 @@
       "likes": 645,
       "topics": [
         "shader-fundamentals",
-        "raymarching-sdf",
         "procedural-noise",
-        "simulation-fluid",
+        "patterns-geometry",
         "space-energy",
         "audio-sound",
         "interaction-game-ui"
@@ -3980,8 +3979,7 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
-        "技术实现/状态与模拟/粒子系统"
+        "技术实现/运行能力/缺失媒体资源"
       ],
       "preview_capability": "missing-media",
       "review_status": "manual_deep_read",
@@ -4018,21 +4016,6 @@
             "reason": "输入类型 musicstream"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -4046,6 +4029,21 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
           }
         ],
         "manual_reasons": [
@@ -4247,12 +4245,18 @@
       "technique_paths": [
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/反馈 Buffer"
+        "技术实现/状态与模拟/反馈 Buffer",
+        "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
           {
             "chapter": "systems.multipass-feedback",
             "score": 20,
@@ -4307,11 +4311,6 @@
             "chapter": "natural.fire-energy",
             "score": 14,
             "reason": "文本强调发光能量"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 18,
-            "reason": "主分类是 UI/游戏/教学"
           }
         ],
         "manual_reasons": [
@@ -4376,6 +4375,7 @@
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/纹理采样",
+        "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
@@ -4385,22 +4385,36 @@
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/粒子系统",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
-            "chapter": "systems.multipass-feedback",
+            "chapter": "systems.simulation-fluid-particles",
             "score": 10,
-            "reason": "多 pass/反馈 topic"
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
           },
           {
             "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -4423,29 +4437,14 @@
             "reason": "pass 数量 2"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
           },
           {
             "chapter": "systems.audio-interaction",
@@ -15697,8 +15696,7 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
@@ -15745,24 +15743,24 @@
             "reason": "输入类型 music"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 10,
-            "reason": "多 pass/反馈 topic"
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
           }
         ],
         "manual_reasons": [
@@ -19539,13 +19537,13 @@
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/CRT_Glitch_扫描线",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/粒子系统",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
@@ -19555,11 +19553,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -19610,6 +19603,11 @@
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [
@@ -33725,38 +33723,12 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 10,
-            "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 5,
-            "reason": "pass 数量 2"
-          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -33778,6 +33750,26 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "systems.multipass-feedback",
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 5,
+            "reason": "pass 数量 2"
+          },
+          {
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
@@ -33791,6 +33783,11 @@
             "chapter": "foundation.shaping-2d",
             "score": 10,
             "reason": "主分类是图案几何"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
           }
         ],
         "manual_reasons": [
@@ -41382,8 +41379,7 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -41393,11 +41389,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -41448,6 +41439,11 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 14,
             "reason": "文本强调光学透明"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
           }
         ],
         "manual_reasons": [
@@ -51887,8 +51883,7 @@
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
@@ -51898,11 +51893,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -51953,6 +51943,11 @@
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
           }
         ],
         "manual_reasons": [
@@ -64495,8 +64490,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -64506,11 +64500,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -64561,6 +64550,11 @@
             "chapter": "foundation.shaping-2d",
             "score": 14,
             "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "纹理/媒体 topic"
           }
         ],
         "manual_reasons": [
@@ -83633,8 +83627,7 @@
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -83644,11 +83637,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -83699,6 +83687,11 @@
             "chapter": "geometry.space-repetition-folding",
             "score": 8,
             "reason": "重复几何 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 20,
+            "reason": "技术是分形/折叠"
           }
         ],
         "manual_reasons": [
@@ -89527,8 +89520,7 @@
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -89538,11 +89530,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -89593,6 +89580,11 @@
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [
@@ -92555,8 +92547,7 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -92566,11 +92557,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -92621,6 +92607,11 @@
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
           }
         ],
         "manual_reasons": [
@@ -100479,8 +100470,7 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/粒子系统",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -100490,11 +100480,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -100545,6 +100530,11 @@
             "chapter": "systems.simulation-fluid-particles",
             "score": 22,
             "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
           }
         ],
         "manual_reasons": [
@@ -101192,6 +101182,7 @@
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
         "技术实现/后处理/色调映射",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/反射_折射_Fresnel",
@@ -101199,8 +101190,7 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -101210,11 +101200,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -101260,6 +101245,11 @@
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           },
           {
             "chapter": "material.postprocess-color",
@@ -101752,43 +101742,12 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 10,
-            "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 6,
-            "reason": "pass 数量 3"
-          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -101815,9 +101774,39 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "systems.multipass-feedback",
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 6,
+            "reason": "pass 数量 3"
+          },
+          {
             "chapter": "natural.space-planet-nebula",
             "score": 12,
             "reason": "宇宙能量 topic"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 22,
+            "reason": "主分类是宇宙/行星"
           }
         ],
         "manual_reasons": [
@@ -107856,8 +107845,7 @@
         "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -107879,21 +107867,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 10,
-            "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -107902,6 +107875,16 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
           },
           {
             "chapter": "geometry.ray-setup-intersections",
@@ -107922,6 +107905,11 @@
             "chapter": "foundation.reading-debugging",
             "score": 20,
             "reason": "文本说明是教程/参考"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
           }
         ],
         "manual_reasons": [
@@ -125774,8 +125762,7 @@
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
-        "技术实现/状态与模拟/反应扩散",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/反应扩散"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
@@ -125823,11 +125810,6 @@
           },
           {
             "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
             "score": 16,
             "reason": "文本强调多 pass/反馈"
           },
@@ -125840,6 +125822,11 @@
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
           }
         ],
         "manual_reasons": [
@@ -132767,7 +132754,8 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体"
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -132814,6 +132802,11 @@
             "reason": "文本说明是教程/参考"
           },
           {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
             "chapter": "systems.shader-app-game-ui",
             "score": 18,
             "reason": "主分类是 UI/游戏/教学"
@@ -132827,11 +132820,6 @@
             "chapter": "systems.texture-media",
             "score": 14,
             "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [

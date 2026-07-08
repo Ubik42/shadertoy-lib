@@ -976,7 +976,7 @@ Star + StarLayer + Hash21 是构建程序星空的基础三件套。；万花筒
 
 **对照阅读**
 
-#129 sound - acid jam / 完整的 Shadertoy Sound pass acid t...、#30 The Universe Within / 音乐响应的抽象网络飞行 shader、#884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader、#760 Music - Always With Me / Music - Always With Me 的价值在两个方向
+#129 sound - acid jam / 完整的 Shadertoy Sound pass acid t...、#884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader、#760 Music - Always With Me / Music - Always With Me 的价值在两个方向、#388 Hexagone / 音频反应的六角线网 shader
 
 **边界与注意**
 
@@ -1066,7 +1066,7 @@ floor(uv*res)/res 是实现低分辨率屏幕的基础写法。；音频纹理�
 - 深读：[doc](../../../deep-generated/shaders/lscczl-The_Universe_Within.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：3 / 核心，优先级 86
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_fft_cc_by_nc_sa）
 - 技术标签：2D 形状函数、mask 与抗锯齿、星空、星云、行星与宇宙尺度、曲线_线段距离、SDF_Raymarching、鼠标、音乐 FFT、Bloom_Glow、Hash_随机
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -1090,7 +1090,7 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 
 **对照阅读**
 
-#501 I/O / 音频响应的抽象 I/O 可视化、#129 sound - acid jam / 完整的 Shadertoy Sound pass acid t...、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#388 Hexagone / 音频反应的六角线网 shader
+#418 Starleidoscope / 音乐驱动的星空万花筒、#388 Hexagone / 音频反应的六角线网 shader、#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线、#884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader
 
 **边界与注意**
 
@@ -1104,7 +1104,7 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 - 深读：[doc](../../../deep-generated/shaders/lsKGDW-oilArt.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：5 / 进阶，优先级 86
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_image_codec）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_image_codec_cc_by_nc_sa）
 - 技术标签：纹理、Cubemap、视频与外部媒体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、音乐 FFT、纹理采样、Value_Perlin_Simplex 噪声、体积渲染、依赖音频
 - Pass/Input：pass buffer 3，image 1；input buffer 7，musicstream 2，texture 2；预览 媒体缺失
 

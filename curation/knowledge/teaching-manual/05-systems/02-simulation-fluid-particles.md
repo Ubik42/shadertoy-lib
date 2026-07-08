@@ -75,7 +75,7 @@
 | 技术实现/音视频与输入/鼠标 | 34 |
 | 技术实现/状态与模拟/粒子系统 | 32 |
 | 技术实现/渲染与材质/体积渲染 | 31 |
-| 技术实现/程序信号/Hash_随机 | 29 |
+| 技术实现/程序信号/Hash_随机 | 30 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 29 |
 | 技术实现/几何生成/SDF_Raymarching | 29 |
 
@@ -2238,7 +2238,7 @@ textureLod + mipmap 可以把同一局部 kernel 扩展成多尺度分析。；t
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_rotational_feedback_fluid）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、高度场追踪、键盘、麦克风_摄像头、纹理采样、法线_阴影_AO、反射_折射_Fresnel
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、高度场追踪、键盘、麦克风_摄像头、纹理采样、Hash_随机、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**

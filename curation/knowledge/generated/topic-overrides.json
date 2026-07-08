@@ -1,5 +1,15 @@
 {
   "schema_version": 1,
   "updated_at": "",
-  "overrides": {}
+  "overrides": {
+    "lscczl": {
+      "add": [
+        "patterns-geometry"
+      ],
+      "remove": [
+        "raymarching-sdf",
+        "simulation-fluid"
+      ]
+    }
+  }
 }

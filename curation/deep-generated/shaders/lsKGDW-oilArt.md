@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/lsKGDW
 local_folder: assets/love-top-1000/000349-lsKGDW-oilArt
 thumbnail: assets/love-top-1000/000349-lsKGDW-oilArt/thumbnail.jpg
 render_sample: artifacts/render-samples/lsKGDW-oilArt.png
-deep_status: reviewed_visual_and_code_audio_image_codec
+deep_status: reviewed_visual_and_code_audio_image_codec_cc_by_nc_sa
 draft_source: curation/generated/shaders/lsKGDW-oilArt.md
 ```
 
@@ -76,3 +76,12 @@ Image pass 才是最终美术处理。小分辨率或预览模式下，`drawThum
 - 源码关键点：160 samples packet、6 packet redundancy、pilot tone sample-rate detection、`windowedSinc` 重采样、`FFTBand_update` 频带累积、`decodePhase` 相位位置编码、8 x 8 IDCT、16 桶 oilify。
 - 资源判断：没有模型资源；`musicstream` 是主资产载体，外部 texture 主要用于噪声/辅助采样。
 - 后续可扩展笔记：拆成“Shadertoy 音频数据通道”“mp3 相位编码与 packet 同步”“shader 中的 DCT/IDCT 图像重建”“Oilify 分桶滤镜”四个教学条目。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：这条是音频数据通道/图像编解码工程案例，不应按“油画滤镜”或普通 music visualizer 处理。本地黑屏或纸面噪声是缺少两路 SoundCloud 数据和长时间 warm-up 的结果，不能代表最终画面。
+- 技术定位：Buffer A/B 是两路冗余解码器，从 `musicstream` 波形中做 pilot sample-rate detection、`windowedSinc` 重采样、`FFTBand_update()` 小型 DFT、`decodePhase()` 相位坐标解码、packet locator 和 8x8 block DCT 系数写入；Buffer C 选择误差更低的一路、执行 JPEG-like IDCT、色度重建、缺块扩散和 brush reveal；Image pass 再做 sharpen、`oilify3()` 16 桶亮度直方图和调试视图。
+- 运行依赖判断：两路 musicstream 是主资产，缺失时无法恢复图像；texture 主要提供噪声/辅助采样，buffer 历史用于跨帧积累。这个案例对本地查看器的要求不是“播放音乐”，而是稳定提供可解码音频波形、准确 `iChannelTime` 和足够长的反馈帧数。
+- 许可判断：源码注释标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，且作品涉及原始绘画来源；知识库可作为技术拆解，复用成品图像或源码需单独处理授权。
+- 学习拆解建议：先用 debug samplerate 看 pilot 是否识别，再看 packet locator / block alpha，再关闭 oilify 只看 Buffer C 的 IDCT 重建，最后比较 sharpen/oilify 前后效果。教学手册里应把它放到“音频/媒体作为数据载体”和“shader 内图像重建”交叉章节。

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T09:25:06.561Z",
+  "generated_at": "2026-07-08T09:30:05.333Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "node_count": 118,
   "counts": {
@@ -62,7 +62,7 @@
       "visual.ui-game-education.tutorial-reference": 151
     },
     "all_paths": {
-      "technique": 9855,
+      "technique": 9844,
       "technique.geometry": 1335,
       "technique.geometry.analytic-intersection": 166,
       "technique.geometry.curve-segment": 178,
@@ -86,20 +86,20 @@
       "technique.postprocess.chromatic-rgb-shift": 64,
       "technique.postprocess.crt-glitch-scanline": 39,
       "technique.postprocess.tonemapping": 243,
-      "technique.procedural-signal": 1477,
+      "technique.procedural-signal": 1478,
       "technique.procedural-signal.domain-warp": 50,
       "technique.procedural-signal.fbm": 208,
       "technique.procedural-signal.fractal-folding": 205,
-      "technique.procedural-signal.hash-random": 395,
+      "technique.procedural-signal.hash-random": 396,
       "technique.procedural-signal.noise": 548,
       "technique.procedural-signal.voronoi-cellular": 71,
-      "technique.rendering-material": 1689,
-      "technique.rendering-material.normal-shadow-ao": 591,
+      "technique.rendering-material": 1691,
+      "technique.rendering-material.normal-shadow-ao": 592,
       "technique.rendering-material.path-tracing": 89,
       "technique.rendering-material.pbr-brdf": 81,
       "technique.rendering-material.reflection-refraction-fresnel": 383,
       "technique.rendering-material.subsurface-scattering": 63,
-      "technique.rendering-material.volumetric-rendering": 482,
+      "technique.rendering-material.volumetric-rendering": 483,
       "technique.runtime": 2211,
       "technique.runtime.audio-dependent": 107,
       "technique.runtime.complete-preview": 849,
@@ -110,14 +110,14 @@
       "technique.runtime.preview-issue": 48,
       "technique.runtime.visual-only": 75,
       "technique.runtime.volume-resource": 216,
-      "technique.state-simulation": 986,
+      "technique.state-simulation": 972,
       "technique.state-simulation.cellular-automata": 6,
       "technique.state-simulation.feedback-buffer": 280,
       "technique.state-simulation.fluid": 136,
       "technique.state-simulation.multi-pass": 302,
-      "technique.state-simulation.particles": 128,
+      "technique.state-simulation.particles": 127,
       "technique.state-simulation.reaction-diffusion": 13,
-      "technique.state-simulation.temporal-accumulation": 121,
+      "technique.state-simulation.temporal-accumulation": 108,
       "visual": 1000,
       "visual.abstract-pattern": 120,
       "visual.abstract-pattern.fractal": 34,
@@ -946,7 +946,7 @@
         "technique.runtime"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 9855
+      "all_path_count": 9844
     },
     {
       "id": "geometry",
@@ -1048,7 +1048,7 @@
         "technique.procedural-signal.fractal-folding"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 1477
+      "all_path_count": 1478
     },
     {
       "id": "hash-random",
@@ -1059,7 +1059,7 @@
       "parent_path": "technique.procedural-signal",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 395
+      "all_path_count": 396
     },
     {
       "id": "noise",
@@ -1132,7 +1132,7 @@
         "technique.rendering-material.path-tracing"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 1689
+      "all_path_count": 1691
     },
     {
       "id": "normal-shadow-ao",
@@ -1143,7 +1143,7 @@
       "parent_path": "technique.rendering-material",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 591
+      "all_path_count": 592
     },
     {
       "id": "reflection-refraction-fresnel",
@@ -1187,7 +1187,7 @@
       "parent_path": "technique.rendering-material",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 482
+      "all_path_count": 483
     },
     {
       "id": "path-tracing",
@@ -1301,7 +1301,7 @@
         "technique.state-simulation.cellular-automata"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 986
+      "all_path_count": 972
     },
     {
       "id": "multi-pass",
@@ -1334,7 +1334,7 @@
       "parent_path": "technique.state-simulation",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 121
+      "all_path_count": 108
     },
     {
       "id": "fluid",
@@ -1356,7 +1356,7 @@
       "parent_path": "technique.state-simulation",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 128
+      "all_path_count": 127
     },
     {
       "id": "reaction-diffusion",

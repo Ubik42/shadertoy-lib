@@ -7,7 +7,7 @@ author: BigWIngs
 source_url: https://www.shadertoy.com/view/lscczl
 local_folder: assets/love-top-1000/000645-lscczl-The_Universe_Within
 render_sample: artifacts/render-samples/lscczl-The_Universe_Within.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_audio_fft_cc_by_nc_sa
 ```
 
 ## 视觉判断
@@ -45,3 +45,12 @@ deep_status: reviewed_visual_and_code
 - 资源判断：没有模型或贴图资源；外部 musicstream 真实参与亮度气氛。如果没有真实音频，本地 synthetic fallback 只能近似亮度变化，不能还原原曲旁白/节奏氛围。
 - 当前预览问题：静帧可以复核网络拓扑和多层飞行，但不能覆盖鼠标 parallax 和音频 glow 的动态。
 - 后续排查动作：导出无音频、synthetic FFT、真实音频三组亮度对比；知识库拆“cell hash 程序网络”“多层 2D parallax flythrough”“单频 FFT 氛围增强”三个条目。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：这条是真音乐响应案例，但不是复杂物理粒子或三维 raymarch 场景。它的主体是屏幕空间 cell hash 网络、多层 2D parallax flythrough 和 FFT 驱动的竖向 glow。
+- 技术定位：`N21()` 为网格 cell 生成稳定随机，`GetPos()` 让 3x3 邻域节点缓慢摆动，`NetLayer()` 用线段距离画中心节点、邻接线和 sparkle；主函数用 4 个 `z` 层做缩放/淡入淡出，再用 `texelFetch(iChannel0, ivec2(.7,0), 0).x` 取低频 FFT 强化 glow。
+- 运行依赖判断：没有模型资源；外部 musicstream 是真实视觉输入，缺失时只能用 synthetic FFT 近似亮度脉冲。鼠标只提供轻量 parallax，不改变网络生成逻辑。
+- 许可判断：源码注释写明 Creative Commons Attribution-NonCommercial-ShareAlike 3.0；知识库适合讲方法，复用源码或画面需要遵守非商业和相同方式共享约束。
+- 学习拆解建议：先关闭 FFT 只看 cell 网络，再固定 `NUM_LAYERS=1` 分析单层邻接线，最后恢复 4 层和音频 glow；练习可以把网络连接规则换成 Voronoi 邻域、Delaunay 风格近邻或 UI 背景连线。

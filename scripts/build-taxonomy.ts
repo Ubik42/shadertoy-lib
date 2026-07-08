@@ -159,7 +159,7 @@ const techniqueRules: Rule[] = [
   { path: 'technique.postprocess.crt-glitch-scanline', topicBoosts: ['postprocessing'], signals: terms([['CRT|glitch|scanline|VHS|VCR|故障|扫描线', 18]]) },
   { path: 'technique.state-simulation.multi-pass', topicBoosts: ['multi-pass-feedback'], passBoosts: ['buffer'], signals: terms([['buffer [a-d]|multi.?pass|多 pass', 14]]) },
   { path: 'technique.state-simulation.feedback-buffer', topicBoosts: ['multi-pass-feedback'], signals: terms([['feedback|previous frame|self buffer|上一帧|反馈|texelFetch\\s*\\(\\s*iChannel0', 18]]) },
-  { path: 'technique.state-simulation.temporal-accumulation', topicBoosts: ['multi-pass-feedback'], signals: terms([['temporal|accumulat|reproject|iFrame|时间累积', 16]]) },
+  { path: 'technique.state-simulation.temporal-accumulation', topicBoosts: ['multi-pass-feedback'], signals: terms([['temporal|accumulat|reproject|history buffer|时间累积|历史缓冲', 16]]) },
   { path: 'technique.state-simulation.fluid', topicBoosts: ['simulation-fluid'], signals: terms([['fluid|advection|velocity|pressure|navier|流体|速度场|压力场', 18]]) },
   { path: 'technique.state-simulation.particles', topicBoosts: ['simulation-fluid'], signals: terms([['particle|particles|粒子', 16]]) },
   { path: 'technique.state-simulation.reaction-diffusion', topicBoosts: ['simulation-fluid'], signals: terms([['reaction.?diffusion|反应扩散', 20]]) },
@@ -286,6 +286,9 @@ function visualHaystack(record: KnowledgeRecord): string {
 
 function scoreRule(rule: Rule, record: KnowledgeRecord, haystack: string, includeBoosts = true): RuleResult {
   if (rule.path === 'technique.media-input.music-fft' && !hasActiveMusicInput(record, haystack)) {
+    return { path: rule.path, score: 0, matched_terms: [] };
+  }
+  if (rule.path === 'technique.state-simulation.particles' && !(record.topics ?? []).includes('simulation-fluid')) {
     return { path: rule.path, score: 0, matched_terms: [] };
   }
 

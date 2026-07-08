@@ -55,7 +55,7 @@
       "reviewed_code_preview_failed_restricted": 1,
       "reviewed_code_preview_limited": 7,
       "reviewed_code_render_input_limited": 1,
-      "reviewed_visual_and_code": 542,
+      "reviewed_visual_and_code": 540,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
       "reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep": 1,
@@ -75,7 +75,8 @@
       "reviewed_visual_and_code_archimedean_spiral_decorated_sdf_deep": 1,
       "reviewed_visual_and_code_audio_contract": 1,
       "reviewed_visual_and_code_audio_eclipse_hsl_ring_deep": 1,
-      "reviewed_visual_and_code_audio_image_codec": 1,
+      "reviewed_visual_and_code_audio_fft_cc_by_nc_sa": 1,
+      "reviewed_visual_and_code_audio_image_codec_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_audio_input": 1,
       "reviewed_visual_and_code_audio_input_cc_by_nc_sa_3": 2,
       "reviewed_visual_and_code_audio_motion_blur": 1,
@@ -186,6 +187,7 @@
       "reviewed_visual_and_code_humanimation_mocap_feedback": 1,
       "reviewed_visual_and_code_hyperbolic_poincare_weave": 1,
       "reviewed_visual_and_code_impossible_ring_raymarch": 1,
+      "reviewed_visual_and_code_input_debug_hud": 1,
       "reviewed_visual_and_code_input_mouse_events_restricted_deep": 1,
       "reviewed_visual_and_code_input_time_watch_restricted_deep": 1,
       "reviewed_visual_and_code_interactive_curve_reflection_feedback_deep": 1,
@@ -410,7 +412,7 @@
       },
       {
         "id": "cc_by_nc_sa",
-        "count": 56
+        "count": 58
       },
       {
         "id": "restricted_source",
@@ -426,7 +428,7 @@
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 784
+        "count": 783
       },
       {
         "id": "procedural-noise",
@@ -471,12 +473,12 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 234
+        "count": 233
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 447
+        "count": 448
       },
       {
         "id": "space-energy",

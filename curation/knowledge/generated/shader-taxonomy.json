@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T09:25:06.561Z",
+  "generated_at": "2026-07-08T09:30:05.333Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -63,7 +63,7 @@
       "visual.ui-game-education.tutorial-reference": 151
     },
     "all_paths": {
-      "technique": 9855,
+      "technique": 9844,
       "technique.geometry": 1335,
       "technique.geometry.analytic-intersection": 166,
       "technique.geometry.curve-segment": 178,
@@ -87,20 +87,20 @@
       "technique.postprocess.chromatic-rgb-shift": 64,
       "technique.postprocess.crt-glitch-scanline": 39,
       "technique.postprocess.tonemapping": 243,
-      "technique.procedural-signal": 1477,
+      "technique.procedural-signal": 1478,
       "technique.procedural-signal.domain-warp": 50,
       "technique.procedural-signal.fbm": 208,
       "technique.procedural-signal.fractal-folding": 205,
-      "technique.procedural-signal.hash-random": 395,
+      "technique.procedural-signal.hash-random": 396,
       "technique.procedural-signal.noise": 548,
       "technique.procedural-signal.voronoi-cellular": 71,
-      "technique.rendering-material": 1689,
-      "technique.rendering-material.normal-shadow-ao": 591,
+      "technique.rendering-material": 1691,
+      "technique.rendering-material.normal-shadow-ao": 592,
       "technique.rendering-material.path-tracing": 89,
       "technique.rendering-material.pbr-brdf": 81,
       "technique.rendering-material.reflection-refraction-fresnel": 383,
       "technique.rendering-material.subsurface-scattering": 63,
-      "technique.rendering-material.volumetric-rendering": 482,
+      "technique.rendering-material.volumetric-rendering": 483,
       "technique.runtime": 2211,
       "technique.runtime.audio-dependent": 107,
       "technique.runtime.complete-preview": 849,
@@ -111,14 +111,14 @@
       "technique.runtime.preview-issue": 48,
       "technique.runtime.visual-only": 75,
       "technique.runtime.volume-resource": 216,
-      "technique.state-simulation": 986,
+      "technique.state-simulation": 972,
       "technique.state-simulation.cellular-automata": 6,
       "technique.state-simulation.feedback-buffer": 280,
       "technique.state-simulation.fluid": 136,
       "technique.state-simulation.multi-pass": 302,
-      "technique.state-simulation.particles": 128,
+      "technique.state-simulation.particles": 127,
       "technique.state-simulation.reaction-diffusion": 13,
-      "technique.state-simulation.temporal-accumulation": 121,
+      "technique.state-simulation.temporal-accumulation": 108,
       "visual": 1000,
       "visual.abstract-pattern": 120,
       "visual.abstract-pattern.fractal": 34,
@@ -662,7 +662,7 @@
           "topic:procedural-noise",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
@@ -2842,8 +2842,7 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "technique.runtime.missing-media",
-        "technique.state-simulation.particles"
+        "technique.runtime.missing-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
@@ -2855,8 +2854,7 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源",
-        "技术实现/状态与模拟/粒子系统"
+        "技术实现/运行能力/缺失媒体资源"
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
@@ -2869,7 +2867,6 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
-        "technique.state-simulation.particles",
         "visual.organic-character.cell-biological"
       ],
       "confidence": 0.95,
@@ -2879,22 +2876,18 @@
           "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
-          "particle|particles|粒子",
-          "topic:simulation-fluid",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "segment|bezier|curve|line distance|线段距离|曲线",
-          "bloom|glow|辉光|光晕"
+          "bloom|glow|辉光|光晕",
+          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
         ],
         "topics": [
           "shader-fundamentals",
-          "raymarching-sdf",
           "procedural-noise",
-          "simulation-fluid",
+          "patterns-geometry",
           "space-energy",
           "audio-sound",
           "interaction-game-ui"
@@ -2920,7 +2913,7 @@
           "musicstream": 1
         },
         "preview_capability": "missing-media",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_audio_fft_cc_by_nc_sa"
       }
     },
     {
@@ -3047,17 +3040,20 @@
       "secondary_paths": [
         "technique.procedural-signal.fractal-folding",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.feedback-buffer"
+        "technique.state-simulation.feedback-buffer",
+        "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/反馈 Buffer"
+        "技术实现/状态与模拟/反馈 Buffer",
+        "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
         "technique.procedural-signal.fractal-folding",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
+        "technique.state-simulation.temporal-accumulation",
         "visual.ui-game-education.tutorial-reference"
       ],
       "confidence": 0.95,
@@ -3067,7 +3063,8 @@
           "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
-          "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0"
+          "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "shader-fundamentals",
@@ -3110,6 +3107,7 @@
         "technique.media-input.keyboard",
         "technique.media-input.mic-webcam",
         "technique.media-input.texture-sampling",
+        "technique.procedural-signal.hash-random",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
@@ -3119,14 +3117,14 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.particles",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/纹理采样",
+        "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
@@ -3136,14 +3134,14 @@
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/粒子系统",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
         "technique.geometry.heightfield",
         "technique.media-input.keyboard",
         "technique.media-input.mic-webcam",
         "technique.media-input.texture-sampling",
+        "technique.procedural-signal.hash-random",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
@@ -3154,7 +3152,6 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "technique.state-simulation.temporal-accumulation",
         "visual.material-object.glass-crystal-gem"
       ],
       "confidence": 0.88,
@@ -3175,8 +3172,8 @@
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "particle|particles|粒子",
-          "temporal|accumulat|reproject|iFrame|时间累积",
-          "mic|webcam|麦克风|摄像头"
+          "mic|webcam|麦克风|摄像头",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "lighting-materials",
@@ -5251,7 +5248,7 @@
           "topic:procedural-noise",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture",
@@ -5623,7 +5620,7 @@
           "antialias|AA|FXAA|抗锯齿",
           "bloom|glow|辉光|光晕",
           "tonemap|tonemap|ACES|gamma|色调映射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
@@ -6465,7 +6462,7 @@
           "fbm|多层噪声|octave",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
@@ -7753,7 +7750,7 @@
           "topic:procedural-noise",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "noise|simplex|perlin|value noise|噪声",
@@ -10170,7 +10167,7 @@
           "sound pass|mainSound|合成声音",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
@@ -10906,7 +10903,7 @@
           "topic:multi-pass-feedback",
           "antialias|AA|FXAA|抗锯齿",
           "topic:postprocessing",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf"
         ],
@@ -10968,8 +10965,7 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
-        "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
@@ -10986,8 +10982,7 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
@@ -11005,7 +11000,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation",
         "visual.ui-game-education.font-text"
       ],
       "confidence": 0.91,
@@ -11023,11 +11017,11 @@
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "input:video",
           "video|视频",
-          "temporal|accumulat|reproject|iFrame|时间累积",
-          "topic:multi-pass-feedback",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
-          "hash|random|rand (|随机"
+          "hash|random|rand (|随机",
+          "topic:procedural-noise",
+          "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "shader-fundamentals",
@@ -11069,7 +11063,7 @@
           "video": 1
         },
         "preview_capability": "visual-only",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_input_debug_hud"
       }
     },
     {
@@ -11286,7 +11280,7 @@
           "topic:postprocessing",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
@@ -11630,7 +11624,7 @@
           "texture": 2
         },
         "preview_capability": "missing-media",
-        "deep_status": "reviewed_visual_and_code_audio_image_codec"
+        "deep_status": "reviewed_visual_and_code_audio_image_codec_cc_by_nc_sa"
       }
     },
     {
@@ -13591,13 +13585,13 @@
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.crt-glitch-scanline",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.particles",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -13608,13 +13602,13 @@
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/CRT_Glitch_扫描线",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/粒子系统",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -13625,13 +13619,13 @@
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.crt-glitch-scanline",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "technique.state-simulation.temporal-accumulation",
         "visual.ui-game-education.tutorial-reference"
       ],
       "confidence": 0.95,
@@ -13650,10 +13644,10 @@
           "topic:multi-pass-feedback",
           "particle|particles|粒子",
           "topic:simulation-fluid",
-          "temporal|accumulat|reproject|iFrame|时间累积",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
+          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
+          "topic:raymarching-sdf"
         ],
         "topics": [
           "shader-fundamentals",
@@ -13923,7 +13917,7 @@
           "antialias|AA|FXAA|抗锯齿",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "particle|particles|粒子",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection",
@@ -14320,7 +14314,7 @@
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture"
@@ -14444,7 +14438,7 @@
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "segment|bezier|curve|line distance|线段距离|曲线"
         ],
@@ -15132,7 +15126,7 @@
           "topic:fractal-folding",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback"
         ],
         "topics": [
@@ -17266,7 +17260,7 @@
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
           "topic:simulation-fluid",
-          "temporal|accumulat|reproject|iFrame|时间累积"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "shader-fundamentals",
@@ -18578,7 +18572,7 @@
           "topic:multi-pass-feedback",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "mic|webcam|麦克风|摄像头",
@@ -20586,7 +20580,7 @@
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "buffer [a-d]|multipass|多 pass",
           "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
@@ -22498,7 +22492,7 @@
           "topic:multi-pass-feedback",
           "particle|particles|粒子",
           "topic:simulation-fluid",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "input:texture",
           "topic:texture-media",
           "hash|random|rand (|随机",
@@ -22961,8 +22955,7 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
@@ -22975,8 +22968,7 @@
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
@@ -22990,7 +22982,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation",
         "visual.abstract-pattern.tiling-voronoi"
       ],
       "confidence": 0.71,
@@ -23004,15 +22995,14 @@
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
-          "temporal|accumulat|reproject|iFrame|时间累积",
-          "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "voronoi|cellular|worley|iqnoise",
-          "segment|bezier|curve|line distance|线段距离|曲线"
+          "segment|bezier|curve|line distance|线段距离|曲线",
+          "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪"
         ],
         "topics": [
           "shader-fundamentals",
@@ -23212,7 +23202,7 @@
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "raymarching-sdf",
@@ -25477,7 +25467,7 @@
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "topic:lighting-materials",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mouse|iMouse|鼠标"
         ],
         "topics": [
@@ -26195,7 +26185,7 @@
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "subsurface|SSS|translucency|次表面|透光|thickness",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "raymarching-sdf",
@@ -27751,7 +27741,7 @@
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
           "topic:simulation-fluid",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
@@ -28169,8 +28159,7 @@
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
-        "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/高度场追踪",
@@ -28184,8 +28173,7 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
         "technique.geometry.heightfield",
@@ -28200,7 +28188,6 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation",
         "visual.nature.water.ocean-sea"
       ],
       "confidence": 0.82,
@@ -28218,7 +28205,6 @@
           "topic:simulation-fluid",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
-          "temporal|accumulat|reproject|iFrame|时间累积",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪",
           "mouse|iMouse|鼠标",
@@ -28761,7 +28747,7 @@
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf"
         ],
@@ -29264,7 +29250,7 @@
           "topic:procedural-noise",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
@@ -30312,7 +30298,7 @@
           "RGB shift|chromatic|色散|色差",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture"
@@ -30409,7 +30395,7 @@
           "topic:multi-pass-feedback",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture",
@@ -31222,7 +31208,7 @@
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
           "topic:simulation-fluid",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
@@ -34117,7 +34103,7 @@
           "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
@@ -34283,7 +34269,7 @@
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection",
           "mouse|iMouse|鼠标"
         ],
@@ -35015,8 +35001,7 @@
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
-        "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
         "技术实现/音视频与输入/键盘",
@@ -35031,8 +35016,7 @@
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
         "technique.media-input.keyboard",
@@ -35048,7 +35032,6 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation",
         "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
       "confidence": 0.71,
@@ -35336,7 +35319,7 @@
           "topic:postprocessing",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "noise|simplex|perlin|value noise|噪声",
@@ -36867,7 +36850,7 @@
           "tonemap|tonemap|ACES|gamma|色调映射",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
-          "temporal|accumulat|reproject|iFrame|时间累积"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "raymarching-sdf",
@@ -38784,7 +38767,7 @@
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection",
@@ -38864,7 +38847,7 @@
           "topic:simulation-fluid",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
-          "temporal|accumulat|reproject|iFrame|时间累积"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "shader-fundamentals",
@@ -41379,7 +41362,7 @@
           "topic:fractal-folding",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "video|视频",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
@@ -43200,7 +43183,7 @@
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
           "topic:simulation-fluid",
-          "temporal|accumulat|reproject|iFrame|时间累积"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "raymarching-sdf",
@@ -43248,8 +43231,7 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
@@ -43258,8 +43240,7 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
@@ -43269,7 +43250,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation",
         "visual.material-object.metal-pbr"
       ],
       "confidence": 0.79,
@@ -43279,8 +43259,6 @@
           "金属|金属感|metal|metallic|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
-          "temporal|accumulat|reproject|iFrame|时间累积",
-          "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture",
@@ -43393,7 +43371,7 @@
           "topic:postprocessing",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mic|webcam|麦克风|摄像头",
           "input:texture"
         ],
@@ -44050,7 +44028,7 @@
           "antialias|AA|FXAA|抗锯齿",
           "topic:postprocessing",
           "tonemap|tonemap|ACES|gamma|色调映射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
@@ -49693,7 +49671,7 @@
           "topic:procedural-noise",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "noise|simplex|perlin|value noise|噪声"
         ],
@@ -50967,7 +50945,7 @@
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf"
         ],
@@ -52949,7 +52927,7 @@
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
-          "temporal|accumulat|reproject|iFrame|时间累积"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "raymarching-sdf",
@@ -53479,7 +53457,7 @@
           "topic:multi-pass-feedback",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture",
@@ -55470,8 +55448,7 @@
         "technique.runtime.preview-issue",
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -55484,8 +55461,7 @@
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -55499,7 +55475,6 @@
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation",
         "visual.postprocess-media.blur-dof-bokeh"
       ],
       "confidence": 0.74,
@@ -55515,7 +55490,6 @@
           "topic:fractal-folding",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "temporal|accumulat|reproject|iFrame|时间累积",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
@@ -55739,7 +55713,7 @@
           "bloom|glow|辉光|光晕",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map ("
         ],
         "topics": [
@@ -57576,7 +57550,7 @@
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "noise|simplex|perlin|value noise|噪声",
@@ -59377,8 +59351,7 @@
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/解析几何求交",
@@ -59391,8 +59364,7 @@
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
         "technique.geometry.analytic-intersection",
@@ -59406,7 +59378,6 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation",
         "visual.nature.water.ocean-sea"
       ],
       "confidence": 0.82,
@@ -59420,15 +59391,14 @@
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
-          "temporal|accumulat|reproject|iFrame|时间累积",
-          "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪",
           "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection",
-          "hash|random|rand (|随机"
+          "hash|random|rand (|随机",
+          "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "shader-fundamentals",
@@ -60265,7 +60235,7 @@
           "topic:multi-pass-feedback",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -60744,7 +60714,7 @@
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mouse|iMouse|鼠标"
         ],
         "topics": [
@@ -61126,7 +61096,7 @@
           "topic:simulation-fluid",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "particle|particles|粒子",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
@@ -61385,7 +61355,7 @@
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui"
         ],
@@ -61437,8 +61407,7 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -61451,8 +61420,7 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -61466,7 +61434,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation",
         "visual.organic-character.creature-animal"
       ],
       "confidence": 0.82,
@@ -61478,7 +61445,6 @@
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "temporal|accumulat|reproject|iFrame|时间累积",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -61590,7 +61556,7 @@
           "topic:multi-pass-feedback",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -62031,7 +61997,7 @@
           "topic:lighting-materials",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "raymarching-sdf",
@@ -62263,7 +62229,7 @@
           "tonemap|tonemap|ACES|gamma|色调映射",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
-          "temporal|accumulat|reproject|iFrame|时间累积"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "shader-fundamentals",
@@ -62947,7 +62913,7 @@
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
-          "temporal|accumulat|reproject|iFrame|时间累积"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "raymarching-sdf",
@@ -63063,7 +63029,7 @@
           "topic:lighting-materials",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "shader-fundamentals",
@@ -63171,7 +63137,7 @@
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机"
@@ -63465,7 +63431,7 @@
           "topic:multi-pass-feedback",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
@@ -63655,7 +63621,7 @@
           "tonemap|tonemap|ACES|gamma|色调映射",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
@@ -64346,7 +64312,7 @@
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture",
@@ -64876,7 +64842,7 @@
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map ("
@@ -65274,7 +65240,7 @@
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "tonemap|tonemap|ACES|gamma|色调映射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture",
@@ -66003,7 +65969,7 @@
           "topic:postprocessing",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "buffer [a-d]|multipass|多 pass",
@@ -66864,8 +66830,7 @@
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.particles",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/解析几何求交",
@@ -66878,8 +66843,7 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/粒子系统",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
         "technique.geometry.analytic-intersection",
@@ -66893,7 +66857,6 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "technique.state-simulation.temporal-accumulation",
         "visual.material-object.glass-crystal-gem"
       ],
       "confidence": 0.88,
@@ -66909,13 +66872,13 @@
           "topic:multi-pass-feedback",
           "particle|particles|粒子",
           "topic:simulation-fluid",
-          "temporal|accumulat|reproject|iFrame|时间累积",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "noise|simplex|perlin|value noise|噪声",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
         ],
         "topics": [
           "raymarching-sdf",
@@ -67385,6 +67348,7 @@
         "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
         "technique.postprocess.tonemapping",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
@@ -67392,8 +67356,7 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
@@ -67402,6 +67365,7 @@
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
         "技术实现/后处理/色调映射",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/反射_折射_Fresnel",
@@ -67409,8 +67373,7 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
@@ -67419,6 +67382,7 @@
         "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
         "technique.postprocess.tonemapping",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
@@ -67427,7 +67391,6 @@
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation",
         "visual.material-object.metal-pbr"
       ],
       "confidence": 0.79,
@@ -67449,7 +67412,7 @@
           "topic:postprocessing",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
-          "temporal|accumulat|reproject|iFrame|时间累积"
+          "mouse|iMouse|鼠标"
         ],
         "topics": [
           "raymarching-sdf",
@@ -67560,7 +67523,7 @@
           "topic:multi-pass-feedback",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
@@ -67719,7 +67682,7 @@
           "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
@@ -67776,8 +67739,7 @@
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
-        "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/高度场追踪",
@@ -67792,8 +67754,7 @@
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
         "technique.geometry.heightfield",
@@ -67809,7 +67770,6 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation",
         "visual.cosmic-sci-fi.planet-moon"
       ],
       "confidence": 0.71,
@@ -67825,13 +67785,13 @@
           "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
-          "temporal|accumulat|reproject|iFrame|时间累积",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
           "noise|simplex|perlin|value noise|噪声",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "topic:lighting-materials"
+          "topic:lighting-materials",
+          "texture (|textureLod|texelFetch (|纹理采样|贴图采样"
         ],
         "topics": [
           "shader-fundamentals",
@@ -68210,7 +68170,7 @@
           "topic:simulation-fluid",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mouse|iMouse|鼠标"
         ],
         "topics": [
@@ -68757,7 +68717,7 @@
           "topic:lighting-materials",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "raymarching-sdf",
@@ -69132,7 +69092,7 @@
           "topic:postprocessing",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
@@ -70906,7 +70866,7 @@
           "topic:lighting-materials",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "shader-fundamentals",
@@ -71972,8 +71932,7 @@
         "technique.media-input.video",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
-        "technique.runtime.complete-preview",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/解析几何求交",
@@ -71982,8 +71941,7 @@
         "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
         "technique.geometry.analytic-intersection",
@@ -71993,7 +71951,6 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
-        "technique.state-simulation.temporal-accumulation",
         "visual.ui-game-education.tutorial-reference"
       ],
       "confidence": 0.95,
@@ -72001,8 +71958,6 @@
         "visual_score": 36,
         "matched_terms": [
           "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
-          "temporal|accumulat|reproject|iFrame|时间累积",
-          "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "noise|simplex|perlin|value noise|噪声",
@@ -72103,7 +72058,7 @@
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "tonemap|tonemap|ACES|gamma|色调映射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
@@ -73192,7 +73147,7 @@
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
           "topic:simulation-fluid",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
@@ -73763,7 +73718,7 @@
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
           "antialias|AA|FXAA|抗锯齿",
-          "temporal|accumulat|reproject|iFrame|时间累积"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "procedural-noise",
@@ -75024,7 +74979,7 @@
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
           "topic:simulation-fluid",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
@@ -75103,7 +75058,7 @@
           "topic:fractal-folding",
           "antialias|AA|FXAA|抗锯齿",
           "topic:postprocessing",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
@@ -75202,7 +75157,7 @@
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
@@ -76059,7 +76014,7 @@
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map ("
@@ -76432,7 +76387,7 @@
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "tonemap|tonemap|ACES|gamma|色调映射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "hash|random|rand (|随机",
           "topic:procedural-noise"
         ],
@@ -77585,7 +77540,7 @@
           "topic:multi-pass-feedback",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -78355,7 +78310,7 @@
           "tonemap|tonemap|ACES|gamma|色调映射",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
@@ -78559,7 +78514,7 @@
           "topic:lighting-materials",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "raymarching-sdf",
@@ -79407,7 +79362,7 @@
           "topic:lighting-materials",
           "particle|particles|粒子",
           "topic:simulation-fluid",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
@@ -80576,7 +80531,7 @@
           "topic:lighting-materials",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
@@ -81424,7 +81379,7 @@
           "topic:multi-pass-feedback",
           "antialias|AA|FXAA|抗锯齿",
           "tonemap|tonemap|ACES|gamma|色调映射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -81520,7 +81475,7 @@
           "水彩|素描|风格化|手绘|watercolor|sketch|stylization|paint|ink|drawing|drawings",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
@@ -83812,7 +83767,7 @@
           "tonemap|tonemap|ACES|gamma|色调映射",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture",
@@ -83982,8 +83937,7 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "technique.state-simulation.reaction-diffusion",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.state-simulation.reaction-diffusion"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/体素_网格遍历",
@@ -83998,8 +83952,7 @@
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
-        "技术实现/状态与模拟/反应扩散",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/反应扩散"
       ],
       "all_paths": [
         "technique.geometry.voxel-grid",
@@ -84015,7 +83968,6 @@
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.reaction-diffusion",
-        "technique.state-simulation.temporal-accumulation",
         "visual.material-object.architecture-city-interior"
       ],
       "confidence": 0.88,
@@ -84033,11 +83985,11 @@
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "particle|particles|粒子",
-          "temporal|accumulat|reproject|iFrame|时间累积",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "voxel|DDA|grid traversal|体素|网格遍历",
-          "voronoi|cellular|worley|iqnoise"
+          "voronoi|cellular|worley|iqnoise",
+          "hash|random|rand (|随机"
         ],
         "topics": [
           "lighting-materials",
@@ -85534,7 +85486,7 @@
           "topic:procedural-noise",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
@@ -85808,7 +85760,7 @@
           "topic:path-tracing",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture",
@@ -88031,7 +87983,7 @@
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "raymarch|spheretrac|sdf|distancefield|距离场|map ("
         ],
         "topics": [
@@ -88775,7 +88727,8 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
-        "technique.runtime.external-media"
+        "technique.runtime.external-media",
+        "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
         "技术实现/音视频与输入/音乐 FFT",
@@ -88784,7 +88737,8 @@
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体"
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
         "technique.media-input.music-fft",
@@ -88794,6 +88748,7 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
+        "technique.state-simulation.temporal-accumulation",
         "visual.ui-game-education.tutorial-reference"
       ],
       "confidence": 0.95,
@@ -88806,7 +88761,8 @@
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "topic:texture-media",
           "bloom|glow|辉光|光晕",
-          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "shader-fundamentals",
@@ -89445,7 +89401,7 @@
           "antialias|AA|FXAA|抗锯齿",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf"
@@ -89734,7 +89690,7 @@
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
           "mouse|iMouse|鼠标"
         ],
         "topics": [

@@ -5,204 +5,35 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 286,
+    "queued_count": 283,
     "p0": 0,
-    "p1": 36,
+    "p1": 33,
     "p2": 250,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 21,
-    "needs_quality_audit": 286
+    "quality_audited": 24,
+    "needs_quality_audit": 283
   },
   "counts_by_category": {
-    "top-200-audit": 191,
-    "complex-technique": 190,
-    "multi-pass-feedback": 132,
-    "preview-capability-gap": 89,
-    "media-runtime-audit": 84,
-    "interaction-audit": 51,
-    "missing-media": 44,
+    "complex-technique": 189,
+    "top-200-audit": 188,
+    "multi-pass-feedback": 130,
+    "preview-capability-gap": 86,
+    "media-runtime-audit": 81,
+    "interaction-audit": 50,
+    "missing-media": 42,
     "preview-or-render-issue": 32,
     "rights-risk-review": 10
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 36,
+    "P1": 33,
     "P2": 250
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 286
+    "needs-quality-audit": 283
   },
   "queue": [
-    {
-      "id": "lscczl",
-      "name": "The Universe Within",
-      "zh_subtitle": "音乐响应的抽象网络飞行 shader",
-      "author": "BigWIngs",
-      "likes": 645,
-      "sequence": 30,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 30).",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lscczl",
-      "document_path": "curation/deep-generated/shaders/lscczl-The_Universe_Within.md",
-      "local_folder": "assets/love-top-1000/000645-lscczl-The_Universe_Within",
-      "render_sample": "artifacts/render-samples/lscczl-The_Universe_Within.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "simulation-fluid",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/jason-burruss-remixes/terrence-mckenna-mashup"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "llySRh",
-      "name": "iResolution, iMouse, iDate, etc",
-      "zh_subtitle": "Shadertoy 调试与工具面板",
-      "author": "FabriceNeyret2",
-      "likes": 356,
-      "sequence": 116,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "interaction-audit",
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 116).",
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input.",
-        "Uses video input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/llySRh",
-      "document_path": "curation/deep-generated/shaders/llySRh-iResolution_iMouse_iDate_etc.md",
-      "local_folder": "assets/love-top-1000/000356-llySRh-iResolution_iMouse_iDate_etc",
-      "render_sample": "artifacts/render-samples/llySRh-iResolution_iMouse_iDate_etc.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "multi-pass-feedback",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1,
-        "music": 1,
-        "texture": 1,
-        "video": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "lsKGDW",
-      "name": "oilArt",
-      "zh_subtitle": "把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成...",
-      "author": "and",
-      "likes": 349,
-      "sequence": 123,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 123).",
-        "Preview capability is missing-media.",
-        "2 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsKGDW",
-      "document_path": "curation/deep-generated/shaders/lsKGDW-oilArt.md",
-      "local_folder": "assets/love-top-1000/000349-lsKGDW-oilArt",
-      "render_sample": "artifacts/render-samples/lsKGDW-oilArt.png",
-      "deep_status": "reviewed_visual_and_code_audio_image_codec",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "multi-pass-feedback",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 7,
-        "musicstream": 2,
-        "texture": 2
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/user-470401467/st-image-2e",
-        "musicstream:ch0:https://soundcloud.com/user-470401467/st-image-2e-3"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "MlVfDR",
       "name": "Fluid Mosaic",
