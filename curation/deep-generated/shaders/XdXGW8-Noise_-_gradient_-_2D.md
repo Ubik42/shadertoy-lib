@@ -50,3 +50,17 @@ Noise - gradient - 2D 是一个 gradient noise 教学 shader。它用格点随�
 - 本地截图：`artifacts/render-samples/XdXGW8-Noise_-_gradient_-_2D.png`
 - 本地源码：`assets/love-top-1000/000149-XdXGW8-Noise_-_gradient_-_2D/image.glsl`
 - Pass：single image pass，无外部输入。
+
+## 二次复查记录
+
+这篇应和 `lsf3WH` 的 value noise 成对放进“程序噪声基础”。value noise 在格点上存随机标量再插值，gradient noise 则在格点上存随机方向，并把随机方向与当前点到格点的位移做 dot product。这个差异是它比 value noise 更连续、更少块状感的根本原因。
+
+源码里 `grad(i+corner)` 和 `f-corner` 的点积是核心，后面的 `mix` 和插值曲线只是把四个角贡献平滑组合起来。教学时应让读者先画出一个 cell 的四个角梯度，再理解为什么采样点移动时，点积会形成平滑变化的局部坡面。
+
+右侧 fBM 继续说明“基础噪声”和“可用自然纹理”之间还有 octave 组合这一步。它不是单独的完整材质，而是 noise family 的第二个基础砖块，适合后续连接地形、云、火、材质 bump 和 domain warp。
+
+## 后续复查重点
+
+- 在噪声章节做 value noise 与 gradient noise 的逐项对照表。
+- 补一张单 cell 四角 gradient 与位移点积的示意图。
+- 后续把 `XsX3zB 3d simplex noise` 接到同一学习链路里。

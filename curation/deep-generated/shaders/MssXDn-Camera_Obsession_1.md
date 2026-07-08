@@ -61,6 +61,14 @@ Pass 结构如下：
 - 增加一个可交互版，调整焦距、光圈半径和 film size。
 - 与已有 bloom / DOF shader 对比，区分“几何散景绘制”和“图像后处理模糊”。
 
+## 二次复查记录
+
+这篇应放在“相机光学近似/点光源散景”的章节，而不是普通粒子 shader。它没有先渲染清晰图再整屏模糊，而是直接对每个点光源计算薄透镜下的 circle of confusion 半径 `confradius`，然后在片元里画对应大小的 bokeh 圆和星芒。
+
+核心变量都带物理语义：`focallength`、`focaldistance`、`filmsize`、`lensradius`、`filmdistance`。这些名字使它非常适合教学焦距、焦平面、胶片平面和光圈半径如何影响散景大小。`starline`/`star` 则展示了另一类镜头伪影：把一维衍射线旋转成三组方向，形成六向星芒。
+
+它的独特亮点是把“相机效果”从后处理里拿出来，用几何/光学参数直接生成。手册里应明确它和 DOF blur、bloom、lens flare 的边界：这里主要是点光源 kernel 绘制，适合少量明亮粒子，不适合对任意复杂场景做真实景深。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/MssXDn-Camera_Obsession_1.md`

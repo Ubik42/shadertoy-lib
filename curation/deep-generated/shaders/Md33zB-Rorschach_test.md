@@ -50,3 +50,17 @@ Rorschach test 是一个镜像阈值噪声生成墨迹图案的 shader。它用 
 - 本地截图：`artifacts/render-samples/Md33zB-Rorschach_test.png`
 - 本地源码：`assets/love-top-1000/000149-Md33zB-Rorschach_test/image.glsl`
 - Pass：single image pass，无外部输入。
+
+## 二次复查记录
+
+这篇适合放在“把噪声约束成图案语义”的小节。它不是单纯展示 fBM，而是用水平折叠、中心偏置和阈值把连续噪声变成具象的心理测试墨迹。`uv.x = 1.0 - abs(1.0 - uv.x * 2.0)` 是最重要的一行：左右两侧采同一份噪声，图案天然镜像。
+
+教学上应拆成三步：先看原始 fBM，理解它只是连续灰度场；再加 `sqrt(uv.x) - abs(0.5 - uv.y)`，让墨迹更集中在竖直中心；最后用 `smoothstep(0.65, 0.71, blot)` 把灰度变成遮罩。第二层 `shade` 只是给墨色内部增加浓淡变化，纸色和暗角则把抽象遮罩包装成“墨迹在纸上”的媒介感。
+
+它的独特价值在于说明“程序图案的主题感常来自坐标约束和阈值设计”。同样的 simplex fBM 如果不做镜像和偏置，就只是普通云纹；加上构图规则后才变成 Rorschach inkblot。
+
+## 后续复查重点
+
+- 与 kaleidoscope、bilateral symmetry、polar symmetry 图案放在同一小节。
+- 补一个分阶段示意：raw fBM、mirror fBM、threshold mask、paper/ink composite。
+- 保留 simplex noise attribution，避免把噪声函数当作无来源公共模板。

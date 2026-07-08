@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 59，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 62，二次审计候选 46
 
 高频辅助技术：
 
@@ -1481,7 +1481,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#170 Fish swimming / 用骨架式 SDF 建模的游鱼 shader、#84 CineShader Lava / 简洁的 CineShader raymarch 模板、#744 Flying Centipede / 单 pass 程序生物 shader、#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader
+#641 Cubic Dispersal / 动态递归细分立方阵列 shader、#170 Fish swimming / 用骨架式 SDF 建模的游鱼 shader、#84 CineShader Lava / 简洁的 CineShader raymarch 模板、#744 Flying Centipede / 单 pass 程序生物 shader
 
 **边界与注意**
 
@@ -1868,7 +1868,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 - 深读：[doc](../../../deep-generated/shaders/fldXWS-Cubic_Dispersal.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_interactive_note）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_interactive_note）
 - 技术标签：体素、网格遍历与离散空间、半透明、次表面散射与有机材质、Hash、随机、噪声与 fBM、SDF_Raymarching、体素_网格遍历、鼠标、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1892,7 +1892,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 
 **对照阅读**
 
-#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader、#185 Dolphin / 无模型的程序化海豚 shader、#392 Sphere FBM / 用 sphere fields 构造 FBM 距离场的 SDF 示例、#88 Abstract Corridor / 抽象破碎隧道 raymarch
+#185 Dolphin / 无模型的程序化海豚 shader、#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列
 
 **边界与注意**
 
@@ -2169,7 +2169,7 @@ sceneDist 用基本 SDF 拼角色：shoesDist 处理两只红鞋，主体是球�
 - 深读：[doc](../../../deep-generated/shaders/MdBSDt-Bacterium.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、纹理采样、抗锯齿、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -2207,7 +2207,7 @@ Bacterium 是一个显微镜风格 SDF 细菌场景。它用重复胶囊体和�
 - 深读：[doc](../../../deep-generated/shaders/MlBSDW-Entangled_Vines.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_texture_input_cc_by_nc_sa_component）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_texture_input_cc_by_nc_sa_component）
 - 技术标签：纹理、Cubemap、视频与外部媒体、云、雾、烟与体积积分、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -2345,7 +2345,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 
 **对照阅读**
 
-#185 Dolphin / 无模型的程序化海豚 shader、#744 Flying Centipede / 单 pass 程序生物 shader、#919 Ray Marching Experiment 43 / 纹理位移的反射/折射球壳 raymarch 实验、#641 Cubic Dispersal / 动态递归细分立方阵列 shader
+#185 Dolphin / 无模型的程序化海豚 shader、#641 Cubic Dispersal / 动态递归细分立方阵列 shader、#744 Flying Centipede / 单 pass 程序生物 shader、#919 Ray Marching Experiment 43 / 纹理位移的反射/折射球壳 raymarch 实验
 
 **边界与注意**
 

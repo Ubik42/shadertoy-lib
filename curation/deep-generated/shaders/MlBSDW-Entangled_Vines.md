@@ -62,6 +62,14 @@ Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 
 - 抽出“重复圆柱藤蔓 SDF”最小版，去掉纹理后看几何本体是否仍成立。
 - 将它和其他 Shane lattice/truchet 样本关联成程序管网专题。
 
+## 二次复查记录
+
+这篇应放在“重复管网 SDF 与特殊 tracing”的章节。几何本体由三组正交平面上的重复圆柱构成，`mod` 负责周期，sin/cos perturb 负责变异，`sminP` 负责把三组管线平滑合并。它看起来像藤蔓，但技术上更接近程序管网、血管、洞穴格架或有机晶格。
+
+`logBisectTrace` 是最值得教学的部分。普通 sphere tracing 在细管和交错结构中容易走很多小步或错过符号变化；这里先用 log 风格步进靠近，再在跨过符号时用二分收敛。它说明 tracing 策略可以针对场景特征定制，不一定只有“距离场返回多少就走多少”一种模式。
+
+材质层同样重要。单独的 `map` 只会得到相对简单的管网，最终的有机质感来自 tri-planar 纹理、12 次灰度梯度 bump、软阴影、AO、暖色 `firePalette` 和 mist。教学手册里应把它拆成几何、追踪、材质、雾化四层，而不是只归到藤蔓题材。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/MlBSDW-Entangled_Vines.md`

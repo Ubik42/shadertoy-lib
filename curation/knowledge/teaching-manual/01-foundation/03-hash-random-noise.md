@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #652 3d simplex noise / MIT 许可的 3D simplex noise 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit_noise_reference） | MIT 许可的 3D simplex noise 教学 shader。它完整实现 random3、skew/unskew、四面体 surflet 权重和 4 octave fractal simplex，对比展示基础 simplex 与旋… | [doc](../../../deep-generated/shaders/XsX3zB-3d_simplex_noise.md) |
-| #637 Noise - gradient - 2D / gradient noise 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | Noise - gradient - 2D 是一个 gradient noise 教学 shader。它用格点随机梯度向量和局部位移点积生成连续噪声，并展示单层 noise 与 4 octave fBM 的差异。适合和 lsf3WH 的 … | [doc](../../../deep-generated/shaders/XdXGW8-Noise_-_gradient_-_2D.md) |
 | #671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono... | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | 3D Cellular Tiling 是一个用可重复 cellular tile 伪造 3D Voronoi 表面的 raymarched 通道场景。它不跑标准 3D Voronoi，而是在 tile 内摆少量球形 blob 得到可重复细… | [doc](../../../deep-generated/shaders/ld3Szs-3D_Cellular_Tiling.md) |
 | #826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_3d_noise_flythrough_cc_by_nc_sa_deep） | 一个三维噪声等值面飞行 raymarch shader。它用三层 fbm 构造 blob 状隐式表面，用正弦路径构造弯曲 tunnel，并通过 smooth max 把噪声表面与隧道空间平滑结合；相机沿路径飞行，命中后用差分法线、AO、软… | [doc](../../../deep-generated/shaders/4ddXW4-Noise_3D_Fly_Through.md) |
 | #944 Snowy / 纯程序 2D 雪景 shader | 已深读，建议二次审计（reviewed_visual_and_code_worley_snow_slope_moon_deep） | 一个纯程序 2D 雪景 shader。它用距离场圆形光斑制造虚化月亮，用斜线 mask 加 simplex fbm 做雪坡，用五组 Worley/cellular 点状层生成不同尺度和速度的飘雪；最后把雪坡、光源和雪粒直接加成成冷蓝白色调… | [doc](../../../deep-generated/shaders/4dl3R4-Snowy.md) |
@@ -70,7 +69,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：初次深读 46，二次复查 32，二次审计候选 27
+- 整理质量：初次深读 46，二次复查 34，二次审计候选 28
 
 高频辅助技术：
 
@@ -602,7 +601,7 @@ Common 是核心，包含 tileable 版本的 gradientNoise、worleyNoise、perli
 - 深读：[doc](../../../deep-generated/shaders/XdXGW8-Noise_-_gradient_-_2D.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_mit）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、Domain Warping、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1588,7 +1587,7 @@ Voronoi 边界天然适合做裂纹，距离到边界可直接转为 crack mask�
 - 深读：[doc](../../../deep-generated/shaders/Md33zB-Rorschach_test.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、fBM_多层噪声、分形_空间折叠、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1612,7 +1611,7 @@ Rorschach test 是一个镜像阈值噪声生成墨迹图案的 shader。它用 
 
 **对照阅读**
 
-#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#474 Fractal Tiling / 六层随机 cell tiling、#106 Digital Brain / Voronoi 科技网络纹理、#491 Voronoi - basic / 最小 2D Voronoi/Worley 教学 shader
+#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#474 Fractal Tiling / 六层随机 cell tiling、#106 Digital Brain / Voronoi 科技网络纹理
 
 **边界与注意**
 

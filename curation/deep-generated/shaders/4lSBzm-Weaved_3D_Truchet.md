@@ -63,6 +63,14 @@ Pass 结构如下：
 - 抽取一个最小 2D Truchet 到 3D bump 的教学版。
 - 检查纹理替换后材质是否仍能保持陶瓷/蛇纹质感。
 
+## 二次复查记录
+
+这篇应放在“2D pattern 立体化”的高价值样本。它的核心不是把 Truchet 图案贴到表面，而是先在六边形 cell 里生成交织弧线拓扑，再把这些弧线变成可 raymarch 的三维管状距离场。`getHex`、`Truchet`、`m` 是主链路：cell 定位、弧线选择、高度/层级关系、最终距离。
+
+教学时要特别强调 `m` 和 `m2` 的分工。`m` 是主 raymarch 用的较轻距离函数，负责命中主体；`m2` 和 `bumpFunc` 保留更多 Truchet/纹理细节，通过 `doBumpMap` 在命中后扰动法线。这样把微细编织纹理移出主循环，既保留视觉复杂度，又避免 raymarch 每一步都承担全部装饰成本。
+
+它的独特亮点是“拓扑、几何、材质”三层互相呼应：六边形 Truchet 决定管线走向，pol/tor distance 决定管体厚度与穿插，tri-planar 纹理和 hue rotation 决定陶瓷/有机质感。手册里可以把它作为复杂 shader 如何分层阅读的示范。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4lSBzm-Weaved_3D_Truchet.md`

@@ -64,6 +64,14 @@ MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系�
 - 对比生产级 sky rendering 样本，标注从教学版走向 LUT/多重散射的缺口。
 - 在 viewer 里为大气类 shader 增加鼠标 time-of-day 抽检。
 
+## 二次复查记录
+
+这篇应该作为“大气散射基础公式”的核心教学样本。它不是只为了画漂亮天空，而是把 Rayleigh、Mie、臭氧吸收、scale height、optical depth、phase function 和 light ray sampling 都显式命名。对学习者来说，变量名和注释本身就是教材。
+
+`calculate_scattering()` 是主线：先求视线进入/离开大气球壳的区间，再沿 view ray 积分 primary samples；每个 sample 根据高度计算 Rayleigh/Mie/absorption density，同时再沿太阳方向积分 light optical depth；最后用 `exp(-beta * opticalDepth)` 得到透过率，用相函数和散射系数累计颜色。这个双层积分结构是理解天空颜色和地平线辉光的关键。
+
+它的边界同样重要：没有多重散射，没有 LUT，没有云，也没有生产级地表大气透视缓存。手册中应把它定位成“可读、可调、可解释的教学骨架”，后续再接到更工程化的 sky LUT 或 Hillaire/Nishita 体系。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/wlBXWK-Atmospheric_scattering_explained.md`

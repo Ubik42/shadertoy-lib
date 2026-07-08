@@ -43,14 +43,14 @@ npm run taxonomy:build
 - `raymarching-sdf` (777): Raymarching / SDF
 - `procedural-noise` (555): Procedural Noise / fBM
 - `fractal-folding` (198): Fractal / Folding
-- `volumetric-clouds` (423): Volumetric / Clouds / Atmosphere
-- `water-terrain-nature` (267): Water / Terrain / Nature
+- `volumetric-clouds` (424): Volumetric / Clouds / Atmosphere
+- `water-terrain-nature` (268): Water / Terrain / Nature
 - `lighting-materials` (770): Lighting / Materials
 - `path-tracing` (108): Path Tracing / Ray Tracing
 - `postprocessing` (432): Postprocess / Image Filter
 - `multi-pass-feedback` (345): Multi-pass / Feedback
 - `simulation-fluid` (229): Simulation / Fluid State
-- `patterns-geometry` (437): Patterns / Geometry / Tiling
+- `patterns-geometry` (438): Patterns / Geometry / Tiling
 - `space-energy` (352): Space / Fire / Energy
 - `audio-sound` (225): Audio / Sound
 - `interaction-game-ui` (381): Interaction / Game / UI

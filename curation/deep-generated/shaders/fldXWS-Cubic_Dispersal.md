@@ -62,6 +62,14 @@ Pass 结构如下：
 - 尝试固定时间和相机，导出为可复用 procedural block landscape 模板。
 - 把 `subdiv()` 抽成二维布局生成条目，供 UI/城市/镶嵌图案复用。
 
+## 二次复查记录
+
+这篇应放在“递归细分布局 -> 3D box field”的专题里。它不是预生成 subdivision tree，而是每次查询点时在 `subdiv(p.xz, seed)` 中重新走一遍切分规则，得到当前点所属 cell 的中心、尺寸、id 和面积。这个思路很适合 shader：不用存数据，只要 split 规则确定，任何采样点都能自洽地知道自己在哪个块里。
+
+`map` 把二维 cell 结果挤出成三维 box，高度、颜色和扰动都来自 cell id/面积/时间。`dibox` 是很关键的优化提示：规则盒阵列里可以估算 ray 到当前 cell 边界的距离，减少在空隙或大块内部的小步前进。这让它不仅是漂亮积木地形，也能作为程序城市、数据地貌、递归 UI 布局的基础思路。
+
+教学时要把它和普通 voxel grid 分开。这里没有固定分辨率体素，也没有八叉树存储；“递归细分”是一个纯函数布局，每个像素、每个 raymarch 采样点按同样规则重新计算。这种思想对 shader 很重要。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/fldXWS-Cubic_Dispersal.md`
