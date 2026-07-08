@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:14:39.865Z",
+  "generated_at": "2026-07-08T04:17:23.954Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -50147,6 +50147,7 @@
         "raymarching-sdf",
         "fractal-folding",
         "lighting-materials",
+        "multi-pass-feedback",
         "space-energy",
         "audio-sound",
         "visual-composition"
@@ -50547,6 +50548,7 @@
         "space-energy",
         "audio-sound",
         "interaction-game-ui",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "composition.remake-demoscene",
@@ -50810,9 +50812,11 @@
       "document_path": "curation/deep-generated/shaders/XtjSDK-Sculpture_III.md",
       "likes": 195,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
+        "interaction-game-ui",
         "texture-media"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",
@@ -51224,6 +51228,7 @@
         "raymarching-sdf",
         "fractal-folding",
         "water-terrain-nature",
+        "lighting-materials",
         "postprocessing",
         "simulation-fluid",
         "space-energy",
@@ -51353,6 +51358,7 @@
       "likes": 194,
       "topics": [
         "postprocessing",
+        "multi-pass-feedback",
         "interaction-game-ui"
       ],
       "primary_chapter": "material.postprocess-color",
@@ -51417,6 +51423,16 @@
             "reason": "文本强调后处理"
           },
           {
+            "chapter": "systems.multipass-feedback",
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
+          },
+          {
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
@@ -51425,11 +51441,6 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
           },
           {
             "chapter": "material.reflection-refraction-fresnel",

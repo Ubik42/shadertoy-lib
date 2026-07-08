@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:14:39.036Z",
+  "generated_at": "2026-07-08T04:17:23.178Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -32781,6 +32781,7 @@
           "raymarching-sdf",
           "fractal-folding",
           "lighting-materials",
+          "multi-pass-feedback",
           "space-energy",
           "audio-sound",
           "visual-composition"
@@ -33030,6 +33031,7 @@
           "space-energy",
           "audio-sound",
           "interaction-game-ui",
+          "texture-media",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -33185,9 +33187,11 @@
           "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "lighting-materials",
+          "interaction-game-ui",
           "texture-media"
         ],
         "shadertoy_tags": [
@@ -33478,6 +33482,7 @@
           "raymarching-sdf",
           "fractal-folding",
           "water-terrain-nature",
+          "lighting-materials",
           "postprocessing",
           "simulation-fluid",
           "space-energy",
@@ -33547,6 +33552,7 @@
         ],
         "topics": [
           "postprocessing",
+          "multi-pass-feedback",
           "interaction-game-ui"
         ],
         "shadertoy_tags": [

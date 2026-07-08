@@ -36,3 +36,17 @@ Sound pass 包含 `GetTrack*Note`、`PlayMidi`、`Instrument`、`NoteToHz` 等�
 - 代码规模很大，复用前需要先拆成地图、材质、sprite、音频四层。
 - 本地截图只验证了视觉房间；sound pass 可在 Web 查看器生成播放，但静态文档没有完整试听记录。
 - 这种复刻依赖原游戏视觉记忆，作为通用 shader 技巧时需要处理版权和素材相似性。
+
+## 二次复查记录
+
+这条应作为“shader 微型游戏引擎 / sector renderer + 程序音乐”的复杂案例，而不是普通 raymarch。视觉 pass 里 `BeginSector/Wall/Open/Upper/Lower/EndSector` 形成了 Doom 风格 sector 渲染管线：每个 sector 先计算地板/天花平面交点，再逐条墙段更新最近命中和进出状态，最后由 `EndSector` 决定当前 ray 是否命中 floor/ceiling。大量 `Sector*` 函数相当于硬编码关卡数据。
+
+sprite 系统也值得单独讲。`Sprite` 负责 billboard 投影，`MaskBarrel`、`MaskCorpseSprite` 决定透明像素是否写入命中，`BarrelSprite/CorpseSprite` 把桶和尸体放进 3D 空间。材质层不是贴原始资源，而是用 `TexFloor*`、墙面纹理函数和随机值重建低分辨率 Doom 感。
+
+Sound pass 是真实的程序音乐，不是占位。`GetTrack*Note` 给多个声部的 MIDI-like note，`NoteToHz` 转频率，`Instrument/Track*Instrument` 合成波形，`PlayMidi` 混合多轨，`mainSound` 返回 `PlayMidi(time-3.0)`。教学中应把它列为少见的“视觉复刻 + shader 内 MIDI 合成”案例，同时标明 IP/复刻风险。
+
+## 后续复查重点
+
+- 标签建议：Doom 复刻、sector renderer、billboard sprite、程序纹理、sound pass、MIDI-like 合成、IP 风险。
+- 教学中应拆成 sector 命中、sprite mask、材质函数、程序音乐四层。
+- 前端预览应保留 sound pass 链接/播放能力；静态截图不能代表完整作品。

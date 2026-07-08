@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 效果强依赖输入纹理，换图后风格会明显变化。
 - 不是物理柱体，无法提供真实遮挡或空间导航。
 - 视觉目标很单一，更适合作为 postprocess/retro trick 模块。
+
+## 二次复查记录
+
+这条应归到“复古 2D 坐标扭曲 / twister tunnel”章节。源码注释说明它基于 Flyguy 的 Ring Twister，重点是把 90 年代 demo effect 做成抗锯齿、高分辨率、带 motion blur 的版本。它不是 3D 柱子 raymarch，而是在屏幕极坐标中按半径分段，逐段绘制可见的纹理 segment。
+
+`segment` 是核心函数：给定 `x0/x1` 两个边界，把当前片段内的 `u` 映射到纹理横坐标，把 `v` 与 segment id、时间和层序号绑定，采样 `iChannel0` 后加颜色扰动、网格纹理和边缘 alpha。主函数把屏幕坐标变成 `st=(length, atan)`，按 `id=floor(st.x/2)` 分环，每环用 5 个 `sin(a+phase)` 边界拼出扭曲片段。
+
+`numSamples=6` 的时间子采样是另一个教学点。它不是后处理模糊，而是在当前帧内按 1/30 秒偏移重复计算，平均出 motion blur。对于这类高速坐标扭曲，时间采样比只做空间抗锯齿更有效。
+
+## 后续复查重点
+
+- 标签建议：复古 demo、twister、极坐标纹理扭曲、segment alpha、motion blur、纹理滤波。
+- 教学中应明确：视觉“柱体”来自屏幕空间分段，不是真实 3D 圆柱。
+- 可与 tunnel、log-polar Truchet、Pretty Hip 一起放在 2D 坐标变换路径。

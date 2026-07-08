@@ -60,7 +60,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 4，核心 4，案例 2，进阶 2
 - 预览能力：完整可预览 17，视觉可预览 1
-- 整理质量：初次深读 18，二次复查 8，二次审计候选 5
+- 整理质量：初次深读 18，二次复查 10，二次审计候选 5
 
 高频辅助技术：
 
@@ -596,7 +596,7 @@ Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位�
 - 深读：[doc](../../../deep-generated/shaders/Msf3z4-Reprojection_II.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、Cubemap、纹理采样、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass image 1；input cubemap 2；预览 完整可预览
 
@@ -786,7 +786,7 @@ GetDistanceScene 定义了若干 box/墙面/路面组成的简单距离场，并
 - 深读：[doc](../../../deep-generated/shaders/Xl2GRc-Twisted_Columns.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、Domain Warping
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

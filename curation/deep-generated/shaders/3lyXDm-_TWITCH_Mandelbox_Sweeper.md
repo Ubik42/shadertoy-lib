@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 代码压缩明显，可读性低于教学型 shader。
 - 视觉高度依赖镜头和曝光，静态截图只能覆盖一个片段。
 - 语义类别混合了地形、分形、粒子和能量，不适合单标签归类。
+
+## 二次复查记录
+
+这条应放在“live coding 分形飞行 / Mandelbox 空间”的案例里。它的价值不是工程整洁，而是展示现场编码如何用少量全局变量、短函数和强后期快速搭出大型空间。`mp` 是主距离函数：先 twist 和 modulo 空间，再对 `np` 做 4 次 Mandelbox-like 折叠、box fold 和球反演式缩放，最后组合蓝/白盒壳、橙色分形、水平地形、粒子和 sweeper glow。
+
+两个全局 glow 累积是视觉焦点：`g2` 来自 sweeper box 的 `1/(h.x^2)` 式贡献，`g` 来自粒子场 `length(cos(...))` 的高亮密度。它们不严格属于表面 shading，而是在 `mp` 评估过程中顺手积累，最后叠到 `fragColor`。这是一种 demoscene/live coding 中常见的“距离函数顺便生成体积光”的写法。
+
+教学中需要把它当作风格化参考，而不是推荐架构。变量名短、注释口语化、材质 ID 压缩在 `vec2(distance, id)` 里，可读性差；但 Mandelbox 折叠、重复空间、glow trick、冷暖焦点构图非常值得总结。
+
+## 后续复查重点
+
+- 标签建议：Mandelbox、live coding、分形飞行、glow accumulation、material id、demoscene、压缩代码。
+- 教学中应重命名讲解 `mp/tr/fb/bo` 的角色，避免学生直接模仿命名。
+- 可与更清晰的 Mandelbox/Julia/fractal corridor 案例形成“效果强但可维护性低”的对照。

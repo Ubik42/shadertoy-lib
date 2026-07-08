@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 真实几何只是近似代理，视角变化太大时会露出错位。
 - 依赖 cubemap 资源，不是完全程序生成。
 - 本地截图中部分柱廊较暗，细节仍受输入贴图质量限制。
+
+## 二次复查记录
+
+这条应放进“image-based rendering / cubemap 重投影”章节。它的目标不是用程序 SDF 生成建筑，而是用 `TraceFloor`、`TraceColumn`、`TracePillar`、`TraceBuildingSide` 等解析代理几何重建 cubemap 中的大致空间结构。ray 命中这些代理后，再用 `Project`/`SceneColor` 把 cubemap 重新投回表面，制造可移动相机下的视差。
+
+代理几何越接近原 cubemap 拍摄场景，重投影越可信；反之就会出现柱子错位、贴图拉伸和视角穿帮。代码里 `TraceScene` 明确追踪地面、左右建筑侧面、柱体和背面建筑，说明它是为特定环境图手调的“粗几何重建”，不是通用场景理解。
+
+第二张模糊 cubemap 的角色也重要。清晰 cubemap 负责投影材质，模糊 cubemap 用在反射/环境近似上，避免反射过锐暴露代理几何缺陷。鼠标显示网格的调试功能值得教学保留，因为重投影类 shader 最需要看代理几何和图像边界是否对齐。
+
+## 后续复查重点
+
+- 标签建议：cubemap 重投影、代理几何、image-based rendering、解析 trace、模糊环境反射、调试网格。
+- 教学中应明确它解决的是“单张环境图的近似 3D 视差”，不是完整 3D 重建。
+- 可与 parallax mapping、skybox projection、photogrammetry proxy geometry 关联。

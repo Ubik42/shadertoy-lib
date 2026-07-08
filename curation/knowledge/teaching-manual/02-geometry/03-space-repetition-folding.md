@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 43，二次审计候选 46
+- 整理质量：初次深读 92，二次复查 44，二次审计候选 47
 
 高频辅助技术：
 
@@ -2234,7 +2234,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 - 深读：[doc](../../../deep-generated/shaders/4lGyW1-Shaderdough_fairy.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、坐标系统、时间驱动与调色、SDF_Raymarching、音乐 FFT、Bloom_Glow、分形_空间折叠、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3089,7 +3089,7 @@ Common 里提供几个工具：pal 是 IQ 风格余弦调色板，thc/ths 是 ta
 
 **对照阅读**
 
-#873 Flying into digital tunnel / 清楚的程序化数字隧道、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道
+#873 Flying into digital tunnel / 清楚的程序化数字隧道、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#372 Shaderdough fairy / 二十面体折叠和扭曲生成的霓虹抽象体
 
 **边界与注意**
 

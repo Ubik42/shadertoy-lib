@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 19，二次审计候选 30
+- 整理质量：初次深读 47，二次复查 20，二次审计候选 31
 
 高频辅助技术：
 
@@ -1563,7 +1563,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 深读：[doc](../../../deep-generated/shaders/ldf3RN-Bokeh_blur.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 进阶，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、鼠标、Blur_Gaussian_Bokeh、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1587,7 +1587,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#679 Analytical Motionblur 3D / Analytical Motionblur 3D 可作为“无需...、#267 Anisotropic Blur Image Warp / 由向量场驱动的各向异性图像模糊/扭曲 shader、#628 Photoshop blends / GLSL 图层混合公式库、#559 Three Pass DOF Example / 多 pass 景深示例
+#679 Analytical Motionblur 3D / Analytical Motionblur 3D 可作为“无需...、#267 Anisotropic Blur Image Warp / 由向量场驱动的各向异性图像模糊/扭曲 shader、#559 Three Pass DOF Example / 多 pass 景深示例、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程
 
 **边界与注意**
 
