@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：初次深读 39，二次复查 16，二次审计候选 36
+- 整理质量：初次深读 39，二次复查 17，二次审计候选 36
 
 高频辅助技术：
 
@@ -1292,7 +1292,7 @@ p=abs(p)/dot(p,p)-c 这类分形迭代很适合生成火花、热风、粒子流
 - 深读：[doc](../../../deep-generated/shaders/4tcXRr-Alien_Core.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 87
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、纹理采样、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1316,7 +1316,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 
 **对照阅读**
 
-#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader、#176 Sun surface / 太阳表面体积 raymarch shader
+#971 Anatomy of an explosion / 体积爆炸入门 shader、#864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#176 Sun surface / 太阳表面体积 raymarch shader
 
 **边界与注意**
 

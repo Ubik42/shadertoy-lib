@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 只有单 pass，小巧但可控性有限。
 - 形体参数写死，想得到不同生物结构需要重新设计条带组合。
 - 未在源码中看到明确许可声明，公开复用前需要确认原页面。
+
+## 二次复查记录
+
+Alien Core 是“噪声球壳 + 软连接 rib + 近表面积累发光”的小型有机科幻样本。它不依靠复杂材质，而是让一个被噪声撕开的双层球壳和几条平滑条带组合出“异形核心”的轮廓，再用接近表面时的蓝绿色累积光制造内部能量感。教学时适合放在 organic SDF / emissive core，而不是通用体积云。
+
+`noise(vec3 p)` 不是标准 3D noise，而是把归一化方向 `np` 投影到 `np.xy` 和 `np.yz` 两个平面采样纹理，近似 bi-planar mapping；再按 `abs(np.x/z/y)` 混合回中值，减少投影接缝。`map` 先用 `(-length(p)+3.0)+1.5*noise(p)` 和 `(length(p)-1.5)+1.5*noise(p)` 形成外壳/内壳约束，再用多条 `max(abs(linearCoord)-s, abs(otherCoord)-.07)` 生成细 rib，最后用 `smin` 软并入主体。
+
+主循环写成 `rayCount=1024` 的小步进，不是传统少步数 sphere tracing。每次把相机点 `vec3(0,0,-3)` 沿 ray 推进 `t`，再对采样点做鼠标旋转、时间旋转、中心 mask 变形、y 方向波动和整体缩放。命中条件是 `d<0.01` 或到达最大步数；颜色里 `ao` 来自当前迭代比例，emissive mask 来自中心距离、正弦相位和 `noise(p)` 强度。
+
+复用上，它适合做一个屏幕中心展示的能量核心、异形卵、科幻装置内腔。若要做可控模型，需要把 rib 列表参数化，并把纹理噪声换成明确的 3D noise 或统一的 triplanar 方案。源码头部只写了作者/年份，没有明确开源许可，工程复用前应回原页面确认。
+
+## 后续复查重点
+
+- 教学书中和 Flux Core、Just another cube、NEON LOVE 比较 emissive/glow 的三种来源。
+- 可补“噪声球壳 + soft min ribs”的结构示意。
+- 前端标签建议补 organic-sdf-core、biplanar-noise、emissive-shell。

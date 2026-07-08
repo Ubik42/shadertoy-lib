@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:36:56.300Z",
+  "generated_at": "2026-07-08T03:39:52.682Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -31184,6 +31184,7 @@
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
+        "lighting-materials",
         "patterns-geometry",
         "texture-media"
       ],
@@ -31989,11 +31990,14 @@
       "likes": 243,
       "topics": [
         "raymarching-sdf",
+        "procedural-noise",
         "fractal-folding",
         "lighting-materials",
+        "postprocessing",
         "patterns-geometry",
         "space-energy",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
@@ -32044,6 +32048,21 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
             "chapter": "geometry.space-repetition-folding",
             "score": 18,
             "reason": "分形/折叠 topic"
@@ -32069,24 +32088,9 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           },
           {
             "chapter": "composition.large-scene-organization",
@@ -32099,9 +32103,9 @@
             "reason": "文本强调完整场景组织"
           },
           {
-            "chapter": "geometry.ray-setup-intersections",
-            "score": 4,
-            "reason": "三维射线 topic"
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
           }
         ],
         "manual_reasons": [
@@ -32550,7 +32554,9 @@
         "raymarching-sdf",
         "fractal-folding",
         "volumetric-clouds",
-        "texture-media"
+        "lighting-materials",
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
@@ -32636,6 +32642,16 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 10,
+            "reason": "文本强调完整场景组织"
+          },
+          {
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
@@ -32644,16 +32660,6 @@
             "chapter": "natural.space-planet-nebula",
             "score": 14,
             "reason": "文本强调宇宙"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
           }
         ],
         "manual_reasons": [
@@ -32944,6 +32950,7 @@
       "likes": 239,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
         "patterns-geometry",
@@ -33048,9 +33055,9 @@
             "reason": "主分类是 UI/游戏/教学"
           },
           {
-            "chapter": "geometry.voxel-grid",
-            "score": 22,
-            "reason": "技术是体素/网格遍历"
+            "chapter": "geometry.ray-setup-intersections",
+            "score": 4,
+            "reason": "三维射线 topic"
           },
           {
             "chapter": "geometry.ray-setup-intersections",
@@ -33214,10 +33221,14 @@
       "document_path": "curation/deep-generated/shaders/wXjSRt-Sunset_280_.md",
       "likes": 239,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "volumetric-clouds",
+        "lighting-materials",
         "postprocessing",
         "simulation-fluid",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "composition.performance-codegolf",
@@ -33285,6 +33296,31 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
@@ -33298,31 +33334,6 @@
             "chapter": "material.postprocess-color",
             "score": 14,
             "reason": "文本强调后处理"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 30,
-            "reason": "文本强调调色/颜色函数"
           }
         ],
         "manual_reasons": [

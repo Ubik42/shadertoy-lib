@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码标注 CC BY-SA 3.0，并说明包含 IQ、Simon Green 等片段。
 - 画面为此镜头构图调参，换相机后很多硬编码位置需要重调。
 - 触手部分在当前截图不显眼，后续可用交互相机单独复查。
+
+## 二次复查记录
+
+attic 是“解析 raycast 房间 + 局部 SDF 触手 + 体积光散射”的经典混合渲染样本。它的画面重点是天窗体积光和室内剪影，不是纯 SDF 全场景。教学时应放在 volumetric lighting / hybrid raycast，而不是普通 raymarch 物体。
+
+场景求交由 `intersect` 汇总，绝大多数物件用解析交：box、sphere、floor、roof、monsterBox、ship。触手才进入局部 SDF：`tentacle` 先用 `box` 和包围盒求 near/far，若射线不进包围盒直接跳过；进入后只做 24 步 `sdTentacle`。`sdTentacle` 用 cone、plane clip、sphere tip 和 `animateTentacle` 的弯曲、ripples、whiplash 做出有机动作。这种“复杂子物体局部 raymarch”比全场 SDF 更划算。
+
+体积光是核心技术。`inscatter` 先把视线变换到光源空间，用一个大 box 限定可见体积；如果视线命中场景前没有进入光体积就返回 0。否则沿视线分 `INSCATTER_STEPS` 采样，每一步调用 `intersect(pos, lightDir)` 判断到天窗方向是否被遮挡，再乘 `transmittance(pos)` 和 `particles(pos)` 累积光。起点加噪声减少 banding，AA 配置下减少步数但增大噪声幅度。
+
+`surface` 先求主场景命中和直接光，再把 `inscatter` 加上去，并用 Sherlock 风格的 smoothstep 做色彩校正。这个 shader 很适合解释体积光的成本：每个像素不只是一次相机射线，还要每个体积步发一条 shadow ray，所以画面可信但开销高。源码 CC BY-SA 3.0，并声明包含 IQ、Simon Green 等片段，复用需要保留同协议与来源。
+
+## 后续复查重点
+
+- 教学书中和 Storm 的密度积分对照：attic 是有界体积光，Storm 是云密度场。
+- 可补“camera ray steps + shadow ray per step”的体积光流程图。
+- 前端标签建议补 hybrid-raycast-sdf、volumetric-inscatter、cc-by-sa-reference。

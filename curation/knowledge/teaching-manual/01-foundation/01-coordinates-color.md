@@ -42,7 +42,7 @@
 | #165 [SIG2014] - Total Noob / 极坐标入门 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个极坐标入门 shader：把屏幕点转为角度和半径，用角度控制循环 RGB 颜色，用径向反比衰减画出发光圆环。代码简单但完整展示了 polar mapping、时间变色和基础 glow 的组合。 | [doc](../../../deep-generated/shaders/XdlSDs-_SIG2014_-_Total_Noob.md) |
 | #369 Smooth HSV / 平滑 HSV 转 RGB 的颜色空间演示 | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个平滑 HSV 转 RGB 的颜色空间演示。它在标准 HSV 分段线性转换之后加入 cubic smoothstep，使 hue 线性变化时 RGB 分量更连续，并用全屏 hue/value 渐变对比标准版本和平滑版本。 | [doc](../../../deep-generated/shaders/MsS3Wc-Smooth_HSV.md) |
 | #951 Sphere mappings / 球面 UV/投影方案对比 shader | 已深读，可直接学习（reviewed_visual_and_code_sphere_uv_projection_study_deep） | 一个球面 UV/投影方案对比 shader。它用同一个程序网格函数分别测试 cube projection、triplanar、HEALPix 和 spherical coordinates，并把结果绘制在 ray-sphere 命中的球… | [doc](../../../deep-generated/shaders/4sjXW1-Sphere_mappings.md) |
-| #233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个极坐标噪声驱动的发光环测试 shader。它把屏幕空间映射成环形坐标，用火焰噪声生成边缘扰动，再用紫蓝色 ramp 着色，适合学习选中轮廓、能量护盾或圆形 UI glow 的基础做法。 | [doc](../../../deep-generated/shaders/4dSfDK-glow_shader_test_2.md) |
+| #233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个极坐标噪声驱动的发光环测试 shader。它把屏幕空间映射成环形坐标，用火焰噪声生成边缘扰动，再用紫蓝色 ramp 着色，适合学习选中轮廓、能量护盾或圆形 UI glow 的基础做法。 | [doc](../../../deep-generated/shaders/4dSfDK-glow_shader_test_2.md) |
 
 ### 横向比较顺序
 
@@ -60,7 +60,7 @@
 - 难度范围：1-2
 - 角色结构：教程 7，案例 1，参考 1
 - 预览能力：完整可预览 9
-- 整理质量：初次深读 9，二次复查 5，二次审计候选 3
+- 整理质量：初次深读 9，二次复查 6，二次审计候选 3
 
 高频辅助技术：
 
@@ -375,7 +375,7 @@ tex(vec2 p) 是所有映射方式共用的程序网格： 它在二维坐标里�
 - 深读：[doc](../../../deep-generated/shaders/4dSfDK-glow_shader_test_2.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：2 / 教程，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、Bloom_Glow、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

@@ -36,3 +36,19 @@ Buffer C 的 `div` 对梯度纹理做邻域差分，得到正负散度，并按�
 - 源码标注 CC BY-NC-SA 3.0。
 - 多 buffer 结构对单 pass 迁移不友好。
 - 画面抽象，不能直接给出具体物体语义。
+
+## 二次复查记录
+
+Dynamism 是“噪声梯度散度”在 shader 中做成作品的优秀技术参考。它的重点不是普通 fbm，而是先把 fbm 当成标量场，数值求梯度，再对梯度场求 divergence。最终的分叉、裂纹、DLA 感来自“梯度流的汇聚/发散”，不是单纯提高噪声频率。
+
+Buffer A 和 Buffer B 负责生成四组不同相位的梯度场。`fbm` 叠 8 层 simplex noise，频率按 2 倍放大、权重按 3.2 衰减；`grdf` 用 `ep=0.0005` 在 x/y 两个方向做中心差分，并归一化成方向向量。A 输出 `vec4(fld, fld2)`，B 输出另外两组相位，因此四个通道实际存了四张不同缩放/时间偏移的梯度图。
+
+Buffer C 才是视觉结构的核心。`div(p, sampler)` 读取中心、上下左右五个 texel，用 `uv_s.y - uv_n.y - uv_e.x + uv_w.x` 近似二维散度；RGBA 两组梯度分别得到两个 divergence。随后 `pow(abs(dv), .5)*sign(dv)` 提高低强度细节，并用四个时间相位 `t1..t4` 和指数 `exp2(dv*tW - tW*ofsc)` 把正散度转成红、蓝、白多层发光。
+
+Image pass 是感知上的“爆发速度感”：它不是简单显示 Buffer C，而是以中心为方向做 15 次径向采样，`wcurve` 控制权重，`drvT` 作为时间深度的导数控制位移强度。这样散度纹理被向中心/外侧拉伸，形成电流网络爆发。源码为 CC BY-NC-SA 3.0，迁移时还要保留多 pass 数据依赖。
+
+## 后续复查重点
+
+- 教学书中单列“gradient/divergence procedural pattern”，和 curl noise、flow field 对照。
+- 可补四 pass 数据流图：fbm -> gradient -> divergence -> radial blur。
+- 前端标签建议补 divergence-noise、gradient-field、multipass-procedural-pattern、noncommercial-license。

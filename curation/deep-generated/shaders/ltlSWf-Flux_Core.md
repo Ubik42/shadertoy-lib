@@ -36,3 +36,21 @@ deep_status: reviewed_visual_and_code
 - 源码标注 CC0。
 - 距离函数有许多经验参数和全局 glow 副作用，拆解复用需要耐心整理。
 - 图像高度抽象，适合作为“能量核心/隧道”素材，不适合直接表达真实机械结构。
+
+## 二次复查记录
+
+Flux Core 是复杂 SDF 场景组织的强样本：它把空间重映射、重复切片、三轴挖空、中心能量柱、三组 glow 副作用、飞行镜头和截图级非实时渲染选项放在一个 CC0 shader 里。它不是“真实机械建模”，而是用程序空间变换制造机械/能量核心的视觉可信度。
+
+`DistanceToObject` 是核心。开头 `p.yz = mapSpiralMirror(p.yz)` 把 yz 平面改成 log radius + angle 的螺旋镜像空间，再用 `animStructure` 在原空间和螺旋空间之间混合。外半径 `lenXY-outerRad` 与内半径 carve 构成环壳，`grid = -abs(fract(p)-0.5)+slice` 做 3D 切片，随后三轮 `fract(rep*scale)-0.5` 对 xz、xy、yz 三个平面做圆柱挖空，形成机械分形孔洞。
+
+发光来自距离函数内部的全局副作用，而不是后处理 bloom。中心柱 `glow += .../length(orig.yz)`，橙色 wobble torus `glow2 += 0.0015/max(0.03, torus)`，蓝紫 spiral beam `glow3 += 0.0018/max(0.0025, spiral)`。这类写法在纯函数意义上不干净，但对实时 shader 很实用：几何接近程度顺手变成发光强度。
+
+渲染层也值得学：210 步 raymarch，命中后用距离差分法线、近远两级 AO、太阳方向软阴影、高频 noise 扰动 normal、`RustNoise3D` 生成锈蚀纹理，再混红蓝补光和中心 glow。相机被分成多个时间段，从直隧道过渡到螺旋核心；`NON_REALTIME_HQ_RENDER` 还提供 block render、AA 和 motion blur，用于输出高质量静帧。
+
+复用时建议拆成四个模块：空间重映射、机械重复挖空、全局 glow 累积、镜头时间线。源码 CC0，非常适合实验改写，但参数高度经验化，不适合直接当工业机械模型。
+
+## 后续复查重点
+
+- 教学书中和 Alien Core、Dynamism、Hex marching 组成“能量核心/隧道”对照。
+- 可补“distance function 中累积 glow 的利弊”说明。
+- 前端标签建议补 spiral-space-remap、mechanical-sdf-core、distance-glow-accumulation、cc0-template。

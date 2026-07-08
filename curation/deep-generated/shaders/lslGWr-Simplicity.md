@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 未在源码中看到明确许可声明。
 - 这是单个 3D 切片/场可视化，不是真正体积 raymarch。
 - 语义偏抽象，适合做能量云、宇宙雾和背景纹理。
+
+## 二次复查记录
+
+Simplicity 是“极少代码的反演折叠分形场”样本。它没有 raymarch，也没有表面距离；每个像素只把屏幕坐标放进一个 3D 点，然后在 `field` 中迭代 32 次。教学时应放在 fractal field / formula texture，而不是体积渲染或 SDF。
+
+公式核心是 `p = abs(p)/mag + vec3(-.5,-.4,-1.5)`，其中 `mag=dot(p,p)`。`abs(p)` 把空间折到第一象限，`/mag` 是球面反演式放大，常量 offset 再把点移回一个会产生复杂吸引结构的位置。每轮用 `w=exp(-i/7)` 让前几轮权重大，`exp(-strength*pow(abs(mag-prev),2.3))` 在当前半径平方和上次半径平方接近时增加亮度，因此画面像稳定轨道附近发光。
+
+颜色非常经济。`field` 输出一个标量 `t`，主函数用 `(1.8*t^3, 1.4*t^2, t)` 映射 RGB：低值主要是蓝，强值迅速变成金白。`v` 是边缘 vignette，`p += .2*sin(time/...)` 只做非常慢的三轴漂移。整个效果说明：分形公式本身足够丰富时，调色和动画可以非常克制。
+
+复用上，它适合背景能量云、宇宙雾、封面纹理和过场视觉。如果想转成真正可穿行的体积，需要沿视线多点采样 `field` 并做 alpha/光照积分；如果想做可控形体，则要放弃这种纯公式场或增加 domain mask。源码未见明确许可，公开复用前应确认。
+
+## 后续复查重点
+
+- 教学书中和 Mandelbox、Fractal Land、Nebula 类条目区分“切片公式”和“raymarched fractal”。
+- 可补“abs fold + sphere inversion + orbit trap brightness”的示意。
+- 前端标签建议补 inversion-fractal-field、formula-texture、abstract-energy-cloud。

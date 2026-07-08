@@ -1,7 +1,7 @@
 # Optimization / Code Golf
 
 - Topic ID: `optimization-code-golf`
-- Indexed shaders: 141
+- Indexed shaders: 142
 - Query: `npm run knowledge:query -- --topic=optimization-code-golf --limit=12`
 
 ## Learning Use
@@ -46,6 +46,7 @@
 | Viscous Fingering | 流体感连续元胞自动机 shader | `Xst3Dj` | cornusammonis | 264 | [doc](../../deep-generated/shaders/Xst3Dj-Viscous_Fingering.md) | 一个流体感连续元胞自动机 shader。它在反馈缓冲中用 3x3 邻域计算 laplacian、curl 和 divergence，再把局部状态旋转和扩散，最终把状态法线的 z 分量显示成黑白 viscous fingering 图案。 |
 | Just another cube | 极简但完整的发光圆角立方体 raymarch shader | `3XdXRr` | mrange | 252 | [doc](../../deep-generated/shaders/3XdXRr-Just_another_cube.md) | 一个极简但完整的发光圆角立方体 raymarch shader。它用高阶幂距离场塑造近似立方体，用正弦细节和距离累积制造蓝色霓虹纹路，再配合法线、反射和 glow 得到暗场中的科幻几何体。 |
 | ballpoint sketch | 粒子笔尖驱动的圆珠笔速写 shader | `ldtcWS` | flockaroo | 240 | [doc](../../deep-generated/shaders/ldtcWS-ballpoint_sketch.md) | 一个粒子笔尖驱动的圆珠笔速写 shader。它让大量粒子沿源图像亮度梯度和法线方向游走，把连续位置连成短线段并在 buffer 中累积，最后叠加纸张噪声与暗角，生成手绘街景草图。 |
+| Sunset [280] | 极短代码的日落云带 raymarch shader | `wXjSRt` | Xor | 239 | [doc](../../deep-generated/shaders/wXjSRt-Sunset_280_.md) | 一个极短代码的日落云带 raymarch shader。它用水平带状距离场控制步长，在每步对采样点施加正弦 turbulence，并把云层深度、横向位置和时间相位映射成蓝橙色高亮，形成发光的抽象日落。 |
 | Cosmic [256 Chars] | 256 字符级别的彩色宇宙轨道 shader | `msjXRK` | Xor | 237 | [doc](../../deep-generated/shaders/msjXRK-Cosmic_256_Chars_.md) | 一个 256 字符级别的彩色宇宙轨道 shader。它用坐标矩阵变换和 30 层 ring attenuation 构造倾斜圆盘，再用角度余弦截断成发光弧段，并用相位错开的 cos 生成霓虹色。 |
 | Mouse-Paint Eroded Mountains | 可鼠标绘制的实时侵蚀山地 shader | `sf23W1` | runevision | 237 | [doc](../../deep-generated/shaders/sf23W1-Mouse-Paint_Eroded_Mountains.md) | 一个可鼠标绘制的实时侵蚀山地 shader。用户先用笔刷塑造高度场，缓冲区再通过堆叠沟壑式侵蚀滤镜生成山脊、排水沟、雪线和植被分布，最后用地形 raymarch、海水反射和大气光照渲染成孤岛山脉。 |
 | Turn n' Burn | 多 pass 飞行演示 shader | `MlscWX` | ingagard | 236 | [doc](../../deep-generated/shaders/MlscWX-Turn_n_Burn.md) | 一个多 pass 飞行演示 shader。数据 buffer 管理飞机、键盘和导弹状态，地形 buffer 渲染森林湖泊、云、烟迹和爆炸，飞机 buffer 用 SDF 构建高细节机体，最终由后期合成成带眩光和色散的黄昏低空飞行画面。 |
@@ -65,4 +66,3 @@
 | Sphere FBM | 用 sphere fields 构造 FBM 距离场的 SDF 示例 | `Ws3XWl` | iq | 192 | [doc](../../deep-generated/shaders/Ws3XWl-Sphere_FBM.md) | 一个用 sphere fields 构造 FBM 距离场的 SDF 示例。它不是对实体表面做噪声 displacement，而是把多尺度球场作为有界距离场逐层雕刻，因此孔洞细节仍可被 raymarch 和阴影正确处理。 |
 | Branchless Voxel Raycasting | branchless DDA 体素 raycaster | `4dX3zl` | fb39ca4 | 188 | [doc](../../deep-generated/shaders/4dX3zl-Branchless_Voxel_Raycasting.md) | 一个 branchless DDA 体素 raycaster。它把体素遍历中的“选择下一个轴”改写成向量 mask 运算，减少 GPU 上的分支分歧，并用程序体素场渲染灰白方块通道。 |
 | LEGO Denoising | 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”... | `msG3zG` | Mathis | 188 | [doc](../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) | 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”结合起来的高级案例。它先把由程序 primitive 和 brick 列表描述的 LEGO 房间注入 cubemap SDF volume，再用 primary ray 生成 G-buffer、间接光、阴影和反射的 noisy 估计... |
-| More spheres | 简单但完整的彩球 path tracer | `lsX3DH` | reinder | 187 | [doc](../../deep-generated/shaders/lsX3DH-More_spheres.md) | 一个简单但完整的彩球 path tracer。它用解析球/平面求交生成大量随机球体，结合 DOF、motion blur、余弦半球采样和多次反弹，展示 path tracing 基础效果。 |

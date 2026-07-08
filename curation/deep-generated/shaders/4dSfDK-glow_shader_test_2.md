@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 这是测试 shader，不包含真实几何或对象选择逻辑。
 - 中心结构很简单，复用时通常要叠到具体物体轮廓上。
 - 未在源码中看到明确许可声明。
+
+## 二次复查记录
+
+glow shader test 2 是“极坐标火焰噪声环”的轻量实验。它没有 SDF 物体、深度、遮挡或 bloom pass；画面全部来自屏幕 uv 转极坐标后生成的噪声渐变。教学时适合当作选中光圈、传送门、能量盾、圆形 UI 边缘 glow 的 2D 原型。
+
+`polarMap` 先把 uv 以中心为原点，`atan` 得到角度作为 x，半径作为 y；`inner` 参数把半径重新缩放成一个环形带宽，因此鼠标 x 可以改变内圈空洞大小。`shade` 把极坐标 x 按上下半区添加不同时间偏移，再用 `fire` 的三层 value noise 叠加出火焰纹理，最后 `pow(...,4.0)` 让高亮集中到边缘。
+
+颜色层是典型 ramp。`ramp(float t)` 把标量映射到紫粉/蓝白亮色，`color` 再对梯度开方并按鼠标 y 或默认强度做归一化。主函数对正向和翻转的 uv 各做一次 `polarMap`，shift 分别是 1.3 和 1.9，再按屏幕 y 的 `ff` 把两套环流混合，避免单一方向的噪声运动太机械。
+
+它的复用边界很明确：可以作为 2D mask 的发光填充，但不是完整轮廓发光系统。真正用于角色外轮廓、技能范围或物体边缘时，需要额外提供对象 mask、深度遮挡、HDR bloom 或和 scene color 的叠加规则。源码未见明确许可，公开复用前需要确认。
+
+## 后续复查重点
+
+- 教学书中和 lens flare、bokeh、neon glow 区分：这是 2D procedural ring glow。
+- 可补“cartesian uv -> polar band -> noise fire ramp”的流程图。
+- 前端标签建议补 polar-glow-ring、fire-noise-ramp、ui-energy-shield。

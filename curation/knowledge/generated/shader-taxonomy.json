@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:36:55.517Z",
+  "generated_at": "2026-07-08T03:39:51.956Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -20592,6 +20592,7 @@
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
+          "lighting-materials",
           "patterns-geometry",
           "texture-media"
         ],
@@ -21076,21 +21077,26 @@
           "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
+          "bloom|glow|辉光|光晕",
+          "topic:postprocessing",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
+          "noise|simplex|perlin|value noise|噪声",
+          "topic:procedural-noise",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "topic:lighting-materials",
-          "bloom|glow|辉光|光晕",
-          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection",
-          "noise|simplex|perlin|value noise|噪声"
+          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
         "topics": [
           "raymarching-sdf",
+          "procedural-noise",
           "fractal-folding",
           "lighting-materials",
+          "postprocessing",
           "patterns-geometry",
           "space-energy",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "fractal",
@@ -21454,7 +21460,9 @@
           "raymarching-sdf",
           "fractal-folding",
           "volumetric-clouds",
-          "texture-media"
+          "lighting-materials",
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "2d",
@@ -21691,6 +21699,7 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "procedural-noise",
           "lighting-materials",
           "patterns-geometry",
@@ -21853,13 +21862,18 @@
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "noise|simplex|perlin|value noise|噪声"
+          "noise|simplex|perlin|value noise|噪声",
+          "topic:procedural-noise"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
           "volumetric-clouds",
+          "lighting-materials",
           "postprocessing",
           "simulation-fluid",
+          "optimization-code-golf",
           "visual-composition"
         ],
         "shadertoy_tags": [

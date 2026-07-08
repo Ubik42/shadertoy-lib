@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 源码标注 CC BY-NC-SA 4.0。
 - Wolfenstein 3D 属于 id Software 既有游戏 IP，公开复用画面元素需注意。
 - 适合复古 raycaster 学习，不是现代 3D 场景管线。
+
+## 二次复查记录
+
+Wolfenstein 3D 是“2.5D grid raycaster + 程序贴图”的强教学条目。它不是 SDF，也不是三角网格 rasterization，而是早期 FPS 常用的二维网格穿越：相机在 xz 平面中移动，每个像素发一条射线，逐格寻找墙、门或 billboard sprite，再用命中面局部 uv 画出材质。
+
+`castRay` 是 DDA 风格核心。它从 `floor(ro)` 得到当前 cell，`ri=1.0/rd` 与 `rs=sign(rd)` 算出到下一个 x/z 网格面的距离 `dis`；循环里用 `mm=step(dis.xyz, dis.zyx)` 选择先跨过的轴，推进 `pos`。一旦 `map(pos.xz)` 判断该格有墙或对象，就计算命中距离 `t` 和法线 `-mm*sign(rd)`，交给 `getColorForPosition` 生成颜色。
+
+材质是第二个重点。`getMaterialColor` 没有纹理采样，而是把 uv 量化到 64x64 像素，用 `onRect/onCircle/onLine/addBevel/addKnob` 画砖墙、蓝门、木墙、门框、旗帜和牢门，再用 32 级量化/棋盘抖动强化复古 palette。`getObjectColor` 用同样方法画 lamp sprite；`intersectSprite` 把 sprite 当作面向相机的线段 billboard。
+
+路径 `path(time)` 按房间节奏移动，相机 look-at 取未来一点，`rdcenter` 还加入轻微 roll。教学手册应把它作为“现代 shader 复刻早期渲染管线”的案例：核心不是美术复杂度，而是 DDA、局部 uv、程序贴图和 billboard 的组合。源码 CC BY-NC-SA 4.0，且 Wolfenstein 视觉元素涉及既有 IP，公开复用需要特别注意。
+
+## 后续复查重点
+
+- 教学书中和 Doom/raycasting、voxel traversal、2D map game shader 对照。
+- 可补“DDA 网格穿越”小图，说明 dis/ri/rs/mm 的含义。
+- 前端标签建议补 grid-raycaster、procedural-retro-textures、billboard-sprite、noncommercial-license。

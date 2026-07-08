@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：初次深读 37，二次复查 17，二次审计候选 29
+- 整理质量：初次深读 37，二次复查 18，二次审计候选 29
 
 高频辅助技术：
 
@@ -865,7 +865,7 @@ Blue noise 可直接参与步进扰动，减少短循环体积光的条带感。
 
 **对照阅读**
 
-#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#497 Dark Transit / 极短的低步数隧道 raymarch、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...
+#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#246 Sunset [280] / 极短代码的日落云带 raymarch shader、#497 Dark Transit / 极短的低步数隧道 raymarch、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader
 
 **边界与注意**
 
@@ -993,7 +993,7 @@ code-golf 可以用输出颜色变量暂存 raymarch 状态。；f.x-- > 0. 这�
 - 深读：[doc](../../../deep-generated/shaders/wXjSRt-Sunset_280_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、色调映射、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1017,7 +1017,7 @@ code-golf 可以用输出颜色变量暂存 raymarch 状态。；f.x-- > 0. 这�
 
 **对照阅读**
 
-#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本、#792 Aurora [399 chars] / 极短 volumetric godray 参考
+#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader
 
 **边界与注意**
 
@@ -1358,7 +1358,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 
 **对照阅读**
 
-#746 One Way Trip / 太空、星云或天体视觉效果、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道
+#746 One Way Trip / 太空、星云或天体视觉效果、#246 Sunset [280] / 极短代码的日落云带 raymarch shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader
 
 **边界与注意**
 
@@ -1586,7 +1586,7 @@ Image pass 只有一个高度压缩的 mainImage，Common 只提供一个安全�
 
 **对照阅读**
 
-#406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader、#32 Zippy Zaps [394 Chars] / 394 字符级别的压缩闪电 shader、#485 Shield [284] / 极短的科幻 hex shield shader、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch
+#406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader、#32 Zippy Zaps [394 Chars] / 394 字符级别的压缩闪电 shader、#246 Sunset [280] / 极短代码的日落云带 raymarch shader、#485 Shield [284] / 极短的科幻 hex shield shader
 
 **边界与注意**
 

@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 未在源码中看到明确许可声明。
 - 代码为短码艺术，语义和参数都高度压缩。
 - 效果是抽象云带，不提供真实天空/地形模型。
+
+## 二次复查记录
+
+Sunset [280] 是 Xor 风格的“短码云带 raymarch”。它不是真实大气散射，也不是带太阳盘和地形的天空系统，而是用很少变量把水平云层、正弦湍流、多通道余弦调色和 tanh tonemap 压进一个 100 步循环。教学时应放在 code-golf atmospheric formula。
+
+每步采样点 `p = z*normalize(vec3(I+I,0)-iResolution.xyy)`，本质是从屏幕像素构造一条固定相机射线。内层 `for(d=5.; d<2e2; d+=d)` 让 d 依次 5、10、20、40、80、160，用 `p += .6*sin(p.yzx*d - .2*t)/d` 添加多频正弦 turbulence。这里没有 noise 函数，正弦叠频就是短码替代噪声的手段。
+
+距离/密度控制来自 `s=.3-abs(p.y)`。当采样点接近水平云带中心，`s` 为正，`z += .005 + s/4`；离开云带时使用 `max(s, -s*.2)` 让步长变化更平滑。颜色累积 `(cos(s/.07+p.x+.5*t-vec4(3,4,5,0))+1.5)*exp(s/.1)/d` 把云层深度、横向坐标和时间直接映射到 RGB 相位，除以步长让小步区域更亮。
+
+最后 `O = tanh(O*O/4e8)` 是这类短码高亮累积的关键保险：允许循环里疯狂叠亮，再用 tanh 压回 0 到 1。复用时最值得保留的是水平带密度、正弦多频湍流和余弦调色；若要物理可信天空，应转向大气散射、云层密度积分或 HDR sun/sky 模型。源码未见明确许可证。
+
+## 后续复查重点
+
+- 教学书中和 Singularity [381] 放在短码公式章节，比较“主题暗示靠哪些变量完成”。
+- 可补“step size controls density”的短码 raymarch 图解。
+- 前端标签建议补 code-golf-sunset、sine-turbulence、formula-atmosphere。
