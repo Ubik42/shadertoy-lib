@@ -34,3 +34,17 @@ deep_status: reviewed_visual_and_code
 
 - 视觉方向强烈偏异星有机矿洞，泛化为别的洞穴题材需要重调色彩和材质。
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
+
+## 二次复查记录
+
+这条应作为“gyroid 隐式曲面 / 生物材质合成”的案例。作者注释说得很清楚：场景主要是组合几个 gyroid surface 并给它们分配 ID。`map` 先用 `path(p.z)` 把空间绕进弯曲隧道，再用 `dot(cos(p*pi/2), sin(p.yzx*pi/2)) + 1` 生成周期 gyroid 值。`bio` 是内部生物管 lattice，`tun` 是从负空间和中心圆柱中组合出的矿洞墙，两者用 `objID` 区分。
+
+材质层是这条真正的亮点。墙体用高频 noise 和二阶 `cellTile` 做粗糙矿洞 bump；生物管则用 cellular tile 加正弦扰动做血管/筋膜覆盖。`doBumpMap` 完全基于函数采样，没有外部贴图。这样它能在无纹理条件下同时表现矿物硬表面和湿润软组织。
+
+透光/液体感来自一组便宜近似。`thickness` 沿反法线方向采样，估计红色组织的厚度并生成 translucency；生物管再用反射和折射方向索引 `eMap`，假装有流体反射/折射。它不物理精确，但很适合教学“如何用隐式场 + 对象 ID + 函数材质做强风格场景”。
+
+## 后续复查重点
+
+- 标签建议：gyroid、隐式曲面、异星矿洞、生物管、函数 bump、cheap SSS、假反射折射。
+- 教学中应把 `objID` 作为核心：同一 map 产生两类表面，然后走不同材质。
+- 可与洞穴、血管、organic tunnel、procedural cellular material 案例建立索引。

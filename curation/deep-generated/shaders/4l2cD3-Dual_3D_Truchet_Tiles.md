@@ -34,3 +34,17 @@ deep_status: reviewed_visual_and_code
 
 - 视觉强依赖作者调好的 tube 装饰和相机路径，直接改参数容易变成噪乱管线。
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
+
+## 二次复查记录
+
+这条应作为“复杂 3D Truchet 系统 / SDF 优化与对象分层”的进阶案例。它和 `Truchet Tentacles` 的区别很大：这里不是只画三根弧管，而是混合两种 block，一种是标准三 torus tile，另一种是两 torus 加一根 straight tube。随机 cell 不只旋转朝向，还通过 `rnd2` 决定使用哪种连接拓扑，所以空间更像工业管网而不是单一蛇形流。
+
+最重要的工程点是距离筛选优化。每个 tile 里本来有三个 decorated tubes，每根又包含主外壳、band、内发光 tube、孔洞等细节。源码先用 `torTubeTest/straightTubeTest` 只计算粗主 tube 的最近候选，再只对最近那根调用 `torTube` 或 `straightTube` 的详细装饰距离。这是高密度 SDF 场景能跑起来的关键。
+
+材质层用 `vObjID` 保存主外壳、彩色 band、内管三类距离，raymarch 结束后再排序得到 `objID`。之后才做 triplanar 纹理、AO、阴影、边缘、假 caustic 和 glow。教学中应把它放在简单 Truchet 之后，重点讲“同一距离场如何管理多个子对象和优化计算顺序”。
+
+## 后续复查重点
+
+- 标签建议：3D Truchet 进阶、双拓扑 tile、decorated tube、距离筛选优化、对象 ID、glow、假焦散。
+- 教学中应画出粗筛选与细装饰两阶段，否则很难理解性能取舍。
+- 可与 `Truchet Tentacles` 配对成“最小实现 -> 工业级装饰实现”的学习路径。

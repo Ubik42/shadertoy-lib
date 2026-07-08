@@ -34,3 +34,17 @@ deep_status: reviewed_visual_and_code
 
 - 源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International。
 - 场景针对单一视角建模，换角度可能露出未建全的结构。
+
+## 二次复查记录
+
+这条应作为“固定视角有机 SDF 人体 / 摄影式黑白渲染”的进阶案例。作者注释明确说模型为特定 camera 和 lighting setup 调整，所以不要把它当作通用角色系统。它的工程取舍是：用大量硬编码局部矩阵把 capsule、tapered capsule、圆角盒和 smooth min 调到一个坐姿人体，而不是建立骨骼、蒙皮或可任意观察的完整模型。
+
+手和头发是两个重要教学点。`mapHand` 先用 bounding sphere 提前剔除，再用多段 capsule 组合手指；主体 `map` 根据左右侧把点变换到不同手部局部坐标。头发则返回独立材质 `HAIR`，几何上只是整体 capsule/裁剪体，但 shading 中用位置相关 noise、反射方向和高光叠加假发丝，因此“头发感”主要来自材质噪声而不是逐根建模。
+
+渲染也围绕黑白摄影目标服务：`boxIntersect` 先限制人体包围盒，40 步以内 sphere trace；材质只有 floor/body/hair 三类；AO、softshadow、背光和最终 hash 噪点共同塑造低调胶片感。教学中应把它放在 Bender 之后：Bender 是硬表面卡通角色，这条是有机形体和摄影构图。
+
+## 后续复查重点
+
+- 标签建议：CC BY-NC-SA 4.0、有机 SDF、固定视角人体、tapered capsule、头发噪声高光、黑白摄影。
+- 教学中必须说明固定视角手调是主要前提，不能误导为通用人体建模方案。
+- 可与 Bender、procedural hand、SDF creature 案例对比“硬表面角色”和“有机角色”的差别。

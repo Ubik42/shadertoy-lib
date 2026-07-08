@@ -59,7 +59,6 @@
 | #900 subsurface lighting model / SSS 近似材质测试 shader | 已深读，建议二次审计（reviewed_visual_and_code_subsurface_lighting_model） | 一个 SSS 近似材质测试 shader。它用 10 个解析球体对比皮肤和叶片材质，通过 Lambert、preintegrated-style SSS、GGX 高光和 Schlick Fresnel 展示不同 subsurface 半径… | [doc](../../../deep-generated/shaders/dltGWl-subsurface_lighting_model.md) |
 | #752 Transparent Lattice / 透明晶格体积累积 shader | 已深读，建议二次审计（reviewed_visual_and_code_transparent_lattice） | 一个透明晶格体积累积 shader。它用重复 SDF 生成方管 lattice，但渲染时不只取最近命中，而是在沿 ray 靠近表面的多个层次上累积点光、Fresnel 和高光，形成玻璃迷宫般的半透明厚度。 | [doc](../../../deep-generated/shaders/Xd3SDs-Transparent_Lattice.md) |
 | #425 enlightened dark cloud / 解析薄层散射实验 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个解析薄层散射实验。它用噪声扰动的球体近似云/烟的表面，用闭式公式估计薄层内的光透射，再把结果混合到天空色中，用来观察不同光照方向下的半透明云层亮边与暗部。 | [doc](../../../deep-generated/shaders/4slGWM-enlightened_dark_cloud.md) |
-| #355 Biomine / gyroid 驱动的有机矿洞 raymarch | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 gyroid 驱动的有机矿洞 raymarch。它用同一个周期曲面同时生成隧道墙和内部生物管，再用函数式细胞纹理、bump、假反射/折射和厚度采样表现红色湿润、半透明、矿物与生物混合的异星地下空间。 | [doc](../../../deep-generated/shaders/4lyGzR-Biomine.md) |
 | #546 protoplasm / 透明壳层原生质 shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | 一个透明壳层原生质 shader。它把同心球壳用 3D 噪声大幅扭曲，再沿 ray 做多次半透明累积，形成像细胞膜或黏液团的多层白色结构。 | [doc](../../../deep-generated/shaders/lllSWr-protoplasm.md) |
 
 本章学习目标：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。
@@ -70,7 +69,7 @@
 - 难度范围：3-5
 - 角色结构：核心 6，教程 3，进阶 3，参考 2，案例 1，封顶 1
 - 预览能力：完整可预览 11，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 16，二次复查 11，二次审计候选 15
+- 整理质量：初次深读 16，二次复查 12，二次审计候选 15
 
 高频辅助技术：
 
@@ -552,7 +551,7 @@ SDF 返回距离和颜色，可在 smooth min 中同时混合形状与材质。�
 - 深读：[doc](../../../deep-generated/shaders/4lyGzR-Biomine.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 进阶，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、纹理采样、色调映射、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

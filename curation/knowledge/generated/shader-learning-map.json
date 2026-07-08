@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:08:12.860Z",
+  "generated_at": "2026-07-08T04:10:59.126Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -46133,7 +46133,10 @@
         "raymarching-sdf",
         "lighting-materials",
         "patterns-geometry",
-        "texture-media"
+        "space-energy",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
@@ -46231,14 +46234,14 @@
             "reason": "输入类型 cubemap"
           },
           {
+            "chapter": "composition.performance-codegolf",
+            "score": 18,
+            "reason": "性能/短代码 topic"
+          },
+          {
             "chapter": "material.pbr-brdf",
             "score": 18,
             "reason": "主分类是 PBR/金属材质"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
           }
         ],
         "manual_reasons": [
@@ -46521,6 +46524,7 @@
       "document_path": "curation/deep-generated/shaders/4tdcWS-_SH18_Woman.md",
       "likes": 207,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
@@ -47190,6 +47194,7 @@
       "document_path": "curation/deep-generated/shaders/3tX3R4-Hologram_Boxes.md",
       "likes": 206,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",

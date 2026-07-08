@@ -34,3 +34,17 @@ raymarch 最多 64 步，命中后用有限差分 `gradient` 算 normal。AO 近
 
 - 依赖 cubemap 资源；未见明确授权条款，先作为个人理解和技术索引资料保留。
 - SDF cell 随机连接并不保证从所有视角都没有视觉穿插。
+
+## 二次复查记录
+
+这条应放在“3D Truchet 入门 / 简洁管线迷宫”的教学位置。它用很少代码说明 3D Truchet 的本质：在单位立方体内放三条四分之一弧管，让它们连接不同面，再通过 cell id 随机翻转或交换局部坐标。`distfunc` 的 8 种分支并不是 8 种新几何，而是同一个 `truchetcell` 的坐标重排。
+
+`truchetarc` 使用 superquadric 风格的截面：`pow(pow(abs(r-.5), SuperQuadPower)+pow(abs(z-.5), SuperQuadPower), 1/p)-Thickness`。这让管道截面比普通圆管更像光滑方形/胶囊管，视觉上有“阳极氧化金属管”的硬朗感。命中后的 AO 直接来自 raymarch 迭代次数，颜色来自位置余弦，反射只采一次 cubemap，因此它是轻量 3D Truchet，而不是复杂材质系统。
+
+教学中可用它解释 2D Truchet 到 3D 的第一步：局部连接规则、随机朝向、重复空间和简单材质。后面的 `Dual 3D Truchet Tiles` 则可作为进阶，展示如何给同一框架加装饰、内管、band、glow 和优化筛选。
+
+## 后续复查重点
+
+- 标签建议：3D Truchet、superquadric 管道、随机 cell 朝向、cubemap 反射、VR 入口、轻量 SDF。
+- 教学中应把它和复杂装饰版 Truchet 区分，作为最小可理解版本。
+- 可加入练习：替换 8 种朝向或调整 `SuperQuadPower` 观察管道截面变化。

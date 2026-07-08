@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:08:12.162Z",
+  "generated_at": "2026-07-08T04:10:58.374Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -30220,7 +30220,10 @@
           "raymarching-sdf",
           "lighting-materials",
           "patterns-geometry",
-          "texture-media"
+          "space-energy",
+          "texture-media",
+          "optimization-code-golf",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "distancefield",
@@ -30455,6 +30458,7 @@
           "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "lighting-materials",
@@ -30895,6 +30899,7 @@
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "lighting-materials",

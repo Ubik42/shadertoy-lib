@@ -1,7 +1,7 @@
 # Optimization / Code Golf
 
 - Topic ID: `optimization-code-golf`
-- Indexed shaders: 146
+- Indexed shaders: 147
 - Query: `npm run knowledge:query -- --topic=optimization-code-golf --limit=12`
 
 ## Learning Use
@@ -64,5 +64,5 @@
 | Julia - Quaternion 1 | 四元数 Julia 集 raymarch shader | `MsfGRr` | iq | 214 | [doc](../../deep-generated/shaders/MsfGRr-Julia_-_Quaternion_1.md) | 一个四元数 Julia 集 raymarch shader。它用四元数迭代和距离估计生成三维分形，并用 Green function 梯度计算解析法线，再通过 orbit trap、软阴影和高光塑造金属雕塑质感。 |
 | Weird Truchet / New Keyboard | log-polar Truchet 图案练习 | `4ccfRn` | byt3_m3chanic | 213 | [doc](../../deep-generated/shaders/4ccfRn-Weird_Truchet_New_Keyboard.md) | 一个 log-polar Truchet 图案练习。作者把随机旋转的 2D tile、黑色描边和多层色相叠加送进极坐标/对数坐标变换，生成像彩色拼块隧道一样向中心卷入的键盘练习 shader。 |
 | Lonely Waters | 轻量程序海洋 shader | `NlKGWK` | Tater | 209 | [doc](../../deep-generated/shaders/NlKGWK-Lonely_Waters.md) | 一个轻量程序海洋 shader。它用多方向 choppy 波高度场做水面，用导数近似法线，再把天空反射、Fresnel、夸张的太阳透射高光和距离雾混合，形成粉紫落日下的快速海面场景。 |
+| Truchet Tentacles | 3D Truchet 管道场景 | `ldfGWn` | WAHa_06x36 | 207 | [doc](../../deep-generated/shaders/ldfGWn-Truchet_Tentacles.md) | 一个 3D Truchet 管道场景。shader 把二维 Truchet 弧推广到立方体单元中的三向管线，并用随机翻转/交换让单元格连续变化；raymarch 命中后叠加 AO、视线高光、空间渐变色和 cubemap 反射，形成闪亮的触手迷宫。 |
 | [SH18] Woman | 固定视角的程序人体雕塑 shader | `4tdcWS` | reinder | 207 | [doc](../../deep-generated/shaders/4tdcWS-_SH18_Woman.md) | 一个固定视角的程序人体雕塑 shader。它用 capsule、圆角盒、smooth min 和大量局部姿态矩阵拼出坐姿女性、手指、脚趾和头发，再用 AO、软阴影、背光、发丝噪声高光与胶片噪点做成黑白摄影质感。 |
-| Dual 3D Truchet Tiles | 高密度 3D Truchet 管道迷宫 | `4l2cD3` | Shane | 205 | [doc](../../deep-generated/shaders/4l2cD3-Dual_3D_Truchet_Tiles.md) | 一个高密度 3D Truchet 管道迷宫。它把空间切成随机旋转的立方体 tile，并混合两种连接块来生成看似无穷延伸的科幻管线，再用八边形管体、内发光管、装饰 band、假焦散、雾和 glow 做出机械隧道质感。 |

@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 38，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 43，二次审计候选 46
 
 高频辅助技术：
 
@@ -341,7 +341,7 @@
 
 **对照阅读**
 
-#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#482 Ray Marching: Part 6 / ray marching 教程第六部分的 CSG 示例、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...
+#342 Truchet Tentacles / 3D Truchet 管道场景、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#482 Ray Marching: Part 6 / ray marching 教程第六部分的 CSG 示例
 
 **边界与注意**
 
@@ -1139,7 +1139,7 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 
 **对照阅读**
 
-#647 Entangled Vines / Log-bisection 藤蔓穿行 shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#370 Insect / 固定输入纹理驱动的程序化昆虫动画
+#647 Entangled Vines / Log-bisection 藤蔓穿行 shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#342 Truchet Tentacles / 3D Truchet 管道场景
 
 **边界与注意**
 
@@ -1519,7 +1519,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#708 Mike / 高质量的 SDF 角色建模案例、#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#460 DULL SKULL - Prologue / SDF 骷髅头解剖练习、#345 [SH18] Woman / 固定视角的程序人体雕塑 shader
+#345 [SH18] Woman / 固定视角的程序人体雕塑 shader、#708 Mike / 高质量的 SDF 角色建模案例、#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#460 DULL SKULL - Prologue / SDF 骷髅头解剖练习
 
 **边界与注意**
 
@@ -1608,7 +1608,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - 深读：[doc](../../../deep-generated/shaders/4tdcWS-_SH18_Woman.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 进阶，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1632,7 +1632,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#708 Mike / 高质量的 SDF 角色建模案例、#195 ED-209 / 用 SDF 手工建模的 ED-209 机器人 shader、#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#460 DULL SKULL - Prologue / SDF 骷髅头解剖练习
+#708 Mike / 高质量的 SDF 角色建模案例、#195 ED-209 / 用 SDF 手工建模的 ED-209 机器人 shader、#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader、#370 Insect / 固定输入纹理驱动的程序化昆虫动画
 
 **边界与注意**
 
@@ -1645,7 +1645,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - 深读：[doc](../../../deep-generated/shaders/4l2cD3-Dual_3D_Truchet_Tiles.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 进阶，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、纹理采样、Bloom_Glow、Hash_随机、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -2058,7 +2058,7 @@ sceneDist 用基本 SDF 拼角色：shoesDist 处理两只红鞋，主体是球�
 - 深读：[doc](../../../deep-generated/shaders/ldfGWn-Truchet_Tentacles.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、Cubemap、Hash_随机、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
@@ -2082,7 +2082,7 @@ sceneDist 用基本 SDF 拼角色：shoesDist 处理两只红鞋，主体是球�
 
 **对照阅读**
 
-#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本
+#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader、#647 Entangled Vines / Log-bisection 藤蔓穿行 shader
 
 **边界与注意**
 
@@ -2095,7 +2095,7 @@ sceneDist 用基本 SDF 拼角色：shoesDist 处理两只红鞋，主体是球�
 - 深读：[doc](../../../deep-generated/shaders/WtGXWm-Echeveria_II.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、SDF_Raymarching、Bloom_Glow、Voronoi_Cellular、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2269,7 +2269,7 @@ Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 
 
 **对照阅读**
 
-#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本
+#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader、#342 Truchet Tentacles / 3D Truchet 管道场景、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader
 
 **边界与注意**
 
@@ -2799,7 +2799,7 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 
 **对照阅读**
 
-#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader
+#342 Truchet Tentacles / 3D Truchet 管道场景、#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面
 
 **边界与注意**
 
@@ -2913,7 +2913,7 @@ Raymarch 重复 hex 网格时要同时检查错位候选 cell，否则容易跨 
 
 **对照阅读**
 
-#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#351 Dual 3D Truchet Tiles / 高密度 3D Truchet 管道迷宫、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道
+#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#351 Dual 3D Truchet Tiles / 高密度 3D Truchet 管道迷宫、#342 Truchet Tentacles / 3D Truchet 管道场景
 
 **边界与注意**
 
@@ -3343,7 +3343,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 - 深读：[doc](../../../deep-generated/shaders/3tX3R4-Hologram_Boxes.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、高度场追踪、SDF_Raymarching、音乐 FFT、色调映射、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3367,7 +3367,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#519 Maze Lattice / 迷宫 lattice 的表面化版本、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#641 Cubic Dispersal / 动态递归细分立方阵列 shader、#88 Abstract Corridor / 抽象破碎隧道 raymarch
+#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#519 Maze Lattice / 迷宫 lattice 的表面化版本、#88 Abstract Corridor / 抽象破碎隧道 raymarch、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列
 
 **边界与注意**
 

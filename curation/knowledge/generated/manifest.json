@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 628
+        "count": 630
       },
       {
         "id": "raymarching-sdf",
@@ -477,7 +477,7 @@
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 345
+        "count": 346
       },
       {
         "id": "audio-sound",
@@ -497,12 +497,12 @@
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 146
+        "count": 147
       },
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 683
+        "count": 684
       }
     ],
     "pass_types": [
