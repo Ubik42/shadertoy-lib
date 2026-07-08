@@ -7,6 +7,7 @@
 
 ## 稳定文档
 
+- [用户阅读入口](user-reading/README.md)
 - [文档与知识库信息架构](information-architecture.md)
 - [工程架构](architecture.md)
 - [数据与知识库流程](pipeline.md)
@@ -18,6 +19,7 @@
 ## 当前核心入口
 
 - 项目 README：`README.md`
+- 用户阅读入口：`docs/user-reading/README.md`
 - 深读源文档：`curation/deep-generated/shaders/`
 - AI 检索索引：`curation/knowledge/generated/shader-index.jsonl`
 - 学习分类索引：`curation/knowledge/generated/shader-learning-map.json`

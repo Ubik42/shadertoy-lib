@@ -5,19 +5,19 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 205,
+    "queued_count": 202,
     "p0": 0,
     "p1": 0,
-    "p2": 205,
+    "p2": 202,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 90,
-    "needs_quality_audit": 187
+    "quality_audited": 93,
+    "needs_quality_audit": 184
   },
   "counts_by_category": {
-    "top-200-audit": 164,
-    "complex-technique": 116,
-    "multi-pass-feedback": 56,
+    "top-200-audit": 161,
+    "complex-technique": 113,
+    "multi-pass-feedback": 53,
     "media-runtime-audit": 34,
     "preview-or-render-issue": 30,
     "preview-capability-gap": 15,
@@ -27,10 +27,10 @@
   "counts_by_priority": {
     "P0": 0,
     "P1": 0,
-    "P2": 205
+    "P2": 202
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 187,
+    "needs-quality-audit": 184,
     "quality-audited": 18
   },
   "queue": [
@@ -186,156 +186,6 @@
       "second_pass_reviewed": true,
       "quality_audited": true,
       "review_state": "quality-audited"
-    },
-    {
-      "id": "WtfyDj",
-      "name": "Paint streams",
-      "zh_subtitle": "像素粒子追踪的保守颜料流 shader",
-      "author": "michael0884",
-      "likes": 621,
-      "sequence": 35,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 35).",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WtfyDj",
-      "document_path": "curation/deep-generated/shaders/WtfyDj-Paint_streams.md",
-      "local_folder": "assets/love-top-1000/000621-WtfyDj-Paint_streams",
-      "render_sample": "artifacts/render-samples/WtfyDj-Paint_streams.png",
-      "deep_status": "reviewed_visual_and_code_conservative_paint_streams_deep",
-      "preview_capability": "complete",
-      "topics": [
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 6
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "lllBDM",
-      "name": "Goo",
-      "zh_subtitle": "半透明黏液材质 shader",
-      "author": "noby",
-      "likes": 551,
-      "sequence": 51,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 51).",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lllBDM",
-      "document_path": "curation/deep-generated/shaders/lllBDM-Goo.md",
-      "local_folder": "assets/love-top-1000/000551-lllBDM-Goo",
-      "render_sample": "artifacts/render-samples/lllBDM-Goo.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "4tGfDW",
-      "name": "Chimera's Breath",
-      "zh_subtitle": "带 vorticity confinement 的实时 2D...",
-      "author": "nimitz",
-      "likes": 489,
-      "sequence": 60,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 60).",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4tGfDW",
-      "document_path": "curation/deep-generated/shaders/4tGfDW-Chimera_s_Breath.md",
-      "local_folder": "assets/love-top-1000/000489-4tGfDW-Chimera_s_Breath",
-      "render_sample": "artifacts/render-samples/4tGfDW-Chimera_s_Breath.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 6
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
     },
     {
       "id": "WlVyRV",

@@ -6,8 +6,9 @@ name: Goo
 author: noby
 source_url: https://www.shadertoy.com/view/lllBDM
 local_folder: assets/love-top-1000/000551-lllBDM-Goo
+thumbnail: assets/love-top-1000/000551-lllBDM-Goo/thumbnail.jpg
 render_sample: artifacts/render-samples/lllBDM-Goo.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_goo_sss_material
 ```
 
 ## 视觉判断
@@ -46,3 +47,12 @@ Image pass 的 `ca` 对 RGB 做轻微不同偏移，形成镜头色差；`filmic
 - 资源判断：没有模型、贴图、视频、musicstream、sound、volume 或 keyboard；视觉完全来自程序 SDF 与后期 buffer。
 - 当前预览状态：静态截图能代表默认视觉；但后期链路依赖 Buffer A/B 顺序，直接单独渲 Image pass 会丢主体。
 - 知识库用途：适合作为“cheap SSS goo material”“SDF 软体边界噪声”“GGX + subsurface 混合”“色差/filmic tone 后期”的材质案例。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：本条目已完成视觉、源码与教学质量审计，可作为“半透明黏液/凝胶材质 + cheap SSS + 后期镜头感”的核心案例进入教学手册。
+- 视觉定位：主分类应优先归入液体/黏液/凝胶。SSS 是它的技术实现和材质亮点，不应把视觉主体误分到皮肤/蜡质。
+- 技术定位：Buffer A 是主体 SDF raymarch 和材质；Buffer B 做小型模糊/柔化；Image 用 `ca()` 做色差采样，再用 `filmic_reinhard` 做亮度压缩。
+- 学习边界：它没有真实流体模拟，形状来自噪声 SDF 和镜头构图；适合学习“看起来软、透、滑”的材质组合，不适合作为流体动力学案例。
+- 练习建议：关闭 Buffer B 看主体边界；减弱 `subsurface()` 看黏液从透亮变成普通塑料；关闭 `ca()` 对比色差对镜头感的影响。

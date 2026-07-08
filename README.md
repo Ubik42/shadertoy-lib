@@ -10,6 +10,7 @@
 - 主数据集：`assets/love-top-1000`
 - 中文深读：`curation/deep-generated/shaders`
 - AI 知识索引：`curation/knowledge`
+- 用户阅读入口：`docs/user-reading/README.md`
 - 深度教学手册：`curation/knowledge/teaching-manual/README.md`
 - Web 查看器：`preview`
 

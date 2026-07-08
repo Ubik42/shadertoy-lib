@@ -1056,7 +1056,7 @@ Squishy balls 是一个把简化物理状态写进 feedback buffer，再用 SDF 
 - 深读：[doc](../../../deep-generated/shaders/4tGfDW-Chimera_s_Breath.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 92
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_vorticity_fluid_smoke）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、鼠标、体积渲染、可完整预览、依赖键盘_鼠标交互、反馈 Buffer、流体模拟
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 6；预览 完整可预览
 

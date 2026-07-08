@@ -6,8 +6,9 @@ name: "Chimera's Breath"
 author: nimitz
 source_url: https://www.shadertoy.com/view/4tGfDW
 local_folder: assets/love-top-1000/000489-4tGfDW-Chimera_s_Breath
+thumbnail: assets/love-top-1000/000489-4tGfDW-Chimera_s_Breath/thumbnail.jpg
 render_sample: artifacts/render-samples/4tGfDW-Chimera_s_Breath.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_vorticity_fluid_smoke
 ```
 
 ## 视觉判断
@@ -46,3 +47,12 @@ Buffer A/B/C 是 ping-pong/copy 结构，用于让单步模拟在多 buffer 中�
 - 资源判断：没有模型、贴图、视频、musicstream、sound 或 volume；完全依赖反馈 buffer 和鼠标输入。
 - 当前预览状态：默认预览能显示两团烟雾，但没有覆盖鼠标拖拽注入；模拟对帧历史和 pass 顺序敏感，首帧与稳定帧差异明显。
 - 知识库用途：适合作为“2D fluid vorticity confinement”“curl 存 alpha 通道”“速度/颜色分离 advection”“自动源点 + 鼠标交互”的流体样本。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：本条目已完成视觉、源码与教学质量审计，可作为“2D 流体烟雾 + vorticity confinement + 颜色 advection”的高级案例进入教学手册。
+- 视觉定位：画面主体是两股彩色烟雾/流体 plume，不是激光、等离子或宇宙能量体。`vorticity confinement` 是技术词，应进入技术实现而不是主视觉分类。
+- 技术定位：Common 的 `solveFluid()` 是主线，Buffer A/B/C 维护速度/curl ping-pong，Buffer D 单独做颜色回溯和黄橙/蓝紫 palette 注入，Image 只显示颜色场。
+- 交互定位：默认运行有两个自动源点，鼠标拖拽可额外注入力和颜色；本地截图没有覆盖交互分支，前端说明应标注这一点。
+- 练习建议：关闭 `USE_VORTICITY_CONFINEMENT` 对比 plume 是否变钝；只显示速度 alpha/curl；修改 `point1` / `point2` 的运动轨迹，观察颜色场如何被速度场拖拽。
