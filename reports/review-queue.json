@@ -5,244 +5,35 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 231,
+    "queued_count": 227,
     "p0": 0,
     "p1": 0,
-    "p2": 231,
+    "p2": 227,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 55,
-    "needs_quality_audit": 222
+    "quality_audited": 59,
+    "needs_quality_audit": 218
   },
   "counts_by_category": {
-    "top-200-audit": 175,
-    "complex-technique": 143,
-    "multi-pass-feedback": 87,
-    "media-runtime-audit": 40,
+    "top-200-audit": 172,
+    "complex-technique": 140,
+    "multi-pass-feedback": 85,
+    "media-runtime-audit": 38,
     "preview-capability-gap": 33,
-    "preview-or-render-issue": 31,
     "interaction-audit": 30,
-    "rights-risk-review": 6
+    "preview-or-render-issue": 30,
+    "rights-risk-review": 5
   },
   "counts_by_priority": {
     "P0": 0,
     "P1": 0,
-    "P2": 231
+    "P2": 227
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 222,
+    "needs-quality-audit": 218,
     "quality-audited": 9
   },
   "queue": [
-    {
-      "id": "XdG3Wc",
-      "name": "pixelScreen",
-      "zh_subtitle": "LED 屏幕音频可视化与 bloom 管线",
-      "author": "and",
-      "likes": 216,
-      "sequence": 319,
-      "priority": "P2",
-      "score": 33,
-      "categories": [
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdG3Wc",
-      "document_path": "curation/deep-generated/shaders/XdG3Wc-pixelScreen.md",
-      "local_folder": "assets/love-top-1000/000216-XdG3Wc-pixelScreen",
-      "render_sample": "artifacts/render-samples/XdG3Wc-pixelScreen.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 8,
-        "music": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "lt3XDM",
-      "name": "Tiny Planet: Earth",
-      "zh_subtitle": "小型地球隐式表面渲染器",
-      "author": "morgan3d",
-      "likes": 422,
-      "sequence": 86,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 86).",
-        "Path tracing / ray tracing topic needs technique audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lt3XDM",
-      "document_path": "curation/deep-generated/shaders/lt3XDM-Tiny_Planet_Earth.md",
-      "local_folder": "assets/love-top-1000/000422-lt3XDM-Tiny_Planet_Earth",
-      "render_sample": "artifacts/render-samples/lt3XDM-Tiny_Planet_Earth.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "cubemap": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "4slGz4",
-      "name": "Demo - Volumetric Lines",
-      "zh_subtitle": "音乐同步的体积线 demo",
-      "author": "iq",
-      "likes": 406,
-      "sequence": 90,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "rights-risk-review",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 90).",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4slGz4",
-      "document_path": "curation/deep-generated/shaders/4slGz4-Demo_-_Volumetric_Lines.md",
-      "local_folder": "assets/love-top-1000/000406-4slGz4-Demo_-_Volumetric_Lines",
-      "render_sample": "artifacts/render-samples/4slGz4-Demo_-_Volumetric_Lines.png",
-      "deep_status": "reviewed_visual_and_code_audio_volumetric_lines_restricted",
-      "preview_capability": "complete",
-      "topics": [
-        "procedural-noise",
-        "volumetric-clouds",
-        "simulation-fluid",
-        "space-energy",
-        "audio-sound",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "music": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "4ttGDH",
-      "name": "Abstract Glassy Field",
-      "zh_subtitle": "发热玻璃 blob 通道",
-      "author": "Shane",
-      "likes": 357,
-      "sequence": 114,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 114).",
-        "Path tracing / ray tracing topic needs technique audit and exercise design.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4ttGDH",
-      "document_path": "curation/deep-generated/shaders/4ttGDH-Abstract_Glassy_Field.md",
-      "local_folder": "assets/love-top-1000/000357-4ttGDH-Abstract_Glassy_Field",
-      "render_sample": "artifacts/render-samples/4ttGDH-Abstract_Glassy_Field.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "ssBGRG",
       "name": "Red Crash - Procedural GFX",

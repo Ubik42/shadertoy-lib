@@ -166,6 +166,33 @@
         "visual-composition",
         "volumetric-clouds"
       ]
+    },
+    "XdG3Wc": {
+      "remove": [
+        "space-energy"
+      ]
+    },
+    "lt3XDM": {
+      "remove": [
+        "path-tracing",
+        "visual-composition"
+      ]
+    },
+    "4slGz4": {
+      "remove": [
+        "optimization-code-golf",
+        "simulation-fluid",
+        "visual-composition"
+      ]
+    },
+    "4ttGDH": {
+      "remove": [
+        "path-tracing",
+        "simulation-fluid",
+        "space-energy",
+        "visual-composition",
+        "volumetric-clouds"
+      ]
     }
   }
 }

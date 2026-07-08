@@ -80,8 +80,6 @@ Topics: `lighting-materials`, `path-tracing`, `postprocessing`, `texture-media`
 
 | Shader | 中文副标题 | ID | Author | Likes | Doc | Why read |
 |---|---|---|---|---:|---|---|
-| Tiny Planet: Earth | 小型地球隐式表面渲染器 | `lt3XDM` | morgan3d | 422 | [doc](../deep-generated/shaders/lt3XDM-Tiny_Planet_Earth.md) | 一个小型地球隐式表面渲染器。它用 fbm 球面高度场生成夸张大陆、山脉、水体和极冠，用低分辨率云壳 raymarch 生成云影，再通过大气散射、星场和 bloom 输出一个玩具感但层次完整的 Earth-like tiny planet。 |
-| Abstract Glassy Field | 发热玻璃 blob 通道 | `4ttGDH` | Shane | 357 | [doc](../deep-generated/shaders/4ttGDH-Abstract_Glassy_Field.md) | 一个发热玻璃 blob 通道。它用路径引导的三维正弦场构造有机团块，用 raymarch 命中表面并在接近表面时累积 glow，再以伪环境映射、反射折射、高光和红紫配色做出热熔玻璃般的抽象空间。 |
 | Greek Temple | 程序希腊神庙场景 | `ldScDh` | iq | 357 | [doc](../deep-generated/shaders/ldScDh-Greek_Temple.md) | 一个程序希腊神庙场景。它用 SDF 重复柱廊、台阶、屋顶和石块，用纹理地形和 false perspective 构造远处海岛，再通过手工调制的太阳、AO、反弹光、阴影和天空雾把建筑合成到暖色山海景观中。 |
 | Traced Tunnel | 粗糙反射方形隧道 shader | `tdjfDR` | Shane | 271 | [doc](../deep-generated/shaders/tdjfDR-Traced_Tunnel.md) | 一个粗糙反射方形隧道 shader。它用四个平面构成无限方管，给墙面做方形极坐标纹理和发光格子，再用多次反射 bounce、随机散射、运动模糊和景深制造出类似 path tracing 的玻璃砖隧道。 |
 | Path traced GI | 多 buffer path traced GI 实验 | `Wt3XRX` | loicvdb | 237 | [doc](../deep-generated/shaders/Wt3XRX-Path_traced_GI.md) | 一个多 buffer path traced GI 实验。它把命中位置、间接光重投影、直接光/体积雾合成和最终 DOF/bloom 分成不同 pass，只对 GI 部分做历史累积，以避免整个画面被时域混合拖糊。它适合学习“世界空间 hit reproje... |
@@ -92,6 +90,8 @@ Topics: `lighting-materials`, `path-tracing`, `postprocessing`, `texture-media`
 | Spectral Path Tracer Test | Shadertoy 上的光谱路径追踪实验 | `4s3cRr` | P_Malin | 165 | [doc](../deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md) | 一个 Shadertoy 上的光谱路径追踪实验。它把波长采样、CIE/XYZ/sRGB 转换、色散折射、吸收散射、玻璃/酒液介质、景深、bloom 和飞行相机都塞进多 pass 渐进渲染流程，是学习“透明材质为什么需要按波长追踪”的重点案例。 |
 | Multiple Transparency | 手动 ray stack 的多透明物体实验 | `XtyGWD` | P_Malin | 152 | [doc](../deep-generated/shaders/XtyGWD-Multiple_Transparency.md) | 一个手动 ray stack 的多透明物体实验。它在 Buffer A 中构造反射/折射子光线栈，反向累积颜色和吸收，再由 Image pass 做景深和调色，展示多层玻璃、酒液和高光互相穿透的效果。 |
 | Raytraced Rolling Ball | 实时伪路径追踪走廊场景 | `DstcWn` | Shane | 151 | [doc](../deep-generated/shaders/DstcWn-Raytraced_Rolling_Ball.md) | Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析球体/盒体求交、程序化 emissive 方格、多跳粗糙反射和 temporal accumulation 生成彩色全局光照，再用深度场景深和硬件 bloom 做最终镜头... |
+| Single Scattering | 均匀介质单次散射教学 shader | `ltj3zW` | koiava | 149 | [doc](../deep-generated/shaders/ltj3zW-Single_Scattering.md) | Single Scattering 是一个均匀介质单次散射教学 shader。它在一个含球体、地面和两个球形光源的场景中，用 equiangular sampling 估计沿视线的体积散射，同时对表面做直接光 BRDF 采样，并通过多样本累积实现景深和运... |
+| Path Tracing (Disney BSDF) | Disney BSDF 茶具 path tracing shader | `Dtl3WS` | XT95 | 147 | [doc](../deep-generated/shaders/Dtl3WS-Path_Tracing_Disney_BSDF_.md) | Disney BSDF 茶具 path tracing shader。它用 SDF 建模茶壶、玻璃杯、茶水和面光，在 Buffer A 中按 diffuse/specular/refraction lobe 采样 Disney 风格 BSDF，Buffe... |
 
 ## 5. 状态系统：多 pass、反馈、模拟和音频
 
@@ -122,17 +122,17 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Raymarching / SDF | 782 | [open](topics/raymarching-sdf.md) |
 | Procedural Noise / fBM | 560 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 203 | [open](topics/fractal-folding.md) |
-| Volumetric / Clouds / Atmosphere | 423 | [open](topics/volumetric-clouds.md) |
+| Volumetric / Clouds / Atmosphere | 422 | [open](topics/volumetric-clouds.md) |
 | Water / Terrain / Nature | 265 | [open](topics/water-terrain-nature.md) |
-| Lighting / Materials | 776 | [open](topics/lighting-materials.md) |
-| Path Tracing / Ray Tracing | 80 | [open](topics/path-tracing.md) |
-| Postprocess / Image Filter | 441 | [open](topics/postprocessing.md) |
+| Lighting / Materials | 777 | [open](topics/lighting-materials.md) |
+| Path Tracing / Ray Tracing | 78 | [open](topics/path-tracing.md) |
+| Postprocess / Image Filter | 442 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 350 | [open](topics/multi-pass-feedback.md) |
-| Simulation / Fluid State | 224 | [open](topics/simulation-fluid.md) |
+| Simulation / Fluid State | 222 | [open](topics/simulation-fluid.md) |
 | Patterns / Geometry / Tiling | 446 | [open](topics/patterns-geometry.md) |
-| Space / Fire / Energy | 345 | [open](topics/space-energy.md) |
+| Space / Fire / Energy | 343 | [open](topics/space-energy.md) |
 | Audio / Sound | 102 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 391 | [open](topics/interaction-game-ui.md) |
 | Texture / Media Sampling | 492 | [open](topics/texture-media.md) |
-| Optimization / Code Golf | 152 | [open](topics/optimization-code-golf.md) |
-| Visual Composition / Style | 697 | [open](topics/visual-composition.md) |
+| Optimization / Code Golf | 151 | [open](topics/optimization-code-golf.md) |
+| Visual Composition / Style | 694 | [open](topics/visual-composition.md) |

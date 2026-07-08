@@ -66,18 +66,18 @@
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/状态与模拟/多 Pass 管线 | 58 |
+| 技术实现/状态与模拟/多 Pass 管线 | 59 |
 | 技术实现/状态与模拟/反馈 Buffer | 58 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 46 |
 | 技术实现/状态与模拟/流体模拟 | 45 |
 | 技术实现/运行能力/可完整预览 | 41 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 35 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 36 |
 | 技术实现/音视频与输入/鼠标 | 35 |
-| 技术实现/状态与模拟/粒子系统 | 33 |
 | 技术实现/程序信号/Hash_随机 | 31 |
 | 技术实现/渲染与材质/体积渲染 | 30 |
 | 技术实现/运行能力/依赖外部媒体 | 30 |
 | 技术实现/渲染与材质/法线_阴影_AO | 29 |
+| 技术实现/几何生成/SDF_Raymarching | 28 |
 
 ## 技术簇与合并阅读
 
@@ -1403,7 +1403,7 @@ Lava blaster 是一个流体、烟雾或粒子类动态效果。代码结构属�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_conservative_sph_like_fluid_musicstream_metadata）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、2D SDF 图形、Cubemap、鼠标、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、Cubemap、鼠标、Hash_随机
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，cubemap 1，musicstream 1；预览 完整可预览
 
 **为什么读它**

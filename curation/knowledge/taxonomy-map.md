@@ -19,33 +19,33 @@
 
 | 分类 | 数量 |
 |---|---:|
-| 自然与环境 | 158 |
-| 宇宙与科幻 | 139 |
-| 材质与物体 | 264 |
-| 生物与角色 | 87 |
-| 抽象与图案 | 109 |
-| 图像后处理 | 120 |
-| UI_游戏_教学 | 123 |
+| 自然与环境 | 152 |
+| 宇宙与科幻 | 170 |
+| 材质与物体 | 248 |
+| 生物与角色 | 89 |
+| 抽象与图案 | 117 |
+| 图像后处理 | 118 |
+| UI_游戏_教学 | 106 |
 
 ## 分类树计数
 
 ### 主分类
 
 - 主分类 (1000)
-  - 自然与环境 (158)
-    - 水体 (43)
-      - 海面_海浪 (35)
+  - 自然与环境 (152)
+    - 水体 (45)
+      - 海面_海浪 (36)
       - 河流_湖泊 (8)
       - 水下_潜水感 (0)
       - 雨滴_玻璃水珠 (0)
-      - 焦散_水光 (0)
-    - 地形 (79)
-      - 山脉_峡谷 (69)
+      - 焦散_水光 (1)
+    - 地形 (70)
+      - 山脉_峡谷 (59)
       - 沙漠_荒原 (1)
-      - 雪地_冰面 (8)
+      - 雪地_冰面 (9)
       - 洞穴_岩壁 (1)
-    - 天空与大气 (34)
-      - 云层_云海 (26)
+    - 天空与大气 (35)
+      - 云层_云海 (27)
       - 雾_烟霾 (6)
       - 日出日落 (1)
       - 极光 (1)
@@ -54,83 +54,83 @@
       - 森林 (0)
       - 草地 (1)
       - 花朵_植物 (1)
-  - 宇宙与科幻 (139)
+  - 宇宙与科幻 (170)
     - 星空_星系 (10)
-    - 星云 (23)
-    - 行星_卫星 (21)
+    - 星云 (13)
+    - 行星_卫星 (66)
     - 黑洞_引力 (3)
     - 飞船_太空结构 (0)
-    - 能量场_激光_等离子 (82)
-  - 材质与物体 (264)
-    - 玻璃_水晶_宝石 (57)
-    - 金属_PBR 材质 (41)
+    - 能量场_激光_等离子 (78)
+  - 材质与物体 (248)
+    - 玻璃_水晶_宝石 (36)
+    - 金属_PBR 材质 (39)
     - 蜡质_皮肤_次表面散射 (11)
-    - 液体_黏液_凝胶 (37)
-    - 机械_齿轮_装置 (46)
-    - 建筑_城市_室内 (72)
-  - 生物与角色 (87)
-    - 人物_人脸 (4)
+    - 液体_黏液_凝胶 (31)
+    - 机械_装置_显示设备 (57)
+    - 建筑_城市_室内 (74)
+  - 生物与角色 (89)
+    - 人物_人脸 (5)
     - 动物_怪物 (7)
-    - 细胞_血管_有机结构 (67)
+    - 细胞_血管_有机结构 (68)
     - 骨骼_动作_程序角色 (9)
-  - 抽象与图案 (109)
-    - 分形 (25)
+  - 抽象与图案 (117)
+    - 分形 (27)
     - 万花筒_镜像 (6)
-    - 平铺_Truchet_Voronoi (16)
-    - 几何阵列 (48)
+    - 平铺_Truchet_Voronoi (19)
+    - 几何阵列 (50)
     - 噪声纹理 (9)
-    - 发光抽象_霓虹 (5)
-  - 图像后处理 (120)
-    - 模糊_景深_散景 (30)
-    - Bloom_Glow (12)
+    - 发光抽象_霓虹 (6)
+  - 图像后处理 (118)
+    - 模糊_景深_散景 (32)
+    - Bloom_Glow (13)
     - CRT_VHS_故障艺术 (4)
-    - 水彩_素描_风格化 (51)
+    - 水彩_素描_风格化 (45)
     - 像素_ASCII_低保真 (17)
-    - 色彩校正_Tone Mapping (6)
-  - UI_游戏_教学 (123)
+    - 色彩校正_Tone Mapping (7)
+  - UI_游戏_教学 (106)
     - 字体_文字 (18)
-    - 图标_界面 (5)
-    - 小游戏 (58)
+    - 图标_界面 (6)
+    - 小游戏 (48)
     - 交互演示 (1)
-    - 教程_技法图鉴 (41)
+    - 教程_技法图鉴 (33)
 
 ### 技术实现
 
-- 技术实现 (9398)
-  - 几何生成 (1359)
-    - SDF_Raymarching (766)
+- 技术实现 (9354)
+  - 几何生成 (1360)
+    - SDF_Raymarching (767)
     - 高度场追踪 (117)
     - 解析几何求交 (171)
     - 体素_网格遍历 (55)
     - 曲线_线段距离 (181)
     - 2D SDF 图形 (69)
-  - 程序信号 (1500)
+  - 程序信号 (1502)
     - Hash_随机 (405)
-    - Value_Perlin_Simplex 噪声 (560)
+    - Value_Perlin_Simplex 噪声 (562)
     - fBM_多层噪声 (207)
     - Domain Warping (51)
     - Voronoi_Cellular (74)
     - 分形_空间折叠 (203)
-  - 渲染与材质 (1670)
-    - 法线_阴影_AO (603)
+  - 渲染与材质 (1657)
+    - 法线_阴影_AO (604)
     - 反射_折射_Fresnel (383)
     - PBR_BRDF (82)
-    - 次表面散射 (62)
+    - 次表面散射 (50)
     - 体积渲染 (452)
-    - 路径追踪 (88)
-  - 后处理 (894)
+    - 路径追踪 (86)
+  - 后处理 (897)
     - Blur_Gaussian_Bokeh (141)
     - Bloom_Glow (218)
-    - 色调映射 (243)
+    - 色调映射 (246)
     - 抗锯齿 (189)
     - 色散_RGB Shift (64)
     - CRT_Glitch_扫描线 (39)
-  - 状态与模拟 (957)
-    - 多 Pass 管线 (302)
+  - 状态与模拟 (920)
+    - 多 Pass 管线 (303)
     - 反馈 Buffer (279)
     - 时间累积 (107)
-    - 流体模拟 (122)
-    - 粒子系统 (128)
+    - 流体模拟 (121)
+    - 粒子系统 (91)
     - 反应扩散 (13)
     - 元胞自动机 (6)
   - 音视频与输入 (1034)
@@ -170,9 +170,9 @@
 | Shader | ID | Likes | 主分类 | 置信度 |
 |---|---|---:|---|---:|
 | [Protean clouds](../deep-generated/shaders/3l23Rh-Protean_clouds.md) | 3l23Rh | 1578 | 主分类/宇宙与科幻/能量场_激光_等离子 | 0.95 |
+| [[NV15] Space Curvature](../deep-generated/shaders/llj3Rz-_NV15_Space_Curvature.md) | llj3Rz | 642 | 主分类/宇宙与科幻/行星_卫星 | 0.95 |
 | [Star Nest](../deep-generated/shaders/XlfGRj-Star_Nest.md) | XlfGRj | 1172 | 主分类/宇宙与科幻/星云 | 0.85 |
-| [Music - Pirates](../deep-generated/shaders/ldXXDj-Music_-_Pirates.md) | ldXXDj | 558 | 主分类/宇宙与科幻/行星_卫星 | 0.85 |
-| [Main Sequence Star](../deep-generated/shaders/4dXGR4-Main_Sequence_Star.md) | 4dXGR4 | 482 | 主分类/宇宙与科幻/星空_星系 | 0.79 |
+| [Interstellar](../deep-generated/shaders/Xdl3D2-Interstellar.md) | Xdl3D2 | 383 | 主分类/宇宙与科幻/星空_星系 | 0.79 |
 | [Gargantua With HDR Bloom](../deep-generated/shaders/lstSRS-Gargantua_With_HDR_Bloom.md) | lstSRS | 489 | 主分类/宇宙与科幻/黑洞_引力 | 0.74 |
 
 ### 材质与物体
@@ -180,10 +180,10 @@
 | Shader | ID | Likes | 主分类 | 置信度 |
 |---|---|---:|---|---:|
 | [Heartfelt](../deep-generated/shaders/ltffzl-Heartfelt.md) | ltffzl | 1086 | 主分类/材质与物体/玻璃_水晶_宝石 | 0.95 |
+| [Fractal Land](../deep-generated/shaders/XsBXWt-Fractal_Land.md) | XsBXWt | 1067 | 主分类/材质与物体/机械_装置_显示设备 | 0.95 |
 | [expansive reaction-diffusion](../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) | 4dcGW2 | 954 | 主分类/材质与物体/液体_黏液_凝胶 | 0.95 |
 | [Voxel Edges](../deep-generated/shaders/4dfGzs-Voxel_Edges.md) | 4dfGzs | 772 | 主分类/材质与物体/建筑_城市_室内 | 0.95 |
 | [molten bismuth](../deep-generated/shaders/WdVXWy-molten_bismuth.md) | WdVXWy | 469 | 主分类/材质与物体/金属_PBR 材质 | 0.95 |
-| [Remnant X](../deep-generated/shaders/4sjSW1-Remnant_X.md) | 4sjSW1 | 438 | 主分类/材质与物体/机械_齿轮_装置 | 0.95 |
 
 ### 生物与角色
 
@@ -199,9 +199,9 @@
 
 | Shader | ID | Likes | 主分类 | 置信度 |
 |---|---|---:|---|---:|
-| [Mandelbrot Pattern Decoration](../deep-generated/shaders/ttscWn-Mandelbrot_Pattern_Decoration.md) | ttscWn | 334 | 主分类/抽象与图案/分形 | 0.74 |
+| [Playing marble](../deep-generated/shaders/MtX3Ws-Playing_marble.md) | MtX3Ws | 794 | 主分类/抽象与图案/分形 | 0.74 |
 | [Creation by Silexars](../deep-generated/shaders/XsXXDn-Creation_by_Silexars.md) | XsXXDn | 1351 | 主分类/抽象与图案/万花筒_镜像 | 0.71 |
-| [Tileable Water Caustic](../deep-generated/shaders/MdlXz8-Tileable_Water_Caustic.md) | MdlXz8 | 505 | 主分类/抽象与图案/平铺_Truchet_Voronoi | 0.71 |
+| [Perspex Web Lattice](../deep-generated/shaders/Mld3Rn-Perspex_Web_Lattice.md) | Mld3Rn | 602 | 主分类/抽象与图案/平铺_Truchet_Voronoi | 0.71 |
 | [Hash without Sine](../deep-generated/shaders/4djSRW-Hash_without_Sine.md) | 4djSRW | 746 | 主分类/抽象与图案/噪声纹理 | 0.68 |
 | [Multistep Fluid Simulation](../deep-generated/shaders/MdSczK-Multistep_Fluid_Simulation.md) | MdSczK | 257 | 主分类/抽象与图案/发光抽象_霓虹 | 0.66 |
 

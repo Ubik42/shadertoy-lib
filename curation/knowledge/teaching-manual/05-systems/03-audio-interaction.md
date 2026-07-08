@@ -217,7 +217,7 @@
 
 **对照阅读**
 
-#863 3D Audio Visualizer / 火焰、能量或发光体效果、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线、#616 Homecomputer / SoundCloud 音乐可视化 shader
+#863 3D Audio Visualizer / 火焰、能量或发光体效果、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#616 Homecomputer / SoundCloud 音乐可视化 shader、#417 Techno Song (sound) / GPU techno song + 可视化界面
 
 **边界与注意**
 
@@ -459,7 +459,7 @@ GLSL Sound pass 可以把合成器、鼓机、编曲和混音写在同一个纯�
 - 深读：[doc](../../../deep-generated/shaders/XdG3Wc-pixelScreen.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：5 / 进阶，优先级 93
-- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_limited）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_audio_led_screen_black_render_explained）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、音乐 FFT、纹理采样、Bloom_Glow、色散_RGB Shift
 - Pass/Input：pass buffer 4，image 1；input buffer 8，music 1，texture 1；预览 完整可预览
 
@@ -483,11 +483,11 @@ Hilbert curve 可把一维音频频谱铺到二维 LED 屏，保留局部连续�
 
 **对照阅读**
 
-#616 Homecomputer / SoundCloud 音乐可视化 shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#123 oilArt / 把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成...
+#616 Homecomputer / SoundCloud 音乐可视化 shader、#123 oilArt / 把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成...、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch
 
 **边界与注意**
 
-- 本地渲染缺少有效 music 输入或反馈初始化，截图受限。
+- 本地渲染缺少有效 music 输入或反馈初始化，当前 render sample 接近黑屏。
 - 源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。
 
 ### #616 Homecomputer / SoundCloud 音乐可视化 shader
@@ -634,7 +634,7 @@ Image pass 加 Sound pass。Image 中 xoffset(z) 让走廊中心随 z 缓慢左�
 
 **对照阅读**
 
-#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化、#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线、#928 Cell / 受音乐频段驱动的有机细胞管线 shader
+#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化、#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#949 My First Shader Sound / 完整的 shader sound 示例
 
 **边界与注意**
 
@@ -1090,7 +1090,7 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 
 **对照阅读**
 
-#418 Starleidoscope / 音乐驱动的星空万花筒、#388 Hexagone / 音频反应的六角线网 shader、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线
+#418 Starleidoscope / 音乐驱动的星空万花筒、#388 Hexagone / 音频反应的六角线网 shader、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果
 
 **边界与注意**
 

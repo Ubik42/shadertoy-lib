@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T10:30:09.360Z",
+  "generated_at": "2026-07-08T10:37:28.854Z",
   "source": {
     "learning_map": "curation/knowledge/generated/shader-learning-map.json",
     "shader_index": "curation/knowledge/generated/shader-index.json",
@@ -19,12 +19,12 @@
     "structured_draft": 0,
     "generated_or_unknown": 0,
     "second_pass_reviewed": 1000,
-    "second_pass_candidates": 727,
+    "second_pass_candidates": 726,
     "source_available": 1000,
     "render_available": 663,
     "complete_preview": 914,
     "preview_gap": 86,
-    "preview_issue": 31,
+    "preview_issue": 30,
     "missing_media": 0
   },
   "entry": "curation/knowledge/teaching-manual/README.md",

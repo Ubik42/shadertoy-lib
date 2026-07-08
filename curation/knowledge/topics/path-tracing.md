@@ -1,7 +1,7 @@
 # Path Tracing / Ray Tracing
 
 - Topic ID: `path-tracing`
-- Indexed shaders: 80
+- Indexed shaders: 78
 - Query: `npm run knowledge:query -- --topic=path-tracing --limit=12`
 
 ## Learning Use
@@ -17,9 +17,7 @@
 | Shader | 中文副标题 | ID | Author | Likes | Doc | Summary |
 |---|---|---|---|---:|---|---|
 | Let's self reflect | 多面体镜盒 shader | `XfyXRV` | mrange | 461 | [doc](../../deep-generated/shaders/XfyXRV-Let_s_self_reflect.md) | 一个多面体镜盒 shader。它用多面体域折叠生成对称外壳，再在外壳和内部球之间做多次反射/折射 raymarch，叠加边缘 glow、Beer 衰减和 ACES 调色，形成透明几何内部自我反射的视觉。 |
-| Tiny Planet: Earth | 小型地球隐式表面渲染器 | `lt3XDM` | morgan3d | 422 | [doc](../../deep-generated/shaders/lt3XDM-Tiny_Planet_Earth.md) | 一个小型地球隐式表面渲染器。它用 fbm 球面高度场生成夸张大陆、山脉、水体和极冠，用低分辨率云壳 raymarch 生成云影，再通过大气散射、星场和 bloom 输出一个玩具感但层次完整的 Earth-like tiny planet。 |
 | Singularity [381] | 极短公式写成的旋转黑洞视觉 | `3csSWB` | Xor | 370 | [doc](../../deep-generated/shaders/3csSWB-Singularity_381_.md) | 一个极短公式写成的旋转黑洞视觉。它用屏幕坐标扭曲、对数螺旋、正弦波累积和指数调色，在单 pass 中制造黑色中心、彩色吸积盘和透镜式亮环。 |
-| Abstract Glassy Field | 发热玻璃 blob 通道 | `4ttGDH` | Shane | 357 | [doc](../../deep-generated/shaders/4ttGDH-Abstract_Glassy_Field.md) | 一个发热玻璃 blob 通道。它用路径引导的三维正弦场构造有机团块，用 raymarch 命中表面并在接近表面时累积 glow，再以伪环境映射、反射折射、高光和红紫配色做出热熔玻璃般的抽象空间。 |
 | Greek Temple | 程序希腊神庙场景 | `ldScDh` | iq | 357 | [doc](../../deep-generated/shaders/ldScDh-Greek_Temple.md) | 一个程序希腊神庙场景。它用 SDF 重复柱廊、台阶、屋顶和石块，用纹理地形和 false perspective 构造远处海岛，再通过手工调制的太阳、AO、反弹光、阴影和天空雾把建筑合成到暖色山海景观中。 |
 | Spout | 折射水柱 raymarch 实验 | `lsXGzH` | P_Malin | 305 | [doc](../../deep-generated/shaders/lsXGzH-Spout.md) | 一个折射水柱 raymarch 实验。它用 SDF 建出砖墙、管口、地面水槽和由运动学抛物线变形的透明水流，再用反射、双面折射、Fresnel、吸收、阴影和 AO 让水柱扭曲并反射周围环境。 |
 | Old watch (IBL) | 多 pass 的 PBR 怀表静物 shader | `lscBW4` | reinder | 283 | [doc](../../deep-generated/shaders/lscBW4-Old_watch_IBL_.md) | 一个多 pass 的 PBR 怀表静物 shader。几何由 Common 中的 SDF 怀表、表链、铅笔和桌面组成，材质由 albedo、roughness、metallic 和 AO 控制；Image pass 使用 cubemap IBL、Fresnel、BRDF LUT 和玻璃反射渲染... |
@@ -66,3 +64,5 @@
 | Rhodium Fractalscape | 4k intro 移植的 KIFS 水晶分形场景 | `ltKGzc` | Virgill | 143 | [doc](../../deep-generated/shaders/ltKGzc-Rhodium_Fractalscape.md) | Rhodium Fractalscape 是一个 4k intro 移植的 KIFS 水晶分形场景。代码结构属于 buffer + image，主要技术线索包括 sphere tracing、KIFS/fractal folding、彩色折射、体积雾和 DOF 后处理。metadata 带 m... |
 | Polyhedral Gears | Polyhedral Gears 可作为“在球面拓扑上铺设机械... | `lt3cz7` | Shane | 143 | [doc](../../deep-generated/shaders/lt3cz7-Polyhedral_Gears.md) | Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。复刻不必一开始照搬 884 行完整源码，可以先做：icosahedron 折叠坐标、一个可旋转齿轮 SDF、球面裁剪、对象 ID 材质；再逐步补小齿轮、软阴影、环境反射和边缘线。 |
 | 20240331_Brainfiller | 4k intro 级的程序化路径追踪音画 shader | `lctGRB` | 0b5vr | 143 | [doc](../../deep-generated/shaders/lctGRB-20240331_Brainfiller.md) | 一个 4k intro 级的程序化路径追踪音画 shader。它用 quadtree cell traversal 生成黑色盒体城市、发光符号面板和金属反弹，并用单 Buffer A 逐帧积累低采样 path tracing；Sound pass 另行合成鼓组、噪声打击、加法旋律和 drone... |
+| Pseudo Realtime Path Tracing | Pseudo Realtime Path Tracing 可作... | `ssycDR` | Shane | 143 | [doc](../../deep-generated/shaders/ssycDR-Pseudo_Realtime_Path_Tracing.md) | Pseudo Realtime Path Tracing 可作为“少样本伪路径追踪”的工程参考。它牺牲物理严谨性，用窄 cone 反射、低分辨率渲染、时间混合、随机发光 tile 和 bloom 换取实时可看的彩色 GI。 |
+| Veach 1997 Fig 9.4 | MIS 教学实验 shader | `lsV3zV` | mplanck | 141 | [doc](../../deep-generated/shaders/lsV3zV-Veach_1997_Fig_9.4.md) | Veach 1997 Fig 9.4 是一个 MIS 教学实验 shader。它用 SDF 搭出多光源、多粗糙度平面场景，Buffer A 用单像素状态记录采样模式，Buffer B 在 BRDF sampling、light sampling 和 multiple importance sa... |

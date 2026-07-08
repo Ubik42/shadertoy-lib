@@ -7,12 +7,12 @@ author: Shane
 source_url: https://www.shadertoy.com/view/4ttGDH
 local_folder: assets/love-top-1000/000357-4ttGDH-Abstract_Glassy_Field
 render_sample: artifacts/render-samples/4ttGDH-Abstract_Glassy_Field.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_fake_glassy_field
 ```
 
 ## 视觉判断
 
-截图是红紫色的玻璃状有机隧道。近处有大块半透明紫色团块，远处是红橙热熔背景，边缘带强烈蓝白高光，整体像在发热液体玻璃结构中穿行。
+截图是红紫色的玻璃状有机隧道。近处有大块半透明紫色团块，远处是红橙热熔背景，边缘带强烈蓝白高光，整体像在发热的玻璃/胶质结构中穿行。它的视觉主体是抽象玻璃材质和折射反射近似，不是液体模拟。
 
 ## 代码理解
 
@@ -45,3 +45,13 @@ deep_status: reviewed_visual_and_code
 表面阶段的假玻璃链路很完整：`db()` 用四次三平面查纹理做 bump normal，`cao()` 和 `sha()` 提供接触遮蔽和软阴影，`envMap()` 再用反射/折射方向去查同一类三平面环境纹理。`refCol = mix(refr, refl, pow(fr,5.))` 用 Fresnel 近似控制边缘反射，`col = mix(col.xzy, col, di*.85+.15)` 则用漫反射强度做轻微变色，暗示 Beer-Lambert 吸收但没有真实路径长度。最后 `accum` 被映射成橙红 glow 乘回表面，形成“内部充满热液体”的印象。
 
 它的独特亮点是非常诚实的“低预算伪科学”组合：没有二次折射 raymarch，没有内部散射，没有透明排序，但每个视觉线索都服务同一个目标。学习者可以从它抽出三件可复用东西：路径引导的抽象距离场、近表面累积 glow、反射/折射向量查环境纹理的假玻璃材质。与真正 path traced glass 对照时，它能说明为什么游戏/实时 shader 经常先做可信近似，而不是一开始追物理完整。
+
+## 质量审计记录
+
+审计日期：2026-07-08
+
+主分类应归入“材质与物体 / 玻璃_水晶_宝石”或抽象玻璃材质，而不是“液体_黏液_凝胶”。源码注释虽然说 fluid filled glass look，但实现没有流体状态、速度场、压力或液面演化；它是路径引导 SDF blob + 假玻璃反射折射 + 近表面 glow。
+
+技术标签保留“SDF_Raymarching”“反射_折射_Fresnel”“法线_阴影_AO”“纹理采样”“Cubemap/环境映射”“Bloom_Glow / glow”。移除 path tracing、fluid/流体模拟和 volumetric-clouds 误判：`trace()` 是 sphere tracing，`accum` 是接近表面的廉价 glow，不是体积密度积分、流体状态或 Monte Carlo path tracing。
+
+教学定位：它适合放在“实时假玻璃 / 视觉近似材质”节点，用来和 Spectral Path Tracer 这类物理路径追踪玻璃对照。一个讲真实光谱折射，一个讲实时工程里如何用环境映射、Fresnel、bump 和 glow 拼出可信玻璃感。

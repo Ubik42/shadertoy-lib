@@ -7,14 +7,14 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 ## Summary
 
 - Shader records: 1000
-- Queued records: 231
+- Queued records: 227
 - P0: 0
 - P1: 0
-- P2: 231
+- P2: 227
 - Second-pass reviewed in corpus: 1000
 - Needs second-pass review in corpus: 0
-- Quality-audited in corpus: 55
-- Needs quality audit in queue: 222
+- Quality-audited in corpus: 59
+- Needs quality audit in queue: 218
 
 ## Priority Counts
 
@@ -22,36 +22,32 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 |---|---:|
 | P0 | 0 |
 | P1 | 0 |
-| P2 | 231 |
+| P2 | 227 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| top-200-audit | 175 |
-| complex-technique | 143 |
-| multi-pass-feedback | 87 |
-| media-runtime-audit | 40 |
+| top-200-audit | 172 |
+| complex-technique | 140 |
+| multi-pass-feedback | 85 |
+| media-runtime-audit | 38 |
 | preview-capability-gap | 33 |
-| preview-or-render-issue | 31 |
 | interaction-audit | 30 |
-| rights-risk-review | 6 |
+| preview-or-render-issue | 30 |
+| rights-risk-review | 5 |
 
 ## Review State Counts
 
 | Review State | Count |
 |---|---:|
-| needs-quality-audit | 222 |
+| needs-quality-audit | 218 |
 | quality-audited | 9 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Review State | Audit Categories | Reasons |
 |---|---:|---|---|---|---|---|
-| P2 | 33 | [pixelScreen<br>LED 屏幕音频可视化与 bloom 管线](../curation/deep-generated/shaders/XdG3Wc-pixelScreen.md) | XdG3Wc | needs-quality-audit | media-runtime-audit, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Multi-pass feedback or two-plus buffer passes.<br>Uses music/musicstream FFT input. |
-| P2 | 32 | [Tiny Planet: Earth<br>小型地球隐式表面渲染器](../curation/deep-generated/shaders/lt3XDM-Tiny_Planet_Earth.md) | lt3XDM | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 86).<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 32 | [Demo - Volumetric Lines<br>音乐同步的体积线 demo](../curation/deep-generated/shaders/4slGz4-Demo_-_Volumetric_Lines.md) | 4slGz4 | needs-quality-audit | complex-technique, media-runtime-audit, rights-risk-review, top-200-audit | Top 200 liked corpus audit candidate (sequence 90).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| P2 | 32 | [Abstract Glassy Field<br>发热玻璃 blob 通道](../curation/deep-generated/shaders/4ttGDH-Abstract_Glassy_Field.md) | 4ttGDH | needs-quality-audit | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 114).<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
 | P2 | 32 | [Red Crash - Procedural GFX<br>程序化科幻坠毁场景](../curation/deep-generated/shaders/ssBGRG-Red_Crash_-_Procedural_GFX.md) | ssBGRG | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 182).<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 32 | [[SH16B] Mach 1<br>[SH16B] Mach 1 是一个程序化水体或海面效果](../curation/deep-generated/shaders/MttGz4-_SH16B_Mach_1.md) | MttGz4 | needs-quality-audit | complex-technique, media-runtime-audit, multi-pass-feedback | Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 31 | [OCEAN ELEMENTAL<br>MIT 许可的水元素实体 shader](../curation/deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md) | NdS3zK | needs-quality-audit | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
@@ -128,4 +124,8 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 21 | [Tentacle Object<br>基于 spherical Fibonacci 点分布的有机触须...](../curation/deep-generated/shaders/3tXXRn-Tentacle_Object.md) | 3tXXRn | needs-quality-audit | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_failed.<br>Uses volume input. |
 | P2 | 21 | [Whack-A-Mole Pistons<br>CC0 的程序化活塞阵列](../curation/deep-generated/shaders/WtXcWB-Whack-A-Mole_Pistons.md) | WtXcWB | needs-quality-audit | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_failed_cc0.<br>Uses volume input. |
 | P2 | 20 | [Fractal Land<br>卡通化分形飞行场景](../curation/deep-generated/shaders/XsBXWt-Fractal_Land.md) | XsBXWt | needs-quality-audit | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 10).<br>Contains sound pass; needs audio render/listening sample.<br>Uses music/musicstream FFT input. |
-| ... | ... | ... | ... | ... | ... | 151 more in JSON report |
+| P2 | 20 | [expansive reaction-diffusion<br>这是一个“扩张式反应扩散”案例](../curation/deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) | 4dcGW2 | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 11).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 20 | [Multiscale MIP Fluid<br>这是一个实验性多尺度流体模拟](../curation/deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md) | tsKXR3 | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 26).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 20 | [Rock-Paper-Scissor-4D<br>四通道循环反应扩散反馈系统](../curation/deep-generated/shaders/4sK3RD-Rock-Paper-Scissor-4D.md) | 4sK3RD | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 99).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 20 | [isovalues 3<br>短小的噪声等值线反馈 shader](../curation/deep-generated/shaders/ldfczS-isovalues_3.md) | ldfczS | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 122).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| ... | ... | ... | ... | ... | ... | 147 more in JSON report |

@@ -82,3 +82,13 @@ deep_status: reviewed_visual_and_code_audio_volumetric_lines_restricted
 - 资源判断：没有模型资源；唯一核心资源是本地 mp3 music 输入，不是外部缺失流。效果严重依赖 FFT 频谱和音频时间轴，synthetic fallback 只能验证结构，不能还原节奏段落。
 - 当前预览问题：黑屏多半来自 music timeline 未推进、音频纹理未初始化或截取时间落在 fade/低能量段，而不是源码本身没有画面。
 - 教学定位：放入“音频可视化 / 体积线 / Ray-Line Distance / Demo Timeline Switchboard”章节，并标记为 restricted-reference；后续用真实 mp3 在 36s、62s、78s、140s、204s 固定时间截图。
+
+## 质量审计记录
+
+审计日期：2026-07-08
+
+主分类保持“宇宙与科幻 / 能量场_激光_等离子”合理：缩略图主体是黑场中的发光线束、亮点和光晕。它是音乐 demo 中的体积线视觉，不是流体模拟、粒子系统或可复用素材库。
+
+技术标签保留“音乐 FFT”“体积渲染”“曲线_线段距离”“Hash_随机 / 噪声折线”“Bloom_Glow”“依赖音频”“本地预览异常待排查”。移除 simulation-fluid、粒子系统、次表面散射和 optimization-code-golf 误判：源码没有速度/压力/粒子状态，也不是 SSS 材质或代码高尔夫；`usqdLineSegment()` 的 ray-line 解析距离和两层 `exp()` 衰减才是核心。
+
+资源与复用判断：核心资源是 music input 和 `iChannelTime[0]` 时间轴；本地黑屏来自音频时间/FFT 初始化限制。源码头部有严格使用限制，知识库只做教学分析和原作索引，前端应清楚标记 restricted reference。

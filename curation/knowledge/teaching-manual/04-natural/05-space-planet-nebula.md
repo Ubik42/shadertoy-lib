@@ -68,8 +68,8 @@
 |---|---:|
 | 技术实现/渲染与材质/体积渲染 | 34 |
 | 技术实现/几何生成/SDF_Raymarching | 33 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 31 |
 | 技术实现/运行能力/可完整预览 | 31 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 30 |
 | 技术实现/运行能力/依赖外部媒体 | 27 |
 | 技术实现/音视频与输入/纹理采样 | 22 |
 | 技术实现/后处理/Bloom_Glow | 20 |
@@ -250,7 +250,7 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器、#527 Cartoon Galaxy / 可调参数的体积卡通星系、#931 Aurora Explorer [re] / 交互式体积分形探索 shader
+#697 Type 2 Supernova / 太空、星云或天体视觉效果、#527 Cartoon Galaxy / 可调参数的体积卡通星系、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理
 
 **边界与注意**
 
@@ -478,7 +478,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 
 **对照阅读**
 
-#831 Space Orb / 2D 风格化行星 renderer、#240 Kerr Newman Black Hole / 以 Kerr-Newman 时空为核心的实时黑洞渲染器、#346 Sunrise on saturn / CC0 的环状行星日出 shader、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器
+#831 Space Orb / 2D 风格化行星 renderer、#240 Kerr Newman Black Hole / 以 Kerr-Newman 时空为核心的实时黑洞渲染器、#346 Sunrise on saturn / CC0 的环状行星日出 shader、#365 Jupiter and Io / billboard 行星渲染示例
 
 **边界与注意**
 
@@ -492,7 +492,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 深读：[doc](../../../deep-generated/shaders/lt3XDM-Tiny_Planet_Earth.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_tiny_planet_earth）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、SDF_Raymarching、Cubemap、Bloom_Glow、fBM_多层噪声
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，cubemap 1；预览 完整可预览
 
@@ -516,7 +516,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader、#527 Cartoon Galaxy / 可调参数的体积卡通星系
+#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader
 
 **边界与注意**
 
@@ -892,7 +892,7 @@ Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器、#113 Supernova remnant / 超新星残骸体积云渲染器
+#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#113 Supernova remnant / 超新星残骸体积云渲染器、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器
 
 **边界与注意**
 
@@ -1232,7 +1232,7 @@ code-golf 场景常把“噪声 + gyroid + 反比分母”压成一行来生成�
 
 **对照阅读**
 
-#527 Cartoon Galaxy / 可调参数的体积卡通星系、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器
+#527 Cartoon Galaxy / 可调参数的体积卡通星系、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#100 Interstellar / 高效的星场穿越效果
 
 **边界与注意**
 

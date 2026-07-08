@@ -60,7 +60,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 37，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 40，二次审计候选 28
+- 整理质量：初次深读 40，二次复查 40，二次审计候选 27
 
 高频辅助技术：
 
@@ -71,9 +71,9 @@
 | 技术实现/运行能力/可完整预览 | 37 |
 | 技术实现/渲染与材质/法线_阴影_AO | 34 |
 | 技术实现/运行能力/依赖外部媒体 | 29 |
-| 技术实现/渲染与材质/体积渲染 | 20 |
 | 技术实现/音视频与输入/Cubemap | 20 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 19 |
+| 技术实现/渲染与材质/体积渲染 | 19 |
 | 技术实现/音视频与输入/纹理采样 | 19 |
 | 技术实现/状态与模拟/多 Pass 管线 | 16 |
 | 技术实现/程序信号/Hash_随机 | 14 |
@@ -690,7 +690,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 
 **对照阅读**
 
-#307 [SH18] The Eye / 程序化眼部特写、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#402 marble / 玻璃弹珠 raymarch shader、#114 Abstract Glassy Field / 发热玻璃 blob 通道
+#307 [SH18] The Eye / 程序化眼部特写、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#402 marble / 玻璃弹珠 raymarch shader、#936 simple refraction test / SDF 透明折射路径测试
 
 **边界与注意**
 
@@ -802,7 +802,7 @@ Refractive Index 是一个“先追激光路径，再从相机看折射场”的
 
 **对照阅读**
 
-#512 Refraction + post proc / 实时 SDF 折射和后处理示例、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#290 IcePrimitives / 可调参数的 SDF 冰材质基元展示、#114 Abstract Glassy Field / 发热玻璃 blob 通道
+#512 Refraction + post proc / 实时 SDF 折射和后处理示例、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#290 IcePrimitives / 可调参数的 SDF 冰材质基元展示、#189 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader
 
 **边界与注意**
 
@@ -878,7 +878,7 @@ Bubble Buckey Balls 是一个重复 buckyball SDF 场景，亮点在“几何对
 
 **对照阅读**
 
-#8 Heartfelt / 屏幕空间雨窗 shader、#114 Abstract Glassy Field / 发热玻璃 blob 通道、#454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景
+#8 Heartfelt / 屏幕空间雨窗 shader、#454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例
 
 **边界与注意**
 
@@ -1500,8 +1500,8 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 - 深读：[doc](../../../deep-generated/shaders/4ttGDH-Abstract_Glassy_Field.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 进阶，优先级 88
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Cubemap、纹理采样、Bloom_Glow、法线_阴影_AO、路径追踪
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fake_glassy_field）
+- 技术标签：火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Cubemap、纹理采样、Bloom_Glow、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**
@@ -1524,7 +1524,7 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 
 **对照阅读**
 
-#23 Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#149 Spout / 折射水柱 raymarch 实验、#197 Fractured Orb / 碎裂透明球体 shader
+#197 Fractured Orb / 碎裂透明球体 shader、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#290 IcePrimitives / 可调参数的 SDF 冰材质基元展示、#307 [SH18] The Eye / 程序化眼部特写
 
 **边界与注意**
 
@@ -1675,7 +1675,7 @@ DragonBall 是一个极简透明橙色球 SDF shader。它用 32 步 sphere trac
 
 **对照阅读**
 
-#668 Crystal Drops / 多 pass 透明液滴光学 shader、#8 Heartfelt / 屏幕空间雨窗 shader、#114 Abstract Glassy Field / 发热玻璃 blob 通道、#607 Multiple Transparency / 手动 ray stack 的多透明物体实验
+#668 Crystal Drops / 多 pass 透明液滴光学 shader、#8 Heartfelt / 屏幕空间雨窗 shader、#607 Multiple Transparency / 手动 ray stack 的多透明物体实验、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader
 
 **边界与注意**
 

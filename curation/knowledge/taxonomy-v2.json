@@ -74,7 +74,7 @@
             { "id": "metal-pbr", "label": "金属_PBR 材质" },
             { "id": "wax-skin-sss", "label": "蜡质_皮肤_次表面散射" },
             { "id": "liquid-slime-gel", "label": "液体_黏液_凝胶" },
-            { "id": "mechanical-device", "label": "机械_齿轮_装置" },
+            { "id": "mechanical-device", "label": "机械_装置_显示设备" },
             { "id": "architecture-city-interior", "label": "建筑_城市_室内" }
           ]
         },

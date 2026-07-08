@@ -75,9 +75,9 @@
 | 技术实现/程序信号/Hash_随机 | 21 |
 | 技术实现/运行能力/依赖外部媒体 | 18 |
 | 技术实现/音视频与输入/纹理采样 | 16 |
-| 技术实现/状态与模拟/粒子系统 | 16 |
 | 技术实现/渲染与材质/法线_阴影_AO | 15 |
 | 技术实现/几何生成/曲线_线段距离 | 13 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 11 |
 
 ## 技术簇与合并阅读
 
@@ -1358,7 +1358,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：4 / 进阶，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_volumetric_lines_restricted）
-- 技术标签：音频、鼠标、键盘与交互控制、相机射线与解析几何求交、曲线_线段距离、音乐 FFT、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声、次表面散射
+- 技术标签：音频、鼠标、键盘与交互控制、相机射线与解析几何求交、曲线_线段距离、音乐 FFT、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
 **为什么读它**
@@ -1381,7 +1381,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 
 **对照阅读**
 
-#57 Hell / 体积地狱/火焰云 shader、#21 Plasma Globe / 程序化等离子球 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader
+#57 Hell / 体积地狱/火焰云 shader、#21 Plasma Globe / 程序化等离子球 shader、#538 LIGHTNING / 雷暴体积云 shader、#420 Fire!Fire! / 三 buffer 假流体火焰 shader
 
 **边界与注意**
 

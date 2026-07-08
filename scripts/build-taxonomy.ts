@@ -99,15 +99,15 @@ const visualRules: Rule[] = [
   { path: 'visual.nature.vegetation.plants-flowers', signals: terms([['植物|花|花朵|plant|flower|flora', 18]]) },
   { path: 'visual.cosmic-sci-fi.stars-galaxy', topicBoosts: ['space-energy'], signals: terms([['星空|星系|银河|starfield|stars?|galax|cosmic', 24]]) },
   { path: 'visual.cosmic-sci-fi.nebula', topicBoosts: ['space-energy'], signals: terms([['星云|nebula', 28]]) },
-  { path: 'visual.cosmic-sci-fi.planet-moon', topicBoosts: ['space-energy'], signals: terms([['行星|地球|卫星|月亮|planet|earth|moon|saturn', 28]]) },
+  { path: 'visual.cosmic-sci-fi.planet-moon', topicBoosts: ['space-energy'], signals: terms([['小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn', 54]]) },
   { path: 'visual.cosmic-sci-fi.black-hole-gravity', signals: terms([['黑洞|引力|black.?hole|gravity|gravitational', 20]]) },
   { path: 'visual.cosmic-sci-fi.spacecraft-structure', signals: terms([['飞船|太空结构|spaceship|spacecraft|starship|space station', 18]]) },
   { path: 'visual.cosmic-sci-fi.energy-laser-plasma', topicBoosts: ['space-energy'], signals: terms([['爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava', 36]]) },
-  { path: 'visual.material-object.glass-crystal-gem', signals: terms([['透明介质|玻璃球|色散折射|酒液|玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel|chromatic dispersion', 42]]) },
+  { path: 'visual.material-object.glass-crystal-gem', signals: terms([['假玻璃|玻璃状|玻璃材质|透明介质|玻璃球|色散折射|酒液|反射折射|glassy|glassy field|glass|crystal|gem|diamond|jewel|chromatic dispersion', 68]]) },
   { path: 'visual.material-object.metal-pbr', topicBoosts: ['lighting-materials'], signals: terms([['PBR材质|材质球|Disney BRDF|\\bPBR\\b|\\bBRDF\\b|\\bGGX\\b|roughness|metallic|金属|金属感|metal|\\bgold\\b|\\bsilver\\b', 38]]) },
   { path: 'visual.material-object.wax-skin-sss', signals: terms([['蜡质|皮肤|次表面|skin|wax', 30]]) },
   { path: 'visual.material-object.liquid-slime-gel', signals: terms([['假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|\\bslime\\b|\\bgel\\b|\\bliquid\\b|liquid toy', 56]]) },
-  { path: 'visual.material-object.mechanical-device', signals: terms([['机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device', 44]]) },
+  { path: 'visual.material-object.mechanical-device', signals: terms([['LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device', 54]]) },
   { path: 'visual.material-object.architecture-city-interior', signals: terms([['建筑|城市|室内|走廊|房间|拱门|柱子|architecture|\\bcity\\b|building|\\broom\\b|corridor|temple|castle|\\barch(?:es)?\\b|pillar', 38]]) },
   { path: 'visual.organic-character.human-face', signals: terms([['人物|人脸|人头|\\bhuman\\b|\\bperson\\b|\\bface\\b|\\bhead\\b|portrait|\\bgirl\\b|\\bboy\\b', 26]]) },
   { path: 'visual.organic-character.creature-animal', signals: terms([['动物|怪物|生物角色|猫|蜗牛|creature|animal|dragon|fish|rabbit|fox|kitty|kitties|furball|snail', 26]]) },
@@ -235,6 +235,7 @@ function pathTracingMarkedNegative(text: string): boolean {
     /screen[-\s]?space[^。；\n]{0,100}(?:GI|global illumination|horizon)/i,
     /(?:不是|并非|非|not)\s*(?:path[-\s]?tracing|ray[-\s]?tracing|路径追踪|光线追踪)/i,
     /(?:path[-\s]?tracing|ray[-\s]?tracing|路径追踪|光线追踪)[^。；\n]{0,80}(?:不是|并非|非|not)/i,
+    /(?:移除|误判)[^。；\n]{0,100}(?:path[-\s]?tracing|ray[-\s]?tracing|路径追踪|光线追踪)/i,
   ].some((pattern) => pattern.test(text));
 }
 
@@ -263,7 +264,24 @@ function fractalFoldingMarkedNegative(text: string): boolean {
 
 function fluidMarkedNegative(text: string): boolean {
   return [
-    /(?:不是|并非|不归入|不属于|不应归入|不要归入|not)\s*(?:fluid|流体)(?:模拟|材质|案例|shader)?/i,
+    /(?:不是|并非|不归入|不属于|不应归入|不要归入|not)\s*(?:fluid|流体|液体模拟|流体模拟)(?:模拟|材质|案例|shader)?/i,
+    /(?:移除|误判)[^。；\n]{0,100}(?:fluid|流体|液体模拟|流体模拟|速度场|压力场)/i,
+  ].some((pattern) => pattern.test(text));
+}
+
+function particleMarkedNegative(text: string): boolean {
+  return [
+    /(?:不是|并非|不归入|不属于|不应归入|不要归入|not)\s*(?:particle|particles|粒子|粒子系统)/i,
+    /(?:particle|particles|粒子|粒子系统)[^。；\n]{0,80}(?:不是|并非|非|not|误判)/i,
+    /(?:移除|误判)[^。；\n]{0,100}(?:particle|particles|粒子|粒子系统)/i,
+  ].some((pattern) => pattern.test(text));
+}
+
+function subsurfaceMarkedNegative(text: string): boolean {
+  return [
+    /(?:不是|并非|不归入|不属于|不应归入|不要归入|not)\s*(?:subsurface|SSS|次表面|透光)/i,
+    /(?:subsurface|SSS|次表面|透光)[^。；\n]{0,80}(?:不是|并非|非|not|误判)/i,
+    /(?:移除|误判)[^。；\n]{0,100}(?:subsurface|SSS|次表面|透光)/i,
   ].some((pattern) => pattern.test(text));
 }
 
@@ -383,6 +401,18 @@ function scoreRule(rule: Rule, record: KnowledgeRecord, haystack: string, includ
   if (
     rule.path === 'technique.state-simulation.fluid'
     && fluidMarkedNegative(haystack)
+  ) {
+    return { path: rule.path, score: 0, matched_terms: [] };
+  }
+  if (
+    rule.path === 'technique.state-simulation.particles'
+    && particleMarkedNegative(haystack)
+  ) {
+    return { path: rule.path, score: 0, matched_terms: [] };
+  }
+  if (
+    rule.path === 'technique.rendering-material.subsurface-scattering'
+    && subsurfaceMarkedNegative(haystack)
   ) {
     return { path: rule.path, score: 0, matched_terms: [] };
   }
