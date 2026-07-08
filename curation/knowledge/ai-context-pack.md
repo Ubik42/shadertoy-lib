@@ -51,9 +51,9 @@ npm run taxonomy:build
 - `multi-pass-feedback` (350): Multi-pass / Feedback
 - `simulation-fluid` (221): Simulation / Fluid State
 - `patterns-geometry` (446): Patterns / Geometry / Tiling
-- `space-energy` (346): Space / Fire / Energy
+- `space-energy` (347): Space / Fire / Energy
 - `audio-sound` (102): Audio / Sound
-- `interaction-game-ui` (391): Interaction / Game / UI
+- `interaction-game-ui` (392): Interaction / Game / UI
 - `texture-media` (492): Texture / Media Sampling
 - `optimization-code-golf` (150): Optimization / Code Golf
 - `visual-composition` (694): Visual Composition / Style

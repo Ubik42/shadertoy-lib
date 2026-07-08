@@ -5,197 +5,35 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 225,
+    "queued_count": 222,
     "p0": 0,
     "p1": 0,
-    "p2": 225,
+    "p2": 222,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 66,
-    "needs_quality_audit": 211
+    "quality_audited": 69,
+    "needs_quality_audit": 208
   },
   "counts_by_category": {
-    "top-200-audit": 171,
-    "complex-technique": 133,
-    "multi-pass-feedback": 78,
-    "media-runtime-audit": 37,
-    "preview-capability-gap": 33,
-    "interaction-audit": 30,
+    "top-200-audit": 168,
+    "complex-technique": 132,
+    "multi-pass-feedback": 75,
+    "media-runtime-audit": 36,
+    "preview-capability-gap": 31,
     "preview-or-render-issue": 30,
+    "interaction-audit": 28,
     "rights-risk-review": 5
   },
   "counts_by_priority": {
     "P0": 0,
     "P1": 0,
-    "P2": 225
+    "P2": 222
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 211,
+    "needs-quality-audit": 208,
     "quality-audited": 14
   },
   "queue": [
-    {
-      "id": "4sSfzK",
-      "name": "[SH17C] Physically Based Shading",
-      "zh_subtitle": "完整的 PBR 教学 shader/课件",
-      "author": "knarkowicz",
-      "likes": 618,
-      "sequence": 36,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 36).",
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4sSfzK",
-      "document_path": "curation/deep-generated/shaders/4sSfzK-_SH17C_Physically_Based_Shading.md",
-      "local_folder": "assets/love-top-1000/000618-4sSfzK-_SH17C_Physically_Based_Shading",
-      "render_sample": "artifacts/render-samples/4sSfzK-_SH17C_Physically_Based_Shading.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "cubemap": 2,
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "4dSfRc",
-      "name": "[SH17C] Raymarching tutorial",
-      "zh_subtitle": "完全用 Shadertoy 实现的 raymarching 交互教程",
-      "author": "reinder",
-      "likes": 403,
-      "sequence": 91,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 91).",
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dSfRc",
-      "document_path": "curation/deep-generated/shaders/4dSfRc-_SH17C_Raymarching_tutorial.md",
-      "local_folder": "assets/love-top-1000/000403-4dSfRc-_SH17C_Raymarching_tutorial",
-      "render_sample": "artifacts/render-samples/4dSfRc-_SH17C_Raymarching_tutorial.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 11,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "Xls3D2",
-      "name": "Frozen wasteland",
-      "zh_subtitle": "寒冷荒原 raymarch 场景",
-      "author": "Dave_Hoskins",
-      "likes": 365,
-      "sequence": 107,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 107).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xls3D2",
-      "document_path": "curation/deep-generated/shaders/Xls3D2-Frozen_wasteland.md",
-      "local_folder": "assets/love-top-1000/000365-Xls3D2-Frozen_wasteland",
-      "render_sample": "artifacts/render-samples/Xls3D2-Frozen_wasteland.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "Md3yRB",
       "name": "Wythoff explorer",

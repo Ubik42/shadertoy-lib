@@ -7,7 +7,7 @@ author: reinder
 source_url: https://www.shadertoy.com/view/4dSfRc
 local_folder: assets/love-top-1000/000403-4dSfRc-_SH17C_Raymarching_tutorial
 render_sample: artifacts/render-samples/4dSfRc-_SH17C_Raymarching_tutorial.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_raymarching_courseware_cc_by_nc_sa
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ Buffer D 用字体纹理手写 drawStr 渲染标题、正文和代码，Image pa
 - 资源判断：没有模型、视频、musicstream、sound 或 volume；依赖 keyboard、字体纹理和多 buffer 反馈。授权为 CC BY-NC-SA 4.0，应作为学习分析资料处理。
 - 当前预览问题：本地截图停在首页，只能证明课件框架可显示；完整分析需要模拟空格/方向键翻页并采样多张 slide。
 - 知识库用途：适合作为“Shadertoy 交互课件架构”“SDF raymarching 可视化教学”“字体 pass 渲染代码片段”“状态 buffer 管理 slide”的基准案例。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 本地样张和源码一致：默认帧是 raymarching distance fields 教程首页，画面主体是三维球体场景、标题文字和“Press space to continue”的交互提示。
+- 分类结论：视觉主分类应是“UI/游戏/教学 / 教程_技法图鉴”。学习主章节当前放在“读 ShaderToy 工程、拆函数与调试”是合理的，因为它本身就是一个 slide 引擎 + 场景演示 + 字体 pass 的完整课程应用；辅助章节覆盖 SDF/raymarching 和 shader 内 UI。
+- 源码证据：`createSlideData()` 定义二十多步课程流程；Buffer A 保存 slide、可见 step、scene mode、distance mode、相机和文字状态；Buffer B 的 `map_0` 到 `map_6` 分阶段展示 ray origin、screen、ray direction、intersection、march steps、normal；Buffer D 负责标题、正文和代码片段文本。
+- 运行与授权：依赖 keyboard、字体纹理和多个反馈 buffer；许可证为 CC BY-NC-SA 4.0，适合学习分析与引用链接，不适合作为商业可直接复用素材。

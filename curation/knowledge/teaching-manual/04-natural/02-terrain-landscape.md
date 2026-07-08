@@ -627,7 +627,7 @@ terrain heightfield 可以用 distance-like map 做 raymarch，不必是真正�
 
 **对照阅读**
 
-#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#55 Volcanic / 外星火山地形 shader、#107 Frozen wasteland / 寒冷荒原 raymarch 场景、#751 [SH16B] valley flight / 山谷飞行 raymarch
+#107 Frozen wasteland / 寒冷荒原 raymarch 场景、#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#55 Volcanic / 外星火山地形 shader、#751 [SH16B] valley flight / 山谷飞行 raymarch
 
 **边界与注意**
 
@@ -1208,7 +1208,7 @@ Terrain Tubes 是一个“高度场地形 + SDF 管道”的完整场景 shader�
 - 深读：[doc](../../../deep-generated/shaders/Xls3D2-Frozen_wasteland.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_frozen_wasteland_soundscape）
 - 技术标签：云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、解析几何求交、高度场追踪、SDF_Raymarching、Sound Pass 合成声音、纹理采样、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1，sound 1；input texture 1；预览 完整可预览
 
@@ -1232,13 +1232,13 @@ Terrain Tubes 是一个“高度场地形 + SDF 管道”的完整场景 shader�
 
 **对照阅读**
 
-#150 Mountains / 程序山脉/森林海岸地形 shader、#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#55 Volcanic / 外星火山地形 shader
+#150 Mountains / 程序山脉/森林海岸地形 shader、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#55 Volcanic / 外星火山地形 shader、#920 Foggy Mountains 2 / 短代码雾山 raycast shader
 
 **边界与注意**
 
 - 雾与雪不是物理散射模拟，主要是视觉经验公式。
 - 地形材质较统一，缺少岩石、冰面、积雪层的明确分层。
-- 代码基于其他模型改造，后续整理时需要把来源和改写部分分开标注。
+- 代码保留了作者改造说明，后续整理时需要把原始思路、当前实现和可复用结构分开标注。
 
 ### #920 Foggy Mountains 2 / 短代码雾山 raycast shader
 

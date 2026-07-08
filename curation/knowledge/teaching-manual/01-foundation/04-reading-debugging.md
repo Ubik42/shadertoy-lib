@@ -35,7 +35,7 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #91 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个完全用 Shadertoy 实现的 raymarching 交互教程。它用 buffer 保存幻灯片状态和相机，用多个 scene mode 分阶段展示 SDF、ray、march step、交点、法线和光照，再用字体 pass 叠加… | [doc](../../../deep-generated/shaders/4dSfRc-_SH17C_Raymarching_tutorial.md) |
+| #91 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程 | 已深读，已有二次复查记录（reviewed_visual_and_code_raymarching_courseware_cc_by_nc_sa） | 一个完全用 Shadertoy 实现的 raymarching 交互教程。它用 buffer 保存幻灯片状态和相机，用多个 scene mode 分阶段展示 SDF、ray、march step、交点、法线和光照，再用字体 pass 叠加… | [doc](../../../deep-generated/shaders/4dSfRc-_SH17C_Raymarching_tutorial.md) |
 | #646 [SH17C] Let's Make A Ray Marcher / 交互式 raymarching 教程 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_tutorial） | 交互式 raymarching 教程 shader。它用 Buffer A 绘制教程文字、按钮、示意图和预览框状态，Image pass 保留用户可编辑的 _mainImage()，让学习者逐步实现 SDF、sphere tracing、… | [doc](../../../deep-generated/shaders/MdBfRK-_SH17C_Let_s_Make_A_Ray_Marcher.md) |
 | #395 SDF Tracing Visualization / 用于解释 SDF sphere tracing 的可视化 sh... | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个用于解释 SDF sphere tracing 的可视化 shader。它先在 GLSL 中搭建 2D 矢量绘图层，再把 SDF 场景、射线步进、当前安全半径、等值线和方向箭头画成教学图。 | [doc](../../../deep-generated/shaders/lslXD8-SDF_Tracing_Visualization.md) |
 | #152 Raymarching in Raymarching / 把 raymarching 过程本身 raymarch 出来的... | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个把 raymarching 过程本身 raymarch 出来的教学 shader。它先渲染球体和地板场景，再在同一 3D 空间中构造屏幕平面、射线方向、步进圆球、步长半径和路径线段，并对这些教学 gizmo 再次 raymarch，从… | [doc](../../../deep-generated/shaders/wlSGWy-Raymarching_in_Raymarching.md) |
@@ -96,7 +96,7 @@
 - 深读：[doc](../../../deep-generated/shaders/4dSfRc-_SH17C_Raymarching_tutorial.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 读 ShaderToy 工程、拆函数与调试
 - 难度与角色：3 / 教程，优先级 100
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_raymarching_courseware_cc_by_nc_sa）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、键盘、纹理采样、法线_阴影_AO
 - Pass/Input：pass buffer 4，image 1；input buffer 11，texture 2，keyboard 1；预览 视觉可预览
 
@@ -272,7 +272,7 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 
 **对照阅读**
 
-#395 SDF Tracing Visualization / 用于解释 SDF sphere tracing 的可视化 sh...、#91 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程、#646 [SH17C] Let's Make A Ray Marcher / 交互式 raymarching 教程 shader、#152 Raymarching in Raymarching / 把 raymarching 过程本身 raymarch 出来的...
+#91 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程、#395 SDF Tracing Visualization / 用于解释 SDF sphere tracing 的可视化 sh...、#646 [SH17C] Let's Make A Ray Marcher / 交互式 raymarching 教程 shader、#152 Raymarching in Raymarching / 把 raymarching 过程本身 raymarch 出来的...
 
 **边界与注意**
 

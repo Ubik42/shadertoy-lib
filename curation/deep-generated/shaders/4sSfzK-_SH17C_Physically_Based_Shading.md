@@ -7,7 +7,7 @@ author: knarkowicz
 source_url: https://www.shadertoy.com/view/4sSfzK
 local_folder: assets/love-top-1000/000618-4sSfzK-_SH17C_Physically_Based_Shading
 render_sample: artifacts/render-samples/4sSfzK-_SH17C_Physically_Based_Shading.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_pbr_courseware
 ```
 
 ## 视觉判断
@@ -52,3 +52,11 @@ Image 代码分三层：
 - 资源判断：没有模型、视频、musicstream、sound 或 volume；依赖 cubemap/纹理、keyboard/mouse 状态和反馈 buffer。外部资源用于环境和字体/UI 辅助，PBR 逻辑在源码中。
 - 当前预览问题：默认截图只能证明 Surface 页和初始参数；完整价值在菜单切换、参数调整、示意图变化和材质响应，需要前端支持交互录制或状态采样。
 - 知识库用途：适合作为“shader 内 GUI 课件”“实时 PBR D/V/F 拆解”“状态 buffer 保存控件值”“2D 图解 + 3D raymarch 联动”的重点教学案例。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 本地样张和源码一致：默认帧显示 Surface 页面，左侧是自绘菜单/滑块，右侧是折射/反射示意图，中间是 raymarched 材质展示物体。
+- 分类结论：视觉主分类应是“UI/游戏/教学 / 教程_技法图鉴”，学习主章节应是“PBR、BRDF、粗糙度与金属度”。它的学习价值不只在材质球，而在把 PBR 公式拆成可交互课程页。
+- 源码证据：`TextSDF`、`MenuText`、`DrawMenuControls`、`Diagram` 构成课件界面；`Scene`、`CastRay`、`SceneNormal`、`SceneAO` 构成展示物体；`VisibilityTerm`、`DistributionTerm`、`FresnelTerm`、`SHIrradiance`、`EnvBRDFApprox` 对应 microfacet/IBL 教学模块。
+- 运行能力：依赖 cubemap/texture、keyboard/mouse 和反馈 buffer；当前本地静帧只能代表默认课件页，后续若做教学截图集，应按菜单项采样 Surface、Lighting、Distribution、Fresnel、Geometry 等页面。

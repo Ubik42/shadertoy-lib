@@ -7,14 +7,14 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 ## Summary
 
 - Shader records: 1000
-- Queued records: 225
+- Queued records: 222
 - P0: 0
 - P1: 0
-- P2: 225
+- P2: 222
 - Second-pass reviewed in corpus: 1000
 - Needs second-pass review in corpus: 0
-- Quality-audited in corpus: 66
-- Needs quality audit in queue: 211
+- Quality-audited in corpus: 69
+- Needs quality audit in queue: 208
 
 ## Priority Counts
 
@@ -22,35 +22,32 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 |---|---:|
 | P0 | 0 |
 | P1 | 0 |
-| P2 | 225 |
+| P2 | 222 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| top-200-audit | 171 |
-| complex-technique | 133 |
-| multi-pass-feedback | 78 |
-| media-runtime-audit | 37 |
-| preview-capability-gap | 33 |
-| interaction-audit | 30 |
+| top-200-audit | 168 |
+| complex-technique | 132 |
+| multi-pass-feedback | 75 |
+| media-runtime-audit | 36 |
+| preview-capability-gap | 31 |
 | preview-or-render-issue | 30 |
+| interaction-audit | 28 |
 | rights-risk-review | 5 |
 
 ## Review State Counts
 
 | Review State | Count |
 |---|---:|
-| needs-quality-audit | 211 |
+| needs-quality-audit | 208 |
 | quality-audited | 14 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Review State | Audit Categories | Reasons |
 |---|---:|---|---|---|---|---|
-| P2 | 30 | [[SH17C] Physically Based Shading<br>完整的 PBR 教学 shader/课件](../curation/deep-generated/shaders/4sSfzK-_SH17C_Physically_Based_Shading.md) | 4sSfzK | needs-quality-audit | interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 36).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 30 | [[SH17C] Raymarching tutorial<br>完全用 Shadertoy 实现的 raymarching 交互教程](../curation/deep-generated/shaders/4dSfRc-_SH17C_Raymarching_tutorial.md) | 4dSfRc | needs-quality-audit | interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 91).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 30 | [Frozen wasteland<br>寒冷荒原 raymarch 场景](../curation/deep-generated/shaders/Xls3D2-Frozen_wasteland.md) | Xls3D2 | needs-quality-audit | complex-technique, media-runtime-audit, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 107).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 30 | [Wythoff explorer<br>Wythoff 构造交互探索器](../curation/deep-generated/shaders/Md3yRB-Wythoff_explorer.md) | Md3yRB | needs-quality-audit | interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 125).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [Pacman Game<br>在 Shadertoy 多 pass 中实现的完整 Pacma...](../curation/deep-generated/shaders/Ms3XWN-Pacman_Game.md) | Ms3XWN | needs-quality-audit | interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 137).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [Voxel game Evolution<br>这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例](../curation/deep-generated/shaders/wsByWV-Voxel_game_Evolution.md) | wsByWV | needs-quality-audit | interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 142).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
@@ -128,4 +125,7 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 20 | [Interactive Shoal of fish<br>交互式二维鱼群 shader](../curation/deep-generated/shaders/ldd3DB-Interactive_Shoal_of_fish.md) | ldd3DB | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 190).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 20 | [Traced Tunnel<br>粗糙反射方形隧道 shader](../curation/deep-generated/shaders/tdjfDR-Traced_Tunnel.md) | tdjfDR | needs-quality-audit | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 193).<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 19 | [DULL SKULL - Prometheus<br>以人体骨骼和骷髅为主题的 SDF 雕刻 shader](../curation/deep-generated/shaders/DlyyWR-DULL_SKULL_-_Prometheus.md) | DlyyWR | needs-quality-audit | complex-technique, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| ... | ... | ... | ... | ... | ... | 145 more in JSON report |
+| P2 | 19 | [Load Custom Textures<br>自定义纹理加载示例和地球渲染 demo](../curation/deep-generated/shaders/lsGGDd-Load_Custom_Textures.md) | lsGGDd | needs-quality-audit | complex-technique, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P2 | 19 | [edge glow<br>视频后处理边缘发光 shader](../curation/deep-generated/shaders/Mdf3zr-edge_glow.md) | Mdf3zr | needs-quality-audit | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Uses video input. |
+| P2 | 19 | [mpeg artifacts<br>视频故障后处理 shader](../curation/deep-generated/shaders/Md2GDw-mpeg_artifacts.md) | Md2GDw | needs-quality-audit | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Uses video input. |
+| ... | ... | ... | ... | ... | ... | 142 more in JSON report |

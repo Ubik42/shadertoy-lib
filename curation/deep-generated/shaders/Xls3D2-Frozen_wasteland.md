@@ -7,7 +7,7 @@ author: Dave_Hoskins
 source_url: https://www.shadertoy.com/view/Xls3D2
 local_folder: assets/love-top-1000/000365-Xls3D2-Frozen_wasteland
 render_sample: artifacts/render-samples/Xls3D2-Frozen_wasteland.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_frozen_wasteland_soundscape
 ```
 
 ## 视觉判断
@@ -34,7 +34,7 @@ deep_status: reviewed_visual_and_code
 
 - 雾与雪不是物理散射模拟，主要是视觉经验公式。
 - 地形材质较统一，缺少岩石、冰面、积雪层的明确分层。
-- 代码基于其他模型改造，后续整理时需要把来源和改写部分分开标注。
+- 代码保留了作者改造说明，后续整理时需要把原始思路、当前实现和可复用结构分开标注。
 
 ## 二次复查记录
 
@@ -44,3 +44,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：没有模型资源；唯一 texture 是噪声材质/扰动辅助。Sound pass 是内置程序音频，不需要外部音频流。
 - 当前预览问题：静帧可信，但未覆盖镜头行进、雾密度随步进变化和音频氛围；需要至少几个时间点截帧。
 - 后续排查动作：导出近景/远景/浓雾三帧和 sound WAV；知识库拆“terrain SDF + ridge structures”“march-time fog accumulation”“environment sound pass for landscape”三个条目。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 本地样张和源码一致：画面是冷灰蓝雪原、冰脊峡谷和远雾，不是建筑/城市/室内场景；“没有明确建筑”是视觉排除描述，不能作为建筑分类证据。
+- 分类结论：视觉主分类应是“自然与环境 / 地形 / 雪地_冰面”，学习主章节应是“地形、山谷、沙漠与自然场景”，辅助章节覆盖体积云雾和音频交互。
+- 源码证据：`height`/`camHeight` 生成大尺度地形，`vine` 提供长条冰脊/峡谷结构，`map` 混合高度场、SDF 条带和三维噪声；`march` 在前进中调用 `fogmap` 累积雾量，命中后用 `normal`、`bump`、`shadow`、`Occ`、`Sky` 做冷色光照。
+- 运行能力：Image pass 依赖噪声 texture，Sound pass 通过 `mainSound` 程序合成环境声音；没有模型、video、musicstream 或 mic 资源。

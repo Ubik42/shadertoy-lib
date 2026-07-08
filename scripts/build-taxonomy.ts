@@ -87,7 +87,7 @@ const visualRules: Rule[] = [
   { path: 'visual.nature.water.caustics', signals: terms([['焦散|水光|caustic|caustics', 18]]) },
   { path: 'visual.nature.terrain.mountain-canyon', topicBoosts: ['water-terrain-nature'], signals: terms([['体素地形|voxel terrain|程序地形|地形|山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky|terrain', 32]]) },
   { path: 'visual.nature.terrain.desert-wasteland', signals: terms([['沙漠|荒原|desert|wasteland|dune', 18]]) },
-  { path: 'visual.nature.terrain.snow-ice', signals: terms([['雪地|冰面|冰雪|snow|snowy|ice|icy', 18]]) },
+  { path: 'visual.nature.terrain.snow-ice', signals: terms([['Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy', 50]]) },
   { path: 'visual.nature.terrain.cave-rock-wall', signals: terms([['洞穴|岩壁|石壁|cave|rock wall|paroi|cliff', 16]]) },
   { path: 'visual.nature.sky-atmosphere.cloud-sea', topicBoosts: ['volumetric-clouds'], signals: terms([['月光星空体积云|月光云层|moonlit clouds?|starry night sky with moonlit clouds', 74], ['云层|云海|云雾|cloud|clouds|cloudy', 24]]) },
   { path: 'visual.nature.sky-atmosphere.fog-mist', topicBoosts: ['volumetric-clouds'], signals: terms([['雾|烟霾|薄雾|fog|mist|haze|smoke', 16]]) },
@@ -285,6 +285,13 @@ function subsurfaceMarkedNegative(text: string): boolean {
   ].some((pattern) => pattern.test(text));
 }
 
+function architectureMarkedNegative(text: string): boolean {
+  return [
+    /(?:没有|无|不是|并非|非|not|no)[^。；\n]{0,40}(?:建筑|城市|室内|房间|building|city|architecture|interior|room)/i,
+    /(?:建筑|城市|室内|房间|building|city|architecture|interior|room)[^。；\n]{0,80}(?:不是|并非|非|not|误判|不作为)/i,
+  ].some((pattern) => pattern.test(text));
+}
+
 function feedbackMarkedNegative(text: string): boolean {
   return [
     /(?:不需要|不使用|不依赖|无需|not\s+using|no)\s*(?:buffer\s*)?feedback/i,
@@ -413,6 +420,12 @@ function scoreRule(rule: Rule, record: KnowledgeRecord, haystack: string, includ
   if (
     rule.path === 'technique.rendering-material.subsurface-scattering'
     && subsurfaceMarkedNegative(haystack)
+  ) {
+    return { path: rule.path, score: 0, matched_terms: [] };
+  }
+  if (
+    rule.path === 'visual.material-object.architecture-city-interior'
+    && architectureMarkedNegative(haystack)
   ) {
     return { path: rule.path, score: 0, matched_terms: [] };
   }

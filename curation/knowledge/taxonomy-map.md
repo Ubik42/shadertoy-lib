@@ -19,80 +19,80 @@
 
 | 分类 | 数量 |
 |---|---:|
-| 自然与环境 | 171 |
-| 宇宙与科幻 | 158 |
-| 材质与物体 | 249 |
-| 生物与角色 | 88 |
-| 抽象与图案 | 117 |
+| 自然与环境 | 206 |
+| 宇宙与科幻 | 156 |
+| 材质与物体 | 227 |
+| 生物与角色 | 83 |
+| 抽象与图案 | 118 |
 | 图像后处理 | 116 |
-| UI_游戏_教学 | 101 |
+| UI_游戏_教学 | 94 |
 
 ## 分类树计数
 
 ### 主分类
 
 - 主分类 (1000)
-  - 自然与环境 (171)
-    - 水体 (42)
-      - 海面_海浪 (33)
-      - 河流_湖泊 (8)
+  - 自然与环境 (206)
+    - 水体 (39)
+      - 海面_海浪 (32)
+      - 河流_湖泊 (6)
       - 水下_潜水感 (0)
       - 雨滴_玻璃水珠 (0)
       - 焦散_水光 (1)
-    - 地形 (68)
+    - 地形 (108)
       - 山脉_峡谷 (57)
       - 沙漠_荒原 (1)
-      - 雪地_冰面 (9)
+      - 雪地_冰面 (49)
       - 洞穴_岩壁 (1)
-    - 天空与大气 (59)
-      - 云层_云海 (24)
+    - 天空与大气 (57)
+      - 云层_云海 (23)
       - 雾_烟霾 (6)
-      - 日出日落 (1)
+      - 日出日落 (0)
       - 极光 (1)
       - 大气散射 (27)
     - 植被 (2)
       - 森林 (0)
       - 草地 (1)
       - 花朵_植物 (1)
-  - 宇宙与科幻 (158)
+  - 宇宙与科幻 (156)
     - 星空_星系 (10)
     - 星云 (13)
     - 行星_卫星 (48)
     - 黑洞_引力 (3)
     - 飞船_太空结构 (10)
-    - 能量场_激光_等离子 (74)
-  - 材质与物体 (249)
+    - 能量场_激光_等离子 (72)
+  - 材质与物体 (227)
     - 玻璃_水晶_宝石 (29)
-    - 金属_PBR 材质 (37)
-    - 蜡质_皮肤_次表面散射 (10)
+    - 金属_PBR 材质 (36)
+    - 蜡质_皮肤_次表面散射 (9)
     - 液体_黏液_凝胶 (40)
     - 机械_装置_显示设备 (64)
-    - 建筑_城市_室内 (69)
-  - 生物与角色 (88)
+    - 建筑_城市_室内 (49)
+  - 生物与角色 (83)
     - 人物_人脸 (5)
     - 动物_怪物 (7)
-    - 细胞_血管_有机结构 (67)
-    - 骨骼_动作_程序角色 (9)
-  - 抽象与图案 (117)
-    - 分形 (27)
+    - 细胞_血管_有机结构 (61)
+    - 骨骼_动作_程序角色 (10)
+  - 抽象与图案 (118)
+    - 分形 (28)
     - 万花筒_镜像 (6)
-    - 平铺_Truchet_Voronoi (19)
-    - 几何阵列 (50)
+    - 平铺_Truchet_Voronoi (17)
+    - 几何阵列 (52)
     - 噪声纹理 (9)
     - 发光抽象_霓虹 (6)
   - 图像后处理 (116)
-    - 模糊_景深_散景 (32)
-    - Bloom_Glow (12)
+    - 模糊_景深_散景 (31)
+    - Bloom_Glow (13)
     - CRT_VHS_故障艺术 (4)
-    - 水彩_素描_风格化 (44)
-    - 像素_ASCII_低保真 (17)
+    - 水彩_素描_风格化 (43)
+    - 像素_ASCII_低保真 (18)
     - 色彩校正_Tone Mapping (7)
-  - UI_游戏_教学 (101)
-    - 字体_文字 (18)
+  - UI_游戏_教学 (94)
+    - 字体_文字 (17)
     - 图标_界面 (6)
-    - 小游戏 (43)
+    - 小游戏 (41)
     - 交互演示 (1)
-    - 教程_技法图鉴 (33)
+    - 教程_技法图鉴 (29)
 
 ### 技术实现
 
@@ -160,8 +160,8 @@
 | Shader | ID | Likes | 主分类 | 置信度 |
 |---|---|---:|---|---:|
 | [Clouds](../deep-generated/shaders/XslGRr-Clouds.md) | XslGRr | 1613 | 主分类/自然与环境/天空与大气/大气散射 | 0.95 |
-| [Rainforest](../deep-generated/shaders/4ttSWf-Rainforest.md) | 4ttSWf | 1336 | 主分类/自然与环境/地形/山脉_峡谷 | 0.91 |
-| [Miracle Snowflakes](../deep-generated/shaders/Xsd3zf-Miracle_Snowflakes.md) | Xsd3zf | 222 | 主分类/自然与环境/水体/河流_湖泊 | 0.85 |
+| [Selfie Girl](../deep-generated/shaders/WsSBzh-Selfie_Girl.md) | WsSBzh | 649 | 主分类/自然与环境/地形/雪地_冰面 | 0.95 |
+| [[4k] Sync Cord - Revision 2020](../deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) | Ws2cDD | 189 | 主分类/自然与环境/水体/河流_湖泊 | 0.85 |
 | [rosace 3c](../deep-generated/shaders/Ms3SzB-rosace_3c.md) | Ms3SzB | 223 | 主分类/自然与环境/植被/花朵_植物 | 0.71 |
 | [Auroras](../deep-generated/shaders/XtGGRt-Auroras.md) | XtGGRt | 723 | 主分类/自然与环境/天空与大气/大气散射 | 0.95 |
 
@@ -201,7 +201,7 @@
 |---|---|---:|---|---:|
 | [Playing marble](../deep-generated/shaders/MtX3Ws-Playing_marble.md) | MtX3Ws | 794 | 主分类/抽象与图案/分形 | 0.74 |
 | [Creation by Silexars](../deep-generated/shaders/XsXXDn-Creation_by_Silexars.md) | XsXXDn | 1351 | 主分类/抽象与图案/万花筒_镜像 | 0.71 |
-| [Perspex Web Lattice](../deep-generated/shaders/Mld3Rn-Perspex_Web_Lattice.md) | Mld3Rn | 602 | 主分类/抽象与图案/平铺_Truchet_Voronoi | 0.71 |
+| [Tileable Water Caustic](../deep-generated/shaders/MdlXz8-Tileable_Water_Caustic.md) | MdlXz8 | 505 | 主分类/抽象与图案/平铺_Truchet_Voronoi | 0.71 |
 | [Hash without Sine](../deep-generated/shaders/4djSRW-Hash_without_Sine.md) | 4djSRW | 746 | 主分类/抽象与图案/噪声纹理 | 0.68 |
 | [Multistep Fluid Simulation](../deep-generated/shaders/MdSczK-Multistep_Fluid_Simulation.md) | MdSczK | 257 | 主分类/抽象与图案/发光抽象_霓虹 | 0.66 |
 

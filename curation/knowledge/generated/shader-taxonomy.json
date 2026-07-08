@@ -1,70 +1,69 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T10:51:54.379Z",
+  "generated_at": "2026-07-08T10:57:38.673Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 117,
-      "visual.abstract-pattern.fractal": 27,
-      "visual.abstract-pattern.geometry-array": 50,
+      "visual.abstract-pattern": 118,
+      "visual.abstract-pattern.fractal": 28,
+      "visual.abstract-pattern.geometry-array": 52,
       "visual.abstract-pattern.glow-neon-abstract": 6,
       "visual.abstract-pattern.kaleidoscope-mirror": 6,
       "visual.abstract-pattern.noise-texture": 9,
-      "visual.abstract-pattern.tiling-voronoi": 19,
-      "visual.cosmic-sci-fi": 158,
+      "visual.abstract-pattern.tiling-voronoi": 17,
+      "visual.cosmic-sci-fi": 156,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 74,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 72,
       "visual.cosmic-sci-fi.nebula": 13,
       "visual.cosmic-sci-fi.planet-moon": 48,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 10,
-      "visual.material-object": 249,
-      "visual.material-object.architecture-city-interior": 69,
+      "visual.material-object": 227,
+      "visual.material-object.architecture-city-interior": 49,
       "visual.material-object.glass-crystal-gem": 29,
       "visual.material-object.liquid-slime-gel": 40,
       "visual.material-object.mechanical-device": 64,
-      "visual.material-object.metal-pbr": 37,
-      "visual.material-object.wax-skin-sss": 10,
-      "visual.nature": 171,
-      "visual.nature.sky-atmosphere": 59,
+      "visual.material-object.metal-pbr": 36,
+      "visual.material-object.wax-skin-sss": 9,
+      "visual.nature": 206,
+      "visual.nature.sky-atmosphere": 57,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 27,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 24,
+      "visual.nature.sky-atmosphere.cloud-sea": 23,
       "visual.nature.sky-atmosphere.fog-mist": 6,
-      "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 68,
+      "visual.nature.terrain": 108,
       "visual.nature.terrain.cave-rock-wall": 1,
       "visual.nature.terrain.desert-wasteland": 1,
       "visual.nature.terrain.mountain-canyon": 57,
-      "visual.nature.terrain.snow-ice": 9,
+      "visual.nature.terrain.snow-ice": 49,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 42,
+      "visual.nature.water": 39,
       "visual.nature.water.caustics": 1,
-      "visual.nature.water.ocean-sea": 33,
-      "visual.nature.water.river-lake": 8,
-      "visual.organic-character": 88,
-      "visual.organic-character.cell-biological": 67,
+      "visual.nature.water.ocean-sea": 32,
+      "visual.nature.water.river-lake": 6,
+      "visual.organic-character": 83,
+      "visual.organic-character.cell-biological": 61,
       "visual.organic-character.creature-animal": 7,
       "visual.organic-character.human-face": 5,
-      "visual.organic-character.skeleton-motion": 9,
+      "visual.organic-character.skeleton-motion": 10,
       "visual.postprocess-media": 116,
-      "visual.postprocess-media.bloom-glow": 12,
-      "visual.postprocess-media.blur-dof-bokeh": 32,
+      "visual.postprocess-media.bloom-glow": 13,
+      "visual.postprocess-media.blur-dof-bokeh": 31,
       "visual.postprocess-media.color-tonemapping": 7,
       "visual.postprocess-media.crt-vhs-glitch": 4,
-      "visual.postprocess-media.pixel-ascii-lofi": 17,
-      "visual.postprocess-media.watercolor-sketch-stylization": 44,
-      "visual.ui-game-education": 101,
-      "visual.ui-game-education.font-text": 18,
-      "visual.ui-game-education.game": 43,
+      "visual.postprocess-media.pixel-ascii-lofi": 18,
+      "visual.postprocess-media.watercolor-sketch-stylization": 43,
+      "visual.ui-game-education": 94,
+      "visual.ui-game-education.font-text": 17,
+      "visual.ui-game-education.game": 41,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 1,
-      "visual.ui-game-education.tutorial-reference": 33
+      "visual.ui-game-education.tutorial-reference": 29
     },
     "all_paths": {
       "technique": 9355,
@@ -123,64 +122,63 @@
       "technique.state-simulation.reaction-diffusion": 13,
       "technique.state-simulation.temporal-accumulation": 109,
       "visual": 1000,
-      "visual.abstract-pattern": 117,
-      "visual.abstract-pattern.fractal": 27,
-      "visual.abstract-pattern.geometry-array": 50,
+      "visual.abstract-pattern": 118,
+      "visual.abstract-pattern.fractal": 28,
+      "visual.abstract-pattern.geometry-array": 52,
       "visual.abstract-pattern.glow-neon-abstract": 6,
       "visual.abstract-pattern.kaleidoscope-mirror": 6,
       "visual.abstract-pattern.noise-texture": 9,
-      "visual.abstract-pattern.tiling-voronoi": 19,
-      "visual.cosmic-sci-fi": 158,
+      "visual.abstract-pattern.tiling-voronoi": 17,
+      "visual.cosmic-sci-fi": 156,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 74,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 72,
       "visual.cosmic-sci-fi.nebula": 13,
       "visual.cosmic-sci-fi.planet-moon": 48,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 10,
-      "visual.material-object": 249,
-      "visual.material-object.architecture-city-interior": 69,
+      "visual.material-object": 227,
+      "visual.material-object.architecture-city-interior": 49,
       "visual.material-object.glass-crystal-gem": 29,
       "visual.material-object.liquid-slime-gel": 40,
       "visual.material-object.mechanical-device": 64,
-      "visual.material-object.metal-pbr": 37,
-      "visual.material-object.wax-skin-sss": 10,
-      "visual.nature": 171,
-      "visual.nature.sky-atmosphere": 59,
+      "visual.material-object.metal-pbr": 36,
+      "visual.material-object.wax-skin-sss": 9,
+      "visual.nature": 206,
+      "visual.nature.sky-atmosphere": 57,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 27,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 24,
+      "visual.nature.sky-atmosphere.cloud-sea": 23,
       "visual.nature.sky-atmosphere.fog-mist": 6,
-      "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 68,
+      "visual.nature.terrain": 108,
       "visual.nature.terrain.cave-rock-wall": 1,
       "visual.nature.terrain.desert-wasteland": 1,
       "visual.nature.terrain.mountain-canyon": 57,
-      "visual.nature.terrain.snow-ice": 9,
+      "visual.nature.terrain.snow-ice": 49,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 42,
+      "visual.nature.water": 39,
       "visual.nature.water.caustics": 1,
-      "visual.nature.water.ocean-sea": 33,
-      "visual.nature.water.river-lake": 8,
-      "visual.organic-character": 88,
-      "visual.organic-character.cell-biological": 67,
+      "visual.nature.water.ocean-sea": 32,
+      "visual.nature.water.river-lake": 6,
+      "visual.organic-character": 83,
+      "visual.organic-character.cell-biological": 61,
       "visual.organic-character.creature-animal": 7,
       "visual.organic-character.human-face": 5,
-      "visual.organic-character.skeleton-motion": 9,
+      "visual.organic-character.skeleton-motion": 10,
       "visual.postprocess-media": 116,
-      "visual.postprocess-media.bloom-glow": 12,
-      "visual.postprocess-media.blur-dof-bokeh": 32,
+      "visual.postprocess-media.bloom-glow": 13,
+      "visual.postprocess-media.blur-dof-bokeh": 31,
       "visual.postprocess-media.color-tonemapping": 7,
       "visual.postprocess-media.crt-vhs-glitch": 4,
-      "visual.postprocess-media.pixel-ascii-lofi": 17,
-      "visual.postprocess-media.watercolor-sketch-stylization": 44,
-      "visual.ui-game-education": 101,
-      "visual.ui-game-education.font-text": 18,
-      "visual.ui-game-education.game": 43,
+      "visual.postprocess-media.pixel-ascii-lofi": 18,
+      "visual.postprocess-media.watercolor-sketch-stylization": 43,
+      "visual.ui-game-education": 94,
+      "visual.ui-game-education.font-text": 17,
+      "visual.ui-game-education.game": 41,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 1,
-      "visual.ui-game-education.tutorial-reference": 33
+      "visual.ui-game-education.tutorial-reference": 29
     }
   },
   "records": [
@@ -2671,8 +2669,8 @@
       "sequence": 29,
       "source_url": "https://www.shadertoy.com/view/WsSBzh",
       "document_path": "curation/deep-generated/shaders/WsSBzh-Selfie_Girl.md",
-      "primary_visual_path": "visual.material-object.wax-skin-sss",
-      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -2726,13 +2724,13 @@
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.wax-skin-sss"
+        "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 50,
         "matched_terms": [
-          "蜡质|皮肤|次表面|skin|wax",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
@@ -3479,7 +3477,7 @@
           "texture": 1
         },
         "preview_capability": "visual-only",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_pbr_courseware"
       }
     },
     {
@@ -3682,8 +3680,8 @@
       "sequence": 39,
       "source_url": "https://www.shadertoy.com/view/Mld3Rn",
       "document_path": "curation/deep-generated/shaders/Mld3Rn-Perspex_Web_Lattice.md",
-      "primary_visual_path": "visual.abstract-pattern.tiling-voronoi",
-      "primary_visual_label_path": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -3716,13 +3714,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.abstract-pattern.tiling-voronoi"
+        "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 50,
         "matched_terms": [
-          "平铺|truchet|voronoi|tiling|tiles|cellular|hex",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
@@ -5992,8 +5990,8 @@
       "sequence": 65,
       "source_url": "https://www.shadertoy.com/view/WlVyRV",
       "document_path": "curation/deep-generated/shaders/WlVyRV-Dry_ice_2.md",
-      "primary_visual_path": "visual.abstract-pattern.tiling-voronoi",
-      "primary_visual_label_path": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.media-input.keyboard",
         "technique.procedural-signal.hash-random",
@@ -6029,13 +6027,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.abstract-pattern.tiling-voronoi"
+        "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 50,
         "matched_terms": [
-          "平铺|truchet|voronoi|tiling|tiles|cellular|hex",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -8466,6 +8464,7 @@
           "raymarching-sdf",
           "lighting-materials",
           "multi-pass-feedback",
+          "space-energy",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -8487,7 +8486,7 @@
           "texture": 2
         },
         "preview_capability": "visual-only",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_raymarching_courseware_cc_by_nc_sa"
       }
     },
     {
@@ -8897,8 +8896,8 @@
       "sequence": 96,
       "source_url": "https://www.shadertoy.com/view/Xl2XRW",
       "document_path": "curation/deep-generated/shaders/Xl2XRW-Where_the_River_Goes.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.nature.terrain.mountain-canyon",
+      "primary_visual_label_path": "主分类/自然与环境/地形/山脉_峡谷",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -8940,13 +8939,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.fluid",
-        "visual.material-object.architecture-city-interior"
+        "visual.nature.terrain.mountain-canyon"
       ],
-      "confidence": 0.95,
+      "confidence": 0.91,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 32,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "体素地形|voxel terrain|程序地形|地形|山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky|terrain",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
@@ -9910,8 +9909,8 @@
       "sequence": 107,
       "source_url": "https://www.shadertoy.com/view/Xls3D2",
       "document_path": "curation/deep-generated/shaders/Xls3D2-Frozen_wasteland.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.heightfield",
@@ -9953,13 +9952,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.temporal-accumulation",
-        "visual.material-object.architecture-city-interior"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 50,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -9984,6 +9983,7 @@
           "lighting-materials",
           "multi-pass-feedback",
           "audio-sound",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -10002,7 +10002,7 @@
           "texture": 1
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_frozen_wasteland_soundscape"
       }
     },
     {
@@ -14050,8 +14050,8 @@
       "sequence": 153,
       "source_url": "https://www.shadertoy.com/view/4tXSzM",
       "document_path": "curation/deep-generated/shaders/4tXSzM-square_wave.md",
-      "primary_visual_path": "visual.nature.water.ocean-sea",
-      "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.postprocess.blur-gaussian-bokeh",
@@ -14069,13 +14069,13 @@
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.runtime.complete-preview",
         "technique.state-simulation.temporal-accumulation",
-        "visual.nature.water.ocean-sea"
+        "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.82,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 50,
         "matched_terms": [
-          "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
           "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
@@ -16792,8 +16792,8 @@
       "sequence": 184,
       "source_url": "https://www.shadertoy.com/view/3ddGzn",
       "document_path": "curation/deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -16841,13 +16841,13 @@
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation",
-        "visual.material-object.architecture-city-interior"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 50,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -17581,11 +17581,11 @@
         "technique.state-simulation.multi-pass",
         "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 50,
         "matched_terms": [
-          "雪地|冰面|冰雪|snow|snowy|ice|icy",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -17915,8 +17915,8 @@
       "sequence": 196,
       "source_url": "https://www.shadertoy.com/view/Mdf3z7",
       "document_path": "curation/deep-generated/shaders/Mdf3z7-Menger_Journey.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.abstract-pattern.fractal",
+      "primary_visual_label_path": "主分类/抽象与图案/分形",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.bloom-glow",
@@ -17940,13 +17940,13 @@
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
-        "visual.material-object.architecture-city-interior"
+        "visual.abstract-pattern.fractal"
       ],
-      "confidence": 0.95,
+      "confidence": 0.74,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 20,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "分形|fractal|mandel|julia|menger|apollonian|kleinian",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -18101,8 +18101,8 @@
       "sequence": 198,
       "source_url": "https://www.shadertoy.com/view/dsGBzW",
       "document_path": "curation/deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.abstract-pattern.geometry-array",
+      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
       "secondary_paths": [
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
@@ -18141,13 +18141,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.material-object.architecture-city-interior"
+        "visual.abstract-pattern.geometry-array"
       ],
-      "confidence": 0.95,
+      "confidence": 0.45,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 0,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "fallback:default-visual",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -18774,8 +18774,8 @@
       "sequence": 205,
       "source_url": "https://www.shadertoy.com/view/4ds3zn",
       "document_path": "curation/deep-generated/shaders/4ds3zn-Apollonian.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.procedural-signal.fractal-folding",
@@ -18796,13 +18796,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
-        "visual.material-object.architecture-city-interior"
+        "visual.material-object.metal-pbr"
       ],
       "confidence": 0.95,
       "evidence": {
         "visual_score": 38,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -23987,8 +23987,8 @@
       "sequence": 265,
       "source_url": "https://www.shadertoy.com/view/wdfGW4",
       "document_path": "curation/deep-generated/shaders/wdfGW4-Descent_3D.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.nature.terrain.mountain-canyon",
+      "primary_visual_label_path": "主分类/自然与环境/地形/山脉_峡谷",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.voxel-grid",
@@ -24015,13 +24015,13 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.material-object.architecture-city-interior"
+        "visual.nature.terrain.mountain-canyon"
       ],
-      "confidence": 0.95,
+      "confidence": 0.91,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 32,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "体素地形|voxel terrain|程序地形|地形|山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky|terrain",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -25741,8 +25741,8 @@
       "sequence": 283,
       "source_url": "https://www.shadertoy.com/view/4sfGzS",
       "document_path": "curation/deep-generated/shaders/4sfGzS-Noise_-_value_-_3D.md",
-      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -25772,13 +25772,13 @@
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.ui-game-education.tutorial-reference"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 46,
+        "visual_score": 50,
         "matched_terms": [
-          "Veach|MIS 教学|Multiple Importance Sampling|multiple importance sampling|PBRT|采样策略|教程|课件|技法图鉴|函数(图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -26345,8 +26345,8 @@
       "sequence": 290,
       "source_url": "https://www.shadertoy.com/view/MscXzn",
       "document_path": "curation/deep-generated/shaders/MscXzn-IcePrimitives.md",
-      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -26388,13 +26388,13 @@
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.ui-game-education.tutorial-reference"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 46,
+        "visual_score": 50,
         "matched_terms": [
-          "Veach|MIS 教学|Multiple Importance Sampling|multiple importance sampling|PBRT|采样策略|教程|课件|技法图鉴|函数(图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -27004,8 +27004,8 @@
       "sequence": 298,
       "source_url": "https://www.shadertoy.com/view/Xsd3zf",
       "document_path": "curation/deep-generated/shaders/Xsd3zf-Miracle_Snowflakes.md",
-      "primary_visual_path": "visual.nature.water.river-lake",
-      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.sound-pass",
@@ -27038,13 +27038,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
-        "visual.nature.water.river-lake"
+        "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.85,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 28,
+        "visual_score": 50,
         "matched_terms": [
-          "河流|湖泊|湖水|river|lake|stream",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -37573,8 +37573,8 @@
       "sequence": 422,
       "source_url": "https://www.shadertoy.com/view/wljSz1",
       "document_path": "curation/deep-generated/shaders/wljSz1-Subsurface_lattice.md",
-      "primary_visual_path": "visual.material-object.metal-pbr",
-      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -37619,13 +37619,13 @@
         "technique.runtime.external-media",
         "technique.runtime.preview-issue",
         "technique.runtime.volume-resource",
-        "visual.material-object.metal-pbr"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 50,
         "matched_terms": [
-          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
@@ -39297,11 +39297,11 @@
         "technique.runtime.complete-preview",
         "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 50,
         "matched_terms": [
-          "雪地|冰面|冰雪|snow|snowy|ice|icy",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "antialias|AA|FXAA|抗锯齿",
@@ -39708,8 +39708,8 @@
       "sequence": 447,
       "source_url": "https://www.shadertoy.com/view/4dKXDG",
       "document_path": "curation/deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md",
-      "primary_visual_path": "visual.ui-game-education.game",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/小游戏",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
@@ -39760,13 +39760,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.ui-game-education.game"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
         "visual_score": 50,
         "matched_terms": [
-          "Quake|第一人称|FPS|HUD|gameplay|小游戏|游戏|game|pacman|battle|chess|pong",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
@@ -39830,8 +39830,8 @@
       "sequence": 448,
       "source_url": "https://www.shadertoy.com/view/MtBGRD",
       "document_path": "curation/deep-generated/shaders/MtBGRD-Spherical_voronoi.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
@@ -39864,13 +39864,13 @@
         "technique.procedural-signal.voronoi-cellular",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
-        "visual.organic-character.cell-biological"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 50,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "input:keyboard",
           "keyboard|键盘",
           "domain warp|warping|warp|域扭曲",
@@ -41111,8 +41111,8 @@
       "sequence": 462,
       "source_url": "https://www.shadertoy.com/view/XsKGRW",
       "document_path": "curation/deep-generated/shaders/XsKGRW-Full_Scene_Radial_Blur.md",
-      "primary_visual_path": "visual.postprocess-media.blur-dof-bokeh",
-      "primary_visual_label_path": "主分类/图像后处理/模糊_景深_散景",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -41145,13 +41145,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.multi-pass",
-        "visual.postprocess-media.blur-dof-bokeh"
+        "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 50,
         "matched_terms": [
-          "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -42558,8 +42558,8 @@
       "sequence": 478,
       "source_url": "https://www.shadertoy.com/view/MdfBzl",
       "document_path": "curation/deep-generated/shaders/MdfBzl-ice_and_fire.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.postprocess.antialiasing",
         "technique.procedural-signal.hash-random",
@@ -42583,13 +42583,13 @@
         "technique.procedural-signal.voronoi-cellular",
         "technique.runtime.complete-preview",
         "technique.state-simulation.fluid",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 50,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
           "hash|random|rand (|随机",
@@ -43415,8 +43415,8 @@
       "sequence": 489,
       "source_url": "https://www.shadertoy.com/view/MsXyzN",
       "document_path": "curation/deep-generated/shaders/MsXyzN-Frozen_Lake.md",
-      "primary_visual_path": "visual.nature.water.river-lake",
-      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.media-input.texture-sampling",
         "technique.postprocess.tonemapping",
@@ -43449,13 +43449,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.nature.water.river-lake"
+        "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.85,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 28,
+        "visual_score": 50,
         "matched_terms": [
-          "河流|湖泊|湖水|river|lake|stream",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "fbm|多层噪声|octave",
@@ -44373,8 +44373,8 @@
       "sequence": 500,
       "source_url": "https://www.shadertoy.com/view/MdXGW2",
       "document_path": "curation/deep-generated/shaders/MdXGW2-Venice.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.heightfield",
@@ -44413,13 +44413,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.material-object.architecture-city-interior"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 50,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
@@ -44944,8 +44944,8 @@
       "sequence": 507,
       "source_url": "https://www.shadertoy.com/view/Ms2SDc",
       "document_path": "curation/deep-generated/shaders/Ms2SDc-Structures.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.rendering-material.normal-shadow-ao",
@@ -44960,13 +44960,13 @@
         "technique.geometry.sdf-raymarching",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
-        "visual.material-object.architecture-city-interior"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 50,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
@@ -46002,8 +46002,8 @@
       "sequence": 519,
       "source_url": "https://www.shadertoy.com/view/llGGzh",
       "document_path": "curation/deep-generated/shaders/llGGzh-Maze_Lattice.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.tonemapping",
@@ -46030,13 +46030,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
-        "visual.material-object.architecture-city-interior"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 50,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -47468,8 +47468,8 @@
       "sequence": 537,
       "source_url": "https://www.shadertoy.com/view/MtdSWS",
       "document_path": "curation/deep-generated/shaders/MtdSWS-Industrial_Complex.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -47499,13 +47499,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.material-object.architecture-city-interior"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 50,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -53405,8 +53405,8 @@
       "sequence": 608,
       "source_url": "https://www.shadertoy.com/view/XsfBRH",
       "document_path": "curation/deep-generated/shaders/XsfBRH-sphere_intersect_pub.md",
-      "primary_visual_path": "visual.abstract-pattern.fractal",
-      "primary_visual_label_path": "主分类/抽象与图案/分形",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -53451,13 +53451,13 @@
         "technique.runtime.external-media",
         "technique.state-simulation.fluid",
         "technique.state-simulation.particles",
-        "visual.abstract-pattern.fractal"
+        "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 50,
         "matched_terms": [
-          "分形|fractal|mandel|julia|menger|apollonian|kleinian",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -55144,8 +55144,8 @@
       "sequence": 626,
       "source_url": "https://www.shadertoy.com/view/Mds3z2",
       "document_path": "curation/deep-generated/shaders/Mds3z2-Bridge.md",
-      "primary_visual_path": "visual.nature.terrain.mountain-canyon",
-      "primary_visual_label_path": "主分类/自然与环境/地形/山脉_峡谷",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -55178,13 +55178,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.nature.terrain.mountain-canyon"
+        "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 50,
         "matched_terms": [
-          "体素地形|voxel terrain|程序地形|地形|山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky|terrain",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
@@ -55678,8 +55678,8 @@
       "sequence": 632,
       "source_url": "https://www.shadertoy.com/view/4scGWj",
       "document_path": "curation/deep-generated/shaders/4scGWj-Electro.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
+      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -55706,13 +55706,13 @@
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
         "technique.state-simulation.particles",
-        "visual.material-object.architecture-city-interior"
+        "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 36,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
           "bloom|glow|辉光|光晕",
           "topic:postprocessing",
           "fbm|多层噪声|octave",
@@ -56943,8 +56943,8 @@
       "sequence": 647,
       "source_url": "https://www.shadertoy.com/view/MlBSDW",
       "document_path": "curation/deep-generated/shaders/MlBSDW-Entangled_Vines.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.sunset",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/日出日落",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -56971,13 +56971,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.nature.sky-atmosphere.sunset"
+        "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 50,
         "matched_terms": [
-          "日出|日落|夕阳|sunset|sunrise|dawn|dusk",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "topic:volumetric-clouds",
@@ -59617,8 +59617,8 @@
       "sequence": 677,
       "source_url": "https://www.shadertoy.com/view/4ssBWS",
       "document_path": "curation/deep-generated/shaders/4ssBWS-tripney_spears.md",
-      "primary_visual_path": "visual.material-object.metal-pbr",
-      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -59666,13 +59666,13 @@
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.metal-pbr"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 50,
         "matched_terms": [
-          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -59731,8 +59731,8 @@
       "sequence": 678,
       "source_url": "https://www.shadertoy.com/view/ldl3zN",
       "document_path": "curation/deep-generated/shaders/ldl3zN-Piano.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.abstract-pattern.geometry-array",
+      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -59768,13 +59768,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.material-object.architecture-city-interior"
+        "visual.abstract-pattern.geometry-array"
       ],
-      "confidence": 0.95,
+      "confidence": 0.45,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 0,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "fallback:default-visual",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "topic:path-tracing",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -61485,8 +61485,8 @@
       "sequence": 696,
       "source_url": "https://www.shadertoy.com/view/XssczX",
       "document_path": "curation/deep-generated/shaders/XssczX-Moebius_Ants.md",
-      "primary_visual_path": "visual.postprocess-media.watercolor-sketch-stylization",
-      "primary_visual_label_path": "主分类/图像后处理/水彩_素描_风格化",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -61528,13 +61528,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.postprocess-media.watercolor-sketch-stylization"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 46,
+        "visual_score": 50,
         "matched_terms": [
-          "视频输入后处理|手绘|素描|线稿|方格纸|铅笔|炭笔|水彩|风格化|watercolor|sketch|stylization|paint|ink|drawing|drawings",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "antialias|AA|FXAA|抗锯齿",
           "topic:postprocessing",
           "topic:volumetric-clouds",
@@ -61925,8 +61925,8 @@
       "sequence": 700,
       "source_url": "https://www.shadertoy.com/view/ssycDR",
       "document_path": "curation/deep-generated/shaders/ssycDR-Pseudo_Realtime_Path_Tracing.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.abstract-pattern.tiling-voronoi",
+      "primary_visual_label_path": "主分类/抽象与图案/平铺_Truchet_Voronoi",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -61974,13 +61974,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.material-object.architecture-city-interior"
+        "visual.abstract-pattern.tiling-voronoi"
       ],
-      "confidence": 0.95,
+      "confidence": 0.71,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 18,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "平铺|truchet|voronoi|tiling|tiles|cellular|hex",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:texture",
@@ -64788,8 +64788,8 @@
       "sequence": 731,
       "source_url": "https://www.shadertoy.com/view/4l23Rh",
       "document_path": "curation/deep-generated/shaders/4l23Rh-Elevated_coast.md",
-      "primary_visual_path": "visual.nature.terrain.mountain-canyon",
-      "primary_visual_label_path": "主分类/自然与环境/地形/山脉_峡谷",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -64819,13 +64819,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
-        "visual.nature.terrain.mountain-canyon"
+        "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 50,
         "matched_terms": [
-          "体素地形|voxel terrain|程序地形|地形|山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky|terrain",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
@@ -65119,8 +65119,8 @@
       "sequence": 735,
       "source_url": "https://www.shadertoy.com/view/XlSSzV",
       "document_path": "curation/deep-generated/shaders/XlSSzV-Another_Cloudy_Tunnel_2.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -65153,13 +65153,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 50,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
@@ -65208,8 +65208,8 @@
       "sequence": 736,
       "source_url": "https://www.shadertoy.com/view/Mdt3Df",
       "document_path": "curation/deep-generated/shaders/Mdt3Df-Snow_as_shown_in_sweden_.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.hash-random",
@@ -65227,13 +65227,13 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
-        "visual.organic-character.cell-biological"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 50,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "noise|simplex|perlin|value noise|噪声",
@@ -65687,8 +65687,8 @@
       "sequence": 742,
       "source_url": "https://www.shadertoy.com/view/WdtXzs",
       "document_path": "curation/deep-generated/shaders/WdtXzs-Lava_blaster.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
@@ -65736,13 +65736,13 @@
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 50,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -66722,11 +66722,11 @@
         "technique.runtime.complete-preview",
         "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 50,
         "matched_terms": [
-          "雪地|冰面|冰雪|snow|snowy|ice|icy",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "topic:volumetric-clouds",
@@ -67011,11 +67011,11 @@
         "technique.state-simulation.particles",
         "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 50,
         "matched_terms": [
-          "雪地|冰面|冰雪|snow|snowy|ice|icy",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "particle|particles|粒子",
           "topic:simulation-fluid",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -67095,11 +67095,11 @@
         "technique.runtime.external-media",
         "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 50,
         "matched_terms": [
-          "雪地|冰面|冰雪|snow|snowy|ice|icy",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -69629,8 +69629,8 @@
       "sequence": 783,
       "source_url": "https://www.shadertoy.com/view/Mt33W2",
       "document_path": "curation/deep-generated/shaders/Mt33W2-GCLH_Commented_.md",
-      "primary_visual_path": "visual.abstract-pattern.tiling-voronoi",
-      "primary_visual_label_path": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -69660,13 +69660,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.abstract-pattern.tiling-voronoi"
+        "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 50,
         "matched_terms": [
-          "平铺|truchet|voronoi|tiling|tiles|cellular|hex",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "cubemap|环境贴图",
           "input:cubemap",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -70285,11 +70285,11 @@
         "technique.runtime.complete-preview",
         "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 50,
         "matched_terms": [
-          "雪地|冰面|冰雪|snow|snowy|ice|icy",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "segment|bezier|curve|line distance|线段距离|曲线",
@@ -70698,8 +70698,8 @@
       "sequence": 795,
       "source_url": "https://www.shadertoy.com/view/4lX3RB",
       "document_path": "curation/deep-generated/shaders/4lX3RB-kali-traps_d.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.chromatic-rgb-shift",
@@ -70726,13 +70726,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.organic-character.cell-biological"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 50,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -70813,11 +70813,11 @@
         "technique.runtime.keyboard-mouse",
         "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 50,
         "matched_terms": [
-          "雪地|冰面|冰雪|snow|snowy|ice|icy",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
@@ -71364,8 +71364,8 @@
       "sequence": 804,
       "source_url": "https://www.shadertoy.com/view/WtGXDD",
       "document_path": "curation/deep-generated/shaders/WtGXDD-RayMarching_starting_point.md",
-      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
@@ -71395,13 +71395,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.ui-game-education.tutorial-reference"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 46,
+        "visual_score": 50,
         "matched_terms": [
-          "Veach|MIS 教学|Multiple Importance Sampling|multiple importance sampling|PBRT|采样策略|教程|课件|技法图鉴|函数(图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -71444,8 +71444,8 @@
       "sequence": 805,
       "source_url": "https://www.shadertoy.com/view/tlX3zs",
       "document_path": "curation/deep-generated/shaders/tlX3zs-Lattice_Reaction.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -71490,13 +71490,13 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.reaction-diffusion",
-        "visual.organic-character.cell-biological"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 50,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -73191,8 +73191,8 @@
       "sequence": 824,
       "source_url": "https://www.shadertoy.com/view/3dXGWB",
       "document_path": "curation/deep-generated/shaders/3dXGWB-Stop_Motion_Fox.md",
-      "primary_visual_path": "visual.ui-game-education.game",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/小游戏",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.heightfield",
@@ -73240,13 +73240,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.multi-pass",
-        "visual.ui-game-education.game"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
         "visual_score": 50,
         "matched_terms": [
-          "Quake|第一人称|FPS|HUD|gameplay|小游戏|游戏|game|pacman|battle|chess|pong",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -73723,8 +73723,8 @@
       "sequence": 830,
       "source_url": "https://www.shadertoy.com/view/W3fBR7",
       "document_path": "curation/deep-generated/shaders/W3fBR7-Wonderland.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -73760,13 +73760,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
-        "visual.material-object.architecture-city-interior"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 50,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -75698,8 +75698,8 @@
       "sequence": 852,
       "source_url": "https://www.shadertoy.com/view/XlsyWB",
       "document_path": "curation/deep-generated/shaders/XlsyWB-Glow_City.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.postprocess-media.bloom-glow",
+      "primary_visual_label_path": "主分类/图像后处理/Bloom_Glow",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -75729,13 +75729,12 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.material-object.architecture-city-interior"
+        "visual.postprocess-media.bloom-glow"
       ],
-      "confidence": 0.95,
+      "confidence": 0.71,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 18,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "bloom|glow|辉光|光晕",
           "topic:postprocessing",
           "topic:volumetric-clouds",
@@ -76168,8 +76167,8 @@
       "sequence": 857,
       "source_url": "https://www.shadertoy.com/view/MdySzc",
       "document_path": "curation/deep-generated/shaders/MdySzc-Server_Room.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.organic-character.skeleton-motion",
+      "primary_visual_label_path": "主分类/生物与角色/骨骼_动作_程序角色",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -76205,13 +76204,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.material-object.architecture-city-interior"
+        "visual.organic-character.skeleton-motion"
       ],
-      "confidence": 0.95,
+      "confidence": 0.88,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 30,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "骨骼|动作|舞蹈|mocap|skeleton|bone|animation|humanimation|dance",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -77485,8 +77484,8 @@
       "sequence": 871,
       "source_url": "https://www.shadertoy.com/view/WsXcWn",
       "document_path": "curation/deep-generated/shaders/WsXcWn-Non-Euclidean_world.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
+      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
@@ -77525,13 +77524,13 @@
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.architecture-city-interior"
+        "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 36,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -78769,8 +78768,8 @@
       "sequence": 885,
       "source_url": "https://www.shadertoy.com/view/Msf3WH",
       "document_path": "curation/deep-generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.postprocess.antialiasing",
         "technique.procedural-signal.fbm",
@@ -78797,13 +78796,13 @@
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
-        "visual.organic-character.cell-biological"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 50,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -80796,8 +80795,8 @@
       "sequence": 908,
       "source_url": "https://www.shadertoy.com/view/4lX3Rj",
       "document_path": "curation/deep-generated/shaders/4lX3Rj-Ancient_Temple.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.abstract-pattern.fractal",
+      "primary_visual_label_path": "主分类/抽象与图案/分形",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -80830,13 +80829,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.material-object.architecture-city-interior"
+        "visual.abstract-pattern.fractal"
       ],
-      "confidence": 0.95,
+      "confidence": 0.74,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 20,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "分形|fractal|mandel|julia|menger|apollonian|kleinian",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "bloom|glow|辉光|光晕",
@@ -83382,11 +83381,11 @@
         "technique.runtime.keyboard-mouse",
         "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 50,
         "matched_terms": [
-          "雪地|冰面|冰雪|snow|snowy|ice|icy",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -83994,8 +83993,8 @@
       "sequence": 941,
       "source_url": "https://www.shadertoy.com/view/ttcyRS",
       "document_path": "curation/deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.postprocess.chromatic-rgb-shift",
         "technique.postprocess.tonemapping",
@@ -84010,13 +84009,13 @@
         "technique.postprocess.chromatic-rgb-shift",
         "technique.postprocess.tonemapping",
         "technique.runtime.complete-preview",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 50,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "RGB shift|chromatic|色散|色差",
           "topic:postprocessing",
           "tonemap|tonemap|ACES|gamma|色调映射"
@@ -84052,8 +84051,8 @@
       "sequence": 942,
       "source_url": "https://www.shadertoy.com/view/stVfWc",
       "document_path": "curation/deep-generated/shaders/stVfWc-Reservoir_sampling.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.postprocess-media.pixel-ascii-lofi",
+      "primary_visual_label_path": "主分类/图像后处理/像素_ASCII_低保真",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -84092,13 +84091,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.material-object.architecture-city-interior"
+        "visual.postprocess-media.pixel-ascii-lofi"
       ],
-      "confidence": 0.95,
+      "confidence": 0.71,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 18,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "像素|ASCII|低保真|pixel|ascii|lofi|8bit|8-bit",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -86479,11 +86478,11 @@
         "technique.state-simulation.fluid",
         "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 50,
         "matched_terms": [
-          "雪地|冰面|冰雪|snow|snowy|ice|icy",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -86520,8 +86519,8 @@
       "sequence": 968,
       "source_url": "https://www.shadertoy.com/view/4cjBDc",
       "document_path": "curation/deep-generated/shaders/4cjBDc-Basic_Color_Picker.md",
-      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -86563,13 +86562,13 @@
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.ui-game-education.tutorial-reference"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 46,
+        "visual_score": 50,
         "matched_terms": [
-          "Veach|MIS 教学|Multiple Importance Sampling|multiple importance sampling|PBRT|采样策略|教程|课件|技法图鉴|函数(图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -88176,8 +88175,8 @@
       "sequence": 986,
       "source_url": "https://www.shadertoy.com/view/4sf3RN",
       "document_path": "curation/deep-generated/shaders/4sf3RN-Numbers.md",
-      "primary_visual_path": "visual.ui-game-education.font-text",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/字体_文字",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -88207,13 +88206,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.ui-game-education.font-text"
+        "visual.nature.terrain.snow-ice"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 50,
         "matched_terms": [
-          "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -88413,8 +88412,8 @@
       "sequence": 989,
       "source_url": "https://www.shadertoy.com/view/4tsGzf",
       "document_path": "curation/deep-generated/shaders/4tsGzf-Texture_Repetition_I.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.hash-random",
@@ -88438,13 +88437,13 @@
         "technique.procedural-signal.voronoi-cellular",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.organic-character.cell-biological"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 50,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "hash|random|rand (|随机",
@@ -88575,8 +88574,8 @@
       "sequence": 991,
       "source_url": "https://www.shadertoy.com/view/4ddSDS",
       "document_path": "curation/deep-generated/shaders/4ddSDS-Fur_Space_3.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.nature.terrain.snow-ice",
+      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -88594,13 +88593,13 @@
         "technique.geometry.sdf-raymarching",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.nature.terrain.snow-ice"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 50,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice|icy",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",

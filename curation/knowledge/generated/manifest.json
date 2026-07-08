@@ -63,7 +63,7 @@
       "reviewed_code_preview_limited": 2,
       "reviewed_code_preview_limited_radiance_cascades_cubemap": 1,
       "reviewed_code_preview_limited_water_elemental": 1,
-      "reviewed_visual_and_code": 522,
+      "reviewed_visual_and_code": 519,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
       "reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep": 1,
@@ -181,6 +181,7 @@
       "reviewed_visual_and_code_fractal_rope_fold_cubemap_reflection_deep": 1,
       "reviewed_visual_and_code_fractal_temple_corridor_deep": 1,
       "reviewed_visual_and_code_free": 1,
+      "reviewed_visual_and_code_frozen_wasteland_soundscape": 1,
       "reviewed_visual_and_code_galactic_backbone_kaliset": 1,
       "reviewed_visual_and_code_gameboy_fft_screen_deep": 1,
       "reviewed_visual_and_code_generative_line_feedback": 1,
@@ -277,6 +278,7 @@
       "reviewed_visual_and_code_path_tracing_accumulation": 1,
       "reviewed_visual_and_code_path_tracing_visual_only": 1,
       "reviewed_visual_and_code_pathtraced_intro_sound": 1,
+      "reviewed_visual_and_code_pbr_courseware": 1,
       "reviewed_visual_and_code_pc4k_timeline_madtracing_deep": 1,
       "reviewed_visual_and_code_periodic_boolean_tube_tunnel_deep": 1,
       "reviewed_visual_and_code_perspective_font_atlas_code_wall_deep": 1,
@@ -308,6 +310,7 @@
       "reviewed_visual_and_code_raymarch_template_mit": 1,
       "reviewed_visual_and_code_raymarch_texture_displacement_deep": 1,
       "reviewed_visual_and_code_raymarch_vehicle": 1,
+      "reviewed_visual_and_code_raymarching_courseware_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_raymarching_tutorial_part2": 1,
       "reviewed_visual_and_code_raytracer_ik": 1,
       "reviewed_visual_and_code_reentry_volume_cc_by_nc_sa": 1,
@@ -444,7 +447,7 @@
       },
       {
         "id": "cc_by_nc_sa",
-        "count": 58
+        "count": 59
       },
       {
         "id": "restricted_source",
@@ -515,7 +518,7 @@
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 346
+        "count": 347
       },
       {
         "id": "audio-sound",
@@ -525,7 +528,7 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 391
+        "count": 392
       },
       {
         "id": "texture-media",
