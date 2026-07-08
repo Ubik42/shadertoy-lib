@@ -73,7 +73,7 @@
 | 技术实现/运行能力/依赖外部媒体 | 17 |
 | 技术实现/渲染与材质/法线_阴影_AO | 16 |
 | 技术实现/程序信号/分形_空间折叠 | 14 |
-| 技术实现/后处理/Bloom_Glow | 13 |
+| 技术实现/后处理/Bloom_Glow | 14 |
 | 技术实现/状态与模拟/反馈 Buffer | 13 |
 | 技术实现/程序信号/Hash_随机 | 12 |
 | 技术实现/后处理/色调映射 | 10 |
@@ -188,7 +188,7 @@
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：5 / 参考，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc0）
-- 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、高度场追踪、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、视频输入
+- 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、高度场追踪、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、Bloom_Glow
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 2，musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -302,7 +302,7 @@ Primitive Portrait 是一个用少量多面体和路径追踪阴影生成肖像�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：5 / 参考，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制、星空、星云、行星与宇宙尺度、SDF_Raymarching、音乐 FFT、视频输入、分形_空间折叠、Value_Perlin_Simplex 噪声
+- 技术标签：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制、星空、星云、行星与宇宙尺度、SDF_Raymarching、音乐 FFT、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -340,7 +340,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：5 / 参考，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、PBR、BRDF、粗糙度与金属度、解析几何求交、SDF_Raymarching、音乐 FFT、视频输入、Bloom_Glow
+- 技术标签：音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、PBR、BRDF、粗糙度与金属度、解析几何求交、SDF_Raymarching、音乐 FFT、Bloom_Glow、色调映射
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -567,7 +567,7 @@ livecoding shader 往往用少数短函数承担多种形态，读时要按距�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：4 / 案例，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、视频输入、Bloom_Glow、CRT_Glitch_扫描线
+- 技术标签：空间重复、镜像、折叠与分形距离估计、云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、Bloom_Glow、CRT_Glitch_扫描线、分形_空间折叠
 - Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**

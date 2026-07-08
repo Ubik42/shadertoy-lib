@@ -1257,7 +1257,7 @@ SDF 抗锯齿可从“像素覆盖范围”入手，而不是只靠超采样。�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_code_preview_limited）
-- 技术标签：大型场景组织、材质 ID、模块化与镜头、反射、折射、Fresnel 与玻璃/水/晶体、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、视频输入、色调映射、法线_阴影_AO
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、反射、折射、Fresnel 与玻璃/水/晶体、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、色调映射、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass common 1，image 1；input cubemap 1；预览 完整可预览
 
 **为什么读它**
@@ -1295,7 +1295,7 @@ Common 收集基础 SDF：smooth min/max、sphere、ellipsoid、rounded box、ca
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue）
-- 技术标签：大型场景组织、材质 ID、模块化与镜头、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、鼠标、纹理采样、视频输入、Blur_Gaussian_Bokeh
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、鼠标、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 4，texture 2；预览 完整可预览
 
 **为什么读它**
@@ -1821,7 +1821,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：水体与海面、大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、SDF_Raymarching、鼠标、音乐 FFT、Sound Pass 合成声音、视频输入
+- 技术标签：水体与海面、大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、SDF_Raymarching、鼠标、音乐 FFT、Sound Pass 合成声音、Bloom_Glow
 - Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -1972,7 +1972,7 @@ Image pass 用 SDF 拼出完整场景。Map 中组合了球体、圆柱、线段
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 进阶，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_code_preview_failed）
-- 技术标签：半透明、次表面散射与有机材质、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、视频输入、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 技术标签：半透明、次表面散射与有机材质、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、次表面散射
 - Pass/Input：pass common 1，image 1；input texture 1，volume 1；预览 完整可预览
 
 **为什么读它**
@@ -2010,7 +2010,7 @@ Spherical Fibonacci 点适合在球面上均匀放置触须、刺、毛发或采
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：风格化插画、海报、笔触与非真实感渲染、法线、阴影、AO 与基础光照、SDF_Raymarching、视频输入、法线_阴影_AO、反射_折射_Fresnel、可完整预览
+- 技术标签：风格化插画、海报、笔触与非真实感渲染、法线、阴影、AO 与基础光照、SDF_Raymarching、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2311,7 +2311,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：半透明、次表面散射与有机材质、坐标系统、时间驱动与调色、SDF_Raymarching、视频输入、Hash_随机、法线_阴影_AO、反射_折射_Fresnel、次表面散射
+- 技术标签：半透明、次表面散射与有机材质、坐标系统、时间驱动与调色、SDF_Raymarching、Hash_随机、法线_阴影_AO、反射_折射_Fresnel、次表面散射、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2463,7 +2463,7 @@ opRep 重复空间适合制作无限通道、柱廊和科幻走廊。；命中 i
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_code_preview_failed_cc0）
-- 技术标签：Hash、随机、噪声与 fBM、PBR、BRDF、粗糙度与金属度、曲线_线段距离、SDF_Raymarching、纹理采样、视频输入、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：Hash、随机、噪声与 fBM、PBR、BRDF、粗糙度与金属度、曲线_线段距离、SDF_Raymarching、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1，volume 1；预览 完整可预览
 
 **为什么读它**

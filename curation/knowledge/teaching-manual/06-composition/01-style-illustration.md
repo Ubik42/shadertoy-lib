@@ -951,7 +951,7 @@ distScene(vec3 pos, out float colorVariation) 是整幅画的核心。它返回�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：4 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、纹理采样、视频输入、色散_RGB Shift
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、纹理采样、色散_RGB Shift、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 2，image 1；input buffer 2，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1366,7 +1366,7 @@ Voronoi line 不只适合噪声，也适合彩色玻璃、马赛克和地图分�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、视频输入、Bloom_Glow、色调映射
+- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Bloom_Glow、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1442,7 +1442,7 @@ Brush Experiment 2 是一个 2D 程序笔刷实验。它把任意线段旋转到
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、SDF_Raymarching、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声
+- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -1480,7 +1480,7 @@ Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：2 / 案例，优先级 85
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_reflective_ink_silver_cage_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、视频输入、分形_空间折叠、法线_阴影_AO、PBR_BRDF
+- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、分形_空间折叠、法线_阴影_AO、PBR_BRDF、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

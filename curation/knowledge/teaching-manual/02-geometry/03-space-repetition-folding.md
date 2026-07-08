@@ -327,7 +327,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、SDF_Raymarching、视频输入、色调映射、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、SDF_Raymarching、色调映射、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -1427,7 +1427,7 @@ abs() 镜像 + 旋转 + 重复放置 box 是快速生成对称分形物体的基
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_digital_tunnel_cc_by_3）
-- 技术标签：火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh、Domain Warping、Hash_随机
+- 技术标签：火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、Domain Warping、Hash_随机、可完整预览
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1997,7 +1997,7 @@ Image pass 是 Mandelbox/boxplorer 风格的分形距离估计。Map 对四维�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 进阶，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、视频输入、抗锯齿、色调映射
+- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、抗锯齿、色调映射、分形_空间折叠
 - Pass/Input：pass buffer 1，image 1；input buffer 1；预览 完整可预览
 
 **为什么读它**
@@ -2676,7 +2676,7 @@ orbit trap 不只可用于贴图式调色，也可以记录首次命中迭代数
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：星空、星云、行星与宇宙尺度、性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制、视频输入、Blur_Gaussian_Bokeh、Domain Warping、分形_空间折叠、体积渲染
+- 技术标签：星空、星云、行星与宇宙尺度、性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制、Blur_Gaussian_Bokeh、Domain Warping、分形_空间折叠、体积渲染、可完整预览
 - Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**

@@ -5,267 +5,35 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 235,
+    "queued_count": 231,
     "p0": 0,
     "p1": 0,
-    "p2": 235,
+    "p2": 231,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 51,
-    "needs_quality_audit": 226
+    "quality_audited": 55,
+    "needs_quality_audit": 222
   },
   "counts_by_category": {
     "top-200-audit": 175,
-    "complex-technique": 147,
-    "multi-pass-feedback": 91,
+    "complex-technique": 143,
+    "multi-pass-feedback": 87,
     "media-runtime-audit": 40,
-    "preview-capability-gap": 37,
-    "interaction-audit": 34,
+    "preview-capability-gap": 33,
     "preview-or-render-issue": 31,
+    "interaction-audit": 30,
     "rights-risk-review": 6
   },
   "counts_by_priority": {
     "P0": 0,
     "P1": 0,
-    "P2": 235
+    "P2": 231
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 226,
+    "needs-quality-audit": 222,
     "quality-audited": 9
   },
   "queue": [
-    {
-      "id": "7tjSDh",
-      "name": "Bidirectional Laser Tracer",
-      "zh_subtitle": "带相机控制的双向激光路径追踪 shader",
-      "author": "michael0884",
-      "likes": 231,
-      "sequence": 269,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs technique audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/7tjSDh",
-      "document_path": "curation/deep-generated/shaders/7tjSDh-Bidirectional_Laser_Tracer.md",
-      "local_folder": "assets/love-top-1000/000231-7tjSDh-Bidirectional_Laser_Tracer",
-      "render_sample": "artifacts/render-samples/7tjSDh-Bidirectional_Laser_Tracer.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "cubemap": 1,
-        "keyboard": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "4s3cRr",
-      "name": "Spectral Path Tracer Test",
-      "zh_subtitle": "Shadertoy 上的光谱路径追踪实验",
-      "author": "P_Malin",
-      "likes": 165,
-      "sequence": 515,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs technique audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4s3cRr",
-      "document_path": "curation/deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md",
-      "local_folder": "assets/love-top-1000/000165-4s3cRr-Spectral_Path_Tracer_Test",
-      "render_sample": "artifacts/render-samples/4s3cRr-Spectral_Path_Tracer_Test.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "cubemap": 1,
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "wXcfWn",
-      "name": "Advanced Terrain Erosion Filter",
-      "zh_subtitle": "程序化水体或海面效果",
-      "author": "runevision",
-      "likes": 144,
-      "sequence": 687,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs technique audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wXcfWn",
-      "document_path": "curation/deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md",
-      "local_folder": "assets/love-top-1000/000144-wXcfWn-Advanced_Terrain_Erosion_Filter",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "lsV3zV",
-      "name": "Veach 1997 Fig 9.4",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "mplanck",
-      "likes": 141,
-      "sequence": 714,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs technique audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsV3zV",
-      "document_path": "curation/deep-generated/shaders/lsV3zV-Veach_1997_Fig_9.4.md",
-      "local_folder": "assets/love-top-1000/000141-lsV3zV-Veach_1997_Fig_9.4",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "interaction-game-ui"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "XdG3Wc",
       "name": "pixelScreen",

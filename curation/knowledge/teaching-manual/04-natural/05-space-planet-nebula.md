@@ -68,16 +68,16 @@
 |---|---:|
 | 技术实现/渲染与材质/体积渲染 | 34 |
 | 技术实现/几何生成/SDF_Raymarching | 33 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 31 |
 | 技术实现/运行能力/可完整预览 | 31 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 30 |
 | 技术实现/运行能力/依赖外部媒体 | 27 |
 | 技术实现/音视频与输入/纹理采样 | 22 |
 | 技术实现/后处理/Bloom_Glow | 20 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 19 |
 | 技术实现/程序信号/fBM_多层噪声 | 17 |
 | 技术实现/程序信号/Hash_随机 | 17 |
-| 技术实现/渲染与材质/法线_阴影_AO | 13 |
 | 技术实现/状态与模拟/多 Pass 管线 | 13 |
+| 技术实现/后处理/色调映射 | 12 |
 
 ## 技术簇与合并阅读
 
@@ -189,7 +189,7 @@
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：5 / 封顶，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、Bloom_Glow、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，image 1；input buffer 10，keyboard 2；预览 视觉可预览
 
 **为什么读它**
@@ -227,7 +227,7 @@ Buffer A 是核心，接近 1800 行。它声明自己是 Kerr-Newman 时空实�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：5 / 参考，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_orbital_atmosphere_camera_paths）
-- 技术标签：云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、键盘、鼠标、纹理采样、视频输入、分形_空间折叠
+- 技术标签：云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、曲线_线段距离、键盘、鼠标、纹理采样
 - Pass/Input：pass image 1；input keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
@@ -493,7 +493,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、Bloom_Glow、fBM_多层噪声、Hash_随机
+- 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、SDF_Raymarching、Cubemap、Bloom_Glow、fBM_多层噪声
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，cubemap 1；预览 完整可预览
 
 **为什么读它**
@@ -569,7 +569,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、曲线_线段距离、SDF_Raymarching、键盘、纹理采样、视频输入
+- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、曲线_线段距离、SDF_Raymarching、键盘、纹理采样、色调映射
 - Pass/Input：pass image 1；input keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
@@ -907,7 +907,7 @@ Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_stylized_space_orb）
-- 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、纹理采样、抗锯齿、Bloom_Glow
+- 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪、SDF_Raymarching、鼠标、纹理采样、抗锯齿
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1020,7 +1020,7 @@ Aurora Explorer [re] 是一个交互式体积分形探索 shader。Buffer A 保�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、性能、压缩表达、Code Golf 与 Demoscene 技巧、音乐 FFT、Sound Pass 合成声音、视频输入、Bloom_Glow、CRT_Glitch_扫描线、fBM_多层噪声
+- 技术标签：Hash、随机、噪声与 fBM、性能、压缩表达、Code Golf 与 Demoscene 技巧、音乐 FFT、Sound Pass 合成声音、Bloom_Glow、CRT_Glitch_扫描线、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -1171,7 +1171,7 @@ Aurora Explorer [re] 是一个交互式体积分形探索 shader。Buffer A 保�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、曲线_线段距离、SDF_Raymarching、键盘、纹理采样、视频输入
+- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、曲线_线段距离、SDF_Raymarching、键盘、纹理采样、色调映射
 - Pass/Input：pass image 1；input texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -1285,7 +1285,7 @@ galaxy spirals: ellipmod +Perlin 是一个程序化水体或海面效果。代�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：相机射线与解析几何求交、SDF 基元、布尔组合与 Raymarching、解析几何求交、SDF_Raymarching、Cubemap、Sound Pass 合成声音、纹理采样、视频输入
+- 技术标签：相机射线与解析几何求交、SDF 基元、布尔组合与 Raymarching、解析几何求交、SDF_Raymarching、Cubemap、Sound Pass 合成声音、纹理采样、Bloom_Glow
 - Pass/Input：pass image 1，sound 1；input texture 3；预览 完整可预览
 
 **为什么读它**
@@ -1323,7 +1323,7 @@ Image pass 加一个 Sound pass。Image 里有两套求交：球体用解析 shp
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、键盘、纹理采样、视频输入、Value_Perlin_Simplex 噪声、体积渲染、依赖外部媒体
+- 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、键盘、纹理采样、Value_Perlin_Simplex 噪声、体积渲染、依赖外部媒体、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -1513,7 +1513,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、视频输入、Domain Warping、分形_空间折叠、Value_Perlin_Simplex 噪声
+- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、Domain Warping、分形_空间折叠、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -1627,7 +1627,7 @@ Starship_reentry 是一个屏幕空间高速光轨 shader。它没有真实飞�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制、音乐 FFT、Sound Pass 合成声音、视频输入、抗锯齿、分形_空间折叠、Hash_随机
+- 技术标签：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制、音乐 FFT、Sound Pass 合成声音、抗锯齿、分形_空间折叠、Hash_随机、体积渲染
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
 **为什么读它**

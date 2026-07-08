@@ -69,7 +69,7 @@
 | 技术实现/渲染与材质/体积渲染 | 49 |
 | 技术实现/运行能力/可完整预览 | 46 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 39 |
-| 技术实现/几何生成/SDF_Raymarching | 39 |
+| 技术实现/几何生成/SDF_Raymarching | 38 |
 | 技术实现/渲染与材质/法线_阴影_AO | 33 |
 | 技术实现/程序信号/fBM_多层噪声 | 30 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
@@ -110,7 +110,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（5）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/后处理/色调映射、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/后处理/色调映射、技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -473,7 +473,7 @@ Hillaire 2020 风格生产天空 LUT shader。它把大气渲染拆成 transmitt
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 封顶，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_volumetric_raymarch）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、SDF_Raymarching、鼠标、Bloom_Glow、色散_RGB Shift、色调映射
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、高度场追踪、鼠标、Bloom_Glow、色散_RGB Shift、色调映射
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 6；预览 完整可预览
 
 **为什么读它**
@@ -1797,7 +1797,7 @@ Fur Distance Field 是一个 SDF 表面毛发壳 shader。它先 raymarch 一个
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM、音乐 FFT、Sound Pass 合成声音、纹理采样、视频输入、fBM_多层噪声、Value_Perlin_Simplex 噪声
+- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM、音乐 FFT、Sound Pass 合成声音、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**

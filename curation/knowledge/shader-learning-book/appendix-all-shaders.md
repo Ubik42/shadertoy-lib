@@ -690,7 +690,7 @@
 | 684 | Raymarched reaction-diffusion / Raymarched reaction-diffusion 可... | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 92 | [doc](../../deep-generated/shaders/MstXWS-Raymarched_reaction-diffusion.md) |
 | 685 | No Man's Starfield / 程序化星图飞行 shader | 星空、星云、行星与宇宙尺度 | 4 | core | 92 | [doc](../../deep-generated/shaders/MtcGDf-No_Man_s_Starfield.md) |
 | 686 | Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现 | 反射、折射、Fresnel 与玻璃/水/晶体 | 2 | tutorial | 91 | [doc](../../deep-generated/shaders/4ljXDy-Rain_Screen.md) |
-| 687 | Advanced Terrain Erosion Filter / 程序化水体或海面效果 | 地形、山谷、沙漠与自然场景 | 5 | reference | 94 | [doc](../../deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md) |
+| 687 | Advanced Terrain Erosion Filter / 程序地形侵蚀滤镜 | 地形、山谷、沙漠与自然场景 | 5 | reference | 94 | [doc](../../deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md) |
 | 688 | Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形” | 地形、山谷、沙漠与自然场景 | 5 | reference | 94 | [doc](../../deep-generated/shaders/3dGSWR-Sphere_FBM_Terrain.md) |
 | 689 | Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例 | 云、雾、烟与体积积分 | 5 | capstone | 96 | [doc](../../deep-generated/shaders/tl33Rn-Overcast_Cloud.md) |
 | 690 | Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄... | SDF 基元、布尔组合与 Raymarching | 5 | reference | 93 | [doc](../../deep-generated/shaders/wllczX-Phyllotaxes.md) |
@@ -717,7 +717,7 @@
 | 711 | 2D Vector Field Flow / 矢量场/速度场可视化工具 | 读 ShaderToy 工程、拆函数与调试 | 2 | tutorial | 91 | [doc](../../deep-generated/shaders/4s23DG-2D_Vector_Field_Flow.md) |
 | 712 | Repelling / 解析球体渲染和简易碰撞排斥案例 | 相机射线与解析几何求交 | 3 | core | 91 | [doc](../../deep-generated/shaders/XdjXWK-Repelling.md) |
 | 713 | Fractal Explorer / 太空、星云或天体视觉效果 | 空间重复、镜像、折叠与分形距离估计 | 5 | reference | 92 | [doc](../../deep-generated/shaders/4s3GW2-Fractal_Explorer.md) |
-| 714 | Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果 | PBR、BRDF、粗糙度与金属度 | 5 | tutorial | 97 | [doc](../../deep-generated/shaders/lsV3zV-Veach_1997_Fig_9.4.md) |
+| 714 | Veach 1997 Fig 9.4 / MIS 教学实验 shader | PBR、BRDF、粗糙度与金属度 | 5 | tutorial | 97 | [doc](../../deep-generated/shaders/lsV3zV-Veach_1997_Fig_9.4.md) |
 | 715 | Foamy water / 低成本 2D 水面泡沫纹理 | 水体与海面 | 2 | tutorial | 89 | [doc](../../deep-generated/shaders/llcXW7-Foamy_water.md) |
 | 716 | Paper scroll / 文字、UI 或交互游戏类 shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/WtjGRc-Paper_scroll.md) |
 | 717 | Volumetric 3D fluid / 太空、星云或天体视觉效果 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 95 | [doc](../../deep-generated/shaders/wlG3RW-Volumetric_3D_fluid.md) |

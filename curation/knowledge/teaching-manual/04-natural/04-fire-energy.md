@@ -72,7 +72,7 @@
 | 技术实现/几何生成/SDF_Raymarching | 29 |
 | 技术实现/后处理/Bloom_Glow | 22 |
 | 技术实现/程序信号/fBM_多层噪声 | 21 |
-| 技术实现/程序信号/Hash_随机 | 20 |
+| 技术实现/程序信号/Hash_随机 | 21 |
 | 技术实现/运行能力/依赖外部媒体 | 18 |
 | 技术实现/音视频与输入/纹理采样 | 16 |
 | 技术实现/状态与模拟/粒子系统 | 16 |
@@ -754,7 +754,7 @@ Voronoi 不只适合做晶格，也能通过多层时间错动表现燃烧细胞
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、云、雾、烟与体积积分、曲线_线段距离、SDF_Raymarching、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh
+- 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、云、雾、烟与体积积分、曲线_线段距离、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、fBM_多层噪声
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

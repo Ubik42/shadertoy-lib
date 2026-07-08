@@ -1,7 +1,7 @@
 # Fractal / Folding
 
 - Topic ID: `fractal-folding`
-- Indexed shaders: 204
+- Indexed shaders: 203
 - Query: `npm run knowledge:query -- --topic=fractal-folding --limit=12`
 
 ## Learning Use

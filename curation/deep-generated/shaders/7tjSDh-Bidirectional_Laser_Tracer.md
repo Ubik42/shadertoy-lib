@@ -7,7 +7,7 @@ author: michael0884
 source_url: https://www.shadertoy.com/view/7tjSDh
 local_folder: assets/love-top-1000/000231-7tjSDh-Bidirectional_Laser_Tracer
 render_sample: artifacts/render-samples/7tjSDh-Bidirectional_Laser_Tracer.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_bidirectional_laser_path_tracer
 ```
 
 ## 视觉判断
@@ -46,3 +46,13 @@ deep_status: reviewed_visual_and_code
 - 资源判断：没有模型、视频、音乐或 Shadertoy volume 资源；源码里的 `iVolume` 是程序化体积散射事件。实际外部资源是 cubemap、keyboard 和反馈 buffer。
 - 当前预览问题：本地静态截图能确认画面方向，但键盘移动、N 发射/切换光线、R 重置累积等交互没有被前端自动演示；短时间截图也不会充分收敛。
 - 知识库用途：适合作为“细光源/激光 caustics 难采样”“光源路径缓存”“光谱色散路径追踪”“交互相机状态 buffer”的高价值案例。
+
+## 质量审计记录
+
+审计日期：2026-07-08
+
+主分类保持“宇宙与科幻 / 能量场_激光_等离子”是合理的：画面主体是暗室光学实验中的白色激光、彩虹色散、透明折射体和介质光柱，不是地形、水体或普通抽象光束。它的视觉重点来自激光路径和 caustics，而不是 cubemap 背景。
+
+技术标签应强调“路径追踪”“双向/连接路径思想”“体积散射”“光谱色散”“时间累积”“键盘相机控制”。`iVolume` 是源码里的程序化散射事件，不是 Shadertoy volume 资源；外部媒体只有 cubemap 和 keyboard。文档里提到“没有视频/音乐/模型”是资源排除说明，不应生成“视频输入”标签。
+
+教学定位：它适合放在路径追踪高阶章节，作为“细光源为什么难采样”和“先追光源路径、再从相机路径连接”的案例。和普通单向 path tracer 相比，它更值得学习的是 `traceLaser()` 先缓存激光段，`importanceSamplePath()` 按段长和距离选择候选段，`connectPath()` 在表面/体积散射点上做连接估计。

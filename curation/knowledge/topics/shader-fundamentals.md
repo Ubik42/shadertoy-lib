@@ -1,7 +1,7 @@
 # Shader 基础与坐标系统
 
 - Topic ID: `shader-fundamentals`
-- Indexed shaders: 662
+- Indexed shaders: 663
 - Query: `npm run knowledge:query -- --topic=shader-fundamentals --limit=12`
 
 ## Learning Use

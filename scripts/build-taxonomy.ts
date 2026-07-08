@@ -103,7 +103,7 @@ const visualRules: Rule[] = [
   { path: 'visual.cosmic-sci-fi.black-hole-gravity', signals: terms([['黑洞|引力|black.?hole|gravity|gravitational', 20]]) },
   { path: 'visual.cosmic-sci-fi.spacecraft-structure', signals: terms([['飞船|太空结构|spaceship|spacecraft|starship|space station', 18]]) },
   { path: 'visual.cosmic-sci-fi.energy-laser-plasma', topicBoosts: ['space-energy'], signals: terms([['爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava', 36]]) },
-  { path: 'visual.material-object.glass-crystal-gem', signals: terms([['玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel', 30]]) },
+  { path: 'visual.material-object.glass-crystal-gem', signals: terms([['透明介质|玻璃球|色散折射|酒液|玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel|chromatic dispersion', 42]]) },
   { path: 'visual.material-object.metal-pbr', topicBoosts: ['lighting-materials'], signals: terms([['PBR材质|材质球|Disney BRDF|\\bPBR\\b|\\bBRDF\\b|\\bGGX\\b|roughness|metallic|金属|金属感|metal|\\bgold\\b|\\bsilver\\b', 38]]) },
   { path: 'visual.material-object.wax-skin-sss', signals: terms([['蜡质|皮肤|次表面|skin|wax', 30]]) },
   { path: 'visual.material-object.liquid-slime-gel', signals: terms([['假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|\\bslime\\b|\\bgel\\b|\\bliquid\\b|liquid toy', 56]]) },
@@ -129,12 +129,12 @@ const visualRules: Rule[] = [
   { path: 'visual.ui-game-education.icon-interface', topicBoosts: ['interaction-game-ui'], signals: terms([['图标|界面|\\bUI\\b|\\bGUI\\b|\\binterface\\b|\\bmenu\\b|\\bbutton\\b|\\bpicker\\b', 18]]) },
   { path: 'visual.ui-game-education.game', topicBoosts: ['interaction-game-ui'], signals: terms([['Quake|第一人称|FPS|HUD|gameplay|小游戏|游戏|game|pac.?man|battle|chess|pong', 50]]) },
   { path: 'visual.ui-game-education.interaction-demo', topicBoosts: ['interaction-game-ui'], signals: terms([['交互演示|interactive|keyboard|mouse|input', 15]]) },
-  { path: 'visual.ui-game-education.tutorial-reference', signals: terms([['教程|课件|技法图鉴|函数(?:图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library', 36]]) },
+  { path: 'visual.ui-game-education.tutorial-reference', signals: terms([['Veach|MIS 教学|Multiple Importance Sampling|multiple importance sampling|PBRT|采样策略|教程|课件|技法图鉴|函数(?:图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library', 46]]) },
 ];
 
 const techniqueRules: Rule[] = [
   { path: 'technique.geometry.sdf-raymarching', topicBoosts: ['raymarching-sdf'], signals: terms([['raymarch|sphere.?trac|\\bsdf\\b|distance.?field|距离场|map\\s*\\(', 12]]) },
-  { path: 'technique.geometry.heightfield', signals: terms([['height.?field|height.?map|terrainMap|sea_octave|高度场|地形追踪', 16]]) },
+  { path: 'technique.geometry.heightfield', signals: terms([['height.?field|height.?map|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪', 32]]) },
   { path: 'technique.geometry.analytic-intersection', signals: terms([['ray.?trac|intersect|analytic|解析求交|sphere intersection|plane intersection', 14]]) },
   { path: 'technique.geometry.voxel-grid', signals: terms([['voxel|\\bDDA\\b|grid traversal|体素|网格遍历', 18]]) },
   { path: 'technique.geometry.curve-segment', signals: terms([['segment|bezier|curve|line distance|线段距离|曲线', 16]]) },
@@ -254,6 +254,13 @@ function proceduralNoiseMarkedNegative(text: string): boolean {
   ].some((pattern) => pattern.test(text));
 }
 
+function fractalFoldingMarkedNegative(text: string): boolean {
+  return [
+    /(?:不是|并非|非|不归入|不属于|不应归入|不要归入|not)[^。；\n]{0,50}(?:fractal folding|分形折叠|分形几何)/i,
+    /(?:FractalNoise|fractal noise|多 octave 噪声)[^。；\n]{0,120}(?:不是|并非|非)[^。；\n]{0,50}(?:fractal folding|分形折叠|分形几何)/i,
+  ].some((pattern) => pattern.test(text));
+}
+
 function fluidMarkedNegative(text: string): boolean {
   return [
     /(?:不是|并非|不归入|不属于|不应归入|不要归入|not)\s*(?:fluid|流体)(?:模拟|材质|案例|shader)?/i,
@@ -354,6 +361,16 @@ function scoreRule(rule: Rule, record: KnowledgeRecord, haystack: string, includ
     && !(record.topics ?? []).includes('procedural-noise')
     && proceduralNoiseMarkedNegative(haystack)
   ) {
+    return { path: rule.path, score: 0, matched_terms: [] };
+  }
+  if (
+    rule.path === 'technique.procedural-signal.fractal-folding'
+    && !(record.topics ?? []).includes('fractal-folding')
+    && fractalFoldingMarkedNegative(haystack)
+  ) {
+    return { path: rule.path, score: 0, matched_terms: [] };
+  }
+  if (rule.path === 'technique.media-input.video' && (record.input_types?.video ?? 0) === 0) {
     return { path: rule.path, score: 0, matched_terms: [] };
   }
   if (

@@ -701,7 +701,7 @@ common.glsl 集中定义几何、颜色编码、PBR 和关卡基础函数。de_f
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、视频输入、CRT_Glitch_扫描线、体积渲染
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、CRT_Glitch_扫描线、体积渲染、依赖键盘_鼠标交互
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -1347,7 +1347,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、键盘、鼠标、纹理采样、视频输入
+- 技术标签：空间重复、镜像、折叠与分形距离估计、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、键盘、鼠标、纹理采样、抗锯齿
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -2106,7 +2106,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、视频输入、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

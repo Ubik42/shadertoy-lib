@@ -97,7 +97,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 读 ShaderToy 工程、拆函数与调试
 - 难度与角色：3 / 教程，优先级 100
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、键盘、纹理采样、视频输入
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、键盘、纹理采样、法线_阴影_AO
 - Pass/Input：pass buffer 4，image 1；input buffer 11，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**

@@ -1,7 +1,7 @@
 # Path Tracing / Ray Tracing
 
 - Topic ID: `path-tracing`
-- Indexed shaders: 81
+- Indexed shaders: 80
 - Query: `npm run knowledge:query -- --topic=path-tracing --limit=12`
 
 ## Learning Use
@@ -48,7 +48,7 @@
 | Waterfall - Procedural GFX | 用 SDF 和渐进采样重现 Escher《Waterfall》... | `ts2cWD` | NuSan | 180 | [doc](../../deep-generated/shaders/ts2cWD-Waterfall_-_Procedural_GFX.md) | 一个用 SDF 和渐进采样重现 Escher《Waterfall》的 procedural graphics shader。它把不可能几何拆成水渠、房屋、水车、瀑布、阶梯等 SDF 模块，利用固定正交构图和重复/旋转制造视觉悖论，再通过自反馈采样、阴影和噪声 stroke 做出 4k intr... |
 | stochastic path tracer v1 | 教学型随机路径追踪器 | `4ddcRn` | otaviogood | 174 | [doc](../../deep-generated/shaders/4ddcRn-stochastic_path_tracer_v1.md) | 一个教学型随机路径追踪器。它把解析球体和 SDF 水面放在同一场景里，支持反射、折射、滤色、简单体散射和环境贴图，并通过 Buffer A progressive accumulation 降噪。 |
 | Path Tracer MIS (progressive) | 本地截图是黑屏，只显示画布边框和 preview overlay | `MsXfz4` | koiava | 174 | [doc](../../deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md) | 一个 progressive MIS path tracer。它在 Buffer A 中维护相机状态和累积颜色，使用 sphere/plane/cylinder/AABB 场景、纹理材质、GGX BRDF、球光采样和 BSDF 采样的 MIS 组合来计算直接光与多次反弹。 |
-| Spectral Path Tracer Test | Shadertoy 上的光谱路径追踪实验 | `4s3cRr` | P_Malin | 165 | [doc](../../deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md) | 一个 Shadertoy 上的光谱路径追踪实验。它把波长采样、CIE/XYZ/sRGB 转换、色散折射、吸收散射、景深、bloom 和飞行相机都塞进多 pass 渐进渲染流程。 |
+| Spectral Path Tracer Test | Shadertoy 上的光谱路径追踪实验 | `4s3cRr` | P_Malin | 165 | [doc](../../deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md) | 一个 Shadertoy 上的光谱路径追踪实验。它把波长采样、CIE/XYZ/sRGB 转换、色散折射、吸收散射、玻璃/酒液介质、景深、bloom 和飞行相机都塞进多 pass 渐进渲染流程，是学习“透明材质为什么需要按波长追踪”的重点案例。 |
 | A lot of spheres | 用规则网格加速的动态球体光线追踪 shader | `lsX3WH` | reinder | 160 | [doc](../../deep-generated/shaders/lsX3WH-A_lot_of_spheres.md) | 一个用规则网格加速的动态球体光线追踪 shader。它在每个空间格里用 hash 生成静态球和跳动的发光球，射线用 DDA 穿格，只解析测试经过格子的球体，再叠加点光、阴影和一次反射。 |
 | Julia - Quaternion 3 | 带时间重投影的四元数 Julia path tracing s... | `3tsyzl` | iq | 158 | [doc](../../deep-generated/shaders/3tsyzl-Julia_-_Quaternion_3.md) | 一个带时间重投影的四元数 Julia path tracing shader。它用 z^3+c 迭代和导数传播得到分形距离估计，叠加 orbit trap 与切割平面塑造表面，再通过三次漫反射 bounce 和历史帧累积得到柔和 GI。 |
 | Rounded Voxels | 混合 voxel DDA 与 cell 内 SDF 的圆角体素... | `4djGWR` | iq | 158 | [doc](../../deep-generated/shaders/4djGWR-Rounded_Voxels.md) | 一个混合 voxel DDA 与 cell 内 SDF 的圆角体素 renderer。它先用整数网格快速找到被占用 voxel，再在当前 cell 中 raymarch 圆角盒距离场，让每个方块拥有圆润边缘、局部法线和更丰富的光照。 |
@@ -62,7 +62,7 @@
 | Matroshka! | 音频生成或音画同步 | `XlcSzM` | BigWIngs | 146 | [doc](../../deep-generated/shaders/XlcSzM-Matroshka_.md) | Matroshka! 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lightin... |
 | Piano | 用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景 | `ldl3zN` | iq | 145 | [doc](../../deep-generated/shaders/ldl3zN-Piano.md) | Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景。它的价值在于展示如何把重复琴键、简单家具、程序纸张纹理、木地板 bump 和窗光阴影组合成完整室内画面。受源码限制，它只应作为本地教育分析和技术索引，不进入可复用代码或训练素材池。 |
 | Analytical Motionblur 3D | Analytical Motionblur 3D 可作为“无需... | `MdB3Dw` | iq | 145 | [doc](../../deep-generated/shaders/MdB3Dw-Analytical_Motionblur_3D.md) | Analytical Motionblur 3D 可作为“无需时间超采样的几何运动模糊”模板。它最适合用于球体、胶囊、线性移动简单体等可写解析求交的对象；对复杂 mesh 或 SDF 场景则需要近似或回到多采样。 |
-| Advanced Terrain Erosion Filter | 程序化水体或海面效果 | `wXcfWn` | runevision | 144 | [doc](../../deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md) | Advanced Terrain Erosion Filter 是一个程序化水体或海面效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、height-field / terrain tracing、procedural... |
 | Phyllotaxes | Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄... | `wllczX` | tdhooper | 143 | [doc](../../deep-generated/shaders/wllczX-Phyllotaxes.md) | Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄影感”的高质量案例。复刻时建议先做 phyllotaxis cell 布局和单片叶 SDF，再做多 bloom 组合；路径追踪、bokeh 和后期调色可以后置。 |
 | Rhodium Fractalscape | 4k intro 移植的 KIFS 水晶分形场景 | `ltKGzc` | Virgill | 143 | [doc](../../deep-generated/shaders/ltKGzc-Rhodium_Fractalscape.md) | Rhodium Fractalscape 是一个 4k intro 移植的 KIFS 水晶分形场景。代码结构属于 buffer + image，主要技术线索包括 sphere tracing、KIFS/fractal folding、彩色折射、体积雾和 DOF 后处理。metadata 带 m... |
 | Polyhedral Gears | Polyhedral Gears 可作为“在球面拓扑上铺设机械... | `lt3cz7` | Shane | 143 | [doc](../../deep-generated/shaders/lt3cz7-Polyhedral_Gears.md) | Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。复刻不必一开始照搬 884 行完整源码，可以先做：icosahedron 折叠坐标、一个可旋转齿轮 SDF、球面裁剪、对象 ID 材质；再逐步补小齿轮、软阴影、环境反射和边缘线。 |
+| 20240331_Brainfiller | 4k intro 级的程序化路径追踪音画 shader | `lctGRB` | 0b5vr | 143 | [doc](../../deep-generated/shaders/lctGRB-20240331_Brainfiller.md) | 一个 4k intro 级的程序化路径追踪音画 shader。它用 quadtree cell traversal 生成黑色盒体城市、发光符号面板和金属反弹，并用单 Buffer A 逐帧积累低采样 path tracing；Sound pass 另行合成鼓组、噪声打击、加法旋律和 drone... |

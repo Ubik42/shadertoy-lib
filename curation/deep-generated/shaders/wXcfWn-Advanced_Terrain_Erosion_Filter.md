@@ -8,25 +8,25 @@ source_url: https://www.shadertoy.com/view/wXcfWn
 local_folder: assets/love-top-1000/000144-wXcfWn-Advanced_Terrain_Erosion_Filter
 thumbnail: assets/love-top-1000/000144-wXcfWn-Advanced_Terrain_Erosion_Filter/thumbnail.jpg
 render_sample:
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_terrain_erosion_filter
 draft_source: curation/generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Advanced Terrain Erosion Filter 主要归入 water-ocean: 水体 / 海面；terrain-nature: 地形 / 自然景观；space-astronomy: 太空 / 星云 / 行星；fractal-form: 分形形体；abstract-pattern: 抽象图案 / 程序纹理；postprocess-image: 后处理 / 图像滤镜。
+缩略图是一块被切开的程序地形：山脉、峡谷、排水沟、岩壁层理、植被色块和远处雾化山体都很明确。它不是海面、水体、星云或抽象图案；视觉主体是高度场地形经过沟蚀滤镜后的地貌结构。
 
 原始标签包括：terrain, landscape, erosion。
 
 原始描述线索：Advanced terrain erosion filter based on stacked faded gullies, with controls for erosion strength, detail, ridge and crease rounding, and with a ridge map for e.g. water drainage. https://blog.runevision.com/2026/03/fast-and-gorgeous-erosion-filter.html
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+本地目前没有 render sample，因此前端只能用 thumbnail 和源码说明作为视觉证据。缩略图与源码一致：Buffer A 生成侵蚀后的高度图、ridge map 和树木/调试数据，Image pass 以高度场 ray marching 渲染山体剖面和光照。
 
 ## 代码理解
 
 代码结构初判为 buffer + image，复杂度为 high。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；height-field: height-field / terrain tracing；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+主要技术归类为：height-field / terrain tracing；procedural noise / FBM；Phacelle Noise；多 octave faded gullies；ridge map；PBR-ish terrain shading；sky / fog / tonemapping；keyboard 对比切换。它不是 path tracing，也不是体积云/体积渲染；`FractalNoise` 是多层噪声函数名，不是分形折叠几何。
 
 - GLSL 行数：1411
 - GLSL 字节数：52544
@@ -52,24 +52,22 @@ Pass 结构如下：
 
 ## 重写简介
 
-Advanced Terrain Erosion Filter 是一个程序化水体或海面效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、height-field / terrain tracing、procedural noise / fbm、Voronoi / cellular。它还会采样 keyboard 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Advanced Terrain Erosion Filter 是一个程序地形侵蚀滤镜。它先用基础 FBM 高度场生成山体，再用 `ErosionFilter()` 叠加多层沿坡向组织的 faded gullies，输出高度偏移、坡度变化、侵蚀强度和 ridge map。Image pass 读取这些 packed 数据做高度场 ray marching、树木/排水纹理、天空雾化和材质光照。它适合放入“地形生成 / 侵蚀地貌 / 高度场渲染”的核心教材，而不是水面或 path tracing 样本。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用高度场求交和法线估计构造地形、水面或海面。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用 Buffer A 预计算高度、侵蚀量、ridge map 和树木分布，再让 Image pass 专注渲染。
+- 沿坡向叠加多 octave gullies，比单纯 height noise 更像真实侵蚀沟和排水纹。
+- ridge map 可以同时服务排水、植被、材质分层和调试视图。
+- 高度场 ray marching 只需要快速 `mapHeight()`，命中后再读取完整 packed 数据，可降低渲染成本。
+- Enter 键对比开关和 `SHOW_RIDGEMAP` / `SHOW_BUFFER` / `SHOW_NORMALS` 宏适合做教学拆分。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000144-wXcfWn-Advanced_Terrain_Erosion_Filter/thumbnail.jpg
-- large shader; manual follow-up recommended
+- 当前没有本地 render sample，前端预览应使用 thumbnail，并标记为 visual-only。
+- 这是侵蚀近似滤镜，不是完整水力侵蚀模拟；没有水量、沉积物传输或迭代流场守恒。
+- `FractalNoise`、`SkyColor`、`PhaseMie` 等函数名容易触发误分类，索引时应以 `ErosionFilter()` 和 `Heightmap()` 为主线。
+- 参数很多，学习时应先固定一组默认值，再逐项观察 strength、gully weight、ridge rounding、crease rounding 和 cell scale。
 
 ## 后续复查重点
 
@@ -85,6 +83,16 @@ Advanced Terrain Erosion Filter 是一个程序化水体或海面效果。代码
 - 关键实现：`ErosionFilter` 是核心，基于 Phacelle Noise 叠加多层 faded gullies，并输出 height delta、slope delta、erosion magnitude 和 ridge map；`Heightmap` 把基础 FBM 高度场、侵蚀强度、gully weight、detail、ridge/crease rounding、onset、cell scale 等参数组合起来，最后用 `pack4` 把侵蚀偏移、ridge map、trees、debug 打包到 Buffer A。
 - 交互与演示：Enter 键可关闭侵蚀对比，Common 里还保留 `SHOW_RIDGEMAP`、`SHOW_BUFFER`、`SHOW_NORMALS` 等调试宏；相机默认绕地形自动运动，鼠标按下可控制 orbit 角度。
 - 学习价值：适合作为“程序地形后处理滤镜”的高价值样本。后续生成山谷、沟壑、排水纹、侵蚀地貌时，应优先索引它的多 octave gully、ridge map、packed data 和 height-field renderer 拆分。
+
+## 质量审计记录
+
+审计日期：2026-07-08
+
+主分类应保持“自然与环境 / 地形 / 山脉_峡谷”。缩略图和源码都指向山体沟蚀、排水纹、地形剖面和植被分布，不应归入水体、太空、星云、抽象图案或后处理滤镜主类。
+
+技术标签保留“高度场追踪”“程序噪声 / FBM”“法线_阴影_AO”“PBR_BRDF”“键盘交互”“多 Pass 管线”“仅视觉预览”。移除 path tracing、volumetric rendering、space-energy、fractal-folding 和 optimization-code-golf 误判：`march()` 是高度场 ray marching，不是 Monte Carlo path tracing；`PhaseRayleigh` / `PhaseMie` 只服务天空背景；`FractalNoise` 是多 octave 噪声名称，不是 fractal folding；源码体量大也不是 code golf。
+
+教学定位：这是程序地形章节的高优先级案例。它最适合讲“从基础 heightmap 到侵蚀地貌”的中间层：不是物理水力侵蚀，而是用坡向、cellular/Phacelle noise、gully fade、ridge map 和 packed buffer 快速做出可控地貌。
 
 ## 结构化初稿来源
 

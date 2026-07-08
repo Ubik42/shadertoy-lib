@@ -128,7 +128,7 @@
 | 82 | Himalayas / 雪山与实时体积云综合场景 | 5 | capstone | 一个雪山与实时体积云综合场景。它用程序高度场生成喜马拉雅式山脉，用预计算噪声 buffer 生成云基础和细节，再通过体积积分、自阴影、天空散射、地形光照和时间重投影做出电影感雪山云海。 | [doc](../../deep-generated/shaders/MdGfzh-Himalayas.md) |
 | 253 | Mouse-Paint Eroded Mountains / 可鼠标绘制的实时侵蚀山地 shader | 5 | advanced | 一个可鼠标绘制的实时侵蚀山地 shader。用户先用笔刷塑造高度场，缓冲区再通过堆叠沟壑式侵蚀滤镜生成山脊、排水沟、雪线和植被分布，最后用地形 raymarch、海水反射和大气光照渲染成孤岛山脉。 | [doc](../../deep-generated/shaders/sf23W1-Mouse-Paint_Eroded_Mountains.md) |
 | 276 | Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader | 5 | capstone | 一个多 pass 阿尔卑斯山体与体积云 shader。它用 fBm 高度场渲染山脉，用 Perlin/Worley 噪声和光照积分生成可昼夜变化的厚云层，再通过时间稳定、镜头光晕和 tone mapping 合成夜空或日照山景。 | [doc](../../deep-generated/shaders/ttcSD8-Swiss_Alps.md) |
-| 687 | Advanced Terrain Erosion Filter / 程序化水体或海面效果 | 5 | reference | Advanced Terrain Erosion Filter 是一个程序化水体或海面效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、height-field / terrain tracing、procedural noise / fbm、Voronoi / cellular。… | [doc](../../deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md) |
+| 687 | Advanced Terrain Erosion Filter / 程序地形侵蚀滤镜 | 5 | reference | Advanced Terrain Erosion Filter 是一个程序地形侵蚀滤镜。它先用基础 FBM 高度场生成山体，再用 ErosionFilter() 叠加多层沿坡向组织的 faded gullies，输出高度偏移、坡度变化、侵蚀强度和 ridge map。Image pass 读取这些 packed 数据做高度场 ray marching、树木… | [doc](../../deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md) |
 | 688 | Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形” | 5 | reference | Sphere FBM Terrain 的核心不是“噪声高度地形”，而是“由随机球体构成的多尺度 SDF 地形”。它展示了 SDF fBm 可以避免传统高度场在悬垂、凹洞、遮挡处的 marching artifact；同时也展示了在高成本 raymarching 中用 ray differentials 和 temporal reprojection 稳定画… | [doc](../../deep-generated/shaders/3dGSWR-Sphere_FBM_Terrain.md) |
 | 18 | Elevated / 程序化山地飞行场景 | 4 | core | 一个程序化山地飞行场景。它用噪声高度场生成大尺度山脉，通过不同精度的高度函数控制 raymarch、法线和细节，再加上户外光照、雾、云和相机飞行路径，形成高速穿越山谷的 demo 场景。适合学习 terrain marching、解析噪声导数和飞行镜头构图。 | [doc](../../deep-generated/shaders/MdX3Rr-Elevated.md) |
 | 146 | Canyon / IQ 的程序峡谷地形 shader | 4 | core | 一个 IQ 的程序峡谷地形 shader。它用多张噪声纹理塑造 canyon 高度和岩层 displacement，通过 heightfield raymarch 找到地表，再用法线、软阴影、过滤过的纹理采样、夕阳色和雾化生成雪覆盖的岩石峡谷景观。 | [doc](../../deep-generated/shaders/MdBGzG-Canyon.md) |
@@ -151,7 +151,7 @@
 | 82 | Himalayas / 雪山与实时体积云综合场景 | 地形、山谷、沙漠与自然场景 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/MdGfzh-Himalayas.md) |
 | 253 | Mouse-Paint Eroded Mountains / 可鼠标绘制的实时侵蚀山地 shader | 地形、山谷、沙漠与自然场景 | 5 | advanced | 94 | [doc](../../deep-generated/shaders/sf23W1-Mouse-Paint_Eroded_Mountains.md) |
 | 276 | Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader | 地形、山谷、沙漠与自然场景 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/ttcSD8-Swiss_Alps.md) |
-| 687 | Advanced Terrain Erosion Filter / 程序化水体或海面效果 | 地形、山谷、沙漠与自然场景 | 5 | reference | 94 | [doc](../../deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md) |
+| 687 | Advanced Terrain Erosion Filter / 程序地形侵蚀滤镜 | 地形、山谷、沙漠与自然场景 | 5 | reference | 94 | [doc](../../deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md) |
 | 688 | Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形” | 地形、山谷、沙漠与自然场景 | 5 | reference | 94 | [doc](../../deep-generated/shaders/3dGSWR-Sphere_FBM_Terrain.md) |
 | 18 | Elevated / 程序化山地飞行场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 93 | [doc](../../deep-generated/shaders/MdX3Rr-Elevated.md) |
 | 146 | Canyon / IQ 的程序峡谷地形 shader | 地形、山谷、沙漠与自然场景 | 4 | core | 93 | [doc](../../deep-generated/shaders/MdBGzG-Canyon.md) |

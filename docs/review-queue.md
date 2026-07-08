@@ -7,14 +7,14 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 ## Summary
 
 - Shader records: 1000
-- Queued records: 235
+- Queued records: 231
 - P0: 0
 - P1: 0
-- P2: 235
+- P2: 231
 - Second-pass reviewed in corpus: 1000
 - Needs second-pass review in corpus: 0
-- Quality-audited in corpus: 51
-- Needs quality audit in queue: 226
+- Quality-audited in corpus: 55
+- Needs quality audit in queue: 222
 
 ## Priority Counts
 
@@ -22,36 +22,32 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 |---|---:|
 | P0 | 0 |
 | P1 | 0 |
-| P2 | 235 |
+| P2 | 231 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
 | top-200-audit | 175 |
-| complex-technique | 147 |
-| multi-pass-feedback | 91 |
+| complex-technique | 143 |
+| multi-pass-feedback | 87 |
 | media-runtime-audit | 40 |
-| preview-capability-gap | 37 |
-| interaction-audit | 34 |
+| preview-capability-gap | 33 |
 | preview-or-render-issue | 31 |
+| interaction-audit | 30 |
 | rights-risk-review | 6 |
 
 ## Review State Counts
 
 | Review State | Count |
 |---|---:|
-| needs-quality-audit | 226 |
+| needs-quality-audit | 222 |
 | quality-audited | 9 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Review State | Audit Categories | Reasons |
 |---|---:|---|---|---|---|---|
-| P2 | 34 | [Bidirectional Laser Tracer<br>带相机控制的双向激光路径追踪 shader](../curation/deep-generated/shaders/7tjSDh-Bidirectional_Laser_Tracer.md) | 7tjSDh | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 34 | [Spectral Path Tracer Test<br>Shadertoy 上的光谱路径追踪实验](../curation/deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md) | 4s3cRr | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 34 | [Advanced Terrain Erosion Filter<br>程序化水体或海面效果](../curation/deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md) | wXcfWn | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 34 | [Veach 1997 Fig 9.4<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/lsV3zV-Veach_1997_Fig_9.4.md) | lsV3zV | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 33 | [pixelScreen<br>LED 屏幕音频可视化与 bloom 管线](../curation/deep-generated/shaders/XdG3Wc-pixelScreen.md) | XdG3Wc | needs-quality-audit | media-runtime-audit, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Multi-pass feedback or two-plus buffer passes.<br>Uses music/musicstream FFT input. |
 | P2 | 32 | [Tiny Planet: Earth<br>小型地球隐式表面渲染器](../curation/deep-generated/shaders/lt3XDM-Tiny_Planet_Earth.md) | lt3XDM | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 86).<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 32 | [Demo - Volumetric Lines<br>音乐同步的体积线 demo](../curation/deep-generated/shaders/4slGz4-Demo_-_Volumetric_Lines.md) | 4slGz4 | needs-quality-audit | complex-technique, media-runtime-audit, rights-risk-review, top-200-audit | Top 200 liked corpus audit candidate (sequence 90).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
@@ -128,4 +124,8 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 24 | [Polar Grid Raymarch Traversal<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) | XXscRs | needs-quality-audit | complex-technique, multi-pass-feedback | Path tracing / ray tracing topic needs technique audit and exercise design.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 23 | [tardigrade<br>多 pass 的程序化水熊虫模型](../curation/deep-generated/shaders/ldcyW4-tardigrade.md) | ldcyW4 | needs-quality-audit | multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 22 | [Hash without Sine<br>跨平台 hash 函数工具 shader](../curation/deep-generated/shaders/4djSRW-Hash_without_Sine.md) | 4djSRW | needs-quality-audit | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 22).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Contains sound pass; needs audio render/listening sample. |
-| ... | ... | ... | ... | ... | ... | 155 more in JSON report |
+| P2 | 22 | [Music - Pirates<br>以程序音乐为核心的 shader](../curation/deep-generated/shaders/ldXXDj-Music_-_Pirates.md) | ldXXDj | needs-quality-audit | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 50).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Contains sound pass; needs audio render/listening sample. |
+| P2 | 21 | [Tentacle Object<br>基于 spherical Fibonacci 点分布的有机触须...](../curation/deep-generated/shaders/3tXXRn-Tentacle_Object.md) | 3tXXRn | needs-quality-audit | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_failed.<br>Uses volume input. |
+| P2 | 21 | [Whack-A-Mole Pistons<br>CC0 的程序化活塞阵列](../curation/deep-generated/shaders/WtXcWB-Whack-A-Mole_Pistons.md) | WtXcWB | needs-quality-audit | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_failed_cc0.<br>Uses volume input. |
+| P2 | 20 | [Fractal Land<br>卡通化分形飞行场景](../curation/deep-generated/shaders/XsBXWt-Fractal_Land.md) | XsBXWt | needs-quality-audit | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 10).<br>Contains sound pass; needs audio render/listening sample.<br>Uses music/musicstream FFT input. |
+| ... | ... | ... | ... | ... | ... | 151 more in JSON report |

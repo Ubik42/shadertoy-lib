@@ -70,7 +70,7 @@
 | 技术实现/渲染与材质/法线_阴影_AO | 25 |
 | 技术实现/运行能力/可完整预览 | 25 |
 | 技术实现/几何生成/SDF_Raymarching | 24 |
-| 技术实现/音视频与输入/纹理采样 | 18 |
+| 技术实现/音视频与输入/纹理采样 | 17 |
 | 技术实现/运行能力/依赖外部媒体 | 17 |
 | 技术实现/程序信号/Hash_随机 | 13 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 13 |
@@ -111,7 +111,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（4）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/音视频与输入/纹理采样。 本章目标仍然是：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/状态与模拟/反馈 Buffer。 本章目标仍然是：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -214,7 +214,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 97
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_procedural_voxel_castle_feedback）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、体素_网格遍历、鼠标、纹理采样、抗锯齿
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、大型场景组织、材质 ID、模块化与镜头、高度场追踪、SDF_Raymarching、体素_网格遍历、鼠标、抗锯齿
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 7；预览 完整可预览
 
 **为什么读它**
@@ -480,7 +480,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、视频输入
+- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、抗锯齿
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
 **为什么读它**
@@ -594,7 +594,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：3 / 教程，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_grid_traversal）
-- 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、体素_网格遍历、视频输入、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、体素_网格遍历、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -936,7 +936,7 @@ Image + Common 两个 pass。map 用体积噪声 iChannel1 生成基础距离场
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：3 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、视频输入、Hash_随机
+- 技术标签：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

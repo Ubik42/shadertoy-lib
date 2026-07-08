@@ -782,7 +782,7 @@ fbm(p + fbm(p + fbm(p))) 是生成柔软有机纹理的经典结构。；噪声�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_simplex_noise_2d）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿、视频输入、抗锯齿、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿、抗锯齿、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

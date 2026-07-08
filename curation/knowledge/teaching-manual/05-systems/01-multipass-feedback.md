@@ -442,7 +442,7 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：4 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_nearest_neighbor_points）
-- 技术标签：音频、鼠标、键盘与交互控制、流体、粒子、反应扩散与元胞自动机、云、雾、烟与体积积分、曲线_线段距离、SDF_Raymarching、音乐 FFT、视频输入、Hash_随机
+- 技术标签：音频、鼠标、键盘与交互控制、流体、粒子、反应扩散与元胞自动机、云、雾、烟与体积积分、曲线_线段距离、SDF_Raymarching、音乐 FFT、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2，musicstream 1；预览 完整可预览
 
 **为什么读它**

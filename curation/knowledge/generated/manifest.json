@@ -58,7 +58,7 @@
       "reviewed_code_preview_failed_volume_sampler": 1,
       "reviewed_code_preview_limited": 4,
       "reviewed_code_preview_limited_radiance_cascades_cubemap": 1,
-      "reviewed_visual_and_code": 530,
+      "reviewed_visual_and_code": 526,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
       "reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep": 1,
@@ -86,6 +86,7 @@
       "reviewed_visual_and_code_audio_nearest_neighbor_points": 1,
       "reviewed_visual_and_code_audio_volumetric_lines_restricted": 1,
       "reviewed_visual_and_code_aurora_blue_noise_cc_by_nc_sa": 1,
+      "reviewed_visual_and_code_bidirectional_laser_path_tracer": 1,
       "reviewed_visual_and_code_bitpacked_font_8x12_deep": 1,
       "reviewed_visual_and_code_blobby_sdf_reflections": 1,
       "reviewed_visual_and_code_blurry_spheres_cone_dof": 1,
@@ -240,6 +241,7 @@
       "reviewed_visual_and_code_minimal_eclipse_halo_deep": 1,
       "reviewed_visual_and_code_minkowski_tube_no_raymarch": 1,
       "reviewed_visual_and_code_mis_direct_lighting": 1,
+      "reviewed_visual_and_code_mis_teaching_sample": 1,
       "reviewed_visual_and_code_mit": 18,
       "reviewed_visual_and_code_mit_component": 1,
       "reviewed_visual_and_code_mit_noise_reference": 1,
@@ -358,6 +360,7 @@
       "reviewed_visual_and_code_sound_pass_acid_synth_deep": 1,
       "reviewed_visual_and_code_sound_simulation": 1,
       "reviewed_visual_and_code_sparse_grid_cell_exit_marching_deep": 1,
+      "reviewed_visual_and_code_spectral_path_tracer": 1,
       "reviewed_visual_and_code_sphere_uv_projection_study_deep": 1,
       "reviewed_visual_and_code_spherical_harmonics_mit": 1,
       "reviewed_visual_and_code_split4_greeble_cc_by_nc_sa": 1,
@@ -370,6 +373,7 @@
       "reviewed_visual_and_code_subsurface_lighting_model": 1,
       "reviewed_visual_and_code_synthwave_raymarch_crt_music": 1,
       "reviewed_visual_and_code_teacup_sdf_cloud_sea_micro_scene_deep": 1,
+      "reviewed_visual_and_code_terrain_erosion_filter": 1,
       "reviewed_visual_and_code_terrian_feedback_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_texture_input": 11,
       "reviewed_visual_and_code_texture_input_cc_by_nc_sa_component": 2,
@@ -442,7 +446,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 662
+        "count": 663
       },
       {
         "id": "raymarching-sdf",
@@ -452,22 +456,22 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 561
+        "count": 560
       },
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 204
+        "count": 203
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 425
+        "count": 423
       },
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 266
+        "count": 265
       },
       {
         "id": "lighting-materials",
@@ -477,7 +481,7 @@
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 81
+        "count": 80
       },
       {
         "id": "postprocessing",
@@ -502,7 +506,7 @@
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 347
+        "count": 345
       },
       {
         "id": "audio-sound",
@@ -522,12 +526,12 @@
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 153
+        "count": 152
       },
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 700
+        "count": 697
       }
     ],
     "pass_types": [

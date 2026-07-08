@@ -40,13 +40,13 @@
 | #82 Himalayas / 雪山与实时体积云综合场景 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个雪山与实时体积云综合场景。它用程序高度场生成喜马拉雅式山脉，用预计算噪声 buffer 生成云基础和细节，再通过体积积分、自阴影、天空散射、地形光照和时间重投影做出电影感雪山云海。 | [doc](../../../deep-generated/shaders/MdGfzh-Himalayas.md) |
 | #253 Mouse-Paint Eroded Mountains / 可鼠标绘制的实时侵蚀山地 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个可鼠标绘制的实时侵蚀山地 shader。用户先用笔刷塑造高度场，缓冲区再通过堆叠沟壑式侵蚀滤镜生成山脊、排水沟、雪线和植被分布，最后用地形 raymarch、海水反射和大气光照渲染成孤岛山脉。 | [doc](../../../deep-generated/shaders/sf23W1-Mouse-Paint_Eroded_Mountains.md) |
 | #276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个多 pass 阿尔卑斯山体与体积云 shader。它用 fBm 高度场渲染山脉，用 Perlin/Worley 噪声和光照积分生成可昼夜变化的厚云层，再通过时间稳定、镜头光晕和 tone mapping 合成夜空或日照山景。 | [doc](../../../deep-generated/shaders/ttcSD8-Swiss_Alps.md) |
-| #687 Advanced Terrain Erosion Filter / 程序化水体或海面效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | Advanced Terrain Erosion Filter 是一个程序化水体或海面效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、height-field … | [doc](../../../deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md) |
+| #687 Advanced Terrain Erosion Filter / 程序地形侵蚀滤镜 | 已深读，已有二次复查记录（reviewed_visual_and_code_terrain_erosion_filter） | Advanced Terrain Erosion Filter 是一个程序地形侵蚀滤镜。它先用基础 FBM 高度场生成山体，再用 ErosionFilter() 叠加多层沿坡向组织的 faded gullies，输出高度偏移、坡度变化、侵… | [doc](../../../deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md) |
 | #688 Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形” | 已深读，已有二次复查记录（reviewed_visual_and_code_restricted） | Sphere FBM Terrain 的核心不是“噪声高度地形”，而是“由随机球体构成的多尺度 SDF 地形”。它展示了 SDF fBm 可以避免传统高度场在悬垂、凹洞、遮挡处的 marching artifact；同时也展示了在高成本 … | [doc](../../../deep-generated/shaders/3dGSWR-Sphere_FBM_Terrain.md) |
 | #859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra... | 已深读，已有二次复查记录（reviewed_visual_and_code_eroded_terrain_noise_mit_mixed） | 一个用解析导数噪声模拟侵蚀沟壑的 procedural terrain noise 样本。Buffer A 负责生成高度和导数，Image 默认展示灰度 heightmap，也可切换为简单 3D terrain 或着色高度图。 | [doc](../../../deep-generated/shaders/MtGcWh-Eroded_Terrain_Noise.md) |
 
 ### 横向比较顺序
 
-- 高度场追踪：海面、地形与单值表面：12 个。先读 #687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra...、#922 Terrian / 程序雪山峡谷与水面场景，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 高度场追踪：海面、地形与单值表面：12 个。先读 #687 Advanced Terrain Erosion Filter / 程序地形侵蚀滤镜、#859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra...、#922 Terrian / 程序雪山峡谷与水面场景，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - SDF 基元、布尔组合与 Raymarching：7 个。先读 #773 grass field with blades / SDF 独立草叶草场、#688 Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形”、#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 云、雾、烟与体积积分：7 个。先读 #82 Himalayas / 雪山与实时体积云综合场景、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#751 [SH16B] valley flight / 山谷飞行 raymarch，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Hash、随机、噪声与 fBM：2 个。先读 #966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#516 Desert Sand / 程序化沙漠地形 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
@@ -69,15 +69,15 @@
 | 技术实现/运行能力/可完整预览 | 32 |
 | 技术实现/几何生成/SDF_Raymarching | 31 |
 | 技术实现/渲染与材质/法线_阴影_AO | 30 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 28 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 29 |
+| 技术实现/几何生成/高度场追踪 | 26 |
 | 技术实现/音视频与输入/纹理采样 | 26 |
-| 技术实现/渲染与材质/体积渲染 | 25 |
 | 技术实现/运行能力/依赖外部媒体 | 25 |
-| 技术实现/几何生成/高度场追踪 | 22 |
+| 技术实现/渲染与材质/体积渲染 | 24 |
 | 技术实现/程序信号/fBM_多层噪声 | 18 |
 | 技术实现/状态与模拟/多 Pass 管线 | 17 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 15 |
-| 技术实现/程序信号/Hash_随机 | 13 |
+| 技术实现/程序信号/Hash_随机 | 14 |
 
 ## 技术簇与合并阅读
 
@@ -85,11 +85,11 @@
 
 ### 高度场追踪：海面、地形与单值表面（12）
 
-合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/高度场追踪、技术实现/渲染与材质/体积渲染。 本章目标仍然是：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
+合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/高度场追踪、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #687 Advanced Terrain Erosion Filter / 程序化水体或海面效果 | 5 | 参考 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用高度场求交和法线估计构造地形、水面或海面。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；… |
+| #687 Advanced Terrain Erosion Filter / 程序地形侵蚀滤镜 | 5 | 参考 | 用 Buffer A 预计算高度、侵蚀量、ridge map 和树木分布，再让 Image pass 专注渲染。；沿坡向叠加多 octave gullies，比单纯 height… |
 | #859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra... | 4 | 教程 | 先生成带解析导数的基础 terrain，再用导数方向驱动 erosion noise，可得到顺坡流动的沟壑。；每一层 erosion 的导数继续影响下一层方向，可以自然产生分叉结… |
 | #922 Terrian / 程序雪山峡谷与水面场景 | 4 | 核心 | 高度场地形可用 log-bisection tracing 提高交点稳定性。；地形材质不要只看高度，也要结合坡度、法线、纹理和雪线。；水面单独求交后再与地形/天空合成，结构比把水… |
 | #18 Elevated / 程序化山地飞行场景 | 4 | 核心 | 地形 shader 应区分低/中/高精度高度函数，兼顾速度和细节。；相机路径是效果的一部分，不是附属功能。；雾和远景云能隐藏高度场远处细节不足。 |
@@ -98,7 +98,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（7）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。 本章目标仍然是：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机。 本章目标仍然是：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -111,7 +111,7 @@
 
 ### 云、雾、烟与体积积分（7）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览。 本章目标仍然是：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -172,7 +172,7 @@
 
 **对照阅读**
 
-#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#688 Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形”、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果
+#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#688 Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形”、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#751 [SH16B] valley flight / 山谷飞行 raymarch
 
 **边界与注意**
 
@@ -210,7 +210,7 @@ Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导
 
 **对照阅读**
 
-#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#751 [SH16B] valley flight / 山谷飞行 raymarch、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra...
+#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#751 [SH16B] valley flight / 山谷飞行 raymarch、#859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra...、#272 Frozen Barrens / 多 pass 科幻冰原 shader
 
 **边界与注意**
 
@@ -248,7 +248,7 @@ Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导
 
 **对照阅读**
 
-#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#272 Frozen Barrens / 多 pass 科幻冰原 shader、#966 Paroi Jaune / 黄色岩壁/地貌特写 shader
+#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#272 Frozen Barrens / 多 pass 科幻冰原 shader、#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#93 Cloudy Terrain / 体积树林和云层的地形飞行场景
 
 **边界与注意**
 
@@ -286,7 +286,7 @@ Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导
 
 **对照阅读**
 
-#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#751 [SH16B] valley flight / 山谷飞行 raymarch、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#272 Frozen Barrens / 多 pass 科幻冰原 shader
+#687 Advanced Terrain Erosion Filter / 程序地形侵蚀滤镜、#751 [SH16B] valley flight / 山谷飞行 raymarch、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#272 Frozen Barrens / 多 pass 科幻冰原 shader
 
 **边界与注意**
 
@@ -301,7 +301,7 @@ Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、鼠标、纹理采样、抗锯齿、Bloom_Glow
+- 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、鼠标、纹理采样、抗锯齿、Bloom_Glow
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 10，texture 2；预览 完整可预览
 
 **为什么读它**
@@ -324,7 +324,7 @@ Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导
 
 **对照阅读**
 
-#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#272 Frozen Barrens / 多 pass 科幻冰原 shader、#751 [SH16B] valley flight / 山谷飞行 raymarch、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果
+#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#272 Frozen Barrens / 多 pass 科幻冰原 shader、#751 [SH16B] valley flight / 山谷飞行 raymarch、#82 Himalayas / 雪山与实时体积云综合场景
 
 **边界与注意**
 
@@ -332,27 +332,27 @@ Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导
 - 截图处于较暗夜景状态，白天/黄昏效果需另取样本补充。
 - 分类时应标为 volumetric clouds、terrain rendering、day-night sky、multi-pass postprocess。
 
-### #687 Advanced Terrain Erosion Filter / 程序化水体或海面效果
+### #687 Advanced Terrain Erosion Filter / 程序地形侵蚀滤镜
 
 - 原站：https://www.shadertoy.com/view/wXcfWn
 - 深读：[doc](../../../deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、云、雾、烟与体积积分、键盘、Bloom_Glow、色调映射、fBM_多层噪声
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_terrain_erosion_filter）
+- 技术标签：高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、云、雾、烟与体积积分、高度场追踪、SDF_Raymarching、键盘、鼠标
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-Advanced Terrain Erosion Filter 是一个程序化水体或海面效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、height-field / terrain tracing、procedural noise / fbm、Voronoi / cellular。它还会采样 keyboard 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Advanced Terrain Erosion Filter 是一个程序地形侵蚀滤镜。它先用基础 FBM 高度场生成山体，再用 ErosionFilter() 叠加多层沿坡向组织的 faded gullies，输出高度偏移、坡度变化、侵蚀强度和 ridge map。Image pass 读取这些 packed 数据做高度场 ray marching、树木/排水纹理、天空雾化和材质光照。它适合放入“地形生成 / 侵蚀地貌 / 高度场渲染”的核心教材，而不是水面或 path tracing 样本。
 
 **做法拆解**
 
-代码结构初判为 buffer + image，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；height-field: height-field / terrain tracing；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：1411 - GLSL 字节数：52544 - 主要函数名：AnimateLoHi, AnimateTo, AnimateWaveTo, CameraRay, CameraRotation, D_GGX, ErosionFilter, F_Schlick, Fd_Burley,…
+代码结构初判为 buffer + image，复杂度为 high。 主要技术归类为：height-field / terrain tracing；procedural noise / FBM；Phacelle Noise；多 octave faded gullies；ridge map；PBR-ish terrain shading；sky / fog / tonemapping；keyboard 对比切换。它不是 path tracing，也不是体积云/体积渲染；FractalNoise 是多层噪声函数名，不是分形折叠几何。 - GLSL 行数：1411 - GLSL 字节数：52544 - 主要函数名：AnimateLoHi, AnimateTo, AnimateWaveTo, CameraRay, CameraRotation, D_GGX, ErosionFilter, F_Schlick, Fd_Burley, Fd_Lambert, FractalNoise, GetChannel0, GetChannel0Data, GetChannel1, GetMouseWorldPos, GetRay, GetReflection, GetTreesAmount, GetUV, Heightmap, PhacelleNoise, PhaseMie, PhaseRayleigh, Shade, SkyColor, Tonemap_ACES, V_SmithGGXCorrelated, boxIntersection, ease_out, hash, mainImage, map, mapHeight, march…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用高度场求交和法线估计构造地形、水面或海面。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+用 Buffer A 预计算高度、侵蚀量、ridge map 和树木分布，再让 Image pass 专注渲染。；沿坡向叠加多 octave gullies，比单纯 height noise 更像真实侵蚀沟和排水纹。；ridge map 可以同时服务排水、植被、材质分层和调试视图。；高度场 ray marching 只需要快速 mapHeight()，命中后再读取完整 packed 数据，可降低渲染成本。；Enter 键对比开关和 SHOW_RIDGEMAP / SHOW_BUFFER / SHOW_NORMALS 宏适合做教学拆分。
 
 **学习动作**
 
@@ -362,13 +362,13 @@ Advanced Terrain Erosion Filter 是一个程序化水体或海面效果。代码
 
 **对照阅读**
 
-#751 [SH16B] valley flight / 山谷飞行 raymarch、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#55 Volcanic / 外星火山地形 shader、#966 Paroi Jaune / 黄色岩壁/地貌特写 shader
+#751 [SH16B] valley flight / 山谷飞行 raymarch、#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#55 Volcanic / 外星火山地形 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000144-wXcfWn-Advanced_Terrain_Erosion_Filter/thumbnail.jpg
+- 当前没有本地 render sample，前端预览应使用 thumbnail，并标记为 visual-only。
+- 这是侵蚀近似滤镜，不是完整水力侵蚀模拟；没有水量、沉积物传输或迭代流场守恒。
+- FractalNoise、SkyColor、PhaseMie 等函数名容易触发误分类，索引时应以 ErosionFilter() 和 Heightmap() 为主线。
 
 ### #688 Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形”
 
@@ -377,7 +377,7 @@ Advanced Terrain Erosion Filter 是一个程序化水体或海面效果。代码
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、抗锯齿、fBM_多层噪声、Hash_随机
+- 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、高度场追踪、SDF_Raymarching、纹理采样、抗锯齿、fBM_多层噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
 **为什么读它**
@@ -438,7 +438,7 @@ Sphere FBM Terrain 的核心不是“噪声高度地形”，而是“由随机�
 
 **对照阅读**
 
-#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#922 Terrian / 程序雪山峡谷与水面场景、#751 [SH16B] valley flight / 山谷飞行 raymarch
+#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#922 Terrian / 程序雪山峡谷与水面场景、#751 [SH16B] valley flight / 山谷飞行 raymarch、#55 Volcanic / 外星火山地形 shader
 
 **边界与注意**
 
@@ -476,7 +476,7 @@ Terrian 是一个程序雪山峡谷与水面场景。Buffer A 里完成高度场
 
 **对照阅读**
 
-#859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra...、#751 [SH16B] valley flight / 山谷飞行 raymarch、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#272 Frozen Barrens / 多 pass 科幻冰原 shader
+#859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra...、#751 [SH16B] valley flight / 山谷飞行 raymarch、#272 Frozen Barrens / 多 pass 科幻冰原 shader、#18 Elevated / 程序化山地飞行场景
 
 **边界与注意**
 
@@ -551,7 +551,7 @@ Buffer A 渲染主画面，Image 输出。noise/fbm4 由 2D texture 派生 3D �
 
 **对照阅读**
 
-#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#150 Mountains / 程序山脉/森林海岸地形 shader
+#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#150 Mountains / 程序山脉/森林海岸地形 shader、#751 [SH16B] valley flight / 山谷飞行 raymarch
 
 **边界与注意**
 
@@ -604,7 +604,7 @@ terrain heightfield 可以用 distance-like map 做 raymarch，不必是真正�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：高度场追踪：海面、地形与单值表面、云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、高度场追踪、SDF_Raymarching、鼠标、纹理采样、视频输入
+- 技术标签：高度场追踪：海面、地形与单值表面、云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、高度场追踪、SDF_Raymarching、鼠标、纹理采样、fBM_多层噪声
 - Pass/Input：pass image 1；input musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -627,7 +627,7 @@ terrain heightfield 可以用 distance-like map 做 raymarch，不必是真正�
 
 **对照阅读**
 
-#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#55 Volcanic / 外星火山地形 shader、#107 Frozen wasteland / 寒冷荒原 raymarch 场景
+#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#55 Volcanic / 外星火山地形 shader、#107 Frozen wasteland / 寒冷荒原 raymarch 场景、#751 [SH16B] valley flight / 山谷飞行 raymarch
 
 **边界与注意**
 
@@ -642,7 +642,7 @@ terrain heightfield 可以用 distance-like map 做 raymarch，不必是真正�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
+- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪、SDF_Raymarching、鼠标、纹理采样、Bloom_Glow
 - Pass/Input：pass buffer 4，image 1；input buffer 5，texture 4；预览 完整可预览
 
 **为什么读它**
@@ -665,7 +665,7 @@ Buffer A 是主场景。Terrain 生成起伏雪地高度，Scene 把地形距离
 
 **对照阅读**
 
-#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#751 [SH16B] valley flight / 山谷飞行 raymarch
+#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#751 [SH16B] valley flight / 山谷飞行 raymarch、#82 Himalayas / 雪山与实时体积云综合场景
 
 **边界与注意**
 
@@ -703,7 +703,7 @@ Buffer A 是主场景。Terrain 生成起伏雪地高度，Scene 把地形距离
 
 **对照阅读**
 
-#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra...、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader
+#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra...、#687 Advanced Terrain Erosion Filter / 程序地形侵蚀滤镜、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader
 
 **边界与注意**
 
@@ -778,7 +778,7 @@ Buffer A 是主场景。Terrain 生成起伏雪地高度，Scene 把地形距离
 
 **对照阅读**
 
-#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra...
+#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#687 Advanced Terrain Erosion Filter / 程序地形侵蚀滤镜、#859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra...
 
 **边界与注意**
 
@@ -854,7 +854,7 @@ Buffer A 是主渲染，Image pass 做运动模糊和暗角。envelope 用纹理
 
 **对照阅读**
 
-#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#272 Frozen Barrens / 多 pass 科幻冰原 shader、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果
+#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#272 Frozen Barrens / 多 pass 科幻冰原 shader、#751 [SH16B] valley flight / 山谷飞行 raymarch
 
 **边界与注意**
 
@@ -1005,7 +1005,7 @@ Image pass 的核心是带 stack 的 sphere tracing。Terrain 从多张纹理取
 
 **对照阅读**
 
-#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#751 [SH16B] valley flight / 山谷飞行 raymarch、#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#55 Volcanic / 外星火山地形 shader
+#751 [SH16B] valley flight / 山谷飞行 raymarch、#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#55 Volcanic / 外星火山地形 shader、#150 Mountains / 程序山脉/森林海岸地形 shader
 
 **边界与注意**
 

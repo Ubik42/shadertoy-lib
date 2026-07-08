@@ -635,7 +635,7 @@ Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 教程，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue）
-- 技术标签：星空、星云、行星与宇宙尺度、相机射线与解析几何求交、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、视频输入、Bloom_Glow、色调映射
+- 技术标签：星空、星云、行星与宇宙尺度、相机射线与解析几何求交、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、Bloom_Glow、色调映射、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

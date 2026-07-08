@@ -275,7 +275,7 @@ Image pass 加 Sound pass。Image 代码用 cueINCLOUDS、cueFLYIN、cueFRONTOF�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：大型场景组织、材质 ID、模块化与镜头、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、视频输入、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -350,7 +350,7 @@ Image pass 是完整的 256x192 ZX Spectrum 屏幕模拟。顶部大量 fnt* 常
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cinematic_timeline_sound_pass）
-- 技术标签：音频、鼠标、键盘与交互控制、大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Sound Pass 合成声音、纹理采样、视频输入、色调映射
+- 技术标签：音频、鼠标、键盘与交互控制、大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Sound Pass 合成声音、纹理采样、色调映射、fBM_多层噪声
 - Pass/Input：pass image 1，sound 1；input texture 5；预览 完整可预览
 
 **为什么读它**
@@ -426,7 +426,7 @@ Image pass 开头用宏开关组织模块：ROOM、CITY、EXPLOSIONS、PARTICLES
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 参考，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound_limited）
-- 技术标签：音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、Sound Pass 合成声音、纹理采样、视频输入、CRT_Glitch_扫描线、Value_Perlin_Simplex 噪声
+- 技术标签：音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、Sound Pass 合成声音、纹理采样、CRT_Glitch_扫描线、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1，sound 1；input texture 2；预览 完整可预览
 
 **为什么读它**
@@ -463,7 +463,7 @@ Image pass 的重点是样本块图像压缩/合成。decodeBlock(bits) 从一�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、Sound Pass 合成声音、视频输入、CRT_Glitch_扫描线、Value_Perlin_Simplex 噪声
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、Sound Pass 合成声音、CRT_Glitch_扫描线、Value_Perlin_Simplex 噪声、依赖音频
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

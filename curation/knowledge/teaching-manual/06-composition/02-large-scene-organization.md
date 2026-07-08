@@ -68,15 +68,15 @@
 |---|---:|
 | 技术实现/几何生成/SDF_Raymarching | 44 |
 | 技术实现/运行能力/可完整预览 | 41 |
-| 技术实现/渲染与材质/法线_阴影_AO | 37 |
+| 技术实现/渲染与材质/法线_阴影_AO | 36 |
 | 技术实现/运行能力/依赖外部媒体 | 30 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 28 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 29 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 27 |
 | 技术实现/音视频与输入/纹理采样 | 25 |
+| 技术实现/渲染与材质/体积渲染 | 23 |
 | 技术实现/状态与模拟/多 Pass 管线 | 23 |
-| 技术实现/程序信号/Hash_随机 | 22 |
+| 技术实现/程序信号/Hash_随机 | 21 |
 | 技术实现/状态与模拟/反馈 Buffer | 21 |
-| 技术实现/渲染与材质/体积渲染 | 20 |
 | 技术实现/后处理/色调映射 | 19 |
 
 ## 技术簇与合并阅读
@@ -98,7 +98,7 @@
 
 ### 地形、山谷、沙漠与自然场景（8）
 
-合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -111,7 +111,7 @@
 
 ### 星空、星云、行星与宇宙尺度（4）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/后处理/Bloom_Glow、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/后处理/Bloom_Glow、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -132,7 +132,7 @@
 
 ### 水体与海面（2）
 
-合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/几何生成/高度场追踪、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -242,7 +242,7 @@
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue_restricted_source）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、曲线_线段距离、SDF_Raymarching、纹理采样、视频输入、Blur_Gaussian_Bokeh
+- 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、曲线_线段距离、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass buffer 2，common 1，image 1；input texture 6，buffer 3；预览 完整可预览
 
 **为什么读它**
@@ -660,7 +660,7 @@ On the salt lake 是一个单 pass SDF 人物步行动画。它把关键帧骨�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_texture_input_motion_blur）
-- 技术标签：地形、山谷、沙漠与自然场景、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Cubemap、纹理采样、Blur_Gaussian_Bokeh
+- 技术标签：地形、山谷、沙漠与自然场景、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、高度场追踪、SDF_Raymarching、Cubemap、纹理采样
 - Pass/Input：pass buffer 2，image 1；input buffer 4，texture 2，cubemap 1；预览 完整可预览
 
 **为什么读它**
@@ -1002,7 +1002,7 @@ CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、SDF_Raymarching、2D SDF 图形、纹理采样、视频输入、抗锯齿
+- 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、SDF_Raymarching、2D SDF 图形、纹理采样、抗锯齿、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input texture 3，buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -1040,7 +1040,7 @@ CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照、SDF_Raymarching、键盘、纹理采样、视频输入、抗锯齿
+- 技术标签：SDF 基元、布尔组合与 Raymarching、星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、键盘、纹理采样、抗锯齿
 - Pass/Input：pass common 1，image 1；input keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
@@ -1154,7 +1154,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样、视频输入
+- 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样、色散_RGB Shift
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1340,7 +1340,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：地形、山谷、沙漠与自然场景、SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、视频输入、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：地形、山谷、沙漠与自然场景、SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、色调映射、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -1416,7 +1416,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sdf_character_portrait_restricted）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、SDF_Raymarching、纹理采样、视频输入、抗锯齿、Blur_Gaussian_Bokeh
+- 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、SDF_Raymarching、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、fBM_多层噪声
 - Pass/Input：pass buffer 2，common 1，image 1；input texture 4，buffer 3，volume 2；预览 完整可预览
 
 **为什么读它**
@@ -1754,7 +1754,7 @@ Voronoi 最近点可以给对象 id，次近距离差可以给街道/边界。�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、风格化插画、海报、笔触与非真实感渲染、解析几何求交、SDF_Raymarching、音乐 FFT、视频输入、抗锯齿
+- 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、风格化插画、海报、笔触与非真实感渲染、解析几何求交、SDF_Raymarching、音乐 FFT、抗锯齿、Bloom_Glow
 - Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -1906,7 +1906,7 @@ castRay(vec3 eye, vec3 ray) 是主渲染器。它先确定相机所在 grid cell
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_ocean_cloud_cube_taa）
-- 技术标签：水体与海面、云、雾、烟与体积积分、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow、色散_RGB Shift
+- 技术标签：水体与海面、云、雾、烟与体积积分、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow
 - Pass/Input：pass buffer 3，image 1；input buffer 4，texture 3，volume 1；预览 完整可预览
 
 **为什么读它**

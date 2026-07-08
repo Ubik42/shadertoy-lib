@@ -74,10 +74,10 @@
 | 技术实现/状态与模拟/多 Pass 管线 | 19 |
 | 技术实现/程序信号/Hash_随机 | 18 |
 | 技术实现/几何生成/SDF_Raymarching | 17 |
-| 技术实现/音视频与输入/视频输入 | 16 |
 | 技术实现/渲染与材质/法线_阴影_AO | 15 |
 | 技术实现/后处理/色散_RGB Shift | 14 |
 | 技术实现/音视频与输入/鼠标 | 13 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 13 |
 
 ## 技术簇与合并阅读
 
@@ -265,7 +265,7 @@ pow(radius / distance, intensity) 是快速做 UI 光点、法术光晕、metaba
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 教程，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue_cc_by_nc_sa_3）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、视频输入、Blur_Gaussian_Bokeh、分形_空间折叠、体积渲染
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、分形_空间折叠、体积渲染、可完整预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -606,7 +606,7 @@ Analytical Motionblur 3D 可作为“无需时间超采样的几何运动模糊�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_crt_multipass_tutorial）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、视频输入、Bloom_Glow、色散_RGB Shift、CRT_Glitch_扫描线、可完整预览、多 Pass 管线
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、Bloom_Glow、色散_RGB Shift、CRT_Glitch_扫描线、可完整预览、多 Pass 管线
 - Pass/Input：pass buffer 2，image 1；input buffer 3；预览 完整可预览
 
 **为什么读它**
@@ -720,7 +720,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：5 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
-- 技术标签：体素、网格遍历与离散空间、SDF 基元、布尔组合与 Raymarching、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、体素_网格遍历、纹理采样、视频输入、Hash_随机
+- 技术标签：体素、网格遍历与离散空间、SDF 基元、布尔组合与 Raymarching、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、体素_网格遍历、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input texture 2，buffer 1；预览 完整可预览
 
 **为什么读它**
@@ -1024,7 +1024,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、视频输入、Blur_Gaussian_Bokeh、色散_RGB Shift、可完整预览、依赖外部媒体
+- 技术标签：纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、Blur_Gaussian_Bokeh、色散_RGB Shift、可完整预览、依赖外部媒体、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
 **为什么读它**
@@ -1062,7 +1062,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 进阶，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：流体、粒子、反应扩散与元胞自动机、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、键盘、鼠标、纹理采样、视频输入、Domain Warping
+- 技术标签：流体、粒子、反应扩散与元胞自动机、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、键盘、鼠标、纹理采样、Domain Warping、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 2，image 1；input buffer 4，keyboard 2，texture 2；预览 视觉可预览
 
 **为什么读它**
@@ -1478,7 +1478,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 案例，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、音频、鼠标、键盘与交互控制、曲线_线段距离、鼠标、视频输入、Blur_Gaussian_Bokeh、Hash_随机、反射_折射_Fresnel
+- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、音频、鼠标、键盘与交互控制、曲线_线段距离、鼠标、Blur_Gaussian_Bokeh、Hash_随机、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -1515,7 +1515,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 进阶，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、纹理采样、视频输入、抗锯齿、Bloom_Glow、Blur_Gaussian_Bokeh、CRT_Glitch_扫描线
+- 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、纹理采样、抗锯齿、Bloom_Glow、Blur_Gaussian_Bokeh、CRT_Glitch_扫描线、Hash_随机
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 3，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1741,7 +1741,7 @@ noise 是简单 value noise。map(vec2 p, float offset) 先用正弦扰动坐标
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、SDF_Raymarching、鼠标、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声
+- 技术标签：火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、SDF_Raymarching、鼠标、Bloom_Glow、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**

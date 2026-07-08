@@ -136,6 +136,36 @@
         "visual-composition",
         "volumetric-clouds"
       ]
+    },
+    "7tjSDh": {
+      "remove": [
+        "visual-composition",
+        "water-terrain-nature"
+      ]
+    },
+    "4s3cRr": {
+      "remove": [
+        "procedural-noise",
+        "visual-composition"
+      ]
+    },
+    "wXcfWn": {
+      "remove": [
+        "fractal-folding",
+        "optimization-code-golf",
+        "path-tracing",
+        "space-energy",
+        "visual-composition",
+        "volumetric-clouds"
+      ]
+    },
+    "lsV3zV": {
+      "remove": [
+        "procedural-noise",
+        "space-energy",
+        "visual-composition",
+        "volumetric-clouds"
+      ]
     }
   }
 }

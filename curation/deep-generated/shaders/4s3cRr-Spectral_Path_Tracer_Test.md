@@ -7,12 +7,12 @@ author: P_Malin
 source_url: https://www.shadertoy.com/view/4s3cRr
 local_folder: assets/love-top-1000/000165-4s3cRr-Spectral_Path_Tracer_Test
 render_sample: artifacts/render-samples/4s3cRr-Spectral_Path_Tracer_Test.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_spectral_path_tracer
 ```
 
 ## 视觉判断
 
-截图是一个带玻璃球、发光体和地面的室内测试场景，画面噪声明显但内容完整。它是渐进式 Monte Carlo path tracer，本地单次采样/短等待下未充分收敛，噪声属于预期现象。
+截图是一个透明玻璃、酒液、金属、发光体和纹理地面组成的材质测试场。画面噪声明显但内容完整；噪声来自渐进式 Monte Carlo path tracer 在本地短时间采样下没有充分收敛，不是程序噪声纹理。视觉主体应看作“玻璃/透明介质/光谱色散材质测试”，不是建筑空间。
 
 ## 代码理解
 
@@ -26,7 +26,7 @@ Buffer B 默认开启 `SPECTRAL=1`，也支持 RGB 分支。每条路径随机�
 
 ## 重写简介
 
-一个 Shadertoy 上的光谱路径追踪实验。它把波长采样、CIE/XYZ/sRGB 转换、色散折射、吸收散射、景深、bloom 和飞行相机都塞进多 pass 渐进渲染流程。
+一个 Shadertoy 上的光谱路径追踪实验。它把波长采样、CIE/XYZ/sRGB 转换、色散折射、吸收散射、玻璃/酒液介质、景深、bloom 和飞行相机都塞进多 pass 渐进渲染流程，是学习“透明材质为什么需要按波长追踪”的重点案例。
 
 ## 可复用技巧
 
@@ -48,3 +48,13 @@ Buffer B 默认开启 `SPECTRAL=1`，也支持 RGB 分支。每条路径随机�
 - 资源判断：没有模型、视频、声音、volume 或 musicstream；依赖 cubemap、纹理、keyboard 和反馈 buffer。它是算法/色彩科学样本，不是媒体资源驱动样本。
 - 当前预览问题：静态截图噪声来自短时间 Monte Carlo 收敛不足；交互相机和累积 path count 无法在单张预览里完整体现。
 - 知识库用途：适合作为“光谱渲染入门到 GLSL 实现”“玻璃/酒液色散介质”“CIE/XYZ/sRGB 转换表”“路径追踪状态 buffer”的重点案例。
+
+## 质量审计记录
+
+审计日期：2026-07-08
+
+主分类应偏向“材质与物体 / 玻璃_水晶_宝石”，因为画面主体是透明球、酒液、折射和色散材质。场景有地面和环境反射，但它不是建筑/室内空间展示；多彩颗粒也不是 procedural noise，而是路径追踪采样噪声。
+
+技术标签保留“路径追踪”“PBR_BRDF / GGX”“反射_折射_Fresnel”“体积渲染/介质散射”“Cubemap”“纹理采样”“键盘交互”“多 Pass 管线”。这里的体积相关来自 `Scene_GetMedium()` 的吸收、散射和介质寿命，而不是云层或雾景主题；它没有模型、视频、音乐或 Shadertoy volume 资源。
+
+教学定位：它适合放在“光谱路径追踪 / 透明介质 / 色彩科学”链路。学习时先看 Common 里的 CIE 与色域转换，再看 Buffer A 的状态 buffer，最后读 Buffer B 中 `SPECTRAL=1`、`Scene_GetMedium()`、`TraceScene()` 和累积逻辑。

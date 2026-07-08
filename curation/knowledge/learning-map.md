@@ -89,7 +89,7 @@ Topics: `lighting-materials`, `path-tracing`, `postprocessing`, `texture-media`
 | Image Based PBR Material | Shadertoy 版 image based PBR 材质实验 | `ld3SRr` | Bers | 218 | [doc](../deep-generated/shaders/ld3SRr-Image_Based_PBR_Material.md) | 一个 Shadertoy 版 image based PBR 材质实验。它用滑杆控制材质参数，用 buffer 生成 roughness/scratch 贴图，再通过 cubemap HDR 重映射、GGX/Schlick Fresnel 和 impor... |
 | Radiance Cascades | 这是一个把 Radiance Cascades 论文思路压进... | `mtlBzX` | fad | 184 | [doc](../deep-generated/shaders/mtlBzX-Radiance_Cascades.md) | 这是一个把 Radiance Cascades 论文思路压进 Shadertoy 的交互式 2D 全局光照系统。它用 Buffer A/B 把鼠标笔刷变成 signed distance + emissivity 的可编辑场景，用 Cube A 把多层级... |
 | Path Tracer MIS (progressive) | 本地截图是黑屏，只显示画布边框和 preview overlay | `MsXfz4` | koiava | 174 | [doc](../deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md) | 一个 progressive MIS path tracer。它在 Buffer A 中维护相机状态和累积颜色，使用 sphere/plane/cylinder/AABB 场景、纹理材质、GGX BRDF、球光采样和 BSDF 采样的 MIS 组合来计算... |
-| Spectral Path Tracer Test | Shadertoy 上的光谱路径追踪实验 | `4s3cRr` | P_Malin | 165 | [doc](../deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md) | 一个 Shadertoy 上的光谱路径追踪实验。它把波长采样、CIE/XYZ/sRGB 转换、色散折射、吸收散射、景深、bloom 和飞行相机都塞进多 pass 渐进渲染流程。 |
+| Spectral Path Tracer Test | Shadertoy 上的光谱路径追踪实验 | `4s3cRr` | P_Malin | 165 | [doc](../deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md) | 一个 Shadertoy 上的光谱路径追踪实验。它把波长采样、CIE/XYZ/sRGB 转换、色散折射、吸收散射、玻璃/酒液介质、景深、bloom 和飞行相机都塞进多 pass 渐进渲染流程，是学习“透明材质为什么需要按波长追踪”的重点案例。 |
 | Multiple Transparency | 手动 ray stack 的多透明物体实验 | `XtyGWD` | P_Malin | 152 | [doc](../deep-generated/shaders/XtyGWD-Multiple_Transparency.md) | 一个手动 ray stack 的多透明物体实验。它在 Buffer A 中构造反射/折射子光线栈，反向累积颜色和吸收，再由 Image pass 做景深和调色，展示多层玻璃、酒液和高光互相穿透的效果。 |
 | Raytraced Rolling Ball | 实时伪路径追踪走廊场景 | `DstcWn` | Shane | 151 | [doc](../deep-generated/shaders/DstcWn-Raytraced_Rolling_Ball.md) | Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析球体/盒体求交、程序化 emissive 方格、多跳粗糙反射和 temporal accumulation 生成彩色全局光照，再用深度场景深和硬件 bloom 做最终镜头... |
 
@@ -118,21 +118,21 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 
 | Topic | Count | Page |
 |---|---:|---|
-| Shader 基础与坐标系统 | 662 | [open](topics/shader-fundamentals.md) |
+| Shader 基础与坐标系统 | 663 | [open](topics/shader-fundamentals.md) |
 | Raymarching / SDF | 782 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 561 | [open](topics/procedural-noise.md) |
-| Fractal / Folding | 204 | [open](topics/fractal-folding.md) |
-| Volumetric / Clouds / Atmosphere | 425 | [open](topics/volumetric-clouds.md) |
-| Water / Terrain / Nature | 266 | [open](topics/water-terrain-nature.md) |
+| Procedural Noise / fBM | 560 | [open](topics/procedural-noise.md) |
+| Fractal / Folding | 203 | [open](topics/fractal-folding.md) |
+| Volumetric / Clouds / Atmosphere | 423 | [open](topics/volumetric-clouds.md) |
+| Water / Terrain / Nature | 265 | [open](topics/water-terrain-nature.md) |
 | Lighting / Materials | 776 | [open](topics/lighting-materials.md) |
-| Path Tracing / Ray Tracing | 81 | [open](topics/path-tracing.md) |
+| Path Tracing / Ray Tracing | 80 | [open](topics/path-tracing.md) |
 | Postprocess / Image Filter | 441 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 350 | [open](topics/multi-pass-feedback.md) |
 | Simulation / Fluid State | 224 | [open](topics/simulation-fluid.md) |
 | Patterns / Geometry / Tiling | 446 | [open](topics/patterns-geometry.md) |
-| Space / Fire / Energy | 347 | [open](topics/space-energy.md) |
+| Space / Fire / Energy | 345 | [open](topics/space-energy.md) |
 | Audio / Sound | 102 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 391 | [open](topics/interaction-game-ui.md) |
 | Texture / Media Sampling | 492 | [open](topics/texture-media.md) |
-| Optimization / Code Golf | 153 | [open](topics/optimization-code-golf.md) |
-| Visual Composition / Style | 700 | [open](topics/visual-composition.md) |
+| Optimization / Code Golf | 152 | [open](topics/optimization-code-golf.md) |
+| Visual Composition / Style | 697 | [open](topics/visual-composition.md) |
