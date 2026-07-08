@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本 | 已深读，建议二次审计（reviewed_visual_and_code_sound） | Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audiovis 样本。它用简单平面求交组织远近层次，再在每层内部用 SDF 拼管道、齿轮、人物和机甲；声音侧用噪声和 echo 合成蒸汽机械感。适合… | [doc](../../../deep-generated/shaders/Xd2GW3-Industry_II_sound_.md) |
 | #763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本 | 已深读，建议二次审计（reviewed_visual_and_code_creepy_mountains_2d） | 一个很适合学习 2D 氛围剪影的样本。它不用真实体积光，而是多次缩放采样剪影场，把遮挡图案积累成逆光雾效；树、鸟和山脊都由小函数程序化生成。 | [doc](../../../deep-generated/shaders/Xlf3Rj-Creepy_Mountains.md) |
-| #851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader | 已深读，建议二次审计（reviewed_visual_and_code_stippled_ohanami_tree_buffer_paint_deep） | Ohanami Stipple 是一个“程序樱花树 + 点描绘画后处理”的多 pass shader。Buffer A 用 SDF/raymarch 生成树、地面和基础光照；Image pass 读取这张底图，再用随机圆点、亮度驱动半透明… | [doc](../../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
 | #987 Just snow / 纯程序多层视差降雪 shader | 已深读，建议二次审计（reviewed_visual_and_code_hash_parallax_snow_dof_deep） | 一个纯程序多层视差降雪 shader。它把屏幕切成许多随深度缩放的格子层，每层用 hash 在格子内放置随机雪片，再用层编号控制风向、下落速度、大小、亮度和虚焦程度。视觉上看似简单白点，技术上是一个完整的 2D parallax part… | [doc](../../../deep-generated/shaders/ldsGDn-Just_snow.md) |
 
 本章学习目标：学习如何用有限形状、线条、色板和后期构成明确风格。
@@ -69,7 +68,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 30，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 31，二次审计候选 26
 
 高频辅助技术：
 
@@ -807,7 +806,7 @@ deadly_halftones 是一个以程序几何为核心的三维 shader。代码结�
 - 深读：[doc](../../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_stippled_ohanami_tree_buffer_paint_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_stippled_ohanami_tree_buffer_paint_deep）
 - 技术标签：地形、山谷、沙漠与自然场景、Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1；预览 完整可预览
 

@@ -55,6 +55,14 @@ Pass 结构如下：
 - 记录 `NUM_TILE_EVALS`、`RAYTRACE_FIRST_MARCH_DISTANCE`、`RAYMARCH_WITH_LOD` 对质量/性能的影响。
 - 本地动态预览两个 camera path 和 mouse look。
 
+## 二次复查记录
+
+这条应放在“程序 greeble 与矩形 shape grammar”的章节。核心不是单个飞船模型，而是 `Split4` 系列函数把一个矩形 tile 按 `xxx/xyy/xyx/H` 等模板切成四个子块，再由 hash 决定切分比例、高度、旋转和局部递归。大量科技细节来自规则切分的层级组合，而不是手摆模型。
+
+`sd_TechTiles` 把这种 tile 语法映射到局部表面，`sd_DeathStarTrench` 再把它贴到左右墙和底面，形成战壕飞行空间。优化结构也值得单独学：`warpTrace` 先用解析方式跳到粗壳附近，`traceScene` 再 raymarch 细节；`RAYMARCH_WITH_LOD` 让远处或粗略阶段避免完整评估所有小块。
+
+它是大型单文件，宏开关很多，教学时应拆成四层图：Split4 模板、tile 挤出、战壕装配、相机/光照/激光。授权是 CC BY-NC-SA，且主题有明显 fan-art 风险，适合作为程序 greeble 方法学习，不应被当成可直接复用的商业资产。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4tXcRl-Simple_Greeble_-_Split4.md`

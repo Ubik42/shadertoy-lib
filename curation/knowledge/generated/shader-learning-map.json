@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T06:07:43.050Z",
+  "generated_at": "2026-07-08T06:11:30.974Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -119835,6 +119835,7 @@
         "fractal-folding",
         "volumetric-clouds",
         "simulation-fluid",
+        "patterns-geometry",
         "space-energy",
         "texture-media",
         "visual-composition"
@@ -123675,6 +123676,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "fractal-folding",
         "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
@@ -125677,6 +125679,7 @@
         "patterns-geometry",
         "space-energy",
         "interaction-game-ui",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",

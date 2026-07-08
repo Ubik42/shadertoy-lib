@@ -70,7 +70,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 31，二次审计候选 34
+- 整理质量：初次深读 39，二次复查 32，二次审计候选 34
 
 高频辅助技术：
 
@@ -1585,7 +1585,7 @@ noise 函数非常短： 这里没有 hash，也没有插值噪声实现，所�
 - 深读：[doc](../../../deep-generated/shaders/4slGRM-Water.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：1 / 案例，优先级 83
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cosine_refraction_texture_water_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cosine_refraction_texture_water_deep）
 - 技术标签：纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、SDF_Raymarching、纹理采样、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

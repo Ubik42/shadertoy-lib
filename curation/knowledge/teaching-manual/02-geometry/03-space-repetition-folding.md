@@ -61,7 +61,7 @@
 | #873 Flying into digital tunnel / 清楚的程序化数字隧道 | 已深读，建议二次审计（reviewed_visual_and_code_digital_tunnel_cc_by_3） | 一个清楚的程序化数字隧道。它用重复细 box 作为光线段，再通过圆柱边界裁剪成管道，最后在 raymarch 过程中累积颜色和雾，制造高速飞行的运动图形效果。 | [doc](../../../deep-generated/shaders/wsGSRz-Flying_into_digital_tunnel.md) |
 | #950 Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra... | 已深读，建议二次审计（reviewed_visual_and_code_moebius_sdf_ibl_reflection_deep） | 一个结合 Möbius 带造型、环形球重复和 IBL 材质的 raymarch shader。几何上，它用极坐标截面半扭转构造 Möbius 带，用角度重复生成 12 个小球，再和中心球做距离场并集；材质上，它用 cubemap 模糊采样… | [doc](../../../deep-generated/shaders/ldl3zr-M_bius_balls.md) |
 | #893 kaleidoscopic iterative function / 极简 KIFS 分形 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_kifs_axis_rotation_fold_deep） | 一个极简 KIFS 分形 raymarch shader。它对空间点做 13 次时间变化的三轴旋转和 xz 镜像折叠，逐步缩小折叠尺度，再用折叠空间中的球距离生成黑色岩块状分形；固定步数 dive 找主命中和光线遮挡，中心差分求法线，最终… | [doc](../../../deep-generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md) |
-| #910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader | 已深读，建议二次审计（reviewed_visual_and_code_2d_spiral_inversion_iteration_deep） | Iterations - inversion 2 是一个纯 2D 螺旋反演迭代 shader。它对输入点连续执行 48 个移动中心的螺旋反演，每次迭代都在颜色里留下距离衰减痕迹，最后再用亮度梯度做伪法线和暖色光照。它的核心学习价值是：复杂… | [doc](../../../deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md) |
+| #828 String theory / 极短的 2D 迭代线网 shader | 已深读，建议二次审计（reviewed_visual_and_code_2d_iterative_string_lattice_deep） | String theory 是一个极短的 2D 迭代线网 shader。它用一个波形线距离函数作为基本图元，在 26 次循环中不断平移、旋转、镜像折叠坐标，并用 max 方式累积不同颜色层。它说明复杂几何感不一定需要 SDF 或 raym… | [doc](../../../deep-generated/shaders/XdSSz1-String_theory.md) |
 
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 80，二次审计候选 48
+- 整理质量：初次深读 92，二次复查 81，二次审计候选 48
 
 高频辅助技术：
 
@@ -703,7 +703,7 @@ Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差
 
 **对照阅读**
 
-#605 Poincare Disc Animation / 基于圆反演的 Poincare disc 平铺动画、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#574 Linear To Hilbert / Hilbert 曲线重排可视化 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹
+#605 Poincare Disc Animation / 基于圆反演的 Poincare disc 平铺动画、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#574 Linear To Hilbert / Hilbert 曲线重排可视化 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader
 
 **边界与注意**
 
@@ -741,7 +741,7 @@ Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差
 
 **对照阅读**
 
-#576 Tilings / 白底黑线的圆盘 tiling、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
+#576 Tilings / 白底黑线的圆盘 tiling、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹
 
 **边界与注意**
 
@@ -779,7 +779,7 @@ Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码�
 
 **对照阅读**
 
-#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...
+#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader
 
 **边界与注意**
 
@@ -2145,7 +2145,7 @@ Truchet tile 适合生成“局部随机但整体连续”的路径图案。；k
 
 **对照阅读**
 
-#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader
+#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader
 
 **边界与注意**
 
@@ -3483,7 +3483,7 @@ Kaliset 迭代适合快速生成细碎、星尘状的体积纹理。；用球形
 - 深读：[doc](../../../deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_2d_spiral_inversion_iteration_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_2d_spiral_inversion_iteration_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、纹理采样、抗锯齿、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3507,7 +3507,7 @@ Iterations - inversion 2 是一个纯 2D 螺旋反演迭代 shader。它对输�
 
 **对照阅读**
 
-#617 Lindenmayer Systems / 2D L-system 分形树 shader、#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader、#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景
+#617 Lindenmayer Systems / 2D L-system 分形树 shader、#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader
 
 **边界与注意**
 
@@ -3659,7 +3659,7 @@ String theory 是一个极短的 2D 迭代线网 shader。它用一个波形线�
 
 **对照阅读**
 
-#200 Circuits / 短小的 2D 分形线路 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道
+#200 Circuits / 短小的 2D 分形线路 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...
 
 **边界与注意**
 

@@ -432,7 +432,7 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 200
+        "count": 201
       },
       {
         "id": "volumetric-clouds",
@@ -472,7 +472,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 441
+        "count": 442
       },
       {
         "id": "space-energy",
@@ -497,7 +497,7 @@
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 153
+        "count": 154
       },
       {
         "id": "visual-composition",

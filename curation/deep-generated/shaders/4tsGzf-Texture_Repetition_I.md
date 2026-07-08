@@ -107,3 +107,11 @@ vec3 col = textureNoTile(iChannel0, (4.0+4.0*s)*uv+iTime*0.1, f).xxx;
 - 它隐藏重复，但不会创造真正新的结构语义；源纹理特征太强时仍可能露馅。
 - contrast preserving 使用固定 mean，换纹理后可能需要重调。
 - 依赖外部纹理 `iChannel0`，本地渲染必须正确绑定资源。
+
+## 二次复查记录
+
+这条应放在“纹理采样策略也是 shader 技术”的章节。`textureNoTile()` 没有生成新材质，而是在原有小纹理上叠一层 Voronoi 式随机重组：`floor(uv)` 得 cell id，`fract(uv)` 得 cell 内坐标，周围 3x3 cell 各自用 `hash4` 生成随机点和纹理偏移，再按距离权重混合采样结果。
+
+`textureGrad` 是关键工程点。因为采样坐标 `uv + v*o.zw` 在 cell 间随机跳变，如果让 GPU 自动推导 mip 导数，过滤会受到随机偏移污染；源码先保存原始 `dFdx/dFdy(uv)`，再传给 `textureGrad`，让 mip 选择跟原始连续 uv 一致。这是去重复采样在真实材质里能稳定工作的前提。
+
+多采样平均会把纹理洗灰，所以源码做了 contrast preserving average：用固定 `mean` 和 `sqrt(w2)` 归一化，让 9 个随机样本混合后仍保留对比度。教学练习可以固定 `v=0/1` 对比普通平铺和 no-tile，再关闭 contrast preserving 看画面如何发灰。源码为 MIT，可作为工程化 texture bombing 的好模板。
