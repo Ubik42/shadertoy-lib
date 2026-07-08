@@ -42,7 +42,7 @@
 | #698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械... | 已深读，已有二次复查记录（reviewed_visual_and_code） | Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。复刻不必一开始照搬 884 行完整源码，可以先做：icosahedron 折叠坐标、一个可旋转齿轮 SDF、球面裁剪、对象 ID 材质；再逐步补小齿轮、软阴影、环… | [doc](../../../deep-generated/shaders/lt3cz7-Polyhedral_Gears.md) |
 | #875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马 | 已深读，已有二次复查记录（reviewed_visual_and_code_kleinian_path_traced_feedback） | 一个带路径追踪积累的 Kleinian 分形海马。Buffer A 对分形距离场做多次采样、景深和直接光阴影，Image pass 再把累积结果 tone map 成柔焦的粉紫分形照片效果。 | [doc](../../../deep-generated/shaders/Ns2fzy-Kleinian_Seahorse.md) |
 | #915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_geodesic_voronoi_sphere） | 一个把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader。它先在 Buffer A 生成三角网格 Voronoi 数据，再在 Image pass 中用二十面体折叠把局部图案铺到球面，最后通过 SDF 布尔/圆角运算塑造装… | [doc](../../../deep-generated/shaders/fdGfW1-HardSurface_Sphere_2_.md) |
-| #438 Portal 1 / 把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起来的 portal shader。它先渲染荒漠地形与天空，再用门框反射和屏幕空间递归映射制造 Escher 式无限嵌套。 | [doc](../../../deep-generated/shaders/tl3GW2-Portal_1.md) |
+| #438 Portal 1 / 把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起... | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起来的 portal shader。它先渲染荒漠地形与天空，再用门框反射和屏幕空间递归映射制造 Escher 式无限嵌套。 | [doc](../../../deep-generated/shaders/tl3GW2-Portal_1.md) |
 
 ### 横向比较顺序
 
@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim... | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样本。它通过解析导数追踪幂迭代的距离估计，用包围球裁剪 raymarch 区间，再用 orbit trap、软阴… | [doc](../../../deep-generated/shaders/ltfSWn-Mandelbulb_-_derivative.md) |
 | #564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个递归拓扑几何的无限缩放 shader。它用 bit stack 表示当前递归分支，在左右子球和父空间之间变换射线，命中局部管状 SDF 后按递归深度着色，并在后处理加入雾与边缘描线。 | [doc](../../../deep-generated/shaders/ttyGzW-Alexander_horned_sphere_zoom.md) |
-| #438 Portal 1 / 把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起来的 portal shader。它先渲染荒漠地形与天空，再用门框反射和屏幕空间递归映射制造 Escher 式无限嵌套。 | [doc](../../../deep-generated/shaders/tl3GW2-Portal_1.md) |
 | #789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本 | 已深读，建议二次审计（reviewed_visual_and_code_alien_orb_cc_by_nc_sa） | 一个高质量 gyroid 形体展示样本。它把薄壳球、gyroid 花纹、中心点光、地面闪点、近似体积星芒和红色 SSS 结合在一个单 pass 中，适合学习“数学形体如何包装成强视觉对象”。 | [doc](../../../deep-generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md) |
 | #617 Lindenmayer Systems / 2D L-system 分形树 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码遍历分支规则，用旋转/平移矩阵把采样点映射到每一级枝条局部空间，再以 capped cylinder 距离场画出树干和枝条。适合学习… | [doc](../../../deep-generated/shaders/XtyGzh-Lindenmayer_Systems.md) |
-| #434 Plants growing from nowhere / 用 log-spherical 映射生成螺旋植物的单 pass... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个用 log-spherical 映射生成螺旋植物的单 pass raymarch shader。它把局部花瓣 SDF 放进对数极坐标重复域中，让叶片/花瓣沿空间螺旋自然生长出来。 | [doc](../../../deep-generated/shaders/cdVXDK-Plants_growing_from_nowhere.md) |
+| #636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | 三维交织 Truchet 管线 shader。它用六边形 cell 坐标和随机弧线组合生成一组互相穿插的管状路径，再用 raymarch 渲染主体、tri-planar 纹理和程序 bump 强化表面细节，适合作为“二维图案立体化”和“复… | [doc](../../../deep-generated/shaders/4lSBzm-Weaved_3D_Truchet.md) |
+| #873 Flying into digital tunnel / 清楚的程序化数字隧道 | 已深读，建议二次审计（reviewed_visual_and_code_digital_tunnel_cc_by_3） | 一个清楚的程序化数字隧道。它用重复细 box 作为光线段，再通过圆柱边界裁剪成管道，最后在 raymarch 过程中累积颜色和雾，制造高速飞行的运动图形效果。 | [doc](../../../deep-generated/shaders/wsGSRz-Flying_into_digital_tunnel.md) |
 
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 46，二次审计候选 47
+- 整理质量：初次深读 92，二次复查 49，二次审计候选 47
 
 高频辅助技术：
 
@@ -489,7 +489,7 @@ Orbit trap 不只用于调色，也能让分形不同折叠区域产生稳定的
 - 深读：[doc](../../../deep-generated/shaders/tl3GW2-Portal_1.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 进阶，优先级 93
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、地形、山谷、沙漠与自然场景、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、鼠标、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，image 1；input buffer 1；预览 完整可预览
 
@@ -1058,7 +1058,7 @@ fract 空间折叠加 p *= s/dot(p,p) 是 Apollonian 类分形的核心套路。
 - 深读：[doc](../../../deep-generated/shaders/lltBWB-Planet_Fall.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、纹理采样、抗锯齿、分形_空间折叠
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1096,7 +1096,7 @@ Spherical Fibonacci 点适合在球面均匀撒布细节，比经纬网重复更
 - 深读：[doc](../../../deep-generated/shaders/cdVXDK-Plants_growing_from_nowhere.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2107,7 +2107,7 @@ Image + Sound 两个 pass。Image 里 gear 构造单个球面齿轮：先按时�
 
 **对照阅读**
 
-#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#718 HexaGold 2 / 结构清晰的六边形 SDF 隧道、#739 Britney's Spaceship / video texture 驱动的分形飞船 raymarch...、#614 Larval / KIFS 外星分形发光体
+#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#438 Portal 1 / 把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起...、#718 HexaGold 2 / 结构清晰的六边形 SDF 隧道、#739 Britney's Spaceship / video texture 驱动的分形飞船 raymarch...
 
 **边界与注意**
 

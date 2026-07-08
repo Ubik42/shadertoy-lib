@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #619 Shuto Highway 83 / 单 pass 程序化城市/高速道路 shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3） | Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把城市拆成规则网格 DDA、建筑包围盒 raytrace、建筑内部 SDF、全局高速路 SDF、手写天空和多机位调度，最终在一个 Image pa… | [doc](../../../deep-generated/shaders/XdyyDV-Shuto_Highway_83.md) |
 | #830 Wonderland / 单 pass SDF 童话 diorama | 已深读，建议二次审计（reviewed_visual_and_code_wonderland_sdf_diorama） | 一个单 pass SDF 童话 diorama。它用大量对象级 SDF 函数搭建 Alice/Wonderland 场景，通过 portal plane 在前景世界和传送门世界之间切换，并用 bounding-box bitmask、材质… | [doc](../../../deep-generated/shaders/W3fBR7-Wonderland.md) |
-| #436 Green Field Diorama / 多 pass 的 stylized SDF diorama | 已深读，建议二次审计（reviewed_visual_and_code） | 一个多 pass 的 stylized SDF diorama。它把树、草、土块、水坑和石头都写成距离场，并通过独立水体 marching、材质 id 着色、bloom 与 ACES tonemap 得到玩具模型感的绿色小场景。 | [doc](../../../deep-generated/shaders/7dSGW1-Green_Field_Diorama.md) |
 | #496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把多个 Shadertoy 天气/天空/海面技巧拼成单 pass 的环境系统。当前画面是海面日出，但代码内部实际包含大气散射、云层、海面反射、月亮、星空、极光、彩虹、雨雪和烟花等模块。 | [doc](../../../deep-generated/shaders/cdlyWr-Imposter_Syndrome.md) |
 | #757 Alien Space Jockey / 单 pass 高复杂度 SDF 电影场景 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_alien_scene_restricted） | 一个单 pass 高复杂度 SDF 电影场景。它用大量基础距离体组合出 Alien 风格驾驶舱、座椅和机械管线，通过 bounding early return 控制成本，再用雾、AO、shadow、SSS 近似、颗粒和相机动画塑造暗色科… | [doc](../../../deep-generated/shaders/mdB3Rh-Alien_Space_Jockey.md) |
 | #879 Space Race / 大型单 pass 太空赛车 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_raymarch_vehicle） | 一个大型单 pass 太空赛车 raymarch shader。它用 path() 驱动赛道和相机，用 SDF/DE 写出车体、分形赛道、隧道和发光管，并在 raymarch() 中叠加一次反射、glow trap、星空、行星和 HUD，… | [doc](../../../deep-generated/shaders/XtfGzj-Space_Race.md) |
+| #500 Venice / 夜间运河城市 SDF 场景 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个夜间运河城市 SDF 场景。它以 z 轴重复建筑块、桥和路灯，用 hash 参数化每栋楼，再用平面反射水面把城市灯光和天空混到运河里。 | [doc](../../../deep-generated/shaders/MdXGW2-Venice.md) |
 
 本章学习目标：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：初次深读 47，二次复查 32，二次审计候选 42
+- 整理质量：初次深读 47，二次复查 33，二次审计候选 42
 
 高频辅助技术：
 
@@ -556,7 +556,7 @@ Buffer A 是主渲染，Image pass 做景深后处理。mapLadyBug 用多个 ell
 - 深读：[doc](../../../deep-generated/shaders/7dSGW1-Green_Field_Diorama.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、鼠标、Bloom_Glow、色调映射
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4；预览 完整可预览
 

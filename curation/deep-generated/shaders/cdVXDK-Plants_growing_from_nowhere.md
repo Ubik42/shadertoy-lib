@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 作者说明存在 domain repetition discontinuity，局部会有不连续。
 - 500 步上限偏高，复杂视角可能成本明显。
 - 材质和光照很简化，重点是形状映射而非植物真实结构。
+
+## 二次复查记录
+
+这条应归入“坐标域变换生成有机结构”章节。`df` 的关键是把空间点换轴、旋转后转入 `vec3(log(r), atan(p.x,p.y), p.z/r)` 这种对数极坐标域。`log(r)` 让靠近中心的尺度压缩，`atan` 给出环绕方向，`p.z/r` 把高度与半径耦合，最终普通重复条带会变成向中心卷入的空间螺旋。
+
+局部 primitive 其实很简单。`petalDcp` 构造花瓣截面，`repRot` 做角向重复，`flower` 把局部花瓣组放进重复域；同一个 `df` 同时生成细茎 `dd` 和花瓣 `ee`，并通过全局材质标记 `m` 决定命中后是红色花瓣还是蓝白枝叶。复杂感主要来自 domain mapping，不来自复杂 SDF primitive。
+
+教学时应把它和 L-system 或粒子生长区分开。它不是模拟植物生长，而是用数学坐标变换把一个局部形状复制到螺旋域里，所以“growing”是视觉解释。这个案例适合放在空间扭曲/重复章节，帮助学习者理解坐标域比 primitive 本身更能决定造型。
+
+## 后续复查重点
+
+- 标签建议：log-polar domain、螺旋重复、花瓣 SDF、smooth union、材质标记、空间变换造型。
+- 可在手册中画出局部花瓣如何被映射到对数极坐标螺旋。
+- 应提示高步数和 repetition discontinuity，避免作为稳健生产植物系统引用。

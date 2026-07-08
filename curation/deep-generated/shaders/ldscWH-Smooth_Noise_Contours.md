@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 - 抗锯齿质量依赖导数函数，极端缩放或非标准渲染管线下可能变化。
 - 它是视觉化等高线，不是带真实高度单位的地形数据。
 - 大部分技巧服务于 2D 程序纹理，不能直接解决 3D raymarch 表面的 aliasing。
+
+## 二次复查记录
+
+这条应放进“程序纹理的屏幕空间抗锯齿”章节。`sFract` 是核心：它把普通 `fract(x)` 包装成带导数宽度的平滑版本，用 `fwidth(x)` 得到当前像素内 `x` 的变化量，再在接近 0/1 边界处压平跳变。`sFloor(x)=x-sFract(x,1)` 由此得到平滑量化层级。
+
+噪声部分使用 tetrahedral/simplex-like 3D noise，并在 `func` 中把噪声值转换成有限数量的 palette band。由于 band 的边界已经通过 smooth fract/floor 过滤，后续叠黑色边线和高光时不会像普通 `floor/fract` 那样产生强烈 jaggy。`mainImage` 额外对 `func(u±e)` 做邻域采样，提取边缘强度，让等高线有纸板切片或压痕感。
+
+教学中应把它和普通“先生成噪声再 smoothstep 画线”的做法区分开：这里是在生成离散层级时就考虑像素 footprint。这个方法适合 grid、contour、stripe、cell band 等程序图案，是 shader 里最实用的 anti-aliasing 思路之一。
+
+## 后续复查重点
+
+- 标签建议：fwidth、smooth fract、smooth floor、contour AA、程序等高线、Shane noise。
+- 手册中可补一个 `fract` 跳变与 `sFract` 平滑边界的曲线图。
+- 应与 raymarch cone AA 区分：本条过滤的是 2D/函数域 discontinuity。

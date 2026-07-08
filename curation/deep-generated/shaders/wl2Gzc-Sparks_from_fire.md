@@ -36,3 +36,17 @@ Image + Common。Common 提供 `hash1_2`、`hash2_2`、`noise1_2`、`noise2_2`�
 - 没有粒子状态反馈，火星轨迹是程序场近似，不是物理粒子模拟。
 - 视角固定为素材式 2D 平面，不能直接放进 3D 场景。
 - 原作声明 CC BY 3.0，公开复用需要署名。
+
+## 二次复查记录
+
+这条应放在“无状态 2D 粒子素材生成”章节。它没有 buffer 保存粒子生命周期，而是把空间切成 Voronoi-like cell：`rootUV=floor(uv)` 决定粒子 cell，`voronoiPointFromRoot` 给每个 cell 一个随时间旋转的随机中心。只要时间和 uv 连续，粒子看起来就像在流动，但本质是程序场重建。
+
+单个火星分成 spark 和 bloom 两个椭圆 SDF。`tempUV` 先用两层噪声扰动运动轨迹，核心 spark 用较细长的 `PARTICLE_SCALE`，bloom 用更柔软的 `PARTICLE_BLOOM_SCALE`；上下两条随机 `smoothstep` 曲线分别控制出现和消失，因此火星会在画面底部产生、上方消隐。
+
+空间厚度来自 `layeredParticles` 的 15 层 scale/alpha/offset 叠加，烟雾则由 `layeredNoise1_2` 多层噪声生成，并再乘一层噪声挖洞。教学时应把它作为“素材 shader”看：适合背景、转场和火堆火星板片，不是 3D 物理粒子系统。CC BY 3.0 复用时要署名。
+
+## 后续复查重点
+
+- 标签建议：2D particles、stateless particles、Voronoi cell sparks、smoke noise、bloom ellipse、CC BY。
+- 手册中可解释无 buffer 粒子如何靠 cell hash 和时间伪装生命周期。
+- 可与真实 particle simulation 对比，说明成本、可控性和 3D 交互的差异。

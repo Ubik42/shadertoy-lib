@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:29:57.764Z",
+  "generated_at": "2026-07-08T04:32:28.715Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -37592,7 +37592,8 @@
           "procedural-noise",
           "lighting-materials",
           "patterns-geometry",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "antialias",
@@ -37744,10 +37745,12 @@
           "music|FFT|spectrum|音频|频谱"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
           "lighting-materials",
+          "patterns-geometry",
           "space-energy",
           "texture-media",
           "optimization-code-golf",
@@ -37903,18 +37906,20 @@
         "visual_score": 36,
         "matched_terms": [
           "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "bloom|glow|辉光|光晕",
+          "topic:postprocessing",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "noise|simplex|perlin|value noise|噪声",
-          "bloom|glow|辉光|光晕",
           "mouse|iMouse|鼠标",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "procedural-noise",
           "volumetric-clouds",
+          "postprocessing",
           "space-energy"
         ],
         "shadertoy_tags": [
@@ -37972,6 +37977,7 @@
           "raymarching-sdf",
           "volumetric-clouds",
           "lighting-materials",
+          "simulation-fluid",
           "patterns-geometry"
         ],
         "shadertoy_tags": [
@@ -38266,6 +38272,7 @@
           "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
@@ -38364,7 +38371,8 @@
           "multi-pass-feedback",
           "space-energy",
           "interaction-game-ui",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "aurora",

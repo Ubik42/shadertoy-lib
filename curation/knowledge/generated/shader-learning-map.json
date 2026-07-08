@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:29:58.456Z",
+  "generated_at": "2026-07-08T04:32:29.428Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -57771,7 +57771,8 @@
         "procedural-noise",
         "lighting-materials",
         "patterns-geometry",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
@@ -57874,9 +57875,9 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [
@@ -58030,10 +58031,12 @@
       "document_path": "curation/deep-generated/shaders/4sc3z2-Noise_Lab_3D_.md",
       "likes": 184,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
+        "patterns-geometry",
         "space-energy",
         "texture-media",
         "optimization-code-golf",
@@ -58115,6 +58118,16 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "natural.fire-energy",
             "score": 4,
             "reason": "发光介质邻近 topic"
@@ -58133,16 +58146,6 @@
             "chapter": "natural.fire-energy",
             "score": 14,
             "reason": "文本强调发光能量"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
           }
         ],
         "manual_reasons": [
@@ -58303,6 +58306,7 @@
       "topics": [
         "procedural-noise",
         "volumetric-clouds",
+        "postprocessing",
         "space-energy"
       ],
       "primary_chapter": "natural.fire-energy",
@@ -58389,6 +58393,16 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
@@ -58399,19 +58413,9 @@
             "reason": "主分类是 UI/游戏/教学"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
             "chapter": "natural.fire-energy",
             "score": 4,
             "reason": "发光介质邻近 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 8,
-            "reason": "能量效果 topic"
           }
         ],
         "manual_reasons": [
@@ -58436,6 +58440,7 @@
         "raymarching-sdf",
         "volumetric-clouds",
         "lighting-materials",
+        "simulation-fluid",
         "patterns-geometry"
       ],
       "primary_chapter": "geometry.space-repetition-folding",
@@ -58839,6 +58844,7 @@
       "document_path": "curation/deep-generated/shaders/wl2Gzc-Sparks_from_fire.md",
       "likes": 182,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
@@ -58988,7 +58994,8 @@
         "multi-pass-feedback",
         "space-energy",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",

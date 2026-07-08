@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 - 画面是教学面板，不是最终产品级材质。
 - 只展示固定几个 noise 组合，缺少频谱/导数/过滤分析。
 - 不同象限共享相机和球体，单个效果的最佳参数没有单独优化。
+
+## 二次复查记录
+
+这条应作为“3D noise 入门实验台”收录。源码把 value、Perlin、simplex 三类噪声都放在同一个文件里，并提供 `noise_sum`、`noise_sum_abs`、`noise_sum_abs_sin` 三种 fBm 组合。它的重点不是某个单一材质，而是让学习者比较“基础噪声函数”和“叠加/取绝对值/再取 sin”带来的视觉差异。
+
+`marching` 渲染一个简单球体，命中后根据屏幕 split 选择不同噪声和调色：simple 灰度、cloud 蓝白、fire 橙黄、marble 条纹。球面展示比平面纹理更有价值，因为 3D noise 在球体表面没有 UV 接缝，也能让读者看出噪声是体空间连续的。
+
+教学中应把它定位成对照实验板。它不讨论导数、滤波、tileability 或频谱控制，但非常适合放在 noise 章节前面，用来建立“同一噪声值经过不同组合和调色会变成不同材质”的基本直觉。
+
+## 后续复查重点
+
+- 标签建议：3D noise、value noise、Perlin、simplex、fBm 组合、教学分屏、程序材质。
+- 可在手册中列一个表：`noise_sum` 对云，`abs` 对火/脊线，`abs_sin` 对 marble。
+- 后续可与 `Analytic Normals 3D` 连接，说明本条只看值，后者进一步看导数。

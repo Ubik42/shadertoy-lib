@@ -36,3 +36,17 @@ Image 中 `hitObject` 对门框边界四边形做 SDF sphere tracing，`sdQuadBo
 - POM 和门框 SDF 都在 Image pass 内完成，代码耦合较强。
 - 门内内容是坐标变换后的同一帧，不是多层真实场景递归。
 - 鼠标会改变子矩形尺寸和 Droste 参数，静态截图只记录默认状态。
+
+## 二次复查记录
+
+这条应归入“程序场景 + 屏幕空间 Droste 递归”章节。Buffer A 先生成一张多用途程序纹理：R 通道作为 terrain height/bump，G 通道作为 sky cloud intensity，B 通道作为 stars。Image pass 中 `bumpTex`、`skyTex`、`bumpTexNormal` 都围绕这张 buffer 工作，因此 terrain、sky 和 stars 并不是外部资源。
+
+场景渲染分成两条路径。`terrainAndSky` 与地面平面相交后，用 POM 步进采样 Buffer A 的高度，得到 bump 后的位置、法线、阴影、雾和 sky；`hitObject` 则对由四个角点定义的 portal 边界做 SDF marching，`sdQuadBoundary` 和 closest-point 函数描述圆角门框。门框命中后用反射方向再次调用 `terrainAndSky`，让金属边框带同场景反射。
+
+真正的递归感来自最后的 `twist` 与 `droste`。它们在屏幕坐标上做扭曲、log/scale/fract/exp 式变换，把同一 scene 映射成不断缩小的子画面，而不是实际递归渲染多个 portal。教学中应明确这是坐标域重复制造的 Droste 视觉，适合做无限嵌套错觉，但不等价于多层场景渲染。
+
+## 后续复查重点
+
+- 标签建议：multi-pass、Droste、portal、POM terrain、procedural buffer、quad boundary SDF、screen-space recursion。
+- 手册中应画 pass 和坐标流：Buffer A 纹理 -> terrain/sky -> portal reflection -> twist/droste。
+- 可与真正 render-to-texture portal 对比，说明本条是视觉递归，不是物理相机递归。
