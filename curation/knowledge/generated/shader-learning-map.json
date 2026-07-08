@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T11:24:22.468Z",
+  "generated_at": "2026-07-08T11:27:59.622Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -28,6 +28,7 @@
         "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
+        "patterns-geometry",
         "interaction-game-ui",
         "visual-composition"
       ],
@@ -63,7 +64,7 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -102,21 +103,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "主分类是有机/半透明材质"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 20,
-            "reason": "技术是次表面散射"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
-          },
-          {
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
@@ -140,6 +126,21 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 16,
             "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
           }
         ],
         "manual_reasons": [
@@ -6794,7 +6795,7 @@
         "实现一个简单 thickness map",
         "做一组皮肤/蜡/黏液材质对比"
       ],
-      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/色散_RGB Shift",
@@ -6861,19 +6862,19 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 16,
-            "reason": "主分类是透明/液体材质"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
+            "chapter": "foundation.hash-random-noise",
             "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
           }
         ],
         "manual_reasons": [
@@ -57278,7 +57279,7 @@
         "实现一个简单 thickness map",
         "做一组皮肤/蜡/黏液材质对比"
       ],
-      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -57322,24 +57323,14 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "主分类是有机/半透明材质"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 20,
-            "reason": "技术是次表面散射"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
           },
           {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "体积云雾 topic"
+            "reason": "主分类是天空大气"
           },
           {
             "chapter": "natural.clouds-fog-volume",
@@ -57350,6 +57341,16 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 14,
             "reason": "文本强调体积云雾"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 20,
+            "reason": "技术是次表面散射"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "文本强调半透明/SSS"
           },
           {
             "chapter": "geometry.sdf-primitives-composition",
@@ -80160,7 +80161,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
+      "visual_category": "主分类/生物与角色/动物_怪物",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -80212,6 +80213,21 @@
             "reason": "pass 数量 4"
           },
           {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "主分类是有机/半透明材质"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 20,
+            "reason": "技术是次表面散射"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "文本强调半透明/SSS"
+          },
+          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -80225,21 +80241,6 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 10,
-            "reason": "自然场景 topic"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 20,
-            "reason": "主分类是地形/植被"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 12,
-            "reason": "文本强调地形自然"
           }
         ],
         "manual_reasons": [
@@ -86443,7 +86444,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/体素_网格遍历",
@@ -87382,7 +87383,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -87419,21 +87420,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "主分类是天空大气"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
-          {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
@@ -87457,6 +87443,21 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "主分类是有机/半透明材质"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "文本强调半透明/SSS"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
           }
         ],
         "manual_reasons": [
@@ -100610,7 +100611,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -102418,7 +102419,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -102433,6 +102434,21 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "主分类是有机/半透明材质"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 20,
+            "reason": "技术是次表面散射"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "文本强调半透明/SSS"
+          },
+          {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
@@ -102446,16 +102462,6 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 14,
             "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 20,
-            "reason": "技术是次表面散射"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
           },
           {
             "chapter": "geometry.sdf-primitives-composition",
@@ -102478,19 +102484,14 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
+            "chapter": "natural.space-planet-nebula",
             "score": 12,
-            "reason": "主分类是复杂对象/场景"
+            "reason": "宇宙能量 topic"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
+            "chapter": "natural.space-planet-nebula",
+            "score": 14,
+            "reason": "文本强调宇宙"
           }
         ],
         "manual_reasons": [
@@ -106860,7 +106861,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -106937,9 +106938,9 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
           }
         ],
         "manual_reasons": [
@@ -107666,7 +107667,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/色散_RGB Shift",
@@ -120792,7 +120793,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -120833,6 +120834,21 @@
             "reason": "pass 数量 4"
           },
           {
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 14,
+            "reason": "文本强调发光能量"
+          },
+          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
@@ -120851,21 +120867,6 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "主分类是有机/半透明材质"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
           }
         ],
         "manual_reasons": [

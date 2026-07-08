@@ -37,7 +37,7 @@
 |---|---|---|---|
 | #992 [SH16B] Mach 1 / 超音速车音画短片 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_mach1_shortfilm_sound） | 一个超音速车音画短片 shader。它用 cubemap、四个 buffer、image 后期和 Sound pass 组织 Thrust SSC 风格车辆、沙漠跑道、镜头时间轴、尾尘、景深、运动模糊、bloom 和程序合成音，展示 sh… | [doc](../../../deep-generated/shaders/MttGz4-_SH16B_Mach_1.md) |
 | #6 Rainforest / 程序化山地雨林渲染器 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个程序化山地雨林渲染器。它用 fbm 高度场塑造山谷和崖壁，用椭球 SDF 加噪声伪装远景树冠，用解析导数计算地形和云的法线，再通过云影、雾、调色和上一帧重投影形成稳定的摄影感画面。它不是多 pass 分层画山和树，而是一个大 Buff… | [doc](../../../deep-generated/shaders/4ttSWf-Rainforest.md) |
-| #595 Elephant / 复杂的 procedural SDF 象群场景 | 已深读，已有二次复查记录（reviewed_code_local_preview_issue_restricted_source） | 一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differential… | [doc](../../../deep-generated/shaders/4dKGWm-Elephant.md) |
+| #595 Elephant / 复杂的 procedural SDF 象群场景 | 已深读，已有二次复查记录（reviewed_visual_and_code_elephant_sdf_restricted_runtime_issue） | 一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differential… | [doc](../../../deep-generated/shaders/4dKGWm-Elephant.md) |
 | #619 Shuto Highway 83 / 单 pass 程序化城市/高速道路 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3） | Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把城市拆成规则网格 DDA、建筑包围盒 raytrace、建筑内部 SDF、全局高速路 SDF、手写天空和多机位调度，最终在一个 Image pa… | [doc](../../../deep-generated/shaders/XdyyDV-Shuto_Highway_83.md) |
 | #811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层 | 已深读，已有二次复查记录（reviewed_visual_and_code） | Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云层。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal… | [doc](../../../deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md) |
 | #871 Non-Euclidean world / 以 face traversal 和 portal trans... | 已深读，已有二次复查记录（reviewed_visual_and_code_non_euclidean_keyboard_feedback） | Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的非欧几里得走廊场景。Buffer A 在多个 face 之间追踪射线和相机路径，生成柱体、拱门、地形、水面、激光… | [doc](../../../deep-generated/shaders/WsXcWn-Non-Euclidean_world.md) |
@@ -241,7 +241,7 @@
 - 深读：[doc](../../../deep-generated/shaders/4dKGWm-Elephant.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 96
-- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue_restricted_source）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_elephant_sdf_restricted_runtime_issue）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、曲线_线段距离、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass buffer 2，common 1，image 1；input texture 6，buffer 3；预览 完整可预览
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T11:24:18.585Z",
+  "generated_at": "2026-07-08T11:27:54.647Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -14,42 +14,42 @@
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
       "visual.abstract-pattern.noise-texture": 18,
       "visual.abstract-pattern.tiling-voronoi": 20,
-      "visual.cosmic-sci-fi": 161,
+      "visual.cosmic-sci-fi": 162,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 85,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 86,
       "visual.cosmic-sci-fi.nebula": 13,
       "visual.cosmic-sci-fi.planet-moon": 39,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 11,
-      "visual.material-object": 238,
+      "visual.material-object": 234,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.glass-crystal-gem": 29,
-      "visual.material-object.liquid-slime-gel": 39,
-      "visual.material-object.mechanical-device": 63,
+      "visual.material-object.liquid-slime-gel": 38,
+      "visual.material-object.mechanical-device": 60,
       "visual.material-object.metal-pbr": 33,
       "visual.material-object.wax-skin-sss": 22,
       "visual.nature": 168,
       "visual.nature.sky-atmosphere": 56,
-      "visual.nature.sky-atmosphere.atmospheric-scattering": 25,
+      "visual.nature.sky-atmosphere.atmospheric-scattering": 24,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 23,
+      "visual.nature.sky-atmosphere.cloud-sea": 24,
       "visual.nature.sky-atmosphere.fog-mist": 6,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 70,
+      "visual.nature.terrain": 69,
       "visual.nature.terrain.cave-rock-wall": 1,
       "visual.nature.terrain.desert-wasteland": 1,
-      "visual.nature.terrain.mountain-canyon": 57,
+      "visual.nature.terrain.mountain-canyon": 56,
       "visual.nature.terrain.snow-ice": 11,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 40,
+      "visual.nature.water": 41,
       "visual.nature.water.caustics": 1,
-      "visual.nature.water.ocean-sea": 33,
+      "visual.nature.water.ocean-sea": 34,
       "visual.nature.water.river-lake": 6,
-      "visual.organic-character": 78,
-      "visual.organic-character.cell-biological": 58,
-      "visual.organic-character.creature-animal": 6,
+      "visual.organic-character": 81,
+      "visual.organic-character.cell-biological": 60,
+      "visual.organic-character.creature-animal": 7,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 9,
       "visual.postprocess-media": 121,
@@ -130,42 +130,42 @@
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
       "visual.abstract-pattern.noise-texture": 18,
       "visual.abstract-pattern.tiling-voronoi": 20,
-      "visual.cosmic-sci-fi": 161,
+      "visual.cosmic-sci-fi": 162,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 85,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 86,
       "visual.cosmic-sci-fi.nebula": 13,
       "visual.cosmic-sci-fi.planet-moon": 39,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 11,
-      "visual.material-object": 238,
+      "visual.material-object": 234,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.glass-crystal-gem": 29,
-      "visual.material-object.liquid-slime-gel": 39,
-      "visual.material-object.mechanical-device": 63,
+      "visual.material-object.liquid-slime-gel": 38,
+      "visual.material-object.mechanical-device": 60,
       "visual.material-object.metal-pbr": 33,
       "visual.material-object.wax-skin-sss": 22,
       "visual.nature": 168,
       "visual.nature.sky-atmosphere": 56,
-      "visual.nature.sky-atmosphere.atmospheric-scattering": 25,
+      "visual.nature.sky-atmosphere.atmospheric-scattering": 24,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 23,
+      "visual.nature.sky-atmosphere.cloud-sea": 24,
       "visual.nature.sky-atmosphere.fog-mist": 6,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 70,
+      "visual.nature.terrain": 69,
       "visual.nature.terrain.cave-rock-wall": 1,
       "visual.nature.terrain.desert-wasteland": 1,
-      "visual.nature.terrain.mountain-canyon": 57,
+      "visual.nature.terrain.mountain-canyon": 56,
       "visual.nature.terrain.snow-ice": 11,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 40,
+      "visual.nature.water": 41,
       "visual.nature.water.caustics": 1,
-      "visual.nature.water.ocean-sea": 33,
+      "visual.nature.water.ocean-sea": 34,
       "visual.nature.water.river-lake": 6,
-      "visual.organic-character": 78,
-      "visual.organic-character.cell-biological": 58,
-      "visual.organic-character.creature-animal": 6,
+      "visual.organic-character": 81,
+      "visual.organic-character.cell-biological": 60,
+      "visual.organic-character.creature-animal": 7,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 9,
       "visual.postprocess-media": 121,
@@ -193,8 +193,8 @@
       "sequence": 1,
       "source_url": "https://www.shadertoy.com/view/Ms2SD1",
       "document_path": "curation/deep-generated/shaders/Ms2SD1-Seascape.md",
-      "primary_visual_path": "visual.material-object.wax-skin-sss",
-      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "primary_visual_path": "visual.nature.water.ocean-sea",
+      "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -233,13 +233,13 @@
         "technique.runtime.complete-preview",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.wax-skin-sss"
+        "visual.nature.water.ocean-sea"
       ],
-      "confidence": 0.95,
+      "confidence": 0.82,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 26,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
@@ -265,6 +265,7 @@
           "lighting-materials",
           "multi-pass-feedback",
           "simulation-fluid",
+          "patterns-geometry",
           "interaction-game-ui",
           "visual-composition"
         ],
@@ -281,7 +282,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_heightfield_seascape"
       }
     },
     {
@@ -1461,9 +1462,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 74,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质|sss",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -4733,8 +4734,8 @@
       "sequence": 51,
       "source_url": "https://www.shadertoy.com/view/lllBDM",
       "document_path": "curation/deep-generated/shaders/lllBDM-Goo.md",
-      "primary_visual_path": "visual.material-object.liquid-slime-gel",
-      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.chromatic-rgb-shift",
@@ -4782,13 +4783,14 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.liquid-slime-gel"
+        "visual.material-object.wax-skin-sss"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 82,
+        "visual_score": 104,
         "matched_terms": [
-          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
+          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质|sss",
+          "蜡质|皮肤|次表面|skin|wax",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "RGB shift|chromatic|色散|色差",
@@ -4802,8 +4804,7 @@
           "tonemap|tonemap|ACES|gamma|色调映射",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:volumetric-clouds",
-          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
+          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射"
         ],
         "topics": [
           "raymarching-sdf",
@@ -21454,11 +21455,11 @@
         "technique.runtime.volume-resource",
         "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.95,
+      "confidence": 0.88,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 30,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "蜡质|皮肤|次表面|skin|wax",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "fbm|多层噪声|octave",
@@ -22777,11 +22778,11 @@
         "technique.state-simulation.particles",
         "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.95,
+      "confidence": 0.88,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 30,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "蜡质|皮肤|次表面|skin|wax",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -23704,11 +23705,11 @@
         "technique.state-simulation.feedback-buffer",
         "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.95,
+      "confidence": 0.88,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 30,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "蜡质|皮肤|次表面|skin|wax",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "cubemap|环境贴图",
@@ -27851,11 +27852,11 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.95,
+      "confidence": 0.88,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 30,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "蜡质|皮肤|次表面|skin|wax",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -31825,11 +31826,11 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.95,
+      "confidence": 0.88,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 30,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "蜡质|皮肤|次表面|skin|wax",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
@@ -37659,10 +37660,10 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 118,
+        "visual_score": 104,
         "matched_terms": [
-          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质",
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质|sss",
+          "蜡质|皮肤|次表面|skin|wax",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
@@ -37878,8 +37879,8 @@
       "sequence": 425,
       "source_url": "https://www.shadertoy.com/view/4slGWM",
       "document_path": "curation/deep-generated/shaders/4slGWM-enlightened_dark_cloud.md",
-      "primary_visual_path": "visual.material-object.wax-skin-sss",
-      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -37918,13 +37919,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.material-object.wax-skin-sss"
+        "visual.nature.sky-atmosphere.cloud-sea"
       ],
-      "confidence": 0.95,
+      "confidence": 0.79,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 24,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "云层|云海|云雾|cloud|clouds|cloudy",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
@@ -41635,9 +41636,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 74,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质|sss",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "sound pass|mainSound|合成声音",
@@ -52353,8 +52354,8 @@
       "sequence": 595,
       "source_url": "https://www.shadertoy.com/view/4dKGWm",
       "document_path": "curation/deep-generated/shaders/4dKGWm-Elephant.md",
-      "primary_visual_path": "visual.nature.terrain.mountain-canyon",
-      "primary_visual_label_path": "主分类/自然与环境/地形/山脉_峡谷",
+      "primary_visual_path": "visual.organic-character.creature-animal",
+      "primary_visual_label_path": "主分类/生物与角色/动物_怪物",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -52402,13 +52403,14 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.nature.terrain.mountain-canyon"
+        "visual.organic-character.creature-animal"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 102,
         "matched_terms": [
-          "体素地形|voxel terrain|程序地形|地形|山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky|terrain",
+          "Elephant|procedural elephant|象群|大象|小象",
+          "动物|怪物|生物角色|猫|蜗牛|creature|animal|dragon|fish|rabbit|fox|kitty|kitties|furball|snail",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -52422,8 +52424,7 @@
           "topic:texture-media",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "shader-fundamentals",
@@ -52453,7 +52454,7 @@
           "texture": 6
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_code_local_preview_issue_restricted_source"
+        "deep_status": "reviewed_visual_and_code_elephant_sdf_restricted_runtime_issue"
       }
     },
     {
@@ -54134,9 +54135,10 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 104,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质|sss",
+          "蜡质|皮肤|次表面|skin|wax",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -54458,7 +54460,7 @@
           "buffer": 2
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_code_local_preview_issue_cc_by_nc_sa_3"
+        "deep_status": "reviewed_visual_and_code_one_sample_blur_feedback_runtime_issue_cc_by_nc_sa_3"
       }
     },
     {
@@ -56007,9 +56009,10 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 104,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质|sss",
+          "蜡质|皮肤|次表面|skin|wax",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -56023,8 +56026,7 @@
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "noise|simplex|perlin|value noise|噪声",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "topic:lighting-materials"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "raymarching-sdf",
@@ -56474,8 +56476,8 @@
       "sequence": 641,
       "source_url": "https://www.shadertoy.com/view/fldXWS",
       "document_path": "curation/deep-generated/shaders/fldXWS-Cubic_Dispersal.md",
-      "primary_visual_path": "visual.material-object.wax-skin-sss",
-      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "primary_visual_path": "visual.organic-character.cell-biological",
+      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.voxel-grid",
@@ -56508,13 +56510,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.material-object.wax-skin-sss"
+        "visual.organic-character.cell-biological"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 42,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -56591,9 +56593,10 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 104,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质|sss",
+          "蜡质|皮肤|次表面|skin|wax",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -57065,8 +57068,8 @@
       "sequence": 648,
       "source_url": "https://www.shadertoy.com/view/Md3GR4",
       "document_path": "curation/deep-generated/shaders/Md3GR4-Meditation_for_dummies.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -57099,13 +57102,14 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.nature.sky-atmosphere.atmospheric-scattering"
+        "visual.material-object.wax-skin-sss"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 82,
+        "visual_score": 104,
         "matched_terms": [
-          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
+          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质|sss",
+          "蜡质|皮肤|次表面|skin|wax",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -59174,9 +59178,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 74,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质|sss",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -65919,8 +65923,8 @@
       "sequence": 744,
       "source_url": "https://www.shadertoy.com/view/ttlGR4",
       "document_path": "curation/deep-generated/shaders/ttlGR4-Flying_Centipede.md",
-      "primary_visual_path": "visual.material-object.mechanical-device",
-      "primary_visual_label_path": "主分类/材质与物体/机械_装置_显示设备",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -65971,13 +65975,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.material-object.mechanical-device"
+        "visual.material-object.wax-skin-sss"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 74,
         "matched_terms": [
-          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质|sss",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -67166,8 +67170,8 @@
       "sequence": 757,
       "source_url": "https://www.shadertoy.com/view/mdB3Rh",
       "document_path": "curation/deep-generated/shaders/mdB3Rh-Alien_Space_Jockey.md",
-      "primary_visual_path": "visual.material-object.mechanical-device",
-      "primary_visual_label_path": "主分类/材质与物体/机械_装置_显示设备",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -67194,13 +67198,13 @@
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.material-object.mechanical-device"
+        "visual.material-object.wax-skin-sss"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 74,
         "matched_terms": [
-          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质|sss",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -70175,8 +70179,8 @@
       "sequence": 789,
       "source_url": "https://www.shadertoy.com/view/tlcXWX",
       "document_path": "curation/deep-generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md",
-      "primary_visual_path": "visual.material-object.mechanical-device",
-      "primary_visual_label_path": "主分类/材质与物体/机械_装置_显示设备",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -70224,13 +70228,14 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.material-object.mechanical-device"
+        "visual.material-object.wax-skin-sss"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 104,
         "matched_terms": [
-          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质|sss",
+          "蜡质|皮肤|次表面|skin|wax",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -70244,8 +70249,7 @@
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
-          "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深"
+          "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪"
         ],
         "topics": [
           "raymarching-sdf",
@@ -70715,8 +70719,8 @@
       "sequence": 795,
       "source_url": "https://www.shadertoy.com/view/4lX3RB",
       "document_path": "curation/deep-generated/shaders/4lX3RB-kali-traps_d.md",
-      "primary_visual_path": "visual.material-object.wax-skin-sss",
-      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "primary_visual_path": "visual.organic-character.cell-biological",
+      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.chromatic-rgb-shift",
@@ -70743,13 +70747,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.material-object.wax-skin-sss"
+        "visual.organic-character.cell-biological"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 42,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -78124,9 +78128,10 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 104,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质|sss",
+          "蜡质|皮肤|次表面|skin|wax",
           "input:keyboard",
           "keyboard|键盘",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -78140,8 +78145,7 @@
           "input:texture",
           "topic:texture-media",
           "hash|random|rand (|随机",
-          "topic:procedural-noise",
-          "noise|simplex|perlin|value noise|噪声"
+          "topic:procedural-noise"
         ],
         "topics": [
           "raymarching-sdf",
@@ -79283,8 +79287,8 @@
       "sequence": 891,
       "source_url": "https://www.shadertoy.com/view/ltdcW7",
       "document_path": "curation/deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md",
-      "primary_visual_path": "visual.material-object.wax-skin-sss",
-      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
+      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -79314,13 +79318,13 @@
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.wax-skin-sss"
+        "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 36,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -80197,9 +80201,10 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 104,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质|sss",
+          "蜡质|皮肤|次表面|skin|wax",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "topic:path-tracing",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -80213,8 +80218,7 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "segment|bezier|curve|line distance|线段距离|曲线",
-          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
+          "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
           "raymarching-sdf",
@@ -81420,11 +81424,11 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.95,
+      "confidence": 0.88,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 30,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "蜡质|皮肤|次表面|skin|wax",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -82845,9 +82849,10 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 104,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质|sss",
+          "蜡质|皮肤|次表面|skin|wax",
           "input:music",
           "music|FFT|spectrum|音频|频谱",
           "cubemap|环境贴图",
@@ -82861,8 +82866,7 @@
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
-          "hash|random|rand (|随机"
+          "topic:raymarching-sdf"
         ],
         "topics": [
           "raymarching-sdf",
@@ -83948,9 +83952,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 74,
         "matched_terms": [
-          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
+          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质|sss",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",

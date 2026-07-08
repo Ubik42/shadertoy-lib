@@ -47,13 +47,11 @@
     "status_counts": {
       "reviewed_code_audio_led_screen_black_render_explained": 1,
       "reviewed_code_local_preview_issue": 6,
-      "reviewed_code_local_preview_issue_cc_by_nc_sa_3": 1,
       "reviewed_code_local_preview_issue_depth_blur": 1,
       "reviewed_code_local_preview_issue_lightning_cloud": 1,
       "reviewed_code_local_preview_issue_moonlit_cloud_atlas": 1,
       "reviewed_code_local_preview_issue_production_sky": 1,
       "reviewed_code_local_preview_issue_progressive_mis_path_tracer": 1,
-      "reviewed_code_local_preview_issue_restricted_source": 1,
       "reviewed_code_local_preview_issue_volume_feedback_nebula": 1,
       "reviewed_code_musicstream_missing_media": 1,
       "reviewed_code_preview_failed": 1,
@@ -63,7 +61,7 @@
       "reviewed_code_preview_limited": 1,
       "reviewed_code_preview_limited_radiance_cascades_cubemap": 1,
       "reviewed_code_preview_limited_water_elemental": 1,
-      "reviewed_visual_and_code": 505,
+      "reviewed_visual_and_code": 504,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
       "reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep": 1,
@@ -158,6 +156,7 @@
       "reviewed_visual_and_code_doom_sector_engine": 1,
       "reviewed_visual_and_code_drwho_time_coordinates_deep": 1,
       "reviewed_visual_and_code_dynamical_flame_feedback": 1,
+      "reviewed_visual_and_code_elephant_sdf_restricted_runtime_issue": 1,
       "reviewed_visual_and_code_elevated_coast_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_emergent_life_particle_slime_fluid": 1,
       "reviewed_visual_and_code_encoded_sprite_text_sdf_deep": 1,
@@ -204,6 +203,7 @@
       "reviewed_visual_and_code_heartfelt_rain_window_deep": 1,
       "reviewed_visual_and_code_heightfield_raymarch_river_reflection_deep": 1,
       "reviewed_visual_and_code_heightfield_river_postfx": 1,
+      "reviewed_visual_and_code_heightfield_seascape": 1,
       "reviewed_visual_and_code_heightfield_traversal": 1,
       "reviewed_visual_and_code_heightfield_tubes_terrain_deep": 1,
       "reviewed_visual_and_code_hex_rgb_flower_pattern_deep": 1,
@@ -276,6 +276,7 @@
       "reviewed_visual_and_code_nox_cloud_tunnel": 1,
       "reviewed_visual_and_code_ocean_cloud_cube_taa": 1,
       "reviewed_visual_and_code_one_pixel_hsv_picker_deep": 1,
+      "reviewed_visual_and_code_one_sample_blur_feedback_runtime_issue_cc_by_nc_sa_3": 1,
       "reviewed_visual_and_code_optimized_oklab_color_mix_deep": 1,
       "reviewed_visual_and_code_orbital_atmosphere_camera_paths": 1,
       "reviewed_visual_and_code_pacman_game_cc_by_nc_sa": 1,
@@ -459,7 +460,7 @@
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 977
+        "count": 979
       },
       {
         "id": "cc_by_nc_sa",
@@ -467,7 +468,7 @@
       },
       {
         "id": "restricted_source",
-        "count": 4
+        "count": 3
       }
     ],
     "topics": [
@@ -529,7 +530,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 449
+        "count": 450
       },
       {
         "id": "space-energy",

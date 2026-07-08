@@ -5,33 +5,33 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 206,
+    "queued_count": 205,
     "p0": 0,
     "p1": 0,
-    "p2": 206,
+    "p2": 205,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 87,
-    "needs_quality_audit": 190
+    "quality_audited": 90,
+    "needs_quality_audit": 187
   },
   "counts_by_category": {
-    "top-200-audit": 165,
-    "complex-technique": 117,
-    "multi-pass-feedback": 59,
+    "top-200-audit": 164,
+    "complex-technique": 116,
+    "multi-pass-feedback": 56,
     "media-runtime-audit": 34,
     "preview-or-render-issue": 30,
     "preview-capability-gap": 15,
     "interaction-audit": 12,
-    "rights-risk-review": 5
+    "rights-risk-review": 3
   },
   "counts_by_priority": {
     "P0": 0,
     "P1": 0,
-    "P2": 206
+    "P2": 205
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 190,
-    "quality-audited": 16
+    "needs-quality-audit": 187,
+    "quality-audited": 18
   },
   "queue": [
     {
@@ -186,160 +186,6 @@
       "second_pass_reviewed": true,
       "quality_audited": true,
       "review_state": "quality-audited"
-    },
-    {
-      "id": "4dKGWm",
-      "name": "Elephant",
-      "zh_subtitle": "复杂的 procedural SDF 象群场景",
-      "author": "iq",
-      "likes": 153,
-      "sequence": 595,
-      "priority": "P2",
-      "score": 29,
-      "categories": [
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue_restricted_source.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dKGWm",
-      "document_path": "curation/deep-generated/shaders/4dKGWm-Elephant.md",
-      "local_folder": "assets/love-top-1000/000153-4dKGWm-Elephant",
-      "render_sample": "artifacts/render-samples/4dKGWm-Elephant.png",
-      "deep_status": "reviewed_code_local_preview_issue_restricted_source",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 3,
-        "texture": 6
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "restricted_source"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "MsdGD2",
-      "name": "One Sample Blur",
-      "zh_subtitle": "利用硬件双线性过滤做 2x2 box blur 的教学 shader",
-      "author": "iq",
-      "likes": 151,
-      "sequence": 618,
-      "priority": "P2",
-      "score": 29,
-      "categories": [
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue_cc_by_nc_sa_3.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MsdGD2",
-      "document_path": "curation/deep-generated/shaders/MsdGD2-One_Sample_Blur.md",
-      "local_folder": "assets/love-top-1000/000151-MsdGD2-One_Sample_Blur",
-      "render_sample": "artifacts/render-samples/MsdGD2-One_Sample_Blur.png",
-      "deep_status": "reviewed_code_local_preview_issue_cc_by_nc_sa_3",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "cc_by_nc_sa"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "Ms2SD1",
-      "name": "Seascape",
-      "zh_subtitle": "完全程序生成的海面 shader",
-      "author": "TDM",
-      "likes": 2218,
-      "sequence": 1,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 1).",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Ms2SD1",
-      "document_path": "curation/deep-generated/shaders/Ms2SD1-Seascape.md",
-      "local_folder": "assets/love-top-1000/002218-Ms2SD1-Seascape",
-      "render_sample": "artifacts/render-samples/Ms2SD1-Seascape.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
     },
     {
       "id": "WtfyDj",
@@ -5552,6 +5398,103 @@
       },
       "missing_media_inputs": [],
       "rights_flags": [],
+      "second_pass_reviewed": true,
+      "quality_audited": true,
+      "review_state": "quality-audited"
+    },
+    {
+      "id": "4dKGWm",
+      "name": "Elephant",
+      "zh_subtitle": "复杂的 procedural SDF 象群场景",
+      "author": "iq",
+      "likes": 153,
+      "sequence": 595,
+      "priority": "P2",
+      "score": 11,
+      "categories": [
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_visual_and_code_elephant_sdf_restricted_runtime_issue."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dKGWm",
+      "document_path": "curation/deep-generated/shaders/4dKGWm-Elephant.md",
+      "local_folder": "assets/love-top-1000/000153-4dKGWm-Elephant",
+      "render_sample": "artifacts/render-samples/4dKGWm-Elephant.png",
+      "deep_status": "reviewed_visual_and_code_elephant_sdf_restricted_runtime_issue",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 3,
+        "texture": 6
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true,
+      "quality_audited": true,
+      "review_state": "quality-audited"
+    },
+    {
+      "id": "MsdGD2",
+      "name": "One Sample Blur",
+      "zh_subtitle": "利用硬件双线性过滤做 2x2 box blur 的教学 shader",
+      "author": "iq",
+      "likes": 151,
+      "sequence": 618,
+      "priority": "P2",
+      "score": 11,
+      "categories": [
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_visual_and_code_one_sample_blur_feedback_runtime_issue_cc_by_nc_sa_3."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MsdGD2",
+      "document_path": "curation/deep-generated/shaders/MsdGD2-One_Sample_Blur.md",
+      "local_folder": "assets/love-top-1000/000151-MsdGD2-One_Sample_Blur",
+      "render_sample": "artifacts/render-samples/MsdGD2-One_Sample_Blur.png",
+      "deep_status": "reviewed_visual_and_code_one_sample_blur_feedback_runtime_issue_cc_by_nc_sa_3",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "cc_by_nc_sa",
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true,
       "quality_audited": true,
       "review_state": "quality-audited"

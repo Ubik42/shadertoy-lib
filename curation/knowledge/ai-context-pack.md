@@ -50,7 +50,7 @@ npm run taxonomy:build
 - `postprocessing` (442): Postprocess / Image Filter
 - `multi-pass-feedback` (349): Multi-pass / Feedback
 - `simulation-fluid` (221): Simulation / Fluid State
-- `patterns-geometry` (449): Patterns / Geometry / Tiling
+- `patterns-geometry` (450): Patterns / Geometry / Tiling
 - `space-energy` (347): Space / Fire / Energy
 - `audio-sound` (102): Audio / Sound
 - `interaction-game-ui` (392): Interaction / Game / UI

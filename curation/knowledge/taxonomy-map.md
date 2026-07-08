@@ -20,9 +20,9 @@
 | 分类 | 数量 |
 |---|---:|
 | 自然与环境 | 168 |
-| 宇宙与科幻 | 161 |
-| 材质与物体 | 238 |
-| 生物与角色 | 78 |
+| 宇宙与科幻 | 162 |
+| 材质与物体 | 234 |
+| 生物与角色 | 81 |
 | 抽象与图案 | 131 |
 | 图像后处理 | 121 |
 | UI_游戏_教学 | 103 |
@@ -33,45 +33,45 @@
 
 - 主分类 (1000)
   - 自然与环境 (168)
-    - 水体 (40)
-      - 海面_海浪 (33)
+    - 水体 (41)
+      - 海面_海浪 (34)
       - 河流_湖泊 (6)
       - 水下_潜水感 (0)
       - 雨滴_玻璃水珠 (0)
       - 焦散_水光 (1)
-    - 地形 (70)
-      - 山脉_峡谷 (57)
+    - 地形 (69)
+      - 山脉_峡谷 (56)
       - 沙漠_荒原 (1)
       - 雪地_冰面 (11)
       - 洞穴_岩壁 (1)
     - 天空与大气 (56)
-      - 云层_云海 (23)
+      - 云层_云海 (24)
       - 雾_烟霾 (6)
       - 日出日落 (1)
       - 极光 (1)
-      - 大气散射 (25)
+      - 大气散射 (24)
     - 植被 (2)
       - 森林 (0)
       - 草地 (1)
       - 花朵_植物 (1)
-  - 宇宙与科幻 (161)
+  - 宇宙与科幻 (162)
     - 星空_星系 (11)
     - 星云 (13)
     - 行星_卫星 (39)
     - 黑洞_引力 (3)
     - 飞船_太空结构 (10)
-    - 能量场_激光_等离子 (85)
-  - 材质与物体 (238)
+    - 能量场_激光_等离子 (86)
+  - 材质与物体 (234)
     - 玻璃_水晶_宝石 (29)
     - 金属_PBR 材质 (33)
     - 蜡质_皮肤_次表面散射 (22)
-    - 液体_黏液_凝胶 (39)
-    - 机械_装置_显示设备 (63)
+    - 液体_黏液_凝胶 (38)
+    - 机械_装置_显示设备 (60)
     - 建筑_城市_室内 (52)
-  - 生物与角色 (78)
+  - 生物与角色 (81)
     - 人物_人脸 (5)
-    - 动物_怪物 (6)
-    - 细胞_血管_有机结构 (58)
+    - 动物_怪物 (7)
+    - 细胞_血管_有机结构 (60)
     - 骨骼_动作_程序角色 (9)
   - 抽象与图案 (131)
     - 分形 (27)
@@ -179,10 +179,10 @@
 
 | Shader | ID | Likes | 主分类 | 置信度 |
 |---|---|---:|---|---:|
-| [Seascape](../deep-generated/shaders/Ms2SD1-Seascape.md) | Ms2SD1 | 2218 | 主分类/材质与物体/蜡质_皮肤_次表面散射 | 0.95 |
 | [Heartfelt](../deep-generated/shaders/ltffzl-Heartfelt.md) | ltffzl | 1086 | 主分类/材质与物体/玻璃_水晶_宝石 | 0.95 |
 | [Fractal Land](../deep-generated/shaders/XsBXWt-Fractal_Land.md) | XsBXWt | 1067 | 主分类/材质与物体/机械_装置_显示设备 | 0.95 |
 | [expansive reaction-diffusion](../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) | 4dcGW2 | 954 | 主分类/材质与物体/液体_黏液_凝胶 | 0.95 |
+| [Snail](../deep-generated/shaders/ld3Gz2-Snail.md) | ld3Gz2 | 798 | 主分类/材质与物体/蜡质_皮肤_次表面散射 | 0.95 |
 | [Voxel Edges](../deep-generated/shaders/4dfGzs-Voxel_Edges.md) | 4dfGzs | 772 | 主分类/材质与物体/建筑_城市_室内 | 0.95 |
 
 ### 生物与角色
@@ -190,8 +190,8 @@
 | Shader | ID | Likes | 主分类 | 置信度 |
 |---|---|---:|---|---:|
 | [The Universe Within](../deep-generated/shaders/lscczl-The_Universe_Within.md) | lscczl | 645 | 主分类/生物与角色/细胞_血管_有机结构 | 0.95 |
+| [Elephant](../deep-generated/shaders/4dKGWm-Elephant.md) | 4dKGWm | 153 | 主分类/生物与角色/动物_怪物 | 0.95 |
 | [DULL SKULL - Prometheus](../deep-generated/shaders/DlyyWR-DULL_SKULL_-_Prometheus.md) | DlyyWR | 180 | 主分类/生物与角色/骨骼_动作_程序角色 | 0.88 |
-| [furball](../deep-generated/shaders/XsfGWN-furball.md) | XsfGWN | 401 | 主分类/生物与角色/动物_怪物 | 0.82 |
 | [[SH18] Woman](../deep-generated/shaders/4tdcWS-_SH18_Woman.md) | 4tdcWS | 207 | 主分类/生物与角色/人物_人脸 | 0.82 |
 | [Cubescape](../deep-generated/shaders/Msl3Rr-Cubescape.md) | Msl3Rr | 497 | 主分类/生物与角色/细胞_血管_有机结构 | 0.95 |
 

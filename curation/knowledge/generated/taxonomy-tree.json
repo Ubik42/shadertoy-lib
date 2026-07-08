@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T11:24:18.585Z",
+  "generated_at": "2026-07-08T11:27:54.647Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "node_count": 118,
   "counts": {
@@ -13,42 +13,42 @@
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
       "visual.abstract-pattern.noise-texture": 18,
       "visual.abstract-pattern.tiling-voronoi": 20,
-      "visual.cosmic-sci-fi": 161,
+      "visual.cosmic-sci-fi": 162,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 85,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 86,
       "visual.cosmic-sci-fi.nebula": 13,
       "visual.cosmic-sci-fi.planet-moon": 39,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 11,
-      "visual.material-object": 238,
+      "visual.material-object": 234,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.glass-crystal-gem": 29,
-      "visual.material-object.liquid-slime-gel": 39,
-      "visual.material-object.mechanical-device": 63,
+      "visual.material-object.liquid-slime-gel": 38,
+      "visual.material-object.mechanical-device": 60,
       "visual.material-object.metal-pbr": 33,
       "visual.material-object.wax-skin-sss": 22,
       "visual.nature": 168,
       "visual.nature.sky-atmosphere": 56,
-      "visual.nature.sky-atmosphere.atmospheric-scattering": 25,
+      "visual.nature.sky-atmosphere.atmospheric-scattering": 24,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 23,
+      "visual.nature.sky-atmosphere.cloud-sea": 24,
       "visual.nature.sky-atmosphere.fog-mist": 6,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 70,
+      "visual.nature.terrain": 69,
       "visual.nature.terrain.cave-rock-wall": 1,
       "visual.nature.terrain.desert-wasteland": 1,
-      "visual.nature.terrain.mountain-canyon": 57,
+      "visual.nature.terrain.mountain-canyon": 56,
       "visual.nature.terrain.snow-ice": 11,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 40,
+      "visual.nature.water": 41,
       "visual.nature.water.caustics": 1,
-      "visual.nature.water.ocean-sea": 33,
+      "visual.nature.water.ocean-sea": 34,
       "visual.nature.water.river-lake": 6,
-      "visual.organic-character": 78,
-      "visual.organic-character.cell-biological": 58,
-      "visual.organic-character.creature-animal": 6,
+      "visual.organic-character": 81,
+      "visual.organic-character.cell-biological": 60,
+      "visual.organic-character.creature-animal": 7,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 9,
       "visual.postprocess-media": 121,
@@ -129,42 +129,42 @@
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
       "visual.abstract-pattern.noise-texture": 18,
       "visual.abstract-pattern.tiling-voronoi": 20,
-      "visual.cosmic-sci-fi": 161,
+      "visual.cosmic-sci-fi": 162,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 85,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 86,
       "visual.cosmic-sci-fi.nebula": 13,
       "visual.cosmic-sci-fi.planet-moon": 39,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 11,
-      "visual.material-object": 238,
+      "visual.material-object": 234,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.glass-crystal-gem": 29,
-      "visual.material-object.liquid-slime-gel": 39,
-      "visual.material-object.mechanical-device": 63,
+      "visual.material-object.liquid-slime-gel": 38,
+      "visual.material-object.mechanical-device": 60,
       "visual.material-object.metal-pbr": 33,
       "visual.material-object.wax-skin-sss": 22,
       "visual.nature": 168,
       "visual.nature.sky-atmosphere": 56,
-      "visual.nature.sky-atmosphere.atmospheric-scattering": 25,
+      "visual.nature.sky-atmosphere.atmospheric-scattering": 24,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 23,
+      "visual.nature.sky-atmosphere.cloud-sea": 24,
       "visual.nature.sky-atmosphere.fog-mist": 6,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 70,
+      "visual.nature.terrain": 69,
       "visual.nature.terrain.cave-rock-wall": 1,
       "visual.nature.terrain.desert-wasteland": 1,
-      "visual.nature.terrain.mountain-canyon": 57,
+      "visual.nature.terrain.mountain-canyon": 56,
       "visual.nature.terrain.snow-ice": 11,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 40,
+      "visual.nature.water": 41,
       "visual.nature.water.caustics": 1,
-      "visual.nature.water.ocean-sea": 33,
+      "visual.nature.water.ocean-sea": 34,
       "visual.nature.water.river-lake": 6,
-      "visual.organic-character": 78,
-      "visual.organic-character.cell-biological": 58,
-      "visual.organic-character.creature-animal": 6,
+      "visual.organic-character": 81,
+      "visual.organic-character.cell-biological": 60,
+      "visual.organic-character.creature-animal": 7,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 9,
       "visual.postprocess-media": 121,
@@ -231,8 +231,8 @@
         "visual.nature.water.rain-droplets",
         "visual.nature.water.caustics"
       ],
-      "primary_visual_count": 40,
-      "all_path_count": 40
+      "primary_visual_count": 41,
+      "all_path_count": 41
     },
     {
       "id": "ocean-sea",
@@ -242,8 +242,8 @@
       "depth": 3,
       "parent_path": "visual.nature.water",
       "children": [],
-      "primary_visual_count": 33,
-      "all_path_count": 33
+      "primary_visual_count": 34,
+      "all_path_count": 34
     },
     {
       "id": "river-lake",
@@ -302,8 +302,8 @@
         "visual.nature.terrain.snow-ice",
         "visual.nature.terrain.cave-rock-wall"
       ],
-      "primary_visual_count": 70,
-      "all_path_count": 70
+      "primary_visual_count": 69,
+      "all_path_count": 69
     },
     {
       "id": "mountain-canyon",
@@ -313,8 +313,8 @@
       "depth": 3,
       "parent_path": "visual.nature.terrain",
       "children": [],
-      "primary_visual_count": 57,
-      "all_path_count": 57
+      "primary_visual_count": 56,
+      "all_path_count": 56
     },
     {
       "id": "desert-wasteland",
@@ -374,8 +374,8 @@
       "depth": 3,
       "parent_path": "visual.nature.sky-atmosphere",
       "children": [],
-      "primary_visual_count": 23,
-      "all_path_count": 23
+      "primary_visual_count": 24,
+      "all_path_count": 24
     },
     {
       "id": "fog-mist",
@@ -418,8 +418,8 @@
       "depth": 3,
       "parent_path": "visual.nature.sky-atmosphere",
       "children": [],
-      "primary_visual_count": 25,
-      "all_path_count": 25
+      "primary_visual_count": 24,
+      "all_path_count": 24
     },
     {
       "id": "vegetation",
@@ -484,8 +484,8 @@
         "visual.cosmic-sci-fi.spacecraft-structure",
         "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
-      "primary_visual_count": 161,
-      "all_path_count": 161
+      "primary_visual_count": 162,
+      "all_path_count": 162
     },
     {
       "id": "stars-galaxy",
@@ -550,8 +550,8 @@
       "depth": 2,
       "parent_path": "visual.cosmic-sci-fi",
       "children": [],
-      "primary_visual_count": 85,
-      "all_path_count": 85
+      "primary_visual_count": 86,
+      "all_path_count": 86
     },
     {
       "id": "material-object",
@@ -568,8 +568,8 @@
         "visual.material-object.mechanical-device",
         "visual.material-object.architecture-city-interior"
       ],
-      "primary_visual_count": 238,
-      "all_path_count": 238
+      "primary_visual_count": 234,
+      "all_path_count": 234
     },
     {
       "id": "glass-crystal-gem",
@@ -612,8 +612,8 @@
       "depth": 2,
       "parent_path": "visual.material-object",
       "children": [],
-      "primary_visual_count": 39,
-      "all_path_count": 39
+      "primary_visual_count": 38,
+      "all_path_count": 38
     },
     {
       "id": "mechanical-device",
@@ -623,8 +623,8 @@
       "depth": 2,
       "parent_path": "visual.material-object",
       "children": [],
-      "primary_visual_count": 63,
-      "all_path_count": 63
+      "primary_visual_count": 60,
+      "all_path_count": 60
     },
     {
       "id": "architecture-city-interior",
@@ -650,8 +650,8 @@
         "visual.organic-character.cell-biological",
         "visual.organic-character.skeleton-motion"
       ],
-      "primary_visual_count": 78,
-      "all_path_count": 78
+      "primary_visual_count": 81,
+      "all_path_count": 81
     },
     {
       "id": "human-face",
@@ -672,8 +672,8 @@
       "depth": 2,
       "parent_path": "visual.organic-character",
       "children": [],
-      "primary_visual_count": 6,
-      "all_path_count": 6
+      "primary_visual_count": 7,
+      "all_path_count": 7
     },
     {
       "id": "cell-biological",
@@ -683,8 +683,8 @@
       "depth": 2,
       "parent_path": "visual.organic-character",
       "children": [],
-      "primary_visual_count": 58,
-      "all_path_count": 58
+      "primary_visual_count": 60,
+      "all_path_count": 60
     },
     {
       "id": "skeleton-motion",

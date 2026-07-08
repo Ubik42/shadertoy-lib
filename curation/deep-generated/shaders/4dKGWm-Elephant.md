@@ -6,8 +6,9 @@ name: Elephant
 author: iq
 source_url: https://www.shadertoy.com/view/4dKGWm
 local_folder: assets/love-top-1000/000153-4dKGWm-Elephant
+thumbnail: assets/love-top-1000/000153-4dKGWm-Elephant/thumbnail.jpg
 render_sample: artifacts/render-samples/4dKGWm-Elephant.png
-deep_status: reviewed_code_local_preview_issue_restricted_source
+deep_status: reviewed_visual_and_code_elephant_sdf_restricted_runtime_issue
 ```
 
 ## 视觉判断
@@ -49,3 +50,12 @@ Buffer B 是景深 gather。它从 Buffer A/Image 合成结果读取颜色和深
 - 源码确认：Buffer A 用简化象、地形、树、远山和天空构成背景，并在左下角写相机矩阵做重投影累积；Image 用 `mapElephant` / `mapSmallElephant` 组合 ellipsoid、Bezier trunk/tusk、segment legs、耳朵薄壳和眼部 cut；Buffer B 以 `focus=7.0` 和 11x11 gather 计算景深。
 - 复用边界：这条只作为教育阅读、链接引用和结构分析；知识库可以记录“复杂角色 SDF 拆层、重投影、DOF gather”这些架构经验，但不抽取原源码作为训练或可复用片段。
 - 后续动作：重渲染时分别查看 Buffer A、Image、Buffer B，先确认 Buffer A 是否有背景/深度，再看 Image 前景象是否命中，最后看景深 pass 是否把画面冲黑。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：本条目已完成源码与视觉质量审计，可作为“大型程序角色 SDF + 分层场景渲染 + temporal reprojection + DOF gather”的 capstone 案例进入教学手册；本地 render sample 黑屏问题保留为 runtime 待修项。
+- 视觉定位：源站缩略图是写实大象亲子场景，主体应归入动物/程序角色，而不是地形。地面、灌木和远山是环境衬托，教学重点仍是 `mapElephant` / `mapSmallElephant` 的解剖式 SDF 建模。
+- 技术定位：Image pass 负责高细节前景象，Buffer A 负责背景、简化象和重投影累积，Buffer B 负责 11x11 景深 gather；这是典型的复杂 Shadertoy 多 pass 生产结构。
+- 复用边界：源码包含强限制声明和禁止训练用途提示，只能作为教育阅读、结构分析和链接引用。前端应保留 rights-risk 标记。
+- 渲染排查：先单独显示 Buffer A，确认相机矩阵角落写入和背景色；再禁用 Buffer B 景深，确认 Image 前景象命中；最后恢复 DOF 检查是否因深度/CoC 把画面冲黑。

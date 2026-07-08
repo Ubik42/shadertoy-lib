@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/MsdGD2
 local_folder: assets/love-top-1000/000151-MsdGD2-One_Sample_Blur
 thumbnail: assets/love-top-1000/000151-MsdGD2-One_Sample_Blur/thumbnail.jpg
 render_sample: artifacts/render-samples/MsdGD2-One_Sample_Blur.png
-deep_status: reviewed_code_local_preview_issue_cc_by_nc_sa_3
+deep_status: reviewed_visual_and_code_one_sample_blur_feedback_runtime_issue_cc_by_nc_sa_3
 draft_source: curation/generated/shaders/MsdGD2-One_Sample_Blur.md
 ```
 
@@ -60,3 +60,12 @@ One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 s
 - 源码确认：`textureLod(iChannel0, (fragCoord+s)/iResolution.xy, 0.0)` 只采一次，靠 linear filtering 在 texel 角点自动平均 2x2；`iFrame&1` 让采样点在 -0.5/+0.5 之间交替；`iFrame==0` 用 `createTexture()` 生成初始 Mandelbrot/Julia 风格图案。
 - 当前预览判断：白屏更像 Buffer A 没有正确 seed、self-feedback 读写顺序不对，或 sampler filter 没按 linear 生效。Image pass 本身只是 `texelFetch` 拷贝，不是问题核心。
 - 后续动作：给本地 renderer 增加 self-feedback 用例时，应分别检查第 0 帧 seed、第 1 帧采样结果、`iChannelResolution[0]` 和 Buffer A 的 filter/wrap。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：本条目已完成源码与教学质量审计，可作为“硬件双线性过滤实现 2x2 box blur”的后处理微技巧案例进入教学手册；本地白屏问题保留为 self-feedback runtime 待修项。
+- 技术定位：核心只有一行反馈采样：`textureLod(iChannel0, (fragCoord+s)/iResolution.xy, 0.0)`。采样点落在 texel 角点时，linear filtering 会把四个相邻 texel 平均成一次采样结果。
+- 教学价值：它适合解释“采样坐标 + sampler filter 本身就是算法的一部分”。这比普通多 tap blur 更适合作为 GPU 纹理采样课程的小节。
+- 运行依赖判断：没有外部媒体输入，只有 Buffer A 自反馈和 Image 拷贝。本地白屏优先排查第 0 帧 seed、buffer 读写顺序、linear filter 是否生效，以及 `iChannelResolution[0]` 是否正确。
+- 复用边界：源码声明 CC BY-NC-SA 3.0，知识库可讲技术原理和链接引用，避免直接抽取代码作为可复用库片段。

@@ -6,8 +6,9 @@ name: Seascape
 author: TDM
 source_url: https://www.shadertoy.com/view/Ms2SD1
 local_folder: assets/love-top-1000/002218-Ms2SD1-Seascape
+thumbnail: assets/love-top-1000/002218-Ms2SD1-Seascape/thumbnail.jpg
 render_sample: artifacts/render-samples/Ms2SD1-Seascape.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_heightfield_seascape
 ```
 
 ## 视觉判断
@@ -56,3 +57,12 @@ deep_status: reviewed_visual_and_code
 着色层是这篇最值得迁移的部分。`getSeaColor()` 先用视线和法线算 Fresnel，让低角度视线更多反射天空；再用 `SEA_BASE` 和 `SEA_WATER_COLOR` 给折射/水体底色；随后用距离衰减、海面高度和极高指数的 specular 形成近处闪光。曲面地平线来自相机射线的轻微弯曲和低机位构图，远处波纹并没有专门贴图，而是自然被透视压缩。
 
 手册中可把它和 `Misty Lake` 对照：`Misty Lake` 的水面服务风景反射和雾气，水本身较安静；`Seascape` 几乎把全部表达压在海面波形和高光上。复用时如果想加岸线、船、泡沫或水下体积，应把这篇当作海面核心，再外接交互层，而不是试图从 `sea_octave` 里直接长出所有现象。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：本条目已完成视觉、源码与教学质量审计，可作为程序海面/高度场追踪的核心入门案例进入教学手册。
+- 技术定位：它不是 SDF 角色、体积水或真实流体模拟，而是单值海面高度场。`map()` 的低频高度用于求交，`map_detailed()` 的高频高度用于法线，`heightMapTracing()` 用区间插值逼近视线与海面的交点。
+- 材质定位：`getSeaColor()` 的重点是 Fresnel 天空反射、水体底色、漫反射和高指数太阳高光的组合；代码里出现的水体散射/次表面语义只服务水色，不应把视觉主类改成 SSS 材质。
+- 运行状态：本地 render sample 正常，单 Image pass、无外部资源，适合作为前端默认可预览的基准案例。
+- 教学练习：分别降低 `ITER_GEOMETRY` 与 `ITER_FRAGMENT` 对比求交和法线成本；固定 `SEA_TIME` 看静态波形层次；改 `SEA_CHOPPY` 观察尖锐浪峰如何影响高光。
