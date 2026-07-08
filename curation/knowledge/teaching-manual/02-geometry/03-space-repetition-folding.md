@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 17，二次审计候选 46
+- 整理质量：初次深读 92，二次复查 18，二次审计候选 46
 
 高频辅助技术：
 
@@ -1475,7 +1475,7 @@ abs() 镜像 + 旋转 + 重复放置 box 是快速生成对称分形物体的基
 - 深读：[doc](../../../deep-generated/shaders/Mdf3z7-Menger_Journey.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、法线、阴影、AO 与基础光照、SDF_Raymarching、分形_空间折叠、Hash_随机、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1499,7 +1499,7 @@ Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；�
 
 **对照阅读**
 
-#178 mandelbulb_ / 经典 power-8 Mandelbulb shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
+#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#178 mandelbulb_ / 经典 power-8 Mandelbulb shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
 
 **边界与注意**
 
@@ -2183,7 +2183,7 @@ Truchet tile 适合生成“局部随机但整体连续”的路径图案。；k
 
 **对照阅读**
 
-#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#196 Menger Journey / 经典 Menger/KIFS 分形飞行 shader、#28 fractal pyramid / 短小的分形 raymarch shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
+#196 Menger Journey / 经典 Menger/KIFS 分形飞行 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#28 fractal pyramid / 短小的分形 raymarch shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
 
 **边界与注意**
 

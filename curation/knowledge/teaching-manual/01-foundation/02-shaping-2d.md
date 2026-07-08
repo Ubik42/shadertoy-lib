@@ -35,7 +35,7 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #78 2d signed distance functions / 2D SDF 教程型 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 2D SDF 教程型 shader。它集中展示基本 2D 距离函数、布尔组合、圆角/平滑合并、填充/边框 mask、环境遮蔽和 cone-marched 软阴影，适合作为构建 2D shader UI、图标和小游戏光照的基础参考。 | [doc](../../../deep-generated/shaders/4dfXDn-2d_signed_distance_functions.md) |
+| #78 2d signed distance functions / 2D SDF 教程型 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 2D SDF 教程型 shader。它集中展示基本 2D 距离函数、布尔组合、圆角/平滑合并、填充/边框 mask、环境遮蔽和 cone-marched 软阴影，适合作为构建 2D shader UI、图标和小游戏光照的基础参考。 | [doc](../../../deep-generated/shaders/4dfXDn-2d_signed_distance_functions.md) |
 | #511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现 | 已深读，可直接学习（reviewed_visual_and_code） | 一个二次 Bezier SDF 的教学实现。它完整展示了如何通过三次方程求最近点，并补上曲线两侧符号、控制点和等距线可视化。 | [doc](../../../deep-generated/shaders/ltXSDB-Bezier_-_Signed_Distance.md) |
 | #560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个解析抗锯齿程序化网格教学 shader。它通过射线微分估计每个像素覆盖的纹理空间范围，再对格线做 box filter 积分，和朴素 fract + step 网格进行左右对比。 | [doc](../../../deep-generated/shaders/XtBfzz-Filtered_grid_box_2D_.md) |
 | #227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 2D 卡通笑脸绘制教程 shader。它把头、眼睛、眉毛、嘴和腮红拆成独立函数，用局部坐标、smoothstep mask、渐变和镜像组合出干净的表情图标，并保留鼠标驱动的简单互动。 | [doc](../../../deep-generated/shaders/lsXcWn-Smiley_Tutorial.md) |
@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 3，二次审计候选 14
+- 整理质量：初次深读 58，二次复查 5，二次审计候选 14
 
 高频辅助技术：
 
@@ -224,7 +224,7 @@
 - 深读：[doc](../../../deep-generated/shaders/4dfXDn-2d_signed_distance_functions.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、2D SDF 图形、纹理采样、抗锯齿、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -248,7 +248,7 @@
 
 **对照阅读**
 
-#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#930 2D SDF Toy / 2D SDF 调试与教学 shader
+#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#930 2D SDF Toy / 2D SDF 调试与教学 shader
 
 **边界与注意**
 
@@ -551,7 +551,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡
+#78 2d signed distance functions / 2D SDF 教程型 shader、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
 
 **边界与注意**
 
@@ -589,7 +589,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 
 **对照阅读**
 
-#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#78 2d signed distance functions / 2D SDF 教程型 shader、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例
+#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#78 2d signed distance functions / 2D SDF 教程型 shader、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
 
 **边界与注意**
 
@@ -1157,7 +1157,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#694 Favela / “六边形网格里的等距城市生成器”
+#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#694 Favela / “六边形网格里的等距城市生成器”
 
 **边界与注意**
 
@@ -1247,7 +1247,7 @@ sin(k * scalarField) 的零交叉可以快速生成等值线。；fwidth 是屏�
 - 深读：[doc](../../../deep-generated/shaders/4td3zj-Raymarched_Hexagonal_Truchet.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、风格化插画、海报、笔触与非真实感渲染、曲线_线段距离、高度场追踪、SDF_Raymarching、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1271,7 +1271,7 @@ sin(k * scalarField) 的零交叉可以快速生成等值线。；fwidth 是屏�
 
 **对照阅读**
 
-#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#694 Favela / “六边形网格里的等距城市生成器”、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader
+#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#694 Favela / “六边形网格里的等距城市生成器”、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#78 2d signed distance functions / 2D SDF 教程型 shader
 
 **边界与注意**
 
@@ -1422,7 +1422,7 @@ Truchet tile 不必只画弧线；用 SDF box/切口组合也能产生很强的�
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#694 Favela / “六边形网格里的等距城市生成器”、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#854 Hexagon X5 / log-polar 六边形 Truchet 图案 shader
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#694 Favela / “六边形网格里的等距城市生成器”、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
 
 **边界与注意**
 
@@ -1762,7 +1762,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#625 Planetary gears / 2D 程序齿轮动画、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader
+#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#625 Planetary gears / 2D 程序齿轮动画
 
 **边界与注意**
 
@@ -2065,7 +2065,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#442 Ring Twister / 完全 2D 的扭转环带 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习
+#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#442 Ring Twister / 完全 2D 的扭转环带 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习
 
 **边界与注意**
 

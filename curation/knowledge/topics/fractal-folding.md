@@ -1,7 +1,7 @@
 # Fractal / Folding
 
 - Topic ID: `fractal-folding`
-- Indexed shaders: 188
+- Indexed shaders: 189
 - Query: `npm run knowledge:query -- --topic=fractal-folding --limit=12`
 
 ## Learning Use
@@ -35,6 +35,7 @@ Mandelbulb、Julia、Menger、Apollonian、IFS、空间折叠和迭代构型。
 | Remnant X | 带音乐的分形机械飞行场景 | `4sjSW1` | Dave_Hoskins | 438 | [doc](../../deep-generated/shaders/4sjSW1-Remnant_X.md) | 一个带音乐的分形机械飞行场景。它用 Mandelbox 类折叠/反演距离估计生成无限复杂残骸结构，用二分细化提高命中精度，再叠加 orbit-trap 材质、双光源阴影、近表面 glow 和程序合成音乐，形成高密度科幻峡谷。 |
 | Generators | 抽象科幻发生器场景 | `Xtf3Rn` | Kali | 373 | [doc](../../deep-generated/shaders/Xtf3Rn-Generators.md) | 一个抽象科幻发生器场景。它用折叠分形距离场生成重复机械结构，用移动发光球和能量带提供主视觉焦点，再通过 raymarch 光照、AO、glow、反射和 CRT 风格后处理形成暗色、发光、带扫描线的机器空间。 |
 | Digital Brain | Voronoi 科技网络纹理 | `4sl3Dr` | srtuss | 367 | [doc](../../deep-generated/shaders/4sl3Dr-Digital_Brain.md) | 一个 Voronoi 科技网络纹理。它用 Chebyshev Voronoi 的距离差生成矩形细胞边界，再叠加多频八度、时间移动的小尺度 Voronoi 和闪烁强度，把抽象噪声塑造成类似电子脑/神经电路的发光图案。 |
+| Neural Stanford Bunny (5 kb) | 用隐式神经网络压缩的 Stanford Bunny | `wtVyWK` | blackle | 350 | [doc](../../deep-generated/shaders/wtVyWK-Neural_Stanford_Bunny_5_kb_.md) | 一个用隐式神经网络压缩的 Stanford Bunny。它把 bunny 的 SDF 权重直接写成 GLSL 中的 mat4 和 sin 层，用 sphere tracing 命中隐式表面，再通过差分法线、反射和程序高光渲染出 5KB 级别的兔子模型。 |
 | Wythoff explorer | Wythoff 构造交互探索器 | `Md3yRB` | mattz | 345 | [doc](../../deep-generated/shaders/Md3yRB-Wythoff_explorer.md) | 一个 Wythoff 构造交互探索器。它用 p/q/r 球面三角和反射折叠生成对称多面体，把顶点、边、面和球杆/面片距离函数组合成可 raymarch 的模型，并用多 pass 状态纹理实现可点击 GUI、参数调节和球面图示。 |
 | Brush Experiment 3 | 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验 | `ltj3Wc` | 104 | 340 | [doc](../../deep-generated/shaders/ltj3Wc-Brush_Experiment_3.md) | 一个把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验。直线和圆弧都被映射到统一的笔画坐标，沿笔画方向用噪声纤维、鼠标可调的衰减曲线、纸面渗墨和随机污点混合颜色，生成带纸张质感的红黑水墨痕迹。 |
 | Orbital Megastructure | 用单个 GLSL shader 程序化建模的轨道环形城市 | `WlKXzm` | otaviogood | 337 | [doc](../../deep-generated/shaders/WlKXzm-Orbital_Megastructure.md) | 一个用单个 GLSL shader 程序化建模的轨道环形城市。它通过 SDF raymarch 构造 8 公里级旋转环、中心舱、桁架、太阳能板、天线和随机城市块，再用程序化地球/大气环境和电影式光照强调尺度感。 |
@@ -65,4 +66,3 @@ Mandelbulb、Julia、Menger、Apollonian、IFS、空间折叠和迭代构型。
 | Path traced GI | 多 buffer path traced GI 实验 | `Wt3XRX` | loicvdb | 237 | [doc](../../deep-generated/shaders/Wt3XRX-Path_traced_GI.md) | 一个多 buffer path traced GI 实验。它把命中位置、间接光重投影、直接光/体积雾合成和最终 DOF/bloom 分成不同 pass，只对 GI 部分做历史累积，以避免整个画面被时域混合拖糊。它适合学习“世界空间 hit reprojection”和“把 noisy GI 与... |
 | Sea Creature | 递归 SDF 海洋生物 shader | `csB3zy` | iq | 237 | [doc](../../deep-generated/shaders/csB3zy-Sea_Creature.md) | 一个递归 SDF 海洋生物 shader。它通过重复旋转、镜像、缩放和 smooth min 生成触手/鞭毛状有机体，并在包围球内做半透明体积累积、AO 与次表面散射，得到柔软的红白浮游生物画面。 |
 | Protophore | 摄影棚布光的反射分形物体 | `XljGDz` | otaviogood | 236 | [doc](../../deep-generated/shaders/XljGDz-Protophore.md) | 一个摄影棚布光的反射分形物体。shader 用球形折叠距离场生成多层嵌套外壳，再用程序化 softbox、侧向彩色灯和一次反射 raymarch 把它渲染成黑白高光强烈的概念产品模型。 |
-| DVD Bounce | 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader | `wtcSzN` | tdhooper | 235 | [doc](../../deep-generated/shaders/wtcSzN-DVD_Bounce.md) | 一个把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader。它用 SDF 绘制 logo，用解析公式计算边界撞击点，并通过镜像坐标和扩散波形生成模糊反射轨迹。 |

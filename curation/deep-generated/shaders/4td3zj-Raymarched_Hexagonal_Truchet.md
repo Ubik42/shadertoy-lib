@@ -37,3 +37,20 @@ raymarch 部分只需要 32 步，因为它本质上是在追一个被高度图�
 - 调色和风格强绑定，作为通用 Truchet 模块时需要拆掉大量美术层。
 - 单 pass 里混合了图案、raymarch、纹理和调色，教学复用前最好拆分。
 
+## 二次复查记录
+
+这篇适合放在“2D 图案高度化 / Hex Truchet 浮雕”的章节。它展示了一个很实用的路线：先把复杂装饰纹样保持在 2D 距离/高度函数里，再把这个高度贴到一个浅平面上 raymarch，从而获得法线、边缘、AO、反射和浮雕感。
+
+`heightMap(p)` 是图案核心。它先把坐标划分到 hex cell，找到最近 hex center；hex id `h` 同时作为随机种子，用来翻转/旋转局部坐标，否则 Truchet 会退化成重复圆环。随后比较多个邻接点距离，得到六边形 Truchet 的圆弧和连接关系。
+
+`map(vec3 p)` 很薄：`1 - p.z - height*0.025`。这说明几何本质还是一张 XY 平面，只是被 2D height map 顶起一点。因为厚度浅，raymarch 32 步就够，这和真正 3D 管道迷宫完全不同。
+
+`getNormal()` 同时计算 normal、edge 和 curvature。它对命中点两侧采样，比较邻域距离和当前距离的差异，`edge` 用来压黑轮廓，`crv` 用来增强弯曲/旧化。也就是说，一套距离采样同时服务于法线、描边和材质变化。
+
+手册中可把它和 `2d signed distance functions` 放在同一路线后面：2D SDF 先学 shape/mask/shadow，本篇进一步说明 2D 图案如何变成可光照的 3D relief。它非常适合 UI、纹样墙面、魔法阵、装饰瓷砖和程序浮雕材质。
+
+## 后续复查重点
+
+- 可抽取“2D pattern -> height map -> relief shading”技术页。
+- 源码跳转重点为 `heightMap()`、`map()`、`getNormal()`。
+- 与 `UV Mapping Truchet Tiles` 和 hex grid 条目建立专题索引。

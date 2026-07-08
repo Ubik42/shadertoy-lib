@@ -36,3 +36,20 @@ deep_status: reviewed_visual_and_code
 - 像素坐标写死较多，响应式构图需要改造。
 - 软阴影步数固定，复杂场景会有性能和精度取舍。
 
+## 二次复查记录
+
+这篇适合放在“2D SDF 基础库 / UI 与小游戏光照”的章节。它不是一个完整美术作品，而是把 2D 距离函数从形状、布尔组合、mask、AO 到软阴影完整串了一遍，是理解后面 2D 图案、文字、图标和小游戏 shader 的基础样本。
+
+结构上先定义形状和组合，再定义场景。`circleDist()`、盒子、圆角盒、线段、三角形等函数返回 signed distance；`union`、`subtract`、`intersect`、`smoothMerge` 等函数只操作距离值。`sceneDist(p)` 把这些基本件摆成 playground，所以同一份距离场可以被后面的填充、边框、AO 和阴影反复使用。
+
+`shadow()` 是教学重点。它从当前像素朝光源方向推进，每步查询 `sceneDist(p + dir*dt)`，用距离与前进距离的比例估计 cone shadow 的半影宽度。遇到 `sd < -radius` 时可以提前判定完全遮挡。这个算法说明 2D soft shadow 不一定需要阴影贴图，距离场本身就能给出安全步长和遮挡信息。
+
+`sceneSmooth()` 和 AO 说明另一个复用点：对当前点周围若干方向采样距离，可以估计凹陷和接触暗部。虽然这个 AO 很粗糙，但对于 2D UI、图标、卡牌、小游戏物件，足以提供“贴地”和“有厚度”的感觉。
+
+手册中应把它放在 `GLSL 2D Tutorials` 之后。前者讲坐标、mask 和 smoothstep；本篇则进入“距离函数统一表示形状”的阶段，并为后续 `Voronoi - distances`、Truchet、文字系统和 2D 游戏条目打基础。
+
+## 后续复查重点
+
+- 可抽一页 2D SDF 组合表：union/subtract/intersect/smooth merge。
+- 可为 `shadow()` 画出 cone marching 示意。
+- 前端源码重点跳转 `sceneDist()`、`shadow()`、`drawLight()`。

@@ -36,3 +36,20 @@ deep_status: reviewed_visual_and_code
 - 贴图输入对墙面质感影响很大。
 - 高密度 bump 在低分辨率下容易闪烁。
 
+## 二次复查记录
+
+这篇适合放在“隧道路径 / 粗几何 + 细 bump”的章节。它的结构很清楚：SDF 只负责一个随 z 摆动的方形隧道和地面，视觉复杂度主要交给 triangle noise、tri-planar bump、曲率和点光源。
+
+`path(z)` 是统一坐标骨架。隧道中心、相机、lookAt 和两个 light position 都用同一个 path 偏移，所以镜头沿走廊前进时，几何、视线和灯光保持一致。如果只移动相机而不把 SDF 也绑定到 path，会出现镜头穿墙或光源漂移。
+
+`map(p)` 用 `abs(p.xy-path(p.z))` 得到相对隧道中心的横截面，再用 `max(tun.x,tun.y)` 构造方形管道距离；`surfFunc()` 的 triangle noise 扰动墙面距离，地面则用 `min(n, p.y + FH)` 合入。这是“粗几何在 SDF，表面破碎在函数扰动”的路线。
+
+细节主要来自 shader 后段。`doBumpMap()` 用 tri-planar texture 采样计算法线扰动，墙和地面分别使用不同纹理；`calculateAO()` 采样法线方向估计遮蔽；`curve()` 用四点采样估计局部曲率，强化硬边、裂缝和低多边形感。最终材质复杂度远高于几何复杂度。
+
+手册中可把它作为隧道类 shader 的工程模板：定义 path，同步相机/光源/几何；SDF 保持低成本；用 bump、AO、curvature 和雾处理表面。它比直接把所有裂纹写进 SDF 更稳定，也更容易换美术风格。
+
+## 后续复查重点
+
+- 可抽取“path(z) 同步相机、灯光和场景”的技术页。
+- 与 `Abstract Corridor` 类隧道、地铁、飞行通道条目建立对照。
+- 前端源码重点跳转 `path()`、`map()`、`doBumpMap()`、`curve()`。

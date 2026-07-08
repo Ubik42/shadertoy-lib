@@ -11,7 +11,7 @@
     "p2": 295
   },
   "counts_by_category": {
-    "second-pass-reviewed": 262,
+    "second-pass-reviewed": 270,
     "complex-technique": 256,
     "top-200-audit": 200,
     "multi-pass-feedback": 179,
@@ -12542,125 +12542,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "4dfXDn",
-      "name": "2d signed distance functions",
-      "zh_subtitle": "2D SDF 教程型 shader",
-      "author": "Maarten",
-      "likes": 440,
-      "sequence": 78,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 78)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dfXDn",
-      "document_path": "curation/deep-generated/shaders/4dfXDn-2d_signed_distance_functions.md",
-      "local_folder": "assets/love-top-1000/000440-4dfXDn-2d_signed_distance_functions",
-      "render_sample": "artifacts/render-samples/4dfXDn-2d_signed_distance_functions.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "3sySRK",
-      "name": "CineShader Lava",
-      "zh_subtitle": "简洁的 CineShader raymarch 模板",
-      "author": "edankwan",
-      "likes": 430,
-      "sequence": 84,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 84)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3sySRK",
-      "document_path": "curation/deep-generated/shaders/3sySRK-CineShader_Lava.md",
-      "local_folder": "assets/love-top-1000/000430-3sySRK-CineShader_Lava",
-      "render_sample": "artifacts/render-samples/3sySRK-CineShader_Lava.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "water-terrain-nature",
-        "lighting-materials",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MlXSWX",
-      "name": "Abstract Corridor",
-      "zh_subtitle": "抽象破碎隧道 raymarch",
-      "author": "Shane",
-      "likes": 414,
-      "sequence": 88,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 88)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MlXSWX",
-      "document_path": "curation/deep-generated/shaders/MlXSWX-Abstract_Corridor.md",
-      "local_folder": "assets/love-top-1000/000414-MlXSWX-Abstract_Corridor",
-      "render_sample": "artifacts/render-samples/MlXSWX-Abstract_Corridor.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "4sK3RD",
       "name": "Rock-Paper-Scissor-4D",
       "zh_subtitle": "四通道循环反应扩散反馈系统",
@@ -13029,44 +12910,6 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "wtVyWK",
-      "name": "Neural Stanford Bunny (5 kb)",
-      "zh_subtitle": "用隐式神经网络压缩的 Stanford Bunny",
-      "author": "blackle",
-      "likes": 350,
-      "sequence": 120,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 120)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wtVyWK",
-      "document_path": "curation/deep-generated/shaders/wtVyWK-Neural_Stanford_Bunny_5_kb_.md",
-      "local_folder": "assets/love-top-1000/000350-wtVyWK-Neural_Stanford_Bunny_5_kb_",
-      "render_sample": "artifacts/render-samples/wtVyWK-Neural_Stanford_Bunny_5_kb_.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "ldfczS",
       "name": "isovalues 3",
       "zh_subtitle": "短小的噪声等值线反馈 shader",
@@ -13117,44 +12960,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "Xd23Dh",
-      "name": "Voronoise",
-      "zh_subtitle": "Voronoi 与噪声之间的连续泛化函数",
-      "author": "iq",
-      "likes": 344,
-      "sequence": 126,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 126)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xd23Dh",
-      "document_path": "curation/deep-generated/shaders/Xd23Dh-Voronoise.md",
-      "local_folder": "assets/love-top-1000/000344-Xd23Dh-Voronoise",
-      "render_sample": "artifacts/render-samples/Xd23Dh-Voronoise.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "procedural-noise",
-        "lighting-materials",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "ltj3Wc",
       "name": "Brush Experiment 3",
       "zh_subtitle": "把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验",
@@ -13182,47 +12987,6 @@
         "interaction-game-ui",
         "texture-media",
         "optimization-code-golf"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4td3zj",
-      "name": "Raymarched Hexagonal Truchet",
-      "zh_subtitle": "把六边形 Truchet 图案 raymarch 成浮雕表面的...",
-      "author": "Shane",
-      "likes": 332,
-      "sequence": 133,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 133)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4td3zj",
-      "document_path": "curation/deep-generated/shaders/4td3zj-Raymarched_Hexagonal_Truchet.md",
-      "local_folder": "assets/love-top-1000/000332-4td3zj-Raymarched_Hexagonal_Truchet",
-      "render_sample": "artifacts/render-samples/4td3zj-Raymarched_Hexagonal_Truchet.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "postprocessing",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
       ],
       "pass_types": {
         "image": 1
@@ -13266,47 +13030,6 @@
         "image": 1
       },
       "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XllGW4",
-      "name": "HOWTO: Ray Marching",
-      "zh_subtitle": "ray marching 入门教学 shader",
-      "author": "MichaelPohoreski",
-      "likes": 317,
-      "sequence": 143,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 143)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XllGW4",
-      "document_path": "curation/deep-generated/shaders/XllGW4-HOWTO_Ray_Marching.md",
-      "local_folder": "assets/love-top-1000/000317-XllGW4-HOWTO_Ray_Marching",
-      "render_sample": "artifacts/render-samples/XllGW4-HOWTO_Ray_Marching.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 1
-      },
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
@@ -14243,46 +13966,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "Mdf3z7",
-      "name": "Menger Journey",
-      "zh_subtitle": "经典 Menger/KIFS 分形飞行 shader",
-      "author": "Syntopia",
-      "likes": 269,
-      "sequence": 196,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 196)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Mdf3z7",
-      "document_path": "curation/deep-generated/shaders/Mdf3z7-Menger_Journey.md",
-      "local_folder": "assets/love-top-1000/000269-Mdf3z7-Menger_Journey",
-      "render_sample": "artifacts/render-samples/Mdf3z7-Menger_Journey.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "water-terrain-nature",
-        "lighting-materials",
-        "patterns-geometry",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "llj3Rz",
@@ -18208,6 +17891,345 @@
       "input_types": {
         "texture": 1
       },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4dfXDn",
+      "name": "2d signed distance functions",
+      "zh_subtitle": "2D SDF 教程型 shader",
+      "author": "Maarten",
+      "likes": 440,
+      "sequence": 78,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 78).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dfXDn",
+      "document_path": "curation/deep-generated/shaders/4dfXDn-2d_signed_distance_functions.md",
+      "local_folder": "assets/love-top-1000/000440-4dfXDn-2d_signed_distance_functions",
+      "render_sample": "artifacts/render-samples/4dfXDn-2d_signed_distance_functions.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "lighting-materials",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "3sySRK",
+      "name": "CineShader Lava",
+      "zh_subtitle": "简洁的 CineShader raymarch 模板",
+      "author": "edankwan",
+      "likes": 430,
+      "sequence": 84,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 84).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/3sySRK",
+      "document_path": "curation/deep-generated/shaders/3sySRK-CineShader_Lava.md",
+      "local_folder": "assets/love-top-1000/000430-3sySRK-CineShader_Lava",
+      "render_sample": "artifacts/render-samples/3sySRK-CineShader_Lava.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "water-terrain-nature",
+        "lighting-materials",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MlXSWX",
+      "name": "Abstract Corridor",
+      "zh_subtitle": "抽象破碎隧道 raymarch",
+      "author": "Shane",
+      "likes": 414,
+      "sequence": 88,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 88).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MlXSWX",
+      "document_path": "curation/deep-generated/shaders/MlXSWX-Abstract_Corridor.md",
+      "local_folder": "assets/love-top-1000/000414-MlXSWX-Abstract_Corridor",
+      "render_sample": "artifacts/render-samples/MlXSWX-Abstract_Corridor.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "wtVyWK",
+      "name": "Neural Stanford Bunny (5 kb)",
+      "zh_subtitle": "用隐式神经网络压缩的 Stanford Bunny",
+      "author": "blackle",
+      "likes": 350,
+      "sequence": 120,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 120).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/wtVyWK",
+      "document_path": "curation/deep-generated/shaders/wtVyWK-Neural_Stanford_Bunny_5_kb_.md",
+      "local_folder": "assets/love-top-1000/000350-wtVyWK-Neural_Stanford_Bunny_5_kb_",
+      "render_sample": "artifacts/render-samples/wtVyWK-Neural_Stanford_Bunny_5_kb_.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "lighting-materials",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Xd23Dh",
+      "name": "Voronoise",
+      "zh_subtitle": "Voronoi 与噪声之间的连续泛化函数",
+      "author": "iq",
+      "likes": 344,
+      "sequence": 126,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 126).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xd23Dh",
+      "document_path": "curation/deep-generated/shaders/Xd23Dh-Voronoise.md",
+      "local_folder": "assets/love-top-1000/000344-Xd23Dh-Voronoise",
+      "render_sample": "artifacts/render-samples/Xd23Dh-Voronoise.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "procedural-noise",
+        "lighting-materials",
+        "patterns-geometry",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4td3zj",
+      "name": "Raymarched Hexagonal Truchet",
+      "zh_subtitle": "把六边形 Truchet 图案 raymarch 成浮雕表面的...",
+      "author": "Shane",
+      "likes": 332,
+      "sequence": 133,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 133).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4td3zj",
+      "document_path": "curation/deep-generated/shaders/4td3zj-Raymarched_Hexagonal_Truchet.md",
+      "local_folder": "assets/love-top-1000/000332-4td3zj-Raymarched_Hexagonal_Truchet",
+      "render_sample": "artifacts/render-samples/4td3zj-Raymarched_Hexagonal_Truchet.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "lighting-materials",
+        "postprocessing",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XllGW4",
+      "name": "HOWTO: Ray Marching",
+      "zh_subtitle": "ray marching 入门教学 shader",
+      "author": "MichaelPohoreski",
+      "likes": 317,
+      "sequence": 143,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 143).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XllGW4",
+      "document_path": "curation/deep-generated/shaders/XllGW4-HOWTO_Ray_Marching.md",
+      "local_folder": "assets/love-top-1000/000317-XllGW4-HOWTO_Ray_Marching",
+      "render_sample": "artifacts/render-samples/XllGW4-HOWTO_Ray_Marching.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "lighting-materials",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "cubemap": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Mdf3z7",
+      "name": "Menger Journey",
+      "zh_subtitle": "经典 Menger/KIFS 分形飞行 shader",
+      "author": "Syntopia",
+      "likes": 269,
+      "sequence": 196,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 196).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Mdf3z7",
+      "document_path": "curation/deep-generated/shaders/Mdf3z7-Menger_Journey.md",
+      "local_folder": "assets/love-top-1000/000269-Mdf3z7-Menger_Journey",
+      "render_sample": "artifacts/render-samples/Mdf3z7-Menger_Journey.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "water-terrain-nature",
+        "lighting-materials",
+        "patterns-geometry",
+        "space-energy",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"

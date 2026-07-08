@@ -36,3 +36,20 @@ deep_status: reviewed_visual_and_code
 - 5x5 邻域比简单 value noise 或 classic Voronoi 更贵。
 - 输出是单通道灰度，实际美术使用还需要调色、域扭曲或分层。
 
+## 二次复查记录
+
+这篇适合放在“程序噪声谱系 / Voronoi 与 Perlin 的中间态”章节。它的核心不是画出某种材质，而是提供一个参数化观点：cell noise、Perlin-like noise、Voronoi 都可以看成同一个邻域特征点加权函数的不同参数端点。
+
+`hash3()` 给每个整数格点生成三维随机值，其中 `xy` 是 feature point 在 cell 内的偏移，`z` 是该点携带的随机标量。`voronoise(p,u,v)` 遍历 5x5 邻域，计算 jittered feature point 到当前采样点的距离，然后按距离权重累加 `o.z`，最后返回 `a.x/a.y`。
+
+两个参数很清晰。`u` 乘在 feature point 偏移上，`u=0` 时点固定在格点，`u=1` 时变成随机 Voronoi 点；`v` 通过 `k = 1 + 63*pow(1-v,6)` 控制权重尖锐程度，低 v 更接近硬 cell，高 v 更平滑。作者注释里给出的关系可以作为手册公式：cellnoise = pattern(0,0)，perlin = pattern(0,1)，voronoi = pattern(1,0)，voronoise = pattern(1,1)。
+
+这篇应和 `Voronoi - distances` 区分。`Voronoi - distances` 解决 cell 边界距离和等距线的几何问题；`Voronoise` 解决“如何把 feature point 的随机值连续混合成噪声”的纹理问题。二者都扫邻域，但目的不同。
+
+复用时要记住它比较贵：5x5 邻域共 25 个 feature point，每个点有 smoothstep、pow 和加权。适合作为高质量基础纹理或教学参数空间，不适合作为每像素多层高频实时噪声的唯一方案。
+
+## 后续复查重点
+
+- 可补“cellnoise / perlin-like / voronoi / voronoise”四象限图。
+- 许可证为 MIT，复用说明里保留版权声明。
+- 与 `Voronoi - distances` 和 `Perspex Web Lattice` 做概念对照。

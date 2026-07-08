@@ -37,3 +37,20 @@ deep_status: reviewed_visual_and_code
 - 文件里有部分 lesson 标注 `fix` 或注释中的 BUG/TODO，不能把它当作完全严谨的库。
 - 后续最好为每组 lesson 生成单独截图和小文档，而不是只保留总览。
 
+## 二次复查记录
+
+这篇适合放在“3D SDF / Ray Marching 总入口”的教程章节。它和普通作品不同，价值主要在课程组织：`LESSON` 宏把 primitive、CSG、domain transform、重复、bend/twist、displacement、blend、reflection、transparency 等主题放到同一套 renderer 中。
+
+源码的分层很适合教学。底部 renderer 基本稳定：`DE()` 包装 `draw()` 返回的距离和材质信息，`march()` 执行 sphere tracing，`normal()` 用四面体采样估计法线，`getMaterial()`、`getReflection()`、`getTransparency()` 和 `getRayColor()` 负责材质、反射、透明和背景。学习者可以先把这一套当成固定框架。
+
+变化集中在 `draw(vec3 p)`。第 1-12 课是 sphere、box、torus、cone、plane、pyramid、cylinder、capsule 等 primitive；第 13-15 课是 union/subtraction/intersection；第 16-22 课是 translation、rotation、scale、repetition；第 23-31 课进入 bend、twist、displacement、blend 等 domain/distance deformation。这个顺序可以直接转成手册学习路线。
+
+这篇还适合解释“场景定义”和“渲染器”分离。很多初学者会把 raymarch、光照、距离函数混在一起看，本篇的宏课程设计能让人看到：换 lesson 时主要换距离场，march/normal/material 管线可以复用。
+
+局限也要写清楚。默认截图只是 `LESSON 1` 的反射球，不代表整个教程；部分 lesson 有 TODO 或历史注释，不能当成生产库。手册中应把它当“地图”和“概念目录”，再用其它更小条目逐个深入。
+
+## 后续复查重点
+
+- 可生成 lesson 分组索引：primitive、CSG、domain op、deformation、material。
+- 前端若支持宏重编译，可把 `LESSON` 做成教程切换控件。
+- 与 `Raymarching - Primitives`、`Menger Journey`、`Neural Stanford Bunny` 建立前后关系。

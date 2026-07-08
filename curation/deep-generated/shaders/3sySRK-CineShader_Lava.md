@@ -36,3 +36,20 @@ deep_status: reviewed_visual_and_code
 - 不含复杂光照、阴影或环境反射。
 - 适合归为“smooth union blob / CineShader template”，不要只按标题归为火山熔岩。
 
+## 二次复查记录
+
+这篇适合放在“smooth union 软体 / 合成用 raymarch 模板”的短案例。标题叫 Lava，但教学重点不是火山材质，而是 16 个运动球体如何通过平滑并集融合成一个可输出 alpha 厚度的软 blob。
+
+`map(p)` 从 `d=2.0` 开始，循环 16 次。每个球体的位置由 `sin(time + fi*vec3(...))` 控制，半径由伪随机 `fract(fi*...)` 在 0.5 到 1.0 之间变化；`opSmoothUnion()` 用 `k=0.4` 把球体融合，消除硬交线，形成胶状团块。
+
+相机是正交的。`rayOri` 从屏幕平面映射到 6m x 6m 的区域，z=3，`rayDir=(0,0,-1)`，march 最多 64 步。这种设计很像生成一张可合成资产，而不是在完整 3D 世界里自由游览。
+
+命中后 `calcNormal()` 用四点法线，颜色由法线亮度 `b`、时间和 `uv` 的余弦调色生成，再乘 `exp(-depth*.15)` 做深度衰减。alpha 写 `1 - (depth-.5)/2.0`，注释说明最大厚度约 2m；这对后续 compositor 很有用，因为透明度能表达穿过 blob 的厚度。
+
+手册中可把它作为 smooth union 的最小实践：先会用 sphere + smooth union 做软体，再加厚度 alpha 和正交投影，就能得到很多 UI/视频合成用的程序形体。真实熔岩裂缝、发光流纹和热辐射是另一类问题。
+
+## 后续复查重点
+
+- 与有机细胞、metaball、液态玻璃 blob 条目建立 smooth union 对照。
+- 可补 alpha 厚度输出在合成中的用途说明。
+- 前端源码重点跳转 `opSmoothUnion()`、`map()`、alpha 输出行。

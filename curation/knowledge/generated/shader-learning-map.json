@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T02:45:45.924Z",
+  "generated_at": "2026-07-08T02:49:10.799Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -11233,6 +11233,7 @@
         "water-terrain-nature",
         "lighting-materials",
         "space-energy",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -11781,10 +11782,12 @@
       "document_path": "curation/deep-generated/shaders/MlXSWX-Abstract_Corridor.md",
       "likes": 414,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
@@ -11858,6 +11861,11 @@
           },
           {
             "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
             "score": 12,
             "reason": "主分类是复杂对象/场景"
           },
@@ -11883,13 +11891,8 @@
           },
           {
             "chapter": "foundation.shaping-2d",
-            "score": 14,
-            "reason": "技术是 2D SDF/线段距离"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
+            "score": 6,
+            "reason": "基础形状 topic"
           }
         ],
         "manual_reasons": [
@@ -16073,6 +16076,7 @@
       "likes": 350,
       "topics": [
         "raymarching-sdf",
+        "fractal-folding",
         "lighting-materials",
         "texture-media",
         "optimization-code-golf",
@@ -16158,6 +16162,11 @@
             "reason": "文本强调性能/短代码"
           },
           {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
+          },
+          {
             "chapter": "material.pbr-brdf",
             "score": 18,
             "reason": "主分类是 PBR/金属材质"
@@ -16176,11 +16185,6 @@
             "chapter": "composition.large-scene-organization",
             "score": 10,
             "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
           }
         ],
         "manual_reasons": [
@@ -17842,6 +17846,7 @@
         "lighting-materials",
         "postprocessing",
         "patterns-geometry",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -26441,6 +26446,7 @@
         "water-terrain-nature",
         "lighting-materials",
         "patterns-geometry",
+        "space-energy",
         "visual-composition"
       ],
       "primary_chapter": "geometry.space-repetition-folding",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T02:45:44.623Z",
+  "generated_at": "2026-07-08T02:49:10.000Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -7722,6 +7722,7 @@
           "water-terrain-nature",
           "lighting-materials",
           "space-energy",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -8105,10 +8106,12 @@
           "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "lighting-materials",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "abstract",
@@ -10920,6 +10923,7 @@
         ],
         "topics": [
           "raymarching-sdf",
+          "fractal-folding",
           "lighting-materials",
           "texture-media",
           "optimization-code-golf",
@@ -12086,6 +12090,7 @@
           "lighting-materials",
           "postprocessing",
           "patterns-geometry",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -17664,6 +17669,7 @@
           "water-terrain-nature",
           "lighting-materials",
           "patterns-geometry",
+          "space-energy",
           "visual-composition"
         ],
         "shadertoy_tags": [

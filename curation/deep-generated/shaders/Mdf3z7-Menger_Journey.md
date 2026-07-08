@@ -37,3 +37,20 @@ deep_status: reviewed_visual_and_code
 - `getColor` 基本是白色，材质表达弱于几何表达。
 - 视觉依赖飞行镜头，静态截图会丢失“旅程”的时间感。
 
+## 二次复查记录
+
+这篇适合放在“分形距离估计 / Menger 空间折叠”的核心章节。它是学习 fractal raymarch 的经典样本：画面复杂度不是来自大量对象，而是来自一个 `DE()` 函数不断把空间折叠、排序、缩放和重复。
+
+`DE(z)` 先用 `abs(1.0 - mod(z,2.0))` 把空间折成无限平铺的基本单元。随后多次迭代中把 `z=abs(z)`，再通过分量比较和交换让坐标落入某种排序域，最后缩放并平移，形成 Menger/KIFS 式自相似结构。每次迭代都在同一个坐标上改写，最终得到层层方孔和柱廊。
+
+raymarch 用的不是严格 signed distance，而是距离估计，所以代码里有 `FudgeFactor`、最小距离和随机初始 jitter。jitter 能缓解沿规则分形表面行进时出现的 banding；法线用有限差分，但命中点会略微 backstep，避免在非严格距离场上取样太贴表面。
+
+着色非常克制。`getColor()` 基本返回白色，`getLight()` 用两组方向光和 AO/step 信息撑起结构读感。这个选择反而适合教学：先让学生看清空间折叠和阴影，不被复杂材质分散注意力。
+
+手册中应把它放在 `fractal pyramid` 之后。`fractal pyramid` 展示短代码折叠和 glow，`Menger Journey` 展示更可控的分形距离估计、相机路径和无限建筑感。它是进入 Mandelbox、Kleinian、Menger sponge 类 shader 的好桥梁。
+
+## 后续复查重点
+
+- 可补 Menger/KIFS 迭代流程图：tile fold -> abs fold -> sort/swap -> scale/translate。
+- 适合录制短飞行视频，静态图不足以体现 journey。
+- 前端源码重点跳转 `DE()`、`rayMarch()`、相机 `camPos`。

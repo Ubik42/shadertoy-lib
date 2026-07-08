@@ -36,7 +36,7 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #2 Raymarching - Primitives / SDF/raymarching 基元图鉴 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 SDF/raymarching 基元图鉴。它把常用距离函数排列成一个可观察场景，展示每个基元在 raymarching 下的几何外观、边缘质量、软阴影和地面接触关系。最重要的价值不是画面本身，而是代码中可复用的距离函数库和标准 ra… | [doc](../../../deep-generated/shaders/Xds3zN-Raymarching_-_Primitives.md) |
-| #143 HOWTO: Ray Marching / ray marching 入门教学 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 ray marching 入门教学 shader。它用 LESSON 宏把 SDF primitive、布尔运算、空间变换、重复、形变、位移、混合、反射和透明等概念放进同一套 renderer 中，让学习者通过切换课程编号观察不同距… | [doc](../../../deep-generated/shaders/XllGW4-HOWTO_Ray_Marching.md) |
+| #143 HOWTO: Ray Marching / ray marching 入门教学 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 ray marching 入门教学 shader。它用 LESSON 宏把 SDF primitive、布尔运算、空间变换、重复、形变、位移、混合、反射和透明等概念放进同一套 renderer 中，让学习者通过切换课程编号观察不同距… | [doc](../../../deep-generated/shaders/XllGW4-HOWTO_Ray_Marching.md) |
 | #293 Ray Marching: Part 1 / SDF ray marching 入门教程 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 SDF ray marching 入门教程 shader。它只渲染一个单位球，用最短距离步进演示如何从相机射线找到表面命中，并用红/黑二值颜色展示命中结果。 | [doc](../../../deep-generated/shaders/llt3R4-Ray_Marching_Part_1.md) |
 | #693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目 | 已深读，可直接学习（reviewed_visual_and_code_cc0_tutorial） | 这是一个非常适合人类学习的 SDF 教程条目。它没有炫技压缩，反而把 raymarching 的每一步用长变量名和注释展开：如何生成相机射线，如何用 SDF 表示球和盒子，如何用距离作为步长前进，如何求法线和上色。 | [doc](../../../deep-generated/shaders/Xl2XWt-SDF_Tutorial_1_box_balloon.md) |
 | #804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架 | 已深读，可直接学习（reviewed_visual_and_code_raymarch_template_mit） | 一个结构清晰的 SDF raymarch 入门骨架。它把 shape、distance query、march、normal、camera ray 和 basic shading 都拆成独立函数，适合作为新 shader 的最小起点。 | [doc](../../../deep-generated/shaders/WtGXDD-RayMarching_starting_point.md) |
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 15，二次审计候选 45
+- 整理质量：初次深读 91，二次复查 19，二次审计候选 45
 
 高频辅助技术：
 
@@ -317,7 +317,7 @@
 - 深读：[doc](../../../deep-generated/shaders/XllGW4-HOWTO_Ray_Marching.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 教程，优先级 98
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、2D SDF 图形、Cubemap、麦克风_摄像头、鼠标、纹理采样
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
@@ -1481,7 +1481,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#170 Fish swimming / 用骨架式 SDF 建模的游鱼 shader、#744 Flying Centipede / 单 pass 程序生物 shader、#84 CineShader Lava / 简洁的 CineShader raymarch 模板、#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader
+#170 Fish swimming / 用骨架式 SDF 建模的游鱼 shader、#84 CineShader Lava / 简洁的 CineShader raymarch 模板、#744 Flying Centipede / 单 pass 程序生物 shader、#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader
 
 **边界与注意**
 
@@ -1892,7 +1892,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 
 **对照阅读**
 
-#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader、#185 Dolphin / 无模型的程序化海豚 shader、#392 Sphere FBM / 用 sphere fields 构造 FBM 距离场的 SDF 示例、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列
+#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader、#185 Dolphin / 无模型的程序化海豚 shader、#392 Sphere FBM / 用 sphere fields 构造 FBM 距离场的 SDF 示例、#88 Abstract Corridor / 抽象破碎隧道 raymarch
 
 **边界与注意**
 
@@ -2321,7 +2321,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 - 深读：[doc](../../../deep-generated/shaders/3sySRK-CineShader_Lava.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：半透明、次表面散射与有机材质、坐标系统、时间驱动与调色、SDF_Raymarching、Hash_随机、法线_阴影_AO、反射_折射_Fresnel、次表面散射、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2345,7 +2345,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 
 **对照阅读**
 
-#185 Dolphin / 无模型的程序化海豚 shader、#744 Flying Centipede / 单 pass 程序生物 shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#13 Happy Jumping / 用 SDF 搭出的软体卡通角色动画
+#185 Dolphin / 无模型的程序化海豚 shader、#744 Flying Centipede / 单 pass 程序生物 shader、#919 Ray Marching Experiment 43 / 纹理位移的反射/折射球壳 raymarch 实验、#641 Cubic Dispersal / 动态递归细分立方阵列 shader
 
 **边界与注意**
 
@@ -2359,7 +2359,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 - 深读：[doc](../../../deep-generated/shaders/MlXSWX-Abstract_Corridor.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -2383,7 +2383,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 
 **对照阅读**
 
-#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#334 Worms / 程序化 SDF 蠕虫/软管场景
+#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#334 Worms / 程序化 SDF 蠕虫/软管场景、#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch
 
 **边界与注意**
 
@@ -2761,7 +2761,7 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 
 **对照阅读**
 
-#519 Maze Lattice / 迷宫 lattice 的表面化版本、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch、#334 Worms / 程序化 SDF 蠕虫/软管场景
+#519 Maze Lattice / 迷宫 lattice 的表面化版本、#88 Abstract Corridor / 抽象破碎隧道 raymarch、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch
 
 **边界与注意**
 
@@ -2813,7 +2813,7 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 - 深读：[doc](../../../deep-generated/shaders/wtVyWK-Neural_Stanford_Bunny_5_kb_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 进阶，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、法线_阴影_AO、反射_折射_Fresnel、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2837,7 +2837,7 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 
 **对照阅读**
 
-#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#345 [SH18] Woman / 固定视角的程序人体雕塑 shader、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#482 Ray Marching: Part 6 / ray marching 教程第六部分的 CSG 示例
+#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#195 ED-209 / 用 SDF 手工建模的 ED-209 机器人 shader、#345 [SH18] Woman / 固定视角的程序人体雕塑 shader、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...
 
 **边界与注意**
 
@@ -2989,7 +2989,7 @@ spiral(p, t, m, scale, size, expand) 是核心形状函数：它在二维截面�
 
 **对照阅读**
 
-#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列
+#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#88 Abstract Corridor / 抽象破碎隧道 raymarch、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch
 
 **边界与注意**
 
@@ -3177,7 +3177,7 @@ Crypt Roots 是一个程序根系洞穴 raymarch。它先用 3D noise/fbm 扰动
 
 **对照阅读**
 
-#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#647 Entangled Vines / Log-bisection 藤蔓穿行 shader、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader
+#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#647 Entangled Vines / Log-bisection 藤蔓穿行 shader、#88 Abstract Corridor / 抽象破碎隧道 raymarch、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...
 
 **边界与注意**
 
