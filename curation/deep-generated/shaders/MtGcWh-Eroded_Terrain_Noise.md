@@ -48,6 +48,14 @@ Pass 结构如下：
 - 默认输出只是 heightmap，不是完整地形场景；3D 模式也只是简单步进展示。
 - `march()` 固定 0.001 步长、最多 1400 步，主要用于调试而非高性能 terrain renderer。
 
+## 二次复查记录
+
+这个条目应放在“程序地形的算法研究”章节。它不是完成的景观渲染，而是把侵蚀纹理的生成过程放到 Buffer A 中，默认 Image pass 只展示 heightmap。对学习者来说，这比直接看最终山景更有价值，因为可以专注理解高度、导数和沟壑方向如何生成。
+
+核心思想是“导数决定侵蚀方向”。基础 `noised()` 返回高度和解析导数，代码从导数里构造沿坡向下的方向，再把方向传给改写后的 Gavoronoise；每层 erosion 的导数还会继续影响下一层方向，于是沟壑自然分叉，而不是简单叠加随机线纹。
+
+手册中要把它和 `Foggy Mountains 2` 区分开：后者是气氛场景，本例是 height/noise 算法工具。这里的 Buffer A 输出高度和导数数据，Image pass 可在 heightmap、3D visualization、shaded map 之间切换，适合教学“先做地形数据，再谈渲染”。
+
 ## 后续复查重点
 
 - 在知识库中标记“MIT + CC BY-NC-SA adapted component”的混合授权。

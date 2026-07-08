@@ -68,7 +68,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 34，二次审计候选 30
+- 整理质量：初次深读 40，二次复查 35，二次审计候选 30
 
 高频辅助技术：
 
@@ -1621,7 +1621,7 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 - 深读：[doc](../../../deep-generated/shaders/Mtd3DB-DragonBall_.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cubemap_refractive_dragonball_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cubemap_refractive_dragonball_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Cubemap、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 

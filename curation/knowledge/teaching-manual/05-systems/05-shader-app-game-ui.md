@@ -70,7 +70,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 46，二次审计候选 41
+- 整理质量：初次深读 59，二次复查 47，二次审计候选 41
 
 高频辅助技术：
 
@@ -1204,7 +1204,7 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 - 深读：[doc](../../../deep-generated/shaders/Mt2GWD-96-bit_8x12_Font.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_bitpacked_font_8x12_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_bitpacked_font_8x12_deep）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、读 ShaderToy 工程、拆函数与调试、纹理采样、CRT_Glitch_扫描线、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

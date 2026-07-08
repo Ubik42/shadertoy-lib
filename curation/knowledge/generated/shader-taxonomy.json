@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T07:29:59.106Z",
+  "generated_at": "2026-07-08T07:32:23.945Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -76342,6 +76342,7 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
+          "volumetric-clouds",
           "water-terrain-nature",
           "lighting-materials",
           "multi-pass-feedback",
@@ -87527,18 +87528,20 @@
           "骨骼|动作|舞蹈|mocap|skeleton|bone|animation|humanimation|dance",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
+          "bloom|glow|辉光|光晕",
+          "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "bloom|glow|辉光|光晕"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
           "fractal-folding",
           "lighting-materials",
+          "postprocessing",
           "patterns-geometry",
           "space-energy",
           "visual-composition"

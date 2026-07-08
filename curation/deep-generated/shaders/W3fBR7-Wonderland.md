@@ -54,6 +54,14 @@ Pass 结构如下：
 - 作者也在注释中提到性能和编译时间仍需优化。
 - 场景语义很强，局部函数复用价值高于整体直接复用。
 
+## 二次复查记录
+
+这个条目应放在“大型 SDF 场景工程”章节。它的价值不在某一个公式，而在对象级组织：Alice、兔子、蘑菇、花、城堡、彩虹桥、传送门世界都拆成独立 `sdObject` 函数，再由 `mainWorld` 和 `portalWorld` 组合。手册里要把它作为“如何组织很多语义对象”的案例。
+
+`getRayIntersectionFlags()` 是工程重点。大型 SDF 场景如果每一步都评估所有对象，会很快不可用；这里先用 ray 与对象 bounding box 的粗测试生成 bitmask，再让 `map()` 只计算相关对象。这个模式可迁移到任何复杂 raymarch 场景，尤其适合角色、道具很多的 diorama。
+
+传送门实现也值得拆。它不是递归渲染另一个世界，而是在 ray 穿过圆盘后切换 `inside` 状态，后续 `map()` 从 `mainWorld` 切到 `portalWorld`。这种状态切换比真正递归便宜很多，也足以表达“门后世界”。注释中的 AI 辅助创作信息应作为来源背景保留，但教学重点仍然是对象拆分、bitmask 裁剪和 portal 状态机。
+
 ## 后续复查重点
 
 - 做对象结构图：mainWorld、portalWorld、角色、城堡、Bifrost、clouds。

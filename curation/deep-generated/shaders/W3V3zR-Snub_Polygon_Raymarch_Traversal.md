@@ -50,6 +50,14 @@ Pass 结构如下：
 - 动态路径固定在 `path(z)`，如果改成自由相机，需要重新检查 traversal 稳定性。
 - 源码中未看到明确授权，复用前需要回查页面和作者信息。
 
+## 二次复查记录
+
+这个条目应放在“非规则空间划分与 traversal”章节。它不是简单把 SDF primitive 摆成城市，而是先把平面划入 snub 3,3,4,3,4 prism tessellation 的多边形 cell，再根据 cell id 生成高度、塔、屋顶和边线。学习重点是 cell 坐标系，而不是单个建筑形状。
+
+`gCD` 是必须讲清楚的核心。非规则镶嵌里，距离场给出的表面距离不一定能防止射线一步跨过 cell 边界；代码用 `rayLine` 计算当前 ray 到 cell 边界的 crossing distance，并在 `trace` 里用 `min(d*.8, gCD)` 限制步长。这是 traversal 思维：既要接近表面，也要安全穿越空间分区。
+
+它适合和 voxel DDA、重复 cell SDF、Voronoi cell shader 放在同一学习群组。共同点是“空间被划分后，raymarch 不再只是 t += d”；不同点是本例 cell 不是方格也不是随机 Voronoi，而是规则但非正交的 snub 多边形镶嵌。这个差异对程序城市和非欧几何场景很有启发。
+
 ## 后续复查重点
 
 - 把 snub polygon 单元构造单独画成示意图，方便人类学习。

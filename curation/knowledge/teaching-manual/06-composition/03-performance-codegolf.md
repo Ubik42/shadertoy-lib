@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #815 Stormy Torus [527] / code golf 风格的体积环面风暴样本 | 已深读，建议二次审计（reviewed_visual_and_code_stormy_torus_golf_cc_by_nc_sa） | 一个 code golf 风格的体积环面风暴样本。它适合学习如何用极少变量把 torus 距离、湍流扰动、体积累积和色相变化压在一个 march 循环里。 | [doc](../../../deep-generated/shaders/tcccRl-Stormy_Torus_527_.md) |
-| #970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch | 已深读，建议二次审计（reviewed_visual_and_code_codegolf_phosphor_ring_raymarch_deep） | 一个 code-golf 风格的发光体积 raymarch。它沿屏幕射线推进 z，在每个采样点用动态轴变换和多层 sine 湍流扭曲坐标，再以球壳距离和湍流 y 分量共同决定步长；颜色按距离反比累积，并用相位错开的 cosine 生成金蓝… | [doc](../../../deep-generated/shaders/WXKGRd-Phosphor_2_318_.md) |
 
 本章学习目标：学习短代码、高性价比近似、循环预算和视觉错觉。
 
@@ -67,7 +66,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：初次深读 37，二次复查 35，二次审计候选 31
+- 整理质量：初次深读 37，二次复查 36，二次审计候选 31
 
 高频辅助技术：
 
@@ -1330,7 +1329,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 - 深读：[doc](../../../deep-generated/shaders/WXKGRd-Phosphor_2_318_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_codegolf_phosphor_ring_raymarch_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_codegolf_phosphor_ring_raymarch_deep）
 - 技术标签：星空、星云、行星与宇宙尺度、空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Bloom_Glow、色调映射、fBM_多层噪声、分形_空间折叠
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

@@ -59,9 +59,9 @@
 | #774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本 | 已深读，建议二次审计（reviewed_visual_and_code_truchet_brdf） | Extruded Bauhaus Truchet Pattern 是一个完整的程序材质/几何构图样本：先在 2D cell 中生成 Bauhaus/Truchet 距离场，再挤出成有厚度的 3D tile，最后用 tri-planar t… | [doc](../../../deep-generated/shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md) |
 | #756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... | 已深读，建议二次审计（reviewed_visual_and_code_mit） | 一个用解析二次 Bezier 距离函数构造三维有机曲线的 raymarch shader。它把曲线最近点、连续段生成、曲线表面 UV、纹理位移、法线、阴影和 AO 放在一个单 pass 里，是学习“程序曲线变成可渲染 SDF”的高价值样本。 | [doc](../../../deep-generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md) |
 | #866 Abandoned Construction / 程序化 herringbone 建筑场景 shader | 已深读，建议二次审计（reviewed_visual_and_code_procedural_grid） | 程序化 herringbone 建筑场景 shader。它先在二维 skewed grid 中构造 3x2 砖块人字纹，再用高度图挤出成三维砌块，并结合路径挖空、砂石材质、软阴影、AO、天空云层和体积尘雾，形成穿越废弃建筑的动态镜头。 | [doc](../../../deep-generated/shaders/wdVGD3-Abandoned_Construction.md) |
-| #783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar... | 已深读，建议二次审计（reviewed_visual_and_code_commented_tile_dna_raymarch_deep） | GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景。它用 mod 重复圆角盒生成厚地砖，用高度相关旋转生成双螺旋 DNA，再通过路径相机、鱼眼投影、AO、cubemap 环境反… | [doc](../../../deep-generated/shaders/Mt33W2-GCLH_Commented_.md) |
 | #914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个交互式多面体编织链 SD... | 已深读，建议二次审计（reviewed_visual_and_code_polyhedral_braided_yoke_mouse_modes_deep） | yoke 枷锁 - mouse 是一个交互式多面体编织链 SDF shader。它用正二十面体/十二面体对称平面把空间折到基本域，在折叠后的局部边线坐标中生成 braid、chain 和表面条纹，再用 raymarch、软阴影和 Phon… | [doc](../../../deep-generated/shaders/X3GGW3-yoke_-_mouse.md) |
 | #897 Neon Tunnel / 以 SDF 路径和 glow accumulation 为核心... | 已深读，建议二次审计（reviewed_visual_and_code_sdf_neon_tunnel_glow_accumulation_deep） | Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧道 shader。它用同一条 displacement 曲线驱动相机、管线、圆环和周期立方体；raymarch 过程中不断调用 SDF，并… | [doc](../../../deep-generated/shaders/wl2SRK-Neon_Tunnel.md) |
+| #919 Ray Marching Experiment 43 / 纹理位移的反射/折射球壳 raymarch 实验 | 已深读，建议二次审计（reviewed_visual_and_code_displaced_refractive_shell_raymarch_deep） | Ray Marching Experiment 43 是一个纹理位移的反射/折射球壳 raymarch 实验。它用 2D texture 在球面距离场上制造厚壳和绿色裂片，再用 cubemap 同时做反射与折射；命中后补 AO、软阴影、F… | [doc](../../../deep-generated/shaders/lstXRl-Ray_Marching_Experiment_43.md) |
 
 本章学习目标：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 76，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 78，二次审计候选 46
 
 高频辅助技术：
 
@@ -2283,7 +2283,7 @@ Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 
 - 深读：[doc](../../../deep-generated/shaders/Mt33W2-GCLH_Commented_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 教程，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_commented_tile_dna_raymarch_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_commented_tile_dna_raymarch_deep）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、音乐 FFT、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass common 1，image 1；input cubemap 1；预览 完整可预览
 
@@ -2799,7 +2799,7 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 
 **对照阅读**
 
-#342 Truchet Tentacles / 3D Truchet 管道场景、#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面
+#342 Truchet Tentacles / 3D Truchet 管道场景、#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构
 
 **边界与注意**
 
@@ -3479,7 +3479,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#744 Flying Centipede / 单 pass 程序生物 shader、#847 Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景、#924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...
+#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#744 Flying Centipede / 单 pass 程序生物 shader、#847 Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景、#978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构
 
 **边界与注意**
 
@@ -3569,7 +3569,7 @@ Ray Marching Experiment 43 是一个纹理位移的反射/折射球壳 raymarch 
 - 深读：[doc](../../../deep-generated/shaders/NsdXzf-Torus_Hive.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_hex_torus_hive_glow_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_hex_torus_hive_glow_deep）
 - 技术标签：火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照、SDF_Raymarching、Bloom_Glow、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3593,7 +3593,7 @@ hexa(vec2 p) 是关键基础： 它不是 length(p)，而是六边形范数。�
 
 **对照阅读**
 
-#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#919 Ray Marching Experiment 43 / 纹理位移的反射/折射球壳 raymarch 实验
+#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架
 
 **边界与注意**
 
