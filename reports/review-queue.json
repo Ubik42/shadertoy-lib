@@ -11,7 +11,7 @@
     "p2": 252
   },
   "counts_by_category": {
-    "second-pass-reviewed": 299,
+    "second-pass-reviewed": 301,
     "complex-technique": 218,
     "top-200-audit": 200,
     "multi-pass-feedback": 153,
@@ -10164,45 +10164,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "XlfBR7",
-      "name": "Tribute to Marc-Antoine Mathieu",
-      "zh_subtitle": "用 SDF 构造的黑白建筑悖论 shader",
-      "author": "leon",
-      "likes": 280,
-      "sequence": 180,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 180)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XlfBR7",
-      "document_path": "curation/deep-generated/shaders/XlfBR7-Tribute_to_Marc-Antoine_Mathieu.md",
-      "local_folder": "assets/love-top-1000/000280-XlfBR7-Tribute_to_Marc-Antoine_Mathieu",
-      "render_sample": "artifacts/render-samples/XlfBR7-Tribute_to_Marc-Antoine_Mathieu.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "postprocessing",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "msVXWD",
       "name": "Handwritten Digit Recognizer CNN",
       "zh_subtitle": "把手写数字识别 CNN 搬进 Shadertoy 的交互 sh...",
@@ -10253,45 +10214,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "7lKSWW",
-      "name": "Truchet + Kaleidoscope FTW",
-      "zh_subtitle": "把 Truchet tile 和万花筒折叠结合的装饰 shader",
-      "author": "mrange",
-      "likes": 273,
-      "sequence": 188,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 188)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/7lKSWW",
-      "document_path": "curation/deep-generated/shaders/7lKSWW-Truchet_Kaleidoscope_FTW.md",
-      "local_folder": "assets/love-top-1000/000273-7lKSWW-Truchet_Kaleidoscope_FTW",
-      "render_sample": "artifacts/render-samples/7lKSWW-Truchet_Kaleidoscope_FTW.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "patterns-geometry",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "ldd3DB",
@@ -15875,6 +15797,89 @@
         "procedural-noise",
         "patterns-geometry",
         "space-energy"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XlfBR7",
+      "name": "Tribute to Marc-Antoine Mathieu",
+      "zh_subtitle": "用 SDF 构造的黑白建筑悖论 shader",
+      "author": "leon",
+      "likes": 280,
+      "sequence": 180,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 180).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XlfBR7",
+      "document_path": "curation/deep-generated/shaders/XlfBR7-Tribute_to_Marc-Antoine_Mathieu.md",
+      "local_folder": "assets/love-top-1000/000280-XlfBR7-Tribute_to_Marc-Antoine_Mathieu",
+      "render_sample": "artifacts/render-samples/XlfBR7-Tribute_to_Marc-Antoine_Mathieu.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "lighting-materials",
+        "postprocessing",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "7lKSWW",
+      "name": "Truchet + Kaleidoscope FTW",
+      "zh_subtitle": "把 Truchet tile 和万花筒折叠结合的装饰 shader",
+      "author": "mrange",
+      "likes": 273,
+      "sequence": 188,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 188).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/7lKSWW",
+      "document_path": "curation/deep-generated/shaders/7lKSWW-Truchet_Kaleidoscope_FTW.md",
+      "local_folder": "assets/love-top-1000/000273-7lKSWW-Truchet_Kaleidoscope_FTW",
+      "render_sample": "artifacts/render-samples/7lKSWW-Truchet_Kaleidoscope_FTW.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "patterns-geometry",
+        "texture-media",
+        "visual-composition"
       ],
       "pass_types": {
         "image": 1

@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 它依赖输入纹理，换源图会显著改变观感。
 - 32 步积分对纯后处理来说仍有一定成本。
 
+## 二次复查记录
+
+Noise blur 是“方向场积分模糊”的基础样本，同样应作为受限机制学习条目处理。它不是 Gaussian blur，也不是普通 motion blur；每个像素都沿一个由噪声生成的方向场前进 32 步，边走边采样输入纹理，所以输出会像沿流线拖开的油画纤维。
+
+`map(vec2 p, offset)` 把标量 value noise 转成角度 `a`，返回 `vec2(cos(a), sin(a))`。在 `mainImage` 中，循环每一步都重新用当前 `uv` 取方向，然后 `uv += 0.008*dir`。这意味着采样轨迹会随着方向场弯曲，而不是沿固定方向取一条直线。
+
+权重 `w = 4*h*(1-h)` 让积分中段贡献最大，两端更弱，避免拖影首尾太硬。采样颜色还根据方向反射与固定向量的关系做冷暖调制，随后用 `dFdx/dFdy` 从灰度变化估一个伪法线，给结果加一点笔触凸起感。它是后处理里“流线 + 材质感”合成的好例子。
+
+工程化复用时应重新实现同类思路：输入图、方向场、步数、步长、权重核、颜色调制都应参数化。当前源码不可直接进入模板或训练集。
+
+## 后续复查重点
+
+- 教学书中标注 restricted，和 Noise Flow Lines、Visualizing Curl Noise 对照。
+- 可补“fixed directional blur vs advected line integral blur”的差异。
+- 前端标签建议增加 restricted、line-integral-blur、noise-flow-field。

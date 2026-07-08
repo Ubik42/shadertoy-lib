@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：初次深读 47，二次复查 28，二次审计候选 42
+- 整理质量：初次深读 47，二次复查 29，二次审计候选 42
 
 高频辅助技术：
 
@@ -466,7 +466,7 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景、#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#595 Elephant / 复杂的 procedural SDF 象群场景
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#208 Tokyo / 雨夜东京街景 shader、#726 ValleyRace / 面向速度感的多 pass 程序场景、#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果
 
 **边界与注意**
 
@@ -1088,7 +1088,7 @@ Image + Common。Common 里放旋转、随机哈希、面板/太阳能板/六边
 - 深读：[doc](../../../deep-generated/shaders/Xtf3zn-Tokyo.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、云、雾、烟与体积积分、解析几何求交、SDF_Raymarching、Blur_Gaussian_Bokeh、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1112,7 +1112,7 @@ Image + Common。Common 里放旋转、随机哈希、面板/太阳能板/六边
 
 **对照阅读**
 
-#830 Wonderland / 单 pass SDF 童话 diorama、#83 Enscape Cube / 海面体积云与漂浮立方体的综合渲染器、#757 Alien Space Jockey / 单 pass 高复杂度 SDF 电影场景、#524 The Popular Shader / demoscene 风格的机器人舞台 shader
+#83 Enscape Cube / 海面体积云与漂浮立方体的综合渲染器、#830 Wonderland / 单 pass SDF 童话 diorama、#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#678 Piano / 用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景
 
 **边界与注意**
 
@@ -1940,7 +1940,7 @@ castRay(vec3 eye, vec3 ray) 是主渲染器。它先确定相机所在 grid cell
 
 **对照阅读**
 
-#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#865 Rainy London / 太空、星云或天体视觉效果
+#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#208 Tokyo / 雨夜东京街景 shader、#496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...
 
 **边界与注意**
 

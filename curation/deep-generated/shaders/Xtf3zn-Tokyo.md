@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 场景是固定镜头的程序街道，不是真实东京数据。
 - 反射和雨效果是艺术近似，复杂遮挡下不一定物理正确。
 
+## 二次复查记录
+
+Tokyo 是“程序城市夜雨镜头”的完整样本，适合放在自然/城市场景与电影化构图章节。它不是通用城市场景生成器，而是为一个固定雨夜街道镜头服务：黑暗建筑体块、小面积霓虹、湿地反射、雨线、雾和宽屏裁切共同塑造东京印象。
+
+`map` 同时处理几何和灯光距离。街道、建筑、灯杆、窗、车体都在一个距离场里，`dL` 记录当前采样点到最近发光物的距离；`intersect` 主 marching 找第一命中时也保存 `lint1`，随后沿反射方向再 march `MARCHSTEPSREFLECTION` 次，保存第二命中和 `lint2`。这就是湿地面和车身能反出霓虹的关键。
+
+材质与雨感主要靠分层近似。`shade` 根据地面、窗户、建筑高度和雾给暗底色；`getLightColor` 按车灯、灯牌、楼窗位置返回不同发光颜色；地面法线用 bump noise 扰动，雨线来自 Dave Hoskins 风格的斜向噪声条；宽屏上下黑边和低对比雾化负责电影感。
+
+复用时要注意许可：源码是 CC BY-NC-SA 4.0，车模型来自 Eiffie，需要保留来源，商业模板不可直接使用。教学手册可以把它拆成“暗体块城市 + emissive lights + second-hit reflection + rain/fog/post”四层。
+
+## 后续复查重点
+
+- 教学书中和 The Drive Home、Rainy London、Meta CRT 对照，整理雨夜/城市/电影构图专题。
+- 可补“first hit / reflected second hit / nearest light distance”的渲染链路图。
+- 前端标签建议增加 noncommercial-license、rainy-city、wet-reflection、cinematic-framing。

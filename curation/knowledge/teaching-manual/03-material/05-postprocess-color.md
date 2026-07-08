@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 14，二次审计候选 30
+- 整理质量：初次深读 47，二次复查 15，二次审计候选 30
 
 高频辅助技术：
 
@@ -602,7 +602,7 @@ Analytical Motionblur 3D 可作为“无需时间超采样的几何运动模糊�
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader
 
 **边界与注意**
 
@@ -1134,7 +1134,7 @@ Buffer A 维护一个二维向量场，注释里可以看到 reverse advection�
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader
 
 **边界与注意**
 
@@ -1398,7 +1398,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#44 Hex Glitch / 复杂的六边形故障/干扰 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
+#44 Hex Glitch / 复杂的六边形故障/干扰 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader
 
 **边界与注意**
 
@@ -1676,7 +1676,7 @@ TV glitch 可拆成可开关的 vertical jerk、movement、static、scanline、R
 - 深读：[doc](../../../deep-generated/shaders/4dlGDN-Noise_blur.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1700,7 +1700,7 @@ noise 是简单 value noise。map(vec2 p, float offset) 先用正弦扰动坐标
 
 **对照阅读**
 
-#820 VCR distortion / 单 pass 老录像带劣化滤镜、#860 Video Glitch / 经典视频故障后处理 shader、#580 Distorted TV / 电视故障后处理 shader、#514 mpeg artifacts / 视频故障后处理 shader
+#820 VCR distortion / 单 pass 老录像带劣化滤镜、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#860 Video Glitch / 经典视频故障后处理 shader、#580 Distorted TV / 电视故障后处理 shader
 
 **边界与注意**
 

@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 高对比会牺牲部分细节层次，但这是风格的一部分。
 - 作品名是致敬特定漫画家风格，整理时应保留来源语境。
 
+## 二次复查记录
+
+Tribute to Marc-Antoine Mathieu 是“建筑空间错觉 + 黑白漫画风”的代表样本。它的关键不是单个窗户或盒子，而是把直线楼体网格弯成环形/管状空间，再用重复楼层和窗框让人读成一座不可能建筑。教学书中应把它放在“空间变形与风格化构图”章节。
+
+`displaceLoop` 是空间层核心：先把 `pDonut.xz` 变成到圆环半径的距离和角度，再把角度乘回 `donut` 尺度，直线坐标就被弯成环形墙体。随后 `sdCylinder` 定义地面和墙面，`amod` 按角向切分立面，`repeat` 按 y 方向切分楼层，建筑网格因此沿环形连续展开。
+
+窗户和室内元素是第二层。`windowCross` 在局部窗口平面里重复十字框，`window` 再用外框和内框差集形成边框；`boxes` 根据楼层和角向 id 的随机 salt 生成小物件。它们都不是真实房间，而是为黑白建筑迷宫提供密度和尺度参照。
+
+渲染层故意克制：命中后的 shade、shadow 和 smoothstep 高对比把复杂细节压成版画/漫画感。这篇适合提醒学习者，风格化 shader 可以牺牲真实材质，保留形体逻辑、重复节奏和强构图。
+
+## 后续复查重点
+
+- 教学书中和 Trippy Triangle、Tribute 类空间错觉作品形成“固定视角/风格化建筑”小节。
+- 可补“直线网格 -> 环形楼体”的坐标变形示意。
+- 前端标签建议增加 architectural-illusion、looped-space、monochrome-comic。

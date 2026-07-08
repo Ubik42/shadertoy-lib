@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:24:43.202Z",
+  "generated_at": "2026-07-08T03:27:19.481Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -25419,6 +25419,7 @@
         "procedural-noise",
         "fractal-folding",
         "patterns-geometry",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "geometry.space-repetition-folding",
@@ -27613,6 +27614,7 @@
         "procedural-noise",
         "lighting-materials",
         "patterns-geometry",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -27737,6 +27739,7 @@
       "document_path": "curation/deep-generated/shaders/4ds3zn-Apollonian.md",
       "likes": 263,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
         "volumetric-clouds",
@@ -27786,6 +27789,16 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "geometry.space-repetition-folding",
             "score": 18,
             "reason": "分形/折叠 topic"
@@ -27831,19 +27844,9 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "foundation.coordinates-color",
-            "score": 30,
-            "reason": "文本强调调色/颜色函数"
-          },
-          {
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 12,
-            "reason": "主分类是复杂对象/场景"
           }
         ],
         "manual_reasons": [
@@ -27867,6 +27870,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "lighting-materials",
         "postprocessing",
         "simulation-fluid",
         "space-energy",
@@ -28000,6 +28004,7 @@
       "likes": 262,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
         "path-tracing",
@@ -28135,8 +28140,10 @@
       "likes": 261,
       "topics": [
         "raymarching-sdf",
+        "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
+        "postprocessing",
         "visual-composition"
       ],
       "primary_chapter": "composition.large-scene-organization",
@@ -28186,6 +28193,21 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
@@ -28221,16 +28243,6 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
@@ -28239,11 +28251,6 @@
             "chapter": "composition.large-scene-organization",
             "score": 12,
             "reason": "主分类是复杂对象/场景"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
           }
         ],
         "manual_reasons": [

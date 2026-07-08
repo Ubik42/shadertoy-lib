@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 图案规则性强，作为自然纹理使用会显得过于装饰化。
 - 迷宫连通性来自局部随机翻转，不是解谜意义上的路径规划。
 
+## 二次复查记录
+
+Hexagonal Maze Flow 是“六边形 Truchet 图案如何做成伪 3D 浮雕”的优秀样本。它不是 3D 迷宫，也不是解谜地图；它的重点是从 hex cell id 出发，选择局部弧线、组织边框、叠加流动点纹，并用阴影/描边把二维图案压成旧游戏式浮雕。
+
+`getHex` 是基础层：它同时测试两套错位六边形中心，返回离当前点最近的局部坐标 `h.xy` 和唯一 cell id `h.zw`。这个 id 被 hash 成随机翻转，决定当前六边形里的 Truchet 弧朝向。随后三条候选弧 `da/db/dc` 比较距离，当前像素只跟最近弧相关。
+
+最值得写进手册的是“流动坐标”的处理。作者没有给六边形弧线直接套普通 UV，而是用弧线的距离场值作为一个坐标，用修正后的 polar angle 作为另一个坐标。`df(vec2(q3.z, a), dir)` 因此能让点阵沿弧流动，并跨 arc 边界保持相对连续。
+
+图层顺序也很关键：背景渐变、相邻 hex 线、迷宫边框、Truchet 阴影、管道填充、移动点阵、边框、高光、hatch 和 vignette 逐层叠加。教学时应把它作为“复杂 2D shader 不是公式复杂，而是 layer order 精准”的案例。
+
+## 后续复查重点
+
+- 教学书中和 Hexagons - distance 形成“hex coordinate -> hex Truchet”的递进。
+- 可补“arc distance + polar angle 作为流动 UV”的解释图。
+- 前端标签建议增加 hex-truchet、flowing-pattern、pseudo-3d-layering。

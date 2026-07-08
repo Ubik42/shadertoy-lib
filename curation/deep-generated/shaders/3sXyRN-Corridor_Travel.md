@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 场景结构固定为盒形走廊。
 - 光照是启发式累积，不是严格物理路径追踪。
 
+## 二次复查记录
+
+Corridor Travel 是“极简路径追踪语法做赛博走廊”的样本。它不使用通用 BVH 或复杂 SDF，而是把场景限制成无限盒形走廊，直接求射线和 x/y 墙面的解析交点，再用几次粗糙反射 bounce 积累发光格子。教学时应把它归入 path-tracing-inspired，而不是严格物理 renderer。
+
+主循环有两层随机性：外层 `steps=30` 做多样本，给每个样本随机 DOF offset 和 motion blur 时间偏移；内层 3 次 bounce 求墙面命中。由于走廊只有 x/y 墙，`box = max((size-s)/r, (-size-s)/r)` 后取 `min(box.x, box.y)` 就能得到最近墙面，避免了完整几何查询。
+
+发光内容来自墙面 UV 的整数格 `id`。`hash2(id)`、`curve(time,...)`、`sin(p2.x)*sin(p2.z*.4)` 决定哪些格子亮起，再把颜色按当前 throughput `alpha` 加到 `col`。反射方向先取纯反射 `pure=reflect(r,n)`，再和随机半球方向按 `rough` 混合；`alpha *= fresnel*.9` 让掠射角保留更多能量。
+
+它的好处是短小、有速度感、噪点本身也像风格；坏处是结构非常固定。复用时可保留“解析盒走廊 + emissive grid + stochastic rough reflection”的框架，再替换格子发光规则和相机节奏。
+
+## 后续复查重点
+
+- 教学书中和 Path Tracer MIS、Bidirectional Laser Tracer 区分：本条是艺术化低采样反射，不是完整路径追踪教程。
+- 可补“throughput alpha / Fresnel energy”的简化解释。
+- 前端标签建议增加 corridor-raybox、rough-reflection、pathtracing-inspired。

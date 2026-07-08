@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 分形结构不可局部编辑，参数变化会整体改变空间。
 - 512 步 marching 成本较高，适合展示而非轻量实时场景。
 
+## 二次复查记录
+
+Apollonian 是“折叠 + 球反演”分形距离估计的核心样本，但属于严格受限源码条目。它的教学价值是理解 Apollonian/Kleinian 多孔结构从哪里来：不是用很多球或洞逐个建模，而是在重复折叠后的空间里不断做反演缩放。
+
+`map` 的 8 次循环非常集中：`p = -1 + 2*fract(.5*p+.5)` 把空间折回 `[-1,1]`，`r2 = dot(p,p)` 计算离原点的平方距离，`k = s/r2` 做球反演式缩放，同时 `scale *= k` 记录总缩放。最终 `0.25*abs(p.y)/scale` 把当前折叠空间中的平面距离除以累计尺度，得到世界空间距离估计。
+
+`orb` 是理解材质的关键。循环中持续记录 `abs(p)` 和 `r2` 的最小值，渲染时用 `orb` 控制金色材质变化和假 AO。分形表面几何非常密，如果没有 orbit trap，单色光照会难以读出孔洞层级；如果颜色太复杂，又会淹没结构。这里的金色/橙色是服务分形可读性的调色。
+
+手册应把它和 Mandelbulb 区分：Mandelbulb 通过球坐标幂迭代和导数估计距离；Apollonian 通过空间折叠与反演缩放形成嵌套孔洞。两者都属于分形 DE，但迭代意义完全不同。
+
+## 后续复查重点
+
+- 教学书中标注 restricted，只做机制解释和原始链接引用。
+- 可补“fold -> inversion -> scale compensation -> orbit trap”的结构图。
+- 前端标签建议增加 restricted、apollonian-DE、sphere-inversion、orbit-trap.

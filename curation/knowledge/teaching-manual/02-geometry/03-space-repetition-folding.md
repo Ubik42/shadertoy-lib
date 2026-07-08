@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 29，二次审计候选 46
+- 整理质量：初次深读 92，二次复查 33，二次审计候选 46
 
 高频辅助技术：
 
@@ -969,7 +969,7 @@ Mandelbulb 距离估计要同时更新半径、角度和导数 dr。；保存最
 
 **对照阅读**
 
-#196 Menger Journey / 经典 Menger/KIFS 分形飞行 shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
+#196 Menger Journey / 经典 Menger/KIFS 分形飞行 shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#205 Apollonian / 经典 Apollonian/Kleinian 分形 rayma...、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
 
 **边界与注意**
 
@@ -983,7 +983,7 @@ Mandelbulb 距离估计要同时更新半径、角度和导数 dr。；保存最
 - 深读：[doc](../../../deep-generated/shaders/4ds3zn-Apollonian.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1575,7 +1575,7 @@ Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；�
 
 **对照阅读**
 
-#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#695 Rhodium Fractalscape / 分形结构或迭代形体效果、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
+#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#205 Apollonian / 经典 Apollonian/Kleinian 分形 rayma...、#695 Rhodium Fractalscape / 分形结构或迭代形体效果
 
 **边界与注意**
 
@@ -1879,7 +1879,7 @@ Mandelbrot 内部可以先做 cardioid/bulb 快速测试，避免内部像素跑
 
 **对照阅读**
 
-#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader
+#617 Lindenmayer Systems / 2D L-system 分形树 shader、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader
 
 **边界与注意**
 
@@ -2121,7 +2121,7 @@ Image + Sound 两个 pass。Image 里 gear 构造单个球面齿轮：先按时�
 - 深读：[doc](../../../deep-generated/shaders/7lKSWW-Truchet_Kaleidoscope_FTW.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、分形_空间折叠、Hash_随机、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2145,7 +2145,7 @@ Truchet tile 适合生成“局部随机但整体连续”的路径图案。；k
 
 **对照阅读**
 
-#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...
+#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader
 
 **边界与注意**
 
@@ -2295,7 +2295,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 
 **对照阅读**
 
-#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader
+#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader
 
 **边界与注意**
 
@@ -2498,7 +2498,7 @@ KIFS 折叠结构很适合做数字空间、城市内部和电路通道。；用
 - 深读：[doc](../../../deep-generated/shaders/XlfBR7-Tribute_to_Marc-Antoine_Mathieu.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2823,7 +2823,7 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 
 **对照阅读**
 
-#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#200 Circuits / 短小的 2D 分形线路 shader、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader
+#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#200 Circuits / 短小的 2D 分形线路 shader
 
 **边界与注意**
 
@@ -3141,7 +3141,7 @@ abs(z)/dot(z,z)-c 一类反演迭代很适合生成电路/符号感图案。；�
 - 深读：[doc](../../../deep-generated/shaders/332XWd-Undulating_Urchin.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 87
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、坐标系统、时间驱动与调色、SDF_Raymarching、Cubemap、鼠标、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 

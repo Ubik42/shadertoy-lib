@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 10，二次审计候选 14
+- 整理质量：初次深读 58，二次复查 11，二次审计候选 14
 
 高频辅助技术：
 
@@ -905,7 +905,7 @@ Planetary gears 是一个 2D 程序齿轮动画。它用极坐标 sine 周期函
 - 深读：[doc](../../../deep-generated/shaders/llSyDh-Hexagonal_Maze_Flow.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Hash_随机、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -929,7 +929,7 @@ getHex 同时返回局部坐标和 cell ID，是做六边形图案的基础工�
 
 **对照阅读**
 
-#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#694 Favela / “六边形网格里的等距城市生成器”、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader
+#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#694 Favela / “六边形网格里的等距城市生成器”、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
 
 **边界与注意**
 
@@ -1043,7 +1043,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 
 **对照阅读**
 
-#385 Shiny Circle / 低复杂度的 2D 发光圆环、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#341 Overly satisfying / 极坐标同心弧动画 shader、#173 Hexagons - distance / 二维六边形距离函数演示
+#385 Shiny Circle / 低复杂度的 2D 发光圆环、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#341 Overly satisfying / 极坐标同心弧动画 shader、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader
 
 **边界与注意**
 
@@ -1157,7 +1157,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 
 **对照阅读**
 
-#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#694 Favela / “六边形网格里的等距城市生成器”
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#694 Favela / “六边形网格里的等距城市生成器”
 
 **边界与注意**
 
@@ -1271,7 +1271,7 @@ sin(k * scalarField) 的零交叉可以快速生成等值线。；fwidth 是屏�
 
 **对照阅读**
 
-#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#694 Favela / “六边形网格里的等距城市生成器”、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#78 2d signed distance functions / 2D SDF 教程型 shader
+#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#694 Favela / “六边形网格里的等距城市生成器”、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习
 
 **边界与注意**
 
@@ -1573,7 +1573,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 
 **对照阅读**
 
-#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#694 Favela / “六边形网格里的等距城市生成器”、#738 Time Coordinates / Doctor Who 风格的时间坐标线框 shader、#344 Isoline triangle / fwidth 等值线三角图案 shader
+#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#694 Favela / “六边形网格里的等距城市生成器”、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#738 Time Coordinates / Doctor Who 风格的时间坐标线框 shader
 
 **边界与注意**
 
@@ -1762,7 +1762,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#625 Planetary gears / 2D 程序齿轮动画
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader、#930 2D SDF Toy / 2D SDF 调试与教学 shader
 
 **边界与注意**
 
@@ -2065,7 +2065,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#110 Triangle Grid Contouring / 三角网格等值线绘制实验、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#442 Ring Twister / 完全 2D 的扭转环带 shader
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#110 Triangle Grid Contouring / 三角网格等值线绘制实验、#442 Ring Twister / 完全 2D 的扭转环带 shader
 
 **边界与注意**
 

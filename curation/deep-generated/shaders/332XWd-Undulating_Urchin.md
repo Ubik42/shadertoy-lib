@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 高饱和颜色和密集高光容易在截图中压缩细节。
 - 几何控制来自少数宏和硬编码参数，局部编辑能力有限。
 
+## 二次复查记录
+
+Undulating Urchin 是“极坐标层状管束”生成有机形体的紧凑样本。它看起来像海胆、烟花或发光花冠，但机制上是把空间转成角度和半径后，按半径层生成一圈圈动态管状结构。教学时应放在 radial/polar modeling，而不是自然生物复刻。
+
+`map` 先把 `u.xy` 转为 `(angle, radius)`，然后循环 5 层。每层把半径量化到 `y`，让角度乘以 `y` 后再按 `2pi` 取整回局部扇区；`z = cos(y*t*TAU)*.5+.5` 控制每一层沿 z 的波动和管束长短。`max(length(p.xy), -p.z-z*A)` 形成向外伸出的管状/刺状距离。
+
+主 raymarch 里还有一个重要变形：根据半径 `r` 算 `z = abs(1-r*r)`，在球边缘附近缩小步长并做 spherize，让平面极坐标图案包到近球形表面上。颜色 `H(a)` 是余弦相位 hue，随层、z 和时间变化；同时在 marching 循环里累积 `exp(s/-.05)`，让刺边缘更柔软。
+
+复用时可把它看成一类“二维极坐标图案 -> 球面/体积有机物”的模板。若要更可控，应把层数、角向重复、波幅、颜色相位和球面映射拆成参数，而不是只调宏 `A` 和时间。
+
+## 后续复查重点
+
+- 教学书中和 Phyllotaxes、Biological Particles、Magic Particles 对照，整理 radial organic pattern。
+- 可补“polar layer quantization”示意，说明半径层如何变成刺阵。
+- 前端标签建议增加 polar-tubes、radial-organic、cosine-palette。

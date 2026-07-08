@@ -417,17 +417,17 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 614
+        "count": 615
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 767
+        "count": 768
       },
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 539
+        "count": 540
       },
       {
         "id": "fractal-folding",
@@ -447,7 +447,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 747
+        "count": 748
       },
       {
         "id": "path-tracing",
@@ -457,7 +457,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 415
+        "count": 416
       },
       {
         "id": "multi-pass-feedback",
@@ -487,12 +487,12 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 370
+        "count": 371
       },
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 764
+        "count": 765
       },
       {
         "id": "optimization-code-golf",

@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 图案偏抽象装饰，不对应真实物体。
 - 黑白灰风格很统一，若要做彩色版本需要重新设计层间配色。
 
+## 二次复查记录
+
+Truchet + Kaleidoscope FTW 是“局部随机图案如何变成中心对称装饰”的好样本。它把 Truchet tile 的局部路径连续性，和 kaleidoscope 的全局径向镜像结合起来，再用多层 plane marching 叠出深度。教学时应放在图案生成/装饰构图章节。
+
+`smoothKaleidoscope` 先把坐标转极坐标，对角度做 mirror repeat，再用平滑绝对值让镜像边界不那么硬。`truchet_df` 在网格 cell 中用 hash 选择圆弧、直线或混合连接，输出距离场。单独看 Truchet 是局部随机；经过 kaleidoscope 折叠后，它会围绕中心形成曼陀罗式秩序。
+
+`plane` 为每一层设置不同随机旋转、重复数、尺度和 Truchet 半径；`color` 沿 z 方向取 6 个平面，从近到远做 alpha 合成，并根据路径导数构建相机。这样画面不是一张平贴图，而像穿过多层半透明装饰纸片。
+
+复用时要注意许可来源：主作品标 CC0，但源码里若干 helper 函数标注 unknown、MIT 或 MIT/CC-BY-NC-4.0，工程模板不能只看顶部声明。教学手册可以把结构讲清楚，实际复用时应替换或重新实现 helper。
+
+## 后续复查重点
+
+- 教学书中和 Triangle Grid Contouring、Hexagonal Maze Flow 组成 2D tiling/contour/Truchet 专题。
+- 可补“Truchet tile -> kaleidoscope -> layered planes”的流程图。
+- 前端标签建议增加 truchet、kaleidoscope、layered-pattern、license-mixed-helper。
