@@ -70,7 +70,7 @@
 - 难度范围：2-5
 - 角色结构：教程 7，参考 6，核心 4，案例 1
 - 预览能力：完整可预览 18
-- 整理质量：初次深读 18，二次复查 9，二次审计候选 13
+- 整理质量：初次深读 18，二次复查 10，二次审计候选 13
 
 高频辅助技术：
 
@@ -550,7 +550,7 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 
 **对照阅读**
 
-#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#536 Sphere - antialias / 解析球体抗锯齿 demo、#712 Repelling / 解析球体渲染和简易碰撞排斥案例
+#608 sphere intersect pub / 解析球体交点加 procedural 热流纹理的 shader、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#536 Sphere - antialias / 解析球体抗锯齿 demo
 
 **边界与注意**
 
@@ -715,7 +715,7 @@ Shadertoy buffer 可以当状态纹理使用，保存 UI 和模拟数据。；�
 - 深读：[doc](../../../deep-generated/shaders/XsfBRH-sphere_intersect_pub.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：3 / 案例，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、火焰、极光、闪电、等离子与能量线、解析几何求交、SDF_Raymarching、纹理采样、抗锯齿、分形_空间折叠、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -739,7 +739,7 @@ Shadertoy buffer 可以当状态纹理使用，保存 UI 和模拟数据。；�
 
 **对照阅读**
 
-#12 Cube lines / 可配置的发光线条立方体 shader、#732 Traced Minkowski Tube / 解析求交的圆角方形 tunnel shader、#755 CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader、#712 Repelling / 解析球体渲染和简易碰撞排斥案例
+#12 Cube lines / 可配置的发光线条立方体 shader、#732 Traced Minkowski Tube / 解析求交的圆角方形 tunnel shader、#629 Sphere - projection / 解析投影教学 shader、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...
 
 **边界与注意**
 
@@ -815,7 +815,7 @@ Buffer 不只用于反馈，也可以当每帧重算的数据表。；“无状�
 
 **对照阅读**
 
-#12 Cube lines / 可配置的发光线条立方体 shader、#629 Sphere - projection / 解析投影教学 shader、#755 CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader、#382 Da Rasterizer / 手写极简 rasterizer shader
+#12 Cube lines / 可配置的发光线条立方体 shader、#629 Sphere - projection / 解析投影教学 shader、#755 CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader、#608 sphere intersect pub / 解析球体交点加 procedural 热流纹理的 shader
 
 **边界与注意**
 

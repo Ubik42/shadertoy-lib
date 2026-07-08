@@ -50,3 +50,17 @@ draft_source: curation/generated/shaders/lsf3WH-Noise_-_value_-_2D.md
 - 本地截图：`artifacts/render-samples/lsf3WH-Noise_-_value_-_2D.png`
 - 本地源码：`assets/love-top-1000/000151-lsf3WH-Noise_-_value_-_2D/image.glsl`
 - Pass：single image pass，无外部输入。
+
+## 二次复查记录
+
+这篇应该作为“程序噪声第一课”的核心样本。它的目标不是做漂亮画面，而是让学习者看到 value noise 的完整链条：`floor` 找到格点，`fract` 得到单元内坐标，`hash` 给四个角随机值，插值曲线平滑权重，再用 `mix` 做二维插值。左侧单层噪声故意保留块状晶格感，正好说明基础信号的局限。
+
+右侧 fBM 是第二课：同一个 `noise` 函数用 0.5、0.25、0.125、0.0625 权重叠四层，每层坐标用矩阵旋转缩放，块状感被多尺度细节和方向变化掩盖。这里尤其要纠正术语：标签里可能写 Perlin，但源码是 value noise，不是 gradient noise。学习手册里应把它作为“value noise -> fBM”的标准解释页。
+
+这篇的独特亮点是左右分屏教学设计。很多复杂 shader 里噪声只是材料的一部分，而这里直接可视化基础信号和组合结果，非常适合前端加入“教学模式”：显示 METHOD、INTERPOLANT、octave 数量的可调影响。
+
+## 后续复查重点
+
+- 补图说明格点四角 hash、局部坐标和插值曲线。
+- 在术语表中明确 value noise、gradient noise、Perlin noise、fBM 的差别。
+- 可考虑做一个本地改写版本，把 cubic/quintic、octave 数量变成滑条。

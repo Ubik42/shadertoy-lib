@@ -51,3 +51,17 @@ Larval 是一个 KIFS 外星分形发光体。它用折叠迭代生成软膜状�
 - 本地截图：`artifacts/render-samples/ldB3Rz-Larval.png`
 - 本地源码：`assets/love-top-1000/000151-ldB3Rz-Larval/image.glsl`
 - 输入资源：`cubemap` x1，本地 6 面资源已镜像。
+
+## 二次复查记录
+
+这篇应放在“KIFS 分形体 + orbit trap 发光”的重点案例。它的形体来自 16 次左右的折叠迭代：`abs` 把空间折到正象限，缩放和偏移让结构重复收缩，旋转打破轴向单调。最终距离按累计缩放还原，形成像有机膜片一样的三维分形雕塑。
+
+真正让画面成立的是 orbit trap 和 closest ratio 的双重使用。`GetSceneDistance` 不只返回距离，还记录迭代过程中点离某些内部区域的最小距离 `fTrap`，这个值被拿来驱动橙色内部亮点和发光纹理；`Raycast` 同时记录 march 中 `distance/t` 的最小值，即使未命中也能在轮廓附近产生 glow。学习时应把它看成“分形几何 + 分形上色 + march 过程发光”三层结构。
+
+Cubemap 反射提供冷色环境，是这篇区别于纯分形公式图案的地方。抽象物体一旦反射外部环境，就会更像在空间里存在。它适合和 Mandelbox/Menger 等硬边分形对比：Larval 更强调半透明、有机、发光的材质感。
+
+## 后续复查重点
+
+- 为 KIFS 章节补 `abs -> scale -> offset -> rotate` 的迭代示意。
+- 把 orbit trap 上色和 closest-ratio 外发光分开讲，避免混成一个“bloom”概念。
+- 在前端输入信息中标注 cubemap 对冷暖关系的重要性。

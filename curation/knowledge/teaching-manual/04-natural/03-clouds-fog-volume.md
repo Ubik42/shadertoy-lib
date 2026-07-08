@@ -61,7 +61,7 @@
 | #658 Volumetric Raymarching Sample / 多点光体积 raymarch 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_volumetric_raymarch） | 多点光体积 raymarch 教学 shader。它用 SDF 球体和平滑并集定义烟雾体积，用 fbm 扰动密度边界，在 opaque scene 深度前方做 Beer-Lambert 积分，并为每个采样点朝彩色点光二次 marching… | [doc](../../../deep-generated/shaders/tsScDG-Volumetric_Raymarching_Sample.md) |
 | #812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区 | 已深读，建议二次审计（reviewed_visual_and_code_textureless_overcast_clouds） | 一个 textureless overcast volumetric cloud shader。它用内置 simplex/fbm 噪声生成大面积云层密度，在单 pass 中沿视线做 50 步 Beer-Lambert 积分，再和解析天空色… | [doc](../../../deep-generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md) |
 | #1000 Nox / 单 pass 短代码月夜云雾 shader | 已深读，建议二次审计（reviewed_visual_and_code_nox_cloud_tunnel） | Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作为基础空间，通过多尺度 sine 扰动和 1./s 密度累积形成隧道状云层，再用中心长度制造月亮/中心光晕。适合作为“短代码体积云”“月夜雾场”“压缩表达式教学”… | [doc](../../../deep-generated/shaders/WfKGRD-Nox.md) |
-| #612 Postcard / 动态云层明信片风景 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | 一个动态云层明信片风景。它把 2D 云平面、噪声水面反射和 raymarched 山脉组合起来，用太阳散射与雾化调色生成日落湖景。 | [doc](../../../deep-generated/shaders/XdBSWd-Postcard.md) |
+| #796 hypertexture - trabeculum 2 / 纯程序 hypertexture 体积 shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_component） | 一个纯程序 hypertexture 体积 shader。它用 Worley 近邻距离差构造 trabeculum 密度场，再沿视线做固定步长体积采样和 alpha 累积，得到类似骨小梁、纤维网或多孔材料的彩色体积视觉。 | [doc](../../../deep-generated/shaders/MlB3Wt-hypertexture_-_trabeculum_2.md) |
 
 本章学习目标：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 37，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 38，二次审计候选 49
 
 高频辅助技术：
 
@@ -1353,7 +1353,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 - 深读：[doc](../../../deep-generated/shaders/XdBSWd-Postcard.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：水体与海面、地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、高度场追踪、SDF_Raymarching、麦克风_摄像头、鼠标、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1377,7 +1377,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 
 **对照阅读**
 
-#354 Weather / 快速海上天气 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#889 Sky001 / 单 pass 体积云入门 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader
+#354 Weather / 快速海上天气 shader、#889 Sky001 / 单 pass 体积云入门 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader
 
 **边界与注意**
 
@@ -1983,7 +1983,7 @@ Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿�
 
 **对照阅读**
 
-#807 Equi-Angular Sampling / 参与介质重要性采样教学 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#532 STARRY NIGHT / 月光星空体积云 shader
+#807 Equi-Angular Sampling / 参与介质重要性采样教学 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#612 Postcard / 动态云层明信片风景、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本
 
 **边界与注意**
 

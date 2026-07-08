@@ -50,3 +50,17 @@ Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码�
 - 本地截图：`artifacts/render-samples/XtyGzh-Lindenmayer_Systems.png`
 - 本地源码：`assets/love-top-1000/000151-XtyGzh-Lindenmayer_Systems/image.glsl`
 - Pass：single image pass，无外部输入。
+
+## 二次复查记录
+
+这篇应放在“形式文法/L-system 的 shader 化表达”里。它不是体积树、也不是噪声植被，而是把 L-system 分支规则转换成固定循环可执行的 2D 距离场。`left`、`center`、`right` 三个函数代表三套规则，每条枝干都用 `sdCappedCylinder` 画成线段。
+
+最值得教学的是“路径编号替代递归”。GLSL 里递归不可用，源码把整数 `count` 解释成一条 n 叉树路径：内层循环逐级判断当前层选择哪个产生式，并把采样点通过 `Rot`、`Disp` 反向变换到分支局部坐标，再测一段 capped cylinder 的距离。这样形式文法的展开被转成了大量固定路径的枚举。
+
+这篇也适合讲优化边界。每一级会用线段附近的粗 noodle bounding 做 early bail out，否则三棵树、百级路径会非常贵。视觉上它只是黑底白线，但算法上包含 L-system、矩阵变换、2D SDF 和性能剪枝，是很好的基础教学样本。
+
+## 后续复查重点
+
+- 补“递归 L-system -> 固定循环路径编号”的转换示意。
+- 和自然树/体积植被案例分开分类，避免误认为完整植物渲染。
+- 后续可做交互版，让前端调整角度、层级和 wind 参数。
