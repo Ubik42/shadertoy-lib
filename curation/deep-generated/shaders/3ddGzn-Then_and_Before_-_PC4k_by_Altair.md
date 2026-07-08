@@ -93,3 +93,12 @@ deep_status: reviewed_visual_and_code_pc4k_timeline_madtracing_deep
 - 源码关键点：`SCENES` bitmask 时间表、`cb(n)` 场景开关、`map` 多层距离/材质返回、`lattice` 城市结构、`vines` 森林结构、`vcore` Voronoi 毁灭、`QN/QD` 两段采样循环和上一帧混合。
 - 资源判断：没有模型资源；音乐流是唯一外部运行依赖，视觉几何全部程序生成。
 - 教学定位：放入“Demoscene 时间线 / PC4k 压缩结构 / 多场景 SDF 复用 / Madtracing 电影化采样”章节；后续可扩展“scene-segment-aware preview sampling”抽帧工具。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：本条目的视觉、源码和教学拆解已经能覆盖主要学习价值，可从开放质量复查队列中移出；后续只需要在前端/手册里增加按时间线抽帧的展示能力。
+- 技术定位：这不是单一废墟城市 shader，而是 PC4k intro 时间线系统。`SCENES` 和 `cb(n)` 决定森林、城市、毁灭、水面、黑色核心和暗场等片段，教学时应先讲“导演表”，再讲 `map` 中的几何复用。
+- 运行依赖判断：元数据里存在 SoundCloud `musicstream`，但当前视觉 GLSL 未采样音频通道；音乐会影响原始播放体验和节奏感，不影响本地视觉几何、madtracing 结构和教学拆解。
+- 预览风险：单张截图容易落在暗场、遮幅或过渡帧。前端推荐展示森林段、城市段、毁灭段、水面 outro 和黑色核心段的多时间点采样，避免把它误判为“只有一张暗色废墟图”。
+- 教学练习：固定 `seq_code` 分别隔离 forest/city/destruction；降低 `QN/QD` 对比前向体积累积与反射采样；临时禁用上一帧混合观察噪声和时域稳定差异。

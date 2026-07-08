@@ -25,11 +25,12 @@ interface ReviewQueueItem {
   missing_media_inputs?: string[];
   rights_flags: string[];
   second_pass_reviewed?: boolean;
-  review_state: 'second-pass-reviewed' | 'needs-second-pass-review';
+  quality_audited?: boolean;
+  review_state: 'needs-second-pass-review' | 'needs-quality-audit' | 'quality-audited';
 }
 
 interface ReviewQueueReport {
-  schema_version: 3;
+  schema_version: 4;
   source: {
     knowledge_index: string;
   };
@@ -41,6 +42,8 @@ interface ReviewQueueReport {
     p2: number;
     second_pass_reviewed: number;
     needs_second_pass_review: number;
+    quality_audited: number;
+    needs_quality_audit: number;
   };
   counts_by_category: Record<string, number>;
   counts_by_priority: Record<string, number>;
@@ -56,6 +59,7 @@ const outMarkdown = 'docs/review-queue.md';
 const issueStatusPattern = /(issue|failed|limited|inconclusive)/i;
 const rightsRiskPattern = /(restricted|cc_by_nc_sa|restricted_source)/i;
 const secondPassReviewPattern = /^##\s+二次复查记录\s*$/m;
+const qualityAuditPattern = /^##\s+质量审计记录\s*$/m;
 
 async function readJson<T>(path: string): Promise<T> {
   return JSON.parse(await readFile(resolve(repoRoot, path), 'utf8')) as T;
@@ -94,6 +98,17 @@ function addReason(
   state.reasons.push(reason);
 }
 
+function addOpenAuditReason(
+  state: { score: number; categories: Set<string>; reasons: string[] },
+  qualityAudited: boolean,
+  category: string,
+  score: number,
+  reason: string,
+): void {
+  if (qualityAudited) return;
+  addReason(state, category, score, reason);
+}
+
 async function readDocumentText(path: string): Promise<string> {
   try {
     return await readFile(resolve(repoRoot, path), 'utf8');
@@ -106,9 +121,10 @@ function classify(record: KnowledgeRecord, documentText: string): ReviewQueueIte
   const state = { score: 0, categories: new Set<string>(), reasons: [] as string[] };
   const status = record.deep_status ?? '';
   const secondPassReviewed = secondPassReviewPattern.test(documentText);
+  const qualityAudited = qualityAuditPattern.test(documentText);
 
   if (record.sequence <= 200) {
-    addReason(state, 'top-200-audit', 20, `Top 200 liked corpus audit candidate (sequence ${record.sequence}).`);
+    addOpenAuditReason(state, qualityAudited, 'top-200-audit', 20, `Top 200 liked corpus audit candidate (sequence ${record.sequence}).`);
   }
 
   if (issueStatusPattern.test(status)) {
@@ -124,36 +140,36 @@ function classify(record: KnowledgeRecord, documentText: string): ReviewQueueIte
   }
 
   if (hasTopic(record, 'path-tracing')) {
-    addReason(state, 'complex-technique', 16, 'Path tracing / ray tracing topic needs technique audit and exercise design.');
+    addOpenAuditReason(state, qualityAudited, 'complex-technique', 16, 'Path tracing / ray tracing topic needs technique audit and exercise design.');
   }
   if (hasTopic(record, 'simulation-fluid')) {
-    addReason(state, 'complex-technique', 12, 'Simulation / fluid topic needs runtime behavior audit and exercise design.');
+    addOpenAuditReason(state, qualityAudited, 'complex-technique', 12, 'Simulation / fluid topic needs runtime behavior audit and exercise design.');
   }
   if (hasTopic(record, 'multi-pass-feedback') || passCount(record, 'buffer') >= 2) {
-    addReason(state, 'multi-pass-feedback', 12, 'Multi-pass feedback or two-plus buffer passes.');
+    addOpenAuditReason(state, qualityAudited, 'multi-pass-feedback', 12, 'Multi-pass feedback or two-plus buffer passes.');
   }
   if (hasTopic(record, 'volumetric-clouds')) {
-    addReason(state, 'complex-technique', 8, 'Volumetric/cloud/scattering topic benefits from technique audit.');
+    addOpenAuditReason(state, qualityAudited, 'complex-technique', 8, 'Volumetric/cloud/scattering topic benefits from technique audit.');
   }
 
   if (passCount(record, 'sound') > 0) {
-    addReason(state, 'media-runtime-audit', 14, 'Contains sound pass; needs audio render/listening sample.');
+    addOpenAuditReason(state, qualityAudited, 'media-runtime-audit', 14, 'Contains sound pass; needs audio render/listening sample.');
   }
   if (inputCount(record, 'musicstream') > 0 || inputCount(record, 'music') > 0) {
-    addReason(state, 'media-runtime-audit', 10, 'Uses music/musicstream FFT input.');
+    addOpenAuditReason(state, qualityAudited, 'media-runtime-audit', 10, 'Uses music/musicstream FFT input.');
   }
   if (inputCount(record, 'video') > 0) {
-    addReason(state, 'media-runtime-audit', 8, 'Uses video input.');
+    addOpenAuditReason(state, qualityAudited, 'media-runtime-audit', 8, 'Uses video input.');
   }
   if (inputCount(record, 'volume') > 0) {
-    addReason(state, 'media-runtime-audit', 10, 'Uses volume input.');
+    addOpenAuditReason(state, qualityAudited, 'media-runtime-audit', 10, 'Uses volume input.');
   }
   if (inputCount(record, 'keyboard') > 0) {
-    addReason(state, 'interaction-audit', 4, 'Uses keyboard interaction; default screenshot may not cover full behavior.');
+    addOpenAuditReason(state, qualityAudited, 'interaction-audit', 4, 'Uses keyboard interaction; default screenshot may not cover full behavior.');
   }
 
   if (rightsRiskPattern.test(status) || record.rights_flags.some((flag) => rightsRiskPattern.test(flag))) {
-    addReason(state, 'rights-risk-review', 6, 'Rights/status flags require reuse caution.');
+    addOpenAuditReason(state, qualityAudited, 'rights-risk-review', 6, 'Rights/status flags require reuse caution.');
   }
 
   if (secondPassReviewed) {
@@ -161,7 +177,7 @@ function classify(record: KnowledgeRecord, documentText: string): ReviewQueueIte
   }
 
   if (state.categories.size === 0) return undefined;
-  if (state.score < 24 && !state.categories.has('top-200-audit')) return undefined;
+  if (state.score < 24 && !state.categories.has('top-200-audit') && !state.categories.has('preview-or-render-issue')) return undefined;
 
   const hasUnreviewedBlockingIssue = state.categories.has('preview-or-render-issue') && !secondPassReviewed;
   let priority: ReviewQueueItem['priority'] = state.score >= 60 || hasUnreviewedBlockingIssue
@@ -194,7 +210,12 @@ function classify(record: KnowledgeRecord, documentText: string): ReviewQueueIte
     missing_media_inputs: record.missing_media_inputs,
     rights_flags: record.rights_flags,
     second_pass_reviewed: secondPassReviewed,
-    review_state: secondPassReviewed ? 'second-pass-reviewed' : 'needs-second-pass-review',
+    quality_audited: qualityAudited,
+    review_state: !secondPassReviewed
+      ? 'needs-second-pass-review'
+      : qualityAudited
+        ? 'quality-audited'
+        : 'needs-quality-audit',
   };
 }
 
@@ -225,8 +246,10 @@ function renderMarkdown(report: ReviewQueueReport): string {
     `- P0: ${report.totals.p0}`,
     `- P1: ${report.totals.p1}`,
     `- P2: ${report.totals.p2}`,
-    `- Second-pass reviewed in queue: ${report.totals.second_pass_reviewed}`,
-    `- Needs second-pass review in queue: ${report.totals.needs_second_pass_review}`,
+    `- Second-pass reviewed in corpus: ${report.totals.second_pass_reviewed}`,
+    `- Needs second-pass review in corpus: ${report.totals.needs_second_pass_review}`,
+    `- Quality-audited in corpus: ${report.totals.quality_audited}`,
+    `- Needs quality audit in queue: ${report.totals.needs_quality_audit}`,
     '',
     '## Priority Counts',
     '',
@@ -260,7 +283,16 @@ function renderMarkdown(report: ReviewQueueReport): string {
 
 async function main(): Promise<void> {
   const records = await readJson<KnowledgeRecord[]>(knowledgeIndexPath);
-  const queue = (await Promise.all(records.map(async (record) => classify(record, await readDocumentText(record.document_path)))))
+  const classified = await Promise.all(records.map(async (record) => {
+    const documentText = await readDocumentText(record.document_path);
+    return {
+      item: classify(record, documentText),
+      secondPassReviewed: secondPassReviewPattern.test(documentText),
+      qualityAudited: qualityAuditPattern.test(documentText),
+    };
+  }));
+  const queue = classified
+    .map((entry) => entry.item)
     .filter((item): item is ReviewQueueItem => Boolean(item))
     .sort((a, b) =>
       priorityRank(a.priority) - priorityRank(b.priority) ||
@@ -270,7 +302,7 @@ async function main(): Promise<void> {
     );
 
   const report: ReviewQueueReport = {
-    schema_version: 3,
+    schema_version: 4,
     source: {
       knowledge_index: knowledgeIndexPath,
     },
@@ -280,8 +312,10 @@ async function main(): Promise<void> {
       p0: queue.filter((item) => item.priority === 'P0').length,
       p1: queue.filter((item) => item.priority === 'P1').length,
       p2: queue.filter((item) => item.priority === 'P2').length,
-      second_pass_reviewed: queue.filter((item) => item.second_pass_reviewed).length,
-      needs_second_pass_review: queue.filter((item) => !item.second_pass_reviewed).length,
+      second_pass_reviewed: classified.filter((entry) => entry.secondPassReviewed).length,
+      needs_second_pass_review: classified.filter((entry) => !entry.secondPassReviewed).length,
+      quality_audited: classified.filter((entry) => entry.qualityAudited).length,
+      needs_quality_audit: queue.filter((item) => item.review_state === 'needs-quality-audit').length,
     },
     counts_by_category: countBy(queue.flatMap((item) => item.categories)),
     counts_by_priority: {
