@@ -118,12 +118,12 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 
 | Topic | Count | Page |
 |---|---:|---|
-| Shader 基础与坐标系统 | 641 | [open](topics/shader-fundamentals.md) |
+| Shader 基础与坐标系统 | 642 | [open](topics/shader-fundamentals.md) |
 | Raymarching / SDF | 773 | [open](topics/raymarching-sdf.md) |
 | Procedural Noise / fBM | 553 | [open](topics/procedural-noise.md) |
-| Fractal / Folding | 195 | [open](topics/fractal-folding.md) |
+| Fractal / Folding | 196 | [open](topics/fractal-folding.md) |
 | Volumetric / Clouds / Atmosphere | 419 | [open](topics/volumetric-clouds.md) |
-| Water / Terrain / Nature | 265 | [open](topics/water-terrain-nature.md) |
+| Water / Terrain / Nature | 266 | [open](topics/water-terrain-nature.md) |
 | Lighting / Materials | 767 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 108 | [open](topics/path-tracing.md) |
 | Postprocess / Image Filter | 428 | [open](topics/postprocessing.md) |

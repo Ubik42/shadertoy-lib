@@ -36,3 +36,17 @@ Image pass 加 Common，输入一张噪声纹理作为抖动采样。Common 提�
 - 没有真实 3D 冰体几何，裂纹深度是 shader 内部的视觉模型。
 - 参数较多，裂纹、雪、气泡和反射之间需要一起调。
 - 版权为 CC BY-NC-SA，整理知识库时要保留许可信息。
+
+## 二次复查记录
+
+这条应放进“透明/半透明平面材质：冰、裂纹和反射”章节。几何只是一张 `y=0` 平面，复杂度全部在 `getObjectColor` 内部。它先根据表面点、相机和视线构造折射方向，再沿这个方向调用 `traceCracks1/2/3`，在冰体内部寻找多层 Voronoi crack field。
+
+裂纹层次很细：`mapCracks1/2` 对 `p.xz` 做 triangle/sin 扭曲后取 Voronoi border distance，`traceCracks` 返回裂纹命中深度，随后用 `pow(max(1-depth/gth), HEIGHT_POWER)` 转成发光/发白强度。`gth` 又由低频 3D noise 调制，所以冰层厚度不是均匀常数。
+
+材质合成可以拆成四层：深蓝基底，三组 `noise13(...)*BUBBLES_BRIGHTNESS` 形成气泡，四层 crack depth 混入蓝白裂纹色，最后通过 Fresnel 混入 `getSkyColor(reflect(...), true)` 的山和云反射，再叠雪面 mask。它适合教“平面材质如何通过内部采样显得有厚度”。
+
+## 后续复查重点
+
+- 标签建议：冰材质、Voronoi 裂纹、折射方向采样、Fresnel、雪 mask、天空反射。
+- 手册中应画出 `plane hit -> refracted ray -> crack tracing layers -> reflection/snow composite`。
+- 可与真实体积冰区分：本条是平面上的视觉模型，重点在材质层。

@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 只计算最近点距离，没有第二近距离，所以不能直接画准确 cell border。
 - cell id 用 `o.x+o.y` 编码，可能有颜色碰撞。
 - 作为基础教程很清晰，但复杂纹理需要增加 F2、边界距离或多层噪声。
+
+## 二次复查记录
+
+这条应放进“Voronoi/Worley 基础第一课”章节。它是非常干净的 F1 Voronoi：`floor(x)` 得到当前整数 cell，`fract(x)` 得到 cell 内坐标，遍历周围 3x3 cell，对每个 feature point 算平方距离，保留最近点。feature point 用 `0.5+0.5*sin(iTime+TAU*o)` 在 cell 内周期运动。
+
+返回值只有两个：`sqrt(m.x)` 是最近距离，`m.y+m.z` 是一个简单 cell id 编码。主函数把 cell id 输入 cosine palette 得到随机颜色，再用 `1 - .4*d*d` 给 cell 从 feature point 到边界的亮度衰减，最后在 `c.x < .09` 附近减色画出黑色 feature 点。
+
+手册中应把它作为 Voronoi 家族的起点：先理解 3x3 邻域和 F1 距离，再进入 F2-F1 边界、smooth Voronoi、Voronoi height/terrain、Voronoi prism traversal。它的优点是少而清楚。
+
+## 后续复查重点
+
+- 标签建议：基础 Voronoi、F1 distance、3x3 邻域、animated feature points、cell palette。
+- 手册中应画出 `floor/fract -> neighbor feature -> nearest distance`。
+- 可与 Smooth Voronoi Contours 区分：本条只讲最近点，不讲连续场和等值线。

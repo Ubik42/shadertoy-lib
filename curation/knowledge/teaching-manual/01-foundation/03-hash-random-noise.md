@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：初次深读 46，二次复查 29，二次审计候选 27
+- 整理质量：初次深读 46，二次复查 30，二次审计候选 27
 
 高频辅助技术：
 
@@ -527,7 +527,7 @@ Common 是核心，包含 tileable 版本的 gradientNoise、worleyNoise、perli
 - 深读：[doc](../../../deep-generated/shaders/MslGD8-Voronoi_-_basic.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -551,7 +551,7 @@ Common 是核心，包含 tileable 版本的 gradientNoise、worleyNoise、perli
 
 **对照阅读**
 
-#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader、#474 Fractal Tiling / 六层随机 cell tiling、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例
+#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader、#474 Fractal Tiling / 六层随机 cell tiling
 
 **边界与注意**
 

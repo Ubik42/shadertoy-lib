@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:42:27.262Z",
+  "generated_at": "2026-07-08T04:44:31.698Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -65650,6 +65650,7 @@
       "likes": 172,
       "topics": [
         "shader-fundamentals",
+        "fractal-folding",
         "lighting-materials",
         "simulation-fluid",
         "patterns-geometry",
@@ -65732,6 +65733,16 @@
             "reason": "技术是 2D SDF/线段距离"
           },
           {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 8,
+            "reason": "重复几何 topic"
+          },
+          {
             "chapter": "systems.shader-app-game-ui",
             "score": 7,
             "reason": "UI/游戏 topic"
@@ -65750,16 +65761,6 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
           }
         ],
         "manual_reasons": [
@@ -65780,6 +65781,7 @@
       "document_path": "curation/deep-generated/shaders/tdtyDs-Asymmetric_Hexagon_Landscape.md",
       "likes": 172,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "water-terrain-nature",
@@ -66192,6 +66194,7 @@
       "topics": [
         "shader-fundamentals",
         "procedural-noise",
+        "water-terrain-nature",
         "patterns-geometry",
         "texture-media",
         "visual-composition"

@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 结果强依赖上一帧 buffer，首次运行、resize 或 renderer feedback 行为不同都会改变图案。
 - 状态表写在 `U.y==.5` 这一行，移植到不同坐标/整数像素规则时要小心。
 - 这是视觉 automata，不保证 worm 分布均匀或长期稳定。
+
+## 二次复查记录
+
+这条应放进“feedback buffer 作为状态内存”章节。Buffer A 同时扮演三种角色：第一行像素存 worm 状态，其他像素存轨迹占用和颜色，上一帧纹理 `iChannel0` 是下一帧的世界。`T(R).x==0` 用于检测初始化或 resize，然后写边界占用，避免 agent 跑出画布。
+
+状态编码非常紧凑。第 `x` 个 head 存在 `(x,.5)` 这个像素里，`P.xy` 是当前位置，`P.z` 是方向，`P.w` 是激活/寿命。普通像素遍历所有 `N=100` 个 head，如果活跃就用 `smoothstep(r,0,length(P.xy-U))` 画彩色圆头并留下轨迹。
+
+第一行的 head program 则执行行为逻辑：从 `P.z-1.6` 开始按 `da=.1` 扫角度，查询前方 `T(P.xy+(r+2.)*CS(a)).w` 是否已有占用，找到合适方向后前进一步；如果前方全被挡住就把 `O.w=0` 让 worm 失活。手册中应把它作为纯 shader agent/automata 的简洁样板。
+
+## 后续复查重点
+
+- 标签建议：feedback simulation、agent state、worm growth、state pixels、occupancy buffer、procedural graffiti。
+- 手册中应画出第一行状态表和画布占用图的内存布局。
+- 前端预览要注意 feedback pass 和 resize 行为，否则图案会和原始运行差异较大。

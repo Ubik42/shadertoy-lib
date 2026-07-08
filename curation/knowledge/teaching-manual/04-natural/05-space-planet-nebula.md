@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
-- 整理质量：初次深读 40，二次复查 27，二次审计候选 40
+- 整理质量：初次深读 40，二次复查 28，二次审计候选 40
 
 高频辅助技术：
 
@@ -729,7 +729,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 - 深读：[doc](../../../deep-generated/shaders/llj3zV-Gas_Giant_.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、Cubemap、鼠标、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

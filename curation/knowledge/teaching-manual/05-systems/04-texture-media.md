@@ -40,7 +40,7 @@
 | #578 Fractal Texturing / 多尺度纹理采样教学 shader | 已深读，可直接学习（reviewed_visual_and_code_tutorial） | 一个多尺度纹理采样教学 shader。它根据像素深度在三个指数尺度上采样同一纹理，并用 LOD 小数部分平滑混合，从而让自然纹理在远近尺度上保持相对一致的细节密度。 | [doc](../../../deep-generated/shaders/mds3R4-Fractal_Texturing.md) |
 | #989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数 | 已深读，可直接学习（reviewed_visual_and_code_voronoi_texture_notile_deep） | 一个用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数。它对当前 UV 附近 3x3 cell 生成随机点和随机纹理偏移，按距离权重混合多次 textureGrad 采样，并通过对比度保持归一化减少平均采样带来的发灰问题。它… | [doc](../../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
 | #363 Filtering procedurals / 程序纹理抗锯齿教学 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_mit） | 一个程序纹理抗锯齿教学 shader。它用 ray differentials 估计每个像素在命中表面的纹理覆盖范围，并只对程序纹理做自适应 supersampling，而不是对整个渲染和光照做高倍采样，从而以更低成本降低远处纹理闪烁。 | [doc](../../../deep-generated/shaders/MdjGR1-Filtering_procedurals.md) |
-| #488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景 | 已深读，可直接学习（reviewed_visual_and_code） | 一个预计算 cubemap 距离场驱动的非对称六边形地景。它先把 offset hex cell 的 2D 距离和高度烘到 cubemap，再在 Image pass 中挤出成可 raymarch 的块状城市/地形，并沿路径让相机穿行。 | [doc](../../../deep-generated/shaders/tdtyDs-Asymmetric_Hexagon_Landscape.md) |
+| #488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个预计算 cubemap 距离场驱动的非对称六边形地景。它先把 offset hex cell 的 2D 距离和高度烘到 cubemap，再在 Image pass 中挤出成可 raymarch 的块状城市/地形，并沿路径让相机穿行。 | [doc](../../../deep-generated/shaders/tdtyDs-Asymmetric_Hexagon_Landscape.md) |
 | #296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验。它先在 Cube pass 中生成头部距离场，再在 Image pass 中读取体数据、叠加 fBm 表面位移、重算法线、AO 和软阴影，并支持铜质与 flesh … | [doc](../../../deep-generated/shaders/WljSWz-Copper_Flesh.md) |
 | #528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个 2D 各向异性 Gaussian splat 图像重构 demo。它把人脸拟合成 500 个椭圆 gaussian，并用紧凑 bit packing 保存中心、半径、角度和颜色。 | [doc](../../../deep-generated/shaders/dtSfDD-Gaussian_Splatting_3.md) |
 
@@ -60,7 +60,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 4，核心 4，案例 2，进阶 2
 - 预览能力：完整可预览 17，视觉可预览 1
-- 整理质量：初次深读 18，二次复查 10，二次审计候选 5
+- 整理质量：初次深读 18，二次复查 11，二次审计候选 5
 
 高频辅助技术：
 
@@ -331,7 +331,7 @@ hash4(vec2 p) 给每个网格 cell 生成 4 个随机数。前两个随机数 o.
 - 深读：[doc](../../../deep-generated/shaders/tdtyDs-Asymmetric_Hexagon_Landscape.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：5 / 参考，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪、SDF_Raymarching、Cubemap、纹理采样、Hash_随机
 - Pass/Input：pass common 1，cubemap 1，image 1；input cubemap 2，texture 2；预览 完整可预览
 
@@ -355,7 +355,7 @@ hash4(vec2 p) 给每个网格 cell 生成 4 个随机数。前两个随机数 o.
 
 **对照阅读**
 
-#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具
+#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader
 
 **边界与注意**
 
@@ -393,7 +393,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 
 **对照阅读**
 
-#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具
+#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具
 
 **边界与注意**
 
@@ -431,7 +431,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 
 **对照阅读**
 
-#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具
+#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景
 
 **边界与注意**
 

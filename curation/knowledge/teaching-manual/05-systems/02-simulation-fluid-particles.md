@@ -59,7 +59,6 @@
 | #805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本 | 已深读，建议二次审计（reviewed_visual_and_code_simulation） | Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本。它的重点不是复杂函数，而是把同一更新 pass 串联多次：浓度扩散、反应项、梯度平流和高度化着色层层叠加，最终形成明亮的蜂窝/裂纹网络。 | [doc](../../../deep-generated/shaders/tlX3zs-Lattice_Reaction.md) |
 | #964 Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机 | 已深读，建议二次审计（reviewed_visual_and_code_feedback_cellular_fluid） | 一个带鼠标双涡旋扰动的连续元胞自动机。Buffer A 用 3x3 邻域计算 laplacian、curl 和 divergence 来演化三通道状态；Buffer D 记录上一帧鼠标；拖动时坐标场先被双涡旋 warp，再继续反馈演化，I… | [doc](../../../deep-generated/shaders/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md) |
 | #740 Squishy balls / 把简化物理状态写进 feedback buffer | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | Squishy balls 是一个把简化物理状态写进 feedback buffer，再用 SDF 变形渲染软球碰撞的 shader。它的价值不只是“几个球在盒子里动”，而是展示了 Shadertoy 中如何用纹理像素保存对象状态，并把状… | [doc](../../../deep-generated/shaders/ltjBzK-Squishy_balls.md) |
-| #493 maze worms / graffitis 3c / 极简 feedback automata shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个极简 feedback automata shader。它把 buffer 的首行当作 worm 状态表，其余区域当作轨迹画布，每帧根据局部碰撞检测推进 100 条彩色 worm，最终形成类似迷宫、涂鸦和细胞生长的图案。 | [doc](../../../deep-generated/shaders/Xs2cRD-maze_worms_graffitis_3c.md) |
 
 本章学习目标：学习如何把状态压进纹理，在 GPU 上推进动态系统。
 
@@ -69,7 +68,7 @@
 - 难度范围：3-5
 - 角色结构：进阶 18，参考 17，核心 16，教程 7，封顶 2
 - 预览能力：完整可预览 39，视觉可预览 18，媒体缺失 3
-- 整理质量：初次深读 60，二次复查 56，二次审计候选 60
+- 整理质量：初次深读 60，二次复查 57，二次审计候选 60
 
 高频辅助技术：
 
@@ -1904,7 +1903,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 - 深读：[doc](../../../deep-generated/shaders/Xs2cRD-maze_worms_graffitis_3c.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、可完整预览、反馈 Buffer、多 Pass 管线
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 

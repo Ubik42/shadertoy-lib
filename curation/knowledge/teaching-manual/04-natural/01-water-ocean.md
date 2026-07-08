@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 20，二次审计候选 34
+- 整理质量：初次深读 39，二次复查 21，二次审计候选 34
 
 高频辅助技术：
 
@@ -1055,7 +1055,7 @@ Buffer A 是低成本粒子和水痕模拟。前 64 个 texel 保存雨滴状态
 - 深读：[doc](../../../deep-generated/shaders/MsXyzN-Frozen_Lake.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、纹理采样、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 

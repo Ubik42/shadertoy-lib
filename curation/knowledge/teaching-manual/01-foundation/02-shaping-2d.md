@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_smoothstep_integral_motion_deep） | 一个用蝴蝶振翅演示 smoothstep 积分的动画教学 shader。左侧把 smoothstep 直接乘以时间作为位置，右侧先把 smoothstep 视为速度曲线并积分成位置曲线。对比说明：想从静止平滑进入匀速运动，必须积分速度，而… | [doc](../../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) |
 | #813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目 | 已深读，建议二次审计（reviewed_visual_and_code_sigmoids_sines_2d） | 一个纯数学 2D procedural 条目。它的重点是用 sigmoid 限幅、sine 相位组、手写递归式变量依赖和多采样时间偏移，制造类似反馈/液体的迷幻结构，而不需要真正的 buffer feedback。 | [doc](../../../deep-generated/shaders/ltfXzj-_SIG15_sigmoids_n_sines.md) |
-| #487 Jeweled Vortex / 以复平面/极坐标幂变换为核心的 2D 数学漩涡 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个以复平面/极坐标幂变换为核心的 2D 数学漩涡。它用指数参数控制 zoom 和螺旋密度，结合 ceil 分段、三角调制和颜色映射，生成宝石点阵般的 vortex。 | [doc](../../../deep-generated/shaders/fdjfDc-Jeweled_Vortex.md) |
 | #586 A Spiral of Circles / 极简螺旋圆点动画 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个极简螺旋圆点动画 shader。它遍历 63 个圆，根据序号和时间计算旋转角、径向偏移和半径，用最小圆 SDF 画出螺旋点阵，并按局部 x 方向给圆边加橙蓝色差。 | [doc](../../../deep-generated/shaders/Md2yWR-A_Spiral_of_Circles.md) |
 | #611 70s Melt / 正弦迭代 warp 的迷幻色场 | 已深读，建议二次审计（reviewed_visual_and_code_restricted_source） | 一个正弦迭代 warp 的迷幻色场。它不断用当前坐标交叉扰动自身，再把最终坐标映射到 RGB 正弦调色，形成 70 年代熔融海报感。 | [doc](../../../deep-generated/shaders/XsX3zl-70s_Melt.md) |
 | #736 Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader | 已深读，建议二次审计（reviewed_visual_and_code_parallax_snow_particles_deep） | 一个无状态的 2D 多层降雪 shader。它用多组 cell grid 和 hash 在不同尺度上生成雪点，每个 cell 随时间整体下落并带有横向摆动；只有少量随机 cell 被激活成雪粒，雪粒亮度由到随机中心的距离衰减得到。多层不同… | [doc](../../../deep-generated/shaders/Mdt3Df-Snow_as_shown_in_sweden_.md) |
+| #959 Light Circles / 19 行极简日食 halo shader | 已深读，建议二次审计（reviewed_visual_and_code_minimal_eclipse_halo_deep） | Light Circles 是一个 19 行极简日食 halo shader。它用 distance(normalize(uv), uv) 得到像素到单位圆边缘的距离，再用倒数函数把圆边变成强光环；圆盘内部通过第二个带鼠标偏移的倒数距离项… | [doc](../../../deep-generated/shaders/MlyGzW-Light_Circles.md) |
 
 本章学习目标：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 32，二次审计候选 16
+- 整理质量：初次深读 58，二次复查 33，二次审计候选 16
 
 高频辅助技术：
 
@@ -1473,7 +1473,7 @@ Truchet tile 不必只画弧线；用 SDF box/切口组合也能产生很强的�
 - 深读：[doc](../../../deep-generated/shaders/fdjfDc-Jeweled_Vortex.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、鼠标、纹理采样、可完整预览、依赖外部媒体、依赖键盘_鼠标交互
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 
@@ -1497,7 +1497,7 @@ exp(log(r)/e) 比直接 pow(r,1/e) 更便于在极端指数下控制。；ceil(r
 
 **对照阅读**
 
-#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#341 Overly satisfying / 极坐标同心弧动画 shader、#442 Ring Twister / 完全 2D 的扭转环带 shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader
+#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#341 Overly satisfying / 极坐标同心弧动画 shader、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#442 Ring Twister / 完全 2D 的扭转环带 shader
 
 **边界与注意**
 
@@ -1686,7 +1686,7 @@ dvd_d、dvd_v、dvd_c 和 dvd 用 2D SDF 拼出 DVD 字样和下方椭圆盘。c
 
 **对照阅读**
 
-#364 Pretty Hip / 极简 2D 菱形方格动效、#442 Ring Twister / 完全 2D 的扭转环带 shader、#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#611 70s Melt / 正弦迭代 warp 的迷幻色场
+#364 Pretty Hip / 极简 2D 菱形方格动效、#442 Ring Twister / 完全 2D 的扭转环带 shader、#487 Jeweled Vortex / 以复平面/极坐标幂变换为核心的 2D 数学漩涡、#586 A Spiral of Circles / 极简螺旋圆点动画 shader
 
 **边界与注意**
 

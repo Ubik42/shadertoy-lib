@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:42:26.618Z",
+  "generated_at": "2026-07-08T04:44:31.007Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -42663,6 +42663,7 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "fractal-folding",
           "lighting-materials",
           "simulation-fluid",
           "patterns-geometry",
@@ -42750,6 +42751,7 @@
           "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "water-terrain-nature",
@@ -43021,6 +43023,7 @@
         "topics": [
           "shader-fundamentals",
           "procedural-noise",
+          "water-terrain-nature",
           "patterns-geometry",
           "texture-media",
           "visual-composition"

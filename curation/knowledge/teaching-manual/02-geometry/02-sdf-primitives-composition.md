@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 53，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 54，二次审计候选 46
 
 高频辅助技术：
 
@@ -1343,7 +1343,7 @@ Common 收集基础 SDF：smooth min/max、sphere、ellipsoid、rounded box、ca
 - 深读：[doc](../../../deep-generated/shaders/ld2GRz-Metaballs_-_Quintic.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 教程，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、Cubemap、纹理采样、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 

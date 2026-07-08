@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 距离估计依赖 Lipschitz 近似和 threshold，参数改动过大可能破坏安全 marching。
 - 场景只展示 metaballs，不含碰撞、流体或拓扑控制。
 - 环境贴图对最终观感影响很大，缺失时会显得平。
+
+## 二次复查记录
+
+这条应放进“implicit field 与可 march 的 metaballs”章节。普通 metaballs 常直接累加 potential field，但这里把每个 blob 限定在自身半径内，半径外使用 bounding sphere 距离推进，半径内才累加五次多项式 falloff。因此 ray 在空空间不会被全局势场拖慢。
+
+五次多项式是教学重点。源码注释说明 `6x^5 - 15x^4 + 10x^3` 在端点一阶、二阶导为 0，`sdMetaBalls` 使用它的补函数累积 field，并跟踪 Lipschitz 相关的 `h` 来把 `threshold-field` 近似转成距离。命中表面后 `norMetaBalls` 解析求 field 梯度，比差分法线更稳定。
+
+材质也利用 field 贡献：命中后再次遍历 8 个 blob，用当前点到每个 blob 的 normalized distance 得到贡献权重，再混合绿色、白色、黄色等颜色。融合区颜色自然过渡，和几何融合逻辑一致。手册中应把它与普通 smooth min SDF balls 区分开：这是 scalar field threshold，不是 SDF union。
+
+## 后续复查重点
+
+- 标签建议：metaballs、quintic falloff、bounded field、Lipschitz distance、解析法线、field-based material。
+- 手册中应画出半径内 field 与半径外 bounding distance 的双路径。
+- 可与 smooth union 球体区分：本条是 thresholded implicit field。

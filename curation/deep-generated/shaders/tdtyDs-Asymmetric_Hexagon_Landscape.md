@@ -36,3 +36,17 @@ Cube A 的 `df` 每个 repeat cell 内处理 4 个 block center，并用 6 个 o
 - Cubemap 预计算和 Image pass 强耦合，换 renderer 或采样过滤要仔细验证。
 - 距离场并非处处严格 Lipschitz，trace 和 shadow 中有不少经验性缩短/放宽。
 - 源码体量大，tiling、height、material 和 camera 逻辑交织，维护成本高。
+
+## 二次复查记录
+
+这条应放进“预计算距离场与挤出地景”章节。Cube A 是关键：`df(uv)` 为每个 repeat cell 计算四个 offset hexagon 的 2D face distance，存入 cubemap face 0；`hm(uv)` 生成高度图，存入 face 5。Image pass 再通过 `tx0/tx5` 读取这些缓存，把复杂 2D tiling 转成可 raymarch 的 extruded block。
+
+非对称六边形的难点在拼接精度。`OFFSET_VERTICES` 对六个顶点做小范围 hash 偏移，但源码特意保持偏移数值简单，避免相邻 cell 接缝对不上。每个 block 命中后还会保存 `gID`、`gV`、`gP`、`d2D`，用于判断局部顶面、侧面、窗户、边缘线、水位和材质。
+
+相机路径也参与地形设计。`hmBlock` 从 height map 取高度后，会用 `path(p.y)` 挖出一条跟随相机的低谷，让穿行镜头不被高块挡死。手册中应把这条作为“为了实时性能，把昂贵的 2D 图案预计算，再在主 pass 做 3D extrusion”的大型案例。
+
+## 后续复查重点
+
+- 标签建议：cubemap precompute、offset hexagon、extrusion、height quantization、城市地景、path valley。
+- 手册中应画出 `Cube A face0/face5 -> blocks extrusion -> material globals`。
+- 可与普通 hex tiling 区分：本条的价值在 buffer/cubemap 预计算和 3D 挤出。

@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 行星云带依赖输入纹理，换资源后色相和细节会显著变化。
 - 球体没有真实体积大气，边缘辉光是经验项。
 - lens flare 是屏幕空间装饰，遮挡关系只做了很粗略的判断。
+
+## 二次复查记录
+
+这条应放进“解析几何行星与程序大气纹理”章节。行星本体没有 raymarch：`doCastSphere` 做解析 ray-sphere 求交，命中单位球后用 `atan(pos.x,pos.z)` 和 `asin(pos.y)` 得到球面 UV。对规则球体，这种解析求交比 SDF marching 更快也更稳定。
+
+大气条带来自 UV 纹理扭曲。`map(uv)` 把球面坐标拉成横向条带，`field(p)` 用噪声有限差分生成二维流场，`distort` 循环 5 次沿流场偏移，再采样 `iChannel0` 的一维色带并乘以 fBm。这样普通纹理被卷成气态巨行星的横向风带和涡旋。
+
+光照层包含三个经验项：星光方向的 diffuse，`pow(1-ndr,10)` 一类背光边缘辉光，屏幕空间 lens flare 和星点背景。手册中应说明它是“太空镜头可信度”组合，不是真实体积大气散射。
+
+## 后续复查重点
+
+- 标签建议：解析球体、gas giant、球面 UV、flow field distortion、星空背景、lens flare。
+- 手册中应对比 sphere analytic hit 与 SDF raymarch 的取舍。
+- 可与体积云行星区分：本条主线是表面纹理扭曲和经验边缘光。

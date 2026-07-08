@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 体积 lighting 只有一次近邻采样，不是多重散射。
 - 若关闭 `IQLIGHT` 性能更好，但云层立体感会下降。
 - `map` 的相机/鼠标控制很手调，换构图需要重调旋转和高度范围。
+
+## 二次复查记录
+
+这条应放进“云海 raymarch 与前向 alpha 合成”章节。`Clouds(p)` 使用 `p.y+4.5` 作为基础高度，再叠加 `SpiralNoiseC(p.zxy*0.123+100)*3` 和 `SpiralNoise3D(p)`，把云层做成既有大尺度起伏又有三维扰动的密度场。`map` 还会旋转坐标并加入 `fpn(p*50+iTime*5)` 高频噪声。
+
+raymarch 循环 64 步，但并不是每步都重着色。`d = map(pos)*0.326` 后，只有 `d < 0.4` 时才把 `ld = 0.1-d` 作为局部密度参与累积；`IQLIGHT` 打开时用 `map(pos+0.3*sundir)` 做一次太阳方向近邻采样，让云体有简化自阴影。`DITHERING` 给步长加扰动，减少层状 banding。
+
+合成方式是 front-to-back：每个样本得到云色后先按距离 `1-exp(-0.0004*t*t)` 混向背景天色，再用 alpha 累积到 `sum`，当 `sum.a > 0.99` 时 early out。手册中可把它接在基础云 marcher 后，作为更艺术化的云海实现。
+
+## 后续复查重点
+
+- 标签建议：体积云海、SpiralNoise、front-to-back alpha、IQLIGHT、dithering、云自阴影。
+- 手册中应画出 `density threshold -> local lighting -> bg fog -> alpha accumulate`。
+- 可与基础 Cloud raymarching 区分：本条更重视画面氛围和噪声造型。
