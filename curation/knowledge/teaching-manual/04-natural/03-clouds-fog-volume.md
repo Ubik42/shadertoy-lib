@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 28，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 30，二次审计候选 49
 
 高频辅助技术：
 
@@ -937,7 +937,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 - 深读：[doc](../../../deep-generated/shaders/Mt3GWs-Structured_Vol_Sampling.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 参考，优先级 93
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1505,7 +1505,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 - 深读：[doc](../../../deep-generated/shaders/WdXGRj-Cloudy_Shapes.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1529,7 +1529,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 
 **对照阅读**
 
-#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#409 Cloudy spikeball / 云状 spikeball 体积 shader、#3 Clouds / 基于 fbm 密度场的体积云 raymarcher、#495 Above the clouds / 经典体积云海 shader
+#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#409 Cloudy spikeball / 云状 spikeball 体积 shader、#495 Above the clouds / 经典体积云海 shader、#219 Storm / 基于体积 raymarch 的风暴云 shader
 
 **边界与注意**
 
@@ -1869,7 +1869,7 @@ Fur Distance Field 是一个 SDF 表面毛发壳 shader。它先 raymarch 一个
 
 **对照阅读**
 
-#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#317 Cloudy Shapes / 程序化体积云形态实验、#495 Above the clouds / 经典体积云海 shader、#219 Storm / 基于体积 raymarch 的风暴云 shader
+#317 Cloudy Shapes / 程序化体积云形态实验、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#495 Above the clouds / 经典体积云海 shader、#219 Storm / 基于体积 raymarch 的风暴云 shader
 
 **边界与注意**
 

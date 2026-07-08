@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 16，二次审计候选 15
+- 整理质量：初次深读 58，二次复查 17，二次审计候选 15
 
 高频辅助技术：
 
@@ -1361,7 +1361,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 - 深读：[doc](../../../deep-generated/shaders/lss3Df-Circle_pattern.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted）
 - 技术标签：Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、抗锯齿、Value_Perlin_Simplex 噪声、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

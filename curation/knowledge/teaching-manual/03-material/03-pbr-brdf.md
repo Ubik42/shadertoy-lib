@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #316 Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个极简 SDF 场景上的 PBR 管线示例。shader 用球和地面验证 GGX、Smith visibility、Schlick Fresnel、Burley diffuse、spherical harmonics 间接光、Karis… | [doc](../../../deep-generated/shaders/XlKSDR-Physically-based_SDF.md) |
 | #389 Geomechanical / 工程化的距离场六边形柱阵 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个工程化的距离场六边形柱阵。它以圆角 hex prism 为基础 primitive，组合 raymarch、DFAO/DFSS、塑料 PBR 和雾化后期，生成密集的 geomechanical 地表。 | [doc](../../../deep-generated/shaders/MdcXzn-Geomechanical.md) |
 
 本章学习目标：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
@@ -67,7 +66,7 @@
 - 难度范围：3-5
 - 角色结构：参考 11，教程 7，封顶 1，核心 1
 - 预览能力：完整可预览 15，视觉可预览 5
-- 整理质量：初次深读 20，二次复查 16，二次审计候选 18
+- 整理质量：初次深读 20，二次复查 17，二次审计候选 18
 
 高频辅助技术：
 
@@ -596,7 +595,7 @@ Path tracing 放在 feedback buffer 中累积，Image pass 只做平均和 tone 
 - 深读：[doc](../../../deep-generated/shaders/XlKSDR-Physically-based_SDF.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：4 / 参考，优先级 95
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、纹理采样、色调映射、法线_阴影_AO、PBR_BRDF
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

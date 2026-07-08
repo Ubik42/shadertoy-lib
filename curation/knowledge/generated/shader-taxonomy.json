@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:57:31.236Z",
+  "generated_at": "2026-07-08T04:02:14.883Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -28096,6 +28096,7 @@
         "topics": [
           "raymarching-sdf",
           "volumetric-clouds",
+          "water-terrain-nature",
           "lighting-materials",
           "patterns-geometry",
           "texture-media",
@@ -28177,7 +28178,8 @@
           "procedural-noise",
           "volumetric-clouds",
           "lighting-materials",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "cloud",
@@ -28264,6 +28266,7 @@
           "procedural-noise",
           "fractal-folding",
           "lighting-materials",
+          "patterns-geometry",
           "texture-media"
         ],
         "shadertoy_tags": [

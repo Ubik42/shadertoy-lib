@@ -61,7 +61,7 @@
 | #516 Desert Sand / 程序化沙漠地形 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个程序化沙漠地形 shader。它用噪声高度场生成大沙丘，用重复渐变线生成近景沙纹，再通过函数式 bump、尘雾和天空混合补足尺度感。 | [doc](../../../deep-generated/shaders/ld3BzM-Desert_Sand.md) |
 | #751 [SH16B] valley flight / 山谷飞行 raymarch | 已深读，建议二次审计（reviewed_visual_and_code_valley_flight_motionblur） | 一个山谷飞行 raymarch。Buffer A 用纹理高度场和 Voronoi 云生成峡谷/天空，并把距离写入 alpha；Image pass 根据相机运动方向和深度做方向性 motion blur，形成贴地高速飞行的冲击感。 | [doc](../../../deep-generated/shaders/XldGR7-_SH16B_valley_flight.md) |
 | #779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Dry Rocky Gorge 是一个单 pass 的峡谷飞行 terrain shader。它用一条二维路径控制相机和峡谷中心线，把平面切成沿路径弯曲的峡谷，再叠加噪声、岩石纹理、bump、AO、软阴影、天空云层和雾。知识库中它适合作为… | [doc](../../../deep-generated/shaders/lslfRN-Dry_Rocky_Gorge.md) |
-| #312 Neptune Racing / 带声音的外星地形竞速飞行 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个带声音的外星地形竞速飞行 shader。它用纹理高度场和 turbulence 生成地表，通过 sphere tracing 的 8 层 alpha/distance stack 做抗锯齿和景深，再叠加行星、星空、云层、飞行相机和程序… | [doc](../../../deep-generated/shaders/XtX3Rr-Neptune_Racing.md) |
+| #362 Rolling hills / 低机位草坡 raymarch 场景 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3） | 一个低机位草坡 raymarch 场景。它先用噪声高度场追踪起伏丘陵，再在命中点附近沿视线二次步进草状距离场，用 Voronoi 草尖、风动噪声和基于距离的 Circle of Confusion 做出大片柔软草地和远处雾化山丘。 | [doc](../../../deep-generated/shaders/Xsf3zX-Rolling_hills.md) |
 
 本章学习目标：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
 
@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
 - 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
-- 整理质量：初次深读 34，二次复查 17，二次审计候选 31
+- 整理质量：初次深读 34，二次复查 18，二次审计候选 31
 
 高频辅助技术：
 
@@ -955,7 +955,7 @@ map 返回距离的同时携带材质和局部参数，可以减少后续重复�
 - 深读：[doc](../../../deep-generated/shaders/XtX3Rr-Neptune_Racing.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、解析几何求交、曲线_线段距离、高度场追踪、SDF_Raymarching、音乐 FFT
 - Pass/Input：pass image 1，sound 1；input texture 5；预览 完整可预览
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:57:32.007Z",
+  "generated_at": "2026-07-08T04:02:15.606Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -42721,6 +42721,7 @@
       "topics": [
         "raymarching-sdf",
         "volumetric-clouds",
+        "water-terrain-nature",
         "lighting-materials",
         "patterns-geometry",
         "texture-media",
@@ -42857,7 +42858,8 @@
         "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
@@ -42988,6 +42990,7 @@
         "procedural-noise",
         "fractal-folding",
         "lighting-materials",
+        "patterns-geometry",
         "texture-media"
       ],
       "primary_chapter": "geometry.space-repetition-folding",
@@ -43045,6 +43048,11 @@
           },
           {
             "chapter": "geometry.space-repetition-folding",
+            "score": 8,
+            "reason": "重复几何 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
             "score": 18,
             "reason": "主分类是分形"
           },
@@ -43092,11 +43100,6 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [

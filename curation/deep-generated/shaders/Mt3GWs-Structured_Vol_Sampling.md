@@ -34,3 +34,17 @@ deep_status: reviewed_visual_and_code
 
 - 源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。
 - 注释说明场景混合参考了 Clouds 和 Cloud Ten，整理时应保留来源。
+
+## 二次复查记录
+
+这条应放进“体积渲染采样理论”章节，而不是按云海外观归类。它真正要解决的是 camera-in-volume 场景中的 temporal aliasing：当相机位于云体内部或贴着云层移动时，普通固定步长沿 ray 采样会让采样点跟屏幕走，容易产生闪烁、条纹和漂浮感。
+
+`SetupSampling` 是核心知识点。结构化模式下，它根据 ray 方向选择两组世界空间平面：一组更接近主轴方向，一组是对角方向。然后计算 ray 与这些平面的交点序列，得到两套初始距离、步长和权重。`raymarch` 每次选择下一条即将相交的采样序列，并按权重混合贡献。采样点因此更像锁在世界体积里，而不是锁在屏幕像素上。
+
+这条的教学价值在于它把算法对照留在 shader 里：鼠标点击可以切换到 naive raymarching。学习者可以直接比较“云形差不多，但稳定性不同”的差异。云的密度函数只是普通 noise/fbm，画面好看不是重点；重点是采样分布如何影响动画稳定性。
+
+## 后续复查重点
+
+- 标签建议：结构化体积采样、camera-in-volume、世界空间采样平面、temporal aliasing、云海、CC BY-NC-SA。
+- 教学中应把“采样点绑定世界”作为主结论，避免把它写成普通云 shader。
+- 可与固定步长 raymarch、blue-noise jitter、froxel/volume texture 采样放在同一技术谱系里。
