@@ -60,7 +60,7 @@
 - 难度范围：3-5
 - 角色结构：参考 11，教程 7，封顶 1，核心 1
 - 预览能力：完整可预览 15，视觉可预览 5
-- 整理质量：初次深读 20，二次复查 18，二次审计候选 18
+- 整理质量：初次深读 20，二次复查 19，二次审计候选 18
 
 高频辅助技术：
 
@@ -777,7 +777,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 - 深读：[doc](../../../deep-generated/shaders/Md2Xzm-Fake_glints.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、Hash、随机、噪声与 fBM、SDF_Raymarching、Cubemap、鼠标、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input cubemap 1，texture 1；预览 完整可预览
 

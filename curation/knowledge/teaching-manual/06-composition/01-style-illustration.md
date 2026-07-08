@@ -59,7 +59,6 @@
 | #762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本 | 已深读，建议二次审计（reviewed_visual_and_code_sound） | Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audiovis 样本。它用简单平面求交组织远近层次，再在每层内部用 SDF 拼管道、齿轮、人物和机甲；声音侧用噪声和 echo 合成蒸汽机械感。适合… | [doc](../../../deep-generated/shaders/Xd2GW3-Industry_II_sound_.md) |
 | #763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本 | 已深读，建议二次审计（reviewed_visual_and_code_creepy_mountains_2d） | 一个很适合学习 2D 氛围剪影的样本。它不用真实体积光，而是多次缩放采样剪影场，把遮挡图案积累成逆光雾效；树、鸟和山脊都由小函数程序化生成。 | [doc](../../../deep-generated/shaders/Xlf3Rj-Creepy_Mountains.md) |
 | #851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader | 已深读，建议二次审计（reviewed_visual_and_code_stippled_ohanami_tree_buffer_paint_deep） | Ohanami Stipple 是一个“程序樱花树 + 点描绘画后处理”的多 pass shader。Buffer A 用 SDF/raymarch 生成树、地面和基础光照；Image pass 读取这张底图，再用随机圆点、亮度驱动半透明… | [doc](../../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
-| #543 Balatro Background Shaders / Balatro 风格的程序化旋涡背景 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 Balatro 风格的程序化旋涡背景。它先像素化屏幕坐标，再用半径相关角度扭曲和多次正弦域变形制造流动感，最后按变形后半径混合红蓝黑三色。 | [doc](../../../deep-generated/shaders/XXtBRr-Balatro_Background_Shaders.md) |
 | #987 Just snow / 纯程序多层视差降雪 shader | 已深读，建议二次审计（reviewed_visual_and_code_hash_parallax_snow_dof_deep） | 一个纯程序多层视差降雪 shader。它把屏幕切成许多随深度缩放的格子层，每层用 hash 在格子内放置随机雪片，再用层编号控制风向、下落速度、大小、亮度和虚焦程度。视觉上看似简单白点，技术上是一个完整的 2D parallax part… | [doc](../../../deep-generated/shaders/ldsGDn-Just_snow.md) |
 
 本章学习目标：学习如何用有限形状、线条、色板和后期构成明确风格。
@@ -70,7 +69,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 26，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 28，二次审计候选 26
 
 高频辅助技术：
 
@@ -1073,7 +1072,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 - 深读：[doc](../../../deep-generated/shaders/XXtBRr-Balatro_Background_Shaders.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：2 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、Value_Perlin_Simplex 噪声、可完整预览、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1097,7 +1096,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 
 **对照阅读**
 
-#947 Windows 95 / 纯 2D 程序图形 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#987 Just snow / 纯程序多层视差降雪 shader
+#947 Windows 95 / 纯 2D 程序图形 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#40 Coastal Landscape / 完全程序绘制的梵高风海岸景观 shader
 
 **边界与注意**
 
@@ -1110,7 +1109,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 - 深读：[doc](../../../deep-generated/shaders/4t2SRh-Umbrellar.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：2 / 教程，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、解析几何求交、曲线_线段距离、SDF_Raymarching、2D SDF 图形、抗锯齿、色调映射、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1134,7 +1133,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 
 **对照阅读**
 
-#499 Toon Cloud / 纯 2D 卡通云 shader、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#465 Painting with Code Demo / 纯 2D 程序绘画 demo
+#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#499 Toon Cloud / 纯 2D 卡通云 shader
 
 **边界与注意**
 

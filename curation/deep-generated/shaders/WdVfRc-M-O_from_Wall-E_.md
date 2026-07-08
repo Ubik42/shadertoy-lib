@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 
 - 代码经过 shrink，变量紧凑，可读性比原始工程式写法低。
 - 授权为 CC BY-NC-SA，复用时需要注意非商业和相同方式共享限制。
+
+## 二次复查记录
+
+这条应放进“SDF 角色小场景：形体分件、材质 id 与反射地面”章节。`map` 把场景分成走廊、墙灯和 M-O 机器人三层：环境由平面/墙面和沿 z 重复的灯条构成，机器人由圆角盒、球、圆柱刷头、taper arm、头部盒体和顶灯组合，命中信息携带材质 id 与局部 uv。
+
+动画不是骨骼系统，而是围绕 `trk(z)=sin(z*.2-time)` 的程序化同步。清洁轨迹影响机器人位置、头部摆动、地板污渍和手臂/刷头节奏；`sdArm` 与局部旋转完成机械臂摆动。这样角色、地面痕迹和运动路径来自同一个信号，画面会比单独平移动画更一致。
+
+渲染层的亮点是“小场景闭环”：`mat` 给白色机身、黑色部件、红灯、面部和地面分配材质，`flrN` 给地面脏迹/清洁线添加法线，墙灯距离累积到全局 glow，命中地面后再走一次反射 raymarch，把机器人弱反射到地板上。手册中应强调它是无贴图角色场景的完整拼装案例。
+
+## 后续复查重点
+
+- 标签建议：SDF character、robot model、material id、floor reflection、procedural track、CC BY-NC-SA。
+- 手册中建议拆出 `map -> material id -> mat/shading -> reflection march` 的角色场景管线。
+- 可提示代码经过 shrink，学习时优先看结构和函数职责，不要模仿变量命名。

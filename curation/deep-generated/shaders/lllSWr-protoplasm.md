@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 
 - 授权继承了 CC BY-NC-SA 噪声来源约束，复用要留意许可证。
 - 画面主要依赖纹理和透明累积，没有真实散射或光照。
+
+## 二次复查记录
+
+这条应放进“透明体积壳层：同心膜、噪声位移与前向 alpha 累积”章节。它的几何不是实体表面，而是一组薄壳：`abs(mod(length(t.xyz),1.)-.5)` 生成周期同心球壳，`length(t.xyz)-7.` 做外部裁剪，两者合并后只有壳层附近参与颜色累积。
+
+有机感来自强烈的空间扭曲。每步先用 `floor(p/vec4(8,8,1,1)+3.5)` 得到分块旋转参数，再对局部点做 xy/xz 旋转，最后用 `sfbm3` 的三路 fbm 位移大幅扰动坐标，强度随 `cos(T/16.)` 缓慢变化。规则球壳因此变成像细胞膜、黏液或原生质一样的层状结构。
+
+渲染方式是前向透明累积：当薄壳距离小于阈值时，用 `texture(iChannel0,t.xy).rrrr` 取颜色，并执行 `f += (1.-f)*.2*mix(bg,c,i*i)`。它适合讲“无需法线的半透明体积质感”，但要明确没有相位函数、真实吸收或散射模型。
+
+## 后续复查重点
+
+- 标签建议：transparent shell、protoplasm、fbm displacement、alpha accumulation、concentric layers、CC BY-NC-SA。
+- 手册中建议把同心壳公式与 `sfbm3` 空间位移分两步展示。
+- 前端可标注“依赖 iChannel0 纹理”，用于解释本地预览差异。

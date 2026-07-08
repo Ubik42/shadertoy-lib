@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:56:36.890Z",
+  "generated_at": "2026-07-08T04:59:47.789Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -47430,6 +47430,7 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "volumetric-clouds",
           "simulation-fluid",
           "interaction-game-ui",
           "visual-composition"
@@ -47775,7 +47776,8 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "lighting-materials",
-          "postprocessing"
+          "postprocessing",
+          "texture-media"
         ],
         "shadertoy_tags": [
           "distancefield"
@@ -48061,12 +48063,14 @@
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "noise|simplex|perlin|value noise|噪声"
+          "noise|simplex|perlin|value noise|噪声",
+          "topic:procedural-noise",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
           "lighting-materials",
           "interaction-game-ui",
           "texture-media"
@@ -48138,6 +48142,7 @@
           "procedural-noise",
           "volumetric-clouds",
           "lighting-materials",
+          "multi-pass-feedback",
           "visual-composition"
         ],
         "shadertoy_tags": [

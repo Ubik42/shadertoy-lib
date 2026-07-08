@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:56:37.592Z",
+  "generated_at": "2026-07-08T04:59:48.526Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -73189,6 +73189,7 @@
       "likes": 161,
       "topics": [
         "shader-fundamentals",
+        "volumetric-clouds",
         "simulation-fluid",
         "interaction-game-ui",
         "visual-composition"
@@ -73279,6 +73280,11 @@
             "reason": "文本强调应用/UI/复刻"
           },
           {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
             "chapter": "composition.style-illustration",
             "score": 8,
             "reason": "构图风格 topic"
@@ -73287,11 +73293,6 @@
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
           }
         ],
         "manual_reasons": [
@@ -73722,7 +73723,8 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
-        "postprocessing"
+        "postprocessing",
+        "texture-media"
       ],
       "primary_chapter": "composition.style-illustration",
       "primary_chapter_title": "风格化插画、海报、笔触与非真实感渲染",
@@ -74132,6 +74134,7 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "lighting-materials",
         "interaction-game-ui",
         "texture-media"
@@ -74185,6 +74188,21 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
@@ -74228,21 +74246,6 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
           }
         ],
         "manual_reasons": [
@@ -74267,6 +74270,7 @@
         "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
+        "multi-pass-feedback",
         "visual-composition"
       ],
       "primary_chapter": "natural.clouds-fog-volume",

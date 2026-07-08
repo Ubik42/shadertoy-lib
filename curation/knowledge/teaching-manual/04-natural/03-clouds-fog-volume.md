@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系数、臭氧吸收和双层积分计算视线上的天空颜色，代码注释直接解释 optical depth、phase function、scale height 和 li… | [doc](../../../deep-generated/shaders/wlBXWK-Atmospheric_scattering_explained.md) |
 | #707 Real time PBR Volumetric Clouds / 实时体积云学习案例 | 已深读，建议二次审计（reviewed_visual_and_code_volumetric_clouds） | 一个实时体积云学习案例。它把云层建成地球周围的球壳，在球壳内采 packed 3D noise 得到密度，再分别对视线散射、太阳可见性、体积光和大气散射做低步数积分，通过 Bayer dither 和 tone mapping 获得可实时… | [doc](../../../deep-generated/shaders/MstBWs-Real_time_PBR_Volumetric_Clouds.md) |
-| #551 Volume raycasting / 基础体积 raycasting 示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个基础体积 raycasting 示例。它用球形衰减叠加 fbm 作为密度场，沿视线积分吸收和发光，并用少量光线采样估计太阳方向透射。 | [doc](../../../deep-generated/shaders/lss3zr-Volume_raycasting.md) |
 | #658 Volumetric Raymarching Sample / 多点光体积 raymarch 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_volumetric_raymarch） | 多点光体积 raymarch 教学 shader。它用 SDF 球体和平滑并集定义烟雾体积，用 fbm 扰动密度边界，在 opaque scene 深度前方做 Beer-Lambert 积分，并为每个采样点朝彩色点光二次 marching… | [doc](../../../deep-generated/shaders/tsScDG-Volumetric_Raymarching_Sample.md) |
 | #812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区 | 已深读，建议二次审计（reviewed_visual_and_code_textureless_overcast_clouds） | 一个 textureless overcast volumetric cloud shader。它用内置 simplex/fbm 噪声生成大面积云层密度，在单 pass 中沿视线做 50 步 Beer-Lambert 积分，再和解析天空色… | [doc](../../../deep-generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md) |
 | #583 Horizon Clouds / 地平线体积云 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个地平线体积云 raymarch shader。它把云层放在大气球面附近，用 fbm 噪声和 coverage 得到密度，沿视线固定步长累积 Beer-Lambert 透射、alpha 和假光照，再与蓝天太阳背景混合。 | [doc](../../../deep-generated/shaders/XtBXDw-Horizon_Clouds.md) |
+| #1000 Nox / 单 pass 短代码月夜云雾 shader | 已深读，建议二次审计（reviewed_visual_and_code_nox_cloud_tunnel） | Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作为基础空间，通过多尺度 sine 扰动和 1./s 密度累积形成隧道状云层，再用中心长度制造月亮/中心光晕。适合作为“短代码体积云”“月夜雾场”“压缩表达式教学”… | [doc](../../../deep-generated/shaders/WfKGRD-Nox.md) |
 
 本章学习目标：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 35，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 36，二次审计候选 49
 
 高频辅助技术：
 
@@ -355,7 +355,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 
 **对照阅读**
 
-#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#3 Clouds / 基于 fbm 密度场的体积云 raymarcher
+#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#551 Volume raycasting / 基础体积 raycasting 示例
 
 **边界与注意**
 
@@ -634,7 +634,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 深读：[doc](../../../deep-generated/shaders/lss3zr-Volume_raycasting.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：2 / 教程，优先级 95
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -658,7 +658,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 
 **对照阅读**
 
-#468 Cloud raymarching / 教学型体积云 marcher、#583 Horizon Clouds / 地平线体积云 raymarch shader、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区、#495 Above the clouds / 经典体积云海 shader
+#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区、#468 Cloud raymarching / 教学型体积云 marcher、#583 Horizon Clouds / 地平线体积云 raymarch shader、#495 Above the clouds / 经典体积云海 shader
 
 **边界与注意**
 
@@ -923,7 +923,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 
 **对照阅读**
 
-#583 Horizon Clouds / 地平线体积云 raymarch shader、#445 Photoreal Clouds / 用随机路径追踪思路渲染云体多次散射的 shader、#495 Above the clouds / 经典体积云海 shader、#468 Cloud raymarching / 教学型体积云 marcher
+#583 Horizon Clouds / 地平线体积云 raymarch shader、#551 Volume raycasting / 基础体积 raycasting 示例、#445 Photoreal Clouds / 用随机路径追踪思路渲染云体多次散射的 shader、#495 Above the clouds / 经典体积云海 shader
 
 **边界与注意**
 

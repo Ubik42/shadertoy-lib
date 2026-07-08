@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 
 - 没有抗锯齿和 tonemapping，高亮区域可能随分辨率产生过曝或锯齿。
 - 效果是纯 2D 数学图案，没有真实波动或透视。
+
+## 二次复查记录
+
+这条应放进“极简 2D 信号图案：网格背景、正弦位移与反距离发光”章节。背景部分用 `mod + step` 生成红蓝棋盘/网格，`mix(uv.x*COLOR1, uv.y*COLOR2, c1*c2)` 让格子同时带坐标渐变，而不是单纯平铺色块。
+
+波带部分只有一个核心技巧：把 uv 映射到中心空间后，循环 10 次累加不同相位的 `sin(uv.x+i/7.+iTime)` 到 `uv.y`，再用 `abs(1/(150*uv.y))` 把“离 y=0 越近越亮”转成发光线。每层用粉紫色比例叠加，单条线被多次相位扰动拉成较厚光带。
+
+教学上它很适合作为短代码发光线的例子。要同时指出它没有 `fwidth`、没有 tonemap，高亮依赖 `1/abs(distance)`，所以容易过曝或分辨率敏感；但作为理解反距离亮线、正弦扰动和背景网格的最小样例很清楚。
+
+## 后续复查重点
+
+- 标签建议：2D waves、mod grid、sine displacement、inverse-distance glow、minimal shader、no AA。
+- 手册中建议展示 `uv.y` 被多次正弦偏移前后的曲线。
+- 可和 Plasma Waves 对比：本条极简直接，Plasma Waves 有更完整的 fade/线束层次。

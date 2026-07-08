@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 
 - `IS_ROTATE` 默认 false，全局旋转项只作为配置保留。
 - 效果复刻的是背景视觉，不包含 Balatro 的游戏逻辑或交互。
+
+## 二次复查记录
+
+这条应放进“游戏/UI 背景：品牌色块、像素化采样与域变形”章节。它的核心不是流体模拟，而是一个高度可控的 2D 背景生成器：`PIXEL_FILTER` 先把屏幕坐标量化，保证后续扭曲仍带统一颗粒感；`COLOUR_1/2/3`、`CONTRAST`、`BRIGHTNESS`、`SPIN_AMOUNT` 等宏把视觉风格集中成主题参数。
+
+`effect` 的空间链路很清楚：屏幕坐标中心化后，根据 `uv_len` 和 `atan` 进行半径相关旋转，随后把 uv 放大到局部空间，在 5 次循环中用 `sin(max(uv.x,uv.y))` 和 cos/sin 组合做域变形。颜色阶段只看变形后的 `length(uv)`，用三段权重混合红、蓝、深色，再加局部 light。
+
+教学上它适合说明 UI 背景的实用原则：先做坐标采样风格，再做可循环的域变形，最后用少量品牌色稳定落色。手册中应把它和物理流体、噪声云分开，它的价值是“廉价、可主题化、可复刻品牌动效”。
+
+## 后续复查重点
+
+- 标签建议：game background、Balatro style、pixel filter、domain warp、brand palette、radial color bands。
+- 手册中建议画出 `pixelize -> radial twist -> 5x warp -> length palette` 的流程。
+- 前端可标注“视觉复刻/非游戏逻辑”，避免和实际 Balatro 规则混淆。

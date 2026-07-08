@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 
 - 只是正交 2D 插画，没有真实伞面厚度、阴影或材质。
 - 条纹动画是装饰性位移，不模拟布料或雨水。
+
+## 二次复查记录
+
+这条应放进“2D SDF 插画：图层、布尔形状与 fwidth 描边”章节。它是很清楚的扁平插画案例：用椭圆相交形成伞盖，用线段、圆环差集和小圆端点构造手柄，再按图层 alpha 从后到前混合，完全不依赖纹理。
+
+条纹层的做法适合教学。`sinuv` 对 y 坐标加入随 x 变化的正弦扰动，让条纹不像机械椭圆；循环 10 次用两个椭圆做差得到环状带，再与伞面范围相交。`mod(iTime+0.3*i,3.0)` 让每条带错相移动，形成轻微波纹动画。
+
+`render(d,color,stroke)` 负责把 signed distance 转成抗锯齿颜色，`fwidth(d)` 同时服务边缘和描边宽度。手册中可把它作为“2D SDF 图层系统”的入门案例：先组合形状，再做描边，最后做背景渐变和 gamma。
+
+## 后续复查重点
+
+- 标签建议：2D SDF illustration、umbrella、ellipse boolean、fwidth stroke、animated stripes、layer compositing。
+- 手册中建议列出伞面、条纹、伞柄三套 SDF 构造。
+- 可和文字/logo SDF 对比：本条强调插画图层，TextCandy 强调时间轴和材质。

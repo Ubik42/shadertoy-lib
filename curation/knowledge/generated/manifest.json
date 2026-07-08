@@ -427,7 +427,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 553
+        "count": 554
       },
       {
         "id": "fractal-folding",
@@ -437,7 +437,7 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 420
+        "count": 421
       },
       {
         "id": "water-terrain-nature",
@@ -462,7 +462,7 @@
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 343
+        "count": 344
       },
       {
         "id": "simulation-fluid",
@@ -492,7 +492,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 779
+        "count": 780
       },
       {
         "id": "optimization-code-golf",

@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code
 
 - 物理是艺术近似，事件视界、红移和光线路径不精确。
 - 背景星云依赖输入纹理；没有纹理时只剩噪声星点和盘面。
+
+## 二次复查记录
+
+这条应放进“宇宙视觉近似：弯曲射线、吸积盘层采样与背景透镜”章节。它没有求解广义相对论测地线，而是在主循环里持续计算 `invDistSqr` 和 `bendForce`，把射线方向朝黑洞中心拉弯。这个近似足够产生吸积盘上翻、背景扭曲和中心吞没感。
+
+吸积盘由 `raymarchDisk` 独立处理。射线接近 y=0 平面时，函数沿盘面分 12 层采样，使用角度、半径和 value noise 生成盘纹理；`distMult` 限制内外半径，`parallel` 到 `redShift` 的映射用来近似盘旋转方向带来的亮度/偏色不对称。沿途的 glow 则由 `invDistSqr^2` 提供黑洞附近高亮环。
+
+教学上要把它写成“艺术黑洞的组件化近似”：背景星点/星云、弯曲 ray、穿盘采样、吞没阈值、glow 和 AA。它适合学习如何用少量物理启发制造黑洞观感，不适合当成物理正确的天体渲染参考。
+
+## 后续复查重点
+
+- 标签建议：black hole、ray bending、accretion disk、redshift approximation、space background、artistic physics。
+- 手册中建议标明“近似透镜”与“真实 GR 渲染”的边界。
+- 可补一张伪代码：每步推进、弯曲、检查事件视界、检查盘面、逃逸背景。

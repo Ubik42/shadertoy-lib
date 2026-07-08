@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 
 - 作者明确称为 fake glints，不是物理正确的 glint 渲染。
 - 授权为 CC BY-NC-SA，商业复用需另行处理。
+
+## 二次复查记录
+
+这条应放进“高光近似：噪声各向异性、屏幕导数与 fake glints”章节。形体只是 `length16(p)-.5` 的 superquadric/圆角体与拉伸球体混合，真正的教学重点在 `shade`：它用噪声生成切向方向，再用 half vector 与切向方向的关系伪造微表面闪点。
+
+第一层 glints 从 `noise(coord*pw)` 得到 `aniso`，投影到切平面后计算 `ah=abs(dot(h,aniso))` 和 `nh=abs(dot(normal,h))`，通过高次幂形成集中亮点。第二层换一套坐标和更高指数 `pow(1.-ah2*anisotropy,150.)`，生成更细的外层火花。`fwidth(pos)` 参与噪声坐标偏移，让闪点和像素覆盖/视角变化绑定。
+
+如果没有 `NO_REFLECTIONS`，材质还会采样 `iChannel1` 环境反射，并用 Fresnel 与基础光混合。手册中应明确它不是物理 glints，也不求解真实法线分布，而是用两层各向异性噪声高光在视觉上模拟闪烁珠光。
+
+## 后续复查重点
+
+- 标签建议：fake glints、anisotropic highlight、noise tangent、fwidth、environment reflection、CC BY-NC-SA。
+- 手册中建议把 inner glints 和 outer glints 两层公式分开说明。
+- 可与真实 microfacet/glint 渲染比较，强调成本和正确性的取舍。

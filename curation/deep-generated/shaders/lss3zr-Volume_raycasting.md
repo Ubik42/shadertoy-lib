@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code
 
 - 没有边界盒求交，所有 ray 都从相机开始固定步长扫到 `zMax`。
 - 散射模型很简化，没有相位函数、多重散射或真实曝光控制。
+
+## 二次复查记录
+
+这条应放进“体积渲染基础：固定步长、透射率与单次光线采样”章节。它是非常干净的教学样例：`scene(p)=.1-length(p)*.05+fbm(p*.3)` 用球形衰减加低频 fbm 构造密度，密度大于 0 的位置才参与吸收和散射。
+
+主积分固定 64 步，步长为 `zMax/nbSample`。每步计算 `tmp=density/nbSample`，用 `T *= 1 - tmp*absorption` 更新视线透射率，并在 `T <= .01` 时提前退出。对有密度的点，再沿 `sun_direction` 做 6 步 light march 得到 `Tl`，最后累加白色环境体积项和暖色太阳散射项。
+
+教学上它适合作为体积 raycasting 的第一课，因为变量少、链路完整、没有边界盒和复杂相位函数干扰。局限也要写清楚：它不做精确体积边界、不做多重散射，也没有能量守恒曝光，只是让学习者先理解 `density -> transmittance -> light transmittance -> color accumulation`。
+
+## 后续复查重点
+
+- 标签建议：volume raycasting、fixed step、transmittance、light march、fbm density、early exit。
+- 手册中建议把 `T` 和 `Tl` 两条透射率分别画出来。
+- 可作为体积云/烟雾复杂案例之前的基础章节入口。
