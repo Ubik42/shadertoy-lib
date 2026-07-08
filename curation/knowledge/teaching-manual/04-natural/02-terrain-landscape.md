@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
 - 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
-- 整理质量：初次深读 34，二次复查 25，二次审计候选 31
+- 整理质量：初次深读 34，二次复查 26，二次审计候选 32
 
 高频辅助技术：
 
@@ -1371,7 +1371,7 @@ Buffer A 是主渲染，Image 只是把 Buffer A 输出到屏幕。terrain 用�
 - 深读：[doc](../../../deep-generated/shaders/MsX3RH-The_Cave.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_triplanar_cave_raymarch_texture_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_triplanar_cave_raymarch_texture_deep）
 - 技术标签：纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、纹理采样、法线_阴影_AO、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
@@ -1395,7 +1395,7 @@ Buffer A 是主渲染，Image 只是把 Buffer A 输出到屏幕。terrain 用�
 
 **对照阅读**
 
-#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景、#476 Underground Passageway / 路径同步的地下通道 raymarch 场景、#516 Desert Sand / 程序化沙漠地形 shader
+#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景、#516 Desert Sand / 程序化沙漠地形 shader、#476 Underground Passageway / 路径同步的地下通道 raymarch 场景
 
 **边界与注意**
 

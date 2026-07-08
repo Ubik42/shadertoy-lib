@@ -437,7 +437,7 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 424
+        "count": 425
       },
       {
         "id": "water-terrain-nature",
@@ -502,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 695
+        "count": 696
       }
     ],
     "pass_types": [

@@ -76,3 +76,11 @@ saturate((abs(df + outlineThick) - outlineThick) / scale)
 - `dFdy(uv).y` 假设局部尺度较规整，复杂非均匀变换下可能需要更稳健的 `fwidth`。
 - 这是 2D 屏幕图形工具，不是 3D SDF raymarching 场景。
 - 许可为 CC0，是当前知识库里比较适合作为可复用代码范例的条目。
+
+## 二次复查记录
+
+这条应放在“2D SDF 工具库”章节，优先级很高，因为它是 CC0 且工程价值直接。`LineDistField` 先把任意端点线段投影到局部坐标，用沿线距离 `dpx` 和垂直距离 `dpy` 统一表达线段、矩形、圆端胶囊和圆角矩形。这个局部坐标化是所有后续包装函数的基础。
+
+虚线、描边和像素单位都是同一个 SDF 的变体。dash 不是循环画很多小段，而是把 `dpx/dashScale+iTime` 送进周期函数后与原距离场相交；outline 是对距离场做带状选择；`FillLinePix`/`DrawOutlinePix` 用 `dFdy` 把像素线宽换算到 UV 空间。端点调试点和网格背景则让测试板能暴露对齐问题。
+
+教学手册里应把它和纯视觉 shader 区分开：这是一套可进入前端 overlay、debug view、HUD、标尺、流程图线段的基础组件。实际集成时建议把 `dFdy` 升级成更稳健的 `fwidth` 选项，并保留 CC0 来源说明。

@@ -41,7 +41,7 @@
 | #227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 2D 卡通笑脸绘制教程 shader。它把头、眼睛、眉毛、嘴和腮红拆成独立函数，用局部坐标、smoothstep mask、渐变和镜像组合出干净的表情图标，并保留鼠标驱动的简单互动。 | [doc](../../../deep-generated/shaders/lsXcWn-Smiley_Tutorial.md) |
 | #844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader | 已深读，可直接学习（reviewed_visual_and_code_fourier_interpolation_mit） | 一个很适合作教学的 DFT 曲线插值 shader。它把离散点路径拆成 Fourier 系数，再在片元里重建连续曲线，显示“有限点集如何变成平滑周期曲线”。 | [doc](../../../deep-generated/shaders/4lGSDw-Fourier_-_interpolation.md) |
 | #173 Hexagons - distance / 二维六边形距离函数演示 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个二维六边形距离函数演示。它把屏幕坐标映射到斜六边形网格，一次返回 cell id、边界距离和中心距离，再用这些距离画出蜂窝边、同心纹和噪声驱动的红色区域。 | [doc](../../../deep-generated/shaders/Xd2GR3-Hexagons_-_distance.md) |
-| #730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例 | 已深读，可直接学习（reviewed_visual_and_code_glorious_line_sdf_cc0_deep） | 一个面向实用绘制的 2D SDF 线段库示例。它用 LineDistField 将任意端点线段转换到局部坐标，统一处理线宽、长度、圆角端点和虚线切分，再通过导数 dFdy 把距离场转成抗锯齿覆盖率。包装函数分别提供像素单位线、UV 单位线… | [doc](../../../deep-generated/shaders/4tc3DX-Glorious_Line_Algorithm.md) |
+| #730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例 | 已深读，已有二次复查记录（reviewed_visual_and_code_glorious_line_sdf_cc0_deep） | 一个面向实用绘制的 2D SDF 线段库示例。它用 LineDistField 将任意端点线段转换到局部坐标，统一处理线宽、长度、圆角端点和虚线切分，再通过导数 dFdy 把距离场转成抗锯齿覆盖率。包装函数分别提供像素单位线、UV 单位线… | [doc](../../../deep-generated/shaders/4tc3DX-Glorious_Line_Algorithm.md) |
 | #790 Smoothsteps / smoothstep 家族函数的可视化教材 shader | 已深读，可直接学习（reviewed_visual_and_code_smoothstep_family_mit_deep） | 一个 smoothstep 家族函数的可视化教材 shader。它实现九种过渡函数，并为每种函数显示 smoothstep 曲线、inverse smoothstep、一阶导数和二阶导数。左侧面板展示值域映射和反函数，右侧面板展示速度和曲… | [doc](../../../deep-generated/shaders/st2BRd-Smoothsteps.md) |
 
 ### 横向比较顺序
@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_smoothstep_integral_motion_deep） | 一个用蝴蝶振翅演示 smoothstep 积分的动画教学 shader。左侧把 smoothstep 直接乘以时间作为位置，右侧先把 smoothstep 视为速度曲线并积分成位置曲线。对比说明：想从静止平滑进入匀速运动，必须积分速度，而… | [doc](../../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) |
 | #813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目 | 已深读，建议二次审计（reviewed_visual_and_code_sigmoids_sines_2d） | 一个纯数学 2D procedural 条目。它的重点是用 sigmoid 限幅、sine 相位组、手写递归式变量依赖和多采样时间偏移，制造类似反馈/液体的迷幻结构，而不需要真正的 buffer feedback。 | [doc](../../../deep-generated/shaders/ltfXzj-_SIG15_sigmoids_n_sines.md) |
-| #736 Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader | 已深读，建议二次审计（reviewed_visual_and_code_parallax_snow_particles_deep） | 一个无状态的 2D 多层降雪 shader。它用多组 cell grid 和 hash 在不同尺度上生成雪点，每个 cell 随时间整体下落并带有横向摆动；只有少量随机 cell 被激活成雪粒，雪粒亮度由到随机中心的距离衰减得到。多层不同… | [doc](../../../deep-generated/shaders/Mdt3Df-Snow_as_shown_in_sweden_.md) |
 | #959 Light Circles / 19 行极简日食 halo shader | 已深读，建议二次审计（reviewed_visual_and_code_minimal_eclipse_halo_deep） | Light Circles 是一个 19 行极简日食 halo shader。它用 distance(normalize(uv), uv) 得到像素到单位圆边缘的距离，再用倒数函数把圆边变成强光环；圆盘内部通过第二个带鼠标偏移的倒数距离项… | [doc](../../../deep-generated/shaders/MlyGzW-Light_Circles.md) |
 
 本章学习目标：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
@@ -69,7 +68,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 44，二次审计候选 16
+- 整理质量：初次深读 58，二次复查 46，二次审计候选 16
 
 高频辅助技术：
 
@@ -449,7 +448,7 @@
 - 深读：[doc](../../../deep-generated/shaders/4tc3DX-Glorious_Line_Algorithm.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_glorious_line_sdf_cc0_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_glorious_line_sdf_cc0_deep）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、2D SDF 图形、纹理采样、抗锯齿、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2340,7 +2339,7 @@ atan + 1/r 是 tunnel/极坐标变形的基本公式。；高阶 Lp norm 可以�
 - 深读：[doc](../../../deep-generated/shaders/Mdt3Df-Snow_as_shown_in_sweden_.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 83
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_parallax_snow_particles_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_parallax_snow_particles_deep）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、云、雾、烟与体积积分、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

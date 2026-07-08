@@ -55,6 +55,14 @@ Pass 结构如下：
 - 前端主题可补充 `terrain-derivative`, `coastline`, `sea-heightfield`, `cc-by-nc-sa`。
 - 后续可截一张 `dh` 调试图，解释海面和岩石过渡。
 
+## 二次复查记录
+
+这条适合放在“地形高度场与水面高度场合成”的节点。`map` 同时计算岩石地形 `d1` 和海面 `d2`，返回 `min(d1,d2)` 让一次 march 同时命中海岸和水体；全局 `dh=d2-d1` 则保留两个场的相对关系，后续 shading 用它判断岩石边缘、水面、浪边和反射强度。这个 `dh` 是教学重点：距离场合并后仍要保存“是谁压过谁”的信息。
+
+地形部分 `terrainIq` 借鉴 Elevated terrain，但用 `noised` 同步返回噪声值和导数，fbm 累积时用 `1+dot(d,d)` 抑制过陡的高频细节。海面是另一个 sine/noise 高度函数，不追求完整海洋；天空 `sky` 用 `fbmabs` 生成颜色变化，再被水面法线反射采样。整条管线非常 compact，适合学习海岸线原型。
+
+它的边界是经验阈值明显：`dh<0.02` 一类判断对近景边界和尺度敏感，水也没有折射、泡沫厚度或真实波浪动力。授权为 CC BY-NC-SA 3.0。手册中应把它作为“地形/水面同场求交”的结构案例，而不是完整自然水体渲染。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4l23Rh-Elevated_coast.md`

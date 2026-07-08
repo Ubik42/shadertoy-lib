@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 27，二次审计候选 34
+- 整理质量：初次深读 39，二次复查 28，二次审计候选 34
 
 高频辅助技术：
 
@@ -790,7 +790,7 @@ Submerge 是一个水下氛围 shader，包含视觉多 buffer 和 Sound pass。
 - 深读：[doc](../../../deep-generated/shaders/4l23Rh-Elevated_coast.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_elevated_coast_cc_by_nc_sa）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_elevated_coast_cc_by_nc_sa）
 - 技术标签：地形、山谷、沙漠与自然场景、高度场追踪：海面、地形与单值表面、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、SDF_Raymarching、Cubemap、纹理采样、fBM_多层噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

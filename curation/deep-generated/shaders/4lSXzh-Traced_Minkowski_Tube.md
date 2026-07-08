@@ -55,6 +55,14 @@ Pass 结构如下：
 - 可补一张 `rd -> sDist -> sp -> uv/function` 的解析流程图。
 - 检索标签里应突出“无 raymarch / analytic tunnel intersection”。
 
+## 二次复查记录
+
+这条是“不要一看到 tunnel 就 raymarch”的反例教学。相机在管道中心附近且沿 z 方向看时，圆柱 tunnel 的交点可以直接从 `rd.xy` 推出；这里进一步把圆形截面换成 Minkowski 距离，`power=6` 和 `scale` 让截面变成圆角方形。`sDist=1/pow(dot(pow(abs(rd.xy)*scale,power)),1/power)` 就是从视线到内壁交点的解析距离。
+
+得到交点 `sp` 后，shader 才在表面上做内容：`Voronesque(sp*2.5)` 提供颜色、bump gradient 和伪反射，Minkowski surface derivative 给基础法线，再叠加 `Voronesque` 梯度形成内壁凹凸。它继承 oldschool tunnel demo 的效率，又比纯 2D tunnel 多了 3D 法线和点光照。
+
+教学手册里应把它放在解析求交章节：规则 tube、球、平面等能解析求交的形体，不必总用通用 SDF march。局限是相机假设很强，不能自由离开中心，也不适合复杂分岔隧道。它的价值是让学习者理解“求交策略要匹配几何约束”。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4lSXzh-Traced_Minkowski_Tube.md`

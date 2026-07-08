@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab … | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | #832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程 | 已深读，建议二次审计（reviewed_visual_and_code_crt_multipass_tutorial） | 一个结构清楚的 CRT 后处理教程。它把“源图”“屏幕模拟”“bloom”拆成三个 pass，适合学习 CRT 效果的组成部分，也适合作为 GameMaker/2D 游戏画面后处理的参考。 | [doc](../../../deep-generated/shaders/DtscRf-GM_Shaders_CRT.md) |
-| #729 Blurry Spheres / 紧凑的单 pass 景深示例 | 已深读，建议二次审计（reviewed_visual_and_code_blurry_spheres_cone_dof） | 一个紧凑的单 pass 景深示例。它没有先渲染深度再做后处理，而是在 marching 过程中把像素射线扩展成 cone，根据焦距改变命中半径和 alpha，从而直接得到失焦球阵。 | [doc](../../../deep-generated/shaders/4scBW8-Blurry_Spheres.md) |
 | #933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理 | 已深读，建议二次审计（reviewed_visual_and_code_multipass_octagon_bokeh_blur_deep） | 一个四 buffer 的八边形 bokeh blur 后处理。它把复杂 aperture 分解为两组可分离线性 blur：水平/垂直一组，对角/反对角一组；每组先阈值强化亮部，再做 16 sample 线性采样；最终 Image pass… | [doc](../../../deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
 | #899 Pixel Art Aesthetics / 把 3D 解析几何转译成手绘像素艺术的多 pass shader | 已深读，建议二次审计（reviewed_visual_and_code_3d_to_pixel_art_crt_deep） | Pixel Art Aesthetics 是一个把 3D 解析几何转译成手绘像素艺术的多 pass shader。Buffer A 只负责求交并输出材质、亮度、抖动和高光数据；Buffer B 根据邻域和调色板规则生成像素描边、离散明暗和… | [doc](../../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md) |
 | #995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例 | 已深读，建议二次审计（reviewed_visual_and_code_bufferless_dither_godrays_deep） | 一个单 pass、无 buffer 的屏幕空间 god rays 示例。它用 BA(uv) 程序生成光源和遮挡 mask，然后在 main pass 中沿当前像素到光源的位置做多次径向采样、衰减累加，并用 Bayer dither 打散采… | [doc](../../../deep-generated/shaders/ltsyWl-Simpler_dither_godrays.md) |
+| #801 Light rays / 非常干净的 2D light rays 函数样本 | 已深读，建议二次审计（reviewed_visual_and_code_light_rays_2d） | 一个非常干净的 2D light rays 函数样本。它适合用作后处理层或背景层：给定光源位置、主方向、seed 和速度，就能产生可动画的斜向光束。 | [doc](../../../deep-generated/shaders/lljGDt-Light_rays.md) |
 
 本章学习目标：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 36，二次审计候选 31
+- 整理质量：初次深读 47，二次复查 37，二次审计候选 31
 
 高频辅助技术：
 
@@ -488,7 +488,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#724 Unstable Universe / 多 pass 后处理链条示例、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#724 Unstable Universe / 多 pass 后处理链条示例、#729 Blurry Spheres / 紧凑的单 pass 景深示例
 
 **边界与注意**
 
@@ -844,7 +844,7 @@ Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构
 - 深读：[doc](../../../deep-generated/shaders/4scBW8-Blurry_Spheres.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_blurry_spheres_cone_dof）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_blurry_spheres_cone_dof）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、可完整预览、依赖键盘_鼠标交互、反馈 Buffer
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1020,7 +1020,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 
 **对照阅读**
 
-#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#410 Bokeh Paralax / 程序化 2D bokeh 背景、#729 Blurry Spheres / 紧凑的单 pass 景深示例
+#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#729 Blurry Spheres / 紧凑的单 pass 景深示例、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#410 Bokeh Paralax / 程序化 2D bokeh 背景
 
 **边界与注意**
 

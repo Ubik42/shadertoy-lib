@@ -88,3 +88,11 @@ nmz = nmap(tuv.xy, iChannel2, nms) + nmap(-tuv.xy, iChannel2, nms);
 - `Dist2D` 不是严格 SDF，所以 march 参数和 threshold 比较经验化。
 - 纹理和 normal map 决定了大量视觉质量，替换素材会显著改变效果。
 - 源码未看到明确许可声明，复用纹理和代码都需要单独审查。
+
+## 二次复查记录
+
+这条应放在“程序几何如何材质化”的核心章节。它的洞穴骨架不是标准 SDF，而是 `Dist2D` 把十条随 z 摆动的 tunnel field 相加，固定步进检测是否进入阈值，再用 6 次二分回退细化命中点。这个结构适合非严格距离场：不要求每一步都是安全步长，只要求能找到稳定边界。
+
+真正让画面像岩洞的是材质层。几何法线由 `Dist2D` 有限差分得到，只负责大形；`tpn` 根据法线分量生成 triplanar 权重；`nmap` 从三张纹理亮度差估 normal map，并对正负坐标双采样来缓解投影接缝。最终 diffuse texture 和 normal map 都按三平面混合，岩壁细节大部分来自这里。
+
+教学时可以和 `Another Cloudy Tunnel 2`、`Traced Minkowski Tube` 对照：一个是 texture-driven 硬洞壁，一个是体积云雾通道，一个是解析规则管道。它适合讲“无 UV raymarch 表面如何贴纹理和法线”，而不是讲严格 SDF 建模。复用时必须检查三张纹理授权与替换后的材质尺度。

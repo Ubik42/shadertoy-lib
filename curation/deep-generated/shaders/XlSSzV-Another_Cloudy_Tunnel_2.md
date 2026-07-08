@@ -55,6 +55,14 @@ Pass 结构如下：
 - 前端主题补充 `volume-like-march`, `noise-texture`, `mouse-precision`, `cc-by-nc-sa`。
 - 后续可抽检鼠标 y 轴对画面密度和性能的影响。
 
+## 二次复查记录
+
+这条属于“体积感通道”而不是硬表面 tunnel。`pn` 用 2D 噪声纹理模拟 3D noise，`fpn` 叠加多层噪声；`cosPath`、`sinPath` 和 `getCylinder` 则让多个圆柱/通道中心随 z 摆动。`map` 把路径圆柱距离和噪声密度混在一起，得到不稳定、雾化的边界。
+
+主循环不是标准表面命中后 shading，而是在最多 200 步里根据 `s = map(p)` 和精度参数 `var` 逐步推进并累积颜色。鼠标 y 可以改变 `var`，相当于调云层 precision/步长。视觉上因此更像穿过一团蓝白云雾，而不是看见清楚墙面。
+
+它适合和 `The Cave` 对照：`The Cave` 是几何边界 + triplanar 岩壁材质，这条是噪声密度 + 体积感累积。授权为 CC BY-NC-SA 3.0，复用要遵守限制。教学里要强调它不是物理散射，而是经验 density march，适合快速云洞、能量通道和雾化隧道。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/XlSSzV-Another_Cloudy_Tunnel_2.md`

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:46:40.425Z",
+  "generated_at": "2026-07-08T05:51:01.424Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -64252,15 +64252,17 @@
           "texture (|textureLod|纹理采样|贴图",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
+          "topic:volumetric-clouds",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
+          "volumetric-clouds",
           "lighting-materials",
           "patterns-geometry",
           "texture-media"
@@ -64425,7 +64427,8 @@
           "postprocessing",
           "multi-pass-feedback",
           "patterns-geometry",
-          "interaction-game-ui"
+          "interaction-game-ui",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "3d",

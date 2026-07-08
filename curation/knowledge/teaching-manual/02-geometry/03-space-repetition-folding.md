@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 74，二次审计候选 48
+- 整理质量：初次深读 92，二次复查 75，二次审计候选 48
 
 高频辅助技术：
 
@@ -1855,7 +1855,7 @@ Mandelbrot 内部可以先做 cardioid/bulb 快速测试，避免内部像素跑
 - 深读：[doc](../../../deep-generated/shaders/4t3BW4-Quadtree_Truchet.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_quadtree_truchet_multiscale_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_quadtree_truchet_multiscale_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、鼠标、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

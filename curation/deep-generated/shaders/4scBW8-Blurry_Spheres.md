@@ -55,6 +55,14 @@ Pass 结构如下：
 - 和 `Unstable Universe` 的后处理 DOF 对比：单 pass cone tracing vs depth buffer blur。
 - 在前端索引里加入 `cone tracing`, `depth of field`, `hex grid spheres`。
 
+## 二次复查记录
+
+这条应放进“景深实现路径对比”章节。它不是先渲染深度再后处理模糊，而是在 marching 中把像素射线当作 cone。`de(p, dir, r, out color)` 不只返回最近球距离，还根据当前 cone 半径 `r` 用 `smoothstep(r, -r, dist)` 把命中转成半透明覆盖，因此离焦物体会自然变成更大的软覆盖区域。
+
+场景生成也很经济：`hexCenter` 把 xy 放进六边形网格，`getSphereCenter` 给每个格子一个随时间轻微起伏的球，只检查当前 cell 附近 7 个候选球。`LIGHT_FREQ` 控制蓝色移动光源在网格里跳动，焦距则由鼠标 y 控制。这个组合使它非常适合课堂演示：同一个球阵，移动焦平面后可以看到近景、焦平面和远景如何变化。
+
+教学手册里应把它和 `Unstable Universe` 的 depth-buffer DOF 对照：前者是单 pass cone tracing，遮挡近似与 shading 耦合更强；后者是多 pass 后处理，结构更通用但有 depth bleeding 风险。它适合讲景深思想，不适合作为真实镜头 bokeh 或复杂遮挡的精确模型。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4scBW8-Blurry_Spheres.md`
