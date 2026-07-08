@@ -52,12 +52,6 @@
 - 云、雾、烟与体积积分：5 个。先读 #177 Misty Lake / 湖面晨雾风景 shader、#337 Lonely Waters / 轻量程序海洋 shader、#775 Underwater Sun Rays / 水下仰视场景 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Hash、随机、噪声与 fBM：4 个。先读 #56 Tileable Water Caustic / 极简可平铺水下焦散 shader、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...、#715 Foamy water / 低成本 2D 水面泡沫纹理，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #981 Storm in a teacup / 单 pass 微缩 SDF 场景 | 已深读，建议二次审计（reviewed_visual_and_code_teacup_sdf_cloud_sea_micro_scene_deep） | Storm in a teacup 是一个单 pass 微缩 SDF 场景：茶杯/碟子、杯中程序海面、小飞机、体积云和闪电 glow 都在同一个 map 中组织。它的亮点不是某一个公式，而是场景工程取舍：硬物体直接 raymarch，云命… | [doc](../../../deep-generated/shaders/tsVcWt-Storm_in_a_teacup.md) |
-
 本章学习目标：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
 ## 本章技术分布
@@ -66,7 +60,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 38，二次审计候选 34
+- 整理质量：初次深读 39，二次复查 39，二次审计候选 34
 
 高频辅助技术：
 
@@ -1467,7 +1461,7 @@ hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，
 - 深读：[doc](../../../deep-generated/shaders/tsVcWt-Storm_in_a_teacup.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_teacup_sdf_cloud_sea_micro_scene_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_teacup_sdf_cloud_sea_micro_scene_deep）
 - 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、体素_网格遍历、麦克风_摄像头、Bloom_Glow
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

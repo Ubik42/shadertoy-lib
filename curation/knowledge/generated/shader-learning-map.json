@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T08:32:51.894Z",
+  "generated_at": "2026-07-08T08:38:37.408Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -107095,10 +107095,13 @@
       "topics": [
         "raymarching-sdf",
         "procedural-noise",
+        "fractal-folding",
         "volumetric-clouds",
         "lighting-materials",
         "space-energy",
-        "interaction-game-ui"
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
@@ -117088,6 +117091,7 @@
         "shader-fundamentals",
         "procedural-noise",
         "volumetric-clouds",
+        "lighting-materials",
         "simulation-fluid",
         "patterns-geometry",
         "texture-media"
@@ -134121,6 +134125,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
+        "interaction-game-ui",
         "texture-media"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",
@@ -134217,14 +134222,14 @@
             "reason": "光照材质 topic"
           },
           {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "geometry.ray-setup-intersections",
-            "score": 4,
-            "reason": "三维射线 topic"
           }
         ],
         "manual_reasons": [

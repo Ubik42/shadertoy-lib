@@ -60,7 +60,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：初次深读 46，二次复查 45，二次审计候选 28
+- 整理质量：初次深读 46，二次复查 46，二次审计候选 28
 
 高频辅助技术：
 
@@ -1844,7 +1844,7 @@ Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader�
 - 深读：[doc](../../../deep-generated/shaders/wdyczG-Gradient_Flow.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、CRT_Glitch_扫描线、Domain Warping、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

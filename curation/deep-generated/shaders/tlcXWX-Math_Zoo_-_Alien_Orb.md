@@ -55,6 +55,24 @@ Pass 结构如下：
 - 前端主题补充 `gyroid`, `sss-approx`, `volumetric-starburst`, `cc-by-nc-sa`。
 - 后续可对比同作者 Math Zoo 系列，整理 gyroid 的不同视觉用法。
 
+## 二次复查记录
+
+### 学习定位
+
+这个案例适合放在“数学形体如何变成主视觉对象”的章节。它不是单纯展示 gyroid 公式，而是把 gyroid 同时用作壳体纹理、距离扰动、内部发光 mask 和星芒组织方式，让一个抽象数学表面获得接近生物/晶体装置的完整观感。
+
+### 源码确认
+
+源码中 `AA=2`、`MAX_STEPS=300`，说明作者优先保证镂空细节和星芒稳定性。`GetDist` 把薄壳球与 `Gyroid` 组合，`RayMarch` 不只返回命中距离，也保留沿途最小距离，用来支持近似体积光、边缘 glow 和遮挡感。`GlitterLayer` 通过地面 hash cell 生成动态闪点，中心红光与前侧 mask 构成近似 SSS，而不是物理材质传输。
+
+### 和相邻案例的区别
+
+它与普通 fractal/gyroid 例子的区别在于“包装层”更完整：地面、星芒、内部红芯、薄壳厚度和前后景深关系都服务于同一个球体主体。和真实透明材质案例相比，它没有折射路径追踪，视觉说服力主要来自 mask、glow、SSS 近似和构图。
+
+### 学习建议
+
+学习时先把发光、地面和 glitter 注释掉，只看 `GetDist` 中薄壳和 gyroid 的关系；然后恢复 `RayMarch` 的最小距离输出，观察它如何驱动 glow；最后再加回地面和中心红光。复用时优先迁移“同一个数学场多用途复用”的思路，授权上按 CC BY-NC-SA 3.0 处理。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md`

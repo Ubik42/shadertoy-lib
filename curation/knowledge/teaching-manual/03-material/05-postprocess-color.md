@@ -40,7 +40,7 @@
 | #618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader | 已深读，已有二次复查记录（reviewed_code_local_preview_issue_cc_by_nc_sa_3） | One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 shader。它把采样点放在 texel 角点，让一次 texture sample 等价于四个邻居的平均，并通过 feedback buffe… | [doc](../../../deep-generated/shaders/MsdGD2-One_Sample_Blur.md) |
 | #628 Photoshop blends / GLSL 图层混合公式库 | 已深读，已有二次复查记录（reviewed_visual_and_code_cc0） | Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按 25 种 Photoshop 类混合模式组合，并用 5x5 网格一次性展示差异。它适合在后处理、纹理合成、UI 特效和工具型 shader 中复用，重点… | [doc](../../../deep-generated/shaders/XdS3RW-Photoshop_blends.md) |
 | #591 Buffer pass bloom / buffer atlas 版 bloom pipeline | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 buffer atlas 版 bloom pipeline：先生成高亮几何源图，再按多个 mip/lod 做模糊并存进 tile，最后把多尺度 bloom 与原图合成并 tonemap。 | [doc](../../../deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md) |
-| #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab … | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
+| #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 已深读，已有二次复查记录（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab … | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | #333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个公共领域 CRT 像素艺术后处理 shader。它把输入图按低分辨率网格重新采样，用横向高斯、三线扫描线权重、屏幕弯曲和 RGB shadow mask 模拟街机 CRT，并把原图/扫描线/完整 CRT 三种效果并排比较。 | [doc](../../../deep-generated/shaders/XsjSzR-FixingPixelArt.md) |
 | #559 Three Pass DOF Example / 多 pass 景深示例 | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa） | 一个多 pass 景深示例。它先 raymarch 渲染反射球并在 alpha 中保存离焦半径，再用三次方向不同的 separable blur 累积大光斑，最后叠加轻微色差、tone mapping 和 gamma。 | [doc](../../../deep-generated/shaders/MsG3Dz-Three_Pass_DOF_Example.md) |
 
@@ -52,14 +52,6 @@
 - SDF 基元、布尔组合与 Raymarching：5 个。先读 #599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo、#729 Blurry Spheres / 紧凑的单 pass 景深示例、#302 Palette Dithering Test / C64 调色板抖动实验，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 坐标系统、时间驱动与调色：3 个。先读 #449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#941 oklab - optimized color mix / OKLab 感知混色优化演示、#218 Lens Flare Example / 可复用的程序化镜头光斑 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab … | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
-| #899 Pixel Art Aesthetics / 把 3D 解析几何转译成手绘像素艺术的多 pass shader | 已深读，建议二次审计（reviewed_visual_and_code_3d_to_pixel_art_crt_deep） | Pixel Art Aesthetics 是一个把 3D 解析几何转译成手绘像素艺术的多 pass shader。Buffer A 只负责求交并输出材质、亮度、抖动和高光数据；Buffer B 根据邻域和调色板规则生成像素描边、离散明暗和… | [doc](../../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md) |
-| #862 liquid warp / 基于多层 domain warping 的液态抽象纹理 shader | 已深读，建议二次审计（reviewed_visual_and_code_domain_warp_fbm_liquid_deep） | 一个基于多层 domain warping 的液态抽象纹理 shader。它用纹理 value noise 构造 fbm，再用 q、r、g 三层 fbm 向量场逐级扭曲输入坐标，最终生成卷曲的主噪声；颜色由主噪声和中间 warp 场共同控… | [doc](../../../deep-generated/shaders/wtXXD2-liquid_warp.md) |
-
 本章学习目标：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
 ## 本章技术分布
@@ -68,7 +60,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 44，二次审计候选 32
+- 整理质量：初次深读 47，二次复查 47，二次审计候选 32
 
 高频辅助技术：
 
@@ -386,7 +378,7 @@ Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按
 - 深读：[doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：1 / 教程，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_optimized_oklab_color_mix_deep）
 - 技术标签：坐标系统、时间驱动与调色、色散_RGB Shift、色调映射、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1220,7 +1212,7 @@ Video Glitch 是一个经典视频故障后处理 shader。它读取 video 输�
 - 深读：[doc](../../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_3d_to_pixel_art_crt_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_3d_to_pixel_art_crt_deep）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、多 Pass 管线、反馈 Buffer 与时间累积、大型场景组织、材质 ID、模块化与镜头、解析几何求交、曲线_线段距离、鼠标、抗锯齿、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1697,7 +1689,7 @@ noise 是简单 value noise。map(vec2 p, float offset) 先用正弦扰动坐标
 
 **对照阅读**
 
-#820 VCR distortion / 单 pass 老录像带劣化滤镜、#860 Video Glitch / 经典视频故障后处理 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#580 Distorted TV / 电视故障后处理 shader
+#820 VCR distortion / 单 pass 老录像带劣化滤镜、#860 Video Glitch / 经典视频故障后处理 shader、#862 liquid warp / 基于多层 domain warping 的液态抽象纹理 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
 
 **边界与注意**
 
@@ -1786,7 +1778,7 @@ Circle & Polygon Lens Flare 是一个图像后处理或屏幕滤镜效果。代�
 - 深读：[doc](../../../deep-generated/shaders/wtXXD2-liquid_warp.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_domain_warp_fbm_liquid_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_domain_warp_fbm_liquid_deep）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、纹理采样、抗锯齿、Domain Warping、fBM_多层噪声、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1810,7 +1802,7 @@ domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。�
 
 **对照阅读**
 
-#860 Video Glitch / 经典视频故障后处理 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#580 Distorted TV / 电视故障后处理 shader
+#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#860 Video Glitch / 经典视频故障后处理 shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#580 Distorted TV / 电视故障后处理 shader
 
 **边界与注意**
 

@@ -5,16 +5,16 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 302,
+    "queued_count": 301,
     "p0": 0,
     "p1": 57,
-    "p2": 245
+    "p2": 244
   },
   "counts_by_category": {
     "second-pass-reviewed": 301,
-    "complex-technique": 211,
+    "complex-technique": 210,
     "top-200-audit": 200,
-    "multi-pass-feedback": 150,
+    "multi-pass-feedback": 149,
     "preview-capability-gap": 112,
     "media-runtime-audit": 101,
     "missing-media": 65,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 0,
     "P1": 57,
-    "P2": 245
+    "P2": 244
   },
   "queue": [
     {
@@ -9248,53 +9248,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "tslGz7",
-      "name": "Stateless Fight",
-      "zh_subtitle": "无历史状态的多球碰撞渲染案例",
-      "author": "iq",
-      "likes": 123,
-      "sequence": 881,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tslGz7",
-      "document_path": "curation/deep-generated/shaders/tslGz7-Stateless_Fight.md",
-      "local_folder": "assets/love-top-1000/000123-tslGz7-Stateless_Fight",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_stateless_sphere_collision_motionblur_deep",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "XXscRs",

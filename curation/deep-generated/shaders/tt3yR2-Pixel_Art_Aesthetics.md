@@ -107,3 +107,21 @@ Pixel Art Aesthetics 是一个把 3D 解析几何转译成手绘像素艺术的�
 - 没有真实纹理或复杂材质，调色板规则较固定。
 - Bayer 抖动适合干净 demo，复杂表面可能需要噪声图案或手绘 normal map。
 - CRT 质感会改变颜色判断，做美术评估时应能单独关闭。
+
+## 二次复查记录
+
+### 学习定位
+
+这个案例适合放在“风格化渲染流水线”。它不是把画面降分辨率后套滤镜，而是把 3D 几何信息、像素美术规则和 CRT 显示效果拆成三个阶段，清楚展示风格化应该在哪些信息层做判断。
+
+### 源码确认
+
+`common.glsl` 用 `IRES=(16,9)*5` 固定低分辨率内部画布，`TILES=2` 做布局。Buffer A 用 `IntersectUnitCube`、`IntersectSphere`、`IntersectXUnitCylinder`、`IntersectCone` 做解析求交，输出材质、亮度、dither 和 spec。Buffer B 读取四邻域，使用两组 palette、Bayer matrix、outline 和亮部边缘规则生成像素画。Image pass 再做 scanline、slot mask、屏幕曲率和 ACES 选项。
+
+### 和相邻案例的区别
+
+和普通后处理像素化相比，它在像素化之前保留了材质、光照和邻域语义；和完整 NPR 管线相比，它的几何很简单，但规则非常清晰。它特别适合说明“像素艺术风格来自离散调色、轮廓和图案化明暗，而不是分辨率本身”。
+
+### 学习建议
+
+建议按 pass 学：先只显示 Buffer A，看每个通道表示什么；再打开 Buffer B，观察 outline 和 Bayer 如何改变读形；最后再加 CRT。做前端预览时最好提供关闭 CRT 的开关，否则学习者容易把显示器效果误认为像素画主体规则。

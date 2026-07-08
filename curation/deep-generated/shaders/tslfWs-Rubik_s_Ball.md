@@ -88,6 +88,24 @@ Rubik's Ball 是一个“魔方移动序列 + SDF 球壳建模 + 程序敲击声
 - 如果后续做改写，可把 `moves` 替换为用户指定序列，保留四元数和 SDF 建模框架。
 - 适合归入 raymarching-sdf、patterns-geometry、audio-sound、visual-composition。
 
+## 二次复查记录
+
+### 学习定位
+
+这个条目适合放在“程序动画与音画同步”章节。它用固定 Rubik move 序列驱动 SDF 空间变换，同时让 Sound pass 读取同一套 Common 常量生成机械点击声，是学习 Common pass 跨图像/声音共享状态的好样本。
+
+### 源码确认
+
+`common.glsl` 定义 `LOOP_DURATION=5`、`MOVE_COUNT=6` 和 `moves[6]`，并提供 `qmul`、`rotate_vector`、`q_slerp` 等四元数工具。Image pass 中 `applyMove` 按 move 逐层变换采样坐标，`momentumLoop` 用四元数补偿让整体旋转无缝循环，`mapBox` 负责球壳化的块体、槽线和面颜色。Sound pass 的 `mainSound` 用 move turn 数控制音量，用噪声和指数包络合成点击。
+
+### 和相邻案例的区别
+
+它不是一个魔方求解器，也不是可交互 puzzle 状态机；shader 里没有显式 cubie 数据结构，而是通过“对采样点逆向应用 move”获得视觉运动。和普通音乐可视化相比，声音不是外部输入，而是由同一动作序列程序生成，音画因果关系更直接。
+
+### 学习建议
+
+先只看 Common 中的 move 数组和四元数函数，再读 `applyMove` 如何按坐标所在半边决定是否旋转。理解之后再看 `momentumLoop` 的循环补偿。做本地 viewer 验证时要同时检查 Image 和 Sound pass 是否都拿到了 Common，否则画面能动但声音节拍会失效。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/tslfWs-Rubik_s_Ball.md`

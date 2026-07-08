@@ -52,12 +52,6 @@
 - 空间重复、镜像、折叠与分形距离估计：3 个。先读 #378 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy...、#456 Fractal Explorer DOF / 交互式分形浏览器、#125 Wythoff explorer / Wythoff 构造交互探索器，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 体素、网格遍历与离散空间：3 个。先读 #168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例、#600 Inside the Matrix / 真正 3D 的 Matrix 数字雨 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本 | 已深读，建议二次审计（reviewed_visual_and_code_sound_animation） | Rubik's Ball 是一个“魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本。它把 Rubik's cube 的层旋转逻辑压缩成位置判断和四元数变换，再把每个块做成球面圆角壳体，视觉上比普通 cube 更柔和。 | [doc](../../../deep-generated/shaders/tslfWs-Rubik_s_Ball.md) |
-
 本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 ## 本章技术分布
@@ -66,7 +60,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 58，二次审计候选 41
+- 整理质量：初次深读 59，二次复查 59，二次审计候选 41
 
 高频辅助技术：
 
@@ -934,7 +928,7 @@ Procedural Swords 是一个完整的像素剑生成管线。它把“形状生�
 - 深读：[doc](../../../deep-generated/shaders/tslfWs-Rubik_s_Ball.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sound_animation）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound_animation）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、鼠标、音乐 FFT、Sound Pass 合成声音、抗锯齿
 - Pass/Input：pass common 1，image 1，sound 1；input 无外部输入；预览 完整可预览
 

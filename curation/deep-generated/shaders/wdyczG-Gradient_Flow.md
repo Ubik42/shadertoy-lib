@@ -84,3 +84,21 @@ Gradient Flow 是一个纯 2D mesh gradient / wave warp shader。它用 gradient
 - 没有抗 banding/dither，低色深输出可能出现渐变条带。
 - 所有颜色硬编码，作为设计系统背景时需要参数化。
 - 动态结构较简单，长时间观看会暴露周期性波动。
+
+## 二次复查记录
+
+### 学习定位
+
+这个案例适合放在“2D 图形背景与 UI shader”。它的重点是 mesh gradient 的组织方法：用低频噪声控制整体旋转，用正弦微扰坐标，再把两层线性渐变柔和混合，得到适合界面/海报背景的动态色场。
+
+### 源码确认
+
+源码很短：`noise` 提供随机梯度噪声，`degree = noise(vec2(iTime*.1, tuv.x*tuv.y))` 控制旋转角，`Rot` 作用在中心化 uv 上。随后用 `frequency=5`、`amplitude=30` 的两组 sine warp 修改 `tuv.x/y`，再用 `colorYellow`、`colorDeepBlue`、红蓝组合生成 `layer1` / `layer2`，最后按 `tuv.y` 混合。
+
+### 和相邻案例的区别
+
+它和 liquid warp 都属于 2D 坐标变形，但这里变形很轻，服务于渐变设计；liquid warp 则用多层 fbm 递归扭曲制造纹理复杂度。它也不同于水体 shader，没有法线、反射、折射或物理波传播。
+
+### 学习建议
+
+学习时先固定 `degree`，只看渐变层；再打开 sine warp，观察背景如何从静态渐变变成流动 mesh。工程化时应把颜色、旋转速度、波形幅度参数化，并加入轻微 dither 处理低色深 banding。

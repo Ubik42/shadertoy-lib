@@ -10,7 +10,7 @@
 - 初次深读完成：1000
 - 结构化草稿待补写：0
 - 其他生成/未知状态：0
-- 已有二次复查记录：985
+- 已有二次复查记录：1000
 - 二次审计候选：736
 - 有本地源码：1000
 - 有本地渲染样张：663
@@ -23,11 +23,11 @@
 
 | 阶段 | 总数 | 初次深读 | 二次复查 | 二次审计候选 | 完整可预览 | 下一步方向 |
 |---|---:|---:|---:|---:|---:|---|
-| 基础语言：坐标、形状、随机与读代码 | 118 | 118 | 117 | 50 | 115 | 维护已深读案例，继续补充对照阅读和练习设计。 |
-| 程序几何：射线、SDF、高度场、体素与空间折叠 | 233 | 233 | 224 | 132 | 223 | 二次审计 #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 |
-| 材质与画面可信度：光照、透明、PBR 与后处理 | 138 | 138 | 135 | 106 | 118 | 二次审计 #941 oklab - optimized color mix / OKLab 感知混色优化演示 |
-| 自然与能量现象：水、地形、云、火焰、宇宙 | 201 | 201 | 200 | 192 | 173 | 二次审计 #981 Storm in a teacup / 单 pass 微缩 SDF 场景 |
-| 状态系统：多 Pass、反馈、模拟、音频与交互 | 176 | 176 | 175 | 146 | 120 | 二次审计 #761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本 |
+| 基础语言：坐标、形状、随机与读代码 | 118 | 118 | 118 | 50 | 115 | 维护已深读案例，继续补充对照阅读和练习设计。 |
+| 程序几何：射线、SDF、高度场、体素与空间折叠 | 233 | 233 | 233 | 132 | 223 | 维护已深读案例，继续补充对照阅读和练习设计。 |
+| 材质与画面可信度：光照、透明、PBR 与后处理 | 138 | 138 | 138 | 106 | 118 | 维护已深读案例，继续补充对照阅读和练习设计。 |
+| 自然与能量现象：水、地形、云、火焰、宇宙 | 201 | 201 | 201 | 192 | 173 | 维护已深读案例，继续补充对照阅读和练习设计。 |
+| 状态系统：多 Pass、反馈、模拟、音频与交互 | 176 | 176 | 176 | 146 | 120 | 维护已深读案例，继续补充对照阅读和练习设计。 |
 | 完整作品：风格、工程组织、性能与改写 | 134 | 134 | 134 | 110 | 100 | 维护已深读案例，继续补充对照阅读和练习设计。 |
 
 ## 按章节看质量
@@ -36,19 +36,19 @@
 |---|---:|---:|---:|---:|---:|---|
 | 基础语言：坐标、形状、随机与读代码/坐标系统、时间驱动与调色 | 9 | 9 | 9 | 3 | 9 | 暂无未复查候选 |
 | 基础语言：坐标、形状、随机与读代码/2D 形状函数、mask 与抗锯齿 | 58 | 58 | 58 | 16 | 57 | 暂无未复查候选 |
-| 基础语言：坐标、形状、随机与读代码/Hash、随机、噪声与 fBM | 46 | 46 | 45 | 28 | 45 | 暂无未复查候选 |
+| 基础语言：坐标、形状、随机与读代码/Hash、随机、噪声与 fBM | 46 | 46 | 46 | 28 | 45 | 暂无未复查候选 |
 | 基础语言：坐标、形状、随机与读代码/读 ShaderToy 工程、拆函数与调试 | 5 | 5 | 5 | 3 | 4 | 暂无未复查候选 |
-| 程序几何：射线、SDF、高度场、体素与空间折叠/相机射线与解析几何求交 | 18 | 18 | 17 | 13 | 18 | #881 Stateless Fight / 无历史状态的多球碰撞渲染案例 |
-| 程序几何：射线、SDF、高度场、体素与空间折叠/SDF 基元、布尔组合与 Raymarching | 91 | 91 | 86 | 46 | 86 | #866 Abandoned Construction / 程序化 herringbone 建筑场景 shader |
-| 程序几何：射线、SDF、高度场、体素与空间折叠/空间重复、镜像、折叠与分形距离估计 | 92 | 92 | 90 | 49 | 89 | #789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本 |
+| 程序几何：射线、SDF、高度场、体素与空间折叠/相机射线与解析几何求交 | 18 | 18 | 18 | 13 | 18 | 暂无未复查候选 |
+| 程序几何：射线、SDF、高度场、体素与空间折叠/SDF 基元、布尔组合与 Raymarching | 91 | 91 | 91 | 46 | 86 | 暂无未复查候选 |
+| 程序几何：射线、SDF、高度场、体素与空间折叠/空间重复、镜像、折叠与分形距离估计 | 92 | 92 | 92 | 49 | 89 | 暂无未复查候选 |
 | 程序几何：射线、SDF、高度场、体素与空间折叠/高度场追踪：海面、地形与单值表面 | 5 | 5 | 5 | 3 | 5 | 暂无未复查候选 |
-| 程序几何：射线、SDF、高度场、体素与空间折叠/体素、网格遍历与离散空间 | 27 | 27 | 26 | 21 | 25 | #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 |
+| 程序几何：射线、SDF、高度场、体素与空间折叠/体素、网格遍历与离散空间 | 27 | 27 | 27 | 21 | 25 | 暂无未复查候选 |
 | 材质与画面可信度：光照、透明、PBR 与后处理/法线、阴影、AO 与基础光照 | 15 | 15 | 15 | 11 | 14 | 暂无未复查候选 |
 | 材质与画面可信度：光照、透明、PBR 与后处理/反射、折射、Fresnel 与玻璃/水/晶体 | 40 | 40 | 40 | 30 | 34 | 暂无未复查候选 |
 | 材质与画面可信度：光照、透明、PBR 与后处理/PBR、BRDF、粗糙度与金属度 | 20 | 20 | 20 | 18 | 15 | 暂无未复查候选 |
 | 材质与画面可信度：光照、透明、PBR 与后处理/半透明、次表面散射与有机材质 | 16 | 16 | 16 | 15 | 11 | 暂无未复查候选 |
-| 材质与画面可信度：光照、透明、PBR 与后处理/Bloom、景深、运动模糊、色调映射与风格化后期 | 47 | 47 | 44 | 32 | 44 | #941 oklab - optimized color mix / OKLab 感知混色优化演示 |
-| 自然与能量现象：水、地形、云、火焰、宇宙/水体与海面 | 39 | 39 | 38 | 34 | 34 | #981 Storm in a teacup / 单 pass 微缩 SDF 场景 |
+| 材质与画面可信度：光照、透明、PBR 与后处理/Bloom、景深、运动模糊、色调映射与风格化后期 | 47 | 47 | 47 | 32 | 44 | 暂无未复查候选 |
+| 自然与能量现象：水、地形、云、火焰、宇宙/水体与海面 | 39 | 39 | 39 | 34 | 34 | 暂无未复查候选 |
 | 自然与能量现象：水、地形、云、火焰、宇宙/地形、山谷、沙漠与自然场景 | 34 | 34 | 34 | 32 | 31 | 暂无未复查候选 |
 | 自然与能量现象：水、地形、云、火焰、宇宙/云、雾、烟与体积积分 | 49 | 49 | 49 | 49 | 44 | 暂无未复查候选 |
 | 自然与能量现象：水、地形、云、火焰、宇宙/火焰、极光、闪电、等离子与能量线 | 39 | 39 | 39 | 37 | 38 | 暂无未复查候选 |
@@ -57,7 +57,7 @@
 | 状态系统：多 Pass、反馈、模拟、音频与交互/流体、粒子、反应扩散与元胞自动机 | 60 | 60 | 60 | 60 | 39 | 暂无未复查候选 |
 | 状态系统：多 Pass、反馈、模拟、音频与交互/音频、鼠标、键盘与交互控制 | 28 | 28 | 28 | 27 | 20 | 暂无未复查候选 |
 | 状态系统：多 Pass、反馈、模拟、音频与交互/纹理、Cubemap、视频与外部媒体 | 18 | 18 | 18 | 7 | 17 | 暂无未复查候选 |
-| 状态系统：多 Pass、反馈、模拟、音频与交互/Shader 内应用、小游戏、GUI 与文字系统 | 59 | 59 | 58 | 41 | 37 | #761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本 |
+| 状态系统：多 Pass、反馈、模拟、音频与交互/Shader 内应用、小游戏、GUI 与文字系统 | 59 | 59 | 59 | 41 | 37 | 暂无未复查候选 |
 | 完整作品：风格、工程组织、性能与改写/风格化插画、海报、笔触与非真实感渲染 | 38 | 38 | 38 | 26 | 30 | 暂无未复查候选 |
 | 完整作品：风格、工程组织、性能与改写/大型场景组织、材质 ID、模块化与镜头 | 47 | 47 | 47 | 42 | 34 | 暂无未复查候选 |
 | 完整作品：风格、工程组织、性能与改写/性能、压缩表达、Code Golf 与 Demoscene 技巧 | 37 | 37 | 37 | 31 | 26 | 暂无未复查候选 |
@@ -69,14 +69,3 @@
 
 | 序号 | Shader | 主章节 | 优先级 | 质量 | 审计焦点 | 文档 |
 |---:|---|---|---:|---|---|---|
-| 816 | Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 体素、网格遍历与离散空间 | 96 | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对 BlurTri、Voronoi、bumpSurf3D、calcAO、convertCoord、doBumpMap 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/C… | [doc](../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
-| 761 | Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本 | Shader 内应用、小游戏、GUI 与文字系统 | 94 | 已深读，建议二次审计（reviewed_visual_and_code_sound_animation） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对 applyMomentum、applyMove、mapBox、map、momentumLoop、qmul 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术… | [doc](../../deep-generated/shaders/tslfWs-Rubik_s_Ball.md) |
-| 941 | oklab - optimized color mix / OKLab 感知混色优化演示 | Bloom、景深、运动模糊、色调映射与风格化后期 | 94 | 已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/后处理/色散_RGB Shift、技术实现/后处理/色调映射、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图… | [doc](../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
-| 866 | Abandoned Construction / 程序化 herringbone 建筑场景 shader | SDF 基元、布尔组合与 Raymarching | 93 | 已深读，建议二次审计（reviewed_visual_and_code_procedural_grid） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形 是否真的构成画面主体；结合本地预览能力… | [doc](../../deep-generated/shaders/wdVGD3-Abandoned_Construction.md) |
-| 789 | Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本 | 空间重复、镜像、折叠与分形距离估计 | 92 | 已深读，建议二次审计（reviewed_visual_and_code_alien_orb_cc_by_nc_sa） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/后处理/抗锯齿 是否真的构成画面主体；结合本地预览能力“完整可预览”补… | [doc](../../deep-generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md) |
-| 873 | Flying into digital tunnel / 清楚的程序化数字隧道 | 空间重复、镜像、折叠与分形距离估计 | 91 | 已深读，建议二次审计（reviewed_visual_and_code_digital_tunnel_cc_by_3） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/视频输入、技术实现/后处理/Bloom_Glow 是否真的构成画面主体；结合本地预览能… | [doc](../../deep-generated/shaders/wsGSRz-Flying_into_digital_tunnel.md) |
-| 899 | Pixel Art Aesthetics / 把 3D 解析几何转译成手绘像素艺术的多 pass shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 91 | 已深读，建议二次审计（reviewed_visual_and_code_3d_to_pixel_art_crt_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对 IntersectUnitCube、IntersectSphere、IntersectXUnitCylinder、IntersectCone、getrendersample、SlotMask_PixelPe… | [doc](../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md) |
-| 981 | Storm in a teacup / 单 pass 微缩 SDF 场景 | 水体与海面 | 89 | 已深读，建议二次审计（reviewed_visual_and_code_teacup_sdf_cloud_sea_micro_scene_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对 sdCup、sdSea、sdSaucer、sdCloud、sdPlane、map 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入… | [doc](../../deep-generated/shaders/tsVcWt-Storm_in_a_teacup.md) |
-| 881 | Stateless Fight / 无历史状态的多球碰撞渲染案例 | 相机射线与解析几何求交 | 88 | 已深读，建议二次审计（reviewed_visual_and_code_stateless_sphere_collision_motionblur_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对 getSphere、hash1、hash3、linesTextureGradBox、occlusion、sphIntersect 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_… | [doc](../../deep-generated/shaders/tslGz7-Stateless_Fight.md) |
-| 862 | liquid warp / 基于多层 domain warping 的液态抽象纹理 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 88 | 已深读，建议二次审计（reviewed_visual_and_code_domain_warp_fbm_liquid_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/纹理采样、技术实现/后处理/抗锯齿、技术实现/程序信号/Domain Warping 是否真的构成画面主体；结合本地预览能力“完整可预览”… | [doc](../../deep-generated/shaders/wtXXD2-liquid_warp.md) |
-| 897 | Neon Tunnel / 以 SDF 路径和 glow accumulation 为核心... | SDF 基元、布尔组合与 Raymarching | 86 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_neon_tunnel_glow_accumulation_deep） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对 displacement、sdBox、sdTube、sdTube2、sdTorus、opSmoothUnion 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/曲线_线段距离、技术实现/… | [doc](../../deep-generated/shaders/wl2SRK-Neon_Tunnel.md) |

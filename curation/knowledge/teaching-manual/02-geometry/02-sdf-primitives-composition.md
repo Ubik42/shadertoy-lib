@@ -52,13 +52,6 @@
 - 法线、阴影、AO 与基础光照：7 个。先读 #490 Metaballs - Quintic / 演示 quintic falloff 的 metaballs...、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader、#533 Echeveria / SDF 多肉植物生成器，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Hash、随机、噪声与 fBM：7 个。先读 #368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#392 Sphere FBM / 用 sphere fields 构造 FBM 距离场的 SDF 示例，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #866 Abandoned Construction / 程序化 herringbone 建筑场景 shader | 已深读，建议二次审计（reviewed_visual_and_code_procedural_grid） | 程序化 herringbone 建筑场景 shader。它先在二维 skewed grid 中构造 3x2 砖块人字纹，再用高度图挤出成三维砌块，并结合路径挖空、砂石材质、软阴影、AO、天空云层和体积尘雾，形成穿越废弃建筑的动态镜头。 | [doc](../../../deep-generated/shaders/wdVGD3-Abandoned_Construction.md) |
-| #897 Neon Tunnel / 以 SDF 路径和 glow accumulation 为核心... | 已深读，建议二次审计（reviewed_visual_and_code_sdf_neon_tunnel_glow_accumulation_deep） | Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧道 shader。它用同一条 displacement 曲线驱动相机、管线、圆环和周期立方体；raymarch 过程中不断调用 SDF，并… | [doc](../../../deep-generated/shaders/wl2SRK-Neon_Tunnel.md) |
-
 本章学习目标：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
 
 ## 本章技术分布
@@ -67,7 +60,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 86，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 91，二次审计候选 46
 
 高频辅助技术：
 
@@ -1111,7 +1104,7 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 - 深读：[doc](../../../deep-generated/shaders/wdVGD3-Abandoned_Construction.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 93
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_procedural_grid）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_procedural_grid）
 - 技术标签：2D 形状函数、mask 与抗锯齿、地形、山谷、沙漠与自然场景、云、雾、烟与体积积分、高度场追踪、SDF_Raymarching、2D SDF 图形、纹理采样、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -3149,7 +3142,7 @@ mod(p, cell)-cell/2 是快速生成重复空间结构的基础，适合洞穴、
 - 深读：[doc](../../../deep-generated/shaders/wdXSWn-Crypt_Roots.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_noise_roots_tunnel_raymarch_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_noise_roots_tunnel_raymarch_deep）
 - 技术标签：Hash、随机、噪声与 fBM、云、雾、烟与体积积分、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3211,7 +3204,7 @@ yoke 枷锁 - mouse 是一个交互式多面体编织链 SDF shader。它用正�
 
 **对照阅读**
 
-#639 Bacterium / 显微镜风格 SDF 细菌场景、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面
+#639 Bacterium / 显微镜风格 SDF 细菌场景、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#984 cables2 / 极坐标多股线束 raymarch
 
 **边界与注意**
 
@@ -3451,7 +3444,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 - 深读：[doc](../../../deep-generated/shaders/tljXWy-Endless_living_creature.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_repeated_smoothmin_organic_creature_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_repeated_smoothmin_organic_creature_deep）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、分形_空间折叠、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3489,7 +3482,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 - 深读：[doc](../../../deep-generated/shaders/wl2SRK-Neon_Tunnel.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sdf_neon_tunnel_glow_accumulation_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sdf_neon_tunnel_glow_accumulation_deep）
 - 技术标签：火焰、极光、闪电、等离子与能量线、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、曲线_线段距离、SDF_Raymarching、2D SDF 图形、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -3641,7 +3634,7 @@ mod 加圆形距离是周期管道和孔洞的基础。；不同平面的周期�
 - 深读：[doc](../../../deep-generated/shaders/wlKXWc-cables2.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_polar_cable_bundle_sphere_reaction_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_polar_cable_bundle_sphere_reaction_deep）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、法线、阴影、AO 与基础光照、SDF_Raymarching、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

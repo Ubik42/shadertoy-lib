@@ -432,7 +432,7 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 204
+        "count": 205
       },
       {
         "id": "volumetric-clouds",
@@ -447,7 +447,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 777
+        "count": 778
       },
       {
         "id": "path-tracing",
@@ -487,12 +487,12 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 390
+        "count": 391
       },
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 787
+        "count": 788
       },
       {
         "id": "optimization-code-golf",
@@ -502,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 700
+        "count": 701
       }
     ],
     "pass_types": [

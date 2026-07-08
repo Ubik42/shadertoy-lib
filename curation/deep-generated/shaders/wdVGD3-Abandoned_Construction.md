@@ -61,6 +61,24 @@ Pass 结构如下：
 - 做一个固定相机预览，方便前端查看器里对比图案、几何和材质层。
 - 和 `2D SDF Quadtree Prisms` 建立“2D 图案挤出为 3D 结构”专题关联。
 
+## 二次复查记录
+
+### 学习定位
+
+这个案例适合放在“2D 图案挤出为 3D 场景”的章节。它把人字铺装图案、路径地形、尘雾和废弃工地氛围合成一个完整场景，核心学习点是如何从平面图案规则发展成可 raymarch 的建筑/地表结构。
+
+### 源码确认
+
+源码主线是 `path -> hm -> herringbone3D -> map -> trace -> shade`。`skewXY` / `unskewXY` 把人字图案放进倾斜网格求最近砖块，`sBoxS` 生成圆角 2D 砖形，`opExtrusion` 挤出高度，`hm` 用路径和噪声控制局部起伏。`objID`、`bID` 在 `map` 中记录最近对象信息，后续用于材质混合、bump、AO、softShadow、mist 和 sky。
+
+### 和相邻案例的区别
+
+它与单纯高度场不同，砖块边界是真正进入 SDF 距离函数的；与完整建筑模型不同，它没有 mesh 拓扑，所有结构都由平面图案和挤出高度生成。和 `2D SDF Quadtree Prisms` 类条目相比，它更强调场景氛围和材质层，而不仅是几何数据结构。
+
+### 学习建议
+
+建议先单独读 `herringbone3D`，把 skew 网格、候选砖块和 id 关系画成图；再看 `map` 如何把铺装、路径和地表组合起来。复用时可以先替换 `sBoxS` 的 2D 图案，而不是直接改整套 shading，这样最容易看到“图案到空间结构”的迁移效果。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/wdVGD3-Abandoned_Construction.md`

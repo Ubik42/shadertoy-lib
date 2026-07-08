@@ -51,12 +51,6 @@
 - Hash、随机、噪声与 fBM：2 个。先读 #732 Traced Minkowski Tube / 解析求交的圆角方形 tunnel shader、#608 sphere intersect pub / 解析球体交点加 procedural 热流纹理的 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #874 Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #881 Stateless Fight / 无历史状态的多球碰撞渲染案例 | 已深读，建议二次审计（reviewed_visual_and_code_stateless_sphere_collision_motionblur_deep） | Stateless Fight 是一个无历史状态的多球碰撞渲染案例。它每帧用 hash 和时间公式生成 40 个球，在 Buffer A 中即时做 3 轮 pairwise repulsion，并保存当前/前一时刻位置；Image pas… | [doc](../../../deep-generated/shaders/tslGz7-Stateless_Fight.md) |
-
 本章学习目标：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。
 
 ## 本章技术分布
@@ -65,7 +59,7 @@
 - 难度范围：2-5
 - 角色结构：教程 7，参考 6，核心 4，案例 1
 - 预览能力：完整可预览 18
-- 整理质量：初次深读 18，二次复查 17，二次审计候选 13
+- 整理质量：初次深读 18，二次复查 18，二次审计候选 13
 
 高频辅助技术：
 
@@ -748,7 +742,7 @@ Shadertoy buffer 可以当状态纹理使用，保存 UI 和模拟数据。；�
 - 深读：[doc](../../../deep-generated/shaders/tslGz7-Stateless_Fight.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_stateless_sphere_collision_motionblur_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_stateless_sphere_collision_motionblur_deep）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、抗锯齿、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1；预览 完整可预览
 

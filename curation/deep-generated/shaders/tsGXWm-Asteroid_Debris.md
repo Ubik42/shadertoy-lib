@@ -81,6 +81,24 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 - 画一张 `3D coord -> 100³ atlas -> cubemap face uv -> texMapSmooth` 的示意图，方便人类学习。
 - 如果后续扩展为通用 volume cache，评估 3D texture/texture array 替代 cubemap face 的工程实现。
 
+## 二次复查记录
+
+### 学习定位
+
+这是 1000 个样本里很重要的“GPU 数据布局”案例。它的学习重点不是小行星长得多像，而是如何把昂贵的 3D 噪声/距离信息预计算到 cubemap face，再让 Image pass 像读体纹理一样快速查询。
+
+### 源码确认
+
+`common.glsl` 明确用 `size=vec3(100)` 和 `cubeMapRes=vec2(1024)` 把 100^3 体素铺到一个 2D face 上，`convertCoord` 完成 3D 坐标到 atlas uv 的映射。`cubemap.glsl` 负责初始化/写入体场，RGB 三通道分别保存三套距离或密度信息。Image pass 的 `texMapSmooth` 做 8 邻域插值，`map` 再组合这些场，并叠加路径、bump、glow 和飞行空间。
+
+### 和相邻案例的区别
+
+和常规 raymarch 场景相比，它把距离函数的一部分从实时公式迁移成 texture lookup；和普通 buffer feedback 相比，它不是历史模拟，而是把 cubemap 当只读体数据缓存。它也不同于真正 3D texture 工程实现，因为 Shadertoy 环境下用 cubemap face 规避了资源类型限制。
+
+### 学习建议
+
+建议先画出 `3D voxel -> 2D atlas -> cubemap face -> texMapSmooth` 的数据流，再读视觉渲染。复现时先只读一个通道、关闭 bump 和 glow，确认体数据坐标稳定；本地渲染器要重点检查 cubemap 初始化和 feedback 行为，否则 Image pass 会读到空数据或上一帧残留。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/tsGXWm-Asteroid_Debris.md`

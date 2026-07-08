@@ -58,6 +58,24 @@ Pass 结构如下：
 - 前端索引加入 `digital tunnel`, `repeated boxes`, `cylindrical clipping`, `cc-by-3`。
 - 可补动态图或多帧截图，静态图难以体现沿路径飞行。
 
+## 二次复查记录
+
+### 学习定位
+
+这是“重复空间 + 圆柱裁剪 + 路径相机”的清晰教学样本。它适合用来解释数字隧道为什么不需要真实线段数组：只要在局部 cell 附近搜索少量重复 box，就能获得无限延展的光线阵列。
+
+### 源码确认
+
+`common.glsl` 定义 `LINE_LENGTH`、`LINE_SPACE`、`LINE_WIDTH`、`BOUNDING_CYLINDER` 和 `INSIDE_CYLINDER`。Image pass 的 `repeatBoxSDF` 在当前点附近 3x3x3 cell 内查找最近线段，并用 `hash33` 决定偏移、长度和颜色。`objectSDF` 把线段场与外圆柱/内圆柱做相交裁剪，`spaceBounding` 让隧道中心弯曲，`rayMarch` 在推进时累积 glow 和雾。相机方向由当前位置、上一点和未来点差分构建。
+
+### 和相邻案例的区别
+
+和 Neon Tunnel 相比，它的结构更“线框数据化”，重复 box 是主体，glow 是附加积累；Neon Tunnel 则更像能量管道，表面命中不是重点。和普通 warp-speed 后处理相比，它有真实 SDF 空间和圆柱边界，不只是屏幕空间放射线。
+
+### 学习建议
+
+读源码时先固定 `spaceBounding` 为零，理解直隧道里的重复 box；再恢复路径函数，观察相机如何沿弯曲中心飞行。扩展时优先暴露 `LINE_SPACE`、`LINE_WIDTH` 和颜色 hash 参数。授权为 CC BY 3.0，复用需要保留署名信息。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/wsGSRz-Flying_into_digital_tunnel.md`

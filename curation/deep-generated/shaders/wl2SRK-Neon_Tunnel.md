@@ -87,3 +87,21 @@ Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧�
 - 没有真实表面着色、遮挡或体积散射，视觉主要靠发光堆叠。
 - 依赖纹理查表决定盒子颜色，换资源会改变节奏和色彩。
 - 作为 prototype 很直接，作为可扩展系统需要重构 `map` 的返回信息。
+
+## 二次复查记录
+
+### 学习定位
+
+这个案例适合放在“发光隧道与能量通道 VFX”。它不是材质/光照完整的场景，而是一个用路径、一组简单 SDF 和 raymarch 近场累积做出来的高能视觉原型。
+
+### 源码确认
+
+源码用 `PHASELENGTH`、`DISTANCEPERPHASE` 和 `displacement` 定义随 z 推进的路径。`sdTube`、`sdTube2`、`sdTorus`、`sdBox` 都使用同一条 displacement，因此管道、圆环、盒子和相机保持一致运动。`map` 中通过 `opSmoothUnion` 合并结构，同时 `sdBox` 更新全局 `cubeColor`、`lastglow` 和 `glow`；`intersect` 推进时不断累积这些近场贡献，最终 `mainImage` 直接输出 glow。
+
+### 和相邻案例的区别
+
+和 Flying into digital tunnel 相比，它更依赖全局 glow 积分和能量色块，不强调可读的线框数据结构；和真实体积光相比，它没有散射方程，发光完全是距离场副作用累积。它适合快速做 VFX 方向探索，不适合直接作为可维护渲染架构。
+
+### 学习建议
+
+读源码时先把 `glow += lastglow` 的副作用标出来，理解哪些 SDF 调用会改变最终颜色。重构练习可以把 `map` 改成返回 `vec4(distance, emission.rgb)`，减少全局状态；再尝试替换 `displacement`，观察路径函数如何同时改变相机和通道形态。
