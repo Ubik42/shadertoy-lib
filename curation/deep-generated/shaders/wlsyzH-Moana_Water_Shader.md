@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/wlsyzH
 local_folder: assets/love-top-1000/000150-wlsyzH-Moana_Water_Shader
 thumbnail: assets/love-top-1000/000150-wlsyzH-Moana_Water_Shader/thumbnail.jpg
 render_sample: artifacts/render-samples/wlsyzH-Moana_Water_Shader.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_moana_volumetric_water
 draft_source: curation/generated/shaders/wlsyzH-Moana_Water_Shader.md
 ```
 
@@ -61,3 +61,11 @@ Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面�
 - 资源判断：没有模型、贴图、视频、musicstream、sound 或 volume；视觉主体是纯程序水体和反馈状态。标题借 Moana 灵感，复用时应保留来源语境并避免当作官方资产。
 - 当前预览问题：默认截图能显示完整水体，但 visual-only 不覆盖参数调节；前端若想教学展示，应录制几组固定参数状态，而不是只给首帧。
 - 知识库用途：适合作为“体积水体 SDF 入口/出口”“Beer-Lambert 浅海吸收”“湿沙反射与 white water”“buffer 像素保存材质参数”的案例。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 本地样张和源码一致：样张是浅海泻湖/透明水体，能看到水下沙地、折射波峰、岸边泡沫和远处云层；这是可交互水体渲染案例，不是完整水动力模拟。
+- 分类结论：视觉主分类“液体_黏液_凝胶”可接受，但学习主章节应稳定归到“水体与海面”。它的核心不是粒子流体，而是体积水体 SDF、折射路径、吸收散射、white water 和湿沙反射。
+- 源码证据：Buffer A 用固定像素保存 `WaterIor`、`WaterTurbulence`、`WaterAbsorption`、`WaterColor`；`QueryOceanDistanceField()` 和 `QueryVolumetricDistanceField()` 定义水面/水体 SDF；`IntersectVolumetric()` 找入口并二分细化；`Render()` 中结合 Fresnel、refract/reflect、Beer-Lambert、shadow march、Voronoi white water 和湿沙反射。
+- 运行能力：依赖 keyboard 和 feedback buffer；没有模型、贴图、video、musicstream、sound 或 volume。前端教学应采样多组水色、IOR、湍流和吸收参数，而不是只展示默认帧。

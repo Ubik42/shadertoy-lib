@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/csdfD2
 local_folder: assets/love-top-1000/000151-csdfD2-Anisotropic_surface_reconstruct
 thumbnail: assets/love-top-1000/000151-csdfD2-Anisotropic_surface_reconstruct/thumbnail.jpg
 render_sample: artifacts/render-samples/csdfD2-Anisotropic_surface_reconstruct.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_anisotropic_sph_surface_reconstruct
 draft_source: curation/generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md
 ```
 
@@ -61,3 +61,11 @@ SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密�
 - 资源判断：没有模型、视频、musicstream、sound 或 volume；唯一外部视觉资源是 cubemap。核心难点在多 buffer 状态稳定、分辨率依赖和 keyboard 交互。
 - 当前预览问题：本地 visual-only 可看默认状态，但没有覆盖 keyboard emitter/void/扰动，也不能代表长时间模拟稳定性；性能也明显高于普通 SDF。
 - 知识库用途：适合作为“SPH in shader buffers”“3D 网格切片存储”“各向异性粒子表面重建”“SVD/polar 分解进 GLSL”“透明液体材质”的高价值技术案例。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 本地样张和源码一致：样张是透明/折射液体表面叠在 cubemap 环境上，能看到强模糊、折射和高光；它不是普通水面高度场，而是粒子液体表面重建。
+- 分类结论：视觉主分类“液体_黏液_凝胶”合理，学习主章节“流体、粒子、反应扩散与元胞自动机”正确；辅助章节应覆盖透明材质、Fresnel/Beer-Lambert、3D buffer 切片和 SVD/polar 分解。
+- 源码证据：Common 定义 `Particle`、`Covariance`、`packParticles`/`unpackParticles`；Buffer A 做 advect/clusterize/split；Buffer B 计算 SPH 密度；Buffer C 施加 pressure、viscosity、emitter/void 和速度积分；Buffer D 通过 SVD/polar 得到各向异性椭球；Image 的 `TraceCell()`、`TraceDensityMedium()` 做椭球求交、密度法线、折射和透明吸收。
+- 运行能力：依赖 cubemap、keyboard 和多个反馈 buffer；默认 visual-only 截图不能覆盖 emitter/void/旋转扰动和长时间稳定性，性能成本也高于普通视觉 shader。

@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T11:04:17.380Z",
+  "generated_at": "2026-07-08T11:07:47.140Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "node_count": 118,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 123,
+      "visual.abstract-pattern": 124,
       "visual.abstract-pattern.fractal": 28,
       "visual.abstract-pattern.geometry-array": 51,
       "visual.abstract-pattern.glow-neon-abstract": 6,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
-      "visual.abstract-pattern.noise-texture": 16,
+      "visual.abstract-pattern.noise-texture": 17,
       "visual.abstract-pattern.tiling-voronoi": 17,
-      "visual.cosmic-sci-fi": 152,
+      "visual.cosmic-sci-fi": 151,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
       "visual.cosmic-sci-fi.energy-laser-plasma": 71,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 45,
+      "visual.cosmic-sci-fi.planet-moon": 44,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 10,
       "visual.material-object": 223,
@@ -65,10 +65,10 @@
       "visual.ui-game-education.tutorial-reference": 29
     },
     "all_paths": {
-      "technique": 9357,
-      "technique.geometry": 1361,
+      "technique": 9362,
+      "technique.geometry": 1360,
       "technique.geometry.analytic-intersection": 171,
-      "technique.geometry.curve-segment": 181,
+      "technique.geometry.curve-segment": 180,
       "technique.geometry.heightfield": 117,
       "technique.geometry.sdf-raymarching": 767,
       "technique.geometry.two-d-sdf": 70,
@@ -89,15 +89,15 @@
       "technique.postprocess.chromatic-rgb-shift": 64,
       "technique.postprocess.crt-glitch-scanline": 39,
       "technique.postprocess.tonemapping": 246,
-      "technique.procedural-signal": 1502,
+      "technique.procedural-signal": 1503,
       "technique.procedural-signal.domain-warp": 51,
       "technique.procedural-signal.fbm": 207,
       "technique.procedural-signal.fractal-folding": 203,
       "technique.procedural-signal.hash-random": 405,
-      "technique.procedural-signal.noise": 562,
+      "technique.procedural-signal.noise": 563,
       "technique.procedural-signal.voronoi-cellular": 74,
-      "technique.rendering-material": 1657,
-      "technique.rendering-material.normal-shadow-ao": 604,
+      "technique.rendering-material": 1656,
+      "technique.rendering-material.normal-shadow-ao": 603,
       "technique.rendering-material.path-tracing": 86,
       "technique.rendering-material.pbr-brdf": 82,
       "technique.rendering-material.reflection-refraction-fresnel": 384,
@@ -112,27 +112,27 @@
       "technique.runtime.preview-issue": 50,
       "technique.runtime.visual-only": 86,
       "technique.runtime.volume-resource": 15,
-      "technique.state-simulation": 922,
-      "technique.state-simulation.cellular-automata": 6,
+      "technique.state-simulation": 928,
+      "technique.state-simulation.cellular-automata": 9,
       "technique.state-simulation.feedback-buffer": 280,
       "technique.state-simulation.fluid": 120,
       "technique.state-simulation.multi-pass": 303,
-      "technique.state-simulation.particles": 91,
-      "technique.state-simulation.reaction-diffusion": 13,
+      "technique.state-simulation.particles": 92,
+      "technique.state-simulation.reaction-diffusion": 15,
       "technique.state-simulation.temporal-accumulation": 109,
       "visual": 1000,
-      "visual.abstract-pattern": 123,
+      "visual.abstract-pattern": 124,
       "visual.abstract-pattern.fractal": 28,
       "visual.abstract-pattern.geometry-array": 51,
       "visual.abstract-pattern.glow-neon-abstract": 6,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
-      "visual.abstract-pattern.noise-texture": 16,
+      "visual.abstract-pattern.noise-texture": 17,
       "visual.abstract-pattern.tiling-voronoi": 17,
-      "visual.cosmic-sci-fi": 152,
+      "visual.cosmic-sci-fi": 151,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
       "visual.cosmic-sci-fi.energy-laser-plasma": 71,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 45,
+      "visual.cosmic-sci-fi.planet-moon": 44,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 10,
       "visual.material-object": 223,
@@ -482,8 +482,8 @@
         "visual.cosmic-sci-fi.spacecraft-structure",
         "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
-      "primary_visual_count": 152,
-      "all_path_count": 152
+      "primary_visual_count": 151,
+      "all_path_count": 151
     },
     {
       "id": "stars-galaxy",
@@ -515,8 +515,8 @@
       "depth": 2,
       "parent_path": "visual.cosmic-sci-fi",
       "children": [],
-      "primary_visual_count": 45,
-      "all_path_count": 45
+      "primary_visual_count": 44,
+      "all_path_count": 44
     },
     {
       "id": "black-hole-gravity",
@@ -710,8 +710,8 @@
         "visual.abstract-pattern.noise-texture",
         "visual.abstract-pattern.glow-neon-abstract"
       ],
-      "primary_visual_count": 123,
-      "all_path_count": 123
+      "primary_visual_count": 124,
+      "all_path_count": 124
     },
     {
       "id": "fractal",
@@ -765,8 +765,8 @@
       "depth": 2,
       "parent_path": "visual.abstract-pattern",
       "children": [],
-      "primary_visual_count": 16,
-      "all_path_count": 16
+      "primary_visual_count": 17,
+      "all_path_count": 17
     },
     {
       "id": "glow-neon-abstract",
@@ -951,7 +951,7 @@
         "technique.runtime"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 9357
+      "all_path_count": 9362
     },
     {
       "id": "geometry",
@@ -969,7 +969,7 @@
         "technique.geometry.two-d-sdf"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 1361
+      "all_path_count": 1360
     },
     {
       "id": "sdf-raymarching",
@@ -1024,7 +1024,7 @@
       "parent_path": "technique.geometry",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 181
+      "all_path_count": 180
     },
     {
       "id": "two-d-sdf",
@@ -1053,7 +1053,7 @@
         "technique.procedural-signal.fractal-folding"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 1502
+      "all_path_count": 1503
     },
     {
       "id": "hash-random",
@@ -1075,7 +1075,7 @@
       "parent_path": "technique.procedural-signal",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 562
+      "all_path_count": 563
     },
     {
       "id": "fbm",
@@ -1137,7 +1137,7 @@
         "technique.rendering-material.path-tracing"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 1657
+      "all_path_count": 1656
     },
     {
       "id": "normal-shadow-ao",
@@ -1148,7 +1148,7 @@
       "parent_path": "technique.rendering-material",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 604
+      "all_path_count": 603
     },
     {
       "id": "reflection-refraction-fresnel",
@@ -1306,7 +1306,7 @@
         "technique.state-simulation.cellular-automata"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 922
+      "all_path_count": 928
     },
     {
       "id": "multi-pass",
@@ -1361,7 +1361,7 @@
       "parent_path": "technique.state-simulation",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 91
+      "all_path_count": 92
     },
     {
       "id": "reaction-diffusion",
@@ -1372,7 +1372,7 @@
       "parent_path": "technique.state-simulation",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 13
+      "all_path_count": 15
     },
     {
       "id": "cellular-automata",
@@ -1383,7 +1383,7 @@
       "parent_path": "technique.state-simulation",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 6
+      "all_path_count": 9
     },
     {
       "id": "media-input",

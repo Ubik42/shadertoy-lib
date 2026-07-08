@@ -481,7 +481,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#722 Biological Particles / 高度压缩的多缓冲生态模拟、#855 The Chaos Factory / 太空、星云或天体视觉效果、#742 Lava blaster / 流体、烟雾或粒子类动态效果
+#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#722 Biological Particles / 高度压缩的多缓冲生态模拟、#855 The Chaos Factory / 太空、星云或天体视觉效果、#548 Satin Flow / 多 buffer 曲率驱动流动纹理
 
 **边界与注意**
 
@@ -709,7 +709,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 
 **对照阅读**
 
-#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#717 Volumetric 3D fluid / 太空、星云或天体视觉效果、#777 Vein Melter / Vein Melter 相关的程序视觉效果
+#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#383 single pass CFD / 这是一个单 buffer 的二维流体近似、#717 Volumetric 3D fluid / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -760,7 +760,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 - 深读：[doc](../../../deep-generated/shaders/Wt2BR1-Emergence_of_life.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 94
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_emergent_life_particle_slime_fluid）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪、Cubemap、键盘、纹理采样、法线_阴影_AO、体积渲染、依赖外部媒体
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 9，keyboard 2，texture 2，cubemap 1；预览 视觉可预览
 
@@ -784,7 +784,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 
 **对照阅读**
 
-#917 3D Water Box / 程序化水体或海面效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...
+#917 3D Water Box / 程序化水体或海面效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#383 single pass CFD / 这是一个单 buffer 的二维流体近似、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟
 
 **边界与注意**
 
@@ -797,7 +797,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 - 深读：[doc](../../../deep-generated/shaders/Mstczn-Satin_Flow.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_satin_flow_curvature_advection）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、法线、阴影、AO 与基础光照、曲线_线段距离、高度场追踪、键盘、抗锯齿、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 12，keyboard 1；预览 视觉可预览
 
@@ -821,7 +821,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 
 **对照阅读**
 
-#722 Biological Particles / 高度压缩的多缓冲生态模拟、#855 The Chaos Factory / 太空、星云或天体视觉效果、#742 Lava blaster / 流体、烟雾或粒子类动态效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader
+#742 Lava blaster / 流体、烟雾或粒子类动态效果、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#917 3D Water Box / 程序化水体或海面效果、#722 Biological Particles / 高度压缩的多缓冲生态模拟
 
 **边界与注意**
 
@@ -1540,7 +1540,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 
 **对照阅读**
 
-#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#414 Reaction Diffusion - 2 Pass / 两 pass 自反馈反应扩散 shader、#33 spilled / 用反馈纹理做出的快速黏稠流体 shader、#548 Satin Flow / 多 buffer 曲率驱动流动纹理
+#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#548 Satin Flow / 多 buffer 曲率驱动流动纹理、#414 Reaction Diffusion - 2 Pass / 两 pass 自反馈反应扩散 shader、#33 spilled / 用反馈纹理做出的快速黏稠流体 shader
 
 **边界与注意**
 
@@ -1615,7 +1615,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 
 **对照阅读**
 
-#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟
+#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#548 Satin Flow / 多 buffer 曲率驱动流动纹理、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader
 
 **边界与注意**
 
@@ -2071,7 +2071,7 @@ FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 mul
 
 **对照阅读**
 
-#140 curtain and ball / 多 buffer 布料物理实验、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟
+#140 curtain and ball / 多 buffer 布料物理实验、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#917 3D Water Box / 程序化水体或海面效果
 
 **边界与注意**
 
@@ -2185,7 +2185,7 @@ Buffer A 是整个状态模拟。step_simulation 读取当前像素值 val，先
 
 **对照阅读**
 
-#777 Vein Melter / Vein Melter 相关的程序视觉效果、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本、#958 Dynamical Flame / 太空、星云或天体视觉效果、#573 Magic Particles Multi-Pass / feedback motion blur 的魔法粒子 shader
+#777 Vein Melter / Vein Melter 相关的程序视觉效果、#383 single pass CFD / 这是一个单 buffer 的二维流体近似、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本、#958 Dynamical Flame / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -2299,7 +2299,7 @@ textureLod + mipmap 可以把同一局部 kernel 扩展成多尺度分析。；t
 
 **对照阅读**
 
-#917 3D Water Box / 程序化水体或海面效果、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#11 expansive reaction-diffusion / 这是一个“扩张式反应扩散”案例
+#917 3D Water Box / 程序化水体或海面效果、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#383 single pass CFD / 这是一个单 buffer 的二维流体近似
 
 **边界与注意**
 

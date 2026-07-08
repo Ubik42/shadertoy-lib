@@ -7,14 +7,14 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 ## Summary
 
 - Shader records: 1000
-- Queued records: 216
+- Queued records: 213
 - P0: 0
 - P1: 0
-- P2: 216
+- P2: 213
 - Second-pass reviewed in corpus: 1000
 - Needs second-pass review in corpus: 0
-- Quality-audited in corpus: 75
-- Needs quality audit in queue: 202
+- Quality-audited in corpus: 78
+- Needs quality audit in queue: 199
 
 ## Priority Counts
 
@@ -22,35 +22,32 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 |---|---:|
 | P0 | 0 |
 | P1 | 0 |
-| P2 | 216 |
+| P2 | 213 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
 | top-200-audit | 165 |
-| complex-technique | 129 |
-| multi-pass-feedback | 69 |
+| complex-technique | 126 |
+| multi-pass-feedback | 66 |
 | media-runtime-audit | 36 |
 | preview-or-render-issue | 30 |
-| preview-capability-gap | 25 |
-| interaction-audit | 22 |
+| preview-capability-gap | 22 |
+| interaction-audit | 19 |
 | rights-risk-review | 5 |
 
 ## Review State Counts
 
 | Review State | Count |
 |---|---:|
-| needs-quality-audit | 202 |
+| needs-quality-audit | 199 |
 | quality-audited | 14 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Review State | Audit Categories | Reasons |
 |---|---:|---|---|---|---|---|
-| P2 | 30 | [Anisotropic surface reconstruct<br>SPH 粒子各向异性液体重建 shader](../curation/deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) | csdfD2 | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 30 | [Moana Water Shader<br>可交互的体积水体 shader](../curation/deep-generated/shaders/wlsyzH-Moana_Water_Shader.md) | wlsyzH | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 30 | [FFT Fluid<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/wdBGWG-FFT_Fluid.md) | wdBGWG | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [Type 2 Supernova<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/lsyXDK-Type_2_Supernova.md) | lsyXDK | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [Volumetric 3D fluid<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/wlG3RW-Volumetric_3D_fluid.md) | wlG3RW | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [Lava blaster<br>流体、烟雾或粒子类动态效果](../curation/deep-generated/shaders/WdtXzs-Lava_blaster.md) | WdtXzs | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
@@ -128,4 +125,7 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 18 | [Planet Shadertoy<br>程序化行星飞行 demo](../curation/deep-generated/shaders/4tjGRh-Planet_Shadertoy.md) | 4tjGRh | needs-quality-audit | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 63).<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Contains sound pass; needs audio render/listening sample. |
 | P2 | 18 | [Xyptonjtroz<br>外星尘雾地表场景](../curation/deep-generated/shaders/4ts3z2-Xyptonjtroz.md) | 4ts3z2 | needs-quality-audit | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 74).<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Contains sound pass; needs audio render/listening sample. |
 | P2 | 18 | [Trailing the Twinkling Tunnel ..<br>极简 gyroid 隧道 audiovis shader](../curation/deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md) | WfcGWj | needs-quality-audit | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 131).<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Contains sound pass; needs audio render/listening sample. |
-| ... | ... | ... | ... | ... | ... | 136 more in JSON report |
+| P2 | 16 | [Rainforest<br>程序化山地雨林渲染器](../curation/deep-generated/shaders/4ttSWf-Rainforest.md) | 4ttSWf | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 6).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P2 | 16 | [Flame<br>简洁的距离场火焰 shader](../curation/deep-generated/shaders/MdX3zr-Flame.md) | MdX3zr | needs-quality-audit | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 14).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P2 | 16 | [Elevated<br>程序化山地飞行场景](../curation/deep-generated/shaders/MdX3Rr-Elevated.md) | MdX3Rr | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 18).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| ... | ... | ... | ... | ... | ... | 133 more in JSON report |

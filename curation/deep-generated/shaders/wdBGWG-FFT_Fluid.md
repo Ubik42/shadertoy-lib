@@ -8,38 +8,25 @@ source_url: https://www.shadertoy.com/view/wdBGWG
 local_folder: assets/love-top-1000/000145-wdBGWG-FFT_Fluid
 thumbnail: assets/love-top-1000/000145-wdBGWG-FFT_Fluid/thumbnail.jpg
 render_sample:
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_fft_spectral_fluid
 draft_source: curation/generated/shaders/wdBGWG-FFT_Fluid.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：FFT Fluid 主要归入 space-astronomy: 太空 / 星云 / 行星；fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+缩略图是黑白灰度的烟雾/纤维状流场：大片细丝被流动拉伸，中间有一条更亮的竖向涡带，左右两侧像扩散中的烟羽或染料。它不是太空、行星或星云题材；视觉上应按“灰度流体/烟雾纹理/频域流体模拟”理解。
 
-原始标签包括：fluid, diffusion, advection, fourier, greyscale, multipass, multipass。
+原始标签包括：fluid、diffusion、advection、fourier、greyscale、multipass。原始描述也明确说明：扩散与质量守恒在频域完成，平流在空间域完成，Space 键可切换 FFT 视图。
 
-原始描述线索：see http://www.dgp.toronto.edu/people/stam/reality/Research/pdf/jgt01.pdf Doing diffusion and conservation of mass in frequency, and only advection in the spatial domain. Only running at 30 fps since I used all the buffers twice. Space to toggle FFT view
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+本地没有生成 render sample，因此当前视觉判断主要依赖缩略图、metadata 和源码。后续前端若要展示，应补一组正常视图与 FFT 频谱视图截图。
 
 ## 代码理解
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。
+这是多 buffer 的 spectral fluid / FFT 流体实验。Common 提供复数运算和 FFT 分解控制：`FFT_DIR` 在 FORWARD/BACKWARD 间按帧切换，`setRadix()` 设置 x/y 方向分块尺寸，`cprod()`、`cis()`、`cexp()` 负责复数乘法和旋转因子。它不是 raymarch/SDF，也不是材质 shading 作品。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+四个 buffer 共同执行分解 FFT 管线：Buffer A 做 x 方向第一段变换，Buffer B 做 x 方向合并，Buffer C 做 y 方向第一段变换，Buffer D 做 y 方向合并和流体步骤。由于作者复用了所有 buffer 的 forward/backward 两套流程，运行速度标注为 30fps。
 
-- GLSL 行数：219
-- GLSL 字节数：5908
-- 主要函数名：`Hash`, `IHash`, `cexp`, `cis`, `cprod`, `dot2`, `factor`, `inp`, `mainImage`, `rand2`, `randn`, `setRadix`
-
-- bufferReads: 7
-- textureSamples: 2
-- loops: 2
-- noiseMentions: 3
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+流体逻辑集中在 Buffer D。FORWARD 阶段拿到频域速度后执行扩散衰减、去散度/不可压投影和可选长度保持；BACKWARD 阶段回到空间域并允许鼠标/键盘注入扰动。Image pass 在正常空间视图和 FFT 频谱视图之间切换显示。
 
 Pass 结构如下：
 
@@ -54,19 +41,20 @@ Pass 结构如下：
 
 ## 重写简介
 
-FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、lighting / material shading、temporal feedback / accumulation、simulation / iterative state。它还会采样 keyboard 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+FFT Fluid 是一个在 Shadertoy 多 buffer 中实现的频域流体模拟。它用四个 buffer 拆分 FFT，把扩散和不可压投影放到频域处理，再回到空间域做平流与扰动输入，最后显示灰度烟雾/染料式流场或 FFT 频谱视图。它适合作为“spectral fluid / shader 内 FFT / 频域扩散与投影”的稀有学习样本。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 复杂频域算法可以拆成多个 buffer pass，每个 pass 负责一个方向或一个 radix 阶段。
+- GLSL 中用 `vec2` 表示复数，再用 `cprod`/`cexp` 实现 FFT twiddle factor。
+- 对流体扩散和不可压投影，频域处理可以比空间域 Jacobi 迭代更直接。
+- 给前端同时展示空间视图和 FFT 视图，有助于理解“频域处理、空间域平流”的分工。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000145-wdBGWG-FFT_Fluid/thumbnail.jpg
+- 当前没有本地 render sample，只能以缩略图和源码为准；后续应补正常流场视图和 FFT view。
+- 代码是算法实验，视觉调色很克制，不适合作为“漂亮烟雾材质”直接参考。
+- FFT 拆 pass 对 buffer 顺序、帧奇偶和分辨率约束敏感，改动前必须先理解 `FFT_DIR` 与 `setRadix()`。
 
 ## 后续复查重点
 
@@ -82,6 +70,14 @@ FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 mul
 - 关键实现：Common 里用 `FFT_DIR` 按帧在 FORWARD/BACKWARD 之间切换，`setRadix` 按分解因子设置 x/y major/minor DFT 尺寸，`cprod`、`cis`、`cexp` 负责复数乘法和旋转因子。Buffer A/B/C/D 分别处理 x 方向分块、x 方向合并、y 方向分块、y 方向合并。
 - 流体步骤：描述和源码一致，扩散和质量守恒在频域完成，平流在空间域完成；Buffer D 在 forward 阶段对频域速度做衰减、去散度/投影和可选长度保持，backward 阶段用鼠标向速度场注入扰动。Space 键切换 FFT 频谱视图。
 - 学习价值：适合作为“在 Shadertoy buffer 里实现 FFT / spectral fluid”的稀有样本。后续研究频域扩散、不可压投影、四步 FFT pipeline、shader 内复数运算时优先索引。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 视觉证据：缩略图是灰度烟雾/纤维状流场，没有行星、卫星或太空结构；旧摘要里的“太空、星云或天体视觉效果”是机器草稿误判。
+- 分类结论：视觉主分类应是“抽象与图案 / 噪声纹理”或“灰度流体纹理”，学习主章节“流体、粒子、反应扩散与元胞自动机”正确。它的关键教学点是 spectral fluid，而不是宇宙题材。
+- 源码证据：Common 的 `FFT_DIR`、`setRadix()`、`cprod()`、`cis()`、`cexp()` 构成 FFT 基础；Buffer A/B/C/D 分别处理 x/y 方向分块与合并；Buffer D 在 FORWARD 阶段做频域衰减、去散度/投影，在 BACKWARD 阶段回到空间域并处理扰动输入；Image 支持 FFT 视图切换。
+- 运行能力：依赖 keyboard 和多级反馈 buffer；当前缺本地 render sample，应补正常流场与 FFT 频谱两张参考图。
 
 ## 结构化初稿来源
 

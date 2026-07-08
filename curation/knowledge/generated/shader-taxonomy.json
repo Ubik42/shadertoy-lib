@@ -1,24 +1,24 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T11:04:17.380Z",
+  "generated_at": "2026-07-08T11:07:47.140Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 123,
+      "visual.abstract-pattern": 124,
       "visual.abstract-pattern.fractal": 28,
       "visual.abstract-pattern.geometry-array": 51,
       "visual.abstract-pattern.glow-neon-abstract": 6,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
-      "visual.abstract-pattern.noise-texture": 16,
+      "visual.abstract-pattern.noise-texture": 17,
       "visual.abstract-pattern.tiling-voronoi": 17,
-      "visual.cosmic-sci-fi": 152,
+      "visual.cosmic-sci-fi": 151,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
       "visual.cosmic-sci-fi.energy-laser-plasma": 71,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 45,
+      "visual.cosmic-sci-fi.planet-moon": 44,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 10,
       "visual.material-object": 223,
@@ -66,10 +66,10 @@
       "visual.ui-game-education.tutorial-reference": 29
     },
     "all_paths": {
-      "technique": 9357,
-      "technique.geometry": 1361,
+      "technique": 9362,
+      "technique.geometry": 1360,
       "technique.geometry.analytic-intersection": 171,
-      "technique.geometry.curve-segment": 181,
+      "technique.geometry.curve-segment": 180,
       "technique.geometry.heightfield": 117,
       "technique.geometry.sdf-raymarching": 767,
       "technique.geometry.two-d-sdf": 70,
@@ -90,15 +90,15 @@
       "technique.postprocess.chromatic-rgb-shift": 64,
       "technique.postprocess.crt-glitch-scanline": 39,
       "technique.postprocess.tonemapping": 246,
-      "technique.procedural-signal": 1502,
+      "technique.procedural-signal": 1503,
       "technique.procedural-signal.domain-warp": 51,
       "technique.procedural-signal.fbm": 207,
       "technique.procedural-signal.fractal-folding": 203,
       "technique.procedural-signal.hash-random": 405,
-      "technique.procedural-signal.noise": 562,
+      "technique.procedural-signal.noise": 563,
       "technique.procedural-signal.voronoi-cellular": 74,
-      "technique.rendering-material": 1657,
-      "technique.rendering-material.normal-shadow-ao": 604,
+      "technique.rendering-material": 1656,
+      "technique.rendering-material.normal-shadow-ao": 603,
       "technique.rendering-material.path-tracing": 86,
       "technique.rendering-material.pbr-brdf": 82,
       "technique.rendering-material.reflection-refraction-fresnel": 384,
@@ -113,27 +113,27 @@
       "technique.runtime.preview-issue": 50,
       "technique.runtime.visual-only": 86,
       "technique.runtime.volume-resource": 15,
-      "technique.state-simulation": 922,
-      "technique.state-simulation.cellular-automata": 6,
+      "technique.state-simulation": 928,
+      "technique.state-simulation.cellular-automata": 9,
       "technique.state-simulation.feedback-buffer": 280,
       "technique.state-simulation.fluid": 120,
       "technique.state-simulation.multi-pass": 303,
-      "technique.state-simulation.particles": 91,
-      "technique.state-simulation.reaction-diffusion": 13,
+      "technique.state-simulation.particles": 92,
+      "technique.state-simulation.reaction-diffusion": 15,
       "technique.state-simulation.temporal-accumulation": 109,
       "visual": 1000,
-      "visual.abstract-pattern": 123,
+      "visual.abstract-pattern": 124,
       "visual.abstract-pattern.fractal": 28,
       "visual.abstract-pattern.geometry-array": 51,
       "visual.abstract-pattern.glow-neon-abstract": 6,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
-      "visual.abstract-pattern.noise-texture": 16,
+      "visual.abstract-pattern.noise-texture": 17,
       "visual.abstract-pattern.tiling-voronoi": 17,
-      "visual.cosmic-sci-fi": 152,
+      "visual.cosmic-sci-fi": 151,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
       "visual.cosmic-sci-fi.energy-laser-plasma": 71,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 45,
+      "visual.cosmic-sci-fi.planet-moon": 44,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 10,
       "visual.material-object": 223,
@@ -5691,7 +5691,7 @@
       "evidence": {
         "visual_score": 60,
         "matched_terms": [
-          "Satin Flow|single pass CFD|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|CFD|curvature-driven advection|fluid texture|dye field|self-advection",
+          "Satin Flow|single pass CFD|FFT Fluid|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|频域流体|FFT 频域|烟雾流场|纤维状流场|CFD|curvature-driven advection|fluid texture|dye field|self-advection|spectral fluid|frequency-domain fluid",
           "input:music",
           "music|FFT|spectrum|音频|频谱",
           "input:texture",
@@ -6234,7 +6234,7 @@
       "evidence": {
         "visual_score": 60,
         "matched_terms": [
-          "Satin Flow|single pass CFD|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|CFD|curvature-driven advection|fluid texture|dye field|self-advection",
+          "Satin Flow|single pass CFD|FFT Fluid|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|频域流体|FFT 频域|烟雾流场|纤维状流场|CFD|curvature-driven advection|fluid texture|dye field|self-advection|spectral fluid|frequency-domain fluid",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -9227,7 +9227,7 @@
       "evidence": {
         "visual_score": 82,
         "matched_terms": [
-          "Satin Flow|single pass CFD|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|CFD|curvature-driven advection|fluid texture|dye field|self-advection",
+          "Satin Flow|single pass CFD|FFT Fluid|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|频域流体|FFT 频域|烟雾流场|纤维状流场|CFD|curvature-driven advection|fluid texture|dye field|self-advection|spectral fluid|frequency-domain fluid",
           "反应扩散|reactiondiffusion",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
@@ -10863,7 +10863,7 @@
       "evidence": {
         "visual_score": 76,
         "matched_terms": [
-          "Satin Flow|single pass CFD|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|CFD|curvature-driven advection|fluid texture|dye field|self-advection",
+          "Satin Flow|single pass CFD|FFT Fluid|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|频域流体|FFT 频域|烟雾流场|纤维状流场|CFD|curvature-driven advection|fluid texture|dye field|self-advection|spectral fluid|frequency-domain fluid",
           "噪声纹理|程序纹理|noise texture|procedural texture|fbm|domain warp",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "domain warp|warping|warp|域扭曲",
@@ -20486,7 +20486,7 @@
       "evidence": {
         "visual_score": 60,
         "matched_terms": [
-          "Satin Flow|single pass CFD|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|CFD|curvature-driven advection|fluid texture|dye field|self-advection",
+          "Satin Flow|single pass CFD|FFT Fluid|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|频域流体|FFT 频域|烟雾流场|纤维状流场|CFD|curvature-driven advection|fluid texture|dye field|self-advection|spectral fluid|frequency-domain fluid",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -26711,7 +26711,7 @@
       "evidence": {
         "visual_score": 60,
         "matched_terms": [
-          "Satin Flow|single pass CFD|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|CFD|curvature-driven advection|fluid texture|dye field|self-advection",
+          "Satin Flow|single pass CFD|FFT Fluid|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|频域流体|FFT 频域|烟雾流场|纤维状流场|CFD|curvature-driven advection|fluid texture|dye field|self-advection|spectral fluid|frequency-domain fluid",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -31328,15 +31328,16 @@
         "technique.media-input.cubemap",
         "technique.media-input.keyboard",
         "technique.media-input.texture-sampling",
+        "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
+        "technique.state-simulation.cellular-automata",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.particles",
         "technique.state-simulation.reaction-diffusion"
       ],
       "secondary_label_paths": [
@@ -31344,15 +31345,16 @@
         "技术实现/音视频与输入/Cubemap",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/纹理采样",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
+        "技术实现/状态与模拟/元胞自动机",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/反应扩散"
       ],
       "all_paths": [
@@ -31360,15 +31362,16 @@
         "technique.media-input.cubemap",
         "technique.media-input.keyboard",
         "technique.media-input.texture-sampling",
+        "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
+        "technique.state-simulation.cellular-automata",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.particles",
         "technique.state-simulation.reaction-diffusion",
         "visual.material-object.liquid-slime-gel"
       ],
@@ -31384,14 +31387,14 @@
           "input:cubemap",
           "input:keyboard",
           "keyboard|键盘",
-          "reactiondiffusion|反应扩散",
+          "cellular automata|game of life|元胞自动机|life board",
           "topic:simulation-fluid",
+          "reactiondiffusion|反应扩散",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:volumetric-clouds",
-          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
-          "particle|particles|粒子"
+          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射"
         ],
         "topics": [
           "volumetric-clouds",
@@ -31420,7 +31423,7 @@
           "texture": 2
         },
         "preview_capability": "visual-only",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_emergent_life_particle_slime_fluid"
       }
     },
     {
@@ -34293,61 +34296,73 @@
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.noise",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
+        "technique.state-simulation.cellular-automata",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
-        "technique.state-simulation.multi-pass"
+        "technique.state-simulation.multi-pass",
+        "technique.state-simulation.particles",
+        "technique.state-simulation.reaction-diffusion"
       ],
       "secondary_label_paths": [
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
+        "技术实现/状态与模拟/元胞自动机",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线"
+        "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/粒子系统",
+        "技术实现/状态与模拟/反应扩散"
       ],
       "all_paths": [
         "technique.media-input.keyboard",
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.noise",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
+        "technique.state-simulation.cellular-automata",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
+        "technique.state-simulation.particles",
+        "technique.state-simulation.reaction-diffusion",
         "visual.abstract-pattern.noise-texture"
       ],
       "confidence": 0.95,
       "evidence": {
         "visual_score": 60,
         "matched_terms": [
-          "Satin Flow|single pass CFD|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|CFD|curvature-driven advection|fluid texture|dye field|self-advection",
+          "Satin Flow|single pass CFD|FFT Fluid|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|频域流体|FFT 频域|烟雾流场|纤维状流场|CFD|curvature-driven advection|fluid texture|dye field|self-advection|spectral fluid|frequency-domain fluid",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
           "keyboard|键盘",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
+          "cellular automata|game of life|元胞自动机|life board",
+          "topic:simulation-fluid",
+          "reactiondiffusion|反应扩散",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
-          "reflection|refraction|fresnel|reflect|refract|反射|折射",
-          "topic:lighting-materials",
-          "hash|random|rand (|随机"
+          "reflection|refraction|fresnel|reflect|refract|反射|折射"
         ],
         "topics": [
           "shader-fundamentals",
@@ -34358,6 +34373,7 @@
           "postprocessing",
           "multi-pass-feedback",
           "simulation-fluid",
+          "patterns-geometry",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -48358,74 +48374,74 @@
       "primary_visual_path": "visual.abstract-pattern.noise-texture",
       "primary_visual_label_path": "主分类/抽象与图案/噪声纹理",
       "secondary_paths": [
-        "technique.geometry.curve-segment",
         "technique.geometry.heightfield",
         "technique.media-input.keyboard",
         "technique.postprocess.antialiasing",
         "technique.postprocess.blur-gaussian-bokeh",
-        "technique.procedural-signal.noise",
-        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
+        "technique.state-simulation.cellular-automata",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
-        "technique.state-simulation.multi-pass"
+        "technique.state-simulation.multi-pass",
+        "technique.state-simulation.particles",
+        "technique.state-simulation.reaction-diffusion"
       ],
       "secondary_label_paths": [
-        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/高度场追踪",
         "技术实现/音视频与输入/键盘",
         "技术实现/后处理/抗锯齿",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
+        "技术实现/状态与模拟/元胞自动机",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线"
+        "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/粒子系统",
+        "技术实现/状态与模拟/反应扩散"
       ],
       "all_paths": [
-        "technique.geometry.curve-segment",
         "technique.geometry.heightfield",
         "technique.media-input.keyboard",
         "technique.postprocess.antialiasing",
         "technique.postprocess.blur-gaussian-bokeh",
-        "technique.procedural-signal.noise",
-        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
+        "technique.state-simulation.cellular-automata",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
+        "technique.state-simulation.particles",
+        "technique.state-simulation.reaction-diffusion",
         "visual.abstract-pattern.noise-texture"
       ],
       "confidence": 0.95,
       "evidence": {
         "visual_score": 60,
         "matched_terms": [
-          "Satin Flow|single pass CFD|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|CFD|curvature-driven advection|fluid texture|dye field|self-advection",
+          "Satin Flow|single pass CFD|FFT Fluid|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|频域流体|FFT 频域|烟雾流场|纤维状流场|CFD|curvature-driven advection|fluid texture|dye field|self-advection|spectral fluid|frequency-domain fluid",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "input:keyboard",
           "keyboard|键盘",
+          "cellular automata|game of life|元胞自动机|life board",
+          "topic:simulation-fluid",
+          "reactiondiffusion|反应扩散",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
-          "antialias|AA|FXAA|抗锯齿",
-          "topic:volumetric-clouds"
+          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场"
         ],
         "topics": [
           "procedural-noise",
@@ -48434,7 +48450,9 @@
           "postprocessing",
           "multi-pass-feedback",
           "simulation-fluid",
-          "interaction-game-ui"
+          "patterns-geometry",
+          "interaction-game-ui",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "curvature",
@@ -48452,7 +48470,7 @@
           "keyboard": 1
         },
         "preview_capability": "visual-only",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_satin_flow_curvature_advection"
       }
     },
     {
@@ -59449,8 +59467,8 @@
       "sequence": 675,
       "source_url": "https://www.shadertoy.com/view/wdBGWG",
       "document_path": "curation/deep-generated/shaders/wdBGWG-FFT_Fluid.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.abstract-pattern.noise-texture",
+      "primary_visual_label_path": "主分类/抽象与图案/噪声纹理",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
@@ -59498,13 +59516,14 @@
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.abstract-pattern.noise-texture"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 76,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "Satin Flow|single pass CFD|FFT Fluid|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|频域流体|FFT 频域|烟雾流场|纤维状流场|CFD|curvature-driven advection|fluid texture|dye field|self-advection|spectral fluid|frequency-domain fluid",
+          "噪声纹理|程序纹理|noise texture|procedural texture|fbm|domain warp",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -59518,8 +59537,7 @@
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
-          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
-          "mouse|iMouse|鼠标"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "raymarching-sdf",

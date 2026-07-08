@@ -117,7 +117,7 @@ const visualRules: Rule[] = [
   { path: 'visual.abstract-pattern.kaleidoscope-mirror', signals: terms([['万花筒|镜像|kaleidoscope|mirror|symmetry', 18]]) },
   { path: 'visual.abstract-pattern.tiling-voronoi', topicBoosts: ['patterns-geometry'], signals: terms([['平铺|truchet|voronoi|tiling|tiles?|cellular|hex', 18]]) },
   { path: 'visual.abstract-pattern.geometry-array', topicBoosts: ['patterns-geometry'], signals: terms([['几何阵列|几何|geometry|lattice|grid|array|polyhedron|primitive', 14]]) },
-  { path: 'visual.abstract-pattern.noise-texture', topicBoosts: ['procedural-noise'], signals: terms([['Satin Flow|single pass CFD|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|CFD|curvature-driven advection|fluid texture|dye field|self-advection', 60], ['噪声纹理|程序纹理|noise texture|procedural texture|fbm|domain warp', 16], ['反应扩散|reaction.?diffusion', 22]]) },
+  { path: 'visual.abstract-pattern.noise-texture', topicBoosts: ['procedural-noise'], signals: terms([['Satin Flow|single pass CFD|FFT Fluid|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|频域流体|FFT 频域|烟雾流场|纤维状流场|CFD|curvature-driven advection|fluid texture|dye field|self-advection|spectral fluid|frequency-domain fluid', 60], ['噪声纹理|程序纹理|noise texture|procedural texture|fbm|domain warp', 16], ['反应扩散|reaction.?diffusion', 22]]) },
   { path: 'visual.abstract-pattern.glow-neon-abstract', topicBoosts: ['space-energy'], signals: terms([['发光抽象|霓虹|glow|neon|abstract|orb|vortex', 15]]) },
   { path: 'visual.postprocess-media.blur-dof-bokeh', signals: terms([['模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field', 20]]) },
   { path: 'visual.postprocess-media.bloom-glow', signals: terms([['bloom|glow|辉光|光晕', 18]]) },
