@@ -48,12 +48,12 @@ npm run taxonomy:build
 - `lighting-materials` (772): Lighting / Materials
 - `path-tracing` (108): Path Tracing / Ray Tracing
 - `postprocessing` (436): Postprocess / Image Filter
-- `multi-pass-feedback` (348): Multi-pass / Feedback
+- `multi-pass-feedback` (349): Multi-pass / Feedback
 - `simulation-fluid` (233): Simulation / Fluid State
 - `patterns-geometry` (443): Patterns / Geometry / Tiling
-- `space-energy` (352): Space / Fire / Energy
+- `space-energy` (353): Space / Fire / Energy
 - `audio-sound` (225): Audio / Sound
-- `interaction-game-ui` (385): Interaction / Game / UI
+- `interaction-game-ui` (386): Interaction / Game / UI
 - `texture-media` (786): Texture / Media Sampling
 - `optimization-code-golf` (154): Optimization / Code Golf
 - `visual-composition` (697): Visual Composition / Style

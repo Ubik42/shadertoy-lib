@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T07:32:23.945Z",
+  "generated_at": "2026-07-08T07:34:48.983Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -74798,6 +74798,7 @@
           "postprocessing",
           "multi-pass-feedback",
           "patterns-geometry",
+          "interaction-game-ui",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -77083,6 +77084,8 @@
           "input:cubemap",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
+          "buffer [a-d]|multipass|多 pass",
+          "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "input:texture",
@@ -77091,13 +77094,13 @@
           "voxel|DDA|grid traversal|体素|网格遍历",
           "voronoi|cellular|worley|iqnoise",
           "tonemap|tonemap|ACES|gamma|色调映射",
-          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "buffer [a-d]|multipass|多 pass"
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
           "lighting-materials",
+          "multi-pass-feedback",
           "patterns-geometry",
           "texture-media",
           "visual-composition"
@@ -89516,6 +89519,7 @@
           "volumetric-clouds",
           "water-terrain-nature",
           "lighting-materials",
+          "space-energy",
           "texture-media",
           "optimization-code-golf",
           "visual-composition"

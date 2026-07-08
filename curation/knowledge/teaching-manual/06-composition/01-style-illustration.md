@@ -38,7 +38,7 @@
 | #961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例 | 已深读，已有二次复查记录（reviewed_visual_and_code_papercut_lightbox） | 多层纸雕灯箱森林的 shader 工程案例。它先在 Buffer A 缓存程序树，再在 Buffer B/C/D 生成并打包 12 层剪纸 mask，最后在 Image pass 中把这些 mask 作为一组相隔固定深度的平面放进盒体，通… | [doc](../../../deep-generated/shaders/tsfGW4-Paper-cut_Light_Box.md) |
 | #452 Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》... | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个用 SDF 和渐进采样重现 Escher《Waterfall》的 procedural graphics shader。它把不可能几何拆成水渠、房屋、水车、瀑布、阶梯等 SDF 模块，利用固定正交构图和重复/旋转制造视觉悖论，再通过自… | [doc](../../../deep-generated/shaders/ts2cWD-Waterfall_-_Procedural_GFX.md) |
 | #465 Painting with Code Demo / 纯 2D 程序绘画 demo | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个纯 2D 程序绘画 demo。它把插画拆成天空、云、山、田地和多层向日葵 field，用线段、极坐标花瓣、三角波山脉、重复格和噪声纹理逐层叠色，展示如何不用几何/模型也能写出完整风景图。 | [doc](../../../deep-generated/shaders/dtSfzR-Painting_with_Code_Demo.md) |
-| #762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本 | 已深读，建议二次审计（reviewed_visual_and_code_sound） | Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audiovis 样本。它用简单平面求交组织远近层次，再在每层内部用 SDF 拼管道、齿轮、人物和机甲；声音侧用噪声和 echo 合成蒸汽机械感。适合… | [doc](../../../deep-generated/shaders/Xd2GW3-Industry_II_sound_.md) |
+| #762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本 | 已深读，已有二次复查记录（reviewed_visual_and_code_sound） | Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audiovis 样本。它用简单平面求交组织远近层次，再在每层内部用 SDF 拼管道、齿轮、人物和机甲；声音侧用噪声和 echo 合成蒸汽机械感。适合… | [doc](../../../deep-generated/shaders/Xd2GW3-Industry_II_sound_.md) |
 | #217 Power (Chainsaw Man) / 用 2D SDF 分层绘制的 Power 角色肖像 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个用 2D SDF 分层绘制的 Power 角色肖像 shader。它把动漫头像拆成头发、脸、嘴、牙齿、身体和液滴等矢量层，通过 Bezier 距离场、遮罩和 alpha 合成还原粗黑描边的手绘插画效果。 | [doc](../../../deep-generated/shaders/cljGR3-Power_Chainsaw_Man_.md) |
 | #957 80's raymarching / 经典 synthwave 网格日落 raymarch shader | 已深读，已有二次复查记录（reviewed_visual_and_code_synthwave_raymarch_crt_music） | 一个经典 synthwave 网格日落 raymarch shader。它用单个 displaced plane、skydome 太阳、世界坐标网格线和距离雾生成主场景，再用 RGB shift、扫描线和噪声塑造旧 CRT 屏幕质感；mu… | [doc](../../../deep-generated/shaders/lsVSRt-80_s_raymarching.md) |
 | #48 up in the cloud sea / 分层插画云海 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个分层插画云海 shader。它用 fbm 生成多条水平云轮廓，通过阈值分层填色做出橙红云海，再用简单 box 几何画桥和列车，并以前景雾层制造视差和运动感。适合学习非写实云层、程序插画、有限形状绘制和 parallax layer c… | [doc](../../../deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md) |
@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本 | 已深读，建议二次审计（reviewed_visual_and_code_sound） | Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audiovis 样本。它用简单平面求交组织远近层次，再在每层内部用 SDF 拼管道、齿轮、人物和机甲；声音侧用噪声和 echo 合成蒸汽机械感。适合… | [doc](../../../deep-generated/shaders/Xd2GW3-Industry_II_sound_.md) |
 | #763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本 | 已深读，建议二次审计（reviewed_visual_and_code_creepy_mountains_2d） | 一个很适合学习 2D 氛围剪影的样本。它不用真实体积光，而是多次缩放采样剪影场，把遮挡图案积累成逆光雾效；树、鸟和山脊都由小函数程序化生成。 | [doc](../../../deep-generated/shaders/Xlf3Rj-Creepy_Mountains.md) |
 | #987 Just snow / 纯程序多层视差降雪 shader | 已深读，建议二次审计（reviewed_visual_and_code_hash_parallax_snow_dof_deep） | 一个纯程序多层视差降雪 shader。它把屏幕切成许多随深度缩放的格子层，每层用 hash 在格子内放置随机雪片，再用层编号控制风向、下落速度、大小、亮度和虚焦程度。视觉上看似简单白点，技术上是一个完整的 2D parallax part… | [doc](../../../deep-generated/shaders/ldsGDn-Just_snow.md) |
 
@@ -68,7 +67,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 33，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 34，二次审计候选 26
 
 高频辅助技术：
 
@@ -276,7 +275,7 @@
 - 深读：[doc](../../../deep-generated/shaders/Xd2GW3-Industry_II_sound_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sound）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound）
 - 技术标签：音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、2D SDF 图形、麦克风_摄像头、音乐 FFT、Sound Pass 合成声音
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 

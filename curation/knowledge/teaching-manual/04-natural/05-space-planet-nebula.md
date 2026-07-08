@@ -60,7 +60,6 @@
 | #821 Kepler 256o / 解析球体行星渲染样本 | 已深读，建议二次审计（reviewed_visual_and_code_kepler_planet_cc0） | 一个解析球体行星渲染样本。它适合学习行星纹理合成、双恒星光照、背景星空、简单大气边缘和水面反射的组合方式。 | [doc](../../../deep-generated/shaders/XsjGRd-Kepler_256o.md) |
 | #935 in space / 极坐标线场与行星地平线合成的太空图形 shader | 已深读，建议二次审计（reviewed_visual_and_code_polar_space_lines_planet_horizon_deep） | 一个极坐标线场与行星地平线合成的太空图形 shader。它在屏幕空间把坐标转成极坐标，用分区编号、fbm、fwidth 抗锯齿和多频 palette 生成弧形轨道线；再用视线方向构造行星地平线 glow，最后通过 ACES 风格调色把线场… | [doc](../../../deep-generated/shaders/sldGDf-in_space.md) |
 | #929 BlackHole / 朴素黑洞引力弯曲 shader | 已深读，建议二次审计（reviewed_visual_and_code_naive_gravity_bent_blackhole_deep） | 一个朴素黑洞引力弯曲 shader。它把每条屏幕射线当作粒子路径，固定步长积分位置，并用指向黑洞中心的 1/r 项不断改变射线方向；当路径穿过被压扁的 torus 吸积盘时，根据极坐标纹理和半径衰减累积金色光，进入黑洞球体后停止贡献。结果… | [doc](../../../deep-generated/shaders/XdjXDy-BlackHole.md) |
-| #853 Starship_reentry / 屏幕空间高速光轨 shader | 已深读，建议二次审计（reviewed_visual_and_code_screen_space_reentry_streaks_deep） | Starship_reentry 是一个屏幕空间高速光轨 shader。它没有真实飞船和大气，而是把屏幕坐标拉成斜向运动空间，再用 50 次循环叠加受 fbm 扰动的亮度奇异点，最后通过 tanh 压缩得到再入火光的白芯、橙色尾焰和烟雾拖… | [doc](../../../deep-generated/shaders/XX3fDH-Starship_reentry.md) |
 
 本章学习目标：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
@@ -70,7 +69,7 @@
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
-- 整理质量：初次深读 40，二次复查 35，二次审计候选 40
+- 整理质量：初次深读 40，二次复查 36，二次审计候选 40
 
 高频辅助技术：
 
@@ -1598,7 +1597,7 @@ Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 
 - 深读：[doc](../../../deep-generated/shaders/XX3fDH-Starship_reentry.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_screen_space_reentry_streaks_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_screen_space_reentry_streaks_deep）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、fBM_多层噪声、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

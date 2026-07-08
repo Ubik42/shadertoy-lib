@@ -54,6 +54,14 @@ Pass 结构如下：
 - Metadata 中存在 cubemap 侧面历史 404 记录，当前本地只确认基础 cubemap seed 文件存在。
 - 体素分辨率和手动插值决定细节上限，仍无法完全等同实时高精度 Voronoi 计算。
 
+## 二次复查记录
+
+这个条目应放在“预计算体数据与多 pass 打包”章节。它的视觉是 cellular metal surface，但真正值得学的是工程策略：把昂贵的 3D Voronoi/isovalue 预先写进 cubemap，再在 Image pass 中平滑采样，用有限的实时成本渲染复杂表面。
+
+Common 里的 packed volume 坐标转换必须拆开讲。`dimsVox=160^3`、`cubemapRes=1024`、RGBA 四通道打包 x 方向相邻体素，这些设计说明 shader 并不只是“画几何”，也可以把纹理当作小型数据库。`texMapSmoothCh()` 手动做 8 角插值，则解决了离散体素读取的平滑问题。
+
+教学手册里应把它和 feedback buffer、heightmap buffer、volume atlas 放在一起。它代表“先计算场，再渲染场”的路线；和普通 raymarch 每步实时算 Voronoi 相比，本例把成本转移到初始化 pass，换来更复杂的可采样场。前端查看器若要完整支持它，cubemap pass 初始化顺序就是关键。
+
 ## 后续复查重点
 
 - 前端主题补充 `multi-pass-cubemap`, `packed-volume`, `voronoi-cellular`, `precomputed-isosurface`。

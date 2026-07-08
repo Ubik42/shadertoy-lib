@@ -82,6 +82,14 @@ Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audi
 - thumbnail: assets/love-top-1000/000136-Xd2GW3-Industry_II_sound_/thumbnail.jpg
 - no external media dependency detected
 
+## 二次复查记录
+
+这个条目应作为“GLSL 直接合成声音”的核心案例。它不是 music/audio texture 可视化，而是 Sound pass 通过 `mainSound` 自己生成工业噪声、低频敲击、金属质感和 echo。对本工程音频支持来说，它比普通 music 输入更能验证 sound pass 管线。
+
+视觉侧也很适合教学，因为它不是 raymarch，而是多平面剪影。`plane(ro,rd,n,d)` 把相机射线投到固定深度平面，每层再用 2D SDF 函数画管道、齿轮、人物、机甲和工厂远景。近黑远灰的层级足以建立空间，不需要真实光照。
+
+声音侧应拆成三个概念：`engine1/nse` 提供机械底噪，`phase/wf2` 提供随时间启动和停顿的音色，`echo` 用多 tap delay 和左右声道交替制造空间感。手册里要明确它和画面只是风格同步，不共享精确状态；但作为“同一 shader 同时生成视觉和声音”的教材非常重要。
+
 ## 后续复查重点
 
 - 本地 viewer 可把这篇作为 sound pass 支持的样本，检查音频按钮、静音控制和生成时长。

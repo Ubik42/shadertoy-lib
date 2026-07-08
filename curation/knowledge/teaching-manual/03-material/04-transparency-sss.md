@@ -41,7 +41,7 @@
 | #615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3） | 胎儿羊膜 SDF 有机体 shader。它用软并集胶囊和球体搭出胎儿、四肢、五官和脐带，再用球形边界、折射式射线弯曲、AO、Fresnel 和简化次表面散射塑造子宫中的半透明红光。适合学习复杂 SDF 角色拆件、包围体优化和廉价 SSS。 | [doc](../../../deep-generated/shaders/lldyWn-_SH18_BabyToy.md) |
 | #15 Snail / 高度完整的程序化微距自然场景 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个高度完整的程序化微距自然场景。它用 SDF 构造蜗牛身体、壳、触角、叶片和水滴，并把不透明材质、透明水滴、SSS、软阴影、纹理细节和背景虚化组合成摄影感画面。适合学习复杂有机体建模、透明/不透明分层和微距构图。 | [doc](../../../deep-generated/shaders/ld3Gz2-Snail.md) |
 | #51 Goo / 半透明黏液材质 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个半透明黏液材质 shader。它用噪声 SDF raymarch 出软体形状，再结合 GGX 高光、次表面散射估计、后期模糊、色差和 filmic Reinhard tone mapping，得到柔软、透亮、浅绿色的 goo/slim… | [doc](../../../deep-generated/shaders/lllBDM-Goo.md) |
-| #752 Transparent Lattice / 透明晶格体积累积 shader | 已深读，建议二次审计（reviewed_visual_and_code_transparent_lattice） | 一个透明晶格体积累积 shader。它用重复 SDF 生成方管 lattice，但渲染时不只取最近命中，而是在沿 ray 靠近表面的多个层次上累积点光、Fresnel 和高光，形成玻璃迷宫般的半透明厚度。 | [doc](../../../deep-generated/shaders/Xd3SDs-Transparent_Lattice.md) |
+| #752 Transparent Lattice / 透明晶格体积累积 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_transparent_lattice） | 一个透明晶格体积累积 shader。它用重复 SDF 生成方管 lattice，但渲染时不只取最近命中，而是在沿 ray 靠近表面的多个层次上累积点光、Fresnel 和高光，形成玻璃迷宫般的半透明厚度。 | [doc](../../../deep-generated/shaders/Xd3SDs-Transparent_Lattice.md) |
 | #422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验 | 已深读，已有二次复查记录（reviewed_code_preview_limited） | 一个体积纹理驱动的 SDF lattice 材质实验。它把重复球/柱单元组成有机网格，用 volume noise 破坏规则度，再用简化 raymarch、GGX 和短程内部采样模拟半透明次表面散射。 | [doc](../../../deep-generated/shaders/wljSz1-Subsurface_lattice.md) |
 
 ### 横向比较顺序
@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #900 subsurface lighting model / SSS 近似材质测试 shader | 已深读，建议二次审计（reviewed_visual_and_code_subsurface_lighting_model） | 一个 SSS 近似材质测试 shader。它用 10 个解析球体对比皮肤和叶片材质，通过 Lambert、preintegrated-style SSS、GGX 高光和 Schlick Fresnel 展示不同 subsurface 半径… | [doc](../../../deep-generated/shaders/dltGWl-subsurface_lighting_model.md) |
-| #752 Transparent Lattice / 透明晶格体积累积 shader | 已深读，建议二次审计（reviewed_visual_and_code_transparent_lattice） | 一个透明晶格体积累积 shader。它用重复 SDF 生成方管 lattice，但渲染时不只取最近命中，而是在沿 ray 靠近表面的多个层次上累积点光、Fresnel 和高光，形成玻璃迷宫般的半透明厚度。 | [doc](../../../deep-generated/shaders/Xd3SDs-Transparent_Lattice.md) |
 
 本章学习目标：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。
 
@@ -67,7 +66,7 @@
 - 难度范围：3-5
 - 角色结构：核心 6，教程 3，进阶 3，参考 2，案例 1，封顶 1
 - 预览能力：完整可预览 11，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 16，二次复查 14，二次审计候选 15
+- 整理质量：初次深读 16，二次复查 15，二次审计候选 15
 
 高频辅助技术：
 
@@ -359,7 +358,7 @@ SDF 软体材质可以用噪声扰动体积边界。；次表面散射可通过�
 - 深读：[doc](../../../deep-generated/shaders/Xd3SDs-Transparent_Lattice.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_transparent_lattice）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_transparent_lattice）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、云、雾、烟与体积积分、SDF_Raymarching、法线_阴影_AO、反射_折射_Fresnel、次表面散射、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

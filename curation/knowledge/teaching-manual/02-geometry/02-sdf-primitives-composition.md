@@ -39,7 +39,7 @@
 | #143 HOWTO: Ray Marching / ray marching 入门教学 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 ray marching 入门教学 shader。它用 LESSON 宏把 SDF primitive、布尔运算、空间变换、重复、形变、位移、混合、反射和透明等概念放进同一套 renderer 中，让学习者通过切换课程编号观察不同距… | [doc](../../../deep-generated/shaders/XllGW4-HOWTO_Ray_Marching.md) |
 | #293 Ray Marching: Part 1 / SDF ray marching 入门教程 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 SDF ray marching 入门教程 shader。它只渲染一个单位球，用最短距离步进演示如何从相机射线找到表面命中，并用红/黑二值颜色展示命中结果。 | [doc](../../../deep-generated/shaders/llt3R4-Ray_Marching_Part_1.md) |
 | #693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目 | 已深读，已有二次复查记录（reviewed_visual_and_code_cc0_tutorial） | 这是一个非常适合人类学习的 SDF 教程条目。它没有炫技压缩，反而把 raymarching 的每一步用长变量名和注释展开：如何生成相机射线，如何用 SDF 表示球和盒子，如何用距离作为步长前进，如何求法线和上色。 | [doc](../../../deep-generated/shaders/Xl2XWt-SDF_Tutorial_1_box_balloon.md) |
-| #804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架 | 已深读，可直接学习（reviewed_visual_and_code_raymarch_template_mit） | 一个结构清晰的 SDF raymarch 入门骨架。它把 shape、distance query、march、normal、camera ray 和 basic shading 都拆成独立函数，适合作为新 shader 的最小起点。 | [doc](../../../deep-generated/shaders/WtGXDD-RayMarching_starting_point.md) |
+| #804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架 | 已深读，已有二次复查记录（reviewed_visual_and_code_raymarch_template_mit） | 一个结构清晰的 SDF raymarch 入门骨架。它把 shape、distance query、march、normal、camera ray 和 basic shading 都拆成独立函数，适合作为新 shader 的最小起点。 | [doc](../../../deep-generated/shaders/WtGXDD-RayMarching_starting_point.md) |
 | #672 Ray Marching: Part 2 / ray marching 教程 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_raymarching_tutorial_part2） | 一个 ray marching 教程 shader。它用最小 SDF 场景渲染单个球体，完整展示从相机射线、sphere tracing、有限差分法线到 Phong 光照的基础流程。 | [doc](../../../deep-generated/shaders/lt33z7-Ray_Marching_Part_2.md) |
 | #461 Raymarching Basic / 极简 raymarching 基础示例 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个极简 raymarching 基础示例。它用一个 map 函数混合重复圆管和正弦墙面，沿时间前进的相机做 sphere tracing，再用距离和 ray 方向直接上色，展示 SDF marcher 的最小可运行结构。 | [doc](../../../deep-generated/shaders/Ml2XRD-Raymarching_Basic.md) |
 | #756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... | 已深读，建议二次审计（reviewed_visual_and_code_mit） | 一个用解析二次 Bezier 距离函数构造三维有机曲线的 raymarch shader。它把曲线最近点、连续段生成、曲线表面 UV、纹理位移、法线、阴影和 AO 放在一个单 pass 里，是学习“程序曲线变成可渲染 SDF”的高价值样本。 | [doc](../../../deep-generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md) |
@@ -59,7 +59,6 @@
 | #774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本 | 已深读，建议二次审计（reviewed_visual_and_code_truchet_brdf） | Extruded Bauhaus Truchet Pattern 是一个完整的程序材质/几何构图样本：先在 2D cell 中生成 Bauhaus/Truchet 距离场，再挤出成有厚度的 3D tile，最后用 tri-planar t… | [doc](../../../deep-generated/shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md) |
 | #756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... | 已深读，建议二次审计（reviewed_visual_and_code_mit） | 一个用解析二次 Bezier 距离函数构造三维有机曲线的 raymarch shader。它把曲线最近点、连续段生成、曲线表面 UV、纹理位移、法线、阴影和 AO 放在一个单 pass 里，是学习“程序曲线变成可渲染 SDF”的高价值样本。 | [doc](../../../deep-generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md) |
 | #866 Abandoned Construction / 程序化 herringbone 建筑场景 shader | 已深读，建议二次审计（reviewed_visual_and_code_procedural_grid） | 程序化 herringbone 建筑场景 shader。它先在二维 skewed grid 中构造 3x2 砖块人字纹，再用高度图挤出成三维砌块，并结合路径挖空、砂石材质、软阴影、AO、天空云层和体积尘雾，形成穿越废弃建筑的动态镜头。 | [doc](../../../deep-generated/shaders/wdVGD3-Abandoned_Construction.md) |
-| #914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个交互式多面体编织链 SD... | 已深读，建议二次审计（reviewed_visual_and_code_polyhedral_braided_yoke_mouse_modes_deep） | yoke 枷锁 - mouse 是一个交互式多面体编织链 SDF shader。它用正二十面体/十二面体对称平面把空间折到基本域，在折叠后的局部边线坐标中生成 braid、chain 和表面条纹，再用 raymarch、软阴影和 Phon… | [doc](../../../deep-generated/shaders/X3GGW3-yoke_-_mouse.md) |
 | #897 Neon Tunnel / 以 SDF 路径和 glow accumulation 为核心... | 已深读，建议二次审计（reviewed_visual_and_code_sdf_neon_tunnel_glow_accumulation_deep） | Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧道 shader。它用同一条 displacement 曲线驱动相机、管线、圆环和周期立方体；raymarch 过程中不断调用 SDF，并… | [doc](../../../deep-generated/shaders/wl2SRK-Neon_Tunnel.md) |
 | #919 Ray Marching Experiment 43 / 纹理位移的反射/折射球壳 raymarch 实验 | 已深读，建议二次审计（reviewed_visual_and_code_displaced_refractive_shell_raymarch_deep） | Ray Marching Experiment 43 是一个纹理位移的反射/折射球壳 raymarch 实验。它用 2D texture 在球面距离场上制造厚壳和绿色裂片，再用 cubemap 同时做反射与折射；命中后补 AO、软阴影、F… | [doc](../../../deep-generated/shaders/lstXRl-Ray_Marching_Experiment_43.md) |
 
@@ -71,7 +70,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 78，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 80，二次审计候选 46
 
 高频辅助技术：
 
@@ -431,7 +430,7 @@ SDF 返回 vec2(distance, id)，可以在同一个 map 中同时做几何合并�
 - 深读：[doc](../../../deep-generated/shaders/WtGXDD-RayMarching_starting_point.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：1 / 教程，优先级 98
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_raymarch_template_mit）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_raymarch_template_mit）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、相机射线与解析几何求交、法线、阴影、AO 与基础光照、SDF_Raymarching、2D SDF 图形、鼠标、色调映射、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3191,7 +3190,7 @@ Crypt Roots 是一个程序根系洞穴 raymarch。它先用 3D noise/fbm 扰动
 - 深读：[doc](../../../deep-generated/shaders/X3GGW3-yoke_-_mouse.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_polyhedral_braided_yoke_mouse_modes_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_polyhedral_braided_yoke_mouse_modes_deep）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、法线、阴影、AO 与基础光照、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、SDF_Raymarching、鼠标、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区 | 已深读，建议二次审计（reviewed_visual_and_code_textureless_overcast_clouds） | 一个 textureless overcast volumetric cloud shader。它用内置 simplex/fbm 噪声生成大面积云层密度，在单 pass 中沿视线做 50 步 Beer-Lambert 积分，再和解析天空色… | [doc](../../../deep-generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md) |
-| #1000 Nox / 单 pass 短代码月夜云雾 shader | 已深读，建议二次审计（reviewed_visual_and_code_nox_cloud_tunnel） | Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作为基础空间，通过多尺度 sine 扰动和 1./s 密度累积形成隧道状云层，再用中心长度制造月亮/中心光晕。适合作为“短代码体积云”“月夜雾场”“压缩表达式教学”… | [doc](../../../deep-generated/shaders/WfKGRD-Nox.md) |
 | #889 Sky001 / 单 pass 体积云入门 shader | 已深读，建议二次审计（reviewed_visual_and_code_single_pass_volume_cloud_sky_deep） | Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一个水平云层：用噪声纹理构造 3D fbm 密度，沿视线从云底开始采样，按 alpha 前向合成颜色，再用方向密度差分模拟太阳照亮云边。它的优点是结构清晰，适合… | [doc](../../../deep-generated/shaders/XsVGz3-Sky001_.md) |
 | #887 Fur Distance Field / SDF 表面毛发壳 shader | 已深读，建议二次审计（reviewed_visual_and_code_sdf_radial_fur_density_deep） | Fur Distance Field 是一个 SDF 表面毛发壳 shader。它先 raymarch 一个带三角扰动的球形距离场，再把命中点周围的径向空间解释成毛发层：球面纹理决定毛发密度，径向深度决定透明度衰减，密度差分提供毛发法线，… | [doc](../../../deep-generated/shaders/XsfSR8-Fur_Distance_Field.md) |
 
@@ -69,7 +68,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 45，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 46，二次审计候选 49
 
 高频辅助技术：
 
@@ -429,7 +428,7 @@ MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系�
 
 **对照阅读**
 
-#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#1000 Nox / 单 pass 短代码月夜云雾 shader、#121 Atmospheric Scattering Sample / 大气散射教学样本
+#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#1000 Nox / 单 pass 短代码月夜云雾 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#121 Atmospheric Scattering Sample / 大气散射教学样本
 
 **边界与注意**
 
@@ -769,7 +768,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 
 **对照阅读**
 
-#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#47 VolumetricIntegration / 参与介质体积积分教学 shader、#583 Horizon Clouds / 地平线体积云 raymarch shader
+#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#1000 Nox / 单 pass 短代码月夜云雾 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#47 VolumetricIntegration / 参与介质体积积分教学 shader
 
 **边界与注意**
 
@@ -1161,7 +1160,7 @@ d<阈值 后再积累密度，比全程固定步长积分更便宜。；用 pos+
 - 深读：[doc](../../../deep-generated/shaders/WfKGRD-Nox.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_nox_cloud_tunnel）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_nox_cloud_tunnel）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM、星空、星云、行星与宇宙尺度、SDF_Raymarching、Bloom_Glow、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1185,7 +1184,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 
 **对照阅读**
 
-#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#495 Above the clouds / 经典体积云海 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例
+#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#495 Above the clouds / 经典体积云海 shader
 
 **边界与注意**
 
@@ -1943,7 +1942,7 @@ Image pass 是 raymarch 几何 + 7 层体积雾。map 把基础地面高度、�
 
 **对照阅读**
 
-#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区
+#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#1000 Nox / 单 pass 短代码月夜云雾 shader、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader
 
 **边界与注意**
 

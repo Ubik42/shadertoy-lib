@@ -41,7 +41,7 @@
 | #554 Minecraft / 完整的程序化 Minecraft 体素渲染器 | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_4） | 一个完整的程序化 Minecraft 体素渲染器。它用高度场和 hash 生成地形、树和云，再用整数格 DDA 沿射线逐块遍历，命中后按方块材质、面方向、阴影和邻居 AO 着色。 | [doc](../../../deep-generated/shaders/4ds3WS-Minecraft.md) |
 | #720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap | 已深读，已有二次复查记录（reviewed_visual_and_code_texture_input） | Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minmax mipmap/quadtree traversal 加速体素地形求交的复杂地形 shader。画面上是块状峡谷、草地、蓝… | [doc](../../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md) |
 | #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image p… | [doc](../../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
-| #867 Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本 | 已深读，可直接学习（reviewed_visual_and_code_geometric_cellular_cubemap） | 一个非常有工程价值的 cubemap 体数据打包样本。它展示了如何把昂贵的 3D cellular/Voronoi isosurface 预计算到 cubemap，再在 Image pass 中以平滑采样方式实时 raymarch。 | [doc](../../../deep-generated/shaders/Wt33zH-Geometric_Cellular_Surfaces.md) |
+| #867 Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本 | 已深读，已有二次复查记录（reviewed_visual_and_code_geometric_cellular_cubemap） | 一个非常有工程价值的 cubemap 体数据打包样本。它展示了如何把昂贵的 3D cellular/Voronoi isosurface 预计算到 cubemap，再在 Image pass 中以平滑采样方式实时 raymarch。 | [doc](../../../deep-generated/shaders/Wt33zH-Geometric_Cellular_Surfaces.md) |
 | #969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distanc… | [doc](../../../deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
 
 ### 横向比较顺序
@@ -67,7 +67,7 @@
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
-- 整理质量：初次深读 27，二次复查 23，二次审计候选 20
+- 整理质量：初次深读 27，二次复查 24，二次审计候选 21
 
 高频辅助技术：
 
@@ -372,7 +372,7 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 - 深读：[doc](../../../deep-generated/shaders/Wt33zH-Geometric_Cellular_Surfaces.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_geometric_cellular_cubemap）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_geometric_cellular_cubemap）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、体素_网格遍历、Cubemap、纹理采样、色调映射
 - Pass/Input：pass common 1，cubemap 1，image 1；input cubemap 2，texture 1；预览 完整可预览
 

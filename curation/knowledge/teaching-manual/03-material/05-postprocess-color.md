@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 38，二次审计候选 31
+- 整理质量：初次深读 47，二次复查 39，二次审计候选 31
 
 高频辅助技术：
 
@@ -1020,7 +1020,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 
 **对照阅读**
 
-#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#729 Blurry Spheres / 紧凑的单 pass 景深示例、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#410 Bokeh Paralax / 程序化 2D bokeh 背景
+#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#729 Blurry Spheres / 紧凑的单 pass 景深示例、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader
 
 **边界与注意**
 
@@ -1512,7 +1512,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...、#559 Three Pass DOF Example / 多 pass 景深示例、#218 Lens Flare Example / 可复用的程序化镜头光斑 shader、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader
+#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...、#559 Three Pass DOF Example / 多 pass 景深示例、#218 Lens Flare Example / 可复用的程序化镜头光斑 shader、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader
 
 **边界与注意**
 
@@ -1865,7 +1865,7 @@ domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。�
 - 深读：[doc](../../../deep-generated/shaders/Xd2XDm-The_Eye.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 案例，优先级 87
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_polar_box_motion_blur_eye_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_polar_box_motion_blur_eye_deep）
 - 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射、Hash_随机、可完整预览、时间累积
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1965,7 +1965,7 @@ Bokeh 背景可用 cell 随机圆形 SDF 实现，不需要输入照片。；多
 
 **对照阅读**
 
-#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
+#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
 
 **边界与注意**
 

@@ -49,6 +49,14 @@ Pass 结构如下：
 - `GetNormal()` 采用偏简单的差分写法，复杂场景可能需要更稳定版本。
 - 这是模板条目，知识库引用时应标为基础骨架而非完整视觉效果。
 
+## 二次复查记录
+
+这个条目应作为 SDF/raymarch 教学书的第一页代码模板。它视觉朴素，但函数边界非常适合学习：`GetDist` 管几何，`RayMarch` 管步进，`GetNormal` 管法线，`GetRayDir` 管相机，`mainImage` 管组装和简单光照。对 AI 生成 shader 来说，这也是最稳定的基础上下文。
+
+三组常量 `MAX_STEPS / MAX_DIST / SURF_DIST` 要作为调试旋钮讲清楚。`MAX_STEPS` 是预算，`MAX_DIST` 是可见范围，`SURF_DIST` 是命中精度。很多初学者一开始会把几何、步长、阴影混在一起调；这个模板的价值就是先把最小 raymarch 闭环拆干净。
+
+它的 MIT 许可也让它适合作为本地示例和练习起点。手册里可以安排读者先把 box 换成 sphere，再加 ground plane、boolean union、normal 可视化、shadow 和 AO。每一步都不需要改相机和 march 框架，能建立正确的增量学习路径。
+
 ## 后续复查重点
 
 - 前端主题补充 `raymarch-template`, `mit`, `art-of-code`, `sdf-basics`。

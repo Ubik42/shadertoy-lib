@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T07:32:24.689Z",
+  "generated_at": "2026-07-08T07:34:49.753Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -114336,6 +114336,7 @@
         "postprocessing",
         "multi-pass-feedback",
         "patterns-geometry",
+        "interaction-game-ui",
         "visual-composition"
       ],
       "primary_chapter": "material.postprocess-color",
@@ -117765,6 +117766,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
+        "multi-pass-feedback",
         "patterns-geometry",
         "texture-media",
         "visual-composition"
@@ -117864,24 +117866,24 @@
             "reason": "文本强调光学透明"
           },
           {
+            "chapter": "systems.multipass-feedback",
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 6,
+            "reason": "pass 数量 3"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
           }
         ],
         "manual_reasons": [
@@ -136263,6 +136265,7 @@
         "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
+        "space-energy",
         "texture-media",
         "optimization-code-golf",
         "visual-composition"
