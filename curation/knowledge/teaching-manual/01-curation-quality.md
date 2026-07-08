@@ -10,8 +10,8 @@
 - 初次深读完成：1000
 - 结构化草稿待补写：0
 - 其他生成/未知状态：0
-- 已有二次复查记录：616
-- 二次审计候选：725
+- 已有二次复查记录：624
+- 二次审计候选：726
 - 有本地源码：1000
 - 有本地渲染样张：663
 - 完整可预览：849
@@ -23,10 +23,10 @@
 
 | 阶段 | 总数 | 初次深读 | 二次复查 | 二次审计候选 | 完整可预览 | 下一步方向 |
 |---|---:|---:|---:|---:|---:|---|
-| 基础语言：坐标、形状、随机与读代码 | 118 | 118 | 64 | 48 | 115 | 二次审计 #453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle... |
-| 程序几何：射线、SDF、高度场、体素与空间折叠 | 233 | 233 | 121 | 129 | 223 | 二次审计 #554 Minecraft / 完整的程序化 Minecraft 体素渲染器 |
-| 材质与画面可信度：光照、透明、PBR 与后处理 | 138 | 138 | 92 | 105 | 118 | 二次审计 #900 subsurface lighting model / SSS 近似材质测试 shader |
-| 自然与能量现象：水、地形、云、火焰、宇宙 | 201 | 201 | 125 | 191 | 173 | 二次审计 #644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader |
+| 基础语言：坐标、形状、随机与读代码 | 118 | 118 | 67 | 48 | 115 | 二次审计 #453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle... |
+| 程序几何：射线、SDF、高度场、体素与空间折叠 | 233 | 233 | 124 | 130 | 223 | 二次审计 #554 Minecraft / 完整的程序化 Minecraft 体素渲染器 |
+| 材质与画面可信度：光照、透明、PBR 与后处理 | 138 | 138 | 93 | 105 | 118 | 二次审计 #900 subsurface lighting model / SSS 近似材质测试 shader |
+| 自然与能量现象：水、地形、云、火焰、宇宙 | 201 | 201 | 126 | 191 | 173 | 二次审计 #644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader |
 | 状态系统：多 Pass、反馈、模拟、音频与交互 | 176 | 176 | 124 | 143 | 120 | 二次审计 #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... |
 | 完整作品：风格、工程组织、性能与改写 | 134 | 134 | 90 | 109 | 100 | 二次审计 #619 Shuto Highway 83 / 单 pass 程序化城市/高速道路 shader |
 
@@ -35,23 +35,23 @@
 | 章节 | 总数 | 初次深读 | 二次复查 | 二次审计候选 | 完整可预览 | 优先二次审计样本 |
 |---|---:|---:|---:|---:|---:|---|
 | 基础语言：坐标、形状、随机与读代码/坐标系统、时间驱动与调色 | 9 | 9 | 7 | 3 | 9 | 暂无未复查候选 |
-| 基础语言：坐标、形状、随机与读代码/2D 形状函数、mask 与抗锯齿 | 58 | 58 | 28 | 15 | 57 | #967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader |
-| 基础语言：坐标、形状、随机与读代码/Hash、随机、噪声与 fBM | 46 | 46 | 25 | 27 | 45 | #453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle... |
+| 基础语言：坐标、形状、随机与读代码/2D 形状函数、mask 与抗锯齿 | 58 | 58 | 29 | 15 | 57 | #967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader |
+| 基础语言：坐标、形状、随机与读代码/Hash、随机、噪声与 fBM | 46 | 46 | 27 | 27 | 45 | #453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle... |
 | 基础语言：坐标、形状、随机与读代码/读 ShaderToy 工程、拆函数与调试 | 5 | 5 | 4 | 3 | 4 | #711 2D Vector Field Flow / 矢量场/速度场可视化工具 |
 | 程序几何：射线、SDF、高度场、体素与空间折叠/相机射线与解析几何求交 | 18 | 18 | 8 | 13 | 18 | #654 Annotated Ray Tracing / 带大量注释的基础 ray tracing 教学 shader |
-| 程序几何：射线、SDF、高度场、体素与空间折叠/SDF 基元、布尔组合与 Raymarching | 91 | 91 | 48 | 46 | 86 | #756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... |
-| 程序几何：射线、SDF、高度场、体素与空间折叠/空间重复、镜像、折叠与分形距离估计 | 92 | 92 | 49 | 47 | 89 | #846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim... |
+| 程序几何：射线、SDF、高度场、体素与空间折叠/SDF 基元、布尔组合与 Raymarching | 91 | 91 | 49 | 46 | 86 | #756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... |
+| 程序几何：射线、SDF、高度场、体素与空间折叠/空间重复、镜像、折叠与分形距离估计 | 92 | 92 | 51 | 48 | 89 | #846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim... |
 | 程序几何：射线、SDF、高度场、体素与空间折叠/高度场追踪：海面、地形与单值表面 | 5 | 5 | 4 | 3 | 5 | 暂无未复查候选 |
 | 程序几何：射线、SDF、高度场、体素与空间折叠/体素、网格遍历与离散空间 | 27 | 27 | 12 | 20 | 25 | #554 Minecraft / 完整的程序化 Minecraft 体素渲染器 |
 | 材质与画面可信度：光照、透明、PBR 与后处理/法线、阴影、AO 与基础光照 | 15 | 15 | 13 | 11 | 14 | #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo |
 | 材质与画面可信度：光照、透明、PBR 与后处理/反射、折射、Fresnel 与玻璃/水/晶体 | 40 | 40 | 26 | 30 | 34 | #892 Creation Stone / 透明蓝色宝石/水晶 shader |
 | 材质与画面可信度：光照、透明、PBR 与后处理/PBR、BRDF、粗糙度与金属度 | 20 | 20 | 18 | 18 | 15 | 暂无未复查候选 |
 | 材质与画面可信度：光照、透明、PBR 与后处理/半透明、次表面散射与有机材质 | 16 | 16 | 13 | 15 | 11 | #900 subsurface lighting model / SSS 近似材质测试 shader |
-| 材质与画面可信度：光照、透明、PBR 与后处理/Bloom、景深、运动模糊、色调映射与风格化后期 | 47 | 47 | 22 | 31 | 44 | #591 Buffer pass bloom / buffer atlas 版 bloom pipeline |
+| 材质与画面可信度：光照、透明、PBR 与后处理/Bloom、景深、运动模糊、色调映射与风格化后期 | 47 | 47 | 23 | 31 | 44 | #591 Buffer pass bloom / buffer atlas 版 bloom pipeline |
 | 自然与能量现象：水、地形、云、火焰、宇宙/水体与海面 | 39 | 39 | 20 | 34 | 34 | #895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... |
 | 自然与能量现象：水、地形、云、火焰、宇宙/地形、山谷、沙漠与自然场景 | 34 | 34 | 19 | 31 | 31 | #773 grass field with blades / SDF 独立草叶草场 |
 | 自然与能量现象：水、地形、云、火焰、宇宙/云、雾、烟与体积积分 | 49 | 49 | 33 | 49 | 44 | #468 Cloud raymarching / 教学型体积云 marcher |
-| 自然与能量现象：水、地形、云、火焰、宇宙/火焰、极光、闪电、等离子与能量线 | 39 | 39 | 26 | 37 | 38 | #971 Anatomy of an explosion / 体积爆炸入门 shader |
+| 自然与能量现象：水、地形、云、火焰、宇宙/火焰、极光、闪电、等离子与能量线 | 39 | 39 | 27 | 37 | 38 | #971 Anatomy of an explosion / 体积爆炸入门 shader |
 | 自然与能量现象：水、地形、云、火焰、宇宙/星空、星云、行星与宇宙尺度 | 40 | 40 | 27 | 40 | 26 | #749 Protoplanet / 程序 crater 行星 |
 | 状态系统：多 Pass、反馈、模拟、音频与交互/多 Pass 管线、反馈 Buffer 与时间累积 | 11 | 11 | 8 | 11 | 7 | #683 Jump Flooding / 多 buffer 的 2D 距离场生成演示 |
 | 状态系统：多 Pass、反馈、模拟、音频与交互/流体、粒子、反应扩散与元胞自动机 | 60 | 60 | 56 | 60 | 39 | #805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本 |

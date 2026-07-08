@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:32:28.715Z",
+  "generated_at": "2026-07-08T04:34:59.272Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -38601,6 +38601,7 @@
           "voronoi|cellular|worley|iqnoise"
         ],
         "topics": [
+          "shader-fundamentals",
           "procedural-noise",
           "lighting-materials",
           "patterns-geometry",
@@ -38849,6 +38850,7 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "fractal-folding",
+          "volumetric-clouds",
           "lighting-materials",
           "patterns-geometry",
           "texture-media",
@@ -39015,6 +39017,7 @@
         ],
         "topics": [
           "raymarching-sdf",
+          "fractal-folding",
           "lighting-materials",
           "patterns-geometry",
           "space-energy",
@@ -39229,6 +39232,7 @@
           "postprocessing",
           "patterns-geometry",
           "interaction-game-ui",
+          "texture-media",
           "optimization-code-golf"
         ],
         "shadertoy_tags": [

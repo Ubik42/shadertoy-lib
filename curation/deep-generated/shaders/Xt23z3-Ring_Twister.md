@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 深度关系来自循环顺序和区间覆盖，不是真实几何相交。
 - 只适合中心环形构图；要做复杂相机或遮挡需要换成 SDF/mesh 思路。
 - `NUM_FACES`、半径和速度都是宏常量，交互参数化较弱。
+
+## 二次复查记录
+
+这条应放在“2D 极坐标伪 3D”章节。它的关键是把屏幕空间转成 `uvr = vec2(length(uv), atan(uv.y,uv.x)+pi)`，再把半径减去外半径，使圆环变成一条沿角度展开的 strip。后续所有“扭转体”都是在这条 strip 上做区间裁切。
+
+`NUM_FACES=4` 让每个角度位置生成四个 face 边界。`angle = uvr.y + 2*iTime + sin(uvr.y)*sin(iTime)*pi` 给 face 边界加非线性扭转，`slice` 根据局部 `u` 做渐变、宽度相关 lighting、边缘暗化和滚动 checker。主循环按顺序把每个 slice 的 alpha 混进背景，形成面片前后覆盖的错觉。
+
+教学上它非常适合说明：很多看似 3D 的图形可以通过坐标选择和覆盖顺序完成，不必马上上 raymarch。它也展示了分辨率相关 AA：`aaSize=2/iResolution.y` 保持边界平滑，不让中心环形 UI 在不同分辨率下崩边。
+
+## 后续复查重点
+
+- 标签建议：极坐标、伪 3D、twisted ring、slice alpha、checker、resolution-aware AA。
+- 可与 torus SDF 对比，说明本条没有真实体积、法线和遮挡。
+- 手册中应把“圆环展开成 strip”作为主要图解。

@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 49，二次审计候选 47
+- 整理质量：初次深读 92，二次复查 51，二次审计候选 48
 
 高频辅助技术：
 
@@ -1120,7 +1120,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **对照阅读**
 
-#691 Impossible Ring / 极简不可能环 raymarch shader、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#180 Tribute to Marc-Antoine Mathieu / 用 SDF 构造的黑白建筑悖论 shader
+#691 Impossible Ring / 极简不可能环 raymarch shader、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
 
 **边界与注意**
 
@@ -1134,7 +1134,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 - 深读：[doc](../../../deep-generated/shaders/4scXzn-Winding_Menger_Tunnel.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、大型场景组织、材质 ID、模块化与镜头、曲线_线段距离、SDF_Raymarching、纹理采样、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1158,7 +1158,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **对照阅读**
 
-#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴、#953 More Fractal Ropes / 分形绳索 raymarch shader、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader
+#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴、#953 More Fractal Ropes / 分形绳索 raymarch shader
 
 **边界与注意**
 
@@ -1513,7 +1513,7 @@ Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；�
 - 深读：[doc](../../../deep-generated/shaders/NstSDs-Hyperbolic_Group_Limit_Set.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、PBR、BRDF、粗糙度与金属度、SDF_Raymarching、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3165,7 +3165,7 @@ abs(z)/dot(z,z)-c 一类反演迭代很适合生成电路/符号感图案。；�
 
 **对照阅读**
 
-#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#191 fractal trees gif / 绿色有机分形树 shader
+#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
 
 **边界与注意**
 

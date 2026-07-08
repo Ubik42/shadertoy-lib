@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:32:29.428Z",
+  "generated_at": "2026-07-08T04:34:59.974Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -59395,6 +59395,7 @@
       "document_path": "curation/deep-generated/shaders/XlBXWw-Quasi_Infinite_Zoom_Voronoi_.md",
       "likes": 182,
       "topics": [
+        "shader-fundamentals",
         "procedural-noise",
         "lighting-materials",
         "patterns-geometry",
@@ -59495,14 +59496,14 @@
             "reason": "文本强调光学透明"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
           },
           {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           }
         ],
         "manual_reasons": [
@@ -59795,6 +59796,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
+        "volumetric-clouds",
         "lighting-materials",
         "patterns-geometry",
         "texture-media",
@@ -59891,6 +59893,16 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
@@ -59899,16 +59911,6 @@
             "chapter": "foundation.shaping-2d",
             "score": 8,
             "reason": "图案几何 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 14,
-            "reason": "技术是 2D SDF/线段距离"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
           }
         ],
         "manual_reasons": [
@@ -60071,6 +60073,7 @@
       "likes": 181,
       "topics": [
         "raymarching-sdf",
+        "fractal-folding",
         "lighting-materials",
         "patterns-geometry",
         "space-energy",
@@ -60145,6 +60148,16 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 8,
+            "reason": "重复几何 topic"
+          },
+          {
             "chapter": "natural.space-planet-nebula",
             "score": 12,
             "reason": "宇宙能量 topic"
@@ -60168,16 +60181,6 @@
             "chapter": "material.normals-shadows-ao",
             "score": 10,
             "reason": "光照材质 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 8,
-            "reason": "重复几何 topic"
           }
         ],
         "manual_reasons": [
@@ -60353,6 +60356,7 @@
         "postprocessing",
         "patterns-geometry",
         "interaction-game-ui",
+        "texture-media",
         "optimization-code-golf"
       ],
       "primary_chapter": "foundation.hash-random-noise",

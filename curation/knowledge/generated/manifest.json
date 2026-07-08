@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 637
+        "count": 638
       },
       {
         "id": "raymarching-sdf",
@@ -432,12 +432,12 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 194
+        "count": 195
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 417
+        "count": 418
       },
       {
         "id": "water-terrain-nature",
@@ -492,7 +492,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 776
+        "count": 777
       },
       {
         "id": "optimization-code-golf",

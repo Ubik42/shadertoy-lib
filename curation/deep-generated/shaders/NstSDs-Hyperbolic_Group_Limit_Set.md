@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - Limit set 判断是有限迭代近似，阈值和 `MAX_REFLECTIONS` 会影响可见细节。
 - 代码面向特定 `PQR` 和 Coxeter group，可参数化但不是通用双曲几何库。
 - 图案高度依赖数学背景，普通视觉复用需要先抽象出 tiling/reflect 模块。
+
+## 二次复查记录
+
+这条应归入“数学群作用可视化”章节。场景几何本身很简单，主要是单位球和 y=-1 平面；复杂图案发生在 shading：命中球面点或把平面点经 `planeToSphere` 反投影到球面后，都送入同一套 Coxeter group 反射迭代。
+
+`PQR=vec3(3,3,7)` 决定二面角，初始化出三个平面镜 `A/B/D` 和一个与单位球正交的反演球 `C`。`try_reflect` 对平面做镜面反射，对球做 inversion，并累计 `count` 和 `orb` 缩放；`iterateSpherePoint` 反复尝试四个镜面，若在 `MAX_REFLECTIONS` 内进入基本域就用于 checker/fundamental color，否则作为接近 limit set 的点高亮。
+
+教学时应先解释数据对象，再解释视觉：镜面、反演球、基本域、轨道、limit set。它不是普通纹理噪声，也不是 SDF 分形体；它是在简单几何表面上可视化双曲 Coxeter 群的有限迭代近似。
+
+## 后续复查重点
+
+- 标签建议：hyperbolic geometry、Coxeter group、limit set、sphere inversion、reflection group、数学可视化。
+- 手册中应单独解释 `MAX_REFLECTIONS` 对 limit set 可见性的影响。
+- 可与 Mandelbrot distance 类条目并列为“数学结构驱动视觉”，但公式体系完全不同。

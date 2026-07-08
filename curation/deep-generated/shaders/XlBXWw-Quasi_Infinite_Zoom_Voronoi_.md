@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - “Quasi infinite” 仍是有限 8 层循环，缩放范围和连续性受层数限制。
 - 3 次 Voronoi 采样乘 8 层，成本高于普通 2D 纹理。
 - 它是屏幕空间材质演示，不包含真实几何深度。
+
+## 二次复查记录
+
+这条应归入“有限层无限缩放纹理”章节。所谓 quasi infinite zoom 实际是 8 层错相叠加：每层用 `s=fract((i-t*2)/L)` 得到生命周期，`e=exp2(s*L)*gFreq` 控制频率从低到高连续放大，`a=(1-cos(s*TAU))/e` 则让新旧层在首尾淡入淡出并随频率衰减。
+
+Voronoi 只是被放进这个缩放框架里的 texture basis。每层采样 `Voronoi(M*sp.xy*e + offs)`，同时对 x/y 偏移点采样并累积 `fx/fy`，最后用差分构造 bump normal。矩阵 `M *= M` 在层间不断旋转/变换坐标，降低所有层沿同一方向缩放造成的重复感。
+
+教学时应把它与普通 fBm 关联：多层频率、振幅和相位叠加类似 fBm，只是这里的频率随时间循环穿越不同尺度。它不是无限精度 zoom，而是用有限层循环覆盖一个足够长的连续缩放窗口。
+
+## 后续复查重点
+
+- 标签建议：quasi infinite zoom、Voronoi、multi-octave animation、bump mapping、finite layers、Shane。
+- 手册中可把 `s/e/a` 画成层生命周期曲线，说明无缝缩放的来源。
+- 可与 noise infinite zoom 对比，强调 Voronoi 带来细胞/矿物边界感。

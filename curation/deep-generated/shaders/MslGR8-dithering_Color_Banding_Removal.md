@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 这是实验板，不是直接可用的后处理管线。
 - 不同显示器 bit-depth、gamma 和 TAA 会改变实际观感。
 - 某些 pattern 在静态截图里可接受，动画或 VR 中可能产生闪烁/结构纹。
+
+## 二次复查记录
+
+这条应作为“颜色量化与 dithering 诊断面板”重点收录。它先构造非常窄的渐变 `its`，最后统一执行 `floor(outcol*255)/255` 模拟 8-bit 输出，并用 `c0=32` 放大差异。没有这一步，很多 dither 方法在普通显示下很难肉眼比较。
+
+每一横条对应一种策略：无处理、0.5 LSB rounding、scanline、RGB 通道错位、2x2 ordered、8x8 纹理 Bayer、Interleaved Gradient Noise、Portal/Valve 风格 screen-space dither、显示器 bit-depth grid shift、blue noise triangular PDF、双 hash triangular noise、uniform hash noise。`CHROMATIC` 和 `ANIMATED` 宏还可切换彩色扰动与时间变化。
+
+教学时应强调 dithering 的目标不是消灭误差，而是把大块 banding 转换成更难察觉的高频或蓝噪声误差。三角分布通常比均匀噪声更适合隐藏量化，因为它更接近两个独立均匀噪声之差的误差模型。该条目适合作为后处理章节的诊断工具，而不是最终推荐单一方案。
+
+## 后续复查重点
+
+- 标签建议：dithering、color banding、8-bit quantization、blue noise、triangular PDF、ordered dither、diagnostic panel。
+- 手册中应说明为什么要先量化再放大，否则截图无法体现问题。
+- 可补充实际项目注意：TAA、display bit depth、gamma space 会改变 dither 观感。

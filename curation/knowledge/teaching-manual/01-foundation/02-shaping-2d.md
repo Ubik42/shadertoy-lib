@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 28，二次审计候选 15
+- 整理质量：初次深读 58，二次复查 29，二次审计候选 15
 
 高频辅助技术：
 
@@ -1133,7 +1133,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 - 深读：[doc](../../../deep-generated/shaders/Xt23z3-Ring_Twister.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、抗锯齿、色调映射、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

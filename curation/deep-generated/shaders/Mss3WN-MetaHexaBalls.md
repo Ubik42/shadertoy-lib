@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - License 是 CC BY-NC-SA 3.0，后续商用/再分发要过滤。
 - `dist` 的混合方式是视觉近似，不是严格物理 metaball field。
 - 固定 9 个对象和 33 步 marching，扩展性有限。
+
+## 二次复查记录
+
+这条应放进“隐式体混合与早期 demoscene raymarch”章节。它并不是经典 metaball 势函数求等值面，而是对 9 个运动 primitive 的距离做视觉混合：每个物体同时计算 box-like `max(abs(np))-1` 和 sphere `length(np)-1`，再把两者外推成介于 hexa/cube 和 ball 之间的形状，最后用 `smoothstep(-1,1,d-nd)` 把当前最小距离平滑切到新候选距离。
+
+渲染链路很紧凑。`bpos` 用不同频率的 sin 生成 9 个点的位置；raymarch 只有 33 步，步长乘 0.7 提高稳定性；命中后 `normal` 用差分估计，`occlusion` 沿法线、灯光和反射方向分别少量步进，提供 ambient、diffuse shadow 和 reflection occlusion 三种可见度。
+
+教学中应强调这是“用距离混合得到 metaball 观感”的工程化小技巧。背景函数参与反射，因此简单粉色团块会显得 glossy。源码为 CC BY-NC-SA 3.0，知识库中保留学习分析和来源即可，不作为自由复用模板。
+
+## 后续复查重点
+
+- 标签建议：metaball-like、smooth distance blending、hexa ball、raymarch、directional occlusion、NC-SA。
+- 可与传统势场 metaballs 对比，说明这里的混合是距离层面的视觉近似。
+- 手册中应指出 `occlusion(p,n/light/r)` 分别服务环境、阴影和反射。

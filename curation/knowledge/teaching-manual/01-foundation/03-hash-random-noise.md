@@ -61,7 +61,7 @@
 | #613 Noise - value - 2D / 这是一个 2D value noise 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | 这是一个 2D value noise 教学 shader：左边展示单层 value noise 的块状插值结果，右边展示相同噪声函数经过 4 层 fBM 后的自然纹理效果。代码短、依赖少，特别适合学习程序噪声从格点 hash 到平滑插值… | [doc](../../../deep-generated/shaders/lsf3WH-Noise_-_value_-_2D.md) |
 | #637 Noise - gradient - 2D / gradient noise 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | Noise - gradient - 2D 是一个 gradient noise 教学 shader。它用格点随机梯度向量和局部位移点积生成连续噪声，并展示单层 noise 与 4 octave fBM 的差异。适合和 lsf3WH 的 … | [doc](../../../deep-generated/shaders/XdXGW8-Noise_-_gradient_-_2D.md) |
 | #671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono... | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | 3D Cellular Tiling 是一个用可重复 cellular tile 伪造 3D Voronoi 表面的 raymarched 通道场景。它不跑标准 3D Voronoi，而是在 tile 内摆少量球形 blob 得到可重复细… | [doc](../../../deep-generated/shaders/ld3Szs-3D_Cellular_Tiling.md) |
-| #448 Spherical voronoi / 球面 Voronoi 分布算法可视化 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个球面 Voronoi 分布算法可视化。它把均匀点先放在 cube faces 上，再用 tangent warp 映射到球面，并在每个命中点附近跨面搜索候选 cell，用球面距离和二等分线画出比普通 3D lattice 更均匀的 s… | [doc](../../../deep-generated/shaders/MtBGRD-Spherical_voronoi.md) |
+| #826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_3d_noise_flythrough_cc_by_nc_sa_deep） | 一个三维噪声等值面飞行 raymarch shader。它用三层 fbm 构造 blob 状隐式表面，用正弦路径构造弯曲 tunnel，并通过 smooth max 把噪声表面与隧道空间平滑结合；相机沿路径飞行，命中后用差分法线、AO、软… | [doc](../../../deep-generated/shaders/4ddXW4-Noise_3D_Fly_Through.md) |
 
 本章学习目标：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：初次深读 46，二次复查 25，二次审计候选 27
+- 整理质量：初次深读 46，二次复查 27，二次审计候选 27
 
 高频辅助技术：
 
@@ -437,7 +437,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 
 **对照阅读**
 
-#311 1D, 2D & 3D Value Noise / value noise 教学 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#94 Base warp fBM / domain-warped fBM 基础纹理、#802 A faster triangle noise / 随机分布可视化 shader
+#311 1D, 2D & 3D Value Noise / value noise 教学 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#448 Spherical voronoi / 球面 Voronoi 分布算法可视化、#94 Base warp fBM / domain-warped fBM 基础纹理
 
 **边界与注意**
 
@@ -1096,7 +1096,7 @@ Voronoi 的本质是“遍历邻域特征点并聚合距离”。；把 min 换�
 - 深读：[doc](../../../deep-generated/shaders/XlBXWw-Quasi_Infinite_Zoom_Voronoi_.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1361,7 +1361,7 @@ nearest2；nearest1 的 Voronoi 差值适合画细胞边和电路线。；高频
 - 深读：[doc](../../../deep-generated/shaders/MtBGRD-Spherical_voronoi.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 教程，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、色调映射、Domain Warping、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input keyboard 1；预览 视觉可预览
 
@@ -1385,7 +1385,7 @@ nearest2；nearest1 的 Voronoi 差值适合画细胞边和电路线。；高频
 
 **对照阅读**
 
-#826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader、#671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono...、#428 Analytic Normals 3D / 3D value noise 解析法线教学 shader、#283 Noise - value - 3D / MIT 许可的 3D value noise 教程 shader
+#826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader、#671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono...、#283 Noise - value - 3D / MIT 许可的 3D value noise 教程 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader
 
 **边界与注意**
 
@@ -1651,7 +1651,7 @@ Rorschach test 是一个镜像阈值噪声生成墨迹图案的 shader。它用 
 
 **对照阅读**
 
-#671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono...、#448 Spherical voronoi / 球面 Voronoi 分布算法可视化、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#94 Base warp fBM / domain-warped fBM 基础纹理
+#448 Spherical voronoi / 球面 Voronoi 分布算法可视化、#671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono...、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#94 Base warp fBM / domain-warped fBM 基础纹理
 
 **边界与注意**
 

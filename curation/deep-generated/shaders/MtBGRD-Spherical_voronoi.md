@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 当前本地截图细节较少，学习主要基于源码。
 - `gcolor` 每点搜索 4x4 邻域，作为实时材质需要按目标 N 优化。
 - `sphereDist2` 使用近似距离，适合视觉噪声，不是精确球面几何库。
+
+## 二次复查记录
+
+这条应作为“球面程序纹理数据结构”重点案例。它不是在 3D 空间直接撒点，而是把球面当作 cube map 六个 face 的局部二维域：`getPT` 根据最大轴选择当前 face 和切向基，`warp/unwarp` 用 tangent 映射在 cube face UV 与球面之间转换，`MAGIC_ANGLE` 用来让投影面积更均匀。
+
+`gcolor` 是核心。命中点先转回当前 face 的 uv，再搜索周围 4x4 cell；`wrapCube` 处理跨 face 的邻居，让 Voronoi 在立方体边缘连续；`hash33` 给 cell 随机点和颜色，`sphereDist2` 找最近和次近点，`bisectorDistance` 用来画球面 Voronoi 边界。这样不需要真正构建球面 cell mesh，也能直接在 shader 中着色。
+
+键盘开关是教学界面的一部分：D demo 自动演示，S/C/W/R/P/G/V/T/N/M 分别控制 cube/sphere、配色、warp、随机、点、网格、边界、纹理和点数。当前本地截图偏淡，不能代表完整交互状态，手册应主要基于源码解释该方法。
+
+## 后续复查重点
+
+- 标签建议：spherical Voronoi、cube-map domain、tangent warp、face wrapping、keyboard demo、球面程序纹理。
+- 前端应显示 keyboard 输入和 visual-only 预览状态，避免误判为渲染缺失。
+- 可与 spherical Fibonacci 分布对比：本条使用 cube face 网格，后者使用全局点序列。
