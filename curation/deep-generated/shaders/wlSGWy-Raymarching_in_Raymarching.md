@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 代码里维护大量 alpha/anim 全局变量，阅读成本主要在演示时间线。
 - 如果用于后续 AI 技能库，应拆成“sphere tracing 教学可视化”独立类别。
 
+## 二次复查记录
+
+Raymarching in Raymarching 是知识库里很少见的“算法过程可视化”样本。它不只是用 raymarch 渲染几个球，而是把 sphere tracing 的中间状态也建成 SDF 几何：屏幕平面、视锥角、射线方向、每一步的安全半径球、行进线段和命中点都在同一个 3D 空间中被再次追踪出来。
+
+代码分层很清楚。`sceneMap/sceneTrace` 是被讲解的真实场景；`screenMap/screenTrace` 是放在空间中的投影面；`gizmoMarching` 根据固定 ray 的每次 `sceneSpheres(pos).x` 生成半径球和红色 route；`gizmoTrace` 再对这些教学对象做 raymarch。最终 `render` 按场景、屏幕、半径、gizmo 的深度顺序合成，避免辅助对象错误覆盖真实对象。
+
+它的独特亮点是“用同一种表达系统解释这个表达系统本身”。sphere tracing 的距离值一般只存在于算法内部，这里把每一步距离画成球，把步长画成线，把 hit point 画成点。对于教学手册，这比单纯文字解释“每步可以安全前进当前 SDF 距离”直观得多。
+
+复用时应把它作为教学动画框架，而不是美术 shader。`timeLine` 里大量 `tl/eio/cio` 控制分阶段演示，适合被拆成课程脚本：先屏幕坐标，再视锥，再场景采样，再步进球，最后命中点。真正项目中不需要这些 gizmo，但它们可以帮助 AI 和人类解释 raymarch 调试结果。
+
+## 后续复查重点
+
+- 教学书中应作为 raymarching/SDF 基础章节的可视化核心案例。
+- 可补一张“sceneTrace 与 gizmoTrace 分离”的架构图。
+- 前端标签建议增加 sphere-tracing-visualization、debug-gizmo、teaching-shader。

@@ -1,7 +1,7 @@
 # Audio / Sound
 
 - Topic ID: `audio-sound`
-- Indexed shaders: 220
+- Indexed shaders: 221
 - Query: `npm run knowledge:query -- --topic=audio-sound --limit=12`
 
 ## Learning Use
@@ -60,9 +60,9 @@ Sound pass、GPU 合成音乐、频谱输入和音画同步。
 | Inside the mandelbulb II | CC0 的玻璃 Mandelbulb 内外边界渲染 | `mtScRc` | mrange | 330 | [doc](../../deep-generated/shaders/mtScRc-Inside_the_mandelbulb_II.md) | 一个 CC0 的玻璃 Mandelbulb 内外边界渲染。Buffer A 用 power-8 Mandelbulb distance estimator 进行多次 bounce raymarch，结合 Fresnel、反射、吸收和 ACES/sRGB 输出生成半透明分形体；Image pas... |
 | Pacman Game | 在 Shadertoy 多 pass 中实现的完整 Pacma... | `Ms3XWN` | iq | 327 | [doc](../../deep-generated/shaders/Ms3XWN-Pacman_Game.md) | 一个在 Shadertoy 多 pass 中实现的完整 Pacman 小游戏。Buffer A 把地图、角色、幽灵、得分和生命都编码在纹理像素状态里并逐帧更新；Buffer B 用 SDF 绘制迷宫和角色；Image pass 对游戏画面做 CRT 扫描线和荧幕滤镜。 |
 | curtain and ball | 多 buffer 布料物理实验 | `MldXWX` | archee | 324 | [doc](../../deep-generated/shaders/MldXWX-curtain_and_ball.md) | 一个多 buffer 布料物理实验。它在纹理中保存 128x64 布点的位置和速度，通过弹簧/阻尼/重力/风和球体碰撞逐帧更新，再用过采样体素式 raycast 把布点云渲染成一张被红球挤压的悬挂帘布。 |
+| Discoteq 2 | 18 行的极简发光线条 shader | `DtXfDr` | supah | 324 | [doc](../../deep-generated/shaders/DtXfDr-Discoteq_2.md) | 一个 18 行的极简发光线条 shader。它用 smoothstep 绘制细线，并用正弦函数沿 x 方向扰动 y 位置，循环叠加多条不同速度和颜色的曲线，形成黑底上的舞池灯光/示波器式交叉轨迹。 |
 | Mountains | 程序山脉/森林海岸地形 shader | `4slGD4` | Dave_Hoskins | 304 | [doc](../../deep-generated/shaders/4slGD4-Mountains.md) | 一个程序山脉/森林海岸地形 shader。它用多层噪声高度场生成山体，用 tree line 和树噪声给坡面增加森林覆盖，raymarch 时先粗步进再二分细化地表，最后加入天空、云、雾、阳光和后期色调形成大尺度自然景观。 |
 | Sinuous | 用粒子和反馈伪装流体的多 pass shader | `4sGSDw` | nimitz | 304 | [doc](../../deep-generated/shaders/4sGSDw-Sinuous.md) | 一个用粒子和反馈伪装流体的多 pass shader。Buffer A 在平滑噪声角度场中更新粒子速度和位置；Buffer B 遍历粒子绘制亮点，并把上一帧结果衰减反馈成拖尾；Image pass 做最终反相调色，形成浅底青绿色的丝状流线。 |
 | Sphere Gears | 高度优化的球面齿轮 SDF shader | `tt2XzG` | iq | 295 | [doc](../../deep-generated/shaders/tt2XzG-Sphere_Gears.md) | 一个高度优化的球面齿轮 SDF shader：单个齿轮由环、齿、球壳切片、支架和轴组合而成，整个齿轮球通过对称坐标变换只评估少数代表齿轮，再用 bounding sphere、AO、soft shadow、金属高光和程序音效做成完整机械演示。 |
 | Galaxy of Universes | 极简的分形星系 shader | `MdXSzS` | Dave_Hoskins | 294 | [doc](../../deep-generated/shaders/MdXSzS-Galaxy_of_Universes.md) | 一个极简的分形星系 shader：它沿屏幕伪深度模拟 90 层采样，在每层反复执行绝对值折叠和球面反演式公式，把空间拉成密集星尘，再用径向加速旋转、三通道能量累积和中心 smoothstep 亮核塑造旋涡星系。它适合学习短代码分形纹理如何被组织成可辨识宇宙景观。 |
 | Dust [417 Chars] | 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh... | `cdG3Wd` | Xor | 294 | [doc](../../deep-generated/shaders/cdG3Wd-Dust_417_Chars_.md) | 一个把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 shader。Common 用宏压缩样板，Buffer A 在重复盒距离场中 raymarch，并在命中后把采样点随机拉回相机路径制造 dust 体积分布，Image pass 只显示反馈结果。最终画面像一张高噪点、高对比的体积光废... |
-| [SH16C] Voxel Game | 在 Shadertoy 多 pass 中运行的微型 Minec... | `MtcGDH` | fb39ca4 | 289 | [doc](../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) | 一个在 Shadertoy 多 pass 中运行的微型 Minecraft-like 体素引擎。Buffer A 保存玩家输入、物理和选择状态，Buffer B 在二维反馈纹理里生成和维护三维 voxel 世界与光照，Buffer C 生成方块纹理图集，Buffer D 用 DDA rayca... |

@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 7，二次审计候选 14
+- 整理质量：初次深读 58，二次复查 8，二次审计候选 14
 
 高频辅助技术：
 
@@ -967,7 +967,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 
 **对照阅读**
 
-#385 Shiny Circle / 低复杂度的 2D 发光圆环、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#959 Light Circles / 19 行极简日食 halo shader、#141 Discoteq 2 / 18 行的极简发光线条 shader
+#141 Discoteq 2 / 18 行的极简发光线条 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#959 Light Circles / 19 行极简日食 halo shader
 
 **边界与注意**
 
@@ -1965,7 +1965,7 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 - 深读：[doc](../../../deep-generated/shaders/DtXfDr-Discoteq_2.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 85
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、音乐 FFT、Blur_Gaussian_Bokeh、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1989,7 +1989,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#385 Shiny Circle / 低复杂度的 2D 发光圆环、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#587 tiles, interesting patterns / 短小的旋转 tile pattern shader
+#385 Shiny Circle / 低复杂度的 2D 发光圆环、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader
 
 **边界与注意**
 
@@ -2027,7 +2027,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#141 Discoteq 2 / 18 行的极简发光线条 shader
+#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#141 Discoteq 2 / 18 行的极简发光线条 shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader
 
 **边界与注意**
 

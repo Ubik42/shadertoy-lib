@@ -39,3 +39,18 @@ deep_status: reviewed_visual_and_code
 - 材质分类依赖全局 `objID`，并不适合直接改成纯函数式距离场。
 - 重复结构美感强，但缺少可解释的真实建筑语义。
 
+## 二次复查记录
+
+Fractal Flythrough 是“分形建筑空间 + 样条相机路径”的综合样本。它的画面像 steampunk/机械井道，但实际不是手工建筑建模，而是多层 `fract` 空间重复、管网/面板距离场和材质 ID 组合出的抽象构造体。学习时要把它拆成空间结构、相机路径、材质工程三条线。
+
+空间结构由两类交织对象组成。灰色金属管网在 4x4x4、2x2x2、1.5 与 3 倍尺度上反复把空间折回 cell，再用 `min(max(...))` 形成三轴管状骨架；金色/木色面板则使用重复 panel、strip 区域和小型 `pan2` 结构。`objID = 1 + step(...)` 用距离比较标出木、金属、金条，说明材质分类可以从距离场竞争关系中派生。
+
+相机路径是这篇的另一个重点。`setCamPath` 选出 16 个开放节点，`camPath` 用 Catmull-Rom 在节点之间平滑穿行，`lk = camPath(speed + .5)` 作为 look-at，让观众感觉相机真的在结构内部飞行。作者注释里提到 up-vector/camera flipping 问题，这正是 3D 程序相机教学里很实际的坑。
+
+材质工程也很完整：主 raymarch 92 步，远处命中阈值随距离放宽；反射只走 16 步；法线用中心差分；纹理通过 triplanar `tex3D` 投射并用 `texBump` 做细小 bump；最终加 AO、点光、伪反射、cubemap 高光和距离雾。它展示了复杂场景不是靠单个技巧，而是靠空间重复、相机、材质和性能取舍共同成立。
+
+## 后续复查重点
+
+- 教学书中应归入“分形/重复建筑飞行”章节，并和 Warped Extruded Skewed Grid、Menger Tunnel 类样本对照。
+- 可补“距离场中全局 objID 的风险”提示：normal/reflection 采样会改写 ID，必须及时保存。
+- 前端标签建议增加 fractal-architecture、catmull-camera、triplanar-material。

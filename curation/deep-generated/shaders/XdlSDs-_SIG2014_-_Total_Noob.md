@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 视觉深度有限，更适合作为教程/入门案例。
 - `beamWidth` 对半径接近零较敏感，中心区域主要靠画面构图规避。
 
+## 二次复查记录
+
+[SIG2014] - Total Noob 是非常适合作为第一批入门练习的 shader。它几乎只做三件事：屏幕坐标中心化、转极坐标、用角度和半径上色。对于学习者来说，它比复杂 SDF 场景更重要，因为它把 shader art 中最常见的坐标重映射讲得很直接。
+
+`p = (2.0*fragCoord - iResolution.xy)/iResolution.y` 建立以短边归一化的中心坐标，`atan(p.x,p.y)` 给角度，`length(p)*.75` 给半径。`uv.x` 进入 `mod(..., 3.0)` 后在 RGB 三段之间手写插值，形成沿圆周流动的色相环；`uv.y` 进入 `1.0/(30.0*uv.y)` 型衰减，得到环形 beam 的亮度。
+
+它的教学亮点是变量都可以直接映射到视觉：改 `atan` 影响环向颜色，改 `length` 影响径向强度，改 `cos(uv.x*...)` 影响圆周条纹。这样的样本很适合放在教学书开头，作为从 “fragCoord 到 polar UV” 的第一课。
+
+复用时应补上抗锯齿、中心保护和更稳定的亮度控制。当前 `beamWidth` 在半径接近零时会放大，代码靠构图和颜色遮住问题；如果做产品 UI 或可调参数组件，应加最小半径 clamp。
+
+## 后续复查重点
+
+- 教学书中作为 polar coordinates/angle color 的入门练习。
+- 可和 UI noise halo、Oblivion radar 对照，说明同样的极坐标可发展成色环、能量环和雷达 UI。
+- 前端标签建议增加 polar-coordinate、beginner-glow、hue-ring。

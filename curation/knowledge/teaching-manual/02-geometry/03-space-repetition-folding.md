@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 26，二次审计候选 46
+- 整理质量：初次深读 92，二次复查 27，二次审计候选 46
 
 高频辅助技术：
 
@@ -2083,7 +2083,7 @@ Image + Sound 两个 pass。Image 里 gear 构造单个球面齿轮：先按时�
 - 深读：[doc](../../../deep-generated/shaders/4s3SRN-Fractal_Flythrough.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、反射、折射、Fresnel 与玻璃/水/晶体、曲线_线段距离、SDF_Raymarching、Cubemap、纹理采样、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input cubemap 1，texture 1；预览 完整可预览
 

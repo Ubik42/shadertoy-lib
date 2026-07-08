@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 613
+        "count": 614
       },
       {
         "id": "raymarching-sdf",
@@ -427,7 +427,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 537
+        "count": 538
       },
       {
         "id": "fractal-folding",
@@ -447,7 +447,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 746
+        "count": 747
       },
       {
         "id": "path-tracing",
@@ -457,7 +457,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 413
+        "count": 414
       },
       {
         "id": "multi-pass-feedback",
@@ -472,22 +472,22 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 421
+        "count": 422
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 338
+        "count": 339
       },
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 220
+        "count": 221
       },
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 368
+        "count": 370
       },
       {
         "id": "texture-media",
@@ -502,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 673
+        "count": 674
       }
     ],
     "pass_types": [

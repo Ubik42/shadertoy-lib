@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 噪声和颜色参数写死在 shader 内，作为组件复用时需要外部 uniform 化。
 - 没有文字、图标或真实 UI 状态语义，只是视觉 halo 核心。
 
+## 二次复查记录
+
+UI noise halo 是“产品 UI 发光环”的实用样本。相比 Total Noob 的彩虹极坐标练习，它更接近界面里的 energy ring/loading ring：颜色克制、边缘有噪声、有一个绕环移动的高光，并且最后通过 alpha 抽取和背景混合输出。教学时应放在 2D UI shader 或 glow 组件章节。
+
+`draw` 先用 `atan` 和 `length` 得到角度与半径，再用 `snoise3(vec3(uv * noiseScale, time*.5))` 生成随时间变化的半径扰动。`r0 = mix(..., n0)` 决定当前角度上的环半径，`d0 = distance(uv, r0 / len * uv)` 则把像素到噪声圆环的距离转成发光强度。这个写法比简单 `abs(length(uv)-r)` 更有有机感。
+
+光照层分成两个函数：`light1` 用线性衰减生成整体环光，`light2` 用二次衰减生成更集中的运动高光。高光位置 `vec2(cos(a), sin(a))*r0` 沿当前噪声半径移动，所以它不会完全脱离环体。颜色在 `color1/color2/color3` 之间按角度、环光和高光混合，最终 `extractAlpha` 用最大通道提取 alpha，便于叠加到黑底或 UI 背景。
+
+复用时应把 `innerRadius`、`noiseScale`、颜色组、高光速度和强度全部 uniform 化。若要在前端 UI 中多实例使用，还需要把中心、半径和像素密度参数化；但单个视觉核心已经很完整，适合作为能量环组件的起点。
+
+## 后续复查重点
+
+- 教学书中应和 Total Noob、Discoteq 2、Oblivion radar 组成“2D UI 光效基础组”。
+- 可补一段“从 RGB 提取 alpha 的利弊”：方便叠加，但亮度和透明度耦合。
+- 前端标签建议增加 ui-glow-ring、noise-radius、alpha-extraction。

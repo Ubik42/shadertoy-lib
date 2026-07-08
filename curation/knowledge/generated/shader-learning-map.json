@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:19:27.494Z",
+  "generated_at": "2026-07-08T03:22:12.940Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -17039,7 +17039,11 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "fractal-folding",
+        "lighting-materials",
+        "postprocessing",
+        "patterns-geometry",
         "interaction-game-ui",
         "texture-media",
         "optimization-code-golf"
@@ -17098,6 +17102,11 @@
           },
           {
             "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
             "score": 10,
             "reason": "主分类是图案几何"
           },
@@ -17115,6 +17124,11 @@
             "chapter": "foundation.shaping-2d",
             "score": 22,
             "reason": "文本强调 2D/形状"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -17138,18 +17152,8 @@
           },
           {
             "chapter": "geometry.space-repetition-folding",
-            "score": 20,
-            "reason": "技术是分形/折叠"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "score": 8,
+            "reason": "重复几何 topic"
           }
         ],
         "manual_reasons": [
@@ -18984,6 +18988,8 @@
         "shader-fundamentals",
         "lighting-materials",
         "postprocessing",
+        "space-energy",
+        "audio-sound",
         "interaction-game-ui",
         "visual-composition"
       ],
@@ -19061,6 +19067,11 @@
           },
           {
             "chapter": "systems.audio-interaction",
+            "score": 8,
+            "reason": "音频 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
           },
@@ -19083,11 +19094,6 @@
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
           }
         ],
         "manual_reasons": [
@@ -19935,7 +19941,9 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "patterns-geometry",
-        "space-energy"
+        "space-energy",
+        "interaction-game-ui",
+        "visual-composition"
       ],
       "primary_chapter": "geometry.ray-setup-intersections",
       "primary_chapter_title": "相机射线与解析几何求交",
@@ -20034,14 +20042,14 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           },
           {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
+            "chapter": "composition.large-scene-organization",
+            "score": 10,
+            "reason": "文本强调完整场景组织"
           }
         ],
         "manual_reasons": [
@@ -20492,8 +20500,10 @@
       "document_path": "curation/deep-generated/shaders/wlSGWy-Raymarching_in_Raymarching.md",
       "likes": 304,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
+        "interaction-game-ui",
         "visual-composition"
       ],
       "primary_chapter": "foundation.reading-debugging",
@@ -20557,6 +20567,16 @@
             "reason": "文本强调完整场景组织"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
             "chapter": "foundation.shaping-2d",
             "score": 10,
             "reason": "主分类是图案几何"
@@ -20570,6 +20590,11 @@
             "chapter": "composition.style-illustration",
             "score": 8,
             "reason": "构图风格 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
           },
           {
             "chapter": "material.reflection-refraction-fresnel",

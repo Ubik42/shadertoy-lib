@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 只适合沿路径前进的隧道/切片类效果，侧向观察会露出结构限制。
 - 图案强绑定五角星，复用时应把 `star5` 替换成可参数化 SDF。
 
+## 二次复查记录
+
+Starry planes 是“plane marching / 切片隧道”的干净样本。它既不是体积 raymarch，也不是 SDF 实体追踪，而是沿相机路径逐个求射线与等距 z 平面的交点，在每个平面上绘制 2D 图案并做 alpha 合成。这个结构非常适合教学“伪三维切片空间”。
+
+`color` 函数从当前 `ro.z` 算出未来的平面编号，循环到 `furthest`，每次用 `(pz - aro.z) / rd.z` 得到当前 ray 命中平面的距离。命中点 `pp` 被减去 `offset(pp.z).xy`，也就是把平面内容绑定到一条弯曲路径上。`plane` 内部再用 `star5`、半径条纹和 palette 生成半透明星形片。
+
+相机和图案旋转来自路径导数。`doffset` 决定相机前向 `ww`，`ddoffset` 和 `doffset` 的组合影响平面内图案旋转，避免所有星形切片像死板的 billboard。`alphaBlend` 从远到近累计透明度，`acol.w > .95` 时提前退出，是这个切片渲染的性能关键。
+
+手册中应强调 plane marching 的适用范围：当视觉目标是穿过一层层门、符号、光片、UI 切片时，它比完整 raymarch 更直接；当需要实体侧面、遮挡厚度或自由视角时，它会暴露“只是平面”的本质。
+
+## 后续复查重点
+
+- 可与 Interstellar 的网格星点、Volumetric Lines 的体积线做对照，整理“点采样、平面切片、体积采样”三种空间感来源。
+- 适合增加 CC0 可复用提示，作为教学模板候选。
+- 前端标签建议增加 plane-marching、alpha-slices、star-sdf-tunnel。

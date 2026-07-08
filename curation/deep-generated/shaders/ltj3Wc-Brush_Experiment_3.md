@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 圆弧笔画的 `sweepAmt` 注释里还没有真正实现，当前更像固定半圆/圆弧示例。
 - 没有实际笔迹累积 buffer，不能像画布那样保存用户连续绘制的路径。
 
+## 二次复查记录
+
+Brush Experiment 3 是“2D 路径与材质笔触分离”的高价值样本。它不是画布系统，也没有把鼠标轨迹写入 buffer；它做的是把几何路径先转换成统一的笔触局部坐标，再用同一个 `colorBrushStroke` 给直线、圆弧和印章式元素上墨。这个结构比直接对 SDF 边缘做噪声更值得学。
+
+`colorBrushStrokeLine` 的关键是先把任意线段旋到轴对齐空间，得到沿笔画方向的 `uvLine.y` 和横向 `uvLine.x`；`colorBrushStrokeDonut` 则把角度和半径差展开成一条“圆弧上的直线”。这样不同路径都能喂给 `colorBrushStroke`，后者只负责纤维噪声、沿笔画方向的衰减、纸面渗墨和颜色混合。
+
+笔触质感来自几层廉价但有效的控制：多尺度 simplex noise 模拟刷毛，`pow(posInLineY, ...)` 控制墨迹从起笔到收笔的衰减，`dtoa(sdGeometry, paperBleedAmt)` 把 SDF 距离转成边缘渗透 alpha，`magicBox` 再叠成纸面污点。这说明“水墨感”不是单个噪声公式，而是路径、材质、纸面和后处理的组合。
+
+教学书中应把它作为程序笔刷入门，而不是交互绘画系统。真正做绘画工具时，需要把路径采样、笔压、速度、历史帧累积和撤销状态外置；这里的价值是提供一个很清楚的 shader-side brush material 方案。
+
+## 后续复查重点
+
+- 可拆成“路径展开 -> 笔刷材质 -> 纸面噪声 -> 印章/暗角”四层教学图。
+- 适合和 watercolor、ballpoint sketch、notebook drawings 对照，整理非真实渲染/手绘化专题。
+- 前端标签建议增加 brush-stroke、ink-paper、path-local coordinates。

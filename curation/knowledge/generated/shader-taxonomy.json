@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:19:26.659Z",
+  "generated_at": "2026-07-08T03:22:12.227Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -11526,15 +11526,20 @@
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "segment|bezier|curve|line distance|线段距离|曲线",
-          "2D SDF|二维 SDF|sdCircle|sdBox|shape function|glyph",
           "hash|random|rand (|随机",
-          "noise|simplex|perlin|value noise|噪声"
+          "topic:procedural-noise",
+          "noise|simplex|perlin|value noise|噪声",
+          "segment|bezier|curve|line distance|线段距离|曲线",
+          "2D SDF|二维 SDF|sdCircle|sdBox|shape function|glyph"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
           "fractal-folding",
+          "lighting-materials",
+          "postprocessing",
+          "patterns-geometry",
           "interaction-game-ui",
           "texture-media",
           "optimization-code-golf"
@@ -12802,15 +12807,18 @@
         "visual_score": 36,
         "matched_terms": [
           "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "music|FFT|spectrum|音频|频谱",
+          "topic:audio-sound",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
-          "music|FFT|spectrum|音频|频谱",
           "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
           "shader-fundamentals",
           "lighting-materials",
           "postprocessing",
+          "space-energy",
+          "audio-sound",
           "interaction-game-ui",
           "visual-composition"
         ],
@@ -13435,7 +13443,9 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "patterns-geometry",
-          "space-energy"
+          "space-energy",
+          "interaction-game-ui",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "planes",
@@ -13807,8 +13817,10 @@
           "topic:raymarching-sdf"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "lighting-materials",
+          "interaction-game-ui",
           "visual-composition"
         ],
         "shadertoy_tags": [

@@ -70,7 +70,7 @@
 - 难度范围：2-5
 - 角色结构：教程 7，参考 6，核心 4，案例 1
 - 预览能力：完整可预览 18
-- 整理质量：初次深读 18，二次复查 5，二次审计候选 13
+- 整理质量：初次深读 18，二次复查 6，二次审计候选 13
 
 高频辅助技术：
 
@@ -399,7 +399,7 @@ Sphere - projection 是一个解析投影教学 shader：它同时渲染 3D 球�
 
 **对照阅读**
 
-#12 Cube lines / 可配置的发光线条立方体 shader、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...
+#12 Cube lines / 可配置的发光线条立方体 shader、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#148 Starry planes / CC0 的星形平面隧道、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader
 
 **边界与注意**
 
@@ -791,7 +791,7 @@ Buffer 不只用于反馈，也可以当每帧重算的数据表。；“无状�
 - 深读：[doc](../../../deep-generated/shaders/MfjyWK-Starry_planes.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：2 / 教程，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、星空、星云、行星与宇宙尺度、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、2D SDF 图形、色调映射、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -815,7 +815,7 @@ Buffer 不只用于反馈，也可以当每帧重算的数据表。；“无状�
 
 **对照阅读**
 
-#629 Sphere - projection / 解析投影教学 shader、#12 Cube lines / 可配置的发光线条立方体 shader、#755 CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader、#382 Da Rasterizer / 手写极简 rasterizer shader
+#12 Cube lines / 可配置的发光线条立方体 shader、#629 Sphere - projection / 解析投影教学 shader、#755 CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader、#382 Da Rasterizer / 手写极简 rasterizer shader
 
 **边界与注意**
 

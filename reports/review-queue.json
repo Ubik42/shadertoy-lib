@@ -11,7 +11,7 @@
     "p2": 252
   },
   "counts_by_category": {
-    "second-pass-reviewed": 283,
+    "second-pass-reviewed": 291,
     "complex-technique": 218,
     "top-200-audit": 200,
     "multi-pass-feedback": 153,
@@ -10015,123 +10015,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "ltj3Wc",
-      "name": "Brush Experiment 3",
-      "zh_subtitle": "把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验",
-      "author": "104",
-      "likes": 340,
-      "sequence": 127,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 127)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ltj3Wc",
-      "document_path": "curation/deep-generated/shaders/ltj3Wc-Brush_Experiment_3.md",
-      "local_folder": "assets/love-top-1000/000340-ltj3Wc-Brush_Experiment_3",
-      "render_sample": "artifacts/render-samples/ltj3Wc-Brush_Experiment_3.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "DtXfDr",
-      "name": "Discoteq 2",
-      "zh_subtitle": "18 行的极简发光线条 shader",
-      "author": "supah",
-      "likes": 324,
-      "sequence": 141,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 141)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/DtXfDr",
-      "document_path": "curation/deep-generated/shaders/DtXfDr-Discoteq_2.md",
-      "local_folder": "assets/love-top-1000/000324-DtXfDr-Discoteq_2",
-      "render_sample": "artifacts/render-samples/DtXfDr-Discoteq_2.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "lighting-materials",
-        "postprocessing",
-        "interaction-game-ui",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4sVczV",
-      "name": "h e e e l i x",
-      "zh_subtitle": "把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...",
-      "author": "tdhooper",
-      "likes": 313,
-      "sequence": 145,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 145)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4sVczV",
-      "document_path": "curation/deep-generated/shaders/4sVczV-h_e_e_e_l_i_x.md",
-      "local_folder": "assets/love-top-1000/000313-4sVczV-h_e_e_e_l_i_x",
-      "render_sample": "artifacts/render-samples/4sVczV-h_e_e_e_l_i_x.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "postprocessing",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "MdSGDm",
       "name": "Analytic Motionblur 2D",
       "zh_subtitle": "解析 2D 运动模糊示例",
@@ -10176,79 +10059,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "MfjyWK",
-      "name": "Starry planes",
-      "zh_subtitle": "CC0 的星形平面隧道",
-      "author": "mrange",
-      "likes": 307,
-      "sequence": 148,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 148)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MfjyWK",
-      "document_path": "curation/deep-generated/shaders/MfjyWK-Starry_planes.md",
-      "local_folder": "assets/love-top-1000/000307-MfjyWK-Starry_planes",
-      "render_sample": "artifacts/render-samples/MfjyWK-Starry_planes.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "patterns-geometry",
-        "space-energy"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "wlSGWy",
-      "name": "Raymarching in Raymarching",
-      "zh_subtitle": "把 raymarching 过程本身 raymarch 出来的...",
-      "author": "kaneta",
-      "likes": 304,
-      "sequence": 152,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 152)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wlSGWy",
-      "document_path": "curation/deep-generated/shaders/wlSGWy-Raymarching_in_Raymarching.md",
-      "local_folder": "assets/love-top-1000/000304-wlSGWy-Raymarching_in_Raymarching",
-      "render_sample": "artifacts/render-samples/wlSGWy-Raymarching_in_Raymarching.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "MdG3Dd",
@@ -10301,126 +10111,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "4s3SRN",
-      "name": "Fractal Flythrough",
-      "zh_subtitle": "程序分形建筑飞行 shader",
-      "author": "Shane",
-      "likes": 293,
-      "sequence": 162,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 162)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4s3SRN",
-      "document_path": "curation/deep-generated/shaders/4s3SRN-Fractal_Flythrough.md",
-      "local_folder": "assets/love-top-1000/000293-4s3SRN-Fractal_Flythrough",
-      "render_sample": "artifacts/render-samples/4s3SRN-Fractal_Flythrough.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XdlSDs",
-      "name": "[SIG2014] - Total Noob",
-      "zh_subtitle": "极坐标入门 shader",
-      "author": "dynamite",
-      "likes": 291,
-      "sequence": 165,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 165)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdlSDs",
-      "document_path": "curation/deep-generated/shaders/XdlSDs-_SIG2014_-_Total_Noob.md",
-      "local_folder": "assets/love-top-1000/000291-XdlSDs-_SIG2014_-_Total_Noob",
-      "render_sample": "artifacts/render-samples/XdlSDs-_SIG2014_-_Total_Noob.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "space-energy",
-        "interaction-game-ui",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "3tBGRm",
-      "name": "UI noise halo",
-      "zh_subtitle": "UI 风格的噪声发光环",
-      "author": "magician0809",
-      "likes": 291,
-      "sequence": 166,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 166)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3tBGRm",
-      "document_path": "curation/deep-generated/shaders/3tBGRm-UI_noise_halo.md",
-      "local_folder": "assets/love-top-1000/000291-3tBGRm-UI_noise_halo",
-      "render_sample": "artifacts/render-samples/3tBGRm-UI_noise_halo.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "lighting-materials",
-        "space-energy",
-        "interaction-game-ui",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "ldfyzl",
@@ -15753,6 +15443,51 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "ltj3Wc",
+      "name": "Brush Experiment 3",
+      "zh_subtitle": "把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验",
+      "author": "104",
+      "likes": 340,
+      "sequence": 127,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 127).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ltj3Wc",
+      "document_path": "curation/deep-generated/shaders/ltj3Wc-Brush_Experiment_3.md",
+      "local_folder": "assets/love-top-1000/000340-ltj3Wc-Brush_Experiment_3",
+      "render_sample": "artifacts/render-samples/ltj3Wc-Brush_Experiment_3.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "lighting-materials",
+        "postprocessing",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "4td3zj",
       "name": "Raymarched Hexagonal Truchet",
       "zh_subtitle": "把六边形 Truchet 图案 raymarch 成浮雕表面的...",
@@ -15784,6 +15519,48 @@
         "patterns-geometry",
         "interaction-game-ui",
         "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "DtXfDr",
+      "name": "Discoteq 2",
+      "zh_subtitle": "18 行的极简发光线条 shader",
+      "author": "supah",
+      "likes": 324,
+      "sequence": 141,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 141).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/DtXfDr",
+      "document_path": "curation/deep-generated/shaders/DtXfDr-Discoteq_2.md",
+      "local_folder": "assets/love-top-1000/000324-DtXfDr-Discoteq_2",
+      "render_sample": "artifacts/render-samples/DtXfDr-Discoteq_2.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "lighting-materials",
+        "postprocessing",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
         "visual-composition"
       ],
       "pass_types": {
@@ -15833,6 +15610,255 @@
       "input_types": {
         "cubemap": 1
       },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4sVczV",
+      "name": "h e e e l i x",
+      "zh_subtitle": "把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...",
+      "author": "tdhooper",
+      "likes": 313,
+      "sequence": 145,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 145).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4sVczV",
+      "document_path": "curation/deep-generated/shaders/4sVczV-h_e_e_e_l_i_x.md",
+      "local_folder": "assets/love-top-1000/000313-4sVczV-h_e_e_e_l_i_x",
+      "render_sample": "artifacts/render-samples/4sVczV-h_e_e_e_l_i_x.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "postprocessing",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MfjyWK",
+      "name": "Starry planes",
+      "zh_subtitle": "CC0 的星形平面隧道",
+      "author": "mrange",
+      "likes": 307,
+      "sequence": 148,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 148).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MfjyWK",
+      "document_path": "curation/deep-generated/shaders/MfjyWK-Starry_planes.md",
+      "local_folder": "assets/love-top-1000/000307-MfjyWK-Starry_planes",
+      "render_sample": "artifacts/render-samples/MfjyWK-Starry_planes.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "wlSGWy",
+      "name": "Raymarching in Raymarching",
+      "zh_subtitle": "把 raymarching 过程本身 raymarch 出来的...",
+      "author": "kaneta",
+      "likes": 304,
+      "sequence": 152,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 152).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/wlSGWy",
+      "document_path": "curation/deep-generated/shaders/wlSGWy-Raymarching_in_Raymarching.md",
+      "local_folder": "assets/love-top-1000/000304-wlSGWy-Raymarching_in_Raymarching",
+      "render_sample": "artifacts/render-samples/wlSGWy-Raymarching_in_Raymarching.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "lighting-materials",
+        "interaction-game-ui",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4s3SRN",
+      "name": "Fractal Flythrough",
+      "zh_subtitle": "程序分形建筑飞行 shader",
+      "author": "Shane",
+      "likes": 293,
+      "sequence": 162,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 162).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4s3SRN",
+      "document_path": "curation/deep-generated/shaders/4s3SRN-Fractal_Flythrough.md",
+      "local_folder": "assets/love-top-1000/000293-4s3SRN-Fractal_Flythrough",
+      "render_sample": "artifacts/render-samples/4s3SRN-Fractal_Flythrough.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "lighting-materials",
+        "patterns-geometry",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "cubemap": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XdlSDs",
+      "name": "[SIG2014] - Total Noob",
+      "zh_subtitle": "极坐标入门 shader",
+      "author": "dynamite",
+      "likes": 291,
+      "sequence": 165,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 165).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XdlSDs",
+      "document_path": "curation/deep-generated/shaders/XdlSDs-_SIG2014_-_Total_Noob.md",
+      "local_folder": "assets/love-top-1000/000291-XdlSDs-_SIG2014_-_Total_Noob",
+      "render_sample": "artifacts/render-samples/XdlSDs-_SIG2014_-_Total_Noob.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "lighting-materials",
+        "space-energy",
+        "interaction-game-ui",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "3tBGRm",
+      "name": "UI noise halo",
+      "zh_subtitle": "UI 风格的噪声发光环",
+      "author": "magician0809",
+      "likes": 291,
+      "sequence": 166,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 166).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/3tBGRm",
+      "document_path": "curation/deep-generated/shaders/3tBGRm-UI_noise_halo.md",
+      "local_folder": "assets/love-top-1000/000291-3tBGRm-UI_noise_halo",
+      "render_sample": "artifacts/render-samples/3tBGRm-UI_noise_halo.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "lighting-materials",
+        "space-energy",
+        "interaction-game-ui",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"

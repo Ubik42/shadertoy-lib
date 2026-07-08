@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 18，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 19，二次审计候选 26
 
 高频辅助技术：
 
@@ -469,7 +469,7 @@ Buffer A 负责完整绘制，Image 只是输出。noise、fbm 和 fbm2 生成�
 - 深读：[doc](../../../deep-generated/shaders/ltj3Wc-Brush_Experiment_3.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、2D SDF 图形、鼠标、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -493,7 +493,7 @@ Buffer A 负责完整绘制，Image 只是输出。noise、fbm 和 fbm2 生成�
 
 **对照阅读**
 
-#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#784 Brush Experiment 2 / 2D 程序笔刷实验、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo
+#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#784 Brush Experiment 2 / 2D 程序笔刷实验
 
 **边界与注意**
 
@@ -681,7 +681,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 
 **对照阅读**
 
-#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#784 Brush Experiment 2 / 2D 程序笔刷实验、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验
+#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#784 Brush Experiment 2 / 2D 程序笔刷实验
 
 **边界与注意**
 
@@ -795,7 +795,7 @@ deadly_halftones 是一个以程序几何为核心的三维 shader。代码结�
 
 **对照阅读**
 
-#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#416 [TWITCH] Sous l'ocean / Voronoi stained-glass 海底图
+#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader
 
 **边界与注意**
 
@@ -871,7 +871,7 @@ Common pass 提供了大部分 2D 工具：sdHexagon 画六边形，sdPoly4 画�
 
 **对照阅读**
 
-#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
+#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader
 
 **边界与注意**
 
@@ -909,7 +909,7 @@ distScene(vec3 pos, out float colorVariation) 是整幅画的核心。它返回�
 
 **对照阅读**
 
-#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#990 [twitch] Ink & Silver / [twitch] Ink & Silver 是一个 livec...、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader
+#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#990 [twitch] Ink & Silver / [twitch] Ink & Silver 是一个 livec...、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader
 
 **边界与注意**
 
@@ -1135,7 +1135,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 
 **对照阅读**
 
-#499 Toon Cloud / 纯 2D 卡通云 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader
+#499 Toon Cloud / 纯 2D 卡通云 shader、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#465 Painting with Code Demo / 纯 2D 程序绘画 demo
 
 **边界与注意**
 
@@ -1286,7 +1286,7 @@ Voronoi line 不只适合噪声，也适合彩色玻璃、马赛克和地图分�
 
 **对照阅读**
 
-#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#785 Industry / 纯程序 2D 工业场景
+#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader
 
 **边界与注意**
 
@@ -1438,7 +1438,7 @@ Brush Experiment 2 是一个 2D 程序笔刷实验。它把任意线段旋转到
 
 **对照阅读**
 
-#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验
+#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader
 
 **边界与注意**
 
@@ -1590,7 +1590,7 @@ Windows 95 是一个纯 2D 程序图形 shader，用矩形 mask 组合出复古�
 
 **对照阅读**
 
-#499 Toon Cloud / 纯 2D 卡通云 shader、#784 Brush Experiment 2 / 2D 程序笔刷实验、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#48 up in the cloud sea / 分层插画云海 shader
+#499 Toon Cloud / 纯 2D 卡通云 shader、#784 Brush Experiment 2 / 2D 程序笔刷实验、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#716 Paper scroll / 文字、UI 或交互游戏类 shader
 
 **边界与注意**
 

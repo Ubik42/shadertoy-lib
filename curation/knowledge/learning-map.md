@@ -118,21 +118,21 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 
 | Topic | Count | Page |
 |---|---:|---|
-| Shader 基础与坐标系统 | 613 | [open](topics/shader-fundamentals.md) |
+| Shader 基础与坐标系统 | 614 | [open](topics/shader-fundamentals.md) |
 | Raymarching / SDF | 767 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 537 | [open](topics/procedural-noise.md) |
+| Procedural Noise / fBM | 538 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 189 | [open](topics/fractal-folding.md) |
 | Volumetric / Clouds / Atmosphere | 410 | [open](topics/volumetric-clouds.md) |
 | Water / Terrain / Nature | 262 | [open](topics/water-terrain-nature.md) |
-| Lighting / Materials | 746 | [open](topics/lighting-materials.md) |
+| Lighting / Materials | 747 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 108 | [open](topics/path-tracing.md) |
-| Postprocess / Image Filter | 413 | [open](topics/postprocessing.md) |
+| Postprocess / Image Filter | 414 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 338 | [open](topics/multi-pass-feedback.md) |
 | Simulation / Fluid State | 212 | [open](topics/simulation-fluid.md) |
-| Patterns / Geometry / Tiling | 421 | [open](topics/patterns-geometry.md) |
-| Space / Fire / Energy | 338 | [open](topics/space-energy.md) |
-| Audio / Sound | 220 | [open](topics/audio-sound.md) |
-| Interaction / Game / UI | 368 | [open](topics/interaction-game-ui.md) |
+| Patterns / Geometry / Tiling | 422 | [open](topics/patterns-geometry.md) |
+| Space / Fire / Energy | 339 | [open](topics/space-energy.md) |
+| Audio / Sound | 221 | [open](topics/audio-sound.md) |
+| Interaction / Game / UI | 370 | [open](topics/interaction-game-ui.md) |
 | Texture / Media Sampling | 764 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 140 | [open](topics/optimization-code-golf.md) |
-| Visual Composition / Style | 673 | [open](topics/visual-composition.md) |
+| Visual Composition / Style | 674 | [open](topics/visual-composition.md) |
