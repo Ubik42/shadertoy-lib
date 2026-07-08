@@ -36,3 +36,19 @@ Buffer B 用 `dblur` 做方向性模糊/后期拖影，Image pass 只负责显�
 - 源码主声明偏 CC0，但注释中引用的辅助片段有 WTFPL、Unknown、MIT/CC-BY-NC 等混合来源，复用时要逐段确认。
 - 画面强依赖后期模糊；只看 Buffer A 会比最终图更硬。
 - 技法适合抽象隧道，不适合直接表达实体场景。
+
+## 二次复查记录
+
+Hex marching 是“多层透明平面 + 六边形局部坐标 + 后期拖影”的抽象隧道样本。名字里有 marching，但它不是 SDF sphere tracing；它沿相机方向穿过一组离散 z 平面，在每个平面上计算 hex tile 图案并 alpha 累积。教学时应把它放在 layered plane tunnel / procedural grid motion，而不是完整 3D raymarch 几何。
+
+Buffer A 的 `hextile(inout vec2 p)` 是结构核心：它在两个偏移的矩形网格候选里选择离当前点更近的局部坐标，从而得到六边形单元坐标 `p` 和 cell id `n`。`effect(vec2 p, float aa, float h)` 再把局部坐标转极坐标，用 `mod1` 把角度切成六份，并用 hash、时间、HSV 调色生成每个单元内部会流动的发光线。六边形边界、径向细线和随机 cut 共同构成“蜂窝电子线路”的观感。
+
+空间感来自 `color` 函数穿越多个平面。相机沿 `offset(tm)` 定义的弯曲路径前进，`doffset/ddoffset` 给出前向和局部坐标架；循环里计算下一张平面的 z 位置、射线交点 `pp`、抗锯齿尺度 `aa`，调用 `plane` 得到当前层颜色，再按距离 fade 和 alpha blend。因为只有最多 5 张平面，性能和控制比真实体积轻得多，但视觉上仍有隧道纵深。
+
+Buffer B 是效果完成度的关键：`dblur` 使用黄金角方向采样做简化模糊，把 Buffer A 的硬线扩成紫白 glow；Image pass 再 clamp、渐入和 gamma。复用时可把 Buffer A 当“几何图案生成”，Buffer B 当“速度感/发光后期”。源码总体标注 CC0，但内部注释列出 WTFPL、Unknown、MIT/CC-BY-NC 等辅助来源，工程级复用需要逐段替换或确认。
+
+## 后续复查重点
+
+- 教学书中和 tunnel shader、hex tiling、postprocess bloom/blur 三个章节交叉引用。
+- 可补“离散平面层叠与 SDF raymarch 的差异”对照图。
+- 前端标签建议补 hex-tiling、layered-plane-marching、multipass-glow。

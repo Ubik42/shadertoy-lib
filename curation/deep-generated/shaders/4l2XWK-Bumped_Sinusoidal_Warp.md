@@ -37,3 +37,18 @@ deep_status: reviewed_visual_and_code
 - 材质观感高度依赖光照方向和高光参数。
 - 结构是抽象 warp，不对应可控物体形状。
 
+## 二次复查记录
+
+Bumped Sinusoidal Warp 是“程序高度场 + 差分法线”的清晰样本。截图有金属浮雕和湿润凹槽感，但源码没有真正移动几何，也没有 raymarch 体积；所有深度错觉都来自 `bumpFunc` 的高度差、法线扰动、点光源和高光。这一点适合放在 bump mapping 入门之后，用来说明“平面如何靠法线变成可感知的表面”。
+
+`W(vec2 p)` 是视觉纹理的根。它先把坐标放大，再用三轮 `cos(p.yx*3.0...)` 与 `sin(p.yx...)` 做反馈式坐标扰动，每轮乘以 1.3，最后用 `mod(p, 2.0)-1.0` 折回局部单元。`bumpFunc` 只取 `length(W(p))*.7071`，这会把二维 warp 的距离场变成 0 到 1 的高度场，因此沟槽并不是建模出来的，而是函数值的梯度被解释成表面坡度。
+
+法线构造是教学重点：主程序对当前点、x 偏移点、y 偏移点各采样一次高度，然后用 `(fx-f)/eps.x` 和 `(fy-f)/eps.x` 得到局部梯度，再把 `vec3(fx, fy, 0)*bumpFactor` 加到平面法线 `vec3(0,0,-1)` 上。后面的 diffuse、specular、attenuation、伪环境反射都在强化这个扰动法线。它展示了一个很实用的结论：如果高度函数连续且高光够明确，即使没有真实位移，观众也会读出凹凸、湿润和金属感。
+
+复用时应把它看成“程序纹理 bump 材质模板”，而不是空间变形模板。能复用的是 warp 函数、差分法线、纹理坐标轻微偏移和 crevice darkening；不能直接提供物体轮廓、遮挡、投影或大视角下的视差。若要升级成真实表面，需要结合 parallax occlusion mapping、heightfield raymarch 或实际网格位移。
+
+## 后续复查重点
+
+- 教学书中和普通 normal map、parallax mapping、SDF displacement 分开讲，避免把视觉凹凸误归为真实几何。
+- 可补一张“高度函数采样 -> 梯度 -> 法线 -> 高光”的小示意。
+- 前端标签建议补 procedural-bump、sinusoidal-warp、finite-difference-normal。

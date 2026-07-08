@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_smoothstep_integral_motion_deep） | 一个用蝴蝶振翅演示 smoothstep 积分的动画教学 shader。左侧把 smoothstep 直接乘以时间作为位置，右侧先把 smoothstep 视为速度曲线并积分成位置曲线。对比说明：想从静止平滑进入匀速运动，必须积分速度，而… | [doc](../../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) |
 | #813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目 | 已深读，建议二次审计（reviewed_visual_and_code_sigmoids_sines_2d） | 一个纯数学 2D procedural 条目。它的重点是用 sigmoid 限幅、sine 相位组、手写递归式变量依赖和多采样时间偏移，制造类似反馈/液体的迷幻结构，而不需要真正的 buffer feedback。 | [doc](../../../deep-generated/shaders/ltfXzj-_SIG15_sigmoids_n_sines.md) |
-| #221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个六边形平面层叠出来的霓虹隧道 shader。它用 hex tiling 生成蜂窝单元，再沿视线穿过多层发光平面，最后用方向模糊增强速度感和 bloom，形成彩色发光的六边形 marching 效果。 | [doc](../../../deep-generated/shaders/NdKyDw-Hex_marching.md) |
 | #487 Jeweled Vortex / 以复平面/极坐标幂变换为核心的 2D 数学漩涡 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个以复平面/极坐标幂变换为核心的 2D 数学漩涡。它用指数参数控制 zoom 和螺旋密度，结合 ceil 分段、三角调制和颜色映射，生成宝石点阵般的 vortex。 | [doc](../../../deep-generated/shaders/fdjfDc-Jeweled_Vortex.md) |
 | #586 A Spiral of Circles / 极简螺旋圆点动画 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个极简螺旋圆点动画 shader。它遍历 63 个圆，根据序号和时间计算旋转角、径向偏移和半径，用最小圆 SDF 画出螺旋点阵，并按局部 x 方向给圆边加橙蓝色差。 | [doc](../../../deep-generated/shaders/Md2yWR-A_Spiral_of_Circles.md) |
 | #258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader。它用 SDF 绘制 logo，用解析公式计算边界撞击点，并通过镜像坐标和扩散波形生成模糊反射轨迹。 | [doc](../../../deep-generated/shaders/wtcSzN-DVD_Bounce.md) |
+| #400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个短小的极坐标分段 SDF 漩涡。它把空间坐标映射为角度/半径，再沿角度和半径重复圆角盒，raymarch 后得到发光点阵般的螺旋 whirlpool。 | [doc](../../../deep-generated/shaders/4ctcRl-Segmented_spiral_whirlpool.md) |
 
 本章学习目标：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 11，二次审计候选 14
+- 整理质量：初次深读 58，二次复查 13，二次审计候选 15
 
 高频辅助技术：
 
@@ -943,7 +943,7 @@ getHex 同时返回局部坐标和 cell ID，是做六边形图案的基础工�
 - 深读：[doc](../../../deep-generated/shaders/WdK3Dz-NEON_LOVE.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、Bloom_Glow、色调映射、可完整预览
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
@@ -967,7 +967,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 
 **对照阅读**
 
-#141 Discoteq 2 / 18 行的极简发光线条 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#959 Light Circles / 19 行极简日食 halo shader
+#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#959 Light Circles / 19 行极简日食 halo shader、#141 Discoteq 2 / 18 行的极简发光线条 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环
 
 **边界与注意**
 
@@ -1323,7 +1323,7 @@ Fourier series 可以用一串 epicycle 圆直观可视化。；奇次谐波半�
 - 深读：[doc](../../../deep-generated/shaders/NdKyDw-Hex_marching.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、相机射线与解析几何求交、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、可完整预览
 - Pass/Input：pass buffer 2，image 1；input buffer 3；预览 完整可预览
 
@@ -1838,7 +1838,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#959 Light Circles / 19 行极简日食 halo shader、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目
+#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#959 Light Circles / 19 行极简日食 halo shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目
 
 **边界与注意**
 
@@ -1989,7 +1989,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#385 Shiny Circle / 低复杂度的 2D 发光圆环、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader
+#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader
 
 **边界与注意**
 
@@ -2027,7 +2027,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#141 Discoteq 2 / 18 行的极简发光线条 shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader
+#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#141 Discoteq 2 / 18 行的极简发光线条 shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader
 
 **边界与注意**
 
@@ -2178,7 +2178,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader
+#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader
 
 **边界与注意**
 
@@ -2290,7 +2290,7 @@ atan + 1/r 是 tunnel/极坐标变形的基本公式。；高阶 Lp norm 可以�
 
 **对照阅读**
 
-#959 Light Circles / 19 行极简日食 halo shader、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#854 Hexagon X5 / log-polar 六边形 Truchet 图案 shader、#552 Waves / 极简发光波形 shader
+#959 Light Circles / 19 行极简日食 halo shader、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#854 Hexagon X5 / log-polar 六边形 Truchet 图案 shader
 
 **边界与注意**
 

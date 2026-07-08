@@ -427,7 +427,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 540
+        "count": 541
       },
       {
         "id": "fractal-folding",
@@ -447,7 +447,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 748
+        "count": 751
       },
       {
         "id": "path-tracing",
@@ -457,7 +457,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 416
+        "count": 417
       },
       {
         "id": "multi-pass-feedback",
@@ -467,7 +467,7 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 212
+        "count": 215
       },
       {
         "id": "patterns-geometry",
@@ -477,7 +477,7 @@
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 340
+        "count": 341
       },
       {
         "id": "audio-sound",
@@ -487,12 +487,12 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 371
+        "count": 373
       },
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 765
+        "count": 766
       },
       {
         "id": "optimization-code-golf",

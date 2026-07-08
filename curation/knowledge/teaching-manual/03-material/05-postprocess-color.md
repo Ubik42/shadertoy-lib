@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 15，二次审计候选 30
+- 整理质量：初次深读 47，二次复查 17，二次审计候选 30
 
 高频辅助技术：
 
@@ -413,7 +413,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 
 **对照阅读**
 
-#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo、#995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例
+#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#218 Lens Flare Example / 可复用的程序化镜头光斑 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo
 
 **边界与注意**
 
@@ -1034,7 +1034,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 - 深读：[doc](../../../deep-generated/shaders/4d2Xzw-Bokeh_disc.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、Blur_Gaussian_Bokeh、色散_RGB Shift、可完整预览、依赖外部媒体、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
@@ -1058,7 +1058,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 
 **对照阅读**
 
-#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理、#680 Radial Blur / 经典径向模糊 shader
+#628 Photoshop blends / GLSL 图层混合公式库、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
 
 **边界与注意**
 
@@ -1299,7 +1299,7 @@ Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向
 - 深读：[doc](../../../deep-generated/shaders/4sX3Rs-Lens_Flare_Example.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 参考，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、鼠标、纹理采样、色散_RGB Shift、Value_Perlin_Simplex 噪声、可完整预览、依赖外部媒体、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1323,7 +1323,7 @@ Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向
 
 **对照阅读**
 
-#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#628 Photoshop blends / GLSL 图层混合公式库、#941 oklab - optimized color mix / OKLab 感知混色优化演示、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader
+#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#17 The Drive Home / 雨夜驾驶镜头 shader、#628 Photoshop blends / GLSL 图层混合公式库、#941 oklab - optimized color mix / OKLab 感知混色优化演示
 
 **边界与注意**
 
@@ -1512,7 +1512,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...、#559 Three Pass DOF Example / 多 pass 景深示例、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#628 Photoshop blends / GLSL 图层混合公式库
+#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...、#559 Three Pass DOF Example / 多 pass 景深示例、#218 Lens Flare Example / 可复用的程序化镜头光斑 shader、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader
 
 **边界与注意**
 

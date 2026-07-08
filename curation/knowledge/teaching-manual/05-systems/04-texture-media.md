@@ -52,12 +52,6 @@
 - Bloom、景深、运动模糊、色调映射与风格化后期：2 个。先读 #226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#578 Fractal Texturing / 多尺度纹理采样教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 相机射线与解析几何求交：2 个。先读 #374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #214 Tissue / 把二维纹理堆叠成组织隧道的 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把二维纹理堆叠成组织隧道的 shader。它将屏幕坐标卷成圆柱，再沿深度扫描 128 层纹理高度场，结合时间/空间采样、纹理差分光照和粉色调色，形成穿行在柔软 tissue 管道中的画面。 | [doc](../../../deep-generated/shaders/XdBSzd-Tissue.md) |
-
 本章学习目标：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
 
 ## 本章技术分布
@@ -66,7 +60,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 4，核心 4，案例 2，进阶 2
 - 预览能力：完整可预览 17，视觉可预览 1
-- 整理质量：初次深读 18，二次复查 4，二次审计候选 5
+- 整理质量：初次深读 18，二次复查 5，二次审计候选 5
 
 高频辅助技术：
 
@@ -754,7 +748,7 @@ GetDistanceScene 定义了若干 box/墙面/路面组成的简单距离场，并
 - 深读：[doc](../../../deep-generated/shaders/XdBSzd-Tissue.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 核心，优先级 87
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、云、雾、烟与体积积分、高度场追踪、纹理采样、Hash_随机、体积渲染、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

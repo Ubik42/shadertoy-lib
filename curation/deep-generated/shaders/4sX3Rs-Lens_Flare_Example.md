@@ -36,3 +36,19 @@ deep_status: reviewed_visual_and_code
 - 作者注释给出 Unlicense/public domain 取向，但复用时仍建议保留来源说明。
 - 这是屏幕空间后期效果，不包含真实镜头光学模拟。
 - 需要和场景亮部配合使用，孤立观看时只是 flare 样例。
+
+## 二次复查记录
+
+Lens Flare Example 是“屏幕空间镜头瑕疵叠加”的可复用模板。它不模拟真实镜片组，也不追踪光线反射；输入只有当前像素 `uv` 和光源屏幕位置 `pos`，然后沿光源到画面中心的轴线放置多个 ghost、halo、streak 和中心亮斑。教学时应放在 post-processing lens effects，而不是光照或物理相机模拟。
+
+`lensflare` 先得到 `main = uv-pos` 和径向扭曲坐标 `uvd = uv*length(uv)`，再用角度 `ang`、距离 `dist` 和噪声纹理生成主光斑 `f0`。之后的 `f1`、`f2/f22/f23`、`f4/f42/f43`、`f5/f52/f53`、`f6/f62/f63` 是不同位置和大小的经验分量：有些沿 `uv + k*pos` 出现在光源反方向，有些沿 `uvx - k*pos` 形成另一侧鬼影，RGB 通道略微错位产生色散感。
+
+这个 shader 的亮点在于“组件化假光学”。每个 flare 分量只是一个距离函数和幂次衰减，但组合后有主太阳、彩色鬼影、柔和边缘、微弱噪声和暗角。`cc` 函数把颜色按总亮度混向灰度，主函数再用鼠标或时间驱动光源位置。由于源码采用公共领域/Unlicense 风格声明，它是这批里最适合直接拆成工程后处理模块的例子之一。
+
+复用边界也要讲明：实际游戏里需要结合 HDR 曝光、bloom、遮挡查询、太阳可见性、镜头污渍和色调映射。单独叠加这段公式会很抢眼，但如果没有场景亮度和遮挡配合，就容易出现“光源被墙挡住但 flare 还在”的问题。
+
+## 后续复查重点
+
+- 教学书中和 bloom、anamorphic flare、lens dirt、starburst 分层讲。
+- 可拆出一页“screen-space light position -> ghosts along axis”的示意。
+- 前端标签建议补 lens-flare、screen-space-postprocess、public-domain-template。

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:27:19.481Z",
+  "generated_at": "2026-07-08T03:33:15.292Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -28273,6 +28273,7 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "lighting-materials",
         "texture-media"
       ],
@@ -28360,6 +28361,16 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
             "chapter": "geometry.heightfield-tracing",
             "score": 22,
             "reason": "技术是高度场追踪"
@@ -28373,16 +28384,6 @@
             "chapter": "systems.texture-media",
             "score": 14,
             "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
-          },
-          {
-            "chapter": "material.pbr-brdf",
-            "score": 18,
-            "reason": "主分类是 PBR/金属材质"
           }
         ],
         "manual_reasons": [
@@ -28405,6 +28406,7 @@
       "topics": [
         "shader-fundamentals",
         "procedural-noise",
+        "simulation-fluid",
         "patterns-geometry"
       ],
       "primary_chapter": "foundation.hash-random-noise",
@@ -28502,9 +28504,9 @@
             "reason": "图案几何 topic"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 8,
-            "reason": "重复几何 topic"
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
           }
         ],
         "manual_reasons": [
@@ -28526,6 +28528,7 @@
       "likes": 260,
       "topics": [
         "postprocessing",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -28599,6 +28602,16 @@
             "reason": "文本强调后处理"
           },
           {
+            "chapter": "systems.audio-interaction",
+            "score": 4,
+            "reason": "交互 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
@@ -28614,11 +28627,6 @@
             "reason": "输入类型 texture"
           },
           {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
@@ -28627,11 +28635,6 @@
             "chapter": "composition.large-scene-organization",
             "score": 10,
             "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "composition.performance-codegolf",
-            "score": 14,
-            "reason": "文本强调性能/短代码"
           }
         ],
         "manual_reasons": [
@@ -29195,9 +29198,12 @@
       "likes": 257,
       "topics": [
         "raymarching-sdf",
+        "lighting-materials",
         "postprocessing",
+        "simulation-fluid",
         "space-energy",
         "interaction-game-ui",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "foundation.shaping-2d",
@@ -29299,9 +29305,9 @@
             "reason": "宇宙能量 topic"
           },
           {
-            "chapter": "composition.style-illustration",
-            "score": 8,
-            "reason": "构图风格 topic"
+            "chapter": "material.normals-shadows-ao",
+            "score": 10,
+            "reason": "光照材质 topic"
           }
         ],
         "manual_reasons": [
@@ -29458,6 +29464,9 @@
       "likes": 255,
       "topics": [
         "shader-fundamentals",
+        "lighting-materials",
+        "postprocessing",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -29507,6 +29516,11 @@
         "score_signals": [
           {
             "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
             "score": 18,
             "reason": "主分类是后处理"
           },
@@ -29526,6 +29540,16 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "systems.audio-interaction",
+            "score": 4,
+            "reason": "交互 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
@@ -29541,11 +29565,6 @@
             "reason": "输入类型 texture"
           },
           {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
@@ -29554,16 +29573,6 @@
             "chapter": "composition.large-scene-organization",
             "score": 10,
             "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 8,
-            "reason": "构图风格 topic"
           }
         ],
         "manual_reasons": [
@@ -29587,6 +29596,8 @@
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
+        "lighting-materials",
+        "simulation-fluid",
         "texture-media",
         "visual-composition"
       ],
@@ -29855,6 +29866,7 @@
         "postprocessing",
         "multi-pass-feedback",
         "patterns-geometry",
+        "space-energy",
         "visual-composition"
       ],
       "primary_chapter": "foundation.shaping-2d",

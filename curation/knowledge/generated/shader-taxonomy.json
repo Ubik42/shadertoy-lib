@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:27:18.733Z",
+  "generated_at": "2026-07-08T03:33:14.597Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -18839,6 +18839,8 @@
         "visual_score": 24,
         "matched_terms": [
           "金属|金属感|metal|metallic|gold|silver",
+          "domain warp|warping|warp|域扭曲",
+          "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -18846,13 +18848,13 @@
           "input:texture",
           "topic:texture-media",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "domain warp|warping|warp|域扭曲",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
           "lighting-materials",
           "texture-media"
         ],
@@ -18911,6 +18913,7 @@
         "topics": [
           "shader-fundamentals",
           "procedural-noise",
+          "simulation-fluid",
           "patterns-geometry"
         ],
         "shadertoy_tags": [
@@ -18976,12 +18979,14 @@
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
           "RGB shift|chromatic|色散|色差",
+          "mouse|iMouse|鼠标",
+          "topic:interaction-game-ui",
           "input:texture",
-          "topic:texture-media",
-          "mouse|iMouse|鼠标"
+          "topic:texture-media"
         ],
         "topics": [
           "postprocessing",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -19391,9 +19396,12 @@
         ],
         "topics": [
           "raymarching-sdf",
+          "lighting-materials",
           "postprocessing",
+          "simulation-fluid",
           "space-energy",
           "interaction-game-ui",
+          "texture-media",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -19551,14 +19559,19 @@
         "visual_score": 16,
         "matched_terms": [
           "色彩校正|调色|tonemap|tonemap|color grading|ACES|gamma",
+          "RGB shift|chromatic|色散|色差",
+          "topic:postprocessing",
+          "mouse|iMouse|鼠标",
+          "topic:interaction-game-ui",
           "input:texture",
           "topic:texture-media",
-          "RGB shift|chromatic|色散|色差",
-          "mouse|iMouse|鼠标",
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "shader-fundamentals",
+          "lighting-materials",
+          "postprocessing",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -19647,6 +19660,8 @@
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
+          "lighting-materials",
+          "simulation-fluid",
           "texture-media",
           "visual-composition"
         ],
@@ -19812,6 +19827,7 @@
           "postprocessing",
           "multi-pass-feedback",
           "patterns-geometry",
+          "space-energy",
           "visual-composition"
         ],
         "shadertoy_tags": [

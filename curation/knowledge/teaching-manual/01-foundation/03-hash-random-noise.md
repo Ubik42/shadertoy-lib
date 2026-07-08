@@ -36,7 +36,7 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #22 Hash without Sine / 跨平台 hash 函数工具 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个跨平台 hash 函数工具 shader。它提供不依赖三角函数的 hash11 到 hash44 函数族，并用左右分屏对比新 hash 与传统 sine hash 的噪声分布。它的主要价值是可复用工具函数：为噪声、随机采样、程序纹理和… | [doc](../../../deep-generated/shaders/4djSRW-Hash_without_Sine.md) |
-| #210 Hash Functions for GPU Rendering / GPU hash 函数论文配套可视化 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 GPU hash 函数论文配套可视化 shader。它收集多种常见 hash/RNG 实现，并把输出按 bitplane 或 RGB 形式铺成网格，方便直接观察随机函数的条纹、相关性和位分布质量。 | [doc](../../../deep-generated/shaders/XlGcRh-Hash_Functions_for_GPU_Rendering.md) |
+| #210 Hash Functions for GPU Rendering / GPU hash 函数论文配套可视化 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 GPU hash 函数论文配套可视化 shader。它收集多种常见 hash/RNG 实现，并把输出按 bitplane 或 RGB 形式铺成网格，方便直接观察随机函数的条纹、相关性和位分布质量。 | [doc](../../../deep-generated/shaders/XlGcRh-Hash_Functions_for_GPU_Rendering.md) |
 | #311 1D, 2D & 3D Value Noise / value noise 教学 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 value noise 教学 shader。它实现 1D、2D、3D 三个版本的整数格 value noise 和 fbm，并在同一画面里分别展示曲线、平面纹理和三维球体/地面材质效果。 | [doc](../../../deep-generated/shaders/4dS3Wd-_1D_2D_3D_Value_Noise.md) |
 | #41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 IQ 的 domain warping 教学型 shader。它用多层 fbm 输出去扭曲下一层 fbm 的输入坐标，生成类似大理石、烟雾和流体颜料的连续纹理，再用手动导数法线做浅浮雕光照。适合学习程序纹理中“噪声驱动噪声”的域扭曲。 | [doc](../../../deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md) |
 | #117 Warping - procedural 1 / 经典二维域扭曲纹理 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个经典二维域扭曲纹理。它用多层 fbm 先生成低频偏移，再用偏移后的坐标生成二级位移和最终强度场，配合差分法线与调色，把纯噪声变成类似大理石、云纹或流体褶皱的程序图案。 | [doc](../../../deep-generated/shaders/4s23zz-Warping_-_procedural_1.md) |
@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：初次深读 46，二次复查 15，二次审计候选 26
+- 整理质量：初次深读 46，二次复查 16，二次审计候选 27
 
 高频辅助技术：
 
@@ -211,7 +211,7 @@
 
 **对照阅读**
 
-#653 Swirly Thing / Curl noise 纹理流动 shader、#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#637 Noise - gradient - 2D / gradient noise 教学 shader、#652 3d simplex noise / MIT 许可的 3D simplex noise 教学 shader
+#653 Swirly Thing / Curl noise 纹理流动 shader、#210 Hash Functions for GPU Rendering / GPU hash 函数论文配套可视化 shader、#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#637 Noise - gradient - 2D / gradient noise 教学 shader
 
 **边界与注意**
 
@@ -224,7 +224,7 @@
 - 深读：[doc](../../../deep-generated/shaders/XlGcRh-Hash_Functions_for_GPU_Rendering.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 参考，优先级 97
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
@@ -248,7 +248,7 @@ Common 文件实现和列出大量 GPU hash/RNG：hashwithoutsine*、pcg3d/pcg4d
 
 **对照阅读**
 
-#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#637 Noise - gradient - 2D / gradient noise 教学 shader、#652 3d simplex noise / MIT 许可的 3D simplex noise 教学 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
+#22 Hash without Sine / 跨平台 hash 函数工具 shader、#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#637 Noise - gradient - 2D / gradient noise 教学 shader、#652 3d simplex noise / MIT 许可的 3D simplex noise 教学 shader
 
 **边界与注意**
 
