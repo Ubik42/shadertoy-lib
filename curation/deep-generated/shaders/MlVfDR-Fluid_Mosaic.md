@@ -73,3 +73,11 @@ Image pass 不直接画速度场，而是读取 Buffer B 的身份场。它取�
 - 教学定位：反馈模拟与图案化渲染案例，重点是 velocity/pressure 场和 particle identity 场分离，以及自修复 Voronoi tracking。
 - 当前预览问题：静帧无法说明自修复 Voronoi 粒子如何随时间填洞，也无法覆盖鼠标扰动；需要序列或中间 buffer 截图。
 - 后续排查动作：导出 Buffer A velocity/pressure、Buffer B particle identity、Image 三阶段；知识库拆“fluid velocity field + identity field 分离”“self-healing Voronoi tracking”“audio color-phase render”三个条目。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：这条应作为反馈流体 + Voronoi 身份场 + 图案化渲染案例，不是体积云或普通音频可视化。缩略图显示完整 mosaic cell 边界，本地样本已能看到彩色流线，但还没有覆盖长时间自修复边界细节。
+- 技术定位：Buffer A/D 用同一套短 fluid step 维护速度/压力，`X()` 从四邻域估计 pressure 并反馈到速度；Buffer C 只缓存鼠标轨迹；Buffer B 先沿速度回溯，再用 `swap()` 在四邻域竞争更近的粒子身份，最后把 `Q.xy` 作为粒子位置、`Q.zw` 作为颜色身份保存；Image 用邻域粒子距离差压出黑色 cell 边界。
+- 运行依赖判断：musicstream ch2 在 Image pass 中被 `texture(iChannel2, vec2(abs(0.3*C.w),0.))` 采样，用来调制颜色频率和相位；它不驱动速度场、压力场或 Voronoi 拓扑。缺音乐仍能学习反馈结构，但颜色节奏不准确。
+- 学习拆解建议：按 Buffer C 鼠标缓存、Buffer A/D velocity-pressure、Buffer B identity tracking、Image mosaic edge 四层分别截图；练习时先关闭 `swap()` 的概率复制，对比自修复 Voronoi 与普通 advection 的破洞差异。

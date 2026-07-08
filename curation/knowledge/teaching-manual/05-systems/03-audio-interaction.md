@@ -74,10 +74,10 @@
 | 技术实现/几何生成/SDF_Raymarching | 16 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 13 |
 | 技术实现/后处理/Bloom_Glow | 12 |
-| 技术实现/渲染与材质/体积渲染 | 12 |
 | 技术实现/程序信号/Hash_随机 | 10 |
 | 技术实现/音视频与输入/Sound Pass 合成声音 | 10 |
 | 技术实现/渲染与材质/法线_阴影_AO | 9 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 9 |
 
 ## 技术簇与合并阅读
 
@@ -877,7 +877,7 @@ VJ shader 可直接以 BPM beat time 作为主时间轴，而不是连续秒数�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、Bloom_Glow、体积渲染
+- 技术标签：2D 形状函数、mask 与抗锯齿、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、Bloom_Glow、依赖音频
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
 **为什么读它**
@@ -1105,7 +1105,7 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：5 / 进阶，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_image_codec_cc_by_nc_sa）
-- 技术标签：纹理、Cubemap、视频与外部媒体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、音乐 FFT、纹理采样、Value_Perlin_Simplex 噪声、体积渲染、依赖音频
+- 技术标签：纹理、Cubemap、视频与外部媒体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、音乐 FFT、纹理采样、Value_Perlin_Simplex 噪声、依赖音频、依赖外部媒体
 - Pass/Input：pass buffer 3，image 1；input buffer 7，musicstream 2，texture 2；预览 媒体缺失
 
 **为什么读它**

@@ -149,7 +149,7 @@ const techniqueRules: Rule[] = [
   { path: 'technique.rendering-material.reflection-refraction-fresnel', topicBoosts: ['lighting-materials'], signals: terms([['reflection|refraction|fresnel|reflect|refract|反射|折射', 16]]) },
   { path: 'technique.rendering-material.pbr-brdf', topicBoosts: ['lighting-materials'], signals: terms([['PBR|BRDF|GGX|microfacet|roughness|metallic', 18]]) },
   { path: 'technique.rendering-material.subsurface-scattering', signals: terms([['subsurface|SSS|translucency|次表面|透光|thickness', 18]]) },
-  { path: 'technique.rendering-material.volumetric-rendering', topicBoosts: ['volumetric-clouds'], signals: terms([['volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射', 16]]) },
+  { path: 'technique.rendering-material.volumetric-rendering', topicBoosts: ['volumetric-clouds'], signals: terms([['volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射', 16]]) },
   { path: 'technique.rendering-material.path-tracing', topicBoosts: ['path-tracing'], signals: terms([['path.?trac|ray.?tracer|monte.?carlo|importance.?sampl|global illumination|路径追踪', 20]]) },
   { path: 'technique.postprocess.blur-gaussian-bokeh', topicBoosts: ['postprocessing'], signals: terms([['blur|gaussian|bokeh|dof|模糊|散景|景深', 18]]) },
   { path: 'technique.postprocess.bloom-glow', topicBoosts: ['postprocessing'], signals: terms([['bloom|glow|辉光|光晕', 16]]) },
@@ -211,6 +211,8 @@ function audioInputMarkedMetadataOnly(text: string): boolean {
   return [
     /(?:musicstream|music|音频|SoundCloud|配乐|海浪声)[^。；\n]{0,120}(?:未|没有|不)(?:实际)?(?:被)?(?:采样|读取|参与|依赖|驱动)/i,
     /(?:未|没有|不)(?:实际)?(?:采样|读取|依赖|驱动)[^。；\n]{0,120}(?:musicstream|music|音频|SoundCloud|配乐|该通道)/i,
+    /musicstream_metadata/i,
+    /(?:musicstream|music|音频|SoundCloud|配乐)[^。；\n]{0,120}没有明显依赖/i,
     /本地\s*GLSL[^。；\n]{0,80}未采样音频/i,
     /不是音频响应/i,
     /不作为画面生成主分类/i,

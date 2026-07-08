@@ -10,6 +10,26 @@
         "raymarching-sdf",
         "simulation-fluid"
       ]
+    },
+    "MlVfDR": {
+      "remove": [
+        "volumetric-clouds"
+      ]
+    },
+    "XdtSDH": {
+      "remove": [
+        "audio-sound",
+        "simulation-fluid",
+        "volumetric-clouds"
+      ]
+    },
+    "ttBcWm": {
+      "remove": [
+        "audio-sound",
+        "raymarching-sdf",
+        "space-energy",
+        "volumetric-clouds"
+      ]
     }
   }
 }

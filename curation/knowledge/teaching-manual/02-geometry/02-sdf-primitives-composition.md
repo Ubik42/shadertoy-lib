@@ -71,8 +71,8 @@
 | 技术实现/渲染与材质/法线_阴影_AO | 84 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 56 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 41 |
-| 技术实现/渲染与材质/体积渲染 | 38 |
 | 技术实现/运行能力/依赖外部媒体 | 37 |
+| 技术实现/渲染与材质/体积渲染 | 36 |
 | 技术实现/程序信号/Hash_随机 | 32 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
 | 技术实现/几何生成/曲线_线段距离 | 23 |
@@ -1128,7 +1128,7 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 
 **对照阅读**
 
-#647 Entangled Vines / Log-bisection 藤蔓穿行 shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#342 Truchet Tentacles / 3D Truchet 管道场景
+#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#370 Insect / 固定输入纹理驱动的程序化昆虫动画、#647 Entangled Vines / Log-bisection 藤蔓穿行 shader
 
 **边界与注意**
 

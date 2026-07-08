@@ -74,9 +74,9 @@
 | 技术实现/运行能力/依赖外部媒体 | 17 |
 | 技术实现/音视频与输入/纹理采样 | 13 |
 | 技术实现/几何生成/2D SDF 图形 | 12 |
-| 技术实现/渲染与材质/体积渲染 | 12 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 12 |
 | 技术实现/音视频与输入/鼠标 | 11 |
+| 技术实现/渲染与材质/体积渲染 | 10 |
 | 技术实现/状态与模拟/多 Pass 管线 | 10 |
 
 ## 技术簇与合并阅读
@@ -1541,7 +1541,7 @@ Windows 95 是一个纯 2D 程序图形 shader，用矩形 mask 组合出复古�
 
 **对照阅读**
 
-#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#543 Balatro Background Shaders / Balatro 风格的程序化旋涡背景、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#499 Toon Cloud / 纯 2D 卡通云 shader
+#716 Paper scroll / 文字、UI 或交互游戏类 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#499 Toon Cloud / 纯 2D 卡通云 shader、#784 Brush Experiment 2 / 2D 程序笔刷实验
 
 **边界与注意**
 
@@ -1579,7 +1579,7 @@ Windows 95 是一个纯 2D 程序图形 shader，用矩形 mask 组合出复古�
 
 **对照阅读**
 
-#499 Toon Cloud / 纯 2D 卡通云 shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#784 Brush Experiment 2 / 2D 程序笔刷实验、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验
+#499 Toon Cloud / 纯 2D 卡通云 shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#784 Brush Experiment 2 / 2D 程序笔刷实验、#947 Windows 95 / 纯 2D 程序图形 shader
 
 **边界与注意**
 

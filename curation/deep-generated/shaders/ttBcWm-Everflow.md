@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/ttBcWm
 local_folder: assets/love-top-1000/000133-ttBcWm-Everflow
 thumbnail: assets/love-top-1000/000133-ttBcWm-Everflow/thumbnail.jpg
 render_sample:
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_conservative_sph_like_fluid_musicstream_metadata
 draft_source: curation/generated/shaders/ttBcWm-Everflow.md
 ```
 
@@ -80,8 +80,16 @@ Everflow 是一个程序化水体或海面效果。代码结构属于 multi-buff
 - 复查日期：2026-07-03
 - 复查结论：这是一个保守粒子/流体模拟，不是普通水面 shading。它 fork 自 Paint streams，但核心更偏“粒子状态在 buffer 中重积分 + 压力/边界约束 + 密度渲染”。
 - Pass 分工：Common 定义 `particle`，用 `pack/unpack`、`encode/decode` 把位置和速度压进 float；Buffer A 执行 `Reintegration()`，把上一阶段邻域粒子的分布重新沉积到当前像素；Buffer B 执行 `Simulation()`，根据 `Pf()`、邻域压力、速度和边界 SDF 更新粒子；Buffer C 汇总邻域质量/速度生成 density buffer；Image pass 从 density 计算法线、折射感和 cubemap 高光。
-- 预览缺口：metadata 中有 musicstream，导致 missing-media；当前源码主路径没有明显依赖音乐采样，主要依赖多 buffer 迭代稳定。真正的预览风险是帧数不足、buffer 顺序错误或分辨率变化导致粒子状态无法稳定循环。
+- 预览缺口：metadata 中有 musicstream，导致 missing-media；当前源码未采样 `iChannel3` / `ch3`，主要依赖多 buffer 迭代稳定。真正的预览风险是帧数不足、buffer 顺序错误或分辨率变化导致粒子状态无法稳定循环。
 - 可复用价值：适合作为“GLSL 中做保守 advection / SPH-like fluid”的教学案例。AI 复用时应保留 state encode/decode、reintegration/simulation/density 三阶段，而不是只拷贝最终 Image pass 的颜色混合。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：这条应作为保守粒子重积分 / SPH-like 流体案例，不是普通水面、raymarch 场景或体积云。缩略图中的蓝橙液体带来自粒子质量/颜色场和 cubemap 高光，当前没有本地 render sample，需要用长帧反馈验证稳定循环。
+- 技术定位：Common 用 `pack()` / `unpack()` / `encode()` / `decode()` 把粒子局部位置和速度压进 float；Buffer A 的 `Reintegration()` 把邻域粒子沿速度推进后按 overlap distribution 重新沉积，保持质量守恒；Buffer B 的 `Simulation()` 用 `Pf()`、邻域压力、边界法线和鼠标力更新速度；Buffer C 汇总邻域质量/速度生成 density；Image 根据 density 梯度算法线、采 cubemap 做反射高光，并用 `rho.w` 在橙/蓝之间着色。
+- 运行依赖判断：shader.json 声明了 musicstream ch3，但源码没有采样 `iChannel3` / `ch3`；音乐不是模拟或渲染依赖。真正依赖的是 Buffer A/B/C 的反馈顺序、足够帧数和 cubemap 反射资源。
+- 学习拆解建议：分别可视化 Buffer A reintegration 后的 `P.M.x` 质量、Buffer B 速度方向、Buffer C density 和 Image 最终高光；练习时先关闭边界 SDF 或鼠标力，观察保守重积分如何维持流体连续性。
 
 ## 结构化初稿来源
 

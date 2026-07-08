@@ -71,10 +71,10 @@
 | 技术实现/渲染与材质/法线_阴影_AO | 34 |
 | 技术实现/运行能力/可完整预览 | 34 |
 | 技术实现/运行能力/依赖外部媒体 | 29 |
-| 技术实现/渲染与材质/体积渲染 | 20 |
 | 技术实现/音视频与输入/Cubemap | 20 |
 | 技术实现/音视频与输入/纹理采样 | 19 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 18 |
+| 技术实现/渲染与材质/体积渲染 | 18 |
 | 技术实现/状态与模拟/多 Pass 管线 | 16 |
 | 技术实现/后处理/Blur_Gaussian_Bokeh | 15 |
 | 技术实现/状态与模拟/反馈 Buffer | 14 |
@@ -1045,7 +1045,7 @@ Buffer A 和 Buffer B 都在生成随时间演化的向量/状态场。Buffer A 
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_refraction_raymarch）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、SDF_Raymarching、麦克风_摄像头、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel、体积渲染
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、SDF_Raymarching、麦克风_摄像头、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

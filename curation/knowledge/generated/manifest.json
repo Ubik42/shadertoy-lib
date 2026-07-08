@@ -55,7 +55,7 @@
       "reviewed_code_preview_failed_restricted": 1,
       "reviewed_code_preview_limited": 7,
       "reviewed_code_render_input_limited": 1,
-      "reviewed_visual_and_code": 540,
+      "reviewed_visual_and_code": 539,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
       "reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep": 1,
@@ -119,6 +119,7 @@
       "reviewed_visual_and_code_codegolf_waveform": 1,
       "reviewed_visual_and_code_commented_tile_dna_raymarch_deep": 1,
       "reviewed_visual_and_code_conservative_paint_streams_deep": 1,
+      "reviewed_visual_and_code_conservative_sph_like_fluid_musicstream_metadata": 1,
       "reviewed_visual_and_code_contra_sprite_game": 1,
       "reviewed_visual_and_code_cool_lake_refraction": 1,
       "reviewed_visual_and_code_coord_system_intersection_mit": 1,
@@ -216,7 +217,7 @@
       "reviewed_visual_and_code_lpv_sh_propagation_deep": 1,
       "reviewed_visual_and_code_macro_text_framework_deep": 1,
       "reviewed_visual_and_code_mandelbrot_smooth_iteration_deep": 1,
-      "reviewed_visual_and_code_match3_buffer_game": 1,
+      "reviewed_visual_and_code_match3_buffer_game_musicstream_metadata": 1,
       "reviewed_visual_and_code_matrix_font_atlas_rain_deep": 1,
       "reviewed_visual_and_code_matrix_video_overlay": 1,
       "reviewed_visual_and_code_menger_sponge_mit": 1,
@@ -428,12 +429,12 @@
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 783
+        "count": 782
       },
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 558
+        "count": 562
       },
       {
         "id": "fractal-folding",
@@ -443,7 +444,7 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 429
+        "count": 426
       },
       {
         "id": "water-terrain-nature",
@@ -473,7 +474,7 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 233
+        "count": 232
       },
       {
         "id": "patterns-geometry",
@@ -483,12 +484,12 @@
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 354
+        "count": 353
       },
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 107
+        "count": 105
       },
       {
         "id": "interaction-game-ui",

@@ -7,34 +7,34 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 ## Summary
 
 - Shader records: 1000
-- Queued records: 283
+- Queued records: 280
 - P0: 0
-- P1: 33
+- P1: 30
 - P2: 250
 - Second-pass reviewed in corpus: 1000
 - Needs second-pass review in corpus: 0
-- Quality-audited in corpus: 24
-- Needs quality audit in queue: 283
+- Quality-audited in corpus: 27
+- Needs quality audit in queue: 280
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 33 |
+| P1 | 30 |
 | P2 | 250 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 189 |
 | top-200-audit | 188 |
-| multi-pass-feedback | 130 |
-| preview-capability-gap | 86 |
-| media-runtime-audit | 81 |
+| complex-technique | 186 |
+| multi-pass-feedback | 127 |
+| preview-capability-gap | 83 |
+| media-runtime-audit | 78 |
 | interaction-audit | 50 |
-| missing-media | 42 |
+| missing-media | 39 |
 | preview-or-render-issue | 32 |
 | rights-risk-review | 10 |
 
@@ -42,15 +42,12 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 
 | Review State | Count |
 |---|---:|
-| needs-quality-audit | 283 |
+| needs-quality-audit | 280 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Review State | Audit Categories | Reasons |
 |---|---:|---|---|---|---|---|
-| P1 | 48 | [Fluid Mosaic<br>流体驱动的自修复 Voronoi 粒子 shader](../curation/deep-generated/shaders/MlVfDR-Fluid_Mosaic.md) | MlVfDR | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
-| P1 | 48 | [Candy Crush<br>把完整 Candy Crush 式消除游戏塞进 Shadert...](../curation/deep-generated/shaders/XdtSDH-Candy_Crush.md) | XdtSDH | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
-| P1 | 48 | [Everflow<br>程序化水体或海面效果](../curation/deep-generated/shaders/ttBcWm-Everflow.md) | ttBcWm | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
 | P1 | 48 | [♫ Neuron proximitors<br>♫ Neuron proximitors 是一个♫ Neuro...](../curation/deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) | XlsBDj | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
 | P1 | 48 | [Where the River Goes (+ PostFX)<br>程序水体与波浪效果](../curation/deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md) | XdG3zd | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
 | P1 | 46 | [Screen Space Horizon GI<br>基于屏幕空间 horizon integral 的多反弹 GI...](../curation/deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md) | dsGBzW | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 198).<br>Preview capability is visual-only.<br>Path tracing / ray tracing topic needs technique audit and exercise design. |
@@ -128,4 +125,7 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 30 | [Type 2 Supernova<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/lsyXDK-Type_2_Supernova.md) | lsyXDK | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [Volumetric 3D fluid<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/wlG3RW-Volumetric_3D_fluid.md) | wlG3RW | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [Lava blaster<br>流体、烟雾或粒子类动态效果](../curation/deep-generated/shaders/WdtXzs-Lava_blaster.md) | WdtXzs | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
-| ... | ... | ... | ... | ... | ... | 203 more in JSON report |
+| P2 | 30 | [3D Water Box<br>程序化水体或海面效果](../curation/deep-generated/shaders/dscfRf-3D_Water_Box.md) | dscfRf | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 30 | [Dynamical Flame<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/lld3z8-Dynamical_Flame.md) | lld3z8 | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 30 | [galaxy spirals: ellipmod +Perlin<br>噪声函数与程序纹理](../curation/deep-generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md) | Ms3czX | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| ... | ... | ... | ... | ... | ... | 200 more in JSON report |

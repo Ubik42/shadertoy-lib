@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/XdtSDH
 local_folder: assets/love-top-1000/000166-XdtSDH-Candy_Crush
 thumbnail: assets/love-top-1000/000166-XdtSDH-Candy_Crush/thumbnail.jpg
 render_sample: artifacts/render-samples/XdtSDH-Candy_Crush.png
-deep_status: reviewed_visual_and_code_match3_buffer_game
+deep_status: reviewed_visual_and_code_match3_buffer_game_musicstream_metadata
 draft_source: curation/generated/shaders/XdtSDH-Candy_Crush.md
 ```
 
@@ -80,5 +80,13 @@ Image pass 是纯渲染层。它有 `DrawCandy0` 到 `DrawCandy4` 等函数绘�
 - 视觉复查：10 x 8 糖果棋盘、彩虹云背景、goal/moves/score 面板和多种糖果形状，目标是可玩的 match-3 游戏界面。
 - Pass / 状态结构：Buffer A 保存棋盘、鼠标、动画、分数和状态机；Buffer B 并行计算横纵匹配；Buffer C 聚合全局匹配结果；Image 绘制糖果、背景、爆炸和 UI。
 - 源码关键点：`mCellId` / `mCellPos` / `mState` 固定像素内存，`CalculateSelectedCells` 做鼠标到棋盘映射，`Switch` 交换相邻糖果，`DoKill` 消除淡出，`DoRefill` 下落补充，Image pass 的 `DrawCandy*` 系列绘制表现层。
-- 资源判断：没有模型资源；视觉主体和 UI 均为程序绘制。外部输入包括背景 texture、cubemap 反射和 `musicstream`。
+- 资源判断：没有模型资源；视觉主体和 UI 均为程序绘制。外部输入包括背景 texture 和 cubemap 反射；shader.json 虽声明 `musicstream`，但源码未采样 `iChannel3` / `iChannelTime[3]`，音乐只是页面配乐元数据。
 - 后续可扩展笔记：拆成“Shadertoy 反馈 buffer 当内存”“match-3 状态机”“GPU 棋盘匹配检测”“shader UI 与糖果绘制”四个教学条目。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：这条应作为 shader 内完整 match-3 小游戏和反馈 buffer 状态机案例，不是流体/粒子/体积云案例。缩略图可信地展示了 10 x 8 棋盘、糖果、goal/moves/score 面板和彩虹云背景；本地样本只显示蓝灰背景，说明初始化/多帧反馈/输入回放没有跑到可玩状态。
+- 技术定位：Buffer A 是游戏内存和状态机，固定像素区保存 `mCellId`、`mCellPos`、`mState`、`mSelected0/1`、`mMouse`、`mLerp`；Buffer B 对每个 cell 并行找横纵三连；Buffer C 聚合最大匹配和消除范围；Image pass 用 `DrawCandy0..4`、`DrawCandyExplosion`、`DrawBg`、`DrawScore`、`DrawGoal` 绘制表现层。
+- 运行依赖判断：没有模型资源；背景 texture 和 cubemap 参与美术表现。shader.json 有 musicstream ch3，但源码没有采样 `iChannel3` 或 `iChannelTime[3]`，音乐只是页面配乐元数据，不是游戏逻辑或画面依赖。
+- 学习拆解建议：先把 Image 改成棋盘 id 色块，确认 Buffer A 初始化；再脚本化一次相邻点击，观察 Switch / Switch Back / Kill / Refill 状态迁移；最后单独可视化 Buffer B/C 的匹配数量和全局聚合结果。

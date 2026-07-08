@@ -71,7 +71,7 @@
 | 技术实现/程序信号/分形_空间折叠 | 77 |
 | 技术实现/渲染与材质/法线_阴影_AO | 65 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 45 |
-| 技术实现/渲染与材质/体积渲染 | 39 |
+| 技术实现/渲染与材质/体积渲染 | 37 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 33 |
 | 技术实现/程序信号/Hash_随机 | 27 |
 | 技术实现/后处理/Bloom_Glow | 24 |
@@ -821,7 +821,7 @@ Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、键盘、音乐 FFT、纹理采样、抗锯齿
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、键盘、鼠标、音乐 FFT、纹理采样
 - Pass/Input：pass buffer 2，image 1；input buffer 4，keyboard 2，texture 2，musicstream 1；预览 媒体缺失
 
 **为什么读它**

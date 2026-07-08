@@ -611,6 +611,8 @@ function audioInputMarkedMetadataOnly(text: string): boolean {
   return [
     /(?:musicstream|music|音频|SoundCloud|配乐|海浪声)[^。；\n]{0,120}(?:未|没有|不)(?:实际)?(?:被)?(?:采样|读取|参与|依赖|驱动)/i,
     /(?:未|没有|不)(?:实际)?(?:采样|读取|依赖|驱动)[^。；\n]{0,120}(?:musicstream|music|音频|SoundCloud|配乐|该通道)/i,
+    /musicstream_metadata/i,
+    /(?:musicstream|music|音频|SoundCloud|配乐)[^。；\n]{0,120}没有明显依赖/i,
     /本地\s*GLSL[^。；\n]{0,80}未采样音频/i,
     /不是音频响应/i,
     /不作为画面生成主分类/i,
@@ -897,6 +899,7 @@ async function buildRecord(file: string, sequence: number, mediaMap: MediaMap): 
   const haystack = [
     name,
     author,
+    deepStatus,
     originalDescription,
     ...(localMeta?.tags ?? []),
     visualSummary,

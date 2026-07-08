@@ -102,7 +102,6 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Shader | 中文副标题 | ID | Author | Likes | Doc | Why read |
 |---|---|---|---|---:|---|---|
 | Fluid Mosaic | 流体驱动的自修复 Voronoi 粒子 shader | `MlVfDR` | wyatt | 232 | [doc](../deep-generated/shaders/MlVfDR-Fluid_Mosaic.md) | 一个流体驱动的自修复 Voronoi 粒子 shader。Buffer A / D 用短反馈算法维护速度和压力，Buffer B 把每个像素当作带身份的粒子单元，通过回溯、邻域竞争和复制保持 Voronoi 分区连续，Image 再用邻域距离差画出黑色... |
-| Candy Crush | 把完整 Candy Crush 式消除游戏塞进 Shadert... | `XdtSDH` | ciberxtrem | 166 | [doc](../deep-generated/shaders/XdtSDH-Candy_Crush.md) | 一个把完整 Candy Crush 式消除游戏塞进 Shadertoy 多 pass 的案例。它用 Buffer A 当游戏内存和状态机，Buffer B 并行检测横纵匹配，Buffer C 聚合全局匹配结果，Image pass 绘制糖果、棋盘、背景和... |
 | Everything's A Caustic | “流体场驱动焦散”的多 pass shader | `WdBGDm` | wyatt | 137 | [doc](../deep-generated/shaders/WdBGDm-Everything_s_A_Caustic.md) | Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。它没有真实追踪光线穿过水面，而是把流体梯度当作折射法线，用局部线段距离和多波长加权近似 caustic，然后通过反馈和径向合成增强水下观感。Sound p... |
 | Seascape | 完全程序生成的海面 shader | `Ms2SD1` | TDM | 2218 | [doc](../deep-generated/shaders/Ms2SD1-Seascape.md) | 一个完全程序生成的海面 shader。它用多层噪声波构造动态高度场，通过高度场追踪找到视线与海面的交点，再用法线估计、Fresnel、天空反射和窄太阳高光塑造低机位海浪画面。适合学习无限海面、水体着色和无贴图波浪生成，不适合直接表达岸线、泡沫、船体交互或... |
 | expansive reaction-diffusion | 这是一个“扩张式反应扩散”案例 | `4dcGW2` | Flexi | 954 | [doc](../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) | 这是一个“扩张式反应扩散”案例。它用 Buffer A 保存并更新红通道状态，用 B/C 做可分离 Gaussian diffusion，再让主反馈根据模糊场梯度偏移采样位置，产生边界膨胀和细胞挤压感。Image pass 将红通道梯度转成位移、蓝紫重着... |
@@ -113,25 +112,26 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Lover 2 | 多 buffer 的生成式一笔画曲线 shader | `ssjyWc` | FabriceNeyret2 | 513 | [doc](../deep-generated/shaders/ssjyWc-Lover_2.md) | 一个多 buffer 的生成式一笔画曲线 shader。它用反馈 buffer 保存大量点的位置，在心形目标场、噪声梯度和邻居约束下迭代松弛，再通过最近点/距离扩散把轨迹渲成黑底白线。适合学习反馈式曲线生成、粒子链约束和程序线稿动画。 |
 | Chimera's Breath | 带 vorticity confinement 的实时 2D... | `4tGfDW` | nimitz | 489 | [doc](../deep-generated/shaders/4tGfDW-Chimera_s_Breath.md) | 一个带 vorticity confinement 的实时 2D 流体烟雾 shader。它在速度场 alpha 中保存 curl，通过反馈 advection、自动力源、鼠标注入力和旋度约束维持卷曲细节，再用独立颜色 pass 生成黄橙与蓝紫两股烟雾。... |
 | Dry ice 2 | 完整的干冰雾模拟和渲染 demo | `WlVyRV` | xjorma | 476 | [doc](../deep-generated/shaders/WlVyRV-Dry_ice_2.md) | 一个完整的干冰雾模拟和渲染 demo。它用多 pass buffer 维护二维不可压速度/密度场，通过散度和压力近似让流动更像烟雾，再在 Image pass 中把密度解释成贴近地面的体积雾，加入小球光源、阴影和地面相交，形成可观察的低矮冷雾效果。 |
+| molten bismuth | 自反馈的金属流体表面 shader | `WdVXWy` | flockaroo | 469 | [doc](../deep-generated/shaders/WdVXWy-molten_bismuth.md) | 一个自反馈的金属流体表面 shader。它用多尺度旋转采样形成近似流速，反向平流上一帧纹理，并把速度场反馈回状态；最终把颜色场梯度解释成法线，叠加环境反射，做出熔融铋一样的金属旋涡表面。 |
 
 ## Topic Counts
 
 | Topic | Count | Page |
 |---|---:|---|
 | Shader 基础与坐标系统 | 661 | [open](topics/shader-fundamentals.md) |
-| Raymarching / SDF | 783 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 558 | [open](topics/procedural-noise.md) |
+| Raymarching / SDF | 782 | [open](topics/raymarching-sdf.md) |
+| Procedural Noise / fBM | 562 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 205 | [open](topics/fractal-folding.md) |
-| Volumetric / Clouds / Atmosphere | 429 | [open](topics/volumetric-clouds.md) |
+| Volumetric / Clouds / Atmosphere | 426 | [open](topics/volumetric-clouds.md) |
 | Water / Terrain / Nature | 268 | [open](topics/water-terrain-nature.md) |
 | Lighting / Materials | 778 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 84 | [open](topics/path-tracing.md) |
 | Postprocess / Image Filter | 441 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 351 | [open](topics/multi-pass-feedback.md) |
-| Simulation / Fluid State | 233 | [open](topics/simulation-fluid.md) |
+| Simulation / Fluid State | 232 | [open](topics/simulation-fluid.md) |
 | Patterns / Geometry / Tiling | 448 | [open](topics/patterns-geometry.md) |
-| Space / Fire / Energy | 354 | [open](topics/space-energy.md) |
-| Audio / Sound | 107 | [open](topics/audio-sound.md) |
+| Space / Fire / Energy | 353 | [open](topics/space-energy.md) |
+| Audio / Sound | 105 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 391 | [open](topics/interaction-game-ui.md) |
 | Texture / Media Sampling | 491 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 154 | [open](topics/optimization-code-golf.md) |

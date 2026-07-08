@@ -5,215 +5,35 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 283,
+    "queued_count": 280,
     "p0": 0,
-    "p1": 33,
+    "p1": 30,
     "p2": 250,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 24,
-    "needs_quality_audit": 283
+    "quality_audited": 27,
+    "needs_quality_audit": 280
   },
   "counts_by_category": {
-    "complex-technique": 189,
     "top-200-audit": 188,
-    "multi-pass-feedback": 130,
-    "preview-capability-gap": 86,
-    "media-runtime-audit": 81,
+    "complex-technique": 186,
+    "multi-pass-feedback": 127,
+    "preview-capability-gap": 83,
+    "media-runtime-audit": 78,
     "interaction-audit": 50,
-    "missing-media": 42,
+    "missing-media": 39,
     "preview-or-render-issue": 32,
     "rights-risk-review": 10
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 33,
+    "P1": 30,
     "P2": 250
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 283
+    "needs-quality-audit": 280
   },
   "queue": [
-    {
-      "id": "MlVfDR",
-      "name": "Fluid Mosaic",
-      "zh_subtitle": "流体驱动的自修复 Voronoi 粒子 shader",
-      "author": "wyatt",
-      "likes": 232,
-      "sequence": 264,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MlVfDR",
-      "document_path": "curation/deep-generated/shaders/MlVfDR-Fluid_Mosaic.md",
-      "local_folder": "assets/love-top-1000/000232-MlVfDR-Fluid_Mosaic",
-      "render_sample": "artifacts/render-samples/MlVfDR-Fluid_Mosaic.png",
-      "deep_status": "reviewed_visual_and_code_fluid_voronoi_mosaic_deep",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 12,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch2:https://soundcloud.com/symphonicsamples/cornfield-chase-hans-zimmer-midi-mockup"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "XdtSDH",
-      "name": "Candy Crush",
-      "zh_subtitle": "把完整 Candy Crush 式消除游戏塞进 Shadert...",
-      "author": "ciberxtrem",
-      "likes": 166,
-      "sequence": 510,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdtSDH",
-      "document_path": "curation/deep-generated/shaders/XdtSDH-Candy_Crush.md",
-      "local_folder": "assets/love-top-1000/000166-XdtSDH-Candy_Crush",
-      "render_sample": "artifacts/render-samples/XdtSDH-Candy_Crush.png",
-      "deep_status": "reviewed_visual_and_code_match3_buffer_game",
-      "preview_capability": "missing-media",
-      "topics": [
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 9,
-        "cubemap": 1,
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/vol-11/candy-crush-soda-saga-long-loop-two"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "ttBcWm",
-      "name": "Everflow",
-      "zh_subtitle": "程序化水体或海面效果",
-      "author": "michael0884",
-      "likes": 133,
-      "sequence": 786,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ttBcWm",
-      "document_path": "curation/deep-generated/shaders/ttBcWm-Everflow.md",
-      "local_folder": "assets/love-top-1000/000133-ttBcWm-Everflow",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "cubemap": 1,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/stellardrone/stellardrone-eternity"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "XlsBDj",
       "name": "♫ Neuron proximitors",

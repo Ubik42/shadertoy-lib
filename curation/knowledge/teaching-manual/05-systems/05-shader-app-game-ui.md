@@ -77,7 +77,7 @@
 | 技术实现/音视频与输入/键盘 | 23 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 21 |
 | 技术实现/程序信号/Hash_随机 | 19 |
-| 技术实现/渲染与材质/体积渲染 | 19 |
+| 技术实现/渲染与材质/法线_阴影_AO | 18 |
 
 ## 技术簇与合并阅读
 
@@ -535,7 +535,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 
 **对照阅读**
 
-#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
+#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...
 
 **边界与注意**
 
@@ -662,8 +662,8 @@ common.glsl 集中定义几何、颜色编码、PBR 和关卡基础函数。de_f
 - 深读：[doc](../../../deep-generated/shaders/XdtSDH-Candy_Crush.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_match3_buffer_game）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、Cubemap、鼠标、音乐 FFT、纹理采样、反射_折射_Fresnel
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_match3_buffer_game_musicstream_metadata）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、Cubemap、鼠标、纹理采样、反射_折射_Fresnel、依赖外部媒体
 - Pass/Input：pass buffer 3，image 1；input buffer 9，cubemap 1，musicstream 1，texture 1；预览 媒体缺失
 
 **为什么读它**
@@ -686,7 +686,7 @@ common.glsl 集中定义几何、颜色编码、PBR 和关卡基础函数。de_f
 
 **对照阅读**
 
-#255 [SH17B] Pixel Shader Dungeon / 这是一个完整的 shader 回合制地牢游戏、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#723 Procedural Swords / 完整的像素剑生成管线、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
+#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#255 [SH17B] Pixel Shader Dungeon / 这是一个完整的 shader 回合制地牢游戏、#723 Procedural Swords / 完整的像素剑生成管线、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
 
 **边界与注意**
 
@@ -1028,7 +1028,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 
 **对照阅读**
 
-#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#772 UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader、#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...
+#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#772 UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader、#886 Pangram / 无纹理的程序线段字体 shader
 
 **边界与注意**
 
@@ -1256,7 +1256,7 @@ Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()
 
 **对照阅读**
 
-#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#523 TextCandy / 文字特效 shader、#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...
+#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#523 TextCandy / 文字特效 shader、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本
 
 **边界与注意**
 
@@ -1749,7 +1749,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 
 **对照阅读**
 
-#886 Pangram / 无纹理的程序线段字体 shader、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程、#817 Input - Time / 用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程
+#886 Pangram / 无纹理的程序线段字体 shader、#817 Input - Time / 用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader
 
 **边界与注意**
 
@@ -1939,7 +1939,7 @@ abs(iMouse.zw) 才是点击位置，符号位承载状态。；交互调试时�
 
 **对照阅读**
 
-#986 Numbers / 无贴图数字打印和调试图表 shader、#819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程、#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#968 Basic Color Picker / Shadertoy 内可复用 HSV 取色器
+#986 Numbers / 无贴图数字打印和调试图表 shader、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#723 Procedural Swords / 完整的像素剑生成管线、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
 
 **边界与注意**
 
@@ -2053,7 +2053,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#523 TextCandy / 文字特效 shader、#723 Procedural Swords / 完整的像素剑生成管线、#650 Relentless / 科幻高速 UI/场景 shader、#809 runes / 程序符文生成 shader
+#523 TextCandy / 文字特效 shader、#723 Procedural Swords / 完整的像素剑生成管线、#650 Relentless / 科幻高速 UI/场景 shader、#886 Pangram / 无纹理的程序线段字体 shader
 
 **边界与注意**
 
@@ -2279,7 +2279,7 @@ iDate.w 适合真实时间，iTime 适合相对运行时间。；周期刻度可
 
 **对照阅读**
 
-#986 Numbers / 无贴图数字打印和调试图表 shader、#819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程、#886 Pangram / 无纹理的程序线段字体 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
+#986 Numbers / 无贴图数字打印和调试图表 shader、#886 Pangram / 无纹理的程序线段字体 shader、#819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
 
 **边界与注意**
 
