@@ -74,9 +74,9 @@
 | 技术实现/渲染与材质/法线_阴影_AO | 14 |
 | 技术实现/后处理/色调映射 | 13 |
 | 技术实现/状态与模拟/多 Pass 管线 | 12 |
+| 技术实现/音视频与输入/纹理采样 | 11 |
 | 技术实现/运行能力/依赖外部媒体 | 11 |
 | 技术实现/状态与模拟/反馈 Buffer | 11 |
-| 技术实现/音视频与输入/纹理采样 | 10 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 10 |
 
 ## 技术簇与合并阅读
@@ -325,7 +325,7 @@ Path Tracing (Disney BRDF) 是一个教育向 PBR 路径追踪 shader。它用 S
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 97
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_path_tracing_visual_only）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Cubemap、键盘、鼠标、抗锯齿
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Cubemap、键盘、纹理采样、抗锯齿
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，cubemap 1，keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**

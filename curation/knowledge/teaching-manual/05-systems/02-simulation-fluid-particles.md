@@ -68,16 +68,16 @@
 |---|---:|
 | 技术实现/状态与模拟/多 Pass 管线 | 59 |
 | 技术实现/状态与模拟/反馈 Buffer | 57 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 46 |
 | 技术实现/状态与模拟/流体模拟 | 45 |
 | 技术实现/运行能力/可完整预览 | 41 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 36 |
-| 技术实现/音视频与输入/鼠标 | 35 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 35 |
 | 技术实现/程序信号/Hash_随机 | 30 |
 | 技术实现/运行能力/依赖外部媒体 | 30 |
 | 技术实现/渲染与材质/法线_阴影_AO | 28 |
 | 技术实现/渲染与材质/体积渲染 | 28 |
 | 技术实现/音视频与输入/纹理采样 | 28 |
+| 技术实现/几何生成/SDF_Raymarching | 27 |
 
 ## 技术簇与合并阅读
 
@@ -85,7 +85,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（51）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/状态与模拟/多 Pass 管线、技术实现/状态与模拟/反馈 Buffer、技术实现/运行能力/依赖键盘_鼠标交互。 本章目标仍然是：学习如何把状态压进纹理，在 GPU 上推进动态系统。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/状态与模拟/多 Pass 管线、技术实现/状态与模拟/反馈 Buffer、技术实现/运行能力/可完整预览。 本章目标仍然是：学习如何把状态压进纹理，在 GPU 上推进动态系统。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -186,7 +186,7 @@
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 教程，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、高度场追踪、鼠标、纹理采样、Hash_随机、法线_阴影_AO
+- 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、高度场追踪、纹理采样、Hash_随机、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass buffer 2，image 1；input buffer 5，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -262,7 +262,7 @@ Common 里把 3D 体素网格切片编码到 2D buffer，定义 Particle、pack/
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、鼠标、分形_空间折叠、Value_Perlin_Simplex 噪声
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass buffer 4，image 1；input buffer 6；预览 完整可预览
 
 **为什么读它**
@@ -338,7 +338,7 @@ Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 f
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3_simulation）
-- 技术标签：水体与海面、高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、地形、山谷、沙漠与自然场景、解析几何求交、高度场追踪、SDF_Raymarching、鼠标
+- 技术标签：水体与海面、高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、地形、山谷、沙漠与自然场景、解析几何求交、高度场追踪、SDF_Raymarching、纹理采样
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 9，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -452,7 +452,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、鼠标、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、依赖键盘_鼠标交互、反馈 Buffer、流体模拟
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、反馈 Buffer、流体模拟、多 Pass 管线
 - Pass/Input：pass buffer 4，image 1；input buffer 9；预览 完整可预览
 
 **为什么读它**
@@ -566,7 +566,7 @@ Volumetric 3D fluid 是一个用 cubemap 保存 128^3 体素场的 3D 流体模�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound_simulation）
-- 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、鼠标、Sound Pass 合成声音、色散_RGB Shift
+- 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、反射、折射、Fresnel 与玻璃/水/晶体、曲线_线段距离、SDF_Raymarching、Sound Pass 合成声音、色散_RGB Shift
 - Pass/Input：pass buffer 4，image 1，sound 1；input buffer 12；预览 完整可预览
 
 **为什么读它**
@@ -679,8 +679,8 @@ Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本
 - 深读：[doc](../../../deep-generated/shaders/WdyGzy-Lattice_Boltzmann_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 94
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、键盘、鼠标、纹理采样、Bloom_Glow、法线_阴影_AO
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_lattice_boltzmann_fluid_field_visualization）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、Bloom_Glow、法线_阴影_AO、体积渲染
 - Pass/Input：pass buffer 4，image 1；input buffer 8，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -703,7 +703,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 
 **对照阅读**
 
-#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#383 single pass CFD / 这是一个单 buffer 的二维流体近似、#777 Vein Melter / Vein Melter 相关的程序视觉效果
+#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟、#383 single pass CFD / 这是一个单 buffer 的二维流体近似、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#777 Vein Melter / Vein Melter 相关的程序视觉效果
 
 **边界与注意**
 
@@ -815,7 +815,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#917 3D Water Box / 3D SPH 水箱流体模拟、#722 Biological Particles / 高度压缩的多缓冲生态模拟、#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...
+#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#917 3D Water Box / 3D SPH 水箱流体模拟、#722 Biological Particles / 高度压缩的多缓冲生态模拟
 
 **边界与注意**
 
@@ -829,7 +829,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 教程，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_simulation）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、反馈 Buffer
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -981,7 +981,7 @@ Buffer A 存储 1-bit 海陆地图，数据由压缩位图和调色板解码。B
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fluid_voronoi_mosaic_deep）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、曲线_线段距离、鼠标、音乐 FFT、纹理采样、Voronoi_Cellular
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、曲线_线段距离、音乐 FFT、纹理采样、Voronoi_Cellular、依赖音频
 - Pass/Input：pass buffer 4，image 1；input buffer 12，musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -1057,7 +1057,7 @@ Squishy balls 是一个把简化物理状态写进 feedback buffer，再用 SDF 
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_vorticity_fluid_smoke）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、鼠标、体积渲染、可完整预览、依赖键盘_鼠标交互、反馈 Buffer、流体模拟
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、体积渲染、可完整预览、反馈 Buffer、流体模拟、多 Pass 管线
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 6；预览 完整可预览
 
 **为什么读它**
@@ -1321,7 +1321,7 @@ Raymarched reaction-diffusion 可作为“2D 模拟纹理驱动 3D SDF”的清�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_lava_voronoi_particle_fluid）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、云、雾、烟与体积积分、SDF_Raymarching、键盘、鼠标、Voronoi_Cellular、体积渲染
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、云、雾、烟与体积积分、SDF_Raymarching、键盘、Voronoi_Cellular、体积渲染、依赖键盘_鼠标交互
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 10，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -1467,7 +1467,7 @@ Dynamical Flame 是一个用非线性反馈场做出来的火焰动态系统。�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 封顶，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_dry_ice_2d_fluid_to_ground_fog）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、键盘、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染、可完整预览
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染、可完整预览、反馈 Buffer
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 7；预览 完整可预览
 
 **为什么读它**
@@ -1542,7 +1542,7 @@ Dynamical Flame 是一个用非线性反馈场做出来的火焰动态系统。�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、高度场追踪、键盘、鼠标、Hash_随机、Voronoi_Cellular、依赖键盘_鼠标交互
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、高度场追踪、键盘、Hash_随机、Voronoi_Cellular、依赖键盘_鼠标交互、仅视觉预览
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 10，keyboard 3；预览 视觉可预览
 
 **为什么读它**
@@ -1603,7 +1603,7 @@ Dynamical Flame 是一个用非线性反馈场做出来的火焰动态系统。�
 
 **对照阅读**
 
-#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#548 Satin Flow / 多 buffer 曲率驱动流动纹理、#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#777 Vein Melter / Vein Melter 相关的程序视觉效果
+#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#548 Satin Flow / 多 buffer 曲率驱动流动纹理、#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统
 
 **边界与注意**
 
@@ -1641,7 +1641,7 @@ Bloody 可以作为“外部媒体驱动的 2D 波动方程，再提升成 3D �
 
 **对照阅读**
 
-#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟、#717 Volumetric 3D fluid / 用 cubemap 保存 128^3 体素场的 3D 流体模拟...
+#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟
 
 **边界与注意**
 
@@ -1679,7 +1679,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#670 Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程、#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟、#573 Magic Particles Multi-Pass / feedback motion blur 的魔法粒子 shader
+#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#670 Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程、#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟
 
 **边界与注意**
 
@@ -1732,7 +1732,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cloth_gpgpu_point_raycast）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、解析几何求交、体素_网格遍历、键盘、纹理采样、法线_阴影_AO、体积渲染
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、解析几何求交、体素_网格遍历、纹理采样、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass buffer 4，image 1；input buffer 5，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1755,7 +1755,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#383 single pass CFD / 这是一个单 buffer 的二维流体近似、#945 Drippy Room / 早期 multipass 水面房间示例、#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader
+#383 single pass CFD / 这是一个单 buffer 的二维流体近似、#945 Drippy Room / 早期 multipass 水面房间示例、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统
 
 **边界与注意**
 
@@ -1769,8 +1769,8 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/4sGSDw-Sinuous.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、键盘、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sinuous_fake_fluid_particles_cc_by_nc_sa）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass buffer 2，image 1；input buffer 4，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1793,7 +1793,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#787 My virtual slime molds / 二维黏菌反馈系统、#541 Curling Smoke / curl noise 反馈烟雾 shader、#917 3D Water Box / 3D SPH 水箱流体模拟
+#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#917 3D Water Box / 3D SPH 水箱流体模拟、#787 My virtual slime molds / 二维黏菌反馈系统、#541 Curling Smoke / curl noise 反馈烟雾 shader
 
 **边界与注意**
 
@@ -2059,7 +2059,7 @@ FFT Fluid 是一个在 Shadertoy 多 buffer 中实现的频域流体模拟。它
 
 **对照阅读**
 
-#140 curtain and ball / 多 buffer 布料物理实验、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#917 3D Water Box / 3D SPH 水箱流体模拟
+#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#140 curtain and ball / 多 buffer 布料物理实验、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#917 3D Water Box / 3D SPH 水箱流体模拟
 
 **边界与注意**
 
@@ -2173,7 +2173,7 @@ Buffer A 是整个状态模拟。step_simulation 读取当前像素值 val，先
 
 **对照阅读**
 
-#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#383 single pass CFD / 这是一个单 buffer 的二维流体近似、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本
+#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#383 single pass CFD / 这是一个单 buffer 的二维流体近似
 
 **边界与注意**
 
@@ -2264,7 +2264,7 @@ textureLod + mipmap 可以把同一局部 kernel 扩展成多尺度分析。；t
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_metallic_feedback_fluid_material）
-- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、Cubemap、键盘、鼠标、纹理采样、Hash_随机、法线_阴影_AO
+- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、Cubemap、键盘、纹理采样、Hash_随机、法线_阴影_AO、PBR_BRDF
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，texture 2，cubemap 1，keyboard 1；预览 视觉可预览
 
 **为什么读它**

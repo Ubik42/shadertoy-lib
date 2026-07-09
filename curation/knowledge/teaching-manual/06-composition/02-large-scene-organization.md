@@ -356,7 +356,7 @@ Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_non_euclidean_keyboard_feedback）
-- 技术标签：相机射线与解析几何求交、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、鼠标、纹理采样
+- 技术标签：相机射线与解析几何求交、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、纹理采样、Bloom_Glow
 - Pass/Input：pass buffer 1，common 1，image 1；input keyboard 2，buffer 1，texture 1；预览 视觉可预览
 
 **为什么读它**
@@ -774,7 +774,7 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_raymarch_vehicle）
-- 技术标签：星空、星云、行星与宇宙尺度、SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、SDF_Raymarching、鼠标、纹理采样
+- 技术标签：星空、星云、行星与宇宙尺度、SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、SDF_Raymarching、纹理采样、Bloom_Glow
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -888,7 +888,7 @@ I've seen... 是一个 Blade Runner 氛围的外星前哨/体素城市场景。�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、Cubemap、键盘、鼠标
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、Cubemap、键盘、纹理采样
 - Pass/Input：pass buffer 3，image 1；input texture 8，buffer 6，cubemap 1，keyboard 1；预览 视觉可预览
 
 **为什么读它**

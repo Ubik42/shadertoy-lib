@@ -76,8 +76,8 @@
 | 技术实现/几何生成/SDF_Raymarching | 17 |
 | 技术实现/渲染与材质/法线_阴影_AO | 15 |
 | 技术实现/后处理/色散_RGB Shift | 14 |
-| 技术实现/音视频与输入/鼠标 | 13 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 13 |
+| 技术实现/后处理/色调映射 | 12 |
+| 技术实现/后处理/Bloom_Glow | 12 |
 
 ## 技术簇与合并阅读
 
@@ -758,7 +758,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_video_gaussian_blur）
-- 技术标签：纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh、可完整预览、依赖外部媒体
+- 技术标签：纹理、Cubemap、视频与外部媒体、纹理采样、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh、可完整预览、依赖外部媒体、本地预览异常待排查
 - Pass/Input：pass image 1；input video 1；预览 完整可预览
 
 **为什么读它**
@@ -948,7 +948,7 @@ noise(p) 从噪声纹理 iChannel1 采样，并用 iTime 滚动坐标制造时�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_multipass_octagon_bokeh_blur_deep）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、可完整预览
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、可完整预览、依赖外部媒体
 - Pass/Input：pass buffer 4，image 1；input buffer 6，texture 6；预览 完整可预览
 
 **为什么读它**
@@ -1251,7 +1251,7 @@ Pixel Art Aesthetics 是一个把 3D 解析几何转译成手绘像素艺术的�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_bufferless_dither_godrays_deep）
-- 技术标签：云、雾、烟与体积积分、2D 形状函数、mask 与抗锯齿、解析几何求交、鼠标、抗锯齿、Blur_Gaussian_Bokeh、法线_阴影_AO、体积渲染
+- 技术标签：云、雾、烟与体积积分、2D 形状函数、mask 与抗锯齿、解析几何求交、抗锯齿、Blur_Gaussian_Bokeh、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

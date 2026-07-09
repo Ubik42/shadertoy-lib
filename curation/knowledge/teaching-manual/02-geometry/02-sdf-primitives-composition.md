@@ -76,8 +76,8 @@
 | 技术实现/程序信号/Hash_随机 | 32 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
 | 技术实现/几何生成/曲线_线段距离 | 23 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 22 |
-| 技术实现/音视频与输入/鼠标 | 20 |
+| 技术实现/后处理/Bloom_Glow | 19 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 19 |
 
 ## 技术簇与合并阅读
 
@@ -1784,7 +1784,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：法线、阴影、AO 与基础光照、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、鼠标、抗锯齿、Bloom_Glow、色调映射、法线_阴影_AO
+- 技术标签：法线、阴影、AO 与基础光照、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、抗锯齿、Bloom_Glow、色调映射、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1858,7 +1858,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_interactive_note）
-- 技术标签：体素、网格遍历与离散空间、半透明、次表面散射与有机材质、Hash、随机、噪声与 fBM、SDF_Raymarching、体素_网格遍历、鼠标、Hash_随机、法线_阴影_AO
+- 技术标签：体素、网格遍历与离散空间、半透明、次表面散射与有机材质、Hash、随机、噪声与 fBM、SDF_Raymarching、体素_网格遍历、Hash_随机、法线_阴影_AO、次表面散射
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2992,7 +2992,7 @@ spiral(p, t, m, scale, size, expand) 是核心形状函数：它在二维截面�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：法线、阴影、AO 与基础光照、相机射线与解析几何求交、SDF_Raymarching、鼠标、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel、可完整预览
+- 技术标签：法线、阴影、AO 与基础光照、相机射线与解析几何求交、SDF_Raymarching、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

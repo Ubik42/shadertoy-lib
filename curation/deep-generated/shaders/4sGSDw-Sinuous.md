@@ -6,8 +6,9 @@ name: Sinuous
 author: nimitz
 source_url: https://www.shadertoy.com/view/4sGSDw
 local_folder: assets/love-top-1000/000304-4sGSDw-Sinuous
+thumbnail: assets/love-top-1000/000304-4sGSDw-Sinuous/thumbnail.jpg
 render_sample: artifacts/render-samples/4sGSDw-Sinuous.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_sinuous_fake_fluid_particles_cc_by_nc_sa
 ```
 
 ## 视觉判断
@@ -46,3 +47,12 @@ Buffer A 把速度存前 30 行，把位置存后 30 行，并用 `iFrame` 周�
 - 资源判断：没有模型、视频、musicstream、sound、volume 或 keyboard；依赖一张噪声 texture 和反馈 buffer。授权按 CC BY-NC-SA 3.0 处理。
 - 当前预览状态：静态预览能表达风格，但粒子轨迹是时间累积结果，初始化或重置窗口附近会明显不同。
 - 知识库用途：适合作为“fake fluid particle flow”“噪声角度场驱动速度”“粒子状态纹理分行存储”“历史帧反馈拖尾”的轻量流体感案例。
+
+## 质量审计记录
+
+- 审计日期：2026-07-09
+- 审计结论：本条目已完成视觉、源码、运行和授权质量审计，可作为“平滑噪声角度场 + 粒子状态纹理 + 反馈拖尾”的轻量流体感案例进入教学手册；复用时必须保留 CC BY-NC-SA 3.0 授权风险。
+- 视觉定位：画面主体是浅底上的青绿/紫色丝状流线，不是自然烟雾、水面或后期调色。源站缩略图展示完整展开后的彩色分支，本地样张是较早时间窗口下的青绿色主流束，两者都是同一套时间累积轨迹。
+- 技术定位：Buffer A 用 `fbm()` 得到平滑角度场，再在 `update()` 中把速度混向 `vec2(cos(nn), sin(nn))*1.5`；速度和位置分行写进同一 buffer。Buffer B 的 `drawParticles()` 遍历 500 个粒子并叠加上一帧反相结果，Image pass 只做最终反相/色彩混合。
+- 学习边界：它是“看起来像流体”的粒子/向量场案例，没有 pressure solve、Navier-Stokes 或真实不可压流体。分类应归入流线/场线和反馈粒子，不应被 `color`、`mix`、`glow` 等显示词带到后期类。
+- 练习建议：先显示 Buffer A 的速度/位置行，确认粒子如何重置；把 `vel.xy = mix(...)` 的 0.005 调大或调小，观察流线惯性；减少 `numParticles` 和关闭 Buffer B 历史反馈，比较离散点、短尾和连续丝线的差异。

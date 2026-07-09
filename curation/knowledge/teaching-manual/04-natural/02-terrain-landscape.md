@@ -339,7 +339,7 @@ Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_terrain_erosion_filter）
-- 技术标签：高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、云、雾、烟与体积积分、高度场追踪、SDF_Raymarching、键盘、鼠标
+- 技术标签：高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、云、雾、烟与体积积分、高度场追踪、SDF_Raymarching、键盘、色调映射
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**

@@ -5,19 +5,19 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 199,
+    "queued_count": 196,
     "p0": 0,
     "p1": 0,
-    "p2": 199,
+    "p2": 196,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 97,
-    "needs_quality_audit": 180
+    "quality_audited": 100,
+    "needs_quality_audit": 177
   },
   "counts_by_category": {
-    "top-200-audit": 157,
-    "complex-technique": 109,
-    "multi-pass-feedback": 49,
+    "top-200-audit": 154,
+    "complex-technique": 106,
+    "multi-pass-feedback": 46,
     "media-runtime-audit": 34,
     "preview-or-render-issue": 31,
     "preview-capability-gap": 15,
@@ -27,10 +27,10 @@
   "counts_by_priority": {
     "P0": 0,
     "P1": 0,
-    "P2": 199
+    "P2": 196
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 180,
+    "needs-quality-audit": 177,
     "quality-audited": 19
   },
   "queue": [
@@ -186,169 +186,6 @@
       "second_pass_reviewed": true,
       "quality_audited": true,
       "review_state": "quality-audited"
-    },
-    {
-      "id": "4sGSDw",
-      "name": "Sinuous",
-      "zh_subtitle": "用粒子和反馈伪装流体的多 pass shader",
-      "author": "nimitz",
-      "likes": 304,
-      "sequence": 151,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 151).",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4sGSDw",
-      "document_path": "curation/deep-generated/shaders/4sGSDw-Sinuous.md",
-      "local_folder": "assets/love-top-1000/000304-4sGSDw-Sinuous",
-      "render_sample": "artifacts/render-samples/4sGSDw-Sinuous.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "Wtc3W2",
-      "name": "Campfire at night",
-      "zh_subtitle": "高完成度的夜间篝火 shader",
-      "author": "Maurogik",
-      "likes": 280,
-      "sequence": 181,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 181).",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Wtc3W2",
-      "document_path": "curation/deep-generated/shaders/Wtc3W2-Campfire_at_night.md",
-      "local_folder": "assets/love-top-1000/000280-Wtc3W2-Campfire_at_night",
-      "render_sample": "artifacts/render-samples/Wtc3W2-Campfire_at_night.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "cubemap": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "WdyGzy",
-      "name": "Lattice Boltzmann",
-      "zh_subtitle": "基于格子 Boltzmann 思路的二维流体 shader",
-      "author": "wyatt",
-      "likes": 271,
-      "sequence": 192,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 192).",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WdyGzy",
-      "document_path": "curation/deep-generated/shaders/WdyGzy-Lattice_Boltzmann_.md",
-      "local_folder": "assets/love-top-1000/000271-WdyGzy-Lattice_Boltzmann_",
-      "render_sample": "artifacts/render-samples/WdyGzy-Lattice_Boltzmann_.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 8,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
     },
     {
       "id": "Xs2fWD",

@@ -76,8 +76,8 @@
 | 技术实现/程序信号/fBM_多层噪声 | 20 |
 | 技术实现/运行能力/依赖外部媒体 | 19 |
 | 技术实现/音视频与输入/纹理采样 | 17 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 14 |
 | 技术实现/状态与模拟/多 Pass 管线 | 14 |
+| 技术实现/程序信号/Hash_随机 | 13 |
 
 ## 技术簇与合并阅读
 
@@ -401,7 +401,7 @@ Image pass 是主体，包含海面、舷窗和船舱三部分。oceanFundamenta
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_code_preview_limited_water_elemental）
-- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、半透明、次表面散射与有机材质、PBR、BRDF、粗糙度与金属度、SDF_Raymarching、Cubemap、鼠标、fBM_多层噪声、Value_Perlin_Simplex 噪声
+- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、半透明、次表面散射与有机材质、PBR、BRDF、粗糙度与金属度、SDF_Raymarching、Cubemap、fBM_多层噪声、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，cubemap 1；预览 完整可预览
 
 **为什么读它**
@@ -666,7 +666,7 @@ Submerge 是一个水下氛围 shader，包含视觉多 buffer 和 Sound pass。
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、地形、山谷、沙漠与自然场景、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、SDF_Raymarching、鼠标、纹理采样、fBM_多层噪声
+- 技术标签：云、雾、烟与体积积分、地形、山谷、沙漠与自然场景、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、SDF_Raymarching、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
 **为什么读它**
@@ -1266,7 +1266,7 @@ get_voronoi_texture() 把极坐标、双层 Voronoi 和环形噪声混在一起�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、星空、星云、行星与宇宙尺度、高度场追踪、SDF_Raymarching、鼠标、Sound Pass 合成声音、CRT_Glitch_扫描线
+- 技术标签：Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、星空、星云、行星与宇宙尺度、高度场追踪、SDF_Raymarching、Sound Pass 合成声音、CRT_Glitch_扫描线、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

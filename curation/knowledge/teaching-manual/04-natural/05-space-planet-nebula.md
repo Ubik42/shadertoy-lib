@@ -73,9 +73,9 @@
 | 技术实现/运行能力/依赖外部媒体 | 27 |
 | 技术实现/音视频与输入/纹理采样 | 22 |
 | 技术实现/后处理/Bloom_Glow | 20 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 19 |
 | 技术实现/程序信号/fBM_多层噪声 | 16 |
 | 技术实现/程序信号/Hash_随机 | 16 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 16 |
 | 技术实现/状态与模拟/多 Pass 管线 | 13 |
 | 技术实现/后处理/色调映射 | 12 |
 
@@ -341,7 +341,7 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、地形、山谷、沙漠与自然场景、水体与海面、高度场追踪、SDF_Raymarching、鼠标、fBM_多层噪声、Value_Perlin_Simplex 噪声
+- 技术标签：云、雾、烟与体积积分、地形、山谷、沙漠与自然场景、水体与海面、高度场追踪、SDF_Raymarching、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -757,7 +757,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、SDF_Raymarching、鼠标、纹理采样、Value_Perlin_Simplex 噪声、体积渲染
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -831,7 +831,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、Bloom_Glow、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
+- 技术标签：火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、SDF_Raymarching、Bloom_Glow、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

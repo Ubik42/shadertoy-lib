@@ -6,8 +6,9 @@ name: Lattice Boltzmann
 author: wyatt
 source_url: https://www.shadertoy.com/view/WdyGzy
 local_folder: assets/love-top-1000/000271-WdyGzy-Lattice_Boltzmann_
+thumbnail: assets/love-top-1000/000271-WdyGzy-Lattice_Boltzmann_/thumbnail.jpg
 render_sample: artifacts/render-samples/WdyGzy-Lattice_Boltzmann_.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_lattice_boltzmann_fluid_field_visualization
 ```
 
 ## 视觉判断
@@ -46,3 +47,12 @@ Buffer D 保存随流体移动的坐标场，初始值为屏幕坐标，之后�
 - 资源判断：没有模型、视频、musicstream、sound、volume 或 keyboard；外部 texture 只是被流场扭曲的图案源。
 - 当前预览状态：静态截图能表现抽象流体，但稳定性和图案会受分辨率、初始化和反馈历史影响；不应把它当严格 CFD 教程。
 - 知识库用途：适合作为“vec4 四方向 LBM 近似”“坐标场 advection 纹理扭曲”“流体场差分法线高光”“艺术化 Lattice Boltzmann”的案例。
+
+## 质量审计记录
+
+- 审计日期：2026-07-09
+- 审计结论：本条目已完成视觉、源码与教学质量审计，可作为“vec4 四方向分布场 + 坐标场 advection + 法线高光可视化”的艺术化 Lattice Boltzmann 案例进入教学手册。
+- 视觉定位：主视觉是灰紫色抽象流体/数值场可视化，像被流场揉碎的纹理和高光，不是自然水面、烟雾场景或后期 bloom demo。源站缩略图和本地样张高度一致。
+- 技术定位：Buffer A 的 `vec4` 保存左右上下四方向分布，`v()` 用方向差得到速度，`p()` 求平均压力，`A(U)` 做两次半步回溯；Buffer D 维护随流体运动的坐标场，Buffer B 用坐标场采样输入纹理，Buffer C 用邻域亮度差分做法线和高光，Image 只做小范围 lens flare/glow。
+- 学习边界：它借用了 LBM 的四方向分布和邻域交换思路，但参数、边界和可视化都偏艺术化；适合学习 shader 里的数值状态编码，不适合作为严谨 CFD 或物理 LBM 课程。
+- 练习建议：先直接显示 Buffer A 的 `v(Q)` 和 `p(Q)`，再显示 Buffer D 坐标场；关闭 Buffer C 高光和 Image glow，只看被 advection 的输入纹理；用鼠标重置区域观察局部扰动如何扩散。

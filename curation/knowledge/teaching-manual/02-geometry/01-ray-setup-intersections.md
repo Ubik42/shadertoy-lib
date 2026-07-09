@@ -365,7 +365,7 @@ Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + �
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：3 / 教程，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、曲线_线段距离、SDF_Raymarching、抗锯齿、法线_阴影_AO、次表面散射
+- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、曲线_线段距离、SDF_Raymarching、抗锯齿、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

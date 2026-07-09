@@ -1,41 +1,44 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T11:41:38.645Z",
+  "generated_at": "2026-07-09T03:01:12.686Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 128,
+      "visual.abstract-pattern": 140,
+      "visual.abstract-pattern.flow-field-lines": 12,
       "visual.abstract-pattern.fractal": 27,
       "visual.abstract-pattern.geometry-array": 52,
       "visual.abstract-pattern.glow-neon-abstract": 6,
-      "visual.abstract-pattern.kaleidoscope-mirror": 5,
+      "visual.abstract-pattern.kaleidoscope-mirror": 4,
       "visual.abstract-pattern.noise-texture": 17,
+      "visual.abstract-pattern.simulation-field": 1,
       "visual.abstract-pattern.tiling-voronoi": 19,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 160,
+      "visual.cosmic-sci-fi": 154,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 85,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 80,
       "visual.cosmic-sci-fi.nebula": 13,
       "visual.cosmic-sci-fi.planet-moon": 38,
-      "visual.cosmic-sci-fi.spacecraft-structure": 10,
+      "visual.cosmic-sci-fi.spacecraft-structure": 9,
       "visual.cosmic-sci-fi.stars-galaxy": 11,
-      "visual.material-object": 245,
+      "visual.material-object": 240,
       "visual.material-object.architecture-city-interior": 52,
-      "visual.material-object.fabric-cloth": 9,
+      "visual.material-object.fabric-cloth": 8,
       "visual.material-object.glass-crystal-gem": 29,
-      "visual.material-object.liquid-slime-gel": 42,
-      "visual.material-object.mechanical-device": 59,
+      "visual.material-object.liquid-slime-gel": 39,
+      "visual.material-object.mechanical-device": 58,
       "visual.material-object.metal-pbr": 33,
       "visual.material-object.wax-skin-sss": 21,
-      "visual.nature": 168,
-      "visual.nature.sky-atmosphere": 60,
-      "visual.nature.sky-atmosphere.atmospheric-scattering": 24,
+      "visual.nature": 173,
+      "visual.nature.fire-smoke": 7,
+      "visual.nature.sky-atmosphere": 58,
+      "visual.nature.sky-atmosphere.atmospheric-scattering": 23,
       "visual.nature.sky-atmosphere.aurora": 1,
       "visual.nature.sky-atmosphere.cloud-sea": 24,
-      "visual.nature.sky-atmosphere.fog-mist": 10,
+      "visual.nature.sky-atmosphere.fog-mist": 9,
       "visual.nature.sky-atmosphere.sunset": 1,
       "visual.nature.terrain": 65,
       "visual.nature.terrain.cave-rock-wall": 1,
@@ -49,21 +52,21 @@
       "visual.nature.water.caustics": 1,
       "visual.nature.water.ocean-sea": 34,
       "visual.nature.water.river-lake": 6,
-      "visual.organic-character": 78,
-      "visual.organic-character.cell-biological": 57,
+      "visual.organic-character": 76,
+      "visual.organic-character.cell-biological": 55,
       "visual.organic-character.creature-animal": 7,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 9,
-      "visual.postprocess-media": 117,
-      "visual.postprocess-media.bloom-glow": 14,
+      "visual.postprocess-media": 114,
+      "visual.postprocess-media.bloom-glow": 13,
       "visual.postprocess-media.blur-dof-bokeh": 32,
-      "visual.postprocess-media.color-tonemapping": 7,
+      "visual.postprocess-media.color-tonemapping": 6,
       "visual.postprocess-media.crt-vhs-glitch": 3,
-      "visual.postprocess-media.pixel-ascii-lofi": 18,
+      "visual.postprocess-media.pixel-ascii-lofi": 17,
       "visual.postprocess-media.watercolor-sketch-stylization": 43,
-      "visual.ui-game-education": 104,
+      "visual.ui-game-education": 103,
       "visual.ui-game-education.font-text": 18,
-      "visual.ui-game-education.game": 40,
+      "visual.ui-game-education.game": 39,
       "visual.ui-game-education.icon-interface": 7,
       "visual.ui-game-education.interaction-demo": 6,
       "visual.ui-game-education.tutorial-reference": 33
@@ -126,35 +129,38 @@
       "technique.state-simulation.reaction-diffusion": 19,
       "technique.state-simulation.temporal-accumulation": 102,
       "visual": 1000,
-      "visual.abstract-pattern": 128,
+      "visual.abstract-pattern": 140,
+      "visual.abstract-pattern.flow-field-lines": 12,
       "visual.abstract-pattern.fractal": 27,
       "visual.abstract-pattern.geometry-array": 52,
       "visual.abstract-pattern.glow-neon-abstract": 6,
-      "visual.abstract-pattern.kaleidoscope-mirror": 5,
+      "visual.abstract-pattern.kaleidoscope-mirror": 4,
       "visual.abstract-pattern.noise-texture": 17,
+      "visual.abstract-pattern.simulation-field": 1,
       "visual.abstract-pattern.tiling-voronoi": 19,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 160,
+      "visual.cosmic-sci-fi": 154,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 85,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 80,
       "visual.cosmic-sci-fi.nebula": 13,
       "visual.cosmic-sci-fi.planet-moon": 38,
-      "visual.cosmic-sci-fi.spacecraft-structure": 10,
+      "visual.cosmic-sci-fi.spacecraft-structure": 9,
       "visual.cosmic-sci-fi.stars-galaxy": 11,
-      "visual.material-object": 245,
+      "visual.material-object": 240,
       "visual.material-object.architecture-city-interior": 52,
-      "visual.material-object.fabric-cloth": 9,
+      "visual.material-object.fabric-cloth": 8,
       "visual.material-object.glass-crystal-gem": 29,
-      "visual.material-object.liquid-slime-gel": 42,
-      "visual.material-object.mechanical-device": 59,
+      "visual.material-object.liquid-slime-gel": 39,
+      "visual.material-object.mechanical-device": 58,
       "visual.material-object.metal-pbr": 33,
       "visual.material-object.wax-skin-sss": 21,
-      "visual.nature": 168,
-      "visual.nature.sky-atmosphere": 60,
-      "visual.nature.sky-atmosphere.atmospheric-scattering": 24,
+      "visual.nature": 173,
+      "visual.nature.fire-smoke": 7,
+      "visual.nature.sky-atmosphere": 58,
+      "visual.nature.sky-atmosphere.atmospheric-scattering": 23,
       "visual.nature.sky-atmosphere.aurora": 1,
       "visual.nature.sky-atmosphere.cloud-sea": 24,
-      "visual.nature.sky-atmosphere.fog-mist": 10,
+      "visual.nature.sky-atmosphere.fog-mist": 9,
       "visual.nature.sky-atmosphere.sunset": 1,
       "visual.nature.terrain": 65,
       "visual.nature.terrain.cave-rock-wall": 1,
@@ -168,21 +174,21 @@
       "visual.nature.water.caustics": 1,
       "visual.nature.water.ocean-sea": 34,
       "visual.nature.water.river-lake": 6,
-      "visual.organic-character": 78,
-      "visual.organic-character.cell-biological": 57,
+      "visual.organic-character": 76,
+      "visual.organic-character.cell-biological": 55,
       "visual.organic-character.creature-animal": 7,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 9,
-      "visual.postprocess-media": 117,
-      "visual.postprocess-media.bloom-glow": 14,
+      "visual.postprocess-media": 114,
+      "visual.postprocess-media.bloom-glow": 13,
       "visual.postprocess-media.blur-dof-bokeh": 32,
-      "visual.postprocess-media.color-tonemapping": 7,
+      "visual.postprocess-media.color-tonemapping": 6,
       "visual.postprocess-media.crt-vhs-glitch": 3,
-      "visual.postprocess-media.pixel-ascii-lofi": 18,
+      "visual.postprocess-media.pixel-ascii-lofi": 17,
       "visual.postprocess-media.watercolor-sketch-stylization": 43,
-      "visual.ui-game-education": 104,
+      "visual.ui-game-education": 103,
       "visual.ui-game-education.font-text": 18,
-      "visual.ui-game-education.game": 40,
+      "visual.ui-game-education.game": 39,
       "visual.ui-game-education.icon-interface": 7,
       "visual.ui-game-education.interaction-demo": 6,
       "visual.ui-game-education.tutorial-reference": 33
@@ -1173,8 +1179,8 @@
       "sequence": 12,
       "source_url": "https://www.shadertoy.com/view/NslGRN",
       "document_path": "curation/deep-generated/shaders/NslGRN-Cube_lines.md",
-      "primary_visual_path": "visual.abstract-pattern.kaleidoscope-mirror",
-      "primary_visual_label_path": "主分类/抽象与图案/万花筒_镜像",
+      "primary_visual_path": "visual.abstract-pattern.flow-field-lines",
+      "primary_visual_label_path": "主分类/抽象与图案/流线_场线",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -1207,13 +1213,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.fluid",
-        "visual.abstract-pattern.kaleidoscope-mirror"
+        "visual.abstract-pattern.flow-field-lines"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 118,
         "matched_terms": [
-          "万花筒|镜像|kaleidoscope|mirror|symmetry",
+          "Sinuous|fake fluid particle flow|noise angle field|粒子拖尾|丝状流线|流线|场线|轨迹丝线|流体丝线",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -1338,8 +1344,8 @@
       "sequence": 14,
       "source_url": "https://www.shadertoy.com/view/MdX3zr",
       "document_path": "curation/deep-generated/shaders/MdX3zr-Flame.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.nature.fire-smoke",
+      "primary_visual_label_path": "主分类/自然与环境/火焰_烟火",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.bloom-glow",
@@ -1366,13 +1372,14 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.state-simulation.fluid",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.nature.fire-smoke"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 152,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "Campfire at night|campfire|篝火|火堆|夜间篝火|火坑|木柴火焰|体积火焰|volumetric fire",
+          "火焰|烟火|fire|flame|sparks",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
           "topic:volumetric-clouds",
@@ -3280,8 +3287,8 @@
       "sequence": 35,
       "source_url": "https://www.shadertoy.com/view/WtfyDj",
       "document_path": "curation/deep-generated/shaders/WtfyDj-Paint_streams.md",
-      "primary_visual_path": "visual.material-object.liquid-slime-gel",
-      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
+      "primary_visual_path": "visual.abstract-pattern.flow-field-lines",
+      "primary_visual_label_path": "主分类/抽象与图案/流线_场线",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.media-input.mouse",
@@ -3323,13 +3330,13 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.reaction-diffusion",
-        "visual.material-object.liquid-slime-gel"
+        "visual.abstract-pattern.flow-field-lines"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 82,
+        "visual_score": 118,
         "matched_terms": [
-          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
+          "Sinuous|fake fluid particle flow|noise angle field|粒子拖尾|丝状流线|流线|场线|轨迹丝线|流体丝线",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "reactiondiffusion|反应扩散",
@@ -10286,8 +10293,8 @@
       "sequence": 112,
       "source_url": "https://www.shadertoy.com/view/XlB3zV",
       "document_path": "curation/deep-generated/shaders/XlB3zV-Magnetismic.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.abstract-pattern.flow-field-lines",
+      "primary_visual_label_path": "主分类/抽象与图案/流线_场线",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -10323,13 +10330,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.fluid",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.abstract-pattern.flow-field-lines"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 118,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "Sinuous|fake fluid particle flow|noise angle field|粒子拖尾|丝状流线|流线|场线|轨迹丝线|流体丝线",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -13876,8 +13883,8 @@
       "sequence": 151,
       "source_url": "https://www.shadertoy.com/view/4sGSDw",
       "document_path": "curation/deep-generated/shaders/4sGSDw-Sinuous.md",
-      "primary_visual_path": "visual.postprocess-media.color-tonemapping",
-      "primary_visual_label_path": "主分类/图像后处理/色彩校正_Tone Mapping",
+      "primary_visual_path": "visual.abstract-pattern.flow-field-lines",
+      "primary_visual_label_path": "主分类/抽象与图案/流线_场线",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -13919,13 +13926,13 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.postprocess-media.color-tonemapping"
+        "visual.abstract-pattern.flow-field-lines"
       ],
-      "confidence": 0.68,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 16,
+        "visual_score": 118,
         "matched_terms": [
-          "色彩校正|调色|tonemap|tonemap|color grading|ACES|gamma",
+          "Sinuous|fake fluid particle flow|noise angle field|粒子拖尾|丝状流线|流线|场线|轨迹丝线|流体丝线",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -14695,8 +14702,8 @@
       "sequence": 160,
       "source_url": "https://www.shadertoy.com/view/MdXSzS",
       "document_path": "curation/deep-generated/shaders/MdXSzS-Galaxy_of_Universes.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.spacecraft-structure",
-      "primary_visual_label_path": "主分类/宇宙与科幻/飞船_太空结构",
+      "primary_visual_path": "visual.abstract-pattern.flow-field-lines",
+      "primary_visual_label_path": "主分类/抽象与图案/流线_场线",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.procedural-signal.fractal-folding",
@@ -14723,13 +14730,13 @@
         "technique.runtime.external-media",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.cosmic-sci-fi.spacecraft-structure"
+        "visual.abstract-pattern.flow-field-lines"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 72,
+        "visual_score": 118,
         "matched_terms": [
-          "飞船残骸|飞船坠毁|坠毁飞船|太空飞船|飞船|太空结构|crashed spaceship|spacecraft wreck|spaceship|spacecraft|starship|space station",
+          "Sinuous|fake fluid particle flow|noise angle field|粒子拖尾|丝状流线|流线|场线|轨迹丝线|流体丝线",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -16437,8 +16444,8 @@
       "sequence": 181,
       "source_url": "https://www.shadertoy.com/view/Wtc3W2",
       "document_path": "curation/deep-generated/shaders/Wtc3W2-Campfire_at_night.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.nature.fire-smoke",
+      "primary_visual_label_path": "主分类/自然与环境/火焰_烟火",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -16486,13 +16493,14 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.nature.fire-smoke"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 152,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "Campfire at night|campfire|篝火|火堆|夜间篝火|火坑|木柴火焰|体积火焰|volumetric fire",
+          "火焰|烟火|fire|flame|sparks",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -16506,8 +16514,7 @@
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
           "topic:simulation-fluid",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf"
+          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
         ],
         "topics": [
           "raymarching-sdf",
@@ -17501,8 +17508,8 @@
       "sequence": 192,
       "source_url": "https://www.shadertoy.com/view/WdyGzy",
       "document_path": "curation/deep-generated/shaders/WdyGzy-Lattice_Boltzmann_.md",
-      "primary_visual_path": "visual.postprocess-media.bloom-glow",
-      "primary_visual_label_path": "主分类/图像后处理/Bloom_Glow",
+      "primary_visual_path": "visual.abstract-pattern.simulation-field",
+      "primary_visual_label_path": "主分类/抽象与图案/模拟场可视化",
       "secondary_paths": [
         "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
@@ -17541,13 +17548,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.postprocess-media.bloom-glow"
+        "visual.abstract-pattern.simulation-field"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 118,
         "matched_terms": [
-          "bloom|glow|辉光|光晕",
+          "Lattice Boltzmann|LBM|四方向分布|格子 Boltzmann|坐标场 advection|抽象流体|流体场可视化|数值场可视化|被流体扭曲的图像",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -17561,7 +17568,8 @@
           "input:texture",
           "topic:texture-media",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "topic:lighting-materials"
+          "topic:lighting-materials",
+          "bloom|glow|辉光|光晕"
         ],
         "topics": [
           "shader-fundamentals",
@@ -20995,8 +21003,8 @@
       "sequence": 232,
       "source_url": "https://www.shadertoy.com/view/MdGBWG",
       "document_path": "curation/deep-generated/shaders/MdGBWG-Global_Wind_Circulation.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
+      "primary_visual_path": "visual.abstract-pattern.flow-field-lines",
+      "primary_visual_label_path": "主分类/抽象与图案/流线_场线",
       "secondary_paths": [
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.hash-random",
@@ -21023,13 +21031,13 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "visual.nature.sky-atmosphere.atmospheric-scattering"
+        "visual.abstract-pattern.flow-field-lines"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 82,
+        "visual_score": 118,
         "matched_terms": [
-          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
+          "Sinuous|fake fluid particle flow|noise angle field|粒子拖尾|丝状流线|流线|场线|轨迹丝线|流体丝线",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -23825,8 +23833,8 @@
       "sequence": 264,
       "source_url": "https://www.shadertoy.com/view/MlVfDR",
       "document_path": "curation/deep-generated/shaders/MlVfDR-Fluid_Mosaic.md",
-      "primary_visual_path": "visual.material-object.liquid-slime-gel",
-      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
+      "primary_visual_path": "visual.abstract-pattern.flow-field-lines",
+      "primary_visual_label_path": "主分类/抽象与图案/流线_场线",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.media-input.music-fft",
@@ -23862,13 +23870,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.liquid-slime-gel"
+        "visual.abstract-pattern.flow-field-lines"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 82,
+        "visual_score": 118,
         "matched_terms": [
-          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
+          "Sinuous|fake fluid particle flow|noise angle field|粒子拖尾|丝状流线|流线|场线|轨迹丝线|流体丝线",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
@@ -32325,8 +32333,8 @@
       "sequence": 360,
       "source_url": "https://www.shadertoy.com/view/4dG3R1",
       "document_path": "curation/deep-generated/shaders/4dG3R1-2D_Cloth.md",
-      "primary_visual_path": "visual.material-object.fabric-cloth",
-      "primary_visual_label_path": "主分类/材质与物体/布料_织物_软体",
+      "primary_visual_path": "visual.abstract-pattern.flow-field-lines",
+      "primary_visual_label_path": "主分类/抽象与图案/流线_场线",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -32356,13 +32364,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "visual.material-object.fabric-cloth"
+        "visual.abstract-pattern.flow-field-lines"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 116,
+        "visual_score": 118,
         "matched_terms": [
-          "curtain and ball|cloth simulation|cloth GPGPU|fabric|curtain|布料|织物|布帘|帘布|软体布料|弹簧布料",
+          "Sinuous|fake fluid particle flow|noise angle field|粒子拖尾|丝状流线|流线|场线|轨迹丝线|流体丝线",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cloth|fabric|curtain|spring cloth|softbody|soft body|布料|织物|布帘|弹簧布料|软体",
@@ -36163,8 +36171,8 @@
       "sequence": 406,
       "source_url": "https://www.shadertoy.com/view/WtdXR8",
       "document_path": "curation/deep-generated/shaders/WtdXR8-glowingMarblingBlack.md",
-      "primary_visual_path": "visual.material-object.liquid-slime-gel",
-      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
+      "primary_visual_path": "visual.abstract-pattern.flow-field-lines",
+      "primary_visual_label_path": "主分类/抽象与图案/流线_场线",
       "secondary_paths": [
         "technique.postprocess.antialiasing",
         "technique.postprocess.bloom-glow",
@@ -36197,13 +36205,13 @@
         "technique.procedural-signal.voronoi-cellular",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
-        "visual.material-object.liquid-slime-gel"
+        "visual.abstract-pattern.flow-field-lines"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 82,
+        "visual_score": 118,
         "matched_terms": [
-          "水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|slime|gel|liquid|liquid toy",
+          "Sinuous|fake fluid particle flow|noise angle field|粒子拖尾|丝状流线|流线|场线|轨迹丝线|流体丝线",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
           "fbm|多层噪声|octave",
@@ -38788,8 +38796,8 @@
       "sequence": 437,
       "source_url": "https://www.shadertoy.com/view/wl2Gzc",
       "document_path": "curation/deep-generated/shaders/wl2Gzc-Sparks_from_fire.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.nature.fire-smoke",
+      "primary_visual_label_path": "主分类/自然与环境/火焰_烟火",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -38825,13 +38833,14 @@
         "technique.procedural-signal.voronoi-cellular",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
-        "visual.organic-character.cell-biological"
+        "visual.nature.fire-smoke"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 152,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "Campfire at night|campfire|篝火|火堆|夜间篝火|火坑|木柴火焰|体积火焰|volumetric fire",
+          "火焰|烟火|fire|flame|sparks",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
           "bloom|glow|辉光|光晕",
@@ -47714,8 +47723,8 @@
       "sequence": 541,
       "source_url": "https://www.shadertoy.com/view/cl23Wt",
       "document_path": "curation/deep-generated/shaders/cl23Wt-Curling_Smoke.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.fog-mist",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/雾_烟霾",
+      "primary_visual_path": "visual.abstract-pattern.flow-field-lines",
+      "primary_visual_label_path": "主分类/抽象与图案/流线_场线",
       "secondary_paths": [
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.fbm",
@@ -47751,14 +47760,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.nature.sky-atmosphere.fog-mist"
+        "visual.abstract-pattern.flow-field-lines"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 112,
+        "visual_score": 118,
         "matched_terms": [
-          "Dry ice 2|dry ice|干冰雾|贴地体积雾|ground fog|low fog|Chimera.s Breath|2D fluid smoke|smoke plume|彩色烟雾|烟雾流体|流体烟雾|plume",
-          "雾|烟霾|薄雾|fog|mist|haze|smoke",
+          "Sinuous|fake fluid particle flow|noise angle field|粒子拖尾|丝状流线|流线|场线|轨迹丝线|流体丝线",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -47772,7 +47780,8 @@
           "input:texture",
           "topic:texture-media",
           "noise|simplex|perlin|value noise|噪声",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials"
         ],
         "topics": [
           "shader-fundamentals",
@@ -49600,8 +49609,8 @@
       "sequence": 563,
       "source_url": "https://www.shadertoy.com/view/tsdXDB",
       "document_path": "curation/deep-generated/shaders/tsdXDB-Extruded_Video_Image.md",
-      "primary_visual_path": "visual.postprocess-media.pixel-ascii-lofi",
-      "primary_visual_label_path": "主分类/图像后处理/像素_ASCII_低保真",
+      "primary_visual_path": "visual.nature.fire-smoke",
+      "primary_visual_label_path": "主分类/自然与环境/火焰_烟火",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -49637,13 +49646,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.preview-issue",
-        "visual.postprocess-media.pixel-ascii-lofi"
+        "visual.nature.fire-smoke"
       ],
-      "confidence": 0.71,
+      "confidence": 0.94,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 34,
         "matched_terms": [
-          "像素|ASCII|低保真|pixel|ascii|lofi|8bit|8-bit",
+          "火焰|烟火|fire|flame|sparks",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "input:video",
           "video|视频",
@@ -63558,8 +63567,8 @@
       "sequence": 719,
       "source_url": "https://www.shadertoy.com/view/cdV3DW",
       "document_path": "curation/deep-generated/shaders/cdV3DW-Electric_Eel_Universe.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.abstract-pattern.flow-field-lines",
+      "primary_visual_label_path": "主分类/抽象与图案/流线_场线",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -63592,13 +63601,13 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.abstract-pattern.flow-field-lines"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 118,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "Sinuous|fake fluid particle flow|noise angle field|粒子拖尾|丝状流线|流线|场线|轨迹丝线|流体丝线",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "bloom|glow|辉光|光晕",
@@ -65489,8 +65498,8 @@
       "sequence": 741,
       "source_url": "https://www.shadertoy.com/view/lsyfDV",
       "document_path": "curation/deep-generated/shaders/lsyfDV-Noise_Flow_Lines.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.abstract-pattern.flow-field-lines",
+      "primary_visual_label_path": "主分类/抽象与图案/流线_场线",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.procedural-signal.fbm",
@@ -65517,13 +65526,13 @@
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.organic-character.cell-biological"
+        "visual.abstract-pattern.flow-field-lines"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 118,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "Sinuous|fake fluid particle flow|noise angle field|粒子拖尾|丝状流线|流线|场线|轨迹丝线|流体丝线",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -78340,8 +78349,8 @@
       "sequence": 882,
       "source_url": "https://www.shadertoy.com/view/4tB3zV",
       "document_path": "curation/deep-generated/shaders/4tB3zV-Promethean.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.nature.fire-smoke",
+      "primary_visual_label_path": "主分类/自然与环境/火焰_烟火",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -78374,13 +78383,14 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.fluid",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.nature.fire-smoke"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 152,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "Campfire at night|campfire|篝火|火堆|夜间篝火|火坑|木柴火焰|体积火焰|volumetric fire",
+          "火焰|烟火|fire|flame|sparks",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -80313,8 +80323,8 @@
       "sequence": 904,
       "source_url": "https://www.shadertoy.com/view/4dGyRh",
       "document_path": "curation/deep-generated/shaders/4dGyRh-Re-entry.md",
-      "primary_visual_path": "visual.ui-game-education.game",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/小游戏",
+      "primary_visual_path": "visual.nature.fire-smoke",
+      "primary_visual_label_path": "主分类/自然与环境/火焰_烟火",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -80347,13 +80357,14 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.particles",
-        "visual.ui-game-education.game"
+        "visual.nature.fire-smoke"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 50,
+        "visual_score": 152,
         "matched_terms": [
-          "Quake|第一人称|FPS|HUD|gameplay|小游戏|游戏|game|pacman|battle|chess|pong",
+          "Campfire at night|campfire|篝火|火堆|夜间篝火|火坑|木柴火焰|体积火焰|volumetric fire",
+          "火焰|烟火|fire|flame|sparks",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
@@ -87312,8 +87323,8 @@
       "sequence": 979,
       "source_url": "https://www.shadertoy.com/view/flt3zl",
       "document_path": "curation/deep-generated/shaders/flt3zl-Glowing_Offset_Triangles.md",
-      "primary_visual_path": "visual.material-object.mechanical-device",
-      "primary_visual_label_path": "主分类/材质与物体/机械_装置_显示设备",
+      "primary_visual_path": "visual.nature.fire-smoke",
+      "primary_visual_label_path": "主分类/自然与环境/火焰_烟火",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -87346,13 +87357,14 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.material-object.mechanical-device"
+        "visual.nature.fire-smoke"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 152,
         "matched_terms": [
-          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "Campfire at night|campfire|篝火|火堆|夜间篝火|火坑|木柴火焰|体积火焰|volumetric fire",
+          "火焰|烟火|fire|flame|sparks",
           "bloom|glow|辉光|光晕",
           "topic:postprocessing",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",

@@ -74,10 +74,10 @@
 | 技术实现/运行能力/依赖外部媒体 | 17 |
 | 技术实现/音视频与输入/纹理采样 | 13 |
 | 技术实现/几何生成/2D SDF 图形 | 12 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 12 |
-| 技术实现/音视频与输入/鼠标 | 11 |
 | 技术实现/渲染与材质/体积渲染 | 10 |
 | 技术实现/状态与模拟/多 Pass 管线 | 10 |
+| 技术实现/几何生成/曲线_线段距离 | 9 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 9 |
 
 ## 技术簇与合并阅读
 
@@ -459,7 +459,7 @@ Buffer A 负责完整绘制，Image 只是输出。noise、fbm 和 fbm2 生成�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、2D SDF 图形、鼠标、分形_空间折叠、Hash_随机
+- 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、2D SDF 图形、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -951,7 +951,7 @@ distScene(vec3 pos, out float colorVariation) 是整幅画的核心。它返回�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：4 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、纹理采样、色散_RGB Shift、Value_Perlin_Simplex 噪声
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、纹理采样、色散_RGB Shift、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 2，image 1；input buffer 2，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1404,7 +1404,7 @@ Paper scroll 是一个文字、UI 或交互游戏类 shader。代码结构属于
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：2 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_distance_brush_stroke_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、2D SDF 图形、鼠标、抗锯齿、Hash_随机
+- 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、2D SDF 图形、抗锯齿、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

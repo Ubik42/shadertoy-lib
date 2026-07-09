@@ -74,8 +74,8 @@
 | 技术实现/程序信号/fBM_多层噪声 | 30 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
 | 技术实现/运行能力/依赖外部媒体 | 29 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 27 |
-| 技术实现/音视频与输入/鼠标 | 26 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 19 |
+| 技术实现/音视频与输入/鼠标 | 18 |
 | 技术实现/程序信号/Hash_随机 | 17 |
 | 技术实现/后处理/色调映射 | 15 |
 
@@ -397,7 +397,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
-- 技术标签：星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、鼠标、Bloom_Glow、法线_阴影_AO、体积渲染
+- 技术标签：星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、Bloom_Glow、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -587,7 +587,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 参考，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue_moonlit_cloud_atlas）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、星空、星云、行星与宇宙尺度、SDF_Raymarching、鼠标、纹理采样、抗锯齿、Bloom_Glow
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、星空、星云、行星与宇宙尺度、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow、色调映射
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -775,7 +775,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：星空、星云、行星与宇宙尺度、鼠标、Bloom_Glow、色调映射、法线_阴影_AO、体积渲染、可完整预览、依赖键盘_鼠标交互
+- 技术标签：星空、星云、行星与宇宙尺度、Bloom_Glow、色调映射、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -889,7 +889,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_textureless_overcast_clouds）
-- 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、SDF_Raymarching、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、PBR_BRDF、次表面散射
+- 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、SDF_Raymarching、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、PBR_BRDF、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1002,7 +1002,7 @@ d<阈值 后再积累密度，比全程固定步长积分更便宜。；用 pos+
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 进阶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_volumetric_nebula_preview_issue）
-- 技术标签：星空、星云、行星与宇宙尺度、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、纹理采样、抗锯齿、Bloom_Glow
+- 技术标签：星空、星云、行星与宇宙尺度、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、鼠标、纹理采样、抗锯齿
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1040,7 +1040,7 @@ d<阈值 后再积累密度，比全程固定步长积分更便宜。；用 pos+
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：水体与海面、反射、折射、Fresnel 与玻璃/水/晶体、鼠标、纹理采样、Value_Perlin_Simplex 噪声、反射_折射_Fresnel、体积渲染、可完整预览
+- 技术标签：水体与海面、反射、折射、Fresnel 与玻璃/水/晶体、纹理采样、Value_Perlin_Simplex 噪声、反射_折射_Fresnel、体积渲染、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1078,7 +1078,7 @@ d<阈值 后再积累密度，比全程固定步长积分更便宜。；用 pos+
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3）
-- 技术标签：水体与海面、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、色调映射、fBM_多层噪声
+- 技术标签：水体与海面、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、音乐 FFT、纹理采样、色调映射、fBM_多层噪声、分形_空间折叠
 - Pass/Input：pass image 1；input musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1191,7 +1191,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 进阶，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、鼠标、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
+- 技术标签：空间重复、镜像、折叠与分形距离估计、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1229,7 +1229,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、高度场追踪、SDF_Raymarching、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、次表面散射
+- 技术标签：Hash、随机、噪声与 fBM、高度场追踪、SDF_Raymarching、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1419,7 +1419,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：大型场景组织、材质 ID、模块化与镜头、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、SDF_Raymarching、鼠标、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、SDF_Raymarching、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1646,7 +1646,7 @@ Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 进阶，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、纹理采样、色调映射、fBM_多层噪声、Hash_随机
+- 技术标签：空间重复、镜像、折叠与分形距离估计、Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**

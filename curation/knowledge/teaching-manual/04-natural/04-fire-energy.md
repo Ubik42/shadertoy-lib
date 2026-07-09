@@ -36,7 +36,7 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #97 Fires / 二维程序火焰对照实验 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个二维程序火焰对照实验。它用向上滚动的 fbm 噪声扰动基础火焰轮廓，并在同一画面里展示从低扰动烛火到高扰动火舌的五种强度，适合学习火焰形状、噪声位移和强度到颜色的映射。 | [doc](../../../deep-generated/shaders/XsXSWS-Fires.md) |
-| #181 Campfire at night / 高完成度的夜间篝火 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个高完成度的夜间篝火 shader。它用 SDF 生成木柴、火坑石块和煤炭，用重复空间与噪声扰动塑造火焰体积，再在 raymarch 中同时积分实体表面和发光介质，配合 TAA、bloom 和区域光形成真实的夜间火光。 | [doc](../../../deep-generated/shaders/Wtc3W2-Campfire_at_night.md) |
+| #181 Campfire at night / 高完成度的夜间篝火 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_volumetric_campfire_taa_bloom） | 一个高完成度的夜间篝火 shader。它用 SDF 生成木柴、火坑石块和煤炭，用重复空间与噪声扰动塑造火焰体积，再在 raymarch 中同时积分实体表面和发光介质，配合 TAA、bloom 和区域光形成真实的夜间火光。 | [doc](../../../deep-generated/shaders/Wtc3W2-Campfire_at_night.md) |
 | #538 LIGHTNING / 雷暴体积云 shader | 已深读，已有二次复查记录（reviewed_code_local_preview_issue_lightning_cloud） | 一个雷暴体积云 shader。它用噪声扭曲的 capped cylinder 表示闪电主干，用 glow raymarch 累积电光，再在 anvil cloud 体积 raymarch 中加入雷击出口点和内部闪光照明。 | [doc](../../../deep-generated/shaders/WscyWB-LIGHTNING.md) |
 | #420 Fire!Fire! / 三 buffer 假流体火焰 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_fake_fluid_fire_preview_issue） | 一个三 buffer 假流体火焰 shader。它不解 Navier-Stokes，而是用噪声、mask、邻域平均、回采样 advection 和力场旋转制造火焰运动；最终以 force magnitude 和 glow mask 生成火… | [doc](../../../deep-generated/shaders/sdGBzt-Fire_Fire_.md) |
 | #904 Re-entry / 单 pass 的重返大气体积火球 | 已深读，已有二次复查记录（reviewed_visual_and_code_reentry_volume_cc_by_nc_sa） | 一个单 pass 的重返大气体积火球。它把可 raymarch 的燃烧核心、主尾焰体积、粒子体积和星空背景叠在同一条射线路径上，适合学习“几何命中距离如何限制体积合成”的写法。 | [doc](../../../deep-generated/shaders/4dGyRh-Re-entry.md) |
@@ -68,7 +68,7 @@
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 38 |
 | 技术实现/渲染与材质/体积渲染 | 34 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 32 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 33 |
 | 技术实现/几何生成/SDF_Raymarching | 29 |
 | 技术实现/后处理/Bloom_Glow | 22 |
 | 技术实现/程序信号/fBM_多层噪声 | 21 |
@@ -77,7 +77,7 @@
 | 技术实现/音视频与输入/纹理采样 | 16 |
 | 技术实现/渲染与材质/法线_阴影_AO | 15 |
 | 技术实现/几何生成/曲线_线段距离 | 13 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 11 |
+| 技术实现/状态与模拟/粒子系统 | 11 |
 
 ## 技术簇与合并阅读
 
@@ -85,7 +85,7 @@
 
 ### 云、雾、烟与体积积分（12）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览。 本章目标仍然是：学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -186,8 +186,8 @@
 - 深读：[doc](../../../deep-generated/shaders/Wtc3W2-Campfire_at_night.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、鼠标、纹理采样
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_volumetric_campfire_taa_bloom）
+- 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、纹理采样、抗锯齿
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 2，cubemap 1；预览 完整可预览
 
 **为什么读它**
@@ -262,7 +262,7 @@
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：4 / 进阶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fake_fluid_fire_preview_issue）
-- 技术标签：流体、粒子、反应扩散与元胞自动机、多 Pass 管线、反馈 Buffer 与时间累积、鼠标、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
+- 技术标签：流体、粒子、反应扩散与元胞自动机、多 Pass 管线、反馈 Buffer 与时间累积、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 6，volume 3；预览 完整可预览
 
 **为什么读它**

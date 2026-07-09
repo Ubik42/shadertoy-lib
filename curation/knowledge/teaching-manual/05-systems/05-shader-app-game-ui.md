@@ -67,13 +67,13 @@
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 38 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 38 |
 | 技术实现/几何生成/SDF_Raymarching | 36 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 35 |
 | 技术实现/运行能力/依赖外部媒体 | 32 |
 | 技术实现/音视频与输入/纹理采样 | 31 |
 | 技术实现/状态与模拟/反馈 Buffer | 31 |
-| 技术实现/音视频与输入/鼠标 | 30 |
 | 技术实现/状态与模拟/多 Pass 管线 | 30 |
+| 技术实现/音视频与输入/鼠标 | 25 |
 | 技术实现/音视频与输入/键盘 | 23 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 21 |
 | 技术实现/运行能力/仅视觉预览 | 21 |
@@ -85,7 +85,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（17）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/状态与模拟/多 Pass 管线、技术实现/运行能力/依赖键盘_鼠标交互、技术实现/状态与模拟/反馈 Buffer。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/状态与模拟/多 Pass 管线、技术实现/状态与模拟/反馈 Buffer、技术实现/运行能力/依赖键盘_鼠标交互。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -171,7 +171,7 @@
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 98
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_interactive_game_buffer）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、水体与海面、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、鼠标、纹理采样
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、水体与海面、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、纹理采样、体积渲染
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
 **为什么读它**
@@ -663,7 +663,7 @@ common.glsl 集中定义几何、颜色编码、PBR 和关卡基础函数。de_f
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_match3_buffer_game_musicstream_metadata）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、Cubemap、鼠标、纹理采样、反射_折射_Fresnel、可完整预览
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、Cubemap、纹理采样、反射_折射_Fresnel、可完整预览、依赖外部媒体
 - Pass/Input：pass buffer 3，image 1；input buffer 9，cubemap 1，musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1309,7 +1309,7 @@ Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_one_pixel_hsv_picker_deep）
-- 技术标签：坐标系统、时间驱动与调色、多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、2D SDF 图形、鼠标、纹理采样
+- 技术标签：坐标系统、时间驱动与调色、多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、2D SDF 图形、纹理采样、抗锯齿
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -1878,7 +1878,7 @@ Buffer A 负责 slider 管理。SLIDER_init 从上一帧第一个像素读取四
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 教程，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_input_mouse_events_restricted_deep）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿、曲线_线段距离、键盘、鼠标、可完整预览、依赖键盘_鼠标交互、本地预览异常待排查
+- 技术标签：读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿、曲线_线段距离、键盘、可完整预览、依赖键盘_鼠标交互、本地预览异常待排查、反馈 Buffer
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2068,7 +2068,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 参考，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、键盘、鼠标、Hash_随机、依赖键盘_鼠标交互、仅视觉预览、布料_软体模拟
+- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、键盘、Hash_随机、依赖键盘_鼠标交互、仅视觉预览、布料_软体模拟
 - Pass/Input：pass image 1；input keyboard 1；预览 视觉可预览
 
 **为什么读它**

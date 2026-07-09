@@ -43,6 +43,7 @@
                 { "id": "atmospheric-scattering", "label": "大气散射" }
               ]
             },
+            { "id": "fire-smoke", "label": "火焰_烟火" },
             {
               "id": "vegetation",
               "label": "植被",
@@ -98,6 +99,8 @@
             { "id": "tiling-voronoi", "label": "平铺_Truchet_Voronoi" },
             { "id": "geometry-array", "label": "几何阵列" },
             { "id": "topology-4d", "label": "拓扑_高维几何" },
+            { "id": "flow-field-lines", "label": "流线_场线" },
+            { "id": "simulation-field", "label": "模拟场可视化" },
             { "id": "noise-texture", "label": "噪声纹理" },
             { "id": "glow-neon-abstract", "label": "发光抽象_霓虹" }
           ]

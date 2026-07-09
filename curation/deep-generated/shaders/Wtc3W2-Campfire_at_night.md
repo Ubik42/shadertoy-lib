@@ -6,8 +6,9 @@ name: Campfire at night
 author: Maurogik
 source_url: https://www.shadertoy.com/view/Wtc3W2
 local_folder: assets/love-top-1000/000280-Wtc3W2-Campfire_at_night
+thumbnail: assets/love-top-1000/000280-Wtc3W2-Campfire_at_night/thumbnail.jpg
 render_sample: artifacts/render-samples/Wtc3W2-Campfire_at_night.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_volumetric_campfire_taa_bloom
 ```
 
 ## 视觉判断
@@ -46,3 +47,12 @@ deep_status: reviewed_visual_and_code
 - 资源判断：没有模型、视频、musicstream、sound 或 volume；外部资源是几张 texture 和 cubemap。火焰本身是程序体积，不是贴图火。
 - 当前预览状态：默认预览可看，但火会约 80 秒燃尽，短截图只覆盖一个时间点；鼠标旋转相机和长期 TAA 收敛仍属于前端增强项。
 - 知识库用途：适合作为“发光体积火焰 raymarch”“SDF 木柴/石块自然物生成”“TAA feedback in Shadertoy”“多 mip bloom”的高质量夜景案例。
+
+## 质量审计记录
+
+- 审计日期：2026-07-09
+- 审计结论：本条目已完成视觉、源码与教学质量审计，可作为“程序化夜间篝火：SDF 自然物 + 发光体积介质 + TAA/bloom”的高阶综合案例进入教学手册。
+- 视觉定位：主视觉是现实感夜间篝火、木柴、石块火坑和暖色火光，不是科幻能量场或抽象等离子。分类应进入火焰/烟火，而不是仅因为 `fire/flame` 词落到宇宙科幻能量类。
+- 技术定位：Common 和 Buffer A 共同定义 SDF、光照和相机；`fCampfireLogs()`、`fCampfireRocks()`、`fCoals()` 建实体场景，`displacementFire()` 塑造火焰体积，`march()` 同时推进实体命中和体积发光介质，Image pass 对 Buffer A 做多 mip bloom、tonemap 和 dithering。
+- 运行定位：本地样张与源站缩略图一致，预览可信；不过作品描述中的 80 秒燃尽、鼠标旋转相机和 TAA 收敛是时间行为，单帧只能代表某个燃烧阶段。
+- 练习建议：先把 Image pass bloom 系数归零，只看 Buffer A 主渲染；再固定 `s_globalFireLife` 观察火焰形状和木柴燃尽材质；最后减少 `computeVolumetricLighting()` 权重，对比贴图火、实体 SDF 和发光体积火焰的差异。

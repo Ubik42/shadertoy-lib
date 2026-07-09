@@ -1,6 +1,6 @@
 # 长期执行循环
 
-更新时间：2026-07-08
+更新时间：2026-07-09
 
 ## 当前长期任务目标
 
@@ -46,23 +46,23 @@
 ## 当前队列状态
 
 - Shader 总数：1000
-- 质量审计完成：97
-- 仍需质量审计：180
-- 队列总数：199
+- 质量审计完成：100
+- 仍需质量审计：177
+- 队列总数：196
 - 队列里有些条目已经 quality-audited，但因为 runtime issue 仍保留，例如本地 render sample 黑屏/白屏。
 
 当前 needs-quality-audit 队首：
 
 | 序号 | Shader | 原因 |
 |---:|---|---|
-| 151 | Sinuous | complex-technique, multi-pass-feedback, top-200-audit |
-| 181 | Campfire at night | complex-technique, multi-pass-feedback, top-200-audit |
-| 192 | Lattice Boltzmann | complex-technique, multi-pass-feedback, top-200-audit |
 | 255 | [SH17B] Pixel Shader Dungeon | complex-technique, interaction-audit, media-runtime-audit, multi-pass-feedback, preview-capability-gap |
 | 643 | GLSL Auto Tetris | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, rights-risk-review |
 | 713 | Fractal Explorer | complex-technique, interaction-audit, media-runtime-audit, multi-pass-feedback, preview-capability-gap |
 | 370 | Insect | media-runtime-audit, preview-or-render-issue, rights-risk-review |
 | 597 | Ascii Art | complex-technique, media-runtime-audit, preview-or-render-issue |
+| 38 | Simplicity Galaxy | complex-technique, media-runtime-audit, top-200-audit |
+| 81 | galaxy3 | complex-technique, interaction-audit, preview-capability-gap, top-200-audit |
+| 83 | Enscape Cube | complex-technique, media-runtime-audit, multi-pass-feedback, top-200-audit |
 
 ## 每批必须运行的命令
 

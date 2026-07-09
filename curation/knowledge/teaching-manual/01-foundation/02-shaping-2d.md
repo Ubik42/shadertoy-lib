@@ -73,9 +73,9 @@
 | 技术实现/渲染与材质/法线_阴影_AO | 19 |
 | 技术实现/几何生成/曲线_线段距离 | 17 |
 | 技术实现/程序信号/Hash_随机 | 15 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 13 |
-| 技术实现/音视频与输入/鼠标 | 12 |
 | 技术实现/音视频与输入/纹理采样 | 12 |
+| 技术实现/音视频与输入/鼠标 | 10 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 10 |
 | 技术实现/运行能力/依赖外部媒体 | 10 |
 | 技术实现/几何生成/2D SDF 图形 | 9 |
 
@@ -517,7 +517,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_2d_sdf_debug_distance_trace_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、2D SDF 图形、鼠标、抗锯齿、法线_阴影_AO
+- 技术标签：SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、2D SDF 图形、抗锯齿、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1388,7 +1388,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、键盘、抗锯齿、Hash_随机、可完整预览、依赖键盘_鼠标交互
+- 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、抗锯齿、Hash_随机、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2370,7 +2370,7 @@ atan + 1/r 是 tunnel/极坐标变形的基本公式。；高阶 Lp norm 可以�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 82
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_minimal_eclipse_halo_deep）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、SDF_Raymarching、鼠标、抗锯齿、Bloom_Glow、色散_RGB Shift、色调映射
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、SDF_Raymarching、抗锯齿、Bloom_Glow、色散_RGB Shift、色调映射、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

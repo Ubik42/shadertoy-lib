@@ -61,7 +61,7 @@
       "reviewed_code_preview_limited": 1,
       "reviewed_code_preview_limited_radiance_cascades_cubemap": 1,
       "reviewed_code_preview_limited_water_elemental": 1,
-      "reviewed_visual_and_code": 499,
+      "reviewed_visual_and_code": 496,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
       "reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep": 1,
@@ -240,6 +240,7 @@
       "reviewed_visual_and_code_kifs_fractalscape": 1,
       "reviewed_visual_and_code_kilobyte_gyroid_field_march_deep": 1,
       "reviewed_visual_and_code_kleinian_path_traced_feedback": 1,
+      "reviewed_visual_and_code_lattice_boltzmann_fluid_field_visualization": 1,
       "reviewed_visual_and_code_lava_voronoi_particle_fluid": 1,
       "reviewed_visual_and_code_light_rays_2d": 1,
       "reviewed_visual_and_code_lightsaber_sdf_volume_runtime_issue": 1,
@@ -373,6 +374,7 @@
       "reviewed_visual_and_code_simplex_noise_wave_contours_deep": 1,
       "reviewed_visual_and_code_simulation": 4,
       "reviewed_visual_and_code_single_pass_volume_cloud_sky_deep": 1,
+      "reviewed_visual_and_code_sinuous_fake_fluid_particles_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_smoke_ring_texture_noise": 1,
       "reviewed_visual_and_code_smooth_voronoi_min_deep": 1,
       "reviewed_visual_and_code_smoothstep_family_mit_deep": 1,
@@ -436,6 +438,7 @@
       "reviewed_visual_and_code_video_sketch_filter": 1,
       "reviewed_visual_and_code_volume_explosion_bounding_sphere_deep": 1,
       "reviewed_visual_and_code_volumetric_3d_fluid_cubemap": 1,
+      "reviewed_visual_and_code_volumetric_campfire_taa_bloom": 1,
       "reviewed_visual_and_code_volumetric_cloud_keyboard": 1,
       "reviewed_visual_and_code_volumetric_cloud_runtime": 1,
       "reviewed_visual_and_code_volumetric_clouds": 1,
@@ -469,7 +472,7 @@
       },
       {
         "id": "cc_by_nc_sa",
-        "count": 61
+        "count": 62
       },
       {
         "id": "restricted_source",
@@ -505,7 +508,7 @@
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 265
+        "count": 266
       },
       {
         "id": "lighting-materials",
@@ -520,7 +523,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 442
+        "count": 443
       },
       {
         "id": "multi-pass-feedback",

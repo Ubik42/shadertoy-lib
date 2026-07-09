@@ -44,10 +44,10 @@ npm run taxonomy:build
 - `procedural-noise` (557): Procedural Noise / fBM
 - `fractal-folding` (203): Fractal / Folding
 - `volumetric-clouds` (421): Volumetric / Clouds / Atmosphere
-- `water-terrain-nature` (265): Water / Terrain / Nature
+- `water-terrain-nature` (266): Water / Terrain / Nature
 - `lighting-materials` (775): Lighting / Materials
 - `path-tracing` (78): Path Tracing / Ray Tracing
-- `postprocessing` (442): Postprocess / Image Filter
+- `postprocessing` (443): Postprocess / Image Filter
 - `multi-pass-feedback` (349): Multi-pass / Feedback
 - `simulation-fluid` (221): Simulation / Fluid State
 - `patterns-geometry` (450): Patterns / Geometry / Tiling
