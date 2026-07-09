@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/4tByz3
 local_folder: assets/love-top-1000/000298-4tByz3-Ladybug
 render_sample: artifacts/render-samples/4tByz3-Ladybug.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_macro_sdf_ladybug_dof_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,13 @@ Buffer A 是主渲染，Image pass 做景深后处理。`mapLadyBug` 用多个 e
 材质和光照层比几何同样关键。`materials()` 根据 matID 返回颜色、粗糙度、扰动法线、AO、SSS 和 reflection occlusion；`lighting()` 叠加太阳、天空、背光、Fresnel、SSS 和 specular。瓢虫红壳如果没有粗糙度/高光/SSS 的配合，会像塑料玩具；草和蘑菇如果没有局部颜色扰动和遮蔽，也不会有微距自然感。
 
 Image pass 用 Buffer A 输出的深度计算 coc：离焦越远采样半径越大，再在圆形范围内多点采样颜色。这个后处理让前景/背景散开，强化“微距照片”语义。复用时应先学习它的分层：具象 SDF 角色、环境实例化、材质属性包、光照函数、DOF 后处理；不要直接把整段源码当实时模板。
+
+## 质量审计记录
+
+这篇是“具象 SDF 生物 + 微距自然场景 + DOF 后处理”的 capstone。它不应只归为动物或风景：真正学习价值在于多类 SDF 资产、材质属性包、自然环境实例化、电影光照和相机景深如何协作。
+
+Buffer A 完成主体渲染。`mapLadyBug()` 用 ellipsoid、smooth boolean、局部 mask 和线段/胶囊距离场构造瓢虫身体、头、斑点、腿和触角；`mapMushroom()`、`mapGrass()`、`mapMoss()` 和空气颗粒函数补足微距环境。`mapShadow()` 排除不投影的空气颗粒，并用 bounding volume 减少无关查询。
+
+`materials()` 和 `lighting()` 是第二个教学重点。材质不只是颜色，还包括粗糙度、扰动法线、AO、SSS、反射遮蔽和 gamma；光照混合太阳、天空、背光、Fresnel、SSS 和 specular。Image pass 再根据 Buffer A 深度计算 coc，大范围采样形成景深，让画面从“程序模型”转向“微距摄影”。
+
+源码为 IQ 严格教育用途声明，明确禁止托管、分发、项目使用和 AI 训练。知识库只保留本地学习分析和链接式引用；后续教材可以把瓢虫建模、植物实例化、材质系统和 DOF 拆成独立小章。

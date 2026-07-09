@@ -79,3 +79,10 @@ Pass 结构如下：
 材质采样是第二个重点。`sampleRockBRDF()` 默认做 cosine hemisphere 漫反射，但会根据 `moisture(p)` 的结果以一定概率切到镜面反射，模拟潮湿岩面；`sampleWaterBSDF()` 用 Fresnel 在反射和折射之间随机选择，折射路径进入水下后用指数吸收让颜色快速变蓝绿/变暗。路径循环只有 3 次 bounce，却已经覆盖天空、太阳直接光、岩石反射和水体吸收。
 
 Buffer A 的 `mainImage()` 每帧做像素 jitter、景深和路径追踪，然后 `fragColor += texture(iChannel0, fragCoord/iResolution.xy)` 累加上一帧。Image pass 再用 `col / float(iFrame+1)` 平均并做 ACES 输出。手册中可把它和 `Mst3Wr La calanque`、`Buoy`、`Seascape` 放成水体对照：`Seascape` 强调解析海浪和实时镜头，`Buoy` 强调物体/水面交互，`RiverScape` 强调水体 BSDF 和路径累积。它的弱点是材质 ID 用 `map(p) == water(p)` 判断，改造时最好改成显式返回最近材质。
+
+## 质量审计记录
+
+- 分类确认：应归入 PBR/路径追踪/自然水体材质章节。它不是实时解析海面，而是 feedback buffer 中逐帧累积的水体峡湾 path tracer。
+- 技术可信度：现有分析准确覆盖 Common 随机采样、fractal 岩壁、水面距离、岩石 BRDF、水面 BSDF、三跳路径、太阳可见性、自反馈累积和 Image 平均。需强调单帧噪声是算法属性。
+- 学习价值：适合作为“水体从实时 shader 走向路径采样”的案例。读者能理解 BSDF、Fresnel 随机分支、吸收和 progressive accumulation 的协作。
+- 对照关系：可与 Seascape、Terrian、path traced Cornell、水面交互案例对照；本例负责自然水体的路径追踪分支。

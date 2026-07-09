@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：复古 demo、twister、极坐标纹理扭曲、segment alpha、motion blur、纹理滤波。
 - 教学中应明确：视觉“柱体”来自屏幕空间分段，不是真实 3D 圆柱。
 - 可与 tunnel、log-polar Truchet、Pretty Hip 一起放在 2D 坐标变换路径。
+
+## 质量审计记录
+
+审计结论：这篇应归入 retro 2D coordinate warp / polar segmented twister / temporal supersampling demo effect。它不是三维柱体渲染，而是用极坐标分段和纹理采样制造的复古 twister。
+
+教学手册中建议突出 `segment`：屏幕坐标先转成 `st=(length, atan)`，半径按 `floor(st.x/2)` 分环，角度方向作为纹理纵坐标；每个环用 5 个相位偏移的 `sin(a+phase)` 边界拼出可见 segment，`segment` 内部根据 `x0/x1` 计算局部 `u`，采样 `iChannel0` 并叠网格纹理、颜色扰动、边缘 alpha 和宽度光照。`numSamples=6` 在 1/30 秒范围内重复计算，用时间子采样得到 motion blur。
+
+质量边界：源码未见明确许可证，并注明基于 Flyguy 的 Ring Twister。它适合放进 2D 坐标变换、tunnel/twister 和 retro demo effect 章节；工程复用时需要替换纹理资源并核对来源。

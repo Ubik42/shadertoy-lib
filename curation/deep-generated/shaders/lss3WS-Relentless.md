@@ -76,3 +76,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/lss3WS-Relentless.md`
 - Local folder: `assets/love-top-1000/000148-lss3WS-Relentless`
 - Thumbnail: `assets/love-top-1000/000148-lss3WS-Relentless/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 2D SDF 图形投射到透视平面中的科幻高速视觉设计案例，源码没有明确统一许可证。它应作为游戏 UI/菜单背景/高速飞行概念的图形设计参考，而不是物理渲染或完整 3D 场景。
+
+教学拆解应以 `intersect(o,d,c,u,v)` 为模板：相机 ray 与不同平面求交得到局部 2D 坐标，地面层画 Voronoi 网格，近景平面画圆环和 box SDF 条带，再用红橙过曝、层叠平面、相机 shake、噪声速度感统一成高速镜头语言。
+
+质量边界：大量 magic numbers 绑定构图和节奏，单抽函数很难复现整体效果；物理光照不是目标。前端和手册应标记为“视觉设计参考/2D 图形透视空间”。

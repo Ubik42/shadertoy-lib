@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：SDF character、two-bone IK、hybrid intersection、disco room、procedural reflection、demoscene robot。
 - 手册中建议对比 robot SDF 管线和 room analytic intersection 管线。
 - 可补充说明反射是二次房间采样近似，不是完整递归路径追踪。
+
+## 质量审计记录
+
+审计结论：这是一个 demoscene remake 综合案例，源码没有明确统一许可证。它的关键不是单一 SDF 技巧，而是把 SDF 角色、两段 IK、解析房间交点、程序灯墙和反射近似组合在单 pass 中。
+
+教学拆解应突出“按对象选择表示法”：机器人四肢和身体适合 capsule/box/sphere SDF 与 `smin`，房间墙面、地面和柱体适合解析 slab/circle 求交。`solve` 给腿和手臂提供两段 IK，`pyramid/circ` 提供周期步态，`room` 的 `squaresTex/squaresColours` 提供高亮环境让反射成立。
+
+质量边界：机器人不是通用角色系统，反射是二次 room 采样，mosaic/faceted 逻辑在源码中被禁用。手册中应把它作为混合管线与 demoscene 动画案例，不要拆成单纯 raymarch 角色教程。

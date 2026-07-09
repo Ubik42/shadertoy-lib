@@ -80,3 +80,11 @@ Pass 结构如下：
 ### 学习建议
 
 读它时画出 `dc/du/dv` 三个量：中心、局部 u、局部 v。复用时要加数值保护，尤其是射线接近平面或 `du/dv` 退化时。
+
+## 质量审计记录
+
+审计结论：这是 MIT 授权的射线到任意局部二维坐标系解析相交样本，应放在 geometry.ray-setup-intersections / local coordinate intersection 节点。它是贴花、portal、disk、billboard 和平面 UI 的基础工具。
+
+教学拆解应以 `intersectCoordSys(ro, rd, dc, du, dv)` 为核心：它直接解 3x3 线性系统，返回射线距离 `t` 以及落点在 `du/dv` 基底下的局部坐标 `s/r`；render 中循环多个随机 disk，用 `dot(tmp.yz,tmp.yz)<1` 判断单位圆命中，再在局部坐标里画环纹并 additive 累积。它展示了“相交和 UV 可以一次得到”，不需要 raymarch。
+
+质量边界：没有真实透明排序、遮挡或阴影；射线接近平面或基向量退化时要做数值保护。手册中应配 `dc/du/dv` 示意图，并保留 MIT 来源。

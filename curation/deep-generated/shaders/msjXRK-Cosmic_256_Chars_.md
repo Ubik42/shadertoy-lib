@@ -52,3 +52,10 @@ Cosmic [256 Chars] 是“短码分段圆环盘”的典型样本。它没有 3D 
 - 教学书中和 Accretion、Sunset、Singularity 放入短码公式分支。
 - 可补“ring attenuation + angular arc clipping”的最小公式说明。
 - 前端标签建议补 code-golf-arcs、orbital-disc-formula、cosine-palette。
+## 质量审计记录
+
+审计结论：这篇应归入 compact 2D orbital arcs / code-golf disc。它没有 3D 几何和真实天体运动，彩色宇宙盘来自屏幕坐标矩阵变换、同心环衰减和角度余弦裁剪。
+
+教学手册中建议把公式拆开：`mat2(1,-1,2,2)` 同时制造旋转和倾斜拉伸；`I=p/(r+r-p).y` 是压缩的透视式坐标归一化；`abs(length(I)*80-i)` 为每个迭代层生成一圈细环；`ceil(i*.1)` 改变角向重复数，`iTime*sin(i*i)` 给不同层不同速度；`clamp(cos(a),0,.6)` 把完整环切成 arc，`cos(a-i+vec4(0,1,2,0))+1` 给同相位颜色。
+
+质量边界：源码来自 Xor 的 tweet/Twigl/<300 chars 系列，未见明确许可证。它适合抽象 UI、魔法阵、唱片盘、宇宙轨道背景；不能当真实轨道或吸积盘模型。

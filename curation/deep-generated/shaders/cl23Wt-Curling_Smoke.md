@@ -48,3 +48,11 @@ Image pass 从 Buffer A 采样颜色，再用蓝噪声纹理扰动采样半径�
 Buffer A 的 feedback 是第二个关键。当前像素不是直接写新颜色，而是沿 curl 和径向振荡力偏移后，从上一帧采样颜色，相当于让颜色被速度场持续搬运。边缘和首帧持续注入新 palette 颜色，保证系统不会因为衰减和拉伸变成空画面。Image pass 又读取这个颜色场，用邻域红通道差分构造假 normal，再用一个固定方向光加明暗，所以烟雾表面有轻微浮雕和体积感。
 
 手册里可以把它和 `XlsBDf Fluid solver`、`MdSczK Multistep Fluid Simulation` 三者连成一条学习线：`Curling Smoke` 是低成本视觉流场，适合做背景和风格化烟；`XlsBDf` 是把基础流体项压进一个 buffer 的近似 solver；`MdSczK` 则显式拆出压力投影。这样读者能避免把所有“会卷的图案”都误解成同一种流体技术。
+
+## 质量审计记录
+
+审计结论：这是一个 feedback advection + curl noise 烟雾案例，源码没有明确统一许可证。它处在普通 UV 扰动和真正流体 solver 之间，适合教“低成本流体感”的实现边界。
+
+教学拆解应从 Buffer A 开始：`gyroid` 标量噪声叠 octave，有限差分得到二维 curl 速度，再叠加径向振荡力，从上一帧反向采样完成 advection。边缘/首帧注入 palette 颜色，Image pass 再用蓝噪声扰动采样并通过邻域红通道差分做假 normal 与方向光。
+
+质量边界：没有压力投影、粘性求解或质量守恒；视觉长期依赖反馈历史。手册中应明确它是风格化烟雾背景技术，并与完整流体 solver 分层讲。

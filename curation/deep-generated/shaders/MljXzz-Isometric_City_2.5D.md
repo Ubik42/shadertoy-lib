@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：isometric tile、2.5D rendering、manual zbuffer、tile rules、water edge、procedural city。
 - 手册中建议拆出“屏幕坐标 -> 等距 tile -> tile 类型 -> 对象候选 -> zbuffer”流程。
 - 前端可标注“非 raymarch/非 mesh”，方便和 SDF 城市、体素城市区分。
+
+## 质量审计记录
+
+审计结论：这是一个片元内 2.5D 等距城市绘制案例，依赖一张噪声/随机纹理输入。源码没有明确统一许可证。它的价值在于展示 fragment shader 也可以手写 tile 渲染管线，而不依赖 mesh、raymarch 或真实 rasterizer。
+
+教学拆解应按渲染管线组织：屏幕坐标先反推 `iso` tile 坐标，`TileID` 用纹理和周期规则决定水、草、道路、岛屿，再由邻域 tile 处理水岸、道路和 AO。建筑/树木部分用候选对象遍历和 `tile.x+tile.y` 手写 zbuffer 完成遮挡排序。
+
+质量边界：规则城市变化有限，遮挡系统只覆盖预设建筑和树；扩展到任意对象需要继续增加绘制规则。学习手册中应把它归入 2.5D/tile rendering，而不是程序化 3D 城市。

@@ -79,3 +79,11 @@ Buffer B 只负责低分辨率世界，Image pass 再处理标题、分数和死
 - 资源判断：没有模型资源；企鹅、雪橇、树和地形都是 SDF/box 程序建模。通道里的 PNG 是哈希/噪声纹理；缺口报告只有 SoundCloud musicstream，当前知识库应把它标为声音/展示资源，而不是视觉必需模型。
 - 当前预览问题：本地日志有 vertex shader 编译失败，且游戏还要求空格开始；离线截图黑屏不代表源码无效。
 - 教学定位：放入“Shader 内游戏 / 程序化格子关卡 / 等距 SDF 低模渲染 / Tile 行为建模”章节；预览端要先解决编译失败，再注入 Space 和方向键录制。
+
+## 质量审计记录
+
+审计结论：这篇应归入 shader-app/game capstone / feedback-buffer state machine / procedural lane gameplay with isometric SDF rendering。它是完整小型游戏系统，不是静态 Crossy Road 风格画面。
+
+教学手册中建议先讲 Buffer A 状态表：`LoadState/StoreState` 把游戏状态压进固定 texel，保存标题/游戏/死亡/重启、随机种子、当前格、目标格、移动计时、朝向、视觉坐标、死亡原因、分数和 framebuffer scale；`GetSceneTileIndex/GetSceneTileBehaviour` 把 endless lane 从视觉 tile 转为玩法行为。Buffer B 才是等距 SDF 渲染，负责企鹅、树、雪、冰路、水、浮冰和 hazard；Image pass 负责 UI、标题、分数和 Game Over。
+
+质量边界：源码未见明确许可证。它依赖 keyboard、buffer feedback、musicstream、噪声纹理和开始键输入；本地黑屏来自 vertex shader 编译失败与未注入交互，不代表游戏逻辑无效。学习重点是“shader 中如何做状态机和 tile 行为”，不是 SDF 角色造型本身。

@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 - 补 Voronoi 最近点、次近距离差、道路宽度、随机楼高之间的关系图。
 - 复查 `iChannel0/iChannel1` 的纹理用途，在前端源码页清楚标出外部输入。
 - 后续和其他 city/cityscape shader 合并成“城市生成：网格实例、Voronoi 街区、SDF 城市”的多层分类。
+
+## 质量审计记录
+
+审计结论：这是程序化城市体量生成案例，源码标注 CC BY-NC-SA 3.0。它的核心不是实例化大量建筑，而是用 2D Voronoi cell 在任意坐标处重建街区、楼高、道路和材质。
+
+教学拆解应把 `Voronoi` 与 `DistanceField` 的关系画出来：最近 cell 给建筑 id，次近距离差给街道/边界，随机 seed 给楼高和颜色，高度场再与侧墙、地面组合成可 march 的城市等值面。clamp 与 `sqrt(f*f+h*h)` 的补偿应作为“不连续距离场的工程修补”重点讲。
+
+质量边界：随机源和反射环境依赖外部纹理，城市不可进入，SDF 精度为当前视角服务。手册中应把它纳入“无限空间来自坐标域函数”的城市生成小节。

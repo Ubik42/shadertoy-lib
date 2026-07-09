@@ -73,3 +73,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/W3fBR7-Wonderland.md`
 - Local folder: `assets/love-top-1000/000128-W3fBR7-Wonderland`
 - Thumbnail: `assets/love-top-1000/000128-W3fBR7-Wonderland/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是大型语义 SDF diorama 的 capstone 案例，应放在 composition.large-scene-organization / object-structured SDF worlds 节点。它的价值不在某个 primitive，而在如何把角色、道具、城堡、彩虹桥、云层和传送门世界按对象级函数组织起来。
+
+教学拆解应抓三个工程模式：第一，`sdAlice/sdBunny/sdMushroom/sdCastle/...` 等对象级 SDF 与对应材质分支分离，避免大型场景变成一团公式；第二，`getRayIntersectionFlags()` 用 ray 与 bounding box 粗测生成 bitmask，让 `map()` 只评估可能命中的对象；第三，portal 不是递归渲染，而是在 ray 穿过圆盘后切换 `inside` 状态，使后续查询从 `mainWorld()` 切到 `portalWorld()`。这三点比单个模型更值得学习。
+
+质量边界：单文件规模大，编译和维护成本高，注释中也有 AI 辅助创作背景。手册中应把它拆成对象结构图、bitmask 优化图和 portal 状态机，而不是直接要求读者通读 1700 行。

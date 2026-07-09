@@ -68,6 +68,13 @@ Pass 结构如下：
 - 与 Horizon-style 云层、overcast clouds、sky atmosphere 类条目做术语统一。
 - 可补一张 density、phase、alpha accumulate 的流程图。
 
+## 质量审计记录
+
+- 分类确认：应归入自然体积/单体体积云教程。它是球形包围体中的云团，不是云海、天气系统或完整大气散射。
+- 技术可信度：现有分析准确覆盖包围球 interval、SpiralNoise 密度、HG phase、BeerLaw、Powder effect、dithering 和 keyboard/mouse 调试。需保留 CC BY-NC-SA 3.0 许可提示。
+- 学习价值：适合放在复杂云海之前，作为体积云最小结构：密度场、步进区间、散射函数、吸收和 alpha 累积。
+- 对照关系：可与 `Sky001`、`Overcast Clouds`、爆炸体积和毛发壳层对照；本例负责“孤立云团包围体”的清晰模板。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4ldGRf-Volumetric_cloud.md`

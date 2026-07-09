@@ -44,3 +44,11 @@ Buffer A 同时扮演两种存储：底部少量 texel 是持久粒子状态区�
 屏幕区域的反馈更像“可折射贴图”的生成器。旧水痕逐帧模糊和衰减，粒子经过的位置写入高度和法线扰动，于是 Buffer A 最终变成一张动态 windshield normal map。Image pass 先渲染 outrun 场景：地面网格、条纹太阳、雾化天空和高速前进的相机。随后读取雨痕 normal/height，把视线方向偏折后再取场景颜色，玻璃上的水就表现为对背后霓虹世界的局部折射。
 
 它的教学亮点是“把效果拆成前景介质和背景世界”：背景场景可以替换成任意道路、城市或海面；前景雨痕只需要输出一个屏幕空间折射场。和完整流体相比，它牺牲了物理正确性，但在实时视觉效果中非常实用。复用时应关注状态布局和分辨率：粒子数量、trail 衰减速度、法线强度会直接决定雨是细线、油膜还是水珠。
+
+## 质量审计记录
+
+审计结论：这篇应归入 screen-space rain trails / windshield refraction / MIT reusable effect。它不是水体模拟，而是用 64 个持久粒子和一张屏幕空间高度/法线场模拟挡风玻璃雨痕。
+
+教学手册中建议按双层世界讲：Buffer A 底部一行保存 `NUM_PARTICLES=64` 的雨滴状态、交互惯性和鼠标拖动；主体区域保存 trail normal、height、mask/age。雨滴受风向、相机方向、`iTimeDelta` 和 jitter 推动，`particle.z += (1.0-pbuf.b)*iTimeDelta` 让经过旧水痕时衰老变慢，从而自然并流。Image pass 先用 `render` 画 outrun 网格、条纹太阳和雾，再根据 Buffer A 的 normal/height 折偏 `rayDir`。
+
+质量边界：源码明确 MIT License，是这一批里少数可作为改写参考的效果。当前样张雨痕不明显，前端应允许播放一段时间或提供调参帧，才能看出水痕反馈与折射。

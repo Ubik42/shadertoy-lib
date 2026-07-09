@@ -50,3 +50,13 @@ Image pass 是路径通道场景的完整版本。`path(z)` 同时作用于相�
 - 标签建议：预计算高度图、rock splatter、路径通道、vent shaft、vObjID 材质识别、tri-planar bump。
 - 手册中应画出 `Buffer A rock heightmap -> Image tunnel SDF -> bump/material/lighting`。
 - 可与纯函数洞穴区分：本条展示何时值得把高成本程序纹理缓存到 buffer。
+
+## 质量审计记录
+
+审计结论：这条的真实学习价值是“把高成本程序纹理预烘焙到 buffer，再服务 3D SDF 场景”。它不只是地下通道效果，也不是单纯岩石材质；它展示了当纹理生成需要 7x7 邻域、多层 splatter、包装重复和裂缝混合时，为什么要先在 Buffer A 生成高度图。
+
+教学手册应分成两层讲。第一层是 Buffer A：`splatter` 在邻域格子里放缩放、旋转、偏移后的 rock 形状，比较近似 Voronoi，但对象更复杂；四个频率层 `l1/l2/l3/l4` 再与裂缝和 fBm 混合，最终把距离/高度写入 alpha。第二层是 Image：`path(z)` 让相机、灯、SDF 都沿同一条弯曲通道前进，`map` 组合岩洞、地面、vent shaft、vent grid，并通过 `vObjID` 保留候选距离用于材质判断。
+
+材质讲法应避免把所有细节平铺。最重要的是三向采样和 bump：预生成高度图提供宏观岩层，函数 bump 与 tri-planar bump 补近景细节，`curve`、AO、soft shadow、vent 灯柱负责把表面压进潮湿洞穴氛围里。和纯 3D noise 洞穴相比，它的重点是“贴图缓存让复杂表面细节可承受”。
+
+质量边界：Buffer A 的缓存刷新依赖 `iFrame < 10` 和分辨率检查，换运行环境时要关注初始化帧；纹理包装、重复尺度和主 pass UV 绑定较紧，重构时应先保留原始 buffer/display 关系。源码没有明确宽松授权声明，知识库以学习分析和链接引用为主。

@@ -7,7 +7,7 @@ author: SebH
 source_url: https://www.shadertoy.com/view/XlBSRz
 local_folder: assets/love-top-1000/000564-XlBSRz-VolumetricIntegration
 render_sample: artifacts/render-samples/XlBSRz-VolumetricIntegration.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_volumetric_integration_formula_quality
 ```
 
 ## 视觉判断
@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 关键在 `traceScene(improvedScattering, ...)`。普通路径里先更新或使用 transmittance，然后用 `sigmaS * incomingLight * transmittance * dd` 近似当前步贡献；当介质很厚或步长较大时，这相当于把整段当成一个点，会产生能量误差。改进路径先计算当前步内的入射散射 `S`，再用 `Sint=(S-S*exp(-sigmaE*dd))/sigmaE` 解析积分整个 segment，然后乘以前面所有步累计的 transmittance。
 
 主函数用屏幕左右半边切换 improved scattering，方便比较。教学时可把它和云/雾 shader 连接起来：`Cloud Ten`、`Protean clouds` 更偏视觉体积，而这篇解释体积积分的数值基础。复用时最该记住的是：步内散射积分、transmittance 累积、`sigmaS/sigmaE` 分离和体积阴影是四个独立概念。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“参与介质积分 / 公式教学”。本地样张朴素，画面主体是雾中球体、墙面和光源；源码也明确指向 SIGGRAPH 2015/Frostbite 体积系统里的 improved scattering integration，而不是完整自然云雾美术。
+
+学习价值集中在 `traceScene()` 的数值结构：SDF surface marching 和体积积分共用一个推进循环，`getParticipatingMedia()` 分离 `sigmaS` 与 `sigmaE`，`volumetricShadow()` 从采样点向光源累积 transmittance，改进路径用 `Sint=(S-S*exp(-sigmaE*dd))/sigmaE` 对当前步长内散射做解析积分。它应作为体积渲染章节的基础公式课，先于复杂云海和雾场案例。
+
+本地源码未见明确开源许可文本；知识库中按学习分析归档。可复用的是积分思路和变量组织方式，不把整段源码标为开放素材。

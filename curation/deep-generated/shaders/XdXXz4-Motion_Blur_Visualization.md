@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：motion blur、时间积分、帧率量化、教学可视化、曝光窗口、2D scene sampling。
 - 手册中应把 `scene(uv,t-dt)` 多次叠加解释成 shutter integration。
 - 可补充说明该例没有遮挡顺序和深度问题，不能直接代表 3D velocity blur。
+
+## 质量审计记录
+
+审计结论：这篇应归入 temporal sampling visualization / shutter integration demo / 2D motion blur teaching aid。它用极简圆盘解释时间积分，不是工程上的 velocity-buffer motion blur。
+
+教学手册中建议按六列对比讲：`view=floor(fragCoord.x/resol.x)` 把屏幕拆为三组 sharp/blur；源码中的模拟帧率实际是 `60/(floor(view/2)+1)`，也就是 60、30、20 FPS，而 blur 的曝光回看窗口固定为 `1/15` 秒并最多 32 次重画 `scene(uv,t-dt)`。锐利列只显示时间量化后的圆盘位置，模糊列则把曝光窗口内的历史圆盘叠加成拖影。
+
+质量边界：源码未见明确许可证。元描述提到 60/30/15 FPS，但当前代码第三组计算为 20 FPS；教学文档应以代码为准并注明这个差异。该例没有深度、遮挡、透明排序、相机运动或速度缓冲，只适合作为“motion blur 是时间积分”的概念演示。

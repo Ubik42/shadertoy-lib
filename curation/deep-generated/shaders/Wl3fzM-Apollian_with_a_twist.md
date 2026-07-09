@@ -52,3 +52,11 @@ Apollian with a twist 是“4D Apollonian fold 生成 2D 发光图案”的 CC0 
 - 教学书中与 3D Apollonian/raymarch 分形区分，补“距离场也可以只做平面图案”的说明。
 - 可补 `fract fold + inversion scale` 的公式拆解。
 - 前端标签建议补 apollonian-4d-fold、2d-fractal-distance-field、glowing-ui-pattern、cc0。
+
+## 质量审计记录
+
+审计结论：这篇应归入 2D fractal distance-field visualization / 4D Apollonian fold / CC0 decorative pattern。它不是三维 Apollonian 实体 raymarch，而是把屏幕平面嵌入 4D 折叠反演空间后，把距离场当作发光 UI/星图线条来画。
+
+教学手册中建议围绕 `apollian(vec4 p,s)` 拆公式：`fract` 把四维点折回周期盒，`k=s/dot(p,p)` 做反演缩放并累积 `scale`，最后 `abs(p.y)/scale` 给出细线距离；`weird` 用时间 offset、yz/xz 旋转和 `pp.w=.125*(1.-tanh(length(pp.xyz)))` 让二维切片变得有层次；`color` 再用虚拟光源、HSV 半径调色和指数 glow 把距离场做成装饰图。它适合放在“距离场不只用于 3D 命中，也可直接画平面图案”的章节。
+
+质量边界：源码明确 CC0，适合改写实验。标题里的 Apollian 拼写按原名保留，但教学索引中应归并到 Apollonian/fractal fold。

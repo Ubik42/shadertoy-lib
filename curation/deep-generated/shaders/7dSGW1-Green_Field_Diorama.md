@@ -50,3 +50,11 @@ Common 中 `map` 用材质 id 组合地块、挖出的水坑、草层、树干�
 - 标签建议：multi-pass、SDF diorama、材质 ID、stylized clay、水体体积层、bloom、ACES。
 - 手册中应画 pass graph：Common -> Buffer A 主渲染 -> Buffer B bloom -> Image tonemap。
 - 可单独提炼“水体后混合”模式，与不透明 SDF boolean 区分。
+
+## 质量审计记录
+
+审计结论：这篇应归入 multi-pass stylized SDF scene / material-id scene organization / water post-volume and bloom pipeline。它是完整小场景组织参考，不只是单个 SDF primitive 展示。
+
+教学手册中建议按 pass graph 讲：Common 是场景系统，`map` 用材质 ID 组织地块、水坑、草、树干、叶冠、石头等；Buffer A 设置相机并调用 `render` 做 raymarch、法线、AO、软阴影、材质着色和 sky；Buffer B 做 pyramid bloom；Image 合成主图与 bloom 并 ACES tonemap。水体应单独成节：`mapWaterVolume/applyWaterVolume` 在主不透明渲染后沿视线再次检查水体，混入蓝色吸收、高光和 Fresnel，而不是把水并进普通 opaque SDF。
+
+质量边界：源码未见明确许可证，Buffer B bloom 引用 Pyramid Bloom 示例。代码体量大且 Common 强耦合，不适合直接抽成通用库；它的价值在结构教学，尤其是材质 ID、后混合水体、bloom/tonemap 多 pass 分工。

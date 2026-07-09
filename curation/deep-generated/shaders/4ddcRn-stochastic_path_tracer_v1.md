@@ -48,3 +48,13 @@ stochastic path tracer v1 是一份很完整的早期 Shadertoy 路径追踪教�
 它还有一个容易被忽略的设计：路径不是边追边直接累计颜色，而是把每次命中的 diffuse/emission 存进 `colorHits`，最后从最深层往相机方向反向合成。这个写法对教学很有帮助，因为它把“路径生成”和“吞吐量/发光回传”拆开了；代价是代码更长，也不如常见 throughput 循环直观。
 
 迁移时可以把它拆成多个章节：随机数与抗锯齿、解析球求交、SDF 与 analytic 命中统一、Schlick fresnel、折射 inside/outside、介质散射栈、buffer 累积降噪。它的 CC0 许可也让它适合做可复写教学实验；真正工程化时应重写曝光/累计权重、加入相机变化重置、改进随机种子，并用更标准的 throughput path tracing 表达减少认知负担。
+
+## 质量审计记录
+
+审计结论：这条应作为路径追踪章节的综合入口，而不是只归到“反射折射球”。它把 analytic intersection、SDF marching、材质采样、折射介质、散射、环境光和 progressive accumulation 都放在同一套 Buffer A 里，覆盖了 Shadertoy 中实现小型 path tracer 的主要问题。
+
+教学拆解要把“求交统一”放在第一层。`SceneIntersect` 负责解析球体和展示物件，`SceneMarch` 负责 SDF 水面/水盒，`TraceOneRay` 把两者返回的最近命中统一送进材质系统。这个结构非常适合说明：路径追踪器关心的是 hit record，几何来自解析公式还是距离场并不是最上层问题。
+
+材质章节应强调随机路径决策。Schlick fresnel 决定反射概率，折射分支维护 inside/outside 和散射栈，diffuse bounce 负责能量漫反射，RGB 单通道随机选择用低成本方式展示彩色反射/色散感。`colorHits` 反向合成也值得保留，它把路径生成和颜色回传分离，教学上比直接吞吐量循环更容易画图。
+
+质量边界：`NUM_SAMPLES=1`、`NUM_ITERS=7` 导致单帧噪声明显；累积曝光写死在 `4096.0`，相机/场景变化后的重置策略也比较实验。知识库应把它标成“教学型 path tracer 骨架”，不是现代实时/离线渲染器范式的完整答案。许可证为 CC0，适合改写成我们自己的分步实验。

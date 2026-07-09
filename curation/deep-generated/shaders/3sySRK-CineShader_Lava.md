@@ -7,7 +7,7 @@ author: edankwan
 source_url: https://www.shadertoy.com/view/3sySRK
 local_folder: assets/love-top-1000/000430-3sySRK-CineShader_Lava
 render_sample: artifacts/render-samples/3sySRK-CineShader_Lava.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cineshader_smooth_union_blob_alpha_quality
 ```
 
 ## 视觉判断
@@ -53,3 +53,11 @@ deep_status: reviewed_visual_and_code
 - 与有机细胞、metaball、液态玻璃 blob 条目建立 smooth union 对照。
 - 可补 alpha 厚度输出在合成中的用途说明。
 - 前端源码重点跳转 `opSmoothUnion()`、`map()`、alpha 输出行。
+
+## 质量审计记录
+
+这篇应归到“smooth union 软 blob / CineShader 合成模板”。标题里的 Lava 容易误导：本地样张是蓝紫软体团块，没有熔岩裂缝、热发光或流体流动。真正值得学的是多个运动 sphere 如何合并为一个可输出 alpha 厚度的合成资产。
+
+源码只有单 Image pass。`map()` 循环 16 次，用 `sin(time + fi*vec3(...))` 给每个 sphere 动态位置，用 `fract(fi*...)` 给半径变化，再用 `opSmoothUnion(..., k=0.4)` 平滑融合。相机是正交投影：`rayOri` 从屏幕映射到 6m x 6m 平面，`rayDir=vec3(0,0,-1)`，最多 64 步 march。
+
+命中后 `calcNormal()` 负责表面亮度，余弦 palette 产生蓝紫渐变，`exp(-depth*.15)` 做深度衰减；alpha 写入 `1.0 - (depth - 0.5) / 2.0`，注释说明最大厚度约 2m。源码未见标准许可证声明，教学中应学习 smooth union、正交资产渲染和厚度 alpha，不应按“真实熔岩材质”误分类。

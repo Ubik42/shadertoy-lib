@@ -7,7 +7,7 @@ author: bitless
 source_url: https://www.shadertoy.com/view/fstyD4
 local_folder: assets/love-top-1000/000594-fstyD4-Coastal_Landscape
 render_sample: artifacts/render-samples/fstyD4-Coastal_Landscape.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_procedural_painterly_strokes_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,11 @@ deep_status: reviewed_visual_and_code
 草地和树是更明确的“笔触实例化”。草叶先把屏幕坐标映射到高密度网格，逐格计算 blade 的长度、倾斜、颜色和边缘 mask；树干用噪声扭曲局部坐标形成弯曲，树冠则分四层 foliage，每层随时间摆动并用短横段堆出树叶。它的动画不是物理风场，而是让笔触网格在时间上轻微偏移，维持手绘画面活性。
 
 教学亮点是“局部坐标决定笔触语法”。同样是短线段，太阳用环形坐标，水面用水平条带，草用竖向 blade，树冠用分层叶片。复用时不应只复制颜色，而要先定义每个画面区域的笔触方向和密度，再用 hash 打破重复。它不适合自动风格迁移，但非常适合学习如何用 shader 直接画一张风格化插画。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“程序化 2D 绘画 / 笔触合成”。样张中的旋涡太阳、云、水面反光、草叶和树冠都以短线段或条带构成；源码也证明它没有先生成三维场景再做油画滤镜，而是用局部坐标、hash、noise 和 smoothstep mask 直接生成笔触。
+
+核心学习价值在于同一套“网格局部坐标 + 随机扰动 + 抗锯齿 mask”如何按区域变成不同笔触语法：太阳使用环形坐标，水面使用水平条带，草地使用高密度竖向 blade，树冠使用分层横向叶片。它适合放在风格化 2D 场景章节，作为“从 shader 直接画插画”的案例。
+
+授权边界上，本地源码只看到致谢和引用说明，没有明确开源许可文本；知识库中按学习分析和分类索引处理，不把它标为可复用代码资产。

@@ -54,3 +54,11 @@ Image pass 只做最后包装：三次轻微缩放 UV 得到色差，随后 tone
 - 标签建议：depth of field、multi-pass blur、defocus alpha、chromatic aberration、raymarch reflection、CC BY-NC-SA。
 - 手册中建议画出 Buffer A/B/C/D/Image 的数据流，标明 alpha 含义。
 - 可补充透明度通道冲突风险：alpha 被占用后不适合同时表达物体透明。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 授权的多 pass 景深后处理教程。它的核心是 Buffer A 输出颜色和 defocus alpha，后续三个 blur pass 用 alpha 控制散焦半径，Image pass 做色差和 tonemap。
+
+教学拆解应画出完整数据流：Buffer A raymarch 反射球/盒并把 `abs(distance-focus)*scale` 写入 alpha；Buffer B/C/D 以三个方向采样 21 tap，权重近似 `1-x^4`，并比较邻居 alpha 以减少前景边缘污染；Image 通过多次 UV 缩放做 chromatic aberration，再做 tone mapping 和 gamma。
+
+质量边界：这是后处理 DOF 近似，不是真实光圈积分；alpha 被占用后不能同时表达普通透明度。手册中应把它放在 postprocess 章节，强调通道约定和多 pass 成本。

@@ -54,3 +54,11 @@ Image pass 中的 `map` 只处理手、指甲和冲浪板：手由多段 capsule
 - 保留版权限制说明，前端可给此类条目加“仅学习结构”提示。
 - 可单独整理一页“painted to camera 的利弊”。
 - 源码跳转重点为 pass 注释、`Buffer C map/shade`、`Image map/shade` 和背景 blur。
+
+## 质量审计记录
+
+审计结论：这篇应归入 restricted painted-to-camera SDF character illustration / multi-pass compile-budget engineering / material-id cinematic shading。它是极高完成度的固定镜头角色插画工程，但只能作为技术结构学习案例。
+
+教学手册中建议以工程拆分为主线：Common 存相机和基础 SDF 工具；Buffer A 渲染海滩、水面和天空背景；Buffer B 对背景做固定核模糊模拟景深；Buffer C 绘制男孩主体的头、五官、头发、帽子和身体；Image pass 再绘制手、指甲和冲浪板，并覆盖到模糊背景上。角色 `map` 用 ellipsoid、capsule、Bezier 管线、smooth union/subtraction 和纹理扰动服务当前相机轮廓，`shade` 按皮肤、眼睛、头发、帽子、牙齿、冲浪板和指甲等材质 ID 设置 diffuse、specular、gloss、skin tint，再叠 warm key、cool fill、bounce、Fresnel、AO 和 soft shadow。
+
+质量边界：源码明确版权限制，禁止托管、展示、分发、商用/非商用项目使用、销售、NFT 和 AI 训练；只允许教育材料中链接、署名和未修改截图。学习书中应保留结构分析和来源链接，不复制源码、不做复刻训练样本，并突出 painted-to-camera 的利弊。

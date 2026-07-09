@@ -103,3 +103,11 @@ Buffer A 先生成地形高度，并在非首帧读取上一组 height/outflow �
 Image pass 是另一个可拆的教学层。`boxIntersection()` 先把 ray 限制在一个地形盒里；`getHeight()` 从模拟 buffer 中读出 terrain 和 `terrain+water` 两个高度；`Render()` 分别对 terrain surface 与 water surface 做高度场 marching。地面颜色用法线斜率区分草地/悬崖、用高度和法线加雪；水下段用蓝色 fog 混合，水面再加镜面高光。鼠标 orbit camera 让学习者可以从俯视、侧视和切面角度观察同一份状态。
 
 它的独特亮点是把“模拟”和“展示”都压缩成容易画图讲解的结构：四通道 outflow 图可以画成十字箭头，A/B/C/D ping-pong 可以画成两次水位/流量更新，Image 再把高度场解释成可旋转模型。和连续流体 solver 相比，它少了压力投影和涡量细节；和普通山水 raymarch 相比，它多了真实可演化的水量状态。手册里应把它放在“格点水流/高度场模拟”章节，作为理解 river/lake/diorama 的桥梁案例。
+
+## 质量审计记录
+
+审计结论：这是 256x256 高度场上的四方向 outflow 水文模拟与 diorama 渲染案例，源码标注 CC BY-NC-SA 3.0。它应放在 systems.simulation-fluid-particles / grid water simulation 节点，并与 terrain heightfield 渲染交叉引用。
+
+教学拆解应按状态布局讲：A/C 存地形高度和水深，B/D 的 RGBA 存东、北、西、南 outflow；每步根据 `terrain+water` 高差计算潜在流量，再限制总流出不超过当前水量；A/B 与 C/D 形成一帧内两轮 ping-pong 更新。Image pass 则把同一状态解释成盒状地形和水面高度场，支持鼠标 orbit 观察切面。
+
+质量边界：分辨率固定、流量模型简化，不含侵蚀、蒸发或复杂边界；地形会按 demo 时间转场。手册中应配四通道 outflow 箭头图和 A/B/C/D 数据流图。

@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：log-polar domain、螺旋重复、花瓣 SDF、smooth union、材质标记、空间变换造型。
 - 可在手册中画出局部花瓣如何被映射到对数极坐标螺旋。
 - 应提示高步数和 repetition discontinuity，避免作为稳健生产植物系统引用。
+
+## 质量审计记录
+
+审计结论：这篇应归入 log-polar domain repetition / spiral plant-like SDF composition / coordinate-transform modeling。它是坐标域造型案例，不是 L-system、粒子生长或真实植物模拟。
+
+教学手册中建议把主线压到 `df`：空间点多次换轴旋转后转入 `vec3(log(r), atan(p.x,p.y), p.z/r)`，普通重复域因此变成向中心卷入的螺旋路径。局部花瓣仍由 `petalDcp/petal/flower` 这类简单 SDF 生成，`repRot` 负责角向重复，`opSmoothUnion` 与 `min` 负责茎和花瓣合成，全局材质标记 `m` 决定红蓝着色。
+
+质量边界：源码未见明确许可证。作者说明存在 domain repetition discontinuity，且 raymarch 上限 500 步，说明它依赖手调数学域和视角隐藏瑕疵。知识库应强调“坐标变换决定复杂度”，避免把它归到植物生态、过程生长或可交互建模系统。

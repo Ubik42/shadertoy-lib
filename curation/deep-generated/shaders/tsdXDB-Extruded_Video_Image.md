@@ -49,3 +49,11 @@ deep_status: reviewed_code_local_preview_issue
 - 源码确认：`getTex()` 从 video 采样并做画面适配，`hm()` 转灰度高度；`blocks()` 以 1/16 网格生成 box extrusion，`SUBDIVIDE` 分支检查四角高度差并拆成四个小块；`map()` 合并地面和柱体，`trace()` 64 步 raymarch；表面再用 soft shadow、AO、sparkles 和灰度/原色模式着色。
 - 当前预览判断：黑屏优先检查 video frame；如果 frame 有效但仍黑，下一步看相机和 `fract(p/2.-.5)` 的采样范围是否在本地视频纹理尺寸下取到黑边。
 - 后续动作：视频输入稳定后补一张有效输出图；知识库可拆“video brightness extrusion”“adaptive block subdivision”“single-pass raymarched image relief”。
+
+## 质量审计记录
+
+审计结论：这是一个视频亮度挤出成 3D 浮雕的单 pass raymarch 案例，源码没有明确统一许可证。当前本地黑屏主要是 video input/帧上传问题，不代表算法失效。
+
+教学拆解应按数据转换讲：`getTex` 获取视频帧并适配画幅，`hm` 把颜色转灰度高度，`blocks` 把 1/16 网格的像素亮度量化成 box extrusion；`SUBDIVIDE` 根据四角高度差自适应拆成小块，提高图像边缘细节。`map/trace` 再把这些柱体作为 SDF 浮雕渲染，并用视频原色或灰度回填材质。
+
+质量边界：暗色重要内容会被压低，复杂视频性能压力高；预览必须先确认 video frame 非黑。手册中应把它归入 texture/media-driven geometry，而不是普通高度场地形。

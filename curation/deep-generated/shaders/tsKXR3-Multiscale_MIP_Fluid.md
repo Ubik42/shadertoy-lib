@@ -9,7 +9,7 @@ local_folder: assets/love-top-1000/000698-tsKXR3-Multiscale_MIP_Fluid
 thumbnail: assets/love-top-1000/000698-tsKXR3-Multiscale_MIP_Fluid/thumbnail.jpg
 render_sample: artifacts/render-samples/tsKXR3-Multiscale_MIP_Fluid.png
 draft_source: manual_code_visual_review
-deep_status: reviewed_visual_and_code_multiscale_mip_fluid
+deep_status: reviewed_visual_and_code_multiscale_mip_fluid_quality_audited
 ```
 
 ## 视觉判断
@@ -96,3 +96,11 @@ Buffer B 不直接更新速度，而是分析速度场。turbulence 向量来自
 - 资源判断：无外部模型、贴图或音频；核心依赖是多 buffer feedback 和 mipmap。
 - 当前预览问题：需要正确生成 buffer mipmap、运行多帧 pump，并保持通道过滤/尺寸一致。
 - 教学定位：放入“多尺度流体 / mipmap 尺度空间 / vorticity confinement / 近似压力投影 / 液体材质化”章节。
+
+## 质量审计记录
+
+这篇应作为“系统/流体模拟”的高级样本，而不是液体材质或普通 feedback shader。当前本地灰屏不是内容不可用，而是预览链路没有正确满足多 buffer、mipmap、`textureLod`、多帧 pump 和通道过滤顺序；分类和教学应以源码结构与作者注释为准。
+
+学习价值在于把 mipmap 当作尺度空间：Buffer B 跨 `TURBULENCE_SCALES` 估计 turbulence/curl，Buffer C 跨 `VORTICITY_SCALES` 做 vorticity confinement，Buffer D 跨 `POISSON_SCALES` 做近似 pressure/Poisson，Buffer A 再用 `ADVECTION_STEPS` 和 pump/mouse 更新速度场。Image 只是把 pressure/height 与 velocity 渲染成凝胶液面。
+
+授权要拆开标注：主 shader 注释为 CC BY-NC-SA，Common 中包含 MIT 工具片段和引用来源。手册中应明确它是实验性视觉流体，不是严格 Navier-Stokes 求解器；它适合讲多尺度近似、涡量补偿、压力梯度和材质化解释，不适合当入门流体第一课。

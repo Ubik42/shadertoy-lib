@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：maze lattice、cell hash、axis-aligned tube、edge detection、hex Truchet、procedural bump、cheap reflection。
 - 手册中建议拆成“拓扑生成”和“表面包装”两张图。
 - 可对比纯 SDF 结构条目，说明同样的几何复杂度如何被材质层次放大。
+
+## 质量审计记录
+
+审计结论：这是一个“廉价拓扑 + 昂贵表面包装”的优秀 SDF 案例。底层 maze lattice 来自 Fizzer 的隐式迷宫结构思路，源码中明确给出文章与相关 Truchet 参考，但没有统一 license 声明。
+
+教学拆解应分两张图：第一张讲 `map` 如何从 cube cell、最近 face、octahedral id 和 hash 得到随机轴向方管；第二张讲 `normal` 中的二阶差异边缘检测、`texFaces` 的主法线投影、`hexTruchet` 贴面、`bumpMap/bumpMap2` 和低成本反射。这样才能说明“视觉复杂度主要来自表面层，而不只是 SDF 方管”。
+
+质量边界：边缘检测、AO、bump 和反射都需要额外采样，性能成本不低；反射是短步近似。手册中应保留 Fizzer/FabriceNeyret2/mattz 等 provenance，避免把它写成单一作者从零生成的结构。

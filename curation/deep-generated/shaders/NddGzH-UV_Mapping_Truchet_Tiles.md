@@ -70,3 +70,11 @@ UV Mapping Truchet Tiles 是“在 SDF 曲面上建立稳定局部 UV”的核�
 - Generated card: `curation/generated/shaders/NddGzH-UV_Mapping_Truchet_Tiles.md`
 - Local folder: `assets/love-top-1000/000128-NddGzH-UV_Mapping_Truchet_Tiles`
 - Thumbnail: `assets/love-top-1000/000128-NddGzH-UV_Mapping_Truchet_Tiles/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 的 SDF 曲面局部 UV 参数化案例，应放在 geometry.sdf-primitives-composition / procedural UV on curved SDF surfaces 节点。它的重点不是 Truchet 几何本身，而是 raymarch 命中后如何从局部 arc frame 推出稳定贴图坐标。
+
+教学拆解应按 `map -> hit metadata -> local UV -> pattern` 展开：`drep()` 和两个 torus SDF 生成重复 Truchet 管段，`map()` 在返回距离时保存局部命中点、tile id、方向和 checker 状态；`render()` 命中后判断最近 arc center，用 `atan(g3.y,g3.x)` 得到管截面角，用 `atan(hp.z,length(g3.yx)-hlf)` 得到沿弧线方向角，两者组成 `uv` 后再生成小圆、齿轮、棋盘和 hue pattern。这个链路说明曲面图案需要属于局部表面，而不是简单世界坐标噪声。
+
+质量边界：源码用全局变量传命中状态，工程上可读性一般；`^^` 布尔异或也要检查本地编译兼容。手册中应配最近 arc、截面角和弧线角的图示。

@@ -52,3 +52,11 @@ Reclaim the streets 是 demoscene live coding 语境下的“压缩 SDF 城市/�
 - 教学书中和 Descent 3D 对照：一个是网格 DDA 城市，一个是 live-coded SDF 城市 morph。
 - 可补 live coding 读法：先找距离场角色，再理解压缩变量。
 - 前端标签建议补 livecoding-sdf、urban-organic-morph、orthographic-demoscene、revision-2021。
+
+## 质量审计记录
+
+审计结论：这篇应归入 live-coded demoscene SDF / orthographic urban-organic morph。它不是工程化城市生成器，而是 Revision 2021 Shader Showdown 半决赛 25 分钟现场编码作品，代码压缩和视觉叙事同等重要。
+
+教学手册中建议讲“压缩 SDF 的读法”：`bo` 是 box primitive，`fb` 在一个局部模块里同时承担建筑、路灯、灯泡 glow、黑色有机结构；`mp` 用 `p.z=mod(p.z-tt,10.)-5.` 做行进重复，用 5 次 `abs` 折叠、旋转和缩放把局部模块递归铺开；`b=clamp(cos(op.z*.1+tt*.4),...)` 让城市/有机形态切换。正交相机 `ro=vec3(uv*8.,-8.)` 让画面像舞台构图。
+
+质量边界：源码未见明确许可证。学习书应把它和 DDA/体素城市分开，重点讲 live coding 约束下如何用少量函数制造复杂叙事，而不是要求变量命名或结构可维护。

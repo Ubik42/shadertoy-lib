@@ -65,3 +65,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/4sfGRn-Radial_Blur.md`
 - Local folder: `assets/love-top-1000/000144-4sfGRn-Radial_Blur`
 - Thumbnail: `assets/love-top-1000/000144-4sfGRn-Radial_Blur/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是受限源码的屏幕空间径向模糊机制示例，只适合学习中心方向多采样的思想。它应放在 postprocess/radial blur 章节，并明确需要用自有实现和自有纹理重写。
+
+教学拆解应按两步讲：`deform(p)` 先用时间正弦和半径项扭曲输入纹理坐标，产生流动纹理；`mainImage` 再沿 `center - p` 方向做 64 次采样，权重逐步 `w *= .99` 衰减，得到向中心汇聚/向外发散的 streak。这个采样方向区别于局部卷积 blur。
+
+质量边界：依赖输入纹理、固定中心、无深度/速度 buffer、无 HDR/边界保护，且源码注释有使用限制。手册中应只保留“径向采样方向 + 权重衰减 + 预变形”的机制。

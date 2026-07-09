@@ -66,3 +66,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/4s23DG-2D_Vector_Field_Flow.md`
 - Local folder: `assets/love-top-1000/000141-4s23DG-2D_Vector_Field_Flow`
 - Thumbnail: `assets/love-top-1000/000141-4s23DG-2D_Vector_Field_Flow/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是二维向量场/速度场的调试可视化工具案例，适合放在 foundation.reading-debugging / buffer 可视化节点。它的教学目标不是做最终美术效果，而是让学习者读懂 flow map、velocity buffer、光流或流体速度场。
+
+教学拆解应强调两种尺度：背景逐像素把 `field(pos)` 映射成方向/强度颜色，箭头层则按固定 tile 中心采样一次向量，用隐式线段和箭头头部距离生成抗锯齿黑色箭头。`arrowTileCenterCoord` 负责稳定采样位置，长度 clamp 保证低速区域可见、高速区域不穿出格子。把 `field()` 换成真实纹理采样后，它就能成为调试工具。
+
+质量边界：默认场是程序 cos 示例，输入纹理没有参与默认输出；tile size、颜色编码、向量尺度和数据源都应参数化。手册中应把它作为“怎样检查一个向量 buffer”的基础章节，而不是独立视觉风格。

@@ -50,3 +50,13 @@ deep_status: reviewed_visual_and_code
 - 标签建议：Apollonian packing、Descartes configuration、circle inversion、钟表、齿轮、2D SDF 绘制。
 - 手册中应画出 bend、外圆负曲率、替换最远圆的迭代思路。
 - 可作为数学图案如何转成语义插画的案例。
+
+## 质量审计记录
+
+审计结论：这条应归入“数学结构到语义图案”的 2D SDF 案例。它不是简单圆形装饰，而是用 Descartes configuration 局部求 Apollonian packing，再把半径层级映射成钟表、齿轮和螺丝。
+
+教学拆解应先讲 bend。`apollonian` 使用四个相切圆的配置，外圆带负曲率，内圆由对称 Steiner chain 初始化；每次迭代找离当前像素最远的圆，把它替换为 Descartes 新解。它不需要生成全局圆列表，而是对每个像素求“我属于哪个圆”，这对 fragment shader 很重要。
+
+绘制层应作为第二个重点。`uvApo.xy` 是点在所属圆内的局部坐标，`uvApo.z` 是半径；大圆用 `stroke/fill/sdfRect/sdfCircle` 画钟盘、刻度和指针，中圆用角度 modulo 画齿轮，小圆画螺丝。鼠标触发的 `inversion` 则演示 circle inversion 如何改变 packing 映射。
+
+质量边界：源码标注 CC BY 4.0，可在署名条件下引用和改写。算法里对负 bend 圆的距离排序有经验性缩放，作者源码也标了疑问；教学时要说明这是面向视觉稳定的实现，不是严谨数学库。手册中可把它和普通 `mod` tiling 区分开。

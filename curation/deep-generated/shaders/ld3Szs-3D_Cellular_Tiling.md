@@ -91,3 +91,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/ld3Szs-3D_Cellular_Tiling.md`
 - Local folder: `assets/love-top-1000/000146-ld3Szs-3D_Cellular_Tiling`
 - Thumbnail: `assets/love-top-1000/000146-ld3Szs-3D_Cellular_Tiling/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是低成本 3D cellular/Voronoi-like 表面与有机通道材质案例，源码没有明确统一许可证且依赖外部纹理。它应作为“看起来像 Voronoi，但不做标准最近点搜索”的工程近似样本。
+
+教学拆解应以 `cellTile/cellTile2` 为核心：单位 tile 中少量球形 blob 通过 min/darken 组合出可重复 cellular layer，几何 `map` 使用轻量版本，`doBumpMap` 使用更密版本补近景细节。场景骨架再由 `path` 弯曲、空间扭转、上下双平面和 cellular layer 组成，材质由 thickness/SSS、mist、tri-planar texture、Fresnel 和 AO 支撑。
+
+质量边界：不是精确 3D Voronoi，重复 tile 大尺度飞行会穿帮；纹理和后处理对观感影响大。手册中应把它作为有机洞穴、菌丝、矿物表面的低成本替代方案。

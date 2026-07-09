@@ -52,3 +52,11 @@ Exit the Matrix 是“KIFS 折叠空间 + 步进过程 glow 积累”的短而�
 - 教学书中和 Full Spectrum Cyber、Digital Brain 组成“数字空间/赛博通道”组。
 - 可补“surface hit shading vs marching accumulation glow”的对照。
 - 前端标签建议增加 KIFS-space、march-accumulation、matrix-glow。
+
+## 质量审计记录
+
+审计结论：这篇应归入 KIFS 数字空间/步进累积发光，而不是透明材质渲染。截图中的绿色代码流、透明建筑感和橙色中心盒，主要来自 raymarch 过程中持续累积的平面 fractal 投影，而不是最终表面一次着色。
+
+教学重点是“marching 过程本身也能产出图像”。`de` 提供中央盒与折叠背景结构，`march` 每一步都把 `xy/xz/yz` 三个平面的 fractal 信号累加到颜色里；`boxhit` 决定能量进入绿色背景还是橙色主体。这样即使几何只是粗略距离场，也能得到丰富的体积层次。
+
+复用时适合做数字空间、通道背景、数据流或音乐可视化，不适合作为玻璃/半透明材质模板。若需要真实透明体，应另做折射、吸收、厚度或排序；这篇的价值是风格化体积能量的组织方式。

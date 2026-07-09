@@ -7,7 +7,7 @@ author: morimea
 source_url: https://www.shadertoy.com/view/NslGRN
 local_folder: assets/love-top-1000/000929-NslGRN-Cube_lines
 render_sample: artifacts/render-samples/NslGRN-Cube_lines.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cube_lines_transparency_quality
 ```
 
 ## 视觉判断
@@ -51,3 +51,13 @@ deep_status: reviewed_visual_and_code
 颜色并不是贴图。`getColor()` 对位置做反演 `0.5*p/dot(p,p)` 后用多组不同频率的余弦生成红蓝白线条；`fcos()` 用 `fwidth()` 做导数过滤，防止高频线条在旋转时闪烁。如果导数失效，源码还手写了小范围多点平均的 fallback。`calcColor()` 再根据交点距离、局部光照和 alpha 组织每层颜色，`insides()` 对三层相交结果排序后混合，专门处理 self-intersection 透明边缘。
 
 这篇的教学亮点是“透明几何不是只调 alpha”。它同时处理了盒体入射/出射、曲面面片求交、自交层、距离排序、导数抗锯齿、背景/阴影 alpha 和壁纸场景宏开关。学习时可以把它作为“为什么半透明程序几何需要显式排序和过滤”的案例；如果只是学习视差贴图或普通材质贴图，这篇反而过重。
+
+## 质量审计记录
+
+本条是解析几何和半透明层排序的优秀案例。视觉上是流线立方体，但学习重点不是 flow field，也不是纹理贴图；它真正演示的是如何在一个透明盒体内部求曲面面片交点、处理自交、排序层并过滤高频程序线条。
+
+教学书中应放在“相机射线与解析几何求交”或“透明材质工程问题”附近。`box()` 给出盒体入射/出射，`iBilinearPatch()` 解二次方程求内部曲面，`insides()` 对三组面片结果按距离排序，`calcColor/getColor` 再生成可过滤的红蓝白线条。这个流程比普通 raymarch 更接近可控几何渲染。
+
+它特别适合回答“这是不是视差 shader”：不是。空间感来自真实的 ray-box、ray-patch 相交和前后透明层混合；视差贴图通常是在单个表面上改 UV 或高度偏移，不会有这种显式多层交点和自交排序。
+
+源码许可为 CC BY-NC-SA 3.0，且宏开关很多。复用时应先保留最小路径：盒体求交、一个 bilinear patch、`fcos/fwidth` 过滤，再逐步恢复壁纸 alpha、阴影和多层排序。

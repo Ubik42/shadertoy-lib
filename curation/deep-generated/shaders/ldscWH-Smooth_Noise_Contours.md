@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：fwidth、smooth fract、smooth floor、contour AA、程序等高线、Shane noise。
 - 手册中可补一个 `fract` 跳变与 `sFract` 平滑边界的曲线图。
 - 应与 raymarch cone AA 区分：本条过滤的是 2D/函数域 discontinuity。
+
+## 质量审计记录
+
+审计结论：这篇应归入 fwidth-based contour anti-aliasing / smooth fract-floor quantization / procedural 2D bands。它是函数域 discontinuity 的屏幕空间过滤案例，不是真实地形等高线系统。
+
+教学手册中建议把 `sFract` 当主角：普通 `fract` 在 0/1 边界跳变，`sFract(x,sm)` 用 `fwidth(x)` 估计当前像素 footprint，并在边界附近把 fractional value 压成平滑过渡；`sFloor=x-sFract` 因此得到平滑量化层级。`func` 先生成 tetra/simplex-like noise，再量化到有限 palette band；`mainImage` 取四个邻域采样提取暗边和蓝色高光，让抽象等高线有纸板切片感。
+
+质量边界：源码未见整体明确许可证，代码注释中包含 Hoskins hash 的 Creative Commons Attribution-ShareAlike 4.0 说明和多个参考来源。`sFract` 作者也提示未经充分测试；它依赖 GPU 导数和屏幕尺度，极端缩放、动态分支或非标准渲染路径下可能不稳定。

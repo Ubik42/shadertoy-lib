@@ -46,3 +46,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：缺失的是 musicstream 音轨/频谱；视觉主体是纯程序星系背景。由于来源是 Pegasus 4k Intro，复用前要继续确认授权边界。
 - 当前预览问题：静态截图能代表银河构图，但不能还原音频同步、intro 时间线或原 4k demo 的完整段落感。
 - 知识库用途：适合作为“demoscene procedural galaxy”“fbm 多层星系盘”“高次幂星点生成”“musicstream 缺失但视觉主体可分析”的案例。
+
+## 质量审计记录
+
+审计结论：这篇应归入 demoscene procedural galaxy / layered nebula，而不是物理星系模拟。截图中的盘面、核心、星点和背景星云由多层 fbm、噪声高次幂、半透明盘层累积和后期暗角合成，视觉目标是 4k intro 风格的宇宙背景。
+
+教学手册中建议按“星点、背景雾、盘面尘埃、核心辉光”分层讲：`pow(fbmslow(...),7/8)` 生成稀疏锐利星点，多个 `cpos` 偏移生成蓝紫红背景雾，盘面 loop 根据半径、角度旋转和 alpha saturation 累积螺旋云层，中心 `sundot` 与 `glow` 决定黄白核心。它很适合说明同一套 fbm 如何通过阈值、幂次和空间约束变成不同天体层。
+
+质量边界：元信息明确来自 Pegasus 4k Intro，并带 `musicstream` 输入；当前本地预览能覆盖主要视觉，但不能验证音频同步和原 intro 时间线。复用前要追溯 intro/code 授权，教学书中应标为来源敏感的分析案例。

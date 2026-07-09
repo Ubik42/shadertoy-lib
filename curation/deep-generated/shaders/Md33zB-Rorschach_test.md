@@ -64,3 +64,11 @@ Rorschach test 是一个镜像阈值噪声生成墨迹图案的 shader。它用 
 - 与 kaleidoscope、bilateral symmetry、polar symmetry 图案放在同一小节。
 - 补一个分阶段示意：raw fBM、mirror fBM、threshold mask、paper/ink composite。
 - 保留 simplex noise attribution，避免把噪声函数当作无来源公共模板。
+
+## 质量审计记录
+
+审计结论：这是用镜像、中心偏置和阈值把 fBM 约束成 Rorschach 墨迹的 2D 图案案例，源码没有明确整体许可证。它应放在“噪声如何获得主题语义”的章节，而不是普通噪声展示。
+
+教学拆解应按阶段画出来：raw fBM 只是灰度场；x 坐标折叠让左右采同一噪声形成镜像；`sqrt(uv.x)` 与垂直中心距离把墨迹压向中轴；`smoothstep` 阈值生成 ink mask；第二层 shade、纸色和暗角完成媒介感。
+
+质量边界：没有真实墨水扩散或纸纤维模拟，轮廓不可控；simplex noise 来源需保留 attribution。手册中应把它与双边对称、极坐标对称、万花筒图案并列。

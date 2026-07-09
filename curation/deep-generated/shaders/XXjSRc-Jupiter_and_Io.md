@@ -52,3 +52,11 @@ Buffer B 是 sharpen pass，用中心减四邻域的方式增强纹理细节。I
 - 与真实 planet atmosphere、ray-sphere 大气散射条目做层级区分。
 - 可抽取“上一帧纹理 advect 行星云带”的技术页。
 - 检查外部 Io/star/nebula 纹理在本地 viewer 的媒体状态。
+
+## 质量审计记录
+
+审计结论：这篇应归入 billboard planet rendering / feedback-advected Jupiter texture / screen-disc sphere reconstruction。它不是完整 3D 行星大气模拟，而是远景行星镜头里非常实用的“动态纹理 + 圆盘法线”方案。
+
+教学手册中建议按 pass 拆：Common 内嵌两张 16x16 Jupiter 调色表，并提供 smoothstep filtering、simplex noise 和 `QuakeLavaUV`；Buffer A 用 `sourceNoise` 在两张调色表之间混合，再用两组噪声导数构造 turbulence velocity，与纬向漂移合成 `combinedVelocity`，从上一帧 `previousUV + combinedVelocity` 回采样并少量混回 source color，让云带持续 advect；Buffer B 用中心减四邻域 sharpen 提升云纹细节。Image pass 用 `generateSphereSurfaceWithMask` 从屏幕圆盘恢复球面位置和 mask，再用 `generateSphericalUV` 采 Jupiter/Io 纹理，并用 `atmosphere` 的 Fresnel/halo 做边缘辉光，星空和 nebula 由外部纹理补背景。
+
+质量边界：源码未见明确许可证，且依赖 Io、星空、星云/噪声等纹理资源。它适合远景 billboard 行星与文章插图，不适合近距离绕飞、真实大气散射或体积云层模拟；学习书中应把它和 `Sunrise on saturn` 的解析环带构图、真实 ray-sphere atmosphere 分层区分。

@@ -118,3 +118,11 @@ ite += exp(fract(globaltime * 0.25 * 6.0) * -40.0) * 2.0;
 `id = floor(pol.y * 2.0 * scl)` 是关键。每个半径 ring 有独立 hash 参数，所以角速度、重复数、厚度都能不同；这比全局统一旋转更有生命力。很多雷达、唱片、虫洞、UI 环形扫描都可以复用这个 ring-id 思路。
 
 `blur` 不是后处理历史帧，而是单帧内对同一个图案用 20 个抖动时间相位重复求值。这个做法很适合 Shadertoy：没有 history buffer 也能得到 temporal smear，但成本线性增加。手册里可以把它和真正 feedback motion blur 区分开。
+
+## 质量审计记录
+
+审计结论：这是极坐标 ring-id 图案和单帧时间采样 motion blur 的案例，应放在 material.postprocess-color / polar procedural motion blur 节点。它不是写实眼睛，而是用放射环格、暗中心、RGB 色散和 temporal smear 让观众读成“眼/隧道”。
+
+教学拆解应按四个信号讲：`tri()` 生成周期三角波条纹；`pol=(atan,length)` 把屏幕变成角度/半径空间；`id=floor(radius*scl)` 为每个 ring 分配独立 hash 参数，控制旋转速度、角向重复数和厚度；`max(angular, radial)` 组合角向和径向距离，形成矩形窗格。`blur()` 不是读历史帧，而是在当前帧内对不同时间相位重复求值 20 次，再配合 RGB 位置错采和闪白脉冲完成复古动感。
+
+质量边界：20 次重评估成本线性增加，图案也不具备生物虹膜语义。手册中应把它归入极坐标动态图案和 temporal supersampling，而不是角色/眼球材质。

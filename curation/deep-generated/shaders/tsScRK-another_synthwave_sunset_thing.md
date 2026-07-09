@@ -52,3 +52,10 @@ another synthwave sunset thing 是“程序化 synthwave 地形构图”的完�
 - 教学书中和其他 synthwave/网格地面条目合并，讲风格化构图的固定组件。
 - 可补“真实 mesh wireframe 与噪声边缘 wireframe”的区别。
 - 前端标签建议补 pseudo-tessellation-noise、synthwave-terrain、optional-audio-visualizer。
+## 质量审计记录
+
+审计结论：这篇应归入 stylized procedural terrain / pseudo-tessellation noise / optional audio visualizer。它的关键不是普通夕阳，而是用函数空间里的三角噪声边界模拟 wireframe 山体，再用网格地面、条纹太阳和紫粉调色固定 synthwave 语义。
+
+教学手册中建议把 `trinoise` 和 `edgeMin` 作为主线讲：三角格坐标把高度噪声和边缘距离一起返回，`map` 把它变成地形高度场，`intersect` 用高度场 march 找交点；天空由 `gsky/starnoise/addsun` 负责，条纹太阳来自圆盘方向上的周期遮罩。源码保留音频纹理入口，但 `disable_sound_texture_sampling` 默认开启，所以当前本地样张是非音频驱动版本。
+
+质量边界：源码未见明确许可证。分类时可以标“可接音频 visualizer”，但前端能力和教学书中应把默认路径写成程序化 synthwave 场景，避免误导为已启用实时音乐分析。

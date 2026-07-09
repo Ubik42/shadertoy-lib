@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：fractal inversion、4D fold、layer compositing、pseudo flight、abstract texture、non-raymarch depth。
 - 手册中建议和 Mandelbox/体积分形 raymarch 区分，强调本条是层叠切片。
 - 可补充参数实验：`NUM_LAYERS` 提高会更密，但成本和糊感也会增加。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 授权的抽象分形层叠案例。它用 4D inversion/fold 函数生成颜色信号，再用多层缩放切片制造伪飞行，代码短但非常适合讲“非 raymarch 的空间感”。
+
+教学拆解应把 `tex(vec3 p)` 和主函数分开：前者执行 `abs(o/dot(o,o)-dec)` 的 4D 折叠迭代，后者用 `NUM_LAYERS`、`fract(i+t)`、scale 和 fade 把多个 z 切片叠成前进感。`ITER` 决定纹理复杂度，`NUM_LAYERS` 决定空间密度和成本。
+
+质量边界：没有真实遮挡、命中表面或体积积分，画面深度来自层级合成。它应与 Mandelbox、体积分形 raymarch 和云雾案例分开，作为抽象纹理/伪空间案例讲解。

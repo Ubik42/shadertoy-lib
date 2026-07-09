@@ -98,3 +98,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/dtl3Dr-3D_Audio_Visualizer.md`
 - Local folder: `assets/love-top-1000/000125-dtl3Dr-3D_Audio_Visualizer`
 - Thumbnail: `assets/love-top-1000/000125-dtl3Dr-3D_Audio_Visualizer/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是真正依赖 musicstream FFT 的 3D 音频可视化案例，应放在 systems.audio-interaction / fft-driven 3d light grid 节点。机器初稿中的泛泛火焰/后处理分类应被覆盖；核心是音频频谱如何映射到重复 3D box grid 的亮度、颜色和深度分布。
+
+教学拆解应围绕音频特征链：`getLevel(x)` 从 FFT texture 读取频谱 bin，`logisticAmp()` 压缩音量避免爆亮，`getPitch(freq,octave)` 聚合音高/八度响应，`getVol()` 计算整体音量。渲染侧用 `sdBox` 和重复空间形成 3D 盒阵列，每个格子的频率与深度、hash id 关联，形成远处低频、近处高频或分层灯光响应。`hasSound` 通过 `iChannelTime[0]` 判断音频是否可用。
+
+质量边界：没有 musicstream 或 FFT 纹理时核心效果会退化，只能看到基础结构。手册中应把它作为本地音频支持回归样本，并明确音频特征到空间布局的映射。

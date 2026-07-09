@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：CC0、emissive volume、noise zero-crossing、奇异密度函数、固定步进、抽象拓扑线。
 - 可与真实体积云对比：本条只做发光累积，不做透明度和散射。
 - 手册中应提醒 `1/abs(field)` 需要防止除零、过曝和闪烁。
+
+## 质量审计记录
+
+审计结论：这篇应归入 CC0 emissive density-field visualization / noise zero-crossing amplification / abstract volume linework。它是抽象发光体积积分，不是几何线框或物理体积散射。
+
+教学手册中建议直接拆 `Density`：两次低频 3D value noise 先减去 0.5，使零交叉附近成为视觉结构；`0.1/abs(final*final*other)` 把接近零的区域放大成尖锐高亮脊线，最后乘 `0.0001` 让总密度可控。`mainImage` 只做 37 步固定射线累积，并用 `ZERO_TRICK` 防止编译器展开循环。最终颜色是蓝色 emissive 累积，没有表面命中、法线、阴影、吸收或相函数。
+
+质量边界：源码为 CC0，适合标成可复用学习片段候选。风险是奇异函数会产生除零、过曝、闪烁和采样步长敏感；复用时需要加 epsilon、clamp、曝光控制或 temporal 稳定策略。

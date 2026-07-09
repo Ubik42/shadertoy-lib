@@ -50,3 +50,13 @@ deep_status: reviewed_visual_and_code
 - 标签建议：大气散射、天气合集、云密度、Seascape 海面、aurora、rainbow、模块耦合。
 - 手册中应画出 `densities -> scatter` 与 `sea tracing -> sea color` 两条主链路。
 - 前端可标注“当前截图只代表默认海面日出组合，源码含多个关闭模块”。
+
+## 质量审计记录
+
+审计结论：这条应归入“环境系统集成案例”，同时标成高来源复杂度条目。源码开头明确说大部分代码不是作者原创，并且会尽量链接原始 shader；因此它的教学价值在模块拼装和参数耦合观察，不在可直接复用。
+
+教学拆解应只抓两条主链路。天空链路是 `densities -> scatter`：Rayleigh、Mie、云、雨雾、高云等密度合入大气高度函数，`scatter` 用少量视线步和朝光源步近似天空、太阳、月亮、云和 aurora 的散射贡献。海面链路是 `seaMap/seaMapHigh -> seaheightMapTracing -> seaGetNormal -> getSeaColor`，来源明显接近 Seascape 风格 height-field sea。
+
+天气模块要作为附录索引。源码含 meteor、fireworks、aurora、rainbow、rain、snow、lens flare、moon 等函数，但默认很多宏/常量关闭或接近 0；当前截图只代表默认海面日出组合。前端和学习书都应避免用单张图概括全部功能。
+
+质量边界：没有明确统一许可证，来源混合且注释中有未完全找回原始出处的说明。源码还引用 `iChannel2` 的 back texture 路径，而 metadata 只列出 channel 0/1 纹理，相关背景模块可能在本地退化为黑/空输入。知识库应保留为“复杂整合如何失控与如何拆主链路”的反面兼正面案例。

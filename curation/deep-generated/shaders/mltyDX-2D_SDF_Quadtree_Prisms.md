@@ -78,6 +78,13 @@ Pass 结构如下：
 
 建议先把 shading 全部换成 cell ID 彩色，确认细分结构；再显示 `gCD`，观察边界附近步长为何变小。练习时可以把 quadtree 层数减少到一级，比较闪烁、边缘线和棱柱密度如何变化。
 
+## 质量审计记录
+
+- 分类确认：应放在几何/体素网格/结构化空间划分章节。它不是通用 quadtree 数据结构，而是把有限 quadtree 细分嵌进 SDF raymarch 的教学案例。
+- 技术可信度：已有分析准确抓住 `hm` 高度、`getGrid` 有限细分、`opExtrusion` 棱柱、`gCD` cell 边界距离和 `min(d*.9,gCD)` 防漏步。全局状态依赖需要在手册里讲清。
+- 学习价值：适合讲 SDF 与离散网格边界如何协作。读者能学到仅有距离值不够时，可以把边界/语义信息同步带入 marching 与 shading。
+- 对照关系：可与 voxel DDA、普通 box field、程序建筑挤出案例对照；本例代表“准遍历”而非真正体素遍历。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/mltyDX-2D_SDF_Quadtree_Prisms.md`

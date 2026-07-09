@@ -94,3 +94,11 @@ Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 
 - Generated card: `curation/generated/shaders/4tjSDt-Warp_Speed_2.md`
 - Local folder: `assets/love-top-1000/000140-4tjSDt-Warp_Speed_2`
 - Thumbnail: `assets/love-top-1000/000140-4tjSDt-Warp_Speed_2/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是超短代码 warp/starfield 折叠体积案例，源码没有明确统一许可证。它应放在 natural.space-planet-nebula / compact folding starfield 节点，而不是音频响应或真实星点模拟。
+
+教学拆解应突出双循环结构：外层约 100 步沿视线和时间推进深度采样点，`fract(p.z)` 让空间循环；内层约 10 次执行 `p = abs(p * 2.04) / dot(p,p) - .9`，用混沌 folding 生成星云/隧道密度；每个深度样本再用 `pow(dot(p,p), .7)` 累积亮度并按深度调色，最后 `tanh` 压缩高亮。metadata 中的 musicstream 没有被源码采样，画面完全由时间和 folding 驱动。
+
+质量边界：它不是 SDF、没有真实星体列表，也不含原生音频可视化；如果要做音乐版，需要另行把 FFT 或音量接到时间/增益/颜色。手册中应把它作为“外层深度采样 + 内层折叠密度”的 compact shader 模板。

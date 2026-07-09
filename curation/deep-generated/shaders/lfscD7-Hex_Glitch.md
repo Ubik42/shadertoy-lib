@@ -7,7 +7,7 @@ author: igneus
 source_url: https://www.shadertoy.com/view/lfscD7
 local_folder: assets/love-top-1000/000573-lfscD7-Hex_Glitch
 render_sample: artifacts/render-samples/lfscD7-Hex_Glitch.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_hex_glitch_bloom_pipeline_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,11 @@ Buffer A 的 `Render()` 是核心。它先把屏幕坐标转到 view 空间，�
 `Interfere()` 负责把它变成“视频故障”。它会修改采样坐标、返回是否出现强位移，并改变 tint；后面还有 per-block hash、jpegDamage、颜色量化、AA/dither 等处理。真正像故障的地方来自多种小错误叠加：水平/垂直位移、色彩 tint、随机块状抖动、局部量化和动态 motion blur，而不是单一噪声。
 
 后期链路也值得单独讲。Buffer B 对 Buffer A 做 `SeparableBlurDown()`，Image 再用 `SeparableBlurUp()` 把 bloom 扩回全分辨率，并叠回主画面加 vignette。这个 shader 很适合教学“抽象效果也需要工程化 pass 分层”：如果只保留 hex tiling，画面会像图案；如果只保留干扰，会像坏信号；两者加 bloom 才形成发光故障体。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“屏幕空间坐标变形 / glitch 后期管线”。本地样张显示半透明六边形主体、RGB 边缘偏移和灰色背景；源码结构是 Common + Buffer A + Buffer B + Image，说明它不是单 pass 贴图偏移，而是完整的效果管线。
+
+主要学习价值在分层工程组织：Common 提供 hex tiling、随机、颜色空间和 blur 工具；Buffer A 用 `Cartesian2DToHexagonalTiling()`、phase/morph、ripple、interference 生成主体；Buffer B 和 Image 完成 separable bloom、合成和 vignette。它适合放在高级 2D 后期章节，作为“抽象几何主体 + 视频故障 + bloom”的案例。
+
+本地源码未见明确开源许可文本；知识库中按学习分析归档，不把它标为可直接复用代码。复用时更适合抽取概念层次：hex 坐标变换、干扰分层、buffer bloom 管线，而不是整体搬运。

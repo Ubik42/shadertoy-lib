@@ -54,3 +54,11 @@ Common pass 提供了一套 2D SDF 插画工具箱，包括圆、盒、线段、
 - 可补一页“Common 工具箱 -> 角色图层”的流程图。
 - 前端源码重点跳转 `sd_bezier_rep()`、`make_mouth()`、`make_hair_front()`、`LayerStrokedMask`。
 - 标注 fan art 与 CC BY-NC-SA，知识学习和公开复用要分开处理。
+
+## 质量审计记录
+
+审计结论：这篇应归入 2D SDF 矢量插画/角色肖像高级案例。它的重点不是音乐可视化，也不是贴图复刻，而是用 Common 工具箱把嘴、牙齿、头发、皮肤、血滴、背景按图层组织成程序化动漫插画。
+
+教学手册中应重点讲三件事：`sd_bezier_rep()` 返回曲线距离、曲线局部坐标和参数 `t`，让牙齿能沿唇线重复；`LayerStroked`、`LayerStrokedMask` 把同一个距离场拆成填充和黑色描边；`Params.shift`、`fwidth` 和 fbm 噪声给硬边插画加入轻微抖动和手绘边缘。这个案例适合放在基础 2D SDF 图形之后，作为“shader 可以像矢量插画软件一样画角色”的样本。
+
+质量边界：源码 CC BY-NC-SA 3.0，角色属于 fan art，公开复用还涉及 IP 风险。metadata 声明了 SoundCloud `musicstream`，但当前源码搜索没有看到对 `iChannel0` 的实际采样；前端应把它标成声明资源/运行能力信息，教学主体仍按 2D SDF 插画处理。

@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/4l23Rh-Elevated_coast.md`
 - Local folder: `assets/love-top-1000/000140-4l23Rh-Elevated_coast`
 - Thumbnail: `assets/love-top-1000/000140-4l23Rh-Elevated_coast/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是地形高度场与海面高度场同场 march 的 compact 海岸样本，源码标注 CC BY-NC-SA 3.0。它应放在 natural.water-ocean / coastline terrain-water composition 节点，并与 Elevated terrain、噪声导数和水面反射主题交叉引用。
+
+教学拆解应围绕 `map` 和 `dh`：`d1` 表示倾斜岩石地形，`d2` 表示海面高度场，返回 `min(d1,d2)` 让一次 march 同时处理岩石与水；同时保存 `dh=d2-d1`，让 shading 阶段知道当前点更接近地形还是海面。`noised` 返回噪声值和导数，地形 fbm 用累计导数抑制过陡高频；水面用简单法线反射 `sky`，形成低成本海岸水体。
+
+质量边界：水面和浪边高度依赖经验阈值，没有真实折射、泡沫厚度或波浪动力。手册中应把它作为“两个高度场如何合并并保留身份信息”的结构案例，复用时遵守非商业相同方式共享授权。

@@ -50,3 +50,11 @@ Image + Common。Common 提供 `hash1_2`、`hash2_2`、`noise1_2`、`noise2_2`�
 - 标签建议：2D particles、stateless particles、Voronoi cell sparks、smoke noise、bloom ellipse、CC BY。
 - 手册中可解释无 buffer 粒子如何靠 cell hash 和时间伪装生命周期。
 - 可与真实 particle simulation 对比，说明成本、可控性和 3D 交互的差异。
+
+## 质量审计记录
+
+审计结论：这篇应归入 CC BY 3.0 stateless 2D particle material / Voronoi-cell sparks / layered smoke texture。它是可做素材板的程序粒子图，不是物理粒子系统。
+
+教学手册中建议讲“无状态生命周期”：`rootUV=floor(uv)` 给每个 cell 固定身份，`voronoiPointFromRoot` 与 `degFromRootUV` 让中心随时间旋转漂移；`fireParticles` 用一个细长椭圆 SDF 画核心 spark，用另一个更大的椭圆 SDF 画 bloom，再用上下两条随机 `smoothstep` 控制出现和消失。`layeredParticles` 叠 15 层不同 scale、alpha、offset 的粒子来模拟景深，烟雾由多层噪声加噪声挖洞构成。
+
+质量边界：源码标注 Shader License: CC BY 3.0，公开复用需要署名。它没有粒子 buffer、碰撞、受力、深度排序或 3D 场景交互；优势是便宜、稳定、适合背景/转场/火堆素材，不能替代真实 particle simulation。

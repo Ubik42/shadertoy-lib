@@ -52,3 +52,11 @@ Sunset [280] 是 Xor 风格的“短码云带 raymarch”。它不是真实大�
 - 教学书中和 Singularity [381] 放在短码公式章节，比较“主题暗示靠哪些变量完成”。
 - 可补“step size controls density”的短码 raymarch 图解。
 - 前端标签建议补 code-golf-sunset、sine-turbulence、formula-atmosphere。
+
+## 质量审计记录
+
+审计结论：这篇应归入 code-golf atmospheric formula / sine turbulence raymarch。它不是物理天空、真实云或地形日落，而是用极短代码把水平密度带、多频正弦扰动、余弦调色和 tanh tone mapping 组合成抽象夕阳。
+
+教学手册中建议重点讲三个压缩技巧：内层 `for(d=5.; d<2e2; d+=d)` 用倍频正弦近似噪声；`s=.3-abs(p.y)` 让水平云带附近步长变小、累积变亮；`cos(s/.07+p.x+.5*t-vec4(3,4,5,0))` 用相位错开生成多通道色彩。最后 `tanh(O*O/4e8)` 允许前面积累很亮，再稳定压回显示范围。
+
+质量边界：元信息说明它基于 Xor 的 tweet shader，未见明确许可证。教学中适合展开变量语义和短码取舍；工程上若需要可控天空，应改用明确的云密度、太阳/天空模型和 HDR 后期。

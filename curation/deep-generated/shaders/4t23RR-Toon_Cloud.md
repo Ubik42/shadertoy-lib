@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：2D toon cloud、正弦云带、重复圆盘、parallax layers、smoothstep 边缘。
 - 手册中应画出 `Func baseline + neighbor disks -> Layer alpha -> multi-layer color`。
 - 可与体积云区分：本条是平面图形合成，适合 UI/插画背景。
+
+## 质量审计记录
+
+审计结论：这是一个 CC BY-NC-SA 4.0 授权的 2D toon cloud 案例，重点不是噪声体积或真实散射，而是用可控圆片、波形基线和多层横向位移做风格化云团。
+
+教学拆解可按 `Func` 的云带基线、`FuncR` 的半径变化、`Layer` 对当前/前后格圆片的覆盖关系展开，再解释六层 `J` 叠加如何制造简单的纵深和云层厚度。它很适合作为“云的视觉轮廓先行”材料，帮助学习者在进入体积云前理解云边缘、层次和色块节奏。
+
+质量边界：没有真实 3D 体积、噪声密度场、光照积分或阴影；周期性和圆片结构在静态观察下比较明显。前端与手册中应把它标注为风格化 2D 云，而不是体积云或物理天空。

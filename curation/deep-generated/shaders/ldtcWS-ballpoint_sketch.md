@@ -50,3 +50,11 @@ Buffer A 把当前粒子与上一批粒子位置连成短线段，`sdLine/segDis
 - 教学书中可与 `watercolor`、`tripney spears` 同列为媒体风格化，但本条主轴是粒子笔迹。
 - 可补 pass 图：Buffer B 更新笔尖 -> Buffer A 栅格化线段 -> Buffer C 墨迹累积 -> Image 纸面合成。
 - 前端可在源码入口优先展示 Buffer B 的 `propagate` 和 Buffer A 的 `segDist`。
+
+## 质量审计记录
+
+审计结论：这篇应归入 feedback drawing system / particle stroke stylization，而不是静态边缘检测滤镜。截图的圆珠笔线条来自粒子笔尖随时间游走、线段栅格化和墨迹反馈累积，源图只提供梯度导向。
+
+教学手册中建议按 pass 讲：Common 定义 `Particle(pos, vel, idx)` 和粒子读写；Buffer B 的 `propagate` 用图像亮度梯度、法线方向、随机扰动和左右弯折更新笔尖；Buffer A 用 `sdLine/segDist` 连接当前/上一帧位置形成短笔画；Buffer C 把新笔画与历史墨迹相加并缓慢衰减；Image 再反相、加纸张噪声和暗角。这个案例能解释“手绘感来自时间过程，而不是一次性边缘公式”。
+
+质量边界：源码为 CC BY-NC-SA 3.0，且性能受 `PNUM`、buffer 分辨率和反馈帧数影响。它依赖输入图像，换图后语义完全变化；前端可标为需要多帧收敛的反馈类 shader。

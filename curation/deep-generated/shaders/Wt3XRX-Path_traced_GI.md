@@ -82,3 +82,10 @@ Buffer D 沿视线分 `FogSteps=8` 累积体积散射。雾采样不进入 GI hi
 - 资源判断：没有模型、音频或外部媒体资源；唯一 texture 是噪声/抖动辅助。效果成败取决于 buffer feedback 顺序、历史重投影和足够帧数。
 - 当前预览问题：黑屏应优先查 Buffer B hit、Buffer C history、Buffer D composite 是否逐层有值，而不是按单 Image shader 调试。
 - 教学定位：放入“路径追踪 GI / 世界空间重投影 / GI-only temporal accumulation / 体积雾合成”章节；后续导出 Buffer B/C/D 和 Image 的分阶段截图，补“历史 buffer settle 帧数”测试。
+## 质量审计记录
+
+审计结论：这篇应作为 path traced GI architecture / hit reprojection 的高阶参考，而不是靠单张截图学习的视觉 shader。当前本地预览黑屏，问题更可能在多 buffer feedback、历史帧和合成链路，而不是媒体资源缺失。
+
+教学手册中建议用 pass 图讲：Buffer B 输出当前 hit position；Buffer A 保存上一帧 hit；Buffer C 只计算 noisy indirect GI，并通过 `previousSample` 把当前 world hit 投回上一帧相机，在 3x3 邻域按世界距离筛选历史样本；Buffer D 每帧重新合成 direct light、emissive 和 `FogSteps` 体积雾；Image 再做 DOF、bloom 和 ACES。这个结构的关键是只稳定 GI，不把整张最终图做 temporal blur。
+
+质量边界：源码未见明确许可证；本地截图不能代表作者效果。后续应按 Buffer B/C/D/Image 分阶段截图和 settle 帧数验证，再写更完整教程。默认 `IndirectSamples=1`、`Bounces=1`，它是实时稳定性实验，不是离线路径追踪精度范例。

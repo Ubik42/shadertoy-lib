@@ -93,3 +93,11 @@ Buffer B 的作用也很重要，它不是算法必需，而是教学演示必�
 - Generated card: `curation/generated/shaders/4syGWK-Jump_Flooding.md`
 - Local folder: `assets/love-top-1000/000144-4syGWK-Jump_Flooding`
 - Thumbnail: `assets/love-top-1000/000144-4syGWK-Jump_Flooding/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 Jump Flooding Algorithm 的 2D 距离变换可视化案例，源码没有明确统一许可证。它应放在 shader 算法/数据流章节，而不是视觉特效章节。
+
+教学拆解应按 buffer 状态讲：Buffer A 首帧从输入 mask 初始化种子坐标，后续以指数递减步长在 3x3 邻域传播“最近种子坐标”；Buffer B 用来冻结某一轮迭代快照，方便教学；Image 从最近点坐标计算距离、方向场、彩虹距离环和边界。核心资产是 nearest-seed field，不是最终颜色。
+
+质量边界：JFA 是近似距离变换，不等同严格 EDT；依赖 feedback 帧序，截图需等待迭代完成。手册中应固化为 “mask -> seed coords -> jump propagation -> distance/gradient visualization” 标准流程。

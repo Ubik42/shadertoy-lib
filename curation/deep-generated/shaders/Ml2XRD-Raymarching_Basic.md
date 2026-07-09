@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：raymarch 入门、重复圆管、非严格距离场、保守步进、方向着色。
 - 手册中应作为基础例子，接在“ray setup”和“sphere tracing loop”之后。
 - 可与高质量 SDF 场景区分：本条用于理解骨架，不用于讲完整光照。
+
+## 质量审计记录
+
+审计结论：这篇应归入 raymarching minimum skeleton / creative distance estimator。它是理解 ray setup、march loop 和距离场推进的短例子，不是完整 SDF 光照场景。
+
+教学手册中建议把它放在基础章节，用来解释“一个可穿行空间最少需要哪些块”：屏幕坐标转 ray direction，时间驱动 ray origin，`map` 混合波动墙面和 `mod` 重复圆管，循环里用 `t += tt*0.45` 保守推进。着色只用 `abs(dir)`、距离和一个相邻 SDF 差值，不应把它当成法线/灯光范例。
+
+质量边界：无外部资源，源码未见明确许可证。`map` 不是严格 signed distance，0.45 的 understep 是避免穿透的经验值；alpha 的 `1/t^4` 在普通不透明显示里实际意义很弱。它适合教学“骨架思维”，不适合拿来评估高质量材质或阴影。

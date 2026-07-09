@@ -46,3 +46,11 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_3
 - 资源判断：缺口是 musicstream 音频；视觉主体依赖噪声 texture 和程序天气系统，仍可完整分析。授权为 CC BY-NC-SA 3.0，应标注 rights risk。
 - 当前预览问题：静态预览可看天气画面，但无法还原音乐驱动段落，也不能覆盖鼠标 X 调时间、闪电随机窗口和多天气状态。
 - 知识库用途：适合作为“云层高度壳 raymarch”“海面反射复用天空函数”“天气参数统一驱动雨/闪电/雾/flare”“CC BY-NC-SA 风险标注”的案例。
+
+## 质量审计记录
+
+审计结论：这篇应归入 height-bounded cloud layer weather / sea reflection reusing sky / CC BY-NC-SA atmospheric seascape。它不是严格天气物理，而是用云层高度壳、海面波函数和统一天气参数快速组织阴雨海面。
+
+教学手册中建议分三层讲：`GetSky` 先用 `CLOUD_LOWER=2800` 和 `CLOUD_UPPER=3800` 求射线进入/离开云层的区间，再固定 55 步采样 FBM 密度，`GetLighting` 沿太阳方向二次取样估计受光；`GetSea` 用 `SeaFBM`/`SeaNormal` 生成海面高度和法线，再用反射方向调用同一个 `GetSky`，让海面反射与天空真实一致；全局 `cloudy` 同步驱动雨线、lightning/flash、sun glare、远雾和海浪强度，鼠标 X 只是移动时间状态。
+
+质量边界：源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，并依赖一张噪声纹理。meta 里有 musicstream 输入，但代码主体未把音频作为天气算法核心；学习书中应把它作为天气状态系统案例，而不是音频可视化案例。

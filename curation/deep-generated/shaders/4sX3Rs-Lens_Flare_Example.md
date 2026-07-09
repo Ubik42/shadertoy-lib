@@ -52,3 +52,11 @@ Lens Flare Example 是“屏幕空间镜头瑕疵叠加”的可复用模板。�
 - 教学书中和 bloom、anamorphic flare、lens dirt、starburst 分层讲。
 - 可拆出一页“screen-space light position -> ghosts along axis”的示意。
 - 前端标签建议补 lens-flare、screen-space-postprocess、public-domain-template。
+
+## 质量审计记录
+
+审计结论：这篇应归入屏幕空间镜头光斑后处理模板。它不做真实光学追迹，而是根据光源屏幕坐标 `pos`，用一组经验距离函数生成主光斑、ghost、streak、噪声扰动和 RGB 轻微错位。
+
+教学手册中建议把 `lensflare(uv,pos)` 拆成“主光源衰减 `f0`、轴向 ghost `f1/f2/f4/f5/f6`、颜色通道错位、噪声调制、`cc` 色彩校正”五层。学习者可以清楚看到后期特效如何由多个简单分量叠加，而不是寻找一个复杂物理公式。
+
+质量边界：源码声明 public domain / Unlicense 取向，是较适合拆成工程模块的条目。实际项目里还需要 HDR 亮度、遮挡查询、bloom、lens dirt 和 tonemap 配合，否则会出现强光被遮挡但 flare 仍然存在的违和问题。

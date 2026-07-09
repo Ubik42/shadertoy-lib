@@ -27,6 +27,21 @@
 
 先找 ray setup 和求交函数，再看 `map` 或 traversal 如何返回距离/材质。读几何类 shader 时，把空间变换画出来比逐行抄公式更重要。
 
+### 组合几何的分层读法
+
+本章样本很多，建议按“几何复杂度来自哪里”来读：
+
+| 来源 | 代表案例 | 学习重点 |
+|---|---|---|
+| 基元与布尔 | #2 Raymarching - Primitives、#143 HOWTO: Ray Marching、#804 RayMarching starting point | 先掌握 sphere/box/capsule/torus、union/subtract/intersect、normal 和 soft shadow。 |
+| 程序曲线与管线 | #756 Quadratic Bezier - distance、#984 cables2、#982 Decorated Christmas Spiral | 曲线、线束和路径装饰都需要局部坐标或 arc length；不要把每根线都当作独立模型硬建。 |
+| 参数化表面 | #976 Oldschool Tube、#390 Cellular Tiled Tunnel | 隧道/管壁可以先解析求交或参数化，再在表面做 Voronoi、bump、边线和假反射。 |
+| 度量和截面变化 | #978 Torus Hive、#523 TextCandy | 把 `length` 换成 hex/polygon norm，或在局部截面做 abs 折叠，能让普通 torus/字形变成硬边装置。 |
+| 机械与时间采样 | #980 Pistons with Motion Blur、#368 Whack-A-Mole Pistons | SDF 可以表达机械关节、连杆和活塞；真实 motion blur 要在快门时间内重复渲染几何状态。 |
+| 微缩综合场景 | #981 Storm in a teacup、#848 Arlo | 大场景不是堆公式，而是用结构化返回值、材质 ID、半透明分支和叙事对象组织 `map`。 |
+
+#976、#982、#984 很适合一起读：它们都说明复杂造型往往来自“先建立稳定局部坐标，再在局部域里放细节”。#978 则说明只改距离度量也能显著改变风格。#980 用来单独学习时间维度：同一个 SDF 在快门期间不断变化，才能得到真正的几何运动模糊。
+
 ## 导学路线
 
 ### 先读代表案例
@@ -35,8 +50,8 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #2 Raymarching - Primitives / SDF/raymarching 基元图鉴 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 SDF/raymarching 基元图鉴。它把常用距离函数排列成一个可观察场景，展示每个基元在 raymarching 下的几何外观、边缘质量、软阴影和地面接触关系。最重要的价值不是画面本身，而是代码中可复用的距离函数库和标准 ra… | [doc](../../../deep-generated/shaders/Xds3zN-Raymarching_-_Primitives.md) |
-| #143 HOWTO: Ray Marching / ray marching 入门教学 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 ray marching 入门教学 shader。它用 LESSON 宏把 SDF primitive、布尔运算、空间变换、重复、形变、位移、混合、反射和透明等概念放进同一套 renderer 中，让学习者通过切换课程编号观察不同距… | [doc](../../../deep-generated/shaders/XllGW4-HOWTO_Ray_Marching.md) |
+| #2 Raymarching - Primitives / SDF/raymarching 基元图鉴 | 已深读，已有二次复查记录（reviewed_visual_and_code_quality_sdf_reference） | 一个 SDF/raymarching 基元图鉴。它把常用距离函数排列成一个可观察场景，展示每个基元在 raymarching 下的几何外观、边缘质量、软阴影和地面接触关系。最重要的价值不是画面本身，而是代码中可复用的距离函数库和标准 ra… | [doc](../../../deep-generated/shaders/Xds3zN-Raymarching_-_Primitives.md) |
+| #143 HOWTO: Ray Marching / ray marching 入门教学 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_raymarching_lesson_framework_quality） | 一个 ray marching 入门教学 shader。它用 LESSON 宏把 SDF primitive、布尔运算、空间变换、重复、形变、位移、混合、反射和透明等概念放进同一套 renderer 中，让学习者通过切换课程编号观察不同距… | [doc](../../../deep-generated/shaders/XllGW4-HOWTO_Ray_Marching.md) |
 | #293 Ray Marching: Part 1 / SDF ray marching 入门教程 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 SDF ray marching 入门教程 shader。它只渲染一个单位球，用最短距离步进演示如何从相机射线找到表面命中，并用红/黑二值颜色展示命中结果。 | [doc](../../../deep-generated/shaders/llt3R4-Ray_Marching_Part_1.md) |
 | #693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目 | 已深读，已有二次复查记录（reviewed_visual_and_code_cc0_tutorial） | 这是一个非常适合人类学习的 SDF 教程条目。它没有炫技压缩，反而把 raymarching 的每一步用长变量名和注释展开：如何生成相机射线，如何用 SDF 表示球和盒子，如何用距离作为步长前进，如何求法线和上色。 | [doc](../../../deep-generated/shaders/Xl2XWt-SDF_Tutorial_1_box_balloon.md) |
 | #804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架 | 已深读，已有二次复查记录（reviewed_visual_and_code_raymarch_template_mit） | 一个结构清晰的 SDF raymarch 入门骨架。它把 shape、distance query、march、normal、camera ray 和 basic shading 都拆成独立函数，适合作为新 shader 的最小起点。 | [doc](../../../deep-generated/shaders/WtGXDD-RayMarching_starting_point.md) |
@@ -60,7 +75,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 91
-- 整理质量：初次深读 91，二次复查 91，二次审计候选 45
+- 整理质量：初次深读 91，二次复查 91，二次审计候选 47
 
 高频辅助技术：
 
@@ -70,14 +85,14 @@
 | 技术实现/运行能力/可完整预览 | 91 |
 | 技术实现/渲染与材质/法线_阴影_AO | 84 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 56 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 40 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 41 |
+| 技术实现/渲染与材质/体积渲染 | 37 |
 | 技术实现/运行能力/依赖外部媒体 | 37 |
-| 技术实现/渲染与材质/体积渲染 | 36 |
 | 技术实现/程序信号/Hash_随机 | 32 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
-| 技术实现/几何生成/曲线_线段距离 | 23 |
-| 技术实现/后处理/Bloom_Glow | 19 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 19 |
+| 技术实现/几何生成/曲线_线段距离 | 25 |
+| 技术实现/程序信号/分形_空间折叠 | 20 |
+| 技术实现/后处理/色调映射 | 19 |
 
 ## 技术簇与合并阅读
 
@@ -269,8 +284,8 @@
 - 深读：[doc](../../../deep-generated/shaders/Xds3zN-Raymarching_-_Primitives.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 参考，优先级 100
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、法线、阴影、AO 与基础光照、SDF_Raymarching、2D SDF 图形、法线_阴影_AO、可完整预览
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_quality_sdf_reference）
+- 技术标签：读 ShaderToy 工程、拆函数与调试、法线、阴影、AO 与基础光照、SDF_Raymarching、2D SDF 图形、分形_空间折叠、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -293,7 +308,7 @@
 
 **对照阅读**
 
-#672 Ray Marching: Part 2 / ray marching 教程 shader、#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#482 Ray Marching: Part 6 / ray marching 教程第六部分的 CSG 示例
+#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#672 Ray Marching: Part 2 / ray marching 教程 shader、#847 Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景
 
 **边界与注意**
 
@@ -306,7 +321,7 @@
 - 深读：[doc](../../../deep-generated/shaders/XllGW4-HOWTO_Ray_Marching.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 教程，优先级 98
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_raymarching_lesson_framework_quality）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、2D SDF 图形、Cubemap、鼠标、法线_阴影_AO
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
@@ -330,7 +345,7 @@
 
 **对照阅读**
 
-#342 Truchet Tentacles / 3D Truchet 管道场景、#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader
+#342 Truchet Tentacles / 3D Truchet 管道场景、#482 Ray Marching: Part 6 / ray marching 教程第六部分的 CSG 示例、#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...
 
 **边界与注意**
 
@@ -368,7 +383,7 @@ sphereSDF(samplePoint) 返回 length(samplePoint)-1.0，sceneSDF 目前只是调
 
 **对照阅读**
 
-#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#672 Ray Marching: Part 2 / ray marching 教程 shader、#143 HOWTO: Ray Marching / ray marching 入门教学 shader
+#2 Raymarching - Primitives / SDF/raymarching 基元图鉴、#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#672 Ray Marching: Part 2 / ray marching 教程 shader
 
 **边界与注意**
 
@@ -406,7 +421,7 @@ SDF 返回 vec2(distance, id)，可以在同一个 map 中同时做几何合并�
 
 **对照阅读**
 
-#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#672 Ray Marching: Part 2 / ray marching 教程 shader、#482 Ray Marching: Part 6 / ray marching 教程第六部分的 CSG 示例、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...
+#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#672 Ray Marching: Part 2 / ray marching 教程 shader、#2 Raymarching - Primitives / SDF/raymarching 基元图鉴、#482 Ray Marching: Part 6 / ray marching 教程第六部分的 CSG 示例
 
 **边界与注意**
 
@@ -444,7 +459,7 @@ SDF 返回 vec2(distance, id)，可以在同一个 map 中同时做几何合并�
 
 **对照阅读**
 
-#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#672 Ray Marching: Part 2 / ray marching 教程 shader、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#482 Ray Marching: Part 6 / ray marching 教程第六部分的 CSG 示例
+#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#482 Ray Marching: Part 6 / ray marching 教程第六部分的 CSG 示例、#2 Raymarching - Primitives / SDF/raymarching 基元图鉴
 
 **边界与注意**
 
@@ -482,7 +497,7 @@ shortestDistanceToSurface 是最标准的 SDF march 模板，适合新 shader �
 
 **对照阅读**
 
-#2 Raymarching - Primitives / SDF/raymarching 基元图鉴、#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#482 Ray Marching: Part 6 / ray marching 教程第六部分的 CSG 示例
+#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#2 Raymarching - Primitives / SDF/raymarching 基元图鉴、#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#482 Ray Marching: Part 6 / ray marching 教程第六部分的 CSG 示例
 
 **边界与注意**
 
@@ -558,7 +573,7 @@ shortestDistanceToSurface 是最标准的 SDF march 模板，适合新 shader �
 
 **对照阅读**
 
-#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#708 Mike / 高质量的 SDF 角色建模案例、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#919 Ray Marching Experiment 43 / 纹理位移的反射/折射球壳 raymarch 实验
+#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#708 Mike / 高质量的 SDF 角色建模案例、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader
 
 **边界与注意**
 
@@ -596,7 +611,7 @@ Extruded Bauhaus Truchet Pattern 是一个完整的程序材质/几何构图样�
 
 **对照阅读**
 
-#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#744 Flying Centipede / 单 pass 程序生物 shader、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...
+#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#744 Flying Centipede / 单 pass 程序生物 shader、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#708 Mike / 高质量的 SDF 角色建模案例
 
 **边界与注意**
 
@@ -634,7 +649,7 @@ Extruded Bauhaus Truchet Pattern 是一个完整的程序材质/几何构图样�
 
 **对照阅读**
 
-#143 HOWTO: Ray Marching / ray marching 入门教学 shader、#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#672 Ray Marching: Part 2 / ray marching 教程 shader、#461 Raymarching Basic / 极简 raymarching 基础示例
+#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#2 Raymarching - Primitives / SDF/raymarching 基元图鉴、#342 Truchet Tentacles / 3D Truchet 管道场景、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道
 
 **边界与注意**
 
@@ -672,7 +687,7 @@ Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景。它把角色建�
 
 **对照阅读**
 
-#744 Flying Centipede / 单 pass 程序生物 shader、#708 Mike / 高质量的 SDF 角色建模案例、#370 Insect / 固定输入纹理驱动的程序化昆虫动画、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本
+#708 Mike / 高质量的 SDF 角色建模案例、#744 Flying Centipede / 单 pass 程序生物 shader、#370 Insect / 固定输入纹理驱动的程序化昆虫动画、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本
 
 **边界与注意**
 
@@ -710,7 +725,7 @@ Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景。它把角色建�
 
 **对照阅读**
 
-#744 Flying Centipede / 单 pass 程序生物 shader、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader、#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader
+#744 Flying Centipede / 单 pass 程序生物 shader、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#847 Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景、#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader
 
 **边界与注意**
 
@@ -748,7 +763,7 @@ Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景。它把角色建�
 
 **对照阅读**
 
-#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#672 Ray Marching: Part 2 / ray marching 教程 shader、#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#2 Raymarching - Primitives / SDF/raymarching 基元图鉴
+#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#672 Ray Marching: Part 2 / ray marching 教程 shader、#2 Raymarching - Primitives / SDF/raymarching 基元图鉴
 
 **边界与注意**
 
@@ -786,7 +801,7 @@ Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景。它把角色建�
 
 **对照阅读**
 
-#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#744 Flying Centipede / 单 pass 程序生物 shader、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#370 Insect / 固定输入纹理驱动的程序化昆虫动画
+#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#744 Flying Centipede / 单 pass 程序生物 shader、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#639 Bacterium / 显微镜风格 SDF 细菌场景
 
 **边界与注意**
 
@@ -824,7 +839,7 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 
 **对照阅读**
 
-#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader
+#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#708 Mike / 高质量的 SDF 角色建模案例
 
 **边界与注意**
 
@@ -862,7 +877,7 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 
 **对照阅读**
 
-#962 Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#639 Bacterium / 显微镜风格 SDF 细菌场景
+#962 Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#639 Bacterium / 显微镜风格 SDF 细菌场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...
 
 **边界与注意**
 
@@ -900,7 +915,7 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 
 **对照阅读**
 
-#484 tardigrade / 多 pass 的程序化水熊虫模型、#924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...、#744 Flying Centipede / 单 pass 程序生物 shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本
+#484 tardigrade / 多 pass 的程序化水熊虫模型、#924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...、#744 Flying Centipede / 单 pass 程序生物 shader、#2 Raymarching - Primitives / SDF/raymarching 基元图鉴
 
 **边界与注意**
 
@@ -938,7 +953,7 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 
 **对照阅读**
 
-#924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...、#744 Flying Centipede / 单 pass 程序生物 shader、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景
+#924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...、#744 Flying Centipede / 单 pass 程序生物 shader、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#708 Mike / 高质量的 SDF 角色建模案例
 
 **边界与注意**
 
@@ -1014,7 +1029,7 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 
 **对照阅读**
 
-#639 Bacterium / 显微镜风格 SDF 细菌场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...
+#340 Bender / 教育用途的 SDF 卡通角色建模示例、#639 Bacterium / 显微镜风格 SDF 细菌场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...
 
 **边界与注意**
 
@@ -1052,7 +1067,7 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 
 **对照阅读**
 
-#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#228 Spiraled Layers / 用 SDF 生成卷曲层片阵列的 raymarch shader、#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...
+#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#228 Spiraled Layers / 用 SDF 生成卷曲层片阵列的 raymarch shader、#484 tardigrade / 多 pass 的程序化水熊虫模型
 
 **边界与注意**
 
@@ -1090,7 +1105,7 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 
 **对照阅读**
 
-#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#340 Bender / 教育用途的 SDF 卡通角色建模示例、#533 Echeveria / SDF 多肉植物生成器
+#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader、#340 Bender / 教育用途的 SDF 卡通角色建模示例、#533 Echeveria / SDF 多肉植物生成器
 
 **边界与注意**
 
@@ -1128,7 +1143,7 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 
 **对照阅读**
 
-#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#370 Insect / 固定输入纹理驱动的程序化昆虫动画、#647 Entangled Vines / Log-bisection 藤蔓穿行 shader
+#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#342 Truchet Tentacles / 3D Truchet 管道场景、#370 Insect / 固定输入纹理驱动的程序化昆虫动画
 
 **边界与注意**
 
@@ -1470,7 +1485,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#641 Cubic Dispersal / 动态递归细分立方阵列 shader、#170 Fish swimming / 用骨架式 SDF 建模的游鱼 shader、#744 Flying Centipede / 单 pass 程序生物 shader、#84 CineShader Lava / 简洁的 CineShader raymarch 模板
+#641 Cubic Dispersal / 动态递归细分立方阵列 shader、#170 Fish swimming / 用骨架式 SDF 建模的游鱼 shader、#84 CineShader Lava / 简洁的 CineShader raymarch 模板、#744 Flying Centipede / 单 pass 程序生物 shader
 
 **边界与注意**
 
@@ -1508,7 +1523,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#345 [SH18] Woman / 固定视角的程序人体雕塑 shader、#708 Mike / 高质量的 SDF 角色建模案例、#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#460 DULL SKULL - Prologue / SDF 骷髅头解剖练习
+#460 DULL SKULL - Prologue / SDF 骷髅头解剖练习、#345 [SH18] Woman / 固定视角的程序人体雕塑 shader、#708 Mike / 高质量的 SDF 角色建模案例、#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader
 
 **边界与注意**
 
@@ -1546,7 +1561,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#639 Bacterium / 显微镜风格 SDF 细菌场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#377 Sculpture III / 单 pass 的抽象程序雕塑 shader、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...
+#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#708 Mike / 高质量的 SDF 角色建模案例、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#377 Sculpture III / 单 pass 的抽象程序雕塑 shader
 
 **边界与注意**
 
@@ -1584,7 +1599,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader、#825 [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader、#334 Worms / 程序化 SDF 蠕虫/软管场景
+#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader、#334 Worms / 程序化 SDF 蠕虫/软管场景、#825 [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader
 
 **边界与注意**
 
@@ -1621,7 +1636,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#708 Mike / 高质量的 SDF 角色建模案例、#195 ED-209 / 用 SDF 手工建模的 ED-209 机器人 shader、#924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...、#744 Flying Centipede / 单 pass 程序生物 shader
+#708 Mike / 高质量的 SDF 角色建模案例、#195 ED-209 / 用 SDF 手工建模的 ED-209 机器人 shader、#460 DULL SKULL - Prologue / SDF 骷髅头解剖练习、#924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...
 
 **边界与注意**
 
@@ -1709,7 +1724,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 教程，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：大型场景组织、材质 ID、模块化与镜头、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、色调映射、法线_阴影_AO、反射_折射_Fresnel、可完整预览
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、法线、阴影、AO 与基础光照、SDF_Raymarching、色调映射、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1732,7 +1747,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 
 **对照阅读**
 
-#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#708 Mike / 高质量的 SDF 角色建模案例、#195 ED-209 / 用 SDF 手工建模的 ED-209 机器人 shader、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景
+#708 Mike / 高质量的 SDF 角色建模案例、#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#195 ED-209 / 用 SDF 手工建模的 ED-209 机器人 shader、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景
 
 **边界与注意**
 
@@ -1770,7 +1785,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 
 **对照阅读**
 
-#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#962 Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验、#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...、#392 Sphere FBM / 用 sphere fields 构造 FBM 距离场的 SDF 示例
+#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#962 Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验、#350 Hologram Boxes / 全息沙盘式 raymarch 场景、#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...
 
 **边界与注意**
 
@@ -1807,7 +1822,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 
 **对照阅读**
 
-#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#825 [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader、#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader
+#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#825 [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader、#340 Bender / 教育用途的 SDF 卡通角色建模示例、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader
 
 **边界与注意**
 
@@ -1881,7 +1896,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 
 **对照阅读**
 
-#185 Dolphin / 无模型的程序化海豚 shader、#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader、#744 Flying Centipede / 单 pass 程序生物 shader、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...
+#185 Dolphin / 无模型的程序化海豚 shader、#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader、#334 Worms / 程序化 SDF 蠕虫/软管场景、#744 Flying Centipede / 单 pass 程序生物 shader
 
 **边界与注意**
 
@@ -1995,7 +2010,7 @@ Spherical Fibonacci 点适合在球面上均匀放置触须、刺、毛发或采
 
 **对照阅读**
 
-#744 Flying Centipede / 单 pass 程序生物 shader、#370 Insect / 固定输入纹理驱动的程序化昆虫动画、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本
+#744 Flying Centipede / 单 pass 程序生物 shader、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader、#370 Insect / 固定输入纹理驱动的程序化昆虫动画、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...
 
 **边界与注意**
 
@@ -2071,7 +2086,7 @@ sceneDist 用基本 SDF 拼角色：shoesDist 处理两只红鞋，主体是球�
 
 **对照阅读**
 
-#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#647 Entangled Vines / Log-bisection 藤蔓穿行 shader、#143 HOWTO: Ray Marching / ray marching 入门教学 shader
+#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#962 Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验
 
 **边界与注意**
 
@@ -2108,7 +2123,7 @@ sceneDist 用基本 SDF 拼角色：shoesDist 处理两只红鞋，主体是球�
 
 **对照阅读**
 
-#639 Bacterium / 显微镜风格 SDF 细菌场景、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个交互式多面体编织链 SD...、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader
+#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#708 Mike / 高质量的 SDF 角色建模案例、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#639 Bacterium / 显微镜风格 SDF 细菌场景
 
 **边界与注意**
 
@@ -2121,7 +2136,7 @@ sceneDist 用基本 SDF 拼角色：shoesDist 处理两只红鞋，主体是球�
 - 深读：[doc](../../../deep-generated/shaders/Mss3zM-Insect.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 进阶，优先级 90
-- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_failed_restricted）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_failed_restricted_quality_audited）
 - 技术标签：地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、大型场景组织、材质 ID、模块化与镜头、曲线_线段距离、高度场追踪、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 3，volume 1；预览 完整可预览
 
@@ -2159,7 +2174,7 @@ sceneDist 用基本 SDF 拼角色：shoesDist 处理两只红鞋，主体是球�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、纹理采样、抗锯齿、法线_阴影_AO
+- 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、纹理采样、抗锯齿、分形_空间折叠
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -2182,7 +2197,7 @@ Bacterium 是一个显微镜风格 SDF 细菌场景。它用重复胶囊体和�
 
 **对照阅读**
 
-#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#408 Steel Lattice / raymarched 钢铁晶格通道、#708 Mike / 高质量的 SDF 角色建模案例
+#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#708 Mike / 高质量的 SDF 角色建模案例、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...
 
 **边界与注意**
 
@@ -2258,7 +2273,7 @@ Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 
 
 **对照阅读**
 
-#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#533 Echeveria / SDF 多肉植物生成器
+#342 Truchet Tentacles / 3D Truchet 管道场景、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景
 
 **边界与注意**
 
@@ -2296,7 +2311,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 
 **对照阅读**
 
-#639 Bacterium / 显微镜风格 SDF 细菌场景、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#708 Mike / 高质量的 SDF 角色建模案例
+#639 Bacterium / 显微镜风格 SDF 细菌场景、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#708 Mike / 高质量的 SDF 角色建模案例、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...
 
 **边界与注意**
 
@@ -2310,7 +2325,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 - 深读：[doc](../../../deep-generated/shaders/3sySRK-CineShader_Lava.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 核心，优先级 89
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cineshader_smooth_union_blob_alpha_quality）
 - 技术标签：半透明、次表面散射与有机材质、坐标系统、时间驱动与调色、SDF_Raymarching、Hash_随机、法线_阴影_AO、反射_折射_Fresnel、次表面散射、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2334,7 +2349,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 
 **对照阅读**
 
-#185 Dolphin / 无模型的程序化海豚 shader、#641 Cubic Dispersal / 动态递归细分立方阵列 shader、#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#744 Flying Centipede / 单 pass 程序生物 shader
+#185 Dolphin / 无模型的程序化海豚 shader、#641 Cubic Dispersal / 动态递归细分立方阵列 shader、#334 Worms / 程序化 SDF 蠕虫/软管场景、#13 Happy Jumping / 用 SDF 搭出的软体卡通角色动画
 
 **边界与注意**
 
@@ -2348,7 +2363,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 - 深读：[doc](../../../deep-generated/shaders/MlXSWX-Abstract_Corridor.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_path_tunnel_triplanar_bump_quality）
 - 技术标签：法线、阴影、AO 与基础光照、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -2372,7 +2387,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 
 **对照阅读**
 
-#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#334 Worms / 程序化 SDF 蠕虫/软管场景、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#222 Robin / 用 SDF 建模、raymarch 渲染并带合成声音的知更鸟场景
+#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#334 Worms / 程序化 SDF 蠕虫/软管场景、#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch
 
 **边界与注意**
 
@@ -2386,8 +2401,8 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 - 深读：[doc](../../../deep-generated/shaders/4sVczV-h_e_e_e_l_i_x.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、抗锯齿、分形_空间折叠、法线_阴影_AO
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_helix_path_local_sdf_outline_quality）
+- 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、2D SDF 图形、抗锯齿、分形_空间折叠
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2410,7 +2425,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 
 **对照阅读**
 
-#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#228 Spiraled Layers / 用 SDF 生成卷曲层片阵列的 raymarch shader、#914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个交互式多面体编织链 SD...、#519 Maze Lattice / 迷宫 lattice 的表面化版本
+#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#228 Spiraled Layers / 用 SDF 生成卷曲层片阵列的 raymarch shader、#639 Bacterium / 显微镜风格 SDF 细菌场景、#914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个交互式多面体编织链 SD...
 
 **边界与注意**
 
@@ -2523,7 +2538,7 @@ opRep 重复空间适合制作无限通道、柱廊和科幻走廊。；命中 i
 
 **对照阅读**
 
-#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#708 Mike / 高质量的 SDF 角色建模案例、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader
+#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader、#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#708 Mike / 高质量的 SDF 角色建模案例
 
 **边界与注意**
 
@@ -2538,7 +2553,7 @@ opRep 重复空间适合制作无限通道、柱廊和科幻走廊。；命中 i
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、Hash_随机、Voronoi_Cellular、法线_阴影_AO
+- 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、曲线_线段距离、SDF_Raymarching、纹理采样、Hash_随机、Voronoi_Cellular
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -2561,7 +2576,7 @@ opRep 重复空间适合制作无限通道、柱廊和科幻走廊。；命中 i
 
 **对照阅读**
 
-#639 Bacterium / 显微镜风格 SDF 细菌场景、#408 Steel Lattice / raymarched 钢铁晶格通道、#334 Worms / 程序化 SDF 蠕虫/软管场景、#647 Entangled Vines / Log-bisection 藤蔓穿行 shader
+#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#639 Bacterium / 显微镜风格 SDF 细菌场景、#408 Steel Lattice / raymarched 钢铁晶格通道、#334 Worms / 程序化 SDF 蠕虫/软管场景
 
 **边界与注意**
 
@@ -2637,7 +2652,7 @@ length(p.xy/yz/xz) 的组合能快速构造三轴管线晶格。；三向投影�
 
 **对照阅读**
 
-#639 Bacterium / 显微镜风格 SDF 细菌场景、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#744 Flying Centipede / 单 pass 程序生物 shader
+#639 Bacterium / 显微镜风格 SDF 细菌场景、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本
 
 **边界与注意**
 
@@ -2652,7 +2667,7 @@ length(p.xy/yz/xz) 的组合能快速构造三轴管线晶格。；三向投影�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel、可完整预览
+- 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2750,7 +2765,7 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 
 **对照阅读**
 
-#519 Maze Lattice / 迷宫 lattice 的表面化版本、#334 Worms / 程序化 SDF 蠕虫/软管场景、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader、#88 Abstract Corridor / 抽象破碎隧道 raymarch
+#88 Abstract Corridor / 抽象破碎隧道 raymarch、#334 Worms / 程序化 SDF 蠕虫/软管场景、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader、#519 Maze Lattice / 迷宫 lattice 的表面化版本
 
 **边界与注意**
 
@@ -2764,8 +2779,8 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 - 深读：[doc](../../../deep-generated/shaders/wtfBDf-Warped_Extruded_Skewed_Grid.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、纹理采样、Bloom_Glow、Domain Warping、法线_阴影_AO、反射_折射_Fresnel
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_skew_grid_heightmap_extrusion_tunnel_quality）
+- 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、高度场追踪、SDF_Raymarching、体素_网格遍历、纹理采样、Bloom_Glow、Domain Warping
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -2788,7 +2803,7 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 
 **对照阅读**
 
-#342 Truchet Tentacles / 3D Truchet 管道场景、#978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构、#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面
+#342 Truchet Tentacles / 3D Truchet 管道场景、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader、#351 Dual 3D Truchet Tiles / 高密度 3D Truchet 管道迷宫、#978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构
 
 **边界与注意**
 
@@ -2802,7 +2817,7 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 - 深读：[doc](../../../deep-generated/shaders/wtVyWK-Neural_Stanford_Bunny_5_kb_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 进阶，优先级 88
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc0_neural_siren_sdf_bunny_quality）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2826,7 +2841,7 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 
 **对照阅读**
 
-#195 ED-209 / 用 SDF 手工建模的 ED-209 机器人 shader、#345 [SH18] Woman / 固定视角的程序人体雕塑 shader、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面
+#195 ED-209 / 用 SDF 手工建模的 ED-209 机器人 shader、#345 [SH18] Woman / 固定视角的程序人体雕塑 shader、#2 Raymarching - Primitives / SDF/raymarching 基元图鉴、#639 Bacterium / 显微镜风格 SDF 细菌场景
 
 **边界与注意**
 
@@ -2840,7 +2855,7 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 - 深读：[doc](../../../deep-generated/shaders/MsVfz1-Neon_Lit_Hexagons.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 88
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_hex_sdf_neon_glow_hardsurface_quality）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、Bloom_Glow、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -2978,7 +2993,7 @@ spiral(p, t, m, scale, size, expand) 是核心形状函数：它在二维截面�
 
 **对照阅读**
 
-#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#88 Abstract Corridor / 抽象破碎隧道 raymarch、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch
+#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#88 Abstract Corridor / 抽象破碎隧道 raymarch、#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch
 
 **边界与注意**
 
@@ -3015,7 +3030,7 @@ metaball 不一定要用传统势场，也可以对多个距离形状做 smooth 
 
 **对照阅读**
 
-#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#639 Bacterium / 显微镜风格 SDF 细菌场景
+#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#334 Worms / 程序化 SDF 蠕虫/软管场景、#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目
 
 **边界与注意**
 
@@ -3030,7 +3045,7 @@ metaball 不一定要用传统势场，也可以对多个距离形状做 smooth 
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、抗锯齿、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel、可完整预览
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、抗锯齿、色调映射、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -3128,7 +3143,7 @@ mod(p, cell)-cell/2 是快速生成重复空间结构的基础，适合洞穴、
 
 **对照阅读**
 
-#507 Structures / 极简 SDF 结构实验、#370 Insect / 固定输入纹理驱动的程序化昆虫动画、#803 The road to Hell / 周期 tube/hole 布尔隧道 shader、#349 Echeveria II / 程序化多肉莲座花
+#349 Echeveria II / 程序化多肉莲座花、#507 Structures / 极简 SDF 结构实验、#370 Insect / 固定输入纹理驱动的程序化昆虫动画、#120 Neural Stanford Bunny (5 kb) / 用隐式神经网络压缩的 Stanford Bunny
 
 **边界与注意**
 
@@ -3166,7 +3181,7 @@ Crypt Roots 是一个程序根系洞穴 raymarch。它先用 3D noise/fbm 扰动
 
 **对照阅读**
 
-#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#334 Worms / 程序化 SDF 蠕虫/软管场景、#641 Cubic Dispersal / 动态递归细分立方阵列 shader、#647 Entangled Vines / Log-bisection 藤蔓穿行 shader
+#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#334 Worms / 程序化 SDF 蠕虫/软管场景、#350 Hologram Boxes / 全息沙盘式 raymarch 场景
 
 **边界与注意**
 
@@ -3204,7 +3219,7 @@ yoke 枷锁 - mouse 是一个交互式多面体编织链 SDF shader。它用正�
 
 **对照阅读**
 
-#639 Bacterium / 显微镜风格 SDF 细菌场景、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...
+#639 Bacterium / 显微镜风格 SDF 细菌场景、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#984 cables2 / 极坐标多股线束 raymarch、#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...
 
 **边界与注意**
 
@@ -3242,7 +3257,7 @@ spiralUV2 是几何入口。它使用阿基米德螺旋关系，把点 p.xz 转�
 
 **对照阅读**
 
-#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道
+#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构
 
 **边界与注意**
 
@@ -3280,7 +3295,7 @@ spiralUV2 是几何入口。它使用阿基米德螺旋关系，把点 p.xz 转�
 
 **对照阅读**
 
-#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#641 Cubic Dispersal / 动态递归细分立方阵列 shader、#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader
+#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#350 Hologram Boxes / 全息沙盘式 raymarch 场景、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景
 
 **边界与注意**
 
@@ -3318,7 +3333,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#507 Structures / 极简 SDF 结构实验、#351 Dual 3D Truchet Tiles / 高密度 3D Truchet 管道迷宫、#803 The road to Hell / 周期 tube/hole 布尔隧道 shader
+#351 Dual 3D Truchet Tiles / 高密度 3D Truchet 管道迷宫、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#507 Structures / 极简 SDF 结构实验、#350 Hologram Boxes / 全息沙盘式 raymarch 场景
 
 **边界与注意**
 
@@ -3356,7 +3371,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#519 Maze Lattice / 迷宫 lattice 的表面化版本、#88 Abstract Corridor / 抽象破碎隧道 raymarch、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列
+#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#334 Worms / 程序化 SDF 蠕虫/软管场景、#519 Maze Lattice / 迷宫 lattice 的表面化版本、#88 Abstract Corridor / 抽象破碎隧道 raymarch
 
 **边界与注意**
 
@@ -3369,7 +3384,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 - 深读：[doc](../../../deep-generated/shaders/cs2GWD-20221105_inercia_intended_one.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 案例，优先级 86
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_musicstream_sdf_device_generator_quality）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、Hash、随机、噪声与 fBM、SDF_Raymarching、2D SDF 图形、音乐 FFT、纹理采样、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
@@ -3393,7 +3408,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader、#641 Cubic Dispersal / 动态递归细分立方阵列 shader
+#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#334 Worms / 程序化 SDF 蠕虫/软管场景、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...
 
 **边界与注意**
 
@@ -3431,7 +3446,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#84 CineShader Lava / 简洁的 CineShader raymarch 模板、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#866 Abandoned Construction / 程序化 herringbone 建筑场景 shader
+#822 SH - visualizer / MIT 许可的 spherical harmonics 教学可视化、#84 CineShader Lava / 简洁的 CineShader raymarch 模板、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader
 
 **边界与注意**
 
@@ -3468,7 +3483,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#744 Flying Centipede / 单 pass 程序生物 shader、#847 Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景、#978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构
+#847 Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#708 Mike / 高质量的 SDF 角色建模案例、#744 Flying Centipede / 单 pass 程序生物 shader
 
 **边界与注意**
 
@@ -3506,7 +3521,7 @@ Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧�
 
 **对照阅读**
 
-#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#919 Ray Marching Experiment 43 / 纹理位移的反射/折射球壳 raymarch 实验、#647 Entangled Vines / Log-bisection 藤蔓穿行 shader
+#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#919 Ray Marching Experiment 43 / 纹理位移的反射/折射球壳 raymarch 实验、#273 Neon World / 重复 SDF 构建的霓虹通道 shader
 
 **边界与注意**
 
@@ -3559,7 +3574,7 @@ Ray Marching Experiment 43 是一个纹理位移的反射/折射球壳 raymarch 
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_hex_torus_hive_glow_deep）
-- 技术标签：火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照、SDF_Raymarching、Bloom_Glow、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel、体积渲染
+- 技术标签：火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照、SDF_Raymarching、Bloom_Glow、分形_空间折叠、Voronoi_Cellular、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -3582,7 +3597,7 @@ hexa(vec2 p) 是关键基础： 它不是 length(p)，而是六边形范数。�
 
 **对照阅读**
 
-#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架
+#804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader
 
 **边界与注意**
 
@@ -3620,7 +3635,7 @@ mod 加圆形距离是周期管道和孔洞的基础。；不同平面的周期�
 
 **对照阅读**
 
-#978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构、#225 Just another cube / 极简但完整的发光圆角立方体 raymarch shader、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道
+#978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#225 Just another cube / 极简但完整的发光圆角立方体 raymarch shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道
 
 **边界与注意**
 
@@ -3635,7 +3650,7 @@ mod 加圆形距离是周期管道和孔洞的基础。；不同平面的周期�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 案例，优先级 85
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_polar_cable_bundle_sphere_reaction_deep）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、法线、阴影、AO 与基础光照、SDF_Raymarching、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染、可完整预览
+- 技术标签：空间重复、镜像、折叠与分形距离估计、法线、阴影、AO 与基础光照、曲线_线段距离、SDF_Raymarching、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -3658,7 +3673,7 @@ cables2 是一个极坐标多股线束 raymarch。它在距离场中循环枚举
 
 **对照阅读**
 
-#914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个交互式多面体编织链 SD...、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#639 Bacterium / 显微镜风格 SDF 细菌场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...
+#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个交互式多面体编织链 SD...、#639 Bacterium / 显微镜风格 SDF 细菌场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...
 
 **边界与注意**
 
@@ -3672,7 +3687,7 @@ cables2 是一个极坐标多股线束 raymarch。它在距离场中循环枚举
 - 深读：[doc](../../../deep-generated/shaders/3lsSzf-Happy_Jumping.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 案例，优先级 82
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted_sdf_character_animation_quality）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、半透明、次表面散射与有机材质、曲线_线段距离、SDF_Raymarching、法线_阴影_AO、体积渲染、可完整预览、布料_软体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3696,7 +3711,7 @@ SDF 不只适合硬表面，也适合软体角色。；smin 是把身体部件�
 
 **对照阅读**
 
-#744 Flying Centipede / 单 pass 程序生物 shader、#648 Meditation for dummies / SDF 人头角色建模 shader、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...
+#744 Flying Centipede / 单 pass 程序生物 shader、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#648 Meditation for dummies / SDF 人头角色建模 shader、#185 Dolphin / 无模型的程序化海豚 shader
 
 **边界与注意**
 

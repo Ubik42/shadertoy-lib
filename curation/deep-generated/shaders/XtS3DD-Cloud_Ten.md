@@ -7,7 +7,7 @@ author: nimitz
 source_url: https://www.shadertoy.com/view/XtS3DD
 local_folder: assets/love-top-1000/000584-XtS3DD-Cloud_Ten
 render_sample: artifacts/render-samples/XtS3DD-Cloud_Ten.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_cloud_sea_volume_flight_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,11 @@ deep_status: reviewed_visual_and_code
 廉价阴影来自沿光方向的一次偏移采样：`mapV(pos + 1.*lgt)` 用来估计当前云点朝太阳方向是否仍在密度里，再通过 smoothstep 压暗。它不是多重散射，但能让云体有明暗层次。相机沿 `path(ro.z)` 做横向摆动，云海相对于相机产生低空飞行感；`lensFlare()` 用角度 mask、噪声和五边形形状做镜头光斑，让画面更像航拍镜头。
 
 手册中应强调它的结构优势：先入口查找，再局部体积积分，再用一次光向采样做阴影。这比全程固定步进更适合实时云海。局限是密度和镜头高度强绑定，换成俯视或近距离穿云需要重新调 `map`、步长和阴影采样，否则云层容易变成平板雾或噪声墙。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“云海体积渲染 / 飞行镜头”。本地样张是贴近云层表面的低空视角；源码用噪声纹理驱动 `noise(vec3)`，再由 `map()` 组织云层边界，`march()` 找入口，`marchV()` 做体积累积。
+
+它和纯天空云、全屏雾、抽象体积噪声需要分开讲。它的重点不是云朵轮廓图案，而是“高度边界云层 + 路径相机 + 局部体积积分”的组合；`mapV(pos + lgt)` 的一次光向采样提供廉价阴影，`lensFlare()` 和相机 path 强化航拍/穿云镜头感。
+
+源码包含 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License 注释。知识库中按 CC BY-NC-SA 案例标记，适合学习结构和技术拆解。

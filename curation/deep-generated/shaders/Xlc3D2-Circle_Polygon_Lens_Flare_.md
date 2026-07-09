@@ -94,3 +94,11 @@ Circle & Polygon Lens Flare  是一个图像后处理或屏幕滤镜效果。代
 - Generated card: `curation/generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md`
 - Local folder: `assets/love-top-1000/000133-Xlc3D2-Circle_Polygon_Lens_Flare_`
 - Thumbnail: `assets/love-top-1000/000133-Xlc3D2-Circle_Polygon_Lens_Flare_/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是纯 screen-space 程序镜头光晕案例，源码没有明确统一许可证；metadata 中 musicstream 不参与视觉逻辑。它应放在 material.postprocess-color / procedural lens flare 节点，而不是音频响应。
+
+教学拆解应围绕光源屏幕位置：`sun` 生成主光源径向亮斑和角向 frill，`circle` 叠加 glow、ring、小亮点和多边形鬼影，`regShape` 根据角度分区生成正多边形光圈形状；主循环沿屏幕中心到光源的轴线放置约 10 个 flare ghost。鼠标可指定光源位置，否则用时间自动移动。
+
+质量边界：没有遮挡检测、HDR 场景输入或真实镜头模型，只是程序叠加层。手册中应把它作为“给已有场景叠加 flare 的屏幕空间方法”，后续接入真实场景时需由 3D 光源投影提供屏幕坐标和可见性。

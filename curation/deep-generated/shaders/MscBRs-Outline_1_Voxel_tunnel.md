@@ -110,3 +110,11 @@ p += rd * mask;
 DDA 初始化值得逐行讲：`p = floor(ro) + .5` 把起点落到当前 voxel 中心，`drd = 1. / abs(rd)` 是射线跨过一个格子的轴向参数增量，`side` 记录到下一个 x/y/z 边界的距离。循环里的 `mask = step(side, side.yzx) * step(side, side.zxy)` 选择最近边界所在轴，然后只沿这个轴推进 `side` 和 `p`。每进入一个新 voxel，就用 `de(p) < 0.` 测试中心点是否进入体积。
 
 教学时可以把它和普通 sphere tracing 隧道并排讲：同一个场函数，march 策略不同，视觉语言完全不同。体素面方向由 `mask` 提供，因此颜色可以直接按 x/y/z 面变化；glow accumulation 则弥补 DDA 中心采样的硬块感，让画面有透明发光层。复用时适合做 voxel tunnel、栅格迷宫、Minecraft 风格 raycast 和体素化 SDF，不适合作为连续光滑表面的法线参考。
+
+## 质量审计记录
+
+审计结论：这是 live-coding 风格的 3D DDA 体素隧道案例，源码标注 Shadertoy 默认 CC-BY-NC-SA。它应放在 geometry.voxel-grid / voxel ray traversal 节点，而不是平滑 SDF tunnel 或普通 raymarch 分类。
+
+教学拆解应明确“场函数”和“推进策略”分离：`de` 仍定义弯曲 inverted cylinder tunnel、octahedron 和 glow 累积，但主循环用 `floor(ro)+.5` 初始化当前 voxel，`drd` 记录轴向跨格成本，`side` 记录到下一个网格边界的距离，`mask` 选择最近轴并跨入相邻 voxel，再用 `de(p)<0` 对 voxel 中心做 occupancy test。面方向 mask 直接提供体素着色信号。
+
+质量边界：中心点采样的几何精度不同于连续 SDF 表面，颜色和 glow 偏 demoscene 经验参数。手册中应配 sphere tracing 与 DDA 的对照流程，帮助学习者理解同一个 `de` 在不同 traversal 下会变成不同视觉。

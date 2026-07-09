@@ -68,3 +68,11 @@ Image pass 是这条完成度的另一半。它读取 Buffer A 后叠两层 `blu
 - Generated card: `curation/generated/shaders/4fsXDj-Space_Orb.md`
 - Local folder: `assets/love-top-1000/000128-4fsXDj-Space_Orb`
 - Thumbnail: `assets/love-top-1000/000128-4fsXDj-Space_Orb/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 2D sphere-coordinate toon planet 与后处理 glow 的案例，应放在 natural.space-planet-nebula / stylized screen-space planet 节点。它不做真实 3D raymarch，而是在 Buffer A 中用屏幕空间球面坐标和 domain-warped FBM 合成行星表层，再由 Image pass 完成发光与调色。
+
+教学拆解应分两 pass：Buffer A 把屏幕 uv 近似映射到球面采样坐标，鼠标拖拽改变采样偏移；`wn()` 生成 terrain、cloud、cloud shadow 三组噪声，并通过 posterize/阈值分出深海、浅海、陆地、植被、云层和云影；球外 Voronoi 星点、边缘 atmosphere、outer glow 和阴影高光建立太空读法。Image pass 再叠 blur glow、vignette、ACES 和细噪声。
+
+质量边界：拖拽是采样偏移，不是完整球体姿态；地貌和云层是风格化合成。手册中应把它和解析行星、crater/protoplanet 类条目对照，明确这是 UI/插画式 planet pipeline。

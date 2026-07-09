@@ -48,3 +48,11 @@ shader 用 `sdf` raymarch 一个被噪声扰动的泡状体，`calcNormal` 求�
 - 标签建议：薄膜干涉、色散、Fresnel、cubemap 反射折射、多波长采样、膜厚纹理。
 - 教学中应注明这是 fast approximation，适合实时 shader，不是完整光学模拟。
 - 可与普通玻璃、彩虹油膜、soap bubble、chromatic aberration 案例互相索引。
+
+## 质量审计记录
+
+审计结论：这篇应归入 fast thin-film interference / spectral sampling approximation / Fresnel refraction material。它不是彩虹后期滤镜，而是把薄膜厚度、视角、Fresnel、色散和 cubemap 环境采样组织成实时近似材质。
+
+教学手册中建议按光路拆解：先用 `sdf` 得到轻微噪声扰动的泡泡表面，再由 `fancyCube(iChannel1, normal, THICKNESS_CUBEMAP_SCALE, 0.0)` 取膜厚；`wavelengths0/1` 给 6 个波长样本，`IOR + iorCurve(wavelengths) * DISPERSION` 产生波长相关折射率，`attenuation` 用膜厚和 `dot(normal, rd)` 的 cosine 生成干涉条纹。命中后同时算反射 `reflect` 和 6 条折射 `refract`，最后用 `resampleColor` 折回 RGB。
+
+质量边界：源码未见明确许可证，且依赖 cubemap 与膜厚纹理。它是性能优先的视觉近似：`iorCurve` 很简化，`attenuation` 也不是完整物理相位推导；教学书中应把它标成实时薄膜干涉近似，而不是严谨光学模拟。

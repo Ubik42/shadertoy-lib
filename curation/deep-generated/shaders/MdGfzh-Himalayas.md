@@ -7,7 +7,7 @@ author: reinder
 source_url: https://www.shadertoy.com/view/MdGfzh
 local_folder: assets/love-top-1000/000433-MdGfzh-Himalayas
 render_sample: artifacts/render-samples/MdGfzh-Himalayas.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_4_terrain_cloud_reprojection_pipeline_quality
 ```
 
 ## 视觉判断
@@ -47,3 +47,11 @@ Himalayas 是这批自然场景里最接近“完整生产管线”的样本。C
 Image pass 的人物和旗帜非常值得在教学里强调。宏大的山云系统容易失去尺度，作者用一个 2D SDF humanoid 放在固定世界位置，并用 plane intersection 判断是否被地形遮挡。这个小剪影让雪山高度、云层厚度和摄影机距离立刻有了参照，是场景构图层面的关键技术。
 
 迁移时可以把它拆成四个可学习模块：预计算/缓存云形状、地形高度场与雾、体积云积分与自阴影、最终合成和尺度参照。它不适合直接作为轻量 shader 复制，但非常适合当“复杂自然场景如何拆 pass”的课程案例。真正项目化时，还需要把 trial-and-error 的云 coverage 参数、重投影重置条件和分辨率依赖整理成可配置系统。
+
+## 质量审计记录
+
+这篇应归到“大型自然场景管线 / 高度场雪山 / 实时体积云 / temporal reprojection”。它不是单一云 shader，也不是单纯地形 shader，而是完整多 pass 场景组织案例。本地样张中的电影宽银幕、雪山、体积云、雾化远景和小人尺度参照都来自 Image、Buffer C、Buffer D 的协作。
+
+源码的 pass 划分是核心：Buffer A 生成云基础 lookup；Buffer B 把 32x32x32 Worley detail volume 打包进 2D buffer；Buffer C 用 `terrainMap()` 渲染雪山高度场并做 temporal reprojection；Buffer D 用 `cloudMapBase()`、`cloudMapDetail()`、`renderClouds()` 和 `renderCloudLayer()` 进行体积云积分、自阴影和重投影；Image pass 再合成 terrain/cloud、添加 humanoid/flag、lens flare、letterbox 和调色。
+
+教学上应把它拆成“缓存噪声资源、地形高度场、体积云积分、自阴影、重投影降噪、尺度参照、最终合成”七层。源码明确标注 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International，并引用 HZD、Frostbite、Elevated、Rain Forest 等技术来源；知识库中要强调它是综合管线案例，不适合作为轻量可直接移植 shader。

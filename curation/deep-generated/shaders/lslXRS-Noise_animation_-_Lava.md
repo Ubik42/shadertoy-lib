@@ -52,3 +52,10 @@ Noise animation - Lava 是 nimitz flow noise 系列中很干净的“二维流�
 - 教学书中和 `MdlXRS-Noise_animation_-_Flow` 合并成 flow-noise 系列章节。
 - 可补 `mix(bp,p,advection)` 的动图或参数说明，帮助理解“粘性/流向”。
 - 前端标签建议补 flow-noise、lava-texture、gradient-advection、cc-by-nc-sa。
+## 质量审计记录
+
+审计结论：这篇应归入 nimitz flow-noise series / gradient advection lava texture。它是纯 2D 程序纹理，不是体积火焰或真实熔岩流体；学习价值在“噪声梯度如何变成流动方向”。
+
+教学手册中建议和 `MdlXRS-Noise_animation_-_Flow` 成对讲：本篇用 `gradn` 对噪声纹理做中心差分，再把梯度经 `makem2` 旋转后位移当前 octave 坐标；`p += time*.6` 与 `bp += time*1.9` 分开控制主坐标和感知流速；`p=mix(bp,p,.77)` 是平流强度旋钮；`sin(noise(p)*7.)` 形成 ridged 亮暗，`vec3(.2,.07,.01)/rz` 把暗底变成亮裂缝。
+
+质量边界：源码为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。前端分类应标为 animated procedural texture / flow-noise，而不是 fire-volume。

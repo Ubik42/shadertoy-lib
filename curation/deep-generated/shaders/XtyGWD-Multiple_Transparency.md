@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 材质层也支撑了多透明表现。`Scene_GetSurfaceInfo()` 为 glass、wine、gloss paint 等物体设置不同 R0、smoothness、transparency 和 refractive index；玻璃区域还会根据局部位置和纹理调整透明度，酒液单独使用高透明度和颜色。Image pass 再读取 Buffer A 的颜色与 CoC，使用黄金角 32 taps 做景深 gather，最后用暖色 tonemap/color grade 把技术 demo 变成静物摄影感。
 
 手册中可把它和 `Refraction + post proc` 对照：`Refraction + post proc` 是单条光线在一个抽象玻璃体内有限反弹，代码短、流程集中；本篇是多个透明对象的栈式分支和反向合成，代码更重，但更接近真实场景里“杯子、液体、玻璃球同时出现”的问题。学习重点应是 ray tree 管理，而不是把它误读成完整 path tracing。
+
+## 质量审计记录
+
+审计结论：这是多层透明、反射/折射 ray tree 和景深后处理的高级案例，源码没有明确统一许可证。它应作为透明材质章节的核心工程样本，重点是 GLSL 无递归环境中的光线栈管理。
+
+教学拆解应围绕 `RayInfo rayStack[12]`：前向阶段从主光线展开反射/折射 child，记录介质折射率、所在对象、能量权重和 child index；反向阶段从 stack 尾部合成子光线颜色，并叠加吸收、环境和 FX。材质层再讲 glass/wine/gloss paint 的 R0、smoothness、transparency 和 refractive index 差异。
+
+质量边界：固定栈大小会截断复杂透明，折射/吸收/DOF 都是演示级近似；代码结构较重。手册中应把它与单物体折射、普通 path tracing bounce 和屏幕后处理景深分层对照。

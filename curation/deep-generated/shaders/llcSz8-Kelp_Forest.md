@@ -46,3 +46,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：缺口是 musicstream；视觉主体完全程序生成，没有真实鱼/海带模型资产。音乐缺失不影响源码和主要视觉学习。
 - 当前预览问题：静态截图可看整体水下森林，但不能验证鼠标环视、宏开关和高负载全效果；完整效果性能压力大。
 - 知识库用途：适合作为“procedural underwater ecosystem”“SkipCell 加速重复对象”“鱼/海带/气泡 SDF”“caustics + fog 水下氛围”的案例。
+
+## 质量审计记录
+
+审计结论：这篇应归入 procedural underwater ecosystem / repeated-cell SDF scene。它的核心是鱼、海带、气泡在重复 cell 中的程序放置与空 cell 跳过，不是模型资产展示，也不是必须依赖音频的音乐可视化。
+
+教学手册中建议重点讲 `Repeat`、`SkipCell` 和 `de` 结构。`map(p,rd)` 对鱼、海带、气泡分别构造重复网格，用 hash 决定当前 cell 是否存在对象；不存在时用 `SkipCell(q,rd)` 一步跳到下个 cell，避免在空水体里做 200 步细 march。材质上鱼体把 body、tail、eye、fin 等辅助距离存入 `de`，海带和气泡也用 material id 分支；水下氛围由 `background`、`WaterSurface`、`Caustics`、fog 和 Fresnel/SSS 近似共同完成。
+
+质量边界：源码标注 CC BY-NC-SA 3.0；`shader.json` 有 SoundCloud `musicstream`，但主体视觉由程序生成，音频缺失不影响分类。作者说明完整效果全屏很重，学习时可用 `FISH_ONLY`、`KELP`、`BUBBLES` 宏拆开理解性能和模块。

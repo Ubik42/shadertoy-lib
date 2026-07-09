@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/4s23zz
 local_folder: assets/love-top-1000/000355-4s23zz-Warping_-_procedural_1
 render_sample: artifacts/render-samples/4s23zz-Warping_-_procedural_1.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_domain_warp_fbm_foundation_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ Warping - procedural 1 是 domain warping 的基础示范：它先用普通 valu
 它还用两次邻近采样手工估计 2D 高度场法线：`func(q+ex)-f` 和 `func(q+ey)-f` 构成坡度，再用一盏斜向光做浅浮雕。这个技巧很适合教学，因为它说明“纯 2D 程序纹理也可以通过标量场导数获得表面感”，不需要真实几何或 normal map 文件。
 
 迁移时应把它归纳成一个三段模板：先决定基础噪声和 octave 旋转矩阵，再决定 warp 链路的频率和幅度，最后把中间 warp 向量暴露给调色/法线。它适合做大理石、云纹、腐蚀图、能量纹、魔法液体、UI 背景和材质 mask；如果想做真实流体，则需要额外的速度场、压力解算或反馈状态，不能只靠这类静态函数。
+
+## 质量审计记录
+
+这篇应归到“domain warp fBM 基础 / 程序材质纹理 / 2D 标量场法线”。本地样张是浅绿、灰白、褐色的流纹/大理石式图案，所有流动感来自函数坐标扭曲，不是反馈流体。
+
+源码核心是 `func(q, out o, out n)`：`fbm4_2(q)` 先生成低频二维 offset `o`，`fbm6_2(4.0*o)` 再生成二级位移 `n`，最后在 `p = q + 2.0*n + 1.0` 上重新采样 `fbm4()` 得到强度 `f`。颜色不只使用 `f`，还使用 `dot(n,n)`、`o.y`、`abs(n.x)+abs(n.y)`；邻近采样 `func(q+ex)`/`func(q+ey)` 估计 2D 高度场法线并做浅浮雕光照。
+
+教学上它是 warp 系列的基础范式，适合放在 Warping 2、Base warp fBM、电噪声和云纹之前。授权同样严格：IQ 头部声明禁止托管、展示、分发、商用/非商用项目、NFT 和 AI 训练，只允许教育材料中链接 URL、署名和未修改截图。

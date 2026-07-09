@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：texture de-tiling、random offset、textureGrad、mipmap、crossfade、iq。
 - 手册中应画出 `low-frequency random -> two offsets -> gradient-preserved blend`。
 - 可与简单 noise overlay 区分：本条重点是保持原纹理细节而减弱重复。
+
+## 质量审计记录
+
+审计结论：这是 IQ 的 MIT 授权工程型纹理去重复参考，价值在于解决贴图平铺重复，而不是生成程序纹理。它应放在“纹理采样与反平铺”主题下。
+
+教学拆解应强调三个点：低频噪声纹理决定局部 tile 编号，两组 offset 采样同一张主纹理，`textureGrad` 保留导数以维持正确 mipmap；最后用颜色差异参与混合权重，减轻硬切换。这个流程比单纯随机 UV 偏移更稳定，适合作为实际项目技巧讲解。
+
+质量边界：它依赖两张输入贴图；对有强语义方向、文字或结构边缘的纹理可能产生重影和局部错位。学习时应同时展示适用纹理与不适用纹理，避免把它误解为万能去重复方案。

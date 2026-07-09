@@ -52,3 +52,11 @@ Raymarch 最多 64 步，交点法线用中心差分。主函数做 2x2 超采�
 - 标签建议：torus interior、gyroid field、distance-field fusion、Fresnel material、2x2 supersampling、abstract tube。
 - 手册中建议解释 `length(vec2(baseDistance, patternField))-r` 这种融合写法。
 - 可和纯颜色 gyroid 贴图区分：本条 gyroid 参与几何距离。
+
+## 质量审计记录
+
+审计结论：这是一个 torus 壳层与 gyroid 周期场融合的 SDF 案例，源码没有明确统一许可证。它的独特性在于 gyroid 不是颜色纹理，而是直接参与距离场，形成真实起伏和孔纹。
+
+教学拆解应先讲 torus-like 壳层距离和 `abs(d)` 产生的内外厚壁，再讲 `G(p)` gyroid 场如何与基础距离一起进入 `length(vec2(d,g))-.3`。这个“把图案场升维为几何”的写法非常适合与普通贴图/颜色噪声对照。
+
+质量边界：材质是抽象粉紫高光，不对应真实陶瓷或液体；主体视觉依赖 Fresnel、半球光和 2x2 超采样。手册中应把它作为距离场融合技巧，而不是 torus 基础建模教程。

@@ -7,7 +7,7 @@ author: 0b5vr
 source_url: https://www.shadertoy.com/view/cs2GWD
 local_folder: assets/love-top-1000/000559-cs2GWD-20221105_inercia_intended_one
 render_sample: artifacts/render-samples/cs2GWD-20221105_inercia_intended_one.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_musicstream_sdf_device_generator_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：没有模型或贴图资源；外部 musicstream ch0 被实际采样，`texture(iChannel0, vec2(march.grid.h.z,0)).x` 驱动 LED 条的点亮高度。缺音频时主体控制台仍能渲染，但部分音频响应会退化成 fallback 或静态表现。
 - 当前预览问题：静帧可信；资源缺口集中在音频流，不影响模块化 SDF 结构判断。
 - 后续排查动作：导出有 synthetic FFT 和无音频两种对照；知识库拆“grid-cell procedural device generator”“audio-driven LED material channel”“cell boundary stepping for panel fields”三个条目。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“模块化 SDF 设备生成器”，并保留“musicstream 驱动材质通道”的副标签。样张是大量控制台模块构成的倾斜设备平面；源码里 `dogrid()`、`pcg3df()`、`map()`、`sdbox()` 和 `lofi/lofir` 才是主体结构。
+
+它的独特学习点是 cell boundary stepping 与 SDF marching 的结合：射线既要沿网格单元边界前进，也要按当前单元内的设备 SDF 距离前进。每个 cell 用稳定 PCG 随机选择 speaker、EQ、kaosspad、knob、fader、button、meter、jack 等模块，形成“大量相似但不重复”的电子设备景观。
+
+音频判断也已校准：metadata 的 ch0 是 `musicstream`，源码实际用 `texture(iChannel0, vec2(march.grid.h.z,0)).x` 驱动 LED/仪表高度。缺少外部音频时主体控制台仍成立，但 LED 响应会退化。本地源码未见明确开源许可文本，知识库中按学习分析归档。

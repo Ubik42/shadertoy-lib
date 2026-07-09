@@ -7,7 +7,7 @@ author: nimitz
 source_url: https://www.shadertoy.com/view/MdG3Dd
 local_folder: assets/love-top-1000/000298-MdG3Dd-Synaptic
 render_sample: artifacts/render-samples/MdG3Dd-Synaptic.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_particle_state_feedback_synaptic_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,13 @@ Buffer B 的渲染方式不是把粒子投影成点 sprite，而是对每个屏�
 画面成立的另一半是历史反馈。Buffer B 读取自己的上一帧，把当前粒子贡献加进去后乘以 0.9975 衰减。这个系数非常接近 1，所以光轨会保留很久，形成神经突触般的放射网。教学上可以把它拆成三层：状态积分决定运动、ray-space 距离决定即时发光、反馈衰减决定时间残影。
 
 迁移时，它适合做能量束、虫洞流线、神经网络可视化、魔法粒子、抽象音频视觉等效果。需要注意它没有粒子间碰撞或连边逻辑，复杂感主要来自 3D 运动投影和长时反馈；如果要让它更像真实拓扑网络，下一步应在状态 texture 里增加邻接关系、生命周期或按簇聚合的 attractor。
+
+## 质量审计记录
+
+这篇应归入“显式粒子状态 + 屏幕反馈光轨”，不是流体模拟或真实神经突触模型。画面中的绿色放射网络来自 3D 粒子运动、ray-space 距离发光和历史 buffer 衰减叠加。
+
+Buffer A 把纹理纵向区域分成速度表和位置表：低 y 存 velocity，高 y 存 position。`update()` 每帧给速度加入 hash 扰动，并在随机游走和向原点回拉之间按时间混合；位置按速度积分。初始化阶段从噪声纹理写入随机速度和位置。
+
+Buffer B 对每个屏幕像素构造 camera ray，遍历约 140 个粒子，用粒子到 ray 的最近距离换算发光贡献。每个粒子还在一帧内沿速度预积分 7 次，避免高速运动断线。随后 Buffer B 读取自己的上一帧，加上当前贡献并乘以 `0.9975`，形成长寿命残影。
+
+源码声明 CC BY-NC-SA 3.0。教材应强调三层分工：状态 texture 决定运动，ray-space 距离决定即时光丝，反馈衰减决定时间轨迹；如果要做真实拓扑网络，需要额外加入连边、生命周期或簇结构。

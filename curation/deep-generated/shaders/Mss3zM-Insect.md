@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/Mss3zM
 local_folder: assets/love-top-1000/000196-Mss3zM-Insect
 render_sample: artifacts/render-samples/Mss3zM-Insect.png
-deep_status: reviewed_code_preview_failed_restricted
+deep_status: reviewed_code_preview_failed_restricted_quality_audited
 ```
 
 ## 视觉判断
@@ -45,3 +45,13 @@ deep_status: reviewed_code_preview_failed_restricted
 - 源码确认：`path()` 给身体中心轨迹；每帧按时间相位更新 6 个脚点，`solve()` 做两段腿 IK；`sdMonster()` 用 ellipsoid 身体、负形状眼部、两段 `sdSegmentH` 腿和 smooth union 组成生物 SDF；地形使用纹理高度场，材质用 `textureGrad` 做过滤采样。
 - 复用边界：这条只记录“无状态生物动画 + IK + SDF 角色”的方法论；受限源码不进入训练或可复用代码库。
 - 后续动作：如果重渲染仍失败，先定位是哪一个 `texture*` overload 没被本地 transpile/GLSL 版本支持，再临时关闭 volume 采样验证 SDF 生物本体。
+
+## 质量审计记录
+
+本条的主学习对象是程序化生物角色，而不是地形。地形高度场只是为昆虫行走提供落脚和相机参照；真正值得学习的是“无状态生命动画”：身体沿 `path(atime)` 前进，六条腿按时间相位生成脚点，再用两段 IK 解膝关节，最后由 ellipsoid 身体、眼睛负形状和分段腿 SDF 平滑合并成角色。
+
+分类上应进入“生物与角色 / 动物_怪物”或学习路线中的“SDF 基元组合 + 程序角色动画”。辅助标签可保留 heightfield、textureGrad、volume texture、normal/shadow/AO、restricted rights、preview issue。当前视觉树把它偏到山地地形，是因为文档里 terrain/heightfield 词频很高，规则需要用 Insect/Monster/六足/IK 等强锚点纠偏。
+
+教学书里可以把它放在“角色不是模型资源也能成立”的小节：角色结构完全由 SDF 与时间函数构建，没有骨骼资产和 mesh；IK 也不是物理模拟，而是每帧解析求解。读者应先画出 Monster 结构体字段、脚点相位和 `solve()` 约束，再看 shading。
+
+权利边界必须醒目保留：源码声明不能分发、不能用于商业或非商业项目，也不能训练 AI 模型。本知识库只保留个人学习笔记和方法摘要，不抽取可复用代码片段。

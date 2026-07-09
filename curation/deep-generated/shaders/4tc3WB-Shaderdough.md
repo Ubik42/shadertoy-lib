@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：icosahedron folding、symmetry domain、face index、topology twist、soft SDF material、seamless loop。
 - 手册中应画出折叠域如何同时产生距离场和颜色索引。
 - 可与普通 noise twist 区分：本条 twist 轴由多面体最近顶点决定。
+
+## 质量审计记录
+
+审计结论：这是一个高阶 SDF 雕塑案例，核心是二十面体对称域折叠、indexed material 和沿局部拓扑的 twist deformation。它适合放在“对称域与形变”高级章节。
+
+教学拆解应先讲 `initIcosahedron` 如何建立折叠平面，再看 `pModIcosahedronIndexed` 如何把空间折回基本域并留下索引用于配色。`pTwistIcosahedron` 的价值在于它不是普通全局 twist，而是围绕最近顶点/对称关系产生局部扭转，最后由 `map` 同时返回距离、颜色和材质信息。
+
+质量边界：源码注释引用 HG_SDF、knighty、IQ palette 和 tdhooper 等来源，但没有明确统一许可证；整理时应保留这些 provenance。该技巧高度依赖二十面体对称结构，不应包装成通用形变函数。

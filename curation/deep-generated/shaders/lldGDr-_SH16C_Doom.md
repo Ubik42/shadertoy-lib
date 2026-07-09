@@ -83,3 +83,11 @@ Image pass 不只是最后输出颜色。它还要渲染 HUD 百分比、生命/
 - 资源判断：没有模型资源；Doom 地图、实体、贴图和字体都被编码进 shader 数据/程序纹理。缺口报告仅列 SoundCloud musicstream，音乐是氛围输入，不是模型或材质资产来源。
 - 当前预览问题：需要 state buffer 经过 boot、skill select、init level、game running 几个状态；静态自动截图停在黑暗前端帧是合理失败模式。
 - 教学定位：放入“Shader 内游戏引擎 / Doom Sector Trace / Packed Entity System / 程序化 HUD”旗舰章节；预览侧应固定按键启动并分别导出 Map buffer、State buffer、Buffer D 和最终 Image。
+
+## 质量审计记录
+
+审计结论：这是 shader 内游戏引擎级别的 capstone，不是普通视觉 shader。它的核心价值在 Doom-style sector/sidedef trace、packed state、实体系统、输入、HUD 和多 pass runtime 组织；本地黑屏/前端帧不代表源码价值低。
+
+教学拆解应围绕系统架构而不是单个函数：Common 定义数据访问和 game state API，Buffer A 提供地图/字体/消息/静态数据页，Buffer C 是输入与游戏逻辑 update loop，Buffer D 做 sector trace 与实体/场景渲染，Image 合成低分辨率画面、HUD、武器和地图。关卡主体不是 SDF，而是 portal/sector 拓扑遍历。
+
+质量边界：需要 keyboard、mouse、多 buffer feedback 和启动状态机，静态截图很难代表可玩状态；musicstream 是氛围输入，不是模型资产。手册中应把它作为旗舰系统拆解案例，学习数据组织和渲染范式混合，不适合初学者直接复刻。

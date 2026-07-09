@@ -74,3 +74,11 @@ watercolor 应放在“视频风格化 -> 梯度导向采样 -> 纸面媒介合�
 - Generated card: `curation/generated/shaders/ltyGRV-watercolor.md`
 - Local folder: `assets/love-top-1000/000131-ltyGRV-watercolor`
 - Thumbnail: `assets/love-top-1000/000131-ltyGRV-watercolor/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 的视频水彩风格化 pipeline，应放在 material.postprocess-color / gradient-guided media stylization 节点。它不是单纯 blur/posterize，而是把视频梯度、方向性采样、纸纹和颗粒组合成屏幕空间水彩媒介效果。
+
+教学拆解应按三层讲：预处理层用 `getCol/getCol2` 对绿幕视频做不同背景替换；采样层用 `getGrad/getGrad2` 得到两套亮度梯度，`pos/pos2` 沿梯度法线拉出边缘笔触，`pos3/pos4` 沿梯度方向加噪声漂移生成颜色 wash；合成层把轮廓层和颜色层相乘，再叠加暖白纸色、纸张纹理、随机颗粒和暗角。它是学习“媒介质感由多个屏幕层叠成”的好样本。
+
+质量边界：效果依赖视频素材和纸纹输入，对非绿幕素材未必稳定；24 次迭代成本也不低。手册中应保留授权约束，并把它和其它视频风格化条目按 pipeline 差异对照。

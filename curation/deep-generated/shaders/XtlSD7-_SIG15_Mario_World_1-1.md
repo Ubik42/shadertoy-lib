@@ -7,7 +7,7 @@ author: knarkowicz
 source_url: https://www.shadertoy.com/view/XtlSD7
 local_folder: assets/love-top-1000/000536-XtlSD7-_SIG15_Mario_World_1-1
 render_sample: artifacts/render-samples/XtlSD7-_SIG15_Mario_World_1-1.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_sound_sprite_crt_mario_remake_quality
 ```
 
 ## 视觉判断
@@ -44,3 +44,11 @@ Image pass 超过 1400 行，Sound pass 431 行。视觉部分用 `SPRITE_DEC` �
 sprite 系统是第二个重点。大量 `Sprite*` 函数用压缩数字常量和 `SPRITE_DEC`/`SPRITE_DEC2` 解码每个像素的调色板索引，避免外部贴图依赖。Mario 的跳跃、落地、吃蘑菇变大、旗杆动作并不是物理模拟，而是由多个关键时间点、正弦弧线和暂停段拼出的 timeline。它不是可玩游戏，但它非常适合教学“如何用时间轴脚本复刻一段游戏流程”。
 
 Sound pass 同样值得进入手册。方波、正弦、锯齿、噪声被封装成主旋律、和声、低音、鼓点和游戏音效；`OverworldMelody` 等函数用 note pattern 宏排乐句，`GameSounds` 再按跳跃、顶砖、金币、踩敌、下旗杆等时间点叠加音效。最后的 CRT 曲面、暗角、扫描线和 grille 把代码画出的像素统一成电视显示。教学拆解时应按“像素网格 -> sprite 解码 -> 关卡时间轴 -> chiptune sound -> CRT 后期”五层读。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“复刻型媒体管线 / sprite + Sound + CRT”。样张是 NES Mario 1-1 的 CRT 电视显示效果；源码同时包含 1400 行级别的 Image pass 和 Sound pass，不能只按像素画或游戏截图分类。
+
+学习价值在五层结构：第一层是屏幕量化到 NES 像素网格；第二层是 `SPRITE_DEC/SPRITE_DEC2` 从压缩数字常量解码 sprite；第三层是 `DrawGame()` 以世界坐标和时间轴脚本推进关卡、Mario、敌人、旗杆和城堡；第四层是 `OverworldMelody/Harmony/Bass/Drums` 与 `GameSounds()` 合成 chiptune 音乐和音效；第五层是 `CRTCurveUV()`、`DrawVignette()`、`DrawScanline()` 统一成复古显示。
+
+授权边界上，这是明确的商业游戏场景和音乐复刻/致敬案例，本地源码未见通用开源许可文本。知识库中应把它作为“如何在 shader 内组织完整复古媒体流程”的教学案例，而不是可直接复用的游戏素材。

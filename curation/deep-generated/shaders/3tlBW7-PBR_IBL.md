@@ -113,3 +113,11 @@ PBR + IBL 是一个在 Shadertoy 中实现完整 PBR/image-based lighting 管线
 - Generated card: `curation/generated/shaders/3tlBW7-PBR_IBL.md`
 - Local folder: `assets/love-top-1000/000138-3tlBW7-PBR_IBL`
 - Thumbnail: `assets/love-top-1000/000138-3tlBW7-PBR_IBL/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 MIT 授权的完整 PBR/IBL 预计算管线样本，是材质教学手册的核心工程条目。它应放在 material.pbr-brdf / split-sum IBL 节点，而不是普通材质球或单一光照 demo。
+
+教学拆解应按数据依赖讲：Buffer A 保存相机和重算标记；Buffer B 从 cubemap 生成 equirectangular 环境图并把 diffuse spherical harmonics 写进少量状态像素；Buffer C 根据环境图生成 roughness prefilter atlas 和 BRDF integration LUT；Image pass 的 `getIrradiance` 再组合直接光、SH diffuse、prefiltered specular、BRDF LUT、Fresnel、金属度、粗糙度、各向异性和 triplanar detail normal。这样能解释引擎里为什么需要 irradiance、prefilter 和 LUT，而不是每帧硬算积分。
+
+质量边界：Shadertoy cubemap 非 HDR，代码有亮度补偿；atlas 布局和左上角状态像素是 Shadertoy 工程约束下的实现，不是通用 API。手册中应配 BufferB/BufferC/最终材质球截图，并保留 MIT 作者来源。

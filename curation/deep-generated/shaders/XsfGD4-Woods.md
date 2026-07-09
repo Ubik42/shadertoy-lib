@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：程序森林、地形 SDF、树木网格、蘑菇、材质参数打包、萤火虫 glow。
 - 手册中应拆成 placement、raycast、material、lighting、atmosphere 五层。
 - 权利说明保持在知识库内部，教学重点是架构拆解和技术迁移。
+
+## 质量审计记录
+
+审计结论：这篇应归入 procedural forest scene architecture / terrain-tree-material packed SDF。它不是泛化森林系统，而是围绕固定低机位镜头精心组织的一次性程序自然场景。
+
+教学手册中建议按五层讲：`terrain` 和 `treeBase` 先定义地形与树根网格；`map` 在同一个距离函数里处理地面、树干和蘑菇，并把材质 id 与局部参数打包到 `suvw`；`raycast` 做 128 步以内的距离推进；`shade` 按地面、树皮、蘑菇分支读取四张纹理并混合材质；`moveLights` 与 `doFirefly` 再把移动点光和 analytic glow 加入氛围。这个案例适合讲复杂场景 shader 的分层组织，而不是逐行照抄。
+
+质量边界：源码开头是 IQ 的严格教育用途声明，不能托管、分发、改作发布、商用/非商用产品使用、NFT 或 AI 训练；知识库内只能作为学习拆解和链接引用。运行上依赖四张纹理，构图和镜头固定，作者也说明场景规则重复且运行较慢。学习重点应放在结构和取舍，而不是复用源码。

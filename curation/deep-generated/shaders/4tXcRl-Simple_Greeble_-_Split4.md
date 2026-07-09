@@ -63,6 +63,13 @@ Pass 结构如下：
 
 它是大型单文件，宏开关很多，教学时应拆成四层图：Split4 模板、tile 挤出、战壕装配、相机/光照/激光。授权是 CC BY-NC-SA，且主题有明显 fan-art 风险，适合作为程序 greeble 方法学习，不应被当成可直接复用的商业资产。
 
+## 质量审计记录
+
+- 分类确认：应放在 SDF primitive/程序 greeble/shape grammar 章节。它不是普通战壕模型，而是 Split4 矩形语法驱动的人造科技表面。
+- 技术可信度：现有分析准确说明 split 模板、hash 参数、tile 挤出、战壕装配、warpTrace 粗跳、LOD、AO/阴影/激光和 CC BY-NC-SA 授权。需保留 fan-art 风险提示。
+- 学习价值：适合讲“规则切分如何产生硬表面密度”。读者能从模板、递归、局部挤出到场景装配逐层理解 greeble。
+- 对照关系：可与 HardSurface Sphere、Simple Greeble 其他变体、Quadtree Prisms 和程序建筑案例对照；本例代表矩形 shape grammar 的高密度场景化应用。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4tXcRl-Simple_Greeble_-_Split4.md`

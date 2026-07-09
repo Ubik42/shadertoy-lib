@@ -62,3 +62,11 @@ deep_status: reviewed_visual_and_code_audio_contract
 - 资源判断：没有模型、普通贴图或外部几何资源；依赖一个 mp3 music 输入，本地 metadata 已记录该 music 资源存在。
 - 当前预览问题：黑底/横带是缺少有效 music texture 的预期退化，不代表 shader 失败。
 - 后续排查动作：为 audio 支持补固定正弦、扫频和脉冲三种测试输入，导出 row0 FFT 与 row1 waveform 对照；知识库可以拆“Shadertoy 512x2 audio texture contract”“texelFetch discrete audio sampling”“audio tutorial classification”三个条目。
+
+## 质量审计记录
+
+审计结论：这篇应归入 Shadertoy audio input contract / 512x2 music texture / API tutorial。它的价值不在视觉复杂度，而在准确说明 row 0 FFT、row 1 waveform 的输入布局。
+
+教学手册中建议作为音频章节第一节：横坐标映射 `tx=int(uv.x*512.0)`，`texelFetch(iChannel0, ivec2(tx,0),0)` 读取频谱，`texelFetch(iChannel0, ivec2(tx,1),0)` 读取时域波形；FFT 用于彩色柱状能量，waveform 用 `abs(wave-uv.y)` 画示波器曲线。这里必须强调 `texelFetch` 的离散语义，避免普通 `texture` 插值把频段和采样混掉。
+
+质量边界：源码未见明确许可证。本地预览黑底横带是缺少有效 music texture 的预期退化；前端要把它作为音频输入测试用例，而不是当作“视觉失败”样本。

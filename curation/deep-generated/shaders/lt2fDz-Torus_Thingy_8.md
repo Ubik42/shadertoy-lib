@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：发光 SDF、torus 截面、周期折叠、非保守 march、近距离 glow、NC-SA。
 - 可与严格 SDF torus 对比，说明“看起来像实体”与“距离场可保守追踪”不是一回事。
 - 手册中建议把 `length(p.xy)-R` 到 `fract(q)` 的变形过程画成截面示意。
+
+## 质量审计记录
+
+审计结论：这篇应归入 CC BY-NC-SA emissive torus/knot field / non-conservative glow march / blackbody-style energy coloring。它不是严格实体 torus，而是利用 torus 截面和周期折叠构成的发光通道。
+
+教学手册中建议从 `q = vec2(length(p.xy)-6., p.z)` 讲起：这一步把 3D 点压到标准环面截面；之后 `abs(q)-2.5`、按 `atan(p.x,p.y)` 的条件旋转，以及 `fract(q*.5*(3.+3.*sin(...)))-.5` 把截面切成多条缠绕亮带。`scene` 里全局 `h` 用多个反平方项持续累积彩色近场发光，`ret_col` 提供主色。`march` 每次只走 `dist.x*.2`，并用 log 条件提前退出，所以它更像密集采样发光场的非保守 march，而不是标准 sphere tracing。
+
+质量边界：源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，并引用 aiekick 的 blackbody 函数。学习书中应把它作为“视觉构造型距离场”的案例：可学 torus 截面、周期折叠和近距离 glow，但不要当作严格 SDF 或可自由商用模块。

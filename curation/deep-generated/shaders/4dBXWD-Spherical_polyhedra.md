@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：spherical projection、regular polyhedra、face UV、transparent sphere、dodecahedron、icosahedron。
 - 手册中建议说明“旋转到面朝向”如何替代显式面网格。
 - 可和对称折叠 SDF 区分：本条产生的是球面纹理投影，不是实体距离场。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 授权的球面正多面体投影案例，核心是方向空间/球面贴图，而不是实体多面体建模。它适合放在“球面映射、面投影与 tiling”章节。
+
+教学拆解应先讲 ray-sphere intersection 得到前后球面点，再讲 `dod/ico/octa/cub` 如何通过预设旋转把方向转到不同正多面体面朝向，用 `uv = vec2(p.z,p.y)/p.x` 得到面坐标，并由 `texpent/textri/texcub` 绘制面内线条。前后表面同时采样，是透明球体有内外层图案的原因。
+
+质量边界：旋转和面类型是手写硬编码，不能自动泛化到任意球面 tiling；tetrahedron 因面太少和变形问题未纳入。索引中应与 icosahedral folding/SDF polyhedron 区分，避免把纹理投影误认为距离场几何。

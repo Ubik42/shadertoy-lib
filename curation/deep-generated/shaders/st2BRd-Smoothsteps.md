@@ -106,3 +106,11 @@ p = fract(p*3.0);
 ### 学习建议
 
 教学时可以要求学习者先只看黄色导数曲线，再猜蓝色曲线的“运动手感”。实践练习是把某个 shader 的 `smoothstep` 换成 trigonometric 或 quintic，比较边缘厚度、动画缓入和高光淡出的变化。
+
+## 质量审计记录
+
+审计结论：这是 MIT 授权的 smoothstep 家族函数图谱和可复用塑形函数教材，应放在 foundation.shaping-2d / shaping functions 核心节点。它不是最终视觉效果，而是后续遮罩、SDF 软边、材质混合和动画 easing 的基础工具。
+
+教学拆解应按“函数值、反函数、导数”三层讲：`my_smoothstep` 把九种 polynomial、rational、piecewise、trigonometric 过渡统一到同一接口；左侧面板比较函数与 inverse，右侧面板比较一阶导数和二阶导数；斜率修正的曲线距离说明画函数图也要考虑线宽稳定。通过导数读曲线，比只看 0..1 输出更能解释边缘硬度、运动速度和曲率手感。
+
+质量边界：它是理论/工具条目，需要和具体 shader 结合才能看到美术影响；部分 inverse 只是占位或非闭式。手册中应把它作为 smoothstep 替换练习的基础，并保留 MIT 来源。

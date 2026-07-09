@@ -81,3 +81,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/mdB3Rh-Alien_Space_Jockey.md`
 - Local folder: `assets/love-top-1000/000137-mdB3Rh-Alien_Space_Jockey`
 - Thumbnail: `assets/love-top-1000/000137-mdB3Rh-Alien_Space_Jockey/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是复杂电影级 SDF 生物机械场景案例，源码标注 CC BY-NC-SA 3.0，且题材本身有明确 Alien 电影 fan-art 语境。它应放在 composition.large-scene-organization / cinematic SDF scene 节点，并保留 rights-sensitive 与非商业授权提示。
+
+教学拆解应按语义部件讲：`walls/dais/chair/scope/mounts` 分别承担墙体、平台、座椅、瞄具和支架，内部大量使用 capsule、cylinder、torus、box、bend、polar repetition 和 smooth min；`map` 串联部件，`scene/N/lights/fog` 再负责 raymarch、法线、AO、shadow、SSS 近似、冷蓝雾和颗粒。复杂度来自“部件函数 + 电影氛围”共同组织，而不是单个神奇 primitive。
+
+质量边界：源码经过压缩，且 IP/授权边界不适合直接复刻场景造型。手册中应抽象为“复杂 SDF 场景如何分块命名、早期剔除和气氛塑造”，而不是复用具体 Alien 空间。

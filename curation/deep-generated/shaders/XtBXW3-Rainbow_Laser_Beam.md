@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：laser beam、screen-space VFX、sine strand、glow、muzzle flare、rainbow。
 - 手册中应把 strand 和 muzzle 分成两张小图讲：曲线发光 + 端点发射口。
 - 可与体积光束区分：本条是 2D 特效，适合 HUD/技能效果原型。
+
+## 质量审计记录
+
+审计结论：这是一个屏幕空间彩虹激光 VFX，主要由多条正弦中心线辉光和右侧 muzzle flare 组成。它适合归入“2D 屏幕特效/光束”而不是体积光或音频可视化。
+
+教学拆解应把 `Strand` 作为主函数：用曲线中心线、距离衰减和颜色偏移生成光束，再叠加多条不同相位与颜色的 strand。`Muzzle` 则负责右侧发射口的极坐标闪光，是独立的 flare 部件。
+
+质量边界：源码没有明确统一许可证；描述里提到 sound，但实际元数据没有音频输入，当前效果按无声动画理解更准确。它的高亮和闪烁偏强，适合当作短小 VFX 技巧，不适合作为物理光束模型。

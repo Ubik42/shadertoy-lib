@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/WtGXDD-RayMarching_starting_point.md`
 - Local folder: `assets/love-top-1000/000131-WtGXDD-RayMarching_starting_point`
 - Thumbnail: `assets/love-top-1000/000131-WtGXDD-RayMarching_starting_point/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 MIT 授权的 SDF raymarch 入门骨架，应放在 geometry.raymarch-basics / minimal template 节点。它视觉朴素，但函数边界清晰，是后续 AI 生成和人工练习最可靠的基础上下文之一。
+
+教学拆解应按最小闭环讲：`GetDist()` 只负责场景距离，当前是一个 box；`RayMarch()` 根据 `MAX_STEPS/MAX_DIST/SURF_DIST` 做 sphere tracing；`GetNormal()` 命中后才做差分；`GetRayDir()` 从相机、look-at 和焦距构造 ray；`mainImage()` 只负责相机旋转、命中判断和半兰伯特光照。这样读者可以逐步替换几何、加地面、加布尔、加阴影和 AO，而不破坏主框架。
+
+质量边界：它不是完整作品，也没有复杂材质或阴影。手册中应把它放在 SDF 学习路线第一页，并明确三项 march 常量分别对应预算、距离范围和命中精度。

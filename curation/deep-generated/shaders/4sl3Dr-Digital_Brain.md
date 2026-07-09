@@ -7,7 +7,7 @@ author: srtuss
 source_url: https://www.shadertoy.com/view/4sl3Dr
 local_folder: assets/love-top-1000/000367-4sl3Dr-Digital_Brain
 render_sample: artifacts/render-samples/4sl3Dr-Digital_Brain.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_voronoi_tech_network_texture_quality
 ```
 
 ## 视觉判断
@@ -51,3 +51,11 @@ Digital Brain 是“程序纹理如何被读成科技网络”的清晰样本。
 - 教学书中和 Hexagonal Maze Flow、Circuit 类 shader 对照，整理“Voronoi 网、六边形网、电路线”的不同生成逻辑。
 - 可补一个距离度量对比图：Euclidean、Manhattan、Chebyshev 对科技感的影响。
 - 前端标签应强调 Voronoi network、tech texture、procedural glow。
+
+## 质量审计记录
+
+这篇应归到“Voronoi 科技网络 / 程序发光纹理 / 距离度量设计”。本地样张是蓝白发光网状纹理，像电子脑或神经网络，但源码没有真实节点图、连边数据或电路拓扑。
+
+源码的关键是 `voronoi()` 返回最近与次近 Chebyshev 距离差 `res.y - res.x`，这个差值在细胞边界处形成线网。主函数叠加三层 octave：低频层决定大结构，高频层把 `voronoi(uv * f * .5 + 50.0 + iTime)` 叠到边界上，制造移动电子感；`noise1()` 提供闪烁和强度变化；最后用 `iChannel0` 的低频纹理采样作为 RGB 幂次指数，把灰度强度映射成蓝白发光。
+
+教学价值是展示“同一 Voronoi 算法如何因距离度量、octave、动态层和调色而变成科技设计语言”。源码未见明确标准许可证；适合学习程序纹理构造，不应分类成 AI、脑科学或真实电路。

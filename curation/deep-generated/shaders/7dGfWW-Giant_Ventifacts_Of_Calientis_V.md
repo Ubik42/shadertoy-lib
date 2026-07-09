@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 可补“天空 -> 地貌 -> 载具 -> 后处理”的图层顺序示意。
 - 媒体缺失主要影响音乐语境，默认视觉可从源码结构学习。
 - 前端源码重点跳转 `GetMesaMaxHeight()`、mesa/sand 段、ship triangle 段、lens flare 段。
+
+## 质量审计记录
+
+审计结论：这篇应归入 2D shader painting / narrative sci-fi composition / layered terrain illustration。它不是物理 3D 场景，而是一幅由 2D SDF primitive、纹理和时间位移拼成的科幻插画。
+
+教学手册中建议按画面图层讲：注释中的 Episode 457 和 musicstream 给出叙事语境；`drawAtmoGradient` 画天空，`sdCircle`/圆相减画行星和 crescent，`metaDiamond` 画星光与推进器；`GetMesaMaxHeight`、`MesaLine`、`SandLine` 定义风蚀岩柱和沙丘边界；飞船、悬浮结构、车辆都由 `sdTriangle` 在局部坐标中分层混合。它适合讲“先构图再程序绘制”的 shader painting 方法。
+
+质量边界：源码注释写有 Creative Commons 3.0 语境和音乐 `A Defender Rises` by Skaven252，metadata 有 musicstream；视觉核心不依赖音频输入。前端应把 musicstream 标为氛围/语境资源，不要把这篇归入音频驱动视觉。

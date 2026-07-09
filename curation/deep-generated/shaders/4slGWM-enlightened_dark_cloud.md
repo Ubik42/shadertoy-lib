@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：薄层散射、解析球求交、transmittance、扰动边界、诊断分屏、鼠标光向。
 - 可与真正 volumetric cloud raymarch 对比：本条闭式便宜但表达范围窄。
 - 手册中应解释 `Rz` 的几何意义，否则公式看起来像魔法常数。
+
+## 质量审计记录
+
+审计结论：这篇应归入 analytic thin-shell transmittance / perturbed sphere cloud boundary / scattering diagnostic shader。它是半透明薄层公式实验，不是完整体积云 raymarch。
+
+教学手册中建议从可控几何讲起：`computeNormal` 先把 camera position 沿视线加入 `perturb3` 噪声扰动，再与半径 `rad=.3` 的球做解析相交，命中点法线就是扰动后的薄壳法线；`intersectSphere` 同时更新全局 `Rz`，近似射线在薄 skin 中的半路径长度。`computeTransmittance` 再根据 `NDotL/NDotO/LDotO` 在 constant 与 linear density 两类公式间切换，屏幕水平线用于比较诊断区域。
+
+质量边界：源码使用 Mikael Lemercier 与 Fabrice Neyret 的 2013 实验代码，并包含 iq noise 的 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 标注。它不处理真实曲率积分、多重散射、自阴影或体积密度 raymarch；鼠标光向和默认截图状态会显著影响观感。

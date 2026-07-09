@@ -50,3 +50,13 @@ deep_status: reviewed_visual_and_code
 - 标签建议：smooth Voronoi、inverse power field、contour AA、数值梯度、等值线、Shane。
 - 手册中应对比硬 Voronoi min 与 inverse-power smooth Voronoi 的场形状。
 - 可作为“contour 线宽等于像素宽度除以标量场梯度”的公式案例。
+
+## 质量审计记录
+
+审计结论：这条应放在“标量场等值线与导数感知 AA”章节。它的重点不是 Voronoi 图案本身，而是如何从一个连续 2D 标量场稳定地产生 contour line，并让线宽随梯度自动调整。
+
+教学拆解应先对比硬 Voronoi 与 smooth Voronoi。普通 Voronoi 常取最近 feature point 的硬 min，而这里用 4x4 邻域累加 `1.0/pow(d, falloff)`，再取反幂得到连续场。这个场保留细胞感，但更像 metaball，因此适合用 `cos(f*freq*TAU)` 切出平滑等值线。
+
+最关键公式是数值梯度。主函数多采两次 `func2D(uv-e.xy)` 和 `func2D(uv-e.yx)` 来估算梯度长度，再用其倒数调制 contour 亮度/宽度。手册应把它抽象成通用规则：屏幕上想要近似固定像素宽的等值线，需要知道标量值在屏幕空间变化有多快。
+
+质量边界：每像素多次调用 4x4 smooth Voronoi，成本明显高于普通 noise；epsilon 和 `smoothFactor` 是手调参数，换频率、分辨率或标量场时需要重新校准。源码没有明确开放许可，适合作为算法学习案例和链接引用。

@@ -47,3 +47,11 @@ Sound pass 则是完整 FM 合成。它定义 rhythm/lead/pad pattern，`note2Fr
 - 源码确认：Image 用 `decodeBlock` / `decodeImage` 把 20x20 压缩块表重构为肖像，再叠加 `DO_DEBLOCKING`、磁带横向扰动、红眼、CRT flicker 和 `rhythm_pat` 音乐同步亮度。Sound 用 `rhythm_pat`、`lead_pat`、`pad_pat`、`synthWave` 和 `mainSound` 组织 FM pad/bass/lead/drum/snare/bell，并用 3 step delay 与 60 秒 fade。
 - 当前预览判断：视觉截图可信；音频需要导出或播放检查，尤其是 0-10 秒主题进入、delay 是否过载、60 秒 fade out 是否截断。
 - 后续动作：音频验证队列应记录一个 WAV/WebAudio 样本和听感备注；知识库可拆“sample-block image compression”“music-synced image shader”“FM sound pass pattern”。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 授权的 audiovisual remake，Image pass 做样本块图像压缩/重构，Sound pass 做 FM 合成。它适合放在“图像压缩常量 + sound pass 同步”的综合案例，而不是单纯肖像后处理。
+
+教学拆解应分成视觉和声音两条线：视觉线从 `decodeBlock`、`IMAGE_BEGIN` 压缩块表、`marchBlock4` 邻块选择和 `DO_DEBLOCKING` 去块讲起，再进入磁带失真、红眼、CRT flicker；声音线从 `rhythm_pat/lead_pat/pad_pat`、`note2Freq`、包络、unison 和 delay 讲起。二者通过 BPM/STEP 与 `rhythm_pat` 共享节奏。
+
+质量边界：原图作者未知，原主题旋律也有明确来源；本地当前视觉样张可信，但 sound pass 仍需要听感样本补充。手册中应把它作为 sizecoding/audiovisual 研究案例，不要把压缩肖像表当成通用资产管线。

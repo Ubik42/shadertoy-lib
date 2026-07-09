@@ -105,3 +105,10 @@ Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧�
 ### 学习建议
 
 读源码时先把 `glow += lastglow` 的副作用标出来，理解哪些 SDF 调用会改变最终颜色。重构练习可以把 `map` 改成返回 `vec4(distance, emission.rgb)`，减少全局状态；再尝试替换 `displacement`，观察路径函数如何同时改变相机和通道形态。
+
+## 质量审计记录
+
+- 分类确认：应放在 SDF 场景/VFX 发光隧道章节。它的核心不是表面材质，而是路径共享、周期结构和 raymarch 过程中的近场发光累积。
+- 技术可信度：现有分析准确说明了 displacement 路径、tube/torus/box 组合、smooth union、全局 glow 副作用和相机飞行。需要在手册中明确该结构是 prototype 风格，工程化应改成显式返回 emission。
+- 学习价值：适合讲“能量感可以来自距离场积分”。学习者可以先不做复杂光照，只用 SDF 近场距离、重复节奏和颜色查表建立霓虹通道。
+- 对照关系：可与数字隧道、线框数据通道、真实体积光和普通 SDF 房间对照；本例代表快速 VFX 原型路线。

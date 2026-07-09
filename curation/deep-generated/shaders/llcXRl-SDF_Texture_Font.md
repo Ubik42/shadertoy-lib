@@ -80,3 +80,10 @@ Pass 结构如下：
 ### 学习建议
 
 读它时先看第一秒 atlas 展示，再看三维字墙。复用时要注意字符格之间 distance field 不连续，斜视角可能露出伪影；如果要做高质量字墙，需要在字符边界或 atlas tile 边界处理 marching 连续性。
+
+## 质量审计记录
+
+- 分类确认：保持在 `systems.shader-app-game-ui` 下合理，教学书里应细分为“SDF 字体纹理 / 字体 atlas 几何化”。它不是普通 2D 文本渲染。
+- 技术可信度：现有分析准确引用了纹理通道含义、`SampleFontTex`、`DistanceToObject`、厚度 box 和 G/B 梯度法线修正。需要继续标明 tile 不连续带来的斜角伪影。
+- 学习价值：适合作为字体章节里的中高级桥接案例。它让读者看到同一张 font atlas 可以服务 coverage、distance field、normal 修正和 3D 挤出文字。
+- 对照关系：可和 `Easy Text in Shaders`、`Sprite Sheet Text Rendering`、`Numbers` 对照。它负责讲“字体纹理作为三维距离场”，其它条目负责讲宏文本、sprite atlas 文本或纯程序数字。

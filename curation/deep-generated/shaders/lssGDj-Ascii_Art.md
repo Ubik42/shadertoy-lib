@@ -7,7 +7,7 @@ author: movAX13h
 source_url: https://www.shadertoy.com/view/lssGDj
 local_folder: assets/love-top-1000/000153-lssGDj-Ascii_Art
 render_sample: artifacts/render-samples/lssGDj-Ascii_Art.png
-deep_status: reviewed_code_local_preview_issue
+deep_status: reviewed_code_local_preview_issue_video_ascii_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,11 @@ deep_status: reviewed_code_local_preview_issue
 - 源码确认：`character(int n, vec2 p)` 用 5x5 bitmask 渲染字形；主函数按 `floor(pix/8.0)*8.0` 对源视频降采样，按 `0.3R+0.59G+0.11B` 选 `: * o & 8 @ #` 等有限字符，再用 `mod(pix/4.0, 2.0)-1.0` 定位字符内部像素。
 - 当前预览判断：黑屏优先归因于 video frame 为空；该 shader 的核心算法很短，若视频帧正常，输出应立即可见。
 - 后续动作：视频支持验证时可把它作为轻量 smoke case；知识库可拆“integer bitmask font”“block-sampled ASCII video”“mouse toggled monochrome mode”。
+
+## 质量审计记录
+
+本条是后处理/文字系统教程，不是普通像素风滤镜。它的算法闭环很短：视频帧按 8 像素块降采样，灰度阈值选择一个 5x5 字符 bitmask，再用当前像素在字符格里的局部坐标决定是否输出。字符不是字体纹理，而是整数常量，适合讲“低资源文字渲染”。
+
+当前旧截图黑屏不是算法失败，而是 video 输入没有拿到有效帧。前端运行能力应展示 video/external-media/preview-issue，并把它作为视频纹理 smoke test：一旦 iChannel0 有画面，ASCII 输出应立即出现，不需要多 pass warm-up。
+
+教学书中建议放在“Shader 内应用、小游戏、GUI 与文字系统”的文字系统章节，旁路链接到“后处理风格化”。它可以和字体纹理、SDF 字体、宏式文本 shader 对比：本例最便宜、最容易移植，但字符集和字号固定，适合风格化视频而不适合可读长文本。

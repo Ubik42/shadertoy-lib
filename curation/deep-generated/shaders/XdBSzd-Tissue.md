@@ -52,3 +52,11 @@ Tissue 是“纹理高度场切片 + 圆柱映射”的体积错觉样本。画�
 - 教学书中和 Storm、Clouds 类体渲染对比：一个是纹理切片命中，一个是密度积分。
 - 可补“2D texture height threshold -> pseudo volume surface”的图解。
 - 前端标签建议补 texture-volume、cylindrical-mapping、restricted-iq-reference。
+
+## 质量审计记录
+
+审计结论：这篇是受限许可的纹理切片体积错觉案例。截图像粉色组织管道，但源码不是医学模型、不是真实体渲染，也没有体素数据；它把 2D 纹理高度阈值沿圆柱方向扫描成伪体积表面。
+
+教学重点是“坐标映射 + 高度阈值扫描”：`length(q)` 和 `atan(q.y,q.x)` 把屏幕坐标卷成管腔，`HSAMPLES=128` 沿 `uv.z` 扫层，`textureLod(...).x < uv.z` 判定命中，后续纹理差分和粉色调色把命中层解释成柔软组织。这个案例适合和云雾密度积分对照，说明 texture-driven volume illusion 与真实 volume raymarch 的区别。
+
+质量边界：IQ 源码声明禁止托管、分发、项目使用和 AI 训练，知识库只能记录学习分析、链接和未改动截图引用。教学书中应标 restricted，并把它放在 texture-media / cylindrical mapping / pseudo volume 小节。

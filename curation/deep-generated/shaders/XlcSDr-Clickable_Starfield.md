@@ -80,3 +80,11 @@ Image pass 负责真正绘制。它先读取配置，判断当前是在 universe
 - 资源判断：没有模型资源；星系/恒星/行星都是程序场。ch1 纹理是噪声/随机辅助，keyboard 和 buffer 只服务交互状态。
 - 当前预览问题：无点击的自动截图可能停在暗的 universe 初始视角；需要注入点击或设置初始目标才能看到亮星系/恒星层级。
 - 教学定位：放入“交互式宇宙浏览 / 状态 Buffer / 多尺度坐标系 / 点击命中 traversal”章节；预览器应增加初始 Config 注入或 scripted click，导出 universe、galaxy、star/planet 三个层级。
+
+## 质量审计记录
+
+审计结论：这篇应归入交互式 shader app / 状态缓冲导航系统，而不是静态星空。当前本地预览暗屏，是因为自动截图没有注入点击/导航状态；源码显示主体体验依赖 Buffer A 的 `Config`、鼠标或空格触发、`TRAVEL_DELAY=4` 的飞行插值和 universe/galaxy/solar-system 坐标切换。
+
+学习价值主要有三点：低 texel 状态表保存相机、目标、坐标系和起止插值；点击命中复用 galaxy/star/planet traversal，保证用户点到的是实际渲染对象；`kU2G`/`kG2U` 的多尺度转换避免宇宙尺度坐标精度崩坏。它非常适合前端展示“shader 也能做可导航应用”。
+
+质量边界：CC BY-NC-SA 3.0，代码量大且状态机强耦合。前端预览应准备固定 Config 或 scripted click/wait，至少导出 universe、galaxy、star/planet 三层截图，否则暗屏会误导学习判断。

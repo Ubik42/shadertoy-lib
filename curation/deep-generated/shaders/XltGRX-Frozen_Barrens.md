@@ -54,3 +54,10 @@ Buffer A 承担主渲染。`Terrain(vec2 p)` 用三角函数和噪声纹理生�
 - 教学书中拆到“冰雪材质”“外星地形”“多通道后期”三个索引入口。
 - 可补 Buffer A/B/C/D/Image 的数据流图，说明 bloom 在四分之一分辨率上的代价控制。
 - 前端标签建议补 icy-terrain、sdf-crystals、triplanar-ice-material、volumetric-fog、multi-pass-bloom。
+## 质量审计记录
+
+审计结论：这篇应归入 multi-pass alien terrain / SDF ice crystals / PBR-ish ice material / bloom pipeline。它不是单个冰材质 demo，而是完整异星冰原场景：地形、高耸冰板、天空天体、体积雾和后期共同成立。
+
+教学手册中建议按管线拆：Buffer A 的 `Terrain` 生成雪地高度，`Scene` 用多尺度重复 `RoundBox` 和 `UnionRound` 加入倾斜冰板与小晶体；命中后用三平面法线扰动、雪层 mask、反射、折射层采样和 Fresnel/Distribution/Visibility helper 做冰雪材质；`Sky` 提供大天体、星点、太阳和环境反射；`VolumetricFog` 用 64 步低空雾压远景。Buffer B/C/D 是四分之一分辨率 bloom downsample 和横纵模糊，Image 再合成 bloom、vignette、ACES 和 gamma。
+
+质量边界：源码未见明确许可证，默认样张只覆盖作者预设相机，`FREE_CAMERA` 未在本地验证。教学书中应把它拆进“冰材质”“外星地形”“多 pass bloom”三个入口。

@@ -52,3 +52,10 @@ Ray Marching Experiment n°35 是“2D 程序图案驱动 3D SDF 位移材质”
 - 教学书中与 IcePrimitives 对照：一个是位移球的表面折射，一个是透明 SDF 内部出口追踪。
 - 可补“平面投影位移 vs 球面 UV 位移”的局限示意。
 - 前端标签建议补 displaced-sdf-sphere、cubemap-refraction、texture-driven-geometry、cc-by-nc-sa。
+## 质量审计记录
+
+审计结论：这篇应归入 texture-driven displaced SDF sphere / cubemap refraction material。它的几何是简单球体半径位移，质感由二维图案、差分法线、AO、cubemap 反射与折射共同塑造。
+
+教学手册中建议讲“2D 图案升级 3D 材质”的路径：`effect` 从纹理和时间扭曲生成动态图案；`displacement(p)` 直接采样 `p.xz` 并把颜色和强度返回；`map` 用 `osphere(p,5.-y)` 把强度变成球半径位移；命中后 `calcNormal` 包含位移法线，`reflect(rd,n)` 与 `refract(ray,n,refr_a)` 同时采 cubemap，再混入 displacement color。这个案例适合与 IcePrimitives 对照：一个是表面位移折射球，一个是透明几何内部处理。
+
+质量边界：源码为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。位移基于世界空间 `xz` 投影，不是严格球面 UV，复用时要注意拉伸/接缝。

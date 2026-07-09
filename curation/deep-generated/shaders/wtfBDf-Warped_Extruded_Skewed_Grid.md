@@ -7,7 +7,7 @@ author: Shane
 source_url: https://www.shadertoy.com/view/wtfBDf
 local_folder: assets/love-top-1000/000372-wtfBDf-Warped_Extruded_Skewed_Grid
 render_sample: artifacts/render-samples/wtfBDf-Warped_Extruded_Skewed_Grid.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_skew_grid_heightmap_extrusion_tunnel_quality
 ```
 
 ## 视觉判断
@@ -51,3 +51,11 @@ Warped Extruded Skewed Grid 是“从二维图案到三维飞行通道”的代�
 - 教学书中可拆成“平面平铺设计 -> 高度挤出 -> 空间扭曲 -> 材质/雾/发光”四层。
 - 适合和 Voxel Edges、Triangulated Heightfield Trick、Random Subdivision Traversal 对照，形成程序格网专题。
 - 前端搜索关键词应覆盖 skew grid、extrusion、height-map city、demoscene tunnel。
+
+## 质量审计记录
+
+这篇应归到“倾斜平铺 / 高度图挤出 / 空间扭曲飞行通道”。本地样张显示上下镜像的柱状城市通道、粉色雾光和大量发光小块；视觉复杂度来自重复方柱、路径扭曲、相机运动和调色，而不是语义建筑模型。
+
+源码依据清楚：`hm()` 从 `iChannel0` 纹理取灰度高度，`skewXY()`/`unskewXY()` 把平面变成倾斜格，`blocks()` 在四个角位生成大小两类 face 并用 `opExtrusion()` 拉成 pylon；`map()` 再用 `path(p.z)` 和 `getTwist(p.z)` 弯曲/扭转整片空间，`p.y = abs(p.y) - 1.25` 形成上下双面。`trace()` 在 raymarch 中顺手累积 `gGlow`，减少额外发光 pass。
+
+教学重点是“2D 图案 -> 高度场 -> SDF 挤出 -> 空间变形 -> demoscene 材质”。它适合和体素边缘、程序城市、网格隧道放在同一专题。源码未见明确标准许可证；知识库应保留结构拆解和思路，不默认标为可直接复用。

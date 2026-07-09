@@ -95,3 +95,11 @@ Analytical Motionblur 3D 的教学价值在于它把运动模糊从“后处理�
 - Generated card: `curation/generated/shaders/MdB3Dw-Analytical_Motionblur_3D.md`
 - Local folder: `assets/love-top-1000/000145-MdB3Dw-Analytical_Motionblur_3D`
 - Thumbnail: `assets/love-top-1000/000145-MdB3Dw-Analytical_Motionblur_3D/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 MIT 许可的解析几何运动模糊教学样本，适合放在 ray intersection / motion blur 章节。它的核心不是后处理拖影，而是移动球体与相机 ray 在快门时间内的覆盖率。
+
+教学拆解应围绕 `iSphere(ro, rd, sp, ve)`：普通 ray-sphere 求交只解距离 `t`，这里把球心线性速度和快门时间 `s` 纳入同一方程，求出命中时间区间 `[ta,tb]` 与 coverage；随后取区间中点重新求 normal 和 shading，再用 coverage 混合背景。`#else` brute force 32 samples 分支应作为解析法对照。
+
+质量边界：只适合线性移动可解析几何；旋转、形变、复杂遮挡、SDF 场景和全屏任意图像不能直接套用。手册中应把它与 velocity buffer blur、时间超采样 blur 做方法对比。

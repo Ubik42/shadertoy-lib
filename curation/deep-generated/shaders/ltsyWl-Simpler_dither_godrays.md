@@ -112,3 +112,10 @@ fragColor = vec4(vec3(.5,.7,.1)*obj/3. + occ*EXPOSURE, 1.0);
 ### 学习建议
 
 练习时先关闭 `DITHER` 看条纹，再把 `SAMPLES` 从 16、32、64 分档比较性能和质量。随后可以把 `BA` 改成读取已有场景亮度/遮挡 buffer，这样学习者能理解 demo 写法和真实后处理管线之间的工程差异。
+
+## 质量审计记录
+
+- 分类确认：保持在 `material.postprocess-color` 下合理，教学书里应细分为“屏幕空间径向采样光束 / bufferless god rays”。它不是真实体积光。
+- 技术可信度：现有分析准确抓住 `BA` 内联 mask、沿光源方向采样、衰减累积、Bayer dither 扰动和单 pass 重复计算。需要标清工程项目通常会把 mask 放进 buffer，而不是每次重算。
+- 学习价值：适合作为后处理章节的低门槛 god rays 案例。读者能在一个文件里看懂遮挡 mask、radial blur、采样数、dither 和曝光参数的关系。
+- 对照关系：可和 bokeh blur、真实体积散射、shadow volume/volumetric fog 对照。它的位置是屏幕空间近似，优点是简单，限制是缺乏深度与真实遮挡。

@@ -56,3 +56,11 @@ deep_status: reviewed_visual_and_code
 - 适合放进“透明介质 raymarch 状态机”主题。
 - 这种少量 texel 存交互状态的写法，适合作为固定视角/可拖拽容器类 shader 的模板。
 - 本地预览若键盘 sampler 或 self-buffer 失效，会直接破坏调试和晃动状态。
+
+## 质量审计记录
+
+审计结论：这篇应归入 interactive transparent-medium state machine / SDF glass-liquid refraction / feedback-buffer slosh state。它是工程型透明介质 demo，不是真实流体模拟。
+
+教学手册中建议按状态和介质两条线讲：前 5 个 texel 保存 `p/q/v/L/pr`，用于容器位置、鼠标目标、液面法线/摆锤、角动量和四元数旋转；`updateState` 用鼠标投影和简化 torque 更新液面方向。几何上 `sdfContainer` 定义容器，`sdfGlass` 由 interval 生成厚玻璃壳，`sdfWater` 用液面平面裁切容器内部。`march` 显式维护 air/glass/water 三种介质，界面处用 Schlick、`reflect`、`refractFix`、厚度 opacity 和 cubemap skybox 合成透明结果。
+
+质量边界：源码未见明确许可证，并依赖 self-buffer、cubemap 和 keyboard。液面只是 pendulum-like 平面晃动，没有 Navier-Stokes、自由表面破碎或真实多次折射；但它非常适合教学“透明 raymarch 不能只找最近 SDF，必须维护当前介质状态”。

@@ -50,3 +50,11 @@ Image pass 引入 music 输入，但主图像代码主要使用 `iTime`、BPM �
 - 标签建议：live coding、平面求交、光纤、motion blur、DOF、BPM 时间、非频谱音乐语境。
 - 手册中应说明“音频元数据存在”和“代码未直接 FFT 响应”的区别。
 - 可补一张截面图，说明平面交点如何被 `fiberShape` 转成弯曲细管。
+
+## 质量审计记录
+
+审计结论：这篇应归入 livecoding fiber raycasting / plane-intersection tube approximation / BPM-timed motion-DOF sampling。它带 `music` 元数据和演出语境，但主图像源码未直接采样 FFT/音频纹理。
+
+教学手册中建议按“近似几何”讲：外层 `nS=8` 同时做 motion blur 和 DOF；内层 50 个水平平面先求 `t = -(ros.y+i*0.05)/rds.y`，把 ray 与每个平面相交，再把 xz 坐标旋转、平铺、随机偏移。`fiberShape(p.y,time)` 用 1D Perlin 曲线弯曲纤维中心线，命中条件只是 `abs(p.x)<width`，因此用平面截面近似很多细管。命中后用圆截面法线加 `fiberShape` 梯度修正，叠加流动亮点、随机闪烁和黑雾衰减。
+
+质量边界：源码未见明确许可证。metadata 有 `music`，注释有 BPM 和外部音乐语境，但 image pass 没有读取 `iChannel0`；前端应区分“音乐语境/BPM 时间”与“实际音频响应”。`common.glsl` 是原版/错误法线记录，主教学应以 `image.glsl` 的 corrected normal 版本为准。

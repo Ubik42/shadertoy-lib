@@ -75,3 +75,11 @@ CRT 曲面和色差不应该污染游戏逻辑。Image pass 只拿最终画面�
 - 资源判断：没有模型资源，也没有外部 sprite 图集；复古画面主要由大量 `Sprite*` 函数手写像素图。缺口报告里只有 SoundCloud musicstream，属于伴随音乐，不是视觉核心输入。
 - 当前预览问题：Buffer A 需要多帧初始化和按键触发，Image 又只显示最终 Buffer D；自动截图若未进入 `GAME_STATE_RUN`，会只看到黑屏或极少 UI。
 - 教学定位：放入“Shader 内 2D 游戏 / 固定 texel 状态表 / 程序化 sprite / CRT 后期”章节；交互复测要注入方向、跳跃和射击键并从 Buffer D 抽帧。
+
+## 质量审计记录
+
+审计结论：这篇应归入 shader-hosted 2D action game / fixed-texel state table / procedural sprite atlas / CRT display pass。它的学习价值是把横版动作游戏循环塞进 Shadertoy 多 pass，而不是某个单独像素风滤镜。
+
+教学手册中建议把 Buffer A 当作“游戏内存”讲：固定 texel 保存玩家位置、动作状态、朝向、武器、子弹槽、敌兵、Boss、桥、道具和 `txGameState`，每帧从上一帧 buffer 读旧状态，再根据 keyboard 通道更新并写回。Buffer B/C/D 分别承担背景、角色/敌人、子弹爆炸/UI，Image pass 才做 CRT 曲面、扫描线、通道偏移和暗角。大量 `Sprite*` 函数就是程序化 sprite atlas，因此它没有外部 sprite sheet，也没有模型资源。
+
+质量边界：metadata 中 keyboard 是实际交互输入，SoundCloud `musicstream` 是伴随音乐，不是视觉生成核心。静态本地预览若没有连续多帧和按键输入，很容易停在黑屏或标题状态；前端应把它标为交互/反馈型游戏系统案例。题材复刻自既有游戏，公开传播或商业用途还要单独考虑 IP 边界。

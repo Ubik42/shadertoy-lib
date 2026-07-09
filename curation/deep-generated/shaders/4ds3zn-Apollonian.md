@@ -52,3 +52,11 @@ Apollonian 是“折叠 + 球反演”分形距离估计的核心样本，但属
 - 教学书中标注 restricted，只做机制解释和原始链接引用。
 - 可补“fold -> inversion -> scale compensation -> orbit trap”的结构图。
 - 前端标签建议增加 restricted、apollonian-DE、sphere-inversion、orbit-trap.
+
+## 质量审计记录
+
+审计结论：这篇是受限许可的 Apollonian/Kleinian 分形 DE 核心案例。截图里的金色多孔空间来自折叠和球反演，而不是逐个布置球洞；源码明确禁止托管、分发、项目使用和神经网络训练，教学库只能做机制解释与链接引用。
+
+学习重点是 `map` 的四步循环：`fract` 把空间折回 `[-1,1]`，`r2=dot(p,p)` 计算反演半径，`k=s/r2` 缩放坐标，`scale*=k` 做距离补偿；`orb` orbit trap 记录最小 `abs(p)` 与 `r2`，用于金色材质和假 AO。这和 Mandelbulb 的幂迭代/导数估计是不同分形家族。
+
+质量边界：512 步 trace 成本高，参数变化会整体改变结构，无法局部编辑。教学手册要标 restricted，并把它放在 sphere inversion / orbit trap / fold compensation 小节。

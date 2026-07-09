@@ -46,3 +46,11 @@ Buffer A 存储/解码骨骼位置的 Fourier 系数，前部系数使用更高�
 Buffer B 一方面预计算 BRDF integration map，另一方面还生成纸上的 humanoid drawing/辅助图案；Image pass 用 IBL/PBR 逻辑渲染桌面、纸张、铅笔和人体材质。这个组合很适合作为教材案例：抽象的数据压缩技术如果单独展示会很难懂，放在纸和铅笔的场景里，观众立刻能理解“这是一份人体动作文档”。
 
 复用时应关注三层：数据层是 Fourier 系数压缩，结构层是骨骼点到 capsule 身体，表达层是桌面文档式 PBR 场景。局限也很明确：胶囊人体不是高质量角色模型，动作数据有 CMU mocap 和 CC BY-NC-SA 来源限制；它适合讲数据如何进入 shader，不适合直接作为可商用角色动画方案。
+
+## 质量审计记录
+
+审计结论：这篇应作为数据驱动 shader 动画与 PBR 场景包装的复合案例。截图里的纸张、铅笔和胶囊人体只是外层叙事，源码真正的核心是用 Fourier 系数压缩 CMU mocap 的 14 根骨骼、760 帧位置，并在 shader 端反变换重建动画。
+
+教学手册建议按三层讲：数据层由 Buffer A 解码频域骨骼位置；结构层由 `getSpherePosition` 和 `mapBody` 把骨骼点连接成 capsule 人体；表达层把人体放在纸张、桌面、铅笔组成的 IBL/PBR 静物中。Buffer B 的 BRDF integration 和纸面人体 drawing 说明这篇也继承了 Old watch 那套材质管线。
+
+质量边界：许可为 CC BY-NC-SA 4.0，并引用 CMU mocap 数据；人体是胶囊化近似，不是生产级角色。它最适合教“如何把大段离线数据压成 shader 可携带格式”，不适合被归入普通 SDF 人物造型。

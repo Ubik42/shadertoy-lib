@@ -94,3 +94,11 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 `shadeModel()` 把建模结果转成材质。木平台按 floorboard 网格切分，用 hash 给每块板不同扰动，再用同心距离和 sine 扭曲模拟木纹；沙发材质则使用 `fSofa()` 返回的颜色和 fade，让几何皱褶和颜色变化对齐。天空部分 `skyTex()` / `scatterclouds()` 用 hex/Voronoi 布局和多层 `swirl()` 扭曲云团，形成风格化卷云，而不是普通 fBm 云雾。
 
 渲染上，`draw()` 做短路径追踪和 buffer accumulation：每次命中后根据材质选择漫反射或粗糙反射，对太阳方向做 cone sample 并用 `march()` 检查遮挡，最后由 Image pass 做 ACES/gamma。手册中应把它作为“固定构图程序资产”的案例：它不追求可任意旋转的通用沙发模型，而是把镜头、材质和采样都调到一张成片上。学习者复刻时应先搭大体块，再加 seam/皱褶/木纹，最后才调 path tracing 和色彩。
+
+## 质量审计记录
+
+审计结论：这是 4k executable graphics 风格的程序静物场景，应放在 composition.large-scene-organization / fixed-composition procedural still life 节点。它不是普通云背景，也不是抽象 SDF，而是围绕固定镜头把沙发、木平台、云背景和 path traced soft light 调成一张完整成片。
+
+教学拆解应以 `fSofa()` 为核心：扶手、坐垫、靠背、缝线和布纹由 box、half capsule、smooth min/max、镜像、局部坐标和 sine warp 叠出；木平台用 floorboard 网格、hash 扰动、同心距离和 sine 扭曲生成木纹；天空用 hex/Voronoi 布局和多层 swirl 形成卷云。渲染层 `draw()` 做短路径追踪、太阳 cone sample、buffer accumulation，Image pass 再 ACES/gamma 调色。
+
+质量边界：画质依赖多帧收敛，几何和材质围绕固定构图手调，不能当通用家具模型库。手册中应把它拆成“沙发建模、木纹材质、云背景、累积渲染”四个学习卡。

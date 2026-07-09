@@ -7,7 +7,7 @@ author: tdhooper
 source_url: https://www.shadertoy.com/view/4sVczV
 local_folder: assets/love-top-1000/000313-4sVczV-h_e_e_e_l_i_x
 render_sample: artifacts/render-samples/4sVczV-h_e_e_e_l_i_x.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_helix_path_local_sdf_outline_quality
 ```
 
 ## 视觉判断
@@ -52,3 +52,13 @@ h e e e l i x 是“沿复杂路径建立局部坐标再做 SDF”的重点样�
 - 教学书中应和 torus repetition、Bezier tube、raymarch path deformation 对照，说明路径局部空间的优势。
 - 可补“world point -> polar helix -> closest point -> local cross-section”的示意图。
 - 前端标签建议增加 helix-sdf、path-local-modeling、cartoon-outline。
+
+## 质量审计记录
+
+这篇应归入“路径局部坐标建模 / 螺旋 SDF”，不是简单 torus repetition。它的关键不是画一个螺旋外形，而是对任意世界点求到螺旋曲线的最近点，并建立沿螺旋长度与截面的局部坐标系，然后像直管一样建模。
+
+`closestHelix()` 先把点转到极坐标，把螺旋看成极坐标平面中的重复斜线，再求最近重复线点并转回三维。`pModHelix()` 用最近点、切线和法线把世界点改写为 `(沿路径, 截面横向, 截面法向)`。进入这个空间后，圆截面、方截面和过渡截面都可以用普通 2D SDF 处理。
+
+动画由 `pModHelixScale()`、`pModHelixUnwrap()`、`unzip()` 和 `addPipe()` 控制，表现为螺旋管逐步解压/展开。黑色描边不是后处理 Sobel，而是在 `raymarch()` 中检测距离变化并插入 `shadeOutline()`，所以轮廓紧贴 SDF 外形。
+
+源码未发现标准许可声明。教材应提炼“世界点 -> 螺旋最近点 -> 局部截面 -> 管道建模”的通用方法；颜色、相机、GUI 参数和 GIF 循环不是主要学习对象。

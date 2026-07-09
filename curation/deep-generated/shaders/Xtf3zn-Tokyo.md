@@ -52,3 +52,11 @@ Tokyo 是“程序城市夜雨镜头”的完整样本，适合放在自然/城�
 - 教学书中和 The Drive Home、Rainy London、Meta CRT 对照，整理雨夜/城市/电影构图专题。
 - 可补“first hit / reflected second hit / nearest light distance”的渲染链路图。
 - 前端标签建议增加 noncommercial-license、rainy-city、wet-reflection、cinematic-framing。
+
+## 质量审计记录
+
+审计结论：这篇应归入程序化大场景组织/城市夜雨电影镜头。它的价值不是“东京数据还原”，而是把固定街景中的建筑体块、霓虹窗灯、车尾灯、湿地反射、斜雨线和宽屏黑边组织成一个完整镜头。
+
+教学手册里建议拆成四层讲：第一层是 `map` 里的道路、建筑、灯杆、车体和发光距离 `dL`；第二层是 `intersect` 的 first hit 与 `MARCHSTEPSREFLECTION` second hit，用二次 marching 支撑湿地面反射；第三层是 `getLightColor` 对车灯、灯牌、窗户做小面积高亮；第四层是雨线、bump 法线、雾、gamma、vignette 和宽屏裁切。这样能让学习者看到“大场景真实感”不是单个公式，而是很多低成本近似的配合。
+
+质量边界：源码 CC BY-NC-SA 4.0，车模型来自 Eiffie 的 Shiny Toy，不能当无许可城市模板使用。它适合和 `The Drive Home`、`Rainy London` 做雨夜/道路/城市镜头专题，也适合作为“反射二次命中比单纯高光更有湿润感”的核心案例。

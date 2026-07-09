@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/4lSXzh-Traced_Minkowski_Tube.md`
 - Local folder: `assets/love-top-1000/000140-4lSXzh-Traced_Minkowski_Tube`
 - Thumbnail: `assets/love-top-1000/000140-4lSXzh-Traced_Minkowski_Tube/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是解析求交的圆角方形隧道案例，源码没有明确统一许可证。它应放在 geometry.ray-setup-intersections / analytic tunnel 节点，用来反向提醒学习者：规则几何不必总用 SDF raymarch。
+
+教学拆解应先讲相机约束：当相机位于隧道中心附近并沿 z 方向观察时，内壁交点可由 `rd.xy` 直接推导；将圆柱距离替换为 Minkowski 距离后，`power` 和 `scale` 控制圆形到圆角方形截面的过渡。得到 `sp` 交点后，再用 `Voronesque` 同时驱动颜色、bump gradient 和伪反射，基础法线来自 Minkowski surface derivative。这里的主线是“先解析求交，再在表面上铺程序纹理”。
+
+质量边界：公式强依赖相机居中和规则管道，不能替代复杂洞穴、分岔 tunnel 或自由飞行场景。手册中应配 `rd -> sDist -> sp -> Voronesque` 流程图，和 raymarched tunnel 做成本/自由度对比。

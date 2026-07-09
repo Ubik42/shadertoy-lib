@@ -50,3 +50,11 @@ Sound pass 是真实的程序音乐，不是占位。`GetTrack*Note` 给多个�
 - 标签建议：Doom 复刻、sector renderer、billboard sprite、程序纹理、sound pass、MIDI-like 合成、IP 风险。
 - 教学中应拆成 sector 命中、sprite mask、材质函数、程序音乐四层。
 - 前端预览应保留 sound pass 链接/播放能力；静态截图不能代表完整作品。
+
+## 质量审计记录
+
+审计结论：这篇应归入 shader micro-engine remake / Doom-style sector renderer / procedural MIDI sound。它不是 raymarch 场景，而是把老 FPS 的 sector、sprite、材质和音乐都压进 shader 的工程案例。
+
+教学手册中建议按四层讲：`BeginSector`、`Wall/Open/Null`、`EndSector` 用 2D wall segment 和 floor/ceiling 高度做 Doom 式 sector 命中；`BarrelSprite`、`CorpseSprite` 和 mask 函数把 billboard 物件插入射线结果；`SampleTexture` 与大量 `Tex*` 函数程序化重建低分辨率地面、墙、门、灯箱和毒液池；sound pass 用 `GetTrack*Note`、`NoteToHz`、`Instrument`、`PlayMidi` 合成多轨 MIDI-like 音乐。静态样本能看出空间复刻，但完整价值还包括可拖拽视角和声音。
+
+质量边界：源码未见明确许可证，并且视觉目标是 Doom E1M1 复刻，存在 IP/相似性风险。学习书中可作为“sector renderer 和 shader 内程序音乐”的教学分析，不应把它当作通用可商用关卡素材。

@@ -52,3 +52,11 @@ Corridor Travel 是“极简路径追踪语法做赛博走廊”的样本。它�
 - 教学书中和 Path Tracer MIS、Bidirectional Laser Tracer 区分：本条是艺术化低采样反射，不是完整路径追踪教程。
 - 可补“throughput alpha / Fresnel energy”的简化解释。
 - 前端标签建议增加 corridor-raybox、rough-reflection、pathtracing-inspired。
+
+## 质量审计记录
+
+审计结论：这篇应归入 path-tracing-inspired 反射走廊，而不是完整物理路径追踪。截图的高速、噪点、橙紫发光和粗糙反射，来自固定盒形走廊、发光网格、30 次随机采样和 3 次反射 bounce。
+
+教学重点是几何约束带来的简洁性：走廊只检查 x/y 墙，`max((size-s)/r,(-size-s)/r)` 后取最近墙面即可；墙面 UV 的整数格 `id` 通过 `hash2`、`curve` 和 sin 条件生成发光块；每次 bounce 用 Fresnel 更新 throughput `alpha`，并把随机方向和 `reflect` 混合成 rough reflection。DOF offset 和 `camtime/tick` 给画面速度感。
+
+质量边界：没有标准许可证信息可见，应谨慎复用；噪点和能量累积是艺术化低采样效果。教学上可把它作为 Traced Tunnel 的简洁前置样本，说明从极小代码到更完整反射隧道的演化。

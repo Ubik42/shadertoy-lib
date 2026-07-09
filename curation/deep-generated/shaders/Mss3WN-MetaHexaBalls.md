@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：metaball-like、smooth distance blending、hexa ball、raymarch、directional occlusion、NC-SA。
 - 可与传统势场 metaballs 对比，说明这里的混合是距离层面的视觉近似。
 - 手册中应指出 `occlusion(p,n/light/r)` 分别服务环境、阴影和反射。
+
+## 质量审计记录
+
+审计结论：这篇应归入 CC BY-NC-SA distance-field blending / metaball-like hexa primitives / compact demoscene raymarch material。它不是传统势场 metaballs，而是距离函数层面的视觉平滑切换。
+
+教学手册中建议把 `dist` 作为核心：9 个 `bpos` 用不同频率正弦运动；每个点同时计算 box-like `max(abs(np))-1` 和 sphere `length(np)-1`，再外推成介于方盒和圆球之间的 hexa-ball 候选距离。当前最小距离与新候选距离通过 `smoothstep(-1,1,d-nd)` 混合，所以 blobs 看起来能融合，但数学上不是同一个连续势函数等值面。命中后 `occlusion(p,n)`、`occlusion(p,light)`、`occlusion(p,r)` 分别控制环境、漫反射阴影和反射可见度。
+
+质量边界：源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。固定 9 个对象、33 步 marching 和近似 occlusion 适合早期 raymarch 教学；扩展到大量物体或可控造型时应改用更清晰的 smooth-min、field blending 或空间加速结构。

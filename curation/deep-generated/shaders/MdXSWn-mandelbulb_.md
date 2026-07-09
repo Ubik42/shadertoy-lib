@@ -52,3 +52,11 @@ mandelbulb_ 是 Mandelbulb 距离估计和保守追踪的核心样本。它应�
 - 教学书中和 Mandelbulb、Fractal Explorer、Kleinian Seahorse 对照，整理“距离估计分形”的共性。
 - 可补 `dr` 导数和 `0.5*log(r)*r/dr` 的概念解释。
 - 前端标签建议增加 mandelbulb-DE、orbit-trap、noncommercial-license。
+
+## 质量审计记录
+
+审计结论：这篇是 Mandelbulb 距离估计的核心教学条目。截图中对称、孔洞密集、像程序雕塑的形态，来自 power=8 球坐标迭代、导数 `dr` 距离估计和 orbit trap 配色，而不是传统 mesh 或基础 SDF primitive。
+
+学习手册中应把它放在分形 raymarch 基础，而不是一般重复折叠章节。`mb` 的关键是每轮把角度乘以 power、半径取幂并累积导数，最后用 `0.5*log(r)*r/dr` 估计到分形表面的距离；`intersect` 再通过最小屏幕误差、overshoot 和回退减少越过细节的问题。这个追踪器比普通 sphere tracing 更能说明分形 DE 的不稳定性。
+
+质量边界：许可为 CC BY-NC-SA 3.0；代码只覆盖一个固定 Mandelbulb 作品，不是完整分形浏览器。教学中应优先讲 DE 公式、orbit trap、保守步进和多方向光照如何让细节可读。

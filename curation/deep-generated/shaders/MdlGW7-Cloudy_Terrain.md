@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/MdlGW7
 local_folder: assets/love-top-1000/000401-MdlGW7-Cloudy_Terrain
 render_sample: artifacts/render-samples/MdlGW7-Cloudy_Terrain.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_volume_forest_cloud_motion_vector_quality
 ```
 
 ## 视觉判断
@@ -43,3 +43,11 @@ Buffer A 是主渲染，Image pass 做运动模糊和暗角。`envelope` 用纹�
 云层是另一套体积。`mapClouds` 把 2.8 附近的高度层与 fbm 结合成云密度，`raymarchClouds` 用最多 64 步线性合成，并额外积累 `rays` 作为阳光穿云的亮线。湖面则走解析平面相交，用噪声法线做反射和 Fresnel。这样同一帧里有三种求交/合成范式：高度场地形、体积树林、体积云、平面湖面。
 
 后处理也值得重点讲。Buffer A 把颜色写到 rgb，把速度向量压缩进 alpha：它把当前命中的世界点投影到上一帧相机，得到旧屏幕位置，再把当前/旧屏幕差编码成一个 float。Image pass 解包 alpha，沿速度方向采样 32 次做线性 motion blur。教学上这篇应作为“昂贵体积场景如何靠分层和 motion vector 成片”的案例，而不是只当云或树的样例。
+
+## 质量审计记录
+
+这篇应归到“体积树林 / 低云层 / 地形飞行 / motion vector 后处理”。它不是单棵树或真实森林实例化，树冠主要是高度场上方的体积密度层。本地样张的大片黄绿色模糊树冠、低云、湖区和强运动模糊都对应源码分层。
+
+Buffer A 做主渲染：`envelope()` 控制地形高度和湖区；`mapTerrain()`/`raymarchTerrain()` 命中地表；`mapTrees()`/`raymarchTrees()` 把 0..1 高度范围内的纹理密度解释为树林；`mapClouds()`/`raymarchClouds()` 在上方高度层合成云，并额外积累 sun rays；湖面用解析平面相交加噪声法线和 Fresnel。Image pass 解压 Buffer A alpha 中的速度向量，并沿速度方向采样 32 次做 motion blur。
+
+授权要单独标红：Image pass 写明 IQ 严格限制，禁止托管、展示、分发、商用/非商用项目、NFT 和 AI 训练，只允许教育材料中链接 URL、署名和未修改截图；Buffer A 又有 CC BY-NC-SA 3.0 标识。知识库只把它作为本地学习案例和技术拆解，不应把源码纳入可复用素材。

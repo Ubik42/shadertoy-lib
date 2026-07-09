@@ -114,3 +114,10 @@ Sparse grid marching 是一个稀疏重复网格 marching 技术示例。它把�
 ### 学习建议
 
 读这个案例时不要先纠结画面里的每个漂浮物是什么形状。更有效的顺序是先读 `dBox`，确认它为什么需要 `rd`；再读 `map` 里空 cell 和有物体 cell 的不同返回；最后再看 `march` 如何把这些返回值统一当作步长使用。理解这一点后，再回到球、四面体、柱体和背景 flare，画面组织就清楚很多。
+
+## 质量审计记录
+
+- 分类确认：应归入体素网格/稀疏空间加速章节。它不是普通 SDF 场景，而是在 SDF 接口中混入 cell exit traversal 的技术示例。
+- 技术可信度：现有分析准确说明 cell id/local coord、hash 稀疏物体、空 cell 的 `dBox(q)` 退出距离、`map` 依赖全局 `rd`、大柱体分层和 CC BY-NC-SA 授权。需要强调 `map` 非纯位置函数。
+- 学习价值：适合讲 SDF 管线如何跳过空空间。读者能理解空间划分和最近距离函数可以协同，而不是只能盲目 sphere tracing。
+- 对照关系：可与 Quadtree Prisms、Voxel DDA、Glow City 和普通 repeated SDF 场景对照；本例代表稀疏 cell exit 加速。

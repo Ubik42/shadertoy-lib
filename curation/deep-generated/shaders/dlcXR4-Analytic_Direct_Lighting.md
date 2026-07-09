@@ -80,3 +80,11 @@ Image pass 中，所有线段端点先减去当前 `fragCoord`，转成以像素
 ### 学习建议
 
 读它时先画一张“当前像素 -> 所有端点角度 -> 相邻角区间 -> 中角首交”的示意图，再看代码会清楚很多。复用时要把线段数量、相交线段处理、端点排序成本和交互状态管理一起考虑。
+
+## 质量审计记录
+
+审计结论：这是 2D 解析直接光照与角域可见性的高质量教学样本，应放在 material.normals-shadows-ao / 2d analytic visibility 节点。它不是采样式 soft shadow，而是把像素周围所有线段端点排序成角区间，再对每个区间解析积分天空光或发光线段。
+
+教学拆解应以“当前像素为原点”重画流程：把 13 条线段的 26 个端点转成相对向量，`sortAngles()` 建立角度环；相邻角度中点调用 `findIndex()` 找首交线段；无首交时调用 `integrateSkyRadiance()`，命中 emissive segment 时调用 `integrateRadiance()`；Buffer A 保存端点状态并支持拖拽编辑。这个案例能把 visibility polygon、area light 和 penumbra 统一到一个可交互 2D 模型里。
+
+质量边界：作者明确说明不处理相交线段，线段数量也是固定常量。手册中应强调它的优势是解析可见性思路清晰，扩展到复杂几何需要处理拓扑、排序成本和交互状态。

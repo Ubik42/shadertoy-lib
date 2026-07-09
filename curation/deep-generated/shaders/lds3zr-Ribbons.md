@@ -81,3 +81,11 @@ Buffer A 是主体。`ribbon1` 到 `ribbon4` 都是沿 z 方向延伸的窄 box 
 ### 学习建议
 
 读它时先用常数替代所有音频采样，确认四条 ribbon 的几何；再恢复各个频段。当前工程音频支持验证时，这类 `music` 输入样本很适合作为测试用例，因为静音和有声画面差异非常明显。
+
+## 质量审计记录
+
+审计结论：这是 music texture 驱动 SDF ribbon 的代表样本，应放在 systems.audio-interaction / frequency-band-driven geometry 节点。它不是背景音乐叠加，而是把低频和中频频谱直接绑定到相机微动、发光强度和不同 ribbon 颜色。
+
+教学拆解应先断开音频：`ribbon1..4()` 都是沿 z 延伸的窄 box SDF，中心由不同 `sin/cos` 曲线摆动；`scene()` 把地面和 ribbon 距离取最小，Buffer A 负责 raymarch、法线、AO 和发光。恢复音频后再看 `texture(iChannel0, vec2(freq/256., .25))` 的采样惯例，bass 与几个中频 bin 分别控制颜色亮度。Image pass 只做 FXAA，说明音频响应和几何都在 Buffer A。
+
+质量边界：画面强依赖 music/mp3 和 WebAudio FFT，静音或 synthetic FFT 会明显改变节奏；没有节拍检测或长期音频状态。手册中应把它作为本地音频支持的测试样本和频段绑定案例。

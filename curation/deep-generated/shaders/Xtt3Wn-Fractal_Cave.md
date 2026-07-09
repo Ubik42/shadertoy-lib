@@ -92,3 +92,11 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 照明是它真正高级的部分。`calculateColor` 每帧只给每个像素打一条随机路径，但最多做 4 次 bounce：第一跳求直接太阳和天空可见性，后续用 `cosineDirection` 做漫反射半球采样，或用反射方向加 `uniformVector` 做粗糙反射。Buffer A 把每帧样本累加到上一帧，Image pass 用 `1+iFrame` 归一化，所以画面从噪点逐渐收敛。这是非常清楚的 Monte Carlo 教学结构。
 
 洞穴光束不是完整体积积分，而是在主路径距离内随机取 5 个点，调用 `shadow(pos, sunDir)` 得到太阳可见性，再把结果平方后加到 radiance 里。这个近似很适合教学：少量 shadow-driven 体积样本就能给暗洞穴增加尘雾光柱。手册中应把它放在“分形 SDF + temporal accumulation + 简化体积光”的交叉位置，并清楚标注只能总结机制和学习，不适合作可复用代码来源。
+
+## 质量审计记录
+
+审计结论：这是受限授权的 iq 分形洞穴 path tracing 案例，只能作为机制分析和学习链接，不应作为可复用代码、素材或训练数据来源。它应放在 material.pbr-brdf / Monte Carlo path tracing bridge 节点，并与 restricted 标记绑定。
+
+教学拆解应按两条线讲：几何线中，`map` 用 box SDF、周期重复和 7 次 Menger-like 切割生成扭曲洞穴；光照线中，`calculateColor` 每帧打一条随机路径，最多 4 bounce，用直接太阳、天空半球、漫反射和粗糙反射累积 GI，Buffer A 把样本累加，Image 按帧数归一化。额外随机体积采样用 `shadow(pos,sunDir)` 近似洞穴光束。
+
+质量边界：低帧噪声大、必须说明收敛帧数；授权严格，手册只能抽象讲 temporal accumulation、bounce sampling 和 shadow-driven shafts，不输出可复刻源码。

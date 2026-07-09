@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/4dl3zn
 local_folder: assets/love-top-1000/000360-4dl3zn-Bubbles
 render_sample: artifacts/render-samples/4dl3zn-Bubbles.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_2d_bubble_particles_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ deep_status: reviewed_visual_and_code
 渲染公式也很简短：`f = length(uv-pos)/rad` 后用 `sqrt(clamp(1.0-f*f,0,1))` 得到类似球冠厚度的中心强度，再用 `1-smoothstep(rad*0.95, rad, dis)` 做边缘遮罩。颜色不是 alpha 混合到前景，而是从背景 `color` 中减去 `col.zyx * mask * f`，所以重叠处会出现互相染色的暗部。这是一种很便宜的“半透明叠色”错觉。
 
 它的独特亮点是少代码和清晰分布设计：索引种子生成身份，`mod` 生成循环生命周期，半径影响速度和透明厚度，最后用 vignette 收束画面。局限需要保留：源码授权声明严格，不能作为训练或可复用实现；如果要做真实泡泡，需要加入高光、边缘 Fresnel、折射背景、深度排序和碰撞/合并逻辑。
+
+## 质量审计记录
+
+这篇应归到“极简 2D 程序粒子 / 气泡分布 / 透明叠色近似”。本地样张是白灰背景上的彩色半透明圆形泡泡，大泡泡和小泡泡互相覆盖形成暗色混合；它不是 3D 折射泡泡，也没有粒子状态 buffer。
+
+源码用 `for (int i=0; i<40; i++)` 直接从循环索引生成每个泡泡的身份：`pha` 控制生命周期相位，`siz = pow(seed, 4.0)` 制造大量小泡泡和少数大泡泡，`pox` 控制横向位置，`mod(pha + time * speed, 1.0)` 让泡泡循环上升。绘制时用圆距离和 `sqrt(1.0-f*f)` 模拟球冠厚度，再从背景色减去反向颜色通道形成叠色。
+
+授权必须保留：源码头部写明 IQ 严格限制，禁止托管、展示、分发、商用/非商用项目、NFT 和 AI 训练，只允许教育材料中链接 URL、署名和未修改截图。知识库只能保留本地学习拆解和公式理解，不应将源码作为可复用实现。

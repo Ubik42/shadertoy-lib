@@ -7,7 +7,7 @@ author: tdhooper
 source_url: https://www.shadertoy.com/view/XtyXzW
 local_folder: assets/love-top-1000/000363-XtyXzW-Glitch_transform
 render_sample: artifacts/render-samples/XtyXzW-Glitch_transform.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_object_aware_glitch_sdf_morph_quality
 ```
 
 ## 视觉判断
@@ -51,3 +51,11 @@ glitch 层由三类效果组成。`glitchSwap` 在多尺度网格中交换块坐
 - 教学书中归入“后处理与对象遮罩”章节，并和纯全屏 glitch、CRT、datamosh 类效果区分。
 - 可补“二次 raymarch 生成 glitch 概率”的性能提醒：效果准确但代价高，实时项目可用已有 mask 代替。
 - 前端可增加标签：SDF morph、object-aware glitch、screen-space block swap。
+
+## 质量审计记录
+
+这篇应归到“对象感知 glitch / SDF 多面体 morph / 屏幕空间块交换”。本地样张是灰底上的白色低多面体，故障条和矩形错位主要贴着模型上缘出现，说明它不是全屏均匀噪声后处理。
+
+源码几何层用 HG_SDF 的 `fDodecahedron()` 和 `fIcosahedron()`，`mainModel()` 通过 `ShapeBlend()` 和 `SpinBlend()` 沿 y 方向传播形变与旋转。glitch 层的关键是 `glitchSeed()` 会调用 `raymarchPixel(p, true)`，用 `glitchModel()` 的命中亮度作为概率；随后 `glitchSwap()` 做多尺度块交换，`glitchTime()` 局部冻结时间，`glitchStatic()` 加静态噪声，`glitchColor()` 叠条带高亮。
+
+教学上它适合讲“屏幕空间效果如何借对象 mask 获得附着感”。真实几何并没有破碎，故障只是采样坐标、时间和颜色的局部扰动。源码未见明确标准许可证；复用时应改成由渲染管线提供对象 mask，避免每个 glitch seed 都二次 raymarch。

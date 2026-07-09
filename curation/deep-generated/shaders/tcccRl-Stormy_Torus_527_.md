@@ -77,3 +77,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/tcccRl-Stormy_Torus_527_.md`
 - Local folder: `assets/love-top-1000/000130-tcccRl-Stormy_Torus_527_`
 - Thumbnail: `assets/love-top-1000/000130-tcccRl-Stormy_Torus_527_/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 4.0 的 compact volumetric torus / code-golf 案例，应放在 composition.performance-codegolf / compact volumetric object 节点。它不是常规 SDF 教程，而是把环面约束、内部湍流、颜色累积和 tone mapping 压到极短表达式中。
+
+教学拆解应先读未压缩注释版：主循环从屏幕 ray 构造采样点 `k`，`k.xz` 随时间旋转；torus 距离提供外部约束，`sin(length(...))` 与内层 `p.yz` 扭动提供云状风暴密度；每步按步数相位累积 RGB，最终用 `tanh(O*O/1e6)` 压高光。读者应把它拆成 ray setup、torus constraint、turbulence field、volumetric accumulation、tone map 五段。
+
+质量边界：距离和体积都是经验混合，变量复用多，不适合直接当生产模板。手册中应把它用于训练 code-golf 还原能力，并保留非商业相同方式共享授权。

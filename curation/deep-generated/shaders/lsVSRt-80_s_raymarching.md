@@ -73,3 +73,10 @@ draft_source: curation/generated/shaders/lsVSRt-80_s_raymarching.md
 - 源码关键点：`Scene` 当前只启用 displaced plane；`MR` 是 96 步 sphere tracing；`Shade` 生成 skydome、太阳、程序网格和雾；Image pass 的 `rgbShift`/scanline/noise 是风格成立关键。
 - 资源判断：没有模型资源；音乐资源存在但只轻微采样，纹理用于地面 displacement/dither 相关路径。
 - 后续可扩展笔记：拆成“synthwave color grammar”“world-space grid with fwidth”“CRT postprocess pass”“weak vs strong audio input classification”四个教学条目。
+
+## 质量审计记录
+
+- 分类确认：应归入风格化/synthwave 场景与 CRT 后处理章节。它不是强音频反应案例，music 输入只提供很弱的颜色影响。
+- 技术可信度：已有分析准确覆盖 Buffer A 主场景、displaced plane、world-space grid、太阳/skydome、Image pass RGB shift/scanline/noise 和资源依赖。需要在索引中区分“有 music 输入”和“音频主驱动”。
+- 学习价值：适合讲“少几何高风格”。读者能看到颜色语法、透视网格、太阳构图和后处理如何共同构成 80s 视觉。
+- 对照关系：可与 Pixel Art Aesthetics、Gameboy、Audio Eclipse 和普通 terrain grid 对照；本例代表 synthwave 风格管线。

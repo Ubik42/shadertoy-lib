@@ -52,3 +52,11 @@ Hand-drawn Sketch 是“3D SDF 场景 + 屏幕空间素描化”的基础样本�
 - 教学书中和 Brush Experiment 3、watercolor、notebook drawings 组成手绘/NPR 章节。
 - 可补“raymarch edge signal vs Sobel edge detection”的对照。
 - 前端标签建议增加 hatching、NPR-sketch、SDF-edge-detection。
+
+## 质量审计记录
+
+审计结论：这篇的学习价值应定位为 SDF 场景的 NPR 素描化，而不是复杂几何建模。截图中的米色纸面、斜向排线、边缘暗线和轻微抖动，都能在源码中的 `raymarch` 边缘信号、`getPixel` 排线阈值、16fps 时间量化和坐标扰动中找到对应。
+
+最值得保留到教学手册的是“几何信号如何变成画法”：SDF 只负责提供命中、法线、距离变化和粗略光照；屏幕空间的两组正弦排线再按 diffuse 密度显隐。它适合放在手绘/NPR 小章，和 Brush Experiment、笔记本涂鸦类 shader 对照，说明线稿、排线、纸色和帧率抖动分别承担什么视觉角色。
+
+复用边界也比较清楚：如果目标是 ShaderToy 内部的程序场景，可以直接沿用“raymarch 边缘 + 屏幕排线”的思路；如果目标是游戏后处理，则应该把场景的深度、法线、亮度作为输入重写排线层，而不是把所有对象都改造成 SDF。

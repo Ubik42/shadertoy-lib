@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：受限源码、程序雕塑、周期坐标形变、球体变形、AO、环境反射、不可训练。
 - 授权处理：只保留文字分析和来源链接，不复制代码进可复用库。
 - 可与 Shaderdough、Monster、folding fractal 案例对比不同的抽象形体生成方式。
+
+## 质量审计记录
+
+审计结论：这篇应归入 restricted-source procedural sculpture / sine-deformed sphere SDF / AO-reflection material study。它的教学价值很高，但授权边界必须比普通条目更醒目。
+
+教学手册中建议只讲思想链路：`mapP` 对点坐标叠加 2、4、8、16 倍频 `sin(p.yzx)` 形变，再由 `map` 对变形后的点求 `length(p)-1.5`，所以复杂雕塑本质是“球体的坐标空间被周期波形折皱”。`intersect` 做长步数 raymarch，命中后用差分 normal、`calcAO`/`calcAO2` 两组采样增强凹陷层次，`texCube` 提供三平面环境/材质采样，Fresnel、天空项和高光把形体推成陶瓷/金属质感。
+
+质量边界：源码头部明确限制托管、展示、分发、商用/非商用项目使用、NFT 和 neural network training。知识库中只保留文字分析、来源链接和截图定位；不要抽代码、不要做模板化复用、不要进入训练材料。

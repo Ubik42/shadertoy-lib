@@ -81,3 +81,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/slccDX-CURIOUS_CRYSTAL.md`
 - Local folder: `assets/love-top-1000/000128-slccDX-CURIOUS_CRYSTAL`
 - Thumbnail: `assets/love-top-1000/000128-slccDX-CURIOUS_CRYSTAL/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是透明折射外壳与内部体积密度结合的进阶材质案例，应放在 material.reflection-refraction-fresnel / refractive volume object 节点。它不是单纯玻璃宝石，而是外部切面晶体、cubemap 折射/反射、内部 3D noise atlas 和 Beer-Lambert 积分共同构成的透明介质。
+
+教学拆解应按三层输出：外形层用球体和多组旋转平面 smooth subtraction 切出 gem；介质边界层用正 SDF 找入射面，再用负 SDF 找出射面，IOR=2.0 控制折射，全反射时转 reflect，Fresnel 混合环境反射和透射；内部层由 Buffer B 生成 Perlin atlas 与 normal detail，`getInterior()` 20 步采样彩色密度并做衰减。Buffer A 只承担相机/鼠标状态保存。
+
+质量边界：依赖 cubemap 和噪声 atlas，内部体积步数较低，多次折射路径是视觉近似。手册中应把它作为液态玻璃、宝石、透明容器体积效果的重点参考。

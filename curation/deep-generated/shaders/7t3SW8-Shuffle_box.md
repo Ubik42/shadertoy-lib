@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：玻璃折射、光谱色散、多 bounce、内部界面追踪、SDF 符号反转、全反射。
 - 手册中应画出 `first hit -> wavelength loop -> bounce loop -> invert sign -> spectrum accumulate`。
 - 需要注明它是视觉近似，不适合作为物理准确的玻璃路径追踪模板。
+
+## 质量审计记录
+
+审计结论：这篇应归入 SDF glass dispersion / multi-bounce refraction approximation。它的核心不是盒子建模，而是把波长采样、IOR 变化、介质内外状态和背景参照物组合成可读的透明色散。
+
+教学手册中建议重点拆 `firstHit`、`MAX_DISPERSE`、`MAX_BOUNCE` 三层循环。第一个命中缓存减少每个波长重复求交；外层每个 wavelength 用 `mix(1.2,1.8,wavelength)` 得到不同 IOR，并用纹理随机扰动波长；内层 bounce 用 `reflect`、`refract`、全反射检测和 `invert *= -1` 在内外界面之间切换。背景 hex/line pattern 要一起讲，因为透明体需要可折射的参照物才读得出来。
+
+质量边界：源码未见明确许可证，依赖一张噪声纹理。`invert *= -1` 源码注释已说明不是严格物理，只是更有趣；800 步 marcher 叠加多波长多 bounce 成本很高。教学时应明确这是 demo 级色散近似，不是可直接迁移到生产透明材质的物理路径追踪。

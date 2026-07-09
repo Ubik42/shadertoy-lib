@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 教学书中应归入“透明/半透明近似”而不是“真实体积渲染”。
 - 可补一个对比小节：textured ellipsoid、shell rendering、raymarched volume 三者成本与可信度差异。
 - 后续本地预览应验证空格键切换的 interior/silhouette 分离显示。
+
+## 质量审计记录
+
+审计结论：这篇应归入 textured ellipsoid / fake hypertexture / cheap translucent volume。它没有沿射线积分体积密度，而是用一次解析椭球求交得到命中点、法线和穿透厚度，再用轮廓项与内部项伪造云团透明度。
+
+教学手册中建议围绕三个变量讲：`intersect_ellipsoid` 返回表面点 `P`、法线 `N` 和厚度 `l`；`As = pow(ks*nd, ps)` 让 silhouette 随 `dot(N,Eye)` 淡入，避免硬椭球边；`Ai = 1-pow(.7, pi*l)` 用厚度近似内部吸收，表面点和中点的 fbm 再分别扰动轮廓与内部。空格键分解显示 interior/silhouette，是非常适合课堂演示的设计。
+
+质量边界：源码引用 Gardner 1985 思路，并包含 IQ 噪声片段的 CC BY-NC-SA 3.0 声明。它适合做云团 impostor、烟团粒子或半透明 VFX 的低成本近似；不能替代真实体积多重散射、遮挡和自阴影。

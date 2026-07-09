@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/4lX3RB-kali-traps_d.md`
 - Local folder: `assets/love-top-1000/000132-4lX3RB-kali-traps_d`
 - Thumbnail: `assets/love-top-1000/000132-4lX3RB-kali-traps_d/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 aGPLv3 的 Kali-set surface trap 体积采样案例，应放在 geometry.space-repetition-folding / fractal trap volume 节点。它不是严格 SDF fractal，也不是物理体积，而是沿射线采样分形迭代状态场，把接近 trap 条件的位置积成亮带和半透明纹理。
+
+教学拆解应先孤立 `kali(p)`：反复执行 `abs(p)/dot(p,p)` 和偏移，让点在折叠反演系统里演化；每轮累积 `average`，说明分形中间状态可以作为形态分类和着色信号。`ray_color()` 再沿 ray 做固定步采样，用 `abs(k.x-.9)` 这类 trap 距离转亮度，用 `average.y` 的阈值把局部结构染成不同灰红区域。它最适合讲“分形表面不是一定来自距离估计，也可以来自状态接近度”。
+
+质量边界：作者已提示浮点精度敏感，不同 GPU 可能出现细节差异；协议为 aGPLv3，适合做算法阅读和学习归档。手册中应和 Mandelbox/SDF fractal 分开，突出 trap-volume 的路径。

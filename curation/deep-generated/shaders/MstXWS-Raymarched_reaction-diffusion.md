@@ -99,3 +99,11 @@ Buffer A 和 `Reaction Diffusion - 2 Pass` 结构同源：`x` 通道保存当前
 - Generated card: `curation/generated/shaders/MstXWS-Raymarched_reaction-diffusion.md`
 - Local folder: `assets/love-top-1000/000144-MstXWS-Raymarched_reaction-diffusion`
 - Thumbnail: `assets/love-top-1000/000144-MstXWS-Raymarched_reaction-diffusion/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 feedback reaction-diffusion 纹理驱动 3D SDF 位移和材质色相的案例，源码没有明确统一许可证。它应放在“2D 模拟纹理如何进入 3D 几何”的关键节点。
+
+教学拆解应分 pass：Buffer A 用 `x` 存当前 RD 值、`y` 存 blur 值，初始化噪声后通过模糊梯度、衰减和 `x-y` 反馈生成细胞图案；Image pass 把球面 normal 转成经纬 UV，采样 `iChannel0.y` 改变球半径，并用同一反馈值驱动颜色。`castRay/calcNormal/AO/softshadow` 再把位移后的球体作为真实 SDF 表面渲染。
+
+质量边界：RD 公式是视觉化简，不是严谨 Gray-Scott；球面经纬 UV 有接缝和极点压缩，buffer 需要预热。手册中应与纯 2D RD、程序行星和有机皮肤材质互相链接。

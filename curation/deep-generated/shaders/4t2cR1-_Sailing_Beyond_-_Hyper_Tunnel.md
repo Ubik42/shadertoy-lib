@@ -46,3 +46,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：缺口是 musicstream；视觉主体是纯程序体积隧道。无音频时仍能出图，但不是原 Sailing Beyond aggressive tunnel 的音乐同步版本。
 - 当前预览问题：静态截图只能说明几何和色彩成立，不能验证节奏驱动；`#pragma optimize(off)` 暗示编译器行为敏感，前端/本地渲染器应保留兼容性观察。
 - 知识库用途：适合作为“demoscene hyper tunnel”“camera path 与 SDF path 绑定”“over-relaxation marching”“musicstream 调亮度/雾”的案例。
+
+## 质量审计记录
+
+审计结论：这篇应归入 musicstream-reactive hyper tunnel / curved-path SDF shell / over-relaxed volume fog demo。它真实依赖外部 musicstream 做强度调制，但主体隧道几何仍由时间和程序噪声驱动。
+
+教学手册中建议按三条线讲：`yC` 同时定义 tunnel axis 和 camera path，保证相机高速前进时不穿墙；`map` 用两个反向无限圆柱和 fBm 噪声形成彩色 tunnel shell；`trace` 用 over-relaxation sphere tracing 保留 candidate error，降低步数但需要兜底。音乐输入来自 SoundCloud `musicstream`，代码通过 `texelFetch(iChannel0, ...)` 采样频谱/强度来调节亮度和 steam/fog，而不是由 sound pass 自己合成。
+
+质量边界：源码未见明确许可证，作品说明来自 PC intro 且音乐为外部 SoundCloud 资源。当前本地预览只能说明无音乐时 fallback 视觉成立，不能验证节奏同步；知识库应标为 musicstream 缺口和媒体运行时依赖，不能把它当纯程序无资源 shader。

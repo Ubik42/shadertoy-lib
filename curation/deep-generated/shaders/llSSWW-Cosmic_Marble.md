@@ -66,3 +66,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/llSSWW-Cosmic_Marble.md`
 - Local folder: `assets/love-top-1000/000145-llSSWW-Cosmic_Marble`
 - Thumbnail: `assets/love-top-1000/000145-llSSWW-Cosmic_Marble/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是透明 marble blob 的外壳 SDF 与内部 SDF 分离教学案例，源码没有明确统一许可证。它应放在透明材质专题的入门到中级位置，位于复杂晶体/液滴多 pass 案例之前。
+
+教学拆解应围绕 `map/map2`：`map` 定义被噪声扰动并 smooth union 的外层 marble blob，负责轮廓、法线、rim、AO 和阴影；命中外壳后用 `refract(rd, normal, 0.85)` 生成内部 ray，交给 `renderRayMarch2` 查询 `map2` 中的小球/附着物。这样把“透明外壳”和“内部可见内容”拆成两个可替换距离场。
+
+质量边界：只有一次折射，无多次反弹、吸收、焦散或能量守恒；噪声直接扰动距离场偏艺术化。手册中应将它作为“第一次做透明外壳包内部物体”的练习。

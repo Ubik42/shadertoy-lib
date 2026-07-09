@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/Xd23Dh
 local_folder: assets/love-top-1000/000344-Xd23Dh-Voronoise
 render_sample: artifacts/render-samples/Xd23Dh-Voronoise.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_mit_voronoise_noise_family_quality
 ```
 
 ## 视觉判断
@@ -53,3 +53,13 @@ deep_status: reviewed_visual_and_code
 - 可补“cellnoise / perlin-like / voronoi / voronoise”四象限图。
 - 许可证为 MIT，复用说明里保留版权声明。
 - 与 `Voronoi - distances` 和 `Perspex Web Lattice` 做概念对照。
+
+## 质量审计记录
+
+这篇的学习定位应明确为“程序噪声谱系”，不是材质、场景或特效成品。画面只是灰度噪声预览，真正的知识点是把 feature point 的抖动幅度和距离权重尖锐度参数化，从而在 cell noise、Perlin-like smooth noise、Voronoi 和 Voronoise 之间连续过渡。
+
+源码核心集中在 `hash3()` 与 `voronoise(p,u,v)`。`hash3` 给整数格点生成 feature point 的局部偏移和随机标量；`voronoise` 扫 5x5 邻域，计算 jittered point 到采样点的距离，用 `k = 1 + 63*pow(1-v,6)` 改变权重衰减，再输出随机标量的加权平均。`u` 控制点是否贴在格点或自由抖动，`v` 控制结果是硬 cell 还是柔和混合。
+
+教材里应把它放在 `Voronoi - distances` 之前或并列比较：前者讲距离、边界和 cell 几何，本篇讲特征点随机值如何混合成连续纹理。复用价值很高，但它默认 25 点邻域，作为基础纹理可以，作为多 octave 高频实时材质需要预算成本。
+
+授权边界清楚：源码标注 MIT，进入知识库和示例代码时应保留版权和许可声明。

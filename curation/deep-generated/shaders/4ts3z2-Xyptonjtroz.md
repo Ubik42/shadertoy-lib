@@ -7,7 +7,7 @@ author: nimitz
 source_url: https://www.shadertoy.com/view/4ts3z2
 local_folder: assets/love-top-1000/000453-4ts3z2-Xyptonjtroz
 render_sample: artifacts/render-samples/4ts3z2-Xyptonjtroz.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_low_sample_dust_fog_alien_landscape_quality
 ```
 
 ## 视觉判断
@@ -43,3 +43,11 @@ Image pass 是 raymarch 几何 + 7 层体积雾。`map` 把基础地面高度、
 真正的技术亮点在 `fog`。作者只采样 7 层，但每层的 `fogmap` 用 triangle noise 动画，并且按高度衰减形成贴地尘；采样距离按 1.8 倍递增，让近处密、远处疏。最关键的是混合权重使用 `smoothstep(d-0.4, d+2.+d*.75, mt)`，其中 `mt` 是几何命中距离，所以雾层会在靠近实体命中点时平滑收住，低采样体积不容易穿帮。
 
 表面细节则靠便宜的二次处理补足：`bnoise` 做程序 bump，`shadow` 用 10 步软阴影，`curv` 近似曲率，再乘 fresnel 得到边缘青绿色 glow。教学中可以把它总结为“少几何、多空气”：主体只提供遮挡和轮廓，体积尘雾负责空间层次，曲率辉光负责异星质感。它适合和高采样云体积案例对照，说明风格正确时 7 次采样也能成立。
+
+## 质量审计记录
+
+这篇应归到“低采样体积尘雾 / 外星地表 SDF 场景”。它的主体不是清晰生物或植物，而是一组地面、球状突起和弯曲管状结构被贴地雾遮住后的异星环境。学习重点是空气透视和尘雾融合，而不是复杂几何建模。
+
+源码明确把亮点写在注释里：7 sample volumetric dust storm。`map()` 负责地面高度、随机球和两组 `vine()` 管状结构；`march()` 是普通 SDF 推进；`fogmap()` 用 triangle noise 生成贴地尘雾；`fog()` 只采 7 层，并用 `smoothstep(d-0.4, d+2.+d*.75, mt)` 根据几何命中距离收住雾层，避免低采样雾穿过实体。命中表面后，`bnoise()` 做 bump，`curv()` 近似曲率，fresnel 和曲率叠加出青绿色边缘 glow。
+
+Sound pass 独立存在，由 Dave Hoskins 的噪声音频逻辑生成，不参与图像通道。源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported，教学和本地分析没问题，复用时要保留非商用和相同方式共享限制。

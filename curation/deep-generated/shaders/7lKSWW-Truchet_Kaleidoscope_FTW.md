@@ -52,3 +52,11 @@ Truchet + Kaleidoscope FTW 是“局部随机图案如何变成中心对称装�
 - 教学书中和 Triangle Grid Contouring、Hexagonal Maze Flow 组成 2D tiling/contour/Truchet 专题。
 - 可补“Truchet tile -> kaleidoscope -> layered planes”的流程图。
 - 前端标签建议增加 truchet、kaleidoscope、layered-pattern、license-mixed-helper。
+
+## 质量审计记录
+
+审计结论：这篇应作为 Truchet 图案与万花筒坐标折叠的装饰构图案例。截图中的黑白曼陀罗并非单张平面纹理，而是局部 Truchet 路径、径向镜像折叠和多层 plane alpha 合成的结果。
+
+教学重点应放在流程链：`truchet_df` 在网格里产生局部随机但连续的线/弧距离场；`smoothKaleidoscope` 把普通二维图案折成径向镜像；`plane` 给每层设置随机旋转、重复和尺度；`color` 沿路径取多个平面并合成。这个顺序能解释为什么它既有局部路径逻辑，又有强中心对称。
+
+许可边界需要细分：作品描述为 CC0，但源码中的 alphaBlend/hash/tanh helper 标注 unknown，另有 IQ MIT、Mercury MIT 或 CC-BY-NC-4.0 片段。教学手册可以讲方法；如果工程复用，要替换未知来源 helper 或逐段确认许可。

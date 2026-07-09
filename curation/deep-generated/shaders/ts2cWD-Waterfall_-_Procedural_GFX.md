@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 版画质感来自后段处理。`normal()` 用 6 次采样估算法线，`shadow()` 做遮挡；主循环最多 4 次反射 bounce，并在照明后用 `samp()` 的多方向噪声 stroke 把连续灰度变成黑白/棕褐颗粒笔触。最终图像不是物理材质真实，而是故意靠线稿、噪声和固定构图读成手绘建筑。
 
 手册中可把它和 `Raymarching - Primitives`、`ED-209` 区分：那些是几何/角色建模样本，本篇是“视角绑定的程序插画”。复用时应先确定最终镜头，再反推 SDF 模块和裁切，不能按自由摄像机 3D 场景来设计。
+
+## 质量审计记录
+
+审计结论：这篇应归入 progressive procedural illustration / Escher-style impossible architecture / SDF composition with stroke rendering。它是固定视角程序插画，不是自然瀑布模拟或自由摄像机 3D 场景。
+
+教学手册中建议按生产方式讲：Buffer A 分 10 个横向 tile 渐进采样并自反馈累积，Image 只做 `value.xyz/value.w` 平均显示；几何由 `pathpart/path/waterpath/pathtop` 的水渠、`hou1` 房屋、`wheel` 水车、`water` 瀑布、`stair/back/fore` 背景前景组合。主循环最多 4 次反射 bounce，再用 `samp` 的多方向噪声 stroke 把连续照明变成黑白/棕褐版画笔触。
+
+质量边界：源码未见明确许可证。它的“不可能几何”强绑定固定相机和裁切作弊，移动相机会露馅；渐进 tile 渲染意味着短时间预览会有未收敛区域。知识库应把它放在 procedural illustration，而不是 water/fluid。

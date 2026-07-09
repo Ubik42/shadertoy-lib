@@ -54,3 +54,11 @@ Buffer B/C/D/Image 都调用 Common 里的 `blur`，每次只是 3x3 采样，�
 - 可作为“stateless particles”样本，与反馈粒子/物理粒子分开归类。
 - 教学书中补一张对比：单 pass 点阵、一级 blur、四级 blur 的视觉差异。
 - 如果要扩展交互，可优先把 `cellPointFromRootUV` 的噪声场接入鼠标或音频。
+
+## 质量审计记录
+
+审计结论：这是 CC BY 3.0 授权的无状态程序粒子表面 + 多级 blur 案例。它看起来像波面粒子系统，但粒子位置每帧由 cell 和噪声重算，发光体积感来自后续 blur 链。
+
+教学拆解应先讲 Buffer A：`surfaceParticles` 遍历邻近 cell，`cellPointFromRootUV` 用时间噪声给每个 cell 粒子中心位移，`particleFromUVAndPoint` 用 soft circle 画点。再讲 Buffer B/C/D/Image 连续调用 Common `blur`，用四级 3x3 blur 扩展 glow，且 blurStrength 随离中心距离增大。
+
+质量边界：没有真实粒子状态或物理波面；多 pass blur 有成本和延迟。手册中应与 Magic Particles 区分：本条是 stateless particles + blur，Magic Particles 是 feedback 拖尾。

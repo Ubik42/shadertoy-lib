@@ -146,3 +146,10 @@ sum += (len - f(v + n * len).x) * att;
 ### 学习建议
 
 先单独返回 `dualmoebius(q)` 观察半扭转，再加入 `spheres(q)` 和中心球。材质部分建议先关闭反射 bounce，只看 cubemap diffuse，再逐步加 Fresnel 和 AO，理解真实感来自哪些层。
+
+## 质量审计记录
+
+- 分类确认：应归入空间折叠/拓扑 SDF 造型与 IBL 材质章节。它不是单个 Möbius 公式 demo，而是完整程序雕塑。
+- 技术可信度：已有分析准确覆盖半角旋转 Möbius、角度重复球、中心球、smin 组合、cubemap 模糊环境、纹理调制、Fresnel、多次反射和 AO。需要记录外部资源对材质可信度的影响。
+- 学习价值：适合作为“从数学形体到真实材质”的进阶案例。读者能同时学习拓扑坐标构造和 raymarch 物体材质包装。
+- 对照关系：可与 More Fractal Ropes、Mandelbulb、A Lonely Diamond、IBL 材质球案例对照；本例代表拓扑 SDF + 环境照明完整化。

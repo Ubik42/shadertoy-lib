@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：industrial corridor、periodic lattice、Menger detail、edge detection、triplanar bump、warm haze。
 - 手册中建议拆成“主几何 lattice”和“表面细节/bump/雾光”两层讲。
 - 可和 Maze Lattice 对比：本条偏环境走廊和材质堆叠，Maze Lattice 偏随机拓扑与贴面。
+
+## 质量审计记录
+
+审计结论：这是一个抽象工业走廊大场景案例，源码没有明确统一许可证。它的学习重点是周期 lattice 环境、Menger 细节、obj id 材质分支、边缘检测、函数/纹理 bump 与暖色雾光的系统组合。
+
+教学拆解应先建立主结构：`camPath` 决定飞行路线，`lattice` 用 z 向重复和硬表面 primitive 生成墙板、地板、栏杆、柱子和孔洞。第二层再讲 `Menger` 如何提供局部细节并写入 `objID/bObjID`，`nr` 如何在求法线时提取边缘，`bumpFunction` 与 `tex3D` 如何把函数 bump 和三平面纹理 bump 叠加。
+
+质量边界：结构是抽象工业风，不对应真实建筑逻辑；视觉复杂度依赖大量经验组合。手册中应把它作为硬表面环境系统案例，和 Maze Lattice 放在同一组对照学习。

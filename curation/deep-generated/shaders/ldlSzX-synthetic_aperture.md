@@ -52,3 +52,11 @@ synthetic aperture 是“相控阵/合成孔径波场聚焦”的小型物理可
 - 教学书中放入“波动/干涉/反馈模拟”章节，和水波传播、声音可视化区分。
 - 可补公式解释：目标相位校准 `phi - phi_target` 如何制造相干聚焦。
 - 前端标签建议补 synthetic-aperture、phased-array-interference、keyboard-controlled-demo、wave-energy-view。
+
+## 质量审计记录
+
+审计结论：这篇应归入 wave interference / phased-array synthetic aperture / keyboard-controlled teaching demo。它不是水面 shader，也不是纯噪声纹理，而是把 MIMO/相控阵的相位聚焦机制直接可视化。
+
+教学手册中建议把它作为“波的相干叠加”案例讲：`N=23` 个源按线阵、圆阵、随机阵或网格阵分布；每个源对当前像素计算 `phi=d-c*t`，再减去目标点到该源的相位 `phim=dm`，得到 `Phi[i]=k*(phi-phim)`；因此目标点处所有源相位对齐。`DISPLAY` 切换瞬时 `sum cos(Phi[i])` 与时间平均能量 `sum cos(Phi[j]-Phi[i])`，`POW` 切换距离衰减。
+
+质量边界：源码未见明确许可证；依赖 keyboard channel 和 mouse target，本地默认截图只代表一种阵列/显示模式。前端应把它标为交互物理可视化，而不是静态视觉作品。

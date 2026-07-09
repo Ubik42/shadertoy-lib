@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/WslyzX-Impossible_Ring.md`
 - Local folder: `assets/love-top-1000/000143-WslyzX-Impossible_Ring`
 - Thumbnail: `assets/love-top-1000/000143-WslyzX-Impossible_Ring/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是用柱坐标重复和左右半屏反向时间制造视觉悖论的极简 raymarch 案例，源码没有明确统一许可证。它应放在“坐标变换与视觉错觉”小节，而不是复杂拓扑几何。
+
+教学拆解应从 `scene` 的 `flip` 开始：左右半屏根据 `gl_FragCoord.x` 得到相反符号，时间和旋转方向随之反转；随后空间被转成柱坐标，角度按 8 段重复，圆角盒/圆角矩形构成分段环体。固定相机与 split-screen 运动共同让观众读出“不可能闭合”的环。
+
+质量边界：自由相机或不同投影会削弱错觉；无阴影、材质系统和完整场景。手册中应把它作为柱坐标重复与屏幕分区控制的短案例。

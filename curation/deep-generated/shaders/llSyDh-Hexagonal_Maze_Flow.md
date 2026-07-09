@@ -52,3 +52,11 @@ Hexagonal Maze Flow 是“六边形 Truchet 图案如何做成伪 3D 浮雕”�
 - 教学书中和 Hexagons - distance 形成“hex coordinate -> hex Truchet”的递进。
 - 可补“arc distance + polar angle 作为流动 UV”的解释图。
 - 前端标签建议增加 hex-truchet、flowing-pattern、pseudo-3d-layering。
+
+## 质量审计记录
+
+审计结论：这篇应作为 hex coordinate -> hex Truchet -> pseudo-3D layering 的递进案例。截图像可走迷宫，但源码本质是二维六边形 cell 中的局部弧线选择、流动点纹和精细图层顺序。
+
+教学重点先讲 `getHex`：它同时给局部坐标和唯一 cell id，后者用于 hash 翻转局部弧。随后三条候选弧 `da/db/dc` 竞争，最近弧给出当前 Truchet 路径；`df(vec2(q3.z, a),dir)` 把弧距离和修正 polar angle 当作流动 UV，让点阵沿弧线运动。最后的描边、阴影、hatch、vignette 才把它变成浮雕风格。
+
+质量边界：它没有真实深度、碰撞或路径规划；迷宫连通来自局部随机规则。教学书中应把它放在二维图案/坐标系统章节，并和 `Hexagons - distance`、Truchet Kaleidoscope 对照。

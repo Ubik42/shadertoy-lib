@@ -131,3 +131,10 @@ return color + backColor * intensity;
 ### 学习建议
 
 练习应按材质复杂度递进：先保留单通道折射，确认内外状态和全反射；再启用 RGB 三条路径看色散；最后调整 `RAY_BOUNCE_MAX` 和切面数量，观察成本、闪烁和宝石感的平衡。教学中应强调 cubemap 质量会直接决定透明物体是否有内容可折射。
+
+## 质量审计记录
+
+- 分类确认：应放在透明/折射/Fresnel/色散材质章节。它比玻璃球更复杂，主线是多面体切割几何与 RGB 分通道多 bounce 折射。
+- 技术可信度：已有分析准确覆盖半空间 `max` 钻石、角度量化切面、tetrahedral 法线、内外折射率状态、全反射回退、cubemap 背景和 bounce 成本。需要说明没有焦散和真实吸收。
+- 学习价值：适合作为透明材质进阶案例。读者能清楚看到透明不是 alpha，而是法线、折射率、路径、环境和多次界面交互的组合。
+- 对照关系：可与 Creation Stone、Ray Marching Experiment 43、B-spline 透明器皿和 Raytraced Quartic Surface 对照；本例负责宝石色散与多切面内部反弹。

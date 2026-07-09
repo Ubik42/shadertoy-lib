@@ -77,3 +77,11 @@ MIT 许可的 3D simplex noise 教学 shader。它完整实现 `random3`、skew/
 - Generated card: `curation/generated/shaders/XsX3zB-3d_simplex_noise.md`
 - Local folder: `assets/love-top-1000/000147-XsX3zB-3d_simplex_noise`
 - Thumbnail: `assets/love-top-1000/000147-XsX3zB-3d_simplex_noise/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 MIT 许可的 3D simplex noise 算法参考条目，应作为程序噪声索引中的基础模块，而不是按灰度纹理缩略图归类。它是后续烟、云、墨迹、电弧和 domain warp 的可复用来源节点。
+
+教学拆解应从 lattice 结构讲：`F3/G3` 将 3D 点 skew/unskew 到 simplex 四面体格，`step` 决定当前四面体的四个 surflet，`random3` 给顶点梯度，局部向量与梯度点积后乘 `w^4` 衰减求和。右侧 `simplex3d_fractal` 再展示 octave 旋转和 fBM 组合。
+
+质量边界：这是无导数、非 tileable、非 band-limited 的教学实现；右侧 fBM 只是示例参数。手册中应与 value noise、gradient noise、Voronoi、4D/simplex 扩展建立对照表。

@@ -100,3 +100,11 @@ deadly_halftones 是一个以程序几何为核心的三维 shader。代码结�
 - Generated card: `curation/generated/shaders/MddcRr-deadly_halftones.md`
 - Local folder: `assets/love-top-1000/000134-MddcRr-deadly_halftones`
 - Thumbnail: `assets/love-top-1000/000134-MddcRr-deadly_halftones/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 SDF 骷髅、halftone 网点后处理和 musicstream 驱动 glitch 的三段式案例，源码没有明确统一许可证。它应放在 composition.style-illustration / halftone postprocess 节点，并与 systems.audio-interaction 交叉引用。
+
+教学拆解应按 pass 链路讲：Buffer A 用 `sdSkull/map/castRay/calcNormal/render` 生成基础 SDF 骷髅；Buffer B 的 `make_dot/get_tex` 根据亮度控制网点半径，转成印刷 halftone 风格；Image pass 从 musicstream FFT 读取低/中频能量，用音频强度改变 RGB 采样偏移，叠加 glitch、RGB split、grain、vignette 和 scan/cell line。音频不是 metadata，而是最终动态的控制信号。
+
+质量边界：没有 musicstream 时最终 glitch 强度不完整；骷髅是场景主体，halftone pass 才是可迁移的设计工具。手册中应把它拆成“SDF 主体 -> halftone -> audio glitch”三张图。

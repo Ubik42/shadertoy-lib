@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 补一张 Poincare disc 基域、反演圆、反射次数的示意图。
 - 标注 `POLY` 参数当前可靠范围，避免把它误写成通用双曲平铺引擎。
 - 和 kaleidoscope、folding space、circle inversion shader 组成几何变换专题。
+
+## 质量审计记录
+
+审计结论：这是 Poincare disc 双曲反演平铺案例，源码没有明确统一许可证。它应作为非欧几何专题样本，区别于普通极坐标重复和欧式万花筒折叠。
+
+教学拆解应先讲 `initDomain` 如何由多边形参数得到基域与反演圆，再讲 `transform` 如何反复做极角重复和圆反演，把任意点折回中心 polygon。随后只需要在基域绘制边、顶点、弧线和移动矩形，反演次数 `count` 就能同时驱动层级颜色、flip 和动画相位。
+
+质量边界：当前实现只可靠覆盖特定 `{N,Q}` 组合，弧线/抗锯齿参数带经验性。手册中应补几何示意图，并把它放进“重复来自反演群”的学习路径。

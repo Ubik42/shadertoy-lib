@@ -7,7 +7,7 @@ author: Duke
 source_url: https://www.shadertoy.com/view/MdKXzc
 local_folder: assets/love-top-1000/000358-MdKXzc-Supernova_remnant
 render_sample: artifacts/render-samples/MdKXzc-Supernova_remnant.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_sphere_nebula_supernova_remnant_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：texture 是噪声/细节源；keyboard 只用于视距控制。视觉主体是程序体积星云，不依赖真实天文数据。
 - 当前预览问题：静态截图没有覆盖键盘缩放状态，也不能展示作者提到的未来动画方向；它是艺术化 remnant，不是物理冲击波模拟。
 - 知识库用途：适合作为“sphere-bounded nebula raymarch”“spiral noise filaments”“emissive supernova remnant coloring”“衍生 shader 标注”的案例。
+
+## 质量审计记录
+
+这篇应归到“球形体积星云 / 超新星残骸 / 螺旋噪声丝状结构”。本地样张显示黑色星空中的橙红发光残骸、中心亮核和破碎丝状边缘；视觉主体是程序体积云，不是真实天文数据或物理冲击波模拟。
+
+源码先用 `RaySphereIntersect()` 限定 raymarch 区间，避免在球外无效采样；`NebulaNoise()` 组合盘状密度、纹理 fbm 和 `SpiralNoiseC()`，`map()` 返回体积密度；主循环在球内累计颜色和 alpha，`computeColor(density, radius)` 用密度和半径区分白橙亮核、红尘和外缘，末尾可走 Hable filmic curve。`iChannel1` 是 keyboard，只控制 1/2/3 缩放视距。
+
+教学上它适合和 Dusty Nebula、Star Nest、Magnetismic 对照，说明“星云体积”可以有球形边界、螺旋噪声、发光核心和背景星点等不同组织方式。源码明确基于多篇 shader，并标注 CC BY-NC-SA 3.0；手册里应保留衍生关系和非商用相同方式限制。

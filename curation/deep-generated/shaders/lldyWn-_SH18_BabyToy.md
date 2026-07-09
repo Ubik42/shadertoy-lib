@@ -60,3 +60,11 @@ Image pass 是主体。`Map` 用多个 SDF 组合胎儿：`dHead` 建头、耳�
 - 资源判断：没有模型资源；胎儿、脐带、四肢和羊膜都由 SDF/胶囊/球体程序建模。SoundCloud musicstream 只在 metadata/注释里，当前 GLSL 没有采样 `iChannel2`，不是视觉核心输入。
 - 当前预览问题：本地截图可信；缺音乐只影响氛围，不影响主体。主要风险是 CC BY-NC-SA 3.0 授权和题材敏感性，知识库应保留用途限制。
 - 后续排查动作：拆“复杂有机体 SDF 分件”“包围体优化”“羊膜折射 + 近似 SSS”三个学习条目；Web 查看器给 rights-risk 样本增加明显授权标签。
+
+## 质量审计记录
+
+审计结论：这是复杂有机体 SDF 建模、包围体优化、羊膜折射和近似 SSS 的综合案例，源码标注 CC BY-NC-SA 3.0。它应作为高级角色/有机体建模样本，metadata 中的 musicstream 不是视觉核心。
+
+教学拆解应先讲 `Map` 的模块化分件：头、躯干、手脚、耳鼻眼嘴、脐带都由球、胶囊、可变半径 capsule 和 soft min 组合；再讲 `USE_BOUNDING_VOLUMES` 如何降低远处复杂部件开销。渲染层则以 `RaySphere` 进入羊膜球、弯曲 ray direction、`CastRay` 命中胎儿、AO/Fresnel/廉价 SSS 上色为主线。
+
+质量边界：形体高度手工调参，性能重，题材和授权都需要明显标记；SoundCloud musicstream 只影响页面氛围。手册中应拆成“复杂 SDF 分件”“包围体优化”“液体膜折射/SSS”三个学习条目。

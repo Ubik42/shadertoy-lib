@@ -139,3 +139,10 @@ texture(iChannel0, rd.xyz).xyz
 ### 学习建议
 
 读它时把 `obj==0` 分支单独抄成流程图：入口法线、入射折射、内部 march、出口法线、出射折射、全反射。改参数时先调 `IOR` 和路径次数 `bo`，再考虑内部结构颜色。这个案例适合做透明 SDF 章节的核心样本。
+
+## 质量审计记录
+
+- 分类确认：应放在透明/折射/SDF 内部路径教程。它不是表面 Fresnel 玻璃，而是显式进入 SDF 内部并寻找出口的路径结构。
+- 技术可信度：现有分析准确覆盖 `Hit` 对象分类、`RayMarch(direction)`、内部 `direction=-1`、入口/出口法线、IOR、全反射 fallback、反射物体和 cubemap 环境。需说明没有吸收/色散/能量守恒。
+- 学习价值：适合作为透明 SDF 的核心样本。读者能建立“透明是一条路径”而不是一个 shading 参数的概念。
+- 对照关系：可与 A Lonely Diamond、Ray Marching Experiment 43、Creation Stone 和普通 cubemap 玻璃球对照；本例负责内部反向 marching 的基础结构。

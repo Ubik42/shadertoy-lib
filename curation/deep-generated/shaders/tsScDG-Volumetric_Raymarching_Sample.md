@@ -77,3 +77,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/tsScDG-Volumetric_Raymarching_Sample.md`
 - Local folder: `assets/love-top-1000/000147-tsScDG-Volumetric_Raymarching_Sample`
 - Thumbnail: `assets/love-top-1000/000147-tsScDG-Volumetric_Raymarching_Sample/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是体积 raymarch 与不透明几何共存的教学样本，源码没有明确统一许可证。它应作为 `smoke columns` 之后的体积入门进阶，强调 opaque depth 截断、SDF 密度场和点光 visibility marching。
+
+教学拆解应按渲染顺序讲：`IntersectOpaqueScene` 先得到地面/灯球等不透明深度，`IntersectVolumetric` 再找视线进入体积的位置并限制在 opaque depth 前方；`QueryVolumetricDistanceField` 用平滑 SDF 球和 fbm 定义烟团骨架，`GetFogDensity` 转密度，主视线用 Beer-Lambert 积分，每个采样点再向彩色点光走短 ray 估计遮挡。
+
+质量边界：没有真实相函数、多重散射、阴影缓存和时间稳定性；主 marching 乘以 light visibility marching 成本较高。手册中应把它标为体积骨架教程，而不是生产级云雾方案。

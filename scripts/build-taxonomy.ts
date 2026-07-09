@@ -80,7 +80,7 @@ const treeOutFile = resolve(repoRoot, 'curation/knowledge/generated/taxonomy-tre
 const markdownOutFile = resolve(repoRoot, 'curation/knowledge/taxonomy-map.md');
 
 const visualRules: Rule[] = [
-  { path: 'visual.nature.water.ocean-sea', topicBoosts: ['water-terrain-nature'], signals: terms([['anime water splash FX|water splash|splash FX|动漫水花|风格化水花|水花|溅射|泡沫环|冲击环', 76], ['海面|海浪|海洋|大海|\\bsea\\b|ocean|waves?|seascape', 26]]) },
+  { path: 'visual.nature.water.ocean-sea', topicBoosts: ['water-terrain-nature'], signals: terms([['Enscape Cube|漂浮立方体|海面体积云与漂浮立方体|ocean scene with a floating logo', 118], ['anime water splash FX|water splash|splash FX|动漫水花|风格化水花|水花|溅射|泡沫环|冲击环', 76], ['海面|海浪|海洋|大海|\\bsea\\b|ocean|waves?|seascape', 26]]) },
   { path: 'visual.nature.water.river-lake', topicBoosts: ['water-terrain-nature'], signals: terms([['河流|湖泊|湖水|river|lake|stream', 28]]) },
   { path: 'visual.nature.water.underwater', signals: terms([['水下|潜水|underwater|submerge|submerged', 18]]) },
   { path: 'visual.nature.water.rain-droplets', signals: terms([['雨滴|水珠|玻璃水|raindrop|rain drop|droplet|wet glass', 18]]) },
@@ -89,7 +89,7 @@ const visualRules: Rule[] = [
   { path: 'visual.nature.terrain.desert-wasteland', signals: terms([['沙漠|荒原|desert|wasteland|dune', 18]]) },
   { path: 'visual.nature.terrain.snow-ice', signals: terms([['Frozen wasteland|frozenwasteland|寒冷荒原|冰原|冻原|雪原|冰脊|雪地|冰面|冰雪|frozen|snow|snowy|ice surface|icy terrain|\\bicy\\b', 50]]) },
   { path: 'visual.nature.terrain.cave-rock-wall', signals: terms([['洞穴|岩壁|石壁|cave|rock wall|paroi|cliff', 16]]) },
-  { path: 'visual.nature.sky-atmosphere.cloud-sea', topicBoosts: ['volumetric-clouds'], signals: terms([['月光星空体积云|月光云层|moonlit clouds?|starry night sky with moonlit clouds', 74], ['云层|云海|云雾|cloud|clouds|cloudy', 24]]) },
+  { path: 'visual.nature.sky-atmosphere.cloud-sea', topicBoosts: ['volumetric-clouds'], signals: terms([['^Clouds$|Volumetric clouds|写实体积云|有限高度云层|体积 raymarch 云', 118], ['月光星空体积云|月光云层|moonlit clouds?|starry night sky with moonlit clouds', 74], ['云层|云海|云雾|cloud|clouds|cloudy', 24]]) },
   { path: 'visual.nature.sky-atmosphere.fog-mist', topicBoosts: ['volumetric-clouds'], signals: terms([['Dry ice 2|dry ice|干冰雾|贴地体积雾|ground fog|low fog|Chimera.s Breath|2D fluid smoke|smoke plume|彩色烟雾|烟雾流体|流体烟雾|plume', 96], ['雾|烟霾|薄雾|fog|mist|haze|smoke', 16]]) },
   { path: 'visual.nature.sky-atmosphere.sunset', signals: terms([['日出|日落|夕阳|sunset|sunrise|dawn|dusk', 18]]) },
   { path: 'visual.nature.sky-atmosphere.aurora', signals: terms([['极光|aurora', 28]]) },
@@ -98,7 +98,7 @@ const visualRules: Rule[] = [
   { path: 'visual.nature.vegetation.forest', signals: terms([['森林|树林|forest|tree|trees', 18]]) },
   { path: 'visual.nature.vegetation.grass', signals: terms([['草地|草|grass|blade', 18]]) },
   { path: 'visual.nature.vegetation.plants-flowers', signals: terms([['植物|花|花朵|plant|flower|flora', 18]]) },
-  { path: 'visual.cosmic-sci-fi.stars-galaxy', topicBoosts: ['space-energy'], signals: terms([['galaxy spirals|density wave|tilted bounding ellipses|ellipmod|星系旋臂|银河旋臂|星系密度波|椭圆密度场', 78], ['星空|星系|银河|starfield|stars?|galax|cosmic', 24]]) },
+  { path: 'visual.cosmic-sci-fi.stars-galaxy', topicBoosts: ['space-energy'], signals: terms([['galaxy3|Rotating galaxy|M51|logarithmic spiral|density wave|星系密度波|对数螺旋星系|二维旋涡星系', 120], ['galaxy spirals|density wave|tilted bounding ellipses|ellipmod|星系旋臂|银河旋臂|星系密度波|椭圆密度场', 78], ['星空|星系|银河|starfield|stars?|galax|cosmic', 24]]) },
   { path: 'visual.cosmic-sci-fi.nebula', topicBoosts: ['space-energy'], signals: terms([['星云|nebula', 28]]) },
   { path: 'visual.cosmic-sci-fi.planet-moon', topicBoosts: ['space-energy'], signals: terms([['小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn', 54]]) },
   { path: 'visual.cosmic-sci-fi.black-hole-gravity', signals: terms([['黑洞|引力|black.?hole|gravity|gravitational', 20]]) },
@@ -112,16 +112,16 @@ const visualRules: Rule[] = [
   { path: 'visual.material-object.mechanical-device', signals: terms([['超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|\\bcar\\b|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device', 54]]) },
   { path: 'visual.material-object.architecture-city-interior', signals: terms([['建筑|城市|室内|走廊|房间|拱门|柱子|architecture|\\bcity\\b|building|\\broom\\b|corridor|temple|castle|\\barch(?:es)?\\b|pillar', 38]]) },
   { path: 'visual.organic-character.human-face', signals: terms([['人物|人脸|人头|\\bhuman\\b|\\bperson\\b|\\bface\\b|\\bhead\\b|portrait|\\bgirl\\b|\\bboy\\b', 26]]) },
-  { path: 'visual.organic-character.creature-animal', signals: terms([['Elephant|procedural elephant|象群|大象|小象', 76], ['动物|怪物|生物角色|猫|蜗牛|creature|animal|dragon|fish|rabbit|fox|kitty|kitties|furball|snail', 26]]) },
+  { path: 'visual.organic-character.creature-animal', signals: terms([['Insect|程序化昆虫|昆虫动画|无状态生物动画|六足|六条腿|two-segment IK|Monster|活物动画', 120], ['Elephant|procedural elephant|象群|大象|小象', 76], ['动物|怪物|生物角色|猫|蜗牛|creature|animal|dragon|fish|rabbit|fox|kitty|kitties|furball|snail|monster|insect', 26]]) },
   { path: 'visual.organic-character.cell-biological', signals: terms([['细胞|血管|有机结构|\\bcell\\b|biological|organic|organism|vessel|vein', 42]]) },
   { path: 'visual.organic-character.skeleton-motion', signals: terms([['骨骼|动作|舞蹈|mocap|skeleton|bone|animation|humanimation|dance', 30]]) },
-  { path: 'visual.abstract-pattern.fractal', topicBoosts: ['fractal-folding'], signals: terms([['分形|fractal|mandel|julia|menger|apollonian|kleinian', 20]]) },
+  { path: 'visual.abstract-pattern.fractal', topicBoosts: ['fractal-folding'], signals: terms([['Fractal Land|Fractal Cartoon|DE edge detection|Amazing Surface|卡通化分形飞行|分形卡通隧道', 118], ['Fractal Explorer|fractalexplorer|可漫游分形世界|交互式分形空间|Kleinian|Apollonian', 96], ['分形|fractal|mandel|julia|menger|apollonian|kleinian', 20]]) },
   { path: 'visual.abstract-pattern.kaleidoscope-mirror', signals: terms([['万花筒|镜像|kaleidoscope|mirror|symmetry', 18]]) },
   { path: 'visual.abstract-pattern.tiling-voronoi', topicBoosts: ['patterns-geometry'], signals: terms([['平铺|truchet|voronoi|tiling|tiles?|cellular|hex', 18]]) },
   { path: 'visual.abstract-pattern.geometry-array', topicBoosts: ['patterns-geometry'], signals: terms([['几何阵列|几何|geometry|lattice|grid|array|polyhedron|primitive', 14]]) },
   { path: 'visual.abstract-pattern.topology-4d', topicBoosts: ['patterns-geometry'], signals: terms([['Bubble rings|Clifford torus|inverseStereographic|stereographic projection|4D torus|4D Clifford|高维几何|拓扑泡泡|反立体投影|克利福德环面', 116]]) },
   { path: 'visual.abstract-pattern.flow-field-lines', topicBoosts: ['simulation-fluid'], signals: terms([['Sinuous|fake fluid particle flow|noise angle field|粒子拖尾|丝状流线|流线|场线|轨迹丝线|流体丝线', 118]]) },
-  { path: 'visual.abstract-pattern.simulation-field', topicBoosts: ['simulation-fluid'], signals: terms([['Lattice Boltzmann|LBM|四方向分布|格子 Boltzmann|坐标场 advection|抽象流体|流体场可视化|数值场可视化|被流体扭曲的图像', 118]]) },
+  { path: 'visual.abstract-pattern.simulation-field', topicBoosts: ['simulation-fluid'], signals: terms([['expansive reaction-diffusion|反应扩散|Turing Pattern|形态扩张|细胞泡沫|reaction.?diffusion simulation', 120], ['Lattice Boltzmann|LBM|四方向分布|格子 Boltzmann|坐标场 advection|抽象流体|流体场可视化|数值场可视化|被流体扭曲的图像', 118]]) },
   { path: 'visual.abstract-pattern.noise-texture', topicBoosts: ['procedural-noise'], signals: terms([['Satin Flow|single pass CFD|FFT Fluid|曲率驱动流动|流动纹理|流体纹理|数值纹理|颜料场|染料场|自平流颜色场|频域流体|FFT 频域|烟雾流场|纤维状流场|CFD|curvature-driven advection|fluid texture|dye field|self-advection|spectral fluid|frequency-domain fluid', 60], ['噪声纹理|程序纹理|noise texture|procedural texture|fbm|domain warp', 16], ['反应扩散|reaction.?diffusion', 22]]) },
   { path: 'visual.abstract-pattern.glow-neon-abstract', topicBoosts: ['space-energy'], signals: terms([['发光抽象|霓虹|glow|neon|abstract|orb|vortex', 15]]) },
   { path: 'visual.postprocess-media.blur-dof-bokeh', signals: terms([['模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field', 20]]) },
@@ -134,7 +134,7 @@ const visualRules: Rule[] = [
   { path: 'visual.ui-game-education.icon-interface', topicBoosts: ['interaction-game-ui'], signals: terms([['图标|界面|\\bUI\\b|\\bGUI\\b|\\binterface\\b|\\bmenu\\b|\\bbutton\\b|\\bpicker\\b', 18]]) },
   { path: 'visual.ui-game-education.game', topicBoosts: ['interaction-game-ui'], signals: terms([['Quake|第一人称|FPS|HUD|gameplay|小游戏|游戏|game|pac.?man|battle|chess|pong', 50]]) },
   { path: 'visual.ui-game-education.interaction-demo', topicBoosts: ['interaction-game-ui'], signals: terms([['交互探索器|几何探索器|交互工具|interactive explorer|explorer|tool|可交互几何|Wythoff explorer', 48], ['交互演示|interactive|keyboard|mouse|input', 15]]) },
-  { path: 'visual.ui-game-education.tutorial-reference', signals: terms([['Veach|MIS 教学|Multiple Importance Sampling|multiple importance sampling|PBRT|采样策略|教程|课件|技法图鉴|函数(?:图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library', 46]]) },
+  { path: 'visual.ui-game-education.tutorial-reference', signals: terms([['Shader Art Coding Introduction|kishimisu|first youtube tutorial|第一支 shader art|入门型发光图案|坐标重复与发光线条', 120], ['Veach|MIS 教学|Multiple Importance Sampling|multiple importance sampling|PBRT|采样策略|教程|课件|技法图鉴|函数(?:图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library', 46]]) },
 ];
 
 const techniqueRules: Rule[] = [

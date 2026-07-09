@@ -44,3 +44,11 @@ UIContext 是读代码的入口。每一帧先从上一帧 buffer 恢复上下�
 一个很巧的点是输出颜色的 alpha 还承担语义编码。普通正 alpha 用作 premultiplied UI 合成；负 alpha 则用于表示窗口 canvas 坐标、窗口 ID、shadow 等额外信息。Image pass 调 `UI_Compose` 读取 UI buffer，把背景颜色/图片和 UI 层合成；如果命中图像窗口，还能根据写出的窗口内坐标采样外部图片或纹理。
 
 迁移时可以把它归纳为“固定地址状态数据库 + immediate-mode 控件调用 + buffer 合成”的架构。它适合研究 shader 内调参面板、演示 UI、无 DOM 控件和调试 overlay；真正复用时应先抽出 ID 分配、数据存储、布局和绘制基础函数，再针对当前项目保留少量控件，直接整体搬运会非常难维护。
+
+## 质量审计记录
+
+审计结论：这篇应归入 shader-resident GUI framework / persistent buffer state database / immediate-mode UI controls。它不是视觉特效 shader，而是在 fragment shader 内实现 Win98 风格窗口系统、控件事件和持久状态的工程样本。
+
+教学手册中建议以架构拆分为主：Common 定义控件 ID 与数据地址；Buffer A 用 `StoreVec4/LoadVec4` 把 bool、float、HSV color、window rect、active control、mouse state 等写进固定像素，`UIContext` 每帧恢复状态并处理鼠标命中、active control、窗口层和绘制上下文；控件层实现 button、checkbox、slider、scrollbar、scroll panel、HSV color picker、窗口拖动/关闭/最小化/缩放；合成层用正 alpha 做 premultiplied UI，负 alpha 编码 canvas 坐标、窗口 ID 或 shadow 语义。Image pass 再读取 UI buffer，把背景、图片窗口和控件层合成。
+
+质量边界：源码未见明确许可证，并依赖示例纹理/键盘/反馈 buffer 资源。它代码量大且高度专用，学习书中应把它归为“shader app / GUI 系统架构”，不应放进普通 2D UI 绘制或贴图采样章节。

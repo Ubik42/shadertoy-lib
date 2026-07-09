@@ -86,3 +86,11 @@ Pass 结构如下：
 ### 学习建议
 
 读它时不要从第一行顺读。先单独理解 `path()`，再看 `de()` 如何把坐标转入赛道局部空间，然后看 `raymarch()` 的一次反射和 glow trap，最后再读 HUD 和行星背景。若要改成教学版，应该先砍掉 HUD、行星和反射，只保留 path、赛道、车体和发光管。
+
+## 质量审计记录
+
+审计结论：这是大型单 pass demoscene 太空赛车场景，应放在 composition.large-scene-organization / path-driven procedural vehicle scene 节点。它不是可替换模型的赛车工程，而是 `path()` 同时驱动车、赛道、相机、HUD 和局部坐标的总装案例。
+
+教学拆解应先抓 `path()`：`mainImage()` 用它确定车体位置、相机跟随和自动镜头切换；`de(pos)` 把世界坐标减去 `path(pos.z).xy` 进入赛道局部空间，再合并分形坑道、`tubes()` 发光管、`tunnel()` 周期段和 `carcarDE()` 车体距离；`raymarch()` 记录 `minT/minL` 作为 glow trap，命中车体时做一次反射；背景分支绘制星空、太阳 glow、行星和大气，HUD 也用 shader 内部小视图画赛道曲线。
+
+质量边界：全局状态多、耦合强，适合读组织方式，不适合直接工程化拆分。手册中应建议先砍 HUD/行星/反射做小教学版，再恢复完整演出。

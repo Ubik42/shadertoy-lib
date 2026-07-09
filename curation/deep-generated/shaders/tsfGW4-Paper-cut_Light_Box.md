@@ -71,3 +71,10 @@ Pass 结构可以这样读：
 - 源码关键点：`Tree`、`AddBranch`、`layer1..layer12`、`encodeval/decodeval`、`calcColortx`、`ParallelogramIntersectMin`、`minDist` 是阅读主轴。
 - 资源判断：没有模型资源；几何是盒体和纸片平面。外部纹理用于木纹/噪声辅助，树和草主要程序生成。
 - 后续可扩展笔记：拆成“paper-cut layer packing”“2.5D alpha plane parallax”“GLSL stack tree generation”“buffer sentinel caching”四个技术卡。
+
+## 质量审计记录
+
+- 分类确认：应归入风格化/2.5D 分层空间/纸雕灯箱章节。它不是 3D 森林或地形，而是多张 alpha plane 在盒体中形成视差。
+- 技术可信度：已有分析准确覆盖 Buffer A 树缓存、B/C/D layer 打包、encode/decode、Image parallelogram intersection、12 层纸片和 CC BY-NC-SA 授权。需要保留本地多 buffer 初始化验证需求。
+- 学习价值：适合讲“视觉 3D 不一定等于真实 3D mesh”。读者能学到缓存昂贵图案、打包 layer、alpha plane 视差和风格化灯箱光照。
+- 对照关系：可与 Haunted Forest、Windows 95、2D parallax、体积森林和舞台布景案例对照；本例代表 2.5D 纸片空间工程。

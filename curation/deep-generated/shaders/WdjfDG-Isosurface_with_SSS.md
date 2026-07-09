@@ -88,6 +88,13 @@ Pass 结构如下：
 - 对 AI 检索很有价值的关键词是：cubemap volume packing、voxel page atlas、level surface hit、density threshold、light penetration cache、trilinear voxel lookup、subsurface scattering approximation。
 - 迁移到真实引擎时应把 cubemap page 改成 3D texture / volume texture；保留“密度预计算 + 光穿透预计算 + 等值面渲染”的结构即可。
 
+## 质量审计记录
+
+- 分类确认：应归入体素网格/体数据缓存/半透明 SSS 材质章节。它不是普通 Mandelbulb 表面，而是密度场与光穿透缓存驱动的等值面渲染。
+- 技术可信度：现有分析准确覆盖 128^3 cubemap page packing、密度 page、light penetration page、等值面命中、三线性采样、A/S/D/F debug 和 separable blur。需要把本地验证需求保留在后续计划里。
+- 学习价值：适合讲“Shadertoy 中如何模拟体数据管线”。读者能理解 3D texture/volume cache 的思路，即使实现上用 cubemap page 绕过限制。
+- 对照关系：可与 SSS 球体、体积云、voxel DDA、Mandelbulb 表面和真实引擎 3D texture 对照；本例代表体素缓存 SSS 的高级路线。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/WdjfDG-Isosurface_with_SSS.md`

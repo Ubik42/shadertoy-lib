@@ -46,3 +46,11 @@ Buffer A 负责主渲染。`map` 先把空间缩放和旋转，再用 `icosahedr
 - 资源判断：blue-noise texture 只服务随机/抗噪；几何与材质是程序生成。没有真实破碎模型或玻璃物理仿真。
 - 当前预览状态：静态截图能表达主效果，但色散和 DOF 都有采样噪声；高质量截图需要更长 settle 或更多采样。
 - 知识库用途：适合作为“polyhedral fractured shell”“wavelength dispersion approximation”“transparent bounce heuristic”“golden-angle DOF 后期”的案例。
+
+## 质量审计记录
+
+审计结论：这篇应归入透明折射/色散与多面体碎片壳的高级案例。截图里透明球壳、足球状碎片、青紫边缘和噪点，分别对应多面体顶点关系建壳、多 wavelength 采样、启发式反射/折射 bounce 和后期 DOF。
+
+教学手册里建议拆成两条线：几何线由 `icosahedronVertex`、`dodecahedronVertex` 和最近面片关系生成 buckyball/fractured shell，不需要手工碎片列表；光学线在 `MAX_DISPERSE` 个 wavelength 上改变 IOR，反复 `march`、`reflect`、`refract`，再用 `spectrum` 混合出色散。Image pass 的 golden-angle DOF 和 filmic tonemap 则负责摄影质感。
+
+质量边界：它不是严格物理玻璃模拟，`invert *= -1` 这类处理是视觉启发式；采样少时噪点明显，截图质量依赖 settle。作为教学案例非常适合讲“色散近似 + 透明 bounce + DOF 后期”的组合，但不应被描述成通用破碎仿真。

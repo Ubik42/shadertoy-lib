@@ -52,3 +52,10 @@ Reprojection 是“把一张 2D 街景纹理投回粗 3D 代理几何”的早�
 - 教学书中可作为“投影纹理/重投影”小节开篇，与屏幕空间 reprojection 和 temporal reprojection 区分。
 - 可补一张从相机原点投射到 proxy geometry 的示意图。
 - 前端标签建议补 image-reprojection、proxy-geometry、projective-texturing、external-texture。
+## 质量审计记录
+
+审计结论：这篇应归入 projective texturing / proxy geometry reprojection。它不是街景生成，也不是照片扫描重建；核心是把一张 2D 街景纹理从原相机投影到粗糙的 raymarched 3D 代理几何上。
+
+教学手册中建议用投影图讲：`GetDistanceScene` 只有地面、弧形建筑、柱子、车、公交站、栏杆等少量 box/cylinder proxy；`Raymarch` 求出命中点后，`GetColor` 用 `vHitPos.xy / vHitPos.z` 近似原相机投影 UV，并从 `iChannel0` 取街景颜色。`ENABLE_SHADOW` 会从原点到命中点再 march 一条投影视线，遮挡处去饱和变灰；鼠标按下显示 3D grid，帮助观察投影断裂。
+
+质量边界：源码未见明确许可证，输入街景纹理来源也需要单独追踪。它适合作为投影纹理与代理几何教材，不适合作为可复用城市素材或真实 3D 重建结果。

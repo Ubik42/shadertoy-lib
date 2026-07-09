@@ -52,3 +52,11 @@ Image pass 的 `heightMap(p)` 只采 `texture(iChannel0, fract(p/2.), -100.).x`�
 - 教学书中和 Texture Better Filtering、terrain heightfield、Voronoi pattern 交叉引用。
 - 可补“Buffer A 预计算 heightmap -> Image pass heightfield raymarch”的数据流图。
 - 前端标签建议补 precalculated-heightmap、tileable-voronoi、triplanar-material。
+
+## 质量审计记录
+
+审计结论：这篇应归入 multipass preprocessing / tileable Voronoi heightfield / material close-up。它不是大地形系统，而是把昂贵程序高度纹理先烘进 Buffer A，再在 Image pass 中当近景 height plane raymarch 和着色。
+
+教学手册中建议按工作流讲：Buffer A 的 `hash22` 用 `mod(p,5.)` 保证 Voronoi 可重复，初始化时混合多尺度二阶 Voronoi 与输入纹理灰度生成 heightmap，并用 `fragColor.w=iResolution.y` 做 resize/初始化标记；Image 的 `heightMap` 手动 `fract(p/2.)` 采 buffer，`map` 把 XY 平面沿 z 方向抬起；命中后用四面体法线、5 次 AO、Nimitz curvature、GPU Gems 风格 tri-planar `tex3D` 和 Fresnel/specular 做出矿物质感。
+
+质量边界：源码注释引用 IQ Voronoi、GPU Gems tri-planar、Nimitz curvature 等来源，复用时要保留来源链。它适合作为“重程序纹理如何变成可渲染 heightfield”的工作流样本；若扩展到大地形，需要 LOD、mipmap、tile 连续性和物理高度单位。

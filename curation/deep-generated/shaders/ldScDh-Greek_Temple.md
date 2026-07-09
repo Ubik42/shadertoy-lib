@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/ldScDh
 local_folder: assets/love-top-1000/000357-ldScDh-Greek_Temple
 render_sample: artifacts/render-samples/ldScDh-Greek_Temple.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_sdf_temple_false_perspective_scene_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：没有模型、视频、musicstream、sound 或 volume；外部 texture 用于噪声、地形和材质。源码限制再发布/训练，知识库里应保留 rights-risk 提示。
 - 当前预览状态：静态截图可信，但主要代表作者调好的单一镜头；自由相机、真实地形和通用 GI 都不在实现范围内。
 - 知识库用途：适合作为“程序建筑 SDF”“固定镜头手绘光照”“false perspective terrain”“限制性授权条目处理”的案例。
+
+## 质量审计记录
+
+这篇应归到“固定镜头程序建筑 / SDF 神庙 / false perspective 地形 / 手绘光照”。本地样张中神庙、海湾、岛屿和暖色夕阳构图非常完整，但这是为单一镜头优化的程序插画，不是自由漫游建筑场景。
+
+源码分两层：Buffer A 做主渲染，Image 只读 Buffer A 并加暗角。`temple()` 用重复柱廊、台阶、屋顶、石块、`sdBox`、`sdRhombus` 和柱身正弦凹槽搭建筑；`terrain()` 用纹理和 false perspective 做远景；`map()` 合并地形、海面和神庙；`intersect()` 256 步 raymarch。光照明确不是通用 GI，源码说明有两个太阳方向，AO 和 bounce lighting 大量手工绘制。
+
+教学价值在于讲“复杂静帧如何用程序几何、假透视远景和定向光照作弊拼成”。授权必须标红：IQ 头部声明禁止托管、展示、分发、商用/非商用项目、NFT 和 AI 训练，只允许教育材料中链接 URL、署名和未修改截图。本地知识库只保留学习拆解。

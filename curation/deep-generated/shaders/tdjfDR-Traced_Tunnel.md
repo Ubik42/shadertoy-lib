@@ -46,3 +46,11 @@ deep_status: reviewed_visual_and_code
 反射部分是它的视觉核心。每个样本做 3 次 bounce，命中墙面后先计算 diffuse/specular/Fresnel 和雾，再把贡献累积到 `col`。下一跳不是严格镜面，而是先取 `reflect(r,n)`，再根据 tile hash、图案边缘、明暗和雾距离混入随机方向，让墙面看起来有粗糙玻璃砖式的散射。少量随机采样会保留噪点，但这种噪点正好强化了 pseudo path traced 的质感。
 
 相机层也值得学习：外层 8 次采样同时承担抗锯齿、景深和运动模糊，`offs` 既抖动像素，也在启用 DOF 时扰动 ray origin；`tickTime` 给相机沿 Z 方向的推进加入轻微顿挫。迁移时可以保留“四平面隧道 + tile id 材质 + 粗糙反射 bounce”的结构，替换墙面纹理、tile 规则或相机路径；如果目标是物理正确渲染，则需要更多样本、更明确的 BRDF 和能量守恒处理。
+
+## 质量审计记录
+
+审计结论：这篇应归入受限规则场景中的粗糙反射追踪。截图的“透明玻璃砖隧道”不是体积透明，而是方形隧道四个平面多次反射、tile 随机 roughness、Fresnel 和少量随机散射叠出的 pseudo path traced 观感。
+
+教学重点应放在“简化场景换来可读的反射算法”。`rayPlane` 分别求上下左右墙面交点，避免通用 SDF 或 BVH；每次命中后用方形极坐标 UV 和 tile id 生成墙面图案，再做 3 次 bounce。反射方向从 `reflect` 混入随机向量，既让表面有粗糙感，也解释了为什么画面保留噪点。
+
+复用边界：它不是物理严格 path tracer，也没有能量守恒 BRDF；8 个样本和 3 次 bounce 是风格/性能折中。教学书中可把它和 Corridor Travel、Glossy Reflections 对照，作为“如何在固定几何中手写反射散射”的案例。

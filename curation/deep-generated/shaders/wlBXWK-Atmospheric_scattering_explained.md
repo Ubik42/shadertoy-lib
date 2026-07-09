@@ -77,3 +77,11 @@ MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系�
 - Generated card: `curation/generated/shaders/wlBXWK-Atmospheric_scattering_explained.md`
 - Local folder: `assets/love-top-1000/000149-wlBXWK-Atmospheric_scattering_explained`
 - Thumbnail: `assets/love-top-1000/000149-wlBXWK-Atmospheric_scattering_explained/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 MIT 许可的大气散射公式教学骨架，适合作为天空/大气章节的核心入门样本。它的价值在变量命名、注释和双层积分结构，而不只是最终地平线辉光。
+
+教学拆解应以 `calculate_scattering` 为主线：视线先求与大气球壳的进入/退出区间，再沿 view ray 采样高度密度与 view optical depth；每个 sample 再沿太阳方向积分 light optical depth，最终用 Rayleigh/Mie/ozone 系数、phase function 和透过率合成散射光。`skylight` 可作为表面暗面补光的补充例子。
+
+质量边界：无多重散射、LUT、云和生产级缓存；截图未覆盖鼠标昼夜交互。手册中应把它定位为可读公式版，再连接到工程化天空 LUT 与多重散射体系。

@@ -110,3 +110,10 @@ fragColor = vec4(lin2srgb(min(s1, s3)), 1.0);
 ### 学习建议
 
 教学时可以把五个 pass 画成一张管线图：源图到 A/B 得到轴向 blur，源图到 C/D 得到对角 blur，Image 用 `min` 合成。实践练习优先改 `min/max`、`NUM_SAMPLES`、`THRESHOLD` 和 `blurdir`，比直接调颜色更能理解光圈形状的来源。
+
+## 质量审计记录
+
+- 分类确认：应归入后处理/多 pass 可分离滤波教程。它不是普通 blur，而是用两组方向 blur 的交集近似八边形光圈。
+- 技术可信度：现有分析准确覆盖 A/B/C/D pass 分工、亮部阈值、线性采样、jitter、`min(s1,s3)` 合成和 `max` 星形变体。需要说明 sRGB 处理只是近似。
+- 学习价值：适合讲 buffer pass 在后处理中的工程价值。读者能理解复杂核形状可以通过多次一维采样拼出来。
+- 对照关系：可与 bloom、高斯模糊、god rays、景深 DOF 案例对照；本例代表非圆形 bokeh kernel 的多 pass 构造。

@@ -152,3 +152,11 @@ color = mix(fogColor, color, fog);
 ### 学习建议
 
 读它时建议先把 fog、street glow、beacon 暂时当成后处理层，集中看 `castRay` 的 block 遍历和三层 box slab 求交。等“射线如何穿过城市网格”清楚后，再恢复窗户、地面辉光和 beacon，理解这些局部规则如何把简单盒子城市变成夜景城市。
+
+## 质量审计记录
+
+审计结论：这是大规模程序城市 grid DDA 的核心案例，应放在 composition.large-scene-organization / procedural city grid traversal 节点。它不用 SDF 遍历所有建筑，也不用 mesh 实例表，而是让射线沿 xy 街区格子逐格前进，每个格子即时生成建筑盒、窗户、街道 glow 和 beacon。
+
+教学拆解应先聚焦 `castRay()`：`block=floor(eye.xy)` 得到当前街区，`dis` 和 `ri=1/ray` 计算到下一条网格边界的距离；每个 block 用 hash + 低频 noise 生成楼高，再测试三层 axis-aligned box slab；未命中则跨入下一个 x/y block。命中后，`floor(p/windowSize)` 量化世界坐标生成窗格，`streetColor*exp(-p.z/streetDistance)` 给底部青色雾光，指数雾和红色 beacon 提供远景层次。
+
+质量边界：建筑都是轴对齐盒，窗户不对应真实室内，雾是解析近似。手册中应把它和 Morning city 对照：本条学城市规模遍历和夜景氛围，后者学建筑表面细节。

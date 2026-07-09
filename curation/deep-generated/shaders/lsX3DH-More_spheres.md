@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：path tracing、解析球求交、空间网格、DOF、motion blur、cosine hemisphere、NC-SA。
 - 手册中应与 SDF raymarch 章节分开，突出“解析交点一次求准”和“距离场逐步逼近”的差异。
 - 可补一张路径示意：camera ray、lens jitter、first hit、diffuse bounce、sky miss。
+
+## 质量审计记录
+
+审计结论：这篇应归入 CC BY-NC-SA analytic-intersection path tracer / DOF-motion-blur sampling / grid-pruned sphere field。它不是 SDF 球群，而是一个解析求交 path tracing 入门样本。
+
+教学手册中建议按采样链路讲：`intersectPlane` 与 `intersectUnitSphere` 直接求精确交点；`trace` 沿空间网格路径只测试附近 cell 的静态球和运动球，避免全场遍历。`SAMPLES=8` 做每像素多样本，`PATHDEPTH=4` 做有限反弹；`MOTIONBLUR` 通过每个 sample 使用不同 `time`，`DEPTHOFFIELD` 通过随机镜头孔径偏移 ray origin 并重新瞄准焦平面。diffuse bounce 用 `cosWeightedRandomHemisphereDirection2`，颜色作为 throughput 连乘。
+
+质量边界：源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 4.0。它没有跨帧累积，单帧噪声明显；学习重点是随机采样、解析求交和有限 path depth 的关系，复用或公开发布要遵守 NC-SA。

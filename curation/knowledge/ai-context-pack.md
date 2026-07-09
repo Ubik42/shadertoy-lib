@@ -39,23 +39,23 @@ npm run taxonomy:build
 
 ## Available Topics
 
-- `shader-fundamentals` (664): Shader 基础与坐标系统
-- `raymarching-sdf` (781): Raymarching / SDF
-- `procedural-noise` (557): Procedural Noise / fBM
-- `fractal-folding` (203): Fractal / Folding
-- `volumetric-clouds` (421): Volumetric / Clouds / Atmosphere
-- `water-terrain-nature` (266): Water / Terrain / Nature
-- `lighting-materials` (775): Lighting / Materials
-- `path-tracing` (78): Path Tracing / Ray Tracing
-- `postprocessing` (443): Postprocess / Image Filter
-- `multi-pass-feedback` (349): Multi-pass / Feedback
-- `simulation-fluid` (221): Simulation / Fluid State
-- `patterns-geometry` (450): Patterns / Geometry / Tiling
-- `space-energy` (347): Space / Fire / Energy
-- `audio-sound` (102): Audio / Sound
-- `interaction-game-ui` (392): Interaction / Game / UI
-- `texture-media` (492): Texture / Media Sampling
-- `optimization-code-golf` (151): Optimization / Code Golf
-- `visual-composition` (697): Visual Composition / Style
+- `shader-fundamentals` (702): Shader 基础与坐标系统
+- `raymarching-sdf` (788): Raymarching / SDF
+- `procedural-noise` (578): Procedural Noise / fBM
+- `fractal-folding` (215): Fractal / Folding
+- `volumetric-clouds` (433): Volumetric / Clouds / Atmosphere
+- `water-terrain-nature` (273): Water / Terrain / Nature
+- `lighting-materials` (792): Lighting / Materials
+- `path-tracing` (79): Path Tracing / Ray Tracing
+- `postprocessing` (464): Postprocess / Image Filter
+- `multi-pass-feedback` (369): Multi-pass / Feedback
+- `simulation-fluid` (231): Simulation / Fluid State
+- `patterns-geometry` (497): Patterns / Geometry / Tiling
+- `space-energy` (378): Space / Fire / Energy
+- `audio-sound` (96): Audio / Sound
+- `interaction-game-ui` (414): Interaction / Game / UI
+- `texture-media` (496): Texture / Media Sampling
+- `optimization-code-golf` (175): Optimization / Code Golf
+- `visual-composition` (727): Visual Composition / Style
 
 Indexed shader count: 1000

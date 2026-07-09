@@ -54,3 +54,11 @@ Sound pass 也有独立学习价值。`TweetVolume` 用 `NoiseSlope` 和高频�
 - 教学书中放入“procedural character scene”章节，和纯几何 SDF、纯 Sound pass 分开讲。
 - 可补“动画状态如何同时驱动 SDF 造型和声音包络”的示意。
 - 前端标签建议补 sdf-character、sound-pass-scene、soft-sphere-tracing、noncommercial-license。
+
+## 质量审计记录
+
+审计结论：这篇应归入 SDF 程序角色小场景，同时也是 sound pass 与图像表演联动的代表。它不是单个鸟模型展示，而是把角色造型、姿态动画、柔边 sphere tracing、cubemap 环境光和程序鸟鸣组合成完整微场景。
+
+教学手册里建议把图像侧拆成“primitive 组合建模、局部坐标动画、材质分区、柔边命中栈、环境光与后期”五段。`animParts.w = TweetVolume(gTime)*.8+.02` 同时影响张嘴，Sound pass 里的 `TweetVolume` 和 `Tweet` 生成鸣叫包络与高频音高运动，这一点能说明视觉动画和声音节奏可以共享同一套状态逻辑。
+
+质量边界：源码 CC BY-NC-SA 3.0，且依赖 cubemap/texture 与 sound pass；前端展示应标出 sound 支持。它适合作为 SDF 角色场景学习参考，不适合当通用动物生成器，因为造型和姿态都高度手调。

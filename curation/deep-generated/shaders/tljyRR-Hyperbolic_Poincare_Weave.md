@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/tljyRR-Hyperbolic_Poincare_Weave.md`
 - Local folder: `assets/love-top-1000/000146-tljyRR-Hyperbolic_Poincare_Weave`
 - Thumbnail: `assets/love-top-1000/000146-tljyRR-Hyperbolic_Poincare_Weave/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 Poincare 圆盘双曲域折叠与 Bezier 织纹绘制案例，源码没有明确统一许可证且当前缺完整 render_sample。它应作为非欧几何图案的源码阅读案例，而不是默认可运行视觉案例。
+
+教学拆解应分两层：第一层由 `N/Q`、`initDomain` 和 `transform` 完成 `{N,Q}` 双曲基础域折叠，把屏幕点反复圆反演回局部单元；第二层由 `Polygon`、边中点配对、`doSeg` 和 Bezier SDF 在基础域内绘制多层 stroke、阴影、彩色线和边框。外圈 ring blend 负责处理圆盘边界密集区域。
+
+质量边界：双曲参数和局部曲线美术耦合较强，改 N/Q 需要复查；缺完整本地截图，只能按源码和缩略图审计。手册中应把它与 `Poincare Disc Animation` 对照，形成“域折叠基础 -> 局部织纹图案”的进阶路径。

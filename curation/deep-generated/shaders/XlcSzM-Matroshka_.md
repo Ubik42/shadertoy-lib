@@ -86,3 +86,11 @@ Matroshka! 是一个以程序几何为核心的三维 shader。代码结构属�
 - Generated card: `curation/generated/shaders/XlcSzM-Matroshka_.md`
 - Local folder: `assets/love-top-1000/000146-XlcSzM-Matroshka_`
 - Thumbnail: `assets/love-top-1000/000146-XlcSzM-Matroshka_/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是复杂程序化俄罗斯套娃 SDF 角色/物件案例，metadata 有 musicstream，但源码更偏时间同步演出而非频谱响应。它应放在复杂物件程序建模与程序贴花章节。
+
+教学拆解应以 `MatroshkaDist/MatroshkaTop/MatroshkaBottom/SplitMatroshkaDist` 为几何入口：套娃外壳、上下分离和内部小套娃由 sphere、capped cylinder、smooth min/max 组合；`Face/Eyes/Hair/Scarf/Flower/RoseTex/Kremlin` 负责全部程序贴花和民俗装饰；`render/MatroshkaMat` 统一 raymarch、AO、法线、材质和内部遮蔽。
+
+质量边界：音乐节奏通过 `iTime*.96` 贴合原曲，不等于可泛化 audio reactive；当前缺完整 render_sample，需按缩略图和源码阅读审计。手册中应把它作为“复杂对象完全程序建模 + 程序贴花”的案例。

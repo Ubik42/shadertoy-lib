@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：SDF lattice、三轴管线、smooth min、triplanar texture、函数 bump、曲率、blackbody afterglow。
 - 可在手册中拆出 `map` 的三段组合，展示大结构和细孔洞如何混合。
 - 输入纹理应在前端索引里保留，因为材质观感严重依赖 iChannel0/iChannel1。
+
+## 质量审计记录
+
+审计结论：这篇应归入 texture-dependent SDF steel lattice / triplanar-bump metal material / blackbody-inspired afterglow。它不是火焰 shader，红色主要是曲率和反射噪声驱动的艺术化热光。
+
+教学手册中建议把 `map` 拆成三段：先 `mod(p,2.)-1.` 得到大尺度重复单元，用 `length(p.xy)`、`length(p.yz)`、`length(p.xz)` 的 smooth min 形成三轴管线；再 `mod(p,0.5)` 生成细密孔洞/边线；最后用 `sqrt(x1*x1+x2*x2)-.05` 把两套场组合。材质阶段 `tex3D` 用法线权重做三向投影，`bumpSurf3D`/`doBumpMap` 叠函数式高频 bump，AO、soft shadow、curvature 和 specular 共同给出工业金属层次。
+
+质量边界：源码未见明确许可证，且强依赖 `iChannel0/iChannel1` 两张纹理。`blackbodyPalette` 是受黑体色启发的调色近似，不代表真实燃烧或高温辐射；知识库应把它作为“物理概念转艺术控制”的例子。

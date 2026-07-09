@@ -63,6 +63,13 @@ Pass 结构如下：
 - 把 `SdfSoftMin` 的材质插值逻辑整理成 metaball 技巧卡。
 - 检查 shader.json 中 Image pass 输出为空的元数据异常是否影响查看器展示。
 
+## 质量审计记录
+
+- 分类确认：应放在 SDF primitive/soft-min blobby 小渲染器章节。它不只是 metaball，而是带重复空间、材质插值和多 bounce 镜面的小型 raymarch renderer。
+- 技术可信度：已有分析准确覆盖 RGB 球 soft-min、材质同步插值、PosWrap、DSCellEdge、GGX/Fresnel、AO/fog、多反射和实验开关。需保留授权待查和默认配置说明。
+- 学习价值：适合作为从基础 SDF 到结构化渲染器的过渡样本。读者能学到几何、材质、空间重复和 renderer switches 如何组织。
+- 对照关系：可与 Simple path tracer、Möbius balls、Sparse grid marching 和 SDF metaball 案例对照；本例代表 blobby SDF renderer 模板。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/MlSXzG-Are_Gee_Be.md`

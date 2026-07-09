@@ -7,7 +7,7 @@ author: Xor
 source_url: https://www.shadertoy.com/view/l3cfW4
 local_folder: assets/love-top-1000/000408-l3cfW4-Starship_320_
 render_sample: artifacts/render-samples/l3cfW4-Starship_320_.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_codegolf_stateless_light_trails_quality
 ```
 
 ## 视觉判断
@@ -43,3 +43,11 @@ deep_status: reviewed_visual_and_code
 拖尾来自一个很巧的各向异性距离衰减：基础是点光的 `1/length(...)`，但分母里用 `max(p, p / vec2(...))` 对正负方向分别缩放，x 方向被拉长，y 方向保留一点 glare。纹理输入只用来给衰减尺度增加“云状深度”，让轨迹边缘不那么机械。循环末尾再用余弦更新 `p`，相当于把后续粒子的坐标系继续推开，形成一串斜向散开的碎片。
 
 它的学习意义不在“飞船”语义，而在极短代码如何压出速度感：坐标旋转给整体方向，index 相位给粒子差异，各向异性 falloff 给尾迹，tanh tonemap 把过曝叠加收束成可看的火光。手册里应把它归入“屏幕空间粒子/光迹/代码高尔夫”，并提醒这类效果适合背景冲击感，不适合需要物理可信度的碎片模拟。
+
+## 质量审计记录
+
+这篇应归到“代码高尔夫 / 无状态屏幕粒子 / 发光拖尾”。标题和描述引用 Starship debris，但实现没有火箭模型、刚体碎片或物理再入；它是 50 个即时计算的光迹粒子叠加。本地样张的斜向橙白光带和左侧烟火感符合这种屏幕空间生成方式。
+
+源码里没有数组和 buffer。循环 `i++<50.` 用粒子序号产生 RGB 相位 `cos(W=sin(i)*C)+1.`，用 `exp(sin(i+i*T))` 做闪烁，再用 `1/length(max(p, p/vec2(...)))` 做各向异性点光衰减和长拖尾。纹理只参与拖尾尺度扰动，让光迹周围有云状深度。最后用 `tanh()` tone mapping 把高亮叠加压回可显示范围。
+
+教学上它适合说明极短代码如何用坐标旋转、index 相位、噪声扰动和非线性 tonemap 建立速度感。源码未见标准许可证声明，且现实事件灵感只应作为来源背景；知识库分类应按“无状态光迹粒子”处理。

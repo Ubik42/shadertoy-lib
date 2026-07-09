@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code_restricted
 - 标签建议：受限源码、现有 IP、SDF 角色、固定镜头建模、材质 id、cel shading、邻像素描边。
 - 授权处理：只做文字学习与来源链接；不要复用角色、源码或生成训练数据。
 - 教学中可把它和“完整模型资产”区分，强调固定视角作品的工程取舍。
+
+## 质量审计记录
+
+审计结论：这篇应归入 restricted fixed-camera SDF character / cel-shaded material-id modeling / educational-only IP case。它不是可复用角色资产，而是为了一个视角搭建可见部分的 SDF 角色建模教学样本。
+
+教学手册中建议围绕 `map` 返回通道讲：`sdSegment/sdCone/sdCylinder/sdSphere/udRoundBox/sdBezier` 拼出头身、底座、眼嘴、手臂和手指，返回 `vec4(distance, materialId, localA, localB)`；shading 再用材质 id 和局部参数画身体条纹、眼部遮罩、牙齿分隔和手部细节。黑色卡通边不是几何轮廓，而是对相邻像素再次 `raycast`，比较部件编号差异后压暗颜色。
+
+质量边界：源码明确只供教育用途，禁止商业/非商业项目使用、销售、分享/托管作品或修改版；角色也涉及现有 IP。知识库只保留链接、截图和文字分析，不复制源码或作为训练样本。

@@ -75,3 +75,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/fldXWS-Cubic_Dispersal.md`
 - Local folder: `assets/love-top-1000/000149-fldXWS-Cubic_Dispersal`
 - Thumbnail: `assets/love-top-1000/000149-fldXWS-Cubic_Dispersal/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是纯函数递归细分布局挤出为 3D box field 的案例，源码没有明确统一许可证。它应放在“递归布局/程序城市/数据地貌”交叉章节，而不是普通 voxel 或网格细分。
+
+教学拆解应先讲 `subdiv(p.xz, seed)`：每次查询点都重新走同一套 split 规则，得到当前 cell 的中心、尺寸、id 和面积；`map` 再把 cell 挤出成不同高度/颜色的圆角 box；`dibox` 利用当前 cell 边界估计跳步，减少规则阵列中的无效小步。
+
+质量边界：没有保存 subdivision tree，也不是固定分辨率体素；默认时间和鼠标影响展示。手册中应把它与 `Random Subdivision Traversal` 对照，总结两类 subdivision traversal 写法。

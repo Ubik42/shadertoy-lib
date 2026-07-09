@@ -80,3 +80,11 @@ Pass 结构如下：
 ### 学习建议
 
 读它时先看 `volume_sampler_t` 和 `integrate_volume`，把体积积分的数据结构理解清楚，再读 `density_func` 和 coverage。改效果时优先调 `cld_coverage`、`cld_thick`、`cld_march_steps` 和 `cld_absorb_coeff`，这四个参数分别控制阴天程度、云层厚度、质量成本和吸收强度。
+
+## 质量审计记录
+
+审计结论：这是 textureless overcast 体积云的工程化样本，应放在 natural.clouds-fog-volume / overcast cloud slab integration 节点。它不是单朵云造型，而是用内置 simplex/fbm 密度和 Beer-Lambert 采样器渲染大面积阴天云层。
+
+教学拆解应先讲数据结构：`volume_sampler_t` 保存起点、当前位置、高度、吸收、透过率 `T`、累积颜色和 alpha；`integrate_volume()` 用 `exp(-absorb*density*dt)` 更新透过率并累积光照。再讲密度：`density_func()` 把世界坐标缩放、随风偏移，用 fbm 得到云密度，并用 `cld_coverage` 把噪声筛成厚云。`render_clouds()` 按 `cld_thick/cld_march_steps` 走 50 步，最后与解析天空色和 horizon cutoff 混合。
+
+质量边界：光照主要是高度函数近似，没有沿太阳方向的 shadow ray，也没有 noise atlas 加速。手册中应把它和单朵体积云、PBR 云海分开，定位为“无纹理厚云层积分骨架”。

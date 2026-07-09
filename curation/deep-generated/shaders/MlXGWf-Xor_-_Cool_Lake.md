@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/MlXGWf-Xor_-_Cool_Lake.md`
 - Local folder: `assets/love-top-1000/000137-MlXGWf-Xor_-_Cool_Lake`
 - Thumbnail: `assets/love-top-1000/000137-MlXGWf-Xor_-_Cool_Lake/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是短小的水面高度场反射/折射 demo，源码没有明确统一许可证且依赖一张地面纹理。它应放在 natural.water-ocean / water reflection-refraction basics 节点，作为完整海面 shader 之前的入门案例。
+
+教学拆解应围绕最小水材质骨架：`doModel` 用 2D noise 生成水面高度场，`calcIntersection` raymarch 命中水面，`calcNormal` 由差分得到法线；`doBackground` 同时提供天空、云和底部纹理，`doMaterial` 只需用 `reflect` 与 `refract` 改变采样方向即可得到反射和折射。低视角让小法线扰动产生明显的环境扭曲。
+
+质量边界：没有真实岸线几何、Fresnel、吸收、体积深度或风向浪谱，底部主要是方向投影纹理。手册中应把它作为“环境函数复用 + 水面法线”的基础课，再进入 Seascape 等完整海面。

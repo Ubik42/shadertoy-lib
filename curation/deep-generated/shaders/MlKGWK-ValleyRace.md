@@ -102,3 +102,11 @@ motion blur 是 Shadertoy 工程技巧重点。Buffer A 在底部几个像素存
 - Generated card: `curation/generated/shaders/MlKGWK-ValleyRace.md`
 - Local folder: `assets/love-top-1000/000140-MlKGWK-ValleyRace`
 - Thumbnail: `assets/love-top-1000/000140-MlKGWK-ValleyRace/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是路径驱动的峡谷飞行、局部飞船 SDF 和 Shadertoy 式 motion blur 组合案例，应放在 composition.large-scene-organization / flythrough scene 节点。它的核心不是单张地形，而是地形、飞船、相机和后处理共享同一条路径。
+
+教学拆解应按演出系统展开：`getPathOffset` 同时影响峡谷、相机和飞船位置；飞船用包围盒先裁剪，再在局部空间做少量 SDF march，并用极坐标重复构造圆盘结构；峡谷地形用纹理 fbm、三平面贴图、层纹和曲率亮化构造；Buffer A 在底部像素存相机方向/矩阵，Buffer B 根据这些数据做屏幕空间运动模糊，Image 再调色。这样能解释速度感来自路径同步和后处理，而不仅是移动相机。
+
+质量边界：它不是通用飞行游戏物理，依赖多张纹理和 cubemap；motion blur 依赖底部数据像素，本地渲染器不能裁剪或覆盖。手册中应把它和路径 flythrough、运动模糊、vehicle staging 三个主题交叉索引。

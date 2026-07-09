@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code_cc0
 - 标签建议：2D SDF logo、height field normal、neon lightning、ACES tone mapping、CC0。
 - 手册中建议画出 `heart SDF -> height -> normal -> material/lightning`。
 - 可和 TextCandy 对比：两者都是短文字/图形徽章，本条更专注 SDF 高度场和电弧。
+
+## 质量审计记录
+
+审计结论：这是 CC0 的 2D SDF 到 2.5D 徽章案例。标题里的 AI 是玩笑，学习主题应归为 heart SDF、高度场法线、霓虹闪电和 tone mapping。
+
+教学拆解应按 `heart SDF -> hf height -> nf normal -> material -> lightning` 讲：二维距离先通过 `tanh` 压成高度，差分得到伪 3D 法线；边缘和内部用 SDF mask 合成材质；`lightning` 用 fbm 标量场和倒数亮线贴合 SDF 轮廓；ACES 近似负责压住高光。
+
+质量边界：心形不是可旋转实体，闪电也不是物理放电。手册中可把它作为 logo/徽章类 shader 的 CC0 可学样本。

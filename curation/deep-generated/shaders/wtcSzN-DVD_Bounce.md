@@ -52,3 +52,10 @@ Logo 层由 `dvd_d`、`dvd_v`、`dvd_c` 和 `dvd` 拼出 DVD 字样与椭圆盘�
 - 教学书中和 2D SDF UI、event ripple、analytic motion 放在交互/小系统章节。
 - 可补“无限直线运动通过 mirror cell 折叠成屏幕反弹”的图解。
 - 前端标签建议补 analytic-bounce-motion、event-ripple-heightfield、sdf-logo-reference。
+## 质量审计记录
+
+审计结论：这篇应归入 analytic 2D motion / event ripple heightfield / SDF logo reference，而不是普通 logo shader。它把经典 DVD bounce 的边界碰撞解析成事件点，再用事件点画扩散波纹和法线光照。
+
+教学手册中建议讲三个层次：`dvd_d/dvd_v/dvd_c` 用 2D SDF 直接拼 logo；`flip` 把无限直线运动折叠成屏幕内反弹，`calcHitPos` 解析求最近边界穿越点，所以不需要历史 buffer；`drawHit/drawReflectedHit` 把最近 5 次撞墙事件变成彩色波前，并把 `col.a` 当高度场，用邻近采样差 `colFx/colFy` 估算 normal 产生 specular。这个案例适合放在“事件驱动的 2D shader 小系统”章节。
+
+质量边界：源码未见明确许可证，DVD 标志涉及真实品牌/格式标识。可学习解析运动和波纹机制，公开素材或工具里应替换 logo 与品牌语义。

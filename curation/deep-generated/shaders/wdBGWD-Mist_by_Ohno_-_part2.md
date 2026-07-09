@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 - 资源判断：缺口是原 SoundCloud 音轨/频谱；视觉主体是程序 demoscene raymarch。作为 4KB demo port 与 CC BY-NC-SA 类条目，应保留来源和授权风险。
 - 当前预览问题：单帧可能接近黑色，必须按内部时间段采样多帧；没有音乐同步时，glitch 和几何变化的节奏理解会打折。
 - 知识库用途：适合作为“时间线驱动 shader”“距离函数内 glow 累积”“phantom mode 雾状 raymarch”“demoscene port 媒体缺口”的案例。
+
+## 质量审计记录
+
+审计结论：这是 CC-BY-NC-SA 语境下的 4KB demo part 移植，依赖 SoundCloud musicstream 作为观看语境，但视觉主体是程序 raymarch。它适合放在 demoscene/timecoded shader 章节。
+
+教学拆解应先解释内部时间映射：`time=mod(iTime,43+10.4)+45` 和多个时间窗控制几何、glitch 和黑场。`de` 用极坐标重复、镜像、cube-cross 差集和扭转管道生成结构，并在距离函数内累积 `g` glow；`raymarch_lsdlive` 用 dither 和 `max(abs(d),.002)` phantom mode 稳定雾状薄结构。
+
+质量边界：单帧很可能接近黑色，必须多时间点采样；没有音乐同步时段落感会弱。手册中应保留 demo 来源与授权风险。

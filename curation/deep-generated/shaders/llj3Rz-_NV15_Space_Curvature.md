@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/llj3Rz
 local_folder: assets/love-top-1000/000642-llj3Rz-_NV15_Space_Curvature
 render_sample: artifacts/render-samples/llj3Rz-_NV15_Space_Curvature.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_space_curvature_vr_sound_quality
 ```
 
 ## 视觉判断
@@ -47,3 +47,11 @@ Image pass 加一个 Sound pass。Image 里有两套求交：球体用解析 `sh
 - 资源判断：没有模型资源；两张纹理是噪声/背景采样源，Sound pass 也是程序合成。画面不依赖外部音乐或视频。
 - 当前预览问题：静帧可信，但没有覆盖 VR path、Sound pass 输出和网格弯曲随相机变化的效果。
 - 后续排查动作：导出普通/VR 视角和 sound WAV；知识库拆“analytic sphere + raymarched deformed plane”“texture-based fake cubemap sky”“visual metaphor physics warning”三个条目。
+
+## 质量审计记录
+
+这篇应作为“宇宙科幻/空间弯曲可视化”的案例，而不是严肃物理模拟或普通星球 shader。画面中的发光网格是对引力空间弯曲的视觉比喻，源码并没有做广义相对论光线积分。
+
+技术结构很清楚：中央球体和大气边缘使用 `shpIntersect`、`sphDistance`、`sphSoftShadow`、`sphNormal` 等解析球体函数；弯曲网格平面用 `map` 和 `rayMarch` 处理；`fancyCube` 用 2D texture 伪造 cubemap 背景和星球表面/云层。Sound pass 是程序氛围声，`mainVR` 复用同一 render 路径，适合标记为 VR 兼容样本。
+
+授权是 iq 严格用途声明，包含禁止训练 AI 模型和复用分发。知识库可保留分析和链接，不应抽取源码。学习书中应把它放在“解析几何 + raymarch 混合”的案例里，强调简单几何优先解析求交，复杂变形再交给 marching。

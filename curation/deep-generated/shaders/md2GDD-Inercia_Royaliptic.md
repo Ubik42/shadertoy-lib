@@ -70,6 +70,13 @@ Inercia Royaliptic 是一个依赖外部 musicstream 的抽象音频反应 rayma
 - 后续如果补到可解码音源，应重新抽检 FFT 圆环和几何弹跳。
 - 前端源码重点跳转 `map()`、`fft/fft2` 采样、glitch blur 和 raymarch 循环。
 
+## 质量审计记录
+
+- 分类确认：保持在 `systems.audio-interaction` 下合理，教学书里应标为“musicstream 依赖的音乐反应抽象 raymarch”。当前不是完整本地可还原样本。
+- 技术可信度：现有分析准确说明了低频 FFT、按角度采样频谱、12 次 kaleidoscope/abs folding、gyroid fbm、jitter/glitch blur 和 missing-media 状态。需要把缺音源限制保留在正文中。
+- 学习价值：适合作为音频章节的进阶案例，但应放在可播放样本之后。它的价值是展示音频如何同时驱动几何、HUD 圆环和 glitch 质感。
+- 对照关系：可和 Audio Eclipse、Fractal Audio、Pistons with Motion Blur 对照。它代表外部 musicstream 演出型 shader；如果没有音源，只能学习源码结构，不能完整判断节奏设计。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/md2GDD-Inercia_Royaliptic.md`

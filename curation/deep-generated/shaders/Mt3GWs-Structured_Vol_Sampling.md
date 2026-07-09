@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：结构化体积采样、camera-in-volume、世界空间采样平面、temporal aliasing、云海、CC BY-NC-SA。
 - 教学中应把“采样点绑定世界”作为主结论，避免把它写成普通云 shader。
 - 可与固定步长 raymarch、blue-noise jitter、froxel/volume texture 采样放在同一技术谱系里。
+
+## 质量审计记录
+
+审计结论：这篇应归入 structured volume sampling / camera-in-volume stability / CC BY-NC-SA reference。云海只是演示载体，核心是相机处于体积内部时如何降低 temporal aliasing。
+
+教学手册中建议把 `SetupSampling` 单独成节：它沿 ray 计算与两组世界空间采样平面的交点，得到 start offset、step delta 和 blend weight；`raymarch` 在两套采样序列之间选择/混合，而不是简单固定步长从相机出发。这样采样点更像锁在世界体积中，镜头穿云时不容易产生屏幕绑定的条纹和漂移。鼠标点击切换 naive raymarching 是非常好的对照实验。
+
+质量边界：源码明确 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，并参考 Clouds、Cloud Ten、huwb/volsample。学习书中应把它放进体积采样理论，不要只按云海视觉分类。

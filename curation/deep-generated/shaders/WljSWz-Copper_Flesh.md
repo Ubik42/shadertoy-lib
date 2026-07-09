@@ -46,3 +46,11 @@ Cube pass 的职责是“烘焙模型”。源码里 `mHead` 用大量 ellipsoid
 Image pass 再把这个体数据当作被 raymarch 的模型。`mHead` 从 cubemap 读取基础 SDF，靠 `calcDisplacement` 把 Buffer A 生成的 fbm/domain-warp 纹理投到可见表面附近，并把位移加回距离场。命中后重新采样法线、AO、soft shadow；铜模式用反射 cubemap 和青铜色混合，flesh 模式则根据全局位移量 `g_disp` 调肉色、暗红和孔洞边缘。
 
 这个 shader 的独特亮点不是“头像长得像不像”，而是完整展示了“程序 SDF -> 体数据缓存 -> 体位移材质 -> 重新光照”的生产链。迁移时可以把 cubemap 体纹理工具单独抽出来，用来缓存任何昂贵 SDF、距离场 logo、扫描体素或低分辨率 collision field；材质层则可以换成岩石、腐蚀金属、皮肤、珊瑚或黏菌表面。
+
+## 质量审计记录
+
+审计结论：这篇应归入 volume-SDF cache / cubemap-as-3D-texture / displaced material pipeline。截图当前像纹理云图，但学习价值在于 Common、Cube A、Buffer A、Image 四段组成的体数据生产链。
+
+教学手册中建议按数据流拆：Common 的 `texToSpace`/`spaceToTex`/`mapTex` 把 6 面 cubemap、子块和 RGBA 通道拼成可读写的伪 3D texture；Cube A 用复杂 `mHead` 程序 SDF 烘焙头部体距离，并通过上一帧复用避免重复计算；Buffer A 生成 fbm domain-warp 纹理；Image 从 cubemap 读取 `mHead`，在近表面用 `calcDisplacement` 叠位移，再重新求法线、AO、soft shadow 和铜/肉材质。
+
+质量边界：源码未见明确许可证，且引用 Arnold volume displacement 文章、bp Turbulence、Morgan McGuire noise、IQ/其他 SDF 工具。前端截图应标注“当前预览不代表完整头部形态”，教学书中要把它放在系统管线章节，而不是按抽象纹理归类。

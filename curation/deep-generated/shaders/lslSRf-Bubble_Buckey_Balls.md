@@ -108,3 +108,11 @@ Bubble Buckey Balls 是一个重复 buckyball SDF 场景，亮点在“几何对
 ### 学习建议
 
 读它时先只看 `buckeyballsobj` 的 sphere/segment 组合，再看 `material` 和 `shadeSurface`。复用时可以把“节点球 + 连接杆 + material id”作为分子、网格、骨架类 SDF 模板，把当前手写坐标替换成数据驱动结构。
+
+## 质量审计记录
+
+审计结论：这是 sphere-node + segment-bond 的 buckyball SDF 与 plausible shading 案例，应放在 material.reflection-refraction-fresnel / material-id-driven plausible shading 节点。几何本身是分子骨架，真正的学习价值在 material id、roughness/metallic/Fresnel、环境光和 AO/soft shadow 共同塑造泡泡感。
+
+教学拆解应先讲几何：`buckeyballsobj()` 用 `abs(p)` 折叠对称空间，黄金比例相关点生成节点球，`segmentdf` 生成连接杆，并返回 `vec2(distance, materialId)`；`scenedf()` 用 `mod` 重复空间，让每个 cell 的半径随时间和 cell id 微变。再讲材质：`material()` 按 id 设置 basecolor/roughness/metallic，`integrateDirLight()` 用 GGX-like specular、Schlick Fresnel 和几何项，`integrateEnvLight()` 按 roughness 混合两套 cubemap，最后叠 AO 和软阴影。
+
+质量边界：透明泡泡感主要来自反射和材质参数，不是真正多层折射；手写 buckyball 拓扑也不易扩展。手册中应把“距离 + 材质 id”作为复杂 SDF shading 的关键模式。

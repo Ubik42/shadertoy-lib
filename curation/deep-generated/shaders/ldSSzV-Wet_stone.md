@@ -7,7 +7,7 @@ author: TDM
 source_url: https://www.shadertoy.com/view/ldSSzV
 local_folder: assets/love-top-1000/000450-ldSSzV-Wet_stone
 render_sample: artifacts/render-samples/ldSSzV-Wet_stone.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_wet_stone_material_quality
 ```
 
 ## 视觉判断
@@ -53,3 +53,11 @@ deep_status: reviewed_visual_and_code
 - 与岩石、泥土、湿表面、PBR 材质章节建立交叉引用。
 - 源码跳转重点为 `rock()`、`map_detailed()`、`getOcclusion()`、`getStoneColor()`。
 - 可补一段“湿润感来自高光/Fresnel/AO，而不只是 base color”的教学说明。
+
+## 质量审计记录
+
+这篇应归到“单物体程序材质 / 湿润石头 / 经验式高光”。它不是地形场景，也不是严格 PBR 研究；它把一个石块从 SDF 轮廓、粗糙表面、遮蔽到湿润高光完整做出来，适合作为材质拆解案例。
+
+源码的形体由 `rock()` 建立：先从 sphere 出发，再用 9 个随机方向的大 sphere 做 smooth subtraction，生成自然切削轮廓。`map()` 使用便宜 `fbm3()` 参与 sphere tracing，`map_detailed()` 使用 `fbm3_high()` 只服务法线细节，这是性能和材质质量之间的关键分层。`getOcclusion()` 同时估计 AO 和角落遮蔽，`getStoneColor()` 用噪声控制棕灰/砂色混合，再叠加 diffuse、两层 `specular()` 和 Fresnel 白反光。
+
+湿润感主要由高光宽窄、Fresnel、AO 对比和凹陷变暗共同产生，不是简单把 base color 调深。源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported，知识库中可抽象方法论；整段复用要遵守非商用与相同方式共享要求。

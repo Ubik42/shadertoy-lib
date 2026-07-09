@@ -77,3 +77,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/4sdGzs-Radiolarian_3.md`
 - Local folder: `assets/love-top-1000/000147-4sdGzs-Radiolarian_3`
 - Thumbnail: `assets/love-top-1000/000147-4sdGzs-Radiolarian_3/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是二十面体对称折叠与局部 SDF 布尔建模的高级几何案例，源码没有明确统一许可证。它应放在多面体对称/几何生物专题，而不是普通球壳或分形分类。
+
+教学拆解应以 `pModIcosahedron -> shell/holes/spikes` 为主线：先把空间折到 icosahedron 基本域，再在局部域中用 capsule、cone、line segment、round union/intersection 构造壳体、孔洞边界和尖刺，最后由折叠复制成完整放射虫骨架球。AO 和 soft shadow 对白色多孔结构的可读性也要单独讲。
+
+质量边界：尖刺根部 artifact 作者已有提示，几何参数与二十面体方向强绑定；改成其他多面体需要重写基域。手册中应与 `Icosahedron twist` 对照，说明同一 folding 可用于形变或结构复制。

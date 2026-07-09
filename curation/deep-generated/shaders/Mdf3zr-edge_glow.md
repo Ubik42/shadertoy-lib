@@ -45,3 +45,11 @@ deep_status: reviewed_code_local_preview_issue
 - 资源判断：没有模型或外部贴图，唯一核心输入是 video ch0。当前工程支持 video texture，历史黑屏应重跑验证。
 - 当前预览问题：需要选高对比视频帧导出 before/after；没有有效视频时只能看到背景黑或播放器边缘。
 - 后续排查动作：导出静态帧、运动帧和低对比帧三组结果；知识库拆“Sobel luma edge glow”“squared gradient noise suppression”“single-pass video postprocess classification”三个条目。
+
+## 质量审计记录
+
+审计结论：这是一个单 pass 视频 Sobel edge glow 后处理，核心输入是 `iChannel0` video。它适合放在“视频纹理后处理”章节，用来讲最基础的 luma edge detect 和发光叠加。
+
+教学拆解应从 `lookup` 开始：偏移采样视频并转 luma，然后用标准 3x3 Sobel 得到 `gx/gy`，用 `g = gx*gx + gy*gy` 强调强边缘并压低弱噪声，最后把绿色/青色发光加回原视频。`d = sin(iTime*5)*.5+1.5` 是轻量动态核半径，可解释为后处理呼吸感。
+
+质量边界：源码没有明确统一许可证；旧样张黑屏是视频帧缺失导致，不应代表作品效果。前端文档应把 video 输入与 before/after 预览放在一起，否则用户会误以为 shader 本身坏了。

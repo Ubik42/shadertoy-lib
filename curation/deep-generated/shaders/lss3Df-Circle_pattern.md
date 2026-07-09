@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code_restricted
 - 标签建议：受限源码、程序图案、superellipse、双层错位网格、fwidth 抗锯齿、噪声驱动半径。
 - 授权处理：只保留文字理解、来源链接和非训练索引；不要把源码片段并入可复用代码库。
 - 可在教学书中与 Voronoi、hex tiling、truchet tile 对比，说明“网格组织”和“cell 内 SDF”是两层独立设计。
+
+## 质量审计记录
+
+审计结论：这篇应归入 2D pattern fundamentals / superellipse cell SDF / restricted educational reference。它不是单纯画圆，而是用可变指数 superellipse 在网格 cell 内控制圆、圆角方和菱形之间的连续过渡。
+
+教学手册中建议放在 `fract/floor` 网格之后：`NUM=9` 定义双层网格，青灰层用 `floor(uv*NUM)`，橙色层用 `floor(uv*NUM+0.5)` 做半格错位；`map` 用纹理噪声驱动半径，另一层用 `1.0-map` 做互补；`shapes` 中 `p=pow(32.0,r-0.5)` 控制 superellipse 指数，`fwidth(d)` 负责屏幕空间抗锯齿。
+
+质量边界：源码声明限制托管、展示、分发、商业/非商业项目、NFT 和神经网络训练。知识库只能保留文字理解、链接和未改截图层面的教育索引，不应把源码片段并入可复用模板。

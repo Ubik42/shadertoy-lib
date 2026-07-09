@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：procedural star、4D noise、analytic sphere、corona rays、nebula background、stylized astronomy。
 - 手册中建议拆开讲 `noiseSpere` 表面层、`ringRayNoise` 日冕层和 `noiseSpace` 背景层。
 - 可对比黑洞条目：两者都是宇宙视觉近似，但黑洞靠弯曲 ray，本条靠球面噪声。
+
+## 质量审计记录
+
+审计结论：这是一个风格化恒星生成案例，源码没有明确统一许可证。它不做恒星体积 raymarch，而是用解析球体、4D 动画噪声、日冕射线和背景星云叠加完成画面。
+
+教学拆解应分三层：`noiseSpere` 用射线球交点和 4D noise 生成黄白核心/红紫火焰表面；`ring` 与 `ringRayNoise` 生成基础光环和角向日冕射线；`noiseSpace` 在巨大背景球方向上采样噪声，提供统一星云色调。暗带用于分离核心、火焰层和外环。
+
+质量边界：没有真实等离子体、辐射传输或独立 bloom pass；高亮主要靠颜色叠加。手册中可把它和黑洞条目并列，强调不同宇宙视觉近似的构成方式。

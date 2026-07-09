@@ -54,3 +54,11 @@ Shiny sphere lights 应放在“解析几何光照 -> 球面光源 -> 面积阴�
 - 教学书中可和 path traced sphere scene 对比：解析公式的稳定性 vs 通用采样的扩展性。
 - 可补图解释“观察点看到的光源角圆盘”和“遮挡物角圆盘”如何重叠。
 - 声音章节应记录 image/sound 用同一 `spI` 驱动的同步方式。
+
+## 质量审计记录
+
+审计结论：这篇应归入 analytic sphere-light shading / area-shadow angular-overlap approximation / image-sound synchronized event demo。它是解析几何灯光案例，不是 path tracing 或真实多次反弹 GI。
+
+教学手册中建议围绕 `SPH=27` 的固定球阵列讲：`spI=floor(mod(time,SPH))` 每秒选中一个球作为发光球 `L`，同时让半径短暂脉冲；`sphIntersect/trace` 做最近球命中，地面用平面求交补充。`shade` 内部把球面光 `sphLight`、角圆盘重叠面积阴影 `sphAreaShadow`、球体环境遮蔽 `sphOcclusion` 和一次反射 `reflections` 拼起来，形成比普通 Lambert 点光更软、更亮的球阵列效果。Sound pass 用同一个秒级球索引生成 hum 与 bell hit，视听事件同步。
+
+质量边界：源码未见明确许可证，并注明部分 sphere/trace 函数来自 iq。Sound pass 是程序生成音频，不需要外部 music/mic 输入；当前文档只确认结构，未做听感导出验证。它的解析公式依赖少量固定球体，扩展到复杂场景时不会像 path tracer 或通用渲染管线那样自然扩展。

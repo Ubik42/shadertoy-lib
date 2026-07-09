@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：rounded Voronoi、cellular material、fwidth antialias、height map、bump highlight、lava border。
 - 手册中建议对比普通 `d2-d1` Voronoi 和三距离圆角公式。
 - 可把 `hMap` 作为独立可复用函数写入程序材质章节。
+
+## 质量审计记录
+
+审计结论：这是一个程序化细胞材质教学案例，源码明确引用 Fabrice Neyret 的 rounded Voronoi 公式，但没有统一 license 声明。它的价值是把 Voronoi 形状公式、屏幕空间 AA、伪高度和颜色颗粒整合成完整材质。
+
+教学拆解应先对比普通 `d2-d1` 边界与第二/第三近距离共同参与的圆角公式，再讲 `hMap` 如何用 `fwidth` 稳定边界宽度，并通过两层 `smoothstep` 做凸起和内侧暗边。最后讲偏移采样差分如何把高度图转成简易 bump 高光。
+
+质量边界：它是 2D 屏幕空间材质，没有真实厚度或物理流动。手册中应把 `hMap` 单独抽出来讲，帮助读者复用到 lava、细胞膜、科幻面板等材质上。

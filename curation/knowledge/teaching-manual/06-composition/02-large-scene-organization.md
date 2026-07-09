@@ -36,7 +36,7 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #992 [SH16B] Mach 1 / 超音速车音画短片 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_mach1_shortfilm_sound） | 一个超音速车音画短片 shader。它用 cubemap、四个 buffer、image 后期和 Sound pass 组织 Thrust SSC 风格车辆、沙漠跑道、镜头时间轴、尾尘、景深、运动模糊、bloom 和程序合成音，展示 sh… | [doc](../../../deep-generated/shaders/MttGz4-_SH16B_Mach_1.md) |
-| #6 Rainforest / 程序化山地雨林渲染器 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个程序化山地雨林渲染器。它用 fbm 高度场塑造山谷和崖壁，用椭球 SDF 加噪声伪装远景树冠，用解析导数计算地形和云的法线，再通过云影、雾、调色和上一帧重投影形成稳定的摄影感画面。它不是多 pass 分层画山和树，而是一个大 Buff… | [doc](../../../deep-generated/shaders/4ttSWf-Rainforest.md) |
+| #6 Rainforest / 程序化山地雨林渲染器 | 已深读，已有二次复查记录（reviewed_visual_and_code_restricted_rainforest_reprojection_quality） | 一个程序化山地雨林渲染器。它用 fbm 高度场塑造山谷和崖壁，用椭球 SDF 加噪声伪装远景树冠，用解析导数计算地形和云的法线，再通过云影、雾、调色和上一帧重投影形成稳定的摄影感画面。它不是多 pass 分层画山和树，而是一个大 Buff… | [doc](../../../deep-generated/shaders/4ttSWf-Rainforest.md) |
 | #595 Elephant / 复杂的 procedural SDF 象群场景 | 已深读，已有二次复查记录（reviewed_visual_and_code_elephant_sdf_restricted_runtime_issue） | 一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differential… | [doc](../../../deep-generated/shaders/4dKGWm-Elephant.md) |
 | #619 Shuto Highway 83 / 单 pass 程序化城市/高速道路 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3） | Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把城市拆成规则网格 DDA、建筑包围盒 raytrace、建筑内部 SDF、全局高速路 SDF、手写天空和多机位调度，最终在一个 Image pa… | [doc](../../../deep-generated/shaders/XdyyDV-Shuto_Highway_83.md) |
 | #811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层 | 已深读，已有二次复查记录（reviewed_visual_and_code） | Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云层。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal… | [doc](../../../deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md) |
@@ -73,11 +73,11 @@
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 28 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 28 |
 | 技术实现/音视频与输入/纹理采样 | 26 |
-| 技术实现/渲染与材质/体积渲染 | 23 |
+| 技术实现/渲染与材质/体积渲染 | 24 |
 | 技术实现/状态与模拟/多 Pass 管线 | 23 |
 | 技术实现/程序信号/Hash_随机 | 21 |
+| 技术实现/后处理/色调映射 | 21 |
 | 技术实现/状态与模拟/反馈 Buffer | 21 |
-| 技术实现/后处理/色调映射 | 19 |
 
 ## 技术簇与合并阅读
 
@@ -141,7 +141,7 @@
 
 ### Shader 内应用、小游戏、GUI 与文字系统（2）
 
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/后处理/抗锯齿、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -189,7 +189,7 @@
 
 **对照阅读**
 
-#865 Rainy London / 太空、星云或天体视觉效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#257 Homeward / 多 pass 峡谷飞行短片 shader、#101 Tree in the wind / 全程序的风中枫树场景
+#865 Rainy London / 太空、星云或天体视觉效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#257 Homeward / 多 pass 峡谷飞行短片 shader、#327 Morning Commute / 清晨列车通勤场景
 
 **边界与注意**
 
@@ -203,7 +203,7 @@
 - 深读：[doc](../../../deep-generated/shaders/4ttSWf-Rainforest.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 96
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted_rainforest_reprojection_quality）
 - 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、高度场追踪、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -341,7 +341,7 @@ Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#101 Tree in the wind / 全程序的风中枫树场景、#256 Turn n' Burn / 多 pass 飞行演示 shader
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#256 Turn n' Burn / 多 pass 飞行演示 shader、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#101 Tree in the wind / 全程序的风中枫树场景
 
 **边界与注意**
 
@@ -379,7 +379,7 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 
 **对照阅读**
 
-#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景
+#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#256 Turn n' Burn / 多 pass 飞行演示 shader
 
 **边界与注意**
 
@@ -469,7 +469,7 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 - 深读：[doc](../../../deep-generated/shaders/4tjGRh-Planet_Shadertoy.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_large_planet_pipeline_quality）
 - 技术标签：星空、星云、行星与宇宙尺度、水体与海面、地形、山谷、沙漠与自然场景、高度场追踪、SDF_Raymarching、体素_网格遍历、Sound Pass 合成声音、色调映射
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -507,8 +507,8 @@ Image pass 超过 1400 行，Sound pass 生成风声。场景由多个成熟模�
 - 深读：[doc](../../../deep-generated/shaders/4tByz3-Ladybug.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、法线_阴影_AO、反射_折射_Fresnel
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted_macro_sdf_ladybug_dof_quality）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、色调映射、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 1，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -569,7 +569,7 @@ Buffer A 是主渲染，Image pass 做景深后处理。mapLadyBug 用多个 ell
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#358 Alien corridor / 多 pass 异星有机走廊、#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#155 Ladybug / 高度手工建模的 IQ 微距 SDF 场景
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#358 Alien corridor / 多 pass 异星有机走廊、#29 Selfie Girl / 复杂的程序化角色 SDF shader
 
 **边界与注意**
 
@@ -1001,7 +1001,7 @@ CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/�
 - 深读：[doc](../../../deep-generated/shaders/ldScDh-Greek_Temple.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted_sdf_temple_false_perspective_scene_quality）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、SDF_Raymarching、2D SDF 图形、纹理采样、抗锯齿、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input texture 3，buffer 2；预览 完整可预览
 
@@ -1039,7 +1039,7 @@ CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/�
 - 深读：[doc](../../../deep-generated/shaders/WlKXzm-Orbital_Megastructure.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc0_orbital_megastructure_sdf_city_quality）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、键盘、纹理采样、抗锯齿
 - Pass/Input：pass common 1，image 1；input keyboard 1，texture 1；预览 视觉可预览
 
@@ -1063,7 +1063,7 @@ Image + Common。Common 里放旋转、随机哈希、面板/太阳能板/六边
 
 **对照阅读**
 
-#879 Space Race / 大型单 pass 太空赛车 raymarch shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#332 Columns and Lights / 程序化地下柱廊 raymarch
+#879 Space Race / 大型单 pass 太空赛车 raymarch shader、#332 Columns and Lights / 程序化地下柱廊 raymarch、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 
@@ -1078,7 +1078,7 @@ Image + Common。Common 里放旋转、随机哈希、面板/太阳能板/六边
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、云、雾、烟与体积积分、解析几何求交、SDF_Raymarching、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 技术标签：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、云、雾、烟与体积积分、解析几何求交、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1139,7 +1139,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#101 Tree in the wind / 全程序的风中枫树场景、#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#101 Tree in the wind / 全程序的风中枫树场景、#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#256 Turn n' Burn / 多 pass 飞行演示 shader
 
 **边界与注意**
 
@@ -1177,7 +1177,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#726 ValleyRace / 面向速度感的多 pass 程序场景、#992 [SH16B] Mach 1 / 超音速车音画短片 shader
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景、#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...
 
 **边界与注意**
 
@@ -1264,7 +1264,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 深读：[doc](../../../deep-generated/shaders/ldlcRf-Tribute_-_Journey_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 91
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_tribute_large_scene_musicstream_not_sampled_quality）
 - 技术标签：地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、Bloom_Glow、色调映射、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 2，musicstream 1；预览 完整可预览
 
@@ -1301,7 +1301,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 深读：[doc](../../../deep-generated/shaders/fsXXzX-English_Lane.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 91
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_path_driven_large_scene_reprojection_quality）
 - 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、SDF_Raymarching、鼠标、Hash_随机、Voronoi_Cellular、法线_阴影_AO
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 6；预览 完整可预览
 
@@ -1415,7 +1415,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 深读：[doc](../../../deep-generated/shaders/WsSBzh-Selfie_Girl.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 90
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sdf_character_portrait_restricted）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sdf_character_portrait_restricted_quality_audited）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、SDF_Raymarching、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、fBM_多层噪声
 - Pass/Input：pass buffer 2，common 1，image 1；input texture 4，buffer 3，volume 2；预览 完整可预览
 
@@ -1453,7 +1453,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 深读：[doc](../../../deep-generated/shaders/XtsSWs-Skyline.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：4 / 案例，优先级 90
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc0_procedural_city_skyline_quality）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、体素_网格遍历、Cubemap、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
@@ -1477,7 +1477,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **对照阅读**
 
-#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#726 ValleyRace / 面向速度感的多 pass 程序场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市
+#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#726 ValleyRace / 面向速度感的多 pass 程序场景、#879 Space Race / 大型单 pass 太空赛车 raymarch shader、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 
@@ -1853,7 +1853,7 @@ castRay(vec3 eye, vec3 ray) 是主渲染器。它先确定相机所在 grid cell
 
 **对照阅读**
 
-#865 Rainy London / 太空、星云或天体视觉效果、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#878 Morning city / 无 SDF、无贴图的程序城市 shader
+#865 Rainy London / 太空、星云或天体视觉效果、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#878 Morning city / 无 SDF、无贴图的程序城市 shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
 
 **边界与注意**
 
@@ -1891,7 +1891,7 @@ castRay(vec3 eye, vec3 ray) 是主渲染器。它先确定相机所在 grid cell
 
 **对照阅读**
 
-#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#852 Glow City / 基于 grid DDA 的程序城市夜景 shader、#498 Ishigami Kouko / 大型程序化漫画角色 shader、#85 Skyline / 程序化 SDF 城市生成器
+#852 Glow City / 基于 grid DDA 的程序城市夜景 shader、#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#85 Skyline / 程序化 SDF 城市生成器、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...
 
 **边界与注意**
 
@@ -1905,7 +1905,7 @@ castRay(vec3 eye, vec3 ray) 是主渲染器。它先确定相机所在 grid cell
 - 深读：[doc](../../../deep-generated/shaders/4dSBDt-Enscape_Cube.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 88
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_ocean_cloud_cube_taa）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_ocean_cloud_cube_taa_preview_gap）
 - 技术标签：水体与海面、云、雾、烟与体积积分、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow
 - Pass/Input：pass buffer 3，image 1；input buffer 4，texture 3，volume 1；预览 完整可预览
 
@@ -1929,7 +1929,7 @@ castRay(vec3 eye, vec3 ray) 是主渲染器。它先确定相机所在 grid cell
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#208 Tokyo / 雨夜东京街景 shader、#496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#865 Rainy London / 太空、星云或天体视觉效果
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#208 Tokyo / 雨夜东京街景 shader、#327 Morning Commute / 清晨列车通勤场景、#496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...
 
 **边界与注意**
 

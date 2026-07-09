@@ -72,6 +72,13 @@ Raytraced Quartic Surface 是“解析隐式曲面 ray tracing”的关键案例
 - 与基础 sphere/plane ray tracer 和 Cornell path tracer 条目形成 ray tracing 学习阶梯。
 - 教学书中应明确“解析求根”和“SDF sphere tracing”的成本、稳定性和可编辑性差异。
 
+## 质量审计记录
+
+- 分类确认：应归入解析几何/隐式曲面 ray tracing 章节。它不是 SDF marching，而是把四次隐式曲面代入射线后求根。
+- 技术可信度：已有分析准确覆盖 quartic solver、Goursat/tangle cube 系数、解析法线、内外表面标记、折射率翻转、temporal blur 和 radial blur。需要强调后期对最终观感贡献很大。
+- 学习价值：适合建立 ray tracing 学习阶梯：sphere/plane 之后进入高阶隐式曲面，再与 SDF sphere tracing 对比成本和稳定性。
+- 对照关系：可与 B-spline 旋转曲面、A Lonely Diamond、Cornell path tracer 和基础 ray tracer 对照；本例负责一般四次曲面解析求交。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md`

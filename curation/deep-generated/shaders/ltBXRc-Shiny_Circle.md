@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：2D SDF、环形 mask、smoothstep 带宽、动态边缘扰动、渐变着色、HUD 特效。
 - 可补充对 `smoothstep(a,b,x)-smoothstep(b,c,x)` 的图解，说明圆环厚度如何形成。
 - 若用于练习，可要求读者添加鼠标控制半径、音频控制宽度或调色板切换。
+
+## 质量审计记录
+
+审计结论：这篇应归入 beginner 2D SDF glow ring / smoothstep band mask / HUD-energy-circle exercise。它的价值在清晰展示“形状强度先行、调色和动画后置”的小型特效流程。
+
+教学手册中建议保留 `paintCircle` 的简洁结构：先算 `len = length(center-uv)`，用两个 `smoothstep` 相减得到圆环带宽；`variation` 通过方向点积和时间正弦给半径做极小扰动，使圆边缘呼吸但不失控；主函数先画一层宽环，再用 `rotate2d(iTime)*uv` 生成蓝紫渐变，最后叠一层窄白环作为高亮线。整个效果不依赖贴图，适合初学者改半径、宽度、色相和音频响应。
+
+质量边界：源码未见明确许可证。它不是完整 glow/bloom 系统，环形边缘也没有显式基于像素宽度的抗锯齿；学习书中应把它作为 2D SDF/UI 特效入门练习，而不是高阶能量门户案例。

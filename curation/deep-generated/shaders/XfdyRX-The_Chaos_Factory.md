@@ -104,3 +104,11 @@ The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构�
 - Generated card: `curation/generated/shaders/XfdyRX-The_Chaos_Factory.md`
 - Local folder: `assets/love-top-1000/000125-XfdyRX-The_Chaos_Factory`
 - Thumbnail: `assets/love-top-1000/000125-XfdyRX-The_Chaos_Factory/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 GPU 多 buffer 2D 刚体物理引擎案例，应放在 systems.simulation-fluid-particles / rigid body impulse solver 节点。机器初稿中的太空、SDF、体积等分类应被覆盖；真实核心是 Box2D-lite 思路在 Shadertoy buffer 纹理中的实现。
+
+教学拆解应以“纹理即结构化内存”展开：Common 定义 `Globals/Body/Joint/Contact` 并把地址编码到 RGBA buffer；Buffer A 读取上一轮状态，处理初始化、鼠标添加盒子、力和速度积分、contact/joint 预计算；Buffer B/C/D 连续调用 `physicsIteration()` 做三轮冲量迭代；碰撞由 `collide/preStepContact/applyContactImpulse` 处理，关节由 `preStepJoint/computeJointImpulse/applyJointImpulse` 处理；Image pass 只负责读取最终状态并绘制盒体、关节、UI 和操作模式。
+
+质量边界：并行纹理 pass 的迭代次数有限，堆叠稳定性和收敛不如 CPU Box2D；交互模式也依赖鼠标输入。手册中应把它作为 shader 数据结构和多 pass simulation 的重点案例，而不是视觉效果样本。

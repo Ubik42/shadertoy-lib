@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：code golf、Matrix tunnel、glyph texture、discrete grid、short raymarch、emissive accumulation。
 - 手册中建议把 399 字符版和注释中的 499 字符展开版一起讲。
 - 前端可标注“依赖 iChannel0 字符纹理”，用于解释本地预览差异。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 4.0 授权的 code-golf Matrix 字符隧道案例。它的价值在于展示极短代码如何把离散格点、字符纹理 alpha、空间折叠和发光累积压缩在一起。
+
+教学拆解应从注释中的 499 字符展开版入手，再对照 399 字符版：射线空间随时间推进，`ceil(p*4.)` 离散成格点，hash 决定字符偏移与亮度，`iChannel0` 的 alpha 提供 glyph mask，`M` 同时参与步进和亮度分母。这个变量复用是短代码视觉成立的核心。
+
+质量边界：依赖字符纹理；变量复用严重，不适合作为工程写法。手册中应把它放在“短代码阅读训练”，而不是字体渲染或完整体积渲染章节。

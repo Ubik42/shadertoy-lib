@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 动画层也很集中。`edWalk` 控制前后位移 `edZ()` 和腿部 `legWalkAngle()`，`stretch` 控制抬枪、身体下压和枪前伸，`edShoot` 通过 `fireShock()` 触发枪口火光和画面亮度冲击。`mainImage()` 把 55 秒时间分成多个镜头段，重设门、相机、行走和开火参数。即使截图是静态，源码实际上是一个小型角色展示片段。
 
 渲染层保持相对克制：120 步 raymarch，四点法线估计，软阴影，单点快速 AO，Fresnel 暗化和指数雾。材质没有复杂 PBR，但金属角色靠 silhouette、暗门框、局部高光和枪臂/腿部比例成立。手册中可把它作为“用 SDF 做硬表面角色”的案例：先用大块 silhouette 建立识别度，再用局部切槽、格栅、炮管和材质分支补细节。
+
+## 质量审计记录
+
+审计结论：这篇应归入硬表面角色 SDF 建模，而不是一般机器人题材。截图能读出 ED-209 的门框、头罩、双枪臂、厚腿和脚掌，源码则通过 `headVisor`、`headLower`、`gunPod`、`waist`、`legs`、`foot`、`toe` 等部件函数逐段构造，而非导入模型。
+
+教学重点是大型 SDF 角色的组织方式。`MarchData` 同时携带距离、颜色和 specular，`minResult` 负责最近物体合并；每个部件在局部坐标内使用圆角盒、胶囊、圆柱、圆锥、三棱柱、切槽和镜像。动画由 `edWalk`、`legWalkAngle`、`stretch`、`edShoot`、`fireShock` 等少数全局参数集中驱动，使建模和镜头段落分开。
+
+质量边界：许可为 CC BY-NC-SA 3.0，且角色 IP 来自电影同人，公开复用要谨慎。教学书中可讲硬表面 SDF 的部件化建模方法、材质数据结构和动画参数组织，但不应把它作为通用机器人生成器。

@@ -84,3 +84,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/wdVGD3-Abandoned_Construction.md`
 - Local folder: `assets/love-top-1000/000124-wdVGD3-Abandoned_Construction`
 - Thumbnail: `assets/love-top-1000/000124-wdVGD3-Abandoned_Construction/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 2D herringbone 图案挤出为 3D 建筑场景的案例，应放在 geometry.sdf-primitives-composition / 2d pattern extrusion into scene 节点。它不是普通地形，也不是 mesh 建筑，而是把平面铺装规则、路径高度和 SDF 挤出组织成废弃工地空间。
+
+教学拆解应围绕 `herringbone3D()`：`skewXY/unskewXY` 把人字图案放入倾斜网格，只检查少量候选砖块；`sBoxS` 生成圆角 2D 砖形，`opExtrusion` 把 2D 距离按 `hm(id)` 的量化高度挤成 3D 砌块；`map()` 再把沙地 terrain、砖块和路径压低区域用 smooth min 混合，并记录 `bID/objID` 供材质、bump、AO 和 shadow 使用。天空、雾尘和太阳散射负责废弃场景氛围。
+
+质量边界：图案和材质强手调，没有真实拓扑可导出。手册中应配 skew grid 候选砖块图，作为“平面图案 -> 三维结构”的学习页。

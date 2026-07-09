@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：随机分布、PCG hash、uniform noise、近似 Gaussian、直方图、dithering 基础。
 - 教学中应强调：这是分布演示，不是 texture noise 或 fBm 云噪声。
 - 可加入练习：把平均样本数改成 3/5/16，观察直方图和纹理颗粒变化。
+
+## 质量审计记录
+
+审计结论：这篇应归入 random distribution fundamentals / PCG hash teaching / histogram-verified dithering noise。它不是噪声纹理效果，而是解释随机值概率分布如何改变画面颗粒感。
+
+教学手册中建议按统计实验讲：`pcg2d/pcg3d` 先提供 uniform random，`n1rand` 保持均匀分布，`n2rand` 平均两个独立样本形成三角分布，`n4rand/n8rand` 平均更多样本后逐步接近高斯形。`histogram` 每个 bucket 采 4096 次，把下半屏画成直方图；上半屏显示同一分布作为纹理时的颗粒观感。它很适合放在 dithering、film grain、随机采样之前。
+
+质量边界：源码未见明确许可证。`histogram` 的高采样统计是教学展示，不适合生产实时路径；学习书应强调“随机分布/PDF”与“空间噪声/频谱/fBm”是不同概念。

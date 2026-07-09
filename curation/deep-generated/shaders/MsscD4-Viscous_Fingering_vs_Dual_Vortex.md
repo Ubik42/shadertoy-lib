@@ -67,6 +67,13 @@ Buffer D 记录上一帧鼠标是很好的 Shadertoy 工程范式。`mouseDelta(
 - 给前端预览加“拖动产生涡旋”的交互说明和动态图。
 - 把 Buffer A 的 x/y/z 通道分别输出，解释状态场和最终颜色之间的关系。
 
+## 质量审计记录
+
+- 分类确认：应归入 feedback/连续元胞自动机/交互状态场章节。它不是真实流体求解，而是视觉规则驱动的状态场演化。
+- 技术可信度：现有分析准确覆盖 Buffer D mouse delta、双涡旋坐标 warp、Buffer A 3x3 邻域、laplacian/curl/divergence、状态 clamp 和 Image 调色。需要明确拖动交互是体验核心。
+- 学习价值：适合作为低成本自组织纹理和交互 feedback 的教程。读者能理解鼠标可以扭曲采样坐标，而不是直接画颜色。
+- 对照关系：可与 Drippy Room、Towers of Life、reaction-diffusion、真实 fluid pass 对照；本例代表连续 CA 风格流体感。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md`

@@ -46,3 +46,11 @@ PBR 部分的核心是 `PBR_Equation()`。它用 GGX distribution、Schlick/Disn
 Shadertoy 限制下最有教学价值的是 `PBR_visitSamples()`。正常引擎会用预滤波环境贴图和 BRDF LUT，这里只能从 sharp/blur 两张 cubemap 中取样，于是用 5 个随机样本加 15 个固定样本围绕反射方向做 importance sampling，并根据采样角度在清晰/模糊环境之间混合。这个方法会有抖动和采样花纹，但能直观展示 roughness 如何把镜面反射扩散成模糊环境。
 
 手册中可把它和 `Cook-Torrance` 连起来：`Cook-Torrance` 是直接光 BRDF 参数教学，`Image Based PBR Material` 是同一类微表面思想进入环境光照和材质纹理后的版本。学习路径应先理解 D/F/G 和 Fresnel，再看本篇如何把 roughness map、cubemap HDR remap、importance sampling 和 UI 控制拼成可调材质实验。
+
+## 质量审计记录
+
+审计结论：这篇应归入 image-based PBR material lab / cubemap importance sampling / noncommercial reference。它的几何只是一个球，真正主题是 Shadertoy 中模拟引擎式 IBL 材质实验台。
+
+教学手册中建议按三 pass 数据流讲：Buffer A 保存并绘制四个 slider；Buffer B 生成 roughness/scratch map，包括线段划痕、layered scratches、triplanar scratches 和体积噪声切片；Image 的 `MAT_apply` 从 roughness buffer 取表面粗糙度，用 `PBR_Equation` 计算金属 Fresnel/GGX/geometry 项，再用 `PBR_visitSamples` 在 sharp/blur cubemap 间做随机+固定 importance sampling，弥补没有预滤波 mip cubemap 的限制。
+
+质量边界：源码明确 Creative Commons Non-commercial (NC) license，并引用多篇 PBR/IBL 资料。知识库可学习 IBL 采样和材质实验台结构，但不能把源码并入通用可商用模板。

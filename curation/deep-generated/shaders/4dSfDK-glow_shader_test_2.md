@@ -52,3 +52,11 @@ glow shader test 2 是“极坐标火焰噪声环”的轻量实验。它没有 
 - 教学书中和 lens flare、bokeh、neon glow 区分：这是 2D procedural ring glow。
 - 可补“cartesian uv -> polar band -> noise fire ramp”的流程图。
 - 前端标签建议补 polar-glow-ring、fire-noise-ramp、ui-energy-shield。
+
+## 质量审计记录
+
+审计结论：这篇应归入 2D polar glow / energy ring 原型，而不是对象边缘光照或真实 bloom。截图里的紫粉圆环完全来自屏幕空间极坐标、火焰噪声和颜色 ramp，没有 SDF 物体、深度遮挡、HDR 合成或后处理 bloom。
+
+教学手册中建议把它作为“从笛卡尔 uv 到环形噪声带”的短课：`polarMap` 用 `atan` 与半径把画面改成环形坐标，`inner` 控制空洞和带宽；`fire` 叠三层 value noise，`shade` 对上下半区给不同时间偏移；`ramp` 把标量映射到紫蓝白高亮。主函数对上下翻转的 uv 做两套 shift 再混合，能避免单一噪声方向过于机械。
+
+质量边界：源码未见明确许可证，公开复用前要确认。它适合叠到技能范围、传送门、能量盾、UI 选中环的 mask 上，但真实项目还需要对象 mask、遮挡规则和 HDR/bloom 管线。

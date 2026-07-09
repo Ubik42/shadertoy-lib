@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：Voronoi border、crack mask、fbm22 warp、多层裂纹、程序 marble、材质纹理。
 - 手册中应区别 `voronoi` 最近中心距离和 `voronoiB` 边界距离。
 - 可补一个参数表，解释 `CRACK_slope/width/profile/depth` 各自控制什么。
+
+## 质量审计记录
+
+审计结论：这篇应归入 Voronoi-border crack mask / FBM-warped marble texture / layered procedural fracture material。它的核心不是黑白棋盘配色，而是边界距离如何变成裂纹层级。
+
+教学手册中建议把 `voronoi` 和 `voronoiB` 分开：前者找最近 cell 中心，后者先找最近中心，再遍历邻居用边界中垂线估计到 cell border 的距离；这个 border distance 才是 crack mask。`CRACK_depth` 循环中，每层先用 `fbm22` 扭曲坐标，再用 `CRACK_slope/width/profile` 把边界距离压成裂缝强度，并通过 `U *= 1.5 * rot(.37)` 改变下一层尺度和方向。粗裂缝叠细裂缝后，才出现截图中的分形石材裂纹。
+
+质量边界：源码未见明确许可证，注释说明它是 Vorocracks 变体并整合了 cracks 示例。当前仍是纯 2D 纹理，没有法线、厚度、真实石材 BRDF；棋盘反相只是 demo 展示，不应作为算法本体。

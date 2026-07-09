@@ -7,7 +7,7 @@ author: Dave_Hoskins
 source_url: https://www.shadertoy.com/view/MdlXz8
 local_folder: assets/love-top-1000/000505-MdlXz8-Tileable_Water_Caustic
 render_sample: artifacts/render-samples/MdlXz8-Tileable_Water_Caustic.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_tileable_caustic_texture_quality
 ```
 
 ## 视觉判断
@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code
 - 可补一张 `SHOW_TILING` 打开状态的本地预览。
 - 与水体、玻璃和折射章节建立“焦散纹理 vs 真实折射”的对照。
 - 源码跳转重点为 `mod(uv*TAU, TAU)` 和 `MAX_ITER` 循环。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“可平铺 2D 程序纹理 / 水下焦散”。样张是单张蓝色焦散贴图效果；源码没有水面法线、折射光线、深度或体积，只在周期三角函数域里合成亮线。
+
+学习价值在无缝性和对比增强。`p = mod(uv*TAU, TAU)-250.0` 把屏幕 uv 放进周期域，`MAX_ITER` 循环用 sin/cos 迭代扰动坐标并累加距离倒数，最后 `pow(abs(c),8.0)` 压暗大面积底色、保留焦散高光线。`SHOW_TILING` 分支是很好的 seam 调试模板。
+
+本地源码未见明确开源许可文本；知识库中按学习分析记录。它应作为水体章节的辅助贴图条目，而不是完整海面/水体渲染案例。

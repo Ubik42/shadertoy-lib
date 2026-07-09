@@ -49,3 +49,11 @@ strange fluid 应放在“feedback texture automaton / 非物理流体错觉”�
 - 分类上归到 simulation-fluid 的“非物理反馈流体错觉”子类。
 - 可补一张状态图：上一帧标量 -> 自身偏移采样 -> erosion/mouse -> 颜色映射。
 - 后续若做教学演示，应提供暂停/重置按钮，因为历史帧决定最终图案。
+
+## 质量审计记录
+
+审计结论：这篇应归入 feedback texture automaton / non-physical fluid illusion。它不是 Navier-Stokes 流体，没有速度场、压力投影或散度约束；流体感来自上一帧标量对自身采样位置的非线性反馈。
+
+教学手册中建议按状态机讲：Buffer A 读取当前像素 `val`，加 erosion/random 与鼠标扰动，然后把 `val` 用作偏移尺度去采样周围像素；`sin/cos(get_pixel(...)-get_pixel(...))` 生成下一帧采样方向，Image pass 只负责把标量映射成高饱和颜色。这个案例适合说明“看起来像流体”有时来自 feedback、延迟和颜色边界，而不是物理解算。
+
+质量边界：源码未见明确许可证，并且 Image pass 明确注明部分光照代码 taken from `https://www.shadertoy.com/view/Xsd3DB`。输出高度依赖历史帧，前端应提供重置/暂停或至少标注 feedback-state shader。

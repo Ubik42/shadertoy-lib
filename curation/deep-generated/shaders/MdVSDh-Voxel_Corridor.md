@@ -118,3 +118,11 @@ AO 与阴影都是体素版本。`voxelAO` 在命中面附近读取四个边和�
 教学手册里建议把它和 `Sphere of cubes`、`Outline #1 Voxel tunnel` 放在同一小节比较：有的 shader 是直接摆放 cube，有的是后处理/描边式体素感，而本例是“连续函数定义空间，DDA 决定渲染表面”。这个区别能帮助读者理解体素 aesthetic 不只是低分辨率模型，而是一套独立的可见性、法线、AO 和阴影计算方式。
 
 源码最好的阅读顺序是先忽略砖纹，只看 `voxelTrace`。`side` 表示到下一条网格边的距离，`mask` 选择最先穿过的轴面；命中后 `mask * sign(rd)` 直接变成方块面法线。等这条线索清楚后，再看 tri-planar 砖纹、函数砖缝 bump、体素 AO 和 `voxShadow`，就能明白材质可信度是怎样一层层补上来的。
+
+## 质量审计记录
+
+审计结论：这是“连续 SDF 设计空间 + voxel DDA 渲染表面”的核心样本，应放在 geometry.voxel-grid / sdf-to-voxel-rendering 节点。它不是单纯 Minecraft 风贴图，而是展示同一个 `map(p)` 如何从平滑隧道函数转成体素占用空间。
+
+教学拆解应先屏蔽材质细节：`path(z)` 和 `map(p)` 定义弯曲椭圆通道与地板，`voxelTrace()` 用 `floor(ro)+.5`、`dRd`、`side` 和 `mask` 做规则网格穿越；当前 voxel 中心满足 `map(p)<0` 即视为实体，`mask * sign(rd)` 直接给出方块面法线。命中后再逐层加入 tri-planar 砖纹、砖缝函数 bump、体素 AO、体素 shadow、specular 和蓝色远雾，读者能看到“几何可见性”和“材质可信度”是两套叠加系统。
+
+质量边界：体素中心采样会牺牲薄结构和斜面的连续性，外观强依赖砖纹输入。手册中应和 `Sphere of cubes`、`Outline #1: Voxel tunnel` 并列比较，形成体素渲染三种路线的学习页。

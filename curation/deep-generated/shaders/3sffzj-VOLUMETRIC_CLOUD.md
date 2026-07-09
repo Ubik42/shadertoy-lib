@@ -91,3 +91,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/3sffzj-VOLUMETRIC_CLOUD.md`
 - Local folder: `assets/love-top-1000/000135-3sffzj-VOLUMETRIC_CLOUD`
 - Thumbnail: `assets/love-top-1000/000135-3sffzj-VOLUMETRIC_CLOUD/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 MIT 授权的单朵体积云完整管线案例，应放在 natural.clouds-fog-volume / volumetric cloud pipeline 核心节点。它非常适合讲从 3D 噪声数据到体积光照的全流程。
+
+教学拆解应按四层讲：Buffer A 生成 Perlin-Worley/Worley 3D noise atlas，使用 halo cell 和 R/G 双 slice 支持 z 插值；Buffer C 生成 cloud map 并控制大形分布；Image pass 的 `clouds` 结合高度 shaping、主形状噪声和 detail noise carving 得到密度；`mainRay/lightRay` 分别做 primary raymarch 和太阳方向遮挡，再用 Beer-Lambert、powder effect、HG 相函数、多重散射近似、blue noise 与黄金比例帧偏移稳定画面。
+
+质量边界：默认是 AABB 内单朵云，不是天气系统或大范围云海；多 buffer 初始化、blue noise 和 self-feedback 都会影响质量。手册中应配 Buffer A atlas、Buffer C cloud map 和最终云体三联图。

@@ -7,7 +7,7 @@ author: nimitz
 source_url: https://www.shadertoy.com/view/XsyGWV
 local_folder: assets/love-top-1000/000612-XsyGWV-Sirenian_Dawn
 render_sample: artifacts/render-samples/XsyGWV-Sirenian_Dawn.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_relaxation_terrain_atmosphere_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,11 @@ Sirenian Dawn 是“远距离高度场地形 + 大气构图”的好样本。`te
 视觉可信度主要来自命中后的多层氛围，而不是复杂模型。`normal` 给高度场法线，`bump` 在表面再叠一层细噪声，`curv` 用多点采样估计曲率并强化山脊/坑洼。天空部分用 `scatter` 做低太阳地平线辉光，用 `fog` 做 IQ 风格高度雾，再用 `stars` 在亮雾之外补星点，形成“清晨但仍在外星夜空边缘”的感觉。
 
 迁移时可以把它当成外星荒原、火星地表、远景沙漠、低机位行星日出的模板。核心顺序是：高度场先稳定可 march，再用曲率和 bump 塑岩石，最后用雾/散射决定尺度。如果只复制地形而不复制低太阳和雾，画面会立刻变普通；如果只复制调色而没有远距离 march 策略，性能和边缘稳定性会出问题。
+
+## 质量审计记录
+
+这篇主分类应是“自然地形/远景行星地表”，并在副属性里标注大气散射、雾和反馈抗锯齿。它不是照片滤镜，几何核心是高度场 terrain marching，画面尺度主要靠低太阳、地平线雾和红褐色地表建立。
+
+源码的独特学习点是 relaxation marching：`march` 随距离增加目标精度和步长，远处地形用更粗采样快速通过；命中后 `bump` 给细节法线，`curv` 给山脊/坑洼暗部，`fog` 和 `scatter` 控制晨昏氛围，`stars` 补夜空残留。Buffer A 还按迭代计数/距离比与上一帧混合，缓解地形边缘 aliasing。
+
+授权是 CC BY-NC-SA。手册中可把它和 `Elevated` 对照：`Elevated` 讲高速飞行与 motion blur，`Sirenian Dawn` 讲低机位行星地表、放宽 marching 和地平线氛围。

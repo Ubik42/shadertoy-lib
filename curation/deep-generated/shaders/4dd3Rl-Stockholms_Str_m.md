@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：高度场水面、simplex fBm、盒体裁切、heightfield tracing、Fresnel、环境反射、NC-SA。
 - 手册中应画出 `max plane -> fixed step -> crossing refine -> height normal` 的求交流程。
 - 可与海洋 raymarch/SDF 水体区分：本条更适合讲局部高度场算法对象。
+
+## 质量审计记录
+
+审计结论：这篇应归入 CC BY-NC-SA heightfield water sample / boxed water-surface visualization / simplex-noise Fresnel shading。它是局部高度场算法对象的展示，不是无限海面或真实流体模拟。
+
+教学手册中建议按求交流程讲：`intersect_box` 先把水面限制成一个可观察的体块；`trace_heightfield` 从最高水面平面进入，以固定步长向下找 `p.y < getHeight(p)` 的穿越点，再用上一点和当前点做线性 refine。`getHeight` 由多层 simplex noise 构成，`fnoise` 用旋转、时间项和 mask 让高频细节集中在部分波峰，避免单一规则波纹。命中后用 x/z 差分重建水面法线，`shade` 用 Schlick 风格 Fresnel 混合手写天空、橙色岸边反射和深青水体色。
+
+质量边界：主 shader 标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，内置 simplex noise 标注 MIT。它的水流来自噪声叠加，没有速度场、压力、体积散射或真实波谱；复用时要保留混合授权来源。

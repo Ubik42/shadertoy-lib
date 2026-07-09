@@ -46,3 +46,11 @@ Buffer A 负责几何。`planet()` 用 `raySphere2()` 求视线与行星大气�
 Buffer B 是画面成立的另一半。它先做 ACES 近似 tone mapping，再用 `dblur()` 做 30 次旋转方向采样，把高亮环带和日出边缘拉成金色雾状拖影。真实太空中这种 haze 不严格成立，但从视觉设计上强化了尺度和速度感。Image pass 再做 sqrt/gamma 输出。
 
 手册中可把它和大气散射类条目区分：本篇重点不是物理 sky，而是构图和解析几何组合。可迁移技巧包括：行星球体厚度控制边缘辉光，环作为倾斜平面加径向条纹，球体遮挡产生环影，后处理方向 blur 增强图像冲击力。
+
+## 质量审计记录
+
+审计结论：这篇应归入 ringed planet analytic composition / atmospheric edge approximation / postprocess directional blur。它是一个 CC0 科幻构图 shader，核心是用球体、平面、径向环纹和后期 blur 组织画面，而不是天体物理或真实大气模拟。
+
+教学手册中建议按 pass 讲：Buffer A 中 `raySphere2` 负责行星大气球与实体球厚度，`planet()` 用 `pi.y-pi.x`、Fresnel 和折射方向近似边缘辉光；`rings()` 把环带当成倾斜平面，用半径 `r` 的多频 sine 生成条纹，并用 `raySphere2(pos,sunDir,planetDim)` 判断行星遮挡太阳方向形成环影。Buffer B 再用 ACES 近似 tone mapping 和 30 次旋转采样 `dblur()` 把日出边缘与环带拉成金色拖影；Image pass 做 sqrt/gamma 输出。
+
+质量边界：作品描述为 CC0，但源码中个别小函数分别标注 WTFPL、MIT 或 Unknown 来源。画面中的雾状空间 blur 是艺术后期，学习书中应把它和物理 sky/atmospheric scattering 分开，放在“解析几何构图 + 后期强化”的路径里。

@@ -102,3 +102,11 @@ Stop Motion Fox 是教学地图里非常重要的“非 SDF 几何路线”样�
 - Generated card: `curation/generated/shaders/3dXGWB-Stop_Motion_Fox.md`
 - Local folder: `assets/love-top-1000/000129-3dXGWB-Stop_Motion_Fox`
 - Thumbnail: `assets/love-top-1000/000129-3dXGWB-Stop_Motion_Fox/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 Shadertoy 中“传统 mesh 管线”非常重要的样本，应放在 geometry.ray-setup-intersections / encoded mesh and triangle tracing 节点。它不是 SDF 角色，而是 Common 内嵌低模网格、Buffer A 烘动画顶点、Buffer B 做 ray-triangle 和地形 traversal、Image 做 DOF 后期的完整多 pass 管线。
+
+教学拆解应以数据流为主：Common 保存 290 顶点和 576 面；Buffer A 把时间量化到 8fps 后做胸腔、尾巴、头部局部形变，并把动画后三角顶点写入 64x64 texture；Buffer B 从 texture 取顶点，包围盒裁剪后暴力遍历三角形，同时用 triangulated heightfield tracer 渲染雪地；Image 读取颜色/深度做景深 gather、胶片噪声和调色。停格感来自时间量化，低模感来自 face-id 材质和硬面网格。
+
+质量边界：源码和资源来源敏感，包含外部狐狸模型与外部地形算法，不适合作为无约束素材；暴力三角求交只适合低面数。手册中应把它作为“非 SDF 几何路线”和多 pass 数据流案例，并明确资源来源链路。

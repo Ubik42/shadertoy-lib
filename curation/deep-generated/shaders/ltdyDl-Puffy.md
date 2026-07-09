@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：缺口是 musicstream；角色和水下背景都是程序 SDF/分形。没有外部模型或贴图。
 - 当前预览问题：默认截图中主体偏小，音乐响应也未被验证；适合增加多时间点/近景截图来展示嘴、眼、刺和尾鳍细节。
 - 知识库用途：适合作为“SDF cartoon creature modeling”“距离函数内记录材质部件命中”“pufferfish puff animation”“underwater fractal fog”的角色案例。
+
+## 质量审计记录
+
+审计结论：这是一个程序化 SDF 卡通生物案例，带 SoundCloud musicstream 输入，但核心角色、水下雾和动画都是代码生成。源码没有明确统一许可证。它适合放在 SDF character/creature modeling 章节。
+
+教学拆解应突出 `de()` 的双重职责：一方面用 `smin/smax` 合并 body、thorns、skin、finns、tail、mouth、eye；另一方面设置 `heye/hmouth/hfinns/htail` 等命中标志，让 `color()` 可以按部位着色。`puff`、`ani_tail`、`ani_mouth` 分别驱动膨胀、摆尾和嘴部动画，水下背景由 `fractal()` 与 near-surface glow 补足。
+
+质量边界：musicstream 缺失只影响音频响应验证，不代表角色模型依赖外部资源；默认样张主体偏小，学习时需要近景或多时间点截图。变量和全局状态较多，适合读结构，不适合直接抽模块。

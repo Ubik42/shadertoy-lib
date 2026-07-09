@@ -116,3 +116,10 @@ posInCell.x = (posInCell.x - .5) / glyphRatio + .5;
 ### 学习建议
 
 读它时先暂时忽略所有编码整数，只保留一行一组 `uint`，确认“cell -> char -> glyph atlas -> SDF mask”的链路。真正复用时应该保留离线编码器，不要手写这些数字表。移植到 WebGL、WGSL 或 HLSL 时，要重新验证整数位移和字节顺序。
+
+## 质量审计记录
+
+- 分类确认：保持在 `systems.shader-app-game-ui` 下合理，教学书里应细分为“长文本编码 / sprite sheet SDF 字体”。它不是随机字符墙，也不是调试数字 HUD。
+- 技术可信度：现有分析准确说明了 16x16 SDF 字体图集、字符 cell 定位、`uint` 打包 4 个 ASCII 字符、位移解码和 SDF smoothstep。需要强调它依赖离线编码器维护文本内容。
+- 学习价值：适合作为文字系统章节的“大段固定文本”方案。读者可以理解源码可读性、运行效率、编辑成本和字体资源之间的取舍。
+- 对照关系：可和 Easy Text、SDF Texture Font、Numbers 对照。它负责长文本与编码压缩；Easy Text 负责短文本可读宏；SDF Texture Font 负责字体几何化；Numbers 负责零资源数值调试。

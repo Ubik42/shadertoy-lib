@@ -58,3 +58,11 @@ deep_status: reviewed_visual_and_code_cc0
 - 与 Hexagone 对照：两者都用 neon，但一个是图案网格，一个是分层场景。
 - 前端能力提示应标记 musicstream 未采样，默认视觉不依赖音频。
 - 前端源码重点跳转 `cityOfKali()`、`triRender()`、`groundRender()`、`render()`。
+
+## 质量审计记录
+
+审计结论：这是 CC0 的 synthwave/霓虹风格解析场景合成案例。metadata 中有 musicstream，但当前源码没有采样音频通道，视觉应按纯程序场景理解。
+
+教学拆解应按层组织：`outerSkyRender` 用大球、Kali fractal 和环带做背景行星；`triRender` 用二维三角 SDF 做发光框，并在三角内部嵌入 `sphereEffect` 小渲染器；`mountainRender` 生成霓虹山脊；`groundRender` 用网格平面和反射方向重复调用远景函数，把场景统一到湿润镜面地面上。
+
+质量边界：它不是统一 3D 遮挡体系，而是多个解析求交层的构图合成；平面反射是美术近似。前端应把 musicstream 标为未使用，避免误导用户认为它是音频响应 shader。

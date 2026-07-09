@@ -66,3 +66,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/Msf3D7-Industry.md`
 - Local folder: `assets/love-top-1000/000133-Msf3D7-Industry`
 - Thumbnail: `assets/love-top-1000/000133-Msf3D7-Industry/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 2D 程序工业剪影和多层视差场景案例，源码没有明确统一许可证。它应放在 composition.style-illustration / procedural industrial silhouette 节点，而不是机械仿真或 3D 材质。
+
+教学拆解应按符号库和层级组织讲：`fan/gear/car` 等小型 shape 函数提供机械符号，`layerA/layerB` 用 hash/Voronoi 组合风扇、齿轮、小车和支架，`mainImage` 以 5 层 z/parallax 叠加出机器空间。`mechstep` 用阻尼振荡替代匀速运动，是机械顿挫感的关键时间函数。
+
+质量边界：画面是二值/灰度剪影，没有真实材质、遮挡和可控机械语义。手册中应把它作为“复杂 2D 背景由小符号库和视差堆叠生成”的案例，并可单独抽出 `mechstep` 到运动曲线小节。

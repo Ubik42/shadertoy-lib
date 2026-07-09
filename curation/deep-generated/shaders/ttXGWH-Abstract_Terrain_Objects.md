@@ -54,3 +54,11 @@ Abstract Terrain Objects 是“程序地形 + 重复抽象装置 + 选择性反�
 - 教学书中和 Seascape/Terrain heightfield、chrome object、selective reflection pass 交叉引用。
 - 可补“保存 objID 后如何驱动材质与反射分支”的流程图。
 - 前端标签建议补 terrain-scene-composition、repeated-chrome-objects、selective-reflection-pass。
+
+## 质量审计记录
+
+审计结论：这篇应归入大场景组织 / 程序地形与抽象反射装置。它的核心不是某个 torus primitive，而是 terrain height、路径空间、重复对象、材质 ID 和选择性反射 pass 如何共同组成一个完整镜头。
+
+教学手册中建议强调三条工程线：`path(z)` 同步相机、灯光和距离场坐标，避免镜头移动时场景错位；`surfaceFuncCam` 用更平滑的低频地形高度驱动相机，避免高频抖动；`map` 同时保存 terrain/object 距离到 `objID`，命中 chrome 对象或边界附近时才触发 `traceRef` 反射 pass。这个设计能说明复杂场景不一定全局多弹光追，反射可以按材质和边界局部开启。
+
+质量边界：源码说明灵感来自 Beeple/Mike Winkelmann，且未见明确开源许可证，公开复用要确认授权和风格边界。教学书中可把它作为“风格参考如何落成程序场景结构”的案例，但不要把它包装成通用 terrain engine。

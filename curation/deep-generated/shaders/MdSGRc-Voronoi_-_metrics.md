@@ -98,3 +98,11 @@ col *= 0.4 + 0.6*sqrt(clamp(4.0*c.w, 0, 1));
 源码的 5x5 邻域搜索值得单独讲。普通静态 2D Voronoi 常见 3x3 搜索，但这里 feature point 会随时间在 cell 内摆动，metric 也在插值切换，最近点关系更容易跨出近邻范围。这个实现牺牲一些成本，换来 metric 过渡时更稳定的边界。
 
 手册中应把 `c.w = F2 - F1` 作为重点图示。它是 cell 边界、裂缝、泡沫膜、龟裂纹理常用的底层信号；而 `c.y` 是 cell id，适合接颜色、材质或随机属性。这个 shader 的独特亮点在于它同时把“分区形状”和“边界信号”都展示清楚，适合作为后面 Worley 石材、细胞、泡沫和体积孔洞章节的前置案例。
+
+## 质量审计记录
+
+审计结论：这是 Voronoi metric 选择的核心教学样本，应放在 foundation.hash-random-noise / voronoi metrics 节点。它不只是生成细胞图案，而是展示同一组 feature points 在欧氏、曼哈顿、三角等距离度量下会形成完全不同的分区语言。
+
+教学拆解应从 lattice 开始：`floor/fract` 得到 cell 和局部坐标，5x5 邻域扫描动画 feature points；对同一向量 `r` 分别计算 `d0/d1/d2`，再随时间在三种 metric 间过渡；更新最近距离 F1、第二近距离 F2、cell id 和辅助方向。最终 `c.w = F2-F1` 是边界/裂缝信号，`c.y` 是随机 cell 属性，`c.x` 控制中心到边界的明暗。它应作为 Worley 石材、泡沫、细胞膜和体积孔洞的前置理论页。
+
+质量边界：源码带教育用途限制，直接复用要谨慎；本条只讲 2D metric 和 F1/F2，不覆盖多 octave 或真实材质。手册中应让读者固定 mode 分别观察三种距离，建立“metric 是形状设计工具”的直觉。

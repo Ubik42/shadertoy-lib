@@ -103,3 +103,11 @@ Phyllotaxes 是“程序化植物建模 + 路径追踪摄影感”的高级样�
 - Generated card: `curation/generated/shaders/wllczX-Phyllotaxes.md`
 - Local folder: `assets/love-top-1000/000143-wllczX-Phyllotaxes`
 - Thumbnail: `assets/love-top-1000/000143-wllczX-Phyllotaxes/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是程序化叶序/多肉植物 SDF 建模与路径追踪摄影感案例，源码没有明确统一许可证。它应放在“程序化器官/植物结构”章节，而不是普通自然景观或噪声材质分类。
+
+教学拆解应先讲建模：`calcPhyllotaxis` 把球面角坐标映射到叶序格，`mBloom` 只遍历邻近 3x3 cell，`calcCellData` 得到叶片中心和生长时间，`leaf` 用 thickness、width、slice、wedge、pointy 与 smooth min/max 控制单片叶子的形体。`BloomSpec` 再分离不同莲座的整体参数，材质用 Voronoi/fbm、edge、cellt 和 uv 生成粉霜、斑点和边缘染色。
+
+质量边界：依赖逐帧累积，低帧数噪声明显；SDF 叶片是视觉拟合，不是植物学精确模型。手册中应把 `calcPhyllotaxis`、`leaf`、`mBloom` 抽成技术页，并把 path tracing/ACES 放在后置摄影层。

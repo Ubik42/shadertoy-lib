@@ -94,3 +94,11 @@ Buffer A 的 `scene()` 同时包含墙面和多面体阵列。墙面是 `-p.z` �
 `trace5()` 做短程 sphere tracing，`trace2()` 则组织路径采样和阴影贡献。它每帧只取较低样本，通过上一帧 Buffer A 累积逐步收敛，Image pass 再按 sample count 归一化，把 RGB 三个中间光照通道合成最终灰度。这里很适合讲 temporal accumulation：单帧的阴影会有噪声，但随着帧数增加，墙面上的肖像才变得柔和稳定。
 
 它的独特亮点是“图像不像图像数据，而像几何布置”。如果要复用这种思路，应该先保留三层关系：墙面材质要足够朴素，primitive 只负责投影轮廓，最终调色把所有复杂度收束成单色肖像。局限也同样明确：换一张人脸不是替换纹理，而是重新求一组遮挡物布局；所以它更适合作为程序艺术/4k 场景的结构参考，而不是通用肖像生成器。
+
+## 质量审计记录
+
+审计结论：这是用几何遮挡和路径追踪阴影编码肖像的 executable graphics 案例，源码授权需要单独确认。它应放在 composition.performance-codegolf / primitive shadow portrait 节点，并与 SDF primitive、temporal accumulation、程序艺术编码章节交叉引用。
+
+教学拆解应强调“数据在哪里”：人像不是纹理，而是硬编码的 `icosa/dodec/octah` primitive 数组；Buffer A 的 `scene/primTransform/sdf` 把这些几何体放到墙面前，短程 path tracing 让它们投下柔和阴影，并把低样本结果累积到反馈 buffer。Image pass 再按样本数归一化，把 RGB 中间光照通道合成灰度肖像，加暗角、曝光和 gamma。
+
+质量边界：它不是通用照片转几何算法，换肖像需要重新优化 primitive 布局；低帧时噪声明显，必须解释时间积累。手册中应把它作为“把图像目标转译成几何参数”的结构范例，而不是可复用素材。

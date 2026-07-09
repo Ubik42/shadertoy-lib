@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：Mandelbrot、orbit trap、周期可视化、HSV 编码、数学图案、2x2 AA。
 - 教学中应区分 escape count 和 trap hit iteration 两种信息来源。
 - 可与 Julia orbit trap、distance estimation fractal、周期域标记放在同一数学可视化章节。
+
+## 质量审计记录
+
+审计结论：这篇应归入 Mandelbrot orbit-trap period visualization / escape-count plus trajectory-history encoding。它不是普通逃逸时间调色，而是把轨道首次命中 trap 的迭代序号作为周期信息画出来。
+
+教学手册中建议先讲标准 `Z = Z^2 + C` 逃逸，再加入轨道历史：`mandelEscapeIters` 除了返回 escape iterations，还检测轨道点是否第一次接近两个移动圆环 trap；半径约 1 的 `orbitCenter1` 记录 `cycleLength1`，用余弦灰白亮度叠加轨道线；半径约 0.2 的 `orbitCenter2` 记录 `cycleLength2`，用 `fract(cycleLength2/spectrumSamples)` 送入 HSV 产生彩色周期弧。鼠标偏移 `ocOff` 会移动 trap，从而改变观察到的周期结构。
+
+质量边界：源码未见明确许可证。画面主要服务数学结构展示，没有材质、光照或场景空间；学习书中应把它放入分形分析与信息编码章节，和装饰性 orbit trap 调色分开。

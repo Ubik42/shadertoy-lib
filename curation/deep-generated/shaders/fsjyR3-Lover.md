@@ -52,3 +52,11 @@ Buffer B 的任务是把链栅格化回屏幕。它通过邻域传播寻找每�
 - 教学书中可和 `ballpoint sketch` 对比：两者都是线条，但一个是图像梯度笔尖，一个是链式粒子曲线。
 - 前端预览应允许跳到更晚时间，避免只看到未收敛的早期线条。
 - 可补 pass 图：Buffer A 链点状态 -> Buffer B 最近线段 -> C/D 传播 -> Image 纸面合成。
+
+## 质量审计记录
+
+审计结论：这篇应归入 feedback particle-chain drawing / procedural paper compositing。它不是普通 2D 画线，也不是物理纸张模拟，而是把整屏像素当链式粒子数组，再把链重新栅格化成纸面线稿。
+
+教学手册中建议按 pass 管线讲：Common 的 `_12/_21` 负责像素坐标和线性粒子 id 互转；Buffer A 存粒子位置 `xy` 和速度 `zw`，用前后链点的 Gaussian 弹力与 Buffer D 的 heart/distance 场更新；Buffer B 传播最近链点 id，并用前后点线段距离生成 stroke mask；Buffer C/D 做宽范围模糊/传播；Image 用 Buffer B 的 id 给线条上色，并叠加纸纹、阴影和压痕。这个例子很适合讲“buffer 不只是图像，也可以是数据结构”。
+
+质量边界：源码未见明确许可证；无外部贴图或音频，但强依赖 self-buffer 和固定分辨率。因为粒子数量等于像素数量，分辨率、帧数和初始化都会影响最终形态；学习时应使用较晚时间点观察，不要把早期截图误判成最终视觉。

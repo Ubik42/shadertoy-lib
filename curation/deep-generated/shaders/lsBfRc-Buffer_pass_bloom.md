@@ -51,3 +51,11 @@ Buffer A 的关键是用 `colorRange` 在 LDR buffer 中存下超出 1 的高亮
 - 和 `3s3GDn` 做一页并列案例，标出“解析辉光”和“后处理 bloom”的流程差异。
 - 拆出 bloom atlas 布局示意，解释每个 lod tile 的位置和权重。
 - 复查是否能在本地查看器里展示 Buffer A、Buffer B、Final 三个阶段截图。
+
+## 质量审计记录
+
+审计结论：这是一个 Shadertoy 约束下的多 pass bloom 管线样本，源码没有明确统一许可证。它适合紧接解析 glow 之后讲，让学习者看到从公式光晕到屏幕后处理扩散的工程差异。
+
+教学拆解应按 Buffer A、Buffer B、Image 三层走：Buffer A 生成压缩进 LDR buffer 的 HDR 源图，Buffer B 用 atlas 存不同 lod 的模糊结果，Image pass 再采回多尺度 bloom、线性合成并 tonemap。重点不只是模糊核，而是资源布局、颜色空间和曝光收束。
+
+质量边界：tile 位置、lod 权重和颜色范围都是 demo 级硬编码；真实项目还需要亮部阈值、稳定曝光和抗闪烁。手册中应补 atlas 示意图，并和 `3s3GDn` 做流程对照。

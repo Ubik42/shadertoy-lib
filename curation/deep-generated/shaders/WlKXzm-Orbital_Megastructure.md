@@ -7,7 +7,7 @@ author: otaviogood
 source_url: https://www.shadertoy.com/view/WlKXzm
 local_folder: assets/love-top-1000/000337-WlKXzm-Orbital_Megastructure
 render_sample: artifacts/render-samples/WlKXzm-Orbital_Megastructure.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc0_orbital_megastructure_sdf_city_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,13 @@ Image + Common。Common 里放旋转、随机哈希、面板/太阳能板/六边
 - 资源判断：没有真实模型资产；唯一 texture 主要作为程序纹理/地球细节种子。keyboard 用于运行时开关或参数，默认预览已可分析主体。
 - 当前预览问题：单帧能证明尺度和构图，但无法覆盖键盘开关、AA 开关和不同镜头路径；高细节 raymarch 成本较高。
 - 知识库用途：适合作为“环形巨构 SDF 建模”“程序城市块层级细节”“地球/大气环境参照尺度”“无模型电影感太空场景”的案例。
+
+## 质量审计记录
+
+这篇是“无模型程序巨构”的核心案例。它看起来像复杂空间站模型，但源码实际通过 SDF、重复、折叠、随机城市块和程序纹理生成结构；学习价值在层级化建模，而不是资产导入或 mesh 渲染。
+
+主入口 `DistanceToObject()` 把世界坐标变换到环形/圆柱局部空间，再组合环体、中心舱、桁架、城市 block、太阳能板和盘状天线。`CityBlock()` 用 block id 哈希出建筑高度和细节，`Truss()` 管理长跨度结构，`Dish()` 等局部函数补足天线和机械细节。`RayTrace()` 负责 march、法线、阴影、材质反射和环境合成。
+
+尺度感不是单靠模型复杂度，而是靠地球/大气环境作参照。`GetEnvMapSpace()` 一类函数生成云层、海陆、大气蓝边和太空背景，让环形结构获得轨道尺度。教材中应把它拆成“环坐标重复 / 城市块随机化 / 桁架细节 / 环境参照尺度 / 电影式光照”几节。
+
+源码标注 CC0，适合作为可复用的学习样本。预览层面需要说明：静态截图能验证主体，但不能覆盖键盘开关、镜头路径和抗锯齿选项。

@@ -46,3 +46,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：texture 主要作为噪声种子，主体为程序体积星云；keyboard 只影响观察距离。无真实天文或模型资产。
 - 当前预览问题：默认截图不能覆盖键盘缩放和不同曝光/密度调参；授权标注为 CC BY-NC-SA 3.0，复用要保留限制。
 - 知识库用途：适合作为“spiral noise nebula filaments”“sphere-bounded volume march”“density/radius color mapping”“Dusty nebula 系列源头”的案例。
+
+## 质量审计记录
+
+审计结论：这篇应放在体积星云/spiral noise 密度场章节。截图中的橙黄中心、红褐尘埃、黑色丝状裂隙和星点背景，与 `SpiralNoiseC`、`NebulaNoise`、球体相交限制、体积累积和 `computeColor(density,radius)` 的设计一致。
+
+教学重点是 spiral noise 如何替代昂贵随机噪声生成丝状星云。`SpiralNoiseC` 反复叠加旋转后的 sin/cos，并用 `abs` 得到 ridged filament；`RaySphereIntersect` 限定采样区间，主循环在密度阈值内累计 alpha 和颜色，同时把中心点光叠到云体中。键盘 1/2/3 只改变观察距离，不改变主体算法。
+
+质量边界：许可为 CC BY-NC-SA 3.0；它是艺术化天文照片感，不是物理星云模拟。复用时最容易出问题的是曝光、密度步长和色板，建议在教学书中把它和参与介质散射、普通云雾、太阳表面密度累积分别区分。

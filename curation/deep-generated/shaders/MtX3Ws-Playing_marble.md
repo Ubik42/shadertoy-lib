@@ -7,7 +7,7 @@ author: guil
 source_url: https://www.shadertoy.com/view/MtX3Ws
 local_folder: assets/love-top-1000/000794-MtX3Ws-Playing_marble
 render_sample: artifacts/render-samples/MtX3Ws-Playing_marble.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_internal_volume_marble_quality
 ```
 
 ## 视觉判断
@@ -42,3 +42,11 @@ deep_status: reviewed_visual_and_code
 外壳材质很简洁。未命中球时直接采样 cubemap 做背景；命中球时用命中点法线反射视线，再采 cubemap 加 Fresnel 强度。这里并没有完整的入射/出射折射路径，也没有 Beer-Lambert 吸收，但对于正球体弹珠，内部体积纹理加边缘反射已经足够建立“玻璃球里有东西”的视觉。
 
 手册中可把它和 `Spout` 对照：`Spout` 重点是透明 SDF 水体的双面折射和场景透射；`Playing marble` 重点是封闭球体内部体积纹理。复用时如果换成宝石、眼球、液态玻璃球，可以保留“球体求交 + 内部 march + cubemap Fresnel”三段式。
+
+## 质量审计记录
+
+这篇应放在“反射/折射/Fresnel 材质”的基础核心样本里，但教学标题最好写成“封闭透明球体里的体积纹理”，避免学习者期待完整物理折射。预览里最强的视觉来自绿色玻璃弹珠内部的白色纤维状分形体积，以及边缘 cubemap 反射。
+
+源码结构很适合拆成三段：`iSphere` 给出球体进入/退出距离，`raymarch` 只在这个区间内采样 `map(p)`，`map` 通过反复 `abs(p)/dot(p,p)`、复数平方和轴置换生成高频亮丝；命中球体后用近似法线反射视线采样 `iChannel0` cubemap，并用 Fresnel 强度叠加外壳高光。它没有真正计算入射折射、出射折射和吸收，因此更像“玻璃外壳 + 内部发光/散射纹理”的视觉近似。
+
+授权是 CC BY-NC-SA，且依赖 cubemap 环境。手册中可把它作为液态玻璃、宝石、眼球晶状体等效果的结构参考：先限定透明体边界，再在内部做体积纹理积分，最后用环境反射补真实感。分类上不要放到纯噪声抽象图案，因为球体求交和材质边界是它区别于普通 fractal/nebula shader 的关键。

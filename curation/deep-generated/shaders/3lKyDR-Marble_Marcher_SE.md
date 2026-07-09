@@ -46,3 +46,11 @@ Buffer A 更像输入和物理状态层，包含 `PhysicsIteration`、`KeyPressE
 - 资源判断：没有模型、视频、musicstream、sound 或 volume；依赖 keyboard、cubemap、texture 和多 buffer 状态。它是完整交互应用，不是单帧视觉 demo。
 - 当前预览问题：静态截图只验证标题菜单；完整能力需要键盘/鼠标进入关卡、等待路径追踪收敛，并采样游戏过程。
 - 知识库用途：适合作为“Shadertoy 游戏状态机”“SDF 分形用于碰撞和渲染”“path-traced PBR game shader”“菜单/UI/物理/渲染多 buffer 分层”的深度案例。
+
+## 质量审计记录
+
+审计结论：这篇应归入 full Shadertoy game architecture / SDF fractal collision-and-rendering / multi-buffer stateful renderer。它已经超出视觉 demo，更接近把 Marble Marcher 的玩法、状态、菜单、物理和渲染移植到 Shadertoy。
+
+教学手册中建议按 buffer 架构讲：Common 定义 `de_fractal`、`de_marble`、`scene`、材质和 PBR 工具，距离场既用于渲染又用于 marble 碰撞；Buffer A 用 1 行状态纹理保存鼠标、相机、marble 位置/速度、计时器、关卡参数，并处理 `KeyPressEvent`、菜单点击、`LoadLevel` 和 `PhysicsIteration`；Buffer B 从状态和 cubemap/噪声资源做 `simple_shading` 或 `pathtrace`，包含 GGX、Fresnel、Henyey-Greenstein、AO、shadow 和多 bounce 逻辑；Buffer C/Image 再做 temporal/adaptive 合成、菜单文字和最终输出。它非常适合做“shader 应用架构”章节的 capstone。
+
+质量边界：当前截图只停在菜单，完整评估需要交互进入关卡、采样运动过程和收敛状态。源码未见统一明确许可证，并且是 Marble Marcher/CodeParade 作品移植；学习书中应强调架构分析价值，避免把它当作可直接复用的游戏模板。

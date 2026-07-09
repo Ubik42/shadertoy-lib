@@ -77,3 +77,11 @@ CC0 云晶体 shader。它用四次球体解析求交生成圆角玻璃晶体外
 - Generated card: `curation/generated/shaders/fdlSDl-Cloudy_crystal.md`
 - Local folder: `assets/love-top-1000/000146-fdlSDl-Cloudy_crystal`
 - Thumbnail: `assets/love-top-1000/000146-fdlSDl-Cloudy_crystal/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 CC0 的“解析透明外壳 + 内部体积/分形 marching”案例，适合作为云晶体、液态玻璃、能量核心类效果的基础参考。它的关键不是普通玻璃高光，而是壳体边界、Fresnel 和内部内容的三层分离。
+
+教学拆解应先讲 `raySphere4/iraySphere4`：四次曲面解析求交提供圆角晶体外壳与出入边界；`sphere4Normal` 给 Fresnel、反射和折射使用；`marble_df/marble_march` 沿折射后的内部 ray 积分彩色密度。`render` 再把 sky reflection、内部云雾和 specular 合成。
+
+质量边界：折射率和内部吸收偏风格化，内部体积没有真实阴影或多次散射；四次曲面公式换形状要重新验证稳定性。手册中应保留“解析外壳可替换、内部体积可替换”的模板结构。

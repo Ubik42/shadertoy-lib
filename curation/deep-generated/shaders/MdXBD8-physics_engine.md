@@ -46,3 +46,11 @@ Buffer B 和 C 负责约束选择与力求解。B 从 A 的 30 个候选分离�
 Buffer D 才真正施加结果：它读取碰撞点和 C 中的力，对相关 cube 的线速度和角速度分别加冲量，旋转速度来自 `cross(forcepos-pos, force)`；同时用 B 的最佳分离平面估计穿透，加入排斥力；最后更新位置、四元数和重力。Image pass 只读取 D 中的 cube 状态，用六个平面做 ray-box intersection 渲染可见方块。
 
 手册中可把它定位成“Shadertoy 里用纹理模拟小型物理引擎”的代表。它和 `2D Cloth` 的共同点是状态都存在 buffer 像素中；区别是布料是局部距离约束，本篇是刚体姿态、碰撞点、分离轴、摩擦和冲量的组合。客观看，它不是生产级物理引擎，但作为理解 GPU feedback 如何承载复杂状态机，非常有价值。
+
+## 质量审计记录
+
+审计结论：这篇应归入 multi-buffer GPU feedback simulation / rigid body collision constraints / fragment-shader compute texture。它的价值不在画面，而在把 16 个立方体的刚体状态、碰撞点、分离平面和约束力全部塞进 Shadertoy buffer 像素。
+
+教学手册中建议把 Image pass 放到最后讲：真正主线是 Buffer A 为每对 cube 分配 `12x4` 像素，保存最多 48 个碰撞点，并在右侧保存 30 个候选分离平面；Buffer B 从候选平面中选最佳分离面，并把上一帧 Buffer C 的力作为初值更新速度和角速度；Buffer C 根据碰撞点相对速度求约束力，把切向分量限制在 friction cone 内；Buffer D 施加线速度/角速度冲量、排斥力、四元数旋转更新和重力。Image pass 只是读取 Buffer D 状态，用六个平面做 ray-box intersection 渲染方块。
+
+质量边界：源码未见明确许可证，且依赖一张纹理资源。作者说明不同 GPU 上结果会不同，没有 compute shader 时也很难完全去掉弹性；学习书中应把它作为 GPU feedback 状态机和约束求解案例，而不是稳定可移植的生产级物理引擎。

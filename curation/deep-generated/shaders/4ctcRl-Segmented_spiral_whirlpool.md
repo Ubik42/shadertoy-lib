@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：极坐标重复、螺旋网格、圆角盒 SDF、发光积分、短代码结构、whirlpool。
 - 可补一张从 Cartesian grid 到 polar spiral 的映射图。
 - 如果后续做练习，可让读者替换 `sdRoundBox` 为圆柱、线段或文字块观察变化。
+
+## 质量审计记录
+
+审计结论：这篇应归入 polar-coordinate repetition / segmented rounded-box SDF / emissive distance accumulation。它是短代码里非常清楚的“坐标变换先于 primitive”的案例。
+
+教学手册中建议先把 `u.xy = vec2(atan(u.x,u.y), length(u.xy))` 单独画出来：笛卡尔平面被展开成角度和半径后，普通行列重复就会变成旋涡。循环中的 `y = round(max(p.y-i,0.)/l)*l+i` 选择径向行，`p.x *= y` 让角向密度随半径变化，`round(p.x/6.2832)` 做角度周期分段，最后 `sdRoundBox` 只负责把每个分段变成发光块。主循环里的 `c += min(s, exp(-s/.08)) * H(...)` 让 raymarch 同时完成求交和近场 glow 积分。
+
+质量边界：源码未见明确许可证，且几何、调色、glow 和相机写得很压缩。学习书中适合把它拆成“polar transform -> repetition -> rounded box -> emissive accumulation”的练习，而不是直接作为可维护模板。

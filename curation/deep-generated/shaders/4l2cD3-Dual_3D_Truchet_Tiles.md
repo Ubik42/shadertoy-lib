@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：3D Truchet 进阶、双拓扑 tile、decorated tube、距离筛选优化、对象 ID、glow、假焦散。
 - 教学中应画出粗筛选与细装饰两阶段，否则很难理解性能取舍。
 - 可与 `Truchet Tentacles` 配对成“最小实现 -> 工业级装饰实现”的学习路径。
+
+## 质量审计记录
+
+审计结论：这篇应归入 advanced 3D Truchet pipe system / coarse-to-detailed SDF optimization / multi-object decorated tube material。它是 `Truchet Tentacles` 之后的进阶案例，核心是双拓扑 tile、细节管件和性能筛选。
+
+教学手册中建议把 `map` 画成两阶段流程：先对世界空间取 cubic cell，使用随机 swizzle 改变朝向，再用 `rnd2` 在“标准三 torus tile”和“两 torus 加一根 straight tube”之间切换；随后用 `torTubeTest/straightTubeTest` 只求粗主 tube 的平方距离，选出最近候选后才调用 `torTube` 或 `straightTube` 计算外壳、band、内发光管和孔洞。`vObjID` 保存三类对象距离，raymarch 结束后排序得到材质对象，再叠加 triplanar 纹理、AO、阴影、edge、glow 和假 caustic。
+
+质量边界：源码未见明确许可证，依赖纹理资源。作者也说明一些距离场公式是为性能做的 shortcut，会影响阴影等细节；学习书中应把它定位为复杂 SDF 场景的工程组织案例，而不是几何精确管线建模。

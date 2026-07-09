@@ -52,3 +52,11 @@ Smiley Tutorial 是“2D procedural illustration”最适合作为入门教学�
 - 教学书中和 2D SDF glyph、UI HUD、logo shader 放在同一大章。
 - 可补“全局 uv -> 局部 rect -> 部件 alpha 合成”的流程图。
 - 前端标签建议补 procedural-2d-illustration、smoothstep-mask、noncommercial-license。
+
+## 质量审计记录
+
+审计结论：这篇应归入 2D procedural illustration 入门教程。它不是 SDF primitive 炫技，也不是贴图图标，而是用语义函数和 alpha 合成组织一个可交互卡通表情。
+
+教学手册中建议把它作为“从局部坐标到组件化插画”的第一课：`within` 把全局 uv 映射到眼睛、嘴、眉毛等局部矩形；每个组件返回 `vec4` 颜色与 alpha；`Smiley` 通过镜像复用左右眼，再按顺序混合。`smile` 参数同时影响眉毛角度、瞳孔尺寸、嘴部弯曲和高光抖动，展示一个表情参数如何驱动多个局部部件。
+
+质量边界：源码 CC BY-NC-SA 3.0，适合学习但不能当商业表情库直接使用。教学书里要把它和 NEON LOVE/Power 区分：它更偏 smoothstep mask 和插画组织，不是 Bezier 路径模板，也不是复杂 SDF 角色肖像。

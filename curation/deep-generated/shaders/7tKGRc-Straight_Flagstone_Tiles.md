@@ -78,3 +78,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/7tKGRc-Straight_Flagstone_Tiles.md`
 - Local folder: `assets/love-top-1000/000147-7tKGRc-Straight_Flagstone_Tiles`
 - Thumbnail: `assets/love-top-1000/000147-7tKGRc-Straight_Flagstone_Tiles/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是程序化矩形石板 tiling 的数据结构教学案例，含 MIT hash 组件并依赖外部纹理。它应放在材质 tiling/纹理坐标章节，重点是 tile id、size、local UV 和边界距离的稳定输出。
+
+教学拆解应从 `randSpan` 与 tile 归属开始：随机 span 决定不规则矩形分割，当前点先求所属 tile id，再由周围 corner span 推导尺寸；`puv = (uv - id - s0) / s` 把每块砖归一到局部 UV，随后才能做独立纹理采样、稳定调色、圆角缝隙和调试视图。
+
+质量边界：这是 2D pattern，不包含真实法线/位移/光照；动画 span 做静态材质时需固定。手册中应强调 `SHOW_ID/SHOW_UV/SHOW_GRID` 这类调试宏是 tiling 算法教学的一部分。

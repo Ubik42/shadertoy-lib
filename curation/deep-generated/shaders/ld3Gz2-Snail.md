@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/ld3Gz2
 local_folder: assets/love-top-1000/000798-ld3Gz2-Snail
 render_sample: artifacts/render-samples/ld3Gz2-Snail.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_micro_nature_transparency_sss_quality
 ```
 
 ## 视觉判断
@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code
 材质层按对象分支。身体材质用纹理和 Fresnel 让湿润软体边缘发蓝发亮，并通过 `calcSSS()` 模拟薄组织透光；壳材质把 `mapShell()` 输出的螺旋参数转成条纹、尖端暗化和高光；叶片材质叠加叶脉、噪声纹理和水滴阴影压暗；透明材质在 `shadeTransparent()` 中基于水滴深度差、法线、Fresnel 和高光叠加玻璃感。它不是物理正确折射，但在微距画面里足够让水滴读成透明凸透镜。
 
 背景层也服务主体。`background()` 用贴图方向采样和大量偏移做廉价模糊 cubemap，避免远景抢戏；相机固定在蜗牛右侧，左侧叶片和水滴提供前景对照，竖直茎干把壳与头部分开。手册中可把它和 `Raymarching - Primitives` 连接：后者给出几何基础，本篇展示这些基础如何通过局部坐标、Bezier 距离、材质分层和构图组合成可信生物场景。
+
+## 质量审计记录
+
+这篇是 1000 个样本里应作为高级 capstone 对待的程序化自然微距场景。它不能只归到“透明材质”或“生物建模”单一标签，因为它同时把 SDF 有机体、贝塞尔距离、螺旋壳体、水滴透明层、SSS、纹理扰动、背景虚化和微距构图串成完整画面。
+
+学习拆解应该按渲染管线而不是按画面对象堆叠：`mapOpaque` 负责叶片、茎、身体和壳，`mapTransparent` 负责水滴；`intersectOpaque` 先确定不透明深度，`intersectTransparent` 再在该深度前找水滴；`shadeOpaque` 处理身体湿润高光、壳体条纹、叶片材质和 SSS，`shadeTransparent` 在已有颜色上叠加水滴暗化、Fresnel、高光和近似透镜效果。这个“不透明先行、透明后处理”的结构是它最值得学习的工程组织。
+
+资源和授权需要被索引系统明确标识：源码依赖多张纹理输入，且 iq 严格声明禁止复用分发和训练 AI 模型。知识库可以把它作为教学解析和阅读路线样本，但不应把源码片段收进可调用代码模板。分类上它应同时打到 `material.transparency-sss`、`composition.large-scene-organization`、`organic-character` 与 `nature.macro` 一类副标签，主线则放在透明/SSS 的高级案例。

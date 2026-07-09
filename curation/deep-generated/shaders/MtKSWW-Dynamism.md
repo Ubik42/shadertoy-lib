@@ -52,3 +52,11 @@ Image pass 是感知上的“爆发速度感”：它不是简单显示 Buffer C
 - 教学书中单列“gradient/divergence procedural pattern”，和 curl noise、flow field 对照。
 - 可补四 pass 数据流图：fbm -> gradient -> divergence -> radial blur。
 - 前端标签建议补 divergence-noise、gradient-field、multipass-procedural-pattern、noncommercial-license。
+
+## 质量审计记录
+
+审计结论：这篇应作为 gradient/divergence procedural pattern 的核心案例。红蓝白分叉网络不是普通 fbm 纹理，而是把 fbm 当标量场，先数值求梯度，再对梯度场取散度，最后做多相位着色和径向模糊。
+
+教学手册中建议画四 pass 数据流：Buffer A/B 各存两组不同相位的归一化 `grdf` 梯度；Buffer C 用五点邻域差分 `uv_s.y - uv_n.y - uv_e.x + uv_w.x` 得到散度并按时间相位映射成红蓝白亮线；Image pass 以屏幕中心为方向做 15 次径向采样，用 `wcurve` 和时间导数控制权重/位移。这样能把“噪声 -> 场 -> 导数 -> 视觉速度感”的链条讲清楚。
+
+质量边界：源码为 CC BY-NC-SA 3.0，教学分析可以保留，工程复用要遵守非商业与署名继承。它生成的是抽象能量/DLA 纹理，不能直接解释为真实闪电、电流仿真或可交互流体。

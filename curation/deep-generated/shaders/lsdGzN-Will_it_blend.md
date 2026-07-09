@@ -52,3 +52,11 @@ Will it blend 应归入“颜色空间与渐变质量”章节。它不是为了
 - 教学书中建立“什么时候 RGB lerp 足够，什么时候要 HSV/Lch”的决策表。
 - 可和 palette/ramp、tone mapping、gradient UI 条目交叉引用。
 - 前端标签建议补 color-space-blending、lch-hsv-rgb、technical-comparison。
+
+## 质量审计记录
+
+审计结论：这篇应归入颜色空间/渐变质量参考，而不是艺术效果章节。截图是实验台：左侧圆柱和右侧竖条共同比较 RGB、HSV、CIE Lch 和自定义 improved RGB blending 的差异。
+
+教学手册中要把它转成决策知识：RGB lerp 成本最低但高饱和远色相容易变灰；HSV 能保饱和但亮度感可能跳；Lch 更接近感知平滑但成本最高；`iLerp` 通过估计饱和度误差并沿远离 RGB 灰轴方向补偿，是一种工程折中。源码注释中的指令成本对照很适合做表格。
+
+质量边界：源码头部没有明确开源许可证，应谨慎复用；但它的分析价值很高。教学书中应服务 UI 渐变、粒子 ramp、热力图、调色器和材质色带，而不是只展示单张画面。

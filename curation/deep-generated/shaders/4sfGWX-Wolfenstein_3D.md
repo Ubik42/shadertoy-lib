@@ -52,3 +52,11 @@ Wolfenstein 3D 是“2.5D grid raycaster + 程序贴图”的强教学条目。�
 - 教学书中和 Doom/raycasting、voxel traversal、2D map game shader 对照。
 - 可补“DDA 网格穿越”小图，说明 dis/ri/rs/mm 的含义。
 - 前端标签建议补 grid-raycaster、procedural-retro-textures、billboard-sprite、noncommercial-license。
+
+## 质量审计记录
+
+审计结论：这篇应作为 2.5D grid raycaster / procedural retro texture 的教学案例。它复刻的是早期 FPS 的二维网格射线穿越和局部 UV 贴图思路，不是 SDF、mesh rasterization 或现代 deferred 管线。
+
+教学手册中建议把 `castRay` 单独图解：从 `floor(ro)` 找当前格，`ri/rs/dis` 记录到下一个网格面的距离，循环中用 `step(dis.xyz, dis.zyx)` 选择跨轴，命中 `isWall/isDoor/isObject` 后用局部命中坐标生成材质。`getMaterialColor` 的 `onRect/onCircle/onLine/addBevel` 展示了如何不用贴图画出蓝门、木墙、旗帜、门框和低色阶抖动；`intersectSprite` 则处理 lamp/door 这类 billboard。
+
+质量边界：源码为 CC BY-NC-SA 4.0，且 Wolfenstein 3D 视觉元素涉及 id Software 既有 IP。知识库可以讲 raycaster 和程序贴图结构，公开复用时应替换主题和美术符号。

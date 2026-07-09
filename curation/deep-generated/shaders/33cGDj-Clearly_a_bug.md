@@ -52,3 +52,10 @@ Clearly a bug 是“短码 raymarch 中错误矩阵变换产生抽象结构”�
 - 教学书中和 Just another cube、Sunset、Accretion 一起讲短码中 HDR 累积与 tanh/sqrt 压缩。
 - 可补“保留错误变换时如何判断可控性”的经验段落。
 - 前端标签建议补 accidental-raymarch、folded-repeat-tunnel、cc0-template。
+## 质量审计记录
+
+审计结论：这篇应归入 accidental abstract raymarch / folded repeat tunnel / CC0 compact template。它的学习价值不是“复刻一个明确物体”，而是观察一次错误矩阵如何被保留下来，并通过重复折叠、近表面发光和 tonemap 变成稳定画面。
+
+教学手册中建议把它放在短码空间变换章节：`fract` 与 `abs` 提供无限重复单元，两个 `mat2(cos(...))` 让局部空间变成非正交卷曲，`min(length(p.xy)-.125,min(p.x,p.y)+1e-3)` 只保留圆柱和薄片两种极简距离，`o += O.w/d*O` 再把靠近表面的采样累计成 glowing tunnel。最后 `tanh(o/2e4)` 是读这类高动态短码时必须注意的压缩出口。
+
+质量边界：源码明确 CC0，可作为实验模板使用。教学上需要强调“可控的意外”要靠后续构图、调色和压缩整理；单纯随机改矩阵并不等于能稳定产出可读画面。

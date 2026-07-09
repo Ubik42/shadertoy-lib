@@ -50,3 +50,13 @@ Sound pass 不是附属品。它复用同一套 cue 和 `dronePath/cameraAni`，
 - 标签建议：cinematic shader、cue sheet、SDF drone、stack raymarch、emission material、sound pass。
 - 手册中应画出 `cue -> path/rotation/camera/sound/effects` 的统一时间轴。
 - 可与单帧 SDF 角色区分：本条重点是镜头编排和多媒体同步。
+
+## 质量审计记录
+
+审计结论：这条不是普通“科幻无人机模型”，而是完整的 cinematic cue-sheet shader。学习分类应落在“时间轴驱动的短片 shader / SDF 角色建模 / 画面声音同步”交叉位置。它的核心价值是把 57 秒左右的段落拆成 `cueINCLOUDS`、`cueFLYIN`、`cueFRONTOF`、`cueTHREAT`、`cueFLYOFF`，再让 camera、drone path、gun animation、scanner、cloud、heat haze、sound 全部服从同一张事件表。
+
+教学拆解应先讲 cue，再讲模型。读者如果一开始钻进 `mapDE` 的大量 SDF 细节，会很容易迷路；更合理的路线是先画出叙事时间线，然后说明 `dronePath/cameraAni` 如何把镜头推到无人机前方，最后再拆 SDF 机身、红色眼睛、枪臂、金属切割和 emission 类型。`dStack/eStack` 的多层近表面收集要作为独立知识点处理，因为它解释了为什么复杂薄壳和局部透明结构能被一遍 raymarch 近似合成出来。
+
+声音 pass 需要在前端索引里显式标出来。它复用同一组 cue 和路径数据，合成 engine、scanner、gun、echo、beep 等声部，因此不是后期随便配的背景音，而是 shader 工程的一部分。音频预览、pass 列表、源码入口和教学手册都应该把它放到“音画同步”的代表案例中。
+
+复用边界：源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。声音里还包含带电影感的语音/拟声设计，适合学习事件编排、SDF 结构和 sound pass 组织，不适合直接拆素材进入对外项目。知识库应保留作者、链接和许可证提示。

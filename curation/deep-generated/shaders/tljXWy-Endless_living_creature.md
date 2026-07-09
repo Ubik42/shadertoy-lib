@@ -138,3 +138,11 @@ fragColor.rgb += vec3(0.8,.6,.5) * d;
 ### 学习建议
 
 学习时把 `count` 降到 3，逐层观察每个球如何被 folding 和 smoothmin 影响；再把 `blend` 从很小调到较大，比较硬球串、软管和肉质团块的变化。复用时可以保留这套空间变换顺序，把球替换成 capsule 或 torus，观察有机语义如何变化。
+
+## 质量审计记录
+
+审计结论：这是极简 smoothmin 有机形体和横向重复折叠案例，源码没有明确统一许可证。它应放在 geometry.sdf-primitives-composition / organic smooth-min forms 节点，而不是具体角色或生物解剖。
+
+教学拆解应按空间变换顺序讲：`repeat(pos.x+iTime,5)` 形成无限横向延展，`abs(pos.x)-range*a` 产生镜像节段，两个平面旋转让组织扭动，逐层缩小的 `sdSphere` 通过 `smoothmin` 融合成软体。`raymarch` 只有 20 步，并用剩余步数/距离直接着色，所以颗粒感和体积感来自采样方式，而不是传统光照。
+
+质量边界：没有法线、阴影、材质或明确器官结构，语义是抽象活体。手册中应把它作为“从球体到软组织”的练习，先调 `count` 和 `blend` 再尝试换 primitive。

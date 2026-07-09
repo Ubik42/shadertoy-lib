@@ -104,3 +104,11 @@ d.x = max(min(d.x, d2.z), -d.z);
 每个 tile 的形状仍然是清楚的 2D SDF：局部坐标经随机交换/翻转后，用圆环带距离构造 Truchet 弧线，并用 `d/d2` 维护主通道、顶点圆和次级颜色。后半段复杂的 `max/min` 组合负责把不同尺度的正负距离场组织成 under-over weave，而不是简单叠色。按下鼠标显示 `grid`，可以直接看到 quadtree cell 和图案之间的关系。
 
 教学手册里应把它放在“层级图案语法”章节：复杂装饰来自 quadtree 占用、邻居扫描、父层跳过和距离场组合，而不是噪声。它适合启发 UI 纹样、地图风格线网、织物装饰，但复用要注意原始灵感来源和许可不明。
+
+## 质量审计记录
+
+审计结论：这是多尺度 quadtree Truchet 纹样和 under-over weave 距离场组合案例，源码未见明确许可证，灵感来源需保留引用。它应放在 geometry.space-repetition-folding / hierarchical 2D pattern 节点，而不是自然地形或噪声纹理。
+
+教学拆解应按层级铺贴讲：三层 quadtree 中 `dim` 逐层翻倍，`rndTh` 控制 tile 出现概率，父层 hash 检查避免小 tile 覆盖大 tile，3x3 邻域扫描保证跨 cell 弧线不断裂。每个 tile 内部用圆环 SDF 构造 Truchet 弧线和顶点圆，`d/d2` 的 max/min 组合负责把多尺度距离场合成为编织通道。鼠标显示 grid 是理解算法的关键调试入口。
+
+质量边界：代码为展示多种选项而较复杂，教学时应先关闭部分层级和装饰，逐步恢复 quadtree、重叠和 weave。手册中应突出“复杂图案来自层级占用和距离场语法”，而不是把它当普通花纹贴图。

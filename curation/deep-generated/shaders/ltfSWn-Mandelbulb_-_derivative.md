@@ -107,3 +107,11 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 - Generated card: `curation/generated/shaders/ltfSWn-Mandelbulb_-_derivative.md`
 - Local folder: `assets/love-top-1000/000126-ltfSWn-Mandelbulb_-_derivative`
 - Thumbnail: `assets/love-top-1000/000126-ltfSWn-Mandelbulb_-_derivative/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是受限授权的 Mandelbulb analytic distance estimator 机制样本，应放在 geometry.space-repetition-folding / fractal distance estimator 节点。它非常适合讲 `w/m/dz/trap` 四个核心量，但不应作为可复用代码模板。
+
+教学拆解应保留在伪代码层：先用包围球限制 raymarch 区间；`map()` 在 Mandelbulb 幂迭代中维护当前点 `w`、半径平方 `m`、导数尺度 `dz` 和 orbit trap `trap`；距离估计来自势函数与导数尺度的组合，orbit trap 用于后续材质色；`raycast()` 根据像素 footprint 调整阈值，命中后再用法线、软阴影、sky/bounce/specular 和雾渲染雕塑感。
+
+质量边界：源码头部限制托管、分发、改作、产品使用、NFT 和 AI 训练。手册中应只总结机制，不输出可复制源码片段；练习应指向另行可授权的 Mandelbulb 实现。

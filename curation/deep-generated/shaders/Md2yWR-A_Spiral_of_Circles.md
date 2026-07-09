@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：2D SDF animation、spiral circles、phase offset、chromatic edge、minimal GIF style。
 - 手册中建议展示 `index -> phase -> offset/angle/radius` 三个时间函数。
 - 可和 KITTIES 对比：两者都是 2D 阵列/动画，本条极简几何，KITTIES 是参数化角色。
+
+## 质量审计记录
+
+审计结论：这是一个极简 2D SDF 动画案例，源码没有明确统一许可证。它的学习价值在错相生命周期、极坐标构图和局部方向色差，而不是粒子系统或物理轨迹。
+
+教学拆解应按 `index -> phase -> offset/angle/radius` 讲：圆的编号先映射到相位，`fract` 形成循环生命周期，offset 控制径向移动，angle 控制螺旋角，radius 让圆在生命周期中段变大。循环取所有圆的最小 SDF 即可完成图案，不需要数组或状态缓存。
+
+质量边界：分辨率/尺度参数硬编码，参考 GIF 风格明显；可复用的是时间函数和构图方法。手册中应将它作为 2D shaping 入门练习。

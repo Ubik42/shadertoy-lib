@@ -86,6 +86,13 @@ Pass 结构如下：
 - 对 AI 检索很有价值的关键词是：procedural castle generation、heightfield buffer、semantic voxel buffer、DDA traversal、progressive accumulation、depth of field sampling、ambient occlusion rays、shader data layout。
 - 后续教学页应先画 Buffer A/B 的数据流，再讲 DDA；否则读者会误以为城堡是硬编码模型。
 
+## 质量审计记录
+
+- 分类确认：应归入体素网格/程序建筑/多 buffer 数据管线。它不是单个 voxel 模型，而是生成层、语义层、渲染层分离的 shader 小引擎。
+- 技术可信度：现有分析准确覆盖 Buffer A 高度场、Buffer B 建筑语义、Buffer C DDA/AO/DOF/历史积累和 Image 最终输出。需要在手册中强调 restart 与历史帧积累的关系。
+- 学习价值：适合作为“shader 内数据布局”的强案例。读者可以学习如何把复杂场景先编码成低分辨率语义 buffer，再由光线遍历层消费。
+- 对照关系：可与 Quadtree Prisms、Voxel Pac-Man、普通 SDF 建筑对照；本例代表更完整的体素生成与渐进式渲染管线。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/DtBGzt-Cube_Castle.md`

@@ -93,6 +93,13 @@ Pass 结构如下：
 - 对 AI 检索很有价值的关键词是：buffer state machine、texel storage、interactive shader game、mouse ray picking、grid cell encoding、SDF ship models、volumetric war fog、shader UI buttons。
 - 后续教学页应把 Buffer A 状态布局图放在源码讲解前面，否则读者会被船体 SDF 和 UI 代码淹没，看不到真正架构。
 
+## 质量审计记录
+
+- 分类确认：应归入 shader 应用/交互游戏/buffer 状态机 capstone。它不是海面或船体 SDF 条目，而是完整游戏工程样本。
+- 技术可信度：现有分析准确覆盖 Common 常量、Buffer A 状态行列、交互拖船、棋盘格编码、回合状态机、Image 读取状态渲染和体积战争雾。需要后续交互抽检。
+- 学习价值：适合作为“Shadertoy buffer 当游戏内存”的核心案例。读者能学习固定 texel 存结构化状态、鼠标 picking、UI 和 3D 世界如何协作。
+- 对照关系：可与 Hangman CNN、Towers of Life、Input Mouse/Keyboard 和普通 SDF 船体场景对照；本例代表大型交互 shader app。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/7dscD2-BattleShips.md`

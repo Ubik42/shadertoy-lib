@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：大气散射、Rayleigh、Mie、optical depth、单散射、双重积分、真实尺度。
 - 手册中应把 `get_incident_light` 与 `get_sun_light` 分别画成视线路径和太阳路径。
 - 可与廉价天空渐变 shader 对比，说明物理模型的成本和可控性差异。
+
+## 质量审计记录
+
+审计结论：这篇应归入 physical-scale Rayleigh/Mie single scattering / optical-depth integration / atmosphere model test。它不是完整行星渲染器，而是用真实尺度半径和双重积分解释天空颜色、大气边缘与太阳路径衰减的核心样本。
+
+教学手册中建议从几何区间开始讲：`isect_sphere` 先求视线穿过大气球的 t 范围；`get_incident_light` 沿观察方向做 16 次采样，累积观察路径上的 Rayleigh/Mie optical depth；每个采样点再调用 `get_sun_light` 朝太阳方向做 8 次采样，判断太阳光是否穿过地球以及还剩多少透过率。`tau = betaR * depthR + betaM * depthM` 之后的 `exp(-tau)` 是理解这篇的中心，phase function 只决定散射角度分布。
+
+质量边界：源码未见明确许可证，注释引用 Scratchapixel 大气散射教程。当前模型没有多次散射、地面反照、云层、HDR 曝光管理或真实行星表面；截图偏暗不是 bug，而是模型测试没有完整成片曝光链路。

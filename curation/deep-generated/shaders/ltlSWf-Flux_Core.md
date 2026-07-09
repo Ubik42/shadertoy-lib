@@ -54,3 +54,11 @@ Flux Core 是复杂 SDF 场景组织的强样本：它把空间重映射、重�
 - 教学书中和 Alien Core、Dynamism、Hex marching 组成“能量核心/隧道”对照。
 - 可补“distance function 中累积 glow 的利弊”说明。
 - 前端标签建议补 spiral-space-remap、mechanical-sdf-core、distance-glow-accumulation、cc0-template。
+
+## 质量审计记录
+
+审计结论：这篇应作为 spiral space remap + mechanical SDF core 的综合模板。它不是机械模型还原，而是把对数螺旋空间、环壳切割、重复网格挖空、三组距离 glow 和飞行镜头组合成能源隧道的高密度视觉。
+
+教学手册中建议把 `DistanceToObject` 分解成四段：`mapSpiralMirror` 把 yz 平面改成螺旋镜像坐标；外/内半径形成主体环壳；`fract` 网格和三轴 cylinder carve 生成机械孔洞；中心柱、wobble torus、spiral beam 在距离函数里同步累积 `glow/glow2/glow3`。渲染层再用 210 步 raymarch、距离差分法线、多级 AO、软阴影、RustNoise3D 和红蓝补光完成静帧质感。
+
+质量边界：源码 CC0，适合做可读化改写和实验模板；但全局 glow 副作用和大量经验参数会让距离函数不够纯净。教学书中应明确它是“视觉工程结构”样本，不是物理机械或严格 SDF 建模范式。

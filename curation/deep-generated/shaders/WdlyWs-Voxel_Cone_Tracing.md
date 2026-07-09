@@ -89,3 +89,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/WdlyWs-Voxel_Cone_Tracing.md`
 - Local folder: `assets/love-top-1000/000127-WdlyWs-Voxel_Cone_Tracing`
 - Thumbnail: `assets/love-top-1000/000127-WdlyWs-Voxel_Cone_Tracing/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 SDF 场景体素化后用于 voxel cone tracing GI 的工程案例，应放在 geometry.voxel-grid / voxel GI and cone tracing 节点。它不是把主可见性也体素化；屏幕首交仍由 SDF `TraceRay()` 精确求得，体素 mip 主要服务间接光、粗糙反射和漫反射采样。
+
+教学拆解应分成四条路径：Buffer A 保存鼠标、视角、玩家位置和太阳方向等交互状态；Common 定义 SDF 房间、发光面、球体和材质；Cube A 把场景切成 64x40x64 体素并打包到 cubemap positive z face，同时用 self-feedback 生成 mip 区域；Image pass 首先 SDF raymarch 命中表面，再通过 `VoxelFetch/SampleMip` 和 `Cone/Cone60` 按 cone 半径选择 LOD，估计 emissive voxel cache 带来的反射和漫反射间接光。
+
+质量边界：本地运行依赖 cubemap feedback、键盘交互和 mip 布局兼容；体素分辨率固定会带来漏光和细节限制。手册中应配 cubemap face/mip 布局图，并说明真实引擎里应迁移为 3D texture 或 voxel mip chain。

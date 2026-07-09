@@ -76,6 +76,13 @@ Paroi Jaune 应放在“电影感地貌特写 + 多 pass 镜头后期”的分�
 - 需要抽检不同分辨率下的 bloom 和景深，避免本地查看器缩放后过糊。
 - 教学书中应和 `Sphere FBM Terrain`、`Terrian` 区分：本条重在固定镜头地貌特写和后期，而不是地形系统。
 
+## 质量审计记录
+
+- 分类确认：应放在自然地形/岩壁材质/多 pass 镜头后期章节。它不是开放地形系统，而是固定镜头黄色岩壁特写。
+- 技术可信度：已有分析准确覆盖导数噪声 displacement、云层/云影、AO/soft shadow、bump、COC alpha、bloom/DOF/ACES 和 CC BY-NC-SA 授权。需保留性能成本提示。
+- 学习价值：适合讲“形体、天气、镜头”三段式自然场景。读者能看到主渲染和后期如何共同塑造电影感地貌。
+- 对照关系：可与 Terrian、Foggy Mountains、Sphere FBM Terrain、体积云和 postprocess bloom/DOF 对照；本例代表地貌特写与镜头包装。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/XdycWG-Paroi_Jaune.md`

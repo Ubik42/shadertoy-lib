@@ -61,10 +61,10 @@
 
 | 技术路径 | 数量 |
 |---|---:|
+| 技术实现/几何生成/高度场追踪 | 5 |
 | 技术实现/几何生成/SDF_Raymarching | 5 |
 | 技术实现/渲染与材质/法线_阴影_AO | 5 |
 | 技术实现/运行能力/可完整预览 | 5 |
-| 技术实现/几何生成/高度场追踪 | 4 |
 | 技术实现/音视频与输入/纹理采样 | 3 |
 | 技术实现/运行能力/依赖外部媒体 | 3 |
 | 技术实现/程序信号/Hash_随机 | 2 |
@@ -89,7 +89,7 @@
 
 ### Hash、随机、噪声与 fBM（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Hash_随机、技术实现/程序信号/Voronoi_Cellular、技术实现/几何生成/曲线_线段距离。 本章目标仍然是：掌握海面、山地、沙丘等单值表面如何用高度函数和区间搜索快速求交。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Hash_随机、技术实现/程序信号/Voronoi_Cellular、技术实现/几何生成/高度场追踪。 本章目标仍然是：掌握海面、山地、沙丘等单值表面如何用高度函数和区间搜索快速求交。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -219,7 +219,7 @@ Buffer A 预先生成 heightmap。voronoi(p) 是 2D 二阶 Voronoi 的整理版�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 高度场追踪：海面、地形与单值表面
 - 难度与角色：4 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、曲线_线段距离、SDF_Raymarching、Cubemap、纹理采样、Domain Warping、Hash_随机
+- 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、曲线_线段距离、高度场追踪、SDF_Raymarching、Cubemap、纹理采样、Domain Warping
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -279,7 +279,7 @@ Buffer A 预先生成 heightmap。voronoi(p) 是 2D 二阶 Voronoi 的整理版�
 
 **对照阅读**
 
-#743 Triangulated Heightfield Trick 2 / 三角网格高度场 ray tracing 技巧演示、#737 Triangulated Heightfield Trick / 针对规则高度场三角网格的 ray traversal 技巧演示、#248 Precalculated Voronoi Heightmap / 把多尺度 Voronoi 预计算成 heightmap 再 r...、#343 Abstract Plane / 随机 3D tile 抽象地表 shader
+#743 Triangulated Heightfield Trick 2 / 三角网格高度场 ray tracing 技巧演示、#248 Precalculated Voronoi Heightmap / 把多尺度 Voronoi 预计算成 heightmap 再 r...、#343 Abstract Plane / 随机 3D tile 抽象地表 shader、#737 Triangulated Heightfield Trick / 针对规则高度场三角网格的 ray traversal 技巧演示
 
 **边界与注意**
 

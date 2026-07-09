@@ -64,6 +64,13 @@ Image pass 也不是随便配图：`map` 中 hex 柱体的尺寸 `bs` 会按相�
 - 把 sound pass 的乐器函数拆成“shader 合成鼓/贝斯/lead”学习页。
 - 验证前端音频 badge 和 sound 输出路径是否能定位到本条。
 
+## 质量审计记录
+
+- 分类确认：应归入系统/音频交互/Shader Sound 教程。它不是音频可视化，而是声音和画面都由 shader 同步生成。
+- 技术可信度：已有分析准确覆盖 Image 的 BPM 几何脉冲、Sound pass 乐器函数、ADSR、note-to-frequency、宏编排和 144 BPM 同步。需要后续用本地 sound runtime 抽检听感。
+- 学习价值：适合作为 sound pass 入门样本。读者能理解 GLSL 可以直接合成鼓、贝斯、lead、pad，并用同一时间系统驱动画面。
+- 对照关系：可与 Cell、Gameboy、3D Audio Visualizer 和 Rough Seas Porthole sound pass 对照；本例代表“生成声音”而不是“响应声音”。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/MtGSWc-My_First_Shader_Sound.md`

@@ -50,3 +50,13 @@ deep_status: reviewed_visual_and_code
 - 标签建议：基础 Voronoi、F1 distance、3x3 邻域、animated feature points、cell palette。
 - 手册中应画出 `floor/fract -> neighbor feature -> nearest distance`。
 - 可与 Smooth Voronoi Contours 区分：本条只讲最近点，不讲连续场和等值线。
+
+## 质量审计记录
+
+审计结论：这条应作为 Voronoi/Worley 第一课保留。它代码短、变量少、无资源依赖，准确展示了 F1 Voronoi 的最小流程：cell id、cell 内坐标、3x3 邻域 feature point、最近距离和 cell 随机配色。
+
+教学拆解建议逐行讲 `voronoi(x)`。`n=floor(x)` 定位整数 cell，`f=fract(x)` 是局部坐标，双循环遍历周围 9 个 cell，`hash(n+g)` 生成 feature point，`g-f+animatedOffset` 得到当前像素到 feature point 的向量，保留最小 `dot(r,r)`。返回的 `sqrt(m.x)` 是最近距离，`m.y+m.z` 是简化 cell id。
+
+它适合和后续条目形成路线：本条只求 F1；下一步才是 F2-F1 边界、Voronoi border distance、smooth Voronoi、Voronoi height map、Voronoi prism traversal。读者不应在这条里寻找准确边线或多层纹理，它的价值就是最小概念闭环。
+
+复用边界：源码是 MIT License，无外部纹理或 pass。知识库中可作为可改写基础实验，并保留版权声明。

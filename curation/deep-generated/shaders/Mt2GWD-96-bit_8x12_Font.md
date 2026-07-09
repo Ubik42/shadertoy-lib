@@ -93,3 +93,11 @@ extract_bit(n, b)
 最值得教学的是 96 bit 字形打包。8x12 字符刚好是 96 个像素位，拆成四个 24-bit chunk 后可以安全放进 `vec4` 的 float 分量里；`extract_bit` 再用除法和 `mod` 模拟位读取。这个案例能帮助读者理解 GLSL 中“把 float 当整数容器”的边界：24 bit 是安全范围，再高就会丢精度。
 
 它也适合讲 API 设计。`char()` 不只画字符，还推进 `print_pos`，`TEXT_MODE` 提供反色和下划线，`print_integer` 封装补零格式。手册里应把它拆成三层：字形编码、像素取位、排版光标。这样读者才能把这套系统搬到 FPS、debug HUD、shader 参数面板或复古终端 UI。
+
+## 质量审计记录
+
+审计结论：这是无纹理 8x12 位图字体与 GLSL 调试 HUD 基础设施案例，源码没有明确统一许可证且字形来源需单独确认。它应放在 systems.shader-app-game-ui / shader text rendering 节点，而不是视觉特效章节。
+
+教学拆解应分三层：字形编码层把 8x12 的 96 bit 拆成四个 24-bit chunk 放进 `vec4`；像素取位层用 `extract_bit/sprite` 从 float 分量中恢复字符像素；排版层用 `char` 推进 `print_pos`，再用 `print_integer/print_number` 输出日期、时间和分辨率。`TEXT_MODE` 说明文本 API 还可以承载反色、下划线等状态。
+
+质量边界：只适合 ASCII/像素风，不支持中文和复杂排版；依赖 float 精确保存 24-bit 整数。手册中应把它作为 FPS、debug HUD、参数面板、复古终端 UI 的基础工具，并注明字形授权待审。

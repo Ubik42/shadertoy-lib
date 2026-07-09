@@ -48,3 +48,11 @@ Branching Paths 应放在“多 buffer 反馈场 / 分叉路径生成”的分�
 - 教学书中可和 `strange fluid` 对比：两者都是反馈场，但本条保留中心点坐标，结构更像路径/裂纹。
 - 可补 pass 循环图，说明四个 buffer 不是四种物理量，而是时间延迟链。
 - 如果做前端调试，加入鼠标注入说明，便于观察路径从局部扰动扩散。
+
+## 质量审计记录
+
+审计结论：这篇应归入 multi-buffer feedback path field / nearest-center propagation / heightfield normal visualization。它不是显式粒子或真实流体，而是每个像素保存局部中心点和两层强度，通过四个 buffer 的时间延迟链形成分叉网络。
+
+教学手册中建议画出 A/B/C/D 循环：四个 buffer 代码基本相同，A 读 D、B 读 A、C 读 B、D 读 C，让一次局部更新在四级反馈中传播。状态上 `Q.xy` 是附近路径中心，`Q.zw` 是两层强度；`X` 函数从八邻域挑选让 `length(U+r-n.xy)` 更小的中心，`Q.z += (m/8-Q).z + .05*Q.w - .0001*Q.z` 做扩散/注入/衰减，`Q.w` 在靠近中心处由 `smoothstep` 提升，`Q.xy -= 0.25*g` 让中心沿 `z` 的梯度漂移。Image pass 再用 `z/w` 差分当法线，生成灰色表面的蓝黑分叉纹理。
+
+质量边界：源码未见明确许可证。它的语义可以解释成河网、裂纹、电路、黏菌或沉积路径，但算法本身是抽象反馈场；学习书中应把它放在 GPU feedback/纹理状态模拟章节，而不是流体粒子章节的物理模拟子类。

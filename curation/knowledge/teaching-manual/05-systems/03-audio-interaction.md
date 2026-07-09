@@ -27,6 +27,20 @@
 
 先画 pass 数据流：每个 buffer 存什么、读哪一帧、Image pass 如何显示。状态系统不要只看最终画面，要看初始化、更新、衰减和交互输入。
 
+### 音频案例分层读法
+
+本章不要把所有“有声音”的 shader 混成一类。先按声音来源和声音进入画面的层级分开读：
+
+| 层级 | 代表案例 | 应该学什么 |
+|---|---|---|
+| 输入契约 | #305 Input - Sound | Shadertoy 音频纹理的 row 0/row 1、FFT 与 waveform 的区别，以及为什么离散频段更适合用 `texelFetch`。 |
+| 频谱到图元 | #973 Audio Eclipse、#884 Gameboy、#569 Waves Remix | 把一维频谱映射成圆环、柱状、波形或发光线；这一层主要改变亮度、半径、颜色和线的位置。 |
+| 音频进入几何 | #928 Cell、#806 Ribbons、#993 Fractal Audio 01 | 让 FFT 或 mic 值进入 SDF 半径、分形 seed、重复结构或局部坐标，使声音改变形体而不只是颜色。 |
+| Sound pass 合成 | #949 My First Shader Sound、#602 Synthwave song、#129 sound - acid jam | 直接在 GLSL 里生成鼓、bass、lead、pad、编曲结构，再让画面共享 bpm、beat 或乐句状态。 |
+| 外部 musicstream | #996 Inercia Royaliptic、#123 oilArt、#30 The Universe Within | 依赖外部音频流时，要同时记录资源可用性、FFT 语义和静态截图限制；缺资源时只能学习源码结构。 |
+
+对初学者，顺序建议是 #305 -> #973 -> #993 -> #949 -> #996。这样能从“输入数据长什么样”逐步走到“声音如何改变数学系统”和“shader 自己合成声音”。#977 Submerge 和 #980 Pistons with Motion Blur 也应作为 Sound pass 辅助案例阅读：它们的声音服务氛围或机械节奏，不是完整音乐系统。
+
 ## 导学路线
 
 ### 先读代表案例
@@ -42,7 +56,7 @@
 | #417 Techno Song (sound) / GPU techno song + 可视化界面 | 已深读，已有二次复查记录（reviewed_visual_and_code_sound_limited） | 一个 GPU techno song + 可视化界面。Common 中实现鼓、贝斯、琶音、lead、verse/drop/chorus 编排，Sound pass 输出整首歌，Image pass 绘制唱盘、pad 和波形作为音乐 UI；… | [doc](../../../deep-generated/shaders/sls3WM-Techno_Song_sound_.md) |
 | #766 The Sanctuary / “氛围音乐驱动视觉”的代表样本 | 已深读，已有二次复查记录（reviewed_visual_and_code_sanctuary_sound_texture） | 一个“氛围音乐驱动视觉”的代表样本。视觉侧是中等复杂度 SDF 室内空间和 triplanar 纹理，音频侧则有清晰的乐器、音阶、合唱、鼓和 echo 结构，适合作为 sound pass 支持能力的重点参考。 | [doc](../../../deep-generated/shaders/4ddfWX-The_Sanctuary.md) |
 | #928 Cell / 受音乐频段驱动的有机细胞管线 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_cell_restricted_music） | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞… | [doc](../../../deep-generated/shaders/Xdl3R4-Cell.md) |
-| #129 sound - acid jam / 完整的 Shadertoy Sound pass acid t... | 已深读，已有二次复查记录（reviewed_visual_and_code_sound_pass_acid_synth_deep） | 一个完整的 Shadertoy Sound pass acid techno 小合成器。Sound 端用纯 GLSL 生成 303 风格低音线、909 倾向底鼓、开镲、噪声特效和带 echo 的高音线；Image 端用 SDF 按钮、旋钮… | [doc](../../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) |
+| #129 sound - acid jam / 完整的 Shadertoy Sound pass acid t... | 已深读，已有二次复查记录（reviewed_visual_and_code_sound_pass_acid_synth_deep_quality） | 一个完整的 Shadertoy Sound pass acid techno 小合成器。Sound 端用纯 GLSL 生成 303 风格低音线、909 倾向底鼓、开镲、噪声特效和带 echo 的高音线；Image 端用 SDF 按钮、旋钮… | [doc](../../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) |
 
 ### 横向比较顺序
 
@@ -67,17 +81,17 @@
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 28 |
-| 技术实现/运行能力/依赖音频 | 26 |
+| 技术实现/运行能力/依赖音频 | 24 |
 | 技术实现/运行能力/依赖外部媒体 | 22 |
 | 技术实现/音视频与输入/纹理采样 | 19 |
-| 技术实现/音视频与输入/音乐 FFT | 18 |
 | 技术实现/几何生成/SDF_Raymarching | 16 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 13 |
+| 技术实现/音视频与输入/音乐 FFT | 16 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 15 |
 | 技术实现/后处理/Bloom_Glow | 12 |
-| 技术实现/程序信号/Hash_随机 | 10 |
-| 技术实现/音视频与输入/Sound Pass 合成声音 | 10 |
-| 技术实现/渲染与材质/法线_阴影_AO | 9 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 9 |
+| 技术实现/程序信号/Hash_随机 | 11 |
+| 技术实现/音视频与输入/Sound Pass 合成声音 | 11 |
+| 技术实现/几何生成/曲线_线段距离 | 10 |
+| 技术实现/状态与模拟/反馈 Buffer | 10 |
 
 ## 技术簇与合并阅读
 
@@ -85,7 +99,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（6）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/运行能力/依赖音频、技术实现/音视频与输入/音乐 FFT。 本章目标仍然是：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体、技术实现/运行能力/依赖音频。 本章目标仍然是：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -121,7 +135,7 @@
 
 ### Shader 内应用、小游戏、GUI 与文字系统（3）
 
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/运行能力/依赖音频、技术实现/音视频与输入/Sound Pass 合成声音。 本章目标仍然是：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/运行能力/依赖音频、技术实现/程序信号/Hash_随机。 本章目标仍然是：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -179,7 +193,7 @@
 
 **对照阅读**
 
-#973 Audio Eclipse / 最小化的音频日食可视化、#884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader、#480 Abandoned base / 带程序化音频的废弃基地走廊、#388 Hexagone / 音频反应的六角线网 shader
+#973 Audio Eclipse / 最小化的音频日食可视化、#884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader、#480 Abandoned base / 带程序化音频的废弃基地走廊、#30 The Universe Within / 音乐响应的抽象网络飞行 shader
 
 **边界与注意**
 
@@ -217,7 +231,7 @@
 
 **对照阅读**
 
-#863 3D Audio Visualizer / 火焰、能量或发光体效果、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#616 Homecomputer / SoundCloud 音乐可视化 shader、#417 Techno Song (sound) / GPU techno song + 可视化界面
+#417 Techno Song (sound) / GPU techno song + 可视化界面、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#616 Homecomputer / SoundCloud 音乐可视化 shader
 
 **边界与注意**
 
@@ -255,7 +269,7 @@
 
 **对照阅读**
 
-#766 The Sanctuary / “氛围音乐驱动视觉”的代表样本、#480 Abandoned base / 带程序化音频的废弃基地走廊、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#928 Cell / 受音乐频段驱动的有机细胞管线 shader
+#480 Abandoned base / 带程序化音频的废弃基地走廊、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#766 The Sanctuary / “氛围音乐驱动视觉”的代表样本、#928 Cell / 受音乐频段驱动的有机细胞管线 shader
 
 **边界与注意**
 
@@ -308,7 +322,7 @@ Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SV
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound_limited）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、复刻、致敬、完整 demo 与工程案例、Sound Pass 合成声音、体积渲染、依赖音频、可完整预览
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、复刻、致敬、完整 demo 与工程案例、Sound Pass 合成声音、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染、依赖音频、可完整预览
 - Pass/Input：pass common 1，image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -331,7 +345,7 @@ Common 是主体，约 735 行，定义了完整电子乐结构：kick1、snare1
 
 **对照阅读**
 
-#602 Synthwave song (sound) / 完整 GPU synthwave 音画 demo、#129 sound - acid jam / 完整的 Shadertoy Sound pass acid t...、#760 Music - Always With Me / Music - Always With Me 的价值在两个方向、#501 I/O / 音频响应的抽象 I/O 可视化
+#602 Synthwave song (sound) / 完整 GPU synthwave 音画 demo、#760 Music - Always With Me / Music - Always With Me 的价值在两个方向、#129 sound - acid jam / 完整的 Shadertoy Sound pass acid t...、#884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader
 
 **边界与注意**
 
@@ -421,7 +435,7 @@ Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复�
 - 深读：[doc](../../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 核心，优先级 93
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound_pass_acid_synth_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound_pass_acid_synth_deep_quality）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、2D SDF 图形、Sound Pass 合成声音、Bloom_Glow、Hash_随机
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -558,7 +572,7 @@ Image pass 加 Sound pass。Image 中 xoffset(z) 让走廊中心随 z 缓慢左�
 
 **对照阅读**
 
-#766 The Sanctuary / “氛围音乐驱动视觉”的代表样本、#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#949 My First Shader Sound / 完整的 shader sound 示例、#863 3D Audio Visualizer / 火焰、能量或发光体效果
+#766 The Sanctuary / “氛围音乐驱动视觉”的代表样本、#949 My First Shader Sound / 完整的 shader sound 示例、#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果
 
 **边界与注意**
 
@@ -596,7 +610,7 @@ Image pass 加 Sound pass。Image 中 xoffset(z) 让走廊中心随 z 缓慢左�
 
 **对照阅读**
 
-#863 3D Audio Visualizer / 火焰、能量或发光体效果、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader
+#863 3D Audio Visualizer / 火焰、能量或发光体效果、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#949 My First Shader Sound / 完整的 shader sound 示例、#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线
 
 **边界与注意**
 
@@ -634,7 +648,7 @@ Image pass 加 Sound pass。Image 中 xoffset(z) 让走廊中心随 z 缓慢左�
 
 **对照阅读**
 
-#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化、#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#949 My First Shader Sound / 完整的 shader sound 示例
+#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化、#949 My First Shader Sound / 完整的 shader sound 示例、#928 Cell / 受音乐频段驱动的有机细胞管线 shader
 
 **边界与注意**
 
@@ -672,7 +686,7 @@ Inercia Royaliptic 是一个依赖外部 musicstream 的抽象音频反应 rayma
 
 **对照阅读**
 
-#863 3D Audio Visualizer / 火焰、能量或发光体效果、#418 Starleidoscope / 音乐驱动的星空万花筒、#405 4D Beats / 音频同步的 4D 网格发光 shader、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader
+#863 3D Audio Visualizer / 火焰、能量或发光体效果、#418 Starleidoscope / 音乐驱动的星空万花筒、#405 4D Beats / 音频同步的 4D 网格发光 shader、#806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化
 
 **边界与注意**
 
@@ -686,8 +700,8 @@ Inercia Royaliptic 是一个依赖外部 musicstream 的抽象音频反应 rayma
 - 深读：[doc](../../../deep-generated/shaders/ldXXDj-Music_-_Pirates.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 案例，优先级 90
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：水体与海面、Sound Pass 合成声音、纹理采样、fBM_多层噪声、反射_折射_Fresnel、体积渲染、依赖音频、可完整预览
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound_pass_program_music_pirates_quality）
+- 技术标签：水体与海面、Sound Pass 合成声音、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、反射_折射_Fresnel、体积渲染、依赖音频
 - Pass/Input：pass image 1，sound 1；input texture 2；预览 完整可预览
 
 **为什么读它**
@@ -725,7 +739,7 @@ Sound pass 可以用 duration 累加宏压缩长乐谱。；图像不必复杂�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、星空、星云、行星与宇宙尺度、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样
+- 技术标签：SDF 基元、布尔组合与 Raymarching、星空、星云、行星与宇宙尺度、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、曲线_线段距离、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音
 - Pass/Input：pass image 1；input texture 3，musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -748,7 +762,7 @@ TunnelCenter(z) 用正弦函数让隧道中心随 z 摆动，GetAngle 把角度�
 
 **对照阅读**
 
-#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#418 Starleidoscope / 音乐驱动的星空万花筒、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#440 ♫ Sailing Beyond - Hyper Tunnel / demoscene 风格的音乐隧道 shader
+#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#440 ♫ Sailing Beyond - Hyper Tunnel / demoscene 风格的音乐隧道 shader、#418 Starleidoscope / 音乐驱动的星空万花筒
 
 **边界与注意**
 
@@ -786,7 +800,7 @@ TunnelCenter(z) 用正弦函数让隧道中心随 z 摆动，GetAngle 把角度�
 
 **对照阅读**
 
-#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader、#418 Starleidoscope / 音乐驱动的星空万花筒、#863 3D Audio Visualizer / 火焰、能量或发光体效果
+#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#418 Starleidoscope / 音乐驱动的星空万花筒
 
 **边界与注意**
 
@@ -801,7 +815,7 @@ TunnelCenter(z) 用正弦函数让隧道中心随 z 摆动，GetAngle 把角度�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样、fBM_多层噪声
+- 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样
 - Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -877,7 +891,7 @@ VJ shader 可直接以 BPM beat time 作为主时间轴，而不是连续秒数�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、Bloom_Glow、依赖音频
+- 技术标签：2D 形状函数、mask 与抗锯齿、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、鼠标、纹理采样、Bloom_Glow、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -915,7 +929,7 @@ HexCoords 是六角图案的核心，可复用于蜂窝 UI、地板网格和节�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：星空、星云、行星与宇宙尺度、空间重复、镜像、折叠与分形距离估计、音乐 FFT、纹理采样、分形_空间折叠、Hash_随机、法线_阴影_AO、反射_折射_Fresnel
+- 技术标签：星空、星云、行星与宇宙尺度、空间重复、镜像、折叠与分形距离估计、纹理采样、分形_空间折叠、Hash_随机、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
 **为什么读它**
@@ -938,7 +952,7 @@ Star + StarLayer + Hash21 是构建程序星空的基础三件套。；万花筒
 
 **对照阅读**
 
-#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#30 The Universe Within / 音乐响应的抽象网络飞行 shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果
+#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#30 The Universe Within / 音乐响应的抽象网络飞行 shader、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader
 
 **边界与注意**
 
@@ -953,7 +967,7 @@ Star + StarLayer + Hash21 是构建程序星空的基础三件套。；万花筒
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：2 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、音乐 FFT、Bloom_Glow、Hash_随机、依赖音频、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、Bloom_Glow、Hash_随机、依赖音频
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
 **为什么读它**
@@ -1014,7 +1028,7 @@ Star + StarLayer + Hash21 是构建程序星空的基础三件套。；万花筒
 
 **对照阅读**
 
-#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线、#973 Audio Eclipse / 最小化的音频日食可视化、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#388 Hexagone / 音频反应的六角线网 shader
+#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线、#973 Audio Eclipse / 最小化的音频日食可视化、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#30 The Universe Within / 音乐响应的抽象网络飞行 shader
 
 **边界与注意**
 
@@ -1090,7 +1104,7 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 
 **对照阅读**
 
-#418 Starleidoscope / 音乐驱动的星空万花筒、#388 Hexagone / 音频反应的六角线网 shader、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果
+#418 Starleidoscope / 音乐驱动的星空万花筒、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#388 Hexagone / 音频反应的六角线网 shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果
 
 **边界与注意**
 
@@ -1166,7 +1180,7 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 
 **对照阅读**
 
-#418 Starleidoscope / 音乐驱动的星空万花筒、#973 Audio Eclipse / 最小化的音频日食可视化、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#305 Input - Sound / Shadertoy 声音输入教学 shader
+#973 Audio Eclipse / 最小化的音频日食可视化、#418 Starleidoscope / 音乐驱动的星空万花筒、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#305 Input - Sound / Shadertoy 声音输入教学 shader
 
 **边界与注意**
 
@@ -1181,7 +1195,7 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：1 / 案例，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_eclipse_hsl_ring_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、纹理、Cubemap、视频与外部媒体、音乐 FFT、纹理采样、Bloom_Glow、体积渲染、依赖音频
+- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、纹理、Cubemap、视频与外部媒体、音乐 FFT、纹理采样、Bloom_Glow、分形_空间折叠、体积渲染
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
 **为什么读它**

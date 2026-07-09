@@ -70,3 +70,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/Msc3z8-Shadering_Chameleon_V2.0.md`
 - Local folder: `assets/love-top-1000/000126-Msc3z8-Shadering_Chameleon_V2.0`
 - Thumbnail: `assets/love-top-1000/000126-Msc3z8-Shadering_Chameleon_V2.0/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 的完整 SDF 角色场景和边缘自适应 AA 案例，应放在 geometry.sdf-primitives-composition / character scene engineering 节点。它不是单一角色公式，而是角色建模、屏幕内容、材质 id、包围球裁剪、边缘检测和自适应多采样的组合。
+
+教学拆解应突出工程结构：`spiralTail/body/head/support/map` 分别生成尾巴、躯干、头部、支架/屏幕/地面；`intersectSphere()` 先判断射线是否可能碰到角色，没命中时避免昂贵 SDF；`calcNormal()` 同时估算 `Edge`，主函数只在边缘明显处继续 `ANTIALIASING` 多采样；屏幕内容由 `mandelbrot()/screen()` 程序生成，材质 id 用正负区间区分角色、地面、屏幕和支架。
+
+质量边界：模型和参数高度手调，默认 AA 成本不低，授权为非商业相同方式共享。手册中应把它作为“角色 SDF 小工程”案例，重点学习包围体裁剪和边缘 AA。

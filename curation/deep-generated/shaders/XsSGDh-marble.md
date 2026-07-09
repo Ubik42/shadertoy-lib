@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：透明球体、折射、Fresnel、内部体积纹理、指数吸收、cubemap 环境、silhouette AA。
 - 可与普通 alpha blending 对比，说明这种 marble 是沿折射路径积累内部颜色。
 - 后续复查输入资源时，应记录 iChannel0/1/3 分别承担噪声、内部纹理和环境反射。
+
+## 质量审计记录
+
+审计结论：这篇应归入 transparent sphere volume / refractive internal texture march / cubemap-assisted glass material。它不是 alpha 半透明球，也不是表面 marble 贴图，而是沿折射路径在球体内部积累颜色和吸收。
+
+教学手册中建议按“事件 + 介质步进”讲：`trace` 先用二次方程求射线与单位球相交，碰到球面时根据 `inside` 符号切换内外状态，使用 `reflect` 加 cubemap 环境反射，并用 `refract` 更新穿过玻璃后的方向。进入内部后步长被限制为 `glassstep`，`warp(p)` 产生羽毛状局部坐标，`texture(iChannel1, warp0.yz...)` 采内部纹理，`col.w` 表示剩余透射率，颜色通过 `1-exp(-density*step)` 式吸收逐步累积。
+
+质量边界：源码未见明确许可证，效果依赖 `iChannel0` 噪声纹理、`iChannel1` 内部纹理和 cubemap 环境反射。它的折射、Fresnel 和内部散射都是近似，不是物理准确 glass renderer；前端能力标注应显示 texture/cubemap 资源依赖。

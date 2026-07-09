@@ -7,7 +7,7 @@ author: Shane
 source_url: https://www.shadertoy.com/view/MlXSWX
 local_folder: assets/love-top-1000/000414-MlXSWX-Abstract_Corridor
 render_sample: artifacts/render-samples/MlXSWX-Abstract_Corridor.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_path_tunnel_triplanar_bump_quality
 ```
 
 ## 视觉判断
@@ -53,3 +53,11 @@ deep_status: reviewed_visual_and_code
 - 可抽取“path(z) 同步相机、灯光和场景”的技术页。
 - 与 `Abstract Corridor` 类隧道、地铁、飞行通道条目建立对照。
 - 前端源码重点跳转 `path()`、`map()`、`doBumpMap()`、`curve()`。
+
+## 质量审计记录
+
+这篇应归到“路径隧道 / 粗 SDF + tri-planar bump / 曲率线框感”。它不是可语义编辑的建筑走廊，也不是纯纹理效果；几何主体是沿 `path(z)` 摆动的方形管道，破碎网格感来自 triangle noise、贴图 bump 和曲率后处理。
+
+源码的结构很适合教学。`path(z)` 同时驱动相机、lookAt、两个光源和隧道中心；`map()` 用 `abs(p.xy-path(p.z))` 和 `max(tun.x,tun.y)` 构造方形 tunnel，再用 `surfFunc()` 的 triangle noise 扰动墙面。命中后 `doBumpMap()` 对墙面和地面分别做 tri-planar texture bump，`calculateAO()` 和 `curve()` 补遮蔽与硬边读感，最后用曲率再次压出黑色裂缝/网格线。
+
+它的学习价值在工程分层：低成本 SDF 提供可 march 的主体空间，纹理和曲率提供细节。源码没有明确标准许可证声明，且依赖两张纹理输入；复用时应先抽象 path/tunnel/bump/curvature 结构，而不是直接搬整段。

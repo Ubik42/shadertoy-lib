@@ -54,3 +54,10 @@ Buffer B 以主 pass 为输入做径向模糊和跨帧运动拖影：模糊中�
 - 教学书中和 Descent 3D 对照：重复 SDF 隧道 vs grid marching 城市。
 - 可补主 pass alpha 如何服务后期 glow/motion blur 的说明。
 - 前端标签建议补 neon-tunnel、repeated-sdf-corridor、reflective-raymarch、post-motion-blur。
+## 质量审计记录
+
+审计结论：这篇应归入 repeated SDF corridor / reflective raymarch / neon post pipeline。它的高速感来自“重复 SDF 空间 + 反射二次 march + 历史拖影/径向模糊”组合，不能只按霓虹截图做风格标签。
+
+教学手册中建议把 Buffer A 和后期分开讲：`distfunc` 使用 `opRep` 重复圆柱、灯带、sphere、tube、plane 和 tunnel，返回距离、灯体 id、发光量与遮蔽项；主 march 100 步、反射 march 30 步，`AOandFakeAreaLights` 和 `norcurv` 分别提供伪面积光、AO、曲率高光。Buffer B 围绕运动中心做 5 次径向模糊，并把上一帧 alpha 混入形成 persistent glow；Image 再加扫描线、色偏、grain、vignette 和 pow 强化。
+
+质量边界：源码未见明确许可证。教学上应突出后期对最终质感的贡献：如果只复刻距离场几何，画面会少掉大部分速度感和能量光迹。

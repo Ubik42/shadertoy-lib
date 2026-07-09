@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/sltSR2-HexaGold_2.md`
 - Local folder: `assets/love-top-1000/000141-sltSR2-HexaGold_2`
 - Thumbnail: `assets/love-top-1000/000141-sltSR2-HexaGold_2/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是六边形重复空间、波动隧道壁和 cubemap 金属反射的清晰案例，源码标注 CC BY-NC-SA 3.0。它应放在 geometry.space-repetition-folding / hex tunnel 节点，同时和材质章节的 cubemap 金属反射交叉引用。
+
+教学拆解应以 `common_map` 为中心：同一函数同时服务几何距离和材质判断，先做随 z 变化的旋转、上下镜像和波动通道，再用两排错位 `sdHexPrism` 通过 `mod` 构成蜂巢重复；`map` 用 smooth max 把通道和 hex pattern 组合，`mat` 复用 df0/df1 区分正面与侧边。相机沿 z 推进，normal/AO/shadow/cubemap reflection/雾化共同形成金色隧道。
+
+质量边界：它不是完整 PBR 金属系统，反射主要来自 cubemap 与金色基色；授权要求署名、非商业和相同方式共享。手册中应把方法抽象成“重复几何隧道”而不是可直接挪用的素材。

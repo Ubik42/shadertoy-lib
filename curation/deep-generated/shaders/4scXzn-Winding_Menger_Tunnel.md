@@ -50,3 +50,11 @@ Raymarch 最多 96 步。命中后 `calcNormal` 求法线，`tex3D` 根据法线
 - 标签建议：Menger tunnel、path deformation、object id、triplanar texture、texture bump、screen detail、Shane。
 - 手册中应强调相机和 SDF 必须共享 `path(z)`，否则隧道运动会错位。
 - 可与普通直 Menger 分形对比，说明路径变形带来的距离场保守性风险。
+
+## 质量审计记录
+
+审计结论：这篇应归入 path-deformed fractal tunnel / triplanar texture-bump material / object-id raymarch scene。它是贴图驱动材质的弯曲 Menger 隧道，不是纯几何无资源 shader。
+
+教学手册中建议按三段拆：`path(z)` 和 `camPath(t)` 共享同一条弯曲轨迹，`map` 中先 `p.xy -= path(p.z)` 把世界拉回直隧道空间；`Menger`、`tubing`、screen box 通过距离最小值组合，并用 `objID` 分墙体、金属管线和屏幕；命中后 `tex3D` 三平面贴图、`texBump` 纹理差分 bump、AO、局部灯光、屏幕 `dotPattern` 与 fog 共同建立工业通道观感。
+
+质量边界：源码未见明确许可证，并依赖输入纹理。路径变形会破坏距离场严格保距，raymarch 靠保守步长和容差稳定；如果拆成通用模块，需分离 path deformation、Menger object、管线/屏幕材质和纹理输入。

@@ -52,3 +52,11 @@ Kirby Jump 是“少量 SDF primitive 组织卡通角色静帧”的清楚样本
 - 教学书中和 Smiley Tutorial、Robin 对照：2D 表情、SDF 卡通角色、完整 SDF 生物场景。
 - 可补“smin 软连接 vs smax 软切割”的角色造型示意。
 - 前端标签建议补 sdf-cartoon-character、smooth-boolean-modeling、ip-reference。
+
+## 质量审计记录
+
+审计结论：这篇应作为 SDF cartoon character / smooth boolean modeling 案例，而不是通用角色系统。它的价值在于用少量球、拉伸椭球、`smin` 和 `smax` 为单张构图搭出完整卡通角色静帧。
+
+教学手册中建议围绕“软连接与软切割”讲：`shoesDist` 用变换后的椭球和平面组合出鞋；身体、手臂、舌头用 `smin` 连接保持玩具感；嘴巴用嵌套 `smax` 从主体切出非对称凹口；着色阶段没有对象 ID，而是复用 `shoesDist`、局部坐标和 smoothstep mask 画鞋、嘴、腮红、眼睛高光。AO、shadow ray、floor shadow 和绿色反弹光让角色真正站在场景里。
+
+质量边界：元信息明确说明 Kirby 来自 Nintendo，按参考图为这一张构图建模；源码未见明确许可证。知识库可以学习 SDF 角色组织方法，但公开作品应替换 IP 形象，并不要把它当作可动画角色资产。

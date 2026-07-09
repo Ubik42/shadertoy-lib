@@ -52,3 +52,11 @@ rosace 3c 是“极坐标公式族一屏展示”的短代码图案。它不是 
 - 教学书中与其他 polar/parametric/ribbon shader 合并，讲公式图案和伪 3D 阴影。
 - 可补 `K.x/K.y` 对闭合花结的影响表。
 - 前端标签建议补 polar-ribbon、rosace-pattern、formula-family-grid、short-code-2d。
+
+## 质量审计记录
+
+审计结论：这篇应归入 polar formula ribbon / short-code rosace family grid。它不是 3D 绳结 raymarch，而是在每个屏幕格子里用极坐标公式直接画闭合 ribbon，并用相位明暗伪装前后穿插。
+
+教学手册中建议讲“公式族一屏展示”：`ceil(U)` 得到格子索引 `K`，`K.x/K.y` 成为每格不同的倍频参数；局部坐标转成 `a=atan` 和 `r=length` 后，循环多次 `a+=6.28` 检查多个 turn；`abs(r-.2*sin(A)-.5)` 给 ribbon 距离，`smoothstep` 做抗锯齿边缘，`(1.+.8*cos(A))/1.8` 给伪深度。它适合放在 2D shaping/polar pattern，而不是几何建模。
+
+质量边界：源码未见明确许可证，并注明 inspired from Shane 的 ribbon variant。可作为公式理解案例；复用公开图案时应重新实现并调整参数/配色。

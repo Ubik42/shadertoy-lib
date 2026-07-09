@@ -96,7 +96,7 @@
 
 ### Shader 内应用、小游戏、GUI 与文字系统（3）
 
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/后处理/CRT_Glitch_扫描线、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/后处理/CRT_Glitch_扫描线、技术实现/几何生成/曲线_线段距离。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -146,7 +146,7 @@
 
 **对照阅读**
 
-#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader
+#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader
 
 **边界与注意**
 
@@ -199,7 +199,7 @@ Buffer A 是超过千行的主场景 tracing。它定义了大量 SDF 基元和�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、相机射线与解析几何求交、SDF_Raymarching、鼠标、Sound Pass 合成声音、抗锯齿、Hash_随机
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、相机射线与解析几何求交、曲线_线段距离、SDF_Raymarching、鼠标、Sound Pass 合成声音、抗锯齿
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -222,7 +222,7 @@ Buffer A 是超过千行的主场景 tracing。它定义了大量 SDF 基元和�
 
 **对照阅读**
 
-#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻、#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...
+#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader
 
 **边界与注意**
 
@@ -298,7 +298,7 @@ Image pass 加 Sound pass。Image 代码用 cueINCLOUDS、cueFLYIN、cueFRONTOF�
 
 **对照阅读**
 
-#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader
+#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader
 
 **边界与注意**
 
@@ -373,7 +373,7 @@ Image pass 开头用宏开关组织模块：ROOM、CITY、EXPLOSIONS、PARTICLES
 
 **对照阅读**
 
-#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader
+#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader
 
 **边界与注意**
 
@@ -462,7 +462,7 @@ Image pass 的重点是样本块图像压缩/合成。decodeBlock(bits) 从一�
 - 深读：[doc](../../../deep-generated/shaders/XtlSD7-_SIG15_Mario_World_1-1.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 92
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound_sprite_crt_mario_remake_quality）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、Sound Pass 合成声音、CRT_Glitch_扫描线、Value_Perlin_Simplex 噪声、依赖音频
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -524,7 +524,7 @@ intro 类 shader 应把视觉、logo 和声音一起分析，而不是只看静�
 
 **对照阅读**
 
-#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader
+#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader
 
 **边界与注意**
 
@@ -562,7 +562,7 @@ map(vec3 p) 返回 Hit(d,id,p)，不仅给距离，还给材质 ID 和局部坐�
 
 **对照阅读**
 
-#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻
+#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader
 
 **边界与注意**
 

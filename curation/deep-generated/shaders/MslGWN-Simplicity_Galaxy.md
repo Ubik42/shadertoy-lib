@@ -7,7 +7,7 @@ author: CBS
 source_url: https://www.shadertoy.com/view/MslGWN
 local_folder: assets/love-top-1000/000603-MslGWN-Simplicity_Galaxy
 render_sample: artifacts/render-samples/MslGWN-Simplicity_Galaxy.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_fractal_audio_galaxy_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：这是本地 music 资源，不是 SoundCloud musicstream；如果 mp3 已落地，前端可做频谱 fallback/播放策略。视觉主体仍是程序分形，不依赖外部星云图。
 - 当前预览状态：静态截图可信，但只代表某个音频频谱状态；无音频或静态频谱时颜色/亮度会弱化。
 - 知识库用途：适合作为“fractal inversion galaxy”“音乐频谱调色”“双层视差星云”“hash 星点背景”的轻量宇宙背景案例。
+
+## 质量审计记录
+
+本条适合作为“简单分形星云背景”的核心样本。它没有复杂相机、没有 3D 求交，也不追求真实星系结构；画面成立靠两层 fractal inversion 密度场、星点 hash 和音频调色。对学习者来说，这是从二维屏幕坐标进入宇宙背景最轻的路线之一。
+
+`field()` 与 `field2()` 的差别很适合教学：同一套 `abs(p)/dot(p,p)+offset` 公式用不同迭代次数、位置和尺度生成前后两层，再通过时间偏移形成视差滚动。星点用 `nrand3` 加高次幂筛出稀疏亮点，说明星空不一定要粒子 buffer。
+
+分类应保持“宇宙与科幻 / 星云”，学习路线归入“星空、星云、行星与宇宙尺度”，辅助章节是“空间折叠/分形”和“音频交互”。音频在这里参与颜色和亮度，不是只挂在 metadata 上；无音频 fallback 时仍可看结构，但音乐响应会变弱。

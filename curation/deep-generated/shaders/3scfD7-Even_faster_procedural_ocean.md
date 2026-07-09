@@ -65,6 +65,13 @@ Pass 结构如下：
 
 渲染层非常克制：天空来自 `extra_cheap_atmosphere()`，太阳是小型高亮函数，水面颜色主要由 Fresnel 反射天空和太阳，再走 ACES tonemap。教学时应把它和 Seascape 这类完整海景区分开：它是快速背景海面的算法参考，适合讲 heightfield、法线、Fresnel 和 tonemap；泡沫、岸线、水下散射、折射物体都不是它的重点。
 
+## 质量审计记录
+
+- 分类确认：应归入自然水体/高度场海面教程。它不是完整海景作品，而是追求速度的海面交点、法线和 Fresnel 反射算法样本。
+- 技术可信度：已有分析准确覆盖 `getwaves`、指数正弦波、position 拖拽、heightfield raymarch、交点/法线迭代数分离和 ACES 输出。需要保留许可未明的复用提醒。
+- 学习价值：适合讲“海面可以先当高度场求交，而不是 SDF 或网格”。它能作为 Seascape 等复杂海景之前的轻量算法入口。
+- 对照关系：可与 `Seascape`、`Rough Seas Porthole`、泡沫海岸线和透明水体案例对照；本例负责说明快速背景水面而非细节水花。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/3scfD7-Even_faster_procedural_ocean.md`

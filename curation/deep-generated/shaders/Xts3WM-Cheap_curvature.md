@@ -71,3 +71,10 @@ draft_source: curation/generated/shaders/Xts3WM-Cheap_curvature.md
 - 源码关键点：`norcurv` 用四面体采样同时返回 normal 和 5 tap 曲率，`curv2` 用 x/y/z 六邻域加中心点做 7 tap 拉普拉斯近似，`mainImage` 最终使用 `curv2(pos,0.01)` 做颜色和 isoline。
 - 资源判断：没有模型资源；物体是程序 SDF 扰动球。cubemap 只用于环境反射和背景。
 - 后续可扩展笔记：拆成“SDF Laplacian approximation”“tetrahedral normal sampling reuse”“curvature-driven material masks”“epsilon scale in differential SDF sampling”四个教学条目。
+
+## 质量审计记录
+
+- 分类确认：应放在材质/法线阴影 AO 或 SDF 微分量教程章节，重点是曲率近似如何成为材质与调试信号。
+- 技术可信度：已有分析正确区分了四面体 normal 复用、5 tap/7 tap 拉普拉斯近似、epsilon 尺度和可视化映射。需保留“不是完整高斯曲率”的说明。
+- 学习价值：适合讲“距离场不只用于求交，也能产生表面属性”。学习者可以把曲率用于磨损、积尘、等值线、凸凹强调和调试视图。
+- 对照关系：可与 AO、soft shadow、法线估计、曲面反射案例串联，构成 SDF 邻域采样技术组。

@@ -7,7 +7,7 @@ author: nimitz
 source_url: https://www.shadertoy.com/view/XsjXRm
 local_folder: assets/love-top-1000/000765-XsjXRm-Plasma_Globe
 render_sample: artifacts/render-samples/XsjXRm-Plasma_Globe.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_curve_volume_plasma_globe_quality
 ```
 
 ## 视觉判断
@@ -49,3 +49,11 @@ deep_status: reviewed_visual_and_code
 渲染分两步。`march(ro, rd, start, maxd, j)` 先沿视线找到接近第 j 条电弧的位置；`vmarch(pos, rd, j, bro)` 再做 `VOLUMETRIC_STEPS=19` 次小步进，读取 `map()` 的距离，把靠近曲线的地方转成蓝白/粉色发光。外层对 `NUM_RAYS=13` 条电弧循环，取 max/累积得到多条从中心射向球壳的放电。
 
 最后 `iSphere2()` 求单位球壳交点，用它限制体积和增加玻璃球边界感。亮斑来自电弧靠近球壳的地方，中心核和末端同时发光，视觉上就像真实等离子球。复用时最该控制的是曲线数量、路径扰动频率、体积步数和球壳裁剪；这些参数一高就会迅速变贵，且容易从“电弧”变成一团噪声。
+
+## 质量审计记录
+
+这篇应放在“自然/能量/电弧体积发光”分支，而不是普通火焰或星云。它的视觉对象是被球壳裁剪的多条程序曲线，每条曲线从中心核伸向单位球表面，末端产生粉色亮斑，外壳再叠加暗紫体积边界。
+
+源码可拆成“曲线生成、接近测试、体积累积、球壳限制”四步：`path(i,d)` 为第 i 条电弧生成随距离弯曲的端点方向；`segm` 和 `map` 计算采样点到中心-端点曲线的近似距离；`march` 先找接近曲线的位置，`vmarch` 再用 `VOLUMETRIC_STEPS` 沿线累积蓝白/粉色发光；`iSphere2` 求球体进入/退出距离并补充外壳反射/流动噪声。
+
+授权是 CC BY-NC-SA。教学上它应和 `Flame` 区分：`Flame` 是单个包围体内的噪声密度，`Plasma Globe` 是多条动态曲线距离场的体积发光；也应和 `Playing marble` 区分，后者是球内体积纹理，前者是球内曲线能量路径。

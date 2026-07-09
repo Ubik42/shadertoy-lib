@@ -95,3 +95,11 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - Generated card: `curation/generated/shaders/ldl3zN-Piano.md`
 - Local folder: `assets/love-top-1000/000145-ldl3zN-Piano`
 - Thumbnail: `assets/love-top-1000/000145-ldl3zN-Piano/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是受限源码的单 pass SDF 室内钢琴硬表面场景，只能作为本地结构分析和机制学习样本。它应放在 restricted / SDF hard-surface / procedural interior 分类中。
+
+教学拆解应抽象机制而非源码：`obj1` 到 `obj8` 分别负责白键、黑键、琴体、地板、墙、纸、踏板和凳子，`map` 统一返回距离和材质 id；`opRepLim` 处理有限重复琴键，`boxmap/floorColor/paperColor` 组织木纹、地板缝隙和乐谱纹理；`calcEdges/AO/softshadow` 与窗光投影把硬表面物体压进室内空间。一次反射 bounce 负责抛光木面补光。
+
+质量边界：源码明确禁止托管、分发、改作、产品使用和 AI 训练；知识库不得输出可复制实现。手册中应只保留“有限重复建模、材质 id 分发、程序木/纸材质、窗光构图、一次反射补光”五类机制。

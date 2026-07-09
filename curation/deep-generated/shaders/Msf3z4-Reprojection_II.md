@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：cubemap 重投影、代理几何、image-based rendering、解析 trace、模糊环境反射、调试网格。
 - 教学中应明确它解决的是“单张环境图的近似 3D 视差”，不是完整 3D 重建。
 - 可与 parallax mapping、skybox projection、photogrammetry proxy geometry 关联。
+
+## 质量审计记录
+
+审计结论：这篇应归入 cubemap reprojection / analytic proxy geometry / CC BY-NC-SA image-based rendering。它展示的是“用粗几何代理让环境图产生可移动视差”，不是自动场景重建。
+
+教学手册中建议沿 `TraceScene -> SceneColor` 讲：`TraceFloor`、`TracePillar`、`TraceColumn`、`TraceBuildingSide` 用解析平面、box、cylinder 搭出庭院代理；ray 命中代理后，`texture(iChannel0, vHitPos.xyz)` 把清晰 cubemap 重新投回 3D 表面；地面再根据 cubemap 局部采样差估算 bump normal，用 `iChannel1` 的模糊 cubemap 做 Schlick 反射。鼠标网格模式把代理几何边界显示出来，正好能说明重投影误差和拉伸来源。
+
+质量边界：源码明确 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，且依赖清晰/模糊两套 cubemap 资源。学习书中应把它放进 image-based rendering 路径，强调它需要手调代理几何和指定环境图配套使用。

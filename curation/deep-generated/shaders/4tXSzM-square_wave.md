@@ -7,7 +7,7 @@ author: mmalex
 source_url: https://www.shadertoy.com/view/4tXSzM
 local_folder: assets/love-top-1000/000303-4tXSzM-square_wave
 render_sample: artifacts/render-samples/4tXSzM-square_wave.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_fourier_epicycle_square_wave_visualization_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,13 @@ deep_status: reviewed_visual_and_code
 右侧波形并不是单独用函数画出来，而是从 epicycle 最终端点延伸出去：圆周运动的 y 值被横向复制成一条随时间推进的轨迹。因为谐波数量有限，方波边缘附近会出现 Gibbs 振铃，这个“缺陷”反而是教学内容的一部分。
 
 `mainImage()` 做 4 次时间采样 motion blur，让快速旋转的小圆和连杆不至于闪烁。手册中可以把它作为“如何把公式变成可读动画”的案例：公式层是奇次谐波，结构层是串联圆，表现层是线条、辅助虚线和 temporal smoothing。
+
+## 质量审计记录
+
+这篇应归入“数学/信号可视化”，不是音频方波生成器。它用 fragment shader 画出 Fourier epicycle 如何逐步构造方波和三角波，左侧是谐波圆链，右侧是端点轨迹形成的波形。
+
+`ima()` 循环奇次谐波 `i=1,3,5...`，方波半径使用 `1/i`，三角波半径使用 `1/i^2`，`lerpy` 在二者之间过渡。每次调用 `circle()` 画当前谐波圆后，局部 `uv` 被当前端点偏移，相当于把下一个圆挂到上一个圆末端。
+
+右侧波形来自最终 epicycle 端点的横向延展，因此有限谐波数量造成的 Gibbs 振铃会自然出现。`mainImage()` 的 4 次时间采样不是物理 motion blur，而是让小圆和连杆在动画中更平滑。
+
+源码未发现标准许可声明。教材应把它作为“公式 -> 动画解释”的小型样本，适合放在噪声/波形/音频章节前的数学可视化支线。

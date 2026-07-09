@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：spherical Voronoi、cube-map domain、tangent warp、face wrapping、keyboard demo、球面程序纹理。
 - 前端应显示 keyboard 输入和 visual-only 预览状态，避免误判为渲染缺失。
 - 可与 spherical Fibonacci 分布对比：本条使用 cube face 网格，后者使用全局点序列。
+
+## 质量审计记录
+
+审计结论：这篇应归入 CC BY spherical Voronoi texture / cube-map face domain / tangent-warp distribution demo。它是球面程序纹理数据结构示例，不是普通 3D lattice Voronoi。
+
+教学手册中建议按 cube-map domain 讲：`getPT` 根据最大轴选择当前 face 和局部切向基，`warp/unwarp` 用 tangent 函数在 cube face UV 与球面之间变换，`MAGIC_ANGLE` 用来改善投影面积均匀性。`gcolor` 对当前 face 的 4x4 邻域搜索候选 cell，`wrapCube` 处理跨 face 连续，`sphereDist2` 找最近/次近球面点，`bisectorDistance` 画 Voronoi 边界。
+
+质量边界：源码标注 Creative Commons Attribution 3.0，并依赖 keyboard 演示开关。当前本地图偏淡是默认演示状态问题；知识库应以源码机制为主，并把它和 spherical Fibonacci 区分：本条使用六面 cube grid，可自然兼容 cubemap 纹理工作流。

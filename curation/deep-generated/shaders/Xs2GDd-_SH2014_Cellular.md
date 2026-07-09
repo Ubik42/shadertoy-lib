@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：2D 圆形 mask、网格动画、离散旋转、相位错开、程序细胞图案。
 - 教学中要说明它是图案动画，不涉及流体、粒子或生物力学。
 - 可作为 `floor/fract/mod` 网格切分章节的练习案例。
+
+## 质量审计记录
+
+审计结论：这篇应归入 2D grid mask animation / discrete rotation timing / simple procedural cell pattern。它不是生物模拟，而是用圆形 mask、cell id 和分段时间函数做二维图案动画。
+
+教学手册中建议把 `disk` 当第一教学点：`smoothstep(radius-0.008, radius+0.008, length(r-center))` 给每个圆盘抗锯齿边缘；再讲 `mod/floor` 如何把平面切成 `side=0.5` 的格子，同时保留整数 cell id `i/j` 和连续格坐标 `ii/jj`。最有用的动画技巧是 `floor(tt) + smoothstep(0.0, 1.0-stopRatio, fract(tt))`，乘 `PI/2` 后形成带停顿的 90 度离散转向。
+
+质量边界：源码未见明确许可证。学习书中应把它作为 2D shaping/floor-fract 基础练习，避免把“细胞”标题误解为粒子、流体或真实生物运动。

@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：透明近似、近表面积累、重复圆角立方体、ray jitter、体积壳层、demoscene。
 - 教学中应明确：这不是 physically correct transparency，不能直接替代折射玻璃。
 - 可与真实透明排序、SDF fog、volume raymarch 放在同一章对比。
+
+## 质量审计记录
+
+审计结论：这篇应归入 pseudo-transparent volume / near-surface shell accumulation / demoscene approximation。作者注释明确说这不是真正透明，因为没有 ray bending、交点排序或真实折射。
+
+教学手册中建议讲“为什么不像玻璃却有透明感”：`map` 用 `fract(p+hash33(floor(p))*.2)-.5` 生成带 cell offset 的重复空间，再用 `max(abs(p))` 混合 `dot(p,p)` 做微凸圆角 cube；主循环 56 步不追求命中停下，而是当 `abs(d)` 落入阈值壳层 `thD` 时累积 `aD*aD*(3.-2.*aD)/(1.+t*t*.25)`，穿过多层壳后形成半透明堆叠。`rd *= 0.985 + hash33(rd)*.03` 的 ray jitter 则隐藏层状伪影。
+
+质量边界：源码未见明确许可证，并有 Fabrice Neyret、Duke/Las 等灵感来源说明。学习书应把它放在艺术透明近似章节，与物理折射、排序透明和体积 fog 明确区分。

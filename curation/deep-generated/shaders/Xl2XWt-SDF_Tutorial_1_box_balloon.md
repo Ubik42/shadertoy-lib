@@ -98,3 +98,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/Xl2XWt-SDF_Tutorial_1_box_balloon.md`
 - Local folder: `assets/love-top-1000/000143-Xl2XWt-SDF_Tutorial_1_box_balloon`
 - Thumbnail: `assets/love-top-1000/000143-Xl2XWt-SDF_Tutorial_1_box_balloon/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 CC0 的 SDF/sphere tracing 入门长注释教程，应作为知识库基础课强匹配样本。它的价值在教学可读性、材质 id 和最小球/盒组合，而不是最终画面复杂度。
+
+教学拆解应按函数顺序组织：`calculateEyeRayTransformationMatrix` 讲相机基向量，`sdfBalloon/sdfBox` 讲 sphere/box SDF，`mapTheWorld` 通过 `vec2(distance,id)` 同时返回距离和对象 id，`checkRayHit` 演示距离步进，`getNormalOfSurface` 用中心差分求法线，`colorTheWorld` 再按 id 分派球体 Lambert 与盒子 normal debug。
+
+质量边界：功能基础且代码长，无阴影、AO、反射和组合优化；作为 AI context 时应抽核心函数，避免被叙事注释淹没。手册中应拆成“球、盒、id、normal、光照”五个练习。

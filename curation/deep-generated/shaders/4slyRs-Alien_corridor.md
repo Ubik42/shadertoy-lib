@@ -48,3 +48,11 @@ Buffer A 负责真正的 raymarch。`distfunc` 先按 z 轴扭曲坐标，把平
 - 标签建议：多 pass、异星走廊、有机 SDF、噪声 bump、rim light、bloom blur chain、vignette。
 - 教学中应把 Buffer A 的几何/材质和 B/C/D/Image 的后期流程分开。
 - 可与 Biomine、Cloudy Shapes、后处理 bloom 章节互相索引。
+
+## 质量审计记录
+
+审计结论：这篇应归入 organic corridor SDF / texture-driven bump material / multi-pass bloom blur chain。它的主价值是把简单走廊几何、重复柱体和递增 blur 后期组合成强色彩异星空间。
+
+教学手册中建议按 pass 组织：Buffer A 的 `distfunc` 先按 z 扭曲/旋转空间，走廊由 `planesDistance - abs(pos.y)` 加 heightmap 形成上下边界，柱体由重复空间中的缩放球体生成，再用 `smin(corridor, columns, 0.25)` 平滑融合；材质读取噪声纹理做 `heightmap` 和 `bumpmap`，用 mask `m` 在蓝绿地面与红色柱体间混合，并叠加 rim、近相机光、specular、雾和高度雾。Buffer B/C/D 是半径递增的 blur，Image pass 把原图与模糊图按 vignette 混合，并用 `texBlurred*texBlurred` 增强 bloom。
+
+质量边界：源码未见明确许可证，且表面质感强依赖噪声纹理。它不是复杂场景布局或真实洞穴生成，而是“主 SDF + 纹理 bump + bloom 后期”的多 pass 模板；学习书中应把它和 Biomine 的无贴图函数材质区分。

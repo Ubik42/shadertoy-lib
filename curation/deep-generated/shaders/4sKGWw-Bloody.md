@@ -101,3 +101,11 @@ Image pass 把 Buffer A 的红色通道当高度：`h(p)=hscale*texture(iChannel
 - Generated card: `curation/generated/shaders/4sKGWw-Bloody.md`
 - Local folder: `assets/love-top-1000/000146-4sKGWw-Bloody`
 - Thumbnail: `assets/love-top-1000/000146-4sKGWw-Bloody/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是视频输入驱动 2D 波动方程，再提升为高度场液面 raymarch 的模拟案例，源码没有明确统一许可证且依赖 webm/video 输入。它应放在“媒体输入 -> 力场 -> 反馈模拟 -> 3D 表面渲染”的工程路径里。
+
+教学拆解应按 pass 讲：Buffer B 采样视频亮度生成外部力 `d_vid` 并做一次四邻域波传播；Buffer A 读取该力场再推进主高度状态；Image pass 把 Buffer A 的高度转为 `DE(p)=p.y-h(p)`，用少量步进和 secant correction 求液面交点，再由高度差分法线、红色 diffuse/subsurface 和高指数 specular 做厚重血液观感。
+
+质量边界：这是高度场液面，不是 3D 血液体积；视频缺失会丢失人物轮廓驱动，固定镜头和少步数依赖当前构图。手册中应提供无视频替代版思路，用噪声、鼠标或音频能量替换 `d_vid`。

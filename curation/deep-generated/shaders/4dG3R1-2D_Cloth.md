@@ -46,3 +46,11 @@ deep_status: reviewed_visual_and_code_mit
 Image pass 用 `sdSegment()` 渲染弹簧线，用圆形距离场渲染节点，并根据 id hash 给节点着色。这个渲染方式对教学很友好：它没有用纹理布料遮住模拟结构，而是把物理网络暴露出来。学习者可以直接看到重力、固定点、结构边和对角边如何共同决定形状。
 
 手册中可把它作为 `physics engine` 的前置：先理解“一个粒子一个像素、当前位置/上一帧位置、约束投影”的最小模型，再看刚体方块如何把状态扩展为位置、四元数、速度、角速度、碰撞点和约束力。二者都是在 fragment buffer 中做物理，只是状态维度和约束复杂度不同。
+
+## 质量审计记录
+
+审计结论：这篇应归入 minimal MIT Verlet cloth / one-particle-per-buffer-pixel / structural-and-shear constraint teaching demo。它是理解 Shadertoy buffer 物理状态的最小教材，比复杂刚体引擎更适合作为入门。
+
+教学手册中建议直接对照 Buffer A 和 Image：Buffer A 只使用左上 10x10 像素，每个像素 `xy` 存当前位置、`zw` 存上一帧位置；`move` 用 `iTimeDelta*iTimeDelta*vec2(0,-g)` 加重力，做屏幕边界 clamp，再由 `solveContrainsts` 对上下左右 rest length `0.1` 与四条对角 rest length `0.14142` 调用 `react` 做距离投影；`id.y > 8` 的顶行固定，最后 `np = 2*p.xy - p.zw` 产生 Verlet 惯性。Image pass 读取这 10x10 个粒子，用 `sdSegment` 画结构线/对角线，再画彩色节点圆。
+
+质量边界：源码明确 MIT License，复用时需要保留版权和许可声明。规模只有 10x10 且每帧约束迭代很少；学习书中应把它作为约束投影/Verlet 入门，而不是高分辨率布料方案。

@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：procedural flare、ridged noise、domain warp、screen-space energy、macro presets、NC-SA。
 - 手册中应分开讲“噪声坐标生成”和“曝光/反相/spot 后处理”。
 - 可与 bloom/镜头 flare 后处理对比，说明本条是从零生成图案。
+
+## 质量审计记录
+
+审计结论：这篇应归入 CC BY-NC-SA procedural energy flare / ridged-noise ray pattern / macro-preset visual effect。它是从零生成的 2D 能量图案，不是真实镜头 flare 或 HDR bloom。
+
+教学手册中建议拆成两层：`TYPE` 宏是一组风格预设，控制 brightness、ray_brightness、gamma、spot_brightness、ray_density、curvature、RGB 权重和 noise 类型；默认 TYPE 4 开启 `YO_DAWG`，先用 fBm 互相扰动 x/y，再把 `r`、方向投影和 ray_density 组合成最终噪声坐标。后处理用 `smoothstep` 抽射线，`sqrt` 抬暗部，反相、center spot、clamp 和 `pow` 做出发亮观感。
+
+质量边界：源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，默认依赖噪声纹理，`PROCEDURAL_NOISE` 只是备用路径。它没有遮挡、光阑形状、ghost、lens dirt 或物理镜头模型，适合作为能量场/背景素材。

@@ -95,3 +95,11 @@ float sn = n - log2(log2(dot(z,z))) + 4.0;
 重点在 smooth iteration count。普通迭代次数 `n` 是整数，会产生明显色带；`sn = n - log2(log2(dot(z,z))) + 4.0` 用逃逸时的半径修正整数层级，让颜色在相邻逃逸层之间连续。`al` 随时间在 `n` 与 `sn` 之间切换，让作品本身成为“色带 vs 平滑”的对照实验。cosine palette 和 2x2 AA 则负责把连续标量变成可读图像。
 
 教学手册里应把它放在二维分形第一课或第二课：先看离散 escape time，再看平滑逃逸值。它不是 Mandelbulb、distance estimator 或 orbit trap，不该和 3D 分形 raymarch 混为一类。源码有教育用途限制，只能作为机制分析和链接参考；若要做可复用 Mandelbrot 教程，应重写自有实现。
+
+## 质量审计记录
+
+审计结论：这是二维 Mandelbrot 平滑迭代计数的基础教学样本，源码有作者教育用途限制。它应放在 fractal iteration / escape-time 着色入门节点，而不是 3D fractal、distance estimator 或 orbit-trap 分支。
+
+教学拆解应按数学流程讲：屏幕坐标映射到复平面 `c`，cardioid 和 period-2 bulb 测试提前排除集合内部点，标准 `z = z*z + c` 判断逃逸；普通 `n` 给出整数层级，`sn = n - log2(log2(dot(z,z))) + 4.0` 用逃逸半径修正出连续迭代值；`al` 让画面在普通计数和平滑计数之间切换，cosine palette 和 2x2 AA 则负责把连续标量变成稳定颜色。
+
+质量边界：它解释的是平滑 escape-time 着色，不解释 Mandelbrot 全部高级技法。手册中应明确：平滑计数改善颜色 banding，不改变分形集合边界；可复用教程需要重写自有实现。

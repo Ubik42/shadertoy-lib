@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：Bezier SDF、closest point、cubic equation、signed distance、degenerate case、iso-line debug。
 - 手册中建议配公式说明“距离平方求导 -> 三次方程 -> 候选 t -> 最近点”。
 - 前端可标注“算法教学型 shader”，避免被误归到普通抽象图案。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 授权的二次 Bezier signed distance 教学例，源码注释、可视化和算法结构都很适合直接进入教学手册。它应放在解析几何 SDF 章节，而不是风格图案章节。
+
+教学拆解应把 `sdBezier` 的最近点求解写成公式链路：距离平方对参数求导得到三次方程，`solveCubic` 求候选根，`clamp` 到 `[0,1]` 后评估三组候选点并取最小距离。符号部分要单独讲 `signBezier`，因为“最近距离”和“有符号侧向”是两个问题。
+
+质量边界：该实现只覆盖二次 Bezier；近共线退化通过微小扰动 B 规避，足够实时教学，但不能替代字体/矢量轮廓系统里的完整数值鲁棒性方案。前端可把控制点互动作为学习入口保留。

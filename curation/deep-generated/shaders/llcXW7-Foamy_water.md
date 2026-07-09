@@ -66,3 +66,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/llcXW7-Foamy_water.md`
 - Local folder: `assets/love-top-1000/000141-llcXW7-Foamy_water`
 - Thumbnail: `assets/love-top-1000/000141-llcXW7-Foamy_water/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是低成本 2D 泡沫/有机高亮纹理案例，源码没有明确统一许可证。它应放在 natural.water-ocean 里的“水面表层 foam mask”分支，而不是几何海洋、体积水或真实流体。
+
+教学拆解应围绕 `waterHighlight`：多轮三角函数坐标反馈不断扰动采样点，再累加反比亮度形成卷曲细丝；`MAX_ITER` 控制泡沫密度和性能。`mainImage` 用周期化坐标生成重复水纹，再用 `dist_center`、`foaminess` 和 `clearness` 做中心清澈、边缘泡沫增强的混合控制。这个案例很适合作为“先做一层泡沫颜色，再接入真实边界数据”的练习。
+
+质量边界：默认泡沫由屏幕径向距离驱动，没有流速、法线、反射或折射。手册中应明确它是水面材质层组件，重写时最好把 `foaminess` 接到岸线 SDF、深度差、flow map 或碰撞区域。

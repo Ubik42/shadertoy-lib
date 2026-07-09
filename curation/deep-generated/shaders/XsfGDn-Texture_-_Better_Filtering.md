@@ -52,3 +52,11 @@ Texture - Better Filtering 是非常适合作为“纹理采样基础”章节�
 - 教学书中放在 texture sampling 章节，和 nearest、bilinear、bicubic、mipmap 对照。
 - 可补“texel fractional coordinate remapping”的一维曲线图。
 - 前端标签建议补 texture-filtering、single-fetch-smoothing、mit-reference。
+
+## 质量审计记录
+
+审计结论：这篇应作为 texture sampling 基础参考。它解决的是放大低分辨率纹理时 bilinear 权重太线性导致的块状过渡，不是 mipmap、anisotropic filtering 或完整 bicubic 重建。
+
+教学重点是 `textureNice` 的坐标变换：先把 uv 转成 texel 空间，分离整数 texel 和 `fract` 小数位置，再用 `f*f*(3-2*f)` 把小数位置改成端点导数为 0 的平滑权重，最后仍交给硬件做一次 bilinear fetch。这个技巧适合放在“采样坐标也能被设计”的章节。
+
+质量边界：源码 MIT，可作为工程工具函数；它主要用于 magnification，会让高频纹理更软，也不能替代 minification 的 mipmap/各向异性处理。前端应标为 texture-filtering/tutorial/reference。

@@ -7,7 +7,7 @@ author: Shakemayster
 source_url: https://www.shadertoy.com/view/ldlcRf
 local_folder: assets/love-top-1000/000773-ldlcRf-Tribute_-_Journey_
 render_sample: artifacts/render-samples/ldlcRf-Tribute_-_Journey_.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_tribute_large_scene_musicstream_not_sampled_quality
 ```
 
 ## 视觉判断
@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：没有模型资源；两张 texture 是噪声/材质辅助。`shader.json` 声明外部 musicstream ch2，但源码没有采样 `iChannel2`；音乐是观看语境，不参与主体几何、构图或着色。
 - 当前预览问题：静帧可信，但外部音乐缺口和游戏致敬元素要求保守标注，不能作为可直接复用风格资产。
 - 后续排查动作：导出角色/沙丘/云/风筝分层截图；知识库拆“large single-pass scene material IDs”“stylized desert rim lighting”“tribute/reference-only tagging”三个条目。
+
+## 质量审计记录
+
+这篇应归入“大型单 pass 场景组织/风格化叙事场景”，不要只放到沙漠地形或角色 SDF。预览图的核心是完整镜头：旅人、沙丘、风筝、远山、太阳星芒、云层和金色逆光共同构成 Journey 风格画面。
+
+源码的学习价值在对象组织和材质 ID：`sdCharacter`、`sdMainCloak`、`sdScarf`、`sdTerrain`、`sdClouds`、`sdFlyingHelpers` 等模块先各自产生距离，再由 `map` 返回距离和材质编号；`render` 根据 `MAT_TERRAIN`、`MAT_CHARACTER_MAIN_CLOAK`、`MAT_FRONT_CLOUDS` 等分支做着色。它不是几何技巧单点突破，而是展示复杂 shader 如何把角色、环境、天空和风格化光照组织到同一个 Image pass。
+
+资源边界要保守标注：没有模型资源，纹理主要是噪声/材质辅助；`musicstream` 在元数据中存在，但源码不采样 `iChannel2`。同时它明确是对 Journey 的致敬，前端和手册中应把它作为“参考/致敬/学习解析”而不是可直接复用的原创风格资产。

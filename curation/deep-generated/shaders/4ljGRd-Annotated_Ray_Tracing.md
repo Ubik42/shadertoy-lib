@@ -76,3 +76,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/4ljGRd-Annotated_Ray_Tracing.md`
 - Local folder: `assets/love-top-1000/000147-4ljGRd-Annotated_Ray_Tracing`
 - Thumbnail: `assets/love-top-1000/000147-4ljGRd-Annotated_Ray_Tracing/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是带高密度注释的确定性 ray tracing 入门案例，源码没有明确统一许可证。它应作为 ray tracing 学习阶梯的起点，用来讲解析求交、shadow ray 和固定镜面 bounce，而不是 path tracing。
+
+教学拆解应按控制流走：`Ray/Material/Intersect/Sphere/Plane` 建立概念结构，`trace` 在 sphere/plane 中找最近命中，`radiance` 对命中点发 shadow ray 判断硬阴影，再用 diffuse/specular 和 `reflect` 生成下一条镜面反射 ray。每次 ray origin 的 epsilon 偏移也应作为 self-intersection 基础知识讲。
+
+质量边界：没有随机积分、GI、BRDF 采样或复杂几何；反射和阴影服务教学清晰度。手册中应把它与 Monte Carlo、小型 path tracer、Disney BSDF 样本串成递进路线。

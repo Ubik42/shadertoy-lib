@@ -107,3 +107,11 @@ Image pass 注释说明画面来自手工 InkScape 矢量化，数据为 845 个
 - Generated card: `curation/generated/shaders/t3cfWf-Music_-_Always_With_Me.md`
 - Local folder: `assets/love-top-1000/000137-t3cfWf-Music_-_Always_With_Me`
 - Thumbnail: `assets/love-top-1000/000137-t3cfWf-Music_-_Always_With_Me/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 shader 内编码矢量插画和程序钢琴合成的高价值机制案例，但图像与旋律都有明确 fan-art/电影歌曲语境，应标记 rights-sensitive。它应放在 systems.audio-interaction / encoded audiovisual artwork，同时与 2D Bezier path rendering 交叉引用。
+
+教学拆解应拆成两节：Image pass 中，整数数组保存 SVG-like path，`getNode` 解码坐标，`bezier/line` 细分三次 Bezier 并更新距离与 winding number，bounding box 剔除和 `smoothstep` 完成抗锯齿填色；Sound pass 中，`kMusic` 编码乐谱，`play` 解码 delta/sustain/MIDI note，`piano` 用多谐波、非谐性、detune 和 hammer transient 合成钢琴近似。它展示了“图像和声音都可以纯 GLSL 内嵌生成”。
+
+质量边界：具体图像、旋律和乐谱不应作为可复用素材；音色也不是高保真钢琴物理。手册中应只抽象 path 编码、winding fill、乐谱解码和程序钢琴模型，完整条目作为机制终案例。

@@ -48,3 +48,11 @@ triangle noise 是它的纹理亮点。`tri(fract())` 风格的折线噪声比�
 - 标签建议：CC BY-NC-SA、极坐标、同心环、角度窗口、triangle noise、HUD 动效、正弦调色板。
 - 教学中应把“半径量化”和“角度裁切”拆开讲。
 - 可与 kaleidoscope、radial waveform、loading spinner、polar tunnel 放在同一图案章节。
+
+## 质量审计记录
+
+审计结论：这篇应归入 polar-ring HUD animation / radius quantization and angular clipping / CC BY-NC-SA triangle-noise demo。它不是场景或材质，而是极坐标图案动效的精炼教材。
+
+教学手册中建议分三步讲：`lp=length(p)` 后用 `id=floor(lp*NUM+.5)/NUM` 把半径量化成 20 个环；`ROT_OFST` 让每个环按 `id*11` 旋转，`MIRROR` 把上半空间镜像成对称表盘；`plr=vec2(lp, atan(p.y,p.x))` 后用 `sin(plr.x*pi*NUM)` 画环，用 `enp = angle + sin(time+id*5.5)*1.52 - 1.5` 切出随时间开合的短弧。`triangleNoise(p/(w*w))` 再给亮度加廉价纹理，`sin(PALETTE+id*5+time)` 生成半径相位色。
+
+质量边界：源码明确 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。学习书可借它讲极坐标、半径量化、角度窗口和 triangle noise，但不应当成无限制商用 HUD 模板。

@@ -52,3 +52,11 @@ Spiraled Layers 是“参数螺旋截面 + 坐标限制重复 + SDF 厚度扩展
 - 教学书中补一个 spiral SDF 参数表：size、scale、m、expand、ltime、lane width。
 - 和 polar modeling、repetition/id、artifact removal 三个知识点交叉引用。
 - 前端标签建议补 spiral-sdf、repetition-with-id、abstract-layered-geometry。
+
+## 质量审计记录
+
+审计结论：这篇应归入参数化 SDF 建模 / 螺旋层片重复结构。截图里的卷纸状阵列不是 mesh 实例，而是 `spiral` 二维截面经重复限制、厚度扩展和 raymarch 得到的抽象几何场。
+
+教学重点是 `spiral` 与重复函数的组合：局部坐标先旋转和平移，再转成 `(theta, radius)`，通过 `p.y += theta*scale*0.5` 把直线层片卷成阿基米德式螺旋；`lim/idlim/lim2/idlim2` 负责把 lane、stack 和时间相位限制到局部，同时保留 id 参与错相；`ext` 给截面加 3D 厚度，`diplane` 与全局 `rdg` 用于重复边界 artifact removal。这个样本很适合讲“重复 SDF 不是只有 mod，还要处理边界和单元身份”。
+
+质量边界：源码没有清晰许可证字段，公开复用前要确认授权；形体高度依赖 raymarch，不是可直接导出的网格。教学书中应给出 spiral 参数表，把 size、scale、expand、ltime、lane width、stack 的作用拆开。

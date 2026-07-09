@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：horizon clouds、volume raymarch、atmosphere sphere、coverage、Beer-Lambert、fake light。
 - 手册中建议把 `sphere entry -> density -> T_i -> color/alpha` 画成体积云流程。
 - 可与基础 `Volume raycasting` 对比：本条多了云层边界和天空/地面混合。
+
+## 质量审计记录
+
+审计结论：这是一个地平线体积云教程案例，源码没有明确统一许可证。它的核心是大气球入口、coverage 噪声密度、Beer-Lambert 透射和天空/地面合成。
+
+教学拆解应按 `sphere entry -> fixed step -> density -> T_i -> color/alpha` 组织：`intersect_sphere` 给云层起点，`density` 用噪声和 `COVERAGE` 截断低密度，主 march 用 `exp(-ABSORPTION*dens*step)` 更新透射率。当前启用 `FAKE_LIGHT`，按层内高度增强亮度，二级 light march 被关闭。
+
+质量边界：25 主步和 fake light 是低成本教学设置，不是物理云散射。手册中应与基础 Volume raycasting 对比，说明它额外加入了云层边界和场景合成。

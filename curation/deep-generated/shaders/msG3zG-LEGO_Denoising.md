@@ -100,3 +100,11 @@ Glossy reflection 的模糊范围与反射锥和 hit distance 有关；软阴影
 - 资源判断：没有 mesh 模型；cubemap 是 SDF volume / TAA 存储和 previz 输入，主体几何由程序 primitive 与 brick 数组生成。
 - 当前预览问题：cubemap 六面资源有部分 404，且自动截图未完整跑 BuildFrames 和历史反馈，黑屏不代表源码无效。
 - 教学定位：放入“路径追踪降噪 / SDF 加速结构 / TAA 与 SVGF / shader 渲染管线工程”章节。
+
+## 质量审计记录
+
+审计结论：这篇应归入 multi-pass SDF-volume rendering pipeline / LEGO procedural geometry / TAA-SVGF-wavelet denoising capstone。它是管线工程教材，不是普通静态 SDF 小场景。
+
+教学手册中建议按数据流讲：Common 定义 LEGO primitive、brick 数组、颜色表和采样工具；Cube A 在 `BuildFrames=7` 内分批把 brick 注入 cubemap SDF volume，并把后续 TAA 历史也存进 cubemap；Buffer A 维护相机/太阳状态，做 primary ray、G-buffer、间接 diffuse 单样本和历史重投影；Buffer B/C/D 分别对反射、软阴影和 indirect diffuse 做 SVGF/moments/wavelet 过滤；Image pass 只读取 TAA 后颜色并做 ACES/gamma。最重要的学习点是：G-buffer 属性、历史重投影和几何感知滤波如何合作保边降噪。
+
+质量边界：源码未见明确许可证。metadata 中 cubemap 既是预览输入也是 SDF volume/TAA 存储通道，keyboard 参与相机和太阳交互；主体不是 mesh 模型，而是程序 primitive 和 brick list。蓝色面板在源码注释中明确没有完整透明实现，本地截图必须跑完 cubemap 构建和多帧历史才有代表性。

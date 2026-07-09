@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code_restricted
 - 标签建议：受限源码、建筑 SDF、重复柱阵、材质 id、biplanar bump、多点光、室内软阴影。
 - 授权处理：只保留文字学习与来源链接，不纳入训练或可复用模板。
 - 教学中可把 `map` 的返回通道画成流程图：距离命中、材质选择、displacement/粗糙度进入 shading。
+
+## 质量审计记录
+
+审计结论：这篇应归入 restricted architectural SDF scene / material-id raymarch / multi-point-light interior。它不是单柱体 primitive 展示，而是建筑模块、材质通道、石材 bump、AO 和移动点光的完整室内场景。
+
+教学手册中建议围绕 `map -> raycast -> render` 的数据流讲：`column` 用 box、smooth min/max、坐标折叠和周期 displacement 生成柱身/柱脚/柱顶；`map` 以 `SC` 缩放世界，重复地砖、拱顶、柱阵和 dirt，并返回 `vec3(distance, sid, dsp)`；`calcColor` 根据 `sid` 选材质，`roundcube` 做 biplanar 纹理/bump。9 个 `getLightPos` 点光会主动避开柱心，再进入衰减、softshadow、高光和雾化贡献。
+
+质量边界：源码明确限制托管、展示、分发、商业/非商业项目、NFT 和 AI 训练。知识库只能保存链接、截图和文字分析；教学书可学习建筑 SDF 分层与光照组织，但不要复制代码或作为训练样本。

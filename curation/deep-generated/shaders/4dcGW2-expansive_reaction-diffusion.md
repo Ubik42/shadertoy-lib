@@ -91,3 +91,13 @@ Image pass 把红通道状态变成有体积感的表面。它同时读取模糊
 - 资源判断：无模型和音频；外部噪声纹理用于初始化和随机扰动。
 - 当前预览问题：需要 feedback settle、多 pass blur 顺序和鼠标历史；单帧会误判。
 - 教学定位：放入“反应扩散 / 可分离扩散 / 形态扩张 / simulation 材质化”章节。
+
+## 质量审计记录
+
+本条应归入“模拟场可视化 / 反应扩散”，而不是液体或普通噪声纹理。最终图像有湿润膜和细胞泡沫质感，但那是 Image pass 的梯度位移和假光照造成的材质化结果；核心知识是 feedback 状态如何被 blur、梯度和反应项推进。
+
+教学书中建议把它作为反应扩散高级样本：先讲 Buffer A 的红通道状态和 `new_red` 更新，再讲 Buffer B/C 的 9-tap separable Gaussian blur，最后讲 Image pass 如何把模拟场变成浮雕表面。读者只看最终蓝紫画面会误以为是材质 shader，必须配中间 buffer 图讲。
+
+它和普通 Gray-Scott 的区别要写清楚：这里不是完整双化学物质方程，而是 `blurred - original` 的低成本差分反应，加上噪声衰减和梯度采样偏移。`uv_red = uv + gradient * pixelSize * 8` 才是它“expansive”的关键。
+
+当前本地 sample 是短 settle 蓝场，不能作为最终视觉代表。前端预览应为这类 feedback simulation 支持更长 warm-up，并允许查看 Buffer A/B/C。

@@ -47,3 +47,13 @@ deep_status: reviewed_code_local_preview_issue
 - 源码确认：`Tardigrade()` 用 `sdEllipsoid`、`sdSphere`、`smin/smax`、`Leg()`、`Claws()`、`Teeth()` 拼出水熊虫；`RayMarch()` 最多 128 步；`NorCurv()` 同时求法线和曲率；`TriplanarTexture()` 叠纹理褶皱；Image 用 `SinusNoise()` 扭曲最终 buffer。
 - 特殊风险：Common 的 `BlurPass()` 内层循环条件写成 `for(float j = -2.0; i <= 2.0; i++)`，这很可能导致本地或不同 GLSL 编译器行为异常；黑屏排查应先隔离 Buffer A，再修正/验证 blur。
 - 后续动作：先单独渲染 Buffer A 确认水熊虫主体，再逐级开启 B/C/D；若 Buffer A 正常而 Image 黑屏，问题集中在 blur chain。
+
+## 质量审计记录
+
+审计结论：这条应归入“生物 SDF 建模 + 多 pass 柔焦后期”，同时在前端标成预览风险条目。它的主体建模很有价值，但历史本地截图黑屏，原因更可能来自 blur chain / pass 编译兼容，而不是 Buffer A 主体完全无效。
+
+教学拆解应以 Buffer A 为主。`Tardigrade` 用 `sdEllipsoid`、`sdSphere`、`smin/smax` 拼身体、头、嘴、牙齿、四组腿和重复爪子；`symPos = vec3(-abs(pos.x), ...)` 复用左右肢体；`TransformPosition` 给整体蠕动；`ZCylindricalDisplace`、textureLod、triplanar texture 和曲率项共同制造微距软体褶皱。这个部分适合写成“从椭球搭软体生物”的步骤化案例。
+
+后期链路需要明确画出来：Common 定义 `BlurPass`，Buffer B/C/D 逐级以 1.5、3.0、6.0 采样距离模糊，Image 再用 `SinusNoise` 扭曲和色调增强。这个结构说明多 pass 并不只是性能拆分，也能作为图像风格管线。
+
+质量边界：Common 中 `BlurPass` 内层循环源码为 `for(float j = -2.0; i <= 2.0; i++)`，条件和增量都错误地使用了 `i`，这是明确的兼容风险。前端预览/渲染器应先支持单独打开 Buffer A，再逐级排查 B/C/D。源码没有明确许可证声明，并依赖两张纹理，知识库以分析和链接引用为主。

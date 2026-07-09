@@ -50,3 +50,13 @@ Common tab 的字体不是装饰。鼠标按下时用 `digit(iChannel0, uv-m, n,
 - 标签建议：极坐标、幂变换、ceil segmentation、数学漩涡、参数显示、字体 atlas。
 - 手册中应把短公式展开成 `t -> n/e/z -> polar -> ceil contour -> color` 流程。
 - 可与粒子 vortex 区分：本条没有粒子状态，全部是解析 2D 函数图案。
+
+## 质量审计记录
+
+审计结论：这条应归入“极坐标幂变换数学图案”，而不是粒子漩涡或流体。所有珠串、折叠和 vortex 都来自解析函数，没有粒子状态、历史 buffer 或物理模拟。
+
+教学拆解建议把参数链画清楚：鼠标或极慢时间得到 `t`，`n = sin(t)` 或 `1/sin(t)` 控制指数，`z = clamp(pow(500., n), 1e-16, 1e18)` 控制 zoom，屏幕坐标乘 z 后转极坐标，再用 `exp(log(length(u))/e)` 做半径幂变换。`ceil(r-i)` 是把连续螺旋切成珠串/分段轮廓的关键。
+
+Common 的字体工具要作为“数学 shader 调参 UI”记录。鼠标按下时 `digit(iChannel0, uv-m, n, .2, 4., 4.)` 会显示当前指数，依赖字体 atlas 纹理；核心漩涡不依赖该显示，但没有字体资源时交互数值会缺失。源码里也有 Windows 数字取整相关注释，说明数学可视化常会碰到平台浮点细节。
+
+质量边界：描述写明 segmentation 代码来自另一个 shader，Common 字体也引用外部字体代码；没有明确统一许可证。知识库应保留来源链，前端应把它标为 Common + Image + texture 的案例，而不是单纯无资源 Image pass。

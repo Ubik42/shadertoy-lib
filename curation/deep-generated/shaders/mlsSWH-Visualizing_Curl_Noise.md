@@ -100,3 +100,11 @@ Image pass 把 Buffer A 当高度图再次解释。`getHeight` 从颜色取亮�
 - Generated card: `curation/generated/shaders/mlsSWH-Visualizing_Curl_Noise.md`
 - Local folder: `assets/love-top-1000/000133-mlsSWH-Visualizing_Curl_Noise`
 - Thumbnail: `assets/love-top-1000/000133-mlsSWH-Visualizing_Curl_Noise/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 curl noise 反馈可视化案例，应放在 foundation.hash-random-noise / curl-noise feedback 节点，并和真实流体 solver 明确区分。源码没有明确统一许可证。
+
+教学拆解应从标量场开始：`flow/fBm` 生成二维标量噪声切片，中心差分得到 `dx/dy`，旋转成 `vec2(dy,-dx)` 后作为无散度感的涡旋方向；Buffer A 用这个 curl 方向推动上一帧纹理坐标，形成长丝带历史轨迹；Image 再把反馈颜色当高度图，计算法线、曲率、红蓝高光和浮雕感。这个链路清楚展示了“noise -> curl vector -> feedback integration -> bump shading”。
+
+质量边界：它不保存速度/压力，也没有 Navier-Stokes 约束；视觉像流体，但本质是 domain-warp 历史纹理。手册中应和 `Noise Flow Lines` 对照：一个积分历史纹理，一个局部重建短流线。

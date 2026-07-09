@@ -52,3 +52,10 @@ doski canady 是“物理启发式大气散射加水平面反射”的样本。�
 - 教学书中和 Seascape、云层、大气天空条目对照，区分海面几何和天空散射主导的水面错觉。
 - 可补 Rayleigh/Mie/云密度三者在 `densities` 中的分工说明。
 - 前端标签建议补 atmospheric-scattering、mie-cloud-layer、water-reflected-sky、cc-by。
+## 质量审计记录
+
+审计结论：这篇应归入 atmospheric scattering / Mie cloud layer / reflected sky。它的海面感主要来自天空散射结果的水平面反射，核心技术不是水面几何，而是球形大气中的 Rayleigh/Mie 积分和云层密度。
+
+教学手册中建议和普通云图分开讲：`densities` 用高度 `h` 同时计算 Rayleigh 和 Mie，并在 5km 到 10km 范围把 `cloud(pos...)` 加入 Mie；`scatter` 沿视线 128 步，每个采样点再向太阳方向 8 步估计透射，所以低太阳、厚云、长路径时会自然偏金色。视线向下时只做 `D.y` 翻转和微弱噪声扰动，得到镜像水面错觉。
+
+质量边界：源码明确 License: CC BY 4.0。前端和教学书中应把它标为“天空/云主导的反射场景”，不要和真实波浪或海面 BRDF 案例混成同一类。

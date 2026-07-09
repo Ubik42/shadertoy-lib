@@ -50,3 +50,13 @@ deep_status: reviewed_visual_and_code
 - 标签建议：解析球体、gas giant、球面 UV、flow field distortion、星空背景、lens flare。
 - 手册中应对比 sphere analytic hit 与 SDF raymarch 的取舍。
 - 可与体积云行星区分：本条主线是表面纹理扭曲和经验边缘光。
+
+## 质量审计记录
+
+审计结论：这条应归入“解析球体 + 程序化大气纹理”，不是体积行星或 raymarch 场景。它用 ray-sphere 解析求交得到稳定球面，再用 2D flow field 扭曲贴图制造气态巨行星条带。
+
+教学拆解建议先讲几何取舍。`doCastSphere` 直接解单位球交点，命中后 `atan(pos.x,pos.z)` 和 `asin(pos.y)` 生成球面 UV。对规则行星，解析求交比 SDF marching 更少步、更稳边缘，也方便做正常化法线 `normalize(pos)`。
+
+材质层应写成“纹理被流场带动”。`field(p)` 用 3D noise 的有限差分得到二维向量，`distort` 迭代 5 次沿该向量移动坐标，再采样 `iChannel0` 的色带并乘以 fBm，形成横向云带和涡旋。背景星点、主星和 lens flare 都是屏幕/方向空间装饰，提供太空镜头感。
+
+质量边界：源码引用多个参考 shader，但没有明确统一许可证；行星色彩依赖一张输入纹理。它适合学习解析球体、球面 UV、flow distortion 和镜头装饰组合，不应当成物理大气散射或可自由复用素材。

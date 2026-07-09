@@ -52,3 +52,11 @@ attic 是“解析 raycast 房间 + 局部 SDF 触手 + 体积光散射”的经
 - 教学书中和 Storm 的密度积分对照：attic 是有界体积光，Storm 是云密度场。
 - 可补“camera ray steps + shadow ray per step”的体积光流程图。
 - 前端标签建议补 hybrid-raycast-sdf、volumetric-inscatter、cc-by-sa-reference。
+
+## 质量审计记录
+
+审计结论：这篇应归入 hybrid raycast + local SDF + volumetric inscatter。它的视觉主体是天窗体积光与室内遮挡剪影，触手只是一个局部 SDF 子物体，不应把整篇误归成“触手 raymarcher”。
+
+教学手册中建议拆成两条管线：`intersect` 用解析 box/sphere/roof/ship 处理房间和物件，`tentacle` 先做包围盒相交后只在局部区域 24 步追踪 `sdTentacle`；`inscatter` 在有界光体积内沿相机射线步进，每步调用 `intersect(pos, lightDir)` 发 shadow ray，再乘 `transmittance` 和 `particles` 累积尘埃光柱。这样能清楚说明可信体积光的成本来自“每个体积步再求遮挡”。
+
+质量边界：源码为 CC BY-SA 3.0，并声明包含 IQ、Simon Green 等片段，复用需要保留同协议与来源。画面为单镜头强调参，换相机或改变房间结构时硬编码会明显暴露。

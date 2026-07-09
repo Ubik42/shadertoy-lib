@@ -98,3 +98,10 @@ float fDistanceToCurve = abs(fSinY - fragCoord.y) / sqrt(1.0+fSinYdX*fSinYdX);
 默认 `SampleDigit()` 用矩形组合和 XOR 思路构造数字，例如先画大矩形再挖小矩形形成 0、6、8、9。备用 `BITMAP_VERSION` 则把 4x5 位图编码进 float，用位索引取像素。两种方法很适合并排教学：矩形版更矢量、更少锯齿控制，bitmap 版更像传统像素字体、逻辑直接。
 
 示例图表还演示了数值和函数可视化的配合。红色曲线用带导数的距离 `abs(fSinY-y)/sqrt(1+dydx^2)` 保持线宽稳定，鼠标点和对应曲线值用 `PrintValue` 标注。改写时可以把它接到 raymarch 步数、法线分量、FPS、噪声参数或调试开关上，作为本地 shader viewer 的轻量数值层。
+
+## 质量审计记录
+
+- 分类确认：保持在 `systems.shader-app-game-ui` 下合理，教学书里应细分为“无贴图数字 HUD / shader 调试可视化”。它不是水体、图案或字体 atlas 示例。
+- 技术可信度：现有分析正确纠正了旧分类，并解释了矩形 XOR 数字、位图备选、`PrintValue` 浮点拆位和导数线宽。需要强调数值打印存在浮点精度和舍入误差，适合作调试而非排版系统。
+- 学习价值：非常适合放在工具章节。读者学会它后，就能把时间、鼠标、步数、参数、噪声值、FPS 等直接画到 shader 里，降低调试门槛。
+- 对照关系：可和 SDF Texture Font、Easy Text、Sprite Sheet Text 对照。它的优势是零资源依赖和数值直出，限制是只支持数字、符号和粗糙图表标注。

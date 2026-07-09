@@ -95,3 +95,11 @@ Menger Sponge Variation 是一个木纹化的 Menger 分形走廊。它用四层
 - Generated card: `curation/generated/shaders/ldyGWm-Menger_Sponge_Variation.md`
 - Local folder: `assets/love-top-1000/000146-ldyGWm-Menger_Sponge_Variation`
 - Thumbnail: `assets/love-top-1000/000146-ldyGWm-Menger_Sponge_Variation/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 Menger 分形空间材质化与廉价反射的案例，源码没有明确统一许可证且依赖木纹纹理。它应放在“分形 SDF 如何变成可进入空间”的章节，而不是只按 Menger 公式归类。
+
+教学拆解应按三层练习：第一层只看 `map` 中几轮 void-cube 逻辑，理解大孔洞、二分变化和小孔洞各自承担的尺度职责；第二层加入 `tex3D` tri-planar 木纹、AO 和 soft shadow，让抽象分形有物质感；第三层加入 `refTrace` 的 16 步短反射和路径相机，形成木质隧道穿行。
+
+质量边界：纹理对木质观感影响大，远处孔洞容易 alias，反射只是低权重二次 raymarch。手册中应把它标为“分形结构材质化/视觉取舍”，不作为物理反射或真实建筑范例。

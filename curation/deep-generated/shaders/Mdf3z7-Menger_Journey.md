@@ -54,3 +54,11 @@ raymarch 用的不是严格 signed distance，而是距离估计，所以代码�
 - 可补 Menger/KIFS 迭代流程图：tile fold -> abs fold -> sort/swap -> scale/translate。
 - 适合录制短飞行视频，静态图不足以体现 journey。
 - 前端源码重点跳转 `DE()`、`rayMarch()`、相机 `camPos`。
+
+## 质量审计记录
+
+审计结论：这篇是 Menger/KIFS 分形空间折叠的核心案例。截图里的方孔建筑、柱廊、尖塔和深洞都来自 `DE()` 的无限平铺、abs fold、分量排序、缩放和平移，而不是一组可单独编辑的建筑模块。
+
+教学手册应把它作为“分形复杂度来自迭代坐标变换”的示范。`DE` 先用 `abs(1.0-mod(z,2.0))` 平铺 3D 空间，再迭代旋转、取绝对值、分量交换和 `Scale*z-Offset*(Scale-1)`；`rayMarch` 因为距离估计不严格，使用 `FudgeFactor`、jitter、最小距离和 backstep normal。这个流程能解释为什么分形 raymarch 既高效又容易产生 banding/过步。
+
+复用边界：材质几乎是白色，学习价值主要在空间结构和飞行路径。若要做可控建筑或关卡，需要把分形视觉转译成模块化资产；若保留分形，应把相机路径、迭代次数、FudgeFactor 和曝光作为主要调参入口。

@@ -52,3 +52,11 @@ Image pass 是音乐可视化式的 synthwave 画面。`sceneOne` 画地面网�
 - 在教学手册音频章拆出“波形 -> 乐器 -> pattern -> song structure”的层级图。
 - 前端索引应标出 `mainSound` 可能定义在 Common，而不是只看 sound pass 文件。
 - 后续和 `SHTOY128`、`Cross-Galactic Ocean` 对比三种音频写法：芯片模拟、氛围合成、完整编曲。
+
+## 质量审计记录
+
+审计结论：这是完整 GPU 音乐与音画同步工程，源码没有明确统一许可证。它应作为音频章节的核心案例，用来展示从波形、乐器、pattern 到 song structure 的分层组织。
+
+教学拆解应从 Common 的音频架构讲起：MIDI/节拍和相位积分是时间基础，kick/snare/hihat/bass/brass/FM lead/riser 是乐器层，intro/chorus/boot-up/fullSong 是编曲层。Image pass 则读取同一节拍结构，驱动网格、太阳、闪白、跑车和场景切换。
+
+质量边界：`mainSound` 定义在 Common 末尾，工具链如果只检查 sound pass 会漏判；视觉强依赖乐曲时间。手册和前端都应把它标记为“Common 内音频引擎 + Image 同步可视化”。

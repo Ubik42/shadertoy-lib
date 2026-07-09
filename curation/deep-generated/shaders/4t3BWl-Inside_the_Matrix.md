@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code
 - 画出 ray 穿过 xy cell、再检查 z cell 的遍历示意。
 - 对比 2D 数字雨、3D billboard 粒子雨和这篇的程序 strip 方法。
 - 记录 `ITERATIONS`、cell 尺寸和 alpha 提前退出对性能/密度的影响。
+
+## 质量审计记录
+
+审计结论：这是稀疏 3D 程序字符场案例，源码没有明确统一许可证。它应放在体积/粒子/程序字符的交叉章节，重点是空间遍历与透明累积，而不是单纯的 Matrix 主题。
+
+教学拆解应以 `rain(ro, rd, time)` 为主线：射线先在 xy 平面做 grid traversal，进入候选 cell 后再检查 z 层，局部映射到字符 strip，再由 `rune` 生成随机符号并按头尾亮度 alpha 合成。自动相机的街区路径只是让空间组织更明显。
+
+质量边界：字符是随机线段符号，不是可读文本；性能由遍历次数、cell 尺寸和透明提前退出共同决定。手册中应把它与 2D 数字雨和 billboard 粒子雨做方法对照。

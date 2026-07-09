@@ -97,3 +97,11 @@ Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。
 几何造型分成 `dist`、`dist2`、`dist3` 三类齿轮距离场。它们都使用极坐标重复来切出齿牙，再叠加内圈、轮辐、圆角和球面裁剪。`map()` 把这些齿轮与外球壳、背景平面合并，并维护 `objID`，后续 shading 按对象类别切金色、银色、暗金属和边缘压暗。这里的对象 ID 很重要：没有它，复杂 SDF 合并后只能得到一个表面，材质会失去结构层次。
 
 渲染层用 `trace()` 做 sphere tracing，`calcNormal(pos, edge, crv, t)` 同时估算法线和边缘量。`edge` 来自距离场二阶变化，最终用于压暗机械接缝；`softShadow()`、`calcAO()`、`envMap()` 和 fBm 旧化纹理负责让金属不显得像纯色塑料。学习时可以把它拆成三步练习：先做一个平面齿轮 SDF，再把齿轮贴到球面单元，最后加入 icosahedron polarity folding 和对象 ID 材质。直接照搬全量源码会被折叠数学和调参量淹没。
+
+## 质量审计记录
+
+审计结论：这是多面体折叠坐标系、球面 Goldberg 排布和极坐标齿轮 SDF 的大型程序几何案例，源码没有明确统一许可证。它应放在“复杂 SDF 如何先组织坐标系”的章节，而不是单纯齿轮视觉分类。
+
+教学拆解应以 `opIcosahedronWithPolarity` 为入口：icosahedron folding 将球面区域归一到少数局部单元，polarity 保持跨边界旋转/咬合方向；`R4` 等基变换复用对偶多面体坐标；`dist/dist2/dist3` 在局部坐标中用极坐标重复构造五边形、大六边形和小六边形齿轮。`map` 维护 `objID`，`calcNormal` 同时输出 edge/crv，为金属边线和接缝压暗服务。
+
+质量边界：编译和运行都重，齿轮咬合是视觉近似而非机械约束。手册中应拆成平面齿轮 SDF、球面单元定位、polarity folding、对象 id 材质四个练习。

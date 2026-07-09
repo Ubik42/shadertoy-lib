@@ -48,3 +48,11 @@ orbit trap 在这里也不是装饰。循环记录 `trap = min(trap, vec4(abs(z.
 - 标签建议：受限源码、四元数 Julia、距离估计、Green function 法线、orbit trap、解析梯度。
 - 授权处理：只保留来源链接和文字分析，不进入源码模板、训练集或可复用片段库。
 - 教学中可与 Mandelbulb、Menger sponge、折叠分形并列，突出“迭代公式不同，距离估计策略也不同”。
+
+## 质量审计记录
+
+审计结论：这篇应归入 restricted quaternion Julia distance estimation / analytic Green-gradient normal / orbit-trap fractal material。它不是普通抽象 SDF，而是四元数迭代逃逸集的距离估计教学样本。
+
+教学手册中建议把 `map` 和 `calcNormal` 拆成两个核心小节：`qsqr/qmul/qconj/qlength2` 给四元数运算，`map` 在 `z = z^2 + c` 迭代中传播 `mz2/md2`，用 `0.25*sqrt(mz2/md2)*log(mz2)` 得到可 sphere trace 的距离；`METHOD 3` 传播 Jacobian 的三行并投到 `z` 上，得到 Green function 的解析梯度法线。orbit trap `trap = min(trap, vec4(abs(z.xyz), dot(z,z)))` 则用于 AO 和材质变化。
+
+质量边界：源码明确限制托管、展示、分发、商业/非商业项目、NFT 和 AI 训练。知识库只能保留链接、截图和文字分析；学习书可讲距离估计与解析梯度思想，但不要复制源码进入模板库或训练材料。

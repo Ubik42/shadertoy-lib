@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：2D plasma、径向噪声、angle-radius 坐标、火球、octave value noise、低成本特效。
 - 教学中应把它和体积火焰、流体火焰、粒子火焰分开。
 - 可作为移动端/远景 sprite 火焰的基础例子。
+
+## 质量审计记录
+
+审计结论：这篇应归入 radial 2D plasma fireball / angle-radius value noise / low-cost fire sprite。它不是体积火焰，而是单 pass 平面径向噪声火球。
+
+教学手册中建议重点讲坐标设计：基础亮度 `3.0 - 3.0*length(2*p)` 给中心能量场，`coord = vec3(atan(p.x,p.y)/6.2832+.5, length(p)*.4, .5)` 把屏幕点变成角度+半径+常数的噪声坐标，让噪声沿圆周环绕。7 层 octave 通过 `power=2^i` 提升频率、降低振幅，并随 `iTime` 沿半径/第三维漂移。颜色把同一个标量写入 R、平方写 G、立方写 B，快速得到红橙白火焰调色。
+
+质量边界：源码未见明确许可证。教学书中应强调它是便宜的 2D plasma/sprite 技巧，不包含真实吸收散射、体积密度、流体速度场或可交互粒子。

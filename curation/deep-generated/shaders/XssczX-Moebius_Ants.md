@@ -95,3 +95,11 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 - Generated card: `curation/generated/shaders/XssczX-Moebius_Ants.md`
 - Local folder: `assets/love-top-1000/000143-XssczX-Moebius_Ants`
 - Thumbnail: `assets/love-top-1000/000143-XssczX-Moebius_Ants/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是复杂 SDF 昆虫模型与莫比乌斯带拓扑坐标排布的综合案例，源码没有明确统一许可证。它应放在程序角色/SDF 生物和非平凡曲面排布的交叉章节。
+
+教学拆解应分两条线：`deAnt/deAntLeg` 展示如何用 ellipsoid、capsule、box 和 smooth min/max 建蚂蚁，腿部用两段长度求交近似 IK；`de` 则把世界点转到莫比乌斯带局部坐标，`theta` 控制半扭转，带面格纹与蚂蚁位置都在这个坐标系中生成。`borderAcc` 与 `computeColor` 负责漫画描边和 toon/sketch 材质。
+
+质量边界：模型、动画、材质、描边在单 pass 中耦合，抗锯齿偏 sketch 风格；换生物需要重写大量局部结构。手册中应把它作为“对象建模”和“对象放到拓扑域上”两条路线同时索引。

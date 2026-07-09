@@ -52,3 +52,11 @@ Sound pass 是完整电子音乐结构。`PATLEN` 由 `iSampleRate*SPEED` 定义
 - 教学书中单列 demoscene intro 音画结构：视觉时间轴、logo、sequencer、合成器。
 - 可补 64 秒时间轴节点，解释为什么静帧不足以评价该 shader。
 - 前端标签建议补 demoscene-intro、procedural-soundtrack、bitmap-logo、timeline-visuals、cc-by-nc-sa。
+
+## 质量审计记录
+
+审计结论：这篇应归入 audiovisual demoscene intro / procedural soundtrack / bitmap logo timeline。它不是普通星空；暗色静帧只捕捉到 intro 时间轴中的一小段。
+
+教学手册中建议按 production 分层：Image 的 `drawLogo` 用常数位图绘制 `AND'14`，`drawEffect` 在两组平面上用量化 lanes、随机闪烁、FOV/tilt/bend 和 `mtime` 节点做 64 秒视觉段落；Sound 的 `drum_pat/snare_pat/bass_pat/lead_pat`、`SequencerState`、`Resonator`、`synthWave` 和 `DO_DELAY` 组成完整 chiptune/acid 结构。视觉闪光和粒子人口也跟 `mtime` 节点绑定，必须音画一起索引。
+
+质量边界：Image 与 Sound 都明确 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。前端预览应提供时间轴/声音入口，否则用户容易把它误判为“很暗的星尘图”。

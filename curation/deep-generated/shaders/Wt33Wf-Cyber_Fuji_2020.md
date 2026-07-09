@@ -7,7 +7,7 @@ author: kaiware007
 source_url: https://www.shadertoy.com/view/Wt33Wf
 local_folder: assets/love-top-1000/000460-Wt33Wf-Cyber_Fuji_2020
 render_sample: artifacts/render-samples/Wt33Wf-Cyber_Fuji_2020.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_2d_sdf_synthwave_poster_quality
 ```
 
 ## 视觉判断
@@ -47,3 +47,11 @@ deep_status: reviewed_visual_and_code
 上半屏分层绘制。`sun()` 画条纹圆盘，条纹来自随 y 和时间变化的 cut 函数；富士山用 `sdTrapezoid()` 画主体，再用 `waveVal` 和 `wave_width` 切出雪顶，轮廓用 `abs(fujiVal)` 的 smoothstep 增亮。云线由 `sdCloud()` 把多个 `sdLine` 和 `sdBox` 通过 `opSmoothUnion` 合并，形成横向霓虹云。
 
 `battery` 虽然固定为 1.0，但保留了原本交互控制强度的痕迹；它同时影响太阳、网格和整体饱和度。手册中可把它作为“可控图形海报”的参考：先列出语义层，地面网格、太阳、山、雪、云，再分别用简单 SDF/坐标变换实现。复用到生成任务时，应该控制构图元素，而不是只说 synthwave。
+
+## 质量审计记录
+
+这篇应归到“2D SDF 图形海报 / synthwave 构图”。它不是自然山体、地形或真实 3D 场景；它是一套平面视觉符号系统：粉色透视网格、条纹落日、富士山、雪顶、霓虹云线和深蓝背景。本地样张与源码完全对应，适合作为“如何用简单图形层构成强风格画面”的教学案例。
+
+代码证据很直接。下半屏用 `uv.y = 3.0/(abs(uv.y + 0.2) + 0.05)` 把屏幕空间改造成透视地面，再用 `grid()` 的 `fract` 和 smoothstep 画网格。上半屏 `sun()` 生成条纹太阳；`sdTrapezoid()`、`sdLine()`、`sdBox()`、`opSmoothUnion()` 组合富士山、雪顶和云线。所有元素都在 Image pass 中按屏幕空间分层合成。
+
+教学书中可以把它放在“先做平面设计再写 shader”的小节：先确定构图符号，再给每个符号选最简单的 SDF 或坐标变换。源码标注 Shader License: CC BY 3.0，复用时需要署名；由于画面使用强烈的富士山与 synthwave 文化符号，生成任务里也应显式暴露“网格、条纹太阳、山体、云线、配色”这些可控层。

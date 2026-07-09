@@ -56,3 +56,11 @@ deep_status: reviewed_visual_and_code
 - 与 Favela 对照：同样 hex cell，前者做城市插画，后者做发光图案。
 - 前端能力提示应识别未采样的 musicstream，避免误判为缺媒体不可看。
 - 前端源码重点跳转 `HexCoords()`、`Layer()`、平面投影段。
+
+## 质量审计记录
+
+审计结论：这篇应归入 hex-grid stage pattern / CC BY-NC-SA planar projection / metadata-musicstream-not-sampled。它在前端应显示为“带 musicstream 元数据但源码未采样音频”的节奏视觉，而不是 FFT 音频反应案例。
+
+教学手册中建议按图案管线讲：`HexCoords` 用两套错位格子选最近六角中心，返回 cell-local 坐标和 id；`GetSize` 根据 cell id 到中心距离、seed 和时间让每个六角呼吸；`Hexagon` 把局部坐标转成六角线框强度；`Layer` 叠当前 cell 和六个邻居。`Xor` 名字虽然叫异或，实际实现是 `a+b`，所以视觉上是线条叠亮。主函数用简单相机把 ray 打到水平面，再用 `p.xz` 作为二维图案坐标，三层缩放和 fade 形成向远处延伸的发光网格。
+
+质量边界：源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。metadata 有 SoundCloud `musicstream`，但当前源码没有 `texture(iChannel0,...)` 音频采样；知识库和前端能力标注应区分“媒体通道存在”和“shader 实际使用该通道”。

@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/MlfGR4-Voxel_Pac-Man.md`
 - Local folder: `assets/love-top-1000/000127-MlfGR4-Voxel_Pac-Man`
 - Thumbnail: `assets/love-top-1000/000127-MlfGR4-Voxel_Pac-Man/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 SDF 场景切换到体素外观的混合案例，应放在 geometry.voxel-grid / sdf-to-voxelized-style 节点。它不是从头做纯 voxel DDA，而是先用 SDF 定义 Pac-Man、gum、ghost 和地面，再在接近表面时进入 cell 内体素判断。
+
+教学拆解应先看 `distScene()`：它返回距离和 hue，角色与场景都由球、平面、重复球和裁切 SDF 组合。再看 `dist()`：普通模式按 SDF sphere tracing 前进；体素模式下在距离小于体素阈值时检查当前 cell，计算到下一个 voxel 边界，并用 `distVoxel(fract(p+.5)-.5)` 渲染圆角小方块。`modeVoxel/mode3D/modeSwitch` 用时间展示 2D/3D、平滑/体素之间的过渡，`glowCounter` 用查询次数近似能量光晕。
+
+质量边界：题材有 fan art/IP 风险，经验 glow 也不是物理体积光。手册中应把它作为“已有 SDF 如何转体素风格”的技巧卡，而不是角色资产模板。

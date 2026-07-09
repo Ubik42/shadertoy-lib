@@ -72,3 +72,11 @@ Sound pass 是另一个可教学点。`Instr1/2/3` 分别承担钢琴式音色�
 - Generated card: `curation/generated/shaders/llsSDf-Soap_bubbles_2D.md`
 - Local folder: `assets/love-top-1000/000139-llsSDf-Soap_bubbles_2D`
 - Thumbnail: `assets/love-top-1000/000139-llsSDf-Soap_bubbles_2D/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 2D cellular 泡泡视觉和 GLSL Sound pass 程序音乐组合案例，源码没有明确统一许可证。它应放在 foundation.hash-random-noise / cellular bubbles，同时与 sound-pass 教程交叉引用；不能归为真实流体或 3D 泡泡模拟。
+
+教学拆解应分视觉和音频两条线：视觉上，`Cells` 在当前 cell 与 3x3 邻域中寻找漂移泡泡中心，`count/blur/numCells` 控制出现概率、柔化和尺度；`booble` 用距离、noise、高次幂和边缘高光生成泡泡膜色与折射感；`mainImage` 叠加 6 组 cell 层形成多尺度漂浮。音频上，`Instr1/2/3` 定义音色，`PI1/PI2/PI3` 宏和 `PathPiano` 组织循环乐句，`mainSound` 输出 stereo。
+
+质量边界：泡泡是屏幕空间视觉特效，没有厚度、碰撞、真实干涉或流体；Sound pass 的听感需要前端 WebAudio 链路支持。手册中应把它作为“视觉 pass 与声音 pass 并列组织”的案例。

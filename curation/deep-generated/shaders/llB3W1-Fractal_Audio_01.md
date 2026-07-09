@@ -113,3 +113,10 @@ salida = fract01 / t3 + fract01 * t3 + vec4(invFract,0.6) + vec4(fract4,0.3);
 ### 学习建议
 
 读它时先把 `pulse` 固定，观察静态 Julia；再恢复麦克风输入。复用到本地查看器时，需要重点验证 `mic` 输入是否真实更新，否则只能看到默认纹理下的静态或弱动态形态。
+
+## 质量审计记录
+
+- 分类确认：保持在 `systems.audio-interaction` 下合理，教学书里应细分为“音频驱动分形参数 / mic Julia”。它不是普通静态分形，也不是频谱柱状可视化。
+- 技术可信度：现有分析准确识别三次 Julia 迭代、`sampleMusicA` 进入 seed、径向音频采样和多层坐标叠加。需要标清本地缺少实时 mic 时视觉状态不代表真实互动。
+- 学习价值：适合放在音频章节的第二层。Audio Eclipse 先讲频段到图元亮度，本例讲音频进入数学参数，直接改变分形形体和逃逸边界。
+- 对照关系：可和 Audio Eclipse、Inercia Royaliptic、普通 Julia/Mandelbrot 对照。它补充的是“声音驱动参数空间”，而不是“声音驱动颜色或亮度”。

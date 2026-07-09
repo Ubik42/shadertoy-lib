@@ -100,3 +100,11 @@ Sphere FBM Terrain 是“真实 SDF 体积地形”章节的核心样本，应�
 - Generated card: `curation/generated/shaders/3dGSWR-Sphere_FBM_Terrain.md`
 - Local folder: `assets/love-top-1000/000144-3dGSWR-Sphere_FBM_Terrain`
 - Thumbnail: `assets/love-top-1000/000144-3dGSWR-Sphere_FBM_Terrain/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是受限源码的真实体积 SDF 地形案例，只能保留机制分析和原始链接。它应作为 “heightmap terrain vs true SDF terrain” 的核心对照样本。
+
+教学拆解应分四层：`sph/sdBase` 在网格角点生成随机半径球体距离，`sdFbm` 多 octave 旋转缩放并用 smooth min/max 组合成立体岩面；`map/raycast` 将球面基底、SDF fBm 和湖面并入同一距离场；`calcNormal/AO/softShadow` 建立遮挡；`calcDpDxy + textureGrad` 做 ray differentials 纹理过滤，`USE_REPROJECTION` 用上一帧相机矩阵回投稳定画面。
+
+质量边界：源码明确禁止托管、分发、改作、产品使用和 AI 训练；512 步 raymarch 和阴影/AO 成本高。手册中应只总结球体 SDF fBm、ray differential filtering 和 reprojection 三个机制。

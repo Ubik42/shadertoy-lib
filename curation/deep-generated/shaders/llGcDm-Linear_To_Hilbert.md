@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：Hilbert curve、space-filling curve、integer mapping、buffer reorder、algorithm visualization。
 - 手册中建议用一段伪代码说明 `hilbert` 与 `ihilbert` 的互逆关系。
 - 前端可标注“教学图/非场景渲染”，避免视觉弱条目被误判为低价值。
+
+## 质量审计记录
+
+审计结论：这是一个 Hilbert curve 数据布局可视化案例，源码没有明确统一许可证。它是算法教学图，不是材质/场景 shader，但对理解 buffer reorder 和空间局部性很有价值。
+
+教学拆解应先讲 `hilbert` 与 `ihilbert` 的互逆：二维整数坐标通过 bit shift 和象限旋转转成一维序号，反向函数再还原坐标。左右方框对比 raster order 和 Hilbert order，能直观看到线、圆、波形被重排后的局部性保持。
+
+质量边界：没有展示缓存性能、压缩收益或真实存储系统；`TRANSFORM` 需要改源码切换。手册中应把它放在数据布局/采样路径章节，并标注为教学可视化。

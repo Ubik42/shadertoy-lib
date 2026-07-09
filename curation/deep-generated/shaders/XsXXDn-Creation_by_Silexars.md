@@ -7,7 +7,7 @@ author: Danguafer
 source_url: https://www.shadertoy.com/view/XsXXDn
 local_folder: assets/love-top-1000/001351-XsXXDn-Creation_by_Silexars
 render_sample: artifacts/render-samples/XsXXDn-Creation_by_Silexars.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_1k_optical_demoscene_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,11 @@ deep_status: reviewed_visual_and_code
 这篇的独特亮点是“没有真实镜头模型，但有镜头错觉”。它不计算物理折射、衍射或 bloom，而是通过黑底、高动态范围小亮点、径向坐标扭曲和通道相位差，让人读成镜头光斑。手册中可把它和正式后处理 bloom/flare 样本区分：本篇是坐标场生成图案，不是对已有场景做屏幕空间光晕。
 
 复用时适合借鉴三个方法：用 `length(p)` 做中心环，用 `mod()` 做重复焦点阵列，用 RGB 通道相位差做色散。它不适合作为可维护代码模板，但非常适合作为“如何用极少代码建立视觉复杂度”的反例/正例双重教学样本。
+
+## 质量审计记录
+
+本条应进入“性能/短代码/demoscene”路线，而不是作为普通 shader 入门。它几乎没有命名结构和模块分层，读代码时不能按 `map/shade/post` 的常规顺序拆；学习价值在于观察短代码如何用坐标场、径向推拉、`mod` 重复和 RGB 相位差制造复杂光学错觉。
+
+教学上建议作为“效果转写”练习：先把压缩表达式展开成 `centeredUV`、`radius`、`radialWarp`、`cellCenterDistance`、`channelPhase` 等变量，再让学习者逐步关掉色散、重复单元、中心除法和时间相位，看画面如何退化。这样比直接讲原始短代码更有效。
+
+它和正式后处理 lens flare/bloom 的区别要写清楚：本条不是从已有亮区扩散出光晕，而是直接生成抽象光学图案。前端分类可以放在“万花筒_镜像”或“发光抽象”，学习路线以 code-golf 和坐标变形为主。

@@ -7,7 +7,7 @@ author: xbe
 source_url: https://www.shadertoy.com/view/XsXSWS
 local_folder: assets/love-top-1000/000390-XsXSWS-Fires
 render_sample: artifacts/render-samples/XsXSWS-Fires.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_2d_fire_fbm_tutorial_quality
 ```
 
 ## 视觉判断
@@ -43,3 +43,11 @@ deep_status: reviewed_visual_and_code
 火焰形状来自一个单通道强度场。`q.x = mod(q.x,1.)-.5` 把每栏局部坐标归一到中心，`length(q*vec2(1.8+q.y*1.5,.75))` 给出上窄下宽的基础轮廓，`fbm(strength*q - vec2(0,T3))` 作为向上滚动的扰动，乘上 `max(0,q.y+.25)` 后主要影响火焰上部。`c` 是外轮廓，`c1 = n*c*(1.5-pow(2.5*uv.y,4.))` 是内部亮芯和高度衰减。
 
 颜色映射也很直接：`vec3(1.5*c1, 1.5*c1^3, c1^6)` 让红色范围最宽，绿色/黄色集中在高强度区域，蓝色几乎只在最亮内核出现；可选宏还能把通道重排成蓝火或绿火。它说明火焰入门可以先做“形状强度场 -> 幂次调色”，等需要烟、热扰动、光照或燃烧交互时再升级到体积或反馈模型。
+
+## 质量审计记录
+
+这篇应归到“二维火焰 / fBM 扰动 / 教学参数对比”。本地样张横向展示五团火焰，从平滑烛焰到高噪声火舌，和源码里按 `floor(q.x+1.)` 分栏控制强度一致。它不是体积火焰、粒子火焰或燃烧模拟。
+
+源码只有单 Image pass：局部坐标先按五栏重映射，椭圆距离给出上窄下宽的基础火焰轮廓，`fbm(strength*q - vec2(0,T3))` 产生随时间上升的扰动，`c1` 作为最终火焰强度。颜色由 `vec3(1.5*c1, 1.5*c1*c1*c1, pow(c1,6.))` 的幂次分层生成，宏可切换蓝火/绿火调色。
+
+教学价值是把火焰拆成“形状场、噪声扰动、强度衰减、幂次调色”四个非常清楚的步骤，适合入门章节。源码未见明确标准许可证；适合学习公式结构，不应直接归入可复用素材库。

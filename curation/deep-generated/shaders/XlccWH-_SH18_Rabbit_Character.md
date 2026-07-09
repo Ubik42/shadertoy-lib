@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/XlccWH-_SH18_Rabbit_Character.md`
 - Local folder: `assets/love-top-1000/000128-XlccWH-_SH18_Rabbit_Character`
 - Thumbnail: `assets/love-top-1000/000128-XlccWH-_SH18_Rabbit_Character/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是手写 SDF 卡通角色建模案例，应放在 geometry.sdf-primitives-composition / character construction with smooth unions 节点。它展示了无模型资源时如何用球、胶囊、平滑并集、对称和局部旋转拼出有表情的角色。
+
+教学拆解应按部件而不是逐行公式读 `rabdist()`：头、身体、耳朵、腿、肚子、尾巴、眼鼻嘴和手臂都在自己的局部坐标中构造；`abs(p.x)` 复用左右对称部位，`smin()` 让部件柔和融合，`rotmat(cos(time)*...)` 给耳朵、腿、身体和手臂周期形变。`pupdist` 这类辅助距离把几何区域和材质区域连接起来，命中后可单独给瞳孔、嘴巴等着色。
+
+质量边界：角色完全手调，扩展复杂角色会迅速变难；源码许可未在文档中确认。手册中应把它作为 SDF 角色构成语言的入门样本，而不是通用角色系统。

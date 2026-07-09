@@ -7,7 +7,7 @@ author: frankenburgh
 source_url: https://www.shadertoy.com/view/4sXGRM
 local_folder: assets/love-top-1000/000324-4sXGRM-Oceanic
 render_sample: artifacts/render-samples/4sXGRM-Oceanic.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_ocean_cloud_godrays_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,13 @@ deep_status: reviewed_visual_and_code
 `trace_fog()` 是高度云切片。它沿云层高度遍历少量 layer，用 fbm 得到 cloud alpha，并用 layer 累积近似云遮挡和透过率。`trace()` 寻找海面交点时还会在特定距离、朝太阳方向的射线段累计 fog/god rays。这样水面追踪和大气效果不是两个完全分开的 pass，而是在同一段 ray 里共享距离与太阳方向。
 
 命中水面后，主函数反射 ray，重新查询天空、云遮挡和太阳方向，得到水面反射、高光、云阴影和远雾；未命中水面时则直接渲染天空和云。手册中可把它和 `Seascape` 对照：`Seascape` 更经典地强调海浪高度场和色彩，`Oceanic` 更适合学习海面与高度云/god rays 的单 pass 合成。
+
+## 质量审计记录
+
+这篇应归入“单 pass 海洋 + 高度云 + god rays”。它的海面并非物理波谱，云也不是完整体积散射；真正价值在于把水面高度场、程序天空、云遮挡、太阳方向、反射和远雾放进同一个闭环中。
+
+`water(p)` 用多组方向不同的正弦大浪叠加 fbm 与小尺度扰动，提供远近两层波形。`trace()` 一边寻找海面交点，一边在远距离、朝太阳方向的 ray 段里累积 god rays。`trace_fog()` 用多层高度 slice 估算云密度和透过率，命中水面后再用反射方向查询云/天空，形成水面反光与天空一致的效果。
+
+教材里适合把它拆为“高度场海面 / 高度云切片 / 寻交时累计大气效果 / 水面反射闭环”。和 `Seascape` 相比，它在海浪形态上不一定更经典，但更适合作为水天一体合成的早期完整样本。
+
+源码声明 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，且部分 noise/raymarch 思路来自 IQ。知识库可做本地学习分析，商用或训练复用要按许可限制处理。

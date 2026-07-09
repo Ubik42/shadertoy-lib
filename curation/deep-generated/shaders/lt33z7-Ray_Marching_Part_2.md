@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/lt33z7-Ray_Marching_Part_2.md`
 - Local folder: `assets/love-top-1000/000146-lt33z7-Ray_Marching_Part_2`
 - Thumbnail: `assets/love-top-1000/000146-lt33z7-Ray_Marching_Part_2/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 raymarching 入门的最小闭环教程样本，源码没有明确统一许可证。它应在学习手册中拥有高课程权重，即使视觉复杂度很低。
+
+教学拆解应逐函数排列：`rayDirection` 建相机 ray，`sceneSDF` 先只返回单球 SDF，`shortestDistanceToSurface` 演示 sphere tracing 安全步进，`estimateNormal` 用三轴有限差分恢复法线，`phongIllumination` 用两个点光讲 diffuse/specular。`EPSILON` 与 `MAX_DIST` 对命中、法线和性能的影响应单独说明。
+
+质量边界：没有阴影、AO、材质 id、反射、布尔组合或优化；它是手抄练习模板，不是完整框架。手册中应紧接安排 union/min、材质 id、阴影和 AO 的后续课程。

@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/4sX3Rn-Menger_Sponge.md`
 - Local folder: `assets/love-top-1000/000138-4sX3Rn-Menger_Sponge`
 - Thumbnail: `assets/love-top-1000/000138-4sX3Rn-Menger_Sponge/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 MIT 授权的经典 Menger Sponge 分形 SDF 模板，应放在 geometry.space-repetition-folding / fractal SDF baseline 节点。它是库里适合教学复写的基准条目。
+
+教学拆解应从三点展开：`map` 先用外部 box 定义有限物体，再用 4 次 3 倍缩放、`mod` 重复和三方向通道距离组合挖出 Menger 孔洞；`intersect` 和 `softshadow` 都先用外包盒裁剪，只在有限空间 sphere trace；`map` 返回 `vec4`，把距离、遮蔽和分形层级一起交给 shading。这个结构能说明分形 SDF 不只是距离函数，还需要性能裁剪和材质信息返回。
+
+质量边界：只演示固定 4 次迭代，不提供运行时层级参数；近景复杂度有限。手册中应保留 MIT 来源，并把它作为其它 box-folding/fractal raymarch 案例的对照模板。

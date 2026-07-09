@@ -50,3 +50,13 @@ raymarch 循环 64 步，但并不是每步都重着色。`d = map(pos)*0.326` �
 - 标签建议：体积云海、SpiralNoise、front-to-back alpha、IQLIGHT、dithering、云自阴影。
 - 手册中应画出 `density threshold -> local lighting -> bg fog -> alpha accumulate`。
 - 可与基础 Cloud raymarching 区分：本条更重视画面氛围和噪声造型。
+
+## 质量审计记录
+
+审计结论：这条应归入“体积云海 raymarch 实战”，重点是低步数密度场、近邻光照和前向 alpha 合成。它不是高度场地形，也不是真实多重散射云。
+
+教学拆解建议分三层。第一层是密度：`Clouds` 用 `p.y+4.5` 建基础高度，再叠 `SpiralNoiseC` 和 `SpiralNoise3D`；`map` 旋转坐标并叠 `fpn` 高频噪声。第二层是 marching：64 步内只在 `d<0.4` 时累积 `ld=0.1-d`，并用 dither 修改步长减少 banding。第三层是光照合成：`IQLIGHT` 通过 `map(pos+0.3*sundir)` 做一次太阳方向近邻采样，之后 front-to-back 累积到 `sum`。
+
+手册中要说明它的性能取舍。作者注释也承认 `IQLIGHT` 是否完全正确不确定，关闭会更快但体积感下降；`SpiralNoise` 重复性可接受时比一些 hash noise 更快。它适合作为“实时云海的经验模型”，不是物理云渲染。
+
+复用边界：源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，并依赖一张噪声纹理。知识库应保留来源和许可，前端分类中标明它是 Image + texture 的体积云案例。

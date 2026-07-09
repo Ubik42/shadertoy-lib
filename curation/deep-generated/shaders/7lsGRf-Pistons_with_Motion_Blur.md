@@ -76,3 +76,10 @@ Pass 结构如下：
 `sceneColor` 负责单个时间点的渲染：相机可由鼠标旋转，射线先过包围盒，命中后取 tetrahedral 法线和 AO，最多做 2 次反射，背景来自 cubemap。它不是完整 PBR，但金属感来自反射 bounce、环境图和遮蔽共同作用。对机械 SDF 学习者来说，值得关注 smooth union/intersection/subtraction 如何让关节、杆件和圆角连接更自然。
 
 `temporalSample` 是核心小课题：它取 `iTimeDelta` 作为 shutterTime，将同一像素在快门区间内采 16 次，每次使用 blue noise + golden ratio jitter 改变采样时间，并顺带使用 16 个 MSAA offset。最终颜色是 16 次完整 `sceneColor` 的平均。它展示了真实时间采样运动模糊的成本和收益：画面可信，但相当于把主渲染乘以 16，适合少量高价值机械/高速对象，不适合随便套到所有复杂场景。
+
+## 质量审计记录
+
+- 分类确认：保持在 `geometry.sdf-primitives-composition` 下可用，但教学书里应突出“机械 SDF + 快门时间运动模糊 + Sound pass”。它不是单纯活塞建模案例。
+- 技术可信度：现有分析准确识别 `partDistance` 机械构造、`sceneColor` 反射着色、`temporalSample` 多时间采样和 Sound pass。需要明确运动模糊来自重复渲染不同时间点，而不是后处理 smear。
+- 学习价值：适合作为高级运动模糊章节样例。读者可以理解真实 temporal blur 的成本模型：主渲染复杂度几乎按采样数倍增，但高速机械运动的可信度也明显提升。
+- 对照关系：可和屏幕空间拖影、TAA 抖动、普通 SDF 机械模型对照。它补充的是“同一像素在快门区间重算几何状态”这条更物理的实现路径。

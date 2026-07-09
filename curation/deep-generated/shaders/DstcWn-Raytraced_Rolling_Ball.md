@@ -62,6 +62,14 @@ Raytraced Rolling Ball 在教学地图里应归入“实时伪路径追踪小场
 - 可补一张数据流图：Buffer A path trace/alpha depth -> Image DOF -> hardware bloom -> grade。
 - 前端源码入口应优先跳到 Buffer A 的 bounce loop 和 Image pass 的 `DpthFld`。
 
+## 质量审计记录
+
+审计结论：这是解析求交小场景上的实时伪路径追踪与后处理案例，源码没有明确统一许可证。它适合放在基础 ray tracer 和完整 path tracer 之间，讲低样本、多 bounce、发光图案和 temporal accumulation 的取舍。
+
+教学拆解应按 pass 分层：Buffer A 用解析球/盒求交、程序 emissive 方格、12 samples、3 bounce 和 throughput 累积模拟彩色间接光，并把第一跳深度写入 alpha；Image pass 读取颜色/深度做景深、硬件 bloom、暗角和 gamma。这样能清楚区分能量传播和摄影后期。
+
+质量边界：采样数低，temporal accumulation 无重投影，运动会拖影；bloom 是 mip/jitter 近似。手册中应把它与同类伪 path tracing 案例并排讲工程取舍。
+
 ## 复核证据
 
 - 本地截图：`artifacts/render-samples/DstcWn-Raytraced_Rolling_Ball.png`

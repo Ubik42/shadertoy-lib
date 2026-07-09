@@ -9,7 +9,7 @@ local_folder: assets/love-top-1000/000432-4dSBDt-Enscape_Cube
 thumbnail: assets/love-top-1000/000432-4dSBDt-Enscape_Cube/thumbnail.jpg
 render_sample: artifacts/render-samples/4dSBDt-Enscape_Cube.png
 draft_source: manual_code_visual_review
-deep_status: reviewed_visual_and_code_ocean_cloud_cube_taa
+deep_status: reviewed_visual_and_code_ocean_cloud_cube_taa_preview_gap
 ```
 
 ## 视觉判断
@@ -82,3 +82,13 @@ Buffer B 做 bloom / ACES / exposure，Image 做色差 / vignette。主渲染不
 - 资源判断：没有传统模型资源；Enscape cube 是 SDF 组合立方体，外部依赖主要是 weather/noise 纹理和 volume 噪声。
 - 当前预览问题：黑屏与源码注释里的 Chrome 编译问题一致，优先看 `textureLod` 重载、volume texture 和 Buffer A 是否能独立出图。
 - 教学定位：放入“综合自然渲染 / 海面反射折射 / 体积云 / 工程后处理链”章节；后续先禁用后处理只渲染 Buffer A，再分别输出云层、海面、cube 反射路径。
+
+## 质量审计记录
+
+本条不适合作为单一“天空大气散射”分类。画面主体是海面、体积云和漂浮 Enscape 立方体的综合场景，学习路线应放在“完整作品组织/综合自然渲染”作为 capstone；视觉筛选主类更接近“海面_海浪”，辅助为云层、大气散射、反射折射、后处理 TAA。
+
+它的教学价值在系统集成：Buffer A 同时处理天空云层、海面高度场、SDF cube、海水反射/折射和泡沫；Buffer B 做 bloom、ACES 和自动曝光；Buffer C 做 YCoCg TAA；Image 做色差和暗角。这个结构适合展示大型 shader 如何拆成主渲染、显示映射、时间稳定和最终风格四层。
+
+当前黑屏不应降低它的知识价值，但必须标注为运行风险。源码自己提示 Chrome 编译兼容问题，旧截图也显示 `textureLod`/volume 组合失败。后续调试顺序应是：先只跑 Buffer A 并关闭后处理，再检查 volume texture atlas 和 `textureLod` 重载，最后恢复 TAA 历史帧。
+
+二次开发时不要直接从 Image pass 改颜色。想改海面，应动 `mapWater/getSeaColor`；想改立方体，应动 `map/renderCube/setupCubeForm`；想改电影感，应动 Buffer B/C 和 Image。这个分层说明比单个公式更重要。

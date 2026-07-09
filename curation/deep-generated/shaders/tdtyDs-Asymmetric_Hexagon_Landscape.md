@@ -50,3 +50,13 @@ Cube A 的 `df` 每个 repeat cell 内处理 4 个 block center，并用 6 个 o
 - 标签建议：cubemap precompute、offset hexagon、extrusion、height quantization、城市地景、path valley。
 - 手册中应画出 `Cube A face0/face5 -> blocks extrusion -> material globals`。
 - 可与普通 hex tiling 区分：本条的价值在 buffer/cubemap 预计算和 3D 挤出。
+
+## 质量审计记录
+
+审计结论：这条应归入“大型预计算距离场地景”，不是普通 hex tiling。它的关键是 Cube A 先把 offset hexagon 的 2D distance field 和 height map 烘进 cubemap face，再由 Image pass 读取这些缓存做 3D extrusion 和材质判定。
+
+教学拆解应明确 pass 关系。Common 定义 `OFFSET_VERTICES`、`QUANTIZE_HEIGHT`、`QUANTIZE_WATER`、`LEVELS`、`WLEV`、hash、height map、polygon SDF 和 cubemap 采样辅助；Cube A 的 `df` 计算四个 block center 的非对称六边形距离，face 0 存距离，face 5 存高度；Image 的 `hmBlock/blocks/map/trace` 再把缓存转换为可 marching 的块状地景。
+
+这条特别适合讲“为什么 buffer/cubemap 预计算不是多余复杂度”。非对称六边形需要 offset vertices 保持接缝精度，主 pass 如果每步都算完整 2D 多边形距离会很重；预计算后，主 pass 可以把精力放在挤出高度、相机路径挖谷、窗户线、边缘线、水位和材质上。
+
+质量边界：本地 media map 里 cubemap 预览资源存在多面 404，但 shader 本身有 Cube A 输出链路；前端应优先运行 cubemap pass，而不是依赖下载到的 previz cubemap 面。源码没有明确许可证，且作者也在注释中说明是 proof of concept、compile time 长、维护复杂；知识库应把它标成高复杂度架构案例。

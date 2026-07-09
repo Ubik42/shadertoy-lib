@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：spherical Fibonacci、球面细节分布、capsule SDF、有机星球、软阴影、版权受限学习材料。
 - 手册中应解释为什么不用经纬网：Fibonacci 分布更均匀、极点伪影少。
 - 可与普通 sphere displacement 对比，强调这里是真几何 capsule 簇而非贴图 bump。
+
+## 质量审计记录
+
+审计结论：这篇应归入 spherical Fibonacci SDF detailing / organic capsule-cluster planet / high-cost iq educational reference。它是真几何簇状表面，不是贴图位移或普通星球材质。
+
+教学手册中建议从 `inverseSF` 讲起：它用改造过的 spherical Fibonacci inverse mapping 从方向向量快速估计附近样本点，避免经纬网极点拥挤。`map` 以球体为 envelope，先用 700 点形成细密表面覆盖，再用 3 层不同点数的 Fibonacci 分布把局部坐标旋到样本点切线空间中，调用 `sdCapsule` 生成伸出的枝条/刺状 capsule 簇。`color.w` 跟随距离竞争更新，既是覆盖/遮蔽信息，也是后续假 SSS 与 dome light 的权重。
+
+质量边界：源码顶部声明非常严格：仅供教育材料中的链接、署名和未修改截图使用，禁止托管、分发、商业/非商业项目使用、NFT 和 AI 训练。它最多 512 步 raycast、软阴影和 AA 成本较高；学习手册应讲算法思想，不能把代码或修改版当作可复用资产。

@@ -7,7 +7,7 @@ author: Shane
 source_url: https://www.shadertoy.com/view/MsVfz1
 local_folder: assets/love-top-1000/000325-MsVfz1-Neon_Lit_Hexagons
 render_sample: artifacts/render-samples/MsVfz1-Neon_Lit_Hexagons.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_hex_sdf_neon_glow_hardsurface_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,13 @@ deep_status: reviewed_visual_and_code
 `trace()` 在 sphere tracing 的每一步接近发光对象时更新全局 `glow`，这是一种便宜体积感：没有真正让霓虹照亮金属，也没有二次反射，但画面会有缝隙里“冒光”的感觉。`doColor()` 再用 `texBump()` 加脏污 bump，`softShadow()`、`calcAO()`、`envMap()` 和雾化塑造金属地面。反射 `traceRef()` 保留但最终弱化/注释，说明作者把性能和画面冲击放在真实反射之前。
 
 复用时应把它拆成三层：hex tiling 候选搜索、柱体/发光层距离场、发光累积和硬表面 shading。用在科幻地面、走廊、仪表盘时很有效；如果要真实 PBR 反射或动态灯光，需要额外补屏幕/环境反射和局部照明。
+
+## 质量审计记录
+
+这篇是“重复硬表面 SDF + 发光距离场”的高质量案例。它不是贴图六边形地板，而是 raymarch 出有高度的 hex pylon、发光薄层、脏污金属材质和廉价体积 glow；学习价值在重复网格的空间查询和发光对象如何进入距离场。
+
+`getHex()` 是核心工程点：重复 hex 网格时不能只看当前 cell，它会同时比较错位网格和邻近候选，避免 raymarch 在 cell 边界附近漏检。`objDist()` 则把主 hex 柱体和 neon slab 放在同一个距离查询里，并通过材质 id 区分金属与发光层。
+
+发光处理是本篇的取舍重点。`trace()` 在每一步接近发光对象时累积 `glow`，形成缝隙冒光和空气辉光；但作者也明确牺牲了真实反射，霓虹并不会严格照亮金属表面。教材里应把它作为实时效果取舍案例，而不是 PBR 灯光范式。
+
+源码未发现标准许可声明，且依赖纹理通道做表面细节。复用建议抽出 hex 候选搜索、柱体距离场、glow 累积和硬表面 shading 四个模块。

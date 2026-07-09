@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code_mit
 - 标签建议：analytic antialiasing、sphere intersection、coverage estimate、sorting network、soft shadow、MIT。
 - 手册中建议配图说明 `d/t -> pixel coverage -> depth sorted blend`。
 - 可和普通 super sampling 条目对比，解释采样数与几何知识的 tradeoff。
+
+## 质量审计记录
+
+审计结论：这是 IQ 的 MIT 授权解析几何抗锯齿范例。它应放在“几何知识如何替代采样数”的章节，而不是普通 raymarch 或 MSAA 教程。
+
+教学拆解应按 `sphDistances -> coverage -> sort12 -> blend` 讲：每个球体先解析得到轮廓距离和命中深度，再由像素宽度估计覆盖率；12 个球的候选交点进入固定排序网络，按深度和覆盖率合成，同时修正相互遮挡边缘。随后 `sphSoftShadow` 和 `sphOcclusion` 延续解析几何思路完成阴影与遮蔽。
+
+质量边界：方法强依赖球体这类解析形状，不能直接套到任意 SDF 或 mesh；固定 12 球排序网络扩展成本高。它适合讲原理和 tradeoff，不应被包装成通用抗锯齿框架。

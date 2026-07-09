@@ -7,7 +7,7 @@ author: drift
 source_url: https://www.shadertoy.com/view/4tdSWr
 local_folder: assets/love-top-1000/000721-4tdSWr-2D_Clouds
 render_sample: artifacts/render-samples/4tdSWr-2D_Clouds.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_2d_noise_cloud_mask_quality
 ```
 
 ## 视觉判断
@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 最终混合公式也很实用：`f = cloudcover + cloudalpha*f*r` 把云量和透明度压成一个遮罩，再在蓝天渐变与 `skytint*sky + cloudcolour` 之间插值。这里的“体积感”主要来自颜色噪声和遮罩层次，而不是 Beer-Lambert 吸收或多次散射。它的优点是便宜、稳定、适合做远景背景；缺点是相机一动就容易露馅。
 
 迁移时，应该把它当作天空 dome、横版背景、UI/插画云、远处云层 billboard 的基础模板。要升级成更真实的云，可以沿三个方向扩展：加入太阳方向驱动的明暗梯度，加入多层不同速度的 parallax 云片，或改成 3D 噪声体积积分。手册里可以把它放在“先学 2D 云遮罩，再学体积云”的入口位置。
+
+## 质量审计记录
+
+这篇应作为“2D 噪声云遮罩”的教学入口，而不是体积云。预览里没有地平线相机、云层厚度、深度穿行或体积散射，只有屏幕平面上的云团遮罩和颜色层次；这反而让它很适合讲最基础的云纹理构造。
+
+源码的分层非常清楚：`q = fbm(...)` 做低频坐标扰动，`r` 用 `abs(noise)` 形成 ridged 边缘，`f` 做云团覆盖率，`c/c1` 做颜色和高频絮状细节，最后 `cloudcover + cloudalpha*f*r` 作为云遮罩混合蓝天和云色。教学书中应把这四层单独画出来，帮助用户理解“云不是一层 noise 直接调白”。
+
+源码未见明确许可证注释，索引里不要自动推断授权。学习路径上它应排在 `Clouds`、`VolumetricIntegration`、`Cloud Ten` 之前，作为“先会做屏幕空间云，再学习体积云”的基础样本。

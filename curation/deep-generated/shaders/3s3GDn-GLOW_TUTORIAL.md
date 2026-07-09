@@ -51,3 +51,11 @@ Common pass 只保留 MIT 许可文本，没有参与渲染逻辑。
 - 为手册补一个“analytic glow vs bloom”的对照小节。
 - 提供带 epsilon 的安全版函数，并加入 radius/intensity 的可调练习。
 - 后续和 `lsBfRc` 一起讲，让读者看到解析光晕和 buffer bloom 的工程差异。
+
+## 质量审计记录
+
+审计结论：这是解析式 glow 的最小教学样本，Common pass 只包含 MIT 许可文本。它应作为辉光章节的第一个例子，用来建立“距离场、衰减曲线、曝光压缩”三个基础概念。
+
+教学拆解应从 `pos` 的宽高比修正开始，再讲 `radius / distance` 如何产生中心高亮和外侧衰减，最后讲 `pow` 与指数 tonemap 如何改变观感。这里的 glow 不是从亮部图像扩散出来的 bloom，而是每个像素直接计算到光源的解析亮度。
+
+质量边界：中心点附近需要 epsilon 保护，单点衰减也不能替代真实屏幕后处理。手册中应把它做成交互练习，暴露 radius、intensity、color 三个参数。

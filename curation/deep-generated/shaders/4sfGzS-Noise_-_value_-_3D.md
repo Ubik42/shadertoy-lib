@@ -52,3 +52,10 @@ Noise - value - 3D 是 IQ 的 3D value noise 教程 shader，源码 MIT 许可�
 - 教学书中作为 value noise 基础页，链接到 lava、cloud、terrain 等使用噪声的条目。
 - 可补 8 角点插值和 fBm 分层的基础示意。
 - 前端标签建议补 value-noise-3d、integer-hash-vs-lut、fbm-comparison、mit-license。
+## 质量审计记录
+
+审计结论：这篇应归入 foundational 3D value noise / hash method comparison。它是基础教程，不是最终材质作品；球和平面只是噪声比较载体。
+
+教学手册中建议作为噪声章节前置页：`METHOD` 对比 integer hash、float hash 和 texture LUT；`noise(vec3)` 先取 cell 的 8 个 lattice corner，再用 `f=f*f*(3-2*f)` 做 cubic smooth 三线性插值。左半屏单次 `noise(16*pos)` 暴露格点颗粒，右半屏用矩阵旋转和 4 层 fBm 展示多频累积如何变自然。注释里关于 WebGL 1 float hash 平台差异的说明很重要，应保留。
+
+质量边界：源码为 MIT License，复用需要保留版权和许可声明。前端标签应把它放入基础算法/教程，不要按灰球材质或场景作品排序。

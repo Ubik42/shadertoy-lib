@@ -7,7 +7,7 @@ author: mrange
 source_url: https://www.shadertoy.com/view/mtScRc
 local_folder: assets/love-top-1000/000330-mtScRc-Inside_the_mandelbulb_II
 render_sample: artifacts/render-samples/mtScRc-Inside_the_mandelbulb_II.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc0_mandelbulb_inside_glass_fxaa_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,13 @@ Buffer A 负责真正渲染，Image pass 只做 FXAA。`mandelBulb` 是 power=8 
 - 资源判断：纯程序分形和后期，无外部媒体。源码描述 CC0，但 FXAA 注释来源独立，复用文档应保留 attribution。
 - 当前预览状态：本地预览可看，Image 的 FXAA 对高频边缘很关键；如果只看 Buffer A，锯齿会更明显。`LOOPS=2` 是性能折中，不代表最高 Mandelbulb 细节。
 - 知识库用途：适合作为“Mandelbulb distance estimator”“inside/outside shell raymarch”“多 bounce 透明分形材质”“FXAA 处理分形 aliasing”的案例。
+
+## 质量审计记录
+
+这篇应归入“Mandelbulb DE + 内外壳透明材质 + 后处理抗锯齿”。它不是导入模型，也不是物理正确玻璃；它通过分形距离估计、内外侧 march 方向切换、多次反射/折射近似和 FXAA 后处理，得到玻璃般的分形空间。
+
+Buffer A 是主体。`mandelBulb()` 使用 power-8 球坐标迭代，并维护导数 `dr` 来返回稳定距离估计。`rayMarch()` 通过 `dfactor` 区分内侧/外侧追踪，`render()` 最多做 5 次 bounce，将法线、Fresnel、反射、折射、吸收和背景色叠加成半透明外观。Image pass 只读取 Buffer A 并执行 FXAA，用来压制高频分形边缘的锯齿。
+
+教学重点应放在“距离估计如何支撑透明分形”。如果只讲 Mandelbulb 公式，会漏掉本篇真正独特之处：它把 inside/outside shell、材质吸收和后期抗锯齿连成了一条完整渲染链。
+
+作者描述主 shader 为 CC0，但源码也包含 FXAA、HSV、ACES/sRGB 和 Mandelbulb 等外部片段，许可来源并不完全同一。知识库可将主方法作为 CC0 案例引用，同时在代码复用说明中保留各片段来源。

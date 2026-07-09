@@ -7,7 +7,7 @@ author: Maarten
 source_url: https://www.shadertoy.com/view/4dfXDn
 local_folder: assets/love-top-1000/000440-4dfXDn-2d_signed_distance_functions
 render_sample: artifacts/render-samples/4dfXDn-2d_signed_distance_functions.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_2d_sdf_soft_shadow_playground_quality
 ```
 
 ## 视觉判断
@@ -53,3 +53,11 @@ deep_status: reviewed_visual_and_code
 - 可抽一页 2D SDF 组合表：union/subtract/intersect/smooth merge。
 - 可为 `shadow()` 画出 cone marching 示意。
 - 前端源码重点跳转 `sceneDist()`、`shadow()`、`drawLight()`。
+
+## 质量审计记录
+
+这篇应归到“2D SDF 基础库 / 软阴影 playground”。它不是单个完成作品，而是一张把基础形状、布尔组合、mask、AO 和动态光源串起来的教学实验台。对于学习路径来说，它应承接坐标与 `smoothstep`，再引出 2D 游戏、UI 图形、图标和文字效果。
+
+源码分层很适合教学：先是 `smoothMerge()`、`merge()`、`substract()`、`intersect()` 等距离组合函数；然后是 `circleDist()`、`boxDist()`、`lineDist()`、`triangleDist()` 等形状函数；`sceneDist()` 把这些形状摆成 playground；同一个距离场再被填充、内描边、AO、灯光和阴影复用。
+
+`shadow()` 是核心技术点。它从像素到光源方向 cone marching，使用 `sceneDist(p + dir*dt)` 推进，并用 `sd/dt` 估计遮挡锥宽度；`drawLight()` 再结合距离衰减、软阴影和光源圆形实体。源码没有明确标准许可证声明，知识库中可学习算法分层和 2D 光照组织方式，复用代码时应谨慎处理来源。

@@ -9,7 +9,7 @@ local_folder: assets/love-top-1000/000649-WsSBzh-Selfie_Girl
 thumbnail: assets/love-top-1000/000649-WsSBzh-Selfie_Girl/thumbnail.jpg
 render_sample: artifacts/render-samples/WsSBzh-Selfie_Girl.png
 draft_source: manual_code_visual_review
-deep_status: reviewed_visual_and_code_sdf_character_portrait_restricted
+deep_status: reviewed_visual_and_code_sdf_character_portrait_restricted_quality_audited
 ```
 
 ## 视觉判断
@@ -83,3 +83,11 @@ Buffer B 的景深不是装饰。背景 SDF 很省，但 DOF 把远处树和桥�
 - 资源判断：没有模型资源；角色、森林和桥都是程序 SDF。volume 是噪声纹理，2D texture 用于噪声/材质细节，Buffer A/B 是渲染中间结果，不是外部模型或图片人像。
 - 当前预览问题：本地黑屏与 `sampler3D` 精度、`fbm1` 重载和 volume 采样兼容有关；修复 renderer 的 3D texture GLSL 声明后才能补可靠截图。
 - 教学定位：放入“程序角色 / SDF 肖像 / Bezier 细节 / 背景深度与 DOF”章节，并标记 restricted-reference；预览器要增加 sampler3D 精度声明和 volume overload 回归样例。
+
+## 质量审计记录
+
+这篇是“程序角色/SDF 肖像”的高级 capstone，不应按黑屏预览降级。缩略图和源码都说明它是完整数学肖像：背景、景深、人物、头发、帽衫、五官和动画都由 SDF/Bezier/程序噪声搭建，没有模型人像资源。
+
+学习拆解要坚持三层镜头结构：Buffer A 渲染桥、森林、雪地和深度，并用低成本 TAA 稳定背景；Buffer B 根据深度做 DOF gather；Image pass 渲染前景女孩并与模糊背景合成。人物部分的 `sdHair`、`sdHoodie`、脸部 `map`、`animTurn`、`animBlink` 体现的是复杂角色如何用局部 SDF、Bezier 曲线和参数动画组织，而不是某个单独 primitive 的炫技。
+
+授权是 iq 严格用途声明，禁止训练 AI 模型和复用分发。知识库只能保留教学解析、链接、截图/缩略图和 renderer 兼容问题记录。索引应额外标注本地预览失败原因：`sampler3D` 精度声明、`fbm1` 重载和 volume 采样兼容，而不是把它归为“无渲染结果”或“资源缺失”。

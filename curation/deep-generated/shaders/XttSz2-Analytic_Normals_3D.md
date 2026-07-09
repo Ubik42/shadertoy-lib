@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code_mit
 - 标签建议：analytic normals、noise derivatives、fbm derivative、raymarch optimization、spherical Fibonacci AO、MIT。
 - 手册中应对比一次解析导数与多次中心差分的 map 调用成本。
 - 可补充 min/max/box 裁切处法线不连续的问题，避免误解为全场景光滑。
+
+## 质量审计记录
+
+审计结论：这篇应归入 MIT analytic noise derivatives / raymarch normal optimization / fBm gradient propagation。它是可导噪声法线教学，不是通用几何法线解决方案。
+
+教学手册中建议把 `noised` 展开讲清楚：3D value noise 的 8 个格点值被整理成多项式系数 `k0..k7`，噪声值和对 x/y/z 的导数一起返回；`fbmd` 在叠 8 层 fBm 时同步累加导数，并乘上当前频率。`map` 把 noise distance 与 `sdBox` 裁切比较，raymarch 的 `interesect` 每一步保留 `hnor.yzw`，命中后直接用解析梯度做法线，省掉中心差分的多次 `map` 调用。
+
+质量边界：源码为 MIT License。作者注释也说明数值法线更容易做抗锯齿过滤；解析法线只在函数可导且导数链路保持一致时划算。box 裁切、min/max 组合和距离场不连续处仍可能产生法线突变，知识库应把它教成性能/结构技巧，而不是全场景质量保证。

@@ -54,3 +54,11 @@ Sound pass 是 AY-3-8910/AY-3-8912/YM2149 芯片模拟。三个通道分别用 p
 - 在手册里补“低分辨率逻辑屏幕 -> CRT 后处理”的流程图。
 - 为前端增加声音通道提示，让 `sound.glsl` 不被当成附属文件隐藏。
 - 后续和其他 `music/sound` shader 一起总结 Shadertoy 音频 pass 的学习路径。
+
+## 质量审计记录
+
+审计结论：这是复古硬件模拟与音画同步 demo，源码标注 CC BY-NC-SA 3.0。它应作为“设备约束驱动的 shader 工程”案例，而不是普通文本绘制或 CRT 滤镜样本。
+
+教学拆解应分成两条线：Image pass 复刻 256x192 逻辑屏幕、字体/文本 bitfield 解码、Spectrum 颜色属性和 CRT 后处理；Sound pass 复刻 AY 三通道芯片、pattern/subpattern、ornament 和噪声方波混合。两条线再由时间阶段组织成 loader/editor 流程。
+
+质量边界：大量内容由常量表驱动，修改成本高；静态截图无法表达音乐、滚动文本和时间阶段。手册与前端都应把它标记为需要音频和时间轴观察的案例。

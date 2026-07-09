@@ -127,3 +127,11 @@ Bim Boom Bam 是一个程序爆炸 atlas generator。它把屏幕分成多个 ce
 ### 学习建议
 
 读它时先把 cell 分格和 `timeline` 弄清楚，再读 gyroid fbm。要改成实际资产流程，下一步应补 alpha 输出、padding、安全裁边和导出脚本；shader 本身已经给出了阶段化爆炸形态的核心生成逻辑。
+
+## 质量审计记录
+
+审计结论：这是程序 VFX sprite atlas 生成器案例，应放在 natural.fire-energy / explosion sprite atlas generator 节点。它不是实时 3D 爆炸体积，而是把屏幕分格，每个 cell 生成一个不同生命周期阶段的爆炸 impostor 贴片。
+
+教学拆解应先看 atlas 结构：`floor(uv)` 给 cell id，`fract(uv)-.5` 回到单格局部坐标，`timeline=iTime/3.+id` 让每格处在不同阶段；2D sprite 坐标被嵌入 `vec3(uv,z)` 去采 3D gyroid fbm，借噪声切片制造体积错觉。`growth/fade/burn/speed` 四条曲线分别控制膨胀、消散、燃烧转烟和噪声推进，`radius=.3*noise*growth` 与 smoothstep 形成被噪声打碎的圆形 alpha 边界。
+
+质量边界：它输出的是 billboard/impostor 资产，不支持任意视角穿行；实际导出还需要 alpha、padding 和裁边流程。手册中应把它放入“shader 作为 VFX 资产生成器”的专题。

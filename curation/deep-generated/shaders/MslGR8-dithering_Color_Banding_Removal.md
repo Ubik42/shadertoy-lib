@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：dithering、color banding、8-bit quantization、blue noise、triangular PDF、ordered dither、diagnostic panel。
 - 手册中应说明为什么要先量化再放大，否则截图无法体现问题。
 - 可补充实际项目注意：TAA、display bit depth、gamma space 会改变 dither 观感。
+
+## 质量审计记录
+
+审计结论：这篇应归入 dithering diagnostic panel / quantization error visualization / blue-noise and triangular-PDF comparison。它是教学对比板，不是直接套用的单一后处理方案。
+
+教学手册中建议按实验设计讲：先构造低幅度灰阶渐变，再统一 `floor(outcol*255)/255` 模拟 8-bit 量化，并用 `c0=32` 放大 banding；每一行只替换 dithering 策略，包括 rounding、scanline、RGB channel offset、2x2 ordered、8x8 Bayer、Interleaved Gradient Noise、Portal/Valve 风格 screen-space dither、显示器 bit-depth grid shift、blue noise triangular PDF、hash triangular noise 和 uniform noise。
+
+质量边界：源码未见明确许可证，并使用多个纹理输入用于 Bayer/blue-noise 等对比。dithering 结果与 gamma space、TAA、显示器 bit-depth、静态/动画状态强相关；知识库应把它作为选择方法的诊断工具，而不是声明某一行永远最佳。

@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：audio reactive、frequency texture、rect SDF、falling blocks、UI visualization、pulse。
 - 手册中应写清楚 `iChannel0` 是音乐输入，前端预览要有音频纹理或 fallback。
 - 可与 Sound pass 区分：本条读取音乐输入，不自己合成声音。
+
+## 质量审计记录
+
+审计结论：这是一个音乐输入驱动的 2D/伪 3D 视觉化案例，核心不是 sound pass 生成声音，而是读取 `iChannel0` 的频谱/波形纹理，把音乐能量映射到方块阵列、闪光和粒子上。
+
+教学拆解应从 `sampleMusic` 开始：它取两个固定频段平均值作为全局节奏，再进入 70 个 block 的实例化布局、深度偏移、`tickTime` 节拍和 `dust`/`shine` 辅助效果。这样可以讲清“音频反应式 shader”常见链路：采样音频纹理、降维成控制量、驱动形状/亮度/运动。
+
+质量边界：它依赖 music channel；如果前端没有提供频谱纹理或音频资产，只能看到弱化的默认动画。源码里没有明确统一许可证，整理入库时应保留来源链接与音频依赖说明。

@@ -44,3 +44,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：缺口是 SoundCloud `https://soundcloud.com/parmesanpiment/thylacine-train`；没有模型、视频、sound pass 或 volume 资源。视觉主体是程序 SDF/体积光，可继续分析。
 - 当前预览问题：静态截图能展示车厢和 godrays，但不能验证音乐输入，也不能覆盖反馈稳定后的完整光束历史。
 - 知识库用途：适合作为“列车车厢 SDF 室内场景”“半分辨率 godrays”“深度驱动 blur/合成”“musicstream 缺失但视觉可分析”的案例。
+
+## 质量审计记录
+
+审计结论：这篇应归入 procedural interior scene / half-resolution godray pipeline / musicstream-bound atmosphere piece。它不是模型列车或单纯后期光束，而是用 SDF 室内结构、窗外城市剪影和独立体积光 buffer 组织叙事。
+
+教学手册中建议按“空间结构 + 光束管线”讲：Common 里的 `train()` 用重复窗框、座椅和车厢盒体搭室内，`catenary()` 和 `city()` 生成窗外杆线/城市；Buffer A raymarch 主场景并把颜色与深度写出，Buffer B 半分辨率读取深度，沿视线采样 `shadow(p, SUNDIR)` 并乘 `phaseFunction` 累积 godrays，Buffer C 对远景做 depth-aware blur，Image 再叠色差、模糊光束、调色和 vignette。视觉中心是低角度太阳穿过重复车窗，而不是复杂几何数量。
+
+质量边界：源码未见明确许可证，metadata 含 SoundCloud musicstream。当前本地视觉链路足以学习 SDF 室内场景和 godray 合成，但声音输入需要独立 fallback；学习书中应把它放在“室内外明暗叙事/体积光后期”而不是车辆模型或音乐可视化章节。

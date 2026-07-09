@@ -50,3 +50,11 @@ Image 中有明确音乐/part 时间结构：`ibpm`、`per`、`g_part`、`g_beat
 - 资源判断：缺口是 Virgill SoundCloud musicstream；没有模型、视频、sound pass 或 volume。视觉主体和 CC0/MIT 注释链路已在源码中，适合作为可学习 demo 架构。
 - 当前预览问题：没有音乐同步时只能验证视觉帧，不能还原 part/beat 对 flash 和段落变化的完整驱动；前端应允许按时间点采样。
 - 知识库用途：适合作为“4KiB intro shader 架构”“高低 fbm buffer 缓存”“音乐时间线驱动画面段落”“synthwave 高度场山脉飞行”的案例。
+
+## 质量审计记录
+
+审计结论：这是 CC0 的 4KiB intro 移植/复刻风格案例，视觉主体依赖高低分辨率 fbm buffer 缓存、音乐时间线和 synthwave 高度场山脉。它适合放在 demoscene/多 pass 场景组织章节。
+
+教学拆解应先讲数据流：Buffer A/B 分别缓存不同尺度 fbm，Image pass 用 `hf` 采样高度、用 `rayMarch` 渲染山脉。再讲时间线：`ibpm/per/g_part/g_beat` 控制段落、flash、行星/火箭等元素出现。最后讲 `skyRender`、`groundRender`、`sceneRender` 如何把天空、地面网格、山体反射和内发光组合在一起。
+
+质量边界：musicstream 缺失会影响 part/beat 的完整体验；视觉强依赖作者调好的配色和时间点。手册中应把它作为 4KiB intro 架构研究，不要拆成通用山体算法。

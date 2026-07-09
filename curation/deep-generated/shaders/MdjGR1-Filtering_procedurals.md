@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code_mit
 - 标签建议：MIT、ray differentials、程序纹理过滤、footprint、自适应 supersampling、抗锯齿。
 - 教学中应保留 primary-ray 限制，避免夸大到完整路径追踪 filtering。
 - 可与 fwidth 等值线、texture mipmap、EWA/filtering 和 temporal aliasing 章节互相链接。
+
+## 质量审计记录
+
+审计结论：这篇应归入 procedural texture filtering / primary-ray differentials / MIT reference tutorial。它不是材质展示，而是非常明确地回答“ray traced/raymarched 程序纹理如何抗锯齿”的教学样本。
+
+教学手册中建议保留公式链路：主像素、右邻像素和上邻像素分别生成 camera ray；主 ray 命中表面后，把邻居 ray 与主命中点的切平面相交，得到 `ddx_pos/ddy_pos`，再转成 `ddx_uvw/ddy_uvw` 作为纹理 footprint。`sampleTextureWithFilter` 根据 `length(ddx_uvw-uvw)` 和 `length(ddy_uvw-uvw)` 选择 `sx/sy`，最多 `10x10` 次只对 `mytexture` 平均；左半屏保留未过滤 `sampleTexture`，右半屏显示过滤版。这样只增加程序纹理采样成本，不把相交、阴影、光照整体乘上超采样倍数。
+
+质量边界：源码明确 MIT License，复用要保留版权和许可声明。示例只覆盖 primary ray 的纹理 footprint；反射、折射、间接路径和时域过滤需要额外推导，学习书中不能把它写成完整路径追踪 filtering 方案。

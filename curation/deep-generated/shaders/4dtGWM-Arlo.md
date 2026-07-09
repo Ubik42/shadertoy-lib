@@ -95,3 +95,11 @@ Arlo 是“复杂 SDF 角色场景”的高价值案例，应该放在教学书�
 - Generated card: `curation/generated/shaders/4dtGWM-Arlo.md`
 - Local folder: `assets/love-top-1000/000126-4dtGWM-Arlo`
 - Thumbnail: `assets/love-top-1000/000126-4dtGWM-Arlo/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是受限授权的复杂 SDF 角色镜头案例，应放在 geometry.sdf-primitives-composition / advanced character SDF and ray differentials 节点。它的核心价值是展示角色建模、terrain、纹理过滤、简化阴影 SDF 和完整光照如何在单 pass 中协作。
+
+教学拆解应按模块讲：`mapArlo()` 用 ellipsoid、segment、Bezier tube、smooth min/max 和头部局部变换构造身体、长颈、尾巴、四肢、脚趾、眼睛和嘴鼻；`mapArloSimple()` 服务阴影查询，避免每条阴影 ray 都评估完整角色；`raycast()` 先用 bounding sphere 裁掉无效角色求值；`shade()` 计算 ray differentials，把命中点差分传给 `textureGrad/texcube`，解决 raymarched 表面纹理过滤和远处闪烁问题。材质层再叠皮肤区域、眼睛、高光、SSS 近似、地形和天空雾。
+
+质量边界：源码限制托管、分发、改作、产品使用、NFT 和 AI 训练；题材也是 fan-art。手册中应只做机制抽象和结构图，不把它作为可复制角色模板。

@@ -105,3 +105,10 @@ vec3 color = pow(picker_getRGB(iChannel0), vec3(2.2));
 最关键的是一个像素状态表。`picker_do()` 每帧读取 `texelFetch(sam, ivec2(0,0), 0)`，首次初始化为 HSV，之后 `data.xyz` 存 hue/saturation/value，`data.w` 存拖动模式。返回时只有 `(0,0)` 像素写入状态，其他像素写 0。对于 Shadertoy 这种没有传统 UI 控件和持久 CPU 侧状态的环境，这是极低成本的参数保存方式。
 
 UI 绘制同样适合教学。`sdBox` 判定 hue 竖条和 SV 方块，marker 用两个圆环距离叠出黑白边，保证在亮色/暗色背景上都能看清。Image pass 先把 HSV 转 RGB 后转线性空间参与 sphere/plane 渲染，最后 gamma 回显示空间，再叠加 picker。改写时可以把 `(0,0)` 扩展成多像素状态表，用来保存多组颜色、滑杆或枚举参数。
+
+## 质量审计记录
+
+- 分类确认：应归入 shader app/UI 工具/一像素状态保存章节。它不是三维球体渲染案例，球体只是颜色预览载体。
+- 技术可信度：已有分析准确覆盖 Common API、Buffer A `(0,0)` HSV 状态、拖动模式、SDF UI 绘制、HSV->RGB、线性渲染和 MIT 许可。需要保留 `piker_draw` 拼写源流说明。
+- 学习价值：适合作为 Shadertoy 交互控件模板。读者能学到如何把鼠标 UI、持久状态和业务渲染解耦。
+- 对照关系：可与 Battleships、Hangman CNN、Input Mouse、shader GUI 字体系统对照；本例代表最小参数控件。

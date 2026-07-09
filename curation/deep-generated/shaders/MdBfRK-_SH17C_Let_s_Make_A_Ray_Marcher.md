@@ -93,3 +93,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/MdBfRK-_SH17C_Let_s_Make_A_Ray_Marcher.md`
 - Local folder: `assets/love-top-1000/000148-MdBfRK-_SH17C_Let_s_Make_A_Ray_Marcher`
 - Thumbnail: `assets/love-top-1000/000148-MdBfRK-_SH17C_Let_s_Make_A_Ray_Marcher/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是交互式 shader 教程容器与最小 ray marcher 学习路线的双重案例，源码没有明确统一许可证。它应作为“教程型 Shadertoy 工程”重点样本，而不是只归到 raymarching 效果。
+
+教学拆解应分两条线：raymarch 线从 `Sphere/Scene`、相机 ray、sphere tracing loop、差分法线到 Lambert/ambient/gamma；教程容器线从 Buffer A 的 packed text、pages、buttons、diagram、buffer state，到 Image wrapper 将用户 `_mainImage` 裁进预览框并叠加 UI。两条线共同说明如何在 shader 内构建学习环境。
+
+质量边界：本地 viewer 只能预览默认页面，完整交互依赖字体 atlas、鼠标和 Shadertoy editor；文本数据高度压缩，维护成本高。手册中应拆成“最小 ray marcher”与“shader 内交互教程 UI”两个知识条目。

@@ -73,3 +73,11 @@ Buffer B 是景深层：`getCoC` 使用类似 GPU Gems 的 circle of confusion �
 - Generated card: `curation/generated/shaders/wtlfz8-Unstable_Universe.md`
 - Local folder: `assets/love-top-1000/000140-wtlfz8-Unstable_Universe`
 - Thumbnail: `assets/love-top-1000/000140-wtlfz8-Unstable_Universe/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 SDF 主渲染、深度写出、景深、径向模糊和色差串联的多 pass 后处理案例，源码没有明确统一许可证。它应放在 material.postprocess-color / cinematic multipass 节点，而不是单一 SDF 材质或宇宙题材分类。
+
+教学拆解应按 pass 职责讲：Buffer A 负责 SDF 场景、反射补光、近场辉光，并把距离写入 alpha/w；Buffer B 用 CoC 和 golden-angle taps 做景深，关键输入就是 Buffer A 的深度；Buffer D 在 DOF 结果上做径向 blur 和 RGB 偏移色差；Image pass 只负责输出。这个结构适合讲“主渲染 pass 如何把深度交给电影化后处理链”。
+
+质量边界：原描述已有跨机器黑屏线索，Buffer A 中全局累积、反射步进和精度风险需要记录；DOF 是单层深度近似，遮挡边缘会出现 halo。手册中应配 Buffer A/B/D 对比图，而不是只展示最终效果。

@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code_free
 - 标签建议：Coxeter group、triangle tiling、hyperbolic geometry、Poincare disk、reflection folding、free license。
 - 手册中建议画出 `p/q/r -> reflection planes -> fold -> edge distance`。
 - 可与 Escher/Droste 放在相邻高级章节：两者都用非普通平面几何，但技术路径不同。
+
+## 质量审计记录
+
+审计结论：这是 free license 标注的 Coxeter triangle group tiling 教程案例。它适合放在非欧几何/反射折叠章节，解释球面、欧氏、双曲 tiling 如何由同一组 `p/q/r` 参数驱动。
+
+教学拆解应按 `p/q/r -> space type -> reflection planes -> fold -> edge distance` 讲：`init` 计算反射平面和基本三角域，`fold` 反复把点折回基本域，`color` 再在 Poincare/stereographic 映射后的点上画基本域边界。`animUVW` 提供连续变化的基点动画。
+
+质量边界：输出是黑白线稿，非欧度量推导门槛高；参数变化会影响线宽和 AA。手册中应把它与普通 repeat/mod tiling 区分开。

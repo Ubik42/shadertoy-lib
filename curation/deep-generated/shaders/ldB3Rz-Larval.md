@@ -65,3 +65,11 @@ Cubemap 反射提供冷色环境，是这篇区别于纯分形公式图案的地
 - 为 KIFS 章节补 `abs -> scale -> offset -> rotate` 的迭代示意。
 - 把 orbit trap 上色和 closest-ratio 外发光分开讲，避免混成一个“bloom”概念。
 - 在前端输入信息中标注 cubemap 对冷暖关系的重要性。
+
+## 质量审计记录
+
+审计结论：这是 KIFS 分形折叠、orbit trap 发光和 cubemap 环境反射组合案例，源码标注 CC BY-NC-SA 3.0。它应作为分形材质章节的重点样本，区别于硬边 Menger/Mandelbox 类型。
+
+教学拆解应分三层：`GetSceneDistance` 的 `abs -> scale -> offset -> rotate` 迭代生成有机形体；orbit trap `fTrap` 提供内部亮点和橙色发光；`Raycast` 记录 `distance/t` 最小值，为未命中的轮廓区域提供外发光。Cubemap 反射负责把抽象发光体放进冷色环境中。
+
+质量边界：形体参数语义弱，透明与内发光都是近似，外观依赖 cubemap。手册中应把 orbit trap 上色和 march closest-ratio glow 分开讲，避免统称为 bloom。

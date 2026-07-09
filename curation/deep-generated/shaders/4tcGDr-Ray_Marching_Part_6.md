@@ -50,3 +50,13 @@ deep_status: reviewed_visual_and_code
 - 标签建议：raymarch 教程、SDF primitive、CSG difference、中心差分法线、Phong、view matrix。
 - 手册中应把这条放在早期基础章节，作为 SDF/CSG 的清晰参考。
 - 可与艺术型 raymarch 区分：本条优先教概念分层和函数边界。
+
+## 质量审计记录
+
+审计结论：这条是基础教学骨架，价值在函数边界清晰，而不是视觉复杂度。它应放在 SDF 学习路线早期，作为 primitive、CSG、sphere tracing、normal、camera 和 Phong 的一页完整最小范例。
+
+教学拆解建议沿代码顺序讲。先用 `sphereSDF/boxSDF/cylinderSDF` 建立基础 primitive，再用 `unionSDF/intersectSDF/differenceSDF` 对应 min/max/max(a,-b)，然后进入 `sceneSDF` 的 `intersect(cube,sphere) - union(cylinders)` 三向穿孔示例。外侧六个小球适合展示“平移后 union”的直观效果。
+
+渲染链路也很适合做教材：`rayDirection` 在 view space 中生成光线，`viewMatrix` 把光线转到 world space，`shortestDistanceToSurface` 做 255 步 sphere tracing，`estimateNormal` 用中心差分，`phongIllumination` 叠两个移动点光。后续章节可以在它之上逐步加入材质 ID、smooth CSG、shadow 和 AO。
+
+质量边界：它没有材质 ID、阴影、AO、纹理或 smooth blend，返回的颜色主要是法线 debug 与 Phong 教学。源码没有显式宽松许可证声明，但描述链接到 Jamie Wong 的 ray marching 教程；知识库应把它标为教程参考，适合学习结构，不直接当成项目资产。

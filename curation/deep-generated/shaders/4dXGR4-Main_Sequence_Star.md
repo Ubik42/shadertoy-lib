@@ -7,7 +7,7 @@ author: flight404
 source_url: https://www.shadertoy.com/view/4dXGR4
 local_folder: assets/love-top-1000/000482-4dXGR4-Main_Sequence_Star
 render_sample: artifacts/render-samples/4dXGR4-Main_Sequence_Star.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_music_screen_space_star_corona_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ deep_status: reviewed_visual_and_code
 核心做法是极坐标噪声。屏幕点被转成 `angle` 和 `dist`，组成三维噪声坐标；两组不同分辨率的 `snoise` 被多 octave 累加成 `fVal1/fVal2`，再乘径向衰减并平方放大，生成围绕圆盘外缘的破碎日冕。圆盘内部不是 raymarch 球体，而是用近似球面变形 `f` 把纹理坐标拉成弧面，再用纹理绿色通道扰动横向偏移，制造表面流动错觉。
 
 它的教学亮点是“承认 2D，但把 2D 做像 3D”。边缘日冕负责打破圆形轮廓，内部纹理负责暗示球面，径向 glow 负责把主体和背景融合。相比真正的体积恒星，它不能换视角，也没有真实光学；但作为低成本太阳、魔法球、能量盾、爆炸核心的基础模板，它非常清楚。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“屏幕空间发光星体 / 音频呼吸”。本地样张是正面恒星圆盘、颗粒状表面和厚重日冕；源码没有球体 raymarch，而是用极坐标 `angle/dist`、多 octave `snoise()`、纹理扰动和径向遮罩完成 2D 合成。
+
+技术重点是日冕和内部圆盘的分工。外缘的 `corona` 来自两组不同尺度噪声乘以径向衰减并平方增强，负责打散圆形轮廓；圆盘内部用近似球面变形 `f` 和 `iChannel0` 纹理采样制造表面流动。`iChannel1` 的 music/FFT 频段只驱动 `brightness` 和 `radius`，属于低成本动态控制。
+
+本地源码未见明确开源许可文本；知识库中按学习分析归档。它应作为低成本恒星/能量球模板，而不是天体物理或体积恒星案例。

@@ -74,8 +74,8 @@
 | 技术实现/几何生成/解析几何求交 | 8 |
 | 技术实现/渲染与材质/路径追踪 | 8 |
 | 技术实现/状态与模拟/多 Pass 管线 | 8 |
+| 技术实现/状态与模拟/时间累积 | 8 |
 | 技术实现/运行能力/依赖外部媒体 | 7 |
-| 技术实现/状态与模拟/时间累积 | 7 |
 | 技术实现/程序信号/Hash_随机 | 6 |
 
 ## 技术簇与合并阅读
@@ -339,7 +339,7 @@ GI 的历史累积可以按命中点位置重投影，而不是简单屏幕空�
 
 **对照阅读**
 
-#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI...、#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...
+#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI...
 
 **边界与注意**
 
@@ -452,7 +452,7 @@ AO 可以理解为半球方向中被遮挡的比例。；简单几何体的遮�
 
 **对照阅读**
 
-#799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo、#209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#475 stochastic path tracer v1 / 教学型随机路径追踪器
+#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo、#209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader、#475 stochastic path tracer v1 / 教学型随机路径追踪器
 
 **边界与注意**
 
@@ -490,7 +490,7 @@ SDF 曲率可以从邻域采样估计，不一定需要解析二阶导数。；�
 
 **对照阅读**
 
-#426 GLSL smallpt / GLSL 版 smallpt path tracer、#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader
+#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...、#209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader、#426 GLSL smallpt / GLSL 版 smallpt path tracer、#823 Sphere - occlusion / 解析球体环境遮蔽教学 shader
 
 **边界与注意**
 
@@ -528,7 +528,7 @@ Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析
 
 **对照阅读**
 
-#250 Path traced GI / 多 buffer path traced GI 实验、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#426 GLSL smallpt / GLSL 版 smallpt path tracer、#407 More spheres / 简单但完整的彩球 path tracer
+#250 Path traced GI / 多 buffer path traced GI 实验、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#407 More spheres / 简单但完整的彩球 path tracer、#426 GLSL smallpt / GLSL 版 smallpt path tracer
 
 **边界与注意**
 
@@ -566,7 +566,7 @@ Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析
 
 **对照阅读**
 
-#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#250 Path traced GI / 多 buffer path traced GI 实验、#426 GLSL smallpt / GLSL 版 smallpt path tracer、#475 stochastic path tracer v1 / 教学型随机路径追踪器
+#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#250 Path traced GI / 多 buffer path traced GI 实验、#430 Shiny sphere lights / 解析几何灯光 demo、#426 GLSL smallpt / GLSL 版 smallpt path tracer
 
 **边界与注意**
 
@@ -618,7 +618,7 @@ Image pass 维护 SPH 27 个球。每一秒用 spI = floor(mod(time, float(SPH))
 - 深读：[doc](../../../deep-generated/shaders/ldSSzV-Wet_stone.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_wet_stone_material_quality）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、PBR_BRDF
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -680,7 +680,7 @@ W(vec2 p) 是核心 warp：坐标先放大，然后三轮叠加 cos(p.yx*3...) �
 
 **对照阅读**
 
-#75 Wet stone / 程序化湿石材质/形体 shader、#823 Sphere - occlusion / 解析球体环境遮蔽教学 shader、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#407 More spheres / 简单但完整的彩球 path tracer
+#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#75 Wet stone / 程序化湿石材质/形体 shader、#823 Sphere - occlusion / 解析球体环境遮蔽教学 shader、#250 Path traced GI / 多 buffer path traced GI 实验
 
 **边界与注意**
 

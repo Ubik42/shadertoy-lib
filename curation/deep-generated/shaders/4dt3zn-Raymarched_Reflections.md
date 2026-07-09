@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：SDF 反射、二次 raymarch、圆角盒重复、反射成本控制、soft shadow、教学示例。
 - 教学中应明确 normal 偏移防止自相交，这是反射 ray 的关键细节。
 - 可与 PBR 反射、屏幕空间反射、path tracing 反射章节互相连接。
+
+## 质量审计记录
+
+审计结论：这篇应归入 SDF raymarched reflection tutorial / single-bounce reflected ray / repeated rounded-box teaching scene。它是反射流程教材，不是完整 PBR 或多次反射渲染器。
+
+教学手册中建议照源码流程讲：`map` 把空间 `fract` 成重复 cell，用 `floor(p)` hash 产生随机偏移，再用近似圆角盒距离提供大量可见反射面；第一跳 `trace` 用 96 步和更严阈值命中主表面，计算 normal、cell color、点光和 soft shadow；第二跳把 view ray 用 `reflect(rd,sn)` 反射，从 `ro + sn*.003` 微偏移后进入 `traceRef`，只用 48 步和更松阈值取得反射命中颜色，再按 35% 加回主颜色。阴影只算第一跳，是这篇有意展示的成本取舍。
+
+质量边界：源码未见明确许可证。反射只有一次，反射命中点不算阴影、粗糙度、能量守恒或 Fresnel；学习书中应把它作为 SDF 反射入门，再连接到粗糙反射、SSR、PBR 和 path tracing。

@@ -115,3 +115,10 @@ vec3 col = textureNoTile(iChannel0, (4.0+4.0*s)*uv+iTime*0.1, f).xxx;
 `textureGrad` 是关键工程点。因为采样坐标 `uv + v*o.zw` 在 cell 间随机跳变，如果让 GPU 自动推导 mip 导数，过滤会受到随机偏移污染；源码先保存原始 `dFdx/dFdy(uv)`，再传给 `textureGrad`，让 mip 选择跟原始连续 uv 一致。这是去重复采样在真实材质里能稳定工作的前提。
 
 多采样平均会把纹理洗灰，所以源码做了 contrast preserving average：用固定 `mean` 和 `sqrt(w2)` 归一化，让 9 个随机样本混合后仍保留对比度。教学练习可以固定 `v=0/1` 对比普通平铺和 no-tile，再关闭 contrast preserving 看画面如何发灰。源码为 MIT，可作为工程化 texture bombing 的好模板。
+
+## 质量审计记录
+
+- 分类确认：保持在 `systems.texture-media` 下合理，教学书里应细分为“纹理去重复 / texture bombing / no-tile sampling”。它不是全程序纹理生成。
+- 技术可信度：现有分析准确抓住 Voronoi cell 随机偏移、3x3 加权采样、`textureGrad` 保留导数和 contrast preserving average。需要强调它隐藏 tiling，但不能凭空创造新的结构语义。
+- 学习价值：非常适合工程材质章节。读者能学到小贴图铺大面积时的实际痛点，以及如何用采样策略、mipmap 导数和对比度保持改善重复感。
+- 对照关系：可和 procedural noise 纹理、triplanar displacement、普通 tiling 材质对照。它补充的是“采样函数本身就是材质系统的一部分”。

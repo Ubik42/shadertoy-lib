@@ -52,3 +52,10 @@ Sound pass 使用同一类分形/随机思路：`x=1.3/abs(x)-1.` 迭代 23 次�
 - 教学书中在“程序声音 shader”章节记录它的 image/sound 双 pass 结构。
 - 可补空间反演公式 `p / dot(p,p)` 对形体尺度的直观解释。
 - 前端标签建议补 inversion-fractal、industrial-tunnel、distance-glow-accumulation、shader-sound-pass。
+## 质量审计记录
+
+审计结论：这篇应归入 inversion fractal tunnel / shader sound pass。它是音画一体的小型工业机器片段，视觉核心是 `p/dot(p,p)` 空间反演，声音核心是独立 sound pass 中的 fractal noise。
+
+教学手册中建议把 image 与 sound 分别讲：Image 的 `de` 用 `dotp=dot(p,p)`、`p=p/dotp*scale` 做球面反演，再用 `sin(p+...)` 周期化空间，三轴管距离和 `length(p*p*p)` 生成机器腔体；`raymarch` 只追到短距离，但用 `st+=max(0,.04-d)` 累积靠近距离场的 glow，叠加扫描线、随机闪烁和 60 秒淡出。Sound pass 的 `mainSound` 通过 `x=1.3/abs(x)-1` 迭代、随机噪声、pulse 和启动噪声构造同主题机械声。
+
+质量边界：源码未见明确许可证。前端如果只展示画面会漏掉作品设计的一半，应在运行能力里标为 image+sound；教学书中把它放到程序声音章节。

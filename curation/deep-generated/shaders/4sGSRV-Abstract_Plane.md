@@ -48,3 +48,11 @@ shading 部分展示了抽象场景如何补可信度：triplanar 纹理给表�
 - 标签建议：二阶距离差、beveled Voronoi、抽象平面、triplanar bump、伪环境映射、路径相机。
 - 教学中应强调它不是自然地形，而是 tile-based abstract surfacing。
 - 可与普通 Voronoi、cellular bump、crystal surface 案例建立索引。
+
+## 质量审计记录
+
+审计结论：这篇应归入 second-order tile surfacing / beveled Voronoi heightfield / abstract triplanar material plane。它不是自然地形，而是把随机 3D tile 的二阶距离差铺到 warped plane 上形成晶体/碎片表面。
+
+教学手册中建议重点讲 `cellTile` 的二阶差：四个 `drawObject` 经过局部旋转/变换后得到距离集合，`min(v.z,v.w)-min(v.x,v.y)` 近似“次近 - 最近”的 beveled Voronoi 边界；同一套逻辑在 `map` 中作为高度扰动 `(.5-cellTile(p))*1.5`，在 `cellTileColor` 中作为局部颜色 id。shading 通过 triplanar 纹理、`texBump`、AO、`curve` 缝隙阴影、两盏跟随相机的点光和伪 `envMap` 补可信度。
+
+质量边界：源码未见明确许可证，依赖一张纹理。学习书中应把它放在 Voronoi/cellular surfacing 之后，强调它是 tile-based abstract surfacing，不是地貌模拟或传统高度图地形。

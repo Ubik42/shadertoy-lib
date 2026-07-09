@@ -83,3 +83,11 @@ VCR distortion 是一个单 pass 老录像带劣化滤镜。它对视频 uv 做�
 ### 学习建议
 
 读它时把 `getVideo` 和后处理层分开。先关闭噪声、扫描线和暗角，只观察 uv shift；再逐层打开 `stripes`、`noise`、vignette。复用时可再补 chroma shift 和 frame feedback，让 VHS 感更完整。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 4.0 的单 pass VCR/VHS 视频劣化滤镜，应放在 material.postprocess-color / analog video distortion 节点。它不依赖反馈历史，而是用当前视频帧、噪声纹理和时间函数模拟老录像带的同步不稳、磁带噪声和屏幕显示缺陷。
+
+教学拆解应按 uv 失真和屏幕合成两层讲：`getVideo()` 用随时间移动的 y-window 造成局部水平拉扯，用 `vShift` 和 `mod` 模拟垂直同步跳动；`screenDistort()` 做桶形屏幕曲率；后处理再依次叠加横向 `stripes()`、滚动雪花噪声、暗角和扫描线亮度调制。学习者应先只观察 uv shift，再逐层恢复噪声与屏幕层。
+
+质量边界：没有 frame feedback，因此真实磁带拖尾和残影有限；素材亮度也会影响噪声观感。手册中应把它和 CRT、Video Glitch、chroma shift 类条目对照，形成模拟视频风格化小节。

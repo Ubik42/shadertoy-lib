@@ -79,3 +79,11 @@ Pass 结构如下：
 ### 学习建议
 
 先单独调 `raySource`、`rayRefDirection` 和 seed，看光束方向和条纹如何变化。要接入真实场景时，需要另加深度/遮挡 mask，否则只能作为背景层或风格化 overlay。
+
+## 质量审计记录
+
+审计结论：这是轻量 2D screen-space light rays 函数样本，应放在 material.postprocess-color / screen-space atmospheric overlay 节点。它不做遮挡、不读深度，也不做真实体积积分，而是用方向角条纹和距离衰减生成可动画背景光束。
+
+教学拆解应围绕 `rayStrength()`：先从光源到像素得到方向向量，再与参考方向求夹角余弦；两组不同 seed 的 `sin/cos` 在角度域里制造亮暗条纹，距离项控制远处衰减；`mainImage()` 叠加两个屏幕外光源，再按 `coord.y` 做蓝绿色衰减，得到水下或雾中 god rays 的印象。它适合被抽成一个可参数化小函数。
+
+质量边界：没有遮挡 mask 时光束不会被物体切断，只适合作背景、UI 或风格化 overlay。手册中应和真正体积光、radial blur god rays 分开，突出它“便宜、短、可调”的定位。

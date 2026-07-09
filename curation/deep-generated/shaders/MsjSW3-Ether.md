@@ -7,7 +7,7 @@ author: nimitz
 source_url: https://www.shadertoy.com/view/MsjSW3
 local_folder: assets/love-top-1000/000481-MsjSW3-Ether
 render_sample: artifacts/render-samples/MsjSW3-Ether.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_minimal_implicit_ether_quality
 ```
 
 ## 视觉判断
@@ -47,3 +47,11 @@ deep_status: reviewed_visual_and_code
 颜色累积公式 `cl = cl*l + smoothstep(2.5, .0, rz)*.7*l` 把靠近隐式体的位置染亮，`l` 又来自局部变化的青紫色权重。步进 `d += min(rz,1.)` 让 ray 随隐式值向前推进，但不会做严格命中判断。结果像半透明以太团块，因为边界亮、内部雾化、外部黑。
 
 手册中可把它作为“视觉上像体积，但不是物理体积”的例子。复用时适合背景、能量块、魔法雾；如果需要稳定几何、交互碰撞或真实光照，就要换成严格 SDF 或完整体积积分。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“极简隐式体 / 梯度发光”。本地样张是黑底蓝紫色软体发光结构；源码只有一个 Image pass，核心是 `map()` 的旋转正弦隐式函数和主循环 6 次步进。
+
+它的学习价值在“少量代码制造体积错觉”。`rz = map(p)` 给出可步进的近似距离，`rz - map(p+.1)` 估计局部变化并转成青紫色高光，`smoothstep(2.5,.0,rz)` 让靠近隐式体的区域变亮。它没有物理透明度、散射系数或严格 SDF，因此应作为轻量特效条目，而不是体积积分基础。
+
+源码包含 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License 注释。知识库中按 CC BY-NC-SA 案例标记，适合学习结构和视觉思路。

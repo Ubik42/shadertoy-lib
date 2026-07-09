@@ -51,3 +51,11 @@ deep_status: reviewed_visual_and_code_restricted_source
 - 给出三步练习：无 warp、单次 warp、迭代 warp，对比复杂度增长。
 - 记录受限源码标记，在前端详情和手册里保持授权提示。
 - 和 domain warp noise、reaction-diffusion、fluid sim 类抽象图案区分清楚。
+
+## 质量审计记录
+
+审计结论：这是迭代屏幕空间坐标 warp 与正弦调色案例，源码描述含使用限制。它应作为抽象色场/psychedelic 背景的基础案例，强调反馈式坐标扰动，而不是流体模拟或材质系统。
+
+教学拆解应按复杂度递增：先用坐标直接映射 RGB，再做一次正弦位移，最后进入 39 次迭代反馈。多个 `cosRange` 控制不同时间尺度，避免所有参数同步循环；最终 warped coordinate 直接进入 `sin` 调色。
+
+质量边界：无几何、无光照、无可分离材质层，alpha 语义也不适合作为透明。手册与前端应保留受限源码提示，只讲技术结构，不把它列为自由复用模板。

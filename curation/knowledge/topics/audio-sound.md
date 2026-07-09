@@ -1,7 +1,7 @@
 # Audio / Sound
 
 - Topic ID: `audio-sound`
-- Indexed shaders: 102
+- Indexed shaders: 96
 - Query: `npm run knowledge:query -- --topic=audio-sound --limit=12`
 
 ## Learning Use
@@ -54,7 +54,6 @@ Sound pass、GPU 合成音乐、频谱输入和音画同步。
 | Miracle Snowflakes | 带静音 sound 草稿遗留的雪花场景 shader | `Xsd3zf` | foxes | 222 | [doc](../../deep-generated/shaders/Xsd3zf-Miracle_Snowflakes.md) | 一个带静音 sound 草稿遗留的雪花场景 shader。它用径向噪声和多层 raycast 生成大量六角冰晶雪花，按深度和旋转叠加在蓝色夜空中；sound pass 保留了歌曲改编和合成器结构，但当前版本实际未输出音乐。 |
 | starDust | 很暗，画面像穿过黑色几何隧道或星尘通道，右下角有像素字体 AN... | `4sSSWz` | and | 221 | [doc](../../deep-generated/shaders/4sSSWz-starDust.md) | 一个 Shadertoy demoscene intro。它用时间驱动的平面相交和暗色几何通道生成视觉，用 bitmap 函数绘制 AND'14 标志，并在 sound pass 中实现鼓、贝斯、lead 和滤波压缩的完整电子音乐。 |
 | Input - Sound | Shadertoy 声音输入教学 shader | `Xds3Rr` | iq | 219 | [doc](../../deep-generated/shaders/Xds3Rr-Input_-_Sound.md) | 一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为 waveform，并把频谱转成彩色竖条，把 waveform 叠成白色曲线。适合学习 Shadertoy 音频输入契约、texelFetch 离散采样和最小音频可视化结构。 |
-| Giant Ventifacts Of Calientis V | 一幅程序化科幻沙漠插画 | `7dGfWW` | msm01 | 219 | [doc](../../deep-generated/shaders/7dGfWW-Giant_Ventifacts_Of_Calientis_V.md) | 一幅程序化科幻沙漠插画。shader 用 2D SDF 圆和三角形画行星、飞船与车辆，用 fbm 和纹理层叠生成风蚀岩柱、沙丘、尾迹和大气光，并用时间变量把它做成带音乐语境的横向科幻场景。 |
 | Neptune Racing | 带声音的外星地形竞速飞行 shader | `XtX3Rr` | Dave_Hoskins | 218 | [doc](../../deep-generated/shaders/XtX3Rr-Neptune_Racing.md) | 一个带声音的外星地形竞速飞行 shader。它用纹理高度场和 turbulence 生成地表，通过 sphere tracing 的 8 层 alpha/distance stack 做抗锯齿和景深，再叠加行星、星空、云层、飞行相机和程序引擎音。 |
 | pixelScreen | LED 屏幕音频可视化与 bloom 管线 | `XdG3Wc` | and | 216 | [doc](../../deep-generated/shaders/XdG3Wc-pixelScreen.md) | 一个 LED 屏幕音频可视化与 bloom 管线。shader 把音乐频谱沿 Hilbert curve 映射成像素屏内容，再通过多级降采样生成 bloom 和 anamorphic flare，最终叠加色差、噪声、logo 和 tone mapping。 |
 | Sunset Drive Unlimited | Shadertoy 内的可玩 synthwave endles... | `wtS3W3` | spolsh | 212 | [doc](../../deep-generated/shaders/wtS3W3-Sunset_Drive_Unlimited.md) | 一个 Shadertoy 内的可玩 synthwave endless racer。它用反馈 buffer 存游戏状态和键盘输入，用 raymarch 渲染公路、车辆、coin 与网格地形，再通过单独 UI/后期 pass 合成标题、分数、色差、桶形畸变和音乐氛围。 |
@@ -63,6 +62,7 @@ Sound pass、GPU 合成音乐、频谱输入和音画同步。
 | Weather | 快速海上天气 shader | `4dsXWn` | Dave_Hoskins | 204 | [doc](../../deep-generated/shaders/4dsXWn-Weather.md) | 一个快速海上天气 shader。它用固定步数穿过云层体积生成大片云和太阳散射，用多层波函数生成海面法线，再把天空采样作为海面反射；云量参数同时驱动雨、闪电、远雾和镜头光斑，形成从阴雨到透光海面的动态天气。 |
 | [NV15] Impact | 包含自生成音频的行星撞击短片 | `ltj3zR` | cabbibo | 196 | [doc](../../deep-generated/shaders/ltj3zR-_NV15_Impact.md) | 一个包含自生成音频的行星撞击短片。视觉上用 SDF 行星、小行星轨道、体积 corona、星云噪声和手写像素标题表现从宁静到撞击的过程；声音 pass 用合成 chime、bass、和弦与噪声爆炸同步构成完整的音画循环。 |
 | E1M1 - Hangar | 用 GLSL 复刻 Doom E1M1 起始房间的 shader | `lsSXzD` | P_Malin | 195 | [doc](../../deep-generated/shaders/lsSXzD-E1M1_-_Hangar.md) | 一个用 GLSL 复刻 Doom E1M1 起始房间的 shader。它把关卡拆成 sector、墙面、地板、sprite 和相机控制，并额外用 sound pass 合成音乐，适合作为“在片元着色器里重建老游戏场景和交互”的复杂案例。 |
-| Hexagone | 音频反应的六角线网 shader | `wsl3WB` | BigWIngs | 192 | [doc](../../deep-generated/shaders/wsl3WB-Hexagone.md) | 一个音频反应的六角线网 shader。它用六角坐标系生成 cell-local 距离场，通过 XOR 组合多组邻近六角，再把音频和时间映射到层级缩放、旋转、颜色和亮度，得到迷幻发光网格。 |
 | [SH16C] Contra | 这是一个把 Contra 横版动作游戏压进 Shadertoy... | `XltGDr` | knarkowicz | 189 | [doc](../../deep-generated/shaders/XltGDr-_SH16C_Contra.md) | 这是一个把 Contra 横版动作游戏压进 Shadertoy 的多 pass 作品。它用 Buffer A 的固定像素保存玩家、敌人、子弹、Boss、桥和关卡状态，用 keyboard 驱动移动、跳跃、趴下、潜水和射击，用三个渲染 buffer 分层绘制背景、角色、特效和 UI，最后在 Im... |
 | 4D Beats | 音频同步的 4D 网格发光 shader | `tfK3Dy` | mrange | 187 | [doc](../../deep-generated/shaders/tfK3Dy-4D_Beats.md) | 一个音频同步的 4D 网格发光 shader。它用 BPM 驱动时间相位，在反演折叠空间里累积球点、圆环和轴线 glow，生成随节拍展开的对称能量结构。 |
+| Techno Song (sound) | GPU techno song + 可视化界面 | `sls3WM` | athibaul | 185 | [doc](../../deep-generated/shaders/sls3WM-Techno_Song_sound_.md) | 一个 GPU techno song + 可视化界面。Common 中实现鼓、贝斯、琶音、lead、verse/drop/chorus 编排，Sound pass 输出整首歌，Image pass 绘制唱盘、pad 和波形作为音乐 UI；当前已完成视觉和代码审阅，音频部分仍需要实际播放或导出样... |
+| Shiny sphere lights | 解析几何灯光 demo | `ltjGDd` | shaderology | 184 | [doc](../../deep-generated/shaders/ltjGDd-Shiny_sphere_lights.md) | 一个解析几何灯光 demo。它用 27 个球构成阵列，每秒选一个球作为发光球，结合解析相交、面积阴影、环境遮蔽和一次反射，展示球面光源在简单几何场景中的柔和阴影与高光。 |

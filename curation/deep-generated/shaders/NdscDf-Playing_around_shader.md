@@ -50,3 +50,11 @@ Image pass 才真正决定最终观感。`blur2` 用 150 次近似黄金角散�
 - 前端源码入口应标注当前主路径是 `lens` 和 Image 后期，避免读者误以为所有 DE 函数都参与主效果。
 - 可作为“实验草稿型 shader 如何阅读”的案例：先找 main path，再判断未使用/弱使用函数。
 - 教学书中可放到 postprocess/color grading 章节，而不是纯分形章节。
+
+## 质量审计记录
+
+审计结论：这篇应归入 experimental generator-plus-postprocess / bokeh blur and chromatic aberration / shader archaeology reading case。它不是干净的分形章节核心样例，而是“草稿型抽象图案如何被镜头后期塑形”的案例。
+
+教学手册中建议分两 pass 讲：Buffer A 虽然保留大量 DE、fold、Voronoi 函数，但当前视觉主路径是 `lens` 与 15 个随机 offset 的旋转累加，生成 ring、box、分形光斑和高能粒子；Image pass 才决定成片风格，`blur2` 用 150 次散布采样做大半径能量扩散，随后 20 次中心径向 RGB 分离制造强 chromatic aberration，再经曝光、sigmoid、ACESFilm 和 gamma 压进屏幕。
+
+质量边界：源码未见明确许可证，原描述与标签信息弱。文档应明确哪些函数是主路径、哪些更像实验残留；它的后期成本很重，不适合作为轻量实时模板。学习价值在阅读方法：先追 `mainImage` 真实调用链，再判断命名复杂的函数是否真的参与最终画面。

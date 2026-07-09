@@ -111,3 +111,10 @@ Common pass 里 `makeStr(func_name)` 展开为一个返回 float mask 的函数�
 ### 学习建议
 
 读它时先只新增一个自己的 `makeStr`，理解宏如何展开，再看动态数字。实际工程里适合用它打印 shader 调试数值、状态标签和少量 UI 文案；如果要显示长篇内容，应转向离线编码或外部文本渲染方案。
+
+## 质量审计记录
+
+- 分类确认：保持在 `systems.shader-app-game-ui` 下合理，教学书里应细分为“宏式文本 DSL / shader 调试文字工具”。它不是视觉特效，也不是长文本压缩系统。
+- 技术可信度：现有分析准确说明了 Common 宏、`_char` 图集采样、`makeStr`、动态 int/float 参数、小数打印和 Image pass 展示。需要继续提醒 `_decimal` 成本和舍入问题。
+- 学习价值：非常适合作为本地 shader viewer 工具化章节。读者能学会在没有字符串类型的 GLSL 中组织可维护的短文本、参数标签和调试输出。
+- 对照关系：可和 Sprite Sheet Text、SDF Texture Font、Numbers 对照。它的核心取舍是源码可读和短文本维护，长文本效率与复杂排版并不是它的强项。

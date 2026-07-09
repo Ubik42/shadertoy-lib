@@ -44,3 +44,11 @@ deep_status: reviewed_visual_and_code
 `impactLU[58]` 是很好的“无字体资源文字”案例。数组里每个数字编码一个小方块的 x/y 和符号，`getTextLookup()` 解码坐标，`impact()` 用三层尺寸变化的方块拼出 IMPACT 字样，并通过 `stillness` 和 `textFade` 做抖动/淡出。这种写法笨但可靠，适合 4k/demo 或不能依赖字体纹理的 shader 短片。
 
 Sound pass 不是外部音乐资源。`mainSound()` 复用同样的 loop 进度 `per`，分别计算 `peaceTone`、`cometTone`、`textTone`、`explosionTone`、`finalTone`，再把 `chimeTrack()`、`chord()`、`bass()`、噪声爆炸和最终和弦混合。学习价值在于“音频不是后配，而是 shader 时间线的一部分”。局限是代码综合了多个片段，声音和视觉在 Shadertoy 运行时还可能有启动同步偏差；前端索引应把它标为 audiovis/time-line 案例，而非只看截图。
+
+## 质量审计记录
+
+审计结论：这篇应归入 audiovisual procedural short / planet-impact SDF / shader-generated sound。它的核心不是单张行星图，而是视觉、标题和 sound pass 共享时间线的短片结构。
+
+教学手册中建议按“时间线驱动”讲：`loopTime`、`impactTime`、`whiteTime` 控制彗星接近、撞击白闪、淡入淡出和声音段落；`sdPlanet` 在 sphere SDF 上叠 triNoise 和正弦扰动，`map` 把主行星与小撞击体做 union；`overlayFog` 沿视线采样 20 步，累积 corona、星云噪声和靠近小行星方向的彩色雾。标题不是字体贴图，而是 `impactLU[58]` 手写像素查表。`mainSound` 同步合成 chime、bass、chord、noise explosion 和 final tone，适合放进“shader 内叙事与音画同步”章节。
+
+质量边界：源码未见统一明确许可证，并且注释标出多处来自 IQ、AND、Dave Hoskins、LukeXI 等片段。静态预览只能确认某一帧；教学书中应把它列为音画时间线案例，并保留“复用前逐段核对来源”的授权提示。

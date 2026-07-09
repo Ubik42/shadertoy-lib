@@ -46,3 +46,11 @@ Buffer A 是连续元胞自动机反馈。每个像素保存三通道状态，�
 - 资源判断：外部 texture 只是初始化噪声；核心图案来自反馈自动机。keyboard 只负责 reset，视觉主体不依赖媒体资源。
 - 当前预览问题：静态截图不能表现枝状图案的生成过程；前端最好支持时间序列预览或 reset 前后对比。
 - 知识库用途：适合作为“continuous cellular automata”“curl/divergence 反馈纹理”“viscous fingering visual approximation”“黑白状态场可视化”的案例。
+
+## 质量审计记录
+
+审计结论：这篇应放在连续元胞自动机/反馈纹理模拟章节。截图中的黑白枝状指进图案来自 Buffer A 的三通道状态演化，不是直接绘制的分支，也不是严格 Navier-Stokes 流体求解。
+
+教学重点是局部算子组合：3x3 邻域给出 laplacian，向量差分给出 curl 和 divergence，curl 变成旋转角，laplacian/divergence 控制扩散与收缩；Image pass 只显示归一化后的 `norm.z`。这说明复杂视觉可以来自状态场自身，渲染层反而可以很薄。
+
+质量边界：keyboard 只负责 reset，texture 主要用于初始化噪声。静态截图不能表达自组织过程，前端最好提供 reset、时间序列或多帧对比；分类上应标 visual CA / feedback simulation，而不是真实流体。

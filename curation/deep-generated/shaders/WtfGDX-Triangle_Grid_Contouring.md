@@ -7,7 +7,7 @@ author: Shane
 source_url: https://www.shadertoy.com/view/WtfGDX
 local_folder: assets/love-top-1000/000362-WtfGDX-Triangle_Grid_Contouring
 render_sample: artifacts/render-samples/WtfGDX-Triangle_Grid_Contouring.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_simplex_triangle_contour_algorithm_quality
 ```
 
 ## 视觉判断
@@ -51,3 +51,11 @@ Triangle Grid Contouring 是非常适合作为“算法可视化变成美术图�
 - 教学书中应与 marching squares、heightfield contour、Voronoi partition 放在同一算法专题里。
 - 可补一张 case 表，展示 3-bit 顶点状态如何决定线段端点。
 - 前端标签建议增加 marching-triangles、simplex contour、algorithm visualization。
+
+## 质量审计记录
+
+这篇应归到“simplex 三角网格 / marching-triangles 等值线 / 算法可视化”。本地样张像手绘地图：蓝色水体、浅色沙滩、绿色陆地、黑色等值线、白色端点和三角网格纹理都在服务等值线算法展示。
+
+源码先用 simplex skew 定位当前三角形，`isoFunction()` 在三个顶点采样梯度噪声，`isoLine()` 把三个顶点是否超过 `isovalue` 编成 3-bit case，再用 `inter()` 在相应边上插值线段端点。它连续运行两个阈值，分别分出陆地/沙滩和沙滩/水体；`distLine()`、`distEdge()`、三角 pattern、白点和 pencil overlay 是表现层。
+
+教学价值在于把 marching squares 的核心思想迁移到三角 cell：顶点阈值、case 表、边插值和区域填充。源码未见明确标准许可证；适合算法章节和教学图示，不应误归为真实 GIS、地图数据或地形模拟。

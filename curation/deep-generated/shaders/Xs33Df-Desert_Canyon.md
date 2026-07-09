@@ -7,7 +7,7 @@ author: Shane
 source_url: https://www.shadertoy.com/view/Xs33Df
 local_folder: assets/love-top-1000/000293-Xs33Df-Desert_Canyon
 render_sample: artifacts/render-samples/Xs33Df-Desert_Canyon.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_path_canyon_log_bisection_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,13 @@ deep_status: reviewed_visual_and_code
 追踪使用 `logBisectTrace()`。它先按距离推进，但遇到符号跨越或复杂表面时，会在上一个距离和当前距离之间二分修正。这对带三平面 bump、凹凸岩石和非严格 SDF 的峡谷很关键，因为单纯 sphere tracing 容易穿过薄洞口或卡在噪声表面。
 
 着色层用三平面纹理 bump 增加沙岩颗粒，`curve()` 用邻域距离估计曲率并压暗缝隙，`softShadow()` 和 AO 给岩壁遮蔽，远处再用 sky/fog 淡出。手册中可把它和 `MdBGzG Canyon` 对照：本篇重在路径隧道和 log-bisection，`MdBGzG` 重在高度地形和纹理 footprint。
+
+## 质量审计记录
+
+这篇应放在“沿路径挖洞的峡谷/隧道地貌”。它不是平面高度场的普通山谷，而是用 `path(z)` 把空间转换到一条弯曲通道的局部坐标，再把通道距离场与地面高度场平滑融合。
+
+`map()` 先生成地形项 `d = p.y + h*6`，随后 `p.xy -= path(p.z)` 得到沿 z 前进的局部隧道坐标。`tnl` 表示椭圆隧道/洞口距离，并加入纹理和噪声扰动；`smaxP(d, tnl, 2.)` 把地面和隧道 smooth max 合并，形成岩桥、洞口和沙岩峡谷。
+
+`logBisectTrace()` 是本篇核心差异。它先按距离推进，一旦检测到符号跨越，就在上一点与当前点之间二分修正。对于这种混合高度、纹理 bump 和非严格 SDF 的顽固表面，比单纯 sphere tracing 更稳。
+
+源码声明 Creative Commons BY-NC-SA 3.0，且 log-bisection 片段来自 nimitz 的同许可来源。知识库可做本地学习分析，直接复用需要遵守非商业与相同方式共享要求。

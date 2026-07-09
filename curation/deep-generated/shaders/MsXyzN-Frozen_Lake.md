@@ -50,3 +50,13 @@ Image pass 加 Common，输入一张噪声纹理作为抖动采样。Common 提�
 - 标签建议：冰材质、Voronoi 裂纹、折射方向采样、Fresnel、雪 mask、天空反射。
 - 手册中应画出 `plane hit -> refracted ray -> crack tracing layers -> reflection/snow composite`。
 - 可与真实体积冰区分：本条是平面上的视觉模型，重点在材质层。
+
+## 质量审计记录
+
+审计结论：这条应归入“平面材质的体积错觉”，不是水面几何或真实冰体建模。它只求相机射线与 `y=0` 平面的交点，所有厚冰、气泡、裂纹和雪都由 `getObjectColor` 在材质层完成。
+
+教学拆解建议先把冰面视为一个 hit point。`mapCracks1/2` 用扭曲后的 Voronoi border distance 生成裂缝场，`traceCracks1/2/3` 沿折射方向在冰内走少量步数，返回裂缝相对表面的深度。`HEIGHT_POWER`、`CRACKS_THICKNESS`、`CRACKS_ALPHA` 再把深度转成蓝白裂纹强度。
+
+材质合成适合画成流程图：深蓝基础色，三组 `noise13(... )^20` 做气泡，高低频裂纹混色，`getSnowMask` 覆盖局部雪面，最后通过 Fresnel 混入 `getSkyColor(reflect(...), true)` 的山体和云反射。输入噪声纹理主要用于 subpixel jitter，减少细裂纹闪烁。
+
+复用边界：源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，并依赖一张噪声纹理。知识库可以详细讲算法，但直接用于项目或重新发布需要保留许可约束。

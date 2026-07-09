@@ -110,3 +110,11 @@ vec3 col = textureGrad(iChannel0, uv, dFdx(uv2), dFdy(uv2)).xyz;
 `textureGrad` 的使用非常值得展开。它把“采样位置”和“用于过滤的梯度”分开：颜色仍按原始 `uv` 采样，导数却来自折叠后的 `uv2`，避开 `atan` 从 pi 到 -pi 的突变。这个例子能让读者第一次具体看到 `dFdx/dFdy` 不是抽象 API，而是纹理质量和接缝 artifact 的直接原因。
 
 在学习地图里，它应连接三类内容：老派 2D tunnel、极坐标/屏幕空间变形、显式纹理导数。和 `Oldschool Tube` 相比，本例甚至不求 3D 圆柱交点，而是纯屏幕映射；和 raymarch tunnel 相比，它没有遮挡和真实光照，却能用极低成本得到强透视运动。这个边界讲清楚后，读者才能按需求选择正确技术。
+
+## 质量审计记录
+
+审计结论：这是 2D tunnel 变形与显式纹理导数的关键教学样本，应放在 foundation.shaping-2d / polar deformation and texture derivatives 节点。它的重点不是方形隧道视觉，而是 `atan` 坐标分支导致隐式导数错误时，如何用 `textureGrad` 修复 mip/filter artifact。
+
+教学拆解应先讲变形：屏幕中心坐标 `p` 转成角度 `a=atan(p.y,p.x)`，高阶 Lp norm `pow(p.x^8+p.y^8,1/8)` 得到方形半径 `r`，`uv=(0.3/r+time,a/pi)` 形成老派 tunnel 贴图。再讲导数：原始 `uv.y` 在 `atan` 分支处跳变，GPU 自动 `dFdx/dFdy` 会把它误判成巨大梯度；代码用折叠后的 `uv2` 计算连续导数，再让 `textureGrad` 用原始 `uv` 采颜色、用 `uv2` 梯度选 mip。
+
+质量边界：它是屏幕空间假 3D，没有真实几何遮挡和光照，也依赖外部墙面纹理。手册中应把它作为“导数影响视觉质量”的第一批实例。

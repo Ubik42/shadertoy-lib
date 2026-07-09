@@ -64,3 +64,11 @@ Electro 是一个横向电弧 glow shader。它用 3D simplex fBM 生成随时�
 - 做一张“基准线 -> 噪声偏移 -> 距离 -> glow”的流程示意。
 - 和 `GLOW TUTORIAL` 对比点光源 glow，与 `Buffer pass bloom` 对比后处理 bloom。
 - 后续可记录如何添加分叉和端点交互，让它从单线电弧扩展为闪电系统。
+
+## 质量审计记录
+
+审计结论：这是单线电弧的解析距离 glow 案例，源码标注 CC BY-NC-SA 3.0。它适合作为闪电/能量束章节的基础样本，先讲可控中心线再讲分叉系统。
+
+教学拆解应按流程展开：定义横向基准线，用 3D simplex fBM 随时间扰动线的位置，横向 envelope 控制中段活跃度，`abs(noiseOffset + uv.y)` 得到到曲线的距离，再用低次幂 falloff 和连续平方调色形成紫色中心高光与外侧辉光。
+
+质量边界：没有分叉、端点、物体交互和真实 bloom；亮度完全经验化。手册中应把它和点 glow、后处理 bloom 做对比，说明三者的 glow 来源不同。

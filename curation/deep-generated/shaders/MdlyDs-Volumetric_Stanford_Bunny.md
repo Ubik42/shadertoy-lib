@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：bit-packed volume、Stanford Bunny、体素密度、体积阴影、包围盒裁剪、Frostbite 散射。
 - 手册中应画出 `uint bit occupancy -> density sample -> shadow transmittance -> surface composite`。
 - 可与 3D texture 管线对比：本条把固定小体素资产直接硬编码进 shader。
+
+## 质量审计记录
+
+审计结论：这篇应归入 bit-packed voxel asset / participating-media object rendering。它是“体素模型作为密度场”案例，不是 mesh Stanford Bunny，也不是 SDF 表面。
+
+教学手册中建议按资产、采样、积分三段讲：`packedBunny[1024]` 把 `32^3` bunny occupancy 压进 32x32 个 `uint`，y 方向由 bit 表示；`sampleBunny` 支持近邻或手写三线性过滤；`getDensity` 在占据体素上叠加 `linearRandFBM` 噪声侵蚀；主渲染先用 `cube` 求 ray-box near/far，只在体积盒内步进，并用 `getShadowTransmittance` 估算体积阴影。地面先按纹理渲染，最后用 `transmittance*surface + scatteredLuminance` 合成。
+
+质量边界：依赖一张地面纹理；源码未见明确许可证。作者明确警告 packed `uint` 数组在部分平台/驱动上会编译失败，必要时要改 `VOLUME_FILTERING_NEAREST 1`。这篇适合教学固定小体素资产和体积散射流程，不适合泛化成任意模型导入方案，后者需要 3D texture 或离线体素化管线。

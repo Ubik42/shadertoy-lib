@@ -54,3 +54,11 @@ Buffer B 的教学价值很高。`gaussian_rand` 用 hash 生成均匀随机，�
 - 标签建议：neural shader、multi-pass inference、latent vector、conv2d、FFHQ 32x32、embedded weights、MIT。
 - 手册中建议画出 `z -> dense -> 8x8 -> 16x16 -> 32x32 -> RGB` 的 pass 图。
 - 前端可标注“多 pass + 大量权重常量”，用于解释加载和源码阅读成本。
+
+## 质量审计记录
+
+审计结论：这是 MIT 授权的 shader 内神经网络推理案例，真正把一个低分辨率人脸 generator 拆成多 pass 运行。它应归入系统/多 pass/神经网络推理，而不是普通程序纹理。
+
+教学拆解应画出 pass 图：Buffer B 生成 32 维正态 latent 并 dense 到 4x4x4，Buffer C/D 分别上采样卷积到 8x8 与 16x16，Image pass 再上到 32x32 并做 1x1 RGB 输出。Common 里的 `conv2d`、`skip/_skip` tile 布局、`inv_error_function` 和内嵌权重是主要学习点。
+
+质量边界：输出只有 32x32，权重常量巨大且不适合手工维护；这不是现代高质量生成模型部署方案。手册中应把它作为“GLSL 能否承载小型推理图”的系统案例。

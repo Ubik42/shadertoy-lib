@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code_restricted
 - 标签建议：受限源码、程序软管、重复 cell、圆柱轴线摆动、纵向参数材质、VR 入口。
 - 授权处理：保留文字分析和链接，不纳入可训练语料或模板库。
 - 教学中应强调它是 SDF 管线动画，不是真实虫群模拟。
+
+## 质量审计记录
+
+审计结论：这篇应归入 restricted procedural tube field / repeated-cell cylinder-axis animation / longitudinal material parameterization。它不是生物群体模拟，而是大量 SDF 软管的程序轴线摆动和材质编码。
+
+教学手册中建议拆 `map`：先把 `p.xz` 每 2 单位分成 cell，用 `hash(id)` 得到相位与速度，再把局部 `p.xz` 随 `p.y` 和 `iTime` 做 cosine 摆动；每个 cell 放三根沿 y 方向的 cylinder，中心再用 `sincos(p.y - ve*time*ve + phase)` 做局部扭动，半径叠加 `sin(200*h.y)` 环纹。返回值除距离外还带 `ve` 和 `h.y`，shading 用它们生成配色、细纹和沿管身移动的亮带。
+
+质量边界：源码明确限制托管、展示、分发、商业/非商业项目、NFT 和 AI 训练。知识库只保留文字分析和链接；学习书中可讲“轴线位移生成软管场”和“命中参数驱动材质”，但不复制源码。

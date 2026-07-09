@@ -71,3 +71,11 @@ Image pass 是纯显示层：硬编码 8x8 字模，按 40x20 网格把字符 te
 - Generated card: `curation/generated/shaders/Xs3XW4-Commodore_64.md`
 - Local folder: `assets/love-top-1000/000134-Xs3XW4-Commodore_64`
 - Thumbnail: `assets/love-top-1000/000134-Xs3XW4-Commodore_64/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 feedback buffer 作为字符显存、metadata 内存和极简 BASIC 状态机的交互系统案例，源码没有明确统一许可证。它应放在 systems.shader-app-game-ui / buffer as VM state 节点，而不是单纯复古 CRT 视觉。
+
+教学拆解应按职责分层：Buffer A 的 40x20 字符区保存 `char/fg/bg/extra`，屏幕外区域保存 `CURSOR/STATE` 和程序行；状态机处理 ready、listing、running、break，`parse` 支持少量 BASIC 命令和行号存储；Image pass 只负责 8x8 bitmap 字模、反色字符和 C64 palette 渲染。键盘 texture 是输入通道，self-feedback buffer 是持久内存。
+
+质量边界：它不是真实 C64 CPU/硬件模拟，BASIC 语法极简，强依赖 keyboard texture。手册中应把“字符显存 + metadata 行 + 状态机 + bitmap font”作为可迁移结构，适用于 shader 控制台、文本冒险和调试终端。

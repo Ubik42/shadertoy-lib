@@ -45,3 +45,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：没有模型资源；volume 是 3D 噪声资源，ch0/ch3 是 2D 噪声/蓝噪声类辅助纹理。metadata 中的 SoundCloud musicstream 没有被当前 GLSL 读取，属于页面音乐/氛围资源，不是视觉核心输入。
 - 当前预览问题：视觉样本可信，但缺音乐不影响核心画面；后续更重要的是把 volume texture 与 fBm 用法标清，避免误判为外部星云模型。
 - 后续排查动作：拆成“IQ Clouds 改星云配色”“volume fBm 密度场”“噪声阈值提亮星点”三个学习条目；资源索引里把 musicstream 标为非核心依赖。
+
+## 质量审计记录
+
+审计结论：这篇应归入 volumetric nebula / IQ Clouds derivative / volume-or-LUT noise reference。它不是外部星云模型，视觉主体由 Clouds 风格的 3D fBm 密度、星点阈值和体积 alpha 累积生成。
+
+教学手册中建议讲“云算法如何换语义”：`fbm` 叠加多层 3D 噪声，`map` 用 `0.01-p.y + 4*f` 得到云/星云密度，颜色在暖橙和深紫之间混合；`pow(abs(.95-f),26.0)` 从连续噪声中抽出稀疏亮点；`raymarch` 最多 130 步 front-to-back 累积体积。metadata 有 volume 和 musicstream；源码默认 `USE_3D_TEXTURE` 关闭时会用 2D texture LUT 模拟 3D 噪声，musicstream 未被 GLSL 读取。
+
+质量边界：源码为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，并明确基于 IQ Clouds。教学书中应保留派生来源和许可，前端资源信息应把 musicstream 标为非核心视觉输入。

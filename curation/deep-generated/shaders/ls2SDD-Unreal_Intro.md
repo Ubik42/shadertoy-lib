@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：CSG scene、Unreal intro、brush conversion、procedural brick、camera script、retro game scene。
 - 手册中建议拆成三条链路：brush/CSG、material id/texture、cameraPoint/time。
 - 前端可标注“自动生成代码量大”，帮助学习者预期维护成本。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 授权的完整场景复刻案例，重点是外部 Unreal level brush 到 shader CSG 的转换、程序化材质分派和固定镜头脚本。它适合作为大场景组织 capstone，而不是基础 SDF 建模教程。
+
+教学拆解应分三条链路：几何链路讲 `cuboid`、塔楼函数和 `scene` 中大量 Brush/CSG 自动生成代码；材质链路讲 `sceneMaterial` 如何把位置/距离映射到砖墙、屋顶、岩石、地面、旗帜和火焰纹理；镜头链路讲 `cameraPoint` 用多段 `smoothstep` 复刻约 29 秒飞行动线。
+
+质量边界：`scene` 体量大且自动生成痕迹强，几何和材质高度绑定，换场景需要重新转换。手册中应把它用作“作品规模与管线设计”案例，而不是鼓励手写同等规模 CSG。

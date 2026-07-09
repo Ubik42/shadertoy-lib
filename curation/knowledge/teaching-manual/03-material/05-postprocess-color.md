@@ -27,6 +27,21 @@
 
 先固定几何，只观察材质函数：normal、shadow、Fresnel、BRDF、透明和后期。适合做 A/B 截图比较每个项打开前后的变化。
 
+### 后处理问题分层读法
+
+后处理要按输入和采样方向分开，不要只按视觉名词分类：
+
+| 类型 | 代表案例 | 学习重点 |
+|---|---|---|
+| 亮度扩散 | #590 GLOW TUTORIAL、#591 Buffer pass bloom | 高亮阈值、模糊尺度、曝光和 tonemap。 |
+| Blur/DOF | #559 Three Pass DOF Example、#729 Blurry Spheres | 用深度或离焦半径控制采样核，理解多 pass 与单 pass 的质量/性能取舍。 |
+| 运动模糊 | #427 Motion Blur Visualization、#147 Analytic Motionblur 2D、#980 Pistons with Motion Blur | 2D 解析 blur、屏幕拖影和真实几何时间采样是三种不同层级。#980 是最贵但最可信的一类。 |
+| 抖动/色彩 | #449 dithering: Color Banding Removal、#941 oklab - optimized color mix | 色带消除、ordered/blue noise、感知空间混色和 palette/dither。 |
+| 屏幕空间光束 | #995 Simpler dither godrays | 从光源到像素做径向采样，累积被遮挡后的 mask；Bayer dither 用来打散低采样条纹。 |
+| 复古/屏幕材质 | #333 FixingPixelArt、#884 Gameboy、#666 The Typist | 低分辨率网格、scanline、shadow mask、LCD 子像素和字体散景。 |
+
+#995 应作为 god rays 的最小屏幕空间近似学习：它不是真实体积散射，而是“光源减遮挡 mask 的径向 blur”。读懂这一点后，再把 `BA()` 换成真实场景 buffer，就能理解 demo 与工程后处理的差别。
+
 ## 导学路线
 
 ### 先读代表案例
@@ -60,7 +75,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 46，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 47，二次审计候选 32
+- 整理质量：初次深读 47，二次复查 47，二次审计候选 33
 
 高频辅助技术：
 
@@ -71,7 +86,7 @@
 | 技术实现/音视频与输入/纹理采样 | 25 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 23 |
 | 技术实现/后处理/Blur_Gaussian_Bokeh | 23 |
-| 技术实现/状态与模拟/多 Pass 管线 | 19 |
+| 技术实现/状态与模拟/多 Pass 管线 | 20 |
 | 技术实现/程序信号/Hash_随机 | 18 |
 | 技术实现/几何生成/SDF_Raymarching | 17 |
 | 技术实现/渲染与材质/法线_阴影_AO | 15 |
@@ -155,7 +170,7 @@
 
 ### 相机射线与解析几何求交（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/几何生成/解析几何求交、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -212,7 +227,7 @@
 
 **对照阅读**
 
-#860 Video Glitch / 经典视频故障后处理 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader
+#860 Video Glitch / 经典视频故障后处理 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
 
 **边界与注意**
 
@@ -250,7 +265,7 @@ pow(radius / distance, intensity) 是快速做 UI 光点、法术光晕、metaba
 
 **对照阅读**
 
-#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#410 Bokeh Paralax / 程序化 2D bokeh 背景、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例、#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...
+#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#410 Bokeh Paralax / 程序化 2D bokeh 背景、#801 Light rays / 非常干净的 2D light rays 函数样本、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例
 
 **边界与注意**
 
@@ -326,7 +341,7 @@ Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按
 
 **对照阅读**
 
-#333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#860 Video Glitch / 经典视频故障后处理 shader
+#302 Palette Dithering Test / C64 调色板抖动实验、#333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#860 Video Glitch / 经典视频故障后处理 shader
 
 **边界与注意**
 
@@ -402,7 +417,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 
 **对照阅读**
 
-#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#218 Lens Flare Example / 可复用的程序化镜头光斑 shader、#801 Light rays / 非常干净的 2D light rays 函数样本、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
+#801 Light rays / 非常干净的 2D light rays 函数样本、#218 Lens Flare Example / 可复用的程序化镜头光斑 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader
 
 **边界与注意**
 
@@ -440,7 +455,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#628 Photoshop blends / GLSL 图层混合公式库、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#302 Palette Dithering Test / C64 调色板抖动实验
+#628 Photoshop blends / GLSL 图层混合公式库、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#302 Palette Dithering Test / C64 调色板抖动实验、#860 Video Glitch / 经典视频故障后处理 shader
 
 **边界与注意**
 
@@ -477,7 +492,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#724 Unstable Universe / 多 pass 后处理链条示例、#729 Blurry Spheres / 紧凑的单 pass 景深示例
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#729 Blurry Spheres / 紧凑的单 pass 景深示例、#724 Unstable Universe / 多 pass 后处理链条示例
 
 **边界与注意**
 
@@ -515,7 +530,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 
 **对照阅读**
 
-#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#710 Gaussian Blur / 单 pass 视频高斯模糊示例、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo
+#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#710 Gaussian Blur / 单 pass 视频高斯模糊示例、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline
 
 **边界与注意**
 
@@ -553,7 +568,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 
 **对照阅读**
 
-#505 [SH16B]Escape / 高速隧道逃离场景、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#559 Three Pass DOF Example / 多 pass 景深示例、#724 Unstable Universe / 多 pass 后处理链条示例
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#559 Three Pass DOF Example / 多 pass 景深示例、#724 Unstable Universe / 多 pass 后处理链条示例
 
 **边界与注意**
 
@@ -591,7 +606,7 @@ Analytical Motionblur 3D 可作为“无需时间超采样的几何运动模糊�
 
 **对照阅读**
 
-#559 Three Pass DOF Example / 多 pass 景深示例、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例、#505 [SH16B]Escape / 高速隧道逃离场景
+#559 Three Pass DOF Example / 多 pass 景深示例、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#729 Blurry Spheres / 紧凑的单 pass 景深示例、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例
 
 **边界与注意**
 
@@ -629,7 +644,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 
 **对照阅读**
 
-#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
 
 **边界与注意**
 
@@ -667,7 +682,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 
 **对照阅读**
 
-#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#801 Light rays / 非常干净的 2D light rays 函数样本
+#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#729 Blurry Spheres / 紧凑的单 pass 景深示例
 
 **边界与注意**
 
@@ -705,7 +720,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 
 **对照阅读**
 
-#559 Three Pass DOF Example / 多 pass 景深示例、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
+#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#559 Three Pass DOF Example / 多 pass 景深示例、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
 
 **边界与注意**
 
@@ -743,7 +758,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 
 **对照阅读**
 
-#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#559 Three Pass DOF Example / 多 pass 景深示例
+#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#302 Palette Dithering Test / C64 调色板抖动实验
 
 **边界与注意**
 
@@ -781,7 +796,7 @@ Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构
 
 **对照阅读**
 
-#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#581 Single-pass gaussian blur - fast / 单 pass 大半径高斯模糊优化 shader、#513 edge glow / 视频后处理边缘发光 shader、#628 Photoshop blends / GLSL 图层混合公式库
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#628 Photoshop blends / GLSL 图层混合公式库、#302 Palette Dithering Test / C64 调色板抖动实验、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader
 
 **边界与注意**
 
@@ -834,7 +849,7 @@ Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_blurry_spheres_cone_dof）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、可完整预览、依赖键盘_鼠标交互、反馈 Buffer
+- 技术标签：SDF 基元、布尔组合与 Raymarching、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、体积渲染、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -857,7 +872,7 @@ Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构
 
 **对照阅读**
 
-#559 Three Pass DOF Example / 多 pass 景深示例、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
+#559 Three Pass DOF Example / 多 pass 景深示例、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#302 Palette Dithering Test / C64 调色板抖动实验、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
 
 **边界与注意**
 
@@ -895,7 +910,7 @@ Image pass 输入三类资源：iChannel0 是视频，iChannel1 是随机/噪声
 
 **对照阅读**
 
-#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#860 Video Glitch / 经典视频故障后处理 shader
+#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#302 Palette Dithering Test / C64 调色板抖动实验
 
 **边界与注意**
 
@@ -933,7 +948,7 @@ noise(p) 从噪声纹理 iChannel1 采样，并用 iTime 滚动坐标制造时�
 
 **对照阅读**
 
-#860 Video Glitch / 经典视频故障后处理 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#580 Distorted TV / 电视故障后处理 shader、#514 mpeg artifacts / 视频故障后处理 shader
+#860 Video Glitch / 经典视频故障后处理 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#862 liquid warp / 基于多层 domain warping 的液态抽象纹理 shader、#580 Distorted TV / 电视故障后处理 shader
 
 **边界与注意**
 
@@ -985,7 +1000,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 - 深读：[doc](../../../deep-generated/shaders/MdSGDm-Analytic_Motionblur_2D.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 91
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit_analytic_2d_motionblur_quality）
 - 技术标签：2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、抗锯齿、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1047,7 +1062,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 
 **对照阅读**
 
-#628 Photoshop blends / GLSL 图层混合公式库、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#710 Gaussian Blur / 单 pass 视频高斯模糊示例
+#628 Photoshop blends / GLSL 图层混合公式库、#302 Palette Dithering Test / C64 调色板抖动实验、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
 
 **边界与注意**
 
@@ -1085,7 +1100,7 @@ Buffer A 维护一个二维向量场，注释里可以看到 reverse advection�
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程
 
 **边界与注意**
 
@@ -1123,7 +1138,7 @@ Buffer A 维护一个二维向量场，注释里可以看到 reverse advection�
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#628 Photoshop blends / GLSL 图层混合公式库、#559 Three Pass DOF Example / 多 pass 景深示例、#860 Video Glitch / 经典视频故障后处理 shader
 
 **边界与注意**
 
@@ -1160,7 +1175,7 @@ Buffer A 维护一个二维向量场，注释里可以看到 reverse advection�
 
 **对照阅读**
 
-#590 GLOW TUTORIAL / 极简 glow 教学 shader、#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例、#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...
+#590 GLOW TUTORIAL / 极简 glow 教学 shader、#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例、#801 Light rays / 非常干净的 2D light rays 函数样本
 
 **边界与注意**
 
@@ -1198,7 +1213,7 @@ Video Glitch 是一个经典视频故障后处理 shader。它读取 video 输�
 
 **对照阅读**
 
-#820 VCR distortion / 单 pass 老录像带劣化滤镜、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#580 Distorted TV / 电视故障后处理 shader、#514 mpeg artifacts / 视频故障后处理 shader
+#820 VCR distortion / 单 pass 老录像带劣化滤镜、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#862 liquid warp / 基于多层 domain warping 的液态抽象纹理 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
 
 **边界与注意**
 
@@ -1236,7 +1251,7 @@ Pixel Art Aesthetics 是一个把 3D 解析几何转译成手绘像素艺术的�
 
 **对照阅读**
 
-#559 Three Pass DOF Example / 多 pass 景深示例、#561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
+#559 Three Pass DOF Example / 多 pass 景深示例、#561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程
 
 **边界与注意**
 
@@ -1274,7 +1289,7 @@ Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向
 
 **对照阅读**
 
-#801 Light rays / 非常干净的 2D light rays 函数样本、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#44 Hex Glitch / 复杂的六边形故障/干扰 shader、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader
+#801 Light rays / 非常干净的 2D light rays 函数样本、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#44 Hex Glitch / 复杂的六边形故障/干扰 shader
 
 **边界与注意**
 
@@ -1312,7 +1327,7 @@ Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向
 
 **对照阅读**
 
-#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#628 Photoshop blends / GLSL 图层混合公式库、#333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader、#941 oklab - optimized color mix / OKLab 感知混色优化演示
+#941 oklab - optimized color mix / OKLab 感知混色优化演示、#628 Photoshop blends / GLSL 图层混合公式库、#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#302 Palette Dithering Test / C64 调色板抖动实验
 
 **边界与注意**
 
@@ -1387,7 +1402,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#44 Hex Glitch / 复杂的六边形故障/干扰 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#44 Hex Glitch / 复杂的六边形故障/干扰 shader、#561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader、#860 Video Glitch / 经典视频故障后处理 shader
 
 **边界与注意**
 
@@ -1425,7 +1440,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#628 Photoshop blends / GLSL 图层混合公式库、#333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader
+#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#628 Photoshop blends / GLSL 图层混合公式库
 
 **边界与注意**
 
@@ -1463,7 +1478,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#427 Motion Blur Visualization / 极简 motion blur 教学 shader
+#995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#941 oklab - optimized color mix / OKLab 感知混色优化演示、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader
 
 **边界与注意**
 
@@ -1477,7 +1492,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 深读：[doc](../../../deep-generated/shaders/MdfBRX-The_Drive_Home.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 案例，优先级 89
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_rain_bokeh_no_audio_dependency_quality）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、音频、鼠标、键盘与交互控制、曲线_线段距离、鼠标、Blur_Gaussian_Bokeh、Hash_随机、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
@@ -1501,7 +1516,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#559 Three Pass DOF Example / 多 pass 景深示例、#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#218 Lens Flare Example / 可复用的程序化镜头光斑 shader
+#559 Three Pass DOF Example / 多 pass 景深示例、#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#628 Photoshop blends / GLSL 图层混合公式库
 
 **边界与注意**
 
@@ -1514,7 +1529,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 深读：[doc](../../../deep-generated/shaders/lfscD7-Hex_Glitch.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 进阶，优先级 89
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_hex_glitch_bloom_pipeline_quality）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、纹理采样、抗锯齿、Bloom_Glow、Blur_Gaussian_Bokeh、CRT_Glitch_扫描线、Hash_随机
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 3，texture 1；预览 完整可预览
 
@@ -1538,7 +1553,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#513 edge glow / 视频后处理边缘发光 shader、#267 Anisotropic Blur Image Warp / 由向量场驱动的各向异性图像模糊/扭曲 shader
+#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#860 Video Glitch / 经典视频故障后处理 shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜
 
 **边界与注意**
 
@@ -1553,7 +1568,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 进阶，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：相机射线与解析几何求交、鼠标、Blur_Gaussian_Bokeh、法线_阴影_AO、可完整预览、依赖键盘_鼠标交互、多 Pass 管线
+- 技术标签：相机射线与解析几何求交、解析几何求交、鼠标、Blur_Gaussian_Bokeh、法线_阴影_AO、可完整预览、依赖键盘_鼠标交互、多 Pass 管线
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1576,7 +1591,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#679 Analytical Motionblur 3D / Analytical Motionblur 3D 可作为“无需...、#267 Anisotropic Blur Image Warp / 由向量场驱动的各向异性图像模糊/扭曲 shader、#559 Three Pass DOF Example / 多 pass 景深示例、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程
+#679 Analytical Motionblur 3D / Analytical Motionblur 3D 可作为“无需...、#559 Three Pass DOF Example / 多 pass 景深示例、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#729 Blurry Spheres / 紧凑的单 pass 景深示例
 
 **边界与注意**
 
@@ -1614,7 +1629,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#44 Hex Glitch / 复杂的六边形故障/干扰 shader、#580 Distorted TV / 电视故障后处理 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader
+#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#44 Hex Glitch / 复杂的六边形故障/干扰 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
 
 **边界与注意**
 
@@ -1651,7 +1666,7 @@ TV glitch 可拆成可开关的 vertical jerk、movement、static、scanline、R
 
 **对照阅读**
 
-#820 VCR distortion / 单 pass 老录像带劣化滤镜、#860 Video Glitch / 经典视频故障后处理 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#514 mpeg artifacts / 视频故障后处理 shader
+#820 VCR distortion / 单 pass 老录像带劣化滤镜、#860 Video Glitch / 经典视频故障后处理 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#862 liquid warp / 基于多层 domain warping 的液态抽象纹理 shader
 
 **边界与注意**
 
@@ -1689,7 +1704,7 @@ noise 是简单 value noise。map(vec2 p, float offset) 先用正弦扰动坐标
 
 **对照阅读**
 
-#820 VCR distortion / 单 pass 老录像带劣化滤镜、#860 Video Glitch / 经典视频故障后处理 shader、#862 liquid warp / 基于多层 domain warping 的液态抽象纹理 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
+#820 VCR distortion / 单 pass 老录像带劣化滤镜、#860 Video Glitch / 经典视频故障后处理 shader、#862 liquid warp / 基于多层 domain warping 的液态抽象纹理 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
 
 **边界与注意**
 
@@ -1764,7 +1779,7 @@ Circle & Polygon Lens Flare 是一个图像后处理或屏幕滤镜效果。代�
 
 **对照阅读**
 
-#590 GLOW TUTORIAL / 极简 glow 教学 shader、#17 The Drive Home / 雨夜驾驶镜头 shader、#724 Unstable Universe / 多 pass 后处理链条示例、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader
+#590 GLOW TUTORIAL / 极简 glow 教学 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#17 The Drive Home / 雨夜驾驶镜头 shader、#724 Unstable Universe / 多 pass 后处理链条示例
 
 **边界与注意**
 
@@ -1802,7 +1817,7 @@ domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。�
 
 **对照阅读**
 
-#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#860 Video Glitch / 经典视频故障后处理 shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#580 Distorted TV / 电视故障后处理 shader
+#860 Video Glitch / 经典视频故障后处理 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#580 Distorted TV / 电视故障后处理 shader
 
 **边界与注意**
 
@@ -1878,7 +1893,7 @@ domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。�
 
 **对照阅读**
 
-#410 Bokeh Paralax / 程序化 2D bokeh 背景、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#44 Hex Glitch / 复杂的六边形故障/干扰 shader、#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader
+#410 Bokeh Paralax / 程序化 2D bokeh 背景、#860 Video Glitch / 经典视频故障后处理 shader、#729 Blurry Spheres / 紧凑的单 pass 景深示例、#820 VCR distortion / 单 pass 老录像带劣化滤镜
 
 **边界与注意**
 
@@ -1892,7 +1907,7 @@ domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。�
 - 深读：[doc](../../../deep-generated/shaders/XtyXzW-Glitch_transform.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 核心，优先级 86
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_object_aware_glitch_sdf_morph_quality）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、CRT_Glitch_扫描线、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1916,7 +1931,7 @@ glitch 不必全屏均匀应用，可以通过二次 raymarch 做对象遮罩。
 
 **对照阅读**
 
-#559 Three Pass DOF Example / 多 pass 景深示例、#724 Unstable Universe / 多 pass 后处理链条示例、#505 [SH16B]Escape / 高速隧道逃离场景、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo
+#302 Palette Dithering Test / C64 调色板抖动实验、#559 Three Pass DOF Example / 多 pass 景深示例、#724 Unstable Universe / 多 pass 后处理链条示例、#505 [SH16B]Escape / 高速隧道逃离场景
 
 **边界与注意**
 

@@ -69,3 +69,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/wtf3RM-_s_.md`
 - Local folder: `assets/love-top-1000/000142-wtf3RM-_s_`
 - Thumbnail: `assets/love-top-1000/000142-wtf3RM-_s_/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是复杂 SDF 头像雕塑、螺旋数学场裁切和静态自反馈缓存的高级案例，源码没有明确统一许可证。它应放在复杂隐式建模与昂贵静态 pass 缓存章节，而不是水面或普通 vaporwave 分类。
+
+教学拆解应分三层：`mHead` 用大量椭球、圆锥、半胶囊、圆盘和平面裁切雕出五官与头部体块；`helix/mce` 将具象头像与螺旋距离场相交/裁切，形成 Escher-wave 结构；Buffer A 在渲染结果 alpha 有效后复用上一帧，适合静态高成本图像。`mBg/map/march/spectrum` 再负责背景、命中和 vaporwave 调色。
+
+质量边界：建模参数高度手调，自反馈缓存不适合动态镜头或模型；它不是通用角色系统。手册中应把“复杂具象 SDF 建模”和“数学场裁切具象物体”作为两个独立学习点。

@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code_audio_input
 - 标签建议：audio reactive、frequency spectrum、waveform texture、inverse-distance glow、traveling pulse、Waves remix。
 - 手册中建议与 `4dsGzH Waves` 配对讲：一个是纯数学波线，一个是音频驱动变体。
 - 前端可标注“需要 music/musicstream 输入”，方便音频支持功能排查。
+
+## 质量审计记录
+
+审计结论：这是一个 music 输入驱动的极简 2D 波形可视化案例，源码没有明确统一许可证。它适合与原版 `Waves` 配对教学，展示如何把频谱/波形接入已有距离线条结构。
+
+教学拆解应从 `getAmp/getWeight` 开始：相邻频点平均降低跳变，五条线用 `i*i*20` 绑定不同频段；波形行 `texture(iChannel0, vec2(uvTrue.x,1))` 进一步扰动 `Y`。图形核心仍是 `1/abs(Y)` 发光线，`lineIntensity` 只负责 traveling pulse。
+
+质量边界：依赖 music channel；没有 tonemap/AA，高亮容易过曝。手册中应把它定位为“音频参数接入示例”，不是完整 VJ 系统。

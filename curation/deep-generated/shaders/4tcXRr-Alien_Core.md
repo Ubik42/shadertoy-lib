@@ -52,3 +52,11 @@ Alien Core 是“噪声球壳 + 软连接 rib + 近表面积累发光”的小�
 - 教学书中和 Flux Core、Just another cube、NEON LOVE 比较 emissive/glow 的三种来源。
 - 可补“噪声球壳 + soft min ribs”的结构示意。
 - 前端标签建议补 organic-sdf-core、biplanar-noise、emissive-shell。
+
+## 质量审计记录
+
+审计结论：这篇应归入 organic SDF core / emissive shell 小样本。截图的蓝紫异形核心来自噪声球壳、soft-min ribs 和高步数近表面采样，不是体积云，也不是完整实体材质流程。
+
+教学重点是形体与发光的最小组合：`noise` 用近似 bi-planar texture projection 给球壳做不规则撕裂；`map` 用外壳/内壳距离夹出中空结构，再用多条 `max(abs(linear)-s, abs(other)-.07)` 的细 rib 通过 `smin` 并入主体；主循环使用 `rayCount=1024` 小步推进，命中或耗尽步数后按迭代比例、中心 mask 和 noise 强度加蓝绿色 emissive。这个案例适合和 `Just another cube` 对照两种 glow 来源。
+
+质量边界：源码没有明确许可证，公开复用前要确认；它依赖纹理噪声和硬编码 rib 列表，可控性有限。若要工程化，应把 rib 方向、shell 半径、noise 投影和 emissive mask 参数化。

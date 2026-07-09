@@ -7,7 +7,7 @@ author: mrange
 source_url: https://www.shadertoy.com/view/MfjyWK
 local_folder: assets/love-top-1000/000307-MfjyWK-Starry_planes
 render_sample: artifacts/render-samples/MfjyWK-Starry_planes.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc0_plane_marching_alpha_slice_tunnel_quality
 ```
 
 ## 视觉判断
@@ -52,3 +52,13 @@ Starry planes 是“plane marching / 切片隧道”的干净样本。它既不�
 - 可与 Interstellar 的网格星点、Volumetric Lines 的体积线做对照，整理“点采样、平面切片、体积采样”三种空间感来源。
 - 适合增加 CC0 可复用提示，作为教学模板候选。
 - 前端标签建议增加 plane-marching、alpha-slices、star-sdf-tunnel。
+
+## 质量审计记录
+
+这篇应归入“plane marching / alpha 切片隧道”，不是体积 raymarch 或实体 SDF 场景。画面中的星形空间来自一层层半透明平面沿路径排列，每个平面上再画 2D 五角星 SDF 和同心色带。
+
+`color()` 从当前相机 z 位置计算未来平面编号，逐层求 ray 与等距 z 平面的交点，再调用 `plane()` 生成该切片颜色和 alpha。`alphaBlend()` 从远到近累积，并在不透明度接近 1 时提前退出。这个过程比通用 raymarch 更像“逐层门片合成”，非常适合符号隧道、UI 光片、舞台切片和音乐视觉。
+
+路径函数 `offset/doffset/ddoffset` 同时服务于相机朝向和平面局部旋转，让切片不只是机械 billboard。`star5()` 来自 IQ MIT 2D distance function，主 shader 描述为 CC0；源码还包含未知许可的 ACES 近似片段，复用时应分别保留来源。
+
+教材里应明确它的结构限制：从正向穿行时空间感强，侧向或自由视角会暴露平面切片本质；如果需要厚度、遮挡和实体侧面，应切换到 SDF/mesh/体积方案。

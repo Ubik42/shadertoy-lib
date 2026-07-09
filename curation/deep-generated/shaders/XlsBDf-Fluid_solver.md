@@ -100,3 +100,11 @@ Buffer A 的 RGBA 打包方式非常清楚：`c.xy` 是速度，`c.z` 是密度/
 移动注入源 `pen(iTime)` 是另一个适合学习的设计。它用 3D simplex noise 生成随时间移动的笔尖位置，再用当前和上一时刻位置差注入速度，并增加 ink。这样 shader 不依赖鼠标也能持续演化，适合自动 demo 和缩略图。Image pass 没有再做模拟，只把速度方向 `atan(c.y,c.x)` 转成色相，把 `c.w` 当作颜色强度，再叠加 `c.z` 的亮度。
 
 和 `MdSczK` 对照时，这篇的局限会很直观：它的压力修正只看局部梯度，没有单独 divergence buffer，也没有多次 Jacobi/Poisson 迭代；RGBA 共用一个 feedback 后，速度、密度和染料的数值误差会互相影响。可是也正因为它紧凑，读者可以在一屏代码里看到“速度场如何搬运自身和颜色”。手册中应把它作为从视觉反馈走向真实 solver 的桥梁，而不是作为高精度流体的终点。
+
+## 质量审计记录
+
+审计结论：这是单 feedback buffer 打包速度、密度/压力和染料的最小流体 solver 案例，源码没有明确统一许可证。它应放在 systems.simulation-fluid-particles / minimal fluid solver 节点，用来连接视觉反馈和真正 Navier-Stokes 求解。
+
+教学拆解应围绕 RGBA 状态：`xy` 存速度，`z` 存密度/压力基线，`w` 存 ink；每帧读上下左右邻域算 laplacian、差分和散度，半拉格朗日回溯 `T(p-dt*c.xy)` 平流速度/染料，扩散项模拟黏性，压力/密度梯度粗略压低散度，`pen(iTime)` 用 simplex noise 自动注入移动速度和染料。Image pass 只把速度方向转色相、染料转亮度。
+
+质量边界：没有独立 divergence/pressure pass 和多次 Poisson/Jacobi 迭代，数值耦合和伪影是结构性限制。手册中应把它作为“看懂 solver 部件”的桥梁，再引到多 pass 流体。

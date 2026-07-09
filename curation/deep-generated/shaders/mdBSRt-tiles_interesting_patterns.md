@@ -53,3 +53,11 @@ deep_status: reviewed_visual_and_code
 - 补一张教学示意图，拆成 `uv`、`fract`、`floor`、`square_dist` 四个中间结果。
 - 给出一个稳定版改写，替换掉 `edge/edge`，用于教学手册里的可复现练习。
 - 对比 checker、polar tiling、Voronoi tiling，说明 grid pattern 与 cell pattern 的学习边界。
+
+## 质量审计记录
+
+审计结论：这是一个短小的 grid/tile 坐标实验，源码没有明确统一许可证。它适合放在程序化图案入门，用来说明同一 UV 同时拆成 tile 内局部形状和 tile 级全局节奏。
+
+教学拆解应先固定旋转，只看 `fract` 得到的 tile 内坐标与 `tile_dist`，再恢复 `floor` 得到的 cell id 和 `square_dist` 径向相位，最后看相位如何在边缘距离与中心距离之间切换。这样能把复杂图案还原成“局部形状 + 全局调制”。
+
+质量边界：`edge/edge` 数值不稳，适合当 Shadertoy 风格技巧讨论，不适合作为稳健模板。手册中应提供稳定改写对照。

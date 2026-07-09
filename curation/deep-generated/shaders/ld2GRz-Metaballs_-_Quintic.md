@@ -50,3 +50,13 @@ deep_status: reviewed_visual_and_code
 - 标签建议：metaballs、quintic falloff、bounded field、Lipschitz distance、解析法线、field-based material。
 - 手册中应画出半径内 field 与半径外 bounding distance 的双路径。
 - 可与 smooth union 球体区分：本条是 thresholded implicit field。
+
+## 质量审计记录
+
+审计结论：这条是 metaballs 教学中的高质量核心条目。它讲的不是 smooth union SDF，而是 bounded implicit field：半径内累积 scalar field，半径外用 bounding sphere 距离推进，最后以 threshold 取等值面。
+
+教学拆解应突出五次多项式。`1 - x*x*x*(x*(x*6.0-15.0)+10.0)` 是 quintic falloff 的补函数，一阶和二阶导在端点为 0，所以融合表面的法线和高光比 cubic smoothstep 更稳定。`h = max(h, 0.5333*radius)` 用来把 field 差值近似成可 march 距离，这是理解这条 shader 的数学核心。
+
+解析法线也要单独写。`norMetaBalls` 遍历所有 blob，用 falloff 的导数 `x*x*(30*x*x-60*x+30)` 累加梯度，避免对 implicit field 做差分带来的噪声。材质颜色再按各 blob 当前贡献混合，让几何融合和颜色融合保持一致。
+
+复用边界：源码是 MIT License，环境 cubemap 六面资源已在本地存在。它适合改写成学习实验；工程化时要提醒读者 threshold、blob radius 和 Lipschitz 近似一起调，过激参数会破坏 sphere tracing 的安全性。

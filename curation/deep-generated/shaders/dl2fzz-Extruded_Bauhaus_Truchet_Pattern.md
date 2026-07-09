@@ -114,3 +114,11 @@ Buffer A 的 `tr` 是核心图案函数。它按 square cell 切分平面，让�
 ### 学习建议
 
 这篇不适合从头顺读。建议按 `tr -> opExtrusion/m -> raymarch/gCD -> material ID -> BRDF -> DOF` 六段拆开。它尤其适合用流程图教学，因为每一层都把上一层的结果变成下一层的输入：2D distance 变几何，ID 变材质，深度变后处理。
+
+## 质量审计记录
+
+审计结论：这是 2D Bauhaus/Truchet SDF 图案挤出为 3D 材质墙，并接 tri-planar texture、BRDF 和 DOF 的完整案例，源码没有明确统一许可证且依赖两张纹理。它应放在 geometry.sdf-primitives-composition / 2D pattern extrusion 节点，并与 material.pbr-brdf 交叉引用。
+
+教学拆解应严格分段：`tr` 在 square cell 内生成三类 Truchet/Bauhaus 2D distance 和子形状 ID；`m/opExtrusion` 把 2D 距离挤出成带 bevel 的 tile，并保留高度、材质、孔洞和边界信息；`gCD` 用到下一 cell boundary 的距离限制主 ray 和 shadow ray 步长；材质层用 ID 驱动颜色、metalness、roughness、划痕和铆钉孔；Image pass 读取 Buffer A 深度做 DOF。它是“图案 -> 几何 -> 材质 -> 后处理”的完整链。
+
+质量边界：BRDF 是视觉简化，`gCD` 与方格拓扑强绑定，纹理缺失会削弱材质细节。手册中应画 `2D tile SDF -> extrusion -> material ID -> BRDF -> DOF` 流程图。

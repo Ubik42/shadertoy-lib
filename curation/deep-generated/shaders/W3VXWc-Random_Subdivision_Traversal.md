@@ -78,3 +78,11 @@ Random Subdivision Traversal 应作为“程序细分结构 + traversal-aware ra
 - Generated card: `curation/generated/shaders/W3VXWc-Random_Subdivision_Traversal.md`
 - Local folder: `assets/love-top-1000/000149-W3VXWc-Random_Subdivision_Traversal`
 - Thumbnail: `assets/love-top-1000/000149-W3VXWc-Random_Subdivision_Traversal/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是随机细分结构与 traversal-aware raymarch 的高级案例，源码没有明确统一许可证。它应与 `Cubic Dispersal` 成对放在 subdivision 学习路径里，本篇更强调 cell 边界辅助步进和材质整合。
+
+教学拆解应围绕 `map` 与 `trace`：`map` 在 offset grid cell 内多轮随机 split，得到当前 subdivision cell 的局部坐标、尺寸、id 和到 cell wall 的距离；`trace` 每步用 `t += min(d, gCD)` 结合 SDF 距离和 cell 边界距离。Common 中的 GGX/Schlick/Smith、软阴影、AO、soft reflection 和假 SSS 再把方块场景包装成糖果色材质。
+
+质量边界：代码宏和开关多，假 SSS 不是物理体积散射；宏组合还缺截图对照。手册中应提炼随机 split 伪代码，并说明 `gCD` 对 traversal 的意义。

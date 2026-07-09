@@ -96,3 +96,11 @@ Paper scroll 是一个文字、UI 或交互游戏类 shader。代码结构属于
 - Generated card: `curation/generated/shaders/WtjGRc-Paper_scroll.md`
 - Local folder: `assets/love-top-1000/000141-WtjGRc-Paper_scroll`
 - Thumbnail: `assets/love-top-1000/000141-WtjGRc-Paper_scroll/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是纸片剪贴风 2D 视差插画案例，不是云体积、音乐可视化或 UI 系统。它应放在 composition.style-illustration / paper cutout 风格章节，用来讲“简单距离形状 + 纸张纹理 + 分层视差”。
+
+教学拆解应按图层读：`ground()` 用多个圆/椭圆距离组合草地和山丘，多个 `GRND` 宏以不同速度横向平移形成视差；`cloud()` 用几个圆的最小距离做云朵，再用 `sdLine()` 画悬挂线、线影和云影；`txc()` 把基础颜色与纸张纹理混合，提供剪纸颗粒。画面主体只采样纸张纹理，musicstream 是页面配乐信息，不驱动画面。
+
+质量边界：它是轻量插画动画，不是物理云、不做真实纸张模拟，也没有音频响应。手册中应用它说明风格化 shader 可以从图层关系、阴影和纹理颗粒建立质感。

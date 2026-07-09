@@ -52,3 +52,11 @@ Simplicity 是“极少代码的反演折叠分形场”样本。它没有 rayma
 - 教学书中和 Mandelbox、Fractal Land、Nebula 类条目区分“切片公式”和“raymarched fractal”。
 - 可补“abs fold + sphere inversion + orbit trap brightness”的示意。
 - 前端标签建议补 inversion-fractal-field、formula-texture、abstract-energy-cloud。
+
+## 质量审计记录
+
+审计结论：这篇应归入 inversion fractal field / formula texture，而不是体积 raymarch 或 SDF fractal。每个像素只评估一个 3D 切片点，复杂纹理来自 32 次 `abs(p)/dot(p,p)+offset` 的折叠反演迭代。
+
+教学手册中建议把它作为“公式场如何产生复杂云纹”的短课：`abs(p)` 做镜像折叠，`/mag` 做球面反演式放大，固定 offset 让轨道进入复杂吸引结构；亮度由 `exp(-strength*pow(abs(mag-prev),2.3))` 记录相邻半径平方变化较小的位置，接近 orbit-trap/稳定轨道可视化。RGB 的 `t^3/t^2/t` 映射则把同一个标量场分成金白高光和暗蓝雾。
+
+质量边界：源码只标出 fractalforums 公式来源，未见明确许可证。它适合做背景、能量雾、封面纹理和公式讲解；若要可穿行体积，需要沿射线多次采样并重新做 alpha/散射积分。

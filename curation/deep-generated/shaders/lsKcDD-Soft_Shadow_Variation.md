@@ -52,3 +52,10 @@ Soft Shadow Variation 是“raymarch 软阴影公式对照”的教学型 shader
 - 教学书中和 IQ soft shadow、AO、penumbra 相关条目归并，形成 SDF 光照算法章节。
 - 可补一张 `h/ph/y/d` 的几何示意，帮助理解三角改进。
 - 前端标签建议补 raymarch-soft-shadow、algorithm-comparison、sebastian-aaltonen-shadow。
+## 质量审计记录
+
+审计结论：这篇应归入 SDF soft-shadow algorithm lab / formula comparison。画面里的盒子和平面只是测试夹具，真正教学对象是传统 `h/(w*t)` 软阴影估计与 Sebastian Aaltonen 三角最近点修正之间的差异。
+
+教学手册中建议用一页公式图解释 `ph/h/y/d`：传统做法只用当前采样点到几何的距离 `h` 估算遮挡；改进做法保留上一段距离 `ph`，用 `y=h*h/(2*ph)` 和 `d=sqrt(h*h-y*y)` 推断光线上更接近遮挡体的位置，再更新 `d/(w*max(0,t-y))`。`mainImage` 每两秒切换 technique，重复 box 阵列用来暴露长阴影边缘误差。
+
+质量边界：源码未见明确许可证，说明里引用 IQ 传统软阴影文章和 Claybook/GDC18 资料。它应作为算法阅读案例，不适合按“方块场景”或“极简建筑”归类。

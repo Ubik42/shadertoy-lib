@@ -46,3 +46,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：缺口是 SoundCloud musicstream；视觉主体仍可通过 texture 和程序公式渲染，但音频驱动半径/亮度无法被静态截图完整验证。
 - 当前预览问题：本地截图只能表示一个默认频谱/时间点，不能还原音乐节奏和 intro fade 的完整体验；作品标注 WIP，结构以演示效果为主。
 - 知识库用途：适合作为“musicstream-driven tunnel”“centerline tunnel SDF”“FFT 调制半径/材质”“行星背景与 lens flare 组合”的案例。
+
+## 质量审计记录
+
+审计结论：这篇应归入音频驱动隧道/太空背景组合案例。它不是单纯 tunnel SDF，也不是只靠颜色后期；视觉主体由中心线隧道、FFT 半径调制、三臂角向波纹、折射/反射背景、行星和 lens flare 共同构成。
+
+教学手册里建议先讲 `TunnelCenter(z)` 如何把直管变成摆动中心线，再讲 `Map` 中的 `z_offset`、`Map5` 噪声、`sin(angle*ARMS)` 和 `iChannel3` FFT 如何共同改变管壁半径。之后把 `BackgroundInner`、`IntersectPlanets` 和 `LensFlare` 作为“隧道材质需要可反射环境”的补充层。这样它能连接几何隧道、音频输入和太空环境材质三个主题。
+
+质量边界：SoundCloud `musicstream` 是运行能力缺口，本地静态预览只能表示默认频谱或某个时间点。前端需要标出 musicstream，教学书中也要说明无音频时可以用时间曲线或模拟 FFT 做 fallback，但那不是原始体验。

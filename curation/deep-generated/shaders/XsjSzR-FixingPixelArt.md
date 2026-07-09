@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：public domain、CRT 后处理、像素艺术、scanline、shadow mask、sRGB/linear、横向高斯滤波。
 - 教学中应展示三栏对比，说明每个阶段分别解决什么视觉问题。
 - 可与 FXAA、nearest/linear scaling、LCD 子像素 mask、复古游戏滤镜放在同一章节。
+
+## 质量审计记录
+
+审计结论：这篇应归入 public-domain CRT display pipeline / pixel-art reconstruction filter / postprocess comparison shader。它不是生成像素图，而是展示低分辨率内容如何经过显示器模型被“修复”成可看的 CRT 风格。
+
+教学手册中建议按阶段拆：`Fetch` 把采样锁定到 emulated input resolution，并在线性空间读取；`Horz3/Horz5` 横向高斯混合相邻 texel，`Scan` 给扫描线权重，`Tri` 合成上中下三条线；`Warp` 做曲面畸变，`Mask` 生成 RGB shadow mask；`mainImage` 三栏分别显示未处理、扫描线/滤波、完整 CRT 效果。它很适合解释“像素内容”和“显示设备结构”是两层问题。
+
+质量边界：代码头部声明 public domain，复用后处理思路风险低；但输入像素图授权仍需单独确认。学习书中应把它放在后处理/显示模拟章节，而不是像素画生成或普通锐化滤镜。

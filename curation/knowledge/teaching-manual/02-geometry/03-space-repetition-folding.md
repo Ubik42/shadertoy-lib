@@ -50,7 +50,7 @@
 - 2D 形状函数、mask 与抗锯齿：18 个。先读 #411 Mandelbrot - distance / Mandelbrot distance estimation 示例、#574 Linear To Hilbert / Hilbert 曲线重排可视化 shader、#576 Tilings / 白底黑线的圆盘 tiling，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 火焰、极光、闪电、等离子与能量线：9 个。先读 #873 Flying into digital tunnel / 清楚的程序化数字隧道、#614 Larval / KIFS 外星分形发光体、#80 Remnant X / 带音乐的分形机械飞行场景，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 云、雾、烟与体积积分：6 个。先读 #481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#695 Rhodium Fractalscape / 4k intro 移植的 KIFS 水晶分形场景、#795 kali-traps d / 以 Kali-set surface trap 为主体的体积穿行样本，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 多 Pass 管线、反馈 Buffer 与时间累积：4 个。先读 #564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#713 Fractal Explorer / 太空、星云或天体视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 多 Pass 管线、反馈 Buffer 与时间累积：4 个。先读 #564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#713 Fractal Explorer / 交互式分形空间漫游器，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
 
@@ -60,7 +60,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 91，视觉可预览 1
-- 整理质量：初次深读 92，二次复查 92，二次审计候选 46
+- 整理质量：初次深读 92，二次复查 92，二次审计候选 47
 
 高频辅助技术：
 
@@ -68,16 +68,16 @@
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 91 |
 | 技术实现/几何生成/SDF_Raymarching | 86 |
-| 技术实现/程序信号/分形_空间折叠 | 77 |
+| 技术实现/程序信号/分形_空间折叠 | 84 |
 | 技术实现/渲染与材质/法线_阴影_AO | 65 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 46 |
-| 技术实现/渲染与材质/体积渲染 | 36 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 33 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 47 |
+| 技术实现/渲染与材质/体积渲染 | 37 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 32 |
 | 技术实现/程序信号/Hash_随机 | 27 |
 | 技术实现/后处理/Bloom_Glow | 24 |
 | 技术实现/运行能力/依赖外部媒体 | 24 |
+| 技术实现/后处理/色调映射 | 22 |
 | 技术实现/后处理/抗锯齿 | 21 |
-| 技术实现/后处理/色调映射 | 21 |
 
 ## 技术簇与合并阅读
 
@@ -98,7 +98,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（18）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -111,7 +111,7 @@
 
 ### 火焰、极光、闪电、等离子与能量线（9）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/后处理/Bloom_Glow、技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/程序信号/分形_空间折叠、技术实现/后处理/Bloom_Glow、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -137,13 +137,13 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（4）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/状态与模拟/多 Pass 管线、技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/程序信号/分形_空间折叠、技术实现/状态与模拟/多 Pass 管线、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader | 5 | 参考 | 递归几何可用分支 bit stack 表示路径，不必真的展开所有实例。；射线进入子空间时变换坐标，退出时回到父空间，是无限结构追踪的关键模式。；局部 SDF + 层级 spher… |
 | #565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s... | 5 | 参考 | 四元数分形距离估计需要同步传播导数长度，不能只迭代位置。；orbit trap 可直接参与距离场，制造被切开的纹理/孔洞。；在 buffer 低像素区域保存相机矩阵，是 Shad… |
-| #713 Fractal Explorer / 太空、星云或天体视觉效果 | 5 | 参考 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pas… |
+| #713 Fractal Explorer / 交互式分形空间漫游器 | 5 | 参考 | 把相机位置、旋转和交互状态写进 feedback buffer，可以让 Shadertoy 获得类似第一人称漫游的连续控制。；分形距离估计的核心是 Map 内部的重复 fold … |
 | #778 The cubitree / 分形方块树 raymarch | 4 | 核心 | abs() 镜像 + 旋转 + 重复放置 box 是快速生成对称分形物体的基本套路。；在 map() 中记录命中对象的辅助量，可用于把距离场和发光/材质绑定。；self-feed… |
 
 ### 法线、阴影、AO 与基础光照（4）
@@ -236,7 +236,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 
 **对照阅读**
 
-#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
+#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#845 Rotating Structure / 高质量 distance field 空间变形样本、#880 fractal pulse / 灰度 KIFS/Julia 风格分形 raymarch
 
 **边界与注意**
 
@@ -274,7 +274,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 
 **对照阅读**
 
-#845 Rotating Structure / 高质量 distance field 空间变形样本、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#655 Radiolarian #3 / 二十面体折叠的放射虫 SDF shader
+#845 Rotating Structure / 高质量 distance field 空间变形样本、#880 fractal pulse / 灰度 KIFS/Julia 风格分形 raymarch、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...
 
 **边界与注意**
 
@@ -289,7 +289,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、法线_阴影_AO、PBR_BRDF、反射_折射_Fresnel
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、分形_空间折叠、法线_阴影_AO、PBR_BRDF
 - Pass/Input：pass buffer 1，image 1；input buffer 1；预览 完整可预览
 
 **为什么读它**
@@ -312,7 +312,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 
 **对照阅读**
 
-#134 Inside the mandelbulb II / CC0 的玻璃 Mandelbulb 内外边界渲染、#778 The cubitree / 分形方块树 raymarch、#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马、#713 Fractal Explorer / 太空、星云或天体视觉效果
+#134 Inside the mandelbulb II / CC0 的玻璃 Mandelbulb 内外边界渲染、#713 Fractal Explorer / 交互式分形空间漫游器、#778 The cubitree / 分形方块树 raymarch、#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马
 
 **边界与注意**
 
@@ -350,7 +350,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 
 **对照阅读**
 
-#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马、#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#713 Fractal Explorer / 太空、星云或天体视觉效果
+#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#713 Fractal Explorer / 交互式分形空间漫游器、#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马、#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader
 
 **边界与注意**
 
@@ -388,7 +388,7 @@ Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。
 
 **对照阅读**
 
-#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#845 Rotating Structure / 高质量 distance field 空间变形样本、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...
+#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#845 Rotating Structure / 高质量 distance field 空间变形样本、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
 
 **边界与注意**
 
@@ -426,7 +426,7 @@ Orbit trap 不只用于调色，也能让分形不同折叠区域产生稳定的
 
 **对照阅读**
 
-#778 The cubitree / 分形方块树 raymarch、#134 Inside the mandelbulb II / CC0 的玻璃 Mandelbulb 内外边界渲染、#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...
+#778 The cubitree / 分形方块树 raymarch、#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#695 Rhodium Fractalscape / 4k intro 移植的 KIFS 水晶分形场景、#134 Inside the mandelbulb II / CC0 的玻璃 Mandelbulb 内外边界渲染
 
 **边界与注意**
 
@@ -464,7 +464,7 @@ Orbit trap 不只用于调色，也能让分形不同折叠区域产生稳定的
 
 **对照阅读**
 
-#857 Server Room / 无贴图的分形科幻通道 shader、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#159 Sphere Gears / 高度优化的球面齿轮 SDF shader、#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马
+#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马、#857 Server Room / 无贴图的分形科幻通道 shader、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#713 Fractal Explorer / 交互式分形空间漫游器
 
 **边界与注意**
 
@@ -502,7 +502,7 @@ Droste 效果核心是对屏幕坐标做 log -> fract scale -> exp，与场景�
 
 **对照阅读**
 
-#134 Inside the mandelbulb II / CC0 的玻璃 Mandelbulb 内外边界渲染、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#739 Britney's Spaceship / video texture 驱动的分形飞船 raymarch...
+#134 Inside the mandelbulb II / CC0 的玻璃 Mandelbulb 内外边界渲染、#713 Fractal Explorer / 交互式分形空间漫游器、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景
 
 **边界与注意**
 
@@ -578,7 +578,7 @@ Droste 效果核心是对屏幕坐标做 log -> fract scale -> exp，与场景�
 
 **对照阅读**
 
-#605 Poincare Disc Animation / 基于圆反演的 Poincare disc 平铺动画、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#709 Mandelbrot - smooth / 用于讲解 Mandelbrot 平滑迭代计数的基础 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...
+#605 Poincare Disc Animation / 基于圆反演的 Poincare disc 平铺动画、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#709 Mandelbrot - smooth / 用于讲解 Mandelbrot 平滑迭代计数的基础 shader、#525 Spherical polyhedra / 球面正多面体投影 demo
 
 **边界与注意**
 
@@ -692,7 +692,7 @@ Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差
 
 **对照阅读**
 
-#605 Poincare Disc Animation / 基于圆反演的 Poincare disc 平铺动画、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#574 Linear To Hilbert / Hilbert 曲线重排可视化 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader
+#605 Poincare Disc Animation / 基于圆反演的 Poincare disc 平铺动画、#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader
 
 **边界与注意**
 
@@ -730,7 +730,7 @@ Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差
 
 **对照阅读**
 
-#576 Tilings / 白底黑线的圆盘 tiling、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹
+#576 Tilings / 白底黑线的圆盘 tiling、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader
 
 **边界与注意**
 
@@ -768,7 +768,7 @@ Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码�
 
 **对照阅读**
 
-#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader
+#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#434 Plants growing from nowhere / 用 log-spherical 映射生成螺旋植物的单 pass...
 
 **边界与注意**
 
@@ -806,7 +806,7 @@ Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码�
 
 **对照阅读**
 
-#617 Lindenmayer Systems / 2D L-system 分形树 shader、#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#66 Taste of Noise 7 / 有机噪声形态实验
+#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#66 Taste of Noise 7 / 有机噪声形态实验
 
 **边界与注意**
 
@@ -814,19 +814,19 @@ Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码�
 - 当前是 2D 图案 shader，不适合作为三维场景 raymarch 参考。
 - 源码中未看到明确授权，复用前需要回查页面和作者信息。
 
-### #713 Fractal Explorer / 太空、星云或天体视觉效果
+### #713 Fractal Explorer / 交互式分形空间漫游器
 
 - 原站：https://www.shadertoy.com/view/4s3GW2
 - 深读：[doc](../../../deep-generated/shaders/4s3GW2-Fractal_Explorer.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_interactive_fractal_explorer_preview_gap）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、键盘、鼠标、音乐 FFT、纹理采样
 - Pass/Input：pass buffer 2，image 1；input buffer 4，keyboard 2，texture 2，musicstream 1；预览 视觉可预览
 
 **为什么读它**
 
-Fractal Explorer 是一个太空、星云或天体视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、lighting / material shading、temporal feedback / accumulation。它还会采样 keyboard、musicstream、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Fractal Explorer 是一个交互式分形空间漫游器。它用 Buffer A/B 保存鼠标初始状态、相机位置、旋转和时间，再由 Image pass 对 fold/inversion 分形距离场做 raymarch，叠加阴影、法线、纹理材质和后处理。它适合放入“可探索分形世界 / 交互相机 / 多 pass 状态持久化 / fractal distance estimation”章节，而不是归为普通太空背景。
 
 **做法拆解**
 
@@ -834,7 +834,7 @@ Fractal Explorer 是一个太空、星云或天体视觉效果。代码结构属
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+把相机位置、旋转和交互状态写进 feedback buffer，可以让 Shadertoy 获得类似第一人称漫游的连续控制。；分形距离估计的核心是 Map 内部的重复 fold / inversion；视觉上的“洞中洞”和球形孔隙来自空间被反复折叠后的最短距离。；Scene 用较高步数搜索命中，Shadow 和 DoLighting 再把距离场变成可读的体积深度、遮挡和高光。；TexCube 把外部纹理按三平面/立方体方向混入材质，让抽象分形表面有岩石、金属或腐蚀感。；Image pass 末端的 PostEffects 负责色调、暗角、gamma 和轻微屏幕畸变，应作为“让复杂 raymarch 画面可读”的后处理样本学习。
 
 **学习动作**
 
@@ -844,7 +844,7 @@ Fractal Explorer 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#80 Remnant X / 带音乐的分形机械飞行场景、#695 Rhodium Fractalscape / 4k intro 移植的 KIFS 水晶分形场景、#778 The cubitree / 分形方块树 raymarch、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...
+#778 The cubitree / 分形方块树 raymarch、#80 Remnant X / 带音乐的分形机械飞行场景、#564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...
 
 **边界与注意**
 
@@ -882,7 +882,7 @@ Gyroid 可作为距离扰动，也可作为发光/星芒/vein mask 多处复用�
 
 **对照阅读**
 
-#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#135 Bubble rings / 用 stereographic projection 渲染 4...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#28 fractal pyramid / 短小的分形 raymarch shader
+#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#778 The cubitree / 分形方块树 raymarch、#873 Flying into digital tunnel / 清楚的程序化数字隧道、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
 
 **边界与注意**
 
@@ -920,7 +920,7 @@ Gyroid 可作为距离扰动，也可作为发光/星芒/vein mask 多处复用�
 
 **对照阅读**
 
-#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...
+#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#953 More Fractal Ropes / 分形绳索 raymarch shader
 
 **边界与注意**
 
@@ -1034,7 +1034,7 @@ fract 空间折叠加 p *= s/dot(p,p) 是 Apollonian 类分形的核心套路。
 
 **对照阅读**
 
-#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本
+#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#318 Monster / 受限授权的有机分形角色/雕塑 shader
 
 **边界与注意**
 
@@ -1071,7 +1071,7 @@ Spherical Fibonacci 点适合在球面均匀撒布细节，比经纬网重复更
 
 **对照阅读**
 
-#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#845 Rotating Structure / 高质量 distance field 空间变形样本
+#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#880 fractal pulse / 灰度 KIFS/Julia 风格分形 raymarch、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
 
 **边界与注意**
 
@@ -1109,7 +1109,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **对照阅读**
 
-#691 Impossible Ring / 极简不可能环 raymarch shader、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
+#691 Impossible Ring / 极简不可能环 raymarch shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#718 HexaGold 2 / 结构清晰的六边形 SDF 隧道
 
 **边界与注意**
 
@@ -1147,7 +1147,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **对照阅读**
 
-#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#739 Britney's Spaceship / video texture 驱动的分形飞船 raymarch...、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴
+#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#718 HexaGold 2 / 结构清晰的六边形 SDF 隧道、#739 Britney's Spaceship / video texture 驱动的分形飞船 raymarch...、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader
 
 **边界与注意**
 
@@ -1313,7 +1313,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_hexagold_cc_by_nc_sa）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、法线_阴影_AO、PBR_BRDF、反射_折射_Fresnel
+- 技术标签：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、分形_空间折叠、法线_阴影_AO、PBR_BRDF
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
 **为什么读它**
@@ -1336,7 +1336,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **对照阅读**
 
-#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#614 Larval / KIFS 外星分形发光体、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader
+#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#614 Larval / KIFS 外星分形发光体、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴
 
 **边界与注意**
 
@@ -1374,7 +1374,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **对照阅读**
 
-#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴、#713 Fractal Explorer / 太空、星云或天体视觉效果、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
+#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#718 HexaGold 2 / 结构清晰的六边形 SDF 隧道、#713 Fractal Explorer / 交互式分形空间漫游器、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景
 
 **边界与注意**
 
@@ -1412,7 +1412,7 @@ abs() 镜像 + 旋转 + 重复放置 box 是快速生成对称分形物体的基
 
 **对照阅读**
 
-#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马、#134 Inside the mandelbulb II / CC0 的玻璃 Mandelbulb 内外边界渲染、#103 Generators / 抽象科幻发生器场景、#301 Colored lines / 把 2D IFS 折叠图案转成空间线束的 raymarch s...
+#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马、#103 Generators / 抽象科幻发生器场景、#301 Colored lines / 把 2D IFS 折叠图案转成空间线束的 raymarch s...、#713 Fractal Explorer / 交互式分形空间漫游器
 
 **边界与注意**
 
@@ -1427,7 +1427,7 @@ abs() 镜像 + 旋转 + 重复放置 box 是快速生成对称分形物体的基
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_digital_tunnel_cc_by_3）
-- 技术标签：火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、Domain Warping、Hash_随机、可完整预览
+- 技术标签：火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、Domain Warping、分形_空间折叠、Hash_随机
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1450,7 +1450,7 @@ abs() 镜像 + 旋转 + 重复放置 box 是快速生成对称分形物体的基
 
 **对照阅读**
 
-#135 Bubble rings / 用 stereographic projection 渲染 4...、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#237 Flux Core / CC0 的科幻能量核心 raymarch shader
+#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#778 The cubitree / 分形方块树 raymarch、#237 Flux Core / CC0 的科幻能量核心 raymarch shader
 
 **边界与注意**
 
@@ -1488,7 +1488,7 @@ Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；�
 
 **对照阅读**
 
-#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#178 mandelbulb_ / 经典 power-8 Mandelbulb shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道
+#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#178 mandelbulb_ / 经典 power-8 Mandelbulb shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...
 
 **边界与注意**
 
@@ -1503,7 +1503,7 @@ Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、PBR、BRDF、粗糙度与金属度、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel、可完整预览
+- 技术标签：读 ShaderToy 工程、拆函数与调试、PBR、BRDF、粗糙度与金属度、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1526,7 +1526,7 @@ Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；�
 
 **对照阅读**
 
-#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#159 Sphere Gears / 高度优化的球面齿轮 SDF shader、#66 Taste of Noise 7 / 有机噪声形态实验、#64 Geodesic tiling / 基于二十面体折叠的球面测地线铺砖 shader
+#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马、#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#159 Sphere Gears / 高度优化的球面齿轮 SDF shader、#66 Taste of Noise 7 / 有机噪声形态实验
 
 **边界与注意**
 
@@ -1579,7 +1579,7 @@ Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、鼠标、可完整预览、依赖键盘_鼠标交互
+- 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、2D SDF 图形、鼠标、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1602,7 +1602,7 @@ Apollonian packing 不一定要显式生成所有圆，可以按当前点局部�
 
 **对照阅读**
 
-#574 Linear To Hilbert / Hilbert 曲线重排可视化 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader
+#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#574 Linear To Hilbert / Hilbert 曲线重排可视化 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹
 
 **边界与注意**
 
@@ -1678,7 +1678,7 @@ KIFS 形体可以用 abs -> scale -> offset -> rotate 的短循环快速搭出�
 
 **对照阅读**
 
-#718 HexaGold 2 / 结构清晰的六边形 SDF 隧道、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#713 Fractal Explorer / 太空、星云或天体视觉效果
+#718 HexaGold 2 / 结构清晰的六边形 SDF 隧道、#778 The cubitree / 分形方块树 raymarch、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#739 Britney's Spaceship / video texture 驱动的分形飞船 raymarch...
 
 **边界与注意**
 
@@ -1754,7 +1754,7 @@ P(z) 路径函数同时驱动相机和场景反向偏移，是飞行隧道类 sh
 
 **对照阅读**
 
-#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#953 More Fractal Ropes / 分形绳索 raymarch shader、#845 Rotating Structure / 高质量 distance field 空间变形样本
+#953 More Fractal Ropes / 分形绳索 raymarch shader、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#718 HexaGold 2 / 结构清晰的六边形 SDF 隧道
 
 **边界与注意**
 
@@ -1792,7 +1792,7 @@ Rhodium Fractalscape 是一个 4k intro 移植的 KIFS 水晶分形场景。代�
 
 **对照阅读**
 
-#713 Fractal Explorer / 太空、星云或天体视觉效果、#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#778 The cubitree / 分形方块树 raymarch
+#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马、#713 Fractal Explorer / 交互式分形空间漫游器、#778 The cubitree / 分形方块树 raymarch、#795 kali-traps d / 以 Kali-set surface trap 为主体的体积穿行样本
 
 **边界与注意**
 
@@ -1845,7 +1845,7 @@ Mandelbrot 内部可以先做 cardioid/bulb 快速测试，避免内部像素跑
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_quadtree_truchet_multiscale_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、鼠标、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、鼠标、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1868,7 +1868,7 @@ Mandelbrot 内部可以先做 cardioid/bulb 快速测试，避免内部像素跑
 
 **对照阅读**
 
-#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...
+#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#66 Taste of Noise 7 / 有机噪声形态实验
 
 **边界与注意**
 
@@ -1906,7 +1906,7 @@ Mandelbrot 内部可以先做 cardioid/bulb 快速测试，避免内部像素跑
 
 **对照阅读**
 
-#695 Rhodium Fractalscape / 4k intro 移植的 KIFS 水晶分形场景、#953 More Fractal Ropes / 分形绳索 raymarch shader、#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴
+#695 Rhodium Fractalscape / 4k intro 移植的 KIFS 水晶分形场景、#953 More Fractal Ropes / 分形绳索 raymarch shader、#778 The cubitree / 分形方块树 raymarch、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴
 
 **边界与注意**
 
@@ -1920,7 +1920,7 @@ Mandelbrot 内部可以先做 cardioid/bulb 快速测试，避免内部像素跑
 - 深读：[doc](../../../deep-generated/shaders/tlVGDt-Octagrams.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_periodic_sdf_glow_octagram_quality）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、2D SDF 图形、Bloom_Glow、分形_空间折叠、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1944,7 +1944,7 @@ SDF box 经过旋转、重复和对称排列，可以形成复杂纹样。；mod
 
 **对照阅读**
 
-#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#135 Bubble rings / 用 stereographic projection 渲染 4...、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
+#873 Flying into digital tunnel / 清楚的程序化数字隧道、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#857 Server Room / 无贴图的分形科幻通道 shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
 
 **边界与注意**
 
@@ -1958,7 +1958,7 @@ SDF box 经过旋转、重复和对称排列，可以形成复杂纹样。；mod
 - 深读：[doc](../../../deep-generated/shaders/4sjSW1-Remnant_X.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 进阶，优先级 89
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_mandelbox_music_flight_quality）
 - 技术标签：火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、SDF_Raymarching、鼠标、Sound Pass 合成声音、纹理采样、Bloom_Glow、Domain Warping
 - Pass/Input：pass image 1，sound 1；input texture 1；预览 完整可预览
 
@@ -1982,7 +1982,7 @@ Image pass 是 Mandelbox/boxplorer 风格的分形距离估计。Map 对四维�
 
 **对照阅读**
 
-#713 Fractal Explorer / 太空、星云或天体视觉效果、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#10 Fractal Land / 卡通化分形飞行场景
+#713 Fractal Explorer / 交互式分形空间漫游器、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#10 Fractal Land / 卡通化分形飞行场景
 
 **边界与注意**
 
@@ -1996,7 +1996,7 @@ Image pass 是 Mandelbox/boxplorer 风格的分形距离估计。Map 对四维�
 - 深读：[doc](../../../deep-generated/shaders/mtScRc-Inside_the_mandelbulb_II.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 进阶，优先级 89
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc0_mandelbulb_inside_glass_fxaa_quality）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、抗锯齿、色调映射、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 1；预览 完整可预览
 
@@ -2034,7 +2034,7 @@ Mandelbulb 的距离估计需要同步维护导数 dr，否则 raymarch 不稳�
 - 深读：[doc](../../../deep-generated/shaders/tt2XzG-Sphere_Gears.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 89
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted_sphere_gears_sdf_sound_quality）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、音频、鼠标、键盘与交互控制、解析几何求交、SDF_Raymarching、Sound Pass 合成声音、纹理采样、抗锯齿
 - Pass/Input：pass image 1，sound 1；input texture 1；预览 完整可预览
 
@@ -2058,7 +2058,7 @@ Image + Sound 两个 pass。Image 里 gear 构造单个球面齿轮：先按时�
 
 **对照阅读**
 
-#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#80 Remnant X / 带音乐的分形机械飞行场景、#10 Fractal Land / 卡通化分形飞行场景、#713 Fractal Explorer / 太空、星云或天体视觉效果
+#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#713 Fractal Explorer / 交互式分形空间漫游器、#80 Remnant X / 带音乐的分形机械飞行场景、#10 Fractal Land / 卡通化分形飞行场景
 
 **边界与注意**
 
@@ -2072,7 +2072,7 @@ Image + Sound 两个 pass。Image 里 gear 构造单个球面齿轮：先按时�
 - 深读：[doc](../../../deep-generated/shaders/4s3SRN-Fractal_Flythrough.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fractal_architecture_flythrough_material_quality）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、反射、折射、Fresnel 与玻璃/水/晶体、曲线_线段距离、SDF_Raymarching、Cubemap、纹理采样、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input cubemap 1，texture 1；预览 完整可预览
 
@@ -2096,7 +2096,7 @@ Image + Sound 两个 pass。Image 里 gear 构造单个球面齿轮：先按时�
 
 **对照阅读**
 
-#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#614 Larval / KIFS 外星分形发光体、#718 HexaGold 2 / 结构清晰的六边形 SDF 隧道、#739 Britney's Spaceship / video texture 驱动的分形飞船 raymarch...
+#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#718 HexaGold 2 / 结构清晰的六边形 SDF 隧道、#739 Britney's Spaceship / video texture 驱动的分形飞船 raymarch...、#614 Larval / KIFS 外星分形发光体
 
 **边界与注意**
 
@@ -2134,7 +2134,7 @@ Truchet tile 适合生成“局部随机但整体连续”的路径图案。；k
 
 **对照阅读**
 
-#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader
+#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader
 
 **边界与注意**
 
@@ -2210,7 +2210,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 
 **对照阅读**
 
-#134 Inside the mandelbulb II / CC0 的玻璃 Mandelbulb 内外边界渲染、#778 The cubitree / 分形方块树 raymarch、#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马、#564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader
+#778 The cubitree / 分形方块树 raymarch、#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马、#134 Inside the mandelbulb II / CC0 的玻璃 Mandelbulb 内外边界渲染、#564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader
 
 **边界与注意**
 
@@ -2224,7 +2224,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：火焰、极光、闪电、等离子与能量线、坐标系统、时间驱动与调色、SDF_Raymarching、Bloom_Glow、分形_空间折叠、体积渲染、可完整预览、时间累积
+- 技术标签：火焰、极光、闪电、等离子与能量线、坐标系统、时间驱动与调色、SDF_Raymarching、Bloom_Glow、分形_空间折叠、反射_折射_Fresnel、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2247,7 +2247,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 
 **对照阅读**
 
-#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#175 Exit the Matrix / Matrix 风格的 KIFS 体积空间 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#103 Generators / 抽象科幻发生器场景
+#778 The cubitree / 分形方块树 raymarch、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#135 Bubble rings / 用 stereographic projection 渲染 4...、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本
 
 **边界与注意**
 
@@ -2261,7 +2261,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 教程，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、Cubemap、鼠标、可完整预览、依赖键盘_鼠标交互
+- 技术标签：2D 形状函数、mask 与抗锯齿、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、Cubemap、鼠标、分形_空间折叠、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2284,7 +2284,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 
 **对照阅读**
 
-#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#200 Circuits / 短小的 2D 分形线路 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader
+#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader、#200 Circuits / 短小的 2D 分形线路 shader
 
 **边界与注意**
 
@@ -2298,7 +2298,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、色调映射、法线_阴影_AO、反射_折射_Fresnel、体积渲染
+- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、色调映射、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2321,7 +2321,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 
 **对照阅读**
 
-#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
+#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader
 
 **边界与注意**
 
@@ -2359,7 +2359,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 
 **对照阅读**
 
-#180 Tribute to Marc-Antoine Mathieu / 用 SDF 构造的黑白建筑悖论 shader、#434 Plants growing from nowhere / 用 log-spherical 映射生成螺旋植物的单 pass...、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...
+#434 Plants growing from nowhere / 用 log-spherical 映射生成螺旋植物的单 pass...、#180 Tribute to Marc-Antoine Mathieu / 用 SDF 构造的黑白建筑悖论 shader、#880 fractal pulse / 灰度 KIFS/Julia 风格分形 raymarch、#617 Lindenmayer Systems / 2D L-system 分形树 shader
 
 **边界与注意**
 
@@ -2411,7 +2411,7 @@ Möbius 带可以通过“环形截面 + 半角旋转”构造。；atan + mod �
 - 深读：[doc](../../../deep-generated/shaders/ttscWn-Mandelbrot_Pattern_Decoration.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 88
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mandelbrot_derivative_pattern_uv_quality）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、抗锯齿、分形_空间折叠、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2435,7 +2435,7 @@ Mandelbrot/Julia 不只能按迭代次数上色，也可以把最终 z 当作 pa
 
 **对照阅读**
 
-#617 Lindenmayer Systems / 2D L-system 分形树 shader、#64 Geodesic tiling / 基于二十面体折叠的球面测地线铺砖 shader、#605 Poincare Disc Animation / 基于圆反演的 Poincare disc 平铺动画、#695 Rhodium Fractalscape / 4k intro 移植的 KIFS 水晶分形场景
+#617 Lindenmayer Systems / 2D L-system 分形树 shader、#64 Geodesic tiling / 基于二十面体折叠的球面测地线铺砖 shader、#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader、#564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader
 
 **边界与注意**
 
@@ -2450,7 +2450,7 @@ Mandelbrot/Julia 不只能按迭代次数上色，也可以把最终 z 当作 pa
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：火焰、极光、闪电、等离子与能量线、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Bloom_Glow、分形_空间折叠、Value_Perlin_Simplex 噪声、反射_折射_Fresnel、可完整预览
+- 技术标签：火焰、极光、闪电、等离子与能量线、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Bloom_Glow、分形_空间折叠、Value_Perlin_Simplex 噪声、反射_折射_Fresnel、次表面散射
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2473,7 +2473,7 @@ KIFS 折叠结构很适合做数字空间、城市内部和电路通道。；用
 
 **对照阅读**
 
-#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#372 Shaderdough fairy / 二十面体折叠和扭曲生成的霓虹抽象体、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#103 Generators / 抽象科幻发生器场景
+#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#372 Shaderdough fairy / 二十面体折叠和扭曲生成的霓虹抽象体、#28 fractal pyramid / 短小的分形 raymarch shader
 
 **边界与注意**
 
@@ -2511,7 +2511,7 @@ displaceLoop 可把直线建筑网格弯成环形/管状建筑空间。；角向
 
 **对照阅读**
 
-#691 Impossible Ring / 极简不可能环 raymarch shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景
+#691 Impossible Ring / 极简不可能环 raymarch shader、#434 Plants growing from nowhere / 用 log-spherical 映射生成螺旋植物的单 pass...、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
 
 **边界与注意**
 
@@ -2549,7 +2549,7 @@ de 是距离估计函数。它先随时间旋转空间，然后对 p 做多轮 a
 
 **对照阅读**
 
-#614 Larval / KIFS 外星分形发光体、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#28 fractal pyramid / 短小的分形 raymarch shader
+#614 Larval / KIFS 外星分形发光体、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader
 
 **边界与注意**
 
@@ -2587,7 +2587,7 @@ apollian(vec4 p,s) 是核心：它在 7 次循环中把四维点折回 [-1,1] �
 
 **对照阅读**
 
-#614 Larval / KIFS 外星分形发光体、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹
+#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#778 The cubitree / 分形方块树 raymarch、#873 Flying into digital tunnel / 清楚的程序化数字隧道、#614 Larval / KIFS 外星分形发光体
 
 **边界与注意**
 
@@ -2662,7 +2662,7 @@ orbit trap 不只可用于贴图式调色，也可以记录首次命中迭代数
 
 **对照阅读**
 
-#372 Shaderdough fairy / 二十面体折叠和扭曲生成的霓虹抽象体、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#576 Tilings / 白底黑线的圆盘 tiling、#605 Poincare Disc Animation / 基于圆反演的 Poincare disc 平铺动画
+#372 Shaderdough fairy / 二十面体折叠和扭曲生成的霓虹抽象体、#576 Tilings / 白底黑线的圆盘 tiling、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#203 Undulating Urchin / 彩色极坐标管束 shader
 
 **边界与注意**
 
@@ -2676,7 +2676,7 @@ orbit trap 不只可用于贴图式调色，也可以记录首次命中迭代数
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：星空、星云、行星与宇宙尺度、性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制、Blur_Gaussian_Bokeh、Domain Warping、分形_空间折叠、体积渲染、可完整预览
+- 技术标签：星空、星云、行星与宇宙尺度、性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制、纹理采样、Blur_Gaussian_Bokeh、Domain Warping、分形_空间折叠、体积渲染
 - Pass/Input：pass image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -2699,7 +2699,7 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 
 **对照阅读**
 
-#521 Path to the colorful infinity / 极简分形层叠飞行 shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#200 Circuits / 短小的 2D 分形线路 shader
+#521 Path to the colorful infinity / 极简分形层叠飞行 shader、#387 Ethereal / 短代码的体积分形渲染、#200 Circuits / 短小的 2D 分形线路 shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader
 
 **边界与注意**
 
@@ -2774,7 +2774,7 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 
 **对照阅读**
 
-#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#237 Flux Core / CC0 的科幻能量核心 raymarch shader
+#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader
 
 **边界与注意**
 
@@ -2812,7 +2812,7 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 
 **对照阅读**
 
-#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#828 String theory / 极短的 2D 迭代线网 shader、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader
+#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#828 String theory / 极短的 2D 迭代线网 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#576 Tilings / 白底黑线的圆盘 tiling
 
 **边界与注意**
 
@@ -2850,7 +2850,7 @@ map(vec3 p) 同时做分形几何和通道边界。开头把点放入齐次坐�
 
 **对照阅读**
 
-#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader
+#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#939 Mycorrhizae [294] / code-golf 风格的菌丝隧道密度 shader
 
 **边界与注意**
 
@@ -2888,7 +2888,7 @@ fractal pulse 是一个灰度 KIFS/Julia 风格分形 raymarch。它用 28 次 a
 
 **对照阅读**
 
-#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...
+#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#845 Rotating Structure / 高质量 distance field 空间变形样本、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
 
 **边界与注意**
 
@@ -2964,7 +2964,7 @@ Ancient Temple 是一个“分形距离估计伪装成古代神庙长廊”的 s
 
 **对照阅读**
 
-#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...
+#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#880 fractal pulse / 灰度 KIFS/Julia 风格分形 raymarch、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
 
 **边界与注意**
 
@@ -3002,7 +3002,7 @@ Common 里提供几个工具：pal 是 IQ 风格余弦调色板，thc/ths 是 ta
 
 **对照阅读**
 
-#950 Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴
+#950 Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴、#845 Rotating Structure / 高质量 distance field 空间变形样本
 
 **边界与注意**
 
@@ -3016,7 +3016,7 @@ Common 里提供几个工具：pal 是 IQ 风格余弦调色板，thc/ths 是 ta
 - 深读：[doc](../../../deep-generated/shaders/Xtf3Rn-Generators.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 87
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fractal_machine_space_analytic_sphere_quality）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、Bloom_Glow、CRT_Glitch_扫描线、分形_空间折叠、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3040,7 +3040,7 @@ Common 里提供几个工具：pal 是 IQ 风格余弦调色板，thc/ths 是 ta
 
 **对照阅读**
 
-#778 The cubitree / 分形方块树 raymarch、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#80 Remnant X / 带音乐的分形机械飞行场景
+#778 The cubitree / 分形方块树 raymarch、#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader
 
 **边界与注意**
 
@@ -3078,7 +3078,7 @@ Common 里提供几个工具：pal 是 IQ 风格余弦调色板，thc/ths 是 ta
 
 **对照阅读**
 
-#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#873 Flying into digital tunnel / 清楚的程序化数字隧道、#372 Shaderdough fairy / 二十面体折叠和扭曲生成的霓虹抽象体
+#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#372 Shaderdough fairy / 二十面体折叠和扭曲生成的霓虹抽象体、#873 Flying into digital tunnel / 清楚的程序化数字隧道
 
 **边界与注意**
 
@@ -3116,7 +3116,7 @@ abs(z)/dot(z,z)-c 一类反演迭代很适合生成电路/符号感图案。；�
 
 **对照阅读**
 
-#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#828 String theory / 极短的 2D 迭代线网 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#455 Warp speed / 极简的 warp speed shader
+#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#828 String theory / 极短的 2D 迭代线网 shader、#455 Warp speed / 极简的 warp speed shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader
 
 **边界与注意**
 
@@ -3131,7 +3131,7 @@ abs(z)/dot(z,z)-c 一类反演迭代很适合生成电路/符号感图案。；�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 87
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、坐标系统、时间驱动与调色、SDF_Raymarching、Cubemap、鼠标、分形_空间折叠、法线_阴影_AO
+- 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、坐标系统、时间驱动与调色、SDF_Raymarching、Cubemap、鼠标、Bloom_Glow、分形_空间折叠
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
 **为什么读它**
@@ -3154,7 +3154,7 @@ abs(z)/dot(z,z)-c 一类反演迭代很适合生成电路/符号感图案。；�
 
 **对照阅读**
 
-#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
+#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#718 HexaGold 2 / 结构清晰的六边形 SDF 隧道、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
 
 **边界与注意**
 
@@ -3230,7 +3230,7 @@ de 直接体现标题里的 inversion。它先计算 dotp=dot(p,p)，再做 p = 
 
 **对照阅读**
 
-#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#200 Circuits / 短小的 2D 分形线路 shader
+#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#28 fractal pyramid / 短小的分形 raymarch shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道
 
 **边界与注意**
 
@@ -3244,7 +3244,7 @@ de 直接体现标题里的 inversion。它先计算 dotp=dot(p,p)，再做 p = 
 - 深读：[doc](../../../deep-generated/shaders/NddSWs-Taste_of_Noise_7.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 86
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_organic_sdf_noise_feedback_quality）
 - 技术标签：Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、纹理采样、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
@@ -3268,7 +3268,7 @@ Image pass 只负责显示 Buffer A。Common 放 hash、平滑最小值和旋转
 
 **对照阅读**
 
-#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#691 Impossible Ring / 极简不可能环 raymarch shader、#857 Server Room / 无贴图的分形科幻通道 shader
+#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#857 Server Room / 无贴图的分形科幻通道 shader、#10 Fractal Land / 卡通化分形飞行场景
 
 **边界与注意**
 
@@ -3282,8 +3282,8 @@ Image pass 只负责显示 Buffer A。Common 放 hash、平滑最小值和旋转
 - 深读：[doc](../../../deep-generated/shaders/ttKGDt-Phantom_Star_for_CineShader.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 86
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、体积渲染、可完整预览
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_phantom_ifs_volume_accumulation_quality）
+- 技术标签：云、雾、烟与体积积分、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、体积渲染、可完整预览、时间累积
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -3306,7 +3306,7 @@ abs(map) 累积适合做“发光体积”，不用停在表面。；极角重�
 
 **对照阅读**
 
-#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#80 Remnant X / 带音乐的分形机械飞行场景
+#778 The cubitree / 分形方块树 raymarch、#372 Shaderdough fairy / 二十面体折叠和扭曲生成的霓虹抽象体、#135 Bubble rings / 用 stereographic projection 渲染 4...、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本
 
 **边界与注意**
 
@@ -3320,7 +3320,7 @@ abs(map) 累积适合做“发光体积”，不用停在表面。；极角重�
 - 深读：[doc](../../../deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 86
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc0_gyroid_tunnel_audiovis_quality）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Sound Pass 合成声音、Bloom_Glow、色调映射、反射_折射_Fresnel
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -3344,7 +3344,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 
 **对照阅读**
 
-#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#80 Remnant X / 带音乐的分形机械飞行场景
+#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#237 Flux Core / CC0 的科幻能量核心 raymarch shader
 
 **边界与注意**
 
@@ -3359,7 +3359,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：地形、山谷、沙漠与自然场景、云、雾、烟与体积积分、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、体积渲染、可完整预览
+- 技术标签：地形、山谷、沙漠与自然场景、云、雾、烟与体积积分、SDF_Raymarching、色调映射、分形_空间折叠、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -3420,7 +3420,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 
 **对照阅读**
 
-#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader
+#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#28 fractal pyramid / 短小的分形 raymarch shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader
 
 **边界与注意**
 
@@ -3435,7 +3435,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、性能、压缩表达、Code Golf 与 Demoscene 技巧、解析几何求交、纹理采样、分形_空间折叠、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
+- 技术标签：云、雾、烟与体积积分、性能、压缩表达、Code Golf 与 Demoscene 技巧、解析几何求交、纹理采样、fBM_多层噪声、分形_空间折叠、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -3458,7 +3458,7 @@ Kaliset 迭代适合快速生成细碎、星尘状的体积纹理。；用球形
 
 **对照阅读**
 
-#241 Simplicity / 极简分形场 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴、#455 Warp speed / 极简的 warp speed shader
+#241 Simplicity / 极简分形场 shader、#455 Warp speed / 极简的 warp speed shader、#939 Mycorrhizae [294] / code-golf 风格的菌丝隧道密度 shader、#713 Fractal Explorer / 交互式分形空间漫游器
 
 **边界与注意**
 
@@ -3473,7 +3473,7 @@ Kaliset 迭代适合快速生成细碎、星尘状的体积纹理。；用球形
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_2d_spiral_inversion_iteration_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、抗锯齿、色调映射、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、2D SDF 图形、抗锯齿、色调映射、fBM_多层噪声、分形_空间折叠
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -3496,7 +3496,7 @@ Iterations - inversion 2 是一个纯 2D 螺旋反演迭代 shader。它对输�
 
 **对照阅读**
 
-#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#828 String theory / 极短的 2D 迭代线网 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景
+#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#828 String theory / 极短的 2D 迭代线网 shader、#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader
 
 **边界与注意**
 
@@ -3511,7 +3511,7 @@ Iterations - inversion 2 是一个纯 2D 螺旋反演迭代 shader。它对输�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_codegolf_fungal_tunnel_density_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM、SDF_Raymarching、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
+- 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM、SDF_Raymarching、fBM_多层噪声、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -3534,7 +3534,7 @@ code-golf shader 要先还原变量职责，再谈视觉。；旋转隧道可由
 
 **对照阅读**
 
-#857 Server Room / 无贴图的分形科幻通道 shader、#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#691 Impossible Ring / 极简不可能环 raymarch shader、#455 Warp speed / 极简的 warp speed shader
+#857 Server Room / 无贴图的分形科幻通道 shader、#387 Ethereal / 短代码的体积分形渲染、#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#455 Warp speed / 极简的 warp speed shader
 
 **边界与注意**
 
@@ -3548,7 +3548,7 @@ code-golf shader 要先还原变量职责，再谈视觉。；旋转隧道可由
 - 深读：[doc](../../../deep-generated/shaders/XsBXWt-Fractal_Land.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 84
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fractal_cartoon_sound_sprite_quality）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样、色调映射、分形_空间折叠
 - Pass/Input：pass image 1，sound 1；input music 1，texture 1；预览 完整可预览
 
@@ -3572,7 +3572,7 @@ Image + Sound pass，输入包括 music 和 texture。源码注释称它原本�
 
 **对照阅读**
 
-#80 Remnant X / 带音乐的分形机械飞行场景、#713 Fractal Explorer / 太空、星云或天体视觉效果、#159 Sphere Gears / 高度优化的球面齿轮 SDF shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader
+#80 Remnant X / 带音乐的分形机械飞行场景、#713 Fractal Explorer / 交互式分形空间漫游器、#159 Sphere Gears / 高度优化的球面齿轮 SDF shader、#66 Taste of Noise 7 / 有机噪声形态实验
 
 **边界与注意**
 
@@ -3586,7 +3586,7 @@ Image + Sound pass，输入包括 music 和 texture。源码注释称它原本�
 - 深读：[doc](../../../deep-generated/shaders/llVXRd-Geodesic_tiling.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 84
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_geodesic_sphere_tiling_quality）
 - 技术标签：2D 形状函数、mask 与抗锯齿、星空、星云、行星与宇宙尺度、SDF_Raymarching、鼠标、抗锯齿、Bloom_Glow、分形_空间折叠、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3610,7 +3610,7 @@ Image + Sound pass，输入包括 music 和 texture。源码注释称它原本�
 
 **对照阅读**
 
-#617 Lindenmayer Systems / 2D L-system 分形树 shader、#739 Britney's Spaceship / video texture 驱动的分形飞船 raymarch...、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...、#574 Linear To Hilbert / Hilbert 曲线重排可视化 shader
+#739 Britney's Spaceship / video texture 驱动的分形飞船 raymarch...、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...
 
 **边界与注意**
 
@@ -3648,7 +3648,7 @@ String theory 是一个极短的 2D 迭代线网 shader。它用一个波形线�
 
 **对照阅读**
 
-#200 Circuits / 短小的 2D 分形线路 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#521 Path to the colorful infinity / 极简分形层叠飞行 shader
+#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader、#200 Circuits / 短小的 2D 分形线路 shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#521 Path to the colorful infinity / 极简分形层叠飞行 shader
 
 **边界与注意**
 
@@ -3662,7 +3662,7 @@ String theory 是一个极短的 2D 迭代线网 shader。它用一个波形线�
 - 深读：[doc](../../../deep-generated/shaders/tsXBzS-fractal_pyramid.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 82
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_short_folded_fractal_glow_quality）
 - 技术标签：火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、Bloom_Glow、分形_空间折叠、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3686,7 +3686,7 @@ abs 折叠空间可以用很少代码制造镜像重复结构。；把 raymarch 
 
 **对照阅读**
 
-#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader
+#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道
 
 **边界与注意**
 

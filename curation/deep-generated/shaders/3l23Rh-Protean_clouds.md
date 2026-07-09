@@ -7,7 +7,7 @@ author: nimitz
 source_url: https://www.shadertoy.com/view/3l23Rh
 local_folder: assets/love-top-1000/001578-3l23Rh-Protean_clouds
 render_sample: artifacts/render-samples/3l23Rh-Protean_clouds.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_protean_volume_quality
 ```
 
 ## 视觉判断
@@ -48,3 +48,13 @@ deep_status: reviewed_visual_and_code
 着色也很有教学价值。可见体积只在 `mpv.x > 0.6` 时累积，颜色由正弦 palette、`mpv.y`、`pos.z` 和密度共同决定；漫散射感来自两次前向偏移采样 `map(pos+.8)` / `map(pos+.35)`，用密度差估计光线方向上的变亮。雾不是简单每步加常数，而是维护 `fogT`，用 `fogC - fogT` 表示不均匀步长下的积分差，这正是自适应 march 容易出错的地方。
 
 和 `Cloud Ten` 对照时，`Protean clouds` 更偏抽象星云/能量场：它没有清晰云底和相机穿云路径，重点是密度函数和步长控制；`Cloud Ten` 则把密度组织成云海层。复用时可以借它的“辅助密度控制步长”和“fog integral difference”思路，但如果目标是自然天空，颜色、光照和密度边界都要重写。
+
+## 质量审计记录
+
+本条是“抽象体积场”而不是天气云。虽然名字叫 clouds，视觉和实现都更接近能量雾、星云或梦境体积流场：没有云底、没有真实太阳透射路径，颜色由 palette 和密度共同塑形，体积结构来自变形周期网格。
+
+它在学习路线中应放在 `Clouds` 之后，作为高级体积优化案例。`Clouds` 的重点是 fBM 密度和基础 alpha 累积；本条的重点是把“用于渲染的密度”和“用于步长控制的辅助密度”拆开，并用 `t += clamp(0.5 - dn*dn*.05, 0.09, 0.3)` 动态跳过不重要区域。
+
+手册里需要重点讲 `fogT`。自适应步长下，简单按步加雾会随步长变化而漂；这里用 `fogC - fogT` 表示两次积分值之差，让雾在非均匀步长下更稳定。这是很多体积 shader 容易忽略的工程点。
+
+源码许可为 CC BY-NC-SA 3.0。可以作为学习分析和非商业同协议参考，不能当成无限制工程模板。

@@ -52,3 +52,10 @@ Protophore 是“分形硬表面物体 + 程序摄影棚环境光”的优秀 CC
 - 教学书中和 Flux Core、Reflective fractal、lighting/material 章节交叉引用。
 - 可补“程序 softbox 环境贴图如何塑造反射材质”的示意。
 - 前端标签建议补 reflective-fractal-object、studio-lighting-envmap、cc0-template。
+## 质量审计记录
+
+审计结论：这篇应归入 reflective fractal object / procedural studio lighting。几何是球形递归折叠分形，但最终质感主要来自 `GetEnvColor2` 的程序 softbox、侧向彩灯和一次反射 march。
+
+教学手册中建议把“形体”和“布光”分开教：`sphereIter` 通过角点镜像、内部小球差集和薄 fin 递归生成硬壳；`SphereIntersect` 先裁掉包围球外射线，主 march 因分形变形使用 0.7 步长和 290 步上限；命中后多尺度 AO 保留缝隙，沿 `reflect(rayVec,normal)` 再 march 一段得到反射遮挡。`GetEnvColor2` 构造顶部矩形 softbox、紫/黄侧灯和底部反弹渐变，是产品摄影式高光的真正来源。
+
+质量边界：源码 CC0，适合可读化改写和工程实验；但它是强风格的 studio lighting 近似，不是严格 PBR 材质验证。教学书中要把它和普通 Fresnel/refraction 案例区分开。

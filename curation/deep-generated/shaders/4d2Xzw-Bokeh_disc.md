@@ -52,3 +52,11 @@ Bokeh disc 是“黄金角圆盘采样后处理”的标准小样本。它不是
 - 教学书中和 depth-of-field、gather blur、scatter bokeh 分层比较。
 - 可补“黄金角采样点如何铺满圆盘”的示意。
 - 前端标签建议补 golden-angle-bokeh、postprocess-blur、noncommercial-license。
+
+## 质量审计记录
+
+审计结论：这篇应归入后处理散景/圆盘采样，而不是完整景深或物理相机模型。它没有深度图、焦平面、CoC、前景遮挡和光圈形状模拟，只是围绕当前像素做黄金角圆盘 gather blur。
+
+教学重点是采样核生成与高亮加权：`GOLDEN_ANGLE` 的固定旋转矩阵让采样方向逐步旋转，`r += 1.0/r` 让点向外铺开，150 次循环形成均匀圆盘；采样颜色经过对比增强后用 `pow(col, vec3(4))` 做权重，让亮部在模糊中占优势。这个设计很适合让学习者理解 bokeh 的“亮点扩散”视觉，但也要说明它会改变曝光关系。
+
+质量边界：源码 CC BY-NC-SA 3.0，且依赖三张输入 texture。教学书中可把它作为 depth-of-field 之前的 gather blur 基础案例，后续再接深度可变半径、scatter bokeh 和真实焦平面处理。

@@ -7,7 +7,7 @@ author: SnoopethDuckDuck
 source_url: https://www.shadertoy.com/view/XXyGzh
 local_folder: assets/love-top-1000/000638-XXyGzh-Zippy_Zaps_394_Chars_
 render_sample: artifacts/render-samples/XXyGzh-Zippy_Zaps_394_Chars_.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_codegolf_singular_energy_field_quality
 ```
 
 ## 视觉判断
@@ -53,3 +53,11 @@ Image pass 只有一个高度压缩的 `mainImage`，Common 只提供一个安�
 累积颜色参与后续扰动，是它有“反馈感”的原因。虽然没有真正的 history buffer，但上一轮循环的 `o` 会影响下一轮坐标场，让光线看起来像被自身能量拖拽。最后的有理式/压缩步骤把爆亮区域压回可显示范围，同时保留蓝色雾底和白色尖峰。
 
 手册中可以建议把它先重写成可读版本：命名坐标归一化、迭代旋转、奇异距离、颜色累积、tone compression 五块。复用时适合做魔法电弧、抽象 loading 背景、短代码 demo；不适合需要精确控制电弧路径的场景。
+
+## 质量审计记录
+
+这篇主分类应是“短代码/性能与 code golf”下的能量场案例，不应按蓝色云雾或闪电素材简单归类。它的价值在于极短代码里用迭代坐标变形和分母奇异点制造电弧，而不是提供可控闪电路径。
+
+源码没有传统 map/shade 结构：`mainImage` 里约 19 次循环同时改变坐标 `u`、中间变量 `v` 和累积颜色 `o`，颜色项由 `(1.+cos(...))/length(...)` 一类尖峰公式贡献；`tanh` 坐标扰动和最终有理式压缩让高亮、雾底和细线同时存在。Common 的 `stanh` 是防黑块备用函数。
+
+源码未见明确许可证注释，索引里不要自动推断授权。教学上应建议先解压成可读版本，再讨论奇异亮线、feedback-like 累积和 tone compression；它适合训练“如何读压缩 shader”，不适合直接做工程模板。

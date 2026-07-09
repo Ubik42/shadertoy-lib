@@ -54,3 +54,11 @@ Image pass 则完全转成屏幕空间风格化：`getGrad` 从 Buffer A 亮度�
 - 标签建议：SDF voxel hybrid、DDA voxelization、crosshatch、screen-space outline、stylized rendering、CC BY-NC-SA。
 - 手册中建议画出 Buffer A 几何混合与 Image pass 排线后处理两张图。
 - 可和 Minecraft 对比：Minecraft 是原生整数体素，本条是 SDF 派生体素化。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 授权的混合几何与风格化后处理案例。它的核心是同一 SDF 同时被连续 raymarch 和体素 DDA 消费，再由 Image pass 转成 crosshatch 手绘风格。
+
+教学拆解应分两阶段：Buffer A 讲 `distTor`、连续 `march`、体素 `gridStep/checkSolid` 和统一命中接口 `stepAny`；Image pass 讲亮度梯度 outline、五方向 hatch pattern、纸张噪声和 vignette。这样读者能区分“几何表达混合”和“屏幕空间风格化”。
+
+质量边界：屏幕空间排线会有贴屏感，体素/连续边界依赖参数；真实 AO 采样较贵。手册中应和 Minecraft、Rounded Voxels 对照，说明三者的体素来源完全不同。

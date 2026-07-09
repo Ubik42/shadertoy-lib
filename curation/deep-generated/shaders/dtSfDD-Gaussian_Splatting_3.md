@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code_mit
 - 标签建议：2D Gaussian splat、image fitting、bit packing、anisotropic kernel、progressive reveal、data-driven shader。
 - 手册中需要明确写“非 3DGS”，避免用户按游戏捕获/模型重建方向误解。
 - 可补充一张单个 splat 的解包字段表：center、radius、angle、color delta。
+
+## 质量审计记录
+
+审计结论：这是 IQ 的 MIT 授权 2D Gaussian splat 图像拟合案例。标题容易让人联想到现代 3D Gaussian Splatting，但源码明确是二维头像重构，没有相机空间点云、深度排序或协方差投影。
+
+教学拆解应把 `uint data[]` 当作“模型数据”讲：每个 splat 两个 uint，共 8 字节，编码中心、半径、角度、green 和 red/blue 相对 green 的差值。`gaussian` 对像素执行平移、旋转、半径归一化和指数核，主循环再根据时间逐步启用更多 splat，展示从粗到细的拟合过程。
+
+质量边界：500 个 splat 是固定循环成本，适合图像压缩和数据驱动 shader 教学，不适合被包装成 3DGS 渲染器。手册中应强制标注“2D image fitting”。

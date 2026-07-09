@@ -74,3 +74,11 @@ draft_source: curation/generated/shaders/lctGRB-20240331_Brainfiller.md
 - 源码关键点：`isectBox`/`isectSphere` 解析求交，quadtree cell subdivision/traversal，`mat3 material` 打包材质，Fresnel 控制 specular/diffuse 分支，Sound pass 分层生成 kick/hihat/clap/riff/drone。
 - 资源判断：没有模型、贴图或音乐文件依赖；声音和画面均为程序生成。
 - 后续可扩展笔记：拆成“cell traversal path tracing”“emissive panel lighting”“single-buffer accumulation”“Shadertoy mainSound arrangement”四个教学条目。
+
+## 质量审计记录
+
+审计结论：这是 4k intro 风格的程序路径追踪场景与完整 `mainSound` 编曲案例，源码标注 CC BY-NC 4.0。它应作为 demoscene capstone，重点是 cell traversal、emissive panel lighting、single-buffer accumulation 和程序音频 arrangement。
+
+教学拆解应忽略 Image passthrough，直接读 Buffer A 与 Sound：Buffer A 用 quadtree/cell subdivision 和解析 box/sphere 求交生成黑色数据城市，cell 边界距离与局部几何交点共同推进 traversal；材质用 `mat3` 打包 baseColor/emissive/roughness/metallic，路径用 `colRem` 和 Fresnel 概率选择 specular/diffuse。Sound pass 则按 kick、hihat、clap、riff、drone、sidechain 和滤波器分层构成完整配乐。
+
+质量边界：路径追踪需要时间积累，变量压缩和分支密集；sound pass 需 viewer 支持才有完整体验。手册中应拆成四个独立教学条目，而不是只当“带声音的 shader”。

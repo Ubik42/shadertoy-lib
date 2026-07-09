@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：2D SDF illustration、umbrella、ellipse boolean、fwidth stroke、animated stripes、layer compositing。
 - 手册中建议列出伞面、条纹、伞柄三套 SDF 构造。
 - 可和文字/logo SDF 对比：本条强调插画图层，TextCandy 强调时间轴和材质。
+
+## 质量审计记录
+
+审计结论：这是一个干净的 2D SDF 插画教程案例，源码没有明确统一许可证。它适合放在基础 shaping/插画图层章节，展示如何用少量布尔形状完成可读插画。
+
+教学拆解应按图层讲：两个椭圆相交得到伞盖，椭圆差集与伞盖相交得到动态条纹，线段、圆环差集和圆端点构成伞柄。`render(d,color,stroke)` 用 `fwidth` 统一处理抗锯齿和描边，是本条最值得复用的函数。
+
+质量边界：这是正交 2D 插画，没有布料厚度、真实阴影或雨水模拟。手册中应把它和 TextCandy、Waves 一起作为 2D SDF/信号图案的渐进学习材料。

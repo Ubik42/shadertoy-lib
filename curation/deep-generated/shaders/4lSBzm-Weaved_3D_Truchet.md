@@ -76,3 +76,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/4lSBzm-Weaved_3D_Truchet.md`
 - Local folder: `assets/love-top-1000/000149-4lSBzm-Weaved_3D_Truchet`
 - Thumbnail: `assets/love-top-1000/000149-4lSBzm-Weaved_3D_Truchet/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 2D Truchet 拓扑立体化为三维编织管线的高价值案例，源码没有明确统一许可证且依赖外部纹理。它应放在“2D pattern -> 3D SDF -> bump/material”的综合章节。
+
+教学拆解应以 `getHex -> Truchet -> m/m2` 为主线：六边形 cell 决定局部坐标和随机转向，Truchet 生成弧线与上下穿插关系，`m` 提供主 raymarch 距离，`m2/bumpFunc/doBumpMap` 在命中后补表面细节。tri-planar 纹理和 hue rotation 再负责陶瓷/有机材质感。
+
+质量边界：纹理替换会明显影响质感，代码含多种宏和历史实现；应先抽最小链路再扩展。手册中应强调“微细图案不必全部进入主距离函数”的性能取舍。

@@ -7,7 +7,7 @@ author: candycat
 source_url: https://www.shadertoy.com/view/MscSzf
 local_folder: assets/love-top-1000/000348-MscSzf-Noise_Contour
 render_sample: artifacts/render-samples/MscSzf-Noise_Contour.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_npr_normal_depth_contour_pipeline_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ Buffer A raymarch 一个由球、圆角盒、圆环和胶囊组成的示例场�
 Buffer B 的 `checkSame()` 比较相邻像素：法线差乘 `Sensitivity.x`，深度差乘 `Sensitivity.y`，差异过大就让 edge 降下来。它采样四个对角方向，再把两组比较相乘输出边缘 mask，同时把 diffuse 保存在绿色通道。这样物体轮廓、折角和深度跳变都会形成线条，而平滑同色表面不会被误判。
 
 Image pass 才负责“手绘感”。它对 edge 图做三组带不同相位的 UV 偏移，偏移里包含 triangle 波、sin 波和噪声纹理；三次采样相乘后，边缘会有轻微断裂、抖动和粗细变化。最后用 diffuse 的 `fwidth` 做块面明暗分区，在 EdgeColor 和背景/明暗色之间混合。复用时应保留这个结构：几何 pass 保真，edge pass 稳定，final pass 再引入艺术噪声。
+
+## 质量审计记录
+
+这篇应归到“非真实感轮廓 / normal-depth edge detection / 手绘线条后处理”。本地样张是简单 SDF 物体的卡通渲染，粗黑轮廓、块面阴影和轻微线条抖动都来自后处理流程，不是几何本体的复杂度。
+
+源码三 pass：Buffer A raymarch 球、圆角盒、圆环、胶囊等测试场景，并把相机空间法线 `xy`、深度 `z`、diffuse/阴影 `w` 打包成 G-buffer；Buffer B 的 `checkSame()` 比较邻近像素的法线差和深度差，输出边缘 mask；Image pass 对边缘图做三组带噪声、三角波和正弦扰动的 UV 采样，再用 diffuse 的 `fwidth` 做明暗分区。
+
+教学价值是展示稳定 NPR 轮廓的三层结构：先输出几何线索，再检测边缘，最后才艺术化扰动线条。源码未见明确标准许可证；复用时应把示例 SDF 场景替换成项目自己的 normal/depth buffer。

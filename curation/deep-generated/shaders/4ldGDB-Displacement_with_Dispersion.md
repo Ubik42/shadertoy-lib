@@ -46,3 +46,11 @@ Image pass 读取这些 buffer 得到位移方向和局部导数，再做色散�
 - 资源判断：外部图片是被扭曲的素材，初始化 texture 是状态种子；核心是反馈位移场和最终多波长采样。
 - 当前预览问题：静态截图只代表某个历史状态，无法展示鼠标绘制扰动、reset 后演化和色散强度随时间变化。
 - 知识库用途：适合作为“feedback displacement field”“chromatic dispersion postprocess”“multi-pass image warp”“鼠标注入动态介质”的案例。
+
+## 质量审计记录
+
+审计结论：这篇应归入反馈位移场 + chromatic dispersion 后处理。截图像液态玻璃或彩虹流体，但它不是直接绘制彩色纹理，而是先用多 buffer 动力系统生成位移向量场，再对输入图像做多波长偏移采样。
+
+教学手册中建议按 pass 拆解：Buffer A 是 fracturing dynamical system，用非线性、Gaussian 邻域、反向 advection 和鼠标注入生成基础状态；Buffer B 是 fluid-like feedback，用 curl、divergence、laplacian 和 reverse advection 推进位移场；Image pass 用 `sampleWeights(wl)` 给不同波长分配 RGB 权重，`sampleDisp` 循环 64 次沿位移方向采样，让红绿蓝落在不同位置。这个结构适合解释“动态介质”和“最终折射/色散”应分层设计。
+
+质量边界：它依赖历史帧、texture、keyboard reset 和 mouse paint，静态截图只能表达某一时刻。源码中未看到清晰许可证字段，公开复用应回原页确认；教学上可提炼为可重写的系统架构，而不是直接复制源码。

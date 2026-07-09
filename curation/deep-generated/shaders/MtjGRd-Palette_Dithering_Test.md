@@ -50,3 +50,11 @@ SDF 场景由大负 sphere 包围盒、重复球、盒体交集和三轴 cylinde
 - 教学书中放入“后处理/复古色彩量化”章节，和普通 noise dithering 区分。
 - 可补 Bayer matrix threshold 与随机噪声 dithering 的差异。
 - 前端标签建议补 c64-palette、ordered-dithering、bayer-threshold-texture、palette-preview。
+
+## 质量审计记录
+
+审计结论：这篇应归入 palette quantization / ordered Bayer dithering / retro postprocess material。它的几何只是测试载体，真正主题是把连续 3D 光照压进 Commodore 64 风格有限调色板。
+
+教学手册中建议按“渲染后量化”讲：`InitPalette` 定义 16 色 C64 palette，再取 8 色 `subPalette`；`Shade` 得到连续明暗强度后立即调用 `GetDitheredPalette`；该函数把强度映射到浮点调色板索引，读取 `iChannel0` Bayer matrix 阈值，用 `fract(idx)>dith` 在相邻两色间做空间抖动。左侧 palette preview 是非常好的自检 UI。
+
+质量边界：源码未见明确许可证，依赖 Bayer matrix texture。学习书中应把它和随机噪声 dithering、蓝噪声 dithering 分开，强调 ordered dithering 的稳定图案感和复古审美。

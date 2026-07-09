@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/lsl3RH
 local_folder: assets/love-top-1000/000585-lsl3RH-Warping_-_procedural_2
 render_sample: artifacts/render-samples/lsl3RH-Warping_-_procedural_2.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_domain_warping_texture_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,11 @@ Warping - procedural 2 和 procedural 1 是同一个知识点的另一种极简�
 法线部分保留了一个非常有教学价值的对照：`#if 0` 里的 GPU derivative 速度快但质量差，实际使用的手工差分更慢但更稳定。这能自然引出“屏幕导数适合局部后处理，重新求函数适合高质量程序高度场”的取舍。这里的凹凸感完全来自 2D 标量场，不需要法线贴图。
 
 迁移时，它比 procedural 1 更适合做“轻量表达式纹理”的参考：如果目标是用少量代码得到液态纸纹、烟雾底图、抽象背景或材质 mask，可以从这个版本开始；如果目标是更可控的 hash/value noise 纹理，再回到 procedural 1 的 hash noise 版本。两者放在手册里应作为一组阅读，而不是孤立条目。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“域扭曲程序纹理”，不是流体模拟。样张呈现液态颜料和大理石纹，但源码没有速度、压力、反馈或粒子状态；复杂形态来自 `fbm4_2`、`fbm6_2` 和 `func()` 中的二级坐标扭曲。
+
+教学上应与 `Warping - procedural 1` 成组讲解。这个版本故意使用 `sin(p.x)*sin(p.y)` 作为极简噪声，让学习者看到：复杂感主要来自多 octave、旋转矩阵和“噪声驱动下一层噪声坐标”，而不是来自某个高级随机函数。手工差分法线也是它的关键点，可引出程序高度场的凹凸光照。
+
+授权边界非常明确：源码注释声明 iq 的严格教育用途限制，并明确禁止训练 AI 模型。知识库中只记录理解、分类和学习路径，不把源码作为可改写复用素材。

@@ -54,3 +54,11 @@ Image pass 的核心是 `heightAtPos(p)`。它先计算 `p.x + sin(p.z*.5+iTime)
 - 标签建议：function visualization、height field、wire slice、conservative raymarch、sine wave、minimal shading。
 - 手册中建议逐步展示“连续高度面”和“z 切片线框”的差别。
 - 可标注“非严格 SDF”，说明为什么步长系数小于 1。
+
+## 质量审计记录
+
+审计结论：这是一个数学函数可视化教程型 shader，源码没有明确统一许可证。它的价值是把简单正弦高度函数转成三维线框切片，适合放在 heightfield/tracing 入门前置位置。
+
+教学拆解应先单独绘制 `heightAtPos` 的连续曲面，再讲 `world` 如何用 z 方向周期薄条带与高度面相交，留下线框。`march` 使用 `hit*.25` 是因为该场不是严格 SDF，保守步进比速度更重要。
+
+质量边界：几乎没有材质、阴影或场景叙事，重点是可视化方法。手册中应把 Common 的相机工具作为附带知识，不要让读者误以为它是复杂 raymarch 场景。

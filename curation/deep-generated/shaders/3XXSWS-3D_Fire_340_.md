@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 教学书中与 Combustible Voronoi、Noise animation Lava/Flow 对照，区分 2D texture fire、3D raymarched fire、Voronoi smoke fire。
 - 可补“cosine turbulence 替代噪声”的短代码技巧。
 - 前端标签建议补 compact-3d-fire、cosine-turbulence、distance-glow-accumulation、tanh-tonemap。
+
+## 质量审计记录
+
+审计结论：这篇应归入 compact 3D volumetric fire / cosine turbulence code-golf。它不是物理火焰，也不使用噪声纹理；火柱感来自高度相关旋转、短码 cosine turbulence 和距离倒数 glow 累积。
+
+教学手册中建议和 2D flow-noise 火焰对照：主循环 50 步，`p.xz` 随 `p.y` 扭转并按高度缩放，形成上升火舌轮廓；内部 `for(d=2.; d<15.; d/=.6)` 让频率持续升高，用 `cos((p.yzx-vec3(t/.1,t,d))*d)/d` 代替 fBm 噪声；距离近似为扰动后的空心锥壳，颜色 `sin(z/3.+vec4(...))` 按深度变黄橙红，最后 `tanh(O/1e3)` 压亮度。它很适合讲“短码如何用波函数替代噪声函数”。
+
+质量边界：源码未见明确许可证，来自 XorDev 的短码/教程链接。可学习结构与变量复用，不宜直接纳入可复用代码模板。

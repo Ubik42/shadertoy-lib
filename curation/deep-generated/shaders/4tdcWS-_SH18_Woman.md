@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：CC BY-NC-SA 4.0、有机 SDF、固定视角人体、tapered capsule、头发噪声高光、黑白摄影。
 - 教学中必须说明固定视角手调是主要前提，不能误导为通用人体建模方案。
 - 可与 Bender、procedural hand、SDF creature 案例对比“硬表面角色”和“有机角色”的差别。
+
+## 质量审计记录
+
+审计结论：这篇应归入 organic fixed-camera SDF character / monochrome photographic lighting / CC BY-NC-SA human figure case。它的重点不是通用人体系统，而是用大量局部 SDF 手调完成一个固定镜头下成立的黑白人体雕塑。
+
+教学手册中建议按“形体块、局部细节、摄影渲染”拆解：`mapHand` 用 bounding sphere 加多段 capsule 做手指，主体 `map` 用 `sdCapsuleF`、`sdCapsule`、`udRoundBox` 和 `smin` 拼出坐姿肢体，并通过左右侧不同矩阵把点送入手部局部空间；头发返回 `HAIR` 材质，几何只是整体体积和裁剪，但 shading 用位置 noise、反射方向和高光叠加出发丝感。渲染上先用 `boxIntersect` 限定人物包围盒，再用 40 步内的 sphere tracing、AO、softshadow、背光和 hash 胶片噪点营造低调摄影效果。
+
+质量边界：源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International。它服务特定 camera 和 lighting setup，换视角会暴露建模不完整；学习书中应把它作为固定镜头有机 SDF 案例，而不是可复用角色资产。

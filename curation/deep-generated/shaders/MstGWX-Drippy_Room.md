@@ -68,6 +68,13 @@ Image pass 的求交很直接：水面被限制在 `h0=.1` 到 `h1=-.4`，沿 ra
 - 把水面求交替换成更低步数或二分细化版本，比较性能。
 - 作为“feedback height water”案例，与纯 2D Foamy water 和大海 raymarch 条目区分。
 
+## 质量审计记录
+
+- 分类确认：应归入 feedback/水面高度场/折反射房间案例。它不是完整流体模拟，而是 2D 波动状态驱动 3D 水面求交。
+- 技术可信度：已有分析准确覆盖 R/G 双状态波动、盒子/水滴扰动、256 层水面扫描、法线估计、反射/折射和解析 box 房间。需要说明外部木纹/噪声贴图依赖。
+- 学习价值：适合作为 multipass 入门桥梁。读者能理解一个 buffer 中的 2D 状态如何进入 3D 光线渲染闭环。
+- 对照关系：可与 Cell 音频几何、Towers of Life 状态历史、纯海面高度场和流体 feedback 案例对照；本例负责水面 feedback 与折反射。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/MstGWX-Drippy_Room.md`

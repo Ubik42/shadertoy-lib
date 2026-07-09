@@ -52,3 +52,10 @@ Descent 3D 是“用网格 DDA 穿越程序化城市峡谷”的样本。它看�
 - 教学书中和 Neon World、cityscape 类条目对照：grid city、SDF corridor、heightfield city 的空间组织差异。
 - 可补 DDA 穿格子的二维示意，用于解释为什么它适合城市楼块。
 - 前端标签建议补 grid-marching-city、procedural-neon-windows、cyberpunk-descent。
+## 质量审计记录
+
+审计结论：这篇应归入 grid-marching city / procedural neon signage / voxel-block composition。它不是常规 SDF 城市，也不是加载模型的 cityscape；核心是 `castRay` 沿楼块网格逐格推进，在命中的 block 内再解析楼体、窗带和招牌。
+
+教学手册中建议把 DDA 穿格子画成二维示意：射线从当前 `block=floor(eye.xy)` 出发，比较到下一个 x/y 边界的距离，逐格访问；每个 block 用 hash 决定高度、局部盒体、招牌朝向、窗户尺寸和亮灭。`window` 负责楼面条带细节，`addSign` 生成霓虹广告牌字符，`addLight` 在固定高度叠加水平光束，雾把远处城市压成紫蓝层次。
+
+质量边界：源码未见明确许可证，描述中说明它复用 Glow City 的 grid marching engine。学习书中应把它和 SDF 隧道、heightfield 城市、真实 mesh 城市区分开，它更接近“规则网格中的解析建筑系统”。

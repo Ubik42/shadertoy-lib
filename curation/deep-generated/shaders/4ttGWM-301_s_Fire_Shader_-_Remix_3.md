@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：2D 火焰、fbm、domain warping、温度色带、屏幕空间特效、remix 链路。
 - 可与体积火焰案例对比，说明二维火焰便宜但缺少真实遮挡和相机视差。
 - 后续可提取一个“高度衰减加噪声扰动”的教学伪代码，帮助前端读者复现。
+
+## 质量审计记录
+
+审计结论：这篇应归入 2D plasma fire / fbm domain warping / remix-chain screen effect。它是便宜有效的屏幕空间火焰，不是体积火、粒子火或物理燃烧模拟。
+
+教学手册中建议按密度场生成讲：`rand/noise/fbm` 先提供基础噪声；屏幕坐标 `p` 叠加两层正弦扰动并沿 x 随时间平移；`q/qb/q2/q3/q4` 是不同速度、相位和偏移的 fbm 层，合成后进入 `r` 作为二次 domain warp；最终用 `vec3(1,.2,.05)/pow((r.y+r.y)*max(0,p.y)+.1,4)` 得到底部白黄、高处橙红的强烈温度梯度。`iChannel0` 只给暗部和背景补一点场景纹理。
+
+质量边界：描述明确它是 CaliCoastReplay 和 301 原始 plasma-fire 的 remix 链路，源码未见统一许可证，且依赖 texture 输入。学习书中应把它作为“二维火焰快速模板”的分析条目，复用时要重写并记录来源关系。

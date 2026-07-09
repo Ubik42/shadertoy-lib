@@ -52,3 +52,11 @@ glyphspinner 是“glyph atlas 距离采样做可 raymarch 字体玩具”的案
 - 教学书中和 text/glyph atlas、SDF font、distance-field typography 放在同一小节。
 - 可补“两个正交 2D 字形距离场求交得到 3D 字母”的示意。
 - 前端标签建议补 glyph-distance-field、typography-raymarch、atlas-texture-input、cc-by-nc-sa。
+
+## 质量审计记录
+
+审计结论：这篇应归入 glyph atlas distance field / typography raymarch toy / texture-dependent UI shader。它不是普通 2D 文本贴图，而是把 glyph atlas 采样成近似距离场，再把两个正交字形距离相交成可旋转的 3D 字母。
+
+教学手册中建议重点讲 atlas 到距离场：`font_from_screen` 将局部坐标映射到 16x16 glyph atlas；`sample_dist_gaussian` 做小核采样得到近似字形距离；`approx_font_dist` 结合矩形外框和 glyph 距离；`map` 在当前/下一字母之间随时间插值，并把 `pos.xy` 与 `pos.zy` 两个平面的字形距离取 `max`，形成厚字母截面。背景 `scribble` 复用符号语言，鼠标则映射到字母索引路径。
+
+质量边界：源码为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。它依赖 1024x1024 glyph atlas 的 alpha/w 通道，近似 atlas 距离不等于高质量 SDF font，极端角度和边缘抗锯齿会受纹理质量限制。

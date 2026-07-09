@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：2D 插画、Voronoi lines、stained glass、mask layering、径向重复、Twitch shader。
 - 可在手册里分解为 `voro lines -> colored grids -> scene masks -> framed composition`。
 - 应避免归到水体/海洋技术；水下主题主要来自配色和图层语义。
+
+## 质量审计记录
+
+审计结论：这篇应归入 2D Voronoi stained-glass illustration / region-mask composition / Twitch livecoding style。它的“海底”是插画主题，不是水体渲染技术。
+
+教学手册中建议按图层管线讲：`voro` 先找最近随机点，再用邻域中心估计 cell border distance；各色 `*_grid` 把这个边界距离通过 `smoothstep(0.05,0.07,v.z)` 变成黑色铅线和彩色玻璃块。场景层由 `ground_mask1/2`、`seaweed_mask`、`sun_mask` 分区，再分别套 red/magenta/green/blue grid；太阳用 `moda` 做径向重复装饰。最终 `framed` 只是把这些 2D 图层相加。
+
+质量边界：源码未见明确许可证，无外部资源。知识库应把它放在平面程序插画章节，避免归到海洋/水面；它没有折射、散射、波浪或真实水下光照。

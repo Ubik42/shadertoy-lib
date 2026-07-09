@@ -101,3 +101,11 @@ Refractive Index 是一个“先追激光路径，再从相机看折射场”的
 - Generated card: `curation/generated/shaders/fljGWV-Refractive_Index.md`
 - Local folder: `assets/love-top-1000/000142-fljGWV-Refractive_Index`
 - Thumbnail: `assets/love-top-1000/000142-fljGWV-Refractive_Index/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是折射几何中先追踪激光路径、再把路径变成可见 capsule 光束的 feedback raymarch 案例，源码没有明确统一许可证。它应放在折射/色散/激光路径可视化与 multipass-feedback 的交叉章节。
+
+教学拆解应分两阶段：第一阶段从激光源发射 ray，命中 `map` 后记录碰撞点、估计法线、用 `refract` 得到下一段方向，全反射时 fallback 到 `reflect`；第二阶段用相邻 points 构造 `caps` 激光线段，并在 `map2` 中与折射几何一起被相机 raymarch 看到。per-pixel IOR 扰动和 RGB `diff` 提供风格化色散，`atm` 负责靠近光束的体积光，上一帧混合负责降噪/残影。
+
+质量边界：IOR 随机并非物理材料色散，路径点数有限，feedback 会拖影。手册中应强调“先追光路，再把光路几何化”的两阶段思路。

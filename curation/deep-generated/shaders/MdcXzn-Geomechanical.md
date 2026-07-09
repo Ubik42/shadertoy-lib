@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：复杂 SDF 工程、六边形重复、圆角棱柱、DFAO、距离场软阴影、PBR 近似、Catmull-Rom 相机。
 - 手册中应把它作为“单 pass 工程化组织”示例，重点讲模块边界和调试枚举。
 - 可补一个结构图，把 `DF_composition -> TRACE_geometry -> MAT_apply -> POST_ProcessFX` 串起来。
+
+## 质量审计记录
+
+审计结论：这篇应归入 engineered SDF scene architecture / rounded-hex prism repetition / NC PBR material reference。它不是单个 primitive 展示，而是适合讲复杂单 pass 如何模块化组织的工程样本。
+
+教学手册中建议按模块边界讲：`DF_repeatHex` 把世界坐标折回六角周期单元并记录 anchor，高度变化来自动画通道；`DF_RoundedHex` 在普通六棱柱边界上加入 smooth radius，解决机械蜂窝柱体竖边过硬的问题；`DF_composition` 用两组错位重复层填满地表。追踪阶段 `TRACE_zprime` 先与几何上界平面求交，减少空域 march；`RAYMARCH_isosurface` 做过冲补偿；命中后再取 material/objectPos/normal。材质阶段用两路 `RAYMARCH_DFSS`、两次带 jitter 的 `RAYMARCH_DFAO` 和 `MAT_Plastic` 的简化 Cook-Torrance/PBR 高光塑造陶瓷塑料质感，最后雾和 vignette/gamma 统一画面。
+
+质量边界：源码标注 Creative Commons Non-commercial license，并引用 IQ 距离函数、sphere tracing 和 Catmull-Rom 资料。学习书中可重点讲“复杂 SDF 单文件工程架构”，但复用或商业化要避开 NC 授权。

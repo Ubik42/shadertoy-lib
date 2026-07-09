@@ -50,3 +50,11 @@ Grid of Cylinders 应作为“规则网格加速结构”的重点案例，而�
 - 作为“DDA traversal / regular grid acceleration”章节样本，与 SDF sphere tracing 分开讲。
 - 保留 restricted 标记，只总结算法结构，不生成可复制源码。
 - 可补图：ray 在 xz 网格穿格，每格只测试一个 capped cylinder。
+
+## 质量审计记录
+
+审计结论：这篇应归入 regular grid acceleration / analytic ray intersection，而不是 SDF raymarch。它的教学价值在于用 xz 平面的 DDA 穿格遍历来高效追踪无限圆柱阵列，每个 cell 只测试一个 capped cylinder，首次命中即可停止。
+
+教学手册中建议把它放在“不是所有 shader 都要 sphere tracing”的章节：`map(vec2)` 给当前网格 cell 的柱高；`raycast` 根据射线方向维护 `dis/ris/pos`，每步进入一个 cell 后分别解侧面二次方程和顶盖平面；`castShadowRay` 复用同一结构做阴影。命中类型 `res.y` 直接决定顶盖/侧面法线，邻近 cell 高度差再估算局部 occlusion。
+
+质量边界：源码头部版权声明非常严格，明确限制托管、分发、商用/非商用项目使用、NFT 和 AI 训练；知识库只能做算法结构说明和链接式学习，不应生成可复制源码或工程派生实现。前端应保留 restricted/educational-only 标记。

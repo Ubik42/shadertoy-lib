@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：高度场海面、choppy wave、导数法线、Fresnel 反射、落日水面、低成本天空。
 - 教学中应明确：云是背景暗示，水面是主技术点。
 - 可与 Seascape、FFT 海面、屏幕空间反射水面放在同一海洋章节对比。
+
+## 质量审计记录
+
+审计结论：这篇应归入 lightweight heightfield ocean / choppy directional waves / artistic sunset water shading。它不是 FFT 海洋或物理海浪，而是用高度场波函数、导数法线和天空反射快速做出低机位落日海面。
+
+教学手册中建议把几何和着色分开：`map` 本质是 `p.y - wave(p.xz)`，追踪只用 `ITERS_TRACE 9` 的高度场；`wave` 每层旋转波向、提高频率和时间尺度，用 `exp(sin(x)-1.0)` 做尖波峰，并通过 `wavPos -= wavDir*wave*DRAG*cos(x)` 加 choppy 拖拽；`norm` 则用 `ITERS_NORM 20` 的 `wavedx` 做更细法线。着色阶段用 Fresnel 反射 `sky(rfl)`，用折射方向与太阳方向的 `subRefract` 做夸张透射高光，再按距离混回天空。
+
+质量边界：源码未见明确许可证。天空云只是公式暗示，主技术点是水面高度场与艺术化反射/透射组合；学习书中应把它和 Seascape、FFT、真实体积水区分开。

@@ -7,7 +7,7 @@ author: mrange
 source_url: https://www.shadertoy.com/view/XfyXRV
 local_folder: assets/love-top-1000/000461-XfyXRV-Let_s_self_reflect
 render_sample: artifacts/render-samples/XfyXRV-Let_s_self_reflect.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc0_polyhedral_refraction_self_reflection_quality
 ```
 
 ## 视觉判断
@@ -47,3 +47,11 @@ deep_status: reviewed_visual_and_code
 渲染分两段。`render3()` 先从外部 raymarch 到多面体，算反射 `r1` 和折射 `rr1`，外部反射只看 `render0()` 的环境/光盒；若折射成功，再调用 `render2()`。`render2()` 最多 6 次 bounce，每次在内部 SDF 里 march，计算法线、反射、折射、Fresnel 近似和 Beer-like 衰减 `exp(0.2*beerCol*tagg)`。边缘 glow 用 `g_gd.x` 的倒数放大，因此越靠近壳体边线越亮，形成粉橙色镜盒轮廓。
 
 它的教学价值在“局部封闭空间反射”而不是全局 path tracing。没有随机采样、没有真实能量守恒、也没有多物体场景，但它通过确定性 bounce 把一个小几何场变成了高复杂度视觉。局限也很重要：内部反射高频别名明显，作者注释建议高分辨率观看；参数换成别的多面体后，边厚、内球半径、折射率和 glow 都要重新平衡。
+
+## 质量审计记录
+
+这篇应归到“多面体域折叠 / 折射壳 / 封闭镜盒反射”。它不是普通透明材质示例，也不是完整路径追踪；核心是一个多面体壳体把光线折入内部后，用少量确定性 bounce 生成复杂自反射结构。本地样张中半透明壳、内部球、粉橙边缘 glow 和重复镜像都与源码机制一致。
+
+源码主入口是 `poly_fold()`、`shape()`、`df3()`、`df2()`、`render3()` 和 `render2()`。`shape()` 同时返回面、边、角距离；`df3()` 负责外壳命中和外层 glow；`df2()` 负责壳体内部与 `inner_sphere` 组成的封闭反射空间。`render3()` 命中外壳后计算 `reflect`/`refract`，`render2()` 最多 6 次内部 bounce，并叠加 Beer-like 衰减、Fresnel 近似、环境采样与 ACES tone mapping。
+
+授权层面，shader 描述写明 CC0；源码内引用的辅助函数还标了 WTFPL、MIT 和若干 Unknown 来源。知识库可把整体作为开放学习样本，但若直接抽取某些 polyhedral/tonemapping 辅助函数，应保留原注释并注意 Unknown 来源的再利用风险。教学上重点讲“封闭空间反射如何放大几何复杂度”。

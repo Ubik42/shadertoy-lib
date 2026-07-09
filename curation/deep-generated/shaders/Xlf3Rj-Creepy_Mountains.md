@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/Xlf3Rj-Creepy_Mountains.md`
 - Local folder: `assets/love-top-1000/000136-Xlf3Rj-Creepy_Mountains`
 - Thumbnail: `assets/love-top-1000/000136-Xlf3Rj-Creepy_Mountains/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 2D 剪影场景与假体积光的氛围插画案例，源码没有明确统一许可证且依赖噪声纹理。它应放在 composition.style-illustration / 2D silhouette lighting 节点，而不是 3D 地形或真实体积散射。
+
+教学拆解应围绕 `scene` mask：`terrain` 生成山脊，`tree` 用重复、abs folding、缩放和旋转生成树枝剪影，`bird` 生成远处小飞鸟；`aascene` 做简单抗锯齿。`mainImage` 的 50 次循环对同一 mask 做不同 scale/offset 采样，并按中心光源权重累积，制造逆光雾和光束错觉。它很适合讲 2D 图案空间里的低成本氛围光。
+
+质量边界：没有真实深度、相机自由度或物理遮挡关系；光束是经验累积。手册中应配 `scene()` mask 与最终 light accumulation 的对比图。

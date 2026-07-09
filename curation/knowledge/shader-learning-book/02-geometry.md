@@ -282,7 +282,7 @@
 | 664 | Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹 | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 92 | [doc](../../deep-generated/shaders/tljyRR-Hyperbolic_Poincare_Weave.md) |
 | 789 | Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本 | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 92 | [doc](../../deep-generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md) |
 | 845 | Rotating Structure / 高质量 distance field 空间变形样本 | 空间重复、镜像、折叠与分形距离估计 | 4 | reference | 92 | [doc](../../deep-generated/shaders/XtSGDK-Rotating_Structure.md) |
-| 713 | Fractal Explorer / 太空、星云或天体视觉效果 | 空间重复、镜像、折叠与分形距离估计 | 5 | reference | 92 | [doc](../../deep-generated/shaders/4s3GW2-Fractal_Explorer.md) |
+| 713 | Fractal Explorer / 交互式分形空间漫游器 | 空间重复、镜像、折叠与分形距离估计 | 5 | reference | 92 | [doc](../../deep-generated/shaders/4s3GW2-Fractal_Explorer.md) |
 | 178 | mandelbulb_ / 经典 power-8 Mandelbulb shader | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 91 | [doc](../../deep-generated/shaders/MdXSWn-mandelbulb_.md) |
 | 205 | Apollonian / 经典 Apollonian/Kleinian 分形 rayma... | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 91 | [doc](../../deep-generated/shaders/4ds3zn-Apollonian.md) |
 | 432 | Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch... | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 91 | [doc](../../deep-generated/shaders/lltBWB-Planet_Fall.md) |
@@ -434,7 +434,7 @@
 | 720 | Voxel Terrain Minmax Traversal / 把高度场压进 cubemap | 5 | reference | Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minmax mipmap/quadtree traversal 加速体素地形求交的复杂地形 shader。画面上是块状峡谷、草地、蓝天和云，但知识库里更值得索引的是它的数据组织方式：cubemap 不只是环境贴图，而是承载高度、标记和层级 minmax… | [doc](../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md) |
 | 816 | Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 5 | reference | Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image pass 再通过 8 邻域插值读回并合成岩石距离场。知识库中它适合作为“GPU texture/cubemap 作为体数据… | [doc](../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
 | 867 | Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本 | 5 | reference | 一个非常有工程价值的 cubemap 体数据打包样本。它展示了如何把昂贵的 3D cellular/Voronoi isosurface 预计算到 cubemap，再在 Image pass 中以平滑采样方式实时 raymarch。 | [doc](../../deep-generated/shaders/Wt33zH-Geometric_Cellular_Surfaces.md) |
-| 969 | Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果 | 5 | reference | Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 cu… | [doc](../../deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
+| 969 | Polar Grid Raymarch Traversal / 极坐标网格 traversal 与 SDF raymarch... | 5 | reference | Polar Grid Raymarch Traversal 是一个极坐标网格 traversal 与 SDF raymarch 混合案例。它把径向线和圆弧构成的 polar cell 当作空间分区，用 gCD 约束 raymarch 步长，避免跨过 cell 边界；局部几何则由高度函数、纹理和 opExtrusion() 挤出成不同高度的径向柱块。Buff… | [doc](../../deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
 | 999 | Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景 | 5 | reference | 一个基于 snub polygon 镶嵌的 raymarch 城市场景。它把空间划分为非正交多边形单元，每个单元按噪声高度挤出成建筑或塔，再用 cell 边界约束步长来稳定遍历复杂镶嵌结构。 | [doc](../../deep-generated/shaders/W3V3zR-Snub_Polygon_Raymarch_Traversal.md) |
 | 894 | 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader | 4 | tutorial | 一个 quadtree 方格棱柱 raymarch shader。它把二维 SDF 方块按 quadtree 规则细分，再挤出为不同高度的 3D prism，并用 cell-boundary 距离限制步进，是学习“网格结构 + SDF raymarch + 准遍历”的高价值样本。 | [doc](../../deep-generated/shaders/mltyDX-2D_SDF_Quadtree_Prisms.md) |
 | 568 | Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素... | 5 | reference | 一个混合 voxel DDA 与 cell 内 SDF 的圆角体素 renderer。它先用整数网格快速找到被占用 voxel，再在当前 cell 中 raymarch 圆角盒距离场，让每个方块拥有圆润边缘、局部法线和更丰富的光照。 | [doc](../../deep-generated/shaders/4djGWR-Rounded_Voxels.md) |
@@ -457,7 +457,7 @@
 | 720 | Voxel Terrain Minmax Traversal / 把高度场压进 cubemap | 体素、网格遍历与离散空间 | 5 | reference | 96 | [doc](../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md) |
 | 816 | Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 体素、网格遍历与离散空间 | 5 | reference | 96 | [doc](../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
 | 867 | Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本 | 体素、网格遍历与离散空间 | 5 | reference | 96 | [doc](../../deep-generated/shaders/Wt33zH-Geometric_Cellular_Surfaces.md) |
-| 969 | Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果 | 体素、网格遍历与离散空间 | 5 | reference | 96 | [doc](../../deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
+| 969 | Polar Grid Raymarch Traversal / 极坐标网格 traversal 与 SDF raymarch... | 体素、网格遍历与离散空间 | 5 | reference | 96 | [doc](../../deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
 | 999 | Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景 | 体素、网格遍历与离散空间 | 5 | reference | 96 | [doc](../../deep-generated/shaders/W3V3zR-Snub_Polygon_Raymarch_Traversal.md) |
 | 894 | 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader | 体素、网格遍历与离散空间 | 4 | tutorial | 95 | [doc](../../deep-generated/shaders/mltyDX-2D_SDF_Quadtree_Prisms.md) |
 | 568 | Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素... | 体素、网格遍历与离散空间 | 5 | reference | 95 | [doc](../../deep-generated/shaders/4djGWR-Rounded_Voxels.md) |

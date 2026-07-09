@@ -85,3 +85,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md`
 - Local folder: `assets/love-top-1000/000124-3sBBRK-_4k_The_vanishing_of_Ashlar`
 - Thumbnail: `assets/love-top-1000/000124-3sBBRK-_4k_The_vanishing_of_Ashlar/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 PC 4k intro 风格的路径追踪/解析几何演出案例，应放在 composition.performance-codegolf / demoscene path traced intro 节点。机器初稿中的泛泛 SDF 或音频可视化分类应被覆盖；它的核心是小体积代码里的解析几何、bounce path tracing、bloom 后处理和音乐时间同步。
+
+教学拆解应按 pass 讲：Buffer A 是主渲染 pass，`SAMPLE_COUNT=30` 并做多次 bounce；`box/frontocta/octaedge/insidedist` 等函数组合出盒体与八面体相关的几何空间，形成 Ashlar 几何的消失/重构；Image pass 读取 Buffer A 做 bloom、调色、淡入淡出。SoundCloud 主要用于在线版本时间同步，原始 GPU synth 无法移植，不应把它误归为 FFT 音频可视化。
+
+质量边界：4k intro 代码通常高度压缩，学习应提炼演出结构和解析几何思路。手册中应把它和常规 raymarch 场景分开，归入 demoscene/code-size/演出节奏专题。

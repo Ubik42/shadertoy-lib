@@ -44,3 +44,11 @@ Common tab 是真正的知识资产。每个 intersector 都遵循类似接口�
 Buffer A 的 path tracer 让这些相交函数接受更真实的检验。`render()` 每次命中后根据 material id 生成 Lambertian、metal、dielectric 三类材质，分别走半球漫反射、粗糙反射或折射/Fresnel 分支；没有命中时返回天空色。主函数还加入抗锯齿、景深、焦平面缓存、鼠标改变视角后的累积重置。这说明 primitive intersector 的质量不能只看是否画出轮廓，还要看法线、内外侧判断、t 范围和折射时的 normal 翻转是否经得住多 bounce 采样。
 
 它的独特亮点是把“公式级几何”放进了完整渲染闭环：求交、最近命中选择、材质分派、随机采样、逐帧累积和 tone mapping 都在同一个可运行 shader 里。迁移到别的项目时，可以先把 Common tab 当参考库，用单物体测试验证每个 intersector，再接入自己的场景组织和材质系统；如果目标是高度变形、布尔混合或程序雕刻，则仍然需要 SDF 或 mesh 方案配合。
+
+## 质量审计记录
+
+审计结论：这篇应归入 analytic ray-primitive intersectors / reference library / MIT path-traced validation scene。它不是 SDF primitives 展示，而是解析求交函数库加 path tracer 验证场景。
+
+教学手册中建议把 Common tab 当核心资产：每个 `iSphere/iBox/iTorus/iCapsule/iCone/...` 都接受 ray、距离区间和 normal 输出，未命中返回 `MAX_DIST`；Buffer A 的 `worldhit` 用 `opU` 统一最近命中和 material id，再交给 `render` 做 Lambertian、metal、dielectric、Fresnel、DOF 和逐帧累积。它很适合放在“解析求交 vs SDF marching”的对照章节。
+
+质量边界：源码明确 MIT License，并说明大量例程来自 Inigo Quilez intersectors。可作为可复用参考库，但迁移时应为每个 primitive 建单元测试，特别是内外侧 normal、t 区间和折射场景。

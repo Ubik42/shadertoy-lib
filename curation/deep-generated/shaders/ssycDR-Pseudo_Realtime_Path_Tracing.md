@@ -99,3 +99,11 @@ Image pass 进一步说明这种工程取舍：Buffer A 限制渲染高度，再
 - Generated card: `curation/generated/shaders/ssycDR-Pseudo_Realtime_Path_Tracing.md`
 - Local folder: `assets/love-top-1000/000143-ssycDR-Pseudo_Realtime_Path_Tracing`
 - Thumbnail: `assets/love-top-1000/000143-ssycDR-Pseudo_Realtime_Path_Tracing/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 demo 取向的伪实时路径追踪/发光 tile 房间案例，源码没有明确统一许可证且依赖纹理。它应放在 PBR/path tracing 章节的“实时视觉策略”分支，而不是无偏 path tracing。
+
+教学拆解应按取舍讲：Buffer A 限制高度降低成本，场景只有解析球和盒体，复杂度来自 `distField` 的 emissive tile pattern；每帧 16 samples、最多 4 bounce，命中后累加 emissive 并更新 throughput；反弹方向用 `normalize(ref + rrd*rough)` 围绕镜面方向窄 cone 采样，牺牲物理严谨性换低噪声。Image pass 再上采样、硬件 bloom、tanh tone 和 gamma。
+
+质量边界：作者明确称 pseudo，时间混合无 reprojection，会 ghosting；发光格颜色和 bloom jitter 受纹理影响。手册中应和无偏 path tracing、screen-space bloom、temporal accumulation 分别对照。

@@ -75,3 +75,10 @@ draft_source: curation/generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT
 - 源码关键点：`FresnelReflectAmount` 中的 Schlick 和 TIR 判断、`GetObjectInternalRayColor` 的多次内部反射与 Beer 吸收、`GetSceneRayColor` 的棋盘/环境分支、`RayTracePixelColor` 的反射折射混合是阅读主轴。
 - 资源判断：没有模型资源；主物体、平台和阴影全由解析求交生成。外部资源是 cubemap 环境贴图。
 - 后续可扩展笔记：拆成“Schlick Fresnel 与 TIR”“Beer absorption by path length”“analytic ray tracing vs SDF raymarching”“透明材质调试背景设计”四个教学条目。
+
+## 质量审计记录
+
+- 分类确认：应放在透明/折射/Fresnel/TIR 基础教程章节。它是解析 ray tracer 教学样本，不是 SDF 或路径追踪噪声型作品。
+- 技术可信度：现有分析准确覆盖 Schlick Fresnel、TIR 判断、内部多 bounce、Beer 吸收、棋盘/环境调试背景和解析求交。需要保留“非完整物理路径追踪”的边界。
+- 学习价值：适合作为透明材质学习链路的起点。读者能先理解折射率、内部/外部状态、全反射和吸收，再进入钻石、宝石、SDF 内部 march 等复杂案例。
+- 对照关系：可与 simple refraction test、A lonely diamond、Creation Stone、Raytraced Quartic Surface 对照；本例负责最清晰的基础折射概念。

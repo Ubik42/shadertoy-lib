@@ -52,3 +52,11 @@ NEON LOVE 是“参数曲线 -> Bezier SDF -> 发光线段”的漂亮教学样�
 - 教学书中和 2D SDF glyph、Bezier neon、trail glow 放在一组。
 - 可补“参数曲线采样点如何变成连续 Bezier 距离场”的过程图。
 - 前端标签建议补 bezier-sdf、parametric-curve、neon-glow-template。
+
+## 质量审计记录
+
+审计结论：这篇应归入 2D 曲线 SDF / 霓虹描边模板。截图里的粉蓝心形不是贴图或粒子，而是用心形参数方程采点后，转换为多段二次 Bezier 距离场，再用白色核心和 glow 函数完成材质。
+
+教学手册中建议把它作为“参数曲线如何变成可渲染线条”的入门案例：`getHeartPosition` 负责路径，`getSegment` 负责沿时间窗口取 8 个点并用相邻中点构造 Bezier，`sdBezier` 负责精确曲线距离，`getGlow` 和 `smoothstep` 再把距离翻译成灯管外观。这个结构很适合扩展到 Logo、路径动画、手写线条和 UI neon。
+
+质量边界：Common 中是 MIT 风格许可，复用时保留版权和许可文本。`sdBezier` 在尖角和远场可能有 crease，教学书里应说明它是优秀模板但不是所有曲线连接问题的最终解法。

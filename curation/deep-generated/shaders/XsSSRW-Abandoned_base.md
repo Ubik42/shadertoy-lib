@@ -50,3 +50,13 @@ Sound pass 的价值很高。它复用同样的 `getSectorId`，根据 sector �
 - 标签建议：sector corridor、SDF 走廊、水面反射、程序化声音、空间音频同步、黑边短片。
 - 手册中应画出视觉 sector 与 sound sector 共享 `getSectorId` 的关系。
 - 可与纯视觉 tunnel 区分：本条重点是场景重复、反射和 sound pass 联动。
+
+## 质量审计记录
+
+审计结论：这条应作为“sector 化走廊场景 + 程序化声音”的重点案例。它不是单纯 raymarch tunnel，也不是只靠水面反射取胜；真正的结构是 z 方向分段、每段随机变化、视觉和声音都沿同一套 sector id 组织。
+
+教学拆解建议从 `getSectorId` 讲起。空间每 12 个单位折回一个局部段，`xoffset(z)` 给整条走廊横向摆动，sector hash 决定灯、天花缺口、十字结构、闪烁等差异。SDF 层由倾斜盒壳、内盒差集、管道、水面、滴水波纹和可选球体组成；`mapMaterial` 复用几何逻辑返回材质 id，避免视觉和材质判定分叉。
+
+渲染亮点是一次反射 ray。主命中后按法线反射，再 marching 最多 64 步，把第二次 `shade` 按水面/湿度反射系数加回。它不是物理完整的多 bounce 反射，但对潮湿基地走廊非常划算。Sound pass 同样复用 sector：lamp buzz、ceiling wind、step/drop 类脉冲按 z 位置混合前后 sector，让空间推进感同时出现在画面和声音里。
+
+质量边界：源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 4.0，并依赖外部纹理与 sound pass。前端需要把 Image 与 Sound pass 都展示出来，否则读者会误以为它只是普通视觉 shader。黑边、固定前进镜头和单次反射很强，移植到自由相机时需要重新检查重复结构和反射稳定性。

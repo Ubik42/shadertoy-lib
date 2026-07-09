@@ -44,3 +44,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：没有模型、视频、volume 或本地 sound pass；缺口集中在 SoundCloud `musicstream`（`https://soundcloud.com/rombo_rama/lifelike-so-electric`）。纹理和字体通道已作为普通 image/media 资源进入本地资产链路，视觉游戏主体可分析。
 - 当前预览问题：前端静态截图只能看到 splash/title 态；需要 keyboard 事件、持久 buffer 和 musicstream fallback 才能完整体验游戏。音乐缺失不代表爬虫没拉到 shader 源码。
 - 知识库用途：适合作为“Shadertoy 内游戏状态机”“keyboard + feedback buffer”“synthwave raymarch racer”“字体 UI + 后期分 pass”的交互案例；复用时注意 CC BY-NC-SA 3.0 和音乐来源。
+
+## 质量审计记录
+
+审计结论：这篇应归入 shader app/game capstone / feedback-buffer state machine / synthwave endless racer。它不是单帧视觉特效，而是在 Shadertoy 多 pass 限制里实现状态、输入、玩法、UI 和后期的完整小游戏。
+
+教学手册中建议把 Common/Buffer 分工画成系统图：Common 定义 `AppState`、`GS_SPLASH/GS_GAME`、分数、高分、coin 和固定像素读写；Buffer A 读取 keyboard 与历史 buffer，推进玩家位置、速度、碰撞、coin 拾取和状态切换；Buffer B 渲染道路、车、coin、网格山、反射、雾和 bloom；Buffer C 画字体 UI 并做方向 blur；Buffer D 做 barrel distortion、chromatic aberration 和 ACES；Image 最后输出，并声明 musicstream。它是学习“shader 作为小应用”的重要案例。
+
+质量边界：源码明确 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，并引用音乐来源。前端静态截图只验证标题态，完整学习需要 keyboard、持久 buffer、状态重置和 musicstream fallback；分类时应标为交互游戏系统，而不是单纯 synthwave 风格图。

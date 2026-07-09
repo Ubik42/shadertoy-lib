@@ -91,3 +91,11 @@ Image pass 则展示状态如何转成视觉：`map()` 读取当前球状态，�
 - Generated card: `curation/generated/shaders/ltjBzK-Squishy_balls.md`
 - Local folder: `assets/love-top-1000/000139-ltjBzK-Squishy_balls`
 - Thumbnail: `assets/love-top-1000/000139-ltjBzK-Squishy_balls/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是用 feedback buffer 像素保存少量对象状态、再用 SDF 变形渲染软球的案例，源码标注 CC BY-NC-SA 3.0。它应放在 systems.simulation-fluid-particles / buffer-state simulation 节点，并与 SDF deformation 和 PBR-like 材质章节交叉引用。
+
+教学拆解应分 pass：Buffer A 把 5 个球的位置/半径和速度写在纹理前几行，负责 reset、排斥、重力、阻尼和盒体约束；Image pass 读取这些状态，用 `smax`/soft composition 把多个球场混成互相挤压的反向 metaball 外形，再渲染透明容器、AO、shadow 和高光。这个案例很好说明 Shadertoy feedback buffer 可以充当小型结构化状态表。
+
+质量边界：物理是视觉近似，不保证体积守恒或稳定软体约束；球数增加会让状态读取、相互作用和 SDF 组合成本快速上升。手册中应配“前几行状态纹理布局”示意，并保留非商业授权约束。

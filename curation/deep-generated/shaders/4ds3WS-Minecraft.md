@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_4
 - 标签建议：voxel DDA、Minecraft terrain、integer occupancy、block material、neighbor AO、procedural trees。
 - 手册中建议和连续 SDF raymarch 并列，说明命中条件和法线来源完全不同。
 - 前端可标注“纹理/噪声通道敏感”，便于排查本地预览差异。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 4.0 授权的 Minecraft 风格体素渲染器。它适合放在 voxel/grid 章节，作为“整数占用函数 + DDA 命中 + 方块材质”的参考实现。
+
+教学拆解应先讲 `map(c)`：地形高度、树、云和水都由整数格坐标与 hash/noise 决定，不需要存储完整地图。随后讲 `castRay` 的 DDA 遍历：从相机所在格出发，每步跨到最近的 x/y/z 边界，命中后天然获得方块坐标和面法线。材质、邻居 AO 和短 DDA 阴影都围绕这个整数格命中结果展开。
+
+质量边界：这不是可编辑游戏引擎，缺少区块加载、破坏/放置和真实全局光照；纹理/噪声输入对画面很重要。手册中应明确它和连续 SDF raymarch 的差异。

@@ -78,3 +78,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/ltfXzj-_SIG15_sigmoids_n_sines.md`
 - Local folder: `assets/love-top-1000/000130-ltfXzj-_SIG15_sigmoids_n_sines`
 - Thumbnail: `assets/love-top-1000/000130-ltfXzj-_SIG15_sigmoids_n_sines/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是单 pass 2D 信号塑形与非线性递归感的案例，应放在 foundation.shaping-2d / nonlinear sine-sigmoid composition 节点。它看起来像反馈流体，但没有 buffer 历史，所有复杂性都来自当前帧函数链。
+
+教学拆解应从 `sigmoid(x)=x/(1+abs(x))` 开始，它是便宜稳定的软限幅；`iter()` 用四组相位、时间频率、空间频率、缩放和 stereo/pan 偏移生成 sine 叠加；`scene()` 手写串联 `p0..p13`，让前一层输出成为后一层参数或除数，制造数学反馈感；`mainImage()` 9 次空间/时间偏移采样兼做抗锯齿和 motion blur。它最适合说明“反馈感”不等于“feedback buffer”。
+
+质量边界：参数即兴且场景语义弱，源码未见明确 license。手册中应把它作为 2D procedural 信号实验和 shaping 函数练习，而不是工程模板。

@@ -87,3 +87,11 @@ Rainy London 是一个太空、星云或天体视觉效果。代码结构属于 
 - Generated card: `curation/generated/shaders/XdSGDc-Rainy_London.md`
 - Local folder: `assets/love-top-1000/000124-XdSGDc-Rainy_London`
 - Thumbnail: `assets/love-top-1000/000124-XdSGDc-Rainy_London/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是单 pass 雨夜伦敦街景案例，应放在 composition.large-scene-organization / rainy urban SDF scene 节点。机器初稿中的太空/云/抽象分类应被覆盖；核心是 SDF 城市模型、纹理投影、湿地二次反射、雨幕拾光和多光源叠加。
+
+教学拆解应按场景层级讲：`MapToScene()` 用 box/round box 和若干对象函数组合 pavement、bollard、fence、cab、bus、bus shelter、railings 等街道模型；`Raymarch()` 找首交，`Render()` 使用视角投影 3x3 纹理模糊给墙面/地面补细节，并累积 11 个路灯/车灯贡献。地面朝上时会发二次 raymarch 反射，并用噪声扰动方向模拟湿路面；随后沿视线叠 12 层 rain sheets，让雨丝拾取路灯、车灯、Underground 标志和 bollard 的彩色光。
+
+质量边界：musicstream 更像雨声背景，不是主要视觉驱动；模型和家具高度手写。手册中应把它作为“雨夜城市氛围如何由反射、雨幕和局部灯光组成”的案例。

@@ -104,3 +104,11 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 - Generated card: `curation/generated/shaders/tsGXWm-Asteroid_Debris.md`
 - Local folder: `assets/love-top-1000/000129-tsGXWm-Asteroid_Debris`
 - Thumbnail: `assets/love-top-1000/000129-tsGXWm-Asteroid_Debris/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 cubemap face 预计算 3D distance/volume field 的重要工程案例，应放在 geometry.voxel-grid / packed 3d field atlas 节点。它的核心不是小行星题材，而是在 Shadertoy 缺少 3D texture 的限制下，用 cubemap face 当 2D atlas 存储 100^3 体数据。
+
+教学拆解应先讲数据布局：`common.glsl` 用 Z 切片把 3D voxel cube 铺到 1024x1024 face，RGB 三通道保存不同场；`convertCoord` 和 `texMapSmooth` 在 Image pass 中把 3D 坐标映回 atlas，并做 8 邻域三线性插值。Cube A 负责预计算昂贵的 gradient/Voronoi 场，Image pass 再组合这些场、切出沿 `path(z)` 的飞行隧道，并叠加 bump、tri-planar 岩石纹理、AO、雾和 glow。
+
+质量边界：cubemap 初始化和 feedback 行为对本地渲染器要求较高，读到空数据时视觉会整体失效；`texMapSmooth` 的多次采样也有成本。手册中应优先画数据流图，把它作为 GPU 数据缓存/体纹理替代方案讲。

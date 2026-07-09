@@ -72,3 +72,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/MlB3Wt-hypertexture_-_trabeculum_2.md`
 - Local folder: `assets/love-top-1000/000132-MlB3Wt-hypertexture_-_trabeculum_2`
 - Thumbnail: `assets/love-top-1000/000132-MlB3Wt-hypertexture_-_trabeculum_2/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 hypertexture / trabeculum 体积密度设计案例，应放在 natural.clouds-fog-volume / density field design 节点。它的重点不是找到一个表面，而是用 Worley 近邻距离差构造多孔材料密度，再做前向 alpha 累积得到彩色体积。
+
+教学拆解应从 `tweaknoise()` 入手：球壳和 slab 先限制采样区域，Worley 多近邻距离差生成骨小梁式薄梁和孔洞，时间项让体积结构缓慢流动；`mainImage()` 沿 ray 固定 200 步采样，`transp *= 1.-Aloc` 是最小体积合成骨架。`NOISE=3/VARIANT=2` 很适合和 Perlin 烟雾、普通 Worley 细胞对照，说明不同 noise 不是换纹理，而是换密度函数的形态语言。
+
+质量边界：当前更偏艺术体绘制，关闭了完整光照选项，成本也来自固定步数。授权来源混合，手册中应标成学习结构可复用、代码片段复用需逐段确认。

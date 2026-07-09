@@ -56,3 +56,11 @@ Image pass 的职责也清楚：Buffer A 把颜色和递归深度写出，alpha 
 - 标签建议：recursive geometry、Alexander horned sphere、bit stack、subspace transform、infinite zoom、outline postprocess。
 - 手册中建议画出 branch stack 进入左/右子球和返回父空间的状态机。
 - 可与普通 fractal folding 区分：本条显式管理层级入口/出口，不只是重复折叠坐标。
+
+## 质量审计记录
+
+审计结论：这是一个高级递归几何追踪案例，源码没有明确统一许可证。它的核心价值在于用 bit stack 和子空间变换追踪 Alexander horned sphere，而不是暴力展开实例或单纯折叠坐标。
+
+教学拆解应画状态机：射线在根球内测试局部管状 SDF、左右子球入口和当前球出口；进入子球时 `pushBranch` 并应用缩放/变换，离开时 `popBranch` 回到父空间。`sdBaseUV/cpCirc` 提供局部管状几何，Buffer A 的 alpha 深度再供 Image pass 做雾和 outline。
+
+质量边界：层级深度必须截断，几何变换高度特化；它不是通用 fractal folding 模板。手册中应把它放在递归几何高级章节，并和 Escher 的 uv 递归区分。

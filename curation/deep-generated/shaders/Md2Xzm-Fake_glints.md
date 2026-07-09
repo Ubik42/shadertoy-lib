@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 - 标签建议：fake glints、anisotropic highlight、noise tangent、fwidth、environment reflection、CC BY-NC-SA。
 - 手册中建议把 inner glints 和 outer glints 两层公式分开说明。
 - 可与真实 microfacet/glint 渲染比较，强调成本和正确性的取舍。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 授权的 fake glints 材质案例。作者明确把它定义为视觉近似：用两层噪声各向异性高光模拟微闪点，而不是求解真实 glint 分布。
+
+教学拆解应先讲简单 superquadric 形体，再重点进入 `shade`：噪声生成切向方向，投影到切平面后与 half vector 比较，内层用一套频率和指数产生集中闪点，外层用更高指数产生细碎火花。`fwidth(pos)` 参与噪声坐标偏移，让 glints 与屏幕覆盖和视角变化绑定。环境贴图反射与 Fresnel 是第二层质感来源。
+
+质量边界：依赖 cubemap/texture 输入；不是物理 microfacet/glint 渲染。手册中应以“成本换正确性”的角度讲解，避免把它写成 PBR 标准模型。

@@ -48,3 +48,10 @@ deep_status: reviewed_visual_and_code_restricted_source
 渲染是固定 128 步体积积分，不做 SDF 命中。每步 `map(pos)` 得到颜色和 alpha，alpha 乘 0.5 后 front-to-back 累积，透明度接近 1 就退出；步进起点带 dithering，末尾用背景雾化、contrast 和 vignette 统一画面。它的独特性来自“空间变形 + 体积积分”，不是复杂光照。
 
 手册中应把它和普通火焰/烟雾条目区分：如果目标是炉火、火把、爆炸，需要额外方向性、热源和黑烟；如果目标是抽象能量火焰、漩涡云、神秘体积效果，本篇的空间反演技巧很有启发。源码权利限制也要继续在知识库中保留。
+## 质量审计记录
+
+审计结论：这篇应归入 restricted IQ reference / inverted-space volumetric noise / abstract flame volume。它不是竖直火苗模拟，而是空间反演、扭转和多 octave 上升噪声共同塑造的火焰云纹。
+
+教学手册中建议只讲概念，不做可复用代码模板：`map` 先用 `p=-4*p/dot(p,p)` 反演空间，再按时间和半径扭转 `p.xz`，随后让多层 noise 沿 y 方向平移，得到上涌密度 `den`。主循环固定 128 步前向 alpha 积分，起点 dithering 减少条纹，颜色则按密度、高度、条纹热点和背景雾混合。
+
+质量边界：源码头部明确禁止托管、展示、分发、改作、商用/非商用项目使用、NFT 和 AI 训练，只允许教育链接、署名和未修改截图。本知识库只能保留阅读笔记、链接和受限样张说明。

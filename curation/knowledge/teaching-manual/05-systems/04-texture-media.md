@@ -27,6 +27,20 @@
 
 先画 pass 数据流：每个 buffer 存什么、读哪一帧、Image pass 如何显示。状态系统不要只看最终画面，要看初始化、更新、衰减和交互输入。
 
+### 纹理作为数据的分层读法
+
+本章的主线是“纹理不只是颜色贴图”，而是可以承担采样、几何、缓存和数据传输：
+
+| 用法 | 代表案例 | 学习重点 |
+|---|---|---|
+| 采样质量 | #226 Texture - Better Filtering、#363 Filtering procedurals | filter、导数、抗锯齿和程序纹理 supersampling；先解决纹理稳定性。 |
+| 去重复采样 | #989 Texture Repetition I、#502 Texture Repetition V | 用 cell hash、Voronoi 权重、随机 offset 和 `textureGrad` 打散小纹理平铺，同时保持 mipmap 稳定。 |
+| 纹理进入几何 | #988 Raymarched Surface Displacement、#563 Extruded Video Image | 纹理高度或视频亮度直接进入距离函数、挤出高度或命中位置；这已经不是普通颜色贴图。 |
+| Cubemap/atlas 体数据 | #296 Copper / Flesh、#867 Geometric Cellular Surfaces、#816 Asteroid Debris | 用 2D face/atlas 打包 3D SDF、体素或预计算距离场，再在 Image pass 查询。 |
+| 媒体即信号 | #840 Matrix Rain Shader、#123 oilArt | 视频、音频或图像可作为视觉驱动、数据载体或重建目标。 |
+
+#989 和 #988 可以连读：前者说明“同一张纹理如何更聪明地采样”，后者说明“纹理值如何影响真实 raymarch 几何”。这两者正好对应材质系统里最常见的两条工程路线。
+
 ## 导学路线
 
 ### 先读代表案例
@@ -60,19 +74,19 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 4，核心 4，案例 2，进阶 2
 - 预览能力：完整可预览 17，视觉可预览 1
-- 整理质量：初次深读 18，二次复查 18，二次审计候选 7
+- 整理质量：初次深读 18，二次复查 18，二次审计候选 8
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 17 |
-| 技术实现/音视频与输入/纹理采样 | 14 |
+| 技术实现/音视频与输入/纹理采样 | 15 |
 | 技术实现/运行能力/依赖外部媒体 | 14 |
-| 技术实现/几何生成/SDF_Raymarching | 11 |
+| 技术实现/几何生成/SDF_Raymarching | 12 |
 | 技术实现/渲染与材质/法线_阴影_AO | 10 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 8 |
 | 技术实现/程序信号/Hash_随机 | 7 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 7 |
 | 技术实现/渲染与材质/体积渲染 | 5 |
 | 技术实现/音视频与输入/鼠标 | 5 |
 | 技术实现/音视频与输入/Cubemap | 5 |
@@ -85,7 +99,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（6）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/依赖外部媒体、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -127,7 +141,7 @@
 
 ### 相机射线与解析几何求交（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -204,7 +218,7 @@ textureNice 是核心：它先根据纹理尺寸把 uv 转到 texel 空间，拆
 
 **对照阅读**
 
-#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
+#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader
 
 **边界与注意**
 
@@ -242,7 +256,7 @@ textureNice 是核心：它先根据纹理尺寸把 uv 转到 texel 空间，拆
 
 **对照阅读**
 
-#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数
+#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#502 Texture Repetition V / iq 的纹理去重复示例
 
 **边界与注意**
 
@@ -280,7 +294,7 @@ hash4(vec2 p) 给每个网格 cell 生成 4 个随机数。前两个随机数 o.
 
 **对照阅读**
 
-#502 Texture Repetition V / iq 的纹理去重复示例、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader
+#502 Texture Repetition V / iq 的纹理去重复示例、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader
 
 **边界与注意**
 
@@ -318,7 +332,7 @@ hash4(vec2 p) 给每个网格 cell 生成 4 个随机数。前两个随机数 o.
 
 **对照阅读**
 
-#374 Reprojection II / cubemap 重投影实验、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景
+#214 Tissue / 把二维纹理堆叠成组织隧道的 shader、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景
 
 **边界与注意**
 
@@ -393,7 +407,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 
 **对照阅读**
 
-#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具
+#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具
 
 **边界与注意**
 
@@ -468,7 +482,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 
 **对照阅读**
 
-#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader
+#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例
 
 **边界与注意**
 
@@ -506,7 +520,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 
 **对照阅读**
 
-#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader
+#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例
 
 **边界与注意**
 
@@ -544,7 +558,7 @@ Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位�
 
 **对照阅读**
 
-#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#504 Load Custom Textures / 自定义纹理加载示例和地球渲染 demo、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader
+#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#504 Load Custom Textures / 自定义纹理加载示例和地球渲染 demo、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader
 
 **边界与注意**
 
@@ -597,7 +611,7 @@ Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、Cubemap、鼠标、Blur_Gaussian_Bokeh、色调映射
+- 技术标签：相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、Cubemap、鼠标、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass image 1；input cubemap 2；预览 完整可预览
 
 **为什么读它**
@@ -620,7 +634,7 @@ Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位�
 
 **对照阅读**
 
-#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例
+#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例
 
 **边界与注意**
 
@@ -658,7 +672,7 @@ Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位�
 
 **对照阅读**
 
-#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#374 Reprojection II / cubemap 重投影实验、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
+#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader
 
 **边界与注意**
 
@@ -696,7 +710,7 @@ Gabor 函数适合表达局部方向纹理，可用于压缩/重建具有明确�
 
 **对照阅读**
 
-#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader
+#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader
 
 **边界与注意**
 
@@ -734,7 +748,7 @@ GetDistanceScene 定义了若干 box/墙面/路面组成的简单距离场，并
 
 **对照阅读**
 
-#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader、#374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader
+#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader
 
 **边界与注意**
 
@@ -749,7 +763,7 @@ GetDistanceScene 定义了若干 box/墙面/路面组成的简单距离场，并
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 核心，优先级 87
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：相机射线与解析几何求交、云、雾、烟与体积积分、高度场追踪、体素_网格遍历、纹理采样、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：相机射线与解析几何求交、云、雾、烟与体积积分、高度场追踪、SDF_Raymarching、体素_网格遍历、纹理采样、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -772,7 +786,7 @@ GetDistanceScene 定义了若干 box/墙面/路面组成的简单距离场，并
 
 **对照阅读**
 
-#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#374 Reprojection II / cubemap 重投影实验、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例
+#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#374 Reprojection II / cubemap 重投影实验
 
 **边界与注意**
 
@@ -810,7 +824,7 @@ GetDistanceScene 定义了若干 box/墙面/路面组成的简单距离场，并
 
 **对照阅读**
 
-#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
+#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader
 
 **边界与注意**
 

@@ -7,7 +7,7 @@ author: vug
 source_url: https://www.shadertoy.com/view/Md23DV
 local_folder: assets/love-top-1000/000622-Md23DV-GLSL_2D_Tutorials
 render_sample: artifacts/render-samples/Md23DV-GLSL_2D_Tutorials.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_2d_tutorial_collection_quality
 ```
 
 ## 视觉判断
@@ -62,3 +62,11 @@ deep_status: reviewed_visual_and_code
 - 可拆一份“GLSL 2D Tutorials 章节表”，把 1-28 节映射到手册基础概念。
 - 前端若支持 shader 宏重编译，可把 `TUTORIAL` 做成下拉选择。
 - 与 `Voronoi - distances`、`Tileable Water Caustic` 的章节建立前置关系。
+
+## 质量审计记录
+
+这篇应固定为“基础/2D shader 教程集合”，不要按欢迎页视觉归入文字图形或抽象图案。预览只显示 `TUTORIAL 0` 封面，真正内容是 1 到 28 个宏分支组成的课程。
+
+学习书中它适合做第一章索引：`fragCoord`、`iResolution`、坐标归一化、宽高比、disk/rectangle mask、`step`、`smoothstep`、`mix`、抗锯齿、函数绘制、变换顺序、时间动画、texture、mouse、hash/randomness 都在同一文件里。它最能说明 Shadertoy 的基本思维是“每个像素根据坐标和输入独立求值”。
+
+源码未见明确许可证注释，不要在索引里自动标可复用授权。前端如果后续支持宏重编译，应该把 `TUTORIAL` 暴露成章节下拉，这会比只展示封面截图更符合它的教学价值。

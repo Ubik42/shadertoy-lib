@@ -51,3 +51,11 @@ deep_status: reviewed_visual_and_code
 - 补图说明 icosahedron 顶点区域、折叠基域、局部 twist 轴的关系。
 - 对比全局 twist、按高度 twist、按最近顶点 twist 三种形变。
 - 标注扭曲后距离不再严格保守，raymarch 步长需要留安全余量。
+
+## 质量审计记录
+
+审计结论：这是多面体对称域与局部 twist 形变案例，源码没有明确统一许可证。它适合放在空间变形进阶章节，用来说明形变轴可以来自几何自身，而不是固定世界坐标。
+
+教学拆解应分三层：`fIcosahedron` 构造基础多面体距离，`pModIcosahedron` 利用对称折叠把点映射到基域，`pTwistIcosahedron` 判断最近顶点方向并按到区域边界的距离调制旋转角。这样才能解释为什么每个顶点都有独立旋涡而区域交界仍然连续。
+
+质量边界：扭曲后的距离不严格保守，最近顶点逻辑绑定 icosahedron，默认法线色更偏调试。手册中应把它与全局 twist、按高度 twist 做同屏对照。

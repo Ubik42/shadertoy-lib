@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：simplex grid、tetrahedral Truchet、torus tubing、bolt detail、triplanar bump、metal tunnel。
 - 手册中建议先解释四面体剖分，再解释两对顶点如何转成 torus 管。
 - 可和 Maze Lattice 区分：Maze 偏 cell hash 方管，本条偏 simplex/tetrahedral 曲管。
+
+## 质量审计记录
+
+审计结论：这是一个 3D simplex/tetrahedral Truchet 管道案例，源码没有明确统一许可证。它的价值在于把 simplex 剖分从噪声算法扩展成空间 tiling，再用 torus 管和金属材质包装成隧道。
+
+教学拆解应先讲 `simplexTruchet` 如何通过 skew/unskew 和 `i1/i2` 找到当前 tetrahedron，再讲 hash 如何随机重排四个顶点，形成不同连接。两对顶点各自生成 torus 管，局部 basis 把标准 torus 对齐到任意边/面方向，`tor` 同时返回主管和 bolt 距离并写 `objID`。
+
+质量边界：四面体连接推导专门，材质/阴影/bump 成本高；不适合作为入门 Truchet。手册中应先让读者掌握 2D/立方体 Truchet，再进入本条。

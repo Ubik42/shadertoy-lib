@@ -7,7 +7,7 @@ author: Shane
 source_url: https://www.shadertoy.com/view/4td3zj
 local_folder: assets/love-top-1000/000332-4td3zj-Raymarched_Hexagonal_Truchet
 render_sample: artifacts/render-samples/4td3zj-Raymarched_Hexagonal_Truchet.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_hex_truchet_heightfield_relief_quality
 ```
 
 ## 视觉判断
@@ -54,3 +54,13 @@ raymarch 部分只需要 32 步，因为它本质上是在追一个被高度图�
 - 可抽取“2D pattern -> height map -> relief shading”技术页。
 - 源码跳转重点为 `heightMap()`、`map()`、`getNormal()`。
 - 与 `UV Mapping Truchet Tiles` 和 hex grid 条目建立专题索引。
+
+## 质量审计记录
+
+这篇应放在“2D 图案高度化 / 程序浮雕材质”章节。它不是完整 3D 管道迷宫，几何厚度非常浅；真实复杂度来自 hex Truchet 图案、height map、法线/边缘采样和材质旧化。
+
+`heightMap(p)` 是主要图案层。它先定位 hex cell 和最近中心点，再用 cell id 做随机翻转/旋转，让圆弧连接关系产生变化。`map(vec3 p)` 只把高度贴到一个薄平面上，类似 `1 - p.z - height*0.025`，因此 raymarch 成本比真正三维实体低得多。
+
+`getNormal()` 的价值在于一套邻域采样同时产出法线、edge 和 curvature：normal 用于光照，edge 用于压黑轮廓，curvature 用于旧化和凹凸强调。教材里应把它接在 2D SDF 基础之后，作为“平面图案如何获得可光照体积感”的进阶。
+
+源码未发现标准许可声明。复用时建议抽象出 hex cell、Truchet 连接、height map 和 relief shading 四个模块，而不是整段复制调色和风格层。

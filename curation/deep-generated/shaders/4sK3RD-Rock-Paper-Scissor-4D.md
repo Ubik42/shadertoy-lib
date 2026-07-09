@@ -7,7 +7,7 @@ author: Flexi
 source_url: https://www.shadertoy.com/view/4sK3RD
 local_folder: assets/love-top-1000/000385-4sK3RD-Rock-Paper-Scissor-4D
 render_sample: artifacts/render-samples/4sK3RD-Rock-Paper-Scissor-4D.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_multibuffer_rps_reaction_diffusion_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ Buffer C/D 的金字塔布局尤其值得讲。代码用 `upper_left/lower_left/
 动态核心在 Buffer A 的几组规则：鼠标速度通过 `vortex_pair_warp` 变成一对相反旋涡，避免单个旋涡把状态简单卷成死结；`GradientA` 用不同 selector 组合 RGBA 通道，让每个通道沿被它克制或克制它的通道梯度扩张；`BlurA(level1)-BlurA(level2)` 提供差分扩散项，`increment` 和 `noiseFactor` 维持活性。Buffer B 又在另一套状态上做收缩、扰动和多尺度差分，形成双状态反馈。
 
 Image pass 没有直接显示某个通道，而是把一阶梯度、不同 blur level、通道乘积和偏移采样混成蓝白、橙光、紫色暗部等层次。这个条目的独特亮点是“状态更新”和“视觉解释”分离：底层是抽象 RGBA 生态竞争，上层才把它解释成细胞膜、裂纹、电浆或流体边界。迁移时可以保留多尺度反馈和通道竞争框架，再替换颜色映射、扰动源或鼠标注入方式。
+
+## 质量审计记录
+
+这篇应归到“多 pass 反馈 / RGBA 通道竞争 / 反应扩散风格视觉系统”。本地样张显示橙红、蓝白、黑色块状膜结构和亮边，符合源码中四通道状态互相吞噬、扩散和再着色后的结果。它不是标准 Gray-Scott 反应扩散，也不是物理流体。
+
+源码核心在 Buffer A/B/C/D 的状态链路：Buffer A 用 `GradientA()`、`BlurA()`、`increment`、`noiseFactor` 和 `fragColor -= fragColor.argb * feedBack; fragColor += fragColor.gbar * feedForward;` 推进 RGBA 循环竞争；鼠标输入通过 `vortex_pair_warp()` 注入成一对旋涡；Buffer C/D 把状态构造成多尺度高斯模糊金字塔，让局部更新能感知大尺度趋势。Image pass 主要负责把状态解释成高对比视觉层。
+
+教学上它适合作为“如何设计长期反馈系统”的中高级案例：状态数据、模糊金字塔、交互扰动、最终调色应分开讲。源码未见明确标准许可证；知识库中应保存结构理解和参数关系，避免把它当物理仿真范例。

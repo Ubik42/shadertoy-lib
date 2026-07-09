@@ -101,3 +101,11 @@ Triangulated Heightfield Trick 2 是第一版算法的更规整版本，适合�
 - Generated card: `curation/generated/shaders/tlXSzB-Triangulated_Heightfield_Trick_2.md`
 - Local folder: `assets/love-top-1000/000139-tlXSzB-Triangulated_Heightfield_Trick_2`
 - Thumbnail: `assets/love-top-1000/000139-tlXSzB-Triangulated_Heightfield_Trick_2/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是等边三角网格高度场 traversal 的进阶算法案例，源码没有明确统一许可证且依赖两张高度/细节纹理。它应放在 geometry.heightfield-tracing / triangulated heightfield 系列节点，与第一版方格对角线方案并列。
+
+教学拆解应突出第二版改进：先把等边三角网格变换到便于定位的 square grid，再恢复到原坐标；`trace` 进入高度场 y slab 后确定当前三角三个顶点，每跨过最近网格线只 mirror 对侧顶点并重新采样一个高度，另外两个顶点复用；命中后用 barycentric 坐标画边线，并用同一 `trace` 做 shadow。这样能讲清“每步一个 height sample”的来源。
+
+质量边界：只适用于规则三角高度场，不适用于任意 mesh、overhang 或多层地貌；纹理缺失会破坏地形。手册中应做第一版/第二版表格：square diagonal grid 对 equilateral triangle grid、程序 height 对纹理 height、边线策略差异。

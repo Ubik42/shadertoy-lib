@@ -60,3 +60,11 @@ Alien cocoons 是一个外星生物茧 raymarch shader。它用重复 SDF、smoo
 - 资源判断：缺口是 musicstream 频谱；当前本地 fallback 只能说明“有音频驱动结构”，不能复现原曲节奏。纹理噪声是视觉辅助，主要形体与 SSS 都在源码中。
 - 当前预览问题：画面低照度且受音乐频谱影响，单张截图容易低估内部透光变化；应按时间点和 fallback/静态频谱分别采样。
 - 知识库用途：适合作为“cheap subsurface scattering”“SDF organic cocoons”“musicstream 驱动光源”“missing audio 但视觉主体可分析”的案例；授权按 CC BY-NC-SA 3.0 管理。
+
+## 质量审计记录
+
+审计结论：这是重复 SDF 有机茧、cheap SSS 与 musicstream 驱动光源案例，源码标注 CC BY-NC-SA 3.0。它应放在半透明/次表面散射材质章节，同时标明本地音频为 fallback。
+
+教学拆解应把形体和材质分开：`map` 用重复空间、smooth min、球形 cocoon、枝状结构和纹理噪声生成外星有机体；`shade` 用三个频谱驱动光源、`thickness` 反法线探测、AO 和 `trans1/2/3` 组合橙色透光。这样能看清 SSS 近似不是体积积分，而是厚度启发式。
+
+质量边界：原 musicstream 频谱缺失会改变节奏和光源强度，画面低照度也容易低估透光；SSS 非物理。手册中应同时作为“missing audio 仍可分析视觉主体”的案例记录。

@@ -57,3 +57,11 @@ deep_status: reviewed_visual_and_code
 - 这是“用 buffer 当粒子数据库”的好案例，特别适合补进数据布局索引。
 - 最近粒子 id 场相当于一种 GPU 侧加速结构，可用于 crowd、boids、粒子轨迹和局部交互。
 - 前端预览应提示 Space/C/D/S/P 等键盘模式，否则用户只看默认画面会漏掉调试视图。
+
+## 质量审计记录
+
+审计结论：这篇应归入 multi-buffer particle database / Voronoi nearest-id tracking / interactive crowd-flow simulation。它截图像水波或流体纹理，但技术核心是粒子状态纹理和最近粒子 ID 场，不是水面高度场。
+
+教学手册中建议按数据布局讲：Common 明确 Buffer A 的 `xy` 是 position、`zw` 是 velocity；Buffer B 为每个像素保存最近 4 个粒子 id，`list_insert` 负责维护 top-4；Buffer A 每帧从 Buffer B 查询邻近粒子，加入排斥压力、平均速度粘性、随机扰动和鼠标力，再更新粒子位置；Buffer C 把最近粒子画成 Gaussian blobs，并与上一帧轨迹混合；Image pass 只是在最终轨迹和 Space 键 debug/Voronoi 视图之间切换。D/S/P 等键把鼠标交互改成 drain、swirl、push。
+
+质量边界：这是注释重构 fork，描述中明确引用 rory618 的 Crowdy waves 和 Voronoi particle tracking 方法，源码未见统一许可证。学习书中应把它作为“纹理即粒子数据库”的状态型 shader 案例；前端应保留键盘模式提示，否则读者只看静态黑白纹理会误判为噪声水波。

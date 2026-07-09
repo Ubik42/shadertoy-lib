@@ -72,12 +72,12 @@
 | 技术实现/几何生成/SDF_Raymarching | 8 |
 | 技术实现/运行能力/可完整预览 | 8 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 7 |
-| 技术实现/渲染与材质/法线_阴影_AO | 7 |
 | 技术实现/后处理/色调映射 | 6 |
+| 技术实现/渲染与材质/法线_阴影_AO | 6 |
 | 技术实现/程序信号/Hash_随机 | 5 |
 | 技术实现/音视频与输入/纹理采样 | 5 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 4 |
-| 技术实现/运行能力/本地预览异常待排查 | 4 |
+| 技术实现/渲染与材质/体积渲染 | 4 |
 
 ## 技术簇与合并阅读
 
@@ -163,7 +163,7 @@
 
 **对照阅读**
 
-#421 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例、#683 Jump Flooding / 多 buffer 的 2D 距离场生成演示
+#421 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例
 
 **边界与注意**
 
@@ -178,7 +178,7 @@
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_reservoir_ao）
-- 技术标签：PBR、BRDF、粗糙度与金属度、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：PBR、BRDF、粗糙度与金属度、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、抗锯齿、Hash_随机
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 9，texture 4；预览 完整可预览
 
 **为什么读它**
@@ -277,7 +277,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 
 **对照阅读**
 
-#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#421 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例
+#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#421 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...
 
 **边界与注意**
 
@@ -352,7 +352,7 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 
 **对照阅读**
 
-#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例、#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#683 Jump Flooding / 多 buffer 的 2D 距离场生成演示、#421 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...
+#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例、#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...、#683 Jump Flooding / 多 buffer 的 2D 距离场生成演示
 
 **边界与注意**
 
@@ -427,7 +427,7 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 
 **对照阅读**
 
-#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...、#76 Liquid Toy / 这是一个“假流体高度场”范例
+#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...
 
 **边界与注意**
 

@@ -7,7 +7,7 @@ author: Sjeiti
 source_url: https://www.shadertoy.com/view/MlKSWm
 local_folder: assets/love-top-1000/000465-MlKSWm-Sparks_drifting
 render_sample: artifacts/render-samples/MlKSWm-Sparks_drifting.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_noise_field_pseudo_particle_sparks_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ deep_status: reviewed_visual_and_code
 火星部分更有教学价值。作者把屏幕空间按 `sparkGridSize` 切成格子，用 `floor(sparkCoord/sparkGridSize)` 得到稳定的格子索引，再用 `prng(gridIndex)` 生成每个格子的随机寿命、大小和旋转角。格子坐标又被上升速度、噪声位移和交错行偏移扰动，所以看起来像漂浮火星，而不是整齐棋盘。每个火星仍然只是格子内的径向渐变，没有任何跨帧状态。
 
 烟、火、火星共用同一套上升时间和空间流场，这是它比普通“噪声火焰”更完整的地方。教学手册中可以把它拆成三层：高度燃料场决定火焰，噪声位移决定火舌，网格伪随机决定火星。它说明很多粒子效果可以先用空间哈希做“可重复的伪粒子”，只有需要碰撞或真实生命周期时才引入状态 buffer。
+
+## 质量审计记录
+
+这篇应归到“程序火焰 / 空间哈希伪粒子 / 无状态粒子感”。本地样张里底部火线、上升烟和少量火星都成立，但它没有真正的粒子数组、粒子生命周期 buffer 或流体反馈。它的价值在于说明：很多火星漂浮效果可以先用屏幕格子和 hash 伪造，只有需要碰撞、轨迹记忆或交互时才升级到状态模拟。
+
+源码前半是 Ashima simplex noise，标注 MIT；主逻辑从 `prng`、`noiseStack`、`noiseStackUV` 和 `mainImage` 开始。火焰主体用 `xfuel`、`ypartClipped` 和 `ypartClippedFalloff` 建立燃料与高度衰减，再用上升 `flow`、`timing` 和多层 simplex noise 扭出火舌。烟雾是同一坐标场里的灰度噪声，火星则按 `sparkGridSize` 分格，使用 `floor(sparkCoord/sparkGridSize)` 和 `prng(sparkGridIndex)` 得到稳定随机点。
+
+教学书里可以把它作为“粒子系统之前的一课”：先建立空间场，再用 hash 让每个格子拥有可重复的随机属性，最后用局部径向渐变画火星。这样能帮助学习者理解为什么 shader 里经常用空间哈希替代真实对象列表。

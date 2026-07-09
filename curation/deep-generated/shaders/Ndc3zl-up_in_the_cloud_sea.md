@@ -7,7 +7,7 @@ author: mdb
 source_url: https://www.shadertoy.com/view/Ndc3zl
 local_folder: assets/love-top-1000/000561-Ndc3zl-up_in_the_cloud_sea
 render_sample: artifacts/render-samples/Ndc3zl-up_in_the_cloud_sea.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_layered_cloud_sea_illustration_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,11 @@ up in the cloud sea 是“程序插画”而不是物理渲染。它的云不是
 火车和桥梁也不是模型，而是 2D procedural shape。车厢用 `fract(uv*9.0)` 重复，车轮用圆形距离阈值，桥梁用抛物线、竖条和若干 `smoothstep/step` 条件组合。它展示了 shader 里做插画时另一套思路：不追求三维正确，而是用少量几何规则直接构图。
 
 迁移时应把它归为“分层云海海报/横版背景”的模板。适合做菜单背景、音乐可视化封面、游戏远景、列车/桥梁剪影场景；如果要换题材，可以保留 background/foreground/硬编码剪影/最终 vignette 的层次结构，把颜色表和剪影函数替换掉。它不适合承担可自由移动相机的 3D 云系统。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“分层插画 / 云海海报”。样张是大面积橙红色云层、桥梁和列车剪影；源码用 Buffer A 绘制整幅画，Image 只做输出和暗角，不存在 3D raymarch 体积云。
+
+它的学习价值是 2D 层级组织：`background()` 和 `foreground()` 分别堆叠多组 fbm 云轮廓，`layer(dh,v)` 用阈值把同一条噪声高度线填成多级色块；前景雾用 5 次时间偏移平均形成柔化，桥梁、车厢和烟囱用 `box()`、圆形距离和抛物线条件组合。它适合作为“程序插画如何建立空间感”的案例。
+
+本地源码未见明确开源许可文本；知识库中按分析和学习分类记录。复用方向应是层级结构、速度差和剪影组织，而不是直接搬运完整画面。

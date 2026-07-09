@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/Msl3Rr
 local_folder: assets/love-top-1000/000497-Msl3Rr-Cubescape
 render_sample: artifacts/render-samples/Msl3Rr-Cubescape.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_music_grid_dda_cubescape_quality
 ```
 
 ## 视觉判断
@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code
 - 前端源码重点跳转 `mapH()`、`trace()` 的 DDA、cell 内 `udBox()` raymarch、`mainVR()`。
 - 可补“规则网格 DDA 和全局 raymarch 的成本对比”说明。
 - 音频输入缺失时应说明高度会退化为低响应，而不是 shader 结构失效。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“规则网格 DDA / 音频响应 SDF 地景”。本地样张显示大量圆角方块铺成低角度地景；源码读取 `iChannel0` 的四个 music/FFT 频段到 `freqs[0..3]`，再通过 `mapH()` 把每个 cell 的 hash 与频段响应映射成高度。
+
+核心学习点是两阶段求交。`trace()` 先在 xz 平面做 2D DDA 遍历规则网格，只在射线可能穿过当前 cell 的圆角盒包围体时，才进入局部 `udBox()` raymarch。这比把整个无穷方块地景当一个大 SDF 盲走更清晰，也更适合解释重复几何的加速思路。
+
+源码带 iq 严格版权注释，并禁止训练 AI 模型。知识库中记录算法结构、音频输入类型和 VR 入口价值；音频缺失时主要影响高度响应，不改变 DDA + cell SDF 的主体结构。

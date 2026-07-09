@@ -101,3 +101,11 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 源码关键点：`sampleScattering` 做截断指数距离采样；`sampleEquiAngular` 用点光到 ray 的最近点和角度区间生成距离样本；主估计器对每个体积样本连接点光、做遮挡测试，并按 PDF 归一化贡献。
 - 资源判断：没有模型资源和媒体资源，场景由三个解析 sphere 和程序点光组成。
 - 教学定位：参与介质重要性采样案例，重点是采样 PDF 如何影响点光体积散射的噪声分布。
+
+## 质量审计记录
+
+审计结论：这是参与介质 equi-angular sampling 的明确算法教学 shader，应放在 natural.clouds-fog-volume / volumetric importance sampling 节点。它的目标不是体积美术，而是在同一场景中对比 scattering-distance sampling 与点光等角采样的噪声分布。
+
+教学拆解应严格围绕估计器：`sampleScattering()` 按均匀介质的截断指数分布采样距离，关注散射概率；`sampleEquiAngular()` 把点光投影到相机 ray，计算最近点、最近距离和 `thetaA/thetaB`，在角度域均匀采样，因此样本更集中到点光高贡献区域。主循环每个样本都要连接点光、做球体遮挡测试，并用 `contribution/pdf` 累积。左右分割线共用场景、光照和样本数，只替换采样 PDF，这是非常干净的算法对照设计。
+
+质量边界：只覆盖 homogeneous medium + point light，不包含异质介质、多光源或复杂相函数。手册中应配 ray/light/closest-point/theta 区间图，作为体积路径采样章节的重点案例。

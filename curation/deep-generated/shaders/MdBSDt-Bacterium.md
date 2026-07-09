@@ -64,3 +64,11 @@ Bacterium 是一个显微镜风格 SDF 细菌场景。它用重复胶囊体和�
 - 抽一页“胶囊 SDF -> 重复细菌群 -> 三平面 bump”的步骤图。
 - 记录 eiffie AA 方法与普通 supersampling 的差别。
 - 与 Larval 区分：Bacterium 是具体生物形体阵列，Larval 是 KIFS 抽象有机分形。
+
+## 质量审计记录
+
+审计结论：这是重复胶囊/带刺球 SDF 生物体、三平面纹理和 raymarch AA 案例，源码没有明确统一许可证。它应放在有机 SDF 形体与无 UV 贴图章节。
+
+教学拆解应分三层：几何层用 capsule 表达细菌，用角度/空间重复构造 spiked ball；材质层用 cubeMap/tri-planar texture 和 bumpMap 给简单几何增加绿色有机纹理；渲染层在 raymarch 中记录边缘候选 stack，改善细小重复结构的锯齿和闪烁。
+
+质量边界：没有真实生物碰撞、流体运动或半透明物理；纹理输入决定表面观感。手册中应把它与 Larval 区分为“具体形体阵列”与“抽象分形有机体”。

@@ -48,3 +48,11 @@ raymarch 最多 64 步，命中后用有限差分 `gradient` 算 normal。AO 近
 - 标签建议：3D Truchet、superquadric 管道、随机 cell 朝向、cubemap 反射、VR 入口、轻量 SDF。
 - 教学中应把它和复杂装饰版 Truchet 区分，作为最小可理解版本。
 - 可加入练习：替换 8 种朝向或调整 `SuperQuadPower` 观察管道截面变化。
+
+## 质量审计记录
+
+审计结论：这篇应归入 minimal 3D Truchet tube field / superquadric pipe SDF / cubemap-lit tiling maze。它是理解 3D Truchet 的轻量入口，不是复杂触手生物或真实管线系统。
+
+教学手册中建议把局部规则讲清：`truchetarc` 在 cell 内定义四分之一弧管，截面用 `SuperQuadPower=8` 的 superquadric 距离，比圆管更硬朗；`truchetcell` 组合三条方向互换的弧；`distfunc` 对世界坐标取 `fract/floor`，用 cell hash 在 8 种翻转/交换中选一种朝向。命中后只用有限差分 `gradient`、迭代次数 AO、视线高光、位置余弦色和一次 cubemap 反射，就得到闪亮管道迷宫。
+
+质量边界：源码未见明确许可证，依赖 cubemap。学习书中应把它作为 3D Truchet 最小结构案例，和装饰更重的 Dual 3D Truchet Tiles、真实管线建模、软体触手分开。

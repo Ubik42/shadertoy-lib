@@ -46,3 +46,11 @@ Common 负责几何和材质 ID。`map()` 先放 table，再根据 watch/pencil 
 Buffer A 预计算表盘相关信息：红通道是 dial albedo，绿通道是 glass roughness。Buffer B 预计算 BRDF integration map，代码里有 `ImportanceSampleGGX()`、`GeometryGGX_Smith()` 和 `IntegrateBRDF()`。Image pass 的 `lighting()` 才是最终 IBL：`FresnelSchlickRoughness()` 得到 F，`getSpecularLightColor(R, roughness)` 从 cubemap LOD 取近似 prefiltered specular，`texture(iChannel3, vec2(NdotV, roughness))` 查 BRDF LUT，再加 diffuse irradiance。
 
 玻璃层单独 `castRayGlass()`，如果玻璃命中比实体更近，就计算玻璃法线、玻璃 roughness、Fresnel 和 IBL specular，把它混到已有颜色上。这种“实体先渲染，透明/反射薄层后覆盖”的结构很适合产品静物。局限是 cubemap 预过滤并不严格，且所有几何都为怀表构图定制；但作为学习 PBR shader pass 分工，它很有价值。
+
+## 质量审计记录
+
+审计结论：这篇应作为 PBR/IBL 静物渲染的重点案例，而不是普通 SDF 造型。截图中的金属表壳、玻璃反射、木桌、铅笔和表链，分别对应到 Common 的材质 ID、Buffer A/B 的辅助贴图与 BRDF LUT、Image pass 的 IBL lighting 和玻璃覆盖层。
+
+教学手册应强调它的 pass 架构：Common 负责几何和材质参数；Buffer A 生成表盘/玻璃相关纹理；Buffer B 做 BRDF integration；Image pass 组合 diffuse irradiance、近似 prefiltered specular、Fresnel roughness、AO、metallic/roughness 和玻璃反射。这种分层比单个公式更接近真实渲染管线。
+
+质量边界也需要写清：它使用 cubemap LOD 近似预过滤环境光，不是严格的 UE4/Filament 级 IBL；几何是为怀表静物定制的 SDF 场景。对学习者来说，最有价值的是 PBR 数据流和多 pass 组织方式，而不是直接迁移怀表模型。

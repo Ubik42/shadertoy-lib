@@ -7,7 +7,7 @@ author: whisky_shusuky
 source_url: https://www.shadertoy.com/view/tlVGDt
 local_folder: assets/love-top-1000/000535-tlVGDt-Octagrams
 render_sample: artifacts/render-samples/tlVGDt-Octagrams.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_periodic_sdf_glow_octagram_quality
 ```
 
 ## 视觉判断
@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code
 - 和 `fractal pyramid` 共用“非表面式 raymarch”术语。
 - 可补一个 `mod` 周期 cell 的教学示意。
 - 前端源码重点跳到 `box_set()` 和主循环的 `ac += exp(-d*23.)`。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“周期空间 / SDF 图案发光”。本地样张显示蓝紫色八角纹样和重复方块晶格；源码也只使用 `sdBox()`、`box_set()`、`mod(pos-2.,4.)-2.` 和距离指数累积构成画面。
+
+它的教学价值不是建模复杂度，而是“简单局部图案如何通过周期空间变成大场景”。`box_set()` 把同一个扁平方盒沿中心和四向重复，再用时间控制 offset/scale；主循环把世界坐标折回 4 单位 cell，沿 z 穿过一串重复图案。`ac += exp(-d*23.)` 把距离场当作发光密度，因此画面看起来像体积晶格，而不是硬表面渲染。
+
+本地源码未见明确开源许可文本；知识库中按学习分析归档。适合抽取的概念是周期 cell、局部 SDF 组合和非表面式 glow 累积。

@@ -50,3 +50,13 @@ deep_status: reviewed_visual_and_code
 - 标签建议：superquadric、SDF 单体、BACKSTEP、环境反射、ACES tone mapping、FXAA。
 - 手册中应把 `sphere4` 和普通 sphere/box SDF 放在同页对比。
 - 可作为后处理章节的 FXAA 示例，同时链接到材质章节的 Fresnel/反射案例。
+
+## 质量审计记录
+
+审计结论：这条适合放在“SDF 单体如何做得精致”的教学位置。几何并不复杂，主体就是 `sphere4` 超二次体；真正的学习价值来自三个工程层：旋转矩阵让单体持续变化，`render0/render1` 把环境函数复用于反射，Image pass 用 FXAA 把高对比轮廓磨平。
+
+教学顺序建议从 `sphere4` 开始，把它和 sphere、box、rounded box 对照。然后讲 `BACKSTEP`：raymarch 未正式命中时保存最小距离位置作为视觉 fallback，这对抽象物体的轮廓展示有用，但它不是严格几何求交。第三步再讲材质，`render1` 通过反射方向调用 `render0`，再叠 Fresnel、彩色灯和纹理色带，展示“环境函数也是可复用材质输入”。
+
+后处理部分应作为单独小节。FXAA pass 读取 Buffer A，用中心和四角 luma 估计边缘方向，沿边缘混合采样。它适合说明为什么很多 ShaderToy 会把主渲染和显示 pass 拆开：主体代码保持清楚，边缘修正留给最后一层。
+
+复用边界：描述中标注 CC0，但源码里引用了 WTFPL、MIT 和未明确许可的 ACES/FXAA 片段。知识库可以把整体作为可学习案例，同时在源码入口旁保留第三方片段来源，避免把“shader 描述许可”和“内部代码片段许可”混为一谈。

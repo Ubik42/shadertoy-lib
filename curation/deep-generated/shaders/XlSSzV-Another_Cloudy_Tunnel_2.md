@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/XlSSzV-Another_Cloudy_Tunnel_2.md`
 - Local folder: `assets/love-top-1000/000139-XlSSzV-Another_Cloudy_Tunnel_2`
 - Thumbnail: `assets/love-top-1000/000139-XlSSzV-Another_Cloudy_Tunnel_2/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是噪声密度累积的云雾隧道案例，源码标注 CC BY-NC-SA 3.0 且依赖外部噪声纹理。它应放在 natural.clouds-fog-volume / density tunnel 节点，而不是硬表面隧道或严格体积散射。
+
+教学拆解应分三块：`pn/fpn` 用 2D 噪声纹理模拟 3D 噪声密度；`cosPath/sinPath/getCylinder` 让通道中心沿 z 摆动并随相机前进；主循环不求单一表面命中，而是在 march 过程中根据 `map` 和 precision 参数逐步累积蓝白雾色。鼠标 y 影响 `var`，可作为步长/密度精度调试入口。
+
+质量边界：透明度和光照是经验 density march，不是物理散射；纹理缺失会显著改变云层细节。手册中应和 `The Cave` 对照：一个是硬边界 triplanar 岩洞，一个是无明确表面的云雾通道。

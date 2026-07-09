@@ -44,3 +44,11 @@ deep_status: reviewed_visual_and_code
 画面本身也很会教学：左上把 1D noise 画成随时间移动的曲线，右上直接展示 2D 噪声面，下半部分用 ray-sphere intersection 把 3D noise 采到球体和地面位置 `X*10.0` 上。也就是说，它没有停在“函数返回一个 float”，而是展示了从随机数、连续场、分形叠加到材质采样的完整路径。
 
 它和 gradient noise、Perlin noise 的区别也应该在学习手册里讲清：value noise 插值的是格点上的随机值，因此实现简单、便宜、适合教学和很多软纹理；gradient noise 插值的是方向梯度贡献，通常方向感和连续性更好。迁移时如果只需要云雾、色彩变化、粗糙遮罩，value fbm 足够；如果要减少格子感、做更自然的流场或法线扰动，可以再升级到 gradient/simplex/curl noise。
+
+## 质量审计记录
+
+审计结论：这篇应归入 value noise fundamentals / dimensional progression / BSD reusable teaching shader。它不是效果作品，而是从 hash 到 1D、2D、3D value noise 与 fBm 的可运行教材。
+
+教学手册中建议把它作为 noise 章节入口：`hash(float)` 和 `hash(vec2)` 负责整数格随机值，`noise(float)` 在两个格点间插值，`noise(vec2)` 在四角之间平滑混合，`noise(vec3)` 用 `dot(i, vec3(110,241,171))` 把三维整数格包装到 1D hash；三个 `fbm` 重载再用 5 个 octave 累加。画面同时展示 1D 曲线、2D 纹理和 3D 球/地面材质，适合讲“噪声是连续场，不是贴图”。
+
+质量边界：源码明确 BSD license，可作为可复用基础函数参考。教学书中应把它和 gradient/Perlin/simplex noise 分开，强调 value noise 便宜、直观，但在高要求法线/流场上可能有格子感。

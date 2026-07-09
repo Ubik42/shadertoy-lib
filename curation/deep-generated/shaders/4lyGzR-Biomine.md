@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：gyroid、隐式曲面、异星矿洞、生物管、函数 bump、cheap SSS、假反射折射。
 - 教学中应把 `objID` 作为核心：同一 map 产生两类表面，然后走不同材质。
 - 可与洞穴、血管、organic tunnel、procedural cellular material 案例建立索引。
+
+## 质量审计记录
+
+审计结论：这篇应归入 gyroid implicit tunnel / organic-mineral material split / cheap translucency and fake refraction。它用一个周期隐式场同时支撑矿洞墙和生物管，是讲 `objID` 材质分流的好案例。
+
+教学手册中建议把 `map` 作为核心入口：先用 `path(p.z)` 把空间绕进弯曲隧道，再用 `dot(cos(p*pi/2), sin(p.yzx*pi/2)) + 1` 得到 gyroid 值；`bio` 在这个值上加入时间扰动形成生物管，`tun` 用负空间、中心圆柱和 smooth maximum 形成矿洞墙，`objID = step(tun,bio)` 决定后续走墙面还是 biotube 材质。墙面使用 noise 与二阶 `cellTile` 做矿物 bump，生物管使用 cellular tile 与正弦扰动做筋膜纹理；`thickness` 沿反法线采样提供红色透光，`eMap` 用反射/折射方向索引函数环境来模拟湿润流体感。
+
+质量边界：源码未见明确许可证，也没有外部纹理，材质全部由函数生成。反射、折射和 SSS 都是廉价视觉近似；学习书中应把它作为异星有机矿洞风格案例，而不是物理透明材质或真实流体管道。

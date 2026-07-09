@@ -52,3 +52,11 @@ Bumped Sinusoidal Warp 是“程序高度场 + 差分法线”的清晰样本。
 - 教学书中和普通 normal map、parallax mapping、SDF displacement 分开讲，避免把视觉凹凸误归为真实几何。
 - 可补一张“高度函数采样 -> 梯度 -> 法线 -> 高光”的小示意。
 - 前端标签建议补 procedural-bump、sinusoidal-warp、finite-difference-normal。
+
+## 质量审计记录
+
+审计结论：这篇应归入程序高度场 bump mapping，而不是几何变形或真实位移。截图的金属褶皱、凹槽和湿润高光来自二维高度函数的差分法线，画面轮廓仍是一个平面。
+
+教学重点应落在 `W(vec2 p)` 和 `bumpFunc` 的关系上：三轮 sin/cos 坐标反馈产生连续 warp，`length(W(p))*.7071` 把它转成高度；随后用当前点、x 偏移点、y 偏移点做有限差分，得到局部梯度并扰动 `vec3(0,0,-1)` 平面法线。这个样本特别适合解释“法线、高光、环境反射如何让没有位移的平面读起来像浮雕”。
+
+质量边界：输入 texture 只提供颜色/细节，核心凹凸由程序函数给出。教学书中要把它和 normal map、parallax mapping、heightfield raymarch 分开排布：它是成本最低、视差最弱的一档，但对于材质表面学习非常清晰。

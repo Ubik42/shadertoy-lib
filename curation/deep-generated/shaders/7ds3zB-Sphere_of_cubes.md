@@ -94,3 +94,11 @@ Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的�
 - Generated card: `curation/generated/shaders/7ds3zB-Sphere_of_cubes.md`
 - Local folder: `assets/love-top-1000/000132-7ds3zB-Sphere_of_cubes`
 - Thumbnail: `assets/love-top-1000/000132-7ds3zB-Sphere_of_cubes/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是规则体素网格 DDA traversal 的最小几何教学样本，源码没有明确统一许可证且派生自外部 ray tracing tutorial。它应放在 geometry.voxel-grid / grid traversal basics 节点，而不是 SDF sphere tracing 或材质案例。
+
+教学拆解应按四个阶段讲：先用 `intersect_sphere` 得到包围球内的 ray 区间；再把进入点对齐到体素中心；`step_forward` 计算到 x/y/z 三个 voxel 出口面的距离并选择最近轴推进；最后用 `length(roundpoint)<cubesRad` 判断当前 cell 是否属于球体。命中面轴 `coord` 直接映射为 RGB，非常适合展示 DDA 穿越的当前出口方向。
+
+质量边界：它是二值 occupancy 教学，不是完整 voxel renderer；步数上限和体素细度会影响命中完整性。手册中应把它和 `Outline #1: Voxel tunnel` 对照：一个是包围球内体素占用，一个是沿隧道的体素化 SDF。

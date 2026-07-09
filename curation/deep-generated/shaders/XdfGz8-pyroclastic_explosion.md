@@ -117,3 +117,11 @@ c.rgb = mix(c.rgb, c.rgb*diffuse, clamp((displace-0.5)*2.0, 0.0, 1.0));
 最重要的学习点是同一个 `displace` 同时服务三件事：改变距离场轮廓、驱动白黄红灰的颜色梯度、决定外层烟尘是否受法线 diffuse 影响。这个耦合很适合爆炸火球：低位移像高温核心，高位移像冷却烟尘，视觉分层自然跟着形体走。
 
 它也适合作为“从简单球体到自然现象”的教学桥梁。先有 `length(p)-r`，再加旋转 octave 的 fbm，最后接 gradient 和法线明暗，就能得到可读爆炸。后续如果要进入真实体积火焰，应在这个基础上加入沿 ray 的密度积分、自发光吸收和阴影，而不是只加更多表面噪声。
+
+## 质量审计记录
+
+审计结论：这是 pyroclastic noise 位移球面爆炸案例，应放在 natural.fire-energy / pyroclastic displaced surface 节点。它当前主输出是 opaque surface 爆炸，不是完整体积火焰；代码中保留的 volume raymarch 是备选路径。
+
+教学拆解应围绕 `distanceFunc()`：基础距离是 `length(p)-radius`，3D fbm `displace` 乘负 `_NoiseAmp` 推拉球面轮廓，噪声随时间沿 y 方向滚动；sphere tracing 命中后，同一个 `displace` 被 remap 后查白热、黄、红、灰烟的 `gradient()`，并决定外层烟尘受法线 diffuse 的程度。这样几何凹凸和材质分层绑定在一起，形成火球核心到烟尘外壳的自然过渡。
+
+质量边界：没有真实吸收散射、阴影或爆炸动力学，sphere trace 还没有命中提前退出。手册中应把它作为“球体 + 噪声位移 + 梯度材质”的基础爆炸表面案例，后续再引到体积火焰。

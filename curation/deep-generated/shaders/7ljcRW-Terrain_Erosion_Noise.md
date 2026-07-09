@@ -50,3 +50,11 @@ Image pass 对预计算 heightmap 做高度场 march。`map()` 从 Buffer A 读�
 着色层也值得保留在手册里。Common 中包含 sky、Rayleigh/Mie 相函数、GGX/Burley 风格材质和 ACES tonemap；`GetReflection()` 给水面和湿润区域提供环境反射。也就是说，最终可信地形不是 heightmap 单独完成的，而是高度、导数、材质分区、大气和 tone mapping 合作出来的。
 
 手册中应把它定位为“侵蚀外观噪声”而非“侵蚀模拟”。如果学习目标是做可控程序地形，这篇很适合；如果目标是物理水力侵蚀，需要另看粒子/流量/沉积模型。可复用的主线是：预计算高度与导数，主 pass 只做采样、求交和材质分类。
+
+## 质量审计记录
+
+审计结论：这篇应归入 multi-pass terrain heightfield / directional erosion-noise appearance / terrain-slab teaching view。它不是水力侵蚀模拟，而是把带方向性的侵蚀噪声预计算成高度、法线和材质 mask。
+
+教学手册中建议按 buffer pipeline 讲：Buffer B 生成补充噪声纹理；Buffer A 的 `Heightmap` 先用 `noised` 的高度和导数得到基础地形，再用导数构造下坡方向 `dir`，多 octave 调用 `Erosion(p, dir + h.zy * ...)` 生成带坡向组织的沟槽/山脊，输出 `height, normal.xz, erosionMask`。Image pass 用 `GetChannel0` 读取高度图，`march` 在地形盒内最多 32 步求交，并在穿过高度后减半步长回退细化；侧面命中标为 `M_STRATA` 画沉积层，顶部按高度、坡度、erosion、breakup 和水位区分岩石、草、水、雪/沙。最后 `GetReflection`、Rayleigh/Mie、大气步进和 ACES 负责成片感。
+
+质量边界：源码包含 MIT 风格主授权，同时 Buffer A 注明 `Erosion` 改编自 guil 的 Gavoronoise，许可为 CC BY-NC-SA 3.0。学习书中应标为“混合授权、复用需逐段保留来源”；技术定位是侵蚀外观噪声，不是物理侵蚀。

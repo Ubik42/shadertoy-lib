@@ -27,6 +27,20 @@
 
 先找 ray setup 和求交函数，再看 `map` 或 traversal 如何返回距离/材质。读几何类 shader 时，把空间变换画出来比逐行抄公式更重要。
 
+### Traversal 案例分层读法
+
+本章的主线不是“体素外观”，而是射线如何在离散或半离散空间里安全前进：
+
+| 分层 | 代表案例 | 学习重点 |
+|---|---|---|
+| 规则 voxel DDA | #554 Minecraft、#401 Branchless Voxel Raycasting、#793 Sphere of cubes | 当前格子、下一边界距离、步进方向和命中面法线；这是一切网格遍历的基础。 |
+| 规则网格加速实例 | #839 Lanterns、#238 Grid of Cylinders、#553 A lot of spheres | 射线只访问经过的 cell，每个 cell 内再生成局部物体；适合大量重复实例。 |
+| 连续 SDF 与离散遍历混合 | #568 Rounded Voxels、#157 Hybrid SDF-Voxel Traversal、#797 Voxel Corridor | 远处用距离场或 cell 跳步，近处用 DDA 或 cell 内 SDF；重点是切换条件和安全步长。 |
+| 非正交/非方格 cell | #969 Polar Grid Raymarch Traversal、#999 Snub Polygon Raymarch Traversal、#194 Hexagonal Grid Traversal - 3D | cell 不再是普通方格，需要计算极坐标、六边形或 snub polygon 边界的 crossing distance，防止一步跨过局部单元。 |
+| 预计算体数据 | #837 Voxel Cone Tracing、#867 Geometric Cellular Surfaces、#816 Asteroid Debris | 用 cubemap/atlas 存体素或距离场，再在最终 pass 采样；核心是体数据打包、mipmap 或插值。 |
+
+读 #969 和 #999 时尤其要注意：它们不是普通“后处理”或“城市外观”条目，真正的教学价值在于 traversal。#969 用极坐标网格与 SDF raymarch 结合，#999 用 snub 多边形 cell 边界距离 `gCD` 限制步长；两者都说明 `t += distance` 在复杂 cell 空间里不一定足够安全。
+
 ## 导学路线
 
 ### 先读代表案例
@@ -42,11 +56,11 @@
 | #720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap | 已深读，已有二次复查记录（reviewed_visual_and_code_texture_input） | Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minmax mipmap/quadtree traversal 加速体素地形求交的复杂地形 shader。画面上是块状峡谷、草地、蓝… | [doc](../../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md) |
 | #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 已深读，已有二次复查记录（reviewed_visual_and_code_texture_input） | Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image p… | [doc](../../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
 | #867 Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本 | 已深读，已有二次复查记录（reviewed_visual_and_code_geometric_cellular_cubemap） | 一个非常有工程价值的 cubemap 体数据打包样本。它展示了如何把昂贵的 3D cellular/Voronoi isosurface 预计算到 cubemap，再在 Image pass 中以平滑采样方式实时 raymarch。 | [doc](../../../deep-generated/shaders/Wt33zH-Geometric_Cellular_Surfaces.md) |
-| #969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distanc… | [doc](../../../deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
+| #969 Polar Grid Raymarch Traversal / 极坐标网格 traversal 与 SDF raymarch... | 已深读，已有二次复查记录（reviewed_visual_and_code） | Polar Grid Raymarch Traversal 是一个极坐标网格 traversal 与 SDF raymarch 混合案例。它把径向线和圆弧构成的 polar cell 当作空间分区，用 gCD 约束 raymarch 步长… | [doc](../../../deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
 
 ### 横向比较顺序
 
-- SDF 基元、布尔组合与 Raymarching：9 个。先读 #969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素...，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- SDF 基元、布尔组合与 Raymarching：9 个。先读 #969 Polar Grid Raymarch Traversal / 极坐标网格 traversal 与 SDF raymarch...、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 相机射线与解析几何求交：6 个。先读 #194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin...、#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 多 Pass 管线、反馈 Buffer 与时间累积：4 个。先读 #837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap、#896 Cube Castle / 程序化体素城堡生成器、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 地形、山谷、沙漠与自然场景：2 个。先读 #554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap，比较它们的几何入口、材质项、pass 分工和性能取舍。
@@ -66,18 +80,18 @@
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/几何生成/体素_网格遍历 | 25 |
-| 技术实现/渲染与材质/法线_阴影_AO | 25 |
+| 技术实现/几何生成/体素_网格遍历 | 26 |
+| 技术实现/渲染与材质/法线_阴影_AO | 26 |
+| 技术实现/几何生成/SDF_Raymarching | 25 |
 | 技术实现/运行能力/可完整预览 | 25 |
-| 技术实现/几何生成/SDF_Raymarching | 24 |
 | 技术实现/音视频与输入/纹理采样 | 17 |
 | 技术实现/运行能力/依赖外部媒体 | 17 |
-| 技术实现/程序信号/Hash_随机 | 13 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 13 |
-| 技术实现/渲染与材质/体积渲染 | 13 |
-| 技术实现/几何生成/解析几何求交 | 11 |
+| 技术实现/程序信号/Hash_随机 | 15 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 14 |
+| 技术实现/几何生成/解析几何求交 | 12 |
+| 技术实现/渲染与材质/体积渲染 | 12 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 8 |
-| 技术实现/后处理/色调映射 | 7 |
+| 技术实现/音视频与输入/Cubemap | 7 |
 
 ## 技术簇与合并阅读
 
@@ -85,11 +99,11 @@
 
 ### SDF 基元、布尔组合与 Raymarching（9）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/体素_网格遍历、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/体素_网格遍历、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果 | 5 | 参考 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。；用上一帧… |
+| #969 Polar Grid Raymarch Traversal / 极坐标网格 traversal 与 SDF raymarch... | 5 | 参考 | 非笛卡尔网格也可以做 traversal，关键是算清每类 cell 边界的 crossing distance。；t += min(sdfDistance, cellBounda… |
 | #999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景 | 5 | 参考 | 对非规则 cell raymarch，不能只依赖 SDF 距离；用 cell crossing distance 限制步长可以减少穿透错误。；多边形 ID 驱动高度、塔楼概率和材… |
 | #568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素... | 5 | 参考 | 体素 DDA 负责宏观加速，cell 内 SDF 负责微观形状，这是硬 voxel 到软 voxel 的有效桥接。；阴影可先细查少量近处 voxel，再用粗占用判断远处遮挡。；周… |
 | #894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader | 4 | 教程 | 距离场如果跨 cell 容易出错，可以在 map() 里额外返回到 cell 边界的距离，raymarch 时取 min(distance, cellBoundary)。；用全局… |
@@ -199,7 +213,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 
 **对照阅读**
 
-#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page、#896 Cube Castle / 程序化体素城堡生成器、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap
+#969 Polar Grid Raymarch Traversal / 极坐标网格 traversal 与 SDF raymarch...、#940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page、#896 Cube Castle / 程序化体素城堡生成器、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap
 
 **边界与注意**
 
@@ -313,7 +327,7 @@ Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minm
 
 **对照阅读**
 
-#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#157 Hybrid SDF-Voxel Traversal / 混合 SDF 与体素 DDA 的遍历实验、#896 Cube Castle / 程序化体素城堡生成器
+#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#157 Hybrid SDF-Voxel Traversal / 混合 SDF 与体素 DDA 的遍历实验
 
 **边界与注意**
 
@@ -351,7 +365,7 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 
 **对照阅读**
 
-#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#867 Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本、#896 Cube Castle / 程序化体素城堡生成器
+#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap、#867 Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#969 Polar Grid Raymarch Traversal / 极坐标网格 traversal 与 SDF raymarch...
 
 **边界与注意**
 
@@ -389,7 +403,7 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 
 **对照阅读**
 
-#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景
+#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#969 Polar Grid Raymarch Traversal / 极坐标网格 traversal 与 SDF raymarch...、#837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap
 
 **边界与注意**
 
@@ -397,27 +411,27 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 - Metadata 中存在 cubemap 侧面历史 404 记录，当前本地只确认基础 cubemap seed 文件存在。
 - 体素分辨率和手动插值决定细节上限，仍无法完全等同实时高精度 Voronoi 计算。
 
-### #969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果
+### #969 Polar Grid Raymarch Traversal / 极坐标网格 traversal 与 SDF raymarch...
 
 - 原站：https://www.shadertoy.com/view/XXscRs
 - 深读：[doc](../../../deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、Cubemap、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
+- 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、体素_网格遍历、Cubemap
 - Pass/Input：pass buffer 1，common 1，image 1；input texture 2，buffer 1，cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Polar Grid Raymarch Traversal 是一个极坐标网格 traversal 与 SDF raymarch 混合案例。它把径向线和圆弧构成的 polar cell 当作空间分区，用 gCD 约束 raymarch 步长，避免跨过 cell 边界；局部几何则由高度函数、纹理和 opExtrusion() 挤出成不同高度的径向柱块。Buffer A 输出颜色和深度，Image pass 再用深度做 bokeh/DOF。 在学习地图里，它应该和 voxel DDA、Sparse grid marching、Quadtree Prisms、Snub Polygon Raymarch Traversal 放在一起。它的价值是说明：raymarch 和 grid traversal 可以协作，SDF 负责局部形体，cell boundary 负责安全前进。
 
 **做法拆解**
 
-代码结构初判为 buffer + image，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：1108 - GLSL 字节数：36650 - 主要函数名：BRDF, D_GGX, DpthFld, G1_GGX_Schlick, G_Smith, bokeh, calcAO, circleIntersect, cosDir, getGrid, hash11B, hash21, hash23, hash31, hm, mainImage, map, normal,…
+代码结构是 Common + Buffer A + Image。Common 提供 BRDF、SDF、采样与几何辅助；Buffer A 做主 raymarch/traversal 渲染并把深度写到 alpha；Image pass 读取 Buffer A 做 bokeh / depth-of-field。 核心函数不是单一 map()。getGrid()、rayLine()、rayCircle() 用来计算 ray 与极坐标 cell 边界的关系；map() 既返回局部 SDF 距离，也更新全局 cell crossing distance gCD；rayMarch() 使用 t += min(d*.9, gCD)，把普通 sphere tracing 和 cell traversal 约束结合起来。 - GLSL 行数：1108 - GLSL 字节数：36650 - 主要函数名：BRDF, D_GGX, DpthFld, G1_GGX_Schlick, G_Smith, bokeh, calcAO, circleIntersect, cosDir, getGrid, hash11B, hash21, hash23, hash31, hm, mainImage, map, normal, opExtrusion, rayLine, rayMarch, render, rot2, sBoxS, sign2, smax, smin, softShadow, tex3D - bufferReads: 0 - textureSamples: 3 - loops: 6 - noiseMentions: 7 - raymarc…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+非笛卡尔网格也可以做 traversal，关键是算清每类 cell 边界的 crossing distance。；t += min(sdfDistance, cellBoundaryDistance) 是混合 SDF 与空间分区的核心模式。；极坐标 cell 可用于径向城市、环形机械结构、放射状地形和仪表盘式 3D 网格。；主 pass 写深度，后处理 pass 做 bokeh，是 Shadertoy 中组织 DOF 的实用方式。；BRDF/纹理/DOF 都是表现层，学习时应先把 traversal 主线拆清。
 
 **学习动作**
 
@@ -427,13 +441,13 @@ Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。�
 
 **对照阅读**
 
-#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap、#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap
+#837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-XXscRs-Polar_Grid_Raymarch_Traversal/thumbnail.jpg
+- 代码体量大，BRDF、纹理和 DOF 会干扰阅读；初学者应先只看 grid traversal 与 gCD。
+- 它不是通用极坐标 DDA 库，而是面向当前 radial extrusion 场景的工程实现。
+- DOF 后处理依赖 Buffer A 写出的深度，本地改 pass 时要保留 alpha/depth 语义。
 
 ### #999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景
 
@@ -465,7 +479,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 
 **对照阅读**
 
-#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader、#568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素...、#797 Voxel Corridor / 体素化隧道走廊 shader
+#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader、#797 Voxel Corridor / 体素化隧道走廊 shader、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap
 
 **边界与注意**
 
@@ -541,7 +555,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 
 **对照阅读**
 
-#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素...、#797 Voxel Corridor / 体素化隧道走廊 shader、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器
+#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#797 Voxel Corridor / 体素化隧道走廊 shader、#568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素...、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器
 
 **边界与注意**
 
@@ -579,7 +593,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 
 **对照阅读**
 
-#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin...、#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果
+#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin...、#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器
 
 **边界与注意**
 
@@ -617,7 +631,7 @@ Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的�
 
 **对照阅读**
 
-#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...
+#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#969 Polar Grid Raymarch Traversal / 极坐标网格 traversal 与 SDF raymarch...、#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...
 
 **边界与注意**
 
@@ -693,7 +707,7 @@ distScene 返回距离 + hue，可以把材质类别压进一个 vec2，适合�
 
 **对照阅读**
 
-#896 Cube Castle / 程序化体素城堡生成器、#20 Voxel Edges / 体素边缘检测 shader、#797 Voxel Corridor / 体素化隧道走廊 shader、#940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page
+#20 Voxel Edges / 体素边缘检测 shader、#896 Cube Castle / 程序化体素城堡生成器、#797 Voxel Corridor / 体素化隧道走廊 shader、#969 Polar Grid Raymarch Traversal / 极坐标网格 traversal 与 SDF raymarch...
 
 **边界与注意**
 
@@ -731,7 +745,7 @@ Sparse grid marching 是一个稀疏重复网格 marching 技术示例。它把�
 
 **对照阅读**
 
-#748 Outline #1: Voxel tunnel / live-coding 风格的体素隧道 shader、#20 Voxel Edges / 体素边缘检测 shader、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景
+#748 Outline #1: Voxel tunnel / live-coding 风格的体素隧道 shader、#20 Voxel Edges / 体素边缘检测 shader、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader
 
 **边界与注意**
 
@@ -769,7 +783,7 @@ Sparse grid marching 是一个稀疏重复网格 marching 技术示例。它把�
 
 **对照阅读**
 
-#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果
+#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap
 
 **边界与注意**
 
@@ -959,7 +973,7 @@ Image + Common 两个 pass。map 用体积噪声 iChannel1 生成基础距离场
 
 **对照阅读**
 
-#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#469 Volumetric Stanford Bunny / 把 32 立方 Stanford Bunny 体素硬编码进 s...、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场
+#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap、#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#469 Volumetric Stanford Bunny / 把 32 立方 Stanford Bunny 体素硬编码进 s...
 
 **边界与注意**
 
@@ -974,7 +988,7 @@ Image + Common 两个 pass。map 用体积噪声 iChannel1 生成基础距离场
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、体素_网格遍历、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、高度场追踪、SDF_Raymarching、体素_网格遍历、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1035,7 +1049,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 
 **对照阅读**
 
-#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader、#568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素...、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器
+#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素...
 
 **边界与注意**
 
@@ -1049,7 +1063,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 - 深读：[doc](../../../deep-generated/shaders/Msl3Rr-Cubescape.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 进阶，优先级 88
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted_music_grid_dda_cubescape_quality）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、解析几何求交、SDF_Raymarching、体素_网格遍历、音乐 FFT、纹理采样、Hash_随机
 - Pass/Input：pass image 1；input music 1，texture 1；预览 完整可预览
 
@@ -1073,7 +1087,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 
 **对照阅读**
 
-#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader、#157 Hybrid SDF-Voxel Traversal / 混合 SDF 与体素 DDA 的遍历实验
+#969 Polar Grid Raymarch Traversal / 极坐标网格 traversal 与 SDF raymarch...、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader、#157 Hybrid SDF-Voxel Traversal / 混合 SDF 与体素 DDA 的遍历实验
 
 **边界与注意**
 
@@ -1111,7 +1125,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 
 **对照阅读**
 
-#946 Sparse grid marching / 稀疏重复网格 marching 技术示例、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场
+#946 Sparse grid marching / 稀疏重复网格 marching 技术示例、#969 Polar Grid Raymarch Traversal / 极坐标网格 traversal 与 SDF raymarch...、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场
 
 **边界与注意**
 
@@ -1125,8 +1139,8 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 - 深读：[doc](../../../deep-generated/shaders/4dfGzs-Voxel_Edges.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：3 / 核心，优先级 84
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、Bloom_Glow、Value_Perlin_Simplex 噪声
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted_voxel_dda_edge_topology_quality）
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、Bloom_Glow、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1149,7 +1163,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 
 **对照阅读**
 
-#946 Sparse grid marching / 稀疏重复网格 marching 技术示例、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#843 Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景、#867 Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本
+#946 Sparse grid marching / 稀疏重复网格 marching 技术示例、#843 Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap
 
 **边界与注意**
 

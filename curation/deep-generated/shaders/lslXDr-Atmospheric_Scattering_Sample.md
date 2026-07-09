@@ -7,7 +7,7 @@ author: gltracy
 source_url: https://www.shadertoy.com/view/lslXDr
 local_folder: assets/love-top-1000/000349-lslXDr-Atmospheric_Scattering_Sample
 render_sample: artifacts/render-samples/lslXDr-Atmospheric_Scattering_Sample.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_atmospheric_rayleigh_mie_scattering_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ deep_status: reviewed_visual_and_code
 `in_scatter()` 是主函数：沿视线采样约 80 步，每个点分别累积 Rayleigh 和 Mie 密度；同时从该点沿太阳方向做 8 步 `optic`，估计外散射遮挡。`phase_ray` 和 `phase_mie` 控制散射角度分布，`k_ray`、`k_mie`、`k_mie_ex` 控制不同波长的散射/消光。最终蓝色外晕和红橙地平线来自密度、光路长度和波长依赖共同作用。
 
 手册中可把它和 `VolumetricIntegration` 对照：后者讲通用参与介质数值积分，本篇讲特定大气模型的 Rayleigh/Mie 物理意义。复用到完整天空或行星渲染时，还需要真实尺度、太阳角、地表反照率、云层和多重散射；但作为公式骨架，它比风格化天空 shader 更适合教学。
+
+## 质量审计记录
+
+这篇应归到“行星大气散射 / Rayleigh-Mie 单次散射 / 球壳体积积分”。本地样张是黑色行星盘外的蓝灰大气外晕和橙红地平线辉光，画面简洁但物理概念明确。
+
+源码基于 GPU Gems 2 大气散射章节：`ray_vs_sphere()` 求相机 ray 与内外球壳交点，`density()` 用高度指数衰减表示大气密度，`optic()` 沿线段积分光学厚度，`in_scatter()` 沿视线采样 80 步并对每个点沿太阳方向做 8 步外散射估计。`phase_ray()`、`phase_mie()`、`k_ray`、`k_mie` 和 `k_mie_ex` 分别控制 Rayleigh/Mie 相函数、波长依赖和消光。
+
+教学价值在于把体积云/雾和大气物理区分开：这里的关键是球壳、光学厚度、相函数和波长依赖。源码未见明确标准许可证；可作为公式学习样本，工程复用还需补真实尺度、地表、云层、多重散射和曝光控制。

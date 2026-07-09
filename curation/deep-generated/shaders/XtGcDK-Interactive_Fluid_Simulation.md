@@ -102,3 +102,11 @@ solver 的核心不是传统流体方程，而是局部邻域反馈。对中心 
 - Generated card: `curation/generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md`
 - Local folder: `assets/love-top-1000/000144-XtGcDK-Interactive_Fluid_Simulation`
 - Thumbnail: `assets/love-top-1000/000144-XtGcDK-Interactive_Fluid_Simulation/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是多 buffer feedback 的交互墨迹/视觉流体案例，源码没有明确统一许可证。它应放在 simulation-fluid-particles 与 multipass-feedback 的交叉章节，重点是状态打包、pass 顺序和鼠标线段注入，而不是把它解释成严格 Navier-Stokes。
+
+教学拆解应先讲状态：`xy` 为速度，`z` 为压力，`w` 为 ink/density；Buffer A/B/C 串联同构 solver，一帧内推进多次；Buffer D 只记录当前和上一帧鼠标点。solver 用邻域距离偏离估计挤压/拉开趋势，用压力差修正速度，用 `ln` 到鼠标线段的距离连续注入速度和 ink。Image pass 只读取最终状态并做紫粉色可视化。
+
+质量边界：这是视觉可用的压力/粒子反馈，不是严格物理流体；无鼠标时静态截图不能代表交互体验，移植时必须保留 ping-pong 顺序。手册中应把它与 reaction-diffusion、feedback ink、标准投影法流体分开。

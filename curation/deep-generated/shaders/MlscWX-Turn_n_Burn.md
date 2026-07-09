@@ -44,3 +44,10 @@ deep_status: reviewed_visual_and_code
 地形和主体也被清晰拆开。Buffer B 根据同一套状态渲染高度地形、森林、湖泊、云、烟迹、导弹和爆炸，爆炸位置还会影响附近地表与植被表现；Buffer C 单独用 SDF 搭飞机机体、引擎、机翼、导弹挂点和灯光；Image pass 最后把这些内容合成，并加入太阳眩光、爆炸 flare、色差和调色。学习它时可以按“状态机 -> 环境响应 -> 载具主体 -> 镜头后期”的顺序拆，不要从任意一段距离函数开始硬读。
 
 它的独特亮点在于工程分层很像游戏原型：短生命周期的导弹、爆炸、烟迹由数据 buffer 调度，长生命周期的飞机姿态和速度由状态 buffer 维护，高成本主体与大范围地形分开渲染。对教学手册来说，它适合作为“多 pass 游戏化 shader”的案例，说明 shader 不只能生成一张图，也能用纹理反馈承载一个简化的实时系统。
+## 质量审计记录
+
+审计结论：这篇应作为 multi-pass game-like shader system / flight demo capstone，而不是“飞机 SDF”或“地形风景”单点案例。它用数据 buffer、环境 pass、飞机 pass 和后期 pass 组织出带状态、控制和生命周期对象的实时演示。
+
+教学手册中建议按系统架构讲：Buffer A 是运行时状态表，固定 texel 保存飞机姿态、速度、相机、效果开关、导弹和爆炸；Buffer B 根据状态渲染 terrain、forest、water、cloud、missile、smoke trail 和 explosion；Buffer C 单独 raymarch 高细节 plane SDF、挂载、引擎和材质；Image 读取前面结果做 AA、chromatic aberration、lens flare、grain、lens dirt 和爆炸/太阳 flare。它能说明 Shadertoy 多 buffer 可以承载简化游戏循环。
+
+质量边界：源码为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported，且本地截图只验证默认画面，没有覆盖键盘控制、导弹发射和效果开关。教学书中可作为 capstone 系统案例，后续应补交互录屏或状态 pass 调试图。

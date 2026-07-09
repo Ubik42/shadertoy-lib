@@ -56,3 +56,11 @@ deep_status: reviewed_visual_and_code
 - 与其它“短代码体积”条目统一 `density field` 和 `not feedback` 标注。
 - 可做一页“短代码中的 for 逗号表达式如何读”的源码阅读提示。
 - 前端源码重点跳到 `orb()` 和主循环的密度累积行。
+
+## 质量审计记录
+
+审计结论：这篇应归入 compact volumetric density field / procedural smoke orb / comma-expression shader reading。它不是 temporal feedback，也不是流体模拟，而是单 pass 内 128 步密度积分。
+
+教学手册中建议把短代码拆开还原：`orb(p)` 给出随时间移动的球状发光中心；主循环用 `p = vec3(u*d,d+t)` 沿视线推进采样点，`e = orb(p)-.1` 约束球心附近亮度；`p.xy *= mat2(cos(.1*t+p.z/8.+...))` 按时间和深度扭转采样空间；内部倍频循环从 `a=.8` 到 32，用余弦扰动和 `sin(.1*t+p*a)` 削减 `s`，形成卷曲烟丝。亮度用 `o += 1./(s+e*3.)` 累积，最后 `tanh(o/1e1)` 压缩。
+
+质量边界：源码未见明确许可证。128 步 march 对移动端不轻，且没有体积阴影、散射、状态保存或碰撞；学习书中应把它作为“短代码如何读懂体积密度”的练习，和真实 fluid/volume pipeline 分开。

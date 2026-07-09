@@ -106,3 +106,11 @@ Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复�
 - Generated card: `curation/generated/shaders/tl33Rn-Overcast_Cloud.md`
 - Local folder: `assets/love-top-1000/000144-tl33Rn-Overcast_Cloud`
 - Thumbnail: `assets/love-top-1000/000144-tl33Rn-Overcast_Cloud/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是云海、大气、云相函数、降采样缓存和舷窗前景合成的高级镜头工程案例，源码没有明确统一许可证。它应作为 natural.clouds-fog-volume 的 capstone，不适合当普通体积云入门。
+
+教学拆解应按管线而非逐行读：Buffer A 生成并缓存云高度/噪声贴图，Buffer B 降采样预计算 sky/cloud，Image pass 上采样并叠加机舱窗口 SDF、太阳 glare/flare、tonemap 和 gamma。云层部分由 `getCloudTraceRange` 限定球壳区间，`getCloudDist/getCloudDensityAndDistance` 将高度缓存转为密度，`CloudPhaseFunction` 在 HG/Cornette 基础上叠加 fogbow/glory 视觉特征。
+
+质量边界：云是 flat band 参数化，不是完整全球体积天气系统；成本高，源码也提示开销大。手册中应抽出 `CloudPhaseFunction`、云高度缓存和大气合成三页单独讲。

@@ -50,3 +50,13 @@ deep_status: reviewed_visual_and_code
 - 标签建议：feedback simulation、agent state、worm growth、state pixels、occupancy buffer、procedural graffiti。
 - 手册中应画出第一行状态表和画布占用图的内存布局。
 - 前端预览要注意 feedback pass 和 resize 行为，否则图案会和原始运行差异较大。
+
+## 质量审计记录
+
+审计结论：这条应归入“feedback buffer 作为 GPU 状态内存”的核心案例。它不是粒子系统，也不是普通后处理反馈；Buffer A 的首行像素就是 agent 状态表，其余像素是世界占用图和最终画布。
+
+教学拆解建议把内存布局画出来。`T(U)` 读取上一帧 Buffer A；`U.y==.5` 的前 100 个像素存 worm head，`P.xy` 是位置、`P.z` 是朝向、`P.w` 是激活/寿命；普通像素则读取旧颜色并遍历所有 head，把活跃头部画成彩色圆点，同时把轨迹留在 buffer 中。
+
+行为逻辑很短但有效。head program 从 `P.z-1.6` 开始按 `da=.1` 扫角度，查询前方占用 `T(P.xy+(r+2.)*CS(a)).w`，找到可走方向后前进一步；若前方被挡住则 `O.w=0` 失活。`T(R).x==0` 分支用于初始化/resize，写边界占用防止 worm 出界。
+
+质量边界：结果强依赖上一帧反馈、初始化时刻和 resize 行为，`rnd` 还使用 `iDate.w` 作为随机种子，因此每次运行图案都可能不同。源码没有明确许可证声明，适合作为反馈状态技术学习案例。

@@ -50,3 +50,11 @@ Image pass 只做后期：一个 13x13 权重 blur 得到 `blr`，用 alpha 深�
 - 教学书中与 Apollian with a twist 对照：2D 距离场可做平面发光，也可嵌入 3D raymarch。
 - 可补 alpha 存深度后做 DOF 的简图。
 - 前端标签建议补 2d-ifs-in-3d、fold-count-coloring、buffer-depth-dof、bloom-postprocess。
+
+## 质量审计记录
+
+审计结论：这篇应归入 2D IFS embedded in 3D / fold-count coloring / buffer DOF postprocess。它不是平面线条后处理，而是把二维折叠距离场作为三维空间切片来 raymarch。
+
+教学手册中建议突出两个技巧：`sd2d(vec2 p,float o)` 循环 `NIFS=6` 次做 x/y/diagonal 折叠，并把触发折叠的次数累积到 RGB，几何和颜色天然绑定；`map(vec3 p)` 只把 `p.xz` 送进这个 2D 距离函数，`p.y` 作为相位 offset，让图案沿空间变化。Buffer A 把 ray distance 写到 alpha，Image pass 再用 13x13 blur 和 `smoothstep` 深度窗口做 DOF/bloom。
+
+质量边界：源码未见明确许可证。前端应把它标为多 pass buffer shader，并在教学书中和“纯平面距离场发光图案”区分开。

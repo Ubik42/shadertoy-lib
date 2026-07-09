@@ -7,7 +7,7 @@ author: tdhooper
 source_url: https://www.shadertoy.com/view/llVXRd
 local_folder: assets/love-top-1000/000481-llVXRd-Geodesic_tiling
 render_sample: artifacts/render-samples/llVXRd-Geodesic_tiling.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_geodesic_sphere_tiling_quality
 ```
 
 ## 视觉判断
@@ -55,3 +55,11 @@ deep_status: reviewed_visual_and_code
 - 可补二十面体基本域、局部三角 tile、球面投影三阶段图。
 - 把 `pModIcosahedron()` 与普通 `mod()` 重复空间放在同一知识页对照。
 - 前端源码重点跳转 `initIcosahedron()`、`geodesicTriPoints()`、`hexModel()`。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“球面对称域折叠 / 测地线铺砖”。本地样张是覆盖球面的六边形/三角近似发光壳；源码核心不是经纬度 UV，而是 `initIcosahedron()`、`pModIcosahedron()`、`geodesicTriPoints()`、`faceToSphere()` 和 `hexModel()` 的组合。
+
+学习价值在三阶段结构：先用二十面体镜像折叠把方向归入基本面域，再在局部三角平面里求最近 tile 点，最后把局部点投回球面并用 SDF 建出有厚度的发光面片。这个条目适合与普通 `mod()` 重复空间对照，说明重复生成不只发生在直角网格，也可以发生在对称群基本域里。
+
+本地源码未见明确开源许可文本；知识库中按学习分析归档。复用时优先抽取“球面铺砖方法”和 `Model(dist/albedo/glow)` 返回结构，而不是整体搬运。

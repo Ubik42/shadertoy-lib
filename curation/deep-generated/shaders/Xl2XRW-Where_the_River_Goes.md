@@ -7,7 +7,7 @@ author: P_Malin
 source_url: https://www.shadertoy.com/view/Xl2XRW
 local_folder: assets/love-top-1000/000399-Xl2XRW-Where_the_River_Goes
 render_sample: artifacts/render-samples/Xl2XRW-Where_the_River_Goes.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_procedural_river_flow_water_shading_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ deep_status: reviewed_visual_and_code
 水流不是物理模拟状态，而是每点即时计算。`GetBaseFlow()` 让基础流向沿 x 方向并跟随 meander 斜率；`GetGradient()` 从简化地形高度求河床梯度；`GetFlowRate()` 把基础流、梯度、深度、障碍背流和距离衰减混在一起，输出二维 flow 和 foam 强度。这个设计很适合教学：河流速度可以不来自 buffer simulation，也可以由河道几何和地形梯度实时推导。
 
 水面本体仍是 `TraceWater()` 的 y=0 平面，但 `SampleFlowingNormal()` 用两套错半周期的流动 normal 交叉混合：`t0=fract(time)` 和 `t1=fract(time+0.5)` 对应两个随机偏移的噪声相位，用 `abs(t0-0.5)*2.0` 做权重，隐藏 normal 贴图循环跳变。`GetSceneColour()` 再比较水面和地面命中距离，水面更近时走折射 ray 查询河床颜色，加水体 extinction、inscatter、foam blend、Fresnel 反射和环境反射；否则按湿地地表着色。它的独特亮点是“平面水 + 复杂 flow normal + 河床折射”组合得很完整，适合作为从普通水面进入河流系统的桥梁。
+
+## 质量审计记录
+
+这篇应归到“程序河流系统 / 河床驱动水流 / 水面折射反射”。本地样张能看见被地形夹出的宽河道、远处丘陵、近景细密水纹和浅水河床颜色；它不是普通海面平铺 shader，也不是全物理水动力模拟。
+
+源码主线比较完整：`GetRiverMeander()`/`GetRiverMeanderDx()` 定义弯曲河道中心线，`GetRiverBedOffset()` 根据河道距离挖出河槽，`GetTerrainHeight()` 把 fbm 地形和河床偏移合成高度场，`RaymarchScene()` 负责地面命中。水流由 `GetBaseFlow()`、`GetGradient()`、`GetFlowRate()` 即时推导，`SampleFlowingNormal()` 用两套错相流动法线隐藏循环，`TraceWater()` 则仍是 y=0 平面。
+
+教学上最值得强调“河床几何决定水流表现”：水面几何不复杂，真实感主要来自地形挖槽、流向推导、泡沫强度、折射查询河床、Fresnel 反射和远雾的组合。源码中未见明确标准许可证；知识库可作为本地学习拆解，不宜默认当作可复用开源模块。

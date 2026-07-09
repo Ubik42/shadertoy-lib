@@ -70,3 +70,11 @@ Pass 结构如下：
 `traceEyePath()` 展示了两套贡献路径的区别。每次命中后先检查是否打到 light：如果启用 direct light sampling，只有 specular bounce 后打到光源才把它作为路径贡献，避免和直接采样重复；如果未启用，则任意路径打到光源都算。随后 `getBRDFRay()` 生成下一跳：漫反射用 cosine weighted hemisphere，specular 材质用 Fresnel 在反射和折射之间随机选择。若 direct light sampling 开启，非 specular bounce 会 `sampleLight()` 在球光源表面取一点，发 shadow ray，无遮挡时把 `fcol * LIGHTCOLOR * weight * dot(n,l)` 加到结果。
 
 `mainImage()` 每像素 `SAMPLES=12`，还把 DOF、animated noise 和 motion blur 都塞进采样循环：先抖动像素位置，再抖动镜头孔径，最后在 `MOTIONBLURFPS` 的时间窗口内抖动光源位置。它没有逐帧 accumulation buffer，因此截图会一直有噪声，但左右分屏仍能清楚说明直接光采样的收益。手册中可把它和 `Basic Montecarlo` 对照：前者强调“单帧多样本 + NEE 对照”，后者强调“逐帧累计 + SDF 场景 + sun/sky 显式采样”。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 4.0 的 next-event estimation / direct light sampling 对照型 path tracer，应放在 material.pbr-brdf / path tracing fundamentals 节点。它的教学重点是小光源场景中，主动采样光源如何降低只靠路径随机撞光源造成的高方差。
+
+教学拆解应围绕 `traceEyePath()`：解析平面和球体提供 Cornell-box 式简化场景，`getBRDFRay()` 处理漫反射 cosine hemisphere 和 specular/refraction Fresnel 分支；启用 direct light sampling 时，非 specular bounce 会 `sampleLight()` 采球光源并发 shadow ray，未启用时则只能等路径碰巧打到光源。左右分屏保持几何、材质和样本数一致，只切换 next-event estimation，噪声差异就很清楚。
+
+质量边界：单 pass 每帧随机采样且无 temporal accumulation，截图保留噪声是预期现象；场景材质也只覆盖基础 diffuse/specular/refraction。手册中应把它和 MIS 直接光条目、Basic Montecarlo 并列，形成采样策略学习链。

@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：解析 bokeh、几何景深、projected polygon、面/边/角积分、鼠标焦平面、非后处理 DOF。
 - 教学中应说明这是算法实验，不是通用游戏 DOF 管线。
 - 可与 screen-space DOF、circle of confusion、Rolling hills 草场模糊半径互相对照。
+
+## 质量审计记录
+
+审计结论：这篇应归入 analytic polygon bokeh / geometry-aware depth of field / projected face-edge-corner integration。它不是基于 depth buffer 的后处理模糊，而是直接计算散焦圆盘和投影几何的覆盖贡献。
+
+教学手册中建议把 `cap/cap1/ebok/handleCorner` 作为面积积分工具链讲：`project` 把立方体 8 个角点投到屏幕，主循环为每个 cube 选出三组可见面；焦平面由鼠标 y 决定，`scale = 1/(1/(q.z+14)-1/(focus+14.1))` 近似得到相对散焦半径；每个面用 `bokehsquare` 分别处理边和角的覆盖面积，再乘 `shade` 得到颜色和 alpha。这样背景 cube 会变成大面积柔和色块，而焦点附近 cube 仍保留清晰边界。
+
+质量边界：源码未见明确许可证。这个方法适合少量规则几何和算法教学；复杂网格需要大量 polygon 筛选、遮挡排序和透明混合处理，不能直接替代通用游戏/影视 DOF 管线。

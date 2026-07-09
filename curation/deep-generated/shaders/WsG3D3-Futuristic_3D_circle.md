@@ -50,3 +50,11 @@ HUD 元素的拆法很适合教学：`dottedCircle` 用角度量化放点，`das
 - 标签建议：HUD、ray-plane projection、多 pass blur、dotted circle、pseudo writing、blue glow。
 - 手册中应画出 `Buffer A line art -> B/C/D blur cascade -> Image threshold` 的 pass 管线。
 - 可与真实 3D UI 区分：本条是平面投影叠层，不是 mesh 或 SDF 立体结构。
+
+## 质量审计记录
+
+审计结论：这篇应归入 pseudo-3D HUD / ray-plane UI composition / blur cascade glow。它的“3D”来自多层平面投影和相机透视，不是 mesh、体积或 SDF 立体物体。
+
+教学手册中建议明确两条主线：Buffer A 用 `raycastPlane` 把 ray 投到多个接近高度的平面，在不同平面 UV 上组合 `dottedGrid`、`lineGrid`、`dottedCircle`、`dashedCircle`、`cutSector`、`writingsGrid` 等 primitive；Common 的 `blur` 被 Buffer B/C/D 和 Image 串成级联 glow，最后 Image 再 `smoothstep(-0.2,0.7,col)` 压阈值。这样学生能看清“线稿 pass”和“发光后处理”是分离的。
+
+质量边界：`shader.json` 标注 CC BY 3.0，并说明灵感来自 stock image；没有外部贴图。它适合作为 HUD primitive 与多 pass 发光的学习样本，但通用编辑能力弱，形态、颜色和视角都高度硬编码。

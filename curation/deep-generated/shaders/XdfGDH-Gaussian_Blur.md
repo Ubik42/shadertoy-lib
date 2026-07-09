@@ -71,3 +71,11 @@ Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构
 - Generated card: `curation/generated/shaders/XdfGDH-Gaussian_Blur.md`
 - Local folder: `assets/love-top-1000/000141-XdfGDH-Gaussian_Blur`
 - Thumbnail: `assets/love-top-1000/000141-XdfGDH-Gaussian_Blur/thumbnail.png`
+
+## 质量审计记录
+
+审计结论：这是视频输入上的单 pass Gaussian blur 教学样本，重点是让读者看懂卷积核、归一化和分屏对照。它应放在 material.postprocess-color / 图像处理基础节点，而不是 bloom、DOF 或复杂后期。
+
+教学拆解应从 `normpdf` 生成一维高斯核开始：`mSize=11` 和 `sigma=7.0` 得到 11 点权重，双层循环把 `kernel[x]*kernel[y]` 变成 11x11 二维采样，最后用 `Z*Z` 归一化。`fragCoord.x < iMouse.x` 的左右分屏能直接比较原视频和模糊结果。它非常适合引出 separable blur：同一个高斯核拆成横向/纵向两 pass 后，采样量可从 121 次降到约 22 次。
+
+质量边界：当前缩略图黑场来自视频帧和鼠标状态，不代表算法不可用；它没有亮度阈值、多级降采样、深度保护或边缘保护。手册中应把它作为“普通 Gaussian blur 的清晰版本”，再单独讲工程优化版本。

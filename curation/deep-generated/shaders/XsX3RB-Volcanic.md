@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/XsX3RB
 local_folder: assets/love-top-1000/000511-XsX3RB-Volcanic
 render_sample: artifacts/render-samples/XsX3RB-Volcanic.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_volcanic_flythrough_motionblur_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,11 @@ Volcanic 是“飞行地景场景”的完整小系统。Buffer A 同时负责�
 云烟层和地形层分开。`mapClouds` 在 3D 噪声里产生烟尘密度，并用 lava mask 控制出现区域；`raymarchClouds` 在地形命中距离前后做 front-to-back 累积，再把远处烟尘按距离混进天空色。这样地表、熔岩和烟云之间虽然不是物理耦合，却在视觉上共享同一套 lava/noise 线索。
 
 迁移时可以学习它的场景拆法：先做可飞行的高度场，再补地表材质 mask，然后加独立体积烟云，最后用重投影速度做飞行模糊。对游戏/实时 demo 来说，这套结构比追求真实火山模拟更实用；要复用时应重写材质颜色和速度编码，并根据项目许可重新实现，而不是直接搬源码。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“火山飞行地景系统”。本地样张主要呈现低空高速穿越的岩石/矿物地形和明显运动模糊；源码包含 Buffer A 主渲染与 Image 重投影模糊，说明它的重点是完整 flythrough 管线，而不只是地表材质。
+
+技术主线应拆成四层：`mapTerrain()` 与 `raymarchTerrain()` 生成高度场地形；`lava(pos.xz)`、`texcube()` 和三平面纹理混合出岩石、绿色矿物和熔岩高亮；`mapClouds()` 与 `raymarchClouds()` 叠加由熔岩 mask 影响的烟云；Buffer A 把上一帧屏幕位置压进 alpha，Image 再解码速度向量做 32 次线性采样运动模糊。
+
+授权边界明确：源码带 iq 严格版权注释，并禁止训练 AI 模型。知识库中只记录结构、分类和学习拆解；复用时应重写算法实现和美术参数。

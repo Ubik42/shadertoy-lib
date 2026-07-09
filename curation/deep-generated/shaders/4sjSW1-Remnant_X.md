@@ -7,7 +7,7 @@ author: Dave_Hoskins
 source_url: https://www.shadertoy.com/view/4sjSW1
 local_folder: assets/love-top-1000/000438-4sjSW1-Remnant_X
 render_sample: artifacts/render-samples/4sjSW1-Remnant_X.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_mandelbox_music_flight_quality
 ```
 
 ## 视觉判断
@@ -53,3 +53,11 @@ Image pass 是 Mandelbox/boxplorer 风格的分形距离估计。`Map` 对四维
 - 前端源码重点跳转 `Map()`、`Scene()`、`BinarySubdivision()`、`Colour()`、Sound pass 的 `Lead()`。
 - 可以补“分形 distance estimate 为什么要二分细化”的小节。
 - 许可为 CC BY-NC-SA，教学引用和工程复用要分开标记。
+
+## 质量审计记录
+
+这篇应归到“Mandelbox 分形飞行 / orbit trap 上色 / 视觉与 Sound pass 整合”。它不是普通科幻城市或机械模型；密集残骸感来自分形折叠和反演，而不是可编辑的建筑模块。本地样张中两侧高密度机械块、中心峡谷和强光远景都来自这套分形距离估计。
+
+源码证据很明确。`Map()` 把位置扩展为 `vec4(pos,1)`，多次执行 box fold、sphere inversion、scale + translate，并用 `p.w` 得到距离估计；`Scene()` 最多 100 步 march，命中后用 `BinarySubdivision()` 六次二分细化，这是分形距离估计不稳定时的关键补偿；`Colour()` 通过 orbit trap `trap=min(trap,r2)` 和最终 `log(dot(p,p))` 给分形结构上色。`Scene()` 同时累积 near-surface glow，`renderColour()` 负责双光源、阴影和高光。
+
+Sound pass 不是外部音频，而是完整程序合成：`Bass()`、`Kick()`、`Snare()`、`Cymbals()`、`Lead()`，其中 `Lead()` 使用 `Tract()` 做类似 formant 的音色。源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported；学习时可重点拆分“分形距离估计、二分细化、orbit trap、glow、配乐同步”，复用时遵守非商用和相同方式共享限制。

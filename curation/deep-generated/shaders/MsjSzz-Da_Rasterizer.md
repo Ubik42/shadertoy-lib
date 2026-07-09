@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：软件光栅化、线段距离场、透视投影、instance 阵列、点线 primitive、渲染管线入门。
 - 手册中应把它与 `Rasterizer - Object` 连续讲解：本条负责点线可视化，后者负责三角形填充和插值。
 - 可补一张管线图，按 input assembly、vertex transform、perspective divide、screen-space distance rasterization 展开。
+
+## 质量审计记录
+
+审计结论：这篇应归入 minimal software rasterizer / screen-space line distance / pipeline teaching precursor。它不是完整三角形 rasterizer，而是把 input assembly、顶点变换、透视投影和点线覆盖拆给读者看的入门样本。
+
+教学手册中建议沿代码注释顺序讲：`getRotMatrix`、`getPosMatrix` 构造模型/相机变换；每个 cube instance 重建 8 个顶点，执行 `vec4(vert,1)*mat` 后用 `1/z` 做 perspective divide；12 条边通过 `line(uv,p0,p1,width)` 转成屏幕空间距离亮度；后半段再把 8 个角点作为圆 primitive，用 `circle` 画出随深度变化的点。`fragment` 用顶点深度和 sin 相位调色，形成透明线框叠加。
+
+质量边界：源码未见明确许可证。这里没有 z-buffer、裁剪、背面剔除、三角形填充或透视正确插值；学习书中应把它放在 `Rasterizer - Object` 之前，作为点线 primitive 和软件管线术语的可视化预备课。

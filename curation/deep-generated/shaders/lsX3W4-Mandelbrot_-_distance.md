@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：Mandelbrot、distance estimation、复导数、Hubbard-Douady potential、分形距离场、版权受限学习材料。
 - 手册中应给出复数形式和 vec2 GLSL 形式的对应关系。
 - 可与 iteration count 彩色 Mandelbrot 对比，说明连续距离为何更适合几何化处理。
+
+## 质量审计记录
+
+审计结论：这篇应归入 restricted-source 2D fractal distance estimation / Mandelbrot derivative propagation / continuous distance-field teaching reference。它是分形 DE 的基础数学入口，不是普通 escape-time 着色。
+
+教学手册中建议把复数公式和 GLSL 同步讲：`z = z*z + c` 的同时维护 `dz = 2*z*dz + 1`，逃逸后用 `0.5*sqrt(dot(z,z)/dot(dz,dz))*log(dot(z,z))` 估计到集合边界的距离。`mainImage` 的 `zoo = pow(0.5, 13*tz)` 是动态缩放，`4*d/zoo` 把距离按当前尺度归一化，因此灰阶代表连续几何距离，而不是迭代次数。
+
+质量边界：源码头部是 IQ 的严格限制授权，禁止托管、分发、项目使用、NFT 和神经网络训练。知识库中只做公式讲解、链接和未修改截图定位；不要把代码放入可复用片段或训练材料。

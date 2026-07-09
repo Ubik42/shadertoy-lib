@@ -7,7 +7,7 @@ author: "104"
 source_url: https://www.shadertoy.com/view/ltj3Wc
 local_folder: assets/love-top-1000/000340-ltj3Wc-Brush_Experiment_3
 render_sample: artifacts/render-samples/ltj3Wc-Brush_Experiment_3.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_path_local_ink_brush_paper_quality
 ```
 
 ## 视觉判断
@@ -52,3 +52,13 @@ Brush Experiment 3 是“2D 路径与材质笔触分离”的高价值样本。�
 - 可拆成“路径展开 -> 笔刷材质 -> 纸面噪声 -> 印章/暗角”四层教学图。
 - 适合和 watercolor、ballpoint sketch、notebook drawings 对照，整理非真实渲染/手绘化专题。
 - 前端标签建议增加 brush-stroke、ink-paper、path-local coordinates。
+
+## 质量审计记录
+
+这篇应归入“路径局部坐标与程序笔刷”，而不是交互绘画或水墨模拟。它没有笔迹历史 buffer，也没有真实笔压/速度输入；它的价值是把线段、圆弧等几何路径先展开成局部笔触坐标，再把刷毛、墨色、纸张渗透和污点统一封装成笔刷材质。
+
+`colorBrushStrokeLine()` 把任意线段旋转到笔画空间，`colorBrushStrokeDonut()` 把圆弧展开成角度-半径坐标，二者最终都调用 `colorBrushStroke()`。后者结合多尺度噪声、沿路径方向的衰减、SDF 距离转 alpha 的 `dtoa()`、纸面 `magicBox` 污点和颜色混合，生成红黑水墨笔痕。这个结构很适合拆成“路径展开 / 笔刷 alpha / 纸面材质 / 装饰印章”四层。
+
+学习时要避免把它误读成完整画布系统。真正做可编辑绘画工具时，需要在 shader 外部管理路径采样、输入事件、笔压、历史帧累积和撤销；本篇只提供单帧内的 brush material 和路径局部化方法。
+
+源码未发现标准开源许可声明，教材可讲方法与结构，代码复用需要保持谨慎。

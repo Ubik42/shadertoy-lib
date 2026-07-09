@@ -7,7 +7,7 @@ author: Kali
 source_url: https://www.shadertoy.com/view/XsBXWt
 local_folder: assets/love-top-1000/001067-XsBXWt-Fractal_Land
 render_sample: artifacts/render-samples/XsBXWt-Fractal_Land.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_fractal_cartoon_sound_sprite_quality
 ```
 
 ## 视觉判断
@@ -48,3 +48,13 @@ Image + Sound pass，输入包括 music 和 texture。源码注释称它原本�
 边缘检测是这篇的核心教学点。`normal` 在六个偏移点采样距离场，同时计算中心距离与相邻距离平均值的差，得到 `edge`；这个值既能单独显示线框，也能压暗正常颜色。于是复杂分形不再像金属洞穴，而更像彩色漫画隧道。对学习者来说，这是“几何同一套，风格完全可变”的好例子：同一个 DE 结构通过 normal-color、edge、gamma、saturation 就能从写实转向卡通。
 
 它还展示了 2D/3D 混合媒体的做法。音乐纹理只驱动太阳大小，Nyan Cat sprite 和彩虹尾迹在背景距离较远时叠加到 raymarch 结果上，最后用黑色圆角边框统一成老电视/演示片段的观感。手册里应强调：它的价值不在资源图本身，而在“分形空间 + 边缘线 + sprite 叠加 + 音频参数”的风格化组合。
+
+## 质量审计记录
+
+本条不应按“地形”或“机械/电视装置”归类。它的主体是 Amazing Surface 分形距离场的卡通化飞行场景，Nyan Cat、彩虹和圆角边框只是风格叠层。视觉树应优先给“分形/发光抽象/混合媒体”，学习路线应落在“空间折叠与分形距离估计 + 风格化表现”。
+
+它在教学书中的价值是说明同一类 DE 几何可以脱离暗黑金属风。作者没有使用真实光照和 AO，而是用 `1. - abs(normal)` 直接把法线方向映射成颜色，再用距离场二阶差异做黑色 edge。这个思路对 NPR、漫画线稿、低成本 toon shader 都有启发。
+
+音频和 sprite 要分开讲：music 只通过纹理采样影响太阳大小，Sound pass 提供声音，Nyan Cat 纹理和 rainbow 函数是在远处背景层叠加。它们增强记忆点，但不是分形几何的必要部分。复刻练习应先关掉 `NYAN/BORDER/WAVES`，只看 `formula/de/normal/edge` 的主线。
+
+资源边界：Nyan Cat 是外部文化符号，教学中可讲叠加方式，不应把它当作可复用原创素材。

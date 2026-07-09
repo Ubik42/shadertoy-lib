@@ -52,3 +52,11 @@ branchless 部分的核心是 `lessThanEqual(sideDist.xyz, min(sideDist.yzx, sid
 - 标签建议：voxel raycasting、DDA、branchless mask、离散网格、axis face shading、SDF 对照。
 - 手册中应画出 `sideDist.x/y/z` 哪个最小就跨哪个网格面的示意。
 - 可补充一个传统 if DDA 伪代码，再映射到 mask 写法，降低理解门槛。
+
+## 质量审计记录
+
+审计结论：这篇应归入 branchless voxel DDA traversal / discrete-grid raycasting / SDF raymarch contrast。它画面朴素，但非常适合解释“离散体素 traversal”和“连续 SDF sphere tracing”的不同。
+
+教学手册中建议按 DDA 状态变量讲：`mapPos` 是当前体素格，`deltaDist` 是穿过一个体素在各轴上的射线长度，`rayStep` 是每轴正负方向，`sideDist` 是到下一条网格边界的距离。传统 DDA 用 if 选最小 `sideDist`；这里用 `mask = lessThanEqual(sideDist.xyz, min(sideDist.yzx, sideDist.zxy))` 选轴，再通过 `sideDist += vec3(mask)*deltaDist` 和 `mapPos += ivec3(mask)*rayStep` 完成无分支推进。
+
+质量边界：源码注释把选中的轴称为 largest component，但实际表达式选择的是最小 side distance。循环里 `if (getVoxel(mapPos)) continue` 的写法等价于命中后冻结 traversal 状态，教学书中最好同时给出传统 `break` 版本，避免读者误解命中控制流。源码未见明确许可证，适合概念学习。

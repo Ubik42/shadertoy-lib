@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code_restricted
 - 标签建议：rounded voxel、cell SDF、voxel DDA、local GI、Monte Carlo samples、restricted license。
 - 手册中建议与 Minecraft 对比：Minecraft 命中 cube 面，本条进入 cell 后继续求圆角几何。
 - 前端可醒目标注“restricted”，避免被纳入训练或复用素材。
+
+## 质量审计记录
+
+审计结论：这是受限授权的 soft voxel renderer，仅作为阅读分析材料。技术重点是“整数体素 DDA 做宏观遍历，cell 内 SDF 做圆角细查”，并叠加局部发光 voxel 采样。
+
+教学拆解应按两级命中讲：`map(c)` 判断整数 cell 是否占用；`castRay` 进入占用 cube 后转入局部坐标，用 `map2` 的 rounded box SDF 做几步 sphere tracing，从而得到圆角法线和高光。阴影也近处细查、远处粗查；`render` 再用 `LIG_SAMPLES` 采样周围发光 voxel 做局部 GI。
+
+质量边界：源码有严格限制声明，不能纳入训练/复用；依赖多个纹理通道和较高采样成本。手册中应只讲架构思想，并与 Minecraft 和 when voxels wed pixels 做三方对比。

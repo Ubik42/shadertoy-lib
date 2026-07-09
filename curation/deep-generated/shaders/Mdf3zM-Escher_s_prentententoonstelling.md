@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_4
 - 标签建议：Droste effect、complex plane deformation、Escher、SDF gallery、fast hit test、limited recursion。
 - 手册中建议画出 `uv -> escherDeformation -> drosteTransformation -> hit picture -> uv*=256`。
 - 可和 Alexander horned sphere 区分：本条递归在 uv/画面域，horned sphere 递归在几何层级。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 4.0 授权的 Escher/Droste 递归画中画案例。它的重点不是 SDF 建筑本身，而是复平面变形、尺度折返和 fast hit test 共同制造递归错觉。
+
+教学拆解应围绕 uv 域管线：`escherDeformation` 把平面坐标转入 log-polar 风格的旋转缩放空间，`drosteTransformation` 把尺度折回固定范围，`hitDrostePicture` 用轻量 SDF hit test 判断是否进入画中画区域，命中后 `uv *= 256` 进入更深层。3D SDF 画廊只是承载这个映射的内容。
+
+质量边界：递归层数手写限制，画廊模型为服务效果的近似；源码维护性不高。手册中应把它与 Alexander horned sphere 区分为“画面域递归”而非“几何层级递归”。

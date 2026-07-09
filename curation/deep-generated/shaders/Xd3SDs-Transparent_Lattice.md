@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/Xd3SDs-Transparent_Lattice.md`
 - Local folder: `assets/love-top-1000/000137-Xd3SDs-Transparent_Lattice`
 - Thumbnail: `assets/love-top-1000/000137-Xd3SDs-Transparent_Lattice/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是透明晶格的距离场阈值多层累积案例，源码没有明确统一许可证。它应放在 material.transparency-sss / transparent surface accumulation 节点，而不是真实折射玻璃或体积散射。
+
+教学拆解应分清几何和累积：`map` 用重复空间和两套距离组合生成方管 lattice；march 时并不只取最近命中，而是在 `abs(d)` 接近 `thD` 的多个位置计算法线、点光、Fresnel、镜面和衰减，把透明表面贡献逐层加到颜色中；步长 `max(abs(d)*.75, thD*.25)` 刻意避免收敛到单层表面。`layers`、`thD` 和步长共同决定透明厚度、banding 与性能。
+
+质量边界：没有真实折射、排序、多重反射或物理 alpha；作者也说明 lighting 多为 fake。手册中应把它作为“透明结构的视觉近似策略”，并与玻璃折射 shader、体积 fog 和 alpha blending 章节对照。

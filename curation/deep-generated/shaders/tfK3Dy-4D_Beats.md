@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：音乐可视化、BPM 同步、4D 旋转、反演折叠、晶格 glow、CC0。
 - 前端条目应明确显示 `music` 输入，否则用户会误以为静态截图就是完整效果。
 - 手册中可用两层图解释：beat 时间函数，以及 4D 点折回单位晶格的过程。
+
+## 质量审计记录
+
+审计结论：这篇应归入 CC0 music-timestamp visualizer / 4D inversion lattice / beat-synced glow accumulation。它是真正使用 `music` 输入的音频时间案例，不是只有音乐元数据的普通动画。
+
+教学手册中建议先讲节拍：BPM 114 对应每秒 1.9 拍，源码直接用 `T = iChannelTime[0] * 1.9`，再把 `floor(T)+sqrt(fract(T))` 作为节拍缓动时间。空间部分把 3D 相机 ray 扩展到 `vec4`，在 xw/yw/zw 平面旋转，用 `p *= 9. / dot(p,p)` 做反演放大，再用 `abs(p-round(p))` 折回单位晶格。距离项混合 2D cross、4D 小球和 box edge，颜色按 `k` 和 beat fade 做 glow 累积。
+
+质量边界：源码注释标注 CC0，但也明确“music may require clicking play/stop to initialize”。前端能力判断应显示 `image:music`，并在静态截图旁提示：没有音频播放时间时无法评估真正的 beat progression。

@@ -108,3 +108,11 @@ line(col, -dir*back, dir*front, uv, width, color);
 ### 学习建议
 
 复用时可以改成倒计时、日夜周期或真实日期状态，但要保留 `iDate` 与 `iTime` 的分工。若要做严格钟表，时针应加入分钟和秒的小数贡献。
+
+## 质量审计记录
+
+审计结论：这是 Shadertoy `iDate` 真实时间输入的基础教程，应放在 systems.shader-app-game-ui / input uniforms time 节点。它的价值不是钟表 UI 本身，而是明确区分 `iTime` 的运行时长和 `iDate.w` 的现实一天秒数。
+
+教学拆解应先从时间语义开始：`iDate.w` 拆出毫秒、秒、分、时，秒针用小数部分做轻微平滑；极坐标 `atan/length` 负责表盘，60 份分钟刻度和 12 份整点刻度都来自角度 `fract` 重复；`sdLine/line` 用 `fwidth` 抗锯齿绘制三根指针与阴影；最后用微小 hash 噪声减少纯色 banding。它适合做倒计时、真实日期状态、日夜周期等输入示例的起点。
+
+质量边界：作者源码声明为教育用途限制；严格钟表还应把分钟贡献加到时针角度。手册中应把它和 Mouse/Keyboard/Sound 输入教程并列，而不是归到普通 2D 图形。

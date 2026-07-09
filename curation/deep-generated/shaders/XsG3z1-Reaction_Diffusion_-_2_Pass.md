@@ -50,3 +50,11 @@ Buffer A 的状态只有两个关键通道：`x` 保存当前 reaction-diffusion
 Image pass 的工作是把模拟场变成可读材质：读取 buffer 值后做反相、偏移采样和颜色映射，强化边缘高光、颗粒和紫橙渐变。因此最终图像像显微组织或化学膜，并不是 Buffer A 中直接存了颜色。这个分层对学习很重要：模拟通道尽量保持简单，视觉风格放到显示阶段。
 
 手册中应把它作为 `Raymarched reaction-diffusion` 的前置。先在本篇理解 `x/y` 双通道自反馈如何长出二维图案，再看后者如何把 `y` 通道映射到球面、作为 SDF 半径扰动和色相输入。这样学习者能看到同一个反馈纹理从 2D 材质到 3D 形体的迁移。
+
+## 质量审计记录
+
+审计结论：这篇应归入 two-pass feedback scalar-field simulation / reaction-diffusion visual approximation / buffer-channel state packing。它是反应扩散纹理的最小 Shadertoy 闭环，不是严格 Gray-Scott 方程复现。
+
+教学手册中建议按状态通道讲：Buffer A 的 `x` 是当前反应值，`y` 是 `x` 的 3x3 加权 blur；前 10 帧用 hash 噪声初始化，之后每帧先 `blur(uv)` 得到扩散场，再用上一帧 `y` 的差分 `lap` 推动采样坐标，最后把原值、模糊值差异 `dot(..., vec2(1,-1))`、微弱噪声和衰减合成 `newReactDiff`。Image pass 只负责把 `y` 通道反相、做偏移高光和紫橙调色。
+
+质量边界：源码未见明确许可证，且作者明确说它基于 Flexi 的反应扩散示例。图案依赖帧数积累，约 10 秒才进入稳定阶段，截图不能代表所有演化状态。知识库应把它作为反馈系统和标量场材质教学，不把它标为物理化学模拟。

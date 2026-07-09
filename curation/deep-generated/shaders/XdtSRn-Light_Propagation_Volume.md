@@ -71,3 +71,11 @@ Pass 结构：
 - 资源判断：没有模型、贴图或音频资源；场景和体素光照全程序生成。关键运行要求是 `32^3` 体素到 2D buffer 的尺寸/坐标一致，以及 Buffer C 历史反馈保留。
 - 当前预览问题：黑屏最可能来自 LPV buffer 未初始化/未传播、channel 分段错位或自动 renderer 没有等待传播帧。
 - 教学定位：放入“体素 GI / Light Propagation Volume / SH 低频光照 / 多帧传播缓存”章节；后续导出 geometry volume、albedo volume、LPV RGB SH 三段和 Image。
+
+## 质量审计记录
+
+审计结论：这篇应归入 multi-pass voxel GI / Light Propagation Volume / spherical-harmonics radiance propagation。它是低频 diffuse GI 缓存系统，不是 path tracing、screen-space GI 或普通 SDF 直射光 demo。
+
+教学手册中建议按数据链路讲：Common 先定义 `lpvsizei=32^3`、SDF 场景和 `packfragcoord3/unpackfragcoord2`；Buffer A 写 geometry volume，把靠近表面的体素法线投影成 SH 遮蔽；Buffer B 写 albedo volume；Buffer C 把 RGB 三个 radiance channel 分三段存入同一张 2D buffer，并通过 `sample_neighbors/accum_face` 从六方向邻居取 SH 光通量，叠加 occlusion 与 bounce；Image pass raymarch 原 SDF 后用 `sample_lpv_trilin` 采样 LPV 给材质着色。
+
+质量边界：源码未见明确许可证，并引用 CryEngine 3 LPV 论文与注释资料。当前本地黑屏应标为运行链路限制，不应把视觉样本当作算法失败；它需要多帧 Buffer C 历史、正确 3D-to-2D 打包尺寸和 channel 分段一致。学习重点是体素缓存与低阶 SH 传播，LPV 天然会有低频、光漏和分辨率边界。

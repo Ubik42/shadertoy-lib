@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：kaliset、分形体积、球壳采样、密度累积、星尘云雾、短代码高复杂度。
 - 可与普通 fbm 云比较：fbm 更平滑可控，kaliset 更细碎但参数更敏感。
 - 教学中建议单独解释 `abs(p)/dot(p,p)` 的反演折叠，否则读者很难理解密度来源。
+
+## 质量审计记录
+
+审计结论：这篇应归入 kaliset volumetric fractal / raytraced sphere-slice accumulation / texture-tinted nebula density。它不是物理体积云，而是把分形迭代密度沿多层球壳累积成星尘云雾。
+
+教学手册中建议先讲 `kset`：每次迭代执行 `p = abs(p)/dot(p,p) - 1`，这是反演折叠，会把空间拉出细碎的 kaliset 分形结构；循环记录最小长度 `m` 和出现阶段 `mi`，再用 `pow(max(0,1-m), 2.5 + .3*sin(...))` 转成发光密度，`iChannel0` 只按 `mi` 采样给颜色增加纹理变化。主函数从半径 0.6 到 1.5 的球壳上做 ray-sphere 交点，旋转点坐标后累积 `v = .9*v + .5*kset(p+p)`，形成柔软半透明层。
+
+质量边界：源码未见明确许可证，并依赖 texture 输入做调色/细节。它结构可控性弱、参数敏感；学习书中应把它放在 fbm 云之后，作为“分形密度比噪声更细碎但更难控制”的对照案例。

@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/Xds3zN
 local_folder: assets/love-top-1000/001671-Xds3zN-Raymarching_-_Primitives
 render_sample: artifacts/render-samples/Xds3zN-Raymarching_-_Primitives.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_quality_sdf_reference
 ```
 
 ## 视觉判断
@@ -61,3 +61,13 @@ deep_status: reviewed_visual_and_code
 渲染骨架比旧摘要里列出的函数更多。`raycast()` 先和地面求交，再用一个大包围盒限制 primitive marching 范围；`calcNormal()` 用四方向 tetrahedral 采样估算法线，并用循环写法避免编译器把 `map()` 展开成过大的代码；`calcSoftshadow()` 和 `calcAO()` 是 SDF 场景常见的近似阴影/遮蔽；地面棋盘通过 `checkersGradBox()` 使用 ray differentials 过滤，避免远处闪烁。
 
 手册中应把它作为后续条目的索引入口：看到 `Snail` 的壳、`ED-209` 的机甲、`Raymarched Hexagonal Truchet` 的管道，都可以回到这里找 primitive 基础。它不是完整艺术作品，但它把“距离函数如何变成可见形体”的最小闭环讲得非常清楚。
+
+## 质量审计记录
+
+本条应作为 SDF/raymarching 学习路线的基础索引，不需要强行归入某个视觉题材。它的价值是把常见 3D 距离函数、`map(pos)` 的“距离 + 材质 id”协议、sphere tracing、法线估计、软阴影、AO 和地面过滤放进同一个最小可读场景。
+
+教学书中应给它高优先级：后续所有 SDF 角色、建筑、机械、透明物、洞穴、管道和抽象几何，都可以回链到这里解释 primitive 词汇。读者先学会 `sdSphere/sdBox/sdCapsule/sdTorus/sdCone` 等函数，再看 `opU` 如何选择最近对象，就能理解大型 SDF 场景的骨架。
+
+它的局限同样要明说：这是几何词典，不是构图范例；它展示的是并列基元和标准着色框架，不深入讲平滑布尔、空间折叠、材质层次或场景叙事。学习任务应是“抽出一个 primitive，改参数、改位置、加材质”，而不是直接复制整幅陈列柜。
+
+授权是 MIT，可作为可复用函数库入口，但工程引用时仍应保留原许可声明和作者信息。

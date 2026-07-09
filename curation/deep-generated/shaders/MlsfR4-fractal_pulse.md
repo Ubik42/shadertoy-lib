@@ -104,3 +104,11 @@ fractal pulse 是一个灰度 KIFS/Julia 风格分形 raymarch。它用 28 次 a
 `length6` 是手册里必须单独解释的旋钮。普通欧氏长度会让结构更圆，六次范数会让等距面向 superquadric 靠拢，局部更硬、更瓣状。很多分形 shader 的形态差异不是来自“更复杂的公式”，而是来自范数、offset、旋转平面这些小参数的组合。
 
 它的渲染层极简，几乎只靠 AO 读结构，这反而是教学优势。复杂分形很容易被彩色灯光和反射盖住；本例用灰度 AO 把孔洞、凹陷和层级暴露出来，适合让读者先学习形体生成，再学习材质。`pulse` 也不是整体缩放，而是迭代旋转相位和轻微 FOV 同步呼吸，这一点能帮助读者理解“动画可以进入迭代内部”。
+
+## 质量审计记录
+
+审计结论：这是有机 KIFS/Julia 风格分形与灰度 AO 渲染案例，应放在 geometry.space-repetition-folding / kifs fractal morphology 节点。它的价值在形体生成而非材质炫技：28 次 abs fold、scale/offset、双平面旋转和六次范数制造珊瑚/骨质团块。
+
+教学拆解应按迭代参数讲：`abs(p)` 建立镜像折叠，`p=p*scale+juliaOffset` 形成 Julia/KIFS 缩放偏移，`pR(p.xz/yz, phase)` 把动画注入迭代内部，`length6()` 改变范数让形体更硬、更瓣状；距离估计用 `l*pow(scale,-iterations)-.25` 把放大的空间缩回。渲染几乎只用法线和 5 步 AO，`pow(AO,3.2)` 把孔洞凹陷压出来，轻微 FOV pulse 增强呼吸感。
+
+质量边界：距离估计近似且材质极简，metadata 中的 buffer 输入对当前源码无实际作用。手册中应把它作为“先学分形形体，再学材质”的灰度参考。

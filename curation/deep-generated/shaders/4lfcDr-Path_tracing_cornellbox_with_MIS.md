@@ -80,3 +80,11 @@ Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求
 - Generated card: `curation/generated/shaders/4lfcDr-Path_tracing_cornellbox_with_MIS.md`
 - Local folder: `assets/love-top-1000/000149-4lfcDr-Path_tracing_cornellbox_with_MIS`
 - Thumbnail: `assets/love-top-1000/000149-4lfcDr-Path_tracing_cornellbox_with_MIS/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 Cornell Box 中 next event estimation 与 BRDF sampling 的 MIS 教学样本，源码没有明确统一许可证。它应放在 path tracing 采样策略章节，而不是泛泛归为 Cornell Box 场景。
+
+教学拆解应围绕 `pt_mis()`：每个 bounce 先直接采面积光，计算 light pdf、brdf pdf、可见性和 MIS 权重；再做余弦半球 BRDF sampling，如果下一次命中光源，用另一侧 MIS 权重合成。手写 plane/box/light 求交、TEA 随机数和 Frisvad ONB 都服务于这个采样核心。
+
+质量边界：无 feedback 累积，32 samples 单帧噪声明显；材质简化为漫反射，没有 BVH、Russian roulette 或复杂 BSDF。手册中应把它与 smallpt/Disney BSDF 类样本建立路径追踪学习链。

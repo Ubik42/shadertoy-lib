@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：2D UI、frosted glass 近似、圆形 SDF mask、smoothstep 合成、无真实折射。
 - 教学中应明确它是合成技巧，不是 cubemap/refraction/blur pipeline。
 - 可与真实屏幕空间模糊、液态玻璃、薄膜干涉案例区分。
+
+## 质量审计记录
+
+审计结论：这篇应归入 2D mask compositing / frosted-glass UI approximation / smoothstep circle layering。它不是物理磨砂玻璃，而是用圆形遮罩、软边和混色模拟 UI 玻璃片的观感。
+
+教学手册中建议把 `Cir` 作为核心：它基于 `length(uv)-r` 返回圆形 smoothstep mask，普通模式用 `5./R.y` 做硬边，blur 模式用 `0.13` 做宽软边。主函数先用 `cir2B` 把蓝色底图和灰白玻璃色混合，再用 `cir1` 覆盖背景，最后用 `clamp(cir1-cir2,0,1)` 修复两个圆之间的遮挡层级。这个顺序比公式本身更值得讲。
+
+质量边界：源码未见明确许可证。它没有采样真实背景、没有屏幕空间 blur、没有折射；学习书中应放在 UI 合成/遮罩章节，并和液态玻璃、cubemap 折射、薄膜干涉分开。

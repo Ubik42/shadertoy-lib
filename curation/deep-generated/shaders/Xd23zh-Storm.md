@@ -52,3 +52,11 @@ Storm 是“程序云体密度积分 + 闪电气氛”的高质量体渲染样�
 - 教学书中和 Clouds、Protean clouds、Apollonian/nebula 体积条目对比。
 - 可补“density map -> alpha accumulation -> fog/background mix”的体渲染流程图。
 - 前端标签建议补 volumetric-storm、front-to-back-alpha、restricted-iq-reference。
+
+## 质量审计记录
+
+审计结论：这篇是受限许可的体积风暴云核心案例。截图的厚重云墙和局部透光来自三维密度场的 front-to-back alpha 累积，不是 2D 云贴图，也不是流体模拟。
+
+教学重点应放在体渲染链路：`map` 用 2D 高度噪声先塑造云层边界，再用 z 轴压缩的 3D noise/fbm 生成横向卷动密度；`raymarch` 对每一步返回的颜色和密度做透明度累积，并用 `col.w - map(pos + lig*0.15).w` 近似体积受光；`t += 0.03 + t*0.012` 则展示了距离递增步长如何用远处低精度换性能。
+
+质量边界：IQ 源码明确禁止托管、分发、项目使用和 AI 训练，知识库只能记录机制解释与原链接引用。教学书中应把它和 `Tissue` 对照：Storm 是密度积分体积，Tissue 是纹理阈值切片伪体积。

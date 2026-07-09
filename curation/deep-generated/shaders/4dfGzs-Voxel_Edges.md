@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/4dfGzs
 local_folder: assets/love-top-1000/000772-4dfGzs-Voxel_Edges
 render_sample: artifacts/render-samples/4dfGzs-Voxel_Edges.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_voxel_dda_edge_topology_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,11 @@ deep_status: reviewed_visual_and_code
 边线判断是本篇的亮点。命中后根据当前面的两个切向方向，查询当前体素四条边、四个角和邻接体素的占用关系：`va/vb/vc/vd` 分别描述边、角、面外侧的邻居状态。`isEdge()` 用命中点在当前面内的 `uv` 判断是否靠近边/角，并结合邻居是否存在决定该边是否应显示。后面的 `lineglow` 再对这些真实暴露边叠加橙色发光。
 
 手册中可把它和 `Hexagonal Grid Traversal - 3D` 对照：二者都不是通用 SDF，而是规则格子的解析遍历；区别在于本篇处理立方体体素和边线拓扑，`Hexagonal Grid Traversal` 处理六棱柱 cell 的逐格穿越。复用到 Minecraft 风格地形、编辑器选择框、体素扫描可视化时，这种“命中后查询邻居”的方法比后期描边更可靠。
+
+## 质量审计记录
+
+这篇的主分类应是“几何/体素网格”，不是后处理描边。预览里的橙色轮廓看起来像 edge detect，但源码确认线条来自三维体素邻接关系：射线先通过 DDA 找到命中的 voxel cell，再在命中面上查询四边、四角和邻居占用，决定哪些边真正暴露。
+
+教学重点应围绕 `raycast`、`isEdge` 和 `lineglow` 三层展开。`raycast` 用 `floor(ro)` 起步，按到下一个 x/y/z 网格面的距离逐 cell 前进；`isEdge` 使用面内 `uv` 与邻接体素 `va/vb/vc/vd` 判断边角是否应该显示；`lineglow` 再把这些拓扑边转成橙色发光。这比屏幕空间深度/法线描边更稳定，也更适合体素编辑器、方块世界和扫描可视化。
+
+授权是 iq 严格用途声明，禁止复用分发和训练 AI 模型。手册中应提炼“DDA 命中后查询邻居”的算法思路，不直接抽取代码。分类上它可以和 `Hash without Sine`、`Hexagonal Grid Traversal` 一起构成“离散格子世界”的学习分支。

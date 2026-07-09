@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/4scBW8-Blurry_Spheres.md`
 - Local folder: `assets/love-top-1000/000140-4scBW8-Blurry_Spheres`
 - Thumbnail: `assets/love-top-1000/000140-4scBW8-Blurry_Spheres/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是单 pass cone tracing 景深示例，源码没有明确统一许可证。它应放在 material.postprocess-color / DOF 方法对比节点，用来和 depth-buffer 后处理景深形成对照。
+
+教学拆解应强调景深发生在 marching 过程中：规则球阵由 hex grid 生成，每步根据像素角尺寸和离焦量计算 cone 半径 `r`，`de` 在邻近 7 个球中找距离并用 `smoothstep(r, -r, dist)` 转成半透明覆盖；焦距由鼠标 y 控制，蓝色移动光源只是帮助观察球体体积和高光。这个案例能清楚说明“射线变成 cone 后，离焦物体会以更宽覆盖累积”。
+
+质量边界：它不是真实镜头 bokeh，也不处理复杂遮挡和透明排序；shading 与命中覆盖耦合较强。手册中应把它和 `Unstable Universe` 的多 pass depth DOF 并排讲：一个结构紧凑，一个工程通用。

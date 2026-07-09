@@ -7,7 +7,7 @@ author: kishimisu
 source_url: https://www.shadertoy.com/view/mtyGWy
 local_folder: assets/love-top-1000/001070-mtyGWy-Shader_Art_Coding_Introduction
 render_sample: artifacts/render-samples/mtyGWy-Shader_Art_Coding_Introduction.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_shader_art_intro_quality
 ```
 
 ## 视觉判断
@@ -62,3 +62,13 @@ deep_status: reviewed_visual_and_code
 - 适合放在“坐标、重复与发光线条”的第一组案例，而不是归为复杂分形。
 - 对 AI 检索很有价值的关键词是：normalized coordinates、domain repetition、fract tiling、cosine palette、distance line、glow by inverse distance、layered shader art。
 - 后续教学页可以把这篇拆成 7 个可运行小步骤：坐标灰度图、单圆距离、重复网格、指数中心衰减、palette、sin 波纹、glow 叠加。
+
+## 质量审计记录
+
+本条应作为“第一支 shader art”的入门教程，而不是后处理或复杂分形。它的每一步都能转成可运行小练习：坐标归一化、保存全局坐标、`fract` 重复空间、局部距离、中心衰减、余弦 palette、正弦波纹和倒数 glow。
+
+教学书中建议把它放在基础阶段最前面，紧接 `fragCoord/iResolution` 和 `smoothstep` 练习之后。它比很多漂亮短代码更适合初学者，因为变量名清楚，公式少，画面反馈明显。读者改 `1.5`、循环层数、`exp(-length(uv0))`、`sin(d*8.)`、`pow(0.01/d, 1.2)` 时能马上看出几何和亮度变化。
+
+视觉树应归到“教程_技法图鉴”或“发光抽象”，但主学习属性必须是“坐标系统、时间驱动与调色”。不要把它当作风格化后处理，因为它不是处理输入图像，而是从零生成图案。
+
+这条可以拆进教学手册的逐步章节，作为前端演示中最适合做“逐行开关”的样本。

@@ -7,7 +7,7 @@ author: Zavie
 source_url: https://www.shadertoy.com/view/ldfyzl
 local_folder: assets/love-top-1000/000290-ldfyzl-Rainier_mood
 render_sample: artifacts/render-samples/ldfyzl-Rainier_mood.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_rain_ripple_hash_grid_normal_refraction_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,13 @@ deep_status: reviewed_visual_and_code
 法线估计是教学重点。代码没有用 `dFdx/dFdy`，而是在一维波形上手动做中心差分：分别计算 `d-h` 和 `d+h` 处的 `sin(31*d)` 波形值，再用 `(p2-p1)/(2h)` 得到坡度。坡度沿 `normalize(v)` 方向累加到 `circles`，最后构成 `vec3(circles, sqrt(1-dot(circles,circles)))`。这样得到的是水面法线，而不是单纯亮度环。
 
 最终颜色用 `n.xy` 偏移底图采样形成折射，再用 `pow(dot(n, light),6)` 加高光。手册中可把它和 feedback 雨痕类 shader 对比：本篇无状态、可重复、易调密度；feedback 雨痕更自然但需要历史 buffer。复用时要小心 tile glitch 和底图依赖，底图越有纹理，折射越容易看出来。
+
+## 质量审计记录
+
+这篇应归入“无状态雨滴涟漪 / 哈希网格法线 / 折射底图”。它不是真实水面模拟，也不是雨痕 feedback；每一帧都通过局部网格和 hash 重新生成扩散圆波，再把坡度累加成法线。
+
+主函数先用 `resolution` 把屏幕坐标映射到格子，遍历当前格周围 `MAX_RADIUS=2` 的邻居。每个格子用 `hash22` 决定随机涟漪中心，用 `hash12` 决定相位 `t`，圆波半径随时间扩张。距离 `d = length(v) - (MAX_RADIUS+1)*t` 描述像素到波前的相对位置。
+
+法线估计是关键：代码没有用屏幕导数，而是在一维波形上对 `d-h` 和 `d+h` 做中心差分，得到坡度后沿 `normalize(v)` 累加到 `circles`。最终 `vec3(circles, sqrt(1-dot(circles,circles)))` 作为折射法线，偏移底图采样并添加高光。
+
+源码未发现标准许可声明，hash 函数来源自 `Hash without Sine`。教材可把它与反馈雨痕类效果对比：本篇轻量、可重复、无历史状态，但涟漪交互和 tile glitch 需要额外处理。

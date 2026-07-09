@@ -50,3 +50,11 @@ Buffer A 把 3D 噪声的一个切片写进 RGBA：`r` 是 Perlin-Worley，`g/b/
 - 标签建议：体积云资产、tileable 3D noise、Perlin-Worley、Worley erosion、RGBA 打包、切片诊断。
 - 手册中应画出 `3D noise slice -> RGBA shape texture -> 预览列 -> 云体 raymarch 输入` 的资产链路。
 - 应与完整云渲染区分：本条只负责密度纹理，不负责散射、阴影和高度天气模型。
+
+## 质量审计记录
+
+审计结论：这篇应归入 tileable 3D cloud-shape texture generation / Perlin-Worley RGBA packing / slice diagnostic view。它是体积云密度资产生成器，不是云体光照 renderer。
+
+教学手册中建议强调可平铺性：`gradientNoise` 和 `worleyNoise` 都在 hash/neighbor cell 前对网格点做 `mod(..., freq)`，保证 3D 噪声在周期边界闭合；Buffer A 写当前 z slice，`r` 为 Perlin-Worley 主形，`g/b/a` 为三档 Worley FBM erosion。Image pass 横向展示 r/g/b/a 和最终 coverage mask，让读者看到云 shape texture 的每个通道如何参与。
+
+质量边界：源码未见明确许可证。Shadertoy 里只是用 2D buffer 模拟 3D texture 切片，生产中仍需真正 3D texture、weather map、高度剖面、散射和阴影；这篇只负责密度场资产思路。

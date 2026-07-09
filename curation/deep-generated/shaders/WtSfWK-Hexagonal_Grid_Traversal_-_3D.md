@@ -46,3 +46,11 @@ deep_status: reviewed_visual_and_code
 阴影和 AO 也复用规则结构。`castShadowRay()` 是简化版逐格遍历，只判断阴影方向是否被柱体挡住。`calcOcclusion()` 根据当前面片和周围柱体的顶面/侧面顶点计算 solid angle 贡献，给接缝和高度差稳定的解析遮蔽。这比屏幕空间 AO 或随机采样更适合规则柱阵。
 
 手册中应把它和 `Neon Lit Hexagons` 对照：后者用 SDF/raymarch 生成发光 hex 地面，本篇演示规则 hex cell 的解析遍历。复用到棋盘、蜂窝地形、战棋地图或体素柱阵时，这种遍历比普通 SDF 更可控；但它只适用于规则网格，不适合自由曲面。
+
+## 质量审计记录
+
+审计结论：这篇是规则六边形柱阵的解析 traversal 案例，应放在 voxel/grid traversal 高级章节。截图像木质蜂窝地形，但真正核心不是材质，而是 `castRay` 按出口面逐格访问 hex cell，保证每个六棱柱只检查一次且顺序正确。
+
+教学手册里应突出它和普通 raymarch 的区别：`hexagonID` 把当前位置落到整数 hex 坐标，`hexagonCenFromID` 还原中心，`map` 给当前柱高；`castRay` 预计算三组侧面和上下方向的交点参数，没命中就移动到最近出口对应的相邻 cell。阴影和 AO 也复用同一规则结构，`calcOcclusion` 通过周围面片 solid angle 做解析遮蔽。
+
+许可边界必须标 restricted：源码明确禁止托管、分发、改作、商业/非商业项目和 AI 训练。教学库只能做概念说明与链接引用；若要工程复用，应自行实现 hex ID、邻接步进、柱体交点和解析 AO 思路。

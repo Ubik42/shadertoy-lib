@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：等值线、标量场、fwidth 抗锯齿、可平滑重复噪声、SDF 控制线宽、黑白图案。
 - 教学中应单独解释为什么对连续场求导，而不是对最终线条求导。
 - 可扩展练习：把三角形换成文字或任意 SDF，让线条围绕形状发生密度变化。
+
+## 质量审计记录
+
+审计结论：这篇应归入 scalar-field isoline rendering / fwidth line antialiasing / SDF-controlled line density。它不是普通黑白图案，而是把连续噪声场稳定转换成等值线的教学案例。
+
+教学手册中建议按生成管线讲：`tetraNoise` 构建连续标量场，`smoothRepeatStart/End` 用两组错相位采样混合隐藏重复接缝，再与线性梯度混合给等值线统一流向。`spacing=1/50` 后用 `mod(noise, spacing)` 切成等值带，再把 sawtooth 转成 triangle wave；关键是 `lines /= fwidth(noise / spacing)`，对连续 `noise` 求屏幕导数来保持线宽，而不是对离散后的 `lines` 求导。`sTri` 的距离只用来调 `weight`，让三角附近线条变细/挤压。
+
+质量边界：源码未见明确许可证。学习书中应把它归入标量场可视化、hatching/等高线和 fwidth 抗锯齿，不应按三角形 SDF 或普通噪声纹理归类。

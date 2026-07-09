@@ -7,7 +7,7 @@ author: nimitz
 source_url: https://www.shadertoy.com/view/XlB3zV
 local_folder: assets/love-top-1000/000359-XlB3zV-Magnetismic
 render_sample: artifacts/render-samples/XlB3zV-Magnetismic.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_inverted_volume_plasma_quality
 ```
 
 ## 视觉判断
@@ -43,3 +43,11 @@ deep_status: reviewed_visual_and_code
 密度由纹理噪声 fbm 和到原点的距离共同决定。`r = clamp(fbm(...)*1.5 - dtp*(0.35 - sin(time*0.3)*0.15), 0, 1)` 会让中心附近更容易出现高密度，同时保留随时间呼吸的边界；颜色先以绿色/蓝色为底，再用距离梯度和一次沿 `lv` 方向的差分调制，形成蓝色外壳和红粉核心。它不是物理磁流体，但在“空间变形 -> 噪声密度 -> 颜色梯度”的视觉链路上很清楚。
 
 `vmarch` 固定从 t=2.5 采到 t=6，并加一点屏幕 hash 抖动；每步前向 alpha 合成，且 `t += BASE_STEP - den*(BASE_STEP-BASE_STEP*0.015)`，密度越高步长越短。这是一个简单的自适应体积采样策略：把预算集中在亮区，暗区快速穿过。手册中可把它和云层体积区分开：云追求自然光照，Magnetismic 追求由坐标反演制造的能量形态。
+
+## 质量审计记录
+
+这篇应归到“抽象体积等离子 / 坐标反演 / 自适应体积 march”。本地样张中蓝色环带、粉红核心和喷流状结构都来自体积密度累积，不是 SDF 表面或粒子系统。
+
+源码 `map()` 先用 `p = .5*p/(dot(p,p)+.2)` 反演空间，再按 y 值旋转 `xz/xy`，随后根据鼠标 y 和二次距离再次缩放；`fbm()` 采样纹理噪声并随时间漂移，密度 `r` 受原点距离和时间呼吸影响。`vmarch()` 固定步进前向 alpha 合成，且在高密度处缩小步长，把采样预算集中在亮区。
+
+教学重点是“先变形空间，再采样噪声密度，再用颜色梯度解释成能量场”。它不是真实磁流体或天体物理模拟。源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0；可作为署名非商用相同方式的学习参考。

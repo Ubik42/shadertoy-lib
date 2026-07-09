@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：CC BY-NC-SA、Truchet tile、log-polar、SDF 描边、图案语法、多层缩放。
 - 教学中可把 `pattern` 与主函数坐标变换分成两个小节。
 - 可与 tunnel shader、kaleidoscope、polar repeat 放在同一坐标变换谱系里。
+
+## 质量审计记录
+
+审计结论：这篇应归入 Truchet tile grammar / log-polar pattern tunnel / CC BY-NC-SA decorative SDF。它不是键盘输入 shader，而是作者用键盘练习写出的高密度图案语法和坐标变换案例。
+
+教学手册中建议分两层讲：`pattern` 在平面 tile 空间里用 `hash21(id)` 随机旋转和选择拼块类型，用 `box`、`length`、`abs(d)-tk` 和切口组合出通道、方块、短杠与黑色描边，并返回填充距离/轮廓距离；主函数再把坐标变成 `vec2(log(length(uv)), atan(uv.y, uv.x)*6.0/PI2)`，把普通平铺图案卷成螺旋隧道。`fwidth` 抗锯齿和四层 scale/hue 叠加是画面清晰的关键。
+
+质量边界：源码明确 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。知识库可学习 tile grammar、SDF 描边和 log-polar 变换，但不应把它当作无约束商用图案模板。

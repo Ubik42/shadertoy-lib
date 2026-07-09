@@ -85,3 +85,11 @@ Pass 结构如下：
 ### 学习建议
 
 读它时先把 `sdBezier` 单独拿出来画 2D 最近点图，再回到 3D 场景。真正复用时要注意半径变化会让距离不再严格保守，复杂曲线或更大 bump 下需要检查 raymarch 步长安全性。
+
+## 质量审计记录
+
+审计结论：这是 MIT 授权的二次 Bezier 曲线解析距离函数与 3D 曲线 raymarch 样本，应放在 geometry.sdf-primitives-composition / analytic curve distance 核心节点。它是可复用数学工具，优先级高。
+
+教学拆解应分两层：数学层先单独讲 `sdBezier(pos,A,B,C)`，它通过解最近点参数的三次方程得到距离和曲线参数；场景层再看 `mapD/mapDUV` 如何连续生成 8 段有机 Bezier 软管，并把曲线参数和环向角带到材质 UV。`mapB` 用纹理做细小 bump，`iBox` 裁剪曲线区域，最后用 normal、AO、shadow 和雾化完成 iq 风格场景。
+
+质量边界：半径沿曲线变化和 bump 会让距离不再严格保守，复杂复用时要检查步长安全；它不是通用曲线编辑器。手册中应把 `sdBezier` 拆成独立数学卡，并保留 MIT 来源。

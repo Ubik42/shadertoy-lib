@@ -73,6 +73,13 @@ Terrian 应放在“height-field 自然景观 + 水面合成”的学习分支�
 - 如果后续本地预览出现差异，先检查自反馈 buffer 初始化和 AA 宏。
 - 教学书中应与 `Sphere FBM Terrain` 对照：height-field 稳定易控，SDF terrain 体积感更强但成本更高。
 
+## 质量审计记录
+
+- 分类确认：应放在自然地形/中型 height-field 景观章节，同时挂接水面合成。它不是通用地形编辑系统，也不是纯水体 shader。
+- 技术可信度：现有分析准确覆盖 log-bisection heightfield tracing、雪线/岩石/植被材质、水面反射折射、地形阴影、天空雾和自反馈 buffer 位置。需保留 CC BY-NC-SA 3.0 许可提示。
+- 学习价值：适合作为自然场景中级样本。读者能学习从地形高度到水面、材质层、天空雾化的完整但仍可拆解的 pipeline。
+- 对照关系：可与 desert、Foggy Mountains、Seascape、Dry Rocky Gorge 和 Sphere FBM Terrain 对照；本例负责 height-field 景观与水面交界。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/Xd3fR7-Terrian.md`

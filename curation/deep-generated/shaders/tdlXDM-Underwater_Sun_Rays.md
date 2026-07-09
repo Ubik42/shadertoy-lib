@@ -114,3 +114,11 @@ color += pow(diffuse, 12.0);
 ### 学习建议
 
 练习时按层关闭：先只显示水面颜色，再加折射高光，再加 `lightShafts`，最后加气泡扰动。教学中应强调 `raymarch` 这里是二分高度场求交，不是标准 SDF sphere tracing。
+
+## 质量审计记录
+
+审计结论：这是水下仰视场景的分层构造案例，源码标注 CC BY-NC-SA 3.0。它应放在 natural.water-ocean / underwater layered lighting 节点，而不是完整海洋、真实体积散射或后处理滤镜。
+
+教学拆解应按层讲：`map_octave/map` 用多组反向波构成水面高度场，`raymarch` 实际是二分求交，`getNormal` 用高度场差分估法线；折射/高光把水波法线转成亮带；`lightShafts` 是屏幕空间 fbm 光束，`bubble` 返回局部 uv 位移作为折射扰动；最后青蓝调色、tone map 和 vignette 统一水下氛围。每层都简单，组合后才成立。
+
+质量边界：光束不受真实几何遮挡，气泡不是粒子系统，水面法线也偏轻量。手册中应做逐层开关对比：水面、折射高光、光束、气泡扰动。

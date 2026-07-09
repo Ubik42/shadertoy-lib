@@ -7,7 +7,7 @@ author: Xor
 source_url: https://www.shadertoy.com/view/3csSWB
 local_folder: assets/love-top-1000/000370-3csSWB-Singularity_381_
 render_sample: artifacts/render-samples/3csSWB-Singularity_381_.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_codegolf_log_polar_blackhole_formula_quality
 ```
 
 ## 视觉判断
@@ -51,3 +51,11 @@ Singularity [381] 应放在“极短公式视觉/屏幕空间黑洞近似”章�
 - 教学书中需要单独列出“公式黑洞 vs 物理黑洞/透镜追踪”的差异。
 - 可把本条和 Interstellar、Dying Universe 放在太空主题下的三个层级：点星场、公式吸积盘、场景化宇宙。
 - 前端副标题可补“381 字符 code-golf 黑洞公式”，帮助用户预期它的可维护性。
+
+## 质量审计记录
+
+这篇应归到“code-golf 公式视觉 / log-polar 旋涡 / 黑洞意象”。本地样张有黑色中心、蓝红两侧喷流和明亮环带，但源码没有 raymarch、体积积分、相对论光线弯曲或真实吸积盘模型。
+
+源码是单 Image pass 的极短公式：屏幕坐标先做中心化，再用 `dot(b,b)` 构造非线性扭曲；`log(a)` 进入旋转矩阵，把半径变化转换成螺旋角度；9 次循环用 `sin(v)` 累积波纹强度 `w`。最终颜色用多层除法和 `1. - exp(-...)` 把红蓝梯度、波纹、中心暗化、吸积盘半径和外圈 rim highlight 压到一个表达式里。
+
+教学上它最适合说明“主题感可以来自坐标变换和调色公式”，不适合作为可维护黑洞渲染模块。源码注释写着 “Feel free to code golf!”，但未见标准开源许可证；可作为公式拆解案例，物理黑洞章节应另选光线弯曲或体积吸积盘样例。

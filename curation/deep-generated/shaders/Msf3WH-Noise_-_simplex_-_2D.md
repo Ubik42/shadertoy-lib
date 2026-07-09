@@ -72,3 +72,10 @@ draft_source: curation/generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md
 - 源码关键点：`hash`、`noise`、`K1/K2`、三顶点 offset、`h*h*h*h` 权重、右侧四 octave fBM 是阅读主轴。
 - 资源判断：没有模型、贴图、音频或视频资源；完全由 GLSL 程序生成。
 - 后续可扩展笔记：拆成“simplex skew lattice”“gradient contribution weighting”“single octave vs fBM”“noise function licensing and reuse”四个技术卡。
+
+## 质量审计记录
+
+- 分类确认：应作为基础信号/随机噪声章节的教程条目，而不是按视觉效果归入自然纹理。它是后续云、火、水、地形和材质扰动的前置函数样本。
+- 技术可信度：现有分析准确覆盖 skew lattice、三顶点梯度贡献、`h^4` 权重和右侧 fBM 对比。需要保留源码 MIT 许可信息，便于后续作为可复用函数讲解。
+- 学习价值：适合放在学习地图靠前位置，用左右分屏说明单 octave 与多 octave fBM 的差异。它本身画面简单，但能解释大量复杂 shader 的底层信号来源。
+- 对照关系：可与 value noise、Voronoi、3D texture LUT noise、三角噪声案例串联，形成“程序信号工具箱”的第一层。

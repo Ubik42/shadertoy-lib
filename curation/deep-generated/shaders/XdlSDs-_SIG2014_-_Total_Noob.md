@@ -7,7 +7,7 @@ author: dynamite
 source_url: https://www.shadertoy.com/view/XdlSDs
 local_folder: assets/love-top-1000/000291-XdlSDs-_SIG2014_-_Total_Noob
 render_sample: artifacts/render-samples/XdlSDs-_SIG2014_-_Total_Noob.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_beginner_polar_hue_ring_quality
 ```
 
 ## 视觉判断
@@ -52,3 +52,13 @@ deep_status: reviewed_visual_and_code
 - 教学书中作为 polar coordinates/angle color 的入门练习。
 - 可和 UI noise halo、Oblivion radar 对照，说明同样的极坐标可发展成色环、能量环和雷达 UI。
 - 前端标签建议增加 polar-coordinate、beginner-glow、hue-ring。
+
+## 质量审计记录
+
+这篇应归入“入门极坐标 / 色相环 glow”。它的重要性不在复杂度，而在教学清晰度：从 `fragCoord` 到中心化坐标，再到 `atan` 角度和 `length` 半径，几乎每个变量都能直接对应画面变化。
+
+`uv.x` 表示归一化角度，进入 `mod(...,3.0)` 后在 RGB 三段之间手写插值，得到沿圆周移动的彩色带。`uv.y` 表示半径，`beamWidth = ... * abs(1/(30*uv.y))` 形成基础径向衰减和圆环光感。
+
+它适合放在教学书非常靠前的位置，用来说明极坐标在 shader art 中如何生成环、雷达、色相盘和 UI halo。后续可以紧接 `UI noise halo`，展示同一极坐标框架如何通过噪声半径、高光和 alpha 抽取变成更产品化的组件。
+
+源码未发现标准许可声明。复用到真实 UI 时应补半径 clamp、抗锯齿和亮度上限，否则中心附近的 `1/r` 衰减容易产生不稳定高亮。

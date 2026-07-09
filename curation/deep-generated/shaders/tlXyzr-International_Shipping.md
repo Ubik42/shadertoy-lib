@@ -82,3 +82,11 @@ Buffer A 的重点是“先把海面当数据生产出来”。`phillips_spectru
 - Generated card: `curation/generated/shaders/tlXyzr-International_Shipping.md`
 - Local folder: `assets/love-top-1000/000147-tlXyzr-International_Shipping`
 - Thumbnail: `assets/love-top-1000/000147-tlXyzr-International_Shipping/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 CC0 水面 heightmap 预计算、纸船 SDF 和有限反射队列的多 pass 工程案例。它应放在“跨帧 buffer 预计算”和“水面高度场交互物体”两个学习路径中。
+
+教学拆解应按时间展开：前 128 帧 Buffer A 逐步累积 Phillips spectrum 波浪高度图，Image pass 显示加载条；之后 Buffer B 使用 `heightmap/heightmapNormal/wake` 查询水面，用三角片 SDF 渲染折纸船，并通过固定 ray queue 管理水面反射。Image pass 只负责最终 grading、噪声和暗角。
+
+质量边界：首屏需要等待预计算，反射和船体 shading 是有限近似；源码注释也提示 boat shading 较乱。手册中应把它作为“buffer 不只是后处理，也能生产场景数据”的工程模式案例。

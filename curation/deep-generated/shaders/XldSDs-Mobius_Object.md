@@ -54,3 +54,11 @@ Mobius 物体分两部分。rail section 对连续局部坐标做 `p=abs(abs(p)-
 - 标签建议：Mobius-like object、toroidal sweep、poloidal twist、quantized rings、terrain base、triplanar bump。
 - 手册中建议画出连续 rail 与角度量化 ring 的同源坐标体系。
 - 可与 Shaderdough/多面体 twist 对比：本条 twist 沿圆环参数，Shaderdough 沿多面体顶点轴。
+
+## 质量审计记录
+
+审计结论：这是一个 Mobius-inspired SDF 装置场景，源码没有明确统一许可证。它的重点是 toroidal sweep 加 poloidal twist，以及连续 rail 与量化 ring 共用局部坐标体系。
+
+教学拆解应先讲 `Mobius(q)` 的坐标变换：用圆环角把点转到 toroidal 截面，再用 `a*polRot` 扭转截面。rail 使用连续角度生成多条轨道，ring 使用 `ringNum=32` 的量化角度重新构造局部坐标生成横梁。地形、基座、triplanar bump 和光照是场景包装。
+
+质量边界：作者也提示拓扑命名不严格，应按 Mobius-like object 理解；纹理/bump/阴影成本较高。手册中应避免把它当严格数学莫比乌斯带教程。

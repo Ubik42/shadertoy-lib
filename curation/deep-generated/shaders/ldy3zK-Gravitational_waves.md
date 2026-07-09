@@ -71,3 +71,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/ldy3zK-Gravitational_waves.md`
 - Local folder: `assets/love-top-1000/000135-ldy3zK-Gravitational_waves`
 - Thumbnail: `assets/love-top-1000/000135-ldy3zK-Gravitational_waves/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是用二维水波 feedback 方程视觉化双黑洞/引力波的案例，源码没有明确统一许可证。它应放在 systems.simulation-fluid-particles / wave feedback visualization 节点，而不是真实广义相对论模拟。
+
+教学拆解应分两层：Buffer A 用双通道保存当前/上一帧波高，读取四邻居执行离散波方程并加入阻尼，两个旋转 source 负责持续激发波纹；Image pass 对 Buffer A 做梯度差分，把它当折射/法线扰动 Kali stars 背景，并用同一 source mask 压黑黑洞区域。这样能讲清“状态纹理 -> 波高 -> 梯度 -> 背景扭曲”的链路。
+
+质量边界：黑洞和 collapse 只是屏幕空间视觉隐喻，没有真实光线弯曲或引力波物理。手册中应配 Buffer A 灰度波高图和最终星场图对照。

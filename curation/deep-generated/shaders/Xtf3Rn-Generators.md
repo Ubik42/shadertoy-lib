@@ -7,7 +7,7 @@ author: Kali
 source_url: https://www.shadertoy.com/view/Xtf3Rn
 local_folder: assets/love-top-1000/000373-Xtf3Rn-Generators
 render_sample: artifacts/render-samples/Xtf3Rn-Generators.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_fractal_machine_space_analytic_sphere_quality
 ```
 
 ## 视觉判断
@@ -51,3 +51,11 @@ Generators 是“折叠分形空间如何变成机器感场景”的好样本。
 - 在教学书中归入“分形折叠机器空间/抽象科幻结构”，并和 Ancient Temple、Rhodium liquid carbon 一类分形空间对照。
 - 需要单独标注解析小球反射链路，避免学习者误以为它由 `de` 生成。
 - 可补“抽象机器感不等于真实建模”的复用提示，帮助前端分类和搜索描述更准确。
+
+## 质量审计记录
+
+这篇应归到“分形折叠机器空间 / 解析球焦点 / demoscene 后处理”。本地样张里能看到旧屏幕扫描线、巨型透明球、重复支架和暗紫色机械废墟感；这些主要来自距离场折叠和后处理，不是手工建模出的真实发电机。
+
+源码核心是 `de()`：对 `xz` 周期重复，对 `p.xyz` 多次 `abs` 折叠、反演缩放和旋转，再用细长 box 距离与地板距离组合出机器感结构。解析球由 `Sphere(from-pth1, dir, r)` 单独求交，命中后改变 ray 方向形成反射，擦过时贡献 glow；`raymarch()` 随距离场推进并累积接近结构的光晕。最终再叠加雨噪声、扫描线、暗角和色调处理。
+
+教学价值在于拆清“距离场复杂背景、解析对象焦点、后处理气质”三层，而不是把整幅图误解成一个可控机械模型。源码未见明确标准许可证；可作为分形空间塑形案例学习，复用时应重写距离函数和后处理参数。

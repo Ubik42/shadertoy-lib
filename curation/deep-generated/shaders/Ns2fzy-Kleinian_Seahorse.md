@@ -72,3 +72,11 @@ Kleinian Seahorse 应放在“分形距离估计 + 摄影式路径追踪”的�
 - Generated card: `curation/generated/shaders/Ns2fzy-Kleinian_Seahorse.md`
 - Local folder: `assets/love-top-1000/000123-Ns2fzy-Kleinian_Seahorse`
 - Thumbnail: `assets/love-top-1000/000123-Ns2fzy-Kleinian_Seahorse/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 Kleinian fractal distance estimator 与路径追踪/景深积累结合的摄影式分形案例，应放在 geometry.space-repetition-folding / fractal distance estimator path tracing 节点。它的“海马”来自特定分形参数、相机距离和景深下的轮廓联想，而不是手工建模。
+
+教学拆解应分四段：`JosKleinian()` 通过 wrap、TransA、球反演和多次 Kleinian group 迭代得到距离估计，同时维护 orbit trap；raymarch 用距离估计找表面，`shadeModel()` 用 orbit trap 转 spectrum 色带；`draw()` 先估计焦点命中，再用镜头圆盘抖动重定向 ray，形成明显 DOF；路径循环最多 3 bounce，每次做材质、太阳 cone sample、阴影 march 和漫反射采样。Buffer A 自反馈负责多帧积累，Image pass 做样本归一、ACES 和 gamma。
+
+质量边界：依赖历史帧收敛，分形和路径追踪混在同一 pass，改造需先拆距离、材质、采样。手册中应把它作为“数学分形如何被摄影化”的案例。

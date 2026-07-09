@@ -52,3 +52,11 @@ Chain Spell 是“魔法阵题材的体积式 SDF 草图”。它没有传统表
 - 教学书中与魔法阵/能量环/链条 SDF 归并，拆出 chain repetition 和 volume threshold 两个技巧。
 - 可补 `moda` 极坐标重复如何把一个 torus 变成一圈链条。
 - 前端标签建议补 magic-circle-sdf、polar-chain-repetition、volumetric-gray-accumulation、borrowed-code-caveat。
+
+## 质量审计记录
+
+审计结论：这篇应归入 magical SDF assembly / polar chain repetition / volumetric threshold accumulation。它不是常规表面材质渲染，而是把链条、能量带和球内风暴都放进同一个灰度体积累积 march。
+
+教学手册中建议拆三层结构：`mapSpell` 把空间扭成围绕中心的旋转能量带；`mapChain` 用 `moda` 极坐标重复和两组 torus 交错构成断裂链环；`mapCore` 对空间做极坐标和线性重复，多个 torus 被 `sdSphere` 限制在中心球内。主循环每步同时比较 `distSpell` 和 `distChain`，小于 `BIAS` 就增加 shade，链条更近时按非透明实体提前终止。
+
+质量边界：源码未见明确许可证，并注明使用 IQ、Mercury、LJ、Koltes、Duke 的代码片段。学习书可以复用“极坐标链条”和“薄场体积累积”的概念，但不应把整段代码当作清洁模板。

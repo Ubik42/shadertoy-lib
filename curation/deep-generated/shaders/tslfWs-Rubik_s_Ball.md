@@ -111,3 +111,11 @@ Rubik's Ball 是一个“魔方移动序列 + SDF 球壳建模 + 程序敲击声
 - Generated card: `curation/generated/shaders/tslfWs-Rubik_s_Ball.md`
 - Local folder: `assets/love-top-1000/000136-tslfWs-Rubik_s_Ball`
 - Thumbnail: `assets/love-top-1000/000136-tslfWs-Rubik_s_Ball/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 Common 共享动作序列、Image 渲染 SDF 魔方球、Sound 合成点击音的程序动画案例，源码没有明确统一许可证。它应放在 systems.shader-app-game-ui / procedural animation with sound 节点，而不是外部音频可视化。
+
+教学拆解应按跨 pass 数据讲：Common 定义 `moves`、循环时长和四元数工具，Image 用 `applyMove` 对采样坐标逆向应用 2x2 魔方层旋转，`momentumLoop/q_slerp` 做无缝惯性补偿，`mapBox` 把 cubie 做成球化软壳和槽线；Sound pass 读取同一 move 节拍，用噪声、指数包络和高频正弦合成机械点击。音画同步来自共享 Common 常量。
+
+质量边界：它不是可交互魔方求解器，move 序列固定，颜色状态也服务视觉而非标准魔方教学。手册中应把它作为“动作序列驱动图像和声音”的案例，并提醒 viewer 要同时编译 Common 到 Image/Sound。

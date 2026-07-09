@@ -52,3 +52,11 @@ Buffer B 是效果完成度的关键：`dblur` 使用黄金角方向采样做简
 - 教学书中和 tunnel shader、hex tiling、postprocess bloom/blur 三个章节交叉引用。
 - 可补“离散平面层叠与 SDF raymarch 的差异”对照图。
 - 前端标签建议补 hex-tiling、layered-plane-marching、multipass-glow。
+
+## 质量审计记录
+
+审计结论：这篇应归入多层透明平面隧道/hex tiling 动画，而不是传统 SDF raymarch。名字叫 marching，但核心是相机沿弯曲路径穿过离散 z 平面，每个平面渲染六边形局部图案并做 alpha 累积。
+
+教学手册中建议按三层讲：`hextile` 把平面坐标转为六边形局部坐标和 cell id；`effect` 在每个 cell 内用极坐标、角度切分、hash 和 HSV 生成发光线段；`color` 沿射线访问最多 5 张平面，再由 Buffer B 的 `dblur` 把硬线扩成速度感和 bloom。这样能清楚地区分“层叠平面空间感”和“真实 3D 距离场命中”。
+
+质量边界：主声明是 CC0，但源码里引用了 WTFPL、Unknown、MIT 或 CC-BY-NC 的辅助片段，工程复用需要逐段确认或替换。前端标签应突出 multi-buffer/postprocess，因为没有 Buffer B 时画面会少掉大量柔光完成度。

@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/MdSGDm
 local_folder: assets/love-top-1000/000307-MdSGDm-Analytic_Motionblur_2D
 render_sample: artifacts/render-samples/MdSGDm-Analytic_Motionblur_2D.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_mit_analytic_2d_motionblur_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,13 @@ deep_status: reviewed_visual_and_code
 代码里 `getPosition` 和 `getVelocity` 使用同一套正弦轨道的解析导数，这比用上一帧位置差分更干净：速度和位置严格一致，不受帧率、时间步长或数值差分噪声影响。主循环只是生成 16 个不同半径、相位和颜色的 disk，逐个调用解析覆盖函数，所以画面干净、拖影边界稳定。
 
 它的独特亮点不是“画了模糊圆”，而是展示了一个重要思想：当形状和运动足够简单时，抗锯齿、透明度和运动模糊都可以转成面积/时间覆盖问题。迁移到 UI 粒子、2D 子弹轨迹、音游 note、矢量图形拖影时很有用；如果对象会旋转、变形、遮挡或进入 3D 透视，仍然需要重新推导 swept shape 或回到采样法。
+
+## 质量审计记录
+
+这篇应归入“解析 2D 运动模糊 / 时间覆盖率”。它不是通过多次渲染采样做 temporal blur，而是直接求一个线性移动圆盘在快门时间内覆盖某个像素的比例，因此非常适合作为算法教学条目。
+
+`diskWithMotionBlur()` 是完整核心。像素相对圆心为 `xc`，圆心沿速度 `dv*t` 移动，覆盖条件展开成二次方程：`a=dot(dv,dv)`、`b=dot(dv,xc)`、`c=dot(xc,xc)-r*r`，判别式 `h=b*b-a*c` 判断是否穿过像素。若有交点，进入/离开时间 `ta/tb` 被裁剪到 `[0,1]`，`tb-ta` 就是混色覆盖率。
+
+`getPosition()` 和 `getVelocity()` 使用同一组正弦轨道的解析表达式，位置和速度严格一致，这比帧间差分更适合作为教学样本。16 个圆盘只是不同相位、半径和颜色的实例，真正可迁移的是“swept shape 时间覆盖率”这个思想。
+
+源码标注 MIT，适合复用；但它只覆盖线性移动 disk/胶囊类效果。旋转、多边形、变形对象、深度遮挡或 3D 场景需要重新推导 swept shape，或退回时间采样。

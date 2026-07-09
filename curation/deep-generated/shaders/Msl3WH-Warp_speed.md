@@ -45,3 +45,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：没有模型、贴图或真实音频依赖。shader.json 声明了外部 musicstream ch0，但源码没有采样 `iChannel0`；当前效果完全由时间和程序折叠产生。
 - 当前预览问题：本地截图可代表主要视觉结构；缺失外部音频不应阻塞预览。需要关注的是高迭代成本和参数敏感性。
 - 后续排查动作：导出不同时间和不同采样数的对比；知识库拆“Kali fold space tunnel”“mod z 无限前进”“短代码高迭代成本”三个条目。
+
+## 质量审计记录
+
+审计结论：这篇应归入 fractal accumulation space tunnel / Kali fold warp speed，而不是音频可视化。`shader.json` 声明了 `musicstream`，但源码没有任何 `texture(iChannel0, ...)` 采样，画面完全由时间、`mod(p.z, 2.0)` 和 Kali-style fold 驱动。
+
+教学手册中建议把它作为“短代码高密度体积错觉”的案例讲。外层 100 次沿射线推进，内层 10 次 `abs(p*2.04)/dot(p,p)-0.75` 折叠空间，亮度由 `length(p*p)` 累积；`smoothstep(0.0, 0.5, 0.9-s)` 控制远近衰减，RGB 偏置直接把灰度密度变成青紫速度线。它适合连接“无限前进感”“分形密度场”“非物理运动模糊”三个学习点。
+
+质量边界：源码未见明确许可证；外部 musicstream 只是元数据残留，不影响本地预览。性能上虽然代码短，但每像素约 1000 次折叠，适合作为视觉技巧样本，不适合作为低成本背景模板直接套用。

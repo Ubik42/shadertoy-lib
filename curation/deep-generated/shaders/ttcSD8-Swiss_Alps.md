@@ -54,3 +54,10 @@ Buffer D 对云做 Marco Salvi/Chris Wyman 风格邻域裁剪：取当前像素�
 - 教学书中拆出“跨帧 Bayer 更新 + temporal clamp”案例，和普通多 pass feedback 区分。
 - 可补 Swiss Alps 的 Buffer A/B/C/D/Image 数据流图。
 - 前端标签建议补 volumetric-cloud-pipeline、terrain-heightfield、temporal-reprojection-taa、perlin-worley-clouds、multi-pass-environment。
+## 质量审计记录
+
+审计结论：这篇应归入 multi-pass environment renderer / terrain heightfield / volumetric clouds with temporal reprojection。它比普通山景复杂得多，真正学习点是低采样体积云如何通过 Bayer 跨帧更新、reprojection 和 TXAA 稳定下来。
+
+教学手册中建议按 buffer 数据流讲：Common 定义地形、太阳、云层高度、Perlin/Worley、Bayer 更新和相机；Buffer A 生成 Perlin-Worley/Worley 云噪声 LUT；Buffer B 用 `terrainFbm/raymarchTerrain/raymarchShadow` 渲染山体，并每帧只更新 4x4 Bayer 中的 1/16 像素；Buffer C 用 `cloudBase/getCloudDensity/marchToLight` 做球壳体积云积分，并用蓝噪声偏移起点；Buffer D 采用 Marco Salvi/Chris Wyman 邻域 min/max 夹取历史帧；Image 做云高斯模糊、light scattering、lens flare 和 Reinhard。
+
+质量边界：源码未见明确许可证。本地样张处于夜间状态，不能代表全昼夜效果；前端应标为需要 settle 帧/历史反馈的体积云案例，教学书应把它作为环境渲染 capstone 处理。

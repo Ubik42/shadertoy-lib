@@ -67,3 +67,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/M3dSzs-Aurora_399_chars_.md`
 - Local folder: `assets/love-top-1000/000133-M3dSzs-Aurora_399_chars_`
 - Thumbnail: `assets/love-top-1000/000133-M3dSzs-Aurora_399_chars_/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 4.0 的短代码体积光/极光案例，应放在 composition.performance-codegolf / compact volumetric light 节点。它不是物理极光或真实体积散射，而是低步数 raymarch、blue-noise 抖动和相位调色的紧凑视觉公式。
+
+教学拆解应先去 golf：主循环约 44 步，按屏幕中心构造采样 ray，`R` 累积前进距离，`o` 同时受半径和 blue-noise texture 控制以打散条带；density 由三角函数与 `smoothstep` 组织，颜色用 `cos(R*3.+channelPhase)` 做彩虹相位，中心亮度由 `1/(.4+o)` 积累。这样可把 399 字代码拆成 ray setup、jittered step、density mask、phase color 四段。
+
+质量边界：强依赖 blue-noise 输入和高压缩变量语义，直接复制不利于教学。手册中应提供展开伪代码，并保留非商业相同方式共享授权约束。

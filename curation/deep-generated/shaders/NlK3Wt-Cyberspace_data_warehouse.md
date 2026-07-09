@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：isometric tile、hex grid、cyberspace UI、cell hash animation、data pixels、fake cube。
 - 手册中建议画出 `hex local coord -> cube face -> sphere/pixel modules`。
 - 可和 Isometric City 对比：本条是 hex/cube 数据空间，城市条目是正交等距 tile 物件排序。
+
+## 质量审计记录
+
+审计结论：这是一个 2D 等距数据空间案例，源码没有明确统一许可证。它不使用 3D camera 或 raymarch，而是通过 hex grid 局部坐标和伪 cube 面划分构造赛博空间叙事。
+
+教学拆解应先讲 `getHex -> HexToSqr`：六边形 cell 被分成 top/right/left 三个面，明暗和绘制顺序提供体积感。随后讲 `sphere` 的孔洞开合/发光球升降和 `pixel` 的小网格数据块闪烁，二者都由 cell hash 错开相位，避免重复感。
+
+质量边界：局部遮挡是绘制顺序近似，复杂 3D 物体无法自然扩展；视觉强依赖蓝色发光主题。手册中应与 Isometric City 对照：一个是数据 UI 空间，一个是城市 tile 管线。

@@ -45,3 +45,11 @@ deep_status: reviewed_code_local_preview_issue
 - 源码确认：`Render()` 做解析地球圆盘，`iChannel0` 采 `Ground`，`iChannel1` 采 `Cloud/Cloud2/KsMap` 和太阳扰动，`iChannel2` 采 `Night`；再组合云阴影、海面高光、夜侧灯光、大气 `Scatter` 和太阳 halo。
 - 当前预览判断：本地只有暗蓝球体是符合“缺自定义贴图”的失败形态，不是 shader 几何或光照逻辑坏了。
 - 后续动作：把三张外部贴图下载/归档到 `assets` 并写入标准 metadata；若 Dropbox 链接失效，用 NASA Visible Earth 替代源重新标注来源。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-SA 4.0 授权的自定义纹理加载演示，同时包含一个地球渲染示例。它的核心学习点是 `SetTexture` 式外部资产注入、通道语义管理和 CORS 限制，而不是当前本地库中已完整归档的地球材质案例。
+
+教学拆解应先讲源码注释中的三张外部纹理：地表、云层/高光/太阳光、夜景灯光，再说明 shader 如何用这些通道合成地球、云层、镜面和暗面城市光。这样读者能理解为什么 metadata 没有标准 inputs 时，本地预览会显著缺材质。
+
+质量边界：当前元数据没有把 Dropbox 自定义贴图纳入标准资产，局部预览不完整是数据归档问题。入库时应保留 NASA Visible Earth 图源说明，并把它标为“外部贴图归档待补”的资产流程案例。

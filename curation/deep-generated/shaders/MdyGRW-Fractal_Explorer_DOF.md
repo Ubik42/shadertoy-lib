@@ -44,3 +44,11 @@ deep_status: reviewed_visual_and_code
 Buffer A 是它区别于静态分形图的关键。相机位置、当前旋转、鼠标基准旋转、速度和时间都被存在第一行 texel 里，WASD/方向键/鼠标拖拽会持续改写这些状态；同时 `Map(camPos)` 被用来阻止相机穿进分形表面。也就是说，这里不是“相机绕物体转”，而是把分形距离场当作可飞行空间，做了一个简化的一人称浏览控制器。
 
 景深实现也很适合教学：Buffer B 做主 raymarch 并把命中距离写入 alpha，Image pass 再读取这个深度，用 40 次 golden-angle 螺旋采样制造 DOF。采样时还会比较邻域深度和中心深度，避免前景/背景被粗暴糊在一起。它展示了一个清楚的高级后期管线：主 pass 产出颜色和深度，后期 pass 只消费深度，不重新求交。手册中应把它归入“分形距离场 + 交互相机 + 深度后期”的组合案例。
+
+## 质量审计记录
+
+审计结论：这篇应归入 interactive fractal explorer / feedback camera controller / depth-of-field postprocess。它不是单张静态分形图，而是把距离场、第一人称相机、碰撞和 DOF 串成了完整 shader app。
+
+教学手册中建议按四层展开：Common 的 `Map` 是统一世界接口；Buffer A 把相机位置、旋转、鼠标基准、速度和时间存在第一行 texel；Buffer B 用该状态做 180 步以内的分形 raymarch，并把距离写入 alpha；Image 用 40 次 golden-angle spiral 根据 alpha 做景深。这个结构非常适合讲“多 pass shader 如何把模拟状态、主渲染和后处理解耦”。
+
+质量边界：源码标注 CC BY-NC-SA 3.0；依赖 keyboard、self-buffer、两张纹理以及鼠标交互。Image 注释里提到 missing sound track，但 `shader.json` 没有音频输入，不能按音频 shader 归类。本地静态预览只能代表默认相机状态，学习时需要强调它的核心价值在交互状态和深度管线。

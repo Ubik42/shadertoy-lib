@@ -54,3 +54,11 @@ tm gyroid 2 应放在“周期隐式曲面 / gyroid 空间 / 少量反射增强�
 - 教学书中可作为 gyroid/TPMS 入门样本，和 Menger/Kleinian 这类折叠分形区分。
 - 可补“gyroid 标量场不是严格 SDF”的说明，提示步长需要保守。
 - 前端源码入口优先指向 `gyroid`、`map` 和 `trace`。
+
+## 质量审计记录
+
+审计结论：这是一个 gyroid/TPMS 风格周期隐式曲面案例，源码没有明确统一许可证。它适合放在“周期场可 raymarch 化”的章节，强调 gyroid 标量场不是严格 SDF。
+
+教学拆解应先讲单个 gyroid 标量场，再讲 `map` 同时评估原相位和 z+PI 相位，并用最近距离写全局 material id。随后讲材质：高频 cos bump、freck 斑点、蓝紫/棕橙双材质和两次 bounce 反射共同增强空间深度。
+
+质量边界：全局材质 id 在法线差分时会被多次改写，扩展时要谨慎；步进依赖保守参数。手册中应把它与 Menger/Kleinian 折叠分形区分。

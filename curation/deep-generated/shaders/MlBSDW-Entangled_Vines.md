@@ -75,3 +75,11 @@ Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 
 - Generated card: `curation/generated/shaders/MlBSDW-Entangled_Vines.md`
 - Local folder: `assets/love-top-1000/000148-MlBSDW-Entangled_Vines`
 - Thumbnail: `assets/love-top-1000/000148-MlBSDW-Entangled_Vines/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是重复管网 SDF、log-bisection tracing、tri-planar bump 和暖色雾化的综合案例，包含 CC BY-NC-SA 3.0 来源组件。它应放在程序管网/有机隧道专题，而不只是藤蔓题材分类。
+
+教学拆解应分四层：几何层用三组正交重复圆柱、sin/cos 变异和 smooth min 生成管网；追踪层用 `logBisectTrace` 针对细管/交错结构收敛；材质层用 tri-planar 纹理和灰度梯度 bump 增加表面细节；氛围层用 soft shadow、AO、firePalette 和 mist 建立 dusk 质感。
+
+质量边界：外部纹理和后处理对观感影响很大，单抽 `map` 会显得单薄；tracing 组件授权需按来源处理。手册中应把它与 Truchet、lattice、血管/管网类样本建立关联。

@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：二十面体折叠、face ID 调色、顶点扭曲、透明壳层、glow accumulation、Shaderdough。
 - 教学中应把 `face index -> color` 和 `distance -> glow density` 两条线分开讲。
 - 可与 orbit trap 材质、folding fractal、near-surface accumulation 互相索引。
+
+## 质量审计记录
+
+审计结论：这篇应归入 polyhedral folding glow sculpture / icosahedral face-ID coloring / near-surface accumulation。它不是普通 opaque SDF，而是利用距离场的“接近表面程度”累积出透明霓虹壳层。
+
+教学手册中建议按三段拆：先用 HG_SDF 风格反射和 `initIcosahedron` 建立二十面体对称域，`icosahedronIndex` 一边把点折叠到 face 区域，一边给材质提供稳定 face id；再用 `icosahedronVertex` 和 `pTwistIcosahedron` 找最近顶点并绕该顶点相关轴扭曲空间，让硬多面体变成橡皮泥般的卷曲形体；最后主循环每步都加 `m.colour * pow(max(0,.02-h)*19.5,10)*150`，只要 ray 靠近壳层就发光，而不是等待唯一命中点着色。
+
+质量边界：源码注释标出 HG_SDF、IQ palette、knighty icosahedron folding 等来源，但未见统一明确许可证。学习书中应把它作为抽象几何生成和 glow density 的分析条目；如果进入可复用代码库，需要逐段补授权。

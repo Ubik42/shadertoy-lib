@@ -43,3 +43,11 @@ deep_status: reviewed_code_preview_failed_cc0
 - 源码确认：`grid()` 返回 rhombic dodecahedron tessellation 的当前圆、相邻圆和 cell ID；`scene()` 通过 `ds1` 改变 3D 切片高度，让 2D 圆洞大小变化；`spring()` 控制每个活塞弹出；`smpl()` 沿法线/反射方向近似 AO 和反射遮蔽；粗糙度多次采样 volume texture。
 - 当前预览判断：这条是很适合入库复用的 CC0 机械阵列样本；若重渲染失败，问题大概率仍是 volume sampler 或 `floatBitsToInt`/GLSL 版本兼容。
 - 后续动作：重渲染后补一张有效截图；知识库可拆“rhombic dodecahedron slice grid”“spring impulse animation”“procedural piston metal shading”。
+
+## 质量审计记录
+
+审计结论：这篇应归入 CC0 procedural mechanical array / rhombic-dodecahedron slice grid / spring-driven piston metal shader。它的预览曾失败，但源码结构清楚，且是很有复用价值的 CC0 机械阵列样本。
+
+教学手册中建议先讲网格来源：`grid` 在 3D rhombic dodecahedron tessellation 中返回当前 cell 圆距离、最近相邻圆距离和 cell id；`scene` 把 2D 位置扩成 `vec3(p.xy, ds1)`，通过缓慢变化的 `ds1` 改变切片高度，因此平面上出现大小不同的圆孔。每个 cell 用 `hash(gid)` 得到独立相位，`spring(gt)` 把正弦时间变成弹簧式弹出高度；`gnd` 是地面孔洞，`corner(crd,0)` 是当前活塞，`corner(crd2,maxheight)` 用最大相邻高度避免穿帮。着色阶段用角度坐标做拉丝金属顶面，volume texture 多次采样出粗糙度，`smpl` 沿 normal/reflection 近似 AO 和反射遮蔽，Bayer 纹理用于采样抖动。
+
+质量边界：源码明确 CC0 1.0 Universal，可复用但建议保留来源追溯。当前历史预览失败主要与 volume sampler、`texture(...)` 重载或 `floatBitsToInt`/GLSL 版本兼容有关；学习书中应把它标为“代码已审计、需重渲染补图”的机械程序结构案例。

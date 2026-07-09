@@ -7,7 +7,7 @@ author: otaviogood
 source_url: https://www.shadertoy.com/view/XtsSWs
 local_folder: assets/love-top-1000/000424-XtsSWs-Skyline
 render_sample: artifacts/render-samples/XtsSWs-Skyline.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc0_procedural_city_skyline_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ deep_status: reviewed_visual_and_code
 建筑材质不是建模每扇窗，而由 `CalcWindows()` 在命中点局部坐标中生成程序窗格。它根据 block hash 改变 hue、窗宽、反射 mask 和 fake normal，再在 shading 时用 quincunx 多点采样减轻 alias。道路也在材质阶段用 `fract` 生成黄线、白虚线、人行横道和 sidewalk 纹理。
 
 渲染层 `RayTrace()` 结合 2D voxel walk 穿越街区、SDF 距离推进、法线差分、AO、阴影、环境反射和指数雾。远景真实感主要来自雾和 skyline 反射，近景细节来自窗格/道路程序纹理。手册中可把它作为程序城市的骨架：街区 hash 决定宏观差异，局部 UV 程序纹理决定微观可信度，雾负责隐藏重复。
+
+## 质量审计记录
+
+这篇应归到“程序城市 / 街区 hash / 建筑窗格材质 / 雾化天际线”。它不是贴图城市，也不是语义化城市规划系统；它的可扩展性来自整数街区坐标、重复道路格和 per-block hash。本地样张里的楼群高度变化、窗格密度、道路峡谷和远处雾霾都与源码结构一致。
+
+源码核心是 `CityBlock()`、`DistanceToObject()`、`CalcWindows()` 和 `RayTrace()`。`CityBlock()` 以 `floor(p.xz)` 作为街区 ID，hash 出楼体半径、高度、第二层体块、屋顶盒/圆柱/穹顶等参数；`DistanceToObject()` 用 `fract(p.xz)` 折回街区局部坐标，并用镜像/重复生成车辆；`CalcWindows()` 用局部坐标生成窗格、色调、反射 mask 和 fake normal；`RayTrace()` 负责 SDF/voxel walk、AO、阴影、cubemap/程序环境反射和指数雾。
+
+教学书里可把它拆成四层：街区级随机生成、建筑局部材质、道路/车辆重复、雾和环境反射遮蔽重复。源码标注 CC0，复用边界相对宽松；但它仍主要生成盒体城市，近景街道语义、行人、交通规则和真实城市拓扑不是这个 shader 的强项。

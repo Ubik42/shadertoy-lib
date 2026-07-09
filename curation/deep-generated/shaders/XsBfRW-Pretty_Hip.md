@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：2D 网格、菱形图案、fract cell、中心相位、循环动效、UI 背景。
 - 教学中可作为 `fract/floor` 网格章节的简短练习。
 - 可与 Overly satisfying、Truchet、isoline 图案放在同一 2D pattern 路径。
+
+## 质量审计记录
+
+审计结论：这篇应归入 minimal 2D fract-grid rhythm pattern / rotated cell distance / UI-background exercise。它的价值在极简坐标构成，不是复杂图形系统。
+
+教学手册中建议把它作为 `fract/floor` 网格练习：屏幕坐标按宽度归一化后旋转 45 度，`pos=10*uv` 进入方格空间；`fract(pos)` 得到 cell 内坐标，`dist=2*min(...)` 表示到最近格子边界的距离，`fract(dist*2)` 生成重复方框线；`squareDist` 用 cell 中心到整体中心的距离给时间相位加延迟，让明暗翻转从中心向外传播。最终只在白色和浅蓝之间混合，并用 alpha 输出可叠加的图形层。
+
+质量边界：源码未见明确许可证。它是纯 2D pattern，适合 UI 背景、转场、mask 和节拍练习；学习书中应放在 shaping/coordinates 基础路径，而不是当作 shader 场景或材质案例。

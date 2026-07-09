@@ -72,3 +72,11 @@ The cubitree 应归入“分形 SDF 构造物 + feedback/bloom 能量感”的�
 - Generated card: `curation/generated/shaders/4dXSzn-The_cubitree.md`
 - Local folder: `assets/love-top-1000/000134-4dXSzn-The_cubitree`
 - Thumbnail: `assets/love-top-1000/000134-4dXSzn-The_cubitree/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是抽象分形方块树、self-feedback 残影和 mip bloom 组合案例，源码标注 CC BY-NC-SA 3.0。它应放在 geometry.space-repetition-folding / fractal sculpture feedback 节点，而不是植物建模。
+
+教学拆解应拆成三层：`map` 中多次 `abs` 镜像、旋转和 15 次 box 放置生成树状分形雕塑；全局 `ill` 在距离场求值时记录最近结构的脉冲发光强度，让 shading 能绑定几何节奏；Buffer A 与上一帧按 0.8 混合形成残影，Image pass 再用 `textureLod` 多级采样做便宜 bloom。结构、时间反馈和后期 bloom 三者共同构成能量感。
+
+质量边界：feedback 会产生历史残留，几何语义是抽象“树”，不是真实枝叶系统；授权有非商业与相同方式共享限制。手册中应展示关闭 feedback/bloom 后的主体，帮助区分几何和后期。

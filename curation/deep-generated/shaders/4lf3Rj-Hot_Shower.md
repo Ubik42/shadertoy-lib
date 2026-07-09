@@ -7,7 +7,7 @@ author: Kali
 source_url: https://www.shadertoy.com/view/4lf3Rj
 local_folder: assets/love-top-1000/000328-4lf3Rj-Hot_Shower
 render_sample: artifacts/render-samples/4lf3Rj-Hot_Shower.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_kaliset_hot_wind_volume_obstacle_quality
 ```
 
 ## 视觉判断
@@ -44,3 +44,13 @@ deep_status: reviewed_visual_and_code
 热粒子细节来自 Kali 常用的 `p = abs(p)/dot(p,p)-fractparam` 迭代。坐标先随时间沿 x 方向滚动，再 tile folding，最后迭代 13 次得到高频分形颗粒。主循环从 r=10 到 110 做体积累积，球体外累积 `wind(p)`，进入球体时记录一次表面光照 `l`，但循环继续前进以稳定优化和体积叠加。
 
 颜色映射是典型热色非线性：密度平均后用 `vec3(v*1.25, v*v, v*v*v)`，低密度主要是红，越亮越往黄白靠；球体则叠加 `planetcolor`。手册中可把它作为“热风/太阳风/粒子流”的基础模板，强调它依靠三件事成立：障碍物距离变形、分形密度、沿射线累积。
+
+## 质量审计记录
+
+这篇应归入“体积热流 / 分形粒子绕障碍物”，不是物理流体或真实行星大气。画面中的红色热雾来自体积积分和 Kaliset 分形密度，球体只是提供遮挡、局部变形和边缘辉光的组织中心。
+
+`wind(p)` 是学习重点。它先用点到球体的距离构造 `d`，再用 `p -= d*normalize(p)*perturb` 把体积采样坐标沿球面推开，制造热流绕过球体的感觉。之后坐标随时间平移、tile folding，并执行 `p = abs(p)/dot(p,p)-fractparam` 迭代生成火花/热尘颗粒。
+
+主循环不是标准表面 raymarch，而是沿 ray 做约 110 步体积累积：在球体外累加 `wind(p)`，第一次进入球体时记录表面光照和纹理扰动。最终 `vec3(v*1.25, v*v, v*v*v)` 的非线性映射让弱密度偏红、强密度偏亮，形成热风视觉。
+
+源码未发现标准开源许可；并且依赖两个纹理通道做 dither 和表面扰动。教材可复用“障碍物距离变形 + Kaliset 密度 + 热色映射”的结构，代码复用需谨慎。

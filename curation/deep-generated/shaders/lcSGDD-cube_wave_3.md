@@ -50,3 +50,13 @@ tile 组织很简洁。屏幕坐标按 `M=vec2(2,2.3)` 切成网格，外层 `k<
 - 标签建议：线框 cube、2D segment distance、伪 3D 投影、tile 邻域、tanh wave、短代码图形。
 - 手册中应画出 `3D corner -> T projection -> segment distance -> line alpha`。
 - 可与真实 3D raymarch/mesh 区分：本条只做无深度的线段绘制。
+
+## 质量审计记录
+
+审计结论：这条应归入“2D 矢量绘制伪 3D”，不是 raymarch、mesh 或真实 wireframe renderer。它的所有立方体边都是在 fragment shader 里用点到线段距离画出来的，3D 只存在于顶点生成和投影函数中。
+
+教学拆解要抓住 `segment` 和 `T`。`segment` 是 2D 线框绘制基础，计算像素到投影边的最近距离；`T(vec3 p)` 对 3D corner 做若干旋转后直接取 `p.xy`，源码里透视投影版本被注释掉，因此最终是正交/等距感。内层循环每 90 度生成一组角点，宏 `L(A,B)` 负责画前后面和连接边。
+
+tile 与动画也适合做短章节：屏幕按 `M=vec2(2,2.3)` 切块，周围 2x2 cell 都参与绘制以避免边线跨 tile 被裁切；每个 cell 的 `tanh(-.2*(J.x+J.y)+mod(2*iTime,10.)-1.6)*.785` 控制旋转波传播和饱和停顿。
+
+质量边界：源码是变体/复刻类短代码，没有明确许可证。代码中存在强压缩写法，对本地 GLSL 编译兼容性要保持关注；教学中最好展示展开版，避免读者把它误认为可直接扩展的 3D 渲染框架。

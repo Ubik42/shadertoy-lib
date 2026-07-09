@@ -46,3 +46,11 @@ deep_status: reviewed_visual_and_code
 `raytrace()` 不是路径追踪，而是有限深度的传统递归式 ray tracing 展开。第一次命中后先算直接光和硬阴影；如果材质允许 reflection，就最多追 3 次反射光线，并按 `1-density` 衰减；如果允许 refraction，就用 Snell 公式计算透射方向、根据 inside 状态切换折射率，也最多追 3 次。它没有能量严格守恒和随机采样，但逻辑足够清楚，适合讲反射/折射递归的基本控制流。
 
 手册中应把它作为 `Image Based PBR Material` 之前的“公式实验室”。先在这里看 Cook-Torrance 公式如何影响直接光，再到 IBL/PBR 条目看环境采样和 roughness map 如何让同一类材质走向实时引擎实践。它的缺点也正好清楚：没有 BVH、没有复杂几何、透明不是物理路径追踪，但教学对比度很高。
+
+## 质量审计记录
+
+审计结论：这篇应归入 Cook-Torrance BRDF teaching ray tracer / analytic sphere-plane scene / reflection-refraction recursion。它不是现代 IBL/PBR 材质库，而是传统 ray tracing 中直接观察 Cook-Torrance 参数、硬阴影、反射和折射的实验室。
+
+教学手册中建议按“公式 + 参数矩阵 + 递归”组织：`shadeCookTorrance` 拆出 Beckmann distribution、geometric attenuation、Schlick Fresnel，并用 `density` 在 specular 与 diffuse color 间混合；三组 5x5 球分别展示基础 roughness/density、reflection、refraction 的参数变化；`raytrace` 在命中材质允许时最多追加 3 次反射或折射，按 `1-density` 衰减，并用 inside 状态切换折射率和法线方向。它适合作为 IBL PBR 之前的 BRDF 公式实验。
+
+质量边界：源码未见明确许可证。场景没有 BVH、没有能量严格守恒、也不是随机路径追踪；教学书应把它定位为参数可视化 ray tracer，而不是实时引擎 PBR 完整实现。

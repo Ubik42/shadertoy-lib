@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code_tutorial
 - 标签建议：fractal texturing、LOD blending、textureGrad、mipmap、procedural material scale、tutorial。
 - 手册中建议配 `log(depth) -> floor/fract -> uv/exp(level)` 的示意。
 - 可和 Filtered Grid 对比：一个混合尺度，一个解析过滤周期线条。
+
+## 质量审计记录
+
+审计结论：这是一个纹理 LOD/尺度混合教学案例，源码没有明确统一许可证。它适合放在 texture sampling 章节，解释自然纹理如何通过多尺度混合维持远近细节。
+
+教学拆解应按 `depth -> log(depth) -> floor/fract -> three uv scales -> textureGrad` 讲：三次指数尺度采样负责尺度连续性，显式梯度负责稳定 mip 选择。左右分屏展示普通 mip 与 fractal texturing 的区别，是很好的教学结构。
+
+质量边界：砖、文字、UI 等有固定语义尺寸的纹理不适用；额外三次采样有成本。手册中应强调它解决的是自然纹理尺度问题，不是通用纹理增强器。

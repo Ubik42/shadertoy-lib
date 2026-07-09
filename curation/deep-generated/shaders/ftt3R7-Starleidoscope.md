@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：starfield、kaleidoscope、mirror folding、cell random、flare、music hue modulation。
 - 前端索引要保留 `music` 输入，但说明无音乐时主体结构仍可见。
 - 可与纯星空 shader 对比，强调折叠坐标先于星层采样会得到万花筒对称。
+
+## 质量审计记录
+
+审计结论：这篇应归入 music-modulated starfield kaleidoscope / mirror-folded coordinate system / cell-random flare layers。它真实采样 `music`，但音乐只调制星点色相，不驱动几何结构。
+
+教学手册中建议先讲星层基础：`Star` 用 `0.02/d` 做星核，再用 `abs(uv.x*uv.y)` 构造十字 flare，并旋转 45 度叠第二组光芒；`StarLayer` 在当前 cell 和 8 邻域中放随机星点，避免 cell 边缘断层。随后讲万花筒坐标：先 `uv.x=abs(uv.x)`，再用两个法线方向做反射折叠，把平面限制到三角 wedge 并重复反射；最后用 10 层 scale/depth/fade 叠出星云纵深。
+
+质量边界：源码未见明确许可证。前端应标 `music` 输入，但分类应写成“音频调色/闪烁增强”，不是节拍同步或频谱驱动；无音乐时主体几何和星层仍然可见。

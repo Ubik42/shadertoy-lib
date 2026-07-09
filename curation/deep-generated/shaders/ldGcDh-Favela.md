@@ -103,3 +103,11 @@ Favela 是一个“六边形网格里的等距城市生成器”。它没有真�
 - Generated card: `curation/generated/shaders/ldGcDh-Favela.md`
 - Local folder: `assets/love-top-1000/000143-ldGcDh-Favela`
 - Thumbnail: `assets/love-top-1000/000143-ldGcDh-Favela/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 的六边形等距 2D 程序城市插画案例，JSON 声明 musicstream 但当前 GLSL 未采样音频。它应放在 2D 伪 3D 城市/tile world/程序插画章节。
+
+教学拆解应以 `getHex` 为根：连续坐标被映射到最近六边形中心，`h.xy` 是局部坐标、`h.zw` 是 tile id；hash/noise 由 id 决定空房、坡地、树、窗户、屋顶设施和翻转。`pol.x` 把六边形局部区域切成右墙、左墙、屋顶三面，`dfDiamond/rect/stripes` 在各面绘制门窗、水箱和墙面纹理，最终 day/night 只在颜色层混合并点亮窗户。
+
+质量边界：无真实 3D 几何，不能自由旋转相机；musicstream 缺失不影响当前画面，但会影响能力矩阵解读。手册中应明确“声明输入未采样”的媒体边界，并保留授权提示。

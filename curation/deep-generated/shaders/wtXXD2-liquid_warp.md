@@ -120,3 +120,11 @@ col = mix(col, vec3(0), smoothstep(0.7,0.8,noise) * smoothstep(0.8,0.7,noise));
 ### 学习建议
 
 建议把 `pattern` 分阶段可视化：先输出 `q`，再输出 `r`、`g`，最后输出主 noise。这样能直观看到每层 warp 增加了什么结构。迁移到前端背景或材质时，把 `5.5*g` 的强度、暗线阈值和配色暴露成参数，并确认 `iChannel0` 噪声资源稳定。
+
+## 质量审计记录
+
+审计结论：这是纹理 value noise 驱动的多层 domain warping 液态抽象纹理案例，应放在 material.postprocess-color / recursive domain warp texture 节点。它不是物理流体，复杂流动感来自 q/r/g 三层 fbm 向量场逐级改写采样坐标。
+
+教学拆解应把 `pattern()` 作为主线：基础 `noise()` 从 `iChannel0` 做 value noise，`fbm()` 用旋转矩阵叠 6 个 octave；`q=fbm(p)` 提供大尺度流向，`r=fbm(p+4q+time)` 形成二级卷曲，`g=fbm(p+2r+time)` 生成细节拉丝，最终 `fbm(p+5.5g-time)` 得到主标量。颜色不仅用主 noise，也用 `q/r/g` 中间场参与混色，阈值 `smoothstep` 压出暗线。
+
+质量边界：资源噪声、配色和暗线阈值强手调，缺少导数 AA。手册中应作为 domain warping 基础范例，并要求逐层可视化 q/r/g。

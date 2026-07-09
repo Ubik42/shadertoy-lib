@@ -61,6 +61,14 @@ Realistic Eye 应作为“复杂有机材质拆层”的重点案例，而不是
 - 前端若支持 keyboard texture，可把这些 debug 开关暴露成 UI，以便教学对比。
 - 后续复刻只应实现机制示例，避免直接照搬完整源码。
 
+## 质量审计记录
+
+审计结论：这是复杂有机材质分层与调试开关体系案例，源码没有明确统一许可证。它应作为眼球/湿润透明材质的学习样本，而不是单纯 SDF 球体。
+
+教学拆解应分层讲：`Isosurface` 定义眼球与角膜鼓包，`GetEyelidMask` 裁出上下眼睑轮廓，`Shading` 里再按角膜折射、虹膜极坐标纹理、fake photon mapping、巩膜血丝、近似 SSS、sky reflection 和 Fresnel 逐层叠加。keyboard texture 的开关体系可用来做逐层教学。
+
+质量边界：光学效果是艺术近似，默认预览不覆盖所有 debug 模式，后续复刻应实现机制而非照搬源码。手册中应安排“从白球到可信眼球”的逐层构建练习。
+
 ## 复核证据
 
 - 本地截图：`artifacts/render-samples/XsfGWj-Realistic_Eye.png`

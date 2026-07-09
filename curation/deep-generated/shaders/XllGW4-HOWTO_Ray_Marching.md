@@ -7,7 +7,7 @@ author: MichaelPohoreski
 source_url: https://www.shadertoy.com/view/XllGW4
 local_folder: assets/love-top-1000/000317-XllGW4-HOWTO_Ray_Marching
 render_sample: artifacts/render-samples/XllGW4-HOWTO_Ray_Marching.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_raymarching_lesson_framework_quality
 ```
 
 ## 视觉判断
@@ -54,3 +54,13 @@ deep_status: reviewed_visual_and_code
 - 可生成 lesson 分组索引：primitive、CSG、domain op、deformation、material。
 - 前端若支持宏重编译，可把 `LESSON` 做成教程切换控件。
 - 与 `Raymarching - Primitives`、`Menger Journey`、`Neural Stanford Bunny` 建立前后关系。
+
+## 质量审计记录
+
+这篇应作为“Ray Marching 教程框架/路线图”，而不是按默认截图归类为玻璃球作品。默认 `#define LESSON 1` 只显示第一课球体，源码真正价值是用一个 renderer 承载 primitives、CSG、domain transform、重复、形变、位移、混合、反射和透明等课程。
+
+结构上，`draw(vec3 p)` 是 lesson 变化点，`DE()`、`march()`、`normal()`、`getMaterial()`、`getReflection()`、`getTransparency()` 和 `getRayColor()` 组成相对固定的渲染管线。这个分层非常适合教学：先固定 raymarch/normal/shading，再只替换距离场定义。
+
+课程表本身可以直接转成学习地图。1-12 课是基础 primitive，13-15 是布尔运算，16-22 是平移/旋转/缩放/重复，23-31 是 bend/twist/displacement/blend，101-102 进入玻璃/水晶材质。部分 lesson 标注 `fix`，因此应当作为概念目录和练习场，而不是完备生产库。
+
+源码未发现标准开源许可声明；同时引用多个外部学习资料。教材可引用其课程组织方式和源码结构，前端若支持宏切换，可以把 `LESSON` 做成互动控件。

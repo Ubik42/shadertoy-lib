@@ -78,6 +78,13 @@ Sound pass 很简单但分类上重要。`mainSound()` 不是外部 musicstream�
 - 可作为“水下氛围 + shader 声音”的代表样本加入 audio 查询回归。
 - 二次深读时重点看 `fibonacci_blur()` 链路和 `dist()`/`normal()` 的水体近似。
 
+## 质量审计记录
+
+- 分类确认：当前 `natural.water-ocean` 合理，但它更准确的教学标签应是“水下氛围 + 多级模糊后处理 + shader 合成声音”。它不是海面波浪或真实 ocean renderer。
+- 技术可信度：现有分析正确区分了 Buffer A 的水体近似、多级 `fibonacci_blur()`、最终 bloom 合成和 Sound pass。需要持续标注 `dist()` 不是严格 SDF，声音也不是 FFT 音乐驱动。
+- 学习价值：适合作为跨 pass 管线案例。读者可以从主渲染、两级 blur、最终合成、Sound pass 这条链路理解 Shadertoy 多缓冲如何把简单水面扩展成完整氛围。
+- 对照关系：可和 Seascape/海面几何案例区分，也可和 Audio Eclipse/Fractal Audio 对照。前者讲水面形体，本篇讲水下包裹感和声音氛围；音频案例里本篇负责展示“自己合成声音”而不是“读取音乐”。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/NdBBzm-Submerge.md`

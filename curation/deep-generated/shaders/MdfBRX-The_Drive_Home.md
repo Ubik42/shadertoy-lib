@@ -7,7 +7,7 @@ author: BigWings
 source_url: https://www.shadertoy.com/view/MdfBRX
 local_folder: assets/love-top-1000/000789-MdfBRX-The_Drive_Home
 render_sample: artifacts/render-samples/MdfBRX-The_Drive_Home.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_rain_bokeh_no_audio_dependency_quality
 ```
 
 ## 视觉判断
@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：没有模型、贴图或真实城市资产。shader.json 声明了外部 musicstream ch0，但源码没有采样 `iChannel0`；音乐是观看语境，不是当前画面依赖。
 - 当前预览问题：本地静帧足以复核雨滴、散景和车灯抽象结构；缺失外部音频不应阻塞视觉索引。
 - 后续排查动作：导出不同 `iTime` 下雨滴滑落和车灯位置变化；知识库拆“屏幕空间雨滴折射偏移”“ray-to-point bokeh traffic”“无几何夜景摄影化”三个条目。
+
+## 质量审计记录
+
+这篇应作为“后处理/摄影化构图”的重点案例，而不是城市建模或真实车辆渲染。预览图已经说明核心：没有道路网格、车体模型或真实街景，只有挡风玻璃雨滴、远处车灯散景、暗部天空和车内视角共同组成雨夜驾驶感。
+
+源码验证了 `musicstream` 只是元数据和观看语境，当前 `image.glsl` 没有采样 `iChannel0`；因此音频缺失不会影响视觉分析。真正的结构是 `CameraSetup` 先把 `GetDrops` 生成的屏幕空间雨滴偏移注入相机射线，再用 `StreetLights`、`HeadLights`、`TailLights`、`EnvironmentLights` 循环叠加不同颜色和位置的 bokeh 光斑。`BokehMask` 基于 ray 到点的距离，给“没有几何的交通灯”提供空间纵深。
+
+教学上应强调它的可迁移价值：用摄影语言代替完整场景建模，先抽象出镜头前景层、焦外光源层、颜色叙事和运动暗示。授权是 CC BY-NC-SA，适合做思路解析和重写练习；如果做项目复用，应重新实现雨滴网格、点线散景和灯光节奏，不直接搬源码。

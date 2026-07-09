@@ -49,3 +49,11 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 - 资源判断：`shader.json` 声明外部 musicstream ch0，但源码没有采样 `iChannel0`；音乐是观看语境，不是视觉依赖。没有模型或贴图资源。
 - 当前预览问题：截图可信，但外部音频缺口和 CC BY-NC-SA 权限需要在知识库中标为 restricted-learning，不进入可直接复用代码库。
 - 后续排查动作：导出 spread 强弱、不同 cell/base-pair 的截图；知识库拆“atom sphere molecule SDF”“repeated strand cell skip acceleration”“material query separated from distance query”三个条目。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 授权的原子级 DNA SDF 案例，musicstream 未被源码采样，视觉主体完全由原子球集合和重复螺旋结构生成。它适合做 restricted-learning 的分子建模案例。
+
+教学拆解应分三层：A/T/C/G 与 Backbone 的原子球集合和 bounding sphere 粗排除；`map` 用 cell hash 选择碱基对、翻转方向和链间 spread；`castRay` 在重复 grid 中远离 strand 时跳到 cell boundary，减少空场步进。命中后再调用带颜色查询的 `map`，体现距离查询与材质查询分离。
+
+质量边界：原子位置和化学精确度不能保证，SDF 原子集合仍然很重；授权和分子/音乐语境需要保留。手册中应强调这是视觉化分子 renderer，而不是科学分子可视化工具。

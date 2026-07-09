@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：TV glitch、static noise、vertical jerk、RGB offset、scanline、postprocess。
 - 手册中建议逐层截图或说明：原图、x fuzz、y jerk、static、RGB split、scanline。
 - 前端可标注“依赖 iChannel0 输入图像”，避免空输入时误判为黑屏。
+
+## 质量审计记录
+
+审计结论：这是一个 video 输入依赖的 TV glitch 后处理案例，源码没有明确统一许可证。它的价值在模块化分解老电视故障，而不是模拟完整 CRT 信号链。
+
+教学拆解应逐层讲开关：vertical movement/jerk 改 yOffset，horizontal fuzz 做行偏移，staticV 生成横向雪花，RGB 三通道错位采样制造色散，scanline 再压暗高频横线。每层都可以单独观察，适合做后处理拆解。
+
+质量边界：依赖有效 `iChannel0` 视频/图像；没有曲面 CRT、磷光衰减或模拟电路模型。手册中应把它放在 image/video postprocess，而不是场景渲染。

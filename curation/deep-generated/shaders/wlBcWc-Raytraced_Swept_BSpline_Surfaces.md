@@ -74,3 +74,10 @@ draft_source: curation/generated/shaders/wlBcWc-Raytraced_Swept_BSpline_Surfaces
 - 源码关键点：`coeffsForCP`、`intersectSection`、`solve_quartic`、`traceSurface`、`traceScene`、`render` 是阅读主轴。
 - 资源判断：没有模型资源；所有器皿由 B-spline 控制点数组程序生成。外部资源用于环境、地面和抖动。
 - 后续可扩展笔记：拆成“B-spline profile to surface of revolution”“quartic ray intersection stability”“transparent vessel material stack”“analytic geometry vs raymarching”四个技术卡。
+
+## 质量审计记录
+
+- 分类确认：应放入解析几何/曲线曲面求交章节，同时挂接透明折射材质。它不是 SDF raymarch，也不是 mesh 模型，而是 B-spline 旋转曲面解析 ray tracing。
+- 技术可信度：现有分析准确覆盖二次 B-spline profile、section 局部性、quartic 求交、bounds 剔除、法线解析构造、透明器皿材质和资源依赖。需要在手册中明确数值稳定性是核心难点。
+- 学习价值：非常适合作为“raymarch 之外的程序几何”案例。学习者能看到曲线控制点如何变成可精确求交的平滑器皿。
+- 对照关系：可与解析球/盒求交、SDF 玻璃、A Lonely Diamond 和曲面 ray tracing 案例对照；本例负责 B-spline 旋转体与四次方程求交。

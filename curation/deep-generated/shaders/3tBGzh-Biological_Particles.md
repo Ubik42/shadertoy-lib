@@ -106,3 +106,11 @@ Image pass 只显示结果：取 `B(U)` 的最近粒子，hash id 得到颜色�
 - Generated card: `curation/generated/shaders/3tBGzh-Biological_Particles.md`
 - Local folder: `assets/love-top-1000/000140-3tBGzh-Biological_Particles`
 - Thumbnail: `assets/love-top-1000/000140-3tBGzh-Biological_Particles/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是四缓冲反馈驱动的粒子群落/扩散场模拟案例，应放在 systems.simulation-fluid-particles 的高级 feedback simulation 节点。它不是普通彩色 Voronoi、也不是真实生物学模型，学习重点在 pass 闭环。
+
+教学拆解应按状态图讲：Buffer A 保存速度/流体状态并从 hormone 梯度获得反馈力；Buffer B 通过最近站点传播维护粒子归属区域并让粒子随速度场移动；Buffer C/D 对粒子 id hash 得到的四通道 signature 做横向、纵向 blur 与记忆累积，形成 hormone 场；Image 只负责把最近粒子 id 和距离转成颜色。真正的复杂行为来自 A/B/C/D 相互读写，而不是最终显示 pass。
+
+质量边界：它对 pass 顺序、ping-pong、精度和初始重置非常敏感，单张截图也无法表达吞并和扩散过程。手册中应配短视频/帧序列和 buffer 状态图，避免逐行读短代码却看不懂系统行为。

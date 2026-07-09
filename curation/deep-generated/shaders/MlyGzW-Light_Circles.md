@@ -89,3 +89,10 @@ Light Circles 是一个 19 行极简日食 halo shader。它用 `distance(normal
 `distance(normalize(uv), uv)` 是很好的短公式教材。`normalize(uv)` 找到同方向单位圆上的点，和当前 `uv` 的距离就是径向离圆边有多远；倒数后，圆边自然成为高亮环。这个公式比一开始写多个 `smoothstep` 更能说明为什么边界附近会亮。
 
 它也适合拿来讲工程补全：真实项目里会给分母加 epsilon、做 clamp/tone mapping、加抗锯齿和曝光控制。但教学顺序应该先保留这个裸公式，让读者看到奇异值带来的 halo，再逐步加安全处理。这样比直接给出完整 bloom pipeline 更生动。
+
+## 质量审计记录
+
+- 分类确认：应放在基础 shaping/2D glow 入门案例。它不是物理日食或 bloom pass，而是倒数距离奇异值生成光环。
+- 技术可信度：已有分析准确说明 `distance(normalize(uv),uv)` 的圆边距离、`1/distance` halo、鼠标 offset 和裸亮度风险。需要强调工程中要补 epsilon/clamp/AA。
+- 学习价值：适合让初学者把距离函数和发光峰值建立直觉联系，再进入 bloom、体积光和镜头眩光。
+- 对照关系：可与 Glowing Offset Triangles、程序圆形 mask、bokeh blur 和 glow accumulation 案例对照；本例代表最小 halo 公式。

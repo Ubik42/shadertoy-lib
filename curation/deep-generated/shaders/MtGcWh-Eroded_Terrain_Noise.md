@@ -67,3 +67,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/MtGcWh-Eroded_Terrain_Noise.md`
 - Local folder: `assets/love-top-1000/000125-MtGcWh-Eroded_Terrain_Noise`
 - Thumbnail: `assets/love-top-1000/000125-MtGcWh-Eroded_Terrain_Noise/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是程序地形侵蚀噪声的算法工具条目，应放在 natural.terrain-landscape / derivative driven erosion noise 节点。它默认展示 heightmap，不是完成景观；教学重点是解析导数如何驱动沟壑方向。
+
+教学拆解应从 Buffer A 开始：`noised()` 提供带解析导数的基础 gradient noise；`mountain()` 先生成基础高度和斜率，再由导数构造沿坡方向；改写自 Gavoronoise 的 `erosion()` 接收方向并返回导数，每一层 erosion 的导数继续影响下一层方向，于是沟壑会分叉并顺坡流动。Buffer 输出高度和导数/法线数据，Image pass 可用宏切换 heightmap、简单 3D visualization 或 shaded map。
+
+质量边界：主体为 MIT，但 erosion 组件改写自 CC BY-NC-SA 3.0，需要混合授权标记；3D march 只是调试展示。手册中应把它作为“先生成地形数据，再讨论渲染”的算法页。

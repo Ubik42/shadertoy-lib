@@ -113,3 +113,10 @@ O = smoothstep(.5,.49,O.wwww) * O.yzww;
 ### 学习建议
 
 读源码时先只显示 `O.wwww`，观察距离场在两个字符之间如何变形；再恢复 `smoothstep` 看边界生成。练习可以比较线性 morph 和注释中的 quadratic morph，并故意改阈值宽度，理解距离场抗锯齿和形变残影之间的关系。
+
+## 质量审计记录
+
+- 分类确认：应归入 shader 应用/UI/SDF 字体动画章节。它不是完整排版系统，而是距离场字形之间的 morph 演示。
+- 技术可信度：已有分析准确覆盖 16x16 图集采样、`textureGrad`、字符编号、距离值混合、反向 smoothstep、编号和标题复用。需保留字体图集通道约定与许可待查提醒。
+- 学习价值：适合讲“混合距离场再阈值化”的形变思想。读者能把它迁移到图标、mask、SDF boolean 动画和字体特效。
+- 对照关系：可与 Pangram、Shadertext proportional spacing、Digital Rain、2D SDF Toy 对照；本例代表纹理 SDF 字形 morph。

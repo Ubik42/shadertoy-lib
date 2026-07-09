@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/3c2fz1-Root_Sanctum.md`
 - Local folder: `assets/love-top-1000/000146-3c2fz1-Root_Sanctum`
 - Thumbnail: `assets/love-top-1000/000146-3c2fz1-Root_Sanctum/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是路径飞行隧道、重复根须管线、分形洞壁和 glow 累积组合案例，源码没有明确统一许可证且依赖纹理。它应放在有机隧道/程序管网章节。
+
+教学拆解应从 `P(z)` 开始：路径函数同时驱动相机位置和朝向，形成连续穿行；`fractal` 用多次 `abs(sin(p))-1` 和反比缩放生成洞穴表面；`root` 用重复局部 xy、随 z 旋转的细管形成根须；`map` 用 smooth min 融合洞壁和根系，并用 `hitRoot` 做材质分层。march 中的亮度累积提供绿色雾光。
+
+质量边界：全局材质标记扩展性弱，纹理缺失会削弱表面质感，光照偏风格化。手册中应把它与 `Entangled Vines`、路径隧道模板和根系/管网类样本建立关联。

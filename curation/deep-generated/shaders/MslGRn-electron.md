@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：解析球相交、加性体积、电子云、等离子丝、奇异噪声、鼠标旋转缩放。
 - 教学中应强调包围体裁剪采样区间的价值。
 - 可与 Ball Of Fire、Cloudy Shapes、星云体积效果对比不同体积累积方式。
+
+## 质量审计记录
+
+审计结论：这篇应归入 analytic bounded additive volume / singular fbm plasma strands / energy-orb visual effect。它不是电子物理模拟，而是在解析球体内部采样奇异化噪声，做出蓝青等离子体团。
+
+教学手册中建议先讲包围体优化：`intersectSphere` 求相机射线与半径 0.5 球的 `tmin/tmax`，循环只在球体区间内走 `SLICES=50` 次；每个采样点用 `s=(0.5-length(curpos))*2` 的平方作为径向 falloff。密度部分三层循环把 `fbm(5.0*curpos*b + time/b)` 映射成 `1/abs(...)`，噪声接近零的位置形成极亮丝线；颜色用 `gradient(s)` 从中心蓝到外层青绿，最后直接 `col.rgb += gradient(s)*max(d*s,0)` 加性累积。
+
+质量边界：源码未见明确许可证。它没有吸收、阴影、相函数或 alpha 排序，只是视觉化 additive volume；学习书中应把它和 Ball Of Fire、星云、Cloudy Shapes 放在“体积累积方式对比”里，而不是物理散射章节。

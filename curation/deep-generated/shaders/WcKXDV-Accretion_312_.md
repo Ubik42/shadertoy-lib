@@ -52,3 +52,10 @@ Accretion [312] 是“短码吸积盘/折射环”的公式样本。它不做光
 - 教学书中建立“公式吸积盘 vs 物理吸积盘”的对照小节。
 - 可补“把迭代号加入 turbulence 为何产生折射感”的文字示意。
 - 前端标签建议补 code-golf-accretion、polar-ring-formula、iteration-phase-refraction。
+## 质量审计记录
+
+审计结论：这篇应归入 code-golf accretion / polar ring formula，而不是物理黑洞或真实吸积盘。画面中的黑洞感来自极坐标环空间、深度错相 turbulence 和高亮压缩，不包含引力透镜、温度盘或相对论红移。
+
+教学手册中建议拆成三步：先用 `atan(p.y/.2,p.x)` 与 `length(p.xy)-5.-z*.2` 把采样点变成环带坐标；再把外层 raymarch 迭代号 `i` 加入 `sin(p.yzx*d+iTime+.3*i)`，让不同深度的扰动相位错开，形成类似折射的扭曲；最后用 `length(vec4(.4*cos(p)-.4,p.z))` 作为亮环距离，并用 `cos(p.x+i*.4+z+...)` 调色。它适合放在“短码如何用变量复用制造空间错觉”的章节。
+
+质量边界：源码来自 Xor/Twigl 链接，未见明确许可证。它的学习价值在公式结构，不应与 Kerr-Newman Black Hole 这类物理模拟混在同一个难度层级。

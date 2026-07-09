@@ -52,3 +52,10 @@ Noise animation - Flow 是 nimitz flow-noise 系列里偏“旋涡图形化”�
 - 教学书中建立 nimitz flow-noise 小节，对照 gradient advection、normalized grid swirl、spiral mask 三个要素。
 - 可补参数对照表：Lava 的 `.77` 平流强度 vs Flow 的 `.5` 和 normalize。
 - 前端标签建议补 flow-noise-series、normalized-vector-field、spiral-mask、cc-by-nc-sa。
+## 质量审计记录
+
+审计结论：这篇应归入 nimitz flow-noise series / normalized vector-field swirl / spiral mask。它和 Lava 是同一系列，但通过归一化 grid 向量场和对数螺旋遮罩，把普通流动纹理变成强主题图形。
+
+教学手册中建议和 Lava 做参数对照：本篇 `grid(p)=sin(p.x)*cos(p.y)` 产生人造方向场，`normalize(gr)*0.4` 牺牲幅度信息以强化旋涡；`p=mix(bp,p,.5)` 比 Lava 的 `.77` 更弱，避免方向场完全拖垮纹理；`spiral` 用 `log(r)` 与 `atan` 构造对数螺旋距离，最终 `rz *= (6.-spiral(p,3.))*.9` 叠出亮火线。它是“把程序纹理加一个几何主题”的好例子。
+
+质量边界：源码为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。前端应与 Lava 合并到 flow-noise 教学组，并标注 normalized vector field 不是通用最佳做法，而是偏视觉化的选择。

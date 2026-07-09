@@ -84,3 +84,11 @@ Pass 结构如下：
 ### 学习建议
 
 本地测试时必须人工按键抽检三行语义：长按看 row 0，单次按下看 row 1，切换态看 row 2。这个条目应保留在知识库的运行能力测试集中。
+
+## 质量审计记录
+
+审计结论：这是 Shadertoy keyboard texture 的基础输入教程，应放在 systems.shader-app-game-ui / input uniforms keyboard 节点。它不是视觉特效，而是验证 renderer 是否正确提供 256x3 键盘状态纹理的基准样本。
+
+教学拆解应从纹理语义讲：key code 是 x 坐标，row 0 表示当前按下，row 1 表示本帧 keypress，row 2 表示 toggle；源码用方向键 37/38/39/40 和 `texelFetch(iChannel0, ivec2(KEY,row),0).x` 精确读取状态。画面中的填充圆、外环、内环分别可视化三行状态，因此长按、单击和切换态是否正确一眼可见。
+
+质量边界：静态缩略图只能看到默认暗态，必须人工按键才能验证。手册中应把它和 Time/Mouse 输入教程并列，并保留为本地运行能力测试条目。

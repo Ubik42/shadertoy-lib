@@ -50,3 +50,11 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 - 标签建议：SDF 角色雕刻、解剖分块、smooth boolean、polar repetition、头骨、牙齿重复。
 - 手册中应把头骨拆成“脑颅、面中部、颌骨、孔洞、牙齿”五类 SDF 操作讲。
 - 可与材质型骷髅 shader 区分：本条主要教形体建模，不教骨质 PBR。
+
+## 质量审计记录
+
+审计结论：这篇应归入 anatomical SDF sculpting / character-form distance modeling。它比“基础 SDF primitive 组合”更进一层，重点是把头骨按解剖结构拆成若干可控部件，再用 smooth boolean 和局部坐标变换雕刻。
+
+教学手册中建议按形体部位讲，而不是按函数顺序逐行讲：脑颅 ellipsoid 与底部/额头切割，太阳穴和侧面 capsule subtraction，上颌 hollow sphere，颧骨和 zygomatic arch，鼻孔和眼窝 subtraction，下颌父级旋转，最后用 `pModPolar(...,32.0)` 生成上下牙齿。渲染层只有 Fresnel、眼球亮度、白雾和 gamma，正好让学习重点停在 SDF 形体。
+
+质量边界：源码标注 CC BY-NC 4.0，适合非商业学习引用；没有贴图资源，鼠标只影响观察角度。`RM` 每步分别调用 `map(p).x` 和 `map(p).y`，清晰但重复计算；它是雕刻结构样本，不是高效通用角色渲染器。

@@ -50,3 +50,11 @@ Image pass 读取 Buffer A 到 `sliderVal`，如果当前像素在 slider 区域
 - 标签建议：feedback slider、interactive shader、spiral galaxy、volume march、dust noise、alpha compositing。
 - 手册中建议画出 Buffer A 状态回读与 Image pass 参数消费关系。
 - 前端可标注“交互依赖 Buffer A feedback”，便于排查本地预览能力。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 授权的交互式体积星系案例。它的教学价值一半在 slider feedback buffer，一半在螺旋臂距离场与 alpha 累积体积渲染。
+
+教学拆解应先讲 Buffer A：四个 slider 值写在反馈纹理首像素，并通过鼠标区域更新；Image pass 从 `iChannel2` 读回参数。星系本体再讲 `spiralArm` 的角度/对数半径周期公式、`fbmdust` 的尘埃扰动、`dfGalaxy` 两组旋臂合成，以及只在包围球/薄盒交区内 march 的优化。
+
+质量边界：slider 交互依赖 feedback 能力；体积密度是美术模型，不是天体物理。前端预览如果不能拖动 slider，也仍应显示四个参数默认值和 UI 状态来源。

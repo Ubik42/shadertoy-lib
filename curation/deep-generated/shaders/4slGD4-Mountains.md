@@ -7,7 +7,7 @@ author: Dave_Hoskins
 source_url: https://www.shadertoy.com/view/4slGD4
 local_folder: assets/love-top-1000/000304-4slGD4-Mountains
 render_sample: artifacts/render-samples/4slGD4-Mountains.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_heightfield_mountains_musicstream_unused_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,13 @@ deep_status: reviewed_visual_and_code
 - 资源判断：没有模型资源；`iChannel1` 纹理参与地形/水面细节采样。外部 musicstream ch0 在 `shader.json` 中声明，但源码没有采样 `iChannel0`，不影响视觉主体。
 - 当前预览问题：截图可信；音频缺口只影响资源完整性记录，复用风险主要来自 CC BY-NC-SA 3.0 和早期地形 renderer 参数耦合。
 - 后续排查动作：导出 Terrain/TreeLine/Water/Fog 分层截图；知识库拆“height-field march plus binary subdivision”“tree-line from height/noise/slope”“terrain pass precision split”三个条目。
+
+## 质量审计记录
+
+这篇应归入“高度场山地/森林/海岸综合场景”。它的 `shader.json` 声明了 musicstream，但视觉源码没有采样 `iChannel0` 音频；本地预览标签显示 musicstream 只是资源完整性信息，不应把它归为音频响应 shader。
+
+地形管线是核心。`Terrain()` 用多层噪声生成低成本高度，`Map()` 把 `p.y - Terrain(p.xz)` 与 `Trees()` 合成用于粗步进，`Terrain2()` 用于更高精度法线/材质。`Scene()` 先按高度差行进，接近地表后用 `BinarySubdivision()` 在前后两个 t 值之间二分细化命中位置。
+
+自然场景可信度来自多层语义：tree line 由高度、噪声和坡度近似生成，水面在低高度处做反射和 glint，`GetClouds()` 生成淡云，`CameraPath()` 和前方多个 terrain sample 稳定飞行高度。它适合和 `Canyon` 对照：`Canyon` 更强调地形纹理过滤，`Mountains` 更强调森林/海岸/飞行镜头综合组织。
+
+源码声明 CC BY-NC-SA 3.0，适合作为本地学习材料；直接进入商用、训练或可复用代码库需要按许可处理。

@@ -45,3 +45,11 @@ Common pass 实现了 `inverseSF`，来自 spherical Fibonacci mapping 论文，
 - 源码确认：Common 的 `inverseSF()` 把球面方向映射到 spherical Fibonacci 近邻点；Image 的 `dist()` 按半径旋转空间，用 `inverseSF(normalize(p), 35.0, q)` 决定触须方向和长度；`bump()` 只在法线估计中做 3 层 volume fbm；`render()` 先做包围球求交，再 80 步 raymarch。
 - 当前预览判断：如果重渲染仍报错，优先修本地 GLSL 对 `sampler3D textureLod` 的声明/宏替换；如果能编译但黑屏，再看包围球求交和 volume 纹理采样是否全 0。
 - 后续动作：知识库可拆“spherical Fibonacci placement”“normal-only volume bump”“bounding sphere clipped raymarch”。
+
+## 质量审计记录
+
+审计结论：这篇应归入 spherical Fibonacci placement / organic tentacle SDF，但当前本地样张仍是黑屏，应在前端明确标为“源码已分析、预览待修”。黑屏不代表 shader 无内容，源码已经能确认它使用球面 Fibonacci 近邻点在中心球体上均匀分配触须。
+
+教学手册中建议拆三层：Common 的 `inverseSF` 把任意方向映射到最近的球面 Fibonacci 点和 ID；Image 的 `dist` 先按半径扭转空间，再用点 ID 决定触须长度、基部连接和末端球；`bump` 只在法线计算中采 `sampler3D textureLod` 做体积 fbm 细节，因此主 marching 稳定，表面又有纹理。包围球求交则限制了 80 步 raymarch 的有效区间。
+
+质量边界：源码未见明确许可证，且预览失败原因与 volume texture overload/本地渲染链路有关。它适合作为“均匀球面分布如何驱动 SDF 触须”的学习案例；在预览修复前不应作为视觉完成度案例或封面推荐。

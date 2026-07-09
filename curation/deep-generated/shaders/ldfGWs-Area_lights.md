@@ -107,3 +107,10 @@ float roughness = 0.7 - clamp(0.5 - dot(albedo, albedo), 0.05, 0.95);
 ### 学习建议
 
 建议先只读 `sphereLight`，确认 closest point 和 `alphaPrime` 的意义；再读 `tubeLight`。改参数时先固定 roughness 和 albedo，只改 `sphereRad/tubeRad`，这样能直接看到光源尺寸如何扩宽高光。
+
+## 质量审计记录
+
+- 分类确认：保持在 `material.pbr-brdf` 下是合理的。它的核心不是 SDF 场景本身，而是球形面积光、管状面积光与 GGX/Schlick/Fresnel 高光近似的组合。
+- 技术可信度：现有分析抓住了 `sphereLight`、`tubeLight`、`alphaPrime` 和 closest point 这几个关键点。需要在教学书里明确它是实时近似，不是严格面积光积分，也不包含完整遮挡、能量守恒或多重散射。
+- 学习价值：适合作为“点光源高光 -> 有尺寸光源高光”的过渡案例。读者可以直接观察光源半径、粗糙度、法线扰动和环境贴图式地面细节如何共同改变高光形态。
+- 对照关系：可和解析直接光照、Fresnel 透明材质、普通 Blinn/Phong 高光案例并排讲。它补上的知识点是“反射方向命中的是光源形体上的最近点，而不是抽象点光中心”。

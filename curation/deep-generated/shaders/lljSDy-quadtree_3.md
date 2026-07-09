@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：quadtree、空间细分、局部坐标递归、数据结构可视化、极短代码。
 - 教学中应说明它是概念图，不是工程级 quadtree 数据结构。
 - 可与 BVH、octree、mipmap/LOD、clipmap 放在“空间层级”章节。
+
+## 质量审计记录
+
+审计结论：这篇应归入 spatial hierarchy visualization / quadtree local-coordinate recursion / compact teaching shader。它不是工程级 quadtree 存储，而是用 fragment shader 循环画出对象驱动局部细分的概念图。
+
+教学手册中建议讲“像素和对象一起进入子格”：`U` 是当前像素局部坐标，`P` 是运动圆心，`r` 是半径；每层先用 `min(U,1-U)` 画 cell 边界，再用 `length(P-.5)-r > .7` 判断当前 cell 是否远离对象。需要细分时，`step(.5,U)` 选子象限，`U = 2*U - fU`、`P = 2*P - fU` 同时映射到子格，`r *= 2` 保持尺度一致。
+
+质量边界：源码未见明确许可证。学习书中应把它定位为数据结构概念可视化，不能当作实际碰撞、渲染加速或稀疏存储实现；后续可连接 BVH、octree、clipmap、mipmap 的空间层级思想。

@@ -66,3 +66,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/Wcc3z2-Waveform_315_.md`
 - Local folder: `assets/love-top-1000/000146-Wcc3z2-Waveform_315_`
 - Thumbnail: `assets/love-top-1000/000146-Wcc3z2-Waveform_315_/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 code-golf 风格的程序波形霓虹视觉，当前不是 audio-reactive shader。它应放在“音频视觉语言/程序波形”章节，而不是音频输入支持样本。
+
+教学拆解应把压缩循环还原成三部分：外层 raymarch 推进 depth，内层倍频正弦/余弦累加扰动 y 坐标形成声波线，镜像折叠制造下方柔化反射，`cos(vec4 phase)` 调色和 `tanh` 压缩形成霓虹 glow。被注释的 `iChannel0` 音频采样只能作为未来改造入口。
+
+质量边界：无真实 music/musicstream/mic 输入，不会随声音变化；代码变量复用强，适合先写语义展开版。手册中应明确标注 audio-like 与 audio-reactive 的区别。

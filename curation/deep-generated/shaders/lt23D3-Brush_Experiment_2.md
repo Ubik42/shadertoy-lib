@@ -118,3 +118,11 @@ Brush Experiment 2 是一个 2D 程序笔刷实验。它把任意线段旋转到
 ### 学习建议
 
 练习时先固定一条水平线，只调 `dtoa(d, amount)` 观察边缘如何变软；再加入 `posInLine` 让尾部变干；最后添加多尺度噪声。曲线扩展的下一步不是改颜色，而是先为二次/三次 Bezier 写出可靠的距离和路径参数。
+
+## 质量审计记录
+
+审计结论：这是 2D 程序笔刷的最小模型案例，源码没有明确统一许可证。它应放在 composition.style-illustration / procedural brush stroke 节点，而不是普通 SDF 字体或真实绘画模拟。
+
+教学拆解应抓住两个核心量：`colorBrushStroke` 先把任意线段旋转到局部轴对齐空间，`sdAxisAlignedRect` 提供像素到笔画几何的距离；`posInLine` 表示沿路径进度，用来控制 wobble、尾部干湿和透明度。多尺度 `noise01` 负责纤维、中频纹理和低频浓淡，`uvPaper` 保持纸面坐标用于渗墨随机，避免纹理跟随笔画一起旋转。
+
+质量边界：当前只支持单帧直线 stroke，没有历史累积、速度采样、湿墨混合或曲线参数。手册中应把它作为“distance-to-stroke + path-progress”的基础，再接 Bezier 距离/参数扩展。

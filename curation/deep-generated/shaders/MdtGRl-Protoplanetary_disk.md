@@ -46,3 +46,11 @@ Protoplanetary disk 是一个非常适合讲“有限包围体内体积积分”
 主循环在 `d < 0.1` 时才把距离转换成 local density，并用 `td` 累计遮蔽。`DENSE_DUST` 分支会沿着指向中心恒星的方向再采样一次密度，用前后差值增强尘埃内部的自遮挡感。颜色不是简单按高度给，而是由累计密度和到中心的半径共同控制：中心偏白蓝和高亮，外缘偏灰橙，最后再叠加 `1/r^3` 的恒星辉光。
 
 迁移时可以把它看成“星云、吸积盘、沙尘、魔法烟环”的通用模板：先用几何包围体限定体积区域，再用低成本 SDF/noise 构造密度，最后用累计密度驱动色温和透明度。它的物理准确性有限，但对实时视觉很实用，尤其适合需要明确轮廓、中心光源和层状遮蔽的天体/尘埃类效果。
+
+## 质量审计记录
+
+审计结论：这篇应归入 CC BY-NC-SA bounded volumetric disk / SDF-guided dust density / noise-texture astronomical art。它是实时视觉近似，不是天体物理模拟。
+
+教学手册中建议强调包围体优化：`Raycylinderintersect` 先求圆柱 near/far，把 raymarch 限制在尘埃盘可能存在的区间内；`Disk`、`Ring` 和 fBm 噪声通过 `smin` 形成密度线索，SDF 在这里不是硬表面，而是“离盘面/环结构多近”。主循环只在 `d<0.1` 时把距离转为 local density，`DENSE_DUST` 还沿中心方向再采样一次增强自遮挡。颜色由累计密度 `td` 和半径共同决定，中心恒星按 `1/r^3` 加入辉光。
+
+质量边界：源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，并依赖噪声纹理和 keyboard 输入缩放。它的密度、色温和遮挡都偏艺术化；复用到星云/烟环时应保留“有界体积积分模板”的思路，而不是照搬为科学可视化。

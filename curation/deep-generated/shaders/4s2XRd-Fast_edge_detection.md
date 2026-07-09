@@ -51,3 +51,11 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 - 做一页对比：march 内部 edge、法线夹角 edge、深度/法线 Sobel edge。
 - 在示意图里标出 `h < EDGE_SIZE && h < res.x` 为什么表示擦边/折返。
 - 记录参数调节经验：场景尺度、最大步数、雾化远处描边的关系。
+
+## 质量审计记录
+
+审计结论：这是 raymarch 过程内边缘检测案例，源码标注 CC BY-NC-SA 3.0。它适合放在 toon/outline 章节，但要明确它不是屏幕空间 Sobel，而是利用 sphere tracing 过程中的最小距离和步长变化。
+
+教学拆解应围绕 `march` 返回值讲：主距离决定命中，最小距离 `md` 记录擦边程度，材质 id 跟随 cell hash 输出。`h < EDGE_SIZE` 且距离开始变大时，可被解释为射线靠近过表面但离开了，最终转成描边强度并随雾淡出。
+
+质量边界：这是风格化启发式方法，参数与场景尺度绑定，对不连续或退化 SDF 敏感。手册中应安排它与法线夹角、深度/法线 Sobel 做对照。

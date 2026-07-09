@@ -116,3 +116,10 @@ vec2 pl = vec2(sign(p.x)*sin(an), -cos(an));
 ### 学习建议
 
 练习时把蝴蝶替换成水平移动的点，分别画出位置和速度曲线，更容易看到错误写法的问题。随后可把 smoothstep 换成 quintic smootherstep，手推或数值积分它的 position 版本。
+
+## 质量审计记录
+
+- 分类确认：应放在基础 shaping/时间函数/动画数学教程章节。它不是蝴蝶造型条目，主体是 smoothstep 速度积分。
+- 技术可信度：现有分析准确覆盖 `position_bad`、`position_good`、过渡结束后的 `-0.5*T` 位移偏移、左右对比和 MIT 许可。需要在手册里避免被长蝴蝶绘制代码喧宾夺主。
+- 学习价值：适合作为动画曲线基础课。读者能建立“速度曲线和位置曲线不同”的概念，减少 shader 动画里的相位错误。
+- 对照关系：可与 Smoothsteps、motion blur、periodic animation、UI easing 案例对照；本例负责速度积分成位移的最小证明。

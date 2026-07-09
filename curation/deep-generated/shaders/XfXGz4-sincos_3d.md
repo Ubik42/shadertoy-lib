@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：参数曲线、函数可视化、曲线 SDF、霓虹发光、鼠标旋转、极简 raymarch。
 - 教学练习：把 `sin/cos` 换成 Lissajous 或音频函数，观察距离场结构是否仍稳定。
 - 需要说明：这里没有真实 bloom，发光来自颜色函数和高对比距离叠加。
+
+## 质量审计记录
+
+审计结论：这篇应归入 parametric curve distance field / mathematical visualization / compact raymarch。它不是通用 SDF 场景，而是把 sine/cosine 函数曲线直接变成 3D 管线距离场。
+
+教学手册中建议围绕 `W(v)` 讲“函数到空间距离”的转换：`p.x` 被当作曲线参数，`p.yz` 与 `v(p.x + phase + t)` 的差决定到曲线的距离，减去 `lt` 得到霓虹管厚度；`max(p.x+lt, W(...))` 裁出曲线端点，`P(v)` 再补端点球。`A(v)` 只负责鼠标/时间旋转，50 步 march 负责找最近表面，颜色用距离和通道置换伪造青粉发光。
+
+质量边界：源码未见明确许可证。教学价值在极简公式结构，不在物理发光或完整几何建模；学习书中应把它放在 2D/3D 数学曲线可视化，而不是材质或大型场景章节。

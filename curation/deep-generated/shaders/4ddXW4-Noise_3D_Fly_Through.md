@@ -101,3 +101,11 @@ d  = smax(d, -d2, TunnelSmoothFactor);
 隧道来自另一层基础场：`path(z)` 给出中心线，`d2 = length(p.xy-path(p.z))-TunnelRadius` 给出弯曲圆柱；`smax(d, -d2, TunnelSmoothFactor)` 把噪声 blob 和 tunnel 空间平滑合并。这里的教学重点是布尔组合的语义：不是在噪声表面外面贴一个隧道，而是让 `map(p)` 同时描述“可飞行空间”和“有机边界”。
 
 渲染管线是完整 raymarch 教材：`castRay` 对非严格距离场使用 `MarchDumping` 保守推进，命中后中心差分求 normal，沿法线采样 AO，沿光线采样 soft shadow，再叠 Fresnel 和两层 specular。它适合和 2D noise、纯体积云、严格 SDF primitive 对照，帮助学习者理解 noise field 在几何、材质和飞行相机中的不同角色。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 的 3D noise field 作为隐式几何的核心案例，应放在 foundation.hash-random-noise / noise as geometry field 节点。它把 `fbm(p)` 从颜色贴图提升为可 raymarch 的等值面信号，再与弯曲 tunnel 场平滑组合。
+
+教学拆解应先转变观念：`noiseDist(p)=(fbm(p)-NoiseIsoline)*NoiseScale` 让噪声值接近 isoline 的区域成为 blob 表面；`path(z)` 和 `length(p.xy-path(p.z))-TunnelRadius` 定义飞行通道；`smax(d,-d2,TunnelSmoothFactor)` 把有机噪声边界和可穿行空间合并。渲染上，非严格距离场用 damping 推进，命中后通过差分 normal、AO、soft shadow、Fresnel、双层 specular 和距离雾建立湿润洞穴感。
+
+质量边界：`noiseDist` 不是严格 SDF，步长和 damping 依赖经验；性能也高于普通 2D 噪声。手册中应把它和纯体积云、SDF primitive、2D noise 对照，强调 field thinking。

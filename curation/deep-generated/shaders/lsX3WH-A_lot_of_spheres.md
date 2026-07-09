@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_4
 - 标签建议：grid acceleration、DDA traversal、procedural instancing、moving point lights、sphere tracing、local shadows。
 - 手册中建议画出 `cell hash -> object candidate -> DDA step -> local lighting`。
 - 可和 Minecraft 体素 DDA 对比：本条 DDA 用来访问实例格，Minecraft 用来命中实体方块。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 4.0 授权的规则网格实例加速案例。它的核心不是球体建模，而是用 cell hash 生成大量实例，并用 DDA 沿射线访问少量候选格。
+
+教学拆解应把 `trace` 作为中心：先求地面交点限定最大距离，再按 `GRIDSIZE` 维护当前格、射线倒数和下一格边界距离；每进入一个 cell，只解析测试该格内静态球与移动发光球。光照阶段也限制在命中点附近 3x3 格，让动态球同时成为几何实例和点光源。
+
+质量边界：加速结构假设实例局部均匀且尺寸受控，远距离阴影和多次反射被省略。手册中应把它和 Minecraft 的实体方块 DDA 对照：本条遍历的是实例候选格，不是直接命中 voxel。

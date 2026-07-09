@@ -43,3 +43,11 @@ Image pass 才是主渲染。`map` 先根据时间打开/关闭 house、boat、s
 - 资源判断：没有模型或贴图资源；外部 musicstream 是核心视觉输入，缺失时 KIFS 的旋转/偏移和节奏会退化，不能只靠静态截图判断音乐可视化效果。
 - 当前预览问题：静帧能验证蓝图风和 SDF/KIFS 结构，但不能验证真实音频节奏；需要 synthetic/真实 FFT 对照。
 - 后续排查动作：导出无音频、synthetic FFT 和真实音频三组 KIFS 变化；知识库拆“asymmetric FFT smoothing buffer”“audio-driven KIFS architecture sketch”“raymarch distance-to-outline blueprint rendering”三个条目。
+
+## 质量审计记录
+
+审计结论：这篇应归入 audio-smoothed KIFS blueprint visualization / raymarch-to-linework rendering / musicstream-dependent shader。它不是静态分形图案，而是用平滑 FFT 控制 KIFS 参数，并把 raymarch 结果转成蓝图线稿的音乐可视化。
+
+教学手册中建议按“音频状态、几何状态、线稿输出”拆解：Buffer A 读取 musicstream 与上一帧 Buffer A，新频谱上升时用 `.4` 快速跟随、下降时用 `.04` 慢速衰减，生成稳定频谱纹理；Image pass 用 `_house/_boat/_spaceship/_atmosphere` 的时间窗切换可识别 SDF 小物体，再叠加 4 层 KIFS box 分形，`_kifsRot` 与 `_kifsOffset` 从平滑后的音频纹理读取；`trace` 同时记录步数和最近距离，最终用网格背景、edge、outline、AO、march steps、specular 和斜向 hatch strokes 合成 blueprint 风格。
+
+质量边界：源码未见明确许可证，musicstream 是核心输入。缺失音频时仍能看到蓝图图形，但 KIFS 的节奏、旋转和偏移会退化；前端和学习书中应标成“音频驱动核心案例”，并与普通 KIFS 分形、静态蓝图后处理区分。

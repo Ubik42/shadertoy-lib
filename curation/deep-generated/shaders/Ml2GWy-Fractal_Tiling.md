@@ -50,3 +50,13 @@ deep_status: reviewed_visual_and_code
 - 标签建议：2D hash、cell tiling、窗函数、多尺度累积、palette shaping、短代码纹理。
 - 手册中应把方形窗函数单独画出来，解释为什么边缘自然变暗。
 - 权利说明要保留在素材条目中，手册以算法学习和链接引用为主。
+
+## 质量审计记录
+
+审计结论：这条是“极短代码展示完整程序纹理结构”的样板。它没有材质、光照和几何，但在几十行内把 cell id、cell local coordinate、hash、窗函数、多 octave 累积和 RGB shaping 都串起来，适合作为学习书前半部分的基础案例。
+
+教学拆解建议围绕一个像素走完整流程：`floor(pos)` 决定当前格子身份，`fract(pos)` 决定格子内位置，`sin(a.x*7.0 + 31.0*a.y + 0.01*iTime)` 生成随机 `w`，`smoothstep` 控制 cell 是否被点亮，`sqrt(16*b.x*b.y*(1-b.x)*(1-b.y))` 决定中心亮、边缘暗。读者学会这一条后，再看更复杂的 tiling、Voronoi、noise 会更容易。
+
+手册中应把它合并到“hash 与 cell texture”章节，不应单独拔高成完整视觉系统。它更像一个公式盒：换 hash、换窗函数、换 palette、换 octave 规则，就能派生很多 2D 纹理。
+
+复用边界：原作者在源码中写了很严格的使用限制，适合教育分析和链接引用，不适合作为可复制素材发布。知识库可以记录算法思想、公式解释和截图观察，前端源码页应保留权利提示。

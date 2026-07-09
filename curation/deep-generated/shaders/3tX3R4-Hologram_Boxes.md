@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：全息投影、网格 box 阵列、动画高度场、体积光锥、ACES tone mapping、科幻 UI。
 - 教学中应把实体 box raymarch 与光锥采样分成两层。
 - 可与音频频谱柱、城市沙盘、projection mapping 和 volumetric beam 案例互相链接。
+
+## 质量审计记录
+
+审计结论：这篇应归入 hologram heightfield columns / shared field volumetric beam / sci-fi projection vignette。它的几何很简单，真正教学价值在“同一个动画高度场同时驱动实体柱阵和体积光”。
+
+教学手册中建议分两层讲：实体层中 `map` 只在半径 5 的圆形区域内按 0.2 网格重复，给每格放 `vec3(0.03,height,0.03)` 的细竖 box，`height = animHeight(id*0.2)*0.5`；动画层 `animHeight` 用 7 秒循环分段改变噪声 scale、旋转坐标、整体高度和淡出，并叠加 pulse，让柱阵有投影装置启动/旋转/收束的节奏。体积层沿相机射线做 60 次采样，把采样点投影回顶部光源平面，再查询同一 `animHeight` 来累积蓝色光锥亮度，最后用 ACES/gamma 压住高光。
+
+质量边界：源码未见明确许可证。它不是真实 volumetric scattering，也不是具体城市模型；学习书中应作为低成本全息舞台、频谱柱和 projection mapping 的构图案例。

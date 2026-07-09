@@ -7,7 +7,7 @@ author: blackle
 source_url: https://www.shadertoy.com/view/wtVyWK
 local_folder: assets/love-top-1000/000350-wtVyWK-Neural_Stanford_Bunny_5_kb_
 render_sample: artifacts/render-samples/wtVyWK-Neural_Stanford_Bunny_5_kb_.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc0_neural_siren_sdf_bunny_quality
 ```
 
 ## 视觉判断
@@ -53,3 +53,11 @@ deep_status: reviewed_visual_and_code
 - 可补“解析隐式 vs 神经隐式”的对照页。
 - 标注训练流程缺失，不能从 shader 本身学习如何拟合权重。
 - 前端源码重点跳转 `scene()`、单位球保护、`norm()`、march 循环。
+
+## 质量审计记录
+
+这篇应归到“神经隐式 SDF / SIREN 网络压缩 / Stanford Bunny”。本地样张能看见完整兔子轮廓和细密条纹高光；它没有 mesh、顶点、贴图或模型文件，形体来自写死在 GLSL 中的网络权重。
+
+源码 `scene(p)` 是手写展开的 SIREN-like 网络：输入坐标经过多组 `sin()` 特征、多层 `mat4` 乘法、跳连和正弦激活，最后输出标量 SDF。单位球外用 `length(p)-.8` 作为保护距离，因为网络只在训练域内可靠。主循环最多 150 步 sphere tracing，命中后 `norm()` 对 `scene()` 做差分法线，再用反射方向和高频正弦纹理生成条纹 specular。
+
+教学上它适合和解析分形/SDF 对照：神经隐式能压缩具体形体，但几乎不可局部编辑，训练流程也不在 shader 里。源码标注 CC0 1.0 Universal，可作为开放参考样例。

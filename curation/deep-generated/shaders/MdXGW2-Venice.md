@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：程序城市、建筑索引、SDF 运河、水面反射、窗灯 hash、Venice。
 - 手册中应画出 `building index -> params -> SDF modules -> water reflection ray`。
 - 可与自然水体区分：本条水面服务城市镜头和灯光反射。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 4.0 授权的程序化城市与水面反射案例。它的学习价值在于把建筑索引、SDF 模块、材质编号、天空贴图和单次平面反射组合成完整环境，而不是单独展示某一种海面技术。
+
+教学拆解应先说明 `BUILDINGSPACING` 与 building id 如何把运河两侧建筑离散成可重复单元，再看 `baseBuilding`、`baseGallery`、`baseBridge` 等模块如何返回距离和材质信息。水面部分要单独讲：先求水面交点与反射方向，再进入主场景求交，因此它更像“平面水反射通道”，不是复杂波浪体。
+
+质量边界：该 shader 依赖四个纹理通道，脱离贴图后材质和天空信息会明显退化；城市重复结构可见，反射也主要是一跳近似。它适合放在“程序化场景综合案例”，并在索引中明确 texture-dependent。

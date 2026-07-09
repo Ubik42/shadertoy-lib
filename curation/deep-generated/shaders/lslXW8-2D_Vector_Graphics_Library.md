@@ -64,3 +64,11 @@ Cairo 风格 GLSL 2D 矢量绘图库。它在 fragment shader 中维护绘图上
 - 在手册里新增“工具库型 shader 如何阅读”的说明：先看 Common API，再看 Image demo。
 - 把 Context、path distance、source、fill/stroke 的数据流画出来。
 - 标注公共领域声明和第三方 estimator 注释并存，复用时需逐段核对来源。
+
+## 质量审计记录
+
+审计结论：这是 shader 内 2D 矢量绘图 API/工具库案例，主体声明 public domain。它应按“可复用库”索引，重点是 Common 中的绘图上下文、path distance、source、fill/stroke 与变换栈。
+
+教学拆解应先读 Common API：状态设置、形状/path 构造、fill/stroke、save/restore、transform、query 接口。再看 Image demo 如何用同一套 API 绘制网格、图表、椭圆、发光五边形、圆角矩形、Bezier 盾牌和字体纹理。这样能避免把它误读成普通 demo 面板。
+
+质量边界：这是 immediate-style fragment 绘制库，不适合复杂 UI 状态管理；纹理/字体依赖外部输入，部分 estimator 来源需按注释核对。前端应突出“函数库/工具库”标记。

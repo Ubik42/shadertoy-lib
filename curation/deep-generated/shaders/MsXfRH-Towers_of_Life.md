@@ -73,6 +73,13 @@ Image pass 用 DDA/grid traversal 在这个时间体里找第一个 occupied vox
 - 本地抽检 ENTER reset、鼠标相机和 2D/3D 切换。
 - 二次深读可补一张状态流图：Buffer B tick -> Buffer A 更新历史 -> Image 体素遍历。
 
+## 质量审计记录
+
+- 分类确认：应归入系统/反馈模拟/元胞自动机可视化章节。它不是普通体素建筑，而是把二维 Life 历史编码成三维时间体。
+- 技术可信度：已有分析准确覆盖 Buffer B tick、Buffer A 位打包历史、ENTER reset、Image DDA 遍历和 2D/3D 视图切换。需要强调本地 viewer 必须支持自反馈与键盘纹理。
+- 学习价值：适合讲 feedback buffer 的“离散状态机”用途。读者能把演化过程从时间序列转成可遍历几何体。
+- 对照关系：可与 reaction-diffusion、particle feedback、voxel DDA 和 Input Keyboard 案例对照；本例代表模拟历史可视化。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/MsXfRH-Towers_of_Life.md`

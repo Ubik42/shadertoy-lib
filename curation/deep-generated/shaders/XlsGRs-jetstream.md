@@ -7,7 +7,7 @@ author: srtuss
 source_url: https://www.shadertoy.com/view/XlsGRs
 local_folder: assets/love-top-1000/000292-XlsGRs-jetstream
 render_sample: artifacts/render-samples/XlsGRs-jetstream.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cylindrical_cloud_tunnel_raindrop_arc_quality
 ```
 
 ## 视觉判断
@@ -44,3 +44,13 @@ deep_status: reviewed_visual_and_code
 光感来自一个非常便宜的差分：对每个壳层交点采 `d=density(p)`，再沿指向移动光源的方向偏移一点采 `dl=density(p+tol)`，用 `max(d-dl,0)` 累积 `lacc`。它不是真正散射积分，但能让靠近光源一侧更亮，形成云隧道的体积层次。最终用 `mix(sky, cloud, dacc)` 把天空和云按密度混合，再用距离衰减收进管道深处。
 
 屏幕空间装饰也很有代表性。`drop` 在 uv 上生成多个小水滴高度，直接偏移 uv 并加高光；电弧则在随机平面上用 1D fbm 曲线生成短暂闪电线，再按时间片出现和消失。手册中可把它拆成“圆柱壳采样云体 + 近似光照差分 + 镜头水滴 + 瞬时电弧”四个可复用模块。
+
+## 质量审计记录
+
+这篇应归入“圆柱壳体积云隧道 + 屏幕空间镜头层”。它不是严格流体模拟，也不是完整 3D 体积均匀采样；主体是沿 z 方向前进的圆柱壳云带。
+
+`raycylh()` 求 ray 与不同半径圆柱的交点，主循环对 15 个半径层采样 `density()`，再平均成云密度 `dacc`。`densityHQ()`/`density()` 把点转成极坐标，用到半径 1.5 的距离限制云体，再乘 fBM 形成紫蓝色旋涡云纹。这种壳层采样比全空间 march 更省步数。
+
+光照是近似差分：在每个壳层交点采密度 `d`，再沿移动光源方向偏移一点采 `dl`，用 `max(d-dl,0)` 累积 `lacc`。屏幕层的 `drop()` 用小圆高度偏移 uv 并加高光，电弧逻辑则在随机平面上生成短暂闪电线。
+
+源码未发现标准许可声明。教材可拆为“圆柱壳采样 / 差分光照 / 镜头水滴 / 随机电弧”四个模块，注意这些是风格化技巧，不是物理云或气流求解。

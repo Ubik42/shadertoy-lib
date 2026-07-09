@@ -92,3 +92,11 @@ Image pass 的 `trace` 是核心学习点：从较粗 LOD 出发，用当前 cel
 - Generated card: `curation/generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md`
 - Local folder: `assets/love-top-1000/000140-csscD4-Voxel_Terrain_Minmax_Traversal`
 - Thumbnail: `assets/love-top-1000/000140-csscD4-Voxel_Terrain_Minmax_Traversal/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是体素地形和 minmax mip/quadtree traversal 的重点工程案例，学习价值主要在 GPU 数据组织和跳空遍历，而不是单纯 Minecraft 风格画面。它应放在 geometry.voxel-grid / terrain traversal 核心节点，并与“cubemap 作为数据容器”专题交叉引用。
+
+教学拆解应按数据流讲：Cube A 先把高度/标记和 minmax 层写入 cubemap face，Common 提供 cubemap 坐标和 LOD 采样工具，Image 的 `trace` 从粗 LOD 开始判断 ray cell 是否可能命中，可能命中则下降到更细层级，确认空区域则跨 cell 并回升。命中后 `getVoxel/voxelAo/intersectObject/shade` 才负责块状地形、草、AO、纹理、雾和假云。这样能避免读者只盯着最终景观，忽略真正的加速结构。
+
+质量边界：本地资源完整性、cubemap face/mipmap 生成顺序会直接影响结果；算法迁移到普通 WebGL/Three.js 时更适合改成显式 2D texture array 或多纹理 mip 结构。手册中应配 LOD 下降/上升伪代码和 Cube A 到 Image 的数据流图。

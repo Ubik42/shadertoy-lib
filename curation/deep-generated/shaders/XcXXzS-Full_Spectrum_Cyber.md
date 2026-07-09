@@ -52,3 +52,11 @@ Full Spectrum Cyber 是“六边形通道 + 球面多面体线框 + 一次反射
 - 教学书中可和 Hexagons - distance、Digital Brain、Warped Grid 组成科幻图案/通道专题。
 - 可补“hit record 设计”建议，把全局变量改成结构体。
 - 前端标签建议增加 cyber-tunnel、icosahedron-lines、single-bounce-reflection。
+
+## 质量审计记录
+
+审计结论：这篇应归入赛博通道/反射 raymarch 复合案例。截图里的粉紫蜂巢通道、中央多面体线框和镜面深度，都能对应到路径局部坐标、hex 距离函数、二十面体球面线框和一次反射 march。
+
+教学拆分建议按四层讲：第一层是 `path` 把空间变成沿 z 前进的通道；第二层是 hex 网格提供墙面结构和发光细节；第三层是球面二十面体线框作为中心主体；第四层是第一次命中后反射方向继续 march，让主体与通道互相映照。这样学生能看到它不是“一个复杂公式”，而是几个视觉模块叠加。
+
+工程化复用时最值得改的是命中信息管理。源码用 `hitbol`、`hexpos`、`tcol`、`bcol` 等全局状态在距离估计和着色之间传递信息，写 shader art 很快，但教学库中应把它抽象成 hit record，方便迁移到多物体、多材质和调试视图。

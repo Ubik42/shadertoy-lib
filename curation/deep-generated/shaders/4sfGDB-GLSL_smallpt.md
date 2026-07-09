@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 Buffer A 负责 progressive accumulation。每帧每像素跑 `SAMPLES=4` 条路径，从 iChannel0 读取上一帧累计均值和样本数 `accum.a`，再用 `(accum.rgb * accum.a + color) / samples` 更新平均值。Image pass 只把 buffer 结果 clamp 后做 `pow(1/2.2)` 显示。这个结构能解释为什么截图有噪声：它依赖时间收敛，单帧或少帧预览不会干净。
 
 手册中可把它和 `Path tracing cornellbox with MIS` 对照：`smallpt` 用 feedback buffer 累积、多材质和折射，适合讲路径状态；`MIS Cornell` 单 pass、无累积、材质简单，但重点讲面积光直接采样和 MIS 权重。二者合起来能构成“从最小 path tracer 到降噪采样策略”的学习路线。
+
+## 质量审计记录
+
+审计结论：这篇应归入 progressive path tracing / smallpt GLSL port / feedback accumulation。它是学习路径追踪状态机的基础案例，不是通用 mesh renderer 或稳定降噪成品。
+
+教学手册中建议按 smallpt 主循环讲：`initSpheres` 用 9 个球构造 Cornell box，其中 6 个超大球模拟墙面，两个物体球分别为镜面和折射，顶灯也是球；`radiance` 循环保存 `mask` throughput 和 `acc` radiance，材质分为 `DIFF/SPEC/REFR` 三支。漫反射用随机半球并可启用 next event prediction 直接采样顶灯；镜面只反射；折射使用 Fresnel 概率在反射和透射之间随机选择。Buffer A 读取上一帧 `accum.a` 作为样本数，把新样本并入累计均值。
+
+质量边界：源码未见明确许可证，且注释说明基于 Kevin Beason smallpt 与 David Cline slides。作者还标注 next event estimation 有已知能量问题，Russian roulette 和 tent filter 未实现，resize 不会重置累积。知识库应把噪声和多帧收敛作为核心现象，而不是要求单帧截图干净。

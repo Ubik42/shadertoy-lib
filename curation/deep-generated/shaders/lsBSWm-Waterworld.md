@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：heightmap terrain、water level、coast fade、foam、shallow/deep water、height shadow。
 - 手册中建议和纯海面 raymarch 区分：本条核心是平面地形上的水位合成。
 - 可补一张流程图说明 `height_map` 与 `water_map` 如何共同决定最终像素。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 授权的 heightmap 水世界案例，重点是地形高度、水位、浅深水混合、泡沫和阴影的耦合。它比纯海面 shader 更适合讲“水陆边界”和“地形下的水体材质”。
+
+教学拆解应分成五层：`height_map` 生成地形并用 `FLAT_LEVEL` 控制岸线，`water_map` 生成多尺度波，水面法线扰动水下采样坐标，水深/海岸 fade 决定浅水与深水颜色，`nautic` 与 `particles` 加入泡沫和亮点。`test_shadow` 让地形遮蔽关系也影响水体，是这条 shader 真实感的重要来源。
+
+质量边界：反射、折射和体积水都属于视觉近似；鼠标会改变水位和清澈度，样张需要记录交互参数。索引中应把它和开放海面、raymarched wave 区分开，避免学习路径混淆。

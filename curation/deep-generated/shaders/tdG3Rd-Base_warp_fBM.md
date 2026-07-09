@@ -7,7 +7,7 @@ author: trinketMage
 source_url: https://www.shadertoy.com/view/tdG3Rd
 local_folder: assets/love-top-1000/000401-tdG3Rd-Base_warp_fBM
 render_sample: artifacts/render-samples/tdG3Rd-Base_warp_fBM.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_domain_warp_fbm_texture_foundation_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ deep_status: reviewed_visual_and_code
 最终 shader 先得到 scalar `shade`，再经过 rose/purple colormap。这个分离很重要：同一套 warp fBM 可以给火焰、云、液体、能量场提供基础结构，只要换调色和后续法线/亮度映射即可。当前强粉紫只是展示主题，不是技术本身。
 
 复用时可以把它和 `Noise animation - Electric` 对照：本篇是基础 2D warp fBM，后者在此基础上增加双向 fbm 位移、log 圆环和倒数高光，变成电场。学习路径上应先理解本篇，再看电噪声、云纹、星云和屏幕能量特效。
+
+## 质量审计记录
+
+这篇应归到“domain warp fBM 基础纹理”。它没有几何、材质、光照或场景语义；本地样张只是粉紫色流动噪声场。学习标签应围绕 `noise`、`fbm`、嵌套采样和 colormap，不应按液体、云、火焰等具体对象分类。
+
+源码实现很直接：`noise()` 是二维 value noise，`fbm()` 用旋转矩阵 `mtx` 累加多层 octave，第一层和最后一层加入时间变化；`pattern(p)` 使用 `fbm(p + fbm(p + fbm(p)))`，让噪声结果继续扭曲下一层采样坐标。最终 `shade` 进入 rose/purple `colormap()`，并把 shade 同时写到 alpha。
+
+教学上它是很多高级视觉的前置积木：换调色可变云雾，叠倒数高光可变电场，加法线可变液体/材质扰动。源码引用 IQ warp 文章和 colormap-shaders，但未见标准许可证声明；适合学习技术结构，不宜直接作为开源基础库复制。

@@ -7,7 +7,7 @@ author: iapafoto
 source_url: https://www.shadertoy.com/view/Xt3SR4
 local_folder: assets/love-top-1000/000302-Xt3SR4-Interactive_thinks
 render_sample: artifacts/render-samples/Xt3SR4-Interactive_thinks.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_slider_state_spiral_volume_quality
 ```
 
 ## 视觉判断
@@ -44,3 +44,13 @@ Image pass 主体基于 Duke 的 Type 2 Supernova 思路和 otaviogood 的 spira
 体积主体由 `SpiralNoiseC` 和 `renderSuperstructure` 组成。`SpiralNoiseC` 每轮叠加 `sin/cos` 后把坐标在 xy/xz 平面旋转，形成 ridged、卷曲、丝状的噪声；`map` 把 slider 值注入噪声量、频率、尺度和厚度，导致同一公式能从星云、菌落、有机膜变成不同视觉类别。它说明“分类”不能只看截图，交互参数本身就是 shader 的语义空间。
 
 `renderSuperstructure` 沿射线最多 200 步推进，用 `d=abs(map(...))+.07` 近似到结构的距离，在靠近阈值 `h` 时积累密度和 alpha；颜色来自局部噪声、到周期性光点的距离和 hsv 调色。手册中应把它作为“可调体积噪声实验台”：读者学习的不是某个固定形状，而是 slider 参数如何改变噪声场、步长、密度和颜色。
+
+## 质量审计记录
+
+这篇应放在“Shader 内 UI 状态 + 可调体积噪声实验台”。它的核心不是某一个固定星云画面，而是四个 slider 如何通过 Buffer A 存储状态，并驱动 Image pass 中的 spiral noise、步长、密度和颜色变化。
+
+Buffer A 的 `SLIDER_init()` 从上一帧第一个像素读取四个滑杆值，鼠标命中右上控制区域时更新对应通道；`SLIDER_drawAll()` 同时绘制滑杆。Image pass 通过 `textureLod(iChannel1, vec2(0), 0)` 读取参数，并把 Buffer A 的滑杆图层叠到最终画面上。
+
+体积层来自 `SpiralNoiseC()` 和 `renderSuperstructure()`。`SpiralNoiseC` 通过反复叠加 sin/cos 并旋转坐标生成 ridged spiral noise；`map()` 把 slider 注入尺度、频率和厚度；`renderSuperstructure()` 沿 ray 最多 200 步累计密度、局部发光和 alpha。它适合教学“参数空间本身也是 shader 的学习对象”。
+
+源码声明 CC BY-NC-SA 3.0，并基于 Duke、Bers、otaviogood 等来源。知识库可用于本地分析，若要做前端学习功能，建议增加 slider preset 截图和参数记录。

@@ -98,3 +98,10 @@ pos += dir * dist;
 `tex3D` 是无 UV SDF 表面的实用入口。它按法线绝对值在 yz、xz、xy 三个投影面之间混合纹理，也就是 triplanar sampling。教学时可以先让 `BUMP_FACTOR=0` 看光滑盒体，再恢复到 `.03` 看表面变粗糙；随后增大位移幅度，观察 sphere tracing 开始不稳定。这能很好说明“距离位移越强，安全步长越难保证”。
 
 这个案例也暴露了近似法线的风险。box 的采样法线使用 `normalize(samplePos-boxPos)`，更像从盒中心指向采样点的方向，不是真正立方体面法线，因此边角和侧面投影会有误差。教学结论应是：把纹理高度写进 SDF 很有表现力，但要同时管理位移幅度、法线质量、步进裕度和纹理授权。
+
+## 质量审计记录
+
+- 分类确认：当前 `systems.texture-media` 合理，教学书里应细分为“纹理高度进入距离函数 / raymarched surface displacement”。它不是普通 bump mapping。
+- 技术可信度：现有分析准确抓住 `tex3D` triplanar 采样、`BUMP_FACTOR` 加入距离、有限差分法线、AO/shadow 响应位移以及 box 法线近似问题。需要持续提醒位移后距离不再严格保守。
+- 学习价值：适合作为 SDF 材质化的基础案例。读者能清楚看到纹理从“颜色输入”升级为“几何距离输入”后，对命中位置、轮廓、阴影和法线都会产生影响。
+- 对照关系：可和普通 normal map、procedural noise bump、真实 mesh displacement 对照。它补充的是在 raymarch 体系内用外部纹理塑造表面细节的做法。

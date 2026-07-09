@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/7cfGzn-Disco_Sun_Vortex.md`
 - Local folder: `assets/love-top-1000/000132-7cfGzn-Disco_Sun_Vortex`
 - Thumbnail: `assets/love-top-1000/000132-7cfGzn-Disco_Sun_Vortex/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA-4.0 的抽象 vortex glow / demo scene 风格案例，应放在 natural.fire-energy / abstract volumetric glow 节点。它不是精确火焰、太阳或隧道几何，而是用短步数步长场、深度旋转和屏幕后处理构造强烈发光空间感。
+
+教学拆解应分成两层：march 层里 `p.xy` 随 `p.z` 与时间持续旋转，圆柱约束和正弦扰动共同形成 corkscrew 场，步长越小 `1/(s*.2)` 累积越亮；风格层再用 cosine palette、中心 glow、暗角、高频点阵和 `tanh()` 高光压缩完成 disco sun 的视觉。这样读者能看清抽象 raymarch 的很多魅力来自“场的运动”和“屏幕合成”，不是来自复杂几何。
+
+质量边界：几何语义弱，且高频点阵容易在缩放或压缩中产生摩尔纹。手册中应把它作为抽象能量效果和调色/后处理练习，而不是 raymarch 基础几何模板。

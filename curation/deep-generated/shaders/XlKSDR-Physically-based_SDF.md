@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：PBR、SDF、GGX、Smith visibility、Schlick Fresnel、Burley diffuse、Karis DFG、ACES。
 - 教学中应保留“场景简单但管线完整”的定位。
 - 可补一个对照练习：把 roughness/metallic/baseColor 分别改动，观察 direct 与 indirect 项的变化。
+
+## 质量审计记录
+
+审计结论：这篇应归入 compact PBR BRDF skeleton / SDF sphere-plane validation / realtime shading terminology index。它不是复杂材质作品，而是用极简 SDF 场景承载完整 PBR 方程链。
+
+教学手册中建议按函数对照现代实时渲染术语：`D_GGX` 是法线分布，`V_SmithGGXCorrelated` 是可见性/几何项，`F_Schlick` 是 Fresnel，`Fd_Burley` 是 Disney diffuse，`Irradiance_SphericalHarmonics` 给间接漫反射，`PrefilteredDFG_Karis` 近似 DFG，最后接 ACES tone mapping、sRGB 和雾。`traceRay`、`normal`、`shadow` 只是把 sphere/plane 的 SDF 命中点送进这套管线。
+
+质量边界：源码未见明确许可证；当前画面里 `metallic` 基本不是复杂金属验证。教学书应强调“管线骨架完整、场景刻意简单”，并把它和 IBL/PBR 材质实验区分开。

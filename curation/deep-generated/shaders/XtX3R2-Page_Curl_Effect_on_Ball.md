@@ -118,3 +118,10 @@ Page Curl Effect on Ball 是一个把 2D 卷页算法嵌入 3D SDF 球体的 sha
 ### 学习建议
 
 读这个案例时先把 `effect(uv)` 当成独立 2D shader 理解，不要一开始进入 raymarch。等卷页分支清楚后，再看 `displacement` 如何把颜色压成几何位移，最后才读 cubemap 材质。这样能避免被 2D 卷页、SDF、反射折射三套逻辑同时干扰。
+
+## 质量审计记录
+
+- 分类确认：应放在 SDF primitive/表面位移与材质组合章节。它不是普通 2D page curl，也不是普通玻璃球，而是 2D 变形算法驱动 3D 距离场。
+- 技术可信度：现有分析准确覆盖圆柱卷页模型、正背面/透视/阴影分支、`displacement`、SDF 球面位移、最终法线差分与 cubemap 反射折射。需保留 CC BY-NC-SA 3.0 许可提醒。
+- 学习价值：适合讲“图像空间算法怎样成为几何信号”。学习者可以把卷页、贴纸翘边、剥离材质等 2D 效果迁移到 3D 表面。
+- 对照关系：可与普通 SDF displacement、液态玻璃/反射球、2D UI 卷页案例对照；本例的独特性是语义化 2D 效果进入 SDF `map`。

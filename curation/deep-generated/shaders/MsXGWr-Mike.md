@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/MsXGWr-Mike.md`
 - Local folder: `assets/love-top-1000/000142-MsXGWr-Mike`
 - Thumbnail: `assets/love-top-1000/000142-MsXGWr-Mike/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 SDF 角色建模的高质量阅读案例，但授权和角色 IP 风险都很强，应只作为教育分析条目。它应放在 geometry.sdf-primitives-composition / 角色体块组织章节，并在前端保留 restricted 标记。
+
+教学拆解应围绕 `map` 的组织方式：大 ellipsoid 负责身体主轮廓，`sdSegment` capsule 负责四肢和手指，眼睛、嘴腔、牙齿、角通过局部坐标、减法、smooth union 和材质 id 分区完成；`map` 返回距离与材质 id，后续 `intersect/calcNormal/softshadow/texturize/fbm` 再处理命中、法线、阴影和无 UV 表面细节。学习重点是“先搭可识别部件，再补材质细节”。
+
+质量边界：不能把源码、参数或角色外观当作可复用资产；也不应把它作为生成训练素材。手册里应使用抽象示意和方法归纳，避免提供可直接复刻的角色重建流程。

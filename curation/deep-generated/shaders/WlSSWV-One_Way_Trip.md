@@ -84,3 +84,11 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 - Generated card: `curation/generated/shaders/WlSSWV-One_Way_Trip.md`
 - Local folder: `assets/love-top-1000/000138-WlSSWV-One_Way_Trip`
 - Thumbnail: `assets/love-top-1000/000138-WlSSWV-One_Way_Trip/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是单 pass 4k intro / demoscene 分形旅程案例，源码授权需要单独确认。它应放在 composition.performance-codegolf / demoscene journey 节点，而不是简单太空背景或音频可视化。
+
+教学拆解应按演出结构讲：`de` 结合 `pitpath`、folding 和缩放生成隧道式分形空间，`march/normal/ao/shadow/shade` 提供主可见性与材质，`campath` 组织镜头路径，`logo` 负责片头/片尾段落。musicstream 更像演出配乐或时间同步线索，源码没有典型 FFT 频谱采样，因此视觉主线仍是时间轴驱动的分形旅程。
+
+质量边界：这类 4k intro 的代码通常高度压缩、段落调度紧耦合，适合拆概念，不适合直接当通用 raymarch 框架。手册中应把它拆成距离估计、镜头路径、段落调度、配乐同步四个阅读入口。

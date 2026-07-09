@@ -7,7 +7,7 @@ author: bradjamesgrant
 source_url: https://www.shadertoy.com/view/tsXBzS
 local_folder: assets/love-top-1000/000668-tsXBzS-fractal_pyramid
 render_sample: artifacts/render-samples/tsXBzS-fractal_pyramid.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_short_folded_fractal_glow_quality
 ```
 
 ## 视觉判断
@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code
 - 与其它短代码分形条目统一“distance estimator / glow accumulation / strict SDF”的术语。
 - 可在教学书里加一张空间折叠示意：rotate -> abs fold -> translate -> repeat。
 - 前端可把 `map()` 和 `rm()` 标为源码跳转重点。
+
+## 质量审计记录
+
+这篇主分类应是“几何/空间重复与折叠”或“抽象分形发光”，不要当作实体金字塔建模。预览中的碎片拱门和紫蓝 glow 来自空间折叠后的距离反比累积，不是表面材质、阴影或后期 bloom。
+
+源码极短，适合教学“折叠比 primitive 数量更重要”：`map` 在 8 次循环里旋转 `p.xz`、`p.xy`，对 `p.xz` 取绝对值并减去常量，完成镜像复制和平移；`rm` 每步都按 `palette(length(p)*.1)/(400.*d)` 累积发光，因此射线靠近结构但未真正命中时也会贡献颜色。
+
+源码未见明确许可证注释，索引里不要自动推断可复用授权。手册中可把它作为短代码分形入门样本，用来衔接后续 Mandelbox/Kleinian/Menger 等更严格的 fractal distance estimator。

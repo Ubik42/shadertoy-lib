@@ -64,3 +64,11 @@ Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按
 - 在 texture-media 章节增加 blend mode 家族表，并标出 source/destination。
 - 补 alpha、premultiplied alpha、linear/gamma space 的注意事项。
 - 前端索引可给工具库类 shader 增加“函数库/公式库”提示。
+
+## 质量审计记录
+
+审计结论：这是 Photoshop 类图层混合模式的 GLSL 公式库，源码标注 CC0。它应放在图像合成/后处理工具函数章节，而不是场景或材质效果章节。
+
+教学拆解应按模式家族组织：变暗、变亮、对比、差值、算术、色相/饱和度/明度替换。重点是固定 source/destination 语义，并说明 RGB 分量操作、HSV/亮度属性替换、以及 5x5 网格如何帮助同屏比较。
+
+质量边界：没有 alpha、预乘 alpha、颜色空间和除零保护，不能直接代表完整引擎合成管线。手册中应把它作为公式索引，并补充集成注意事项。

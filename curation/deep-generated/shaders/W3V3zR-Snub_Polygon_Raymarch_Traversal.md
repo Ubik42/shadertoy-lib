@@ -64,6 +64,13 @@ Pass 结构如下：
 - 比较不使用 `gCD` 限步时的穿透问题，形成 traversal 经验卡。
 - 记录纹理输入对材质的影响，判断是否可替换成纯程序噪声。
 
+## 质量审计记录
+
+- 分类确认：保持在 `geometry.voxel-grid` 下不够精确，教学书里应细分为“非正交 tessellation traversal / 多边形 cell raymarch”。它不是 voxel 方格，但与 DDA/空间分区遍历同属一组学习问题。
+- 技术可信度：现有分析准确抓住 snub polygon cell、cell id 驱动高度、`gCD` 限制步长、三平面纹理和 fog/edge/AO。需要强调 `map` 同时承担 cell 归属和几何生成，阅读时应先拆 traversal 再看材质。
+- 学习价值：适合放在空间划分章节的高级案例。读者能学习为什么非规则 cell 场景不能只依赖 `t += d`，还要考虑跨 cell 边界的安全距离。
+- 对照关系：可和 voxel DDA、Voronoi cell、重复格子 SDF、程序城市案例对照。它补充的是规则但非正交多边形镶嵌下的 raymarch traversal 思维。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/W3V3zR-Snub_Polygon_Raymarch_Traversal.md`

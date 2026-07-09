@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：text SDF、logo shader、rounded rectangle、pseudo normal、timeline control、volumetric flame。
 - 手册中建议把 `cpu mask -> normal -> flx material -> volume background` 画成层级图。
 - 前端可提示“只支持 CPU 字样”，避免被误解成任意中文/英文字体系统。
+
+## 质量审计记录
+
+审计结论：这是一个手写 Logo/文字特效案例，源码没有明确统一许可证。它不提供通用字体能力，价值在于把固定字样的 SDF mask、伪法线、噪声材质、时间轴和体积背景合成成完整 motion shader。
+
+教学拆解应围绕 `main_` 的时间轴参数展开：`vr1..vr10` 把 55 秒循环拆成阶段控制，统一驱动缩放、透视、扭曲、颜色、火焰和背景。字形层由 `cpu(p)` 的圆角矩形布尔组合生成，邻域差分提供伪法线，`flx` 提供糖果/火焰纹理，64 步体积循环补背景氛围。
+
+质量边界：只适用于 `CPU` 这类短固定字样；单帧不能代表完整时间阶段。前端样张最好配合时间滑动或多帧预览，否则用户会低估它的时间轴设计。

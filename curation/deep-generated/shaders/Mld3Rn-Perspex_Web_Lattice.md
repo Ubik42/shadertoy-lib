@@ -7,7 +7,7 @@ author: Shane
 source_url: https://www.shadertoy.com/view/Mld3Rn
 local_folder: assets/love-top-1000/000602-Mld3Rn-Perspex_Web_Lattice
 render_sample: artifacts/render-samples/Mld3Rn-Perspex_Web_Lattice.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_voronoi_heightfield_perspex_quality
 ```
 
 ## 视觉判断
@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code
 - 可抽取一页“Voronoi 从 2D 图案到 height map 的路线”。
 - 源码跳转重点为 `Voronoi()`、`heightMap()`、`nr()`、`eMap()`。
 - 授权和外部纹理依赖需在复用说明中保留。
+
+## 质量审计记录
+
+这篇主分类应放在“材质/反射折射 Fresnel”或“程序纹理立体化”的交叉位置，但核心技术更偏二阶 Voronoi 高度场。它不是物理透明晶格，也不是真三维网格；预览里的红蓝 perspex 感主要由高度场、纹理、假环境反射和边缘暗化共同骗出来。
+
+源码路径是 `Voronoi` 到 `heightMap` 到 `m`，命中后 `nr` 同时算高度场法线和几何 edge，`tex3D` 做三平面纹理，`eMap` 用反射方向采样 3D noise 伪造环境映射。教学上应把它作为 `Voronoi - distances` 的后续案例：先懂 cell 距离，再懂如何把距离差变成高度、材质 ID 和边缘。
+
+源码未见明确许可证注释，并且依赖纹理输入；复用说明中应保守标注。前端索引可把 `Voronoi()`、`heightMap()`、`nr()`、`eMap()` 标成重点源码入口。

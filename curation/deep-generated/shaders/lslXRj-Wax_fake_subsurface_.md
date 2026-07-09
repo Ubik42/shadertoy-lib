@@ -75,3 +75,11 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 反射部分同样是启发式。代码用 `reflect(ray, normal)` 查天空，再用沿反射方向的距离场采样估计 specular occlusion，避免凹陷处反射过亮；Fresnel 则控制蜡面在边缘处混入更多环境反射。最终材质不是单靠 SSS 成立，而是由暖色透光、弱 Fresnel 反射、噪声控制的高光粗糙度、AO 让阴影不死黑、镜头 flare/暗角共同组成“柔软半透明”的观感。
 
 键盘开关是教学上的亮点：`S` 切 subsurface，`A/R` 切 AO 和 reflection occlusion，`L` 切镜头效果，`D` 切暗场景。手册中可以建议用这些开关做分层截图，展示“没有 SSS 时只是紫色塑料，加上光向厚度后才像蜡”。局限也要明确：`transmissionRange = distance/10.0` 与相机距离相关，不是严格物理厚度；物体尺度、光方向和 SDF 精度变化后，透光强度需要重新调参。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 的 fake subsurface / 蜡质材质教学案例，应放在 material.transparency-sss / distance-field thickness approximation 节点。它不做物理 BSSRDF，而是利用 SDF 可查询距离的特性，在表面 shading 中近似厚度透光。
+
+教学拆解应围绕 `Shade()`：基础几何由球、八面体、cube frame 等距离场组成；表面先算环境光、AO、direct light、specular、Fresnel 和反射遮蔽；fake SSS 的关键是沿光照方向采样 `DistanceField(pos + lightDir * transmissionRange)`，用这个近似厚度和 `smoothstep` 混入暖色透光。D/S/A/R/L 键盘开关分别切暗场景、subsurface、AO、reflection occlusion 和 lens effects，非常适合做分层对照截图。
+
+质量边界：`transmissionRange` 与相机距离和物体尺度相关，不是稳定物理参数；本地预览需要 keyboard texture 才能完整测试。手册中应把它和玻璃折射、真实体积散射分开。

@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/ldfSW2
 local_folder: assets/love-top-1000/000336-ldfSW2-sound_-_acid_jam
 thumbnail: assets/love-top-1000/000336-ldfSW2-sound_-_acid_jam/thumbnail.jpg
 render_sample: artifacts/render-samples/ldfSW2-sound_-_acid_jam.png
-deep_status: reviewed_visual_and_code_sound_pass_acid_synth_deep
+deep_status: reviewed_visual_and_code_sound_pass_acid_synth_deep_quality
 draft_source: manual_code_visual_review
 ```
 
@@ -147,3 +147,13 @@ Image pass 的价值在“视觉同步但不采样声音”。`button()`、`knob
 - 前端最好提供 Sound pass 播放/静音按钮，否则这篇的核心学习价值会缺一半。
 - 源码重点跳转 `mainSound()`、`synth()`、`kick()`、`synth1_echo()`、Image 的 `pixel()`。
 - 可加练习：降低 `NSPC`、单独输出每个声部、修改 `nse()` 音序范围。
+
+## 质量审计记录
+
+这篇应放在“GLSL Sound pass / 纯函数合成器”章节。它不是导入 musicstream，也不是读取外部音频再做可视化；Sound pass 自己用 `mainSound(samp,time)` 生成双声道 acid techno loop，Image pass 只是画一个同步的合成器控制面板。
+
+音频结构可以按声部拆解。`synth()` 用节拍网格和随机音序生成 acid bass，`ntof()` 做音高到频率转换，`NSPC=256` 的谐波循环、共振滤波近似和 `dist()` 硬削波组成核心音色。`kick()`、`hat()`、`expl()` 分别用低频下滑、噪声包络和爆发噪声补鼓组。
+
+最值得写进教材的是无延迟缓冲的 echo 方案：`synth1_echo()` 和 `synth2_echo()` 通过重复调用过去时间点的合成函数来重算旧声音。这不是通用音频引擎里的反馈 delay，但非常符合 Shadertoy Sound pass 的纯函数约束。
+
+当前知识库如果只显示静态图，会漏掉它的核心价值。前端教学应提供 Sound pass 播放、静音和声部说明；源码未发现标准开源许可，复用代码需谨慎。

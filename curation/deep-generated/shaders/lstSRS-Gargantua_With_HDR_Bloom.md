@@ -7,7 +7,7 @@ author: sonicether
 source_url: https://www.shadertoy.com/view/lstSRS
 local_folder: assets/love-top-1000/000489-lstSRS-Gargantua_With_HDR_Bloom
 render_sample: artifacts/render-samples/lstSRS-Gargantua_With_HDR_Bloom.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_gargantua_lensing_hdr_bloom_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,11 @@ Buffer A 中 `ITERATIONS=200`，主循环每步先 `WarpSpace(eyevec, raypos)`�
 Temporal AA 也不能忽略。Buffer A 会用 jitter/dither 采样，并在开启 `TEMPORAL_AA` 时读取历史帧缓解 200 步采样仍然存在的颗粒感。这个逻辑让它更像一个持续收敛的电影镜头，而不是单帧解析图。
 
 Bloom 是它的第二主角。Buffer B 把亮部打包成多 octave bloom 图，Buffer C/D 做横向/纵向模糊，Image 用 `GetBloom()` 从多个 octave 重建光晕，再 `color += GetBloom(uv) * 0.08` 加回主色。随后曝光乘到很高，再做压缩式 tone mapping 和调色。手册中应明确：黑洞主体的几何弯曲提供识别度，HDR bloom 提供“Interstellar 式发白、过曝、发光盘”的观感；只调 raymarch 不调 bloom，很难得到同类效果。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“视觉近似引力透镜 / HDR bloom 天体”。本地样张完整呈现 Gargantua 式黑洞和过曝吸积盘；源码结构是 Buffer A 主渲染、Buffer B 多尺度 bloom 降采样、Buffer C/D 横纵向模糊、Image bicubic 重建与 tone mapping。
+
+学习价值要同时看主渲染和后期。Buffer A 用 `ITERATIONS=200`，每步 `WarpSpace()` 把 ray direction 拉向奇点，随后采样 `GasDisc()` 与 `Haze()`；这不是严格相对论求解，但足以形成上下弯曲的吸积盘。Bloom 链路再把亮部做成多 octave 光晕，否则黑洞识别度有了，电影式发白发光感会不足。
+
+本地源码未见明确开源许可文本；知识库中按技术分析归档。分类时应标注为视觉近似和多 pass 后期案例，而不是物理正确黑洞模拟。

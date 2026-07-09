@@ -7,7 +7,7 @@ author: supah
 source_url: https://www.shadertoy.com/view/DtXfDr
 local_folder: assets/love-top-1000/000324-DtXfDr-Discoteq_2
 render_sample: artifacts/render-samples/DtXfDr-Discoteq_2.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_minimal_smoothstep_glow_curve_quality
 ```
 
 ## 视觉判断
@@ -52,3 +52,13 @@ Discoteq 2 是“极简线条 shader”的好教材。它只有一个 `Line` 函
 - 在教学书中归入 2D glow curve/code-golf 小节，作为 smoothstep 画线的最短案例。
 - 可和 UI noise halo、Total Noob 对照，形成“线、环、halo”的入门 UI 形状组。
 - 前端标签建议增加 smoothstep-line、minimal-glow、procedural-curve。
+
+## 质量审计记录
+
+这篇应放在“2D smoothstep 发光曲线 / 极简视觉语法”。它没有音频输入，也没有复杂灯光系统；标题像 disco，但源码只是时间驱动的多条正弦曲线叠加。
+
+`Line(uv,speed,height,col)` 是全部核心。它先用 `smoothstep` 让曲线位移在画面中心更明显，再用 `smoothstep(width,0,abs(uv.y)-.004)` 把距离 y=0 的窄区域变成发光线。线条强度继续乘横向衰减，因此左右两侧形成柔和拖尾。
+
+主函数只循环 6 次，用不同 `speed`、`height` 和颜色实例化同一个线条函数。教材中可把它作为“一个小 shape 函数如何通过参数批量生成复杂感”的入门例子，适合 UI 背景、loading 轨迹、示波器占位和音乐视觉的基础线条。
+
+源码未发现标准许可声明。若要接入真实音频，可把速度、振幅、线宽或颜色绑定 FFT/音量，但当前版本只应标注为程序曲线。

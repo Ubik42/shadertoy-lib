@@ -101,3 +101,11 @@ Dry Rocky Gorge 是一个单 pass 的峡谷飞行 terrain shader。它用一条�
 - Generated card: `curation/generated/shaders/lslfRN-Dry_Rocky_Gorge.md`
 - Local folder: `assets/love-top-1000/000134-lslfRN-Dry_Rocky_Gorge`
 - Thumbnail: `assets/love-top-1000/000134-lslfRN-Dry_Rocky_Gorge/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是路径驱动的干燥岩石峡谷 fly-through 案例，源码没有明确统一许可证且依赖岩石纹理。它应放在 natural.terrain-landscape / path-driven canyon 节点，而不是普通高度场或抽象图案。
+
+教学拆解应以 `path(z)` 为中心：相机、look-at、光源和峡谷中心线共享同一路径；`map` 先把 `p.xy` 减去 `path(p.z)`，再用圆形/方形混合截面从平面中切出峡谷，并叠加多层噪声；命中后 `tex3D/texBump` 用三平面岩石贴图处理陡峭岩壁，`doColor` 再加 AO、软阴影、坡度植被、远景云和雾。路径函数同时塑造世界和镜头，是核心组织方式。
+
+质量边界：作者也说明光照和云层偏 hack，几何更像沿路径的峡谷管道，不适合直接当开放世界地形。手册中应建议先让 `path(z)=0` 观察直峡谷，再恢复路径理解空间变形。

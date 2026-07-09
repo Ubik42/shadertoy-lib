@@ -27,6 +27,20 @@
 
 先看最终画面和 `mainImage`，再找坐标变换、mask、调色函数。不要急着读所有宏，先把每个像素如何变色讲清楚。
 
+### 2D 形状到工具的分层读法
+
+本章的重点是“稳定地画出可控图形”，从基础 mask 逐步走到动画、图案和调试工具：
+
+| 层级 | 代表案例 | 学习重点 |
+|---|---|---|
+| 基础 SDF/mask | #78 2d signed distance functions、#227 Smiley Tutorial | 圆、盒、线段、smoothstep、填充/描边和局部坐标。 |
+| 曲线与线段 | #511 Bezier - Signed Distance、#730 Glorious Line Algorithm | 最近点、线宽、端点、虚线、导数抗锯齿和像素单位线条。 |
+| 过滤与带限 | #560 Filtered grid、#415 Bandlimited Synthesis 1 | 不同分辨率下线宽和网格如何不闪烁，何时需要解析积分或导数。 |
+| 时间/缓动函数 | #790 Smoothsteps、#967 Smoothstep Integral | smoothstep 不只是 mask，也可以理解为速度曲线和位移积分；适合动画节奏、UI 过渡和 motion blur。 |
+| 程序图案/VFX | #979 Glowing Offset Triangles、#344 Isoline triangle | 用三角网格、局部 cell、距离边界和 glow 把基础形状变成可动裂缝或能量图案。 |
+
+#967 适合和 #790 连读：#790 看函数本身，#967 看平滑速度积分后如何变成位移。#979 则是 2D 形状函数进入 VFX 的好例子，它的“机械裂缝”来自三角 cell、内心 wedge 和局部开合，而不是真正 3D 装甲。
+
 ## 导学路线
 
 ### 先读代表案例
@@ -35,7 +49,7 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #78 2d signed distance functions / 2D SDF 教程型 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 2D SDF 教程型 shader。它集中展示基本 2D 距离函数、布尔组合、圆角/平滑合并、填充/边框 mask、环境遮蔽和 cone-marched 软阴影，适合作为构建 2D shader UI、图标和小游戏光照的基础参考。 | [doc](../../../deep-generated/shaders/4dfXDn-2d_signed_distance_functions.md) |
+| #78 2d signed distance functions / 2D SDF 教程型 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_2d_sdf_soft_shadow_playground_quality） | 一个 2D SDF 教程型 shader。它集中展示基本 2D 距离函数、布尔组合、圆角/平滑合并、填充/边框 mask、环境遮蔽和 cone-marched 软阴影，适合作为构建 2D shader UI、图标和小游戏光照的基础参考。 | [doc](../../../deep-generated/shaders/4dfXDn-2d_signed_distance_functions.md) |
 | #511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个二次 Bezier SDF 的教学实现。它完整展示了如何通过三次方程求最近点，并补上曲线两侧符号、控制点和等距线可视化。 | [doc](../../../deep-generated/shaders/ltXSDB-Bezier_-_Signed_Distance.md) |
 | #560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_mit） | 一个解析抗锯齿程序化网格教学 shader。它通过射线微分估计每个像素覆盖的纹理空间范围，再对格线做 box filter 积分，和朴素 fract + step 网格进行左右对比。 | [doc](../../../deep-generated/shaders/XtBfzz-Filtered_grid_box_2D_.md) |
 | #227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 2D 卡通笑脸绘制教程 shader。它把头、眼睛、眉毛、嘴和腮红拆成独立函数，用局部坐标、smoothstep mask、渐变和镜像组合出干净的表情图标，并保留鼠标驱动的简单互动。 | [doc](../../../deep-generated/shaders/lsXcWn-Smiley_Tutorial.md) |
@@ -60,20 +74,20 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 58
-- 整理质量：初次深读 58，二次复查 58，二次审计候选 16
+- 整理质量：初次深读 58，二次复查 58，二次审计候选 18
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 58 |
-| 技术实现/几何生成/SDF_Raymarching | 39 |
-| 技术实现/后处理/抗锯齿 | 27 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 23 |
-| 技术实现/渲染与材质/法线_阴影_AO | 19 |
-| 技术实现/几何生成/曲线_线段距离 | 17 |
-| 技术实现/程序信号/Hash_随机 | 15 |
-| 技术实现/音视频与输入/纹理采样 | 12 |
+| 技术实现/几何生成/SDF_Raymarching | 41 |
+| 技术实现/后处理/抗锯齿 | 28 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 25 |
+| 技术实现/渲染与材质/法线_阴影_AO | 20 |
+| 技术实现/几何生成/曲线_线段距离 | 18 |
+| 技术实现/程序信号/Hash_随机 | 17 |
+| 技术实现/音视频与输入/纹理采样 | 13 |
 | 技术实现/音视频与输入/鼠标 | 10 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 10 |
 | 技术实现/运行能力/依赖外部媒体 | 10 |
@@ -213,7 +227,7 @@
 - 深读：[doc](../../../deep-generated/shaders/4dfXDn-2d_signed_distance_functions.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 96
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_2d_sdf_soft_shadow_playground_quality）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、2D SDF 图形、抗锯齿、Voronoi_Cellular、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -237,7 +251,7 @@
 
 **对照阅读**
 
-#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#625 Planetary gears / 2D 程序齿轮动画
+#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现
 
 **边界与注意**
 
@@ -275,7 +289,7 @@
 
 **对照阅读**
 
-#930 2D SDF Toy / 2D SDF 调试与教学 shader、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader、#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例
+#930 2D SDF Toy / 2D SDF 调试与教学 shader、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader、#78 2d signed distance functions / 2D SDF 教程型 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
 
 **边界与注意**
 
@@ -312,7 +326,7 @@
 
 **对照阅读**
 
-#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#479 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例
+#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#479 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例
 
 **边界与注意**
 
@@ -327,7 +341,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、鼠标、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、依赖键盘_鼠标交互
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、SDF_Raymarching、鼠标、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -350,7 +364,7 @@
 
 **对照阅读**
 
-#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环、#341 Overly satisfying / 极坐标同心弧动画 shader、#173 Hexagons - distance / 二维六边形距离函数演示
+#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环、#329 Supah frosted glass / 极简 frosted glass 遮罩实验、#341 Overly satisfying / 极坐标同心弧动画 shader
 
 **边界与注意**
 
@@ -388,7 +402,7 @@
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader
+#78 2d signed distance functions / 2D SDF 教程型 shader、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#930 2D SDF Toy / 2D SDF 调试与教学 shader
 
 **边界与注意**
 
@@ -403,7 +417,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、Shader 内应用、小游戏、GUI 与文字系统、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、依赖外部媒体
+- 技术标签：Hash、随机、噪声与 fBM、Shader 内应用、小游戏、GUI 与文字系统、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -426,7 +440,7 @@
 
 **对照阅读**
 
-#341 Overly satisfying / 极坐标同心弧动画 shader、#657 Straight Flagstone Tiles / 非对称矩形石板 tiling shader、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#479 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例
+#341 Overly satisfying / 极坐标同心弧动画 shader、#657 Straight Flagstone Tiles / 非对称矩形石板 tiling shader、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#306 Circle pattern / 交错双网格程序图案
 
 **边界与注意**
 
@@ -464,7 +478,7 @@
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader、#930 2D SDF Toy / 2D SDF 调试与教学 shader
+#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader、#78 2d signed distance functions / 2D SDF 教程型 shader、#329 Supah frosted glass / 极简 frosted glass 遮罩实验、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现
 
 **边界与注意**
 
@@ -540,7 +554,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader
+#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#78 2d signed distance functions / 2D SDF 教程型 shader、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
 
 **边界与注意**
 
@@ -555,7 +569,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_analytic_checker_filtering_deep）
-- 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、鼠标、抗锯齿、Value_Perlin_Simplex 噪声
+- 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、鼠标、纹理采样、抗锯齿
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -578,7 +592,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 
 **对照阅读**
 
-#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#78 2d signed distance functions / 2D SDF 教程型 shader、#479 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例
+#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#329 Supah frosted glass / 极简 frosted glass 遮罩实验、#78 2d signed distance functions / 2D SDF 教程型 shader
 
 **边界与注意**
 
@@ -593,7 +607,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、抗锯齿、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、抗锯齿、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -630,7 +644,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、Bloom、景深、运动模糊、色调映射与风格化后期、鼠标、可完整预览、依赖键盘_鼠标交互
+- 技术标签：坐标系统、时间驱动与调色、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、鼠标、抗锯齿、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -767,7 +781,7 @@ Favela 是一个“六边形网格里的等距城市生成器”。它没有真�
 
 **对照阅读**
 
-#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#344 Isoline triangle / fwidth 等值线三角图案 shader、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader
+#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#344 Isoline triangle / fwidth 等值线三角图案 shader、#110 Triangle Grid Contouring / 三角网格等值线绘制实验
 
 **边界与注意**
 
@@ -820,7 +834,7 @@ Favela 是一个“六边形网格里的等距城市生成器”。它没有真�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：风格化插画、海报、笔触与非真实感渲染、Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、依赖外部媒体
+- 技术标签：风格化插画、海报、笔触与非真实感渲染、Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -880,7 +894,7 @@ Planetary gears 是一个 2D 程序齿轮动画。它用极坐标 sine 周期函
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡、#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader
 
 **边界与注意**
 
@@ -918,7 +932,7 @@ getHex 同时返回局部坐标和 cell ID，是做六边形图案的基础工�
 
 **对照阅读**
 
-#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#694 Favela / “六边形网格里的等距城市生成器”、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
+#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader、#694 Favela / “六边形网格里的等距城市生成器”、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市
 
 **边界与注意**
 
@@ -956,7 +970,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 
 **对照阅读**
 
-#959 Light Circles / 19 行极简日食 halo shader、#141 Discoteq 2 / 18 行的极简发光线条 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader
+#385 Shiny Circle / 低复杂度的 2D 发光圆环、#959 Light Circles / 19 行极简日食 halo shader、#141 Discoteq 2 / 18 行的极简发光线条 shader、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader
 
 **边界与注意**
 
@@ -994,7 +1008,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 
 **对照阅读**
 
-#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#344 Isoline triangle / fwidth 等值线三角图案 shader、#657 Straight Flagstone Tiles / 非对称矩形石板 tiling shader
+#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#344 Isoline triangle / fwidth 等值线三角图案 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例
 
 **边界与注意**
 
@@ -1009,7 +1023,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Hash_随机、反射_折射_Fresnel、可完整预览
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Hash_随机、反射_折射_Fresnel、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1032,7 +1046,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 
 **对照阅读**
 
-#385 Shiny Circle / 低复杂度的 2D 发光圆环、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#341 Overly satisfying / 极坐标同心弧动画 shader、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader
+#385 Shiny Circle / 低复杂度的 2D 发光圆环、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#341 Overly satisfying / 极坐标同心弧动画 shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader
 
 **边界与注意**
 
@@ -1047,7 +1061,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_smoothstep_integral_motion_deep）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、抗锯齿、Hash_随机、可完整预览
+- 技术标签：读 ShaderToy 工程、拆函数与调试、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、抗锯齿、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1070,7 +1084,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 
 **对照阅读**
 
-#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#478 ice and fire / 抖动三角晶格着色器、#122 isovalues 3 / 短小的噪声等值线反馈 shader
+#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#122 isovalues 3 / 短小的噪声等值线反馈 shader
 
 **边界与注意**
 
@@ -1123,7 +1137,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、抗锯齿、色调映射、可完整预览
+- 技术标签：坐标系统、时间驱动与调色、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、抗锯齿、色调映射、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1184,7 +1198,7 @@ x/(1+abs(x)) 是便宜稳定的软限幅函数，适合把激烈函数压回可�
 
 **对照阅读**
 
-#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#110 Triangle Grid Contouring / 三角网格等值线绘制实验
+#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#110 Triangle Grid Contouring / 三角网格等值线绘制实验、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习
 
 **边界与注意**
 
@@ -1198,7 +1212,7 @@ x/(1+abs(x)) 是便宜稳定的软限幅函数，适合把激烈函数压回可�
 - 深读：[doc](../../../deep-generated/shaders/ldfczS-isovalues_3.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_noise_isolines_fwidth_feedback_quality）
 - 技术标签：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、抗锯齿、Value_Perlin_Simplex 噪声、可完整预览、布料_软体模拟、反馈 Buffer
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1236,7 +1250,7 @@ sin(k * scalarField) 的零交叉可以快速生成等值线。；fwidth 是屏�
 - 深读：[doc](../../../deep-generated/shaders/4td3zj-Raymarched_Hexagonal_Truchet.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_hex_truchet_heightfield_relief_quality）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、风格化插画、海报、笔触与非真实感渲染、曲线_线段距离、高度场追踪、SDF_Raymarching、2D SDF 图形、分形_空间折叠
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1274,8 +1288,8 @@ sin(k * scalarField) 的零交叉可以快速生成等值线。；fwidth 是屏�
 - 深读：[doc](../../../deep-generated/shaders/4tXSzM-square_wave.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 88
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、Blur_Gaussian_Bokeh、可完整预览、时间累积
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fourier_epicycle_square_wave_visualization_quality）
+- 技术标签：坐标系统、时间驱动与调色、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、可完整预览、时间累积
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1298,7 +1312,7 @@ Fourier series 可以用一串 epicycle 圆直观可视化。；奇次谐波半�
 
 **对照阅读**
 
-#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#364 Pretty Hip / 极简 2D 菱形方格动效、#959 Light Circles / 19 行极简日食 halo shader
+#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#959 Light Circles / 19 行极简日食 halo shader、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader
 
 **边界与注意**
 
@@ -1336,7 +1350,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 
 **对照阅读**
 
-#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#122 isovalues 3 / 短小的噪声等值线反馈 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例
+#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#122 isovalues 3 / 短小的噪声等值线反馈 shader
 
 **边界与注意**
 
@@ -1374,7 +1388,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 
 **对照阅读**
 
-#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#694 Favela / “六边形网格里的等距城市生成器”、#173 Hexagons - distance / 二维六边形距离函数演示、#344 Isoline triangle / fwidth 等值线三角图案 shader
+#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#173 Hexagons - distance / 二维六边形距离函数演示、#122 isovalues 3 / 短小的噪声等值线反馈 shader、#341 Overly satisfying / 极坐标同心弧动画 shader
 
 **边界与注意**
 
@@ -1411,7 +1425,7 @@ Truchet tile 不必只画弧线；用 SDF box/切口组合也能产生很强的�
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#694 Favela / “六边形网格里的等距城市生成器”、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader、#694 Favela / “六边形网格里的等距城市生成器”、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
 
 **边界与注意**
 
@@ -1448,7 +1462,7 @@ Truchet tile 不必只画弧线；用 SDF box/切口组合也能产生很强的�
 
 **对照阅读**
 
-#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#478 ice and fire / 抖动三角晶格着色器、#442 Ring Twister / 完全 2D 的扭转环带 shader
+#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#478 ice and fire / 抖动三角晶格着色器、#442 Ring Twister / 完全 2D 的扭转环带 shader
 
 **边界与注意**
 
@@ -1538,7 +1552,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 - 深读：[doc](../../../deep-generated/shaders/WtfGDX-Triangle_Grid_Contouring.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 案例，优先级 87
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_simplex_triangle_contour_algorithm_quality）
 - 技术标签：Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1562,7 +1576,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 
 **对照阅读**
 
-#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#694 Favela / “六边形网格里的等距城市生成器”、#344 Isoline triangle / fwidth 等值线三角图案 shader、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader
+#694 Favela / “六边形网格里的等距城市生成器”、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#738 Time Coordinates / Doctor Who 风格的时间坐标线框 shader
 
 **边界与注意**
 
@@ -1637,7 +1651,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 
 **对照阅读**
 
-#478 ice and fire / 抖动三角晶格着色器、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#364 Pretty Hip / 极简 2D 菱形方格动效
+#478 ice and fire / 抖动三角晶格着色器、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#323 [SH2014] Cellular / 简洁的 2D 细胞图案动画、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader
 
 **边界与注意**
 
@@ -1652,7 +1666,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、高度场追踪、SDF_Raymarching、2D SDF 图形、鼠标、纹理采样、分形_空间折叠、法线_阴影_AO
+- 技术标签：坐标系统、时间驱动与调色、解析几何求交、高度场追踪、SDF_Raymarching、2D SDF 图形、鼠标、纹理采样、分形_空间折叠
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1713,7 +1727,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#587 tiles, interesting patterns / 短小的旋转 tile pattern shader、#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#736 Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡
+#486 cube wave 3 / 极简的线框立方体波、#587 tiles, interesting patterns / 短小的旋转 tile pattern shader、#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#736 Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader
 
 **边界与注意**
 
@@ -1728,7 +1742,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、空间重复、镜像、折叠与分形距离估计、曲线_线段距离、SDF_Raymarching、Bloom_Glow、法线_阴影_AO、可完整预览
+- 技术标签：SDF 基元、布尔组合与 Raymarching、空间重复、镜像、折叠与分形距离估计、曲线_线段距离、SDF_Raymarching、Bloom_Glow、法线_阴影_AO、可完整预览、时间累积
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1766,7 +1780,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、可完整预览、布料_软体模拟
+- 技术标签：坐标系统、时间驱动与调色、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、SDF_Raymarching、可完整预览、布料_软体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1789,7 +1803,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#587 tiles, interesting patterns / 短小的旋转 tile pattern shader、#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#364 Pretty Hip / 极简 2D 菱形方格动效、#153 square wave / Fourier epicycle 方波/三角波构造示意 shader
+#364 Pretty Hip / 极简 2D 菱形方格动效、#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#478 ice and fire / 抖动三角晶格着色器
 
 **边界与注意**
 
@@ -1827,7 +1841,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目、#959 Light Circles / 19 行极简日食 halo shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例
+#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#959 Light Circles / 19 行极简日食 halo shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader
 
 **边界与注意**
 
@@ -1864,7 +1878,7 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 
 **对照阅读**
 
-#141 Discoteq 2 / 18 行的极简发光线条 shader、#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#364 Pretty Hip / 极简 2D 菱形方格动效、#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader
+#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader、#141 Discoteq 2 / 18 行的极简发光线条 shader、#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#364 Pretty Hip / 极简 2D 菱形方格动效
 
 **边界与注意**
 
@@ -1879,7 +1893,7 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted_source）
-- 技术标签：风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Domain Warping、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、反馈 Buffer、流体模拟
+- 技术标签：风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Domain Warping、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、反馈 Buffer
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1954,7 +1968,7 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 - 深读：[doc](../../../deep-generated/shaders/DtXfDr-Discoteq_2.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 85
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_minimal_smoothstep_glow_curve_quality）
 - 技术标签：火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、Bloom_Glow、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2054,7 +2068,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#110 Triangle Grid Contouring / 三角网格等值线绘制实验
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#110 Triangle Grid Contouring / 三角网格等值线绘制实验、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
 
 **边界与注意**
 
@@ -2068,7 +2082,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 - 深读：[doc](../../../deep-generated/shaders/4dl3zn-Bubbles.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 84
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted_2d_bubble_particles_quality）
 - 技术标签：半透明、次表面散射与有机材质、Hash_随机、反射_折射_Fresnel、可完整预览、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2092,7 +2106,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#611 70s Melt / 正弦迭代 warp 的迷幻色场、#78 2d signed distance functions / 2D SDF 教程型 shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader
+#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#611 70s Melt / 正弦迭代 warp 的迷幻色场、#78 2d signed distance functions / 2D SDF 教程型 shader
 
 **边界与注意**
 
@@ -2107,7 +2121,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、抗锯齿、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览
+- 技术标签：坐标系统、时间驱动与调色、抗锯齿、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览、流体模拟、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2130,7 +2144,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#486 cube wave 3 / 极简的线框立方体波、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#478 ice and fire / 抖动三角晶格着色器
+#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#478 ice and fire / 抖动三角晶格着色器、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#179 Fovea detector / 用于观察中央凹视觉范围的感知实验 shader
 
 **边界与注意**
 
@@ -2144,7 +2158,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、Shader 内应用、小游戏、GUI 与文字系统、解析几何求交、SDF_Raymarching、反射_折射_Fresnel、可完整预览
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、Shader 内应用、小游戏、GUI 与文字系统、解析几何求交、SDF_Raymarching、Cubemap、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2167,7 +2181,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#959 Light Circles / 19 行极简日食 halo shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环
+#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader
 
 **边界与注意**
 
@@ -2204,7 +2218,7 @@ fract 方格坐标加中心距离相位，能快速做可循环的网格波纹�
 
 **对照阅读**
 
-#442 Ring Twister / 完全 2D 的扭转环带 shader、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#959 Light Circles / 19 行极简日食 halo shader
+#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#442 Ring Twister / 完全 2D 的扭转环带 shader、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader
 
 **边界与注意**
 
@@ -2241,7 +2255,7 @@ cube hex 坐标适合生成六边形、三角、花形和晶格类图案。；�
 
 **对照阅读**
 
-#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡
+#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#625 Planetary gears / 2D 程序齿轮动画
 
 **边界与注意**
 
@@ -2279,7 +2293,7 @@ atan + 1/r 是 tunnel/极坐标变形的基本公式。；高阶 Lp norm 可以�
 
 **对照阅读**
 
-#959 Light Circles / 19 行极简日食 halo shader、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#854 Hexagon X5 / log-polar 六边形 Truchet 图案 shader、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader
+#959 Light Circles / 19 行极简日食 halo shader、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#854 Hexagon X5 / log-polar 六边形 Truchet 图案 shader
 
 **边界与注意**
 
@@ -2317,7 +2331,7 @@ atan + 1/r 是 tunnel/极坐标变形的基本公式。；高阶 Lp norm 可以�
 
 **对照阅读**
 
-#478 ice and fire / 抖动三角晶格着色器、#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#364 Pretty Hip / 极简 2D 菱形方格动效、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例
+#478 ice and fire / 抖动三角晶格着色器、#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#323 [SH2014] Cellular / 简洁的 2D 细胞图案动画、#364 Pretty Hip / 极简 2D 菱形方格动效
 
 **边界与注意**
 
@@ -2332,7 +2346,7 @@ atan + 1/r 是 tunnel/极坐标变形的基本公式。；高阶 Lp norm 可以�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 83
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_parallax_snow_particles_deep）
-- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、云、雾、烟与体积积分、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、云、雾、烟与体积积分、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2370,7 +2384,7 @@ atan + 1/r 是 tunnel/极坐标变形的基本公式。；高阶 Lp norm 可以�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 82
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_minimal_eclipse_halo_deep）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、SDF_Raymarching、抗锯齿、Bloom_Glow、色散_RGB Shift、色调映射、法线_阴影_AO
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、SDF_Raymarching、抗锯齿、Bloom_Glow、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2393,7 +2407,7 @@ Light Circles 是一个 19 行极简日食 halo shader。它用 distance(normali
 
 **对照阅读**
 
-#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#841 Deform - square tunnel / 2D 方形 tunnel 平面变形 shader、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#364 Pretty Hip / 极简 2D 菱形方格动效
+#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#153 square wave / Fourier epicycle 方波/三角波构造示意 shader、#329 Supah frosted glass / 极简 frosted glass 遮罩实验
 
 **边界与注意**
 

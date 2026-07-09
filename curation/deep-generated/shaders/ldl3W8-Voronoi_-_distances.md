@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/ldl3W8
 local_folder: assets/love-top-1000/000444-ldl3W8-Voronoi_-_distances
 render_sample: artifacts/render-samples/ldl3W8-Voronoi_-_distances.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_mit_voronoi_interior_distance_reference_quality
 ```
 
 ## 视觉判断
@@ -53,3 +53,11 @@ deep_status: reviewed_visual_and_code
 - 可把两遍 Voronoi 算法整理成独立技术页。
 - 与 `Perspex Web Lattice` 做“数学可视化 -> height map 材质化”的对照。
 - 许可证为 MIT，复用说明里应保留版权声明。
+
+## 质量审计记录
+
+这篇应归到“Voronoi 内部距离 / 程序纹理基础参考”。它不是装饰蜂窝图案，而是精确解释如何计算 cell 内部到边界的距离。学习上它应作为所有蜂窝、裂纹、细胞、网格材质的前置条目。
+
+源码是两阶段 `voronoi()`。第一阶段扫 3x3 邻域，找到最近 feature point，记录 `mr` 和 `mg`；第二阶段围绕最近 cell 再扫 5x5 邻域，用最近点和邻点的中垂线距离 `dot(0.5*(mr+r), normalize(r-mr))` 求真正 cell border distance。`mainImage()` 再把 `c.x` 用作等距线和黄色边界，把 `length(c.yz)` 用于 feature point 可视化。
+
+`ANIMATE` 让 feature points 在 cell 内运动，这不仅是视觉变化，也验证边界距离在动态情况下仍稳定。源码完整标注 MIT 和 Inigo Quilez 版权，复用时保留版权声明即可。教学书里应把它和普通 Worley 最近点距离明确区分。

@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/3lsSzf
 local_folder: assets/love-top-1000/000911-3lsSzf-Happy_Jumping
 render_sample: artifacts/render-samples/3lsSzf-Happy_Jumping.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_sdf_character_animation_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ deep_status: reviewed_visual_and_code
 渲染管线保持简单但完整：`raycast()` sphere trace 命中，`calcNormal()` 求法线，`calcSoftshadow()` 和 `calcOcclusion()` 给软体体积感，材质根据 ID 切身体、眼睛、树和地面颜色。它的“可爱”主要来自轮廓比例、弹性时序和清晰眼睛，而不是纹理细节。
 
 手册中可以用它解释卡通 SDF 的风险：参数稍微变化，角色就会 off-model，因为眼睛、手脚和身体融合半径都强依赖固定比例。复用时应先锁定角色轮廓和表情读法，再加跳跃曲线；不要一开始追求通用骨骼系统。
+
+## 质量审计记录
+
+这篇的主分类应保持在“几何/SDF 组合”下的角色动画路线，而不是简单归到自然地形或卡通插画。预览中大面积天空、草地和树只是为了衬托主体，真正可学习的核心是 `map(pos, atime)` 如何用少数 phase 同时控制身体压缩、跳跃位移、头部朝向、手脚摆动和眨眼。
+
+技术拆解上，它是一个很好的“软体角色 SDF”样本：`sdEllipsoid` 定身体体块，`sdStick` 定四肢/耳朵，`smin` 把部件融合成果冻感轮廓，`smax` 切嘴部或局部凹陷；`raycast`、`calcNormal`、`calcSoftshadow`、`calcOcclusion` 组成标准 SDF 渲染骨架。教学顺序上适合放在 `Raymarching - Primitives` 之后，用来说明 primitive 字典如何升级为有表情的角色。
+
+复用边界需要写清楚：源码开头是严格用途声明，明确禁止训练 AI 模型和复用分发，因此知识库只能保留解析、链接和学习说明，不应抽取代码片段作为可复用模板。学习时提炼的是“先锁角色轮廓与表情，再让 phase 驱动部件参数”的方法，而不是复制角色形象或源码。

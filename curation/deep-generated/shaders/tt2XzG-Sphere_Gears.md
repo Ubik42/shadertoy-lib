@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/tt2XzG
 local_folder: assets/love-top-1000/000295-tt2XzG-Sphere_Gears
 render_sample: artifacts/render-samples/tt2XzG-Sphere_Gears.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_sphere_gears_sdf_sound_quality
 ```
 
 ## 视觉判断
@@ -56,3 +56,13 @@ Sound pass 较短但和视觉一致：`base()` 做 FM/脉冲机械基底，`sfx1
 - 前端源码重点跳转 `gear()`、`dents()`、`map()` 对称折叠、`intersect()` bounding sphere。
 - 可补“18 个可见实例只评估 4 个 gear”的示意图。
 - 严格保留 rights-risk 标记，避免把它当可复用资产。
+
+## 质量审计记录
+
+这篇应归入“机械 SDF / 对称折叠 / Sound pass 配套”的高级案例。它不是模型资产，也不是普通 displacement 齿轮球；可见的多个齿轮通过精确 SDF/CSG 和空间对称折叠生成，Sound pass 还同步提供机械节奏。
+
+`gear()` 构造单个球面齿轮：环形主体、角向 `dents()` 齿形、球壳裁切、十字支架、中心轴和小基座都是明确距离场组合。`map()` 再通过坐标旋转、绝对值、重排和镜像，把 18 个视觉方向折叠成少数代表调用，实际只评估约 4 个 gear。
+
+性能结构同样值得学。`intersect()` 先解析求外包球交点，只在射线进入 bounding sphere 后进行最多 128 步 march；反射与 motion blur/AA 都按视觉权重做取舍。Sound pass 用 FM、脉冲噪声和包络做机械咔嗒声，与旋转动画匹配。
+
+源码是 IQ 严格受限作品，明确不允许托管、分发、项目使用或 AI 训练。知识库只保留本地分析和链接式引用，教学书可讲对称折叠与机械 SDF 思路，不能把代码作为可复用资产。

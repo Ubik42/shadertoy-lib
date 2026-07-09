@@ -51,3 +51,11 @@ Ray Marching: Part 1 是 SDF ray marching 入门教程的最小可运行样本�
 - 教学书中把它作为“最小 ray marcher”，后接 Part 2/法线/光照/布尔章节。
 - 可补伪代码：depth += sceneSDF(eye + depth * dir)。
 - 前端标签建议补 raymarching-basics、sphere-sdf-tutorial、educational-scaffold。
+
+## 质量审计记录
+
+审计结论：这篇应归入 raymarching fundamentals / educational scaffold。它的红球画面看似简单，但在学习地图中是 SDF raymarch 的第一入口，不能按视觉复杂度低而降权。
+
+教学手册中建议作为“最小 sphere tracing”讲：`sphereSDF=length(p)-1` 定义单位球；`rayDirection` 用 FOV 和分辨率构造相机射线；`shortestDistanceToSurface` 每步查询 `sceneSDF(eye+depth*dir)` 并执行 `depth += dist`，小于 `EPSILON` 命中，大于 `MAX_DIST` 放弃。后续练习从改颜色、半径、相机和 `iTime` 振荡开始，再接法线/光照/阴影/布尔。
+
+质量边界：源码未见明确许可证，且关联外部教程文章。知识库应把它标为基础脚手架，不应和完整视觉作品比较艺术完成度。

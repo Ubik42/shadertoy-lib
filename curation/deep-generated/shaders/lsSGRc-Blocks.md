@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/lsSGRc-Blocks.md`
 - Local folder: `assets/love-top-1000/000144-lsSGRc-Blocks`
 - Thumbnail: `assets/love-top-1000/000144-lsSGRc-Blocks/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是受限源码的二维 Voronoi 多输出程序纹理案例，应作为机制阅读参考，而不是可复用代码。它适合放在“Voronoi 不只返回距离”的基础章节。
+
+教学拆解应围绕 `voronoi(x, out resUV, out resOcc)`：5x5 邻域搜索不仅求最近 cell，还输出局部 UV、cell id/随机值、邻近距离差和遮蔽信号；主函数再用这些信号做局部纹理采样、颜色 hash、格内图案、wireframe 有限差分、伪高度和 AO。`FULL_PROCEDURAL` 分支可作为纹理替换接口的概念说明。
+
+质量边界：视觉是二维伪 3D 方块，不是真实体素；默认依赖外部纹理，源码限制严格。手册中应总结“多输出 Voronoi -> 局部坐标纹理 -> 边线差分 -> 伪光照”的链路，并提示实验需自写版本。

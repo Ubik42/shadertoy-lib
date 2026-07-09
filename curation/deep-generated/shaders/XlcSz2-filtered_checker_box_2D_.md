@@ -111,3 +111,10 @@ vec2 ddy_uv = texCoords(ddy_pos, mid) - uv;
 最重要的是 ray differentials 的构造。代码并不只依赖当前像素的 `dFdx/dFdy`，而是为当前像素、右侧像素和上方像素分别构造相机射线，再把相邻射线投到当前命中点的切平面上，得到表面位置差分和 UV footprint。这个步骤直接展示 ray traced 表面如何估算“一个像素覆盖多少纹理空间”。
 
 `checkersTextureGradBox` 的教学价值在于它把 footprint 变成解析 box filter。`w` 越大，结果越接近 0.5，说明一个像素里黑白格平均掉了；`w` 越小，才保留锐利棋盘格。后续讲 grid、stripes、procedural brick、toon hatch 时都可以引用它：程序纹理函数最好从一开始就设计导数/footprint 入口。
+
+## 质量审计记录
+
+- 分类确认：应放在基础程序纹理/抗锯齿过滤章节。它不是 checker 造型案例，而是程序图案解析过滤与 ray differentials 教程。
+- 技术可信度：已有分析准确说明 point sampled checker 的 aliasing、box filter footprint、相邻像素 ray、切平面投影和 UV 差分。源码 MIT 信息应保留。
+- 学习价值：适合作为程序纹理工程质量第一课。读者能理解没有贴图 mipmap 时，pattern 函数本身必须接收导数或 footprint。
+- 对照关系：可与线条抗锯齿、filterable stripe、ray differential 条纹球、pixel art 低分辨率渲染对照；本例负责高频程序纹理采样理论。

@@ -78,3 +78,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md`
 - Local folder: `assets/love-top-1000/000133-tlcXWX-Math_Zoo_-_Alien_Orb`
 - Thumbnail: `assets/love-top-1000/000133-tlcXWX-Math_Zoo_-_Alien_Orb/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 gyroid 薄壳、内部红光、近似 SSS、星芒和地面 glitter 共同包装出的数学主视觉案例，源码标注 CC BY-NC-SA 3.0。它应放在 geometry.space-repetition-folding / gyroid hero object 节点，并与 material.transparency-sss 交叉引用。
+
+教学拆解应强调同一个数学场的多用途复用：`Gyroid` 不只定义镂空壳体，还参与发光、vein mask 和星芒组织；`GetDist` 把薄球壳、gyroid 与地面合并；`RayMarch` 返回沿途最小距离，为 glow、阴影和体积近似提供信号；中心红芯、前侧 SSS mask、地面 `GlitterLayer` 和 vignette 把抽象公式包装成有生命感的外星球体。
+
+质量边界：SSS 和体积光都是视觉近似，不是真实材质传输；`MAX_STEPS=300` 与 AA 成本较高。手册中应先展示裸 gyroid 壳，再逐步加 glow、红芯、glitter 和后期。

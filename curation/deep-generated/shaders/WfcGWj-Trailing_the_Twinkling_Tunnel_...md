@@ -7,7 +7,7 @@ author: mrange
 source_url: https://www.shadertoy.com/view/WfcGWj
 local_folder: assets/love-top-1000/000335-WfcGWj-Trailing_the_Twinkling_Tunnel___
 render_sample: artifacts/render-samples/WfcGWj-Trailing_the_Twinkling_Tunnel_...png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc0_gyroid_tunnel_audiovis_quality
 ```
 
 ## 视觉判断
@@ -44,3 +44,13 @@ Image + Sound。描述里标明 CC0。Image pass 很短，是一种代码高尔�
 空间感来自几个压缩技巧：`q.z += T/30` 让相机持续穿行；`q.y = abs(q.y + .1)` 把下半空间镜像成类似水面反射；`p.xy *= mat2(cos(...))` 用余弦向量近似旋转矩阵，按深度扭转洞壁；`abs(g(p,8.) - g(p,24.))/4` 把两个尺度的 gyroid 相减，得到细节更多的薄壳/纹理。最终颜色不是表面着色，而是每一步把 `p / d` 式 glow 累积起来，再用 `tanh` 做软 tonemap。
 
 Sound pass 也符合 demoscene 取向：多层循环生成谐波、指数包络和调制音色，与画面的短代码风格一致。手册里应把它作为“代码高尔夫/4k 思路”的案例：读者不应照抄压缩写法，而要拆出 gyroid、深度扭转、镜像反射、距离发光累积和 tanh 压缩这几个可迁移技巧。
+
+## 质量审计记录
+
+这篇应作为“极简 gyroid 隧道 + audiovisual”案例处理。画面不像真实洞穴或模型场景，而是用很短的距离场公式、深度扭转、镜像和距离累积制造穿行空间；Sound pass 则用同样紧凑的表达式补出音轨。
+
+Image pass 的学习抓手是 `g(vec4 p,float s)`。它用三角函数组合 gyroid 周期曲面，主循环在视线方向步进约 78 次，同时把坐标随深度旋转、缩放和推进。`q.y = abs(q.y + .1)` 制造下方镜像反射，`abs(g(p,8.) - g(p,24.))/4` 用两个尺度的 gyroid 差值生成薄壳和细节。
+
+光感不是传统表面着色，而是 march 过程中把接近曲面的距离响应持续累加，最后用 `tanh` 压缩高亮。因此它适合教学“距离场不只用于命中，也能作为体积 glow 积分信号”。这种写法可迁移到抽象隧道、能量管道、音乐视觉和 demo 场景。
+
+源码描述为 CC0，适合纳入可复用案例；但代码高度压缩，教材中应给展开版伪代码，而不是要求读者直接阅读原式。

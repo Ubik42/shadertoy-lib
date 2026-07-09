@@ -72,3 +72,11 @@ The Sanctuary 应放在“shader music 主导的氛围场景”章节。它不�
 - Generated card: `curation/generated/shaders/4ddfWX-The_Sanctuary.md`
 - Local folder: `assets/love-top-1000/000136-4ddfWX-The_Sanctuary`
 - Thumbnail: `assets/love-top-1000/000136-4ddfWX-The_Sanctuary/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是音乐先行的 Sound pass 氛围场景案例，视觉为中等复杂度 SDF 圣所和 triplanar 石材。源码没有明确统一许可证。它应放在 systems.audio-interaction / shader music scene 节点，并与 SDF indoor scene 交叉引用。
+
+教学拆解应先看 Sound pass：FM bell、vowel choir、squarewave-ish 乐器、五声音阶、snare 和 tempo-synced echo 组成完整氛围音乐；视觉侧 `scene` 返回距离和材质 id，`trip` 做 triplanar 纹理，法线差分、两盏灯、中心强光和漂浮粒子负责把小空间做出仪式感。它说明 shader music 可以先建立情绪，再由视觉配景响应。
+
+质量边界：视觉纹理只是石材细节，不是完整 PBR；音乐播放依赖 WebAudio 启动和生成时长。手册中应把它作为“音乐为主、视觉配景”的代表，不要只按 SDF 神殿阅读。

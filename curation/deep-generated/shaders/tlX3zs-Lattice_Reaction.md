@@ -114,3 +114,11 @@ Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本
 - Generated card: `curation/generated/shaders/tlX3zs-Lattice_Reaction.md`
 - Local folder: `assets/love-top-1000/000130-tlX3zs-Lattice_Reaction`
 - Thumbnail: `assets/love-top-1000/000130-tlX3zs-Lattice_Reaction/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是多 pass feedback reaction/advection 的核心 simulation 案例，应放在 systems.simulation-fluid-particles / reaction diffusion feedback 节点。它不是标准 Gray-Scott 模型，也不是流体压力求解，而是用 RGBA 状态同时保存浓度和梯度位移，经过历史反馈长出晶格纹理。
+
+教学拆解应先看 A/B/C 三个相同更新 pass 的串联：它们相当于一帧内多跑几次迭代；`Q.xy` 是反应物浓度，`Q.zw` 是由 `Q.y` 梯度写入的位移场；更新时先沿 `Q.zw` 反向采样做 advection，再做八邻域扩散和经验 reaction。Buffer D 把 `state.x` 转成高度做简化表面追踪、阴影和反射，Image 再做方向性拖影，把数值状态变成发光晶格。
+
+质量边界：模型是经验化视觉系统，边界条件、初始化和 buffer 顺序都会强烈影响结果。手册中应要求先单独显示 `Q.x/Q.y/Q.zw`，再接高度渲染，避免只从最终画面倒推错误物理含义。

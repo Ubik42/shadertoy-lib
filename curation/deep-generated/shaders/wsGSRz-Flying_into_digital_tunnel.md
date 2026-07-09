@@ -81,3 +81,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/wsGSRz-Flying_into_digital_tunnel.md`
 - Local folder: `assets/love-top-1000/000123-wsGSRz-Flying_into_digital_tunnel`
 - Thumbnail: `assets/love-top-1000/000123-wsGSRz-Flying_into_digital_tunnel/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 CC BY 3.0 的 repeated box 数字隧道案例，应放在 geometry.space-repetition-folding / repeated line tunnel 节点。它比纯屏幕 warp-speed 更有几何性：线段来自局部 cell 搜索的细 box SDF，再被圆柱边界裁剪成可飞行管道。
+
+教学拆解应先固定直隧道：`repeatBoxSDF()` 在当前点附近 3x3x3 cell 搜索，用 `hash33` 给每个 cell 决定线段偏移、长度和颜色；`objectSDF()` 用外圆柱和内圆柱与线段场做相交，保留中空管道；`spaceBounding()` 让隧道中心弯曲。`rayMarch()` 不是只在命中点上色，而是在推进中按距离持续累积 glow 和雾；相机方向由当前路径点和未来路径点差分得到，保证沿弯曲通道飞行。
+
+质量边界：没有真实 motion blur，线段艺术控制主要靠 hash 参数。手册中应把它作为“重复小几何 + 圆柱裁剪 + march 累积 glow”的清晰样本，并保留 CC BY 署名要求。

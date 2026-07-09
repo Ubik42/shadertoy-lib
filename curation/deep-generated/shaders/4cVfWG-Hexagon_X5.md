@@ -116,3 +116,11 @@ C = mix(C,trm,smoothstep(px,-px,abs(b)-ln));
 局部复杂度来自 `hexgrid()` 和 tile id hash。`hexgrid` 用两套错位网格比较最近中心，返回当前六边形内局部坐标 `H.xy` 和格子编号 `H.zw`；`hash21(id)` 决定 tile 图案类型、旋转和局部连线方式。也就是说，每个六边形的规则并不多，但随机旋转和类型分支让整体看起来像手工装饰盘。
 
 统一的 `draw(d, px, C)` 是可复用亮点。所有直线、圆弧、点状装饰都先转换成距离值，再由 `draw` 统一处理主色、暗边、高光、trim 和 `fwidth` 抗锯齿。教学时可以先关闭 log-polar 看普通 hex Truchet，再恢复 log-polar 看空间变换如何放大复杂度。纹理只参与橙色底板的木纹质感，主图案仍是程序几何。
+
+## 质量审计记录
+
+审计结论：这是 log-polar 全局变换与六边形 Truchet 局部规则组合的 2D pattern 案例，应放在 foundation.shaping-2d / log-polar tiled ornament 节点。它不是 3D raymarch，而是“局部 tile 语法 + 全局极坐标递归 + 材质底板”的装饰图案系统。
+
+教学拆解应分三层：全局层用 `-vec2(log(length(uv)), atan(uv.y,uv.x))` 把平铺空间变成向中心递归的螺旋域；网格层用两套错位矩形格比较最近中心实现 `hexgrid()`，返回局部坐标和 tile id；图案层用 hash 决定 tile 类型和旋转，把直线、圆弧、圆点都转成距离，再由统一 `draw()` 处理描边、暗边、高光、trim 和 `fwidth` 抗锯齿。外部纹理只用于底板木纹。
+
+质量边界：中心处重复极密，细节依赖分辨率和 AA；tile 语法也由硬编码分支控制。手册中应提供“关闭 log-polar 后的普通 hex grid”和最终图案对照。

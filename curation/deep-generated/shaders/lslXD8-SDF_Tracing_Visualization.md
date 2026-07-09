@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：SDF 可视化、sphere tracing 教学、矢量绘图 DSL、等值线、梯度、over-relaxation。
 - 可在手册中抽出 `map -> distance circle -> t += h` 的流程图。
 - 后续前端若支持动图，可录制鼠标移动时 tracing 圆如何变化。
+
+## 质量审计记录
+
+审计结论：这篇应归入 SDF sphere-tracing visualization / shader vector-drawing DSL / algorithm-teaching asset。它的价值不在最终美术，而在把 ray、distance circle、等值线、梯度和 over-relaxation 画成可读算法状态。
+
+教学手册中建议分成两半讲：前半段是 GLSL 内的小型 2D 绘图系统，`Context` 保存当前变换、source color、line width、blur 和 shape distance，`circle/rectangle/line_to/curve_to` 都把当前片元到路径的距离写进 `_stack.shape`，`fill/stroke` 再用抗锯齿混合上色。后半段才是 SDF：`map` 合成平面、挖洞球和 cone，`paint` 先画距离场填充和等值线，再从左侧 ray origin 朝鼠标方向推进。每一步画 ray segment 和以当前距离 `h` 为半径的圆，并尝试 `k=0.2` 的 over-relaxation；最后用 `grad2d` 在命中附近画梯度箭头。
+
+质量边界：源码未见明确许可证。它是教学可视化，不是高性能渲染管线；知识库中应把它放在基础阅读/调试章节，用来解释 `t += map(p)` 为什么安全，以及 over-relaxation 什么时候可能成立。

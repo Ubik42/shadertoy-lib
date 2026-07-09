@@ -52,3 +52,10 @@ generative art deco 4 是“受限版权的 2D 装饰生成艺术”案例。它
 - 教学书中单列 rights-restricted examples，只讲概念，不纳入可复用代码清单。
 - 可补“2D mask 迭代如何制造伪景深/玻璃层叠”的图解。
 - 前端标签建议补 restricted-source、educational-reference-only、2d-decorative-generative-art、chromatic-aberration-mask。
+## 质量审计记录
+
+审计结论：这篇应归入 restricted 2D decorative generative art / chromatic aberration mask。它不是 3D raymarch，也不是可复用图案素材；主体是 2D 重复单元、迭代缩放旋转和 RGB 通道偏移形成的玻璃花窗式装饰图案。
+
+教学手册中建议只讲结构：`getColorComponent` 在 `mod(st,1/modScale)` 重复坐标里用半径和 `sin(dist*3)` 生成软形状遮罩；主循环 10 次移动中心、三通道分别采样 `center - st*CHROMATIC_ABBERATION`、`center`、`center + st*CHROMATIC_ABBERATION`，再逐轮放大/旋转 `st`、降低 `luma` 与 `blur`，形成中心锐、外圈软的层叠感。源码有 FFT 采样和音乐说明，但当前归档样张更应按视觉图案而非已接入音频驱动分类。
+
+质量边界：源码头部明确禁止托管、展示、分发、商用/非商用项目使用、销售和 NFT，只允许教育链接、署名和未修改截图。知识库应标为 educational reference only，不纳入复用模板清单。

@@ -7,7 +7,7 @@ author: kasari39
 source_url: https://www.shadertoy.com/view/ttKGDt
 local_folder: assets/love-top-1000/000440-ttKGDt-Phantom_Star_for_CineShader
 render_sample: artifacts/render-samples/ttKGDt-Phantom_Star_for_CineShader.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_phantom_ifs_volume_accumulation_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ deep_status: reviewed_visual_and_code
 主循环里 `dist = max(abs(map(pos,cPos)),0.02)`，然后 `a=exp(-dist*3.0)` 累积到 `acc`。距离越接近隐式结构，指数项越亮；但因为取了 `abs`，内外两侧都会发光，不再区分表面法线。`acc2` 只在特定周期距离内加强，给中心和环状部分额外亮度。
 
 手册中可以把它和 `Ether`、`Zippy Zaps` 对照：三者都不是严格表面渲染，但 `Phantom Star` 最依赖距离场分形结构，`Ether` 是极简隐式梯度发光，`Zippy Zaps` 是短代码奇异亮线。复用时要先决定是否需要“表面”，如果只需要幻影发光体，这种累积方式比完整材质模型更直接。
+
+## 质量审计记录
+
+这篇应归到“Phantom Mode / IFS 体积分形 / 万花筒发光体”。它不是表面材质，也不是常规 raymarch 命中；距离场在这里只是密度提示器，画面来自沿射线累积的指数亮度。本地样张的淡蓝冰晶、五重中心星形和半透明扩散都符合这个机制。
+
+源码的形体层很短：`pmod(p.xy, 5.0)` 做五重极角重复；`map()` 对 xyz 做周期 `mod`；`ifsBox()` 反复 `abs(p)-1.0` 并旋转，最后取 box 距离。渲染层的关键是 `dist = max(abs(map(pos,cPos)), 0.02)` 和 `a = exp(-dist*3.0)`，每步把接近隐式结构的位置累积到 `acc`，并用 `acc2` 在特定距离周期上加强亮度。
+
+教学上它适合说明“距离场不一定只用于找表面”：同一套 SDF/IFS 也可以当作体积密度场采样。源码未见标准许可证声明，知识库中应学习 Phantom 累积模式和对称折叠结构，直接复用整段代码时谨慎处理来源。

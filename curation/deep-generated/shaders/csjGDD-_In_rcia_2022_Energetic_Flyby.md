@@ -105,3 +105,11 @@ draft_source: curation/generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md
 - 教学书中可与 `20210930_CLUB-CAVE-09` 同列为 livecoding 章节，但本条偏路径飞行和折叠隧道。
 - 可补“path-followed distance field”的图示：世界点减路径中心线，直管变弯管。
 - 前端预览如能录屏，应优先展示运动，不只展示静态截图。
+
+## 质量审计记录
+
+审计结论：这是 livecoded demoscene 分形飞行隧道案例，源码没有明确统一许可证。它应放在 geometry.space-repetition-folding / path-followed fractal flythrough 节点，而不是严谨建模或物理反射章节。
+
+教学拆解应按短代码演出策略讲：`path(t)` 同时定义相机和管道中心线，`de` 通过减去 `path(p.z).xy` 把世界点转入路径局部空间，再用旋转、周期收缩和多次 `abs(p)-c` 折叠制造细节；`coso` 提供局部球壳/支架，`min` 合并进主管道；`march` 只允许一次反射，并在每步用 `br/tub` 等中间距离累积 glow。这个结构适合讲 livecoding 中如何用少量状态获得高速复杂感。
+
+质量边界：全局状态耦合、参数手感化、反射不守恒，静态截图也难表达节奏。手册中应优先做路径局部坐标图和短视频，而不是把它作为可编辑场景模板。

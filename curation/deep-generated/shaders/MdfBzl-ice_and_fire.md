@@ -50,3 +50,13 @@ deep_status: reviewed_visual_and_code
 - 标签建议：三角晶格、Catmull-Rom 随机动画、barycentric、程序 AA、palette interpolation。
 - 手册中应画出 `cart2tri 定位 -> 邻域顶点 -> quad 拆三角 -> barycentric 上色`。
 - 可与 Delaunay/Voronoi 区分：本条是扰动规则三角格，不是拓扑会翻边的剖分。
+
+## 质量审计记录
+
+审计结论：这条应归入“2D 程序几何：三角晶格与重心坐标”，不是泛泛的抽象背景。它最有教学价值的地方是把规则三角 lattice、时间连续的随机顶点、三角内外判断、边界 AA 和调色插值组成了一套很干净的 2D 几何 pipeline。
+
+教学拆解建议从坐标系开始。`tri2cart/cart2tri` 让像素能在三角晶格空间中定位，随后只需要取 3x3 邻域点，再检查 2x2 个 quad 拆出的上下三角。这个结构说明“程序化网格”不必先建立真实 mesh，也能在 fragment shader 中按需评估局部三角。
+
+动画和着色要分开讲。`randCircleSpline` 用 hash 生成整数时间上的圆内随机点，再用 Catmull-Rom 平滑连接，解决了随机动画突跳问题；`tri_color` 用 barycentric 坐标判断 inside/outside 并插值顶点 palette index，边缘用距离到线段的 signed distance 和 `smoothstep` 做像素级 AA。它是学习 barycentric 的很好案例。
+
+质量边界：源码许可是 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。标签里有 fakedelaunay，本质仍是扰动规则三角格，没有执行 Delaunay 翻边优化。前端分类和手册标题应避免把它写成严格 Delaunay 算法。

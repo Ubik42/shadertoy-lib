@@ -96,3 +96,11 @@ nmz = nmap(tuv.xy, iChannel2, nms) + nmap(-tuv.xy, iChannel2, nms);
 真正让画面像岩洞的是材质层。几何法线由 `Dist2D` 有限差分得到，只负责大形；`tpn` 根据法线分量生成 triplanar 权重；`nmap` 从三张纹理亮度差估 normal map，并对正负坐标双采样来缓解投影接缝。最终 diffuse texture 和 normal map 都按三平面混合，岩壁细节大部分来自这里。
 
 教学时可以和 `Another Cloudy Tunnel 2`、`Traced Minkowski Tube` 对照：一个是 texture-driven 硬洞壁，一个是体积云雾通道，一个是解析规则管道。它适合讲“无 UV raymarch 表面如何贴纹理和法线”，而不是讲严格 SDF 建模。复用时必须检查三张纹理授权与替换后的材质尺度。
+
+## 质量审计记录
+
+审计结论：这是非严格 tunnel field raymarch 与 triplanar diffuse/normal map 材质结合的洞穴案例，源码没有明确统一许可证且依赖三张外部纹理。它应放在 natural.terrain-landscape / raymarched cave materialization 节点，而不是纯 SDF 几何或全贴图后处理。
+
+教学拆解应先分清几何和材质：`Position/Dist2D` 用多条随 z 摆动的 2D tunnel field 定义洞穴骨架，固定步进和二分回退寻找阈值边界；有限差分法线只描述大形；`tpn` 根据法线生成 triplanar 权重，`nmap` 从三张纹理亮度差估算 normal map，diffuse 与 normal 都按三平面混合，最后阴影和中心 wisp 强化穿行感。它很好说明真实感往往来自材质层，而不只是距离场本身。
+
+质量边界：`Dist2D` 不是严格 SDF，march 参数经验化；纹理授权和替换后的尺度都要单独检查。手册中应做“关闭纹理/关闭 normal/完整材质”的对比，帮助学习者看懂材质层贡献。

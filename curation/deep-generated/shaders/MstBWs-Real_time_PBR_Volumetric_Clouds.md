@@ -69,3 +69,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/MstBWs-Real_time_PBR_Volumetric_Clouds.md`
 - Local folder: `assets/love-top-1000/000142-MstBWs-Real_time_PBR_Volumetric_Clouds`
 - Thumbnail: `assets/love-top-1000/000142-MstBWs-Real_time_PBR_Volumetric_Clouds/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是实时体积云与大气散射学习路径中的核心案例，外部资源是噪声贴图，不是模型或主体图片。它应放在 natural.clouds-fog-volume 的高优先级教程节点，用来解释体积云从范围、密度、光照到后处理的完整链路。
+
+教学拆解应按模块展开：`rsi` 把云层建成地球外壳的上下球面范围，`Get3DNoise/getClouds` 用 packed 2D 噪声模拟 3D 云密度并叠多频细节，`calculateVolumetricClouds` 沿视线做低步数散射积分，`getSunVisibility` 沿太阳方向做遮挡，`calculateVolumetricLight` 和大气散射函数补高度雾、云影和天光。Bayer dither、tone mapping 和 gamma 是实时低步数方案中保持画面稳定的工程补丁。
+
+质量边界：它的 PBR/physically based 是视觉近似，云形主要受单张噪声和阈值控制，缺少天气图、coverage map 和多层风场。教学手册应把它和 2D 天空云、简单噪声雾、路径追踪体积做对照，突出成本来自“视线积分 + 太阳遮挡”。

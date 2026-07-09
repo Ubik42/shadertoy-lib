@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：2D 程序绘画、分层插画、极坐标花瓣、重复花田、三角波山脉、噪声纸感。
 - 手册中应把它放在 raymarch 之外，作为 shader 绘画路径的完整样本。
 - 可与 SDF 2D 图形区分：本条更像 painterly compositing pipeline。
+
+## 质量审计记录
+
+审计结论：这篇应归入 procedural 2D illustration / painterly compositing pipeline。它的技术主线是画布式分层绘制，不是 raymarch、SDF 场景或真实植物建模。
+
+教学手册中建议把它拆成“背景到前景”的绘画系统：sky gradient 和噪声纸感打底，`DrawCloudLayer` 用拼接正弦云形覆盖天空，`DrawMountain` 用 concatenated triangular waves 形成多层山脉，field base color 先铺远近色块，随后 9 次 `DrawSunFlowerField` 以不同 tiling/offset/速度叠出花田。局部花朵则由 `DrawSunFlower` 管理茎叶、极坐标花瓣和花盘层次。
+
+质量边界：依赖一张噪声纹理；源码未见明确许可证，但 `shader.json` 提供了作者的 presentation/blog 来源。它适合教学程序插画的组织方式和重复层次，不适合学习可旋转 3D 场景、真实光照或通用植物资产生成。

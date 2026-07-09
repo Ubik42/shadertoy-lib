@@ -7,7 +7,7 @@ author: XT95
 source_url: https://www.shadertoy.com/view/MdX3zr
 local_folder: assets/love-top-1000/000868-MdX3zr-Flame
 render_sample: artifacts/render-samples/MdX3zr-Flame.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_sdf_volume_flame_quality
 ```
 
 ## 视觉判断
@@ -44,3 +44,11 @@ deep_status: reviewed_visual_and_code
 颜色也很直接：最终颜色在橙黄和青蓝之间按命中点高度 `p.y` 混合，再用 `pow(glow*2,4)` 控制亮度。黑底隐藏了低采样和无阴影的缺陷，中心亮斑与底部蓝焰给了足够的火焰语义。它适合教学“先用 SDF 定大形，再用时变噪声破边，再用穿透长度近似发光”的低成本套路。
 
 迁移时可以把它作为火焰雏形，而不是终点。要做篝火、爆炸、火把或燃烧表面，可以保留 SDF 轮廓和噪声扰动，但需要加入密度随高度衰减、烟雾 alpha、光照影响、背景混合和多层颜色 ramp；要做真实火焰运动，则需要额外速度场或模拟纹理。
+
+## 质量审计记录
+
+这篇适合放在“自然现象/火焰能量”的基础核心样本，而不是流体模拟章节。预览图虽然有蓝焰、黑烟和橙色亮斑，但源码没有速度场、压力求解或烟雾粒子；它的本质是“带噪声扰动的 SDF 火焰轮廓 + 射线穿透后的发光权重”。
+
+教学重点应落在三个步骤：第一，用 `sphere(p*vec3(1., .5, 1.), ...)` 得到竖直火焰大形；第二，用 `noise(p + vec3(0, iTime*2, 0))` 与高频 `noise(p*3.)` 破坏边界并让纹理上升；第三，`raymarch` 在进入 `flame(p)<0` 后记录 `glowed`，用迭代比例近似体积发光。这个结构非常短，适合作为体积火焰入门解释，但不能让学习者误以为它是物理火焰。
+
+授权是 CC BY-NC-SA，手册里可以引用思路和局部公式进行讲解，但衍生实现需要保留非商业和相同方式共享约束。学习书中应把它和 `Plasma Globe`、`Auroras` 区分：`Flame` 是包围体内的噪声发光，后两者更偏电弧/大气层的曲线场或体积层。

@@ -77,3 +77,11 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - Generated card: `curation/generated/shaders/Md3GR4-Meditation_for_dummies.md`
 - Local folder: `assets/love-top-1000/000148-Md3GR4-Meditation_for_dummies`
 - Thumbnail: `assets/love-top-1000/000148-Md3GR4-Meditation_for_dummies/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是程序化角色 SDF 建模与皮肤材质分层案例，源码标注 CC BY-NC-SA 3.0。它应作为 SDF 角色章节的核心样本，而不是普通半身像视觉参考。
+
+教学拆解应从 `dSkinPart`、`dEye`、`colorField`、`Shade` 四个入口读：头骨、眼眶、鼻嘴、耳朵、颈部和衣服由椭球、胶囊、圆角盒和 smooth boolean 组合；材质 id 与距离场并行返回；命中后再由 AO、透射、Fresnel、双光源、虹膜 fbm 和时间轴动画形成皮肤/眼睛/衣物层次。
+
+质量边界：角色是固定程序雕刻，不是通用人脸生成器；动画只覆盖预设时间线，噪声纹理语义依赖 Shadertoy 环境。手册中应把它与 `Realistic Eye`、胎儿/有机体 SDF 等案例建立角色材质谱系。

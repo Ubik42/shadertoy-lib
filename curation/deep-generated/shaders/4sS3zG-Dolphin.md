@@ -46,3 +46,11 @@ deep_status: reviewed_visual_and_code
 水面不是独立背景。`sdWater()` 基于 fBM 波形生成海面距离，但会读取 `abs(sdDolphinCheap(p))` 一类信息，把海豚接近水面的区域变成扰动、泡沫和遮蔽。主渲染分别 `intersectDolphin()` 和 `intersectWater()`，命中水面后根据水面法线混合天空反射、折射、水下颜色和泡沫；命中海豚后还会根据水面高度处理被水遮挡/透射的部分。
 
 手册中应把它和 `Ladybug` 对照：`Ladybug` 是静物式微距 SDF 生物，依靠材质和 DOF 成片；`Dolphin` 是运动中的骨架曲线动物，价值在角色和水面互相影响。复用时最值得保留的是身体参数曲线、cheap interaction field 和分开求交的水/角色管线。
+
+## 质量审计记录
+
+审计结论：这篇是严格受限许可下的骨架式有机 SDF 与水面交互案例。截图中海豚被半透明水面、泡沫和焦散覆盖，源码中对应 `sdDolphin` 精细角色、`sdDolphinCheap` 交互近似、`sdWater` 水面和分开的 `intersectDolphin`/`intersectWater` 渲染路径。
+
+学习重点是“角色距离场反向影响环境”。海豚本体由 11 段左右的动画骨架、半径曲线、胸鳍/背鳍/尾鳍局部 SDF smooth min 组成；水面用 cheap dolphin SDF 估算接近程度，生成 splash、foam、occlusion 和水下遮挡。这比只做一个动物模型更值得讲，因为角色和流体视觉互相耦合。
+
+许可边界必须醒目标注：源码声明不能托管、分发、改作、商业/非商业项目使用、NFT 或 AI 训练。教学手册只能讲结构、截图观察和链接引用；可复用部分应重新实现“骨架曲线动物 + cheap interaction field + 水/角色分开求交”的思想。

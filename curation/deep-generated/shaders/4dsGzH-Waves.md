@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：2D waves、mod grid、sine displacement、inverse-distance glow、minimal shader、no AA。
 - 手册中建议展示 `uv.y` 被多次正弦偏移前后的曲线。
 - 可和 Plasma Waves 对比：本条极简直接，Plasma Waves 有更完整的 fade/线束层次。
+
+## 质量审计记录
+
+审计结论：这是一个极简 2D 信号图案案例，源码没有明确统一许可证。它适合放在基础 shaping/短代码发光线章节，用来讲 `mod + step` 网格和 `1/abs(distance)` 发光线。
+
+教学拆解应先讲背景网格：`BLOCK_WIDTH`、`mod` 和 `step` 生成红蓝坐标渐变棋盘。波带部分再讲循环中不断把相位不同的正弦扰动加到 `uv.y`，最后用 `abs(1/(150*uv.y))` 让靠近零线的位置爆亮。这个结构非常直接，适合初学者理解距离到线和亮度的关系。
+
+质量边界：没有 `fwidth`、tonemap 或真实波动模型，高亮对分辨率和参数敏感。手册中应把它与 Plasma Waves 对照：本条讲最小技巧，Plasma Waves 讲完整线束层级。

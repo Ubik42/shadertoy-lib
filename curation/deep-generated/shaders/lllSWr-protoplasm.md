@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 - 标签建议：transparent shell、protoplasm、fbm displacement、alpha accumulation、concentric layers、CC BY-NC-SA。
 - 手册中建议把同心壳公式与 `sfbm3` 空间位移分两步展示。
 - 前端可标注“依赖 iChannel0 纹理”，用于解释本地预览差异。
+
+## 质量审计记录
+
+审计结论：这是基于 CC BY-NC-SA 3.0 噪声来源的半透明壳层体积案例。它适合放在透明/半透明材质章节，作为“没有明确表面法线也能做体积质感”的例子。
+
+教学拆解应先展示 `abs(mod(length(p), period)-period/2)` 如何产生同心薄壳，再讲分块旋转和 `sfbm3` 三路噪声位移如何把规则壳层扭成原生质膜。颜色累积采用前向 alpha：命中薄壳附近后用纹理颜色参与 `f += (1-f)*density`。
+
+质量边界：它没有真实相位函数、折射、吸收散射模型或表面 shading；视觉依赖 `iChannel0` 纹理和透明累积。手册中应把它放在 stylized translucent volume，而不是物理 SSS。

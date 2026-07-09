@@ -73,3 +73,11 @@ Common 里的 packed volume 坐标转换必须拆开讲。`dimsVox=160^3`、`cub
 - Generated card: `curation/generated/shaders/Wt33zH-Geometric_Cellular_Surfaces.md`
 - Local folder: `assets/love-top-1000/000124-Wt33zH-Geometric_Cellular_Surfaces`
 - Thumbnail: `assets/love-top-1000/000124-Wt33zH-Geometric_Cellular_Surfaces/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 cubemap 预计算 3D cellular isosurface 的工程案例，应放在 geometry.voxel-grid / packed cellular volume cache 节点。它的重点不是蜂窝金属外观，而是把昂贵 3D Voronoi/isovalue 场预先打包进 cubemap，然后在 Image pass 中平滑读取。
+
+教学拆解应先讲存储：`dimsVox=160^3`，RGBA 四通道打包 x 方向相邻体素，3D 坐标和 2D texel 都转一维 index 处理；Cube A 初始化时把 3D cellular field 写入 face0，把 2D slice/背景面数据写入 face1，并用标记避免每帧重算。Image pass 的 `texMapSmoothCh()` 手动取 8 角插值，`surfFunc3D/2D` 读回场数据，再由 `map()` 组合银色网、红铜突起、背景墙和材质 id。
+
+质量边界：依赖 cubemap 输出/回读和 face 映射一致，体素分辨率决定细节上限。手册中应和 Asteroid Debris、Voxel Cone Tracing 一起组成 packed volume/cubemap 数据库专题。

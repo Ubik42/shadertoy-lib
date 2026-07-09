@@ -103,3 +103,10 @@ vec2 sph = vec2(acos(p.y/length(p)), atan(p.z,p.x));
 `cubeproj` 用 dominant axis 选择 cubemap 面，局部变形可控但面间接缝明显；`tpl` 对 yz/zx/xy 三平面采样并按方向权重混合，能减轻硬切换但会出现混合模糊；`sphproj` 用经纬坐标，最容易写但有极点压缩和 seam；`healpix` 展示更专门的球面分区思路，理解成本更高。
 
 主函数把同一套投影同时画在球面命中点和背景方向上，`sel` 随时间切换模式。教学练习可以固定 `sel`，把网格频率降低，再旋转到 seam 和极区观察。它适合和行星、环境贴图、triplanar 材质条目互链，因为很多“贴图不好看”的问题本质是坐标映射问题。
+
+## 质量审计记录
+
+- 分类确认：应放在基础坐标/球面映射/UV 投影章节。它不是材质球，而是 cubemap、triplanar、HEALPix、spherical coordinates 的可视化比较。
+- 技术可信度：现有分析准确说明统一网格基准、dominant axis cubemap、triplanar 混合、经纬极区/seam、HEALPix 分区和鼠标/时间切换。需提示缺少过滤和 mip seam 修正。
+- 学习价值：适合作为环境贴图、行星、球体纹理和 triplanar 学习的前置工具。读者能直接看到投影缺陷。
+- 对照关系：可与 filtered checker、行星 shader、cubemap 反射和 procedural texture filtering 对照；本例负责坐标映射可视化。

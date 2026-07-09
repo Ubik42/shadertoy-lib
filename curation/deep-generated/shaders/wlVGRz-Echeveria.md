@@ -52,3 +52,11 @@ Raymarch 最多 100 步，相机位于 `(0.5,7.4,-8.7)*.9`，看向 `(0,-1.4,0)`
 - 标签建议：procedural plant、phyllotaxis、leaf SDF、polar cell、early-out bounds、lighting pass。
 - 手册中建议画出 `single leaf -> polar spiral cell -> neighbor cells -> whole rosette`。
 - 可补充鼠标参数如何改变 `cc`，说明交互式形态探索的入口。
+
+## 质量审计记录
+
+审计结论：这是一个高质量程序化植物 SDF 案例，源码没有明确统一许可证。它适合放在“器官级 SDF + phyllotaxis 复制 + 柔性材质”的自然形态章节。
+
+教学拆解应先从单片叶子入手：`leaf` 的对向平面、弧形轮廓、厚度和局部颜色参数共同定义肉质叶片。再讲 `bloom` 如何通过极坐标 cell、角步长和邻近 cell 查询复制叶片形成莲座。最后讲 `lightingPass`：主 march 可用包围体早退，normal/AO/shadow 必须查完整场，避免加速结构污染光照。
+
+质量边界：叶序参数是经验控制，不是植物学严格模拟；鼠标交互需要单独验证。手册中应强调它不是“一组叶片数组”，而是由极坐标复制规则隐式生成。

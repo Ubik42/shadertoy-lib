@@ -7,7 +7,7 @@ author: ndel
 source_url: https://www.shadertoy.com/view/4s2SRt
 local_folder: assets/love-top-1000/000353-4s2SRt-Oblivion_radar
 render_sample: artifacts/render-samples/4s2SRt-Oblivion_radar.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_2d_sdf_hud_radar_quality
 ```
 
 ## 视觉判断
@@ -51,3 +51,11 @@ Oblivion radar 是“2D 距离函数 HUD”的基础教材。它没有纹理、�
 - 教学书中作为 2D shape/HUD 入门样本，和 iResolution/iMouse 调试面板、Meta CRT、雷达/扫描类 UI 对照。
 - 可补“像素坐标版 -> 归一化坐标版”的改写建议，便于前端网页复用。
 - 前端标签建议增加 HUD、2D SDF UI、radar sweep、mask composition。
+
+## 质量审计记录
+
+这篇应归到“2D SDF HUD / 雷达扫描 / UI mask 组合”。本地样张是黑底同心圆雷达，有旋转扫描扇区、外圈分段弧、白色目标点和红色报警点；它没有真实数据输入，也不是 3D 场景。
+
+源码完全由 2D 几何函数构成：`circle()`/`circle2()`/`circle3()` 画圆环、开口弧和分段外圈，`triangles()` 画四向箭头，`_cross()`/`dots()` 画十字与刻度，`movingLine()` 根据时间角度和像素角度差生成扫描扇形，`bip1()`/`bip2()` 分别是普通目标点和红色扩散报警圈。目标坐标由 `MOV` 宏的正弦轨道生成。
+
+教学价值是让初学者理解 UI shader 的复杂度来自大量简单 mask 的规范叠加。主要工程限制是源码使用像素半径，移植到前端或游戏 HUD 时应改成短边归一化坐标并把目标数组作为输入。源码未见明确标准许可证。

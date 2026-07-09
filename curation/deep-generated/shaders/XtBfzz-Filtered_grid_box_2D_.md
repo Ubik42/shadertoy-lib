@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code_mit
 - 标签建议：procedural AA、ray differentials、box filter、grid texture、MIT、sampling theory。
 - 手册中建议配公式说明 `p +- w/2` 的 box 覆盖率如何替代 `step(fract(p))`。
 - 可和 Sphere antialias 对比：一个过滤纹理，一个估计几何轮廓覆盖率。
+
+## 质量审计记录
+
+审计结论：这是 IQ 的 MIT 授权程序化网格过滤教材，核心是对周期 grid 做解析 box filter，并手动构造 ray differentials。它应放在 sampling theory/程序纹理 AA 章节。
+
+教学拆解应分两步：先对比 `gridTexture` 的 `fract+step` alias 与 `gridTextureGradBox` 的 footprint 积分；再讲 differential 的来源，因为 raytrace 场景没有自动 rasterizer 导数，源码通过当前像素、右邻像素和上邻像素的相机 ray 求交，把相邻 hit point 差转成 `ddx_uv/ddy_uv`。
+
+质量边界：box filter 稳定但不一定最锐利，只覆盖 2D 周期网格这一类图案；复杂程序纹理需要重新推导积分。手册中可与 Sphere antialias 并列：一个处理纹理 footprint，一个处理几何 silhouette coverage。

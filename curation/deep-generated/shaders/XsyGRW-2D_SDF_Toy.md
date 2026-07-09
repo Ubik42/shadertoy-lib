@@ -130,3 +130,10 @@ for (int i = 0; i < TRACE_STEPS; i++) {
 ### 学习建议
 
 读它时建议先固定单圆，再切到两个圆 hard union，最后改成 smooth union。每一步都观察零等值线和等距线如何变化。按住鼠标看 trace 时，要注意每个步进圆都不能穿过表面，这正是 SDF 能支持 sphere tracing 的原因。这个案例应该作为后续 3D SDF、soft shadow、AO 的前置概念图。
+
+## 质量审计记录
+
+- 分类确认：应放在基础 shaping/2D SDF 教学章节的最前段。它不是美术作品，而是 signed distance、等值线和 sphere tracing 的可视化工具。
+- 技术可信度：现有分析准确覆盖基础形状、hard union、smooth union、distance/polarity/solid 显示、鼠标 trace 和安全步进圆。需要提示宏切换仍是源码级操作。
+- 学习价值：非常适合作为后续 3D SDF、soft shadow、AO、raymarch 课程的前置图。读者能直接看到距离值如何决定步长。
+- 对照关系：可与 3D raymarch 起步、cheap curvature、SDF AO/softshadow 和 UI mask 案例串联；本例负责建立基础直觉。

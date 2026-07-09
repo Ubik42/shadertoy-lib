@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：screen-space line、cosine random、coordinate warp、soft line、crisp line、animated wallpaper。
 - 手册中建议列出单条线的三层构成：宽线、中心线、移动亮点。
 - 前端可标注“非物理流体”，避免和体积云、流体模拟混在一起。
+
+## 质量审计记录
+
+审计结论：这是一个 CC BY-NC-SA 3.0 授权的屏幕空间线束/动态壁纸案例。它的学习价值在于用连续信号、坐标 warp 和多层线条绘制做出发光流动感，而不是模拟 plasma 物理或后处理 bloom。
+
+教学拆解应先讲 `random(t)` 的多频余弦伪随机，它提供平滑可动画的控制量；再讲 `space` 的双向扭曲如何让直线坐标产生流动感；最后拆单条线的三层：`drawSmoothLine` 宽能量带、`drawCrispLine` 中心亮线、沿线移动的小亮点。多条线的 offset/width 差异是画面丰富度来源。
+
+质量边界：没有几何深度、流体求解、体积光或真实 bloom；颜色主调比较单一。它应作为“2D 信号合成与线条层级”的教学例，不应归到自然等离子体或流体模拟。

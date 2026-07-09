@@ -92,3 +92,11 @@ Buffer A 负责一个可平铺 noise atlas，既能控制星团密度，也能�
 - Generated card: `curation/generated/shaders/MtcGDf-No_Man_s_Starfield.md`
 - Local folder: `assets/love-top-1000/000144-MtcGDf-No_Man_s_Starfield`
 - Thumbnail: `assets/love-top-1000/000144-MtcGDf-No_Man_s_Starfield/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是稀疏星场的 chunk traversal 与按需生成案例，Buffer A 含 MIT simplex noise 组件。它应放在“稀疏空间对象如何按需生成”的学习节点，而不是普通星空背景图案。
+
+教学拆解应以 3D unit chunk grid 为主：Buffer A 生成可平铺 noise atlas；Image 中视线通过 `move/moveInsideBox` 逐格穿越，`hasStar/hasBlackHole` 由 chunk 坐标、hash 和噪声决定对象是否存在，`getStarPosition` 给出确定星点位置，ray 到星心最近距离决定星核和辉光。黑洞只是特殊 chunk，对 rayDirection 做视觉扰动。
+
+质量边界：星体是解析 billboard/glow，不是真实 3D 天体；黑洞和星云都是视觉近似，密度与性能受 traversal 上限和阈值控制。手册中应把它作为银河地图、航行星场、稀疏对象场景的程序生成模板。

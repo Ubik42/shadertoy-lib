@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/4ttSWf
 local_folder: assets/love-top-1000/001336-4ttSWf-Rainforest
 render_sample: artifacts/render-samples/4ttSWf-Rainforest.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_rainforest_reprojection_quality
 ```
 
 ## 视觉判断
@@ -55,3 +55,13 @@ Buffer A 分为几个明确模块：
 云和树影把场景粘在一起。`renderClouds` 先裁剪到 600 到 1200 的云层包围体，积分时用 `cloudsMap(pos+kSunDir*70)` 做云内遮蔽；地面着色时又用 `cloudsShadowFlat` 调制太阳直射，让山谷有云影变化。树的 diffuse 还混入地形法线和透光式 shadow，避免树冠只是一层硬绿色噪声。
 
 它的独特亮点在工程组合：解析导数减少噪声法线抖动，假树冠节省建模成本，云影增加大气尺度，fog 统一远近色调，上一帧重投影再稳定昂贵采样。学习迁移时可以把它拆成“高度场主形 + 远景植被代理 + 大气层 + 时间稳定”四个模块，而不是试图一次复刻整幅画。
+
+## 质量审计记录
+
+本条是完整自然场景组织的 capstone，而不是单纯 terrain shader。它把山谷高度场、椭球树冠代理、云体、云影、户外光照、雾、调色和上一帧重投影组合成一张摄影感画面。学习价值在“层次组织”，不在某一个函数。
+
+教学书中应拆成四层：第一层是 `terrainMap/terrainMapD` 生成山体和解析法线；第二层是 `treesMap` 用网格 hash、ellipsoid 和噪声伪装远景森林；第三层是 `renderClouds/cloudsShadowFlat` 把云层和地表光影连接起来；第四层是 reproject，把上一帧颜色和相机矩阵写在 Buffer A 里做时间稳定。
+
+它也适合提醒学习者“欺骗尺度感”的方法：树不是模型，近看会露馅，但在远景和低分辨率下足够读成森林；地形也不是真实生态数据，而是为固定镜头服务的高度场与调色。复刻时应先搭出山谷、植被代理、云影和雾的关系，再追逐细节。
+
+权利边界和 `Clouds/Insect` 一样严格：源码声明不能用于项目或 AI 训练。本知识库保留方法摘要、结构拆解和链接，不把源码作为可复用片段发布。

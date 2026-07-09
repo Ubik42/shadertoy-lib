@@ -27,6 +27,21 @@
 
 先画 pass 数据流：每个 buffer 存什么、读哪一帧、Image pass 如何显示。状态系统不要只看最终画面，要看初始化、更新、衰减和交互输入。
 
+### 字体与工具系统分层读法
+
+文字系统要先按目标分开，不要只看“有没有字体纹理”：
+
+| 目标 | 代表案例 | 核心取舍 |
+|---|---|---|
+| 调试数字 | #986 Numbers | 零纹理依赖，适合打印时间、鼠标、步数、参数和曲线值；限制是只能显示数字、负号、小数点和少量图表标注。 |
+| 短文本 DSL | #998 Easy Text in Shaders | 用宏把 ASCII 字符包装成可读 token，适合 shader 内少量 UI 标签、状态文字和调试输出；长文本编辑成本高。 |
+| 长文本编码 | #994 "Sprite Sheet" Text Rendering | 离线把大段文本编码成 `uint` 表，每个整数存 4 个字符；运行高效，但文本内容应由编码器维护。 |
+| 字体几何化 | #985 SDF Texture Font、#291 glyphspinner | 把字体 atlas 的 distance field 作为 3D 距离或 morph 输入，适合字墙、挤出文字和字形变形。 |
+| 伪文字/符号墙 | #809 runes、#903 Digital Rain、#955 Decodering | 目标不是语义文本，而是生成“像文字”的信息密度、节奏和界面风格。 |
+| 小工具 UI | #968 Basic Color Picker、#359 Super Shader GUI 98 | shader 可以实现可复用控件、状态存储和交互面板；读法要按输入、状态、绘制三层拆开。 |
+
+学习路线可以先写 #986 的数字 HUD，再用 #998 打印一行短文本；需要展示段落时转向 #994；想把文字参与 3D 几何或材质时再看 #985。这样能避免一开始就把字体、排版、状态和 3D 几何混成一个大问题。
+
 ## 导学路线
 
 ### 先读代表案例
@@ -66,16 +81,16 @@
 
 | 技术路径 | 数量 |
 |---|---:|
+| 技术实现/几何生成/SDF_Raymarching | 38 |
 | 技术实现/运行能力/可完整预览 | 38 |
-| 技术实现/几何生成/SDF_Raymarching | 36 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 35 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 36 |
 | 技术实现/运行能力/依赖外部媒体 | 32 |
 | 技术实现/音视频与输入/纹理采样 | 31 |
+| 技术实现/状态与模拟/多 Pass 管线 | 31 |
 | 技术实现/状态与模拟/反馈 Buffer | 31 |
-| 技术实现/状态与模拟/多 Pass 管线 | 30 |
-| 技术实现/音视频与输入/鼠标 | 25 |
-| 技术实现/音视频与输入/键盘 | 23 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 21 |
+| 技术实现/音视频与输入/鼠标 | 26 |
+| 技术实现/音视频与输入/键盘 | 24 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 22 |
 | 技术实现/运行能力/仅视觉预览 | 21 |
 | 技术实现/程序信号/Hash_随机 | 19 |
 
@@ -98,7 +113,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（16）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/曲线_线段距离。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -171,7 +186,7 @@
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 98
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_interactive_game_buffer）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、水体与海面、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、纹理采样、体积渲染
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、水体与海面、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、键盘、纹理采样
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
 **为什么读它**
@@ -345,7 +360,7 @@ shader buffer 可以当字符显存和状态内存使用，不只是图像历史
 
 **对照阅读**
 
-#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#723 Procedural Swords / 完整的像素剑生成管线、#187 vt220 coding at night edition / 复古 VT220 夜间编码 shader、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
+#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#723 Procedural Swords / 完整的像素剑生成管线、#456 Fractal Explorer DOF / 交互式分形浏览器、#187 vt220 coding at night edition / 复古 VT220 夜间编码 shader
 
 **边界与注意**
 
@@ -421,7 +436,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 
 **对照阅读**
 
-#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo
+#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...、#597 Ascii Art / 经典 bitmap-to-ASCII shader、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...
 
 **边界与注意**
 
@@ -511,7 +526,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 - 深读：[doc](../../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_shader_dungeon_game）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_shader_dungeon_game_preview_gap）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、音频、鼠标、键盘与交互控制、键盘、音乐 FFT、纹理采样、体积渲染、依赖音频
 - Pass/Input：pass buffer 4，image 1；input buffer 12，keyboard 1，musicstream 1，texture 1；预览 视觉可预览
 
@@ -648,7 +663,7 @@ common.glsl 集中定义几何、颜色编码、PBR 和关卡基础函数。de_f
 
 **对照阅读**
 
-#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...、#187 vt220 coding at night edition / 复古 VT220 夜间编码 shader、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
+#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#187 vt220 coding at night edition / 复古 VT220 夜间编码 shader
 
 **边界与注意**
 
@@ -686,7 +701,7 @@ common.glsl 集中定义几何、颜色编码、PBR 和关卡基础函数。de_f
 
 **对照阅读**
 
-#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#255 [SH17B] Pixel Shader Dungeon / 这是一个完整的 shader 回合制地牢游戏、#723 Procedural Swords / 完整的像素剑生成管线、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
+#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#255 [SH17B] Pixel Shader Dungeon / 这是一个完整的 shader 回合制地牢游戏、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...、#705 GRIS Pause Menu / 键盘驱动的极简暂停菜单
 
 **边界与注意**
 
@@ -800,7 +815,7 @@ Common 定义所有状态纹理地址：Pacman 位置、下一移动方向、剩
 
 **对照阅读**
 
-#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...
+#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo
 
 **边界与注意**
 
@@ -838,7 +853,7 @@ Common tab 是库主体，开头列出公开 API：set_source_* 设置颜色、�
 
 **对照阅读**
 
-#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#666 The Typist / 紧凑的字符散景 shader、#456 Fractal Explorer DOF / 交互式分形浏览器、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果
+#456 Fractal Explorer DOF / 交互式分形浏览器、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果、#597 Ascii Art / 经典 bitmap-to-ASCII shader
 
 **边界与注意**
 
@@ -876,7 +891,7 @@ GPU framebuffer Tetris 状态机 shader。它把每个 Tetris 棋盘压成 bit-p
 
 **对照阅读**
 
-#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#723 Procedural Swords / 完整的像素剑生成管线、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
+#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#723 Procedural Swords / 完整的像素剑生成管线、#456 Fractal Explorer DOF / 交互式分形浏览器、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
 
 **边界与注意**
 
@@ -914,7 +929,7 @@ Procedural Swords 是一个完整的像素剑生成管线。它把“形状生�
 
 **对照阅读**
 
-#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...
+#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...
 
 **边界与注意**
 
@@ -952,7 +967,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 
 **对照阅读**
 
-#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
+#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#398 [SH16C] Contra / 这是一个把 Contra 横版动作游戏压进 Shadertoy...、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader
 
 **边界与注意**
 
@@ -990,7 +1005,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 
 **对照阅读**
 
-#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#125 Wythoff explorer / Wythoff 构造交互探索器、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...
+#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#125 Wythoff explorer / Wythoff 构造交互探索器、#378 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy...
 
 **边界与注意**
 
@@ -1180,7 +1195,7 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 
 **对照阅读**
 
-#968 Basic Color Picker / Shadertoy 内可复用 HSV 取色器、#723 Procedural Swords / 完整的像素剑生成管线、#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...
+#968 Basic Color Picker / Shadertoy 内可复用 HSV 取色器、#723 Procedural Swords / 完整的像素剑生成管线、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果、#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...
 
 **边界与注意**
 
@@ -1271,7 +1286,7 @@ Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_keyboard_input_demo）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、键盘、纹理采样、依赖键盘_鼠标交互、仅视觉预览、反馈 Buffer
+- 技术标签：读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、键盘、鼠标、纹理采样、依赖键盘_鼠标交互、仅视觉预览、反馈 Buffer
 - Pass/Input：pass image 1；input keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -1332,7 +1347,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 
 **对照阅读**
 
-#705 GRIS Pause Menu / 键盘驱动的极简暂停菜单、#723 Procedural Swords / 完整的像素剑生成管线、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...
+#705 GRIS Pause Menu / 键盘驱动的极简暂停菜单、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果、#723 Procedural Swords / 完整的像素剑生成管线、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...
 
 **边界与注意**
 
@@ -1484,7 +1499,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 
 **对照阅读**
 
-#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#723 Procedural Swords / 完整的像素剑生成管线、#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#666 The Typist / 紧凑的字符散景 shader
+#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#723 Procedural Swords / 完整的像素剑生成管线、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果、#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader
 
 **边界与注意**
 
@@ -1537,7 +1552,7 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_macro_text_framework_deep）
-- 技术标签：纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试、纹理采样、Hash_随机、可完整预览、依赖外部媒体
+- 技术标签：纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、纹理采样、Hash_随机、可完整预览、依赖外部媒体
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1560,7 +1575,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 
 **对照阅读**
 
-#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#994 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#666 The Typist / 紧凑的字符散景 shader
+#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#994 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader、#948 font morph / SDF 字体 morph 小品、#985 SDF Texture Font / 高价值的 SDF 字体参考
 
 **边界与注意**
 
@@ -1636,7 +1651,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 
 **对照阅读**
 
-#166 UI noise halo / UI 风格的噪声发光环、#650 Relentless / 科幻高速 UI/场景 shader、#723 Procedural Swords / 完整的像素剑生成管线、#772 UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader
+#166 UI noise halo / UI 风格的噪声发光环、#650 Relentless / 科幻高速 UI/场景 shader、#723 Procedural Swords / 完整的像素剑生成管线、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果
 
 **边界与注意**
 
@@ -1649,8 +1664,8 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 - 深读：[doc](../../../deep-generated/shaders/lssGDj-Ascii_Art.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 90
-- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue）
-- 技术标签：纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、鼠标、视频输入、体积渲染、可完整预览、依赖外部媒体、依赖键盘_鼠标交互
+- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue_video_ascii_quality）
+- 技术标签：纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、鼠标、视频输入、体积渲染、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input video 1；预览 完整可预览
 
 **为什么读它**
@@ -1673,7 +1688,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 
 **对照阅读**
 
-#666 The Typist / 紧凑的字符散景 shader、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
+#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#666 The Typist / 紧凑的字符散景 shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库
 
 **边界与注意**
 
@@ -1711,7 +1726,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 
 **对照阅读**
 
-#229 UI Test 5 / 科幻 HUD 组件实验 shader、#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#986 Numbers / 无贴图数字打印和调试图表 shader、#886 Pangram / 无纹理的程序线段字体 shader
+#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#229 UI Test 5 / 科幻 HUD 组件实验 shader、#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#986 Numbers / 无贴图数字打印和调试图表 shader
 
 **边界与注意**
 
@@ -1787,7 +1802,7 @@ GlyphSDF 负责从 16x16 字体图集中取某个 ASCII 字符的距离值： p 
 
 **对照阅读**
 
-#948 font morph / SDF 字体 morph 小品、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#809 runes / 程序符文生成 shader、#985 SDF Texture Font / 高价值的 SDF 字体参考
+#948 font morph / SDF 字体 morph 小品、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架、#809 runes / 程序符文生成 shader
 
 **边界与注意**
 
@@ -1801,7 +1816,7 @@ GlyphSDF 负责从 16x16 字体图集中取某个 ASCII 字符的距离值： p 
 - 深读：[doc](../../../deep-generated/shaders/Xt3SR4-Interactive_thinks.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 参考，优先级 89
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_slider_state_spiral_volume_quality）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -1863,7 +1878,7 @@ Buffer A 负责 slider 管理。SLIDER_init 从上一帧第一个像素读取四
 
 **对照阅读**
 
-#523 TextCandy / 文字特效 shader、#166 UI noise halo / UI 风格的噪声发光环、#723 Procedural Swords / 完整的像素剑生成管线、#968 Basic Color Picker / Shadertoy 内可复用 HSV 取色器
+#523 TextCandy / 文字特效 shader、#166 UI noise halo / UI 风格的噪声发光环、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果、#723 Procedural Swords / 完整的像素剑生成管线
 
 **边界与注意**
 
@@ -1939,7 +1954,7 @@ abs(iMouse.zw) 才是点击位置，符号位承载状态。；交互调试时�
 
 **对照阅读**
 
-#986 Numbers / 无贴图数字打印和调试图表 shader、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#723 Procedural Swords / 完整的像素剑生成管线、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
+#986 Numbers / 无贴图数字打印和调试图表 shader、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#723 Procedural Swords / 完整的像素剑生成管线
 
 **边界与注意**
 
@@ -1991,8 +2006,8 @@ Shadertoy 没有普通内存，但可以用小尺寸 buffer 纹理当游戏状�
 - 深读：[doc](../../../deep-generated/shaders/4s2SRt-Oblivion_radar.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、SDF_Raymarching、CRT_Glitch_扫描线、Hash_随机、可完整预览、反馈 Buffer、多 Pass 管线
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_2d_sdf_hud_radar_quality）
+- 技术标签：2D 形状函数、mask 与抗锯齿、SDF_Raymarching、2D SDF 图形、CRT_Glitch_扫描线、Hash_随机、可完整预览、反馈 Buffer、多 Pass 管线
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2029,7 +2044,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 深读：[doc](../../../deep-generated/shaders/3tBGRm-UI_noise_halo.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_ui_noise_glow_ring_alpha_quality）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、火焰、极光、闪电、等离子与能量线、曲线_线段距离、Bloom_Glow、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2053,7 +2068,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#523 TextCandy / 文字特效 shader、#723 Procedural Swords / 完整的像素剑生成管线、#650 Relentless / 科幻高速 UI/场景 shader、#886 Pangram / 无纹理的程序线段字体 shader
+#523 TextCandy / 文字特效 shader、#723 Procedural Swords / 完整的像素剑生成管线、#650 Relentless / 科幻高速 UI/场景 shader、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果
 
 **边界与注意**
 
@@ -2068,7 +2083,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 参考，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、键盘、Hash_随机、依赖键盘_鼠标交互、仅视觉预览、布料_软体模拟
+- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、键盘、Hash_随机、Value_Perlin_Simplex 噪声、依赖键盘_鼠标交互、仅视觉预览、布料_软体模拟
 - Pass/Input：pass image 1；input keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -2129,7 +2144,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#650 Relentless / 科幻高速 UI/场景 shader、#295 synthetic aperture / 合成孔径/相控阵干涉可视化 shader、#968 Basic Color Picker / Shadertoy 内可复用 HSV 取色器、#986 Numbers / 无贴图数字打印和调试图表 shader
+#986 Numbers / 无贴图数字打印和调试图表 shader、#650 Relentless / 科幻高速 UI/场景 shader、#295 synthetic aperture / 合成孔径/相控阵干涉可视化 shader、#705 GRIS Pause Menu / 键盘驱动的极简暂停菜单
 
 **边界与注意**
 
@@ -2166,7 +2181,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader
+#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架
 
 **边界与注意**
 
@@ -2203,7 +2218,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#809 runes / 程序符文生成 shader、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#597 Ascii Art / 经典 bitmap-to-ASCII shader
+#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#597 Ascii Art / 经典 bitmap-to-ASCII shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#809 runes / 程序符文生成 shader
 
 **边界与注意**
 
@@ -2218,7 +2233,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_procedural_rune_line_font_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、曲线_线段距离、高度场追踪、纹理采样、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、曲线_线段距离、高度场追踪、2D SDF 图形、纹理采样、色调映射、Hash_随机
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**
@@ -2317,7 +2332,7 @@ SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变�
 
 **对照阅读**
 
-#994 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader、#809 runes / 程序符文生成 shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#955 Decodering / 透视字体图集数据墙 shader
+#994 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader、#809 runes / 程序符文生成 shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架
 
 **边界与注意**
 
@@ -2332,7 +2347,7 @@ SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 案例，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_matrix_font_atlas_rain_deep）
-- 技术标签：纹理、Cubemap、视频与外部媒体、风格化插画、海报、笔触与非真实感渲染、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：纹理、Cubemap、视频与外部媒体、风格化插画、海报、笔触与非真实感渲染、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、CRT_Glitch_扫描线、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**
@@ -2393,7 +2408,7 @@ text(vec2 fragCoord) 先把屏幕像素划成 16x16 的字符格： uv 是当前
 
 **对照阅读**
 
-#903 Digital Rain / 最小 Matrix 数字雨 shader、#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#666 The Typist / 紧凑的字符散景 shader、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果
+#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#903 Digital Rain / 最小 Matrix 数字雨 shader、#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#666 The Typist / 紧凑的字符散景 shader
 
 **边界与注意**
 

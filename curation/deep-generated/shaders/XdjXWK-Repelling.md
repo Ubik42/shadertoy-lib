@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/XdjXWK-Repelling.md`
 - Local folder: `assets/love-top-1000/000141-XdjXWK-Repelling`
 - Thumbnail: `assets/love-top-1000/000141-XdjXWK-Repelling/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是解析球体求交、triplanar 贴图和 O(n^2) 视觉排斥的案例，源码属于 IQ restricted，应只作为学习分析。它应放在 geometry.ray-setup-intersections / analytic primitives 与简单碰撞排布章节，而不是通用 SDF raymarch 或物理模拟章节。
+
+教学拆解应先对比路线选择：已知是球体时，`sphIntersect/sphNormal/sphSoftShadow/sphOcclusion` 这类 closed-form 工具比盲目 raymarch 更稳定；`trace` 只需遍历球数组选最近命中。`animate` 用 hash/cos 生成球体初始运动，再多轮两两检查重叠并沿球心方向推开，形成不互穿的堆叠视觉。`textureBox` 负责在没有 UV 的球面上做 triplanar 纹理。
+
+质量边界：排斥不是物理约束求解，没有速度、质量、冲量或稳定时间积分，球数扩展会受 O(n^2) 限制。手册中应把它用作“解析 primitive 和视觉碰撞”的阅读案例，并保留授权限制说明。

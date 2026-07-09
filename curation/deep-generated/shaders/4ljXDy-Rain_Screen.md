@@ -93,3 +93,11 @@ Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。复刻�
 - Generated card: `curation/generated/shaders/4ljXDy-Rain_Screen.md`
 - Local folder: `assets/love-top-1000/000144-4ljXDy-Rain_Screen`
 - Thumbnail: `assets/love-top-1000/000144-4ljXDy-Rain_Screen/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是单 pass 雨窗/湿玻璃折射滤镜案例，源码没有明确统一许可证且依赖背景纹理。它应放在 material.reflection-refraction-fresnel 与 postprocess 的交叉位置，重点是高度场法线扰动背景 UV。
+
+教学拆解应按最小滤镜流程讲：`grid_noise` 在邻近格中用 hash 生成 droplet center，`blob_noise` 把距离转为圆滑高度凸起，`blob_noises` 叠加多层不同尺度/下落速度的水滴，`blob_noises_normal` 用中心差分得到法线，最后 `texture(iChannel0, p + 0.05*n.xy)` 完成背景折射。
+
+质量边界：没有真实水滴合并、拖尾、表面张力、玻璃反射或景深；外部背景图决定视觉信息量。手册中应把它作为 rainy glass filter 的入门模板，再向 streak/blur/highlight 扩展。

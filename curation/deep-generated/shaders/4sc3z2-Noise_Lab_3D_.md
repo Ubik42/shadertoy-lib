@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：3D noise、value noise、Perlin、simplex、fBm 组合、教学分屏、程序材质。
 - 可在手册中列一个表：`noise_sum` 对云，`abs` 对火/脊线，`abs_sin` 对 marble。
 - 后续可与 `Analytic Normals 3D` 连接，说明本条只看值，后者进一步看导数。
+
+## 质量审计记录
+
+审计结论：这篇应归入 3D noise comparison lab / fBm combination teaching panel / procedural material palette mapping。它是噪声学习入口，不是单一完成度材质作品。
+
+教学手册中建议按“基础噪声 -> 组合方式 -> 材质映射”三层讲：源码同时保留 value、Perlin、simplex 三类实现，当前宏启用 simplex；`noise_sum` 做普通 fBm，适合云状连续纹理；`noise_sum_abs` 把负值折回，适合火焰、脊线和能量边；`noise_sum_abs_sin` 再加 sin 与坐标项，得到大理石条纹。画面分四象限，把背景平面和球面同时展示，能说明 3D noise 在体空间连续、没有球面 UV 接缝。
+
+质量边界：源码未见明确许可证，并引用多个 hash/simplex 参考来源。它没有导数、频谱、tileability、MIP/filtering 或生产材质参数化；知识库应把它放在 noise 章节开头，作为“同一噪声值通过不同后处理变成不同视觉语言”的对照表。

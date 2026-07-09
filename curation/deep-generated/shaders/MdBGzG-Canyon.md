@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/MdBGzG
 local_folder: assets/love-top-1000/000308-MdBGzG-Canyon
 render_sample: artifacts/render-samples/MdBGzG-Canyon.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_heightfield_canyon_filtering_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,13 @@ deep_status: reviewed_visual_and_code
 `calcDpDxy()` 是这篇非常值得学的部分。它通过相邻 ray 的差分估计命中点在屏幕上的 footprint，从而给三平面纹理、岩石细节和高频采样提供过滤尺度。没有这个处理，地形远处和斜视角会容易闪烁。着色再用 Oren-Nayar 风格 diffuse、软阴影、天空雾、雪/岩石混合塑造干燥峡谷和雪线。
 
 手册中应把它和 `Tiny Planet Clouds` 区分：`Canyon` 是平面/路径式高度地形，重点在纹理过滤和岩层 shading；`Tiny Planet Clouds` 是球面地形和体积云壳。复用时要注意许可限制和外部纹理依赖。
+
+## 质量审计记录
+
+这篇应放在“heightfield terrain raymarch + footprint filtering”。它不是闭合 SDF 山体，也不是导入地形模型；`map(p)` 把高度场、三维 displacement 和当前位置高度组合成 distance-like 值，用近似步进追踪大尺度峡谷地形。
+
+`terrain(q)` 和 `terrain2(q)` 通过纹理噪声控制主山体、峡谷形态和雪线趋势，`displacement()` 提供岩石高频细节。`raycast()` 沿相机 ray 最多 256/512 步推进，`cpath()` 提供峡谷穿行镜头。命中后，法线、软阴影、Oren-Nayar 风格 diffuse、雪/岩石材质混合和远雾一起塑造地貌。
+
+最值得单独讲的是 `calcDpDxy()`。它用相邻 ray 差分估计命中点在屏幕上的 footprint，再配合 `textureGrad` 给三平面纹理和岩石细节提供过滤尺度。对于地形 shader，过滤质量往往比堆更多噪声层更关键。
+
+源码头部为 IQ 严格教育用途声明，明确禁止托管、分发、商用、非商用项目使用和 AI 训练。知识库只应保留本地学习分析和链接式引用，不应把代码作为可复用样本。

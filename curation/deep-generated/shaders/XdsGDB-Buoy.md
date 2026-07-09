@@ -7,7 +7,7 @@ author: TekF
 source_url: https://www.shadertoy.com/view/XdsGDB
 local_folder: assets/love-top-1000/000373-XdsGDB-Buoy
 render_sample: artifacts/render-samples/XdsGDB-Buoy.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_buoy_ocean_interaction_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ deep_status: reviewed_visual_and_code
 浮标本体 `TraceBoat()` 是球相交，`ShadeBoat()` 把世界点转到浮标局部坐标后，用 `abs(pos.y)`、`atan(pos.x,pos.z)` 和 smoothstep 画红黄黑条带，并加入高光、天空反射和 Fresnel 混合。水面 `TraceOcean()` 用 `OceanDistanceField(pos)=pos.y-Waves(pos)` march；`ShadeOcean()` 算细节法线后构造 reflectedRay 和 refractedRay，反射路径先看天空再查 `TraceBoat()`，折射路径从水下颜色开始，若打到浮标就用 `exp(-t)` 混入被水吸收后的浮标颜色，最后用 Fresnel 在透射和反射间混合。
 
 它的独特亮点是教学上的组合完整性：同一画面里能看见物体在水面上方、下方、倒影和折射变形四种关系。局限是 `BoatToWorld()` 源码里三个分量都乘了 `dir.x`，实际主要使用的是 `WorldToBoat()`，说明这个 shader 是视觉 demo 取向；手册中应强调“局部采样估姿态 + 二次查询物体”这个方法，而不是把它当真实海洋或刚体浮力方案。
+
+## 质量审计记录
+
+这篇应归到“海面与简单物体交互 / 解析物体求交 / 反射折射二次查询”。本地样张中红黄黑浮标半浸在粗糙海面里，能同时看到水上主体、水下遮挡、反射和折射变形，和源码目标一致。
+
+源码用 `Waves()`/`WavesDetail()`/`WavesSmooth()` 生成不同用途的海面高度。`ComputeBoatTransform()` 在浮标周围采样中心、前后、左右五个水面高度，构造局部姿态；`TraceBoat()` 用解析球求交，`ShadeBoat()` 在局部坐标中画条带材质；`TraceOcean()` raymarch 高度场水面，`ShadeOcean()` 再分别用反射 ray 和折射 ray 二次查询浮标，把水体吸收、Fresnel、天空反射混合起来。
+
+教学上它的重点不是海浪模型多真实，而是“同一画面如何组织不同求交方式和遮挡关系”。源码标注 CC BY-NC-SA 3.0，可学习和非商用署名相同方式参考；前端分类应避免把它只放进普通海面或纯材质标签。

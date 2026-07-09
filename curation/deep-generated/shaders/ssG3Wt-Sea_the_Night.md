@@ -70,3 +70,11 @@ Buffer A 不只输出颜色，还把 ray distance 写入 alpha。Image pass 的 
 - Generated card: `curation/generated/shaders/ssG3Wt-Sea_the_Night.md`
 - Local folder: `assets/love-top-1000/000142-ssG3Wt-Sea_the_Night`
 - Thumbnail: `assets/love-top-1000/000142-ssG3Wt-Sea_the_Night/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是夜色近景海浪与景深后处理组合案例，源码没有明确统一许可证。它应放在自然水体章节中的“高度场水面 + 摄影镜头”分支，而不是大尺度海洋或真实水体物理。
+
+教学拆解应按 pass 分层：Common 的 `wavedx/getwaves` 用多方向指数正弦和 `DRAG_MULT` 生成尖锐涌动波峰；Buffer A 把水面写成高度场距离并 raymarch 命中，同时把 ray distance 写入 alpha；Image pass 用 alpha 深度计算 CoC，并通过黄金角采样做 DOF，再进行 tone/gamma。这样能清楚看到水面渲染和摄影虚化的职责分离。
+
+质量边界：水面缺少真实环境反射/折射，DOF 成本受采样半径影响，静态截图难表现波形时间手感。手册中应配 Buffer A 原图与最终 DOF 对比。

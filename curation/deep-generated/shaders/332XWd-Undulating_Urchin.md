@@ -52,3 +52,11 @@ Undulating Urchin 是“极坐标层状管束”生成有机形体的紧凑样�
 - 教学书中和 Phyllotaxes、Biological Particles、Magic Particles 对照，整理 radial organic pattern。
 - 可补“polar layer quantization”示意，说明半径层如何变成刺阵。
 - 前端标签建议增加 polar-tubes、radial-organic、cosine-palette。
+
+## 质量审计记录
+
+审计结论：这篇应归入极坐标层状建模/有机径向管束。截图像海胆或发光花冠，但源码核心是 `map` 把 `u.xy` 转为角度和半径后，按半径层量化、旋转和 z 波生成大量管状刺。
+
+教学手册中可用它讲“二维极坐标图案如何包成三维有机体”：半径层决定刺阵行列，角向重复和时间偏移给出螺旋，raymarch 中的 spherize 把平面径向结构压到球面附近，`H(a)` 余弦调色和 tip glow 负责霓虹生命感。cubemap 是背景/反光辅助，不是模型资源。
+
+质量边界：它不是真实海胆生物建模，局部可控性有限。若要工程化，建议把层数、角向重复、波幅、球面映射、颜色相位和鼠标视角拆成参数。

@@ -48,3 +48,11 @@ Sound pass 的学习价值也很高。它复用同一个 `CameraPath`，用相�
 - 标签建议：地形飞行、scoop stack、景深抗锯齿、程序相机、程序引擎音、外星天空。
 - 教学中应单独画出 stack 合成流程：march 采样、记录距离/alpha、重建位置、逐层着色。
 - 音频章节可引用它作为“视觉相机路径驱动声音”的案例。
+
+## 质量审计记录
+
+审计结论：这篇应归入 terrain flight short / scoop-stack terrain rendering / procedural engine audio。它不是纯地形生成，而是把纹理地貌、贴地飞行相机、多层地表采样和声音速度反馈组织成短片。
+
+教学手册中建议重点讲 `Scene` 的 stack 机制：ray march 时 `ScoopRadius(t)` 给每个距离一个采样半径，`Map(p)<sphereR` 时把贡献 alpha 与距离压入 `aStack/dStack`，最多 8 层；主函数再用这些距离重建位置、估算法线、采样 `Albedo`，逐层 `DoLighting` 合成。`CameraPath` 控制视觉相机，同时 Sound pass 用相邻路径点距离估算速度并驱动 `FBM` 噪声引擎声，让画面和声音共享运动状态。
+
+质量边界：源码未见明确许可证，依赖多张纹理和 Sound pass。前端应标记为 audiovisual terrain demo，静态截图不足以表达 scoop-stack 的抗锯齿/DOF 与速度感。

@@ -7,7 +7,7 @@ author: Dave_Hoskins
 source_url: https://www.shadertoy.com/view/llsGW7
 local_folder: assets/love-top-1000/000458-llsGW7-_2TC_15_Mystery_Mountains
 render_sample: artifacts/render-samples/llsGW7-_2TC_15_Mystery_Mountains.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_tiny_texture_heightfield_mountain_quality
 ```
 
 ## 视觉判断
@@ -44,3 +44,11 @@ deep_status: reviewed_visual_and_code
 - 资源判断：`iChannel0` 纹理是视觉必需输入；外部 musicstream ch1 在 `shader.json` 中声明，但源码没有采样 `iChannel1`，不参与山体或色彩。
 - 当前预览问题：静帧可信；外部音频缺口不影响画面复查，真正的复现风险是极短代码可读性和纹理依赖。
 - 后续排查动作：保存宏展开版，导出不同纹理/步数下的山脊对照；知识库拆“tiny height-field raymarch”“texture octave macro compression”“depth-as-mountain-fog coloring”三个条目。
+
+## 质量审计记录
+
+这篇应归到“极短代码 / 纹理高度场山脉 / 深度雾化构图”。它不是完整地形系统，也没有真实光照、法线和材质；画面的山脊层次来自纹理高度场和步进深度映射。教学价值在于极小代码如何保留“山体剪影、远近层次、雾化颜色”三个必要结构。
+
+源码只有一个 Image pass。宏 `F` 每次对 `iChannel0` 以不同频率采样并让 `s+=s`，`t = F F F F F F` 等于把 6 层纹理高度累加；循环中 `p += d` 固定推进，`if(t.x > p.y*.007+1.3) break` 把高度场当成命中条件。颜色 `c = 1. + d.x - t*i; c.z -= .1` 直接绑定步进深度和高度，使远山变浅、近山变暗。
+
+资源审计上，`meta.json` 声明了 `musicstream` 通道，但源码没有采样 `iChannel1`，所以当前本地无音频不影响画面复现；真正必需的是噪声/纹理通道 `iChannel0`。源码没有标准许可证声明，适合学习压缩技巧和视觉结构，不适合直接作为可复用库代码。

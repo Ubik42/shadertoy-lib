@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-09T03:01:23.277Z",
+  "generated_at": "2026-07-09T07:23:34.776Z",
   "source": {
     "learning_map": "curation/knowledge/generated/shader-learning-map.json",
     "shader_index": "curation/knowledge/generated/shader-index.json",
@@ -19,7 +19,7 @@
     "structured_draft": 0,
     "generated_or_unknown": 0,
     "second_pass_reviewed": 1000,
-    "second_pass_candidates": 726,
+    "second_pass_candidates": 739,
     "source_available": 1000,
     "render_available": 663,
     "complete_preview": 914,

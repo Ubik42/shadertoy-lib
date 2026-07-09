@@ -7,7 +7,7 @@ author: afl_ext
 source_url: https://www.shadertoy.com/view/MdXyzX
 local_folder: assets/love-top-1000/000685-MdXyzX-Very_fast_procedural_ocean
 render_sample: artifacts/render-samples/MdXyzX-Very_fast_procedural_ocean.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_mit_fast_analytic_ocean_quality
 ```
 
 ## 视觉判断
@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 远处抗闪烁的处理也值得学。命中后算出的法线会按距离混向竖直法线 `vec3(0,1,0)`，压掉远处高频小波；天空用 `extra_cheap_atmosphere` 和极窄太阳项提供反射源；水色由 Schlick Fresnel 反射与简单 subsurface scattering 混合，再进 ACES tone mapping。画面亮、快、稳定，靠的是这些取舍组合。
 
 迁移到实际项目时，可以把它作为“无限海面背景/中景水面”的低成本模板：多方向解析波负责高度，短步 raymarch 找交点，高迭代法线负责高光，距离平滑控制 aliasing。若要岸线泡沫、船只扰动、风场变化、浪花破碎或水下焦散，需要再接局部交互场、泡沫遮罩和更完整的水体光照。
+
+## 质量审计记录
+
+这篇应作为“自然水体/快速解析海面”的核心样本。它和 `Seascape` 同属海面路线，但学习重点不同：这里追求 MIT 授权、短结构、高速度和明亮真实的水面材质；天空和大气只是服务反射的低成本环境。
+
+源码验证它不用噪声纹理：`wavedx` 返回单个方向波的高度和导数，`getwaves` 迭代多方向、多频率、多时间倍率的解析波，并用导数拖拽采样位置制造 choppy 效果。`raymarchwater` 用较少迭代找水面，`normal` 用更多迭代求法线；远处法线混向竖直方向抑制 aliasing，最后用 Fresnel、太阳高光和 ACES tonemap 建立海面质感。
+
+授权是 MIT，适合收为可重写模板的参考。教学书中可把它放在 `2D Clouds` 之后、复杂海洋场景之前，用来讲“解析波高度场 + 水面求交 + 反射材质”的最小可用结构。

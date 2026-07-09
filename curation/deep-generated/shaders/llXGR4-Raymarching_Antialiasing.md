@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：SDF 抗锯齿、cone tracing、像素覆盖率、细线过滤、材质 ID、版权受限学习材料。
 - 可在手册中给出 `threshold = pixel_world_size * t` 的几何解释。
 - 应与普通多重采样对比：本方法少采样但近似，SSAA 更通用但更贵。
+
+## 质量审计记录
+
+审计结论：这篇应归入 restricted-source SDF cone-coverage antialiasing / thin-geometry filtering / IQ educational reference。场景中的软管是测试数据，真正知识点是用距离场估计像素覆盖率，而不是增加多次超采样。
+
+教学手册中建议按普通 raymarch 和 cone raymarch 对比讲：普通版本只在 `h.x < th1` 时产生二值命中；这篇把像素宽度转换成世界空间半径 `px*t`，再设置 `th2 = px*t*2.0`。当距离场落入外层 cone 区间并且距离开始变大时，就把这一段作为边缘覆盖贡献写入 `tmp`，最后用 `tmp.w` 混合硬命中颜色。这样远处细管、斜边和重复线束不会只在单个采样点上忽明忽暗。
+
+质量边界：源码头部是 IQ 的严格限制授权，允许链接、署名和未修改截图用于教学，但禁止托管、分发、项目使用、NFT 和 AI 训练。知识库只能做概念分析，不应抽取代码为可复用实现。

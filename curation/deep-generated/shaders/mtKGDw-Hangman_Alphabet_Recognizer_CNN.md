@@ -72,3 +72,10 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 - 源码关键点：`isGameWon`、`getCurrentWordLength`、`clickOnTry`、`i(vec2 p)`、多段硬编码卷积、`displayFeatureMaps`、`texelFetch(iChannel2, ivec2(num_classes, 1), 0)` 是理解这份 shader 的主轴。
 - 资源判断：没有 3D 模型；没有外部神经网络模型文件。唯一关键外部资源是字体/字符 atlas 纹理，神经网络权重写死在 GLSL 中。
 - 后续可扩展笔记：拆成“ShaderToy buffer 作为应用状态表”“CNN feature map 二维纹理布局”“hardcoded CNN weights in GLSL”“shader GUI 字体与按钮系统”四个教学条目。
+
+## 质量审计记录
+
+- 分类确认：应归入 shader 应用/游戏 UI/神经网络推理章节。它不是视觉特效，而是多 buffer 应用状态机和 CNN 推理管线。
+- 技术可信度：已有分析准确覆盖 Buffer A 状态表和画布、Buffer B/C 卷积池化、Buffer D 全连接 softmax、Image UI/feature map 可视化和字体 atlas 依赖。需要强调权重硬编码是演示可行性，不是推荐部署方式。
+- 学习价值：适合展示 Shadertoy buffer 可承载小应用和 GPGPU 数据布局。读者能学习纹理化张量、状态持久化、交互 UI 和推理输出如何协作。
+- 对照关系：可与 Battleships、Digital Rain、font 系统和普通 ML 推理代码对照；本例代表 shader 内完整交互应用。

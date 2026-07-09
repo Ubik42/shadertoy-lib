@@ -64,3 +64,11 @@ Noise - gradient - 2D 是一个 gradient noise 教学 shader。它用格点随�
 - 在噪声章节做 value noise 与 gradient noise 的逐项对照表。
 - 补一张单 cell 四角 gradient 与位移点积的示意图。
 - 后续把 `XsX3zB 3d simplex noise` 接到同一学习链路里。
+
+## 质量审计记录
+
+审计结论：这是 2D gradient noise 的基础教学样本，源码为 MIT。它应与 value noise 成对放在程序噪声基础章节，用来说明随机标量插值和随机梯度点积的差别。
+
+教学拆解应从单 cell 四角开始：每个格点生成随机方向，采样点到角点的位移与方向做 dot product，四个角贡献再经过插值混合。右侧 fBM 则展示同一基础信号如何通过多 octave、旋转缩放坐标和递减权重成为自然纹理。
+
+质量边界：这是灰度噪声教学，不是完整材质或现代噪声库；cubic 插值导数连续性有限。手册中应补 value/gradient 对照表和单 cell 梯度示意。

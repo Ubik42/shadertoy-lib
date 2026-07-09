@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：程序 bokeh、cell random、圆形 SDF、指数 glow、2D 视差层、UI 背景。
 - 可与真实 bokeh blur/DOF shader 对比，区分生成光斑和模糊已有图像。
 - 前端搜索同义词里应补 `Parallax`，避免原文件拼写影响检索。
+
+## 质量审计记录
+
+审计结论：这篇应归入 procedural 2D bokeh layer system / cell-random glow circles / faux-parallax UI background。它不是 DOF 后处理，而是直接生成柔焦光斑背景。
+
+教学手册中建议以 `BokehLayer` 为核心讲：450 像素 cell 提供稳定网格，奇偶行半格错位降低直线感；`Rand(cell)` 决定半径、亮度、颜色和椭圆比例；`Circle` 的 SDF 经 `smoothstep` 生成软圆核，`exp(-sdf*0.025)` 生成外圈 glow。`mainImage` 对同一坐标连续旋转，并用不同速度、偏移和颜色调用 5 层 `BokehLayer`，因此没有真实深度也能获得前后漂浮感。
+
+质量边界：源码未见明确许可证，无外部资源。标题原拼写是 `Paralax`，知识库和前端检索应同时收录 `Parallax`。它适合 UI/过场背景，但不能表达真实景深遮挡、镜头光阑形状或已有图像的 bokeh blur。

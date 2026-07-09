@@ -48,3 +48,11 @@ Image pass 把 `fragColour.rgb / fragColour.a` 的平均辐射做自定义 HDR-t
 Buffer A 的 marcher 不是“固定方向积分一次密度”。每条 ray 先在介质中前进，按 `pow(1-scatter.scatter, pointH) < rand()` 随机决定是否发生散射事件；发生后，一部分概率变成指向太阳的 direct-light ray，随后进入不再散射的 shadow loop，另一部分用 `SphereMap(rand2())` 生成新方向，并按 `eccentricity` 把方向偏向/背向当前 ray。这样它用随机改向代替显式嵌套 bounce loop，能表达云层间的反照和地面/物体参与的光传输，但必须依赖大量样本收敛。
 
 Image pass 的职责也很工程化：Buffer A 存的是累计的 `rgb` 和样本数 `a`，Image 先做平均，再套自定义 HDR-to-LDR 曲线；低样本时还可用 mosaic preview 或降分辨率 Catmull-Rom 重建改善观感。它的独特亮点是把“介质定义、随机散射、直接光 shadow、逐帧累计、tone mapping”拆成一条完整链路。局限也要在教学里讲清楚：`directLightProportion` 会影响亮度说明估计并不完全无偏，bounce 能量有 clamp 防噪点，单帧噪声高，预览端需要把它标为高成本累积型案例。
+
+## 质量审计记录
+
+审计结论：这篇应归入 CC BY-SA high-cost volumetric path tracing / unified ScatterData media model / progressive cloud multiple scattering。它是高级体积光传输样本，不是快速程序云贴图。
+
+教学手册中建议以 `ScatterData` 为主轴：空气、云、地面、球和环面都由 `SampleMedia` 返回 scatter、tint、emission、scatterTint、eccentricity；Buffer A 每像素跑随机 marcher，在 150 步内按局部散射概率随机改向，部分样本转向太阳并进入 shadow loop，其他样本用 `SphereMap` 和 eccentricity 生成新方向。每帧把 radiance 和 sample count 累积到自反馈 buffer，Image pass 再平均、mosaic preview/Catmull-Rom 重建和 HDR-to-LDR tone mapping。
+
+质量边界：源码标注 Creative Commons Attribution-ShareAlike 4.0。作者注释已指出 `directLightProportion` 会影响亮度，说明估计不是完全无偏；还用 clamp 抑制少见多次散射噪点。它必须标成多帧收敛、高噪声、高成本案例，不能拿单帧截图评价云体质量。

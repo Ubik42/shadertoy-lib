@@ -51,3 +51,11 @@ Image pass 从当前波场取四邻域差分构造 `grad=normalize(vec3(p21-p01,
 - 教学书中作为反馈模拟基础案例，后接更复杂的流体、反应扩散和粒子反馈。
 - 可补 0.5 基线高度、当前/上一帧 ping-pong 的数据流示意。
 - 前端标签建议补 wave-equation-feedback、ping-pong-buffer、heightfield-refraction、hugo-elias-water。
+
+## 质量审计记录
+
+审计结论：这篇应归入 2D wave equation feedback / ping-pong heightfield / fake refraction tutorial。它不是 Navier-Stokes 流体，而是离散高度场波传播的经典最小案例。
+
+教学手册中建议把公式写清楚：Buffer A/B 互相读取当前步和上一步，每个像素拿 `p11` 与四邻域 `p10/p01/p21/p12`，用 `d += -(p11-.5)*2. + (p10+p01+p21+p12-2.)` 表示中心回弹和邻域传播；`.99` 是阻尼，`d*.5+.5` 把偏移重新映射到 0..1。Image pass 再用四邻域差分构造 `grad`，偏移背景贴图并加 diffuse/specular。
+
+质量边界：源码未见明确许可证，且作者明确基于 PolyCube 版本和 Hugo Elias 水波教程。学习书应讲数据流和方程，不把它误归类为真实流体解算。

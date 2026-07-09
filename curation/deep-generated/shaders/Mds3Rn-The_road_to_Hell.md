@@ -122,3 +122,11 @@ vec3 n = normalize(vec3(draw_scene(hit+h.xyx),
 教学手册里应把最终 `return max(min(...), -tube)` 拆成层级图。先讲 `tunnel1/tunnel2` 给出主体格架，再讲 `hole1/hole2/hole3` 从不同平面挖穿，最后讲 `tube/bubble` 如何用更小周期制造细碎密度。这个案例特别适合让读者练习“把一行压缩布尔表达式重新展开成可读结构”。
 
 它的独特亮点是 64k intro 式取舍：固定 96 步、无 early break、近似法线、经验调色。对学习者来说，这不是要模仿成生产级渲染器，而是理解 demo scene 如何用非常少的状态制造运动压迫感。和更现代的 SDF 场景相比，它牺牲可维护性，换来高密度、短代码和强节奏。
+
+## 质量审计记录
+
+审计结论：这是周期 primitive 布尔组合隧道的强案例，应放在 geometry.sdf-primitives-composition / periodic boolean tunnel 节点。它的复杂感主要来自多个 `mod` 重复圆形距离场在不同坐标平面的相互裁切，而不是噪声、贴图或复杂模型。
+
+教学拆解应把最终一行布尔表达式展开成结构图：`tunnel1/tunnel2` 建立主体格架，`hole1/hole2/hole3` 从 xz、yz、xy 平面挖穿，`tube/bubble` 叠加更小尺度的密度；相机沿 z 前进并旋转，固定 96 步 march 后用近似法线、距离和屏幕 y 调色。它非常适合训练读者把压缩 demoscene 公式还原为可理解的几何层级。
+
+质量边界：距离场经过大量符号翻转和布尔后并不严格，固定步数和近似法线偏风格化。手册中应强调它是 64k intro 式密度构成案例，学习重点是周期结构干涉与布尔拆解。

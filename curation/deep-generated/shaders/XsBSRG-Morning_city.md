@@ -139,3 +139,11 @@ float windows = floorFactor * sin(randomZ*5342.475379 + ... * window.x);
 ### 学习建议
 
 建议按“求交函数 -> 街区遍历 -> 楼高生成 -> 墙面纹理”的顺序读。尤其要留意 `textureWall` 里与距离、分辨率、视线角度相关的 smoothstep 宽度，它虽然不是完整 mipmap，但解决了远处窗格硬闪和锯齿的问题。这个细节比单纯增加窗户随机数更重要。
+
+## 质量审计记录
+
+审计结论：这是无 SDF、无模型的解析多边形程序城市案例，应放在 composition.large-scene-organization / analytic polygon city traversal 节点。它和 Glow City 同属城市 grid 路线，但本条更强调墙面、屋顶、地面和窗格的局部坐标语法。
+
+教学拆解应从 `polygonXY/YZ/XZ` 开始：射线与固定平面求交后，判断是否落在矩形范围并返回局部坐标；街区遍历按 `square` 逐格推进，每个格子生成随机楼高和最多四层收缩 footprint；命中墙面后 `textureWall()` 用局部坐标划窗格，每窗随机和每行相位决定亮灭，并用与距离、分辨率、视线角有关的 smoothstep 宽度做简化抗锯齿。屋顶边框、地面基座和可选车灯补全城市语义。
+
+质量边界：建筑是轴对齐平面组合，没有真实光照或复杂屋顶；默认车辆关闭。手册中应把它与 Glow City 成对讲：本条学建筑表面语法，Glow City 学夜景规模、雾和 glow。

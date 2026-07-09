@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：Mandelbox、live coding、分形飞行、glow accumulation、material id、demoscene、压缩代码。
 - 教学中应重命名讲解 `mp/tr/fb/bo` 的角色，避免学生直接模仿命名。
 - 可与更清晰的 Mandelbox/Julia/fractal corridor 案例形成“效果强但可维护性低”的对照。
+
+## 质量审计记录
+
+审计结论：这篇应归入 live-coded Mandelbox corridor / demoscene glow accumulation / compact-code case study。它的亮点是高速空间感和强烈发光焦点，不是可维护工程结构。
+
+教学手册中建议先翻译变量角色：`bo` 是 box primitive，`fb` 组合盒壳、球洞和材质 id，`mp` 是主距离函数，`tr` 是 128 步 raymarch。`mp` 先 twist、modulo 空间，再对 `np` 做 4 次 abs 折叠、box fold 和反演缩放，形成 Mandelbox-like 通道；随后把蓝白盒壳、橙色分形、水平地形、粒子和 sweeper box 合并到 `vec2(distance,id)`。`g2 += 0.1/(h.x*h.x*...)` 和 `g += ...` 在距离函数内部顺手累积扫光和粒子 glow，最后和 fog、Fresnel、specular 一起压成 demoscene 画面。
+
+质量边界：源码未见明确许可证，且 live coding 注释和短变量命名不适合作为教学代码风格。学习书中应把它作为“强效果、低可读性”的反例兼案例：总结 Mandelbox、重复空间和 glow trick，但不要推荐直接照抄架构。

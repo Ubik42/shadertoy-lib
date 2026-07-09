@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/MdX3Rr
 local_folder: assets/love-top-1000/000787-MdX3Rr-Elevated
 render_sample: artifacts/render-samples/MdX3Rr-Elevated.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_terrain_flythrough_motionblur_quality
 ```
 
 ## 视觉判断
@@ -49,3 +49,11 @@ Buffer A + Image。Buffer A 做主要地形渲染，Image pass 读取 buffer 并
 画面可信度来自户外光照和相机系统。山体材质按法线坡度、海拔、噪声混合岩石和雪；光照包含太阳直射、soft shadow、天空环境、背光、半角高光、Fresnel 反射和距离雾。`moveCamera` 用 `camPath` 生成高速飞行路径，并把相机高度贴到低精度地形上方；这条路径本身就是构图的一部分。
 
 Buffer A 还输出压缩后的速度向量，Image pass 解码 `data.w` 后沿屏幕速度方向采样 32 次做线性 motion blur，再加暗角和对比度。迁移时应学它的整体预算分配：低精度控制相机与远处，高精度只服务近处法线，雾隐藏远处误差，速度模糊强化飞行感。自由探索型地形则需要重新设计相机碰撞、LOD 和边界处理。
+
+## 质量审计记录
+
+这篇应作为“自然地形/高度场 marching”的核心样本，而不是普通噪声山体截图。它的学习价值在于实时地形工程预算：同一高度场按用途拆成 `terrainL`、`terrainM`、`terrainH` 三档精度，分别服务相机贴地、求交/阴影和近处法线细节。
+
+教学时要把它和单纯 fbm 地形区分开。`noised` 返回高度和解析导数，地形累加时用 `1.0 + dot(d,d)` 抑制过陡坡度；`raycast` 用中精度高度差推进，`calcNormal` 用高精度差分，材质再按坡度、海拔和噪声混合岩石/雪。Buffer A 还把重投影速度压进 `data.w`，Image pass 根据速度做 motion blur，这让“高速飞越山谷”的镜头感成为管线的一部分。
+
+授权是 iq 严格用途声明，包含禁止训练 AI 模型和复用分发。知识库可以保留教学拆解、链接和截图，但不应把源码作为模板传播。学习书中它应排在基础 noise/fbm 和简单高度场之后，作为“地形、相机路径、户外光照、雾和后处理协同”的综合案例。

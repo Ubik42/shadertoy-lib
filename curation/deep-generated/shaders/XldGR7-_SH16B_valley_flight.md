@@ -69,3 +69,11 @@ Image pass 的 blur 是教学重点。它不是通用 motion vectors，也没有
 - Generated card: `curation/generated/shaders/XldGR7-_SH16B_valley_flight.md`
 - Local folder: `assets/love-top-1000/000138-XldGR7-_SH16B_valley_flight`
 - Thumbnail: `assets/love-top-1000/000138-XldGR7-_SH16B_valley_flight/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是地形/云 raymarch 与屏幕空间方向性 motion blur 组合的峡谷飞行案例，源码没有明确统一许可证且依赖外部纹理。它应放在 natural.terrain-landscape / terrain flight motion blur 节点，并与 `ValleyRace` 做同类对照。
+
+教学拆解应按两 pass 讲：Buffer A 用纹理高度场、bump 和 valley mask 构造峡谷，miss terrain 后再 raymarch Voronoi 云层，并把 `totalDistance` 写入 alpha；Image pass 根据当前相机射线估算屏幕 blur 方向，用 alpha 距离控制 8 次采样的模糊强度，再做 Reinhard 和 gamma。速度感主要来自深度感知的方向性 blur，而不是地形本身。
+
+质量边界：blur 没有历史重投影和真实 motion vectors，遮挡边界只是近似；地形、云和后处理都依赖纹理资源。手册中应配关闭/开启 motion blur 对比，帮助读者看到后处理贡献。

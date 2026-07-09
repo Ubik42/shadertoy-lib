@@ -103,3 +103,11 @@ Curved Surface Reflection 是一个交互式 2D 曲面反射模拟 shader。它�
 ### 学习建议
 
 教学时先讲 buffer 行布局，再讲线段相交。练习可以把曲线采样点数量从 30 改低，观察反射法线抖动；再把 `timeblur` 调低，理解时间积累如何用少量随机光线形成连续光带。
+
+## 质量审计记录
+
+审计结论：这是 Shadertoy 交互工具化和 2D 光线反射模拟的高价值案例，应放在 geometry.ray-setup-intersections / interactive 2d ray reflection tool 节点。它不是 3D 材质反射，而是把曲线控制点、曲线采样、UI 状态和历史光照全部存在 self-feedback buffer 中。
+
+教学拆解应先讲 Buffer A 的“纹理数据库”布局：低行保存曲线采样点和控制点，特定像素保存当前选中 index，其余区域保存光线积累结果；曲线由 6 个控制点插值成 30 段，`curveIntersection()` 把光线和折线段逐段求最近交点，再从邻近曲线点估计切线法线并 `reflect()`；每帧只发 `ray_per_frame=20` 条随机彩色光线，最多反射 6 次，再用 `timeblur=0.9` 与上一帧历史混合。Image pass 只做 tone map 和 UI 覆盖。
+
+质量边界：曲线是折线近似，快速拖动会留下历史残影；状态布局扩展复杂。手册中应把它作为“shader 也能写交互学习器”的代表。

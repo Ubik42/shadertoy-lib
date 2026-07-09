@@ -61,6 +61,13 @@ Pass 结构如下：
 
 教学时要把它和真实烟雾模拟区分开。它适合做静态烟圈、墨迹、腐蚀边和程序笔刷，不适合讲 Navier-Stokes、advection 或体积散射。改写练习可以把 `RING_COUNT` 从 1 提到 30，观察单环如何变成厚烟；再固定噪声采样，观察缺少参数扰动后边缘会变得机械。
 
+## 质量审计记录
+
+- 分类确认：应归入自然云雾/2D layered mask 案例。它不是体积烟或流体反馈，而是噪声参数驱动的多层环形 mask。
+- 技术可信度：已有分析准确覆盖 `ringMultiplier`、噪声纹理参数源、30 层错位软环、falloffPower 和乘法染色。需要强调外部噪声纹理是关键输入。
+- 学习价值：适合讲静态烟雾/墨迹笔刷的低成本生成。读者能从单一 ring mask 过渡到多层扰动厚度。
+- 对照关系：可与 Drippy Room、体积烟、procedural ink 和 2D particle snow 对照；本例代表图案层叠而非物理模拟。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4dVXDt-smoke_rings.md`

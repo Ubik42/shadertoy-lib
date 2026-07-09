@@ -60,3 +60,11 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 体积部分集中在 `Radiance()`。代码先求出相机 ray 与场景的最近交点距离 `dist`，再对每个光源调用 `sampleEquiAngular(ray, dist, Xi, lightPos, particleDist, particlePdf)`，选择一个沿视线的粒子位置。Equiangular sampling 的意义在于：对点光/小球光附近的散射，均匀距离采样很容易错过靠近光源的高贡献区域，而 equiangular 会按 ray 到 light 的角度范围分布样本，降低小光源体积散射噪声。粒子点再调用 `calcLightOnParticle()` 估计到球形光源的可见直接光，乘以 `VOLUME_SCAATTERING / particlePdf` 加入结果。
 
 `PIXEL_SAMPLES=8` 同时承担抗锯齿、景深、运动模糊和随机积分。`updateCamera()` 和 `updateScene()` 在一个 frame 的小时间区间内抖动相机/物体，`genRay()` 用 lens radius 做 DoF，最后多样本平均并 gamma。它的独特亮点是把一套小型路径采样框架压在单 Image pass 内，便于对照公式读源码；局限是介质没有吸收颜色、密度变化和多次散射，所以只能作为“看懂单次散射估计”的起点，而不是完整体积雾或云渲染方案。
+
+## 质量审计记录
+
+审计结论：这是均匀介质单次散射与 equiangular sampling 教学样本，源码没有明确统一许可证。它应放在复杂云体和体积雾之前，用来建立表面直接光、球形光源采样和视线介质采样的基础。
+
+教学拆解应分两条积分路径：表面命中由 `raySceneIntersection` 和 `calcLightOnSurface` 处理，球形光源按 solid angle 采样；体积部分在 `Radiance` 中对每个光源调用 `sampleEquiAngular`，沿相机 ray 选择粒子点，再用 `calcLightOnParticle` 估计到光源的单次散射贡献。
+
+质量边界：介质均匀，无多次散射、吸收颜色或密度场；噪声明显，`PIXEL_SAMPLES` 同时承担 AA、DoF、motion blur 和积分。手册中应把它作为体积渲染入门基线。

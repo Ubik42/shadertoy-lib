@@ -74,3 +74,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/MssXDn-Camera_Obsession_1.md`
 - Local folder: `assets/love-top-1000/000149-MssXDn-Camera_Obsession_1`
 - Thumbnail: `assets/love-top-1000/000149-MssXDn-Camera_Obsession_1/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是点光源散景和简化镜头星芒的相机光学近似案例，源码没有明确统一许可证。它应放在后处理/镜头效果章节，但要与整屏 DOF blur 和 bloom 区分。
+
+教学拆解应以薄透镜变量为主：粒子位置先按简化相机模型投到 film plane，`focallength`、`focaldistance`、`filmsize` 和 `lensradius` 决定 circle of confusion 半径，再由片元绘制 bokeh 圆斑。`starline/star` 则把一维衍射线旋转成三组方向，生成六向星芒。
+
+质量边界：只适合少量点光源 kernel 绘制，不是任意场景真实景深；无真实光圈形状、遮挡和 HDR bloom。手册中应把 `confradius` 公式抽成独立相机知识条目。

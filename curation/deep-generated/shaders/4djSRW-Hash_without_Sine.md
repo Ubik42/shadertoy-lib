@@ -7,7 +7,7 @@ author: Dave_Hoskins
 source_url: https://www.shadertoy.com/view/4djSRW
 local_folder: assets/love-top-1000/000746-4djSRW-Hash_without_Sine
 render_sample: artifacts/render-samples/4djSRW-Hash_without_Sine.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_mit_hash_reference_with_cc_sound_quality
 ```
 
 ## 视觉判断
@@ -49,3 +49,11 @@ Common tab 的价值在函数族完整性。命名规则 `hash[Out][In]` 很适�
 Image pass 用左右分屏比较新 hash 和旧 sine hash，中间红线只是验证边界；Sound pass 把 `hash22(iSampleRate * vec2(...))` 作为音频噪声源，说明 hash 的输入最好落在整数步进尺度上。这一点对学习者很关键：hash 负责离散随机点，noise 负责把离散随机点插值成连续场，二者不是同一个层级。
 
 它的独特亮点是工程稳定性而不是统计完美。学习时应把它记为“GLSL/WebGL 环境里可移植的轻量随机基元”，适合视觉随机、采样扰动和教学 noise；如果要做严肃采样质量评估、蓝噪声、加密随机或低差异序列，还需要另外的统计工具和采样策略。
+
+## 质量审计记录
+
+这篇应作为“基础/哈希随机噪声”的参考条目，不应按截图归类为抽象噪声艺术。它的输出图只是测试界面：左侧无 sine hash，右侧旧 `sin(dot())` hash，中间红线用于对比；真正价值在 Common tab 的函数族。
+
+索引时要把授权拆清楚：Common 中 `hash11` 到 `hash44` 是 MIT 许可，适合收为工具函数参考；Sound pass 顶部是 CC BY-NC-SA，用 `hash22` 生成音频噪声，不能和 Common 的 MIT 函数混作同一授权。手册中应优先讲 Common 的命名规则 `hash[Out][In]`、`fract` 乘法混合和 swizzle 交叉扰动。
+
+学习路径上它应该排在 value noise/fbm 之前，因为很多 noise、粒子抖动、采样 jitter、程序纹理和 sound shader 都依赖可重复随机基元。它的限制也要写清：这是轻量可移植 hash，不等于蓝噪声、低差异序列或加密随机。

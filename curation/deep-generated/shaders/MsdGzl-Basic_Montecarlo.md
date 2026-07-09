@@ -44,3 +44,11 @@ Buffer A 是 path tracer。`srand` 用像素坐标和帧号初始化旧式随机
 `calculateColor()` 最多做 4 次 bounce，但它不是纯粹“打到光源才有贡献”的 naive path tracer；每个顶点都会显式估计 sun 和 sky dome 的直接光，再继续随机弹射收集间接光。这能在教学上引出 next-event estimation 的动机：完全靠路径偶然命中小光源会非常慢，而在每个表面点主动问一次“光源从这里可见吗”可以大幅降噪。它还保留了雾化远景 `ff = exp2(-0.2*fdis)` 和 Image pass 的 tone map/gamma/vignette，说明 path tracing 输出仍然需要显示映射。
 
 它的独特亮点是“最少工程包住完整路径追踪闭环”：SDF 求交、显式直接光、随机 bounce、逐帧累积、显示平均都在一处。局限也必须严肃标注：源码声明非常严格，只能作为链接和截图层面的教育参考；同时它使用旧式随机数，作者也提示随机质量会影响噪声与偏差。我们的手册应讲思想和结构，不应把源码当可复用素材。
+
+## 质量审计记录
+
+审计结论：这篇应归入 progressive Monte Carlo path tracing / SDF intersection / restricted educational reference。它是路径追踪结构课，不是普通 SDF 光照 shader。
+
+教学手册中建议按闭环讲：Buffer A 每帧每像素打一条随机路径，`srand(ivec2(fragCoord), iFrame)` 初始化随机数，`intersect` 用 sphere tracing 找 SDF 命中；每个顶点显式采样 sun 和 sky dome，用 `shadow` 做遮挡；diffuse 用 `cosineDirection(nor)` 继续弹射，metal 用反射加 `uniformVector` 粗糙扰动；`colorMask` 累乘路径吞吐，最终把 `vec4(calculateColor(...),1)` 累加到 buffer。Image pass 用 `rgb/a` 求均值，再 tone map、gamma 和 vignette。
+
+质量边界：源码明确禁止托管、展示、分发、商业/非商业项目、NFT 和 AI 训练，只能作为链接、归纳和未改截图层面的教育参考。知识库应讲 Monte Carlo 累积、显式直接光和随机 bounce 的思想，不复用源码。

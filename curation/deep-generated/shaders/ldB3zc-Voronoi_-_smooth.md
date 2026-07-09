@@ -116,3 +116,10 @@ col *= mix(v.x,1.0,step(p.y,0.66));
 ### 学习建议
 
 读它时把 `w` 当成核心参数。先固定特征点动画，把 `w` 从 0.001 调到 0.8，观察边界从硬折线变成软融合。复用时要判断自己需要硬 cell id 还是软纹理：如果要做细胞编号、离散材质或拓扑区域，smooth-min 可能会破坏语义；如果要做有机纹理，它非常有用。
+
+## 质量审计记录
+
+- 分类确认：应放在基础信号/Voronoi-Worley 教程章节。主线不是某种视觉材质，而是 smooth-min 如何改变距离聚合的连续性。
+- 技术可信度：现有分析准确覆盖 5x5 邻域、特征点动画、hard/smooth 分屏、距离和颜色同步 smooth-min。源码 MIT 信息应保留在可复用函数说明中。
+- 学习价值：适合讲“程序纹理质量来自聚合函数”。读者能理解同一组 cell 点，因 min 与 smooth-min 不同会产生完全不同的边界感。
+- 对照关系：可与 hard Voronoi、Voronoise、cellular water pattern、smooth union SDF 对照；本例负责把 smooth-min 从几何扩展到纹理信号。

@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：形状驱动体积、体积云、SDF density、torus cloud、density morph、前向体积合成。
 - 教学中可与自然云海、烟雾、爆炸体积区分，强调“可控轮廓”。
 - 可加入练习：固定 march/lighting，只替换 `map` 里的宏观形状。
+
+## 质量审计记录
+
+审计结论：这篇应归入 shape-driven volumetric clouds / SDF-density morph / single-pass cloud sculpture。它不是自然天气云层，而是把可设计的 SDF 宏观形状转成体积密度。
+
+教学手册中建议讲“体积外形从 density field 来”：`map` 用 `stepUp` 在椭球、竖向体、torus 和多 blob 之间切换，再叠加 fbm 毛边；`cloudMarch` 固定 48 步采样密度，遇到云密度后用 8 步 light march 估遮光，并以 `sum.a` 表示剩余透射率做前向合成。这个案例适合在学会普通 volume raymarch 后，用来讲如何把云雕塑成特定轮廓。
+
+质量边界：源码未见明确许可证，注释引用 XT95 和 Shaderbits 体积资料。静态截图只是一种形态，前端最好支持播放形态 morph 才能体现学习价值。

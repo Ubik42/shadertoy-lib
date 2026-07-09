@@ -38,7 +38,7 @@
 | #91 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程 | 已深读，已有二次复查记录（reviewed_visual_and_code_raymarching_courseware_cc_by_nc_sa） | 一个完全用 Shadertoy 实现的 raymarching 交互教程。它用 buffer 保存幻灯片状态和相机，用多个 scene mode 分阶段展示 SDF、ray、march step、交点、法线和光照，再用字体 pass 叠加… | [doc](../../../deep-generated/shaders/4dSfRc-_SH17C_Raymarching_tutorial.md) |
 | #646 [SH17C] Let's Make A Ray Marcher / 交互式 raymarching 教程 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_tutorial） | 交互式 raymarching 教程 shader。它用 Buffer A 绘制教程文字、按钮、示意图和预览框状态，Image pass 保留用户可编辑的 _mainImage()，让学习者逐步实现 SDF、sphere tracing、… | [doc](../../../deep-generated/shaders/MdBfRK-_SH17C_Let_s_Make_A_Ray_Marcher.md) |
 | #395 SDF Tracing Visualization / 用于解释 SDF sphere tracing 的可视化 sh... | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个用于解释 SDF sphere tracing 的可视化 shader。它先在 GLSL 中搭建 2D 矢量绘图层，再把 SDF 场景、射线步进、当前安全半径、等值线和方向箭头画成教学图。 | [doc](../../../deep-generated/shaders/lslXD8-SDF_Tracing_Visualization.md) |
-| #152 Raymarching in Raymarching / 把 raymarching 过程本身 raymarch 出来的... | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个把 raymarching 过程本身 raymarch 出来的教学 shader。它先渲染球体和地板场景，再在同一 3D 空间中构造屏幕平面、射线方向、步进圆球、步长半径和路径线段，并对这些教学 gizmo 再次 raymarch，从… | [doc](../../../deep-generated/shaders/wlSGWy-Raymarching_in_Raymarching.md) |
+| #152 Raymarching in Raymarching / 把 raymarching 过程本身 raymarch 出来的... | 已深读，已有二次复查记录（reviewed_visual_and_code_raymarching_process_visualization_quality） | 一个把 raymarching 过程本身 raymarch 出来的教学 shader。它先渲染球体和地板场景，再在同一 3D 空间中构造屏幕平面、射线方向、步进圆球、步长半径和路径线段，并对这些教学 gizmo 再次 raymarch，从… | [doc](../../../deep-generated/shaders/wlSGWy-Raymarching_in_Raymarching.md) |
 | #711 2D Vector Field Flow / 矢量场/速度场可视化工具 | 已深读，已有二次复查记录（reviewed_visual_and_code_vector_field_visualization） | 一个矢量场/速度场可视化工具。它按固定 tile 采样向量，用隐式距离绘制抗锯齿箭头，同时把逐像素向量映射成背景颜色，适合调试流体、光流、速度 buffer 或 flow map。 | [doc](../../../deep-generated/shaders/4s23DG-2D_Vector_Field_Flow.md) |
 
 ### 横向比较顺序
@@ -210,7 +210,7 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 - 深读：[doc](../../../deep-generated/shaders/wlSGWy-Raymarching_in_Raymarching.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 读 ShaderToy 工程、拆函数与调试
 - 难度与角色：3 / 教程，优先级 95
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_raymarching_process_visualization_quality）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

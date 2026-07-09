@@ -50,3 +50,11 @@ Voronoi 只是被放进这个缩放框架里的 texture basis。每层采样 `Vo
 - 标签建议：quasi infinite zoom、Voronoi、multi-octave animation、bump mapping、finite layers、Shane。
 - 手册中可把 `s/e/a` 画成层生命周期曲线，说明无缝缩放的来源。
 - 可与 noise infinite zoom 对比，强调 Voronoi 带来细胞/矿物边界感。
+
+## 质量审计记录
+
+审计结论：这篇应归入 finite-layer infinite zoom framework / Voronoi texture basis / synchronized bump sampling。它是有限 8 层循环制造的 quasi infinite zoom，不是真正无限精度缩放。
+
+教学手册中建议先抽象层生命周期：`s=fract((i-t*2)/L)` 控制某一层在时间中的相位，`e=exp2(s*L)*gFreq` 让频率持续变高，`a=(1-cos(s*TAU))/e` 同时做淡入淡出和高频衰减。Voronoi 只是一种 basis；同一循环里同步采样中心、x 偏移、y 偏移，累积 `f/fx/fy` 后构造 bump normal，再加点光、specular 和紫红色调。
+
+质量边界：源码未见明确许可证，并引用/改写常见 iq Voronoi 思路。成本是 8 层乘 3 次 Voronoi 采样，明显高于普通 2D 材质；它没有真实几何深度，所有凹凸来自屏幕空间 bump。

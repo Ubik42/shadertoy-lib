@@ -78,3 +78,11 @@ Pass 结构如下：
 ### 学习建议
 
 读它时先看 l=0、l=1，再逐步到 l=2、l=3。若做教学页，可以并排显示公式、正负颜色和 `SHOW_SPHERES` 对照，让学习者理解 `abs(r)` 与 `sign(r)` 的分工。
+
+## 质量审计记录
+
+审计结论：这是 MIT 授权的 spherical harmonics 基函数可视化样本，应放在 geometry.sdf-primitives-composition / mathematical function visualization 节点。它的核心是把 SH 公式、正负符号和三维 lobes 直接连起来，适合作为 IBL/SH irradiance 之前的直觉入口。
+
+教学拆解应按函数到几何讲：源码显式写出 `SH_0_0` 到 `SH_3_6` 16 个 real SH 基函数；`map(p)` 把空间分成 16 个中心点，对相对方向 `n` 计算函数值 `r`，用 `length(p)-abs(r)` 做 lobe 距离，用 `sign(r)` 存正负材质。包围盒先限制 raymarch 范围，较小步长系数捕捉薄瓣，材质用黄/蓝区分符号。
+
+质量边界：只展示到 l=3，且是基函数形状，不是 PBR 中的 irradiance 重建。手册中应配公式、正负色和 sphere baseline 三联图。

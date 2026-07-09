@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/4lGSDw-Fourier_-_interpolation.md`
 - Local folder: `assets/love-top-1000/000127-4lGSDw-Fourier_-_interpolation`
 - Thumbnail: `assets/love-top-1000/000127-4lGSDw-Fourier_-_interpolation/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 MIT 授权的 DFT 曲线插值教学样本，应放在 foundation.shaping-2d / Fourier curve reconstruction 节点。它把离散 2D 点路径拆成频率系数，再反变换成连续可绘制曲线，适合作为数学可视化和路径绘制基础。
+
+教学拆解应按“点集 -> 频率 -> 曲线”讲：`kPath[38]` 是原始点，x/y 坐标分别对 20 个频率做 DFT，得到 `fcsX/fcsY` 两组复系数；反变换阶段在 256 个参数点上求和频率项，重建曲线点 `q`，再用 `sdSegmentSq` 绘制黑色连续线。红点和原始折线用于对照，`ani` 控制曲线逐步绘制。
+
+质量边界：每个像素都重新计算 DFT 和线段距离，是小数据教学写法，不是生产级路径渲染。手册中应把它和 epicycle、字体路径、线段 SDF 绘制放在同一小节，并保留 MIT 许可。

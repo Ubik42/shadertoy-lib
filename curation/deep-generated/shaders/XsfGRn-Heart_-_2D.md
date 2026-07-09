@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：2D 极坐标形状、heart formula、smoothstep AA、非均匀缩放、版权受限学习材料。
 - 手册中应把 `a/r/d` 的关系画成“角度到目标半径”的图。
 - 可与 SDF boolean 形状对比，说明公式轮廓适合特定图形，不一定适合通用组合。
+
+## 质量审计记录
+
+审计结论：这篇应归入 2D polar contour formula / educational shape shader / non-uniform heartbeat animation。它是一个特定图形公式案例，不是通用 SDF 图标系统。
+
+教学手册中建议重点讲 `angle -> target radius`：当前点转成 `a=atan(p.x,p.y)/pi`、`r=length(p)`，再用 `h=abs(a)` 代入有理多项式 `d=(13h-22h^2+10h^3)/(6-5h)` 得到心形边界。`smoothstep(-0.01,0.01,d-r)` 负责边缘过渡，颜色由 x 偏移、半径和 `r/d` 控制内部明暗。心跳动画用 1.5 秒周期、指数衰减正弦和 x/y 反向缩放，效果比 uniform scale 更有弹性。
+
+质量边界：源码顶部明确写明仅供教育目的和链接/截图引用，不能把代码或修改版作为产品、网站或项目的一部分使用。知识库应只保留学习分析和来源链接；任何前端展示都应避免把它当成可复用 UI 资产。

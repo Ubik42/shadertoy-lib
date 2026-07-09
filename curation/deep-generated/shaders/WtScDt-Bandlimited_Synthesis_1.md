@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：bandlimiting、analytic filtering、fwidth、cosine palette、反演高频、MIT。
 - 手册中应保留公式推导，并解释 `sin(w/2)/(w/2)` 为什么会衰减高频。
 - 可加入与 supersampling 的对比：解析过滤更便宜，但需要知道函数形式。
+
+## 质量审计记录
+
+审计结论：这篇应归入 MIT analytic bandlimiting / box-filtered cosine palette / anti-aliasing formula reference。它是程序函数自身带限的教材，不是后期模糊效果。
+
+教学手册中建议保留公式推导：对一个像素宽度 `w=fwidth(x)` 内的 `cos(x)` 做 box 积分，可得到 `cos(x)*sin(0.5*w)/(0.5*w)`；当像素内振荡超过可分辨频率时，sinc 因子自然衰减该项。`getColor` 叠 8 个不同频率的 cosine palette，`p=2*q/dot(q,q)` 又制造中心高频，左/右分屏因此能直观看到 raw cosine 的摩尔纹和 `fcos` 的带限结果。
+
+质量边界：源码为 MIT License，复用时保留版权与许可声明。该公式只适用于类似 cosine 的可解析周期函数；迁移到棋盘、Voronoi、noise 或 SDF pattern 时，需要重新推导或选择别的过滤近似。

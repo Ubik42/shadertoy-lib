@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：domain warping、fbm2、value noise、程序纹理、伪法线、版权受限学习材料。
 - 手册中应把“噪声值作为颜色”和“噪声值作为坐标偏移”分开讲。
 - 可补一组层级示意：base fbm、一次 warp、嵌套 warp、差分高光。
+
+## 质量审计记录
+
+审计结论：这篇应归入 restricted-source 2D domain warping classic / fbm2 vector displacement / procedural texture shading。它是学习噪声从“直接取色”升级到“扭曲坐标”的核心案例。
+
+教学手册中建议把 `hash -> noise -> fbm -> fbm2 -> nested warp` 分层讲清楚：`fbm2` 用两个相关标量 fbm 组成二维位移，`map` 中的 `p + fbm2(2.0*(p + fbm2(4.0*p)))` 让坐标被多级噪声场反复拉扯，从而产生有机纹理。`mainImage` 额外采样 `p`、`p+dx`、`p+dy` 三个位置，用灰度差构造近似法线和边缘强度，所以画面虽然是 2D 纹理，却有浮雕高光错觉。
+
+质量边界：源码头部是 IQ 的严格限制授权，禁止托管、分发、项目使用、NFT 和神经网络训练。知识库中只做教学拆解和链接导读，不把代码归入可复用片段。技术上它没有真实几何深度，所有凹凸都来自图像梯度。

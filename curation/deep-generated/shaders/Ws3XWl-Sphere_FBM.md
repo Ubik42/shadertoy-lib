@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：合法 SDF 细节、sphere field、subtractive fBM、平滑布尔、包围盒裁剪、软阴影、MIT 示例。
 - 教学中应重点对比“噪声位移表面”和“多尺度距离场雕刻”的 raymarch 稳定性。
 - 可补一张 octave 示意图：基础盒体、第一层大孔、后续小孔、最终 shading。
+
+## 质量审计记录
+
+审计结论：这篇应归入 MIT valid-fBM-SDF reference / subtractive sphere-field carving / bounded raymarch optimization。它是非常适合教学的“合法 SDF 细节”基准条目。
+
+教学手册中建议重点对比两种做法：普通做法把 fbm 噪声直接加到表面距离上，容易破坏距离场 bound；这篇用 `sdBase` 在格点邻域生成随机球距离，再在 `sdFbm` 中逐 octave 用 `smax(d, -n, 0.15*s)` 从盒体里平滑减去球场。多频率球场是真正的体积孔洞，因此法线、阴影和 raymarch 步长仍然可信。`iBox` 先求射线与外部盒体的进入/离开区间，`raycast` 和 `calcSoftShadow` 都只在盒内 march，避免空域浪费。
+
+质量边界：源码明确 MIT License，复用要保留版权和许可声明。高 octave 孔洞成本较高，远景需要 LOD；学习书中应把它作为“从噪声位移走向合法距离场细节”的核心教材。

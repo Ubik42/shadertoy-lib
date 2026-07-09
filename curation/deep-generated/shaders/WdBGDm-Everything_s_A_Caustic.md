@@ -101,3 +101,11 @@ Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。
 Buffer B 的职责很清楚：用 A 的速度场做两步反向追踪，把回溯后的坐标写进 `C.xy`，同时用 A.z 的上下左右差分写出坡度 `C.zw`。这些坡度到了 Buffer C 被解释为折射法线：`normalize(vec3(B(U).zw, mu))`，对多个 `mu` 值计算光线反射方向和观察线段距离衰减，再用不同 `mu` 的高斯权重映射到 RGB。它没有真实 photon tracing，但把“水面坡度集中光线”转成了局部距离高亮。
 
 Image pass 又做了一层视觉合成：以鼠标或屏幕中心为中心，沿径向取 9 次 Buffer C，平方后指数衰减叠加，制造从中心散开的水下亮纹。Sound pass 则用 15 个随机声部合成音乐，使它成为完整 audiovis simulation。手册中应把它放在“流体反馈 -> 坡度法线 -> 焦散近似 -> 径向合成”的链路里，明确它是工程近似，不是物理正确焦散。
+
+## 质量审计记录
+
+审计结论：这是多 buffer 流体反馈、坡度折射焦散和程序 Sound pass 组合的 audiovis simulation 案例，源码没有明确统一许可证。它应放在 systems.simulation-fluid-particles / caustic feedback 节点，并与 systems.audio-interaction 交叉引用。
+
+教学拆解应按链路讲：Buffer A 保存速度/高度/旋度类状态并注入鼠标拖动力；Buffer B 根据速度生成回溯坐标和高度坡度；Buffer C 把坡度解释成折射法线，用多组 `mu` 参数近似不同波长的 caustic 强度；Image 沿径向采样 Buffer C 做水下亮纹合成；Sound pass 用随机声部和调制振荡器生成音乐。这样能说明声音、模拟和视觉是并列 pass，而不是外部音频驱动画面。
+
+质量边界：焦散不是物理 photon tracing，也不保证能量守恒；效果依赖 feedback 顺序、精度和 WebAudio 支持。手册中应配 pass 状态图，并把它标为工程近似焦散与程序音乐案例。

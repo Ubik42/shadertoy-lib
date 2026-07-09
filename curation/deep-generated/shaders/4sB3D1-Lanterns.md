@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/4sB3D1-Lanterns.md`
 - Local folder: `assets/love-top-1000/000127-4sB3D1-Lanterns`
 - Thumbnail: `assets/love-top-1000/000127-4sB3D1-Lanterns/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是大规模 procedural instance 场景的 2D grid DDA 加速案例，应放在 geometry.voxel-grid / grid traversal for procedural instances 节点。技术价值很高，但源码权利限制非常强，应作为阅读、链接和概念学习条目。
+
+教学拆解应围绕 cell-local generation：`makeSphere(cell)` 用 cell id hash 出灯笼的位置、高度、半径和动画，`makeColor/makeEmission` 用同一 cell 生成稳定颜色和发光；`castRay()` 在 xz 平面做 DDA，最多访问 24 个 cell，每个 cell 只测试当前格子的球、杆和地面。着色阶段不用 shadow rays，而用 `occSphere()` 对邻域球做解析 AO，用 `emmSphere()` 累积本格和 8 邻域发光贡献。
+
+质量边界：源码声明仅限教育用途链接和未修改截图，不适合复制、改作、训练或集成；光照也是 shadowless 近似。手册中应把它和解析 AO、procedural instancing、城市窗格/森林/灯阵类场景互链。

@@ -48,3 +48,11 @@ Buffer A 是完整主体渲染。`Scene` 用 `Sphere`、`Box`、`UnionSoft`、`S
 - 标签建议：程序眼睛、解剖式 SDF、角膜折射、虹膜二次 march、皮肤材质 mask、多 pass 后期。
 - 教学中应拆成三层图：几何 SDF 层、眼球折射层、材质/后期层。
 - 资源依赖需要保留：噪声纹理、皮肤/石化纹理、cubemap 对最终质感影响很大。
+
+## 质量审计记录
+
+审计结论：这篇应归入 procedural realistic organ / cornea refraction and iris raymarch / multi-material SDF closeup。它不是贴图眼球，而是几何、折射、材质 mask、时间动画共同构成的写实眼部案例。
+
+教学手册中建议拆成三层：几何层用 `Scene`、`EyelidCutSDF`、`EyeballSDF` 和 soft/subtract 布尔构成眼眶、眼睑、眼角、眼球；光学层在虹膜区域用 `refract(RayDir, Normal, 0.5)` 得到角膜内 ray，再 `CastIrisRay` 到 `IrisScene` 求真实虹膜 UV；材质层用 `IrisTexture`、`VeinTexture`、`SkinHeight`、stone mask 和 `EnvBRDFApprox` 组合湿润反射、皮肤 bump、血丝、石化 fade。
+
+质量边界：源码未见明确许可证，并依赖 noise/texture/cubemap 多种资源。前端索引应把它放在高级材质与写实器官案例，不应仅按“眼睛贴图”或“普通 SDF 人脸”分类。

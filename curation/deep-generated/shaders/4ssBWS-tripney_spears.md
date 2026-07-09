@@ -103,3 +103,11 @@ Image pass 的学习重点是把灰度当高度。`quantize` 把亮度切成离�
 - Generated card: `curation/generated/shaders/4ssBWS-tripney_spears.md`
 - Local folder: `assets/love-top-1000/000145-4ssBWS-tripney_spears`
 - Thumbnail: `assets/love-top-1000/000145-4ssBWS-tripney_spears/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是视频亮度高度场到 halftone/Truchet 浮雕重绘的媒体风格化案例，源码标注 CC BY-NC-SA 3.0，并且具体视频素材权利敏感。它应放在 texture-media/postprocess/rights-sensitive 集合。
+
+教学拆解应按多 pass 流程讲：Buffer A 横向 5 tap blur，Buffer B 纵向 5 tap blur，为 Image 的量化和法线估计提供稳定灰度；Image 用 `quantize/squantize/sFloor` 把亮度切成平滑高度层，`bsgrad` 求屏幕法线，随机方向采样估计伪 AO/side lighting，`htPattern` 在层内生成 Truchet/halftone 线纹，cubemap 只负责轻微金属反射。
+
+质量边界：算法可复用，具体肖像视频不宜复用；buffers 是视频预处理，不是物理模拟反馈。手册中应给出“自有视频 -> blur -> 量化 -> 程序填纹 -> 伪 AO/轮廓”的安全改写路径。

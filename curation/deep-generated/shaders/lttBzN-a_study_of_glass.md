@@ -46,3 +46,13 @@ deep_status: reviewed_visual_and_code
 - 资源判断：缺失的是 musicstream 音频，不是 shader 源码或视觉资源。视觉主体是纯程序 glass/raymarching，可继续纳入知识库分析；前端应把它标成“视觉可分析，音频缺失”。
 - 当前预览问题：单帧可能处于 white fade 或透明度很高的阶段，缩略图容易误判成空白；应允许跳到多个时间点抓图，覆盖不同 impulse。
 - 知识库用途：适合作为“透明介质 inside marching”“SDF 返回材质参数”“Beer 吸收玻璃厚度”“多阶段材质实验合集”的案例。
+
+## 质量审计记录
+
+审计结论：这条应归入“透明介质 raymarching 与多阶段材质实验”。它的关键不是某个固定玻璃造型，而是 9 个 `PERIODTIME=25` 秒阶段依次展示不同 SDF impulse，并在统一折反射框架里追踪反射、折射、Fresnel、透射和 Beer 吸收。
+
+教学拆解应从 `distanceField` 的返回值讲起。普通 SDF 只返回距离，这里每个 impulse 同时输出 `col/ref/trans/absorb`，让命中点直接携带颜色、反射率、透射率和介质吸收。`render` 里最多 8 次 bounce，每次根据 `inside` 切换 `dmod`，内部 marching 用 `-distance` 找出射表面，再用 `refract/reflect` 更新光线。
+
+Beer-Lambert 是这条的核心公式。光线在内部走过距离 `t` 后使用 `exp(-absorb*t)` 衰减，透明体厚度因此会改变颜色。Fresnel 则把 grazing angle 的反射提高、透射降低。手册应把它和普通“透明材质只调 alpha”的做法区分开。
+
+质量边界：源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，并声明了 SoundCloud `musicstream` 输入；视觉主体不依赖该音频。前端应标注“音乐流缺失不影响视觉分析”，同时支持多时间点预览，因为白色 fade 会让单帧看起来接近空白。

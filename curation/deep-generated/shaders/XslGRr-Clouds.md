@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/XslGRr
 local_folder: assets/love-top-1000/001613-XslGRr-Clouds
 render_sample: artifacts/render-samples/XslGRr-Clouds.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_volumetric_clouds_quality
 ```
 
 ## 视觉判断
@@ -48,3 +48,13 @@ deep_status: reviewed_visual_and_code
 光照是它最适合教学的取舍。每个采样点只额外沿太阳方向采一次 `map(pos+0.3*sundir)`，用密度差近似方向导数：如果沿太阳方向密度更低，当前点更像迎光边缘；如果更密，就更暗。这个单采样技巧比完整三维梯度便宜很多，却能给云边和内部层次足够的体积感。
 
 迁移时应保留三层思路：先限制体积边界，再按距离降低密度细节，最后用方向导数做廉价光照。它适合实时天空云、雾团、烟层背景和非物理云海；如果要日落厚云、多层云影或真实大气，需要补相函数、Beer-Lambert 透射和更完整的光路积分。
+
+## 质量审计记录
+
+本条是写实体积云的核心入门样本。它不应被“大气散射”主类覆盖，因为作者明确说它不是物理正确云：没有真实 extinction、没有阴影体、没有 scattering 模型，也没有线性空间能量守恒。它的正确定位是“云层_云海 / 体积 raymarch / fBM 密度 / 廉价方向导数光照”。
+
+教学上应把它放在 `Protean clouds` 之前。`Clouds` 先教有限高度 slab、密度累积、步长、LOD octave 和前向 alpha；`Protean clouds` 再展示抽象体积场如何用动态步长和非均匀 fog 做得更激进。这样学习顺序从自然云到风格化体积更清楚。
+
+最值得讲清楚的是单次额外采样光照：`den - map(pos + 0.3*sundir)` 近似太阳方向上的密度变化，不需要完整三维梯度，却能制造迎光云边。这个技巧比“多采几次做法线”更便宜，非常适合实时云、烟雾和雾团。
+
+权利边界需要保留：源码声明不能分发、不能用于项目或训练 AI。本知识库只保留个人学习摘要和链接引用，不把源码片段纳入可复用库。

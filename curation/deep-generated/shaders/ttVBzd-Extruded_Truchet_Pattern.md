@@ -77,3 +77,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/ttVBzd-Extruded_Truchet_Pattern.md`
 - Local folder: `assets/love-top-1000/000147-ttVBzd-Extruded_Truchet_Pattern`
 - Thumbnail: `assets/love-top-1000/000147-ttVBzd-Extruded_Truchet_Pattern/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 2D blobby Truchet 距离场挤出为 3D relief 的教学案例，源码没有明确统一许可证。它应放在“2D SDF 进入 3D 渲染”的节点，而不只是 Truchet 图案分类。
+
+教学拆解应先保证 2D 图案成立：`hash21` 决定 tile 方向，`dist/tr` 构造圆弧、圆点和边界；再用 `opExtrusion` 把平面距离场转成有厚度、倒角和上下表面的 3D 体；`m` 合成背板、beacon 与主体，命中后用 id/距离分层、AO、soft shadow 和描边完成插画式材质。
+
+质量边界：不是通用 SVG/字体挤出器，倒角、厚度和配色阈值绑定当前 square-grid pattern。手册中应抽出 “2D SDF -> extrusion -> normal/AO/outline” 最小模板。

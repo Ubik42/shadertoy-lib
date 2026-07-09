@@ -97,3 +97,11 @@ kbmarcher genuary14 2024 是一个 997B 级别的 gyroid 标量场 marching shad
 march 写法也不是标准 sphere tracing：循环里 `d += dd` 后又 `p += rd*d`，前进量会越来越强；`dd = map(p)*.02` 来自非 SDF 标量场，所以结果更像穿过动态等值体，而不是求精确表面。`norm` 只做有限差分近似场梯度，甚至不 normalize，直接进入黑白亮度和 `SS(.9,.15,1./d)` 的距离调制。
 
 教学手册里它适合讲 kilobyte shader 的取舍：用一个强基元、几个高频项、非常粗的 marching 和直接梯度明暗，换取极短代码里的空间密度。学习者应借鉴“gyroid + 频率 + 梯度”的形式语言，而不是把 `map` 拿去做碰撞、精确阴影或可控材质。
+
+## 质量审计记录
+
+审计结论：这是 997B 级别的 gyroid 标量场 marching 案例，源码没有明确统一许可证。它应放在 composition.performance-codegolf / kilobyte implicit field 节点，而不是标准 SDF raymarch 教程。
+
+教学拆解应先把压缩代码拆成四层：`gyr(p)=dot(sin(p),cos(p.zxy))` 是低代码复杂空间基元；`map` 把嵌套 gyroid、高频条纹和时间脉冲组成非严格标量场；march 循环用不断放大的步进穿过这个场；`norm` 用有限差分梯度直接驱动黑白亮度。这样读者能理解它追求的是视觉密度和代码体积，而不是几何正确性。
+
+质量边界：`map` 不是可靠 SDF，不能用于碰撞、精确阴影或可控材质；高频项容易闪烁和 aliasing。手册中应把它作为“kilobyte shader 的形式语言”案例，展示解压后的可读版本。

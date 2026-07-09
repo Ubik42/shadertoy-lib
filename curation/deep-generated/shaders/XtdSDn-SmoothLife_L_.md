@@ -57,3 +57,11 @@ SmoothLife 规则由四个阈值 `b1/b2/d1/d2` 和两个平滑宽度 `alpha_n/al
 - 这是连续 CA 规则解释的好样本，关键是把“邻域统计”和“状态更新”分清。
 - 可用于对比离散 Conway Life：硬阈值变成 sigmoid，二值细胞变成连续密度。
 - 性能瓶颈明确在朴素卷积，可作为后续优化到 separable/filter/mipmap 的候选。
+
+## 质量审计记录
+
+审计结论：这篇应归入 continuous cellular automata / SmoothLife simulation / feedback buffer field。它不是粒子系统，也不是反应扩散的化学模型，而是 Stephan Rafler SmoothLife 的连续 CA 实现。
+
+教学手册中建议先纠正常见误读：Buffer A 输出的 `x` 是当前细胞状态，`y/z` 才是 outer ring 与 inner disk 的卷积统计；源码顶部的 x/y 注释指的是 `convolve()` 返回值，不是最终 buffer 三通道整体语义。规则层面，`convolve` 在 `r=vec2(10,3)` 的邻域里采样状态场，`transition_function` 用 sigmoid 组合 birth/survival 区间，每帧以 `dt=0.30` 推进连续密度。
+
+质量边界：依赖 self-buffer、初始化纹理、keyboard 和 mouse；朴素双循环卷积是主要成本和分辨率限制。它的学习价值在“连续场状态如何用 feedback buffer 演化”，不是画面着色本身；手册里应把初始化、卷积、转移函数、显示 pass 分开讲。

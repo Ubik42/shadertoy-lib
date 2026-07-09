@@ -52,3 +52,11 @@ sound pass 保留了大量有价值但当前未启用的结构：音名常量、
 - 教学书中把视觉放进“雪花/冰晶程序图案”，把 sound pass 放进“禁用/版权引用音乐草稿”警示。
 - 可补六角对称折叠如何生成雪花枝晶的示意。
 - 前端标签建议补 procedural-snowflakes、hexagonal-ice-crystal、disabled-sound-pass、referenced-song-risk。
+
+## 质量审计记录
+
+审计结论：这篇应归入 procedural snowflake field / hexagonal crystal raycast / disabled referenced-song sound pass。视觉是完整的冬夜雪花场，音频不是当前有效输出。
+
+教学手册中建议把视觉和声音分开讲：视觉上，`distObj` 在薄片厚度和圆半径内做局部相交，再把局部坐标折进六角扇区，`map(c3*l+seed)` 用噪声决定冰晶枝节；`filterFlake` 用主 ray 与两个偏移 ray 的命中点估算法线；主循环 `layersblob=20`、前 `layers=8` 层负责近景雪花，其余层补远处亮点。声音上，`mainSound` 虽保留大量 `Instr`、`Pattern` 和歌曲改编结构，但有效调用被注释，最后返回初始 `vec2(0)`。
+
+质量边界：源码未见明确许可证，Sound pass 明确写有 `Katy Perry - Firework`。前端资源栏可显示 sound pass 存在，但应标注为 disabled/silent source，而不是音频渲染失败。

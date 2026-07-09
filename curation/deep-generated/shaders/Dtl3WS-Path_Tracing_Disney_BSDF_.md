@@ -84,3 +84,11 @@ Disney BSDF 茶具 path tracing shader。它用 SDF 建模茶壶、玻璃杯、�
 - 资源判断：没有模型、视频、musicstream、sound 或 volume；依赖 texture、cubemap、keyboard 和反馈 buffer。场景几何全部来自 SDF。
 - 当前预览问题：静态截图仍有 Monte Carlo 噪声，不能代表高样本收敛结果；keyboard 交互、相机变化后的 reset 和 temporal reprojection 分支未被前端自动覆盖。
 - 知识库用途：适合作为“Disney BSDF lobe sampling”“SDF 茶具 path tracer”“透明介质状态/Beer 吸收”“累积 buffer 与深度 rejection”的路径追踪教学案例。
+
+## 质量审计记录
+
+审计结论：这是 SDF 茶具场景中的 Disney 风格 BSDF 路径追踪与多 pass 累积案例，源码没有明确统一许可证。它应作为 path tracing 材质体系的高级样本，重点不是茶具造型，而是 lobe sampling、透明介质状态和累积 buffer 组织。
+
+教学拆解应按 pass 与函数分层：Common 放 SDF、材质和 BSDF 工具，Buffer A 执行 raw path tracing 并写 first depth，Buffer B 做累积/重投影状态，Image 做 ACES 输出。`sampleDisneyBSDF` 需要拆成 diffuse、specular reflection、specular refraction 的权重、采样方向、pdf 和 throughput；`State` 则讲 refraction 内外、IOR 与 Beer 吸收。
+
+质量边界：当前只是 visual-only 静态复查，keyboard/mouse/cubemap/累积重置没有完整交互覆盖；BSDF 也不是完整 Disney principled。手册中应把它与 smallpt、MIS Cornell Box、progressive path tracing 串成进阶路径。

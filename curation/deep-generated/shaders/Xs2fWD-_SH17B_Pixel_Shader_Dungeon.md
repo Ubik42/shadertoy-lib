@@ -9,7 +9,7 @@ local_folder: assets/love-top-1000/000236-Xs2fWD-_SH17B_Pixel_Shader_Dungeon
 thumbnail: assets/love-top-1000/000236-Xs2fWD-_SH17B_Pixel_Shader_Dungeon/thumbnail.jpg
 render_sample: artifacts/render-samples/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.png
 draft_source: manual_code_visual_review
-deep_status: reviewed_visual_and_code_shader_dungeon_game
+deep_status: reviewed_visual_and_code_shader_dungeon_game_preview_gap
 ```
 
 ## 视觉判断
@@ -86,3 +86,13 @@ Buffer B 的地图既有 tile，也有 item。Buffer A 决定玩家做了什么�
 - 资源判断：没有模型资源；外部 PNG 是字体/小图块纹理，musicstream 是声音输入，不是视觉主体。
 - 当前预览问题：需要方向键输入和多帧运行才会呈现完整地牢玩法；自动截图只看首屏容易误判。
 - 教学定位：放入“shader 小游戏 / 状态纹理 / 回合制规则 / 像素 sprite 分层 / UI 反馈”章节。
+
+## 质量审计记录
+
+本条不应按“像素风图片”学习，而应作为 shader 游戏工程样本处理。截图只露出红色 HP 条和黑场，是本地预览没有完成键盘输入、feedback warm-up 和地牢状态推进导致的运行差异；源码已经能确认它包含地图、角色、敌人、道具、日志和 fog-of-war 的完整玩法闭环。
+
+从学习路径看，它的核心价值是 GameState 的 texel schema：固定像素保存玩家 HP/等级/经验/钥匙、玩家位置和动画、敌人数组、日志数组，再由 Buffer A 做规则更新。这个结构比视觉图块更重要，因为它说明了 Shadertoy 里如何把“没有对象系统”的限制转换为显式状态纹理协议。
+
+分类应锁定在“shader 小游戏 / 多 pass 状态机 / 反馈 buffer / tile 与 sprite 分层 / UI 反馈”。二级技术可以保留 keyboard、musicstream、external texture、visual-only preview gap 等运行能力标签，但不要把 musicstream 当成视觉核心。教学书中可把它放在 Tetris、Lemmings、Sudoku 类 shader 旁边，用于讲“离散游戏规则如何压进 fragment shader”。
+
+二次开发提示：如果要改玩法，先画清状态像素布局，再改 Buffer A 规则；如果只改画风，优先动 Buffer C/D sprite 和 Image pass 合成。直接在 Image 里改颜色或 UI 只能改变表层，不能改变地牢规则。

@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/MdfGRX
 local_folder: assets/love-top-1000/000501-MdfGRX-Hell
 render_sample: artifacts/render-samples/MdfGRX-Hell.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_restricted_inverted_volume_fire_smoke_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,11 @@ Hell 是一个“用空间变换制造体积纵深”的短小范例。它没有
 `raymarch` 是固定步长 150 次的 front-to-back alpha compositing。起点用像素 hash 做一点 dither，减少 banding；每步只在 `col.w > 0` 时累积，alpha 乘 0.6 控制厚度。它没有阴影、法线或光源求解，但靠色温、反演空间和透明累积就形成了足够强的体积深度。
 
 迁移时可以把它归为“风格化体积通道”的模板：火焰云、魔法漩涡、地狱洞口、传送门内部、抽象烟雾都能用类似结构。要换主题，优先改空间变换和密度颜色，而不是增加复杂光照；如果要做物理火焰，则需要额外模拟温度、速度、浮力或至少引入可控的流场反馈。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“空间反演体积火焰/烟云”。本地样张没有硬表面，只有橙红、灰烟和下坠感；源码中的 `map()` 先建立 `den = 0.2 - p.y`，再执行 `p = -7.0*p/dot(p,p)` 空间反演，随后扭转 xz 并叠加多层 3D noise。
+
+它的学习价值是用几何空间变换制造体积纵深。固定步长 `raymarch()` 做 150 次 front-to-back alpha 累积，像素 hash 抖动起点减少 banding；颜色不依赖真实光照，而是按密度和高度在白热、橙红、灰烟之间混合。它适合放在风格化体积通道章节。
+
+授权边界明确：源码带 iq 严格版权注释，并禁止训练 AI 模型。知识库中只做结构化学习分析，不把源码作为可复用资产。

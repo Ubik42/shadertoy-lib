@@ -52,3 +52,11 @@ Cubemap pass 是另一层重点。它用 512 个半球采样把 `sky()` 预积�
 - 给手册补“世界点 -> 部件局部空间 -> 最近距离/id -> 局部材质”的流程图。
 - 在前端 pass 视图里明确 cubemap pass 对最终光照的作用。
 - 后续和机械折叠、SDF 角色、rig-like transform shader 合并成“程序化部件动画”小节。
+
+## 质量审计记录
+
+审计结论：这是多部件 SDF 动画与 cubemap 环境光缓存案例，源码没有明确统一许可证。它应放在普通 SDF 组合之后，用来讲“程序化 rig、部件 id、局部材质和预计算光照”。
+
+教学拆解应按数据流展开：`cubeTransforms` 生成 8 个刚体矩阵，`sceneSDF` 把世界点变换到每个部件局部空间并取最近距离/id，材质再回到局部坐标做 box mapping。Cubemap pass 则把天空半球采样预积分成 diffuse/specular，使主 pass 的环境光成本可控。
+
+质量边界：部件数量和变换结构固定，cubemap pass 支持会影响本地预览一致性，模型是抽象玩具而非真实 fidget cube 细节。手册中应把它作为多 pass 光照缓存和 SDF 部件动画的综合案例。

@@ -48,3 +48,11 @@ Buffer B 一方面保存相机/键盘状态，另一方面沿用 Sonic Ether 的
 - 资源判断：没有模型、贴图、视频、musicstream、sound 或 volume；复杂度来自纯 GLSL 数值物理和多 buffer 状态。后处理代码有 Sonic Ether 来源，需要追溯授权。
 - 当前预览问题：默认截图只覆盖一个参数状态；键盘参数调整、白洞/裸奇点/网格/喷流等模式未被自动验证。它需要单独长文和多状态截图。
 - 知识库用途：适合作为“Kerr-Newman spacetime renderer”“geodesic RK4 in GLSL”“relativistic accretion disk shading”“HDR bloom pipeline with state buffer”的高阶物理渲染案例。
+
+## 质量审计记录
+
+审计结论：这篇应作为独立高阶物理渲染长文，而不是普通 black-hole shader。它的核心是 Kerr-Newman 时空中的光线测地线积分、吸积盘体积采样、相机状态缓存和 HDR bloom 后处理链路，复杂度已经超过一般 Shadertoy 技法条目。
+
+教学手册中建议拆成四章：Buffer A 讲 Kerr-Schild 半径、指标升降、`StepGeodesicRK4_Optimized` 与 `TraceRay` 的终止条件；`DiskColor` 讲吸积盘厚度、Kepler 运动、黑体温度、Doppler/引力红移和光子环增强；Buffer B 讲键盘/鼠标相机状态如何写入纹理底行；Buffer C/D/Image 讲高斯模糊、mip/bloom 和最终合成。右上角拓扑/状态面板也应作为教学调参 UI 记录。
+
+质量边界：本地截图只验证了默认状态，没有覆盖键盘移动、白洞/裸奇点、喷流、网格和不同参数组合；后处理代码还带 Sonic Ether bloom 来源，复用前要追溯授权。学习书中应把它标为 capstone/reference，不要把它压缩成“一页黑洞效果教程”。

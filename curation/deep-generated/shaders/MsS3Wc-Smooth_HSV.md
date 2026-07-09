@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code_mit
 - 标签建议：MIT、HSV、颜色空间、smoothstep、palette、C1 continuity、工具函数。
 - 教学中应配合标准版/平滑版对比图，说明平滑代价是偏离标准定义。
 - 可与 cosine palette、ACES tone mapping、sRGB/linear 转换章节互相索引。
+
+## 质量审计记录
+
+审计结论：这篇应归入 MIT color utility / smooth HSV-to-RGB conversion / palette continuity reference。它不是场景 shader，而是一个可进入工具库的小型颜色函数教材。
+
+教学手册中建议直说问题和代价：标准 `hsv2rgb` 把 hue 映射成分段线性的 RGB 三角波，线性移动 hue 时 RGB 分量在分段连接处不够平滑；`hsv2rgb_smooth` 在 clamp 后对每个 RGB 分量应用 `rgb*rgb*(3.0-2.0*rgb)`，让视觉渐变更顺滑。主函数用屏幕 x 表示 hue、y 表示 value，并用 `smoothstep(-0.2,0.2,sin(2*iTime))` 在标准版和平滑版之间动画混合，适合直接做对比图。
+
+质量边界：源码明确 MIT License，复用时保留版权和许可声明。平滑版偏离标准 HSV/HSL 定义；学习书中应把它放在 shader palette/UI 渐变工具函数里，而不是严格颜色科学转换。

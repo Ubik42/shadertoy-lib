@@ -1,7 +1,7 @@
 # Optimization / Code Golf
 
 - Topic ID: `optimization-code-golf`
-- Indexed shaders: 151
+- Indexed shaders: 175
 - Query: `npm run knowledge:query -- --topic=optimization-code-golf --limit=12`
 
 ## Learning Use
@@ -28,6 +28,7 @@
 | Chimera's Breath | 带 vorticity confinement 的实时 2D... | `4tGfDW` | nimitz | 489 | [doc](../../deep-generated/shaders/4tGfDW-Chimera_s_Breath.md) | 一个带 vorticity confinement 的实时 2D 流体烟雾 shader。它在速度场 alpha 中保存 curl，通过反馈 advection、自动力源、鼠标注入力和旋度约束维持卷曲细节，再用独立颜色 pass 生成黄橙与蓝紫两股烟雾。适合学习 GPU 流体、curl/vor... |
 | Ether | 极简体积距离场练习 | `MsjSW3` | nimitz | 481 | [doc](../../deep-generated/shaders/MsjSW3-Ether.md) | 一个极简体积距离场练习。它用旋转的三维正弦场生成软质隐式形体，再用少量 raymarch 步数沿视线累积梯度亮度，做出像以太、等离子或透明能量块一样的蓝紫发光效果。 |
 | [2TC 15] Mystery Mountains | 极限压缩的程序化山脉 shader | `llsGW7` | Dave_Hoskins | 458 | [doc](../../deep-generated/shaders/llsGW7-_2TC_15_Mystery_Mountains.md) | 一个极限压缩的程序化山脉 shader。它用多频纹理采样近似高度场，在单个循环中同时完成视线推进、山体命中和颜色层次，最终得到雾化的多层山脉剪影。 |
+| Starship [320] | 320/512 字符风格的飞船残骸发光轨迹 shader | `l3cfW4` | Xor | 408 | [doc](../../deep-generated/shaders/l3cfW4-Starship_320_.md) | 一个 320/512 字符风格的飞船残骸发光轨迹 shader。它用 50 个无状态程序粒子叠加，按 index 生成颜色、闪烁和拖尾，形成类似星舰爆炸碎片或再入流星的高速斜向光带。 |
 | Where the River Goes | 河流地形与水流渲染器 | `Xl2XRW` | P_Malin | 399 | [doc](../../deep-generated/shaders/Xl2XRW-Where_the_River_Goes.md) | 一个河流地形与水流渲染器。它用 fbm 高度场生成河谷，用 meander 函数挖出弯曲河床，再根据河道梯度和深度计算水流速度、泡沫和 advected normal，最终把水面反射、透射、地形和远雾合成为一条延伸到远方的程序河流。 |
 | Interstellar | 高效的星场穿越效果 | `Xdl3D2` | TekF | 383 | [doc](../../deep-generated/shaders/Xdl3D2-Interstellar.md) | 一个高效的星场穿越效果。它把空间压成二维网格，每个网格单元用噪声决定一颗星在 z 方向的位置，再沿视线步进这些格子，让星点随时间向镜头滚动，形成类似穿越星际隧道的速度感。 |
 | Tree in the wind | 全程序的风中枫树场景 | `tdjyzz` | Maurogik | 378 | [doc](../../deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) | 一个全程序的风中枫树场景。它用 SDF 和空间重复构造树干、枝条、枫叶树冠、飘落叶片和地面落叶，再用太阳阴影图、体积雾、昼夜循环、材质分支光照和 TAA 表现一棵被风和时间影响的树。适合学习程序植物、自然场景多 pass 组织和“几何 + 光照 + 时间”如何一起建立风景感。 在学习地图里，它... |
@@ -44,6 +45,7 @@
 | Fractured Orb | 碎裂透明球体 shader | `ttycWW` | tdhooper | 268 | [doc](../../deep-generated/shaders/ttycWW-Fractured_Orb.md) | 一个碎裂透明球体 shader。它用二十面体/十二面体顶点关系生成 buckyball 式碎片壳，再对不同波长做多次反射折射追踪，最后用景深和 tonemap 放大玻璃色散与摄影感。 |
 | Viscous Fingering | 流体感连续元胞自动机 shader | `Xst3Dj` | cornusammonis | 264 | [doc](../../deep-generated/shaders/Xst3Dj-Viscous_Fingering.md) | 一个流体感连续元胞自动机 shader。它在反馈缓冲中用 3x3 邻域计算 laplacian、curl 和 divergence，再把局部状态旋转和扩散，最终把状态法线的 z 分量显示成黑白 viscous fingering 图案。 |
 | Just another cube | 极简但完整的发光圆角立方体 raymarch shader | `3XdXRr` | mrange | 252 | [doc](../../deep-generated/shaders/3XdXRr-Just_another_cube.md) | 一个极简但完整的发光圆角立方体 raymarch shader。它用高阶幂距离场塑造近似立方体，用正弦细节和距离累积制造蓝色霓虹纹路，再配合法线、反射和 glow 得到暗场中的科幻几何体。 |
+| prism liquid | 透明棱镜与液滴的 raymarch 小品 | `WtSBzh` | louis_C | 241 | [doc](../../deep-generated/shaders/WtSBzh-prism_liquid.md) | 一个透明棱镜与液滴的 raymarch 小品。它用角向重复、球/胶囊 smooth min 生成液态玻璃形体，再在命中时翻转内外侧并折射射线，配合天空反射、景深感和声音 pass，形成柔和的 prism liquid 画面。 |
 | ballpoint sketch | 粒子笔尖驱动的圆珠笔速写 shader | `ldtcWS` | flockaroo | 240 | [doc](../../deep-generated/shaders/ldtcWS-ballpoint_sketch.md) | 一个粒子笔尖驱动的圆珠笔速写 shader。它让大量粒子沿源图像亮度梯度和法线方向游走，把连续位置连成短线段并在 buffer 中累积，最后叠加纸张噪声与暗角，生成手绘街景草图。 |
 | Sunset [280] | 极短代码的日落云带 raymarch shader | `wXjSRt` | Xor | 239 | [doc](../../deep-generated/shaders/wXjSRt-Sunset_280_.md) | 一个极短代码的日落云带 raymarch shader。它用水平带状距离场控制步长，在每步对采样点施加正弦 turbulence，并把云层深度、横向位置和时间相位映射成蓝橙色高亮，形成发光的抽象日落。 |
 | Accretion [312] | 312 字符短码风格的吸积盘 shader | `WcKXDV` | Xor | 237 | [doc](../../deep-generated/shaders/WcKXDV-Accretion_312_.md) | 一个 312 字符短码风格的吸积盘 shader。它在 raymarch 中把采样点转到极坐标环空间，再把迭代号混入正弦 turbulence，制造类似折射和流体扭曲的彩色发光环。 |
@@ -57,12 +59,10 @@
 | 3D Fire [340] | 340 字符级 3D 火焰 raymarch | `3XXSWS` | Xor | 224 | [doc](../../deep-generated/shaders/3XXSWS-3D_Fire_340_.md) | 一个 340 字符级 3D 火焰 raymarch。它在射线采样点上做高度相关旋转、向上扩展和多频 cosine turbulence，再按距离倒数累积暖色 glow，生成一束卷曲的金色火柱。 |
 | glyphspinner | 基于 glyph atlas 距离采样的 3D 字体旋转 sh... | `XsVcDy` | mattz | 224 | [doc](../../deep-generated/shaders/XsVcDy-glyphspinner.md) | 一个基于 glyph atlas 距离采样的 3D 字体旋转 shader。它把 2D 字形近似成可 raymarch 的距离场，在字母之间随时间插值，并用高饱和轮廓色和符号背景做成复古 glyph spinner。 |
 | [SH18] The Eye | 程序化眼部特写 | `MsKBDG` | knarkowicz | 219 | [doc](../../deep-generated/shaders/MsKBDG-_SH18_The_Eye.md) | 一个程序化眼部特写。它用 SDF 拼出脸部和眼球结构，用折射 raymarch 找虹膜位置，再叠加虹膜噪声、血丝、皮肤 bump、环境反射、眨眼动画和后期色差，形成接近写实的单眼近景。 |
+| Transparent Cube Field | 低成本透明立方体体积场 | `ll2SRy` | Shane | 218 | [doc](../../deep-generated/shaders/ll2SRy-Transparent_Cube_Field.md) | 一个低成本透明立方体体积场。shader 在重复空间生成带轻微随机偏移的圆角立方体，raymarch 时不只找最近命中，而是在靠近表面时持续累积颜色和雾化，从而得到穿透多个透明方块的效果。 |
 | 1D, 2D & 3D Value Noise | value noise 教学 shader | `4dS3Wd` | morgan3d | 218 | [doc](../../deep-generated/shaders/4dS3Wd-_1D_2D_3D_Value_Noise.md) | 一个 value noise 教学 shader。它实现 1D、2D、3D 三个版本的整数格 value noise 和 fbm，并在同一画面里分别展示曲线、平面纹理和三维球体/地面材质效果。 |
 | Physically-based SDF | 极简 SDF 场景上的 PBR 管线示例 | `XlKSDR` | romainguy | 217 | [doc](../../deep-generated/shaders/XlKSDR-Physically-based_SDF.md) | 一个极简 SDF 场景上的 PBR 管线示例。shader 用球和地面验证 GGX、Smith visibility、Schlick Fresnel、Burley diffuse、spherical harmonics 间接光、Karis DFG、ACES tone mapping 和雾效。 |
 | Fast Thin-Film Interference | 快速薄膜干涉和色散模拟 shader | `ld3SDl` | cornusammonis | 214 | [doc](../../deep-generated/shaders/ld3SDl-Fast_Thin-Film_Interference.md) | 一个快速薄膜干涉和色散模拟 shader。它 raymarch 一个透明泡状体，用膜厚纹理、波长相关 IOR、Fresnel、反射/折射 cubemap 采样和重采样，把肥皂泡式彩虹干涉做在实时 fragment shader 中。 |
 | Julia - Quaternion 1 | 四元数 Julia 集 raymarch shader | `MsfGRr` | iq | 214 | [doc](../../deep-generated/shaders/MsfGRr-Julia_-_Quaternion_1.md) | 一个四元数 Julia 集 raymarch shader。它用四元数迭代和距离估计生成三维分形，并用 Green function 梯度计算解析法线，再通过 orbit trap、软阴影和高光塑造金属雕塑质感。 |
 | Weird Truchet / New Keyboard | log-polar Truchet 图案练习 | `4ccfRn` | byt3_m3chanic | 213 | [doc](../../deep-generated/shaders/4ccfRn-Weird_Truchet_New_Keyboard.md) | 一个 log-polar Truchet 图案练习。作者把随机旋转的 2D tile、黑色描边和多层色相叠加送进极坐标/对数坐标变换，生成像彩色拼块隧道一样向中心卷入的键盘练习 shader。 |
-| Lonely Waters | 轻量程序海洋 shader | `NlKGWK` | Tater | 209 | [doc](../../deep-generated/shaders/NlKGWK-Lonely_Waters.md) | 一个轻量程序海洋 shader。它用多方向 choppy 波高度场做水面，用导数近似法线，再把天空反射、Fresnel、夸张的太阳透射高光和距离雾混合，形成粉紫落日下的快速海面场景。 |
-| Truchet Tentacles | 3D Truchet 管道场景 | `ldfGWn` | WAHa_06x36 | 207 | [doc](../../deep-generated/shaders/ldfGWn-Truchet_Tentacles.md) | 一个 3D Truchet 管道场景。shader 把二维 Truchet 弧推广到立方体单元中的三向管线，并用随机翻转/交换让单元格连续变化；raymarch 命中后叠加 AO、视线高光、空间渐变色和 cubemap 反射，形成闪亮的触手迷宫。 |
-| [SH18] Woman | 固定视角的程序人体雕塑 shader | `4tdcWS` | reinder | 207 | [doc](../../deep-generated/shaders/4tdcWS-_SH18_Woman.md) | 一个固定视角的程序人体雕塑 shader。它用 capsule、圆角盒、smooth min 和大量局部姿态矩阵拼出坐姿女性、手指、脚趾和头发，再用 AO、软阴影、背光、发丝噪声高光与胶片噪点做成黑白摄影质感。 |
-| Dual 3D Truchet Tiles | 高密度 3D Truchet 管道迷宫 | `4l2cD3` | Shane | 205 | [doc](../../deep-generated/shaders/4l2cD3-Dual_3D_Truchet_Tiles.md) | 一个高密度 3D Truchet 管道迷宫。它把空间切成随机旋转的立方体 tile，并混合两种连接块来生成看似无穷延伸的科幻管线，再用八边形管体、内发光管、装饰 band、假焦散、雾和 glow 做出机械隧道质感。 |
+| 20210930_CLUB-CAVE-09 | 现场 live-coded 的反馈路径追踪洞穴 | `ss3SD8` | 0b5vr | 212 | [doc](../../deep-generated/shaders/ss3SD8-20210930_CLUB-CAVE-09.md) | 一个现场 live-coded 的反馈路径追踪洞穴。它用盒体相交和递归式空间切分生成块状隧道，再用红白发光材质、随机反射和上一帧反馈累积，形成噪点丰富的俱乐部视觉场景。 |

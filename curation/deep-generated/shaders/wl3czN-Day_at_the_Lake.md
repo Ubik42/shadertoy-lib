@@ -80,3 +80,11 @@ Nimitz 风格 cyclic noise 湖景 shader。它用无 hash 的 cyclic noise 同�
 水面反射是第二个重点。Buffer A 先渲染天空/地形/云并写出深度，Buffer B 对 Buffer A 做预模糊，Image pass 在湖面命中时计算水面法线、Schlick Fresnel，再用 23 个 Hammersley/GGX 半向量在屏幕空间采样模糊后的反射。这里不是再次渲染整个世界，而是用屏幕空间近似换取平滑湖面高光和远山反射；`marchSimp` 还用简化地形检查反射方向上的遮挡。
 
 云层也值得单独拆课。`getClouds` 最高 85 步，密度超过阈值时用沿太阳方向的两次偏移采样估计内部受光差分，再叠加天空色、日落色和雾。它不是物理完整的大气模拟，但把天空散射、云密度导数、水面 GGX 反射和地形曲率 AO 放在一个统一风景里，适合作为“自然场景整合”章节的核心案例。
+
+## 质量审计记录
+
+审计结论：这是用 cyclic noise 统一地形、云层和湖面水体的多 pass 自然景观案例，源码标注 CC BY-NC-SA 3.0。它应作为自然场景整合章节的核心样本，而不是单纯湖面或云层分类。
+
+教学拆解应分三条线：Common 中的 cyclic noise 贯穿 terrain、cloudMap 和 waterDsp；Buffer A 负责天空、地形和云体主渲染，Buffer B 预模糊主画面作为水面反射源；Image pass 在湖面命中时用水面法线、Schlick Fresnel 和 Hammersley/GGX 采样模糊反射，再做曝光和暗角。
+
+质量边界：体积云、水面屏幕空间反射和地形 marching 都成本较高；SSR 无法反射屏幕外内容。手册中应把 cyclic noise 单独整理，并与 hash/fBM 自然景观做对比。

@@ -95,3 +95,11 @@ Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属
 - Generated card: `curation/generated/shaders/WdtGWf-Seigaiha_Mandala.md`
 - Local folder: `assets/love-top-1000/000123-WdtGWf-Seigaiha_Mandala`
 - Thumbnail: `assets/love-top-1000/000123-WdtGWf-Seigaiha_Mandala/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是纯程序 Seigaiha / mandala 极坐标纹样案例，应放在 composition.style-illustration / polar ornamental pattern 节点。机器初稿中的太空/音频响应分类应被覆盖；metadata 虽有 musicstream，但源码没有采样音频，音乐只是页面配乐。
+
+教学拆解应按纹样生成讲：`roundPattern()` 用同心圆 triangle wave 和 soft mask 生成单个青海波鳞片；`ring()` 将极角分扇区，在每个扇区放一个鳞片；`dblRing()` 叠两组半格错位 ring，让奇偶层随时间轻微上下运动；`autoRing()` 随半径增加外圈鳞片数，形成从中心到外圈逐渐密集的 mandala；`fullImage()` 取相邻环做 premultiplied alpha 混合，`mainImage()` 用四个时间偏移样本做显式 motion blur。
+
+质量边界：它是装饰纹样和 motion blur，不是音频可视化。手册中应把它与 Hexagon X5 等 2D ornament pattern 对照，突出极坐标分区和 premultiplied alpha。

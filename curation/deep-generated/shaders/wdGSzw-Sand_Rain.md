@@ -53,3 +53,11 @@ deep_status: reviewed_visual_and_code
 - 本地预览需要确认视频输入存在时粒子速度变化。
 - 可抽取“forward scatter 不可用时用 gather 反查粒子”的技术页。
 - 前端可给 video-input 条目显示媒体依赖提示。
+
+## 质量审计记录
+
+审计结论：这篇应归入 feedback-buffer particle state / gather-based particle transport / video-modulated sand rain。它不是自然沙暴渲染，而是在 Shadertoy 无随机写条件下推进粒子状态的技术演示。
+
+教学手册中建议把 Buffer A 当粒子状态表讲：RGBA 中 `xy` 是粒子位置，`zw` 是速度；顶部三行持续发射新粒子；`arrivingParticle` 扫描当前像素周围 `[-A,A)` 的 12x12 邻域，读取上一帧粒子，计算 `nextCoord = data.xy + data.zw`，如果会落到当前像素半格范围内就继承它。更新时再用视频 `iChannel2` 的 red/blue 长度计算 `vel`，让视频强区域减慢或阻挡粒子。
+
+质量边界：源码未见明确许可证，且依赖 video 输入。反向 gather 避免 forward scatter 写冲突，但会丢弃多个同时到达的粒子，速度超过邻域也会漏检；学习书中应把它作为反馈粒子状态推进案例，而不是精确大规模粒子模拟。

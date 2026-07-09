@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：廉价体积云、density accumulation、纹理噪声、ray jitter、伪法线、穿飞镜头。
 - 教学中应明确 `map` 不是 SDF，不能按标准 sphere tracing 理解。
 - 可与结构化体积采样、Cloudy Shapes、真实 single scattering 云渲染做对照。
+
+## 质量审计记录
+
+审计结论：这篇应归入 cheap cloud flythrough / density accumulation hack / non-SDF volume impression。它的价值不在物理正确云渲染，而在用极少密度函数和采样扰动快速制造穿云速度感。
+
+教学手册中建议明确 `map` 不是距离场：它只返回 `trigNoise3D(p*0.5)` 的噪声密度近似。`trigNoise3D` 为了性能只用一层纹理噪声 `pn` 加两层三角/正弦扰动；raymarch 每步在 `d<h` 时按 `(h-d)` 得到局部密度 `lDe`，再用 `w=(1-td)*lDe` 和 `td += w*w*8 + 1/64` 积累总密度。方向和步长的 hash jitter 用来隐藏 slice 条纹，`sn` 伪法线与 diff/spec 只是增加角度变化。
+
+质量边界：源码未见明确许可证，依赖噪声纹理。学习书中应把它作为“便宜体积印象”案例，和结构化体积采样、真实 single scattering、SDF raymarch 严格分开。

@@ -95,3 +95,11 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 - Generated card: `curation/generated/shaders/Mtc3Dj-Vein_Melter.md`
 - Local folder: `assets/love-top-1000/000134-Mtc3Dj-Vein_Melter`
 - Thumbnail: `assets/love-top-1000/000134-Mtc3Dj-Vein_Melter/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 self-feedback 脉络/枝晶动力系统案例，源码没有明确统一许可证。它应放在 systems.simulation-fluid-particles / dendritic feedback 节点，而不是音频响应、普通后处理或未分类抽象纹理。
+
+教学拆解应以 Buffer A 的状态更新为主：`xy` 保存主方向/流场，`z` 保存 divergence-like 标量；`advect` 从上一帧 3x3 邻域采样，同时产出 curl、div、laplacian 和 blur；`STEPS=40` 的循环根据 curl 旋转 offset 并累计模糊场，最后把自放大、拉普拉斯、散度、归一化方向和边界缩放混在一起更新。鼠标可注入方向扰动，Space 从噪声纹理 reset。
+
+质量边界：这是视觉动力系统，不是严格 reaction-diffusion 或生物流体模型；Image pass 主要只是把 `xy` 长度染成暗红脉络。手册中应配 Buffer A 状态图，并与 Satin Flow、fluid solver 类反馈案例对照。

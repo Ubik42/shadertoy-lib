@@ -7,7 +7,7 @@ author: TekF
 source_url: https://www.shadertoy.com/view/Xdl3D2
 local_folder: assets/love-top-1000/000383-Xdl3D2-Interstellar
 render_sample: artifacts/render-samples/Xdl3D2-Interstellar.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc0_grid_starfield_depth_sampling_quality
 ```
 
 ## 视觉判断
@@ -51,3 +51,11 @@ Interstellar 应放在“星场/粒子密度的廉价空间采样”章节，而
 - 教学书中适合和 Star Nest、The Universe Within、warp speed 类 shader 对照，说明“点星场、分形体积星场、音乐通道飞行”的差异。
 - 可补一张结构图：screen ray -> grid cell -> random z -> local star weight -> RGB offset trail。
 - 前端标签应强调“星场采样/网格步进/廉价速度感”，避免误归到物理黑洞。
+
+## 质量审计记录
+
+这篇应归到“廉价星场 / 网格步进 / 深度错相拖影”。本地样张是向中心飞行的黑底星点通道，标题是氛围命名，不是黑洞、星云或电影级相对论渲染。
+
+源码以 `Noise(ivec2(pos.xy))` 给每个二维网格 cell 一个随机深度，射线用 `stp=ray/max(abs(ray.x),abs(ray.y))` 归一后只走 20 步。`fract(z-offset)` 让星点沿深度循环，局部 cell 中心距离控制星点大小，RGB 三通道分别用轻微不同的 `d` 偏移生成速度色散和拖影。它依赖噪声纹理输入，但结构可替换为 hash。
+
+教学价值在于说明大量星点不一定需要粒子列表：网格、随机深度、射线步进和通道错相就能给出足够的空间运动感。源码写明 CC0，可作为可复用参考骨架，但仍应在手册中标注它是视觉近似而非物理星空。

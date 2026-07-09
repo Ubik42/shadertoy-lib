@@ -103,3 +103,11 @@ Image pass 才负责“像素艺术”观感：屏幕坐标被映射到低分辨
 - Generated card: `curation/generated/shaders/slBXWc-Procedural_Swords.md`
 - Local folder: `assets/love-top-1000/000140-slBXWc-Procedural_Swords`
 - Thumbnail: `assets/love-top-1000/000140-slBXWc-Procedural_Swords/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是完整的程序化像素武器 sprite 生成管线，适合放在 systems.shader-app-game-ui / procedural pixel art generator 节点。作者说明它是 fork 作品，因此公开复用时需要追踪上游来源；知识库中应以架构分析为主。
+
+教学拆解应按 pass 分工讲：Common 固定 seed、生命周期和尺寸；Buffer A 生成剑刃/宝石 mask 与高光暗部分区；Buffer B 用镜像随机初始化和 cellular automata 生成护手/握柄轮廓，再清理 outline、孤立点和角；Buffer C 生成镜像噪声作为手柄材质；Image pass 把低分辨率 sprite 坐标离散化，并用 `darkMap/lightMap/handleMap` 做调色板映射。核心方法是“先 mask，后调色”，不是直接画最终图。
+
+质量边界：生成跨约 120 帧，依赖 feedback 帧序；它只覆盖单把垂直剑，扩展到盾牌、法杖或通用道具需要重写 mask 规则。手册中应把它作为多 buffer sprite pipeline 的例子，而不是武器素材库。

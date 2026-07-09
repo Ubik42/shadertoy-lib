@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：Gaussian blur、mipmap、textureLod、single pass、filter optimization、sampling tradeoff。
 - 手册中建议写出采样数从 `samples^2` 到 `(samples/2^LOD)^2` 的变化。
 - 可和 Three Pass DOF 对比：本条优化单张图模糊，DOF 条目用 alpha 控制空间可变模糊。
+
+## 质量审计记录
+
+审计结论：这是一个 mip-assisted Gaussian blur 优化案例，源码没有明确统一许可证。它适合放在图像滤波优化章节，用来讲采样数、mipmap 预过滤和视觉近似之间的 tradeoff。
+
+教学拆解应写清楚 `LOD=2` 的含义：在 mip level 2 上采样，相当于硬件先做 4x4 预过滤；实际循环从 `samples^2` 降到 `(samples/2^LOD)^2`，但高斯权重仍按原始像素偏移计算，最终用累计权重归一化。
+
+质量边界：必须有 mipmap；结果是视觉近似，不是严格高斯积分。手册中应与 Three Pass DOF 区分：本条是固定半径单图 blur，DOF 是 alpha 控制的空间可变模糊。

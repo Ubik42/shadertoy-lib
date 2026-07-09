@@ -50,3 +50,11 @@ Buffer A 本身也有可讲点。底图是一个正弦 lattice 表面，`map` �
 - 标签建议：radial blur、god rays 近似、屏幕空间后处理、sample jitter、log bisection、lattice 底图。
 - 手册中应用一张采样路径图解释 `uv -> dTuv -> weighted accumulation`。
 - 可与真实体积光区分：本条没有深度遮挡和散射积分。
+
+## 质量审计记录
+
+审计结论：这篇应归入 screen-space radial blur / god-rays approximation。Buffer A 的 raymarched lattice 是输入素材，Image pass 的径向采样才是学习主线。
+
+教学手册中建议先讲 Image pass：`tuv = uv - .5 - l.xy*.45` 决定屏幕焦点，`dTuv = tuv*density/SAMPLES` 决定回采样方向和跨度，24 次循环中逐步 `uv -= dTuv` 并按 `weight *= decay` 衰减累积，hash jitter 用来打散低样本条带。随后再补充 Buffer A：它用非标准隐式 lattice 和 `logBisectTrace` 生成高对比底图，说明后处理输入可以来自任意渲染结果。
+
+质量边界：依赖一张纹理和 buffer pass；源码未见明确许可证。这个 god rays 没有深度遮挡、体积散射或真实灯光投影，焦点也是屏幕空间伪光源。它的价值在可移植的后处理采样模式，而不是真实体积光模型。

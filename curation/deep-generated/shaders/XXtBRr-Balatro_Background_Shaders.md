@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：game background、Balatro style、pixel filter、domain warp、brand palette、radial color bands。
 - 手册中建议画出 `pixelize -> radial twist -> 5x warp -> length palette` 的流程。
 - 前端可标注“视觉复刻/非游戏逻辑”，避免和实际 Balatro 规则混淆。
+
+## 质量审计记录
+
+审计结论：这是一个 Balatro 风格背景复刻/改写案例，源码注明原始效果来自 localthunk，但没有明确统一许可证。它适合放在 UI/游戏背景章节，用来讲品牌色、像素化采样和域变形的工程化组织。
+
+教学拆解应按 `effect` 的四步讲：先用 `PIXEL_FILTER` 量化屏幕坐标，接着用半径和角度做中心相关旋转，再进行 5 次正弦域变形，最后只用变形后长度混合三组品牌色和 light。宏参数集中管理速度、颜色、对比度和旋涡强度，这是它适合做主题变体的原因。
+
+质量边界：它不是流体模拟，也不包含 Balatro 游戏逻辑；版权来源需要在知识库中保留。手册中应把它作为“可主题化背景 shader”的实用案例。

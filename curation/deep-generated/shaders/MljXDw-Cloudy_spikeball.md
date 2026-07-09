@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：体积积分、density field、spike envelope、texture noise、透明度累积、云球。
 - 可补充 `ld=(h-l)*step(l,h)` 的解释，说明距离如何转成局部密度。
 - 若后续补动态图，应检查尖刺随时间呼吸的可见性，静帧里 spike 偏弱。
+
+## 质量审计记录
+
+审计结论：这篇应归入 texture-noise volume marching / spike-envelope density shell / cloudy boundary object。它借用距离函数控制壳层位置，但最终画面来自密度积分，不是 SDF 表面光照。
+
+教学手册中建议先讲 `spikeball`：方向向量与多组预设法线点积，取最大值并 `pow(...,140.)`，得到少数方向凸出的 envelope；`f` 再旋转坐标并叠加 `fpn(p*50.+iTime*15.)` 的 texture noise，使硬 envelope 变成絮状云边。主循环里 `l=f(p)*0.5` 后用 `ld=(h-l)*step(l,h)` 把“离壳层有多近”转成局部密度，再按 `(1-td)` 累积颜色与总透明度。
+
+质量边界：源码是从 GLSL Sandbox/pouet 版本改写而来，并使用 IQ 风格纹理噪声，未见明确许可证。`SCATTERING` 默认关闭，当前效果没有真实相函数、自阴影或多重散射；前端应显示 texture 输入依赖。

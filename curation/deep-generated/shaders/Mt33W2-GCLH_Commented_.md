@@ -127,3 +127,11 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 DNA helix 是很好的程序造型教材。两根圆柱本身很普通，真正的双螺旋来自“横截面随 y 高度旋转”；横杆再通过 y 方向重复切成一段段连接。这种写法可迁移到绳索、弹簧、柱状花纹、螺旋栏杆等结构。
 
 一次反射追踪也值得单独讲。地砖命中后用 `reflect(rd,sn)` 发出 `rtrace`，只追 48 步并把反射结果按 0.3 混入。它不是路径追踪，但能显著提高地面质感，是 raymarch 场景里性价比很高的“第二层可见性”。注释版源码让这些步骤相对清楚，适合做教学拆解。
+
+## 质量审计记录
+
+审计结论：这是注释友好的 SDF 地砖、DNA 双螺旋、路径相机和一次反射教学案例，源码没有明确统一许可证。它应放在 geometry.sdf-primitives-composition / commented raymarch scene 节点，而不是音频或复杂生物分类。
+
+教学拆解应按构建顺序讲：`tile` 用 `mod` 和 `roundBox` 生成有厚度的重复地砖；`helix` 用随 y 旋转的横截面、两根圆柱和短横杆构造 DNA；`map=min(tile,helix)` 保持场景主函数简单；路径相机和 fisheye 提供穿行感；命中后 AO、cubemap、一次 `rtrace` 反射和橙色天空环补足完整画面。它很适合作为“少量 primitive 如何组织成完整 raymarch 场景”的教材。
+
+质量边界：天空光环是艺术公式，地砖随机色长期运行有作者提到的异常，材质不是真实 PBR。手册中应配 `tile -> helix -> map -> reflection` 的分步图。

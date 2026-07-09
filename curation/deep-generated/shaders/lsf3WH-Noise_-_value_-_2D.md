@@ -64,3 +64,11 @@ draft_source: curation/generated/shaders/lsf3WH-Noise_-_value_-_2D.md
 - 补图说明格点四角 hash、局部坐标和插值曲线。
 - 在术语表中明确 value noise、gradient noise、Perlin noise、fBM 的差别。
 - 可考虑做一个本地改写版本，把 cubic/quintic、octave 数量变成滑条。
+
+## 质量审计记录
+
+审计结论：这是 2D value noise 到 fBM 的标准教学样本，源码为 MIT。它应作为程序噪声第一课，专门纠正 value noise 与 Perlin/gradient noise 的术语混用。
+
+教学拆解应从单个 cell 开始：`floor` 得到格点，`fract` 得到局部坐标，`hash` 给四角随机值，cubic/quintic 插值权重平滑，再用二维 `mix` 生成连续噪声。右侧 fBM 则展示同一函数如何通过多 octave、递减权重和旋转缩放坐标变成自然纹理。
+
+质量边界：这是灰度信号教程，不包含材质、法线或场景；hash 也非生产级随机。手册中应把它做成可交互基础课，优先提供四角插值示意和 octave 控制练习。

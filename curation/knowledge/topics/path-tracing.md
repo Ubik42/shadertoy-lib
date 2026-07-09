@@ -1,7 +1,7 @@
 # Path Tracing / Ray Tracing
 
 - Topic ID: `path-tracing`
-- Indexed shaders: 78
+- Indexed shaders: 79
 - Query: `npm run knowledge:query -- --topic=path-tracing --limit=12`
 
 ## Learning Use
@@ -35,6 +35,7 @@
 | Ray Tracing - Primitives | ray-primitive intersection 函数库加... | `tl23Rm` | reinder | 218 | [doc](../../deep-generated/shaders/tl23Rm-Ray_Tracing_-_Primitives.md) | 一个 ray-primitive intersection 函数库加可视化 path tracer。Common tab 汇总多种解析相交例程，Buffer A 用它们搭出 primitive 展台，并通过反射、折射、景深和帧累积展示这些函数在真实 ray tracing 流程中的用法。 |
 | 20210930_CLUB-CAVE-09 | 现场 live-coded 的反馈路径追踪洞穴 | `ss3SD8` | 0b5vr | 212 | [doc](../../deep-generated/shaders/ss3SD8-20210930_CLUB-CAVE-09.md) | 一个现场 live-coded 的反馈路径追踪洞穴。它用盒体相交和递归式空间切分生成块状隧道，再用红白发光材质、随机反射和上一帧反馈累积，形成噪点丰富的俱乐部视觉场景。 |
 | Cook-Torrance | Cook-Torrance 材质教学 ray tracer | `XsXXDB` | xbe | 208 | [doc](../../deep-generated/shaders/XsXXDB-Cook-Torrance.md) | 一个 Cook-Torrance 材质教学 ray tracer。它在棋盘房间中摆放多组球体，用 Beckmann 分布、几何衰减、Fresnel、硬阴影、4 层反射和折射展示粗糙度、密度、反射与透明材质的差异。 |
+| Raymarched Reflections | 清晰的 raymarch 反射教学场景 | `4dt3zn` | Shane | 198 | [doc](../../deep-generated/shaders/4dt3zn-Raymarched_Reflections.md) | 一个清晰的 raymarch 反射教学场景。它在重复空间中生成随机偏移的圆角盒子，先追踪主射线并计算阴影，再从命中点发出一次反射射线，用较低精度得到二次命中颜色并混入主材质，展示 SDF 场景中镜面反射的基本流程。 |
 | Marble Marcher: SE | 把 Marble Marcher 移植到 Shadertoy... | `3lKyDR` | michael0884 | 195 | [doc](../../deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md) | 一个把 Marble Marcher 移植到 Shadertoy 的多 buffer 游戏 shader。它用 SDF 分形做关卡和碰撞，用 buffer 保存键盘输入、物理与渲染状态，再用路径追踪/PBR 和文字菜单包装成可玩的互动作品。 |
 | [4k] Sync Cord - Revision 2020 | 音乐同步的 4k intro 风格 buffered rayt... | `Ws2cDD` | NuSan | 189 | [doc](../../deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) | 一个音乐同步的 4k intro 风格 buffered raytracing shader。Buffer A 负责随机相机、线缆/盒体求交、DOF 和多反射采样，Image pass 做屏幕空间扩散，最终得到蓝色粒噪隧道和节奏化灯光。 |
 | More spheres | 简单但完整的彩球 path tracer | `lsX3DH` | reinder | 187 | [doc](../../deep-generated/shaders/lsX3DH-More_spheres.md) | 一个简单但完整的彩球 path tracer。它用解析球/平面求交生成大量随机球体，结合 DOF、motion blur、余弦半球采样和多次反弹，展示 path tracing 基础效果。 |
@@ -65,4 +66,3 @@
 | Polyhedral Gears | Polyhedral Gears 可作为“在球面拓扑上铺设机械... | `lt3cz7` | Shane | 143 | [doc](../../deep-generated/shaders/lt3cz7-Polyhedral_Gears.md) | Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。复刻不必一开始照搬 884 行完整源码，可以先做：icosahedron 折叠坐标、一个可旋转齿轮 SDF、球面裁剪、对象 ID 材质；再逐步补小齿轮、软阴影、环境反射和边缘线。 |
 | 20240331_Brainfiller | 4k intro 级的程序化路径追踪音画 shader | `lctGRB` | 0b5vr | 143 | [doc](../../deep-generated/shaders/lctGRB-20240331_Brainfiller.md) | 一个 4k intro 级的程序化路径追踪音画 shader。它用 quadtree cell traversal 生成黑色盒体城市、发光符号面板和金属反弹，并用单 Buffer A 逐帧积累低采样 path tracing；Sound pass 另行合成鼓组、噪声打击、加法旋律和 drone... |
 | Pseudo Realtime Path Tracing | Pseudo Realtime Path Tracing 可作... | `ssycDR` | Shane | 143 | [doc](../../deep-generated/shaders/ssycDR-Pseudo_Realtime_Path_Tracing.md) | Pseudo Realtime Path Tracing 可作为“少样本伪路径追踪”的工程参考。它牺牲物理严谨性，用窄 cone 反射、低分辨率渲染、时间混合、随机发光 tile 和 bloom 换取实时可看的彩色 GI。 |
-| Veach 1997 Fig 9.4 | MIS 教学实验 shader | `lsV3zV` | mplanck | 141 | [doc](../../deep-generated/shaders/lsV3zV-Veach_1997_Fig_9.4.md) | Veach 1997 Fig 9.4 是一个 MIS 教学实验 shader。它用 SDF 搭出多光源、多粗糙度平面场景，Buffer A 用单像素状态记录采样模式，Buffer B 在 BRDF sampling、light sampling 和 multiple importance sa... |

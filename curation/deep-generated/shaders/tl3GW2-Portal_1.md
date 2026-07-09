@@ -50,3 +50,11 @@ Image 中 `hitObject` 对门框边界四边形做 SDF sphere tracing，`sdQuadBo
 - 标签建议：multi-pass、Droste、portal、POM terrain、procedural buffer、quad boundary SDF、screen-space recursion。
 - 手册中应画 pass 和坐标流：Buffer A 纹理 -> terrain/sky -> portal reflection -> twist/droste。
 - 可与真正 render-to-texture portal 对比，说明本条是视觉递归，不是物理相机递归。
+
+## 质量审计记录
+
+审计结论：这篇应归入 multi-pass procedural portal illusion / POM terrain and sky buffer / screen-space Droste recursion。它是坐标域递归错觉，不是真正多相机 render-to-texture portal。
+
+教学手册中建议先画资源流：Buffer A 生成 R/G/B 三通道程序纹理，R 做 terrain height/bump，G 做 cloud intensity，B 做 stars；Image 中 `terrainAndSky` 与地面平面相交后用 POM 采样高度，算 bump normal、阴影、雾和 sky。Portal 边框由 `sdQuadBoundary` 与 closest-point 函数描述，`hitObject` 做 SDF marching；命中边框后用反射方向再次调用 `terrainAndSky` 得到金属/紫色门框反射。
+
+质量边界：源码未见明确许可证。递归嵌套主要来自 `twist/droste` 对屏幕坐标做复数 `log/fract/exp` 变换，把同一帧映射成越来越小的子画面；这不会产生真实 portal 后方空间，也不会正确处理多层遮挡和相机递归。它适合讲 Droste 视觉与 POM 场景组合。

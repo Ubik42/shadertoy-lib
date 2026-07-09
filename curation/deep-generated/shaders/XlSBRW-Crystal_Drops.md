@@ -93,3 +93,11 @@ Buffer B 是景深/锐化层。`sharpen` 先增强主体边缘，`depthToMask` �
 - Generated card: `curation/generated/shaders/XlSBRW-Crystal_Drops.md`
 - Local folder: `assets/love-top-1000/000146-XlSBRW-Crystal_Drops`
 - Thumbnail: `assets/love-top-1000/000146-XlSBRW-Crystal_Drops/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是透明液滴/metaball、cubemap 环境折反射、depth-aware bokeh 和电影镜头后处理的多 pass 案例，源码没有明确统一许可证。它应作为“液态玻璃/透明液滴”方向的重要参考。
+
+教学拆解应按 pass 切开：Buffer A 用主球加 12 个小球的 smooth min 生成液滴群，raymarch 后计算法线、反射/折射方向、内部吸收 mask 和 depth；Buffer B 先 sharpen，再用 depthToMask 和 golden angle bokeh 做景深；Image pass 做 barrel distortion、RGB 色差、film grain、letterbox、gamma 和暗角。
+
+质量边界：光学是 cubemap 环境近似，没有真实多次折射、焦散或能量守恒；DOF 80 次采样成本较高，环境 cubemap 决定观感。手册中应拆出 metaball 液滴、环境折反射、depth bokeh 三个可复用模块。

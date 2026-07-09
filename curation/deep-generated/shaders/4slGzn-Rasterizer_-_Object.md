@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：软件三角形光栅器、重心坐标、透视正确插值、深度测试、wire overlay、版权受限学习材料。
 - 与 `Da Rasterizer` 做前后章节衔接：先点线投影，再三角形填充。
 - 手册中建议配一段公式解释 `attr = (sum bary * attr/z) / (sum bary * 1/z)`。
+
+## 质量审计记录
+
+审计结论：这篇应归入 restricted-source perspective-correct software rasterizer / barycentric interpolation reference / texture-lit parametric mesh。它是三角形光栅化教学核心条目，但只能作为链接和文字分析材料。
+
+教学手册中建议紧接 `Da Rasterizer` 讲：`func` 生成 8x8 参数网格上的变形顶点、UV 和 occlusion，`calcTriangle128` 把网格拆成 128 个三角形；主函数对每个像素遍历所有三角形，`setTranslation/setRotation` 变到 eye space，`w=1/z` 做投影，`cross2d` 的三个符号判断点是否在三角形内。最重要的是透视正确插值：先插值 `uv/z`、`occ/z` 和 `1/z`，得到最近深度后再把属性乘回 `z`，最后进入 `pixelShader` 做纹理、光照和 wire overlay。
+
+质量边界：源码头部明确限制托管、展示、分发、商用/非商用项目使用、NFT 和 neural network training。知识库中只保留文字解释、来源链接和截图定位；不要抽代码、不要进入可复用模板，也不要用于训练材料。

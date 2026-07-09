@@ -71,3 +71,11 @@ Buffer A 把 `fBm(uv, 6., iTime/1.5)` 转成角度写入 R 通道，同时把更
 - Generated card: `curation/generated/shaders/lsyfDV-Noise_Flow_Lines.md`
 - Local folder: `assets/love-top-1000/000139-lsyfDV-Noise_Flow_Lines`
 - Thumbnail: `assets/love-top-1000/000139-lsyfDV-Noise_Flow_Lines/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是预计算噪声角度场并在 Image pass 中局部重建短流线的二维流场线条案例，源码没有明确统一许可证。它应放在 foundation.hash-random-noise / flow line rendering 节点，而不是粒子模拟或严格 LIC。
+
+教学拆解应按缓存和绘制两层讲：Buffer A 把昂贵 fBm 结果转成方向角和颜色噪声，避免 Image pass 对同一噪声重复计算；Image pass 把屏幕分成 cell，只遍历附近 7x7 个 cell，每个 cell 从随机偏移开始连续采样 6 段方向，用 `distLine` 绘制短线段，并用 max/additive 混合组织线段和 cell 间亮度。它适合讲“固定预算近似流线”。
+
+质量边界：它不是维护粒子状态的流体，也不是沿向量场长积分的 LIC，近看会有网格与局部重复。手册中应和 `2D Vector Field Flow` 对照：一个画箭头，一个画流线。

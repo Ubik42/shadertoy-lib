@@ -30,8 +30,9 @@ curation/knowledge/teaching-manual/README.md
 
 ## 维护方式
 
-手册不要手动改生成文件。要改内容时：
+手册正文由 `scripts/build-learning-curriculum.ts` 生成。要改内容时：
 
-1. 修改 `curation/deep-generated/shaders/*.md` 的深读文本，或修改 `curation/knowledge/learning-overrides.json` 的学习分类。
-2. 运行 `npm run learning:build`。
-3. 如改了知识源，先运行 `npm run knowledge:build && npm run taxonomy:build`。
+1. 单个 shader 的分析、边界、对照阅读，改 `curation/deep-generated/shaders/*.md`。
+2. 学习章节、难度、角色，改 `curation/knowledge/learning-overrides.json`。
+3. 章节顶部的人工“分层读法”，改 `scripts/build-learning-curriculum.ts` 中的 `chapterStudySupplements`。
+4. 重新生成时运行 `npm run learning:build`；如改了知识索引源，先运行 `npm run knowledge:build && npm run taxonomy:build`。

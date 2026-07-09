@@ -123,3 +123,10 @@ vec3 rd = normalize(vec3(0.,0.0,1.));
 `abs(abs(q)-.6)-.3` 是第二个教学点。它在截面空间里做双层折叠，把一个管截面分裂成层叠槽线，配合 hex norm 后产生类似蜂巢/折纸/硬表面边框的结构。这个公式可以和 KIFS 章节的 abs 折叠互相引用：这里折叠的不是整个空间，而是 torus 的局部截面。
 
 `g1` glow 要作为短代码技巧讲清楚。它在 SDF 采样过程中按到中心球距离累积亮度，效果直接，但会让 SDF 带副作用。手册里可以把它定位为小 demo 的发光捷径；如果扩展成复杂 renderer，应改成独立体积/后处理累积，避免 normal/AO 多次调用 SDF 时污染 glow。
+
+## 质量审计记录
+
+- 分类确认：保持在 `geometry.sdf-primitives-composition` 下合理，教学书里应细分到“非欧式/多边形距离度量 SDF”。它的关键不是 torus primitive 本身，而是 hex norm 改写造型语言。
+- 技术可信度：现有分析准确识别 `hexa`、局部截面折叠、正交 raymarch、球体 union 和 `g1` glow 副作用。需要明确 `g1` 是短 demo 发光技巧，不适合直接放入可维护的通用 SDF 函数。
+- 学习价值：适合在读者已经理解普通 sphere/box/torus SDF 后出现。通过把 `length` 换成六边形度量，读者能直观看到距离函数中的度量选择如何改变风格。
+- 对照关系：可和普通 torus、KIFS abs 折叠、蜂巢/Voronoi 图案对照。它补充的是“局部截面度量 + 折叠”这条造型路线。

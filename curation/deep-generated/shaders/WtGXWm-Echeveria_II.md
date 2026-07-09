@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：植物 SDF、phyllotaxis、叶序、邻域 cell 查询、Voronoi 叶面纹理、程序多肉。
 - 教学中应把单片叶 SDF、叶序坐标、邻域查询、生长时间四层拆开。
 - 可作为“重复实例不靠数组，而靠空间反查最近 cell”的代表案例。
+
+## 质量审计记录
+
+审计结论：这篇应归入 phyllotaxis SDF instancing / succulent leaf rosette / nearest-cell procedural plant。它不是通用植物生成器，而是一个非常适合讲“重复单元如何按自然叶序排布”的程序多肉案例。
+
+教学手册中建议拆成四层：`leaf` 先把单片叶子做成有楔形裁剪、球面切片、厚度和尖端的 SDF；`calcPhyllotaxis` 用近似 5/8 的斜网格建立叶序矩阵；`bloom` 把空间点转成 `atan(p.x,p.z)` 与 `atan(p.y,length(p.xz))` 的球面 cell 坐标，只检查 3x3 邻域寻找最近叶片；`calcCellData` 再给每个 cell 算 `cellTime`，让叶片长度、曲率和出现顺序随位置变化。材质用 leaf uv 的 Voronoi 斑点、深色边脉、粉色叶尖和半球 AO 表现多肉层叠。
+
+质量边界：源码未见明确许可证。作者说明 brute-force AO 可开关且较慢；学习书中应强调它是半球叶序和邻域反查案例，不应误读为任意树木、草丛或完整生态植物系统。

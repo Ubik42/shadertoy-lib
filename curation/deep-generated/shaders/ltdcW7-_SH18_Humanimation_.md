@@ -82,6 +82,13 @@ Pass 结构：
 
 教学手册里建议用三张图讲：pin 数据纹理、胶囊骨架、最终舞台合成。源码阅读顺序应固定为 `common.glsl -> buffer_a.glsl -> buffer_b.glsl -> image.glsl`。练习时可以只保留上半身 pin 和 `sdHuman` 的手臂部分，先做一个可跳舞的 SDF 骨架，再逐步加入材质和后期。
 
+## 质量审计记录
+
+- 分类确认：应归入大型场景组织/程序角色动画的重案例，同时挂接 SDF 胶囊骨架和 buffer 状态数据。它不应被当成普通舞台视觉或模型资源案例。
+- 技术可信度：已有分析准确说明了硬编码 mocap pin、Buffer A 姿态纹理、Buffer B SDF 人体与舞台渲染、Image 后期合成。需要持续强调运行时没有读取 mesh，动作可信度来自预采样数据。
+- 学习价值：适合展示“shader 中也能有角色动画管线”：数据解码、姿态缓存、胶囊骨架、材质变体和镜头后期分层明确。
+- 对照关系：可与 `Eve Arrives` 的静态/局部动画角色、普通 SDF 小人、模型资源驱动角色对照；本例代表无模型但有真实动作采样的中间路线。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/ltdcW7-_SH18_Humanimation_.md`

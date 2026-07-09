@@ -66,6 +66,13 @@ Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复�
 - 检索结果中要明确版权限制，避免把它作为可生成训练素材推荐。
 - 二次深读可重点图解 `map()` 的重复 cell、16 段折线和音频半径映射。
 
+## 质量审计记录
+
+- 分类确认：应归入系统/音频交互与有机 SDF 材质章节。它不是频谱 UI，而是音频 FFT 直接改变距离场管径的几何反应。
+- 技术可信度：已有分析准确覆盖 music 输入、`freqs[16]`、重复 cell、噪声折线、`sdSegment`、bump/AO/SSS/cubemap 材质和严格版权。需要在索引中突出限制。
+- 学习价值：适合作为“音频进入几何定义”的强案例。读者能理解声音数据不仅能上屏显示，也能驱动 SDF 形体和材质厚度感。
+- 对照关系：可与 Gameboy、3D Audio Visualizer、Digital Rain 和 fake SSS 有机材质对照；本例代表音频驱动有机结构。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/Xdl3R4-Cell.md`

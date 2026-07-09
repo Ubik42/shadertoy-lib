@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：black hole、ray bending、accretion disk、redshift approximation、space background、artistic physics。
 - 手册中建议标明“近似透镜”与“真实 GR 渲染”的边界。
 - 可补一张伪代码：每步推进、弯曲、检查事件视界、检查盘面、逃逸背景。
+
+## 质量审计记录
+
+审计结论：这是一个艺术化黑洞透镜案例，源码没有明确统一许可证。它用迭代 ray bending、吸积盘分层采样和星空纹理背景制造黑洞观感，适合放在宇宙视觉近似章节。
+
+教学拆解应按组件讲：背景由 value noise 星点与 `iChannel0` 星云纹理组成；主循环每步用 `invDistSqr` 和 `bendForce` 把 ray 朝中心弯曲；接近 y=0 时进入 `raymarchDisk`，用角度/半径噪声生成盘面，并用 `parallel -> redShift` 近似一侧更亮的旋转盘。
+
+质量边界：事件视界、红移和光线路径都是美术近似，不是广义相对论求解；背景依赖纹理。手册中应明确“物理启发”与“物理正确”的区别。

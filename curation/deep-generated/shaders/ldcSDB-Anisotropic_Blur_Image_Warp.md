@@ -46,3 +46,10 @@ Buffer B 才处理图像。它读取原始图片、向量场和上一帧结果�
 - 资源判断：原始图片是被处理素材，noise texture 是流场种子；核心技术是反馈向量场驱动的图像处理，不是资产生成。
 - 当前预览问题：静态截图只代表一个输入图和一个历史状态；要学习交互，需要展示鼠标扰动、reset 和不同原图。
 - 知识库用途：适合作为“vector-field image warp”“anisotropic blur kernel”“feedback painterly filter”“interactive image-processing shader”的案例。
+## 质量审计记录
+
+审计结论：这篇应归入 vector-field image processing / anisotropic blur feedback / interactive painterly filter。它不是纯生成图像，而是用一个可演化的二维向量场持续重写输入图片，形成油画笔触式图像变形。
+
+教学手册中建议按 pass 数据流讲：Buffer A 维护向量场和 divergence，使用 reverse advection、laplacian、curl、divergence update、鼠标扰动与 space reset；Buffer B 读取原图、向量场和自身历史，把向量 `ab` 转成 3x3 高斯权重中心，normalize blur kernel 后做方向性模糊；Image pass 只负责最终对比度显示。这个案例很适合说明 feedback shader 中“控制场”和“被处理图像”分离的工程价值。
+
+质量边界：源码未见明确许可证，且效果依赖输入图片与历史帧状态。前端预览应标为需要 mouse/keyboard 与反馈稳定帧；单张样张只能说明某个输入图上的笔触结果。

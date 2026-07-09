@@ -76,3 +76,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/MdjGWc-smoke_columns.md`
 - Local folder: `assets/love-top-1000/000148-MdjGWc-smoke_columns`
 - Thumbnail: `assets/love-top-1000/000148-MdjGWc-smoke_columns/thumbnail.png`
+
+## 质量审计记录
+
+审计结论：这是简化体积烟柱的密度场 raymarch 与 alpha under 合成案例，源码没有明确统一许可证且依赖两张纹理。它应放在体积烟雾入门，作为复杂体积光和流体模拟之前的最低可用模板。
+
+教学拆解应围绕 `Density + PhaseShift2 + March + BlendUnder`：低频 turbulence 先扭曲 `p.xz` 让烟柱摆动，高频噪声破坏边缘，`Density` 按高度和半径输出浓度，`March` 固定步数沿视线积分半透明灰白烟，`BlendUnder` 将烟叠到地面平面纹理上。
+
+质量边界：没有速度场、阴影投射、多重散射或地形交互；噪声纹理对颗粒和边缘形态影响大。手册中应把它和更复杂烟雾/云体案例组成从低成本到体积光的层级。

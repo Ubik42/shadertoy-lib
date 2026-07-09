@@ -101,3 +101,11 @@ Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audi
 - Generated card: `curation/generated/shaders/Xd2GW3-Industry_II_sound_.md`
 - Local folder: `assets/love-top-1000/000136-Xd2GW3-Industry_II_sound_`
 - Thumbnail: `assets/love-top-1000/000136-Xd2GW3-Industry_II_sound_/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是分层 2D 工业剪影动画与程序工业音景组合案例，源码没有明确统一许可证。它应放在 composition.style-illustration / parallax silhouette，同时和 systems.audio-interaction 的 sound-pass 节点交叉引用。
+
+教学拆解应分视觉和声音：视觉侧用 `plane` 把相机射线投到多个固定深度平面，各 layer 函数用 2D mask 绘制管道、齿轮、人物、机甲和远景工厂，近黑远灰建立 parallax 空间；声音侧 `engine1/nse` 生成机械底噪，`phase/wf2/s` 组织敲击和启动停顿，`echo` 用多 tap delay 与左右声道交替制造工业空间感。它展示的是同一 shader 内并列生成画面和声音。
+
+质量边界：Image 和 Sound 不共享精确状态，只是风格同步；所有物体都是 2D 平面剪影，不能自由改变视角。手册中应把它作为 sound pass 支持和 2D 分层插画的联合验证样本。

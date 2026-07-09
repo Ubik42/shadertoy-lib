@@ -9,7 +9,7 @@ local_folder: assets/love-top-1000/000415-tdjBR1-Volumetric_lighting
 thumbnail: assets/love-top-1000/000415-tdjBR1-Volumetric_lighting/thumbnail.jpg
 render_sample: artifacts/render-samples/tdjBR1-Volumetric_lighting.png
 draft_source: manual_code_visual_review
-deep_status: reviewed_visual_and_code_cubemap_volume_lighting
+deep_status: reviewed_visual_and_code_cubemap_volume_lighting_quality
 ```
 
 ## 视觉判断
@@ -82,3 +82,11 @@ A/S/D/F 让你分别看颜色、光照、密度和步数影响。对于体积 sh
 - 资源判断：没有外部模型资源；体积形态由 `fDensity` 的 fbm 和径向密度曲线生成，外部输入主要是随机纹理、keyboard 和 cubemap 历史。
 - 当前预览问题：如果 cubemap 没有经历足够初始化帧，Image 只会读取到不完整 density/light 页，表现为暗灰或近空画面。
 - 教学定位：放入“体积渲染 / Cubemap 体素存储 / 预计算透射光 / Volume Debug 通道”章节；后续应单独导出 Cube A page 1 density、page 2 lightAmount 和最终 Image。
+
+## 质量审计记录
+
+这篇应归到“体素体积存储 / cubemap 分页 / 预计算透射光”。本地样张仍然偏暗，不能作为最终视觉质量依据；但源码结构完整，能明确判断它是体积渲染管线实验，而不是开放天空云或普通屏幕雾效。
+
+核心证据在 Common、Cube A 和 Image 的分工。Common 定义 `BOX_N=128`、`vcubeFromLMN()`、`lmnFromVCube()`，把 128^3 voxel 页打包到 cubemap face；`fDensity()` 用 fbm 和径向曲线生成烟雾密度。Cube A 中 page 1 写 density，page 2 对每个 voxel 朝 `LIGHT_POS` march，把透射率写成 `lightAmount`。Image 通过 `getDataInterp()` 三线性读取 page 2，再在相机 ray 上做前向 alpha 合成 `blendOnto()`。
+
+教学上要把它当“Shadertoy 约束下的 volume texture/lighting workaround”：先讲体素地址编码，再讲密度页和光照页，最后讲相机合成和 A/S/D/F debug 键位。源码未见标准许可证声明；知识库可学习架构，但复用整段代码前需要确认授权。

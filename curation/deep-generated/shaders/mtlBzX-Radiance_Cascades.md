@@ -87,3 +87,11 @@ Buffer B 的 SDF 让 raymarch 非常直接：沿 ray 走时，每一步读取 si
 - 资源判断：无模型资源；cubemap 是 radiance cache，不是视觉资产。
 - 当前预览问题：需要多帧 cubemap feedback 和初始化 drawing；离线单帧不可信。
 - 教学定位：放入“实时全局光照 / Radiance Cascades / 结构化纹理存储 / 交互 SDF 光源”章节。
+
+## 质量审计记录
+
+审计结论：这篇应归入 interactive 2D GI system / Radiance Cascades data-structure mapping / cubemap-backed radiance cache。它是现代实时 GI 算法移植案例，重点在 cascade 布局和 Shadertoy 存储约束。
+
+教学手册中建议从 Common 的 `cascadeFetch` 入手：cubemap 六个 face 被当作线性内存，`(cascade n, spatial p, direction d)` 被转换成一维 index，再映射回 cubemap face/xy。Buffer A 用 lazy brush 保存最近三帧鼠标点；Buffer B 把笔刷轨迹写成 SDF 和 emissivity；Cube A 对每个 radiance interval 沿 SDF drawing 追 ray，命中光源就返回辐射，没命中则保留 visibility 并与上层 cascade 或 analytic sky 合并。Image pass 只从 cascade 0 插值 fluence，再用原始 SDF/emissivity 修复线条边缘并 tone map。
+
+质量边界：源码未见明确许可证，并引用 Radiance Cascades 论文、Mathis sky integral、Envy24 Bezier SDF、fad Smooth Mouse Drawing 等来源。当前本地黑屏主要是 cubemap feedback、keyboard/mouse 和多帧 settle 条件没跑完整；知识库应保留算法分析，但不要把单帧预览作为失败结论。它是 2D 交互 GI demo，不是 3D 生产 GI。

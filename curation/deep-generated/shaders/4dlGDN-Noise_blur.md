@@ -52,3 +52,11 @@ Noise blur 是“方向场积分模糊”的基础样本，同样应作为受限
 - 教学书中标注 restricted，和 Noise Flow Lines、Visualizing Curl Noise 对照。
 - 可补“fixed directional blur vs advected line integral blur”的差异。
 - 前端标签建议增加 restricted、line-integral-blur、noise-flow-field。
+
+## 质量审计记录
+
+审计结论：这篇是受限许可的方向场积分模糊案例。截图中油画纤维般的曲线拖影来自沿噪声方向反复移动采样点，而不是高斯模糊或固定方向 motion blur；源码明确禁止再分发、项目使用和 AI 训练。
+
+教学重点是“方向场 advect 采样路径”：`map` 把 value noise 映射成角度方向，`mainImage` 32 步循环中每一步都重新求当前 `uv` 的方向并前进，轨迹因此会弯曲。权重 `4h(1-h)` 软化首尾，`dFdx/dFdy` 从灰度估伪法线，给结果添加笔触凸起感。
+
+质量边界：输入纹理决定最终观感，算法本身是后处理/纹理变形。教学书中应归到 line-integral blur / flow-field postprocess，并明确只能讲思想、不能作为模板源码复用。

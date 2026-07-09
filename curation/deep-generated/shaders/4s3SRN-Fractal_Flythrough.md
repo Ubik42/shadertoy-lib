@@ -7,7 +7,7 @@ author: Shane
 source_url: https://www.shadertoy.com/view/4s3SRN
 local_folder: assets/love-top-1000/000293-4s3SRN-Fractal_Flythrough
 render_sample: artifacts/render-samples/4s3SRN-Fractal_Flythrough.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_fractal_architecture_flythrough_material_quality
 ```
 
 ## 视觉判断
@@ -54,3 +54,13 @@ Fractal Flythrough 是“分形建筑空间 + 样条相机路径”的综合样�
 - 教学书中应归入“分形/重复建筑飞行”章节，并和 Warped Extruded Skewed Grid、Menger Tunnel 类样本对照。
 - 可补“距离场中全局 objID 的风险”提示：normal/reflection 采样会改写 ID，必须及时保存。
 - 前端标签建议增加 fractal-architecture、catmull-camera、triplanar-material。
+
+## 质量审计记录
+
+这篇应归入“分形建筑空间 + 样条飞行相机 + 三平面材质”。它不是具体建筑资产，而是把空间多尺度 `fract` 折叠成金属管网、木/金面板和抽象结构，再用相机路径穿行来制造巨大空间感。
+
+`map()` 同时构造两类交织对象：灰色管网通过 4、2、1.5、3 等尺度的 cell folding 和 `min/max` 形成三轴骨架；金色/木色面板通过 panel、strip 和小尺度 `pan2` 结构与管网竞争距离。`objID` 由 `step` 比较距离得出，说明材质分类可以从距离场竞争关系派生。
+
+飞行感来自 `setCamPath()` 与 `camPath()` 的 Catmull-Rom 样条。相机在 16 个开放节点之间穿过，look-at 点提前半个时间单位，形成穿越井道的连续镜头。作者注释中的 up-vector/camera flipping 问题也适合写进教学：复杂路径相机的朝向稳定不是免费获得的。
+
+源码未发现标准许可声明。教材复用应提炼“多尺度重复结构 / 材质 ID 保存 / 低步数反射 / 样条相机”四个技巧，而不是把整段 `map()` 当通用建筑生成器。

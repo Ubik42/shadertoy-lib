@@ -52,3 +52,10 @@ Combustible Voronoi 是“多层 3D Voronoi 噪声加火焰调色”的纹理型
 - 教学书中和 cloud/noise/fbm 章节联动，强调 Voronoi 也能做烟火而不只是蜂窝。
 - 可补火焰 palette 与普通线性渐变的效果对比。
 - 前端标签建议补 voronoi-fire、blackbody-fire-palette、procedural-smoke-texture。
+## 质量审计记录
+
+审计结论：这篇应归入 procedural fire texture / Voronoi fBm / blackbody-style palette。它不是流体火焰模拟，也没有体积 march；主体是把 3D Voronoi 多层错动成爆燃烟团，再用热色 palette 提升可信度。
+
+教学手册中建议把两个模块分开：`noiseLayers` 以 fBm 方式叠加 5 层 `voronoi(p+t)`，空间频率翻倍、振幅减半，时间频率用 1.5 倍错开，形成细胞组织的内外流动；`firePalette` 用温度和 RGB 波长近似把标量映射成黑红、橙黄和灰紫冷烟。主函数只是用单位射线方向采样这个三维纹理，并加入少量 hash dust 与 vignette。
+
+质量边界：源码未见明确许可证，注释中说明 Voronoi 是 IQ 原始思路的改写，火焰调色来自 Hugo Elias 文章。适合做火焰/烟云程序纹理教材，但真实火焰章节还需要另列速度场、密度积分和光照案例。

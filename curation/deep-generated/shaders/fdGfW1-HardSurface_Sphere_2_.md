@@ -75,3 +75,10 @@ draft_source: curation/generated/shaders/fdGfW1-HardSurface_Sphere_2_.md
 - 源码关键点：Buffer A 的 `voronoi` 输出 `d/id/tile/mask`；Image 的 `fold` 和 `pReflect` 做二十面体基本域；`map` 读取数据场并用 SDF 运算生成面板厚度、缝隙、emissive 和 metallic。
 - 资源判断：没有模型资源；主体球和装甲细节均由程序距离场生成。外部资源包括 cubemap、hash/噪声纹理和 mask 纹理。
 - 后续可扩展笔记：拆成“triangle Voronoi data field”“icosahedral domain folding”“SDF greeble from texture channels”“multi-pass procedural hard surface”四个教学条目。
+
+## 质量审计记录
+
+- 分类确认：应放在球面铺装/程序硬表面/多 pass 数据场建模章节。它不是贴图面板，而是数据场进入 SDF 布尔运算后的几何 greeble。
+- 技术可信度：现有分析准确覆盖 Buffer A 的 d/id/tile/mask、三角 Voronoi、二十面体折叠、SDF 缝隙/倒角/发光线和材质背景统一。需要强调通道契约复杂。
+- 学习价值：适合作为“图案变几何”的高级案例。学习者能看到距离纹理不是只能上色，还可以控制面板高度、缝隙和材质分支。
+- 对照关系：可与 yoke 多面体装饰、Simple Greeble、普通 sphere displacement 和 texture mask 材质对照；本例代表球面硬表面铺装的完整管线。

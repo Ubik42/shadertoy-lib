@@ -132,3 +132,10 @@ glowCumul += at;
 `decoratedStick()` 是局部域里的完整装饰工厂。核心棒由 capsule/圆柱距离给出，`carvings` 在 x 方向离散放星形和方形窗，`braids` 用反复 abs、旋转和随 x 扭转生成编织藤条，`balls` 放闪烁球灯。材质 id 用 float 的整数部分区分类别、小数部分打包对象编号，后续 blink/glow 和材质分支都依赖这个 id。
 
 RayMarch 部分也值得教学。`GetDist` 同时返回主距离、`glowDist` 和螺旋 cell 边界距离 `dC`，步进时用 `min(dS*.9, dC+0.05)` 限制跨越，避免直接跳过弯曲路径上的细小装饰。教学顺序可以先把 `decoratedStick` 单独在直线坐标中展示，再接回 `spiralUV2`，这样能清楚说明“复杂路径上的细节”并不是每个点都手工建模，而是由 domain mapping 复用出来。
+
+## 质量审计记录
+
+- 分类确认：保持在 `geometry.sdf-primitives-composition` 下合理，教学书里应细分为“路径参数化 / domain mapping / 装饰 SDF”。圣诞主题只是视觉包装。
+- 技术可信度：现有分析准确解释了 `spiralUV2`、`spiralLength`、`decoratedStick`、材质 ID 打包、`glowDist` 和 cell 边界限制步长。需要在书里强调这套参数化主要适用于阿基米德螺旋，不是通用曲线框架。
+- 学习价值：非常适合作为“先展开再建模”的代表案例。读者能学会把复杂路径转成局部直线坐标，再复用直棒、绳索、雕刻、灯球这些简单模块。
+- 对照关系：可和普通 torus/螺旋 SDF、tube/cable、曲线 sweep 案例对照。它的独特点是路径弧长成为装饰物排布坐标，细节不是直接在世界空间硬凑。

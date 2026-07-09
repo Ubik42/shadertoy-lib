@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：cellular tile、近似二阶 Voronoi、弯曲隧道、path 同步、triplanar bump、AO、曲率线。
 - 可与真正 Voronoi shader 对照，说明视觉相似、成本差异和重复伪影。
 - 教学中建议单列“距离循环只算必要信息，命中后再做材质”的优化原则。
+
+## 质量审计记录
+
+审计结论：这篇应归入 cheap cellular/Voronoi surface approximation / curved tunnel SDF / triplanar bump material。它的价值是用低成本 cell tile 近似二阶 Voronoi 表面，而不是实现严格 3D Voronoi。
+
+教学手册中建议先讲作者的成本取舍：完整二阶 3D Voronoi 在 raymarch 循环里要做大量邻域检查；`cellTile` 只在可重复立方体 tile 内布置少量包裹球形距离，并用最近/次近距离组合出倒角细胞块外观。`map` 把这个表面扰动嵌进弯曲 tunnel：`path(z)` 控制中心线，`p.xy -= path(p.z)` 后计算管壁距离，再把 `(.5-sf)*.35` 叠成蜂窝起伏。命中后才调用 `cellTileID` 做块颜色，`tex3D`/`doBumpMap` 做无 UV 三向纹理 bump，`calculateAO` 和 `curve` 加深缝隙。
+
+质量边界：源码未见明确许可证，且依赖 `iChannel0` 纹理塑造铜色/拉丝细节。学习书中应把它作为“视觉近似与 raymarch 成本控制”的案例，并明确近似 tile 会出现重复规律和非严格 Voronoi 伪影。

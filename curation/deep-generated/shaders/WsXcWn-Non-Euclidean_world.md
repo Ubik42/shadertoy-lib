@@ -80,3 +80,11 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 - Generated card: `curation/generated/shaders/WsXcWn-Non-Euclidean_world.md`
 - Local folder: `assets/love-top-1000/000123-WsXcWn-Non-Euclidean_world`
 - Thumbnail: `assets/love-top-1000/000123-WsXcWn-Non-Euclidean_world/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是离散 face graph / portal transition 实现非欧空间的高级案例，应放在 composition.large-scene-organization / portal topology traversal 节点。它的“非欧”不是连续曲率物理模拟，而是多个 face 之间的连接关系改变了射线、相机和激光路径。
+
+教学拆解应把 face 当核心抽象：`sdFace0..3` 定义每个面内的柱、拱、地形和水面；`traverseFace0..3` 在当前 face 中推进，检测 SDF 命中、loop/side/inner/outer portal，并在穿越边界时改写位置、方向和 face id；`castRay()` 按当前 face 调用 traversal；`navigate()` 与 `castRay()` 共享规则，因此相机和渲染射线在同一拓扑中运动。Buffer A 输出 packed color/depth/glow，Image pass 再做 SSAO、outline、overlay 和键盘调试层。
+
+质量边界：代码量大且交互依赖键盘/鼠标；非欧效果来自离散拓扑拼接。手册中应画 face graph 和 state transition，而不是从单个 SDF primitive 入手。

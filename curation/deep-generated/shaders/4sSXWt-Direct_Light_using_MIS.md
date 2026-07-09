@@ -115,3 +115,11 @@ Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 rend
 - Generated card: `curation/generated/shaders/4sSXWt-Direct_Light_using_MIS.md`
 - Local folder: `assets/love-top-1000/000132-4sSXWt-Direct_Light_using_MIS`
 - Thumbnail: `assets/love-top-1000/000132-4sSXWt-Direct_Light_using_MIS/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是直接光 multiple importance sampling 的高价值教学 renderer，应放在 material.pbr-brdf / sampling and direct lighting 节点。它的核心不是 PBR 外观，而是把同一条直接光路径的 BSDF sampling、light sampling 和 MIS 估计器放在同屏三栏比较。
+
+教学拆解应按“路径、PDF、权重”三件事展开：`sampleBSDF()` 从材质分布采方向，只有打到球光源才产生直接光；`sampleLight()` 先选择球光源并按 solid angle 采样，再用 shadow ray 判断可见；两条路径都要补算对方 PDF，`PdfAtoW/PdfWtoA` 负责统一面积测度和立体角测度；中栏用 `misWeight()` 把两种可能生成同一路径的估计器组合起来。`chooseOneLight()` 的选灯概率也必须乘进最终 PDF，这是多光源采样里容易漏掉的点。
+
+质量边界：它是无历史累积的直接光对比实验，单帧噪声明显是教学现象，不应当按最终 path tracer 画质评价。手册中应把它抽成伪代码和图示，不建议把整段千行 shader 当作通用模板。

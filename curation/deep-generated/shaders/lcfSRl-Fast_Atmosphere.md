@@ -115,3 +115,11 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 - Generated card: `curation/generated/shaders/lcfSRl-Fast_Atmosphere.md`
 - Local folder: `assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere`
 - Thumbnail: `assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 MIT 授权的快速近似大气散射与多 pass 自然场景缓存参考实现，应放在 natural.clouds-fog-volume / analytic atmosphere core 节点。它是可迁移价值很高的工程条目，核心不是云，而是 `GetAtmosphere()`。
+
+教学拆解应先拆函数再拆管线：`GetAtmosphere` 用行星/大气球交、Rayleigh/Mie/Ozone、相函数和经验透射率近似替代完整大气积分；Buffer A 缓存地形深度/法线，Buffer C 缓存云颜色/alpha/depth，Buffer B 生成遮挡、阴影和 AO，Buffer D 统一合成地形、云、水面反射、太阳/月光和 aerial perspective；Image 只做 FXAA/dither。这样能讲清“一个可迁移大气函数 + 一套展示完整自然场景的缓存管线”。
+
+质量边界：它是 semi-physical 近似，很多常量为视觉匹配；完整 demo 多 pass、宏开关和世界尺度迁移成本高。手册中应建议先移植 `GetAtmosphere` 并固定单位，再逐步接 terrain/cloud/occlusion。

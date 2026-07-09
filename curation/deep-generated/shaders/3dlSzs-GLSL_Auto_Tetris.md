@@ -75,6 +75,16 @@ Buffer B 是输入和全局 UI 状态层。它从 keyboard texture 读方向键�
 - 给 render:samples 支持 per-shader settle 时间，避免这类慢初始化样本被误判。
 - 如果后续要做游戏类 shader 改写，优先抽出 Buffer A/B 的状态分层方式。
 
+## 质量审计记录
+
+本条应按“GPU 离散状态机”而不是普通 Tetris 视觉复刻来学习。画面里中央大棋盘和左右大量小棋盘说明作者真正关心的是多局状态并行、可视化调试和 AI/玩家逻辑切换。默认 `no_AI` 会关闭 bot 群体运行，但 Common 仍保留 `AI 199`、动作编码、速度、方块形状、字体和 bit packing 协议。
+
+源码确认 2022 版默认使用 `use_uint_map`：10x22 的 220 格棋盘被压进 7 个 `uint`。Buffer A 再把“数据像素”和“逻辑像素”分层，前者执行写入，后者判断动作是否合法。这个分层是它最值得进教学书的点，因为它解决的是 feedback shader 中同帧读写互相污染的问题。
+
+分类应保持在“shader 小游戏 / 反馈 buffer 状态机 / bit-packed board / 键鼠交互 UI”。它可以和 Pixel Shader Dungeon 组成同一学习单元：一个强调回合制地图和实体，另一个强调棋盘压缩与并行自动机。源码许可是 CC BY-NC-SA 3.0，知识库可学习结构，但工程复用需要保留授权限制。
+
+预览策略上，这条不能用短 settle 黑屏来判定失败。它至少需要较长初始化时间，启用 AI 后编译和运行压力还会明显上升；前端索引应把“慢初始化/交互依赖”作为运行属性展示给用户。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/3dlSzs-GLSL_Auto_Tetris.md`

@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/ll2GD3
 local_folder: assets/love-top-1000/000584-ll2GD3-Palettes
 render_sample: artifacts/render-samples/ll2GD3-Palettes.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_mit_cosine_palette_reference_quality
 ```
 
 ## 视觉判断
@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 它的独特亮点在于“极少代码换来审美连续性”。很多复杂 shader 的最终观感不是几何复杂度，而是标量场映射到颜色时是否顺滑、有层次、不会脏。这个公式比多段 `mix()` 更容易保持循环连续，也比贴图查表更轻，适合火焰、云层、分形、海面泡沫、体积密度和音频频谱等需要持续变化的场景。
 
 迁移时可以把它当作材质系统的最后一层：先用噪声、距离、光照或迭代次数得到一个 0 到 1 附近的标量，再用 palette 做风格化映射。需要注意的是它天然偏周期，若输入范围没有控制，颜色会循环回去；如果项目需要明确语义色、品牌色或非周期色阶，就要在 palette 外再加阈值、钳制或分段映射。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“调色公式 / 工具参考”，不是视觉场景类作品。样张只是七条横向颜色带；源码核心就是 `pal(t,a,b,c,d)=a+b*cos(6.28318*(c*t+d))`，用于说明如何把一个标量映射成连续可循环的颜色序列。
+
+它在学习地图中应该前置，作为分形、云、火焰、体积、粒子、SDF 等章节的共用基础。很多复杂 shader 的观感最后取决于标量场到颜色的映射，这个条目能帮助学习者把“颜色”从硬编码 `mix()` 提升为可参数化的函数。
+
+源码带 MIT License 注释，可作为可复用基础公式记录。分类时应标为 reference/utility，避免和完整场景 shader 混在同一评价维度里。

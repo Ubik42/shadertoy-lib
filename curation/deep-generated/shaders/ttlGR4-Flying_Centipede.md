@@ -91,3 +91,11 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 - Generated card: `curation/generated/shaders/ttlGR4-Flying_Centipede.md`
 - Local folder: `assets/love-top-1000/000138-ttlGR4-Flying_Centipede`
 - Thumbnail: `assets/love-top-1000/000138-ttlGR4-Flying_Centipede/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是路径骨架驱动的分段程序生物 SDF 案例，源码没有明确统一许可证且依赖纹理细节。它应放在 geometry.sdf-primitives-composition / procedural segmented creature 节点，并与 PBR-like、fake SSS 和 VR camera 主题交叉引用。
+
+教学拆解应按结构分层：`path/pathd/paths` 定义飞行身体的脊柱、切线和尺度；每个节段在局部坐标中由 `body` 组合甲壳、有机体、腿和附属物，`leg` 用 capped cylinder 与相位偏移生成摆动肢体；`de` 通过最近 segment 查询只评估少数 body 段，避免 21 段全量计算；材质层用 GGX、Fresnel、shadow 和 fake SSS 组织湿润外壳与肉感。
+
+质量边界：形态高度手调，几何、动画、材质和相机都耦合在单 pass 中，重写时应拆成路径、节段、腿、材质四个模块。手册中应把它作为“曲线骨架 + 重复局部部件”的程序怪物建模参考，而不是普通昆虫素材。

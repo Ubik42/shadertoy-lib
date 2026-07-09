@@ -69,3 +69,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/sd3czM-The_Typist.md`
 - Local folder: `assets/love-top-1000/000146-sd3czM-The_Typist`
 - Thumbnail: `assets/love-top-1000/000146-sd3czM-The_Typist/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 font atlas、blue/noise texture、旋转散景采样和 LCD 色差组合的字符视觉案例，源码没有明确统一许可证且缺完整 render_sample。它应作为“文字不是排版系统，而是可采样图案”的 shader 学习样本。
+
+教学拆解应分三块：随机字符选择由字体 atlas 坐标偏移和 noise 控制；`for(float i=1.; i<16.; i+=1./i)` 形成大量旋转偏移采样，制造 defocus/bokeh；RGB 采样偏移、`sin` 子像素条纹和 gamma 调色提供近摄发光屏幕观感。Common 中旧版两 pass 可作为历史结构补充。
+
+质量边界：字体和噪声纹理缺失会直接破坏效果；代码偏 codegolf，不适合初学者直接改。前端索引应标记为 font texture / bokeh / LCD aberration，而不是普通字符雨。

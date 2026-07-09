@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：crater landscape、terrain SDF、smooth min、over-relaxed sphere tracing、candidate error、distance fog。
 - 手册中建议单独解释 SOR 失败回退和 candidate hit 的意义。
 - 可和 Desert Sand 对比：沙丘偏 height-field 和微表面，本条偏径向地貌 SDF 和 marcher 稳定性。
+
+## 质量审计记录
+
+审计结论：这是一个 crater 地貌 SDF 与 over-relaxed marcher 教学案例，源码没有明确统一许可证。它的重点是径向坑壁和噪声平面如何构成地貌，以及 marcher 如何在远距离地形中保持稳定。
+
+教学拆解应把 `scene` 与 `enchancedRayMarcher` 分开：`scene` 用 fbm 扰动平面，再用指数 `smin` 融合 `length(p)-25` 的坑壁并裁出环形；marcher 使用 `omega=1.3` 加速，但检测 SOR 失败后回退并降到普通步进，同时维护误差最小的 candidate hit。
+
+质量边界：地貌内容集中在一个大坑，材质较简单；`vol` 等输入贡献弱。手册中应把它作为“地貌 SDF + 稳定 march”的案例，而不是复杂火星材质。

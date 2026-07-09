@@ -7,7 +7,7 @@ author: reinder
 source_url: https://www.shadertoy.com/view/4tjGRh
 local_folder: assets/love-top-1000/000481-4tjGRh-Planet_Shadertoy
 render_sample: artifacts/render-samples/4tjGRh-Planet_Shadertoy.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_large_planet_pipeline_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,11 @@ Image pass 超过 1400 行，Sound pass 生成风声。场景由多个成熟模�
 主渲染通过 `maxd` 管理遮挡顺序：星空先给背景，`renderPlanet` 命中球体或近地形后更新距离，`renderAtmospheric` 根据当前距离叠大气，`renderRing` 再处理环带并与大气混合。行星内部还按相机高度切换：远处用球体交点、fbm 陆海/极地色和云层；接近海面或地形时才进入 `renderSea`/`renderTerrain` 的详细求交。这个高度分级是行星 shader 的关键，不然从太空到地表的尺度差会把步数吃光。
 
 环带是另一个亮点。远处环带用平面相交和噪声密度做连续带，近处才进入体素 DDA，随机挑选网格里的小行星并对每颗做球形追踪、布尔削减和噪声位移。大气散射还会考虑环带阴影，镜头最后叠 flare、黑边和 gamma。它应作为“空间尺度管理”的教材：同一场景里同时存在球体解析相交、近景 raymarch、体积散射、体素遍历和时间相机路径，必须靠模块边界和距离优先级保持可读。
+
+## 质量审计记录
+
+本轮复核把它稳定归入“大型行星飞行场景 / 模块化空间尺度管理”。本地样张存在明显黑带/接缝瑕疵，但源码默认 `VERY_LOW_QUALITY` 且定义了 `HIDE_TERRAIN`，因此样张不能代表完整高质量路径；分类以源码模块结构为主。
+
+核心学习价值是大型 shader 的模块边界。`cameraPath()` 控制从太空到近地的时间路径，`renderPlanet()` 根据相机高度切换远景球体、近景海面和地形，`renderAtmospheric()` 做大气散射，`renderRing()` 在远处连续环带和近处小行星体素遍历之间切换，Sound pass 用程序噪声生成风声。`maxd` 负责协调星空、行星、大气、环带之间的遮挡顺序。
+
+源码包含 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License 注释，并列出多个来源模块。知识库中按 CC BY-NC-SA 综合场景标记，适合拆成行星、大气、海面、环带、相机路径和声音几个子主题学习。

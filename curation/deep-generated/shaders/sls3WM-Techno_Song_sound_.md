@@ -47,3 +47,11 @@ Image pass 负责可视化：`turningDisk`、`turntableArm`、`waveform`、`onBo
 - 源码确认：Common 按 UTILS、WAVEFORMS、INSTRUMENTS、PHRASES/SONG PARTS 分层；`kick1`、`snare1/2`、`hat1/2`、`bass1`、`pad1/2`、`arp1`、`leadchorus` 等乐器最终由 `fullSong()` 串成 verse、drop、fermata、chorus；Image pass 只画唱盘、pad、波形和随节奏变化的 UI。
 - 当前预览判断：静态截图证明视觉 pass 正常，但不能证明 sound pass 的采样率、声道、起始 click、转场和最终 mix 质量。它应该进入“音频导出/播放验证”队列，而不是单纯视觉复查。
 - 后续动作：补一个 WebAudio 或离线 WAV 导出样本，至少检查 0-10 秒启动、drop 前后、final chorus 三个时间段；知识库可拆“GPU song structure”“sound shader instrument layering”“visual timing sync”。
+
+## 质量审计记录
+
+审计结论：这篇应归入 sound-pass composition system / GPU techno arrangement / visual timing UI reference。它的核心资产是 `mainSound -> fullSong -> section/instrument` 的声音结构，视觉界面只是同步展示层。
+
+教学手册中建议把 Common 当作“合成器工程”讲：UTILS 提供 MIDI 到频率、hash/noise、window 等基础；WAVEFORMS 提供 colored noise、formant、低通 saw；INSTRUMENTS 组织 kick、snare、hat、bass、pad、arp、lead；PHRASES/SONG PARTS 再把 verse、drop、fermata、chorus 串成 `fullSong(time)`。Image pass 的 `turningDisk/waveform/squarePad` 使用同一时间轴画唱盘、pad 和波形，但并不分析 sound 输出。
+
+质量边界：源码未见明确许可证。当前审计只确认 sound pass 结构和视觉 UI，未做离线 WAV 导出或听感验证；文档应保留 `sound_limited` 风险，后续需要至少抽 0-10 秒、drop、final chorus 三段检查 click、mix、转场和采样率。

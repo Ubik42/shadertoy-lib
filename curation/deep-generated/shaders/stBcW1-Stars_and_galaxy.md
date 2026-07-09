@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：程序星空、球面坐标、hash 星点、fbm 银河、blackbody、ACES、混合授权复查。
 - 授权处理：保留逐段来源说明；不要把整份代码直接标成无顾虑 CC0 模板。
 - 教学中可将其拆成天空坐标、恒星层、银河层、UI 网格层四个模块。
+
+## 质量审计记录
+
+审计结论：这篇应归入 procedural celestial background / spherical sky coordinates / mixed-license utility stack。它是非常好的程序星空模块化教材，但授权不能简单按标题里的 CC0 处理。
+
+教学手册中建议拆成四层：`toSpherical(rd.xzy)` 把视线方向转成天空坐标；`stars` 用多层 hash cell 生成不同大小和温度的星点，并用 `blackbody` 给恒星冷暖；`galaxy` 用 fbm、高斯式曲线距离和亮核项形成右侧星云带；`sky`、`moon`、`grid` 叠加大气渐变、球体遮挡和经纬网格，最后用 `aces_approx` 和 sRGB 输出。它适合说明“星空背景不是一张贴图，而是星点、尘埃、大气、网格和天体遮挡的组合”。
+
+质量边界：源码顶部写 CC0，但函数段落中同时出现 Unknown、WTFPL、MIT、MIT OR CC-BY-NC-4.0、CC BY-NC-SA 3.0 等来源。学习书中可以讲技术结构；工程复用时应只抽取自己重写的模块，或逐段替换来源不清的工具函数。

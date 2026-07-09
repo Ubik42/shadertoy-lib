@@ -52,3 +52,10 @@ The sun, the sky and the clouds 是“天空现象拼装实验”，作者自己
 - 教学书中和 doski canady 对照：一个更像散射实验，一个是多天气天空系统 mashup。
 - 可补“哪些宏默认关闭”的运行能力注释，防止前端误以为雨滴/极光一定显示。
 - 前端标签建议补 sky-system-mashup、atmospheric-scattering、aurora-stars-rain-modules、water-reflection-hack。
+## 质量审计记录
+
+审计结论：这篇应归入 sky-system mashup / atmospheric scattering modules / reflection-weather playground。它的价值在于把多套天空技术拼到同一个可交互太阳位置框架里，而不是提供一份干净、单一来源的天空架构。
+
+教学手册中建议明确默认运行状态：`ENABLE_RAIN=0`，`SIMPLE_SUN=0`，当前样张主要来自球形大气散射、Mie 云层、太阳盘和水平面反射；极光、星空、雨滴、另一套屏幕空间太阳吸收模型都在代码中，但不一定同时显性出现。`densities/scatter` 与 doski canady 同属 Rayleigh/Mie 结构，但这里采样数更低、模块更多、hack 更多，适合讲“效果拼装与参数实验”。
+
+质量边界：源码未见统一许可证，注释中列出多个 mashup 来源。教学书应保留来源和宏开关说明，避免把它当作单作者、单体系、可直接工程化的天空系统。

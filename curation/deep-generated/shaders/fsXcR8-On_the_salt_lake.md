@@ -96,3 +96,11 @@ On the salt lake 是一个单 pass SDF 人物步行动画。它把关键帧骨�
 - Generated card: `curation/generated/shaders/fsXcR8-On_the_salt_lake.md`
 - Local folder: `assets/love-top-1000/000146-fsXcR8-On_the_salt_lake`
 - Thumbnail: `assets/love-top-1000/000146-fsXcR8-On_the_salt_lake/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是纯 shader SDF 人物步行动画与盐湖场景案例，源码标注 CC BY-NC-SA 3.0。它应放在 SDF 角色动画章节，重点是手写关键帧关节、局部坐标系和包围裁剪，而不是盐湖地貌本身。
+
+教学拆解应按角色管线走：顶部关节数组存步态关键帧，`getPos` 插值并让人物沿 x 推进；左右手脚错相采样后建立肢体、脚、背包等局部 basis；`sdMan` 用 capsule、ellipsoid、Bezier 和 smooth min 组合身体、衣服、背包、帽子、茶壶；`map` 用髋部距离裁剪人物细节，再和骨头、石块、盐湖地面合成。
+
+质量边界：动画是手工关键帧，不是 IK/物理步态；角色比例、装备和相机耦合很强，完整源码不可直接产品复用。手册中应拆成 stick figure capsule、props、地面材质三步练习。

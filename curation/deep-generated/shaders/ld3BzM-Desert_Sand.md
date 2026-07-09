@@ -53,3 +53,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：height-field raymarch、dune noise、procedural sand ripple、function bump、dust mist、camera path。
 - 手册中应对比“地形高度法线”和“沙纹 bump 法线”两层法线来源。
 - 可记录远处降低 bump 强度这一点，用于说明周期细纹的 Moire 控制。
+
+## 质量审计记录
+
+审计结论：这是一个程序化沙漠地貌综合案例，重点在 height-field raymarch、函数式沙纹 bump、远处 Moire 控制和尘雾空气透视。作者注释明确说明它不是沙丘物理模拟，而是为了视觉程序复杂度与可读性之间取平衡。
+
+教学拆解应把大尺度地形和微表面分开：`surfFunc` 的噪声/三角层负责沙丘高度，`trace` 找到地表；`sandL/sand` 用两组轻微旋转的重复 gradient lines 生成细沙纹；`bumpSurf3D` 用地形梯度扭动沙纹坐标，`doBumpMap` 再把函数梯度投到切平面修正法线。远处用 `gT` 降低沙纹强度，是非常实用的抗 Moire 技巧。
+
+质量边界：源码没有明确统一许可证，且内部保留大量教学性注释和备用实现；它适合手册深拆，不适合直接抽成最小化工程模块。分类上应归入自然地貌/沙丘与微表面纹理，而不是通用 terrain 或物理沙模拟。

@@ -7,7 +7,7 @@ author: kaneta
 source_url: https://www.shadertoy.com/view/wlSGWy
 local_folder: assets/love-top-1000/000304-wlSGWy-Raymarching_in_Raymarching
 render_sample: artifacts/render-samples/wlSGWy-Raymarching_in_Raymarching.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_raymarching_process_visualization_quality
 ```
 
 ## 视觉判断
@@ -52,3 +52,13 @@ Raymarching in Raymarching 是知识库里很少见的“算法过程可视化�
 - 教学书中应作为 raymarching/SDF 基础章节的可视化核心案例。
 - 可补一张“sceneTrace 与 gizmoTrace 分离”的架构图。
 - 前端标签建议增加 sphere-tracing-visualization、debug-gizmo、teaching-shader。
+
+## 质量审计记录
+
+这篇应归入“Raymarch 调试/教学可视化”。它不是为了展示最终美术，而是把 sphere tracing 的算法状态也变成 SDF 几何：屏幕平面、视锥、射线、每一步安全半径球、行进线段和命中点都被同一套 raymarch 技术画出来。
+
+源码分成被解释对象和解释对象两层。`sceneMap/sceneTrace` 渲染真实场景中的球和棋盘地面；`screenMap/screenTrace` 构造空间中的投影屏幕；`gizmoMarching` 根据固定 ray 的每次距离值生成步进球、路径线和辅助点；`gizmoTrace` 再追踪这些 gizmo。`render()` 按深度和 alpha 合成，避免教学辅助层破坏真实场景命中关系。
+
+教材价值在于把“当前 SDF 距离就是可安全前进半径”这件事画成可见物。读者可以直观看到为什么 sphere tracing 不是固定步长，也能看到当距离场不准时调试对象应如何摆出来。
+
+源码未发现标准许可声明。它适合作为 SDF 基础章节的教学动画模板，后续可把时间线拆成“视锥 / 采样 / 步长球 / 命中”的分阶段演示。

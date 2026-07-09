@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：hyperbolic geometry、Coxeter group、limit set、sphere inversion、reflection group、数学可视化。
 - 手册中应单独解释 `MAX_REFLECTIONS` 对 limit set 可见性的影响。
 - 可与 Mandelbrot distance 类条目并列为“数学结构驱动视觉”，但公式体系完全不同。
+
+## 质量审计记录
+
+审计结论：这篇应归入 hyperbolic Coxeter-group visualization / reflection-and-inversion orbit iteration / mathematical surface shading。它是群作用驱动的数学可视化，不是噪声纹理、普通 SDF 分形或几何洞洞球。
+
+教学手册中建议先讲数据对象：`PQR=vec3(3,3,7)` 设定二面角，初始化三个平面镜 `A/B/D` 和一个与单位球正交的反演球 `C`；球面命中点或平面点经 `planeToSphere` 后进入 `iterateSpherePoint`，反复调用平面反射和球面 inversion。若有限步内进入基本域，就用反射次数 `count` 与 `orb` 做 checker/fundamental coloring；若到 `MAX_REFLECTIONS` 仍未稳定，则近似当作接近 limit set，并提高高亮。
+
+质量边界：源码未见明确许可证。limit set 是有限迭代近似，细节受 `MAX_REFLECTIONS`、阈值和浮点精度影响；复用前应把数学参数、基本域判断和视觉材质拆开，不要把它当通用双曲纹理库。

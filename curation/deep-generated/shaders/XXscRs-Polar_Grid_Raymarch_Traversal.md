@@ -14,19 +14,19 @@ draft_source: curation/generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md
 
 ## 视觉判断
 
-初步视觉判断：Polar Grid Raymarch Traversal 主要归入 postprocess-image: 后处理 / 图像滤镜。
+画面是一个由极坐标网格挤出的径向建筑/柱块动画，像从中心向外展开的环形城市或机械地形。表面有粗糙材质、微表面高光、AO、软阴影和焦外模糊；画面末端确实有 DOF/bokeh 后处理，但主体不是图像滤镜，而是“polar grid traversal + SDF raymarch”的几何技术演示。
 
 原始标签包括：raymarching, grid, bokeh, geometry, polar, traversal。
 
 原始描述线索：Combining raymarching and traversal methods to produce an extruded radial animation.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它适合放在“非笛卡尔网格 traversal”章节。极坐标 cell 的边界不是普通 x/y/z 体素面，而是径向线和圆弧边界；代码把这些边界距离和 SDF 表面距离一起用于步进，避免 raymarch 一步跨过当前 cell。
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 high。
+代码结构是 Common + Buffer A + Image。Common 提供 BRDF、SDF、采样与几何辅助；Buffer A 做主 raymarch/traversal 渲染并把深度写到 alpha；Image pass 读取 Buffer A 做 bokeh / depth-of-field。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+核心函数不是单一 `map()`。`getGrid()`、`rayLine()`、`rayCircle()` 用来计算 ray 与极坐标 cell 边界的关系；`map()` 既返回局部 SDF 距离，也更新全局 cell crossing distance `gCD`；`rayMarch()` 使用 `t += min(d*.9, gCD)`，把普通 sphere tracing 和 cell traversal 约束结合起来。
 
 - GLSL 行数：1108
 - GLSL 字节数：36650
@@ -51,29 +51,30 @@ Pass 结构如下：
 
 ## 重写简介
 
-Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Polar Grid Raymarch Traversal 是一个极坐标网格 traversal 与 SDF raymarch 混合案例。它把径向线和圆弧构成的 polar cell 当作空间分区，用 `gCD` 约束 raymarch 步长，避免跨过 cell 边界；局部几何则由高度函数、纹理和 `opExtrusion()` 挤出成不同高度的径向柱块。Buffer A 输出颜色和深度，Image pass 再用深度做 bokeh/DOF。
+
+在学习地图里，它应该和 voxel DDA、Sparse grid marching、Quadtree Prisms、Snub Polygon Raymarch Traversal 放在一起。它的价值是说明：raymarch 和 grid traversal 可以协作，SDF 负责局部形体，cell boundary 负责安全前进。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 非笛卡尔网格也可以做 traversal，关键是算清每类 cell 边界的 crossing distance。
+- `t += min(sdfDistance, cellBoundaryDistance)` 是混合 SDF 与空间分区的核心模式。
+- 极坐标 cell 可用于径向城市、环形机械结构、放射状地形和仪表盘式 3D 网格。
+- 主 pass 写深度，后处理 pass 做 bokeh，是 Shadertoy 中组织 DOF 的实用方式。
+- BRDF/纹理/DOF 都是表现层，学习时应先把 traversal 主线拆清。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-XXscRs-Polar_Grid_Raymarch_Traversal/thumbnail.jpg
-- large shader; manual follow-up recommended
+- 代码体量大，BRDF、纹理和 DOF 会干扰阅读；初学者应先只看 grid traversal 与 `gCD`。
+- 它不是通用极坐标 DDA 库，而是面向当前 radial extrusion 场景的工程实现。
+- DOF 后处理依赖 Buffer A 写出的深度，本地改 pass 时要保留 alpha/depth 语义。
+- 源码复杂，后续如果作为生成参考，应先抽出最小 polar cell stepping 示例。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 把 `getGrid`、`rayLine`、`rayCircle` 和 `gCD` 抽成独立教学卡。
+- 做一个无材质/无 DOF 的最小 polar traversal demo，和普通 voxel DDA 对照。
+- 和 #999 Snub Polygon Raymarch Traversal 并排说明：两者都用 cell boundary 限步，但 cell 几何不同。
 
 ## 二次复查记录
 
@@ -102,3 +103,10 @@ Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。�
 - Generated card: `curation/generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md`
 - Local folder: `assets/love-top-1000/000116-XXscRs-Polar_Grid_Raymarch_Traversal`
 - Thumbnail: `assets/love-top-1000/000116-XXscRs-Polar_Grid_Raymarch_Traversal/thumbnail.jpg`
+
+## 质量审计记录
+
+- 分类确认：应归入 voxel/grid traversal 与 SDF raymarch 混合技术章节。早期草稿把它归到后处理不准确，主线是 polar cell 边界约束步进，Image pass 的 bokeh 是后处理层。
+- 技术可信度：二次复查已纠正核心路径：`getGrid`/`rayLine`/`rayCircle`、`gCD`、`t += min(d*.9,gCD)`、`opExtrusion` 和深度 DOF。需要后续补更细的人工源码解释，因为当前前半段仍保留机器草稿。
+- 学习价值：适合讲非笛卡尔网格 traversal。读者能看到 raymarch 和 grid traversal 可以协作，不必二选一。
+- 对照关系：可与 Sparse grid marching、Quadtree Prisms、voxel DDA 和 Polar/spiral SDF 案例对照；本例代表极坐标网格安全步进。

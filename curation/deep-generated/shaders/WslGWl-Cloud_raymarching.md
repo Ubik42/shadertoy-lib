@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：体积云入门、density field、固定步长积分、transmittance、absorption、light marching。
 - 手册中应把它和 Perlin-Worley shape texture 放在相邻小节：一个讲密度资产，一个讲体积积分。
 - 需要补图说明 `ray sample` 与 `light sample` 是两条不同积分路径。
+
+## 质量审计记录
+
+审计结论：这篇应归入 beginner volumetric cloud integration / density-field raymarch。它是教学样本，源码注释也明确表示 cloned/refers to cloud raymarching materials；主线是体积积分，不是 surface SDF。
+
+教学手册中建议把 `scene(pos)` 的语义讲透：它返回 `0.1 - length(pos)*0.05 + fbm(pos*0.3)` 这样的 density-like 值，大于 0 才参与云体积分。主循环固定 64 个 view samples，每个 sample 用 `tmp=density/sampleCount` 更新 `T *= 1.0 - tmp*absorption`，再累积 `opacity * tmp * T` 的白色云贡献。`USE_LIGHT` 默认关闭，开启后才沿太阳方向做 6 次 light samples 估计 `Tl`。
+
+质量边界：无外部资源，源码未见明确许可证；默认画面没有真实云内阴影。它适合放在体积渲染第一课，用来区分“固定步长密度积分”和“sphere tracing 找表面”，不应当作为完整天气系统、云资产管线或多重散射模型。

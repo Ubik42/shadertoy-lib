@@ -7,7 +7,7 @@ author: FabriceNeyret2
 source_url: https://www.shadertoy.com/view/ldfczS
 local_folder: assets/love-top-1000/000349-ldfczS-isovalues_3
 render_sample: artifacts/render-samples/ldfczS-isovalues_3.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_noise_isolines_fwidth_feedback_quality
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ Buffer A 先用 `noise3(vec3)` 得到伪 Perlin 噪声，输入是 `vec3(U*8./R.
 抗锯齿来自 `fwidth(v)`。代码用 `.5*abs(v)/fwidth(v)` 估计当前像素离零交叉有多远，再 `smoothstep(1.,0., ...)` 得到线条 mask。没有这一步，等值线会在高频区域闪烁和断裂。颜色则用 `.5+.5*sin(12.*n+vec4(...))` 按原始噪声值调成彩色带。
 
 反馈部分很克制：输出在当前线条和上一帧之间 mix，上一帧采样坐标略微偏移 `(U+vec2(1,sin(t)))/R` 并乘指数衰减。这样纯函数等值线获得了流动残影，但主体仍然由当前 scalar field 决定。手册中可把它作为 contour 基础，再向地形高度线、流体压力线、SDF 截面线扩展。
+
+## 质量审计记录
+
+这篇应归到“噪声等值线 / fwidth 抗锯齿 / 轻反馈残影”。本地样张是高饱和彩色 contour 岛状图，黑色背景和发光色带强调标量场层线；它不是地形渲染，也没有真实高度数据。
+
+源码两 pass：Image 只显示 Buffer A；Buffer A 用 `noise3()` 生成三维伪 Perlin 噪声，把时间作为 z 轴切片得到 `n`，再用 `v = sin(6.28*10.*n)` 在值域上重复 10 层等值线。`fwidth(v)` 把零交叉附近的线条做屏幕空间抗锯齿；输出时把当前彩色等值线和上一帧略偏移、指数衰减的 texture 混合，形成拖尾。
+
+教学价值是最小化展示“连续 scalar field -> 周期切层 -> 导数抗锯齿 -> 历史残影”。源码未见明确标准许可证；适合作为 contour 技巧样本，不应和完整地形、流体或 GIS 分类混在一起。

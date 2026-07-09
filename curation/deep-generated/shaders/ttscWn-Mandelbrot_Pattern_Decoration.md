@@ -7,7 +7,7 @@ author: Shane
 source_url: https://www.shadertoy.com/view/ttscWn
 local_folder: assets/love-top-1000/000334-ttscWn-Mandelbrot_Pattern_Decoration
 render_sample: artifacts/render-samples/ttscWn-Mandelbrot_Pattern_Decoration.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_mandelbrot_derivative_pattern_uv_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,13 @@ deep_status: reviewed_visual_and_code
 装饰部分把逃逸后的 `z` 经过缩放、旋转和 `mod`，再用 `length(tuv)` 画圆点，用 `abs(max(tuv.x,tuv.y)-...)` 画格线。后面还做了一套偏移后的 fake reflection pattern，用来模拟饰面高光。分形本身决定大轮廓，pattern UV 决定局部纹样，这是它和普通 fractal coloring 的核心差异。
 
 手册中可把它作为“迭代系统不只输出颜色，也可以输出坐标场”的例子。复用时可以把 Mandelbrot 换成 Julia、Kleinian 或其他逃逸系统，只要保留最终轨道点/导数，就能在分形层上贴装饰语法。
+
+## 质量审计记录
+
+这篇应归入“逃逸分形坐标场 / 装饰纹样生成”，不是普通 Mandelbrot 浏览器。它的核心做法是用 Mandelbrot 逃逸时的 `z` 坐标继续生成圆点、格线、假反射和层次装饰，让分形轨道同时承担宏观轮廓和局部 UV 的角色。
+
+源码中标准迭代 `z = z*z + c` 与导数 `dz = 2*z*dz + 1` 同步推进。逃逸后，`ik` 记录 bailout 层，`length(dz)` 参与距离估计和边缘羽化。随后代码对 `z` 做缩放、旋转、取模重复，用圆形距离和格线距离生成蕾丝状 pattern，并根据层奇偶改变方向、颜色和明暗。
+
+教学上应强调“分形系统不只输出一个迭代次数颜色”。最终轨道点、导数、逃逸层和距离估计都可以成为图案语言的输入。这个观点可迁移到 Julia 集、Mandelbox、Kleinian 等迭代系统。
+
+源码未发现标准许可声明。进入知识库时适合讲结构和公式关系，直接复用原代码需要谨慎。

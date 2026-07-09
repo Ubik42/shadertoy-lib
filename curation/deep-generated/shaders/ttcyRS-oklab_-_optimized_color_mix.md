@@ -109,3 +109,10 @@ col = pow(col, vec3(1.0/2.2));
 ### 学习建议
 
 学习时把 `kCols` 换成自己常用的品牌色或材质色，比较 RGB 与 OKLab 的中间色。迁移到前端或工具链时保留“线性化 -> 感知空间插值 -> 回到显示空间”的顺序，并补上 clamp/gamut mapping，避免超出可显示范围。
+
+## 质量审计记录
+
+- 分类确认：应放在基础坐标/颜色/调色工具章节。它不是场景 shader，而是优化 OKLab 线性插值的颜色混合函数演示。
+- 技术可信度：已有分析准确覆盖线性化、RGB->LMS、cube root、跳过线性 Lab 矩阵、RGB 对照列和 MIT 许可。需要保留 gamut/clamp 工程提醒。
+- 学习价值：适合作为所有渐变、palette、天空、火焰、UI 背景的基础知识点。读者能理解 RGB mix 与感知空间 mix 的差异。
+- 对照关系：可与 cosine palette、Glossy Gradients、ACES/tone mapping 和材质调色案例对照；本例负责颜色空间混合。

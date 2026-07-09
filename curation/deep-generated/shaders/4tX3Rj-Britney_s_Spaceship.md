@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/4tX3Rj-Britney_s_Spaceship.md`
 - Local folder: `assets/love-top-1000/000139-4tX3Rj-Britney_s_Spaceship`
 - Thumbnail: `assets/love-top-1000/000139-4tX3Rj-Britney_s_Spaceship/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 Amazing Surface 风格分形飞船 raymarch 与 video texture 材质结合的案例，源码和视频素材授权都需单独确认。它应放在 geometry.space-repetition-folding / fractal spaceship material 节点，并与动态媒体材质章节交叉引用。
+
+教学拆解应从 `de` 的返回结构入手：z 方向周期折叠和 `formula` 迭代构成无限分形船体，`screen` 额外放入薄屏幕 SDF，`hid` 标记当前命中类别；raymarch 命中后，屏幕材质分支采样 video，高亮并增强 specular，船体材质分支使用 orbit trap `colorize` 和低强度视频条纹。`path/move` 提供自动飞行路线，鼠标只是在默认路径上叠加视角控制。
+
+质量边界：视频是动态材质资源，不是模型资源；缺视频时屏幕和发光条纹会明显失真。手册中应把它作为“raymarch 场景如何区分材质类别并引入视频贴图”的案例，同时提醒素材语义和授权风险。

@@ -50,3 +50,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：极坐标、伪 3D、twisted ring、slice alpha、checker、resolution-aware AA。
 - 可与 torus SDF 对比，说明本条没有真实体积、法线和遮挡。
 - 手册中应把“圆环展开成 strip”作为主要图解。
+
+## 质量审计记录
+
+审计结论：这篇应归入 2D polar-space pseudo-3D / strip slice compositing / resolution-aware shape AA。它看起来像扭转环体，但没有真实 torus 几何、法线或深度交互。
+
+教学手册中建议用一张图说明：屏幕坐标先变成 `vec2(length(uv), atan(...))`，圆环被展开成沿角度方向的一条窄 strip；`NUM_FACES=4` 把 strip 切成四个随角度和时间摆动的 slice。`slice` 内部负责局部渐变、边缘 smoothstep、伪 lighting 和滚动 checker；主循环按固定顺序 alpha 混合，制造面片前后覆盖错觉。
+
+质量边界：源码未见明确许可证。它适合 UI、motion graphic 或教学 demo；若需要相机穿越、真实遮挡、阴影或与其他物体交互，应改为 SDF/mesh torus，而不是继续堆 2D slice。

@@ -52,3 +52,11 @@ Common 文件是一个 GPU hash/RNG 小型资料库，列出了 bbs、CityHash�
 - 教学书中建立“hash/RNG 选择指南”：维度、速度、低位质量、平台支持。
 - 和 Hash without Sine、Blue Noise、stochastic sampling 条目交叉引用。
 - 前端标签建议补 hash-reference、bitplane-visualization、gpu-rng-foundation。
+
+## 质量审计记录
+
+审计结论：这篇应作为全书的 GPU 随机性参考工具，而不是视觉效果案例。截图里的 8x4 彩色噪声面板是 bitplane 诊断界面，用来暴露 hash 输出中低位、相邻位和空间相关性的质量问题。
+
+教学手册里建议把它放在噪声、采样、粒子、路径追踪之前：先解释为什么 shader 中的随机数通常来自确定性 hash，再用 `BITPLANE`、`COLOR`、`GRID` 说明如何肉眼检查随机函数。Common 文件里的 PCG、TEA、Wang、xxHash、Murmur、Hash without Sine 等实现应作为候选表，不应让学习者一次性全部搬进项目。
+
+质量边界：当前 Image 默认返回 `pcg3d(u.xyz)`，所以截图只代表某个被选中的 hash，而不是全部函数的优劣结论。前端知识库应把它标成 reference/foundation，并在教学书里产出一张“输入维度、uint 支持、速度、低位质量、用途”的选择表。

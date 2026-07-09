@@ -104,3 +104,11 @@ Image pass 只是可视化当前密度和 trail：按核函数估算像素附近
 - Generated card: `curation/generated/shaders/WtBcDG-My_virtual_slime_molds.md`
 - Local folder: `assets/love-top-1000/000133-WtBcDG-My_virtual_slime_molds`
 - Thumbnail: `assets/love-top-1000/000133-WtBcDG-My_virtual_slime_molds/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 packed particle feedback、守恒再分配和 sensor steering 组成的黏菌自组织案例，源码没有明确统一许可证。它应放在 systems.simulation-fluid-particles / packed slime mold simulation 节点，而不是普通 Voronoi 或贴图纹理。
+
+教学拆解应分两阶段：Common 用 `floatBitsToUint/uintBitsToFloat` 把局部位置、速度、质量和 trail 打包进 RGBA；Buffer A 的 `Reintegration` 遍历 5x5 邻域，将邻居粒子按速度推进后通过 `distribution` 分配回当前 cell，保持连续移动和质量守恒；Buffer B 的 `Simulation` 再计算 SPH-like pressure、左右 sensor trail steering、鼠标力和 SDF 边界反弹。Image pass 只是把密度和 trail 映射成青绿色纹理。
+
+质量边界：它是视觉/动力学模型，不是真实生物黏菌；对 buffer 精度、pass 顺序和 bit packing 支持敏感。手册中应配状态打包图和 A/B 两阶段更新图。

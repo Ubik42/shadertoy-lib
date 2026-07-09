@@ -52,3 +52,10 @@ Sea Creature 是“递归有机 SDF + 半透明体积累积”的高质量参考
 - 教学书中和 Robin、Undulating Urchin、Tissue 对比：SDF 生物、极坐标有机体、纹理体积组织。
 - 可补“正距离外部步进 / 负距离内部透明累积”的流程图。
 - 前端标签建议补 translucent-organic-sdf、kifs-creature、restricted-iq-reference。
+## 质量审计记录
+
+审计结论：这篇应归入 translucent organic SDF / KIFS creature / restricted IQ reference。它不是普通不透明 raymarch，也不是粒子水母；主体由递归旋转、smooth mirror、smooth min 和内部透明累积形成。
+
+教学手册中建议重点讲 `vec4 map` 的设计：距离和颜色一起返回，`smin(vec4)` 同时融合形体与材质；20 层迭代用 `sabs` 平滑镜像和平移生成球节，最后一层拉成长鞭毛；主循环先用 `sphIntersect` 限定范围，外部按正距离前进，进入内部后按 `-dis+0.002` 小步穿透，并用 `min(20*dt,1)` 做前向 alpha 累积。`mapCITA/raycastCITA` 的 8-cell 小颗粒系统则提供水中尺度感。
+
+质量边界：源码头部明确禁止托管、分发、改作、项目使用、NFT 和 AI 训练，只允许教育链接或带署名的未修改截图。本知识库只能保留算法分析和链接引用，不能把它做成可复用模板。

@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_3
 - 标签建议：CC BY-NC-SA、地形高度场、草叶体积、Voronoi 草尖、Circle of Confusion、电影后期。
 - 教学中应把 Terrain trace 与 GrassBlades trace 明确分层。
 - 可与海面高度场、森林 impostor、粒子草和 shell grass 技术对比。
+
+## 质量审计记录
+
+审计结论：这篇应归入 heightfield terrain plus local grass volume / distance-aware grass filtering / CC BY-NC-SA cinematic landscape。它不是大规模真实植被系统，而是把丘陵高度场和局部草叶 marching 分开预算的自然场景案例。
+
+教学手册中建议按两级细节讲：`Terrain` 用三层 2D noise 生成大尺度起伏，`Scene` 按 `p.y - Terrain(p.xz)` 前进，并在命中后用 `BinarySubdivision` 细化地面交点；命中后 `TerrainColour` 再调用 `GrassBlades`，沿视线在 `DE` 定义的草密度场中最多走 15 步。`DE` 混合地形基准高度、噪声高度、Voronoi 草尖和风动 sine 偏移，`CircleOfConfusion` 随距离扩大采样半径，让远处草由细碎线条退化成稳定模糊块。最后用雾、太阳 glare、电影裁切和后期调色完成镜头感。
+
+质量边界：源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。草叶依赖大量经验参数和固定低机位视角；学习书中应把它作为“地形先命中、草只局部细化”的预算策略，而不是通用草地渲染方案。

@@ -54,3 +54,11 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 - 标签建议：SDF character、robot model、material id、floor reflection、procedural track、CC BY-NC-SA。
 - 手册中建议拆出 `map -> material id -> mat/shading -> reflection march` 的角色场景管线。
 - 可提示代码经过 shrink，学习时优先看结构和函数职责，不要模仿变量命名。
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 3.0 授权的 Wall-E/M-O 致敬 SDF 小场景，源码经 GLSL Shader Shrinker 处理。它适合讲角色式 SDF 场景拼装和材质 id 管线，不适合当作可复用 IP 资产。
+
+教学拆解应按 `map -> Hit(id, uv) -> mat -> lights -> reflection` 讲：`map` 用基础 primitive 拼出走廊、灯条和机器人；`trk(z)` 同步角色位置、清洁轨迹、头部与手臂运动；`mat` 用 id 与局部 uv 画白色机身、黑色刷头、红灯、面部和地板痕迹；地面命中后再做一次反射 march。
+
+质量边界：这是 Pixar/Wall-E 角色致敬，复用时需要保留授权与 IP 语境；变量命名被 shrink 压缩。手册中应强调结构学习价值，而不是鼓励直接二次商业使用角色外观。

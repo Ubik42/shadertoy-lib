@@ -72,3 +72,11 @@ Image pass 的 bloom 用 golden-angle 旋转采样 32 个点，把 CRT 之后的
 - Generated card: `curation/generated/shaders/DtscRf-GM_Shaders_CRT.md`
 - Local folder: `assets/love-top-1000/000128-DtscRf-GM_Shaders_CRT`
 - Thumbnail: `assets/love-top-1000/000128-DtscRf-GM_Shaders_CRT/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是多 pass CRT 后处理教程，应放在 material.postprocess-color / crt display pipeline 节点。它的可复用价值在 Buffer B 的屏幕模拟和 Image 的 bloom，而不是 Buffer A 的演示图案。
+
+教学拆解应按 pass 拆：Buffer A 只生成高亮彩色源图；Buffer B 先做桶形屏幕曲率和边缘暗角，再用 `subcoord = coord*vec2(3,1)` 与 `mod(floor(subcoord.x),3)` 生成 RGB 子像素 mask，并通过左右偏移采样制造 chromatic aberration，最后叠横向 pulse；Image pass 用 golden-angle 32 点采样做 bloom，让 CRT 之后的亮部继续扩散。这个结构适合展示“源画面 -> 显示器模拟 -> 发光扩散”的后处理管线。
+
+质量边界：当前源码未见明确开源许可证，Image 还声明了未使用的 Buffer A 输入。手册中应把它和 VCR distortion 区分：CRT 偏显示器采样结构，VCR 偏模拟信号故障。

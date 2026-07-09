@@ -52,3 +52,11 @@ Image pass 做少量多采样拷贝，Sound pass 使用相似的噪声节奏和�
 - 前端分类中应标为“透明折射/液态玻璃近似”，不要标成真实流体模拟。
 - 教学书可把它和 `a study of glass`、`Realistic Eye` 的折射层进行对照。
 - 后续本地预览应同时验证 Sound pass，记录音频是否真正与视觉节奏一致。
+
+## 质量审计记录
+
+审计结论：这篇应归入 transparent raymarch / liquid glass approximation / audio-visual sketch。截图中的棱镜和液滴不是流体模拟，而是角向重复体、胶囊/球 smooth min、包围球内反复折射射线共同形成的液态玻璃近似。
+
+教学手册中建议按“形体、穿透、后期、声音”拆：`moda` 给中心体做角向重复，18 组随机 capsule/sphere 经 `smin` 融合成漂浮液滴，`side=sign(map(p))` 记录内外侧，命中后翻转 `side` 并用 `refract(r,n,1.+0.1*side)` 继续穿过透明距离场。Image pass 做多采样模糊和暗角，Sound pass 用相近噪声节奏合成实验声音，使视觉和音频共享同一类随机语法。
+
+质量边界：源码未见明确许可证；折射是艺术近似，不处理真实色散、多介质能量守恒或流体动力学。本地能力标记应同时记录 sound pass，后续需要在前端预览里验证音频输出是否实际可听。

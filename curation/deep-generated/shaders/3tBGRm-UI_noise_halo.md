@@ -7,7 +7,7 @@ author: magician0809
 source_url: https://www.shadertoy.com/view/3tBGRm
 local_folder: assets/love-top-1000/000291-3tBGRm-UI_noise_halo
 render_sample: artifacts/render-samples/3tBGRm-UI_noise_halo.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_ui_noise_glow_ring_alpha_quality
 ```
 
 ## 视觉判断
@@ -52,3 +52,13 @@ UI noise halo 是“产品 UI 发光环”的实用样本。相比 Total Noob �
 - 教学书中应和 Total Noob、Discoteq 2、Oblivion radar 组成“2D UI 光效基础组”。
 - 可补一段“从 RGB 提取 alpha 的利弊”：方便叠加，但亮度和透明度耦合。
 - 前端标签建议增加 ui-glow-ring、noise-radius、alpha-extraction。
+
+## 质量审计记录
+
+这篇应归入“2D UI 发光环 / 噪声半径 / alpha 抽取”。它与 Total Noob 同样使用极坐标，但目标更偏产品界面组件：蓝紫配色、柔和 halo、低幅噪声边缘和绕环移动高光。
+
+`draw()` 先计算角度和半径，再用 `snoise3(vec3(uv*noiseScale,time*.5))` 生成随时间变化的半径扰动。`d0` 表示像素到噪声圆环的距离，`light1()` 负责整体环光；移动高光用 `vec2(cos(a),sin(a))*r0` 固定在当前噪声半径上，再用 `light2()` 产生更集中的亮点。
+
+颜色在 `color1/color2/color3` 之间按角度、环光和高光混合，最后 `extractAlpha()` 从 RGB 最大通道抽出 alpha 并归一化颜色。这种方式便于把 glow 当 UI 元素叠加，但透明度和亮度会耦合，产品组件化时要谨慎。
+
+源码未发现标准许可声明，噪声函数来自另一个 Shadertoy 条目。教材适合把它作为 Total Noob 的下一步：从极坐标色环发展到可参数化的能量环/loading ring。

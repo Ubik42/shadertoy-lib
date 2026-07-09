@@ -98,3 +98,11 @@ Desert Passage II 是一个把“昂贵程序表面函数”提前塞进 cubemap
 - Generated card: `curation/generated/shaders/WdGcDt-Desert_Passage_II.md`
 - Local folder: `assets/love-top-1000/000143-WdGcDt-Desert_Passage_II`
 - Thumbnail: `assets/love-top-1000/000143-WdGcDt-Desert_Passage_II/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 cubemap pass 作为函数数据库/LUT/体素缓存的沙漠通道 raymarch 工程案例，源码没有明确统一许可证。它应放在 multipass-feedback 与大型场景优化章节，而不只是 desert tunnel 视觉参考。
+
+教学拆解应以 pass 数据流为入口：Common 定义 face/uv 映射和通道打包，Cube A 的 face 0 存 3D 表面函数、face 1 存 2D 沙地/切片函数；Image pass 的 `surfFunc3D/surfFunc2D` 不再现场算完整 Voronoi/noise，而是从 cubemap 查表并手动插值。随后 `path(z)` 同步相机和通道中心，`map/trace` 组合岩壁、沙层、天空和雾。
+
+质量边界：依赖 cubemap pass 正确执行和较高分辨率缓存，打包/解包与渲染耦合较重。手册中应配“Cube A 生成函数缓存 -> Image 查表 raymarch”的流程图。

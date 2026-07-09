@@ -52,3 +52,11 @@ deep_status: reviewed_visual_and_code
 - 标签建议：trig warp、短代码、黑白 marbling、坐标反馈、高对比发光线。
 - 可与 `Warping - procedural 4` 对比：本条极短但不可控，IQ warping 更系统。
 - 后续练习可让读者给亮线加 `smoothstep` 限幅，观察抗锯齿和曝光变化。
+
+## 质量审计记录
+
+审计结论：这篇应归入 minimal trig-feedback marbling / codegolf texture sketch / high-contrast line field。它的价值是展示极少代码如何制造有机流线，而不是提供可控材质管线。
+
+教学手册中建议逐行拆：循环中 `uv.x` 由当前 `uv.y` 的 cos 推动，随后 `uv.y` 又由更新后的 `uv.x` 推动，幅度 `0.6/i` 递减，形成廉价 domain feedback。最终 `vec3(0.1)/abs(sin(iTime-uv.y-uv.x))` 用接近零的正弦分母产生高亮细线。和 FBM warping 相比，这种写法极短、直觉强，但没有频率分层、边界抗锯齿或局部可控性。
+
+质量边界：源码未见明确许可证，也无外部资源。学习书中适合把它作为“草图级 trig warp”练习，并建议读者加曝光 clamp、`smoothstep` 和调色分离后再用于稳定素材。

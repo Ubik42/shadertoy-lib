@@ -52,3 +52,10 @@ Liberation of the True Self 是 Kali 式“折叠分形核 + 显式 SDF 架构 +
 - 教学书中和 The Inversion Machine、Kali fractal 类条目对照，讲空间折叠和反射 march 的差异。
 - 可补“负距离触发反射”作为非物理但有效的视觉技巧。
 - 前端标签建议补 reflective-fractal-sdf、folded-core-assembly、negative-distance-reflection、neon-abstract-object。
+## 质量审计记录
+
+审计结论：这篇应归入 reflective folded-fractal SDF assembly。它的独特之处不是单纯分形，也不是普通机械 SDF，而是把折叠核心、显式球/管/杆结构和负距离反射 march 结合成霓虹装置。
+
+教学手册中建议拆三层：`de` 前半段用 4 次 `abs(p)*1.3-.5-f*.1-a` 和 45 度旋转生成红色分形核；后半段在对称空间里添加球、三轴管和连杆，并用 `objcol` 标记当前最小距离的材质颜色；`march` 每步加 hash 抖动，遇到 `d2<0` 时计算法线并 `reflect(dir,n)`，再继续沿路径累积 `.01*objcol`。这种“内部反射式累积”解释了画面的高噪点和霓虹边缘。
+
+质量边界：源码未见明确许可证。本地样张噪声强，适合概念分析；若做缩略图或展示页，可后续补更稳定帧。

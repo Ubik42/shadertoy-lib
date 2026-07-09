@@ -68,3 +68,11 @@ Image pass 的关键是“几何轮廓和材质高度分离”。`iSphere()` 命
 - Generated card: `curation/generated/shaders/XsGBDt-Protoplanet.md`
 - Local folder: `assets/love-top-1000/000138-XsGBDt-Protoplanet`
 - Thumbnail: `assets/love-top-1000/000138-XsGBDt-Protoplanet/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是多 pass 程序行星高度贴图与球体渲染分离的案例，源码没有明确统一许可证。它应放在 natural.space-planet-nebula / rocky planet height-map 节点，而不是气态行星、真实位移或贴图素材类。
+
+教学拆解应按“生成材质，再渲染物体”讲：Buffer A 把经纬度 texel 转回球面坐标，在 5x5x5 cell 邻域中用 hash 和环状距离生成多尺度 crater height，再叠加 FBM 并缓存；Image pass 对完全球体做 `iSphere` 求交，采样 Buffer A 高度，通过高度差扰动法线，最后按高度和热度调色。早期 `heat` 随时间衰减，提供熔融到冷却的视觉变化。
+
+质量边界：crater 只影响法线和着色，不改变行星 silhouette；经纬度映射在极区有拉伸。手册中应配 Buffer A 高度图预览，并和 gas giant 云带类行星区分。

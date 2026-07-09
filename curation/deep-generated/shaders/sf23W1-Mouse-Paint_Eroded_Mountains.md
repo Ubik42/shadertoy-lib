@@ -44,3 +44,10 @@ Image pass 渲染时先用较便宜的 `mapHeight` 做地形求交，命中后�
 Buffer B 把原始高度转换为更像自然山体的侵蚀结果。`ErosionFilter` 并不是昂贵的真实水流仿真，而是把噪声、沟壑方向、坡度、fade target 等视觉规则叠加到高度和 slope 上，同时输出侵蚀强度、ridge map、树木权重和调试信息。多个标量还被 pack 到一个通道里，供 Image pass 解包使用。这个设计很适合教学：视觉上有侵蚀沟和山脊，工程上成本仍可控。
 
 Image pass 的求交策略也很重要。raymarch 阶段先调用便宜的 `mapHeight` 只取高度，命中后才调用完整 `map`，补算法线、材质、雪线、岩面、植被、侵蚀和树木信息。这样把“找表面”和“给表面上材质”分开，避免每一步 marching 都做完整材质逻辑。它的独特亮点是把可编辑高度场、侵蚀滤镜、数据打包和地形渲染串成了一个小工具链，适合放在手册的“程序化地形与交互编辑”章节。
+## 质量审计记录
+
+审计结论：这篇应归入 interactive terrain editing pipeline / erosion filter tool。它不是普通山景 shader；截图只是默认状态，核心是鼠标绘制高度、侵蚀滤镜、多层数据打包和地形渲染组成的工具链。
+
+教学手册中建议按数据流讲：Buffer A 保存 raw painted heightmap，`GetBrushDelta` 根据鼠标射线与地图位置抬高/压低高度，Shift 反向、Backspace 复位；Buffer B 用 stacked faded gullies 的 `ErosionFilter` 把原始高度转成侵蚀高度、ridge、trees、debug 等数据，并通过 `pack4` 塞进输出通道；Image pass 用便宜 `mapHeight` 做 raymarch 求交，命中后才调用完整 `map` 解包材质、法线、雪线/岩面/植被/排水信息。这个案例很适合讲“交互编辑数据如何进入渲染”而不是只讲自然景观。
+
+质量边界：源码包含 MPL 2.0 许可提示、Fewes 地形渲染派生说明和多个外部技术来源，复用要保留对应声明。前端应标为需要鼠标/键盘交互的工具型 shader，批量截图只能证明默认画面。

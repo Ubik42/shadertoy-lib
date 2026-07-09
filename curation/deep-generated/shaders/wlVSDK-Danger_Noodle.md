@@ -54,3 +54,10 @@ deep_status: reviewed_visual_and_code
 - 可补“鳞片 UV -> 距离扰动 -> 材质 id”的图解。
 - 前端源码重点跳转 `ScaleTex()`、`sdBody()`、`sdHead()`、`Material()`。
 - 交互预览应提示鼠标视角和舌头动画，单帧截图不能覆盖完整行为。
+## 质量审计记录
+
+审计结论：这篇应归入 SDF creature close-up / procedural scales / reflective biological material。它不是贴图模型展示；蛇头、身体、眼睛、舌头和鳞片高度都由距离场、局部 UV 与材质判断组成，是生物 SDF 建模的高质量案例。
+
+教学手册中建议按四层拆解：`sdBody` 先用随 z 变化的正弦弯曲建立身体管状体，并把 `ScaleTex` 鳞片高度加回距离；`sdHead` 用拉伸球体、软裁剪、鼻孔、嘴线、眼球和头部随机鳞片塑造头部；`GetMat` 重新评估舌头、头、身体距离，给材质 id 与局部坐标；`Material` 用曲率、半角高光和 cubemap 反射构造湿润鳞片。舌头 `sdTongue` 的 early-out、分叉和平滑绝对值也适合做动态附属结构示例。
+
+质量边界：源码为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。样张通道里出现 musicstream，但核心代码只读取环境 cubemap 用于反射，音乐更像观看伴随资源，不是驱动鳞片/形体的分析入口。

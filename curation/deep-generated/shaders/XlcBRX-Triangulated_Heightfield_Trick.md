@@ -69,3 +69,11 @@ Triangulated Heightfield Trick 是“高度场精确三角遍历”的基础算�
 - Generated card: `curation/generated/shaders/XlcBRX-Triangulated_Heightfield_Trick.md`
 - Local folder: `assets/love-top-1000/000139-XlcBRX-Triangulated_Heightfield_Trick`
 - Thumbnail: `assets/love-top-1000/000139-XlcBRX-Triangulated_Heightfield_Trick/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是规则高度场三角网格 traversal 的核心算法案例，源码没有明确统一许可证。它应放在 geometry.heightfield-tracing / triangulated heightfield 节点，并与普通高度场 march、DDA 和低多边形地形章节交叉引用。
+
+教学拆解应以 `tr2` 为中心：射线先进入高度场上界，再沿 xz uniform grid 做 DDA；每个格子被拆成两个三角形，维护当前三角的三个顶点，高度样本在跨三角时只更新新进入的那个顶点；命中测试是 ray-plane 交点是否落在当前 `t0..t1` 区间，而不是距离阈值。主射线和阴影射线共用同一个 traversal，显示了算法的完整性。
+
+质量边界：只适用于规则网格高度场，不能表达悬垂、洞穴或多层结构；最多步数和低角度视线仍有成本。手册中应配 SINGLE_SAMPLE 状态复用示意，和连续高度函数二分追踪做对照。

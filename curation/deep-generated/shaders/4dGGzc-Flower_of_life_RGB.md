@@ -98,3 +98,11 @@ rgb[i] += pow(calc(tx, time2), 2.0);
 `hexToCell()` 把无限 hex 空间按周期折回局部 cell，`hexToFloat()` 在 `absMax(hex)` 的硬六边形度量和 `1.0 - length(hex)/sqrt(3.0)` 的圆形衰减之间插值。`calc()` 循环三层 cell 周期，把不同尺度的 hex 距离送进正弦波。这个结构可以解释为“hex 度量 -> 周期折叠 -> 波形相位 -> 图案强度”。
 
 RGB 分离是画面鲜艳的关键。`mainImage` 对三个颜色通道分别调用 `calc(tx, time + i*displace)`，`displace=0.01` 很小，但足以让边缘出现青、粉、黄的错位光谱感。教学练习可以先把三通道时间统一，观察图案变成灰白；再逐步增大 `displace`，理解色差不是后处理滤镜，而是图案函数在不同时间采样的结果。
+
+## 质量审计记录
+
+审计结论：这是 cube hex 坐标、周期 cell 和 RGB 时间错位生成六向对称图案的案例，源码只见版权标记未见明确开放许可证。它应放在 foundation.shaping-2d / hex coordinate pattern 节点，而不是严格 Flower of Life 几何教程。
+
+教学拆解应按坐标流水线讲：`coordToHex` 把旋转后的 2D 坐标变成 `(q,r,-q-r)`，`hexToCell` 把 hex 空间周期折回局部 cell，`hexToFloat` 在硬六边形度量和圆形衰减之间插值，`calc` 多层叠加 cell 周期并把 hex 距离送入正弦波。RGB 三通道用微小时移分别计算同一图案函数，形成彩色边缘和光谱干涉感。
+
+质量边界：强饱和 RGB 错位不适合所有 UI/材质场景，授权也需单独确认。手册中应把它作为 hex 坐标和通道错时采样的练习，先展示灰度同步版，再展示 RGB 分离版。

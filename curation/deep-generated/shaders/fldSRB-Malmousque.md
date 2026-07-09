@@ -52,3 +52,11 @@ Buffer B 还做随机 aperture 的景深采样和 temporal accumulation。它把
 - 把 Buffer A/B/Image 的数据流画成图，标出每个 channel 存什么。
 - 从水面流程拆出反射、折射、Beer、Fresnel、泡沫五个最小实验。
 - 复查材质纹理依赖和 TAA 读写关系，给前端查看器增加“按 pass 学习”的说明入口。
+
+## 质量审计记录
+
+审计结论：这是一个完整 Shadertoy 海岸场景工程，源码没有明确统一许可证。它的学习价值不在单个海水公式，而在天空缓存、主渲染、时域累积和后处理之间的预算分配。
+
+教学拆解应按 pass 数据流讲：Common 是工具箱，Buffer A 预计算低频天空，Buffer B 渲染岩石/水面/泡沫/DOF 并做 temporal accumulation，Image 做色差、暗角和调色。水面应拆成反射、折射、Beer 吸收、Fresnel 和泡沫五个独立最小实验。
+
+质量边界：距离场和水面都不是严格 SDF，Buffer B 依赖历史帧收敛，通道约定复杂。手册中应把它作为完整工程案例，而不是基础海面入门。

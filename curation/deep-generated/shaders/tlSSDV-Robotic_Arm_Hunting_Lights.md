@@ -106,3 +106,11 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 - Generated card: `curation/generated/shaders/tlSSDV-Robotic_Arm_Hunting_Lights.md`
 - Local folder: `assets/love-top-1000/000127-tlSSDV-Robotic_Arm_Hunting_Lights`
 - Thumbnail: `assets/love-top-1000/000127-tlSSDV-Robotic_Arm_Hunting_Lights/thumbnail.jpg`
+
+## 质量审计记录
+
+审计结论：这是 CC BY-NC-SA 4.0 的解析 primitive ray tracer 与机械臂 IK 案例，应放在 geometry.ray-setup-intersections / analytic ray tracing and IK 节点。它明确展示 Shadertoy 3D 不必都走 SDF raymarch，平面、球、圆柱、圆锥、盒子的解析求交也能组成动态场景。
+
+教学拆解应按“求交库、加速、运动学、渲染”四层讲：前半部分 `iPlane/iSphere/iCylinder/iCone/iBox` 返回命中距离和法线；`traceSphereGrid()` 对地面球阵列做网格候选穿越，避免全量求交；`initDynamics()` 根据目标球位置用三角关系求机械臂关节和水平旋转；`worldhit()` 把 primitive 组合成底座、机械臂、球阵列和发光目标；`render()` 做固定 3 次镜面反射、emissive 和直接光硬阴影。
+
+质量边界：解析建模比 SDF 布尔更啰嗦，也缺少软阴影/GI/AO；作者也提到精度问题。手册中应把它作为非 SDF 几何路线、IK 动画和重复 primitive 加速的交叉案例。

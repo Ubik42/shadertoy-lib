@@ -7,7 +7,7 @@ author: nimitz
 source_url: https://www.shadertoy.com/view/XtGGRt
 local_folder: assets/love-top-1000/000723-XtGGRt-Auroras
 render_sample: artifacts/render-samples/XtGGRt-Auroras.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_thin_aurora_volume_quality
 ```
 
 ## 视觉判断
@@ -48,3 +48,11 @@ deep_status: reviewed_visual_and_code
 场景完整性来自背景和反射，而不是极光函数本身。`bg(rd)` 画夜空和地平线渐变，`stars(rd)` 增加星点；主函数中上半屏直接加 `aurora`，下半屏改用反射 ray，再叠加水面扰动和暗化，让极光在湖面上有拉伸倒影。这个结构很适合教学：天空特效往往需要一个“廉价物理主体 + 环境承接物”，否则单独的光幕会显得漂浮。
 
 复用时要保留它的薄帘幕假设：采样范围可以大，但密度应该窄，颜色要以绿色/青色等发光色为主，并且 alpha 不能太实。它不适合近距离穿越，因为没有真正体积厚度、遮挡和局部光照；它适合远景天空、湖面反射和风格化夜景。
+
+## 质量审计记录
+
+这篇主分类应是“自然现象/极光与薄体积光幕”，不要归到普通云或火焰。预览里的绿色帘幕、星空和水面反射说明它是远景天空特效，核心目标是大范围半透明发光带，而不是局部烟雾团。
+
+源码确认关键在 `triNoise2d` 与 `aurora`：三角波噪声比 smooth noise 更容易形成竖向条带和断裂光丝，`aurora(ro, rd)` 用约 50 次非等距采样把这些条带沿视线累积。`bg`、`stars` 和下半屏反射负责把光幕放回夜景环境，让极光不是孤立贴片。
+
+授权是 CC BY-NC-SA。手册中它应和 `Flame`、`Plasma Globe` 放在同一自然能量大类但不同小节：`Flame` 是包围体火焰，`Plasma Globe` 是曲线电弧体积，`Auroras` 是大范围薄层天空光幕。复用时应保留远景假设，不要把它当近距离可穿行体积云。

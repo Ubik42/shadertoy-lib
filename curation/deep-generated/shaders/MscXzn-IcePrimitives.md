@@ -54,3 +54,11 @@ Buffer A 是四个 slider 的状态管理。左上/右上 UI 不只是装饰，�
 - 教学书中与 Ray Marching Experiment n°35、Frozen Barrens 的冰材质对照，建立“表面折射、内部出口追踪、场景级冰雪”的层级。
 - 可补透明 SDF 的数据流图：outer hit -> refract -> internal trace -> exit normal -> environment trace。
 - 前端标签建议补 transparent-sdf-material、internal-sphere-tracing、ice-primitives、slider-buffer-ui、noncommercial-license。
+
+## 质量审计记录
+
+审计结论：这篇应归入 transparent SDF material lab / internal sphere tracing / slider-buffer UI。它不是单纯 primitive 集合，而是透明冰材质的结构化实验台。
+
+教学手册中建议用管线图讲：Buffer A 把四个 slider 的值保存在反馈像素中；Image 读取 `iChannel2` 并映射为 `ROUGHNESS`、`ISOVALUE`、`ICE_COLOR`、`REFRACTION_IDX`；外部 `sphereTracing(..., false)` 命中冰表面后，`renderIce` 加 triplanar normal map，计算反射和折射进入方向；`TRACE_translucentDensity` 用 `sphereTracing(..., true)` 翻转距离符号从内部追到出口，再用出口法线决定二次折射/全反射，最后混合地面/天空、内部旅行距离和近似 Fresnel。它是透明 SDF 学习路线中很好的参考点。
+
+质量边界：源码为 Creative Commons Non-commercial (NC) license，作者也说明内散射和消光只是近似。前端应保留 slider 交互提示，默认样张不能代表所有材质参数。

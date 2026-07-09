@@ -84,3 +84,11 @@ saturate((abs(df + outlineThick) - outlineThick) / scale)
 虚线、描边和像素单位都是同一个 SDF 的变体。dash 不是循环画很多小段，而是把 `dpx/dashScale+iTime` 送进周期函数后与原距离场相交；outline 是对距离场做带状选择；`FillLinePix`/`DrawOutlinePix` 用 `dFdy` 把像素线宽换算到 UV 空间。端点调试点和网格背景则让测试板能暴露对齐问题。
 
 教学手册里应把它和纯视觉 shader 区分开：这是一套可进入前端 overlay、debug view、HUD、标尺、流程图线段的基础组件。实际集成时建议把 `dFdy` 升级成更稳健的 `fwidth` 选项，并保留 CC0 来源说明。
+
+## 质量审计记录
+
+审计结论：这是 CC0 的 2D SDF 线段/描边/虚线绘制工具库样本，工程复用价值很高。它应放在 foundation.shaping-2d / UI overlay primitives 核心节点，而不是普通视觉 demo。
+
+教学拆解应以 `LineDistField` 为核心：任意端点线段先投影到局部坐标，`dpx/dpy` 分别描述沿线与垂直距离，圆角、方端、胶囊线和矩形线都从同一个距离场变体得到；dash 用沿线周期函数与原距离场相交，outline 用距离场带状选择，像素单位版本再用导数把线宽换算到 UV 尺度。测试板中的网格、端点和多种线型正好用于验证对齐、抗锯齿和端点行为。
+
+质量边界：作者提示 outline 仍可能有小 bug，非均匀坐标变换下建议提供 `fwidth` 版本。手册中应把它整理成可复用“shader 绘线 API”章节，适合前端调试层、HUD、标尺和流程图。

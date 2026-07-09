@@ -52,3 +52,11 @@ Just another cube 是“短代码 SDF 完整渲染”的好样本。它看起来
 - 教学书中和 glow tracer、superquadric SDF、compact shader 三类交叉引用。
 - 可补“Lp norm 从球到盒”的形状示意。
 - 前端标签建议补 superquadric-cube、compact-raymarcher、distance-glow、cc0-template。
+
+## 质量审计记录
+
+审计结论：这篇应归入 compact raymarcher / superquadric SDF / distance glow 模板，而不是普通立方体案例。截图里的蓝色发光圆角立方体来自 L8 norm 近似超椭球、表面正弦细节和全局 `G` 的近表面距离累积。
+
+教学手册中建议把 code-golf 表达式展开讲：`pow(dot(p*=p*p*p,p),.125)-.5` 等价于 L8 norm，能在球和盒之间得到圆角 cube；`D` 不只返回距离，还更新 `G`，所以 ray 路过发光壳附近也能贡献蓝色光晕；命中后用中心差分法线、反射方向和 Fresnel/rim 形成完整小型材质。这个样本适合放在“短代码如何包含完整 raymarch 管线”的章节。
+
+质量边界：源码 CC0，适合改写成教学模板；`G` 是经验式 glow tracer，不是物理体积散射。教学书中要给出可读版变量名，否则学习者容易只看到炫技压缩而看不到结构。

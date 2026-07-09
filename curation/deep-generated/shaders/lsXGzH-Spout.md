@@ -7,7 +7,7 @@ author: P_Malin
 source_url: https://www.shadertoy.com/view/lsXGzH
 local_folder: assets/love-top-1000/000305-lsXGzH-Spout
 render_sample: artifacts/render-samples/lsXGzH-Spout.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_transparent_sdf_spout_refraction_quality
 ```
 
 ## 视觉判断
@@ -46,3 +46,13 @@ deep_status: reviewed_visual_and_code
 透明渲染是第二个重点。主 ray 用 `Raymarch(..., kTransparency)` 找到透明水面；`GetTransmission()` 先折射进入水体，在 `DOUBLE_SIDED_TRANSPARENCY` 下继续用 `kInverseTransparency` 找到背面，再从背面折射出去采样场景颜色。传播距离还用于吸收，让水柱内部有轻微染色/衰减。`GetReflection()` 走反射 ray，最终用 Schlick/Fresnel 在反射、透射和局部高光之间混合。
 
 手册中可把它和 `Buoy`、`RiverScape` 区分：`Buoy` 讲水面与物体交互，`RiverScape` 讲 path traced 水面 BSDF，`Spout` 讲透明 SDF 体的进出界面追踪。复用时最该保留的是“先用运动学路径改写局部坐标，再在局部坐标里造水体 SDF”的思路；如果要真实喷泉，则还需要粒子、断裂水滴或流体模拟。
+
+## 质量审计记录
+
+这篇应放在“透明 SDF / 折射水体”章节。它不是粒子喷泉，也不是流体求解；水柱是被抛物线运动学变形后的连续 SDF 管状体，因此可以用法线、Fresnel、反射、折射和吸收做透明材质。
+
+`GetDistanceScene()` 同时构建砖墙、地面、水槽、管口和水体。水柱先进入管口局部坐标，再用 `t=max(x/velocity,0)` 与 `s=0.5*a*t*t` 表示下落，扣掉抛物线位移后回到圆柱距离 `length(yz)-radius`。水面扰动来自噪声，落地沟槽水面与喷流通过距离场合并。
+
+透明追踪是核心。`Raymarch()` 支持透明缩放参数；`GetTransmission()` 先折射进水体，在 `DOUBLE_SIDED_TRANSPARENCY` 下继续追到背面，再从背面折射出去采样场景颜色，同时用内部传播距离做吸收。`GetReflection()` 与 Schlick/Fresnel 再把反射、透射和高光混合。
+
+源码未发现标准许可声明。教材可以复用“路径变形后的透明 SDF + 双面折射追踪”方法，直接代码复用需谨慎。
