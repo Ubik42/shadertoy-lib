@@ -454,7 +454,7 @@
 | 31 | [NV15] Space Curvature / 空间弯曲主题的科幻 shader | 星空、星云、行星与宇宙尺度 | 4 | case-study | 88 | [doc](../../deep-generated/shaders/llj3Rz-_NV15_Space_Curvature.md) |
 | 935 | in space / 极坐标线场与行星地平线合成的太空图形 shader | 星空、星云、行星与宇宙尺度 | 2 | core | 87 | [doc](../../deep-generated/shaders/sldGDf-in_space.md) |
 | 61 | Main Sequence Star / 音乐响应的程序化恒星 | 星空、星云、行星与宇宙尺度 | 3 | core | 87 | [doc](../../deep-generated/shaders/4dXGR4-Main_Sequence_Star.md) |
-| 733 | Warp Speed 2 / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/4tjSDt-Warp_Speed_2.md) |
+| 733 | Warp Speed 2 / 单 pass 短代码 warp/starfield shader | 星空、星云、行星与宇宙尺度 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/4tjSDt-Warp_Speed_2.md) |
 | 929 | BlackHole / 朴素黑洞引力弯曲 shader | 星空、星云、行星与宇宙尺度 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/XdjXDy-BlackHole.md) |
 | 853 | Starship_reentry / 屏幕空间高速光轨 shader | 星空、星云、行星与宇宙尺度 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/XX3fDH-Starship_reentry.md) |
 | 38 | Simplicity Galaxy / 音乐响应的分形星云 shader | 星空、星云、行星与宇宙尺度 | 3 | core | 84 | [doc](../../deep-generated/shaders/MslGWN-Simplicity_Galaxy.md) |

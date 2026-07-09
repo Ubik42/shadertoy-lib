@@ -20,8 +20,6 @@ draft_source: curation/generated/shaders/ltKGzc-Rhodium_Fractalscape.md
 
 原始描述线索：Fractalscape effect from Rhodium 4k Intro 4kb executable: http://www.pouet.net/prod.php?which=68239 https://www.youtube.com/watch?v=YK7fbtQw3ZU
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
 代码结构初判为 buffer + image，复杂度为 high。

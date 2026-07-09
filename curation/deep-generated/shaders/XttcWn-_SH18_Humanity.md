@@ -20,8 +20,6 @@ draft_source: curation/generated/shaders/XttcWn-_SH18_Humanity.md
 
 原始描述线索：A short story about humanity, from a global perspective. Followed by a minigame in the spirit of SimEarth (see below to enable). Restart to sync music. Read the comment at the top of the code for commentary and instructions.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
 代码结构初判为 multi-buffer feedback renderer，复杂度为 high。

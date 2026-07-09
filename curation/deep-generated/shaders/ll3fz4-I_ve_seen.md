@@ -20,8 +20,6 @@ draft_source: curation/generated/shaders/ll3fz4-I_ve_seen.md
 
 原始描述线索：...things you people wouldn't believe. Attack ships on fire off the shoulder of Orion. I watched c-beams glitter in the dark near the Tannhäuser Gate. All those moments will be lost in time, like tears in rain. Replicant outpost. This time... no hope.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
 代码结构初判为 buffer + image，复杂度为 high。

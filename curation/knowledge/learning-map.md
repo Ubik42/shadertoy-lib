@@ -122,7 +122,7 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Raymarching / SDF | 788 | [open](topics/raymarching-sdf.md) |
 | Procedural Noise / fBM | 577 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 215 | [open](topics/fractal-folding.md) |
-| Volumetric / Clouds / Atmosphere | 433 | [open](topics/volumetric-clouds.md) |
+| Volumetric / Clouds / Atmosphere | 432 | [open](topics/volumetric-clouds.md) |
 | Water / Terrain / Nature | 273 | [open](topics/water-terrain-nature.md) |
 | Lighting / Materials | 792 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 79 | [open](topics/path-tracing.md) |
@@ -132,7 +132,7 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Patterns / Geometry / Tiling | 491 | [open](topics/patterns-geometry.md) |
 | Space / Fire / Energy | 378 | [open](topics/space-energy.md) |
 | Audio / Sound | 96 | [open](topics/audio-sound.md) |
-| Interaction / Game / UI | 414 | [open](topics/interaction-game-ui.md) |
+| Interaction / Game / UI | 415 | [open](topics/interaction-game-ui.md) |
 | Texture / Media Sampling | 496 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 175 | [open](topics/optimization-code-golf.md) |
 | Visual Composition / Style | 727 | [open](topics/visual-composition.md) |

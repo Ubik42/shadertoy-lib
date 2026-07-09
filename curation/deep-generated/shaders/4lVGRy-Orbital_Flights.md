@@ -20,8 +20,6 @@ draft_source: curation/generated/shaders/4lVGRy-Orbital_Flights.md
 
 原始描述线索：Mouse to look around. The camera switches every 30 seconds, there are currently 8 different paths. It is meant to be slow pace / viewed at normal speed, but right arrow lets you fast forward.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
 代码结构初判为 single image pass，复杂度为 high。
@@ -60,8 +58,6 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000130-4lVGRy-Orbital_Flights/thumbnail.jpg
 - large shader; manual follow-up recommended
 

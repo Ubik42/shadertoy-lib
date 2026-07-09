@@ -20,8 +20,6 @@ draft_source: curation/generated/shaders/XdSGDc-Rainy_London.md
 
 原始描述线索：Thanks to P_Malin for doing the model locations. I've re-used quite a lot of that code to start this, and added some furniture. Uses rain sheets that catch the light sources, note the orange rain when near the bollard. Plus distance blurring of texture.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
 代码结构初判为 single image pass，复杂度为 high。
@@ -49,7 +47,7 @@ Pass 结构如下：
 
 ## 重写简介
 
-Rainy London 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、temporal feedback / accumulation。它还会采样 musicstream、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Rainy London 是一个单 pass 雨夜伦敦街景 shader。`MapToScene` 用手写 SDF/box 组合 pavement、bollard、fence、cab、bus、bus shelter 和 railings，`Render` 使用视角投影纹理模糊、多光源、湿地二次反射和 12 层 rain sheets 组成雨夜氛围。musicstream 更像雨声背景，核心学习价值是 SDF 城市模型、湿路反射、雨幕拾光和局部灯光组织。
 
 ## 可复用技巧
 
@@ -61,8 +59,6 @@ Rainy London 是一个太空、星云或天体视觉效果。代码结构属于 
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000124-XdSGDc-Rainy_London/thumbnail.jpg
 - preview support limited by musicstream input
 

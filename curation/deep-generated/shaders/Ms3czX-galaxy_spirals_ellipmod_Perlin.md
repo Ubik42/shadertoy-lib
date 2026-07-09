@@ -60,6 +60,13 @@ galaxy spirals: ellipmod +Perlin 用“倾斜椭圆边界 + 噪声调制”生�
 - 用乘法噪声强化局部结构，用加法噪声得到更平滑的密度变化。
 - Buffer A 只保存键盘模式：Space 切换四种纹理解释方式，M 键切换 additive / multiplicative noise。
 
+## 局限
+
+- 这是二维解析密度图案，不是三维星云体积、真实 N-body 星系模拟或流体求解。
+- 标题写 Perlin，但源码实际依赖外部 value/noise texture；复用时要确认噪声资源和采样模式。
+- Buffer A 只保存键盘 UI 模式，不代表时间反馈模拟。
+- 旋臂结构服务视觉和教学，不能用来解释真实天体动力学或物理尺度。
+
 ## 质量审计记录
 
 复查日期：2026-07-08

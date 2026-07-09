@@ -20,8 +20,6 @@ draft_source: curation/generated/shaders/XfdyRX-The_Chaos_Factory.md
 
 原始描述线索：The Chaos Factory I needed a small 2D physics engine for other shaders to I implemented this (Box2D-lite, https://github.com/erincatto/box2d-lite, MIT License) You can add/push/pull boxes with the top-left selection!
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
 代码结构初判为 multi-buffer renderer，复杂度为 high。
@@ -54,7 +52,7 @@ Pass 结构如下：
 
 ## 重写简介
 
-The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+The Chaos Factory 是一个 GPU 多 buffer 2D 刚体物理引擎案例。Common 定义 `Globals/Body/Joint/Contact` 并把地址编码到 RGBA buffer；Buffer A 处理初始化、鼠标添加盒子、速度积分和 contact/joint 预计算；Buffer B/C/D 多轮调用 `physicsIteration` 做冲量迭代；Image pass 只负责读取最终状态并绘制盒体、关节、UI 和操作模式。
 
 ## 可复用技巧
 
@@ -65,8 +63,6 @@ The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构�
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000125-XfdyRX-The_Chaos_Factory/thumbnail.jpg
 - large shader; manual follow-up recommended
 

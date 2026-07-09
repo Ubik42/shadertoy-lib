@@ -20,8 +20,6 @@ draft_source: curation/generated/shaders/WdtGWf-Seigaiha_Mandala.md
 
 原始描述线索：A design inspired by scales patterns found on traditional japanese fabric and indian mandala art. It also features motion blur. Best viewed in full screen. Try staring at it for a minute ;)
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
 代码结构初判为 single image pass，复杂度为 medium。
@@ -49,7 +47,7 @@ Pass 结构如下：
 
 ## 重写简介
 
-Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Seigaiha Mandala 是一个纯程序 Seigaiha / mandala 极坐标纹样 shader。`roundPattern` 生成单个青海波鳞片，`ring` 和 `dblRing` 把鳞片排进极角扇区并做半格错位，`autoRing` 随半径增加外圈密度，`mainImage` 用多个时间偏移样本做显式 motion blur。它适合作为装饰纹样、极坐标分区和 premultiplied alpha 混合案例。
 
 ## 可复用技巧
 
@@ -58,8 +56,6 @@ Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000123-WdtGWf-Seigaiha_Mandala/thumbnail.jpg
 - preview support limited by musicstream input
 

@@ -93,7 +93,7 @@
 | 682 | Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 5 | reference | Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的基础案例。它不依赖外部纹理，只依赖反馈顺序和鼠标输入；复刻时优先保留状态打包、三次 solver 推进和鼠标 trail 注入，调色可以后置替换。 | [doc](../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) |
 | 722 | Biological Particles / 高度压缩的多缓冲生态模拟 | 5 | reference | Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 simulation，而不是普通粒子特效。 | [doc](../../deep-generated/shaders/3tBGzh-Biological_Particles.md) |
 | 771 | Mountains & Lakes / “可看见边界的水文模拟 diorama” | 5 | reference | Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把水流模型压缩在 256x256 高度图上，通过四方向 outflow 做湖泊和河流传播，再把模拟结果作为 heightfield 渲染。对知识库来说，它比普通山水图更适合作为“格点水流模拟 + 高度场渲染”的案例。 | [doc](../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
-| 855 | The Chaos Factory / 太空、星云或天体视觉效果 | 5 | reference | The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 tex… | [doc](../../deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) |
+| 855 | The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例 | 5 | reference | The Chaos Factory 是一个 GPU 多 buffer 2D 刚体物理引擎案例。Common 定义 Globals/Body/Joint/Contact 并把地址编码到 RGBA buffer；Buffer A 处理初始化、鼠标添加盒子、速度积分和 contact/joint 预计算；Buffer B/C/D 多轮调用 physicsIter… | [doc](../../deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) |
 | 923 | Towers of Life / 把 Conway's Game of Life 历史堆叠成三维... | 5 | tutorial | Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔的 shader。Buffer B 控制 tick/reset，Buffer A 用 bit packing 保存 64x64 棋盘和多代历史，Image pass 通过 DDA 遍历体素体并提供鼠标/二维视图切换。适合作为“元胞自动机可视化”“feed… | [doc](../../deep-generated/shaders/MsXfRH-Towers_of_Life.md) |
 | 458 | SmoothLife(L) / SmoothLife 连续细胞自动机实现 | 4 | tutorial | 一个 SmoothLife 连续细胞自动机实现。它在反馈 buffer 中持续保存细胞场和卷积统计，使用内盘/外环平均密度进入平滑 sigmoid 规则，产生比离散 Life 更连续的游走细胞、丝带和收缩网络。 | [doc](../../deep-generated/shaders/XtdSDn-SmoothLife_L_.md) |
 | 215 | Multistep Fluid Simulation / 多步二维不可压流体模拟 shader | 5 | advanced | 一个多步二维不可压流体模拟 shader。它用 RK4 回溯平流速度/密度，计算散度，用预计算多步压力求解逼近 Poisson 解，再减去压力梯度生成无散度速度场，可用鼠标移动障碍观察尾流和涡街。 | [doc](../../deep-generated/shaders/MdSczK-Multistep_Fluid_Simulation.md) |
@@ -116,7 +116,7 @@
 | 682 | Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) |
 | 722 | Biological Particles / 高度压缩的多缓冲生态模拟 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../deep-generated/shaders/3tBGzh-Biological_Particles.md) |
 | 771 | Mountains & Lakes / “可看见边界的水文模拟 diorama” | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
-| 855 | The Chaos Factory / 太空、星云或天体视觉效果 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) |
+| 855 | The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) |
 | 923 | Towers of Life / 把 Conway's Game of Life 历史堆叠成三维... | 流体、粒子、反应扩散与元胞自动机 | 5 | tutorial | 96 | [doc](../../deep-generated/shaders/MsXfRH-Towers_of_Life.md) |
 | 458 | SmoothLife(L) / SmoothLife 连续细胞自动机实现 | 流体、粒子、反应扩散与元胞自动机 | 4 | tutorial | 95 | [doc](../../deep-generated/shaders/XtdSDn-SmoothLife_L_.md) |
 | 215 | Multistep Fluid Simulation / 多步二维不可压流体模拟 shader | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 95 | [doc](../../deep-generated/shaders/MdSczK-Multistep_Fluid_Simulation.md) |
@@ -144,10 +144,10 @@
 | 60 | Chimera's Breath / 带 vorticity confinement 的实时 2D... | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 92 | [doc](../../deep-generated/shaders/4tGfDW-Chimera_s_Breath.md) |
 | 463 | Lover / 用反馈 buffer 模拟纸面曲线被心形场约束的情人节 shader | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 92 | [doc](../../deep-generated/shaders/fsjyR3-Lover.md) |
 | 742 | Lava blaster / Voronoi particle tracking 驱动的熔岩... | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 92 | [doc](../../deep-generated/shaders/WdtXzs-Lava_blaster.md) |
-| 786 | Everflow / 程序化水体或海面效果 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 92 | [doc](../../deep-generated/shaders/ttBcWm-Everflow.md) |
+| 786 | Everflow / 保守粒子重积分 / SPH-like 流体案例 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 92 | [doc](../../deep-generated/shaders/ttBcWm-Everflow.md) |
 | 356 | Branching Paths / 多 buffer 反馈式分叉路径模拟 | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 91 | [doc](../../deep-generated/shaders/ts33DS-Branching_Paths.md) |
 | 414 | Reaction Diffusion - 2 Pass / 两 pass 自反馈反应扩散 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 91 | [doc](../../deep-generated/shaders/XsG3z1-Reaction_Diffusion_-_2_Pass.md) |
-| 777 | Vein Melter / Vein Melter 相关的程序视觉效果 | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 91 | [doc](../../deep-generated/shaders/Mtc3Dj-Vein_Melter.md) |
+| 777 | Vein Melter / self-feedback 脉络/枝晶动力系统 | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 91 | [doc](../../deep-generated/shaders/Mtc3Dj-Vein_Melter.md) |
 | 65 | Dry ice 2 / 完整的干冰雾模拟和渲染 demo | 流体、粒子、反应扩散与元胞自动机 | 5 | capstone | 91 | [doc](../../deep-generated/shaders/WlVyRV-Dry_ice_2.md) |
 | 379 | Crowdy waves 2 / 多 buffer 的 Voronoi 粒子追踪 shader | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 91 | [doc](../../deep-generated/shaders/3ty3Dy-Crowdy_waves_2.md) |
 | 670 | Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 91 | [doc](../../deep-generated/shaders/4sKGWw-Bloody.md) |
@@ -208,7 +208,7 @@
 | 616 | Homecomputer / SoundCloud 音乐可视化 shader | 4 | reference | Homecomputer 是一个 SoundCloud 音乐可视化 shader。它把音频频谱先滤波成稳定控制信号，再用多 buffer 保存粒子速度和位置，最后用反馈拖尾与 CRT 后处理形成浅色电子屏幕上的青绿色粒子轨迹。适合学习音频纹理预处理、GPU 粒子状态存储和 feedback trail。 | [doc](../../deep-generated/shaders/XdVGWt-Homecomputer.md) |
 | 319 | pixelScreen / LED 屏幕音频可视化与 bloom 管线 | 5 | advanced | 一个 LED 屏幕音频可视化与 bloom 管线。shader 把音乐频谱沿 Hilbert curve 映射成像素屏内容，再通过多级降采样生成 bloom 和 anamorphic flare，最终叠加色差、噪声、logo 和 tone mapping。 | [doc](../../deep-generated/shaders/XdG3Wc-pixelScreen.md) |
 | 806 | Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化 | 4 | core | 一个音乐 FFT 驱动的 SDF ribbon 可视化。核心在 Buffer A：音乐频段决定 ribbon 发光和相机微动；最终 Image pass 只负责 FXAA 后处理。 | [doc](../../deep-generated/shaders/lds3zr-Ribbons.md) |
-| 863 | 3D Audio Visualizer / 火焰、能量或发光体效果 | 4 | core | 3D Audio Visualizer 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、temporal feedback / accumulation… | [doc](../../deep-generated/shaders/dtl3Dr-3D_Audio_Visualizer.md) |
+| 863 | 3D Audio Visualizer / 真正依赖 musicstream FFT 的 3D 音频可视化... | 4 | core | 3D Audio Visualizer 是一个真正依赖 musicstream FFT 的 3D 音频可视化 shader。getLevel、logisticAmp、getPitch 和 getVol 从频谱中提取音量、频段和音高响应，再把这些特征映射到重复 3D box grid 的亮度、颜色和深度分布。没有音频纹理时核心效果会退化，因此它适合作为本地音… | [doc](../../deep-generated/shaders/dtl3Dr-3D_Audio_Visualizer.md) |
 | 996 | Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch | 4 | core | Inercia Royaliptic 是一个依赖外部 musicstream 的抽象音频反应 raymarch。它采样 FFT 控制折叠几何和圆环，map() 通过 12 次 kaleido/abs 折叠与 gyroid fbm 生成弹跳结构，并用 jitter、glitch blur 和随机时间段制造现场感。本地缺少可直接解码音源时，只能按缺媒体或合成 … | [doc](../../deep-generated/shaders/md2GDD-Inercia_Royaliptic.md) |
 | 480 | Abandoned base / 带程序化音频的废弃基地走廊 | 5 | reference | 一个带程序化音频的废弃基地走廊。它按 z 方向重复 sector，用 SDF 组合通道、管道、水面和随机天花结构，再通过一次反射 ray、sector 灯光、雾和 sound pass 建立潮湿地下空间感。 | [doc](../../deep-generated/shaders/XsSSRW-Abandoned_base.md) |
 | 50 | Music - Pirates / 以程序音乐为核心的 shader | 4 | case-study | 一个以程序音乐为核心的 shader。图像部分绘制月夜海面作为背景，声音部分用紧凑的 duration 宏和两个多声音轨合成 Pirates 风格旋律。适合学习 Shadertoy Sound pass、紧凑乐谱编码、多声部程序编曲和音乐可视背景搭配。 | [doc](../../deep-generated/shaders/ldXXDj-Music_-_Pirates.md) |
@@ -231,7 +231,7 @@
 | 616 | Homecomputer / SoundCloud 音乐可视化 shader | 音频、鼠标、键盘与交互控制 | 4 | reference | 93 | [doc](../../deep-generated/shaders/XdVGWt-Homecomputer.md) |
 | 319 | pixelScreen / LED 屏幕音频可视化与 bloom 管线 | 音频、鼠标、键盘与交互控制 | 5 | advanced | 93 | [doc](../../deep-generated/shaders/XdG3Wc-pixelScreen.md) |
 | 806 | Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化 | 音频、鼠标、键盘与交互控制 | 4 | core | 92 | [doc](../../deep-generated/shaders/lds3zr-Ribbons.md) |
-| 863 | 3D Audio Visualizer / 火焰、能量或发光体效果 | 音频、鼠标、键盘与交互控制 | 4 | core | 92 | [doc](../../deep-generated/shaders/dtl3Dr-3D_Audio_Visualizer.md) |
+| 863 | 3D Audio Visualizer / 真正依赖 musicstream FFT 的 3D 音频可视化... | 音频、鼠标、键盘与交互控制 | 4 | core | 92 | [doc](../../deep-generated/shaders/dtl3Dr-3D_Audio_Visualizer.md) |
 | 996 | Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch | 音频、鼠标、键盘与交互控制 | 4 | core | 92 | [doc](../../deep-generated/shaders/md2GDD-Inercia_Royaliptic.md) |
 | 480 | Abandoned base / 带程序化音频的废弃基地走廊 | 音频、鼠标、键盘与交互控制 | 5 | reference | 92 | [doc](../../deep-generated/shaders/XsSSRW-Abandoned_base.md) |
 | 50 | Music - Pirates / 以程序音乐为核心的 shader | 音频、鼠标、键盘与交互控制 | 4 | case-study | 90 | [doc](../../deep-generated/shaders/ldXXDj-Music_-_Pirates.md) |

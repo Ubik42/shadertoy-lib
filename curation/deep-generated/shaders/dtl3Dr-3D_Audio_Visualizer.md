@@ -20,8 +20,6 @@ draft_source: curation/generated/shaders/dtl3Dr-3D_Audio_Visualizer.md
 
 原始描述线索：Continuation of my attemps to extract audio features from a song
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
 代码结构初判为 single image pass，复杂度为 high。
@@ -49,7 +47,7 @@ Pass 结构如下：
 
 ## 重写简介
 
-3D Audio Visualizer 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、temporal feedback / accumulation。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+3D Audio Visualizer 是一个真正依赖 musicstream FFT 的 3D 音频可视化 shader。`getLevel`、`logisticAmp`、`getPitch` 和 `getVol` 从频谱中提取音量、频段和音高响应，再把这些特征映射到重复 3D box grid 的亮度、颜色和深度分布。没有音频纹理时核心效果会退化，因此它适合作为本地音频支持和 FFT 到空间布局映射的回归样本。
 
 ## 可复用技巧
 
@@ -60,8 +58,6 @@ Pass 结构如下：
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000125-dtl3Dr-3D_Audio_Visualizer/thumbnail.jpg
 - preview support limited by musicstream input
 

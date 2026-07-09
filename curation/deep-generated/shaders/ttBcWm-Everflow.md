@@ -20,8 +20,6 @@ draft_source: curation/generated/shaders/ttBcWm-Everflow.md
 
 原始描述线索：Water flowing infinitely inside a looped space without gravity I think this shows the fully conservative nature of the algorithm quite well
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
 代码结构初判为 multi-buffer renderer，复杂度为 high。
@@ -53,7 +51,7 @@ Pass 结构如下：
 
 ## 重写简介
 
-Everflow 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / material shading、temporal feedback / accumulation。它还会采样 cubemap、musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Everflow 是一个保守粒子重积分 / SPH-like 流体案例。Common 用 `pack/unpack`、`encode/decode` 把粒子局部位置和速度压进 float；Buffer A 做 reintegration，Buffer B 根据压力、边界和鼠标力更新速度，Buffer C 汇总 density，Image pass 根据 density 梯度、cubemap 高光和颜色场渲染蓝橙液体。它适合学习 GLSL 中的状态编码、质量守恒和多 pass 流体管线。
 
 ## 可复用技巧
 
@@ -64,8 +62,6 @@ Everflow 是一个程序化水体或海面效果。代码结构属于 multi-buff
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000133-ttBcWm-Everflow/thumbnail.jpg
 - preview support limited by musicstream input
 

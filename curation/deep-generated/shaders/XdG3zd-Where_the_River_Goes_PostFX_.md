@@ -20,8 +20,6 @@ draft_source: curation/generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md
 
 原始描述线索：Modification of https://www.shadertoy.com/view/Xl2XRW Now using multipass to add depth of field and (a small amount of) bloom. Plus a couple of other tweaks
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
 代码结构初判为 buffer + image，复杂度为 high。
@@ -63,8 +61,6 @@ Where the River Goes (+ PostFX) 是一个程序化河流漫游场景。Buffer A 
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000121-XdG3zd-Where_the_River_Goes_PostFX_/thumbnail.jpg
 - Image pass 带有 musicstream metadata，但核心 GLSL 未采样该音频；预览重点应检查本地纹理映射、DOF 和 bloom 链路。
 - large shader; manual follow-up recommended

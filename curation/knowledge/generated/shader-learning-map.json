@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-09T07:35:04.698Z",
+  "generated_at": "2026-07-09T07:39:19.869Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -91075,7 +91075,7 @@
       "sequence": 673,
       "id": "XlcSzM",
       "name": "Matroshka!",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "复杂程序化俄罗斯套娃 SDF 角色/物件 shader",
       "author": "BigWIngs",
       "source_url": "https://www.shadertoy.com/view/XlcSzM",
       "document_path": "curation/deep-generated/shaders/XlcSzM-Matroshka_.md",
@@ -91107,7 +91107,7 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 90,
-      "why_learn": "Matroshka! 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 music…",
+      "why_learn": "Matroshka! 是一个复杂程序化俄罗斯套娃 SDF 角色/物件 shader。MatroshkaDist、MatroshkaTop、MatroshkaBottom 和 SplitMatroshkaDist 用 sphere、capped cylinder、smooth min/max 构造外壳、上下分离和内部小套娃；Face/Eyes/Hair/Sc…",
       "key_takeaways": [
         "用距离场或 raymarching 把几何体直接写在片元着色器里。",
         "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
@@ -91209,7 +91209,7 @@
           "Matroshka 程序角色场景",
           "俄罗斯套娃、人脸、花纹、Kremlin 背景和材质函数拆分成大型单 pass SDF 工程"
         ],
-        "summary_excerpt": "Matroshka! 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Matroshka! 是一个复杂程序化俄罗斯套娃 SDF 角色/物件 shader。MatroshkaDist、MatroshkaTop、MatroshkaBottom 和 SplitMatroshkaDist 用 sphere、capped cylinder、smooth min/max 构造外壳、上下分离和内部小套娃；Face/Eyes/Hair/Scarf/Flower/RoseTex/Kremlin 负责全部程序贴花和民俗装饰。它适合学习复杂对象程序建模与程序贴花。"
       }
     },
     {
@@ -97070,7 +97070,7 @@
       "sequence": 716,
       "id": "WtjGRc",
       "name": "Paper scroll",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "zh_subtitle": "纸片剪贴风 2D 视差插画 shader",
       "author": "Ping2_0",
       "source_url": "https://www.shadertoy.com/view/WtjGRc",
       "document_path": "curation/deep-generated/shaders/WtjGRc-Paper_scroll.md",
@@ -97103,7 +97103,7 @@
       "difficulty": 3,
       "role": "case-study",
       "priority": 88,
-      "why_learn": "Paper scroll 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、lighting / material shading、postprocess / screen filter、audio / sound reactive。它还会采样 mus…",
+      "why_learn": "Paper scroll 是一个纸片剪贴风 2D 视差插画 shader。ground 用圆/椭圆距离组合草地和山丘，多层 GRND 以不同速度平移形成视差；cloud 和 sdLine 生成云朵、悬挂线、线影和云影；txc 把纸张纹理混入基础颜色。metadata 中的 SoundCloud 只是页面配乐，不驱动画面。",
       "key_takeaways": [
         "用距离场或 raymarching 把几何体直接写在片元着色器里。",
         "把最终调色、暗角、bloom、gamma 等放在末端 pass。",
@@ -97118,7 +97118,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
+      "visual_category": "主分类/UI_游戏_教学/小游戏",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -97134,26 +97134,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "主分类是天空大气"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
           {
             "chapter": "material.postprocess-color",
             "score": 12,
@@ -97190,16 +97170,36 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
             "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
           }
         ],
         "manual_reasons": [
           "纸卷剪纸式场景",
           "sdLine、cloud、ground、外部纸纹理和音乐输入组织出 2D 纸张/卷轴插画效果，主要学习风格化合成"
         ],
-        "summary_excerpt": "Paper scroll 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、lighting / material shading、postprocess / screen filter、audio / sound reactive。它还会采样 musicstream、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Paper scroll 是一个纸片剪贴风 2D 视差插画 shader。ground 用圆/椭圆距离组合草地和山丘，多层 GRND 以不同速度平移形成视差；cloud 和 sdLine 生成云朵、悬挂线、线影和云影；txc 把纸张纹理混入基础颜色。metadata 中的 SoundCloud 只是页面配乐，不驱动画面。"
       }
     },
     {
@@ -99423,7 +99423,7 @@
       "sequence": 733,
       "id": "4tjSDt",
       "name": "Warp Speed 2",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "单 pass 短代码 warp/starfield shader",
       "author": "Dave_Hoskins",
       "source_url": "https://www.shadertoy.com/view/4tjSDt",
       "document_path": "curation/deep-generated/shaders/4tjSDt-Warp_Speed_2.md",
@@ -99452,7 +99452,7 @@
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
-      "why_learn": "Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "Warp Speed 2 是一个单 pass 短代码 warp/starfield shader。它沿视线做约百步深度采样，在每个采样点用 abs(p * 2.04) / dot(p,p) - .9 一类混沌 folding 生成密度，再累积亮度和颜色形成高速星云隧道。metadata 中的 musicstream 没有被源码采样，画面主线是时间驱动的 f…",
       "key_takeaways": [
         "把外部纹理/音频/视频等输入当作可替换资源层。",
         "星空、星云、行星与宇宙尺度：学习星点、分形星云、球面行星、大气边缘和空间构图。",
@@ -99469,7 +99469,7 @@
         "把分形场做成星云",
         "给行星加大气边缘"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/宇宙与科幻/星云",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/Domain Warping",
@@ -99548,7 +99548,7 @@
           "短代码 warp speed 星场",
           "29 行单 pass 用迭代/折叠构造高速星际穿越视觉，musicstream 只作为氛围输入线索"
         ],
-        "summary_excerpt": "Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Warp Speed 2 是一个单 pass 短代码 warp/starfield shader。它沿视线做约百步深度采样，在每个采样点用 abs(p * 2.04) / dot(p,p) - .9 一类混沌 folding 生成密度，再累积亮度和颜色形成高速星云隧道。metadata 中的 musicstream 没有被源码采样，画面主线是时间驱动的 folding 体积感。"
       }
     },
     {
@@ -101213,7 +101213,7 @@
       "sequence": 746,
       "id": "WlSSWV",
       "name": "One Way Trip",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "单 pass 4k intro / demoscene 分形旅...",
       "author": "PVM",
       "source_url": "https://www.shadertoy.com/view/WlSSWV",
       "document_path": "curation/deep-generated/shaders/WlSSWV-One_Way_Trip.md",
@@ -101221,7 +101221,6 @@
       "topics": [
         "raymarching-sdf",
         "fractal-folding",
-        "volumetric-clouds",
         "lighting-materials",
         "multi-pass-feedback",
         "space-energy",
@@ -101246,7 +101245,7 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 91,
-      "why_learn": "One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、lighting / material shading。它还会采样 musi…",
+      "why_learn": "One Way Trip 是一个单 pass 4k intro / demoscene 分形旅程 shader。核心距离估计器 de 结合 pitpath、Mandelbox/Amazing Surface 风格 folding 和缩放生成隧道空间，march/normal/ao/shadow/shade 提供可见性和材质，campath 与 logo 组…",
       "key_takeaways": [
         "用距离场或 raymarching 把几何体直接写在片元着色器里。",
         "用上一帧 buffer 做时间积累、反馈或稳定采样。",
@@ -101261,7 +101260,7 @@
         "比较快版和高质量版",
         "记录一个可复用近似"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/抽象与图案/分形",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/音乐 FFT",
@@ -101299,19 +101298,19 @@
             "reason": "文本强调多 pass/反馈"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "主分类是分形"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
+            "chapter": "geometry.space-repetition-folding",
+            "score": 20,
+            "reason": "技术是分形/折叠"
           },
           {
             "chapter": "systems.audio-interaction",
@@ -101334,16 +101333,16 @@
             "reason": "输入类型 musicstream"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "分形/折叠 topic"
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
           "4k demoscene intro 式单 pass",
           "de/march/campath/pitpath/logo 和 musicstream 组织太空/分形旅程，重点是压缩场景和时间线编排"
         ],
-        "summary_excerpt": "One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、lighting / material shading。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "One Way Trip 是一个单 pass 4k intro / demoscene 分形旅程 shader。核心距离估计器 de 结合 pitpath、Mandelbox/Amazing Surface 风格 folding 和缩放生成隧道空间，march/normal/ao/shadow/shade 提供可见性和材质，campath 与 logo 组织镜头路径和片头片尾段落。它适合学习短代码分形、演出时间轴和配乐同步。"
       }
     },
     {
@@ -105515,7 +105514,7 @@
       "sequence": 777,
       "id": "Mtc3Dj",
       "name": "Vein Melter",
-      "zh_subtitle": "Vein Melter 相关的程序视觉效果",
+      "zh_subtitle": "self-feedback 脉络/枝晶动力系统",
       "author": "cornusammonis",
       "source_url": "https://www.shadertoy.com/view/Mtc3Dj",
       "document_path": "curation/deep-generated/shaders/Mtc3Dj-Vein_Melter.md",
@@ -105549,7 +105548,7 @@
       "difficulty": 4,
       "role": "core",
       "priority": 91,
-      "why_learn": "Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 lighting / material shading、simulation / iterative state、postprocess / screen filter、audio / soun…",
+      "why_learn": "Vein Melter 是一个 self-feedback 脉络/枝晶动力系统。Buffer A 把 xy 当作方向/流场、z 当作 divergence-like 标量，advect 从上一帧 3x3 邻域采样并计算 curl、div、laplacian 和 blur，再用多步循环形成暗红脉络纹理。鼠标可注入扰动，Space 从噪声纹理 reset。它适…",
       "key_takeaways": [
         "把最终调色、暗角、bloom、gamma 等放在末端 pass。",
         "把外部纹理/音频/视频等输入当作可替换资源层。",
@@ -105566,7 +105565,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/抽象与图案/模拟场可视化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
@@ -105589,14 +105588,29 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
           },
           {
             "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
+            "score": 12,
+            "reason": "后处理 topic"
           },
           {
             "chapter": "material.postprocess-color",
@@ -105619,29 +105633,14 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -105653,7 +105652,7 @@
           "dendrite/vein 反馈融化系统",
           "advect/reset/normz 和纹理输入组成反应扩散式纹理反馈，keyboard 可重置或调试，适合静态纹理向动态脉络过渡学习"
         ],
-        "summary_excerpt": "Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 lighting / material shading、simulation / iterative state、postprocess / screen filter、audio / sound reactive。它还会采样 keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Vein Melter 是一个 self-feedback 脉络/枝晶动力系统。Buffer A 把 xy 当作方向/流场、z 当作 divergence-like 标量，advect 从上一帧 3x3 邻域采样并计算 curl、div、laplacian 和 blur，再用多步循环形成暗红脉络纹理。鼠标可注入扰动，Space 从噪声纹理 reset。它适合作为 dendritic feedback、advection 和可视化动力系统入门案例。"
       }
     },
     {
@@ -105941,7 +105940,7 @@
       "sequence": 780,
       "id": "MddcRr",
       "name": "deadly_halftones",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "“SDF 主体 -> halftone 后处理 -> audi...",
       "author": "duvengar",
       "source_url": "https://www.shadertoy.com/view/MddcRr",
       "document_path": "curation/deep-generated/shaders/MddcRr-deadly_halftones.md",
@@ -105956,6 +105955,7 @@
         "multi-pass-feedback",
         "space-energy",
         "audio-sound",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -105976,7 +105976,7 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 90,
-      "why_learn": "deadly_halftones 是一个以程序几何为核心的三维 shader。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它还会采样 mu…",
+      "why_learn": "deadly_halftones 是一个“SDF 主体 -> halftone 后处理 -> audio glitch”的三段式风格化案例。Buffer A 用 SDF/raymarch 渲染骷髅，Buffer B 根据亮度生成印刷网点，Image pass 再读取 musicstream FFT 控制 glitch、RGB split、颗粒、暗角和扫描线…",
       "key_takeaways": [
         "用距离场或 raymarching 把几何体直接写在片元着色器里。",
         "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
@@ -105992,7 +105992,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/自然与环境/水体/河流_湖泊",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/音乐 FFT",
@@ -106014,6 +106014,36 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -106040,46 +106070,16 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
           }
         ],
         "manual_reasons": [
           "骷髅 SDF 与 halftone 风格化",
           "sdSkull/map/render 生成主体，再由多 buffer halftone/后期和 musicstream 组织成黑白风格画面"
         ],
-        "summary_excerpt": "deadly_halftones 是一个以程序几何为核心的三维 shader。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "deadly_halftones 是一个“SDF 主体 -> halftone 后处理 -> audio glitch”的三段式风格化案例。Buffer A 用 SDF/raymarch 渲染骷髅，Buffer B 根据亮度生成印刷网点，Image pass 再读取 musicstream FFT 控制 glitch、RGB split、颗粒、暗角和扫描线。它适合放在风格化后处理与音频交互的交叉章节中学习。"
       }
     },
     {
@@ -106234,7 +106234,7 @@
       "sequence": 782,
       "id": "Xlc3D2",
       "name": "Circle & Polygon Lens Flare",
-      "zh_subtitle": "图像后处理或屏幕滤镜效果",
+      "zh_subtitle": "纯 screen-space 程序镜头光晕 shader",
       "author": "Yusef28",
       "source_url": "https://www.shadertoy.com/view/Xlc3D2",
       "document_path": "curation/deep-generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md",
@@ -106264,7 +106264,7 @@
       "difficulty": 2,
       "role": "case-study",
       "priority": 88,
-      "why_learn": "Circle & Polygon Lens Flare 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "Circle & Polygon Lens Flare 是一个纯 screen-space 程序镜头光晕 shader。sun 生成主光源径向亮斑和角向 frill，circle 叠加 glow、ring、小亮点和多边形鬼影，regShape 生成正多边形光圈形状，主循环沿屏幕中心到光源的轴线放置 flare ghost。它适合学习无场景输入的 lens …",
       "key_takeaways": [
         "把外部纹理/音频/视频等输入当作可替换资源层。",
         "Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。",
@@ -106362,7 +106362,7 @@
           "圆形/多边形 lens flare",
           "circle、regShape、sun 和 rnd 在屏幕空间生成镜头鬼影/光斑，musicstream 仅作为外部输入线索"
         ],
-        "summary_excerpt": "Circle & Polygon Lens Flare 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Circle & Polygon Lens Flare 是一个纯 screen-space 程序镜头光晕 shader。sun 生成主光源径向亮斑和角向 frill，circle 叠加 glow、ring、小亮点和多边形鬼影，regShape 生成正多边形光圈形状，主循环沿屏幕中心到光源的轴线放置 flare ghost。它适合学习无场景输入的 lens flare 构造，接入真实 3D 场景时还需要光源投影和遮挡检测。"
       }
     },
     {
@@ -106769,7 +106769,7 @@
       "sequence": 786,
       "id": "ttBcWm",
       "name": "Everflow",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "保守粒子重积分 / SPH-like 流体案例",
       "author": "michael0884",
       "source_url": "https://www.shadertoy.com/view/ttBcWm",
       "document_path": "curation/deep-generated/shaders/ttBcWm-Everflow.md",
@@ -106799,7 +106799,7 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 92,
-      "why_learn": "Everflow 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / material shading、temporal feedback / accumulation。它还会采样 cubemap、m…",
+      "why_learn": "Everflow 是一个保守粒子重积分 / SPH-like 流体案例。Common 用 pack/unpack、encode/decode 把粒子局部位置和速度压进 float；Buffer A 做 reintegration，Buffer B 根据压力、边界和鼠标力更新速度，Buffer C 汇总 density，Image pass 根据 densi…",
       "key_takeaways": [
         "用距离场或 raymarching 把几何体直接写在片元着色器里。",
         "用密度场积分塑造云、雾、烟或体积光。",
@@ -106816,7 +106816,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
@@ -106889,21 +106889,21 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
           }
         ],
         "manual_reasons": [
           "Everflow 多 buffer 粒子反馈链路",
           "encode/decode/saveParticle/Reintegration/Simulation 等函数表明它是作者黏菌/粒子实验链路的一部分，并接入 cubemap 与 musicstream 渲染"
         ],
-        "summary_excerpt": "Everflow 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / material shading、temporal feedback / accumulation。它还会采样 cubemap、musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Everflow 是一个保守粒子重积分 / SPH-like 流体案例。Common 用 pack/unpack、encode/decode 把粒子局部位置和速度压进 float；Buffer A 做 reintegration，Buffer B 根据压力、边界和鼠标力更新速度，Buffer C 汇总 density，Image pass 根据 density 梯度、cubemap 高光和颜色场渲染蓝橙液体。它适合学习 GLSL 中的状态编码、质量守恒和多 pass 流体管线。"
       }
     },
     {
@@ -110155,7 +110155,7 @@
       "sequence": 811,
       "id": "MdGfDG",
       "name": "Space Glider 2020 VR",
-      "zh_subtitle": "自然景观场景，包含地形、天空或云层",
+      "zh_subtitle": "把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程",
       "author": "scholarius",
       "source_url": "https://www.shadertoy.com/view/MdGfDG",
       "document_path": "curation/deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md",
@@ -110197,7 +110197,7 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 96,
-      "why_learn": "Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云层。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、volumetric rendering、lighting / materia…",
+      "why_learn": "Space Glider 2020 VR 是一个把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程。Common 定义飞行器、行星、轨道、大气和地形数据结构；Buffer A 维护飞行/输入/状态逻辑；后续 buffer 缓存地形、大气和云层采样；Image pass 合成地形、海面、天体、座舱、夜视和 VR 视角。它适合作为“复杂 sha…",
       "key_takeaways": [
         "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
         "用密度场积分塑造云、雾、烟或体积光。",
@@ -110301,7 +110301,7 @@
           "Space Glider VR 级超大工程样本",
           "上万行多 buffer renderer 结合飞行/轨道/地形/大气/云/输入状态和 volume 资源，适合作为完整 shader app 架构案例"
         ],
-        "summary_excerpt": "Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云层。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 keyboard、texture、volume 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Space Glider 2020 VR 是一个把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程。Common 定义飞行器、行星、轨道、大气和地形数据结构；Buffer A 维护飞行/输入/状态逻辑；后续 buffer 缓存地形、大气和云层采样；Image pass 合成地形、海面、天体、座舱、夜视和 VR 视角。它适合作为“复杂 shader 工程组织 / 行星飞行模拟 / 多 buffer 状态系统”的高阶案例。"
       }
     },
     {
@@ -116181,7 +116181,7 @@
       "sequence": 855,
       "id": "XfdyRX",
       "name": "The Chaos Factory",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "GPU 多 buffer 2D 刚体物理引擎案例",
       "author": "cmgz",
       "source_url": "https://www.shadertoy.com/view/XfdyRX",
       "document_path": "curation/deep-generated/shaders/XfdyRX-The_Chaos_Factory.md",
@@ -116217,7 +116217,7 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 96,
-      "why_learn": "The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 tex…",
+      "why_learn": "The Chaos Factory 是一个 GPU 多 buffer 2D 刚体物理引擎案例。Common 定义 Globals/Body/Joint/Contact 并把地址编码到 RGBA buffer；Buffer A 处理初始化、鼠标添加盒子、速度积分和 contact/joint 预计算；Buffer B/C/D 多轮调用 physicsIter…",
       "key_takeaways": [
         "用距离场或 raymarching 把几何体直接写在片元着色器里。",
         "用密度场积分塑造云、雾、烟或体积光。",
@@ -116234,7 +116234,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/宇宙与科幻/星云",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -116321,7 +116321,7 @@
           "多 buffer 2D 刚体/约束物理工厂",
           "body/contact/joint 地址编码、collision、contact impulse、joint impulse 和多次 physicsIteration 构成 shader 内刚体求解器"
         ],
-        "summary_excerpt": "The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "The Chaos Factory 是一个 GPU 多 buffer 2D 刚体物理引擎案例。Common 定义 Globals/Body/Joint/Contact 并把地址编码到 RGBA buffer；Buffer A 处理初始化、鼠标添加盒子、速度积分和 contact/joint 预计算；Buffer B/C/D 多轮调用 physicsIteration 做冲量迭代；Image pass 只负责读取最终状态并绘制盒体、关节、UI 和操作模式。"
       }
     },
     {
@@ -117291,7 +117291,7 @@
       "sequence": 863,
       "id": "dtl3Dr",
       "name": "3D Audio Visualizer",
-      "zh_subtitle": "火焰、能量或发光体效果",
+      "zh_subtitle": "真正依赖 musicstream FFT 的 3D 音频可视化...",
       "author": "kishimisu",
       "source_url": "https://www.shadertoy.com/view/dtl3Dr",
       "document_path": "curation/deep-generated/shaders/dtl3Dr-3D_Audio_Visualizer.md",
@@ -117326,7 +117326,7 @@
       "difficulty": 4,
       "role": "core",
       "priority": 92,
-      "why_learn": "3D Audio Visualizer 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、temporal feedback / accumulation…",
+      "why_learn": "3D Audio Visualizer 是一个真正依赖 musicstream FFT 的 3D 音频可视化 shader。getLevel、logisticAmp、getPitch 和 getVol 从频谱中提取音量、频段和音高响应，再把这些特征映射到重复 3D box grid 的亮度、颜色和深度分布。没有音频纹理时核心效果会退化，因此它适合作为本地音…",
       "key_takeaways": [
         "用距离场或 raymarching 把几何体直接写在片元着色器里。",
         "用上一帧 buffer 做时间积累、反馈或稳定采样。",
@@ -117343,7 +117343,7 @@
         "用鼠标注入流体",
         "用键盘切换调试视图"
       ],
-      "visual_category": "主分类/UI_游戏_教学/小游戏",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
@@ -117429,7 +117429,7 @@
           "音乐驱动 3D neon visualizer",
           "getPitch/getVol/logisticAmp 从 musicstream 读音量和音高，sdBox/发光像素/后期 bloom 组成现场音频可视化"
         ],
-        "summary_excerpt": "3D Audio Visualizer 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、temporal feedback / accumulation。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "3D Audio Visualizer 是一个真正依赖 musicstream FFT 的 3D 音频可视化 shader。getLevel、logisticAmp、getPitch 和 getVol 从频谱中提取音量、频段和音高响应，再把这些特征映射到重复 3D box grid 的亮度、颜色和深度分布。没有音频纹理时核心效果会退化，因此它适合作为本地音频支持和 FFT 到空间布局映射的回归样本。"
       }
     },
     {
@@ -117571,7 +117571,7 @@
       "sequence": 865,
       "id": "XdSGDc",
       "name": "Rainy London",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "单 pass 雨夜伦敦街景 shader",
       "author": "Dave_Hoskins",
       "source_url": "https://www.shadertoy.com/view/XdSGDc",
       "document_path": "curation/deep-generated/shaders/XdSGDc-Rainy_London.md",
@@ -117606,7 +117606,7 @@
       "difficulty": 4,
       "role": "core",
       "priority": 90,
-      "why_learn": "Rainy London 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、temporal feedback / accumulation。它还会…",
+      "why_learn": "Rainy London 是一个单 pass 雨夜伦敦街景 shader。MapToScene 用手写 SDF/box 组合 pavement、bollard、fence、cab、bus、bus shelter 和 railings，Render 使用视角投影纹理模糊、多光源、湿地二次反射和 12 层 rain sheets 组成雨夜氛围。musicstr…",
       "key_takeaways": [
         "用距离场或 raymarching 把几何体直接写在片元着色器里。",
         "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
@@ -117622,7 +117622,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
+      "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/音乐 FFT",
@@ -117632,8 +117632,8 @@
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
@@ -117709,7 +117709,7 @@
           "雨夜伦敦 SDF 氛围场景",
           "MapToScene/Raymarch/RoundBox/Noise/texture/musicstream 组合城市雨夜、湿润光照和镜头后期"
         ],
-        "summary_excerpt": "Rainy London 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、temporal feedback / accumulation。它还会采样 musicstream、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Rainy London 是一个单 pass 雨夜伦敦街景 shader。MapToScene 用手写 SDF/box 组合 pavement、bollard、fence、cab、bus、bus shelter 和 railings，Render 使用视角投影纹理模糊、多光源、湿地二次反射和 12 层 rain sheets 组成雨夜氛围。musicstream 更像雨声背景，核心学习价值是 SDF 城市模型、湿路反射、雨幕拾光和局部灯光组织。"
       }
     },
     {
@@ -118132,7 +118132,7 @@
       "sequence": 869,
       "id": "3sBBRK",
       "name": "[4k] The vanishing of Ashlar",
-      "zh_subtitle": "[4k] The vanishing of Ashlar 相关...",
+      "zh_subtitle": "PC 4k intro 风格的路径追踪/解析几何演出案例",
       "author": "NuSan",
       "source_url": "https://www.shadertoy.com/view/3sBBRK",
       "document_path": "curation/deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md",
@@ -118164,7 +118164,7 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 91,
-      "why_learn": "[4k] The vanishing of Ashlar 是一个[4k] The vanishing of Ashlar 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess / screen f…",
+      "why_learn": "[4k] The vanishing of Ashlar 是一个 PC 4k intro 风格的路径追踪/解析几何演出案例。Buffer A 用多次 bounce path tracing 和 box、frontocta、octaedge、insidedist 组合 Ashlar 几何空间，Image pass 负责 bloom、调色和淡入淡出。它适合作为…",
       "key_takeaways": [
         "把最终调色、暗角、bloom、gamma 等放在末端 pass。",
         "把外部纹理/音频/视频等输入当作可替换资源层。",
@@ -118264,7 +118264,7 @@
           "4k intro Ashlar 多 pass 音画",
           "box/octah/frontocta、buffer 渲染、musicstream 和后期组成 4k demoscene intro，适合压缩工程与时间线研究"
         ],
-        "summary_excerpt": "[4k] The vanishing of Ashlar 是一个[4k] The vanishing of Ashlar 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess / screen filter、audio / sound reactive。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "[4k] The vanishing of Ashlar 是一个 PC 4k intro 风格的路径追踪/解析几何演出案例。Buffer A 用多次 bounce path tracing 和 box、frontocta、octaedge、insidedist 组合 Ashlar 几何空间，Image pass 负责 bloom、调色和淡入淡出。它适合作为 demoscene 短代码、解析几何构造、音乐时间同步和演出节奏控制的学习样本。"
       }
     },
     {
@@ -118545,7 +118545,7 @@
       "sequence": 872,
       "id": "WdtGWf",
       "name": "Seigaiha Mandala",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "纯程序 Seigaiha / mandala 极坐标纹样 sh...",
       "author": "PixelPhil",
       "source_url": "https://www.shadertoy.com/view/WdtGWf",
       "document_path": "curation/deep-generated/shaders/WdtGWf-Seigaiha_Mandala.md",
@@ -118576,7 +118576,7 @@
       "difficulty": 3,
       "role": "core",
       "priority": 88,
-      "why_learn": "Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不…",
+      "why_learn": "Seigaiha Mandala 是一个纯程序 Seigaiha / mandala 极坐标纹样 shader。roundPattern 生成单个青海波鳞片，ring 和 dblRing 把鳞片排进极角扇区并做半格错位，autoRing 随半径增加外圈密度，mainImage 用多个时间偏移样本做显式 motion blur。它适合作为装饰纹样、极坐标分区…",
       "key_takeaways": [
         "把最终调色、暗角、bloom、gamma 等放在末端 pass。",
         "把外部纹理/音频/视频等输入当作可替换资源层。",
@@ -118672,7 +118672,7 @@
           "Seigaiha 日式青海波 mandala",
           "ring/dblRing/roundPattern/autoRing 生成 fabric/scales 风格图案，musicstream 只作氛围输入"
         ],
-        "summary_excerpt": "Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Seigaiha Mandala 是一个纯程序 Seigaiha / mandala 极坐标纹样 shader。roundPattern 生成单个青海波鳞片，ring 和 dblRing 把鳞片排进极角扇区并做半格错位，autoRing 随半径增加外圈密度，mainImage 用多个时间偏移样本做显式 motion blur。它适合作为装饰纹样、极坐标分区和 premultiplied alpha 混合案例。"
       }
     },
     {
@@ -123971,7 +123971,7 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -124043,14 +124043,14 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 10,
-            "reason": "多 pass/反馈 topic"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
           }
         ],
         "manual_reasons": [
@@ -130819,7 +130819,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -130887,19 +130887,19 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
           }
         ],
         "manual_reasons": [

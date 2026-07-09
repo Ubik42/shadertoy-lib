@@ -184,7 +184,7 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader | 3 | 教程 | 直接在屏幕空间绘制点光源散景时，用 confradius 控制圆斑大小，比整屏 blur 更便宜。；把星芒写成可旋转的 1D line kernel，再叠加多个方向形成镜头衍射感… |
-| #782 Circle & Polygon Lens Flare / 图像后处理或屏幕滤镜效果 | 2 | 案例 | 把外部纹理/音频/视频等输入当作可替换资源层。；Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。；技术实现/几何生成/SD… |
+| #782 Circle & Polygon Lens Flare / 纯 screen-space 程序镜头光晕 shader | 2 | 案例 | 把外部纹理/音频/视频等输入当作可替换资源层。；Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。；技术实现/几何生成/SD… |
 
 ### 云、雾、烟与体积积分（2）
 
@@ -1516,7 +1516,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#559 Three Pass DOF Example / 多 pass 景深示例、#782 Circle & Polygon Lens Flare / 图像后处理或屏幕滤镜效果、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#628 Photoshop blends / GLSL 图层混合公式库
+#559 Three Pass DOF Example / 多 pass 景深示例、#782 Circle & Polygon Lens Flare / 纯 screen-space 程序镜头光晕 shader、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#628 Photoshop blends / GLSL 图层混合公式库
 
 **边界与注意**
 
@@ -1749,7 +1749,7 @@ noise 是简单 value noise。map(vec2 p, float offset) 先用正弦扰动坐标
 - 历史本地视频输入未正常出图，截图无法验证最终视觉；当前需要重渲染确认 video frame 上传。
 - 这是风格化故障，不模拟真实 MPEG 编码流程、运动补偿或量化误差。
 
-### #782 Circle & Polygon Lens Flare / 图像后处理或屏幕滤镜效果
+### #782 Circle & Polygon Lens Flare / 纯 screen-space 程序镜头光晕 shader
 
 - 原站：https://www.shadertoy.com/view/Xlc3D2
 - 深读：[doc](../../../deep-generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md)
@@ -1761,7 +1761,7 @@ noise 是简单 value noise。map(vec2 p, float offset) 先用正弦扰动坐标
 
 **为什么读它**
 
-Circle & Polygon Lens Flare 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Circle & Polygon Lens Flare 是一个纯 screen-space 程序镜头光晕 shader。sun 生成主光源径向亮斑和角向 frill，circle 叠加 glow、ring、小亮点和多边形鬼影，regShape 生成正多边形光圈形状，主循环沿屏幕中心到光源的轴线放置 flare ghost。它适合学习无场景输入的 lens flare 构造，接入真实 3D 场景时还需要光源投影和遮挡检测。
 
 **做法拆解**
 
@@ -1783,9 +1783,8 @@ Circle & Polygon Lens Flare 是一个图像后处理或屏幕滤镜效果。代�
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000133-Xlc3D2-Circle_Polygon_Lens_Flare_/thumbnail.jpg
+- preview support limited by musicstream input
 
 ### #862 liquid warp / 基于多层 domain warping 的液态抽象纹理 shader
 

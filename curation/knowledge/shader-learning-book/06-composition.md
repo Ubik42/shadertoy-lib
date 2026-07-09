@@ -73,7 +73,7 @@
 | 352 | Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 90 | [doc](../../deep-generated/shaders/4tySDW-Blueprint_of_the_Architekt.md) |
 | 530 | For the neon style enjoyers / 程序化 synthwave 霓虹场景 | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 90 | [doc](../../deep-generated/shaders/ddcGW8-For_the_neon_style_enjoyers.md) |
 | 868 | Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 90 | [doc](../../deep-generated/shaders/3dtBWX-Cube_Circle_Sketch.md) |
-| 780 | deadly_halftones / 以程序几何为核心的三维 shader | 风格化插画、海报、笔触与非真实感渲染 | 5 | reference | 90 | [doc](../../deep-generated/shaders/MddcRr-deadly_halftones.md) |
+| 780 | deadly_halftones / “SDF 主体 -> halftone 后处理 -> audi... | 风格化插画、海报、笔触与非真实感渲染 | 5 | reference | 90 | [doc](../../deep-generated/shaders/MddcRr-deadly_halftones.md) |
 | 543 | Balatro Background Shaders / Balatro 风格的程序化旋涡背景 | 风格化插画、海报、笔触与非真实感渲染 | 2 | core | 89 | [doc](../../deep-generated/shaders/XXtBRr-Balatro_Background_Shaders.md) |
 | 547 | Umbrellar / 2D SDF 雨伞插画 | 风格化插画、海报、笔触与非真实感渲染 | 2 | tutorial | 89 | [doc](../../deep-generated/shaders/4t2SRh-Umbrellar.md) |
 | 40 | Coastal Landscape / 完全程序绘制的梵高风海岸景观 shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 89 | [doc](../../deep-generated/shaders/fstyD4-Coastal_Landscape.md) |
@@ -87,8 +87,8 @@
 | 262 | another synthwave sunset thing / 程序化 synthwave 日落 shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 88 | [doc](../../deep-generated/shaders/tsScRK-another_synthwave_sunset_thing.md) |
 | 278 | generative art deco 4 / 2D 迭代 art deco 图案 shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 88 | [doc](../../deep-generated/shaders/mds3DX-generative_art_deco_4.md) |
 | 416 | [TWITCH] Sous l'ocean / Voronoi stained-glass 海底图 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 88 | [doc](../../deep-generated/shaders/wsfXDS-_TWITCH_Sous_l_ocean.md) |
-| 716 | Paper scroll / 文字、UI 或交互游戏类 shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/WtjGRc-Paper_scroll.md) |
-| 872 | Seigaiha Mandala / 太空、星云或天体视觉效果 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 88 | [doc](../../deep-generated/shaders/WdtGWf-Seigaiha_Mandala.md) |
+| 716 | Paper scroll / 纸片剪贴风 2D 视差插画 shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/WtjGRc-Paper_scroll.md) |
+| 872 | Seigaiha Mandala / 纯程序 Seigaiha / mandala 极坐标纹样 sh... | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 88 | [doc](../../deep-generated/shaders/WdtGWf-Seigaiha_Mandala.md) |
 | 990 | [twitch] Ink & Silver / livecoded 黑墨球体与银色 cage 的反射 raym... | 风格化插画、海报、笔触与非真实感渲染 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md) |
 | 947 | Windows 95 / 纯 2D 程序图形 shader | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/XstXR2-Windows_95.md) |
 | 987 | Just snow / 纯程序多层视差降雪 shader | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/ldsGDn-Just_snow.md) |
@@ -124,7 +124,7 @@
 | 6 | Rainforest / 程序化山地雨林渲染器 | 5 | capstone | 一个程序化山地雨林渲染器。它用 fbm 高度场塑造山谷和崖壁，用椭球 SDF 加噪声伪装远景树冠，用解析导数计算地形和云的法线，再通过云影、雾、调色和上一帧重投影形成稳定的摄影感画面。它不是多 pass 分层画山和树，而是一个大 Buffer pass 中完成场景求交、着色和时间平滑。 | [doc](../../deep-generated/shaders/4ttSWf-Rainforest.md) |
 | 595 | Elephant / 复杂的 procedural SDF 象群场景 | 5 | capstone | 一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differentials 和多种光照项完成写实渲染。 | [doc](../../deep-generated/shaders/4dKGWm-Elephant.md) |
 | 619 | Shuto Highway 83 / 单 pass 程序化城市/高速道路 shader | 5 | capstone | Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把城市拆成规则网格 DDA、建筑包围盒 raytrace、建筑内部 SDF、全局高速路 SDF、手写天空和多机位调度，最终在一个 Image pass 里形成可持续飞行的日本都市 cine shader。适合学习大型 shader 的空间加速、场景分层和程序化道路/… | [doc](../../deep-generated/shaders/XdyyDV-Shuto_Highway_83.md) |
-| 811 | Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层 | 5 | capstone | Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云层。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、volumetric rendering、lighting / materia… | [doc](../../deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md) |
+| 811 | Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程 | 5 | capstone | Space Glider 2020 VR 是一个把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程。Common 定义飞行器、行星、轨道、大气和地形数据结构；Buffer A 维护飞行/输入/状态逻辑；后续 buffer 缓存地形、大气和云层采样；Image pass 合成地形、海面、天体、座舱、夜视和 VR 视角。它适合作为“复杂 sha… | [doc](../../deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md) |
 | 871 | Non-Euclidean world / 以 face traversal 和 portal trans... | 5 | reference | Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的非欧几里得走廊场景。Buffer A 在多个 face 之间追踪射线和相机路径，生成柱体、拱门、地形、水面、激光和光照；Image pass 再加 SSAO、outline、glow 与键盘调试层。适合作为“非欧空间”“传送门拓扑”… | [doc](../../deep-generated/shaders/WsXcWn-Non-Euclidean_world.md) |
 | 498 | Ishigami Kouko / 大型程序化漫画角色 shader | 5 | capstone | 一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发块面，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。 | [doc](../../deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) |
 | 830 | Wonderland / 单 pass SDF 童话 diorama | 5 | capstone | 一个单 pass SDF 童话 diorama。它用大量对象级 SDF 函数搭建 Alice/Wonderland 场景，通过 portal plane 在前景世界和传送门世界之间切换，并用 bounding-box bitmask、材质分支、soft shadow、AO、fresnel 和 glow 维持复杂画面。 | [doc](../../deep-generated/shaders/W3fBR7-Wonderland.md) |
@@ -147,7 +147,7 @@
 | 6 | Rainforest / 程序化山地雨林渲染器 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 96 | [doc](../../deep-generated/shaders/4ttSWf-Rainforest.md) |
 | 595 | Elephant / 复杂的 procedural SDF 象群场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 96 | [doc](../../deep-generated/shaders/4dKGWm-Elephant.md) |
 | 619 | Shuto Highway 83 / 单 pass 程序化城市/高速道路 shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 96 | [doc](../../deep-generated/shaders/XdyyDV-Shuto_Highway_83.md) |
-| 811 | Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 96 | [doc](../../deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md) |
+| 811 | Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 96 | [doc](../../deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md) |
 | 871 | Non-Euclidean world / 以 face traversal 和 portal trans... | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 96 | [doc](../../deep-generated/shaders/WsXcWn-Non-Euclidean_world.md) |
 | 498 | Ishigami Kouko / 大型程序化漫画角色 shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) |
 | 830 | Wonderland / 单 pass SDF 童话 diorama | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/W3fBR7-Wonderland.md) |
@@ -182,11 +182,11 @@
 | 358 | Alien corridor / 多 pass 异星有机走廊 | 大型场景组织、材质 ID、模块化与镜头 | 4 | core | 90 | [doc](../../deep-generated/shaders/4slyRs-Alien_corridor.md) |
 | 537 | Industrial Complex / 重复工业走廊 raymarch 场景 | 大型场景组织、材质 ID、模块化与镜头 | 4 | core | 90 | [doc](../../deep-generated/shaders/MtdSWS-Industrial_Complex.md) |
 | 596 | Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader | 大型场景组织、材质 ID、模块化与镜头 | 4 | core | 90 | [doc](../../deep-generated/shaders/4df3DS-Infinite_City.md) |
-| 865 | Rainy London / 太空、星云或天体视觉效果 | 大型场景组织、材质 ID、模块化与镜头 | 4 | core | 90 | [doc](../../deep-generated/shaders/XdSGDc-Rainy_London.md) |
+| 865 | Rainy London / 单 pass 雨夜伦敦街景 shader | 大型场景组织、材质 ID、模块化与镜头 | 4 | core | 90 | [doc](../../deep-generated/shaders/XdSGDc-Rainy_London.md) |
 | 29 | Selfie Girl / 复杂的程序化角色 SDF shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 90 | [doc](../../deep-generated/shaders/WsSBzh-Selfie_Girl.md) |
 | 101 | Tree in the wind / 全程序的风中枫树场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 90 | [doc](../../deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) |
 | 353 | Surfer Boy / 为固定镜头精心建模的多 pass SDF 卡通人物场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 90 | [doc](../../deep-generated/shaders/ldd3DX-Surfer_Boy.md) |
-| 673 | Matroshka! / 以程序几何为核心的三维 shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 90 | [doc](../../deep-generated/shaders/XlcSzM-Matroshka_.md) |
+| 673 | Matroshka! / 复杂程序化俄罗斯套娃 SDF 角色/物件 shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 90 | [doc](../../deep-generated/shaders/XlcSzM-Matroshka_.md) |
 | 852 | Glow City / 基于 grid DDA 的程序城市夜景 shader | 大型场景组织、材质 ID、模块化与镜头 | 3 | core | 89 | [doc](../../deep-generated/shaders/XlsyWB-Glow_City.md) |
 | 878 | Morning city / 无 SDF、无贴图的程序城市 shader | 大型场景组织、材质 ID、模块化与镜头 | 4 | core | 89 | [doc](../../deep-generated/shaders/XsBSRG-Morning_city.md) |
 | 83 | Enscape Cube / 海面体积云与漂浮立方体的综合渲染器 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 88 | [doc](../../deep-generated/shaders/4dSBDt-Enscape_Cube.md) |
@@ -221,8 +221,8 @@
 | 557 | MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader | 5 | reference | 一个 4KiB intro 风格的紫色霓虹山脉飞行 shader。它先在两个 buffer 中缓存不同尺度的 fbm，再在 Image pass 里按音乐时间线渲染高度场山脉、网格地面、太阳、行星、城市和内侧发光山体。 | [doc](../../deep-generated/shaders/lX2GzD-MountainBytes_PPPP_4KiB_Windows.md) |
 | 721 | Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g... | 4 | reference | Primitive Portrait 是一个用少量多面体和路径追踪阴影生成肖像的 executable graphics shader。它的画面看起来像灰泥墙上的人像摄影，但实现方式是把一组 icosahedron/dodecahedron/octahedron SDF 摆放到特定位置，让光照和阴影在墙面上合成肖像。知识库中应把它作为“用几何投影/阴影编码… | [doc](../../deep-generated/shaders/ts2cWm-Primitive_Portrait.md) |
 | 645 | [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader | 5 | reference | Pico-8 风格 4k intro 时间轴 shader。它用整数编码像素字体和 16 色调色板做 intro/outro，用节拍变量驱动 glitch、wave、palette 量化和 KIFS/SDF 盒子场景，是学习 demoscene 时间轴编排与极简代码压缩的参考。 | [doc](../../deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md) |
-| 746 | One Way Trip / 太空、星云或天体视觉效果 | 5 | reference | One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、lighting / material shading。它还会采样 musi… | [doc](../../deep-generated/shaders/WlSSWV-One_Way_Trip.md) |
-| 869 | [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 相关... | 5 | reference | [4k] The vanishing of Ashlar 是一个[4k] The vanishing of Ashlar 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess / screen f… | [doc](../../deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md) |
+| 746 | One Way Trip / 单 pass 4k intro / demoscene 分形旅... | 5 | reference | One Way Trip 是一个单 pass 4k intro / demoscene 分形旅程 shader。核心距离估计器 de 结合 pitpath、Mandelbox/Amazing Surface 风格 folding 和缩放生成隧道空间，march/normal/ao/shadow/shade 提供可见性和材质，campath 与 logo 组… | [doc](../../deep-generated/shaders/WlSSWV-One_Way_Trip.md) |
+| 869 | [4k] The vanishing of Ashlar / PC 4k intro 风格的路径追踪/解析几何演出案例 | 5 | reference | [4k] The vanishing of Ashlar 是一个 PC 4k intro 风格的路径追踪/解析几何演出案例。Buffer A 用多次 bounce path tracing 和 box、frontocta、octaedge、insidedist 组合 Ashlar 几何空间，Image pass 负责 bloom、调色和淡入淡出。它适合作为… | [doc](../../deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md) |
 | 399 | [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt... | 5 | capstone | 一个音乐同步的 4k intro 风格 buffered raytracing shader。Buffer A 负责随机相机、线缆/盒体求交、DOF 和多反射采样，Image pass 做屏幕空间扩散，最终得到蓝色粒噪隧道和节奏化灯光。 | [doc](../../deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) |
 | 815 | Stormy Torus [527] / code golf 风格的体积环面风暴样本 | 3 | case-study | 一个 code golf 风格的体积环面风暴样本。它适合学习如何用极少变量把 torus 距离、湍流扰动、体积累积和色相变化压在一个 march 循环里。 | [doc](../../deep-generated/shaders/tcccRl-Stormy_Torus_527_.md) |
 | 508 | [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader | 4 | case-study | 一个 4k/比赛风格的地狱隧道飞行 shader。它用纹理驱动路径、重复单元和短循环体积步进，生成红色矿车通道的速度感。 | [doc](../../deep-generated/shaders/Ms2fWW-_SH17B_HellCarting.md) |
@@ -244,8 +244,8 @@
 | 557 | MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 5 | reference | 93 | [doc](../../deep-generated/shaders/lX2GzD-MountainBytes_PPPP_4KiB_Windows.md) |
 | 721 | Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g... | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 4 | reference | 92 | [doc](../../deep-generated/shaders/ts2cWm-Primitive_Portrait.md) |
 | 645 | [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 5 | reference | 92 | [doc](../../deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md) |
-| 746 | One Way Trip / 太空、星云或天体视觉效果 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 5 | reference | 91 | [doc](../../deep-generated/shaders/WlSSWV-One_Way_Trip.md) |
-| 869 | [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 相关... | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 5 | reference | 91 | [doc](../../deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md) |
+| 746 | One Way Trip / 单 pass 4k intro / demoscene 分形旅... | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 5 | reference | 91 | [doc](../../deep-generated/shaders/WlSSWV-One_Way_Trip.md) |
+| 869 | [4k] The vanishing of Ashlar / PC 4k intro 风格的路径追踪/解析几何演出案例 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 5 | reference | 91 | [doc](../../deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md) |
 | 399 | [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt... | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 5 | capstone | 90 | [doc](../../deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) |
 | 815 | Stormy Torus [527] / code golf 风格的体积环面风暴样本 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 3 | case-study | 89 | [doc](../../deep-generated/shaders/tcccRl-Stormy_Torus_527_.md) |
 | 508 | [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 4 | case-study | 89 | [doc](../../deep-generated/shaders/Ms2fWW-_SH17B_HellCarting.md) |

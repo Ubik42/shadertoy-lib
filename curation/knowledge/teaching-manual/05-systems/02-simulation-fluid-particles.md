@@ -57,7 +57,7 @@
 | #682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 已深读，已有二次复查记录（reviewed_visual_and_code） | Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的基础案例。它不依赖外部纹理，只依赖反馈顺序和鼠标输入；复刻时优先保留状态打包、三次 solver 推进和鼠标 trail … | [doc](../../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) |
 | #722 Biological Particles / 高度压缩的多缓冲生态模拟 | 已深读，已有二次复查记录（reviewed_visual_and_code_simulation） | Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 s… | [doc](../../../deep-generated/shaders/3tBGzh-Biological_Particles.md) |
 | #771 Mountains & Lakes / “可看见边界的水文模拟 diorama” | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3_simulation） | Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把水流模型压缩在 256x256 高度图上，通过四方向 outflow 做湖泊和河流传播，再把模拟结果作为 heightfield 渲染。对知识库来说，… | [doc](../../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
-| #855 The Chaos Factory / 太空、星云或天体视觉效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、fractal iteration / foldin… | [doc](../../../deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) |
+| #855 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例 | 已深读，已有二次复查记录（reviewed_visual_and_code） | The Chaos Factory 是一个 GPU 多 buffer 2D 刚体物理引擎案例。Common 定义 Globals/Body/Joint/Contact 并把地址编码到 RGBA buffer；Buffer A 处理初始化、… | [doc](../../../deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) |
 
 ### 横向比较顺序
 
@@ -108,7 +108,7 @@
 | #621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader | 5 | 参考 | 3D 模拟可以切片存进 2D buffer，用坐标映射函数统一读写。；每个 cell 存少量聚类粒子，比每像素只存一个粒子更适合维持密度。；先算协方差再把粒子渲染成椭球，是重建流… |
 | #682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 5 | 参考 | 用 vec4 同时存速度、压力和密度，减少 pass 间数据搬运。；一帧内串联多个同构 solver buffer，可以在不写 compute shader 的情况下增加迭代次数… |
 | #722 Biological Particles / 高度压缩的多缓冲生态模拟 | 5 | 参考 | 多 buffer 不一定需要长代码；只要每个 pass 保存清晰状态，就能形成复杂迭代系统。；用最近站点传播维护粒子归属区域，能自然得到 Voronoi-like 的细胞边界。；… |
-| #855 The Chaos Factory / 太空、星云或天体视觉效果 | 5 | 参考 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把外部纹理/音频/… |
+| #855 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例 | 5 | 参考 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把外部纹理/音频/… |
 | #215 Multistep Fluid Simulation / 多步二维不可压流体模拟 shader | 5 | 进阶 | 流体管线可清晰拆成 advection、divergence、pressure solve、gradient subtraction。；RK4 回溯比一阶回溯更稳定，适合速度场平… |
 
 ### 水体与海面（4）
@@ -194,6 +194,12 @@
 
 #771 Mountains & Lakes / “可看见边界的水文模拟 diorama”、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#945 Drippy Room / 早期 multipass 水面房间示例
 
+**边界与注意**
+
+- 这是水箱内的 SPH 粒子液体，不是开放海面、河流或真实工程级流体解算器。
+- 多 buffer 状态对帧顺序、分辨率和初始化敏感；只看单帧截图不能证明模拟稳定。
+- 每个 texel 压缩多个粒子会限制粒子数量和局部细节，适合作教学拆解，不适合直接扩成大规模液体。
+
 ### #304 Wave Propagation Effect / 经典二维水波传播示例
 
 - 原站：https://www.shadertoy.com/view/Xsd3DB
@@ -224,7 +230,7 @@ A/B ping-pong 比单 buffer 更直观，适合教学和调试波场。；波场�
 
 **对照阅读**
 
-#945 Drippy Room / 早期 multipass 水面房间示例、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟、#777 Vein Melter / Vein Melter 相关的程序视觉效果
+#945 Drippy Room / 早期 multipass 水面房间示例、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟、#777 Vein Melter / self-feedback 脉络/枝晶动力系统
 
 **边界与注意**
 
@@ -300,7 +306,7 @@ Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的
 
 **对照阅读**
 
-#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#855 The Chaos Factory / 太空、星云或天体视觉效果、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本、#917 3D Water Box / 3D SPH 水箱流体模拟
+#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#855 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本、#917 3D Water Box / 3D SPH 水箱流体模拟
 
 **边界与注意**
 
@@ -384,7 +390,7 @@ Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把
 - 模拟分辨率固定 256，水流是简化 outflow 模型，不含真实侵蚀、蒸发或复杂边界条件。
 - 地形每 5 秒在 noise seed 间转场，会改变水流基础地貌；适合 demo，不是稳定地图。
 
-### #855 The Chaos Factory / 太空、星云或天体视觉效果
+### #855 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例
 
 - 原站：https://www.shadertoy.com/view/XfdyRX
 - 深读：[doc](../../../deep-generated/shaders/XfdyRX-The_Chaos_Factory.md)
@@ -396,7 +402,7 @@ Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把
 
 **为什么读它**
 
-The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+The Chaos Factory 是一个 GPU 多 buffer 2D 刚体物理引擎案例。Common 定义 Globals/Body/Joint/Contact 并把地址编码到 RGBA buffer；Buffer A 处理初始化、鼠标添加盒子、速度积分和 contact/joint 预计算；Buffer B/C/D 多轮调用 physicsIteration 做冲量迭代；Image pass 只负责读取最终状态并绘制盒体、关节、UI 和操作模式。
 
 **做法拆解**
 
@@ -418,9 +424,8 @@ The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构�
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000125-XfdyRX-The_Chaos_Factory/thumbnail.jpg
+- large shader; manual follow-up recommended
 
 ### #923 Towers of Life / 把 Conway's Game of Life 历史堆叠成三维...
 
@@ -528,7 +533,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 
 **对照阅读**
 
-#855 The Chaos Factory / 太空、星云或天体视觉效果、#917 3D Water Box / 3D SPH 水箱流体模拟、#771 Mountains & Lakes / “可看见边界的水文模拟 diorama”、#202 Viscous Fingering / 流体感连续元胞自动机 shader
+#855 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例、#917 3D Water Box / 3D SPH 水箱流体模拟、#771 Mountains & Lakes / “可看见边界的水文模拟 diorama”、#202 Viscous Fingering / 流体感连续元胞自动机 shader
 
 **边界与注意**
 
@@ -566,7 +571,7 @@ Volumetric 3D fluid 是一个用 cubemap 保存 128^3 体素场的 3D 流体模�
 
 **对照阅读**
 
-#925 [SH18] Humanity / 全球尺度生态/气候叙事模拟、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#742 Lava blaster / Voronoi particle tracking 驱动的熔岩...、#670 Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程
+#925 [SH18] Humanity / 全球尺度生态/气候叙事模拟、#777 Vein Melter / self-feedback 脉络/枝晶动力系统、#742 Lava blaster / Voronoi particle tracking 驱动的熔岩...、#670 Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程
 
 **边界与注意**
 
@@ -680,7 +685,7 @@ Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本
 
 **对照阅读**
 
-#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#917 3D Water Box / 3D SPH 水箱流体模拟
+#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#777 Vein Melter / self-feedback 脉络/枝晶动力系统、#917 3D Water Box / 3D SPH 水箱流体模拟
 
 **边界与注意**
 
@@ -718,7 +723,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 
 **对照阅读**
 
-#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟、#383 single pass CFD / 这是一个单 buffer 的二维流体近似、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#777 Vein Melter / Vein Melter 相关的程序视觉效果
+#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟、#383 single pass CFD / 这是一个单 buffer 的二维流体近似、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#777 Vein Melter / self-feedback 脉络/枝晶动力系统
 
 **边界与注意**
 
@@ -1133,7 +1138,7 @@ Common 里定义基础常量，Buffer A 保存每条鱼的位置和速度。每�
 
 **对照阅读**
 
-#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#925 [SH18] Humanity / 全球尺度生态/气候叙事模拟、#54 Lover 2 / 多 buffer 的生成式一笔画曲线 shader、#855 The Chaos Factory / 太空、星云或天体视觉效果
+#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#925 [SH18] Humanity / 全球尺度生态/气候叙事模拟、#54 Lover 2 / 多 buffer 的生成式一笔画曲线 shader、#855 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例
 
 **边界与注意**
 
@@ -1246,7 +1251,7 @@ Shadertoy 可以把每个像素当作一个粒子，利用 _12/_21 做粒子 id 
 
 **对照阅读**
 
-#54 Lover 2 / 多 buffer 的生成式一笔画曲线 shader、#360 2D Cloth / 极简 2D Verlet 布料模拟、#855 The Chaos Factory / 太空、星云或天体视觉效果、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本
+#54 Lover 2 / 多 buffer 的生成式一笔画曲线 shader、#360 2D Cloth / 极简 2D Verlet 布料模拟、#855 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本
 
 **边界与注意**
 
@@ -1405,7 +1410,7 @@ Voronoi 粒子归属可以通过邻域复制传播，不需要显式粒子列表
 - Buffer A 初始和边界处理简单，长时间运行可能有数值耗散。
 - 黑洞区域只是屏幕空间 mask，没有真实光线弯曲或吸积盘物理。
 
-### #786 Everflow / 程序化水体或海面效果
+### #786 Everflow / 保守粒子重积分 / SPH-like 流体案例
 
 - 原站：https://www.shadertoy.com/view/ttBcWm
 - 深读：[doc](../../../deep-generated/shaders/ttBcWm-Everflow.md)
@@ -1417,7 +1422,7 @@ Voronoi 粒子归属可以通过邻域复制传播，不需要显式粒子列表
 
 **为什么读它**
 
-Everflow 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / material shading、temporal feedback / accumulation。它还会采样 cubemap、musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Everflow 是一个保守粒子重积分 / SPH-like 流体案例。Common 用 pack/unpack、encode/decode 把粒子局部位置和速度压进 float；Buffer A 做 reintegration，Buffer B 根据压力、边界和鼠标力更新速度，Buffer C 汇总 density，Image pass 根据 density 梯度、cubemap 高光和颜色场渲染蓝橙液体。它适合学习 GLSL 中的状态编码、质量守恒和多 pass 流体管线。
 
 **做法拆解**
 
@@ -1439,9 +1444,8 @@ Everflow 是一个程序化水体或海面效果。代码结构属于 multi-buff
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000133-ttBcWm-Everflow/thumbnail.jpg
+- preview support limited by musicstream input
 
 ### #958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统
 
@@ -1473,7 +1477,13 @@ Dynamical Flame 是一个用非线性反馈场做出来的火焰动态系统。�
 
 **对照阅读**
 
-#777 Vein Melter / Vein Melter 相关的程序视觉效果、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#573 Magic Particles Multi-Pass / feedback motion blur 的魔法粒子 shader、#585 Waving particle surface / 多 pass 粒子波面 shader
+#777 Vein Melter / self-feedback 脉络/枝晶动力系统、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#573 Magic Particles Multi-Pass / feedback motion blur 的魔法粒子 shader、#585 Waving particle surface / 多 pass 粒子波面 shader
+
+**边界与注意**
+
+- 这是二维图像空间反馈场，不是三维火焰体积、粒子火焰或物理燃烧模拟。
+- 火焰颜色主要来自后处理映射，底层状态并不存温度、燃料或烟尘浓度。
+- 交互输入只注入局部扰动，不能像流体求解器那样保持真实速度场或压力约束。
 
 ### #65 Dry ice 2 / 完整的干冰雾模拟和渲染 demo
 
@@ -1580,7 +1590,7 @@ Dynamical Flame 是一个用非线性反馈场做出来的火焰动态系统。�
 
 **对照阅读**
 
-#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#855 The Chaos Factory / 太空、星云或天体视觉效果、#923 Towers of Life / 把 Conway's Game of Life 历史堆叠成三维...
+#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#855 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例、#923 Towers of Life / 把 Conway's Game of Life 历史堆叠成三维...
 
 **边界与注意**
 
@@ -1656,7 +1666,7 @@ Bloody 可以作为“外部媒体驱动的 2D 波动方程，再提升成 3D �
 
 **对照阅读**
 
-#771 Mountains & Lakes / “可看见边界的水文模拟 diorama”、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟
+#771 Mountains & Lakes / “可看见边界的水文模拟 diorama”、#777 Vein Melter / self-feedback 脉络/枝晶动力系统、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟
 
 **边界与注意**
 
@@ -1664,7 +1674,7 @@ Bloody 可以作为“外部媒体驱动的 2D 波动方程，再提升成 3D �
 - 这是高度场液面，不是完整 3D 体积血液；遮挡、翻卷、飞溅等三维流体现象都不在模型内。
 - raymarch 步数很少，靠 secant 修正和固定镜头维持效果，迁移到大范围自由镜头时需要提高步数或改成解析高度场求交。
 
-### #777 Vein Melter / Vein Melter 相关的程序视觉效果
+### #777 Vein Melter / self-feedback 脉络/枝晶动力系统
 
 - 原站：https://www.shadertoy.com/view/Mtc3Dj
 - 深读：[doc](../../../deep-generated/shaders/Mtc3Dj-Vein_Melter.md)
@@ -1676,7 +1686,7 @@ Bloody 可以作为“外部媒体驱动的 2D 波动方程，再提升成 3D �
 
 **为什么读它**
 
-Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 lighting / material shading、simulation / iterative state、postprocess / screen filter、audio / sound reactive。它还会采样 keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Vein Melter 是一个 self-feedback 脉络/枝晶动力系统。Buffer A 把 xy 当作方向/流场、z 当作 divergence-like 标量，advect 从上一帧 3x3 邻域采样并计算 curl、div、laplacian 和 blur，再用多步循环形成暗红脉络纹理。鼠标可注入扰动，Space 从噪声纹理 reset。它适合作为 dendritic feedback、advection 和可视化动力系统入门案例。
 
 **做法拆解**
 
@@ -1698,9 +1708,9 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000134-Mtc3Dj-Vein_Melter/thumbnail.jpg
+- 这是视觉动力系统，不是严格 reaction-diffusion、生物流体或医学脉管模拟。
+- Image pass 主要把 xy 长度染成暗红脉络，真正需要学习的是 Buffer A 状态更新而不是最终调色。
+- 鼠标和 Space 只负责扰动/reset，不能把它当成完整交互绘画系统。
 
 ### #99 Rock-Paper-Scissor-4D / 四通道循环反应扩散反馈系统
 
@@ -1884,7 +1894,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 
 **对照阅读**
 
-#777 Vein Melter / Vein Melter 相关的程序视觉效果、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#541 Curling Smoke / curl noise 反馈烟雾 shader、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...
+#777 Vein Melter / self-feedback 脉络/枝晶动力系统、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#541 Curling Smoke / curl noise 反馈烟雾 shader、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...
 
 **边界与注意**
 
@@ -1960,7 +1970,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 
 **对照阅读**
 
-#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#585 Waving particle surface / 多 pass 粒子波面 shader、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#11 expansive reaction-diffusion / 这是一个“扩张式反应扩散”案例
+#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#585 Waving particle surface / 多 pass 粒子波面 shader、#777 Vein Melter / self-feedback 脉络/枝晶动力系统、#11 expansive reaction-diffusion / 这是一个“扩张式反应扩散”案例
 
 **边界与注意**
 
@@ -1998,7 +2008,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 
 **对照阅读**
 
-#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#573 Magic Particles Multi-Pass / feedback motion blur 的魔法粒子 shader、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本
+#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#573 Magic Particles Multi-Pass / feedback motion blur 的魔法粒子 shader、#777 Vein Melter / self-feedback 脉络/枝晶动力系统、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本
 
 **边界与注意**
 
@@ -2188,7 +2198,7 @@ Buffer A 是整个状态模拟。step_simulation 读取当前像素值 val，先
 
 **对照阅读**
 
-#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#383 single pass CFD / 这是一个单 buffer 的二维流体近似
+#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#777 Vein Melter / self-feedback 脉络/枝晶动力系统、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#383 single pass CFD / 这是一个单 buffer 的二维流体近似
 
 **边界与注意**
 
@@ -2226,7 +2236,7 @@ textureLod + mipmap 可以把同一局部 kernel 扩展成多尺度分析。；t
 
 **对照阅读**
 
-#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#670 Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程、#140 curtain and ball / 多 buffer 布料物理实验
+#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#777 Vein Melter / self-feedback 脉络/枝晶动力系统、#670 Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程、#140 curtain and ball / 多 buffer 布料物理实验
 
 **边界与注意**
 
@@ -2340,7 +2350,7 @@ Common 定义 texture 访问宏 A/B/C/D、高斯核 G1/G2、heart 目标函数�
 
 **对照阅读**
 
-#463 Lover / 用反馈 buffer 模拟纸面曲线被心形场约束的情人节 shader、#855 The Chaos Factory / 太空、星云或天体视觉效果、#190 Interactive Shoal of fish / 交互式二维鱼群 shader、#360 2D Cloth / 极简 2D Verlet 布料模拟
+#463 Lover / 用反馈 buffer 模拟纸面曲线被心形场约束的情人节 shader、#855 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例、#190 Interactive Shoal of fish / 交互式二维鱼群 shader、#360 2D Cloth / 极简 2D Verlet 布料模拟
 
 **边界与注意**
 

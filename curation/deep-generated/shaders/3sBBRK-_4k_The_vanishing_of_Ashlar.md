@@ -20,8 +20,6 @@ draft_source: curation/generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md
 
 原始描述线索：The vanishing of Ashlar by NuSan, PC 4k intro made for Outline Online 2020
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
 代码结构初判为 buffer + image，复杂度为 high。
@@ -51,7 +49,7 @@ Pass 结构如下：
 
 ## 重写简介
 
-[4k] The vanishing of Ashlar 是一个[4k] The vanishing of Ashlar 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess / screen filter、audio / sound reactive。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+[4k] The vanishing of Ashlar 是一个 PC 4k intro 风格的路径追踪/解析几何演出案例。Buffer A 用多次 bounce path tracing 和 `box`、`frontocta`、`octaedge`、`insidedist` 组合 Ashlar 几何空间，Image pass 负责 bloom、调色和淡入淡出。它适合作为 demoscene 短代码、解析几何构造、音乐时间同步和演出节奏控制的学习样本。
 
 ## 可复用技巧
 
@@ -60,8 +58,6 @@ Pass 结构如下：
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000124-3sBBRK-_4k_The_vanishing_of_Ashlar/thumbnail.jpg
 - preview support limited by musicstream input
 

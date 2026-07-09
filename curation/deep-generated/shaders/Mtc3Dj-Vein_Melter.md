@@ -20,8 +20,6 @@ draft_source: curation/generated/shaders/Mtc3Dj-Vein_Melter.md
 
 原始描述线索：A dendritic dynamical system. Click to paint.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
 代码结构初判为 self-feedback buffer + image，复杂度为 medium。
@@ -50,7 +48,7 @@ Pass 结构如下：
 
 ## 重写简介
 
-Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 lighting / material shading、simulation / iterative state、postprocess / screen filter、audio / sound reactive。它还会采样 keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Vein Melter 是一个 self-feedback 脉络/枝晶动力系统。Buffer A 把 `xy` 当作方向/流场、`z` 当作 divergence-like 标量，`advect` 从上一帧 3x3 邻域采样并计算 curl、div、laplacian 和 blur，再用多步循环形成暗红脉络纹理。鼠标可注入扰动，Space 从噪声纹理 reset。它适合作为 dendritic feedback、advection 和可视化动力系统入门案例。
 
 ## 可复用技巧
 
@@ -59,8 +57,10 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 这是视觉动力系统，不是严格 reaction-diffusion、生物流体或医学脉管模拟。
+- Image pass 主要把 `xy` 长度染成暗红脉络，真正需要学习的是 Buffer A 状态更新而不是最终调色。
+- 鼠标和 Space 只负责扰动/reset，不能把它当成完整交互绘画系统。
+- 缩略图无法展示反馈场稳定过程，教学预览应包含 reset、鼠标注入和自然扩散三个阶段。
 - thumbnail: assets/love-top-1000/000134-Mtc3Dj-Vein_Melter/thumbnail.jpg
 
 ## 后续复查重点

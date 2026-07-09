@@ -54,7 +54,7 @@
 | #6 Rainforest / 程序化山地雨林渲染器 | 已深读，已有二次复查记录（reviewed_visual_and_code_restricted_rainforest_reprojection_quality） | 一个程序化山地雨林渲染器。它用 fbm 高度场塑造山谷和崖壁，用椭球 SDF 加噪声伪装远景树冠，用解析导数计算地形和云的法线，再通过云影、雾、调色和上一帧重投影形成稳定的摄影感画面。它不是多 pass 分层画山和树，而是一个大 Buff… | [doc](../../../deep-generated/shaders/4ttSWf-Rainforest.md) |
 | #595 Elephant / 复杂的 procedural SDF 象群场景 | 已深读，已有二次复查记录（reviewed_visual_and_code_elephant_sdf_restricted_runtime_issue） | 一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differential… | [doc](../../../deep-generated/shaders/4dKGWm-Elephant.md) |
 | #619 Shuto Highway 83 / 单 pass 程序化城市/高速道路 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3） | Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把城市拆成规则网格 DDA、建筑包围盒 raytrace、建筑内部 SDF、全局高速路 SDF、手写天空和多机位调度，最终在一个 Image pa… | [doc](../../../deep-generated/shaders/XdyyDV-Shuto_Highway_83.md) |
-| #811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层 | 已深读，已有二次复查记录（reviewed_visual_and_code） | Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云层。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal… | [doc](../../../deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md) |
+| #811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程 | 已深读，已有二次复查记录（reviewed_visual_and_code） | Space Glider 2020 VR 是一个把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程。Common 定义飞行器、行星、轨道、大气和地形数据结构；Buffer A 维护飞行/输入/状态逻辑；后续 buffer … | [doc](../../../deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md) |
 | #871 Non-Euclidean world / 以 face traversal 和 portal trans... | 已深读，已有二次复查记录（reviewed_visual_and_code_non_euclidean_keyboard_feedback） | Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的非欧几里得走廊场景。Buffer A 在多个 face 之间追踪射线和相机路径，生成柱体、拱门、地形、水面、激光… | [doc](../../../deep-generated/shaders/WsXcWn-Non-Euclidean_world.md) |
 | #498 Ishigami Kouko / 大型程序化漫画角色 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_programmatic_anime_portrait_preview_issue） | 一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发块面，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。 | [doc](../../../deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) |
 | #830 Wonderland / 单 pass SDF 童话 diorama | 已深读，已有二次复查记录（reviewed_visual_and_code_wonderland_sdf_diorama） | 一个单 pass SDF 童话 diorama。它用大量对象级 SDF 函数搭建 Alice/Wonderland 场景，通过 portal plane 在前景世界和传送门世界之间切换，并用 bounding-box bitmask、材质… | [doc](../../../deep-generated/shaders/W3fBR7-Wonderland.md) |
@@ -63,8 +63,8 @@
 
 - SDF 基元、布尔组合与 Raymarching：22 个。先读 #595 Elephant / 复杂的 procedural SDF 象群场景、#498 Ishigami Kouko / 大型程序化漫画角色 shader、#830 Wonderland / 单 pass SDF 童话 diorama，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
 - 地形、山谷、沙漠与自然场景：8 个。先读 #6 Rainforest / 程序化山地雨林渲染器、#726 ValleyRace / 面向速度感的多 pass 程序场景、#257 Homeward / 多 pass 峡谷飞行短片 shader，比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。
-- 星空、星云、行星与宇宙尺度：4 个。先读 #811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#63 Planet Shadertoy / 程序化行星飞行 demo、#879 Space Race / 大型单 pass 太空赛车 raymarch shader，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
-- 云、雾、烟与体积积分：3 个。先读 #496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#327 Morning Commute / 清晨列车通勤场景、#865 Rainy London / 太空、星云或天体视觉效果，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
+- 星空、星云、行星与宇宙尺度：4 个。先读 #811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#63 Planet Shadertoy / 程序化行星飞行 demo、#879 Space Race / 大型单 pass 太空赛车 raymarch shader，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
+- 云、雾、烟与体积积分：3 个。先读 #496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#327 Morning Commute / 清晨列车通勤场景、#865 Rainy London / 单 pass 雨夜伦敦街景 shader，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
 - 水体与海面：2 个。先读 #500 Venice / 夜间运河城市 SDF 场景、#83 Enscape Cube / 海面体积云与漂浮立方体的综合渲染器，比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。
 
 本章学习目标：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
@@ -83,12 +83,12 @@
 |---|---:|
 | 技术实现/几何生成/SDF_Raymarching | 44 |
 | 技术实现/运行能力/可完整预览 | 41 |
-| 技术实现/渲染与材质/法线_阴影_AO | 36 |
+| 技术实现/渲染与材质/法线_阴影_AO | 35 |
 | 技术实现/运行能力/依赖外部媒体 | 30 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 28 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 28 |
 | 技术实现/音视频与输入/纹理采样 | 26 |
-| 技术实现/渲染与材质/体积渲染 | 24 |
+| 技术实现/渲染与材质/体积渲染 | 25 |
 | 技术实现/状态与模拟/多 Pass 管线 | 23 |
 | 技术实现/程序信号/Hash_随机 | 21 |
 | 技术实现/后处理/色调映射 | 21 |
@@ -130,20 +130,20 @@
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层 | 5 | 封顶 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bl… |
+| #811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程 | 5 | 封顶 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bl… |
 | #63 Planet Shadertoy / 程序化行星飞行 demo | 5 | 封顶 | 大场景可以拆成独立求交模块，再由 maxd 控制遮挡顺序。；根据相机高度切换远景球体和近景地形，是行星 shader 的关键技巧。；环带可以用 hash + 体素步进生成小行星群… |
 | #879 Space Race / 大型单 pass 太空赛车 raymarch shader | 5 | 参考 | 同一条 path() 可以同时驱动镜头、主体运动、赛道坐标变换和 HUD 曲线，能让复杂场景保持同步。；glow trap 不需要真实体积光：在 raymarch 中记录到发光部… |
 | #960 I've seen... / Blade Runner 氛围的外星前哨/体素城市场景 | 5 | 参考 | 把外部纹理/音频/视频等输入当作可替换资源层。；大型场景组织、材质 ID、模块化与镜头：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。；技术实现/几何生成/解… |
 
 ### 云、雾、烟与体积积分（3）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/法线_阴影_AO、技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas... | 5 | 参考 | 把 Rayleigh/Mie 密度函数和云密度统一到 densities，后续散射积分就能同时处理天空和云。；视线 8 步、光线 4 步的低步数散射可以在单 pass 中保持可用… |
 | #327 Morning Commute / 清晨列车通勤场景 | 5 | 封顶 | 室内场景可以把“窗外强光 + 室内重复结构”作为主要视觉组织方式。；Godrays 单独放半分辨率 buffer，成本低且便于后期叠加。；深度信息不仅用于遮挡，也能驱动远景 bl… |
-| #865 Rainy London / 太空、星云或天体视觉效果 | 4 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用上一帧 buffer 做时间积累、反馈或稳定… |
+| #865 Rainy London / 单 pass 雨夜伦敦街景 shader | 4 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用上一帧 buffer 做时间积累、反馈或稳定… |
 
 ### 水体与海面（2）
 
@@ -204,7 +204,7 @@
 
 **对照阅读**
 
-#865 Rainy London / 太空、星云或天体视觉效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#257 Homeward / 多 pass 峡谷飞行短片 shader、#327 Morning Commute / 清晨列车通勤场景
+#865 Rainy London / 单 pass 雨夜伦敦街景 shader、#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#257 Homeward / 多 pass 峡谷飞行短片 shader、#327 Morning Commute / 清晨列车通勤场景
 
 **边界与注意**
 
@@ -242,7 +242,7 @@
 
 **对照阅读**
 
-#119 English Lane / 无限英式乡间小路场景系统、#101 Tree in the wind / 全程序的风中枫树场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
+#119 English Lane / 无限英式乡间小路场景系统、#101 Tree in the wind / 全程序的风中枫树场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程
 
 **边界与注意**
 
@@ -318,7 +318,7 @@ Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把�
 
 **对照阅读**
 
-#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#836 You Are Here / 程序化沙发静物场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#119 English Lane / 无限英式乡间小路场景系统
+#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#836 You Are Here / 程序化沙发静物场景、#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#119 English Lane / 无限英式乡间小路场景系统
 
 **边界与注意**
 
@@ -326,7 +326,7 @@ Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把�
 - WebGL 编译和运行都很重，首帧需要更长等待；本地截图用 9 秒 settle 才稳定出图。
 - 单文件规模很大，二次改写需要先按 trace、camera、material、city bits 拆模块理解。
 
-### #811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
+### #811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程
 
 - 原站：https://www.shadertoy.com/view/MdGfDG
 - 深读：[doc](../../../deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md)
@@ -338,7 +338,7 @@ Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把�
 
 **为什么读它**
 
-Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云层。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 keyboard、texture、volume 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Space Glider 2020 VR 是一个把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程。Common 定义飞行器、行星、轨道、大气和地形数据结构；Buffer A 维护飞行/输入/状态逻辑；后续 buffer 缓存地形、大气和云层采样；Image pass 合成地形、海面、天体、座舱、夜视和 VR 视角。它适合作为“复杂 shader 工程组织 / 行星飞行模拟 / 多 buffer 状态系统”的高阶案例。
 
 **做法拆解**
 
@@ -360,9 +360,9 @@ Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云�
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000130-MdGfDG-Space_Glider_2020_VR/thumbnail.jpg
+- preview support limited by volume input
+- large shader; manual follow-up recommended
 
 ### #871 Non-Euclidean world / 以 face traversal 和 portal trans...
 
@@ -394,7 +394,7 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 
 **对照阅读**
 
-#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#256 Turn n' Burn / 多 pass 飞行演示 shader
+#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#256 Turn n' Burn / 多 pass 飞行演示 shader
 
 **边界与注意**
 
@@ -470,7 +470,7 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#208 Tokyo / 雨夜东京街景 shader、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#208 Tokyo / 雨夜东京街景 shader、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -508,7 +508,7 @@ Image pass 超过 1400 行，Sound pass 生成风声。场景由多个成熟模�
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#101 Tree in the wind / 全程序的风中枫树场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -622,7 +622,7 @@ Buffer A 是主渲染，Image pass 做景深后处理。mapLadyBug 用多个 ell
 
 **对照阅读**
 
-#83 Enscape Cube / 海面体积云与漂浮立方体的综合渲染器、#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#830 Wonderland / 单 pass SDF 童话 diorama
+#83 Enscape Cube / 海面体积云与漂浮立方体的综合渲染器、#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#830 Wonderland / 单 pass SDF 童话 diorama
 
 **边界与注意**
 
@@ -698,7 +698,7 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#101 Tree in the wind / 全程序的风中枫树场景、#871 Non-Euclidean world / 以 face traversal 和 portal trans...
+#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#101 Tree in the wind / 全程序的风中枫树场景、#871 Non-Euclidean world / 以 face traversal 和 portal trans...
 
 **边界与注意**
 
@@ -812,7 +812,7 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 
 **对照阅读**
 
-#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -888,7 +888,7 @@ I've seen... 是一个 Blade Runner 氛围的外星前哨/体素城市场景。�
 
 **对照阅读**
 
-#865 Rainy London / 太空、星云或天体视觉效果、#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
+#865 Rainy London / 单 pass 雨夜伦敦街景 shader、#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 
@@ -926,7 +926,7 @@ I've seen... 是一个 Blade Runner 氛围的外星前哨/体素城市场景。�
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#257 Homeward / 多 pass 峡谷飞行短片 shader
+#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#101 Tree in the wind / 全程序的风中枫树场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#257 Homeward / 多 pass 峡谷飞行短片 shader
 
 **边界与注意**
 
@@ -1002,7 +1002,7 @@ CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/�
 
 **对照阅读**
 
-#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#327 Morning Commute / 清晨列车通勤场景
+#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#327 Morning Commute / 清晨列车通勤场景
 
 **边界与注意**
 
@@ -1078,7 +1078,7 @@ Image + Common。Common 里放旋转、随机哈希、面板/太阳能板/六边
 
 **对照阅读**
 
-#879 Space Race / 大型单 pass 太空赛车 raymarch shader、#332 Columns and Lights / 程序化地下柱廊 raymarch、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
+#879 Space Race / 大型单 pass 太空赛车 raymarch shader、#332 Columns and Lights / 程序化地下柱廊 raymarch、#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 
@@ -1154,7 +1154,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#101 Tree in the wind / 全程序的风中枫树场景、#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#256 Turn n' Burn / 多 pass 飞行演示 shader
+#101 Tree in the wind / 全程序的风中枫树场景、#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#256 Turn n' Burn / 多 pass 飞行演示 shader
 
 **边界与注意**
 
@@ -1192,7 +1192,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景、#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...
+#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#726 ValleyRace / 面向速度感的多 pass 程序场景、#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...
 
 **边界与注意**
 
@@ -1303,7 +1303,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -1340,7 +1340,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#6 Rainforest / 程序化山地雨林渲染器、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#6 Rainforest / 程序化山地雨林渲染器、#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#101 Tree in the wind / 全程序的风中枫树场景
 
 **边界与注意**
 
@@ -1378,7 +1378,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程
 
 **边界与注意**
 
@@ -1530,7 +1530,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#6 Rainforest / 程序化山地雨林渲染器、#119 English Lane / 无限英式乡间小路场景系统
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#6 Rainforest / 程序化山地雨林渲染器、#119 English Lane / 无限英式乡间小路场景系统
 
 **边界与注意**
 
@@ -1762,7 +1762,7 @@ Voronoi 最近点可以给对象 id，次近距离差可以给街道/边界。�
 - 楼体是 Voronoi 等值面伪建筑，不是真正可进入的城市几何。
 - 高度不连续仍然会带来步进误差，代码只是为当前视角做了补偿。
 
-### #673 Matroshka! / 以程序几何为核心的三维 shader
+### #673 Matroshka! / 复杂程序化俄罗斯套娃 SDF 角色/物件 shader
 
 - 原站：https://www.shadertoy.com/view/XlcSzM
 - 深读：[doc](../../../deep-generated/shaders/XlcSzM-Matroshka_.md)
@@ -1774,7 +1774,7 @@ Voronoi 最近点可以给对象 id，次近距离差可以给街道/边界。�
 
 **为什么读它**
 
-Matroshka! 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Matroshka! 是一个复杂程序化俄罗斯套娃 SDF 角色/物件 shader。MatroshkaDist、MatroshkaTop、MatroshkaBottom 和 SplitMatroshkaDist 用 sphere、capped cylinder、smooth min/max 构造外壳、上下分离和内部小套娃；Face/Eyes/Hair/Scarf/Flower/RoseTex/Kremlin 负责全部程序贴花和民俗装饰。它适合学习复杂对象程序建模与程序贴花。
 
 **做法拆解**
 
@@ -1792,15 +1792,15 @@ Matroshka! 是一个以程序几何为核心的三维 shader。代码结构属�
 
 **对照阅读**
 
-#836 You Are Here / 程序化沙发静物场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#865 Rainy London / 太空、星云或天体视觉效果、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
+#836 You Are Here / 程序化沙发静物场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#865 Rainy London / 单 pass 雨夜伦敦街景 shader、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000146-XlcSzM-Matroshka_/thumbnail.jpg
+- preview support limited by musicstream input
+- large shader; manual follow-up recommended
 
-### #865 Rainy London / 太空、星云或天体视觉效果
+### #865 Rainy London / 单 pass 雨夜伦敦街景 shader
 
 - 原站：https://www.shadertoy.com/view/XdSGDc
 - 深读：[doc](../../../deep-generated/shaders/XdSGDc-Rainy_London.md)
@@ -1812,7 +1812,7 @@ Matroshka! 是一个以程序几何为核心的三维 shader。代码结构属�
 
 **为什么读它**
 
-Rainy London 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、temporal feedback / accumulation。它还会采样 musicstream、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Rainy London 是一个单 pass 雨夜伦敦街景 shader。MapToScene 用手写 SDF/box 组合 pavement、bollard、fence、cab、bus、bus shelter 和 railings，Render 使用视角投影纹理模糊、多光源、湿地二次反射和 12 层 rain sheets 组成雨夜氛围。musicstream 更像雨声背景，核心学习价值是 SDF 城市模型、湿路反射、雨幕拾光和局部灯光组织。
 
 **做法拆解**
 
@@ -1830,13 +1830,12 @@ Rainy London 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#960 I've seen... / Blade Runner 氛围的外星前哨/体素城市场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
+#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#960 I've seen... / Blade Runner 氛围的外星前哨/体素城市场景、#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000124-XdSGDc-Rainy_London/thumbnail.jpg
+- preview support limited by musicstream input
 
 ### #852 Glow City / 基于 grid DDA 的程序城市夜景 shader
 
@@ -1868,7 +1867,7 @@ castRay(vec3 eye, vec3 ray) 是主渲染器。它先确定相机所在 grid cell
 
 **对照阅读**
 
-#865 Rainy London / 太空、星云或天体视觉效果、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#878 Morning city / 无 SDF、无贴图的程序城市 shader、#496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...
+#865 Rainy London / 单 pass 雨夜伦敦街景 shader、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#878 Morning city / 无 SDF、无贴图的程序城市 shader、#496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...
 
 **边界与注意**
 
@@ -1944,7 +1943,7 @@ castRay(vec3 eye, vec3 ray) 是主渲染器。它先确定相机所在 grid cell
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#208 Tokyo / 雨夜东京街景 shader、#327 Morning Commute / 清晨列车通勤场景、#496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...
+#811 Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程、#208 Tokyo / 雨夜东京街景 shader、#327 Morning Commute / 清晨列车通勤场景、#496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...
 
 **边界与注意**
 

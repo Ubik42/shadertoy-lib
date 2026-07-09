@@ -164,7 +164,7 @@
 |---|---:|---|---|
 | #100 Interstellar / 高效的星场穿越效果 | 2 | 核心 | 用“2D 网格 + 每格随机深度”替代全量星体循环，能快速生成大量星点。；星点权重可由格子内局部坐标控制，避免为每颗星保存半径。；RGB 在深度上错相可以制造廉价的速度拖影。 |
 | #472 Nebula Explained / 极短的反馈式体积星云 shader | 3 | 案例 | code-golf 场景常把“噪声 + gyroid + 反比分母”压成一行来生成高亮丝状体积。；反馈 buffer 不只用于累积，也能通过通道错位产生低成本色差。；随机纹理抖动… |
-| #733 Warp Speed 2 / 太空、星云或天体视觉效果 | 2 | 案例 | 把外部纹理/音频/视频等输入当作可替换资源层。；星空、星云、行星与宇宙尺度：学习星点、分形星云、球面行星、大气边缘和空间构图。；技术实现/几何生成/SDF_Raymarching… |
+| #733 Warp Speed 2 / 单 pass 短代码 warp/starfield shader | 2 | 案例 | 把外部纹理/音频/视频等输入当作可替换资源层。；星空、星云、行星与宇宙尺度：学习星点、分形星云、球面行星、大气边缘和空间构图。；技术实现/几何生成/SDF_Raymarching… |
 
 ### SDF 基元、布尔组合与 Raymarching（3）
 
@@ -268,9 +268,8 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000130-4lVGRy-Orbital_Flights/thumbnail.jpg
+- large shader; manual follow-up recommended
 
 ### #749 Protoplanet / 程序 crater 行星
 
@@ -986,9 +985,9 @@ Aurora Explorer [re] 是一个交互式体积分形探索 shader。Buffer A 保�
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-4dtSzX-Aurora_Explorer_re_/thumbnail.jpg
+- 默认静帧不能代表完整效果，作者也提示至少观察约 1 分钟；教学预览应录制键鼠移动后的体积场变化。
+- Buffer A 是相机状态机，不是流体、粒子或物理反馈；不要把 self-feedback 结构误读成模拟系统。
+- raytrace 原始标签更接近碰撞/反射求交描述，不代表随机路径追踪或多 bounce path tracer。
 
 ### #7 Star Nest / 体积化的 kaliset 分形星云 shader
 
@@ -1286,6 +1285,12 @@ galaxy spirals: ellipmod +Perlin 用“倾斜椭圆边界 + 噪声调制”生�
 
 #831 Space Orb / 2D 风格化行星 renderer、#527 Cartoon Galaxy / 可调参数的体积卡通星系、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#749 Protoplanet / 程序 crater 行星
 
+**边界与注意**
+
+- 这是二维解析密度图案，不是三维星云体积、真实 N-body 星系模拟或流体求解。
+- 标题写 Perlin，但源码实际依赖外部 value/noise texture；复用时要确认噪声资源和采样模式。
+- Buffer A 只保存键盘 UI 模式，不代表时间反馈模拟。
+
 ### #31 [NV15] Space Curvature / 空间弯曲主题的科幻 shader
 
 - 原站：https://www.shadertoy.com/view/llj3Rz
@@ -1392,7 +1397,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 
 **对照阅读**
 
-#38 Simplicity Galaxy / 音乐响应的分形星云 shader、#916 Night's Backbone / 纯程序化银河生成样本、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#733 Warp Speed 2 / 太空、星云或天体视觉效果
+#38 Simplicity Galaxy / 音乐响应的分形星云 shader、#916 Night's Backbone / 纯程序化银河生成样本、#931 Aurora Explorer [re] / 交互式体积分形探索 shader、#733 Warp Speed 2 / 单 pass 短代码 warp/starfield shader
 
 **边界与注意**
 
@@ -1430,7 +1435,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 
 **对照阅读**
 
-#733 Warp Speed 2 / 太空、星云或天体视觉效果、#371 [NV15] Impact / 包含自生成音频的行星撞击短片、#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#31 [NV15] Space Curvature / 空间弯曲主题的科幻 shader
+#733 Warp Speed 2 / 单 pass 短代码 warp/starfield shader、#371 [NV15] Impact / 包含自生成音频的行星撞击短片、#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#31 [NV15] Space Curvature / 空间弯曲主题的科幻 shader
 
 **边界与注意**
 
@@ -1514,7 +1519,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 - 代码较长且参数经验化，定向美术调整需要拆出模块。
 - 注释提到 AMD/Linux fwidth 相关 bug，跨平台预览要关注导数路径。
 
-### #733 Warp Speed 2 / 太空、星云或天体视觉效果
+### #733 Warp Speed 2 / 单 pass 短代码 warp/starfield shader
 
 - 原站：https://www.shadertoy.com/view/4tjSDt
 - 深读：[doc](../../../deep-generated/shaders/4tjSDt-Warp_Speed_2.md)
@@ -1526,7 +1531,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 
 **为什么读它**
 
-Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Warp Speed 2 是一个单 pass 短代码 warp/starfield shader。它沿视线做约百步深度采样，在每个采样点用 abs(p * 2.04) / dot(p,p) - .9 一类混沌 folding 生成密度，再累积亮度和颜色形成高速星云隧道。metadata 中的 musicstream 没有被源码采样，画面主线是时间驱动的 folding 体积感。
 
 **做法拆解**
 
@@ -1548,9 +1553,8 @@ Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000140-4tjSDt-Warp_Speed_2/thumbnail.jpg
+- preview support limited by musicstream input
 
 ### #929 BlackHole / 朴素黑洞引力弯曲 shader
 
@@ -1696,7 +1700,7 @@ map(vec3 p) 是整个效果的形状函数。它先按 z 和 x/y 对坐标做扭
 
 **对照阅读**
 
-#929 BlackHole / 朴素黑洞引力弯曲 shader、#100 Interstellar / 高效的星场穿越效果、#733 Warp Speed 2 / 太空、星云或天体视觉效果、#472 Nebula Explained / 极短的反馈式体积星云 shader
+#929 BlackHole / 朴素黑洞引力弯曲 shader、#100 Interstellar / 高效的星场穿越效果、#733 Warp Speed 2 / 单 pass 短代码 warp/starfield shader、#472 Nebula Explained / 极短的反馈式体积星云 shader
 
 **边界与注意**
 

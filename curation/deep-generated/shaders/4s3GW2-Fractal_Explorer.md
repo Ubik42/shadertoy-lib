@@ -63,8 +63,6 @@ Fractal Explorer 是一个交互式分形空间漫游器。它用 Buffer A/B 保
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000141-4s3GW2-Fractal_Explorer/thumbnail.jpg
 - preview support limited by musicstream input
 

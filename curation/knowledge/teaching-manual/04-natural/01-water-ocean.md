@@ -252,9 +252,9 @@ Where the River Goes (+ PostFX) 是一个程序化河流漫游场景。Buffer A 
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000121-XdG3zd-Where_the_River_Goes_PostFX_/thumbnail.jpg
+- Image pass 带有 musicstream metadata，但核心 GLSL 未采样该音频；预览重点应检查本地纹理映射、DOF 和 bloom 链路。
+- large shader; manual follow-up recommended
 
 ### #623 Moana Water Shader / 可交互的体积水体 shader
 
@@ -1235,6 +1235,12 @@ get_voronoi_texture() 把极坐标、双层 Voronoi 和环形噪声混在一起�
 **对照阅读**
 
 #624 Castaway / 海滩与浅海完整场景 shader、#623 Moana Water Shader / 可交互的体积水体 shader、#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader、#649 La calanque / 峡湾浅海 raymarch shader
+
+**边界与注意**
+
+- 这是风格化动漫水花，不是物理水动力、SPH、FLIP 或真实粒子溅射模拟。
+- Buffer A 是相机状态，不保存水花状态；键鼠只改变观察方式，不改变特效形态。
+- 圆柱、球体和局部 SDF 只是水柱/水雾的图形近似，近距离或自由视角下会暴露简化。
 
 ### #337 Lonely Waters / 轻量程序海洋 shader
 

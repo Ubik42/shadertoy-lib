@@ -20,8 +20,6 @@ draft_source: curation/generated/shaders/4dtSzX-Aurora_Explorer_re_.md
 
 原始描述线索：Must watch for at least 1 minute! Controls: WASD/Arrows, Shift, Space, Mouse!
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
 代码结构初判为 self-feedback buffer + image，复杂度为 medium。
@@ -63,8 +61,9 @@ Aurora Explorer [re] 是一个交互式体积分形探索 shader。Buffer A 保�
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 默认静帧不能代表完整效果，作者也提示至少观察约 1 分钟；教学预览应录制键鼠移动后的体积场变化。
+- Buffer A 是相机状态机，不是流体、粒子或物理反馈；不要把 self-feedback 结构误读成模拟系统。
+- `raytrace` 原始标签更接近碰撞/反射求交描述，不代表随机路径追踪或多 bounce path tracer。
 - thumbnail: assets/love-top-1000/000119-4dtSzX-Aurora_Explorer_re_/thumbnail.jpg
 
 ## 后续复查重点

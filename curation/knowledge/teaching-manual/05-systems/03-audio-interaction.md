@@ -231,7 +231,7 @@
 
 **对照阅读**
 
-#417 Techno Song (sound) / GPU techno song + 可视化界面、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#616 Homecomputer / SoundCloud 音乐可视化 shader
+#417 Techno Song (sound) / GPU techno song + 可视化界面、#863 3D Audio Visualizer / 真正依赖 musicstream FFT 的 3D 音频可视化...、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#616 Homecomputer / SoundCloud 音乐可视化 shader
 
 **边界与注意**
 
@@ -269,7 +269,7 @@
 
 **对照阅读**
 
-#480 Abandoned base / 带程序化音频的废弃基地走廊、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#766 The Sanctuary / “氛围音乐驱动视觉”的代表样本、#928 Cell / 受音乐频段驱动的有机细胞管线 shader
+#480 Abandoned base / 带程序化音频的废弃基地走廊、#863 3D Audio Visualizer / 真正依赖 musicstream FFT 的 3D 音频可视化...、#766 The Sanctuary / “氛围音乐驱动视觉”的代表样本、#928 Cell / 受音乐频段驱动的有机细胞管线 shader
 
 **边界与注意**
 
@@ -421,7 +421,7 @@ Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复�
 
 **对照阅读**
 
-#480 Abandoned base / 带程序化音频的废弃基地走廊、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#766 The Sanctuary / “氛围音乐驱动视觉”的代表样本
+#480 Abandoned base / 带程序化音频的废弃基地走廊、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#863 3D Audio Visualizer / 真正依赖 musicstream FFT 的 3D 音频可视化...、#766 The Sanctuary / “氛围音乐驱动视觉”的代表样本
 
 **边界与注意**
 
@@ -497,7 +497,7 @@ Hilbert curve 可把一维音频频谱铺到二维 LED 屏，保留局部连续�
 
 **对照阅读**
 
-#616 Homecomputer / SoundCloud 音乐可视化 shader、#123 oilArt / 把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成...、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch
+#616 Homecomputer / SoundCloud 音乐可视化 shader、#123 oilArt / 把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成...、#863 3D Audio Visualizer / 真正依赖 musicstream FFT 的 3D 音频可视化...、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch
 
 **边界与注意**
 
@@ -534,7 +534,7 @@ Homecomputer 是一个 SoundCloud 音乐可视化 shader。它把音频频谱先
 
 **对照阅读**
 
-#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线、#123 oilArt / 把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成...、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch
+#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线、#123 oilArt / 把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成...、#863 3D Audio Visualizer / 真正依赖 musicstream FFT 的 3D 音频可视化...、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch
 
 **边界与注意**
 
@@ -572,7 +572,7 @@ Image pass 加 Sound pass。Image 中 xoffset(z) 让走廊中心随 z 缓慢左�
 
 **对照阅读**
 
-#766 The Sanctuary / “氛围音乐驱动视觉”的代表样本、#949 My First Shader Sound / 完整的 shader sound 示例、#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果
+#766 The Sanctuary / “氛围音乐驱动视觉”的代表样本、#949 My First Shader Sound / 完整的 shader sound 示例、#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#863 3D Audio Visualizer / 真正依赖 musicstream FFT 的 3D 音频可视化...
 
 **边界与注意**
 
@@ -610,7 +610,7 @@ Image pass 加 Sound pass。Image 中 xoffset(z) 让走廊中心随 z 缓慢左�
 
 **对照阅读**
 
-#863 3D Audio Visualizer / 火焰、能量或发光体效果、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#949 My First Shader Sound / 完整的 shader sound 示例、#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线
+#863 3D Audio Visualizer / 真正依赖 musicstream FFT 的 3D 音频可视化...、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#949 My First Shader Sound / 完整的 shader sound 示例、#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线
 
 **边界与注意**
 
@@ -618,7 +618,7 @@ Image pass 加 Sound pass。Image 中 xoffset(z) 让走廊中心随 z 缓慢左�
 - Raymarche() 的 step 参数没有实际使用，循环步数固定为 64。
 - 只有频谱驱动，没有节拍检测或长期音频状态记忆。
 
-### #863 3D Audio Visualizer / 火焰、能量或发光体效果
+### #863 3D Audio Visualizer / 真正依赖 musicstream FFT 的 3D 音频可视化...
 
 - 原站：https://www.shadertoy.com/view/dtl3Dr
 - 深读：[doc](../../../deep-generated/shaders/dtl3Dr-3D_Audio_Visualizer.md)
@@ -630,7 +630,7 @@ Image pass 加 Sound pass。Image 中 xoffset(z) 让走廊中心随 z 缓慢左�
 
 **为什么读它**
 
-3D Audio Visualizer 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、temporal feedback / accumulation。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+3D Audio Visualizer 是一个真正依赖 musicstream FFT 的 3D 音频可视化 shader。getLevel、logisticAmp、getPitch 和 getVol 从频谱中提取音量、频段和音高响应，再把这些特征映射到重复 3D box grid 的亮度、颜色和深度分布。没有音频纹理时核心效果会退化，因此它适合作为本地音频支持和 FFT 到空间布局映射的回归样本。
 
 **做法拆解**
 
@@ -652,9 +652,8 @@ Image pass 加 Sound pass。Image 中 xoffset(z) 让走廊中心随 z 缓慢左�
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000125-dtl3Dr-3D_Audio_Visualizer/thumbnail.jpg
+- preview support limited by musicstream input
 
 ### #996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch
 
@@ -686,7 +685,7 @@ Inercia Royaliptic 是一个依赖外部 musicstream 的抽象音频反应 rayma
 
 **对照阅读**
 
-#863 3D Audio Visualizer / 火焰、能量或发光体效果、#418 Starleidoscope / 音乐驱动的星空万花筒、#405 4D Beats / 音频同步的 4D 网格发光 shader、#806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化
+#863 3D Audio Visualizer / 真正依赖 musicstream FFT 的 3D 音频可视化...、#418 Starleidoscope / 音乐驱动的星空万花筒、#405 4D Beats / 音频同步的 4D 网格发光 shader、#806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化
 
 **边界与注意**
 
@@ -762,7 +761,7 @@ TunnelCenter(z) 用正弦函数让隧道中心随 z 摆动，GetAngle 把角度�
 
 **对照阅读**
 
-#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#440 ♫ Sailing Beyond - Hyper Tunnel / demoscene 风格的音乐隧道 shader、#418 Starleidoscope / 音乐驱动的星空万花筒
+#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#863 3D Audio Visualizer / 真正依赖 musicstream FFT 的 3D 音频可视化...、#440 ♫ Sailing Beyond - Hyper Tunnel / demoscene 风格的音乐隧道 shader、#418 Starleidoscope / 音乐驱动的星空万花筒
 
 **边界与注意**
 
@@ -800,7 +799,7 @@ TunnelCenter(z) 用正弦函数让隧道中心随 z 摆动，GetAngle 把角度�
 
 **对照阅读**
 
-#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#418 Starleidoscope / 音乐驱动的星空万花筒
+#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader、#863 3D Audio Visualizer / 真正依赖 musicstream FFT 的 3D 音频可视化...、#418 Starleidoscope / 音乐驱动的星空万花筒
 
 **边界与注意**
 
@@ -838,7 +837,7 @@ TunnelCenter(z) 用正弦函数让隧道中心随 z 摆动，GetAngle 把角度�
 
 **对照阅读**
 
-#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#480 Abandoned base / 带程序化音频的废弃基地走廊、#863 3D Audio Visualizer / 火焰、能量或发光体效果
+#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#480 Abandoned base / 带程序化音频的废弃基地走廊、#863 3D Audio Visualizer / 真正依赖 musicstream FFT 的 3D 音频可视化...
 
 **边界与注意**
 
@@ -876,7 +875,7 @@ VJ shader 可直接以 BPM beat time 作为主时间轴，而不是连续秒数�
 
 **对照阅读**
 
-#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#405 4D Beats / 音频同步的 4D 网格发光 shader、#418 Starleidoscope / 音乐驱动的星空万花筒、#863 3D Audio Visualizer / 火焰、能量或发光体效果
+#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#405 4D Beats / 音频同步的 4D 网格发光 shader、#418 Starleidoscope / 音乐驱动的星空万花筒、#863 3D Audio Visualizer / 真正依赖 musicstream FFT 的 3D 音频可视化...
 
 **边界与注意**
 
@@ -1104,7 +1103,7 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 
 **对照阅读**
 
-#418 Starleidoscope / 音乐驱动的星空万花筒、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#388 Hexagone / 音频反应的六角线网 shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果
+#418 Starleidoscope / 音乐驱动的星空万花筒、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#388 Hexagone / 音频反应的六角线网 shader、#863 3D Audio Visualizer / 真正依赖 musicstream FFT 的 3D 音频可视化...
 
 **边界与注意**
 
