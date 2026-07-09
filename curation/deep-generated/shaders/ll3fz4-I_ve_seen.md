@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/ll3fz4-I_ve_seen.md
 
 ## 视觉判断
 
-初步视觉判断：I've seen... 主要归入 space-astronomy: 太空 / 星云 / 行星；fire-energy: 火焰 / 能量 / 发光体；architecture-city: 建筑 / 城市 / 室内。
+这是一个 Blade Runner 氛围的外星前哨/体素城市场景，画面由三套交错 voxel 网格、低太阳/月面、红色熔岩裂缝、远处建筑剪影和镜头光斑组成。它应作为“科幻体素城市 / analytic ray tracing / 氛围场景组织”案例学习，不是音频或普通星云背景。
 
 原始标签包括：raytracing, grid, voxel, planet, stars, city, replicant。
 

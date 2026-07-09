@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md
 
 ## 视觉判断
 
-视觉判断：Where the River Goes (+ PostFX) 主要归入 river-lake: 河流 / 溪谷水体；terrain-nature: 地形 / 自然景观；sky-atmosphere: 天空 / 远雾；postprocess-image: 景深 / bloom / 调色。它不是状态流体模拟，而是高度场河谷、程序水面和多 pass 后处理组合。
+这是一个程序化河流漫游场景，画面主体是河谷高度场、浅水水面、远处天空雾气和镜头后处理。它适合归入“水体与海面 / 高度场自然场景 / 多 pass 景深后处理”，不应按 `flow` 和 `advection` 标签误归为状态流体模拟。
 
 原始标签包括：water, flow, advection。
 

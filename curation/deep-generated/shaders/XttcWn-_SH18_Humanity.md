@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/XttcWn-_SH18_Humanity.md
 
 ## 视觉判断
 
-初步视觉判断：[SH18] Humanity 主要归入 water-ocean: 水体 / 海面；space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理；architecture-city: 建筑 / 城市 / 室内；creature-character: 生物 / 角色 / 有机体；ui-text-game: 文字 / UI / 游戏；postprocess-image: 后处理 / 图像滤镜。
+这是一个全球尺度生态/气候叙事模拟，主线是板块抬升与侵蚀、气压/温度/风场、水汽和 CO2 平流、生态种群以及人类扩张的多 buffer 系统。它应作为“科学叙事 + 多场模拟 + 交互可视化层”学习，水体、城市和生命都只是地球系统中的子层。
 
 原始标签包括：game, simulation, global, earth, wind, human, erosion, predator, prey, ecology, climate, sh18, tectonic。
 

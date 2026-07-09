@@ -40,7 +40,7 @@
 | 692 | Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 5 | reference | Desert Passage II 是一个把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 raymarch demo。它对 AI 检索的价值不只是沙漠视觉，而是展示 Shadertoy 多 pass 中如何用 cubemap face 模拟体素/函数缓存，用额外显存换 Image pass 运行速度。 | [doc](../../deep-generated/shaders/WdGcDt-Desert_Passage_II.md) |
 | 539 | Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 5 | reference | 一个把小型 FFHQ 生成器完整写进 GLSL 的 shader。它用多 pass 纹理保存中间特征图，将 32 维潜变量经过 dense、三层上采样卷积和 1x1 RGB 卷积，生成一格格 32x32 人脸。 | [doc](../../deep-generated/shaders/WtXfDs-Face_Generator_.md) |
 | 562 | Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader | 3 | core | 一个反馈驱动的蓝绿色星云/下沉空间 shader。它把多层 hash 星点、扭曲 UV、中心放射光和上一帧反馈叠加起来，再用距离相关 mip 采样让边缘漂移模糊。 | [doc](../../deep-generated/shaders/MsVfWy-Sinking.md) |
-| 827 | ♫ Neuron proximitors / ♫ Neuron proximitors 是一个音频驱动的 G... | 4 | core | ♫ Neuron proximitors 是一个音频驱动的 GPU 点状态网络。Buffer A 用前 64 行维护点的位置、速度、最近邻目标和音量采样；Image pass 读取这些状态，把点和最近邻线段画成会随音乐触发的发光关系图。它适合作为“buffer 存粒子状态 + 音频控制拓扑连接”的学习案例。 | [doc](../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) |
+| 827 | ♫ Neuron proximitors / 音频驱动的 GPU 点状态网络 | 4 | core | ♫ Neuron proximitors 是一个音频驱动的 GPU 点状态网络。Buffer A 用前 64 行维护点的位置、速度、最近邻目标和音量采样；Image pass 读取这些状态，把点和最近邻线段画成会随音乐触发的发光关系图。它适合作为“buffer 存粒子状态 + 音频控制拓扑连接”的学习案例。 | [doc](../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) |
 | 76 | Liquid Toy / 这是一个“假流体高度场”范例 | 4 | advanced | 这是一个“假流体高度场”范例。它没有解 Navier-Stokes，也没有速度场、压力投影或不可压约束，而是把单通道灰度当成液体厚度：每帧向高度图注入一个圆，用上一帧高度梯度推挤采样坐标，再叠加噪声流场和时间衰减。最后通过差分法线、高光、背光和薄膜彩边，把灰度反馈图伪装成一团油墨状液体。 学习时可以把它看作三层： 1. 状态层：Buffer A 保存会衰减… | [doc](../../deep-generated/shaders/fljBWc-Liquid_Toy.md) |
 
 ### 本章完整索引
@@ -56,7 +56,7 @@
 | 692 | Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 94 | [doc](../../deep-generated/shaders/WdGcDt-Desert_Passage_II.md) |
 | 539 | Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 93 | [doc](../../deep-generated/shaders/WtXfDs-Face_Generator_.md) |
 | 562 | Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 3 | core | 89 | [doc](../../deep-generated/shaders/MsVfWy-Sinking.md) |
-| 827 | ♫ Neuron proximitors / ♫ Neuron proximitors 是一个音频驱动的 G... | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | core | 89 | [doc](../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) |
+| 827 | ♫ Neuron proximitors / 音频驱动的 GPU 点状态网络 | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | core | 89 | [doc](../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) |
 | 76 | Liquid Toy / 这是一个“假流体高度场”范例 | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/fljBWc-Liquid_Toy.md) |
 
 ## 5.2 流体、粒子、反应扩散与元胞自动机
@@ -86,13 +86,13 @@
 
 | 序号 | Shader | 难度 | 角色 | 为什么读 | 文档 |
 |---:|---|---:|---|---|---|
-| 925 | [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟 | 5 | capstone | [SH18] Humanity 是一个全球尺度生态/气候叙事模拟。代码结构属于 multi-buffer feedback renderer，主要技术线索包括板块与水力侵蚀、气压/温度/风场、水汽与 CO2 平流、生态种群迭代、键盘可视化层切换，以及地图展开/球体重包裹的叙事镜头。musicstream 是外部配乐元数据，本地 GLSL 未采样音频。 | [doc](../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
+| 925 | [SH18] Humanity / 全球尺度生态/气候叙事模拟 | 5 | capstone | [SH18] Humanity 是一个全球尺度生态/气候叙事模拟。代码结构属于 multi-buffer feedback renderer，主要技术线索包括板块与水力侵蚀、气压/温度/风场、水汽与 CO2 平流、生态种群迭代、键盘可视化层切换，以及地图展开/球体重包裹的叙事镜头。musicstream 是外部配乐元数据，本地 GLSL 未采样音频。 | [doc](../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
 | 917 | 3D Water Box / 3D SPH 水箱流体模拟 | 5 | reference | 3D Water Box 是一个 3D SPH 水箱流体模拟。它最有价值的地方不是单纯画出蓝色水面，而是展示了如何在二维贴图里编码三维网格、每格压缩多个粒子、分阶段计算密度和受力，再在最终 pass 中用密度追踪、法线估计、反射折射和吸收衰减把模拟结果渲染成透明水体。 这类 shader 适合放在教学手册的“GPU 状态模拟”和“透明液体材质”交叉章节里：… | [doc](../../deep-generated/shaders/dscfRf-3D_Water_Box.md) |
 | 304 | Wave Propagation Effect / 经典二维水波传播示例 | 3 | tutorial | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
 | 621 | Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader | 5 | reference | SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密度、力和协方差，把每个粒子重建成沿局部协方差拉伸的椭球，再通过密度法线、折射、吸收和 cubemap 反射得到透明液体表面。 | [doc](../../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) |
 | 682 | Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 5 | reference | Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的基础案例。它不依赖外部纹理，只依赖反馈顺序和鼠标输入；复刻时优先保留状态打包、三次 solver 推进和鼠标 trail 注入，调色可以后置替换。 | [doc](../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) |
 | 722 | Biological Particles / 高度压缩的多缓冲生态模拟 | 5 | reference | Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 simulation，而不是普通粒子特效。 | [doc](../../deep-generated/shaders/3tBGzh-Biological_Particles.md) |
-| 771 | Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模... | 5 | reference | Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把水流模型压缩在 256x256 高度图上，通过四方向 outflow 做湖泊和河流传播，再把模拟结果作为 heightfield 渲染。对知识库来说，它比普通山水图更适合作为“格点水流模拟 + 高度场渲染”的案例。 | [doc](../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
+| 771 | Mountains & Lakes / “可看见边界的水文模拟 diorama” | 5 | reference | Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把水流模型压缩在 256x256 高度图上，通过四方向 outflow 做湖泊和河流传播，再把模拟结果作为 heightfield 渲染。对知识库来说，它比普通山水图更适合作为“格点水流模拟 + 高度场渲染”的案例。 | [doc](../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
 | 855 | The Chaos Factory / 太空、星云或天体视觉效果 | 5 | reference | The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 tex… | [doc](../../deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) |
 | 923 | Towers of Life / 把 Conway's Game of Life 历史堆叠成三维... | 5 | tutorial | Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔的 shader。Buffer B 控制 tick/reset，Buffer A 用 bit packing 保存 64x64 棋盘和多代历史，Image pass 通过 DDA 遍历体素体并提供鼠标/二维视图切换。适合作为“元胞自动机可视化”“feed… | [doc](../../deep-generated/shaders/MsXfRH-Towers_of_Life.md) |
 | 458 | SmoothLife(L) / SmoothLife 连续细胞自动机实现 | 4 | tutorial | 一个 SmoothLife 连续细胞自动机实现。它在反馈 buffer 中持续保存细胞场和卷积统计，使用内盘/外环平均密度进入平滑 sigmoid 规则，产生比离散 Life 更连续的游走细胞、丝带和收缩网络。 | [doc](../../deep-generated/shaders/XtdSDn-SmoothLife_L_.md) |
@@ -109,13 +109,13 @@
 
 | 序号 | Shader | 主章节 | 难度 | 角色 | 优先级 | 文档 |
 |---:|---|---|---:|---|---:|---|
-| 925 | [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟 | 流体、粒子、反应扩散与元胞自动机 | 5 | capstone | 98 | [doc](../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
+| 925 | [SH18] Humanity / 全球尺度生态/气候叙事模拟 | 流体、粒子、反应扩散与元胞自动机 | 5 | capstone | 98 | [doc](../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
 | 917 | 3D Water Box / 3D SPH 水箱流体模拟 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 97 | [doc](../../deep-generated/shaders/dscfRf-3D_Water_Box.md) |
 | 304 | Wave Propagation Effect / 经典二维水波传播示例 | 流体、粒子、反应扩散与元胞自动机 | 3 | tutorial | 96 | [doc](../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
 | 621 | Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) |
 | 682 | Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) |
 | 722 | Biological Particles / 高度压缩的多缓冲生态模拟 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../deep-generated/shaders/3tBGzh-Biological_Particles.md) |
-| 771 | Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模... | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
+| 771 | Mountains & Lakes / “可看见边界的水文模拟 diorama” | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
 | 855 | The Chaos Factory / 太空、星云或天体视觉效果 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) |
 | 923 | Towers of Life / 把 Conway's Game of Life 历史堆叠成三维... | 流体、粒子、反应扩散与元胞自动机 | 5 | tutorial | 96 | [doc](../../deep-generated/shaders/MsXfRH-Towers_of_Life.md) |
 | 458 | SmoothLife(L) / SmoothLife 连续细胞自动机实现 | 流体、粒子、反应扩散与元胞自动机 | 4 | tutorial | 95 | [doc](../../deep-generated/shaders/XtdSDn-SmoothLife_L_.md) |
@@ -347,7 +347,7 @@
 |---:|---|---:|---|---|---|
 | 954 | BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 5 | capstone | 一个在 Shadertoy 里实现完整 Battleship 玩法的交互 shader。Buffer A 把船只、棋盘、按钮、回合状态和最近射击编码为纹理状态，Image pass 读取这些状态并渲染 3D 舰船、海面、战争迷雾、火箭、爆炸、坐标和按钮 UI，是学习“shader 里做小游戏状态机”的代表条目。 | [doc](../../deep-generated/shaders/7dscD2-BattleShips.md) |
 | 556 | [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid... | 5 | capstone | 这是一个把 Doom 式 2.5D 关卡、sector/sidedef 地图、实体系统、武器、敌人、门、HUD、地图和输入控制塞进 Shadertoy 的旗舰级游戏 shader。它的核心不是 SDF 场景，而是 Doom 风格的非 SDF sector trace：用墙段和 sector 拓扑决定玩家看到什么，再把实体、程序纹理、viewmodel 和 … | [doc](../../deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
-| 891 | [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 5 | reference | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加 bloom、glow 和径向模糊。适合作为“无模型资源角色动画”“姿态 buffer”“SDF 胶囊骨架”的学习样本。 | [doc](../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
+| 891 | [SH18] Humanimation / 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader | 5 | reference | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加 bloom、glow 和径向模糊。适合作为“无模型资源角色动画”“姿态 buffer”“SDF 胶囊骨架”的学习样本。 | [doc](../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | 985 | SDF Texture Font / 高价值的 SDF 字体参考 | 3 | tutorial | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学习样例。 | [doc](../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
 | 359 | Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 5 | reference | 一个在 Shadertoy 内实现的 Win98 风格 GUI 框架。它用 buffer 像素地址保存 UI 状态和窗口数据，在 shader 中处理鼠标、窗口拖拽、按钮、复选框、滑块、滚动区域与 HSV 色盘，最终由 Image pass 合成背景、图片窗口和控件界面。 | [doc](../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
 | 776 | Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | 5 | reference | 一个在 Shadertoy buffer 中实现的简化 Commodore 64 BASIC。Buffer A 同时保存字符屏幕、光标、程序行、解析状态和键盘输入；Image pass 用内置 8x8 字模和 C64 调色板渲染蓝底终端。 | [doc](../../deep-generated/shaders/Xs3XW4-Commodore_64.md) |
@@ -370,7 +370,7 @@
 |---:|---|---|---:|---|---:|---|
 | 954 | BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 98 | [doc](../../deep-generated/shaders/7dscD2-BattleShips.md) |
 | 556 | [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 97 | [doc](../../deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
-| 891 | [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 97 | [doc](../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
+| 891 | [SH18] Humanimation / 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 97 | [doc](../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | 985 | SDF Texture Font / 高价值的 SDF 字体参考 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 96 | [doc](../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
 | 359 | Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 96 | [doc](../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
 | 776 | Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 96 | [doc](../../deep-generated/shaders/Xs3XW4-Commodore_64.md) |

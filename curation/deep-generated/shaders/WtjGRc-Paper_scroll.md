@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/WtjGRc-Paper_scroll.md
 
 ## 视觉判断
 
-初步视觉判断：Paper scroll 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；ui-text-game: 文字 / UI / 游戏。
+这是一个纸片剪贴风 2D 视差插画 shader，画面由圆/椭圆距离形状、草地/山丘图层、悬挂线、云影、纸张纹理和横向视差组成。它应作为 paper cutout / 2D parallax / 风格化插画案例学习，不是体积云、UI 系统或音乐可视化。
 
 原始标签包括：2d, paper, cutting。
 

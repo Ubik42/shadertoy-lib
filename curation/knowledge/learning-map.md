@@ -120,7 +120,7 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 |---|---:|---|
 | Shader 基础与坐标系统 | 702 | [open](topics/shader-fundamentals.md) |
 | Raymarching / SDF | 788 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 578 | [open](topics/procedural-noise.md) |
+| Procedural Noise / fBM | 577 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 215 | [open](topics/fractal-folding.md) |
 | Volumetric / Clouds / Atmosphere | 433 | [open](topics/volumetric-clouds.md) |
 | Water / Terrain / Nature | 273 | [open](topics/water-terrain-nature.md) |
@@ -129,7 +129,7 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Postprocess / Image Filter | 464 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 369 | [open](topics/multi-pass-feedback.md) |
 | Simulation / Fluid State | 231 | [open](topics/simulation-fluid.md) |
-| Patterns / Geometry / Tiling | 497 | [open](topics/patterns-geometry.md) |
+| Patterns / Geometry / Tiling | 491 | [open](topics/patterns-geometry.md) |
 | Space / Fire / Energy | 378 | [open](topics/space-energy.md) |
 | Audio / Sound | 96 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 414 | [open](topics/interaction-game-ui.md) |

@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md
 
 ## 视觉判断
 
-初步视觉判断：Circle & Polygon Lens Flare  主要归入 postprocess-image: 后处理 / 图像滤镜。
+这是一个纯 screen-space 程序镜头光晕 shader，核心是从光源屏幕位置生成径向亮斑、ring、多边形光圈 ghost 和 flare 轴线。它应作为 procedural lens flare / 后处理叠加层学习，不是音频响应，也不包含真实遮挡检测或物理镜头模型。
 
 原始标签包括：sun, lens, lighting, light, flare, lensflare。
 

@@ -186,7 +186,7 @@
 | 序号 | Shader | 难度 | 角色 | 为什么读 | 文档 |
 |---:|---|---:|---|---|---|
 | 36 | [SH17C] Physically Based Shading / 完整的 PBR 教学 shader/课件 | 3 | tutorial | 一个完整的 PBR 教学 shader/课件。它用 Buffer A 存交互状态，Image 中同时实现 SDF UI、文本、示意图、raymarched 展示物体和基于 microfacet 的 PBR 着色。用户可切换表面、光照、diffuse、specular、distribution、Fresnel、geometry 等章节，观察 metal/ro… | [doc](../../deep-generated/shaders/4sSfzK-_SH17C_Physically_Based_Shading.md) |
-| 745 | PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整... | 5 | reference | PBR + IBL 是一个在 Shadertoy 中实现完整 PBR/image-based lighting 管线的材质实验。它用 BufferB 预计算 diffuse spherical harmonics，用 BufferC 预计算 specular prefiltered environment maps 和 BRDF integration L… | [doc](../../deep-generated/shaders/3tlBW7-PBR_IBL.md) |
+| 745 | PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas... | 5 | reference | PBR + IBL 是一个在 Shadertoy 中实现完整 PBR/image-based lighting 管线的材质实验。它用 BufferB 预计算 diffuse spherical harmonics，用 BufferC 预计算 specular prefiltered environment maps 和 BRDF integration L… | [doc](../../deep-generated/shaders/3tlBW7-PBR_IBL.md) |
 | 794 | Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer | 5 | tutorial | Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 renderer。它把同一场景分成三栏，直观看到“只按材质采样”“只按光源采样”和“组合二者 MIS”的噪声差异。它最适合作为学习 PDF、一致性权重、球形面积光采样和直接光估计器的样本，而不是作为追求成片画质的渲染场景。 | [doc](../../deep-generated/shaders/4sSXWt-Direct_Light_using_MIS.md) |
 | 997 | Path Tracing (Disney BRDF) / 教育向 PBR 路径追踪 shader | 5 | reference | Path Tracing (Disney BRDF) 是一个教育向 PBR 路径追踪 shader。它用 SDF 写出一组重复球体和平面，再给每个球分配不同 albedo、metallic、roughness 和 emissive 参数。Buffer A 对每个像素做随机采样和最多 6 次 bounce，按 Disney diffuse/specular … | [doc](../../deep-generated/shaders/cll3R4-Path_Tracing_Disney_BRDF_.md) |
 | 515 | Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验 | 5 | reference | 一个 Shadertoy 上的光谱路径追踪实验。它把波长采样、CIE/XYZ/sRGB 转换、色散折射、吸收散射、玻璃/酒液介质、景深、bloom 和飞行相机都塞进多 pass 渐进渲染流程，是学习“透明材质为什么需要按波长追踪”的重点案例。 | [doc](../../deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md) |
@@ -209,7 +209,7 @@
 | 序号 | Shader | 主章节 | 难度 | 角色 | 优先级 | 文档 |
 |---:|---|---|---:|---|---:|---|
 | 36 | [SH17C] Physically Based Shading / 完整的 PBR 教学 shader/课件 | PBR、BRDF、粗糙度与金属度 | 3 | tutorial | 100 | [doc](../../deep-generated/shaders/4sSfzK-_SH17C_Physically_Based_Shading.md) |
-| 745 | PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整... | PBR、BRDF、粗糙度与金属度 | 5 | reference | 98 | [doc](../../deep-generated/shaders/3tlBW7-PBR_IBL.md) |
+| 745 | PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas... | PBR、BRDF、粗糙度与金属度 | 5 | reference | 98 | [doc](../../deep-generated/shaders/3tlBW7-PBR_IBL.md) |
 | 794 | Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer | PBR、BRDF、粗糙度与金属度 | 5 | tutorial | 98 | [doc](../../deep-generated/shaders/4sSXWt-Direct_Light_using_MIS.md) |
 | 997 | Path Tracing (Disney BRDF) / 教育向 PBR 路径追踪 shader | PBR、BRDF、粗糙度与金属度 | 5 | reference | 98 | [doc](../../deep-generated/shaders/cll3R4-Path_Tracing_Disney_BRDF_.md) |
 | 515 | Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验 | PBR、BRDF、粗糙度与金属度 | 5 | reference | 97 | [doc](../../deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md) |
@@ -384,7 +384,7 @@
 | 44 | Hex Glitch / 复杂的六边形故障/干扰 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | advanced | 89 | [doc](../../deep-generated/shaders/lfscD7-Hex_Glitch.md) |
 | 381 | Bokeh blur / 解析式 bokeh blur 实验 | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | advanced | 89 | [doc](../../deep-generated/shaders/ldf3RN-Bokeh_blur.md) |
 | 514 | mpeg artifacts / 视频故障后处理 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | core | 88 | [doc](../../deep-generated/shaders/Md2GDw-mpeg_artifacts.md) |
-| 782 | Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个... | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md) |
+| 782 | Circle & Polygon Lens Flare / 图像后处理或屏幕滤镜效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md) |
 | 862 | liquid warp / 基于多层 domain warping 的液态抽象纹理 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | core | 88 | [doc](../../deep-generated/shaders/wtXXD2-liquid_warp.md) |
 | 206 | Noise blur / 沿噪声方向场做积分模糊的 2D shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 88 | [doc](../../deep-generated/shaders/4dlGDN-Noise_blur.md) |
 | 842 | The Eye / 极坐标重复盒子加时间采样模糊的 2D shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | case-study | 87 | [doc](../../deep-generated/shaders/Xd2XDm-The_Eye.md) |

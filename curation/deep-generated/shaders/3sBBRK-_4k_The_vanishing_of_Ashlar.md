@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md
 
 ## 视觉判断
 
-初步视觉判断：[4k] The vanishing of Ashlar 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例。
+这是一个 PC 4k intro 风格的路径追踪/解析几何演出案例，核心是小体积代码中的 Ashlar 几何重构、bounce path tracing、bloom 后处理和音乐时间同步。它更适合放在 demoscene / code-size / 演出节奏专题中学习，而不是普通 SDF 示例或音频可视化。
 
 原始标签包括：intro, 4k, outline。
 

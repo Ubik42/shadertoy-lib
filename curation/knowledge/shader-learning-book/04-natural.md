@@ -32,7 +32,7 @@
 | 序号 | Shader | 难度 | 角色 | 为什么读 | 文档 |
 |---:|---|---:|---|---|---|
 | 1 | Seascape / 完全程序生成的海面 shader | 3 | core | 一个完全程序生成的海面 shader。它用多层噪声波构造动态高度场，通过高度场追踪找到视线与海面的交点，再用法线估计、Fresnel、天空反射和窄太阳高光塑造低机位海浪画面。适合学习无限海面、水体着色和无贴图波浪生成，不适合直接表达岸线、泡沫、船体交互或水下效果。 | [doc](../../deep-generated/shaders/Ms2SD1-Seascape.md) |
-| 911 | Where the River Goes (+ PostFX) / 视觉判断：Where the River Goes (+ Po... | 5 | reference | Where the River Goes (+ PostFX) 是一个程序化河流漫游场景。Buffer A 负责高度场河谷、水面求交、泡沫、反射折射和 CoC 输出；Buffer B 做 golden-angle DOF；Image pass 做 bloom、tonemap 和暗角。Buffer A 使用两张纹理作为地表/天空云纹理，Image pass … | [doc](../../deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md) |
+| 911 | Where the River Goes (+ PostFX) / 程序化河流漫游场景 | 5 | reference | Where the River Goes (+ PostFX) 是一个程序化河流漫游场景。Buffer A 负责高度场河谷、水面求交、泡沫、反射折射和 CoC 输出；Buffer B 做 golden-angle DOF；Image pass 做 bloom、tonemap 和暗角。Buffer A 使用两张纹理作为地表/天空云纹理，Image pass … | [doc](../../deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md) |
 | 898 | Even faster procedural ocean / 追求速度的单 pass 程序海面 | 3 | tutorial | 一个追求速度的单 pass 程序海面。它用多层指数正弦波构造高度场，用快速 heightfield raymarch 找交点，再用 Fresnel 反射天空和太阳。适合作海面算法的轻量参考。 | [doc](../../deep-generated/shaders/3scfD7-Even_faster_procedural_ocean.md) |
 | 895 | Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... | 4 | reference | 一个把 procedural ocean、舷窗 SDF、泡沫/水下特效和 GPU sound 合成在一起的完整场景 shader。视觉上是“船舱里看风暴海面”，工程上则是单 Image 重逻辑 + 独立 sound pass。 | [doc](../../deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md) |
 | 623 | Moana Water Shader / 可交互的体积水体 shader | 5 | reference | Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面入口、折射路径、Beer-Lambert 吸收、白浪泡沫、湿沙反射和云层天空组合出浅海泻湖效果，适合学习透明水体的完整渲染链路。 | [doc](../../deep-generated/shaders/wlsyzH-Moana_Water_Shader.md) |
@@ -55,7 +55,7 @@
 | 序号 | Shader | 主章节 | 难度 | 角色 | 优先级 | 文档 |
 |---:|---|---|---:|---|---:|---|
 | 1 | Seascape / 完全程序生成的海面 shader | 水体与海面 | 3 | core | 98 | [doc](../../deep-generated/shaders/Ms2SD1-Seascape.md) |
-| 911 | Where the River Goes (+ PostFX) / 视觉判断：Where the River Goes (+ Po... | 水体与海面 | 5 | reference | 97 | [doc](../../deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md) |
+| 911 | Where the River Goes (+ PostFX) / 程序化河流漫游场景 | 水体与海面 | 5 | reference | 97 | [doc](../../deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md) |
 | 898 | Even faster procedural ocean / 追求速度的单 pass 程序海面 | 水体与海面 | 3 | tutorial | 95 | [doc](../../deep-generated/shaders/3scfD7-Even_faster_procedural_ocean.md) |
 | 895 | Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... | 水体与海面 | 4 | reference | 95 | [doc](../../deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md) |
 | 623 | Moana Water Shader / 可交互的体积水体 shader | 水体与海面 | 5 | reference | 95 | [doc](../../deep-generated/shaders/wlsyzH-Moana_Water_Shader.md) |

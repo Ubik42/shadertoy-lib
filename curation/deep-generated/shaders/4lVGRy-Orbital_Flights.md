@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/4lVGRy-Orbital_Flights.md
 
 ## 视觉判断
 
-视觉判断：Orbital Flights 主要归入 planet-atmosphere: 行星 / 大气边缘；cloud-sky-atmosphere: 云层；space-astronomy: 近地轨道 / 月球 / 太阳光照。缩略图重点是地球曲率、云层、晨昏线和轨道飞行镜头，不是抽象太空纹理或分形图案。
+这是一个单 Image pass 的近地轨道飞行与大气渲染 shader，画面重点是地球曲率、云层、晨昏线、月球遮挡和慢速轨道镜头。学习上应归入“行星大气 / 云层贴图 / 轨道相机 / 键盘快进交互”，不是抽象太空纹理或分形图案。
 
 原始标签包括：clouds, earth, space, planet, atmosphere, keplerorbit。
 

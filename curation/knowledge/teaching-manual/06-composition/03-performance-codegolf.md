@@ -53,7 +53,7 @@
 | #645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_timeline_intro） | Pico-8 风格 4k intro 时间轴 shader。它用整数编码像素字体和 16 色调色板做 intro/outro，用节拍变量驱动 glitch、wave、palette 量化和 KIFS/SDF 盒子场景，是学习 demosc… | [doc](../../../deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md) |
 | #721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g... | 已深读，已有二次复查记录（reviewed_visual_and_code_texture_input） | Primitive Portrait 是一个用少量多面体和路径追踪阴影生成肖像的 executable graphics shader。它的画面看起来像灰泥墙上的人像摄影，但实现方式是把一组 icosahedron/dodecahedro… | [doc](../../../deep-generated/shaders/ts2cWm-Primitive_Portrait.md) |
 | #746 One Way Trip / 太空、星云或天体视觉效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fracta… | [doc](../../../deep-generated/shaders/WlSSWV-One_Way_Trip.md) |
-| #869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一... | 已深读，已有二次复查记录（reviewed_visual_and_code） | [4k] The vanishing of Ashlar 是一个[4k] The vanishing of Ashlar 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / materi… | [doc](../../../deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md) |
+| #869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 相关... | 已深读，已有二次复查记录（reviewed_visual_and_code） | [4k] The vanishing of Ashlar 是一个[4k] The vanishing of Ashlar 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / materi… | [doc](../../../deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md) |
 | #399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt... | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个音乐同步的 4k intro 风格 buffered raytracing shader。Buffer A 负责随机相机、线缆/盒体求交、DOF 和多反射采样，Image pass 做屏幕空间扩散，最终得到蓝色粒噪隧道和节奏化灯光。 | [doc](../../../deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) |
 | #184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing... | 已深读，已有二次复查记录（reviewed_visual_and_code_pc4k_timeline_madtracing_deep） | 一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 map 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 … | [doc](../../../deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) |
 | #270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 4k intro 移植的灰度通道 raymarch shader。它用时间驱动的距离场组合走廊、灯箱、圆角盒、栅格和墙面纹理，并通过雾化与后期模糊形成阴暗 crawl-space 镜头。 | [doc](../../../deep-generated/shaders/ttlXRf-in_my_crawl_space.md) |
@@ -64,7 +64,7 @@
 - 火焰、极光、闪电、等离子与能量线：7 个。先读 #419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#485 Shield [284] / 极短的科幻 hex shield shader、#531 Rocaille [200] / 200 字符级别的抽象光流 shader，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
 - 云、雾、烟与体积积分：4 个。先读 #815 Stormy Torus [527] / code golf 风格的体积环面风暴样本、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
 - 星空、星云、行星与宇宙尺度：4 个。先读 #105 Singularity [381] / 极短公式写成的旋转黑洞视觉、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
-- 音频、鼠标、键盘与交互控制：3 个。先读 #645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...，比较输入纹理语义、FFT/waveform 采样、交互状态保存，以及输入是改颜色、改几何还是改时间结构。
+- 音频、鼠标、键盘与交互控制：3 个。先读 #645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 相关...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...，比较输入纹理语义、FFT/waveform 采样、交互状态保存，以及输入是改颜色、改几何还是改时间结构。
 
 本章学习目标：学习短代码、高性价比近似、循环预算和视觉错觉。
 
@@ -152,7 +152,7 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader | 5 | 参考 | 字体可压成整数 bit mask，适合小体积 shader 或 intro 风格 UI。；先在低分辨率 fuv 空间构图，再按需要切回连续 uv，可以快速获得复古像素控制感。；用… |
-| #869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一... | 5 | 参考 | 把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。；性能、压缩表达、Code Golf 与 Demoscene 技巧… |
+| #869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 相关... | 5 | 参考 | 把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。；性能、压缩表达、Code Golf 与 Demoscene 技巧… |
 | #399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt... | 5 | 封顶 | 小型 demo 可把随机函数和时间同步放 Common，主 pass 专注场景。；用 buffer 累积多 sample 可以在低代码量下模拟 DOF、反射和噪声质感。；音频驱动… |
 
 ### 空间重复、镜像、折叠与分形距离估计（3）
@@ -301,7 +301,7 @@ Primitive Portrait 是一个用少量多面体和路径追踪阴影生成肖像�
 
 **对照阅读**
 
-#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#328 20210930_CLUB-CAVE-09 / 现场 live-coded 的反馈路径追踪洞穴、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...
+#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#328 20210930_CLUB-CAVE-09 / 现场 live-coded 的反馈路径追踪洞穴、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 相关...
 
 **边界与注意**
 
@@ -347,7 +347,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000138-WlSSWV-One_Way_Trip/thumbnail.jpg
 
-### #869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...
+### #869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 相关...
 
 - 原站：https://www.shadertoy.com/view/3sBBRK
 - 深读：[doc](../../../deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md)
@@ -377,7 +377,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader
+#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#746 One Way Trip / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -415,7 +415,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...
+#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 相关...
 
 **边界与注意**
 
@@ -755,7 +755,7 @@ Image pass 引入 music 输入，但主图像代码主要使用 iTime、BPM 修�
 
 **对照阅读**
 
-#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#497 Dark Transit / 极短的低步数隧道 raymarch、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader
+#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#497 Dark Transit / 极短的低步数隧道 raymarch、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 相关...
 
 **边界与注意**
 

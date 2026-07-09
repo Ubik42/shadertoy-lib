@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/ltKGzc-Rhodium_Fractalscape.md
 
 ## 视觉判断
 
-初步视觉判断：Rhodium Fractalscape 主要归入 fractal-form: 分形形体；abstract-pattern: 抽象图案 / 程序纹理。
+这是一个 4k intro 移植的 KIFS 水晶分形场景，视觉重点是蓝色晶体、彩色折射、体积雾和强景深。学习上应归入“KIFS 分形水晶 / sphere tracing / 色散折射 / DOF 后处理”，不是音频响应或普通抽象纹理。
 
 原始标签包括：demoscene, dof, spheretracing, kifs, colorsplit, crystal。
 

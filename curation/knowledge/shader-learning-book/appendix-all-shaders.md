@@ -676,7 +676,7 @@
 | 670 | Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 91 | [doc](../../deep-generated/shaders/4sKGWw-Bloody.md) |
 | 671 | 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono... | Hash、随机、噪声与 fBM | 4 | core | 91 | [doc](../../deep-generated/shaders/ld3Szs-3D_Cellular_Tiling.md) |
 | 672 | Ray Marching: Part 2 / ray marching 教程 shader | SDF 基元、布尔组合与 Raymarching | 2 | tutorial | 96 | [doc](../../deep-generated/shaders/lt33z7-Ray_Marching_Part_2.md) |
-| 673 | Matroshka! / 音频生成或音画同步 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 90 | [doc](../../deep-generated/shaders/XlcSzM-Matroshka_.md) |
+| 673 | Matroshka! / 以程序几何为核心的三维 shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 90 | [doc](../../deep-generated/shaders/XlcSzM-Matroshka_.md) |
 | 674 | Root Sanctum / 沿弯曲路径飞行的分形根系洞穴 | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 90 | [doc](../../deep-generated/shaders/3c2fz1-Root_Sanctum.md) |
 | 675 | FFT Fluid / 在 Shadertoy 多 buffer 中实现的频域流体模拟 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 90 | [doc](../../deep-generated/shaders/wdBGWG-FFT_Fluid.md) |
 | 676 | Cosmic Marble / 透明 marble blob 的 raymarch 示例 | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | core | 91 | [doc](../../deep-generated/shaders/llSSWW-Cosmic_Marble.md) |
@@ -748,7 +748,7 @@
 | 742 | Lava blaster / Voronoi particle tracking 驱动的熔岩... | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 92 | [doc](../../deep-generated/shaders/WdtXzs-Lava_blaster.md) |
 | 743 | Triangulated Heightfield Trick 2 / 三角网格高度场 ray tracing 技巧演示 | 高度场追踪：海面、地形与单值表面 | 5 | tutorial | 96 | [doc](../../deep-generated/shaders/tlXSzB-Triangulated_Heightfield_Trick_2.md) |
 | 744 | Flying Centipede / 单 pass 程序生物 shader | SDF 基元、布尔组合与 Raymarching | 5 | reference | 94 | [doc](../../deep-generated/shaders/ttlGR4-Flying_Centipede.md) |
-| 745 | PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整... | PBR、BRDF、粗糙度与金属度 | 5 | reference | 98 | [doc](../../deep-generated/shaders/3tlBW7-PBR_IBL.md) |
+| 745 | PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas... | PBR、BRDF、粗糙度与金属度 | 5 | reference | 98 | [doc](../../deep-generated/shaders/3tlBW7-PBR_IBL.md) |
 | 746 | One Way Trip / 太空、星云或天体视觉效果 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 5 | reference | 91 | [doc](../../deep-generated/shaders/WlSSWV-One_Way_Trip.md) |
 | 747 | crumpledWave / 极简坐标反馈 shader | 水体与海面 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/3ttSzr-crumpledWave.md) |
 | 748 | Outline #1: Voxel tunnel / live-coding 风格的体素隧道 shader | 体素、网格遍历与离散空间 | 2 | case-study | 87 | [doc](../../deep-generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md) |
@@ -761,7 +761,7 @@
 | 755 | CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader | 相机射线与解析几何求交 | 2 | tutorial | 95 | [doc](../../deep-generated/shaders/lsfGDB-CoordSys_-_intersection.md) |
 | 756 | Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... | SDF 基元、布尔组合与 Raymarching | 4 | tutorial | 95 | [doc](../../deep-generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md) |
 | 757 | Alien Space Jockey / 单 pass 高复杂度 SDF 电影场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../deep-generated/shaders/mdB3Rh-Alien_Space_Jockey.md) |
-| 758 | [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道 | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md) |
+| 758 | [Inércia 2022] Energetic Flyby / livecoded 分形飞行隧道 | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md) |
 | 759 | Fast Atmosphere / 面向实时用途的半物理大气散射 shader | 云、雾、烟与体积积分 | 5 | reference | 98 | [doc](../../deep-generated/shaders/lcfSRl-Fast_Atmosphere.md) |
 | 760 | Music - Always With Me / Music - Always With Me 的价值在两个方向 | 音频、鼠标、键盘与交互控制 | 5 | reference | 95 | [doc](../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
 | 761 | Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 94 | [doc](../../deep-generated/shaders/tslfWs-Rubik_s_Ball.md) |
@@ -774,7 +774,7 @@
 | 768 | Flame in the wind / 低成本程序火焰 shader | 火焰、极光、闪电、等离子与能量线 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/4tXXRn-Flame_in_the_wind.md) |
 | 769 | Gravitational waves / 把水波反馈用于引力波视觉化的 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 92 | [doc](../../deep-generated/shaders/ldy3zK-Gravitational_waves.md) |
 | 770 | VOLUMETRIC CLOUD / 教学价值很高的体积云实现 | 云、雾、烟与体积积分 | 5 | tutorial | 97 | [doc](../../deep-generated/shaders/3sffzj-VOLUMETRIC_CLOUD.md) |
-| 771 | Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模... | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
+| 771 | Mountains & Lakes / “可看见边界的水文模拟 diorama” | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
 | 772 | UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader | Shader 内应用、小游戏、GUI 与文字系统 | 4 | core | 92 | [doc](../../deep-generated/shaders/7t3fzs-UI_Test_4.md) |
 | 773 | grass field with blades / SDF 独立草叶草场 | 地形、山谷、沙漠与自然场景 | 5 | reference | 95 | [doc](../../deep-generated/shaders/dd2cWh-grass_field_with_blades.md) |
 | 774 | Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本 | SDF 基元、布尔组合与 Raymarching | 5 | reference | 95 | [doc](../../deep-generated/shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md) |
@@ -785,7 +785,7 @@
 | 779 | Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader | 地形、山谷、沙漠与自然场景 | 4 | core | 92 | [doc](../../deep-generated/shaders/lslfRN-Dry_Rocky_Gorge.md) |
 | 780 | deadly_halftones / 以程序几何为核心的三维 shader | 风格化插画、海报、笔触与非真实感渲染 | 5 | reference | 90 | [doc](../../deep-generated/shaders/MddcRr-deadly_halftones.md) |
 | 781 | Fractal Cave / Fractal Cave 是 iq 的分形洞穴 path tr... | PBR、BRDF、粗糙度与金属度 | 5 | reference | 94 | [doc](../../deep-generated/shaders/Xtt3Wn-Fractal_Cave.md) |
-| 782 | Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个... | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md) |
+| 782 | Circle & Polygon Lens Flare / 图像后处理或屏幕滤镜效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md) |
 | 783 | GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar... | SDF 基元、布尔组合与 Raymarching | 4 | tutorial | 90 | [doc](../../deep-generated/shaders/Mt33W2-GCLH_Commented_.md) |
 | 784 | Brush Experiment 2 / 2D 程序笔刷实验 | 风格化插画、海报、笔触与非真实感渲染 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/lt23D3-Brush_Experiment_2.md) |
 | 785 | Industry / 纯程序 2D 工业场景 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../deep-generated/shaders/Msf3D7-Industry.md) |
@@ -830,7 +830,7 @@
 | 824 | Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +... | 相机射线与解析几何求交 | 5 | reference | 95 | [doc](../../deep-generated/shaders/3dXGWB-Stop_Motion_Fox.md) |
 | 825 | [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader | SDF 基元、布尔组合与 Raymarching | 4 | core | 93 | [doc](../../deep-generated/shaders/XlccWH-_SH18_Rabbit_Character.md) |
 | 826 | Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader | Hash、随机、噪声与 fBM | 3 | core | 89 | [doc](../../deep-generated/shaders/4ddXW4-Noise_3D_Fly_Through.md) |
-| 827 | ♫ Neuron proximitors / ♫ Neuron proximitors 是一个音频驱动的 G... | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | core | 89 | [doc](../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) |
+| 827 | ♫ Neuron proximitors / 音频驱动的 GPU 点状态网络 | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | core | 89 | [doc](../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) |
 | 828 | String theory / 极短的 2D 迭代线网 shader | 空间重复、镜像、折叠与分形距离估计 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/XdSSz1-String_theory.md) |
 | 829 | Simple path tracer / 教学型单 pass path tracer | PBR、BRDF、粗糙度与金属度 | 4 | tutorial | 96 | [doc](../../deep-generated/shaders/4tl3z4-Simple_path_tracer.md) |
 | 830 | Wonderland / 单 pass SDF 童话 diorama | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/W3fBR7-Wonderland.md) |
@@ -872,7 +872,7 @@
 | 866 | Abandoned Construction / 程序化 herringbone 建筑场景 shader | SDF 基元、布尔组合与 Raymarching | 5 | reference | 93 | [doc](../../deep-generated/shaders/wdVGD3-Abandoned_Construction.md) |
 | 867 | Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本 | 体素、网格遍历与离散空间 | 5 | reference | 96 | [doc](../../deep-generated/shaders/Wt33zH-Geometric_Cellular_Surfaces.md) |
 | 868 | Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 90 | [doc](../../deep-generated/shaders/3dtBWX-Cube_Circle_Sketch.md) |
-| 869 | [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一... | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 5 | reference | 91 | [doc](../../deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md) |
+| 869 | [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 相关... | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 5 | reference | 91 | [doc](../../deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md) |
 | 870 | Crypt Roots / 程序根系洞穴 raymarch | SDF 基元、布尔组合与 Raymarching | 3 | core | 88 | [doc](../../deep-generated/shaders/wdXSWn-Crypt_Roots.md) |
 | 871 | Non-Euclidean world / 以 face traversal 和 portal trans... | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 96 | [doc](../../deep-generated/shaders/WsXcWn-Non-Euclidean_world.md) |
 | 872 | Seigaiha Mandala / 太空、星云或天体视觉效果 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 88 | [doc](../../deep-generated/shaders/WdtGWf-Seigaiha_Mandala.md) |
@@ -894,7 +894,7 @@
 | 888 | Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh... | 法线、阴影、AO 与基础光照 | 3 | tutorial | 94 | [doc](../../deep-generated/shaders/Xts3WM-Cheap_curvature.md) |
 | 889 | Sky001 / 单 pass 体积云入门 shader | 云、雾、烟与体积积分 | 3 | core | 90 | [doc](../../deep-generated/shaders/XsVGz3-Sky001_.md) |
 | 890 | Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | reference | 90 | [doc](../../deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md) |
-| 891 | [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 97 | [doc](../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
+| 891 | [SH18] Humanimation / 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 97 | [doc](../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | 892 | Creation Stone / 透明蓝色宝石/水晶 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | reference | 96 | [doc](../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
 | 893 | kaleidoscopic iterative function / 极简 KIFS 分形 raymarch shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md) |
 | 894 | 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader | 体素、网格遍历与离散空间 | 4 | tutorial | 95 | [doc](../../deep-generated/shaders/mltyDX-2D_SDF_Quadtree_Prisms.md) |
@@ -914,7 +914,7 @@
 | 908 | Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/4lX3Rj-Ancient_Temple.md) |
 | 909 | Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader | SDF 基元、布尔组合与 Raymarching | 3 | core | 89 | [doc](../../deep-generated/shaders/XtX3R2-Page_Curl_Effect_on_Ball.md) |
 | 910 | Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md) |
-| 911 | Where the River Goes (+ PostFX) / 视觉判断：Where the River Goes (+ Po... | 水体与海面 | 5 | reference | 97 | [doc](../../deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md) |
+| 911 | Where the River Goes (+ PostFX) / 程序化河流漫游场景 | 水体与海面 | 5 | reference | 97 | [doc](../../deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md) |
 | 912 | Volumetric cloud / 球形包围体内的体积云 raymarch shader | 云、雾、烟与体积积分 | 4 | tutorial | 96 | [doc](../../deep-generated/shaders/4ldGRf-Volumetric_cloud.md) |
 | 913 | desert / 轻量沙丘高度场 shader | 地形、山谷、沙漠与自然场景 | 2 | core | 88 | [doc](../../deep-generated/shaders/ltcGDl-desert.md) |
 | 914 | yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个交互式多面体编织链 SD... | SDF 基元、布尔组合与 Raymarching | 3 | core | 88 | [doc](../../deep-generated/shaders/X3GGW3-yoke_-_mouse.md) |
@@ -928,7 +928,7 @@
 | 922 | Terrian / 程序雪山峡谷与水面场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 94 | [doc](../../deep-generated/shaders/Xd3fR7-Terrian.md) |
 | 923 | Towers of Life / 把 Conway's Game of Life 历史堆叠成三维... | 流体、粒子、反应扩散与元胞自动机 | 5 | tutorial | 96 | [doc](../../deep-generated/shaders/MsXfRH-Towers_of_Life.md) |
 | 924 | Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre... | SDF 基元、布尔组合与 Raymarching | 5 | reference | 95 | [doc](../../deep-generated/shaders/4tXcRl-Simple_Greeble_-_Split4.md) |
-| 925 | [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟 | 流体、粒子、反应扩散与元胞自动机 | 5 | capstone | 98 | [doc](../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
+| 925 | [SH18] Humanity / 全球尺度生态/气候叙事模拟 | 流体、粒子、反应扩散与元胞自动机 | 5 | capstone | 98 | [doc](../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
 | 926 | [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md) |
 | 927 | Beautypi / 居中的程序化虹膜/眼睛 logo | Hash、随机、噪声与 fBM | 1 | case-study | 84 | [doc](../../deep-generated/shaders/lsfGRr-Beautypi.md) |
 | 928 | Cell / 受音乐频段驱动的有机细胞管线 shader | 音频、鼠标、键盘与交互控制 | 4 | core | 94 | [doc](../../deep-generated/shaders/Xdl3R4-Cell.md) |
@@ -993,7 +993,7 @@
 | 987 | Just snow / 纯程序多层视差降雪 shader | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/ldsGDn-Just_snow.md) |
 | 988 | Raymarched Surface Displacement / raymarched 纹理位移表面示例 | 纹理、Cubemap、视频与外部媒体 | 3 | tutorial | 91 | [doc](../../deep-generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md) |
 | 989 | Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数 | 纹理、Cubemap、视频与外部媒体 | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
-| 990 | [twitch] Ink & Silver / [twitch] Ink & Silver 是一个 livec... | 风格化插画、海报、笔触与非真实感渲染 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md) |
+| 990 | [twitch] Ink & Silver / livecoded 黑墨球体与银色 cage 的反射 raym... | 风格化插画、海报、笔触与非真实感渲染 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md) |
 | 991 | Fur Space 3 / 用重复横截面和半透明累积构造的空间光丝 shader | 星空、星云、行星与宇宙尺度 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/4ddSDS-Fur_Space_3.md) |
 | 992 | [SH16B] Mach 1 / 超音速车音画短片 shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 98 | [doc](../../deep-generated/shaders/MttGz4-_SH16B_Mach_1.md) |
 | 993 | Fractal Audio 01 / 麦克风驱动的三次 Julia 分形 | 音频、鼠标、键盘与交互控制 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/llB3W1-Fractal_Audio_01.md) |

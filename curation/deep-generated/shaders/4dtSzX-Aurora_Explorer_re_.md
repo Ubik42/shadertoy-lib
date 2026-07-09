@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/4dtSzX-Aurora_Explorer_re_.md
 
 ## 视觉判断
 
-视觉判断：Aurora Explorer [re] 主要归入 volumetric-fractal: 彩色体积分形 / 极光等离子体；interactive-camera: 可飞行探索场景；glow-neon-abstract: 高饱和辉光抽象。缩略图展示的是地面网格上方的彩虹色体积丝带、发光球体和反射，不是传统星云行星图。
+这是一个交互式体积分形探索 shader，画面主体是地面网格上方的彩虹色体积丝带、发光球体和高饱和辉光反射。学习上应归入“体积分形 raymarch / 相机状态 feedback / 键鼠飞行控制”，不应当按传统星云、行星或 path tracing 案例阅读。
 
 原始标签包括：3d, fractal, raymarch, volumetric, raytrace, controls。
 

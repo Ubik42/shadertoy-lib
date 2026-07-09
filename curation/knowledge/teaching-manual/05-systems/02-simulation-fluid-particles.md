@@ -50,20 +50,20 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟 | 已深读，已有二次复查记录（reviewed_visual_and_code_global_ecology_simulation） | [SH18] Humanity 是一个全球尺度生态/气候叙事模拟。代码结构属于 multi-buffer feedback renderer，主要技术线索包括板块与水力侵蚀、气压/温度/风场、水汽与 CO2 平流、生态种群迭代、键盘可视化… | [doc](../../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
+| #925 [SH18] Humanity / 全球尺度生态/气候叙事模拟 | 已深读，已有二次复查记录（reviewed_visual_and_code_global_ecology_simulation） | [SH18] Humanity 是一个全球尺度生态/气候叙事模拟。代码结构属于 multi-buffer feedback renderer，主要技术线索包括板块与水力侵蚀、气压/温度/风场、水汽与 CO2 平流、生态种群迭代、键盘可视化… | [doc](../../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
 | #917 3D Water Box / 3D SPH 水箱流体模拟 | 已深读，已有二次复查记录（reviewed_visual_and_code_sph_water_box_refraction） | 3D Water Box 是一个 3D SPH 水箱流体模拟。它最有价值的地方不是单纯画出蓝色水面，而是展示了如何在二维贴图里编码三维网格、每格压缩多个粒子、分阶段计算密度和受力，再在最终 pass 中用密度追踪、法线估计、反射折射和吸收… | [doc](../../../deep-generated/shaders/dscfRf-3D_Water_Box.md) |
 | #304 Wave Propagation Effect / 经典二维水波传播示例 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
 | #621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_anisotropic_sph_surface_reconstruct） | SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密度、力和协方差，把每个粒子重建成沿局部协方差拉伸的椭球，再通过密度法线、折射、吸收和 cubemap 反射得到透明液体表面。 | [doc](../../../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) |
 | #682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 已深读，已有二次复查记录（reviewed_visual_and_code） | Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的基础案例。它不依赖外部纹理，只依赖反馈顺序和鼠标输入；复刻时优先保留状态打包、三次 solver 推进和鼠标 trail … | [doc](../../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) |
 | #722 Biological Particles / 高度压缩的多缓冲生态模拟 | 已深读，已有二次复查记录（reviewed_visual_and_code_simulation） | Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 s… | [doc](../../../deep-generated/shaders/3tBGzh-Biological_Particles.md) |
-| #771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模... | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3_simulation） | Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把水流模型压缩在 256x256 高度图上，通过四方向 outflow 做湖泊和河流传播，再把模拟结果作为 heightfield 渲染。对知识库来说，… | [doc](../../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
+| #771 Mountains & Lakes / “可看见边界的水文模拟 diorama” | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3_simulation） | Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把水流模型压缩在 256x256 高度图上，通过四方向 outflow 做湖泊和河流传播，再把模拟结果作为 heightfield 渲染。对知识库来说，… | [doc](../../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
 | #855 The Chaos Factory / 太空、星云或天体视觉效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、fractal iteration / foldin… | [doc](../../../deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) |
 
 ### 横向比较顺序
 
 - 多 Pass 管线、反馈 Buffer 与时间累积：51 个。先读 #917 3D Water Box / 3D SPH 水箱流体模拟、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
-- 水体与海面：4 个。先读 #304 Wave Propagation Effect / 经典二维水波传播示例、#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader，比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。
-- 星空、星云、行星与宇宙尺度：1 个。先读 #925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
+- 水体与海面：4 个。先读 #304 Wave Propagation Effect / 经典二维水波传播示例、#771 Mountains & Lakes / “可看见边界的水文模拟 diorama”、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader，比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。
+- 星空、星云、行星与宇宙尺度：1 个。先读 #925 [SH18] Humanity / 全球尺度生态/气候叙事模拟，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
 - 体素、网格遍历与离散空间：1 个。先读 #923 Towers of Life / 把 Conway's Game of Life 历史堆叠成三维...，比较 cell id、下一边界距离、步进方向、局部物体生成和连续距离场混合时的安全步长。
 - 云、雾、烟与体积积分：1 个。先读 #717 Volumetric 3D fluid / 用 cubemap 保存 128^3 体素场的 3D 流体模拟...，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
 
@@ -118,13 +118,13 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #304 Wave Propagation Effect / 经典二维水波传播示例 | 3 | 教程 | A/B ping-pong 比单 buffer 更直观，适合教学和调试波场。；波场值存成 0.5 附近的偏移，传播后再乘阻尼，可以避免无限振荡。；仅用高度梯度做纹理偏移，就能让普… |
-| #771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模... | 5 | 参考 | 用 RGBA 存四方向 outflow，下一步用邻格反向通道累计 inflow，是网格水流模拟的直观结构。；terrain height 和 water depth 分开存，渲染… |
+| #771 Mountains & Lakes / “可看见边界的水文模拟 diorama” | 5 | 参考 | 用 RGBA 存四方向 outflow，下一步用邻格反向通道累计 inflow，是网格水流模拟的直观结构。；terrain height 和 water depth 分开存，渲染… |
 | #753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader | 5 | 参考 | 用一个 buffer 存 advected coordinate，另一个 buffer 存物理状态，可以把半拉格朗日回溯和状态更新拆开。；焦散可以不做真实 photon trac… |
 | #945 Drippy Room / 早期 multipass 水面房间示例 | 4 | 教程 | 双通道 ping-pong 状态可在单个 buffer 中近似波动传播。；高度场不必 mesh 化；沿视线扫描高度层即可做屏幕内水面求交。；用 buffer 高度差估计法线，可直… |
 
 ## 案例详解
 
-### #925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟
+### #925 [SH18] Humanity / 全球尺度生态/气候叙事模拟
 
 - 原站：https://www.shadertoy.com/view/XttcWn
 - 深读：[doc](../../../deep-generated/shaders/XttcWn-_SH18_Humanity.md)
@@ -192,7 +192,7 @@
 
 **对照阅读**
 
-#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#945 Drippy Room / 早期 multipass 水面房间示例
+#771 Mountains & Lakes / “可看见边界的水文模拟 diorama”、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#945 Drippy Room / 早期 multipass 水面房间示例
 
 ### #304 Wave Propagation Effect / 经典二维水波传播示例
 
@@ -262,7 +262,7 @@ Common 里把 3D 体素网格切片编码到 2D buffer，定义 Particle、pack/
 
 **对照阅读**
 
-#917 3D Water Box / 3D SPH 水箱流体模拟、#945 Drippy Room / 早期 multipass 水面房间示例、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...
+#917 3D Water Box / 3D SPH 水箱流体模拟、#945 Drippy Room / 早期 multipass 水面房间示例、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#771 Mountains & Lakes / “可看见边界的水文模拟 diorama”
 
 **边界与注意**
 
@@ -300,7 +300,7 @@ Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的
 
 **对照阅读**
 
-#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#855 The Chaos Factory / 太空、星云或天体视觉效果、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟
+#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#855 The Chaos Factory / 太空、星云或天体视觉效果、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本、#917 3D Water Box / 3D SPH 水箱流体模拟
 
 **边界与注意**
 
@@ -338,7 +338,7 @@ Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 f
 
 **对照阅读**
 
-#787 My virtual slime molds / 二维黏菌反馈系统、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#855 The Chaos Factory / 太空、星云或天体视觉效果、#541 Curling Smoke / curl noise 反馈烟雾 shader
+#787 My virtual slime molds / 二维黏菌反馈系统、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#541 Curling Smoke / curl noise 反馈烟雾 shader、#767 Fluid solver / 压缩到单 buffer 的流体模拟参考
 
 **边界与注意**
 
@@ -346,7 +346,7 @@ Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 f
 - 没有真实生物学模型，hormone/selection 是视觉和动力学隐喻。
 - 图像可读性依赖时间演化；单张缩略图不能体现吞并、扩散和群落竞争过程。
 
-### #771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...
+### #771 Mountains & Lakes / “可看见边界的水文模拟 diorama”
 
 - 原站：https://www.shadertoy.com/view/7tSSDD
 - 深读：[doc](../../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md)
@@ -376,7 +376,7 @@ Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把
 
 **对照阅读**
 
-#917 3D Water Box / 3D SPH 水箱流体模拟、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#670 Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟
+#917 3D Water Box / 3D SPH 水箱流体模拟、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#670 Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程、#787 My virtual slime molds / 二维黏菌反馈系统
 
 **边界与注意**
 
@@ -414,7 +414,7 @@ The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构�
 
 **对照阅读**
 
-#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#917 3D Water Box / 3D SPH 水箱流体模拟
+#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#925 [SH18] Humanity / 全球尺度生态/气候叙事模拟、#917 3D Water Box / 3D SPH 水箱流体模拟
 
 **边界与注意**
 
@@ -452,7 +452,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 
 **对照阅读**
 
-#964 Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机、#917 3D Water Box / 3D SPH 水箱流体模拟、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#855 The Chaos Factory / 太空、星云或天体视觉效果
+#964 Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机、#917 3D Water Box / 3D SPH 水箱流体模拟、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader
 
 **边界与注意**
 
@@ -490,7 +490,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#722 Biological Particles / 高度压缩的多缓冲生态模拟、#855 The Chaos Factory / 太空、星云或天体视觉效果、#548 Satin Flow / 多 buffer 曲率驱动流动纹理
+#722 Biological Particles / 高度压缩的多缓冲生态模拟、#548 Satin Flow / 多 buffer 曲率驱动流动纹理、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#383 single pass CFD / 这是一个单 buffer 的二维流体近似
 
 **边界与注意**
 
@@ -528,7 +528,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 
 **对照阅读**
 
-#855 The Chaos Factory / 太空、星云或天体视觉效果、#917 3D Water Box / 3D SPH 水箱流体模拟、#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#202 Viscous Fingering / 流体感连续元胞自动机 shader
+#855 The Chaos Factory / 太空、星云或天体视觉效果、#917 3D Water Box / 3D SPH 水箱流体模拟、#771 Mountains & Lakes / “可看见边界的水文模拟 diorama”、#202 Viscous Fingering / 流体感连续元胞自动机 shader
 
 **边界与注意**
 
@@ -566,7 +566,7 @@ Volumetric 3D fluid 是一个用 cubemap 保存 128^3 体素场的 3D 流体模�
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#742 Lava blaster / Voronoi particle tracking 驱动的熔岩...、#670 Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程
+#925 [SH18] Humanity / 全球尺度生态/气候叙事模拟、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#742 Lava blaster / Voronoi particle tracking 驱动的熔岩...、#670 Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程
 
 **边界与注意**
 
@@ -604,7 +604,7 @@ Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。
 
 **对照阅读**
 
-#917 3D Water Box / 3D SPH 水箱流体模拟、#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#945 Drippy Room / 早期 multipass 水面房间示例、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟
+#917 3D Water Box / 3D SPH 水箱流体模拟、#771 Mountains & Lakes / “可看见边界的水文模拟 diorama”、#945 Drippy Room / 早期 multipass 水面房间示例、#925 [SH18] Humanity / 全球尺度生态/气候叙事模拟
 
 **边界与注意**
 
@@ -680,7 +680,7 @@ Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本
 
 **对照阅读**
 
-#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#855 The Chaos Factory / 太空、星云或天体视觉效果、#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#777 Vein Melter / Vein Melter 相关的程序视觉效果
+#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#917 3D Water Box / 3D SPH 水箱流体模拟
 
 **边界与注意**
 
@@ -756,7 +756,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 
 **对照阅读**
 
-#945 Drippy Room / 早期 multipass 水面房间示例、#140 curtain and ball / 多 buffer 布料物理实验、#917 3D Water Box / 3D SPH 水箱流体模拟、#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...
+#945 Drippy Room / 早期 multipass 水面房间示例、#140 curtain and ball / 多 buffer 布料物理实验、#917 3D Water Box / 3D SPH 水箱流体模拟、#771 Mountains & Lakes / “可看见边界的水文模拟 diorama”
 
 **边界与注意**
 
@@ -793,7 +793,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 
 **对照阅读**
 
-#917 3D Water Box / 3D SPH 水箱流体模拟、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#383 single pass CFD / 这是一个单 buffer 的二维流体近似、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟
+#917 3D Water Box / 3D SPH 水箱流体模拟、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#383 single pass CFD / 这是一个单 buffer 的二维流体近似、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...
 
 **边界与注意**
 
@@ -830,7 +830,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 
 **对照阅读**
 
-#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#414 Reaction Diffusion - 2 Pass / 两 pass 自反馈反应扩散 shader、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#917 3D Water Box / 3D SPH 水箱流体模拟
+#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#414 Reaction Diffusion - 2 Pass / 两 pass 自反馈反应扩散 shader、#917 3D Water Box / 3D SPH 水箱流体模拟、#722 Biological Particles / 高度压缩的多缓冲生态模拟
 
 **边界与注意**
 
@@ -981,7 +981,7 @@ Buffer A 存储 1-bit 海陆地图，数据由压缩位图和调色板解码。B
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#917 3D Water Box / 3D SPH 水箱流体模拟、#769 Gravitational waves / 把水波反馈用于引力波视觉化的 shader
+#925 [SH18] Humanity / 全球尺度生态/气候叙事模拟、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#917 3D Water Box / 3D SPH 水箱流体模拟、#769 Gravitational waves / 把水波反馈用于引力波视觉化的 shader
 
 **边界与注意**
 
@@ -1057,7 +1057,7 @@ Squishy balls 是一个把简化物理状态写进 feedback buffer，再用 SDF 
 
 **对照阅读**
 
-#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#917 3D Water Box / 3D SPH 水箱流体模拟、#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统
+#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#925 [SH18] Humanity / 全球尺度生态/气候叙事模拟、#917 3D Water Box / 3D SPH 水箱流体模拟、#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统
 
 **边界与注意**
 
@@ -1095,7 +1095,7 @@ curl 存 alpha 通道，可以在同一个速度 buffer 中携带旋度信息。
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#717 Volumetric 3D fluid / 用 cubemap 保存 128^3 体素场的 3D 流体模拟...、#742 Lava blaster / Voronoi particle tracking 驱动的熔岩...、#541 Curling Smoke / curl noise 反馈烟雾 shader
+#925 [SH18] Humanity / 全球尺度生态/气候叙事模拟、#717 Volumetric 3D fluid / 用 cubemap 保存 128^3 体素场的 3D 流体模拟...、#742 Lava blaster / Voronoi particle tracking 驱动的熔岩...、#541 Curling Smoke / curl noise 反馈烟雾 shader
 
 **边界与注意**
 
@@ -1133,7 +1133,7 @@ Common 里定义基础常量，Buffer A 保存每条鱼的位置和速度。每�
 
 **对照阅读**
 
-#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#54 Lover 2 / 多 buffer 的生成式一笔画曲线 shader、#855 The Chaos Factory / 太空、星云或天体视觉效果
+#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#925 [SH18] Humanity / 全球尺度生态/气候叙事模拟、#54 Lover 2 / 多 buffer 的生成式一笔画曲线 shader、#855 The Chaos Factory / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -1284,7 +1284,7 @@ curl noise 可以由标量噪声的二维偏导组合得到，适合做不会快
 
 **对照阅读**
 
-#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#787 My virtual slime molds / 二维黏菌反馈系统、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#722 Biological Particles / 高度压缩的多缓冲生态模拟
+#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#787 My virtual slime molds / 二维黏菌反馈系统、#722 Biological Particles / 高度压缩的多缓冲生态模拟、#964 Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机
 
 **边界与注意**
 
@@ -1359,7 +1359,7 @@ Voronoi 粒子归属可以通过邻域复制传播，不需要显式粒子列表
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#717 Volumetric 3D fluid / 用 cubemap 保存 128^3 体素场的 3D 流体模拟...、#855 The Chaos Factory / 太空、星云或天体视觉效果
+#925 [SH18] Humanity / 全球尺度生态/气候叙事模拟、#958 Dynamical Flame / 用非线性反馈场做出来的火焰动态系统、#717 Volumetric 3D fluid / 用 cubemap 保存 128^3 体素场的 3D 流体模拟...、#585 Waving particle surface / 多 pass 粒子波面 shader
 
 **边界与注意**
 
@@ -1397,7 +1397,7 @@ Voronoi 粒子归属可以通过邻域复制传播，不需要显式粒子列表
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#917 3D Water Box / 3D SPH 水箱流体模拟、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader
+#925 [SH18] Humanity / 全球尺度生态/气候叙事模拟、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#917 3D Water Box / 3D SPH 水箱流体模拟、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader
 
 **边界与注意**
 
@@ -1435,7 +1435,7 @@ Everflow 是一个程序化水体或海面效果。代码结构属于 multi-buff
 
 **对照阅读**
 
-#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#670 Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟
+#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#670 Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程、#925 [SH18] Humanity / 全球尺度生态/气候叙事模拟
 
 **边界与注意**
 
@@ -1505,7 +1505,7 @@ Dynamical Flame 是一个用非线性反馈场做出来的火焰动态系统。�
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#541 Curling Smoke / curl noise 反馈烟雾 shader、#722 Biological Particles / 高度压缩的多缓冲生态模拟、#787 My virtual slime molds / 二维黏菌反馈系统
+#541 Curling Smoke / curl noise 反馈烟雾 shader、#925 [SH18] Humanity / 全球尺度生态/气候叙事模拟、#722 Biological Particles / 高度压缩的多缓冲生态模拟、#787 My virtual slime molds / 二维黏菌反馈系统
 
 **边界与注意**
 
@@ -1580,7 +1580,7 @@ Dynamical Flame 是一个用非线性反馈场做出来的火焰动态系统。�
 
 **对照阅读**
 
-#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#855 The Chaos Factory / 太空、星云或天体视觉效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#923 Towers of Life / 把 Conway's Game of Life 历史堆叠成三维...
+#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#855 The Chaos Factory / 太空、星云或天体视觉效果、#923 Towers of Life / 把 Conway's Game of Life 历史堆叠成三维...
 
 **边界与注意**
 
@@ -1656,7 +1656,7 @@ Bloody 可以作为“外部媒体驱动的 2D 波动方程，再提升成 3D �
 
 **对照阅读**
 
-#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟
+#771 Mountains & Lakes / “可看见边界的水文模拟 diorama”、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟
 
 **边界与注意**
 
@@ -1922,7 +1922,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 
 **对照阅读**
 
-#190 Interactive Shoal of fish / 交互式二维鱼群 shader、#855 The Chaos Factory / 太空、星云或天体视觉效果、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#414 Reaction Diffusion - 2 Pass / 两 pass 自反馈反应扩散 shader
+#190 Interactive Shoal of fish / 交互式二维鱼群 shader、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#414 Reaction Diffusion - 2 Pass / 两 pass 自反馈反应扩散 shader、#458 SmoothLife(L) / SmoothLife 连续细胞自动机实现
 
 **边界与注意**
 
@@ -2036,7 +2036,7 @@ FFT Fluid 是一个在 Shadertoy 多 buffer 中实现的频域流体模拟。它
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#917 3D Water Box / 3D SPH 水箱流体模拟、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader
+#925 [SH18] Humanity / 全球尺度生态/气候叙事模拟、#917 3D Water Box / 3D SPH 水箱流体模拟、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader
 
 **边界与注意**
 
@@ -2074,7 +2074,7 @@ FFT Fluid 是一个在 Shadertoy 多 buffer 中实现的频域流体模拟。它
 
 **对照阅读**
 
-#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#140 curtain and ball / 多 buffer 布料物理实验、#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#917 3D Water Box / 3D SPH 水箱流体模拟
+#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#140 curtain and ball / 多 buffer 布料物理实验、#925 [SH18] Humanity / 全球尺度生态/气候叙事模拟、#917 3D Water Box / 3D SPH 水箱流体模拟
 
 **边界与注意**
 

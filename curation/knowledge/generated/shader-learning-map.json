@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-09T07:30:53.656Z",
+  "generated_at": "2026-07-09T07:35:04.698Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -91075,7 +91075,7 @@
       "sequence": 673,
       "id": "XlcSzM",
       "name": "Matroshka!",
-      "zh_subtitle": "音频生成或音画同步",
+      "zh_subtitle": "以程序几何为核心的三维 shader",
       "author": "BigWIngs",
       "source_url": "https://www.shadertoy.com/view/XlcSzM",
       "document_path": "curation/deep-generated/shaders/XlcSzM-Matroshka_.md",
@@ -94158,7 +94158,6 @@
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
-        "patterns-geometry",
         "visual-composition"
       ],
       "primary_chapter": "geometry.space-repetition-folding",
@@ -101068,7 +101067,7 @@
       "sequence": 745,
       "id": "3tlBW7",
       "name": "PBR + IBL",
-      "zh_subtitle": "PBR + IBL 是一个在 Shadertoy 中实现完整...",
+      "zh_subtitle": "在 Shadertoy 中实现完整 PBR/image-bas...",
       "author": "alro",
       "source_url": "https://www.shadertoy.com/view/3tlBW7",
       "document_path": "curation/deep-generated/shaders/3tlBW7-PBR_IBL.md",
@@ -102876,7 +102875,7 @@
       "sequence": 758,
       "id": "csjGDD",
       "name": "[Inércia 2022] Energetic Flyby",
-      "zh_subtitle": "高速飞过一个发光、反射、带孔洞的分形隧道",
+      "zh_subtitle": "livecoded 分形飞行隧道",
       "author": "Kali",
       "source_url": "https://www.shadertoy.com/view/csjGDD",
       "document_path": "curation/deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md",
@@ -104673,7 +104672,7 @@
       "sequence": 771,
       "id": "7tSSDD",
       "name": "Mountains & Lakes",
-      "zh_subtitle": "Mountains & Lakes 是一个“可看见边界的水文模...",
+      "zh_subtitle": "“可看见边界的水文模拟 diorama”",
       "author": "xjorma",
       "source_url": "https://www.shadertoy.com/view/7tSSDD",
       "document_path": "curation/deep-generated/shaders/7tSSDD-Mountains_Lakes.md",
@@ -105955,7 +105954,6 @@
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
-        "patterns-geometry",
         "space-energy",
         "audio-sound",
         "texture-media",
@@ -106236,7 +106234,7 @@
       "sequence": 782,
       "id": "Xlc3D2",
       "name": "Circle & Polygon Lens Flare",
-      "zh_subtitle": "Circle & Polygon Lens Flare 是一个...",
+      "zh_subtitle": "图像后处理或屏幕滤镜效果",
       "author": "Yusef28",
       "source_url": "https://www.shadertoy.com/view/Xlc3D2",
       "document_path": "curation/deep-generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md",
@@ -110173,7 +110171,6 @@
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
-        "patterns-geometry",
         "space-energy",
         "interaction-game-ui",
         "texture-media",
@@ -112343,7 +112340,7 @@
       "sequence": 827,
       "id": "XlsBDj",
       "name": "♫ Neuron proximitors",
-      "zh_subtitle": "♫ Neuron proximitors 是一个音频驱动的 G...",
+      "zh_subtitle": "音频驱动的 GPU 点状态网络",
       "author": "patu",
       "source_url": "https://www.shadertoy.com/view/XlsBDj",
       "document_path": "curation/deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md",
@@ -116199,7 +116196,6 @@
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
-        "patterns-geometry",
         "space-energy",
         "interaction-game-ui",
         "texture-media"
@@ -118136,7 +118132,7 @@
       "sequence": 869,
       "id": "3sBBRK",
       "name": "[4k] The vanishing of Ashlar",
-      "zh_subtitle": "[4k] The vanishing of Ashlar 是一...",
+      "zh_subtitle": "[4k] The vanishing of Ashlar 相关...",
       "author": "NuSan",
       "source_url": "https://www.shadertoy.com/view/3sBBRK",
       "document_path": "curation/deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md",
@@ -118147,7 +118143,6 @@
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
-        "patterns-geometry",
         "audio-sound",
         "optimization-code-golf",
         "visual-composition"
@@ -118558,7 +118553,6 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
-        "procedural-noise",
         "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
@@ -118639,21 +118633,6 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
@@ -118672,6 +118651,21 @@
             "chapter": "foundation.shaping-2d",
             "score": 8,
             "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
           }
         ],
         "manual_reasons": [
@@ -121178,7 +121172,7 @@
       "sequence": 891,
       "id": "ltdcW7",
       "name": "[SH18] Humanimation",
-      "zh_subtitle": "[SH18] Humanimation 是一个用硬编码动作采样...",
+      "zh_subtitle": "用硬编码动作采样点驱动的 SDF 人形舞蹈 shader",
       "author": "pellicus",
       "source_url": "https://www.shadertoy.com/view/ltdcW7",
       "document_path": "curation/deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md",
@@ -123926,7 +123920,7 @@
       "sequence": 911,
       "id": "XdG3zd",
       "name": "Where the River Goes (+ PostFX)",
-      "zh_subtitle": "视觉判断：Where the River Goes (+ Po...",
+      "zh_subtitle": "程序化河流漫游场景",
       "author": "P_Malin",
       "source_url": "https://www.shadertoy.com/view/XdG3zd",
       "document_path": "curation/deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md",
@@ -125918,7 +125912,7 @@
       "sequence": 925,
       "id": "XttcWn",
       "name": "[SH18] Humanity",
-      "zh_subtitle": "[SH18] Humanity 是一个全球尺度生态/气候叙事模拟",
+      "zh_subtitle": "全球尺度生态/气候叙事模拟",
       "author": "davidar",
       "source_url": "https://www.shadertoy.com/view/XttcWn",
       "document_path": "curation/deep-generated/shaders/XttcWn-_SH18_Humanity.md",
@@ -125933,7 +125927,6 @@
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
-        "patterns-geometry",
         "space-energy",
         "interaction-game-ui",
         "visual-composition"
@@ -134971,7 +134964,7 @@
       "sequence": 990,
       "id": "wsB3Rz",
       "name": "[twitch] Ink & Silver",
-      "zh_subtitle": "[twitch] Ink & Silver 是一个 livec...",
+      "zh_subtitle": "livecoded 黑墨球体与银色 cage 的反射 raym...",
       "author": "yx",
       "source_url": "https://www.shadertoy.com/view/wsB3Rz",
       "document_path": "curation/deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md",

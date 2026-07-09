@@ -184,7 +184,7 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader | 3 | 教程 | 直接在屏幕空间绘制点光源散景时，用 confradius 控制圆斑大小，比整屏 blur 更便宜。；把星芒写成可旋转的 1D line kernel，再叠加多个方向形成镜头衍射感… |
-| #782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个... | 2 | 案例 | 把外部纹理/音频/视频等输入当作可替换资源层。；Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。；技术实现/几何生成/SD… |
+| #782 Circle & Polygon Lens Flare / 图像后处理或屏幕滤镜效果 | 2 | 案例 | 把外部纹理/音频/视频等输入当作可替换资源层。；Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。；技术实现/几何生成/SD… |
 
 ### 云、雾、烟与体积积分（2）
 
@@ -1516,7 +1516,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#559 Three Pass DOF Example / 多 pass 景深示例、#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#628 Photoshop blends / GLSL 图层混合公式库
+#559 Three Pass DOF Example / 多 pass 景深示例、#782 Circle & Polygon Lens Flare / 图像后处理或屏幕滤镜效果、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#628 Photoshop blends / GLSL 图层混合公式库
 
 **边界与注意**
 
@@ -1749,7 +1749,7 @@ noise 是简单 value noise。map(vec2 p, float offset) 先用正弦扰动坐标
 - 历史本地视频输入未正常出图，截图无法验证最终视觉；当前需要重渲染确认 video frame 上传。
 - 这是风格化故障，不模拟真实 MPEG 编码流程、运动补偿或量化误差。
 
-### #782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...
+### #782 Circle & Polygon Lens Flare / 图像后处理或屏幕滤镜效果
 
 - 原站：https://www.shadertoy.com/view/Xlc3D2
 - 深读：[doc](../../../deep-generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md)

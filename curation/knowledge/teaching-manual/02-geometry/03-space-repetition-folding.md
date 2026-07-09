@@ -179,7 +179,7 @@
 |---|---:|---|---|
 | #196 Menger Journey / 经典 Menger/KIFS 分形飞行 shader | 4 | 核心 | Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；对非严格 signed distance 的分形，可以在求法线时稍微 backstep。；用随机初始步长 jitte… |
 | #521 Path to the colorful infinity / 极简分形层叠飞行 shader | 2 | 案例 | 低成本飞行感可以由多层 2D/3D 切片缩放叠加实现，不一定需要真正 raymarch。；abs(p/dot(p,p)-offset) 这种反演折叠能用很短代码产生丰富分形纹理。… |
-| #758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道 | 3 | 案例 | 飞行隧道先写路径相机，再让距离场跟随路径，比直接移动一堆物体更稳定。；abs 折叠适合 livecoding：代码短、细节密度高、视觉反馈强。；一次条件反射能显著增加材质复杂度，… |
+| #758 [Inércia 2022] Energetic Flyby / livecoded 分形飞行隧道 | 3 | 案例 | 飞行隧道先写路径相机，再让距离场跟随路径，比直接移动一堆物体更稳定。；abs 折叠适合 livecoding：代码短、细节密度高、视觉反馈强。；一次条件反射能显著增加材质复杂度，… |
 | #131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader | 3 | 案例 | Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；沿深度旋转或扭曲采样坐标，可以让静态周期结构产生前进感。；将 y 方向镜像为“反射地面”，是低成本增强空间感的办法… |
 
 ### 大型场景组织、材质 ID、模块化与镜头（2）
@@ -440,7 +440,7 @@ Orbit trap 不只用于调色，也能让分形不同折叠区域产生稳定的
 
 **对照阅读**
 
-#778 The cubitree / 分形方块树 raymarch、#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#695 Rhodium Fractalscape / 4k intro 移植的 KIFS 水晶分形场景、#134 Inside the mandelbulb II / CC0 的玻璃 Mandelbulb 内外边界渲染
+#778 The cubitree / 分形方块树 raymarch、#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#134 Inside the mandelbulb II / CC0 的玻璃 Mandelbulb 内外边界渲染、#301 Colored lines / 把 2D IFS 折叠图案转成空间线束的 raymarch s...
 
 **边界与注意**
 
@@ -1806,7 +1806,7 @@ Rhodium Fractalscape 是一个 4k intro 移植的 KIFS 水晶分形场景。代�
 
 **对照阅读**
 
-#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马、#713 Fractal Explorer / 交互式分形空间漫游器、#778 The cubitree / 分形方块树 raymarch、#795 kali-traps d / 以 Kali-set surface trap 为主体的体积穿行样本
+#713 Fractal Explorer / 交互式分形空间漫游器、#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马、#778 The cubitree / 分形方块树 raymarch、#564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader
 
 **边界与注意**
 
@@ -1920,7 +1920,7 @@ Mandelbrot 内部可以先做 cardioid/bulb 快速测试，避免内部像素跑
 
 **对照阅读**
 
-#695 Rhodium Fractalscape / 4k intro 移植的 KIFS 水晶分形场景、#953 More Fractal Ropes / 分形绳索 raymarch shader、#778 The cubitree / 分形方块树 raymarch、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴
+#953 More Fractal Ropes / 分形绳索 raymarch shader、#695 Rhodium Fractalscape / 4k intro 移植的 KIFS 水晶分形场景、#778 The cubitree / 分形方块树 raymarch、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴
 
 **边界与注意**
 
@@ -2261,7 +2261,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 
 **对照阅读**
 
-#778 The cubitree / 分形方块树 raymarch、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#135 Bubble rings / 用 stereographic projection 渲染 4...、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本
+#778 The cubitree / 分形方块树 raymarch、#758 [Inércia 2022] Energetic Flyby / livecoded 分形飞行隧道、#135 Bubble rings / 用 stereographic projection 渲染 4...、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本
 
 **边界与注意**
 
@@ -2751,14 +2751,14 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 
 **对照阅读**
 
-#455 Warp speed / 极简的 warp speed shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道
+#455 Warp speed / 极简的 warp speed shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#758 [Inércia 2022] Energetic Flyby / livecoded 分形飞行隧道、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道
 
 **边界与注意**
 
 - 没有明确几何深度和遮挡，画面更接近抽象分形贴片。
 - 参数很少，风格调整主要靠迭代偏移和色彩缩放。
 
-### #758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道
+### #758 [Inércia 2022] Energetic Flyby / livecoded 分形飞行隧道
 
 - 原站：https://www.shadertoy.com/view/csjGDD
 - 深读：[doc](../../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md)
@@ -3206,7 +3206,7 @@ abs(p)/dot(p,p)+offset 是少量代码生成复杂分形云纹的高性价比公
 
 **对照阅读**
 
-#387 Ethereal / 短代码的体积分形渲染、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#191 fractal trees gif / 绿色有机分形树 shader、#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景
+#387 Ethereal / 短代码的体积分形渲染、#758 [Inércia 2022] Energetic Flyby / livecoded 分形飞行隧道、#191 fractal trees gif / 绿色有机分形树 shader、#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景
 
 **边界与注意**
 
@@ -3244,7 +3244,7 @@ de 直接体现标题里的 inversion。它先计算 dotp=dot(p,p)，再做 p = 
 
 **对照阅读**
 
-#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#28 fractal pyramid / 短小的分形 raymarch shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道
+#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#28 fractal pyramid / 短小的分形 raymarch shader、#758 [Inércia 2022] Energetic Flyby / livecoded 分形飞行隧道
 
 **边界与注意**
 
@@ -3358,7 +3358,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 
 **对照阅读**
 
-#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#237 Flux Core / CC0 的科幻能量核心 raymarch shader
+#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#758 [Inércia 2022] Energetic Flyby / livecoded 分形飞行隧道、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#237 Flux Core / CC0 的科幻能量核心 raymarch shader
 
 **边界与注意**
 
@@ -3434,7 +3434,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 
 **对照阅读**
 
-#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#28 fractal pyramid / 短小的分形 raymarch shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader
+#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#758 [Inércia 2022] Energetic Flyby / livecoded 分形飞行隧道、#28 fractal pyramid / 短小的分形 raymarch shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader
 
 **边界与注意**
 
@@ -3700,7 +3700,7 @@ abs 折叠空间可以用很少代码制造镜像重复结构。；把 raymarch 
 
 **对照阅读**
 
-#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道
+#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道、#758 [Inércia 2022] Energetic Flyby / livecoded 分形飞行隧道
 
 **边界与注意**
 

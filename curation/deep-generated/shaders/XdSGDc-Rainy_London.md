@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/XdSGDc-Rainy_London.md
 
 ## 视觉判断
 
-初步视觉判断：Rainy London 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理。
+这是一个单 pass 雨夜伦敦街景，核心是手写 SDF 城市模型、投影纹理、湿地二次反射、雨幕拾光和多光源叠加。它应归入 rainy urban SDF scene / 大型场景组织，而不是太空、云体积或抽象图案。
 
 原始标签包括：3d, raymarch, rain, rainylondon, soundcloud, raining。
 

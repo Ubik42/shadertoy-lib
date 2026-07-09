@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/WlSSWV-One_Way_Trip.md
 
 ## 视觉判断
 
-初步视觉判断：One Way Trip 主要归入 space-astronomy: 太空 / 星云 / 行星；fractal-form: 分形形体。
+这是一个单 pass 4k intro / demoscene 分形旅程案例，核心是 Mandelbox/Amazing Surface 风格 folding、隧道式 `pitpath`、时间轴镜头和片头片尾段落调度。它应归入 performance-codegolf / demoscene journey，不是简单太空背景或音频可视化。
 
 原始标签包括：intro, 4k, demoscene。
 

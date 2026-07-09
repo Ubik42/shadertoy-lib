@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/XfdyRX-The_Chaos_Factory.md
 
 ## 视觉判断
 
-初步视觉判断：The Chaos Factory 主要归入 space-astronomy: 太空 / 星云 / 行星；geometry-sdf-demo: 程序几何 / SDF 示例；ui-text-game: 文字 / UI / 游戏。
+这是一个 GPU 多 buffer 2D 刚体物理引擎案例，重点是 Box2D-lite 思路如何用 RGBA 纹理保存 Body、Joint、Contact 并做多轮冲量迭代。它应作为 simulation / rigid body impulse solver 学习，不是太空、SDF 或普通 UI shader。
 
 原始标签包括：2d, collision, simulation, interactive, bounce, box, box, solver, physics, dynamic, rigidbody, factory, friction, impulse, box2d。
 

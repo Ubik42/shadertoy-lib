@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/XlsBDj-_Neuron_proximitors_.md
 
 ## 视觉判断
 
-视觉判断：♫ Neuron proximitors 是一个暗色背景上的音频响应点图。画面由几十个彩色发光点、最近邻连接线和随节拍开合的亮度组成，像神经元关系图或粒子网络，不是云雾、体积场或真实几何场景。
+这是一个音频驱动的 GPU 点状态网络：Buffer A 保存点的位置、速度、最近邻目标和音量采样，Image pass 把点与最近邻线段画成随音乐触发的发光关系图。它应作为“buffer 存粒子状态 + 音频控制拓扑连接”学习，不是云雾、体积场或真实几何场景。
 
 原始标签包括：points, buffer。
 

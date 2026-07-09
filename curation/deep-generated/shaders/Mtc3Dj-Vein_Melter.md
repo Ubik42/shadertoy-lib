@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/Mtc3Dj-Vein_Melter.md
 
 ## 视觉判断
 
-初步视觉判断：Vein Melter 主要归入 uncategorized: 未归类视觉效果。
+这是一个 self-feedback 脉络/枝晶动力系统，核心是 buffer 中的方向场、divergence-like 标量、advection、curl、laplacian 和 blur 共同生成暗红色“vein”纹理。它应归入 dendritic feedback / 反应扩散邻近系统，不是未分类抽象纹理、普通后处理或音频 shader。
 
 原始标签包括：diffusion, system, reaction, veins, dynamical, dendrites。
 

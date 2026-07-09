@@ -745,10 +745,12 @@ function compactSubtitle(value: string, max = 34): string {
   let subtitle = cleanText(value)
     .replace(/^本地截图可信[。；;]?\s*/, '')
     .replace(/^初步视觉判断[：:]\s*/, '')
+    .replace(/^视觉判断[：:]\s*/, '')
     .replace(/^截图(是|显示|中)?\s*/, '')
     .replace(/^画面(是|显示)?\s*/, '')
     .replace(/^这个\s*shader\s*(是|看起来|主要是)?\s*/i, '')
     .replace(/^[A-Za-z0-9][A-Za-z0-9 ._:'()[\]-]{1,96}\s+是(?=一个|一种|一款|一组|一套|一份|以|由|用|面向)/, '')
+    .replace(/^[^\u4e00-\u9fff]{2,120}\s+是(?=一个|一种|一款|一组|一套|一份|以|由|用|面向)/, '')
     .replace(/^一个|^一种|^一款|^一组|^一套/, '')
     .replace(/\s+/g, ' ')
     .trim();

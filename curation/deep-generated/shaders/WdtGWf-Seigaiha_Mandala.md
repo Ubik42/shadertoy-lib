@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/WdtGWf-Seigaiha_Mandala.md
 
 ## 视觉判断
 
-初步视觉判断：Seigaiha Mandala 主要归入 space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理；postprocess-image: 后处理 / 图像滤镜。
+这是一个纯程序 Seigaiha / mandala 极坐标纹样案例，主体由同心圆鳞片、极角分区、半格错位 ring、premultiplied alpha 和显式 motion blur 组成。它应作为装饰纹样和风格化图案学习，不是太空星云或音频可视化。
 
 原始标签包括：motion, hypnotic, pattern, japanese, scales, fabric。
 

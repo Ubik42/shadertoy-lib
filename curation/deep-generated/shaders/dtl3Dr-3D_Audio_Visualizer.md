@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/dtl3Dr-3D_Audio_Visualizer.md
 
 ## 视觉判断
 
-初步视觉判断：3D Audio Visualizer 主要归入 fire-energy: 火焰 / 能量 / 发光体；ui-text-game: 文字 / UI / 游戏；postprocess-image: 后处理 / 图像滤镜。
+这是一个真正依赖 musicstream FFT 的 3D 音频可视化 shader，音乐频谱会映射到重复 3D box grid 的亮度、颜色和深度分布。学习上应归入“音频特征提取 / FFT 驱动三维灯阵 / neon grid”，而不是普通火焰、UI 或后处理案例。
 
 原始标签包括：raymarching, sound, interactive, music, pixel, light, bloom, visual, live, neon。
 

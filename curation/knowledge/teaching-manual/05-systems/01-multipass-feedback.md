@@ -449,7 +449,7 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 - 需要噪声输入通道配合，输入缺失会明显改变画面。
 - 不是真实粒子系统，粒子位置由屏幕空间函数近似。
 
-### #827 ♫ Neuron proximitors / ♫ Neuron proximitors 是一个音频驱动的 G...
+### #827 ♫ Neuron proximitors / 音频驱动的 GPU 点状态网络
 
 - 原站：https://www.shadertoy.com/view/XlsBDj
 - 深读：[doc](../../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md)
@@ -517,7 +517,7 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 
 **对照阅读**
 
-#827 ♫ Neuron proximitors / ♫ Neuron proximitors 是一个音频驱动的 G...、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#421 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例
+#827 ♫ Neuron proximitors / 音频驱动的 GPU 点状态网络、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#421 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例
 
 **边界与注意**
 

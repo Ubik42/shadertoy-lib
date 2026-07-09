@@ -52,7 +52,7 @@
 |---|---|---|---|
 | #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 已深读，已有二次复查记录（reviewed_visual_and_code_interactive_game_buffer） | 一个在 Shadertoy 里实现完整 Battleship 玩法的交互 shader。Buffer A 把船只、棋盘、按钮、回合状态和最近射击编码为纹理状态，Image pass 读取这些状态并渲染 3D 舰船、海面、战争迷雾、火箭、爆… | [doc](../../../deep-generated/shaders/7dscD2-BattleShips.md) |
 | #556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid... | 已深读，已有二次复查记录（reviewed_visual_and_code_doom_sector_engine） | 这是一个把 Doom 式 2.5D 关卡、sector/sidedef 地图、实体系统、武器、敌人、门、HUD、地图和输入控制塞进 Shadertoy 的旗舰级游戏 shader。它的核心不是 SDF 场景，而是 Doom 风格的非 SD… | [doc](../../../deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
-| #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 已深读，已有二次复查记录（reviewed_visual_and_code_humanimation_mocap_feedback） | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加… | [doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
+| #891 [SH18] Humanimation / 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_humanimation_mocap_feedback） | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加… | [doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | #359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个在 Shadertoy 内实现的 Win98 风格 GUI 框架。它用 buffer 像素地址保存 UI 状态和窗口数据，在 shader 中处理鼠标、窗口拖拽、按钮、复选框、滑块、滚动区域与 HSV 色盘，最终由 Image pas… | [doc](../../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
 | #776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | 已深读，已有二次复查记录（reviewed_visual_and_code_c64_basic_keyboard） | 一个在 Shadertoy buffer 中实现的简化 Commodore 64 BASIC。Buffer A 同时保存字符屏幕、光标、程序行、解析状态和键盘输入；Image pass 用内置 8x8 字模和 C64 调色板渲染蓝底终端。 | [doc](../../../deep-generated/shaders/Xs3XW4-Commodore_64.md) |
 | #952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器 | 已深读，已有二次复查记录（reviewed_visual_and_code_shader_cnn_app） | Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游戏状态和鼠标绘制输入，用 Buffer B/C/D 将 28x28 画布送入硬编码卷积网络、池化、全连接和 softmax，再由 Image pass 同时绘… | [doc](../../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
@@ -61,7 +61,7 @@
 
 ### 横向比较顺序
 
-- 多 Pass 管线、反馈 Buffer 与时间累积：17 个。先读 #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
+- 多 Pass 管线、反馈 Buffer 与时间累积：17 个。先读 #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#891 [SH18] Humanimation / 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
 - 2D 形状函数、mask 与抗锯齿：16 个。先读 #630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#723 Procedural Swords / 完整的像素剑生成管线、#229 UI Test 5 / 科幻 HUD 组件实验 shader，比较局部坐标、距离函数、填充/描边、`fwidth` 或解析过滤，以及图案如何扩展成动画或材质。
 - 纹理、Cubemap、视频与外部媒体：8 个。先读 #985 SDF Texture Font / 高价值的 SDF 字体参考、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架，比较采样坐标、导数/mipmap、去重复、数据打包、纹理进入几何和缺资源时的可学习部分。
 - 空间重复、镜像、折叠与分形距离估计：3 个。先读 #378 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy...、#456 Fractal Explorer DOF / 交互式分形浏览器、#125 Wythoff explorer / Wythoff 构造交互探索器，比较坐标折叠、重复域、反演/迭代停止条件、距离估计和雾如何制造无限空间感。
@@ -106,7 +106,7 @@
 |---|---:|---|---|
 | #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 5 | 封顶 | Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固定行列里，并用 texelFetch() 当作结构化存储读写。；交互游戏可以把鼠标 ray… |
 | #556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid... | 5 | 封顶 | 用 Common 定义跨 pass 数据访问 API，避免每个 buffer 重写地址和 unpack 逻辑。；用 sector/sidedef 表达室内 2.5D 关卡，是 S… |
-| #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 5 | 参考 | 把骨骼或 mocap 关键点压缩成整数表，再在 buffer 中解码成实时姿态。；用少量 SDF 胶囊连接关节点，快速得到有动态可信度的人形。；把角色姿态、场景建模和后处理拆成不… |
+| #891 [SH18] Humanimation / 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader | 5 | 参考 | 把骨骼或 mocap 关键点压缩成整数表，再在 buffer 中解码成实时姿态。；用少量 SDF 胶囊连接关节点，快速得到有动态可信度的人形。；把角色姿态、场景建模和后处理拆成不… |
 | #359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 5 | 参考 | Shadertoy buffer 可以当作小型状态数据库，用固定像素地址保存 UI 状态。；交互控件要拆成数据层、事件处理、绘制层和最终合成层，否则复杂 UI 很快失控。；窗口像… |
 | #776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | 5 | 参考 | shader buffer 可以当字符显存和状态内存使用，不只是图像历史。；小型解释器可拆成显存、输入、解析、状态机和渲染 pass。；将 8x8 字模硬编码为 bitfield… |
 | #952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器 | 5 | 参考 | 用固定像素位置保存小型应用状态，例如游戏状态、点击锁、当前预测、分辨率哨兵和当前单词长度。；手写画布可以直接存在 buffer 中，鼠标按下时对邻近像素加笔刷强度，Clear 或… |
@@ -209,7 +209,7 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 
 **对照阅读**
 
-#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
+#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#891 [SH18] Humanimation / 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
 
 **边界与注意**
 
@@ -255,7 +255,7 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 - 依赖键盘/鼠标交互和多 buffer 状态初始化，普通静态预览容易停在黑色或前端状态。
 - 工程复杂度极高，不适合作为新手照抄模板，更适合作为“shader 内游戏引擎”拆解对象。
 
-### #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...
+### #891 [SH18] Humanimation / 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader
 
 - 原站：https://www.shadertoy.com/view/ltdcW7
 - 深读：[doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md)
@@ -436,7 +436,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 
 **对照阅读**
 
-#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...、#597 Ascii Art / 经典 bitmap-to-ASCII shader、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...
+#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...、#597 Ascii Art / 经典 bitmap-to-ASCII shader、#891 [SH18] Humanimation / 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader
 
 **边界与注意**
 
@@ -512,7 +512,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 
 **对照阅读**
 
-#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#456 Fractal Explorer DOF / 交互式分形浏览器、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...
+#891 [SH18] Humanimation / 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader、#456 Fractal Explorer DOF / 交互式分形浏览器、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...
 
 **边界与注意**
 
@@ -1005,7 +1005,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 
 **对照阅读**
 
-#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#125 Wythoff explorer / Wythoff 构造交互探索器、#378 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy...
+#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#891 [SH18] Humanimation / 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader、#125 Wythoff explorer / Wythoff 构造交互探索器、#378 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy...
 
 **边界与注意**
 
@@ -1385,7 +1385,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 
 **对照阅读**
 
-#456 Fractal Explorer DOF / 交互式分形浏览器、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...
+#456 Fractal Explorer DOF / 交互式分形浏览器、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#891 [SH18] Humanimation / 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader
 
 **边界与注意**
 
@@ -1423,7 +1423,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 
 **对照阅读**
 
-#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#456 Fractal Explorer DOF / 交互式分形浏览器、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#398 [SH16C] Contra / 这是一个把 Contra 横版动作游戏压进 Shadertoy...
+#891 [SH18] Humanimation / 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader、#456 Fractal Explorer DOF / 交互式分形浏览器、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#398 [SH16C] Contra / 这是一个把 Contra 横版动作游戏压进 Shadertoy...
 
 **边界与注意**
 
@@ -1461,7 +1461,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 
 **对照阅读**
 
-#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#723 Procedural Swords / 完整的像素剑生成管线、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo
+#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#723 Procedural Swords / 完整的像素剑生成管线、#891 [SH18] Humanimation / 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo
 
 **边界与注意**
 

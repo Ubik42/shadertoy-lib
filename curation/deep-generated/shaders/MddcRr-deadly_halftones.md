@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/MddcRr-deadly_halftones.md
 
 ## 视觉判断
 
-初步视觉判断：deadly_halftones 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理。
+这是一个三段式风格化后处理案例：Buffer A 渲染 SDF 骷髅，Buffer B 转成 halftone 网点，Image pass 再叠加 musicstream 驱动的 glitch、RGB split、颗粒和暗角。它应作为“SDF 主体 -> halftone -> audio glitch”的链路学习，不是单纯几何或抽象纹理。
 
 原始标签包括：3d, sound, postprocessing, sdf, skull, multipass。
 

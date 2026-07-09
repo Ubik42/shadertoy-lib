@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/4tjSDt-Warp_Speed_2.md
 
 ## 视觉判断
 
-初步视觉判断：Warp Speed 2 主要归入 space-astronomy: 太空 / 星云 / 行星。
+这是一个超短代码 warp/starfield 折叠体积案例，视觉由外层深度采样和内层混沌 folding 累积出高速星云隧道。它适合作为 compact folding starfield 模板学习，不是音频响应、真实星点模拟或 SDF 场景。
 
 原始标签包括：3d, effect, warp, starfield, speed。
 

@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/XlcSzM-Matroshka_.md
 
 ## 视觉判断
 
-初步视觉判断：Matroshka! 主要归入 abstract-pattern: 抽象图案 / 程序纹理；creature-character: 生物 / 角色 / 有机体。
+这是一个复杂程序化俄罗斯套娃 SDF 角色/物件案例，几何由球、capped cylinder、smooth min/max 组合出上下分离和内部小套娃，装饰全部由程序贴花完成。它应作为“复杂对象程序建模 + 程序贴花”学习，不是抽象图案或泛泛生物角色。
 
 原始标签包括：raymarching, russian, matroshka, doll。
 

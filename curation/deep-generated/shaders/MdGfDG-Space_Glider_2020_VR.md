@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/MdGfDG-Space_Glider_2020_VR.md
 
 ## 视觉判断
 
-初步视觉判断：Space Glider 2020 VR 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；terrain-nature: 地形 / 自然景观；space-astronomy: 太空 / 星云 / 行星；geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理；ui-text-game: 文字 / UI / 游戏。
+这是一个大型 Shadertoy 工程案例，本质是“小型飞行模拟器 + 行星渲染器 + VR 入口”。学习上应围绕 `VehicleState`、`PlanetState`、Kepler 轨道、地形高度、云层/大气缓存、座舱/夜视和多 buffer 状态组织展开，不应只按云、地形或太空背景归类。
 
 原始标签包括：game, terrain, simulation, space, primitives, orbit, starfield, atmosphere, pbr, tonemap, flight, exposure, spectral, kepler。
 

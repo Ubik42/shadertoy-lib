@@ -14,7 +14,7 @@ draft_source: curation/generated/shaders/ttBcWm-Everflow.md
 
 ## 视觉判断
 
-初步视觉判断：Everflow 主要归入 water-ocean: 水体 / 海面；space-astronomy: 太空 / 星云 / 行星；fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+这是一个保守粒子重积分 / SPH-like 流体案例，蓝橙液体带来自多 buffer 粒子质量、速度、density 场和 cubemap 高光。它应作为“GLSL 中做保守 advection / 粒子流体状态编码”的系统案例学习，不是普通海面、太空背景或体积云。
 
 原始标签包括：particles, ca。
 

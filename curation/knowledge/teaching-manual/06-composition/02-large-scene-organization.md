@@ -318,7 +318,7 @@ Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把�
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#836 You Are Here / 程序化沙发静物场景、#119 English Lane / 无限英式乡间小路场景系统
+#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#836 You Are Here / 程序化沙发静物场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#119 English Lane / 无限英式乡间小路场景系统
 
 **边界与注意**
 
@@ -356,7 +356,7 @@ Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#256 Turn n' Burn / 多 pass 飞行演示 shader、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#101 Tree in the wind / 全程序的风中枫树场景
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#256 Turn n' Burn / 多 pass 飞行演示 shader、#101 Tree in the wind / 全程序的风中枫树场景、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...
 
 **边界与注意**
 
@@ -774,7 +774,7 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#29 Selfie Girl / 复杂的程序化角色 SDF shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#29 Selfie Girl / 复杂的程序化角色 SDF shader、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 
@@ -888,7 +888,7 @@ I've seen... 是一个 Blade Runner 氛围的外星前哨/体素城市场景。�
 
 **对照阅读**
 
-#865 Rainy London / 太空、星云或天体视觉效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
+#865 Rainy London / 太空、星云或天体视觉效果、#992 [SH16B] Mach 1 / 超音速车音画短片 shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 
@@ -1002,7 +1002,7 @@ CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/�
 
 **对照阅读**
 
-#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景、#327 Morning Commute / 清晨列车通勤场景
+#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#327 Morning Commute / 清晨列车通勤场景
 
 **边界与注意**
 
@@ -1378,7 +1378,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
 
 **边界与注意**
 
@@ -1762,7 +1762,7 @@ Voronoi 最近点可以给对象 id，次近距离差可以给街道/边界。�
 - 楼体是 Voronoi 等值面伪建筑，不是真正可进入的城市几何。
 - 高度不连续仍然会带来步进误差，代码只是为当前视角做了补偿。
 
-### #673 Matroshka! / 音频生成或音画同步
+### #673 Matroshka! / 以程序几何为核心的三维 shader
 
 - 原站：https://www.shadertoy.com/view/XlcSzM
 - 深读：[doc](../../../deep-generated/shaders/XlcSzM-Matroshka_.md)
@@ -1868,7 +1868,7 @@ castRay(vec3 eye, vec3 ray) 是主渲染器。它先确定相机所在 grid cell
 
 **对照阅读**
 
-#865 Rainy London / 太空、星云或天体视觉效果、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#878 Morning city / 无 SDF、无贴图的程序城市 shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
+#865 Rainy London / 太空、星云或天体视觉效果、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#878 Morning city / 无 SDF、无贴图的程序城市 shader、#496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...
 
 **边界与注意**
 
