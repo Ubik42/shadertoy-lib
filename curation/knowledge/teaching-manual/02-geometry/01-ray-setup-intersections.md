@@ -26,6 +26,20 @@
 
 先找 ray setup 和求交函数，再看 `map` 或 traversal 如何返回距离/材质。读几何类 shader 时，把空间变换画出来比逐行抄公式更重要。
 
+### 解析求交分层读法
+
+解析求交章节要和 SDF 区分开：这里的重点是直接算命中，而不是靠距离场一步步逼近。
+
+| 层级 | 代表案例 | 学习重点 |
+|---|---|---|
+| 基础 ray tracer | #654 Annotated Ray Tracing、#314 Ray Tracing - Primitives | 相机基向量、ray origin/direction、球/平面/盒/圆柱求交和命中排序。 |
+| 局部坐标求交 | #755 CoordSys - intersection | 射线进入任意局部二维坐标系，适合贴花、平面工具、局部绘制和参数化对象。 |
+| 高阶曲面 | #921 Raytraced Quartic Surface、#918 Swept BSpline Surfaces | 解析多项式、旋转曲面、最近根筛选和数值稳定性。 |
+| 软件光栅/网格 | #391 Rasterizer - Object、#824 Stop Motion Fox | 当几何不是隐式体时，shader 也能内嵌顶点、三角形和动画 buffer。 |
+| 抗锯齿投影 | #629 Sphere - projection、#536 Sphere - antialias | 解析覆盖率、投影轮廓和像素大小如何影响边缘质量。 |
+
+学习顺序建议是 #654 -> #314 -> #755，再进入高阶曲面。解析求交的优势是稳定和精确，但扩展到复杂布尔或有机形体时通常不如 SDF 灵活。
+
 ## 导学路线
 
 ### 先读代表案例
@@ -45,11 +59,11 @@
 
 ### 横向比较顺序
 
-- 2D 形状函数、mask 与抗锯齿：4 个。先读 #755 CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader、#629 Sphere - projection / 解析投影教学 shader、#382 Da Rasterizer / 手写极简 rasterizer shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 反射、折射、Fresnel 与玻璃/水/晶体：2 个。先读 #314 Ray Tracing - Primitives / ray-primitive intersection 函数库加...、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Bloom、景深、运动模糊、色调映射与风格化后期：2 个。先读 #536 Sphere - antialias / 解析球体抗锯齿 demo、#12 Cube lines / 可配置的发光线条立方体 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Hash、随机、噪声与 fBM：2 个。先读 #732 Traced Minkowski Tube / 解析求交的圆角方形 tunnel shader、#608 sphere intersect pub / 解析球体交点加 procedural 热流纹理的 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #874 Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 2D 形状函数、mask 与抗锯齿：4 个。先读 #755 CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader、#629 Sphere - projection / 解析投影教学 shader、#382 Da Rasterizer / 手写极简 rasterizer shader，比较局部坐标、距离函数、填充/描边、`fwidth` 或解析过滤，以及图案如何扩展成动画或材质。
+- 反射、折射、Fresnel 与玻璃/水/晶体：2 个。先读 #314 Ray Tracing - Primitives / ray-primitive intersection 函数库加...、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader，比较 Fresnel 权重、反射源、折射路径、吸收/厚度、高光和环境贴图在不同复杂度下的取舍。
+- Bloom、景深、运动模糊、色调映射与风格化后期：2 个。先读 #536 Sphere - antialias / 解析球体抗锯齿 demo、#12 Cube lines / 可配置的发光线条立方体 shader，比较输入 buffer、采样核、阈值、深度/速度/亮度控制、色彩空间和多 pass 成本。
+- Hash、随机、噪声与 fBM：2 个。先读 #732 Traced Minkowski Tube / 解析求交的圆角方形 tunnel shader、#608 sphere intersect pub / 解析球体交点加 procedural 热流纹理的 shader，比较随机源、插值方式、octave 累积、域扭曲、阈值/量化，以及噪声最后被转成什么视觉语义。
+- 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #874 Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
 
 本章学习目标：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。
 
@@ -84,7 +98,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（4）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/后处理/抗锯齿。 本章目标仍然是：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。
+合并读法：这一组从局部坐标和距离函数开始读，再看填充、描边、导数抗锯齿和图案重复如何让二维形状成为稳定工具。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/后处理/抗锯齿。 本章目标仍然是：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -113,7 +127,7 @@
 
 ### Hash、随机、噪声与 fBM（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。
+合并读法：这一组不要停在“用了噪声”。先看随机源和连续性，再看 octave、域扭曲、阈值和量化怎样把信号变成云、水、岩石、纸层或粒子。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|

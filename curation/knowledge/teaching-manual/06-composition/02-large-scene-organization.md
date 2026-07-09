@@ -27,6 +27,21 @@
 
 先把 shader 拆成模块，再看作者如何压缩表达、安排镜头、隐藏瑕疵和组织完整效果。
 
+### 完整场景组织分层读法
+
+大型作品不是把很多函数堆一起，而是有清晰的模块边界、预算分配和镜头叙事：
+
+| 类型 | 代表案例 | 学习重点 |
+|---|---|---|
+| 自然大场景 | #6 Rainforest、#811 Space Glider 2020 VR | 地形、植被、雾、天空、路径和后处理如何在一个镜头里分层。 |
+| SDF 角色/微距 | #595 Elephant、#155 Ladybug、#830 Wonderland | 角色/道具拆模块、材质 ID、包围体裁剪和局部细节。 |
+| 城市/车辆 | #619 Shuto Highway 83、#992 Mach 1 | 程序道路、建筑重复、速度线、音画节奏和镜头路径。 |
+| 非欧/传送空间 | #871 Non-Euclidean world | face traversal、portal transform、空间重映射和可理解性。 |
+| 人物/插画工程 | #498 Ishigami Kouko | 大量手工程序形体如何由层级、遮罩、材质和固定构图维持可读性。 |
+| 行星级场景 | #63 Planet Shadertoy | 多尺度地形、大气、云层、轨道镜头和曝光控制。 |
+
+读完整作品时要写一张“模块表”：相机、几何、材质、光照、体积、后期、输入/状态。然后再看作者如何用材质 ID、包围体和 pass 拆分控制复杂度。
+
 ## 导学路线
 
 ### 先读代表案例
@@ -46,11 +61,11 @@
 
 ### 横向比较顺序
 
-- SDF 基元、布尔组合与 Raymarching：22 个。先读 #595 Elephant / 复杂的 procedural SDF 象群场景、#498 Ishigami Kouko / 大型程序化漫画角色 shader、#830 Wonderland / 单 pass SDF 童话 diorama，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 地形、山谷、沙漠与自然场景：8 个。先读 #6 Rainforest / 程序化山地雨林渲染器、#726 ValleyRace / 面向速度感的多 pass 程序场景、#257 Homeward / 多 pass 峡谷飞行短片 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 星空、星云、行星与宇宙尺度：4 个。先读 #811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#63 Planet Shadertoy / 程序化行星飞行 demo、#879 Space Race / 大型单 pass 太空赛车 raymarch shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 云、雾、烟与体积积分：3 个。先读 #496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#327 Morning Commute / 清晨列车通勤场景、#865 Rainy London / 太空、星云或天体视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 水体与海面：2 个。先读 #500 Venice / 夜间运河城市 SDF 场景、#83 Enscape Cube / 海面体积云与漂浮立方体的综合渲染器，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- SDF 基元、布尔组合与 Raymarching：22 个。先读 #595 Elephant / 复杂的 procedural SDF 象群场景、#498 Ishigami Kouko / 大型程序化漫画角色 shader、#830 Wonderland / 单 pass SDF 童话 diorama，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
+- 地形、山谷、沙漠与自然场景：8 个。先读 #6 Rainforest / 程序化山地雨林渲染器、#726 ValleyRace / 面向速度感的多 pass 程序场景、#257 Homeward / 多 pass 峡谷飞行短片 shader，比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。
+- 星空、星云、行星与宇宙尺度：4 个。先读 #811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#63 Planet Shadertoy / 程序化行星飞行 demo、#879 Space Race / 大型单 pass 太空赛车 raymarch shader，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
+- 云、雾、烟与体积积分：3 个。先读 #496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#327 Morning Commute / 清晨列车通勤场景、#865 Rainy London / 太空、星云或天体视觉效果，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
+- 水体与海面：2 个。先读 #500 Venice / 夜间运河城市 SDF 场景、#83 Enscape Cube / 海面体积云与漂浮立方体的综合渲染器，比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。
 
 本章学习目标：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
@@ -150,7 +165,7 @@
 
 ### Hash、随机、噪声与 fBM（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Hash_随机、技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组不要停在“用了噪声”。先看随机源和连续性，再看 octave、域扭曲、阈值和量化怎样把信号变成云、水、岩石、纸层或粒子。 共享技术主要是 技术实现/程序信号/Hash_随机、技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|

@@ -61,11 +61,11 @@
 
 ### 横向比较顺序
 
-- 多 Pass 管线、反馈 Buffer 与时间累积：17 个。先读 #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 2D 形状函数、mask 与抗锯齿：16 个。先读 #630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#723 Procedural Swords / 完整的像素剑生成管线、#229 UI Test 5 / 科幻 HUD 组件实验 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 纹理、Cubemap、视频与外部媒体：8 个。先读 #985 SDF Texture Font / 高价值的 SDF 字体参考、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 空间重复、镜像、折叠与分形距离估计：3 个。先读 #378 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy...、#456 Fractal Explorer DOF / 交互式分形浏览器、#125 Wythoff explorer / Wythoff 构造交互探索器，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 体素、网格遍历与离散空间：3 个。先读 #168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例、#600 Inside the Matrix / 真正 3D 的 Matrix 数字雨 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 多 Pass 管线、反馈 Buffer 与时间累积：17 个。先读 #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
+- 2D 形状函数、mask 与抗锯齿：16 个。先读 #630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#723 Procedural Swords / 完整的像素剑生成管线、#229 UI Test 5 / 科幻 HUD 组件实验 shader，比较局部坐标、距离函数、填充/描边、`fwidth` 或解析过滤，以及图案如何扩展成动画或材质。
+- 纹理、Cubemap、视频与外部媒体：8 个。先读 #985 SDF Texture Font / 高价值的 SDF 字体参考、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架，比较采样坐标、导数/mipmap、去重复、数据打包、纹理进入几何和缺资源时的可学习部分。
+- 空间重复、镜像、折叠与分形距离估计：3 个。先读 #378 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy...、#456 Fractal Explorer DOF / 交互式分形浏览器、#125 Wythoff explorer / Wythoff 构造交互探索器，比较坐标折叠、重复域、反演/迭代停止条件、距离估计和雾如何制造无限空间感。
+- 体素、网格遍历与离散空间：3 个。先读 #168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例、#600 Inside the Matrix / 真正 3D 的 Matrix 数字雨 shader，比较 cell id、下一边界距离、步进方向、局部物体生成和连续距离场混合时的安全步长。
 
 本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
@@ -113,7 +113,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（16）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
+合并读法：这一组从局部坐标和距离函数开始读，再看填充、描边、导数抗锯齿和图案重复如何让二维形状成为稳定工具。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -126,7 +126,7 @@
 
 ### 纹理、Cubemap、视频与外部媒体（8）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体、技术实现/音视频与输入/纹理采样。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
+合并读法：这一组要把纹理当作数据接口读：采样坐标、导数、mipmap、atlas/cubemap 打包和缺资源时的降级路径都要记录。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体、技术实现/音视频与输入/纹理采样。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -149,7 +149,7 @@
 
 ### 体素、网格遍历与离散空间（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/鼠标、技术实现/运行能力/依赖键盘_鼠标交互。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
+合并读法：这一组重点看射线如何跨 cell 前进：cell id、下一边界距离、步进方向和局部命中信息，比最终方块外观更重要。 共享技术主要是 技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/鼠标、技术实现/运行能力/依赖键盘_鼠标交互。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -159,7 +159,7 @@
 
 ### 读 ShaderToy 工程、拆函数与调试（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘、技术实现/运行能力/可完整预览。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
+合并读法：这一组的价值在可读性。优先抽取函数拆分、命名、调试显示和最小骨架，而不是追求最终画面复杂度。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘、技术实现/运行能力/可完整预览。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|

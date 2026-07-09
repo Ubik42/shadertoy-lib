@@ -27,6 +27,20 @@
 
 先看最终画面和 `mainImage`，再找坐标变换、mask、调色函数。不要急着读所有宏，先把每个像素如何变色讲清楚。
 
+### 坐标与调色分层读法
+
+基础章节的目标不是背公式，而是建立“片元坐标 -> 形状/时间 -> 颜色”的最短闭环：
+
+| 层级 | 代表案例 | 学习重点 |
+|---|---|---|
+| 第一张 shader | #9 Shader Art Coding Introduction、#34 GLSL 2D Tutorials | 归一化坐标、中心化坐标、aspect 修正、时间驱动和颜色输出的最小路径。 |
+| 调色函数 | #43 Palettes、#369 Smooth HSV | 余弦调色、HSV/RGB 转换、色相连续性和为什么色板是 shader 风格的骨架。 |
+| 颜色混合 | #223 Will it blend | 线性空间、感知空间、普通 mix 和不同插值曲线对画面质感的影响。 |
+| 坐标投影 | #951 Sphere mappings、#165 Total Noob | 极坐标、球面映射、屏幕到局部域的变换，以及坐标畸变如何变成图案语言。 |
+| 发光渐变 | #233 glow shader test 2、#938 Glossy Gradients | 径向距离、迭代余弦、指数衰减和颜色累积如何形成最小 VFX。 |
+
+建议先让 #9 跑出可控的 uv/time/color，再用 #43 单独练调色板。#951 不应当只当“贴图技巧”，它是理解从屏幕空间进入物体参数空间的早期桥梁。
+
 ## 导学路线
 
 ### 先读代表案例
@@ -46,11 +60,11 @@
 
 ### 横向比较顺序
 
-- 2D 形状函数、mask 与抗锯齿：3 个。先读 #9 Shader Art Coding Introduction / shader art 入门型发光图案、#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集、#165 [SIG2014] - Total Noob / 极坐标入门 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Shader 内应用、小游戏、GUI 与文字系统：3 个。先读 #223 Will it blend / 颜色插值方式对比 shader、#369 Smooth HSV / 平滑 HSV 转 RGB 的颜色空间演示、#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 性能、压缩表达、Code Golf 与 Demoscene 技巧：1 个。先读 #43 Palettes / 余弦调色板公式演示 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 相机射线与解析几何求交：1 个。先读 #951 Sphere mappings / 球面 UV/投影方案对比 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Bloom、景深、运动模糊、色调映射与风格化后期：1 个。先读 #938 Glossy Gradients / 极简迭代余弦渐变 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 2D 形状函数、mask 与抗锯齿：3 个。先读 #9 Shader Art Coding Introduction / shader art 入门型发光图案、#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集、#165 [SIG2014] - Total Noob / 极坐标入门 shader，比较局部坐标、距离函数、填充/描边、`fwidth` 或解析过滤，以及图案如何扩展成动画或材质。
+- Shader 内应用、小游戏、GUI 与文字系统：3 个。先读 #223 Will it blend / 颜色插值方式对比 shader、#369 Smooth HSV / 平滑 HSV 转 RGB 的颜色空间演示、#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader，比较输入、状态、控件绘制、字体编码、碰撞/规则和图形输出之间的职责划分。
+- 性能、压缩表达、Code Golf 与 Demoscene 技巧：1 个。先读 #43 Palettes / 余弦调色板公式演示 shader，先把压缩表达展开成普通结构，再比较哪些近似省成本、哪些变量被复用成多重语义。
+- 相机射线与解析几何求交：1 个。先读 #951 Sphere mappings / 球面 UV/投影方案对比 shader，比较相机射线构造、解析求交公式、命中信息返回方式，以及解析几何何时比 raymarch 更稳定。
+- Bloom、景深、运动模糊、色调映射与风格化后期：1 个。先读 #938 Glossy Gradients / 极简迭代余弦渐变 shader，比较输入 buffer、采样核、阈值、深度/速度/亮度控制、色彩空间和多 pass 成本。
 
 本章学习目标：掌握 fragCoord 到 UV、屏幕比例修正、时间动画、palette、gamma 和基础颜色输出。
 
@@ -85,7 +99,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：掌握 fragCoord 到 UV、屏幕比例修正、时间动画、palette、gamma 和基础颜色输出。
+合并读法：这一组从局部坐标和距离函数开始读，再看填充、描边、导数抗锯齿和图案重复如何让二维形状成为稳定工具。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：掌握 fragCoord 到 UV、屏幕比例修正、时间动画、palette、gamma 和基础颜色输出。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|

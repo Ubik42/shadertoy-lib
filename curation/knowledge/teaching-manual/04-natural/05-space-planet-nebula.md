@@ -60,11 +60,11 @@
 
 ### 横向比较顺序
 
-- 云、雾、烟与体积积分：8 个。先读 #814 Orbital Flights / 单 Image pass 的地球轨道飞行 shader、#158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader、#199 Dusty nebula 4 / 体积星云 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Hash、随机、噪声与 fBM：6 个。先读 #831 Space Orb / 2D 风格化行星 renderer、#234 Pegasus Galaxy / 4k intro 风格的银河生成 shader、#373 Stars and galaxy / CC0 的程序星空与银河背景 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 相机射线与解析几何求交：5 个。先读 #821 Kepler 256o / 解析球体行星渲染样本、#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#544 Black hole with accretion disk / 近似黑洞透镜 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 空间重复、镜像、折叠与分形距离估计：4 个。先读 #916 Night's Backbone / 纯程序化银河生成样本、#7 Star Nest / 体积化的 kaliset 分形星云 shader、#160 Galaxy of Universes / 极简的分形星系 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 多 Pass 管线、反馈 Buffer 与时间累积：3 个。先读 #749 Protoplanet / 程序 crater 行星、#59 Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader、#365 Jupiter and Io / billboard 行星渲染示例，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 云、雾、烟与体积积分：8 个。先读 #814 Orbital Flights / 单 Image pass 的地球轨道飞行 shader、#158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader、#199 Dusty nebula 4 / 体积星云 shader，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
+- Hash、随机、噪声与 fBM：6 个。先读 #831 Space Orb / 2D 风格化行星 renderer、#234 Pegasus Galaxy / 4k intro 风格的银河生成 shader、#373 Stars and galaxy / CC0 的程序星空与银河背景 shader，比较随机源、插值方式、octave 累积、域扭曲、阈值/量化，以及噪声最后被转成什么视觉语义。
+- 相机射线与解析几何求交：5 个。先读 #821 Kepler 256o / 解析球体行星渲染样本、#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#544 Black hole with accretion disk / 近似黑洞透镜 shader，比较相机射线构造、解析求交公式、命中信息返回方式，以及解析几何何时比 raymarch 更稳定。
+- 空间重复、镜像、折叠与分形距离估计：4 个。先读 #916 Night's Backbone / 纯程序化银河生成样本、#7 Star Nest / 体积化的 kaliset 分形星云 shader、#160 Galaxy of Universes / 极简的分形星系 shader，比较坐标折叠、重复域、反演/迭代停止条件、距离估计和雾如何制造无限空间感。
+- 多 Pass 管线、反馈 Buffer 与时间累积：3 个。先读 #749 Protoplanet / 程序 crater 行星、#59 Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader、#365 Jupiter and Io / billboard 行星渲染示例，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
 
 本章学习目标：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
@@ -112,7 +112,7 @@
 
 ### Hash、随机、噪声与 fBM（6）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/程序信号/fBM_多层噪声、技术实现/运行能力/可完整预览。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
+合并读法：这一组不要停在“用了噪声”。先看随机源和连续性，再看 octave、域扭曲、阈值和量化怎样把信号变成云、水、岩石、纸层或粒子。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/程序信号/fBM_多层噪声、技术实现/运行能力/可完整预览。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -125,7 +125,7 @@
 
 ### 相机射线与解析几何求交（5）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
+合并读法：这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -158,7 +158,7 @@
 
 ### 性能、压缩表达、Code Golf 与 Demoscene 技巧（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
+合并读法：这一组要先把短代码还原成可读结构，再判断哪些近似、变量复用和循环压缩值得迁移到正常工程里。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|

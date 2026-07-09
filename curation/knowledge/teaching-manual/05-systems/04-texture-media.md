@@ -60,11 +60,11 @@
 
 ### 横向比较顺序
 
-- SDF 基元、布尔组合与 Raymarching：6 个。先读 #296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Hash、随机、噪声与 fBM：3 个。先读 #502 Texture Repetition V / iq 的纹理去重复示例、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 2D 形状函数、mask 与抗锯齿：3 个。先读 #528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo、#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Bloom、景深、运动模糊、色调映射与风格化后期：2 个。先读 #226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#578 Fractal Texturing / 多尺度纹理采样教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 相机射线与解析几何求交：2 个。先读 #374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- SDF 基元、布尔组合与 Raymarching：6 个。先读 #296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
+- Hash、随机、噪声与 fBM：3 个。先读 #502 Texture Repetition V / iq 的纹理去重复示例、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader，比较随机源、插值方式、octave 累积、域扭曲、阈值/量化，以及噪声最后被转成什么视觉语义。
+- 2D 形状函数、mask 与抗锯齿：3 个。先读 #528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo、#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader，比较局部坐标、距离函数、填充/描边、`fwidth` 或解析过滤，以及图案如何扩展成动画或材质。
+- Bloom、景深、运动模糊、色调映射与风格化后期：2 个。先读 #226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#578 Fractal Texturing / 多尺度纹理采样教学 shader，比较输入 buffer、采样核、阈值、深度/速度/亮度控制、色彩空间和多 pass 成本。
+- 相机射线与解析几何求交：2 个。先读 #374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader，比较相机射线构造、解析求交公式、命中信息返回方式，以及解析几何何时比 raymarch 更稳定。
 
 本章学习目标：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
 
@@ -112,7 +112,7 @@
 
 ### Hash、随机、噪声与 fBM（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
+合并读法：这一组不要停在“用了噪声”。先看随机源和连续性，再看 octave、域扭曲、阈值和量化怎样把信号变成云、水、岩石、纸层或粒子。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -122,7 +122,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Domain Warping、技术实现/程序信号/Hash_随机。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
+合并读法：这一组从局部坐标和距离函数开始读，再看填充、描边、导数抗锯齿和图案重复如何让二维形状成为稳定工具。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Domain Warping、技术实现/程序信号/Hash_随机。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -141,7 +141,7 @@
 
 ### 相机射线与解析几何求交（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
+合并读法：这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|

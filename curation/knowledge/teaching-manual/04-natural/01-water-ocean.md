@@ -60,11 +60,11 @@
 
 ### 横向比较顺序
 
-- 高度场追踪：海面、地形与单值表面：7 个。先读 #1 Seascape / 完全程序生成的海面 shader、#911 Where the River Goes (+ PostFX) / 视觉判断：Where the River Goes (+ Po...、#898 Even faster procedural ocean / 追求速度的单 pass 程序海面，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 地形、山谷、沙漠与自然场景：7 个。先读 #624 Castaway / 海滩与浅海完整场景 shader、#589 Malmousque / 多 pass 海岸 raymarch shader、#660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 反射、折射、Fresnel 与玻璃/水/晶体：6 个。先读 #623 Moana Water Shader / 可交互的体积水体 shader、#277 OCEAN ELEMENTAL / MIT 许可的水元素实体 shader、#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 云、雾、烟与体积积分：5 个。先读 #177 Misty Lake / 湖面晨雾风景 shader、#337 Lonely Waters / 轻量程序海洋 shader、#775 Underwater Sun Rays / 水下仰视场景 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Hash、随机、噪声与 fBM：4 个。先读 #56 Tileable Water Caustic / 极简可平铺水下焦散 shader、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...、#715 Foamy water / 低成本 2D 水面泡沫纹理，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 高度场追踪：海面、地形与单值表面：7 个。先读 #1 Seascape / 完全程序生成的海面 shader、#911 Where the River Goes (+ PostFX) / 视觉判断：Where the River Goes (+ Po...、#898 Even faster procedural ocean / 追求速度的单 pass 程序海面，比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。
+- 地形、山谷、沙漠与自然场景：7 个。先读 #624 Castaway / 海滩与浅海完整场景 shader、#589 Malmousque / 多 pass 海岸 raymarch shader、#660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader，比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。
+- 反射、折射、Fresnel 与玻璃/水/晶体：6 个。先读 #623 Moana Water Shader / 可交互的体积水体 shader、#277 OCEAN ELEMENTAL / MIT 许可的水元素实体 shader、#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader，比较 Fresnel 权重、反射源、折射路径、吸收/厚度、高光和环境贴图在不同复杂度下的取舍。
+- 云、雾、烟与体积积分：5 个。先读 #177 Misty Lake / 湖面晨雾风景 shader、#337 Lonely Waters / 轻量程序海洋 shader、#775 Underwater Sun Rays / 水下仰视场景 shader，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
+- Hash、随机、噪声与 fBM：4 个。先读 #56 Tileable Water Caustic / 极简可平铺水下焦散 shader、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...、#715 Foamy water / 低成本 2D 水面泡沫纹理，比较随机源、插值方式、octave 累积、域扭曲、阈值/量化，以及噪声最后被转成什么视觉语义。
 
 本章学习目标：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
@@ -150,7 +150,7 @@
 
 ### Hash、随机、噪声与 fBM（4）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/反射_折射_Fresnel。 本章目标仍然是：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
+合并读法：这一组不要停在“用了噪声”。先看随机源和连续性，再看 octave、域扭曲、阈值和量化怎样把信号变成云、水、岩石、纸层或粒子。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/反射_折射_Fresnel。 本章目标仍然是：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|

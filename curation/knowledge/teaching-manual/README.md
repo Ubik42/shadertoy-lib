@@ -1,6 +1,6 @@
 # Shadertoy 1000 深度教学手册
 
-生成时间：2026-07-09T07:23:34.776Z
+生成时间：2026-07-09T07:30:53.656Z
 
 这套手册面向“真的学会怎么写和怎么改 shader”，不是简单列表。它把 1000 个 shader 放进学习路线，同时在每个章节里合并技术相近的案例，指出每个 shader 的做法、亮点、边界和适合对照阅读的对象。
 
@@ -11,6 +11,17 @@
 3. 进入对应学习阶段，按章节看“导学路线”和“技术簇与合并阅读”。
 4. 每个 shader 先看“做法拆解”和“独特亮点”，再打开深读原文和 GLSL 源码。
 5. 做练习时不要孤立看一个 shader，要顺着“对照阅读”比较同类实现。
+
+## 推荐学习路径
+
+| 目标 | 推荐顺序 | 读法 |
+|---|---|---|
+| 零基础写出第一批 shader | [坐标与调色](01-foundation/01-coordinates-color.md) -> [2D 形状](01-foundation/02-shaping-2d.md) -> [噪声](01-foundation/03-hash-random-noise.md) -> [读代码调试](01-foundation/04-reading-debugging.md) | 每章先做一个最小复刻，再改一个参数维度：坐标、颜色、时间、mask 或噪声。 |
+| 学 SDF / raymarching | [解析求交](02-geometry/01-ray-setup-intersections.md) -> [SDF 基元](02-geometry/02-sdf-primitives-composition.md) -> [空间折叠](02-geometry/03-space-repetition-folding.md) -> [体素遍历](02-geometry/05-voxel-grid.md) | 先区分解析命中、距离步进、cell traversal 三种求交思想，再看材质和雾。 |
+| 学自然现象 | [高度场](02-geometry/04-heightfield-tracing.md) -> [水体](04-natural/01-water-ocean.md) -> [地形](04-natural/02-terrain-landscape.md) -> [体积云雾](04-natural/03-clouds-fog-volume.md) -> [火焰能量](04-natural/04-fire-energy.md) | 把自然效果拆成几何场、噪声场、光照/散射和后处理，不按题材孤立背代码。 |
+| 学材质和真实感 | [法线阴影 AO](03-material/01-normals-shadows-ao.md) -> [反射折射 Fresnel](03-material/02-reflection-refraction-fresnel.md) -> [PBR/BRDF](03-material/03-pbr-brdf.md) -> [半透明 SSS](03-material/04-transparency-sss.md) -> [后处理](03-material/05-postprocess-color.md) | 先让几何读得出来，再进入光路、材质响应和屏幕空间修饰。 |
+| 学状态系统 | [多 Pass 反馈](05-systems/01-multipass-feedback.md) -> [模拟系统](05-systems/02-simulation-fluid-particles.md) -> [音频交互](05-systems/03-audio-interaction.md) -> [纹理媒体](05-systems/04-texture-media.md) -> [UI/游戏/文字](05-systems/05-shader-app-game-ui.md) | 画 pass 图，标出每个 buffer 的状态含义，再读 Image pass 如何消费状态。 |
+| 学完整作品和改写 | [风格化](06-composition/01-style-illustration.md) -> [大型场景组织](06-composition/02-large-scene-organization.md) -> [性能/短代码](06-composition/03-performance-codegolf.md) -> [复刻/Demoscene](06-composition/04-remake-demoscene.md) | 先拆模块、材质 ID、镜头和预算，再决定要复刻、替换还是改写。 |
 
 ## 分阶段目录
 

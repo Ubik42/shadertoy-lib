@@ -60,11 +60,11 @@
 
 ### 横向比较顺序
 
-- 2D 形状函数、mask 与抗锯齿：20 个。先读 #465 Painting with Code Demo / 纯 2D 程序绘画 demo、#217 Power (Chainsaw Man) / 用 2D SDF 分层绘制的 Power 角色肖像 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 地形、山谷、沙漠与自然场景：4 个。先读 #763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- SDF 基元、布尔组合与 Raymarching：4 个。先读 #169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Bloom、景深、运动模糊、色调映射与风格化后期：3 个。先读 #957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#124 Noise Contour / 多 pass 非真实感轮廓渲染、#45 notebook drawings / 视频到手绘笔记本风格的后处理 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例、#452 Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》...，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 2D 形状函数、mask 与抗锯齿：20 个。先读 #465 Painting with Code Demo / 纯 2D 程序绘画 demo、#217 Power (Chainsaw Man) / 用 2D SDF 分层绘制的 Power 角色肖像 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报，比较局部坐标、距离函数、填充/描边、`fwidth` 或解析过滤，以及图案如何扩展成动画或材质。
+- 地形、山谷、沙漠与自然场景：4 个。先读 #763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画，比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。
+- SDF 基元、布尔组合与 Raymarching：4 个。先读 #169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
+- Bloom、景深、运动模糊、色调映射与风格化后期：3 个。先读 #957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#124 Noise Contour / 多 pass 非真实感轮廓渲染、#45 notebook drawings / 视频到手绘笔记本风格的后处理 shader，比较输入 buffer、采样核、阈值、深度/速度/亮度控制、色彩空间和多 pass 成本。
+- 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例、#452 Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》...，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
 
 本章学习目标：学习如何用有限形状、线条、色板和后期构成明确风格。
 
@@ -99,7 +99,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（20）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
+合并读法：这一组从局部坐标和距离函数开始读，再看填充、描边、导数抗锯齿和图案重复如何让二维形状成为稳定工具。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|

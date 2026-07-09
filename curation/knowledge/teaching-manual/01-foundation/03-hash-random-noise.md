@@ -61,11 +61,11 @@
 
 ### 横向比较顺序
 
-- 2D 形状函数、mask 与抗锯齿：16 个。先读 #126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#491 Voronoi - basic / 最小 2D Voronoi/Worley 教学 shader、#77 Voronoi - distances / 正确计算 Voronoi 细胞内部距离和边界的教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 读 ShaderToy 工程、拆函数与调试：8 个。先读 #22 Hash without Sine / 跨平台 hash 函数工具 shader、#210 Hash Functions for GPU Rendering / GPU hash 函数论文配套可视化 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 法线、阴影、AO 与基础光照：4 个。先读 #41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#117 Warping - procedural 1 / 经典二维域扭曲纹理、#428 Analytic Normals 3D / 3D value noise 解析法线教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 多 Pass 管线、反馈 Buffer 与时间累积：3 个。先读 #791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#741 Noise Flow Lines / 二维噪声流线实时近似方案、#235 Dynamism / “噪声梯度的散度”可视化 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 火焰、极光、闪电、等离子与能量线：3 个。先读 #279 Noise animation - Lava / 基于 flow noise 的二维熔岩动画、#68 Noise animation - Electric / 二维电场噪声动画、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 2D 形状函数、mask 与抗锯齿：16 个。先读 #126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#491 Voronoi - basic / 最小 2D Voronoi/Worley 教学 shader、#77 Voronoi - distances / 正确计算 Voronoi 细胞内部距离和边界的教学 shader，比较局部坐标、距离函数、填充/描边、`fwidth` 或解析过滤，以及图案如何扩展成动画或材质。
+- 读 ShaderToy 工程、拆函数与调试：8 个。先读 #22 Hash without Sine / 跨平台 hash 函数工具 shader、#210 Hash Functions for GPU Rendering / GPU hash 函数论文配套可视化 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader，比较代码命名、函数拆分、可视化调试输出和最小可运行骨架，优先抽取可复用学习模板。
+- 法线、阴影、AO 与基础光照：4 个。先读 #41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#117 Warping - procedural 1 / 经典二维域扭曲纹理、#428 Analytic Normals 3D / 3D value noise 解析法线教学 shader，比较法线来源、shadow ray、AO 采样、环境光/直射光平衡，以及哪些近似最影响体积感。
+- 多 Pass 管线、反馈 Buffer 与时间累积：3 个。先读 #791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#741 Noise Flow Lines / 二维噪声流线实时近似方案、#235 Dynamism / “噪声梯度的散度”可视化 shader，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
+- 火焰、极光、闪电、等离子与能量线：3 个。先读 #279 Noise animation - Lava / 基于 flow noise 的二维熔岩动画、#68 Noise animation - Electric / 二维电场噪声动画、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
 
 本章学习目标：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
@@ -100,7 +100,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（16）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/程序信号/Hash_随机。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
+合并读法：这一组从局部坐标和距离函数开始读，再看填充、描边、导数抗锯齿和图案重复如何让二维形状成为稳定工具。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/程序信号/Hash_随机。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -113,7 +113,7 @@
 
 ### 读 ShaderToy 工程、拆函数与调试（8）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
+合并读法：这一组的价值在可读性。优先抽取函数拆分、命名、调试显示和最小骨架，而不是追求最终画面复杂度。 共享技术主要是 技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -126,7 +126,7 @@
 
 ### 法线、阴影、AO 与基础光照（4）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
+合并读法：这一组把法线来源、阴影查询和 AO 拆开看。许多画面可信度来自少量方向光、环境项和接触阴影，而不来自复杂材质。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -167,7 +167,7 @@
 
 ### 相机射线与解析几何求交（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
+合并读法：这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|

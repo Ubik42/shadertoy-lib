@@ -27,6 +27,20 @@
 
 先画 pass 数据流：每个 buffer 存什么、读哪一帧、Image pass 如何显示。状态系统不要只看最终画面，要看初始化、更新、衰减和交互输入。
 
+### 多 Pass 与反馈分层读法
+
+多 pass 章节必须先画 pass 图。先确认每个 buffer 存什么，再看最终画面如何消费这些状态：
+
+| 层级 | 代表案例 | 学习重点 |
+|---|---|---|
+| 算法工具 pass | #683 Jump Flooding | 用多轮 buffer 传播距离/最近点，理解算法 pass 不一定直接画最终画面。 |
+| 反馈视觉 | #562 Sinking、#827 Neuron proximitors | 上一帧纹理、衰减、注入和扰动如何制造残影、流动或神经网络感。 |
+| 光照传播 | #421 Radiance Cascades、#423 Light Propagation Volume | probe/cascade/体素光照如何被缓存、更新和查询。 |
+| 昂贵场预计算 | #692 Desert Passage II、#518 Fractal Explorer Multi-res. | 把复杂距离、分形或表面函数提前放进 buffer/cubemap，最终 pass 降成本。 |
+| 路径追踪降噪 | #404 LEGO Denoising、#942 Reservoir sampling | 采样历史、重投影、储层/滤波和画面稳定性的工程取舍。 |
+
+一个多 pass shader 的学习记录应该写清楚：pass 名称、分辨率、输入输出、初始化条件、是否读取上一帧、哪些像素是状态、哪些像素只是颜色。
+
 ## 导学路线
 
 ### 先读代表案例
@@ -46,11 +60,11 @@
 
 ### 横向比较顺序
 
-- 法线、阴影、AO 与基础光照：3 个。先读 #421 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...、#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- PBR、BRDF、粗糙度与金属度：1 个。先读 #942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 2D 形状函数、mask 与抗锯齿：1 个。先读 #683 Jump Flooding / 多 buffer 的 2D 距离场生成演示，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 地形、山谷、沙漠与自然场景：1 个。先读 #692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Shader 内应用、小游戏、GUI 与文字系统：1 个。先读 #518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 法线、阴影、AO 与基础光照：3 个。先读 #421 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...、#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...，比较法线来源、shadow ray、AO 采样、环境光/直射光平衡，以及哪些近似最影响体积感。
+- PBR、BRDF、粗糙度与金属度：1 个。先读 #942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例，比较 BRDF lobe、PDF、直接光/环境光、roughness 映射、累积采样和噪声控制。
+- 2D 形状函数、mask 与抗锯齿：1 个。先读 #683 Jump Flooding / 多 buffer 的 2D 距离场生成演示，比较局部坐标、距离函数、填充/描边、`fwidth` 或解析过滤，以及图案如何扩展成动画或材质。
+- 地形、山谷、沙漠与自然场景：1 个。先读 #692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...，比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。
+- Shader 内应用、小游戏、GUI 与文字系统：1 个。先读 #518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器，比较输入、状态、控件绘制、字体编码、碰撞/规则和图形输出之间的职责划分。
 
 本章学习目标：掌握 Buffer A/B/C/D、上一帧反馈、历史累积、重投影和 pass 分工。
 
@@ -85,7 +99,7 @@
 
 ### 法线、阴影、AO 与基础光照（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/色调映射、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/反射_折射_Fresnel。 本章目标仍然是：掌握 Buffer A/B/C/D、上一帧反馈、历史累积、重投影和 pass 分工。
+合并读法：这一组把法线来源、阴影查询和 AO 拆开看。许多画面可信度来自少量方向光、环境项和接触阴影，而不来自复杂材质。 共享技术主要是 技术实现/后处理/色调映射、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/反射_折射_Fresnel。 本章目标仍然是：掌握 Buffer A/B/C/D、上一帧反馈、历史累积、重投影和 pass 分工。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|

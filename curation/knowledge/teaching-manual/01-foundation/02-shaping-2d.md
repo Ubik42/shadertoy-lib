@@ -60,11 +60,11 @@
 
 ### 横向比较顺序
 
-- 坐标系统、时间驱动与调色：12 个。先读 #415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#478 ice and fire / 抖动三角晶格着色器、#442 Ring Twister / 完全 2D 的扭转环带 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Hash、随机、噪声与 fBM：10 个。先读 #173 Hexagons - distance / 二维六边形距离函数演示、#344 Isoline triangle / fwidth 等值线三角图案 shader、#429 Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 读 ShaderToy 工程、拆函数与调试：5 个。先读 #78 2d signed distance functions / 2D SDF 教程型 shader、#844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- SDF 基元、布尔组合与 Raymarching：5 个。先读 #511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 空间重复、镜像、折叠与分形距离估计：5 个。先读 #625 Planetary gears / 2D 程序齿轮动画、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 坐标系统、时间驱动与调色：12 个。先读 #415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#478 ice and fire / 抖动三角晶格着色器、#442 Ring Twister / 完全 2D 的扭转环带 shader，比较主函数路径、数据流、视觉目标和可迁移技巧，避免只按画面相似度归类。
+- Hash、随机、噪声与 fBM：10 个。先读 #173 Hexagons - distance / 二维六边形距离函数演示、#344 Isoline triangle / fwidth 等值线三角图案 shader、#429 Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader，比较随机源、插值方式、octave 累积、域扭曲、阈值/量化，以及噪声最后被转成什么视觉语义。
+- 读 ShaderToy 工程、拆函数与调试：5 个。先读 #78 2d signed distance functions / 2D SDF 教程型 shader、#844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例，比较代码命名、函数拆分、可视化调试输出和最小可运行骨架，优先抽取可复用学习模板。
+- SDF 基元、布尔组合与 Raymarching：5 个。先读 #511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
+- 空间重复、镜像、折叠与分形距离估计：5 个。先读 #625 Planetary gears / 2D 程序齿轮动画、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习，比较坐标折叠、重复域、反演/迭代停止条件、距离估计和雾如何制造无限空间感。
 
 本章学习目标：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
@@ -99,7 +99,7 @@
 
 ### 坐标系统、时间驱动与调色（12）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组先比较主函数路径、数据流和视觉目标，再提炼可迁移技巧，避免只按画面相似度归类。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -112,7 +112,7 @@
 
 ### Hash、随机、噪声与 fBM（10）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组不要停在“用了噪声”。先看随机源和连续性，再看 octave、域扭曲、阈值和量化怎样把信号变成云、水、岩石、纸层或粒子。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -125,7 +125,7 @@
 
 ### 读 ShaderToy 工程、拆函数与调试（5）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/几何生成/曲线_线段距离。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组的价值在可读性。优先抽取函数拆分、命名、调试显示和最小骨架，而不是追求最终画面复杂度。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/几何生成/曲线_线段距离。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -161,7 +161,7 @@
 
 ### 风格化插画、海报、笔触与非真实感渲染（4）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组先找风格来源：轮廓、色板、笔触、纸张/屏幕材质、固定构图或后处理。不要只按题材相似度比较。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -183,7 +183,7 @@
 
 ### 性能、压缩表达、Code Golf 与 Demoscene 技巧（4）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/后处理/抗锯齿、技术实现/状态与模拟/布料_软体模拟。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组要先把短代码还原成可读结构，再判断哪些近似、变量复用和循环压缩值得迁移到正常工程里。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/后处理/抗锯齿、技术实现/状态与模拟/布料_软体模拟。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -194,7 +194,7 @@
 
 ### 相机射线与解析几何求交（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/抗锯齿、技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。 共享技术主要是 技术实现/后处理/抗锯齿、技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|

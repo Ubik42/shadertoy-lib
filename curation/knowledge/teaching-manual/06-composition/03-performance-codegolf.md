@@ -60,11 +60,11 @@
 
 ### 横向比较顺序
 
-- SDF 基元、布尔组合与 Raymarching：7 个。先读 #721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 火焰、极光、闪电、等离子与能量线：7 个。先读 #419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#485 Shield [284] / 极短的科幻 hex shield shader、#531 Rocaille [200] / 200 字符级别的抽象光流 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 云、雾、烟与体积积分：4 个。先读 #815 Stormy Torus [527] / code golf 风格的体积环面风暴样本、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 星空、星云、行星与宇宙尺度：4 个。先读 #105 Singularity [381] / 极短公式写成的旋转黑洞视觉、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 音频、鼠标、键盘与交互控制：3 个。先读 #645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- SDF 基元、布尔组合与 Raymarching：7 个。先读 #721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
+- 火焰、极光、闪电、等离子与能量线：7 个。先读 #419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#485 Shield [284] / 极短的科幻 hex shield shader、#531 Rocaille [200] / 200 字符级别的抽象光流 shader，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
+- 云、雾、烟与体积积分：4 个。先读 #815 Stormy Torus [527] / code golf 风格的体积环面风暴样本、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
+- 星空、星云、行星与宇宙尺度：4 个。先读 #105 Singularity [381] / 极短公式写成的旋转黑洞视觉、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
+- 音频、鼠标、键盘与交互控制：3 个。先读 #645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...，比较输入纹理语义、FFT/waveform 采样、交互状态保存，以及输入是改颜色、改几何还是改时间结构。
 
 本章学习目标：学习短代码、高性价比近似、循环预算和视觉错觉。
 
@@ -167,7 +167,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Domain Warping。 本章目标仍然是：学习短代码、高性价比近似、循环预算和视觉错觉。
+合并读法：这一组从局部坐标和距离函数开始读，再看填充、描边、导数抗锯齿和图案重复如何让二维形状成为稳定工具。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Domain Warping。 本章目标仍然是：学习短代码、高性价比近似、循环预算和视觉错觉。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -186,7 +186,7 @@
 
 ### 大型场景组织、材质 ID、模块化与镜头（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/分形_空间折叠。 本章目标仍然是：学习短代码、高性价比近似、循环预算和视觉错觉。
+合并读法：这一组先拆工程结构：场景模块、材质 ID、相机路径、包围体/裁剪和后处理如何把多个技术组织成一个完整作品。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/分形_空间折叠。 本章目标仍然是：学习短代码、高性价比近似、循环预算和视觉错觉。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|

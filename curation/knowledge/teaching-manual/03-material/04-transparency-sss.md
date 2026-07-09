@@ -27,6 +27,20 @@
 
 先固定几何，只观察材质函数：normal、shadow、Fresnel、BRDF、透明和后期。适合做 A/B 截图比较每个项打开前后的变化。
 
+### 半透明与 SSS 分层读法
+
+半透明材质要先区分“看穿表面”“光在内部走了一段”和“只是柔化高光/背光”的不同层级：
+
+| 层级 | 代表案例 | 学习重点 |
+|---|---|---|
+| 材质测试 | #900 subsurface lighting model、#877 Wax | 厚度近似、背光、散射颜色、粗糙高光和假 SSS 的可控参数。 |
+| 专项器官材质 | #627 Realistic Eye | 角膜、虹膜、湿润高光、折射层和多层材质如何服务一个具体对象。 |
+| 有机完整场景 | #15 Snail、#615 BabyToy | 黏液、皮肤、软组织、薄膜和环境光共同塑造微距有机质感。 |
+| 黏液/凝胶 | #51 Goo、#635 Alien cocoons | SDF 形体、吸收色、内部亮度和边缘 Fresnel 的组合。 |
+| 透明晶格 | #752 Transparent Lattice、#422 Subsurface lattice | 半透明也可以是结构体，重点是体积路径、重复格架和内部散射近似。 |
+
+#15 Snail 的价值在“材质服务场景”：壳、身体、黏液和微距光照一起成立。读它时不要只抽 SSS 公式，也要看相机、景深和湿润高光。
+
 ## 导学路线
 
 ### 先读代表案例
@@ -46,11 +60,11 @@
 
 ### 横向比较顺序
 
-- SDF 基元、布尔组合与 Raymarching：8 个。先读 #877 Wax (fake subsurface) / SDF 蜡质材质演示、#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader、#15 Snail / 高度完整的程序化微距自然场景，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 空间重复、镜像、折叠与分形距离估计：3 个。先读 #752 Transparent Lattice / 透明晶格体积累积 shader、#251 Sea Creature / 递归 SDF 海洋生物 shader、#355 Biomine / gyroid 驱动的有机矿洞 raymarch，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 云、雾、烟与体积积分：3 个。先读 #425 enlightened dark cloud / 解析薄层散射实验、#546 protoplasm / 透明壳层原生质 shader、#92 furball / raymarched 毛球，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- PBR、BRDF、粗糙度与金属度：1 个。先读 #900 subsurface lighting model / SSS 近似材质测试 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 反射、折射、Fresnel 与玻璃/水/晶体：1 个。先读 #627 Realistic Eye / 眼球材质 R&D shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- SDF 基元、布尔组合与 Raymarching：8 个。先读 #877 Wax (fake subsurface) / SDF 蜡质材质演示、#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader、#15 Snail / 高度完整的程序化微距自然场景，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
+- 空间重复、镜像、折叠与分形距离估计：3 个。先读 #752 Transparent Lattice / 透明晶格体积累积 shader、#251 Sea Creature / 递归 SDF 海洋生物 shader、#355 Biomine / gyroid 驱动的有机矿洞 raymarch，比较坐标折叠、重复域、反演/迭代停止条件、距离估计和雾如何制造无限空间感。
+- 云、雾、烟与体积积分：3 个。先读 #425 enlightened dark cloud / 解析薄层散射实验、#546 protoplasm / 透明壳层原生质 shader、#92 furball / raymarched 毛球，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
+- PBR、BRDF、粗糙度与金属度：1 个。先读 #900 subsurface lighting model / SSS 近似材质测试 shader，比较 BRDF lobe、PDF、直接光/环境光、roughness 映射、累积采样和噪声控制。
+- 反射、折射、Fresnel 与玻璃/水/晶体：1 个。先读 #627 Realistic Eye / 眼球材质 R&D shader，比较 Fresnel 权重、反射源、折射路径、吸收/厚度、高光和环境贴图在不同复杂度下的取舍。
 
 本章学习目标：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。
 

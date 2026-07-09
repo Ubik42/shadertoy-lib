@@ -27,6 +27,20 @@
 
 先把 shader 拆成模块，再看作者如何压缩表达、安排镜头、隐藏瑕疵和组织完整效果。
 
+### 复刻与 Demoscene 工程分层读法
+
+复刻和 demoscene 案例的学习价值在“限制内重建系统”，不是只看它像不像原作：
+
+| 类型 | 代表案例 | 学习重点 |
+|---|---|---|
+| 经典游戏空间 | #144 Quake Introduction、#375 E1M1 - Hangar、#52 Mario World 1-1 | 关卡结构、碰撞/相机、贴图替代、像素风约束和固定资产的程序化重建。 |
+| 复古驾驶/飞行 | #280 Speed Drive 80、#471 Oblivion | 时间轴、道路/隧道重复、后处理、音乐节拍和镜头推进。 |
+| Intro 复刻 | #534 Unreal Intro、#699 Brainfiller | 原作镜头语言、路径追踪/体积/音频合成和多段落结构。 |
+| 模拟器/Loader | #593 SHTOY128、#526 Terminator | 字符屏、压缩图像、FM 音乐、低分辨率输出和平台风格重现。 |
+| 电影场景 | #631 Fight Club End Scene | 场景识别度来自构图、调色、运动和关键元素，而不一定来自完整几何。 |
+
+复刻案例适合做“拆解练习”：先列原作必须保留的视觉信号，再看 shader 用哪些低成本近似替代模型、贴图、动画和音频资产。
+
 ## 导学路线
 
 ### 先读代表案例
@@ -46,11 +60,11 @@
 
 ### 横向比较顺序
 
-- 音频、鼠标、键盘与交互控制：4 个。先读 #593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Shader 内应用、小游戏、GUI 与文字系统：3 个。先读 #144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 大型场景组织、材质 ID、模块化与镜头：3 个。先读 #280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- PBR、BRDF、粗糙度与金属度：1 个。先读 #699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- SDF 基元、布尔组合与 Raymarching：1 个。先读 #901 The Exorcist / 电影海报复刻 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 音频、鼠标、键盘与交互控制：4 个。先读 #593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader，比较输入纹理语义、FFT/waveform 采样、交互状态保存，以及输入是改颜色、改几何还是改时间结构。
+- Shader 内应用、小游戏、GUI 与文字系统：3 个。先读 #144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻，比较输入、状态、控件绘制、字体编码、碰撞/规则和图形输出之间的职责划分。
+- 大型场景组织、材质 ID、模块化与镜头：3 个。先读 #280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻，比较场景模块、材质 ID、相机路径、层级裁剪、预算分配和最终画面如何被组织成完整作品。
+- PBR、BRDF、粗糙度与金属度：1 个。先读 #699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader，比较 BRDF lobe、PDF、直接光/环境光、roughness 映射、累积采样和噪声控制。
+- SDF 基元、布尔组合与 Raymarching：1 个。先读 #901 The Exorcist / 电影海报复刻 shader，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
 
 本章学习目标：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
 
@@ -106,7 +120,7 @@
 
 ### 大型场景组织、材质 ID、模块化与镜头（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/音视频与输入/纹理采样。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
+合并读法：这一组先拆工程结构：场景模块、材质 ID、相机路径、包围体/裁剪和后处理如何把多个技术组织成一个完整作品。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/音视频与输入/纹理采样。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|

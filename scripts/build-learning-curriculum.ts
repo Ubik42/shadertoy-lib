@@ -396,6 +396,202 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '#991 Fur Space 3 应作为“space-fur/细线体积”学习，不要当成真实星云。它没有封闭表面，靠 ray 穿过重复线芯时的透明亮度累积形成空间深度。',
   ],
+  'foundation.coordinates-color': [
+    '### 坐标与调色分层读法',
+    '',
+    '基础章节的目标不是背公式，而是建立“片元坐标 -> 形状/时间 -> 颜色”的最短闭环：',
+    '',
+    '| 层级 | 代表案例 | 学习重点 |',
+    '|---|---|---|',
+    '| 第一张 shader | #9 Shader Art Coding Introduction、#34 GLSL 2D Tutorials | 归一化坐标、中心化坐标、aspect 修正、时间驱动和颜色输出的最小路径。 |',
+    '| 调色函数 | #43 Palettes、#369 Smooth HSV | 余弦调色、HSV/RGB 转换、色相连续性和为什么色板是 shader 风格的骨架。 |',
+    '| 颜色混合 | #223 Will it blend | 线性空间、感知空间、普通 mix 和不同插值曲线对画面质感的影响。 |',
+    '| 坐标投影 | #951 Sphere mappings、#165 Total Noob | 极坐标、球面映射、屏幕到局部域的变换，以及坐标畸变如何变成图案语言。 |',
+    '| 发光渐变 | #233 glow shader test 2、#938 Glossy Gradients | 径向距离、迭代余弦、指数衰减和颜色累积如何形成最小 VFX。 |',
+    '',
+    '建议先让 #9 跑出可控的 uv/time/color，再用 #43 单独练调色板。#951 不应当只当“贴图技巧”，它是理解从屏幕空间进入物体参数空间的早期桥梁。',
+  ],
+  'foundation.reading-debugging': [
+    '### 读代码与可视化调试分层读法',
+    '',
+    '这一章专门训练“看懂 shader 怎么工作”。读法要把算法过程可视化，而不是只盯最终图：',
+    '',
+    '| 层级 | 代表案例 | 学习重点 |',
+    '|---|---|---|',
+    '| 交互课程 | #91 Raymarching tutorial、#646 Let\'s Make A Ray Marcher | 用按钮/章节切换把一个 renderer 拆成课程，学习如何按概念逐步打开复杂度。 |',
+    '| 步进可视化 | #395 SDF Tracing Visualization | 把 ray step、命中阈值、最短距离和失败路径画出来，训练调试 sphere tracing 的直觉。 |',
+    '| 元调试场景 | #152 Raymarching in Raymarching | 把算法过程本身变成可渲染几何，适合理解“看不见的循环状态”如何被外显。 |',
+    '| 场可视化 | #711 2D Vector Field Flow | 用线、粒子或颜色把向量场/速度场显示出来，适合调试流体、噪声梯度和运动方向。 |',
+    '',
+    '这章的练习不是复刻画面，而是给任意复杂 shader 加 debug view：显示 uv、法线、步数、材质 ID、深度、密度或速度。先学会看中间量，后面才容易改 shader。',
+  ],
+  'geometry.ray-setup-intersections': [
+    '### 解析求交分层读法',
+    '',
+    '解析求交章节要和 SDF 区分开：这里的重点是直接算命中，而不是靠距离场一步步逼近。',
+    '',
+    '| 层级 | 代表案例 | 学习重点 |',
+    '|---|---|---|',
+    '| 基础 ray tracer | #654 Annotated Ray Tracing、#314 Ray Tracing - Primitives | 相机基向量、ray origin/direction、球/平面/盒/圆柱求交和命中排序。 |',
+    '| 局部坐标求交 | #755 CoordSys - intersection | 射线进入任意局部二维坐标系，适合贴花、平面工具、局部绘制和参数化对象。 |',
+    '| 高阶曲面 | #921 Raytraced Quartic Surface、#918 Swept BSpline Surfaces | 解析多项式、旋转曲面、最近根筛选和数值稳定性。 |',
+    '| 软件光栅/网格 | #391 Rasterizer - Object、#824 Stop Motion Fox | 当几何不是隐式体时，shader 也能内嵌顶点、三角形和动画 buffer。 |',
+    '| 抗锯齿投影 | #629 Sphere - projection、#536 Sphere - antialias | 解析覆盖率、投影轮廓和像素大小如何影响边缘质量。 |',
+    '',
+    '学习顺序建议是 #654 -> #314 -> #755，再进入高阶曲面。解析求交的优势是稳定和精确，但扩展到复杂布尔或有机形体时通常不如 SDF 灵活。',
+  ],
+  'geometry.space-repetition-folding': [
+    '### 折叠与分形分层读法',
+    '',
+    '这章的核心不是“奇怪形状”，而是空间变换如何重复使用同一小段几何或距离估计：',
+    '',
+    '| 层级 | 代表案例 | 学习重点 |',
+    '|---|---|---|',
+    '| 规则重复 | #750 Menger Sponge | cell repeat、abs fold、scale fold、距离估计和可读的分形骨架。 |',
+    '| 真实分形距离估计 | #846 Mandelbulb - derivative、#565 Julia - Quaternion 3 | 迭代轨迹、导数/逃逸半径、法线估计、路径追踪累积和时间重投影。 |',
+    '| 拓扑/递归空间 | #564 Alexander horned sphere zoom、#567 Escher gallery | 递归缩放、Droste 变换、图像/几何嵌套和固定镜头错觉。 |',
+    '| Portal/非欧空间 | #438 Portal 1 | 坐标被门或窗口重映射后，场景连续性由变换规则维护。 |',
+    '| 硬表面折叠 | #915 HardSurface Sphere、#698 Polyhedral Gears | 分形/折叠不只做自然有机，也可以生成面板、齿轮和机械拓扑。 |',
+    '',
+    '读这章时先把每次迭代前后的坐标画出来。很多案例的“空间视差感”来自重复域和相机运动共同作用，不是普通 2D parallax。',
+  ],
+  'geometry.heightfield-tracing': [
+    '### 高度场追踪分层读法',
+    '',
+    '高度场是介于解析几何和 SDF 之间的实用路线：几何通常写成 `y = h(x,z)`，难点是如何稳定找到交点。',
+    '',
+    '| 层级 | 代表案例 | 学习重点 |',
+    '|---|---|---|',
+    '| 最小高度场 | #540 sin_wave | 用简单函数建立高度、切片和法线，先理解单值表面限制。 |',
+    '| 三角网格遍历 | #737 Triangulated Heightfield Trick、#743 Triangulated Heightfield Trick 2 | 把规则高度场视为三角网格，按 cell/triangle traversal 精确求交。 |',
+    '| 预计算高度 | #248 Precalculated Voronoi Heightmap | 先在 buffer 中生成复杂 heightmap，再在最终 pass 中追踪和着色。 |',
+    '| 抽象地表 | #343 Abstract Plane | tile、随机高度、局部法线和低成本材质如何组成可飞行地表。 |',
+    '',
+    '高度场适合海面、地形、沙丘和地板浮雕；它不适合多层悬垂结构。遇到洞穴、树枝、桥梁或封闭物体时，应转向 SDF、体素或解析网格。',
+  ],
+  'material.normals-shadows-ao': [
+    '### 光照可信度分层读法',
+    '',
+    '这章不是“加一盏灯”，而是学习表面方向、遮蔽和采样如何让几何读得出来：',
+    '',
+    '| 层级 | 代表案例 | 学习重点 |',
+    '|---|---|---|',
+    '| 法线与遮蔽基础 | #823 Sphere - occlusion、#888 Cheap curvature | 解析 AO、SDF 曲率、法线差分和如何把几何凹凸转成明暗层次。 |',
+    '| Soft shadow | #263 Soft Shadow Variation、#799 Analytic Direct Lighting | 阴影 ray、距离比率、半影宽度和解析 2D 光照的对照。 |',
+    '| Monte Carlo 入门 | #310 Basic Montecarlo、#426 GLSL smallpt | 随机采样、路径累积、噪声和渐进收敛。 |',
+    '| 屏幕/场传播 GI | #198 Screen Space Horizon GI、#220 Radiance Cascades 3D | 从局部遮蔽走向多反弹近似，理解 screen-space 和 probe/cascade 的边界。 |',
+    '| 随机路径追踪 | #250 Path traced GI、#475 stochastic path tracer v1 | 多 buffer 累积、材质采样和稳定收敛问题。 |',
+    '',
+    '初学者先从 #263 的 soft shadow 参数开始调，再读 #823 的解析遮蔽。路径追踪案例用来解释极限方向，不要一开始就把所有光照问题都搬到 Monte Carlo。',
+  ],
+  'material.transparency-sss': [
+    '### 半透明与 SSS 分层读法',
+    '',
+    '半透明材质要先区分“看穿表面”“光在内部走了一段”和“只是柔化高光/背光”的不同层级：',
+    '',
+    '| 层级 | 代表案例 | 学习重点 |',
+    '|---|---|---|',
+    '| 材质测试 | #900 subsurface lighting model、#877 Wax | 厚度近似、背光、散射颜色、粗糙高光和假 SSS 的可控参数。 |',
+    '| 专项器官材质 | #627 Realistic Eye | 角膜、虹膜、湿润高光、折射层和多层材质如何服务一个具体对象。 |',
+    '| 有机完整场景 | #15 Snail、#615 BabyToy | 黏液、皮肤、软组织、薄膜和环境光共同塑造微距有机质感。 |',
+    '| 黏液/凝胶 | #51 Goo、#635 Alien cocoons | SDF 形体、吸收色、内部亮度和边缘 Fresnel 的组合。 |',
+    '| 透明晶格 | #752 Transparent Lattice、#422 Subsurface lattice | 半透明也可以是结构体，重点是体积路径、重复格架和内部散射近似。 |',
+    '',
+    '#15 Snail 的价值在“材质服务场景”：壳、身体、黏液和微距光照一起成立。读它时不要只抽 SSS 公式，也要看相机、景深和湿润高光。',
+  ],
+  'natural.terrain-landscape': [
+    '### 地形自然场景分层读法',
+    '',
+    '地形类 shader 要分清高度函数、侵蚀细节、植被/水体、天空大气和镜头组织五件事：',
+    '',
+    '| 层级 | 代表案例 | 学习重点 |',
+    '|---|---|---|',
+    '| 基础山地 | #18 Elevated、#922 Terrian | fBM 高度、法线差分、雾、天空和相机飞行的基本组合。 |',
+    '| 侵蚀细节 | #859 Eroded Terrain Noise、#687 Advanced Terrain Erosion Filter | 导数噪声、沟壑、水流方向和 heightmap filter 如何模拟侵蚀。 |',
+    '| 大型山景 | #82 Himalayas、#276 Swiss Alps | 地形、云、雪线、阴影、体积大气和后处理如何分 pass 组织。 |',
+    '| 植被细节 | #773 grass field with blades | 草叶 SDF/实例、风动、密度控制和近景材质。 |',
+    '| 交互地貌 | #253 Mouse-Paint Eroded Mountains | 用户输入如何改变地形状态，模拟与渲染如何解耦。 |',
+    '',
+    '自然场景的难点常常不是单个 noise，而是尺度管理：近景要有法线/细节，远景要有剪影/雾，天空和地形颜色要互相统一。',
+  ],
+  'natural.fire-energy': [
+    '### 火焰与能量分层读法',
+    '',
+    '火焰、极光、雷电和爆炸都可以看成“场 + 累积 + 调色”的不同组合：',
+    '',
+    '| 类型 | 代表案例 | 学习重点 |',
+    '|---|---|---|',
+    '| 2D 火焰 | #97 Fires | 噪声、y 方向衰减、颜色 ramp 和形状扰动的最小火焰模型。 |',
+    '| 体积火/太阳 | #176 Sun surface、#271 Flames | 体积 raymarch、密度扰动、发光累积和高动态范围压缩。 |',
+    '| 雷电/极光 | #538 LIGHTNING、#24 Auroras | 折线路径、噪声场、视线积分和大气色彩。 |',
+    '| 爆炸/重返大气 | #971 Anatomy of an explosion、#904 Re-entry | 球壳、冲击波、烟尘、温度色和速度感。 |',
+    '| 反馈火焰 | #420 Fire!Fire! | buffer 中保存热量/速度/残影，火焰从单帧函数变成状态系统。 |',
+    '| 完整能量场景 | #181 Campfire at night、#331 Lightsaber Duel | 能量体本身、环境照明、角色/道具和镜头叙事一起组织。 |',
+    '',
+    '读能量类案例时要问：它是真的体积密度、屏幕空间 glow，还是距离场附近的亮度累积。三者视觉相似，但改法和成本完全不同。',
+  ],
+  'systems.multipass-feedback': [
+    '### 多 Pass 与反馈分层读法',
+    '',
+    '多 pass 章节必须先画 pass 图。先确认每个 buffer 存什么，再看最终画面如何消费这些状态：',
+    '',
+    '| 层级 | 代表案例 | 学习重点 |',
+    '|---|---|---|',
+    '| 算法工具 pass | #683 Jump Flooding | 用多轮 buffer 传播距离/最近点，理解算法 pass 不一定直接画最终画面。 |',
+    '| 反馈视觉 | #562 Sinking、#827 Neuron proximitors | 上一帧纹理、衰减、注入和扰动如何制造残影、流动或神经网络感。 |',
+    '| 光照传播 | #421 Radiance Cascades、#423 Light Propagation Volume | probe/cascade/体素光照如何被缓存、更新和查询。 |',
+    '| 昂贵场预计算 | #692 Desert Passage II、#518 Fractal Explorer Multi-res. | 把复杂距离、分形或表面函数提前放进 buffer/cubemap，最终 pass 降成本。 |',
+    '| 路径追踪降噪 | #404 LEGO Denoising、#942 Reservoir sampling | 采样历史、重投影、储层/滤波和画面稳定性的工程取舍。 |',
+    '',
+    '一个多 pass shader 的学习记录应该写清楚：pass 名称、分辨率、输入输出、初始化条件、是否读取上一帧、哪些像素是状态、哪些像素只是颜色。',
+  ],
+  'systems.simulation-fluid-particles': [
+    '### 模拟系统分层读法',
+    '',
+    '模拟章节要按“状态变量是什么”来读，而不是按最终画面像水、烟还是生态系统来读：',
+    '',
+    '| 类型 | 代表案例 | 学习重点 |',
+    '|---|---|---|',
+    '| 波动方程 | #304 Wave Propagation Effect | 高度/速度 buffer、邻域采样、阻尼和边界条件。 |',
+    '| 二维流体 | #682 Interactive Fluid Simulation、#215 Multistep Fluid Simulation | velocity、pressure、divergence、advection、projection 和多步 pass。 |',
+    '| SPH/粒子液体 | #917 3D Water Box、#621 Anisotropic surface reconstruct | 粒子状态打包、邻域搜索、各向异性表面重建和最终水体着色。 |',
+    '| 生态/反应系统 | #722 Biological Particles、#925 Humanity | 多物种状态、局部规则、反馈和宏观图案如何从简单更新产生。 |',
+    '| 元胞历史 | #923 Towers of Life | 把 Game of Life 的时间历史堆成三维结构，学习状态可视化。 |',
+    '| 地貌/水文 | #771 Mountains & Lakes | 地形、水位、沉积或流向状态如何服务自然场景。 |',
+    '',
+    '读模拟 shader 时先列状态纹理通道：RGBA 分别存什么、每帧怎么更新、哪里注入外力、哪里做边界处理。最终渲染通常只是把状态翻译成颜色或几何。',
+  ],
+  'composition.large-scene-organization': [
+    '### 完整场景组织分层读法',
+    '',
+    '大型作品不是把很多函数堆一起，而是有清晰的模块边界、预算分配和镜头叙事：',
+    '',
+    '| 类型 | 代表案例 | 学习重点 |',
+    '|---|---|---|',
+    '| 自然大场景 | #6 Rainforest、#811 Space Glider 2020 VR | 地形、植被、雾、天空、路径和后处理如何在一个镜头里分层。 |',
+    '| SDF 角色/微距 | #595 Elephant、#155 Ladybug、#830 Wonderland | 角色/道具拆模块、材质 ID、包围体裁剪和局部细节。 |',
+    '| 城市/车辆 | #619 Shuto Highway 83、#992 Mach 1 | 程序道路、建筑重复、速度线、音画节奏和镜头路径。 |',
+    '| 非欧/传送空间 | #871 Non-Euclidean world | face traversal、portal transform、空间重映射和可理解性。 |',
+    '| 人物/插画工程 | #498 Ishigami Kouko | 大量手工程序形体如何由层级、遮罩、材质和固定构图维持可读性。 |',
+    '| 行星级场景 | #63 Planet Shadertoy | 多尺度地形、大气、云层、轨道镜头和曝光控制。 |',
+    '',
+    '读完整作品时要写一张“模块表”：相机、几何、材质、光照、体积、后期、输入/状态。然后再看作者如何用材质 ID、包围体和 pass 拆分控制复杂度。',
+  ],
+  'composition.remake-demoscene': [
+    '### 复刻与 Demoscene 工程分层读法',
+    '',
+    '复刻和 demoscene 案例的学习价值在“限制内重建系统”，不是只看它像不像原作：',
+    '',
+    '| 类型 | 代表案例 | 学习重点 |',
+    '|---|---|---|',
+    '| 经典游戏空间 | #144 Quake Introduction、#375 E1M1 - Hangar、#52 Mario World 1-1 | 关卡结构、碰撞/相机、贴图替代、像素风约束和固定资产的程序化重建。 |',
+    '| 复古驾驶/飞行 | #280 Speed Drive 80、#471 Oblivion | 时间轴、道路/隧道重复、后处理、音乐节拍和镜头推进。 |',
+    '| Intro 复刻 | #534 Unreal Intro、#699 Brainfiller | 原作镜头语言、路径追踪/体积/音频合成和多段落结构。 |',
+    '| 模拟器/Loader | #593 SHTOY128、#526 Terminator | 字符屏、压缩图像、FM 音乐、低分辨率输出和平台风格重现。 |',
+    '| 电影场景 | #631 Fight Club End Scene | 场景识别度来自构图、调色、运动和关键元素，而不一定来自完整几何。 |',
+    '',
+    '复刻案例适合做“拆解练习”：先列原作必须保留的视觉信号，再看 shader 用哪些低成本近似替代模型、贴图、动画和音频资产。',
+  ],
 };
 
 const topicScores: Record<string, ScoreSignal[]> = {
@@ -925,6 +1121,17 @@ function renderTeachingManualFiles(
     '4. 每个 shader 先看“做法拆解”和“独特亮点”，再打开深读原文和 GLSL 源码。',
     '5. 做练习时不要孤立看一个 shader，要顺着“对照阅读”比较同类实现。',
     '',
+    '## 推荐学习路径',
+    '',
+    '| 目标 | 推荐顺序 | 读法 |',
+    '|---|---|---|',
+    '| 零基础写出第一批 shader | [坐标与调色](01-foundation/01-coordinates-color.md) -> [2D 形状](01-foundation/02-shaping-2d.md) -> [噪声](01-foundation/03-hash-random-noise.md) -> [读代码调试](01-foundation/04-reading-debugging.md) | 每章先做一个最小复刻，再改一个参数维度：坐标、颜色、时间、mask 或噪声。 |',
+    '| 学 SDF / raymarching | [解析求交](02-geometry/01-ray-setup-intersections.md) -> [SDF 基元](02-geometry/02-sdf-primitives-composition.md) -> [空间折叠](02-geometry/03-space-repetition-folding.md) -> [体素遍历](02-geometry/05-voxel-grid.md) | 先区分解析命中、距离步进、cell traversal 三种求交思想，再看材质和雾。 |',
+    '| 学自然现象 | [高度场](02-geometry/04-heightfield-tracing.md) -> [水体](04-natural/01-water-ocean.md) -> [地形](04-natural/02-terrain-landscape.md) -> [体积云雾](04-natural/03-clouds-fog-volume.md) -> [火焰能量](04-natural/04-fire-energy.md) | 把自然效果拆成几何场、噪声场、光照/散射和后处理，不按题材孤立背代码。 |',
+    '| 学材质和真实感 | [法线阴影 AO](03-material/01-normals-shadows-ao.md) -> [反射折射 Fresnel](03-material/02-reflection-refraction-fresnel.md) -> [PBR/BRDF](03-material/03-pbr-brdf.md) -> [半透明 SSS](03-material/04-transparency-sss.md) -> [后处理](03-material/05-postprocess-color.md) | 先让几何读得出来，再进入光路、材质响应和屏幕空间修饰。 |',
+    '| 学状态系统 | [多 Pass 反馈](05-systems/01-multipass-feedback.md) -> [模拟系统](05-systems/02-simulation-fluid-particles.md) -> [音频交互](05-systems/03-audio-interaction.md) -> [纹理媒体](05-systems/04-texture-media.md) -> [UI/游戏/文字](05-systems/05-shader-app-game-ui.md) | 画 pass 图，标出每个 buffer 的状态含义，再读 Image pass 如何消费状态。 |',
+    '| 学完整作品和改写 | [风格化](06-composition/01-style-illustration.md) -> [大型场景组织](06-composition/02-large-scene-organization.md) -> [性能/短代码](06-composition/03-performance-codegolf.md) -> [复刻/Demoscene](06-composition/04-remake-demoscene.md) | 先拆模块、材质 ID、镜头和预算，再决定要复刻、替换还是改写。 |',
+    '',
     '## 分阶段目录',
     '',
   ];
@@ -1280,18 +1487,112 @@ function clusterCommonPoint(cluster: TechnicalCluster, chapter: TaxonomyChapter)
   return `${clusterAdviceFor(cluster.label)}${techniqueText} 本章目标仍然是：${chapter.goal}`;
 }
 
+function clusterRouteAdviceFor(label: string): string {
+  if (/高度场|海面|地形|单值表面|河流|山谷|沙漠|自然场景/.test(label)) {
+    return '比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。';
+  }
+  if (/相机射线|解析几何|求交/.test(label)) {
+    return '比较相机射线构造、解析求交公式、命中信息返回方式，以及解析几何何时比 raymarch 更稳定。';
+  }
+  if (/SDF|Raymarching|距离场|基元|布尔|组合几何/.test(label)) {
+    return '比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。';
+  }
+  if (/体素|网格|Traversal|DDA|离散空间/.test(label)) {
+    return '比较 cell id、下一边界距离、步进方向、局部物体生成和连续距离场混合时的安全步长。';
+  }
+  if (/折叠|分形|重复|镜像|IFS|空间重复/.test(label)) {
+    return '比较坐标折叠、重复域、反演/迭代停止条件、距离估计和雾如何制造无限空间感。';
+  }
+  if (/Hash|随机|噪声|fBM|程序信号|Voronoi|域扭曲/.test(label)) {
+    return '比较随机源、插值方式、octave 累积、域扭曲、阈值/量化，以及噪声最后被转成什么视觉语义。';
+  }
+  if (/2D|形状|mask|抗锯齿|线段|曲线|图案/.test(label)) {
+    return '比较局部坐标、距离函数、填充/描边、`fwidth` 或解析过滤，以及图案如何扩展成动画或材质。';
+  }
+  if (/法线|阴影|AO|基础光照/.test(label)) {
+    return '比较法线来源、shadow ray、AO 采样、环境光/直射光平衡，以及哪些近似最影响体积感。';
+  }
+  if (/反射|折射|Fresnel|玻璃|水|晶体/.test(label)) {
+    return '比较 Fresnel 权重、反射源、折射路径、吸收/厚度、高光和环境贴图在不同复杂度下的取舍。';
+  }
+  if (/PBR|BRDF|粗糙度|金属度|路径追踪|采样|MIS|面积光/.test(label)) {
+    return '比较 BRDF lobe、PDF、直接光/环境光、roughness 映射、累积采样和噪声控制。';
+  }
+  if (/半透明|次表面|SSS|有机/.test(label)) {
+    return '比较厚度估计、吸收色、背光、次表面近似和真实体积散射之间的边界。';
+  }
+  if (/云|雾|烟|体积|火焰|能量|极光|闪电|等离子/.test(label)) {
+    return '比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。';
+  }
+  if (/后处理|Bloom|景深|模糊|色调|运动模糊|CRT|Glitch/.test(label)) {
+    return '比较输入 buffer、采样核、阈值、深度/速度/亮度控制、色彩空间和多 pass 成本。';
+  }
+  if (/多 Pass|反馈|Buffer|时间累积|Reprojection/.test(label)) {
+    return '比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。';
+  }
+  if (/模拟|流体|粒子|反应扩散|元胞/.test(label)) {
+    return '比较状态变量打包、更新方程、边界条件、稳定性控制和可视化 pass 如何分离。';
+  }
+  if (/音频|鼠标|键盘|交互/.test(label)) {
+    return '比较输入纹理语义、FFT/waveform 采样、交互状态保存，以及输入是改颜色、改几何还是改时间结构。';
+  }
+  if (/纹理|Cubemap|视频|媒体/.test(label)) {
+    return '比较采样坐标、导数/mipmap、去重复、数据打包、纹理进入几何和缺资源时的可学习部分。';
+  }
+  if (/文字|UI|游戏|GUI|工具/.test(label)) {
+    return '比较输入、状态、控件绘制、字体编码、碰撞/规则和图形输出之间的职责划分。';
+  }
+  if (/大型场景|场景组织|模块化|镜头|材质 ID|完整作品|角色/.test(label)) {
+    return '比较场景模块、材质 ID、相机路径、层级裁剪、预算分配和最终画面如何被组织成完整作品。';
+  }
+  if (/风格化|插画|海报|笔触|NPR|复古/.test(label)) {
+    return '比较风格来自轮廓、色板、笔触、纸张/屏幕材质、后处理还是固定构图。';
+  }
+  if (/性能|短代码|Code Golf|Demoscene|优化/.test(label)) {
+    return '先把压缩表达展开成普通结构，再比较哪些近似省成本、哪些变量被复用成多重语义。';
+  }
+  if (/宇宙|星空|行星|星云|黑洞/.test(label)) {
+    return '比较解析天体、体积星云、分形星尘、光线弯曲和 bloom/曝光如何表达尺度。';
+  }
+  if (/教程|参考|调试|读 ShaderToy|入门/.test(label)) {
+    return '比较代码命名、函数拆分、可视化调试输出和最小可运行骨架，优先抽取可复用学习模板。';
+  }
+  return '比较主函数路径、数据流、视觉目标和可迁移技巧，避免只按画面相似度归类。';
+}
+
 function clusterAdviceFor(label: string): string {
   if (/高度场|海面|地形|单值表面/.test(label)) {
     return '这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。';
   }
+  if (/相机射线|解析几何|求交/.test(label)) {
+    return '这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。';
+  }
   if (/SDF|Raymarching|距离场|基元|布尔/.test(label)) {
     return '这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。';
+  }
+  if (/体素|网格|Traversal|DDA|离散空间/.test(label)) {
+    return '这一组重点看射线如何跨 cell 前进：cell id、下一边界距离、步进方向和局部命中信息，比最终方块外观更重要。';
   }
   if (/折叠|分形|重复|镜像|IFS/.test(label)) {
     return '这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。';
   }
+  if (/Hash|随机|噪声|fBM|程序信号|Voronoi|域扭曲/.test(label)) {
+    return '这一组不要停在“用了噪声”。先看随机源和连续性，再看 octave、域扭曲、阈值和量化怎样把信号变成云、水、岩石、纸层或粒子。';
+  }
+  if (/2D|形状|mask|抗锯齿|线段|曲线|图案/.test(label)) {
+    return '这一组从局部坐标和距离函数开始读，再看填充、描边、导数抗锯齿和图案重复如何让二维形状成为稳定工具。';
+  }
+  if (/法线|阴影|AO|基础光照/.test(label)) {
+    return '这一组把法线来源、阴影查询和 AO 拆开看。许多画面可信度来自少量方向光、环境项和接触阴影，而不来自复杂材质。';
+  }
   if (/反射|折射|Fresnel|玻璃|水|晶体/.test(label)) {
     return '这一组要把视角相关项放在首位：先看 Fresnel 权重，再看反射源、折射路径、吸收色和高光如何共同决定材质。';
+  }
+  if (/PBR|BRDF|粗糙度|金属度|路径追踪|采样|MIS|面积光/.test(label)) {
+    return '这一组先分清材质公式和采样策略。读 D/G/F、roughness、PDF、直接光/环境光，再看多帧累积如何降低噪声。';
+  }
+  if (/半透明|次表面|SSS|有机/.test(label)) {
+    return '这一组先判断是屏幕近似、厚度近似还是真正体积路径。半透明成立通常靠背光、吸收色、厚度和柔化法线共同完成。';
   }
   if (/云|雾|烟|体积|火焰|能量/.test(label)) {
     return '这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。';
@@ -1302,10 +1603,28 @@ function clusterAdviceFor(label: string): string {
   if (/后处理|Bloom|景深|模糊|色调/.test(label)) {
     return '这一组主体常在屏幕空间完成。先确认输入颜色/深度/亮度，再比较采样核、阈值、混合和 tonemap。';
   }
+  if (/纹理|Cubemap|视频|媒体/.test(label)) {
+    return '这一组要把纹理当作数据接口读：采样坐标、导数、mipmap、atlas/cubemap 打包和缺资源时的降级路径都要记录。';
+  }
   if (/文字|UI|游戏|交互|音频/.test(label)) {
     return '这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。';
   }
-  return '这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。';
+  if (/大型场景|场景组织|模块化|镜头|材质 ID|完整作品|角色/.test(label)) {
+    return '这一组先拆工程结构：场景模块、材质 ID、相机路径、包围体/裁剪和后处理如何把多个技术组织成一个完整作品。';
+  }
+  if (/风格化|插画|海报|笔触|NPR|复古/.test(label)) {
+    return '这一组先找风格来源：轮廓、色板、笔触、纸张/屏幕材质、固定构图或后处理。不要只按题材相似度比较。';
+  }
+  if (/性能|短代码|Code Golf|Demoscene|优化/.test(label)) {
+    return '这一组要先把短代码还原成可读结构，再判断哪些近似、变量复用和循环压缩值得迁移到正常工程里。';
+  }
+  if (/宇宙|星空|行星|星云|黑洞/.test(label)) {
+    return '这一组先区分解析天体、体积星云、分形星尘和引力镜头。尺度感往往来自曝光、雾化、bloom 和低频运动。';
+  }
+  if (/教程|参考|调试|读 ShaderToy|入门/.test(label)) {
+    return '这一组的价值在可读性。优先抽取函数拆分、命名、调试显示和最小骨架，而不是追求最终画面复杂度。';
+  }
+  return '这一组先比较主函数路径、数据流和视觉目标，再提炼可迁移技巧，避免只按画面相似度归类。';
 }
 
 function uniqueHighlight(record: LearningRecord, source: KnowledgeRecord | undefined, limit: number): string {
@@ -1497,7 +1816,7 @@ function renderChapterStudyRoute(
 
   for (const cluster of clusters) {
     const representatives = cluster.records.slice(0, 3).map((record) => manualRecordLink(record)).join('、');
-    lines.push(`- ${cluster.label}：${cluster.records.length} 个。先读 ${representatives}，比较它们的几何入口、材质项、pass 分工和性能取舍。`);
+    lines.push(`- ${cluster.label}：${cluster.records.length} 个。先读 ${representatives}，${clusterRouteAdviceFor(cluster.label)}`);
   }
 
   if (secondPassRecords.length > 0) {

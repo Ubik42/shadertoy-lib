@@ -60,11 +60,11 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 
 ### 横向比较顺序
 
-- 多 Pass 管线、反馈 Buffer 与时间累积：7 个。先读 #745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#997 Path Tracing (Disney BRDF) / 教育向 PBR 路径追踪 shader、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 相机射线与解析几何求交：4 个。先读 #794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader、#829 Simple path tracer / 教学型单 pass path tracer，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- SDF 基元、布尔组合与 Raymarching：4 个。先读 #316 Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例、#174 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader、#972 Area lights / raymarched 场景中的面积光和 glossy refl...，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Shader 内应用、小游戏、GUI 与文字系统：2 个。先读 #36 [SH17C] Physically Based Shading / 完整的 PBR 教学 shader/课件、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 水体与海面：1 个。先读 #937 RiverScape / 水体峡湾 progressive path tracer，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 多 Pass 管线、反馈 Buffer 与时间累积：7 个。先读 #745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#997 Path Tracing (Disney BRDF) / 教育向 PBR 路径追踪 shader、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
+- 相机射线与解析几何求交：4 个。先读 #794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader、#829 Simple path tracer / 教学型单 pass path tracer，比较相机射线构造、解析求交公式、命中信息返回方式，以及解析几何何时比 raymarch 更稳定。
+- SDF 基元、布尔组合与 Raymarching：4 个。先读 #316 Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例、#174 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader、#972 Area lights / raymarched 场景中的面积光和 glossy refl...，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
+- Shader 内应用、小游戏、GUI 与文字系统：2 个。先读 #36 [SH17C] Physically Based Shading / 完整的 PBR 教学 shader/课件、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验，比较输入、状态、控件绘制、字体编码、碰撞/规则和图形输出之间的职责划分。
+- 水体与海面：1 个。先读 #937 RiverScape / 水体峡湾 progressive path tracer，比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。
 
 本章学习目标：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
 
@@ -112,7 +112,7 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 
 ### 相机射线与解析几何求交（4）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/解析几何求交、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/路径追踪。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
+合并读法：这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。 共享技术主要是 技术实现/几何生成/解析几何求交、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/路径追踪。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|

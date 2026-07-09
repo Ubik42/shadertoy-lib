@@ -27,6 +27,21 @@
 
 先画 pass 数据流：每个 buffer 存什么、读哪一帧、Image pass 如何显示。状态系统不要只看最终画面，要看初始化、更新、衰减和交互输入。
 
+### 模拟系统分层读法
+
+模拟章节要按“状态变量是什么”来读，而不是按最终画面像水、烟还是生态系统来读：
+
+| 类型 | 代表案例 | 学习重点 |
+|---|---|---|
+| 波动方程 | #304 Wave Propagation Effect | 高度/速度 buffer、邻域采样、阻尼和边界条件。 |
+| 二维流体 | #682 Interactive Fluid Simulation、#215 Multistep Fluid Simulation | velocity、pressure、divergence、advection、projection 和多步 pass。 |
+| SPH/粒子液体 | #917 3D Water Box、#621 Anisotropic surface reconstruct | 粒子状态打包、邻域搜索、各向异性表面重建和最终水体着色。 |
+| 生态/反应系统 | #722 Biological Particles、#925 Humanity | 多物种状态、局部规则、反馈和宏观图案如何从简单更新产生。 |
+| 元胞历史 | #923 Towers of Life | 把 Game of Life 的时间历史堆成三维结构，学习状态可视化。 |
+| 地貌/水文 | #771 Mountains & Lakes | 地形、水位、沉积或流向状态如何服务自然场景。 |
+
+读模拟 shader 时先列状态纹理通道：RGBA 分别存什么、每帧怎么更新、哪里注入外力、哪里做边界处理。最终渲染通常只是把状态翻译成颜色或几何。
+
 ## 导学路线
 
 ### 先读代表案例
@@ -46,11 +61,11 @@
 
 ### 横向比较顺序
 
-- 多 Pass 管线、反馈 Buffer 与时间累积：51 个。先读 #917 3D Water Box / 3D SPH 水箱流体模拟、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 水体与海面：4 个。先读 #304 Wave Propagation Effect / 经典二维水波传播示例、#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 星空、星云、行星与宇宙尺度：1 个。先读 #925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 体素、网格遍历与离散空间：1 个。先读 #923 Towers of Life / 把 Conway's Game of Life 历史堆叠成三维...，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 云、雾、烟与体积积分：1 个。先读 #717 Volumetric 3D fluid / 用 cubemap 保存 128^3 体素场的 3D 流体模拟...，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 多 Pass 管线、反馈 Buffer 与时间累积：51 个。先读 #917 3D Water Box / 3D SPH 水箱流体模拟、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
+- 水体与海面：4 个。先读 #304 Wave Propagation Effect / 经典二维水波传播示例、#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader，比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。
+- 星空、星云、行星与宇宙尺度：1 个。先读 #925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
+- 体素、网格遍历与离散空间：1 个。先读 #923 Towers of Life / 把 Conway's Game of Life 历史堆叠成三维...，比较 cell id、下一边界距离、步进方向、局部物体生成和连续距离场混合时的安全步长。
+- 云、雾、烟与体积积分：1 个。先读 #717 Volumetric 3D fluid / 用 cubemap 保存 128^3 体素场的 3D 流体模拟...，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
 
 本章学习目标：学习如何把状态压进纹理，在 GPU 上推进动态系统。
 

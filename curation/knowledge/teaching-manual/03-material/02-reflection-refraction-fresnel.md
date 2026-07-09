@@ -60,11 +60,11 @@
 
 ### 横向比较顺序
 
-- SDF 基元、布尔组合与 Raymarching：15 个。先读 #290 IcePrimitives / 可调参数的 SDF 冰材质基元展示、#307 [SH18] The Eye / 程序化眼部特写、#492 a study of glass / 多阶段玻璃折射研究 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 多 Pass 管线、反馈 Buffer 与时间累积：4 个。先读 #607 Multiple Transparency / 手动 ray stack 的多透明物体实验、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#512 Refraction + post proc / 实时 SDF 折射和后处理示例，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 水体与海面：4 个。先读 #454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#8 Heartfelt / 屏幕空间雨窗 shader、#149 Spout / 折射水柱 raymarch 实验，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 相机射线与解析几何求交：3 个。先读 #963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#207 Corridor Travel / 低采样路径追踪风格的赛博走廊 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 云、雾、烟与体积积分：3 个。先读 #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#663 Cloudy crystal / CC0 云晶体 shader、#16 Playing marble / 玻璃弹珠/大理石球 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- SDF 基元、布尔组合与 Raymarching：15 个。先读 #290 IcePrimitives / 可调参数的 SDF 冰材质基元展示、#307 [SH18] The Eye / 程序化眼部特写、#492 a study of glass / 多阶段玻璃折射研究 shader，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
+- 多 Pass 管线、反馈 Buffer 与时间累积：4 个。先读 #607 Multiple Transparency / 手动 ray stack 的多透明物体实验、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#512 Refraction + post proc / 实时 SDF 折射和后处理示例，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
+- 水体与海面：4 个。先读 #454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#8 Heartfelt / 屏幕空间雨窗 shader、#149 Spout / 折射水柱 raymarch 实验，比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。
+- 相机射线与解析几何求交：3 个。先读 #963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#207 Corridor Travel / 低采样路径追踪风格的赛博走廊 shader，比较相机射线构造、解析求交公式、命中信息返回方式，以及解析几何何时比 raymarch 更稳定。
+- 云、雾、烟与体积积分：3 个。先读 #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#663 Cloudy crystal / CC0 云晶体 shader、#16 Playing marble / 玻璃弹珠/大理石球 shader，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
 
 本章学习目标：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
 
@@ -134,7 +134,7 @@
 
 ### 相机射线与解析几何求交（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/反射_折射_Fresnel、技术实现/渲染与材质/路径追踪。 本章目标仍然是：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
+合并读法：这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/反射_折射_Fresnel、技术实现/渲染与材质/路径追踪。 本章目标仍然是：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -164,7 +164,7 @@
 
 ### 半透明、次表面散射与有机材质（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
+合并读法：这一组先判断是屏幕近似、厚度近似还是真正体积路径。半透明成立通常靠背光、吸收色、厚度和柔化法线共同完成。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|

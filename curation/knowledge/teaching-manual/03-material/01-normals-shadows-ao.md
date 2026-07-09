@@ -27,6 +27,20 @@
 
 先固定几何，只观察材质函数：normal、shadow、Fresnel、BRDF、透明和后期。适合做 A/B 截图比较每个项打开前后的变化。
 
+### 光照可信度分层读法
+
+这章不是“加一盏灯”，而是学习表面方向、遮蔽和采样如何让几何读得出来：
+
+| 层级 | 代表案例 | 学习重点 |
+|---|---|---|
+| 法线与遮蔽基础 | #823 Sphere - occlusion、#888 Cheap curvature | 解析 AO、SDF 曲率、法线差分和如何把几何凹凸转成明暗层次。 |
+| Soft shadow | #263 Soft Shadow Variation、#799 Analytic Direct Lighting | 阴影 ray、距离比率、半影宽度和解析 2D 光照的对照。 |
+| Monte Carlo 入门 | #310 Basic Montecarlo、#426 GLSL smallpt | 随机采样、路径累积、噪声和渐进收敛。 |
+| 屏幕/场传播 GI | #198 Screen Space Horizon GI、#220 Radiance Cascades 3D | 从局部遮蔽走向多反弹近似，理解 screen-space 和 probe/cascade 的边界。 |
+| 随机路径追踪 | #250 Path traced GI、#475 stochastic path tracer v1 | 多 buffer 累积、材质采样和稳定收敛问题。 |
+
+初学者先从 #263 的 soft shadow 参数开始调，再读 #823 的解析遮蔽。路径追踪案例用来解释极限方向，不要一开始就把所有光照问题都搬到 Monte Carlo。
+
 ## 导学路线
 
 ### 先读代表案例
@@ -46,10 +60,10 @@
 
 ### 横向比较顺序
 
-- 多 Pass 管线、反馈 Buffer 与时间累积：6 个。先读 #198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI...、#220 Radiance Cascades 3D / 把 Radiance Cascades 思路扩展到 3D 的实...、#250 Path traced GI / 多 buffer path traced GI 实验，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 相机射线与解析几何求交：5 个。先读 #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo、#426 GLSL smallpt / GLSL 版 smallpt path tracer、#823 Sphere - occlusion / 解析球体环境遮蔽教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- SDF 基元、布尔组合与 Raymarching：3 个。先读 #263 Soft Shadow Variation / raymarch 软阴影算法对照 shader、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#75 Wet stone / 程序化湿石材质/形体 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Hash、随机、噪声与 fBM：1 个。先读 #209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 多 Pass 管线、反馈 Buffer 与时间累积：6 个。先读 #198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI...、#220 Radiance Cascades 3D / 把 Radiance Cascades 思路扩展到 3D 的实...、#250 Path traced GI / 多 buffer path traced GI 实验，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
+- 相机射线与解析几何求交：5 个。先读 #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo、#426 GLSL smallpt / GLSL 版 smallpt path tracer、#823 Sphere - occlusion / 解析球体环境遮蔽教学 shader，比较相机射线构造、解析求交公式、命中信息返回方式，以及解析几何何时比 raymarch 更稳定。
+- SDF 基元、布尔组合与 Raymarching：3 个。先读 #263 Soft Shadow Variation / raymarch 软阴影算法对照 shader、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#75 Wet stone / 程序化湿石材质/形体 shader，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
+- Hash、随机、噪声与 fBM：1 个。先读 #209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader，比较随机源、插值方式、octave 累积、域扭曲、阈值/量化，以及噪声最后被转成什么视觉语义。
 
 本章学习目标：掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。
 
@@ -97,7 +111,7 @@
 
 ### 相机射线与解析几何求交（5）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/解析几何求交、技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。
+合并读法：这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。 共享技术主要是 技术实现/几何生成/解析几何求交、技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|

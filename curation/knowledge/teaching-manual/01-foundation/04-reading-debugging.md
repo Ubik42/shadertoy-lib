@@ -27,6 +27,19 @@
 
 先看最终画面和 `mainImage`，再找坐标变换、mask、调色函数。不要急着读所有宏，先把每个像素如何变色讲清楚。
 
+### 读代码与可视化调试分层读法
+
+这一章专门训练“看懂 shader 怎么工作”。读法要把算法过程可视化，而不是只盯最终图：
+
+| 层级 | 代表案例 | 学习重点 |
+|---|---|---|
+| 交互课程 | #91 Raymarching tutorial、#646 Let's Make A Ray Marcher | 用按钮/章节切换把一个 renderer 拆成课程，学习如何按概念逐步打开复杂度。 |
+| 步进可视化 | #395 SDF Tracing Visualization | 把 ray step、命中阈值、最短距离和失败路径画出来，训练调试 sphere tracing 的直觉。 |
+| 元调试场景 | #152 Raymarching in Raymarching | 把算法过程本身变成可渲染几何，适合理解“看不见的循环状态”如何被外显。 |
+| 场可视化 | #711 2D Vector Field Flow | 用线、粒子或颜色把向量场/速度场显示出来，适合调试流体、噪声梯度和运动方向。 |
+
+这章的练习不是复刻画面，而是给任意复杂 shader 加 debug view：显示 uv、法线、步数、材质 ID、深度、密度或速度。先学会看中间量，后面才容易改 shader。
+
 ## 导学路线
 
 ### 先读代表案例
@@ -43,9 +56,9 @@
 
 ### 横向比较顺序
 
-- SDF 基元、布尔组合与 Raymarching：3 个。先读 #91 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程、#395 SDF Tracing Visualization / 用于解释 SDF sphere tracing 的可视化 sh...、#152 Raymarching in Raymarching / 把 raymarching 过程本身 raymarch 出来的...，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Shader 内应用、小游戏、GUI 与文字系统：1 个。先读 #646 [SH17C] Let's Make A Ray Marcher / 交互式 raymarching 教程 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 2D 形状函数、mask 与抗锯齿：1 个。先读 #711 2D Vector Field Flow / 矢量场/速度场可视化工具，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- SDF 基元、布尔组合与 Raymarching：3 个。先读 #91 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程、#395 SDF Tracing Visualization / 用于解释 SDF sphere tracing 的可视化 sh...、#152 Raymarching in Raymarching / 把 raymarching 过程本身 raymarch 出来的...，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
+- Shader 内应用、小游戏、GUI 与文字系统：1 个。先读 #646 [SH17C] Let's Make A Ray Marcher / 交互式 raymarching 教程 shader，比较输入、状态、控件绘制、字体编码、碰撞/规则和图形输出之间的职责划分。
+- 2D 形状函数、mask 与抗锯齿：1 个。先读 #711 2D Vector Field Flow / 矢量场/速度场可视化工具，比较局部坐标、距离函数、填充/描边、`fwidth` 或解析过滤，以及图案如何扩展成动画或材质。
 
 本章学习目标：建立读源码顺序：先找 pass、入口、相机、map、shade、后处理，再记录可复用函数。
 

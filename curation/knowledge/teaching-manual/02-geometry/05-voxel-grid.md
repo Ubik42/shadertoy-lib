@@ -60,11 +60,11 @@
 
 ### 横向比较顺序
 
-- SDF 基元、布尔组合与 Raymarching：9 个。先读 #969 Polar Grid Raymarch Traversal / 极坐标网格 traversal 与 SDF raymarch...、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素...，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 相机射线与解析几何求交：6 个。先读 #194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin...、#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 多 Pass 管线、反馈 Buffer 与时间累积：4 个。先读 #837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap、#896 Cube Castle / 程序化体素城堡生成器、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 地形、山谷、沙漠与自然场景：2 个。先读 #554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 半透明、次表面散射与有机材质：1 个。先读 #940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- SDF 基元、布尔组合与 Raymarching：9 个。先读 #969 Polar Grid Raymarch Traversal / 极坐标网格 traversal 与 SDF raymarch...、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素...，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
+- 相机射线与解析几何求交：6 个。先读 #194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin...、#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...，比较相机射线构造、解析求交公式、命中信息返回方式，以及解析几何何时比 raymarch 更稳定。
+- 多 Pass 管线、反馈 Buffer 与时间累积：4 个。先读 #837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap、#896 Cube Castle / 程序化体素城堡生成器、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
+- 地形、山谷、沙漠与自然场景：2 个。先读 #554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap，比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。
+- 半透明、次表面散射与有机材质：1 个。先读 #940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page，比较厚度估计、吸收色、背光、次表面近似和真实体积散射之间的边界。
 
 本章学习目标：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
@@ -112,7 +112,7 @@
 
 ### 相机射线与解析几何求交（6）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/体素_网格遍历、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。 本章目标仍然是：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
+合并读法：这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。 共享技术主要是 技术实现/几何生成/体素_网格遍历、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。 本章目标仍然是：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|

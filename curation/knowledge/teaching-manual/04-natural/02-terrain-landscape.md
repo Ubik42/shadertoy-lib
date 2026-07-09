@@ -27,6 +27,20 @@
 
 先分清主体来自几何、噪声还是体积积分，再看光照和雾如何把效果读成自然现象。自然类 shader 的相机和调色通常也是算法的一部分。
 
+### 地形自然场景分层读法
+
+地形类 shader 要分清高度函数、侵蚀细节、植被/水体、天空大气和镜头组织五件事：
+
+| 层级 | 代表案例 | 学习重点 |
+|---|---|---|
+| 基础山地 | #18 Elevated、#922 Terrian | fBM 高度、法线差分、雾、天空和相机飞行的基本组合。 |
+| 侵蚀细节 | #859 Eroded Terrain Noise、#687 Advanced Terrain Erosion Filter | 导数噪声、沟壑、水流方向和 heightmap filter 如何模拟侵蚀。 |
+| 大型山景 | #82 Himalayas、#276 Swiss Alps | 地形、云、雪线、阴影、体积大气和后处理如何分 pass 组织。 |
+| 植被细节 | #773 grass field with blades | 草叶 SDF/实例、风动、密度控制和近景材质。 |
+| 交互地貌 | #253 Mouse-Paint Eroded Mountains | 用户输入如何改变地形状态，模拟与渲染如何解耦。 |
+
+自然场景的难点常常不是单个 noise，而是尺度管理：近景要有法线/细节，远景要有剪影/雾，天空和地形颜色要互相统一。
+
 ## 导学路线
 
 ### 先读代表案例
@@ -46,11 +60,11 @@
 
 ### 横向比较顺序
 
-- 高度场追踪：海面、地形与单值表面：12 个。先读 #687 Advanced Terrain Erosion Filter / 程序地形侵蚀滤镜、#859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra...、#922 Terrian / 程序雪山峡谷与水面场景，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- SDF 基元、布尔组合与 Raymarching：7 个。先读 #773 grass field with blades / SDF 独立草叶草场、#688 Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形”、#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 云、雾、烟与体积积分：7 个。先读 #82 Himalayas / 雪山与实时体积云综合场景、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#751 [SH16B] valley flight / 山谷飞行 raymarch，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Hash、随机、噪声与 fBM：2 个。先读 #966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#516 Desert Sand / 程序化沙漠地形 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #393 Terrain Erosion Noise / 多 pass 地形侵蚀噪声示例、#476 Underground Passageway / 路径同步的地下通道 raymarch 场景，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 高度场追踪：海面、地形与单值表面：12 个。先读 #687 Advanced Terrain Erosion Filter / 程序地形侵蚀滤镜、#859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra...、#922 Terrian / 程序雪山峡谷与水面场景，比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。
+- SDF 基元、布尔组合与 Raymarching：7 个。先读 #773 grass field with blades / SDF 独立草叶草场、#688 Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形”、#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
+- 云、雾、烟与体积积分：7 个。先读 #82 Himalayas / 雪山与实时体积云综合场景、#276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader、#751 [SH16B] valley flight / 山谷飞行 raymarch，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
+- Hash、随机、噪声与 fBM：2 个。先读 #966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#516 Desert Sand / 程序化沙漠地形 shader，比较随机源、插值方式、octave 累积、域扭曲、阈值/量化，以及噪声最后被转成什么视觉语义。
+- 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #393 Terrain Erosion Noise / 多 pass 地形侵蚀噪声示例、#476 Underground Passageway / 路径同步的地下通道 raymarch 场景，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
 
 本章学习目标：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
 
@@ -124,7 +138,7 @@
 
 ### Hash、随机、噪声与 fBM（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
+合并读法：这一组不要停在“用了噪声”。先看随机源和连续性，再看 octave、域扭曲、阈值和量化怎样把信号变成云、水、岩石、纸层或粒子。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
