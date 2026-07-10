@@ -47,11 +47,43 @@ h e e e l i x 是“沿复杂路径建立局部坐标再做 SDF”的重点样�
 
 复用时最值得抽出的不是整套 GUI 参数，而是“路径坐标化”这层。先用一条路径定义局部 frame，再在局部截面空间建模，是很多复杂程序形体的通用办法。相机、颜色和 GIF 循环可以全部替换。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中应和 torus repetition、Bezier tube、raymarch path deformation 对照，说明路径局部空间的优势。
 - 可补“world point -> polar helix -> closest point -> local cross-section”的示意图。
 - 前端标签建议增加 helix-sdf、path-local-modeling、cartoon-outline。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、Bloom、景深、运动模糊、色调映射与风格化后期。难度 4，定位：核心样本。
+
+学习说明：
+
+一个把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 helix shader。它求点到重复螺旋线的最近点，把螺旋展开为可绘制的管道坐标，再用时间控制管道截面从方形到圆形的“解压”动画，并叠加黑色轮廓和车漆式高光。
+
+学习要点：
+- 对复杂路径建模时，先求最近路径点和局部切线/法线，比直接写全局 SDF 更清晰。
+- 螺旋可以转成“沿路径长度 + 截面坐标”的局部空间，再复用普通管道/盒子 SDF。
+- 在 raymarch 中检测 currentDist > lastDist && currentDist < OUTLINE 可做轮廓捕捉。
+- ANOTHER_LEVEL 暗示这个结构可以递归深入，适合做螺旋内嵌螺旋的分形动画。
+
+练习方向：
+- 求一个世界点到螺旋曲线的最近点，并可视化最近点、切线、法线和副法线局部 frame。螺旋建模的关键不是直接写全局距离，而是先找到“当前点最接近路径的哪里”，再建立局部坐标系。
+- 把世界点转换成“沿螺旋长度 + 截面横向/法向”的局部坐标，再复用普通圆管或方管 SDF。进入路径局部空间后，圆截面、方截面、过渡截面和扭转动画都能用更简单的 2D SDF 表达。
+- 在局部空间中加入沿路径变化的截面半径、扭转和颜色，比较路径建模与全局公式建模的可控性。路径空间能把“沿螺旋前进的变化”和“截面形状”分开，适合做解压、展开、嵌套管道等动画。
+- 在 raymarch 中记录距离回升的临界段，使用 `currentDist > lastDist && currentDist < OUTLINE` 捕捉贴合外形的黑色轮廓。这个轮廓不是屏幕后处理 Sobel，而是在 marching 过程中根据距离行为捕获，能更贴合 SDF 外形。
+- 尝试 `ANOTHER_LEVEL` 式递归：在螺旋管内部再放一层更小螺旋，记录视觉复杂度和可读性边界。递归会快速增加细节，但也会让局部 frame、截面尺度和轮廓判定更难读。
+- 标注该结构强依赖固定 camera 和调参变量；螺旋局部坐标可迁移，但不能直接当通用 helix 组件。可复用的是“路径最近点 + 局部 frame + 截面 SDF”的方法。
+- 增加 helix 最近点调试。显示极坐标平面中的重复斜线、当前点投影、最近线段、转回三维后的最近点和局部切线，帮助理解 `closestHelix` 的两阶段计算。
+- 做局部 frame 稳定性测试。沿螺旋采样多点，显示切线/法线/副法线是否翻转、尺度是否稳定，避免管道截面在相位边界处跳变。
+- 做截面形态矩阵。比较圆管、方管、圆角方管、方圆混合和解压过渡五种局部 SDF，说明进入路径空间后形体编辑变成 2D 截面问题。
+- 做轮廓捕捉对照。比较 marching 内距离回升捕捉、屏幕 Sobel、法线边缘和材质 ID 边缘，记录黑线贴合度和成本。
+- 前端学习页建议提供 “polar helix / closest point / local frame / cross-section SDF / outline capture” 五步视图，突出路径局部建模方法。
+- 增加 helix closest-point inspector。显示世界点、极坐标平面重复斜线、最近线段、最近螺旋点、切线/法线/副法线和局部 frame 稳定性。
+- 做 path-local cross-section 面板。分别展示沿路径坐标、截面坐标、圆管、方管、圆角方管、方圆过渡和 `unzip` 解压动画。
+- 建 outline capture 调试。输出 raymarch 每步距离、lastDist/currentDist、距离回升触发、`OUTLINE` 阈值、黑描边贡献和屏幕 Sobel 对照。
+- 做递归/嵌套螺旋实验。展示普通 helix、一层内部 helix、`ANOTHER_LEVEL` 概念、截面尺度和可读性边界。
+- 前端展示建议：提供 polar-helix closest-point viewer、local-frame stability chart、cross-section SDF editor、unzip animation timeline、outline-capture comparison 和“路径局部坐标建模非普通 torus repetition”提示。
 
 ## 质量审计记录
 

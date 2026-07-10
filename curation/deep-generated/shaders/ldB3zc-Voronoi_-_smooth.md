@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000121-ldB3zc-Voronoi_-_smooth
 thumbnail: assets/love-top-1000/000121-ldB3zc-Voronoi_-_smooth/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_smooth_voronoi_min_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -116,6 +115,41 @@ col *= mix(v.x,1.0,step(p.y,0.66));
 ### 学习建议
 
 读它时把 `w` 当成核心参数。先固定特征点动画，把 `w` 从 0.001 调到 0.8，观察边界从硬折线变成软融合。复用时要判断自己需要硬 cell id 还是软纹理：如果要做细胞编号、离散材质或拓扑区域，smooth-min 可能会破坏语义；如果要做有机纹理，它非常有用。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期。难度 1，定位：教程样本。
+
+学习说明：
+
+一个 smooth Voronoi 教学 shader。它遍历周围 25 个 cell 特征点，计算到每个点的距离和 cell 颜色；不是使用不连续的 `min` 选最近点，而是用带宽度参数 `w` 的 smooth-min 同时融合距离和颜色。画面左侧使用近似 hard min，右侧使用 smooth min，并用三行展示距离、颜色和形体感的差异。
+
+在学习地图里，它是学习 Worley/Voronoi 噪声时必须读的案例之一。它把“为什么普通 Voronoi 边界硬”和“如何让 cell 边界可控地软化”讲得很清楚。
+
+学习要点：
+- 这条是 smooth Voronoi 教学图，核心是聚合函数从 hard min 变成 smooth-min。
+- Voronoi 从 `floor/fract` 的 cell 空间开始，遍历邻域特征点并计算到每个点的距离。
+- `w` 是平滑宽度，控制最近距离与新候选距离之间的 smooth-min 融合范围。
+- 距离和颜色使用同一 smooth-min 权重更新，避免几何边界软化但颜色仍突变。
+- 左硬右软、三行不同可视化说明程序纹理质量来自距离计算，也来自聚合连续性。
+
+练习方向：
+- 第一阶段实现 hard Voronoi。遍历 3x3 或 5x5 邻域，输出最近距离、最近 cell id、cell 颜色和特征点位置；先固定特征点，再加时间动画。
+- 第二阶段扩展邻域验证。比较 3x3、5x5 和过小邻域在特征点运动时的断裂、漏点和边界跳变，理解 Voronoi 不是单格内局部计算。
+- 第三阶段替换 smooth-min。将 `min` 改成带参数 `w` 的 smooth-min，扫描 `w=0.001` 到 `0.8`，截图记录硬边、轻微软化、软团融合和过度糊化四个阶段。
+- 第四阶段同步平滑距离和颜色。分别只平滑距离、只平滑颜色、同时平滑二者，对比边界一致性，观察“距离边界软了但颜色仍跳变”和“颜色混了但几何仍硬”的差别。
+- 第五阶段复刻教学分屏。做左右 hard/smooth 分屏，或上中下三行分别显示中心暗点、cell 颜色、距离起伏，让算法差异变成一张可读讲义图。
+- 第六阶段做用途判断。把同一 Voronoi 点集用于离散材质编号、有机细胞纹理、软团图案和水面泡沫四种用途，判断哪些需要 hard id，哪些适合 smooth-min。
+- 第七阶段对照 SDF smooth union。把 smooth Voronoi 和 SDF smooth union 放在同一页，说明它们都在改变聚合函数，但一个用于纹理信号，一个用于几何距离组合。
+- 第八阶段写可复用说明。源码 MIT，适合抽成基础函数；复用时要暴露邻域范围、特征点动画、`w` 平滑宽度和颜色融合方式这四个参数。
+
+## 学习拆解与前端展示补充
+
+- 增加 Voronoi-neighborhood inspector。显示 `floor/fract` cell、25 个邻域点、特征点动画、距离排序、最近点和当前候选点。
+- 做 smooth-min formula panel。逐步展示 `h=smoothstep(...)`、距离 mix、`h*(1-h)*w/(1+3w)` 修正项、颜色同步混合和 hard-min 对照。
+- 建 `w` sweep gallery。用 0.001/0.05/0.15/0.3/0.8 五档展示硬边、轻微软化、软融合、过度糊化和 cell id 语义破坏。
+- 做 usage-boundary comparison。对比离散 cell id 材质、有机细胞纹理、软泡沫、SDF smooth union 类比和 3D 扩展成本。
+- 前端展示建议：提供 hard/smooth split view、neighborhood point overlay、smooth-min equation animation、distance/color toggle、MIT badge 和“基础 smooth Voronoi 聚合教程非单一美术场景”提示。
 
 ## 质量审计记录
 

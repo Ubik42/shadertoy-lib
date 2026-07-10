@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000115-flt3zl-Glowing_Offset_Triangles
 thumbnail: assets/love-top-1000/000115-flt3zl-Glowing_Offset_Triangles/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_glowing_offset_triangles
-draft_source: curation/generated/shaders/flt3zl-Glowing_Offset_Triangles.md
 ```
 
 ## 视觉判断
@@ -49,17 +48,11 @@ Pass 结构如下：
 - 默认没有用外部纹理，但 metadata 仍记录了 texture 输入，知识库里要标注“输入存在但默认不采样”。
 - 源码中未看到明确授权，复用前需要回查页面和作者信息。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 运行时打开/关闭 `TEXTURE` 和 `FACE_DECO`，比较纹理分支对最终观感的影响。
 - 把三角网格拆分逻辑单独整理成可复用算法卡。
 - 记录哪些宏适合暴露给前端 shader 实验面板。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/flt3zl-Glowing_Offset_Triangles.md`
-- Local folder: `assets/love-top-1000/000115-flt3zl-Glowing_Offset_Triangles`
-- Thumbnail: `assets/love-top-1000/000115-flt3zl-Glowing_Offset_Triangles/thumbnail.jpg`
 
 ## 二次复查记录
 
@@ -80,6 +73,40 @@ Pass 结构如下：
 ### 学习建议
 
 读它时先关闭动画想象成静态三角网格，再理解 `blocks` 如何返回最近三角；最后看三条边 wedge 的开合逻辑。宏很多，阅读前先确认当前启用的定义，否则会把未启用纹理分支误判为核心效果。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、风格化插画、海报、笔触与非真实感渲染。难度 3，定位：核心样本。
+
+学习说明：
+
+一个程序化发光三角裂缝 shader。它把偏斜三角格拆成围绕内心的可开合 wedge，再用距离场边界、随机开合、噪声 glow 和伪 3D 光照做出暗色板块中的橙粉能量裂纹。
+
+学习要点：
+- 先做 skew 坐标，再在规则三角网格里求局部单元，可稳定生成三角镶嵌。
+- 三角内心和三条边的组合很适合构造“可开合花瓣/机械板块”。
+- 裂缝 glow 可以放在板块背后，以距离场边界为遮罩，比直接给边上色更有深度。
+- 用宏开关保留 texture、face decoration、动画分支，便于同一套结构快速变体。
+- 阅读前要先确认宏开关：`TEXTURE` 默认关闭，核心是 `GLOW`、`OFFSET_TRIS`、`ANIMATE` 分支。
+- 它是 2D 程序镶嵌通过局部开合变成 VFX，不是三维机械装甲或体积火焰。
+
+练习方向：
+- 第一阶段实现 skew/unskew 坐标。把屏幕切成稳定三角网格，显示 cell id、tri id 和局部坐标；先关闭所有装饰和动画，确保三角镶嵌本身无缝。三角网格稳定后，后面的随机开合才不会出现跳边。
+- 第二阶段拆三角几何。对每个三角求内心、内切圆半径和三条边，围绕内心拆成 3 个 wedge 小三角；单独输出每个 wedge 的 mask。这个步骤是理解“板块可以张开”的关键，不只是画三角边线。
+- 第三阶段加入随机开合。用 hash 决定每条边是否开合，再让中心点向对边方向偏移，形成机械板块张开感；调试相位、偏移幅度和 easing，避免互相穿插。建议把开合状态、动画相位和最终偏移向量分三张图看。
+- 第四阶段构造裂缝 glow。在板块背后用边界距离做橙粉 glow，并和直接给边上色对比；记录 glow mask、裂缝宽度和遮挡层次。背后发光能让板块像被撬开，而不是普通描边。
+- 第五阶段补伪 3D 光照。加入伪厚度、法线近似、diffuse/specular，让 2D 图案获得低多边形装甲的体积错觉。重点说明这里没有真实三维厚度，所有立体感来自局部距离场和明暗设计。
+- 第六阶段做宏开关矩阵。分别打开/关闭 `OFFSET_TRIS`、`OUTER_FACE_DECO`、`ANIMATE`、`GLOW`，记录每个宏对最终观感的贡献。读 Shane 的这类 shader 时，先确认启用宏能少走很多弯路。
+- 第七阶段做变体练习。把三角格换成六边形、菱形或 Voronoi cell，只保留“局部开合 + 背后 glow”的思路，观察哪些图案适合机械裂缝，哪些更像普通装饰纹。这样可以把结构技法从具体三角案例里抽出来。
+- 第八阶段写阅读提示。文档里提醒 `TEXTURE` 默认关闭，核心效果来自程序三角网格和局部开合；它不是三维机械装甲或体积火焰。学习标签应是 2D 几何图案、局部动画和发光裂缝 VFX。
+
+## 学习拆解与前端展示补充
+
+- 增加 macro-state checklist。显示 `GLOW`、`OFFSET_TRIS`、`OUTER_FACE_DECO`、`ANIMATE`、`TEXTURE` 当前启用状态和各自视觉贡献。
+- 做 triangle-cell geometry panel。输出 skew/unskew 坐标、cell id、tri id、三角顶点、内心、三条边、wedge 小三角和局部距离场。
+- 建 opening-and-glow debugger。显示每条边的 hash 开合状态、动画相位、中心点偏移、背后 glow mask、裂缝宽度和伪厚度层。
+- 做 pattern-variant playground。把三角格、六边格、菱形格、Voronoi cell 套用同一“局部开合 + 背后 glow”结构，比较可迁移性。
+- 前端展示建议：提供 macro toggles、triangle/wedge overlay、edge-opening timeline、glow mask heatmap、texture-input-unused badge、license-unknown badge 和“2D 三角镶嵌局部开合 VFX 非三维机械/体积火焰”提示。
 
 ## 质量审计记录
 

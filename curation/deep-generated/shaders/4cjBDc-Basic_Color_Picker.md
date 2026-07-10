@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000116-4cjBDc-Basic_Color_Picker
 thumbnail: assets/love-top-1000/000116-4cjBDc-Basic_Color_Picker/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_one_pixel_hsv_picker_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -105,6 +104,42 @@ vec3 color = pow(picker_getRGB(iChannel0), vec3(2.2));
 最关键的是一个像素状态表。`picker_do()` 每帧读取 `texelFetch(sam, ivec2(0,0), 0)`，首次初始化为 HSV，之后 `data.xyz` 存 hue/saturation/value，`data.w` 存拖动模式。返回时只有 `(0,0)` 像素写入状态，其他像素写 0。对于 Shadertoy 这种没有传统 UI 控件和持久 CPU 侧状态的环境，这是极低成本的参数保存方式。
 
 UI 绘制同样适合教学。`sdBox` 判定 hue 竖条和 SV 方块，marker 用两个圆环距离叠出黑白边，保证在亮色/暗色背景上都能看清。Image pass 先把 HSV 转 RGB 后转线性空间参与 sphere/plane 渲染，最后 gamma 回显示空间，再叠加 picker。改写时可以把 `(0,0)` 扩展成多像素状态表，用来保存多组颜色、滑杆或枚举参数。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：坐标系统、时间驱动与调色、多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿。难度 3，定位：教程样本。
+
+学习说明：
+
+一个 Shadertoy 内可复用 HSV 取色器。Common 提供 `picker_do`、`piker_draw`、`picker_getRGB` 三个接口；Buffer A 通过自反馈只用第一个像素保存 HSV 和拖动状态；Image pass 从 buffer 取当前颜色渲染球体场景，再用 2D SDF 绘制 SV 方块、hue 竖条和 marker。
+
+在学习地图里，它是“shader UI 如何保存状态”的案例。它把交互、状态、绘制、使用颜色清晰分离，比把鼠标逻辑直接塞进主渲染更容易复用。
+
+学习要点：
+- Shadertoy 没有传统 UI 状态，这里用 Buffer A 的 `(0,0)` 像素保存 HSV 和拖动模式，是最小持久化状态表。
+- `data.w` 不是颜色，而是当前拖动控件类型；鼠标离开 hue 条或 SV 方块后仍能继续更新对应参数。
+- Common 提供 `picker_do`、`picker_getRGB`、`piker_draw` 三个接口，把状态更新、业务读取和 UI 绘制分开。
+- 取色器本体由 SDF box、hue 竖条、SV 方块和黑白 marker ring 组成，适合学习 shader 内控件的命中与绘制统一。
+- Image pass 把 HSV->RGB 后转线性空间参与球体/地面渲染，最后 gamma 输出再叠 UI，说明工具颜色进入渲染也要遵守色彩空间。
+
+练习方向：
+- 把 `(0,0)` 状态扩展成两像素，分别保存两个 HSV 颜色，并在场景里控制球体和地面。单像素状态是最小模板，多像素状态能说明 shader UI 如何管理多个参数。
+- 增加一个 alpha 或 roughness 滑条，练习用 `data.w` 管理多个可拖动控件，并记录拖动模式如何跨帧保存。`data.w` 不是颜色，而是当前 active control；鼠标离开控件后仍要继续拖动对应参数。
+- 单独输出取色器命中区域调试色，确认 hue 条、SV 方块和 marker 的局部坐标没有错位。UI 交互 bug 经常来自坐标转换，命中区调试比看最终颜色更直接。
+- 把 `picker_getRGB` 接到雾色、光源色或材质 albedo，验证工具 API 与业务渲染的分离。Common 里的接口应该让渲染代码只关心当前 RGB，而不关心鼠标事件和 UI 绘制细节。
+- 对比无 gamma/有 gamma 的取色结果，记录为什么 UI 颜色和线性渲染颜色不能混着用。取色器显示的是用户感知颜色，进入光照计算前通常需要转线性空间，最终输出再 gamma。
+- 保留 Common/Buffer/Image 分层：状态更新、业务读取和 UI 绘制分开，才适合作为 shader 内控件模板扩展。它是 shader app/UI 工具案例，不是球体渲染案例。
+- 增加状态纹理检查器。把 `(0,0)` 像素的 HSV 与 active control 以数字表显示出来，再显示周围像素为 0，明确这不是隐藏 UI 框架，而是一张极小的状态表。
+- 做拖动状态机测试。分别测试点击 hue 条、点击 SV 方块、按住后移出控件、松开、首帧初始化和窗口缩放，记录 `data.w` 如何跨帧保持 active control。
+- 扩展成多控件布局。用 `(0,0)` 保存主颜色、`(1,0)` 保存辅助颜色或 roughness/alpha，再做两个 marker，训练如何从单像素模板升级成小型 shader 参数面板。
+- 做色彩空间对照页。左边显示 UI 感知 RGB，右边显示进入光照前的线性 RGB，再显示 gamma 输出结果，说明工具颜色、物理计算颜色和屏幕颜色是三层概念。
+- 前端学习页应把它当“shader 内 GUI 模板”展示：状态像素、命中区域、UI 绘制、业务预览四屏同步，比只展示彩色球体更符合学习重点。
+
+- 增加状态像素 inspector。显示 `(0,0)` 像素的 HSV、active control、首帧初始化、周围像素为 0 和多控件扩展后的像素布局。
+- 做命中区域调试。分别高亮 hue 竖条、SV 方块、marker ring、局部坐标、鼠标位置、按住后移出控件和 `data.w` 拖动状态变化。
+- 建色彩空间对照。显示 UI 感知 HSV/RGB、进入球体材质前的线性 RGB、gamma 输出、球体 color bleeding 和 UI 叠加后的显示颜色。
+- 做多控件扩展练习。把单色 picker 扩展成主色/辅助色/alpha 或 roughness，显示 `(0,0)`、`(1,0)` 等状态像素和 Common API 如何保持业务渲染解耦。
+- 前端展示建议：提供 one-pixel state viewer、hit-test overlay、active-control timeline、HSV/RGB/linear color compare、multi-picker state layout、MIT badge 和“shader 内 GUI 模板非球体渲染案例”提示。
 
 ## 质量审计记录
 

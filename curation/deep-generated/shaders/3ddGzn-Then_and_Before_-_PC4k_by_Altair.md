@@ -8,7 +8,6 @@ source_url: https://www.shadertoy.com/view/3ddGzn
 local_folder: assets/love-top-1000/000275-3ddGzn-Then_and_Before_-_PC4k_by_Altair
 thumbnail: assets/love-top-1000/000275-3ddGzn-Then_and_Before_-_PC4k_by_Altair/thumbnail.jpg
 render_sample: artifacts/render-samples/3ddGzn-Then_and_Before_-_PC4k_by_Altair.png
-draft_source: manual_code_visual_review
 deep_status: reviewed_visual_and_code_pc4k_timeline_madtracing_deep
 ```
 
@@ -79,7 +78,7 @@ deep_status: reviewed_visual_and_code_pc4k_timeline_madtracing_deep
 ## 局限
 
 - musicstream 没有本地化时，无法完整验证原音乐时间线与 Shadertoy 播放体验。
-- 本地 render sample 偏暗，不能代表全部片段；需要按 `SCENES` 分段抽帧才公平。
+- 本地样张偏暗，不能代表全部片段；需要按 `SCENES` 分段抽帧才公平。
 - 代码为 PC 4k intro 压缩风格，变量短、bitmask 多，直接复用成本高。
 - 这不是通用城市生成系统，建筑、藤蔓、核心和毁灭都服务于固定 demo 时间线。
 - 单 buffer feedback 和随机采样依赖帧历史，截图/seek 可能出现噪声、残影或暗场。
@@ -87,17 +86,48 @@ deep_status: reviewed_visual_and_code_pc4k_timeline_madtracing_deep
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：P1 高分；Top 200 候选，需要补 PC4k 时间线、musicstream 缺口和 madtracing/pathtracing 解释。
+- 入库理由：高优先级，高分；Top 200 候选，需要补 PC4k 时间线、音乐流缺口和 madtracing/pathtracing 解释。
 - 视觉复查：缩略图为灰阶废墟城市、破损楼体、厚云、水坑地面和中央黑色悬浮核心；本地单帧偏暗。
 - Pass / 状态结构：Common 场景表与工具函数；Buffer A 自反馈渲染；Image passthrough。Buffer A 输入上一帧 buffer 和 SoundCloud musicstream。
 - 源码关键点：`SCENES` bitmask 时间表、`cb(n)` 场景开关、`map` 多层距离/材质返回、`lattice` 城市结构、`vines` 森林结构、`vcore` Voronoi 毁灭、`QN/QD` 两段采样循环和上一帧混合。
 - 资源判断：没有模型资源；音乐流是唯一外部运行依赖，视觉几何全部程序生成。
 - 教学定位：放入“Demoscene 时间线 / PC4k 压缩结构 / 多场景 SDF 复用 / Madtracing 电影化采样”章节；后续可扩展“scene-segment-aware preview sampling”抽帧工具。
 
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧。辅助关联：大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、地形、山谷、沙漠与自然场景。难度 5，定位：综合案例。
+
+学习说明：
+
+一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 `map` 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 Voronoi 破坏，再用 forward marching、体积累积和反射采样形成电影感废墟画面。适合学习 demoscene 时间线压缩、多场景 SDF 复用、单 buffer 渐进渲染，以及“音乐时间线作品为什么不能只看一张随机截图”。
+
+学习要点：
+- `SCENES` 和 `cb(n)` 是作品的导演表，先读 bitmask 时间线，才能理解森林、城市、毁灭、水面、黑色核心等分支为什么在同一个 `map` 中共存。
+- `map` 返回 `vec3(distance, materialOrLight, colorBias)`，距离、发光和色彩偏移被一起推进，不能当成纯 SDF 函数读。
+- 森林、城市、毁灭共享一套压缩骨架：`vines` 负责枝蔓，`lattice(rep(q,r))` 负责楼体网格，`vcore` Voronoi 距离差负责破坏半径与材质切换。
+- `QN` 前向 marching 和 `QD` 反射/随机半球采样构成 madtracing 观感，再由单 buffer feedback 稳定噪声和残影。
+- 单帧截图容易落在暗场或过渡段，教学预览必须按 `SCENES` 分段抽帧，而不是只看一张样张。
+
+练习方向：
+- 第一阶段先把 `SCENES` 表翻译成人类可读分镜。列出每段时长、bitmask、主体内容、镜头状态、转场方式、推荐抽帧时间点和该段要讲的技术点；这类 PC4k intro 不能从单帧截图开始读。
+- 第二阶段固定 `seq_code` 做段落隔离。分别锁定 forest、city、destruction、water outro、black core 等分支，输出 `map` 的 distance、material/light、colorBias 三个调试图；目标是理解同一个压缩 `map` 如何在不同时间线里变成不同场景。
+- 第三阶段单独拆城市分支。只保留 `lattice(rep(q, r))`，做一个破损楼体网格 mini shader，观察重复网格、截断、噪声扰动和材质切换如何生成城市，而不是依赖独立模型资产。
+- 第四阶段拆 forest/vines 分支。只打开 `vines` 和地形噪声，观察枝蔓、雾和灰阶调色如何构成森林感；再和城市分支对比，整理哪些函数在不同场景复用。
+- 第五阶段拆毁灭核心。只保留 `vcore` Voronoi 毁灭 mask，用颜色显示破坏半径、材质切换边界、`sprog` 进度和发光区域；学习 demoscene 如何用少量距离差表达“世界被侵蚀”的叙事事件。
+- 第六阶段分析 madtracing 采样。把 `QN/QD` 步数设为低/中/高，并临时关闭上一帧混合，比较噪声、体积感、反射采样、残影和时域稳定；这一步要把“画面电影感”拆成 marching、反射和 feedback 三层。
+- 第七阶段做时间线抽帧前端素材。为森林、城市、毁灭、水面 outro、黑色核心各保存 2-3 个时间点，避免单帧落在暗场或过渡段；手册中用这些帧解释“音乐时间线作品为什么必须按段学习”。
+- 最后写 compact coding 反思：4k intro 的代码常把场景、材质、时间线压在一起，阅读时先拆导演表，再拆复用函数，最后看最终画面；不要把这种压缩写法当成普通项目的可维护架构。
+
+- 增加 `SCENES` 时间线 inspector。把每段 duration、bitmask、主体场景、镜头距离、转场、推荐抽帧时间点和音乐依赖状态列成分镜表，先让用户按时间线读作品。
+- 做 `cb(n)` bitmask 面板。每一位显示当前 0/1、控制对象、影响的 map 分支、材质/相机/毁灭/水面/暗场作用，并可固定某一段进行隔离学习。
+- 建 `map` 三通道调试。分别输出 distance、materialOrLight、colorBias，配合 forest/vines、city/lattice、destruction/vcore、water、black core 分支开关，说明压缩复用结构。
+- 做 madtracing 采样拆解。显示 `QN` 前向 marching 的体积/发光累积、`QD` 反射或随机半球采样、上一帧 feedback 混合、降低步数后的噪声和残影。
+- 前端展示建议：提供 scene-timeline sampler、bitmask control table、branch isolation tabs、distance/material/colorBias viewer、QN/QD sampling profiler、multi-time preview strip 和“PC4k 时间线作品不能只看单帧”提示。
+
 ## 质量审计记录
 
 - 审计日期：2026-07-08
-- 审计结论：本条目的视觉、源码和教学拆解已经能覆盖主要学习价值，可从开放质量复查队列中移出；后续只需要在前端/手册里增加按时间线抽帧的展示能力。
+- 审计结论：本条目的视觉、源码和教学拆解已经能覆盖主要学习价值，可从开放质量深读列表中移出；后续只需要在前端/手册里增加按时间线抽帧的展示能力。
 - 技术定位：这不是单一废墟城市 shader，而是 PC4k intro 时间线系统。`SCENES` 和 `cb(n)` 决定森林、城市、毁灭、水面、黑色核心和暗场等片段，教学时应先讲“导演表”，再讲 `map` 中的几何复用。
 - 运行依赖判断：元数据里存在 SoundCloud `musicstream`，但当前视觉 GLSL 未采样音频通道；音乐会影响原始播放体验和节奏感，不影响本地视觉几何、madtracing 结构和教学拆解。
 - 预览风险：单张截图容易落在暗场、遮幅或过渡帧。前端推荐展示森林段、城市段、毁灭段、水面 outro 和黑色核心段的多时间点采样，避免把它误判为“只有一张暗色废墟图”。

@@ -47,11 +47,45 @@ Trippy Triangle 是“不可能物体如何用 SDF 和相机约束成立”的�
 
 这篇适合讲一个重要经验：某些 shader art 不是为了做可验证的 3D 模型，而是为了从目标视角得到强图像。复用时可以保留 box 梁、固定视角、Voronoi mask 和高饱和渐变的组合，但如果要自由视角不可能物体，需要另做多视角约束或直接接受错觉失效。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中和 Refractive Polyhedron、Tribute to Marc-Antoine Mathieu 等构图型几何对照。
 - 可补“固定视角错觉 vs 真实拓扑模型”的说明。
 - 前端标签建议增加 impossible-object、orthographic-sdf、voronoi-crumble。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：风格化插画、海报、笔触与非真实感渲染、Hash、随机、噪声与 fBM。难度 3，定位：案例样本。
+
+学习说明：
+
+一个用 box SDF 和旋转坐标拼出的彩色 Penrose triangle。主体由三条长方体梁构成，通过切割和视角制造不可能三角错觉，局部再用 Voronoi 裂纹和旋转小方块做破碎动画，配合强烈渐变和后处理形成迷幻几何效果。
+
+学习要点：
+- 不可能物体可以不追求真实拓扑，而是为固定相机视角拼接局部 SDF。
+- box 梁、tip 切割和相机角度共同决定错觉是否成立。
+- Voronoi 纹理可作为局部破碎遮罩，不一定要完整改变几何拓扑。
+- 强色彩渐变适合掩盖 SDF 拼接处的小瑕疵，同时增强海报感。
+
+练习方向：
+- 第一阶段固定近似正交相机方向，用三条 box 梁和 tip 切割拼出只从目标视角成立的 Penrose triangle；先不加颜色和破碎，只看黑白 silhouette 是否成立。
+- 第二阶段将每条梁、端部切割和连接处单独上色调试，确认错觉来自局部 SDF 拼接而不是真实闭合拓扑；不同梁之间可以在空间中不连续，只要目标镜头里接上。
+- 第三阶段加入 `vorMap` 式局部 Voronoi 破碎遮罩：第一次命中主体后再计算碎裂 mask，而不是模拟真实碎片拓扑；破碎是表面/局部遮罩，不是完整断裂物理。
+- 第四阶段用强色彩渐变覆盖小的 SDF 拼接瑕疵，观察海报化调色如何帮助固定视角错觉成立；调色在这里是构图工具，不只是美化。
+- 第五阶段加入漂浮小方块或局部碎片动画时保持它们服务主三角形轮廓，避免装饰遮住不可能结构的阅读。
+- 第六阶段做自由相机对照，主动观察错觉如何失效，明确“固定视角图像装置”和“真实 3D 模型”的边界。
+- 第七阶段整理 `map` 中历史尝试代码前先分离梁、切割、破碎和调色四层，避免维护时把装饰遮罩误当拓扑结构。
+- 第八阶段文档中归为固定视角错觉几何/构图型 SDF，不要把它当作可任意旋转的 Penrose triangle 资产。
+- 第九阶段做错觉参数表。记录相机 FOV、三条梁宽度、端部切割角度、梁间错位和颜色分区对 Penrose 读感的影响，找出错觉刚好成立的参数范围。
+- 第十阶段做海报化版本。把几何固定后只改 palette、背景渐变、破碎遮罩和 bloom，生成几张不同风格图，说明本例更适合固定镜头图形设计和标题卡，而不是交互模型资产。
+
+## 学习拆解与前端展示补充
+
+- 增加 illusion-construction board。按三条 box 梁、tip 切割、局部错位、遮挡关系、固定相机和最终 silhouette 展示 Penrose triangle 如何只在目标镜头成立。
+- 做 fixed-vs-free-camera comparison。提供目标正交视角、轻微偏转、透视相机、自由旋转四种预览，直接展示错觉失效边界。
+- 建 Voronoi-crumble panel。分层显示第一次命中主体、`vorMap` mask、黑色碎裂块、旋转小方块、遮罩前后表面和真实拓扑缺失说明。
+- 做 poster-color pass。拆 palette、背景渐变、梁面色块、破碎遮罩、软阴影/SSS 近似和最终 trippy 调色。
+- 前端展示建议：提供 silhouette validation view、beam/tip toggles、camera-dependency warning, Voronoi crumble overlay、poster palette presets、license-unknown badge 和“固定视角错觉几何非可自由旋转真实 Penrose 模型”提示。
 
 ## 质量审计记录
 

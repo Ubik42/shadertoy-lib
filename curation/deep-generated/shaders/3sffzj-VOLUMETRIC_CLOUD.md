@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000135-3sffzj-VOLUMETRIC_CLOUD
 thumbnail: assets/love-top-1000/000135-3sffzj-VOLUMETRIC_CLOUD/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_volumetric_cloud_runtime
-draft_source: curation/generated/shaders/3sffzj-VOLUMETRIC_CLOUD.md
 ```
 
 ## 视觉判断
@@ -54,7 +53,7 @@ Pass 结构如下：
 - 云体限定在 AABB 内，默认是单朵云，不是大范围天气系统。
 - 32 步 primary / 10 步 light ray 是质量和性能折中，边缘仍可能有噪声。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 在 Web 查看器里确认多 buffer 初始化顺序和 self-feedback 是否稳定。
 - 输出 Buffer A atlas、Buffer C cloud map 和最终图的三联图。
@@ -86,11 +85,34 @@ Pass 结构如下：
 - 对 AI 检索很有价值的关键词是：Perlin-Worley atlas、halo cells、cloud map height shaping、density carving、primary raymarch、light raymarch、Beer-Lambert、powder effect、two-lobed Henyey-Greenstein、blue-noise dithering。
 - 后续对照阅读应配 `Fast Atmosphere` 和 `Photoreal Clouds`：这篇讲单朵云的工程结构，前者讲大气/地形合成，后者更偏路径追踪式体散射。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/3sffzj-VOLUMETRIC_CLOUD.md`
-- Local folder: `assets/love-top-1000/000135-3sffzj-VOLUMETRIC_CLOUD`
-- Thumbnail: `assets/love-top-1000/000135-3sffzj-VOLUMETRIC_CLOUD/thumbnail.jpg`
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：教程样本。
+
+学习说明：
+
+一个教学价值很高的体积云实现。它先在 Buffer A 生成可插值的 Perlin-Worley 3D 噪声 atlas，用 Buffer C 做云分布图、Buffer B 管相机状态，再在 Image pass 中对云 AABB 做密度积分、太阳方向遮挡、Beer-Lambert 衰减、HG 相位和 blue-noise 抖动。
+
+学习要点：
+- 没有 WebGL 3D texture 时，可以用 2D atlas 存 3D 噪声体。
+- cloud map、shape noise、detail noise 分层控制，比单一 noise 更可控。
+- Buffer B 用少量像素存相机/鼠标状态，是 Shadertoy 多 pass 交互常见技巧。
+- primary ray 和 light ray 分开积分，是体积云光照的核心结构。
+
+练习方向：
+- 第一阶段只看 Buffer A。导出 6x6 tile 的 Perlin-Worley/Worley 3D atlas，确认 halo cell、R/G 双 z-slice 插值和 atlas 坐标寻址正确。
+- 第二阶段只看 Buffer C。输出三团 cloud map、天气分布和高度 shaping，再把 Image pass 的 `clouds()` 切到大尺度密度 debug。
+- 第三阶段拆密度层。逐层打开主形状噪声、detail noise carving 和 `sampleNoise` 性能剪枝，观察云体从团块到空洞边缘的变化。
+- 第四阶段实现主 ray。AABB 内做 32 步 `mainRay()`，输出密度、累计 alpha、透过率、实际步数和 early exit 状态。
+- 第五阶段实现光 ray。加入 10 步 `lightRay()`，分别开启 Beer-Lambert、powder effect、双瓣 HG 和 multiple scattering 近似，记录每一项对云边亮度和内部阴影的贡献。
+- 第六阶段测试抖动策略。对比无 blue noise、固定 blue noise、golden-ratio frame offset 三种起点抖动，记录低步数 banding 与时域噪声差异。
+- 第七阶段写管线定位。它是 MIT 授权的单朵体积云完整管线，默认不是天气系统或大范围云海；教学材料应配 Buffer A atlas、Buffer C cloud map 和最终云体三联图。
+
+- 增加 Buffer A atlas inspector。显示 6x6 tile、32x32 core、1 像素 halo、R/G 相邻 z slice、atlas 坐标寻址和 z mix，先验证 2D atlas 如何模拟 3D texture。
+- 做 Buffer C cloud map 与高度 shaping 面板。展示三团 cloud map、大尺度分布、云底/云顶修圆、height mask 和 AABB intersection 区间。
+- 建密度层 stack。逐层打开 Perlin-Worley 主形、detail noise carving、coverage、`sampleNoise` 剪枝、最终 density 和 early exit，解释云体空洞与边缘来自哪一层。
+- 做光照积分图。显示 primary 32 步密度/透射率、light 10 步遮挡、Beer-Lambert、powder effect、双瓣 HG、multiple scattering、blue-noise/golden-ratio 起点抖动。
+- 前端展示建议：提供 3D-atlas viewer、cloud-map/height-shaping panel、density-carving stack、primary/light ray graphs、dither/banding comparison、MIT badge 和“单朵 AABB 体积云非天气系统”提示。
 
 ## 质量审计记录
 

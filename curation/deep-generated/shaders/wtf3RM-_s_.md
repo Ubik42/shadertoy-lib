@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000142-wtf3RM-_s_
 thumbnail: assets/love-top-1000/000142-wtf3RM-_s_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_escherwave_feedback
-draft_source: curation/generated/shaders/wtf3RM-_s_.md
 ```
 
 ## 视觉判断
@@ -50,7 +49,7 @@ Pass 结构如下：
 - 自反馈缓存对时间变化不友好，若改成动态镜头或动态模型，需要重做失效策略。
 - 当前本地源码未见明确开源许可证，知识库中按学习分析条目处理。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 截图标注主体头部、螺旋裁剪、背景重复体三层结构。
 - 归档到 “SDF 复杂角色建模” 和 “静态昂贵 pass 缓存” 两个索引主题。
@@ -64,11 +63,32 @@ Pass 结构如下：
 
 教学时可以把它拆成三层：复杂具象 SDF 建模、数学场对具象模型的形式化裁切、静态结果缓存。它不适合作为通用角色系统，因为参数高度手调，许可证也不明确；但非常适合作为“怎么用隐式体雕一个有识别度的头像，并用纯数学结构改造它”的高级阅读案例。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/wtf3RM-_s_.md`
-- Local folder: `assets/love-top-1000/000142-wtf3RM-_s_`
-- Thumbnail: `assets/love-top-1000/000142-wtf3RM-_s_/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、风格化插画、海报、笔触与非真实感渲染。难度 5，定位：参考样本。
+
+学习说明：
+
+一个重建模量的 SDF 人物/雕塑 shader。它的重点不是通用 raymarch 框架，而是如何用大量基础隐式体和 smooth boolean 雕出复杂头像，再用螺旋距离场做形式化切割，最后通过自反馈缓存降低静态高成本画面的运行压力。
+
+学习要点：
+- 复杂角色 SDF 可以拆成脸部器官级函数，逐段用 smin/smax 调整局部体积。
+- 用 helix() 一类数学距离场裁剪具象模型，可以快速得到强风格化结构。
+- 对静态或近静态昂贵画面，可以用自反馈 buffer 缓存第一批帧的结果。
+- cosine palette 适合把 normal、高度或材质 id 转成 vaporwave 色带。
+
+练习方向：
+- 第一阶段从 `mHead` 抽最小头像。只用椭球、圆锥、半胶囊和平面裁切做头骨、鼻梁、下颌、颈部和粗眼眶，输出灰色材质和法线色。先确认具象体块成立，不让 vaporwave palette 掩盖建模问题。
+- 第二阶段逐个器官加细节。嘴唇、眼睑、脸颊、眼球、耳侧切面或装饰裁切每次只加一个，并配距离场灰度、材质 id、步数热力图。练习重点是学习复杂 SDF 雕塑如何靠局部隐式体和 smooth boolean 慢慢堆出识别度。
+- 第三阶段单独做 `helix()`。先用螺旋距离场裁切球体和盒体，理解螺旋壳、间距、厚度和相位；再把它与头像做相交/差集，比较数学场如何把具象模型切成形式化 wave/Escher 结构。
+- 第四阶段拆背景和调色。背景重复球阵列、cosine palette、normal/高度/id 色带最后再加。用“灰模头像”“螺旋裁切灰模”“完整风格化调色”三张图对照，确认风格化色彩是包装层，不是建模层。
+- 第五阶段实现静态缓存。Buffer A 首几帧完整 march 和 AA，结果 alpha 有效后复用上一帧；随后设计缓存失效条件：相机变化、分辨率变化、时间动画变化、参数变化。把它和时间累积降噪区分开，本例更接近昂贵静态结果缓存。
+- 第六阶段写学习边界。说明这种角色/雕塑 SDF 参数高度手调，适合高级阅读和局部技术拆解，不是通用角色系统。可迁移的是器官级隐式体组织、数学场裁切和静态缓存策略，不是具体头像参数。
+- 增加复杂 SDF 雕塑剥离。头部灰模、五官局部、螺旋场、裁切结果、背景球阵列、vaporwave palette 分层截图，避免把调色误认为主体技术。
+- 做 `helix/mce` 裁切实验。球体、盒体、简化头像、完整头像四种对象分别被螺旋距离场裁切，展示数学场改造具象模型的过程。
+- 建静态缓存状态面板。显示 iFrame、上一帧 alpha、是否复用缓存、AA 子采样数和失效条件，说明这是昂贵静态结果缓存，不是时间降噪。
+- 做高成本风险视图。march step heatmap、SDF 评估次数、背景/主体命中比例和缓存前后耗时对照，帮助阅读为什么需要 Buffer A 自反馈。
+- 前端展示建议：提供 SDF sculpture module tree、helix clipping lab、static-cache debugger、palette/package layer toggle、license caveat 和“非水面/非通用角色”提示。
 
 ## 质量审计记录
 

@@ -46,11 +46,47 @@ Buffer A 的关键是用 `colorRange` 在 LDR buffer 中存下超出 1 的高亮
 
 这篇还可以用于讲颜色空间。源图和 bloom 合成都在做 gamma/linear 的来回转换，最后用 Jodie Reinhard tonemap 收束亮度。教学时需要提醒：如果只复制模糊核但忽略线性空间和曝光，bloom 往往会变脏、发灰或过曝。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 和 `3s3GDn` 做一页并列案例，标出“解析辉光”和“后处理 bloom”的流程差异。
 - 拆出 bloom atlas 布局示意，解释每个 lod tile 的位置和权重。
 - 复查是否能在本地查看器里展示 Buffer A、Buffer B、Final 三个阶段截图。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体。难度 3，定位：教程样本。
+
+学习说明：
+
+一个 buffer atlas 版 bloom pipeline：先生成高亮几何源图，再按多个 mip/lod 做模糊并存进 tile，最后把多尺度 bloom 与原图合成并 tonemap。
+
+学习要点：
+- 这条演示的是后处理 bloom 管线，不是解析距离 glow；发光来自已经画好的高亮源图扩散。
+- Buffer A 用 `colorRange` 把超出 1 的 HDR 亮度折进 LDR buffer，合成时再还原线性强度。
+- Buffer B 把不同 lod/mip 的 blur 结果手工摆进同一张 atlas，模拟多级模糊金字塔。
+- Image pass 从 atlas 取回多个尺度的 bloom，小尺度保边缘，大尺度扩半径，再与原图线性相加。
+- gamma/linear 转换和 tonemap 是 bloom 观感的一部分，忽略颜色空间会导致发灰或过曝。
+
+练习方向：
+- 第一阶段做最小三 pass bloom：Buffer A 生成 HDR 高亮源图，Buffer B 生成模糊 atlas，Image 合成原图与多尺度 bloom。分别保存三阶段截图，确认数据流不是单个解析 glow 公式。
+- 第二阶段测试 `colorRange` 压缩/还原。用一个亮圆和一个亮方块设置 1、2、4、8 倍亮度，观察超过 1 的亮度如何在 LDR buffer 中保存、还原并影响扩散半径和能量感。
+- 第三阶段设计 atlas 布局。用 3 到 5 个 tile 存不同 lod blur，画出 tile 位置、尺寸、采样 offset 和权重示意，并在 shader 中逐个采回检查，避免 tile 互相污染。
+- 第四阶段比较单尺度 blur 和多尺度 blur。记录光晕半径、边缘清晰度、小高光保留、大范围扩散和性能差异，理解 bloom 金字塔为什么比单一大核更实用。
+- 第五阶段补颜色空间与 tonemap。分别在 gamma 空间和 linear 空间做合成，再用 Jodie Reinhard 或其他 tonemap 收束亮度，观察发灰、过曝和脏边问题来自哪里。
+- 最后与解析 `GLOW TUTORIAL` 做流程对照：公式光晕直接由距离函数发光，后处理 bloom 从屏幕高亮源扩散。迁移到真实场景时还需要亮部阈值、曝光稳定和抗闪烁策略。
+- 增加 Buffer A/B/Image 数据检查器。分别显示 HDR 源强度、压缩到 buffer 后的值、每个 atlas tile 的 blur 结果、最终采样权重和 tonemap 前后亮度，建立完整后处理数据流。
+- 做 atlas 污染测试。故意移动 tile offset、改变 lod 尺寸或采样边界，观察不同层级互相串色、边缘裁切和 ghost glow，帮助理解为什么手工 atlas 需要严格布局。
+- 做阈值/曝光扩展实验。在干净几何源之外加入暗背景纹理和中亮物体，测试 bright-pass 阈值、曝光和 bloom 强度，说明真实场景不能简单对所有颜色模糊。
+- 做颜色空间错误案例。故意在 gamma 空间 blur、重复 gamma、漏掉还原 `colorRange` 三种错误版本旁边放正确版本，让学习者能识别发灰、脏边和能量不对的问题。
+- 前端学习页建议用流程图连接 Buffer A 源图、Buffer B atlas 和 Image 合成，并提供 tile overlay；这条应作为“后处理 bloom 工程约束”样本，而非普通发光图案。
+
+## 学习拆解与前端展示补充
+
+- 学习入口应是“Shadertoy 约束下的 bloom pipeline”。这篇最适合教 Buffer A HDR 源、Buffer B atlas blur、Image 多尺度合成与 tonemap，而不是教距离场发光公式。
+- 前端应提供 Buffer atlas 视图：Buffer A 原始亮度、压缩后 LDR 值、Buffer B 每个 lod tile、tile overlay、最终采样权重和 Image 合成。用户需要看见 bloom 金字塔如何被塞进一张 buffer。
+- 调试图建议包括 bright source、colorRange 压缩/还原、多尺度 blur、gamma-space 错误、linear-space 正确、tonemap 前后、Jodie Reinhard 曲线和最终光晕。
+- 可交互参数建议包括 source HDR 强度、colorRange、blur radius、lod 权重、tile offset、bright-pass threshold、曝光、tonemap 类型和 gamma/linear 切换。要有 atlas 污染测试模式。
+- 前端展示建议：详情页做“后处理数据流”面板，按 Buffer A -> Buffer B atlas -> Image 合成排列；点击任何 tile 显示它的 lod、offset、权重和被最终画面采样的位置。
 
 ## 质量审计记录
 

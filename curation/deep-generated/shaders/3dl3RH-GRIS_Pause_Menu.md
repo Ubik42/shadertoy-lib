@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000142-3dl3RH-GRIS_Pause_Menu
 thumbnail: assets/love-top-1000/000142-3dl3RH-GRIS_Pause_Menu/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_keyboard_pause_menu_restricted
-draft_source: curation/generated/shaders/3dl3RH-GRIS_Pause_Menu.md
 ```
 
 ## 视觉判断
@@ -48,17 +47,11 @@ Pass 结构如下：
 - 当前交互只影响一个状态量，不是完整菜单系统。
 - 本地预览如果不支持 keyboard texture，只能看到自动旋转的静态 UI。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 在前端预览能力中明确标注 keyboard 输入。
 - 录制左右键/上键的状态变化，补动态图。
 - 将 2D SDF UI primitives 抽成“程序化菜单图形”学习片段。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/3dl3RH-GRIS_Pause_Menu.md`
-- Local folder: `assets/love-top-1000/000142-3dl3RH-GRIS_Pause_Menu`
-- Thumbnail: `assets/love-top-1000/000142-3dl3RH-GRIS_Pause_Menu/thumbnail.jpg`
 
 ## 二次复查记录
 
@@ -67,6 +60,36 @@ Pass 结构如下：
 Image pass 则是一套纯 2D SDF 图形语法。点、圆、虚线圆、虚线线段、多重圆环这些 primitive 被组合成 GRIS 风格的暂停菜单，再用不同角速度的旋转制造星盘般的节奏。核心交互点的角度直接来自 Buffer A，所以视觉上的“菜单游标”与键盘状态有明确连接。
 
 它适合放在教学手册的“程序化界面与图形符号”小节中。读者可以从它学到三件事：第一，UI 图形也可以用距离场组合出来；第二，单像素反馈足够承载简单状态机；第三，平滑追随比直接跳变更接近真实菜单动效。它不是完整菜单框架，但作为 shader UI 原型非常清晰。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿。难度 3，定位：教程样本。
+
+学习说明：
+
+一个键盘驱动的极简暂停菜单。Buffer A 读取方向键并保存一个平滑状态值；Image pass 用纯 2D SDF 绘制同心圆、虚线圆、轨道点和旋转装饰，其中一个点由键盘状态控制。
+
+学习要点：
+- 复杂 UI 装饰可以完全用 SDF point/circle/ring/dotted primitives 构造。
+- 交互状态不需要整张 buffer，单个像素即可保存菜单游标。
+- iTimeDelta 平滑追随能让键盘输入更像 UI 动画，而不是硬跳。
+- keyboard texture 的 key code 读取适合做 Shadertoy 内小型交互。
+
+练习方向：
+- 第一阶段先实现单 texel 状态。用一个 feedback texel 保存当前值、目标值、输入时间和上一次按键状态，读取左右/上键更新目标；先把 texel 中的数值直接画在 debug 区域或转成条形图。
+- 第二阶段加入 `iTimeDelta` 平滑追随。让当前值缓动到目标值，再映射到圆环轨道游标角度；并排比较硬跳、线性插值、阻尼追随三种手感，理解 UI 动画为什么不能只靠瞬时输入。
+- 第三阶段搭 2D SDF UI primitive 库。分别实现 point、ring、dotted circle、dotted line、小圆点图标和扇区标记，每个 primitive 有独立开关；这一步把视觉风格拆成可学习的几何语言。
+- 第四阶段组合星盘式菜单。把环、虚线、轨道点、旋转装饰和游标按层合成，使用单 texel 状态控制其中一个点；记录每一层的遮挡、透明度和运动节奏。
+- 第五阶段处理交互降级。没有 keyboard texture 时加入自动演示模式，并在前端标清“演示模式”和“真实键盘交互”的差异；这样本地预览不会被误判成完整菜单系统失效。
+- 第六阶段测试状态容量边界。只增加 2-3 个状态量，例如选项 index、确认动画进度、返回动画进度，观察单 texel 方案什么时候还能保持清晰，什么时候应改成结构化 buffer。
+- 第七阶段写视觉来源与授权边界。把“feedback 状态保存”“SDF UI primitive”“圆环轨道菜单语言”和具体 GRIS 风格外观分开学习，重写时保留技术结构而不是复制原构图。
+- 最后把它归入 shader app/game UI 案例：它不是通用菜单框架，却很好地说明 buffer 可以保存交互状态，Image pass 可以完全用 2D SDF 绘制精致 UI。
+
+- 增加单 texel 状态 inspector。显示 Buffer A 的 current value、target/input value、上一帧反馈、clamp 范围和 `iTimeDelta` 平滑追随曲线，说明 UI 状态并不存放在 JS 侧。
+- 做 keyboard event 面板。显示 LEFT/RIGHT/UP 当前 key texel、按下/释放状态、目标值增减、重置动作和本地无 keyboard texture 时的自动演示模式。
+- 建 2D SDF primitive 图层。点、圆、虚线圆、虚线段、多重圆环、轨道点、十字线和旋转装饰逐层开关，展示极简菜单图形如何由基础距离函数合成。
+- 做交互游标映射。把状态值、角度 `value*pi*.5`、轨道位置、缓动延迟和最终菜单光点并排显示，比较硬跳、线性插值和阻尼追随的手感差异。
+- 前端展示建议：提供 state-texel inspector、keyboard-event monitor、SDF-primitive layer stack、cursor-angle mapping view、demo-mode fallback、CC BY-NC-SA/GRIS reference badge 和“程序化菜单图形非通用菜单框架”提示。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000117-ldl3zr-M_bius_balls
 thumbnail: assets/love-top-1000/000117-ldl3zr-M_bius_balls/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_moebius_sdf_ibl_reflection_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -146,6 +145,41 @@ sum += (len - f(v + n * len).x) * att;
 ### 学习建议
 
 先单独返回 `dualmoebius(q)` 观察半扭转，再加入 `spheres(q)` 和中心球。材质部分建议先关闭反射 bounce，只看 cubemap diffuse，再逐步加 Fresnel 和 AO，理解真实感来自哪些层。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期。难度 3，定位：核心样本。
+
+学习说明：
+
+一个结合 Möbius 带造型、环形球重复和 IBL 材质的 raymarch shader。几何上，它用极坐标截面半扭转构造 Möbius 带，用角度重复生成 12 个小球，再和中心球做距离场并集；材质上，它用 cubemap 模糊采样做环境光，用纹理调制颜色和粗糙度，用 Fresnel 和最多 3 次反射增强真实感，最后用距离场 AO 压出接触关系。
+
+在学习地图里，它是从“会写 SDF primitive”走向“能做完整程序雕塑”的案例。它展示了坐标变换、domain repetition、集合运算、IBL、Fresnel、反射和 AO 如何结合。
+
+学习要点：
+- `moebius()` 的关键是把点转到“半径-高度”截面后旋转 `a*0.5`，绕环一圈截面只转半圈，从而形成 Möbius 扭转。
+- `rp(p,n)` 用极角折叠绕 y 轴重复，`spheres(q)` 只定义一个球就得到一圈 12 个小球。
+- `f(p)` 把中心球、环形重复小球和 `dualmoebius` 合并，是“拓扑主形体 + 装饰重复 + 中心体块”的完整程序雕塑。
+- `getcolor` 结合 cubemap 背景、模糊环境采样、纹理调色、Fresnel 和最多 3 次反射，让数学 SDF 变成可信材质物体。
+- 距离场 AO 沿法线采样周围几何，负责压暗小球、带和中心球的接触区域，是复杂雕塑层次的重要来源。
+
+练习方向：
+- 先只返回 `dualmoebius(q)`，把截面旋转系数设为 `0`、`a`、`a*0.5` 三档，并用固定纯色和法线视图对比普通环带、全扭转带与 Möbius 半扭转带的拓扑差别。
+- 单独显示 `spheres(q)`，给 `rp(p,n)` 的角度 cell id 上色，分别测试 6、12、24 份绕轴重复，观察重复数如何影响小球间距、遮挡密度和 raymarch 命中稳定性。
+- 给中心球、小球环和 Möbius 带做独立开关，同时输出 `vec3(d, u, v)` 中的距离与坐标调试色，确认“主拓扑形体 + 装饰重复 + 中心体块”的组合关系没有被材质掩盖。
+- 把材质拆成纯法线、cubemap diffuse、模糊环境反射、Fresnel、多次反射 bounce、距离场 AO 六层，每加一层截图记录它对金属/玻璃可信度和 GPU 成本的贡献。
+- 替换 cubemap 与 roughness/纹理资源，再做一个程序渐变环境作为 fallback，对比外部资源质量、模糊半径和色调如何改变 IBL 观感。
+- 迁移练习时只复用 Möbius 坐标构造与角度重复算法，材质部分重新绑定项目自己的环境贴图、反射次数和授权来源，避免把外部资源依赖误当成几何公式的一部分。
+- 增加拓扑误差测试。把半扭转截面的宽度调大、半径调小或重复球半径调大，观察 Möbius 带自交、球环穿插和 AO 过暗的情况，帮助区分数学构造成立与视觉雕塑成立。
+- 做展示镜头表。正面、侧面、俯视和贴近小球四个视角分别检查拓扑、重复装饰和材质反射是否可读；完整程序雕塑不能只依赖默认相机的一张好看截图。
+
+## 学习拆解与前端展示补充
+
+- 增加 Möbius-construction panel。展示环形截面坐标、角度 `a`、截面旋转 `0/a*0.5/a`、带宽/厚度和半扭转前后形体。
+- 做 repetition-and-composition view。单独显示中心球、12 重角度重复小球、`dualmoebius`、smin 合并和接触 AO 区域。
+- 建 IBL-material split。分层输出 cubemap background、texture color、roughness texture、manual blurred cubemap、Fresnel、3 次反射 bounce 和 distance-field AO。
+- 做 topology-error stress test。扫描截面宽度、主半径、小球半径、重复数，标注自交、穿插、AO 过暗和默认镜头掩盖的问题。
+- 前端展示建议：提供 geometry-only tabs、cross-section twist slider、repetition cell overlay、IBL/reflection toggles、resource dependency badges 和“拓扑 SDF + IBL 程序雕塑非单公式 Möbius demo”提示。
 
 ## 质量审计记录
 

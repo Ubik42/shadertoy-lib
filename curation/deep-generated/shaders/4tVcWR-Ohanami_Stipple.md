@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000126-4tVcWR-Ohanami_Stipple
 thumbnail: assets/love-top-1000/000126-4tVcWR-Ohanami_Stipple/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_stippled_ohanami_tree_buffer_paint_deep
-draft_source: curation/generated/shaders/4tVcWR-Ohanami_Stipple.md
 ```
 
 ## 视觉判断
@@ -96,6 +95,39 @@ Ohanami Stipple 是一个“程序樱花树 + 点描绘画后处理”的多 pas
 Buffer A 的树不是骨骼模型，而是分支局部空间的折叠/缩放。`f(p)` 用全局 `col/col2/col3` 记录花、树干、地面等区域，命中后根据这些标志赋粉色、棕色、草绿色，再加方向光和 shadow loop。底图语义越稳定，后面的点描越容易保持对象可读。
 
 Image pass 的点描是多尺度采样：两层网格、邻近 cell、多次随机圆心，从 `samp(o)` 读取源图颜色，按亮度、半径和随机笔触条纹混合。最后用邻域亮度差压暗边缘，得到铅笔轮廓。教学时可以让学习者先看 Buffer A 原图，再看点描结果，理解风格化后处理需要一个清楚的源图，而不是全屏随机效果。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染。辅助关联：地形、山谷、沙漠与自然场景、Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积。难度 3，定位：核心样本。
+
+学习说明：
+
+Ohanami Stipple 是一个“程序樱花树 + 点描绘画后处理”的多 pass shader。Buffer A 用 SDF/raymarch 生成树、地面和基础光照；Image pass 读取这张底图，再用随机圆点、亮度驱动半透明混合、边缘暗化和纸面噪声把它重绘成樱花点描画。它的独特亮点是把 3D 场景生成和 2D 绘画风格化分成两层处理。
+
+学习要点：
+- 风格化 shader 可以先在 Buffer A 渲染干净语义图，再在 Image pass 做绘画重采样，结构比把绘画噪声揉进主渲染更清晰。
+- Buffer A 用折叠/缩放生成树枝层级，并用材质标志区分樱花、树干和地面，底图语义稳定后点描才会可读。
+- 点描圆点从源图采样颜色和亮度，而不是全屏随机撒；这样圆点天然跟随对象明暗。
+- 多尺度 stipple 能同时表达大花团、小颗粒和纸面纹理，比单一半径更接近绘画。
+- 邻域亮度差乘暗是低成本手绘轮廓，适合把点描结果重新收束成可读物体。
+
+练习方向：
+- 先做一个简化 Buffer A：树干、花团、地面和背景用不同材质色输出，暂时不加点描，确认场景语义在原图里已经成立；如果底图里对象分区不清楚，后面的点描只会把问题放大。
+- 逐步补树枝折叠、花簇体块和基础光照，让 Buffer A 既有对象分区也有明暗层次；建议单独输出材质 id、漫反射明度和阴影，明确点描阶段只负责重绘风格，不负责拯救构图。
+- 在 Image pass 中先按随机网格撒一层大圆点，从 Buffer A 采样颜色和亮度控制半径、透明度和笔触方向；观察大点如何承担主色块，尤其是樱花团、树干和地面的边界是否仍然可读。
+- 再叠一层小圆点、纸面噪声和轻微笔触条纹，比较单尺度点描、多尺度点描和纸面扰动对自然度的影响；多尺度的目标是同时保留大色块和颗粒质感，而不是简单增加噪声。
+- 用邻域亮度差做边缘暗化，并把它单独输出成轮廓层；这类低成本手绘轮廓能把被点描打散的对象重新收束，尤其适合树干和花团交界。
+- 做三联对照：Buffer A 原图、点描中间层、最终带边缘和纸面噪声的图；每次调整点密度或颜色时都对照三联图，防止风格化破坏场景语义。
+- 扩展时尝试替换底图题材：同样的 Image pass 接山、建筑或人物底图，观察点描规则是否仍可用。这样能验证你学到的是“buffer driven stipple painting”，不是只会复刻樱花树画面。
+- 最后把它总结为两层管线：Buffer A 负责 3D/程序场景的干净语义图，Image pass 负责绘画重采样、点描、纸面和轮廓。这个分层是它区别于普通点描滤镜的核心。
+
+## 学习拆解与前端展示补充
+
+- 增加 buffer-to-paint pipeline viewer。并排显示 Buffer A 原始语义图、材质 ID、基础光照、Image pass 大圆点、小圆点、边缘暗化和最终纸面噪声。
+- 做 folded-tree-SDF inspector。展示树干/枝条折叠坐标、缩放递归、花簇球体、地面起伏、`col/col2/col3` 区域标志和 soft shadow。
+- 建 stipple sampling debugger。显示两层随机网格、邻近 cell、多次圆心采样、从 `samp(o)` 读取的源图颜色、亮度控制半径和随机笔触条纹。
+- 做 source-dependency comparison。把清晰底图、低对比底图、无边缘暗化、单尺度点描、多尺度点描五种状态并排，说明绘画风格化依赖底图语义。
+- 前端展示建议：提供 Buffer A/final split、material-id layer、stipple dot-grid overlay、dot-size/density controls、edge-darkening toggle、paper-noise toggle、source-buffer comparison 和“程序场景重采样点描非普通照片滤镜”提示。
 
 ## 质量审计记录
 

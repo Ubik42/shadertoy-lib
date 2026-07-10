@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000115-Mly3WV-Oldschool_Tube
 thumbnail: assets/love-top-1000/000115-Mly3WV-Oldschool_Tube/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_cylindrical_voronoi_tunnel_bump_deep
-draft_source: curation/generated/shaders/Mly3WV-Oldschool_Tube.md
 ```
 
 ## 视觉判断
@@ -97,6 +96,37 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 最值得教学的是圆柱 UV：`atan(p.y,p.x)` 给周向坐标，`p.z` 给前进方向。只要这组坐标稳定，Voronoi、noise、条纹、发光窗都可以贴到隧道墙上。复杂感主要来自表面函数和 bump，而不是空间中真的有凸起几何。
 
 `doBumpMap` 里的 edge 计算也很有价值。它比较 bump 函数中心与邻域采样，得到材质内部变化强的位置，再用它压暗边缘，形成漫画式凹槽。这个技巧可以和 NPR 轮廓、后处理边缘区分开：这里的边线来自“程序材质高度场的局部二阶变化”，不是物体外轮廓。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期。难度 3，定位：核心样本。
+
+学习说明：
+
+Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱求交得到隧道表面，再把 Voronoi 图案映射到圆柱 UV 上，通过函数式 bump mapping 生成凸起、凹槽和边缘，最后叠加近相机光照、假反射和内部发光。它的重点不是 SDF 几何，而是“一个简单解析表面 + 丰富程序材质”如何撑起完整隧道飞行。
+
+学习要点：
+- 旧派 tunnel 首先是解析圆柱表面：射线与固定半径圆柱层直接求交，不必对整个隧道做 SDF raymarch。
+- 圆柱 UV 由 `atan(p.y,p.x)` 和 `p.z` 组成，稳定的参数化坐标是墙面图案、bump 和前进动画的基础。
+- Voronoi 第一/第二近邻差可分出 cell 内块面、webbing 缝隙、裂纹和发光窗。
+- `doBumpMap` 不只扰动法线，还通过 bump 中心/邻域差异得到内部 edge 线，边缘来自材质高度场而不是物体轮廓。
+- 墙面凸起主要是 bump/normal 假象，几何本体仍是圆柱；复杂感集中在程序材质和布光。
+
+练习方向：
+- 第一阶段完全不用 raymarch，解析求射线与固定半径圆柱层的交点。输出命中距离、圆柱表面位置和法线，确认相机前进时表面连续且不会穿帮。这个步骤要建立一个观念：旧派 tunnel 很多时候先是参数化表面，不是三维 SDF 场景。
+- 第二阶段把命中点转成圆柱 UV：`atan(p.y,p.x)` 作为周向坐标，`p.z` 作为前进方向。加入随时间变化的 z 偏移，观察纹理如何产生向前飞行的 tunnel 运动感；再调整周向缩放和 z 向重复，控制隧道纹理的拉伸。
+- 第三阶段在圆柱 UV 上生成 Voronoi 图案。分别显示第一近邻、第二近邻、二者差值、cell id、webbing 缝隙、裂纹和发光窗，理解复杂墙面不是靠真实几何凸出，而是靠参数化表面上的程序材质函数。
+- 第四阶段练习 bump 与内部 edge。对 bump 函数做邻域差分，得到法线扰动；再比较中心值与邻域采样，提取材质内部变化强的位置作为 edge 线。把这个 edge 与后处理描边和物体轮廓线区分开：它来自材质高度场的局部变化。
+- 第五阶段分层开关完整画面：圆柱基面、Voronoi 图案、bump 法线、edge 压暗、假反射、电光、近相机光照和色调映射。每层都截图比较，训练阅读“简单大几何 + 丰富表面函数”这一类 shader 的方式。
+- 最后做边界记录：几何本体始终是圆柱，蜂巢凸起、凹槽和发光窗主要是 normal、bump、颜色与边缘遮蔽的假象；不会出现真实分叉、洞口遮挡或可绕行结构。它适合作旧派 tunnel、圆柱 UV 和程序材质案例。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为解析圆柱隧道 + 程序材质案例。前端要突出它不是完整 SDF raymarch，隧道表面由圆柱解析求交得到。
+- 圆柱基础要显示：ray、命中距离、表面点、原始法线、`atan` 周向坐标、z 向坐标和前进动画。
+- Voronoi 材质要拆：F1/F2、差值、cell id、webbing、凸起窗格、发光 mask 和圆柱 UV 拉伸。
+- Bump/edge 要独立：bump 函数、差分法线、邻域 edge、edge 压暗和假反射/电光分层。
+- 前端展示建议：做成“Oldschool Tube 圆柱 UV 实验台”，包含解析求交、UV 网格、Voronoi bump、内部 edge、发光窗、近相机灯光和真实几何边界提示。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000122-mltyDX-2D_SDF_Quadtree_Prisms
 thumbnail: assets/love-top-1000/000122-mltyDX-2D_SDF_Quadtree_Prisms/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_quadtree_sdf
-draft_source: curation/generated/shaders/mltyDX-2D_SDF_Quadtree_Prisms.md
 ```
 
 ## 视觉判断
@@ -54,7 +53,7 @@ Pass 结构如下：
 - 几何由 shader 中的高度函数实时生成，没有持久化网格或编辑接口。
 - 全局状态较多，改 raymarch 或 shading 时要注意 `gSc/gP/gID/gCD/gBx` 的更新顺序。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 做一张图解释 `gCD` 如何阻止 raymarch 跨 cell 过冲。
 - 和 `Abandoned Construction` 建立“2D SDF 图案挤出”专题。
@@ -78,6 +77,39 @@ Pass 结构如下：
 
 建议先把 shading 全部换成 cell ID 彩色，确认细分结构；再显示 `gCD`，观察边界附近步长为何变小。练习时可以把 quadtree 层数减少到一级，比较闪烁、边缘线和棱柱密度如何变化。
 
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体。难度 4，定位：教程样本。
+
+学习说明：
+
+一个 quadtree 方格棱柱 raymarch shader。它把二维 SDF 方块按 quadtree 规则细分，再挤出为不同高度的 3D prism，并用 cell-boundary 距离限制步进，是学习“网格结构 + SDF raymarch + 准遍历”的高价值样本。
+
+学习要点：
+- 这篇是“有限 quadtree 细分嵌入 SDF raymarch”的准遍历案例，不是真正持久化 quadtree 数据结构。
+- `hm` 先给 cell 生成高度，`getGrid` 根据高度规则决定是否继续细分，`map` 再把 2D 方形 SDF 通过 `opExtrusion` 拉成 prism。
+- `gCD` 是教学核心：它记录到当前 cell 边界的距离，`rayMarch` 用 `min(d*.9, gCD)` 防止跨 cell 过冲和边界漏判。
+- `gSc/gP/gID/gBx` 等全局状态把 cell 尺寸、局部坐标、ID 和高度信息带到 shading，用于边缘线、顶/侧面材质和反射。
+- 它适合和 voxel DDA、普通 box field 对照：这里没有显式格子数据遍历，但步长受离散边界约束。
+
+练习方向：
+- 先把 shading 改成 cell ID 彩色图，确认 quadtree 细分区域和层级。不要一开始看反射和纹理，先验证每个 cell 的尺寸、id 和细分决策是否稳定。
+- 单独输出 `gCD` 灰度图，看 cell 边界附近为什么需要减小步长。`gCD` 是这篇的学习核心：它不是几何表面距离，而是离当前离散 cell 边界的安全距离。
+- 将 quadtree 层级限制为 0、1、2，对比 prism 密度、边缘闪烁和性能。层级越高结构越丰富，但全局状态、边界距离和 shading 语义也越容易混乱。
+- 把 `t += min(d*.9, gCD)` 改成普通 `t += d` 做对照，记录漏判和闪烁位置。这个对照能直观看出为什么在离散 cell 场景里只靠 SDF 距离不够。
+- 缓存命中时的 `gP/gID/gSc/gBx` 并画顶面/侧面边线，理解几何语义如何传到材质层。顶面、侧面、边缘线和反射都应该从命中 cell 的局部信息派生。
+- 做高度函数实验。固定 quadtree 细分，只改 `hm` 高度生成规则，观察 prism 从规则台阶、随机建筑块到地形柱状图的变化。高度决定题材语义，quadtree 只提供空间组织。
+- 加入材质前后对照。先只看白模 prism，再开启边线、顶面/侧面差异、反射和阴影，记录哪些层负责结构识别，哪些层只是美化。这个案例不要被反射材质抢走学习重点。
+- 最后把这个方法和真正 voxel DDA 做并排说明：本篇是程序函数里的有限 quadtree 准遍历，不是访问持久化体素/树结构。这样能避免把它误分类成普通 voxel engine。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为 quadtree SDF 准遍历案例。前端第一屏要标明它不是持久化 quadtree 数据结构，也不是纯 voxel DDA。
+- Cell 调试要完整：`hm` 高度、细分层级、cell id、cell 尺寸 `gSc`、局部坐标 `gP`、高度 `gBx` 和 cell boundary 距离 `gCD`。
+- 步进对照要突出 `gCD`：普通 `t+=d`、`t+=d*.9`、`t+=min(d*.9,gCD)` 三版的漏判、闪烁和步数。
+- Shading 要从白模开始：白模 prism、边线、顶/侧面材质、cubemap 反射、soft shadow、AO 逐层开关。
+- 前端展示建议：做成“2D SDF Quadtree Prisms 准遍历页”，包含 cell id 彩色图、`gCD` 热力图、层级开关、步进失败对照、命中全局状态表和 voxel DDA 对照。
+
 ## 质量审计记录
 
 - 分类确认：应放在几何/体素网格/结构化空间划分章节。它不是通用 quadtree 数据结构，而是把有限 quadtree 细分嵌进 SDF raymarch 的教学案例。
@@ -85,8 +117,3 @@ Pass 结构如下：
 - 学习价值：适合讲 SDF 与离散网格边界如何协作。读者能学到仅有距离值不够时，可以把边界/语义信息同步带入 marching 与 shading。
 - 对照关系：可与 voxel DDA、普通 box field、程序建筑挤出案例对照；本例代表“准遍历”而非真正体素遍历。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/mltyDX-2D_SDF_Quadtree_Prisms.md`
-- Local folder: `assets/love-top-1000/000122-mltyDX-2D_SDF_Quadtree_Prisms`
-- Thumbnail: `assets/love-top-1000/000122-mltyDX-2D_SDF_Quadtree_Prisms/thumbnail.jpg`

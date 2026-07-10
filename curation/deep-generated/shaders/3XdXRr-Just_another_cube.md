@@ -47,11 +47,41 @@ Just another cube 是“短代码 SDF 完整渲染”的好样本。它看起来
 
 命中后，代码用三轴中心差分求法线，反射向量若朝上就采样程序天空/亮斑，朝下则采样暗蓝 floor 衰减，再加 `pow(1.+O.y,5.)` 的 rim。源码是 CC0，适合作为可改写模板；但因为变量名和表达式都为 code golf 压缩，教学版最好先展开成可读函数。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中和 glow tracer、superquadric SDF、compact shader 三类交叉引用。
 - 可补“Lp norm 从球到盒”的形状示意。
 - 前端标签建议补 superquadric-cube、compact-raymarcher、distance-glow、cc0-template。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧。难度 2，定位：核心样本。
+
+学习说明：
+
+一个极简但完整的发光圆角立方体 raymarch shader。它用高阶幂距离场塑造近似立方体，用正弦细节和距离累积制造蓝色霓虹纹路，再配合法线、反射和 glow 得到暗场中的科幻几何体。
+
+学习要点：
+- Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。
+- Raymarch 过程中累积“接近表面的程度”，可便宜地生成体积 glow。
+- 中心差分法线足够支撑小型 SDF demo 的反射和高光。
+- 压缩 shader 也值得拆解，因为很多技巧被塞在短表达式里。
+
+练习方向：
+- 展开 `pow(dot(p*=p*p*p,p),.125)`，分别实现 L2 球、L4 圆角盒、L8 超椭球，观察形体从球到 cube 的变化。高阶 Lp norm 能在球和盒之间得到圆角立方体感，是本条最核心的形体技巧。
+- 给形体加入旋转矩阵和极小正弦表面扰动，比较完全光滑反射与带细节高光的区别。小扰动不会改变大形，但能让反射和高光更有科幻纹理。
+- 在距离函数里累积射线到发光壳层的最小接近度，比较直接 emissive 材质、表面 rim light 和近表面 glow tracer 的差异。近表面 glow 能让 ray 没有命中时也贡献光晕，是短代码霓虹 SDF 的常见技巧。
+- 命中后用中心差分法线、反射方向和 Fresnel/rim 做最小材质，确认短代码也能包含完整 raymarch shading 管线。即使代码很短，也有距离、march、法线、材质和后期光晕的完整结构。
+- 单独输出 `G` 或近表面累积量，观察它和命中距离的关系。这个变量不是普通材质颜色，而是在 raymarch 过程中记录射线路过形体附近的程度。
+- 做步数和阈值实验。把最大步数、命中 epsilon、glow 衰减和 tonemap 强度做成参数，记录短代码模板在质量和性能上的边界。发光立方体很适合做 raymarch 入门性能表。
+- 把 code-golf 版本改写成 `distanceShape`、`accumulateGlow`、`shadeHit` 三个函数，保留同等视觉但提高可读性。这个 CC0 条目适合改写成 compact raymarcher 教学模板。
+- 最后写清视觉边界：它是 superquadric SDF + 经验式距离 glow + 反射材质，不是实体 cube 建模、真实体积散射或复杂机械物体。教学重点是小而完整的 raymarch 管线。
+
+- 增加 Lp norm 形体面板。并排显示 L2 sphere、L4 rounded cube、L8 superquadric、原始 `pow(dot(p*=p*p*p,p),.125)` 和距离截面，解释圆角立方体来自高阶范数。
+- 做 compact raymarch 管线拆分。把原短码重命名为 distanceShape、accumulateGlow、shadeHit、tonemap 四段，并显示每段输入输出。
+- 建近表面 glow 调试。单独输出全局 `G`、每步接近度、未命中 ray 的 glow 贡献、表面 emissive 与经验式距离 glow 对照。
+- 做材质最小组合对照。分别显示法线、反射向量、程序天空/地面、Fresnel/rim、正弦细节、最终 sqrt/gamma，说明小主体如何被完整 shading 包装。
+- 前端展示建议：提供 Lp-norm shape explorer、code-golf expansion view、distance-glow accumulator、hit-shading layer toggles、step/epsilon performance table、CC0 badge 和“短代码完整 raymarch 模板”提示。
 
 ## 质量审计记录
 

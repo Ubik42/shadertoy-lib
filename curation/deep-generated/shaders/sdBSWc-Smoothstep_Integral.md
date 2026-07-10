@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000116-sdBSWc-Smoothstep_Integral
 thumbnail: assets/love-top-1000/000116-sdBSWc-Smoothstep_Integral/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_smoothstep_integral_motion_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -116,6 +115,39 @@ vec2 pl = vec2(sign(p.x)*sin(an), -cos(an));
 ### 学习建议
 
 练习时把蝴蝶替换成水平移动的点，分别画出位置和速度曲线，更容易看到错误写法的问题。随后可把 smoothstep 换成 quintic smootherstep，手推或数值积分它的 position 版本。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：读 ShaderToy 工程、拆函数与调试、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM。难度 3，定位：教程样本。
+
+学习说明：
+
+一个用蝴蝶振翅演示 smoothstep 积分的动画教学 shader。左侧把 `smoothstep` 直接乘以时间作为位置，右侧先把 smoothstep 视为速度曲线并积分成位置曲线。对比说明：想从静止平滑进入匀速运动，必须积分速度，而不是把 easing 函数直接套到位置上。
+
+在学习地图里，它是“shader 动画要分清位置、速度和加速度”的案例。蝴蝶只是载体，真正可复用的是 `position_good` 这种时间函数。
+
+学习要点：
+- 这篇的主体是动画数学，不是蝴蝶造型；先读 `position_bad` 和 `position_good`，再看绘制代码。
+- `position_bad = smoothstep(0,T,t)*t` 把速度门控误当成位置门控，会导致过渡距离和后续相位错误。
+- `position_good` 是对 smoothstep 速度曲线积分得到的位置曲线，过渡结束后继续匀速前进。
+- `t>=T` 分支里的 `-0.5*T` 是位移补偿，保证从加速段切到线性段时位置连续。
+- 左右两只蝴蝶共用同一绘制逻辑，只替换 position function，因此它是很清楚的错误/正确动画对照实验。
+
+练习方向：
+- 把蝴蝶替换成一个水平移动点，分别画出 `position_bad` 和 `position_good` 的位置曲线。先去掉造型干扰，只看时间函数本身：一个点的轨迹、曲线图和数值标注比完整蝴蝶更能说明问题。
+- 数值求导两条位置曲线，观察过渡结束时速度是否连续。`position_bad` 把 smoothstep 当成位置门控，过渡结束后会产生距离和相位问题；`position_good` 把 smoothstep 当速度曲线再积分，能从静止平滑进入匀速。
+- 手推 `smoothstep = 3f^2-2f^3` 的积分，并在 shader 中实现 position 版本，标出 `-0.5*T` 位移补偿。这个补偿保证加速段结束后切到线性匀速段时位置连续，不会突然跳变或落后半个过渡区。
+- 把 smoothstep 换成 smootherstep 或自定义 easing，重新做数值积分/解析积分。不同 easing 如果代表速度，就必须积分成位移；如果直接套到位置上，可能只适合有限段动画，不适合“启动后继续匀速”的运动。
+- 将这个 position 函数用于相机启动、UI 滑入、周期振翅三种动画，记录直接套 easing 的常见错误。相机启动最容易暴露速度不连续，UI 滑入容易暴露停靠位置错误，周期振翅容易暴露相位漂移。
+- 教学页先讲两个 position 函数，再展示蝴蝶图形；这条是动画数学教程，不是生物翅膀模拟。蝴蝶只是可视化载体，真正可复用的是“速度曲线积分为位置曲线”的方法。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是时间函数和动画数学教程样本，主题是速度曲线积分成位置曲线，不是蝴蝶造型。
+- 前端展示顺序：先显示点运动、位置曲线、速度曲线和 `position_bad/good` 公式，再显示左右蝴蝶振翅对照。
+- 关键交互：T、当前时间、smoothstep/smootherstep、自定义 easing、是否积分和是否加 offset 都应可调。
+- 教学对照：相机启动、UI 滑入、周期振翅三种 demo 能说明直接把 easing 套到位置上的不同错误。
+- 前端展示建议：做成“Smoothstep Integral 动画数学页”，用曲线图和运动点解释为什么启动到匀速必须积分速度。
 
 ## 质量审计记录
 

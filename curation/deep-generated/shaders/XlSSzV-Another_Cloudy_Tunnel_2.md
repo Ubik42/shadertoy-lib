@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000139-XlSSzV-Another_Cloudy_Tunnel_2
 thumbnail: assets/love-top-1000/000139-XlSSzV-Another_Cloudy_Tunnel_2/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_cloudy_tunnel_cc_by_nc_sa
-draft_source: curation/generated/shaders/XlSSzV-Another_Cloudy_Tunnel_2.md
 ```
 
 ## 视觉判断
@@ -49,7 +48,7 @@ Pass 结构如下：
 - 体积累积是经验写法，透明度和光照不遵循真实散射。
 - 源码为 CC BY-NC-SA 3.0，复用或改写时需要保留授权约束。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 与 volumetric cloud、tunnel 和 texture-noise 条目建立交叉引用。
 - 前端主题补充 `volume-like-march`, `noise-texture`, `mouse-precision`, `cc-by-nc-sa`。
@@ -63,11 +62,31 @@ Pass 结构如下：
 
 它适合和 `The Cave` 对照：`The Cave` 是几何边界 + triplanar 岩壁材质，这条是噪声密度 + 体积感累积。授权为 CC BY-NC-SA 3.0，复用要遵守限制。教学里要强调它不是物理散射，而是经验 density march，适合快速云洞、能量通道和雾化隧道。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/XlSSzV-Another_Cloudy_Tunnel_2.md`
-- Local folder: `assets/love-top-1000/000139-XlSSzV-Another_Cloudy_Tunnel_2`
-- Thumbnail: `assets/love-top-1000/000139-XlSSzV-Another_Cloudy_Tunnel_2/thumbnail.jpg`
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、SDF 基元、布尔组合与 Raymarching。难度 3，定位：核心样本。
+
+学习说明：
+
+一个基于噪声纹理的体积云隧道样本。它适合学习“沿路径飞行的 tunnel camera”和“无明确表面的密度累积”两类技巧，尤其适合作为云雾、洞穴和高速通道的参考。
+
+学习要点：
+- 2D 噪声纹理可以通过切片式采样模拟 3D noise，降低纯程序噪声成本。
+- 相机路径和场景路径使用同一组 sin/cos 函数，可保持飞行方向与隧道弯曲一致。
+- 云隧道不必求精确表面命中，可以用密度阈值在 march 中累积颜色。
+- 鼠标 y 轴绑定到 precision 参数，适合交互调试云层厚度和步进成本。
+
+练习方向：
+- 先实现 `pn()` / `fpn()`，用 2D 噪声纹理模拟 3D noise，并输出不同 z slice 的密度变化；确认纹理缺失时会直接影响云层细节。
+- 单独跑 `cosPath()`、`sinPath()` 和 `cam()`，确认相机飞行方向与弯曲云隧道中心一致；路径和相机不同步会让飞行感破裂。
+- 用 `getCylinder()` 和 `map()` 构造路径圆柱 + 噪声密度，调试硬管道边界如何被云雾化；先显示硬 cylinder，再叠云密度。
+- 在最多 200 步 march 中根据 `s < h` 累积颜色和透明度，用鼠标 y 改 `var` 观察 precision、成本、厚度和噪声颗粒变化。
+- 输出累计 alpha、步数和局部密度热力图，帮助区分“走到隧道深处”和“只是透明度不够”的问题。
+- 最后加入 fog、vignette、时间推进和蓝白调色，并与硬表面 cave/tunnel 案例对比“无明确表面”的视觉差异。
+- 做一个无鼠标 fallback 参数，方便前端截图时不依赖交互位置；同时标注鼠标 y 是精度/密度调试入口。
+- 保留 CC BY-NC-SA 和纹理依赖说明；本条是 density tunnel，不是严格体积散射或硬表面隧道。
+- 增加路径同步错误案例。让相机路径和 tunnel 中心路径故意错相位，观察眩晕、撞墙和空间漂移问题，说明云隧道的可信度来自相机和密度场共享路径。
+- 做云/洞穴对照版。保持同一条路径，一版用硬 SDF 岩洞命中，一版用密度阈值累积，比较表面法线、阴影、透明度和速度感，帮助学习者区分 cave 与 cloudy tunnel。
 
 ## 质量审计记录
 

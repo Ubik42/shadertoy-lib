@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000118-ttcyRS-oklab_-_optimized_color_mix
 thumbnail: assets/love-top-1000/000118-ttcyRS-oklab_-_optimized_color_mix/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_optimized_oklab_color_mix_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -109,6 +108,32 @@ col = pow(col, vec3(1.0/2.2));
 ### 学习建议
 
 学习时把 `kCols` 换成自己常用的品牌色或材质色，比较 RGB 与 OKLab 的中间色。迁移到前端或工具链时保留“线性化 -> 感知空间插值 -> 回到显示空间”的顺序，并补上 clamp/gamut mapping，避免超出可显示范围。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：坐标系统、时间驱动与调色。难度 1，定位：教程样本。
+
+学习说明：
+
+一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab 插值和普通 RGB 插值的中间色差异。
+
+在学习地图里，它是“颜色 mix 不是只有 RGB mix”的案例。它特别适合作为调色、渐变、palette blending、天空/火焰/能量色带的基础参考。
+
+学习要点：
+- 做颜色渐变时，先转线性空间，再做混色。
+- OKLab/感知空间插值能减少 RGB 插值常见的脏灰中间色。
+- 对线性插值来说，OKLab 中某些线性矩阵可省略，直接在 cube-rooted LMS 中插值。
+- 并排显示 OKLab 与 RGB，是调试 palette 的直观方法。
+
+练习方向：
+- 第一阶段做 RGB 与 OKLab 对照。先做 RGB 线性插值渐变，再做 OKLab/近似 OKLab 插值渐变，并排观察中间色发灰、偏脏、亮度不均和饱和度变化。
+- 第二阶段画清线性化流程。把 sRGB 近似转线性、RGB 到 LMS、cube root、插值、立方、回 RGB、回显示空间逐步输出，并标出 `pow(2.2)` 的近似性。
+- 第三阶段实现优化路径。写跳过线性 Lab 矩阵的 cube-rooted LMS 插值，并与完整 OKLab 路径比较误差，确认它只适用于线性插值场景。
+- 第四阶段测试色对与 gamut。准备红绿、蓝黄、紫橙、黑白、高饱和霓虹五组色对，检查 gamut 越界、clamp、亮度漂移、色相路径和显示端 clipping。
+- 第五阶段接入真实 shader 场景。把混色函数放进天空渐变、火焰 palette、UI 背景、能量光带和材质 tint，训练颜色空间工具如何服务具体设计，而不是只看测试条。
+- 第六阶段比较其他 palette 方法。和 cosine palette、HSV 插值、HSL 插值、线性 RGB 和手调渐变对照，记录各自适合的设计场景和常见失败模式。
+- 第七阶段做工程封装。整理一个 `mixOklabFast(a,b,t)` 和可选 gamut clamp 版本，写清输入输出应在线性空间还是显示空间，避免被误用于错误色彩空间。
+- 第八阶段写概念边界。它解决颜色插值，不解决曝光、显示映射、ACES/tone mapping、非线性 Lab 操作或最终调色风格；源码 MIT，可作为基础工具参考。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000135-7t3fzs-UI_Test_4
 thumbnail: assets/love-top-1000/000135-7t3fzs-UI_Test_4/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_sci_fi_ui_sound
-draft_source: curation/generated/shaders/7t3fzs-UI_Test_4.md
 ```
 
 ## 视觉判断
@@ -50,7 +49,7 @@ Pass 结构如下：
 - Sound pass 音量极低且不驱动画面，不能当作音乐可视化样本。
 - 代码行数大，组件没有模块文件拆分；学习时应按函数块拆开看。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 在前端详情页给该类 UI shader 增加源码函数快速跳转。
 - 对 sound pass 做一次听感抽检，确认本地 WebAudio 输出不是静音。
@@ -64,11 +63,37 @@ Pass 结构如下：
 
 Sound pass 很轻，只输出低音量正弦，功能上更像本地 sound 管线 smoke test。手册里应把它标成“带 sound pass 的 UI 样本”，但不要误导成音乐可视化。改写时可先抽 `drawFont()`、`circleUI()` 和 `slider()` 三个模块，做成可复用 HUD primitive。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/7t3fzs-UI_Test_4.md`
-- Local folder: `assets/love-top-1000/000135-7t3fzs-UI_Test_4`
-- Thumbnail: `assets/love-top-1000/000135-7t3fzs-UI_Test_4/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制。难度 4，定位：核心样本。
+
+学习说明：
+
+一个纯 GLSL 的科幻 HUD 组件库式 shader。它通过解析几何和 SDF 组合出多块 UI 面板，同时附带一个很轻的 sound pass 测试音频输出。
+
+学习要点：
+- 用 SDF 宏统一矩形、三角形、圆环和扇形，方便保持线宽一致。
+- 七段数码管可以拆成可复用字符函数，适合 HUD、仪表盘和假数据界面。
+- UI 组件先各自返回距离，再在主函数中用 min() 合并，是维护大 HUD 的常见写法。
+- 独立 sound pass 可以作为本地 sound 支持的轻量 smoke 样本。
+
+练习方向：
+- 第一阶段抽底层 SDF primitive。把矩形、三角形、圆环、扇形、极坐标刻度和虚线函数拆出来，统一线宽、圆角、抗锯齿尺度、像素对齐和坐标单位；每个 primitive 单独预览。
+- 第二阶段做七段数字模块。用 `seg0..seg9/drawFont` 画仪表读数，接入时间/hash 生成假数据，并明确标注这是装饰数据，不是真实业务或传感器模型。
+- 第三阶段拆 HUD 组件。把 `circleUI`、`slider`、`graph`、`barCode`、`randomDotLine`、`mainWave` 分成独立函数，每个组件返回 distance、alpha、颜色和优先级；用同一预览网格测试尺寸和可读性。
+- 第四阶段建立布局和层级。主函数用 `min()`、alpha 覆盖、颜色优先级和局部坐标合成完整 HUD，检查组件遮挡、线宽一致性、文字可读性和小屏缩放。
+- 第五阶段加入状态/假数据控制。给仪表、图表、滑条和圆环分别接入时间曲线、hash 随机和手动参数，学习图形组件与数据源应解耦。
+- 第六阶段单独检查 Sound pass。听/看轻量正弦输出，把它标为 sound 支持 smoke test，而不是音乐可视化或画面驱动音频；前端应显示独立 sound pass。
+- 第七阶段做工程化迁移练习。把 SDF primitive、数据源、布局系统和主题色拆开，保留函数跳转索引和组件命名；避免一个巨型 shader 函数难以维护。
+- 最后把它作为 procedural HUD component library：可复用的是 SDF UI 基元、七段数字、组件合成和数据解耦，不是具体科幻装饰数字。
+
+## 学习拆解与前端展示补充
+
+- 增加 HUD primitive atlas。单独预览矩形、三角形、圆环、扇形、极坐标刻度、虚线、像素对齐和抗锯齿宽度。
+- 做 seven-segment-font inspector。显示 `seg0..seg9`、`drawFont()`、数字组合、时间/hash 假数据和七段字在不同缩放下的可读性。
+- 建 component-return-distance panel。拆出 `barCode`、`circleUI`、`mainWave`、`graph`、`slider`、`randomDotLine` 的 distance、alpha、颜色和合成优先级。
+- 做 sound-smoke-test panel。显示 sound pass 低音量正弦波形、音量、是否播放、与画面无驱动关系，并标注它不是音乐可视化。
+- 前端展示建议：提供 function-jump index、HUD component toggles、distance/alpha debug tabs、fake-data source controls、layout overlap checker、sound pass monitor、license-unknown badge 和“程序 HUD 组件库非真实数据交互应用”提示。
 
 ## 质量审计记录
 

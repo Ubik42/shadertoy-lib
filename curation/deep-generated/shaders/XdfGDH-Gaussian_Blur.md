@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000141-XdfGDH-Gaussian_Blur
 thumbnail: assets/love-top-1000/000141-XdfGDH-Gaussian_Blur/thumbnail.png
 render_sample:
 deep_status: reviewed_visual_and_code_video_gaussian_blur
-draft_source: curation/generated/shaders/XdfGDH-Gaussian_Blur.md
 ```
 
 ## 视觉判断
@@ -52,7 +51,7 @@ Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构
 - 缩略图黑场来自视频帧和交互状态，不能代表算法本身坏掉。
 - Image pass 在 metadata 里没有显式 output id，但 Shadertoy 运行时仍是最终画面。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可作为模糊滤镜教学样本，不需要二次深读。
 - 如果后续开发 preview 滤镜对照功能，可用它验证 `video` 纹理采样和鼠标分屏。
@@ -66,11 +65,32 @@ Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构
 
 手册中应把它作为 Gaussian blur 的基础解释，再明确工程优化：实际实时版本通常拆成 horizontal pass 和 vertical pass，把 121 次采样降到 22 次左右；如果做 bloom，还需要亮度阈值和多级降采样。这个样本是普通模糊，不是景深、不保护边缘、不做 HDR。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/XdfGDH-Gaussian_Blur.md`
-- Local folder: `assets/love-top-1000/000141-XdfGDH-Gaussian_Blur`
-- Thumbnail: `assets/love-top-1000/000141-XdfGDH-Gaussian_Blur/thumbnail.png`
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：纹理、Cubemap、视频与外部媒体。难度 2，定位：教程样本。
+
+学习说明：
+
+Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构建 11 点一维高斯核，再用二维嵌套循环做 121 次采样，并用鼠标横坐标分屏对比原图和模糊结果。适合作为“视频纹理输入”“屏幕空间卷积”“可分离模糊优化”的入门样本。
+
+学习要点：
+- 用 normpdf() 生成对称 kernel，比手写权重更容易调 sigma。
+- 用 iMouse.x 做处理前后分屏，适合滤镜教学和调参。
+- 单 pass 二维卷积便于理解，但应在性能版本里拆成横向/纵向两 pass。
+- 对视频输入做滤镜时，先确认 sampler 的 vflip、wrap 和 frame timing。
+
+练习方向：
+- 第一阶段只显示原视频。确认 `iChannel0` 的 vflip、wrap、时间帧、采样坐标和鼠标分屏逻辑正常，排除黑场来自视频帧、鼠标位置或输入绑定，而不是 blur 算法本身。
+- 第二阶段用 `normpdf()` 生成 11 点一维高斯核。输出 kernel 权重条形图、sigma、归一化系数 `Z` 和对称性检查，理解高斯权重为什么中心大、两边小，以及 sigma 如何改变模糊半径。
+- 第三阶段实现 11x11 单 pass 二维卷积。逐步检查 `kernel[x]*kernel[y]` 权重、121 次采样位置和 `Z*Z` 归一化；用棋盘格、文字、视频帧三种输入测试边缘糊化和亮度是否保持。
+- 第四阶段把同一个核拆成横向/纵向 two-pass 版本。比较采样次数从 121 降到约 22 后的性能、视觉一致性、边缘处理、缓存友好性和 shader pass 复杂度，理解高斯核可分离性的工程价值。
+- 第五阶段扩展成 bloom。先做亮度阈值，只模糊高亮部分，再加入多级降采样/上采样，把它和普通全图 Gaussian blur 明确区分。记录 bloom 需要 HDR/阈值/合成，而不是简单模糊全画面。
+- 最后在前端滤镜教学中保留鼠标前后分屏，并标注边界：它没有边缘保护、深度保护、运动向量或亮度选择时只是普通图像模糊；不是 DOF、bilateral blur 或完整 bloom。
+- 增加 kernel 可视化面板。显示 sigma、11 点一维权重、二维外积权重热力图、归一化前后亮度，帮助读者把卷积核从代码变量变成图形。
+- 做采样 footprint overlay。在视频帧上标出当前像素的 11x11 采样位置和权重大小，说明模糊不是魔法，而是周围像素加权平均。
+- 建 single-pass/separable 对照。左侧 121 sample 单 pass，右侧 horizontal + vertical two pass，并列显示采样次数、视觉差异和性能预期。
+- 做视频输入诊断。显示当前视频时间、帧亮度、vflip/wrap 设置、鼠标分屏位置和黑场判断，避免把暗帧误判成 shader 失败。
+- 前端展示建议：提供原/模糊 split、kernel plot、sampling footprint、separable compare、bloom extension note 和视频输入诊断。
 
 ## 质量审计记录
 

@@ -8,7 +8,6 @@ source_url: https://www.shadertoy.com/view/fljBWc
 local_folder: assets/love-top-1000/000449-fljBWc-Liquid_Toy
 thumbnail: assets/love-top-1000/000449-fljBWc-Liquid_Toy/thumbnail.jpg
 render_sample: artifacts/render-samples/fljBWc-Liquid_Toy.png
-draft_source: manual_code_visual_review
 deep_status: reviewed_visual_and_code_fake_liquid_heightmap_volume_noise
 ```
 
@@ -72,17 +71,57 @@ Buffer A 输出的只是灰度，如果直接显示会像一张黑白 mask。Ima
 
 - 它不是物理流体：没有质量守恒、速度场、压力求解，也不适合模拟真实水流。
 - 效果依赖历史帧，单帧截图和冷启动状态都不能代表最终观感。
-- 本地预览链路还需要修正 volume texture 与反馈初始化兼容问题，才能稳定复现交互预览。
+- 本地预览链路还需要修正 volume 纹理与反馈初始化兼容问题，才能稳定复现交互预览。
 - 如果衰减、梯度强度和噪声强度不平衡，画面容易变成糊掉的残影或过度破碎的脏纹理。
 
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：反馈流体、volume 噪声、交互注入和本地黑屏都使它成为“自动截图不可信但教学价值高”的样本。
+- 入库理由：反馈流体、volume 噪声、交互注入和本地黑屏都使它成为“自动截图不可信但教学价值高”的样本。
 - Pass / 状态结构：Common 提供宏；Buffer A 保存 fake fluid heightmap；Image 将 height 转 normal 并完成油膜材质。
 - 资源判断：没有模型资源；volume 噪声是程序流场输入，PNG 纹理主要用于 dither / 细节，不是主体资产。
-- 当前预览问题：黑屏来自本地 WebGL 兼容和反馈初始化问题；缩略图与源码足以确认其主要做法。
+- 预览边界：黑屏来自本地 WebGL 兼容和反馈初始化问题；缩略图与源码足以确认其主要做法。
 - 教学定位：放入“反馈系统 / 假流体高度场 / 交互颜料”章节，比放入严格 fluid simulation 更准确。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积。辅助关联：流体、粒子、反应扩散与元胞自动机、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：进阶样本。
+
+学习说明：
+
+这是一个“假流体高度场”范例。它没有解 Navier-Stokes，也没有速度场、压力投影或不可压约束，而是把单通道灰度当成液体厚度：每帧向高度图注入一个圆，用上一帧高度梯度推挤采样坐标，再叠加噪声流场和时间衰减。最后通过差分法线、高光、背光和薄膜彩边，把灰度反馈图伪装成一团油墨状液体。
+
+学习时可以把它看作三层：
+
+1. 状态层：Buffer A 保存会衰减的灰度高度。
+2. 运动层：高度梯度和 volume 噪声共同决定下一帧采样偏移。
+3. 材质层：Image pass 把高度差分成 normal，再做油膜式 shading。
+
+学习要点：
+- 用单通道反馈 buffer 表示液体厚度，可以快速做油墨、凝胶、火焰灰度场、湿痕扩散等效果。
+- 用上一帧高度差分当作 UV 偏移方向，是比简单 blur 更有“被推开”感觉的反馈方式。
+- volume 噪声适合给反馈系统提供连续流场，避免运动变成机械的径向扩散。
+- 材质阶段不要只按高度上色，应该把高度差分成 normal，再用高光、背光、边缘色共同塑形。
+
+练习方向：
+- 先用单通道 Buffer A 保存液体 heightmap，手动点击注入一个圆形高度脉冲，并显示冷启动、注入、衰减三个阶段。这个状态层只有灰度厚度，没有速度、压力或质量守恒；把它单独显示出来，可以避免把材质高光误认为真实流体动力学。
+- 用上一帧高度差分生成 UV 偏移方向，让新一帧采样沿梯度被推开，对比普通 blur 扩散和“被挤开”的反馈运动。普通 blur 只会让高度变软、变糊；梯度驱动的 advection 会让团块像被自身厚度推开，产生油墨或凝胶的黏滞错觉。
+- 接入 volume 噪声作为连续流场，调试噪声强度、衰减和梯度强度，避免残影糊成一片或破碎成脏纹理。volume 输入只是三维噪声源，不是体积液体；它给反馈场提供缓慢变化的方向扰动，让运动不那么机械。
+- 在 Image pass 中把 height 差分成 normal，再分别显示 height、normal、specular、rim/back light 和最终油膜材质。液体读感很大程度来自法线、高光、背光和彩边，而不是 height 值本身。逐层输出能说明“状态图”和“液体材质包装”是两套系统。
+- 明确记录它不是 Navier-Stokes 流体：没有速度场、压力投影和质量守恒，只是适合油墨、凝胶、湿痕、火焰灰度场的视觉反馈高度场。复用时应把它当作轻量互动材质/反馈场，而不是通用流体求解器。
+- 增加反馈状态仪表盘。显示上一帧 height、当前 paint 注入、梯度向量、噪声 offset、衰减项和最终写回值，帮助排查黑屏、残影过强或高度场全衰减的问题。
+- 做 advection 对照实验。比较无反馈、普通 blur、梯度反推 UV、噪声流场、梯度+噪声五版，记录哪一版产生油墨推挤感，哪一版只是模糊扩散。
+- 做材质阈值表。列出 height mask、normal z、specular 指数、rim/back light、rainbow tint 和 dither 的输入范围，说明油膜高光如何被灰度场包装出来。
+- 做交互注入扩展。把自动圆形注入、鼠标笔刷、粒子输入、音频脉冲和另一个 shader 的 mask 输入接到同一高度反馈层，观察状态系统的可复用性。
+- 前端学习页建议保留“本地预览受限”提示，同时提供缩略图、Buffer height、normal、final、feedback debug 五屏，避免用户把黑屏当作技术分类依据。
+
+## 学习拆解与前端展示补充
+
+- 增加 feedback-state dashboard。显示上一帧 height、paint 注入、梯度向量、噪声 offset、衰减项、max 合成和最终写回高度。
+- 做 advection-comparison lab。对比无反馈、普通 blur、梯度反推 UV、volume 噪声流场、梯度+噪声五版的扩散/推挤/卷动读感。
+- 建 materialization split。分别输出 height、normal、normal.z、specular、rim/back light、rainbow tint、dither 和最终黑色油膜材质。
+- 做 input-source switcher。比较自动圆周注入、鼠标笔刷、粒子 mask、音频脉冲和外部 shader mask 接入同一高度场后的表现。
+- 前端展示建议：提供 thumbnail fallback、BufferA height view、normal/final/debug five-panel layout、feedback parameter sliders、volume sampler status、preview-limited badge 和“假流体高度反馈油膜材质非 Navier-Stokes 流体模拟”提示。
 
 ## 质量审计记录
 
@@ -92,4 +131,4 @@ Buffer A 输出的只是灰度，如果直接显示会像一张黑白 mask。Ima
 
 技术分类保留“反馈 Buffer”“多 Pass 管线”“假流体高度场”“鼠标交互”“纹理采样”“Volume 资源”。这里的 volume 输入只作为三维噪声源参与 `fbm(vec3 p)`，不是体积云、体积雾、体积液体或密度场积分；不要归入 volumetric rendering / cloud rendering。它也不是 Navier-Stokes 流体求解，没有速度场、压力投影和不可压约束，学习重点是用单通道历史高度驱动 UV advection 的视觉近似。
 
-前端预览状态需要保留风险提示：当前本地 render sample 是黑屏，但缩略图、Buffer A 和 Image pass 已经能确认视觉与实现路径。用于教学时应展示缩略图和源码路径，并把离线采样图标记为“本地预览异常待排查”。
+前端预览状态需要保留风险提示：当前本地样张是黑屏，但缩略图、Buffer A 和 Image pass 已经能确认视觉与实现路径。用于教学时应展示缩略图和源码路径，并把离线采样图标记为“本地预览受限”。

@@ -45,11 +45,40 @@ Buffer A 把 3D 噪声的一个切片写进 RGBA：`r` 是 Perlin-Worley，`g/b/
 
 教学上要强调 `col.r` 的生成方式：先把 Perlin fBm 变成 billowy noise，再用低频 Worley 作为重映射下界，得到内部有泡状空洞的主体云形。最后一列的 cloud mask 又用 Worley FBM 做 erosion，并用 `.85` coverage 阈值压出云团边界。它适合讲“云不是直接渲出来的，而是先设计密度场资产，再由体积 marcher 消费”。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：体积云资产、tileable 3D noise、Perlin-Worley、Worley erosion、RGBA 打包、切片诊断。
 - 手册中应画出 `3D noise slice -> RGBA shape texture -> 预览列 -> 云体 raymarch 输入` 的资产链路。
 - 应与完整云渲染区分：本条只负责密度纹理，不负责散射、阴影和高度天气模型。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体。难度 4，定位：参考样本。
+
+学习说明：
+
+一个用于体积云的 tileable 3D Perlin-Worley noise 生成器和诊断视图。它把多个三维噪声通道打包到 2D buffer 的 RGBA 中，通过鼠标切换切片，展示 Perlin-Worley 主体形状和高频 Worley 侵蚀纹理如何组合成云体密度。
+
+学习要点：
+- 3D 噪声要可平铺，哈希取样点必须按频率周期 mod。
+- 体积云 shape texture 可把低频 Perlin-Worley 和多频 Worley erosion 打包到 RGBA。
+- 诊断 shader 应直接并排展示中间通道，方便调参。
+- 鼠标切片浏览是检查 3D texture 连续性和 tile seam 的低成本方法。
+
+练习方向：
+- 先实现 tileable 3D gradient noise，专门把 hash 前的八个角点坐标按 `mod(..., freq)` 闭合；在 `z=0` 与 `z=freq` 附近做切片对比，确认边界不会跳变。
+- 再实现 tileable Worley noise，对邻居 cell id 同样做周期 `mod`；把最近距离、第二近距离和 cell id 伪彩色分别显示，帮助区分“蜂窝结构”和“随机点分布”。
+- 组合 Perlin fBm 与低频 Worley，做出 Perlin-Worley 主体云形；单独调 `remap` 的上下界，观察 Worley 如何把 billowy noise 挖出泡状空洞。
+- 把 Perlin-Worley 主形写入 `R`，三档 Worley erosion 写入 `G/B/A`，Image pass 横向展开四个通道和最终 coverage mask，形成可调参的诊断面板。
+- 做 tile seam 压力测试。分别检查 x/y/z 三个方向的首尾切片，以及 2x2x2 重复块中的连续性。3D 噪声可平铺必须三个轴都闭合，不能只看当前 z 切片。
+- 用鼠标切换 128 层 z slice，重点检查 tile seam、切片连续性和 coverage 阈值；最后再把这张 shape texture 接到一个极简体积 raymarch 中，确认它只是云密度资产，不是完整云光照方案。
+- 文档中记录生产化边界：Shadertoy 里用 2D buffer 模拟 3D texture，真实工程需要 3D texture、mip、weather map、高度剖面、散射和阴影。
+
+- 增加 tileable hash inspector。显示 gradient noise 八角点、Worley 邻居 cell、`mod(..., freq)` 前后坐标、周期边界和随机点闭合情况，直接验证三轴平铺性。
+- 做 3D slice browser。用鼠标/滑条切换 z slice，同时显示 x/y/z 首尾切片、2x2x2 重复块、seam 差值热力图和当前 layer index。
+- 建 RGBA shape texture 面板。分别展示 Perlin fBM、低频 Worley、Perlin-Worley `R`、三档 Worley erosion `G/B/A`、coverage remap 和最终云密度 mask。
+- 做云渲染边界对照。把本条生成的密度切片接到极简 raymarch 预览，同时标注缺少天气图、高度剖面、散射、阴影、mip 和真正 3D texture。
+- 前端展示建议：提供 tileable-hash debugger、3D-slice/seam browser、RGBA-channel packing viewer、coverage-remap controls、minimal-cloud-density preview 和“体积云密度资产非完整云 renderer”提示。
 
 ## 质量审计记录
 

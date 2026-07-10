@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000120-lstXRl-Ray_Marching_Experiment_43
 thumbnail: assets/love-top-1000/000120-lstXRl-Ray_Marching_Experiment_43/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_displaced_refractive_shell_raymarch_deep
-draft_source: curation/generated/shaders/lstXRl-Ray_Marching_Experiment_43.md
 ```
 
 ## 视觉判断
@@ -130,6 +129,37 @@ Ray Marching Experiment 43 是一个纹理位移的反射/折射球壳 raymarch 
 ### 学习建议
 
 建议先把 `cubeRefl` 和 `cubeRefr` 分开显示，再观察哪个项贡献边缘和内部颜色。下一步把 `disp2` 关掉，只保留紫色外壳，确认绿色裂片来自第二尺度距离比较。最后再研究 `dstepf`，把它当作实验性可视化项，而不是通用光照模型。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体。难度 2，定位：案例样本。
+
+学习说明：
+
+Ray Marching Experiment 43 是一个纹理位移的反射/折射球壳 raymarch 实验。它用 2D texture 在球面距离场上制造厚壳和绿色裂片，再用 cubemap 同时做反射与折射；命中后补 AO、软阴影、Fresnel、雾和材质色混合。它的独特之处是把常规 SDF 壳体、外部纹理位移和环境光学放在一起，形成类似腐蚀玻璃星球的材质观感。
+
+学习要点：
+- 空心球壳可以用 max(-inner, outer) 快速表达。
+- 同一张位移纹理用不同尺度采样，可得到外层大结构和内层小裂片。
+- 对半透明/玻璃感，cubemap 反射 + 折射是低成本近似。
+- vec4(distance, materialColor) 是 SDF 场景里很实用的返回格式。
+
+练习方向：
+- 第一阶段建立空心 shell。 从 `length(p)` 球体开始，分别画出 inner sphere、outer sphere 和 `max(-inner, outer)`，确认空心壳体的内外边界如何被距离场表达。
+- 第二阶段加入第一档位移。用 texture displacement 生成紫色外壳，只保留单一位移尺度时观察轮廓是否仍能稳定 raymarch，避免一开始混入两层扰动。
+- 第三阶段加入第二档裂片。叠加第二档 displacement，并用两层距离比较切出绿色裂片；单独开关 `disp1/disp2`，记录每一层负责大形、裂片还是表面破碎。
+- 第四阶段调试 map 返回值。把 `map()` 返回的距离和材质颜色拆开，先用纯色 material id 显示壳层、裂片和内部，再恢复 cubemap reflection/refraction。
+- 第五阶段拆环境光学。分别显示 Fresnel、cubemap reflection、cubemap refraction、AO 和 soft shadow，观察低成本玻璃感由哪些近似叠成。
+- 第六阶段检查实验副作用。单独显示 `dstepf` 增亮、增强 marching 和雾化，明确哪些是可迁移的玻璃材质近似，哪些只是这篇实验的视觉副作用。
+- 第七阶段写资源边界。外部纹理决定主体形态，cubemap 决定反射/折射观感；迁移时需要替换纹理并重新检查 shell 稳定性。
+
+## 学习拆解与前端展示补充
+
+- 这篇适合做“低成本透明材质球”的拆解卡，而不是单纯放进普通 raymarch 球体列表。它的主体由空心壳距离场、两层纹理位移、cubemap 反射/折射和 Fresnel 共同构成，任何一层缺失都会改变玻璃凝胶感。
+- 前端应提供几何层调试：基础 `length(p)` 球体、inner/outer shell、`max(-inner, outer)` 厚壳、`disp1` 外壳位移、`disp2` 绿色裂片。这样用户能看到绿色岛状结构不是贴上去的颜色，而是由第二尺度位移参与距离比较得到的材质区域。
+- 环境光学要单独拆开显示：reflection cubemap、refraction cubemap、Fresnel、AO、soft shadow、雾和最终材质色混合。这里的折射是采样环境贴图的近似，不是厚介质内部多次追踪，教学时要把“看起来像透明”和“物理路径正确”区分开。
+- `dstepf` 是非常适合前端标注的实验性项：它把 `map` 调用次数变成增亮/边缘强调，会干扰用户对光照项的判断。建议提供开关和热力图，显示采样次数如何影响最终画面。
+- 前端展示建议：做成“位移玻璃球材质实验台”，主视口旁放 shell/disp/material id/debug 光学分层；右侧提供位移尺度、折射强度、反射强度、Fresnel、`dstepf` 开关和鼠标相机控制。
 
 ## 质量审计记录
 

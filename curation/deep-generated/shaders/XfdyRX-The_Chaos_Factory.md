@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000125-XfdyRX-The_Chaos_Factory
 thumbnail: assets/love-top-1000/000125-XfdyRX-The_Chaos_Factory/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/XfdyRX-The_Chaos_Factory.md
 ```
 
 ## 视觉判断
@@ -56,21 +55,15 @@ The Chaos Factory 是一个 GPU 多 buffer 2D 刚体物理引擎案例。Common 
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用 RGBA texel 地址编码 `Body`、`Joint`、`Contact`，可以在 Shadertoy 中模拟结构化内存。
+- Buffer A 做初始化、交互和预计算，Buffer B/C/D 做多轮冲量迭代，适合受限 pass 数下的物理求解。
+- `preStepContact` / `applyContactImpulse` 和 joint impulse 分开，有助于理解 Box2D-lite 的求解顺序。
+- Image pass 只画最终盒体、关节和 UI，物理状态不应混进绘制逻辑。
+- 并行 buffer 迭代次数有限，堆叠稳定性要按演示目标调，不要期望 CPU 物理引擎精度。
 
 ## 局限
 
-- thumbnail: assets/love-top-1000/000125-XfdyRX-The_Chaos_Factory/thumbnail.jpg
-- large shader; manual follow-up recommended
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 源码体量较大，教学阅读应按场景层、状态层、材质层和后处理分段，不适合从 `mainImage` 线性阅读。
 
 ## 二次复查记录
 
@@ -95,11 +88,29 @@ The Chaos Factory 是一个 GPU 多 buffer 2D 刚体物理引擎案例。Common 
 - 物理效果有客观限制：每 pass 只能基于上一轮纹理状态做并行更新，堆叠稳定性和迭代收敛不如 CPU Box2D。
 - 适合标注为 rigid body、Box2D-lite、impulse solver、multi-pass simulation、interactive physics。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/XfdyRX-The_Chaos_Factory.md`
-- Local folder: `assets/love-top-1000/000125-XfdyRX-The_Chaos_Factory`
-- Thumbnail: `assets/love-top-1000/000125-XfdyRX-The_Chaos_Factory/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、2D 形状函数、mask 与抗锯齿。难度 5，定位：参考样本。
+
+学习说明：
+
+The Chaos Factory 是一个 GPU 多 buffer 2D 刚体物理引擎案例。Common 定义 `Globals/Body/Joint/Contact` 并把地址编码到 RGBA buffer；Buffer A 处理初始化、鼠标添加盒子、速度积分和 contact/joint 预计算；Buffer B/C/D 多轮调用 `physicsIteration` 做冲量迭代；Image pass 只负责读取最终状态并绘制盒体、关节、UI 和操作模式。
+
+学习要点：
+- RGBA texel 可以作为结构化内存地址，保存 `Globals/Body/Joint/Contact` 而不只是颜色。
+- Buffer A 负责初始化、交互、速度积分和 contact/joint 预计算，Buffer B/C/D 负责多轮冲量迭代。
+- `preStepContact/applyContactImpulse` 与 joint impulse 分开，有助于理解 Box2D-lite 的求解顺序。
+- Image pass 只读取最终状态绘制盒体、关节和 UI，物理状态更新不应混进绘制逻辑。
+
+练习方向：
+- 第一阶段先把 RGBA texture 当内存来用。做一个小型地址表，能读写 4-8 个 `Body` 的位置、角度、线速度、角速度、质量和惯量，并用 Image pass 画出对应盒体；确认颜色通道不是颜色，而是结构化状态。
+- 第二阶段扩展地址分区。加入 `Globals`、`Joint`、`Contact` 的存储区域，把纹理坐标到结构体索引的映射画成调试网格；这一步要让学习者看懂 shader 中的“内存布局”，否则后面的物理求解会像魔法。
+- 第三阶段只做积分和外力。Buffer A 读取上一帧 body 状态，处理重力、鼠标添加盒子、速度积分和位置预测；先不要碰撞，观察对象会如何自由落下和旋转。
+- 第四阶段实现单次 box contact。按 `collide -> preStepContact -> applyContactImpulse` 流程处理两个盒子的接触，先只看法线冲量，再加入切线摩擦；用 debug 箭头显示接触点、法线、冲量大小和角速度变化。
+- 第五阶段单独测试关节约束。加入 joint 预计算和 joint impulse，只连接两个盒子做连杆/铰链/弹簧效果，避免和普通碰撞堆叠混在一起；记录 joint impulse 如何修正相对速度和位置误差。
+- 第六阶段恢复多 pass 迭代。把 A 作为初始化与预计算，B/C/D 连续调用 `physicsIteration()`，比较 1 次、3 次、更多次迭代对堆叠稳定性、穿透修正、摩擦稳定和 pass 成本的影响。
+- 第七阶段整理交互与显示。Image pass 只读取最终状态绘制盒体、关节、UI 和操作模式，不负责改物理状态；把“状态更新”和“最终绘制”分开，是这篇最值得学的工程边界。
+- 最后写局限性笔记：Shadertoy 多 buffer 的并行纹理 pass 迭代次数有限，堆叠稳定性不等于 CPU Box2D；这篇的价值在 shader 数据结构、多 pass simulation 和冲量求解流程。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000150-lslXW8-2D_Vector_Graphics_Library
 thumbnail: assets/love-top-1000/000150-lslXW8-2D_Vector_Graphics_Library/thumbnail.jpg
 render_sample: artifacts/render-samples/lslXW8-2D_Vector_Graphics_Library.png
 deep_status: reviewed_visual_and_code_public_domain
-draft_source: curation/generated/shaders/lslXW8-2D_Vector_Graphics_Library.md
 ```
 
 ## 视觉判断
@@ -59,11 +58,38 @@ Cairo 风格 GLSL 2D 矢量绘图库。它在 fragment shader 中维护绘图上
 
 这篇也提醒我们，ShaderToy 知识库不能只按“像什么”分类。它看起来是一张 demo 面板，但本质是一个 2D 绘图库和 API 样例。前端索引最好能突出 Common tab 中的库函数，否则用户只看缩略图很难知道它能解决 UI/图表/路径绘制问题。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 在手册里新增“工具库型 shader 如何阅读”的说明：先看 Common API，再看 Image demo。
 - 把 Context、path distance、source、fill/stroke 的数据流画出来。
 - 标注公共领域声明和第三方 estimator 注释并存，复用时需逐段核对来源。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
+
+学习说明：
+
+Cairo 风格 GLSL 2D 矢量绘图库。它在 fragment shader 中维护绘图上下文、路径距离场、渐变/纹理 source、抗锯齿 stroke/fill、变换栈和查询接口，用一个 demo 展示图表、文字、圆角矩形、曲线和发光形状。
+
+学习要点：
+- 先按工具库读 Common API，而不是按 demo 画面读；核心是 Context、source、path、fill/stroke、transform 和 query。
+- `circle/ellipse/rounded_rectangle/line_to/curve_to` 等函数都把当前像素到形状的距离写进 Context，fill、stroke、blur 和 hover 查询共享这套距离表达。
+- `set_source_*` 把纯色、渐变、纹理填充纳入统一 source/blend 管线，字体纹理也能和矢量形状共用。
+- `save(ctx)/restore(ctx)` 让局部 translate/rotate/scale 不污染后续绘制，是 shader 里模拟 immediate drawing API 的关键。
+- 图表可以由函数值和数值梯度转成距离场后直接 stroke/fill，这让 shader UI 不只限于装饰形状。
+
+练习方向：
+- 先写一个最小 Context，只支持 `circle -> fill -> stroke`，确认距离、线宽和 AA 的关系。Context 中应保存当前像素到路径的距离、当前 source、stroke 宽度和抗锯齿范围；理解这个最小闭环后，再读完整库会容易很多。
+- 增加 `set_source_linear_gradient` 和 `set_source_texture`，让同一个圆分别使用纯色、渐变和纹理填充。source 系统的意义是把形状距离和填充来源分离：同一条路径可以用纯色、渐变、纹理或字体 atlas 填充，而 fill/stroke 逻辑保持一致。
+- 实现 `save/restore + translate/rotate/scale`，画一个局部旋转的五边形，确认后续图形不受影响。变换栈是 immediate-style 绘图 API 的关键，局部坐标变换必须可恢复，否则复杂 UI 或图表会因为状态泄漏而变形。
+- 用 `curve_to` 画一条 Bezier 盾牌轮廓，并分别输出 fill、stroke、stroke_isolines。曲线距离比圆和矩形更能检验 path 系统是否稳定；stroke isolines 还能帮助调试距离场是否连续、线宽是否一致。
+- 做一个 hover/query 实验：鼠标进入 fill 或 stroke 时改变 source 颜色。query 接口说明距离场不仅能绘制形状，也能回答“当前像素是否在形状内部/描边上”，这对 shader 内 UI、图表交互和命中测试很有价值。
+- 增加 Common API 索引页。按 state、source、shape/path、fill/stroke、transform、query、font/texture 分类列出函数，前端从库入口阅读，而不是只看 demo 截图。
+- 做 Context 状态检查器。显示当前 source、path distance、line width、blur、clip、transform、depth 和 premultiplied alpha，帮助理解 immediate drawing 状态机。
+- 建 path distance 可视化。圆、圆角矩形、线段、Bezier curve 分别输出 signed distance、coverage、stroke mask 和 fill mask，说明库如何用距离统一绘制。
+- 做 demo 到 API 映射。网格、图表、椭圆、发光五边形、圆角矩形、盾牌、字体每个示例对应调用的 API 列表，方便用户从效果反查实现能力。
+- 前端展示建议：提供 API browser、Context inspector、path distance visualizer、demo-to-callgraph panel、license/source note 和“工具库型 shader”标签。
 
 ## 质量审计记录
 

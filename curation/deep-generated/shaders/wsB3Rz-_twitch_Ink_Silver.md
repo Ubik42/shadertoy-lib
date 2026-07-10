@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000114-wsB3Rz-_twitch_Ink_Silver
 thumbnail: assets/love-top-1000/000114-wsB3Rz-_twitch_Ink_Silver/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_reflective_ink_silver_cage_deep
-draft_source: curation/generated/shaders/wsB3Rz-_twitch_Ink_Silver.md
 ```
 
 ## 视觉判断
@@ -110,11 +109,33 @@ miss 时返回 `accum*1.1`，所以可见亮度来自多次反射后的剩余能
 
 渲染没有 BRDF，只做反射衰减。命中 ink 时用 Fresnel 式 `pow(1 - dot(-dir,n), 5)` 控制能量，命中 cage 时乘灰色金属衰减，miss 时返回常量背景。最多 5 次反射后，黑墨和银线会互相映照。它的独特点是把“反射次数”当成主要构图工具，而不是只在一次命中上算 diffuse/specular。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中可作为 livecoding SDF 小品样本，放在严谨 path tracing 章节之外。
 - 可补“假流体距离场 vs 真流体模拟”的说明，避免分类误导。
 - 前端源码入口应跳到 `scene` 和 `trace`，这两个函数足以解释大部分效果。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染。辅助关联：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照。难度 2，定位：案例样本。
+
+学习说明：
+
+[twitch] Ink & Silver 是一个 livecoded 黑墨球体与银色 cage 的反射 raymarch。它用两个周期性 sphere field 平滑融合并裁进大球，生成黑色墨滴体；再用球壳与条纹约束生成银色笼架。渲染时通过材质 id 区分 ink 和 cage，最多追踪 5 次反射，用 Fresnel 式衰减和灰度金属衰减形成黑银对比。它的学习价值在于展示不依赖贴图和灯光，也能用多次反射组织出强烈材质风格。
+
+学习要点：
+- 直播/即兴 shader 可用全局 mat 简化材质选择，但文档中要说明副作用。
+- 周期性 sphere field 很适合墨滴、泡泡、珠粒堆积。
+- max(outershape, innerField) 是把内容裁进容器的常见写法。
+- 多次反射可以作为风格化材质主引擎，不必总是写完整 BRDF。
+
+练习方向：
+- 第一阶段实现两套周期性 sphere field。`field()` 负责细密珠粒，`field2()` 负责大泡状团块，用 `smin` 融合后再用 `outershape` 裁进大球；分别输出小场、大场、融合场和裁切结果，确认“墨滴体”其实是变形距离场，不是流体模拟。
+- 第二阶段单独实现 `cage()`。把球壳厚度、y 方向条纹、坐标折叠/排序、上下半球符号和 `tick` 时间旋转分开做调试开关，观察银色笼架如何由约束相交产生，而不是手工建模。
+- 第三阶段重构材质返回。把 `scene()` 的全局 `mat` 副作用写法改成教学用 `vec2(distance, materialId)` 或 hit record，对比 livecoding 简写与可维护写法在法线、阴影、多次调用时的差别。
+- 第四阶段在 `trace()` 中测试反射次数。分别运行 1、3、5 次 bounce，并让后续 bounce 降低 max steps，观察黑墨和银色笼架如何互相映照，理解多次反射在这个案例中就是主要构图工具。
+- 第五阶段调风格化材质。分别改变 Fresnel 衰减、银色灰度衰减、miss 常量背景、反射衰减和最大步数，记录黑银对比如何变化。这里不要用 PBR 标准评价，而要看反射循环是否支撑风格。
+- 最后写清定位：它是 livecoded SDF 材质组合与多 bounce 风格化反射，不是真实流体、严谨金属 BRDF 或路径追踪。可迁移的是 sphere field、球壳 cage、材质 ID 重构和反射循环设计。
 
 ## 质量审计记录
 

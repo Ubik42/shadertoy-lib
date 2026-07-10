@@ -45,11 +45,40 @@ deep_status: reviewed_visual_and_code_mit
 
 源码也给出了边界：`SHOW_NUMERICAL_NORMALS` 可以切换到数值法线，注释指出解析法线更快，但数值法线更容易做抗锯齿过滤。教学中应把它放在“当函数可导且频繁需要法线时很有价值”的位置，而不是把 analytic normal 说成总优解。MIT 许可使它适合作为可复现学习样例。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：analytic normals、noise derivatives、fbm derivative、raymarch optimization、spherical Fibonacci AO、MIT。
 - 手册中应对比一次解析导数与多次中心差分的 map 调用成本。
 - 可补充 min/max/box 裁切处法线不连续的问题，避免误解为全场景光滑。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching。难度 4，定位：教程样本。
+
+学习说明：
+
+一个 3D value noise 解析法线教学 shader。它在噪声函数中同时计算值和导数，把 fBm 的导数一路传到 raymarch 命中结果，从而避免每个像素再用多次 `map` 中心差分求法线。
+
+学习要点：
+- 噪声如果能返回导数，法线、bump、流向和梯度效果都能直接复用。
+- Raymarch 命中时把距离和法线一起返回，可减少后续重复 map 调用。
+- iBox 包围体相交能显著减少空射线 marching。
+- Spherical Fibonacci 方向适合做少量均匀 AO 采样。
+
+练习方向：
+- 第一阶段写可导 3D value noise。先实现普通 value noise，再把 8 个角值整理成多项式系数，返回 `vec4(value, derivative.xyz)` 并显示梯度方向。
+- 第二阶段传播 fBm 导数。在 `fbmd` 中同步累加每层噪声值和导数，注意导数乘当前频率；输出每层贡献、总梯度长度和导数过强区域。
+- 第三阶段让 `map` 返回距离与 gradient。raymarch 每一步保留 `distance + analytic gradient`，命中后直接使用返回法线，记录减少的 `map` 调用次数。
+- 第四阶段与中心差分对照。并排比较 analytic normal 与中心差分 `calcNormal` 的高光稳定性、边缘过滤、噪声颗粒和性能成本。
+- 第五阶段测试失败边界。专门检查 box 裁切、min/max 组合、不连续距离场和高频 fBm，记录解析法线何时不再比数值法线质量更好。
+- 第六阶段加入 `iBox` 包围体相交，比较无包围、包围后跳过空射线的步数和质量。解析法线常和求交优化一起出现。
+- 第七阶段做 spherical Fibonacci AO 小实验，使用少量均匀方向采样计算遮蔽，观察解析法线如何配合 AO 方向基准。
+- 第八阶段保留 MIT 来源和边界：解析法线只在函数可导且导数链路保持一致时划算，数值法线在过滤和不连续场景里仍可能更稳。
+- 增加 noise derivative inspector。显示 8 个角值、多项式系数、smoothstep 导数、value、gradient.xyz 和 gradient length，帮助读者从插值公式理解解析导数。
+- 做 fBM 导数传播表。每层 octave 输出频率、振幅、value 贡献、derivative 贡献和累计梯度，强调导数要乘当前频率。
+- 建 analytic/numerical normal 对照。高光图、法线差值图、性能 map 调用次数和 box 裁切边界突变并排展示，说明解析法线不是无条件更好。
+- 做不连续边界测试。min/max、box clip、高频 fBM、step mask 四类场景下比较解析梯度和中心差分，整理失败模式。
+- 前端展示建议：提供 derivative formula view、octave table、normal compare、map-call cost、AO direction preview 和 MIT 许可提示。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000138-ttlGR4-Flying_Centipede
 thumbnail: assets/love-top-1000/000138-ttlGR4-Flying_Centipede/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_texture_input
-draft_source: curation/generated/shaders/ttlGR4-Flying_Centipede.md
 ```
 
 ## 视觉判断
@@ -72,7 +71,7 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 - 生物形态高度依赖作者手调参数；直接换形态时需要重调节段尺寸、腿部相位和材质常量。
 - 纹理输入会影响甲壳/表面细节，本地渲染要确认纹理采样路径可用。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 录制鼠标旋转视角下的身体路径和腿部相位，确认动态特征。
 - 画出 `path -> segment basis -> body/leg -> lighting` 的结构图，作为程序生物建模参考。
@@ -86,11 +85,29 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 
 材质层也不是普通 lambert。源码包含 GGX 分布、几何项、Fresnel、shadow trace 和伪 SSS，`getLighting()` 把硬壳高光、半透明次表面感和局部 albedo alpha 混在一起，使昆虫身体既有湿润外壳又有肉感。教学时可以把它与简单 SDF 玩具区分开：这里已经是“骨架动画 + 局部部件建模 + PBR-like/SSS 风格着色”的组合案例。前端可把它归为高复杂度 creature shader，而不是普通 tunnel 或 fractal。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/ttlGR4-Flying_Centipede.md`
-- Local folder: `assets/love-top-1000/000138-ttlGR4-Flying_Centipede`
-- Thumbnail: `assets/love-top-1000/000138-ttlGR4-Flying_Centipede/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：大型场景组织、材质 ID、模块化与镜头、PBR、BRDF、粗糙度与金属度、半透明、次表面散射与有机材质、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
+
+学习说明：
+
+Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 21 个身体节段，再用 SDF/capped cylinder 组合出腿、触须、甲壳和有机组织。视觉上是暗色飞行蜈蚣，技术上是“沿参数曲线复制局部生物零件”的案例。它适合作为程序怪物、分段身体动画、SDF 生物建模、PBR + fake SSS 着色的学习样本。
+
+学习要点：
+- 用一条 parametric path 描述整条脊柱，再在局部 Frenet-like 坐标系中生成每个节段，适合蛇、龙、虫类和触手。
+- 只评估离 ray 当前点最近的少数节段，可以显著降低多段生物 SDF 的求值成本。
+- 腿部动画可以用 segment index + 相位偏移驱动，不需要骨骼系统也能得到行走/摆动感。
+- 甲壳、肉质、触须等材质可共享同一距离场框架，通过 vec2 distance/material 或颜色 alpha 区分。
+
+练习方向：
+- 第一阶段只画动态脊柱。显示随时间摆动的 `path()`、`pathd` 切线、`paths` 尺度和局部方向帧，确认身体贴着空间曲线而不是直线复制。先把曲线骨架当作主数据结构理解。
+- 第二阶段放置简化节段。在曲线上重复 8 到 12 个 capsule/sphere 节段，用颜色标出 segment index、局部坐标、朝向、缩放和最近节段范围。这个阶段只做身体体量，不加腿和材质。
+- 第三阶段制作 body module。单独用 sphere、capsule、capped cylinder 组合躯干、甲壳、腿根、触须和附属物，再接回脊柱重复系统。每个部件输出材质 id 和距离，避免复杂生物变成不可调黑箱。
+- 第四阶段加入腿部动画。用 segment index、左右侧、时间相位偏移驱动 capped cylinder 腿，观察错相摆动如何形成爬行/飞行生物动势，避免整排腿同步。腿部动画是程序生物可信度的关键。
+- 第五阶段优化节段查询。只评估 ray 当前位置附近的少数 body 段，对比全量 21 段与最近段查询的 raymarch 成本、漏判和视觉收益。多节生物不能无脑全量求值。
+- 第六阶段加入材质层。补 texture 壳纹、GGX/Fresnel、阴影、fake SSS 和湿润高光，比较白模、基础材质、完整外壳三版。材质要服务甲壳、肉质、触须等部位区分。
+- 第七阶段测试相机与构图。加入 VR/鼠标相机、飞行路径和近景掠过镜头，检查分段身体在不同视角下是否穿帮。程序生物案例必须测试侧面、正面和近景。
+- 第八阶段写重写结构。把路径、节段、腿、材质、相机五个模块拆开记录；它是曲线骨架 + 重复局部部件的程序怪物建模参考，不是普通昆虫素材。
 
 ## 质量审计记录
 

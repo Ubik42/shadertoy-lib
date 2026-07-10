@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000123-wsGSRz-Flying_into_digital_tunnel
 thumbnail: assets/love-top-1000/000123-wsGSRz-Flying_into_digital_tunnel/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_digital_tunnel_cc_by_3
-draft_source: curation/generated/shaders/wsGSRz-Flying_into_digital_tunnel.md
 ```
 
 ## 视觉判断
@@ -52,7 +51,7 @@ Pass 结构如下：
 - 颜色和线段密度完全由 hash 控制，艺术可控性有限。
 - 授权为 CC BY 3.0，复用时需要署名。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 与其它 tunnel / warp speed 条目建立交叉引用。
 - 前端索引加入 `digital tunnel`, `repeated boxes`, `cylindrical clipping`, `cc-by-3`。
@@ -76,11 +75,32 @@ Pass 结构如下：
 
 读源码时先固定 `spaceBounding` 为零，理解直隧道里的重复 box；再恢复路径函数，观察相机如何沿弯曲中心飞行。扩展时优先暴露 `LINE_SPACE`、`LINE_WIDTH` 和颜色 hash 参数。授权为 CC BY 3.0，复用需要保留署名信息。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/wsGSRz-Flying_into_digital_tunnel.md`
-- Local folder: `assets/love-top-1000/000123-wsGSRz-Flying_into_digital_tunnel`
-- Thumbnail: `assets/love-top-1000/000123-wsGSRz-Flying_into_digital_tunnel/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching。难度 4，定位：核心样本。
+
+学习说明：
+
+一个清楚的程序化数字隧道。它用重复细 box 作为光线段，再通过圆柱边界裁剪成管道，最后在 raymarch 过程中累积颜色和雾，制造高速飞行的运动图形效果。
+
+学习要点：
+- 这篇是 repeated box digital tunnel：无限线段不是数组资源，而是由当前点附近 3x3x3 cell 的 hash 候选生成。
+- `repeatBoxSDF` 用 `LINE_SPACE/LINE_LENGTH/LINE_WIDTH` 定义细 box 光线段，hash 决定偏移、长度和颜色。
+- `objectSDF` 用外圆柱和内圆柱与线段场做相交裁剪，形成中间空、外圈有线段的可飞行管道。
+- `spaceBounding` 给通道中心线加弯曲；先关闭它能得到最小直隧道，再恢复路径弯曲。
+- `rayMarch` 在推进过程中持续累积近场 glow 和雾，而不是只等待最终表面命中。
+- 相机朝向来自当前路径点和未来路径点差分，保证镜头沿弯曲通道向前飞。
+- 它和屏幕空间 warp-speed 不同：这里存在真实 SDF 空间、圆柱边界和可调线段几何。
+
+练习方向：
+- 固定 `spaceBounding=0`，先做直圆柱隧道，单独显示外圆柱、内圆柱和两者相交后的中空管道 mask。这个练习用于确认通道形体本身成立，再添加线段。
+- 在直隧道中实现 `repeatBoxSDF`，只搜索当前点附近 3x3x3 cell，并输出最近线段距离、cell id 和 hash 颜色。先把线段宽度放大，验证局部重复逻辑，再缩回细线。
+- 加入 march 过程中的 glow 累积，对比“只在命中点上色”和“沿程按距离持续累积”的速度感。记录线段很细时，为什么后者更容易形成数字隧道的雾化光带。
+- 恢复弯曲路径，并用当前点/未来点差分构建相机朝向，检查镜头是否贴合通道中心。额外输出相机当前位置、未来中心和 look direction，避免镜头在弯道处穿出管道。
+- 暴露 `LINE_SPACE`、`LINE_WIDTH`、`LINE_LENGTH`、颜色 hash、雾强度和 glow 衰减参数，做三套数字隧道风格变体：稀疏数据线、密集光纤、强雾穿梭。
+- 做速度感对照。保持几何不变，只改变相机推进速度、fog 衰减、glow trail 和远处亮度，记录哪些参数真的增加飞行感。几何隧道不是靠屏幕拉伸，而是靠沿路径穿过重复小几何。
+- 做一个与屏幕空间 warp-speed 的对照：保留同样相机速度，一版使用真实 SDF 线段管道，一版只做屏幕放射线。总结几何隧道在遮挡、弯曲路径和空间感上的优势。
+- 文档中保留 CC BY 3.0 署名要求；分类应是 repeated box digital tunnel / march glow accumulation，不是普通屏幕空间速度线。
 
 ## 质量审计记录
 

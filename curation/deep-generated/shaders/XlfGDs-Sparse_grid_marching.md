@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000117-XlfGDs-Sparse_grid_marching
 thumbnail: assets/love-top-1000/000117-XlfGDs-Sparse_grid_marching/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_sparse_grid_cell_exit_marching_deep
-draft_source: curation/generated/shaders/XlfGDs-Sparse_grid_marching.md
 ```
 
 ## 视觉判断
@@ -114,6 +113,31 @@ Sparse grid marching 是一个稀疏重复网格 marching 技术示例。它把�
 ### 学习建议
 
 读这个案例时不要先纠结画面里的每个漂浮物是什么形状。更有效的顺序是先读 `dBox`，确认它为什么需要 `rd`；再读 `map` 里空 cell 和有物体 cell 的不同返回；最后再看 `march` 如何把这些返回值统一当作步长使用。理解这一点后，再回到球、四面体、柱体和背景 flare，画面组织就清楚很多。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、空间重复、镜像、折叠与分形距离估计。难度 3，定位：教程样本。
+
+学习说明：
+
+Sparse grid marching 是一个稀疏重复网格 marching 技术示例。它把空间划成 cell，绝大多数 cell 为空；空 cell 返回当前射线到 cell 边界的退出距离，少数 cell 才返回球、四面体或盒形物体的 SDF。它的核心学习价值是：在程序 SDF 场景中，空间划分和空区域跳跃往往比单个距离函数更重要。
+
+学习要点：
+- 它的 `map` 依赖全局射线方向 `rd`，因此不是纯位置 SDF；空 cell 返回的是沿当前射线离开 cell 的距离。
+- `iq = floor(p/c)` 给出 cell id，`q = fract(p/c)*c-c/2` 给出局部坐标，`hash13(iq)` 决定这个 cell 是否存在球、四面体或八面体小物体。
+- 有物体的 cell 继续使用局部 SDF，空 cell 使用 ray-box exit，这让 SDF march 和网格遍历在同一个步长接口里协作。
+- 大柱体是全局重复层，不属于稀疏小物体 grid；分层组织能让画面同时有远景结构和局部漂浮物。
+- 这篇适合和 DDA、Quadtree Prisms、普通 repeated SDF 对照，理解“跳过空空间”在不同表示里的实现方式。
+
+练习方向：
+- 第一阶段只做坐标网格。输出 `iq=floor(p/c)`、`q=fract(p/c)*c-c/2`、cell hash、局部坐标轴和 cell 边界线，确认世界坐标到局部 cell 坐标的转换在相机移动时不会跳变。这个调试图是后续所有稀疏 marching 的基础。
+- 第二阶段实现空 cell 的 ray-box exit。给定当前 ray direction，计算射线离开当前 cell 的距离，并把跨越边界的位置、退出距离、跨越轴和下一格 id 画成颜色。这里要明确 `map` 已经依赖 `rd`，它不是传统只依赖位置的纯 SDF。
+- 第三阶段做最小稀疏场景。只在少量 hash 选中的 cell 里放球体，空 cell 返回 exit distance；对比关闭和开启 cell exit 时的步数热力图、空空间耗时、命中误差和最大步数。目标是用数据证明稀疏网格加速的价值。
+- 第四阶段测试安全性。让球体贴近 cell 边界、跨越局部中心和快速旋转，检查返回 `min(objectDistance, cellExit)` 是否会跳过小物体。把失败像素高亮出来，说明这种技术把 SDF marching 和网格 traversal 混在一起后需要额外小心。
+- 第五阶段增加局部物体多样性。在 hash cell 中随机切换球、四面体、八面体、盒子和旋转动画，但保持每个 cell 的局部坐标和退出逻辑一致。学习者应看到结构复杂度来自 per-cell 内容，而加速逻辑仍然是统一的。
+- 第六阶段加入全局大结构。单独打开/关闭全局柱体层、稀疏小物体层和背景雾，观察大尺度重复结构与局部漂浮物如何分层组织。这个练习能解释为什么同一画面里可以同时有远景秩序和近景随机细节。
+- 第七阶段和 DDA 对照。实现一个简化体素 DDA 或参考 DDA 伪代码，对比它与本例“在 SDF 距离接口中返回 cell exit”的差异。DDA 是显式走格子，本例仍包在 sphere tracing 风格的步进循环里。
+- 第八阶段整理迁移原则。适合迁移到稀疏漂浮物、星云碎片、程序建筑窗格、粒子障碍场等场景；不适合需要严格最近距离、布尔组合很复杂或物体跨 cell 大量重叠的场景。
 
 ## 质量审计记录
 

@@ -45,11 +45,45 @@ deep_status: reviewed_visual_and_code
 
 材质结构很干净：`render0` 渲背景平面、盒形顶光和点光，`render1` 命中物体后用反射方向再次调用 `render0` 获取环境反射，再叠 Fresnel、两个彩色灯和纹理色带。Image pass 的 FXAA 用中心和四角 luma 估边缘方向，再沿边缘混合采样。它适合教“简单几何如何靠环境函数、反射和后处理变精致”。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：superquadric、SDF 单体、BACKSTEP、环境反射、ACES tone mapping、FXAA。
 - 手册中应把 `sphere4` 和普通 sphere/box SDF 放在同页对比。
 - 可作为后处理章节的 FXAA 示例，同时链接到材质章节的 Fresnel/反射案例。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：Bloom、景深、运动模糊、色调映射与风格化后期、反射、折射、Fresnel 与玻璃/水/晶体。难度 3，定位：案例样本。
+
+学习说明：
+
+一个极简的旋转 superquadric raymarch 练习。Buffer A 渲染一个圆角立方体及其反射光，Image pass 再套 FXAA，让几何很简单的场景看起来像发光玻璃块。
+
+学习要点：
+- pow(dot(p*p,p*p), 0.25) 是快速得到圆角方块感的超二次体写法。
+- raymarch 没命中时保留最小距离位置，可作为抽象物体的轮廓 fallback。
+- 把背景光场拆成 render0，物体反射直接复用背景函数，结构很干净。
+- 对高反差 SDF 边缘，单独 Image pass 做 FXAA 比在主体 pass 里堆采样更清楚。
+
+练习方向：
+- 第一阶段比较基础形体。把 sphere、rounded box 和 `sphere4` 超二次体放到同一屏三栏，在相同半径、相同镜头下比较轮廓、法线过渡和高光形状。
+- 第二阶段实现旋转超二次体。写 `sphere4 = pow(dot(p*p,p*p),0.25)-r`，再加入时间驱动旋转矩阵；用法线伪彩色检查旋转是否只影响物体局部空间。
+- 第三阶段测试距离连续性。调半径、旋转速度和步进阈值，观察超二次体在边缘处是否出现抖动、穿透或高光断裂。
+- 第四阶段实现 `BACKSTEP` fallback。每步记录最小距离位置，未命中时回退到该点作为轮廓 fallback；用开关对比严格未命中、fallback 轮廓和过度 fallback 的伪命中问题。
+- 第五阶段复用环境函数。把背景平面、盒形顶光和彩色点光封装进 `render0`，命中物体后用反射方向再次调用它，练习“环境函数同时服务背景和反射材质”的结构。
+- 第六阶段拆后处理。主体 pass 只输出未抗锯齿画面，Image pass 再实现 FXAA；对比无 AA、全屏超采样和 FXAA 三种方式在高反差 superquadric 边缘上的效果与成本。
+- 第七阶段写许可来源。保留 CC0 描述与内部第三方片段来源说明，避免把整体描述许可和 FXAA/ACES 等代码片段许可混为一谈。
+- 做 SDF 对照卡：sphere、box、rounded box、`sphere4` 四种形体分别显示距离场截面、法线伪彩和高光。superquadric 的价值要通过“介于球和方块之间”讲清楚。
+- 建立 BACKSTEP 失败表：真正命中、未命中但 fallback 成功、fallback 造成伪命中、最小距离点在背面四种情况截图。它是视觉修补技巧，不是严格求交。
+- 拆反射输入：直接背景、反射方向采样背景、Fresnel 权重、彩色灯和纹理色带分开显示。这个案例的玻璃感来自多层合成，而不是几何复杂度。
+- 输出 FXAA 调试图：luma 梯度、边缘方向、采样点和混合结果四张图。后处理教学不能只给“开/关”对比，要解释边缘如何被检测。
+- 前端学习页建议用“单体几何 -> 反射材质 -> FXAA”三段式展示，适合说明一个简单 SDF 如何通过渲染结构变成精致样张。
+
+- 增加 superquadric 对照卡。显示 sphere、box、rounded box、`sphere4` 的距离截面、法线伪彩、高光形状和旋转后轮廓。
+- 做 BACKSTEP 诊断面板。记录每步最小距离点、严格命中、未命中 fallback、伪命中和背面最小点四类情况，说明它是视觉轮廓修补。
+- 建环境反射拆层。分别显示 `render0` 背景、反射方向采样背景、Fresnel 权重、彩色灯、纹理色带和 `render1` 合成结果。
+- 做 FXAA 调试图。输出 luma 梯度、边缘方向、采样点、混合权重、无 AA/FXAA/超采样对照，把后处理与主体 pass 分清。
+- 前端展示建议：提供 sphere4 shape comparison、BACKSTEP fallback debugger、environment-reflection layer view、FXAA edge visualizer、license-fragment note 和“单体 SDF 经材质/后处理变精致”提示。
 
 ## 质量审计记录
 

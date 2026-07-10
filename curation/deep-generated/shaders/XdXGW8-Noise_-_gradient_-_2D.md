@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000149-XdXGW8-Noise_-_gradient_-_2D
 thumbnail: assets/love-top-1000/000149-XdXGW8-Noise_-_gradient_-_2D/thumbnail.jpg
 render_sample: artifacts/render-samples/XdXGW8-Noise_-_gradient_-_2D.png
 deep_status: reviewed_visual_and_code_mit
-draft_source: curation/generated/shaders/XdXGW8-Noise_-_gradient_-_2D.md
 ```
 
 ## 视觉判断
@@ -59,11 +58,35 @@ Noise - gradient - 2D 是一个 gradient noise 教学 shader。它用格点随�
 
 右侧 fBM 继续说明“基础噪声”和“可用自然纹理”之间还有 octave 组合这一步。它不是单独的完整材质，而是 noise family 的第二个基础砖块，适合后续连接地形、云、火、材质 bump 和 domain warp。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 在噪声章节做 value noise 与 gradient noise 的逐项对照表。
 - 补一张单 cell 四角 gradient 与位移点积的示意图。
 - 后续把 `XsX3zB 3d simplex noise` 接到同一学习链路里。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：读 ShaderToy 工程、拆函数与调试。难度 1，定位：教程样本。
+
+学习说明：
+
+Noise - gradient - 2D 是一个 gradient noise 教学 shader。它用格点随机梯度向量和局部位移点积生成连续噪声，并展示单层 noise 与 4 octave fBM 的差异。适合和 `lsf3WH` 的 value noise 成对学习，理解程序噪声质量与计算成本之间的权衡。
+
+学习要点：
+- Gradient noise 的核心不是随机值，而是格点随机方向与局部位移的 dot product。
+- Perlin-style 离散梯度方向可以避免昂贵三角函数。
+- 同一套分屏展示方式能快速比较 value noise、gradient noise 和 fBM。
+- octave 之间使用旋转缩放矩阵，能降低轴向重复和网格感。
+
+练习方向：
+- 第一阶段画单个 cell。显示四个角的随机梯度方向、采样点到角点的位移向量、局部坐标和 cell 边界；把方向 hash、位移向量和局部坐标分开显示。
+- 第二阶段实现点积贡献。计算 `dot(gradient, displacement)`，单独显示四个角贡献、正负分布和局部等值线，理解 gradient noise 与 value noise 随机标量插值的根本差别。
+- 第三阶段插值四角贡献。用 cubic、quintic smootherstep 和线性权重分别插值，对比导数连续性、块感、法线/bump 使用时的接缝问题；把插值曲线画在旁边。
+- 第四阶段做左右分屏。左半显示单 octave gradient noise，右半显示 4 octave fBM；每层用旋转缩放矩阵减少轴向重复。单独输出每个 octave 的贡献，避免 fBM 成为黑箱。
+- 第五阶段和 value noise 对照。使用同样频率、octave 和调色，比较成本、连续性、块状感、方向伪影，以及它们用于云、bump、domain warp、地形高度时的差异。
+- 第六阶段测试梯度方向集合。比较连续随机方向、离散 Perlin-style 梯度方向和劣质 hash 方向，观察各向同性、网格感和性能。梯度方向质量直接影响噪声质量。
+- 第七阶段做应用小练习。把 gradient noise 用作 bump height、domain warp 输入、云密度、火焰扰动和材质粗糙度，记录何时它比 value noise 更合适。
+- 第八阶段写基础定位。把它作为噪声学习链路基础节点，连接 3D simplex、curl noise、domain warp 和程序材质；本例是 MIT 最小教学实现，不是完整噪声库。
 
 ## 质量审计记录
 

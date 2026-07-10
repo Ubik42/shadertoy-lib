@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000137-mdB3Rh-Alien_Space_Jockey
 thumbnail: assets/love-top-1000/000137-mdB3Rh-Alien_Space_Jockey/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_sdf_alien_scene_restricted
-draft_source: curation/generated/shaders/mdB3Rh-Alien_Space_Jockey.md
 ```
 
 ## 视觉判断
@@ -52,7 +51,7 @@ Pass 结构如下：
 - 许可为 CC BY-NC-SA 3.0，不适合作为商业项目直接派生。
 - 所有几何都在单 pass 中实时计算，扩展更多物体会很快触碰性能上限。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 做一张部件拆解图：walls、dais、chair、scope、mounts。
 - 标注哪些函数是可复用 SDF primitive，哪些是场景特定造型。
@@ -76,11 +75,33 @@ Pass 结构如下：
 
 教学时先不要从 `map` 的最终结果读起，而是逐个屏蔽 `walls/dais/chair/scope/mounts`。练习可以先复刻墙体肋骨和管线，再加入座椅，最后才处理雾、颗粒和暗角。这样能把“造型结构”和“电影气氛”分开吸收。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/mdB3Rh-Alien_Space_Jockey.md`
-- Local folder: `assets/love-top-1000/000137-mdB3Rh-Alien_Space_Jockey`
-- Thumbnail: `assets/love-top-1000/000137-mdB3Rh-Alien_Space_Jockey/thumbnail.jpg`
+主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、半透明、次表面散射与有机材质。难度 5，定位：参考样本。
+
+学习说明：
+
+一个单 pass 高复杂度 SDF 电影场景。它用大量基础距离体组合出 Alien 风格驾驶舱、座椅和机械管线，通过 bounding early return 控制成本，再用雾、AO、shadow、SSS 近似、颗粒和相机动画塑造暗色科幻氛围。
+
+学习要点：
+- 这是电影级 SDF 生物机械场景，学习重点是语义部件组织和气氛塑造，而不是某个单独 primitive。
+- `walls/dais/chair/scope/mounts` 分别承担墙体、平台、座椅、瞄具和支架，`map` 只负责串联这些高层部件。
+- capsule、cylinder、torus、box、bend、polar repetition、smooth min 很适合构建肋骨、管线、圆环平台和生物机械曲面。
+- 每个复杂部件先做 coarse bounding distance / early return，可以减少远离时的细节计算。
+- 冷蓝雾、AO、shadow、SSS 近似、颗粒、暗角和相机动画把几何推成 Alien 风格电影镜头；题材和授权都需按 rights-sensitive 处理。
+
+练习方向：
+- 第一阶段逐个屏蔽/开启 `walls`、`dais`、`chair`、`scope`、`mounts`，导出部件拆解图。每张图记录部件职责、主要 primitive 和材质范围，先把复杂场景拆成语义模块。
+- 第二阶段复刻一个原创肋骨状圆筒墙体。使用 polar repetition、capsule/cylinder、bend 和 smooth min，确认生物机械感可以从重复管线、弯曲肋骨和圆环结构开始建立，而不是直接复刻原 IP 造型。
+- 第三阶段给座椅、瞄具和支架加入 bounding sphere/box early return。对比开启/关闭 coarse bounding 时的细节函数调用范围、raymarch 步数和远处性能，理解大型 SDF 场景为什么必须分层剔除。
+- 第四阶段拆电影气氛。输出 shadow、AO、SSS 近似、fog、颗粒、暗角和冷蓝调色调试层，区分“造型结构已经存在”和“电影氛围把结构推成恐怖科幻镜头”两件事。
+- 第五阶段把具体 Alien 造型抽象成“生物机械驾驶舱”模块图。保留墙体、平台、座椅、管线、瞄具、冷雾、暗角这些功能关系，但替换成原创形状语言，避免复用受限 IP 形象。
+- 最后保留 CC BY-NC-SA 和题材敏感说明。可迁移的是语义部件组织、coarse bounding、SDF 组合和气氛分层；不是具体 Space Jockey 场景、造型或压缩源码。
+- 增加部件开关矩阵。`walls/dais/chair/scope/mounts` 五个高层函数单独开关，输出距离、材质 id、bounding 区域和最终合成，让大型 SDF 场景按语义模块学习。
+- 做 coarse bounding 性能视图。显示每个部件粗包围距离、是否进入细节计算、细节 primitive 调用数量和 raymarch 步数，量化 early return 的价值。
+- 建 primitive 语法图谱。capsule、torus、cylinder、box、bend、polar repetition、smooth min 分别标注在墙体、座椅、瞄具、管线中的用途。
+- 做电影气氛分层截图。灰模、材质、AO/shadow、SSS、fog、grain/vignette、最终蓝调七层并排，说明成片感不是只靠建模。
+- 前端展示建议：提供 rights-sensitive banner、part toggles、bounding profiler、primitive atlas、atmosphere stack 和原创替代练习提示。
 
 ## 质量审计记录
 

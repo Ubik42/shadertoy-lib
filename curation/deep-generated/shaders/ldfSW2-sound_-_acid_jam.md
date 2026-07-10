@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000336-ldfSW2-sound_-_acid_jam
 thumbnail: assets/love-top-1000/000336-ldfSW2-sound_-_acid_jam/thumbnail.jpg
 render_sample: artifacts/render-samples/ldfSW2-sound_-_acid_jam.png
 deep_status: reviewed_visual_and_code_sound_pass_acid_synth_deep_quality
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -142,11 +141,41 @@ Image pass 的价值在“视觉同步但不采样声音”。`button()`、`knob
 
 手册中应把它作为音频章节的实操起点：读者可以先静音理解 `mainSound` 的声部结构，再逐个 solo bass/kick/hat/synth2，最后把 Image 的按钮节奏和 Sound 的门控对应起来。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 前端最好提供 Sound pass 播放/静音按钮，否则这篇的核心学习价值会缺一半。
 - 源码重点跳转 `mainSound()`、`synth()`、`kick()`、`synth1_echo()`、Image 的 `pixel()`。
 - 可加练习：降低 `NSPC`、单独输出每个声部、修改 `nse()` 音序范围。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制。辅助关联：Shader 内应用、小游戏、GUI 与文字系统、2D 形状函数、mask 与抗锯齿。难度 4，定位：核心样本。
+
+学习说明：
+
+一个完整的 Shadertoy Sound pass acid techno 小合成器。Sound 端用纯 GLSL 生成 303 风格低音线、909 倾向底鼓、开镲、噪声特效和带 echo 的高音线；Image 端用 SDF 按钮、旋钮、电路线和点阵示波器画出同步的硬件面板。它展示了 Shadertoy 里“声音就是 shader 输出”的另一条路线：不是采样外部音乐，而是在 `mainSound` 中直接写合成器、节拍器和混音。
+
+在学习地图里，它是音频章节的核心案例之一。读懂它以后，学习者会明白 GLSL 产声的几个基本部件：时间到节拍、音高到频率、谐波合成、包络、滤波、失真、鼓声瞬态、手工 echo 和视觉同步。
+
+学习要点：
+- 这条是纯 GLSL Sound pass 合成器案例，不是读取外部音乐再做可视化。
+- `mainSound(samp,time)` 是编曲和混音入口，时间被折成 16 步节拍网格来驱动 bass、kick、hat 和 synth2。
+- `ntof` 将 MIDI note 转频率，`nse(floor(tseq))` 生成随机音序，是程序化 acid bassline 的骨架。
+- 256 个谐波、共振滤波、包络和硬削波共同构造 303 风格粗糙低音。
+- 没有延迟缓冲时，echo 通过重复调用过去时间点的合成函数实现，符合 Sound pass 纯函数约束。
+
+练习方向：
+- 单独输出 `kick`、`hat`、`synth`、`synth2` 和 `expl`，每次只让一个声部进入 `mainSound`。同时在 Image pass 或外部录音里记录波形/响度，确认每个函数分别承担低频冲击、高频噪声、主 bassline、旋律线和噪声特效。
+- 将 `NSPC` 从 256 降到 32、64、128，再恢复到 256，对比音色、CPU/GPU 成本和失真后的粗糙程度。这个练习要帮助学习者理解谐波数量不是越大越好，而是音色密度和实时成本之间的取舍。
+- 先手写一条固定 16 步音序，再替换成 `nse(floor(tseq))` 的随机音序，最后用 `ntof` 调整根音和音域。目标是把“节拍网格 -> note id -> frequency -> synth”这条链路拆清楚。
+- 拆开 acid bass 的信号链：原始谐波叠加、共振滤波、包络、硬削波、左右声道相位差分别开关。每次只打开一层，听它如何从普通波形变成 303 风格粗糙低音。
+- 实现一个无缓冲 echo：多次调用 `time-delay` 的声音函数并逐级衰减，再给左右声道不同权重。练习时注意它是“重算过去时间点”的纯函数方案，不是有状态 delay buffer。
+- 在 Image pass 中用同一套 16 步节拍网格点亮按钮、旋转旋钮或画点阵示波器，并把每个 UI 反馈对应到实际声部门控。这样可以理解视觉同步不一定要采样音频输出，也可以直接共享编曲时间结构。
+- 增加 Sound stem mixer。bass、kick、hat、expl、synth2、echo wet/dry 分别 solo/mute，并显示每个声部的波形、包络和频谱缩略图。
+- 做 16-step sequencer 面板。当前 `tb`、步号、随机音高、门控、按钮亮度和 Image UI 状态同屏，连接声音结构和视觉面板。
+- 建谐波合成诊断。`NSPC`、奇偶谐波混合、`_filter` 响应、distortion 前后波形和左右相位差逐层显示，解释 acid bass 的形成。
+- 做纯函数 echo 图。延迟时间点、每次重算的声音、衰减系数、左右声道权重和最终叠加路径画成时间线。
+- 前端展示建议：提供 Sound pass 播放/静音、stem solo、sequencer grid、harmonic/filter inspector、echo timeline 和“纯 GLSL 合成器”标签。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000114-XtfyRS-_Sprite_Sheet_Text_Rendering
 thumbnail: assets/love-top-1000/000114-XtfyRS-_Sprite_Sheet_Text_Rendering/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_encoded_sprite_text_sdf_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -116,6 +115,37 @@ posInCell.x = (posInCell.x - .5) / glyphRatio + .5;
 ### 学习建议
 
 读它时先暂时忽略所有编码整数，只保留一行一组 `uint`，确认“cell -> char -> glyph atlas -> SDF mask”的链路。真正复用时应该保留离线编码器，不要手写这些数字表。移植到 WebGL、WGSL 或 HLSL 时，要重新验证整数位移和字节顺序。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿。难度 1，定位：教程样本。
+
+学习说明：
+
+一个面向大块文本的编码式 SDF 字体渲染 shader。它把段落文本离线编码成 `uint` 表，每个整数存 4 个 ASCII 字符；运行时根据当前片元所属字符 cell 取出字符编号，再从 16x16 SDF 字体图集中采样一次距离值，用 `smoothstep` 绘制平滑字形。
+
+在学习地图里，它是“shader 端长文本怎么存、怎么取、怎么画”的案例。它牺牲源码可读性，但比逐字符宏调用更适合大段固定文本。
+
+学习要点：
+- 固定大段文本适合离线编码，避免在 shader 里维护冗长字符宏。
+- 每个 uint 打包 4 个 ASCII 字符，是 shader 端文本存储的实用折中。
+- SDF 字体图集只需一次纹理采样，就能在不同缩放下保持较好边缘。
+- 用字符 cell 坐标组织排版，可以让长文本定位和换行更稳定。
+- 它适合大段固定文本，不适合频繁手写修改；真正复用时应保留离线编码器。
+- 字符 cell、字节解码和字体图集采样是三层独立逻辑，调试时应逐层验证。
+
+练习方向：
+- 先只保留一个 `uint`，手动打包 4 个 ASCII 字符，并把解出的字符编号以颜色或数字调试形式显示出来。重点验证 byte 位移、字节顺序和 `& 255u` 的结果，避免后面大段文本出错却无从定位。
+- 写一个独立的字符 cell 定位 demo：把屏幕坐标映射到行列号、cell 内 `0..1` 局部坐标和当前字符索引。把 cell 网格线画出来，确认缩放、平移和换行都稳定后再接字体采样。
+- 从 16x16 SDF 字体图集采样单个 glyph，分别调节 `smoothstep` 阈值宽度和中心偏移，观察字重、边缘抗锯齿和小字号可读性的变化。这个阶段不要接长文本，只训练“字符图集 -> SDF mask”的链路。
+- 扩展到多行 `uint` 文本表，并把离线编码前的原始字符串和 shader 内编码数字放在文档中对照。练习重点不是手写很多数字，而是理解固定大段文本为什么需要配套编码器维护。
+- 比较三种 shader 文字方案：源码可读的短文本宏、数字/调试专用字符函数、`uint` 编码长文本。分别记录编辑成本、运行成本、支持字符集、字体质量和适合的使用场景。
+- 替换字体图集或调整 `glyphScale/glyphRatio`，观察等宽排版、缩放比例和抗锯齿稳定性。移植到 WebGL、WGSL 或 HLSL 时，额外验证整型位移语义与纹理通道布局是否一致。
+- 增加字节解码检查器。鼠标指向某个字符 cell 时显示行列、uint 块索引、byte offset、解出的 ASCII、glyph atlas 坐标和空字符判断。
+- 做字体图集采样面板。显示 16x16 atlas、当前字符格、cell 内 UV、SDF alpha 值、阈值前距离和 smoothstep 后 mask，帮助调试字体绑定和通道布局。
+- 做离线编码器流程图。普通文本 -> 每 4 字符打包 -> uint 表 -> shader 行选择 -> byte 解码 -> glyph 采样，说明维护大段文本需要工具链而不是手写数字。
+- 做排版限制实验。测试等宽、比例字体假压缩、行间距、字距、长行裁切和不同 DPI，记录该方案适合固定段落而不适合复杂文本布局。
+- 前端学习页建议提供 “encoded data / cell grid / glyph atlas / SDF mask / rendered paragraph” 五层视图，并标注需要正确绑定字体纹理。
 
 ## 质量审计记录
 

@@ -47,11 +47,37 @@ Image pass 分为 `drawEffect` 和 `drawLogo`。`drawLogo` 用几行常数位图
 
 Sound pass 是完整电子音乐结构。`PATLEN` 由 `iSampleRate*SPEED` 定义，`drum_pat/snare_pat/bass_pat/lead_pat` 和对应 seq 函数负责 pattern，`note2Freq` 把音符编号转频率，`saw/square/noise` 提供波形，`Resonator` 是 AND intro 里常用的 IIR filter，`synthWave` 混合 lead、bass、hihat、snare、drum、crash。`DO_DELAY` 会用不同 mixer 权重再次调用 `synthWave(i-DELAY,m)` 做 echo/delay。源码 CC BY-NC-SA 3.0，且音画要一起索引。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中单列 demoscene intro 音画结构：视觉时间轴、logo、sequencer、合成器。
 - 可补 64 秒时间轴节点，解释为什么静帧不足以评价该 shader。
 - 前端标签建议补 demoscene-intro、procedural-soundtrack、bitmap-logo、timeline-visuals、cc-by-nc-sa。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例。辅助关联：音频、鼠标、键盘与交互控制、性能、压缩表达、Code Golf 与 Demoscene 技巧。难度 4，定位：综合案例。
+
+学习说明：
+
+一个 Shadertoy demoscene intro。它用时间驱动的平面相交和暗色几何通道生成视觉，用 bitmap 函数绘制 AND'14 标志，并在 sound pass 中实现鼓、贝斯、lead 和滤波压缩的完整电子音乐。
+
+学习要点：
+- intro 类 shader 应把视觉、logo 和声音一起分析，而不是只看静帧。
+- 位图 logo 可以用少量整数/bit 操作直接嵌入 shader。
+- 平面相交和时间相机足以做高速暗色通道，不一定要完整 SDF 场景。
+- 程序化音乐可按 pattern、waveform、filter、compress 分层整理。
+
+练习方向：
+- 先把 64 秒 intro 分成若干时间节点，分别截取暗色通道、logo 出现、音乐段落变化和收尾，避免只凭单张暗截图判断。intro 类 shader 是时间作品，默认帧可能只是一段很暗的过渡，必须按时间轴读。
+- 复现一个 8x8 或 16x16 的位图 logo 编码，用整数/bit 操作在 shader 中解码显示，理解无纹理文本/标志的做法。常量位图能在没有字体贴图的情况下显示 logo、图标或短文字，是 demoscene 里很典型的低资源技巧。
+- 只用平面相交、时间相机和雾化颜色做高速暗色通道，观察不依赖完整 SDF 场景也能形成空间运动感。平面、lane、闪烁和镜头 tilt/bend 已经足以做“穿过暗色几何通道”的感觉，不一定需要复杂模型。
+- 将 Sound pass 拆成 pattern、waveform、filter、compress 四层，记录每层在 tracker 风格音乐中的职责。pattern 决定节奏和音符，waveform 生成音色，filter 塑造酸性/电子质感，compress 控制响度和冲击。视觉时间节点要和这些音乐段落一起看。
+- 做一个原创 demoscene intro 小样：低资源视觉、位图 logo、程序音频和时间轴统一，而不是复用具体 logo 或音乐结构。这个练习的目标是学习 production 组织方法：音画共用时间轴、资源内嵌、短代码表达和完整片段结构。
+- 增加 64 秒时间轴 storyboard。按 0-8、8-16、16-32、32-48、48-64 秒截取关键帧，并标出 bass flash、snare horizon、mutes、final flash，让暗场过渡有上下文。
+- 做平面/lane 调试视图。显示两组平面法线、当前 layer index、量化 lane、随机闪烁值和雾化强度，解释高速通道不是星空粒子，而是平面段落组合。
+- 建 logo bit decoder。把 `AND'14` 常量位图按行列显示二进制格子，再显示最终像素化 logo，作为“无纹理文字/标志”小教程。
+- 做 Sound sequencer 面板。drum/snare/bass/lead 四条 pattern、当前 note、waveform、filter、compress gain 和 delay 状态同屏，帮助学习 Shadertoy 内完整音乐生产。
+- 前端展示建议：提供 intro scrubber、关键帧截图队列、logo decoder、sound stem mixer、license badge 和“单帧不足评价”提示。
 
 ## 质量审计记录
 

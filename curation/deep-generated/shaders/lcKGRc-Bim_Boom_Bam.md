@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000123-lcKGRc-Bim_Boom_Bam
 thumbnail: assets/love-top-1000/000123-lcKGRc-Bim_Boom_Bam/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_explosion_atlas_gyroid_sprite_deep
-draft_source: curation/generated/shaders/lcKGRc-Bim_Boom_Bam.md
 ```
 
 ## 视觉判断
@@ -127,6 +126,35 @@ Bim Boom Bam 是一个程序爆炸 atlas generator。它把屏幕分成多个 ce
 ### 学习建议
 
 读它时先把 cell 分格和 `timeline` 弄清楚，再读 gyroid fbm。要改成实际资产流程，下一步应补 alpha 输出、padding、安全裁边和导出脚本；shader 本身已经给出了阶段化爆炸形态的核心生成逻辑。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线。辅助关联：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体。难度 2，定位：案例样本。
+
+学习说明：
+
+Bim Boom Bam 是一个程序爆炸 atlas generator。它把屏幕分成多个 cell，每个 cell 用 hash 得到独立时间偏移和随机种子；格子内部把 2D 坐标嵌入 3D gyroid fbm，按生命周期控制生长、燃烧、烟化和消散，最后输出火焰/烟尘贴片。它的学习价值在于展示 shader 不只做实时画面，也能作为 VFX 资产生成器使用。
+
+学习要点：
+- 它是 VFX sprite atlas 生成器，不是实时 3D 爆炸；屏幕分格后每个 cell 生成一个不同阶段的爆炸 impostor。
+- `floor(uv)` 给 cell id，`fract(uv)-.5` 回到单格局部坐标，`timeline=iTime/3.+id` 让阶段错开。
+- 2D sprite 坐标嵌入 3D gyroid fBM 切片，借噪声卷曲结构模拟火焰/烟团体积感。
+- `growth/fade/burn/speed` 四条生命周期曲线分别控制膨胀、消散、燃烧转烟和噪声推进。
+- `radius=.3*noise*growth` 与 smoothstep 形成被噪声打碎的 alpha-like 边界；实际导出还需要 padding、alpha 和裁边。
+
+练习方向：
+- 第一阶段建立 atlas 坐标。用 `floor/fract` 做 4x4 atlas cell，并给每格显示不同 id 颜色、局部 UV 和安全边界，建立 sprite sheet 基础。
+- 第二阶段错开生命周期。让每个 cell 的 `timeline` 加入 hash 偏移，同时显示不同爆炸生命周期阶段，观察 per-cell id 如何比单一时间轴更适合预览 VFX 图集。
+- 第三阶段实现 gyroid fBM。把 gyroid 投射到 2D sprite 坐标里的伪 3D 噪声切片，比较普通 fBM 和 gyroid 在火焰/烟雾卷曲感上的差异。
+- 第四阶段绘制生命周期曲线。分别显示 growth、burn、fade、speed 四条曲线，并观察它们对半径、颜色、燃烧转烟、消散速度和噪声推进的影响。
+- 第五阶段拆颜色与 alpha。单独输出火焰色、烟尘色、alpha-like 边界和最终合成，确认贴片可用于后续合成而不是只适合黑底预览。
+- 第六阶段补导出规范。增加 alpha 输出、padding、安全裁边和背景清除检查，整理成可导出 sprite sheet 的资产流程。
+- 第七阶段写类型边界。它是 2D impostor atlas 生成器，不是真正 3D 爆炸体积；视角变化、热力流体和光照互动都需要额外方案。
+- 做循环一致性检查：同一个 cell 在生命周期起点和终点的半径、alpha、烟色和噪声切片是否能自然衔接。VFX 图集常需要循环或可控消散，不只需要单帧好看。
+- 增加预乘 alpha 和普通 alpha 两种输出测试，在黑底、灰底、亮底和游戏场景底色上合成，检查火焰边缘是否出现黑边或白边。资产生成器必须考虑引擎合成方式。
+- 建立 seed 管理表：cell id、噪声 z 偏移、阶段偏移、蓝噪声采样分别记录，保证导出后每格可复现。VFX atlas 需要可重现随机，而不是每次导出都变。
+- 与体积爆炸案例对照：本篇用于 billboard/sprite sheet，Anatomy/Volumetric explosion 用于体积 raymarch。一个服务资产生产，一个服务实时 3D 体积表现。
+- 前端展示建议增加 atlas 导出预览：显示格线、安全边界、透明背景、padding 和单帧放大检查。这样它才真正像 VFX 资产生成流程，而不只是 shader 画面。
 
 ## 质量审计记录
 

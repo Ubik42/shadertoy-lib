@@ -48,11 +48,37 @@ deep_status: reviewed_visual_and_code_cc0_neural_siren_sdf_bunny_quality
 
 手册中应把它和 `Menger Journey` 对照：Menger 是解析规则压缩复杂度，Neural Bunny 是用训练权重压缩具体形体。前者可参数化编辑整体结构，后者能逼近特定模型但可编辑性差。两者都不依赖传统 mesh，但适用场景完全不同。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可补“解析隐式 vs 神经隐式”的对照页。
 - 标注训练流程缺失，不能从 shader 本身学习如何拟合权重。
 - 前端源码重点跳转 `scene()`、单位球保护、`norm()`、march 循环。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：性能、压缩表达、Code Golf 与 Demoscene 技巧、法线、阴影、AO 与基础光照。难度 4，定位：进阶样本。
+
+学习说明：
+
+一个用隐式神经网络压缩的 Stanford Bunny。它把 bunny 的 SDF 权重直接写成 GLSL 中的 `mat4` 和 `sin` 层，用 sphere tracing 命中隐式表面，再通过差分法线、反射和程序高光渲染出 5KB 级别的兔子模型。
+
+学习要点：
+- 小型 SIREN 网络可以把复杂形体压成一段 shader 代码，不需要 mesh 顶点。
+- 对隐式 SDF 做 sphere tracing 与差分法线，渲染流程仍和普通 SDF 一致。
+- 单位球外保护距离很重要，否则神经 SDF 在训练域外会产生不可控形体。
+
+练习方向：
+- 第一阶段写 SIREN toy SDF。用一个很小的 `sin(mat*p+bias)` 网络输出标量距离，先拟合或手写一个简单形体，让它能被 sphere tracing 命中。目标是理解神经隐式只替换 `scene(p)`，相机、march、normal 仍是普通 SDF 管线。
+- 第二阶段做网络输出调试。显示 raw distance、step count、命中失败区域、法线稳定性和距离场切片，和解析球/盒 SDF 对照。重点观察神经 SDF 数值不一定严格满足距离场性质，sphere tracing 安全性更脆弱。
+- 第三阶段加入训练域保护。给神经 SDF 外层加单位球或包围盒保护距离，关闭/开启对照训练域外异常值如何造成飞点、错误命中和步进发散。这个保护是本例可稳定渲染 bunny 的关键。
+- 第四阶段对照三类隐式表示。在同一 viewer 中切换解析 SDF、分形 SDF、neural SDF：解析易编辑，分形靠规则生成复杂度，神经隐式压缩具体形体但局部可编辑性弱。把这三类的优缺点写成表。
+- 第五阶段补普通材质。对神经 SDF 命中点做差分法线、反射、高频条纹 specular、鼠标旋转和背景光。说明视觉流程并不神秘，特殊点只是 bunny 形体由硬编码网络权重表示。
+- 第六阶段写训练边界。文档中标明 shader 里只有推理权重，没有训练数据、损失函数和拟合流程；想改成别的模型需要重新训练/拟合，而不是调几个 SDF primitive 参数。
+- 增加 neural SDF inspector。显示网络 raw output、单位球保护距离、最终 `scene` 距离、step count、miss/hit 和训练域外异常区域。
+- 做 SIREN layer viewer。输入特征、每层 `mat4` 乘法、`sin` 激活、skip connection 和最终标量输出用小矩阵/条带展示，帮助阅读硬编码权重。
+- 建 sphere tracing 稳定性对照。解析球、无保护 neural bunny、有保护 neural bunny、降低步长 safety 四版比较漏穿和发散。
+- 做可编辑性边界卡。耳朵、姿态、比例、材质、训练数据五项分别说明哪些能在 shader 内调，哪些需要重新训练。
+- 前端展示建议：提供 neural-field slice viewer、SIREN layer browser、training-domain guard toggle、implicit-representation comparison、CC0 badge 和“推理权重非训练教程”提示。
 
 ## 质量审计记录
 

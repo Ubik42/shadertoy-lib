@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000141-XdjXWK-Repelling
 thumbnail: assets/love-top-1000/000141-XdjXWK-Repelling/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_repelling_spheres_iq_restricted
-draft_source: curation/generated/shaders/XdjXWK-Repelling.md
 ```
 
 ## 视觉判断
@@ -49,7 +48,7 @@ Pass 结构如下：
 - 这是视觉碰撞，不是物理模拟；没有速度、质量、稳定迭代或真实约束求解。
 - 源码声明为 iq 严格限制授权：只适合作为教育学习分析，不应复制到产品或训练管线。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 和 raymarched sphere cluster 条目对比：解析求交、SDF 求交、混合方案的差异。
 - 在知识索引里标注 analytic intersection、pairwise collision、triplanar texture。
@@ -63,11 +62,29 @@ Pass 结构如下：
 
 教学手册里可以把它与 raymarched sphere cluster 对照：当物体是球、平面、盒这类有 closed-form intersection 的 primitive 时，解析路线通常更稳定。局限是 O(n^2) 排斥扩展性差，授权限制严格，且碰撞只是视觉排布。它适合讲方法，不适合直接复用源码。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/XdjXWK-Repelling.md`
-- Local folder: `assets/love-top-1000/000141-XdjXWK-Repelling`
-- Thumbnail: `assets/love-top-1000/000141-XdjXWK-Repelling/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交。辅助关联：流体、粒子、反应扩散与元胞自动机、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照。难度 3，定位：核心样本。
+
+学习说明：
+
+一个解析球体渲染和简易碰撞排斥案例。它适合学习“已知 primitive 时不必 raymarch”的思路：球体可以直接求交、求法线、求阴影，再把简单的 pairwise separation 当作视觉上的碰撞响应。
+
+学习要点：
+- 球体、平面、盒子这类解析体可以优先用 closed-form intersection，性能和稳定性通常优于盲目 raymarch。
+- 两两排斥能快速做出“不会互相穿透”的视觉效果，适合小数量物体。
+- triplanar textureBox() 让没有 UV 的解析球体也能有表面纹理。
+- 单独写 sphere occlusion / soft shadow 函数，可以让解析 primitive 的光照更完整。
+
+练习方向：
+- 先写完整 sphere analytic 工具链：`sphIntersect()`、`sphNormal()`、`sphShadow()`、`sphSoftShadow()`、`sphOcclusion()`。已知几何是球时，解析求交和解析阴影通常比盲目 raymarch 更稳定，也更适合做工具函数库。
+- 在 `animate()` 中先用 hash/cos 生成 15 个球的位置和半径，再显示未排斥时的互穿状态。先看初始运动如何互相穿透，才能理解后续 pairwise separation 在视觉上的价值。
+- 加入多轮两两排斥：当球心距小于半径和时沿球心方向推开，并记录 O(n^2) 成本和迭代次数影响。这个排斥是视觉碰撞响应，不是物理积分；球数变多时，两两检查成本会迅速上升。
+- `trace()` 只遍历球数组选择最近命中，再用 `textureBox()` 做 triplanar 纹理投射，避免为解析球显式展开 UV。triplanar 适合没有 UV 的解析 primitive，能快速给球体表面增加纹理。
+- 最后保留 restricted 标记，练习时只复述机制和自写思路，不复制受限源码到可复用模板。它适合讲解析 primitive、简单视觉碰撞和 triplanar 贴图，不适合当作物理模拟或可复用源码。
+- 做解析 vs raymarch 对照：同一组球体分别用解析求交和 SDF sphere tracing 渲染，比较步数、精度、阴影、法线稳定性。已知 primitive 时选择解析路线是本例的核心判断。
+- 建立排斥迭代可视化：显示每轮重叠对数量、最大穿透深度和移动总量。这样能说明 pairwise separation 是逐步修正布局，不是瞬时物理碰撞。
+- 做扩展性边界：15、50、100 个球分别估算 O(n^2) 排斥和 O(n) trace 的成本，讨论何时需要空间哈希、BVH 或真实物理求解器。教学手册应明确这个方法的规模上限。
 
 ## 质量审计记录
 

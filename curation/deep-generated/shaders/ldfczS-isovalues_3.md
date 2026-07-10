@@ -46,6 +46,39 @@ Buffer A 先用 `noise3(vec3)` 得到伪 Perlin 噪声，输入是 `vec3(U*8./R.
 
 反馈部分很克制：输出在当前线条和上一帧之间 mix，上一帧采样坐标略微偏移 `(U+vec2(1,sin(t)))/R` 并乘指数衰减。这样纯函数等值线获得了流动残影，但主体仍然由当前 scalar field 决定。手册中可把它作为 contour 基础，再向地形高度线、流体压力线、SDF 截面线扩展。
 
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积。难度 3，定位：核心样本。
+
+学习说明：
+
+一个短小的噪声等值线反馈 shader。它在三维噪声场中取时间切片，用正弦周期把噪声值分成多层等值线，再用 `fwidth` 抗锯齿并混合历史帧，形成彩色发光 contour 的流动残影。
+
+学习要点：
+- 这篇讲的是“连续标量场如何变成可视化等值线”，噪声只是标量场来源，不是最终目的。
+- `sin(k * scalarField)` 的零交叉会在值域上重复出现，能把任意连续 field 切成多条 contour。
+- `fwidth(v)` 用屏幕导数估计当前像素覆盖的值域宽度，是防止等值线闪烁、断裂和 alias 的关键。
+- 颜色应尽量绑定原始标量值或层编号，而不是绑定屏幕坐标，这样色带才表达等值线层级。
+- 轻反馈只负责残影和流动感，主体仍由当前标量场决定；它和真正的状态模拟不同。
+
+练习方向：
+- 先用一个简单函数 `field = length(uv)` 生成同心圆等值线，确认 `sin(k*field)` 的零交叉含义；调大/调小 `k`，观察同一标量场如何被切成不同数量的 contour。
+- 把 field 换成 2D/3D 噪声切片，先固定时间看岛状等值线，再让时间进入第三维观察山脊、岛屿和流动形态；重点是噪声只是标量场来源，不是最终显示方法。
+- 分别用无抗锯齿、固定宽度 `smoothstep`、`fwidth` 三种方法画线，比较缩放、旋转和动画时的稳定性；`fwidth` 的作用是根据屏幕导数估计当前像素覆盖的值域宽度。
+- 把 `v = sin(k*field)`、`abs(v)`、`fwidth(v)`、最终线条 alpha 分别输出成调试图，帮助理解等值线是怎么从连续值域变成屏幕线条的。
+- 加入基于 field 或等值层编号的彩色 palette，让颜色表示层级，而不是只做随机彩虹；如果颜色绑定屏幕坐标，就失去了“等值层可视化”的教学意义。
+- 最后增加一帧轻微偏移/衰减反馈，记录残影如何增强动感但不改变 contour 生成逻辑；反馈层应该能关闭，关闭后当前帧的等值线仍然成立。
+- 扩展练习可以把 field 换成距离场、流体密度、音频谱或地形高度，但每次都要先显示原始 scalar field，再显示 contour，保持“标量场生成”和“等值线显示”分离。
+- 在笔记中写清本条没有对应地形几何，颜色也不代表真实高度分类；它是连续标量场的可视化技巧，不是地形渲染或 GIS 等值线系统。
+
+## 学习拆解与前端展示补充
+
+- 增加 scalar-field-to-contour pipeline。显示原始 noise field、`sin(k*field)`、zero-crossing、`abs(v)`、`fwidth(v)`、line alpha 和 final color。
+- 做 anti-aliasing comparison。对比无 AA、固定宽度 smoothstep、`fwidth` 三版在缩放/动画/高频区域的闪烁与断裂。
+- 建 feedback-residue panel。展示当前 contour、上一帧偏移采样、指数衰减、mix 结果、关闭反馈和长时间残影。
+- 做 field-source swap。把 field 换成 radial distance、SDF、流体密度、地形高度、音频谱四类，观察 contour 技法可迁移性。
+- 前端展示建议：提供 BufferA/Image pass split、scalar-field preview、formula channel toggles、fwidth AA demo、feedback trail slider、license-unknown badge 和“连续标量场等值线可视化非真实地形/GIS 系统”提示。
+
 ## 质量审计记录
 
 这篇应归到“噪声等值线 / fwidth 抗锯齿 / 轻反馈残影”。本地样张是高饱和彩色 contour 岛状图，黑色背景和发光色带强调标量场层线；它不是地形渲染，也没有真实高度数据。

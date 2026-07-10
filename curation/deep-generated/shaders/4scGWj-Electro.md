@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000150-4scGWj-Electro
 thumbnail: assets/love-top-1000/000150-4scGWj-Electro/thumbnail.jpg
 render_sample: artifacts/render-samples/4scGWj-Electro.png
 deep_status: reviewed_visual_and_code_cc_by_nc_sa_3
-draft_source: curation/generated/shaders/4scGWj-Electro.md
 ```
 
 ## 视觉判断
@@ -59,11 +58,44 @@ Electro 是一个横向电弧 glow shader。它用 3D simplex fBM 生成随时�
 
 教学时应把它和 bloom 区分开：这里的 glow 是解析距离衰减，不是从亮图做模糊扩散。它可以作为后续分叉闪电、打击点、粒子火花和屏幕后处理 bloom 的前置小案例。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 做一张“基准线 -> 噪声偏移 -> 距离 -> glow”的流程示意。
 - 和 `GLOW TUTORIAL` 对比点光源 glow，与 `Buffer pass bloom` 对比后处理 bloom。
 - 后续可记录如何添加分叉和端点交互，让它从单线电弧扩展为闪电系统。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线。辅助关联：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期。难度 2，定位：教程样本。
+
+学习说明：
+
+Electro 是一个横向电弧 glow shader。它用 3D simplex fBM 生成随时间变化的线条扰动，把像素到噪声中心线的距离转成 glow falloff，再用高次颜色压缩得到紫色电流高光。适合学习闪电、电流、能量束和 UI 能量线的低成本做法。
+
+学习要点：
+- 这条是单线电弧的解析 glow 案例，适合做闪电/能量束章节的基础样本。
+- 先定义横向基准线，再用 3D simplex fBM 随时间扰动线的位置，比整屏噪声更可控。
+- `abs(noiseOffset + uv.y)` 把像素到扰动中心线的距离转成一维距离场。
+- 横向 envelope 让电弧中段更活跃、两端更平稳，是能量线形态控制的关键。
+- 低次幂 falloff 和连续平方调色制造紫色中心高光与外侧辉光，但这不是后处理 bloom。
+
+练习方向：
+- 第一阶段画一条水平基准线，再用随时间变化的 3D 噪声扰动 y 坐标形成单线电弧。确认扰动只移动中心线，而不是让整屏随机发光。
+- 第二阶段单独输出横向 envelope、噪声偏移、像素到中心线的距离场和最终 glow 四张调试图。重点理解中段活跃、两端稳定的形态控制。
+- 第三阶段调整 falloff 指数、中心线宽度、颜色平方次数和紫白色配比，记录中心亮度、外圈辉光、过曝边界和暗部噪声。这些参数决定电弧是细亮线还是宽霓虹带。
+- 第四阶段加入时间相位扫描：低速像稳定能量线，高速像电流抖动，过快会变成噪声闪烁。电弧速度需要与线宽和曝光一起调。
+- 第五阶段添加 2 到 3 条弱分叉线、端点闪烁或沿线小火花，把单线电弧扩展成简单闪电系统，同时保持主线仍然可读。
+- 第六阶段做 UI 能量条改写：把中心线约束到按钮边缘、进度条或卡牌边框上，观察同样的距离 glow 如何迁移到产品界面效果。
+- 第七阶段与点光解析 glow、SDF 线段 glow 和 buffer bloom 对照，写清三种辉光来源的不同：解析距离、电弧中心线、亮部扩散。这样能避免把所有发光效果都混成“bloom”。
+- 第八阶段保留 CC BY-NC-SA 约束说明，并标注它没有真实分叉传播、物体交互、后处理 bloom 或电磁物理；它是低成本能量线基础样本。
+- 做电弧控制面板：基准线位置、噪声频率、扰动幅度、envelope 宽度、falloff 指数、核心颜色和外圈颜色分别调节。这个条目适合成为能量线参数化练习。
+- 增加端点约束实验：让电弧连接两个可移动点，并用 envelope 在端点处收窄。闪电/电流在实际项目中通常要连接目标点，不能只横穿屏幕。
+- 做过曝与色带检查：在线性空间和 gamma 空间下分别平方颜色，记录中心高光是否断层、暗部是否发灰。经验化 glow 也要关注色彩空间。
+- 增加 electric-line inspector。显示基准线、3D simplex fBM 偏移、横向 envelope、扰动中心线、像素到中心线距离和最终 glow falloff。
+- 做能量线参数面板。开放噪声频率、扰动幅度、时间速度、envelope 宽度、线芯宽度、falloff 指数、核心色和外圈色。
+- 建 glow 来源对照。并排比较解析距离 glow、SDF 线段 glow、点光 glow、buffer bloom、颜色平方和 tone mapping 差异。
+- 做端点/分叉扩展实验。让电弧连接两个可移动点，加入弱分叉、端点闪烁、沿线火花和 UI 边框约束，展示从单线 demo 到项目特效的路线。
+- 前端展示建议：提供 electric-centerline viewer、noise/envelope controls、glow-source comparison、endpoint/branch editor、overexposure/color-space check、CC BY-NC-SA badge 和“单线能量 glow 非完整闪电/物理电弧系统”提示。
 
 ## 质量审计记录
 

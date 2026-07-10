@@ -49,6 +49,30 @@ Buffer A 的 marcher 不是“固定方向积分一次密度”。每条 ray 先
 
 Image pass 的职责也很工程化：Buffer A 存的是累计的 `rgb` 和样本数 `a`，Image 先做平均，再套自定义 HDR-to-LDR 曲线；低样本时还可用 mosaic preview 或降分辨率 Catmull-Rom 重建改善观感。它的独特亮点是把“介质定义、随机散射、直接光 shadow、逐帧累计、tone mapping”拆成一条完整链路。局限也要在教学里讲清楚：`directLightProportion` 会影响亮度说明估计并不完全无偏，bounce 能量有 clamp 防噪点，单帧噪声高，预览端需要把它标为高成本累积型案例。
 
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、Hash、随机、噪声与 fBM。难度 5，定位：参考样本。
+
+学习说明：
+
+一个用随机路径追踪思路渲染云体多次散射的 shader。它没有为 bounce 单独写嵌套循环，而是在 marching 过程中按局部介质密度随机改变 ray 方向，让云、空气、地面和固体都参与同一套吸收、散射和发射模型，再通过自反馈 buffer 逐帧收敛。
+
+学习要点：
+- 把体积、地面和固体统一成 ScatterData，能让材质切换只发生在采样函数里。
+- 多次散射可以写成随机方向改变，而不是显式 bounce 树。
+- Shadertoy 中昂贵的随机积分适合用 self-feedback buffer 保存样本均值。
+- 低样本预览可以单独做 mosaic/重建，最终色调映射保持在 Image pass。
+
+练习方向：
+- 第一阶段先定义统一介质接口。实现 `ScatterData`，让空气、云、地面、球和环面都返回 scatter、tint、emission、scatterTint、eccentricity；先用调试色显示每类介质的参数分布。
+- 第二阶段分层写 `SampleMedia()`。先实现云 SDF 大形，再加入低频边界噪声、高频边缘噪声、地面/固体高密度介质和发射项；每层都要能单独显示 density、scatter 和 tint。
+- 第三阶段只做随机散射事件。Buffer A marcher 在 150 步内按局部 scatter 概率决定 ray 是否改向，输出散射次数、终止原因、路径长度和最终命中介质；暂时不追求漂亮云，只验证随机介质路径。
+- 第四阶段加入多次散射方向采样。使用 `SphereMap` 和 eccentricity 控制新方向，比较各向同性、前向散射、后向散射三种版本；观察云边缘和背光处亮度如何变化。
+- 第五阶段加入 direct-light 分支。部分样本转向太阳并进入 shadow loop，比较不同 `directLightProportion` 对亮度偏差、噪声、收敛速度和 clamp 需求的影响；明确作者注释中的非完全无偏风险。
+- 第六阶段接入 self-feedback 累积。Buffer A 存 radiance 和 sample count，记录首帧、低样本、高样本和相机移动后的历史残留；这类高成本体积路径追踪不能用单帧评价质量。
+- 第七阶段拆 Image pass 重建。比较普通平均、mosaic preview、Catmull-Rom 重建、HDR-to-LDR 曲线和噪声 clamp；分清“预览重建”和“物理采样”各自解决的问题。
+- 最后把它作为高级体积路径追踪案例：统一介质模型、随机散射、多帧收敛和高成本预算是核心；它不是快速云贴图，也不是生产级实时云方案。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 CC BY-SA high-cost volumetric path tracing / unified ScatterData media model / progressive cloud multiple scattering。它是高级体积光传输样本，不是快速程序云贴图。

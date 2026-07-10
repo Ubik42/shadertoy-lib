@@ -49,6 +49,31 @@ deep_status: reviewed_visual_and_code
 
 手册中可把它和 `Raymarching - Primitives`、`ED-209` 区分：那些是几何/角色建模样本，本篇是“视角绑定的程序插画”。复用时应先确定最终镜头，再反推 SDF 模块和裁切，不能按自由摄像机 3D 场景来设计。
 
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头。难度 5，定位：综合案例。
+
+学习说明：
+
+一个用 SDF 和渐进采样重现 Escher《Waterfall》的 procedural graphics shader。它把不可能几何拆成水渠、房屋、水车、瀑布、阶梯等 SDF 模块，利用固定正交构图和重复/旋转制造视觉悖论，再通过自反馈采样、阴影和噪声 stroke 做出 4k intro 式黑白插画质感。
+
+学习要点：
+- 复杂静态插画可以用 buffer 分 tile 渐进渲染，降低单帧压力。
+- 不可能几何依赖相机视角，SDF 模块可以在世界中“作弊”复制和裁切。
+- 手绘/版画质感可以在照明值后加三向投影噪声 stroke，而不是建真实笔触几何。
+- Image pass 只做累积平均，让 Buffer A 保持所有采样和清空逻辑。
+
+练习方向：
+- 第一阶段固定相机与构图。使用正交/近正交相机，只画水渠 `pathpart/path/waterpath/pathtop`，确认不可能几何依赖固定视角、复制和裁切。
+- 第二阶段逐个加入 SDF 模块。按 `hou1` 房屋、`wheel` 水车、`water` 瀑布、`stair/back/fore` 前后景加入，并用材质 id、灰度层或 debug 色分开显示。
+- 第三阶段实现渐进 tile 渲染。Buffer A 分 10 个横向 tile 做采样和 sample count 累积，测试鼠标点击、分辨率变化、相机变化时如何清空历史。
+- 第四阶段拆光照与反射。给主 SDF trace 加 normal、shadow 和最多 4 次反射 bounce，对比无反射、1 bounce、4 bounce 下版画结构和水面可读性。
+- 第五阶段加入程序笔触。用 `samp()` 多方向噪声 stroke 把连续照明转成黑白/棕褐线稿，比较无 stroke、弱 stroke、过强 stroke 对插画质感的影响。
+- 第六阶段写类型边界。Image pass 只做 `value.xyz/value.w` 平均显示；它是 Escher 风格固定视角程序插画，不是自然瀑布模拟或自由摄像机 3D 场景。
+- 第七阶段做收敛时间表。保存 1、4、16、64、256 samples 的结果，观察 tile 渐进渲染如何从噪声/缺块收敛到完整插画，避免误判预览未完成。
+- 第八阶段做固定视角破坏测试。轻微移动相机、FOV 或对象位置，观察不可能几何何时露馅，明确该作品服务目标图像而不是自由 3D 空间。
+- 第九阶段提取插画工作流。把“构图草图 -> SDF 模块 -> 固定视角作弊 -> 反射/阴影 -> stroke -> 渐进采样”整理成程序插画章节模板。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 progressive procedural illustration / Escher-style impossible architecture / SDF composition with stroke rendering。它是固定视角程序插画，不是自然瀑布模拟或自由摄像机 3D 场景。

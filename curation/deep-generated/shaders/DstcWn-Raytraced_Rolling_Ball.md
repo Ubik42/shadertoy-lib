@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000151-DstcWn-Raytraced_Rolling_Ball
 thumbnail: assets/love-top-1000/000151-DstcWn-Raytraced_Rolling_Ball/thumbnail.jpg
 render_sample: artifacts/render-samples/DstcWn-Raytraced_Rolling_Ball.png
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/DstcWn-Raytraced_Rolling_Ball.md
 ```
 
 ## 视觉判断
@@ -56,11 +55,41 @@ Raytraced Rolling Ball 在教学地图里应归入“实时伪路径追踪小场
 
 它的独特点是工程取舍非常清楚：解析求交节省几何成本，发光图案节省光源管理成本，时间累积节省单帧采样成本，后处理弥补低样本噪声。缺点也同样清楚：没有重投影，所以相机和球运动会产生 temporal smear；粗糙反射是艺术混合，不是严谨 BRDF。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中可和 `Pseudo Realtime Path Tracing` 放成一组，说明同类架构如何换主体和后期。
 - 可补一张数据流图：Buffer A path trace/alpha depth -> Image DOF -> hardware bloom -> grade。
 - 前端源码入口应优先跳到 Buffer A 的 bounce loop 和 Image pass 的 `DpthFld`。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、相机射线与解析几何求交。难度 5，定位：参考样本。
+
+学习说明：
+
+Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析球体/盒体求交、程序化 emissive 方格、多跳粗糙反射和 temporal accumulation 生成彩色全局光照，再用深度场景深和硬件 bloom 做最终镜头感。适合学习小场景 path tracing、发光材质传播和 buffer 后处理分工。
+
+学习要点：
+- 简单场景可以用解析求交替代 SDF march，把预算留给多采样和多 bounce。
+- emissive 面板不一定要是真几何，程序化图案也能作为光源参与路径累积。
+- 通过 throughput *= surfaceColor 可以模拟彩色反射对后续 bounce 的染色。
+- alpha 通道存线性距离，后处理阶段就能做景深。
+
+练习方向：
+- 第一阶段做解析几何命中。只实现滚动球和盒状走廊的求交，把第一跳距离写入 alpha，同时输出 normal 色、surface id 色和深度灰度。这个阶段要确认几何预算很低，后续才能把算力留给采样和 bounce。
+- 第二阶段单独研究发光图案。把 `distField/distField2` 的程序方格显示成 UV 调试图，分别看球面和墙面上的 cell id、发光 mask 和颜色随机性。目标是理解光源不是外部贴图或真实灯具，而是程序材质在命中表面上产生的 emissive 区域。
+- 第三阶段实现低样本路径循环。先 1 bounce 只累加直接命中 emission，再 2/3 bounce 引入 `emissive * throughput` 与 `throughput *= surfaceColor`。用分屏显示每跳贡献，观察彩色方格如何通过 throughput 染到球体和走廊。
+- 第四阶段加入粗糙反射取舍。下一跳方向从纯镜面反射逐步混入 cosine hemisphere diffuse，比较球面反射清晰度、走廊噪声、彩色 GI 强度和收敛速度。这里要写清它是艺术化 roughness 混合，不是完整微表面 BRDF。
+- 第五阶段接 temporal accumulation。分别测试静止相机、滚动球、移动相机三种状态，观察累积如何降低噪声，也如何因为缺少重投影产生 smear。把“时间累积节省采样”和“运动拖影代价”一起记录。
+- 第六阶段拆 Image pass 后期。依次打开 alpha-depth DOF、hardware bloom、暗角、曝光和 gamma，并保留 Buffer A 原始 path trace 结果对照。最终数据流应写成：Buffer A 负责光线与能量传播，Image pass 负责摄影感，不要把 bloom/DOF 误认为路径追踪本身。
+
+## 学习拆解与前端展示补充
+
+- 增加 path-loop inspector。按 sample index 和 bounce index 显示 first hit distance、surface id、emissive hit、throughput、next direction、roughness mix 和每跳 radiance 贡献。
+- 做 procedural-light-panel view。拆出球面/墙面 `distField` 方格、cell random、emissive mask、surface albedo 和发光颜色，说明灯源来自程序材质而不是外部模型灯具。
+- 建 temporal-accumulation comparison。对比 1/4/16/64 帧、静止相机、滚动球、相机移动三组，标注无重投影造成的 smear。
+- 做 postprocess split。显示 Buffer A raw path trace、alpha depth、25 taps DOF、hardware bloom、vignette、grade/gamma 和最终图。
+- 前端展示建议：提供 BufferA/Image pass split、bounce contribution scrubber、emissive tile debug、throughput color trail、accumulation frame slider、DOF/bloom toggles、motion-smear warning、license-unknown badge 和“低样本伪路径追踪 + 摄影后期非完整离线 path tracer”提示。
 
 ## 质量审计记录
 

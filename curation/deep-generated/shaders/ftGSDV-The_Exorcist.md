@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000121-ftGSDV-The_Exorcist
 thumbnail: assets/love-top-1000/000121-ftGSDV-The_Exorcist/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_cineshader_poster_sdf_spotlight_silhouette_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -132,6 +131,38 @@ if (tuv.y > -.06) col *= man;
 ### 学习建议
 
 读它时先按画面层拆：建筑、光束、地面反射、人物。不要一开始追每个 `box` 常量。这个案例适合写“参考图复刻方法论”：先确定哪些元素需要 3D，哪些可以用 2D mask，哪些光效需要单独 march。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例。辅助关联：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期。难度 4，定位：参考样本。
+
+学习说明：
+
+一个电影海报复刻 shader。它用 3D SDF/raymarch 搭出街景、房屋、窗户、围栏、路灯和湿地面，用材质 ID 做局部条纹、砖缝、shadow、AO 与水坑反射；体积光束单独 march 并在命中距离前累积雾光；前景人物则用屏幕空间 2D SDF 画成黑色剪影。最终通过暗角、噪声和 gamma 得到接近黑白电影海报的构图。
+
+在学习地图里，它是“复刻参考图如何拆模块”的案例。它说明 CineShader 不一定追求通用引擎结构，很多时候会为了固定画面专门设计几何、光束和前景遮罩。
+
+学习要点：
+- 固定镜头复刻可以大胆使用专用 SDF 和 folding，不必做通用建模系统。
+- Hit(d,id,p) 比单纯距离更适合复杂场景，因为材质需要局部坐标和 ID。
+- 体积光束单独 march，可以避免污染主场景法线、shadow 和 AO 逻辑。
+- 前景剪影可以用 2D SDF 叠加，成本低且构图可控。
+
+练习方向：
+- 先把参考画面拆成固定相机、建筑透视、窗光体积、湿地反射、前景人物剪影五层，再分别定位源码里的实现入口。这个案例最重要的学习点不是某个单独 SDF，而是如何把一张固定构图拆成可实现的视觉层，并决定哪些层需要真实 3D，哪些层用屏幕空间更划算。
+- 用 `Hit(d,id,p)` 结构替换单纯距离返回值，让材质 ID、局部坐标和距离一起传递，练习复杂 SDF 场景的材质管理。街景、窗户、砖墙、围栏、路灯和地面都需要不同材质逻辑；只有距离值会让 shading 阶段无法知道当前命中了什么，也无法做局部砖缝、条纹或湿地效果。
+- 单独实现窗户体积光束 march，让它独立于主 SDF 法线、AO 和阴影逻辑，比较合并到主 march 后会带来的混乱。体积光是沿光束空间累积雾亮度，主场景是寻找实体表面，两者采样目标不同。分离后更容易控制光束边缘、遮挡距离和亮度衰减。
+- 用 2D SDF 画前景人物剪影，并故意移动相机，观察固定镜头复刻中哪些几何会立即露馅。人物剪影放在屏幕空间成本很低、构图稳定，但它不是真正站在 3D 世界里的角色。这个练习能帮助理解 CineShader 经常为了固定画面牺牲通用性的取舍。
+- 加一个湿地反射的简化二次 march，对比只用屏幕空间镜像和重新查询场景的效果差异。湿地反射不一定需要完整物理反射，固定镜头下可以用粗糙镜像、噪声扰动和局部重查场景组合出可信水坑。重点是观察哪些反射错误会被黑白、高对比和雾光隐藏。
+- 做一个原创雨夜门口场景，保留固定镜头分层、湿地反射和体积光做法，替换掉具体电影构图与标志性元素。这个延展练习用于把“复刻参考图”的技术抽象出来：固定相机分层、SDF 建筑、独立体积光、屏幕空间剪影、后期胶片质感。
+
+## 学习拆解与前端展示补充
+
+- 增加 poster-layer breakdown。按固定相机、SDF 建筑街景、材质 ID、窗光体积、湿地反射、2D 人物剪影、暗角/噪声/gamma 分层展示。
+- 做 `Hit(d,id,p)` material inspector。显示当前命中距离、材质 id、局部坐标、砖缝/百叶窗/路灯/地面 puddle 分支和最终 `lights` 贡献。
+- 建 spotlight-volume marcher。单独输出 `beam(q)` 距离、噪声扰动、沿视线累积、主命中距离裁剪和无光束/有光束对照。
+- 做 2D-vs-3D silhouette comparison。展示屏幕空间人物 mask、去掉人物、改成 3D 粗模、移动相机后露馅四种状态。
+- 前端展示建议：提供 reference-layer cards、camera-lock warning、material-id debug、spotlight accumulation view、puddle reflection toggle、2D man mask overlay、fixed-cineshader badge 和“电影海报固定构图复刻非通用城市场景引擎”提示。
 
 ## 质量审计记录
 

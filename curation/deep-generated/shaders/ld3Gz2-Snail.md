@@ -55,6 +55,39 @@ deep_status: reviewed_visual_and_code_restricted_micro_nature_transparency_sss_q
 
 背景层也服务主体。`background()` 用贴图方向采样和大量偏移做廉价模糊 cubemap，避免远景抢戏；相机固定在蜗牛右侧，左侧叶片和水滴提供前景对照，竖直茎干把壳与头部分开。手册中可把它和 `Raymarching - Primitives` 连接：后者给出几何基础，本篇展示这些基础如何通过局部坐标、Bezier 距离、材质分层和构图组合成可信生物场景。
 
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质。辅助关联：SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头。难度 5，定位：综合案例。
+
+学习说明：
+
+一个高度完整的程序化微距自然场景。它用 SDF 构造蜗牛身体、壳、触角、叶片和水滴，并把不透明材质、透明水滴、SSS、软阴影、纹理细节和背景虚化组合成摄影感画面。适合学习复杂有机体建模、透明/不透明分层和微距构图。
+
+学习要点：
+- 这篇应按渲染管线学习：`mapOpaque` 管叶片、茎、身体和壳，`mapTransparent` 单独管水滴。
+- `intersectOpaque` 先确定不透明深度，`intersectTransparent` 再只在这个深度前找水滴，这是水滴覆盖叶片和折射已有颜色的关键。
+- 蜗牛形体由多个局部 SDF map 组成：壳体对数螺旋、身体/触角 Bezier 距离、叶片薄片和独立水滴。
+- `shadeOpaque` 负责身体湿润高光、壳体条纹、叶片材质和 SSS；`shadeTransparent` 基于法线、Fresnel、深度差和高光叠加水滴透镜感。
+- 微距构图同样是技术：背景虚化和固定相机让主体成立，减少远景建模压力。
+
+练习方向：
+- 第一阶段做原创小型 SDF 生物。用身体 ellipsoid、腹足胶囊、触角 capsule/Bezier、壳体螺旋或简单圆壳搭出轮廓，先追求有机比例和局部关系，不碰原作具体公式和参数。
+- 第二阶段拆对象 map。把叶片、茎、身体、壳体放在 `mapOpaque`，把水滴放在 `mapTransparent`，分别输出 distance、material id、命中深度和法线。复杂微距场景先按渲染管线拆，而不是按画面元素堆。
+- 第三阶段实现透明顺序。先追踪不透明深度，再只在这个深度前找水滴；比较透明先行、不透明先行、没有深度限制三种版本。水滴覆盖叶片或背景时，必须知道后面已有颜色。
+- 第四阶段做软体 SSS。给身体加入 Fresnel、湿润高光、thickness/SSS 和柔和阴影，对比普通漫反射身体。湿润软体可信度来自边缘亮、薄处透光和高光形状，不只是颜色偏粉。
+- 第五阶段做透明水滴。给叶片或地面加几个水滴，测试暗化、近似折射、边缘 Fresnel、高光和背景采样顺序。水滴不需要物理准确，但要读出凸透镜、边缘亮和下面材质被压暗。
+- 第六阶段加入局部纹理。壳体条纹、身体细纹、叶脉和水滴微扰都使用独立局部坐标调试。复杂生物场景不能靠一个全局噪声糊过去，纹理必须和对象语义绑定。
+- 第七阶段加入微距镜头。背景虚化、固定相机、浅景深和高光散景逐层打开，观察镜头层如何提升程序生物可信度。把远景预算压低，把焦点集中在壳、触角、水滴和叶片边缘。
+- 第八阶段写高级边界。该条是受限源码高级 capstone，只适合学习透明/SSS 渲染组织、局部纹理和微距构图；不进入代码模板、训练素材或可复用片段。
+
+## 学习拆解与前端展示补充
+
+- 增加 macro-scene render pipeline。展示 `mapOpaque`、`mapTransparent`、`intersectOpaque`、`intersectTransparent`、`shadeOpaque`、`shadeTransparent` 和 background DOF 的调用顺序。
+- 做 organic-shape atlas。拆壳体螺旋、身体/触角 Bezier、腹足、叶片薄片、叶脉、茎、水滴 SDF 和对应 material id。
+- 建 transparency-SSS lab。分别输出身体 SSS/thickness、湿润 Fresnel、高光、叶面水滴深度、透明法线、近似折射、暗化和水滴覆盖已有颜色。
+- 做 macro-composition board。对比主体无 DOF、有 DOF、背景采样模糊、左侧叶片/水滴前景、固定相机和焦点区域，说明微距构图如何隐藏远景成本。
+- 前端展示建议：提供 opaque/transparent pass tabs、material-id atlas、shell/body/leaf/drop toggles、SSS/transparency debug channels、DOF background toggle、restricted-license/AI-training warning badge 和“高级程序微距自然 capstone 非可复用代码模板”提示。
+
 ## 质量审计记录
 
 这篇是 1000 个样本里应作为高级 capstone 对待的程序化自然微距场景。它不能只归到“透明材质”或“生物建模”单一标签，因为它同时把 SDF 有机体、贝塞尔距离、螺旋壳体、水滴透明层、SSS、纹理扰动、背景虚化和微距构图串成完整画面。

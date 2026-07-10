@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000144-4ljXDy-Rain_Screen
 thumbnail: assets/love-top-1000/000144-4ljXDy-Rain_Screen/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_texture_input
-draft_source: curation/generated/shaders/4ljXDy-Rain_Screen.md
 ```
 
 ## 视觉判断
@@ -61,10 +60,10 @@ Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。复刻�
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用邻格 hash 找最近水滴，比显式维护大量 droplet 粒子便宜很多。
-- 高度场中心差分得到法线，再偏移背景 UV，是雨窗折射最直接的做法。
-- 多层不同速度的 blob noise 能模拟大小水滴叠加和下滑感。
+- 用邻格 hash 生成 droplet center，比显式维护大量水滴粒子便宜很多。
+- `blob_noise` 把距离转为圆滑高度凸起，适合做湿玻璃上的局部水滴。
+- 多层不同尺度和下落速度的 blob noise 能模拟大小水滴叠加和下滑感。
+- 高度场中心差分得到法线后偏移背景 UV，是雨窗折射最直接的做法。
 - 单 pass 纹理折射适合做前端背景滤镜或 post effect 原型。
 
 ## 局限
@@ -72,9 +71,8 @@ Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。复刻�
 - 依赖外部背景 texture；没有背景图时只剩折射采样逻辑，视觉信息会很弱。
 - 水滴没有真实合并、拖尾和表面张力，只是噪声高度场近似。
 - 只有折射，没有玻璃反射、焦散或景深；要做高级雨窗还需增加 streak、blur 和高光。
-- thumbnail: assets/love-top-1000/000144-4ljXDy-Rain_Screen/thumbnail.jpg
 
-## 后续复查重点
+## 教学拆解建议
 
 - 前端源码入口应标出 `grid_noise`、`blob_noises_normal`、最终 `texture(iChannel0, p + 0.05*n.xy)`。
 - 可作为“rainy glass filter”组件的简化参考。
@@ -88,11 +86,34 @@ Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。复刻�
 
 教学手册里可以把它作为“折射类屏幕滤镜”的入门模板：先做高度函数，再差分法线，最后偏移背景。要做更高级雨窗，可以在这个基础上加竖向拖尾、合并流痕、玻璃反射、背景 blur 和高光。局限是外部背景纹理决定视觉内容，水滴没有真实表面张力或合并行为；但作为前端网页/照片的 rainy glass filter 原型非常实用。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/4ljXDy-Rain_Screen.md`
-- Local folder: `assets/love-top-1000/000144-4ljXDy-Rain_Screen`
-- Thumbnail: `assets/love-top-1000/000144-4ljXDy-Rain_Screen/thumbnail.jpg`
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：水体与海面、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体。难度 2，定位：教程样本。
+
+学习说明：
+
+Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。复刻时只需要一张背景图、droplet height function 和法线差分；无需 buffer、物理水流或真实粒子系统。
+
+学习要点：
+- `grid_noise` 在 3x3 邻格中查找最近 droplet center，是雨滴分布的低成本核心。
+- `blob_noise` 把距离转成圆滑高度凸起，负责把离散水滴中心变成可差分的玻璃高度场。
+- 高度场中心差分得到法线，再偏移背景 UV，是雨窗折射最直接的做法。
+- 多层不同速度的 blob noise 能模拟大小水滴叠加和下滑感。
+
+练习方向：
+- 先实现 `grid_noise`：在当前格和 8 个邻格里用 hash 生成 droplet center，分别显示 cell id、随机中心点和最近水滴距离；这一步要确认水滴不会在格子边界断裂。
+- 用 `blob_noise` 把距离场转成圆滑高度凸起，单独输出高度曲线和阈值 mask；调半径、边缘 smoothstep 和峰值高度，观察水滴从硬圆点变成玻璃凸起的过程。
+- 叠加 3 层不同尺度和下落速度的水滴高度场：大滴数量少、位移慢，小滴数量多、扰动细。建议分别开关每一层，记录它们对折射丰富度和噪声感的贡献。
+- 通过中心差分从高度场得到 `n.xy` 法线偏移，先显示法线，再采样 `texture(iChannel0, p + 0.05*n.xy)`；确认这个雨窗效果只依赖背景图和水滴高度场，没有真实透明材质求交。
+- 做一次偏移强度扫描：0、0.01、0.05、0.1 四档对比。偏移过低像贴图，过高会让背景撕裂；雨窗 shader 的可信度主要靠法线幅度和背景细节共同决定。
+- 与注释中的“10000 个粒子”思路对照，写清本例用程序噪声近似大量雨滴，缺少真实合并、拖尾、表面张力和水滴质量守恒；它是滤镜，不是流体模拟。
+- 扩展时按顺序加入 streak、背景 blur、玻璃反射和小高光。每一项都做可开关版本，避免把雨窗效果混成不可调的单层滤镜。
+- 最后整理成“背景纹理 + 高度场 + 法线差分 + UV 折射”的最小模板，适合在任意已有画面上叠雨窗，但视觉信息量高度依赖输入背景。
+- 增加 droplet-grid inspector。显示当前 cell、8 个邻格、hash 生成的水滴中心、最近距离和随时间下滑的中心位置。
+- 做 height-to-refraction 面板。分别展示 blob height、高度叠层、中心差分法线、`n.xy` 偏移量、背景 UV 和折射后采样结果。
+- 建多层雨滴对照。单独开关大滴、中滴、小滴、不同比例下落速度、偏移强度和背景图，说明折射效果高度依赖背景细节。
+- 做滤镜边界说明。对照程序水滴噪声场、显式粒子方案、真实合并拖尾、玻璃反射、背景 blur 和高光扩展路线。
+- 前端展示建议：提供 droplet-cell/hash viewer、height/normal/refraction split、offset-strength sweep、background replacement test、extension toggles 和“雨窗折射滤镜非真实水滴流体模拟”提示。
 
 ## 质量审计记录
 

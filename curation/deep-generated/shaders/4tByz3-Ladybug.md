@@ -47,6 +47,34 @@ Buffer A 是主渲染，Image pass 做景深后处理。`mapLadyBug` 用多个 e
 
 Image pass 用 Buffer A 输出的深度计算 coc：离焦越远采样半径越大，再在圆形范围内多点采样颜色。这个后处理让前景/背景散开，强化“微距照片”语义。复用时应先学习它的分层：具象 SDF 角色、环境实例化、材质属性包、光照函数、DOF 后处理；不要直接把整段源码当实时模板。
 
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：综合案例。
+
+学习说明：
+
+一个高度手工建模的 IQ 微距 SDF 场景。它用 ellipsoid、capsule/line、smooth boolean 和实例化草叶构建瓢虫、蘑菇、苔藓和草地，Buffer A 完成 raymarch、材质和光照，Image pass 再按深度做大光圈景深，得到自然摄影感的瓢虫蘑菇画面。
+
+学习要点：
+- `mapLadyBug()` 是具象生物 SDF 建模教材：ellipsoid 做身体体块，局部 mask 做黑斑，线段/胶囊距离场做腿和触角。
+- 微距自然感来自主体和环境的共同组织：瓢虫、蘑菇、草叶、苔藓、空气颗粒和低机位景深都服务同一个摄影语义。
+- `materials()` 不只返回颜色，还把粗糙度、扰动法线、AO、SSS 和反射遮蔽作为材质属性包传给光照。
+- `mapShadow()` 排除空气散景点并用 bounding volume 加速，说明投影几何和可见几何可以分层处理。
+- Image pass 根据 Buffer A 深度计算 coc 做大光圈 DOF，这是从“程序模型”转向“微距照片”的关键；源码权限严格，只适合结构学习。
+
+练习方向：
+- 第一阶段只做主体轮廓。用 5 到 8 个 ellipsoid 拼出瓢虫的头、胸、腹和两片鞘翅，先输出三到四种材质 ID 调试色，不做自然材质。这个阶段要练习具象生物的体块比例：头不能抢主体，鞘翅必须有明确中线，腹部轮廓要能从低机位读出来。
+- 第二阶段给鞘翅加局部黑斑。黑斑建议先用身体局部坐标里的小球、椭圆 mask 或局部距离函数实现，再用调试色检查斑点是否跟随鞘翅运动和变形，而不是固定在屏幕空间或世界空间。这个练习能说明“图案是模型属性，不是后期贴上去的颜色”。
+- 第三阶段处理细长部件。用 capsule/segment 做腿和触角，分别测试和主体平滑融合、硬连接、独立材质三种方式；同时为 soft shadow 准备简化版投影几何，比较完整细腿参与阴影和简化阴影版本的成本与观感。
+- 第四阶段加入微距环境。先用少量草叶、苔藓和蘑菇围绕主体建立尺度，再用实例化或 hash 控制重复植物的位置、朝向和颜色扰动。练习重点不是植物多复杂，而是让环境支撑“低机位微距照片”的语义。
+- 第五阶段把 `materials` 拆成调试通道：albedo、roughness、normal perturb、SSS、AO、reflection occlusion。分别观察红壳高光、黑斑粗糙度、草叶透光和蘑菇遮蔽如何影响自然感。没有这一步，瓢虫很容易变成玩具塑料模型。
+- 第六阶段做 Image pass 景深。主渲染输出颜色和深度，用 circle of confusion 控制采样半径，对比无 DOF、小半径 DOF、大光圈 DOF 三种版本。最后把本案例拆成瓢虫 SDF 建模、植物实例化、材质属性包、DOF 后处理四个学习主题；源码权限严格，适合作结构阅读和重写练习。
+- 增加 macro-scene module map。把 mapLadyBug、mapMushroom、mapGrass、mapMoss、mapCrapInTheAir、mapShadow、materials、lighting、Image DOF 分成学习模块。
+- 做瓢虫建模层剥离。ellipsoid 主体、鞘翅中线、黑斑 mask、头部、腿/触角 capsule、材质 id 和局部坐标逐项显示。
+- 建材质属性包查看器。albedo、roughness、normal perturb、SSS、AO、reflection occlusion、Fresnel/specular 和最终 lighting 分通道查看。
+- 做 DOF/coc 面板。Buffer A 深度、circle of confusion、采样半径、前景/背景散景点、无 DOF/小半径/大光圈三版对比。
+- 前端展示建议：提供 ladybug-part tree、environment-instance debugger、material-property tabs、shadow-geometry toggle、macro-DOF visualizer、restricted/IQ license badge 和“结构学习非源码复用”提示。
+
 ## 质量审计记录
 
 这篇是“具象 SDF 生物 + 微距自然场景 + DOF 后处理”的 capstone。它不应只归为动物或风景：真正学习价值在于多类 SDF 资产、材质属性包、自然环境实例化、电影光照和相机景深如何协作。

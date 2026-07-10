@@ -8,7 +8,6 @@ source_url: https://www.shadertoy.com/view/Xs2fWD
 local_folder: assets/love-top-1000/000236-Xs2fWD-_SH17B_Pixel_Shader_Dungeon
 thumbnail: assets/love-top-1000/000236-Xs2fWD-_SH17B_Pixel_Shader_Dungeon/thumbnail.jpg
 render_sample: artifacts/render-samples/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.png
-draft_source: manual_code_visual_review
 deep_status: reviewed_visual_and_code_shader_dungeon_game_preview_gap
 ```
 
@@ -81,11 +80,37 @@ Buffer B 的地图既有 tile，也有 item。Buffer A 决定玩家做了什么�
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：多 pass feedback、keyboard、musicstream 和自动截图失败；源码完整度高，适合做 shader 游戏状态机专题。
+- 入库理由：多 pass feedback、keyboard、musicstream 和自动截图失败；源码完整度高，适合做 shader 游戏状态机专题。
 - Pass / 状态结构：Buffer A 保存并更新 GameState；Buffer B 生成和更新地图；Buffer C 绘制背景 tile / item；Buffer D 绘制玩家和敌人；Image 合成 fog-of-war、血条、XP、钥匙、文字和日志。
 - 资源判断：没有模型资源；外部 PNG 是字体/小图块纹理，musicstream 是声音输入，不是视觉主体。
-- 当前预览问题：需要方向键输入和多帧运行才会呈现完整地牢玩法；自动截图只看首屏容易误判。
+- 预览边界：需要方向键输入和多帧运行才会呈现完整地牢玩法；自动截图只看首屏容易误判。
 - 教学定位：放入“shader 小游戏 / 状态纹理 / 回合制规则 / 像素 sprite 分层 / UI 反馈”章节。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、音频、鼠标、键盘与交互控制。难度 5，定位：综合案例。
+
+学习说明：
+
+这是一个完整的 shader 回合制地牢游戏。它把游戏状态编码进反馈 buffer 的少量 texel，用 Buffer A 更新规则和敌人回合，用 Buffer B 保存可变化地图，用 Buffer C/D 绘制背景和前景 sprite，最后在 Image pass 合成 fog-of-war、血条、经验、钥匙和日志。它的亮点不是某一个渲染公式，而是把“状态机、地图、AI、sprite、UI”压进 Shadertoy 多 pass 体系。
+
+学习要点：
+- 用 feedback buffer 的固定 texel 保存 GameState，可以在纯 shader 中实现存档式状态机。
+- 回合制规则比连续物理更适合 Shadertoy，因为每次输入只修改有限字段。
+- 地图数据和 sprite 渲染分离，可以让 tile 既是玩法数据又能被不同绘制层复用。
+- 背景 sprite、前景 sprite、UI 合成分 pass 后，复杂小游戏仍然能保持结构清晰。
+- fog-of-war、血条、经验、钥匙和日志不是装饰，它们是玩家理解状态机反馈的关键 UI。
+- 本地预览需要键盘输入和 feedback warm-up，单帧黑场只说明状态未推进到可玩画面。
+
+练习方向：
+- 第一阶段设计 `GameState` texel schema。明确 HP、level、XP、key、player position、enemy slots、inventory、log slots 和 animation timer 的固定像素位置。
+- 第二阶段实现单步回合移动。方向键移动一格，撞墙跳过回合，走向敌人变成攻击，并在 debug UI 显示当前回合、输入方向和规则结果。
+- 第三阶段把地图变成可改写数据。Buffer B 保存 tile/item，支持拿钥匙、吃食物、触发陷阱、开门和敌人死亡后改写地图状态。
+- 第四阶段分离规则与绘制。Buffer C 负责背景 tile，Buffer D 负责前景角色/敌人/sprite，Image pass 合成 fog-of-war、血条、XP、钥匙、日志和 UI。
+- 第五阶段补玩家反馈。加入战斗日志、伤害飘字、level up、死亡状态和按键提示，确认每个规则变化都能被玩家读到。
+- 第六阶段做调试面板。显示关键状态 texel 的数值、当前地图 tile、敌人数量、fog-of-war 可见格和最近日志条目。shader 小游戏的第一学习对象是状态协议，不是像素画面。
+- 第七阶段做运行复现流程。记录从初始化黑场到可玩状态需要的帧数、按键输入、feedback warm-up 和资源纹理，解释为什么单帧预览可能只看到黑场或 UI 一角。
+- 第八阶段写运行边界。前端复现需要键盘输入、feedback warm-up 和纹理输入；musicstream 只影响声音体验，核心学习是 shader 游戏状态机和 tile/sprite 分层。改玩法先改 Buffer A 规则，改画风再改 C/D/Image。
 
 ## 质量审计记录
 

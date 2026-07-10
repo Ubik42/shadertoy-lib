@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000151-ldB3Rz-Larval
 thumbnail: assets/love-top-1000/000151-ldB3Rz-Larval/thumbnail.jpg
 render_sample: artifacts/render-samples/ldB3Rz-Larval.png
 deep_status: reviewed_visual_and_code_cc_by_nc_sa_3
-draft_source: curation/generated/shaders/ldB3Rz-Larval.md
 ```
 
 ## 视觉判断
@@ -60,11 +59,39 @@ Larval 是一个 KIFS 外星分形发光体。它用折叠迭代生成软膜状�
 
 Cubemap 反射提供冷色环境，是这篇区别于纯分形公式图案的地方。抽象物体一旦反射外部环境，就会更像在空间里存在。它适合和 Mandelbox/Menger 等硬边分形对比：Larval 更强调半透明、有机、发光的材质感。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 为 KIFS 章节补 `abs -> scale -> offset -> rotate` 的迭代示意。
 - 把 orbit trap 上色和 closest-ratio 外发光分开讲，避免混成一个“bloom”概念。
 - 在前端输入信息中标注 cubemap 对冷暖关系的重要性。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：火焰、极光、闪电、等离子与能量线、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：核心样本。
+
+学习说明：
+
+Larval 是一个 KIFS 外星分形发光体。它用折叠迭代生成软膜状三维结构，用 orbit trap 值驱动内部橙色亮点和发光，再用 cubemap 反射制造冷色环境包围感。适合学习分形折叠、低步数 raymarch、轮廓 glow 和环境反射调色。
+
+学习要点：
+- `GetSceneDistance` 的 KIFS 循环要拆成 `abs` 折叠、缩放、偏移、旋转和累计缩放还原；软膜状形体不是噪声贴图，而是坐标空间反复折叠后的球面边界。
+- orbit trap 的 `fTrap` 是内部橙色亮点和发光纹理来源，应和普通表面色、bloom 后期区分开讲。
+- `Raycast` 记录 `distance / t` 的最小值，即使没有真正命中表面，也能在轮廓附近形成 closest-ratio glow。
+- cubemap 反射负责冷色环境包围感，让抽象分形体从“公式图案”变成空间中的发光雕塑。
+- 它的透明、半透明和内部发光都是视觉近似，不是物理折射体积；学习时应关注“分形几何 + trap 发光 + 环境反射”的组合。
+
+练习方向：
+- 先写一个只含 4 到 6 次 `abs -> scale -> offset -> rotate` 的 KIFS 球距离，并逐步增加到原作层数。每一轮折叠都会把空间拷贝、缩放和重新偏移，层数少时结构粗，层数多时才出现软膜状外星分形体。
+- 输出 `fTrap` 灰度图，确认内部亮点来自迭代最小距离，而不是后期噪声。orbit trap 记录迭代过程中点靠近某些区域的程度，它可以驱动内部橙色亮点、发光纹理和色彩变化，和普通 surface color 要分开讲。
+- 单独显示 `distance / t` closest ratio，把命中表面和未命中外发光分成两张调试图。`Raycast` 里记录的 closest ratio 能在未真正命中表面时产生轮廓 glow，这是它看起来半透明、发光、柔软的重要原因。
+- 关闭 cubemap 反射后只看橙色内发光，再恢复 cubemap 对比冷暖关系，理解环境贴图对抽象体空间感的影响。没有 cubemap 时它更像公式发光图案；加入冷色环境反射后，分形体被放进一个更可信的空间中。
+- 把材质改成不透明岩块版，比较同一 KIFS 形体在发光体和硬表面中的读法差异。不透明版会突出法线、阴影和轮廓，发光版会突出内部 trap 和 halo。这个对照能帮助区分几何结构和材质解释。
+- 保留 CC BY-NC-SA 约束和 cubemap 依赖说明；它的透明和内发光是视觉近似，不是物理折射体积。复用时应学习 KIFS + orbit trap + closest-ratio glow 的组合，而不是当作真实透明材质模板。
+- 增加 KIFS iteration inspector。逐轮显示 `abs` 折叠、scale、offset、rotate、累计缩放、折叠后半径和最终距离估计。
+- 做 orbit-trap 发光面板。`fTrap`、内部亮点、橙色 emissive、普通 surface color 和 post bloom 分开显示，避免把 trap 发光误解成后期。
+- 建 closest-ratio glow 调试。命中距离、`distance/t` 最小值、未命中外发光、轮廓 halo 和真实表面高光并排比较。
+- 做 cubemap 环境影响对照。关闭 cubemap、只看反射、只看内发光、冷色环境+橙色发光、硬表面材质五版比较空间感。
+- 前端展示建议：提供 KIFS-fold stepper、orbit-trap heatmap、closest-ratio glow viewer、cubemap reflection toggle、material-interpretation compare 和 CC BY-NC-SA badge。
 
 ## 质量审计记录
 

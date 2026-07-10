@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000130-Xttcz2-Volumetric_Overcast_Clouds
 thumbnail: assets/love-top-1000/000130-Xttcz2-Volumetric_Overcast_Clouds/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_textureless_overcast_clouds
-draft_source: curation/generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md
 ```
 
 ## 视觉判断
@@ -49,17 +48,11 @@ Pass 结构如下：
 - 光照是简化高度亮度，不像多 pass 体积云那样沿太阳方向采样 shadow。
 - 相机和云层结构较固定，主要适合作为 overcast sky 背景案例。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 与 `VOLUMETRIC CLOUD` 和 `Real time PBR Volumetric Clouds` 做三者对比：textureless overcast、单朵 atlas 云、云海大气。
 - 记录 `cld_coverage`、`cld_thick`、`cld_march_steps` 对画面的影响。
 - 如果做实时应用，可评估把噪声换成 atlas 或低分辨率体积 buffer。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md`
-- Local folder: `assets/love-top-1000/000130-Xttcz2-Volumetric_Overcast_Clouds`
-- Thumbnail: `assets/love-top-1000/000130-Xttcz2-Volumetric_Overcast_Clouds/thumbnail.jpg`
 
 ## 二次复查记录
 
@@ -80,6 +73,29 @@ Pass 结构如下：
 ### 学习建议
 
 读它时先看 `volume_sampler_t` 和 `integrate_volume`，把体积积分的数据结构理解清楚，再读 `density_func` 和 coverage。改效果时优先调 `cld_coverage`、`cld_thick`、`cld_march_steps` 和 `cld_absorb_coeff`，这四个参数分别控制阴天程度、云层厚度、质量成本和吸收强度。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照。难度 4，定位：教程样本。
+
+学习说明：
+
+一个 textureless overcast volumetric cloud shader。它用内置 simplex/fbm 噪声生成大面积云层密度，在单 pass 中沿视线做 50 步 Beer-Lambert 积分，再和解析天空色混合，形成厚云遮天的效果。
+
+学习要点：
+- 体积云不一定需要 noise texture；内置 simplex/fbm 可直接生成密度。
+- 用 coverage 阈值控制密度，可以快速从碎云切到阴天云层。
+- volume_sampler_t 把 transmittance、color、alpha 封装起来，便于复用积分逻辑。
+- horizon cutoff 可以减少低角度 raymarch 的边界问题。
+
+练习方向：
+- 第一阶段读 `volume_sampler_t`。把 origin、position、height、吸收系数、透过率 `T`、累积颜色和 alpha 逐项画成 debug，先理解体积积分器保存了哪些状态。
+- 第二阶段单独实现 `density_func()`。用 textureless simplex/fbm、风向偏移、高度 remap 和 `cld_coverage` 控制厚云密度，输出噪声值、coverage mask 和最终 density。
+- 第三阶段做云层 slab 积分。在 `render_clouds()` 中按 `cld_thick / cld_march_steps` 做 50 步采样，逐步调用 `integrate_volume()` 更新 Beer-Lambert 透过率，并记录每步 alpha 增量。
+- 第四阶段拆光照近似。比较 `illuminate_volume()` 的高度亮度、太阳方向项、环境色和 horizon cutoff 对阴天云层厚度、明暗层次和边缘伪影的影响。
+- 第五阶段整理参数表。系统调 `cld_coverage`、`cld_thick`、`cld_march_steps`、`cld_absorb_coeff`、风速和噪声尺度，整理碎云、厚云、阴天三档参数。
+- 第六阶段和其它云案例对照。把它与有 noise texture 的云、单朵英雄云、生产级 sky LUT 云分开比较，明确本例优势是无纹理厚云层骨架，短板是缺少太阳方向 shadow ray 和高阶散射。
+- 第七阶段做性能练习。把步数从 16、32、50、80 逐档调整，观察遮挡厚度、噪声、banding 和帧率变化，为前端预览准备质量档位建议。
 
 ## 质量审计记录
 

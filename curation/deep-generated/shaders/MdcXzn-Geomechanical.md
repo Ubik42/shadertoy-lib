@@ -47,11 +47,46 @@ deep_status: reviewed_visual_and_code
 
 着色层也有教学价值。它使用两路距离场软阴影、两次带 jitter 的 DFAO，以及简化 Cook-Torrance 风格高光来塑造陶瓷/塑料感。`TRACE_zprime` 先与几何上界平面求交，减少从远处天空一路 march 的浪费；`RAYMARCH_isosurface` 还做了过冲补偿，应结合周期距离场容易 overstep 的问题讲解。源码标注为 Creative Commons Non-commercial，手册中保留学习分析即可。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：复杂 SDF 工程、六边形重复、圆角棱柱、DFAO、距离场软阴影、PBR 近似、Catmull-Rom 相机。
 - 手册中应把它作为“单 pass 工程化组织”示例，重点讲模块边界和调试枚举。
 - 可补一个结构图，把 `DF_composition -> TRACE_geometry -> MAT_apply -> POST_ProcessFX` 串起来。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照。难度 4，定位：参考样本。
+
+学习说明：
+
+一个工程化的距离场六边形柱阵。它以圆角 hex prism 为基础 primitive，组合 raymarch、DFAO/DFSS、塑料 PBR 和雾化后期，生成密集的 geomechanical 地表。
+
+学习要点：
+- 把 camera、trace、material、postprocess 分层，是复杂单 pass shader 可维护的关键。
+- 圆角六边形柱体适合构造蜂窝、机械地貌和 sci-fi 地板。
+- DFAO/DFSS 可以在没有 shadow map 的 SDF 场景中提供扎实接触阴影。
+- PBR 函数即使用简化灯光，也能让程序几何避免“纯 demo 灰模”。
+
+练习方向：
+- 第一阶段实现六边形 primitive。写 `DF_repeatHex()` 和 `DF_RoundedHex()`，用单个圆角六棱柱显示局部坐标、anchor、边缘圆角、顶面/侧面距离。
+- 第二阶段组合机械地表。在 `DF_composition()` 中叠两组错位六边形重复层，用高度动画、层级 id 和间隙控制生成 geomechanical 起伏，并输出对象 id 调试图。
+- 第三阶段优化追踪入口。用 `TRACE_zprime()` 先与几何上界平面求交，再进入 `RAYMARCH_isosurface()`；对比无裁剪、有裁剪、过冲补偿三版的步数和漏命中。
+- 第四阶段拆阴影与 AO。分别打开 `RAYMARCH_DFAO()`、`RAYMARCH_DFSS()`、jitter 和软阴影半径，观察接触阴影、缝隙暗部和机械厚重感的来源。
+- 第五阶段恢复材质与镜头。加入 `MAT_Plastic()`、高光粗糙度、雾、vignette/gamma 和 Catmull-Rom 相机路径，把灰模推进到塑料/陶瓷机械地貌。
+- 第六阶段写架构边界。按 camera、trace、distance field、material、postprocess 分层记录单 pass 大型 SDF 工程结构；源码含 NC 授权，复用或商业化需避开限制。
+- 做模块调用图：从 `ANIM_main/CAM_*` 到 `TRACE_zprime/TRACE_main`，再到 `DF_composition`、`MAT_Plastic` 和 `POST_ProcessFX`。这篇的学习重点之一是单文件如何维持工程边界。
+- 建立六边形重复调试页：显示世界坐标、hex cell anchor、局部坐标、两组错位重复层和最终高度。重复空间中保留对象身份，是它区别于普通 `mod` 平铺的关键。
+- 做 raymarch 成本表：无上界裁剪、`TRACE_zprime` 裁剪、过冲补偿、开启 AO、开启软阴影五种模式分别记录步数和画面差异。机械地貌的厚重感和成本绑定很紧。
+- 输出材质贡献图：基础 diffuse、Fresnel、高光、DFAO、DFSS、fog 和 postprocess 分开显示。PBR 近似要说明每一层如何把灰色柱阵变成陶瓷/塑料质感。
+- 前端学习视图建议提供“几何重复、trace 诊断、AO/阴影、材质、最终镜头”五个 tab，避免只把它当作一张六边形图案看。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为复杂单 pass SDF 工程架构案例。前端要按 camera/animation、trace、distance field、material、postprocess 五个 tab 组织，而不是只显示六边形柱阵截图。
+- 几何调试应覆盖 `DF_repeatHex`、hex cell anchor、局部坐标、两组错位重复层、`DF_RoundedHex` 边缘圆角和最终 height/id。重复空间中保留对象身份是它区别普通 `mod` 平铺的关键。
+- trace 诊断要有成本表：无上界裁剪、`TRACE_zprime` 裁剪、过冲补偿、开启 DFAO、开启 DFSS 五种模式的步数和画面差异。复杂机械地貌的画质与成本绑定紧密。
+- 材质贡献要分层显示：基础 diffuse、Fresnel、高光、DFAO、DFSS、fog、vignette/gamma。这样用户能看到 PBR 近似如何把灰色柱阵变成陶瓷/塑料机械感。
+- 前端展示建议：做成“Geomechanical SDF 工程拆解台”，包含模块调用图、六边形重复调试、trace 成本诊断、AO/软阴影、PBR 材质分层、相机路径和 NC 授权提示。
 
 ## 质量审计记录
 

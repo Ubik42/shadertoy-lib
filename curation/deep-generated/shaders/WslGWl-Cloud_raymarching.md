@@ -45,11 +45,37 @@ deep_status: reviewed_visual_and_code
 
 `USE_LIGHT` 宏打开后会沿太阳方向再采 6 次 `scene(lp)`，得到光路透射率 `Tl`，再把 `T*Tl` 乘进光色。默认关掉光照反而更利于教学：先只看密度和 alpha 积分是否正确，再单独开启 light marching 观察云内阴影。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：体积云入门、density field、固定步长积分、transmittance、absorption、light marching。
 - 手册中应把它和 Perlin-Worley shape texture 放在相邻小节：一个讲密度资产，一个讲体积积分。
 - 需要补图说明 `ray sample` 与 `light sample` 是两条不同积分路径。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照。难度 2，定位：教程样本。
+
+学习说明：
+
+一个教学型体积云 marcher。它用 FBM 密度函数定义球状云团，沿视线固定步长积分密度和透射率，必要时再沿太阳方向做短距离 light marching，展示云体渲染中 density、absorption、transmittance 和 opacity 的基本关系。
+
+学习要点：
+- 初学体积云时，把 scene 明确写成密度函数，不要和 SDF distance 混淆。
+- 固定步长 raymarch 更容易解释体积积分，适合作为教学版本。
+- 光照 marching 可用宏开关独立打开，先验证 density/alpha 再加光。
+- 透射率低于阈值时 early out 是体积渲染的重要优化。
+
+练习方向：
+- 先只显示 `scene(pos)` 的密度值，明确它返回的是 density-like 标量，不是 SDF 距离。这个区别很重要：SDF raymarch 可以按距离安全前进，而云体 raymarch 通常用固定步长或抖动步长积分密度。把密度直接输出成灰度，有助于观察球形衰减和 fbm 噪声如何共同形成云团。
+- 实现 64 步固定步长 view raymarch，逐步记录 `tmp = density/sampleCount`、透射率 `T` 和白色云贡献。每一步都不是“命中表面”，而是采样一小段体积并累积颜色与透明度。练习时可以把第 8、16、32、64 步分别输出，观察云从稀疏雾气到厚云的形成过程。
+- 加入 `absorption`、`opacity` 和 `T` 阈值 early-out，观察厚云中采样如何提前终止。`absorption` 控制光在体积中被吃掉的速度，`opacity` 控制每次密度对 alpha 的贡献，`T` 越低说明视线剩余透射率越少。early-out 是体积渲染的常见优化，但阈值过高会让云内部显得硬、断层明显。
+- 打开 `USE_LIGHT`，沿太阳方向做 6 步 light marching，比较 ambient-only 云和带 `Tl` 透光阴影的云。这里的 light marching 是从当前采样点朝光源方向估计遮蔽，不是完整多重散射。它能显著提升云的厚度和方向感，但也会增加成本，并可能在低步数下产生条带。
+- 在固定步长基础上加入起点 jitter 或步数变化，观察 banding、噪声和云边缘稳定性的取舍。固定步长画面稳定但容易有层纹，jitter 能打散层纹但会引入噪声；如果再加时间累积或蓝噪声采样，就能把这个入门云 shader 扩展成更接近实时引擎体积云的练习框架。
+- 增加 density vs distance 对照。相同 `scene(pos)` 输出密度图、误当 SDF 的错误步进图和正确固定步长积分图，强化体积云第一课的概念边界。
+- 做 view ray sample log。选中像素列出 64 步位置、density、`tmp`、`T`、贡献和 early-out 点，直接展示颜色如何从积分累积出来。
+- 建 light marching 双路径图。view ray sample 与 sun ray sample 分开画，显示 `T` 和 `Tl` 的组合关系，避免把光照采样误解成主 ray。
+- 做步数/jitter 扫描。32/64/128 步、无 jitter/随机 jitter/蓝噪 jitter 的层纹、噪声和成本矩阵。
+- 前端展示建议：提供 density field viewer、sample log table、transmittance graph、light-march toggle、jitter/step compare 和“入门云非天气系统”提示。
 
 ## 质量审计记录
 

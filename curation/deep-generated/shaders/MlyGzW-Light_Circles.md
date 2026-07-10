@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000116-MlyGzW-Light_Circles
 thumbnail: assets/love-top-1000/000116-MlyGzW-Light_Circles/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_minimal_eclipse_halo_deep
-draft_source: curation/generated/shaders/MlyGzW-Light_Circles.md
 ```
 
 ## 视觉判断
@@ -89,6 +88,38 @@ Light Circles 是一个 19 行极简日食 halo shader。它用 `distance(normal
 `distance(normalize(uv), uv)` 是很好的短公式教材。`normalize(uv)` 找到同方向单位圆上的点，和当前 `uv` 的距离就是径向离圆边有多远；倒数后，圆边自然成为高亮环。这个公式比一开始写多个 `smoothstep` 更能说明为什么边界附近会亮。
 
 它也适合拿来讲工程补全：真实项目里会给分母加 epsilon、做 clamp/tone mapping、加抗锯齿和曝光控制。但教学顺序应该先保留这个裸公式，让读者看到奇异值带来的 halo，再逐步加安全处理。这样比直接给出完整 bloom pipeline 更生动。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度。难度 1，定位：案例样本。
+
+学习说明：
+
+Light Circles 是一个 19 行极简日食 halo shader。它用 `distance(normalize(uv), uv)` 得到像素到单位圆边缘的距离，再用倒数函数把圆边变成强光环；圆盘内部通过第二个带鼠标偏移的倒数距离项调制，形成 Sun/Moon 式遮挡感。它的学习价值在于展示“发光”可以先从距离函数的奇异值开始理解。
+
+学习要点：
+- 极简 halo 可从 1 / distanceToEdge 开始，再逐步加 clamp 或 tone mapping。
+- distance(normalize(uv), uv) 是快速求单位圆边距离的短写法。
+- 鼠标 offset 可以把静态圆盘扩展成可交互遮挡/双圆关系。
+- 这种写法适合教学概念，不需要一开始引入 bloom。
+
+练习方向：
+- 第一阶段先画距离函数本身。输出 `distance(normalize(uv), uv)` 的灰度图、等值线和数值范围，确认它近似表示像素到单位圆边缘的径向距离；同时观察中心点附近 `normalize(0)` 的数值风险。
+- 第二阶段比较三种 halo 生成方式。把 `1/distance`、`1/(distance + epsilon)`、`smoothstep` 圆环并排显示，记录奇异光环、稳定性、边缘硬度、亮度峰值和过曝风险。
+- 第三阶段加入安全亮度控制。逐步添加 epsilon、clamp、曝光、gamma 和简单 tone mapping，观察裸倒数公式如何从概念演示变成可控光环；这一步适合建立“发光不等于无限亮”的工程直觉。
+- 第四阶段实现双圆遮挡。用鼠标 offset 或默认偏移生成第二个圆边距离项，观察两个圆盘偏心、重合、掠过时的日食感；把鼠标为零时的默认状态也做出来，保证前端无交互时仍可展示。
+- 第五阶段补抗锯齿。用 `fwidth` 扩展边缘宽度，或做少量超采样，专门处理圆边 aliasing 和过曝闪烁；比较不同分辨率、缩放和圆半径下的稳定性。
+- 第六阶段做形状扩展。把单位圆换成椭圆、圆角矩形、多个圆点或偏心轨道，保持倒数距离发光逻辑不变；学习距离函数如何从一个 halo 扩展成 UI 光圈、标记点和抽象天体。
+- 第七阶段和 bloom/体积光对照。把该 shader 的直接距离发光、后处理 bloom、raymarch 近场发光放在一起比较，明确它是最小 2D shaping 公式，不包含真实散射或镜头光学。
+- 最后在说明中标清边界：它不是物理日食、大气散射、真实天体细节或完整 bloom pass，而是帮助理解距离函数奇异值如何产生发光峰值的入门案例。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为 2D 距离奇异值 glow 入门。前端要先显示 `distance(normalize(uv),uv)` 灰度图和等值线，再显示倒数光环。
+- 稳定性实验要可见：裸 `1/d`、`1/(d+epsilon)`、clamp、曝光、gamma、tone mapping 和 `fwidth` 抗锯齿对照。
+- 双圆遮挡要拆：主圆边距离、offset 圆边距离、圆内条件、鼠标偏移和最终日食感。
+- 应与 bloom/体积光对照：直接距离发光、后处理 bloom、raymarch 发光三种路线的成本和物理含义要分清。
+- 前端展示建议：做成“Light Circles 最小 Halo 公式页”，包含距离场、倒数奇异值、安全亮度控制、双圆交互、AA 对照和非物理日食提示。
 
 ## 质量审计记录
 

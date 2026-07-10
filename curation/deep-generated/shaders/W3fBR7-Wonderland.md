@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000128-W3fBR7-Wonderland
 thumbnail: assets/love-top-1000/000128-W3fBR7-Wonderland/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_wonderland_sdf_diorama
-draft_source: curation/generated/shaders/W3fBR7-Wonderland.md
 ```
 
 ## 视觉判断
@@ -62,17 +61,35 @@ Pass 结构如下：
 
 传送门实现也值得拆。它不是递归渲染另一个世界，而是在 ray 穿过圆盘后切换 `inside` 状态，后续 `map()` 从 `mainWorld` 切到 `portalWorld`。这种状态切换比真正递归便宜很多，也足以表达“门后世界”。注释中的 AI 辅助创作信息应作为来源背景保留，但教学重点仍然是对象拆分、bitmask 裁剪和 portal 状态机。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 做对象结构图：mainWorld、portalWorld、角色、城堡、Bifrost、clouds。
 - 单独抽出 bounding box bitmask 优化作为复杂 SDF 场景的工程模式。
 - 若前端支持，应提供对象分层开关或至少列出主要 SDF 子模块。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/W3fBR7-Wonderland.md`
-- Local folder: `assets/love-top-1000/000128-W3fBR7-Wonderland`
-- Thumbnail: `assets/love-top-1000/000128-W3fBR7-Wonderland/thumbnail.jpg`
+主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：SDF 基元、布尔组合与 Raymarching、风格化插画、海报、笔触与非真实感渲染、云、雾、烟与体积积分。难度 5，定位：综合案例。
+
+学习说明：
+
+一个单 pass SDF 童话 diorama。它用大量对象级 SDF 函数搭建 Alice/Wonderland 场景，通过 portal plane 在前景世界和传送门世界之间切换，并用 bounding-box bitmask、材质分支、soft shadow、AO、fresnel 和 glow 维持复杂画面。
+
+学习要点：
+- 大型 SDF 场景应该按对象拆分 sdObject() 和 paintObject()，否则难以维护。
+- ray 级 bounding box bitmask 是降低复杂 SDF map 成本的实用办法。
+- 传送门可用“穿过圆盘后切换 inside/world”的状态实现，不必真的递归渲染。
+- 卡通 diorama 需要几何、材质、轮廓尺度和调色共同设计。
+
+练习方向：
+- 先画对象结构图，把 `mainWorld`、`portalWorld`、Alice、兔子、蘑菇、花、城堡、彩虹桥、云层分别列成节点，并标出每个节点由哪些 `sdObject` 或基础 SDF 组合出来；这个 shader 规模大，第一步是建立语义对象地图。
+- 复刻一个最小 bounding-box bitmask：ray 先粗测对象包围盒，把可能命中的对象位写进 mask，再让 `map()` 只评估对应对象。建议输出 mask bit 数量和被跳过对象数，直观看到大场景 SDF 为什么需要粗裁剪。
+- 单独实现 portal 圆盘穿越状态：先只做一个圆盘和两个颜色不同的世界，ray 穿过圆盘后切换 `inside`，后续查询从主世界切到传送门世界；确认状态切换稳定后，再把 Wonderland 的复杂对象逐步接回。
+- 给每个语义对象输出材质 ID 调试色，确认几何对象和 `calcColor` 分支一一对应。大型卡通 SDF 很容易出现“距离场命中的是 A，颜色分支却按 B 处理”的错位，材质 id 调试是必要步骤。
+- Alice、兔子这类角色对象按“轮廓体块、局部装饰、颜色语义”拆开练习，不要一次追求完整角色；先让头身比例和姿态可读，再加眼睛、衣服、耳朵、配饰，避免局部细节遮蔽整体 silhouette。
+- 场景层级按几何轮廓、材质色块、soft shadow/AO、portal glow 四层逐步打开；每开一层都截图记录，因为这个 shader 的学习价值在于复杂 diorama 的组织方式，而不是某一个孤立公式。
+- 性能练习要单独做：关闭 portalWorld、关闭角色、关闭远景、关闭 shadow/AO，各测一次帧率或采样成本，标出哪个部分是真正瓶颈；这能帮助把“巨大 SDF 场景”拆成可工程化管理的模块。
+- 最后把它归为“语义对象驱动的卡通 SDF 世界”案例：它的亮点是对象拆分、包围盒筛选、传送门状态和材质语义协作，适合学习大型 ShaderToy 场景组织，不适合当成短小公式型 shader 阅读。
 
 ## 质量审计记录
 

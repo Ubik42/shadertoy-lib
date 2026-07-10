@@ -40,11 +40,38 @@ deep_status: reviewed_visual_and_code
 ## 二次复查记录
 
 - 复查日期：2026-07-02
-- 队列原因：P0 来自 musicstream 缺口、demoscene 4k port、pathtracing/madtracing 标签、volumetric 走廊和 Buffer A feedback；需要确认音频是否实际驱动画面。
+- 入库理由：高优先级，原因包括 音乐流缺口、demoscene 4k port、pathtracing/madtracing 标签、volumetric 走廊和 Buffer A feedback；需要确认音频是否实际驱动画面。
 - Pass / 状态结构：Buffer A 是主渲染与时间线层，`map` 用墙体、地面、灯、球体、旋转圆角盒和 vines 组成通道距离场，`pattern` 生成墙面/地面离散纹理，`normal` 做差分法线；主循环进行 150 步左右的第一段 march 和 100 步反射/散射累积，并把当前结果与上一帧 Buffer A 混合。Image pass 只把 Buffer A 拷贝到屏幕。
 - 资源判断：没有模型资源。Image ch1 声明了外部 musicstream，但 Image 代码没有采样该通道，Buffer A 也只读取自身 feedback；缺失音频不会影响当前本地画面，只影响原 Shadertoy 页面可能带的背景播放体验。
-- 当前预览问题：当前截图是完整 intro 的单一时间片，无法表达 24/32/48/64/96/128/160 秒等时间阈值触发的镜头和结构变化。
-- 后续排查动作：导出多个固定时间点的 storyboard；知识库拆“4k intro timeline-driven SDF”“反射/散射累积 + feedback blur”“压缩式 demoscene 场景复用”三个条目。
+- 预览边界：当前截图是完整 intro 的单一时间片，无法表达 24/32/48/64/96/128/160 秒等时间阈值触发的镜头和结构变化。
+- 调试建议：导出多个固定时间点的 storyboard；知识库拆“4k intro timeline-driven SDF”“反射/散射累积 + feedback blur”“压缩式 demoscene 场景复用”三个条目。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧。辅助关联：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、音频、鼠标、键盘与交互控制。难度 5，定位：综合案例。
+
+学习说明：
+
+一个 4k intro 移植的灰度通道 raymarch shader。它用时间驱动的距离场组合走廊、灯箱、圆角盒、栅格和墙面纹理，并通过雾化与后期模糊形成阴暗 crawl-space 镜头。
+
+学习要点：
+- 这篇是 4k intro 式 timeline-driven SDF 走廊，不是音频响应案例。
+- Buffer A 承担主渲染、时间线、feedback 混合和反射/散射累积，Image pass 基本只显示 Buffer A。
+- `map` 由时间阈值驱动走廊、墙体、灯箱、圆角盒、柱子和后续变体，少量 SDF 基元被复用成多个镜头段落。
+- `pattern` 为墙面/地面生成离散纹理，`vines` 用折叠和旋转坐标生成沿空间蔓延的细长结构。
+- 主循环包含约 150 步 march 和约 100 步反射/散射累积，上一帧 feedback 负责残影、模糊和压迫感。
+- musicstream 只是原页面元数据，源码没有采样音频；视觉依赖时间、feedback 和程序距离场。
+- 单帧截图不能代表完整 intro，应按多个关键时间点做 storyboard 审读。
+
+练习方向：
+- 第一阶段做时间线 storyboard。固定 24、32、48、64、96、128、160 秒等关键点导出截图，给每张标注构图、主要几何、亮部位置和镜头运动，先把 4k intro 的段落读出来。
+- 第二阶段拆 `map`。分别输出距离值、材质/对象编号、走廊盒体、灯箱、圆角盒、柱子和后续变体，让读者看到少量 SDF 基元如何被时间阈值重组为多个镜头段。
+- 第三阶段拆墙面和蔓生结构。单独显示 `pattern` 的离散墙面纹理、`vines` 的折叠/旋转坐标、雾量和法线，区分几何、表面图案和空间污损感。
+- 第四阶段复刻一个清晰片段。选一个时间段重写成命名良好的版本：走廊盒体、顶灯、墙面纹理、fog、feedback 分别成函数，作为阅读 demoscene 移植代码的模板。
+- 第五阶段分析 march 与散射成本。把主 march 步数设为 48、96、150，把反射/散射累积设为 0、40、100，截图比较暗部细节、亮部拖尾和空间压迫感。
+- 第六阶段关闭上一帧 feedback。对比无残影、有 feedback、过强 feedback 三种版本，记录运动模糊、亮部拖尾、镜头连续性和画面脏污感的变化。
+- 第七阶段画 pass 流程图。把 Buffer A 主渲染、时间阈值、反射/散射累积、feedback 混合和 Image 显示 pass 串起来，注明 Image pass 基本只是显示结果。
+- 第八阶段写音频边界。说明 musicstream 是页面元数据，源码没有用它驱动画面；本条学习重点是 timeline-driven SDF、压缩代码拆读、feedback blur 和 intro storyboard。
 
 ## 质量审计记录
 

@@ -47,11 +47,45 @@ deep_status: reviewed_visual_and_code
 
 渲染链路也值得教学：先用 `sphIntersect` 限定包围球区间，再在区间内 raycast；命中后用四点法线、软阴影、主光、天光、背光和 Fresnel rim 累积。它是把“空间分布算法”与“完整 SDF 着色”结合得很成熟的示例，但版权说明限制明确，只适合学习分析和链接引用。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：spherical Fibonacci、球面细节分布、capsule SDF、有机星球、软阴影、版权受限学习材料。
 - 手册中应解释为什么不用经纬网：Fibonacci 分布更均匀、极点伪影少。
 - 可与普通 sphere displacement 对比，强调这里是真几何 capsule 簇而非贴图 bump。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照。难度 4，定位：核心样本。
+
+学习说明：
+
+一个基于球面 Fibonacci 分布的有机星球 raymarch shader。它把球面方向映射到最近的 Fibonacci 采样点，在局部坐标中重复 capsule 形状，形成类似秋季树冠/纤维簇的球形结构，再用软阴影和环境遮蔽强化厚度。
+
+学习要点：
+- 这篇是 spherical Fibonacci SDF detailing，不是贴图 bump 或普通星球材质。
+- `inverseSF` 根据方向向量快速估计附近 Fibonacci 样本，避免经纬网在极点堆积。
+- `map` 以基础球为 envelope，再把局部坐标旋到样本点切线空间中生成 capsule 枝条/刺状簇。
+- 多层不同点数和缩放的 Fibonacci 分布叠加，形成秋季树冠、纤维或珊瑚般的球形团簇。
+- `color.w` 跟随距离竞争更新，既表达覆盖/遮蔽，也参与后续假 SSS 与 dome light。
+- `sphIntersect` 先裁出包围球区间，减少复杂球面 SDF 的无效 marching。
+- 源码教育用途限制很强，只能讲算法思想和链接截图，不能纳入可复用代码或训练材料。
+
+练习方向：
+- 先在球面上可视化经纬网分布和 spherical Fibonacci 分布：用点大小或热力图显示单位面积内样本数量，重点观察经纬网在极点密集、Fibonacci 分布更均匀的差别，明确这篇为什么不适合用普通经纬 UV 撒细节。
+- 实现 `inverseSF` 的近邻查询调试色，让每个球面方向显示找到的样本 index、相邻样本距离和切线坐标方向；旋转相机时检查样本归属是否稳定，避免 capsule 簇在边界闪烁。
+- 在每个样本切线空间放一个 capsule，先做单层低点数版本，只输出距离场和命中 capsule id；确认“球面上的枝条/刺”是真几何 SDF，而不是贴图 bump 或颜色噪声。
+- 逐层增加点数、缩放、capsule 长度和半径，观察团簇表面从稀疏刺、珊瑚状纤维到有机球冠的变化；每层都保留单独开关，记录哪一层负责大形、哪一层负责细密覆盖。
+- 加入 `sphIntersect` 包围裁剪、soft shadow、AO、天光/背光和 `color.w` 遮蔽权重，完成完整有机星球读感。把 `color.w` 单独输出，看它如何在距离竞争中表达覆盖和假 SSS 权重。
+- 做性能和授权边界记录。比较低点数、低步数、关闭阴影/AA 与完整版本的差异，同时在文档里保留原作强限制授权：这里只讲 spherical Fibonacci 与 capsule SDF 思路，不把源码当可复用或训练材料。
+- 与普通星球贴图、球面 Voronoi、Mandelbulb 分形做对照，说明本例是 spherical Fibonacci 几何细节，不是材质 bump 或通用行星渲染。
+
+## 学习拆解与前端展示补充
+
+- 学习入口应是“spherical Fibonacci 几何细节”。这篇不是普通星球贴图，而是在球面上均匀撒布 capsule 簇，形成真实 SDF 几何覆盖。
+- 前端应提供分布对照：经纬网撒点、随机球面撒点、spherical Fibonacci 撒点、`inverseSF` 查找结果和切线空间 capsule。这样能解释为什么它不走普通 UV 分布。
+- 调试图建议包括样本 index、最近点距离、切线坐标、单层 capsule id、多层贡献、`color.w` 覆盖权重、sphIntersect 包围区间、raycast 步数和软阴影/AO。
+- 可交互参数建议包括点数层级、capsule 半径/长度、球包围裁剪、步数、阴影、AA、天光/背光和低质量模式。授权限制必须常驻显示，只做算法学习和链接引用。
+- 前端展示建议：详情页做“球面分布实验台”，左侧比较经纬网与 Fibonacci 分布，右侧显示最终有机星球；代码区只展示分析摘要和函数名，不抽取受限源码。
 
 ## 质量审计记录
 

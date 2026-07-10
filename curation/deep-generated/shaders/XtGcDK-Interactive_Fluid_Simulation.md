@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000144-XtGcDK-Interactive_Fluid_Simulation
 thumbnail: assets/love-top-1000/000144-XtGcDK-Interactive_Fluid_Simulation/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md
 ```
 
 ## 视觉判断
@@ -76,7 +75,6 @@ Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的
 - 这是作者自定义的流体算法，不是严格 Navier-Stokes 求解器；物理真实性应客观看作“视觉可用的压力/粒子反馈”。
 - 稳定性和手感依赖分辨率、反馈顺序、注入强度和边界处理；移植到 WebGL/Three.js 时要保留 ping-pong 顺序。
 - 没有鼠标输入时主要靠初始几帧中心 seed 演化，静态预览无法代表交互体验。
-- thumbnail: assets/love-top-1000/000144-XtGcDK-Interactive_Fluid_Simulation/thumbnail.jpg
 - no external media dependency detected
 
 ## 二次复查记录
@@ -91,17 +89,33 @@ solver 的核心不是传统流体方程，而是局部邻域反馈。对中心 
 
 手册中可把它和 `Reaction Diffusion - 2 Pass` 对照：RD 是单标量场的自反馈图案，本篇是多通道状态和多次 solver pass 的动态场。想做 AI 可调用的“液体/烟雾效果模板”时，这篇的关键可复用点是状态布局、pass 顺序、鼠标线段注入和 image pass 独立着色，而不是把它误认为严格物理流体。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 本地 viewer 应测试鼠标拖动路径是否正确写入 `Buffer D`。
 - 可以抽取一个“多 buffer 流体状态布局”文档，作为后续 smoke/ink/liquid 生成的基础模板。
 - 前端源码入口应优先展示 `buffer_a.glsl` 和 pass graph，而不是只展示 image pass。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md`
-- Local folder: `assets/love-top-1000/000144-XtGcDK-Interactive_Fluid_Simulation`
-- Thumbnail: `assets/love-top-1000/000144-XtGcDK-Interactive_Fluid_Simulation/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
+
+学习说明：
+
+Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的基础案例。它不依赖外部纹理，只依赖反馈顺序和鼠标输入；复刻时优先保留状态打包、三次 solver 推进和鼠标 trail 注入，调色可以后置替换。
+
+学习要点：
+- 用 vec4 同时存速度、压力和密度，减少 pass 间数据搬运。
+- 一帧内串联多个同构 solver buffer，可以在不写 compute shader 的情况下增加迭代次数。
+- 鼠标输入不要只作为圆形 splat，可以用当前点到上一帧点的线段距离注入连续笔触。
+- 先求解物理状态，再单独用 image pass 做可视化，便于替换成墨水、烟雾、火焰等不同风格。
+
+练习方向：
+- 第一阶段建立 `vec4` 状态调试。`xy` 显示速度方向和长度，`z` 显示压力灰度，`w` 显示 ink/density，并让 Image pass 可以在这些模式间切换。先确认状态布局清楚，再写 solver。
+- 第二阶段写单 buffer solver。按当前速度回溯采样，读取四邻域 `A/B/C/D`，计算邻域距离偏离 1 的挤压/拉开趋势，再用压力梯度修正速度。这个版本只推进一次，用来观察状态是否会形成稳定流动。
+- 第三阶段串联同构 solver。让 Buffer A/B/C 在一帧内连续推进多次，对比 1 次、2 次、3 次迭代下墨迹卷曲、扩散速度、压力振荡和稳定性。记录多 buffer 顺序对结果的影响，因为移植时 ping-pong 错了会完全变样。
+- 第四阶段实现鼠标线段注入。Buffer D 保存当前和上一帧鼠标点，用点到线段距离 `ln()` 连续写入速度与 ink；快速拖动时检查笔触是否连续，而不是断成一串 splat 点。无输入时保留中心 seed 用来观察自演化。
+- 第五阶段分离可视化。Image pass 只读取最终状态，用密度、速度梯度或 pressure 做紫粉墨迹；再替换成烟、颜料、火焰、能量流三种风格，验证求解 buffer 与显示 pass 分离后，状态系统可以服务多种外观。
+- 第六阶段写物理边界。把它归为视觉流体/压力反馈，不是严格 Navier-Stokes。和 reaction diffusion、标准投影法流体、简单 feedback ink 对照，明确本例可复用的是状态打包、pass 顺序和鼠标 trail 注入。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000127-tlSSDV-Robotic_Arm_Hunting_Lights
 thumbnail: assets/love-top-1000/000127-tlSSDV-Robotic_Arm_Hunting_Lights/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_raytracer_ik
-draft_source: curation/generated/shaders/tlSSDV-Robotic_Arm_Hunting_Lights.md
 ```
 
 ## 视觉判断
@@ -75,10 +74,9 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 - 解析 ray tracer 建模很啰嗦，复杂场景比 SDF 难做对称复用和布尔形变。
 - 没有软阴影、GI 或廉价 AO，作者也在注释中指出这是 ray tracing 相比 SDF raymarching 的成本劣势。
 - 精度问题可能与 GPU 实现相关，源码中也明确提到过 unpredictable precision problems。
-- thumbnail: assets/love-top-1000/000127-tlSSDV-Robotic_Arm_Hunting_Lights/thumbnail.jpg
 - no external media dependency detected
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可作为 analytic primitive intersection、inverse kinematics、non-SDF ray tracer 三个主题的交叉样本。
 - 如果后续做改写，适合替换目标选择和颜色逻辑，保留 IK + primitive intersection 框架。
@@ -101,11 +99,31 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 
 教学时先单独抽出求交库，画出每种 primitive 的输入和输出法线；再讲 IK 如何生成局部坐标。练习可以把机械臂保留、球阵列移除，先做单目标追踪，再恢复 `traceSphereGrid` 学习重复物体加速。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/tlSSDV-Robotic_Arm_Hunting_Lights.md`
-- Local folder: `assets/love-top-1000/000127-tlSSDV-Robotic_Arm_Hunting_Lights`
-- Thumbnail: `assets/love-top-1000/000127-tlSSDV-Robotic_Arm_Hunting_Lights/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交。辅助关联：大型场景组织、材质 ID、模块化与镜头、法线、阴影、AO 与基础光照。难度 5，定位：参考样本。
+
+学习说明：
+
+Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂场景。它用显式 primitive intersection 拼出机器人、球阵列和底座，用解析 IK 让机械臂追踪随机亮球，再用少量反射 bounce、emissive 和硬阴影营造暗场追光效果。它适合学习“非 SDF 的 shader 场景建模”和“在片元着色器中写解析求交库”的工程取舍。
+
+学习要点：
+- 圆柱、圆锥、盒子等解析求交可以替代 SDF，但场景组合会明显更冗长。
+- 对重复网格物体，用 DDA 找候选 cell，再对单个 primitive 求交，能避免暴力遍历。
+- 解析 IK 可以在 shader 中直接驱动机械臂，不必保存骨骼状态。
+- 高反差暗场中，少量 emissive 光源和硬阴影也能建立强空间感。
+
+练习方向：
+- 先单独实现 `iPlane/iSphere/iCylinder/iCone/iBox` 解析求交库，统一返回命中距离和世界法线。这个案例的核心是非 SDF 路线：每种 primitive 都有自己的闭式求交公式，场景组合靠“取最近命中”而不是距离场布尔。
+- 用 `initDynamics()` 根据目标球位置求机械臂水平旋转和三段关节坐标，先只画骨架线验证 IK。机械臂是否可信，首先取决于关节位置和目标追踪是否正确；在接入几何之前，用线段骨架能快速看出长度、角度和运动范围问题。
+- 把骨架局部坐标变换成圆柱、圆锥、盒子和球的组合，注意命中法线从局部旋回世界空间。解析 primitive 往往在局部坐标中求交和算法线，最终 shading 需要世界空间法线；这个坐标来回转换是解析 ray tracer 的常见复杂点。
+- 对地面球阵列实现 `traceSphereGrid()` 的 DDA 候选 cell 穿越，只对可能命中的球调用 `iSphere()`。重复物体不能暴力遍历所有球，DDA 先找射线穿过哪些 cell，再对候选 primitive 求交，是解析几何路线里的重要加速结构。
+- 最后接入 `getLighting/getEmissive/shadowhit` 和固定 3 次镜面反射，比较解析 ray tracer 与 SDF raymarch 在场景组织上的取舍。解析求交精确、步数少，但对象组合更啰嗦；SDF 布尔灵活，但每步都要评估场。这个案例适合放在“不是所有 Shadertoy 3D 都要 raymarch SDF”的章节。
+- 增加 primitive intersection lab。平面、球、圆柱、圆锥、盒子分别显示命中 t、法线、miss 原因和局部/世界坐标转换，作为解析求交库索引。
+- 做 IK 骨架时间轴。目标球、水平旋转、三段关节坐标、可达范围和末端误差逐帧显示，区分运动学正确性与几何渲染正确性。
+- 建 sphere grid DDA 调试。当前 cell、候选球、跳过 cell、命中球和暴力遍历对比次数并排显示，突出重复 primitive 加速策略。
+- 做渲染路径剥离。primary hit、emissive、direct lighting、hard shadow、reflection bounce 1-3 层逐项输出，说明暗场空间感由少量高反差光源组织。
+- 前端展示建议：提供 primitive library browser、IK debugger、grid traversal view、reflection path stack、SDF-vs-analytic comparison 和 CC BY-NC-SA badge。
 
 ## 质量审计记录
 

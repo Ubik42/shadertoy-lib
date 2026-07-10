@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000116-XdycWG-Paroi_Jaune
 thumbnail: assets/love-top-1000/000116-XdycWG-Paroi_Jaune/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_paroi_jaune_multi_buffer_cc_by_nc_sa
-draft_source: curation/generated/shaders/XdycWG-Paroi_Jaune.md
 ```
 
 ## 视觉判断
@@ -69,12 +68,38 @@ Paroi Jaune 应放在“电影感地貌特写 + 多 pass 镜头后期”的分�
 
 教学上可以把它拆成“形体、天气、镜头”三段：形体是导数 FBM 岩壁，天气是云和云影，镜头是 DOF/bloom/ACES。这样比只讲 raymarch 更接近这个 shader 的真实价值。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 二次深读时重点拆 `displacement()`、`clouds()`、`shade()` 和 Image pass 的 DOF/Bloom。
 - 可作为“黄色岩壁/火星地貌/噪声导数岩石”的参考样本。
 - 需要抽检不同分辨率下的 bloom 和景深，避免本地查看器缩放后过糊。
 - 教学书中应和 `Sphere FBM Terrain`、`Terrian` 区分：本条重在固定镜头地貌特写和后期，而不是地形系统。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：Hash、随机、噪声与 fBM、云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
+
+学习说明：
+
+Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导数和 displacement 塑造粗糙岩面，并叠加云层、云影、AO、软阴影和 bump mapping；后续 pass 做 bloom、景深、vignette 与 ACES 调色。适合作为“导数噪声岩石”“景深地貌”“多 pass 后处理”的参考。
+
+学习要点：
+- 用噪声导数生成 displacement，同时辅助法线和材质粗糙感。
+- 主 pass 输出 circle-of-confusion alpha，后处理 pass 可据此做景深。
+- 体积云可以在主渲染阶段混合，也可以用开关控制性能成本。
+- bloom 分成横向和纵向两层，结构简单且便于调整半径。
+- 这条适合按“形体、天气、镜头”三段学习：岩壁 displacement、云/云影、DOF/bloom/ACES。
+- 固定镜头地貌特写和开放地形系统不同，很多参数服务的是构图和电影感，而不是自由漫游。
+
+练习方向：
+- 第一阶段只做岩壁 displacement。实现 `displacement()` 和 `map()`，用导数 fBM 生成黄色岩壁起伏，输出高度、法线、曲率、步数和命中距离。先关闭云、景深和 bloom，确认岩壁形体自身成立。
+- 第二阶段拆粗糙度来源。分别加入导数法线、函数 bump、贴图 bump、AO 和 soft shadow，比较它们对岩壁粗糙度、裂缝、接触暗部和边缘层次的贡献。每层都保留白模和最终材质两张图。
+- 第三阶段建立材质色彩。把黄色基色、暗部赭色、裂缝阴影、边缘高光和高频噪声分开控制，测试偏黄、偏橙、偏灰和偏白四种岩壁风格。这个案例的“Paroi Jaune”读感很依赖色彩统一。
+- 第四阶段加入天气层。打开体积云和云影开关，分别观察无云、低采样云、高采样云、云遮挡和云影投射对构图的影响。记录云层是场景氛围层，不是岩壁形体本身。
+- 第五阶段做 DOF 数据流。Buffer A alpha 写入 CoC，Image pass 用它做景深，对比无景深、适中景深、过强景深和分辨率变化后的模糊边界。把 CoC 单独输出，检查前景/远景焦点是否合理。
+- 第六阶段串联后期。接横向 bloom、纵向 bloom、vignette 和 ACES tone mapping，记录暖黄色高光如何从刺眼变成电影感，以及 bloom 半径对岩壁边缘和云光的影响。
+- 第七阶段做固定镜头构图测试。微调相机高度、焦距、岩壁占屏比例、云位置和景深焦点，观察它作为地貌特写而不是开放地形系统时，哪些参数服务镜头而不是通用漫游。
+- 第八阶段写复用边界。把它定位为“形体、天气、镜头”三段式黄色岩壁特写，不是完整开放世界地形；复用或公开传播时保留 CC BY-NC-SA 提示，并明确性能成本来自多 pass 后期和云层。
 
 ## 质量审计记录
 
@@ -83,8 +108,3 @@ Paroi Jaune 应放在“电影感地貌特写 + 多 pass 镜头后期”的分�
 - 学习价值：适合讲“形体、天气、镜头”三段式自然场景。读者能看到主渲染和后期如何共同塑造电影感地貌。
 - 对照关系：可与 Terrian、Foggy Mountains、Sphere FBM Terrain、体积云和 postprocess bloom/DOF 对照；本例代表地貌特写与镜头包装。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XdycWG-Paroi_Jaune.md`
-- Local folder: `assets/love-top-1000/000116-XdycWG-Paroi_Jaune`
-- Thumbnail: `assets/love-top-1000/000116-XdycWG-Paroi_Jaune/thumbnail.jpg`

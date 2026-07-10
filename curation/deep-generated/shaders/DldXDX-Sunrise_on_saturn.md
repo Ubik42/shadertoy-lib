@@ -47,6 +47,42 @@ Buffer B 是画面成立的另一半。它先做 ACES 近似 tone mapping，再�
 
 手册中可把它和大气散射类条目区分：本篇重点不是物理 sky，而是构图和解析几何组合。可迁移技巧包括：行星球体厚度控制边缘辉光，环作为倾斜平面加径向条纹，球体遮挡产生环影，后处理方向 blur 增强图像冲击力。
 
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：反射、折射、Fresnel 与玻璃/水/晶体、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：核心样本。
+
+学习说明：
+
+一个 CC0 的环状行星日出 shader。它用球体相交、环平面相交和简单折射/反射模拟行星边缘与大气辉光，用多频 sine 生成土星环纹和阴影，再通过 ACES 与旋转方向 blur 做出金色科幻日出。
+
+学习要点：
+- 这篇的核心是解析几何构图：行星用球体相交，环带用倾斜平面相交，后期再强化日出和环光。
+- `planet()` 用大气球的入/出厚度、Fresnel 和折射方向近似行星边缘辉光，不做完整大气散射积分。
+- `rings()` 把半径 `r` 输入多组 sine 生成环带纹理，宽度和明暗都来自径向函数。
+- 行星对太阳方向的 `raySphere2` 遮挡测试能给环带提供简单可信的阴影，是环状行星读感的关键。
+- Buffer B 的 ACES 和旋转方向 blur 是艺术强化层；它不物理，但能显著放大金色日出和环带尺度感。
+
+练习方向：
+- 第一阶段建立解析构图。实现一个球体行星和一个倾斜 ring 平面，分别输出球体命中、平面命中、交点深度、环半径 `r` 和前后遮挡关系。
+- 第二阶段生成环带纹理。用多频 `sin(r*k)` 生成径向条纹，再用半径裁切控制环宽；把主环、暗缝、细条纹、外缘衰减拆成独立通道。
+- 第三阶段加入环影。从 ring 交点朝太阳方向做 `raySphere2` 遮挡测试，给环带加行星阴影，对比无阴影、硬阴影和带边缘软化的版本。
+- 第四阶段做行星边缘辉光。为行星边缘加入大气球入/出厚度、Fresnel、折射方向和日出色，输出厚度、Fresnel 和最终 glow 三张图。
+- 第五阶段区分真实大气和电影近似。用文字和截图说明这里学的是解析边缘光与折射方向近似，不是完整大气散射积分。
+- 第六阶段实现艺术后期。加入 ACES/tone mapping、曝光控制和旋转方向 blur，分别比较几何层、边缘辉光和 blur 对金色日出、尺度感和冲击力的贡献。
+- 第七阶段做参数矩阵。横向改变环平面倾角、太阳高度、环纹频率，纵向改变辉光强度、曝光和 blur 半径，观察哪些参数最影响土星日出识别度。
+- 第八阶段写复用边界。归入解析太空构图、行星环阴影和艺术后期；Buffer B helper 许可来源混杂，复用建议重写小函数并保留构图思路。
+- 做 pass 分离截图：Buffer A 原始几何/环带、Buffer B tone mapped、Buffer B 方向 blur 后、Image gamma 输出四版。这个 shader 的最终质感很依赖后期，必须把几何和后期分清。
+- 建立环影调试图：环带半径纹理、行星遮挡太阳 mask、阴影软化、最终环颜色分别输出。环状行星的可信度很大程度来自环影，不只是环的条纹。
+- 与物理大气散射对照：列出缺少的光学厚度积分、多重散射、环粒子散射和真实曝光响应。学习价值在解析构图与电影后期，不在天体物理。
+
+## 学习拆解与前端展示补充
+
+- 增加 ringed-planet geometry viewer。显示行星球体、大气球、环平面、太阳方向、球体入/出点、环面交点和遮挡顺序。
+- 做 ring-texture-and-shadow panel。分层输出半径 `r`、多频 sine 环带条纹、暗缝、外缘衰减、行星遮挡太阳 mask 和最终环影。
+- 建 atmosphere-edge approximation lab。展示大气厚度、Fresnel、折射方向、边缘辉光、日出色和与完整大气散射积分的缺口。
+- 做 postprocess-directional-blur split。对比 Buffer A 原始几何、ACES 后、30 次旋转方向 blur 后、Image gamma 输出，说明最终冲击力来自艺术后期。
+- 前端展示建议：提供 BufferA/BufferB/Image pass split、planet/ring intersection overlay、ring shadow debug、atmosphere edge channels、directional blur radius controls、physics-vs-cinematic note、CC0/mixed-helper badge 和“解析行星环构图 + 艺术 blur 非完整天体物理模拟”提示。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 ringed planet analytic composition / atmospheric edge approximation / postprocess directional blur。它是一个 CC0 科幻构图 shader，核心是用球体、平面、径向环纹和后期 blur 组织画面，而不是天体物理或真实大气模拟。

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000137-ldj3Wh-Quadratic_Bezier_-_distance
 thumbnail: assets/love-top-1000/000137-ldj3Wh-Quadratic_Bezier_-_distance/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_mit
-draft_source: curation/generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md
 ```
 
 ## 视觉判断
@@ -54,17 +53,11 @@ Pass 结构如下：
 - 场景只有单束曲线和地面，不包含通用曲线编辑或多对象数据结构。
 - 纹理输入会影响材质观感；如果没有该 texture，曲线仍能渲染，但 bump 和颜色会弱很多。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 把 `sdBezier()` 单独拆成数学说明卡，解释三次方程求最近参数的分支。
 - 做一个本地 variant：固定控制点可视化、显示曲线骨架和最近点参数。
 - 和其它 SDF primitive 条目建立“解析距离函数”专题索引。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md`
-- Local folder: `assets/love-top-1000/000137-ldj3Wh-Quadratic_Bezier_-_distance`
-- Thumbnail: `assets/love-top-1000/000137-ldj3Wh-Quadratic_Bezier_-_distance/thumbnail.jpg`
 
 ## 二次复查记录
 
@@ -85,6 +78,32 @@ Pass 结构如下：
 ### 学习建议
 
 读它时先把 `sdBezier` 单独拿出来画 2D 最近点图，再回到 3D 场景。真正复用时要注意半径变化会让距离不再严格保守，复杂曲线或更大 bump 下需要检查 raymarch 步长安全性。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：相机射线与解析几何求交、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照。难度 4，定位：教程样本。
+
+学习说明：
+
+一个用解析二次 Bezier 距离函数构造三维有机曲线的 raymarch shader。它把曲线最近点、连续段生成、曲线表面 UV、纹理位移、法线、阴影和 AO 放在一个单 pass 里，是学习“程序曲线变成可渲染 SDF”的高价值样本。
+
+学习要点：
+- 3D 二次 Bezier 每段位于一个平面，可以复用 2D Bezier 最近点公式求距离。
+- 曲线建模可以用“上一段终点和切线外推 + hash 随机偏转”生成连续分叉感。
+- mapDUV() 这类同时返回距离和局部参数的函数，适合后续贴图、条纹、环向花纹和程序材质。
+- 先用 iBox() 裁剪 raymarch 区域，可以避免远处大量无效步进。
+
+练习方向：
+- 把 `sdBezier(pos,A,B,C)` 单独做成 2D 可视化：显示三个控制点、二次 Bezier 曲线、最近点参数 `t` 和到曲线的 unsigned distance。这个练习要把解析最近点求解和“把曲线采样很多点取最小值”的粗暴方法放在一起比较，直观看到解析方法的精度和稳定性。
+- 分别测试单根分支和三根分支的最近点求解，移动控制点让曲线从平缓到强弯曲，观察三次方程分支对最近点的影响。二次 Bezier 到点的最近距离会转化为三次方程，曲率和点的位置会改变候选根数量；学习重点是如何筛选 `t` 落在 `[0,1]` 内的候选，并取真正最小距离。
+- 用“上一段终点和切线外推 + hash 随机偏转”连续生成 8 段三维二次 Bezier 软管，并让半径沿段序或曲线参数渐变。这样可以得到类似树枝、触手、血管、藤蔓的有机结构。先只输出距离场，再逐步接入法线、阴影和材质，避免一开始就被复杂外观掩盖几何逻辑。
+- 让 `mapDUV` 同时返回距离、曲线参数和环向角，接入条纹、环向花纹或纹理 bump，确认材质确实沿曲线局部坐标流动。曲线参数可以做纵向条纹，环向角可以做绕管花纹，两者组合后能验证局部 UV 是否稳定。若 bump 修改过强，要观察它是否破坏距离场的保守性。
+- 给曲线束加 `iBox` 包围盒裁剪，并比较无裁剪、只有地面、包围盒内 raymarch 三种模式的步数和漏判风险。包围盒裁剪的价值是把 raymarch 限制在曲线可能存在的空间内，但盒子过紧会漏掉 bump 或半径变化，过松则优化有限。这个案例适合学习“解析距离 + 局部裁剪 + 有机程序建模”的组合。
+- 增加 `sdBezier` 数学卡。显示控制点、候选根、有效 `t`、最近点、距离和三根/单根分支，让二次曲线距离成为独立可复用知识点。
+- 做 2D/3D 映射对照。先在曲线平面内解最近点，再显示 3D 点投影、环向角和最终管状半径，说明 3D 二次 Bezier 段仍可借用 2D 公式。
+- 建连续段骨架面板。8 段控制点、切线外推、hash 偏转、半径变化和段序颜色同屏显示，帮助理解有机软管不是手工模型。
+- 做 SDF 保守性诊断。半径变化、纹理 bump、步长缩放、漏穿位置用热力图标记，提醒该距离在强改造后可能不再安全。
+- 前端展示建议：提供 Bezier distance explorer、candidate-root viewer、segment skeleton debugger、curve UV inspector、bounding-box step compare 和 MIT badge。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000137-t3cfWf-Music_-_Always_With_Me
 thumbnail: assets/love-top-1000/000137-t3cfWf-Music_-_Always_With_Me/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_sound_fanart_rights_sensitive
-draft_source: curation/generated/shaders/t3cfWf-Music_-_Always_With_Me.md
 ```
 
 ## 视觉判断
@@ -75,10 +74,9 @@ Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SV
 - Image pass 的 path data 是针对这张图手工生成的，换图需要重新矢量化和编码。
 - Sound pass 虽然纯程序生成，但乐谱来源和旋律本身需要单独考虑版权。
 - 作者注释也说明钢琴模拟听感仍偏木琴，缺少桥/琴体共振；音色学习价值高，但不是高保真物理钢琴。
-- thumbnail: assets/love-top-1000/000137-t3cfWf-Music_-_Always_With_Me/thumbnail.jpg
 - no external media dependency detected
 
-## 后续复查重点
+## 教学拆解建议
 
 - Web 查看器应给这篇显示 sound pass 播放入口，同时标出 rights-sensitive。
 - 可拆成两个学习条目：`Bezier path SDF rendering` 和 `procedural piano from encoded score`。
@@ -102,11 +100,34 @@ Image pass 注释说明画面来自手工 InkScape 矢量化，数据为 845 个
 
 教学手册应拆成两节：先用一个小三次 Bezier path 讲 winding fill 和 SDF AA，再用三四个音符讲 `kMusic` 编码和 `piano` 合成。完整条目适合作为最终案例，不适合作为入门直接阅读。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/t3cfWf-Music_-_Always_With_Me.md`
-- Local folder: `assets/love-top-1000/000137-t3cfWf-Music_-_Always_With_Me`
-- Thumbnail: `assets/love-top-1000/000137-t3cfWf-Music_-_Always_With_Me/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制。辅助关联：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、风格化插画、海报、笔触与非真实感渲染。难度 5，定位：参考样本。
+
+学习说明：
+
+Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”。它是 audiovis shader，但不是可自由复用的素材库条目。
+
+学习要点：
+- 静态矢量插画可以编码成 path 数组，shader 端用 Bezier 距离和 winding number 实时填色。
+- 每条 path 先做 bounding box 剔除，可以避免对所有 Bezier 都计算距离。
+- SDF 距离 + winding fill 适合在 fragment shader 中做干净的线稿/扁平色块抗锯齿。
+- 乐谱可用 delta/sustain/note 的紧凑整数格式存储，在 Sound pass 中按时间流式解码。
+
+练习方向：
+- 先用一个自制小 Bezier 图形练习 path 编码：整数数组 -> `getNode` 解码 -> Bezier 细分 -> winding fill；不要从具体 fan-art 图像开始。
+- 给每条 path 加 bounding box 剔除，再比较全量曲线求距和剔除后的成本；矢量插画 shader 的瓶颈通常是路径数量。
+- 用 `smoothstep` 把曲线距离变成抗锯齿填色，拆出线稿、填充、winding、bbox 命中四个 debug 视图。
+- 用 4 个音符构造最小 `kMusic`，练习 delta time、sustain、MIDI note 和力度扰动解码；先验证乐谱流式读取，再扩展曲子。
+- 单独实现 `piano` 的谐波、非谐性、detune 和 hammer transient，并分别开关；理解音色不是单个正弦，而是一组随时间衰减的谐波。
+- 把图像路径系统和声音乐谱系统画成两张流程图：Image pass 负责矢量重绘，Sound pass 负责程序钢琴，两者都是内嵌数据驱动。
+- 做一个原创图标 + 原创短旋律的安全改写练习，保留机制但替换 fan-art 图像和电影歌曲语境。
+- 文档中标注 rights-sensitive：具体图像、旋律和乐谱不应复用；学习目标是 path 编码、winding fill、乐谱解码和程序钢琴模型。
+- 增加 path 数据解码面板。选中一条 path 时显示原始 int、颜色、Bezier 数量、bbox、解码控制点和 winding 贡献，帮助理解 SVG-like 数据如何进入 shader。
+- 做 Bezier 细分误差测试。比较 4、8、10、20 段细分下的曲线距离、边缘 AA 和性能，说明完整插画成本来自大量路径与分段。
+- 做 Sound pass 最小谱例。用 4 个原创音符展示 delta time、sustain、note、velocity 解码，再逐项打开谐波、detune、hammer transient 和非谐性。
+- 做图像/音频权利替换清单。列出需要替换的 fan-art 图形、旋律、乐谱和文本标注，再列保留的机制：path encoding、winding fill、score decoding、piano synthesis。
+- 前端学习页建议分成 “Vector Image / Sound Synthesis / Rights Notes” 三页签，默认展示机制图和原创最小示例，再链接完整条目的来源说明。
 
 ## 质量审计记录
 

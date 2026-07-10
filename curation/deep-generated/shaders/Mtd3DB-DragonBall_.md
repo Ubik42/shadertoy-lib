@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000115-Mtd3DB-DragonBall_
 thumbnail: assets/love-top-1000/000115-Mtd3DB-DragonBall_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_cubemap_refractive_dragonball_deep
-draft_source: curation/generated/shaders/Mtd3DB-DragonBall_.md
 ```
 
 ## 视觉判断
@@ -105,6 +104,32 @@ DragonBall 是一个极简透明橙色球 SDF shader。它用 32 步 sphere trac
 它也适合讲“视觉成立不等于几何正确”。五角星和中心 glow 都在屏幕 uv 上生成，因为球体始终居中，所以看起来像在球内；一旦物体离开中心、变形或需要真实旋转，这套做法就会露出屏幕空间 decal 的限制。这个对比能帮助读者判断什么时候可以用便宜伪装，什么时候必须做球面 UV 或内部几何。
 
 折射部分是最小透明材质骨架：命中球体、差分法线、`reflect` 和 `refract` 采 cubemap，再用橙色 tint 合成。后续可以在此基础上增加 Fresnel、Beer-Lambert 吸收、厚度估计和多次内部反射；本例作为入门起点很清楚。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、风格化插画、海报、笔触与非真实感渲染。难度 2，定位：案例样本。
+
+学习说明：
+
+DragonBall 是一个极简透明橙色球 SDF shader。它用 32 步 sphere tracing 命中半径 0.3 的球，采样 cubemap 做折射与反射，再用屏幕空间五角星 mask、中心 glow 和 rim lighting 伪装成 Dragon Ball 风格物体。它的学习价值在于展示一个很小的 SDF 场景如何靠环境贴图和屏幕空间图案快速获得可识别主题。
+
+学习要点：
+- 单球材质实验可以先从 cubemap reflection/refraction 开始。
+- 屏幕空间 decal 对固定居中物体很省事，适合 shaderaday 快速表达主题。
+- Orbit camera 是检查透明材质和环境反射的低成本镜头。
+- Rim/Fresnel 类项能让透明物体边界更清楚。
+
+练习方向：
+- 先只写 `length(p)-0.3` 球体 SDF、32 步 sphere tracing 和差分法线，建立最小透明球实验台。这个阶段不要加五角星、glow 或调色，只确认球体命中、法线方向、相机 orbit 和背景 miss 都稳定。透明材质实验最好从单物体开始，变量少，问题容易定位。
+- miss 时采 cubemap 背景，hit 时分别采 `reflect(direction,N)` 与 `refract(direction,N,0.7)`，只用环境贴图建立玻璃感。分别输出 reflection、refraction 和二者混合结果，观察法线错误、折射率变化和 cubemap 方向对透明读感的影响。这里没有厚度和内部路径，但足以作为折反射入门。
+- 在屏幕 `uv` 中生成五角星和中心 glow，随后故意移动球体，观察 screen-space decal 的露馅边界。固定居中的主题图案用屏幕空间很省事，适合 shaderaday 快速表达；但物体移动、缩放或旋转时，星形不会贴着球面走，这正是该技巧的边界。
+- 用 rim/Fresnel 类项强化球体边缘，再比较无 rim、弱 rim、强 rim 对透明物体轮廓识别的影响。透明物体如果只靠 cubemap 折射，轮廓容易消失；rim 能把边界从背景中拉出来，但过强会变成卡通描边或发光塑料。
+- 进阶改造：把五角星从屏幕空间改成球面 UV 或内部小几何，并加入 Beer 吸收/厚度估计。球面 UV 能让星形跟随球体，内部小几何能做“封在球内”的主题物，Beer 吸收和近似厚度可以让橙色玻璃更像真实透明介质。
+- 增加材质实验台视图。依次显示 SDF hit、normal、reflection cubemap、refraction cubemap、orange tint、rim、screen star、glow 和最终合成。
+- 做 screen-space decal failure demo。球体居中、偏移、缩放、相机 orbit 四种状态下显示五角星与球轮廓的错位，帮助学习便宜伪装的边界。
+- 建透明升级路线图。从当前一次 cubemap 折反射，到 Fresnel 权重、Beer 吸收、厚度估计、内部星形几何、多次内部反射，作为后续学习路径。
+- 做 cubemap 依赖诊断。背景、reflect、refract 三个采样方向和颜色分别输出，缺失 cubemap 时给 procedural gradient fallback。
+- 前端展示建议：提供 single-object material lab、decal boundary compare、transparent upgrade checklist、cubemap sampler debug、theme/reference note 和“快速视觉成立”提示。
 
 ## 质量审计记录
 

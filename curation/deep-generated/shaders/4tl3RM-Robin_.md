@@ -49,11 +49,43 @@ Sound pass 也有独立学习价值。`TweetVolume` 用 `NoiseSlope` 和高频�
 
 复用时应把它当作 SDF 角色场景参考，而不是通用动物生成器。它的造型高度手调，改成其他鸟或其他姿态成本较高；源码是 CC BY-NC-SA 3.0，商业复用和再分发需要遵守非商业与相同方式共享条款。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中放入“procedural character scene”章节，和纯几何 SDF、纯 Sound pass 分开讲。
 - 可补“动画状态如何同时驱动 SDF 造型和声音包络”的示意。
 - 前端标签建议补 sdf-character、sound-pass-scene、soft-sphere-tracing、noncommercial-license。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：音频、鼠标、键盘与交互控制、法线、阴影、AO 与基础光照。难度 4，定位：核心样本。
+
+学习说明：
+
+一个用 SDF 建模、raymarch 渲染并带合成声音的知更鸟场景。它把鸟的身体、翅膀、鸟嘴、腿和木桩拆成距离场部件，用环境光、太阳光、阴影和后期调色做出柔和的冬日角色画面。
+
+学习要点：
+- 小型生物/角色可用基本 SDF primitive 分部件拼装，再用 smooth min 消除硬连接。
+- 材质色可由 Map 返回的对象 id/部位信息驱动，不需要纹理。
+- 简单 cubemap 环境光能明显提升 SDF 角色的体积可信度。
+- Shadertoy 的 Sound pass 可以为场景补充节奏和情绪，不必只做视觉。
+
+练习方向：
+- 第一阶段搭小鸟部件 SDF。用 sphere、segment、round box、cylinder 和 smooth min 做身体、头、翅膀、鸟嘴、腿、脚趾和木桩，并让 `Map` 返回距离与部件 ID。
+- 第二阶段做材质 ID 调试。为每个部件输出纯色调试图，确认红胸、羽毛、鸟嘴、眼睛、腿和木桩的 ID 稳定，再切换到真实配色和简单漫反射。
+- 第三阶段拆角色比例：身体椭球、头部大小、翅膀位置、腿长度和脚趾角度分别调试。SDF 小角色的可爱感来自比例和轮廓，不只是 smooth min。
+- 第四阶段加入局部角色动画。给胸口鼓起、点头、张嘴、跳跃等动作绑定局部坐标变换或 primitive 参数，理解 SDF 角色动画通常不是骨骼网格驱动。
+- 第五阶段联动 Sound pass。用同一个张嘴/鸣叫包络驱动图像里的嘴部开合和 Sound pass 中的 `Tweet` 节奏，输出波形/debug 值确认声音与表演同步。
+- 第六阶段实现柔边命中栈。记录多个近表面 alpha/距离样本，再逐个求法线、材质和光照，对比一次命中的硬边、柔边 sphere tracing 和后处理 AA。
+- 第七阶段补完整微场景。加入 cubemap 环境光、太阳光、阴影、木桩、雪地/背景和后期调色，观察环境光如何让简单 primitive 角色变得有体积。
+- 第八阶段标注学习边界：它是手调 SDF 小鸟场景和 sound pass 联动案例，不是通用动物生成器；源码 CC BY-NC-SA，前端展示应标出音频支持。
+
+## 学习拆解与前端展示补充
+
+- 增加 SDF character part inspector。分部件显示身体、头、翅膀、尾巴、鸟嘴、眼睛、腿、脚趾、木桩的 primitive、smooth min 和 Map 返回的部位 ID。
+- 做 animation-state debugger。显示 `animParts`、胸口鼓起、头部倾斜、点头、张嘴、跳跃、转身和局部坐标变换，说明 SDF 角色动画不是骨骼蒙皮。
+- 建 soft-sphere-tracing panel。对比一次命中硬边、柔边命中栈、最多 8 次 alpha/距离记录、重新求法线/材质/光照和最终 AA/景深感。
+- 做 image-sound sync lab。显示 `TweetVolume`、嘴部开合、Tweet phrase、warble、背景风噪、左右声道应答鸟叫和 Sound pass 支持状态。
+- 前端展示建议：提供 part-ID toggles、primitive breakdown、animation envelope graph、soft-hit stack viewer、lighting/cubemap controls、sound waveform monitor、CC BY-NC-SA badge 和“SDF 小鸟微场景含程序音频非通用动物生成器”提示。
 
 ## 质量审计记录
 

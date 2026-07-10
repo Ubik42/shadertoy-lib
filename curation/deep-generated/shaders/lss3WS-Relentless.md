@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000148-lss3WS-Relentless
 thumbnail: assets/love-top-1000/000148-lss3WS-Relentless/thumbnail.jpg
 render_sample: artifacts/render-samples/lss3WS-Relentless.png
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/lss3WS-Relentless.md
 ```
 
 ## 视觉判断
@@ -57,7 +56,7 @@ Pass 结构如下：
 - 大量 magic numbers 直接控制图形位置、速度和层数，参数化程度低。
 - 当前截图只验证默认时间点，未做动画节奏拆分。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 把它和 `I/O`、`Shader Rally`、`Neon World` 等样本整理成 sci-fi UI/高速视觉专题。
 - 抽出 ray-plane + 2D SDF 的通用模板，用于快速搭建游戏菜单或飞行 HUD。
@@ -71,11 +70,38 @@ Pass 结构如下：
 
 这篇很适合前端标为“视觉设计参考”。它的可学重点是构图、层叠、运动节奏和 2D SDF 图形库，不是物理照明。后续和 HUD、菜单背景、赛博高速公路类 shader 放在一起会更有学习价值。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/lss3WS-Relentless.md`
-- Local folder: `assets/love-top-1000/000148-lss3WS-Relentless`
-- Thumbnail: `assets/love-top-1000/000148-lss3WS-Relentless/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线。难度 3，定位：核心样本。
+
+学习说明：
+
+科幻高速 UI/场景 shader。它用 ray-plane intersection 把 Voronoi 地面、圆环门、飞行条带和 2D SDF 图形放入透视空间，再用红橙色过曝、相机抖动和远近层叠营造高速游戏概念画。
+
+学习要点：
+- 这是 2D SDF 图形投射到 3D 透视平面的高速视觉设计，不是完整 3D mesh 或 SDF raymarch 场景。
+- `intersect(o,d,c,u,v)` 是核心模板：相机 ray 与带局部坐标轴的平面求交，再在平面坐标里画 Voronoi、圆环、box 和条带。
+- 地面多层 Voronoi 负责 sci-fi 城市/能量网格的空间参考线，红橙过曝让它读成高速地表。
+- 近景巨大圆环/符号通过平面 SDF 过曝裁切成为构图重心，不需要显示完整物体。
+- 小幅相机 shake、噪声速度感、层叠平面和强配色共同服务图形设计参考，而非物理照明。
+
+练习方向：
+- 第一阶段写 ray-plane 模板。用 `intersect(o,d,c,u,v)` 让相机 ray 命中一个带局部坐标轴的平面，先把 2D box SDF 放进去，输出平面 uv、命中深度、透视缩放和 miss 区域。先确认坐标正确。
+- 第二阶段做地面视觉参考线。在水平地面平面绘制 Voronoi、线框或格栅，调指数响应、颜色、距离雾、滚动速度和渐隐，让它读成高速红橙发光地表，而不是普通贴图。
+- 第三阶段做近景符号构图。在垂直/斜向平面画巨大圆环、门形符号或徽标，只让它在画面里露出一部分，通过过曝裁切形成构图重心。练习目标是图形冲击，不是展示完整 3D 物体。
+- 第四阶段加入速度语言。给相机方向和位置加微小噪声，叠飞行条带、闪光层、边缘暗角和局部过曝，比较有无 shake 的速度感与可读性损失。把“速度感”和“晕眩噪声”分开控制。
+- 第五阶段分层输出。单独显示地面平面、近景符号、飞行条带、相机抖动、红橙过曝和最终画面，确认空间感来自透视平面层叠和强图形设计，而不是物理光照或真实几何复杂度。
+- 第六阶段做节奏分镜。截取 6 个时间点，标注近景符号何时进入、地面网格何时最清晰、闪光何时过曝，理解这类 shader 更接近动态概念设计而不是静态材质展示。
+- 第七阶段尝试 UI 嵌入。把画面亮度压低后叠加菜单文字、血条或飞行 HUD，检查文本可读性和视觉噪声；如果无法承载 UI，就只能作为过场背景或短片镜头。
+- 第八阶段整理用途。把它归为 sci-fi UI/高速视觉设计参考，可迁移到游戏菜单、飞行 HUD、加载背景和概念短片；源码许可未明，复用前需回查并重写关键素材。
+
+## 学习拆解与前端展示补充
+
+- 学习入口应是“2D SDF 图形投射进透视平面”。这篇不靠完整 3D 场景，而是用 ray-plane intersection 把 Voronoi 地面、近景符号和飞行条带组织成高速科幻画面。
+- 前端应提供平面层栈：地面 Voronoi 平面、近景圆环/门形平面、飞行条带平面、相机 shake、红橙过曝、vignette 和最终合成。每层显示对应局部 UV 与命中深度。
+- 调试图建议包括 `intersect` 结果、地面 Voronoi、`circles` 符号 SDF、box 条带、速度线、shake 前后、过曝 mask、时间分镜和 UI 可读性测试。
+- 可交互参数建议包括相机速度、shake 强度、地面层数、Voronoi 密度、近景符号位置、条带速度、曝光、配色和 HUD 叠加测试。应明确它是视觉设计参考，不是物理照明样本。
+- 前端展示建议：详情页做“高速图形设计分镜”面板，时间轴显示近景符号进入/掠过/离开的关键帧；用户可逐层关闭地面、符号、条带和 shake 来观察空间感来源。
 
 ## 质量审计记录
 

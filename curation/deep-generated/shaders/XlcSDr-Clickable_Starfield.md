@@ -8,7 +8,6 @@ source_url: https://www.shadertoy.com/view/XlcSDr
 local_folder: assets/love-top-1000/000264-XlcSDr-Clickable_Starfield
 thumbnail: assets/love-top-1000/000264-XlcSDr-Clickable_Starfield/thumbnail.jpg
 render_sample: artifacts/render-samples/XlcSDr-Clickable_Starfield.png
-draft_source: manual_code_visual_review
 deep_status: reviewed_visual_and_code_clickable_starfield_navigation
 ```
 
@@ -75,11 +74,37 @@ Image pass 负责真正绘制。它先读取配置，判断当前是在 universe
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：交互审计、多 pass feedback、暗屏预览和复杂宇宙浏览器样本；需要记录状态机和点击导航，而不是只按截图判断。
+- 入库理由：交互审计、多 pass feedback、暗屏预览和复杂宇宙浏览器样本；需要记录状态机和点击导航，而不是只按截图判断。
 - Pass / 状态结构：Buffer A 是低分辨率状态内存，`saveConfig` 在前几个 texel 保存移动模式、目标类型、坐标系、相机起止位置/方向、目标位置和 galaxy position；点击时复用 `renderGalaxyField`、`renderStarField`、`renderPlanetField` 做命中检测，并在 `TRAVEL_DELAY=4` 秒内插值飞向目标。Image 读取 config 后按 universe/galaxy/solar system 坐标系渲染星系、恒星、行星、超新星和云。
 - 资源判断：没有模型资源；星系/恒星/行星都是程序场。ch1 纹理是噪声/随机辅助，keyboard 和 buffer 只服务交互状态。
-- 当前预览问题：无点击的自动截图可能停在暗的 universe 初始视角；需要注入点击或设置初始目标才能看到亮星系/恒星层级。
+- 预览边界：无点击的自动截图可能停在暗的 universe 初始视角；需要注入点击或设置初始目标才能看到亮星系/恒星层级。
 - 教学定位：放入“交互式宇宙浏览 / 状态 Buffer / 多尺度坐标系 / 点击命中 traversal”章节；预览器应增加初始 Config 注入或 scripted click，导出 universe、galaxy、star/planet 三个层级。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：星空、星云、行星与宇宙尺度、体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积。难度 5，定位：参考样本。
+
+学习说明：
+
+一个可点击的程序化星场/宇宙浏览 shader。它用 Buffer A 的低 texel 状态表保存相机、目标、坐标系和飞行插值，支持从宇宙星系场点击进入星系，再点击恒星、云团或行星靠近；渲染端用分层坐标系和 voxel traversal 生成 galaxy field、star field、intergalactic cloud、supernova remnant 与可选行星。学习价值在于“如何把交互导航、尺度切换和程序宇宙渲染放进 Shadertoy”。
+
+学习要点：
+- 交互式 shader 可以把 UI/相机状态存到低分辨率缓冲前几格。
+- 大尺度宇宙场景适合用 universe/galaxy 两套坐标系切换，避免数值范围过大。
+- 点击检测可以复用渲染 traversal，只是返回目标位置和 ID。
+- 稀疏程序场景适合用 voxel traversal 跳过空空间。
+- Buffer A 保存相机起点、终点、目标类型和坐标系，点击后用 `TRAVEL_DELAY` 插值飞向目标。
+- 自动预览暗屏主要暴露“缺少导航状态”，学习时要把 universe、galaxy、star/planet 三层状态分别记录。
+
+练习方向：
+- 第一阶段实现低 texel Config 表，保存 `coordSystem`、`ro_from`、`ro_to`、`rd_from`、`rd_to`、`targetType` 和插值时间；用放大调试视图显示每个状态槽。
+- 第二阶段写 universe 网格 traversal，用 hash 在稀疏 cell 中生成星系，并返回可点击目标位置、目标 id 和距离；记录 voxel traversal 如何跳过空空间。
+- 第三阶段增加 galaxy/local 坐标切换，进入星系后把相机位置转换到局部空间，避免大坐标精度问题；对比不切换坐标时星系近景的抖动和精度损失。
+- 第四阶段让鼠标射线复用渲染 traversal 做命中检测，点击后写入新的飞行起点/终点；验证用户点到的目标与实际渲染对象一致，而不是另写一套近似选择逻辑。
+- 第五阶段实现 `TRAVEL_DELAY` 飞行插值，单独显示插值进度、起点、终点和目标类型。交互导航的体验来自状态变化，而不是静态星空本身。
+- 第六阶段为前端准备三个固定 Config：宇宙远景、星系近景、恒星/行星层级，避免只看到暗初始帧；每个 Config 都应记录推荐运行帧数和是否需要鼠标注入。
+- 第七阶段做暗屏排查清单：检查 Config 初始化、坐标系、相机目标、点击注入、等待帧数和曝光。自动截图不应直接代表完整交互体验。
+- 第八阶段教学中标为“交互式宇宙浏览器 + 状态 buffer + 多尺度坐标”，同时保留 CC BY-NC-SA 3.0 限制；静态截图不能代表完整交互能力。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000147-ttVBzd-Extruded_Truchet_Pattern
 thumbnail: assets/love-top-1000/000147-ttVBzd-Extruded_Truchet_Pattern/thumbnail.jpg
 render_sample: artifacts/render-samples/ttVBzd-Extruded_Truchet_Pattern.png
 deep_status: reviewed_visual_and_code_sdf_truchet
-draft_source: curation/generated/shaders/ttVBzd-Extruded_Truchet_Pattern.md
 ```
 
 ## 视觉判断
@@ -58,7 +57,7 @@ Pass 结构如下：
 - 圆润厚度、描边和配色大量依赖 magic numbers，换图案后需要重新调。
 - 自动截图只验证默认视角，未检查动画周期中的旋转变化。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 和 `Truchet + Kaleidoscope FTW`、`Dual 3D Truchet Tiles`、`Weaved 3D Truchet` 做 Truchet 专题。
 - 抽出 2D-SDF-to-extrusion 最小模板，用于 UI 图标、装饰纹样和 logo relief。
@@ -72,11 +71,32 @@ Pass 结构如下：
 
 和纯平面的 Truchet shader 相比，它更适合教学“花纹 relief”的构建方法；和大型三维 Truchet 迷宫相比，它又更容易拆成最小模板。可以把它迁移到 logo、图标、地砖、UI 装饰纹样：替换 2D SDF，保留 extrusion、法线、AO、边缘高光和描边结构即可。需要提醒的是，它不是通用字体/SVG 挤出器，局部比例和 magic numbers 与当前 square-grid pattern 绑定较深，换图案时要重新校准倒角、厚度和分层阈值。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/ttVBzd-Extruded_Truchet_Pattern.md`
-- Local folder: `assets/love-top-1000/000147-ttVBzd-Extruded_Truchet_Pattern`
-- Thumbnail: `assets/love-top-1000/000147-ttVBzd-Extruded_Truchet_Pattern/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染。难度 3，定位：核心样本。
+
+学习说明：
+
+挤出式 Truchet SDF shader。它把 square-grid blobby Truchet 的 2D 距离场通过 `opExtrusion` 转成有厚度的 3D 结构，再用 raymarch、AO、软阴影、描边和分层配色渲染成插画式瓷砖图案。
+
+学习要点：
+- 复杂 3D 装饰图案可以从 2D SDF 开始，先得到稳定局部距离，再统一挤出。
+- opExtrusion 是把 logo、花纹、tile、字形转成 3D relief 的常用桥接函数。
+- 对象 id 或距离分层对 Truchet 很重要，否则顶面、侧边、地板和标记点会混在一起。
+- toon-like 描边可用距离场边缘和光照边界叠加实现，不必单独做后处理 pass。
+
+练习方向：
+- 第一阶段写纯 2D blobby Truchet SDF。用 `hash21` 控制每格圆弧方向、圆点和边界，先在平面上确认图案闭合、可重复、cell 接缝稳定且随机方向不会破坏连续性。
+- 第二阶段单独显示 `dist/tr` 的距离值、tile id、随机方向和局部坐标。用伪色检查每个 tile 的圆弧和圆点，避免进入 3D 挤出后才发现 2D 图案不连续或尺度错乱。
+- 第三阶段把 2D 距离场接入 `opExtrusion`。分别调试顶面、侧面、倒角、背板、beacon 和地面对象 id/颜色分层，理解 2D SDF 如何变成有厚度的 relief，而不是简单贴图。
+- 第四阶段补完整 raymarch 渲染。加入法线、AO、soft shadow、边缘描边和插画式配色，对比纯 relief 几何、只加阴影、完整 toon-like 渲染三种可读性差异。
+- 第五阶段做迁移实验。把 Truchet 换成简单 logo、字形、UI 图标或地砖纹样，验证“2D SDF -> 3D relief”模板能否迁移；同时重新校准厚度、倒角、对象 id 阈值和描边宽度。
+- 最后写清边界：它不是通用 SVG/字体挤出器，当前 magic numbers 绑定 square-grid pattern；可迁移的是 2D SDF、extrusion、normal/AO/outline 这条范式。
+- 增加 2D-to-3D relief lab。左侧显示 2D 距离场、tile 随机方向和抗锯齿 mask，右侧显示 `opExtrusion` 后的顶面/侧面/倒角距离，帮助学习者建立“平面花纹先成立，再进入体积”的顺序。
+- 做 cell seam checker。放大相邻 tile 边界，检查圆弧、圆点和背板在随机旋转后是否接缝连续，避免只在整体图里看不出局部断裂。
+- 建对象 ID 分层表。把地板、白色边、金色面、beacon、描边和 glow 的距离/id 来源列出，说明插画可读性来自分层材质，不是单纯靠一个 SDF。
+- 做迁移卡片。用 logo、字形、UI 图标、地砖四类替换 2D SDF，列出需要重新调的厚度、倒角、AO 半径、描边宽度和颜色阈值。
+- 前端展示建议：提供 2D SDF、extrusion cross-section、object-id layers、lighting-only、toon material 和 migration demo，作为 relief 模板教学页。
 
 ## 质量审计记录
 

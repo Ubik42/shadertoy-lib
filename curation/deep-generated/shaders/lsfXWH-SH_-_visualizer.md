@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000129-lsfXWH-SH_-_visualizer
 thumbnail: assets/love-top-1000/000129-lsfXWH-SH_-_visualizer/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_spherical_harmonics_mit
-draft_source: curation/generated/shaders/lsfXWH-SH_-_visualizer.md
 ```
 
 ## 视觉判断
@@ -47,17 +46,11 @@ Pass 结构如下：
 - 形状是函数图像，不是具体材质或场景。
 - `SHOW_SPHERES` 分支默认关闭，若要讲解函数值映射可做对比图。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 加入 SH 公式和 lobes 排列的图解页。
 - 与 PBR/IBL 中的 spherical harmonics irradiance 条目建立概念链接。
 - 生成正负色、纯球体和默认形状三种截图，帮助人类学习。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/lsfXWH-SH_-_visualizer.md`
-- Local folder: `assets/love-top-1000/000129-lsfXWH-SH_-_visualizer`
-- Thumbnail: `assets/love-top-1000/000129-lsfXWH-SH_-_visualizer/thumbnail.jpg`
 
 ## 二次复查记录
 
@@ -78,6 +71,33 @@ Pass 结构如下：
 ### 学习建议
 
 读它时先看 l=0、l=1，再逐步到 l=2、l=3。若做教学页，可以并排显示公式、正负颜色和 `SHOW_SPHERES` 对照，让学习者理解 `abs(r)` 与 `sign(r)` 的分工。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿。难度 3，定位：教程样本。
+
+学习说明：
+
+一个 MIT 许可的 spherical harmonics 教学可视化。它把 l=0..3 的 16 个 real SH 基函数写成显式公式，用 `radius = abs(Y_lm(direction))` 构造 SDF lobes，并用正负号给材质配色。
+
+学习要点：
+- 数学函数可直接转为 SDF：方向函数决定半径，距离为 length(p)-radius。
+- 将函数符号存入材质通道，便于把正负区域可视化。
+- 先用 bounding box 限制 raymarch 范围，适合展示许多小物体。
+- 这是学习 SH / atomic orbital 形状的好基准条目。
+
+练习方向：
+- 第一阶段只实现 `l=0` 和 `l=1` 的 real SH 基函数。把方向 `n` 输入公式，分别显示原始函数值 `Y_lm(n)`、`radius=abs(Y_lm)` 和 `sign(r)` 正负配色，建立“函数值、几何半径、材质符号”三者的对应。
+- 第二阶段扩展到 `l=0..3` 的 16 个 lobes。按 band 排成 4x4 阵列，给每个 lobe 标出 `(l,m)` 或函数索引，并用统一尺度显示，避免高阶函数因为归一化差异被误读成更大或更小的物体。
+- 第三阶段练习 raymarch 稳定性。用包围盒限制每个 lobe 的追踪范围，再比较步长系数 1.0、0.5、0.3 对薄瓣和高频叶片命中的影响。记录哪些基函数需要更保守步长，为什么薄 lobes 更容易漏检。
+- 第四阶段做公式到形状的三联图。左侧放公式或索引，中间放 SH lobe，右侧放 `SHOW_SPHERES` 球体基准；再用正负颜色强调同一几何半径下的符号分区。这个展示适合写进教学书。
+- 第五阶段增加系数组合视图。让用户选择几个 SH 基函数和权重，把它们线性相加成新的半径或颜色函数，观察低阶组合如何近似方向分布；再把这个直觉连接到后续 IBL、irradiance compression 和球面函数展开。
+- 最后标注边界：它展示的是 SH 基函数形状本身，不是 PBR 中完整 irradiance 重建；适合数学函数可视化、atomic orbital 形状和 SH 直觉入门。
+- 增加 SH formula/lobe card。每个 `(l,m)` 同时显示公式、方向函数值、`abs(r)` 半径、`sign(r)` 材质符号和最终 yellow/blue lobe。
+- 做 band 排列导航。l=0、l=1、l=2、l=3 四个 band 可单独显示，统一尺度、索引标签和 `SHOW_SPHERES` 基准球。
+- 建 raymarch 稳定性面板。bounding box 裁剪、步长系数、thin lobe 漏检、normal 差分和命中步数热力图同屏比较。
+- 做 SH coefficient mixer。用户选择 16 个基函数权重，实时组合成方向函数，连接到 IBL/irradiance compression 的概念入口。
+- 前端展示建议：提供 SH band grid、formula-to-SDF lobe cards、positive/negative sign toggle、coefficient mixer、sphere baseline switch 和 MIT license badge。
 
 ## 质量审计记录
 

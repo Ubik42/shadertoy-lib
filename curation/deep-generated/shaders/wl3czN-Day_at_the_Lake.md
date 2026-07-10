@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000147-wl3czN-Day_at_the_Lake
 thumbnail: assets/love-top-1000/000147-wl3czN-Day_at_the_Lake/thumbnail.jpg
 render_sample: artifacts/render-samples/wl3czN-Day_at_the_Lake.png
 deep_status: reviewed_visual_and_code_cc_by_nc_sa_lake
-draft_source: curation/generated/shaders/wl3czN-Day_at_the_Lake.md
 ```
 
 ## 视觉判断
@@ -61,17 +60,11 @@ Nimitz 风格 cyclic noise 湖景 shader。它用无 hash 的 cyclic noise 同�
 - 屏幕空间反射无法反射屏幕外内容，水面角度变化时会有近似误差。
 - 自动截图只验证默认相机和时间点，没有抽检鼠标视角。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 把 cyclic noise 单独整理成自然景观专题，和传统 fbm/hash noise 对比。
 - 和 `Misty Lake`、`Where the River Goes`、`Himalayas` 建立湖景/山地学习路线。
 - 评估 viewer 是否要给高成本 multi-pass shader 标记首帧等待时间。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/wl3czN-Day_at_the_Lake.md`
-- Local folder: `assets/love-top-1000/000147-wl3czN-Day_at_the_Lake`
-- Thumbnail: `assets/love-top-1000/000147-wl3czN-Day_at_the_Lake/thumbnail.jpg`
 
 ## 二次复查记录
 
@@ -80,6 +73,31 @@ Nimitz 风格 cyclic noise 湖景 shader。它用无 hash 的 cyclic noise 同�
 水面反射是第二个重点。Buffer A 先渲染天空/地形/云并写出深度，Buffer B 对 Buffer A 做预模糊，Image pass 在湖面命中时计算水面法线、Schlick Fresnel，再用 23 个 Hammersley/GGX 半向量在屏幕空间采样模糊后的反射。这里不是再次渲染整个世界，而是用屏幕空间近似换取平滑湖面高光和远山反射；`marchSimp` 还用简化地形检查反射方向上的遮挡。
 
 云层也值得单独拆课。`getClouds` 最高 85 步，密度超过阈值时用沿太阳方向的两次偏移采样估计内部受光差分，再叠加天空色、日落色和雾。它不是物理完整的大气模拟，但把天空散射、云密度导数、水面 GGX 反射和地形曲率 AO 放在一个统一风景里，适合作为“自然场景整合”章节的核心案例。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面。辅助关联：地形、山谷、沙漠与自然场景、云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积。难度 5，定位：参考样本。
+
+学习说明：
+
+Nimitz 风格 cyclic noise 湖景 shader。它用无 hash 的 cyclic noise 同时生成地形、体积云和水面扰动，通过 Buffer A 渲染天空/山地，Buffer B 预模糊反射，Image pass 用 GGX 屏幕空间采样合成湖面 Fresnel 反射。
+
+学习要点：
+- 这篇的重点不是单个湖面公式，而是用 cyclic noise 统一地形、云层和水面扰动，让自然元素共享同一种纹理语言。
+- Buffer A 先渲染天空、山地和云并写出深度，Buffer B 做预模糊，Image pass 再把模糊图当湖面反射源。
+- 湖面反射使用 Schlick Fresnel 与 Hammersley/GGX 屏幕空间采样，成本低于真实二次渲染，但会受屏幕外信息缺失限制。
+- `getClouds` 用密度导数估计受光变化，让体积云有内部明暗，而不是只有透明噪声层。
+- 地形的曲率、AO 和简化遮挡检查补足了无贴图山体的结构层次，是程序风景从“噪声山”走向“可读地貌”的关键。
+
+练习方向：
+- 用同一套 cyclic noise 分别驱动一个小山体、一片云和一块水面，再与三套不同 hash/fBM 的版本对比统一感。这个练习要让学习者看到“噪声语言统一”如何影响整幅自然场景的协调度。
+- 复刻 Buffer A/Buffer B/Image 三段反射流程：Buffer A 渲染天空/地形/云，Buffer B 做预模糊反射源，Image pass 再合成湖面 Fresnel 反射。每段都保留单独预览入口。
+- 实现 Hammersley/GGX 方向采样，只采样屏幕空间颜色，记录屏幕外反射缺失、低角度拉伸和粗糙度变化带来的边界。这个练习要把湖面反射看成屏幕空间近似，而不是完整二次渲染。
+- 给云层加密度导数光照开关，比较有无内部受光差分的云体厚度。先只看云层 alpha 与受光，再放回天空和山体，避免云被整体调色掩盖。
+- 把地形输出切成高度、curvature、AO、最终材质四张图，观察哪些层负责读出山脊和坡面。尤其要看 curvature/ao 如何让无贴图山体有结构。
+- 单独调湖面 roughness、Fresnel 强度、法线扰动和预模糊半径，比较镜面湖、微风湖和浑浊水面三种状态。湖面可信度来自反射源、法线和 Fresnel 的组合，不只是水波函数。
+- 做一个成本分解：分别关闭体积云、水面 GGX 采样、地形高步数和后期曝光，记录画面损失与帧率改善。自然综合场景的学习要同时包含效果和预算。
+- 保留 CC BY-NC-SA 说明，并把它作为自然场景整合样本：cyclic noise 统一语言、多 pass 反射管线、体积云受光、程序地形结构四条线缺一不可。不要只把它归为湖面水 shader。
 
 ## 质量审计记录
 

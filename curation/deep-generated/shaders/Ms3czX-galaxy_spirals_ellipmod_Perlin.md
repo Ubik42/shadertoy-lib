@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000116-Ms3czX-galaxy_spirals_ellipmod_Perlin
 thumbnail: assets/love-top-1000/000116-Ms3czX-galaxy_spirals_ellipmod_Perlin/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_galaxy_spiral_elliptic_density
-draft_source: curation/generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md
 ```
 
 ## 视觉判断
@@ -67,6 +66,43 @@ galaxy spirals: ellipmod +Perlin 用“倾斜椭圆边界 + 噪声调制”生�
 - Buffer A 只保存键盘 UI 模式，不代表时间反馈模拟。
 - 旋臂结构服务视觉和教学，不能用来解释真实天体动力学或物理尺度。
 
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统。难度 3，定位：核心样本。
+
+学习说明：
+
+galaxy spirals: ellipmod +Perlin 用“倾斜椭圆边界 + 噪声调制”生成星系旋臂。它的核心想法很教学化：把星系亮带理解成一组缩放、旋转、变形的椭圆壳，每一层在自己的局部坐标里采样噪声，噪声再扰动密度和亮度。最终通过指数映射把密度累积变成柔和星系图案。
+
+这条适合放在“解析几何生成自然图案”的章节里，作为不依赖 raymarch、粒子或三维模拟也能生成宇宙尺度图像的例子。
+
+学习要点：
+- 用椭圆二次型 dot(V,V) 判断像素到某一层椭圆壳的距离。
+- 用 smoothstep(e, 0., abs(sqrt(d)-l)) 把亮度集中在壳边附近，形成银河旋臂的窄带结构。
+- 在椭圆局部坐标中读取外部噪声纹理，让旋臂有碎裂和颗粒感。
+- 用乘法噪声强化局部结构，用加法噪声得到更平滑的密度变化。
+- Buffer A 只保存键盘模式，不参与图像累积；这说明多 pass 不一定都是反馈渲染，也可以只是 UI/实验开关状态。
+- 它的“Perlin”更接近外部噪声纹理调制，不是完整体积星云，也不是 raymarch 星云，学习时要把它放在 2D 解析构图范畴。
+
+练习方向：
+- 第一阶段只画一条椭圆壳。用 `dot(V,V)` 或等价二次型得到椭圆距离，再用 `smoothstep` 做出亮边；先只调半径、厚度、偏心率和倾斜角，不加噪声、不加指数映射。目标是理解星系亮带可以从解析几何密度开始。
+- 第二阶段叠多层椭圆壳。逐层增加半径、旋转、局部坐标偏移和强度衰减，把每一层密度贡献单独输出。观察旋臂不是一条手画螺旋线，而是多层椭圆壳在局部坐标中错位、累积后的结果。
+- 第三阶段建立局部坐标调试。显示每层的椭圆局部坐标、壳层距离、法向方向和最终密度贡献，帮助学习者判断图案来自哪一层。这个调试能避免把最终星系误读成普通噪声贴图。
+- 第四阶段加入噪声调制。用椭圆局部坐标采样外部 noise texture 或自写 value noise，分别扰动壳层厚度、亮度、半径和局部相位。每种扰动都单独截图，比较哪一种更像星系旋臂碎裂和尘埃带。
+- 第五阶段比较 additive 与 multiplicative 噪声。加法噪声更像柔和密度波，乘法噪声会强化局部碎裂和暗缝；把两种模式放在同一亮度范围下比较，避免被曝光差异误导。
+- 第六阶段处理亮度映射。先输出原始累积密度，再输出 `exp` 或类似映射后的图像，观察高密度核心、暗臂和背景渐变如何被压缩。星系柔和感很大一部分来自密度到亮度的非线性转换。
+- 第七阶段实现轻量状态 buffer。用 Buffer A 保存 Space/M 键切换状态，分别控制纹理解释方式和噪声组合方式。这个练习说明多 pass 不一定是反馈模拟，也可以只是 UI/实验状态存储。
+- 第八阶段扩展构图。尝试改变星系倾角、核心亮度、旋臂数量、噪声尺度、色温和背景星点密度，做出正面旋涡星系、倾斜盘面、尘埃带星系和抽象星云四个变体。
+- 第九阶段写分类边界。它是 2D 解析星系密度场，不是体积 raymarch、流体、粒子系统或真实天体模拟；标题里的 Perlin 实际更接近外部噪声纹理调制。学习书中应把它放在解析自然图案，而不是物理宇宙模拟。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为 2D 解析星系密度场案例。前端要标明它不是体积 raymarch、粒子系统或真实天体动力学模拟。
+- 椭圆壳要分层显示：单层二次型、壳边 `smoothstep`、多层旋转/缩放、局部坐标、每层密度贡献和最终累积密度。
+- 噪声调制要对照：无噪声、additive noise、multiplicative noise、不同纹理解释模式和外部 noise texture 依赖。
+- Buffer A 要解释成 UI 状态：Space/M 键模式值、当前 `TEX/MUL`、并说明它不是画面反馈模拟。
+- 前端展示建议：做成“Galaxy Spirals 解析密度页”，包含椭圆壳调试、噪声组合矩阵、密度到亮度指数映射、键盘状态 buffer、星系倾角/核心/旋臂预设和非科学模拟提示。
+
 ## 质量审计记录
 
 复查日期：2026-07-08
@@ -97,8 +133,3 @@ galaxy spirals: ellipmod +Perlin 用“倾斜椭圆边界 + 噪声调制”生�
 - 键盘状态 buffer 是很轻量的 UI 状态保存方式，适合学习 Shadertoy 中跨帧保存模式开关。
 - multiplicative noise 会强化局部结构，additive noise 更平滑，适合对比学习程序纹理的组合方式。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md`
-- Local folder: `assets/love-top-1000/000116-Ms3czX-galaxy_spirals_ellipmod_Perlin`
-- Thumbnail: `assets/love-top-1000/000116-Ms3czX-galaxy_spirals_ellipmod_Perlin/thumbnail.jpg`

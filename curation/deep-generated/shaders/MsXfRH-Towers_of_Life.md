@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000120-MsXfRH-Towers_of_Life
 thumbnail: assets/love-top-1000/000120-MsXfRH-Towers_of_Life/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_towers_of_life_keyboard_feedback
-draft_source: curation/generated/shaders/MsXfRH-Towers_of_Life.md
 ```
 
 ## 视觉判断
@@ -67,11 +66,43 @@ Image pass 用 DDA/grid traversal 在这个时间体里找第一个 occupied vox
 
 迁移这个思路时，关键不是复制洋红色塔阵，而是抽出三层：离散规则更新、历史编码、历史体渲染。它可以替换成其他 cellular automata、reaction-diffusion 的阈值历史、粒子占据栅格、甚至游戏棋盘回放。只要状态可离散化，就能用同样的方法把“演化过程”做成可 ray traversal 的教学可视化。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 作为“feedback buffer + cellular automata + voxel visualization”的高价值样本保留。
 - 本地抽检 ENTER reset、鼠标相机和 2D/3D 切换。
 - 二次深读可补一张状态流图：Buffer B tick -> Buffer A 更新历史 -> Image 体素遍历。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统。难度 5，定位：教程样本。
+
+学习说明：
+
+Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔的 shader。Buffer B 控制 tick/reset，Buffer A 用 bit packing 保存 64x64 棋盘和多代历史，Image pass 通过 DDA 遍历体素体并提供鼠标/二维视图切换。适合作为“元胞自动机可视化”“feedback buffer”“voxel 时间体”的学习样本。
+
+学习要点：
+- 把模拟 tick 放进单独 Buffer B，可以让状态更新不受显示帧率直接影响。
+- 用 RGBA bit packing 保存多代历史，能在有限 buffer 中构建三维时间体。
+- 二维元胞自动机可以沿时间轴堆叠，转化成可 ray traversal 的 voxel 场景。
+- DDA 遍历比对每个体素暴力采样更适合网格体渲染。
+
+练习方向：
+- 第一阶段先做当前棋盘。实现 64x64 Life feedback buffer，显示 alive/dead、邻居数量、生存规则和随机初始化；在进入历史堆叠前，确认二维元胞自动机本身完全正确。
+- 第二阶段用 Buffer B 做节拍器。把 tick/reset 从显示帧率中拆出来，接入 ENTER 重置和固定步进速度，并把 tick 标志、帧计数和 reset 状态直接画出来；理解模拟时间和渲染时间可以分离。
+- 第三阶段实现历史 bit stack。Buffer A 中把多代历史压进 RGBA 24-bit stacks，每次 tick 左移历史并写入最新 alive bit；用 z-slice 调试图检查时间层到通道/bit 的映射是否正确。
+- 第四阶段把时间序列转成体素场。把 64x64 当前棋盘沿历史轴堆叠成 64x64x96 体素体，先用剖面图看生命轨迹，再准备 3D 遍历。
+- 第五阶段实现 DDA voxel traversal。Image pass 对时间体做 DDA 遍历，先用纯色 occupied voxel 显示历史塔，再加入网格地面、天空、洋红材质和简单阴影；重点学习 DDA 比暴力采样更适合规则体素。
+- 第六阶段做 2D/3D/剖面三种视图。用键盘或鼠标切换当前棋盘、历史剖面和三维时间雕塑，比较同一份数据在不同视图下表达的信息；这一步能说明“模拟状态如何变成可遍历几何”。
+- 第七阶段测试交互与预览边界。确认自反馈、键盘纹理、tick buffer 都可用；如果本地 viewer 只支持静态预览，保留自动 tick 或录制片段，避免把无交互误判成算法问题。
+- 最后把它与 reaction-diffusion、粒子反馈、体素 DDA 对照：本篇代表离散状态机的历史可视化，不是普通体素建筑。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是离散状态机历史可视化样本，重点是 Game of Life、bit packing、独立 tick buffer 和 voxel DDA。
+- 前端应展示三层数据流：Buffer B 产生 tick/reset，Buffer A 更新当前棋盘并移位保存历史，Image 把历史 z 层作为体素体遍历。
+- 调试页建议：提供当前 2D 棋盘、历史剖面、bit stack 通道、3D 时间塔、DDA 命中路径和键盘 reset 状态。
+- 交互边界：本地 viewer 必须支持自反馈和 keyboard；静态截图不能完整表达 ENTER reset、鼠标相机和 2D/3D 切换。
+- 前端展示建议：做成“Game of Life 时间体页”，用同一份数据在棋盘、剖面和三维塔三个视图之间切换。
 
 ## 质量审计记录
 
@@ -80,8 +111,3 @@ Image pass 用 DDA/grid traversal 在这个时间体里找第一个 occupied vox
 - 学习价值：适合讲 feedback buffer 的“离散状态机”用途。读者能把演化过程从时间序列转成可遍历几何体。
 - 对照关系：可与 reaction-diffusion、particle feedback、voxel DDA 和 Input Keyboard 案例对照；本例代表模拟历史可视化。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/MsXfRH-Towers_of_Life.md`
-- Local folder: `assets/love-top-1000/000120-MsXfRH-Towers_of_Life`
-- Thumbnail: `assets/love-top-1000/000120-MsXfRH-Towers_of_Life/thumbnail.jpg`

@@ -47,6 +47,33 @@ deep_status: reviewed_visual_and_code_rain_ripple_hash_grid_normal_refraction_qu
 
 最终颜色用 `n.xy` 偏移底图采样形成折射，再用 `pow(dot(n, light),6)` 加高光。手册中可把它和 feedback 雨痕类 shader 对比：本篇无状态、可重复、易调密度；feedback 雨痕更自然但需要历史 buffer。复用时要小心 tile glitch 和底图依赖，底图越有纹理，折射越容易看出来。
 
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面。辅助关联：反射、折射、Fresnel 与玻璃/水/晶体、Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制。难度 3，定位：核心样本。
+
+学习说明：
+
+一个用哈希网格生成雨滴涟漪的折射 shader。每个网格单元随机产生扩散圆波，代码用中心差分而不是屏幕导数估计涟漪坡度，把累积坡度转成法线后偏移底图采样，从而得到雨滴玻璃般的折射和高光。
+
+学习要点：
+- 用网格哈希分布涟漪中心，可以避免全局粒子状态；每帧都能从 cell id 复现同一批扩散圆波。
+- 中心差分估计波形坡度，可以绕开屏幕导数导致的 2x2 alias，并直接得到可用于折射的局部法线扰动。
+- 多个涟漪坡度先累加再归一化，比直接叠加亮度更像水面/玻璃法线。
+- 鼠标控制 resolution 可以快速测试不同尺度的雨滴密度，说明参数化调试对屏幕空间效果很重要。
+
+练习方向：
+- 第一阶段建立无状态涟漪网格。把屏幕坐标映射到 cell 空间，为每个 cell 用 hash 生成涟漪中心、时间相位和半径偏移，显示 cell id、随机中心和相位调试图。先确认每帧可复现同一批圆波。
+- 第二阶段只画亮度环。遍历当前格周围 `MAX_RADIUS` 邻居，计算像素到扩散圆波前沿的距离，先输出圆环亮度、邻域覆盖和 tile 边界。这个阶段负责排查 cell seam 和作者提到的 tile glitch。
+- 第三阶段把亮度环升级成法线坡度。在 `d-h` 与 `d+h` 上采样同一个波形，用中心差分得到坡度，并沿 `normalize(v)` 累加。和直接叠加亮度环对比，观察法线连续性、折射方向和高光读感的差异。
+- 第四阶段合成折射和高光。把累积坡度转成 `vec3(circles, sqrt(...))` 法线，偏移底图采样，再加入暗线、specular 高光和轻微色彩调整。单独开关折射、暗线、高光、底图对比四层。
+- 第五阶段调密度和底图依赖。用鼠标控制 resolution，测试大雨、小雨、密集细雨和稀疏雨滴；再替换底图，观察折射可读性、情绪和瑕疵位置如何变化。底图纹理越丰富，折射越容易被看见。
+- 第六阶段和反馈雨痕对照。把它与维护历史状态的雨痕/水迹 shader 对比：本例轻量、可重复、无历史 buffer，但交互持久性和真实流动较弱。文档中把它定位为 screen-space hash ripple normal，而非真实水面模拟。
+- 增加 ripple cell inspector。显示当前 cell、邻域 cell、hash 中心、相位 `t`、扩张半径、波前距离和 tile seam 状态。
+- 做亮度环到法线的转换面板。圆环 brightness、`d-h/d+h` 波形采样、中心差分坡度、累积 `circles`、最终 normal 五栏并排。
+- 建底图折射对照。无底图、纯渐变、纹理丰富图、当前底图四版下同一法线扰动的可读性比较。
+- 做 density/resolution 参数扫描。resolution、MAX_RADIUS、波形频率、specular 指数和法线 z 强度组合预览，标记 alias、过密和过弱区域。
+- 前端展示建议：提供 hash-ripple grid viewer、normal-slope debugger、background dependency compare、resolution/density slider、feedback-rain comparison 和“无状态涟漪”标签。
+
 ## 质量审计记录
 
 这篇应归入“无状态雨滴涟漪 / 哈希网格法线 / 折射底图”。它不是真实水面模拟，也不是雨痕 feedback；每一帧都通过局部网格和 hash 重新生成扩散圆波，再把坡度累加成法线。

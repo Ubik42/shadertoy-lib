@@ -47,11 +47,41 @@ glow shader test 2 是“极坐标火焰噪声环”的轻量实验。它没有 
 
 它的复用边界很明确：可以作为 2D mask 的发光填充，但不是完整轮廓发光系统。真正用于角色外轮廓、技能范围或物体边缘时，需要额外提供对象 mask、深度遮挡、HDR bloom 或和 scene color 的叠加规则。源码未见明确许可，公开复用前需要确认。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中和 lens flare、bokeh、neon glow 区分：这是 2D procedural ring glow。
 - 可补“cartesian uv -> polar band -> noise fire ramp”的流程图。
 - 前端标签建议补 polar-glow-ring、fire-noise-ramp、ui-energy-shield。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：坐标系统、时间驱动与调色、火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、Shader 内应用、小游戏、GUI 与文字系统。难度 2，定位：教程样本。
+
+学习说明：
+
+一个极坐标噪声驱动的发光环测试 shader。它把屏幕空间映射成环形坐标，用火焰噪声生成边缘扰动，再用紫蓝色 ramp 着色，适合学习选中轮廓、能量护盾或圆形 UI glow 的基础做法。
+
+学习要点：
+- `polarMap` 把笛卡尔 uv 转成角度和半径，`inner` 再把半径压成环形带宽；这是所有圆环 glow、传送门和护盾 mask 的基础。
+- 火焰感不是来自真实流体，而是极坐标空间里的多层 value noise、时间偏移和幂函数压亮边缘。
+- 主函数对正向和翻转 uv 各做一次不同 shift，再按屏幕高度混合，可以避免环形纹理只朝一个方向机械滚动。
+- `ramp` 把单通道强度映射成紫、蓝、白多级高亮，比简单单色乘法更容易产生电浆和能量边缘感。
+- 鼠标控制内径和强度很适合教学调参：可以直观看到带宽、噪声、色带和亮度压缩如何影响 glow 读感。
+
+练习方向：
+- 第一阶段把笛卡尔 uv 转成极坐标。分别显示 angle、radius 和可调内外径环形 mask，把内径、带宽、中心偏移做成参数，建立所有圆环 glow 的基础坐标层。
+- 第二阶段叠环形 value noise。在环形带宽上叠 value noise，并用时间偏移驱动角向滚动，确认火焰感来自极坐标噪声而不是真实流体。先灰度输出噪声，再接颜色。
+- 第三阶段混合正反方向。对正向和翻转 uv 各做一次不同 shift，再按屏幕高度混合，打破单向机械滚动。保存单向版本和混合版本，比较哪个更像自然能量边缘。
+- 第四阶段设计颜色 ramp。用颜色 ramp 把标量强度映射成紫、蓝、白多级高亮，对比单色乘法的平面感；额外测试 `pow` 压亮、clamp、曝光和透明度。
+- 第五阶段参数化预设。将鼠标或 UI 参数接到内径、带宽、噪声速度、亮度压缩和颜色 ramp，整理护盾、传送门、UI 能量边缘三套参数预设。
+- 第六阶段接对象 mask。提供外部对象 mask、圆形选区 mask 或 SDF 边缘 mask，把极坐标火焰作为填充/边缘层，测试它如何从测试图案变成可用特效。
+- 第七阶段补真实合成需求。记录项目接入还需要深度遮挡、HDR bloom、对象排序、透明混合和色彩空间处理。测试 shader 不等于完整效果。
+- 第八阶段写边界。它是 2D polar glow / energy ring 原型，不是真实体积火焰、对象边缘光照或完整 bloom 管线；源码未见明确许可证，公开复用需确认。
+- 增加 polar-coordinate inspector。显示笛卡尔 uv、angle、radius、inner band、环形 mask 和鼠标控制下的内径/强度变化。
+- 做火焰噪声层拆解。分别展示 `fire` 多层 value noise、上下半区时间偏移、正反 uv 两套 shift、混合权重和最终扰动纹理。
+- 建颜色 ramp 与亮度压缩面板。显示标量强度、`pow` 压亮、紫蓝白 ramp、鼠标强度归一化、clamp/曝光差异和最终 glow 颜色。
+- 做项目接入对照。并排展示纯圆环、接圆形 mask、接对象边缘 mask、加 HDR bloom、加深度遮挡五版，说明测试图案到可用特效还缺哪些系统层。
+- 前端展示建议：提供 polar-band viewer、fire-noise layer toggles、ramp/brightness graph、object-mask compositing compare、mouse-parameter controls、license-unknown badge 和“2D 环形 glow 原型非完整轮廓/bloom 系统”提示。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000122-wl2SRK-Neon_Tunnel
 thumbnail: assets/love-top-1000/000122-wl2SRK-Neon_Tunnel/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_sdf_neon_tunnel_glow_accumulation_deep
-draft_source: curation/generated/shaders/wl2SRK-Neon_Tunnel.md
 ```
 
 ## 视觉判断
@@ -105,6 +104,30 @@ Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧�
 ### 学习建议
 
 读源码时先把 `glow += lastglow` 的副作用标出来，理解哪些 SDF 调用会改变最终颜色。重构练习可以把 `map` 改成返回 `vec4(distance, emission.rgb)`，减少全局状态；再尝试替换 `displacement`，观察路径函数如何同时改变相机和通道形态。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：火焰、极光、闪电、等离子与能量线、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期。难度 2，定位：案例样本。
+
+学习说明：
+
+Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧道 shader。它用同一条 displacement 曲线驱动相机、管线、圆环和周期立方体；raymarch 过程中不断调用 SDF，并把接近发光盒子的距离转成全局 glow 累积。它展示了能量通道类效果可以少做表面光照，多做路径、重复和近场发光积分。
+
+学习要点：
+- `displacement(z)` 是通道骨架：相机、tube、torus、box 都共用这条路径，镜头运动和几何弯曲才不会脱节。
+- SDF 组件只负责通道结构，真正霓虹感来自 raymarch 过程中对发光盒子附近距离的 `glow` 累积。
+- 周期 torus、细管和小 box 提供节奏点，重复结构沿路径出现时会强化高速穿行感。
+- 当前实现用全局 `glow/lastglow/cubeColor` 副作用传递 emission，适合快速原型，但工程化时应改成显式返回距离和发光。
+- 纹理在这里更像颜色查表和节奏变化来源，不是传统物体表面贴图。
+
+练习方向：
+- 第一阶段只做“路径一致性”。写一条 `displacement(z)`，让相机 origin、target、中心 tube、周期 torus 和发光 box 都从同一条位移曲线取偏移；先关闭颜色和 glow，只用灰色距离场验证镜头飞行时几何不会相对相机漂移。
+- 第二阶段搭出最小通道骨架。用一个圆管 SDF 作为主隧道，再沿 z 轴重复 torus 做节奏环，最后插入周期小 box 作为霓虹节点；分别显示 tube、torus、box 的距离贡献，确认每一种结构在画面中承担的是“通道边界”“速度刻度”还是“发光源”。
+- 第三阶段练习重复空间的读法。把 `mod` 周期、路径弯曲幅度、相机速度分开做成参数，录制慢速、快速、强弯曲三组画面；学习重点是判断速度感到底来自镜头推进、前方结构密度，还是近处高亮物体快速掠过。
+- 第四阶段实现近场发光积分。在 raymarch 每一步根据发光 box 的距离累积 `glow += color / (d*d + bias)` 或类似衰减，再和“只有命中表面才发光”的版本对比；观察霓虹隧道的空气感主要来自沿射线经过亮源附近时的能量积累，而不是复杂 BRDF。
+- 第五阶段把快速原型改成显式数据流。把全局 `glow/lastglow/cubeColor` 副作用重构为 `map` 返回 `distance + materialId + emission`，raymarch loop 只负责推进和累积；这样后续要加 bloom、材质筛选或调试视图时不会被全局状态缠住。
+- 第六阶段做调试视图。增加 distance step count、emission contribution、nearest emissive id、路径曲率四种显示模式，用来定位画面过曝、节奏太碎、或者 tunnel 和相机路径不同步的问题。
+- 最后做一次风格变体练习：只改颜色查表、周期间距、box 尺寸、路径弯曲和后处理，不改核心 SDF 结构，分别得到赛博蓝、警报红、冷白实验室三种版本；总结哪些参数改变“主题气质”，哪些参数改变“空间可读性”。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000146-lt33z7-Ray_Marching_Part_2
 thumbnail: assets/love-top-1000/000146-lt33z7-Ray_Marching_Part_2/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_raymarching_tutorial_part2
-draft_source: curation/generated/shaders/lt33z7-Ray_Marching_Part_2.md
 ```
 
 ## 视觉判断
@@ -49,7 +48,7 @@ Pass 结构如下：
 - 教学代码优先可读性，不代表高性能或完整渲染框架。
 - 源码中未看到明确授权，公开复用前需要回查页面和原教程信息。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 和 Part 1、Part 3 等教程条目建立知识库链接。
 - 作为“AI 生成 raymarch 基础模板”的首选参考片段。
@@ -63,11 +62,37 @@ Pass 结构如下：
 
 教学边界也要说明：它没有 shadow、AO、材质 id、反射、布尔组合或性能优化，不应该被当作完整渲染框架。手册中可以把它作为第一个可手抄练习，然后紧接着安排“多物体 union/min”“法线与阴影”“材质 id 返回”几节。它的视觉权重低，但课程权重高。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/lt33z7-Ray_Marching_Part_2.md`
-- Local folder: `assets/love-top-1000/000146-lt33z7-Ray_Marching_Part_2`
-- Thumbnail: `assets/love-top-1000/000146-lt33z7-Ray_Marching_Part_2/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：读 ShaderToy 工程、拆函数与调试、法线、阴影、AO 与基础光照。难度 2，定位：教程样本。
+
+学习说明：
+
+一个 ray marching 教程 shader。它用最小 SDF 场景渲染单个球体，完整展示从相机射线、sphere tracing、有限差分法线到 Phong 光照的基础流程。
+
+学习要点：
+- shortestDistanceToSurface 是最标准的 SDF march 模板，适合新 shader 从这里扩展。
+- estimateNormal 的三轴有限差分是 SDF 法线入门必备写法。
+- 先用单球体跑通相机、命中、法线、光照，比直接写复杂场景更稳定。
+- 两个移动点光源能让初学者直观看到 diffuse/specular 的区别。
+
+练习方向：
+- 第一阶段完整手抄最小闭环：`rayDirection -> sceneSDF -> shortestDistanceToSurface -> estimateNormal -> phongIllumination`，只渲染一个球体。不要提前加噪声、AO、阴影或材质，先保证每个函数的输入输出都能独立解释。
+- 第二阶段把相机射线可视化。固定 FOV，改变屏幕坐标归一化和 aspect ratio，输出 ray direction 的 RGB 编码；确认画面变形问题来自相机射线，而不是 SDF 或光照。
+- 第三阶段观察 sphere tracing 步进。把 `shortestDistanceToSurface` 的每步距离、累计 t、step count 用灰度、条纹或 false color 显示；重点理解 SDF 返回的最短距离为什么可以作为安全步长，以及非精确距离场会怎样破坏这个假设。
+- 第四阶段系统调参。分别调整 `EPSILON`、`MAX_DIST`、最大步数和最小步长，记录边缘缺口、表面抖动、远处漏命中、性能下降四类现象；这篇 shader 很适合做 raymarch 参数表。
+- 第五阶段拆有限差分法线。改变三轴差分步长，比较法线平滑度、specular 稳定性和近表面噪声；再把 normal 直接输出成颜色，让学习者先读懂法线方向再看 Phong。
+- 第六阶段分解 Phong 光照。依次只显示 ambient、diffuse、specular，再移动两个点光源并调整高光指数；在单球体上观察明暗边界、背光面和高光大小，是理解后续复杂材质的低风险入口。
+- 第七阶段加入第一个扩展目标。在不改相机和 raymarch 主循环的情况下，给 `sceneSDF` 加第二个球、union/min 和材质 id，证明 raymarch 框架可以稳定扩展；这一步是进入布尔组合、阴影和 AO 课程前的门槛。
+- 最后把该案例保留为“基础回归测试”。以后复杂 SDF shader 出问题时，先退回这个单球模板检查相机、march、normal、光照四件事是否仍然正确。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为 raymarch 入门“最小闭环”固定入口。前端不要因为画面简单而弱化它，应该把函数调用链清楚展示：`rayDirection -> sceneSDF -> shortestDistanceToSurface -> estimateNormal -> phongIllumination`。
+- 最有价值的调试视图包括 ray direction RGB、step count、累计距离、是否命中、normal RGB、ambient/diffuse/specular 分项。初学者需要能逐项验证相机、march、法线和光照，而不是直接看红色球体。
+- 参数实验要做成表单：`EPSILON`、`MAX_DIST`、最大步数、FOV、光源位置、specular 指数。每个参数旁边显示常见失败现象，如漏命中、边缘抖动、法线噪声、性能下降和高光不稳定。
+- 这篇适合被前端标成“回归模板”。以后复杂 SDF 出问题时，用户可以回到它检查基础链路是否正确，再扩展 union/min、材质 id、阴影和 AO。
+- 前端展示建议：做成“Raymarch 最小闭环教程台”，主视口旁放函数流程图、步进调试、法线/光照分层、参数失败案例和下一课入口，包括多物体 union、材质 id、阴影与 AO。
 
 ## 质量审计记录
 

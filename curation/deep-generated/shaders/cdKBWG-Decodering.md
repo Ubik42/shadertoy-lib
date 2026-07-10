@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000116-cdKBWG-Decodering
 thumbnail: assets/love-top-1000/000116-cdKBWG-Decodering/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_perspective_font_atlas_code_wall_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -132,6 +131,43 @@ vec4 map = textureLod(iChannel0, p, 1.5/q.z);
 ### 学习建议
 
 读它时可以先关闭 `erot`，看纯平面字符网格；再恢复透视并观察 `q.z` 对 LOD 的作用；最后调 `grid` 和字符范围。这个案例很适合前端视觉系统参考，但如果需要真实可读信息，必须替换掉随机字符选择逻辑。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染。难度 1，定位：案例样本。
+
+学习说明：
+
+一个透视字体图集数据墙 shader。它把屏幕投影到倾斜平面，按 16x16 网格划分字符格；每个格子用 hash 选择字体图集中的字符，每列有独立的跳动式滚动速度；少量格子根据随机值变成高饱和色块，其余格子保持白色字符。`textureLod` 使用透视深度控制 mip，帮助远处字符保持稳定。
+
+在学习地图里，它是“字体图集驱动 UI 视觉”的案例。重点不是如何画字母，而是如何把字符格组织成有空间感、节奏感和信息密度的界面。
+
+学习要点：
+- 字体图集适合做高密度信息墙，shader 只负责选择和排布字符。
+- 用 cell 坐标 hash 可以让每列或每格有稳定随机行为。
+- 透视变换后的 q.z 可用于控制 textureLod，降低远处闪烁。
+- 高饱和色块和白色字符混排，能快速建立数据界面节奏。
+
+练习方向：
+- 先关闭透视旋转，只做 16x16 字符图集网格和随机字符选择，确认字体 atlas 采样范围、字符索引和单元边界正确；字体图集错误会直接导致乱码或采样串格。
+- 用 cell 坐标 hash 固定每列或每格的随机行为，比较连续滑动和离散跳动的屏幕刷新感；数据墙常用“跳动式更新”制造系统界面节奏。
+- 恢复 `erot` 与 `p=q.xy/q.z`，把平面投到透视空间；单独输出 q.z 或深度伪色，理解字符为什么会远小近大。
+- 用 `q.z` 控制 `textureLod`，观察远处字符闪烁如何被抑制；关闭 LOD 再打开 LOD 做对照，说明高密度字体图集最容易在远景 alias。
+- 给每列加入 hash 驱动的离散滚动速度，再用少量高饱和色块和白色字符混排建立数据墙节奏；彩色块是视觉标点，不应淹没字符主体。
+- 换字体图集、改变字符范围、改变色块比例各做一次测试，记录图集依赖和审美密度；不同 atlas 的空白区、符号形状和 mip 表现会影响整体画面。
+- 写明字符随机不承载语义，只是科幻 UI 信息噪声；如果要可读文本，需要完全不同的文本排版、行列布局和字符串输入机制。
+- 与 Digital Rain 对照：本条重点是透视信息墙、LOD 和高饱和块节奏，不是垂直代码雨、可读文本或真实解码系统。
+- 增加可读性阈值测试。调整透视角度、字符大小、LOD bias、滚动速度和色块比例，记录什么时候“信息墙”变成不可读噪声。
+- 做 UI 集成练习。把数据墙放进屏幕面板、全息墙、背景装饰和游戏终端四个场景，检查它应作为主体信息还是氛围纹理。
+- 做真实文本扩展路线。列出从随机图集噪声到可读文本需要补的字符串 buffer、字距、换行、裁剪、光标和字体 atlas 管理，明确当前方法的边界。
+
+## 学习拆解与前端展示补充
+
+- 增加 font-atlas cell inspector。显示当前 cell、字符 id、图集 offset、局部 UV、采样字符范围、atlas mip 和是否采到空白/串格。
+- 做 perspective-wall debugger。对比关闭 `erot` 的平面网格、开启旋转后的 `q.xy/q.z` 透视面、`q.z` 深度伪色和 `textureLod` bias。
+- 建 column-refresh rhythm panel。显示每列 hash、滚动 mask、离散速度、字符跳变时间和彩色块开关，解释数据墙的刷新节奏。
+- 做 semantic-boundary compare。对比随机字符墙、可读文本排版、Digital Rain 和屏幕面板装饰四种用途，明确本例字符不承载语义文本。
+- 前端展示建议：提供 atlas glyph preview、cell/id/local-UV hover panel、perspective depth/LOD overlay、column-scroll timeline、color-block density slider、readability threshold tests、font-texture dependency badge 和“字体图集数据墙非可读文本排版系统”提示。
 
 ## 质量审计记录
 

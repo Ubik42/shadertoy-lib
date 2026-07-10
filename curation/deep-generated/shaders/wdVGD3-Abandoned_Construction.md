@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000124-wdVGD3-Abandoned_Construction
 thumbnail: assets/love-top-1000/000124-wdVGD3-Abandoned_Construction/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_procedural_grid
-draft_source: curation/generated/shaders/wdVGD3-Abandoned_Construction.md
 ```
 
 ## 视觉判断
@@ -55,7 +54,7 @@ Pass 结构如下：
 - 几何全部程序生成，没有可导出的真实模型拓扑。
 - 视觉高度依赖输入纹理和作者手调参数，直接换纹理可能会破坏砂石质感。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 把 `herringbone3D()` 单独做图解，展示 skew grid 中四个候选砖块的定位关系。
 - 做一个固定相机预览，方便前端查看器里对比图案、几何和材质层。
@@ -79,11 +78,29 @@ Pass 结构如下：
 
 建议先单独读 `herringbone3D`，把 skew 网格、候选砖块和 id 关系画成图；再看 `map` 如何把铺装、路径和地表组合起来。复用时可以先替换 `sBoxS` 的 2D 图案，而不是直接改整套 shading，这样最容易看到“图案到空间结构”的迁移效果。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/wdVGD3-Abandoned_Construction.md`
-- Local folder: `assets/love-top-1000/000124-wdVGD3-Abandoned_Construction`
-- Thumbnail: `assets/love-top-1000/000124-wdVGD3-Abandoned_Construction/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：2D 形状函数、mask 与抗锯齿、地形、山谷、沙漠与自然场景、云、雾、烟与体积积分。难度 5，定位：参考样本。
+
+学习说明：
+
+程序化 herringbone 建筑场景 shader。它先在二维 skewed grid 中构造 3x2 砖块人字纹，再用高度图挤出成三维砌块，并结合路径挖空、砂石材质、软阴影、AO、天空云层和体积尘雾，形成穿越废弃建筑的动态镜头。
+
+学习要点：
+- 非正交图案可以通过 skew / unskew 转回规则网格求最近候选，减少采样数量。
+- 图案类 2D SDF 可先做 opExtrusion，再叠加高度场和挖空逻辑，快速变成三维建筑模块。
+- 用全局 objID 保存最近对象距离，后续材质可以在对象交界处做平滑混合。
+- 低成本体积尘雾可以只沿主 ray 采样噪声，并按距离光源的衰减做简单加权。
+
+练习方向：
+- 第一阶段单独复刻 `herringbone3D`。用 `skewXY/unskewXY` 在倾斜网格中找到少量候选砖块，输出候选 id、局部坐标、最近砖块和 2D 砖形距离。
+- 第二阶段画 skew grid 调试图：原始 uv、skew 后坐标、unskew 回世界的位置和候选砖块边界并排显示。非正交图案的关键是把查找问题转回规则网格。
+- 第三阶段从图案到挤出。把圆角 2D 砖形接入 `opExtrusion`，先用固定高度生成规则砌块，再用 `hm(id)` 量化高度图做高低起伏、空心块和破损变化。
+- 第四阶段加入通道路径。用 `path(z)` 压低相机通道区域，显示路径中心线、被压低区域、普通砖块高度和可通行空间，说明镜头如何穿过砖块场。
+- 第五阶段组织 `map` 与材质 ID。把沙地 terrain、砖块和路径区域用 smooth min 混合，同时记录 `bID/objID`，供后续材质混合、bump、AO 和 shadow 使用。
+- 第六阶段恢复废弃工地氛围。几何稳定后逐层加砂石 bump、AO、soft shadow、天空云层、太阳散射和沿主 ray 的尘雾采样，记录每层对废弃感的贡献。
+- 第七阶段做结构替换：把 herringbone 砖块换成直铺砖、蜂窝块或破碎混凝土块，保留 path、挤出和材质框架。这样能验证可复用的是“2D 图案挤出成空间”方法。
+- 第八阶段写学习边界。明确核心是“平面 herringbone 图案 -> SDF 挤出建筑空间”，不是 mesh 建筑或真实拓扑；废弃感来自材质、雾和镜头包装。
 
 ## 质量审计记录
 

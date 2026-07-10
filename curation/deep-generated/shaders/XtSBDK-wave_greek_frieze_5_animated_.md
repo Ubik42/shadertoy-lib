@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000142-XtSBDK-wave_greek_frieze_5_animated_
 thumbnail: assets/love-top-1000/000142-XtSBDK-wave_greek_frieze_5_animated_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_polar_frieze_spiral_shortcode_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -93,6 +92,35 @@ O *= smoothstep(-1., 1., U/fwidth(U)).y;
 局部小涡旋来自一个压缩写法：`U.y = dot(U, cos(...))`。它相当于只计算旋转后需要的一维投影，旋转量又随 cell id、时间和到 cell 中心的距离衰减，所以每个 cell 内部形成小型漩涡边界。最后 `smoothstep(-1.,1.,U/fwidth(U)).y` 负责高频黑白边缘的抗锯齿。
 
 教学上可以把它和 Voronoi、Poincare、Moebius 等坐标类 shader 放在一起，但它更适合入门“先改坐标再画简单形状”的思路。局限是它是短代码黑白装饰图案，没有材质、深度或设计系统；如果要作为前端可控纹样，应重写为有清晰参数的版本，比如螺旋密度、cell 数、局部旋转强度和线宽。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：性能、压缩表达、Code Golf 与 Demoscene 技巧、风格化插画、海报、笔触与非真实感渲染。难度 2，定位：案例样本。
+
+学习说明：
+
+一个极坐标螺旋饰带 shader。它先把屏幕坐标转成角度和半径，再用 `U.y -= U.x` 把径向重复扭成大螺旋；随后沿螺旋方向切 cell，在每个 cell 内用随距离衰减的旋转投影生成小涡旋，最后用 `smoothstep` 和 `fwidth` 输出黑白抗锯齿纹样。代码短，但很好地展示了坐标重映射如何把简单重复变成复杂装饰图案。
+
+在学习地图里，它适合作为“坐标空间比形状函数更重要”的例子：真正的图案复杂度不来自很多 primitive，而来自一步步改变坐标的含义。
+
+学习要点：
+- 极坐标里的半径减角度可以快速生成螺旋重复。
+- ceil / fract 可以把任意连续参数空间切成 cell，再在 cell 内做局部图案。
+- dot(U, cos(angle + vec2(...))) 可作为短代码旋转投影技巧。
+- fwidth 对黑白硬边图案很重要，尤其是全屏高频纹样。
+
+练习方向：
+- 第一阶段只研究极坐标。把屏幕坐标转成 `atan/length`，分别显示角度、半径、普通圆环重复和极点附近的尺度变化。先理解极坐标的失真和接缝位置，再进入图案变形。
+- 第二阶段加入大螺旋。执行 `U.y -= U.x`，对比圆环重复、半径减角度、半径加角度三种结果，观察螺旋方向和密度如何改变。这个阶段要把“螺旋来自坐标重映射”讲清楚，而不是把它当作特殊形状函数。
+- 第三阶段建立螺旋带 cell。用 `ceil/fract` 把连续螺旋参数切成局部 cell，显示 cell id、局部坐标、边界线和动画相位。再加入 `l(ceil(U.y)+U.x)-iTime` 一类沿螺旋流动的参数，调试速度、方向和循环接缝。
+- 第四阶段展开局部小涡旋。先用显式旋转矩阵在每个 cell 内旋转坐标，再把它压缩回 `dot(U, cos(...))` 形式，比较可读版与 code-golf 版。练习目标是理解短代码投影技巧，而不是只记住一行公式。
+- 第五阶段专门处理抗锯齿。关闭/打开 `fwidth`，测试不同分辨率、缩放和线宽下黑白边缘的闪烁。记录 `smoothstep(.../fwidth(...))` 为什么是高频装饰纹样保持清晰的必要步骤。
+- 第六阶段做参数化重写。把螺旋密度、cell 数、局部旋转强度、线宽、动画速度和黑白反相暴露为清晰参数，形成一个可控极坐标饰带模板。总结时标明它是坐标空间与短代码图案练习，不包含材质、深度或完整图案设计系统。
+- 增加坐标变换流水线。屏幕 UV、极坐标、`U.y -= U.x` 大螺旋、弧长近似、cell id、cell local、局部旋转投影逐栏显示。
+- 做短码/展开版对照。显式矩阵旋转、投影压缩写法、最终 golfed 版本三栏并排，帮助读者从可读代码过渡到短代码。
+- 建高频 AA 测试页。线宽、缩放、分辨率、`fwidth` 开关和 smoothstep 宽度组合成矩阵，标记闪烁和过糊区域。
+- 做图案参数化面板。螺旋密度、cell 尺寸、局部旋转强度、动画速度、反相和边缘硬度用滑条控制，形成可复用饰带模板。
+- 前端展示建议：提供 coordinate-pipeline viewer、codegolf expansion toggle、fwidth AA matrix、frieze parameter controls、black/white preview 和“wave 非海浪”提示。
 
 ## 质量审计记录
 

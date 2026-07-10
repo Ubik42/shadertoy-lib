@@ -8,7 +8,6 @@ source_url: https://www.shadertoy.com/view/tdjBR1
 local_folder: assets/love-top-1000/000415-tdjBR1-Volumetric_lighting
 thumbnail: assets/love-top-1000/000415-tdjBR1-Volumetric_lighting/thumbnail.jpg
 render_sample: artifacts/render-samples/tdjBR1-Volumetric_lighting.png
-draft_source: manual_code_visual_review
 deep_status: reviewed_visual_and_code_cubemap_volume_lighting_quality
 ```
 
@@ -30,7 +29,7 @@ Image pass 还有两个细节。第一，`getDataInterp` 对八个相邻 voxel �
 
 ## 重写简介
 
-一个体积数据光照实验。它把 cubemap 当作 3D 体素存储：Page 1 写入程序化烟雾密度，Page 2 为每个 voxel 预计算沿光源方向的透射光，最终 Image 从相机方向穿过体积盒，读取 density 和 light amount 做前向 alpha 合成。它适合学习 Shadertoy 中如何模拟 volume texture、如何把体积光照拆成预计算 pass，以及为什么体积渲染需要 debug 通道。
+一个体积数据光照实验。它把 cubemap 当作 3D 体素存储：Page 1 写入程序化烟雾密度，Page 2 为每个 voxel 预计算沿光源方向的透射光，最终 Image 从相机方向穿过体积盒，读取 density 和 light amount 做前向 alpha 合成。它适合学习 Shadertoy 中如何模拟 volume 纹理、如何把体积光照拆成预计算 pass，以及为什么体积渲染需要 debug 通道。
 
 ## 教学拆解
 
@@ -72,16 +71,40 @@ A/S/D/F 让你分别看颜色、光照、密度和步数影响。对于体积 sh
 - 这更像技术实验，不是完整美术场景；它展示体积光照管线，而不是最终云景美术。
 - 依赖 cubemap 状态，批量渲染时容易受 settle time 影响。
 - 预计算光照适合单主光和缓慢变化体积；若光源或密度快速变化，Page 2 会成为更新成本。
-- 真实工程里应优先使用 volume texture / compute / 3D texture；cubemap 分页主要是 Shadertoy 约束下的技巧。
+- 真实工程里应优先使用 volume 纹理 / compute / 3D texture；cubemap 分页主要是 Shadertoy 约束下的技巧。
 
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：Top 200 复查候选；依赖 Cube A 的体素页写入、keyboard ASDF debug 状态和 cubemap 反馈，本地默认截图过暗。
+- 入库理由：Top 200 复查候选；依赖 Cube A 的体素页写入、keyboard ASDF debug 状态和 cubemap 反馈，本地默认截图过暗。
 - Pass / 状态结构：Common 定义 128^3 voxel 到 cubemap 的分页映射、`fDensity`、`blendOnto` 和键盘常量；Cube A 的 page 1 存 density，page 2 沿 `LIGHT_POS` march 后存 light penetration；Image pass 用 `readLMN` 从 page 2 读取 density/lightAmount 并做前向体积合成。
 - 资源判断：没有外部模型资源；体积形态由 `fDensity` 的 fbm 和径向密度曲线生成，外部输入主要是随机纹理、keyboard 和 cubemap 历史。
-- 当前预览问题：如果 cubemap 没有经历足够初始化帧，Image 只会读取到不完整 density/light 页，表现为暗灰或近空画面。
+- 预览边界：如果 cubemap 没有经历足够初始化帧，Image 只会读取到不完整 density/light 页，表现为暗灰或近空画面。
 - 教学定位：放入“体积渲染 / Cubemap 体素存储 / 预计算透射光 / Volume Debug 通道”章节；后续应单独导出 Cube A page 1 density、page 2 lightAmount 和最终 Image。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试。难度 5，定位：进阶样本。
+
+学习说明：
+
+一个体积数据光照实验。它把 cubemap 当作 3D 体素存储：Page 1 写入程序化烟雾密度，Page 2 为每个 voxel 预计算沿光源方向的透射光，最终 Image 从相机方向穿过体积盒，读取 density 和 light amount 做前向 alpha 合成。它适合学习 Shadertoy 中如何模拟 volume 纹理、如何把体积光照拆成预计算 pass，以及为什么体积渲染需要 debug 通道。
+
+学习要点：
+- Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。
+- 把光照穿透预计算到体素里，能把最终相机 pass 简化。
+- 三线性插值是体素数据可视化的关键，否则 128^3 volume 很容易显块。
+- boxClip 先求 ray 与体积盒的进入/离开距离，可以避免在空空间浪费步数。
+
+练习方向：
+- 第一阶段先把 cubemap 地址系统可视化。把 `vcubeFromLMN()` 与 `lmnFromVCube()` 的结果画成坐标色、slice 编号和 face 编号，确认 128^3 voxel 如何分页铺到 cubemap face；这一步是读懂体积数据存储的入口。
+- 第二阶段只生成密度页。Cube A page 1 写入 `fDensity()`，导出 XY/XZ/YZ 三组切片，观察 fbm 扭曲、径向衰减、smoothstep 阈值和空区域；先确保体数据本身有内容，再谈光照。
+- 第三阶段实现密度三线性读取。写 `getDataInterp()` 手动取 8 个角插值，并和 nearest 采样比较块状感、边界平滑度和成本；128^3 体素如果没有插值，很容易显出离散台阶。
+- 第四阶段预计算光照页。Cube A page 2 对每个 voxel 沿 `LIGHT_POS` march，把透射率写成 `lightAmount`；和相机 pass 每个 sample 实时二次 march 对比成本，理解为什么要把体积光照拆成预计算 pass。
+- 第五阶段实现相机合成。Image pass 用 `boxClip()` 求 ray 与体积盒 near/far，只在盒内步进；每步读取 density/light amount，用 `blendOnto()` 前向 alpha 合成，单独显示 transmittance、scattering 和最终颜色。
+- 第六阶段复现 debug 键。A/S/D/F 分别关闭颜色、关闭光照、固定密度、显示步数或类似调试模式，用它们排查本地过暗、初始化不足、体积盒未命中和光照页未写入等问题。
+- 第七阶段测试分辨率和步数。比较 64^3、128^3、不同相机步长和不同光照步数下的块状感、噪声、亮度和性能；把它作为 Shadertoy 中模拟 3D texture 的工程边界案例。
+- 最后将它归为 cubemap volume lighting workaround：体素地址编码、密度页、预计算光照页、相机前向合成四个阶段必须分开教学，最终样张偏暗不影响其架构学习价值。
 
 ## 质量审计记录
 
@@ -89,4 +112,4 @@ A/S/D/F 让你分别看颜色、光照、密度和步数影响。对于体积 sh
 
 核心证据在 Common、Cube A 和 Image 的分工。Common 定义 `BOX_N=128`、`vcubeFromLMN()`、`lmnFromVCube()`，把 128^3 voxel 页打包到 cubemap face；`fDensity()` 用 fbm 和径向曲线生成烟雾密度。Cube A 中 page 1 写 density，page 2 对每个 voxel 朝 `LIGHT_POS` march，把透射率写成 `lightAmount`。Image 通过 `getDataInterp()` 三线性读取 page 2，再在相机 ray 上做前向 alpha 合成 `blendOnto()`。
 
-教学上要把它当“Shadertoy 约束下的 volume texture/lighting workaround”：先讲体素地址编码，再讲密度页和光照页，最后讲相机合成和 A/S/D/F debug 键位。源码未见标准许可证声明；知识库可学习架构，但复用整段代码前需要确认授权。
+教学上要把它当“Shadertoy 约束下的 volume 纹理/lighting workaround”：先讲体素地址编码，再讲密度页和光照页，最后讲相机合成和 A/S/D/F debug 键位。源码未见标准许可证声明；知识库可学习架构，但复用整段代码前需要确认授权。

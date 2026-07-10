@@ -62,6 +62,30 @@ deep_status: reviewed_visual_and_code_quality_sdf_reference
 
 手册中应把它作为后续条目的索引入口：看到 `Snail` 的壳、`ED-209` 的机甲、`Raymarched Hexagonal Truchet` 的管道，都可以回到这里找 primitive 基础。它不是完整艺术作品，但它把“距离函数如何变成可见形体”的最小闭环讲得非常清楚。
 
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：读 ShaderToy 工程、拆函数与调试、法线、阴影、AO 与基础光照。难度 2，定位：参考样本。
+
+学习说明：
+
+一个 SDF/raymarching 基元图鉴。它把常用距离函数排列成一个可观察场景，展示每个基元在 raymarching 下的几何外观、边缘质量、软阴影和地面接触关系。最重要的价值不是画面本身，而是代码中可复用的距离函数库和标准 raymarching 着色框架。
+
+学习要点：
+- 写新 SDF 场景时，可以直接借鉴“距离 + 材质 id”的 map 结构。
+- 基元单独写函数，组合时用 union/min 逻辑。
+- 软阴影、AO、法线估计和棋盘过滤是 SDF 场景的基础配套。
+- 这是很适合作为 AI 学习“几何词汇表”的样本：每个函数都对应一个明确形体。
+
+练习方向：
+- 第一阶段建立 primitive 词汇表。分别抽出 `sdSphere`、`sdBox`、`sdCapsule`、`sdTorus`、`sdCone`、`sdCylinder` 等最小示例，单独调位置、尺度、局部坐标和符号方向；每个函数都输出距离热力图、0 等值线和最终渲染。
+- 第二阶段理解 signed distance 的符号。把相机切到剖面或用切片平面显示内外区域，观察距离为负、为零、为正时分别代表什么；这能帮助后续理解 subtract、intersect 和 shell。
+- 第三阶段对比精确距离和近似距离。把 capsule、capped cone、box frame、ellipsoid 等函数参数推到极端值，观察 sphere tracing 步长、表面穿透、边缘抖动和法线稳定性。
+- 第四阶段学习 `vec2(distance, id)` map 协议。用 `opU` 组合小型陈列场景，让距离负责几何最近命中，id 负责材质分派；这套结构是后续所有中大型 SDF 场景的基础。
+- 第五阶段加入布尔与平滑组合。对两个 primitive 做 union、subtract、intersect、smooth union，并对比轮廓、法线和材质 id 过渡；不要只记公式，要观察它们如何改变形体语义。
+- 第六阶段加入基础渲染骨架。在同一场景上补四面体法线、soft shadow、AO、接触阴影、环境光、specular 和过滤棋盘地面；让 primitive 库从数学图鉴变成可读场景。
+- 第七阶段做 bounding 与组织练习。给每组 primitive 加简单空间裁剪或包围体 early-out，记录评估次数和性能变化；复杂 SDF 场景常见瓶颈就是每步评估所有形状。
+- 最后把它设为 SDF 学习入口索引：角色、建筑、机械、洞穴、透明物、抽象几何都应能回链到这里，解释它们用到了哪些基础距离词汇和组合规则。
+
 ## 质量审计记录
 
 本条应作为 SDF/raymarching 学习路线的基础索引，不需要强行归入某个视觉题材。它的价值是把常见 3D 距离函数、`map(pos)` 的“距离 + 材质 id”协议、sphere tracing、法线估计、软阴影、AO 和地面过滤放进同一个最小可读场景。

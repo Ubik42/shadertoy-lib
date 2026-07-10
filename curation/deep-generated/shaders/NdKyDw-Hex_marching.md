@@ -47,11 +47,46 @@ Buffer A 的 `hextile(inout vec2 p)` 是结构核心：它在两个偏移的矩�
 
 Buffer B 是效果完成度的关键：`dblur` 使用黄金角方向采样做简化模糊，把 Buffer A 的硬线扩成紫白 glow；Image pass 再 clamp、渐入和 gamma。复用时可把 Buffer A 当“几何图案生成”，Buffer B 当“速度感/发光后期”。源码总体标注 CC0，但内部注释列出 WTFPL、Unknown、MIT/CC-BY-NC 等辅助来源，工程级复用需要逐段替换或确认。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中和 tunnel shader、hex tiling、postprocess bloom/blur 三个章节交叉引用。
 - 可补“离散平面层叠与 SDF raymarch 的差异”对照图。
 - 前端标签建议补 hex-tiling、layered-plane-marching、multipass-glow。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、相机射线与解析几何求交。难度 3，定位：核心样本。
+
+学习说明：
+
+一个六边形平面层叠出来的霓虹隧道 shader。它用 hex tiling 生成蜂窝单元，再沿视线穿过多层发光平面，最后用方向模糊增强速度感和 bloom，形成彩色发光的六边形 marching 效果。
+
+学习要点：
+- hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和随机变化。
+- 多个透明平面沿视线累积，是比完整 3D SDF 更轻的隧道做法。
+- 主图案 pass 和后期 blur pass 分离，有利于控制发光与运动感。
+- HSV 调色适合这种高饱和几何动画。
+
+练习方向：
+- 第一阶段实现 `hextile`。把局部坐标、cell id、边界距离和随机 hash 画成 debug 色，确认六边形网格移动和缩放时没有跳变。
+- 第二阶段写单平面 `effect`。用极坐标、六等分角度、hash 和 HSV 生成蜂窝发光线，分开调试线距、角度切片、颜色相位和 alpha。
+- 第三阶段做 layered plane marching。沿相机方向累积 3 到 5 张透明平面，逐层加入距离 fade、alpha blend 和 z 偏移。
+- 第四阶段和真实 SDF 对照。用概念图或简单对照说明这不是三维距离场命中，而是透明平面层叠造成的隧道感。
+- 第五阶段调相机路径。抽出 `offset/doffset/ddoffset`，观察弯曲路径、速度、加速度和层间距如何改变推进感。
+- 第六阶段预览后期 pass。单独预览 Buffer A 和经过 Buffer B `dblur` 的结果，确认 glow/拖影来自后期而不是几何本身。
+- 第七阶段调后期参数。测试 blur 半径、方向、亮部阈值和曝光，比较锐利蜂窝、速度拖影和过曝霓虹三种状态。
+- 第八阶段写许可边界。主结构可用于 hex tiling、透明平面层叠和后期 glow 学习，工程复用前需逐段确认 helper 授权。
+- 第九阶段做层数预算。1、3、5、9 张透明平面对比空间深度、过曝、采样成本和重复感，明确“marching”在这里是平面层数而非 SDF 步数。
+- 第十阶段做色彩 preset。HSV 相位、亮度、饱和度和背景雾分别调成赛博蓝、警报红、能量绿和复古紫，形成可复用图案参数表。
+- 第十一阶段做失效案例。关闭后期 blur、打乱 path 同步、增大透明层间距，记录隧道感、速度感和整体完成度如何下降。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是 hex tiling + layered plane tunnel + post blur 的抽象隧道样本，名字里的 marching 不应误解成 SDF sphere tracing。
+- 前端分层建议：显示 hextile 局部坐标、cell id、单平面 effect、多层平面累积、相机 path、Buffer A 原图、Buffer B dblur 和 final。
+- 关键对照：单平面、3/5/9 层平面、无 blur、有 blur、不同 HSV preset 应作为主要交互模式。
+- 许可边界：主结构可学习，但 helper 来源混合，工程复用前需要逐段确认或替换。
+- 前端展示建议：做成“Hex Layered Plane Tunnel 页”，用平面层数剖面和 Buffer A/B 对照解释霓虹隧道的空间感。
 
 ## 质量审计记录
 

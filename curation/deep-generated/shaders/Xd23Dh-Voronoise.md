@@ -48,11 +48,36 @@ deep_status: reviewed_visual_and_code_mit_voronoise_noise_family_quality
 
 复用时要记住它比较贵：5x5 邻域共 25 个 feature point，每个点有 smoothstep、pow 和加权。适合作为高质量基础纹理或教学参数空间，不适合作为每像素多层高频实时噪声的唯一方案。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可补“cellnoise / perlin-like / voronoi / voronoise”四象限图。
 - 许可证为 MIT，复用说明里保留版权声明。
 - 与 `Voronoi - distances` 和 `Perspex Web Lattice` 做概念对照。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制。难度 2，定位：教程样本。
+
+学习说明：
+
+一个 Voronoi 与噪声之间的连续泛化函数。它对邻近网格 feature point 的随机值按距离加权平均，并用两个参数控制点的抖动程度和距离权重尖锐度，从而在细胞噪声、平滑噪声和 Voronoi 感之间过渡。
+
+学习要点：
+- `Voronoise` 不是只取最近 feature point，而是对邻域 feature point 携带的随机值做距离加权平均。
+- `hash3` 的 `xy` 是 cell 内 feature point 偏移，`z` 是该点的随机标量；一个函数同时提供几何位置和纹理值。
+- `u` 控制 feature point 从规则格点到随机抖动，`v` 通过 `k = 1 + 63*pow(1-v,6)` 控制权重尖锐度。
+- `pattern(0,0)/(0,1)/(1,0)/(1,1)` 可以形成 cell noise、平滑噪声、Voronoi 和 Voronoise 的四象限对照。
+- 5x5 邻域让结果稳定但成本较高，多 octave 高频复用时要控制层数和采样预算。
+
+练习方向：
+- 第一阶段先实现 `hash3(cell)` 并拆开看。分别可视化 feature point 偏移 `xy`、随机标量 `z`、点在格子内的位置分布和相邻格子的随机连续性；确认一个 hash 同时提供几何位置和纹理值。
+- 第二阶段写 5x5 邻域遍历。先只显示最近距离、最近 feature point id 和 cell 边界，再显示所有邻域点到当前像素的距离权重；学习成本最高的部分是理解“邻域点集”而不是最终灰度。
+- 第三阶段从 Voronoi 距离切换到 Voronoise 值。先做最近点距离/最近 id 版本，再改成按距离权重混合随机值 `z`；对比“几何边界感”和“连续纹理值”的差异。
+- 第四阶段扫参数平面。把 `u` 绑定到 feature point jitter，把 `v` 绑定到权重尖锐度 `k = 1 + 63 * pow(1-v, 6)`，用鼠标或滑杆扫完整参数平面，保存 cell noise、平滑噪声、Voronoi、Voronoise 四个端点。
+- 第五阶段做四象限教学图。用 `pattern(0,0)/(0,1)/(1,0)/(1,1)` 或等价参数展示四种噪声族关系，并写清每个象限的 feature point 分布、权重形状和视觉特征。
+- 第六阶段测试邻域成本。比较 3x3、5x5、降采样、多 octave 叠加时的边界稳定性、纹理质量和帧率；Voronoise 复用价值高，但 25 点邻域在高频多层材质里要控制预算。
+- 第七阶段做材质化实验。在基础函数外加调色、阈值、域扭曲、少量 fBM 或 normal 估计，分别生成岩石、皮肤、泡沫、细胞组织四类预览；记录哪些外观来自 Voronoise 本体，哪些来自后续映射。
+- 最后把它和 `Voronoi - distances` 并列教学：那篇讲距离、边界和 cell 几何，本篇讲 feature point 随机值如何通过距离权重混合成连续纹理。
 
 ## 质量审计记录
 

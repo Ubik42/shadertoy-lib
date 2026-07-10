@@ -45,11 +45,38 @@ Image 中 `hitObject` 对门框边界四边形做 SDF sphere tracing，`sdQuadBo
 
 真正的递归感来自最后的 `twist` 与 `droste`。它们在屏幕坐标上做扭曲、log/scale/fract/exp 式变换，把同一 scene 映射成不断缩小的子画面，而不是实际递归渲染多个 portal。教学中应明确这是坐标域重复制造的 Droste 视觉，适合做无限嵌套错觉，但不等价于多层场景渲染。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：multi-pass、Droste、portal、POM terrain、procedural buffer、quad boundary SDF、screen-space recursion。
 - 手册中应画 pass 和坐标流：Buffer A 纹理 -> terrain/sky -> portal reflection -> twist/droste。
 - 可与真正 render-to-texture portal 对比，说明本条是视觉递归，不是物理相机递归。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：大型场景组织、材质 ID、模块化与镜头、地形、山谷、沙漠与自然场景、反射、折射、Fresnel 与玻璃/水/晶体。难度 5，定位：进阶样本。
+
+学习说明：
+
+一个把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起来的 portal shader。它先渲染荒漠地形与天空，再用门框反射和屏幕空间递归映射制造 Escher 式无限嵌套。
+
+学习要点：
+- 这篇是 multi-pass procedural portal illusion：程序地形、门框 SDF、反射和屏幕空间 Droste 递归组合。
+- Buffer A 生成多用途程序纹理：R 通道做 terrain height/bump，G 做 sky cloud，B 做 stars。
+- `terrainAndSky` 与地面平面相交后做 POM 高度采样，计算 bump normal、阴影、雾和天空。
+- 门框由 `sdQuadBoundary` 和 closest-point 函数描述薄边界，比完整盒体更适合圆角 portal 框。
+- 门框命中后用反射方向再次调用 `terrainAndSky`，得到金属/紫色边框的同场景反射。
+- `twist/droste` 在屏幕坐标上做 `log/fract/exp` 变换，把同一帧映射成递归子画面。
+- 它不是真正多相机 portal，不处理多层遮挡和真实 portal 后方空间。
+
+练习方向：
+- 第一阶段画 pass 流程。把 Buffer A 程序纹理、terrain/sky、portal frame、reflection、twist/Droste 的数据来源和顺序画清楚。
+- 第二阶段拆 Buffer A 通道。分别显示 R terrain height/bump、G cloud、B stars，确认多用途程序纹理绑定正确。
+- 第三阶段写 `terrainAndSky` 基线。先做地面平面相交，再逐层加入 POM 高度采样、bump normal、雾、天空和阴影。
+- 第四阶段实现 portal frame。写 `sdQuadBoundary` 门框，并比较薄边界距离、完整 box 门框和圆角边界的造型差异。
+- 第五阶段加入边框反射。门框命中后用反射方向再次调用 `terrainAndSky`，对比无反射、弱反射、强金属反射三种版本。
+- 第六阶段接入 Droste 坐标。调试 `log -> fract scale -> exp` 每一步屏幕坐标，显示子画面区域、递归层级和鼠标参数影响。
+- 第七阶段做真实 portal 对照。画一张对比表：screen-space recursion、render-to-texture portal、多相机 portal 分别能处理什么遮挡和相机空间。
+- 第八阶段写边界说明。它是屏幕空间视觉递归，不是真正 portal 后方空间；没有多层遮挡、真实相机递归或跨空间物理。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000133-Xlc3D2-Circle_Polygon_Lens_Flare_
 thumbnail: assets/love-top-1000/000133-Xlc3D2-Circle_Polygon_Lens_Flare_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md
 ```
 
 ## 视觉判断
@@ -51,18 +50,15 @@ Circle & Polygon Lens Flare 是一个纯 screen-space 程序镜头光晕 shader�
 
 ## 可复用技巧
 
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- `regShape()` 用角度分区生成正多边形光圈，适合模拟多边形 aperture ghost。
+- Flare ghost 可以沿屏幕中心到光源位置的轴线排列，不需要 3D 场景输入。
+- 将主光源 glow、ring、小亮点和 polygon ghost 分开，有助于单独调每层强度。
+- 鼠标驱动光源位置便于调参；接入真实场景时应改为 3D 光源投影坐标。
+- 该方法没有遮挡检测和 HDR 输入，工程化时需要额外 visibility mask。
 
 ## 局限
 
-- thumbnail: assets/love-top-1000/000133-Xlc3D2-Circle_Polygon_Lens_Flare_/thumbnail.jpg
-- preview support limited by musicstream input
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
 
 ## 二次复查记录
 
@@ -85,11 +81,30 @@ Circle & Polygon Lens Flare 是一个纯 screen-space 程序镜头光晕 shader�
 - `regShape()` 是可复用的小函数，能快速把圆形 flare 换成六边形、八边形等多边形光圈。
 - 如果要和真实 3D 场景结合，后续可以把光源屏幕位置作为输入，把这条当作后处理叠加层。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md`
-- Local folder: `assets/love-top-1000/000133-Xlc3D2-Circle_Polygon_Lens_Flare_`
-- Thumbnail: `assets/love-top-1000/000133-Xlc3D2-Circle_Polygon_Lens_Flare_/thumbnail.jpg`
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制。难度 2，定位：案例样本。
+
+学习说明：
+
+Circle & Polygon Lens Flare 是一个纯 screen-space 程序镜头光晕 shader。`sun` 生成主光源径向亮斑和角向 frill，`circle` 叠加 glow、ring、小亮点和多边形鬼影，`regShape` 生成正多边形光圈形状，主循环沿屏幕中心到光源的轴线放置 flare ghost。它适合学习无场景输入的 lens flare 构造，接入真实 3D 场景时还需要光源投影和遮挡检测。
+
+学习要点：
+- `sun`、`circle` 和 `regShape` 分别负责主光源、ghost/ring 和多边形光圈形状。
+- Flare ghost 沿屏幕中心到光源位置的轴线排列，不需要 3D 场景输入。
+- 鼠标可作为光源屏幕位置调试入口；接入真实 3D 场景时需要额外提供光源投影和遮挡 mask。
+- Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
+- 该效果是纯 screen-space 叠加层，鼠标只是调试光源位置，不代表音频或场景状态输入。
+
+练习方向：
+- 先写 `circle()` 和 `sun()` 两个纯屏幕空间函数，分别输出主光源 glow、ring、中心亮斑和角向 frill；每个分量单独可视化，避免一开始就把所有 flare 层叠成不可调的白块。
+- 实现 `regShape(vec2 p, int N)`，把 ghost 从圆形切换到三角形、六边形、八边形，观察光圈叶片数如何改变 ghost 轮廓；同时记录旋转角度和边缘 smoothstep 对“摄影镜头感”的影响。
+- 沿屏幕中心到光源位置的轴线复制 5 到 10 个 flare ghost，每个 ghost 单独调位置比例、大小、颜色、透明度和形状；建议做一张轴线调试图，把中心点、光源点和 ghost 分布标出来。
+- 把主光源和 ghost 分成 HDR 强度层与最终 tone mapping 层：先在高动态范围中累计，再通过曝光和 clamp 输出。这样可以理解 lens flare 为什么通常依赖 bloom/tone mapping，而不是简单 alpha 叠加。
+- 用鼠标控制光源位置，再改成从 3D 光源投影坐标输入；记录从 demo 到真实场景接入需要的三个数据：屏幕坐标、光源可见性、光源亮度或颜色。
+- 增加一个 visibility mask，手动遮挡光源时降低 flare 强度；扩展时可以用深度测试或 occlusion query 近似可见性，补上纯叠加 lens flare 最缺的场景遮挡环节。
+- 做一个失败案例：让光源在屏幕外、中心附近、边缘附近各跑一次，观察 ghost 是否过强或穿帮；程序 flare 的可用性很依赖屏幕边界和强度衰减策略。
+- 最后总结为“无场景输入的 procedural lens flare 构造”：适合学习 glow/ring/polygon ghost 的屏幕空间排列，真实项目中必须由场景提供光源投影、遮挡和 HDR 曝光信息。
 
 ## 质量审计记录
 

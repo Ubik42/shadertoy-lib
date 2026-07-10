@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000143-XssczX-Moebius_Ants
 thumbnail: assets/love-top-1000/000143-XssczX-Moebius_Ants/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/XssczX-Moebius_Ants.md
 ```
 
 ## 视觉判断
@@ -73,10 +72,9 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 - 单 pass 内 SDF、动画、材质、描边全部耦合；改写时应先拆 `deAnt`、Moebius 坐标、lighting 三块。
 - 抗锯齿注释中提到更好的方案太贵，当前边缘仍有 sketch/toon 风格下的颗粒和硬边。
 - 蚂蚁是程序模型，不是可替换 mesh；想换成其他昆虫需要重写大量 SDF 局部结构。
-- thumbnail: assets/love-top-1000/000143-XssczX-Moebius_Ants/thumbnail.jpg
 - no external media dependency detected
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可把它加入“程序角色/SDF 生物”专题，和 Happy Jumping、Arlo 等角色样本对照。
 - 如果前端展示源码入口，应高亮 `deAnt`、`deAntLeg`、`de`、`computeColor`。
@@ -90,11 +88,29 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 
 教学手册里可以把它拆成两条线：一条是“如何用 SDF 原语搭一个可读生物”，另一条是“如何把对象放到非平凡坐标域上”。它和 `Impossible Ring` 的关系是从简单视觉错觉升级到真实拓扑坐标。局限是单 pass 内模型、动画、材质、描边高度耦合，抗锯齿也偏 sketch 风格；复用时应抽象方法，而不是直接复制完整 `de`。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/XssczX-Moebius_Ants.md`
-- Local folder: `assets/love-top-1000/000143-XssczX-Moebius_Ants`
-- Thumbnail: `assets/love-top-1000/000143-XssczX-Moebius_Ants/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、法线、阴影、AO 与基础光照。难度 5，定位：参考样本。
+
+学习说明：
+
+Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯带坐标变换写进同一个 `de` 距离函数。它适合学习“复杂对象如何用小 SDF 原语组合”以及“如何用拓扑坐标变换把对象排布到循环曲面上”。
+
+学习要点：
+- 把昆虫拆成腹部、胸部、头、触角、腿这些局部 SDF 模块，复杂度比一次写整体模型低很多。
+- 两圆/两段长度求交可作为腿部 IK 的轻量替代，用 capsule 连接即可形成可信腿部。
+- 莫比乌斯带不需要显式网格，可在距离函数里用 cylindrical coordinate + 半扭转局部坐标描述。
+- 黑色边线可以通过 raymarch 过程中的边界累积近似，不必做后处理边缘检测。
+
+练习方向：
+- 第一阶段先在平面上建简化蚂蚁。腹部、胸部、头、触角、眼睛分别用 ellipsoid、capsule、box 和 smooth min/max 局部组合，先不进入莫比乌斯带，专心调清比例和朝向。
+- 第二阶段单独实现 `deAntLeg`。把腿转到局部平面，用两段长度求交确定膝点，再用三段 capsule 连接髋部、膝点和脚点；给 `phase` 加轻微步行动画，检查腿不会穿过身体或带面。
+- 第三阶段拆昆虫材质。给身体、腿、触角、眼睛分别输出 id 色、法线和 toon 阶调，确认复杂 SDF 生物可以按局部部件调试，而不是整体黑盒。
+- 第四阶段写莫比乌斯带局部坐标。把世界点转换到柱坐标/半扭转带面坐标，先只画白色带面、格纹、法线和参数线；确认绕一圈后方向翻转的拓扑关系。
+- 第五阶段把蚂蚁放进带面坐标系。让位置、朝向、缩放和动画相位都来自同一个带面参数，多个实例沿带面循环排布；对比普通圆环和莫比乌斯带上对象朝向的差异。
+- 第六阶段处理描边与阴影。在 raymarch 过程中累积类似 `borderAcc` 的边界项做黑色漫画描边，再加入 cone trace 软阴影、AO 和 toon/sketch 分层光照；分别截图模型、带面、描边、最终合成。
+- 第七阶段做拓扑迁移练习。把蚂蚁换成小车、文字、珠子或抽象标记，保持莫比乌斯坐标；再把带面换成普通环、螺旋带或双扭转带，观察对象朝向规则如何变化。
+- 最后把它拆成两个索引入口：一条是复杂 SDF 生物/昆虫建模，一条是对象排布到非平凡拓扑域；源码耦合较强，学习时按这两条线拆读。
 
 ## 质量审计记录
 

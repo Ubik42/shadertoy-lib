@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000125-wdyczG-Gradient_Flow
 thumbnail: assets/love-top-1000/000125-wdyczG-Gradient_Flow/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep
-draft_source: curation/generated/shaders/wdyczG-Gradient_Flow.md
 ```
 
 ## 视觉判断
@@ -102,6 +101,28 @@ Gradient Flow 是一个纯 2D mesh gradient / wave warp shader。它用 gradient
 ### 学习建议
 
 学习时先固定 `degree`，只看渐变层；再打开 sine warp，观察背景如何从静态渐变变成流动 mesh。工程化时应把颜色、旋转速度、波形幅度参数化，并加入轻微 dither 处理低色深 banding。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：2D 形状函数、mask 与抗锯齿。难度 1，定位：案例样本。
+
+学习说明：
+
+Gradient Flow 是一个纯 2D mesh gradient / wave warp shader。它用 gradient noise 决定整张 uv 场的旋转，再用两组正弦波轻微扭曲坐标，最后混合两层线性渐变，生成柔和的蓝粉米色流动背景。它的学习价值在于展示很多 UI/海报式动态背景并不需要复杂模拟，只要把“坐标变形”和“分层渐变”组织好。
+
+学习要点：
+- UI 背景类 shader 可以优先从 uv warp + gradient layer 设计。
+- aspect correction 要包住旋转，否则宽屏会产生不受控拉伸。
+- 波形扭曲幅度小，画面更像高级背景；幅度大则会变成水波/故障风格。
+- 噪声不一定直接显示，也可以作为变换参数。
+
+练习方向：
+- 先固定 uv 不变，只做两层线性渐变混合，确认颜色和 `smoothstep` 过渡范围。这个阶段要把它当作 UI/海报背景设计，而不是流体模拟；颜色层次、过渡宽度和混合方向决定了最终画面的“高级背景感”。
+- 加入中心化 uv 和宽高比校正，再旋转 uv，观察如果不做 aspect correction 会怎样被拉伸。宽屏下若直接旋转未校正坐标，渐变会被椭圆化或方向失真；把 aspect correction 放在旋转前后合适的位置，是可复用背景 shader 的基础工程细节。
+- 用低频 gradient noise 控制旋转角，让噪声作为变换参数而不是直接显示出来。这里噪声不应该变成可见颗粒，而是缓慢改变整张 uv 场的方向和局部流向。这个思路适合很多产品界面背景：噪声控制运动，画面仍保持干净。
+- 加入两组小幅 sine warp，使 x/y 互相扰动；分别测试小幅背景感和大幅水波/故障感。小幅 warp 会让渐变像缓慢流动的丝绸或 mesh gradient，大幅 warp 会迅速变成水波、热扰动或 glitch。记录幅度阈值有助于后续做主题参数。
+- 将颜色、旋转速度、frequency、amplitude 参数化，并补一层轻微 dither 处理渐变 banding。UI 背景最容易出现色带，尤其在暗部和低饱和渐变中；轻微 dither 可以提升观感，但要控制强度，避免破坏柔和质感。
+- 在设计文档中把它归为 UI mesh-gradient 背景：没有法线、反射、折射或水体物理，颜色硬编码需要转成主题参数。复用时应沉淀为“渐变层 + 坐标微扰 + 低频噪声控制”的背景模板。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000128-NddGzH-UV_Mapping_Truchet_Tiles
 thumbnail: assets/love-top-1000/000128-NddGzH-UV_Mapping_Truchet_Tiles/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_uv_truchet_tiles_restricted
-draft_source: curation/generated/shaders/NddGzH-UV_Mapping_Truchet_Tiles.md
 ```
 
 ## 视觉判断
@@ -59,17 +58,43 @@ UV Mapping Truchet Tiles 是“在 SDF 曲面上建立稳定局部 UV”的核�
 
 教学上它特别适合放在“从世界坐标噪声到表面 UV”的进阶节点：世界坐标纹理会在弯曲表面上显得漂浮或切割，而局部 UV 能让图案真正属于表面。它还加入 inversion 和二次反射，使空间结构更复杂，但主线仍是 SDF hit metadata -> local arc frame -> UV -> procedural pattern。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 将该条纳入“procedural UV mapping on SDF surfaces”学习路径。
 - 可补图说明 nearest arc、tube angle、arc angle 三步如何组成 UV。
 - 本地 renderer 需抽检 `^^`、反射 bounce 和鼠标旋转是否正常。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/NddGzH-UV_Mapping_Truchet_Tiles.md`
-- Local folder: `assets/love-top-1000/000128-NddGzH-UV_Mapping_Truchet_Tiles`
-- Thumbnail: `assets/love-top-1000/000128-NddGzH-UV_Mapping_Truchet_Tiles/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：教程样本。
+
+学习说明：
+
+一个重点研究 Truchet 管段 UV mapping 的 raymarch shader。它先用重复 torus 生成曲面，再在命中点局部求最近 arc，推导出管截面角和弧线方向角，把二维图案稳定贴到曲面上。
+
+学习要点：
+- 对 Truchet arc 做贴图时，必须先确定最近的 arc center，否则 UV 会跳变。
+- atan() 可把管截面角和沿弧方向都转成连续 UV 轴。
+- raymarch 命中时保存全局局部坐标/方向/id，是复杂材质计算的实用技巧。
+- 两次反射 bounce 加上 fog，可以让抽象图案结构有更强空间深度。
+
+练习方向：
+- 第一阶段实现单个 torus arc。先不重复，只画一个弧形管段，显示局部坐标轴、管截面角、弧线方向和法线；确认后续 UV 推导依赖局部 frame。
+- 第二阶段扩展到 repeated Truchet 管段。用 tile repeat 和方向选择生成 Truchet arc，在 `map()` 返回距离时保存 local hit、tile id、arc direction、checker 状态和最近候选；材质阶段必须能拿到这些几何上下文。
+- 第三阶段计算最近 arc center。命中后判断最近弧心，用 `atan(g3.y,g3.x)` 得到管截面角，用 `atan(hp.z,length(g3.yx)-hlf)` 得到沿弧方向角；把两条 UV 轴分别用颜色和网格可视化。
+- 第四阶段检测 UV 连续性。在跨 tile、跨弧段、弧线接缝和管背面处输出 UV 跳变热力图，确保图案不会突然翻转或断裂。
+- 第五阶段逐层加图案。基于局部 UV 生成圆点、齿轮、棋盘、hue pattern 和方向条纹；每加一层都检查跨 tile 稳定性，并和世界坐标贴图对比。
+- 第六阶段整理全局变量问题。把原本通过全局变量传递的 hit metadata 改写成显式 hit record 练习，记录工程化可读性提升。
+- 第七阶段加入空间表现。恢复二次反射、fog、AO 和颜色变化，比较只看几何、只看 UV 图案、完整抽象空间三种结果。
+- 最后把它定位为 SDF 曲面局部 UV 参数化案例：重点是最近 arc、截面角、弧向角和 hit metadata，不是普通 Truchet tile 重复。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是 SDF 曲面局部 UV 参数化样本，适合放在 Truchet 几何和基础 raymarch 之后学习。
+- 前端分层建议：显示 repeated Truchet 几何、hit metadata、最近 arc center、管截面角、弧向角、UV 网格、procedural pattern 和二次反射。
+- 关键对照：世界坐标贴图、按法线贴图、局部 arc UV 贴图三种模式并排，能说明为什么曲面图案需要局部参数化。
+- 工程边界：源码用全局变量传命中状态，工程化时应改成 hit record；`^^` 布尔异或也需要本地编译兼容检查。
+- 前端展示建议：做成“Truchet Tube UV Mapping 页”，用最近弧心和两条角度轴的可视化解释贴图如何稳定跟随管面。
 
 ## 质量审计记录
 

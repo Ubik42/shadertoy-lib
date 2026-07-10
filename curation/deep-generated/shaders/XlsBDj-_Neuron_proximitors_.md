@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000128-XlsBDj-_Neuron_proximitors_
 thumbnail: assets/love-top-1000/000128-XlsBDj-_Neuron_proximitors_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_audio_nearest_neighbor_points
-draft_source: curation/generated/shaders/XlsBDj-_Neuron_proximitors_.md
 ```
 
 ## 视觉判断
@@ -55,18 +54,12 @@ Pass 结构如下：
 - 用上一帧 buffer 保存点的位置、速度和触发强度，让 fragment shader 形成小型状态系统。
 - 用音频频谱/波形改变连接阈值和发光强度，得到节拍驱动的拓扑变化。
 - 用点到线段距离函数把最近邻关系渲染为细线，比直接画粒子更容易读出结构。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 将点状态、最近邻目标和音量采样分别放在固定列里，调试时可以单独显示每个状态通道。
+- 音量越高连接阈值越明显变化，这类映射比直接把音量乘到颜色上更有结构感。
 
 ## 局限
 
-- thumbnail: assets/love-top-1000/000128-XlsBDj-_Neuron_proximitors_/thumbnail.jpg
-- preview support limited by musicstream input
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
 
 ## 二次复查记录
 
@@ -77,6 +70,32 @@ Pass 结构如下：
 - 绘制方式：Image pass 遍历 64 个点，读取两列点数据和第 2 列音量，用 `SqDistancePtSegment` 把最近邻连接画成细线，同时叠加点的光斑和颜色。它不是体积渲染，而是“buffer computed points + audio reactive nearest-neighbor graph”。
 - 学习价值：适合作为“GPU buffer 存点状态、用音频控制拓扑连接”的小型案例。后续可复用到神经网络视觉、粒子关系图、节拍驱动线段生长等效果。
 
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积。辅助关联：音频、鼠标、键盘与交互控制、流体、粒子、反应扩散与元胞自动机、云、雾、烟与体积积分。难度 4，定位：核心样本。
+
+学习说明：
+
+♫ Neuron proximitors 是一个音频驱动的 GPU 点状态网络。Buffer A 用前 64 行维护点的位置、速度、最近邻目标和音量采样；Image pass 读取这些状态，把点和最近邻线段画成会随音乐触发的发光关系图。它适合作为“buffer 存粒子状态 + 音频控制拓扑连接”的学习案例。
+
+学习要点：
+- 用上一帧 buffer 保存点的位置、速度和触发强度，让 fragment shader 形成小型状态系统。
+- 用音频频谱/波形改变连接阈值和发光强度，得到节拍驱动的拓扑变化。
+- 用点到线段距离函数把最近邻关系渲染为细线，比直接画粒子更容易读出结构。
+- Buffer A 前 64 行的固定列布局就是状态表：第 0 列点运动，第 1 列最近邻/触发，第 2 列音量采样。
+
+练习方向：
+- 把 Buffer A 当作 64x3 状态表显示：第 0 列点位置/速度，第 1 列最近邻/触发，第 2 列音量采样。这个案例适合从“纹理就是数据表”入手，而不是先看最终发光网络。每个像素列都有固定语义，上一帧输出会成为下一帧状态。
+- 先不用音乐，只用固定阈值更新最近邻连接，确认 64 个点之间的 nearest-neighbor graph 如何形成。让点慢慢移动，观察最近邻目标如何切换、连接线如何重组。这个阶段能把拓扑逻辑和音频输入分离，避免把所有变化都误归因于音乐。
+- 加入 musicstream 或合成音量，让音量控制连接阈值和触发强度，对比直接把音量乘颜色和改变拓扑结构的视觉差异。前者只是亮度随音乐跳，后者会让哪些点相连也随音乐变化，画面结构会更有生命感和节拍响应。
+- 在 Image pass 中用 `SqDistancePtSegment` 渲染点到最近邻的线段，再叠加点光斑，理解“数据关系 -> 图形线段”的转换。最近邻关系本身只是 Buffer A 里的索引/坐标数据，真正被看见是因为 Image pass 把点到线段距离转成 mask 和 glow。
+- 做一个 debug view，分别显示点位置、最近邻目标、触发衰减和音量纹理，训练用 buffer 固定列管理小型状态系统。这个调试视图应长期保留，因为一旦反馈 buffer 出现清屏、采样或初始化错误，最终图像只会表现为随机断线，很难直接定位问题。
+- 增加状态纹理表格视图。把 64 行点按索引列出位置、速度、最近邻坐标、触发值和音量样本，允许点击某个点高亮它的连接边。
+- 做最近邻搜索 stepper。逐个候选点显示距离比较、当前最小值和最终目标，帮助读者理解这不是神经网络模型推理，而是小规模 brute-force 拓扑更新。
+- 建音频映射 A/B。固定阈值、音量乘颜色、音量改连接阈值三版并排，说明真正有结构变化的是拓扑阈值，而不仅是发光强度。
+- 做反馈初始化诊断。显示第 0 帧 hash 初始化、上一帧读回、边界反弹/速度更新和触发衰减，方便排查 buffer feedback 黑屏或随机抖动。
+- 前端展示建议：提供 state texture viewer、nearest-neighbor inspector、audio mapping compare、selected point focus 和 musicstream fallback 状态。
+
 ## 质量审计记录
 
 复查日期：2026-07-08
@@ -86,8 +105,3 @@ Pass 结构如下：
 - 预览要求：需要连续帧让 Buffer A 状态稳定；音频通道可用 WebAudio/synthetic fallback 生成 FFT/waveform 纹理，但精确听感取决于原 SoundCloud 流是否可用。
 - 教学拆法：先把 Buffer A 当成 64x3 的小数据表讲清楚，再看 Image pass 如何用 `SqDistancePtSegment` 把“数据关系”变成线段视觉。这个例子比大规模粒子系统更适合入门理解“buffer 即状态表”。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XlsBDj-_Neuron_proximitors_.md`
-- Local folder: `assets/love-top-1000/000128-XlsBDj-_Neuron_proximitors_`
-- Thumbnail: `assets/love-top-1000/000128-XlsBDj-_Neuron_proximitors_/thumbnail.jpg`

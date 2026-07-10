@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000144-4syGWK-Jump_Flooding
 thumbnail: assets/love-top-1000/000144-4syGWK-Jump_Flooding/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_jfa_distance_transform
-draft_source: curation/generated/shaders/4syGWK-Jump_Flooding.md
 ```
 
 ## 视觉判断
@@ -73,11 +72,10 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 - JFA 是近似最近点传播，不等同严格 EDT；对某些几何可能有局部误差。
 - 算法依赖帧序和 feedback buffer，静态截图要等迭代稳定。
 - 当前 demo 使用输入 sprite atlas，不是通用 UI 工具；换图需要改输入资源或初始化逻辑。
-- thumbnail: assets/love-top-1000/000144-4syGWK-Jump_Flooding/thumbnail.jpg
 
-## 后续复查重点
+## 教学拆解建议
 
-- 可作为 SDF ground truth、distance transform、multi-pass feedback 的核心算法样本。
+- 可作为 SDF ground truth、distance transform、多 pass 反馈 的核心算法样本。
 - AI 调用时适合提炼成“输入 mask -> seed coords -> JFA propagation -> distance visualization”流程。
 
 ## 二次复查记录
@@ -88,11 +86,37 @@ Buffer B 的作用也很重要，它不是算法必需，而是教学演示必�
 
 学习者需要注意 JFA 是近似距离变换，适合实时和教学，不等同严格欧氏距离变换。它依赖反馈 buffer 和帧序，截图或本地 viewer 必须等待迭代完成。可迁移用途包括字体/图标 SDF 预计算、2D mask 边界距离、UI 外发光、流场初始化等。手册中应把它作为“mask -> seed coords -> jump propagation -> distance/gradient visualization”的标准流程页。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/4syGWK-Jump_Flooding.md`
-- Local folder: `assets/love-top-1000/000144-4syGWK-Jump_Flooding`
-- Thumbnail: `assets/love-top-1000/000144-4syGWK-Jump_Flooding/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积。辅助关联：2D 形状函数、mask 与抗锯齿、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体。难度 4，定位：教程样本。
+
+学习说明：
+
+Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像素图中的轮廓点初始化为种子坐标，再通过 12 轮 3x3 大步长传播快速得到每个像素的最近种子点，最终可视化为方向场或彩虹距离场。适合学习 JFA、图像 SDF 预计算和 shader feedback buffer 的算法结构。
+
+学习要点：
+- 距离变换 buffer 不必直接存距离，存最近种子坐标更容易后续算方向、距离和轮廓。
+- JFA 的步长从大到小指数递减，少量 pass/帧就能覆盖大分辨率。
+- 用第二个 buffer 保存某一步快照，适合做算法教学动画。
+- Image pass 只负责展示，可在同一最近点数据上切换梯度、距离环、边界等多种可视化。
+
+练习方向：
+- 第一阶段先准备输入 mask。用简单文字、圆形或手绘轮廓生成种子像素，Buffer A 首帧把种子写成自己的 `fragCoord`，非种子写零；强调 buffer 存的是最近种子坐标，不是距离。
+- 第二阶段实现指数递减步长。按 `stepwidth = 2^(11-level)` 或按分辨率推导步长，每轮在 3x3 候选点中选择距离当前像素最近的非零 seed；输出当前 stepwidth、候选 seed 和选中 seed。
+- 第三阶段做传播过程动画。用 Buffer B 冻结某一轮传播快照，展示从大步长到小步长的最近点扩散过程；不要只看最终结果，否则很难理解 jump flooding 的名字。
+- 第四阶段从 seed 坐标派生可视化。Image pass 用最近 seed 计算方向场、距离彩虹环、零距离白色边界、Voronoi cell id 和左右分屏对照；同一份 nearest-seed field 可以支持多种显示。
+- 第五阶段比较 JFA 与严格 EDT。用小分辨率 CPU/手写严格距离结果做对照，标出误差区域、边界错位和斜线轮廓误差；明确 JFA 是近似最近点传播。
+- 第六阶段测试帧序和重置。改变初始化帧、step level、feedback 重置和分辨率，记录未迭代完成、历史污染和 seed 坐标错位的典型错误。
+- 第七阶段迁移用途。把输出距离场用于描边、发光、膨胀/腐蚀、2D 阴影和碰撞近似；理解它是图像 SDF 预计算基础算法，而不是最终视觉特效。
+- 最后固化标准流程：输入 mask -> seed coords -> JFA propagation -> distance/gradient visualization。前端展示应能看中间轮次和最终距离。
+
+## 学习拆解与前端展示补充
+
+- 增加 seed-coordinate buffer viewer。显示输入 mask、首帧种子坐标、非种子零值、当前像素保存的 nearest seed 和是否已初始化。
+- 做 JFA iteration stepper。逐轮展示 `stepwidth`、3x3 候选点、候选 seed 坐标、距离比较、选中 seed 和 12 轮传播进度。
+- 建 Buffer B snapshot 面板。显示冻结的某一轮 Buffer A、当前演示阶段、nearest-seed field、方向场、彩虹距离环和边界轮廓。
+- 做近似误差对照。比较 JFA 与小分辨率严格 EDT、误差热力图、斜边/尖角错误、帧序未完成和历史污染样例。
+- 前端展示建议：提供 mask-to-seed initialization viewer、JFA step-by-step propagation、snapshot iteration slider、distance/gradient visualization toggles、EDT error compare 和“最近种子场算法演示非普通视觉特效”提示。
 
 ## 质量审计记录
 

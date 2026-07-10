@@ -45,11 +45,38 @@ Buffer A 的 `lens` 是学习重点：它把 ring、box、分形项、Voronoi �
 
 Image pass 才真正决定最终观感。`blur2` 用 150 次近似黄金角散布采样做 bokeh/能量扩散；随后 20 次沿中心方向采样，并对 RGB 使用不同偏移，制造强烈 chromatic aberration。最后指数曝光、smoothstep、sigmoid、ACESFilm 和 gamma 把亮度压进屏幕范围。教学上它适合说明“后期可以把普通抽象图案变成强镜头效果”，但也要指出成本很高。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 前端源码入口应标注当前主路径是 `lens` 和 Image 后期，避免读者误以为所有 DE 函数都参与主效果。
 - 可作为“实验草稿型 shader 如何阅读”的案例：先找 main path，再判断未使用/弱使用函数。
 - 教学书中可放到 postprocess/color grading 章节，而不是纯分形章节。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、性能、压缩表达、Code Golf 与 Demoscene 技巧。难度 4，定位：案例样本。
+
+学习说明：
+
+一个实验性 buffer 光斑/分形后处理 shader。Buffer A 混合随机 lens、ring、Voronoi 和分形距离项生成高能图案；Image pass 再用大半径 bokeh blur、径向 RGB 分离和 ACES tonemap 做成彩色爆发效果。
+
+学习要点：
+- 复杂抽象图可以把“图案发生器”和“镜头后期”拆成两个 pass。
+- 黄金角螺旋采样适合做高质量散布 blur/bokeh。
+- 径向 RGB 偏移采样能快速做强烈 chromatic aberration。
+- 保留多个未使用 DE 函数时，文档要标出当前主路径，避免误判代码重点。
+
+练习方向：
+- 第一阶段做 shader archaeology：从 `mainImage` 真实调用链出发，标出当前真正参与画面的主路径，把未使用或弱使用的 DE、fold、Voronoi 函数临时折叠或注释到阅读笔记里。目标是训练实验草稿型 shader 的阅读方法。
+- 第二阶段只保留 Buffer A 的图案发生器。关闭 Image pass 的大半径 blur、径向色差和 tone mapping，只输出干净的 lens/ring/Voronoi/分形光斑底图，确认底层抽象图案本身的结构。
+- 第三阶段逐步加回 Image 后期。先加普通 blur，再加黄金角螺旋散布 bokeh，再加径向能量扩散，最后加 RGB 分离和色调映射。每加一层都保存中间截图，区分图案发生器和镜头后期的贡献。
+- 第四阶段实现黄金角螺旋采样的散布 blur。比较 32、80、150 次采样的质量、噪点、采样花纹和性能；再调采样半径，观察能量扩散如何从轻微柔化变成强烈爆发。
+- 第五阶段拆径向 RGB 偏移。把红、绿、蓝三个通道沿中心方向使用不同偏移单独采样，调试偏移半径、方向和权重，观察它如何从轻微镜头色差变成迷幻后期。随后加入曝光、sigmoid、ACESFilm 和 gamma，控制高亮不过曝。
+- 最后把它归入 postprocess/color grading 与实验图案发生器章节，而不是纯分形或完整几何场景。学习卡应明确主路径、重后期成本和残留函数状态，避免读者被复杂命名误导。
+- 增加调用链审计面板。从 Buffer A `mainImage` 到 `lens`，再到 Image pass 的 `blur2`、径向 RGB 采样、tonemap，列出真实执行路径和未进入主路径的残留函数。
+- 做后期剥离图。Raw Buffer A、普通 blur、黄金角 bokeh、径向 RGB split、曝光/sigmoid、ACES/gamma 六栏并排，说明最终观感主要由镜头后期塑形。
+- 建采样成本仪表。150 点 blur、20 次径向采样、AA/随机 offset 分别统计采样次数和视觉收益，帮助判断可否移植到实时前端。
+- 做残留函数分类。DE/fold/Voronoi/ring 旧函数按“主路径、辅助路径、实验残留、未知”标记，形成 shader archaeology 阅读笔记。
+- 前端展示建议：提供 callgraph browser、postprocess layer peel、sample-count profiler、residual-function tags、color-grading toggles 和“实验草稿型 shader”标签。
 
 ## 质量审计记录
 

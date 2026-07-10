@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000130-4sjXzG-Terrain_Tubes
 thumbnail: assets/love-top-1000/000130-4sjXzG-Terrain_Tubes/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_heightfield_tubes_terrain_deep
-draft_source: curation/generated/shaders/4sjXzG-Terrain_Tubes.md
 ```
 
 ## 视觉判断
@@ -116,6 +115,39 @@ Terrain Tubes 是一个“高度场地形 + SDF 管道”的完整场景 shader�
 `tubes(pos,time)` 是插入地形的大结构。它先轻微扭曲坐标，再用周期单元和近似圆截面构造管道，`tubesH()` 额外叠纹理形成条纹和风化粗糙感。`map()` 同时计算 `pos.y-terrainMed(pos.xz)` 和管道距离，通过 smooth min 融合，并返回第二分量作为管道/地形材质权重。这就是整条最该学习的结构：不同空间表示可以在同一个 march 中合作。
 
 着色层展示了自然场景如何靠 mask 成立。岩石、草、树和雪都由高度、坡度、纹理和材质权重混合出来；管道材质由 `res.y` 控制偏红粗糙层；雾、天空 dome、太阳散射、相机 fade 和暗角负责把算法结果组织成镜头。源码权利限制明确，手册中适合作为架构阅读和复现思路来源，而不是直接复制素材。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：高度场追踪：海面、地形与单值表面、纹理、Cubemap、视频与外部媒体。难度 4，定位：核心样本。
+
+学习说明：
+
+Terrain Tubes 是一个“高度场地形 + SDF 管道”的完整场景 shader。它的核心不是某个孤立公式，而是一套自然场景工程方法：用便宜噪声生成大地形，用 SDF 插入可识别的大结构，用多级精度控制性能，再用材质 mask、雾和飞行相机把画面组织成可观看的镜头。
+
+学习要点：
+- 它的核心是表示混合：height-field 负责山体大形，局部 SDF 负责穿出地形的管道，二者在同一个 marcher 里合作。
+- `terrainLow/Med/High` 是同一地形的多级精度版本，分别服务远景、求交/阴影、近处法线和材质。
+- `tubes/tubesH` 用周期单元、弯曲偏移和纹理扰动生成横跨山体的大结构，适合学习“局部 SDF 插入自然场景”。
+- `map()` 用 smooth min 融合 `pos.y - terrainMed(pos.xz)` 与管道距离，并返回管道/地形材质权重，而不是只返回距离。
+- 岩石、草、树、雪和风化管道都由高度、坡度、纹理和材质权重混合出来，真实感主要来自 mask 组织。
+
+练习方向：
+- 第一阶段做多级地形函数。实现低精度、中精度、高精度三版地形：低精度用于远景高度，中精度用于求交/阴影，高精度用于法线和材质细节。
+- 第二阶段记录预算差异。为三版地形输出高度差、法线差、迭代次数和采样成本，明确多级精度不是重复代码，而是性能分层。
+- 第三阶段插入横向管道 SDF。先只显示管道距离、周期 cell 和弯曲偏移，再把它放回地形场景，确认管道本身结构稳定。
+- 第四阶段用 ordinary min、smooth min 和带材质权重的 smooth min 三种方式融合地形与管道，观察管道穿山时的接缝、穿透和过度抹平。
+- 第五阶段返回材质权重。把地形、管道、融合区域分别输出成调试色，确保 shading 阶段知道命中的语义，而不是只拿一个距离值盲目上色。
+- 第六阶段组织自然材质 mask。用高度、坡度、纹理和材质权重生成岩石、草、树、雪、风化管道五层 mask，逐层开关观察自然场景真实感如何主要来自 mask 组织。
+- 第七阶段做结构变体。把管道换成桥、巨型根系或洞穴边缘，比较哪些结构适合高度场 + 局部 SDF，哪些会因为距离不保守导致求交不稳。
+- 第八阶段写学习定位。归为 height-field 与局部 SDF 混合；源码权利限制下只复现结构思路，不直接复制实现。
+- 第九阶段做求交稳定性测试。记录地形距离、管道距离、smooth min 距离和实际步长，找出半步前进、过度融合和非保守距离导致的漏命中区域。
+- 第十阶段做相机路径拆解。固定俯视、贴地飞行、穿管附近和远景四个镜头，观察多级地形和局部 SDF 在不同距离下分别贡献什么。
+- 第十一阶段整理引擎化架构。把高度场、插入结构、材质 mask、天气/雾、相机路径分别抽成模块，作为“大场景 shader 如何拆工程层”的章节模板。
+- 增加 terrain LOD inspector。显示 `terrainLow/Med/High` 的高度、法线、纹理细节、采样成本和它们分别服务的远景/求交/材质职责。
+- 做 tubes-SDF 插入面板。展示管道周期 cell、弯曲偏移、圆截面距离、`tubesH` 纹理扰动和插入地形前后的空间位置。
+- 建 smooth-min/material-weight 调试。并排显示地形距离、管道距离、smooth min 结果、融合权重 `res.y`、半步 march 步长和漏命中风险。
+- 做自然材质 mask 分层。分别展示岩石、草、树、雪、管道风化、坡度/高度/纹理条件、雾和飞行相机关键镜头。
+- 前端展示建议：提供 terrain-LOD comparison、tube-SDF insertion viewer、smooth-min/material-weight heatmap、march-stability graph、terrain-material mask stack、rights-restricted badge 和“高度场+局部 SDF 大场景架构非可复制地形库”提示。
 
 ## 质量审计记录
 

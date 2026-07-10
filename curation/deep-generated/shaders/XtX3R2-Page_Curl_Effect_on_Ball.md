@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000121-XtX3R2-Page_Curl_Effect_on_Ball
 thumbnail: assets/love-top-1000/000121-XtX3R2-Page_Curl_Effect_on_Ball/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_page_curl_on_displaced_sphere_deep
-draft_source: curation/generated/shaders/XtX3R2-Page_Curl_Effect_on_Ball.md
 ```
 
 ## 视觉判断
@@ -118,6 +117,34 @@ Page Curl Effect on Ball 是一个把 2D 卷页算法嵌入 3D SDF 球体的 sha
 ### 学习建议
 
 读这个案例时先把 `effect(uv)` 当成独立 2D shader 理解，不要一开始进入 raymarch。等卷页分支清楚后，再看 `displacement` 如何把颜色压成几何位移，最后才读 cubemap 材质。这样能避免被 2D 卷页、SDF、反射折射三套逻辑同时干扰。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、法线、阴影、AO 与基础光照。难度 3，定位：核心样本。
+
+学习说明：
+
+Page Curl Effect on Ball 是一个把 2D 卷页算法嵌入 3D SDF 球体的 shader。它先用圆柱模型计算页面正面、背面、透视、边缘阴影和抗锯齿，再把这个 2D 结果作为球面位移和材质输入，最后通过 raymarch、cubemap 反射折射、AO 和软阴影渲染成卷页球。它的独特之处在于把“图像变形”提升成了“几何表面变形”。
+
+学习要点：
+- `effect(uv)` 是可独立学习的 2D page curl，核心是圆柱局部坐标，而不是简单旋转或平移 UV。
+- 卷页逻辑需要区分正面、背面、透视背景、纸边阴影和抗锯齿，否则纸张空间关系会混乱。
+- `displacement(p)` 把球面位置映射回 2D curl，再将颜色/亮度转成 SDF 位移和材质颜色。
+- `map(p)` 用卷页位移改变球体距离，因此效果不是“贴在球上的图”，而是实际参与 raymarch 命中表面。
+- 对位移后的 SDF 必须从最终 `map` 差分求法线，再叠 cubemap 反射/折射、AO 和 soft shadow 才能支撑三维感。
+
+练习方向：
+- 第一阶段独立复现 2D page curl。把 `effect(uv)` 单独拿出来，用圆柱局部坐标计算正面、背面、透视背景、纸边阴影和抗锯齿，先不要进入 3D raymarch。
+- 第二阶段参数化卷页模型。把 `amount`、`cylinderCenter`、`cylinderAngle`、`cylinderRadius` 做成鼠标或 UI 参数，输出卷起程度、纸边位置、背面区域和 see-through mask。先看清纸张空间关系。
+- 第三阶段把卷页变成球面信号。把球面 `p.xz` 映射到 2D curl，分别做三版：只贴图颜色、只作为 bump、高度真正进入 SDF `map` 改变球半径。比较三者在轮廓、光照和遮挡上的差异。
+- 第四阶段重新计算最终法线。对位移后的 `map` 做差分法线，单独显示法线变化、位移高度和命中步数，确认纸边隆起参与 raymarch 命中，而不是后期贴上去的图。
+- 第五阶段加入玻璃/反射材质。叠 cubemap 反射、折射、AO、soft shadow 和 Fresnel，逐层开关观察材质如何放大卷页三维感。注意不要让强反射掩盖 page curl 结构。
+- 第六阶段写迁移边界。总结它的可迁移方法是“语义化 2D 图像变形 -> 几何位移信号”，可用于贴纸翘边、UI 面片卷曲和材质剥离；原源码为 CC BY-NC-SA，复用需保留授权边界。
+- 增加 2D curl region debugger。为正面、背面、see-through、shadow、edge anti-alias 和背景区域分别上色，先把卷页分支读清楚再接 3D。
+- 做球面映射面板。显示球面点 `p.xz` 到 curl UV 的映射、UV 越界区域和卷页亮度到 displacement 的转换曲线，解释为什么它不是普通球面贴图。
+- 建位移三版本对照。只贴颜色、只做 bump、真正进入 SDF `map` 改半径三栏并排，观察轮廓、遮挡、法线和阴影差异。
+- 做资源敏感度测试。替换 cubemap、正面纹理和背面纹理，记录卷页结构是否仍可读，提醒读者强反射可能掩盖几何位移。
+- 前端展示建议：提供 2D curl、region mask、sphere UV mapping、displacement mode compare、normal/AO/shadow layers 和 CC BY-NC-SA 授权提示。
 
 ## 质量审计记录
 

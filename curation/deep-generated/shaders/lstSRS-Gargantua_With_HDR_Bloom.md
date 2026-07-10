@@ -47,6 +47,35 @@ Temporal AA 也不能忽略。Buffer A 会用 jitter/dither 采样，并在开�
 
 Bloom 是它的第二主角。Buffer B 把亮部打包成多 octave bloom 图，Buffer C/D 做横向/纵向模糊，Image 用 `GetBloom()` 从多个 octave 重建光晕，再 `color += GetBloom(uv) * 0.08` 加回主色。随后曝光乘到很高，再做压缩式 tone mapping 和调色。手册中应明确：黑洞主体的几何弯曲提供识别度，HDR bloom 提供“Interstellar 式发白、过曝、发光盘”的观感；只调 raymarch 不调 bloom，很难得到同类效果。
 
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：综合案例。
+
+学习说明：
+
+一个四 pass 的 Gargantua 黑洞复刻 shader。它用迭代引力透镜近似弯曲射线，采样噪声吸积盘和 haze，再通过 temporal AA、分层 HDR bloom、横纵向模糊和 bicubic 合成得到强烈发光的电影式黑洞。适合学习黑洞视觉近似、吸积盘体积采样和多 pass bloom 管线。
+
+学习要点：
+- 黑洞视觉可用每步向奇点偏折 ray direction 近似实现；它不是严格广义相对论模拟，但足以产生强烈的引力透镜观感。
+- 吸积盘由 torus 距离、噪声密度和径向颜色共同塑形，Haze 负责补足黑洞周围的体积辉光。
+- 主渲染和后处理同等重要：没有多尺度 bloom，吸积盘的 HDR 亮度不会形成电影感的外溢光。
+- temporal AA 和迭代采样配合使用，能降低高步数体积/盘面采样的颗粒和闪烁。
+
+练习方向：
+- 第一阶段建立直线 raymarch 基线。先写背景网格或简单星空，再在每一步把 ray direction 轻微拉向中心，对比弯曲前后的背景、盘面和黑洞轮廓。
+- 第二阶段说明透镜近似。输出每步方向偏折量、离中心距离和最终 ray 方向，明确这是视觉近似引力透镜，不是严格广义相对论求解。
+- 第三阶段搭吸积盘密度。用 torus 距离生成薄盘，再叠加噪声、径向颜色、速度/角度调制和薄雾层，分开显示薄盘、haze、黑洞遮挡和 HDR 亮部。
+- 第四阶段加入 temporal 稳定。添加 temporal jitter 或帧间累积，观察高亮细节、盘面噪声、黑洞边缘和 bloom 输入的稳定性变化。
+- 第五阶段实现 bloom 链路。单独做亮部提取、降采样、多尺度横纵向模糊、bicubic/普通采样合成和 tone mapping，每个 mip/尺度都输出预览。
+- 第六阶段做主渲染/后期对照。分屏比较只有透镜无 bloom、只有 bloom 无透镜、两者都有、只有 tone mapping 四种版本。
+- 第七阶段调 HDR 亮度。测试吸积盘亮度、haze 强度、bloom 阈值和 tone mapping 参数，观察电影感如何来自 HDR 输入和多尺度后期共同作用。
+- 第八阶段写边界说明。它不是严格广义相对论光线追踪，也没有背景星场；核心价值是透镜近似、吸积盘体积密度和 HDR bloom 后期链路。
+- 增加 ray bending inspector。沿一个像素记录每步到奇点距离、方向偏折量、raypos、命中/遮挡状态和最终方向，解释视觉近似透镜如何弯出上下吸积盘。
+- 做吸积盘密度分解。单独显示 torus 几何距离、噪声密度、颜色温度、alpha、haze 和黑洞遮挡，避免把 bloom 误认为盘面结构本身。
+- 建 bloom octave 面板。显示 Buffer B 多尺度亮部、Buffer C 横向模糊、Buffer D 纵向模糊、Image `GetBloom()` 各 octave 贡献和最终加回强度。
+- 做 temporal AA 稳定性对照。关闭/开启 TAA、不同 jitter 和不同历史权重下比较盘面颗粒、边缘闪烁和 bloom 输入噪声。
+- 前端展示建议：提供 ray bending trace、disc/haze layers、HDR threshold、bloom octave stack、TAA compare、tone mapping controls 和“非严格物理”提示。
+
 ## 质量审计记录
 
 本轮复核把它稳定归入“视觉近似引力透镜 / HDR bloom 天体”。本地样张完整呈现 Gargantua 式黑洞和过曝吸积盘；源码结构是 Buffer A 主渲染、Buffer B 多尺度 bloom 降采样、Buffer C/D 横纵向模糊、Image bicubic 重建与 tone mapping。

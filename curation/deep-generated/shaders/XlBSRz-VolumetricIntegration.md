@@ -51,6 +51,31 @@ deep_status: reviewed_visual_and_code_volumetric_integration_formula_quality
 
 主函数用屏幕左右半边切换 improved scattering，方便比较。教学时可把它和云/雾 shader 连接起来：`Cloud Ten`、`Protean clouds` 更偏视觉体积，而这篇解释体积积分的数值基础。复用时最该记住的是：步内散射积分、transmittance 累积、`sigmaS/sigmaE` 分离和体积阴影是四个独立概念。
 
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：法线、阴影、AO 与基础光照、读 ShaderToy 工程、拆函数与调试。难度 3，定位：教程样本。
+
+学习说明：
+
+一个参与介质体积积分教学 shader。它用简单 SDF 场景和高度雾展示普通散射积分与改进解析步长积分的差异，尤其针对高 extinction/high scattering 情况。适合学习 volumetric fog、transmittance、single scattering、体积阴影和能量更稳定的步内积分。
+
+学习要点：
+- 这条是参与介质积分公式课，朴素画面服务于普通欧拉积分与解析步长积分的对比。
+- SDF surface marching 和体积积分可以共用一个 `traceScene` 推进循环，同时处理表面命中和雾贡献。
+- `sigmaS` 表示散射，`sigmaE=sigmaA+sigmaS` 表示消光，二者分离能清楚控制介质能量行为。
+- 高 extinction/high scattering 时，`Sint=(S-S*exp(-sigmaE*dd))/sigmaE` 比简单 `S*transmittance*dd` 更稳定。
+- `volumetricShadow` 从采样点到光源短 march，沿路累乘 transmittance，提供单次散射下的体积阴影。
+
+练习方向：
+- 第一阶段建立最小参与介质场景。只含高度雾、球体、地面/墙面，把表面距离推进和体积步进放在同一个 `trace` 循环里。
+- 第二阶段输出核心状态。分别显示表面命中距离、当前 transmittance、累计散射、当前高度雾密度和步长，让体积积分过程可见。
+- 第三阶段实现普通欧拉积分。用 `S * transmittance * dd` 累加散射，扫描步长、散射强度和消光系数，观察亮度偏差、能量爆炸和低步数条纹。
+- 第四阶段实现解析步长积分。加入 `Sint=(S-S*exp(-sigmaE*dd))/sigmaE`，用左右半屏对比普通积分和解析积分在 high extinction/high scattering 下的稳定性。
+- 第五阶段单独调介质参数。分别调 `sigmaS`、`sigmaA` 和 `sigmaE=sigmaS+sigmaA`，观察散射亮度、吸收、消光和 transmittance 的区别，并用 HUD 打印每步透射率。
+- 第六阶段加入体积阴影。为每个体积采样点做一次朝光源的短 march，输出有无体积阴影对照，再改变 shadow march 步数，观察阴影质量、成本和漏光。
+- 第七阶段迁移到 slab cloud。保留积分公式，替换成简单 slab cloud 密度，区分积分基础和云形状建模：coverage、噪声、高度衰减、边缘侵蚀。
+- 第八阶段写公式课定位。它是参与介质积分教学，不是完整美术云雾系统；可复用变量组织和公式思路，源码许可未明时不把整段代码当开放素材。
+
 ## 质量审计记录
 
 本轮复核把它稳定归入“参与介质积分 / 公式教学”。本地样张朴素，画面主体是雾中球体、墙面和光源；源码也明确指向 SIGGRAPH 2015/Frostbite 体积系统里的 improved scattering integration，而不是完整自然云雾美术。

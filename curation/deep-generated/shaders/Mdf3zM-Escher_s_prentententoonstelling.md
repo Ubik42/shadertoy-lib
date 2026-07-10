@@ -49,11 +49,46 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_4
 
 教学上应强调这是“域变形驱动的递归错觉”。SDF 场景负责提供画廊内容，Droste/Escher 公式负责把画面嵌入自身，fast pass 负责判断是否进入更深层。它适合作为复变换和画中画系统案例，不适合作为结构清晰的通用场景框架。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：Droste effect、complex plane deformation、Escher、SDF gallery、fast hit test、limited recursion。
 - 手册中建议画出 `uv -> escherDeformation -> drosteTransformation -> hit picture -> uv*=256`。
 - 可和 Alexander horned sphere 区分：本条递归在 uv/画面域，horned sphere 递归在几何层级。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：复刻、致敬、完整 demo 与工程案例、SDF 基元、布尔组合与 Raymarching、坐标系统、时间驱动与调色。难度 5，定位：进阶样本。
+
+学习说明：
+
+一个 Escher Droste 画廊 shader。它先用 SDF 搭出画廊建筑，再把屏幕 uv 经过复平面旋转缩放变形和 256 倍 Droste 折返，并在击中画中画区域时继续放大 uv，制造画廊嵌套自身的视觉循环。
+
+学习要点：
+- 这篇是画面域递归，不是几何层级递归；Droste/Escher 错觉主要发生在 uv 变形里。
+- `escherDeformation` 把平面坐标转入 log-polar 风格的旋转缩放空间，再还原到笛卡尔坐标。
+- `drosteTransformation` 用固定尺度折返，把过大/过小 uv 拉回可渲染范围，形成可循环缩放。
+- SDF 画廊提供被递归映射的内容，建筑本身只是服务画中画效果的低多边形近似。
+- `hitDrostePicture` 用 `fastMap/fastCastRay` 轻量检测 picture plane 和画框，避免每层都完整 raymarch。
+- 命中画中画区域后 `uv *= 256` 手动进入更深层，递归次数显式限制。
+- 这条应和 Alexander horned sphere 区分：前者递归在屏幕/画面域，后者递归在几何层级状态。
+
+练习方向：
+- 先实现纯 2D Droste：`uv -> log -> fract scale -> exp`，不接 3D 场景；显示 log-polar 坐标、scale 折返前后和旋转量，先理解画面域递归。
+- 加一个简单 SDF 画框/平面，用 fast hit test 判断当前 uv 是否进入画中画区域；调试输出画框距离、picture plane 命中和被跳过的普通区域。
+- 命中后手动放大 `uv`，做 1 层、2 层、3 层递归对比，记录层数、失真、抗锯齿和性能关系；明确源码里的递归深度是显式限制，不是无限真实递归。
+- 再把画框内容替换成简化 3D 画廊 raymarch，验证域变形和内容渲染可以分离；先让低多边形画廊服务画中画效果，而不是追求建筑细节。
+- 画一张流程图：`uv -> escherDeformation -> drosteTransformation -> hitPicture -> uv*=256 -> trace`，并在每个节点附一张调试图，方便读者把论文公式和 shader 代码对应起来。
+- 教学上和几何递归案例区分：本条递归发生在屏幕/画面域，Alexander horned sphere 这类递归发生在几何层级；二者的学习重点完全不同。
+- 增加抗锯齿与采样练习。放大递归画框边缘，比较无 AA、基于 fwidth 的边缘软化和后处理 AA 对画中画细线的影响；递归缩放会迅速放大采样问题。
+- 做内容替换练习。把 3D 画廊换成棋盘、照片、纯 2D 图案和简单房间，观察 Droste 结构是否仍成立，区分“递归映射技术”和“Escher 画廊题材”。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为画面域递归与 Droste/Escher 复变换案例。前端要把 `uv -> escherDeformation -> drosteTransformation -> hitPicture -> uv*=256 -> trace` 做成流程图，并给每一步一张调试图。
+- 递归边界要讲清：它不是无限递归渲染完整 3D 场景，而是在命中画中画区域后手动放大 uv，显式限制层数。前端可提供 0/1/2/3 层对照。
+- fast hit test 是工程重点：`fastMap/fastCastRay` 只测试 picture plane 和画框区域，避免每层都完整 raymarch。前端应显示画框 distance、picture hit mask 和被跳过区域。
+- SDF 画廊只是内容载体。前端可以把画廊替换为棋盘、照片、简单房间，展示递归映射技术与 Escher 题材本身的分离。
+- 前端展示建议：做成“Escher Droste 画面域递归实验台”，包含 log-polar 变形、尺度折返、picture hit mask、递归层数、内容替换、AA 对照和 CC BY-NC-SA 4.0 授权提示。
 
 ## 质量审计记录
 

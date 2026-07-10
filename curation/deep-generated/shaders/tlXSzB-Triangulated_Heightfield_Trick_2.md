@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000139-tlXSzB-Triangulated_Heightfield_Trick_
 thumbnail: assets/love-top-1000/000139-tlXSzB-Triangulated_Heightfield_Trick_2/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_heightfield_traversal
-draft_source: curation/generated/shaders/tlXSzB-Triangulated_Heightfield_Trick_2.md
 ```
 
 ## 视觉判断
@@ -79,7 +78,6 @@ Triangulated Heightfield Trick 2 的价值在 traversal 算法：它不是普通
 - 纹理高度需要本地资源；缺纹理时地形会塌成错误形态。
 - 单步一个采样的效率来自网格结构约束，迁移到非规则网格需要重写 traversal。
 - 二次 shadow trace 成本不低，复杂场景可能需要降低步数或简化阴影。
-- thumbnail: assets/love-top-1000/000139-tlXSzB-Triangulated_Heightfield_Trick_2/thumbnail.jpg
 
 ## 二次复查记录
 
@@ -89,18 +87,38 @@ Triangulated Heightfield Trick 2 是第一版算法的更规整版本，适合�
 
 教学上可以把它与 `XlcBRX` 对照：第一版强调方格对角线和 rolling vertex update，第二版强调等边三角网格、barycentric 边线和纹理高度输入。两者共同说明，高度场不只有 raymarch 一条路，也可以按实际三角网格做精确 traversal。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 适合与 `Triangulated Heightfield Trick` 系列和 voxel traversal 样本建立相似关系。
 - 可作为 AI 生成“低多边形地形 / 三角网格高度场”时的算法参考。
 - 前端源码面板可突出 `trace` 函数和 `sampleHeightfield` 的关系。
 - 教学书中补一个“第一版 vs 第二版”的对照表：square diagonal grid 与 equilateral triangle grid。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/tlXSzB-Triangulated_Heightfield_Trick_2.md`
-- Local folder: `assets/love-top-1000/000139-tlXSzB-Triangulated_Heightfield_Trick_2`
-- Thumbnail: `assets/love-top-1000/000139-tlXSzB-Triangulated_Heightfield_Trick_2/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 高度场追踪：海面、地形与单值表面。辅助关联：相机射线与解析几何求交、地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体。难度 5，定位：教程样本。
+
+学习说明：
+
+Triangulated Heightfield Trick 2 的价值在 traversal 算法：它不是普通 height raymarch，也不是逐点采样 signed distance，而是在等边三角网格上逐 cell 前进，每跨一个三角只采样一个新顶点高度。这样能以低采样成本得到严格的低多边形地形交点和法线。
+
+学习要点：
+- 把三角网格变换到 square grid 定位，再变回等边三角坐标，可以简化起始 cell 选择。
+- traversal 时只更新跨边对面的那个顶点高度，另外两个顶点复用，是“每步一个 height sample”的关键。
+- barycentric min 可直接用于绘制三角边线或 wireframe 风格。
+- 同一个 trace 函数可用于主可见性和阴影测试，保证几何一致。
+
+练习方向：
+- 先显示三组等边三角网格线 `ns[3]`，再把坐标变换到 square grid 定位当前三角形，确认 cell 选择没有跳边。第二版的难点在网格坐标系：它不是方格对角线，而是等边三角网格，需要先解决“当前射线处在哪个三角形”这个定位问题。
+- 用两张高度纹理组合 `sampleHeightfield`：大尺度形体慢速移动，高频纹理提供细节，并把 clamp 后高度单独输出。高度纹理决定地形形体，clamp 决定高度范围；在接入 traversal 前先把 heightmap 看清楚，可以避免把纹理缺失或采样错误误判为遍历算法失败。
+- 实现 `trace(ro, rd)` 的 y slab 进入步骤，避免射线从高度场外部开始时做无效 traversal。射线如果还没进入高度范围，就不该沿三角网格做大量无意义前进；先求进入区间能显著减少远处或高空视线的浪费。
+- 在 traversal 中维护三个三角顶点，跨越最近网格线时 mirror 对侧顶点，只对新顶点重新采样高度。这个“每步一个 height sample”的缓存策略是整篇的核心：相邻三角共享两个顶点，只有跨边对面的新顶点需要更新。
+- 命中后用 barycentric 坐标显示三角边线，再复用同一个 `trace` 做阴影射线，观察主命中、wireframe 和阴影如何共享几何。barycentric min 很适合画 wireframe，阴影射线共用 trace 能保证可见面和遮挡基于同一张低多边形高度场。
+- 增加 traversal stepper。逐步显示当前三角、三条候选边距离、被跨越的边、新顶点 mirror 位置、重新采样高度和当前三角平面，帮助读者看懂“跨一个 cell 只采一个点”。
+- 做 y-slab 进入/退出图。把高度场最大高度、射线起点、进入 t、退出 t 和有效 traversal 区间画出来，避免把 slab 裁剪误当作普通 early-out。
+- 建第一版/第二版对照。方格对角线三角网格、等边三角网格、顶点更新方式、height source、边线显示和阴影 trace 用表格比较。
+- 做纹理依赖 fallback。两张 height texture 分别单独显示，缺失时用 procedural height 替代，并在前端标出“算法可读、原视觉不完整”的状态。
+- 前端展示建议：提供 triangle grid overlay、trace stepper、height sample cache view、barycentric wireframe toggle、shadow trace compare 和 height texture dependency badge。
 
 ## 质量审计记录
 

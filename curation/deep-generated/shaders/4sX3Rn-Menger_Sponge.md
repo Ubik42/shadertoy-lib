@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000138-4sX3Rn-Menger_Sponge
 thumbnail: assets/love-top-1000/000138-4sX3Rn-Menger_Sponge/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_menger_sponge_mit
-draft_source: curation/generated/shaders/4sX3Rn-Menger_Sponge.md
 ```
 
 ## 视觉判断
@@ -49,7 +48,7 @@ Pass 结构如下：
 - 场景是纯展示，没有交互参数和可切换迭代层数。
 - 授权为 MIT，可复用时保留版权与许可文本。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 与其它 Menger / box-folding fractal 条目建立交叉引用。
 - 在前端主题中标注 `MIT`, `menger`, `raymarching-sdf`, `vr-entry`。
@@ -63,11 +62,37 @@ Pass 结构如下：
 
 `map()` 返回 `vec4` 而不只是 float，教学时也要强调：x 是距离，y/z 存遮蔽和层级类信息，`render()` 用 `tmat.z` 做 cosine 材质色，用 `tmat.y` 参与 occ/ambient。它展示了“距离场查询同时返回材质线索”的常见写法。由于源码带 MIT License，这条还适合在本地教学库中作为可改写参考模板，用来对照其它授权更受限的 Shadertoy 案例。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/4sX3Rn-Menger_Sponge.md`
-- Local folder: `assets/love-top-1000/000138-4sX3Rn-Menger_Sponge`
-- Thumbnail: `assets/love-top-1000/000138-4sX3Rn-Menger_Sponge/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照。难度 3，定位：教程样本。
+
+学习说明：
+
+一个标准、清晰、可复用的 Menger Sponge raymarch 参考。它把“外包盒裁剪”“递归距离场”“材质层级返回值”“阴影二次 march”都写得比较干净，适合作为分形 SDF 的基础模板。
+
+学习要点：
+- 这篇是 MIT 授权的经典 Menger Sponge 分形 SDF 基准模板，适合做教学复写。
+- `map` 先用 `sdBox` 定义有限外部立方，再做 4 次 Menger 递归挖孔。
+- 每轮 3 倍缩放、`mod(p*s,2)-1` 得到重复单元，`da/db/dc` 表示三方向十字孔洞距离。
+- `max/min` 组合把通道从实体里切出，分形复杂度来自递归空间重复而非噪声。
+- `intersect` 和 `softshadow` 都先用外包盒裁剪，只在有限空间 sphere trace，显著减少空步。
+- `map()` 返回 `vec4(distance, occ, layer, extra)`，把距离、遮蔽和分形层级一起传给 shading。
+- `mainVR()` 复用 `render()`，说明渲染核心可与屏幕入口解耦。
+
+练习方向：
+- 先实现外部 box 和包围盒求交，只在盒内 raymarch，并输出进入距离、离开距离和是否命中盒体；有限分形必须先裁剪空空间，否则大量步数会浪费在外部空域。
+- 在 `map` 中只保留外部 `sdBox`，做一次普通立方体渲染，确认法线、阴影和相机都正常；再加入一轮 Menger 挖孔，避免把基础 raymarch bug 误判为分形公式问题。
+- 加入一轮 Menger 挖孔后，输出 `da/db/dc` 的调试色，理解三方向十字通道如何从实体立方中切出；建议画出 x/y/z 三组通道分别打开时的结果。
+- 逐步增加到 2、3、4 轮，记录复杂度、平均步数、近景细节和远处 alias 的变化，而不是盲目加迭代；同时观察固定 epsilon 在不同层级下是否过粗或过细。
+- 把 `map` 从 float 改成 vec4 或结构化返回，加入 layer、occ、材质线索，并在 shading 里用伪色验证它们的作用；分形 SDF 教学不能只讲距离，还要讲“距离函数如何把层级信息带给材质”。
+- 为 `intersect` 和 `softshadow` 都加入外包盒裁剪，对比有无裁剪时的步数和阴影成本；这条 shader 的工程价值很大一部分来自有限空间优化。
+- 练习一个可调层级版本：把迭代次数作为常量档位切换，给 1-4 层分别配截图和性能说明；这样可以形成后续 box-folding/fractal raymarch 案例的基准表。
+- 复用同一个 `render()` 写普通屏幕入口和 VR/多相机入口，练习渲染核心与输出入口解耦。文档中保留 MIT 授权信息，并把它作为 Menger Sponge 教学复写模板。
+- 增加 Menger iteration inspector。显示外部 `sdBox`、每轮 3 倍缩放、`mod(p*s,2)-1` 单元、`da/db/dc` 三方向通道和孔洞组合结果。
+- 做 bounding-box march 面板。显示 `iBox` 进入/离开距离、盒内 sphere tracing、外部空射线裁剪、`intersect` 步数和 `softshadow` 裁剪收益。
+- 建 `map` 返回通道调试。分别输出 distance、occ、layer、extra、材质色和 shading 中这些通道如何被使用。
+- 做层级/性能对照。1/2/3/4 次迭代分别展示细节、步数、epsilon、alias 和近景复杂度。
+- 前端展示建议：提供 Menger-iteration stepper、box-clipped raymarch debugger、distance/occ/layer channel views、iteration-performance matrix、VR-entry/render-core note、MIT license badge 和“分形 SDF 基准模板”提示。
 
 ## 质量审计记录
 

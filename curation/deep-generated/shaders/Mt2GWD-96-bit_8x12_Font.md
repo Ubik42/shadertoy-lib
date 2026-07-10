@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000136-Mt2GWD-96-bit_8x12_Font
 thumbnail: assets/love-top-1000/000136-Mt2GWD-96-bit_8x12_Font/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_bitpacked_font_8x12_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -93,6 +92,41 @@ extract_bit(n, b)
 最值得教学的是 96 bit 字形打包。8x12 字符刚好是 96 个像素位，拆成四个 24-bit chunk 后可以安全放进 `vec4` 的 float 分量里；`extract_bit` 再用除法和 `mod` 模拟位读取。这个案例能帮助读者理解 GLSL 中“把 float 当整数容器”的边界：24 bit 是安全范围，再高就会丢精度。
 
 它也适合讲 API 设计。`char()` 不只画字符，还推进 `print_pos`，`TEXT_MODE` 提供反色和下划线，`print_integer` 封装补零格式。手册里应把它拆成三层：字形编码、像素取位、排版光标。这样读者才能把这套系统搬到 FPS、debug HUD、shader 参数面板或复古终端 UI。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：性能、压缩表达、Code Golf 与 Demoscene 技巧、读 ShaderToy 工程、拆函数与调试。难度 3，定位：教程样本。
+
+学习说明：
+
+一个无纹理 8x12 位图字体 shader。它把每个 8x12 字符的 96 个像素位拆成四个 24-bit 整数，存入 `vec4` 常量；渲染时通过 `extract_bit` 从对应 chunk 取出字符像素，再用 `char`、`print_integer`、`print_number` 和 `text` 组成字符串、日期、时间和分辨率。整个系统不依赖外部字体贴图，非常适合 Shadertoy 里的调试文本、HUD 和复古像素 UI。
+
+在学习地图里，它应该作为“shader 内文字系统”基础案例。很多复杂项目会先缺一个可靠的文本层；这个 shader 说明即便没有纹理和 CPU 字体 API，也可以在 GLSL 里维护一套可复用字形表。
+
+学习要点：
+- 每个 8x12 字符可压缩成四个 24-bit 数字，避免外部字体纹理，这是 shader 内调试 HUD 的基础设施。
+- `extract_bit` + `sprite` 是很多无纹理像素图标系统的基础模式，也能扩展到小图标、复古 UI 和参数面板。
+- 把 `char` 设计成会推进 `print_pos`，可以用很少代码写顺序文本，接近传统文本绘制 API。
+- `TEXT_MODE` 这种全局模式适合快速实现反色、下划线、强调状态，也能作为按钮 hover/选中态的基础。
+- 24-bit 精度限制是核心约束：字形打包方案必须尊重 float 能稳定保存的整数范围。
+
+练习方向：
+- 第一阶段手工定义单字形。做一个 8x12 的 `A` 字符，把 96 bit 拆成四个 24-bit chunk，逐行打印二进制表，验证 float 常量是否能稳定保存每个 bit。先只处理一个字符。
+- 第二阶段实现取位与放大显示。只写 `extract_bit` 和 `sprite`，在屏幕中央放大显示一个字符；检查左右/上下方向、像素中心采样、边界裁切和偏一格问题。
+- 第三阶段扩展字形表。加入数字、冒号、空格和少量大写字母，显示一个 glyph atlas 调试页。每个字都要能显示 bit pattern 和最终像素，方便查错。
+- 第四阶段实现 `char()` 光标推进。打印 `FPS 060`、`STEP 128`、`MAT 03` 这类固定格式字符串，确认字符宽度、行距、换行和起始位置足够做调试 HUD。
+- 第五阶段加入数字打印。实现 `print_integer`、补零、符号、小数点和简单 `print_number`，显示时间、分辨率、step count、material id、鼠标坐标和 buffer 状态。文本层要能直接服务其他 shader 的 debug。
+- 第六阶段实现文本状态。扩展一个自定义 8x12 图标或小按钮，并用 `TEXT_MODE` 做反色、下划线、禁用、强调和 hover/选中状态，测试像素 UI 的可读性。
+- 第七阶段接入其他案例。把它作为无纹理 debug overlay 接到 raymarch、音频、鼠标输入或多 pass 案例里，显示关键变量而不依赖外部字体资源。
+- 第八阶段写限制。固定 ASCII 风格，不支持中文排版、复杂字距、抗锯齿和字体授权泛化；字形来源需要审查，24-bit chunk 依赖 float 精度约束。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是 shader 内文字系统和调试 HUD 基础设施，应放在 GUI、debug overlay、复古终端 UI 和 shader 工具库章节。
+- 前端展示重点：把字形编码、取位渲染、光标推进、数字格式化、反色/下划线状态拆成五张小卡，而不是只展示绿色文字结果。
+- 工具复用价值：它可以服务 FPS、step count、material id、buffer 状态、鼠标坐标和教学注释，是很多复杂 shader 的可调试性基础。
+- 技术边界：8x12 ASCII、无中文、无复杂排版、依赖 24-bit float 精度；字形来源许可需要在工具卡上保留待审提示。
+- 前端展示建议：做成“无纹理字体工具卡”，提供单字形 bit 表、glyph atlas、字符串 HUD、数字格式化和 UI 状态示例。
 
 ## 质量审计记录
 

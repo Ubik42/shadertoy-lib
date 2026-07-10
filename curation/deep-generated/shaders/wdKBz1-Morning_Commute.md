@@ -38,12 +38,37 @@ deep_status: reviewed_visual_and_code
 ## 二次复查记录
 
 - 复查日期：2026-07-02
-- 队列原因：P1 来自 missing-media、media-runtime-audit、multi-pass feedback 和 preview-capability-gap；需要区分列车场景视觉主体与 SoundCloud musicstream 缺口。
+- 入库理由：高优先级，原因包括资源缺口、媒体运行时审计、多 pass 反馈和预览能力缺口；需要区分列车场景视觉主体与 SoundCloud 音乐流缺口。
 - Pass / 状态结构：Common 定义 `train()`、`catenary()`、`city()`、`map()`、`shadow()`、AO 和蓝噪声。Buffer A 读取自身历史和噪声 texture，主 raymarch 车厢、窗外城市、电车线，并输出颜色/深度。Buffer B 读取 Buffer A，使用 `phaseFunction()` 和 shadow loop 生成半分辨率 godray。Buffer C 读取 Buffer A 做 depth-aware blur。Image 读取 Buffer C、Buffer B 和 musicstream，叠色差、光束、调色和 vignette。
 - 核心算法：视觉中心是“窗外低角度太阳 + 室内重复结构”。Buffer B 按视线方向累积 `godray += shadow(p,SUNDIR)*phase`，再在 Image 中模糊叠回主画面。Buffer A 的 alpha/depth 同时服务于光束遮挡、远景 blur 和最终合成。
-- 资源判断：缺口是 SoundCloud `https://soundcloud.com/parmesanpiment/thylacine-train`；没有模型、视频、sound pass 或 volume 资源。视觉主体是程序 SDF/体积光，可继续分析。
-- 当前预览问题：静态截图能展示车厢和 godrays，但不能验证音乐输入，也不能覆盖反馈稳定后的完整光束历史。
+- 资源判断：缺口是 SoundCloud `https://soundcloud.com/parmesanpiment/thylacine-train`；没有模型、视频、Sound pass 或 volume 资源。视觉主体是程序 SDF/体积光，可继续分析。
+- 预览边界：静态截图能展示车厢和 godrays，但不能验证音乐输入，也不能覆盖反馈稳定后的完整光束历史。
 - 知识库用途：适合作为“列车车厢 SDF 室内场景”“半分辨率 godrays”“深度驱动 blur/合成”“musicstream 缺失但视觉可分析”的案例。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：综合案例。
+
+学习说明：
+
+一个清晨列车通勤场景。shader 用 SDF/raymarch 搭出车厢、窗外城市和电车线，再用独立 buffer 计算穿窗 godrays、远景模糊、色差与调色，形成坐在车厢里看日出的氛围。
+
+学习要点：
+- 室内通勤氛围来自空间叙事：重复窗框、座椅和扶手形成车厢透视，窗外城市和低角度太阳提供明暗冲突。
+- Common 中把 `train()`、`catenary()`、`city()`、`map()`、AO 和 shadow 拆开，适合学习大型 SDF 场景如何模块化组织。
+- Buffer A 写出的颜色和深度不只是最终画面，它们还为 godray 遮挡、远景 blur 和后期合成提供中间数据。
+- Buffer B 用半分辨率沿视线累积 `shadow(p,SUNDIR)*phaseFunction`，把窗外太阳穿过车厢结构的遮挡转成体积光束。
+- Buffer C 和 Image pass 负责 depth-aware blur、色差、调色和暗角，说明完整场景的情绪通常由几何、光束和后期共同完成。
+
+练习方向：
+- 第一阶段只搭重复窗框的 SDF 车厢盒体。把窗框、座椅、扶手、窗外城市剪影和电车线分配不同材质 ID，用调试色检查模块边界、透视节奏和重复结构是否已经有通勤场景语义。
+- 第二阶段在主 pass 输出颜色与线性深度，先不做 godray 和后期。确认窗外低角度太阳、室内暗部、车厢遮挡和城市轮廓已经能讲清“清晨通勤”画面。
+- 第三阶段单独写半分辨率 godray pass。沿视线采样主 pass 深度/遮挡，累积 `shadow(p,SUNDIR)*phaseFunction`；比较无窗框、有窗框、不同太阳方向和不同 phase 参数下光束形状的变化。
+- 第四阶段给远景城市和天空加 depth-aware blur。做“全屏模糊”和“按深度保护车厢前景”两个版本，观察深度中间数据如何服务远景柔化、前景保边和最终合成。
+- 第五阶段逐项叠加色差、vignette、暖色调色、噪声和最终 gamma。每层都保留开关，复盘场景情绪到底主要来自几何结构、体积光束、深度模糊还是后期色彩。
+- 做叙事对照。固定几何结构，只改变太阳高度、窗外城市密度、车厢曝光和 godray 强度，观察清晨通勤、傍晚归家和夜车三种氛围如何变化。场景情绪来自光线与空间关系。
+- 做分辨率管线测试。半分辨率 godray 和 blur 在低分辨率、高 DPI、宽屏下检查上采样边缘和闪烁。多 pass 后期要验证尺度，不只看默认截图。
+- 最后记录资源边界：musicstream 缺失不影响视觉主体学习；本例应归入室内外明暗叙事、半分辨率 godray 和多 pass 合成，不是列车模型或音乐可视化案例。
 
 ## 质量审计记录
 

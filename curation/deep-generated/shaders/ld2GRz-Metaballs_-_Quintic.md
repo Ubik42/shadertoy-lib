@@ -45,11 +45,38 @@ deep_status: reviewed_visual_and_code
 
 材质也利用 field 贡献：命中后再次遍历 8 个 blob，用当前点到每个 blob 的 normalized distance 得到贡献权重，再混合绿色、白色、黄色等颜色。融合区颜色自然过渡，和几何融合逻辑一致。手册中应把它与普通 smooth min SDF balls 区分开：这是 scalar field threshold，不是 SDF union。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：metaballs、quintic falloff、bounded field、Lipschitz distance、解析法线、field-based material。
 - 手册中应画出半径内 field 与半径外 bounding distance 的双路径。
 - 可与 smooth union 球体区分：本条是 thresholded implicit field。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：法线、阴影、AO 与基础光照、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：教程样本。
+
+学习说明：
+
+一个演示 quintic falloff 的 metaballs shader。它用有界影响半径加速 raymarch，用五次多项式保证 field 和法线平滑，并用解析梯度给融合软球提供稳定表面法线。
+
+学习要点：
+- metaballs 的 field 函数要关注导数连续性，quintic 比 cubic 更适合平滑法线。
+- 对每个 blob 设置 bounding sphere，可在影响范围外直接返回保守距离。
+- 材质颜色可以按各 blob 的 field 贡献加权，融合处自然过渡。
+- 解析 normals 对 implicit field 很有价值，能减少高光抖动。
+
+练习方向：
+- 第一阶段实现 bounded metaball。每个 blob 在半径内累积 scalar field，半径外返回最近 bounding sphere 距离用于快速推进。显示“在影响半径内/外”的 mask，理解为什么有界 field 比全局 potential 更适合 sphere tracing。
+- 第二阶段比较 falloff 函数。用硬阈值、cubic smoothstep 和 quintic falloff 在同一组 blob 上取等值面，观察表面连续性、法线平滑度和高光抖动。重点讲 quintic 在端点一阶、二阶导为 0 的意义。
+- 第三阶段把 field 转成可 march 距离。显示 field、threshold-field、Lipschitz 近似距离和实际步长，调 threshold、radius、`h` 相关参数。这个阶段负责理解 metaball 不是天然 SDF，需要近似距离才能安全推进。
+- 第四阶段写解析梯度法线。遍历所有 blob，用 falloff 导数累加梯度，并和差分法线对比高光稳定性。重点观察 blob 融合区域，那里最能体现解析 normal 的价值。
+- 第五阶段让材质也按 field 贡献混合。命中后重新遍历 blob，按每个 blob 的 normalized distance 或 field 贡献混合绿色、白色、黄色等颜色。这样颜色过渡和几何融合共享同一套隐式场。
+- 第六阶段和 smooth union SDF 对照。用同样球体做 smooth-min union 版本，比较形体控制、步进安全、材质混合和法线质量。文档中明确本例是 thresholded implicit field，不是 SDF 布尔组合。
+- 增加 bounded field viewer。每个 blob 的影响半径、inside mask、bounding sphere 距离、field 贡献和当前最近空域推进距离逐项显示。
+- 做 quintic falloff 曲线卡。硬阈值、cubic、quintic 的值、一阶导、二阶导曲线并排，解释端点导数连续性如何影响法线。
+- 建 distance approximation panel。field、threshold-field、Lipschitz `h`、实际 march step、命中阈值和参数过激时的安全性风险同屏显示。
+- 做解析 normal 对照。解析梯度、四点差分、融合区域高光、反射 cubemap 稳定性和差分噪声并排比较。
+- 前端展示建议：提供 metaball-field debugger、falloff-derivative graph、distance-step safety view、analytic-normal compare、field-material contribution tabs 和 MIT license badge。
 
 ## 质量审计记录
 

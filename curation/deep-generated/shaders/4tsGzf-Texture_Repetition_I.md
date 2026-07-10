@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000114-4tsGzf-Texture_Repetition_I
 thumbnail: assets/love-top-1000/000114-4tsGzf-Texture_Repetition_I/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_voronoi_texture_notile_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -115,6 +114,40 @@ vec3 col = textureNoTile(iChannel0, (4.0+4.0*s)*uv+iTime*0.1, f).xxx;
 `textureGrad` 是关键工程点。因为采样坐标 `uv + v*o.zw` 在 cell 间随机跳变，如果让 GPU 自动推导 mip 导数，过滤会受到随机偏移污染；源码先保存原始 `dFdx/dFdy(uv)`，再传给 `textureGrad`，让 mip 选择跟原始连续 uv 一致。这是去重复采样在真实材质里能稳定工作的前提。
 
 多采样平均会把纹理洗灰，所以源码做了 contrast preserving average：用固定 `mean` 和 `sqrt(w2)` 归一化，让 9 个随机样本混合后仍保留对比度。教学练习可以固定 `v=0/1` 对比普通平铺和 no-tile，再关闭 contrast preserving 看画面如何发灰。源码为 MIT，可作为工程化 texture bombing 的好模板。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体。辅助关联：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿。难度 2，定位：教程样本。
+
+学习说明：
+
+一个用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数。它对当前 UV 附近 3x3 cell 生成随机点和随机纹理偏移，按距离权重混合多次 `textureGrad` 采样，并通过对比度保持归一化减少平均采样带来的发灰问题。它不生成新纹理，而是把一张小纹理重组为更难看出周期的无限表面。
+
+在学习地图里，它是“纹理采样本身也可以程序化”的案例。很多自然材质不需要马上改成全 procedural，先解决 tiling repetition 就能显著提升质量。
+
+学习要点：
+- 用 Voronoi cell 驱动随机纹理偏移，可以隐藏小贴图重复。
+- 采样坐标被随机扰动时，优先使用 textureGrad 传入原始导数。
+- 多采样平均会降低对比度，需要额外的 contrast preserving 处理。
+- 去重复强度可以作为参数混合，便于美术调节。
+
+练习方向：
+- 第一阶段建立普通平铺基线。固定 `v=0/1` 对比原始 tiling 和 Voronoi no-tile 采样，在远景、斜视角、近景三种镜头下保留截图。
+- 第二阶段实现 3x3 cell 权重。用 cell hash 生成随机纹理偏移，并按到 cell center 的距离权重混合多个采样，调试显示 cell 权重、随机 offset 和参与样本数。
+- 第三阶段检查导数。用 `textureGrad` 传入原始 UV 导数，和普通 `texture` 在扰动坐标下比较 mip 闪烁、远景模糊和相机移动稳定性。
+- 第四阶段加入 contrast preserving。关闭对比度保持再打开，观察多采样平均导致画面发灰的问题，并把纹理平均亮度 mean 作为可配置参数。
+- 第五阶段调 no-tile 强度。给去重复强度做线性混合，测试 0、0.25、0.5、1.0 四档，观察重复消失、局部破碎和材质身份丢失之间的平衡。
+- 第六阶段换不同纹理类型。测试地表、石头、墙面、噪声遮罩、强标志性图案五类输入，记录强特征纹理即使 no-tile 后仍可能露馅。
+- 第七阶段做成本评估。比较 1 次、4 次、9 次采样的成本和质量，明确该技巧适合大面积自然表面，不适合所有实时材质无脑套用。
+- 第八阶段写工程定位。它是采样函数层面的材质工程，隐藏小贴图重复，但不会创造新的结构语义；和全程序纹理、triplanar、texture bombing 应分开讲。
+
+## 学习拆解与前端展示补充
+
+- 增加 no-tile sampling inspector。显示普通 tiled UV、`floor/fract` cell、3x3 邻域、每个 cell 的 `hash4` 随机点、纹理 offset 和距离权重。
+- 做 `textureGrad` stability panel。对比普通 `texture` 自动导数与保留原始 `dFdx/dFdy` 的 `textureGrad`，观察 mip 闪烁、远景模糊和 cell 跳变污染。
+- 建 contrast-preserving debugger。显示 `va/w1` 平均结果、`w2`、固定 mean、`sqrt(w2)` 归一化和关闭/开启对比度保持后的发灰差异。
+- 做 material-repetition lab。用石头、地表、墙面、噪声遮罩、强标志性图案五类输入测试去重复强度、采样成本和材质身份保留。
+- 前端展示建议：提供 tiled/no-tile split、3x3 Voronoi sample overlay、textureGrad vs texture comparison、contrast-preserve toggle、no-tile strength slider、sample-count cost chart、MIT badge 和“小纹理去重复采样函数非全程序纹理生成”提示。
 
 ## 质量审计记录
 

@@ -47,11 +47,44 @@ deep_status: reviewed_visual_and_code
 
 教学中应把它定位成对照实验板。它不讨论导数、滤波、tileability 或频谱控制，但非常适合放在 noise 章节前面，用来建立“同一噪声值经过不同组合和调色会变成不同材质”的基本直觉。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：3D noise、value noise、Perlin、simplex、fBm 组合、教学分屏、程序材质。
 - 可在手册中列一个表：`noise_sum` 对云，`abs` 对火/脊线，`abs_sin` 对 marble。
 - 后续可与 `Analytic Normals 3D` 连接，说明本条只看值，后者进一步看导数。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：读 ShaderToy 工程、拆函数与调试、云、雾、烟与体积积分、火焰、极光、闪电、等离子与能量线。难度 2，定位：教程样本。
+
+学习说明：
+
+一个 3D noise lab 教学 shader。它在同一场景中实现 value/perlin/simplex noise，并展示普通累加、绝对值累加、sin 变体等组合如何生成云、火、大理石和球体纹理。
+
+学习要点：
+- 这篇要按“基础噪声函数 -> fBM 组合方式 -> 材质映射”三层读，而不是把四象限当四个独立特效。
+- value、Perlin、simplex 三类噪声提供基础值；当前画面重点在比较这些值经过不同累加和后处理后的视觉语言。
+- `noise_sum` 保持连续云状变化，`noise_sum_abs` 折回负值形成脊线/火焰骨架，`noise_sum_abs_sin` 进一步变成大理石式条纹。
+- 同一个 3D noise 同时显示在背景和平滑球体上，能说明体空间噪声没有球面 UV 接缝。
+- `draw_simple/draw_cloud/draw_fire/draw_marble` 展示了“噪声值本身”和“颜色映射”是两层，可替换调色而不改噪声算法。
+
+练习方向：
+- 第一阶段比较基础噪声函数。实现 hash/value noise，再替换成 Perlin 和 simplex，用同一坐标、同一频率输出灰度对照。先区分基础值来源，不急着做材质。
+- 第二阶段比较 fBM 组合。分别实现 `noise_sum`、`noise_sum_abs`、`noise_sum_abs_sin`，使用同一频率/振幅表，观察云状连续纹理、脊线/火焰骨架和大理石条纹的差异。
+- 第三阶段把四象限改成 debug 面板。基础 noise、普通 fBM、ridged/abs、marble/sin 各占一格，并保留同一相机、球体和时间参数，方便直接比较。
+- 第四阶段验证体空间采样。在球体上采样 `noise(p)` 而不是 `noise(uv)`，旋转相机或球体，确认纹理连续且没有球面 UV 接缝。再和 2D UV 采样版本对照 seam 问题。
+- 第五阶段分离噪声值和调色。对同一个噪声值写云、火、大理石、灰度四套调色，理解材质感来自“噪声组合 + 颜色映射”，不是噪声函数本身。
+- 第六阶段建立噪声索引边界。补表说明本条只比较值和调色，不覆盖导数、tileability、频谱、band-limiting、mipmap/filtering；这些链接到 analytic normals、antialiasing 和 noise derivative 条目。
+- 增加四象限参数面板。每个象限显示当前 noise 类型、组合函数、octave 数、频率、振幅和 palette，避免用户只看颜色而忽略背后的函数组合差异。
+- 做基础噪声横向对照。固定同一调色和 fBM 参数，切换 value、Perlin、simplex，观察格点感、方向性、平滑度和成本，形成噪声函数选择表。
+- 做材质映射反向实验。固定 `noise_sum_abs`，分别用云、火、大理石、灰度调色；再固定调色切换不同组合函数，说明“值场”和“颜色语义”是两个可替换层。
+- 做球体与背景一致性检查。让背景平面和球面同采样一个 3D 点场，旋转时观察体空间连续性，再故意换成 UV noise 让接缝暴露。
+- 前端学习页建议把它作为噪声章节入口实验台，提供函数选择、组合选择、材质映射和球面/平面对照，不把它归成某一个云、火或大理石成品。
+- 增加 noise-function comparison console。固定同一采样坐标和 fBM 参数，切换 value、Perlin、simplex，显示格点感、方向性、平滑度和估算成本。
+- 做 fBM-combination matrix。分别展示 `noise_sum`、`noise_sum_abs`、`noise_sum_abs_sin`、octave 数、频率、振幅和最终值场。
+- 建 material-mapping 面板。把同一值场接到 simple/cloud/fire/marble 四套调色，再把同一调色接不同组合函数，拆开“噪声值”和“材质语义”。
+- 做 3D sampling continuity 视图。并排展示背景平面、球面体空间采样、球面 UV 采样、接缝暴露和相机/球体旋转下的连续性。
+- 前端展示建议：提供 noise-type selector、fBM combination matrix、material palette mapper、sphere-vs-plane continuity view、parameter readout table 和“3D noise 教学实验台非单一成品材质”提示。
 
 ## 质量审计记录
 

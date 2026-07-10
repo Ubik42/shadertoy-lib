@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000141-llcXW7-Foamy_water
 thumbnail: assets/love-top-1000/000141-llcXW7-Foamy_water/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_2d_foam
-draft_source: curation/generated/shaders/llcXW7-Foamy_water.md
 ```
 
 ## 视觉判断
@@ -47,7 +46,7 @@ Pass 结构如下：
 - 泡沫分布由屏幕中心距离控制，默认不适合任意形状岸线。
 - 周期化坐标可能在大面积铺展时暴露重复感。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 把 `foaminess` 改成由 SDF/深度/flow map 驱动，适配真实水岸。
 - 生成几组 `MAX_ITER` 对比图，标注从水泡沫到烟雾的变化。
@@ -61,11 +60,38 @@ Pass 结构如下：
 
 教学上它适合说明“水面可以只是一层 foam mask”。如果要接入真实岸线或物体边缘，应把 `foaminess` 从径向距离替换成 SDF、深度差、流速或 flow map。它没有法线、反射、折射、真实流速，只提供颜色层，但作为低成本水泡沫材质层很实用。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/llcXW7-Foamy_water.md`
-- Local folder: `assets/love-top-1000/000141-llcXW7-Foamy_water`
-- Thumbnail: `assets/love-top-1000/000141-llcXW7-Foamy_water/thumbnail.jpg`
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面。辅助关联：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿。难度 2，定位：教程样本。
+
+学习说明：
+
+一个低成本 2D 水面泡沫纹理。它用多次三角函数坐标反馈生成亮色泡沫丝，再用径向 mask 让边缘更浑浊、中心更清澈，完全不依赖外部纹理或 buffer。
+
+学习要点：
+- 这条是 2D 水面泡沫材质层，不是几何水面、真实波浪、反射或折射系统。
+- `waterHighlight` 用多轮 sin/cos 坐标反馈和反比亮度累积生成卷曲泡沫丝。
+- `MAX_ITER` 同时控制细节密度和成本，提高后会从水泡沫逐渐接近烟雾/能量丝质感。
+- `foaminess` 当前由中心距离驱动，迁移到真实水岸时更适合接岸线 SDF、深度差、flow map 或碰撞区域。
+- 水色底层与白色泡沫高亮分层混合，方便把同一泡沫函数重配成海水、水池或抽象液体。
+
+练习方向：
+- 第一阶段单独输出泡沫函数。显示 `waterHighlight` 灰度结果，调 `MAX_ITER` 从 2 到 16，对比柔和水纹、密集泡沫、烟雾/能量丝三种阶段。先把泡沫 mask 做稳，再考虑水色。
+- 第二阶段拆三角反馈。把每轮 sin/cos 坐标反馈的中间坐标和亮度贡献显示出来，理解卷曲泡沫不是噪声贴图。这个过程和极简 trig warp 类似，但目标是生成白色泡沫丝。
+- 第三阶段替换径向 foaminess。把默认中心距离改成岸线 SDF，观察泡沫如何贴着边界生成，把居中水池迁移到真实岸线或礁石边。真实水面里泡沫位置通常应由环境边界驱动。
+- 第四阶段接环境语义。用深度差、物体 mask 或 flow map 驱动 `foaminess`，做水面接触泡沫实验，让泡沫位置由环境决定。这个练习能把装饰纹理变成场景相关材质层。
+- 第五阶段分离图案和材质。将泡沫高亮和水色分开调色，分别试海水、泳池水、魔法能量三套 palette，保持同一 foam mask。图案结构和水体颜色应该是两个可替换模块。
+- 第六阶段加入运动控制。给泡沫加缓慢 UV 漂移、沿流向偏移和边界衰减，观察泡沫是像贴图滑动还是沿岸生成。泡沫运动最好跟 flow 或岸线衰减相关，而不是整张图平移。
+- 第七阶段接入几何水面。把泡沫作为 overlay 叠到一个 heightfield/平面水面上，对比法线、反射、折射与 foam mask 的职责。泡沫负责表层白色覆盖，不负责水体空间感。
+- 第八阶段写边界说明。本篇适合水面表层泡沫组件，不负责完整水体光照、真实流体、反射或折射。分类应放入 2D foam mask/水面材质层。
+
+## 学习拆解与前端展示补充
+
+- 学习入口应是“水面表层 foam mask”。这篇适合当作水体材质的一个组件来学，不应被放到几何海浪或真实流体章节里；它负责白色泡沫丝和清澈/浑浊分布。
+- 前端应提供函数剖面：`waterHighlight` 灰度、每次 trig feedback 的贡献、`MAX_ITER` 对比、`foaminess` mask、`clearness` mask 和最终水色混合。这样用户能看到泡沫来自坐标反馈，而不是外部噪声贴图。
+- 参数面板建议包括 `MAX_ITER`、tiling、泡沫强度、清澈度、中心/边缘 mask、UV 漂移速度、水色和泡沫色。最有价值的开关是把径向 `foaminess` 替换成自定义 SDF mask，模拟岸线泡沫。
+- 教学对照应包含 2D foam-only、叠加到平面水、叠加到 heightfield 水、烟雾/能量丝改色四种用途。这样能说明同一 trig feedback 图案可以作为水泡沫，也可以迁移到其它有机高亮。
+- 前端展示建议：详情页做“泡沫组件实验台”，主图显示最终水面，侧栏显示 foam mask 和 `MAX_ITER` 阶段对比，并提供一个简单岸线 SDF 让用户看到泡沫如何贴边生成。
 
 ## 质量审计记录
 

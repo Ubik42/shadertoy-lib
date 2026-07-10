@@ -45,11 +45,43 @@ deep_status: reviewed_visual_and_code
 
 手册中应把它作为 Voronoi 家族的起点：先理解 3x3 邻域和 F1 距离，再进入 F2-F1 边界、smooth Voronoi、Voronoi height/terrain、Voronoi prism traversal。它的优点是少而清楚。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：基础 Voronoi、F1 distance、3x3 邻域、animated feature points、cell palette。
 - 手册中应画出 `floor/fract -> neighbor feature -> nearest distance`。
 - 可与 Smooth Voronoi Contours 区分：本条只讲最近点，不讲连续场和等值线。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：2D 形状函数、mask 与抗锯齿。难度 1，定位：教程样本。
+
+学习说明：
+
+一个最小 2D Voronoi/Worley 教学 shader。它遍历 3x3 邻域找最近 feature point，返回距离和 cell ID，并用动画 feature point、palette 和距离衰减生成彩色细胞图案。
+
+学习要点：
+- 基础 Voronoi 只需当前 cell 周围 3x3 feature points。
+- 返回距离和 cell ID，可以同时做边界/中心效果和随机配色。
+- 让 feature point 在 cell 内用 sin 动起来，可以保持拓扑变化但不需要重新生成数据。
+- 用距离直接调暗 cell 边缘，是最便宜的体积感处理。
+
+练习方向：
+- 第一阶段可视化 lattice。显示 `floor(x)` 的 cell id、`fract(x)` 的局部坐标和网格线，确认 Voronoi 从整数格和局部坐标开始。
+- 第二阶段显示 feature point。遍历 3x3 邻域，对每个 cell 的 feature point 画小点，并标出当前像素到各点的向量。
+- 第三阶段求最近点 F1。显示最近 cell offset、当前 F1 值、最近点位置和 winner cell id，理解最近点选择如何形成细胞区域。
+- 第四阶段用结果着色。用 F1 做明暗衰减，用 cell id 接 cosine palette，分别输出距离场、id 色、中心 glow 和最终合成图。
+- 第五阶段加入 feature 动画。用 `0.5+0.5*sin(time+hash)` 让 feature point 在 cell 内移动，观察拓扑变化、颜色归属和最近点切换时的边界跳变。
+- 第六阶段扩展 F2。记录第二近距离 F2，单独画 `F2-F1` 边界、裂纹宽度和 cell center glow，为后续 Voronoi metrics/裂纹案例做衔接。
+- 第七阶段测试邻域范围。比较只查 1x1、3x3、5x5 在动态 feature point 下的错误，解释为什么基础 Voronoi 通常至少查周围 9 个 cell。
+- 第八阶段写课程边界。本条只讲 F1 最近点基础；准确边界、metric 变体、多 octave Worley、smooth Voronoi 和材质法线属于后续章节。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是 Voronoi/Worley 第一课，应放在 hash/random 和 grid 坐标之后，作为 F1 最近点算法的最小闭环。
+- 前端教学顺序：先显示 `floor/fract` 网格，再显示 3x3 feature points，随后显示最近点 winner、F1 距离、cell id 配色和最终颜色。
+- 关键边界说明：它只求最近点 F1，没有 F2，所以不能直接讲准确 cell 边线；后续 F2-F1、smooth Voronoi、Voronoi terrain 应作为进阶链接。
+- 练习面板建议：feature 动画开关、邻域范围、频率、palette、距离衰减和黑点半径都适合做滑条或开关。
+- 前端展示建议：做成“Voronoi 基础可视化课”，用步骤播放器逐步打开 lattice、feature point、F1 距离、cell color 和 final。
 
 ## 质量审计记录
 

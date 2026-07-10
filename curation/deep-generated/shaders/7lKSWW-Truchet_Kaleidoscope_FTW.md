@@ -47,11 +47,44 @@ Truchet + Kaleidoscope FTW 是“局部随机图案如何变成中心对称装�
 
 复用时要注意许可来源：主作品标 CC0，但源码里若干 helper 函数标注 unknown、MIT 或 MIT/CC-BY-NC-4.0，工程模板不能只看顶部声明。教学手册可以把结构讲清楚，实际复用时应替换或重新实现 helper。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中和 Triangle Grid Contouring、Hexagonal Maze Flow 组成 2D tiling/contour/Truchet 专题。
 - 可补“Truchet tile -> kaleidoscope -> layered planes”的流程图。
 - 前端标签建议增加 truchet、kaleidoscope、layered-pattern、license-mixed-helper。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染。难度 3，定位：核心样本。
+
+学习说明：
+
+一个把 Truchet tile 和万花筒折叠结合的装饰 shader。它先在网格里生成随机连接的弧线/直线距离场，再对坐标做平滑径向镜像，并把多个平面层按深度混合成黑白灰曼陀罗图案。
+
+学习要点：
+- `truchet_df` 在网格 cell 中用 hash 选择圆弧、直线或连接方式，生成局部随机但整体连续的路径距离场。
+- `smoothKaleidoscope` 先转极坐标，再对角度做镜像重复和平滑折叠，把普通图案组织成中心对称曼陀罗。
+- `plane` 为每层设置旋转、重复尺度和 kaleidoscope 参数，同一个 Truchet 逻辑可以产生多层深度变化。
+- `color` 从远到近 alpha 合成多个平面，用距离场同时控制黑白线条、灰度填充和透明边缘。
+- 主作品声明 CC0，但 helper 来源混杂；学习时可复用结构思路，工程复用需逐段检查或重写 helper。
+
+练习方向：
+- 先实现单层 Truchet tile 距离场：用 hash 在 cell 内选择弧线、直线和连接方向，并显示 cell 随机值、局部坐标、线距和连接端点，确认局部随机仍能形成连续路径。
+- 给同一图案加 `smoothKaleidoscope` 极坐标折叠，比较折叠前的平铺图案、普通硬折叠和带平滑过渡的折叠；重点检查中心区域、扇区边界和角度镜像是否出现接缝。
+- 做 3 到 6 层 `plane`，每层使用不同旋转、重复尺度、kaleidoscope 参数和透明度，再从远到近 alpha 合成；保留单层预览，避免多层叠加后看不清每层职责。
+- 把同一个距离场拆成描边、灰度填充、透明边缘和层间遮罩四个输出，练习如何用 SDF 距离同时控制图案线条、明暗和合成边界。
+- 尝试彩色版本时，不只改最终调色，而是分别给层级、距离、`count/hash` 和透明度设计配色规则；记录黑白灰版本为什么更稳，以及彩色版本最容易失衡的位置。
+- 做动画分解。分别只动画 Truchet cell 随机、kaleidoscope 扇区、plane 旋转和层间深度，观察哪些运动会保持曼陀罗稳定，哪些会破坏中心对称。复杂图案动画要避免所有层同时乱动。
+- 做许可拆分。把 hash、alphaBlend、kaleidoscope helper 逐个替换为自写版本，保留 Truchet -> kaleidoscope -> layered planes 的结构。作品声明和 helper 来源混杂，工程复用必须清理。
+- 教学上可和 contour、hex maze、tile pattern 案例组成二维图案专题。它的核心是局部路径逻辑和径向折叠构图的结合。
+
+## 学习拆解与前端展示补充
+
+- 增加 Truchet-distance-field viewer。显示 cell id、hash 选择、局部坐标、弧线/直线连接、线距、端点和单层路径连续性。
+- 做 kaleidoscope-folding inspector。对比原始平铺、硬镜像、`smoothKaleidoscope` 平滑折叠、扇区边界、中心区域和角度 mirror repeat。
+- 建 layered-plane compositor。逐层展示 plane 旋转、重复尺度、kaleidoscope 参数、距离场、描边/填充/透明边缘和从远到近 alpha 合成。
+- 做 license-helper audit。列出主作品 CC0、helper 函数 mixed/unknown/MIT/CC-BY-NC 来源，并给出自写替换的结构边界。
+- 前端展示建议：提供 single-layer Truchet debug、kaleidoscope sector overlay、plane layer toggles、distance-to-line/fill tabs、colorization experiment panel、mixed-license badge 和“Truchet 局部路径 + 万花筒折叠装饰图案非真实物体”提示。
 
 ## 质量审计记录
 

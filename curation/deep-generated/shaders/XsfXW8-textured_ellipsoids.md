@@ -47,11 +47,36 @@ deep_status: reviewed_visual_and_code
 
 这条最适合教“便宜的假体积如何成立”。它的独特点不是效果最炫，而是把半透明对象拆成 silhouette opacity、interior opacity、noise perturbation 三个可调旋钮。学习者理解后，可以把椭球换成胶囊、云朵 impostor、烟团粒子或 stylized VFX billboard。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中应归入“透明/半透明近似”而不是“真实体积渲染”。
 - 可补一个对比小节：textured ellipsoid、shell rendering、raymarched volume 三者成本与可信度差异。
 - 后续本地预览应验证空格键切换的 interior/silhouette 分离显示。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：半透明、次表面散射与有机材质、相机射线与解析几何求交。难度 3，定位：教程样本。
+
+学习说明：
+
+一个 Gardner textured ellipsoid/hypertexture 演示 shader。它用解析椭球相交得到交点、法线和厚度，再用视角相关轮廓透明度、内部厚度和 fbm 噪声伪造体积云团，展示如何用简单椭球假装复杂半透明体。
+
+学习要点：
+- 这条是 Gardner textured ellipsoid / 假体积 hypertexture 案例，不是 raymarched 真实体积云。
+- 解析椭球相交一次得到表面点 `P`、法线 `N` 和穿透厚度 `l`，用厚度近似吸收深度。
+- silhouette opacity 由 `dot(N,Eye)` 控制，视线擦过边缘时透明度柔化，避免硬椭球轮廓。
+- interior opacity 由厚度和内部噪声控制，表面点与内部中点分开采噪声可分别控制边缘和内部云纹。
+- 空格分离 interior/silhouette 的调试模式说明该 shader 更像算法演示器，而不是只追求最终画面。
+
+练习方向：
+- 第一阶段实现 ray/ellipsoid 解析相交，输出命中点、法线和穿透厚度三张调试图。核心是一次解析求交同时拿到 `P`、`N` 和 `l`，为假体积透明度提供变量。
+- 第二阶段只用厚度 `l` 做透明度，再加入 silhouette `dot(N,Eye)` 衰减对比边缘质量。只看厚度时椭球边缘容易硬；加入视角相关轮廓项后更像云、烟或凝胶柔边。
+- 第三阶段分别在表面点和椭球中点采 fBM，观察外轮廓噪声与内部纹理的区别。表面噪声适合破坏 silhouette，内部中点噪声适合制造云团内部明暗层。
+- 第四阶段做键盘/开关分屏：只看 silhouette、只看 interior、看最终合成。分屏是理解算法的关键，因为最终云团很容易掩盖它由两个独立透明度项组成。
+- 第五阶段把椭球换成不同长宽比、多个重叠椭球或 billboard 烟团，观察厚度近似什么时候仍然可信。它适合少量柔软半透明体，不适合复杂自遮挡。
+- 第六阶段与真正 raymarched volume 对比，记录一次椭球求交假体积的成本和可信度边界。椭球法便宜、稳定、好控，但没有真实密度积分、多重散射或自阴影。
+- 第七阶段把它迁移成烟团粒子、云团 impostor 和凝胶气泡三版，记录哪些视觉线索来自厚度、哪些来自 silhouette、哪些来自噪声纹理。
+- 第八阶段保留 Gardner hypertexture 和 IQ 噪声片段的来源说明；学习重点是低成本半透明近似，不是完整体积渲染替代。
 
 ## 质量审计记录
 

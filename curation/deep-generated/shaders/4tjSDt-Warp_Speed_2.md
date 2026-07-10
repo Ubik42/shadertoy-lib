@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000140-4tjSDt-Warp_Speed_2
 thumbnail: assets/love-top-1000/000140-4tjSDt-Warp_Speed_2/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/4tjSDt-Warp_Speed_2.md
 ```
 
 ## 视觉判断
@@ -51,18 +50,14 @@ Warp Speed 2 是一个单 pass 短代码 warp/starfield shader。它沿视线做
 
 ## 可复用技巧
 
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用“外层深度采样 + 内层 folding 迭代”可以在很短代码里生成体积星云/隧道感。
+- `fract(p.z)` 一类深度循环能制造无限前进感，适合 warp speed、隧道和短代码空间飞行。
+- 把亮度累积和 `tanh` / gamma 压缩结合，能让高密度短代码效果不至于整体过曝。
+- metadata 中的 musicstream 未参与源码采样；要做音乐版应显式把 FFT 接入速度、增益或颜色。
 
 ## 局限
 
-- thumbnail: assets/love-top-1000/000140-4tjSDt-Warp_Speed_2/thumbnail.jpg
-- preview support limited by musicstream input
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
 
 ## 二次复查记录
 
@@ -85,11 +80,32 @@ Warp Speed 2 是一个单 pass 短代码 warp/starfield shader。它沿视线做
 - 外层“深度采样”与内层“混沌折叠”分工清晰，可作为 compact shader 结构模板。
 - 如果要做音乐版，可以后续把 `time` 或颜色增益接到音频 FFT；原始源码本身并未这样做。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/4tjSDt-Warp_Speed_2.md`
-- Local folder: `assets/love-top-1000/000140-4tjSDt-Warp_Speed_2`
-- Thumbnail: `assets/love-top-1000/000140-4tjSDt-Warp_Speed_2/thumbnail.jpg`
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制。难度 2，定位：案例样本。
+
+学习说明：
+
+Warp Speed 2 是一个单 pass 短代码 warp/starfield shader。它沿视线做约百步深度采样，在每个采样点用 `abs(p * 2.04) / dot(p,p) - .9` 一类混沌 folding 生成密度，再累积亮度和颜色形成高速星云隧道。metadata 中的 musicstream 没有被源码采样，画面主线是时间驱动的 folding 体积感。
+
+学习要点：
+- 外层深度采样与内层混沌 folding 分工清晰，是短代码星云隧道的核心结构。
+- `fract(p.z)` 让深度循环，能制造持续向前飞行的 warp speed 观感。
+- `abs(p * scale) / dot(p,p) - bias` 这类 folding 可在没有星点列表和 SDF 的情况下生成体积密度。
+- metadata 中的 musicstream 没有被源码采样；要做音乐版需要另行把 FFT 接入时间、增益或颜色。
+
+练习方向：
+- 第一阶段只写外层深度采样。沿 `vec3(uv, depthStep)` 从近到远累积 100 个点，先显示 `fract(p.z)` 产生的循环深度条纹。目标是确认无限前进感来自深度取小数和时间推进，而不是来自真实星体移动。
+- 第二阶段加入内层 folding。实现 `p = abs(p * scale) / dot(p,p) - bias`，分别测试 3、6、10 次迭代，显示每次迭代后的 `dot(p,p)` 或密度值。记录迭代数如何改变星云细节、隧道速度感和计算成本。
+- 第三阶段拆累积与曝光。把亮度累积、按深度调色、`pow(dot(p,p), .7)` 和 `tanh(col)` 压缩分开输出，观察高密度短代码如何避免整体过曝。这个练习能帮助理解“亮”不等于简单加法无上限。
+- 第四阶段做参数敏感性表。调整 folding `scale`、`bias`、外层采样数、深度步长、time speed 和 uv 缩放，分别记录哪些影响结构，哪些只影响曝光、速度或画幅。把参数分成“形态参数”和“表现参数”。
+- 第五阶段接入可选音频响应。用模拟音量曲线或 FFT 值驱动速度、亮度增益或颜色偏移，明确这是新增能力，不是原源码已有 musicstream 采样。测试音量响应过强时隧道结构是否失去连续性。
+- 第六阶段和真实 starfield 对照。做一个列表星点/粒子式星空版本，比较它和 folding 密度隧道在空间稳定性、星体可控性、抽象速度感和 code size 上的差异。最终把本例归为 compact folding tunnel，而不是真实天文场景。
+- 增加 dual-loop structure viewer。外层 100 深度采样、`fract(p.z)` 循环、内层 10 次 folding、每步 density 和最终累积颜色分层显示。
+- 做 folding iteration inspector。每次 `abs(p*scale)/dot(p,p)-bias` 后的位置、`dot(p,p)`、密度贡献和结构复杂度逐步输出。
+- 建曝光/压缩面板。亮度累积、深度调色、`pow(dot(p,p), .7)`、`tanh(col)`、gamma 和过曝风险并排比较。
+- 做 musicstream 事实卡。metadata musicstream、源码未采样 iChannel、可选新增 FFT 驱动速度/亮度/颜色三版对照，避免误归音频响应。
+- 前端展示建议：提供 folding-tunnel stepper、depth-sample scrubber、parameter sensitivity table、exposure/tanh graph、starfield-vs-folding compare 和“compact folding tunnel 非真实星点/非原生音频响应”提示。
 
 ## 质量审计记录
 

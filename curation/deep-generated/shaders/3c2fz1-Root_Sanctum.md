@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000146-3c2fz1-Root_Sanctum
 thumbnail: assets/love-top-1000/000146-3c2fz1-Root_Sanctum/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_root_sanctum_fractal_tunnel
-draft_source: curation/generated/shaders/3c2fz1-Root_Sanctum.md
 ```
 
 ## 视觉判断
@@ -49,7 +48,7 @@ Pass 结构如下：
 - 单纹理输入影响表面细节，本地资源缺失会降低质感。
 - 光照比较 stylized，不是物理真实的地下场景。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 本地动态预览，确认相机路径和根须旋转节奏。
 - 抽出 `P(z)` + tunnel march 模板，和其它飞行洞穴 shader 做对照。
@@ -63,11 +62,38 @@ Pass 结构如下：
 
 它的独特亮点是“路径、重复管线、分形表面和 glow 积累”四件事配合得很紧。教学时可以从 `P(z)` 开始讲，再讲 root 的局部重复，最后讲如何用 `hitRoot` 做根系/洞壁材质分离。局限是全局材质标记在复杂组合中不够稳，纹理输入缺失时表面会变平，光照也偏风格化。它适合作为有机飞行场景模板，而不是严谨植被结构模拟。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/3c2fz1-Root_Sanctum.md`
-- Local folder: `assets/love-top-1000/000146-3c2fz1-Root_Sanctum`
-- Thumbnail: `assets/love-top-1000/000146-3c2fz1-Root_Sanctum/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、云、雾、烟与体积积分。难度 4，定位：核心样本。
+
+学习说明：
+
+一个沿弯曲路径飞行的分形根系洞穴。它用重复细管生成 root，用迭代分形生成洞穴表面，再把二者 smooth blend 成绿色有机隧道，并通过 glow 累积和纹理采样增强空间感。
+
+学习要点：
+- 这篇是路径飞行隧道、重复根须管线、分形洞壁和 glow 累积的组合，不是植物结构模拟。
+- `P(z)` 同时定义相机位置、看向方向和场景反向偏移，保证镜头始终沿同一条弯曲管道前进。
+- `fractal` 用多次 `abs(sin(p))-1`、缩放和反比权重生成碎裂有机洞壁，是洞穴粗糙度来源。
+- `root` 把 xy 坐标折进重复小格，并随 z 旋转，形成缠绕根须/管线。
+- `map` 用 smooth min 融合 cave、root 和墙面，并用 `hitRoot` 全局标记做根系/洞壁材质分离。
+- march 过程中边前进边累积亮度，所以即使光照简化，隧道深处仍有绿色雾光。
+- 单纹理输入通过三平面采样增强表面细节，缺失时洞壁会明显变平。
+
+练习方向：
+- 第一阶段实现 `P(z)` 相机模板。从 `P(T)` 看向 `P(T+1)`，只渲染一个直管道和一个弯曲管道。把路径曲线、相机位置、look direction 和速度可视化出来，确认飞行感来自路径采样。
+- 第二阶段单独调试 `root`。实现局部 xy repeat、随 z 旋转、细管距离和管线半径变化，确认根须如何缠绕。先让根须只输出白色距离场，再加入材质，避免纹理掩盖重复结构。
+- 第三阶段单独调试 `fractal` 洞壁。把迭代次数从 1 到 7 增加，观察 `abs(sin(p))-1` 与反比缩放如何生成有机碎裂层。保存每个迭代数的切片、距离场和最终画面。
+- 第四阶段用 smooth min 合并 root 和 cave。分别显示 cave distance、root distance、blend 权重和最终距离，观察根须如何嵌入洞壁。这个阶段解释有机隧道不是一个函数完成的。
+- 第五阶段改进材质 ID。把全局 `hitRoot` 改成显式材质 ID 返回，让根系、洞壁、雾光和可能的第三类物体稳定分材质。全局标记适合短 shader，但不利于教学扩展。
+- 第六阶段测试纹理依赖。关闭纹理输入，用程序噪声、纯色和三平面纹理分别替代，记录资源依赖对有机洞穴质感的影响。三平面纹理是质感增强层，不应混同为形体来源。
+- 第七阶段加入 march glow 开关。比较纯表面光照、沿途雾光、强绿色 glow 和低亮度版本，说明绿色圣所氛围很大一部分来自累积亮度，而不是物理地下照明。
+- 第八阶段做用途变体。把根系隧道改成电缆管道、菌丝洞穴、梦境森林和科幻生物内部，记录哪些参数控制有机程度、通道宽度、根须密度和飞行速度。
+
+- 增加 `P(z)` 路径相机可视化。显示路径曲线、当前位置 `P(T)`、看向点 `P(T+1)`、局部 forward/right/up 和速度变化，把飞行隧道的镜头系统从场景几何中拆出来。
+- 做 root/cave 距离拆层。分别显示 fractal cave distance、root tube distance、上下墙面距离、smooth min blend 权重和最终 map，说明根系洞穴是多类距离组合。
+- 建 fractal iteration stack。逐层展示 `abs(sin(p))-1` 迭代后的空间、距离贡献、尺度变化和洞壁粗糙度，从 1 次到 7 次解释有机碎裂表面如何累积。
+- 做材质与资源依赖调试。显示 `hitRoot` 状态、显式材质 ID 改写建议、三平面纹理采样、关闭纹理后的程序噪声替代和 march glow 开关，区分形体、表面细节和绿色氛围光。
+- 前端展示建议：提供 path-flight visualizer、root/cave distance layer tabs、fractal-iteration stack、material-id debug view、texture/glow dependency toggles 和“有机隧道模板非植物模拟”提示。
 
 ## 质量审计记录
 

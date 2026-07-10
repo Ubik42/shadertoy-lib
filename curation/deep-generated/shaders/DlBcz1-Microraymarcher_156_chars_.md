@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000121-DlBcz1-Microraymarcher_156_chars_
 thumbnail: assets/love-top-1000/000121-DlBcz1-Microraymarcher_156_chars_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_micro_raymarch_codegolf_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -98,6 +97,46 @@ p *= .9 + .1*length(cos(.7*p.x + vec3(p.z+iTime,p))) + .01*cos(4.*p.y);
 教学时一定要先还原成普通写法。`p=vec4(f/iResolution.y,1,0)-.6` 可以拆成初始屏幕坐标和状态；`.9+.1*length(cos(...))+.01*cos(...)` 可以看成非严格隐式场；`p=(p+p.z)*.1` 把状态压进颜色范围。作者注释里从普通 `p += f(p)*rd` 推到乘法递推，是理解这条的关键。
 
 它适合帮助学习者辨认“哪些是工程可读性变量，哪些是算法必要步骤”。不过手册中应明确：这不是可维护模板，也没有安全步长、法线、材质或真实相机。练习方式是先写展开版，再逐步压缩，而不是直接复制 golf 代码。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧。辅助关联：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交。难度 2，定位：案例样本。
+
+学习说明：
+
+一个 code-golf 版微型 raymarcher。它只使用 `mainImage` 的两个输入输出变量：`p` 同时充当颜色、位置和迭代状态，`f.x` 同时充当屏幕坐标和循环次数。空间函数由三角函数组合构成，循环中不断对状态做收缩和乘法调制，最终得到有空间遮挡、霓虹色块和动态流动感的抽象 3D 图。
+
+在学习地图里，它不是“照抄模板”，而是“拆解 raymarch 最小语法”的案例。先学正常 SDF raymarch，再看这个 shader，会更容易理解哪些变量只是工程清晰度，哪些步骤才是算法骨架。
+
+学习要点：
+- code-golf 可以用输出颜色变量暂存 raymarch 状态。
+- `f.x-- > 0.` 这种写法能把坐标变成循环计数器，说明极简 shader 会主动混合输入坐标和控制流。
+- 隐式场不一定必须是严格 SDF，也能通过迭代制造空间感。
+- 把复杂递推压缩成乘法形式，是微型 shader 常见策略。
+- 先从普通 `p += f(p)*rd` 推到乘法递推，再看 156 字符版，会更容易区分算法骨架和变量压缩。
+
+练习方向：
+- 第一阶段把 one-liner 展开成多行，拆出初始化、循环条件、循环递推、循环体和颜色输出，确认 `for` 头部里每段承担的职责。
+- 第二阶段用普通变量重写：`state`、`steps`、`field`、`color` 分开，不复用 `fragColor` 和 `fragCoord`，先得到可读版微型 raymarcher。
+- 第三阶段把三角函数组合当作非严格隐式场，替换为球壳、波纹或 Voronoi-like 场，观察空间遮挡和霓虹块如何变化。它不是安全 SDF，但仍能制造空间感。
+- 第四阶段对比普通 `p += f(p)*rd`、乘法递推和 156 字符版三种写法，理解压缩过程保留了哪些 raymarch 骨架。
+- 第五阶段逐步合并变量，记录每次压缩牺牲了哪些可读性、调试能力和安全步长控制，明确它是 code-golf 学习样本。
+- 第六阶段做失败实验：增加相机运动、放大尺度或提高频率，观察非严格隐式场和压缩步进如何产生漏步、闪烁或过曝。
+- 第七阶段把可读版作为注释页，旁边放 156 字符原版，逐项连线说明变量复用关系。教学重点是反向理解最小语法。
+- 第八阶段写边界：它适合在掌握常规 raymarch 后学习 code-golf，不适合作工程模板，也不应替代安全 SDF sphere tracing 教程。
+- 做逐步压缩表：普通 raymarch 变量版、乘法递推版、变量复用版、156 字符版四列并排，逐项标出 `ro/rd/t/pos/dist/color` 被合并到哪里。读 code-golf 要靠映射表，而不是猜缩写。
+- 输出循环次数热力图：因为 `f.x-- > 0.` 让屏幕 x 坐标控制迭代次数，画面右侧和左侧的计算量、结构深度都不同。这个特性既是技巧，也是分辨率相关风险。
+- 单独显示隐式场标量：把 `.9+.1*length(cos(...))+.01*cos(...)` 输出成灰度或伪彩，观察它如何调制状态放大/收缩。这样能避免把所有空间感都误认为“标准 SDF”。
+- 做“可维护性复原”练习：给展开版加入命名变量、注释、步数上限、曝光控制和可替换 field 接口，再与 golf 版画面对照。学习目标是理解压缩，不是培养不可读习惯。
+- 前端学习页建议提供“原版一行代码”“展开版伪代码”“变量复用连线图”三栏。极简 shader 的人类学习价值来自反编译过程。
+
+## 学习拆解与前端展示补充
+
+- 增加 one-liner decompiler。把原始 156 字符代码、格式化多行版、普通变量版和乘法递推版四栏并排，标出 `ro/rd/t/pos/dist/color` 被合并到哪里。
+- 做 variable-reuse map。显示 `p` 同时作为输出颜色/状态/位置，`f.x-- > 0.` 同时作为屏幕坐标和循环次数，以及屏幕 x 控制迭代次数的热力图。
+- 建 implicit-field visualizer。单独输出 `.9+.1*length(cos(...))+.01*cos(...)` 标量场、状态放大/收缩、非严格 SDF 风险和替换场实验。
+- 做 maintainability-restore lab。给展开版加入命名变量、步数上限、曝光控制、可替换 field 接口和安全 raymarch 对照，说明 code-golf 与工程模板的边界。
+- 前端展示建议：提供 original/expanded/readable code panes、variable reuse connection diagram、iteration-count heatmap、implicit-field grayscale view、compression-step table、failure-mode examples、restricted-IQ-reference badge 和“极简 raymarch 反编译样本非可维护 SDF 模板”提示。
 
 ## 质量审计记录
 

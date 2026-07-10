@@ -45,11 +45,39 @@ deep_status: reviewed_visual_and_code
 
 后处理阶段决定“发亮”观感：`smoothstep` 拉出高对比射线，`sqrt` 抬亮暗部，颜色反相和中心 spot 混合制造强光团，最后 `pow` 做整体响应。教学中应把它与真实 lens flare 区分开，它是程序化能量图案，不模拟光阑、遮挡或 HDR bloom。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：procedural flare、ridged noise、domain warp、screen-space energy、macro presets、NC-SA。
 - 手册中应分开讲“噪声坐标生成”和“曝光/反相/spot 后处理”。
 - 可与 bloom/镜头 flare 后处理对比，说明本条是从零生成图案。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线。辅助关联：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期。难度 3，定位：核心样本。
+
+学习说明：
+
+一个用 ridged/domain-warped FBM 生成程序化 flare 的 2D shader。它把径向距离和方向投影组合成噪声坐标，通过高 gamma smoothstep 抽出射线结构，再用反相和中心 spot 混合形成明亮能量团。
+
+学习要点：
+- 这是程序化 2D 能量 flare，不是真实镜头 flare；核心是径向坐标、方向投影和 domain-warped noise。
+- `TYPE` 宏是一组风格预设，brightness、ray density、curvature、RGB 权重、noise 类型和 gamma 共同决定视觉形态。
+- 默认 `YO_DAWG` 先用 fBM 互相扰动 x/y，再把 `r` 与方向投影组合成射线噪声坐标。
+- ridged noise 适合裂纹状高对比射线，sin-noise 更接近波纹条带，普通 fBM 更柔和。
+- 发亮感主要由 smoothstep 抽射线、sqrt 抬暗部、反相、center spot、clamp 和 pow 完成，应和噪声生成分开调。
+
+练习方向：
+- 第一阶段只看坐标。显示径向距离 `r`、方向投影 `x/y`、curvature 缩放后的坐标和中心 spot 半径，确认 flare 射线的基础空间。先不要打开复杂噪声，否则很难判断条纹来自哪里。
+- 第二阶段关闭 domain warp。只用 `vec2(r + y*density, r + x*density - y)` 生成基础射线坐标，调 `ray_density` 和 curvature，观察坐标构造本身能产生多少辐射方向感。这个阶段负责把“径向距离 + 方向投影”讲清楚。
+- 第三阶段比较噪声族。分别切换 ridged noise、sin-noise、普通 fBM 和 domain-warped fBM，截图记录裂纹、波纹、柔和云状和互相扭曲射线的差异。把 noise 类型与视觉词汇对应起来，便于后续做预设。
+- 第四阶段拆发光后处理。把 smoothstep 抽射线、sqrt 抬暗部、反相、center spot、clamp、pow/gamma 分成开关，逐项观察普通噪声场如何变成高亮能量团。练习时特别注意过曝、黑场抬升和色彩权重。
+- 第五阶段把 `TYPE` 宏整理成参数面板。将 brightness、ray_brightness、gamma、spot_brightness、ray_density、curvature、RGB 权重和 noise 类型改成 uniform 或配置项，做裂纹 flare、柔和星云、能量核心、冷色脉冲等几组预设。
+- 第六阶段写技术边界。把它定位为从零生成的屏幕空间 procedural flare/energy field，不是镜头 flare、HDR bloom 或物理光学模型。它没有光阑、遮挡、ghost、lens dirt 和真实亮部扩散，适合背景、能量场和风格化特效。
+- 增加 flare coordinate inspector。显示中心化 uv、curvature 缩放、径向距离 `r`、方向投影 `x/y`、ray_density 组合坐标和中心 spot 半径。
+- 做 noise family compare。ridged、sin-noise、普通 fBM、YO_DAWG domain warp、纹理噪声/程序噪声五种模式比较裂纹、波纹、柔和度和成本。
+- 建 glow postprocess stack。smoothstep 射线抽取、sqrt、反相、spot 混合、RGB 权重、clamp、pow/gamma 和最终 flare 逐层显示。
+- 做 TYPE preset board。五套宏参数映射成可调面板，保存裂纹 flare、柔和星云、能量核心、冷色脉冲等变体。
+- 前端展示建议：提供 procedural-flare coordinate view、noise-mode switcher、glow-stack toggles、TYPE-preset editor、texture/procedural noise compare 和“从零生成能量图案非真实镜头 flare”提示。
 
 ## 质量审计记录
 

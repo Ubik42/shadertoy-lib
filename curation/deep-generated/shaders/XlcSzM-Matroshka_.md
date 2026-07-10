@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000146-XlcSzM-Matroshka_
 thumbnail: assets/love-top-1000/000146-XlcSzM-Matroshka_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/XlcSzM-Matroshka_.md
 ```
 
 ## 视觉判断
@@ -51,22 +50,16 @@ Matroshka! 是一个复杂程序化俄罗斯套娃 SDF 角色/物件 shader。`M
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 将套娃外壳拆成 top、bottom、split 和内部小套娃函数，复杂对象会更容易维护。
+- `smooth min/max` 适合处理套娃圆润外形、分离边界和凹槽，而不是硬布尔拼接。
+- 程序贴花可按 Face、Eyes、Hair、Scarf、Flower、Kremlin 分层，比贴图更适合纯 shader 学习。
+- 材质函数应接收几何局部参数，方便在同一 SDF 命中上画脸、花纹和装饰。
+- 时间同步偏向演出节奏，不等于可泛化 audio reactive；复用时先拆出几何和贴花。
 
 ## 局限
 
-- thumbnail: assets/love-top-1000/000146-XlcSzM-Matroshka_/thumbnail.jpg
-- preview support limited by musicstream input
-- large shader; manual follow-up recommended
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
+- 源码体量较大，教学阅读应按场景层、状态层、材质层和后处理分段，不适合从 `mainImage` 线性阅读。
 
 ## 二次复查记录
 
@@ -77,11 +70,29 @@ Matroshka! 是一个复杂程序化俄罗斯套娃 SDF 角色/物件 shader。`M
 - 演出逻辑：`render` 做 raymarch 和材质着色，`MatroshkaMat` 结合 AO、法线、表面纹理和内部遮蔽；源码里 `t = iTime*.96` 用来贴合 Tetris 主题音乐节奏，属于时间同步视觉而非频谱采样。
 - 学习价值：适合作为“复杂角色/物件完全程序建模”的案例。后续做 SDF 玩偶、瓷器、民俗角色、开合嵌套物件、程序贴花与面部图案时优先索引。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/XlcSzM-Matroshka_.md`
-- Local folder: `assets/love-top-1000/000146-XlcSzM-Matroshka_`
-- Thumbnail: `assets/love-top-1000/000146-XlcSzM-Matroshka_/thumbnail.jpg`
+主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、风格化插画、海报、笔触与非真实感渲染。难度 5，定位：参考样本。
+
+学习说明：
+
+Matroshka! 是一个复杂程序化俄罗斯套娃 SDF 角色/物件 shader。`MatroshkaDist`、`MatroshkaTop`、`MatroshkaBottom` 和 `SplitMatroshkaDist` 用 sphere、capped cylinder、smooth min/max 构造外壳、上下分离和内部小套娃；`Face/Eyes/Hair/Scarf/Flower/RoseTex/Kremlin` 负责全部程序贴花和民俗装饰。它适合学习复杂对象程序建模与程序贴花。
+
+学习要点：
+- `MatroshkaDist/Top/Bottom/SplitMatroshkaDist` 将外壳、上下分离和内部小套娃拆成可维护的几何层。
+- sphere、capped cylinder 与 smooth min/max 适合处理套娃圆润轮廓、分离边界和凹槽。
+- `Face/Eyes/Hair/Scarf/Flower/RoseTex/Kremlin` 等程序贴花负责民俗装饰，不依赖外部贴图。
+- 音乐节奏通过固定时间缩放贴合原曲，不等于可泛化 FFT 音频响应；复用时先拆几何和贴花。
+
+练习方向：
+- 第一阶段实现圆润外壳。只写 `MatroshkaTop` 和 `MatroshkaBottom`，用 sphere、capped cylinder、smooth min/max 构造外形，并输出上下半身距离和合并结果。
+- 第二阶段加入分离结构。实现 `SplitMatroshkaDist`，调试上下分离边界、凹槽、开合遮罩和内部小套娃层级，对比硬切割与 smooth 过渡。
+- 第三阶段建立局部表面坐标。把命中点转换到套娃表面坐标，显示极角、高度、左右镜像和局部 mask，为脸、围巾、花纹和建筑装饰提供统一坐标。
+- 第四阶段逐层打开程序贴花。分别开启 `Face`、`Eyes`、`Hair`、`Scarf`、`Flower/RoseTex`、`Kremlin`，观察装饰层如何叠加、遮挡和共享局部坐标。
+- 第五阶段拆材质层。单独调外壳颜色、边缘 AO、内部遮蔽、花纹颜色和高光，确认贴花负责图案，材质负责体积感和读图性。
+- 第六阶段处理内外层级。打开内部小套娃和上下开合动画，检查遮挡、法线、材质和 AO 是否让“套娃里还有套娃”的层级成立。
+- 第七阶段区分时间同步与音频响应。将 `iTime*.96` 的节奏同步与真正 FFT 音频响应区分开：它是按时间贴合原曲的演出节奏，不是从音频纹理采样驱动画面。
+- 第八阶段写阅读策略。按几何层、贴花层、材质层、演出节奏分段阅读；复杂角色/物件完全程序建模时，应从结构入口读起，而不是从 `mainImage` 线性硬读。
 
 ## 质量审计记录
 

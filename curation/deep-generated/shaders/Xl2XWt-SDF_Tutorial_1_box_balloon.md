@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000143-Xl2XWt-SDF_Tutorial_1_box_balloon
 thumbnail: assets/love-top-1000/000143-Xl2XWt-SDF_Tutorial_1_box_balloon/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_cc0_tutorial
-draft_source: curation/generated/shaders/Xl2XWt-SDF_Tutorial_1_box_balloon.md
 ```
 
 ## 视觉判断
@@ -76,10 +75,9 @@ Pass 结构如下：
 - 没有 soft shadow、AO、反射、材质系统或多物体加速结构。
 - 大量注释面向初学者，作为 AI context 时要提炼核心函数，避免被叙事注释淹没。
 - 画面固定为球和盒子，主要价值是算法解释而不是视觉风格。
-- thumbnail: assets/love-top-1000/000143-Xl2XWt-SDF_Tutorial_1_box_balloon/thumbnail.jpg
 - no external media dependency detected
 
-## 后续复查重点
+## 教学拆解建议
 
 - 知识库中可把它列为 SDF 入门必读样本。
 - 适合作为 `knowledge:query "SDF 教程 / sphere tracing / box SDF / 法线"` 的强匹配结果。
@@ -93,11 +91,29 @@ Pass 结构如下：
 
 它的价值不是画面，而是可读性和授权：CC0、长变量名、注释完整，非常适合人类学习和内部教学引用。手册中应把它拆成几个练习：只渲染球、加入盒子和 id、输出 normal、加入简单光照。局限是代码很长且功能基础，没有阴影、AO、反射或复杂组合，但这正是它适合作为第一课的原因。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/Xl2XWt-SDF_Tutorial_1_box_balloon.md`
-- Local folder: `assets/love-top-1000/000143-Xl2XWt-SDF_Tutorial_1_box_balloon`
-- Thumbnail: `assets/love-top-1000/000143-Xl2XWt-SDF_Tutorial_1_box_balloon/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：读 ShaderToy 工程、拆函数与调试、相机射线与解析几何求交、法线、阴影、AO 与基础光照。难度 2，定位：教程样本。
+
+学习说明：
+
+这是一个非常适合人类学习的 SDF 教程条目。它没有炫技压缩，反而把 raymarching 的每一步用长变量名和注释展开：如何生成相机射线，如何用 SDF 表示球和盒子，如何用距离作为步长前进，如何求法线和上色。
+
+学习要点：
+- SDF 返回 vec2(distance, id)，可以在同一个 map 中同时做几何合并和材质分派。
+- 初学教程里保留长变量名和分段注释，比追求短代码更利于 AI 和人类理解。
+- sphere tracing 的核心就是“距离是多少就前进多少”，这篇是最清晰的最小实现之一。
+- box SDF、sphere SDF、有限差分 normal 是后续所有 SDF 场景的基础积木。
+
+练习方向：
+- 第一阶段只保留最小闭环。使用 `calculateEyeRayTransformationMatrix`、`sdfBalloon` 和 `checkRayHit` 渲染一个球，输出 ray origin、ray direction、累计距离和是否命中；确认相机射线与 sphere tracing 成立。
+- 第二阶段加入盒子和 id。实现 `sdfBox`、`whichThingAmICloserTo` 和 `vec2(distance,id)`，让球与盒子共享 `mapTheWorld`，再按 id 分派颜色；学习距离和材质身份可以一起返回。
+- 第三阶段做步进调试。单独输出 hit distance、step count、background miss、最小距离和最大距离终止原因；理解命中阈值、最大步数、最大距离分别控制什么。
+- 第四阶段输出法线 debug。用有限差分求法线，把 normal 直接转 RGB 显示，再给球加 Lambert 光照、给盒子保留法线颜色；区分调试可视化和最终材质。
+- 第五阶段加入第三个 primitive。保持长变量名和注释风格，加入圆柱或平面，观察 `mapTheWorld` 如何扩展，以及 id 分派是否仍清楚。
+- 第六阶段加入基础效果。逐步加 soft shadow、AO、简单反射或 fog，每加一项都保留一个开关；不要压缩变量名，让它继续作为教学模板。
+- 第七阶段整理为入门讲义。把“球、盒、id、normal、光照、步进调试”拆成五个小练习，保留 CC0 来源；这是适合 AI 和人类共同阅读的基础样本。
+- 最后要求学习者改出自己的版本：换 primitive、改相机、加材质，但保持可读函数命名和分段注释，不走 code-golf 路线。
 
 ## 质量审计记录
 

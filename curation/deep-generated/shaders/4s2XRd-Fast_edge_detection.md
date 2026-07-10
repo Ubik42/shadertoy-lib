@@ -46,11 +46,42 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 
 它的局限也正是教学重点。`EDGE_SIZE` 和 `SMOOTH` 是场景尺度参数，物体太小、SDF 不连续或布尔折叠太激烈时都会出假边。学习者可以把它理解成“低成本 toon edge 的启发式方法”，适合风格化 SDF 场景，不适合严肃 CAD 或真实几何轮廓判定。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 做一页对比：march 内部 edge、法线夹角 edge、深度/法线 Sobel edge。
 - 在示意图里标出 `h < EDGE_SIZE && h < res.x` 为什么表示擦边/折返。
 - 记录参数调节经验：场景尺度、最大步数、雾化远处描边的关系。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧。难度 3，定位：教程样本。
+
+学习说明：
+
+一个基于 raymarch 步进历史的快速描边技术 demo。它不做屏幕空间 Sobel，而是在 march 时观察最小距离和步长变化，检测射线擦过 SDF 表面的地方，直接输出 toon 风格边缘。
+
+学习要点：
+- 这篇的描边发生在 raymarch 循环内部，不是屏幕空间后处理；因此它能复用一次 march 同时拿到命中深度、材质 id 和擦边信息。
+- `md` 记录射线全过程中的最小距离，`h` 与当前距离变化用于判断射线是否靠近过表面又离开；这是理解“擦边轮廓”的关键。
+- `EDGE_SIZE`、`SMOOTH` 和场景尺度强绑定，描边稳定性来自参数与 SDF 尺寸的匹配，而不只是公式本身。
+- 远处描边随雾淡出，可以避免大量重复物体在远景堆成黑线；这是 toon 风格场景中很实用的可读性处理。
+- 周期网格、cell hash 和随机 SDF 混合只是演示场景，但它很好地展示了材质 id、重复空间和描边结果如何通过同一个 march 返回。
+
+练习方向：
+- 第一阶段建立简化场景。在只包含球和盒子的 SDF 场景里实现 `march` 返回 `depth/minDistance/materialId`，先把全过程最小距离 `md` 可视化成灰度图。
+- 第二阶段检测擦边趋势。记录上一步 distance、当前 distance 和最小 distance，把“距离开始变大”的位置标红，确认它捕捉的是射线掠过物体边缘时的局部最小值。
+- 第三阶段调描边尺度。调整 `EDGE_SIZE`、`SMOOTH` 与物体尺寸，保存过小、合适、过大三种结果，记录漏检、断线、边缘变粗和远景噪点。
+- 第四阶段比较其它描边。做 raymarch 内部擦边检测、法线夹角描边、深度/法线 Sobel 后处理三组对照，比较接触边、轮廓边、远景重复物体和同材质交界。
+- 第五阶段接回复杂场景。把随机 cell 场景、material id 和距离雾接回去，让描边强度随深度衰减，观察重复物体远景是否堆成黑线。
+- 第六阶段测试退化 SDF。用非严格距离场、重复空间边界和 sharp boolean 测试描边稳定性，记录参数与场景尺度绑定的问题。
+- 第七阶段做时间线调试。选一条固定屏幕射线，输出每一步的 `t`、distance、minDistance 和 edge trigger，画成折线或表格，帮助理解“擦过又离开”的边缘判定不是最终命中点判定。
+- 第八阶段移植到自己的 SDF 小场景。把方法放进机器人、建筑或抽象雕塑里，记录需要重新调哪些常量；如果场景尺度变了但参数不变，描边会变成漏线或黑块。
+- 第九阶段写方法边界。整理这类方法适合几何轮廓风格化，不适合精确屏幕后处理边缘或任意图像边缘检测。
+- 增加 march-edge timeline。对单条 ray 显示每步 `t`、distance、previous h、minDistance、edge trigger、material id 和最终描边强度。
+- 做 outline method compare。并排比较 march 内部擦边检测、法线夹角、深度 Sobel、法线 Sobel 和传统 toon outline 的接触边/轮廓边表现。
+- 建尺度参数扫描。调 `EDGE_SIZE`、`SMOOTH`、物体尺寸、最大步数、雾距离和非严格 SDF，记录断线、假边、黑块和远景堆线。
+- 做场景结构剥离。分别展示周期 cell、随机 box/sphere、材质 id、普通 shading、edge mask、雾化淡出和最终 toon 结果。
+- 前端展示建议：提供 raymarch-step edge table、minDistance graph、outline-method comparison、EDGE_SIZE/SMOOTH sweeps、scene-layer toggles、CC BY-NC-SA badge 和“启发式 SDF 描边非通用图像边缘检测”提示。
 
 ## 质量审计记录
 

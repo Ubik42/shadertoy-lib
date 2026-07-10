@@ -43,11 +43,42 @@ raymarch 最多 64 步，命中后用有限差分 `gradient` 算 normal。AO 近
 
 教学中可用它解释 2D Truchet 到 3D 的第一步：局部连接规则、随机朝向、重复空间和简单材质。后面的 `Dual 3D Truchet Tiles` 则可作为进阶，展示如何给同一框架加装饰、内管、band、glow 和优化筛选。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：3D Truchet、superquadric 管道、随机 cell 朝向、cubemap 反射、VR 入口、轻量 SDF。
 - 教学中应把它和复杂装饰版 Truchet 区分，作为最小可理解版本。
 - 可加入练习：替换 8 种朝向或调整 `SuperQuadPower` 观察管道截面变化。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：2D 形状函数、mask 与抗锯齿、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：核心样本。
+
+学习说明：
+
+一个 3D Truchet 管道场景。shader 把二维 Truchet 弧推广到立方体单元中的三向管线，并用随机翻转/交换让单元格连续变化；raymarch 命中后叠加 AO、视线高光、空间渐变色和 cubemap 反射，形成闪亮的触手迷宫。
+
+学习要点：
+- 2D Truchet 的核心是“单元内连接规则”，推广到 3D 时可以让三组弧在 xyz 方向互换。
+- 用 8 种坐标翻转/交换选择随机 cell orientation，是保持结构多样性的简单方法。
+- 金属管线场景只需少量 cubemap 反射，就能明显增加材质感。
+
+练习方向：
+- 第一阶段从 2D Truchet 开始。先在平面单元格里画四分之一圆弧，明确“单元内连接规则”这个概念，再把它挤成管状距离场。这样可以让 3D 版本的连接逻辑不显得突然。
+- 第二阶段实现单位 cell 弧管。从 `truchetarc` 类似的四分之一弧开始，只显示一根弧，调 `Thickness` 和 `SuperQuadPower`，比较圆管、软胶管和硬朗方管截面的差别。把截面距离场单独画出来。
+- 第三阶段组合三向管线。用 cell 内三组方向互换的弧构成一个 3D Truchet 单元，用不同颜色标出 x/y/z 三组管线，并检查每条弧连接到哪两个 cell 面。这个阶段要建立“局部连接必须和邻格边界兼容”的意识。
+- 第四阶段加入空间重复与随机朝向。对世界坐标取 `floor/fract` 得 cell id 与局部坐标，再用 hash 在 8 种翻转/交换中选择朝向。写一张邻接调试图，观察相邻 cell 是否连续、是否出现断管或错误交叉。
+- 第五阶段完成灰模 raymarch。用固定步数 raymarch 和有限差分法线输出灰模、步数、法线、最近弧 id、cell id 和失败像素。确认距离场稳定后再进入材质，不要用反射掩盖几何问题。
+- 第六阶段加入轻量材质。按迭代次数 AO、视线高光、位置余弦色、cubemap 反射和背景雾的顺序打开，观察管道迷宫从几何结构变成闪亮触手空间。这里的“触手感”主要来自反射和弯曲管线，不是软体模拟。
+- 第七阶段和复杂 Truchet 案例对照。把本例作为最小结构，再对比有外壳、内发光管、孔洞、更多装饰和更复杂材质的案例。学习者可以清楚知道哪些是 Truchet 本体，哪些是美术包装。
+- 第八阶段做变体练习。改变随机朝向分布、管道厚度、截面指数、cell 尺寸、颜色映射和反射强度，做出机械管线、海底触手、科幻迷宫和抽象壁纸四种版本。
+
+## 学习拆解与前端展示补充
+
+- 增加 2D-to-3D Truchet progression。先显示平面四分之一弧，再显示管状弧、单位立方 cell 三向管线和空间重复迷宫。
+- 做 cell-orientation inspector。展示 cell id、hash、8 种翻转/交换朝向、局部坐标、相邻 cell 接缝和断管/交叉风险。
+- 建 superquadric-section lab。扫描 `SuperQuadPower` 与 `Thickness`，对比圆管、软胶管、硬朗方管和截面距离场。
+- 做 lightweight-material split。分层输出 raymarch steps/AO、finite-difference normal、位置余弦色、视线高光、cubemap 反射和最终金属管感。
+- 前端展示建议：提供 unit-cell diagram、orientation selector、cell-boundary continuity overlay、section-shape controls、cubemap dependency badge、VR-entry badge 和“最小 3D Truchet 管线迷宫非生物触手/真实管道系统”提示。
 
 ## 质量审计记录
 

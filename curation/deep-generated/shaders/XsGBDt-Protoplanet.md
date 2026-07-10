@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000138-XsGBDt-Protoplanet
 thumbnail: assets/love-top-1000/000138-XsGBDt-Protoplanet/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_crater_planet_buffer
-draft_source: curation/generated/shaders/XsGBDt-Protoplanet.md
 ```
 
 ## 视觉判断
@@ -49,7 +48,7 @@ Pass 结构如下：
 - 经纬度映射在极区会有采样拉伸。
 - 热色项随时间衰减，长时间运行后画面更像冷却后的坑洼岩石行星。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 给 crater generation 做单独二维 height map 预览。
 - 尝试把 height map 输出为可复用纹理，用于其他球体材质。
@@ -63,11 +62,30 @@ Buffer A 的 crater 算法适合单独拆课。`craters()` 在 5x5x5 cell 邻域
 
 Image pass 的关键是“几何轮廓和材质高度分离”。`iSphere()` 命中的是完全球体，`normal(q)` 通过高度差扰动法线，crater 只影响 shading，不改变 silhouette。`heat = clamp(2. / pow(iTime, 2.), 0., 1.)` 让早期画面有熔融红光，随后随时间冷却。教学时可以把它和气态行星纹理案例区分开：这里是固态天体的程序撞击坑和热演化视觉，而不是云带流体。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/XsGBDt-Protoplanet.md`
-- Local folder: `assets/love-top-1000/000138-XsGBDt-Protoplanet`
-- Thumbnail: `assets/love-top-1000/000138-XsGBDt-Protoplanet/thumbnail.jpg`
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪：海面、地形与单值表面、Hash、随机、噪声与 fBM。难度 4，定位：核心样本。
+
+学习说明：
+
+一个程序 crater 行星。Buffer A 预计算球面高度贴图，把多尺度撞击坑和 FBM 存成可复用 height map；Image pass 对球体求交、读取高度扰动法线，再用光照和早期热色项渲染原行星。
+
+学习要点：
+- 程序行星可以先把昂贵地貌预计算到 buffer，再在主 pass 中当 height map 使用，这是“生成材质，再渲染物体”的典型多 pass 结构。
+- 球面经纬度映射足以做静态天体表面，便于把 3D 球面问题转成 2D 高度贴图问题。
+- crater 函数通过 cell hash + 环状距离函数生成撞击坑群，多尺度叠加后能表现不同年代的撞击痕迹。
+- 用高度差扰动球面法线，比真正 displacement 更便宜，但不会改变行星 silhouette。
+- 时间衰减热色项提供“原行星冷却”的叙事变化，说明材质状态可以随时间表达阶段感。
+
+练习方向：
+- 第一阶段在 Buffer A 生成二维 crater height map，直接显示 R 通道，不急着渲染球体。把经纬 UV、极区拉伸、横向接缝和 tile 边界单独检查，确认高度贴图本身成立。
+- 第二阶段实现单尺度 crater：用 cell hash 找随机撞击点，再用环状距离函数画坑底、坑壁、抛射边缘和中心扰动。先保留一个尺度，理解坑形由距离函数而不是贴图素材决定。
+- 第三阶段叠加 3 到 5 个尺度的 crater 与少量 fBM，分别输出大坑层、小坑层、粗糙层和最终高度。多尺度混合后很难追查瑕疵，分层预览是这类程序地貌的必要工具。
+- 第四阶段在 Image pass 中对单位球求交，采样 height map 并用高度差扰动 normal。把原始球法线、扰动法线和光照结果并排显示，明确 crater 只改变 shading，不改变行星 silhouette。
+- 第五阶段调经纬映射与极区：把相机移到极区附近，看 crater 是否被拉伸或压扁。记录这种 2D height map 方法的弱点，为后续 cube map、octahedral map 或三维噪声方案做对照。
+- 第六阶段加入随时间衰减的 heat 项，分别可视化热度、高度和最终颜色。热色负责“原行星冷却”的叙事阶段感，不应该和地貌高度混为一类数据。
+- 第七阶段做 rocky planet / gas giant 对照：同样解析球体，一个用 crater height map，一个用云带纹理扭曲。通过这个练习区分固态撞击坑材质与气态行星流带纹理。
+- 第八阶段整理多 pass 复用结构：Buffer 生成昂贵地貌，Image 只负责球体求交、采样、法线扰动和光照。它适合学习程序行星材质缓存，不适合当真实位移行星或近景地表。
 
 ## 质量审计记录
 

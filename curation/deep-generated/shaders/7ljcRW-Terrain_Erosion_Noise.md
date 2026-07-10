@@ -51,6 +51,38 @@ Image pass 对预计算 heightmap 做高度场 march。`map()` 从 Buffer A 读�
 
 手册中应把它定位为“侵蚀外观噪声”而非“侵蚀模拟”。如果学习目标是做可控程序地形，这篇很适合；如果目标是物理水力侵蚀，需要另看粒子/流量/沉积模型。可复用的主线是：预计算高度与导数，主 pass 只做采样、求交和材质分类。
 
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、PBR、BRDF、粗糙度与金属度。难度 4，定位：核心样本。
+
+学习说明：
+
+一个多 pass 地形侵蚀噪声示例。它先在 buffer 中预计算基础噪声和方向性侵蚀高度图，再在 Image pass 里对高度场 raymarch，并用坡度、反射、天空散射和 ACES 色调映射生成完整地貌截块。
+
+学习要点：
+- 把昂贵的地形噪声和侵蚀放到 buffer，主图像 pass 只负责采样和着色。
+- Heightmap 同时输出高度与导数，可直接服务法线、坡度材质和侵蚀方向。
+- 地形展示用切块侧面能解释高度场层理，比单纯飞行视角更适合知识库。
+- 程序地形要把 sky/tonemap 纳入整理，否则颜色判断会误导高度算法理解。
+
+练习方向：
+- 第一阶段搭 buffer pipeline。在 Buffer 中预计算 height、normal.xz、erosion mask 和辅助噪声，主 pass 只采样这些通道做着色，先检查缓存刷新、纹理通道和分辨率依赖。
+- 第二阶段输出高度调试图。分别显示高度、导数、坡度、下坡方向、侵蚀 mask 和水位区间，确认 heightmap 数据正确后再进入 raymarch 与材质。
+- 第三阶段构造方向性侵蚀外观。用高度导数得到下坡方向 `dir`，叠加多 octave directional erosion noise，对比无方向噪声、顺坡噪声、反坡噪声和过强侵蚀四版。
+- 第四阶段做地形 slab 视图。让顶部材质、侧面沉积层、march 命中点和回退细化过程同时可见，用截面解释高度场层理和盒内 raymarch。
+- 第五阶段逐层恢复成片。先关闭 sky/tonemap 只看地形颜色，再加入反射、Rayleigh/Mie、大气步进和 ACES，记录调色如何影响对侵蚀强度的判断。
+- 第六阶段做材质坡度实验。把坡度、海拔、水位、erosion mask 和 breakup 分别接到岩石、草、水、雪/沙材质权重上，保存五张权重图，避免只凭最终颜色误判地形算法。
+- 第七阶段比较真实侵蚀概念。整理水力侵蚀中的流量、沉积、坡度搬运和本例的 directional noise 外观近似之间的对应与缺口，明确它适合快速地貌质感，不适合生成可物理解释的流域。
+- 第八阶段写授权与技术边界。标注 erosion 是噪声式外观近似，不是水力/热力侵蚀模拟；源码含 MIT 与 CC BY-NC-SA 3.0 改编来源，复用时按模块保留来源。
+
+## 学习拆解与前端展示补充
+
+- 增加 terrain-buffer pipeline viewer。显示 Buffer B 基础噪声、Buffer A `height/normal.xz/erosionMask`、Image pass heightfield march 和最终 sky/ACES 合成。
+- 做 Heightmap derivative inspector。输出高度、解析导数、坡度、下坡方向 `dir`、侵蚀扰动、侵蚀导数和水位区间。
+- 建 directional-erosion lab。对比无方向噪声、顺坡 erosion noise、反坡扰动、过强侵蚀、多 octave 侵蚀累积和真实水力侵蚀概念缺口。
+- 做 terrain-slab teaching view。显示地形盒求交、32 步 march、穿越高度后的减半回退、顶部材质、侧面 `M_STRATA` 沉积层和材质权重图。
+- 前端展示建议：提供 buffer channel preview、height/derivative/slope/erosion debug tabs、slab cross-section view、material weight maps、sky/tonemap toggles、mixed-license badge 和“方向性侵蚀外观噪声非物理水力侵蚀模拟”提示。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 multi-pass terrain heightfield / directional erosion-noise appearance / terrain-slab teaching view。它不是水力侵蚀模拟，而是把带方向性的侵蚀噪声预计算成高度、法线和材质 mask。

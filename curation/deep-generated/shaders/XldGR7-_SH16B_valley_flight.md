@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000138-XldGR7-_SH16B_valley_flight
 thumbnail: assets/love-top-1000/000138-XldGR7-_SH16B_valley_flight/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_valley_flight_motionblur
-draft_source: curation/generated/shaders/XldGR7-_SH16B_valley_flight.md
 ```
 
 ## 视觉判断
@@ -58,17 +57,37 @@ Buffer A 的结构适合讲自然场景分层：先用纹理高度场和 bump �
 
 Image pass 的 blur 是教学重点。它不是通用 motion vectors，也没有历史帧，而是从当前相机射线估计一个屏幕方向 `bdir`，再用 alpha 距离控制模糊强度，采样 Buffer A 多次。手册里应把它定位为“高速飞行感的屏幕空间近似”，并和真实重投影 motion blur 区分开。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 做关闭 motion blur 的对比截图，便于学习地形本体。
 - 标注源码中纹理 0/1/后处理噪声各自作用。
 - 与其他 canyon/terrain flight 条目建立同类参考。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/XldGR7-_SH16B_valley_flight.md`
-- Local folder: `assets/love-top-1000/000138-XldGR7-_SH16B_valley_flight`
-- Thumbnail: `assets/love-top-1000/000138-XldGR7-_SH16B_valley_flight/thumbnail.jpg`
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：云、雾、烟与体积积分、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪：海面、地形与单值表面。难度 4，定位：核心样本。
+
+学习说明：
+
+一个山谷飞行 raymarch。Buffer A 用纹理高度场和 Voronoi 云生成峡谷/天空，并把距离写入 alpha；Image pass 根据相机运动方向和深度做方向性 motion blur，形成贴地高速飞行的冲击感。
+
+学习要点：
+- 地形主渲染和运动模糊后处理拆 pass，可以保留深度信息用于 blur 强度。
+- 高度纹理加程序 valley mask 是低成本峡谷生成方式。
+- 云体可用单独 SDF 逻辑在 miss terrain 时才采样，节省主路径成本。
+- blur 方向由相机 ray 估算，比固定屏幕径向模糊更贴近飞行方向。
+- Buffer A alpha 中的距离是 Image pass 做速度感的关键数据，不能只把它当透明度。
+- 这条的学习重点是地形/云本体与后处理运动模糊的配合，而不是单独某个高度场。
+
+练习方向：
+- 第一阶段只渲染 Buffer A。关闭 motion blur，显示峡谷高度场、云层、法线和清晰颜色，并标出高度纹理、噪声纹理、valley mask 各自影响区域；先保存清晰基线图。
+- 第二阶段把距离写入 alpha。Buffer A 将 raymarch 总距离或 first hit depth 写入 alpha，Image pass 中用灰度/false color 显示；确认近远关系正确，避免把 alpha 当普通透明度误用。
+- 第三阶段拆云层成本。miss terrain 后才进入 Voronoi 云层采样，分别显示地形命中、云命中、天空 miss 和云步数；学习自然场景中云不必总参与主地形路径。
+- 第四阶段估算屏幕 blur 方向。根据当前相机 ray 或相邻 ray 推导运动方向，先画方向线、颜色编码和方向长度；检查贴地飞行时 blur 是否沿峡谷运动方向展开。
+- 第五阶段实现 8 tap 方向性 blur。让 blur 强度随 alpha 距离变化，对比固定径向模糊、固定方向模糊、基于相机 ray 的方向性 blur；记录边缘拖影和遮挡错误。
+- 第六阶段加入 dither 与调色。给 blur 采样加入噪声偏移，再加 Reinhard、gamma 和轻微对比度；观察高速贴地飞行感由清晰地形、深度信息、方向模糊和调色共同叠加而来。
+- 第七阶段测试自由相机和移动端预算。改变相机速度、视角、地形步数、blur taps 和分辨率，记录屏幕空间 motion blur 的遮挡局限和纹理依赖。
+- 最后把它作为 terrain flight motion blur 案例：地形/云本体与后处理速度感要分开教学，真正的关键数据是 Buffer A alpha 中的距离。
 
 ## 质量审计记录
 

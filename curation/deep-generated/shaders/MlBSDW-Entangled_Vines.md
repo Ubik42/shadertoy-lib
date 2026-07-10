@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000148-MlBSDW-Entangled_Vines
 thumbnail: assets/love-top-1000/000148-MlBSDW-Entangled_Vines/thumbnail.jpg
 render_sample: artifacts/render-samples/MlBSDW-Entangled_Vines.png
 deep_status: reviewed_visual_and_code_texture_input_cc_by_nc_sa_component
-draft_source: curation/generated/shaders/MlBSDW-Entangled_Vines.md
 ```
 
 ## 视觉判断
@@ -56,7 +55,7 @@ Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 
 - 依赖外部纹理，移植时需要替换材质输入。
 - 画面质量依赖暖色后处理和纹理 bump；只抽出 `map()` 会显得单薄。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 把 `logBisectTrace()` 与普通 raymarch 做性能/稳定性对比。
 - 抽出“重复圆柱藤蔓 SDF”最小版，去掉纹理后看几何本体是否仍成立。
@@ -70,11 +69,37 @@ Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 
 
 材质层同样重要。单独的 `map` 只会得到相对简单的管网，最终的有机质感来自 tri-planar 纹理、12 次灰度梯度 bump、软阴影、AO、暖色 `firePalette` 和 mist。教学手册里应把它拆成几何、追踪、材质、雾化四层，而不是只归到藤蔓题材。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/MlBSDW-Entangled_Vines.md`
-- Local folder: `assets/love-top-1000/000148-MlBSDW-Entangled_Vines`
-- Thumbnail: `assets/love-top-1000/000148-MlBSDW-Entangled_Vines/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：纹理、Cubemap、视频与外部媒体、云、雾、烟与体积积分。难度 4，定位：核心样本。
+
+学习说明：
+
+Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 生成交错藤蔓，再用 Nimitz 风格 log-bisection tracing 寻找命中点，结合 tri-planar 纹理 bump、软阴影、AO、暖色调色和假薄雾渲染出昏暗有机隧道。
+
+学习要点：
+- 对交错细管结构，普通 sphere tracing 容易慢；log-bisection 可以作为薄结构命中优化参考。
+- 三个正交平面的重复圆柱相互 smooth min，可以快速搭出藤蔓、血管、管网或晶格隧道。
+- 无 UV 的 SDF 管线可用 tri-planar 纹理 + 灰度梯度 bump 获得强表面细节。
+- 少量视线方向噪声采样就能做出可接受的 mist overlay，不必完整体积积分。
+
+练习方向：
+- 第一阶段只做几何层。在 `xy`、`yz`、`xz` 三组正交平面上用 `mod` 生成重复圆柱，加入 sin/cos 变异和 smooth min，确认无纹理时管网结构仍成立。
+- 第二阶段把三组圆柱分开显示，再合成 smooth min。这样能看出藤蔓交错来自正交管网叠加，而不是单条曲线沿路径生长。
+- 第三阶段调几何扰动：整体 bump、周期扰动、管径、重复尺度和 smooth min 半径逐项开关，观察规则晶格、血管状扭曲和藤蔓洞穴之间的变化。
+- 第四阶段比较 tracing 策略。用普通 sphere tracing 与 `logBisectTrace` 跑同一细管/交错区域，记录步数、漏判、过冲和收敛稳定性，理解薄结构为什么需要定制追踪。
+- 第五阶段加入无 UV 材质。用 tri-planar 纹理和多次灰度梯度 bump 生成表面细节，单独显示原始几何法线、bump 法线和混合法线，确认表面粗糙不是几何本体。
+- 第六阶段逐层加入 soft shadow、AO、暖色 `firePalette`、fog/mist 和 dusk 调色。每加一层保存截图，区分藤蔓感来自几何、追踪、材质还是雾化氛围。
+- 第七阶段做主题迁移：同一管网改成血管、晶体洞穴、电缆束或科幻管廊，只替换管径、材质和调色。这个练习能说明可复用的是程序管网结构，不是藤蔓题材文本。
+- 第八阶段写复用边界：外部纹理和 CC BY-NC-SA 来源组件会影响观感与授权；迁移到自己的项目时先抽最小管网、追踪和 tri-planar bump 结构，再决定材质来源。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为重复管网 SDF 与特殊 tracing 案例。前端要按几何、追踪、材质、雾化四层组织，而不是只展示藤蔓题材。
+- 几何层要分开：xy/yz/xz 三组重复圆柱、sin/cos 变异、smooth min 半径、整体 bump、合成后管网。
+- 追踪层要对照：普通 sphere tracing 与 `logBisectTrace` 在细管/交错区域的步数、漏判、过冲和收敛稳定性。
+- 材质层要显示原始几何法线、tri-planar 纹理、12 次灰度梯度 bump、混合法线、soft shadow、AO 和 mist。
+- 前端展示建议：做成“Entangled Vines 程序管网页”，包含三轴管网分解、log-bisection 对照、材质/bump 层开关、血管/晶体/电缆主题迁移和纹理/CC BY-NC-SA 组件提示。
 
 ## 质量审计记录
 

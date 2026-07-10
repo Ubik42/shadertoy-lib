@@ -49,11 +49,35 @@ deep_status: reviewed_visual_and_code_cc0
 
 特殊之处是命中后不一定终止。满足条纹/结构条件时，它求 normal、衰减 `atten`，再 `reflect` ray 继续推进，形成镜面隧道感。手册中适合把它作为 VJ 快速创作案例：技术目标是节奏、反射、glow 和饱和色，而不是可维护几何系统。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：VJ visuals、BPM time、reflective raymarch、laser glow、4D rotation、CC0。
 - 手册中建议写出 `beat time -> scene modulation -> ray reflection -> glow accumulation`。
 - 可标注“固定 BPM/无真实音频输入”，和 Waves Remix 的音频纹理驱动区分。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制。辅助关联：空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧。难度 4，定位：案例样本。
+
+学习说明：
+
+一个 CC0 的演出 VJ raymarch shader。它用 beat time 驱动四维旋转结构、周期折叠球场和激光管，并在命中时按条件继续反射 ray，同时累积 glow 与 fog，形成高饱和音乐会视觉。
+
+学习要点：
+- VJ shader 可直接以 BPM beat time 作为主时间轴，而不是连续秒数。
+- 命中后按材质条件继续反射，是单 pass 做镜面隧道的紧凑技巧。
+- 在 march 中累积基于距离的 glow，可强化 laser/舞台灯效果。
+- asin(sin()) 周期折叠能快速产生重复光滑空间结构。
+
+练习方向：
+- 第一阶段用固定 `bpm=125` 把秒数转成 beat time，再实现 beat pulse、bar counter 和线性时间的混合变量；调试输出 beat 相位，确认节奏控制独立于真实音频输入。
+- 第二阶段分别实现 `asin(sin())` 周期折叠球场、4D rotation doodad 和 yz 平面激光管，逐项显示距离、材质 id 和发光权重；先把舞台元素拆开看。
+- 第三阶段在 raymarch 循环里累积基于距离的 laser/center glow，比较表面命中高亮、march 内雾化高亮和纯后期 bloom 的差异，理解 VJ 视觉为什么常在步进中累积光。
+- 第四阶段命中后按材质条件反射 ray 并继续 marching，观察单 pass 镜面隧道感如何形成；记录反射次数、能量衰减和过曝压缩对画面稳定性的影响。
+- 第五阶段做 beat-driven 场景切换：每 4/8/16 拍改变颜色、相机、折叠尺度或 laser 强度，观察固定 BPM 如何组织演出段落。
+- 第六阶段做无音频输入的 VJ 模板：BPM 控制场景调制、颜色、glow、相机和切换节奏，但明确它是固定节奏自走视觉，不是 mic/musicstream 驱动。
+- 第七阶段和真正音频纹理驱动案例对照，同一视觉参数分别由固定 beat、FFT bass、mic amplitude 驱动，记录响应差异。
+- 第八阶段教学文档中标注 CC0 和边界；本条适合学习 beat time、反射 raymarch、laser glow 和演出向后期压缩。
 
 ## 质量审计记录
 

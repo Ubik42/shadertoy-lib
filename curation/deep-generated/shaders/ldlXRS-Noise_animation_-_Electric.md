@@ -48,6 +48,39 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_domain_warp_electric_noise_qua
 
 复用时要控制两件事：domain warp 决定裂纹流动，倒数调色决定高光强度。高对比能量线很容易闪烁，所以在产品环境里通常需要额外做抗锯齿、降低亮度或加 temporal smoothing。
 
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：火焰、极光、闪电、等离子与能量线、空间重复、镜像、折叠与分形距离估计。难度 3，定位：核心样本。
+
+学习说明：
+
+一个二维电场噪声动画。它用双重 fbm 做 domain warp，让噪声纹理形成流动裂纹，再用对数半径环函数制造向中心收缩/扩散的电弧，最终通过高对比紫色倒数调色得到发亮的电网效果。
+
+学习要点：
+- 这篇是 2D domain warp 能量场，不是物理电弧；电感来自噪声裂纹、环形调制和高对比调色。
+- `dualfbm` 先用两组反向移动的 fbm 生成二维偏移，再采样被扭曲后的噪声，是流动裂纹网络的核心。
+- Ridged/turbulent fbm 比普通平滑 fbm 更容易出现尖锐脊线，适合电流、裂缝和魔法阵背景。
+- 对半径取 `log` 后周期化会让中心附近环越来越密，能做向内收缩或无限延伸的能量环。
+- `color / field` 倒数调色很容易爆亮，适合屏幕特效，但需要抗闪烁、亮度限制或后续 bloom/tonemap 控制。
+
+练习方向：
+- 先实现普通纹理 fbm 和 ridged/turbulent fbm，对比平滑云纹与电裂纹的差别。普通 fbm 适合云雾，`abs(noise-.5)` 这类脊线化处理更容易出现尖锐分支和裂缝。
+- 用两个随时间相反移动的 fbm 作为二维 offset，做 domain warp，并单独显示 offset 场。先看偏移向量的方向和强度，再看被扭曲后的噪声，能避免把所有复杂度都归因于最终调色。
+- 加入 `log(radius)` 环形函数，让电噪声被中心环结构调制，形成魔法阵、能量盾或中心收缩读感。记录普通半径环和 log 半径环的差异，尤其是中心附近环密度如何变化。
+- 分别用线性调色、倒数调色和带 clamp 的倒数调色输出，观察高亮裂缝、过曝和闪烁风险。倒数调色很有效，但在低分辨率或动画中容易爆亮，需要限制最小值或后续 tonemap。
+- 做一版降低亮度、加抗锯齿或 temporal smoothing 的工程化版本，比较它和原始高对比版本的视觉冲击。屏幕特效在产品中通常需要牺牲一些亮度来换稳定性。
+- 增加“能量路径”调试图。把最终场值按阈值提取成细线、粗线和 glow 三层，理解电感其实来自脊线场的轮廓选择，而不是显式生成一条条闪电曲线。
+- 做主题替换练习。保留 dualfbm 和 log-radius 环，分别改成蓝白电盾、绿色毒雾屏障、红色警报能量场和黑白漫画网点，观察哪些视觉特征由噪声结构决定，哪些只是调色。
+- 最后做一版无纹理 hash noise 替代版本，记录资源依赖、性能和纹理版质感差异。文档中明确它是 2D 能量场，不是曲线电弧或体积等离子模拟。
+
+## 学习拆解与前端展示补充
+
+- 增加 domain-warp pipeline。依次显示 base noise、ridged/turbulent fbm、两组反向移动 fbm offset、warped coordinates、second fbm 和 final field。
+- 做 log-radius ring panel。对比普通半径环、`log(sqrt(r))` 周期环、中心环密度、时间缩放和与噪声裂纹相乘后的电弧结构。
+- 建 energy-color safety lab。对比线性调色、倒数调色、clamped inverse、threshold glow、bloom/tonemap 和低分辨率闪烁风险。
+- 做 resource/fallback comparison。纹理噪声版与纯 hash noise 版并排，记录质感、性能、稳定性和资源依赖。
+- 前端展示建议：提供 fbm/dualfbm channel toggles、warp-vector overlay、ring-function preview、brightness clamp slider、CC BY-NC-SA badge 和“2D domain-warp 电噪声屏幕特效非物理电弧/体积等离子”提示。
+
 ## 质量审计记录
 
 这篇应归到“2D domain warp 能量场 / 电噪声屏幕特效”。它不是电弧物理模拟，也不是有几何厚度的体积效果；画面里的紫色裂纹来自二维噪声场的扭曲和倒数增亮。对学习者来说，它比很多大型 raymarch 场景更适合入门“噪声如何变成能量感”。

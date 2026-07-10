@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000146-4sKGWw-Bloody
 thumbnail: assets/love-top-1000/000146-4sKGWw-Bloody/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/4sKGWw-Bloody.md
 ```
 
 ## 视觉判断
@@ -63,8 +62,7 @@ Bloody 可以作为“外部媒体驱动的 2D 波动方程，再提升成 3D �
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用高度场求交和法线估计构造地形、水面或海面。
+- 把视频亮度先写成外部力 `d_vid`，再进入波动方程，比直接把视频染色更容易得到“画面推动液体”的结构。
 - 双 buffer 交替推进波动方程，能在 Shadertoy 这种 pass 模型里做更快的液面振荡。
 - 把视频亮度转换成力场，而不是直接贴到画面上，可以得到“素材影响动态、动态再决定视觉”的效果。
 - 高度场 raymarch 中检测 surface crossing 后用 secant 法修正，能在少量步数下维持交点稳定。
@@ -75,8 +73,7 @@ Bloody 可以作为“外部媒体驱动的 2D 波动方程，再提升成 3D �
 - 视觉效果依赖视频输入；没有 `channel2` 的情况下仍能跑波动方程，但“人物轮廓浸在红色液体里”的核心观感会丢失。
 - 这是高度场液面，不是完整 3D 体积血液；遮挡、翻卷、飞溅等三维流体现象都不在模型内。
 - raymarch 步数很少，靠 secant 修正和固定镜头维持效果，迁移到大范围自由镜头时需要提高步数或改成解析高度场求交。
-- thumbnail: assets/love-top-1000/000146-4sKGWw-Bloody/thumbnail.jpg
-- preview support limited by video input
+- 本地预览质量取决于 `webm` 解码和视频通道绑定；无视频 fallback 应显式改成噪声、鼠标或音频驱动力。
 
 ## 二次复查记录
 
@@ -90,17 +87,37 @@ Image pass 把 Buffer A 的红色通道当高度：`h(p)=hscale*texture(iChannel
 
 材质刻意夸张。法线由高度场有限差分得到，diffuse/subsurface 给红色液体厚重感，specular 指数高达 4000，形成截图里尖锐高光。手册中应把它作为“视频 -> 力场 -> 波面 -> 高光液体”的完整链路案例。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 用本地 viewer 验证视频输入路径和 `webm` 解码是否稳定。
 - 如果要给 AI 生成任务复用，优先抽取 `Buf A/B` 的 wave equation 与 `Image` 的 heightfield raymarch，而不是直接学习红色调色。
 - 可以做一个无视频版本，把 `d_vid` 改成噪声或音频能量，便于工程内无素材演示。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/4sKGWw-Bloody.md`
-- Local folder: `assets/love-top-1000/000146-4sKGWw-Bloody`
-- Thumbnail: `assets/love-top-1000/000146-4sKGWw-Bloody/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、高度场追踪：海面、地形与单值表面。难度 5，定位：参考样本。
+
+学习说明：
+
+Bloody 可以作为“外部媒体驱动的 2D 波动方程，再提升成 3D 液面”的案例。复刻时可以先做 `x=height, y=external force` 的反馈 buffer，再用固定相机 raymarch 高度图；如果不需要视频素材，可以把 `d_vid` 替换成程序噪声、鼠标笔刷或音频能量。
+
+学习要点：
+- 把视频亮度先写成外部力场，再让它进入波动方程。
+- 双 buffer 交替推进高度状态，能在 Shadertoy pass 模型里做更快的液面振荡。
+- Image pass 把反馈高度图当成 3D 高度场，用少量步进和 secant correction 求表面。
+- 有限差分法线、红色 diffuse/subsurface 和高指数 specular 共同塑造厚重液体感。
+
+练习方向：
+- 做一个 `x=height, y=external force` 的 feedback buffer，先用调试色显示高度和外部力的分离。height 是波面当前状态，external force 是视频、鼠标或程序噪声注入的扰动源。把二者分开看，才能理解它不是直接把视频贴在液体上，而是把外部素材转成波动方程的激励。
+- 用视频亮度、鼠标投影或程序噪声生成外部力，观察波动方程如何把输入素材变成液面扰动。没有视频资源时，建议用鼠标圆形压力或低频噪声替代，这样本地复现不会依赖外部 media。练习时分别调阻尼、传播速度和 force 强度，记录液面从“水波”变成“粘稠红色表面”的临界点。
+- 用 Buffer B 写外力并推进一轮，Buffer A 再读取外力推进第二轮，对比单步和双 buffer 更新的振荡速度。双 pass 的意义是让同一帧内做更多波动迭代，使扰动扩散更快、更连续；代价是反馈链更难调试，任何通道格式或清屏错误都会积累成异常能量。
+- 将高度图 raymarch 成红色液面：距离估计可以写成 `DE(p)=p.y-h(p.xz)`，少量步进后用 secant correction 修正 surface crossing。打开和关闭 secant correction 对比，可以看到交点修正对薄高度场很关键，否则液面边缘容易抖动、穿透或出现阶梯感。
+- 替换红色 diffuse/subsurface 和高指数 specular，确认“厚重液体感”来自材质包装，不等于完整 3D 血液或流体模拟。这个 shader 的核心是 2D 高度场波动 + 红色材质 + 高光反射；它能做表面液体、血池、黏液、颜料池，但不能表达真实体积血液、飞溅粒子或复杂三维流体卷曲。
+- 增加 force/height 双通道查看器。Buffer B 视频力、Buffer A 主高度、鼠标扰动和最终高度图分别显示，避免把视频纹理误当作直接颜色层。
+- 做波动方程邻域面板。选中像素显示上下左右高度、上一帧状态、阻尼、外力和更新后值，用于诊断反馈爆炸或过度衰减。
+- 建 secant correction 对照。少步数 raymarch、无修正、有修正、高步数参考四版并排，说明薄高度场为什么需要交点修正。
+- 做输入替换实验。video、鼠标笔刷、程序噪声、音频低频四种 force source 共用同一模拟/渲染链，方便无视频时学习。
+- 前端展示建议：提供 video/force badges、wave equation inspector、heightfield raymarch debug、secant compare、force-source selector 和“高度场非 3D 流体”提示。
 
 ## 质量审计记录
 

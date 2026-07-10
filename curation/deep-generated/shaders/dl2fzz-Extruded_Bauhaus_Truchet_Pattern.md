@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000135-dl2fzz-Extruded_Bauhaus_Truchet_Patter
 thumbnail: assets/love-top-1000/000135-dl2fzz-Extruded_Bauhaus_Truchet_Pattern/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_truchet_brdf
-draft_source: curation/generated/shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md
 ```
 
 ## 视觉判断
@@ -80,20 +79,13 @@ Extruded Bauhaus Truchet Pattern 是一个完整的程序材质/几何构图样�
 - Cook-Torrance 实现是作者自称的简化版本，适合视觉参考，不应当当成严格 PBR 标准库。
 - 依赖两张纹理；没有材质纹理时金属/陶瓷表面会失去细节。
 - `gCD` cell boundary trick 与方格 Truchet 结构强绑定，迁移到其他拓扑需要重新推导。
-- thumbnail: assets/love-top-1000/000135-dl2fzz-Extruded_Bauhaus_Truchet_Pattern/thumbnail.jpg
-- large shader; manual follow-up recommended for material diagrams
+- 源码体量较大，教学时应补几何层、材质层和重复结构示意图，方便区分 Truchet 构型与着色。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 适合归入 patterns-geometry、lighting-materials、raymarching-sdf、postprocessing 和 texture-media 专题。
 - 后续若做前端学习页，可给它画一张 `2D tile SDF -> extrusion -> BRDF -> DOF` 的流程图。
 - 与 `tripney spears` 都是图案化/版画式重绘，但本篇是纯程序几何和材质，不依赖视频输入。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md`
-- Local folder: `assets/love-top-1000/000135-dl2fzz-Extruded_Bauhaus_Truchet_Pattern`
-- Thumbnail: `assets/love-top-1000/000135-dl2fzz-Extruded_Bauhaus_Truchet_Pattern/thumbnail.jpg`
 
 ## 二次复查记录
 
@@ -114,6 +106,37 @@ Buffer A 的 `tr` 是核心图案函数。它按 square cell 切分平面，让�
 ### 学习建议
 
 这篇不适合从头顺读。建议按 `tr -> opExtrusion/m -> raymarch/gCD -> material ID -> BRDF -> DOF` 六段拆开。它尤其适合用流程图教学，因为每一层都把上一层的结果变成下一层的输入：2D distance 变几何，ID 变材质，深度变后处理。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：2D 形状函数、mask 与抗锯齿、PBR、BRDF、粗糙度与金属度、Bloom、景深、运动模糊、色调映射与风格化后期、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
+
+学习说明：
+
+Extruded Bauhaus Truchet Pattern 是一个完整的程序材质/几何构图样本：先在 2D cell 中生成 Bauhaus/Truchet 距离场，再挤出成有厚度的 3D tile，最后用 tri-planar texture 和简化 BRDF 打出陶瓷、金属、划痕、边缘和景深。它适合作为“2D 图案变 3D 材质墙”的高质量参考。
+
+学习要点：
+- 先设计 2D SDF pattern，再用 opExtrusion 变成 3D 几何，是从平面图案扩展到可打光材质的通用方法。
+- 对 grid/cell 场景用到下一 cell boundary 的距离限制步长，可以减少无效 raymarch。
+- 每个子形状保留独立 ID，可同时驱动高度、颜色、roughness、metalness 和孔洞。
+- tri-planar texture 适合程序 extruded 几何，不需要为每个 tile 设计 UV。
+
+练习方向：
+- 第一阶段只做 2D 图案。写 `tr`：在 square cell 内生成三角形、中心圆形方块、三段圆弧三类 2D distance，并为每个子形状保留 ID。
+- 第二阶段随机化 tile 布局。给 cell 加随机旋转、列滑动和局部子 ID，可视化每个 tile 的图案类型、方向和子形状编号，先确认 Bauhaus/Truchet 平面构图成立。
+- 第三阶段挤出成 3D。用 `opExtrusion` 把 2D distance 挤出成带 bevel 的 tile，分别输出顶面、侧面、bevel 和孔洞 mask，确认图案真的变成可打光几何。
+- 第四阶段让 ID 驱动材质。用子形状 ID 控制高度、颜色、metalness、roughness 和孔洞，比较统一材质与按 ID 分材质的可读性。
+- 第五阶段加入 cell-aware traversal。在 raymarch 与 shadow ray 中加入到下一 cell boundary 的距离 `gCD`，比较普通步进和 cell-aware traversal 在密集网格中的采样成本。
+- 第六阶段接完整材质与后处理。加入 tri-planar 纹理、简化 Cook-Torrance/GGX、划痕、铆钉孔和 Buffer A 深度 alpha，让 Image pass 做 DOF。
+- 第七阶段画流程图。整理 `2D tile SDF -> extrusion -> material ID -> BRDF -> DOF`，说明它是图案到几何到材质的完整链，不只是 Truchet 公式。
+
+## 学习拆解与前端展示补充
+
+- 增加 `tr` 2D-pattern inspector。显示 square cell、随机旋转、列滑动、三角形/圆形方块/三段圆弧距离、子形状 ID 和局部 tile 类型。
+- 做 extrusion pipeline panel。展示 2D distance、`opExtrusion` 顶面/侧面/bevel、随机高度 `hm3`、孔洞/铆钉和 z 向厚度。
+- 建 cell-aware traversal debugger。输出 `gCD` 到下一 cell boundary 的距离、普通步进 vs `min(d*.9,gCD)`、shadow ray 中的边界步进和采样成本。
+- 做 material-BRDF layer split。按 ID 展示 color、metalness、roughness、tri-planar texture、划痕、edge highlight、简化 GGX/Schlick BRDF 和 DOF alpha 深度。
+- 前端展示建议：提供 `2D tile SDF -> extrusion -> material ID -> BRDF -> DOF` 流程图、tile-id debug、extrusion cross-section、cell-boundary traversal meter、triplanar texture tabs、DOF before/after、texture dependency badge 和“2D 图案挤出材质墙非单纯 Truchet/严格 PBR 标准库”提示。
 
 ## 质量审计记录
 

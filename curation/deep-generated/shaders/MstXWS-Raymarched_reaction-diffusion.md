@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000144-MstXWS-Raymarched_reaction-diffusion
 thumbnail: assets/love-top-1000/000144-MstXWS-Raymarched_reaction-diffusion/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/MstXWS-Raymarched_reaction-diffusion.md
 ```
 
 ## 视觉判断
@@ -62,7 +61,6 @@ Raymarched reaction-diffusion 可作为“2D 模拟纹理驱动 3D SDF”的清�
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
 - 用一个 buffer 同时存“原始值”和“模糊值”，下一帧就能低成本取近似扩散项。
 - 反应扩散纹理不只可以做颜色，也可以作为 SDF 半径、法线或粗糙度的驱动源。
 - 球面 UV 映射让二维反馈纹理快速变成 3D 生物/行星表面，但要注意极点和接缝。
@@ -73,7 +71,6 @@ Raymarched reaction-diffusion 可作为“2D 模拟纹理驱动 3D SDF”的清�
 - Buffer 需要预热数帧，第一帧噪声状态不能代表最终图案。
 - 这里的 reaction-diffusion 是视觉化简公式，不是完整 Gray-Scott 参数系统；如果要教学严谨模型，需要另开条目。
 - 经纬 UV 会带来球体接缝和极点压缩，近距离镜头可能暴露纹理畸变。
-- thumbnail: assets/love-top-1000/000144-MstXWS-Raymarched_reaction-diffusion/thumbnail.jpg
 - no external media dependency detected
 
 ## 二次复查记录
@@ -88,17 +85,45 @@ Buffer A 和 `Reaction Diffusion - 2 Pass` 结构同源：`x` 通道保存当前
 
 手册中可把它和纯 2D RD、程序行星、皮肤/生物材质放在一起讲。它的局限也很具体：经纬 UV 有接缝和极点压缩，buffer 需要预热，图案不是严格化学模型。但作为“把二维反馈变成三维有机表面”的模板，它非常清晰。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可抽一个“feedback texture -> SDF displacement”的示例页。
 - 本地预览时应等待 buffer 预热，再保存代表性截图。
 - 前端源码入口应同时展示 `buffer_a.glsl` 和 `image.glsl`，否则看不出 2D 纹理到 3D 球面的转换。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/MstXWS-Raymarched_reaction-diffusion.md`
-- Local folder: `assets/love-top-1000/000144-MstXWS-Raymarched_reaction-diffusion`
-- Thumbnail: `assets/love-top-1000/000144-MstXWS-Raymarched_reaction-diffusion/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM。难度 4，定位：核心样本。
+
+学习说明：
+
+Raymarched reaction-diffusion 可作为“2D 模拟纹理驱动 3D SDF”的清晰模板。复刻时可以先只做 buffer 的 `x/y` 两通道反馈，确认反应扩散图案能稳定演化，再把它映射到球、地形或角色表面做位移。
+
+学习要点：
+- 这篇的主线是 feedback texture -> SDF displacement：二维反应扩散先在 Buffer A 中演化，再被 Image pass 映射到 3D 球体。
+- Buffer A 用 `x` 通道存当前 RD 值、`y` 通道存加权 blur，下一帧用二者差异和扰动继续生成细胞纹理。
+- Image pass 把球面 normal 转成经纬 UV，采样 `iChannel0.y` 改变球半径，使 RD 图案成为真实参与 raymarch 的凹凸位移。
+- 同一个反馈值还驱动 hue、法线差分、AO 和 soft shadow，因此模拟通道同时影响几何和材质。
+- 它不是严格 Gray-Scott 模型，重点在二维反馈纹理如何进入三维 SDF 表面；经纬 UV 接缝和极点压缩需要额外注意。
+
+练习方向：
+- 第一阶段只做 Buffer A。用 `x` 通道存当前 RD 值，`y` 通道存 blur 值，等待预热数帧后再判断细胞图案是否稳定演化。
+- 第二阶段输出反馈调试图。分别显示 RD 值、blur 值、`x-y` 差值、随机扰动和衰减项，理解反馈项来源，并记录邻域采样对纹理生长速度的影响。
+- 第三阶段检查初始化与预热。对比随机初始化、中心点扰动、固定图案初始化三种方式，并保存第 1、8、32、128 帧的演化状态。
+- 第四阶段映射到球面。Image pass 中把球面 normal 转经纬 UV，采样 `iChannel0.y` 驱动球半径，单独显示接缝和极点区域来检查映射畸变。
+- 第五阶段比较贴图与位移。对比纯 2D RD、只贴色不位移的球、RD 位移后的真实 SDF 球面，明确“贴图花纹”和“几何凹凸”带来的光照差异。
+- 第六阶段复用同一模拟通道。让反馈值分别驱动颜色、半径、法线差分、AO、roughness 或 emission，观察一个模拟通道如何同时影响几何和材质。
+- 第七阶段做反馈稳定性表。调整 blur 半径、反馈强度、扰动、衰减和预热帧数，记录图案静止、爆炸、全黑、全白和稳定细胞纹之间的阈值区间。
+- 第八阶段迁移到其它表面。把球换成平面地形、有机墙面或简单角色头部，比较 UV 接缝、尺度拉伸和位移幅度；同一 RD 图案在不同参数化表面上的问题完全不同。
+- 第九阶段写迁移边界。注明它是视觉化简的 reaction-diffusion，不是完整 Gray-Scott 教学；迁移到地形、角色皮肤或有机墙面时重点测试接缝、尺度和预热时间。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是“2D feedback 纹理进入 3D SDF”的核心样本，应放在纯 2D 反应扩散之后、程序行星/有机表面之前。
+- 前端分区建议：上半区显示 Buffer A 的 RD 值、blur、差值和预热帧；下半区显示球面 UV、位移半径、法线、AO/阴影和最终材质。
+- 关键对照：只贴色球、RD 位移球、位移加法线阴影三种模式应并排展示，帮助用户理解同一个反馈通道如何从颜色变成几何。
+- 学习边界：它不是严谨 Gray-Scott 化学模型，重点在纹理反馈如何驱动 SDF displacement；经纬 UV 接缝和极点压缩要显式标记。
+- 前端展示建议：做成“feedback texture -> SDF displacement 教学页”，提供预热帧控制、球面接缝显示和位移强度滑条。
 
 ## 质量审计记录
 

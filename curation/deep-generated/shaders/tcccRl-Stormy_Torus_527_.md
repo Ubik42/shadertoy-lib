@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000130-tcccRl-Stormy_Torus_527_
 thumbnail: assets/love-top-1000/000130-tcccRl-Stormy_Torus_527_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_stormy_torus_golf_cc_by_nc_sa
-draft_source: curation/generated/shaders/tcccRl-Stormy_Torus_527_.md
 ```
 
 ## 视觉判断
@@ -48,7 +47,7 @@ Pass 结构如下：
 - 距离场和体积密度都是经验混合，不能按严格 SDF 或物理体积解释。
 - 源码为 CC BY-NC-SA 4.0，复用或改写时需要保留授权约束。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 前端主题补充 `code-golf`, `storm-torus`, `volumetric-turbulence`, `cc-by-nc-sa`。
 - 与其它 compact volumetric 和 torus raymarch 条目建立交叉引用。
@@ -72,11 +71,29 @@ Pass 结构如下：
 
 学习时先读注释中的非 golf 版本，提取四个变量：射线点、torus 约束、湍流扰动、累积颜色。练习可以只保留 torus 距离，再逐步加入 `p.yz` 扰动和 `tanh`，避免被压缩变量名干扰。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/tcccRl-Stormy_Torus_527_.md`
-- Local folder: `assets/love-top-1000/000130-tcccRl-Stormy_Torus_527_`
-- Thumbnail: `assets/love-top-1000/000130-tcccRl-Stormy_Torus_527_/thumbnail.jpg`
+主学习章节：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧。辅助关联：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching。难度 3，定位：案例样本。
+
+学习说明：
+
+一个 code golf 风格的体积环面风暴样本。它适合学习如何用极少变量把 torus 距离、湍流扰动、体积累积和色相变化压在一个 march 循环里。
+
+学习要点：
+- 对 torus 距离和噪声形态取 `max()`，可以把云状纹理限制在环面结构附近，形成“体积风暴被关在环里”的效果。
+- 内层 `p.yz` 扭动和 `sin(length(...))` 云状项负责风暴感，torus 只负责外部约束。
+- `tanh()` 是 compact shader 常用 tone mapping，能压住高亮累积并保留蓝白边缘光。
+- 注释中的未压缩版本可作为理解 golfed 主体的桥梁，学习时应先还原 ray setup、torus constraint、turbulence、accumulation、tone map 五段。
+
+练习方向：
+- 第一阶段先读未压缩版本。把采样点 `k`、扰动点 `p`、距离/密度 `w`、步数相位和输出颜色分开命名，写一份注释版伪代码与 golfed 代码对照。
+- 第二阶段只保留 torus 约束。用普通 torus 距离做一个空心环，输出距离、法线和 ray steps；先看几何约束，不看风暴体积。
+- 第三阶段加入云状密度。用 `max(torus, noiseShape)` 或等价组合把云密度限制在环面附近，比较无限云、torus-only、torus-constrained cloud 三种版本。
+- 第四阶段加入内部湍流。逐步打开 `p.yz` 正弦扭动、`sin(length(...))` 云状项和时间旋转，观察风暴纹理如何从平滑环面中出现并沿环面卷动。
+- 第五阶段做体积累积。按步数相位变化累积 RGB，调密度阈值、步长和颜色相位，输出每步贡献热力图；理解它是 compact volumetric accumulation，不是表面 shading。
+- 第六阶段比较 tone mapping。用 clamp、线性曝光、ACES、`tanh(O*O/...)` 压高光，比较蓝白边缘、云雾底色和过曝范围。
+- 第七阶段重新压缩一轮。把展开版按变量复用和表达式合并压短，记录哪些结构最难读，训练 code-golf 还原能力而不是直接照搬。
+- 最后标注 CC BY-NC-SA 4.0；本例适合 compact volumetric/storm torus 阅读训练，不适合作工程模板。
 
 ## 质量审计记录
 

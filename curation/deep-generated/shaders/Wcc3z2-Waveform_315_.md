@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000146-Wcc3z2-Waveform_315_
 thumbnail: assets/love-top-1000/000146-Wcc3z2-Waveform_315_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_codegolf_waveform
-draft_source: curation/generated/shaders/Wcc3z2-Waveform_315_.md
 ```
 
 ## 视觉判断
@@ -47,7 +46,7 @@ Pass 结构如下：
 - 代码高尔夫写法变量复用很重，可读性差，适合拆解后再复用。
 - 视觉主体只有一组波线，扩展成完整 UI 需要额外叠加网格、刻度或频谱层。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 做一个音频输入版本，对比程序波形和真实频谱驱动差异。
 - 拆出“波形函数、倒影距离、霓虹调色”三个独立片段，便于前端效果库调用。
@@ -61,11 +60,35 @@ Pass 结构如下：
 
 教学时需要把它和真正 audio-reactive shader 分开：当前本地版本没有活跃音频输入，波形不会随 music/musicstream/mic 数据变化。如果未来给 viewer 接入音频通道，可以把被注释的采样线恢复或改写成输入调制，让频谱控制波形振幅/频率。现在更适合作为“如何生成类似音频波形的程序图形”案例，而不是音频系统验证样本。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/Wcc3z2-Waveform_315_.md`
-- Local folder: `assets/love-top-1000/000146-Wcc3z2-Waveform_315_`
-- Thumbnail: `assets/love-top-1000/000146-Wcc3z2-Waveform_315_/thumbnail.jpg`
+主学习章节：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧。辅助关联：火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿。难度 2，定位：案例样本。
+
+学习说明：
+
+一个极短的霓虹波形 raymarch。它不读取真实音频，而是用多频正弦在三维采样点上扰动 y 坐标，再通过镜像折叠和调色衰减做出发光声波与倒影。
+
+学习要点：
+- 这篇是 audio-like 程序波形，不是当前可用的 audio-reactive shader；源码里的音频采样线处于注释状态。
+- 外层 90 步沿 depth 推进，内层倍频正弦/余弦把 `p.y` 扭成类似示波器的发光曲线。
+- `d=1,2,4,8...` 的倍频累加用少量代码制造多尺度波纹，比真实 FFT 更像“视觉化声波语言”。
+- 镜像折叠坐标让下半部分成为柔化反射，不需要单独再画一条倒影线。
+- `cos(z*.5+iTime+vec4(...))` 把深度和时间转成霓虹相位色，`tanh(O/9e2)` 压住强 glow。
+- 如果后续接入 music/musicstream/mic，应让音频控制振幅、频率或相位，而不是把本条误判为已经随声音变化。
+
+练习方向：
+- 第一阶段写 2D 程序波形函数。只用倍频正弦/余弦累加生成横向曲线，逐项显示 1、2、4、8 倍频对线条形态的贡献，先建立 audio-like 视觉语言，不接真实音频。
+- 第二阶段放进 depth 循环。把波形放进短 raymarch/depth 循环，用像素到波线的距离倒数累积成霓虹亮线；输出距离场、单步贡献和累计颜色，理解它不是单条 2D polyline。
+- 第三阶段加入镜像倒影。加入镜像折叠和反射衰减，比较无倒影、强倒影、柔化倒影三版空间感；明确倒影来自坐标折叠和权重变化，而不是独立再画一套波形。
+- 第四阶段拆霓虹调色。将 `cos(vec4 phase)` 调色、深度衰减和 `tanh` 高光压缩分别开关，记录霓虹外观的关键步骤；没有高光压缩时 glow 很容易爆白。
+- 第五阶段做语义展开版。把 code-golf 变量改名为 depth、frequency、waveOffset、glow、mirrorWeight 等，作为教学版源码，帮助读者从压缩写法回到可维护结构。
+- 第六阶段接真实音频改造。用频谱低频控制振幅、中频控制扰动、高频控制 glow，再和原始 audio-like 版本对照，训练 audio-like 与 audio-reactive 的区别。
+- 第七阶段写分类边界。文档中明确当前原始版本音频采样被注释，不应标成已音频响应；它适合放在程序波形/音频视觉语言章节。
+- 增加 audio-like/audio-reactive 对照。原版程序倍频波形、恢复注释音频采样、合成频谱 fallback 三栏并排，明确哪些画面变化来自数学相位，哪些来自真实输入。
+- 做倍频贡献面板。单独显示 `d=1/2/4/8/16` 每层余弦对 `p.y` 的位移贡献和最终合成波形，解释短码如何伪造复杂声波线。
+- 建倒影权重调试。显示原始波线、镜像折叠区域、倒影衰减、下半部柔化 glow 和最终合成，避免把反射误解为第二套独立几何。
+- 做霓虹高光链路。把 phase color、depth attenuation、distance inverse glow、`tanh` 压缩分开开关，说明黑底霓虹感的来源。
+- 前端展示建议：提供 code/readable toggle、frequency layers、mirror reflection debug、audio input retrofit、neon color stack 和“当前非真实音频响应”提示。
 
 ## 质量审计记录
 

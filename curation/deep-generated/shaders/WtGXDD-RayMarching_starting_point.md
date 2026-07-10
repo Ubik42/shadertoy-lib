@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000131-WtGXDD-RayMarching_starting_point
 thumbnail: assets/love-top-1000/000131-WtGXDD-RayMarching_starting_point/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_raymarch_template_mit
-draft_source: curation/generated/shaders/WtGXDD-RayMarching_starting_point.md
 ```
 
 ## 视觉判断
@@ -57,17 +56,35 @@ Pass 结构如下：
 
 它的 MIT 许可也让它适合作为本地示例和练习起点。手册里可以安排读者先把 box 换成 sphere，再加 ground plane、boolean union、normal 可视化、shadow 和 AO。每一步都不需要改相机和 march 框架，能建立正确的增量学习路径。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 前端主题补充 `raymarch-template`, `mit`, `art-of-code`, `sdf-basics`。
 - 与更复杂 SDF 条目建立“从模板到完整场景”的学习路径。
 - 可在知识库中作为 AI 生成 raymarch shader 的基础上下文。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/WtGXDD-RayMarching_starting_point.md`
-- Local folder: `assets/love-top-1000/000131-WtGXDD-RayMarching_starting_point`
-- Thumbnail: `assets/love-top-1000/000131-WtGXDD-RayMarching_starting_point/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：读 ShaderToy 工程、拆函数与调试、相机射线与解析几何求交、法线、阴影、AO 与基础光照。难度 1，定位：教程样本。
+
+学习说明：
+
+一个结构清晰的 SDF raymarch 入门骨架。它把 shape、distance query、march、normal、camera ray 和 basic shading 都拆成独立函数，适合作为新 shader 的最小起点。
+
+学习要点：
+- 保持 GetDist() 独立，后续替换几何时不用动 march 和 shading。
+- MAX_STEPS / MAX_DIST / SURF_DIST 是调试性能和质量的核心开关。
+- 鼠标旋转相机可在模板阶段快速检查法线和 SDF 是否正确。
+- 命中后再计算 normal，避免在空射线上浪费差分采样。
+
+练习方向：
+- 第一阶段保持函数边界。保留 `GetDist/RayMarch/GetNormal/GetRayDir/mainImage`，先把 box 替换成 sphere、torus、plane，确认几何替换不需要改 march 和 shading 主框架。
+- 第二阶段调三项 march 常量。逐项改变 `MAX_STEPS`、`MAX_DIST`、`SURF_DIST`，记录预算、可见范围、命中精度、速度、边缘噪声和穿透问题。
+- 第三阶段比较法线算法。把 `GetNormal` 改成中心差分和四面体差分版本，对比 box 边角、曲面、高频 SDF 上的稳定性和额外 `GetDist` 成本。
+- 第四阶段加入最小扩展。按 union/subtraction、normal 可视化、object id、soft shadow、AO 的顺序递增，每一步只改一个模块，形成后续复杂 SDF 的骨架。
+- 第五阶段保留相机检查。用鼠标旋转相机检查各个形体的法线、遮挡和 march 漏命中，为每个新增形体分配材质 id，避免模板很快变乱。
+- 第六阶段做调试面板。给步数、命中距离、法线、材质 id、shadow 和 AO 分配快捷开关，让这个模板成为后续案例的排错基准。
+- 第七阶段写学习定位。把它放在 SDF 学习路线第一页，强调它是 MIT 授权最小模板，不是完整作品；三项 march 常量要作为所有后续案例的基础词汇。
+- 第八阶段做项目化分支。保留一个干净模板文件，再另开一个练习文件不断添加功能，避免入门模板被复杂作品污染。
 
 ## 质量审计记录
 

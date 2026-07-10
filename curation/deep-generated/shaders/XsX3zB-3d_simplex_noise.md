@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000147-XsX3zB-3d_simplex_noise
 thumbnail: assets/love-top-1000/000147-XsX3zB-3d_simplex_noise/thumbnail.jpg
 render_sample: artifacts/render-samples/XsX3zB-3d_simplex_noise.png
 deep_status: reviewed_visual_and_code_mit_noise_reference
-draft_source: curation/generated/shaders/XsX3zB-3d_simplex_noise.md
 ```
 
 ## 视觉判断
@@ -58,7 +57,7 @@ MIT 许可的 3D simplex noise 教学 shader。它完整实现 `random3`、skew/
 - 右侧 fBM 只是 4 octave 示例；实际地形/云需要按频率、振幅和 domain warp 重新调参。
 - 源码为 MIT License，复用时保留版权与许可说明。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 和 `Noise - value - 2D`、`Noise - gradient - 2D`、`Noise Lab (3D)` 一起整理为程序噪声索引页。
 - 增加一份“simplex vs value vs gradient vs voronoi”中文对照表。
@@ -72,11 +71,32 @@ MIT 许可的 3D simplex noise 教学 shader。它完整实现 `random3`、skew/
 
 它还应该被前端标成“可复用算法参考”。很多 shader 的烟、云、墨迹、电弧都引用或改写 simplex noise；把这篇作为来源节点，有助于后续教学手册解释噪声函数如何流入各种视觉效果。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/XsX3zB-3d_simplex_noise.md`
-- Local folder: `assets/love-top-1000/000147-XsX3zB-3d_simplex_noise`
-- Thumbnail: `assets/love-top-1000/000147-XsX3zB-3d_simplex_noise/thumbnail.jpg`
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：读 ShaderToy 工程、拆函数与调试。难度 2，定位：教程样本。
+
+学习说明：
+
+MIT 许可的 3D simplex noise 教学 shader。它完整实现 `random3`、skew/unskew、四面体 surflet 权重和 4 octave fractal simplex，对比展示基础 simplex 与旋转 octave fBM，是程序噪声模块的基础参考。
+
+学习要点：
+- 3D simplex 的关键是 skew 到 simplex lattice，再只评估 4 个 surflet，比规则网格梯度噪声更适合高维扩展。
+- 每个 octave 使用不同旋转矩阵，可以降低 fBM 中的轴向条纹。
+- 将时间作为第三维输入，比直接平移 2D noise 更容易获得连续动画。
+- 教学/库函数类 shader 应保留注释和测试画面，方便在后续项目中直接验证移植是否正确。
+
+练习方向：
+- 第一阶段可视化 `random3`。显示三维梯度方向、长度分布、hash 重复周期和轴向偏差，确认随机梯度没有明显偏轴。这个函数是后续噪声质量的根。
+- 第二阶段推导 skew/unskew。把 `F3/G3` 的坐标变换画出来，显示当前点所在 simplex 四面体、四个顶点、局部 offset 和顶点顺序。先理解 lattice 结构，再看公式。
+- 第三阶段拆四个 surflet。分别显示每个 surflet 的 `w^4` 权重、梯度点积、贡献值和最终加权求和，理解 3D simplex 为什么只评估 4 个顶点，而不是规则网格的 8 个角。
+- 第四阶段做时间维动画。把时间作为第三维 z 推进噪声，并和直接平移 2D noise、逐帧随机噪声做对比，观察连续性、速度感和形变稳定性。
+- 第五阶段实现 fractal simplex。叠 4 octave，每层加入不同旋转矩阵和振幅衰减，输出单 octave、全部叠加、无旋转叠加和旋转叠加对照，观察轴向 artifact 如何降低。
+- 第六阶段归档为算法模块。把它和 value noise、gradient noise、Voronoi、4D/simplex 扩展做对照表；标注当前 MIT 版本没有 derivative、tileable、band-limiting 或 4D 扩展，适合作为基础可复用节点。
+- 增加 simplex 单元切片视图。在 2D 截面上画出 skew 后的格线、所在四面体投影、四个 surflet 顶点和当前点局部 offset，让公式有几何对应物。
+- 做梯度质量统计。采样大量 `random3` 输出，显示长度分布、方向分布、均值偏移和重复周期，帮助判断 hash 梯度是否适合后续云、烟、材质扰动。
+- 做 fBM 参数矩阵。横轴为 octave 数，纵轴为 lacunarity/gain，分别记录平滑云雾、颗粒噪声、条纹 artifact 和过度高频四类表现。
+- 做下游用途测试。把同一 simplex 输出接入高度场、体积密度、domain warp 和颜色扰动四个小 demo，说明算法模块如何流入不同视觉类型。
+- 前端学习页建议把它标为 MIT 可复用算法卡，提供“公式讲解 / surflet 分解 / fBM 对照 / 下游应用”四页，而不是只展示灰度噪声截图。
 
 ## 质量审计记录
 

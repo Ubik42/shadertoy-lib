@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000147-Dtl3WS-Path_Tracing_Disney_BSDF_
 thumbnail: assets/love-top-1000/000147-Dtl3WS-Path_Tracing_Disney_BSDF_/thumbnail.jpg
 render_sample: artifacts/render-samples/Dtl3WS-Path_Tracing_Disney_BSDF_.png
 deep_status: reviewed_visual_and_code_path_tracing_visual_only
-draft_source: curation/generated/shaders/Dtl3WS-Path_Tracing_Disney_BSDF_.md
 ```
 
 ## 视觉判断
@@ -63,27 +62,52 @@ Disney BSDF 茶具 path tracing shader。它用 SDF 建模茶壶、玻璃杯、�
 - 源码注释说明 BSDF 目前只覆盖 diffuse、specular 和 transmittance，不是完整 Disney principled model。
 - 多 pass 累积依赖帧历史，相机或输入变化后需要刷新，否则会混入旧样本。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 和 `GLSL smallpt`、`Path Tracer MIS (progressive)`、`Path tracing cornellbox with MIS` 做 path tracing 主题页。
 - 把 `sampleDisneyBSDF()` 拆成 lobe 权重、采样方向、pdf 和 throughput 四段解释。
 - 给 viewer 增加“累积帧数/重置累积”显示，便于这类 shader 学习。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/Dtl3WS-Path_Tracing_Disney_BSDF_.md`
-- Local folder: `assets/love-top-1000/000147-Dtl3WS-Path_Tracing_Disney_BSDF_`
-- Thumbnail: `assets/love-top-1000/000147-Dtl3WS-Path_Tracing_Disney_BSDF_/thumbnail.jpg`
-
 ## 二次复查记录
 
 - 复查日期：2026-07-03
-- 队列原因：P1 来自 complex-technique、interaction-audit、multi-pass feedback 和 preview-capability-gap；需要把 Disney BSDF 采样、透明介质状态和累积 buffer 单独固化为知识点。
+- 入库理由：高优先级，原因包括复杂技术、交互审计、多 pass 反馈和预览能力缺口；需要把 Disney BSDF 采样、透明介质状态和累积 buffer 单独固化为知识点。
 - Pass / 状态结构：Common 保存 teapot/bowl/tea/box light SDF、采样和材质工具。Buffer A 读取木纹 texture、cubemap 和历史 buffer，执行 raw path tracing 并写 first depth。Buffer B 读取 keyboard、raw frame 和自身历史，`MODE 1` 做累积，保留 `MODE 2` temporal reprojection；Image 做 ACES、vignette 和 gamma。
 - 核心算法：`sampleDisneyBSDF()` 在 diffuse、specular reflection、specular refraction lobe 间采样，反射/折射用 GGX VNDF；`State` 记录 refraction 内外、IOR 和吸收，`pathtrace()` 最多 8 bounce，命中 area light 或 cubemap 环境时累积能量。W/S 控制缩放，space 或相机变化会刷新累积。
 - 资源判断：没有模型、视频、musicstream、sound 或 volume；依赖 texture、cubemap、keyboard 和反馈 buffer。场景几何全部来自 SDF。
-- 当前预览问题：静态截图仍有 Monte Carlo 噪声，不能代表高样本收敛结果；keyboard 交互、相机变化后的 reset 和 temporal reprojection 分支未被前端自动覆盖。
+- 预览边界：静态截图仍有 Monte Carlo 噪声，不能代表高样本收敛结果；keyboard 交互、相机变化后的 reset 和 temporal reprojection 分支未被前端自动覆盖。
 - 知识库用途：适合作为“Disney BSDF lobe sampling”“SDF 茶具 path tracer”“透明介质状态/Beer 吸收”“累积 buffer 与深度 rejection”的路径追踪教学案例。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、SDF 基元、布尔组合与 Raymarching。难度 5，定位：参考样本。
+
+学习说明：
+
+Disney BSDF 茶具 path tracing shader。它用 SDF 建模茶壶、玻璃杯、茶水和面光，在 Buffer A 中按 diffuse/specular/refraction lobe 采样 Disney 风格 BSDF，Buffer B 做帧累积和相机状态，Image pass 做 ACES 输出。
+
+学习要点：
+- 把 BSDF 公式、SDF 场景、pathtrace loop、累积 buffer 和 tonemapping 分 pass/模块管理，复杂度会低很多。
+- 透明材质需要维护 refracted state 和 last IOR，否则玻璃/液体内外切换很容易错。
+- 用 first depth 写进 alpha，可为 temporal reprojection 或深度 rejection 留接口。
+- path tracer 场景适合先做小 SDF 物体，茶壶/茶杯比大场景更容易观察材质差异。
+
+练习方向：
+- 第一阶段只调场景 SDF。渲染茶壶、玻璃杯、茶水、桌面和 box light，用 material id 色检查 `map()` 与 `getMaterial()`，先不要打开复杂 BSDF。
+- 第二阶段拆 Disney lobe。 在 `sampleDisneyBSDF()` 中分别实现 diffuse、specular reflection、specular refraction 三个 lobe 的权重、采样方向、pdf 和 throughput。
+- 第三阶段验证 lobe 选择概率。输出每条路径选择的 lobe id、pdf、throughput 和 bounce 深度，检查高 roughness、金属、玻璃三类材质的采样是否合理。
+- 第四阶段维护透明介质状态。为玻璃杯与茶水维护 `State`：inside/outside、last IOR、absorption，并测试进入玻璃、进入茶水、离开介质的路径。
+- 第五阶段搭多 pass 累积。Buffer A 写 raw path traced frame 与 first depth，Buffer B 做 progressive accumulation，并比较默认累积和 temporal reprojection 分支。
+- 第六阶段拆输出后期。Image pass 做 ACES、vignette、gamma，同时记录累积帧数不足时玻璃噪声、面光噪声和火点表现。
+- 第七阶段写进阶定位。把它接在 smallpt、MIS Cornell Box 之后学习；它是 Disney 风格 BSDF 与透明状态练习，不是完整 Disney principled 生产实现。
+
+## 学习拆解与前端展示补充
+
+- 增加 BSDF-lobe inspector。逐 bounce 显示 diffuse、specular reflection、specular refraction 权重、随机选择、sample direction、pdf、throughput 和贡献。
+- 做 transparent-state debugger。展示 glass/tea 的 inside-outside 状态、last IOR、enter/exit event、Beer absorption、surface normal flip 和折射失败/全反射分支。
+- 建 SDF-tea-scene material atlas。按 teapot、glass cup、tea volume、wood table、box light、environment cubemap 输出 material id、roughness、IOR、albedo、emission 和 bump 来源。
+- 做 accumulation-quality lab。对比 Buffer A raw、Buffer B progressive average、temporal reprojection branch、first-depth alpha、reset condition、1/16/128/512 帧噪声和 Image ACES 输出。
+- 前端展示建议：提供 Common/BufferA/BufferB/Image pass split、BSDF lobe probability chart、per-bounce path table、transparent medium state overlay、accumulation frame counter、reset/reprojection controls、cubemap/texture/keyboard badges 和“Disney 风格 BSDF 教学实现非完整 principled renderer”提示。
 
 ## 质量审计记录
 

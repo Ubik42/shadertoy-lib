@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000139-4tX3Rj-Britney_s_Spaceship
 thumbnail: assets/love-top-1000/000139-4tX3Rj-Britney_s_Spaceship/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_video_fractal_spaceship
-draft_source: curation/generated/shaders/4tX3Rj-Britney_s_Spaceship.md
 ```
 
 ## 视觉判断
@@ -49,7 +48,7 @@ Pass 结构如下：
 - 分形结构和视频内容强绑定，复用时要注意视频素材授权和语义风险。
 - 这是风格化 surreal 场景，不能当作真实 spaceship 建模或物理材质参考。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 在本地 viewer 验证 video texture 播放、循环和采样坐标是否正常。
 - 与其他 video/media shader 统一记录“视频作为动态材质”的检索标签。
@@ -63,11 +62,40 @@ Pass 结构如下：
 
 相机部分也值得单独讲。`path()` 定义飞行路线，`move()` 根据前方路径点构造方向，再把鼠标旋转叠到默认飞行上。教学时可以先关闭视频采样，只看分形体和 `hid` 材质差异；再打开视频，观察动态素材如何给屏幕和船体带来叙事性。复用风险主要来自视频内容和授权，也来自这种 surreal 语义和原素材强绑定。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/4tX3Rj-Britney_s_Spaceship.md`
-- Local folder: `assets/love-top-1000/000139-4tX3Rj-Britney_s_Spaceship`
-- Thumbnail: `assets/love-top-1000/000139-4tX3Rj-Britney_s_Spaceship/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：纹理、Cubemap、视频与外部媒体、星空、星云、行星与宇宙尺度、大型场景组织、材质 ID、模块化与镜头。难度 4，定位：核心样本。
+
+学习说明：
+
+一个 video texture 驱动的分形飞船 raymarch shader。几何来自 Amazing Surface 类迭代和周期折叠，视频不是模型资源，而是被采样到屏幕和表面发光纹理中。
+
+学习要点：
+- 这篇是 Amazing Surface 分形船体 + video texture 动态材质，不是飞船模型资源案例。
+- `de()` 先对 z 方向周期折叠，再用 `formula()` 进行 Amazing Surface 类迭代，形成无限分形船体/通道。
+- `screen()` 额外放入薄屏幕 SDF，`hid` 标记当前命中类别，让屏幕和船体走不同材质分支。
+- 屏幕材质分支采样 webm video 并增强高光，船体分支用 `colorize()` orbit trap 加低强度视频条纹。
+- 视频输入是动态材质资源，不是模型；缺失时屏幕内容和表面发光纹理都会失真。
+- `path/move` 提供自动飞行路线，鼠标只叠加视角旋转，适合分形 flythrough 的默认交互。
+- 视觉语义和视频素材强绑定，复用时要处理视频授权与主题风险。
+
+练习方向：
+- 先关闭视频采样，只显示分形船体距离和 `hid` 材质 ID 调试色。这样能确认 Amazing Surface 船体、周期折叠通道和屏幕命中类别本身成立，不被动态视频纹理干扰。
+- 单独实现 `screen()` 薄屏幕 SDF，并确认它如何与船体距离取最小值。屏幕需要是场景里的可命中几何分支，而不是后处理贴片；命中后才能走独立材质。
+- 给屏幕分支接一个简单程序图案，再替换成 video texture，比较动态材质效果。程序图案用于验证 UV、翻转、循环和边界，视频纹理再提供真实动态内容。
+- 在船体分支中逐步加入 orbit trap `colorize()` 和低强度视频条纹，观察表面如何变“活”。orbit trap 负责分形细节和能量线，视频条纹只应作为低强度动态材质，不应覆盖船体结构。
+- 拆 `path/move` 相机：先固定相机看船体，再恢复自动飞行，最后加入鼠标旋转。飞行类分形场景的可读性很依赖默认路径，路径太快会掩盖材质调试。
+- 做视频缺失 fallback。让屏幕分支在无 video 时显示程序网格、警示色或静态纹理，船体条纹降级为 orbit trap 发光。这样前端预览不会把资源缺失误判为几何失败。
+- 记录一份动态媒体材质检查表：资源是否本地化、循环方式、采样坐标、授权、缺失 fallback 和是否进入训练/复用范围。视频是动态材质资源，不是模型资源，复用风险主要在素材语义和授权。
+- 文档中把它归为 Amazing Surface 分形飞船 + video texture 材质。不要把视频说成模型资源；几何来自 raymarch 分形和 SDF 屏幕，视频只驱动屏幕内容与表面条纹。
+
+## 学习拆解与前端展示补充
+
+- 增加 fractal-spaceship geometry viewer。显示 z 周期折叠、Amazing Surface `formula()` 迭代次数、distance estimate、orbit trap 颜色和无限通道结构。
+- 做 hit-id material inspector。单独输出 `screen()` 薄屏幕 SDF、船体距离、`hid` 命中类别、屏幕材质分支和非屏幕船体材质分支。
+- 建 video-texture material panel。展示视频 UV、翻转/循环、屏幕采样、船体低强度条纹、缺视频 fallback 和动态媒体授权检查项。
+- 做 flythrough-camera debug。显示 `path()`、`move()`、前方路径点、自动飞行方向、鼠标旋转叠加和相机速度对可读性的影响。
+- 前端展示建议：提供 fractal DE/orbit trap split、screen hit-id overlay、video texture monitor、fallback texture switch、path/mouse camera viewer、material branch diagram、media-license warning 和“分形飞船动态材质非模型资源场景”提示。
 
 ## 质量审计记录
 

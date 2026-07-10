@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000729-llK3Dy-Rhodium_liquid_carbon
 thumbnail: assets/love-top-1000/000729-llK3Dy-Rhodium_liquid_carbon/thumbnail.jpg
 render_sample: artifacts/render-samples/llK3Dy-Rhodium_liquid_carbon.png
 deep_status: reviewed_visual_and_code_liquid_carbon_demoscene_dof
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -70,12 +69,48 @@ Buffer A 最后把一个和深度、时间 wobble 有关的值写到 alpha。Ima
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：Top 200 复查候选；`deep_status=reviewed_visual_and_code` 已有有效视觉判断，但含 `musicstream`、多 pass DOF 和 demoscene 节奏，仍需标记二次复查。
+- 入库理由：Top 200 复查候选；`deep_status=reviewed_visual_and_code` 已有有效视觉判断，但含 `musicstream`、多 pass DOF 和 demoscene 节奏，仍需标记二次复查。
 - Pass / 状态结构：Buffer A 完成主体 sphere tracing、折射、软阴影、内部 glow/nebula 累积，并把景深半径写入 alpha；Image pass 用黄金角旋转采样做 80 tap 景深。
 - 源码关键点：`map` 是噪声扰动的扭转薄盒；`castRayx` 处理内外侧 sphere tracing；`refr` 用内部行进模拟折射厚度；glow 循环用距离场和 noise 累积橙色热雾；Image pass 用 alpha 控制 DOF。
 - 资源判断：没有模型资源；视觉主体是程序 SDF、程序噪声、折射和发光。SoundCloud musicstream 出现在元数据中，但当前视觉代码没有采样音频通道。
 - 教学定位：抽象材质高质量案例，重点是学习“简单几何如何通过材质层和镜头层被放大成完整视觉”。
 - 后续可扩展笔记：拆成“薄片 SDF 材质承载体”“折射 march 与内部吸收”“距离场局部发光雾”“alpha 深度 DOF”四个教学条目。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期。难度 4，定位：案例样本。
+
+学习说明：
+
+一个 demoscene 风格的液态碳/熔融金属 shader。它把主体压缩成一条被扭转、被噪声撕裂的薄片 SDF，再用折射 march、软阴影、橙色内部发光、程序雾光和 80 tap 景深把它塑造成黑壳裂开、内部炽热流动的材料特写。它的学习价值在于说明：材质幻觉可以由“极简几何 + 多层光学暗示 + 镜头后处理”共同完成，而不是依赖真实液体模拟。
+
+在学习地图里，它适合作为“抽象材质和镜头感”的代表案例。读它时不要先问“这是不是物理正确的液体”，而要观察作者怎样把薄盒、噪声、折射、glow、DOF 分别承担轮廓、颗粒、厚度、热量和摄影感。
+
+学习要点：
+- 主体形状可以很简单，材质和噪声能承担大量视觉复杂度；薄盒、薄带、薄壳都适合做这种抽象材料。
+- 使用折射方向的二次 march，可以用较低成本暗示材质厚度和内部吸收。
+- 发光雾不一定要覆盖整个空间，围绕距离场局部累积就能让材质边缘有热量外溢。
+- 把景深半径或深度信息写入 alpha，再在 Image pass 做 DOF，是 Shadertoy 多 pass 后处理的实用结构。
+
+练习方向：
+- 第一阶段还原主体几何。把 `map` 的噪声和扭转关掉，只保留一条薄长盒，输出距离、法线和命中深度，确认主体几何其实非常简单。
+- 第二阶段加入表面破碎。逐步加入时间三角波扭转、x 方向姿态变化和高频 noise 破碎，观察黑碳外壳、裂纹和不稳定边缘如何出现。
+- 第三阶段拆折射厚度。单独测试 `castRayx` 的内外侧 march 与 `refr` 二次内部 march，比较关闭折射、关闭内部吸收、关闭 Fresnel 时材质厚度感如何消失。
+- 第四阶段拆热光来源。打开 128 步局部 glow 循环，用距离场、noise 和橙色 `basecol` 累积热雾，区分表面 emissive、内部热光与空间发光雾。
+- 第五阶段对比 Buffer A 与最终图。先展示无 DOF 的 Buffer A，再让 alpha 写入景深半径，比较无 DOF、40 tap、80 tap Image pass 的材质特写和 demoscene 镜头感。
+- 第六阶段做材质变体。保持薄盒几何不变，分别调成黑曜石、熔岩、液态金属和碳纤维，记录哪些视觉线索来自材质层，哪些来自几何层。
+- 第七阶段写分类边界。归为“极简几何被材质和镜头层放大”的抽象材质案例；musicstream 元数据不是视觉依赖，不能按音频响应学习。
+- 第八阶段做厚度错觉表。关闭内部 march、关闭 Fresnel、关闭局部 glow、关闭 DOF 四版并排，记录“液态碳”读感分别缺失什么线索。
+- 第九阶段做镜头参数扫描。调整焦点深度、DOF 半径、曝光压缩和开合遮罩，观察材质特写如何从可读变成糊成色块。
+- 第十阶段整理 demoscene 结构笔记。把极简几何、光学近似、局部雾光、景深后期和音乐 metadata 分别列层，避免把它误读成真实流体模拟。
+
+## 学习拆解与前端展示补充
+
+- 学习入口应是“极简几何如何被材质与镜头层放大”。这篇主体只是扭转薄盒，液态碳/金属渣的读感来自噪声破碎、折射内部 march、橙色局部 glow 和 Image pass DOF。
+- 前端应提供层级剥离：原始薄盒、扭转薄盒、噪声破碎、表面光照、`refr` 内部厚度、局部 glow、Buffer A 无 DOF、Image 80 tap DOF。每层都承担一种材料线索。
+- 调试图建议包括 distance、normal、inside/outside march sign、refr exit normal、内部吸收、glow 累积、alpha 景深半径、DOF 采样半径和最终合成。尤其要把 Buffer A 与最终 Image pass 并排。
+- 可交互参数建议包括薄盒厚度、扭转强度、噪声破碎、折射强度、内部 glow 密度、橙色基色、softshadow、DOF tap 数、焦点深度和曝光。应提供关闭 DOF/关闭 glow/关闭 refr 的读感对照。
+- 前端展示建议：详情页做“材质幻觉剥离”面板，默认并排显示原始薄盒与最终镜头；侧栏用开关逐层打开折射、热雾和景深，固定标注 musicstream 不是视觉依赖。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000314-lsKfWd-Quake_Introduction
 thumbnail: assets/love-top-1000/000314-lsKfWd-Quake_Introduction/thumbnail.jpg
 render_sample: artifacts/render-samples/lsKfWd-Quake_Introduction.png
 deep_status: reviewed_visual_and_code_quake_shader_engine_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -72,12 +71,45 @@ Image pass 是最终 present 和 UI 层。它负责 loading console、id/Quake �
 ## 二次复查记录
 
 - 复查日期：2026-07-02
-- 队列原因：Top 200 复杂技术样本；虽然 `deep_status=reviewed_visual_and_code` 已有有效截图，但它同时包含 keyboard、五个 pass、lightmap/atlas 历史状态和大型程序资源生成，需要作为旗舰案例二次标注。
+- 入库理由：Top 200 复杂技术样本；虽然 `deep_status=reviewed_visual_and_code` 已有有效截图，但它同时包含 keyboard、五个 pass、lightmap/atlas 历史状态和大型程序资源生成，需要作为旗舰案例二次标注。
 - Pass / 状态结构：Common 定义 atlas、GBuffer、lightmap sample、投影和编码工具；Buffer A 负责程序纹理/atlas mipmap、collision brush、`slide_move`、玩家状态、选项和性能统计；Buffer B 用轴对齐/非轴 brush 数据做 ray tracing 并输出 GBuffer/lightmap；Buffer C 累积 lightmap 和生成 UI texture/font；Buffer D 做 UV/texture mapping、粒子、传送门、动态效果和 GBuffer debug；Image 合成 console、HUD、motion blur、CRT 和最终 present。
 - 资源判断：没有模型资源，也没有传统 Quake 贴图包；地图 brush、材质 atlas、UI 和字体大多编码/生成在 shader 中。唯一外部纹理是蓝噪声类 2D 辅助纹理，不是模型或美术贴图资产。
 - 教学定位：Shadertoy 工程化旗舰案例，重点是多 pass 数据流、资源生成、玩家状态、brush tracing、lightmap 和 UI present 如何协作。
-- 当前预览问题：截图已能显示启动区，但只是 introduction 起始阶段；战斗、菜单、不同 skill、传送门和 lightmap 收敛质量需要多帧/交互录制。
-- 后续排查动作：拆成“Quake brush ray tracing”“程序 atlas/mipmap”“shader lightmap baking”“Quake 式碰撞和 `slide_move`”四个专题，并为 Web 查看器增加 Buffer B/C/D 调试视图入口。
+- 预览边界：截图已能显示启动区，但只是 introduction 起始阶段；战斗、菜单、不同 skill、传送门和 lightmap 收敛质量需要多帧/交互录制。
+- 调试建议：拆成“Quake brush ray tracing”“程序 atlas/mipmap”“shader lightmap baking”“Quake 式碰撞和 `slide_move`”四个专题，并为 Web 查看器增加 Buffer B/C/D 调试视图入口。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例。辅助关联：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体。难度 5，定位：综合案例。
+
+学习说明：
+
+一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它用多 buffer 模拟小型游戏引擎：Common 提供资源表和状态编码，Buffer A 管理程序纹理、mipmap、输入、碰撞和玩家状态，Buffer B ray trace brush 世界并输出 GBuffer/lightmap，Buffer C 累积 lightmap 与字体/UI 资源，Buffer D 做材质采样、动态效果和体积光，Image pass 合成控制台、HUD、菜单、motion blur、CRT 和最终第一人称画面。
+
+在学习地图里，它不适合当初学者第一个“游戏 shader”，而应作为工程上限案例：当单个 shader 已经需要资源管线、状态机、碰撞、渲染管线和 UI 体系时，多 pass 的职责边界比某个单独函数更重要。
+
+学习要点：
+- 大型 Shadertoy 游戏可把资源生成、持久状态、几何/GBuffer、光照贴图、后处理 UI 分层到不同 pass。
+- 传统 BSP/brush 思路可以转成 plane 数据和 ray tracing，在无模型数据下重建关卡。
+- 程序 atlas/font/lightmap 能绕过外部纹理限制，但需要大量编码和初始化状态。
+- Buffer 可以被当作小型数据库：固定地址存状态、历史、选项、性能统计和烘焙资源。
+
+练习方向：
+- 第一阶段画 pass 数据流图。标出 Common 工具、Buffer A 资源/状态、Buffer B brush GBuffer、Buffer C lightmap/UI、Buffer D 材质/动态效果、Image present 的职责和读写关系。
+- 第二阶段做最小 brush ray tracing。用几组 plane 定义一个房间，返回材质 ID、法线和命中距离，先理解它不是通用 SDF，而是 brush/plane 世界求交。
+- 第三阶段建立 buffer 内存表。用固定地址保存玩家位置、菜单状态、选项、性能统计和历史输入，理解大型 Shadertoy 如何把纹理当作小型内存数据库。
+- 第四阶段拆程序资源生成。单独实现 atlas、font、mipmap 或 lightmap 初始化，把“资源生成帧”和“正常渲染帧”区分开，避免把所有 pass 当成普通后期。
+- 第五阶段拆玩家系统。把键盘/鼠标输入、`slide_move`、碰撞 brush 和视角更新独立成专题，和渲染 pass 分开理解。
+- 第六阶段拆 present 层。单独分析控制台、HUD、菜单、FPS graph、motion blur、颜色量化和 CRT 包装，理解它为什么像一个小型游戏引擎。
+- 第七阶段写学习路线。从教学角度拆成六个专题笔记：brush tracing、atlas/mipmap、lightmap baking、玩家碰撞、GBuffer present、HUD/console，不要求一次读完整工程。
+
+## 学习拆解与前端展示补充
+
+- 学习入口应是“Shadertoy 游戏引擎级工程”。这篇不能按单帧复刻画面学，必须把 Common、Buffer A/B/C/D、Image 的职责和数据流作为第一屏。
+- 前端应提供 runtime 架构图：Common 资源/编码，Buffer A 程序 atlas/mipmap/玩家状态，Buffer B brush GBuffer，Buffer C lightmap/UI 资源，Buffer D 材质与动态效果，Image HUD/console/present。每个 pass 都应能单独预览。
+- 调试图建议包括玩家状态内存表、brush 命中信息、GBuffer、lightmap 收敛、atlas tile、mipmap LOD、粒子/传送门 debug、console/HUD、motion blur 前后和 CRT 处理。
+- 可交互参数建议包括固定输入回放、菜单/skill 状态跳转、debug view 切换、lightmap warm-up 帧数、motion blur 开关、HUD/console 开关和性能图。预览器应能自动推进启动流程，而不是只截一帧。
+- 前端展示建议：详情页做“引擎总览 + pass debugger”，最终画面只是一个标签；默认先显示 pass 数据流和当前状态机阶段，避免用户把启动帧误判为普通截图。
 
 ## 质量审计记录
 

@@ -45,11 +45,41 @@ deep_status: reviewed_visual_and_code
 
 鼠标交互通过 `inversion(uv, cos(radians(60.)))` 做 circle inversion，改变 packing 在平面上的映射。手册中应把它和普通 tiling 区分：这里的重复来自相切圆递归和反演几何，不是 `mod` 网格。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：Apollonian packing、Descartes configuration、circle inversion、钟表、齿轮、2D SDF 绘制。
 - 手册中应画出 bend、外圆负曲率、替换最远圆的迭代思路。
 - 可作为数学图案如何转成语义插画的案例。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统。难度 3，定位：核心样本。
+
+学习说明：
+
+一个用 Descartes configuration 生成 Apollonian circle packing 的 2D shader。它把不同半径层级映射成钟表、齿轮和螺丝，并用 SDF fill/stroke 和时间旋转指针强化“时间机器”主题。
+
+学习要点：
+- 这篇是“数学圆堆叠 -> 语义图案”的 2D SDF 案例，Apollonian 结构只提供层级和局部坐标。
+- `apollonian` 不生成全局圆列表，而是对当前像素局部迭代，找到它所属的相切圆。
+- 初始配置用 Descartes configuration：外圆负 bend，三个内圆构成对称 Steiner chain。
+- 每轮替换离当前点最远的圆并求 Descartes 新解，直到定位到当前层级。
+- `uvApo.xy` 是所属圆局部坐标，`uvApo.z` 是半径；绘制层据此决定钟表、齿轮或螺丝。
+- 大圆画钟盘和指针，中圆用角度 modulo 画齿，小圆画螺丝，半径层级直接驱动语义。
+- 鼠标触发 circle inversion，改变 packing 映射方式，而不是改变绘制图标本身。
+
+练习方向：
+- 第一阶段专门学习 Descartes 配置。手动放置四个相切圆，显示 bend、圆心、半径和符号，用负曲率外圆包住三个内圆。练习重点是把“圆的半径”与“bend/曲率”的关系讲清楚，避免后面把外圆当成普通内圆处理。
+- 第二阶段实现按像素局部求所属圆。不要生成全局圆列表，而是在 fragment 中对当前点迭代：找离当前点最远的圆、替换成 Descartes 新解、继续缩小所属层级。每轮把被替换圆用颜色闪一下，理解算法为什么适合像素局部判定。
+- 第三阶段输出调试信息。分别显示所属圆局部坐标 `uvApo.xy`、半径 `uvApo.z`、迭代深度和最近边界距离；然后降低迭代次数观察小圆被截断的位置。这个阶段要确认层级信息稳定，再进入主题绘制。
+- 第四阶段把数学层转成语义图案。先用半径阈值把大中小圆涂成三色，再逐步加入钟盘外圈、刻度、小时/分钟指针、齿轮角度 modulo、螺丝槽和 fill/stroke 抗锯齿。目标是看清“Apollonian 只提供局部坐标和层级，图案含义由绘制层赋予”。
+- 第五阶段加入 circle inversion 交互。保持钟表/齿轮/螺丝绘制代码不变，只改变输入坐标映射，观察 packing 被反演拉伸、弯曲和重新分布。把它和 `mod` 网格重复做对照：一个来自相切圆递归和反演几何，一个来自线性周期空间。
+- 第六阶段做原创主题替换。保留 Apollonian 层级与局部坐标，把钟表换成眼睛、机械孔、植物细胞或星图，检查哪些图案适合半径分级，哪些需要额外邻接关系。这个练习能避免把数学结构只学成单一钟表插画。
+- 增加 Descartes/bend inspector。显示四圆配置、负 bend 外圆、三个内圆、圆心/半径/曲率和新解替换过程。
+- 做局部所属圆迭代 stepper。每轮最远圆选择、Descartes 新圆、当前点局部坐标、半径层级、迭代深度和截断状态逐步显示。
+- 建语义绘制层剥离。半径三色、钟盘外圈、刻度、指针、齿轮齿、螺丝槽、fill/stroke AA 和最终调色独立开关。
+- 做 circle inversion 对照。原始 packing、鼠标反演、不同反演半径、与 `mod` 网格重复比较，说明它是反演几何而不是线性平铺。
+- 前端展示建议：提供 bend-configuration diagram、circle-membership stepper、semantic-drawing layer peel、inversion interaction preview、theme-remix presets 和“数学 packing 到语义图案/CC BY 4.0”提示。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000141-4s3GW2-Fractal_Explorer
 thumbnail: assets/love-top-1000/000141-4s3GW2-Fractal_Explorer/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_interactive_fractal_explorer_preview_gap
-draft_source: curation/generated/shaders/4s3GW2-Fractal_Explorer.md
 ```
 
 ## 视觉判断
@@ -20,7 +19,7 @@ draft_source: curation/generated/shaders/4s3GW2-Fractal_Explorer.md
 
 原始描述线索：MOUSE click to turn. WASD (or cursor keys) to move. SPACE/SHIFT for speed up. Camera movement is click and drag.
 
-本地当前没有稳定 render sample，知识库应优先引用缩略图和源码判断。它的学习价值在“交互相机 + feedback 状态 + 分形距离估计 + 材质采样 + 后处理”的组合，而不是单张静态图。
+本地当前没有稳定 本地样张，知识库应优先引用缩略图和源码判断。它的学习价值在“交互相机 + feedback 状态 + 分形距离估计 + 材质采样 + 后处理”的组合，而不是单张静态图。
 
 ## 代码理解
 
@@ -63,14 +62,7 @@ Fractal Explorer 是一个交互式分形空间漫游器。它用 Buffer A/B 保
 
 ## 局限
 
-- thumbnail: assets/love-top-1000/000141-4s3GW2-Fractal_Explorer/thumbnail.jpg
-- preview support limited by musicstream input
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
 
 ## 二次复查记录
 
@@ -81,6 +73,34 @@ Fractal Explorer 是一个交互式分形空间漫游器。它用 Buffer A/B 保
 - 资源与运行：metadata 中有 `musicstream`，但人工复查没有看到它成为主视觉路径的必要输入；更关键的运行条件是 keyboard/mouse 交互和多 pass feedback 状态。
 - 学习价值：适合作为“可漫游分形世界”的工程模板。后续做固定视角版本时，可以跳过 Buffer B 的键鼠状态，把相机 texel 改成常量；做交互版时则保留这一套状态 buffer。
 
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
+
+学习说明：
+
+Fractal Explorer 是一个交互式分形空间漫游器。它用 Buffer A/B 保存鼠标初始状态、相机位置、旋转和时间，再由 Image pass 对 fold/inversion 分形距离场做 raymarch，叠加阴影、法线、纹理材质和后处理。它适合放入“可探索分形世界 / 交互相机 / 多 pass 状态持久化 / fractal distance estimation”章节，而不是归为普通太空背景。
+
+学习要点：
+- 这篇要同时按“分形距离场”和“交互探索器”读：Buffer A/B 保存鼠标、键盘、相机位置和旋转，Image pass 才负责分形渲染。
+- `Map` 内部的重复 fold/inversion 把空间压回基本域，形成多层球形孔洞和可进入的分形结构。
+- `Scene` 做高步数命中搜索，`GetNormal/Shadow/DoLighting/Albedo` 再把抽象距离场转换成有深度、遮挡和高光的空间。
+- `TexCube` 用外部纹理给分形表面提供岩石/金属/腐蚀感，说明材质锚点能显著改善抽象几何的可读性。
+- musicstream 不是主视觉必要条件；更关键的是 keyboard/mouse 与 feedback state 是否按 Shadertoy 语义工作。
+
+练习方向：
+- 冻结 Buffer B 相机状态，直接在 Image pass 写死 `ro/rd` 或读取固定 texel，先做一个固定视角版本。这样可以把学习焦点放在 `Map/Scene/GetNormal` 的分形几何上，而不是一开始被键鼠状态和反馈 buffer 干扰。
+- 输出 `Map` 的距离、inside mask、迭代层级或孔洞强度调试图，观察 fold/inversion 如何把空间反复压回基本域。练习时记录几个参数变化前后的截图，帮助理解多层球形孔洞和可进入空间不是模型资源生成的。
+- 分别关闭 `TexCube` 纹理、阴影、AO/遮挡感和 `PostEffects`，每次只恢复一层。目标是确认哪些代码负责材质锚点，哪些负责深度，哪些负责镜头色调和暗角，避免把所有可信度都误归因给分形公式。
+- 单独写一个最小第一人称相机 feedback demo：Buffer 保存位置、朝向和时间，Image 只画简单网格或球体。等这个状态系统稳定后，再把它接回分形渲染，理解交互探索器的工程拆分。
+- 做“固定视角版”和“交互漫游版”的学习对照：同一套 `Map` 参数下，一个像公式展示，一个像可探索场景。用文档说明反馈状态、键盘鼠标输入和相机速度如何改变 shader 的学习体验。
+- 检查外部纹理和 musicstream 的实际视觉必要性，把核心链路拆成几何、材质、交互、后期四个模块。复刻时优先保证分形和相机状态，纹理资源可以换成本地自制材质图，音频只在确认被采样后再纳入视觉任务。
+- 增加 feedback-camera state viewer。显示 Buffer A 鼠标锁存、Buffer B 相机位置、旋转、速度、时间、键盘输入和固定 texel 状态。
+- 做 fractal-map inspector。展示 `Map` 的 fold/inversion 步骤、距离、inside mask、迭代层级、球形孔洞强度和固定视角切片。
+- 建渲染链路分层。分别显示 Scene 命中、normal、shadow、lighting、Albedo、TexCube 材质、PostEffects、barrel distortion 和最终画面。
+- 做固定视角/交互漫游对照。提供冻结相机、自动路径、键鼠漫游、状态重置、musicstream 无关性标记和纹理替换实验。
+- 前端展示建议：提供 camera-feedback buffer viewer、fold/inversion map debugger、fixed-vs-interactive mode switch、material/postprocess layer toggles、input-state reset tools 和“可漫游分形世界非普通太空背景”提示。
+
 ## 质量审计记录
 
 本条应从“分形形体”和“交互探索器”两个角度同时归档。前端主分类如果只落在 interaction-demo，会丢失它作为分形距离场范例的价值；如果只落在 abstract fractal，又会丢失它的相机状态系统。学习书中建议主线放在“分形距离场与空间折叠”，邻接章节链接到“交互相机与 feedback 状态”。
@@ -89,8 +109,3 @@ Fractal Explorer 是一个交互式分形空间漫游器。它用 Buffer A/B 保
 
 教学拆解应重点解释：fold/inversion 如何把空间坐标反复压回一个基本域，为什么 raymarch 会看到多层球形孔洞，三平面/立方体纹理如何给抽象表面提供材质锚点，以及 feedback camera 为什么能把静态分形公式变成“可学习的场景”。这类 shader 很适合做固定视角改写练习：先冻结 Buffer B 相机，再调整 `Map` 参数观察结构变化。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4s3GW2-Fractal_Explorer.md`
-- Local folder: `assets/love-top-1000/000141-4s3GW2-Fractal_Explorer`
-- Thumbnail: `assets/love-top-1000/000141-4s3GW2-Fractal_Explorer/thumbnail.jpg`

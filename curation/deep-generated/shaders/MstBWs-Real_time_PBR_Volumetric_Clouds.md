@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000142-MstBWs-Real_time_PBR_Volumetric_Clouds
 thumbnail: assets/love-top-1000/000142-MstBWs-Real_time_PBR_Volumetric_Clouds/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_volumetric_clouds
-draft_source: curation/generated/shaders/MstBWs-Real_time_PBR_Volumetric_Clouds.md
 ```
 
 ## 视觉判断
@@ -50,7 +49,7 @@ Pass 结构如下：
 - 步数较低，静帧可能有颗粒；提高质量会明显增加成本。
 - 云形主要由单张噪声纹理和阈值控制，缺少天气图、coverage map 或多层风场。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 拆出“球壳求交、密度函数、视线积分、太阳遮挡”四张学习图。
 - 比较它与简化 2D sky cloud shader 的成本和可控性。
@@ -64,11 +63,33 @@ Pass 结构如下：
 
 教学时要强调它是实时近似，不是严格物理模拟。它值得学习的是模块拆分：球壳范围、密度函数、主视线积分、太阳遮挡、大气散射、dither 和 tone mapping。Bayer 抖动用于掩盖低步数 banding；噪声贴图决定云形质量。它适合和简单 2D sky cloud 对照，让学习者理解体积云成本主要花在哪。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/MstBWs-Real_time_PBR_Volumetric_Clouds.md`
-- Local folder: `assets/love-top-1000/000142-MstBWs-Real_time_PBR_Volumetric_Clouds`
-- Thumbnail: `assets/love-top-1000/000142-MstBWs-Real_time_PBR_Volumetric_Clouds/thumbnail.jpg`
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：PBR、BRDF、粗糙度与金属度、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期。难度 4，定位：教程样本。
+
+学习说明：
+
+一个实时体积云学习案例。它把云层建成地球周围的球壳，在球壳内采 packed 3D noise 得到密度，再分别对视线散射、太阳可见性、体积光和大气散射做低步数积分，通过 Bayer dither 和 tone mapping 获得可实时运行的云海效果。
+
+学习要点：
+- 2D 噪声贴图可以按 z slice 偏移模拟 3D noise，适合 WebGL 体积效果。
+- 云层用球壳而不是平板，远景地平线更自然。
+- 主视线积分和太阳方向 shadowing 分离，成本可控且光照层次明显。
+- Bayer dither 能减少低步数体积积分的 banding。
+
+练习方向：
+- 第一阶段实现球壳范围。用 `rsi()` 对地球半径、云底和云顶球壳求交，画出视线进入/离开云层的距离、miss 情况和地平线附近的路径长度。先证明云层不是无限平板。
+- 第二阶段复刻 packed 3D noise。用一张 2D 噪声纹理按 z slice 偏移采样，重建 `Get3DNoise()`，再分别显示 1x、2x、7x、16x 频率和组合密度。确认噪声贴图是资源，不是主体图片。
+- 第三阶段调 `getClouds()` 密度模型。单独控制高度阈值、云底/云顶厚度、覆盖度、密度曲线和多频细节，输出云密度切片、沿 ray 采样曲线和最终 alpha。确认远景云海来自体积密度。
+- 第四阶段拆主视线积分与太阳遮挡。实现低步数 `calculateVolumetricClouds()`，再加入太阳方向 `getSunVisibility()`，比较只积分密度、加入遮挡、加入 Beer/powder/phase 的三版云体明暗。
+- 第五阶段加入大气与工程补丁。接入 `calcAtmosphericScatter()`、`calculateVolumetricLight()`、Bayer dither、tone mapping 和 gamma，记录低步数 banding、dither 噪声、地平线辉光和成本边界。
+- 第六阶段写生产缺口。把它定位为实时体积云学习案例：缺少天气图、coverage map、多层风场、多重散射和生产级 LUT。和 2D sky cloud、简单雾、路径追踪体积做对照，说明成本主要来自“视线积分 + 太阳遮挡”。
+
+- 增加球壳范围 inspector。显示相机 ray、地球半径、云底/云顶球面、entry/exit、miss、地平线路径长度和云层厚度，让用户先理解体积云不是无限盒子，而是包在行星外的一层可求交壳体。
+- 做 packed 3D noise 调试器。显示 2D 噪声贴图、z slice 偏移、1x/2x/7x/16x 频率、组合 density、height threshold 和 coverage mask，把“从 2D 纹理伪造 3D 云体”的数据路径拆清楚。
+- 建视线/太阳双积分面板。主视线 16 步 density、scattering、transmittance，太阳方向 12 步 visibility，Beer、powder、phase 各项逐层输出，用曲线解释亮边、暗部和体积阴影的来源。
+- 做大气与工程补丁剥离。Rayleigh/Mie sky、height fog、volumetric light、cloud shadow、Bayer dither、tonemap/gamma 和最终图逐层开关，避免学习者把所有效果误认为同一个“云公式”。
+- 前端展示建议：提供 cloud-shell intersection viewer、packed-noise slice inspector、view/sun integration graph、dither/banding compare、atmosphere/cloud layer peel 和“实时近似非生产天气系统”提示。
 
 ## 质量审计记录
 

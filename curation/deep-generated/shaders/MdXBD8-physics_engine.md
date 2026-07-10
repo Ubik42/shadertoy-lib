@@ -47,6 +47,32 @@ Buffer D 才真正施加结果：它读取碰撞点和 C 中的力，对相关 c
 
 手册中可把它定位成“Shadertoy 里用纹理模拟小型物理引擎”的代表。它和 `2D Cloth` 的共同点是状态都存在 buffer 像素中；区别是布料是局部距离约束，本篇是刚体姿态、碰撞点、分离轴、摩擦和冲量的组合。客观看，它不是生产级物理引擎，但作为理解 GPU feedback 如何承载复杂状态机，非常有价值。
 
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交。难度 5，定位：参考样本。
+
+学习说明：
+
+一个在 Shadertoy buffer 中实现的刚体方块物理引擎。它用 texture 像素存 cube 的位置、四元数、速度、角速度、碰撞点、分离平面和约束力，通过 Verlet/约束求解、摩擦锥和排斥力模拟 16 个立方体的碰撞堆叠，再用平面相交渲染方块。
+
+学习要点：
+- 多 buffer 可以当作小型 compute texture 使用，把每个物体/碰撞对映射到固定像素区域。
+- 刚体碰撞要同时存 collision points 和 separating plane，后续解力和穿透修正才有依据。
+- 渲染不必复杂；对物理 shader，状态布局和约束求解比画面材质更重要。
+
+练习方向：
+- 第一阶段先画状态纹理布局。标出每对 cube 的 `12x4` 碰撞点区域、候选分离平面区域、每个 cube 的位置、四元数、速度、角速度和上一帧力分别存在哪些像素，并写一张地址表，避免后续把 buffer 当普通颜色图理解。
+- 第二阶段从两个 cube 复刻 Buffer A。只生成碰撞点和 SAT 候选分离平面，把面-顶点方向、边-边叉乘方向、裁剪交点和无碰撞状态分别用颜色调试，先确认碰撞几何数据正确。
+- 第三阶段扩展到 Buffer B/C。Buffer B 从候选平面里选择最佳分离平面，并继承上一帧 C 的力作为初值；Buffer C 根据每个碰撞点的相对速度求约束力，再把切向分量限制到 friction cone。分别输出法向力、切向力、清零条件和摩擦锥截断。
+- 第四阶段让 Buffer D 只做状态推进。把约束力转成线速度和角速度冲量，加入穿透排斥、四元数旋转更新和重力；先保持两个 cube，再逐步增加到 4、8、16 个，观察堆叠稳定性和 GPU 差异。
+- 第五阶段把 Image pass 放到最后。只读取 Buffer D 的最终 cube 状态，用六个平面做 ray-box intersection 渲染；保留状态调试视图，对比“物理状态正确”和“渲染材质复杂”在这个案例中的优先级。
+- 最后记录边界：这是 fragment shader compute texture 风格的刚体约束求解学习样本，不是生产级物理引擎；不同 GPU、纹理精度和帧顺序会影响稳定性。
+- 增加 buffer atlas 查看器。按像素区域显示 cube state、collision pair `12x4`、candidate separating planes、previous forces、position/quaternion/velocity/angular velocity 地址表。
+- 做 Buffer A 碰撞几何调试。面-顶点候选、边-边叉乘轴、裁剪交点、48 个 collision points、30 个 separating planes 和无碰撞状态逐项可视化。
+- 建 B/C 约束求解面板。最佳分离面选择、上一帧力 warm start、相对速度、法向力、切向力、friction cone 截断和清零条件同屏显示。
+- 做 Buffer D 状态推进时间线。线速度冲量、角速度冲量、穿透排斥、重力、四元数更新、位置更新和不同 cube 数量的稳定性对比。
+- 前端展示建议：提供 compute-texture atlas、collision-pair debugger、constraint-force solver view、quaternion/state timeline、render-last toggle 和“GPU feedback 刚体学习样本/非生产物理引擎”提示。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 multi-buffer GPU feedback simulation / rigid body collision constraints / fragment-shader compute texture。它的价值不在画面，而在把 16 个立方体的刚体状态、碰撞点、分离平面和约束力全部塞进 Shadertoy buffer 像素。

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000460-MddGzf-Bricks_Game
 thumbnail: assets/love-top-1000/000460-MddGzf-Bricks_Game/thumbnail.jpg
 render_sample: artifacts/render-samples/MddGzf-Bricks_Game.png
 deep_status: reviewed_visual_and_code_bricks_game_state_sdf_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -65,17 +64,48 @@ Image pass 只负责渲染。它从 Buffer A 取状态，用 2D SDF 画边框、
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：P0 来自 Top 200 审计、交互游戏、多 pass feedback、keyboard 输入和 musicstream 缺口；需要区分真正影响玩法的输入与声明但未使用的音频槽。
+- 入库理由：高优先级，原因包括 Top 200 深读、交互游戏、多 pass feedback、keyboard 输入和音乐流缺口；需要区分真正影响玩法的输入与声明但未使用的音频槽。
 - Pass / 状态结构：Buffer A 是 14x14 游戏内存，第 0 行存 `txBallPosVel`、`txPaddlePos`、`txPoints`、`txState`、`txLastHit`，后续 13x12 区域存砖块可见性和击中时间；它读取上一帧 Buffer A、keyboard 和鼠标，完成 paddle 控制、最多 3 次 sweep collision、墙/挡板/砖块反弹、分数和胜负状态。Image 只读取 Buffer A，用 2D SDF 绘制砖块、球、挡板、边框、数字和碰撞 glow。
 - 资源判断：没有模型资源。外部音频流输入声明在 Image ch1，但源码未采样 `iChannel1`；画面和玩法真正依赖的是 Buffer A feedback、keyboard 和鼠标。该 musicstream 更像未参与视觉路径的背景/残留输入，不应阻塞本地视觉预览。
 - 教学定位：多 pass 2D 游戏案例，重点是 texel 状态内存、输入处理、sweep collision、状态写回和 2D SDF present。
-- 当前预览问题：默认截图只能看到初始或自动进行中的局面，不能覆盖键盘/鼠标控制、game over、restart 和 win state。
-- 后续排查动作：为预览器增加 scripted paddle/space 输入，导出初始、击砖、game over 三个状态；知识库拆“texel 游戏内存布局”“shader 内 sweep collision”“2D SDF 游戏 UI + glow”三个条目。
+- 预览边界：默认截图只能看到初始或自动进行中的局面，不能覆盖键盘/鼠标控制、game over、restart 和 win state。
+- 调试建议：为预览器增加 scripted paddle/space 输入，导出初始、击砖、game over 三个状态；知识库拆“texel 游戏内存布局”“shader 内 sweep collision”“2D SDF 游戏 UI + glow”三个条目。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿。难度 5，定位：综合案例。
+
+学习说明：
+
+一个完整的 Shadertoy 打砖块游戏。它把游戏逻辑压缩进 14x14 buffer 纹理，用 texel 当寄存器保存球、挡板、分数、胜负状态、碰撞时间和砖块状态；Buffer A 读取键盘/鼠标并做 sweep collision，Image pass 再用 2D SDF、bit 字体、阴影和 glow 渲染成可交互的霓虹打砖块界面。
+
+学习要点：
+- 这是多 pass 2D 游戏状态机案例，核心是 14x14 Buffer A 游戏内存，而不是单纯 Arkanoid 画面。
+- `txBallPosVel/txPaddlePos/txPoints/txState/txLastHit/txBricks` 是寄存器布局，逻辑层通过固定 texel 保存球、挡板、分数、胜负和砖块状态。
+- Buffer A 同时读取上一帧状态、keyboard 和 mouse，完成输入、重开、最多 3 次 sweep collision、分数和砖块写回。
+- `iPlane/iBox` 做移动圆盘与墙/挡板/砖块的连续碰撞，比先移动再重叠检测更适合高速球。
+- Image pass 只从状态纹理取数据，用 2D SDF、bit 字体和碰撞时间 glow 绘制界面；musicstream 不是玩法路径。
+
+练习方向：
+- 第一阶段可视化 14x14 游戏内存。直接显示 Buffer A 状态纹理，标注 `txBallPosVel`、`txPaddlePos`、`txPoints`、`txState`、`txLastHit` 和 `txBricks` 区域。先让学习者把 texel 当寄存器理解。
+- 第二阶段做最小状态机。只保存球位置/速度、挡板 x、分数和 game state，让 Image pass 只读状态绘制球、挡板和数字。这样先建立“逻辑 buffer 写状态，显示 pass 只呈现”的分层。
+- 第三阶段逐步加入砖块状态。把 13x12 砖块区域的 alpha/hit time 显示成调试图，再让 Image pass 用 hit time 做 glow、破碎或闪烁。练习重点是逻辑层状态如何驱动表现层反馈。
+- 第四阶段研究 sweep collision。把连续碰撞循环从 3 次降到 1 次，再和简单重叠检测对照，观察高速球穿砖、墙角漏碰和反弹方向错误。这个阶段解释为什么 shader 内小游戏也需要严肃碰撞处理。
+- 第五阶段覆盖 game state。手动设置 `txState` 为 start、playing、game over、win 和 restart，验证 Image pass 是否只根据状态绘制不同 UI。再接 keyboard/mouse/Space 输入，确认重开、移动和暂停行为。
+- 第六阶段写预览和音频边界。标明 musicstream 没有参与玩法或画面路径，完整演示需要 scripted paddle/space 输入覆盖初始、击砖、失败和胜利状态。源码 CC BY-NC-SA，公开复用需处理授权。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为 Shadertoy 多 pass 2D 游戏状态机案例。前端第一视图应直接显示 14x14 Buffer A 内存，把 `txBallPosVel`、`txPaddlePos`、`txPoints`、`txState`、`txLastHit` 和 `txBricks` 标出来。
+- 游戏逻辑和渲染要分开看：Buffer A 负责输入、状态、sweep collision、分数和砖块写回；Image pass 只读状态，用 SDF、bit 字体和 glow 呈现。前端应提供逻辑图和表现图对照。
+- sweep collision 是核心教学点。前端可以切换 3 次 sweep、1 次 sweep、简单重叠检测，显示高速球穿砖、墙角漏碰和反弹方向错误。
+- 交互状态需要 scripted input 覆盖：初始、击砖、game over、win、restart、鼠标控制和键盘控制。默认截图不能代表完整游戏行为。
+- 前端展示建议：做成“Bricks Game shader 内存调试台”，包含 14x14 状态纹理、寄存器表、collision sweep 可视化、砖块 alpha/hit time、SDF UI 分层、输入脚本状态和 musicstream 非玩法路径说明。
 
 ## 质量审计记录
 
 - 审计日期：2026-07-08
-- 审计结论：本条目已经完成源码与教学质量审计，可作为“Shadertoy 多 pass 2D 游戏状态机”案例进入教学手册；musicstream 缺口不应继续阻塞玩法和渲染结构学习。
+- 审计结论：本条目已经完成源码与教学质量审计，可作为“Shadertoy 多 pass 2D 游戏状态机”案例进入教学手册；音乐流缺口不应继续阻塞玩法和渲染结构学习。
 - 技术定位：核心是 14x14 Buffer A 游戏内存。`txBallPosVel`、`txPaddlePos`、`txPoints`、`txState`、`txLastHit` 和 `txBricks` 是寄存器布局；`iPlane` / `iBox` 做 sweep collision；Image pass 只读取状态纹理，用 2D SDF、bit 字体和 glow 渲染界面。
 - 运行依赖判断：Image metadata 有 SoundCloud musicstream，但源码未采样 `iChannel1` 音频；Buffer A 的 `iChannel1` 是 keyboard。玩法真正依赖上一帧 Buffer A、键盘、鼠标和时间步。
 - 预览风险：默认截图不能覆盖玩家输入、失误、重开和胜利状态。前端应将它标成“可静态预览 + 需要 scripted input 才能完整演示”的交互游戏。

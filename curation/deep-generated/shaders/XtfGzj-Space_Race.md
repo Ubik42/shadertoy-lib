@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000123-XtfGzj-Space_Race
 thumbnail: assets/love-top-1000/000123-XtfGzj-Space_Race/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_raymarch_vehicle
-draft_source: curation/generated/shaders/XtfGzj-Space_Race.md
 ```
 
 ## 视觉判断
@@ -55,17 +54,11 @@ Pass 结构如下：
 - 赛车不是模型资产，想替换车形需要改 SDF，而不是换 mesh。
 - 阴影、反射、HUD 和背景都在一个 pass 中，局部改动容易影响整体性能和画面稳定性。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 在本地预览中验证鼠标视角、自动镜头切换和 HUD 是否与原站一致。
 - 抽出 `path()` + `raymarch()` 的赛道模板，做一个更小的教学版。
 - 和其它“程序车辆 / 程序机械”条目建立交叉索引。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XtfGzj-Space_Race.md`
-- Local folder: `assets/love-top-1000/000123-XtfGzj-Space_Race`
-- Thumbnail: `assets/love-top-1000/000123-XtfGzj-Space_Race/thumbnail.jpg`
 
 ## 二次复查记录
 
@@ -86,6 +79,30 @@ Pass 结构如下：
 ### 学习建议
 
 读它时不要从第一行顺读。先单独理解 `path()`，再看 `de()` 如何把坐标转入赛道局部空间，然后看 `raymarch()` 的一次反射和 glow trap，最后再读 HUD 和行星背景。若要改成教学版，应该先砍掉 HUD、行星和反射，只保留 path、赛道、车体和发光管。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：星空、星云、行星与宇宙尺度、SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、Shader 内应用、小游戏、GUI 与文字系统。难度 5，定位：参考样本。
+
+学习说明：
+
+一个大型单 pass 太空赛车 raymarch shader。它用 `path()` 驱动赛道和相机，用 SDF/DE 写出车体、分形赛道、隧道和发光管，并在 `raymarch()` 中叠加一次反射、glow trap、星空、行星和 HUD，是学习复杂实时程序场景组织方式的参考。
+
+学习要点：
+- 同一条 path() 可以同时驱动镜头、主体运动、赛道坐标变换和 HUD 曲线，能让复杂场景保持同步。
+- glow trap 不需要真实体积光：在 raymarch 中记录到发光部件的最小距离，末尾按距离反推辉光即可。
+- 车体也可以是距离函数，不一定需要模型资源；但这种写法更难编辑和复用。
+- 用宏保留 LOW_QUALITY、NO_HUD 等分支，适合性能调试和本地兼容。
+
+练习方向：
+- 第一阶段只保留 `path()`。用它同时驱动车位置、相机跟随、赛道局部坐标和 HUD 曲线，输出中心线、切线、曲率、速度和局部坐标，确认所有系统共享同一条主线。
+- 第二阶段建立赛道局部空间。把世界点减去 `path(pos.z).xy` 后显示局部坐标、横向偏移和 z 方向进度，确认分形坑道、发光管、隧道段和车体都在同一局部路径语义下工作。
+- 第三阶段逐项打开 `de(pos)`。分形坑道、`tubes()` 发光管、`tunnel()` 周期段和 `carcarDE()` 车体距离分别开关，显示当前最近对象、距离值、材质 id 和步数。大型单 pass 场景必须能拆最近距离来源。
+- 第四阶段实现 glow trap。单独显示 `minT/minL`，观察 raymarch 过程中记录到发光管或涡轮的最小距离如何在末尾反推辉光，而不是做真实体积光。这个技巧适合低成本赛道灯带和引擎尾焰。
+- 第五阶段控制复杂度。命中车体时加入一次反射，再比较无反射、有反射、关闭 HUD、关闭行星背景、关闭星空四种版本，理解核心赛道层和演出包装层的关系。
+- 第六阶段做教学版裁剪。用 `LOW_QUALITY`、`NO_HUD` 等宏或自定义开关整理一个最小版本：path + 赛道 + 车体 + 发光管；再逐层恢复背景、反射、行星和 HUD。
+- 第七阶段做性能/可读性表。记录不同质量宏下的步数、反射开关、glow trap、HUD 和背景成本，并观察画面最先丢失的是速度感、空间感还是演出感。
+- 第八阶段写工程边界。车体是程序 SDF，不是模型资产；全局变量耦合很高，工程化前应拆清 `path/de/raymarch/shade/HUD/background` 边界。
 
 ## 质量审计记录
 

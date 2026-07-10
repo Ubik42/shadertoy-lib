@@ -9,7 +9,7 @@ local_folder: assets/love-top-1000/000116-XXscRs-Polar_Grid_Raymarch_Traversal
 thumbnail: assets/love-top-1000/000116-XXscRs-Polar_Grid_Raymarch_Traversal/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md
+manual_focus: polar_grid_traversal_sdf_hybrid
 ```
 
 ## 视觉判断
@@ -24,22 +24,17 @@ draft_source: curation/generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md
 
 ## 代码理解
 
-代码结构是 Common + Buffer A + Image。Common 提供 BRDF、SDF、采样与几何辅助；Buffer A 做主 raymarch/traversal 渲染并把深度写到 alpha；Image pass 读取 Buffer A 做 bokeh / depth-of-field。
+代码结构是 Common + Buffer A + Image，但学习主线在 Buffer A。Common 只提供 `BRDF()`、GGX 分布/遮蔽项和 `smax()`；Buffer A 负责极坐标 cell 计算、混合步进、材质光照和深度输出；Image pass 只读取 Buffer A 的颜色与 alpha 深度做焦外模糊。
 
-核心函数不是单一 `map()`。`getGrid()`、`rayLine()`、`rayCircle()` 用来计算 ray 与极坐标 cell 边界的关系；`map()` 既返回局部 SDF 距离，也更新全局 cell crossing distance `gCD`；`rayMarch()` 使用 `t += min(d*.9, gCD)`，把普通 sphere tracing 和 cell traversal 约束结合起来。
+核心不是普通 `map()`。`getGrid(inout p)` 先按 `length(p)` 得到径向 ring id `iR`，再令 `aNum = max(floor(iR*3.), 1.)`，让外圈拥有更多角向分段。每个 ring 还有随时间变化的 `gRot`，所以 cell 本身在转动；随后用 `atan` 得到极角 `a`，把角度量化成 angular id `ia`。这一步得到的是“当前点属于哪个极坐标格子”，不是几何表面距离。
 
-- GLSL 行数：1108
-- GLSL 字节数：36650
-- 主要函数名：`BRDF`, `D_GGX`, `DpthFld`, `G1_GGX_Schlick`, `G_Smith`, `bokeh`, `calcAO`, `circleIntersect`, `cosDir`, `getGrid`, `hash11B`, `hash21`, `hash23`, `hash31`, `hm`, `mainImage`, `map`, `normal`, `opExtrusion`, `rayLine`, `rayMarch`, `render`, `rot2`, `sBoxS`, `sign2`, `smax`, `smin`, `softShadow`, `tex3D`
+`map(q3)` 同时做两件事。第一件事是计算 cell traversal 的安全步长：外圆和内圆边界用 `circleIntersect(q3.xz, rdXZ, vec2(0), r)` 求交，两条径向边界用 `rayLine(q3.xz, gRd.xz, vec2(0), n)` 求交；四个候选距离取最小后写入全局 `gCD = t + .0015`。第二件事才是构造当前格子的实体：根据 ring/id 去采 `hm(rCoord)` 得到块高，用局部极坐标把环形 cell 转成近似矩形截面，`smax()` 裁出 wedge 边界，`opExtrusion(d2, q3.y - h/2., h/2., 0.)` 把 2D cell 挤出成有高度的柱块。`HOLES` 分支还会用 `hash21(rCoord)` 随机掏空一些 cell。
 
-- bufferReads: 0
-- textureSamples: 3
-- loops: 6
-- noiseMentions: 7
-- raymarchMentions: 8
-- sdfMentions: 15
-- lightingMentions: 28
-- derivativeMentions: 2
+`rayMarch()` 的关键句是 `t += min(d*.9, gCD)`。`d` 是离当前局部 SDF 表面的距离，`gCD` 是沿当前 ray 到下一个 polar cell 边界的距离。只用 `d` 可能一步跨过 cell 边界，导致下一次 `map()` 在错误 cell 中求距离；只用 traversal 又不知道 cell 内部的挤出几何在哪里。两者取最小，就把 sphere tracing 的表面推进和空间分区的边界推进绑在一起。
+
+命中后，`render()` 保存 `gP/gID` 作为局部材质参数。颜色不是 traversal 的核心：它用 `tex3D()` 做三向纹理投影，用 `BRDF()` 做近似 Cook-Torrance/GGX，用 `softShadow()` 和 `calcAO()` 增强接触阴影。Buffer A 最后输出 `vec4(col, t)`，alpha 通道就是相机到命中的距离。
+
+Image pass 的 `bokeh()` 是表现层。它从 `texture(iChannel0, uv).w` 取深度，按焦点 `sqrt(10.)` 和 `coc=.8` 算模糊半径，再用 96 次 golden-angle/Fibonacci 样本做亮斑增强。它能让画面更像镜头，但不参与 polar traversal；学习时应先关掉 Image pass 或直接看 Buffer A。
 
 Pass 结构如下：
 
@@ -62,15 +57,16 @@ Polar Grid Raymarch Traversal 是一个极坐标网格 traversal 与 SDF raymarc
 - 极坐标 cell 可用于径向城市、环形机械结构、放射状地形和仪表盘式 3D 网格。
 - 主 pass 写深度，后处理 pass 做 bokeh，是 Shadertoy 中组织 DOF 的实用方式。
 - BRDF/纹理/DOF 都是表现层，学习时应先把 traversal 主线拆清。
+- 用全局变量传递 `gRd/gCD/gID/gP` 不够工程化，但在 Shadertoy 单文件里能把“距离估计”和“cell 边界估计”连接起来，读源码时要特别追踪这些隐式状态。
 
 ## 局限
 
 - 代码体量大，BRDF、纹理和 DOF 会干扰阅读；初学者应先只看 grid traversal 与 `gCD`。
 - 它不是通用极坐标 DDA 库，而是面向当前 radial extrusion 场景的工程实现。
 - DOF 后处理依赖 Buffer A 写出的深度，本地改 pass 时要保留 alpha/depth 语义。
-- 源码复杂，后续如果作为生成参考，应先抽出最小 polar cell stepping 示例。
+- `gCD` 依赖 `map()` 内部根据当前 `gRd` 写全局状态，提取成库时应改成显式返回结构，避免 normal/AO/shadow 重入调用时读者误解。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 把 `getGrid`、`rayLine`、`rayCircle` 和 `gCD` 抽成独立教学卡。
 - 做一个无材质/无 DOF 的最小 polar traversal demo，和普通 voxel DDA 对照。
@@ -84,29 +80,53 @@ Polar Grid Raymarch Traversal 是一个极坐标网格 traversal 与 SDF raymarc
 
 源码关键路径：
 
-- Common 实现 Cook-Torrance / GGX 风格 BRDF，供 Buffer A 的材质光照使用。
-- Buffer A 的 `getGrid()`、`rayLine()`、`rayCircle()` 负责极坐标格子的直线边界与圆形边界求交。
-- `map()` 不只是普通 SDF，它还计算当前 ray 到下一个 polar cell wall 的距离 `gCD`，让 raymarch 步长可以被格子边界裁剪。
+- `getGrid()` 是分类器：径向距离给 `iR`，极角给 `ia`，`aNum=floor(iR*3.)` 让越外圈角向分段越多，`gRot` 让每圈按自己的节奏旋转。
+- `circleIntersect()` 处理内/外圆边界，`rayLine()` 处理 wedge 的两条径向边界。四个边界距离合成 `gCD`。
+- `map()` 不是纯 SDF。它先更新 `gCD`，再用 `hm()`、局部极坐标、`smax()` 和 `opExtrusion()` 生成当前 cell 的挤出块。
 - `rayMarch()` 每步使用 `t += min(d*.9, gCD)`，这是“距离场推进 + cell traversal 约束”的关键。
-- 表面高度来自 `hm()` 和纹理采样，格子块被 `opExtrusion()` 拉成不同高度的径向柱块。
+- `normal()`、`softShadow()`、`calcAO()` 都会重新调用 `map()`，所以 `gRd` 要在主 ray 和 shadow ray 前设置成对应方向。
 - Buffer A 最终输出 `vec4(col, t)`，alpha/w 通道保存场景距离。
-- Image pass 的 `bokeh()` / `DpthFld()` 读取深度，做多样本焦外模糊。
+- Image pass 的 `bokeh()` 读取深度，使用 golden-angle 采样做焦外模糊；注释里的 `DpthFld()` 是较早的简单 DOF 版本，当前主路径用 `bokeh()`。
 
 可学习点：
 
 - 这条适合学习非笛卡尔网格 traversal：极坐标 cell 有两条径向线边界和两条圆边界。
 - raymarch 与 traversal 并不是互斥关系；这里用 SDF 负责表面，用 cell boundary 控制安全步长。
 - 深度写入 buffer 再后处理，是 Shadertoy 里实现 DOF 的常见工程结构。
+- 真正可复刻的最小版本可以只保留 `getGrid/circleIntersect/rayLine/gCD/rayMarch`，先用纯色块验证边界限步，再逐步加高度纹理、AO、BRDF 和 DOF。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md`
-- Local folder: `assets/love-top-1000/000116-XXscRs-Polar_Grid_Raymarch_Traversal`
-- Thumbnail: `assets/love-top-1000/000116-XXscRs-Polar_Grid_Raymarch_Traversal/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积。难度 5，定位：参考样本。
+
+学习说明：
+
+Polar Grid Raymarch Traversal 是一个极坐标网格 traversal 与 SDF raymarch 混合案例。它把径向线和圆弧构成的 polar cell 当作空间分区，用 `gCD` 约束 raymarch 步长，避免跨过 cell 边界；局部几何则由高度函数、纹理和 `opExtrusion()` 挤出成不同高度的径向柱块。Buffer A 输出颜色和深度，Image pass 再用深度做 bokeh/DOF。
+
+在学习地图里，它应该和 voxel DDA、Sparse grid marching、Quadtree Prisms、Snub Polygon Raymarch Traversal 放在一起。它的价值是说明：raymarch 和 grid traversal 可以协作，SDF 负责局部形体，cell boundary 负责安全前进。
+
+学习要点：
+- `getGrid()` 用径向 ring id 和角向 id 定义 polar cell，外圈角向分段更多，每圈还可随时间独立旋转。
+- `circleIntersect()` 处理内外圆边界，`rayLine()` 处理两条径向边界，四类 crossing distance 合成 `gCD`。
+- `map()` 不是纯 SDF：它先更新 `gCD`，再用高度函数、局部极坐标、`smax()` 和 `opExtrusion()` 生成当前 cell 的挤出柱块。
+- `rayMarch()` 的 `t += min(d*.9, gCD)` 是混合算法核心，让 SDF 表面距离和 polar cell 边界共同约束步长。
+- Buffer A 输出 `vec4(col,t)`，Image pass 的 bokeh 只消费深度做镜头效果；学习 traversal 时应先关闭 DOF 和复杂 BRDF。
+
+练习方向：
+- 第一阶段做最小 polar traversal。只显示 ring id、angle id、cell 边界和每圈旋转量，先把极坐标格子分类器调清楚。
+- 第二阶段拆边界距离。分别输出内圆、外圆、左径向线、右径向线的 crossing distance，再合成 `gCD` 调试图，记录 ray 方向变化时哪条边界成为限制。
+- 第三阶段比较步进规则。将 `t += min(d*.9,gCD)` 改成只用 `d`、只用 `gCD` 和混合三种版本，比较跨 cell 漏判、卡边界和无法命中局部形体的问题。
+- 第四阶段先用纯色几何。用纯色挤出柱块替代 BRDF/纹理，确认 traversal 主线后再逐层加入高度纹理、AO、shadow、反射和材质状态。
+- 第五阶段工程化状态返回。把 `gCD/gID/gP/gRd` 这类全局状态改写成显式返回结构伪代码，理解 Shadertoy 写法和工程接口的差异。
+- 第六阶段拆后处理接口。保留 Buffer A 深度 alpha，单独实现简化 bokeh pass，理解主渲染与镜头后期的接口。
+- 第七阶段写学习排序。学习 traversal 时先关闭复杂 DOF 和 BRDF；它应与 voxel DDA、Sparse grid marching、Quadtree Prisms 对照。
+- 做 polar cell 走格表：记录当前 ring id、angle id、内圆边界距离、外圆边界距离、两条径向边界距离和最终 `gCD`。极坐标 traversal 的难点是边界类型不同，表格能把它讲清楚。
+- 对比笛卡尔 DDA 和 polar traversal：同一条 ray 分别显示经过的 voxel cell 与 polar cell，观察圆弧边界和径向边界如何改变步进节奏。这样能把它和普通体素遍历放在同一学习坐标系里。
+- 做重入风险说明：normal、AO、shadow 调用 `map()` 时如果依赖全局 `gCD/gID`，需要明确哪些值只对主 ray 有意义。工程化时应把 traversal 数据和纯距离查询拆开。
 
 ## 质量审计记录
 
 - 分类确认：应归入 voxel/grid traversal 与 SDF raymarch 混合技术章节。早期草稿把它归到后处理不准确，主线是 polar cell 边界约束步进，Image pass 的 bokeh 是后处理层。
-- 技术可信度：二次复查已纠正核心路径：`getGrid`/`rayLine`/`rayCircle`、`gCD`、`t += min(d*.9,gCD)`、`opExtrusion` 和深度 DOF。需要后续补更细的人工源码解释，因为当前前半段仍保留机器草稿。
+- 技术可信度：已按源码重读并补齐核心路径：`getGrid`、`circleIntersect`、`rayLine`、`gCD`、`t += min(d*.9,gCD)`、`opExtrusion`、`gP/gID` 材质状态和深度 DOF。当前文档可作为教学手册的极坐标 traversal 样本。
 - 学习价值：适合讲非笛卡尔网格 traversal。读者能看到 raymarch 和 grid traversal 可以协作，不必二选一。
 - 对照关系：可与 Sparse grid marching、Quadtree Prisms、voxel DDA 和 Polar/spiral SDF 案例对照；本例代表极坐标网格安全步进。

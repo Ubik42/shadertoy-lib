@@ -47,11 +47,35 @@ deep_status: reviewed_visual_and_code
 
 最终棋盘反相只是 demo 配色，不是裂纹算法本身。教学中应把它拆成三层：Voronoi border distance 产生裂缝骨架，FBM domain warp 破坏直线人工感，多层缩放叠加生成粗细层级。这样读者可以把同一裂纹骨架迁移到石材、干土、冰裂或陶瓷釉裂。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：Voronoi border、crack mask、fbm22 warp、多层裂纹、程序 marble、材质纹理。
 - 手册中应区别 `voronoi` 最近中心距离和 `voronoiB` 边界距离。
 - 可补一个参数表，解释 `CRACK_slope/width/profile/depth` 各自控制什么。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体。难度 3，定位：核心样本。
+
+学习说明：
+
+一个 Voronoi 裂纹 marble 纹理。它用 FBM 向量场扭曲 Voronoi 单元边界，再多层叠加裂纹深度，并按块状 id 切换黑白底色，得到分形化的石材裂纹。
+
+学习要点：
+- Voronoi 边界天然适合做裂纹，距离到边界可直接转为 crack mask。
+- 在 Voronoi 采样前做 FBM domain warp，可以避免人工感直线裂缝。
+- 多层裂纹深度能生成主裂缝和细裂缝的层级。
+- tile id/hash 可用于棋盘配色、材质随机或局部参数变化。
+
+练习方向：
+- 先实现普通 Voronoi F1，再实现 `voronoiB` 的 cell border distance，确认裂纹来自边界距离而不是最近点距离；把最近中心和边界距离分开可视化。
+- 用 `CRACK_width`、`CRACK_slope`、`CRACK_profile` 把 border distance 压成 crack mask，并分别调试粗细、硬度和衰减；这些参数决定裂缝是细线、宽沟还是软边纹。
+- 在 Voronoi 采样前加入 `fbm22` domain warp，比较直线人工裂缝和扭曲自然裂缝；warp 强度太大会破坏 cell 结构，太弱则过于机械。
+- 用 `CRACK_depth` 叠多层裂纹，每层旋转/缩放坐标，形成主裂缝和细裂缝层级；单独输出每层裂纹和最终合成。
+- 去掉黑白棋盘 demo 配色，改成石材、干土、冰裂三种 palette，验证算法骨架可迁移；棋盘反相只是展示手段，不是算法本体。
+- 扩展一版法线/高度图：把 crack mask 转成凹陷高度，再用差分生成 normal，观察从 2D 纹理到材质的缺失环节。
+- 与真实 Voronoi cell texture、普通 noise crack、手绘 crack mask 做对照，说明边界距离裂纹的优势和重复风险。
+- 文档中标注源码许可未明，当前仍是纯 2D 纹理，没有厚度、真实石材 BRDF 或物理断裂；学习重点是 Voronoi border distance + domain warp + layered cracks。
 
 ## 质量审计记录
 

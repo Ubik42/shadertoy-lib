@@ -47,11 +47,38 @@ deep_status: reviewed_visual_and_code
 
 距离步进使用 `d=.01+abs(length(p.xz)+p.y*.3-.5)/7.`，可理解为一个被扰动的空心锥/火焰壳距离。颜色累积 `O += (sin(z/3.+vec4(7,2,3,0))+1.1)/d`，越靠近壳面越亮，`sin` 相位给出黄橙红层次，最后 `tanh(O/1e3)` 做 HDR 压缩。独特亮点是它展示了 2D turbulence 技法如何迁移到 3D 采样空间。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中与 Combustible Voronoi、Noise animation Lava/Flow 对照，区分 2D texture fire、3D raymarched fire、Voronoi smoke fire。
 - 可补“cosine turbulence 替代噪声”的短代码技巧。
 - 前端标签建议补 compact-3d-fire、cosine-turbulence、distance-glow-accumulation、tanh-tonemap。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线。辅助关联：性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM。难度 3，定位：案例样本。
+
+学习说明：
+
+一个 340 字符级 3D 火焰 raymarch。它在射线采样点上做高度相关旋转、向上扩展和多频 cosine turbulence，再按距离倒数累积暖色 glow，生成一束卷曲的金色火柱。
+
+学习要点：
+- 高度相关的 `xz` 旋转能让火焰自然扭转，并帮助形成向上卷曲的火舌轮廓。
+- 多频 cosine turbulence 是短代码里替代噪声纹理的有效办法，频率递增时能快速制造 3D 湍流感。
+- 按距离倒数累积发光适合短小火焰和能量柱。
+- 与 2D flow noise 火焰对照时，它展示了同类视觉如何迁移到 3D raymarch。
+- `tanh` 压缩让距离倒数累积的高亮保持金黄火焰质感，而不是直接爆白。
+
+练习方向：
+- 先写 50 步固定上限的 raymarch，把像素坐标转成相机射线采样点，并只画一个相机前方的空心锥/火焰壳距离场。这个阶段不要加入 turbulence，只用灰度显示“壳越近越亮”，确认火焰的基础体积来自 3D 空间中的采样，而不是 2D 贴图滚动。
+- 对采样点做高度相关 `xz` 旋转和高度缩放，单独输出扰动前后的横截面。高度越高，火焰越窄、越扭转、越向上拉伸；如果把高度项关掉，画面会退化成普通球形雾团或柱状光雾。这个对照能解释短代码为什么只用少量变换就有“火舌向上卷”的方向感。
+- 加多频 cosine turbulence，从 1 层、3 层到完整频率递增循环逐步比较。它没有采样噪声纹理，而是用不同频率的 `cos` 波叠加出伪湍流；频率升高后，高层火焰边缘会出现卷曲和撕裂感。练习时可以把每层 turbulence 单独可视化，观察哪些频段负责大形，哪些负责细碎火花。
+- 用扰动后的壳距离同时控制步长和亮度分母，记录距离过小、步长过大、采样数不足时会出现的爆亮、断层和闪烁。这个 shader 的发光感来自距离倒数累积，因此数值非常敏感；调试时要给亮度分母加下限，并观察固定步数下近距离区域如何更容易过曝。
+- 最后按深度相位给出黄、橙、红暖色层次，并用 `tanh` 做高光压缩。把它和 2D flow-noise 火焰放在一起对照：2D 火焰主要靠屏幕纹理流动制造形状，3D 版本则能在相机移动和截面变化中保留体积感。复用时应把它标为 compact volumetric fire / code-golf 思路，而不是物理燃烧模拟。
+- 增加短码展开面板。把原式拆成 ray setup、height twist/scale、cosine turbulence、shell distance、glow accumulation、tanh tonemap 六段，避免直接读压缩变量。
+- 做高度截面调试。显示不同 `p.y` 高度下的 xz 横截面、旋转角、缩放因子和壳距离，说明火焰向上变窄和卷曲的来源。
+- 建 cosine turbulence 频谱剥离。每个频段单独输出位移向量和最终火焰差分，区分低频大火舌与高频边缘撕裂。
+- 做数值稳定性视图。显示距离分母、每步亮度贡献、累计 HDR 值和 tonemap 后值，标记爆亮、断层、采样不足的危险区域。
+- 前端展示建议：提供 code expansion、height cross-section、frequency toggles、distance/glow heatmap、2D-vs-3D fire compare 和“视觉近似非燃烧模拟”提示。
 
 ## 质量审计记录
 

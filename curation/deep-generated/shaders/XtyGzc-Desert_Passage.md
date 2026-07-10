@@ -45,11 +45,37 @@ deep_status: reviewed_visual_and_code
 
 材质层次值得拆开讲。第一层是 SDF 大形，第二层是 `cellTile` 和 trigonometric noise 的函数 bump，第三层是 `tex3D` 三向纹理与贴图 bump。最后的 mist 不是全局雾常数，而是沿 ray 采几层便宜三角噪声，让远处洞道更像有粉尘。它是一条很好的“场景 shader 如何把大形、表面、空气、相机绑在一起”的案例。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：路径隧道、gyroid 洞穴、cellular 岩壁、tri-planar bump、粉尘雾、暖色峡谷。
 - 手册中应拆成 `shared path`、`cave SDF`、`surface detail`、`mist/light` 四层讲。
 - 可与无限重复 tunnel 区分：本条更强调自然洞穴的局部路径和材质层。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM。难度 4，定位：核心样本。
+
+学习说明：
+
+一个沿正弦路径前进的沙漠洞穴 raymarch 场景。它用 gyroid 生成洞体，用快速 cellular tile 破坏洞壁规则性，再通过路径同步相机、岩石纹理 bump、雾和暖色光照做出沙岩通道的深度感。
+
+学习要点：
+- 通道类场景要让 camera path 和 SDF path 使用同一函数，转弯才自然。
+- 直接 raymarch 高成本 Voronoi 前，可用固定多对象 tile 近似 cellular 岩壁。
+- 地形/洞穴适合把 SDF 大形、函数 bump、纹理 bump 分成三层处理。
+- 雾和天光反射能掩盖远处 marching 误差，并增强尺度感。
+- `path(z)` 同时绑定 camera、lookAt 和 `map` 局部坐标，是通道场景成立的结构核心。
+- gyroid 主洞体、cellular tile、三向贴图和粉尘雾是层层廉价近似，不是物理峡谷模拟。
+
+练习方向：
+- 第一阶段先实现共享 `path(z)`。让相机 origin、lookAt 和 `map` 中的局部坐标都使用同一条正弦路径，在 debug 视图中画出路径偏移；确认转弯时镜头和洞体同向运动。
+- 第二阶段构造通道大形。用 gyroid-like 函数做天然洞体，再叠加椭圆通道、地面、屋顶截断和局部宽窄变化；分别输出主洞体、截断项和最终距离。
+- 第三阶段加入低成本 cellular 细节。实现无 hash 的固定四对象 `cellTile`，用它破坏洞壁规则性；和完整 Voronoi 做概念成本对比，观察重复 tile 在远近视角下何时变得可见。
+- 第四阶段分层处理表面细节。先只看 SDF 大形，再加入函数 bump，最后加入三平面岩石贴图 bump；比较三层分别影响 silhouette、近景粗糙度和材质微细节。
+- 第五阶段加入光照和雾。实现 soft shadow、AO、暖色天光、远处粉尘 mist 和洞口亮度，沿 ray 累积低成本雾；记录雾如何增强深度并遮住远处 marching 误差。
+- 第六阶段测试路径依赖。把相机改成自由视角或偏离 path，检查穿模、构图崩坏和洞体转弯失配；这一步能说明 path 本身就是场景设计的一部分。
+- 第七阶段做主题变体。保留 path-synchronized 通道结构，把材质从沙岩改成冰洞、矿洞、外星生物腔体或金属通风道，观察 gyroid/cell/bump 三层如何迁移。
+- 最后把它归为 path-synchronized procedural cave：共享路径、大形 gyroid、低成本 cellular、分层 bump、粉尘雾是核心，不是物理峡谷模拟。
 
 ## 质量审计记录
 

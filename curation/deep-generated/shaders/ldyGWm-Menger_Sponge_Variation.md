@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000146-ldyGWm-Menger_Sponge_Variation
 thumbnail: assets/love-top-1000/000146-ldyGWm-Menger_Sponge_Variation/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_fractal_reflection
-draft_source: curation/generated/shaders/ldyGWm-Menger_Sponge_Variation.md
 ```
 
 ## 视觉判断
@@ -75,9 +74,8 @@ Menger Sponge Variation 是一个木纹化的 Menger 分形走廊。它用四层
 - 分形结构容易 alias，尤其在远处中心孔洞区域。
 - 反射不是物理正确，只是二次短 raymarch 的视觉补光。
 - 作者注释也提醒 lighting 是即兴调出来的，不应当作严谨 PBR 示例。
-- thumbnail: assets/love-top-1000/000146-ldyGWm-Menger_Sponge_Variation/thumbnail.jpg
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可与 Menger Journey、Fractal Cave、Mandelbulb、wood material 条目关联。
 - AI 检索时应把它归为 fractal SDF + materialized procedural structure，而不是普通木墙室内场景。
@@ -90,11 +88,40 @@ Menger Sponge Variation 是一个木纹化的 Menger 分形走廊。它用四层
 
 教学时可以把它拆成三层练习：先只写 Menger void-cube map，观察孔洞尺度；再加入 tri-planar 材质，让分形表面有物质感；最后加入短反射和路径相机，得到“穿行空间”。需要注意它对输入木纹依赖明显，远处孔洞也容易 alias。它适合提供“分形结构材质化”的方法，不适合作为真实建筑结构或物理反射范例。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/ldyGWm-Menger_Sponge_Variation.md`
-- Local folder: `assets/love-top-1000/000146-ldyGWm-Menger_Sponge_Variation`
-- Thumbnail: `assets/love-top-1000/000146-ldyGWm-Menger_Sponge_Variation/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照。难度 4，定位：核心样本。
+
+学习说明：
+
+Menger Sponge Variation 是一个木纹化的 Menger 分形走廊。它用四层改造过的 void-cube 公式生成重复孔洞结构，再通过 tri-planar 木纹、AO、软阴影和一次廉价反射把抽象分形变成可读的木质空间。适合学习“分形 SDF 如何材质化”和“反射不完整但视觉足够”的取舍。
+
+学习要点：
+- 这篇的核心是“分形 SDF 如何材质化”：Menger 结构、木纹 tri-planar、AO/阴影和廉价反射共同把数学孔洞变成木质空间。
+- `map` 中几层 void-cube 不是机械重复：前两层负责大孔洞骨架，第三层二分细分带来非标准块状变化，第四层补近景小孔洞。
+- Menger 类距离场可以逐层 `max` 叠加挖洞，每层尺度不必严格除以 3，关键是每层承担清晰视觉尺度。
+- `tex3D` tri-planar 适合无显式 UV 的分形内部表面，比手写展开更稳定。
+- `normal/calculateAO/softShadow` 让木块孔洞有接触暗部，是“可进入空间”成立的基础。
+- `refTrace` 只走 16 步并低权重混回主色，说明反射可以作为视觉补光而非物理正确路径。
+- 远处命中阈值随距离增大能减少深处过采样，但会让中心细孔更容易 alias。
+
+练习方向：
+- 先只实现第一层 void-cube Menger map，用灰度显示大孔洞骨架，并单独输出当前层的局部 `fract/mod` 坐标。不要急着上材质，先确认挖洞公式的尺度和中心十字空洞可读。
+- 逐层加入第二、第三、第四层，分别标注它们对大结构、二分非标准变化和近景小孔洞的贡献，避免把“多迭代”笼统理解成细节增加。每一层都要写清它在画面里服务的尺度。
+- 对每层挖洞输出一张 mask 或 distance contribution 图，说明 Menger 类结构可以按视觉尺度设计，而不必严格遵守标准三分递归。这个案例的价值在于“变体分形”如何为了观感调整公式。
+- 加入 tri-planar 木纹贴图，比较纯色分形、单平面贴图和 tri-planar 贴图的空间读感，观察无 UV 分形表面如何获得材质方向。要把木纹贴图贡献和几何孔洞贡献分开评价。
+- 加 AO、soft shadow、四面体法线和随距离放宽命中阈值，记录画质、性能、反走样和远处孔洞 alias 的取舍。分形隧道的空间感很依赖接触暗部，否则孔洞会像平面花纹。
+- 最后加入 16 步短反射，并和无反射、长步反射比较视觉收益，明确它是低权重视觉补光而非物理正确镜面反射。记录反射在深处隧道里提供的亮度和空间重复感，而不是把它写成完整光追。
+- 做一张“数学分形白模 -> 木纹材质 -> AO/阴影 -> 短反射 -> 路径相机”的阶段图，解释抽象结构如何变成可进入空间。这个阶段图适合放进教学书，帮助读者按层复现。
+- 文档中标注纹理对木质观感影响很大，源码许可未明；学习重点是分形 SDF 材质化和视觉取舍。分类上应放进分形空间/材质化，而不是只按 Menger 公式或建筑室内归类。
+
+## 学习拆解与前端展示补充
+
+- 学习入口应是“分形结构如何材质化成空间”。这篇不应只按 Menger 公式阅读，而要把 void-cube 几何、tri-planar 木纹、AO/阴影、短反射和穿行相机一起看，理解数学形体如何变成可进入的木质隧道。
+- 前端应提供四层几何开关：第一层大孔洞、第二层骨架强化、第三层二分变体、第四层小孔洞。每层独立显示 distance/mask contribution，帮助用户看到每一层承担的视觉尺度。
+- 材质拆解建议包括纯色白模、木纹 tri-planar、AO、soft shadow、短反射、最终合成。对无显式 UV 的分形表面来说，tri-planar 是关键教学点，应展示三个投影平面的权重。
+- 可交互参数建议包括迭代层开关、整体尺度、命中阈值倍率、木纹缩放、AO 强度、阴影步数、反射步数和反射混合权重。反射步数从 0 到 16 的变化能直观看出“廉价反射”的收益和边界。
+- 前端展示建议：详情页做“白模到材质”的阶段条，点击每一阶段同步切换画面和源码高亮；另加远处中心孔洞的 alias 风险提示和纹理依赖标记，避免把它误读成纯数学分形示例。
 
 ## 质量审计记录
 

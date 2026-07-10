@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000151-XdVGWt-Homecomputer
 thumbnail: assets/love-top-1000/000151-XdVGWt-Homecomputer/thumbnail.jpg
 render_sample: artifacts/render-samples/XdVGWt-Homecomputer.png
 deep_status: reviewed_visual_and_code_audio_input_cc_by_nc_sa_3
-draft_source: curation/generated/shaders/XdVGWt-Homecomputer.md
 ```
 
 ## 视觉判断
@@ -57,11 +56,34 @@ Homecomputer 是一个 SoundCloud 音乐可视化 shader。它把音频频谱先
 ## 二次复查记录
 
 - 复查日期：2026-07-02
-- 队列原因：P0 来自 musicstream 缺口、rights-risk-review、多 buffer feedback 和音频可视化价值；已有有效截图，但需要明确真实音频与合成 fallback 的差异。
+- 入库理由：高优先级，原因包括 音乐流缺口、授权风险复核、多 buffer feedback 和音频可视化价值；已有有效截图，但需要明确真实音频与合成 fallback 的差异。
 - Pass / 状态结构：Buffer C 是音频预处理层，采样 SoundCloud FFT/waveform，输出 `x=fft`、`y=waveform`、`z=filtered waveform`、`w=filtered fft sum`，并用上一帧做低通；Buffer A 用前 30 行存 velocity、后续行存 position，读取 Buffer C 的滤波音频驱动 hypotrochoid 粒子；Buffer B 对 100 个粒子做每帧 9 个子步绘制，并和上一帧 trail 混合；Image 只做 scanline、暗角和最终屏幕合成。
 - 资源判断：没有模型资源；唯一真正缺口是 SoundCloud musicstream。噪声纹理是扰动辅助，主体视觉来自 GPU 粒子状态和 feedback trail。
-- 当前预览问题：本地 synthetic FFT fallback 能验证粒子和拖尾结构，但不能还原 Dubmood remix 的频段响应和节拍。
-- 后续排查动作：如果能镜像音频，导出真实音频版和 synthetic fallback 对比；知识库拆“音频低通控制信号”“buffer 粒子状态表”“feedback trail + CRT 输出”三个条目。
+- 预览边界：本地 synthetic FFT fallback 能验证粒子和拖尾结构，但不能还原 Dubmood remix 的频段响应和节拍。
+- 调试建议：如果能镜像音频，导出真实音频版和 synthetic fallback 对比；知识库拆“音频低通控制信号”“buffer 粒子状态表”“feedback trail + CRT 输出”三个条目。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机、Bloom、景深、运动模糊、色调映射与风格化后期。难度 4，定位：参考样本。
+
+学习说明：
+
+Homecomputer 是一个 SoundCloud 音乐可视化 shader。它把音频频谱先滤波成稳定控制信号，再用多 buffer 保存粒子速度和位置，最后用反馈拖尾与 CRT 后处理形成浅色电子屏幕上的青绿色粒子轨迹。适合学习音频纹理预处理、GPU 粒子状态存储和 feedback trail。
+
+学习要点：
+- 这条是音频真正参与控制的多 buffer 粒子可视化，不同于只声明 musicstream 的背景音乐案例。
+- Buffer C 先把 FFT/waveform 预处理成低通 waveform 和频段和，避免原始音频直接驱动画面抖动。
+- Buffer A 把 buffer 行当作结构化状态表，前 30 行存 velocity，其余行存 position。
+- Buffer B 对 100 个粒子每帧绘制 9 个子步，并与上一帧以高比例混合形成 feedback trail。
+- Image pass 集中做 scanline、暗角和 CRT 化，明确区分状态模拟和最终屏幕风格。
+
+练习方向：
+- 单独显示 Buffer C 的 `fft`、`waveform`、`filtered waveform`、`filtered fft sum` 四通道。这个 shader 的音频不是背景装饰，而是先经过预处理再驱动粒子；把原始和滤波后的信号分开看，才能判断画面抖动是音乐本身还是控制信号太噪。
+- 用两行或多行 buffer 存粒子 velocity/position，写一个最小跨帧粒子状态表。Buffer A 把纹理行当作结构化数据表，前几行存速度，后几行存位置；这个布局是理解多 buffer 粒子系统的入口。
+- 给高速粒子加入每帧多子步绘制，对比单点绘制和 9 子步拖尾的连续性。粒子移动快时，只画当前位置会断成点；一帧内补多个子步可以形成连续轨迹，再和 feedback trail 叠加。
+- 调整 Buffer B trail 混合系数，从 0.5 到 0.95 观察残影长度和画面糊化。混合系数低，轨迹短而清楚；系数高，残影长但更容易糊成一片。这个参数决定电子屏幕拖尾质感。
+- 用 synthetic FFT 和真实音频两种输入对比，记录管线可用性与音乐节奏真实性的差异。合成频谱能验证粒子状态、反馈和 CRT 后期，但不能代表原曲节奏、频段分布和真实音画关系。
+- 前端详情要区分真实 musicstream 和 synthetic fallback；截图只能说明粒子系统成立，不能评价“跟歌”质量。这个条目应作为真实音频输入驱动的多 buffer 粒子可视化样本，而不是普通粒子屏保。
 
 ## 质量审计记录
 

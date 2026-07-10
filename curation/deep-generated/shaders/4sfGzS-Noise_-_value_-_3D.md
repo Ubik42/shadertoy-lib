@@ -47,11 +47,43 @@ Noise - value - 3D 是 IQ 的 3D value noise 教程 shader，源码 MIT 许可�
 
 画面构造也很适合教学。球和平面用解析 raytrace，不让 raymarch 复杂度干扰噪声观察；左半屏 `p.x<0` 显示单次 `noise(16*pos)`，颗粒和格点感更明显；右半屏把 `q=8*pos` 经矩阵 `m` 旋转后叠 4 层 fBm，权重从 0.5 到 0.0625，显示多频累积如何变成更自然的材质纹理。中间竖线由 `smoothstep(...abs(p.x))` 明确分割。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中作为 value noise 基础页，链接到 lava、cloud、terrain 等使用噪声的条目。
 - 可补 8 角点插值和 fBm 分层的基础示意。
 - 前端标签建议补 value-noise-3d、integer-hash-vs-lut、fbm-comparison、mit-license。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：相机射线与解析几何求交。难度 2，定位：教程样本。
+
+学习说明：
+
+一个 MIT 许可的 3D value noise 教程 shader。它实现 integer hash、float hash 和 texture LUT 三种取随机 lattice 值的方法，并在球体和平面上对比单层 3D value noise 与多层 fBm 的颗粒和平滑效果。
+
+学习要点：
+- 3D value noise 的核心是八角点随机值加 smoothstep 三线性插值。
+- 用一半屏显示单层、一半屏显示 fBm，是很好的噪声教学可视化。
+- integer hash 或 LUT 比早期 float hash 更跨平台稳定。
+- 简单 sphere/plane raytrace 足以做材质噪声验证。
+- 这篇应和 2D value noise 成对学习：2D 是四角插值，3D 扩展为八角插值和三线性混合。
+- `METHOD` 不只是实现细节，还反映 WebGL 旧时代 float hash 跨平台不稳定的问题。
+
+练习方向：
+- 第一阶段实现 3D lattice 坐标。用 `floor(x)` 得 cell、`fract(x)` 得局部位置，显示 cell id、局部 xyz、格子边界和切片平面。先让 3D 噪声的空间格子可见。
+- 第二阶段做八角点随机值。给 cell 的 8 个角点生成随机值，把每个角点值、局部位移和对应权重分别输出；画出 2D 四角插值到 3D 八角插值的扩展示意。
+- 第三阶段实现三线性插值。用 cubic smooth 权重混合 8 个角点，分别显示 x、y、z 三个方向插值的中间结果。这样能让学习者看懂 value noise 不是简单随机，而是格点随机值的平滑重建。
+- 第四阶段比较随机源 METHOD。用 integer hash、float hash、texture LUT 输出同一噪声图，检查稳定性、周期性、平台风险、LUT 依赖和跨浏览器一致性。这里也是 WebGL 旧时代 float hash 风险的教材。
+- 第五阶段做 sphere/plane 验证场。在解析球和平面上左半显示单层 `noise(16*pos)`，右半显示 4 octave fBM，观察颗粒、平滑、材质尺度和空间连续性。球和平面只是噪声验证载体。
+- 第六阶段加入 octave 旋转。给每层 fBM 加旋转/缩放矩阵，对比不旋转时的格子方向感、轴向伪影和旋转后的自然感。把每个 octave 单独输出，避免 fBM 变成黑箱。
+- 第七阶段做应用小实验。把同一个 3D value noise 用于 lava、cloud density、terrain height、bump normal 和 domain warp 输入，观察同一基础算法在不同上下文中的参数尺度。
+- 第八阶段写基础算法定位。把它作为 3D value noise 参考页，和 2D value noise、2D gradient noise、simplex noise 成组学习；源码 MIT，复用需保留版权和许可。
+- 增加 3D lattice inspector。显示 cell id、局部 `fract(x)`、8 个 corner、corner 随机值、cubic smooth 权重和三线性插值中间结果。
+- 做 hash-method comparison。切换 integer hash、float hash、texture LUT，展示稳定性、平台风险、周期性、LUT 依赖和 WebGL 版本差异。
+- 建 single-vs-fBM 面板。左侧单层 `noise(16*pos)`、右侧 4 octave fBM，逐层显示 frequency、amplitude、rotation matrix 和累计值。
+- 做应用尺度实验。把同一 3D value noise 接到云密度、熔岩、地形高度、bump normal 和 domain warp 输入，记录参数尺度差异。
+- 前端展示建议：提供 lattice-8-corner interpolation viewer、hash-method switcher、single-vs-fBM split preview、octave stack inspector、application-scale presets、MIT license badge 和“基础 3D value noise 教材非最终材质作品”提示。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 foundational 3D value noise / hash method comparison。它是基础教程，不是最终材质作品；球和平面只是噪声比较载体。

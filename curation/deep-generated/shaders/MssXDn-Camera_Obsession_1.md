@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000149-MssXDn-Camera_Obsession_1
 thumbnail: assets/love-top-1000/000149-MssXDn-Camera_Obsession_1/thumbnail.jpg
 render_sample: artifacts/render-samples/MssXDn-Camera_Obsession_1.png
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/MssXDn-Camera_Obsession_1.md
 ```
 
 ## 视觉判断
@@ -55,7 +54,7 @@ Pass 结构如下：
 - 相机模型是简化版，没有真实光圈形状、遮挡、HDR bloom 或真实衍射。
 - 背景光线来自星芒函数累积，不适合直接作为真实摄影模拟结论。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 抽出 `confradius` 公式，写成相机/景深知识条目。
 - 增加一个可交互版，调整焦距、光圈半径和 film size。
@@ -69,11 +68,37 @@ Pass 结构如下：
 
 它的独特亮点是把“相机效果”从后处理里拿出来，用几何/光学参数直接生成。手册里应明确它和 DOF blur、bloom、lens flare 的边界：这里主要是点光源 kernel 绘制，适合少量明亮粒子，不适合对任意复杂场景做真实景深。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/MssXDn-Camera_Obsession_1.md`
-- Local folder: `assets/love-top-1000/000149-MssXDn-Camera_Obsession_1`
-- Thumbnail: `assets/love-top-1000/000149-MssXDn-Camera_Obsession_1/thumbnail.jpg`
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿。难度 3，定位：教程样本。
+
+学习说明：
+
+相机景深与衍射星芒粒子 shader。它用薄透镜近似计算粒子在胶片平面的 circle of confusion，再把点光源绘制成彩色散景圆和六向星芒，适合作为 bokeh、焦距、film size、点光源镜头伪影的短代码教学样本。
+
+学习要点：
+- 直接在屏幕空间绘制点光源散景时，用 confradius 控制圆斑大小，比整屏 blur 更便宜。
+- 把星芒写成可旋转的 1D line kernel，再叠加多个方向形成镜头衍射感。
+- 用物理量命名变量，例如 focallength、filmsize、focaldistance，能让短 shader 更容易解释。
+- 彩虹色粒子可以用相位错开的 sin palette，不需要纹理。
+
+练习方向：
+- 第一阶段从单个点光源开始，用薄透镜公式计算 `confradius`，直接在屏幕空间画出随焦距、焦平面和光圈半径变化的散景圆；旁边显示 `filmdistance/confradius` 数值。
+- 第二阶段把 64 个粒子的位置换成可控曲线或螺旋轨迹，逐项扫描 `focaldistance`、`focallength`、`lensradius`、`filmsize`，观察粒子深度如何转化为散景半径。
+- 第三阶段单独实现 `starline()`，再旋转叠加成三组方向，比较圆形散景、六角星芒、多方向衍射线和只保留 diffuse bokeh 的视觉差异。
+- 第四阶段用相位错开的 sin palette 给粒子编号上色，并把亮度衰减、圆斑 alpha 和星芒强度分开控制；确认彩虹色来自公式调色，不依赖外部纹理。
+- 第五阶段把焦点从近处扫到远处，记录哪些粒子变清晰、哪些变成大圆斑。这个练习能把景深变量和实际画面对应起来。
+- 第六阶段与整屏 DOF blur shader 对照：本例是“点光源几何散景绘制”，成本随粒子数增长，不会对已有图像按深度模糊。
+- 第七阶段测试遮挡缺失：让一个散景圆穿过假前景物体，观察它不会被真实遮挡。明确它是点光源 kernel 绘制，不是完整镜头模拟。
+- 第八阶段教学手册中抽出 `focallength/focaldistance/lensradius/filmsize` 变量语义页，把它作为摄影概念进入 shader 的轻量案例。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是点光源散景和简化镜头星芒案例，应放在 bloom/DOF 之前或并列，用来区分“几何绘制 bokeh”和“整屏图像模糊”。
+- 公式展示重点：把 `focallength`、`focaldistance`、`lensradius`、`filmsize`、`filmdistance`、`confradius` 做成可读参数卡。
+- 前端对照建议：单点光源、64 粒子轨迹、只看散景圆、只看 starline、六向星芒、完整合成这几种模式要能快速切换。
+- 技术边界：它适合少量亮点的 kernel 绘制，没有真实遮挡、HDR bloom、光圈形状或完整衍射模拟。
+- 前端展示建议：做成“镜头散景公式实验页”，用滑条控制焦距、焦平面、光圈半径和 film size，并实时显示 circle of confusion 半径。
 
 ## 质量审计记录
 

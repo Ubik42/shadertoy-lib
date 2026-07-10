@@ -45,11 +45,38 @@ Image pass 读取 Buffer A 到 `sliderVal`，如果当前像素在 slider 区域
 
 渲染上它先求射线与包围球、薄盒的有效区间，只在星系体积内 march；命中密度后按 alpha 累积，并叠加中心点光。手册中应把它作为“可调体积效果”的案例：重点不是天体物理，而是怎样把 UI 状态、距离场、噪声尘埃和体积合成接起来。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：feedback slider、interactive shader、spiral galaxy、volume march、dust noise、alpha compositing。
 - 手册中建议画出 Buffer A 状态回读与 Image pass 参数消费关系。
 - 前端可标注“交互依赖 Buffer A feedback”，便于排查本地预览能力。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分。难度 4，定位：核心样本。
+
+学习说明：
+
+一个可调参数的体积卡通星系。它用 slider buffer 存交互参数，用螺旋臂距离场和噪声 dust 做体积 raymarch，生成可旋转、可调厚度和模糊风格的星系盘。
+
+学习要点：
+- 简单 UI 状态可以存在 feedback buffer 的首像素，Image pass 再读取控制渲染参数，这是 Shadertoy 内建小工具界面的典型做法。
+- 螺旋星系适合用角度减对数半径的周期函数生成旋臂距离，再用噪声 dust 扰动边缘，避免旋臂过于机械。
+- 星系体积先求 ray 与包围球/薄盒的交区，再在有效区间内 march，能减少空域采样并保持盘面厚度可控。
+- `computeColor` 按密度、半径和 id 区分星核、旋臂、尘埃和边缘色，说明体积效果也需要明确的分层调色。
+
+练习方向：
+- 第一阶段先做 Buffer A slider。把 4 个参数写入反馈纹理首像素，让 Image pass 读回并控制画面；同时在屏幕上显示默认值、鼠标拖动区域、当前参数值和 reset 状态。这个 UI 状态链路本身就是本案例的一半学习价值。
+- 第二阶段实现螺旋臂距离场。用 `angle - log(radius) * loop` 或类似公式构造单条螺旋臂距离，再复制旋转得到双臂或多臂星系。单独输出臂距灰度图、臂 id 和半径衰减，确认螺旋结构不是普通圆形噪声。
+- 第三阶段加入 dust noise 和体积边界。用包围球和薄盒求出有效 march 区间，只在星系盘体积内累积 alpha；分别调厚度、噪声比例、尘埃量和视角旋转，观察参数如何改变卡通星系的体积感。
+- 第四阶段拆颜色层。给不同半径、密度和 id 写色板，分别输出星核、旋臂、尘埃、边缘雾和中心点光，再合成最终图。这样能看清卡通风格来自分层调色，而不是单个密度值直接映射颜色。
+- 第五阶段测试交互降级。关闭 feedback slider 或模拟前端不能拖动的情况，使用 fallback 默认参数，并在文档中解释四个参数的来源和当前视觉状态。这样静态预览也能被理解，不会因为交互缺失变成黑盒。
+- 最后写清定位：这是交互参数化的视觉星系体积，重点是 slider 状态、螺旋臂距离场、dust 扰动和 alpha 合成；不模拟真实星系动力学、物理散射或三维天体运动。前端应显示 Buffer A feedback 依赖。
+- 增加 Buffer A 状态流图。显示默认 slider 值、反馈首像素、鼠标命中区域、写回值和 Image pass 读取值，完整解释交互参数链路。
+- 做螺旋臂距离场 viewer。输出 angle、radius、log radius、arm distance、双臂合成、dust 扰动和最终 `dfGalaxy`，让星系结构可被分解。
+- 建体积 march 区间调试。显示包围球交点、薄盒交点、有效 march 起止点、步数、密度和 alpha 累积曲线。
+- 做颜色层剥离。星核、旋臂、尘埃、边缘雾、中心点光、背景 vignette 和 slider overlay 独立开关。
+- 前端展示建议：提供 slider-feedback state diagram、spiral-arm field viewer、volume-interval debugger、galaxy-color layer peel、interaction fallback panel 和“视觉星系非天体物理模拟”提示。
 
 ## 质量审计记录
 

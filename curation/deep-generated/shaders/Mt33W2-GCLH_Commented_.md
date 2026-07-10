@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000133-Mt33W2-GCLH_Commented_
 thumbnail: assets/love-top-1000/000133-Mt33W2-GCLH_Commented_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_commented_tile_dna_raymarch_deep
-draft_source: curation/generated/shaders/Mt33W2-GCLH_Commented_.md
 ```
 
 ## 视觉判断
@@ -127,6 +126,38 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 DNA helix 是很好的程序造型教材。两根圆柱本身很普通，真正的双螺旋来自“横截面随 y 高度旋转”；横杆再通过 y 方向重复切成一段段连接。这种写法可迁移到绳索、弹簧、柱状花纹、螺旋栏杆等结构。
 
 一次反射追踪也值得单独讲。地砖命中后用 `reflect(rd,sn)` 发出 `rtrace`，只追 48 步并把反射结果按 0.3 混入。它不是路径追踪，但能显著提高地面质感，是 raymarch 场景里性价比很高的“第二层可见性”。注释版源码让这些步骤相对清楚，适合做教学拆解。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照。难度 4，定位：教程样本。
+
+学习说明：
+
+GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景。它用 mod 重复圆角盒生成厚地砖，用高度相关旋转生成双螺旋 DNA，再通过路径相机、鱼眼投影、AO、cubemap 环境反射和一次反射追踪组织成红黑地面与橙色太阳环空间。它的学习价值在于代码把每个步骤写得很直白，适合作为从 primitive 到完整场景的桥梁案例。
+
+学习要点：
+- 教学场景的 map 可以很简单，复杂度放在几个清楚的 primitive 函数里。
+- DNA/绳索/螺旋结构可用“横截面随高度旋转”的方式构造。
+- 反射不一定要递归多次，一次 rtrace 已能增强地面质感。
+- Cubemap 同时作为天空和反射源，可以让材质更统一。
+
+练习方向：
+- 第一阶段写 `tile()`。用 `mod` 在 xz 平面重复 cell，再用 `roundBox` 生成有厚度的地砖块，而不是普通无限平面；显示格缝、局部坐标和 AO。
+- 第二阶段写 `helix()`。让横截面随 y 高度旋转生成两条主圆柱，并用 y 方向重复短横杆连接成 DNA 双螺旋；螺旋、横杆、重复尺度分别开关。
+- 第三阶段保持 `map` 简单。先用 `map = min(tile, helix)` 完成基础 raymarch、三轴差分 normal 和 5 次采样 AO，确认 primitive 组合能稳定命中。
+- 第四阶段拆 DNA 参数：半径、螺距、横杆间距、柱体粗细和旋转速度分别调试。这个练习能把“螺旋结构”从特定 DNA 题材中抽象出来，迁移到绳索、线缆和栏杆。
+- 第五阶段加入镜头语言。加入路径相机和 fisheye 投影，对比普通透视与鱼眼在地砖前景、DNA 穿行感和空间压迫上的差异。
+- 第六阶段恢复反射与环境。接 cubemap 天空/反射、一次 `rtrace` 地面反射和橙色太阳环，观察简单 primitive 如何变成完整场景。
+- 第七阶段做一次反射开关对照：无反射、只环境反射、一次 `rtrace` 反射三版。说明少量反射就能显著增强地砖质感，但不等于完整全局光照。
+- 第八阶段保持注释友好。把 `tile -> helix -> map -> camera -> reflection` 每步写成可读注释版；记录材质不是真实 PBR，天空光环是艺术公式。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是从 SDF primitive 走向完整 raymarch 场景的桥梁样本，适合讲重复地砖、DNA helix、路径相机、AO、cubemap 和一次反射。
+- 前端分步建议：提供 `tile`、`helix`、`map=min(tile,helix)`、camera/fisheye、AO、cubemap、一次 `rtrace` 反射和天空光环的逐步开关。
+- 教学亮点：`map` 很简单，但通过镜头、环境、反射和背景包装形成完整场景，适合打破“必须堆很多物体才像作品”的误解。
+- 易混点说明：源码没有音频采样，天空光环是艺术公式，地砖随机色长期运行有异常；页面应把这些作为阅读注释保留。
+- 前端展示建议：做成“注释友好 SDF 场景拆解页”，用流程 stepper 逐层打开地砖、DNA、相机和反射。
 
 ## 质量审计记录
 

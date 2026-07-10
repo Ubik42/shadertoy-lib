@@ -47,11 +47,38 @@ deep_status: reviewed_visual_and_code
 
 `pixelShader` 用纹理、法线方向、遮蔽和 barycentric 边缘距离做材质，还用边缘距离显示 wire 效果。它的教学价值很高，但源码顶部版权说明限制非常明确，包括禁止再分发、改写托管、商业/非商业项目使用以及未授权训练神经网络。资料库中应把它当作可链接学习材料和概念讲解对象，不作为可复用代码模板。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：软件三角形光栅器、重心坐标、透视正确插值、深度测试、wire overlay、版权受限学习材料。
 - 与 `Da Rasterizer` 做前后章节衔接：先点线投影，再三角形填充。
 - 手册中建议配一段公式解释 `attr = (sum bary * attr/z) / (sum bary * 1/z)`。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交。辅助关联：纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照。难度 4，定位：参考样本。
+
+学习说明：
+
+一个片元着色器实现的软件三角形光栅器。它把程序生成的变形 mesh 投影到屏幕，对每个像素遍历三角形并做重心插值、深度测试和纹理光照，最终渲染出一个多面体对象。
+
+学习要点：
+- 用 cross product 的符号可以快速做 2D 三角形 inside test。
+- 透视正确插值要插值 attr/z 和 1/z，最后再相除。
+- shader 内软件光栅化适合解释传统管线，而不是追求性能。
+- 程序 mesh + 软件 rasterizer 可以作为比较 raymarch/SDF 的教学案例。
+
+练习方向：
+- 第一阶段用 `func()` 生成 8x8 参数网格顶点、UV 和 occlusion。先把参数网格以点/线方式显示，再用 `calcTriangle128()` 拆成 128 个三角形，确认三角形索引、朝向和 UV 连续。
+- 第二阶段对每个像素遍历所有三角形。用三个 `cross2d` 符号做 inside test，并用子三角面积求 barycentric；输出 inside mask、三角形 id 和 barycentric RGB，理解软件光栅化如何在 fragment shader 中完成覆盖测试。
+- 第三阶段实现 `w=1/z` 投影和深度测试。把顶点变到 eye space 后投影到屏幕，遍历所有三角形只保留最近深度；显示 depth、三角形 id 和 wire overlay debug，确认遮挡关系正确。
+- 第四阶段做透视正确插值。先用错误的屏幕线性插值 UV，再用 `uv/z`、`occ/z` 和 `1/z` 插值后除回属性，并排比较纹理拉伸和透视差异。把公式 `attr = sum(bary*attr/z) / sum(bary*1/z)` 写进教学页。
+- 第五阶段进入 `pixelShader()`。用纹理、法线方向、occlusion、barycentric edge distance 和 wire overlay 做材质，比较纯几何、纹理、线框和完整 shading 四种图。
+- 最后保留 restricted 学习材料标记。本文适合解释传统 GPU 三角形管线与 raymarch/SDF 的差异，但源码只能作为链接与文字分析，不进入可复用模板。
+- 增加 software pipeline viewer。把 parametric mesh、triangle assembly、projection、inside test、barycentric、depth test、pixel shader 按传统 GPU 阶段显示。
+- 做 barycentric debugger。每个像素显示三个 `cross2d` 符号、子三角面积、barycentric RGB、inside mask 和当前 triangle id。
+- 建 perspective interpolation 对照。屏幕线性 UV、`uv/z` 正确插值、`occ/z`、`1/z`、最终纹理结果和错误差异热力图并排。
+- 做 raymarch/SDF 对比页。同一对象学习目标下对照软件三角形 rasterizer、SDF sphere tracing 和真实 GPU 管线的复杂度与适用场景。
+- 前端展示建议：提供 raster-pipeline timeline、barycentric pixel inspector、perspective-correct formula card、depth-test table、restricted-source badge 和“教学解释/不进入可复用模板”提示。
 
 ## 质量审计记录
 

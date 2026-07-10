@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000126-4dtGWM-Arlo
 thumbnail: assets/love-top-1000/000126-4dtGWM-Arlo/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_restricted
-draft_source: curation/generated/shaders/4dtGWM-Arlo.md
 ```
 
 ## 视觉判断
@@ -84,17 +83,40 @@ Arlo 是“复杂 SDF 角色场景”的高价值案例，应该放在教学书�
 
 材质也不是单一 cartoon diffuse。皮肤有腹部、鼻子、背部斑纹、纹理扰动和近似 SSS；眼睛有独立材质和高光；地形有石头/草地混合；整体光照包含太阳、天空 dome、地面 bounce、背光、AO、软阴影和雾。它的独特亮点是“用 SDF 做到接近完整角色镜头”，但也正因为如此，高耦合和许可限制都很强。教学书中应强调机制提炼，不把它当模板工程。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 在 UI/检索结果中保留 restricted 标记，AI 调用时只总结机制，不生成可复制源码。
 - 单独整理 `mapArlo -> raycast -> shade` 的结构图。
 - 如果做角色 SDF 专题，可和 `Happy Jumping`、`Monster` 等 iq 角色样本对照。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/4dtGWM-Arlo.md`
-- Local folder: `assets/love-top-1000/000126-4dtGWM-Arlo`
-- Thumbnail: `assets/love-top-1000/000126-4dtGWM-Arlo/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：大型场景组织、材质 ID、模块化与镜头、高度场追踪：海面、地形与单值表面、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
+
+学习说明：
+
+Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景。它把角色建模、地形、纹理过滤和光照全部写在 GLSL 中，尤其适合作为“复杂 SDF 角色如何由 ellipsoid/Bezier/segment 组合出来”和“ray differentials 如何改善 raymarched texture filtering”的学习样本。由于源码许可严格受限，知识库中只作为机制学习和链接引用，不作为可复用代码素材。
+
+学习要点：
+- 角色建模可分为身体 ellipsoid、四肢 segment/ellipsoid、尾巴/脖子 Bezier tube、头部局部变换几个模块。
+- 用简化 SDF 版本服务阴影查询，可降低复杂角色的额外 raymarch 成本。
+- ray differentials 能把 raymarched 命中点的屏幕导数传入纹理采样，改善地形和皮肤纹理的边缘过滤。
+- 皮肤颜色可以用位置、法线和纹理噪声混合，形成腹部、鼻子、背部斑纹等区域差异。
+
+练习方向：
+- 第一阶段做原创角色骨架。不要复刻原题材，先用一个自定义小生物作为练习对象：身体用 ellipsoid，脖子/尾巴用 Bezier tube，四肢用 segment capsule，头部放在局部坐标系里。目标是学习复杂 SDF 角色的分层组织，而不是学习某个具体角色外形。
+- 第二阶段单独拆肢体函数。以一条腿为例，把大腿、小腿、膝盖、脚掌、脚趾、指甲和软连接分别做成 SDF 小件，用 smooth min/max 组合。输出每个子件的 material id 和距离值，帮助理解角色感来自多个简单 primitive 的比例关系。
+- 第三阶段建立部位级局部坐标。为头、眼、嘴、四肢、尾巴分别建立局部变换，测试旋转、缩放和偏移如何改变表情与姿态。复杂 SDF 角色的可维护性取决于局部坐标是否清晰，这一节要画出结构树。
+- 第四阶段写简化阴影 SDF。为完整角色单独写 simple map 服务 shadow/AO 查询，比较完整 SDF 与简化 SDF 在阴影成本、轮廓误差、接触阴影和穿帮上的差异。这个练习能解释高复杂度角色为什么常需要多套距离场。
+- 第五阶段加入 bounding sphere 或 coarse proxy。先用粗略包围体裁掉无效角色求值，再进入精细角色 SDF；记录不同相机距离和屏幕占比下的性能收益。它是单 pass 复杂角色能跑起来的重要工程技巧。
+- 第六阶段练 ray differentials。命中后计算相邻屏幕射线差分，把 `dposdx/dposdy` 传给 `textureGrad` 或三平面采样，观察远处地形、皮肤纹理、斑点和噪声的闪烁变化。把普通 `texture` 和带梯度采样并排录屏。
+- 第七阶段分层恢复完整镜头。按角色白模、角色材质、地形、天空云、太阳光、天空光、地面反弹、SSS 近似、雾和色调的顺序打开；每层写明它解决的是形体、空间、质感、气氛还是镜头统一问题。
+- 第八阶段形成 SDF 角色学习模板。总结为“primitive 组合 -> 局部坐标 -> 简化查询 -> 纹理过滤 -> 光照整合”的路线。受限边界要写清楚：只保留机制抽象、结构图和原创练习，不照搬 fan-art 造型或源码。
+- 增加角色 SDF 拆层。分别显示身体 ellipsoid、长颈/尾巴 Bezier tube、四肢 segment capsule、头部局部坐标、眼嘴鼻细节、脚趾/指甲、材质 id 和 smooth union/cut 结果。
+- 做表情/姿态参数面板。显示 `headTransform`、头部朝向、眼睛/嘴部局部构造、四肢比例、尾巴曲线和局部变换如何改变最终轮廓。
+- 建材质与轮廓可读性对照。关闭纹理/光照只看 silhouette，逐层打开皮肤区域、背部斑纹、眼睛高光、SSS 近似、AO、soft shadow、地形和背景，说明角色识别来自比例与关键特征。
+- 做工程边界剖面。对比完整角色 SDF、`mapArloSimple` 简化阴影版本、bounding sphere 裁剪、ray differentials 纹理过滤和三张纹理输入，说明复杂单 pass 角色的性能与资产依赖。
+- 前端展示建议：提供 character-shape layer viewer、expression/pose phase graph、silhouette readability compare、material-id debugger、ray-differential texture panel、license/source badge 和“角色结构学习非通用模型资产”提示。
 
 ## 质量审计记录
 

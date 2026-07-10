@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000151-lsf3WH-Noise_-_value_-_2D
 thumbnail: assets/love-top-1000/000151-lsf3WH-Noise_-_value_-_2D/thumbnail.jpg
 render_sample: artifacts/render-samples/lsf3WH-Noise_-_value_-_2D.png
 deep_status: reviewed_visual_and_code_mit
-draft_source: curation/generated/shaders/lsf3WH-Noise_-_value_-_2D.md
 ```
 
 ## 视觉判断
@@ -59,11 +58,39 @@ draft_source: curation/generated/shaders/lsf3WH-Noise_-_value_-_2D.md
 
 这篇的独特亮点是左右分屏教学设计。很多复杂 shader 里噪声只是材料的一部分，而这里直接可视化基础信号和组合结果，非常适合前端加入“教学模式”：显示 METHOD、INTERPOLANT、octave 数量的可调影响。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 补图说明格点四角 hash、局部坐标和插值曲线。
 - 在术语表中明确 value noise、gradient noise、Perlin noise、fBM 的差别。
 - 可考虑做一个本地改写版本，把 cubic/quintic、octave 数量变成滑条。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：读 ShaderToy 工程、拆函数与调试。难度 1，定位：教程样本。
+
+学习说明：
+
+这是一个 2D value noise 教学 shader：左边展示单层 value noise 的块状插值结果，右边展示相同噪声函数经过 4 层 fBM 后的自然纹理效果。代码短、依赖少，特别适合学习程序噪声从格点 hash 到平滑插值再到多尺度叠加的完整路径。
+
+学习要点：
+- 用 `floor/fract` 把连续 UV 分解成格点坐标和单元内局部坐标，这是所有 lattice noise 的第一步。
+- 对四个格点 hash 值做双线性混合，再用 cubic/quintic 曲线平滑插值权重，得到连续 value noise。
+- fBM 不一定需要高质量 gradient noise，value noise 多层叠加后也能快速得到可用的自然纹理。
+- 对 octave 坐标使用旋转缩放矩阵，能减少重复方向感和格子纹理感。
+- 术语要写准：这是 value noise，不是 Perlin/gradient noise。
+
+练习方向：
+- 先做一个“单 cell 放大镜”：把一个 lattice cell 放到全屏，标出四角 hash 值、当前像素的 `fract(p)` 局部坐标，以及 x/y 两次 `mix` 的插值权重。这个练习要让学习者能从一格理解整张噪声图的生成。
+- 分别实现 linear、cubic、quintic 三种插值曲线，并把曲线值、噪声图和边界导数并排显示。重点比较格子边界的连续性：linear 容易有折线感，cubic/quintic 会更平滑，但不会改变 value noise 的格点随机本质。
+- 复刻原 shader 的左右分屏：左半屏显示单层 `noise(32.0*uv)`，右半屏叠 4 octave fBM，中间保留竖线分隔。然后把 octave 数从 1 增到 6，观察块状晶格感如何被多尺度信号逐步掩盖。
+- 给每层 octave 的坐标加入旋转缩放矩阵，做“有旋转/无旋转”的开关比较。记录无旋转时容易出现的轴向重复、斜向条纹和格子对齐感，理解为什么 fBM 常常会在 octave 之间变换坐标系。
+- 把同一份 value noise 分别接到三种用途：灰度颜色、阈值 mask、简单 bump normal。每个用途都保留单层和 fBM 版本，帮助区分“基础随机信号”与“材质、形状、法线”等后续语义之间的关系。
+- 写一页术语对照笔记：value noise、gradient noise、Perlin noise、simplex noise、fBM 分别是什么，这篇源码属于哪一种。这个练习的目标是避免以后看到标签里的 Perlin 就把所有 lattice noise 都混称为 Perlin。
+- 增加 single-cell microscope。放大单个 lattice cell，显示四角 hash、`floor(p)`、`fract(p)`、x/y 两次 `mix`、插值曲线和最终灰度值。
+- 做插值曲线对照。linear、cubic、quintic 的曲线、导数、边界连续性、噪声图和格子边界 artifact 并排显示。
+- 建 octave/fBM mixer。1-6 octave、每层权重、旋转缩放矩阵、有/无旋转、单层贡献和总和结果分通道查看。
+- 做术语与用途面板。value/gradient/Perlin/simplex/fBM 对照，灰度、mask、bump normal 三种下游用途分别展示单层和 fBM 版本。
+- 前端展示建议：提供 lattice-noise cell microscope、interpolant switcher、octave stack viewer、term glossary card、usage-output tabs 和 MIT license badge。
 
 ## 质量审计记录
 

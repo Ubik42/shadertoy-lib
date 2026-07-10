@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000131-Mds3Rn-The_road_to_Hell
 thumbnail: assets/love-top-1000/000131-Mds3Rn-The_road_to_Hell/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_periodic_boolean_tube_tunnel_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -122,6 +121,36 @@ vec3 n = normalize(vec3(draw_scene(hit+h.xyx),
 教学手册里应把最终 `return max(min(...), -tube)` 拆成层级图。先讲 `tunnel1/tunnel2` 给出主体格架，再讲 `hole1/hole2/hole3` 从不同平面挖穿，最后讲 `tube/bubble` 如何用更小周期制造细碎密度。这个案例特别适合让读者练习“把一行压缩布尔表达式重新展开成可读结构”。
 
 它的独特亮点是 64k intro 式取舍：固定 96 步、无 early break、近似法线、经验调色。对学习者来说，这不是要模仿成生产级渲染器，而是理解 demo scene 如何用非常少的状态制造运动压迫感。和更现代的 SDF 场景相比，它牺牲可维护性，换来高密度、短代码和强节奏。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：性能、压缩表达、Code Golf 与 Demoscene 技巧、火焰、极光、闪电、等离子与能量线。难度 2，定位：案例样本。
+
+学习说明：
+
+一个周期 tube/hole 布尔隧道 shader。它用 `mod` 在不同坐标平面上重复圆形距离场，生成 tunnel、hole、tube、bubble 等基础结构，再用 `min/max/mix` 和符号翻转做并集、交集和裁切；相机沿 z 前进并旋转，固定步数 march 后用近似法线和距离调色，形成 64k intro 风格的地狱道路。
+
+在学习地图里，它是“布尔组合如何堆出复杂隧道”的案例。它说明早期 demoscene shader 常靠周期 primitive 干涉，而不是大段噪声或贴图。
+
+学习要点：
+- `mod(p.xy, period)` 加圆形距离是周期管道和孔洞的基础，切换到 xz/yz/xy 平面就能得到不同方向的重复结构。
+- 复杂隧道来自 `tunnel/hole/tube/bubble` 等多个周期 primitive 的相互布尔，而不是噪声或贴图细节。
+- 最终 `max(min(...), -tube)` 是压缩布尔树，需要拆成主体格架、挖洞、裁切和小尺度密度几层来看。
+- 固定 96 步、无 early break、近似法线和经验调色体现 64k intro 取舍：短、密、高节奏，但不追求物理精确。
+- 相机沿 z 前进并旋转，比给几何做复杂动画更便宜，也能制造“坠入隧道”的运动压迫感。
+
+练习方向：
+- 第一阶段把 `tunnel1/tunnel2/hole1/hole2/hole3/tube/bubble` 单独可视化。每个结构只显示自己的距离场或 mask，标注它使用的是 xy、xz 还是 yz 平面里的 `mod + circle distance`，先看懂方向和周期。
+- 第二阶段给每个周期结构加颜色或符号标记。调整周期、半径、cosine 扰动和相位，观察不同尺度如何互相干涉并打破机械重复。这个阶段不要急着合成最终地狱隧道。
+- 第三阶段把最终 `max(min(...), -tube)` 拆成布尔树。逐步加回主体格架、扣洞、裁切、小尺度管线和 bubble 密度，每一步都保存图像，训练从压缩布尔表达式还原几何层级的能力。
+- 第四阶段保留 64k intro 取舍做一版原味版本：固定 96 步、无 early break、近似法线和经验调色。再写一版可维护版本，加入 early break、标准中心差分法线、清晰材质 ID 和步数统计，对比短代码密度与工程可读性。
+- 第五阶段单独调相机。保持几何完全不动，只改变沿 z 前进速度、xy/zx 旋转、FOV 和屏幕 y 调色，观察镜头运动如何制造坠入隧道的速度感和压迫感。
+- 最后在学习文档中把它定位为周期 primitive 干涉和 demoscene 布尔拆解样本。它不是噪声纹理、不是完整生产级 SDF 场景，核心是重复管洞结构之间的相互裁切。
+- 增加周期 primitive 目录。为 tunnel1、tunnel2、hole1、hole2、hole3、tube、bubble 列出所在平面、周期、半径扰动、符号方向和单独预览图。
+- 做布尔树可视化。把最终 `max(min(...), -tube)` 展开成主体、挖洞、裁切、小尺度细节四层，并显示每层距离场和 mask。
+- 建 march 稳定性面板。比较保守系数、固定 96 步、early break、标准法线和原始近似法线对穿透、banding、色彩边缘的影响。
+- 做镜头运动剥离。几何静止/相机前进/相机旋转/调色随屏幕 y 变化四版并排，解释坠落感不是来自几何动画。
+- 前端展示建议：提供 primitive toggles、boolean tree、march steps、normal compare、camera motion controls 和 64k-intro 取舍提示。
 
 ## 质量审计记录
 

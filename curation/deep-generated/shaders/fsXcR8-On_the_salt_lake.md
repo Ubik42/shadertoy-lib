@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000146-fsXcR8-On_the_salt_lake
 thumbnail: assets/love-top-1000/000146-fsXcR8-On_the_salt_lake/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_sdf_character_walk
-draft_source: curation/generated/shaders/fsXcR8-On_the_salt_lake.md
 ```
 
 ## 视觉判断
@@ -75,10 +74,9 @@ On the salt lake 是一个单 pass SDF 人物步行动画。它把关键帧骨�
 - 步行动画是手工关键帧插值，不是物理步态或 IK 系统。
 - 人物比例、装备和相机强绑定；换角色姿态需要重写大量数组和局部 basis。
 - 单 pass 角色 SDF 计算成本较高，作者用髋部包围距离做了简化裁剪。
-- thumbnail: assets/love-top-1000/000146-fsXcR8-On_the_salt_lake/thumbnail.jpg
 - no external media dependency detected
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可归入 SDF character、procedural animation、water-terrain-nature/salt-flat material 三类检索入口。
 - 如果后续做“人物走路 shader”生成，应优先复用骨骼关键帧思路，而不是复制具体数组。
@@ -91,11 +89,42 @@ On the salt lake 是一个单 pass SDF 人物步行动画。它把关键帧骨�
 
 这条的独特亮点是“角色可读性来自关节关系，而不来自模型资源”。它没有 mesh、skin、动画曲线资源，却用少量关节表、局部基向量和胶囊体让人物走起来，还通过茶壶/背包等道具强化轮廓。教学时可以让学习者按三步拆：先只画 stick figure capsule，再加 torso/head/props，最后加地面材质和相机跟随。它的边界是动画维护成本高，关键帧数组不可视化，复杂动作和自碰撞很难扩展；但作为“纯 shader 角色动画”的学习样本非常清晰。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/fsXcR8-On_the_salt_lake.md`
-- Local folder: `assets/love-top-1000/000146-fsXcR8-On_the_salt_lake`
-- Thumbnail: `assets/love-top-1000/000146-fsXcR8-On_the_salt_lake/thumbnail.jpg`
+主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景。难度 5，定位：参考样本。
+
+学习说明：
+
+On the salt lake 是一个单 pass SDF 人物步行动画。它把关键帧骨架、胶囊肢体、椭球头身、背包道具和程序盐湖地面全部写在 GLSL 中，通过关节点插值和局部坐标系完成步态与装备随动。适合学习 SDF 角色如何用少量骨骼点和基础形体搭出可读的人物动画。
+
+学习要点：
+- 顶部关节数组就是手写动画数据：头、肩、肘、腕、髋、膝、踝、脚按关键帧插值，替代传统骨骼蒙皮。
+- 左右手脚通过步态相位错开采样，`getPos` 同时负责循环步态和人物沿 x 方向前进。
+- `sdMan` 用 capsule、ellipsoid、Bezier、smooth min 组合身体、衣服、背包、帽子、茶壶等部件，可读性来自关节关系。
+- 手脚、背包和道具需要先建立局部 basis，再在局部空间建模，否则随动关系会错乱。
+- `map` 先用髋部附近的包围距离裁剪完整人物 SDF，避免远处每一步都计算角色全部细节。
+
+练习方向：
+- 第一阶段画 stick figure。用 8 个关节点和 capsule 只做一帧站立姿势，输出每个关节点、肢体 capsule 和材质 id 调试色。
+- 第二阶段加入步态关键帧。增加 4 到 8 帧走路关键帧，用线性插值让 stick figure 循环步行，并把左右手脚相位错开，观察重心节奏和脚底接触感。
+- 第三阶段建立局部 basis。为脚、背包、帽子或手持物建立局部坐标系，确认道具能跟随身体运动而不是停在世界坐标里；输出 basis 轴向调试线。
+- 第四阶段扩展角色 SDF。用 capsule、ellipsoid、Bezier 和 smooth min 组合身体、衣服、背包、帽子、茶壶等部件，每个部件先用纯色材质 id 检查。
+- 第五阶段接正式材质和环境。给皮肤、衣服、背包、鞋、茶壶、骨头和地面输出 material id 后，再切换到 `doColor`、盐湖 bump、天空光和地面反射。
+- 第六阶段加入空间裁剪。用髋部附近包围距离裁剪完整人物 SDF，比较关闭/开启裁剪时角色外远处采样成本，理解复杂角色 SDF 为什么需要裁剪。
+- 第七阶段写复用边界。保留 CC BY-NC-SA 3.0 限制；复用应学习“手写关键帧关节 -> 局部 basis -> capsule/Bezier 角色”的方法，不复制数组和造型。
+- 做步态时间线表：每帧列出髋、膝、踝、脚、肩、肘、腕的位置，标记支撑脚、摆动脚和脚底接触阶段。没有这张表，关节数组很难被人类学习和修改。
+- 增加脚底接触调试：显示脚底点到地面的距离、脚滑速度、膝盖弯曲和身体重心高度，判断走路是否可信。SDF 角色步态的关键不是形体多复杂，而是脚是否站住。
+- 为背包、帽子、茶壶和手脚输出局部 basis 轴向。道具随动失败通常不是 SDF 公式错，而是局部坐标系方向错。
+- 做性能热力图：在 `map` 中显示是否进入完整 `sdMan` 计算、当前采样点到髋部包围体距离和裁剪前后步耗。复杂单 pass 角色需要让裁剪收益可见。
+- 前端学习视图建议同时显示角色主画面、骨架点、材质 ID 和裁剪区域。这个案例适合做“shader 内小型角色动画系统”的教学，而不是单张沙漠截图。
+
+## 学习拆解与前端展示补充
+
+- 增加 walking-keyframe timeline。逐帧显示 HEAD/SHOULDER/ELBOW/WRIST/HIP/KNEE/ANKLE/FOOT 关节点、左右相位、支撑脚、摆动脚和沿 x 前进位移。
+- 做 skeleton-to-SDF construction view。先显示 stick figure capsule，再依次打开 torso/head、clothes、backpack、hat、teapot、bone 和 salt-flat ground。
+- 建 local-basis debugger。输出脚、背包、帽子、茶壶局部坐标轴，标注随动失败时的方向问题。
+- 做 performance-culling heatmap。显示是否进入完整 `sdMan`、到髋部包围体距离、裁剪前后 map 成本和远处地面/石块路径。
+- 前端展示建议：提供 skeleton overlay、joint keyframe table、material-id view、local-basis axes、foot-contact chart、culling heatmap、CC BY-NC-SA badge 和“纯 shader SDF 角色步行动画非 IK/mesh 角色系统”提示。
 
 ## 质量审计记录
 

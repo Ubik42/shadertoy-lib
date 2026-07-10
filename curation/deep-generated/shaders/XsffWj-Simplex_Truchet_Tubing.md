@@ -49,11 +49,41 @@ deep_status: reviewed_visual_and_code
 
 渲染侧是完整硬表面包装：`path(p.z)` 让空间随飞行路径弯曲，`getNormal` 同时估计 edge/curvature，`bumpMap` 做三平面纹理扰动，`doColor` 组合 AO、soft shadow、specular、Fresnel、fake env 和边缘暗化。手册中应强调它是“复杂空间剖分 + 标准材质管线”的案例。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：simplex grid、tetrahedral Truchet、torus tubing、bolt detail、triplanar bump、metal tunnel。
 - 手册中建议先解释四面体剖分，再解释两对顶点如何转成 torus 管。
 - 可和 Maze Lattice 区分：Maze 偏 cell hash 方管，本条偏 simplex/tetrahedral 曲管。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照。难度 4，定位：核心样本。
+
+学习说明：
+
+一个四面体 simplex Truchet 管道 shader。它把空间划分为 tetrahedral tiles，在每个 tile 中随机配对面/边并放置两段 torus 管，附加螺栓、triplanar bump、软阴影和 AO，形成无限金属管道隧道。
+
+学习要点：
+- 这篇是 3D simplex/tetrahedral Truchet 管道：simplex 剖分被用作空间 tiling，而不只是噪声。
+- `simplexTruchet` 用 skew/unskew 和 `i1/i2` 判断当前点落在哪个 tetrahedron。
+- 每个 tetrahedron 的四个顶点会被 hash 随机重排，决定 Truchet tile 的连接方式。
+- 两对顶点各生成一段 torus 管，边中点作为 torus center，局部 `basis(normalize(t0-t1))` 对齐任意连接方向。
+- `tor` 同时返回主管和 bolt 距离，`objID` 保留主管/螺栓材质差异。
+- `path(p.z)` 弯曲飞行空间，`getNormal` 的 edge/curvature、triplanar bump、AO 和 soft shadow 完成金属隧道包装。
+- 它比 2D/立方体 Truchet 难，适合在掌握基础 Truchet 后学习。
+
+练习方向：
+- 先实现 simplex/tetrahedral cell 可视化，用颜色显示当前点落在哪个 tetrahedron，并在切片图里标出四个顶点。这个阶段只研究 skew/unskew、`i1/i2` 和 cell id，不急着生成管道。
+- 用 hash 重排四个顶点，画出三种可能的配对连接，并把连接线投影到调试切片或简化 3D 视图里。目标是理解随机性改变的是 tile 的拓扑连接方式，而不是简单改变颜色。
+- 写一个标准 torus SDF，再用 `basis(normalize(t0-t1))` 把 torus 对齐到任意顶点对方向。练习时先只放一根管，确认中心点、半径和局部坐标都正确，再恢复每个 tetrahedron 的两根管。
+- 加入 bolt 距离和 `objID`，分别渲染主管、螺栓和空背景材质。把距离场返回值拆成多个通道输出，可以帮助理解为什么复杂 SDF 场景需要同时保存最近距离和物体身份。
+- 单独调试 `getNormal` 的 edge/curvature 输出，再接入 triplanar bump、AO、soft shadow 和 Fresnel。这样能看清几何细节、纹理微表面和金属光照各自负责哪一层可信度。
+- 最后加入 `path(p.z)` 弯曲空间、飞行相机和距离雾，形成完整金属 Truchet 隧道。做一版关闭 path 的直隧道对照，说明空间弯曲如何增加运动镜头的复杂度。
+- 增加 simplex cell 构造图。显示 skew/unskew 前后坐标、`i1/i2` 判断、四面体顶点和当前 cell id，先把非立方 tiling 讲清楚。
+- 做顶点配对面板。每个 tetrahedron 的四个顶点、hash 重排、两对连接、torus center 和局部 basis 逐项可视化，解释随机性改变的是连接拓扑。
+- 建 torus/bolt 分离视图。主管距离、bolt 距离、`objID`、材质选择和螺栓重复角度分别输出，避免小配件和主管混成一团。
+- 做材质包装剥离。白模管道、edge/curvature、triplanar bump、soft shadow/AO、金属 Fresnel、distance fog 六层逐项开关，区分几何难点与渲染包装。
+- 前端展示建议：提供 simplex cell viewer、pairing topology、torus basis debug、bolt/id layers、path bend compare 和高阶 Truchet 前置提示。
 
 ## 质量审计记录
 

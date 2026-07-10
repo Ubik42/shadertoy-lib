@@ -8,7 +8,6 @@ source_url: https://www.shadertoy.com/view/lldGDr
 local_folder: assets/love-top-1000/000160-lldGDr-_SH16C_Doom
 thumbnail: assets/love-top-1000/000160-lldGDr-_SH16C_Doom/thumbnail.jpg
 render_sample: artifacts/render-samples/lldGDr-_SH16C_Doom.png
-draft_source: manual_code_visual_review
 deep_status: reviewed_visual_and_code_doom_sector_engine
 ```
 
@@ -78,11 +77,45 @@ Image pass 不只是最后输出颜色。它还要渲染 HUD 百分比、生命/
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：keyboard、musicstream、多 pass feedback 和近黑屏预览使自动截图不可信；这是超大规模互动游戏 shader，优先记录架构事实。
+- 入库理由：keyboard、musicstream、多 pass feedback 和近黑屏预览使自动截图不可信；这是超大规模互动游戏 shader，优先记录架构事实。
 - Pass / 状态结构：Common 提供 keyboard、byte packing、`GameState_Read/Store`、entity packing、sector/sidedef 读取和 `Map_Trace`；Buffer A 写静态地图、sector、sidedef、字体、消息和实体出生表；Buffer C 是主逻辑，读取 WASD/方向键/Space/Enter/F/Shift/Alt/Tab/L/I，处理玩家、武器、门、敌人 AI、火球、桶爆炸、拾取和 HUD 事件；Buffer D 做 Doom 式 sector trace、sprite/entity 合成和程序纹理；Image 合成 320x200 风格画面、HUD、武器 viewmodel、消息和地图。
 - 资源判断：没有模型资源；Doom 地图、实体、贴图和字体都被编码进 shader 数据/程序纹理。缺口报告仅列 SoundCloud musicstream，音乐是氛围输入，不是模型或材质资产来源。
-- 当前预览问题：需要 state buffer 经过 boot、skill select、init level、game running 几个状态；静态自动截图停在黑暗前端帧是合理失败模式。
+- 预览边界：需要 state buffer 经过 boot、skill select、init level、game running 几个状态；静态自动截图停在黑暗前端帧是合理失败模式。
 - 教学定位：放入“Shader 内游戏引擎 / Doom Sector Trace / Packed Entity System / 程序化 HUD”旗舰章节；预览侧应固定按键启动并分别导出 Map buffer、State buffer、Buffer D 和最终 Image。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、音频、鼠标、键盘与交互控制。难度 5，定位：综合案例。
+
+学习说明：
+
+这是一个把 Doom 式 2.5D 关卡、sector/sidedef 地图、实体系统、武器、敌人、门、HUD、地图和输入控制塞进 Shadertoy 的旗舰级游戏 shader。它的核心不是 SDF 场景，而是 Doom 风格的非 SDF sector trace：用墙段和 sector 拓扑决定玩家看到什么，再把实体、程序纹理、viewmodel 和 UI 合成成低分辨率游戏画面。
+
+学习要点：
+- 这是 shader 内游戏引擎 capstone，核心是 Doom-style sector/sidedef trace、packed state、实体系统、输入和 HUD，不是普通视觉 demo。
+- Common 是跨 pass runtime API：键盘、byte packing、固定地址、GameState、entity、sector/sidedef 读取都应先从这里读。
+- 关卡主体不是 SDF，而是沿 sector/sidedef 拓扑追踪墙段、portal、门、地板和天花，是 2.5D 引擎路线。
+- Buffer C 是 update loop：玩家输入、武器、门、敌人 AI、火球、桶爆炸、拾取、消息和胜负状态都在这里推进。
+- Buffer D/Image 负责低分辨率 Doom 画面、实体 sprite、viewmodel、HUD、地图 overlay；静态黑屏多半是启动状态机未推进。
+
+练习方向：
+- 画出 Common、Buffer A、Buffer C、Buffer D、Image 的游戏 runtime 数据流，标出地图数据、GameState、实体槽位、渲染 buffer、HUD 和输入通道。
+- 先实现一个最小 sector/sidedef 地图：两个房间、一段 portal 墙、一个门和不同地板/天花高度，不引入敌人；用 top-down overlay 验证 trace。
+- 做一个 byte packing 小实验，把 sector id、flags、生命值、武器状态、门状态压进 vec4 texel 再读回，确认固定地址和 unpack API 的可靠性。
+- 写一个固定实体槽位 update loop，只处理玩家位置、一个门、一个拾取物和一个静态 sprite；再逐步加入敌人 AI、火球、桶爆炸和消息队列。
+- 分别导出 boot、skill select、init level、game running 几个状态下的 buffer/画面，建立可预览流程；静态黑屏不能作为失败结论，需看状态机是否推进。
+- 教学中把它作为 shader 内游戏引擎 capstone，而不是普通 raymarch；迁移到真实工程时应把 packed buffer 转为结构化数据或 ECS。
+- 增加 sector trace 调试模式。画出当前 sector、可见墙段、portal 穿越次数、门状态和射线命中类型，帮助区分 2.5D 拓扑追踪与 SDF/raymarch 的根本差异。
+- 做输入与状态回放。录制一段固定键盘/鼠标输入，重复驱动 update loop，检查玩家、敌人、弹体和门是否确定性一致；游戏 shader 的可审计性依赖可回放状态。
+- 做前端展示策略。除了最终画面，至少保留地图 overlay、实体表、状态页、声音/音乐标记和启动状态说明，否则用户只看到一帧时很难理解它是完整引擎。
+
+## 学习拆解与前端展示补充
+
+- 学习入口应是“shader 内游戏引擎 capstone”。这篇不能按单张画面评估，重点是 Common runtime、packed state、sector/sidedef 地图、实体 update loop、输入、HUD 和多 pass 渲染。
+- 前端应提供架构总览图：Common、Buffer A、Buffer C、Buffer D、Image 分别负责什么，哪些纹理是静态数据页，哪些是运行状态，哪些是最终画面。没有架构图，用户看到黑屏或启动帧很容易误判。
+- 调试视图建议包括地图 overlay、当前 sector、可见墙段、portal 穿越次数、门状态、实体表、玩家状态、武器/HUD 状态、启动状态机和 Buffer D 低分辨率画面。最终画面只是其中一个输出。
+- 可交互与回放建议：前端提供固定按键脚本，让 shader 自动完成 boot、skill select、init level、进入 game running，并导出若干关键帧。这样比等待用户手动操作更适合知识库预览。
+- 前端展示建议：详情页做“最终画面 + 调试仪表盘”结构，首屏显示游戏 runtime 数据流和当前状态；若最终画面仍是黑屏，也显示状态机进度、输入通道和 buffer 摘要，证明它是可审计的完整系统。
 
 ## 质量审计记录
 

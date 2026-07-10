@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000149-3dlSzs-GLSL_Auto_Tetris
 thumbnail: assets/love-top-1000/000149-3dlSzs-GLSL_Auto_Tetris/thumbnail.jpg
 render_sample: artifacts/render-samples/3dlSzs-GLSL_Auto_Tetris.png
 deep_status: reviewed_visual_and_code_cc_by_nc_sa_keyboard_slow_preview
-draft_source: curation/generated/shaders/3dlSzs-GLSL_Auto_Tetris.md
 ```
 
 ## 视觉判断
@@ -69,11 +68,41 @@ Buffer B 是输入和全局 UI 状态层。它从 keyboard texture 读方向键�
 
 迁移时应学习它的“离散状态压缩 + 逻辑像素 + 数据像素 + UI 控制层”结构。这个模式适用于棋盘游戏、自动机批量模拟、迷宫、策略游戏和大规模小状态并行实验。真正要改成可维护工程时，需要把宏、动作枚举、棋盘布局和渲染比例单独生成或文档化，否则代码规模会迅速超过人工可读范围。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 做一个专门的多 buffer 状态机知识条目，记录它的 220 bit 棋盘压缩方式。
 - 给 render:samples 支持 per-shader settle 时间，避免这类慢初始化样本被误判。
 - 如果后续要做游戏类 shader 改写，优先抽出 Buffer A/B 的状态分层方式。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积。难度 5，定位：综合案例。
+
+学习说明：
+
+GPU framebuffer Tetris 状态机 shader。它把每个 Tetris 棋盘压成 bit-packed buffer 数据，用 Buffer A 更新游戏逻辑、Buffer B 处理键盘/鼠标输入，Image pass 同时显示主棋盘和大量小棋盘，是学习多 pass feedback、键盘输入和 shader 状态编码的工程样本。
+
+学习要点：
+- 小型离散状态可用 bit packing 写进 uint 或 RGBA 像素，减少 framebuffer 占用。
+- 把逻辑动作和执行动作分层编码，能避免不同 pass 同时读写同一部分状态时互相污染。
+- 复杂交互 shader 要给初始化留足帧数；本地截图需要约 20 秒才稳定显示。
+- 游戏 UI 可以完全由 SDF box、bitmap font 和 buffer 状态绘制，不依赖 DOM。
+
+练习方向：
+- 用 7 个 `uint` 压缩 10x22 棋盘，并写解包/写回调试视图，逐行检查 220 bit 是否对应正确格子；先用固定棋盘图案测试读写，再接入真实游戏逻辑。
+- 把棋盘状态拆成 data pixel 和 logic pixel，分别标出“当前持久状态”和“本帧判断结果”；验证动作判断与动作执行不会同帧互相污染，这是 feedback shader 写离散状态机的核心问题。
+- 实现方块形状数组、旋转状态、`check_block_at()` 碰撞、自动下落、锁定和 `delete_line_at()` 清行的最小闭环；每一步都输出当前 piece、ghost/drop 位置和碰撞失败原因。
+- 用 Buffer B 读取 keyboard/mouse，控制主棋盘选择、滚动偏移、reset 和输入边沿状态；重点处理按下边沿、持续按住和重复输入三种状态，否则移动和旋转会抖动。
+- Image pass 只负责绘制中央棋盘、左右小棋盘、数字字体和状态提示；不要在显示 pass 里改游戏状态，保持逻辑、输入和绘制三层职责清楚。
+- 做一个初始化和 settle 时间记录：刚加载、5 秒、20 秒各截图一次，说明复杂 feedback shader 需要若干帧完成初始化和状态填充，本地自动截图不能太早。
+- 扩展阅读时把主棋盘、AI 小棋盘和并行状态可视化分开看；它的亮点不是 Tetris 规则本身，而是大量棋盘状态如何被压缩、并行更新和调试显示。
+- 最后保留 CC BY-NC-SA 授权约束，并把它归为 GPU 离散状态机案例：bit packing、feedback buffer、输入边沿和纯 shader UI 是学习重点。
+
+- 增加 bit-packed board inspector。显示 10x22 棋盘、7 个 `uint`、bit index、解包格子、写回结果和行清除前后状态，帮助学习者验证离散数据协议。
+- 做 data pixel / logic pixel 分层视图。分别展示持久棋盘数据、本帧动作候选、碰撞判断、动作执行、锁定/清行和分数写入，说明 feedback shader 如何避免同帧读写污染。
+- 建输入与 AI 动作面板。显示 keyboard/mouse edge、当前 piece、旋转状态、ghost/drop 位置、AI disabled/enabled 宏状态、动作编码和非法动作原因。
+- 做慢初始化时间轴。展示加载后 0/5/20 秒棋盘填充、buffer 状态稳定、截图黑屏风险和启用 AI 后的编译/运行压力，让预览系统知道这不是普通静态 shader。
+- 前端展示建议：提供 board-bit inspector、data-vs-logic pixel debugger、piece collision stepper、input/AI action monitor、settle-time preview strip、CC BY-NC-SA badge 和“GPU 离散状态机非普通 Tetris 视觉”提示。
 
 ## 质量审计记录
 
@@ -85,8 +114,3 @@ Buffer B 是输入和全局 UI 状态层。它从 keyboard texture 读方向键�
 
 预览策略上，这条不能用短 settle 黑屏来判定失败。它至少需要较长初始化时间，启用 AI 后编译和运行压力还会明显上升；前端索引应把“慢初始化/交互依赖”作为运行属性展示给用户。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/3dlSzs-GLSL_Auto_Tetris.md`
-- Local folder: `assets/love-top-1000/000149-3dlSzs-GLSL_Auto_Tetris`
-- Thumbnail: `assets/love-top-1000/000149-3dlSzs-GLSL_Auto_Tetris/thumbnail.jpg`

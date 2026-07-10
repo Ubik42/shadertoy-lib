@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000144-4sfGRn-Radial_Blur
 thumbnail: assets/love-top-1000/000144-4sfGRn-Radial_Blur/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_radial_blur_iq_restricted
-draft_source: curation/generated/shaders/4sfGRn-Radial_Blur.md
 ```
 
 ## 视觉判断
@@ -46,7 +45,7 @@ Pass 结构如下：
 - 没有边界保护和色彩管理，强亮区容易过曝。
 - 源码注释写明只作教育展示，不能直接用于商业或非商业产品/项目；知识库中仅作为学习参考。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 在查看器里替换不同输入纹理，观察径向 streak 的可控范围。
 - 抽出通用 radial blur 模板，和 postprocess 类 shader 建立交叉链接。
@@ -60,11 +59,33 @@ Pass 结构如下：
 
 局限是它完全依赖输入纹理和固定中心，缺少深度/速度 buffer，也没有边界保护和 HDR 管理。手册中应该把它作为“径向采样思想”的短案例，而不是可直接拿去产品里用的代码。若前端效果库要实现类似功能，应重写自有版本并支持可调中心、采样数、强度和输入源。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/4sfGRn-Radial_Blur.md`
-- Local folder: `assets/love-top-1000/000144-4sfGRn-Radial_Blur`
-- Thumbnail: `assets/love-top-1000/000144-4sfGRn-Radial_Blur/thumbnail.jpg`
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：纹理、Cubemap、视频与外部媒体。难度 2，定位：教程样本。
+
+学习说明：
+
+一个经典径向模糊 shader。它先用时间正弦扰动变形纹理采样坐标，再从当前像素沿中心方向做 64 次累积采样，得到向中心坍缩/向外拉伸的高速模糊效果。
+
+学习要点：
+- 径向模糊不需要复杂二维卷积，核心是沿 `center - uv` 方向重复采样并累加。
+- `deform(p)` 先用时间正弦和半径项扭曲输入纹理坐标，让 streak 有流动感而不是机械直线。
+- 64 次采样从当前点逐步走向中心，`w *= .99` 让权重渐衰，中心附近更亮、外侧更柔和。
+- 它和局部 blur 的区别在采样方向：径向 blur 表达速度线、爆炸、跃迁、拉焦和镜头冲击。
+- 源码受限且依赖输入纹理；工程复用应重写自有版本，并加入中心、采样数、强度和边界保护参数。
+
+练习方向：
+- 第一阶段准备可控输入。用自有纹理、棋盘格、亮点阵列或程序图案作为 blur 源图，并做一个“原图/模糊图”分屏。学习目标收敛到径向采样机制，避免被原始受限素材或复杂纹理内容干扰。
+- 第二阶段实现固定中心径向采样。从当前 uv 朝中心走 16、32、64 次采样，分别统计采样数、平均亮度、边缘伪影和帧耗时。这个阶段要明确它不是二维局部卷积，而是一条沿 `center - uv` 的定向采样链。
+- 第三阶段加入权重和保护。实现 `w *= decay`、总权重归一、中心半径保护、边界 clamp/fade 和强度参数，避免中心白块、边缘拉黑和亮度漂移。练习时把 decay、sample count、strength 做成 UI 参数或常量组，方便比较。
+- 第四阶段在 blur 前加入 uv deformation。分别尝试正弦扰动、旋转扰动、半径非线性拉伸和噪声扰动，并输出变形前后的 uv 网格。这样能看清原例为什么先 deform 再 blur：streak 会从机械直线变成带流动感的镜头冲击。
+- 第五阶段做用途对照。把同一套径向 blur 用在爆炸速度线、跃迁隧道、镜头拉焦、UI 冲击反馈和伪运动模糊上，记录中心点、强度和采样数该如何变化。不要把它误归为真实景深，因为它没有深度、光圈形状和遮挡处理。
+- 第六阶段整理成自有后处理模板。暴露中心、强度、采样数、decay、输入源、边界策略和 HDR/bloom 前后位置，并写清适用边界：它适合屏幕空间速度感和风格化冲击，不适合替代物理相机模糊或速度 buffer motion blur。
+- 增加采样路径可视化。对任意像素显示 16/32/64 个采样点、朝中心方向的步进向量、权重衰减和归一化后贡献。
+- 做 deform-before-blur 对照。原始纹理、uv deform 网格、仅 deform、仅 radial blur、deform+radial blur 五版并排，解释流动 streak 的来源。
+- 建边界/HDR 保护面板。center guard、edge fade、clamp/wrap、total weight normalize、HDR pre/post bloom 五个开关逐项比较。
+- 做用途 preset。爆炸速度线、跃迁隧道、镜头拉焦、UI 冲击反馈、伪运动模糊共用同一采样结构，保存中心点、采样数和强度参数。
+- 前端展示建议：提供 radial-sample path viewer、deform-grid inspector、sample-count slider、edge-HDR safeguards、usage presets 和“受限源码需自有实现/非真实相机模糊”提示。
 
 ## 质量审计记录
 

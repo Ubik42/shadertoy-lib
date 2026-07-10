@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000137-csjGDD-_In_rcia_2022_Energetic_Flyby
 thumbnail: assets/love-top-1000/000137-csjGDD-_In_rcia_2022_Energetic_Flyby/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_livecoded_fractal_flythrough_deep
-draft_source: curation/generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md
 ```
 
 ## 视觉判断
@@ -100,11 +99,44 @@ draft_source: curation/generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md
 
 `march` 中的辉光是教学重点：它不是单独体积系统，而是在每步 marching 时根据 `br`、`tub` 等距离场中间量累积 `g` 和 `li`。命中后只允许一次 `reflect`，让表面有镜面复杂感但不失控。对于 livecoding，这种“全局状态 + 少量反射 + 距离接近度 glow”是很高效的视觉策略。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中可与 `20210930_CLUB-CAVE-09` 同列为 livecoding 章节，但本条偏路径飞行和折叠隧道。
 - 可补“path-followed distance field”的图示：世界点减路径中心线，直管变弯管。
 - 前端预览如能录屏，应优先展示运动，不只展示静态截图。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：性能、压缩表达、Code Golf 与 Demoscene 技巧、火焰、极光、闪电、等离子与能量线。难度 3，定位：案例样本。
+
+学习说明：
+
+[Inércia 2022] Energetic Flyby 是一个 livecoded 分形飞行隧道。它沿 `path(t)` 搭建相机和弯曲管道，用多次 `abs` 折叠制造对称细节，再把局部球壳/支架结构放在相机前方；raymarch 过程中还会做一次条件反射，并按距离场近似累积紫红辉光。它的学习价值在于展示短代码如何把“路径相机、折叠空间、SDF 合并、反射和 glow”压成一个高能 demoscene 画面。
+
+学习要点：
+- `path(t)` 同时定义相机前进路线和管道中心线；`de` 中的 `p.xy -= path(p.z).xy` 让直管被弯成跟随路径的飞行空间。
+- 旋转、周期缩放和多次 `abs(p)-.4` 折叠负责细节密度，是 livecoding 中低代码高反馈的核心。
+- `tub` 是主管道负空间，`coso` 是局部球壳/支架装置，二者用 `min` 合并形成“长隧道 + 前景能量结构”。
+- `march` 只允许一次条件反射，既增加镜面复杂感，又把性能和调试风险控制在 livecoding 可接受范围。
+- `g`、`li` 等辉光来自 marching 过程中对 `br/tub` 的接近度累积，不是独立体积光系统。
+
+练习方向：
+- 先只写 `path(z)` 和最简单的圆形/矩形管道，输出世界坐标减去 `path(p.z).xy` 后的路径局部坐标；用直管、弯管、飞行相机三张对照图确认“相机沿路径走”和“距离场围绕路径弯曲”是同一条中心线驱动的。
+- 加入 1、3、6 次 `abs(p)-c` 折叠，并在每个版本里保存距离场灰度图、最终命中图和 aliasing 情况；观察 livecoding 中少量折叠如何快速堆出细节密度，以及过多折叠什么时候会牺牲可读轮廓。
+- 单独渲染 `coso` 球壳/支架结构，再与主管道 `tub` 用 `min` 合并，观察“长隧道背景 + 相机前方局部能量装置”的构图如何形成焦点；同时尝试移动 `sphpos`，看前景装置离相机过近或过远时的视觉问题。
+- 关闭一次反射，只保留直接 raymarch 命中；再恢复命中后的单次 `reflect`，比较镜面 bounce 对空间复杂感、亮部闪烁和性能的贡献。练习时要保持最多一次反射，理解这是 livecoding 中控制成本的折中。
+- 输出 `g` 和 `li` 的灰度图，整理一张“距离场中间量转辉光”的公式卡：哪些量来自球壳/支架，哪些来自管道，哪些只是闪烁调味。最后标注它是短代码 demoscene 视觉策略，不是可编辑场景或物理反射系统。
+- 增加路径速度表。固定几何，只改相机前进速度、look-ahead 距离和 path 振幅，观察高速飞越感、眩晕和空间可读性之间的平衡。
+- 做 livecoding 解压版。把全局变量、路径、距离、反射、glow 和调色拆成可维护函数，和原短代码并排，训练“现场作品如何读成工程结构”。
+- 做节奏截图/短视频。至少截取进入、靠近前景装置、反射高亮、飞离四个时刻，避免只用单帧评价 flyby 类作品。
+
+## 学习拆解与前端展示补充
+
+- 增加 path-followed field viewer。显示 `path(t)`、相机位置、look-ahead、世界点减 `path(p.z).xy` 后的管道局部坐标和弯管中心线。
+- 做 folding-tunnel debugger。对比 0/1/3/6 次 `abs(p)-c` 折叠、周期截面旋转、收缩、主管道 `tub` 和折叠细节密度。
+- 建 local-energy-object panel。单独显示 `coso` 球壳/支架结构、`sphpos` 位置、与主管道的 `min` 合并、前景焦点和移动距离对构图的影响。
+- 做 glow-reflection trace。输出每步 `br/tub` 接近度、`g/li` 辉光累积、首次命中、一次 `reflect` bounce 和关闭/开启反射对空间复杂感的差异。
+- 前端展示建议：提供 path local-coordinate overlay、fold iteration toggles、tube/coso distance split、single-bounce reflection trace、glow accumulation heatmap、short-video/storyboard slots、license-unknown badge 和“livecoding 分形飞行隧道非可编辑物理场景”提示。
 
 ## 质量审计记录
 

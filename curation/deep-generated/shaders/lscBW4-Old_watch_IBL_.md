@@ -47,6 +47,38 @@ Buffer A 预计算表盘相关信息：红通道是 dial albedo，绿通道是 g
 
 玻璃层单独 `castRayGlass()`，如果玻璃命中比实体更近，就计算玻璃法线、玻璃 roughness、Fresnel 和 IBL specular，把它混到已有颜色上。这种“实体先渲染，透明/反射薄层后覆盖”的结构很适合产品静物。局限是 cubemap 预过滤并不严格，且所有几何都为怀表构图定制；但作为学习 PBR shader pass 分工，它很有价值。
 
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体。难度 5，定位：综合案例。
+
+学习说明：
+
+一个多 pass 的 PBR 怀表静物 shader。几何由 Common 中的 SDF 怀表、表链、铅笔和桌面组成，材质由 albedo、roughness、metallic 和 AO 控制；Image pass 使用 cubemap IBL、Fresnel、BRDF LUT 和玻璃反射渲染出近似真实的金属怀表。
+
+学习要点：
+- 复杂静物适合把 geometry/material 放 Common，把 BRDF LUT 和贴图生成放 buffer。
+- SDF map 中用 bounding/条件开关可减少无关细节评估。
+- PBR IBL 的基本结构是 diffuse irradiance + prefiltered specular + BRDF integration。
+- 玻璃可以单独 raycast 一层，再用 Fresnel 与环境反射混合。
+
+练习方向：
+- 第一阶段只看 SDF 静物结构。在 Common 中只渲染 table、watch bounding、pencil bounding、表链、表壳和表盘 material id，验证复杂静物能先靠对象分件读清楚。
+- 第二阶段加入条件求值。对比全量评估和 bounding/条件开关评估的 march 成本、漏细节风险和材质 ID 稳定性，记录复杂 SDF 静物为什么需要局部细节开关。
+- 第三阶段导出辅助 pass。Buffer A 生成表盘 albedo、玻璃 roughness、刻度或脏污辅助纹理，Buffer B 生成 BRDF integration LUT，分别导出中间图并标注用途。
+- 第四阶段逐项搭建 `lighting()`。依次接入 diffuse irradiance、cubemap LOD specular、BRDF LUT、AO、metallic/roughness、Fresnel roughness，每次只开一个项，观察金属表壳如何从灰色 SDF 变成可读材质。
+- 第五阶段单独实现玻璃薄层。写 `castRayGlass()`，先找玻璃命中，再用 Fresnel、roughness 和 IBL specular 覆盖到实体怀表颜色上；对比无玻璃、透明玻璃、强反射玻璃。
+- 第六阶段调材质矩阵。横向改变表壳 roughness 噪声、纵向改变玻璃 roughness，再加入木桌材质和表链金属度，形成一组静物 PBR 参数学习图。
+- 第七阶段评估 IBL 近似。调整 cubemap LOD、specular 强度和 BRDF LUT，和真实预过滤 IBL 的预期效果做文字对照，说明这个 shader 的 IBL 是可学习近似而不是完整工业管线。
+- 第八阶段写可迁移结构。总结 Common 几何/材质、Buffer A 辅助贴图、Buffer B BRDF LUT、Image pass PBR 合成这四层，迁移时保留数据流而不是怀表几何本身。
+
+## 学习拆解与前端展示补充
+
+- 学习入口应是“PBR/IBL 静物渲染数据流”。这篇不应只按怀表建模看，而要拆 Common 几何/材质、Buffer A 辅助贴图、Buffer B BRDF LUT、Image pass IBL lighting 和玻璃薄层。
+- 前端应提供 pass inspector：Common material id、Buffer A 表盘/玻璃 roughness、Buffer B BRDF LUT、Image diffuse irradiance、specular IBL、Fresnel、AO、玻璃覆盖层和最终图。PBR 价值必须通过中间数据展示。
+- 调试图建议包括 albedo、roughness、metallic、AO、normal、NdotV、Fresnel、prefiltered specular LOD、BRDF LUT lookup、玻璃命中和最终 tonemap 前后。这样能把“像金属”拆成可学习变量。
+- 可交互参数建议包括表壳 roughness、metallic、玻璃 roughness、Fresnel 强度、cubemap LOD、BRDF LUT 开关、AO、表盘脏污和 bounding 条件求值开关。另需常驻显示 CC BY-NC-SA 4.0 授权。
+- 前端展示建议：详情页做“静物 PBR 管线”面板，左侧最终怀表，右侧按 geometry/material/IBL/glass 四组开关；点击任一材质区域时显示对应 matID 和 PBR 参数。
+
 ## 质量审计记录
 
 审计结论：这篇应作为 PBR/IBL 静物渲染的重点案例，而不是普通 SDF 造型。截图中的金属表壳、玻璃反射、木桌、铅笔和表链，分别对应到 Common 的材质 ID、Buffer A/B 的辅助贴图与 BRDF LUT、Image pass 的 IBL lighting 和玻璃覆盖层。

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000128-slccDX-CURIOUS_CRYSTAL
 thumbnail: assets/love-top-1000/000128-slccDX-CURIOUS_CRYSTAL/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_refractive_crystal_volume
-draft_source: curation/generated/shaders/slccDX-CURIOUS_CRYSTAL.md
 ```
 
 ## 视觉判断
@@ -52,7 +51,7 @@ Pass 结构如下：
 - 内部体积只有 20 步，复杂细节靠噪声和调色补足。
 - IOR 和全反射处理是视觉近似，没有完整多次折射路径。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 在前端标注 cubemap 资源和 Buffer B atlas 的作用。
 - 做外形 SDF、normal map、内部密度三张调试图。
@@ -76,11 +75,37 @@ Pass 结构如下：
 
 教学时建议分三层输出：只显示 SDF 命中外形，只显示 Buffer B normal/noise atlas，只显示 `getInterior` 的颜色。练习可以把 `STEP_COUNT`、`DENSITY` 和 `IOR` 分别调低，理解体积密度、折射强度和表面反射之间的平衡。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/slccDX-CURIOUS_CRYSTAL.md`
-- Local folder: `assets/love-top-1000/000128-slccDX-CURIOUS_CRYSTAL`
-- Thumbnail: `assets/love-top-1000/000128-slccDX-CURIOUS_CRYSTAL/thumbnail.jpg`
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、半透明、次表面散射与有机材质。难度 5，定位：参考样本。
+
+学习说明：
+
+一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积分形成玻璃宝石效果。
+
+学习要点：
+- 宝石外形可用球体减去多组旋转平面得到，参数比 mesh 更易程序化。
+- 用正/负 SDF 两次 marching 可以找入射点和出射点，估算介质厚度。
+- 3D 噪声 atlas + triplanar normal map 能同时服务内部体积和表面细节。
+- Fresnel 混合环境反射和内部透射，是透明材质的基本结构。
+
+练习方向：
+- 先只实现 `getSDF()`：从球体减去 7 组旋转平面，显示 gem 外形和每个切面的法线。宝石外壳来自程序切面，不是 mesh；每个平面切割的方向和数量决定晶体轮廓。
+- Buffer B 生成 3D Perlin atlas 与 normal detail，分别导出 R/G z-slice 插值和 B 通道 triplanar normal。内部密度和表面细节共用一套噪声资源，但使用方式不同：一个服务体积，一个服务法线扰动。
+- 用正 SDF 找入射面、负 SDF 找出射面，调试近/远表面距离、厚度和全反射 fallback。透明物体必须知道射线穿过了多厚的介质；只找最近表面无法得到内部体积和出射折射。
+- 在 `getInterior()` 中用 20 步采样彩色密度和 `lightRay()` 衰减，比较关闭内部体积与打开内部体积的晶体观感。内部彩色密度能让晶体不只是空玻璃壳，而是有浑浊、发光和吸收层次。
+- 最后用 Fresnel 在 cubemap 表面反射、远表面折射和内部透射色之间混合，调 IOR/DENSITY/STEP_COUNT 三个主参数。IOR 控制折射角，DENSITY 控制内部吸收，STEP_COUNT 控制体积细节与成本；三者是透明晶体材质的主要调参入口。
+- 增加厚度热力图。把入射点到出射点的距离、内部采样步数和吸收量分别显示，帮助理解晶体颜色不是表面调色，而是路径长度和密度共同决定。
+- 做材质族迁移。保留同一切面外形，分别调成清玻璃、烟晶、液态玻璃、魔法晶体和半透明糖块，记录 IOR、density、cubemap、内部噪声和 Fresnel 的变化。
+- 做异常路径测试。检查全反射、射线从晶体内部开始、近远表面未命中和过高 density 四种边界，避免透明材质在交互相机下突然黑块或爆亮。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是透明切面晶体与内部体积密度结合的进阶材质样本，适合接在基础 Fresnel/cubemap 折射之后学习。
+- 前端分层建议：显示 SDF 切面外形、入射/出射点、厚度热力图、Buffer B Perlin atlas、triplanar normal、内部 density、Fresnel/cubemap 和最终合成。
+- 参数面板建议：IOR、DENSITY、STEP_COUNT、Fresnel 强度、切面数量、normal detail 和 cubemap 曝光都应可调。
+- 关键对照：空玻璃壳、只开内部体积、只开表面 detail、完整晶体四种模式最能说明外壳和内部密度的职责。
+- 前端展示建议：做成“Refractive Crystal Volume 页”，用近/远表面路径和体积采样剖面解释晶体内部彩色云雾如何形成。
 
 ## 质量审计记录
 

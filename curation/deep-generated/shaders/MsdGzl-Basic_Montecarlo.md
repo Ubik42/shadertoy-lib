@@ -45,6 +45,39 @@ Buffer A 是 path tracer。`srand` 用像素坐标和帧号初始化旧式随机
 
 它的独特亮点是“最少工程包住完整路径追踪闭环”：SDF 求交、显式直接光、随机 bounce、逐帧累积、显示平均都在一处。局限也必须严肃标注：源码声明非常严格，只能作为链接和截图层面的教育参考；同时它使用旧式随机数，作者也提示随机质量会影响噪声与偏差。我们的手册应讲思想和结构，不应把源码当可复用素材。
 
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching。难度 4，定位：教程样本。
+
+学习说明：
+
+一个渐进式 Monte Carlo/path tracing 教学 shader。它用 SDF sphere tracing 找交点，用随机半球方向做多次反弹，并把每帧的一条路径累积到 buffer 中，最终在 image pass 里平均、tone map 和 gamma 校正。
+
+学习要点：
+- 这条是渐进式 Monte Carlo/path tracing 结构课，不是普通直接光照 SDF shader。
+- Buffer A 每帧每像素只打一条随机路径并累加到历史 buffer，Image pass 用 `rgb/a` 显示逐渐收敛的均值。
+- 随机数、半球采样方向、SDF sphere tracing 求交、显式 sun/sky 采样和 bounce 吞吐量构成完整闭环。
+- 每个命中点主动估计太阳与天空可见性，再继续随机反弹，能引出 next-event estimation 的降噪意义。
+- 随机质量、样本数和帧累积直接决定噪点与偏差，本地有限帧截图不代表长时间收敛质量。
+
+练习方向：
+- 第一阶段建立渐进累积框架。写一个每帧每像素 1 sample 的 Buffer A，把 sample count 存进 alpha，Image pass 用 `rgb/a` 求均值；同时输出 sample count、首帧随机种子、当前帧贡献和累积均值四个调试视图。
+- 第二阶段做最小 SDF 路径追踪场景。用平面和球体作为唯一几何，先只实现一次 diffuse 半球 bounce，单独显示 first hit normal、albedo、命中距离和是否 miss sky。把几何求交和路径积分分开读。
+- 第三阶段加入多 bounce throughput。用 `colorMask` 或 throughput 记录每次反弹后的能量衰减，把 bounce 0、1、2、3 的贡献分别输出。学习者要理解路径颜色不是每次独立算出来的，而是被前面材质不断乘掉。
+- 第四阶段加入显式太阳采样。每个命中点主动采样 sun 和 sky dome，再用 shadow 查询可见性；用相同帧数对比“只靠随机路径碰到光源”和“next-event estimation”在噪点、阴影和收敛速度上的差异。
+- 第五阶段加入材质分支。分别做 diffuse、metal mirror、rough metal 和不同 albedo，把反射方向、粗糙扰动、throughput 和最终贡献输出。通过这个练习解释材质如何改变路径方向和能量分布。
+- 第六阶段研究随机数质量。更换 hash、frame seed、pixel seed、blue-noise/white-noise 输入和半球采样策略，保存同样帧数下的噪点差异。要区分方差、偏差、条纹相关和低频闪烁。
+- 第七阶段做收敛曲线。输出 1、4、16、64、256、1024 帧的同一视角截图，记录噪声下降、暗部收敛、caustic 缺失和小光源难采样问题。有限帧静态样张不能代表长时间 path tracing 质量。
+- 第八阶段整理原创最小 path tracer。受限源码只作为结构学习材料；可复用练习应另写累积 buffer、SDF 求交、显式光源采样、随机 bounce、throughput 和 tone mapping 这些概念，不复制原实现。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为渐进式 Monte Carlo/path tracing 结构页。前端要突出受限源码边界，只展示结构、链接和未改截图。
+- 累积框架要可见：当前帧 sample、历史 buffer、alpha sample count、`rgb/a` 均值、tone map/gamma/vignette。
+- 路径状态要拆：随机种子、first hit、normal、material、throughput、sun/sky 直接光、bounce 方向和每次贡献。
+- 收敛要用时间轴：1/4/16/64/256/1024 帧截图、噪声下降、暗部收敛、小光源方差和随机数质量对照。
+- 前端展示建议：做成“Basic Montecarlo 渐进路径追踪页”，包含累积 buffer、bounce 路径调试、next-event estimation 对照、随机质量测试和严格受限授权提示。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 progressive Monte Carlo path tracing / SDF intersection / restricted educational reference。它是路径追踪结构课，不是普通 SDF 光照 shader。

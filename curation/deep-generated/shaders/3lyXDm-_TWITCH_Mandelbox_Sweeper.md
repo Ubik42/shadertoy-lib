@@ -45,11 +45,42 @@ deep_status: reviewed_visual_and_code
 
 教学中需要把它当作风格化参考，而不是推荐架构。变量名短、注释口语化、材质 ID 压缩在 `vec2(distance, id)` 里，可读性差；但 Mandelbox 折叠、重复空间、glow trick、冷暖焦点构图非常值得总结。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：Mandelbox、live coding、分形飞行、glow accumulation、material id、demoscene、压缩代码。
 - 教学中应重命名讲解 `mp/tr/fb/bo` 的角色，避免学生直接模仿命名。
 - 可与更清晰的 Mandelbox/Julia/fractal corridor 案例形成“效果强但可维护性低”的对照。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧。辅助关联：空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线。难度 4，定位：案例样本。
+
+学习说明：
+
+一个 Twitch live coding 产物的 Mandelbox 分形飞行 shader。它用压缩的 raymarch/距离场函数生成黑蓝色管廊和金色分形核心，再通过发光、雾和后处理制造高速穿梭的 demoscene 视觉。
+
+学习要点：
+- Mandelbox 类折叠分形适合做无模型的宏大机械/峡谷空间，尤其适合高速飞行镜头。
+- 短函数 live coding 风格能快速探索视觉，但后续整理要重命名 `mp/tr/fb/bo` 这类压缩函数角色。
+- 距离函数内部顺手累积 sweeper glow 和粒子 glow，是 demoscene 常见 trick，但不适合未经整理直接当工程架构。
+- 逆光和高亮核心可以给复杂分形场景建立视觉焦点，避免折叠细节铺满画面后失去方向。
+- 黑蓝冷色几何配金色发光，是分形飞行类效果的稳定配色。
+
+练习方向：
+- 第一阶段翻译短函数角色。把 `bo/mp/tr/fb` 等 live coding 缩写改名成 box primitive、main map、trace、field/material，并画出 `vec2(distance,id)` 中 distance 和 id 的流向。
+- 第二阶段实现最小 Mandelbox-like 折叠。按重复空间、`abs` 折叠、box fold、球反演缩放逐步打开，每一步输出距离场切片。
+- 第三阶段建立通道空间。加一个沿管廊/峡谷方向推进的相机，把 twist、modulo、地形平面分开开关，观察速度感、方向感和空间重复分别由哪一层提供。
+- 第四阶段拆材质 id。把材质 id 压在距离返回值里，区分冷色盒壳、白色高光结构、金色分形核心和地面，先用纯色 id 图检查组合关系。
+- 第五阶段加入 glow trick。在距离函数评估时累积 sweeper glow 和粒子 glow，再加 fog、Fresnel、specular 和冷暖调色。
+- 第六阶段保留干净版本。保留一版去 glow 的干净距离场，与强发光版本对照，说明 demoscene 强效果和可读工程结构之间的差异。
+- 第七阶段做镜头速度测试。比较慢速巡游、高速穿梭、固定观察三种相机，记录 Mandelbox 细节密度和运动速度如何改变画面可读性。
+- 第八阶段写学习边界。它是 live-coded Mandelbox corridor 和 glow accumulation 案例，源码许可未明且变量压缩严重，适合拆方法，不适合作为工程代码风格。
+
+- 增加 live-coding 缩写翻译表。把 `bo/mp/tr/fb/g/g2` 等短名映射到 box primitive、main map、trace、field/material、particle glow、sweeper glow，并显示数据流。
+- 做 Mandelbox 折叠 stepper。逐步显示 twist、modulo repeat、`abs` fold、box fold、球反演缩放、4 次迭代后的距离切片和局部坐标变化。
+- 建材质 ID 与 glow 拆层。分别显示蓝白盒壳、橙色分形核心、水平地形、粒子、sweeper box、`g/g2` 累积和最终 fog/specular/Fresnel 合成。
+- 做“干净距离场 vs 强后期”对照。关闭 glow、粒子、fog 和高曝光，只看 geometry，再逐层打开 demoscene 后期，说明强效果和可读架构的差异。
+- 前端展示建议：提供 compact-name translation table、Mandelbox-folding stepper、material-id map、glow-accumulation graph、clean-vs-demoscene render compare、unknown-license badge 和“强效果低可读性 live coding 案例”提示。
 
 ## 质量审计记录
 

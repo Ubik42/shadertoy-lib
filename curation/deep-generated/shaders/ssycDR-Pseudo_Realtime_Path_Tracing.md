@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000143-ssycDR-Pseudo_Realtime_Path_Tracing
 thumbnail: assets/love-top-1000/000143-ssycDR-Pseudo_Realtime_Path_Tracing/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_texture_input
-draft_source: curation/generated/shaders/ssycDR-Pseudo_Realtime_Path_Tracing.md
 ```
 
 ## 视觉判断
@@ -63,7 +62,6 @@ Pseudo Realtime Path Tracing 可作为“少样本伪路径追踪”的工程参
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
 - 对 demo 级 GI，可以让反弹围绕镜面方向小范围随机，而不是全半球随机，以显著降低噪声。
 - 发光体不一定要真实灯具，tile pattern 的 emissive cell 可以制造丰富色彩反弹。
 - 低分辨率 path trace + presentation pass 上采样，是实时 shader 常见性能策略。
@@ -75,7 +73,6 @@ Pseudo Realtime Path Tracing 可作为“少样本伪路径追踪”的工程参
 - 作者明确称为 pseudo path tracing，结果不应当作物理正确参考。
 - 依赖两个本地纹理输入；素材缺失时发光格子的颜色和 bloom jitter 会变化。
 - 时间混合无 reprojection，摄像机或灯光快速变化会拖影。
-- thumbnail: assets/love-top-1000/000143-ssycDR-Pseudo_Realtime_Path_Tracing/thumbnail.jpg
 
 ## 二次复查记录
 
@@ -87,18 +84,36 @@ Buffer A 的几何只有中央球和房间盒体，全部用解析相交。复�
 
 Image pass 进一步说明这种工程取舍：Buffer A 限制渲染高度，再由 Image 上采样；硬件 bloom 用随机纹理和 mip 采样扩散亮部；`tanh` tone 和 gamma 让发光 tile 的高动态范围更容易看。它适合教“实时小场景 GI 的拼装思维”：几何要简单，光源要程序化，采样要集中，后期要补足。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 前端源码入口应优先跳到 `buffer_a.glsl` 的 `intersect`、`distField` 和 bounce loop。
 - 可抽取“narrow-cone reflection path tracing”与“emissive tile room”两个技术点。
 - 本地预览需检查两个 texture 是否都已拉取并能被 renderer 采样。
 - 教学书里应明确它与无偏 path tracing、screen-space bloom、temporal accumulation 的区别。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/ssycDR-Pseudo_Realtime_Path_Tracing.md`
-- Local folder: `assets/love-top-1000/000143-ssycDR-Pseudo_Realtime_Path_Tracing`
-- Thumbnail: `assets/love-top-1000/000143-ssycDR-Pseudo_Realtime_Path_Tracing/thumbnail.jpg`
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF 基元、布尔组合与 Raymarching。难度 5，定位：参考样本。
+
+学习说明：
+
+Pseudo Realtime Path Tracing 可作为“少样本伪路径追踪”的工程参考。它牺牲物理严谨性，用窄 cone 反射、低分辨率渲染、时间混合、随机发光 tile 和 bloom 换取实时可看的彩色 GI。
+
+学习要点：
+- 场景几何刻意限制为解析球和盒体，复杂视觉主要来自 emissive tile pattern 与多 bounce 反弹。
+- 对 demo 级 GI，可以让反弹围绕镜面方向小范围随机，而不是全半球随机，以显著降低噪声。
+- 发光体不一定要真实灯具，tile pattern 的 emissive cell 可以制造丰富色彩反弹。
+- 低分辨率 path trace + presentation pass 上采样，是实时 shader 常见性能策略。
+
+练习方向：
+- 第一阶段先建立低成本渲染框架。Buffer A 只渲染较低高度或较低分辨率，Image pass 负责上采样、tone mapping 和 gamma；在还没有多 bounce 前先记录帧率、噪声和边缘锯齿，作为后面所有效果取舍的基线。
+- 第二阶段只做解析几何求交。保留球、盒、墙面三类命中，输出 hit distance、normal、material id 和 surface color 的 debug 图；这一步要确认 pseudo path tracer 的复杂度不是来自几何，而是来自发光 tile 和反弹策略。
+- 第三阶段拆解 `distField()` 的图案系统。在墙面或球面上单独显示 cell id、随机值、emissive mask、纹理取色和最终发光强度；学习目标是把“程序化灯箱墙”看成可控光源布置，而不是普通贴图。
+- 第四阶段实现最小 bounce loop。每次命中时先累加 `emissive * throughput`，再用 `throughput *= surfaceColor` 带走表面颜色，最后更新 ray origin/direction；分别关闭 emissive、surface tint、多 bounce，看彩色 GI 是在哪一步出现的。
+- 第五阶段对比采样策略。实现一个全半球 diffuse 版本，再实现 `normalize(ref + randomDir * rough)` 的窄 cone 版本，固定 sample 数比较噪声、能量分布和镜面方向保留程度；结论要写清楚：它用偏向反射方向的采样换取 demo 里更干净的画面。
+- 第六阶段加入 temporal accumulation。先做简单上一帧混合，再故意移动相机或改变灯格，观察 ghosting、拖影和收敛速度；这篇适合用来说明“实时好看”和“物理/时序严格”不是同一个目标。
+- 第七阶段整理 presentation pass。依次打开硬件 bloom、jitter、`tanh` 压亮和 gamma，记录每个后处理对“看起来像实时路径追踪”的贡献；避免把 bloom 强化后的视觉误认为真实全局光照精度。
+- 最后把这个案例改写成学习模板：保留低分辨率 trace、多 bounce 框架、emissive tile、窄 cone 采样四个核心，删除依赖具体纹理的装饰项，形成一个可复用的“伪实时 GI 房间”实验。
 
 ## 质量审计记录
 

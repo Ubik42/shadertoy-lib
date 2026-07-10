@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000130-Xdf3zB-Equi-Angular_Sampling
 thumbnail: assets/love-top-1000/000130-Xdf3zB-Equi-Angular_Sampling/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_equiangular_volume_sampling_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -87,7 +86,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 没有跨帧累积，画面噪声是故意保留的教学信号。
 - 这类条目更适合 AI 检索“采样方法/体积渲染”问题，不适合作为最终视觉风格参考。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 在 viewer 中拖动分割线，确认 `iMouse.x` 控制是否正常。
 - 可补一张说明图：ray、point light、closest point、thetaA/thetaB、sampled distance。
@@ -96,11 +95,35 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：P1；这是少见的明确算法教学 shader，虽然不是华丽视觉案例，但对体积渲染学习价值很高。
+- 入库理由：高优先级；这是少见的明确算法教学 shader，虽然不是华丽视觉案例，但对体积渲染学习价值很高。
 - Pass / 状态结构：单 Image pass；没有外部输入；`iMouse.x` 控制左右分割线；`STEP_COUNT=16` 固定样本数用于对比噪声。
 - 源码关键点：`sampleScattering` 做截断指数距离采样；`sampleEquiAngular` 用点光到 ray 的最近点和角度区间生成距离样本；主估计器对每个体积样本连接点光、做遮挡测试，并按 PDF 归一化贡献。
 - 资源判断：没有模型资源和媒体资源，场景由三个解析 sphere 和程序点光组成。
 - 教学定位：参与介质重要性采样案例，重点是采样 PDF 如何影响点光体积散射的噪声分布。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：PBR、BRDF、粗糙度与金属度、读 ShaderToy 工程、拆函数与调试。难度 4，定位：教程样本。
+
+学习说明：
+
+Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在同一个雾状球体场景中用红线分出左右两半，左侧按介质散射距离采样，右侧按点光的等角采样，直观展示 equi-angular sampling 在点光附近能降低噪声。知识库中它应作为 volume/path tracing sampling 的算法样本，而不是视觉参考为主的 shader。
+
+在学习地图里，它适合作为“采样 PDF 改变画面噪声”的入门案例。许多体积渲染教程会直接讲相函数、体密度和多重散射，但这篇更聚焦一个非常具体的问题：当体积光主要来自一个点光源时，沿射线均匀/指数采样并不一定把样本放到高贡献区域，等角采样能更聪明地分配样本。
+
+学习要点：
+- 做算法对比时，保持场景、遮挡和光照一致，只替换采样函数和 PDF，结果最容易解释。
+- 点光参与介质采样可以优先考虑 equi-angular sampling，把样本集中在光源附近的高贡献区域。
+- 采样函数必须同时返回 dist 和 pdf，主估计器用 贡献 / pdf 保持无偏或近似无偏。
+- 鼠标控制分割线是展示采样方法差异的简单交互设计，适合教学 viewer。
+
+练习方向：
+- 第一阶段实现三个解析 sphere、均匀介质、点光源和 `iMouse.x` 左右分割线。确保左右半屏共享同一几何、遮挡、光照和样本数，只改变采样 PDF，这样噪声差异才有可解释性。
+- 第二阶段分别写 `sampleUniform()`、`sampleScattering()` 和 `sampleEquiAngular()`。每个函数都返回 `dist` 与 `pdf`，并用调试模式把样本点沿 ray 的位置、pdf 大小和贡献热力图画出来。
+- 第三阶段专门图解 equi-angular。画出 ray、点光、ray 到点光的最近点、最近距离 `D/delta`、端点角度 `thetaA/thetaB` 和从角度映射回距离的样本位置，理解为什么样本会集中到点光附近的高贡献区域。
+- 第四阶段在主估计器里固定其它因素。每个体积样本都连接点光、做 sphere 遮挡测试、计算散射贡献，并使用 `contribution / pdf` 累积；只替换采样函数，不同时改曝光、相函数或遮挡逻辑。
+- 第五阶段做参数表。把 `STEP_COUNT` 调成 4、16、64，并把点光移动到靠近 ray、远离 ray、被球体遮挡和位于体积外四种位置，记录 scattering-distance 与 equi-angular 的噪声差异何时最明显。
+- 最后写清算法边界：它覆盖 homogeneous medium + point light 的采样对比，不包含异质介质、多光源、多重散射或复杂相函数。适合放在体积路径采样章节，不作为美术体积云模板。
 
 ## 质量审计记录
 

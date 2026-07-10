@@ -47,6 +47,41 @@ Buffer A 的 `Render()` 是核心。它先把屏幕坐标转到 view 空间，�
 
 后期链路也值得单独讲。Buffer B 对 Buffer A 做 `SeparableBlurDown()`，Image 再用 `SeparableBlurUp()` 把 bloom 扩回全分辨率，并叠回主画面加 vignette。这个 shader 很适合教学“抽象效果也需要工程化 pass 分层”：如果只保留 hex tiling，画面会像图案；如果只保留干扰，会像坏信号；两者加 bloom 才形成发光故障体。
 
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体。难度 4，定位：进阶样本。
+
+学习说明：
+
+一个复杂的六边形故障/干扰 shader。它用六边形 tiling、相位 morph、ripple、反立体投影和随机干扰把输入纹理扭成发光的 glitch 形体，再通过 separable bloom 和 vignette 完成后期。适合学习高级屏幕空间坐标变形、hex tiling、视频故障和 shader 内 bloom 管线。
+
+学习要点：
+- 把 hex 坐标转换和干扰后期拆到 Common，后续效果可复用。
+- RGB tint、静电、水平/垂直位移组合，比单一位移更像真实 glitch。
+- bloom 可以在 shader 多 buffer 中手写 down/up 采样。
+- phase/morph 参数让抽象形体有阶段性动画，而非随机噪声跳动。
+
+练习方向：
+- 先抽出 Common 里的 hex 坐标转换，单独画出六边形 cell id、局部坐标和边界距离，确认抽象图案的空间基础。hex tiling 是主体几何语言，glitch 和 bloom 只是后续包装。
+- 将 glitch 后期拆成 RGB tint、静电噪声、水平位移、垂直位移四个开关，逐层观察哪一层负责“电子故障”质感。真实感来自多种小故障叠加，而不是单一随机偏移；分层开关能帮助复用。
+- 跟踪 phase/morph 参数，让同一个 hex 图案从稳定、变形到破碎分阶段演进，而不是只做随机闪烁。phase 让抽象体有动画段落，morph 让结构变化可控，二者比纯噪声跳动更有设计感。
+- 手写一个简化 bloom down/up 采样链，比较只提亮中心图案与让故障边缘扩散的观感差异。bloom 放在 glitch 之后会让 RGB 边缘和破碎高光一起扩散，形成更强的电子屏幕感。
+- 把 hex 图案替换成圆形或方格底图，判断哪些 glitch 模块可复用，哪些效果强依赖六边形结构。RGB 偏移、静电、bloom 较可复用，hex 局部坐标、边界距离和 morph 则强依赖六边形。
+- 复用前把 Common 拆成坐标、随机、后期三个模块；单帧截图只代表动画周期中的一个 morph 状态。这个条目适合高级屏幕空间坐标变形和 glitch 管线学习，不应按静态图归类。
+- 增加 Common 模块拆分表。把 hex tiling、随机/PCG、颜色空间、blend mode、Interfere、separable blur 分成独立知识卡，标出每个模块的输入输出和可复用程度。
+- 做 hex 坐标探针。鼠标指向画面时显示 cell id、barycentric/local 坐标、边界距离、morph phase 和当前变形量，帮助学习者把抽象发光体拆回六边形局部空间。
+- 做 morph 时间轴。冻结 phase 在 0、0.25、0.5、0.75、1.0，分别输出稳定网格、球化、ripple、破碎和恢复状态，说明故障动画是阶段设计而不是随机噪声。
+- 做 Interfere 图层矩阵。单独开启静电、块状 jitter、水平位移、垂直位移、RGB tint、jpegDamage、量化和 dither，记录每层对“视频故障感”的贡献。
+- 前端学习页建议提供 Buffer A 主体、Buffer B bloom atlas/blur、Image 合成和 Common 模块索引，体现它是完整后期管线而不是单个 hex 图案。
+
+## 学习拆解与前端展示补充
+
+- 学习入口应写成“hex 坐标主体 + glitch 图层 + bloom 管线”。这篇不是单个六边形图案，也不是单纯 RGB 错位，而是用结构化的 hex 变形主体承载一整套视频故障和发光后期。
+- 前端应把 Common 拆成知识卡：hex tiling、随机/PCG、颜色空间、blend mode、Interfere、separable blur。每张卡显示输入、输出和可复用程度，避免学习者被大 Common 文件淹没。
+- 主体调试图建议包括 hex cell id、局部坐标、边界距离、phase/morph、ripple/zoom、stereographic 变形和 Buffer A 最终主体。对抽象 shader 来说，局部坐标探针比最终图更能解释画面为什么这样变形。
+- 后期调试图建议包括静电、块状 jitter、水平位移、垂直位移、RGB tint、jpegDamage、量化/dither、bloom downsample、bloom upsample 和 final。每层单独开关后，glitch 由小错误叠加而来的逻辑会清楚很多。
+- 前端展示建议：详情页提供“模块矩阵”视图，横轴为 hex 主体阶段，纵轴为故障/后期层；点击格子时同步显示对应中间图和源码片段，帮助用户从抽象画面反推坐标和 pass 结构。
+
 ## 质量审计记录
 
 本轮复核把它稳定归入“屏幕空间坐标变形 / glitch 后期管线”。本地样张显示半透明六边形主体、RGB 边缘偏移和灰色背景；源码结构是 Common + Buffer A + Buffer B + Image，说明它不是单 pass 贴图偏移，而是完整的效果管线。

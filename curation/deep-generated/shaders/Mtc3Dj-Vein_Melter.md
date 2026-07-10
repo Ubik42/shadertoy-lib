@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000134-Mtc3Dj-Vein_Melter
 thumbnail: assets/love-top-1000/000134-Mtc3Dj-Vein_Melter/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/Mtc3Dj-Vein_Melter.md
 ```
 
 ## 视觉判断
@@ -52,8 +51,10 @@ Vein Melter 是一个 self-feedback 脉络/枝晶动力系统。Buffer A 把 `xy
 
 ## 可复用技巧
 
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- `advect()` 同时返回 curl、div、laplacian 和 blur，适合把反馈场拆成可观察的调试层。
+- 用 `xy` 保存方向/流场、`z` 保存 divergence-like 标量，可以用很少通道表达脉络动力系统。
+- 鼠标注入方向扰动比直接画颜色更适合测试系统的自组织能力。
+- Space reset 从噪声纹理重新初始化，便于比较不同初始状态下的枝晶演化。
 
 ## 局限
 
@@ -61,13 +62,6 @@ Vein Melter 是一个 self-feedback 脉络/枝晶动力系统。Buffer A 把 `xy
 - Image pass 主要把 `xy` 长度染成暗红脉络，真正需要学习的是 Buffer A 状态更新而不是最终调色。
 - 鼠标和 Space 只负责扰动/reset，不能把它当成完整交互绘画系统。
 - 缩略图无法展示反馈场稳定过程，教学预览应包含 reset、鼠标注入和自然扩散三个阶段。
-- thumbnail: assets/love-top-1000/000134-Mtc3Dj-Vein_Melter/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
 ## 二次复查记录
 
@@ -90,11 +84,37 @@ Vein Melter 是一个 self-feedback 脉络/枝晶动力系统。Buffer A 把 `xy
 - `advect()` 一次性返回 curl/div/lapl/blur 的结构很适合拆解学习。
 - 和 `Satin Flow` 同作者、同类反馈思想，但本条更短，更适合当入门版本。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/Mtc3Dj-Vein_Melter.md`
-- Local folder: `assets/love-top-1000/000134-Mtc3Dj-Vein_Melter`
-- Thumbnail: `assets/love-top-1000/000134-Mtc3Dj-Vein_Melter/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期。难度 4，定位：核心样本。
+
+学习说明：
+
+Vein Melter 是一个 self-feedback 脉络/枝晶动力系统。Buffer A 把 `xy` 当作方向/流场、`z` 当作 divergence-like 标量，`advect` 从上一帧 3x3 邻域采样并计算 curl、div、laplacian 和 blur，再用多步循环形成暗红脉络纹理。鼠标可注入扰动，Space 从噪声纹理 reset。它适合作为 dendritic feedback、advection 和可视化动力系统入门案例。
+
+学习要点：
+- `advect()` 一次性返回 curl、div、laplacian 和 blur，很适合拆成中间调试层观察。
+- `xy` 保存方向/流场、`z` 保存 divergence-like 标量，用少量通道表达脉络动力系统。
+- 鼠标注入方向扰动比直接画颜色更适合测试系统的自组织能力。
+- Space reset 从噪声纹理重新初始化，便于比较不同初始状态下的枝晶演化。
+
+练习方向：
+- 第一阶段先看 Buffer A 状态。分别显示 `xy` 方向、方向长度、`z` divergence-like 标量、curl、div、laplacian 和 blur，先建立状态场直觉；最终暗红调色放到最后处理。
+- 第二阶段单独实现 `advect()`。用 3x3 邻域采样一次性返回 curl/div/laplacian/blur，并用固定输入图案测试每个派生量：直线场、旋涡场、点源场和噪声场。
+- 第三阶段拆 `STEPS=40` 循环。先只根据 curl 旋转 offset 并累计 blur，再逐项加入自放大、拉普拉斯、散度、归一化方向和边界缩放；每加一项都保存状态图，说明枝晶从哪里长出来。
+- 第四阶段做输入扰动对照。比较自然演化、鼠标局部方向扰动、Space 噪声 reset 三种模式，记录 reset 后 1/10/60/300 帧的枝晶/脉络形成过程。
+- 第五阶段调稳定区间。扫描 self-amplification、laplacian 权重、divergence 权重、blur 半径和 decay，记录系统何时爆白、死黑、碎成噪声或形成稳定脉络。
+- 第六阶段把 Image pass 当可视化层。最后才读取 `xy` 长度做暗红染色、底纹混合、暗角和后期对比；明确核心学习对象是 self-feedback dendritic state，不是红色调色本身。
+- 第七阶段与其他反馈模拟对照。把它和流体 solver、reaction-diffusion、Sinking feedback 星云放在一起，比较状态通道、邻域采样、外部输入和稳定性控制。
+- 最后写边界说明：它是视觉动力系统，不是严格 reaction-diffusion、生物流体或真实脉络生长模型；复用应保留状态/导数/反馈分层，而不是只复制最终颜色。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是枝晶/脉络 self-feedback 的入门核心样本，比 Satin Flow 更短，适合先学状态通道、advect 派生量和鼠标扰动。
+- 前端分层建议：显示 `xy` 方向场、`z` 标量、curl、div、laplacian、blur、40 步累积、鼠标注入和最终暗红调色。
+- 交互展示重点：提供自然演化、鼠标绘制、Space reset 三段录制，让用户看到它不是静态纹理，而是反馈系统。
+- 技术边界：它不是医学血管、生物生长或严格反应扩散，核心是视觉动力系统的邻域反馈。
+- 前端展示建议：做成“Vein feedback 状态场页”，用状态通道 tabs 和稳定性参数表解释脉络如何生长。
 
 ## 质量审计记录
 

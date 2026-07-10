@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000135-4tXXRn-Flame_in_the_wind
 thumbnail: assets/love-top-1000/000135-4tXXRn-Flame_in_the_wind/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_wind_flame_texture_fbm_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -100,6 +99,42 @@ float flame = 1.3 - length(uv.x) * 5.0;
 风吹效果来自坐标形变而不是粒子运动。`fbm(uv*.1+offset)` 从噪声纹理取扰动，`uv += rotz(((f-.5)/l)*smoothstep(...))*uv` 在原坐标上叠加旋转后的坐标。中上段被扭曲得更强，底部较稳定，于是火苗像被风持续推弯。这个技巧比简单水平偏移更容易产生卷动火舌。
 
 颜色层清晰可拆：白黄核心、红橙外焰、窄蓝底焰、背景 halo、轻微颗粒。教学时可和 `Promethean` 对照：这条适合讲火焰的 silhouette、alpha 和 glow；`Promethean` 适合讲三维密度场和体积合成。改写练习从关闭旋转形变开始，逐步打开噪声、高度变化和 halo。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线。辅助关联：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体。难度 2，定位：案例样本。
+
+学习说明：
+
+一个低成本程序火焰 shader。它用噪声纹理构造三层 fbm，让火焰高度和火舌轮廓随时间变化；再用基于噪声的坐标旋转制造风吹弯曲；火焰主体由横向距离场、`smoothstep` 高度裁切和幂函数亮度曲线组成。颜色上用白黄核心、红橙外焰、底部蓝焰和背景光晕共同塑造热感。
+
+在学习地图里，它是“先做对轮廓和透明度，再补扰动和发光”的好例子。它没有真实流体，但把火焰最重要的视觉线索拆成了几个清楚模块：形状、摆动、颜色、alpha、halo、grain。
+
+学习要点：
+- 这是一束 2D silhouette 火焰，不是体积火焰；先把透明轮廓、亮度曲线和 halo 做对，再考虑流体。
+- `fbm` 由噪声纹理多频采样组成，负责高度抖动和风感，资源缺失会直接改变火苗运动。
+- `uv += rotz(...) * uv` 是风吹弯曲核心，用噪声驱动坐标旋转，比简单水平偏移更像火舌卷动。
+- 主体轮廓来自横向距离、垂直高度 mask 和 `pow(flame, 3.)`，底部蓝焰用更高指数收窄。
+- alpha、白黄核心、红橙外焰、蓝焰、halo 和 grain 都围绕同一个 `flame` 标量组织，结构很适合初学拆解。
+
+练习方向：
+- 先关闭噪声旋转，只保留横向距离、垂直高度 mask 和 `smoothstep` 裁切，做一束静态火焰 alpha。这个阶段只观察轮廓是否像火苗：底部要稳定，上部要收尖，边缘要柔，而不是一开始就靠噪声掩盖形状问题。
+- 分别调 `pow(flame, 2/3/5)` 和蓝焰指数，观察核心宽度、外焰透明度和底部蓝焰如何变化。低指数会让火焰变胖、变亮，高指数会把亮核收窄；蓝焰指数越高，蓝色越集中在底部高温区域。
+- 打开 `uv += rotz(...) * uv`，对比旋转形变、简单水平偏移和直接噪声扰动的火舌轮廓。旋转形变能让火苗中上段产生卷动感，水平偏移更像整团被吹歪，直接噪声扰动则容易变成抖动边缘。
+- 把噪声纹理 fbm 的三层分别输出或逐层启用，观察大尺度摆动和小尺度破碎如何叠加。因为这里的 fbm 来自纹理采样，学习时也要记录资源缺失时火焰运动会如何变化。
+- 把 halo 单独输出，再与火焰 alpha 合成，确认发光感不是主体颜色一项决定的。火焰主体给形状和温度层次，背景 halo 给发光体存在感，轻微 grain 则负责打破过于干净的渐变。
+- 将噪声纹理替换为程序 hash/fBM，记录运动质感、稳定性和资源依赖差异。纹理噪声稳定、便宜、好调；程序噪声更自包含，但可能带来重复感、采样成本或时间闪烁。
+- 做风力参数表：风向、旋转强度、上段权重、时间速度四项逐档扫描，记录火焰从蜡烛形、微风摆动、强风弯折到破碎抖动的边界。
+- 拆出颜色温度层：白黄核心、橙红外焰、蓝焰、背景 halo、grain 分别开关。这个 shader 很适合教火焰不是一个颜色渐变，而是多个视觉线索共享同一 alpha 场。
+- 与体积火焰对照：把本例、`Promethean`、`Flames` 放在一页，说明 2D silhouette 火苗、空间反演体积火焰、无状态体积爆裂各自适用的场景。
+
+## 学习拆解与前端展示补充
+
+- 增加 flame-silhouette builder。分层显示横向距离轮廓、垂直高度 mask、`pow(flame,3.)` 亮核、蓝焰高指数 mask、alpha 和最终透明边缘。
+- 做 wind-warp inspector。展示噪声纹理 fbm 三层、`variationH` 高度抖动、`offset` 时间运动、`rotz` 旋转角和中上段风力权重。
+- 建 color-halo teardown。分别开关白黄核心、红橙外焰、底部蓝焰、背景暗红 halo、grain 和 alpha 混合，说明发光体依赖周围光晕。
+- 做 texture-vs-procedural noise 对照。比较原始噪声纹理、程序 hash/fBM、资源缺失 fallback 和不同风力参数下的火舌稳定性。
+- 前端展示建议：提供 silhouette/alpha debug、fbm texture layer split、wind rotation vector overlay、temperature-color toggles、halo/grain controls、noise-resource dependency badge、license-unknown badge 和“2D 轮廓火苗非体积/流体火焰”提示。
 
 ## 质量审计记录
 

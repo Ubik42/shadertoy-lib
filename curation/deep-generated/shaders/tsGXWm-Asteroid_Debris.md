@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000129-tsGXWm-Asteroid_Debris
 thumbnail: assets/love-top-1000/000129-tsGXWm-Asteroid_Debris/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_texture_input
-draft_source: curation/generated/shaders/tsGXWm-Asteroid_Debris.md
 ```
 
 ## 视觉判断
@@ -75,7 +74,7 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 - cubemap 预计算依赖初始化标记和上一帧内容，本地渲染器需要确认 cubemap feedback 行为与 Shadertoy 一致。
 - 物理和光照是视觉近似，真正值得复用的是数据打包和预计算机制。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 本地渲染时单独检查 Cube A 初始化后的 cubemap face 是否写入稳定。
 - 画一张 `3D coord -> 100³ atlas -> cubemap face uv -> texMapSmooth` 的示意图，方便人类学习。
@@ -99,11 +98,33 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 
 建议先画出 `3D voxel -> 2D atlas -> cubemap face -> texMapSmooth` 的数据流，再读视觉渲染。复现时先只读一个通道、关闭 bump 和 glow，确认体数据坐标稳定；本地渲染器要重点检查 cubemap 初始化和 feedback 行为，否则 Image pass 会读到空数据或上一帧残留。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/tsGXWm-Asteroid_Debris.md`
-- Local folder: `assets/love-top-1000/000129-tsGXWm-Asteroid_Debris`
-- Thumbnail: `assets/love-top-1000/000129-tsGXWm-Asteroid_Debris/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、星空、星云、行星与宇宙尺度、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
+
+学习说明：
+
+Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image pass 再通过 8 邻域插值读回并合成岩石距离场。知识库中它适合作为“GPU texture/cubemap 作为体数据缓存”“程序小行星场”“实时 raymarch 预计算距离场”的重点案例。
+
+学习要点：
+- 核心是 GPU 数据布局：Cube A 把 100^3 体数据按 Z 切片铺进 1024^2 cubemap face，Image pass 像读 3D texture 一样查询它。
+- RGB 三通道分别保存不同距离/密度场，一次 texel read 可取回低频密度、中频 Voronoi 坑洼和结构 mask 等信息。
+- `convertCoord` 和 `texMapSmooth` 负责 3D 坐标到 atlas UV 的映射与 8 邻域三线性插值，是学习价值最高的代码路径。
+- `map` 组合 packed fields 后，再用 `smax` 沿 `path(z)` 切出飞行隧道，既保留碎石密度又避免相机直接撞进岩石。
+- 视觉层的 bump、tri-planar 岩石纹理、AO、fog 和 glow 都建立在体数据读取稳定的前提上。
+
+练习方向：
+- 先画 `3D voxel -> Z slice atlas -> cubemap face -> texMapSmooth` 数据流图，并标明 100^3 体素、10x10 切片铺排、RGB 三通道和 1024^2 face 的对应关系。
+- 只写入/读取一个通道的球形密度场，输出 Z slice、atlas UV、还原后的 3D 坐标和三线性插值误差，确认 cubemap 初始化、分辨率标记和坐标映射都稳定。
+- 扩展到 RGB 三个 packed field，分别预览低频密度、中频 Voronoi 坑洼和结构 mask；在 `map` 里逐个打开通道，观察它们如何组合出小行星主体、孔洞和表面破碎。
+- 关闭 bump、tri-planar 岩石纹理、fog 和 glow，只看体场 raymarch 的基础碎石分布；再逐层加入 `smax` 路径切隧道、AO/soft shadow 和全局 glow，区分数据层与着色层。
+- 将 cubemap atlas 方案改写为真实 3D texture/texture array 伪代码，比较 Shadertoy workaround、引擎实现、采样次数、缓存局部性和可扩展分辨率。
+- 教学手册中把它作为“GPU 体数据打包与预计算”案例，而不是普通小行星材质案例；重点讲数据布局、预计算 pass、插值读取和飞行隧道切削。
+- 增加 cubemap 初始化审计页。显示 alpha 分辨率标记、当前 frame 是否完成初始化、Cube A 三通道缩略图和 Image pass 读取状态，帮助排查本地渲染器读空数据的问题。
+- 做 atlas 坐标反查工具。输入一个 3D 坐标时显示对应 Z slice、tile 行列、cubemap face UV、8 邻域 texel 坐标和三线性权重，把 `convertCoord/texMapSmooth` 变成可验证流程。
+- 做通道组合矩阵。分别启用 R/G/B、RG、RB、GB、RGB 七种组合，观察低频骨架、坑洼细节、结构 mask 和最终碎石密度的贡献。
+- 做路径切削可视化。显示原始体场、小行星场、`path(z)` 中心线、被 `smax` 切出的飞行隧道和相机安全距离，说明隧道是从体场中切出来的可飞空间。
+- 前端学习页建议把它放在 GPU 数据布局章节，优先展示数据流、cubemap face、通道预览和体场读取；最终小行星画面只是这个机制的应用结果。
 
 ## 质量审计记录
 

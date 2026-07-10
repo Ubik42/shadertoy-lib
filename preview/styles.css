@@ -420,7 +420,9 @@ button:focus-visible {
 .toolbar-actions {
   flex: 0 0 auto;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 12px;
 }
 
@@ -670,6 +672,32 @@ button:focus-visible {
   line-height: 1.45;
 }
 
+.learning-link-row {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.learning-link-row a {
+  min-height: 26px;
+  padding: 4px 8px;
+  border: 1px solid #33362f;
+  border-radius: 6px;
+  background: #10110f;
+  color: #7ac7b8;
+  font-size: 12px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.learning-link-row a:hover,
+.learning-link-row a:focus-visible {
+  border-color: #5fb8a6;
+  color: #f3f0e8;
+  outline: none;
+}
+
 .related-list {
   display: grid;
   gap: 10px;
@@ -911,6 +939,6 @@ button:focus-visible {
 
   .toolbar-actions {
     width: 100%;
-    justify-content: space-between;
+    justify-content: flex-start;
   }
 }

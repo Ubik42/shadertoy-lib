@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000130-MdGfDG-Space_Glider_2020_VR
 thumbnail: assets/love-top-1000/000130-MdGfDG-Space_Glider_2020_VR/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/MdGfDG-Space_Glider_2020_VR.md
 ```
 
 ## 视觉判断
@@ -56,23 +55,16 @@ Space Glider 2020 VR 是一个把 Shadertoy 当小型飞行模拟器和行星渲
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用结构体拆 `VehicleState`、`PlanetState`、轨道、大气和地形状态，比全局变量堆叠更适合大型 shader。
+- Buffer A 维护飞行与输入逻辑，地形/大气/云层缓存拆到后续 buffer，能降低最终 pass 复杂度。
+- Kepler 轨道和行星状态共用同一尺度，有助于镜头、天体、地形和大气对齐。
+- VR / 座舱 / 夜视是最终渲染层，不应污染底层模拟和地形数据结构。
+- 教学拆解应先画 pass 图和状态结构，再读具体的地形或云层函数。
 
 ## 局限
 
-- thumbnail: assets/love-top-1000/000130-MdGfDG-Space_Glider_2020_VR/thumbnail.jpg
-- preview support limited by volume input
-- large shader; manual follow-up recommended
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地预览需要正确绑定体积纹理；缺失时行星、云层或空间尺度参照会明显退化。
+- 源码体量较大，教学阅读应按场景层、状态层、材质层和后处理分段，不适合从 `mainImage` 线性阅读。
 
 ## 二次复查记录
 
@@ -81,6 +73,36 @@ Space Glider 2020 VR 是一个把 Shadertoy 当小型飞行模拟器和行星渲
 - Pass 分工：Buffer A 负责游戏状态、飞行器状态、轨道/地形/输入处理与调试 buffer 显示；Buffer C/D 使用 volume noise 和大气采样缓存云层、散射、skylight、terrain/object atmosphere sample；Image 端通过 `render()`、`get_render_ray()`、`scene_raycast_terrain()`、`scene_raycast_objects()`、`ac_transmittance()` 等函数把地形、海面、天体、座舱/夜视和 VR 视角合成。
 - 预览缺口：队列标成 visual-only 是合理的。它依赖 keyboard 启动/切换、volume 噪声、多个 buffer 的固定地址编码和可选 VR 入口；单帧默认预览只能看到某个初始状态，不能代表飞行、地图、起飞点选择和 VR 体验。
 - 可复用价值：适合作为“把状态机塞进 RGBA buffer 的大型 shader 工程”样本，也适合作为行星大气散射、海面水下散射、Kepler 轨道/飞行器状态、VR ray 构造的参考。AI 生成类似效果时应拆成状态 buffer、地形/大气预计算 buffer、最终 shading 三层，不要试图压成单 pass。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：星空、星云、行星与宇宙尺度、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、地形、山谷、沙漠与自然场景。难度 5，定位：综合案例。
+
+学习说明：
+
+Space Glider 2020 VR 是一个把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程。Common 定义飞行器、行星、轨道、大气和地形数据结构；Buffer A 维护飞行/输入/状态逻辑；后续 buffer 缓存地形、大气和云层采样；Image pass 合成地形、海面、天体、座舱、夜视和 VR 视角。它适合作为“复杂 shader 工程组织 / 行星飞行模拟 / 多 buffer 状态系统”的高阶案例。
+
+学习要点：
+- `VehicleState`、`PlanetState`、Kepler 轨道、大气和地形结构体是大型 shader 工程可维护性的核心。
+- Buffer A 维护飞行器、输入和状态机，后续 buffer 缓存地形、大气与云层，Image/HMD 只负责最终呈现。
+- 体积噪声和大气采样是行星渲染的资源层，不能把整个工程简化成普通云/地形 shader。
+- VR、座舱、夜视和文字 overlay 属于最终渲染层，应和底层模拟状态分开阅读。
+
+练习方向：
+- 第一阶段画 pass 架构图。把 Common、Buffer A、Buffer B、Buffer C、Buffer D、Image 和 mainVR/HMD 路径画成数据流，标清状态、地形、大气、主渲染、后期、文字 overlay 和 VR 入口的职责。
+- 第二阶段只读 Buffer A 的模拟层。追 `VehicleState`、起点选择、键盘输入、地图/调试模式、Kepler/轨道推进和状态写回，先理解这个 shader 如何把持久状态塞进固定地址 buffer。
+- 第三阶段只读地形/大气缓存层。分别标出 terrain elevation、cloud/atmosphere sample、transmittance、skylight、terrain/object atmosphere sample 的生成和消费关系，避免把 volume 噪声误认为单纯云贴图。
+- 第四阶段进入最终渲染层。对比普通 Image 输出、VR/HMD 输出、座舱、夜视、文字 overlay 和调试 buffer 显示路径，记录哪些是底层模拟，哪些只是最终显示模式。
+- 第五阶段做一个小型状态 buffer 原型。保存位置、速度、姿态、当前模式和时间戳，由渲染 pass 读取显示一个简化飞行器；这个原型能把大型工程里的状态机思想抽出来练习。
+- 最后写清预览边界：默认单帧不能代表起飞点选择、自由飞行、地图模式、键盘控制和 VR 体验。它是大型 Shadertoy 工程架构案例，不是普通行星背景或云层 shader。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为大型 Shadertoy 工程架构案例。前端要先给 Common、Buffer A、Buffer B、Buffer C、Buffer D、Image、mainVR/HMD 的数据流图，而不是从某个云层或行星截图开始。
+- 状态层要单独展示：`VehicleState`、`PlanetState`、Kepler 轨道、起点选择、键盘输入、地图/调试模式、状态写回地址。Buffer A 是 simulation/update layer，不是渲染 pass。
+- 地形/大气缓存层要分清：terrain elevation、cloud/atmosphere sample、transmittance、skylight、terrain/object atmosphere sample 的生成和消费关系。体积噪声是资源层，不是单纯云贴图。
+- 最终渲染层要对照普通 Image、VR/HMD、座舱、夜视、文字 overlay 和调试 buffer 显示。前端应标注默认单帧不能代表起飞点选择、转移序列、自由飞行和 VR 体验。
+- 前端展示建议：做成“Space Glider 大型工程拆解页”，包含 pass 架构图、状态 buffer 原型、地形/大气缓存、最终渲染路径、VR/HMD 输出、交互预览边界和体积资源状态。
 
 ## 质量审计记录
 
@@ -91,8 +113,3 @@ Space Glider 2020 VR 是一个把 Shadertoy 当小型飞行模拟器和行星渲
 - 预览风险：默认单帧可能只看到行星或初始菜单，不能代表起飞点选择、转移序列、自由飞行、地图/调试模式和 VR 视角。前端应把它标成“可静态视觉预览，但完整行为需交互状态驱动”。
 - 教学练习：先画 pass 架构图并标出 A/B/C/D/Image 数据流；只读 Buffer A 的 `vs_pace_frame`、`ps_pace` 和 start position 逻辑理解状态机；再读 Buffer C/D 的 `scene_raycast_terrain`、`ac_transmittance`、`render` 和 `get_render_ray`；最后比较 Image 的普通输出与 `mainVR`/HMD overlay 路径。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/MdGfDG-Space_Glider_2020_VR.md`
-- Local folder: `assets/love-top-1000/000130-MdGfDG-Space_Glider_2020_VR`
-- Thumbnail: `assets/love-top-1000/000130-MdGfDG-Space_Glider_2020_VR/thumbnail.jpg`

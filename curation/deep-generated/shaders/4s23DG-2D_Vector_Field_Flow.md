@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000141-4s23DG-2D_Vector_Field_Flow
 thumbnail: assets/love-top-1000/000141-4s23DG-2D_Vector_Field_Flow/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_vector_field_visualization
-draft_source: curation/generated/shaders/4s23DG-2D_Vector_Field_Flow.md
 ```
 
 ## 视觉判断
@@ -47,7 +46,7 @@ Pass 结构如下：
 - 输入纹理在当前源码中只是备用示例，没有参与默认输出。
 - 箭头密度固定为 64px tile，缩放到移动端或高 DPI 时需要参数化。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 做一个前端调试模式：把任意 buffer 的 RG 通道用本 shader 画成箭头。
 - 增加不同 tile size 和颜色编码方式的对比截图。
@@ -61,11 +60,32 @@ Pass 结构如下：
 
 教学手册里应把它列为“如何看懂速度场”的基础工具。它可以服务后续 fluid、motion vector、flow map、屏幕空间速度 buffer 等条目。边界也明确：默认 `field` 只是 cos 示例，输入纹理没有参与默认输出；如果要做真实工具，应把 tile size、颜色编码、向量尺度和数据源做成可调参数。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/4s23DG-2D_Vector_Field_Flow.md`
-- Local folder: `assets/love-top-1000/000141-4s23DG-2D_Vector_Field_Flow`
-- Thumbnail: `assets/love-top-1000/000141-4s23DG-2D_Vector_Field_Flow/thumbnail.jpg`
+主学习章节：基础语言：坐标、形状、随机与读代码 / 读 ShaderToy 工程、拆函数与调试。辅助关联：2D 形状函数、mask 与抗锯齿、流体、粒子、反应扩散与元胞自动机、纹理、Cubemap、视频与外部媒体。难度 2，定位：教程样本。
+
+学习说明：
+
+一个矢量场/速度场可视化工具。它按固定 tile 采样向量，用隐式距离绘制抗锯齿箭头，同时把逐像素向量映射成背景颜色，适合调试流体、光流、速度 buffer 或 flow map。
+
+学习要点：
+- 向量场可视化应分离“每 tile 的箭头采样”和“逐像素背景编码”。
+- 箭头可以用 SDF/implicit shape 画，不必准备贴图。
+- 对向量长度做最小值和最大值 clamp，可以避免静止区域看不见或高速区域穿格。
+- 把 field() 替换为纹理采样，就能接入真实 flow map。
+
+练习方向：
+- 把一个 RG velocity buffer 映射成逐像素方向/强度背景色，先确认方向编码和长度范围没有反。背景层适合显示连续场的整体分布：色相表示方向，亮度或饱和度表示速度大小。先做这一步，可以快速发现 RG 通道交换、归一化范围错误或零速偏置问题。
+- 按固定 tile 中心采样一次向量，并用隐式线段、三角箭头或 SDF 箭头画抗锯齿 glyph。箭头层不要逐像素采样，否则会变成密集噪声；每个 tile 只取一个代表向量，才能读出局部方向。用 SDF 画 glyph 可以避免准备箭头贴图。
+- 对向量长度做最小值/最大值 clamp，避免静止区域完全不可见或高速区域箭头穿格。最小长度让微弱流动仍可读，最大长度防止高速箭头覆盖邻居 tile。调试工具要优先保证可读性，而不是严格物理比例。
+- 做 tile size、向量缩放、颜色编码三个可调参数，比较 32/64/128 像素格下的信息密度。小 tile 细节多但拥挤，大 tile 更清楚但会丢失局部变化；前端工具应把这些参数暴露出来，适配不同分辨率和数据类型。
+- 将 `field()` 换成真实 flow map 或流体模拟 buffer，作为调试速度场、位移场和法线场的通用查看器。这个 shader 的默认场只是演示，真正价值是“任意 RG 数据 -> 背景编码 + 箭头 glyph”的可复用调试结构。
+- 在前端加入任意 RG buffer 可视化入口时，可直接复用“背景编码 + tile arrow glyph”两层结构。它适合检查流体速度、光流、flow map、UV 位移、法线 xy 分量和粒子速度场，不应被归为独立美术效果。
+- 增加 RG buffer decoder。显示原始 RG、[-1,1] 解码、长度、方向角、零速阈值、clamp 前后向量和异常通道交换检测。
+- 做箭头 glyph stepper。tile center、采样向量、杆线段 SDF、箭头头部 SDF、AA mask、LINE/V 形模式和最终黑色 overlay 逐步显示。
+- 建背景/箭头双层对照。只显示颜色编码、只显示箭头、二者叠加、不同 tile size 和不同矢量缩放同屏比较。
+- 做真实数据接入预设。flow map、fluid velocity、motion vector、UV displacement、normal.xy、particle velocity 六类 RG 数据列出推荐范围和颜色编码。
+- 前端展示建议：提供 RG-buffer source picker、vector decode inspector、tile-arrow glyph editor、color-encoding presets、DPI/tile-size controls 和“调试可视化工具非最终美术效果”提示。
 
 ## 质量审计记录
 

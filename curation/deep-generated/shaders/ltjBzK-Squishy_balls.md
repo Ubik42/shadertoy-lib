@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000139-ltjBzK-Squishy_balls
 thumbnail: assets/love-top-1000/000139-ltjBzK-Squishy_balls/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_cc_by_nc_sa
-draft_source: curation/generated/shaders/ltjBzK-Squishy_balls.md
 ```
 
 ## 视觉判断
@@ -72,7 +71,7 @@ Squishy balls 是一个把简化物理状态写进 feedback buffer，再用 SDF 
 - 物理是视觉近似，不是严格体积守恒或稳定软体模拟。
 - License 为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported，工程复用时要注意非商业和相同方式共享限制。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 录制一段本地预览，确认球体重置周期、碰撞变形和透明盒子渲染是否正常。
 - 单独整理“前两行 buffer 像素保存对象状态”的示意图，便于后续写 Shadertoy feedback simulation 教程。
@@ -86,11 +85,33 @@ Buffer A 的更新逻辑适合拆成三个层次读。第一层是状态布局�
 
 Image pass 则展示状态如何转成视觉：`map()` 读取当前球状态，把多个球的距离用 `smax`/soft composition 混成一个可变形体，再用透明盒体、AO、shadow 和基于 PBR 笔记的 shading 做出玻璃盒与半透明软材质。教学时应强调“模拟 pass”和“渲染 pass”的职责边界。改写时可以先把 Buffer A 可视化成二维状态条，再调球数、半径和 reset 周期，这比直接改渲染颜色更能理解它的结构。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/ltjBzK-Squishy_balls.md`
-- Local folder: `assets/love-top-1000/000139-ltjBzK-Squishy_balls`
-- Thumbnail: `assets/love-top-1000/000139-ltjBzK-Squishy_balls/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质。难度 4，定位：核心样本。
+
+学习说明：
+
+Squishy balls 是一个把简化物理状态写进 feedback buffer，再用 SDF 变形渲染软球碰撞的 shader。它的价值不只是“几个球在盒子里动”，而是展示了 Shadertoy 中如何用纹理像素保存对象状态，并把状态反馈给下一帧的几何生成。视觉上适合索引为软体球、挤压变形、透明容器、程序物理；算法上适合作为 feedback simulation + raymarch rendering 的紧凑案例。
+
+学习要点：
+- 用 buffer 的少量像素保存对象状态，适合 Shadertoy 这类没有结构化 uniform 数组更新能力的环境。
+- 物理和渲染拆 pass：Buffer A 只管位置/速度，Image 只管距离场和材质，职责清楚。
+- 用 smax(dm, -d[i]) 这类 smooth maximum 组合方式制造球体之间互相压扁/排斥的“反向 metaball”外形。
+- 简单指数排斥 + 摩擦 + 重力就能产生有生命感的软体运动，不一定需要完整刚体/软体求解器。
+
+练习方向：
+- 第一阶段画状态纹理布局。Buffer A 前几行中第 0 行存球位置/半径，第 1 行存速度，其余像素 discard 或忽略；用二维调试条显示 5 个球的状态。
+- 第二阶段分阶段实现物理。依次加入 reset、指数排斥、重力、阻尼、速度 clamp 和盒体约束；每加一项都显示位置/速度变化，确认物理 pass 不依赖 Image pass 的材质逻辑。
+- 第三阶段调软体近似。用其它球体和盒体距离估计受力方向，比较排斥强度、摩擦和 clamp 对“软体感”的影响，明确这不是体积守恒软体求解。
+- 第四阶段分离普通球与挤压球。Image pass 读取状态后先渲染普通球，再加入 `smax(dm,-d[i])` 之类 smooth maximum 做反向 metaball 挤压，对比互相穿透、软融合和压扁排斥三种外形。
+- 第五阶段处理透明容器。外层透明盒体用解析 box intersection 单独处理，再叠 AO、shadow、反射和 PBR-ish 高光，避免把盒子也混进软球 SDF 导致结构混乱。
+- 第六阶段做规模测试。把球数从 5 增加到 8/12，记录状态读取、两两作用、SDF 组合和 raymarch 成本如何上升。
+- 第七阶段写学习定位。把它归为 feedback buffer 小型状态表 + SDF deformation 案例，学习重点是状态保存、视觉物理和渲染解耦，不是严谨软体物理。
+- 增加状态表调试面板。显示 Buffer A 第 0 行位置/半径、第 1 行速度、reset 帧、球 id 和有效 texel 区域，帮助读者理解 feedback buffer 如何替代对象数组。
+- 做物理项贡献分解。指数排斥、重力、阻尼、速度 clamp、盒体反弹分别开关，并输出每项对速度的增量。
+- 建 deformation 对照。普通球、smooth union、inverse metaball 挤压、强排斥变形四版并排，说明视觉软体感来自距离场组合而不是真实软体求解。
+- 做容器独立渲染图。软球 SDF、解析透明盒、盒边高光、球影/AO 和最终合成分层，强调容器不应混入主软球距离场。
+- 前端展示建议：提供 state texture rows、physics force toggles、deformation mode compare、container pass、scale-cost table 和 CC BY-NC-SA 提示。
 
 ## 质量审计记录
 

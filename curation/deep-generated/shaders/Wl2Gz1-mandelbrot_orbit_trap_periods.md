@@ -43,11 +43,37 @@ deep_status: reviewed_visual_and_code
 
 教学上它适合放在逃逸时间分形之后：先学 `z=z^2+c` 和 escape count，再学习如何把轨道历史中的“经过哪里、何时经过”转成额外图层。它能帮助理解 orbit trap 不只是美术调色，也可以是分形动力系统的分析工具。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：Mandelbrot、orbit trap、周期可视化、HSV 编码、数学图案、2x2 AA。
 - 教学中应区分 escape count 和 trap hit iteration 两种信息来源。
 - 可与 Julia orbit trap、distance estimation fractal、周期域标记放在同一数学可视化章节。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：坐标系统、时间驱动与调色。难度 3，定位：核心样本。
+
+学习说明：
+
+一个 Mandelbrot orbit trap 周期可视化。它在常规逃逸时间之外追踪迭代轨道何时穿过两个移动圆形 trap，并把命中的迭代周期转成灰白线和 HSV 彩色弧线，从而显示集合附近轨道的周期结构。
+
+学习要点：
+- 这篇要放在 Mandelbrot 动力系统信息可视化里读，而不是普通逃逸时间调色。
+- 标准 escape count 只记录“何时逃逸”，orbit trap period 额外记录轨道“何时第一次接近指定圆环”。
+- 两个圆形 trap 承担不同图层：大圆环产生灰白周期线，小圆环把周期归一后送入 HSV 形成彩色弧带。
+- 鼠标偏移移动的是观测 trap，不是 Mandelbrot 公式本身；它改变的是对同一轨道结构的取样方式。
+- 2x2 AA 对周期细线很重要，因为 trap 命中区域很窄，采样不足会造成断线和闪烁。
+
+练习方向：
+- 先实现纯 escape-count Mandelbrot，用蓝色渐变显示逃逸步数，作为基线。保存一个没有 orbit trap 的版本，后面所有周期线都要能和这个基线分开比较。
+- 加一个圆形 orbit trap，只记录轨道第一次接近 trap 的迭代数，并用灰度显示周期线。练习时同时显示 escape count 和 trap hit iteration，明确两者是不同信息来源。
+- 再加第二个半径更小的 trap，把 `cycleLength/spectrumSamples` 映射到 HSV，比较两个 trap 图层的信息差异。记录大 trap 更像整体轨道线，小 trap 更像局部周期弧带。
+- 给 trap 中心绑定鼠标，记录同一区域在不同观测圆环下出现的周期弧变化。这个练习要强调移动的是观测工具，不是 Mandelbrot 公式或视图中心。
+- 为细线开启/关闭 2x2 AA，观察数学可视化中抗锯齿对结构判断的影响。把断线、闪烁和 false pattern 作为需要记录的问题，而不是只看颜色漂亮。
+- 把同样的 orbit trap 逻辑移到一个 Julia 参数上，比较 escape count、trap hit iteration 和 HSV 周期映射哪些可以复用，哪些与迭代公式/参数有关。
+- 加一张周期图例和命中直方图：统计不同 hit iteration 或周期色带在当前视窗内的占比，帮助学习者判断颜色是在表达周期结构，还是只是视觉装饰。
+- 改写 trap 形状：圆、直线、十字、环带和小 cardioid 区域分别测试，比较它们如何改变可见弧线。orbit trap 的教学重点是“观测器形状改变了被强调的轨道信息”。
+- 做采样稳定性表：trap 半径、缩放层级、AA 次数和最大迭代数逐项扫描，记录细线断裂、过密、颜色跳变的临界点。数学图像的可信度很依赖这些数值边界。
 
 ## 质量审计记录
 

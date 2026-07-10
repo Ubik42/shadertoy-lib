@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000136-tslfWs-Rubik_s_Ball
 thumbnail: assets/love-top-1000/000136-tslfWs-Rubik_s_Ball/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_sound_animation
-draft_source: curation/generated/shaders/tslfWs-Rubik_s_Ball.md
 ```
 
 ## 视觉判断
@@ -79,10 +78,9 @@ Rubik's Ball 是一个“魔方移动序列 + SDF 球壳建模 + 程序敲击声
 - 颜色和块排列被打乱用于视觉效果，不适合作为标准魔方状态教学。
 - Sound pass 只与转动节拍同步，没有真实碰撞/摩擦物理。
 - 依赖 Image/Sound 共享 Common 常量；本地查看器必须正确编译 Common 到两个 pass。
-- thumbnail: assets/love-top-1000/000136-tslfWs-Rubik_s_Ball/thumbnail.jpg
 - no external media dependency detected
 
-## 后续复查重点
+## 教学拆解建议
 
 - 本地 viewer 可作为 sound pass + procedural animation 的验证样本。
 - 如果后续做改写，可把 `moves` 替换为用户指定序列，保留四元数和 SDF 建模框架。
@@ -106,11 +104,30 @@ Rubik's Ball 是一个“魔方移动序列 + SDF 球壳建模 + 程序敲击声
 
 先只看 Common 中的 move 数组和四元数函数，再读 `applyMove` 如何按坐标所在半边决定是否旋转。理解之后再看 `momentumLoop` 的循环补偿。做本地 viewer 验证时要同时检查 Image 和 Sound pass 是否都拿到了 Common，否则画面能动但声音节拍会失效。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/tslfWs-Rubik_s_Ball.md`
-- Local folder: `assets/love-top-1000/000136-tslfWs-Rubik_s_Ball`
-- Thumbnail: `assets/love-top-1000/000136-tslfWs-Rubik_s_Ball/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、读 ShaderToy 工程、拆函数与调试。难度 5，定位：参考样本。
+
+学习说明：
+
+Rubik's Ball 是一个“魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本。它把 Rubik's cube 的层旋转逻辑压缩成位置判断和四元数变换，再把每个块做成球面圆角壳体，视觉上比普通 cube 更柔和。
+
+学习要点：
+- Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节拍，这是它最清晰的音画同步结构。
+- 对 SDF 空间坐标逐步逆向应用 puzzle move，比显式管理每个 cubie 的状态更适合 shader。
+- `q_slerp` 做循环补偿，可以让复杂旋转动画无缝 loop，并减少循环断点的跳变。
+- 用包围球先裁剪 raymarch 区间，可以避免在空背景浪费大量步数。
+- Sound pass 的短噪声 + 指数包络 + 高频正弦，就是程序机械点击声的最小配方。
+
+练习方向：
+- 先只定义 `moves` 数组和时间分段，把当前 move index、turns、局部进度和 easing 曲线画成调试条。这个阶段不渲染复杂球体，只确认 5 秒循环内动作节拍稳定。
+- 用四元数旋转一个简单 SDF 盒子层，验证“按采样点所在半边决定是否参与旋转”的逻辑。把参与旋转的半边染色，帮助理解 shader 里没有显式 cubie 状态，而是在采样空间里逆向应用 move。
+- 加入 `q_slerp` 循环补偿，让一段固定动作能无缝回到开头。专门截图循环断点前后，检查整体朝向、惯性摆动和层旋转是否跳变。
+- 把 cubie 改成球化圆角壳体，单独调 groove、缝隙、面颜色和包围球裁剪。先用静态状态调形体，再接动画，避免 SDF 造型问题被旋转运动掩盖。
+- 写 Sound pass 读取同一 move 节拍，用噪声包络和高频正弦合成点击声，测试 Image/Sound 的 Common 常量是否一致。调试时让大 turns 更响，小 turns 更轻，验证音画因果。
+- 做一版 Image-only 预览和 Image+Sound 预览对照。前者验证动作和几何，后者验证点击声是否卡在 move 节拍上。音画同步来自 Common，不来自外部音乐输入。
+- 做一版“标准魔方 vs 视觉球化魔方”说明：保留 move 序列和层旋转机制，但明确颜色和块排列服务动画观感，不适合作为可交互魔方求解器教学。
+- 写工程边界：它是固定 move 序列的程序动画、SDF 球化块体和 Sound pass 机械点击声案例，不是 Rubik 状态求解器。分类应进入动作序列驱动图像和声音，而不是外部音频可视化。
 
 ## 质量审计记录
 

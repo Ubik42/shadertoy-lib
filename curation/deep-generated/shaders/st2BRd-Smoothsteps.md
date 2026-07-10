@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000133-st2BRd-Smoothsteps
 thumbnail: assets/love-top-1000/000133-st2BRd-Smoothsteps/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_smoothstep_family_mit_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -106,6 +105,37 @@ p = fract(p*3.0);
 ### 学习建议
 
 教学时可以要求学习者先只看黄色导数曲线，再猜蓝色曲线的“运动手感”。实践练习是把某个 shader 的 `smoothstep` 换成 trigonometric 或 quintic，比较边缘厚度、动画缓入和高光淡出的变化。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：读 ShaderToy 工程、拆函数与调试。难度 1，定位：教程样本。
+
+学习说明：
+
+一个 smoothstep 家族函数的可视化教材 shader。它实现九种过渡函数，并为每种函数显示 smoothstep 曲线、inverse smoothstep、一阶导数和二阶导数。左侧面板展示值域映射和反函数，右侧面板展示速度和曲率变化，让学习者能比较 polynomial、rational、piecewise 和 trigonometric 过渡在端点平滑度、中心斜率和连续性上的差异。
+
+在学习地图里，它应作为“塑形函数与边缘控制”的基础参考。很多高级 shader 的材质边缘、体积淡出、动画曲线和 SDF 软边，最后都会落到这类 0..1 过渡函数的选择。
+
+学习要点：
+- smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软边。
+- inverse smoothstep 适合做重参数化，把输出值反推回输入空间。
+- 一阶导数描述速度，二阶导数描述曲率，调动画时比只看函数值更可靠。
+- 画函数曲线时使用斜率修正距离，可以避免斜率大处线条变粗。
+
+练习方向：
+- 第一阶段画函数值曲线。把 cubic、quintic、trigonometric、rational 和 piecewise smoothstep 放在同一图里，先只比较端点贴合、中段斜率、对称性和输出范围。
+- 第二阶段画一阶/二阶导数。观察端点速度、中心加速度、曲率连续性和突变点，说明动画手感不能只凭函数值曲线判断。
+- 第三阶段做实际替换实验。在 SDF 圆边、两种材质混合、体积淡出和时间 easing 中替换 smoothstep 公式，记录软边宽度、过渡停顿、闪烁和响应速度。
+- 第四阶段实现 inverse smoothstep。用输出值反推输入参数，测试滑条映射、颜色校正、基于结果反查阈值和动画时间重参数化；标出哪些变体没有简单闭式反函数。
+- 第五阶段复刻斜率修正线宽。画曲线距离时除以 `sqrt(1+df*df)`，比较修正前后斜率大处的线宽、抗锯齿和视觉一致性。
+- 第六阶段整理公式卡片。每个 smoothstep 变体记录闭式 inverse、导数连续阶数、中心斜率、端点速度、适合场景和不适合边界。
+- 第七阶段建立 shader 反向链接。把后续 SDF 软边、体积雾淡出、材质 mask、UI 动画和镜头转场都链接回这条；它是基础塑形函数工具页。
+- 最后保留 MIT 来源，并明确它是理论/工具条目，需要和具体 shader 结合才能看到美术影响。
+- 增加交互曲线探针。鼠标在任一小图中移动时显示 x、f(x)、inverse、f'(x)、f''(x)、端点距离和当前函数 id，让函数图谱可被数值阅读。
+- 做导数优先选择练习。先只看黄色一阶导数和红色二阶导数，预测边缘/动画手感，再回看蓝色函数值；训练用速度和曲率选择过渡函数。
+- 做 inverse 精度测试。对有闭式反函数的变体做 `inv(f(x))-x` 误差曲线，对占位或非闭式变体标注不可直接反查的使用风险。
+- 做实际应用四宫格。左上 SDF 软边、右上材质混合、左下动画 easing、右下体积淡出，同步切换九种 smoothstep，直观看到同一函数族如何影响不同场景。
+- 前端学习页建议将它做成基础公式库卡片：函数值、inverse、导数、应用预览和许可来源同屏展示，供其他 shader 条目反向链接。
 
 ## 质量审计记录
 

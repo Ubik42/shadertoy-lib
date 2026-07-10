@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere
 thumbnail: assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_mit
-draft_source: curation/generated/shaders/lcfSRl-Fast_Atmosphere.md
 ```
 
 ## 视觉判断
@@ -78,7 +77,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 - 多 pass 和大量宏开关会增加迁移成本；工程复用时建议先移植 `GetAtmosphere`，再逐步接入 terrain/cloud/occlusion。
 - License 为 MIT，可作为工程参考，但仍应保留版权和许可文本。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 用本地 viewer 分别截图地表黄昏、白天高空和太空视角，确认 `GetAtmosphere` 在不同高度的表现。
 - 把 `Buffer A/B/C/D/Image` 画成数据流图，作为 AI 调用大气效果时的上下文包。
@@ -110,11 +109,36 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 - 对 AI 检索很有价值的关键词是：analytic atmosphere approximation、Rayleigh/Mie phase、light transmittance、aerial perspective、terrain depth cache、cloud resolve、atmosphere occlusion、water reflection composite。
 - 迁移时应先单独移植 `GetAtmosphere()` 并固定单位，再逐步接 BufferA/B/C/D；直接整体搬运会被宏开关、世界尺度和 Shadertoy buffer 依赖拖住。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/lcfSRl-Fast_Atmosphere.md`
-- Local folder: `assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere`
-- Thumbnail: `assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere/thumbnail.jpg`
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：星空、星云、行星与宇宙尺度、地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
+
+学习说明：
+
+Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它把昂贵的大气积分压缩为 `GetAtmosphere` 近似函数，再用多 buffer 缓存地形、云层和遮挡，最终得到日落地表、空中透视和太空视角都可用的行星大气效果。知识库中它适合作为“快速大气散射参考实现”和“多 pass 缓存式自然场景 renderer”的重点样本。
+
+学习要点：
+- 把大气散射封装成单个 GetAtmosphere 函数，调用端只传相机、ray、距离、光向、光色、fog 和 occlusion，便于迁移到游戏或 Three.js 场景。
+- 地形深度、阴影/遮挡、云层和最终合成分 pass 缓存，比在一个 shader 中重复求所有信息更容易调试和优化。
+- 用地形 depth buffer 沿光源方向重投影采样，可快速近似 god rays、地形阴影和空气遮挡。
+- 云层可以作为单独体积层输出颜色/alpha/depth，最终再由大气散射统一合成，避免云和地形光照互相纠缠。
+
+练习方向：
+- 第一阶段单独移植 `GetAtmosphere()`。固定行星半径、大气高度和太阳方向，测试地面、山顶、高空和太空视角的天空颜色。
+- 第二阶段拆散射组件。分别打开 `PhaseR()`、`PhaseM()`、Ozone extinction 和 `GetLightTransmittance()`，观察地平线变红、太阳附近亮斑和 aerial perspective。
+- 第三阶段建立单位和尺度表。记录世界单位、行星半径、大气高度、fog、occlusion、light color 输入范围，避免迁移时把尺度调乱。
+- 第四阶段调试缓存 pass。检查 Buffer A 的 terrain depth/normal cache、Buffer C 的 cloud color/alpha/depth cache、Buffer B 的 sun shadow/occlusion/AO。
+- 第五阶段逐步合成场景。在 Buffer D 中逐步合成地形、水面、云、太阳/月光和 `ResolveClouds()`，确认云作为缓存层被大气统一处理。
+- 第六阶段收束 Image pass。只让 Image pass 做 FXAA/dither，确认主体自然场景渲染已经在 Buffer D 完成。
+- 第七阶段写迁移边界。`GetAtmosphere` 是可迁移核心，多 pass demo 是展示管线；它是 semi-physical 近似，常量需按项目尺度重新校准。
+
+## 学习拆解与前端展示补充
+
+- 增加 atmosphere-core lab。单独运行 `GetAtmosphere()`，展示地面、山顶、高空、太空视角下的 Rayleigh、Mie、Ozone、transmittance 和 aerial perspective。
+- 做 multi-pass cache flow。画出 Buffer A terrain depth/normal、Buffer B occlusion/shadow/AO、Buffer C cloud color/alpha/depth、Buffer D resolve/composite、Image FXAA/dither 的数据流。
+- 建 scattering-component toggles。分别开关 `PhaseR`、`PhaseM`、light transmittance、ozone extinction、sun/moon、cloud resolve、水面反射和 terrain fog。
+- 做 migration-scale checklist。显示 planet radius、atmosphere height、world unit、camera height、fog、occlusion、light color 输入范围和 MIT license 信息。
+- 前端展示建议：提供 GetAtmosphere standalone playground、A/B/C/D/Image pass thumbnails、component toggles、terrain/cloud/cache inspectors、viewpoint presets、MIT badge 和“快速半物理大气核心 + 多 pass 自然场景缓存非完整多重散射模拟”提示。
 
 ## 质量审计记录
 

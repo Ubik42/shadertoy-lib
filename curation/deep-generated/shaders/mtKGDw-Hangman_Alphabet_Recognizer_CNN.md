@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000117-mtKGDw-Hangman_Alphabet_Recognizer_CNN
 thumbnail: assets/love-top-1000/000117-mtKGDw-Hangman_Alphabet_Recognizer_CNN/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_shader_cnn_app
-draft_source: curation/generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md
 ```
 
 ## 视觉判断
@@ -66,12 +65,45 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：优先级 96；这是 1000 个样本中少见的 shader 内 ML/应用案例，能补足“shader 不只是视觉效果，也能承载状态机和推理管线”的教学维度。
+- 入库理由：优先级 96；这是 1000 个样本中少见的 shader 内 ML/应用案例，能补足“shader 不只是视觉效果，也能承载状态机和推理管线”的教学维度。
 - 视觉复查：缩略图为左侧 Hangman 游戏、右侧 Draw Area 和按钮，当前预测为手写大写字母。画面主轴是交互应用，不是自然场景或光照材质。
 - Pass / 状态结构：Common 定义字典、网络尺寸和字体工具；Buffer A 保存游戏状态和输入画布；Buffer B/C 分担卷积与池化；Buffer D 做全连接、softmax 和最高置信预测；Image 绘制游戏 UI、画布、按钮、预测和 feature map 可视化。
 - 源码关键点：`isGameWon`、`getCurrentWordLength`、`clickOnTry`、`i(vec2 p)`、多段硬编码卷积、`displayFeatureMaps`、`texelFetch(iChannel2, ivec2(num_classes, 1), 0)` 是理解这份 shader 的主轴。
 - 资源判断：没有 3D 模型；没有外部神经网络模型文件。唯一关键外部资源是字体/字符 atlas 纹理，神经网络权重写死在 GLSL 中。
 - 后续可扩展笔记：拆成“ShaderToy buffer 作为应用状态表”“CNN feature map 二维纹理布局”“hardcoded CNN weights in GLSL”“shader GUI 字体与按钮系统”四个教学条目。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试。难度 5，定位：参考样本。
+
+学习说明：
+
+Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游戏状态和鼠标绘制输入，用 Buffer B/C/D 将 28x28 画布送入硬编码卷积网络、池化、全连接和 softmax，再由 Image pass 同时绘制游戏 UI、输入画布、预测结果和特征图可视化。适合学习 shader 内状态机、纹理化张量布局、GPU 上的最小神经网络推理和 GUI 绘制。
+
+学习要点：
+- 用固定像素位置保存小型应用状态，例如游戏状态、点击锁、当前预测、分辨率哨兵和当前单词长度。
+- 手写画布可以直接存在 buffer 中，鼠标按下时对邻近像素加笔刷强度，`Clear` 或 `Try` 时清空。
+- 小型神经网络可以把权重硬编码为常数乘加，把 feature map 当作纹理中的矩形区域，用 `texelFetch` 精确读取。
+- Feature map 可视化不需要额外数据，只要把中间张量区域按比例裁出来，再用 palette 映射数值。
+- 它同时是游戏和推理应用：Buffer A 的应用状态、Buffer B/C/D 的计算图、Image 的 GUI 必须一起读。
+
+练习方向：
+- 第一阶段做 28x28 手写画布。鼠标写入 buffer，Clear 清空，Try 锁定输入，显示笔刷强度、画布像素和输入锁状态，确认交互可持久保存。
+- 第二阶段画状态 texel 表。把当前单词、猜错次数、预测字母、点击锁、分辨率哨兵、当前单词长度等固定像素位置用颜色可视化。
+- 第三阶段实现最小卷积。用一个 3x3 卷积核输出单层 feature map 到固定矩形区域，并在 Image pass 中放大显示，理解纹理化张量布局。
+- 第四阶段验证张量布局。给每个 feature map 区域画边框、坐标和通道号，确认 `texelFetch` 读取的是预期权重和激活值。
+- 第五阶段补最小推理链。加入 max pooling、全连接和 softmax，先识别 2 到 3 类假字母，观察 feature map、logits 和概率分布如何跨 buffer 传递。
+- 第六阶段接 Hangman 规则。让预测结果真正改变字母尝试列表、胜负状态、错误计数和 UI 文本，区分推理输出与游戏状态更新。
+- 第七阶段做错误样本调试。显示预测 top-3、置信度、输入画布缩放图和中间 feature map，记录误判来自输入笔迹、画布归一化还是模型权重。
+- 第八阶段写运行边界。硬编码 CNN 权重只是可行性展示，不是推荐部署方式；字体 atlas、鼠标输入、多 buffer 顺序和 feedback warm-up 都是必要条件。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是 shader 内完整交互应用样本，组合了游戏状态机、手写画布、CNN 推理、特征图可视化和字体 UI。
+- 前端展示核心：应提供应用状态表、张量布局图、feature map 放大镜、预测 top-3、Hangman 规则状态和输入画布调试。
+- 学习分层：先读 Buffer A 的游戏/画布状态，再读 B/C/D 的卷积池化与 softmax，最后读 Image 的 UI 和特征图展示。
+- 工程边界：权重硬编码、模型小、布局固定、依赖字体 atlas 和多 buffer 顺序；它是教学可行性案例，不是推荐的生产推理架构。
+- 前端展示建议：做成“Shader 内 CNN 应用页”，让用户能从一个手写字母追踪到 feature map、logits、softmax 和游戏状态更新。
 
 ## 质量审计记录
 

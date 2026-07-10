@@ -58,6 +58,30 @@ SmoothLife 规则由四个阈值 `b1/b2/d1/d2` 和两个平滑宽度 `alpha_n/al
 - 可用于对比离散 Conway Life：硬阈值变成 sigmoid，二值细胞变成连续密度。
 - 性能瓶颈明确在朴素卷积，可作为后续优化到 separable/filter/mipmap 的候选。
 
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿。难度 4，定位：教程样本。
+
+学习说明：
+
+一个 SmoothLife 连续细胞自动机实现。它在反馈 buffer 中持续保存细胞场和卷积统计，使用内盘/外环平均密度进入平滑 sigmoid 规则，产生比离散 Life 更连续的游走细胞、丝带和收缩网络。
+
+学习要点：
+- 连续 cellular automaton 文档应先说明状态通道含义和卷积半径。
+- ring/disk 两类邻域可以在同一卷积循环里同时累积。
+- 用 sigmoid 代替硬阈值能把 Life 规则推广到连续密度场。
+- 交互调试键可以显示 transition function 或重置场，便于调参。
+
+练习方向：
+- 第一阶段分清状态通道。把 Buffer A 的 `x` 细胞状态、`y` outer ring 卷积、`z` inner disk 卷积分别显示，避免把状态和统计量混读。
+- 第二阶段实现 ring/disk 卷积。用 `r=vec2(10,3)` 的朴素双循环同时累计外环和内盘，在同一初始图案上显示内盘平均、外环平均和差值。
+- 第三阶段画转移函数。用 `b1/b2/d1/d2/alpha_n/alpha_m` 画 sigmoid birth/survival 函数，并把当前像素的 ring/disk 坐标投到函数图上辅助调参。
+- 第四阶段推进连续密度。按 `color.x += dt * (2*transition - 1)` 更新，逐步调 `dt`、clamp 和平滑参数，观察从硬阈值 Life 到柔软游走细胞的变化。
+- 第五阶段加交互与调试视图。加入鼠标环形扰动、Space/reset、上下键调试，比较不同初始化和规则参数下全灭、全满、振荡、活跃网络的状态。
+- 第六阶段做半径/分辨率成本表。记录卷积半径、采样次数、分辨率和帧率的关系，说明朴素双循环是主要限制。
+- 第七阶段和离散 Conway Life、反应扩散、粒子系统对照，固定同一初始图案观察演化语义差异。SmoothLife 是连续 CA，不是化学扩散或个体粒子。
+- 第八阶段写模拟边界。依赖 self-buffer、初始化纹理、keyboard 和 mouse；学习价值在连续场状态如何用 feedback buffer 演化，而不是画面着色。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 continuous cellular automata / SmoothLife simulation / feedback buffer field。它不是粒子系统，也不是反应扩散的化学模型，而是 Stephan Rafler SmoothLife 的连续 CA 实现。

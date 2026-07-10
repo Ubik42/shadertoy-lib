@@ -49,11 +49,41 @@ Mobius 物体分两部分。rail section 对连续局部坐标做 `p=abs(abs(p)-
 
 场景包装也值得讲：`terrain` 用 triangle function 多层折叠做岩石地形，`map` 用 smooth max/min 做基座融合；命中后 `getNormal` 同时估计 edge/curvature，terrain 和物体再叠 triplanar texture、Voronoi bump、soft shadow、AO、Fresnel 和雾。手册中应按“Mobius-inspired object”而非严格数学莫比乌斯带来介绍。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：Mobius-like object、toroidal sweep、poloidal twist、quantized rings、terrain base、triplanar bump。
 - 手册中建议画出连续 rail 与角度量化 ring 的同源坐标体系。
 - 可与 Shaderdough/多面体 twist 对比：本条 twist 沿圆环参数，Shaderdough 沿多面体顶点轴。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体。难度 4，定位：核心样本。
+
+学习说明：
+
+一个莫比乌斯拓扑装置的 SDF 场景。它把截面沿圆环路径扫掠并按角度扭转，生成连续轨道和 32 个量化横梁，再放在 triangle-noise 岩石地形上，用 triplanar texture、bump、AO 和环境反射渲染。
+
+学习要点：
+- 这篇应按 Mobius-inspired SDF 装置学习，不要当严格数学莫比乌斯带教程。
+- `Mobius(q)` 先用圆环角把点转到 toroidal 截面，再用 `a*polRot` 做 poloidal twist。
+- 连续 rail 和量化 ring 共用同一局部坐标体系，差别在于 ring 把角度量化成 `ringNum=32` 个 cell。
+- rail 使用连续角度生成多条轨道，ring 用 cell 中心角重建局部坐标生成离散横梁。
+- `mObjID` 区分 rail/ring，`objID` 区分主体和地形/基座，命中后可走不同材质。
+- terrain 用 triangle function 多层折叠生成岩石地形，主体与地形通过 smooth max/min 做基座融合。
+- triplanar texture、Voronoi bump、edge/curvature、Fresnel 和 fog 是场景包装层，成本也主要在这里。
+
+练习方向：
+- 先实现 toroidal sweep：把点转到圆环局部截面，只画普通 torus/环面截面。调试时输出圆环角 `a`、截面坐标和到中心半径的距离，确认局部坐标体系正确。
+- 加入 `a*polRot` 扭转，观察截面如何沿圆环翻转。分别测试 0、0.5、1、2 倍扭转，记录它从普通环、半翻转带到更复杂装置的变化；这里学习的是 Mobius-like 形体，不是严格拓扑证明。
+- 分别实现连续 rail 和角度量化 ring，并用调试色显示 `mObjID`。连续 rail 使用原始圆环角，量化 ring 使用 cell 中心角重建局部坐标，二者共用同一套 toroidal/poloidal 坐标。
+- 给 ring 数量、rail 间距和截面 primitive 做参数面板，把横梁从 8、16、32 增加到 64，观察结构密度和 aliasing。角度量化越细，越接近连续装置，但横梁的分段感会下降。
+- 加入岩石地形和基座 smooth blend，确认主体如何“坐”在地面上。主体 SDF 与地形的组合要单独输出距离/材质 ID，避免 smooth blend 把装置根部吞掉。
+- 最后加 triplanar bump、soft shadow、edge darkening 和 fog，比较几何主体与场景包装的贡献。纹理和雾能显著提升完成度，但学习时要先把 twist 与 ring 结构拆清。
+- 增加 toroidal/poloidal 坐标可视化。输出圆环角 `a`、局部截面坐标、扭转后坐标和半径距离，帮助读者理解它不是普通世界坐标里的盒子组合。
+- 做连续 rail 与量化 ring 对照。用同一局部坐标分别显示连续角度版本和 `ringNum` cell 中心角版本，解释横梁为什么能稳定围绕扭转环排列。
+- 建拓扑参数矩阵。比较 `polRot`、`ringNum`、rail 间距、截面八边形半径和 smooth blend 强度，观察哪些改变整体拓扑感，哪些只是装饰密度。
+- 做场景包装分解。主体白模、主体材质、terrain、base blend、triplanar bump、fog/edge darkening 逐层切换，避免把地形纹理误认为 Mobius 几何本身。
+- 前端展示建议：提供坐标变换图、rail/ring ID、参数矩阵、terrain blend debug、材质层开关和“Mobius-inspired 非严格数学”说明。
 
 ## 质量审计记录
 

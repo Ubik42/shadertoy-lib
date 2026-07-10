@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000140-3tBGzh-Biological_Particles
 thumbnail: assets/love-top-1000/000140-3tBGzh-Biological_Particles/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_simulation
-draft_source: curation/generated/shaders/3tBGzh-Biological_Particles.md
 ```
 
 ## 视觉判断
@@ -80,7 +79,6 @@ Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 f
 - 没有真实生物学模型，hormone/selection 是视觉和动力学隐喻。
 - 图像可读性依赖时间演化；单张缩略图不能体现吞并、扩散和群落竞争过程。
 - 代码极短但耦合密集，文档/前端最好按 pass 状态解释，而不是逐行阅读。
-- thumbnail: assets/love-top-1000/000140-3tBGzh-Biological_Particles/thumbnail.jpg
 - no external media dependency detected
 
 ## 二次复查记录
@@ -95,17 +93,41 @@ Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 f
 
 Image pass 只显示结果：取 `B(U)` 的最近粒子，hash id 得到颜色，用粒子位置到当前像素的距离做 smooth mask。真正的“自然选择感”不在 Image，而在 A/B/C/D 的反馈闭环。手册中必须按 pass 状态图解释，否则读者会误以为这只是彩色 Voronoi。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 本地 viewer 应确认四个 buffer 都按上一帧读取并正确 ping-pong。
 - 可为 AI 索引补充关键词：reaction-diffusion-like、Voronoi particles、hormone diffusion、natural selection。
 - 适合录制短视频/帧序列，因为静态图无法展示模拟核心。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/3tBGzh-Biological_Particles.md`
-- Local folder: `assets/love-top-1000/000140-3tBGzh-Biological_Particles`
-- Thumbnail: `assets/love-top-1000/000140-3tBGzh-Biological_Particles/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM。难度 5，定位：参考样本。
+
+学习说明：
+
+Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 simulation，而不是普通粒子特效。
+
+学习要点：
+- 多 buffer 不一定需要长代码；只要每个 pass 保存清晰状态，就能形成复杂迭代系统。
+- 用最近站点传播维护粒子归属区域，能自然得到 Voronoi-like 的细胞边界。
+- 将粒子 id hash 成四通道 signature，再让扩散场反向影响速度，是模拟“个体差异/群落竞争”的简洁办法。
+- 横向/纵向两 pass Gaussian blur 比单 pass 大核 blur 更适合 Shadertoy 反馈模拟。
+
+练习方向：
+- 画出 A/B/C/D 四个 buffer 的状态闭环：速度场、最近粒子/归属、横向 hormone blur、纵向带记忆 hormone 场；先按数据流理解系统，再读压缩代码。
+- 用最近站点传播维护粒子归属区域，先显示 Voronoi-like cell 边界，再让粒子随速度场移动并留下 clone trail；把“最近粒子 id”和“距离边界”分成两张调试图。
+- 把粒子 id hash 成四通道 signature，分别显示四个 hormone 通道，观察个体差异如何被扩散场保存；这一步能解释为什么群落看起来有不同颜色和竞争边界。
+- 用横向/纵向两 pass Gaussian blur 扩散 hormone，再让扩散场梯度反过来推动 Buffer A 速度场；分别关闭横向 blur、纵向 blur、记忆累积和反馈力，观察闭环缺哪一环会退化。
+- 做一个鼠标重置/重新播种按钮，并录制短帧序列，因为单张图无法展示吞并、扩散和群落竞争过程；教学页至少需要初始、扩散中、稳定/竞争后三个阶段。
+- 检查 pass 顺序、ping-pong、精度和初始化帧：这类 shader 的行为高度依赖状态缓冲，如果前端只截第一帧或缓冲格式不对，会误判为算法失败。
+- 把它和普通彩色 Voronoi、粒子 sprite、反应扩散各做一条对照：本例的核心是多 buffer feedback 闭环，不是静态图案或真实生物学模型。
+- 文档中标注它是高级 feedback simulation 参考样本；学习目标是状态设计和 pass 依赖，而不是逐行模仿压缩实现。
+
+- 增加四缓冲状态闭环图。显示 Buffer A velocity、Buffer B nearest particle/site、Buffer C horizontal hormone blur、Buffer D vertical/memory hormone field 和 Image 显示层的读写依赖。
+- 做粒子归属传播 inspector。显示最近粒子 id、粒子位置、到当前像素距离、Voronoi-like 边界、clone trail 和鼠标重置/重新播种结果。
+- 建 hormone signature 面板。把粒子 id hash 成四通道 signature，分别显示四个 hormone 通道、横向 blur、纵向 blur、上一帧记忆和梯度反馈力。
+- 做闭环消融实验。分别关闭速度 advection、nearest-site propagation、横向/纵向 blur、记忆累积和 hormone feedback，展示系统如何退化为静态 Voronoi、普通粒子或噪声场。
+- 前端展示建议：提供 A/B/C/D buffer state tabs、particle-site propagation view、hormone-channel heatmaps、feedback-ablation timeline、reset-seed control、frame-sequence preview 和“高级反馈模拟非真实生物模型”提示。
 
 ## 质量审计记录
 

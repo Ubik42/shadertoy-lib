@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000120-fdGfW1-HardSurface_Sphere_2_
 thumbnail: assets/love-top-1000/000120-fdGfW1-HardSurface_Sphere_2_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_geodesic_voronoi_sphere
-draft_source: curation/generated/shaders/fdGfW1-HardSurface_Sphere_2_.md
 ```
 
 ## 视觉判断
@@ -69,12 +68,45 @@ draft_source: curation/generated/shaders/fdGfW1-HardSurface_Sphere_2_.md
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：优先级 94；它是 top 1000 中硬表面/球面铺装/程序 greeble 结合度很高的案例，适合补进教学手册的几何生成章节。
+- 入库理由：优先级 94；它是 top 1000 中硬表面/球面铺装/程序 greeble 结合度很高的案例，适合补进教学手册的几何生成章节。
 - 视觉复查：灰白装甲球体，球面有三角 Voronoi 面板、深色凹槽和青绿色发光线；背景有淡青几何纹样。
 - Pass / 状态结构：Common + Buffer A + Image。Image 输入 Buffer A 和 cubemap；Buffer A 输入两张纹理作为 hash/mask 资源。
 - 源码关键点：Buffer A 的 `voronoi` 输出 `d/id/tile/mask`；Image 的 `fold` 和 `pReflect` 做二十面体基本域；`map` 读取数据场并用 SDF 运算生成面板厚度、缝隙、emissive 和 metallic。
 - 资源判断：没有模型资源；主体球和装甲细节均由程序距离场生成。外部资源包括 cubemap、hash/噪声纹理和 mask 纹理。
 - 后续可扩展笔记：拆成“triangle Voronoi data field”“icosahedral domain folding”“SDF greeble from texture channels”“multi-pass procedural hard surface”四个教学条目。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM。难度 5，定位：参考样本。
+
+学习说明：
+
+一个把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader。它先在 Buffer A 生成三角网格 Voronoi 数据，再在 Image pass 中用二十面体折叠把局部图案铺到球面，最后通过 SDF 布尔/圆角运算塑造装甲板、缝隙、发光线和金属反射。适合学习球面铺装、程序 greeble 和多 pass 数据场驱动建模。
+
+学习要点：
+- Buffer A 不是贴图颜色，而是面板数据场：`d/id/tile/mask` 分别服务边界距离、层级、面板状态和材质遮罩。
+- Image pass 的 `fold` / `pReflect` 用二十面体基本域把局部三角图案铺到球面，避免普通经纬度 UV 的极点拉伸。
+- `border` 进入 SDF 布尔/圆角运算后真正雕出缝隙、倒角、切角和内缩板块，这才是“图案变几何”的关键。
+- `tile == 1` 的青绿 emissive、`metallic` mask 和 cubemap 反射都读取同一套数据场，让几何、材质和背景语言统一。
+- 通道契约复杂是本例最大学习点：多 pass 数据含义必须先画清楚，否则改 Image pass 很容易破坏 Buffer A 的语义。
+
+练习方向：
+- 第一阶段直接显示 Buffer A 四个通道。把 distance、id、tile、mask 分别映射成调试图，写清每个通道的取值范围、语义和后续 Image pass 的消费位置。
+- 第二阶段建立通道契约表。列出 d/id/tile/mask 对 border、凹槽、面板层级、发光线、metallic mask 和背景图案的影响，先固定数据语义再改几何。
+- 第三阶段在 Image pass 中做裸球。把球体简化为 `length(p)-2.0`，再逐步打开 border 挖槽、tile 分支、emissive 和 metallic mask，观察数据场如何进入几何与材质。
+- 第四阶段调试二十面体折叠。输出基本域局部 `uv`、face id、镜像边界和反射次数，确认球面铺装没有经纬度极点拉伸，并记录对称重复的可见程度。
+- 第五阶段比较贴图面板和真实 greeble。把 `border` 只当颜色遮罩用一次，再当 SDF 几何输入用一次，对比近距离、侧光、AO 和 silhouette 下的差异。
+- 第六阶段加入材质统一。让青绿 emissive、metallic mask、cubemap 反射和暗色面板都读取同一数据场，验证几何、材质和背景语言一致。
+- 第七阶段复用数据画背景。用 Buffer A 数据生成低对比度背景纹样，观察主体/背景同源设计语言如何建立完整感，同时避免背景抢主体。
+- 第八阶段写迁移边界。迁移前先固定通道契约；Buffer A 分辨率、cubemap、mask 纹理和折叠域都会影响最终硬表面质量。
+
+## 学习拆解与前端展示补充
+
+- 增加 data-field contract panel。把 Buffer A 的 `d/id/tile/mask` 分成四个通道图、取值范围、消费函数、影响的几何/材质分支和背景复用路径。
+- 做 icosahedral-folding viewer。显示裸球、基本三角域、fold/pReflect 后的局部 uv、镜像边界、face id 和铺装重复，专门解释为什么不用经纬度 UV。
+- 建 greeble-from-distance demo。对比 `border` 仅上色、`border` 挖槽、板块抬升、倒角/切角、青绿 emissive 线和 metallic mask，说明图案如何变成几何。
+- 做 material-background-unity split。展示主体装甲、深色缝隙、cubemap 金属反射、mask 纹理、青绿补光和同源背景纹样的联动。
+- 前端展示建议：提供 BufferA/Image pass split、channel-contract table、fold domain overlay、SDF greeble toggles、emissive/metallic channel views、background reuse switch、resource dependency badges 和“多 pass 数据场驱动硬表面球体非贴图面板”提示。
 
 ## 质量审计记录
 

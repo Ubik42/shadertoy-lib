@@ -47,11 +47,45 @@ Sea Creature 是“递归有机 SDF + 半透明体积累积”的高质量参考
 
 背景 CITA 是另一个小系统：`mapCITA` 在 1.5 间距的 3D grid 中只查 8 个邻近 cell，放置抖动小球；`raycastCITA` 在主生物前方追这些颗粒，用 fog 和法线方向淡入。它强化水中微生物/悬浮颗粒的尺度感。授权边界非常严格：IQ 明确禁止托管、分发、改作、项目使用和 AI 训练，本知识库只能做学习分析和链接引用。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中和 Robin、Undulating Urchin、Tissue 对比：SDF 生物、极坐标有机体、纹理体积组织。
 - 可补“正距离外部步进 / 负距离内部透明累积”的流程图。
 - 前端标签建议补 translucent-organic-sdf、kifs-creature、restricted-iq-reference。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质。辅助关联：空间重复、镜像、折叠与分形距离估计、SDF 基元、布尔组合与 Raymarching、水体与海面。难度 4，定位：进阶样本。
+
+学习说明：
+
+一个递归 SDF 海洋生物 shader。它通过重复旋转、镜像、缩放和 smooth min 生成触手/鞭毛状有机体，并在包围球内做半透明体积累积、AO 与次表面散射，得到柔软的红白浮游生物画面。
+
+学习要点：
+- `map` 返回 `vec4(distance,color)`，`smin(vec4)` 同时平滑混合形体和材质，是有机体颜色过渡的关键。
+- 20 层旋转、smooth mirror、平移和缩放把简单球节变成触手、绒毛和鞭毛状递归结构。
+- `sphIntersect` 先限定包围球范围，避免对整条射线做昂贵透明体积积分。
+- 外部按正距离前进，进入内部后用 `-dis+0.002` 小步穿透并前向 alpha 累积，得到柔软半透明体感。
+- Fresnel 次表面透光、AO、主光衰减和背景微生物颗粒共同建立水下尺度感；授权边界严格，只做学习分析。
+
+练习方向：
+- 第一阶段先写 `vec4 map(p)` 数据格式。让 `.x` 返回距离，`.yzw` 返回材质色，并实现 `smin(vec4, vec4, k)` 同时融合距离和颜色；用两个彩色球测试，确认 smooth min 不只让轮廓变软，也让材质过渡变成有机渐变。
+- 第二阶段从低迭代递归开始。先做 4-6 层旋转、平滑镜像、平移和缩放，只生成一串球节或短触手；每增加一层都截一张图，观察结构复杂度如何由“手工摆物体”转成“规则递归生长”。
+- 第三阶段单独练习形体控制。把最后几层沿一个轴压扁、拉长或扭转，分别得到触手、绒毛、鞭毛、肉质片状边缘；学习重点是用少量变换控制有机体 silhouette，而不是堆很多 primitive。
+- 第四阶段加入 `sphIntersect` 包围球。先输出包围球进入/离开距离，再只在区间内执行昂贵 raymarch；比较无包围体和有包围体的 step count，理解复杂透明 SDF 为什么需要先裁剪计算范围。
+- 第五阶段实现外部/内部双步进。外部按正距离安全推进，进入负距离后用小步穿透体内，并用前向 alpha 累积颜色；和“不透明命中就停”的版本并排看，明确柔软半透明体感来自穿透积分。
+- 第六阶段做材质与透光分层。依次添加 Fresnel 暖色透光、AO、主光距离衰减和背光增强，观察哪一项负责边缘发亮，哪一项负责体积厚度，哪一项负责触手之间的遮蔽关系。
+- 第七阶段补水下尺度线索。加入少量背景颗粒、微生物网格或漂浮点，注意这些元素只是尺度参照，不要抢主体；这个练习能说明抽象递归结构如何被环境语境解释成海洋生物。
+- 最后做一份受限用法笔记：该条目只提炼算法思想和观察方法，不把原 shader 当可复用素材；如果要做自己的版本，应重写递归形体、颜色和场景，而不是搬运原实现。
+
+## 学习拆解与前端展示补充
+
+- 增加 `vec4 map` organic-SDF inspector。显示 distance、color、`smin(vec4)` 距离/颜色同步融合、迭代层编号和命中材质过渡。
+- 做 recursive-creature builder。用 4/8/12/20 层对比旋转、smooth mirror、平移、缩放、球节、绒毛、触手和最后鞭毛拉伸。
+- 建 translucent-volume marcher panel。显示 `sphIntersect` 区间、外部正距离步进、内部 `-dis+0.002` 小步、`dt`、alpha、前向累积和提前终止。
+- 做 subsurface-and-scale teardown。分别输出 Fresnel 暖色透光、AO、主光衰减、背光、背景 CITA 颗粒、小生物网格和水下雾化尺度线索。
+- 前端展示建议：提供 restricted-reference badge、distance/color smooth-min split、iteration-layer toggles、inside/outside march trace、alpha accumulation graph、CITA particle overlay、rights-boundary warning 和“递归半透明有机 SDF 学习分析非可复用模板/AI 训练素材”提示。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 translucent organic SDF / KIFS creature / restricted IQ reference。它不是普通不透明 raymarch，也不是粒子水母；主体由递归旋转、smooth mirror、smooth min 和内部透明累积形成。

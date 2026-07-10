@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000113-dsGXDt-Easy_Text_in_Shaders
 thumbnail: assets/love-top-1000/000113-dsGXDt-Easy_Text_in_Shaders/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_macro_text_framework_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -111,6 +110,39 @@ Common pass 里 `makeStr(func_name)` 展开为一个返回 float mask 的函数�
 ### 学习建议
 
 读它时先只新增一个自己的 `makeStr`，理解宏如何展开，再看动态数字。实际工程里适合用它打印 shader 调试数值、状态标签和少量 UI 文案；如果要显示长篇内容，应转向离线编码或外部文本渲染方案。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试。难度 2，定位：教程样本。
+
+学习说明：
+
+一个面向 shader 调试和 UI 的宏式文本框架。它把 ASCII 字符图集采样封装成 `_A _b _0 _EXC` 等宏，再用 `makeStr` 生成可调用的字符串函数；动态数字、动态字符和小数打印通过参数化宏进入字符串定义。Image pass 展示了静态文本、动态数字、特殊字符和彩色/缩放文本的用法。
+
+在学习地图里，它是“如何在 GLSL 没有字符串的环境里构造可维护文字系统”的案例。它的价值不在画面炫丽，而在工程表达：把难读的字符编号转换成可读的 shader 端 DSL。
+
+学习要点：
+- 核心价值是宏式字符串 DSL：`_H _e _l _l _o` 这种 token 把不可读的 ASCII 数组变成可维护的短文本源码。
+- `_char` 把 ASCII id 映射到 16x16 字体纹理，并返回字符 mask；颜色、位置、缩放都留给调用方组合。
+- `makeStr`、`_print`、`_`、`__`、`_end` 共同实现光标推进和字符串函数生成，是理解整个框架的入口。
+- `makeStr1i/1f/2f` 与 `_dig/_ch/_decimal` 让动态数字和字符进入文本，但 float 小数打印成本高、舍入有限。
+- 它适合调试参数、状态标签和少量 UI 文案；长文、复杂排版和高性能文本应转向 sprite sheet 或外部文本方案。
+
+练习方向：
+- 第一阶段新增一行自己的 `makeStr`，只打印静态英文和数字。先不做动态参数，重点看宏如何展开成可调用的 mask 函数，字符采样是否落在 16x16 字体图集的正确格子内，字符格外区域是否被裁掉。
+- 第二阶段调排版基础参数。修改 `CHAR_SPACING`、调用前的 `uv` 缩放、行起点和颜色混合方式，观察等宽字距、字号、左对齐/居中近似、行间距和像素清晰度如何变化。这个练习能说明 shader 内文本通常要自己管理光标和坐标变换。
+- 第三阶段加入动态数值。写一个 `makeStr1i` 打印帧号、步数、当前模式或材质 ID，再写一个 `makeStr1f` 打印鼠标 x 坐标、时间或调试参数。把动态值和静态标签组合到同一行，练习 shader 调试 HUD 的最小工具链。
+- 第四阶段单独测试 `_decimal`。尝试不同小数位数、负号、大数、接近 0 的数和舍入边界，记录小数打印的成本、精度和视觉稳定性。结论应写清：它适合少量调试文本，不适合大量数字表格。
+- 第五阶段做对照实验。用同一句短文本分别用 Easy Text 宏、Sprite Sheet Text、SDF Texture Font 或外部 UI 文本显示，列出源码可读性、长文本效率、动态数字、纹理依赖、排版能力和可维护性的取舍。
+- 最后把它归档为本地 viewer 的短文本/调试文字工具。适用场景是参数标签、模式提示、shader 教学标注和少量 UI 文案；长文、复杂排版、多语言和高性能 UI 应转向外部文本或预编码 sprite sheet 方案。
+
+## 学习拆解与前端展示补充
+
+- 增加 macro-expansion walkthrough。把 `makeStr(printStr)`、`_print`、`_A/_b/_0`、`__`、`_end` 展开成伪代码，显示光标推进、mask 累积和函数返回值。
+- 做 font-atlas inspector。展示 16x16 ASCII 图集、字符 id、行列映射、局部 UV、格外裁剪 mask 和最终红通道采样。
+- 建 dynamic-number debugger。分别演示 `_dig`、`_ch`、`_decimal`、负号、小数位数、大数和舍入边界，标出 `pow/floor` 循环成本。
+- 做 text-system comparison table。对照 Easy Text 宏、Sprite Sheet Text、SDF Texture Font、外部 HTML/Canvas 文本在短标签、长文、动态数值、多语言和排版上的取舍。
+- 前端展示建议：提供 macro-token source preview、expanded pseudo-code panel、ASCII atlas grid、dynamic int/float live inputs、font size/spacing sliders、debug-HUD examples、texture dependency badge 和“短文本调试 DSL 非长文排版系统”提示。
 
 ## 质量审计记录
 

@@ -666,12 +666,12 @@
     {
       "sequence": 61,
       "id": "4dXGR4",
-      "primary_chapter": "natural.space-planet-nebula",
-      "secondary_chapters": ["foundation.hash-random-noise", "systems.audio-interaction"],
+      "primary_chapter": "natural.fire-energy",
+      "secondary_chapters": ["natural.space-planet-nebula", "foundation.hash-random-noise", "systems.audio-interaction"],
       "difficulty": 3,
       "role": "core",
       "priority": 87,
-      "reasons": ["程序恒星主要学极坐标噪声和日冕，不应被音乐信号抢主分类"],
+      "reasons": ["屏幕空间发光恒星/能量球", "审计结论定位为低成本恒星/能量球模板：用极坐标噪声、圆盘纹理和音频呼吸做发光体，不是天体物理或真实体积恒星"],
       "review_status": "manual_deep_read"
     },
     {
@@ -2558,12 +2558,12 @@
     {
       "sequence": 233,
       "id": "4dSfDK",
-      "primary_chapter": "foundation.coordinates-color",
-      "secondary_chapters": ["systems.shader-app-game-ui", "natural.fire-energy", "foundation.hash-random-noise"],
+      "primary_chapter": "foundation.shaping-2d",
+      "secondary_chapters": ["foundation.coordinates-color", "natural.fire-energy", "foundation.hash-random-noise", "systems.shader-app-game-ui"],
       "difficulty": 2,
       "role": "tutorial",
       "priority": 86,
-      "reasons": ["极坐标噪声 glow 测试", "polarMap、火焰噪声、ramp 着色和鼠标调参适合圆形 UI/护盾 glow 练习"],
+      "reasons": ["极坐标噪声发光环", "polarMap 把 uv 转成环形 mask，火焰噪声和 ramp 着色形成圆形 UI/护盾 glow，主学习价值是 2D mask 塑形"],
       "review_status": "manual_deep_read"
     },
     {
@@ -4505,12 +4505,12 @@
     {
       "sequence": 410,
       "id": "4s2yW1",
-      "primary_chapter": "material.postprocess-color",
-      "secondary_chapters": ["foundation.shaping-2d", "foundation.hash-random-noise"],
+      "primary_chapter": "foundation.shaping-2d",
+      "secondary_chapters": ["material.postprocess-color", "foundation.hash-random-noise"],
       "difficulty": 2,
-      "role": "core",
+      "role": "case-study",
       "priority": 86,
-      "reasons": ["2D bokeh parallax", "随机 cell 圆斑、多层视差和柔化混合适合学习摄影化背景后期"],
+      "reasons": ["程序 2D bokeh 视差背景", "随机 cell 圆形 SDF、多层速度差和 glow 叠加生成柔焦光斑，不是基于深度图的 DOF 后处理"],
       "review_status": "manual_deep_read"
     },
     {
@@ -6507,12 +6507,12 @@
     {
       "sequence": 592,
       "id": "4ljSRR",
-      "primary_chapter": "systems.texture-media",
-      "secondary_chapters": ["foundation.shaping-2d", "composition.performance-codegolf"],
+      "primary_chapter": "composition.performance-codegolf",
+      "secondary_chapters": ["foundation.shaping-2d", "systems.texture-media"],
       "difficulty": 3,
       "role": "case-study",
       "priority": 90,
-      "reasons": ["Gabor 基函数人像重建", "128 个离线拟合 Gabor 参数常量、floor/mod 解码和逐步显影展示图像基函数压缩"],
+      "reasons": ["Gabor 基函数人像重建", "128 个离线拟合 Gabor 参数常量、floor/mod 解码和逐步显影展示数据打包与基函数重放"],
       "review_status": "manual_deep_read"
     },
     {
@@ -6530,7 +6530,7 @@
       "sequence": 594,
       "id": "4l2XWh",
       "primary_chapter": "natural.water-ocean",
-      "secondary_chapters": ["foundation.hash-random-noise", "systems.audio-interaction", "natural.space-planet-nebula"],
+      "secondary_chapters": ["geometry.heightfield-tracing", "foundation.hash-random-noise", "systems.audio-interaction", "natural.space-planet-nebula"],
       "difficulty": 4,
       "role": "core",
       "priority": 90,
@@ -6595,12 +6595,12 @@
     {
       "sequence": 600,
       "id": "4t3BWl",
-      "primary_chapter": "systems.shader-app-game-ui",
-      "secondary_chapters": ["geometry.voxel-grid", "foundation.hash-random-noise", "material.postprocess-color"],
+      "primary_chapter": "geometry.voxel-grid",
+      "secondary_chapters": ["systems.shader-app-game-ui", "foundation.hash-random-noise", "material.postprocess-color"],
       "difficulty": 4,
       "role": "core",
       "priority": 91,
-      "reasons": ["真正 3D Matrix 数字雨", "xy grid traversal 找字符柱、程序 runes、头尾亮度和街区相机构成 3D 文本空间"],
+      "reasons": ["稀疏 3D Matrix 字符场", "ray 在 xy grid 中遍历字符柱，进入候选 cell 后检查 z 层并 alpha 累积，空间索引比字符主题更关键"],
       "review_status": "manual_deep_read"
     },
     {
@@ -7728,12 +7728,12 @@
     {
       "sequence": 703,
       "id": "Wts3DB",
-      "primary_chapter": "foundation.hash-random-noise",
-      "secondary_chapters": ["foundation.shaping-2d"],
+      "primary_chapter": "foundation.shaping-2d",
+      "secondary_chapters": ["foundation.hash-random-noise"],
       "difficulty": 1,
       "role": "case-study",
       "priority": 84,
-      "reasons": ["极简 simplex 噪声波纹", "65 行单 pass 展示 hash33/simplex_noise 如何生成抽象 synth wave 线性纹理"],
+      "reasons": ["极简 simplex 噪声波纹", "审计结论定位为 2D 线场/mask 案例：simplex_noise 提供曲线高度，两个 smoothstep 相减和 mask 裁切才是主要学习目标"],
       "review_status": "manual_deep_read"
     },
     {
@@ -8212,12 +8212,12 @@
     {
       "sequence": 747,
       "id": "3ttSzr",
-      "primary_chapter": "natural.water-ocean",
-      "secondary_chapters": ["composition.performance-codegolf", "foundation.shaping-2d"],
+      "primary_chapter": "foundation.shaping-2d",
+      "secondary_chapters": ["composition.performance-codegolf", "natural.water-ocean"],
       "difficulty": 1,
       "role": "case-study",
       "priority": 82,
-      "reasons": ["18 行 crumpled wave 短样本", "用极少表达式做水波/褶皱观感，价值在观察压缩写法和简单水纹变化"],
+      "reasons": ["18 行 crumpled wave 短样本", "审计结论定位为 coordinate feedback：循环中直接改写 uv.y 生成褶皱波状图案，而不是真实水体渲染"],
       "review_status": "manual_deep_read"
     },
     {
@@ -9950,12 +9950,12 @@
     {
       "sequence": 905,
       "id": "4slGRM",
-      "primary_chapter": "natural.water-ocean",
-      "secondary_chapters": ["systems.texture-media", "material.postprocess-color"],
-      "difficulty": 1,
-      "role": "case-study",
-      "priority": 83,
-      "reasons": ["低成本纹理水面", "col/mainImage 用单张纹理、循环采样和光照色混合生成水感，适合观察 texture-driven 水体的下限做法"],
+      "primary_chapter": "material.reflection-refraction-fresnel",
+      "secondary_chapters": ["natural.water-ocean", "systems.texture-media", "geometry.heightfield-tracing"],
+      "difficulty": 2,
+      "role": "tutorial",
+      "priority": 88,
+      "reasons": ["2D 高度场水膜折射", "多方向 cosine 高度场、有限差分梯度和底图采样偏移构成水波/热浪/玻璃折射入门案例"],
       "review_status": "manual_deep_read"
     },
     {
@@ -10236,12 +10236,12 @@
     {
       "sequence": 931,
       "id": "4dtSzX",
-      "primary_chapter": "natural.space-planet-nebula",
-      "secondary_chapters": ["natural.clouds-fog-volume", "geometry.space-repetition-folding", "systems.multipass-feedback", "systems.shader-app-game-ui"],
+      "primary_chapter": "systems.shader-app-game-ui",
+      "secondary_chapters": ["systems.multipass-feedback", "natural.clouds-fog-volume", "geometry.space-repetition-folding", "natural.fire-energy"],
       "difficulty": 4,
-      "role": "core",
+      "role": "advanced",
       "priority": 91,
-      "reasons": ["Aurora Explorer 交互体积分形", "self-feedback buffer、keyboard 控制、map/raymarch/ROSA 和贴图采样组合成可探索的极光/星云体积场"],
+      "reasons": ["shader 内飞行控制器和交互体积分形", "Buffer A 用固定 texel 保存相机位置/速度/旋转，键鼠输入驱动体积 raymarch 探索器"],
       "review_status": "manual_deep_read"
     },
     {
@@ -10368,23 +10368,23 @@
     {
       "sequence": 943,
       "id": "4dVXDt",
-      "primary_chapter": "natural.clouds-fog-volume",
-      "secondary_chapters": ["foundation.shaping-2d", "foundation.hash-random-noise", "systems.texture-media"],
+      "primary_chapter": "foundation.shaping-2d",
+      "secondary_chapters": ["natural.clouds-fog-volume", "foundation.hash-random-noise", "systems.texture-media"],
       "difficulty": 2,
-      "role": "core",
+      "role": "case-study",
       "priority": 88,
-      "reasons": ["2D 程序烟环", "ringMultiplier/waves 用噪声纹理驱动多层软环扰动，乘法累积形成烟雾/墨迹边缘"],
+      "reasons": ["2D 程序烟环", "审计结论定位为纹理驱动的 2D 环形 mask 分层：不是体积烟或流体反馈，核心是 ringMultiplier、多层扰动和乘法染色"],
       "review_status": "manual_deep_read"
     },
     {
       "sequence": 944,
       "id": "4dl3R4",
-      "primary_chapter": "foundation.hash-random-noise",
-      "secondary_chapters": ["natural.terrain-landscape", "foundation.shaping-2d"],
+      "primary_chapter": "composition.style-illustration",
+      "secondary_chapters": ["foundation.hash-random-noise", "foundation.shaping-2d", "natural.terrain-landscape"],
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
-      "reasons": ["Snowy simplex + Worley 程序纹理", "snoise/fbm/cellular2x2 组合雪地/自然纹理图案，适合噪声类型对照学习"],
+      "reasons": ["2D 雪景氛围插画", "审计结论定位为屏幕空间层次合成：光斑、雪坡 mask 和多层 cellular 雪点共同建立冬季氛围，噪声是辅助手段"],
       "review_status": "manual_deep_read"
     },
     {
@@ -10511,12 +10511,12 @@
     {
       "sequence": 956,
       "id": "4dl3z7",
-      "primary_chapter": "natural.terrain-landscape",
-      "secondary_chapters": ["natural.clouds-fog-volume", "foundation.hash-random-noise", "systems.texture-media"],
+      "primary_chapter": "composition.style-illustration",
+      "secondary_chapters": ["natural.terrain-landscape", "natural.clouds-fog-volume", "foundation.hash-random-noise", "systems.texture-media"],
       "difficulty": 3,
       "role": "core",
       "priority": 89,
-      "reasons": ["Haunted Forest 树、雾、月光场景", "branch/fir/tree/trunk 与 fbm/noise/纹理采样组织森林剪影、云雾和夜间气氛"],
+      "reasons": ["2D 森林剪影与月夜氛围", "审计结论定位为 2D 环境场景的景深合成：树剪影、云切片、雾和月光按层次叠出空间"],
       "review_status": "manual_deep_read"
     },
     {
@@ -10896,12 +10896,12 @@
     {
       "sequence": 991,
       "id": "4ddSDS",
-      "primary_chapter": "natural.space-planet-nebula",
-      "secondary_chapters": ["geometry.sdf-primitives-composition", "composition.performance-codegolf"],
+      "primary_chapter": "natural.clouds-fog-volume",
+      "secondary_chapters": ["geometry.space-repetition-folding", "composition.performance-codegolf"],
       "difficulty": 1,
       "role": "case-study",
       "priority": 82,
-      "reasons": ["Fur Space 3 极短太空感形体", "map/getRotZMat/mainImage 用少量 SDF/旋转生成空间发丝结构，适合低成本太空抽象观察"],
+      "reasons": ["Fur Space 3 半透明细线场", "审计结论定位为重复细线场与半透明体积累积：它不是封闭 SDF 表面或天文星云模拟"],
       "review_status": "manual_deep_read"
     },
     {

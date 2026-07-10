@@ -45,6 +45,30 @@ Buffer A 的 path tracer 让这些相交函数接受更真实的检验。`render
 
 它的独特亮点是把“公式级几何”放进了完整渲染闭环：求交、最近命中选择、材质分派、随机采样、逐帧累积和 tone mapping 都在同一个可运行 shader 里。迁移到别的项目时，可以先把 Common tab 当参考库，用单物体测试验证每个 intersector，再接入自己的场景组织和材质系统；如果目标是高度变形、布尔混合或程序雕刻，则仍然需要 SDF 或 mesh 方案配合。
 
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交。辅助关联：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积。难度 5，定位：参考样本。
+
+学习说明：
+
+一个 ray-primitive intersection 函数库加可视化 path tracer。Common tab 汇总多种解析相交例程，Buffer A 用它们搭出 primitive 展台，并通过反射、折射、景深和帧累积展示这些函数在真实 ray tracing 流程中的用法。
+
+学习要点：
+- Common tab 是几何相交参考库，核心价值在统一函数签名、t 区间处理、normal 输出和未命中约定。
+- 解析求交和 SDF marching 是两条路线：前者直接求精确交点和法线，后者擅长布尔、变形和程序雕刻。
+- `worldhit` 枚举 primitive intersector，并用 `opU` 保留最近命中和 material id，形成最小场景组织协议。
+- Buffer A 的 path tracer 用 Lambertian、metal、dielectric、Fresnel、DOF 和逐帧累积检验相交函数质量。
+- 法线方向、内外侧、有效距离区间和折射场景最容易暴露 intersector 边界错误。
+
+练习方向：
+- 先为 sphere 和 plane 写统一接口：输入 `ro/rd/tMin/tMax`，输出是否命中、最近 `t`、normal 和 primitive id，保证后续所有解析体都能接入同一条 ray tracing 管线。
+- 逐个增加 box、capped cylinder、capsule、cone、torus 或 triangle，每加一个就做单物体 normal、t 区间、内外侧、背面命中调试图，不急着放进复杂场景。
+- 写 `worldhit` 最近命中选择、`opU` 合并和 material id 输出，搭一个 primitive 陈列柜，用颜色直接显示 id，确认遮挡关系和最近交点选择没有被后加入的物体破坏。
+- 接入简化 path tracer：漫反射、金属反射、玻璃折射各一个材质，再加 Fresnel、Russian roulette、DOF 和帧累积，专门观察玻璃物体边界、法线翻转和自相交偏移。
+- 做 SDF 对照。用相同 sphere/box/capsule 场景各写一个 SDF raymarch 版本，对比解析求交和 SDF 在精度、布尔组合、变形、软阴影和代码组织上的差异。这个对照能明确两条技术路线各自适用场景。
+- 为每个 primitive 写一个“最容易错的测试角度”，记录 grazing ray、inside ray、tMin/tMax 裁剪、normal 方向四类边界案例。玻璃折射和内外侧 normal 是最容易暴露 intersector bug 的地方。
+- 把这篇当作解析几何 reference library 学习。迁移时保留 MIT 与来源说明，并为每个 primitive 建单元测试，不能只凭展示场景看起来正常就认为函数可靠。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 analytic ray-primitive intersectors / reference library / MIT path-traced validation scene。它不是 SDF primitives 展示，而是解析求交函数库加 path tracer 验证场景。

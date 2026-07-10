@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000126-ltfSWn-Mandelbulb_-_derivative
 thumbnail: assets/love-top-1000/000126-ltfSWn-Mandelbulb_-_derivative/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_restricted
-draft_source: curation/generated/shaders/ltfSWn-Mandelbulb_-_derivative.md
 ```
 
 ## 视觉判断
@@ -76,10 +75,9 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 - 分形参数高度专用，改成其他形态需要重新调 orbit trap、颜色和步进阈值。
 - 光照是艺术化组合，不是物理材质模型。
 - 高细节分形对步数、AA 和设备性能敏感，低性能下可能噪声或 aliasing 明显。
-- thumbnail: assets/love-top-1000/000126-ltfSWn-Mandelbulb_-_derivative/thumbnail.jpg
 - no external media dependency detected
 
-## 后续复查重点
+## 教学拆解建议
 
 - 检索系统应把它标成 restricted，只允许总结机制，不输出可复制源码片段。
 - 可和 Mandelbrot distance、Julia quaternion、Menger/Apollonian 类分形条目建立关联。
@@ -102,11 +100,38 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 
 学习时先只理解四个量：`w` 是当前迭代点，`m` 是半径平方，`dz` 是导数尺度，`trap` 是调色记忆。教学文档可以用伪代码解释，不放可复制实现。练习方向建议选择开源/可复用的 Mandelbulb 实现另行实验，本条目只用来帮助读懂思想。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/ltfSWn-Mandelbulb_-_derivative.md`
-- Local folder: `assets/love-top-1000/000126-ltfSWn-Mandelbulb_-_derivative`
-- Thumbnail: `assets/love-top-1000/000126-ltfSWn-Mandelbulb_-_derivative/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照。难度 5，定位：参考样本。
+
+学习说明：
+
+Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样本。它通过解析导数追踪幂迭代的距离估计，用包围球裁剪 raymarch 区间，再用 orbit trap、软阴影和多项光照把分形渲染成雕塑般的复杂有机形体。它非常适合学习 Mandelbulb DE 的结构，但受源码使用限制，只应作为教育分析条目保留。
+
+学习要点：
+- 这篇受源码使用限制，应作为 Mandelbulb distance estimator 的机制笔记阅读：讲思想、伪代码和变量关系，不把源码当模板复用。
+- `isphere` 先用包围球裁剪 raymarch 区间，让后续 128 步只花在分形可能存在的空间内。
+- `map` 的四个核心量是 `w` 当前迭代点、`m` 半径平方、`dz` 导数尺度、`trap` orbit trap 调色记忆。
+- 距离估计来自势函数和解析导数尺度的组合，和普通显式 SDF 基元拼接不同。
+- `raycast` 的命中阈值会随 pixel footprint 和距离变化，配合 orbit trap、软阴影和多项光照得到雕塑感。
+
+练习方向：
+- 第一阶段只写机制伪代码。画出 `w/m/dz/trap` 在 Mandelbulb 一次迭代中的更新关系，说明当前点、半径平方、导数尺度和 orbit trap 各自职责；不抄写受限源码。
+- 第二阶段做包围球裁剪练习。用原创代码在球交区间内 march 一个简单 SDF，显示 near/far、跳过空背景的步数和最大步数预算；先理解 `isphere` 的工程价值。
+- 第三阶段找可授权 Mandelbulb 实现做调试图。单独输出 iteration count、`dz`、distance estimate、orbit trap 四张图，观察导数尺度和调色记忆如何分工。
+- 第四阶段比较距离估计与法线职责。用解析 DE 负责步进距离，法线仍用有限差分；再与完全数值差分/错误 DE 对比，记录稳定步进、表面细节和计算成本。
+- 第五阶段复现像素相关命中阈值。比较固定阈值、距离相关阈值、pixel footprint 阈值在远景噪声、近景细节和边缘闪烁上的差异。
+- 第六阶段拆光照层。用可授权实现添加 orbit trap 调色、软阴影、sky/bounce/specular 和雾，确认“雕塑感”来自 DE 几何和光照共同作用。
+- 第七阶段做授权分层笔记。把受限教育参考、可复用实现、原创练习三类资料分开放进学习库，并在前端/索引中标出该条不是代码模板。
+- 最后把它作为 Mandelbulb analytic distance estimator 机制笔记：讲思想、变量关系和调试路径，不输出可复制源码片段。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为受限授权的 Mandelbulb distance estimator 机制笔记。前端要把它标成“讲思想和变量关系，不作为代码模板”，避免用户直接复制或训练使用。
+- 教学可视化应围绕四个变量：`w` 当前迭代点、`m` 半径平方、`dz` 导数尺度、`trap` orbit trap 调色记忆。建议用伪代码卡片和变量流图解释，而不是展示完整源码。
+- 包围球裁剪和像素相关阈值适合做工程层调试：near/far、步数节省、固定阈值/距离阈值/pixel footprint 阈值对比。这样能把分形数学和 raymarch 工程分开学。
+- orbit trap 与光照也应分层：iteration count、distance estimate、trap color、normal、soft shadow、sky/bounce/specular。前端若要做实操，应链接到另行可授权的 Mandelbulb 实现。
+- 前端展示建议：做成“受限 Mandelbulb DE 机制卡”，包含授权警示、`w/m/dz/trap` 变量流、包围球裁剪示意、DE/normal/shadow 分层、可授权练习入口和禁止复用/训练标记。
 
 ## 质量审计记录
 

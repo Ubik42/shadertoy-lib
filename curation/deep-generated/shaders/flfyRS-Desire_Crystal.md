@@ -45,11 +45,45 @@ deep_status: reviewed_visual_and_code
 
 颜色不是一次表面着色，而是前向 alpha compositing：`fc = fc + vec4(cc*oa, oa)*(1.-fc.a)`。因此多个晶体壳层可以逐步叠出粉紫和蓝色的玻璃厚度感。教学中应把它解释为“用薄壳和多界面循环模拟水晶团”，不是物理路径追踪，也不是单层透明排序。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：晶体薄壳、空间折叠、透明前向合成、多界面折射、全反射、短代码 shader。
 - 手册中可将 `abs(sd)-thickness` 作为独立技巧讲，并对比实体 SDF。
 - 需要保留“可读性差但结构清晰”的说明，避免把压缩变量当作学习范式。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：空间重复、镜像、折叠与分形距离估计、半透明、次表面散射与有机材质。难度 4，定位：案例样本。
+
+学习说明：
+
+一个短代码透明晶体 raymarcher。它用折叠 lattice 和薄壳 SDF 生成碎裂晶体形体，通过多次折射/全反射和 alpha 叠加，把简单几何渲染成粉紫色玻璃水晶团。
+
+学习要点：
+- 这条是薄壳透明晶体案例，核心不是复杂形体，而是空间折叠、薄壳 SDF 和多界面折射合成。
+- `lattice` 通过反复旋转、取绝对值和偏移折叠空间，快速生成碎裂晶体/水晶簇分布。
+- `abs(sd)-thickness` 能把实体距离场变成极薄界面，适合玻璃片、晶体壳和透明膜。
+- `render` 循环最多处理 20 次界面交互，在空气/介质之间切换 `refract`，全反射时转为 `reflect`。
+- 前向 alpha compositing 逐层叠加粉紫/蓝色壳层，让短代码也能形成透明厚度感。
+
+练习方向：
+- 先写一个实体 box/cylinder SDF，再改成 `abs(d)-thickness` 薄壳并观察命中行为。实体 SDF 是封闭体，薄壳 SDF 会在界面附近形成两侧命中带，特别适合玻璃片、晶体壳和透明膜。
+- 实现一个简单空间折叠 lattice，输出折叠前后坐标或 fragment ID 调试色。先只做旋转、`abs` 和偏移，再逐步加入重复，让学习者看到碎裂晶体分布来自空间折叠，而不是手工摆放晶片。
+- 写 3 到 5 次界面折射循环，分别处理进入、出射和全反射分支。每次命中后都要更新 ray origin、ray direction 和介质状态，理解透明材质为什么比一次表面着色更像“路径过程”。
+- 用前向 alpha 叠加多个薄壳命中点，比较一次表面着色和多层透明合成的差别。把每一次命中的颜色和 alpha 单独输出，可以看到粉紫/蓝色厚度感是逐层堆出来的。
+- 将背景 glow、壳层颜色、opacity 和折射率做成参数，寻找透明水晶从清透到浑浊的边界。opacity 过高会变成塑料片，折射率过高会造成夸张扭曲，glow 过强会吞掉薄壳结构。
+- 最后把变量名压缩版改写成可读版：`sd/io/oa/vb/oc` 分别对应距离、折射率、透明度、体积/雾参数和对象颜色。这个练习对理解短代码透明材质尤其重要。
+- 做界面交互日志：每次命中记录是进入还是出射、折射方向、是否全反射、alpha 贡献和累计透明度。多界面水晶如果没有日志，很难判断颜色层是从哪里叠出来的。
+- 对比薄壳厚度：0.0005、0.001、0.005、0.02 四档观察可见边、漏检、浑浊和塑料感。`abs(d)-thickness` 的厚度是这类短代码晶体的核心参数。
+- 建立可读重写版本的大纲：lattice、thinShellMap、traceInterface、shadeShell、composite 五个模块。教学手册可以沿这个大纲解释，不必沿压缩变量顺序硬读。
+
+## 学习拆解与前端展示补充
+
+- 增加 thin-shell SDF panel。对比实体 SDF、`abs(d)-0.001` 薄壳、不同厚度、双面命中、漏检风险和透明膜读感。
+- 做 lattice-fold debugger。显示折叠前坐标、旋转、`abs` 镜像、偏移、重复晶格 cell、shatter plane 和最终晶体簇分布。
+- 建 interface-loop log。逐次记录 trace distance、进入/出射、法线、IOR 切换、全反射、alpha 贡献和累计透明度。
+- 做 forward-compositing visualizer。把每次命中的 `cc*oa`、alpha、剩余透明度、粉紫/蓝色层和最终 `fc` 前向合成过程展开。
+- 前端展示建议：提供 thin-shell thickness slider、lattice fold maps、interface bounce table、alpha layer stack、readable-module rewrite guide、license-unknown badge 和“短代码薄壳晶体 + 多界面合成非物理排序透明”提示。
 
 ## 质量审计记录
 

@@ -44,12 +44,45 @@ deep_status: reviewed_visual_and_code
 ## 二次复查记录
 
 - 复查日期：2026-07-03
-- 队列原因：P1 来自 complex-technique、media-runtime-audit、missing-media 和 preview-capability-gap；需要把 SDF 角色建模和 SoundCloud 音频缺口区分。
-- Pass / 状态结构：单 Image pass，输入 SoundCloud musicstream `https://soundcloud.com/digitalluc/underwater`。没有 buffer、模型、贴图、视频、sound pass 或 volume。
+- 入库理由：高优先级，原因包括复杂技术、媒体运行时审计、资源缺口和预览能力缺口；需要把 SDF 角色建模和 SoundCloud 音频缺口区分。
+- Pass / 状态结构：单 Image pass，输入 SoundCloud musicstream `https://soundcloud.com/digitalluc/underwater`。没有 buffer、模型、贴图、视频、Sound pass 或 volume。
 - 核心算法：`body()`、`thorns()`、`skin()`、`finn()`、`tail()`、`mouth()`、`eye()` 组成河豚角色 SDF；`de()` 用 `smin/smax` 合并身体、眼睛、嘴、鳍和尾，并设置 `heye/hmouth/hfinns/htail` 等全局命中标记，供 `color()` 分部位着色。`puff`、`ani_tail`、`ani_mouth` 驱动膨胀、摆尾和嘴部动画；`fractal()`/`march()` 混合水下雾、反射 glow 和背景。
 - 资源判断：缺口是 musicstream；角色和水下背景都是程序 SDF/分形。没有外部模型或贴图。
-- 当前预览问题：默认截图中主体偏小，音乐响应也未被验证；适合增加多时间点/近景截图来展示嘴、眼、刺和尾鳍细节。
+- 预览边界：默认截图中主体偏小，音乐响应也未被验证；适合增加多时间点/近景截图来展示嘴、眼、刺和尾鳍细节。
 - 知识库用途：适合作为“SDF cartoon creature modeling”“距离函数内记录材质部件命中”“pufferfish puff animation”“underwater fractal fog”的角色案例。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：水体与海面、大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制。难度 5，定位：核心样本。
+
+学习说明：
+
+一个 SDF 河豚角色 shader。它用平滑布尔组合身体、刺、眼睛、嘴、鳍和尾巴，并用全局命中标志驱动局部配色，最后混合水下分形雾和反射 glow。
+
+学习要点：
+- 河豚角色被拆成 `body/thorns/skin/finns/tail/mouth/eye` 等模块，每个模块负责一种生物部件或局部形变。
+- `de()` 不只返回距离，还设置 `heye/hmouth/hfinns/htail` 等部件命中标志，让 `color()` 可以按局部区域着色。
+- `smin/smax` 适合把身体、眼睛、嘴、鳍和尾巴柔和接入主体，避免卡通生物出现硬拼接。
+- `puff`、尾鳍摆动和嘴部动画把角色状态直接写进距离场参数，使 SDF 角色具备表情和动作。
+- 水下分形雾、near-surface glow 和反射背景共同补足环境氛围，角色建模与场景气氛需要一起读。
+
+练习方向：
+- 第一阶段先写一个只有椭球身体的小型水下生物。建立相机、角色朝向、身体局部坐标和 `de()` 基本距离返回，输出 body normal 与 step count；确认角色主体稳定后再添加细节。
+- 第二阶段按部件增量建模。依次加入 `thorns`、`skin`、`finns`、`tail`、`mouth`、`eye`，每次只接入一个模块，并用 `smin/smax` 调整与身体的融合硬度；记录哪些部件需要软融合，哪些应该保留清晰轮廓。
+- 第三阶段使用命中标志驱动配色。在距离函数里设置 `heye/hmouth/hfinns/htail` 等局部标志，再由 `color()` 按部位着色；和在着色阶段重新计算几何判断对比，理解全局命中标志为什么在角色 SDF 里常见。
+- 第四阶段制作表情和动作。分别调 `puff`、尾鳍摆动、嘴部开合和身体微动，先让每个动作单独可见，再组合成游动状态；重点确认动画来自距离场参数变化，而不是后期扭曲贴图。
+- 第五阶段做近景角色材质。给皮肤、刺、眼睛、嘴、鳍分别设置颜色、rim、specular 或简单 subsurface 感，做一版近景截图；观察卡通生物的可爱感来自柔和 CSG、局部颜色和眼嘴比例共同作用。
+- 第六阶段加入水下环境。依次打开 fractal fog、near-surface glow、反射背景和远处颗粒，做近景/远景两组截图；判断什么时候环境增强角色，什么时候雾化会吞掉主体细节。
+- 第七阶段测试 musicstream 边界。缺失音频时保持默认动画，存在音频时只让膨胀、嘴部或背景强度轻微响应；不要把角色建模误判为依赖音频资源。
+- 最后整理一个原创角色练习：保留“部件 SDF + 命中标志 + 表情参数 + 水下雾”的结构，替换物种、比例和配色，形成可复用的 SDF 卡通生物方法。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为 SDF 卡通生物建模案例来展示。前端要把 body、thorns、skin、finns、tail、mouth、eye 分成部件树，每次只打开一个模块，帮助用户理解复杂角色如何逐层长出来。
+- `de()` 的双重职责要重点可视化：它既返回距离，又设置 `heye/hmouth/hfinns/htail` 等命中标志。前端应提供部位 id/mask 图，说明材质函数为什么不需要在着色阶段重新判断全部几何。
+- 表情动画和距离场参数应联动展示：`puff`、尾鳍摆动、嘴部开合、身体微动分别影响哪些 SDF 部件。用户要能看到动画不是后期贴图扭曲，而是几何距离场本身在变化。
+- 水下环境需要与角色分离：fractal fog、near-surface glow、反射背景、颗粒和 musicstream 缺失状态各自开关。默认截图主体偏小，前端应提供近景/远景两个预览槽。
+- 前端展示建议：做成“SDF 卡通河豚实验台”，包含部件树、距离/部位 mask、smin/smax 融合控制、puff/嘴/尾动画、近景材质、水下雾分层、musicstream fallback 和原创生物改造路线。
 
 ## 质量审计记录
 

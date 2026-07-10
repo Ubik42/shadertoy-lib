@@ -47,11 +47,41 @@ glyphspinner 是“glyph atlas 距离采样做可 raymarch 字体玩具”的案
 
 交互上，自动时间 `t=0.45*max(0,iTime-2)` 让字母持续旋转，鼠标可以沿屏幕上的 zig-zag 字母路径选择索引。`shade` 用 `d.y/d.z` 的比较决定两种主色，并在 `abs(d.y-d.z)` 边界混入 outline。背景 `scribble` 使用噪声纹理生成方形、线、圆、三角符号，让字体和背景保持同一“符号玩具”语言。边缘抗锯齿不完美，作者也在注释中说明把背景保持粗糙来统一风格。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中和 text/glyph atlas、SDF font、distance-field typography 放在同一小节。
 - 可补“两个正交 2D 字形距离场求交得到 3D 字母”的示意。
 - 前端标签建议补 glyph-distance-field、typography-raymarch、atlas-texture-input、cc-by-nc-sa。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching。难度 4，定位：参考样本。
+
+学习说明：
+
+一个基于 glyph atlas 距离采样的 3D 字体旋转 shader。它把 2D 字形近似成可 raymarch 的距离场，在字母之间随时间插值，并用高饱和轮廓色和符号背景做成复古 glyph spinner。
+
+学习要点：
+- 这篇是 glyph atlas distance field 进入 raymarch 的案例，不是普通 2D 文本贴图。
+- `font_from_screen` 把局部坐标映射到 16x16 glyph atlas，`sample_dist_gaussian` 从 alpha/w 通道近似采样字形距离。
+- `approx_font_dist` 用矩形外框和 glyph 距离合成单个字符距离，边缘质量受 atlas 分辨率和采样核限制。
+- `map` 把 `pos.xy` 与 `pos.zy` 两个正交平面的字形距离取 `max`，相当于两个 2D 字形距离场相交成 3D 厚字母。
+- 当前/下一/再下一字母距离场随时间插值，背景 `scribble` 复用符号语言，鼠标路径可映射字母索引。
+
+练习方向：
+- 第一阶段准备 glyph atlas。先在 2D 屏幕上采样单个字符的近似距离，输出 atlas cell、局部 UV、alpha/w 通道和采样后的距离值。
+- 第二阶段写 `approx_font_dist`。把字符距离和矩形外框结合成稳定局部 glyph SDF，分别测试字母、数字、空白字符和边界外区域。
+- 第三阶段排查 atlas 质量。放大显示低分辨率边缘、采样核、alpha/w 差异和 atlas cell 边界，确认字体资源本身足够稳定。
+- 第四阶段构造 3D 字母。将同一字符距离分别放到 `xy` 与 `zy` 平面，取 `max` 得到正交相交的厚字母，单独显示两个平面距离和交集距离。
+- 第五阶段实现字形 morph。在相邻两个字符距离之间插值，观察断裂、过渡穿插和边缘平滑问题，再加入当前/下一/再下一字母的过渡阶段。
+- 第六阶段加入旋转和材质。让 3D 字母旋转，测试轮廓色、高饱和边缘、背面遮挡和法线稳定性，避免 atlas 噪声在斜角被放大。
+- 第七阶段复用背景符号。用 glyph atlas 生成背景 scribble，让主体字体和背景语言一致，同时保留主体/背景亮度层级。
+- 第八阶段写资源边界。记录 CC BY-NC-SA 与 atlas 纹理依赖，说明近似 atlas distance 不等于高质量 SDF font，极端角度受纹理质量限制。
+- 增加 atlas/glyph inspector。选择任意 ASCII 后显示 atlas cell、局部 UV、采样距离、alpha/w 通道和 gaussian kernel footprint，定位字形边缘为什么会抖动。
+- 做正交平面相交调试。分别显示 `pos.xy` glyph distance、`pos.zy` glyph distance 和 `max(da, db)` 形成的体积，解释二维字形如何被抬成可旋转的三维厚字母。
+- 建 morph 时间线。截取当前、下一、再下一 glyph 的 phase 样本，观察插值时的断裂、重叠和边缘收缩，区分“字形变形”和“字母切换”。
+- 补鼠标 zig-zag 索引图。把屏幕路径映射到 glyph index，比较自动播放和手动模式，让交互逻辑和字形序列在前端可追踪。
+- 前端展示建议：提供 atlas panel、glyph distance slices、3D raymarch、morph timeline 和 CC BY-NC-SA 资源提示，突出它是 texture-dependent typography shader。
 
 ## 质量审计记录
 

@@ -8,7 +8,6 @@ source_url: https://www.shadertoy.com/view/XdtSRn
 local_folder: assets/love-top-1000/000184-XdtSRn-Light_Propagation_Volume
 thumbnail: assets/love-top-1000/000184-XdtSRn-Light_Propagation_Volume/thumbnail.jpg
 render_sample: artifacts/render-samples/XdtSRn-Light_Propagation_Volume.png
-draft_source: manual_code_visual_review
 deep_status: reviewed_visual_and_code_lpv_sh_propagation_deep
 ```
 
@@ -66,11 +65,35 @@ Pass 结构：
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：P0 来自 preview limited、`32^3` LPV、球谐光照、multi-pass propagation 和体素打包复杂度；需要把当前黑屏定位到体积数据链路，而不是视觉内容缺失。
+- 入库理由：高优先级，原因包括预览受限、`32^3` LPV、球谐光照、multi-pass propagation 和体素打包复杂度；需要把当前黑屏定位到体积数据链路，而不是视觉内容缺失。
 - Pass / 状态结构：Common 定义 `lpvsizei=ivec3(32)`、2D/3D pack/unpack、SDF `doModel`、`doMaterial`、SH 投影/点积/irradiance。Buffer A 把场景采进 geometry volume，存 `sh_project(normal)*opacity`；Buffer B 存 albedo volume；Buffer C 读取 geometry/albedo/上一帧 LPV，按 RGB channel 分三段写 `32^3` radiance volume，`sample_neighbors` 从六方向邻居取 SH，`accum_face` 结合 solid angle、occlusion、反照率和 bounce 传播光。Image raymarch SDF 后用 `sample_lpv_trilin` 或 debug sampling 读取 LPV 给材质着色。
 - 资源判断：没有模型、贴图或音频资源；场景和体素光照全程序生成。关键运行要求是 `32^3` 体素到 2D buffer 的尺寸/坐标一致，以及 Buffer C 历史反馈保留。
-- 当前预览问题：黑屏最可能来自 LPV buffer 未初始化/未传播、channel 分段错位或自动 renderer 没有等待传播帧。
+- 预览边界：黑屏最可能来自 LPV buffer 未初始化/未传播、channel 分段错位或自动 renderer 没有等待传播帧。
 - 教学定位：放入“体素 GI / Light Propagation Volume / SH 低频光照 / 多帧传播缓存”章节；后续导出 geometry volume、albedo volume、LPV RGB SH 三段和 Image。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积。辅助关联：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
+
+学习说明：
+
+一个 Shadertoy 版 `32^3` Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB 光通量，最终 raymarch 场景时从 LPV 中采样低频间接光和雾光。它是学习“体素 GI 缓存”非常清楚的案例：可见性来自 geometry volume，颜色来自 albedo volume，光能来自 radiance volume 的邻域传播。
+
+学习要点：
+- 3D 体素数据可以打包到 2D buffer，需要明确 pack/unpack 规则和 channel layout。
+- LPV 文档要分清 geometry volume、albedo volume、radiance volume 三类数据。
+- 球谐系数适合存低频漫反射光照，比存大量方向采样数组更省。
+- 复杂 GI shader 的截图验证必须等待足够帧数，并确认 pass 历史没有被重置。
+
+练习方向：
+- 第一阶段先实现体素地址系统。写 `packfragcoord3/unpackfragcoord2`，把 `32^3` voxel 坐标映射到 2D buffer，并输出 xyz 坐标渐变、slice id、边界线和反向解码误差；没有可靠布局，后面 LPV 全部不可读。
+- 第二阶段拆三类 volume。分别生成 geometry volume、albedo volume、radiance volume 的 debug 视图，明确 geometry 存遮挡/法线，albedo 存反射颜色，radiance 存传播光能；不要把 LPV 当成一个黑盒后期。
+- 第三阶段写 geometry volume。对每个 voxel 采样 SDF 场景，靠近表面的 voxel 写入 opacity 和 `sh_project(normal)`，并显示表面厚度、法线方向和 SH 系数；理解低阶 SH 如何表达方向遮蔽。
+- 第四阶段写 albedo volume。把 SDF 场景材质映射进 voxel，输出 voxel albedo、材质 id 和空 voxel；观察体素化时薄物体和材质边界如何丢细节。
+- 第五阶段只传播一个颜色通道。Buffer C 先只让单色光从一个注入点传播，检查六方向 neighbor sampling、face accumulation、occlusion 和 bounce；确认能量扩散方向正确后再扩展 RGB。
+- 第六阶段扩展到 R/G/B 三段 layout。检查 `channel * numvoxels` 的索引没有错位，分别显示 R/G/B radiance slice 和 SH 系数；这一步用于排查最常见的 channel packing bug。
+- 第七阶段在 Image pass 中采样 LPV。raymarch 命中原 SDF 后用 `sample_lpv_trilin` 读取 irradiance，并额外沿视线采样雾光；比较无 LPV、单 bounce、持续传播、多帧稳定后的低频 diffuse GI。
+- 最后记录 LPV 边界：需要多帧历史、正确 packing、低阶 SH 和 32^3 分辨率约束；天然会有低频、光漏和细节模糊，但它清楚展示了体素 GI 缓存的工程结构。
 
 ## 质量审计记录
 

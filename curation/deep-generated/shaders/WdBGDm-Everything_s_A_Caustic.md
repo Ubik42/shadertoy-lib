@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000137-WdBGDm-Everything_s_A_Caustic
 thumbnail: assets/love-top-1000/000137-WdBGDm-Everything_s_A_Caustic/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_sound_simulation
-draft_source: curation/generated/shaders/WdBGDm-Everything_s_A_Caustic.md
 ```
 
 ## 视觉判断
@@ -79,20 +78,13 @@ Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。
 - 依赖多 pass feedback；本地预览器必须正确处理 Buffer A/B/C/D 的上一帧读取。
 - Sound pass 需要 WebAudio/离线音频支持；静态截图只能验证视觉，不能验证合成音乐。
 - 参数命名极短，教学时应按 pass 状态图解释，而不是直接让人读变量名。
-- thumbnail: assets/love-top-1000/000137-WdBGDm-Everything_s_A_Caustic/thumbnail.jpg
 - no external media dependency detected
 
-## 后续复查重点
+## 教学拆解建议
 
 - 本地 viewer 可给这篇标注“sound + simulation”，并在详情中展示 Sound pass 入口。
 - 适合和水面 caustics、fluid solver、audio shader 三类专题交叉索引。
 - 如果后续录制样本，应同时输出几秒视频和音频波形，静态图不足以表达反馈演化。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/WdBGDm-Everything_s_A_Caustic.md`
-- Local folder: `assets/love-top-1000/000137-WdBGDm-Everything_s_A_Caustic`
-- Thumbnail: `assets/love-top-1000/000137-WdBGDm-Everything_s_A_Caustic/thumbnail.jpg`
 
 ## 二次复查记录
 
@@ -101,6 +93,33 @@ Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。
 Buffer B 的职责很清楚：用 A 的速度场做两步反向追踪，把回溯后的坐标写进 `C.xy`，同时用 A.z 的上下左右差分写出坡度 `C.zw`。这些坡度到了 Buffer C 被解释为折射法线：`normalize(vec3(B(U).zw, mu))`，对多个 `mu` 值计算光线反射方向和观察线段距离衰减，再用不同 `mu` 的高斯权重映射到 RGB。它没有真实 photon tracing，但把“水面坡度集中光线”转成了局部距离高亮。
 
 Image pass 又做了一层视觉合成：以鼠标或屏幕中心为中心，沿径向取 9 次 Buffer C，平方后指数衰减叠加，制造从中心散开的水下亮纹。Sound pass 则用 15 个随机声部合成音乐，使它成为完整 audiovis simulation。手册中应把它放在“流体反馈 -> 坡度法线 -> 焦散近似 -> 径向合成”的链路里，明确它是工程近似，不是物理正确焦散。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、反射、折射、Fresnel 与玻璃/水/晶体。难度 5，定位：参考样本。
+
+学习说明：
+
+Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。它没有真实追踪光线穿过水面，而是把流体梯度当作折射法线，用局部线段距离和多波长加权近似 caustic，然后通过反馈和径向合成增强水下观感。Sound pass 让它成为完整的 audiovis 样本。
+
+学习要点：
+- 用一个 buffer 存 advected coordinate，另一个 buffer 存物理状态，可以把半拉格朗日回溯和状态更新拆开。
+- 焦散可以不做真实 photon tracing，先从水面坡度估计折射方向，再用局部距离衰减近似高亮线。
+- 多个折射率参数分别映射到 RGB，可以低成本产生色散感。
+- 鼠标拖动路径可通过线段距离注入力，比只在当前鼠标点注入更连续。
+
+练习方向：
+- 第一阶段做鼠标轨迹 buffer。Buffer D 保存当前和上一帧鼠标位置，Buffer A 用点到线段距离向速度/高度场注入连续扰动。快速拖动时检查扰动是连续笔触，而不是当前点脉冲。
+- 第二阶段拆 Buffer A 状态。分别显示速度、压力/高度、旋度类量、阻尼后状态和自然演化，明确它是视觉流体近似，不是完整 Navier-Stokes。先让状态场可读，再进入焦散。
+- 第三阶段拆 Buffer B 的回溯和坡度。把 `B(U).xy` 作为 advected coordinate 输出，把 `B(U).zw` 作为折射法线坡度输出，比较无回溯、一步回溯、两步回溯的稳定性和拖尾。
+- 第四阶段构造焦散近似。Buffer C 使用多组 `mu` 代表不同折射率/波长，逐项显示单波长强度、高斯加权 RGB、上一帧积累和最终 caustic。说明它是坡度折射的工程近似，不是真实 photon tracing。
+- 第五阶段做 Image 径向合成。沿鼠标或中心做多次径向采样，平方和指数衰减叠加水下亮纹。分层输出 raw caustic、radial composite、color grade 和 final，避免把 Image 后期误认为模拟本体。
+- 第六阶段补 audiovis 边界。写一个最小 Sound pass 或导出声音波形，说明声音是并列 pass 生成的程序音乐，不是外部音频驱动画面。文档中保留 pass 状态图和“非物理焦散近似”的边界。
+- 增加多 pass 状态图。Buffer D 鼠标轨迹、A 流体状态、B 回溯坐标/坡度、C caustic、Image 径向合成、Sound 程序音乐的读写关系一图展示。
+- 做坡度到焦散链路。A.z 高度、B.zw 坡度、单 `mu` 折射法线、RGB 多波长强度、C feedback accumulation 五栏并排。
+- 建鼠标力注入诊断。当前/上一帧鼠标、线段距离、注入力方向、注入强度和对 A 状态的差分输出，解释连续拖动为什么比点脉冲稳定。
+- 做 Sound stem 面板。随机根音、15 个声部、包络、左右声道波形/频谱和视觉时间轴并列，强调它是并行程序音轨。
+- 前端展示建议：提供 pass graph、slope-to-caustic debugger、mouse-force inspector、radial-composite layer peel、sound stem preview 和“非 photon tracing”提示。
 
 ## 质量审计记录
 

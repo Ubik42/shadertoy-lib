@@ -8,7 +8,6 @@ source_url: https://www.shadertoy.com/view/DtdSz7
 local_folder: assets/love-top-1000/000336-DtdSz7-STELLAR_CLOUDS
 thumbnail: assets/love-top-1000/000336-DtdSz7-STELLAR_CLOUDS/thumbnail.jpg
 render_sample: artifacts/render-samples/DtdSz7-STELLAR_CLOUDS.png
-draft_source: manual_code_visual_review
 deep_status: reviewed_visual_and_code_volumetric_nebula_preview_issue
 ```
 
@@ -85,11 +84,43 @@ Henyey-Greenstein phase function 用视线和光线夹角 `mu` 决定散射强�
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：体积云/星云主线样本；自动截图白屏但源码完整，适合补充教学手册的体积积分章节。
+- 入库理由：体积云/星云主线样本；自动截图白屏但源码完整，适合补充教学手册的体积积分章节。
 - Pass / 状态结构：Buffer A 存相机与分辨率状态；Buffer B 执行 AABB 体积 raymarch、太阳次级光线、blue noise 抖动和分 tile 更新；Image 输出 Buffer B。
 - 资源判断：没有模型资源；外部 2D 纹理是 blue noise 辅助输入，星云主体由程序密度生成。
-- 当前预览问题：白屏与历史 buffer、分 tile settle、blue noise 尺寸检测有关，单帧截图不可信。
+- 预览边界：白屏与历史 buffer、分 tile settle、blue noise 尺寸检测有关，单帧截图不可信。
 - 教学定位：放入“体积 raymarch / 星云云体 / 散射与透射 / 分帧高质量渲染”章节。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：星空、星云、行星与宇宙尺度、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM。难度 5，定位：进阶样本。
+
+学习说明：
+
+这是一个高质量体积星云 raymarch 案例。它把星云限制在 AABB 云盒中，用 gyroid/fbm 生成卷曲密度场，用主视线积分可见云层，用太阳方向次级光线估计体积内部的透光与遮挡，再通过 Beer-Lambert、phase function、blue noise 和分 tile 累积得到柔和、厚重、有星点嵌入感的宇宙云团。
+
+学习要点：
+- 有限体积先做 AABB/slab 交点，能显著减少 raymarch 空步。
+- gyroid/fbm 适合生成卷曲、多孔、非规则的星云或厚烟结构。
+- 主光线积分 + 光源方向次级积分，是体积云内部透光和阴影的核心。
+- Beer-Lambert 透射和 phase function 比简单密度叠色更容易形成厚度。
+
+练习方向：
+- 先关闭分 tile 复用，强制全屏低步数输出 AABB `getCloudIntersection()`，确认相机 ray 进入和离开星云盒。这个案例的第一关是有限体积边界，AABB 交点错误会让后续密度、散射和 blue noise 全部看起来像白屏或空画面。
+- 单独调试 `gyroid/fbm` 密度场，显示中心空腔、厚边和背景 haze，避免把白屏误判成无内容。星云形体来自卷曲密度场，先用灰度或热力图看密度，能区分“没有内容”和“曝光/透射参数失控”。
+- 实现 `mainRay()` 视线积分和 `lightRay()` 太阳方向次级积分，分别调 `sigmaE`、透射率和前/后向 HG phase。主 ray 决定可见云体，light ray 决定内部透光和阴影；两者共同形成厚重星云，而不是简单密度叠色。
+- 打开 `getStars(p)` 空间 hash 星点，观察星点如何嵌入密度场，而不是作为 2D 背景贴图叠上去。空间星点会被云体遮挡和包围，和后期叠星点的读感不同。
+- 最后恢复 blue noise、golden-ratio offset、交互低步数和静止分 tile 高质量刷新，记录白屏/settle 帧数等预览风险。这个条目需要前端标注首帧/低质量路径可能异常，完整价值要看 settle 后结果。
+- 做能量项拆图：密度、局部消光、光源透射、phase 权重、相机总透射和最终 radiance 分别输出。高质量体积星云必须让散射公式可视化，否则学习者只会看到一团颜色。
+- 建立预览状态表：首帧、交互低步数、静止未 settle、完整 tile settle 四个状态分别截图。这个条目的白屏/白块问题应该作为前端预览能力的测试，不只是文档备注。
+- 与简单星云对照：用单 pass 2D 噪声叠色、无 lightRay 体积积分、完整 mainRay+lightRay 三版比较，说明厚重云腔来自光路遮挡而不是调色。
+
+## 学习拆解与前端展示补充
+
+- 增加 finite-volume entry view。显示 AABB 云盒、ray origin/direction、enter/exit distance、空射线剔除和主步进范围，先解决白屏/空画面定位。
+- 做 density-field microscope。分层输出 gyroid、fbm octaves、center cavity mask、edge thickness、background haze、final density 和星点 hash 位置。
+- 建 scattering-term debugger。分别显示 mainRay density integral、lightRay transmittance、Beer-Lambert extinction、HG phase forward/backward lobes、camera total transmittance 和 radiance accumulation。
+- 做 settle-state gallery。对比首帧、交互低步数、静止未 settle、完整 tile settle、blue-noise on/off、golden-ratio offset on/off，记录本地预览白屏风险。
+- 前端展示建议：提供 BufferA/BufferB/Image pass split、AABB intersection overlay、density/scattering debug channels、steps-primary/light sliders、blue-noise/tile-settle status、source-thumbnail fallback、preview-risk badge 和“高成本体积星云积分非粒子/贴图星云”提示。
 
 ## 质量审计记录
 
@@ -97,5 +128,5 @@ Henyey-Greenstein phase function 用视线和光线夹角 `mu` 决定散射强�
 - 审计结论：本条目已完成视觉、源码与教学质量审计，可作为“有限 AABB 体积星云 + 散射积分 + 分 tile 累积”的高阶体积案例；本地预览白屏问题需继续保留在运行风险里。
 - 视觉定位：源站缩略图是粉紫、蓝白、暗红混合的电影感星云云体，主体不是 2D 背景贴图，也不是粒子星场；星点由空间 hash 嵌入云体，云形来自 gyroid/fbm 密度。
 - 技术定位：Buffer A 只存相机/分辨率/鼠标状态，Buffer B 才是主体渲染；`getCloudIntersection()` 限定 AABB，`clouds()` 构建密度，`mainRay()` 沿视线积分，`lightRay()` 沿太阳方向估计透光和阴影。
-- 预览定位：当前本地 render sample 是白屏，和源码视觉价值不一致；原因集中在 blue noise 尺寸检测、历史 Buffer B、分 tile settle 与首帧低质量路径。前端应优先展示源站缩略图并提示本地样本异常。
+- 预览定位：当前本地样张是白屏，和源码视觉价值不一致；原因集中在 blue noise 尺寸检测、历史 Buffer B、分 tile settle 与首帧低质量路径。前端应优先展示源站缩略图并提示本地样本异常。
 - 练习建议：先关闭分 tile 复用，强制全屏低步数输出确认相机与 AABB；再打开/关闭 blue noise offset 对比 banding；最后调 `STEPS_PRIMARY`、phase function 和 `sigmaE` 观察厚云透光。

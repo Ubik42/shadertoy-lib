@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000140-4t3BW4-Quadtree_Truchet
 thumbnail: assets/love-top-1000/000140-4t3BW4-Quadtree_Truchet/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_quadtree_truchet_multiscale_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -104,6 +103,41 @@ d.x = max(min(d.x, d2.z), -d.z);
 每个 tile 的形状仍然是清楚的 2D SDF：局部坐标经随机交换/翻转后，用圆环带距离构造 Truchet 弧线，并用 `d/d2` 维护主通道、顶点圆和次级颜色。后半段复杂的 `max/min` 组合负责把不同尺度的正负距离场组织成 under-over weave，而不是简单叠色。按下鼠标显示 `grid`，可以直接看到 quadtree cell 和图案之间的关系。
 
 教学手册里应把它放在“层级图案语法”章节：复杂装饰来自 quadtree 占用、邻居扫描、父层跳过和距离场组合，而不是噪声。它适合启发 UI 纹样、地图风格线网、织物装饰，但复用要注意原始灵感来源和许可不明。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染。难度 4，定位：核心样本。
+
+学习说明：
+
+一个多尺度 quadtree Truchet 图案 shader。它在三层 quadtree 尺度上随机选择 tile，优先铺大 tile，再在剩余区域铺小 tile；每个 tile 用 2D 距离场构造圆弧、顶点圆和可选线段，并通过正负距离场组合形成连续的编织通道。最终着色用 `smoothstep`、距离条纹和色彩渐变表现黑底上的黄绿青蓝多尺度纹样，鼠标可显示底层 quadtree grid。
+
+在学习地图里，它是程序纹样章节的重点案例：它说明复杂装饰图案不一定来自噪声，而可以来自“层级网格 + tile 语法 + 距离场组合”。
+
+学习要点：
+- 多尺度 Truchet 可以用 quadtree 递归思想实现，不必依赖外部图案贴图。
+- 有重叠 tile 时要检查邻居 cell，否则跨边界弧线会被截断。
+- 父层占用检测是多尺度铺贴里避免覆盖冲突的关键。
+- Truchet 弧线本质上是圆环距离场，适合用 SDF 方式描边、填充和装饰。
+
+练习方向：
+- 先只保留 `k=0` 一层普通 Truchet，用圆环 SDF 生成弧线、顶点圆、描边和填充。把局部坐标翻转、交换 x/y 和弧线半径分别做开关，确认单层 tile 语法完全读懂后再进入多尺度。
+- 逐步开启三层 quadtree，用颜色显示每个 tile 来自哪一层，并在角落统计大 tile、中 tile、小 tile 的数量。这个练习要证明多尺度铺贴来自层级占用，而不是把普通 Truchet 随机缩放。
+- 实现父层占用检测，避免小 tile 覆盖已经存在的大 tile，并记录冲突处理前后的图案断裂、重叠和空洞。父层 hash 检查是这篇最关键的算法点，应该单独做成调试视图。
+- 对有重叠弧线的 tile 检查 3x3 邻居 cell，避免跨边界弧线被截断。练习时先故意只查当前 cell，再恢复邻域扫描，对比边界处线条连续性的差异。
+- 把 `d/d2` 的 max/min 组合拆成中间图，分别显示主通道、顶点圆、次级颜色和 under-over weave 结果。这个部分是代码最难读的地方，必须通过距离场调试图理解正负距离如何组合。
+- 加鼠标调试模式显示 quadtree grid、父层占用、当前层弧线距离场和最终编织通道。最终文档截图应同时给“成品图”和“网格拆解图”，让学习者能把漂亮纹样和底层层级结构对应起来。
+- 扫描 `rndTh` 概率参数：大 tile 过多、小 tile 过多、三层平衡、最后一层不强制填满四版对比。多尺度图案的节奏主要由层级占用比例决定。
+- 做 tile 语法库：弧线、直线、顶点圆、描边、纹路线五个基础 SDF 组件分别单独展示。这样能把复杂 Truchet 织物拆成可复用的 2D 距离场词汇。
+- 与普通重复纹样对照：同一 Truchet tile 分别用固定网格、随机翻转网格、quadtree 多尺度和 quadtree under-over weave 四种方式生成，说明复杂度来自层级结构而不是单个 tile 花样。
+
+## 学习拆解与前端展示补充
+
+- 增加 quadtree occupancy viewer。逐层显示 `dim`、`rndTh`、当前 cell hash、父层占用判断、被跳过的小 tile 和最终由大/中/小 tile 填充的区域比例。
+- 做 tile SDF decomposition。把圆环弧线、可选直线、顶点圆、描边宽度、局部坐标翻转/交换和 3x3 邻域扫描拆开显示，避免只把结果当作花纹贴图。
+- 建 weave-composition debugger。单独输出 `d`、`d2`、各个 `min/max` 组合阶段、under-over 通道、条纹装饰和最终颜色，说明复杂编织来自正负距离场组合。
+- 做 grid interaction 面板。保留鼠标显示 quadtree grid，并增加层级颜色、邻居 cell 边界、父层冲突、高亮当前采样 cell 的教学模式。
+- 前端展示建议：提供 quadtree-level toggles、occupancy heatmap、tile-SDF split、weave min/max stepper、grid/debug overlay、rndTh probability sliders、source-inspiration note 和“多尺度 2D 程序纹样非自然地形”提示。
 
 ## 质量审计记录
 

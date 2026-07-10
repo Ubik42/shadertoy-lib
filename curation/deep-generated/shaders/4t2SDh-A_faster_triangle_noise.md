@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000131-4t2SDh-A_faster_triangle_noise
 thumbnail: assets/love-top-1000/000131-4t2SDh-A_faster_triangle_noise/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_triangle_noise_distribution_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -83,6 +82,41 @@ nrnd0 = nrnd0 - sign(orig) + 0.5;
 `n2rand_faster()` 是最值得讨论的函数。它只取一次均匀随机数，把它映射到 [-1,1] 后通过 `orig*inversesqrt(abs(orig))` 做非线性重映射，近似出三角分布倾向。这里的技术点不是公式多优雅，而是“用分布变换替代额外 RNG 调用”；同时也要注意 `0*rsqrt(0)` 的 NaN 风险和输出范围处理。
 
 `histogram()` 每个 bucket 采样 1024 次来统计分布，成本很高但非常适合教学可视化。手册中应把它和噪声纹理生成、dither、TAA jitter、随机采样章节互链。改写练习可以保留直方图框架，替换不同 hash/remap 函数，快速判断自己的随机分布是否符合预期。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：读 ShaderToy 工程、拆函数与调试。难度 2，定位：教程样本。
+
+学习说明：
+
+一个随机分布可视化 shader。它对比一次均匀随机、两次平均三角分布、一次采样近似三角分布、三次平均和四次平均五种方法，并在画面底部实时绘制直方图。核心价值是展示“随机噪声的分布”如何影响 dithering 和噪声观感，以及如何用非线性重映射减少 RNG 调用。
+
+在学习地图里，它应作为随机数章节的基础补充：hash 输出是否均匀只是第一步，很多视觉问题还取决于你需要均匀、三角、类高斯还是反向分布。
+
+学习要点：
+- 这篇是随机分布诊断工具，不是材质效果；上半部分看样本外观，下半部分看概率直方图。
+- `nrand` 是均匀 hash，`n2rand/n3rand/n4rand` 通过多次均匀采样平均，让值逐步向中心集中。
+- `n2rand_faster` 用一次随机数加非线性 remap 近似三角分布，目的是减少额外 RNG 调用。
+- 分布变换需要处理 `0*rsqrt(0)` 这类 NaN 和输出范围问题，视觉显示时再映射回 [0,1]。
+- `histogram` 每 bucket 采样大量随机数，成本高但非常适合判断 dithering、TAA jitter 和颗粒扰动是否偏斜。
+
+练习方向：
+- 第一阶段先画均匀 hash 基线。显示 `nrand()` 噪声图、32 桶直方图、均值和方差；确认 hash 输出是否近似均匀。
+- 第二阶段比较多样本平均。给两次、三次、四次均匀采样平均分别画噪声图与直方图，让同屏同时显示“看起来的噪声”和“实际概率分布”。
+- 第三阶段实现一次采样三角 remap。专门检查 `0 * rsqrt(0)`、输出超出 `[0,1]`、NaN 传播和平台差异，把修正前后直方图并排显示；理解分布变换的数值边界。
+- 第四阶段调 histogram 成本。把 `ITER_PER_BUCKET` 设为 64、256、1024，观察统计噪声、直方图稳定性和每像素成本；明确 histogram 是教学诊断工具，不应直接放进生产材质。
+- 第五阶段设计自定义分布。实现反向分布、双峰分布、偏暗分布和偏亮分布，验证直方图是否符合预期；再把同一分布用于亮度抖动，看视觉颗粒如何变化。
+- 第六阶段做用途测试。把均匀、三角、类高斯、自定义分布用于 dithering、TAA jitter、胶片颗粒、随机阈值遮罩，对比偏色、闪烁、细节保留和采样偏差。
+- 第七阶段写随机数诊断清单。记录 RNG 调用次数、输出范围、NaN 风险、PDF 形状、直方图稳定性和目标用途；把分布选择变成可检查工程步骤。
+- 最后标注源码许可不明，复用前需要授权过滤；该条作为 random distribution diagnostics，而不是视觉成品。
+
+## 学习拆解与前端展示补充
+
+- 增加 distribution comparison inspector。并排显示 `nrand`、`n2rand`、`n2rand_faster`、`n3rand`、`n4rand` 的噪声图、均值、方差、峰度倾向和 bucket 命中比例，让学习者区分“看起来随机”和“概率分布不同”。
+- 做 `n2rand_faster` remap 调试。显示 `orig` 从 `[0,1]` 到 `[-1,1]` 的映射、`orig*inversesqrt(abs(orig))` 曲线、`0*rsqrt(0)` NaN 风险、输出超界范围和显示用归一化。
+- 建 histogram cost panel。把 `ITER_PER_BUCKET` 做成 64/256/1024/4096 档位，对比直方图稳定性、统计噪声、每像素循环成本和教学诊断/生产材质的边界。
+- 做 dither usage lab。把均匀、三角、类高斯、反向分布分别用于阈值抖动、胶片颗粒、TAA jitter 和颜色扰动，观察偏色、闪烁、颗粒集中和暗部保留差异。
+- 前端展示建议：提供 noise/histogram split view、distribution picker、remap-curve debugger、NaN/range warning overlay、ITER_PER_BUCKET slider、dither-usecase tabs、license-unknown badge 和“随机分布诊断工具非视觉成品 shader”提示。
 
 ## 质量审计记录
 

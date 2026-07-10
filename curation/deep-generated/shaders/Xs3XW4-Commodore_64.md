@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000134-Xs3XW4-Commodore_64
 thumbnail: assets/love-top-1000/000134-Xs3XW4-Commodore_64/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_c64_basic_keyboard
-draft_source: curation/generated/shaders/Xs3XW4-Commodore_64.md
 ```
 
 ## 视觉判断
@@ -60,17 +59,37 @@ Image pass 是纯显示层：硬编码 8x8 字模，按 40x20 网格把字符 te
 
 迁移时可以保留“字符显存 + metadata 行 + 状态机 + bitmap font”的结构，用来做 shader 内控制台、代码编辑器、调试 overlay、文本冒险或小型脚本终端。真正要扩展语言能力时，应先重构 token 化和程序存储，不要继续在 `parse()` 里追加大量字符串判断。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 在前端说明可输入 `10 PRINT "HELLO WORLD!"`、`20 GOTO 10`、`LIST`、`RUN`。
 - 验证本地 keyboard texture 对 Enter、Backspace、Shift、Esc 的兼容性。
 - 与 shader 游戏/解释器类条目归到“buffer as VM/state machine”学习主题。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/Xs3XW4-Commodore_64.md`
-- Local folder: `assets/love-top-1000/000134-Xs3XW4-Commodore_64`
-- Thumbnail: `assets/love-top-1000/000134-Xs3XW4-Commodore_64/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、读 ShaderToy 工程、拆函数与调试。难度 5，定位：参考样本。
+
+学习说明：
+
+一个在 Shadertoy buffer 中实现的简化 Commodore 64 BASIC。Buffer A 同时保存字符屏幕、光标、程序行、解析状态和键盘输入；Image pass 用内置 8x8 字模和 C64 调色板渲染蓝底终端。
+
+学习要点：
+- shader buffer 可以当字符显存和状态内存使用，不只是图像历史。
+- 小型解释器可拆成显存、输入、解析、状态机和渲染 pass。
+- 将 8x8 字模硬编码为 bitfield，可不依赖字体纹理。
+- 用同一 buffer 存屏幕区和 metadata 区，是 Shadertoy 小系统常见模式。
+- Buffer A 的 40x20 字符区保存 `char/fg/bg/extra`，屏幕外区域保存光标、状态和程序行，是一个小型 VM 内存布局。
+- Image pass 只负责字模和 C64 palette，输入编辑、滚动、LIST/RUN 都在状态层完成。
+
+练习方向：
+- 第一阶段定义 shader 内存布局。实现 40x20 字符显存，每个 texel 保存字符码、前景色、背景色和 extra，并把屏幕外 metadata 区域用调试色显示出来。
+- 第二阶段写基础终端操作。实现 `putc`、换行、滚动、清屏和光标闪烁，用固定字符串回放测试滚屏、边界换行、颜色写入和光标位置更新。
+- 第三阶段接 keyboard texture。先只支持普通字符、Enter、Backspace、Esc，再记录本地 viewer 对 Shift、重复按键、焦点状态和 key release 的兼容性。
+- 第四阶段区分显示和程序内存。把屏幕显示区、当前输入行、程序行存储区和解释器状态区分开，用调试页显示每个区域的 texel 范围。
+- 第五阶段实现极简 BASIC。支持 `PRINT`、行号存储、`LIST`、`RUN`、`BREAK` 或错误提示，观察解析状态如何跨帧保存在 Buffer A 中。
+- 第六阶段做 Image pass 字符渲染。用硬编码 8x8 字模和 C64 palette 渲染字符、反色光标和背景，保持显示层只读显存，不参与输入编辑或 BASIC 解析。
+- 第七阶段测试状态机。切换 ready、listing、running、break、error 等状态，截图说明输入事件、程序内存和输出显存如何互相影响。
+- 第八阶段写系统定位。把它归为 shader buffer VM/state machine，不是真实 C64 CPU 或硬件模拟；可迁移价值是字符显存、metadata 区、键盘输入、解释器状态和 bitmap font。
 
 ## 质量审计记录
 

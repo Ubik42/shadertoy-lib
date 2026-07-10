@@ -49,11 +49,40 @@ Buffer B 以主 pass 为输入做径向模糊和跨帧运动拖影：模糊中�
 
 独特亮点是它把 SDF 通道、反射、伪面积光和屏幕后期串成一个完整效果。学习时可以把 Buffer A 当作空间生成教材，把 Buffer B/Image 当作霓虹后期教材；两者缺一，最终质感都会明显下降。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中和 Descent 3D 对照：重复 SDF 隧道 vs grid marching 城市。
 - 可补主 pass alpha 如何服务后期 glow/motion blur 的说明。
 - 前端标签建议补 neon-tunnel、repeated-sdf-corridor、reflective-raymarch、post-motion-blur。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：反射、折射、Fresnel 与玻璃/水/晶体、火焰、极光、闪电、等离子与能量线、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：核心样本。
+
+学习说明：
+
+一个重复 SDF 构建的霓虹通道 shader。它用圆柱、盒子、平面和 tunnel 距离场组成高速透视空间，再通过反射 raymarch、伪面积光、AO、曲率和后期模糊生成蓝白能量隧道效果。
+
+学习要点：
+- Buffer A 的 `distfunc` 用 `opRep` 重复圆柱、灯带、sphere、tube、plane 和 tunnel，构成无限感霓虹走廊。
+- 返回值不只是距离，还带材质 id、灯体/发光量和遮蔽信息；灯带和墙体在同一个距离场中通过 id 区分。
+- `rayMarchReflection` 做一次短步反射，虽然不是完整路径追踪，但能显著增强金属/玻璃通道的二次深度。
+- `AOandFakeAreaLights` 和 `norcurv` 用额外采样给圆柱、边缘和灯带增加伪面积光、AO 与曲率高光。
+- 最终高速感很大一部分来自 Buffer B/Image 的径向模糊、历史拖影、扫描线、色偏、grain 和 vignette，不能只复刻几何。
+
+练习方向：
+- 用 `opRep` 先搭重复走廊，圆柱、墙面、灯带、sphere、tube 和 tunnel plane 都从同一距离函数返回 distance/id/emission；调试时显示 cell index、局部坐标和对象 id，确认无限通道结构稳定。
+- 把材质数据拆成 albedo、roughness/reflectance、emission、occlusion 几个通道，只输出 id 与 emission mask 检查灯带、墙体和结构件是否在同一距离场里分层清楚。
+- 增加一次低步数反射 raymarch，分别保存无反射、只环境反射、二次 raymarch 反射三张图；观察少量反射采样如何显著增强金属/玻璃走廊的深度。
+- 加入 `AOandFakeAreaLights`、`norcurv` 曲率高光和边缘遮蔽，单独查看圆柱轮廓、灯带边缘和墙面拐角；记录额外采样成本与清晰度收益。
+- 把主 pass 的 alpha/emission 交给后期做径向模糊、历史拖影、扫描线、色偏、grain 和 vignette；用开关对照说明高速霓虹感很大一部分来自后期链路，而不是几何本身。
+- 教学手册里和 Descent 3D、grid-marching 城市类案例对照：本例重点是 repeated SDF corridor、反射 raymarch 和后期速度感，适合拆成“几何层/光照层/后期层”三段学习。
+- 增加 repeated SDF corridor debugger。显示 `opRep` cell id、局部坐标、对象 id、distance/emission/occlusion 返回值，确认通道结构来自重复距离场而不是贴图。
+- 做反射二次 march 面板。记录 primary hit、反射方向、二次命中对象、反射距离和贡献颜色，比较关闭反射、环境假反射和真实二次 march 的空间深度。
+- 建主 pass 到后期的数据桥。单独输出 Buffer A 的 color、alpha/emission、fog、curvature/AO，再显示 Buffer B 如何用这些通道做径向模糊和历史拖影。
+- 做速度感剥离。固定几何相机，只开后期；关闭后期只看几何；二者都开，比较高速感到底来自相机、发光结构还是历史模糊。
+- 前端展示建议：提供 geometry/id、emission alpha、reflection ray、AO/curvature、post blur/history 和 final 三段式视图。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 repeated SDF corridor / reflective raymarch / neon post pipeline。它的高速感来自“重复 SDF 空间 + 反射二次 march + 历史拖影/径向模糊”组合，不能只按霓虹截图做风格标签。

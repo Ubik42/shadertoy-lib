@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000137-MlXGWf-Xor_-_Cool_Lake
 thumbnail: assets/love-top-1000/000137-MlXGWf-Xor_-_Cool_Lake/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_cool_lake_refraction
-draft_source: curation/generated/shaders/MlXGWf-Xor_-_Cool_Lake.md
 ```
 
 ## 视觉判断
@@ -57,17 +56,38 @@ Pass 结构如下：
 
 它的独特亮点是低视角。相机贴近水面时，微小法线变化会强烈扭曲天空和底部纹理，视觉上比俯视水面更敏感。手册里可以把它作为“水体先学反射折射，再学大规模海浪”的起点；后续再与 Seascape、Rough Seas 对比，说明高度场水、海面频谱和完整天空光照之间的差异。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 与 water reflection/refraction、heightfield water 和 mouse-camera 条目建立交叉引用。
 - 前端主题补充 `water-heightfield`, `reflection-refraction`, `texture-ground`。
 - 后续可和 Seascape、Rough Seas 等更完整海面条目对照。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/MlXGWf-Xor_-_Cool_Lake.md`
-- Local folder: `assets/love-top-1000/000137-MlXGWf-Xor_-_Cool_Lake`
-- Thumbnail: `assets/love-top-1000/000137-MlXGWf-Xor_-_Cool_Lake/thumbnail.jpg`
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面。辅助关联：反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪：海面、地形与单值表面、纹理、Cubemap、视频与外部媒体。难度 3，定位：核心样本。
+
+学习说明：
+
+一个短小的水面折射/反射参考。它把水面建成单一高度场 SDF，背景函数同时提供天空、云和底部纹理，再通过反射/折射方向复用同一背景采样。
+
+学习要点：
+- `doBackground()` 同时服务天空、云、底部纹理和水材质，是这个短 shader 最值得学的结构：环境只写一次，反射和折射都复用方向采样。
+- 水面不是完整海洋模型，而是单值高度场求交；raymarch 命中后用高度差分恢复 normal，再把 normal 交给反射/折射。
+- 折射方向负责看到水下纹理，反射方向负责天空高光，两者不需要物理上很精确也能形成清晰的“浅湖面”观感。
+- 视角交互只改变相机方向，场景本身固定，适合作为学习水面材质时的最小可控实验场。
+
+练习方向：
+- 第一阶段先写 `doBackground(rd)`，让同一个方向函数同时返回天空渐变、云层色和底部/地面纹理色。用调试模式把方向向量映射成颜色，并固定几条反射/折射方向做标记，理解水材质为什么强依赖可信的环境函数。
+- 第二阶段实现最小水面高度场。用低频噪声或几组正弦波定义单值高度，raymarch 或解析搜索命中后只输出命中距离、法线 debug 色和高度灰阶。低视角下要重点检查跳变、法线过锐和远处采样抖动，因为这类浅湖面案例对小法线误差很敏感。
+- 第三阶段分离反射和折射。先只用 `refract(rd,nor,eta)` 采样背景，看水下纹理如何被扰动；再只用 `reflect(rd,nor)` 采样天空，看高光和云影如何出现；最后混合二者，明确“水下信息”和“天空高光”分别由哪条方向贡献。
+- 第四阶段加入简化 Fresnel 或视角权重。比较正视角、掠射角、强法线扰动、弱法线扰动四种状态，记录什么时候反射会压住水下纹理，什么时候折射会让水面显得像透明塑料。这个练习是进入完整海面前的重要材质判断。
+- 第五阶段加入鼠标相机控制但保持场景内容固定，把它变成可控水面实验场。建议保存几个固定视角：贴近水面、俯视、远眺、侧向掠射，用同一组参数观察视觉差异，而不是不断改场景元素。
+- 最后与 `Seascape`、`Rough Seas` 等完整海面并排写对照表：本例缺少多层波谱、浪尖泡沫、深度吸收、体积散射、风向和海天尺度，但它非常适合先学“环境复用 + 水面法线 + 反射折射混合”的基础骨架。
+- 增加 `doBackground` 方向采样查看器。天空渐变、云层、太阳高光、底部纹理投影和方向向量颜色编码同屏显示，强调环境函数复用。
+- 做水面高度场调试。`doModel` 高度、noise 分量、raymarch 步数、命中距离、差分法线和低视角抖动热力图逐项输出。
+- 建反射/折射分离面板。`reflect(rd,nor)`、`refract(rd,nor,eta)`、各自背景采样、简化 Fresnel/亮度权重和最终混合并排。
+- 做固定相机视角库。贴近水面、俯视、远眺、侧向掠射四个视角保存同一参数下的水面读感，说明低视角对法线最敏感。
+- 前端展示建议：提供 environment-direction sampler、heightfield-water debugger、reflection/refraction split view、Fresnel/eta sliders、viewpoint presets 和“最小水面骨架非完整海洋系统”提示。
 
 ## 质量审计记录
 

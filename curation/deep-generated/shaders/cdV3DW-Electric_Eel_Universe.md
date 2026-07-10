@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000141-cdV3DW-Electric_Eel_Universe
 thumbnail: assets/love-top-1000/000141-cdV3DW-Electric_Eel_Universe/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_cylindrical_electric_light_trails_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -137,6 +136,41 @@ col = sRGB(col);
 高亮处理也值得学。细线强度使用接近 `1/d^2` 的反平方项，再乘远距衰减和 z 向断续门控；最后用 ACES 和 sRGB 输出保留蓝紫橙色，而不是让高亮全部爆白。这个结构说明 sci-fi 光束可以从“解析几何表面 + 2D 距离线条 + HDR tone mapping”搭出来，不一定需要粒子系统或真实体积散射。
 
 教学时可以先只保留一层圆柱和一条 `dfcos` 曲线，再逐步增加角度重复、随机颜色和距离衰减。边界是它没有遮挡、没有真实 bloom，也不是电磁放电模拟；它是高效视觉特效空间，适合前端背景、电弧隧道、能量束等需求。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线。辅助关联：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期。难度 2，定位：案例样本。
+
+学习说明：
+
+一个圆柱坐标电弧光轨 shader。它让相机沿 z 方向飞行，对每条射线和多层随机半径圆柱求交；把交点展开成 `(z, angle)` 坐标后，用角度重复和周期 cosine 距离场画出细长电弧；距离电弧越近亮度越高，并用随机 hue、断续门控、距离衰减和 tone mapping 叠加成高速电光宇宙。
+
+在学习地图里，它是“程序线光源/电弧”的案例。它说明许多 sci-fi 光轨效果不一定要粒子或后处理拖尾，可以在解析几何表面上直接画距离场线条。
+
+学习要点：
+- 这篇把光轨画在解析圆柱表面上，不用粒子列表，也不用后处理拖尾。
+- `rayCylinder` 求射线与多层圆柱壳交点，交点展开为 `(z, atan(y,x))` 后就能当二维纹理空间使用。
+- `mod1` 对角度做切片重复，让少量曲线距离场扩展成大量环绕电弧槽。
+- `dfcos` 负责曲线摆动形状，反平方距离亮度负责细线强光，远距衰减和断续门控负责空间层次。
+- ACES/sRGB tone mapping 对高亮电弧很关键；没有 tone mapping 时蓝紫橙色会很容易爆成纯白。
+
+练习方向：
+- 第一阶段只做单层圆柱求交。用 `rayCylinder` 求射线与一个圆柱壳交点，把交点展开成 `(z, angle)`，分别用灰度显示 z 坐标、角度坐标、交点距离和是否命中；先建立“圆柱表面就是二维画布”的直觉。
+- 第二阶段扩展到多层圆柱壳。给不同半径的圆柱分配 layer id、深度衰减和速度，输出层编号和交点深度；观察相机沿 z 方向飞行时，多层壳如何制造空间纵深。
+- 第三阶段在展开空间画线。先画一条直线光轨，再替换成 `dfcos` 周期曲线，比较直线光束、正弦光束和电鳗式弯曲电弧的差异；重点是线条距离场仍发生在 2D 展开坐标里。
+- 第四阶段加入角度重复和随机化。用 `mod1` 对 angle 做切片重复，再用切片编号 hash 控制 hue、相位、断续门控和亮度；检查相邻切片是否连续、闪烁或出现重复感。
+- 第五阶段设计亮度模型。比较 `1/d`、`1/d^2`、smoothstep 线宽、远距衰减、z 向断续门控、切片边缘淡出和层间排序；理解高亮细线的速度感来自距离奇异值与衰减层次。
+- 第六阶段做 HDR/tone mapping 对照。分别输出线性过曝、普通 clamp、ACES、sRGB gamma 四组图，记录蓝紫橙电弧如何在 tone mapping 后保留颜色层次而不是爆成纯白。
+- 第七阶段迁移到其他表面。把圆柱展开换成球面、平面隧道或螺旋管道，保持 “surface intersection -> 2D unwrap -> line distance -> HDR glow” 管线，观察哪些坐标最适合高速 sci-fi 光轨。
+- 最后在教学中明确：它是解析圆柱表面光轨，不是真实等离子、放电模拟、粒子拖尾或体积散射；核心可复用点是 cylinder unwrap + line distance。
+
+## 学习拆解与前端展示补充
+
+- 增加 cylindrical-light-surface viewer。显示 `rayCylinder` 命中、多层圆柱半径、交点距离、`(z, atan(y,x))` 展开坐标和 layer id。
+- 做 angle-repeat arc inspector。展示 `mod1` 角度切片、切片 hash、曲线相位、hue、断续门控、边缘淡出和重复槽之间的连续性。
+- 建 `dfcos` line-distance panel。对比直线光轨、正弦光轨、周期 cosine 电弧、`1/d`/`1/d^2` 亮度和远距衰减。
+- 做 HDR-tone mapping lab。比较线性过曝、clamp、ACES、sRGB 后的蓝紫橙高亮保色能力，并记录无真实 bloom/遮挡的边界。
+- 前端展示建议：提供 cylinder unwrap debug、arc slice overlay、line-distance brightness controls、multi-layer radius toggles、tone-mapping comparison、surface-migration experiments、license-unknown badge 和“解析圆柱表面电弧光轨非粒子/真实放电模拟”提示。
 
 ## 质量审计记录
 

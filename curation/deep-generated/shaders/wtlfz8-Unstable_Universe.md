@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000140-wtlfz8-Unstable_Universe
 thumbnail: assets/love-top-1000/000140-wtlfz8-Unstable_Universe/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_unstable_universe_multipass_dof
-draft_source: curation/generated/shaders/wtlfz8-Unstable_Universe.md
 ```
 
 ## 视觉判断
@@ -54,7 +53,7 @@ Pass 结构如下：
 - 景深使用单层深度近似，遮挡边缘会有常见 halo/bleeding。
 - 当前本地源码未见明确开源许可证，知识库中按学习分析条目处理。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 用本地 renderer 分别保存 Buffer A、Buffer B、Buffer D，确认黑屏问题是否与深度/NaN/除零有关。
 - 在知识库中标注 `multipass`, `dof`, `radial blur`, `chromatic aberration`。
@@ -68,11 +67,29 @@ Buffer B 是景深层：`getCoC` 使用类似 GPU Gems 的 circle of confusion �
 
 教学手册里要强调它的优缺点：优点是 pass 职责明确，主渲染、深度、DOF、径向模糊和色差可以分开调试；缺点是 Buffer A 手调全局累积和反射步进较多，原描述也提示跨机器黑屏，说明兼容性和 NaN/精度风险要记录。它适合作为多 pass 后处理链，而不是单个可复用材质。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/wtlfz8-Unstable_Universe.md`
-- Local folder: `assets/love-top-1000/000140-wtlfz8-Unstable_Universe`
-- Thumbnail: `assets/love-top-1000/000140-wtlfz8-Unstable_Universe/thumbnail.jpg`
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线。难度 4，定位：核心样本。
+
+学习说明：
+
+一个多 pass 后处理链条示例。它把 SDF 场景渲染、深度写出、景深采样、径向模糊和色差分成独立 pass，适合学习“把空间场景结果变成电影感画面”的基本管线。
+
+学习要点：
+- 主渲染 pass 可以把深度塞进 alpha/w 通道，供后续景深 pass 使用。
+- golden-angle taps 是景深/散焦采样的实用分布，样本少时也不容易形成明显方向纹。
+- 径向 blur 和 chromatic aberration 放在景深后面，会强化中心发光主体和边缘速度感。
+- 兼容性不稳定的 shader 应记录 pass 依赖和深度通道假设，方便以后排查黑屏。
+
+练习方向：
+- 先把主渲染 pass 的颜色和深度拆开显示，确认 alpha/w 通道里存的深度范围、无命中值和近远裁剪含义；后续 DOF 全靠这个通道驱动，深度解释错了会导致整条后期链失真。
+- 给 Buffer A 做三个调试输出：原始颜色、深度灰度、反射/近场辉光贡献。这样可以判断电影感来自场景本身、深度后期还是额外 glow，而不是只看最终合成图。
+- 实现一版 golden-angle DOF 采样，逐步调样本数、aperture、焦平面和最大模糊半径；记录样本少时的噪点、边缘 halo、前后景串色和性能变化。
+- 把 CoC 或模糊半径单独输出成热力图，检查哪些区域被认为离焦；这一步能快速发现焦平面参数反了、深度非线性未处理、背景无深度被错误模糊等问题。
+- 在 DOF 后加入径向 blur，再单独加入 chromatic aberration；分别输出只有径向 blur、只有色差、两者叠加，观察它们如何强化中心主体和边缘速度感。
+- 故意破坏深度通道、焦距参数、反射步进上限和曝光值，记录黑屏、NaN、过曝、彩边爆炸这些不稳定 shader 的排查路径；这条案例适合训练多 pass debug，而不只是欣赏画面。
+- 把同一个场景分别输出为无后期、只有 DOF、DOF+径向 blur、DOF+径向 blur+色差四张图，训练“最终画面归因”：每一层到底增加了空间感、动势还是摄影缺陷。
+- 最后在笔记里写清它是 cinematic multipass 后处理链：SDF 场景负责内容，深度通道负责景深，径向模糊和色差负责镜头感。DOF 是单层深度近似，边缘 halo 和遮挡错误是预期局限。
 
 ## 质量审计记录
 

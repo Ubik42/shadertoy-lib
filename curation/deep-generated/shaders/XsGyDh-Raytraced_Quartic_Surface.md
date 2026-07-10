@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000120-XsGyDh-Raytraced_Quartic_Surface
 thumbnail: assets/love-top-1000/000120-XsGyDh-Raytraced_Quartic_Surface/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_quartic_raytrace
-draft_source: curation/generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md
 ```
 
 ## 视觉判断
@@ -65,12 +64,34 @@ Raytraced Quartic Surface 是“解析隐式曲面 ray tracing”的关键案例
 
 教学上，这条最适合作为“数学曲面和工程后期的组合”：Buffer A 负责解析相交、解析法线、透明 bounce、墙地贴图、jittered shadow 和轻微 temporal blur；Image pass 再以伪光源为中心做 radial blur/godray。学习者要注意，最终冲击力有一半来自后期，关闭 radial blur 才能真正观察四次曲面本体。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 把 `quarticIntersect()` 拆成“隐式曲面 ray 代入 -> 多项式求根”的数学图解。
 - 做一个关闭 radial blur 的预览，便于检查主体四次曲面。
 - 与基础 sphere/plane ray tracer 和 Cornell path tracer 条目形成 ray tracing 学习阶梯。
 - 教学书中应明确“解析求根”和“SDF sphere tracing”的成本、稳定性和可编辑性差异。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交。辅助关联：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
+
+学习说明：
+
+解析四次曲面 ray tracing shader。它把 ray 代入一般四次曲面方程求四次根，使用解析偏导法线做透明曲面的折射/反射，再通过 buffer temporal blur 和 image radial blur 得到玻璃曲面、墙面纹理、阴影和 godray 的组合效果。
+
+学习要点：
+- 高阶隐式曲面不一定要 raymarch：能写成多项式时，可以代入 ray 并求根得到解析交点。
+- 复杂曲面法线可直接对隐式方程求偏导，比差分法线更稳定。
+- 折射物体需要内外表面标记；即使没有完整介质 stack，也要在每次折射后翻转折射率。
+- 后处理 radial blur 可以在单独 Image pass 中读 Buffer A，避免污染主渲染逻辑。
+
+练习方向：
+- 第一阶段先选一个简单四次隐式曲面，例如 tangle cube、Goursat surface 或简化 quartic。把局部空间 ray `ro + rd*t` 代入方程，手动或用代数工具展开成 `C4..C0`，并把系数输出成调试色或日志，确认几何问题已经转成多项式求根问题。
+- 第二阶段独立测试 `solve_quadric/cubic/quartic`。输入一组已知根的多项式，检查实根数量、排序、重复根、近零根和负根处理；再把求根接到 ray tracer 中，取最近正根作为命中点，并用根序号或 inside/outside 标记区分外表面和内表面。
+- 第三阶段实现解析法线。对隐式方程求偏导得到局部空间 `quarticNorm()`，再通过物体变换的逆转置或近似逆变换带回世界空间。把解析法线与有限差分法线并排显示，观察高阶曲面上解析法线的稳定性。
+- 第四阶段在 Buffer A 中做透明 bounce。命中四次曲面时根据当前在内侧还是外侧翻转法线与 IOR，尝试 `refract`；refract 失败或命中墙面时走 `reflect`。记录每次 bounce 的类型、折射率状态和贡献，明确这只是快速介质拼接，不是完整介质栈。
+- 第五阶段先关闭 Image pass radial blur、godray 和 temporal blur，检查四次曲面本体、墙面纹理、阴影和透明路径是否成立；随后逐步打开 temporal blur、jittered shadow、radial blur 和 godray，区分数学曲面本身与镜头后期各自的视觉贡献。
+- 最后与 SDF sphere tracing 做对照：解析求根适合可写成多项式的高阶曲面，法线稳定且命中精确，但可编辑性和组合性差；SDF 更容易拼场景和布尔组合，但高阶解析曲面不必强行 raymarch。
 
 ## 质量审计记录
 
@@ -79,8 +100,3 @@ Raytraced Quartic Surface 是“解析隐式曲面 ray tracing”的关键案例
 - 学习价值：适合建立 ray tracing 学习阶梯：sphere/plane 之后进入高阶隐式曲面，再与 SDF sphere tracing 对比成本和稳定性。
 - 对照关系：可与 B-spline 旋转曲面、A Lonely Diamond、Cornell path tracer 和基础 ray tracer 对照；本例负责一般四次曲面解析求交。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md`
-- Local folder: `assets/love-top-1000/000120-XsGyDh-Raytraced_Quartic_Surface`
-- Thumbnail: `assets/love-top-1000/000120-XsGyDh-Raytraced_Quartic_Surface/thumbnail.jpg`

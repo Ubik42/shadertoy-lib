@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000132-4sSXWt-Direct_Light_using_MIS
 thumbnail: assets/love-top-1000/000132-4sSXWt-Direct_Light_using_MIS/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_mis_direct_lighting
-draft_source: curation/generated/shaders/4sSXWt-Direct_Light_using_MIS.md
 ```
 
 ## 视觉判断
@@ -79,7 +78,7 @@ Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 rend
 - 这是无历史累积的实时对比，教学时应把噪声差异作为采样策略现象解释，而不是把单帧噪声当作渲染错误。
 - 光源和材质都被简化为教学场景，不能直接覆盖复杂 BSDF、纹理材质或多次反弹路径。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可作为 lighting-materials、path-tracing、shader-fundamentals 的重点教学样本。
 - 如果后续做 AI 调用，应优先抽取“直接光 MIS 的伪代码流程”，不要把整段 1000 行 shader 当作可复用模板。
@@ -110,11 +109,32 @@ Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 rend
 - 对 AI 检索很有价值的关键词是：multiple importance sampling、balance heuristic、solid angle sampling、area-to-solid-angle PDF、BSDF sampling、light sampling、direct lighting estimator、spherical area light。
 - 后续手册可以把这篇抽象成一段伪代码：`hit surface -> choose estimator -> compute matching PDFs -> apply MIS weight -> accumulate direct light`。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/4sSXWt-Direct_Light_using_MIS.md`
-- Local folder: `assets/love-top-1000/000132-4sSXWt-Direct_Light_using_MIS`
-- Thumbnail: `assets/love-top-1000/000132-4sSXWt-Direct_Light_using_MIS/thumbnail.jpg`
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：相机射线与解析几何求交、读 ShaderToy 工程、拆函数与调试。难度 5，定位：教程样本。
+
+学习说明：
+
+Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 renderer。它把同一场景分成三栏，直观看到“只按材质采样”“只按光源采样”和“组合二者 MIS”的噪声差异。它最适合作为学习 PDF、一致性权重、球形面积光采样和直接光估计器的样本，而不是作为追求成片画质的渲染场景。
+
+学习要点：
+- 用屏幕分区同时渲染多个算法版本，是讲解采样策略差异的好方式。
+- 做光源采样时要明确 PDF 的测度：面积 PDF 和立体角 PDF 不能直接混用。
+- MIS 权重只在两种策略都可能生成同一条路径时使用；代码中 sampleBSDF 和 sampleLight 分别补对方 PDF。
+- 多光源可先按近似贡献构建 CDF，再在单个光源内部做几何采样。
+
+练习方向：
+- 第一阶段搭同屏三栏。用 `initSamplingTechnique()` 把屏幕切成 BSDF、MIS、Light 三栏，保证三栏共用同一场景、相机、样本数、随机种子和运动模糊条件。
+- 第二阶段实现 BSDF sampling。写 `sampleBSDF()`，按 Lambert/Blinn 采方向；只有射线打到球光源时才给直接光贡献，并输出 BSDF 方向、PDF 和命中光源 mask。
+- 第三阶段实现 light sampling。写 `chooseOneLight()`、`sampleSphericalLight()` 和 `sampleLight()`，把选灯概率、面积 PDF、立体角 PDF 和可见性 shadow ray 全部显示出来。
+- 第四阶段统一 PDF 测度。用 `PdfAtoW()` / `PdfWtoA()` 把面积与立体角转换到同一单位，在两条路径中补算对方 PDF，避免 MIS 权重比较不同测度。
+- 第五阶段比较权重与噪声。对比 balance heuristic、power heuristic、只 BSDF、只 Light、固定光源、运动光源，以及 2/8/32 samples 下的三栏噪声。
+- 第六阶段写教学边界。强调这是直接光估计器和 MIS 权重实验，不是完整 path tracer；单帧噪声是教学现象，手册中应抽成路径/PDF/权重图示。
+- 增加单样本路径 inspector。点击像素后显示该样本的命中表面、BSDF 类型、采样方向、是否命中光源、shadow ray 可见性、贡献颜色和最终权重。
+- 做 PDF 审计表。逐项列出选灯概率、光源面积 PDF、立体角 PDF、BSDF PDF、转换后的统一 PDF 和 MIS weight，专门抓“单位不一致”的错误。
+- 建收敛对比图。固定场景后累积 1/2/8/32/128 samples 的三栏结果和方差热力图，把 MIS 的价值从单帧噪点扩展成可量化收敛差异。
+- 做策略适用性案例。分别放小亮光、大面积光、强 glossy、diffuse 遮挡四个场景，观察 BSDF sampling、light sampling 和 MIS 的优势区域。
+- 前端展示建议：同屏三栏之外，要有 sample path、PDF table、heuristic switch、sample count slider、variance heatmap 和伪代码折叠页。
 
 ## 质量审计记录
 

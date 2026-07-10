@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000136-Xd2GW3-Industry_II_sound_
 thumbnail: assets/love-top-1000/000136-Xd2GW3-Industry_II_sound_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_sound
-draft_source: curation/generated/shaders/Xd2GW3-Industry_II_sound_.md
 ```
 
 ## 视觉判断
@@ -79,7 +78,6 @@ Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audi
 - 所有物体都是 2D mask 叠层，无法自由改变视角或做真实遮挡排序。
 - Sound pass 需要本地 viewer 的 WebAudio/离线音频生成支持；静态截图只能验证视觉。
 - 原作是草稿性质，部分函数和层级命名偏实验，后续教学应按 layer 结构重画示意图。
-- thumbnail: assets/love-top-1000/000136-Xd2GW3-Industry_II_sound_/thumbnail.jpg
 - no external media dependency detected
 
 ## 二次复查记录
@@ -90,17 +88,37 @@ Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audi
 
 声音侧应拆成三个概念：`engine1/nse` 提供机械底噪，`phase/wf2` 提供随时间启动和停顿的音色，`echo` 用多 tap delay 和左右声道交替制造空间感。手册里要明确它和画面只是风格同步，不共享精确状态；但作为“同一 shader 同时生成视觉和声音”的教材非常重要。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 本地 viewer 可把这篇作为 sound pass 支持的样本，检查音频按钮、静音控制和生成时长。
 - 适合放入 audio-sound、patterns-geometry、visual-composition 和 procedural animation 专题。
 - 如果后续录制，建议同时保存视频和音频片段，单张截图无法表达行走和工业节奏。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/Xd2GW3-Industry_II_sound_.md`
-- Local folder: `assets/love-top-1000/000136-Xd2GW3-Industry_II_sound_`
-- Thumbnail: `assets/love-top-1000/000136-Xd2GW3-Industry_II_sound_/thumbnail.jpg`
+主学习章节：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染。辅助关联：音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、大型场景组织、材质 ID、模块化与镜头。难度 4，定位：核心样本。
+
+学习说明：
+
+Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audiovis 样本。它用简单平面求交组织远近层次，再在每层内部用 SDF 拼管道、齿轮、人物和机甲；声音侧用噪声和 echo 合成蒸汽机械感。适合作为程序动画、漫画剪影和 sound pass 的学习条目。
+
+学习要点：
+- 多个固定深度平面加 2D SDF mask，可以低成本做出类 3D 的 parallax 场景。
+- 人物/机械步态可由旋转矩形和简单 IK 拼出，不需要骨骼系统或模型资源。
+- 灰度层级比真实光照更适合剪影漫画风格：近景黑、远景浅灰即可建立空间。
+- 程序音频中可用噪声、指数包络和周期 thump 快速塑造机械/工业质感。
+
+练习方向：
+- 先用 `plane(ro, rd, n, d)` 把相机射线投到多个固定深度平面，建立 2D 剪影视差骨架。每一层本质上仍是平面图案，但相机移动时不同深度平面产生不同位移，形成低成本 parallax 空间。
+- 分别实现 `layerD` 粗黑管道、`layerA` 人物/齿轮/桁架、`layerB` 机甲、`layerC` 远景工厂，并用灰度区分深度。近景黑、远景浅灰比真实光照更适合漫画剪影风格；学习时要先让层级读得清楚，再考虑细节装饰。
+- 用 `guy()` 的旋转矩形和 `mech()` 的 `invk` 两段腿做步态，比较人物和机械行走周期。人物可以用少量旋转矩形拼出手脚摆动，机甲腿则用反向运动学维持脚点和膝盖弯折。二者都不是骨骼系统，但足够表达剪影动画。
+- 加入相机横向移动、轻微 z 摆动和短促随机 shake，再观察近黑远灰的漫画空间如何成立。横向移动强化视差，z 摆动制造推进感，shake 提供工业机械的重量。过度 shake 会破坏可读性，需要和剪影层级一起调。
+- Sound pass 单独拆 `engine1/nse` 底噪、`phase/wf2/s` 敲击和 `echo` 多 tap delay，确认声音和画面是风格同步而非精确状态同步。声音侧用噪声、包络、周期 thump 和延迟塑造蒸汽机械空间；它不严格读取画面中每个齿轮或机甲状态，但能在风格上和工业剪影形成一致的 audiovis 体验。
+- 增加分层剪影检查器。每个 `layerA/B/C/D` 输出为独立灰度图，并叠加当前平面深度、灰度权重和遮挡顺序，帮助学习“2D 图层如何被镜头投成 3D 感”。
+- 做步态骨架面板。把 `guy` 的矩形肢体轴线、`mech` 的 IK 关节、脚点轨迹和周期相位画出来，区分“拼形状”和“解两段腿”的不同动画思路。
+- 建 Sound pass 频谱/波形拆解。分别播放 engine、thump、noise hit、echo wet/dry，并显示包络曲线，便于前端确认本地音频生成是否真的工作。
+- 做音画关系注释。用同一时间轴标出视觉 shake、机甲步态、低频 thump 和 echo 事件，明确它们是风格同步，不要误写成逐对象状态同步。
+- 前端展示建议：提供 layer solo、parallax depth slider、walk-cycle debugger、sound stem mixer、audio on/off A/B 和“sound pass 核心样本”标记。
 
 ## 质量审计记录
 

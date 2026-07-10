@@ -27,7 +27,7 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_4_terrain_cloud_reprojection_p
 ## 可复用技巧
 
 - 大型自然场景可以拆成地形 pass、云 pass、合成 pass，并分别重投影降噪。
-- 将 3D 噪声打包进 2D buffer 是 Shadertoy 里模拟 volume texture 的常见策略。
+- 将 3D 噪声打包进 2D buffer 是 Shadertoy 里模拟 volume 纹理 的常见策略。
 - 给大尺度景观加入微小人形能显著增强尺度感。
 
 ## 局限
@@ -47,6 +47,39 @@ Himalayas 是这批自然场景里最接近“完整生产管线”的样本。C
 Image pass 的人物和旗帜非常值得在教学里强调。宏大的山云系统容易失去尺度，作者用一个 2D SDF humanoid 放在固定世界位置，并用 plane intersection 判断是否被地形遮挡。这个小剪影让雪山高度、云层厚度和摄影机距离立刻有了参照，是场景构图层面的关键技术。
 
 迁移时可以把它拆成四个可学习模块：预计算/缓存云形状、地形高度场与雾、体积云积分与自阴影、最终合成和尺度参照。它不适合直接作为轻量 shader 复制，但非常适合当“复杂自然场景如何拆 pass”的课程案例。真正项目化时，还需要把 trial-and-error 的云 coverage 参数、重投影重置条件和分辨率依赖整理成可配置系统。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、大型场景组织、材质 ID、模块化与镜头。难度 5，定位：综合案例。
+
+学习说明：
+
+一个雪山与实时体积云综合场景。它用程序高度场生成喜马拉雅式山脉，用预计算噪声 buffer 生成云基础和细节，再通过体积积分、自阴影、天空散射、地形光照和时间重投影做出电影感雪山云海。
+
+学习要点：
+- 这是完整自然场景管线：Buffer A 云基础 lookup，Buffer B 打包 Worley 细节 volume，Buffer C 地形，Buffer D 云，Image 合成。
+- Buffer B 把 32x32x32 Worley 噪声打包进 2D buffer，是在 Shadertoy 中模拟 volume texture 的关键策略。
+- Buffer C 的 `terrainMap` 使用带导数 value noise 生成雪山高度场，并通过 temporal reprojection 降低地形抖动。
+- Buffer D 的 `cloudMapBase/cloudMapDetail/renderClouds` 做体积云形状、细节侵蚀、Henyey-Greenstein 相函数和自阴影。
+- Image pass 的小人/旗帜不是装饰，它提供尺度参照，让雪山高度、云层厚度和相机距离成立。
+
+练习方向：
+- 先做一个单 pass 高度场雪山，输出高度、法线、低频 AO、雪线/岩石 mask 和高度雾调试图；确认山体大形、雪坡和远景雾化先成立，再考虑多 pass 云。
+- 把 3D Worley 噪声切片打包进 2D buffer，再写一个采样函数从 volume 坐标读回细节噪声；单独可视化 x/y/z 切片，理解 Shadertoy 中用 2D buffer 模拟 volume texture 的策略。
+- 单独实现体积云积分：基础 coverage、底部/顶部梯度、细节侵蚀、Henyey-Greenstein 太阳相函数和少步自阴影；分别保存 coverage、detail erosion、light transmittance 和最终云色，避免把所有云参数混在一起调。
+- 给地形和云分别加入 temporal reprojection，比较开关前后的噪声稳定性、拖影、相机移动重置条件和 settle time；这一步要把“多 buffer 稳定积累”当成大型自然场景管线的一部分。
+- 在最终合成中加入小人或旗帜的 2D/SDF 尺度参照，并测试地形遮挡关系、远近雾和颜色是否匹配。结论里写清它是完整多 pass 场景组织案例，许可为 CC BY-NC-SA 4.0，不适合作轻量 shader 直接搬用。
+- 增加 pass 预算表。记录 Buffer A/B/C/D/Image 各自的分辨率、采样次数、历史依赖和视觉职责，明确大型自然场景的成本不是集中在单个 `mainImage`。
+- 做重投影错误案例。故意关闭相机变化 reset、错用历史坐标或提高历史权重，观察云/地形拖影和鬼影，帮助理解 temporal reprojection 的边界。
+- 做管线瘦身计划。列出只保留雪山、只保留云海、保留地形+低质云、完整电影版四档，方便前端和教学手册按复杂度组织阅读路径。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为大型自然场景管线案例。前端要先展示 Buffer A/B/C/D/Image 的 pass 预算表：分辨率、采样次数、历史依赖、视觉职责和 settle 需求。
+- 地形层要单独拆：高度、法线、低频 AO、雪线/岩石 mask、高度雾、地形 temporal reprojection。这样用户能先学雪山高度场，再进入体积云。
+- 云层要按资源和积分分开：Buffer A 基础 shape lookup、Buffer B 打包 3D Worley、coverage、detail erosion、light transmittance、HG 相函数、自阴影和云重投影。
+- 重投影错误案例必须可见：关闭相机 reset、错用历史坐标、提高历史权重时的鬼影和拖影。大型自然场景的稳定性很依赖 temporal 管线。
+- 前端展示建议：做成“Himalayas 自然场景管线页”，包含 pass 图、雪山地形 debug、云 volume 切片、体积积分分层、重投影对照、小人尺度参照、管线瘦身档位和 CC BY-NC-SA 4.0 授权提示。
 
 ## 质量审计记录
 

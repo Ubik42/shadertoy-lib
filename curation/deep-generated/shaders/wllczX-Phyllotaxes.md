@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000143-wllczX-Phyllotaxes
 thumbnail: assets/love-top-1000/000143-wllczX-Phyllotaxes/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/wllczX-Phyllotaxes.md
 ```
 
 ## 视觉判断
@@ -65,7 +64,6 @@ Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄影感”的高�
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
 - phyllotaxis 不必显式生成 mesh，角坐标 cell + 邻域遍历就能在 SDF 中排布叶片。
 - 把“叶片几何参数”和“植物整体布局参数”分成 `leaf` 与 `BloomSpec`，便于生成多个品种。
 - Voronoi + fbm 适合做多肉叶片的斑点、粉霜、边缘染色。
@@ -77,7 +75,6 @@ Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄影感”的高�
 - 依赖逐帧累积，低帧数会噪声明显；预览截图需要等待足够样本。
 - SDF 叶片是视觉拟合，不是植物学精确建模；叶片交叠和遮挡靠局部参数调出来。
 - `Common` 只放预览宏，真正逻辑集中在 `buffer_a.glsl`；前端不要误导用户去看 common。
-- thumbnail: assets/love-top-1000/000143-wllczX-Phyllotaxes/thumbnail.jpg
 - no external media dependency detected
 
 ## 二次复查记录
@@ -90,7 +87,7 @@ Phyllotaxes 是“程序化植物建模 + 路径追踪摄影感”的高级样�
 
 材质不是后贴贴图，而是从叶片的 `edge`、`slice`、`cellt`、`uv` 和 Voronoi/fbm 噪声生成粉霜、斑点、边缘染色和品种差异。路径追踪部分再用 bokeh 抖动相机原点、太阳 cone sample、阴影 march 和多 bounce 累积，把程序模型拍成一张“微距照片”。这条适合用来说明：高质量自然物体往往是结构规律、局部形态和摄影采样共同作用的结果。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可抽取 `calcPhyllotaxis`、`leaf`、`mBloom` 为“程序化叶序建模”技术页。
 - 前端源码入口应优先展示 `buffer_a.glsl` 的 modeling 区和 `Image` 的 ACES 调色。
@@ -98,11 +95,29 @@ Phyllotaxes 是“程序化植物建模 + 路径追踪摄影感”的高级样�
 - 教学书中应和普通 terrain/noise 自然景观区分，单独归入“程序化器官/植物结构”。
 - 可补一张叶片 SDF 示意：cell -> local leaf frame -> slice/wedge/thickness -> material attributes。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/wllczX-Phyllotaxes.md`
-- Local folder: `assets/love-top-1000/000143-wllczX-Phyllotaxes`
-- Thumbnail: `assets/love-top-1000/000143-wllczX-Phyllotaxes/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM。难度 5，定位：参考样本。
+
+学习说明：
+
+Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄影感”的高质量案例。复刻时建议先做 phyllotaxis cell 布局和单片叶 SDF，再做多 bloom 组合；路径追踪、bokeh 和后期调色可以后置。
+
+学习要点：
+- phyllotaxis 不必显式生成 mesh，角坐标 cell + 邻域遍历就能在 SDF 中排布叶片。
+- 把“叶片几何参数”和“植物整体布局参数”分成 leaf 与 BloomSpec，便于生成多个品种。
+- Voronoi + fbm 适合做多肉叶片的斑点、粉霜、边缘染色。
+- 路径追踪、bokeh 和后期调色应作为摄影层后置，先保证叶序结构和单片叶 SDF 可读。
+
+练习方向：
+- 第一阶段先实现 `calcPhyllotaxis` 布局。用角坐标 cell 显示每片叶子的中心、生长序号、生长时间、旋转角和邻近 3x3 cell 查询范围；先看叶序点阵，不渲染叶片。
+- 第二阶段写单片叶 SDF。把叶子放进局部坐标系，逐项调 `thickness`、`width`、`slice`、`wedge`、`pointy` 和 smooth min/max，让厚度、尖端、弯曲、边缘先成立。
+- 第三阶段串联 `calcCellData`、leaf frame 和 `mBloom`。只渲染一朵莲座，调叶片数量、生长时间、局部旋转和缩放，确认叶片不会穿插到不可读，也不会只剩规则扇形。
+- 第四阶段拆 `BloomSpec`。用多组整体参数生成不同尺寸、密度、色相和生长阶段的 bloom，输出每组 bloom id 和参数；理解整体植物品种和单片叶参数应分层控制。
+- 第五阶段加入多肉材质。用 Voronoi/fBM、edge、cellt、uv 生成粉霜、斑点、边缘染色和微小粗糙度；分开验证结构层和材质层，避免用花纹掩盖叶片几何问题。
+- 第六阶段加入摄影层。最后才打开路径追踪累积、太阳 cone sample、bokeh、ACES 和后期调色；保存无摄影层和最终层对照，明确摄影感是后置增强。
+- 第七阶段测试收敛和视角。记录 1/16/64/256 帧噪声、不同焦距下的莲座轮廓和 bokeh 强度；前端展示应等待积累稳定。
+- 最后把 `calcPhyllotaxis`、`leaf`、`mBloom` 抽成技术页：它是程序化植物器官与叶序布局案例，不是植物学精确生长模拟。
 
 ## 质量审计记录
 

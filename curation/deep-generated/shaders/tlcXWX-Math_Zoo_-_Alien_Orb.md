@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000133-tlcXWX-Math_Zoo_-_Alien_Orb
 thumbnail: assets/love-top-1000/000133-tlcXWX-Math_Zoo_-_Alien_Orb/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_alien_orb_cc_by_nc_sa
-draft_source: curation/generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md
 ```
 
 ## 视觉判断
@@ -49,7 +48,7 @@ Pass 结构如下：
 - 体积光和 SSS 是视觉近似，不是真实体积散射或材质传输。
 - 源码为 CC BY-NC-SA 3.0，复用或改写时需要保留授权约束。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 与 gyroid、SSS、volumetric starburst 和 Art of Code 条目建立交叉引用。
 - 前端主题补充 `gyroid`, `sss-approx`, `volumetric-starburst`, `cc-by-nc-sa`。
@@ -73,11 +72,35 @@ Pass 结构如下：
 
 学习时先把发光、地面和 glitter 注释掉，只看 `GetDist` 中薄壳和 gyroid 的关系；然后恢复 `RayMarch` 的最小距离输出，观察它如何驱动 glow；最后再加回地面和中心红光。复用时优先迁移“同一个数学场多用途复用”的思路，授权上按 CC BY-NC-SA 3.0 处理。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md`
-- Local folder: `assets/love-top-1000/000133-tlcXWX-Math_Zoo_-_Alien_Orb`
-- Thumbnail: `assets/love-top-1000/000133-tlcXWX-Math_Zoo_-_Alien_Orb/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：半透明、次表面散射与有机材质、火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照。难度 4，定位：核心样本。
+
+学习说明：
+
+一个高质量 gyroid 形体展示样本。它把薄壳球、gyroid 花纹、中心点光、地面闪点、近似体积星芒和红色 SSS 结合在一个单 pass 中，适合学习“数学形体如何包装成强视觉对象”。
+
+学习要点：
+- 这篇的价值在于“数学形体包装成主视觉对象”：gyroid 薄壳只是基础，红芯、星芒、glitter 和后期共同完成主体感。
+- `Gyroid(p)` 不只参与壳体距离，也被复用于发光、vein mask 和体积星芒组织。
+- `GetDist` 把薄球壳、gyroid 花纹和地面合入同一距离场，形成镂空球体与环境关系。
+- `RayMarch` 返回沿途最小距离 `dM`，为 glow、遮蔽、体积近似和边缘发光提供额外信号。
+- 中心点光与前侧 SSS mask 让黑白镂空球体像内部有红色生命/等离子体。
+- `GlitterLayer` 用地面 hash cell 与时间相位生成动态闪点，是主体展示的舞台包装层。
+- `MAX_STEPS=300`、`AA=2` 表明作者优先保细节和星芒稳定，成本不是轻量级。
+
+练习方向：
+- 先关闭红芯、星芒、地面 `GlitterLayer`、vignette 和 tone mapping，只保留薄球壳与 gyroid 的距离关系。把命中表面输出成纯法线或深度图，确认主体是“薄壳球 + 周期 gyroid 镂空”，不是后期光效堆出来的形体。
+- 输出 `RayMarch` 的命中距离 `dO` 和沿途最小距离 `dM`，做成左右分屏调试。观察 `dM` 在没有真正命中表面时如何仍然提供靠近感，并进一步驱动 glow、遮蔽、边缘发光和体积近似。
+- 加回中心红光和前侧 SSS mask，比较普通黑白镂空球与“内部有生命/等离子体”的版本。练习时单独调节红光强度、前侧 mask 和 falloff，理解这里是视觉近似而不是真实次表面传输。
+- 单独实现地面 `GlitterLayer`，用 hash cell 决定闪点位置，用大小、随机亮度和时间相位控制闪烁。把它与主体球隔离学习，避免把舞台包装层误认为 gyroid 几何的一部分。
+- 逐层恢复星芒、vignette、tone mapping 和 supersampling，并记录每层对主体感的贡献。这个练习的目标是看到“数学对象 -> 展示物 -> 完整镜头”的包装过程。
+- 做一个低成本改写版本：降低 `MAX_STEPS`、关闭 AA 或减少星芒采样，并与高质量版本对照。总结哪些细节最影响镂空稳定性，哪些只是锦上添花的展示效果。
+- 增加 gyroid field inspector。显示原始薄球壳距离、`Gyroid(p)` 值、smooth 合并结果、镂空 mask 和地面距离，先把主体数学场从包装光效中剥离。
+- 做最小距离 `dM` 面板。并排显示命中距离 `dO`、沿途最小距离 `dM`、由 `dM` 驱动的 glow/遮蔽/星芒贡献，说明 raymarch 过程中保留近场信息的价值。
+- 建包装层堆栈。裸 gyroid、中心红芯、SSS vein、volumetric starburst、ground glitter、vignette/tone 六层逐项开关，让“数学对象 -> 展示物”的过程可复盘。
+- 做质量/成本矩阵。比较 `MAX_STEPS`、AA、星芒采样、glitter 层数对镂空边缘稳定性和帧成本的影响，区分主体必需成本与展示包装成本。
+- 前端展示建议：提供 gyroid field、dM debug、red core/SSS、starburst、glitter stage、quality slider 和 CC BY-NC-SA 授权提示。
 
 ## 质量审计记录
 

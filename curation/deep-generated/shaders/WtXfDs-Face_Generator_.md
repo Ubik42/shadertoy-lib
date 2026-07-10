@@ -49,11 +49,36 @@ Buffer B 的教学价值很高。`gaussian_rand` 用 hash 生成均匀随机，�
 
 后续 pass 用 `_skip/skip` 保持一屏多张脸的 tile 排布，`conv2d` 从前一层纹理读取 3x3 邻域并输出 4 通道特征，Image pass 再做最后的 1x1 `to_rgb`。手册中应把它作为“GPU shader 也能做小型神经网络推理”的系统案例，同时明确它是低分辨率模型展示，不是实时高质量人脸生成器。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：neural shader、multi-pass inference、latent vector、conv2d、FFHQ 32x32、embedded weights、MIT。
 - 手册中建议画出 `z -> dense -> 8x8 -> 16x16 -> 32x32 -> RGB` 的 pass 图。
 - 前端可标注“多 pass + 大量权重常量”，用于解释加载和源码阅读成本。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积。辅助关联：纹理、Cubemap、视频与外部媒体、性能、压缩表达、Code Golf 与 Demoscene 技巧。难度 5，定位：参考样本。
+
+学习说明：
+
+一个把小型 FFHQ 生成器完整写进 GLSL 的 shader。它用多 pass 纹理保存中间特征图，将 32 维潜变量经过 dense、三层上采样卷积和 1x1 RGB 卷积，生成一格格 32x32 人脸。
+
+学习要点：
+- 这是 shader 内神经网络推理案例，重点是多 pass 特征图、卷积权重和 latent 采样。
+- Buffer B 用 hash、逆误差函数和归一化生成 32 维正态 latent，再 dense 到 4x4x4 特征图。
+- Buffer C、Buffer D、Image pass 依次做 2x upscale + 3x3 conv + leaky ReLU，最终到 32x32 RGB。
+- `skip/_skip` tile 管理让同一屏同时运行多张独立人脸，每个 tile 有自己的 `g_coord` 和 latent。
+- 大量权重内嵌在 GLSL 常量中，说明可行性，但也暴露了手工维护和阅读成本。
+
+练习方向：
+- 画出 `z -> dense -> 4x4 -> 8x8 -> 16x16 -> 32x32 -> RGB` 的 pass 数据流图，标出 Buffer B/C/D/Image 各自负责的特征图尺寸和通道含义。
+- 实现一个极小 1D dense 层，把 hash latent 映射到 4 个特征值并写入 buffer；先用伪色显示 latent 和 dense 输出，理解神经网络张量如何被塞进纹理。
+- 写一个 3x3 `conv2d` toy pass，从上一层纹理读邻域并输出 4 通道特征；单独测试 padding、tile 边界和 leaky ReLU，避免卷积跨 tile 串数据。
+- 做一屏多 tile 的坐标系统：区分全局网格 `g_coord`、tile 内部 `l_coord`、特征图坐标和输出像素坐标；这个案例的难点很大一部分是坐标管理。
+- 把 2x upscale + conv 的过程拆成最近邻上采样、邻域采样、权重乘加、激活函数四步，每步做一个 toy 版本，降低阅读硬编码权重的门槛。
+- 随机换 latent seed 并固定权重，观察多张 32x32 脸如何变化；这能说明 shader 只做推理，不涉及训练或权重更新。
+- 记录这个方案与现代模型部署的差异：低分辨率、权重常量巨大、无训练过程、无批处理调度、只做小型推理演示。
+- 在前端标注“多 pass + 大量硬编码权重 + 低分辨率推理”，帮助阅读者预期源码体积、加载成本和可维护性；MIT 授权信息保留。
 
 ## 质量审计记录
 

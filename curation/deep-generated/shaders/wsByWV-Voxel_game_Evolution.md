@@ -8,7 +8,6 @@ source_url: https://www.shadertoy.com/view/wsByWV
 local_folder: assets/love-top-1000/000323-wsByWV-Voxel_game_Evolution
 thumbnail: assets/love-top-1000/000323-wsByWV-Voxel_game_Evolution/thumbnail.jpg
 render_sample: artifacts/render-samples/wsByWV-Voxel_game_Evolution.png
-draft_source: manual_code_visual_review
 deep_status: reviewed_visual_and_code_voxel_evolution_engine
 ```
 
@@ -88,16 +87,44 @@ Shadertoy 没有普通意义上的结构化内存，但 feedback buffer 可以�
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：Top 1000 中少见的完整体素游戏工程；自动截图失败但源码结构完整，适合加入教学手册的“shader 游戏引擎”章节。
+- 入库理由：Top 1000 中少见的完整体素游戏工程；自动截图失败但源码结构完整，适合加入教学手册的“shader 游戏引擎”章节。
 - Pass / 状态结构：Common 定义 voxel 数据协议；Buffer A 处理输入和玩家状态；Buffer B 管近区体素和光/水/树传播；Buffer C 管 surface cache；Buffer D 执行体素 raycast 与主渲染；Image 绘制 UI。
 - 资源判断：没有传统模型资源；世界、草、水、树、地图和 UI 都是程序生成或由内部状态纹理驱动。
-- 当前预览问题：需要多帧 warm-up、键鼠输入、Buffer B/C 初始化和特定视角状态，单帧离线截图不能代表内容。
+- 预览边界：需要多帧 warm-up、键鼠输入、Buffer B/C 初始化和特定视角状态，单帧离线截图不能代表内容。
 - 教学定位：放入“体素世界 / shader 游戏架构 / 多 pass 状态系统 / 程序世界缓存”章节。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体。难度 5，定位：综合案例。
+
+学习说明：
+
+这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例。它把“输入与玩家状态”“近处体素缓存”“远处表面缓存”“体素 raycast 渲染”“游戏 UI”拆成多个 pass，用 RGBA 纹理保存世界和运行状态。它的教学价值不只是某个漂亮效果，而是展示复杂实时系统如何在 fragment shader 的限制下组织数据、拆分阶段、持久化状态并保持可交互。
+
+学习要点：
+- 用 Common 集中定义状态 texel、编码/解码和坐标映射，可以让多 pass 共享同一套数据协议。
+- 把玩家输入、世界缓存、表面缓存、渲染和 UI 分层，是复杂 shader 游戏的基本架构。
+- RGBA 编码不只存颜色，也可以存 id、光照、形状、水量、生命周期和修改标记。
+- 近区完整缓存 + 远区表面缓存，是体素世界在有限 buffer 下兼顾交互和视野的实用方式。
+- 它继承并扩展 `[SH16C] Voxel Game`，学习时应先读基础体素引擎，再看 near cache、surface cache、水、草、树和地图 UI 的扩展。
+- 单帧黑屏不能代表内容失败；这类 shader 的正确验证必须包含 warm-up、输入回放和中间 buffer 观察。
+
+练习方向：
+- 先从 Common 画出 voxel 编码表：id、shape、rotation、light、water life、modified flag 各占哪个通道/位段。这个项目级 shader 的第一课是数据协议，RGBA 不是颜色，而是世界状态、方块属性和运行标记的压缩存储。
+- 实现 near cache 的最小版本，只保存玩家附近 16x16x16 体素，并支持一个方块修改。近区缓存负责可交互世界，范围小但信息完整；先让放置/破坏一个方块稳定，再扩展水、草、树和背包。
+- 额外做一个 surface cache，只保存更大范围的表面高度和表面方块类型，用来画远景或小地图。远区不需要完整三维体素，只要表面高度和类型就能提供地形视野，这是有限 buffer 下兼顾视野和交互的关键。
+- 在 Buffer D 里先做普通方块 DDA，再逐步加入草、水、树干、斜坡等 subvoxel intersection。先保证基础体素 raycast，再处理非整块形状，否则 bug 会混在复杂 subvoxel 求交里。
+- 写一套固定输入回放和 warm-up 预设，逐帧检查 Buffer A 状态、Buffer B 近区、Buffer C 表面、Buffer D 命中结果和最终 UI。复杂 shader 游戏不能只看第一帧截图，必须有初始化帧数、输入序列和中间 buffer 调试视图。
+- 增加 pass 数据流总览。画出 Common 协议、Buffer A 玩家状态、Buffer B 近区体素、Buffer C surface cache、Buffer D raycast、Image UI 之间的读写关系和依赖顺序。
+- 做状态 texel 检查器。把玩家位置、视角、速度、背包选择、pick hit、地图模式和输入按键状态以表格显示，确认游戏控制链路在 shader 内稳定保存。
+- 做 voxel 字段解码面板。鼠标选中一个体素时显示原始 RGBA、decoded id、shape、rotation、light、water life、modified flag 和 surface/ground 标记。
+- 做近区/远区缓存对照。并排显示 Buffer B 的可交互近区体素和 Buffer C 的表面高度/类型，说明为什么体素游戏需要两级缓存而不是单一世界函数。
+- 前端学习页建议提供 warm-up/输入回放按钮、各 buffer 预览和字段解码器，把它作为 shader 游戏引擎架构案例，而不是普通体素截图。
 
 ## 质量审计记录
 
 - 审计日期：2026-07-08
-- 视觉证据：原始缩略图是 Minecraft-like 体素世界，包含草地、树木、阶梯地形、背包栏和小地图；本地 render sample 近黑屏，说明当前自动渲染器没有完成复杂多 pass 游戏的初始化/状态回放，不能据此否定作品内容。
+- 视觉证据：原始缩略图是 Minecraft-like 体素世界，包含草地、树木、阶梯地形、背包栏和小地图；本地样张近黑屏，说明当前自动渲染器没有完成复杂多 pass 游戏的初始化/状态回放，不能据此否定作品内容。
 - 分类结论：视觉主分类“UI/游戏/教学 / 小游戏”正确，学习主章节“Shader 内应用、小游戏、GUI 与文字系统”正确；它也应该作为“多 pass 状态系统”“体素网格遍历”“程序世界缓存”的系统级案例。
 - 源码证据：Common 定义 `struct voxel`、chunk 映射、`encodeVoxel`/`decodeVoxel` 和程序世界生成；Buffer A 管键鼠、玩家、背包、地图和 pick；Buffer B/C 分别维护近区体素 cache 与 surface/height cache；Buffer D 使用 DDA/raycast、subvoxel、草、水、光照、AO、阴影和 UI 状态完成主渲染。
 - 运行能力：依赖 keyboard/mouse、多级反馈 buffer 和 warm-up 帧；没有模型、video、musicstream、sound 或 mic。后续前端若要正确展示，应提供固定初始化帧数、输入预设和 buffer 调试视图。

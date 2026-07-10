@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000141-4df3Rn-Mandelbrot_-_smooth
 thumbnail: assets/love-top-1000/000141-4df3Rn-Mandelbrot_-_smooth/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_mandelbrot_smooth_iteration_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -95,6 +94,39 @@ float sn = n - log2(log2(dot(z,z))) + 4.0;
 重点在 smooth iteration count。普通迭代次数 `n` 是整数，会产生明显色带；`sn = n - log2(log2(dot(z,z))) + 4.0` 用逃逸时的半径修正整数层级，让颜色在相邻逃逸层之间连续。`al` 随时间在 `n` 与 `sn` 之间切换，让作品本身成为“色带 vs 平滑”的对照实验。cosine palette 和 2x2 AA 则负责把连续标量变成可读图像。
 
 教学手册里应把它放在二维分形第一课或第二课：先看离散 escape time，再看平滑逃逸值。它不是 Mandelbulb、distance estimator 或 orbit trap，不该和 3D 分形 raymarch 混为一类。源码有教育用途限制，只能作为机制分析和链接参考；若要做可复用 Mandelbrot 教程，应重写自有实现。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期。难度 2，定位：教程样本。
+
+学习说明：
+
+一个用于讲解 Mandelbrot 平滑迭代计数的基础 shader。它先用 cardioid/bulb 测试跳过必然在集合内部的像素，再执行复数二次迭代判断逃逸；普通模式用整数迭代次数着色，平滑模式用逃逸半径修正出连续迭代值，并通过时间在两者之间切换。画面中的蓝色连续外场和发光边界展示了平滑着色如何减少 banding。
+
+在学习地图里，它是“分形为什么需要平滑着色”的标准入口。读完它以后，再看 Mandelbox、Kali set、IFS 或三维 fractal raymarch，会更容易理解“迭代次数不是只能当离散整数使用”。
+
+学习要点：
+- 这篇是二维 escape-time 分形入门，不是 3D distance estimator；学习顺序应是复平面映射、内部快速测试、`z=z*z+c` 迭代、逃逸着色。
+- cardioid 和 period-2 bulb 测试能提前排除大量确定在集合内的黑色区域，避免这些像素跑满 512 次。
+- 普通 `n` 是整数逃逸层，会产生色带；`sn = n - log2(log2(dot(z,z))) + 4.0` 用逃逸半径修正出连续迭代值。
+- `al` 随时间在整数计数和平滑计数之间切换，让同一画面直接对比 banding 和 smooth coloring。
+- cosine palette 和 2x2 AA 负责把连续标量稳定显示出来；它们改善可读性，但不改变 Mandelbrot 集的数学边界。
+
+练习方向：
+- 写一个最小 Mandelbrot：屏幕坐标映射到复平面，执行 `z=z*z+c`、逃逸半径判断和整数 `n` 着色，先故意保留明显色带。这个阶段要让离散迭代层级清楚可见，后面才能理解平滑计数解决了什么。
+- 加入 cardioid/bulb 快速测试，统计开启前后集合内部像素的平均迭代次数和性能变化，确认优化不改变黑色集合边界。内部快速测试只跳过确定不会逃逸的区域，不应改变分形边界或外部着色结果。
+- 分别输出整数 `n`、平滑计数 `sn`、二者差值三张图，再做时间切换对比色带和平滑过渡，理解 smooth coloring 的视觉收益。平滑计数用逃逸时的半径继续估计“跨过整数层级后的连续位置”，它改善颜色带，不改变集合数学边界。
+- 改变 center/zoom、最大迭代数和逃逸半径，记录平滑计数在深 zoom 边界处的稳定性、闪烁和浮点精度问题。深 zoom 时坐标精度和迭代上限都会影响细节，平滑公式也会暴露数值范围问题。
+- 重写一个自有实现用于教程，保留机制说明和受限源码边界；再加入 cosine palette 与 2x2 AA，形成可公开的基础分形教学版本。这个条目应作为 escape-time fractal 的入口，再连接到 Mandelbox、IFS 和三维分形 raymarch。
+- 增加 escape radius 对照。固定位置和迭代数，改变逃逸半径和公式中的 log 修正项，观察平滑色带是否保持连续，帮助理解平滑计数依赖逃逸时的半径信息。
+- 做 palette 独立练习。用同一个 smooth iteration 值分别接灰度、cosine palette、周期色带和等值线，说明分形数值场和艺术调色应分开看。
+- 做交互学习控件。暴露 center、zoom、maxIter、smooth 开关和 AA 开关，作为所有 escape-time 分形章节的基础调试面板。
+
+- 增加复平面映射面板。显示屏幕 UV、center、zoom、复数 `c`、当前观察窗口、maxIter 和逃逸半径，作为 escape-time 分形基础控件。
+- 做内部快速测试可视化。分别显示 cardioid、period-2 bulb、跳过区域、未跳过迭代区域和开启前后平均迭代次数，说明优化不改边界。
+- 建整数/平滑计数对照。输出 `n`、`sn`、差值、色带图、平滑图、时间 mix 和 escape radius 对 `log(log(|z|))` 修正的影响。
+- 做 palette/AA 独立调试。比较灰度、cosine palette、等值线、2x2 AA 开关、深 zoom 精度问题和边界闪烁。
+- 前端展示建议：提供 complex-plane navigator、cardioid/bulb skip overlay、integer-vs-smooth count slider、palette/AA controls、escape-radius experiment、restricted-education-source badge 和“二维 escape-time 入门非 3D 分形 DE”提示。
 
 ## 质量审计记录
 

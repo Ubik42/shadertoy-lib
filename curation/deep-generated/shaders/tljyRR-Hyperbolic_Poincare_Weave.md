@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000146-tljyRR-Hyperbolic_Poincare_Weave
 thumbnail: assets/love-top-1000/000146-tljyRR-Hyperbolic_Poincare_Weave/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_hyperbolic_poincare_weave
-draft_source: curation/generated/shaders/tljyRR-Hyperbolic_Poincare_Weave.md
 ```
 
 ## 视觉判断
@@ -49,7 +48,7 @@ Pass 结构如下：
 - 当前是 2D 图案 shader，不适合作为三维场景 raymarch 参考。
 - 源码中未看到明确授权，复用前需要回查页面和作者信息。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 记录 `N`、`Q`、`PENTAGON`、`HALF_PLANE` 组合的视觉变化。
 - 把圆反演折叠流程整理成数学笔记，供 AI 生成双曲图案时调用。
@@ -63,11 +62,37 @@ Pass 结构如下：
 
 它和 `Poincare Disc` 这类基础双曲 shader 的区别是，基础篇通常讲“如何把点折回双曲域”，而这条进一步讲“折回后如何放置可读的编织 stroke”。当前本地资料只有源码和缩略图，没有完整预览样本，所以教学手册里应把它作为源码阅读案例，而不是默认可运行视觉案例。可复用价值在两个层级：第一层是 `{N,Q}` 域折叠模板，第二层是折回基础域后用 Bezier SDF 做局部图案。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/tljyRR-Hyperbolic_Poincare_Weave.md`
-- Local folder: `assets/love-top-1000/000146-tljyRR-Hyperbolic_Poincare_Weave`
-- Thumbnail: `assets/love-top-1000/000146-tljyRR-Hyperbolic_Poincare_Weave/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染。难度 4，定位：核心样本。
+
+学习说明：
+
+一个 Poincare 圆盘里的双曲 Truchet 织纹。代码把屏幕点反复反演回基础双曲域，在每个域内随机配对边并画 Bezier 连接线，再用多层描边和外圈装饰做出 Escher 式编织图案。
+
+学习要点：
+- 这篇是 Poincare 圆盘双曲域折叠 + Bezier 织纹绘制的进阶样本。
+- `{N,Q}` 和 `initDomain` 决定基础双曲多边形域，`transform` 通过圆反演把屏幕点折回局部单元。
+- 全局图案不是逐 tile 绘制，而是每个像素先折回基础域，再执行一次局部 `Polygon/doSeg` 绘制逻辑。
+- `Polygon` 负责基础形与边中点，`doSeg` 使用 Bezier SDF 在配对边之间画曲线。
+- `vp/mp/shuff` 等控制点和绘制顺序决定哪根线在上、哪根线在下，形成织纹层次。
+- 同一条曲线叠加阴影、粗描边、彩色主线和细内线，比单线条更像编织物。
+- 外圈 `ringBlend` 和黑白边缘把 Poincare 圆盘边界做成装饰边框，缓解边缘过密的碎裂感。
+
+练习方向：
+- 第一阶段只实现 `{N,Q}` 域折叠，输出反演次数、基本域坐标和圆盘半径颜色，不画织纹。确认每个屏幕点会被圆反演折回局部单元。
+- 第二阶段在基本域内画多边形边、边中点和法线，检查 `N/Q` 改变时局部控制点是否仍落在可用范围。双曲参数和局部美术强耦合，改参数后必须重新验证控制点。
+- 第三阶段用一条 Bezier 连接两条边中点，再让折叠自动复制到整个圆盘。先画纯黑白单线，验证“全局复杂度来自域折叠，局部只画一次”。
+- 第四阶段加入边配对随机或 shuffle 逻辑，单独显示每条边与哪条边相连。Truchet 织纹的变化来自局部连接关系，而不只是颜色变化。
+- 第五阶段加入多层 stroke：drop shadow、粗描边、彩色主线、细内线和上下穿插顺序，观察编织物质感如何从单条 SDF 曲线分层建立。
+- 第六阶段专门调上下穿插遮盖顺序，用两根交叉曲线做局部放大图。编织感不是几何真实交叉，而是描边、阴影和局部遮盖顺序共同制造的视觉层。
+- 第七阶段调整 `N/Q`、边配对顺序、外圈 `ringBlend` 和边界装饰，记录哪些参数下局部曲线仍保持美观，哪些会在圆盘边界密集区域碎裂。
+- 第八阶段把它放在非欧几何图案进阶路径，和基础 Poincare disc 折叠案例并列学习：前者讲域折叠，本文讲折叠后如何在局部单元画织纹。
+- 做反演步骤记录器：选一个屏幕点，逐步显示每次圆反演前后的位置、命中的反射圆、累计 count 和最终基础域坐标。Poincare 图案最难理解的地方就是“全局复杂来自反复折回”。
+- 建立 `N/Q` 画廊：固定局部 weave，分别渲染几组 `{N,Q}` 参数，记录基础域形状、边界密度、曲线拥挤程度和美术可读性。数学合法不等于画面好看。
+- 做局部织纹排序调试：给每条 Bezier 曲线编号，单独显示 shadow、粗描边、主线、内线和遮盖顺序。编织感来自绘制层级，不是真实 3D 交叉。
+- 增加边界抗密度练习：靠近圆盘外缘时调整 `ringBlend`、线宽衰减、透明度和外圈装饰，观察何时从双曲密集感变成噪点。Poincare 圆盘边界处理是独立课题。
+- 前端学习视图建议有两级模式：基础双曲折叠模式只看域；织纹模式再显示局部曲线和上下穿插。这样更适合从基础到进阶的学习路径。
 
 ## 质量审计记录
 

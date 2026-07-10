@@ -8,7 +8,6 @@ source_url: https://www.shadertoy.com/view/4dcGW2
 local_folder: assets/love-top-1000/000954-4dcGW2-_expansive_reaction-diffusion
 thumbnail: assets/love-top-1000/000954-4dcGW2-_expansive_reaction-diffusion/thumbnail.jpg
 render_sample: artifacts/render-samples/4dcGW2-_expansive_reaction-diffusion.png
-draft_source: manual_code_visual_review
 deep_status: reviewed_visual_and_code_expansive_reaction_diffusion
 ```
 
@@ -86,11 +85,41 @@ Image pass 把红通道状态变成有体积感的表面。它同时读取模糊
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：反应扩散/模拟主线样本；本地蓝屏不可信，需要基于源码解释其增长机制。
+- 入库理由：反应扩散/模拟主线样本；本地蓝屏不可信，需要基于源码解释其增长机制。
 - Pass / 状态结构：Buffer A 是主反馈；Buffer B/C 是水平/垂直 9-tap blur；Buffer D 保存鼠标小区域；Image 做梯度位移和光照着色。
 - 资源判断：无模型和音频；外部噪声纹理用于初始化和随机扰动。
-- 当前预览问题：需要 feedback settle、多 pass blur 顺序和鼠标历史；单帧会误判。
+- 预览边界：需要 feedback settle、多 pass blur 顺序和鼠标历史；单帧会误判。
 - 教学定位：放入“反应扩散 / 可分离扩散 / 形态扩张 / simulation 材质化”章节。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期。难度 4，定位：进阶样本。
+
+学习说明：
+
+这是一个“扩张式反应扩散”案例。它用 Buffer A 保存并更新红通道状态，用 B/C 做可分离 Gaussian diffusion，再让主反馈根据模糊场梯度偏移采样位置，产生边界膨胀和细胞挤压感。Image pass 将红通道梯度转成位移、蓝紫重着色和暖色高光，最终形成类似细胞泡沫、油膜组织和湿润裂纹的图案。
+
+学习要点：
+- 大核扩散优先拆成 separable blur，水平/垂直分 pass 方便调试。
+- 反应扩散状态用 feedback buffer 保存，Image pass 专注材质化。
+- 模糊场梯度可以驱动采样坐标，制造形态扩张和边界挤压。
+- 简化 Turing pattern 不一定要完整 Gray-Scott，blur-original 差值也能形成有用的视觉反应项。
+
+练习方向：
+- 第一阶段先拆 blur 管线。Buffer A 保存红通道状态，Buffer B 做水平 9-tap Gaussian blur，Buffer C 做垂直 blur，分别显示原始场、水平模糊和完整模糊结果。
+- 第二阶段实现低成本反应项。用 `blurred - original` 作为扩散/反应驱动，再加入噪声衰减、reaction 系数、clamp 和边界处理；记录图案从噪点到细胞泡沫的增长过程。
+- 第三阶段加入鼠标历史。Buffer D 只保存鼠标历史小区域或扰动种子，观察鼠标不动、快速拖动、reset 后如何影响局部生长；把交互输入和模拟状态分开显示。
+- 第四阶段实现 expansive 梯度位移。用模糊场梯度偏移采样坐标，比较普通差分反应、带梯度扩张、静态噪声纹理和 Gray-Scott 风格图案的差异；确认“扩张感”来自采样坐标偏移。
+- 第五阶段做参数稳定性表。扫描 blur 半径、reaction、衰减、梯度强度、clamp 范围和 warm-up 帧数，记录过暗、过亮、冻结、爆裂和细节消失的边界。
+- 第六阶段拆 Image 材质化。用 simulation 状态生成假 normal、湿润调色、浮雕光照、边缘高光和暗部颜色；分开显示模拟状态和最终材质，避免把蓝紫结果误认为核心算法。
+- 第七阶段做预览规范。保存 1/30/120/600 帧对照，标明短 settle 蓝场不代表最终视觉；前端应允许查看 Buffer A/B/C 和 warm-up 后样张。
+- 最后写清边界：它是视觉反应扩散近似，不是严格 Gray-Scott、化学或生物模拟；核心是 feedback 状态、separable blur、差分反应和梯度采样偏移。
+
+- 增加 Buffer A/B/C 状态面板。显示原始红通道、水平 9-tap blur、垂直 blur、`blurred-original` 差分项、reaction 更新和 warm-up 帧数。
+- 做 expansive 梯度位移 inspector。显示 blur 场梯度 `dx/dy`、`uv_red` 偏移方向、普通反应扩散/带采样偏移对照、边界膨胀和细胞挤压区域。
+- 建鼠标扰动与 Buffer D 调试。展示上一帧鼠标、当前鼠标、delta、`vortex_pair_warp` 两个旋涡、无交互/拖动/重置三种状态下的图案演化。
+- 做材质化拆层。分别显示 simulation red、梯度位移、假 normal、蓝紫调色、暖色高光、最终浮雕湿润表面，避免把 Image pass 美术当成核心模拟。
+- 前端展示建议：提供 feedback-buffer timeline、separable-blur viewer、gradient-expansion vector field、warm-up frame strip、materialization layer toggles、simulation-parameter stability table 和“视觉反应扩散近似非严格 Gray-Scott/生物模型”提示。
 
 ## 质量审计记录
 

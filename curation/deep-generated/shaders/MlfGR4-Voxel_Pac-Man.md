@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000127-MlfGR4-Voxel_Pac-Man
 thumbnail: assets/love-top-1000/000127-MlfGR4-Voxel_Pac-Man/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_voxel_pacman
-draft_source: curation/generated/shaders/MlfGR4-Voxel_Pac-Man.md
 ```
 
 ## 视觉判断
@@ -57,17 +56,49 @@ Pass 结构如下：
 
 `glowCounter` 是一个很 demo 的亮点。它没有真正计算体积光，而是用 march/距离查询次数估算能量感，越复杂或越接近表面的位置越容易积累橙色 glow。这个技巧不严谨，但很适合讲游戏化 shader 中常见的经验增强：当主结构已经可读时，便宜的计数信号也能承担氛围层。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 本地动态预览，记录模式切换时间点和鼠标旋转行为。
 - 抽出 smooth SDF -> voxelized render 的追踪器逻辑，作为体素化技巧卡。
 - 和其它 voxel shader 对照，区分纯 voxel DDA 与本例的 SDF/voxel 混合方案。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/MlfGR4-Voxel_Pac-Man.md`
-- Local folder: `assets/love-top-1000/000127-MlfGR4-Voxel_Pac-Man`
-- Thumbnail: `assets/love-top-1000/000127-MlfGR4-Voxel_Pac-Man/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：Shader 内应用、小游戏、GUI 与文字系统、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期。难度 4，定位：核心样本。
+
+学习说明：
+
+一个可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景。代码用 SDF 拼出 Pac-Man、gum、地面和 ghost，再用特殊追踪器在靠近表面时切入 voxel cell 检查，得到像素游戏角色变成三维方块体的效果。
+
+学习要点：
+- `distScene` 先用平滑 SDF 定义 Pac-Man、gum、ghost 和地面，并把材质类别压到 hue；体素外观是渲染阶段切换出来的，不是原始几何定义。
+- `dist` 在普通 SDF sphere tracing 和 voxel cell 检查之间切换：只有距离接近体素尺寸时才进入 `distVoxel(fract(p+.5)-.5)`。
+- `modeVoxel`、`mode3D`、`modeSwitch` 让同一套 SDF 在二维/三维、平滑/体素之间演示，有助于区分“形体定义”和“视觉呈现”。
+- voxel 模式会计算下一个 cell 边界距离，避免把整条射线都当纯 DDA 处理，成本比从相机一路扫格子低。
+- `glowCounter` 用距离查询/march 次数近似能量光晕，不是物理体积光，但对游戏化体素风格很有效。
+
+练习方向：
+- 先只保留 `distScene` 的平滑 SDF，用纯色 hue 调试 Pac-Man、gum、ghost 和地面类别；确认角色/道具语义来自 SDF 定义，而不是体素阶段。
+- 加入体素尺寸阈值，在接近表面时显示当前 cell 坐标和 `fract(p+.5)-.5` 局部位置；让学习者看到体素化只发生在表面附近。
+- 写一个开关在 smooth 与 voxelized 之间切换，记录几何不变、呈现变化的部分；同一套 SDF 可以有平滑外观和方块外观两种表现。
+- 对比纯 DDA 体素遍历、纯 SDF sphere tracing、接近表面切入 voxel cell 检查三种路线，说明本例为何成本更低、实现更直接。
+- 输出 `glowCounter` 热力图，再和最终橙色 glow 对照，理解经验信号如何参与氛围；它是距离查询/步进次数近似，不是物理体积光。
+- 分别测试 `modeVoxel`、`mode3D`、`modeSwitch`，截图记录 2D/3D、平滑/体素之间的过渡，方便教学书解释“定义”和“呈现”分离。
+- 把 IP 角色替换成原创圆形怪物和道具，保留 SDF-to-voxel 追踪器作为可复用技巧。
+- 记录它是 fan art 风险条目；教学重点是平滑 SDF 定义与体素化呈现的切换，不是角色资产复用。
+- 做 ray step 调试表：当前 ray 长度、SDF 距离、体素边界距离、选用的前进距离、当前 cell id 和是否进入 voxel 模式逐步记录。SDF/voxel 混合追踪的关键就是每一步为什么这样走。
+- 建立 cell size 敏感性实验：体素尺寸从大到小变化时，对比角色轮廓保持度、方块感、march 步数、glowCounter 强度和闪烁风险。体素化不是越细越好，太细会失去像素游戏语言。
+- 前端做模式时间轴：显示 `modeVoxel`、`mode3D`、`modeSwitch` 的当前值，并允许冻结在 2D smooth、2D voxel、3D smooth、3D voxel 四个状态。这样能直接比较同一距离场的不同呈现。
+- 将 `glowCounter` 单独作为热力层、最终 glow 层和关闭 glow 三版展示。它是经验增强信号，容易被误解成物理光或体积散射，需要在教学中明确来源。
+- 与纯 voxel DDA 小场景做并排：一个从相机开始逐格遍历，一个先 sphere tracing 再表面附近体素检查。这个对照能说明本例适合“已有 SDF 场景转体素风格”，不适合替代所有体素世界渲染。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为 SDF 场景转体素风格的混合追踪案例。前端要把 smooth SDF 定义和 voxelized 呈现分开，避免把角色形体误认为原生体素资产。
+- `distScene` 要有材质/hue 调试图：Pac-Man、gum、ghost、地面各自的 SDF 贡献和 hue 类别需要独立显示。
+- 混合追踪步骤要逐帧记录：ray 长度、SDF 距离、当前 cell id、体素边界距离、选用步长、是否进入 voxel mode、`distVoxel` 局部坐标。
+- 模式时间轴要可冻结：2D smooth、2D voxel、3D smooth、3D voxel 四个状态，加上 `modeVoxel/mode3D/modeSwitch` 当前值。
+- 前端展示建议：做成“Voxel Pac-Man SDF-to-voxel 页”，包含 smooth/voxel 对照、混合追踪表、cell size 敏感性、glowCounter 热力层、纯 DDA 对照和 fan art/IP 风险提示。
 
 ## 质量审计记录
 

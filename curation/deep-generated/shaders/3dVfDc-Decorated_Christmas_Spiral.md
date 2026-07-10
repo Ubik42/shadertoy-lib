@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000115-3dVfDc-Decorated_Christmas_Spiral
 thumbnail: assets/love-top-1000/000115-3dVfDc-Decorated_Christmas_Spiral/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_archimedean_spiral_decorated_sdf_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -132,6 +131,35 @@ glowCumul += at;
 `decoratedStick()` 是局部域里的完整装饰工厂。核心棒由 capsule/圆柱距离给出，`carvings` 在 x 方向离散放星形和方形窗，`braids` 用反复 abs、旋转和随 x 扭转生成编织藤条，`balls` 放闪烁球灯。材质 id 用 float 的整数部分区分类别、小数部分打包对象编号，后续 blink/glow 和材质分支都依赖这个 id。
 
 RayMarch 部分也值得教学。`GetDist` 同时返回主距离、`glowDist` 和螺旋 cell 边界距离 `dC`，步进时用 `min(dS*.9, dC+0.05)` 限制跨越，避免直接跳过弯曲路径上的细小装饰。教学顺序可以先把 `decoratedStick` 单独在直线坐标中展示，再接回 `spiralUV2`，这样能清楚说明“复杂路径上的细节”并不是每个点都手工建模，而是由 domain mapping 复用出来。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：2D 形状函数、mask 与抗锯齿、法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期。难度 3，定位：核心样本。
+
+学习说明：
+
+一个阿基米德螺旋装饰 SDF shader。它先用 `spiralUV2` 把 xz 平面中的螺旋带映射到沿路径弧长和横向偏移，再在这个展开域中调用 `decoratedStick` 生成金色核心、编织藤条、星形/方形雕刻和闪烁球灯；raymarch 时使用螺旋 cell 距离限制步长，并额外累积灯球 glow，最终以 outdoor lighting、soft shadow 和 AO 渲染成圣诞螺旋。
+
+在学习地图里，它是“路径参数化后复用局部 SDF”的案例。它说明复杂曲线装饰可以先展开成直线坐标，再把已有直棒/绳索/球体逻辑套上去。
+
+学习要点：
+- 复杂路径装饰可先转换到 (arcLength, crossSection) 局部坐标。
+- 阿基米德螺旋的弧长可用于让装饰沿路径均匀分布。
+- 材质 ID 可以用整数部分表示类别、小数部分打包对象编号。
+- glow 可以用“到发光物体的近似距离”沿 ray 累积。
+
+练习方向：
+- 第一阶段把 `decoratedStick` 单独放在直线空间预览。分别显示核心棒、编织藤条、星形/方形雕刻、球灯、材质 ID 和局部坐标，确认装饰工厂本身成立，再把它弯到螺旋路径上。
+- 第二阶段实现 `spiralUV2`。把 xz 平面中的阿基米德螺旋映射成 `(arcLength, crossSection)` 局部坐标，画出展开域网格、最近中心线和横向偏移。这个映射一旦成立，复杂曲线对象就可以按直线棒来建模。
+- 第三阶段用弧长均匀排布装饰物。对比按世界角度、按半径和按螺旋弧长三种排布方式，观察局部拉伸、间距不均、装饰漂移和弯曲路径上的视觉节奏差异。
+- 第四阶段接回完整 raymarch。`GetDist` 同时返回主距离、`glowDist` 和螺旋 cell 边界距离，用 `min(dS*.9, dC+0.05)` 限制步长，避免直接跨过细小灯球、藤条或雕刻结构。单独输出 dC 调试图理解这个加速边界。
+- 第五阶段处理材质和发光。用材质 ID 的整数部分表示类别、小数部分打包对象编号，让球灯闪烁、藤条、核心棒和雕刻分支都可区分；再按灯球近似距离沿 ray 累积 glow，观察短 demo 的发光组织方式。
+- 最后把圣诞主题作为包装，重点写“路径展开后复用局部 SDF”。`spiralUV2` 主要适用于阿基米德螺旋，不是通用曲线框架；如果要做任意路径，需要更通用的曲线最近点、Frenet frame 或弧长参数化。
+- 增加 domain mapping 可视化。显示世界 xz、极坐标、最近螺旋圈、`uv.x` 弧长、`uv.y` 横向偏移和 strip 距离，作为 `spiralUV2` 教学核心。
+- 做直棒/弯曲对照。`decoratedStick` 在直线空间、接入螺旋后、关闭 dC 限步、开启 dC 限步四版并排，说明路径参数化和 traversal 边界各自作用。
+- 建装饰组件检查器。core、inner/outer、braids、carvings、balls、glowDist、material ID 和 packed object id 分别输出。
+- 做发光累积诊断。每步 `glowDist`、blink、`glowCumul` 和最终叠加颜色曲线，说明小灯光晕不是物理点光而是沿 ray 经验累积。
+- 前端展示建议：提供 spiralUV2 debugger、decoratedStick solo mode、component toggles、cell-boundary step compare、glow accumulation chart 和“阿基米德螺旋专用参数化”提示。
 
 ## 质量审计记录
 

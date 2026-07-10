@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000130-MdSGRc-Voronoi_-_metrics
 thumbnail: assets/love-top-1000/000130-MdSGRc-Voronoi_-_metrics/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_voronoi_metrics_restricted_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -98,6 +97,40 @@ col *= 0.4 + 0.6*sqrt(clamp(4.0*c.w, 0, 1));
 源码的 5x5 邻域搜索值得单独讲。普通静态 2D Voronoi 常见 3x3 搜索，但这里 feature point 会随时间在 cell 内摆动，metric 也在插值切换，最近点关系更容易跨出近邻范围。这个实现牺牲一些成本，换来 metric 过渡时更稳定的边界。
 
 手册中应把 `c.w = F2 - F1` 作为重点图示。它是 cell 边界、裂缝、泡沫膜、龟裂纹理常用的底层信号；而 `c.y` 是 cell id，适合接颜色、材质或随机属性。这个 shader 的独特亮点在于它同时把“分区形状”和“边界信号”都展示清楚，适合作为后面 Worley 石材、细胞、泡沫和体积孔洞章节的前置案例。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：2D 形状函数、mask 与抗锯齿。难度 1，定位：教程样本。
+
+学习说明：
+
+一个展示 Voronoi 距离度量影响的基础 shader。它在 5x5 邻域中寻找动画 feature point，分别计算欧氏、曼哈顿和三角距离，并随时间在三种 metric 间平滑切换；返回最近距离、cell id、辅助方向和 F2-F1 边界差，再用这些信号生成带明暗和边界的细胞/石块图案。
+
+在学习地图里，它是 Voronoi 学习的关键条目：Voronoi 不只是随机点最近分区，metric 选择会直接改变 cell 的几何语言。
+
+学习要点：
+- 改 Voronoi metric 可以得到完全不同的图案风格。
+- F2-F1 是画 cell 边界、裂缝、泡沫膜的常用信号。
+- feature point 动画可让 cell 有流动感，但会增加邻域搜索要求。
+- cell id hash 可直接生成每个 cell 的颜色或材质变化。
+
+练习方向：
+- 第一阶段固定 feature point 不动，只显示欧氏距离 F1、最近点位置和 cell id，建立最基础的 Voronoi 分区调试视图。
+- 第二阶段分别切换欧氏、曼哈顿和三角 metric，用同一组 feature point 对比 cell 边界、方向偏置和距离色带如何变形；不要同时改变点分布，避免混淆 metric 影响。
+- 第三阶段扫描 3x3 与 5x5 邻域各一版，观察动画 feature point、metric 插值和大位移时最近点是否会跳错；记录邻域搜索范围与成本的关系。
+- 第四阶段同时返回 F1、F2、cell id 和最近点 hash，单独显示 `F2-F1`，把它作为边界、裂缝、泡沫膜和细胞膜信号；再测试 threshold、smoothstep 和宽度参数。
+- 第五阶段给 feature point 加 `sin(time+hash)` 动画，再做 metric 过渡，录制边界闪烁情况；分析跳变来自最近点切换、邻域不足还是 metric 本身不连续。
+- 第六阶段把 cell id hash 接到颜色、粗糙度或高度偏移，观察同一个 Voronoi 结构如何从算法图变成石材、细胞、泡沫或地图分区。
+- 第七阶段和多 octave Worley 做对照：先只叠两层 F1/F2 信号，观察尺度混合如何改变图案语义。明确本例的核心仍是 metric，而不是复杂材质。
+- 第八阶段标注源码为教育用途限制，并把本例归为 2D Voronoi metric 教学；它不覆盖距离场法线、三维 Worley 或写实材质全流程。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为 Voronoi metric 概念页。前端要固定同一组 feature points，同时切换欧氏、曼哈顿、三角 metric，让用户直接看到形状变化来自距离度量。
+- lattice 调试要完整：`floor/fract`、当前 cell、5x5 邻域、feature point 动画、最近点和第二近点都应可视化。
+- F1/F2 信号要拆开：F1 距离、F2 距离、`F2-F1` 边界、cell id hash、辅助方向 `c.z` 分别输出，再合成最终细胞/石块图。
+- 邻域范围要做实验：3x3 与 5x5 对比，展示动画点和 metric 插值时最近点跳错、边界闪烁和成本变化。
+- 前端展示建议：做成“Voronoi Metrics 教学页”，包含 metric 三分屏、feature point 动画、F1/F2/F2-F1 调试、邻域范围对照、cell id 材质映射和教育用途限制提示。
 
 ## 质量审计记录
 

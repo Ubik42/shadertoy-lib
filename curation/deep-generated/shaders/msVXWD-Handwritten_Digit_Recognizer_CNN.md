@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000277-msVXWD-Handwritten_Digit_Recognizer_CN
 thumbnail: assets/love-top-1000/000277-msVXWD-Handwritten_Digit_Recognizer_CNN/thumbnail.jpg
 render_sample: artifacts/render-samples/msVXWD-Handwritten_Digit_Recognizer_CNN.png
 deep_status: reviewed_visual_and_code_mnist_cnn_shader_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -79,6 +78,42 @@ Buffer A 是输入张量生成器，鼠标笔刷把 28x28 画布累积成灰度�
 Image pass 完成 softmax、argmax 和网络可视化。`getExpSumAndPrediction` 读取 logits，计算概率分母并找最大类别；`displayFeatureMaps` 把指定矩形中的张量区域缩放、裁剪、调色，变成左侧的层级面板。它的教学亮点是计算线和展示线并行存在：学生可以同时看输入、卷积特征、池化特征、全连接值和最终预测。
 
 迁移时应学习“纹理区域即张量布局，多 pass 即计算图阶段”的方法，而不是手工抄权重。适合做小网络、卷积可视化、图像处理 pipeline 和 GPGPU 教学；如果模型更大，就要考虑权重纹理、自动代码生成、离线布局工具，以及避免超长 GLSL 表达式带来的编译时间问题。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
+
+学习说明：
+
+一个把手写数字识别 CNN 搬进 Shadertoy 的交互 shader。Buffer A 累积鼠标绘制的 28x28 输入，Buffer B 用硬编码 5x5 权重执行第一层卷积和最大池化，Buffer C 执行第二层卷积和最大池化，Buffer D 把 80 个特征接入 10 类全连接输出，Image pass 计算 softmax、argmax，并把输入层、卷积层、池化层、全连接层、输出概率和预测结果画成一个可交互的网络可视化界面。
+
+在学习地图里，它不是用来学习漂亮材质，而是用来理解“纹理作为张量存储”“fragment shader 作为并行计算 kernel”“多 pass 作为计算图阶段”的案例。它和流体反馈 shader 属于同一类底层能力：都在用 buffer 保存状态，只是一个保存物理场，一个保存神经网络特征图。
+
+学习要点：
+- 多 pass 可以把屏幕纹理当成小型张量存储，用像素区域划分网络层。
+- 简单 CNN 的权重可以直接硬编码在 shader 中，适合教学和可视化。
+- 用 Buffer A 累积鼠标输入，可以做手写板、涂鸦、粒子编辑器等交互状态。
+- 显示中间特征图比只显示最终预测更适合讲解模型如何工作。
+- Buffer B/C 的卷积和池化不是一次 CPU 调用，而是把上一 pass 的纹理区域当输入张量读取，再把下一层特征写到新的纹理布局。
+- 这不是通用 AI 推理框架，而是一个非常具体的 MNIST 小网络可视化；它的价值在于展示 GPU fragment pass 如何拼出计算图。
+
+练习方向：
+- 第一阶段做 28x28 鼠标绘制输入 buffer，把笔刷半径、清屏、新笔画重置和像素网格显示调清楚。输入张量可靠之后，再进入卷积层调试。
+- 第二阶段画出纹理布局图：输入区、第一层 feature map、pooling 输出、第二层 feature map、全连接输入和 logits 分别占哪些像素区域。先把坐标到张量索引的映射讲清楚。
+- 第三阶段单独可视化第一层特征图，不关心最终预测，只观察不同卷积核对横线、竖线、斜线、端点和空白背景的响应。把输入数字逐步改变，记录特征图如何随笔画移动。
+- 第四阶段实现一个最小 3x3 卷积 + ReLU，把输出写到纹理某个区域，理解 texel 地址如何对应张量索引。再对照原作硬编码 5x5 权重，理解 shader 中张量布局如何被铺到屏幕坐标。
+- 第五阶段在下一 pass 做 2x2 max pooling，对比池化前后的笔画粗细、位置容忍度和信息损失。特别记录为什么 Buffer B/C 需要用上一 pass 的纹理把卷积和 pooling 分成阶段。
+- 第六阶段修改、缩放或清零某一类全连接权重，再看 logits、softmax 概率和预测柱状图如何变化。这个练习能说明最终 UI 不是装饰，而是在解释网络输出。
+- 第七阶段把它和流体反馈 shader 对照：二者都用 buffer 保存状态和中间量，只是一个保存物理场，一个保存神经网络张量。这样能把它放进“shader 作为计算图/GPGPU”学习主题。
+- 第八阶段做工程边界说明：权重硬编码、模型很小、布局固定、编译成本高。学习目标是“纹理即张量、多 pass 即计算图”，不是把 Shadertoy 当通用 AI 推理框架。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是 shader 作为小型计算图/GPGPU 的代表案例，学习目标是纹理张量布局、多 pass 阶段和中间特征可视化。
+- 前端展示核心：应提供“输入画布、Conv1、Pool1、Conv2、Pool2、FC logits、Softmax output”七段流程图，并把每段对应的 buffer 区域高亮。
+- 交互学习方式：用户画数字后，页面应放大某个 feature map，并显示输入笔迹如何改变卷积响应、池化结果和最终概率柱状图。
+- 工程边界：模型很小、权重硬编码、布局固定、编译成本高；它适合讲前向推理和可视化，不是通用 AI 运行时。
+- 前端展示建议：做成“纹理即张量的 CNN 可视化页”，提供张量布局图、层级特征图放大镜、softmax 柱状图和多帧计算状态提示。
 
 ## 质量审计记录
 

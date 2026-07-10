@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000140-MlKGWK-ValleyRace
 thumbnail: assets/love-top-1000/000140-MlKGWK-ValleyRace/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_texture_input_motion_blur
-draft_source: curation/generated/shaders/MlKGWK-ValleyRace.md
 ```
 
 ## 视觉判断
@@ -77,7 +76,6 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 - 依赖纹理和 cubemap 输入；缺少这些资源时地形噪声、飞船磨损和反射都会变弱。
 - motion blur 依赖 Buffer A 底部像素存储相机数据，本地渲染器需要保留这些特殊像素，不能随意裁剪。
 - 作者也提到仍有 aliasing；高速低机位下岩壁和地面高频纹理容易闪烁。
-- thumbnail: assets/love-top-1000/000140-MlKGWK-ValleyRace/thumbnail.jpg
 
 ## 二次复查记录
 
@@ -91,17 +89,49 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 
 motion blur 是 Shadertoy 工程技巧重点。Buffer A 在底部几个像素存上一帧/当前帧相机方向和 look-at 矩阵，Buffer B 读取这些像素，计算方向差 `dif`，再按深度 alpha 沿屏幕方向多次采样当前图像。这要求本地渲染器不能裁掉底部数据像素。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 前端分类应改为 terrain/flythrough/vehicle，而不是 space 或 architecture。
 - 本地预览要确认 Buffer B 的 motion blur 是否生效；静态截图无法完全体现这篇的速度感。
 - 可和 Desert Passage II 对照：两者都是路径 flythrough，但一个重 cubemap 预计算岩洞，一个重实时峡谷+飞船+运动模糊。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/MlKGWK-ValleyRace.md`
-- Local folder: `assets/love-top-1000/000140-MlKGWK-ValleyRace`
-- Thumbnail: `assets/love-top-1000/000140-MlKGWK-ValleyRace/thumbnail.jpg`
+主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：地形、山谷、沙漠与自然场景、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching。难度 5，定位：参考样本。
+
+学习说明：
+
+ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形、UFO SDF、相机追逐路径和 motion blur 拆成主渲染/模糊/后处理三层。相比“单张峡谷图”，它更值得学习的是镜头编排和后处理如何放大飞行速度。
+
+学习要点：
+- 速度感来自路径同步：`getPathOffset` 同时影响峡谷、相机和飞船位置，让追逐镜头、地形弯曲和目标物运动一致。
+- 飞船是局部 SDF：先 `traceBox` 做包围盒求交，再在盒内 `traceShip` 少量步进，避免把全场景都做高精度 SDF。
+- 极坐标重复和局部坐标适合构造 UFO 圆盘、涡轮、黄色条纹和径向部件。
+- 峡谷用纹理 fBM、三平面贴图、层纹和曲率亮边构造，属于路径驱动地形而非通用物理地形。
+- Buffer A 底部像素保存相机方向/矩阵，Buffer B 据此做屏幕空间 motion blur；本地渲染不能裁掉这些数据像素。
+
+练习方向：
+- 第一阶段写 `getPathOffset` 曲线，让地形中心线、相机位置和目标物都读同一个 offset。验证路径同步：地形弯曲、飞船飞行和镜头追随应该像同一个赛道上的三个系统。
+- 第二阶段做局部 UFO：box/capsule/sphere 组合后用极坐标重复生成圆盘细节。先在局部坐标里输出部件 id，再加条纹、玻璃和引擎色。
+- 第三阶段给 UFO 加包围盒预检，只有 ray 进入盒内才做局部 SDF march。小目标在大地形场景里不应拖慢整屏，包围盒求交是实用局部物体优化。
+- 第四阶段给峡谷写低频高度和高频层纹两级 map，先快速接近，再做 detail steps。对比只用高精度 map 和分层 map 的步数、aliasing 和速度感差异。
+- 第五阶段在 Buffer A 底部像素写当前/上一帧相机方向，再在 Buffer B 用方向差做多次偏移采样。调试时要把这些数据像素可视化。
+- 第六阶段分别关闭 motion blur、飞船、峡谷层纹、三平面贴图和后期颗粒，观察速度感来自哪几层。
+- 第七阶段做本地 renderer 约束测试：确认底部数据像素没有被裁剪、缩放或覆盖，否则 motion blur 会读错相机状态。
+- 第八阶段写清它是路径驱动飞行场景，不是通用飞行物理或真实峡谷模拟；核心是路径同步、局部 SDF 物体和后期速度感。
+- 增加路径同步示意。把峡谷中心线、相机位置、飞船位置、目标 look-at 和地形 offset 画在同一张俯视图里，验证所有系统确实共享 `getPathOffset`。
+- 做局部飞船 SDF 部件表。列出圆盘、玻璃、黄色条纹、底部、引擎和反射材质的局部坐标、SDF primitive、material id 与 cubemap/纹理依赖。
+- 做峡谷分层采样图。分别输出低频 `mapEnvLO`、高频 `mapEnv`、groundDetail、triplanar texture、curvature highlight 和 shadow，解释多级地形为何比单一噪声更像高速峡谷。
+- 做 motion blur 数据像素检查器。直接显示 Buffer A 底部存储的当前/上一帧方向、look-at 矩阵和深度 alpha，再展示 Buffer B 的采样偏移向量。
+- 前端学习页建议把它放在“路径 flythrough 场景”而不是普通地形：同步展示 path debug、ship local SDF、terrain layer、motion blur 和 final racing shot。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为路径驱动 flythrough 场景。前端要用俯视图同时显示峡谷中心线、相机、飞船、look-at、地形 offset 和当前时间。
+- 飞船局部 SDF 要单独拆：包围盒命中、局部坐标、极坐标重复、圆盘/玻璃/条纹/引擎部件、cubemap 反射和纹理 bump。
+- 峡谷要分层显示：`mapEnvLO`、`mapEnv`、groundDetail、triplanar texture、层纹、曲率亮边、shadow 和最终地形。
+- Motion blur 必须有数据像素检查器：Buffer A 底部像素、当前/上一帧相机方向、look-at 矩阵、深度 alpha、Buffer B 采样偏移。
+- 前端展示建议：做成“ValleyRace 路径竞速场景页”，包含 path 同步图、ship local SDF、terrain layer、motion blur 状态像素、关闭层对照和纹理/cubemap 依赖提示。
 
 ## 质量审计记录
 

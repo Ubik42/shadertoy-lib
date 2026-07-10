@@ -48,11 +48,39 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_wet_stone_material_quality
 
 手册中可把它和 PBR/BRDF 条目区分：这里没有完整 roughness/metalness 或能量守恒模型，但它清楚展示了经验式材质怎么把形体、噪声、AO、Fresnel 和高光组织起来。对写 Shadertoy 单物体材质很实用。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 与岩石、泥土、湿表面、PBR 材质章节建立交叉引用。
 - 源码跳转重点为 `rock()`、`map_detailed()`、`getOcclusion()`、`getStoneColor()`。
 - 可补一段“湿润感来自高光/Fresnel/AO，而不只是 base color”的教学说明。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照。辅助关联：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM。难度 3，定位：核心样本。
+
+学习说明：
+
+一个程序化湿石材质/形体 shader。它通过对球体连续 smooth subtract 生成破碎石块轮廓，用 fbm 位移提供粗糙表面，再用 AO、角落遮蔽、噪声调色和多层高光表现潮湿石头的反光质感。
+
+学习要点：
+- 湿石案例要分成形体、微表面和材质三层读：先有不规则石块轮廓，再有高频法线，最后才是湿润反光。
+- 随机大球 smooth subtraction 很适合生成自然切削轮廓，比直接用噪声挤压球体更容易得到块状石头 silhouette。
+- `map` 和 `map_detailed` 分开是性能关键：便宜距离场负责 marching，高频 fbm 只在命中后用于法线和材质细节。
+- 湿润感来自高光集中、Fresnel 近白反射、凹陷 AO 变暗和颜色局部加深的组合，不是把 base color 整体涂黑。
+- 经验式材质也可以很可信，但要明确它不是完整 PBR；roughness、能量守恒和真实水膜厚度都没有被严格建模。
+
+练习方向：
+- 第一阶段只做石块 silhouette。用 sphere 加 5 到 9 个随机方向的大切削球做 smooth subtraction，输出法线色、距离切片和 silhouette。先确认石块轮廓来自大尺度切削，而不是噪声贴图。
+- 第二阶段拆粗几何和细法线。`map()` 使用低频 fbm 参与 raymarch，`map_detailed()` 使用高频 fbm 只服务命中后的 normal 和材质。比较单一高频距离场与分层版本的步数、速度和表面细节。
+- 第三阶段加入 AO 与角落遮蔽。输出普通 AO、局部凹陷/角落遮蔽和最终暗部混合图，观察凹陷区域如何让石块有重量和湿润积水感。这个阶段先不加强高光。
+- 第四阶段逐项打开湿润材质。按 diffuse、specular、第二层 specular、Fresnel、颜色局部加深的顺序开启，每一步截图记录湿润感从哪一步开始成立。重点理解水膜读感来自高光集中和边缘反射，而不是简单调黑 base color。
+- 第五阶段做干石/湿石对照。保持同一几何和法线，只改变高光宽度、Fresnel 强度、暗部对比、base color 和 AO 权重，训练材质判断。再换一组石头颜色，检查方法是否仍然成立。
+- 第六阶段写工程边界。文档中标明它是经验式 wet stone shader，不是完整 PBR/BRDF；roughness、能量守恒、真实水膜厚度、微表面分布和环境反射都需要在工程版本另行处理。
+- 增加石块形体生成器。显示原始 sphere、每个 smooth subtraction 大球、最终 silhouette 和切削方向，帮助学习自然块体不是噪声直接挤出来的。
+- 做粗/细距离场对照。`map` marching 距离、`map_detailed` 法线细节、步数热力图和高频法线图并排，说明性能分层。
+- 建湿润材质贡献图。base color、AO、corner occlusion、diffuse、specular 1、specular 2、Fresnel、gamma 分层输出。
+- 做干湿参数矩阵。specular 宽度、Fresnel 强度、AO 对比、base color 深度、法线强度五个维度组合成小矩阵，标出最像湿水膜的区域。
+- 前端展示建议：提供 rock-carving inspector、coarse/detail map compare、wet-material layer peel、dry-wet matrix、license badge 和“经验式非完整 PBR”提示。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000126-Msc3z8-Shadering_Chameleon_V2.0
 thumbnail: assets/love-top-1000/000126-Msc3z8-Shadering_Chameleon_V2.0/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_chameleon_cc_by_nc_sa
-draft_source: curation/generated/shaders/Msc3z8-Shadering_Chameleon_V2.0.md
 ```
 
 ## 视觉判断
@@ -59,17 +58,43 @@ Pass 结构如下：
 
 自适应 AA 也值得写进手册。`calcNormal()` 顺便估算 `Edge`，主函数在边缘明显时才继续多采样。这个设计说明抗锯齿不一定要全屏平均投入成本；SDF 场景可以把“哪里需要 AA”从距离/法线变化里推出来。和纯视觉案例相比，本例更像一个小型渲染工程。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 做截图标注：包围球优化、边缘 AA、Mandelbrot 屏幕、螺旋尾巴。
 - 与 Mike、其它 SDF 角色条目交叉引用，整理角色建模策略差异。
 - 在前端索引里加入 `adaptive-aa`, `character-sdf`, `mandelbrot-screen`。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/Msc3z8-Shadering_Chameleon_V2.0.md`
-- Local folder: `assets/love-top-1000/000126-Msc3z8-Shadering_Chameleon_V2.0`
-- Thumbnail: `assets/love-top-1000/000126-Msc3z8-Shadering_Chameleon_V2.0/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：大型场景组织、材质 ID、模块化与镜头、Bloom、景深、运动模糊、色调映射与风格化后期、读 ShaderToy 工程、拆函数与调试。难度 5，定位：参考样本。
+
+学习说明：
+
+一个很完整的 SDF 角色小场景。它同时展示了程序角色建模、材质 id 管理、Mandelbrot 屏幕、包围球优化和边缘自适应抗锯齿，适合归入“程序角色 + 工程优化”专题。
+
+学习要点：
+- 复杂角色可以先做包围球测试，减少未命中射线的高成本 map() 计算。
+- calcNormal() 同时估算 edge metric，可以驱动自适应 AA。
+- 场景材质 id 用正负区间划分，能把角色、地面、屏幕、支架等材质写在同一 pass。
+- 屏幕内容可以完全程序化生成，不一定需要外部纹理。
+
+练习方向：
+- 第一阶段搭角色级包围球裁剪。未命中包围球时只计算地面、显示器和支架，命中后才进入尾巴、身体、头部和四肢的昂贵 SDF，记录空背景区域步数下降。
+- 第二阶段分层复刻 blockout。按 `spiralTail/body/head/support/map` 拆尾巴、身体、头部、四肢、支架和屏幕；每层先用简单体块确认比例。
+- 第三阶段细化角色部件。尾巴只关心螺旋曲线，身体只关心弯曲胶囊，头部只关心眼睛和嘴部体块，避免一开始把全部参数揉在一起。
+- 第四阶段建立材质 ID 调试。用正负区间管理角色、地面、显示器背板、屏幕和支架，确认每个分支命中稳定，再添加 AO、soft shadow 和 rim light。
+- 第五阶段加入程序屏幕。用 Mandelbrot/电视扫描线生成屏幕内容，并和角色材质、地面 checkerboard 分开维护，训练场景内屏幕内容的 pass/函数边界。
+- 第六阶段实现边缘自适应 AA。在 `calcNormal()` 旁路输出 edge metric，只在边缘明显像素追加多采样，对比全屏 AA、自适应 AA、无 AA 三种成本。
+- 第七阶段做授权和复刻策略。保留“角色 SDF 小工程、包围体裁剪、材质 ID、自适应 AA、程序屏幕”的结构，重新设计原创角色外形和配色。
+- 第八阶段整理模板。最终文档应把它沉淀为完整 SDF 小场景模板，而不是只记某个角色外形；授权为 CC BY-NC-SA，复用要按非商业相同方式共享处理。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为完整 SDF 角色小工程案例。前端要把角色建模、支撑场景、屏幕内容、材质 ID、包围球裁剪、自适应 AA 分成模块。
+- 建模层要分开：spiralTail、body、head、limbs/support、screen/ground，各自显示 SDF 距离和材质 id。
+- 优化层要可见：包围球命中/未命中、跳过昂贵角色 `map()` 的像素、步数统计和空背景加速。
+- AA 层要拆：`Edge` metric、无 AA、全屏 AA、自适应边缘 AA、`SHOW_EDGES` 视图和成本对照。
+- 前端展示建议：做成“Shadering Chameleon 角色 SDF 工程页”，包含部件 blockout、材质 id、包围球裁剪、Mandelbrot 屏幕、自适应 AA 和原创角色复刻策略。
 
 ## 质量审计记录
 

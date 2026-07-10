@@ -45,6 +45,35 @@ deep_status: reviewed_visual_and_code
 
 Sound pass 不是外部音乐资源。`mainSound()` 复用同样的 loop 进度 `per`，分别计算 `peaceTone`、`cometTone`、`textTone`、`explosionTone`、`finalTone`，再把 `chimeTrack()`、`chord()`、`bass()`、噪声爆炸和最终和弦混合。学习价值在于“音频不是后配，而是 shader 时间线的一部分”。局限是代码综合了多个片段，声音和视觉在 Shadertoy 运行时还可能有启动同步偏差；前端索引应把它标为 audiovis/time-line 案例，而非只看截图。
 
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：音频、鼠标、键盘与交互控制、火焰、极光、闪电、等离子与能量线、复刻、致敬、完整 demo 与工程案例。难度 4，定位：综合案例。
+
+学习说明：
+
+一个包含自生成音频的行星撞击短片。视觉上用 SDF 行星、小行星轨道、体积 corona、星云噪声和手写像素标题表现从宁静到撞击的过程；声音 pass 用合成 chime、bass、和弦与噪声爆炸同步构成完整的音画循环。
+
+学习要点：
+- Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数，形成真正同步的程序短片。
+- 这篇应按时间线读：标题、宁静星云、小行星接近、相机 sweep/shake、白闪撞击、爆炸声和最终和弦都由同一组 loop 参数组织。
+- 手写小型文字 lookup 适合在 shader 内做标题，不需要字体纹理；`impactLU` 用小方块拼出 IMPACT。
+- 行星日冕可以用距离场外的体积采样，而不必建真实粒子；`overlayFog` 沿射线累积 corona 和星云辉光。
+- Sound pass 不是附属，它同步合成 chime、bass、chord、noise explosion 和 final tone。
+
+练习方向：
+- 第一阶段定义共享时间线。先定义 `loopTime/impactTime/whiteTime`，让 Image 和 Sound pass 共用同一套时间参数，并画时间轴标出标题、接近、白闪、爆炸和收尾和弦。
+- 第二阶段写主行星 SDF。sphere 上叠 triNoise/正弦扰动，再写一个随时间绕行并接近的小撞击体，分别输出主星、撞击体和 union 后的材质调试色。
+- 第三阶段制作标题。用手写 lookup 小方块生成一个短标题，并在撞击前做抖动、缩放、淡出和白闪，理解没有字体纹理时如何用数组编码小型文字。
+- 第四阶段加 corona 与星云。Image pass 中实现 `overlayFog`：沿视线采样 20 步，把接近行星表面的橙色辉光、星云噪声和小行星方向的彩色雾拆开调试。
+- 第五阶段同步 Sound pass。分别写 chime、bass、chord、noise explosion 和 final tone，每一段先单独试听/可视化波形，再按时间线混合。
+- 第六阶段导出短片节点。截取标题帧、接近帧、白闪帧、撞击后帧和声音波形截图，建立“shader 短片”而非静态行星图的阅读方式。
+- 第七阶段写来源边界。源码未见统一明确许可证且含多个片段来源；复用前逐段核对来源，本知识库重点记录音画时间线、SDF 行星和 shader-generated sound 的组织方法。
+- 增加 audiovis timeline editor。把 `loopTime`、`impactTime`、`whiteTime`、标题淡出、相机 sweep、白闪、爆炸声和最终和弦放在同一时间轴上，前端可拖动时间点查看画面和音频状态。
+- 做视觉层分解。分别显示主行星 SDF、小撞击体、union 材质、corona、星云雾、标题像素块、white flash 和最终合成，说明短片由多个简单层按时间调度。
+- 建 Sound pass 波形/频谱面板。单独开关 chime、bass、chord、noise explosion、final tone，并显示它们与视觉事件的对齐位置。
+- 做手写标题 lookup 解码表。把 `impactLU` 中每个编码数字还原成 x/y 小方块和字符分组，用于讲“无字体资源文字”的可复用技巧。
+- 前端展示建议：提供时间轴 scrubber、关键帧截图、视觉层开关、音频分轨、标题 lookup 解码和片段来源提示，默认按短片阅读而不是静态行星阅读。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 audiovisual procedural short / planet-impact SDF / shader-generated sound。它的核心不是单张行星图，而是视觉、标题和 sound pass 共享时间线的短片结构。

@@ -49,11 +49,44 @@ Buffer A 是四个 slider 的状态管理。左上/右上 UI 不只是装饰，�
 
 材质合成不是严格物理，但结构完整：内部颜色由 `ICE_COLOR` 在白、灰、蓝、绿、红之间切换，旅行距离 `fTrav` 同时增加雾化和消光感，反射 alpha 使用近似 Fresnel `0.5*(1-abs(dot(dir,n)))`。源码标注 Creative Commons Non-commercial，且作者明确承认内散射/消光是近似；教学书应把它作为透明材质结构教材，而不是物理正确冰模拟。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中与 Ray Marching Experiment n°35、Frozen Barrens 的冰材质对照，建立“表面折射、内部出口追踪、场景级冰雪”的层级。
 - 可补透明 SDF 的数据流图：outer hit -> refract -> internal trace -> exit normal -> environment trace。
 - 前端标签建议补 transparent-sdf-material、internal-sphere-tracing、ice-primitives、slider-buffer-ui、noncommercial-license。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积。难度 5，定位：参考样本。
+
+学习说明：
+
+一个可调参数的 SDF 冰材质基元展示。它把多种 raymarched primitives 组合在同一场景里，通过内部 sphere tracing、折射出口追踪、反射、三平面噪声法线和 slider UI 演示半透明冰块的近似渲染。
+
+学习要点：
+- 这条是透明 SDF 材质实验台，不只是 IQ primitives 展示集合。
+- Buffer A 用反馈像素保存 slider 值，Image pass 将其映射为 roughness、isosurface thickness、ice color 和 refraction index。
+- 外部 sphere tracing 命中冰表面后，内部 tracing 需要翻转距离符号继续 march 到出口。
+- `renderIce` 组合三平面噪声法线、反射、折射进入、出口法线、二次折射/全反射和环境追踪。
+- 内部旅行距离、近似 Fresnel、吸收和散射共同决定冰块厚度感，但不是严格物理模型。
+
+练习方向：
+- 实现一个透明 SDF 球：外部命中后计算入射折射方向，再从内部继续 sphere trace 到出口，输出入口点、出口点和旅行距离。透明 SDF 和普通表面 shading 的区别在于它需要处理介质内部路径，而不只是命中点法线。
+- 将内部 tracing 的距离符号翻转做成调试开关，观察错误符号会如何卡住、漏出或找不到出口，理解透明 SDF 与普通表面命中的区别。进入物体内部后，距离场的“外部为正”语义要反过来使用，否则 ray 会错误推进。
+- 给透明体加三平面噪声法线，不使用 UV 也能获得粗糙冰面，并比较光滑玻璃、粗糙冰和过强法线扰动三种结果。冰的粗糙感很大程度来自表面微扰和内部浑浊，法线过强会让折射破碎到不可读。
+- 做四个 slider：roughness、thickness、color、IOR，并把状态写入 buffer 像素，练习 Shadertoy 内部交互参数管理。Buffer A 的少量状态像素能把材质实验台变成交互工具，方便理解每个参数对透明外观的影响。
+- 输出反射、折射、内部旅行距离、Fresnel 权重和最终合成五张图，拆清冰材质的来源，并注明它是近似散射/消光不是严格物理冰。这个条目应作为 transparent SDF material lab，而不是普通 primitive 展示。
+- 做 slider preset：清玻璃、蓝冰、磨砂冰、厚冰块、过强折射五组参数，并保存同一视角对比图。交互实验台需要可复现 preset，学习者才知道每个 slider 的合理范围。
+- 加入全反射与出口失败调试：显示 `refract` 失败、内部 march 未找到出口、出口法线异常三种状态。透明 SDF 的黑斑和爆亮通常来自这些分支没有被显式处理。
+- 与 `a study of glass` 做对照表：本条是多 primitive + slider UI + 内部出口追踪，glass study 是多 impulse 周期实验 + Beer 吸收。两者都讲透明介质，但教学角色不同。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为 transparent SDF material lab。前端要显示 outer hit、refract enter、internal trace、exit normal、second refract/total internal reflection、environment trace 的数据流。
+- Slider 状态要可见：Buffer A 反馈像素、roughness、ISOVALUE/thickness、ICE_COLOR、IOR 当前值和 preset。
+- 透明路径要拆：反射颜色、折射颜色、内部旅行距离、Fresnel 权重、吸收/散射近似和最终合成。
+- 失败调试要提供：内部距离符号错误、未找到出口、出口法线异常、`refract` 失败、法线扰动过强。
+- 前端展示建议：做成“IcePrimitives 透明 SDF 实验台”，包含多 primitive ID、slider 面板、内部追踪剖面、反射/折射分层、preset 对照和 NC 授权提示。
 
 ## 质量审计记录
 

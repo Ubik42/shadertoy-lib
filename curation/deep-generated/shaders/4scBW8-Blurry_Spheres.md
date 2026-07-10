@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000140-4scBW8-Blurry_Spheres
 thumbnail: assets/love-top-1000/000140-4scBW8-Blurry_Spheres/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_blurry_spheres_cone_dof
-draft_source: curation/generated/shaders/4scBW8-Blurry_Spheres.md
 ```
 
 ## 视觉判断
@@ -49,7 +48,7 @@ Pass 结构如下：
 - 颜色在 `de()` 内随候选球一起混合，清晰度和 shading 耦合较强。
 - 当前本地源码未见明确开源许可证，知识库中按学习分析条目处理。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 用不同焦距截图，标注近景/焦平面/远景模糊变化。
 - 和 `Unstable Universe` 的后处理 DOF 对比：单 pass cone tracing vs depth buffer blur。
@@ -63,11 +62,34 @@ Pass 结构如下：
 
 教学手册里应把它和 `Unstable Universe` 的 depth-buffer DOF 对照：前者是单 pass cone tracing，遮挡近似与 shading 耦合更强；后者是多 pass 后处理，结构更通用但有 depth bleeding 风险。它适合讲景深思想，不适合作为真实镜头 bokeh 或复杂遮挡的精确模型。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/4scBW8-Blurry_Spheres.md`
-- Local folder: `assets/love-top-1000/000140-4scBW8-Blurry_Spheres`
-- Thumbnail: `assets/love-top-1000/000140-4scBW8-Blurry_Spheres/thumbnail.jpg`
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：SDF 基元、布尔组合与 Raymarching、2D 形状函数、mask 与抗锯齿。难度 3，定位：教程样本。
+
+学习说明：
+
+一个紧凑的单 pass 景深示例。它没有先渲染深度再做后处理，而是在 marching 过程中把像素射线扩展成 cone，根据焦距改变命中半径和 alpha，从而直接得到失焦球阵。
+
+学习要点：
+- 对规则重复物体，只检查邻近 cell 可以把距离估计控制在小常数成本。
+- cone tracing 的核心是让步进半径跟像素角尺寸和离焦量同时增长。
+- smoothstep(r, -r, dist) 可以把硬表面命中转为失焦覆盖。
+- 鼠标调焦适合做景深教学 demo，能直观看到焦平面移动。
+
+练习方向：
+- 第一阶段做规则球阵。实现六边形或近似六边形 cell 布局，只检查当前 cell 周围少量候选球，并把候选数量、最近距离、命中 cell id 和被检查的邻格输出成调试色。规则重复物体的距离估计应保持小常数成本。
+- 第二阶段渲染硬命中基线。先用普通 sphere tracing 或解析近似渲染清晰球阵，输出深度、法线、球 id 和边缘 mask。没有清晰基线时，不容易判断后续模糊是景深还是几何错误。
+- 第三阶段加入 cone tracing 半径。让步进半径 `r` 随像素角尺寸、行进距离和离焦量变化，用同一相机截图对比硬边表面、软覆盖边缘和失焦半径。把 `r` 直接画成灰度图。
+- 第四阶段拆离焦来源。分别锁定像素角尺寸、行进距离、焦平面距离，只调整其中一个变量，观察近景、焦平面、远景的模糊来源。这个练习能解释景深不是简单全屏 blur。
+- 第五阶段用覆盖率合成。用 `smoothstep(r, -r, dist)` 把硬表面命中转成失焦覆盖，并显示鼠标调焦平面、焦距数值、当前覆盖率和积累 alpha。前端交互教学应能拖动焦平面。
+- 第六阶段拆材质与距离估计。把颜色混合从 `de()` 中拆出来做一版材质 id 后处理，比较“距离估计同时混色”和“命中后统一着色”在清晰度、边界污染和维护性上的差异。
+- 第七阶段和后处理 DOF 对照。用一个 depth buffer 后处理景深版本并排比较，记录前景 bleeding、遮挡、光圈形状、边缘稳定性和实现复杂度。本例是单 pass cone tracing 近似景深，适合规则场景和教学。
+- 第八阶段写适用边界。它不是真实镜头 bokeh，不处理复杂透明排序、非规则物体和真实光圈形状；优势是紧凑、可交互、能在 marching 阶段直接展示失焦覆盖。
+- 增加 cone-radius inspector。显示当前 `totdist`、像素角尺寸、焦距 `focal`、离焦量、cone 半径 `r` 和覆盖率 `smoothstep(r,-r,dist)`。
+- 做 hex-sphere neighborhood 面板。显示当前 hex cell、7 个候选球、最近球中心、球体起伏、蓝色移动光源 cell 和局部距离估计。
+- 建焦平面对照。提供鼠标调焦、近景/焦平面/远景标记、硬命中基线、cone tracing 失焦版和 depth-buffer DOF 版并排。
+- 做材质/覆盖耦合诊断。分别展示距离、coverage alpha、颜色累积、shading、焦外模糊和边界污染，说明 `de()` 同时估距与混色的维护边界。
+- 前端展示建议：提供 cone-radius graph、hex-neighborhood viewer、interactive focal-plane slider、coverage-alpha timeline、cone-vs-post-DOF compare 和“单 pass cone tracing 景深近似非真实镜头 bokeh”提示。
 
 ## 质量审计记录
 

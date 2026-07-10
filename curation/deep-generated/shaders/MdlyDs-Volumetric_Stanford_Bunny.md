@@ -47,11 +47,46 @@ deep_status: reviewed_visual_and_code
 
 教学上应强调它和普通 mesh bunny 的差异：这里没有表面三角形，也没有 SDF 表面命中，而是把模型当作参与介质密度场。它适合接在基础云之后，说明体积渲染不仅能渲云，也能渲体素化物体，并引出“资产编码、包围盒裁剪、体积阴影、实体地面合成”四个工程问题。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：bit-packed volume、Stanford Bunny、体素密度、体积阴影、包围盒裁剪、Frostbite 散射。
 - 手册中应画出 `uint bit occupancy -> density sample -> shadow transmittance -> surface composite`。
 - 可与 3D texture 管线对比：本条把固定小体素资产直接硬编码进 shader。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：云、雾、烟与体积积分、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照。难度 4，定位：核心样本。
+
+学习说明：
+
+一个把 32 立方 Stanford Bunny 体素硬编码进 shader 的体积散射示例。它通过 bit-packed occupancy、噪声侵蚀、包围盒裁剪和体积阴影，在单 pass 中做出带地面投影的半透明兔子云。
+
+学习要点：
+- 这篇是 bit-packed voxel asset 作为 participating media 渲染，不是 mesh Stanford Bunny 或 SDF 表面。
+- `packedBunny[1024]` 把 `32^3` occupancy 压进 32x32 个 `uint`，y 方向由同一个 uint 的 32 个 bit 表示。
+- `sampleBunny` 在 bit occupancy 上做近邻或手写三线性过滤，把离散模型变成可采样密度。
+- `getDensity` 把体素占据和 FBM 噪声侵蚀合成，让固定 bunny volume 具有烟雾/云团边缘。
+- 主渲染先用 `cube` 求 ray-box near/far，只在体积盒内步进，避免空空间浪费。
+- 每个 sample 既更新视线 transmittance，也调用 `getShadowTransmittance` 估算光源方向透射。
+- 地面先按纹理和法线渲染，再用 `transmittance*surface + scatteredLuminance` 与体积合成。
+
+练习方向：
+- 第一阶段先用极小体素资产练手。定义一个 8^3 或 16^3 的 bit-packed occupancy 数组，写函数从 voxel 坐标计算一维 index、uint 下标和 bit 位；输出当前采样点的 voxel 坐标、bit index、occupancy，确认打包寻址没有错。
+- 第二阶段复现 32^3 bunny 的数据思想。把 `packedBunny[1024]` 当作体素资产数据库来理解：x/z 决定 uint 位置，y 方向由一个 uint 的 32 个 bit 表示；画一组 2D slice 预览，让学习者先看到离散 bunny，而不是直接进入体积散射。
+- 第三阶段比较 nearest 和手写 trilinear。nearest 会保留硬体素边，trilinear 会把 occupancy 变成软密度；再加入噪声侵蚀和高度/边缘 fade，观察固定模型如何被处理成云雾边界。
+- 第四阶段实现 ray-box 裁剪。先用 `cube` 或 slab intersection 求 near/far，只在体积包围盒内步进；统计总步数、空空间步数和有效密度步数，理解体积渲染中裁剪比单纯减少 step size 更关键。
+- 第五阶段拆体积积分。分离显示 density、view transmittance、light transmittance、scattered luminance 和最终 alpha；这样调参时能知道画面变暗是密度太高、视线吸收太强，还是光源方向阴影过重。
+- 第六阶段加入体积阴影。对每个主 ray sample 沿光源方向调用 `getShadowTransmittance`，固定光照步数后比较无阴影、少步数阴影、高步数阴影；学习重点是体积对象的形体读感来自内部遮光，不只来自外轮廓。
+- 第七阶段合成实体地面。先独立渲染纹理地面和法线，再用 `transmittance * surface + scatteredLuminance` 与体积结果合成；观察半透明兔子如何遮挡地面、投射体积阴影并保留背景可见性。
+- 最后写迁移边界笔记：巨大常量数组、单 pass 高步数和固定 bunny 数据只适合教学样本；项目级任意模型体渲染应转向 3D texture、离线体素化、streaming 或 volume atlas。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为 bit-packed voxel asset 参与介质渲染案例。前端要明确它不是 mesh bunny，也不是 SDF 表面，而是 occupancy density 被体积积分。
+- 资产页要显示 `packedBunny[1024]` 的寻址：x/z 到 uint 下标、y 到 bit 位、32x32x32 slice 预览、nearest 与 trilinear 采样对照。
+- 渲染页要拆成 density、噪声侵蚀、ray-box near/far、view transmittance、light transmittance、scattered luminance、最终 alpha。体积调参必须看这些中间层。
+- 阴影和地面合成要独立开关：无体积阴影/少步数/高步数阴影、纯地面、`transmittance*surface`、`surface + scattered` 四种对照都应可见。
+- 前端展示建议：做成“Volumetric Bunny 体素介质实验台”，包含 bit occupancy 切片、采样过滤对照、包围盒裁剪、体积阴影、地面合成和巨大常量数组/平台兼容性提示。
 
 ## 质量审计记录
 

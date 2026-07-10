@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000125-dtl3Dr-3D_Audio_Visualizer
 thumbnail: assets/love-top-1000/000125-dtl3Dr-3D_Audio_Visualizer/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/dtl3Dr-3D_Audio_Visualizer.md
 ```
 
 ## 视觉判断
@@ -51,21 +50,14 @@ Pass 结构如下：
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用 `texelFetch` 或稳定坐标读取 FFT bin，避免频段采样在分辨率变化时漂移。
+- `logisticAmp()` 这类压缩函数适合把大动态范围音量映射到灯光亮度，避免低频爆亮。
+- 将频率、octave、深度和格子 id 绑定，可以让 3D 灯阵有明确的空间频谱结构。
+- 用 `hasSound` 检测音频通道可用性，有助于本地查看器在缺 musicstream 时走 fallback。
 
 ## 局限
 
-- thumbnail: assets/love-top-1000/000125-dtl3Dr-3D_Audio_Visualizer/thumbnail.jpg
-- preview support limited by musicstream input
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
 
 ## 二次复查记录
 
@@ -89,11 +81,37 @@ Pass 结构如下：
 - 三维空间不是随机闪烁，而是把频率和深度绑定，这一点适合学习“音频特征 -> 空间布局”的设计。
 - 本地渲染器支持音频后，应优先用这条做回归测试。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/dtl3Dr-3D_Audio_Visualizer.md`
-- Local folder: `assets/love-top-1000/000125-dtl3Dr-3D_Audio_Visualizer`
-- Thumbnail: `assets/love-top-1000/000125-dtl3Dr-3D_Audio_Visualizer/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制。辅助关联：火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期。难度 4，定位：核心样本。
+
+学习说明：
+
+3D Audio Visualizer 是一个真正依赖 musicstream FFT 的 3D 音频可视化 shader。`getLevel`、`logisticAmp`、`getPitch` 和 `getVol` 从频谱中提取音量、频段和音高响应，再把这些特征映射到重复 3D box grid 的亮度、颜色和深度分布。没有音频纹理时核心效果会退化，因此它适合作为本地音频支持和 FFT 到空间布局映射的回归样本。
+
+学习要点：
+- `getLevel` 从 musicstream FFT texture 读取频谱 bin，是画面成立的核心输入。
+- `logisticAmp` 可把大动态范围音量压缩成可控灯光强度，避免低频直接爆亮。
+- `getPitch/getVol` 把频率区间聚合成音高、八度和整体音量，用于驱动 3D box grid。
+- 将频率与深度、格子 id 绑定，能把音频特征映射成有空间结构的霓虹灯阵。
+
+练习方向：
+- 第一阶段先验证音频输入链路。读取 musicstream FFT texture 的低频、中频、高频几个固定 bin，画成 2D debug bars，同时显示 `iChannelTime[0]`、bin index、采样坐标和 `hasSound` 状态。这个样本应作为本地音频支持的基础回归。
+- 第二阶段理解 FFT 动态范围。对同一组 bin 分别做线性映射、sqrt 映射、log 映射和 `logisticAmp` 压缩，保存同一段音乐下的对比视频。重点观察低频爆亮、弱音不可见、强拍过饱和和静音噪声底的问题。
+- 第三阶段提取音乐特征。实现 `getVol` 的整体音量、`getPitch` 的 octave 聚合、低中高频能量和瞬时峰值保持，分别画成 2D 仪表。学习者应先知道 shader 里可用的音乐量是什么，再把它们映射到 3D 场景。
+- 第四阶段搭建重复 3D box grid。先用固定亮度显示空间结构，再把每个格子的深度、hash id、octave 分组或径向距离映射到不同频段。目标是验证“音频特征 -> 空间位置”的可读性，而不是单纯让所有盒子跟着节拍闪。
+- 第五阶段比较映射策略。把 octave 聚合结果分别映射到颜色、亮度、box 尺寸、z 方向偏移、emissive bloom 和雾强度，记录哪种映射最容易被观众读出节奏、音高或低频冲击。不同音乐类型应分别测试。
+- 第六阶段处理时间平滑。加入 attack/release、峰值保持和短时平均，比较无平滑、过度平滑和合适平滑下的运动质感。音频可视化的关键不是“实时采样”，而是把音乐变化变成视觉上可读的节奏。
+- 第七阶段测试无音频 fallback。模拟无权限、未加载、静音、暂停和浏览器限制，验证画面是否降级为可理解的空间结构，并在前端标记 live FFT、fallback 或静音状态。这个练习直接服务当前工程的音频通道质量。
+- 第八阶段形成可迁移模板。把音频输入、特征提取、动态范围压缩、空间映射、时间平滑和无音频 fallback 分成六个模块；未来可迁移到粒子喷发、隧道、体积光、UI 仪表和音乐交互装置。
+
+## 学习拆解与前端展示补充
+
+- 增加 FFT-input monitor。显示 `iChannelTime[0]`、hasSound、低/中/高频 bin、FFT texture row、采样坐标和 musicstream 加载状态。
+- 做 feature-extraction panel。拆出 `getLevel`、`getVol`、`getPitch`、octave 聚合、瞬时峰值、平滑前后值和 `logisticAmp` 压缩曲线。
+- 建 3D-grid mapping debugger。显示重复 box grid 的 cell id、depth、hash frequency assignment、对应 FFT bin、亮度、颜色和 bloom 贡献。
+- 做 audio-fallback lab。对比 live musicstream、静音、未授权/未加载、冻结音频、synthetic spectrum 和 fallback 空间结构，作为本地音频支持回归。
+- 前端展示建议：提供 live FFT bars、frequency-to-depth mapping overlay、logistic compression curve、box-grid cell inspector、audio status badge、fallback switch、musicstream source link 和“真音频驱动 3D 霓虹灯阵非普通随机闪烁”提示。
 
 ## 质量审计记录
 

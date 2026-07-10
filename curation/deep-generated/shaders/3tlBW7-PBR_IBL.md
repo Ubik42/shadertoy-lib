@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000138-3tlBW7-PBR_IBL
 thumbnail: assets/love-top-1000/000138-3tlBW7-PBR_IBL/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_mit
-draft_source: curation/generated/shaders/3tlBW7-PBR_IBL.md
 ```
 
 ## 视觉判断
@@ -77,7 +76,7 @@ PBR + IBL 是一个在 Shadertoy 中实现完整 PBR/image-based lighting 管线
 - 这是教学/实验型 PBR 管线，不等同于完整引擎 renderer；迁移时应优先复用算法结构，而不是逐行照搬 Shadertoy buffer 布局。
 - License 为 MIT，适合后续作为工程参考，但仍应保留作者和来源信息。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 截图保存 BufferB 的 environment/SH 输出和 BufferC 的 specular atlas/BRDF LUT，作为 PBR 预计算教学材料。
 - 用不同 cubemap 输入验证照明缓存是否正确刷新。
@@ -108,11 +107,35 @@ PBR + IBL 是一个在 Shadertoy 中实现完整 PBR/image-based lighting 管线
 - 对 AI 检索很有价值的关键词是：split-sum IBL、spherical harmonics irradiance、GGX prefilter、BRDF integration LUT、roughness atlas、anisotropic BRDF、triplanar detail normal。
 - 迁移到引擎时应保留算法结构，重写资源布局；Shadertoy 版 atlas 和左上角状态像素是环境约束下的工程技巧，不是通用 API 设计。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/3tlBW7-PBR_IBL.md`
-- Local folder: `assets/love-top-1000/000138-3tlBW7-PBR_IBL`
-- Thumbnail: `assets/love-top-1000/000138-3tlBW7-PBR_IBL/thumbnail.jpg`
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
+
+学习说明：
+
+PBR + IBL 是一个在 Shadertoy 中实现完整 PBR/image-based lighting 管线的材质实验。它用 BufferB 预计算 diffuse spherical harmonics，用 BufferC 预计算 specular prefiltered environment maps 和 BRDF integration LUT，再在 Image pass 中渲染一组不同材质球。知识库里应把它作为“如何在 shader toy 环境里拆分 PBR 预计算 pass”的高价值工程案例。
+
+学习要点：
+- 把 diffuse IBL 和 specular IBL 预计算拆进独立 buffer，可避免 Image pass 每帧重复昂贵积分。
+- spherical harmonics 适合缓存低频漫反射环境光；prefilter atlas + BRDF LUT 适合缓存不同 roughness 下的高频镜面反射。
+- BufferB 同时保存 equirectangular environment map 和 SH 数据，BufferC 再基于它生成 specular 数据，是一个清晰的多 pass 数据依赖示例。
+- 在 Shadertoy 里可以用少量像素存全局矩阵/状态，用整张 buffer 的其他区域存 atlas 或 LUT。
+
+练习方向：
+- 第一阶段只实现直接光 `BRDF()`，把 GGX `distribution()`、Smith `geometry()` 和 `fresnelSchlickRoughness()` 分别可视化。先确认 NdotV、NdotL、roughness、metallic 的基础行为。
+- 第二阶段在 Buffer B 中从 cubemap 生成 equirectangular 环境图，并把 diffuse spherical harmonics 写入少量状态像素。单独显示环境图和 SH 系数像素，理解 buffer 同时可存图像和全局数据。
+- 第三阶段在 Buffer C 中用 Hammersley + `importanceSampleGGX()` 生成 roughness prefilter atlas，同时生成 split-sum `integrateBRDF()` LUT。把不同 roughness 行/块单独放大检查 seam。
+- 第四阶段 Image pass 的 `getIrradiance()` 逐步接入直接光、SH diffuse、prefiltered specular、BRDF LUT、energy compensation 和 tone mapping。每接一层保存材质球对照。
+- 第五阶段做材质矩阵：dielectric、metal、rough plastic、mirror、anisotropic 五类球，每类单独显示 direct/IBL diffuse/IBL specular 三个贡献。
+- 第六阶段替换 cubemap 并触发重算，检查 BufferB/BufferC 缓存刷新、roughness atlas seam 和非 HDR cubemap 的亮度补偿。
+- 第七阶段把 Shadertoy 状态像素/atlas 布局和常规引擎的 irradiance map、prefilter map、BRDF LUT 对照。说明这是同一管线在受限环境里的打包方式。
+- 第八阶段保留 MIT 来源和工程边界：cubemap 非 HDR、atlas 布局特定、状态像素特定；教学重点是 split-sum IBL 数据依赖，不是照搬成通用渲染 API。
+
+- 增加 PBR 预计算数据流图。显示 Buffer A 相机/重算标记、Buffer B equirectangular env + SH pixels、Buffer C prefilter atlas + BRDF LUT、Image `getIrradiance` 的依赖链。
+- 做直接光 BRDF inspector。分别显示 GGX NDF、Smith geometry、Fresnel、NdotV/NdotL、roughness、metallic、F0 和 Cook-Torrance 直接光贡献。
+- 建 IBL 缓存查看器。放大 Buffer B 的环境投影、SH 系数状态像素、Buffer C 的不同 roughness prefilter atlas、BRDF integration LUT 和 atlas seam。
+- 做材质贡献矩阵。对 dielectric、metal、rough plastic、mirror、anisotropic 五类球分别显示 direct、SH diffuse、prefiltered specular、BRDF LUT、energy compensation 和 tone-mapped final。
+- 前端展示建议：提供 PBR-pass dependency graph、BRDF-term visualizer、SH/prefilter/LUT atlas viewer、material-contribution matrix、cubemap-change recompute indicator、MIT badge 和“Shadertoy 打包版 IBL 管线非通用引擎 API”提示。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000122-Msf3WH-Noise_-_simplex_-_2D
 thumbnail: assets/love-top-1000/000122-Msf3WH-Noise_-_simplex_-_2D/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_simplex_noise_2d
-draft_source: curation/generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md
 ```
 
 ## 视觉判断
@@ -66,12 +65,49 @@ draft_source: curation/generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：优先级 95；这是基础程序信号章节中非常重要的 simplex noise 最小样本。
+- 入库理由：优先级 95；这是基础程序信号章节中非常重要的 simplex noise 最小样本。
 - 视觉复查：缩略图为左右分屏灰度噪声，左侧高频单层，右侧四 octave fBM，竖线分隔。
 - Pass / 状态结构：单 Image pass，无外部输入、无 buffer feedback。
 - 源码关键点：`hash`、`noise`、`K1/K2`、三顶点 offset、`h*h*h*h` 权重、右侧四 octave fBM 是阅读主轴。
 - 资源判断：没有模型、贴图、音频或视频资源；完全由 GLSL 程序生成。
 - 后续可扩展笔记：拆成“simplex skew lattice”“gradient contribution weighting”“single octave vs fBM”“noise function licensing and reuse”四个技术卡。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿。难度 1，定位：教程样本。
+
+学习说明：
+
+二维 simplex noise 与四层分形噪声教学案例。它用极短 GLSL 展示 simplex lattice 的 skew/unskew、三角形顶点梯度插值和 `h^4` 权重衰减，并用左右分屏比较单层高频噪声与四 octave fBM 的视觉差异。适合作为程序纹理、云雾、水面和地形扰动的基础函数条目。
+
+学习要点：
+- Simplex noise 的核心是 skew lattice、选择 simplex 三角形、顶点梯度点乘和紧支撑权重。
+- 单 octave 可用于高频粗糙度、扰动和细节；多 octave fBM 更适合云、烟、地形和材质底色。
+- fBM 每层用旋转/缩放矩阵更新坐标，可以减少明显轴向重复。
+- 基础噪声函数最好无纹理依赖，便于复制到其他 shader、离线工具或生成器中。
+
+练习方向：
+- 先只实现 `hash`，把整数格点映射到二维梯度方向并可视化方向分布；确认梯度不是明显偏向某几个轴向，否则后续噪声会有方向性纹路。
+- 推导 simplex skew：显示原始方格、skew 后的 simplex cell，以及当前点到三个顶点的 offset；把“选中哪个三角形”单独用颜色显示出来。
+- 实现三个顶点的 `h^4 * dot(offset,gradient)` 贡献，分别显示每个顶点权重、梯度点乘和最终噪声；这样能看清紧支撑权重如何让噪声局部化。
+- 做左右分屏：左边单 octave simplex，右边 4 octave fBM；每层用旋转/缩放矩阵减少轴向重复，并分别输出每一层 octave。
+- 改变频率、振幅衰减、lacunarity 和 octave 数，观察云雾、粗糙度、地形底纹、水面扰动需要的噪声尺度差异。
+- 与 value noise、Perlin-style gradient noise、Voronoi 做一张比较表：连续性、方向感、计算成本、是否适合 fBM、是否需要纹理。
+- 把函数抽成可复用工具时补上输入缩放、seed 变体和返回范围说明；基础噪声函数的接口越清楚，后续 shader 越容易调。
+- 保留 MIT license 说明；这条应作为程序信号工具箱基础函数，而不是按单张视觉效果分类。
+- 做函数统计测试：采样大量点，记录最小值、最大值、均值、方差和直方图，确认返回范围和偏置。噪声函数作为工具必须知道数值范围。
+- 增加 aliasing 实验：频率从 1 到 128 逐级提高，在静态和动画采样下观察闪烁，并记录什么时候需要降频、mipmap 纹理噪声或解析导数策略。
+- 写一个 tileable/periodic 需求说明：本实现不是周期噪声，不能直接做无缝循环纹理；如果要做 atlas、环形动画或重复材质，需要另写周期版本。
+- 做 fBM octave contribution 图：每层 octave 单独显示，再显示累积结果和归一化结果。很多自然纹理问题来自 octave 权重不清楚。
+- 前端工具页建议允许复制 MIT 许可说明、函数签名、返回范围和典型参数 preset。基础函数条目应该服务后续 shader 改写。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为程序信号工具箱的 simplex noise 基础页。前端要允许查看 MIT 许可、函数签名、返回范围和参数 preset。
+- Simplex 几何要可视化：原始方格、skew cell、三角形选择、三个顶点 offset、梯度方向和 `h^4` 权重。
+- 数值统计要显示：最小值、最大值、均值、方差、直方图和是否有偏置。
+- fBM 要分层：单 octave、每层贡献、旋转/缩放矩阵、累积结果、归一化结果和 aliasing 高频测试。
+- 前端展示建议：做成“2D Simplex Noise 工具页”，包含 simplex lattice 动画、octave contribution、value/Perlin/Voronoi 对照、周期噪声需求说明和 MIT 复用信息。
 
 ## 质量审计记录
 

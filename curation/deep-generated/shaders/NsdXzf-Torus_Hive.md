@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000115-NsdXzf-Torus_Hive
 thumbnail: assets/love-top-1000/000115-NsdXzf-Torus_Hive/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_hex_torus_hive_glow_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -123,6 +122,36 @@ vec3 rd = normalize(vec3(0.,0.0,1.));
 `abs(abs(q)-.6)-.3` 是第二个教学点。它在截面空间里做双层折叠，把一个管截面分裂成层叠槽线，配合 hex norm 后产生类似蜂巢/折纸/硬表面边框的结构。这个公式可以和 KIFS 章节的 abs 折叠互相引用：这里折叠的不是整个空间，而是 torus 的局部截面。
 
 `g1` glow 要作为短代码技巧讲清楚。它在 SDF 采样过程中按到中心球距离累积亮度，效果直接，但会让 SDF 带副作用。手册里可以把它定位为小 demo 的发光捷径；如果扩展成复杂 renderer，应改成独立体积/后处理累积，避免 normal/AO 多次调用 SDF 时污染 glow。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照。难度 2，定位：案例样本。
+
+学习说明：
+
+一个 hex metric torus hive shader。它用六边形范数 `hexa` 替代普通长度，构造出硬边蜂巢感的 torus/knot 截面；截面经过旋转和双层 abs 折叠形成多层沟槽；再与一个上下移动的发光球做并集，通过全局 glow 累积、AO、specular 和蓝紫配色形成等轴测发光装置。
+
+在学习地图里，它是“改变距离度量改变造型语言”的案例。普通 torus 一旦从 Euclidean length 换成 hex norm，就会从圆润甜甜圈变成蜂巢/折纸/硬表面结构。
+
+学习要点：
+- `hexa(p)` 是六边形范数，用它替换 `length(p)` 会把圆形 SDF 语言变成蜂巢、折纸和硬边截面。
+- `torus` 的主半径和截面都使用 hex metric，普通甜甜圈因此变成六边形层叠装置。
+- `abs(abs(q)-.6)-.3` 在 torus 局部截面里做双层折叠，制造嵌套槽线和台阶边。
+- `g1` 在 SDF 采样中按中心球距离累积 glow，是短 demo 的发光捷径，但会让 SDF 带副作用。
+- 固定正交相机、AO、specular 和蓝紫配色共同让它像等轴测发光雕塑，适合展示度量变化带来的造型差异。
+
+练习方向：
+- 第一阶段对比距离度量。用同一个圆、sphere 或 torus 公式分别使用 `length(p)` 与 `hexa(p)`，输出距离等值线和最终轮廓，观察欧氏度量与六边形范数如何把同一公式变成完全不同的造型语言。
+- 第二阶段把 torus 主半径和截面都替换成 hex metric。先做普通甜甜圈，再做六边形主环、六边形截面和二者都六边形的版本，比较圆润形体如何变成蜂巢、折纸和硬边装置。
+- 第三阶段在 torus 局部截面里加入 `abs(abs(q)-.6)-.3` 双层折叠。分层显示折叠前截面、第一层 abs、第二层 abs 和最终距离，观察嵌套槽线、台阶边和蜂巢感如何出现。
+- 第四阶段处理发光球与 union。把上下移动的中心球单独渲染，再与 torus hive 做并集，观察发光核心如何改变构图。随后把 `g1` glow 作为短 demo 技巧单独开关，记录 SDF 副作用对 normal/AO 多次采样的污染风险。
+- 第五阶段写一版无副作用替代方案。把 glow 改到独立体积采样或后处理累积中，比较维护性、成本和视觉差异。这个练习能说明短 shader 里的全局累积技巧如何工程化。
+- 最后用固定正交相机、AO、specular 和蓝紫配色做等轴测雕塑展示，并在章节中强调核心是“替换距离度量 + 局部截面折叠”。它不适合真实圆形 torus 截面需求，也不是完整物理光照案例。
+- 增加度量等值线对照。用同一组坐标同时显示 `length`、`hexa` 和最终 SDF 等值线，让读者直观看到“距离度量”如何改变形体轮廓。
+- 做局部截面折叠示意。输出 `q`、`abs(q)`、`abs(abs(q)-.6)-.3`、`hexa(q)-rs.y` 四个阶段，把蜂巢槽线从一句公式拆成可观察步骤。
+- 建 glow 副作用审计。分别在主 raymarch、normal 差分、AO 采样中统计 `SDF()` 调用对 `g1` 的额外累积，解释为什么短 demo 技巧不适合直接扩展。
+- 做相机模式对照。正交、透视、绕行三种相机下比较 hive 结构可读性，说明当前构图为什么像等轴测雕塑。
+- 前端展示建议：提供 metric compare、cross-section fold、sphere union/glow、side-effect warning、camera compare 和无副作用 glow 改写示意。
 
 ## 质量审计记录
 

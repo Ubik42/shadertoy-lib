@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000132-7cfGzn-Disco_Sun_Vortex
 thumbnail: assets/love-top-1000/000132-7cfGzn-Disco_Sun_Vortex/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_abstract_vortex_restricted
-draft_source: curation/generated/shaders/7cfGzn-Disco_Sun_Vortex.md
 ```
 
 ## 视觉判断
@@ -49,7 +48,7 @@ Pass 结构如下：
 - 几何含义较弱，主要是视觉公式，不适合当精确 raymarch 教学基础。
 - 高频点阵层在低分辨率或截图压缩下可能产生摩尔纹。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 做一版去掉点阵层的预览，单独观察 vortex raymarch。
 - 记录 palette 参数对视觉的影响，适合作为调色学习样本。
@@ -63,11 +62,38 @@ Pass 结构如下：
 
 它适合和严格 raymarch tunnel 区分：这里学习的是如何用很短的步长场和体积发光制造 demo 视觉，不是几何精确性。源码为 CC-BY-NC-SA-4.0，并基于 Abstract Shine，复用时要保留非商用和相同方式共享约束。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/7cfGzn-Disco_Sun_Vortex.md`
-- Local folder: `assets/love-top-1000/000132-7cfGzn-Disco_Sun_Vortex`
-- Thumbnail: `assets/love-top-1000/000132-7cfGzn-Disco_Sun_Vortex/thumbnail.jpg`
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线。辅助关联：空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期、风格化插画、海报、笔触与非真实感渲染。难度 3，定位：案例样本。
+
+学习说明：
+
+一个暖色抽象太阳涡旋。它用短步数 raymarch 在旋转圆柱场中累积 glow，再用 cosine palette、点阵干涉、中心光晕、暗角和 tanh 压缩做出 demo 风格的 disco sun tunnel。
+
+学习要点：
+- 这条是抽象 vortex glow/demoscene 风格案例，不是精确太阳、火焰或几何隧道。
+- march 场不是严格 SDF，而是圆柱约束、正弦扰动和深度旋转共同形成的步长场。
+- `p.xy` 随 `p.z` 与时间持续旋转，是 corkscrew/tunnel 空间感的核心。
+- 步长越小 `1/(s*.2)` 累积越亮，体积发光来自步长场而不是表面材质。
+- cosine palette、高频点阵、中心 glow、暗角和 `tanh` 高光压缩共同完成 disco sun 风格。
+
+练习方向：
+- 先禁用点阵、暗角、中心光晕和所有后处理，只保留 vortex march 场与 glow 累积；把它当“非严格 SDF 的抽象步长场”来读，观察圆柱约束、正弦扰动和步长变小时的亮度累积如何形成太阳隧道。
+- 调整 `p.xy` 随 `p.z` 与时间旋转的强度，分别保存无旋转、轻微旋转、强 corkscrew vortex 三版；记录空间感什么时候从普通 tunnel 变成拧转涡旋，以及过强旋转什么时候会让结构碎成噪声。
+- 分别输出步长 `s`、`1/(s*.2)` 类 glow 增量、累积 glow、cosine palette 后颜色和最终后处理结果；这样能看清画面的亮部不是表面材质命中，而是步长场中“靠近结构”的体积发光积分。
+- 给同一 glow 场换三套 cosine palette：暖色太阳、冷色等离子、霓虹 disco，并记录 palette 参数如何改变能量感、中心亮度和层次。学习重点是调色如何服务抽象效果，而不是追求物理太阳颜色。
+- 逐项加入/移除 `tanh` 高光压缩、vignette、中心 glow 和高频点阵层，比较亮部是否可控、边缘是否聚焦、点阵是否产生摩尔纹。最后标注 CC BY-NC-SA-4.0 与衍生来源，说明它适合学抽象能量后期，不适合当精确 raymarch 几何基础。
+- 做高频层安全范围测试：把点阵频率、强度和 time gate 分别扫描，在 720p、1080p 和缩略图尺寸下记录摩尔纹。抽象 shader 常见问题不是公式不酷，而是缩放后变脏。
+- 加一个“音乐响应占位”练习：不用真实音频也先把中心亮度、旋转速度、点阵强度抽成三个外部参数。这样未来接 audio texture 时能控制视觉层，不会把所有变量都直接跟着音量乱跳。
+- 把它和严格 SDF tunnel 放在对照页：同样有“进入中心”的空间感，本例靠 glow 积分和后处理，严格 tunnel 靠表面命中、法线和材质。这个对照能帮助学习者分清抽象体积感和几何隧道。
+
+## 学习拆解与前端展示补充
+
+- 增加 vortex-step-field inspector。显示圆柱约束、正弦扰动、深度旋转后的 `p.xy`、步长 `s`、`1/(s*.2)` glow 增量和 20 步累计结果。
+- 做 postprocess-layer teardown。逐层开关 cosine palette、中心 glow、高频点阵、time gate、vignette、亮度归一和 `tanh` 高光压缩。
+- 建 palette-experiment panel。用暖色太阳、冷色等离子、霓虹 disco 三组 palette 对照，观察同一 glow 场如何变成不同抽象能量语义。
+- 做 frequency-safety lab。扫描点阵频率和强度，在缩略图/720p/1080p 下记录摩尔纹、压缩脏污和可读性。
+- 前端展示建议：提供 step-field heatmap、glow accumulation graph、palette presets、postprocess toggles、dot-pattern frequency tester、audio-reactive parameter placeholders、CC BY-NC-SA badge 和“抽象 vortex glow 非精确太阳/火焰/隧道几何”提示。
 
 ## 质量审计记录
 

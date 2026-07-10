@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000166-XdtSDH-Candy_Crush
 thumbnail: assets/love-top-1000/000166-XdtSDH-Candy_Crush/thumbnail.jpg
 render_sample: artifacts/render-samples/XdtSDH-Candy_Crush.png
 deep_status: reviewed_visual_and_code_match3_buffer_game_musicstream_metadata
-draft_source: curation/generated/shaders/XdtSDH-Candy_Crush.md
 ```
 
 ## 视觉判断
@@ -76,12 +75,38 @@ Image pass 是纯渲染层。它有 `DrawCandy0` 到 `DrawCandy4` 等函数绘�
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：P1；它是 top 1000 中少见的完整交互棋盘游戏，适合补入“反馈 buffer 状态机 / shader 小游戏”章节。
+- 入库理由：高优先级；它是 top 1000 中少见的完整交互棋盘游戏，适合补入“反馈 buffer 状态机 / shader 小游戏”章节。
 - 视觉复查：10 x 8 糖果棋盘、彩虹云背景、goal/moves/score 面板和多种糖果形状，目标是可玩的 match-3 游戏界面。
 - Pass / 状态结构：Buffer A 保存棋盘、鼠标、动画、分数和状态机；Buffer B 并行计算横纵匹配；Buffer C 聚合全局匹配结果；Image 绘制糖果、背景、爆炸和 UI。
 - 源码关键点：`mCellId` / `mCellPos` / `mState` 固定像素内存，`CalculateSelectedCells` 做鼠标到棋盘映射，`Switch` 交换相邻糖果，`DoKill` 消除淡出，`DoRefill` 下落补充，Image pass 的 `DrawCandy*` 系列绘制表现层。
 - 资源判断：没有模型资源；视觉主体和 UI 均为程序绘制。外部输入包括背景 texture 和 cubemap 反射；shader.json 虽声明 `musicstream`，但源码未采样 `iChannel3` / `iChannelTime[3]`，音乐只是页面配乐元数据。
 - 后续可扩展笔记：拆成“Shadertoy 反馈 buffer 当内存”“match-3 状态机”“GPU 棋盘匹配检测”“shader UI 与糖果绘制”四个教学条目。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿。难度 5，定位：综合案例。
+
+学习说明：
+
+一个把完整 Candy Crush 式消除游戏塞进 Shadertoy 多 pass 的案例。它用 Buffer A 当游戏内存和状态机，Buffer B 并行检测横纵匹配，Buffer C 聚合全局匹配结果，Image pass 绘制糖果、棋盘、背景和 UI。适合学习 Shadertoy 中如何用反馈 buffer 做交互游戏、棋盘逻辑和小型状态机。
+
+学习要点：
+- 反馈 buffer 可以作为结构化内存，适合保存棋盘、粒子、简单实体、分数和输入历史。
+- 复杂交互 shader 应把逻辑 pass 和绘制 pass 分开，Image pass 只负责表现会更容易维护。
+- 局部匹配检测适合并行写入中间 buffer，全局决策再用聚合 pass 完成。
+- 动画状态最好保存起点、终点、开始时间、持续时间，而不是每帧只保存当前位置。
+- Buffer A 的固定像素区就是 match-3 游戏内存：棋盘、选择、分数、步数、目标、胜负和动画都从这里读写。
+- shader.json 的 musicstream 只是页面配乐元数据，游戏逻辑和画面不依赖音频采样。
+
+练习方向：
+- 第一阶段把 10x8 棋盘初始化为糖果 id 色块，只显示 Buffer A 的 `mCellId`、`mCellPos` 和固定像素内存区，确认棋盘、选择、分数、步数和状态机的存储布局。
+- 第二阶段模拟一次固定相邻交换：脚本化写入 `mSelected0/1`，逐帧观察 Idle、Switch、Switch Back、Kill、Refill 等状态迁移，记录每个状态读写了哪些 buffer 字段。
+- 第三阶段单独显示 Buffer B 的横向/纵向连续数量，用颜色标出三连以上格子，再测试边界、四连、五连和 L/T 形组合，确认并行局部匹配的覆盖范围。
+- 第四阶段用 Buffer C 聚合全局匹配结果，再让 Buffer A 决定消除、补充或回到 Idle；同时输出“是否还有匹配”“最高匹配长度”“消除范围”三个调试值。
+- 第五阶段恢复 Image pass 的糖果形状、爆炸、背景和 UI，把表现层函数与游戏状态字段逐一对应，避免把 shader UI 绘制和 match-3 逻辑混在一起讲。
+- 第六阶段为本地 renderer 做 warm-up、固定随机种子和鼠标输入回放测试，记录从蓝灰背景到可玩棋盘需要多少帧和哪些输入事件。
+- 第七阶段检查 musicstream 元数据与源码采样路径，明确音乐只是页面配乐元数据，不纳入游戏逻辑依赖，也不代表当前画面有音频响应。
+- 第八阶段把它归为 shader 内完整 match-3 小游戏：反馈 buffer 结构化内存、逻辑 pass、匹配聚合 pass、绘制 pass 四层分开学习。
 
 ## 质量审计记录
 

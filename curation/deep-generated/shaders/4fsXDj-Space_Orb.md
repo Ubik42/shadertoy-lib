@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000128-4fsXDj-Space_Orb
 thumbnail: assets/love-top-1000/000128-4fsXDj-Space_Orb/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_stylized_space_orb
-draft_source: curation/generated/shaders/4fsXDj-Space_Orb.md
 ```
 
 ## 视觉判断
@@ -49,7 +48,7 @@ Pass 结构如下：
 - 鼠标旋转本质是采样偏移，不是完整球面姿态控制。
 - 噪声纹理只作为细节后处理，不提供真实星图或地貌数据。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 做 terrain/cloud/cloud shadow 三层拆分图。
 - 与 Protoplanet 对照：一个是 crater height sphere，一个是 toon 2D orb。
@@ -63,11 +62,37 @@ Pass 结构如下：
 
 Image pass 是这条完成度的另一半。它读取 Buffer A 后叠两层 `blur()`，把蓝色边缘和亮部扩成 glow，再加 vignette、ACES tone mapping 和 `iChannel1` 细噪声。教学时应和 `Protoplanet` 对照：`Protoplanet` 是高度场 crater 影响法线的球体材质，这条是 2D/toon compositing + 后处理发光，更适合作 UI/插画式行星生成。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/4fsXDj-Space_Orb.md`
-- Local folder: `assets/love-top-1000/000128-4fsXDj-Space_Orb`
-- Thumbnail: `assets/love-top-1000/000128-4fsXDj-Space_Orb/thumbnail.jpg`
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：核心样本。
+
+学习说明：
+
+一个 2D 风格化行星 renderer。Buffer A 用球面坐标、domain-warped FBM、分层阈值和云影生成 toon planet；Image pass 做 blur glow、暗角、ACES 和噪声，得到发光太空球体。
+
+学习要点：
+- 对行星贴图做 posterize/floor，可以快速得到 toon 地貌。
+- 云层和云影用同一噪声的偏移采样，能低成本制造厚度感。
+- 2D sphere coordinate mapping 足以做风格化行星，不必完整 3D raymarch。
+- 后处理 blur + atmosphere mask 是塑造太空发光边缘的关键。
+
+练习方向：
+- 用屏幕空间圆形 mask 和球面坐标映射生成可拖动的行星采样区域，先输出经纬线、mask 和鼠标偏移调试图。这个行星不是完整 3D 球体，而是在圆盘内近似恢复球面采样坐标；先看经纬线能确认映射是否稳定。
+- 对地貌高度做 posterize/floor，生成 toon 风格陆海分块，而不是追求真实地形数据。风格化行星需要清晰色块和层次，过于连续的噪声会削弱插画感。
+- 用同一组 domain-warped fBM 生成云层和云影，只改变偏移、阈值和透明度，观察低成本厚度感。云和云影来自相关噪声，能保持空间关系；偏移后会像云层投在地表上，而不是两张无关图案。
+- 在 Image pass 中叠 atmosphere mask、blur glow、ACES 和暗角，并逐项关闭后处理对比边缘发光变化。行星太空感很大程度来自边缘大气、外发光和 tone mapping，Buffer A 只是生成表层图案。
+- 与完整 3D 行星 raymarch 或带 crater height 的行星对照，标明本例是 2D orb 近似。它适合 UI、插画、头像和轻量太空背景，不适合近距离绕飞或真实地貌模拟。
+- 前端交互说明中写清鼠标旋转本质是采样偏移，不是完整球面姿态控制；噪声纹理只是风格细节。分类应归为 stylized screen-space planet pipeline。
+- 增加球面坐标调试。显示圆盘 mask、近似球面坐标 `sp`、鼠标偏移后的采样坐标、经纬线和背面阴影，让学习者确认“拖动行星”其实是在移动纹理采样空间。
+- 做 terrain posterize 阈值表。列出深海、浅海、陆地、植被、雪/高亮的 terrain 范围、smoothstep 宽度和最终颜色，说明 toon 地貌靠离散分层而非真实地形。
+- 做云层与云影联动实验。固定 terrain，只改变 cloud coverage、cloud shadow offset、透明度和模糊半径，观察云影如何制造低成本厚度感。
+- 做后处理贡献矩阵。分别关闭 blur glow、atmosphere、vignette、ACES、细噪声和星点，记录哪一层负责太空感、哪一层负责插画感、哪一层只做镜头包装。
+- 前端学习页建议提供 Buffer A 表层分解和 Image pass 后处理分解两个面板，用户拖动鼠标时同步显示采样偏移、云影偏移和边缘 glow mask。
+- 增加 screen-space sphere inspector。显示圆盘 mask、近似球面坐标 `sp`、鼠标拖拽偏移 `spm`、经纬线、背面阴影和边缘 atmosphere mask。
+- 做 terrain/cloud posterize 面板。列出 terrain 噪声、posterize 阈值、深海/浅海/陆地/植被颜色、cloud coverage、cloud shadow offset 和最终表层合成。
+- 建 Buffer A / Image pass 对照。分别展示行星表层、星点、外发光、blur glow、vignette、ACES、细噪声和最终输出，避免把后处理误认为表面纹理。
+- 做交互边界提示。拖拽时显示采样偏移、不是完整 3D 姿态；与 crater height sphere、真实 3D 行星 raymarch 和 cubemap 星球做对照。
+- 前端展示建议：提供 sphere-coordinate viewer、terrain-posterize table、cloud-shadow linkage panel、BufferA/Image split preview、drag-sampling debugger 和“2D 插画式行星非完整 3D 星球模拟”提示。
 
 ## 质量审计记录
 

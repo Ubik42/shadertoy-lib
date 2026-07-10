@@ -47,11 +47,44 @@ deep_status: reviewed_visual_and_code
 
 黑体反射部分不要误读成真实火焰。代码只是用反射向量采样移动噪声纹理，再结合曲率送入 `blackbodyPalette`，给高曲率位置加微弱橙红 afterglow。教学上可以把它作为“物理概念启发的艺术近似”，而不是 physically based fire reflection。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：SDF lattice、三轴管线、smooth min、triplanar texture、函数 bump、曲率、blackbody afterglow。
 - 可在手册中拆出 `map` 的三段组合，展示大结构和细孔洞如何混合。
 - 输入纹理应在前端索引里保留，因为材质观感严重依赖 iChannel0/iChannel1。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、PBR、BRDF、粗糙度与金属度。难度 4，定位：核心样本。
+
+学习说明：
+
+一个 raymarched 钢铁晶格通道。它用三轴距离组合生成互穿管线，再加三向纹理投影、bump、AO、软阴影和黑体调色，得到暗红工业金属结构。
+
+学习要点：
+- `length(p.xy)`、`length(p.yz)`、`length(p.xz)` 的 smooth min 能快速构造三轴互穿管线，是 steel lattice 的大形。
+- 大尺度 `mod(p,2.)` 管线和小尺度 `mod(p,.5)` 孔洞场叠加，再用 `sqrt(x1*x1+x2*x2)-r` 合成出密集工业结构。
+- 三向投影纹理适合没有 UV 的 SDF 金属表面，能避免单一平面投影在曲面上拉伸。
+- 函数式 bump、AO、soft shadow、曲率和 specular 共同塑造粗糙金属层次；几何本身并不复杂。
+- `blackbodyPalette` 是受黑体色启发的 afterglow 调色，主要用于曲率/反射热光，不代表真实火焰或高温辐射。
+
+练习方向：
+- 第一阶段只做大尺度重复单元。用 `mod(p, 2.0) - 1.0` 把空间折回一个 cell，分别显示 `length(p.xy)`、`length(p.yz)`、`length(p.xz)` 三套圆管距离；确认钢铁晶格的大形来自三轴互穿管线，而不是复杂 mesh。
+- 第二阶段练习 smooth min 组合。把三套管线用 smooth min 合并，单独调管半径、平滑半径和 cell 旋转；观察平滑过大会让结构像融化的有机体，平滑过小则更像硬切机械管道。
+- 第三阶段加入小尺度孔洞场。再叠一个 `mod(p, 0.5)` 的细重复空间，用 `sqrt(x1*x1+x2*x2)-r` 或类似组合把大管线和细孔洞合成 lattice；对比只保留大管线、只保留细孔、两者叠加三种画面，理解尺度层级如何建立工业复杂度。
+- 第四阶段建立材质前的 debug。先输出 distance、normal、curvature、step count 和 AO，不开纹理；这样可以判断结构是否真的成立，避免被红色调色和 bump 掩盖几何问题。
+- 第五阶段给无 UV 表面加三向投影。实现 `tex3D`，用法线权重在 XY/YZ/XZ 三个平面混合纹理，再故意切换为单平面投影比较拉伸；这一步是学习 SDF 表面贴图的重要案例。
+- 第六阶段加入函数式 bump。先只看扰动法线和高光变化，再恢复 AO、soft shadow、specular 和曲率；区分“几何管线厚度”和“材质表面粗糙度”分别在哪里起作用。
+- 第七阶段拆 blackbody-inspired afterglow。把反射噪声、曲率、边缘高光分别送入调色函数，观察红色热光更多是艺术化后期/材质层，不代表真实燃烧、熔融或物理黑体辐射。
+- 最后做工程化改写练习：把 `map` 拆成大晶格、小孔洞、材质投影、后处理调色四个开关模块，方便以后复用其中的三轴 lattice 结构而不用继承整套暗红风格。
+
+## 学习拆解与前端展示补充
+
+- 增加 lattice-SDF construction viewer。分层显示大尺度 `mod(p,2)-1`、三轴 `length(p.xy/yz/xz)` 管线、smooth min、细尺度 `mod(p,.5)` 孔洞和最终合成距离场。
+- 做 triplanar-material inspector。展示 `tex3D` 的 XY/YZ/XZ 三向采样、法线权重混合、单平面投影拉伸对照和外部纹理对金属表面观感的影响。
+- 建 bump-curvature-shading panel。分别输出函数式 bump、扰动法线、AO、soft shadow、curvature、specular 和边缘反射，让几何复杂度与材质复杂度分开看。
+- 做 blackbody-afterglow 对照。把反射噪声、曲率、高光和 `blackbodyPalette` 单独显示，说明红色热光是艺术化材质层而非真实火焰模拟。
+- 前端展示建议：提供 large/small lattice toggles、SDF distance debug、triplanar texture split、bump/curvature/AO tabs、blackbody palette controls、texture dependency badges、license-unknown badge 和“SDF 钢铁晶格非火焰效果”提示。
 
 ## 质量审计记录
 

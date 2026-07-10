@@ -47,11 +47,43 @@ deep_status: reviewed_visual_and_code
 
 教学上它适合说明“体积感可以由离散符号场累积出来”。变量 `M` 同时控制步进距离和亮度分母，靠近字符笔画时亮度快速升高；`exp(A*.1)` 提供沿程衰减。手册中应保留它的技巧价值，但明确不要模仿其变量复用风格写生产代码。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：code golf、Matrix tunnel、glyph texture、discrete grid、short raymarch、emissive accumulation。
 - 手册中建议把 399 字符版和注释中的 499 字符展开版一起讲。
 - 前端可标注“依赖 iChannel0 字符纹理”，用于解释本地预览差异。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧。辅助关联：Shader 内应用、小游戏、GUI 与文字系统、火焰、极光、闪电、等离子与能量线、纹理、Cubemap、视频与外部媒体。难度 3，定位：案例样本。
+
+学习说明：
+
+一个 399 字符 Matrix 隧道。它把 3D 空间折叠成推进中的离散字符网格，用纹理 alpha 作为字形遮罩，再沿射线累积绿色发光字符。
+
+学习要点：
+- 这篇是短代码阅读训练：空间折叠、离散格点、字符纹理 alpha 和发光累积被压缩在 399 字符里。
+- 射线空间随时间旋转和前进，`p.y = abs(abs(p.y)-1.)` 把上下区域折叠成对称字符通道。
+- `ceil(p*4.)` 把连续 3D 空间离散为格点，hash 决定每格字符偏移、亮度和绿色主题色。
+- `iChannel0` 的 alpha 提供 glyph mask，因此它不是 shader 内字体构造案例，而是字符纹理驱动的体积符号场。
+- `M` 同时影响步进距离、遮罩和亮度分母；越接近字符笔画，累积亮度越强。
+- `exp(A*.1)` 提供沿程衰减，让字符隧道有消失点和雾化深度。
+- 变量复用是 code-golf 价值，不应照搬为工程代码。
+
+练习方向：
+- 第一阶段读展开版。先把注释里的展开版转写为 `raySetup`、`cellHash`、`glyphMask`、`accumulateGlow` 和 `fogFade`，给每个压缩变量恢复单一职责。
+- 第二阶段建立纯色格点版本。用纯色格点替代 glyph texture，确认 `ceil(p*4.)` 离散空间、hash 字符偏移和 cell 亮度分配的作用。
+- 第三阶段接回 glyph alpha。只输出 `iChannel0` 的 alpha 字形 mask，检查字符纹理缺失、alpha 通道错误或 sampler 坐标缩放不一致时的退化效果。
+- 第四阶段拆空间运动。分别关闭空间折叠、沿程衰减、相机旋转和绿色相位色，观察对称通道、消失点深度、运动方向和主题色分别来自哪里。
+- 第五阶段拆 `M` 的多职责。把 `M` 对步进距离、遮罩和亮度分母的作用拆成独立变量，说明 code golf 如何用变量复用压缩视觉逻辑。
+- 第六阶段写非压缩教学版。保留同样画面但避免多职责变量，并在旁边保留 399 字符版，供短代码阅读训练对照。
+- 第七阶段替换 glyph atlas。换成数字、片假名、ASCII、符号四套 atlas，观察视觉主题如何受字形资源影响。
+- 第八阶段写工程边界。迁移时把 glyph atlas 作为显式资源配置；短代码技巧只用于理解视觉压缩，不作为可维护 shader 模板。
+- 增加短码/展开版对照面板。左侧保留 399 字符原式，右侧按 `raySetup`、`spaceFold`、`cellHash`、`glyphMask`、`glowAccumulation` 展开，帮助读者逐行建立变量语义。
+- 做离散格点调试图。显示 `ceil(p*4.)` 前后的连续坐标、cell id、hash 字符偏移、绿色通道偏置和当前 glyph atlas 坐标，解释 Matrix 字符场不是随机噪声。
+- 建 glyph 资源诊断。输出 atlas alpha、采样 UV、缺纹理 fallback、字符尺寸和 mip/过滤状态，避免本地预览异常时把资源问题误判成算法问题。
+- 做发光累积剥离。分别显示 glyph mask、`M` 步进距离、`1/M/M` 亮度、`exp(A*.1)` 衰减和最终绿色 fog，说明短 raymarch 如何把字符堆成体积隧道。
+- 前端展示建议：提供原始短码、语义展开、cell grid、glyph atlas、glow accumulation、资源缺失 fallback 和 CC BY-NC-SA 授权提示。
 
 ## 质量审计记录
 

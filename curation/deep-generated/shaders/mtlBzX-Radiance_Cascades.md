@@ -8,7 +8,6 @@ source_url: https://www.shadertoy.com/view/mtlBzX
 local_folder: assets/love-top-1000/000184-mtlBzX-Radiance_Cascades
 thumbnail: assets/love-top-1000/000184-mtlBzX-Radiance_Cascades/thumbnail.jpg
 render_sample: artifacts/render-samples/mtlBzX-Radiance_Cascades.png
-draft_source: manual_code_visual_review
 deep_status: reviewed_visual_and_code_radiance_cascades_gi
 ```
 
@@ -82,11 +81,44 @@ Buffer B 的 SDF 让 raymarch 非常直接：沿 ray 走时，每一步读取 si
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：Radiance Cascades 属于现代实时 GI 重点算法；本地黑屏但源码结构完整，适合独立教学章节。
+- 入库理由：Radiance Cascades 属于现代实时 GI 重点算法；本地黑屏但源码结构完整，适合独立教学章节。
 - Pass / 状态结构：Common 定义 cascade 布局和 `cascadeFetch`；Buffer A 平滑鼠标；Buffer B 存 SDF + emissivity；Cube A 计算 radiance interval 并与上层 cascade / sky 合并；Image 插值 cascade 0 fluence。
 - 资源判断：无模型资源；cubemap 是 radiance cache，不是视觉资产。
-- 当前预览问题：需要多帧 cubemap feedback 和初始化 drawing；离线单帧不可信。
+- 预览边界：需要多帧 cubemap feedback 和初始化 drawing；离线单帧不可信。
 - 教学定位：放入“实时全局光照 / Radiance Cascades / 结构化纹理存储 / 交互 SDF 光源”章节。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积。辅助关联：法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、Shader 内应用、小游戏、GUI 与文字系统。难度 5，定位：参考样本。
+
+学习说明：
+
+这是一个把 Radiance Cascades 论文思路压进 Shadertoy 的交互式 2D 全局光照系统。它用 Buffer A/B 把鼠标笔刷变成 signed distance + emissivity 的可编辑场景，用 Cube A 把多层级、多方向 radiance interval 打包进 cubemap 并逐层合并，用 Image 从 cascade 0 插值得到屏幕 fluence。它的学习价值在于“算法数据结构如何映射到 Shadertoy pass 和纹理存储”，不是某个单独的光照公式。
+
+学习要点：
+- 用 cubemap 线性化结构化数据，可以在 Shadertoy 中模拟多层 cache。
+- 把交互输入拆为 lazy brush 和 SDF drawing，能让绘制、遮挡、发光都稳定。
+- Radiance Cascades 文档必须画清楚空间分辨率、方向分辨率和距离区间，否则调试会非常困难。
+- visibility 与 radiance 一起存储，可以表达“当前没命中，但远处仍可贡献光”。
+
+练习方向：
+- 第一阶段画 cascade 数据布局。标明每层空间分辨率、方向分辨率、距离区间、radiance interval 数量和 cubemap 线性化位置。
+- 第二阶段拆交互场景输入。Buffer A 做 lazy brush，Buffer B 写入 SDF 与 emissivity，分别显示笔刷轨迹、遮挡距离场和发光强度。
+- 第三阶段实现单层 radiance interval。Cube A 先只追一层，存储 radiance 与 visibility，输出命中距离、可见性和辐射值 debug。
+- 第四阶段逐层合并 cascade。加入上层 cascade 或 analytic sky contribution，显示合并前、合并后、只天空、只局部光四种结果。
+- 第五阶段 Image pass 只取 cascade 0。采样 cascade 0 的 fluence，再叠加高分辨率 SDF/emissivity 边缘，理解低频光照和高频几何边界的分离。
+- 第六阶段做直接光对照。用 brute force 2D ray cast 或少量方向积分做一张参考图，再和 cascade 0 输出比较，观察 radiance cascade 用空间/方向分辨率交换成本后会丢失哪些高频光影。
+- 第七阶段设计交互测试场景。分别画单点光、长条灯、狭窄遮挡缝、封闭房间和高亮小物体，记录每类场景在 cascade 合并中出现的漏光、延迟、ringing 和方向模糊。
+- 第八阶段做性能账本。列出每层 cascade 的 texel 数、方向数、ray 段数、cubemap face 占用和 pass 间依赖，解释为什么它更像“把 GI 数据结构塞进 Shadertoy”而不是普通后处理。
+- 第九阶段写 GI 边界。记录小点光 ringing、temporal lag、cubemap feedback 初始化和 2D 限制，避免把 Shadertoy demo 当成完整 3D 生产 GI。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是现代实时 GI 数据结构移植案例，应作为独立 Radiance Cascades 专题，而不是普通光照后处理。
+- 前端首屏应放数据流图：Buffer A lazy brush，Buffer B SDF/emissivity，Cube A radiance interval cache，Image cascade 0 fluence。
+- 调试视图建议：cascade 布局、cubemap 线性化地址、每层方向区间、visibility、radiance、上层合并、direct reference 和最终 fluence。
+- 预览边界：当前本地黑屏来自多帧 cubemap feedback、keyboard/mouse 和 settle 条件；页面应以算法结构和调试图为主，单帧截图不作为判断。
+- 前端展示建议：做成“Radiance Cascades 2D GI 实验页”，提供交互画笔、cascade inspector、temporal lag 说明和 ringing 测试场景。
 
 ## 质量审计记录
 

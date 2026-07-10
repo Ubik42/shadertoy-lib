@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000119-dlSGWD-RiverScape
 thumbnail: assets/love-top-1000/000119-dlSGWD-RiverScape/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_path_tracing_accumulation
-draft_source: curation/generated/shaders/dlSGWD-RiverScape.md
 ```
 
 ## 视觉判断
@@ -58,17 +57,11 @@ Pass 结构如下：
 - `map(p) == water(p)` 这种判断依赖浮点结果，逻辑上可读但不够稳健，改造时更适合显式返回材质 ID。
 - 没有 BVH 或真实几何资源，复杂场景扩展仍受 shader 内距离场成本限制。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 本地增加 progressive 预览帧数设置，保存 1/16/64/256 帧对比。
 - 把 `sampleWaterBSDF()` 和 `sampleRockBRDF()` 拆到水体/岩石材质专题。
 - 和海面、Seascape 类 shader 建立“水体：解析波浪 / raymarch / path tracing”对照。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/dlSGWD-RiverScape.md`
-- Local folder: `assets/love-top-1000/000119-dlSGWD-RiverScape`
-- Thumbnail: `assets/love-top-1000/000119-dlSGWD-RiverScape/thumbnail.jpg`
 
 ## 二次复查记录
 
@@ -79,6 +72,38 @@ Pass 结构如下：
 材质采样是第二个重点。`sampleRockBRDF()` 默认做 cosine hemisphere 漫反射，但会根据 `moisture(p)` 的结果以一定概率切到镜面反射，模拟潮湿岩面；`sampleWaterBSDF()` 用 Fresnel 在反射和折射之间随机选择，折射路径进入水下后用指数吸收让颜色快速变蓝绿/变暗。路径循环只有 3 次 bounce，却已经覆盖天空、太阳直接光、岩石反射和水体吸收。
 
 Buffer A 的 `mainImage()` 每帧做像素 jitter、景深和路径追踪，然后 `fragColor += texture(iChannel0, fragCoord/iResolution.xy)` 累加上一帧。Image pass 再用 `col / float(iFrame+1)` 平均并做 ACES 输出。手册中可把它和 `Mst3Wr La calanque`、`Buoy`、`Seascape` 放成水体对照：`Seascape` 强调解析海浪和实时镜头，`Buoy` 强调物体/水面交互，`RiverScape` 强调水体 BSDF 和路径累积。它的弱点是材质 ID 用 `map(p) == water(p)` 判断，改造时最好改成显式返回最近材质。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体。难度 5，定位：参考样本。
+
+学习说明：
+
+一个水体峡湾 progressive path tracer。它用程序 fractal 岩壁和噪声水面构造场景，在 Buffer A 中逐帧累积三跳路径追踪结果，支持岩石 BRDF、水面 Fresnel 反射/折射、吸收和简化太阳可见性，最终由 Image pass 做平均与 ACES 输出。
+
+学习要点：
+- Path tracing 放在 feedback buffer 中累积，Image pass 只做平均和 tone mapping，这是 Shadertoy progressive 渲染的典型结构。
+- 水面 BSDF 可以先用 Fresnel 随机选择反射/折射，再逐步扩展成更完整的水体模型。
+- 程序岩壁可以用 fractal 距离场 + slice + displacement 快速得到复杂自然形体。
+- 文档里必须标注累积逻辑，否则前几帧噪声很容易被误判为渲染失败。
+
+练习方向：
+- 第一阶段先搭距离场场景。实现 `fractal()` / `rock()` 岩壁距离场和 y=0 的 `water(p)` 水面距离，把 `map` 改成显式返回 `distance + materialId`，避免用 `map(p)==water(p)` 这类脆弱判断。
+- 第二阶段只做普通 raymarch 预览。关闭 path tracing，先渲染岩壁、水面、天空和相机路径，输出材质 id、法线和命中距离；确认峡湾构图和水面位置稳定。
+- 第三阶段写岩石 BRDF。实现 `sampleRockBRDF()`，默认 cosine hemisphere，按 `moisture()` 概率切到镜面反射；比较干岩、湿岩、强反射岩壁对光路和噪声的影响。
+- 第四阶段写水面 BSDF。实现 Fresnel 随机选择反射/折射，折射进入水下后叠加指数吸收；分屏显示反射路径、折射路径、吸收颜色和 Fresnel 概率。
+- 第五阶段组织 3 bounce pathtrace。限制反弹次数，分别调试天空 miss、jittered sun visibility、light scattering、水下吸收和岩壁间接光；记录每类贡献如何进入最终 radiance。
+- 第六阶段接入 progressive accumulation。Buffer A 自反馈累积 radiance/sample count，Image pass 做 `col/(iFrame+1)` 平均和 ACES 输出；保存 1/16/64/256 帧噪声对照，说明首帧噪声是预期属性。
+- 第七阶段和实时海面案例对照。把它与快速解析海面、Seascape、Moana 水体放在一起，明确 RiverScape 负责水体的路径追踪分支：BSDF、Fresnel、吸收和逐帧收敛。
+- 最后把它作为自然水体 path tracing 案例：程序岩壁只是场景载体，核心学习是水面 BSDF 与 progressive path tracing 如何协作。
+
+## 学习拆解与前端展示补充
+
+- 增加 progressive-pathtracing monitor。显示 Buffer A 单帧 radiance、累计帧数、self-feedback 累积、Image 平均、1/16/64/256 帧噪声对照和 ACES 输出。
+- 做 canyon-distance-field split。分层展示 `fractal/rock` 岩壁骨架、slice/displacement、`water(p)` 水面距离、显式 materialId 改写建议和普通 raymarch 预览。
+- 建 water-BSDF debugger。输出 Fresnel 反射/折射概率、反射路径、折射路径、水下 Beer 吸收、折射后颜色和三跳 pathtrace 中水面贡献。
+- 做 rock-BRDF-and-sun panel。展示 `sampleRockBRDF` 的 diffuse/mirror moisture 分支、jittered sun visibility、sky miss、light scattering 和 bounce 贡献表。
+- 前端展示建议：提供 frame-accumulation slider、rock/water material-id debug、BRDF branch visualizer、Fresnel reflection-refraction split、sample convergence comparison、single-frame-noise warning、license-unknown badge 和“水体峡湾 progressive path tracer 非实时解析海面”提示。
 
 ## 质量审计记录
 

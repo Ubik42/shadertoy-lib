@@ -8,7 +8,6 @@ source_url: https://www.shadertoy.com/view/4slGz4
 local_folder: assets/love-top-1000/000406-4slGz4-Demo_-_Volumetric_Lines
 thumbnail: assets/love-top-1000/000406-4slGz4-Demo_-_Volumetric_Lines/thumbnail.jpg
 render_sample: artifacts/render-samples/4slGz4-Demo_-_Volumetric_Lines.png
-draft_source: manual_code_visual_review
 deep_status: reviewed_visual_and_code_audio_volumetric_lines_restricted
 ```
 
@@ -77,11 +76,42 @@ deep_status: reviewed_visual_and_code_audio_volumetric_lines_restricted
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：Top 200 审计、render limited、真实 music 输入、体积线/节奏同步技术和严格版权限制；需要明确这是“可分析但不可复用素材”的样本。
+- 入库理由：Top 200 深读、渲染受限、真实 music 输入、体积线/节奏同步技术和严格版权限制；需要明确这是“可分析但不可复用素材”的样本。
 - Pass / 状态结构：单 Image pass。`freqs[16]` 从 music texture 的 FFT 行读取，`usqdLineSegment` 求 ray 到 3D 线段的最小平方距离和段内参数；`castRay` 迭代 128 段噪声折线，根据频段、线段位置和指数衰减累积发光体积线。主函数用 `iChannelTime[0]` 的 22.7、35.8、61.8、78、103、140、204、218 秒等阈值切换线速度、相机速度、beat、roll、curve 和 fade。
 - 资源判断：没有模型资源；唯一核心资源是本地 mp3 music 输入，不是外部缺失流。效果严重依赖 FFT 频谱和音频时间轴，synthetic fallback 只能验证结构，不能还原节奏段落。
-- 当前预览问题：黑屏多半来自 music timeline 未推进、音频纹理未初始化或截取时间落在 fade/低能量段，而不是源码本身没有画面。
+- 预览边界：黑屏多半来自 music timeline 未推进、音频纹理未初始化或截取时间落在 fade/低能量段，而不是源码本身没有画面。
 - 教学定位：放入“音频可视化 / 体积线 / Ray-Line Distance / Demo Timeline Switchboard”章节，并标记为 restricted-reference；后续用真实 mp3 在 36s、62s、78s、140s、204s 固定时间截图。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线。辅助关联：音频、鼠标、键盘与交互控制、相机射线与解析几何求交。难度 4，定位：进阶样本。
+
+学习说明：
+
+一个音乐同步的体积线 demo。它用一维噪声在三维空间生成连续折线，逐段计算视线到线段的解析距离，并用指数衰减把“离 ray 越近越亮”的关系累积成发光体积线。音乐 FFT 控制线宽、亮度和半径，`iChannelTime[0]` 的时间线开关控制相机速度、线条速度、曲率和淡入淡出。学习价值在于“用解析几何制造体积感”和“把音频时间线组织成 demo switchboard”。
+
+学习要点：
+- `usqdLineSegment` 解析计算 camera ray 到 3D 线段的最小平方距离，是体积线渲染的核心。
+- 折线由一维噪声连续生成，128 段线段共同构成可随时间和音乐流动的空间轨迹，不需要 mesh 或粒子列表。
+- `castRay` 对每段按距离做两层指数衰减：宽 glow 提供光晕，窄 core 提供明亮线芯。
+- FFT 不只改颜色，还驱动线宽、亮度、半径、相机速度和画面曲率；`iChannelTime[0]` 阈值像手写剪辑表。
+- 预览强依赖真实 music timeline，黑屏常来自音频/时间未初始化；源码使用限制严格，只做教学分析。
+
+练习方向：
+- 第一阶段实现 ray-line 解析距离。按 `usqdLineSegment()` 思路计算 camera ray 到单段 3D 线段的最小平方距离，调试最近点、段内参数、端点夹取和相机穿越时的距离变化。
+- 第二阶段做一条体积线。用 `exp(-k*d)` 生成亮度，再拆成 core/glow 两层：core 控制锐利线芯，glow 控制软光晕。先做一条稳定线，不急着堆 128 段。
+- 第三阶段生成连续折线。用一维噪声或 hash 生成空间轨迹，遍历多段线段累积亮度；先固定宽度和亮度，确认线段之间空间连续，再加入曲率、断裂和随机亮点。
+- 第四阶段接 FFT 或模拟频段。让音频同时驱动线宽、亮度、曲率、半径和相机速度，分别比较“只乘颜色”和“改变几何/运动参数”的差异。后者更像真实音乐 demo。
+- 第五阶段写时间线 switchboard。在固定时间点切换速度、密度、曲率、roll、fade 和相机运动，导出关键时间帧。缺真实 musicstream 时保留 synthetic audio 预览，但标明只能验证结构。
+- 第六阶段写 restricted 边界。源码有严格使用限制，只做教学分析；迁移时复用 ray-line distance、core/glow 和 FFT 控制思路，不复用原时间线或原代码。
+- 做解析距离验证图：把一段 3D 线投影到屏幕，同时显示最近点和 ray 到线段的最短距离颜色。体积线的核心公式必须先独立验证，再进入音乐 demo。
+- 设计音频 fallback：低频、中频、高频三组合成曲线分别驱动线宽、亮度和相机速度，用于无真实 musicstream 时验证结构。fallback 的职责是教学，不是还原原作节奏。
+- 做关键帧截图清单：36s、62s、78s、140s、204s 等时间点固定导出，旁边显示 FFT 强度和当前 switchboard 状态。音频 demo 的知识库预览不能只靠任意一帧。
+- 增加 ray-line distance inspector。显示 camera ray、3D 线段端点、最近点、段内参数 `h`、最小平方距离和端点夹取状态。
+- 做 core/glow 衰减面板。分别展示宽 glow、窄 core、两层指数衰减、每段颜色、累积亮度和线段数量对画面的影响。
+- 建 FFT/timeline switchboard。显示 16 个频段、music texture 采样、`iChannelTime[0]` 阈值、isFast/linesSpeed/curve/fade/roll 状态和关键时间截图。
+- 做预览失败诊断。对照真实 music、synthetic fallback、未初始化音频、fade 段、低能量段和黑屏本地截图，标清哪种证据能说明结构可用。
+- 前端展示建议：提供 ray-line analytic-distance viewer、polyline segment accumulator、core/glow decay graph、FFT/timeline state panel、keyframe preview strip、restricted-reference badge 和“音乐同步体积线非通用粒子/可复用素材”提示。
 
 ## 质量审计记录
 
@@ -89,6 +119,6 @@ deep_status: reviewed_visual_and_code_audio_volumetric_lines_restricted
 
 主分类保持“宇宙与科幻 / 能量场_激光_等离子”合理：缩略图主体是黑场中的发光线束、亮点和光晕。它是音乐 demo 中的体积线视觉，不是流体模拟、粒子系统或可复用素材库。
 
-技术标签保留“音乐 FFT”“体积渲染”“曲线_线段距离”“Hash_随机 / 噪声折线”“Bloom_Glow”“依赖音频”“本地预览异常待排查”。移除 simulation-fluid、粒子系统、次表面散射和 optimization-code-golf 误判：源码没有速度/压力/粒子状态，也不是 SSS 材质或代码高尔夫；`usqdLineSegment()` 的 ray-line 解析距离和两层 `exp()` 衰减才是核心。
+技术标签保留“音乐 FFT”“体积渲染”“曲线_线段距离”“Hash_随机 / 噪声折线”“Bloom_Glow”“依赖音频”“本地预览受限”。移除 simulation-fluid、粒子系统、次表面散射和 optimization-code-golf 误判：源码没有速度/压力/粒子状态，也不是 SSS 材质或代码高尔夫；`usqdLineSegment()` 的 ray-line 解析距离和两层 `exp()` 衰减才是核心。
 
 资源与复用判断：核心资源是 music input 和 `iChannelTime[0]` 时间轴；本地黑屏来自音频时间/FFT 初始化限制。源码头部有严格使用限制，知识库只做教学分析和原作索引，前端应清楚标记 restricted reference。

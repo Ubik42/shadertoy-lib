@@ -43,11 +43,40 @@ deep_status: reviewed_visual_and_code
 
 材质层用 `vObjID` 保存主外壳、彩色 band、内管三类距离，raymarch 结束后再排序得到 `objID`。之后才做 triplanar 纹理、AO、阴影、边缘、假 caustic 和 glow。教学中应把它放在简单 Truchet 之后，重点讲“同一距离场如何管理多个子对象和优化计算顺序”。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：3D Truchet 进阶、双拓扑 tile、decorated tube、距离筛选优化、对象 ID、glow、假焦散。
 - 教学中应画出粗筛选与细装饰两阶段，否则很难理解性能取舍。
 - 可与 `Truchet Tentacles` 配对成“最小实现 -> 工业级装饰实现”的学习路径。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线。难度 4，定位：进阶样本。
+
+学习说明：
+
+一个高密度 3D Truchet 管道迷宫。它把空间切成随机旋转的立方体 tile，并混合两种连接块来生成看似无穷延伸的科幻管线，再用八边形管体、内发光管、装饰 band、假焦散、雾和 glow 做出机械隧道质感。
+
+学习要点：
+- 3D Truchet 先把空间切成 cubic cell，再用随机轴重排改变每个 tile 的朝向，不需要真实网格数据。
+- 这篇混合两种拓扑：标准三 torus tile，以及两段 torus 加一根 straight tube，让管网比单一 Truchet 更丰富。
+- 高密度 decorated tube 先用 `torTubeTest/straightTubeTest` 粗筛最近主 tube，再只对最近分支计算外壳、band、内发光管和孔洞。
+- `vObjID` 保存多个子对象距离，raymarch 后排序得到材质 ID，材质层再处理 triplanar 纹理、AO、阴影和 glow。
+- 这是复杂 SDF 工程组织案例；部分距离公式为性能 shortcut，阴影和几何精确性需要接受取舍。
+
+练习方向：
+- 第一阶段实现标准 tile。先做单位 cell 内的三 torus 3D Truchet tile，只显示中心线或简单圆管，确认六个面之间的连接关系正确。
+- 第二阶段随机化朝向。对每个 cubic cell 用 hash 选择轴向重排/翻转，让同一个 tile 公式在空间中出现不同朝向；做 cell id 调试色，确认边界连接不被破坏。
+- 第三阶段加入第二拓扑。增加“两段 torus + 一根 straight tube”，并用 cell hash 在两种连接块之间切换；对比单拓扑和双拓扑在管网复杂度上的差异。
+- 第四阶段建立粗筛选/细装饰。先用 `torTubeTest/straightTubeTest` 找最近主 tube，只有最近候选再计算外壳、band、内发光管和孔洞，记录关闭粗筛选后的性能压力。
+- 第五阶段传递对象信息。把 `vObjID` 或类似结构传给材质层，分别给主外壳、彩色 band、内发光管做 triplanar 纹理、AO、阴影、glow 和假焦散。
+- 第六阶段做精度取舍表。记录哪些距离公式是性能 shortcut，分别观察主 raymarch、soft shadow 和 AO 中 shortcut 会造成哪些伪影。
+- 第七阶段写学习路径。把它作为复杂 SDF 工程组织案例，接在简单 Truchet/管道案例之后学习，不当作几何精确的 CAD 管线。
+- 增加 tile topology debugger。分别显示标准三 torus tile、两 torus + straight tube tile，以及六个面端口的连接关系，让“dual”不是只停留在文字分类。
+- 做随机 swizzle 连续性视图。用 cell 边界线和端口颜色检查轴向重排/翻转后相邻格是否仍然连通，定位 Truchet 管网最容易断裂的地方。
+- 建粗筛/细算性能表。逐 tile 列出 `torTubeTest/straightTubeTest` 候选距离、最终选中的 tube、详细装饰调用次数和 raymarch 步数，量化优化收益。
+- 补材质 ID 排序面板。显示 `vObjID` 中主外壳、彩色 band、内发光管三个距离如何排序成最终 `objID`，再进入 triplanar、AO、阴影、glow 和假焦散。
+- 前端展示建议：按 simple tube、dual topology、decorated tube、coarse-to-detail、material pass、final 六层切换，把它作为复杂 SDF 工程组织案例展示。
 
 ## 质量审计记录
 

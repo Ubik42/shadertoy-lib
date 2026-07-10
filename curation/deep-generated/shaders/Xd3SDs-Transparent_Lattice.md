@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000137-Xd3SDs-Transparent_Lattice
 thumbnail: assets/love-top-1000/000137-Xd3SDs-Transparent_Lattice/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_transparent_lattice
-draft_source: curation/generated/shaders/Xd3SDs-Transparent_Lattice.md
 ```
 
 ## 视觉判断
@@ -57,17 +56,36 @@ Pass 结构如下：
 
 它适合与真实折射玻璃、体积雾、alpha blending 作对比。本例没有折射路径和排序，也不追求物理准确；它的学习价值在于展示“透明结构也可以用距离场阈值多层累积来假装”。对于程序晶格、能量框架、玻璃迷宫，这个套路非常实用。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 把 `map()` 的两层重复结构画成示意图。
 - 做一版显示 layer count 的调试输出，解释透明厚度来自哪里。
 - 与透明 cube field、玻璃材质、体积 fog 类条目建立对比。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/Xd3SDs-Transparent_Lattice.md`
-- Local folder: `assets/love-top-1000/000137-Xd3SDs-Transparent_Lattice`
-- Thumbnail: `assets/love-top-1000/000137-Xd3SDs-Transparent_Lattice/thumbnail.jpg`
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质。辅助关联：空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、云、雾、烟与体积积分。难度 4，定位：核心样本。
+
+学习说明：
+
+一个透明晶格体积累积 shader。它用重复 SDF 生成方管 lattice，但渲染时不只取最近命中，而是在沿 ray 靠近表面的多个层次上累积点光、Fresnel 和高光，形成玻璃迷宫般的半透明厚度。
+
+学习要点：
+- 这条不是一次命中表面后做玻璃材质，而是在 ray 穿过 lattice 时靠近表面阈值就逐层累积。
+- `map()` 用重复空间、三向方管距离和第二组细小结构组合出复杂透明晶格。
+- `aD = (thD - abs(d)*31/32)/thD` 表示当前采样点接近透明表面的程度，是累积强度的核心。
+- `layers`、`thD` 和 `t += max(abs(d)*.75, thD*.25)` 共同控制透明厚度、banding、性能和过曝风险。
+- 点光衰减、Fresnel、镜面和起点 jitter 都是视觉近似，用来增强假透明体积感。
+
+练习方向：
+- 第一阶段实现重复方管 lattice 的 `map()`，只输出距离场灰度和最近命中表面。这个阶段只关心几何重复、管壁厚度和空间尺度，确认 lattice 结构稳定后再进入透明累积。
+- 第二阶段把 `map()` 的两套结构分开显示：主方管、细小副结构、合并结果。透明效果会放大几何复杂度，必须先知道每层结构来自哪里。
+- 第三阶段把普通“找到一次最近表面就结束”的 raymarch 改成阈值附近多层累积，分别可视化 `aD`、layer count 和最终颜色。重点观察射线穿过多个薄层时如何积累亮度和密度。
+- 第四阶段调整 `thD`、最大 `layers`、最小步长和步进放大系数，记录 banding、透明厚度、漏采样和帧耗时变化。`thD` 太窄会闪烁，太宽会变成雾块。
+- 第五阶段加入点光、Fresnel、镜面和轻微 jitter，再逐个关闭这些项观察透明感来源。点光负责局部亮点，Fresnel 负责掠射边缘，镜面负责硬质材质暗示。
+- 第六阶段做过曝控制实验：降低层数、降低点光、提高 tone mapping 压缩或改背景色，观察透明晶格如何从清晰迷宫变成白雾块。透明累积类效果很容易亮度失控。
+- 第七阶段与真实折射玻璃、普通 alpha blending 和体积雾做对比，明确这个方法的适用边界。它适合程序化薄层晶格和能量体，不提供真实折射或物理 alpha 排序。
+- 第八阶段写边界说明：这是距离场阈值多层累积的视觉近似，lighting 多为 fake；学习重点是透明结构的采样策略，而不是玻璃光学。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000150-wt3XDj-Castaway
 thumbnail: assets/love-top-1000/000150-wt3XDj-Castaway/thumbnail.jpg
 render_sample: artifacts/render-samples/wt3XDj-Castaway.png
 deep_status: reviewed_visual_and_code_castaway_coastal_scene
-draft_source: curation/generated/shaders/wt3XDj-Castaway.md
 ```
 
 ## 视觉判断
@@ -55,11 +54,36 @@ Castaway 是一个海滩与浅海完整场景 shader。它把相机状态、程�
 ## 二次复查记录
 
 - 复查日期：2026-07-02
-- 队列原因：P0 来自 musicstream 缺口、键鼠/FlyCam 交互、多 pass 自然场景、体积云/海水/地形综合技术价值；需要确认海浪声是否参与画面。
+- 入库理由：高优先级，原因包括 音乐流缺口、键鼠/FlyCam 交互、多 pass 自然场景、体积云/海水/地形综合技术价值；需要确认海浪声是否参与画面。
 - Pass / 状态结构：Common 放相机、keyboard、云、环境光、地形高度和采样工具。Buffer A 保存 `CameraState`、`FlyCamState`、`WanderCamState`，空格切换 FlyCam，WASD/Shift/鼠标更新移动，默认 WanderCam 会沿岸线自动游走。Buffer C 读取相机和岩石纹理，`Water_GetWaves`、`GetShorelineWaves`、terrain height 共同决定水面/岸线，随后计算天空云、地形、浅水折射、caustics、foam、Fresnel、wet sand 和深度。Image 读取 Buffer C 颜色/深度与 Buffer A 相机状态，做 DOF、暗角、曝光和 gamma。
 - 资源判断：没有模型资源。Image ch2 声明了外部海浪 musicstream，但源码中没有实际采样该通道；海浪声缺失主要影响原页面听感，不影响本地画面。真实视觉资源是岩石/噪声 texture、状态 buffer 和程序水体地形。
-- 当前预览问题：默认截图覆盖 WanderCam 的一个时间点，未覆盖 FlyCam 输入、不同潮线位置和 DOF 焦平面变化。
-- 后续排查动作：导出 WanderCam/FlyCam 两组相机状态，补岸线泡沫、浅水折射、天空云和 DOF 的分阶段截图；知识库拆“海岸高度场组织”“岸线泡沫与湿沙”“状态 buffer 驱动相机模式”三个条目。
+- 预览边界：默认截图覆盖 WanderCam 的一个时间点，未覆盖 FlyCam 输入、不同潮线位置和 DOF 焦平面变化。
+- 调试建议：导出 WanderCam/FlyCam 两组相机状态，补岸线泡沫、浅水折射、天空云和 DOF 的分阶段截图；知识库拆“海岸高度场组织”“岸线泡沫与湿沙”“状态 buffer 驱动相机模式”三个条目。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面。辅助关联：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统。难度 5，定位：参考样本。
+
+学习说明：
+
+Castaway 是一个海滩与浅海完整场景 shader。它把相机状态、程序地形、岸线波、透明海水、泡沫、湿沙、云层天空和景深后处理拆到多个 pass 中，形成可游走的海岸线演示。适合学习自然场景组织、海水折射和互动相机 buffer 状态。
+
+学习要点：
+- 这条是完整海岸自然场景案例，重点是相机状态、地形、浅水、岸线泡沫、湿沙、云层和景深的组织。
+- Buffer A 用少量固定像素保存 WanderCam/FlyCam 状态，支持自动漫游和键鼠交互两种阅读方式。
+- Buffer C 将地形高度、岸线波、水面高度和海床折射放在同一主渲染 pass 中协调。
+- 岸线泡沫由水面高度与地形高度差驱动，比纯噪声泡沫更能贴合海岸边界。
+- 透明浅水拆成海床漫反射、caustics、extinction、inscatter、Fresnel 和湿沙反射，Image pass 再用深度做 DOF。
+
+练习方向：
+- 第一阶段读相机状态。画出 Buffer A 第一行状态像素，分别固定 WanderCam 与 FlyCam，在同一地点输出位置、朝向、焦点和模式，确认自动漫游与键鼠交互如何共享状态。
+- 第二阶段拆海岸高度关系。分阶段显示 terrain height、water height、shoreline wave、二者差值和 foam mask，理解岸线泡沫为什么必须同时看水面和地形。
+- 第三阶段做透明浅水最小版。把海床漫反射、折射偏移、Fresnel 反射、extinction、inscatter、caustics 和泡沫 roughness 做成开关，逐层恢复浅水读感。
+- 第四阶段加入湿沙与潮线。用上一时刻水位、浪线位置或高度差估算湿沙 mask，比较干沙、湿沙、薄水覆盖和泡沫残留下的高光变化。
+- 第五阶段恢复天空与后期。单独输出云层天空、主渲染颜色、深度、DOF 前后、暗角、曝光和 gamma，说明 Image pass 为什么需要 Buffer C 的深度。
+- 第六阶段固定一个教学视角。关闭相机漫游，只保留稳定海岸构图，再逐项打开水、沙、泡沫、天空和 DOF，避免学习时被镜头运动掩盖材质关系。固定视角版本也更适合前端对比截图。
+- 第七阶段做海洋/海岸边界对照。把同一套水面材质放到无地形开阔海面，再放回有沙滩高度差的海岸，观察泡沫、浅水颜色和湿沙为什么必须依赖岸线几何。它不是单纯的海面 shader，而是海岸场景组织案例。
+- 第八阶段写工程拆解。把学习重点归到相机状态 buffer、海岸高度组织、浅水材质和景深后期；musicstream 是页面环境声元数据，视觉源码未采样。索引里应把它标为多 pass 海岸场景，不要只塞进水面或天空单类。
 
 ## 质量审计记录
 

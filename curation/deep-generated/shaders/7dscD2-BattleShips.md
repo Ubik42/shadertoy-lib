@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000116-7dscD2-BattleShips
 thumbnail: assets/love-top-1000/000116-7dscD2-BattleShips/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_interactive_game_buffer
-draft_source: curation/generated/shaders/7dscD2-BattleShips.md
 ```
 
 ## 视觉判断
@@ -57,7 +56,7 @@ Pass 结构如下：
 - 状态编码分散在多个固定行和宏里，可维护性比普通游戏代码差很多。
 - 代码量很大，适合作为“shader 游戏工程案例”学习，不适合直接复用为生产游戏架构。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 本地预览需要验证摆船、点击开战、射击、敌方回合和重新开始。
 - 给 Buffer A 状态布局画一张表，便于 AI 和人类理解每行每列代表什么。
@@ -93,6 +92,38 @@ Pass 结构如下：
 - 对 AI 检索很有价值的关键词是：buffer state machine、texel storage、interactive shader game、mouse ray picking、grid cell encoding、SDF ship models、volumetric war fog、shader UI buttons。
 - 后续教学页应把 Buffer A 状态布局图放在源码讲解前面，否则读者会被船体 SDF 和 UI 代码淹没，看不到真正架构。
 
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、水体与海面、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体。难度 5，定位：综合案例。
+
+学习说明：
+
+一个在 Shadertoy 里实现完整 Battleship 玩法的交互 shader。Buffer A 把船只、棋盘、按钮、回合状态和最近射击编码为纹理状态，Image pass 读取这些状态并渲染 3D 舰船、海面、战争迷雾、火箭、爆炸、坐标和按钮 UI，是学习“shader 里做小游戏状态机”的代表条目。
+
+学习要点：
+- Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固定行列里，并用 texelFetch() 当作结构化存储读写。
+- 交互游戏可以把鼠标 ray 投到世界平面，再把命中点转成棋盘 cell。
+- 复杂 SDF 模型可以先用 bounding box 筛候选，再只细算最近船体，避免每条 ray 都完整求所有船。
+- 字体、按钮、爆炸和准星都能用 2D SDF/线段函数绘制，不需要额外 UI 框架。
+
+练习方向：
+- 画出 Buffer A 状态表：船位置、旋转、交互、棋盘、按钮、回合状态、最近射击和命中计数各占哪些 texel。这个案例的核心是 shader 内游戏内存，固定 texel 结构必须先被文档化，否则后续 UI、渲染和交互都无从维护。
+- 用鼠标 ray picking 把海面命中点转成棋盘 cell，分别处理摆船拖拽、合法射击、命中/未命中和重复点击过滤。鼠标输入不是简单屏幕坐标，它要进入世界平面，再映射到棋盘格，最后才写回状态 buffer。
+- 复现 `gameState()` 的回合状态机：POSITIONING、READY、AIMING、FIRE、ENEMY_TURN、ENEMY_FIRE、END，并显示当前状态和进入时间。完整游戏不是一组按钮，而是状态机；每个状态允许的输入、动画和状态迁移都应该明确。
+- 先用 bounding box 筛选船体候选，再按船型细算 SDF，避免每条 ray 完整求所有船。复杂 SDF 船体只应对少量候选执行，交互游戏里性能预算比静态 demo 更敏感。
+- 把战争迷雾、火箭尾迹、按钮、准星、爆炸和文字都视为 Image pass 读取状态后的表现层，区分“游戏内存”和“渲染外观”。表现层可以很复杂，但它不应该改变状态逻辑；这是把 Shadertoy 写成应用的关键分层。
+- 做 Buffer inspector：前端或文档中把关键 texel 以表格显示当前值，点击摆船、开火、敌方回合时同步截图。没有状态查看器，读者很难理解反馈 buffer 如何充当内存。
+- 先做最小 Battleship 复刻：5x5 棋盘、1 条船、POSITIONING/READY/FIRE 三个状态、无 3D 船体。跑通后再加 10 条船、敌方回合、SDF 模型、海面和体积雾。
+- 写交互测试清单：拖拽越界、旋转重叠、重复射击、击沉判定、重开按钮、鼠标按住不放、窗口尺寸变化。shader 游戏也需要行为测试，否则视觉工程很容易掩盖状态 bug。
+
+## 学习拆解与前端展示补充
+
+- 增加 Buffer A memory inspector。以表格显示船位置行、旋转行、交互行、棋盘区、按钮行、游戏状态行、最近射击行和命中计数行的 texel 值。
+- 做 game-state machine viewer。显示 POSITIONING、READY、AIMING、FIRE、ENEMY_TURN、ENEMY_FIRE、END 的当前状态、进入时间、允许输入和迁移条件。
+- 建 mouse-picking debugger。展示屏幕鼠标、相机 ray、海面命中点、棋盘 cell、摆船目标、射击合法性、重复点击过滤和状态 buffer 写入。
+- 做 render-from-state split。把 Buffer 状态、船体 bounding box 候选、细 SDF 船体、海面、战争迷雾、火箭、爆炸、按钮和字体 UI 分层显示。
+- 前端展示建议：提供 live texel-state table、state-machine timeline、mouse ray/cell overlay、ship placement validator、shot history grid、render layer switches、interactive test checklist 和“完整 Shadertoy 游戏状态机非单纯海面/船体 shader”提示。
+
 ## 质量审计记录
 
 - 分类确认：应归入 shader 应用/交互游戏/buffer 状态机 capstone。它不是海面或船体 SDF 条目，而是完整游戏工程样本。
@@ -100,8 +131,3 @@ Pass 结构如下：
 - 学习价值：适合作为“Shadertoy buffer 当游戏内存”的核心案例。读者能学习固定 texel 存结构化状态、鼠标 picking、UI 和 3D 世界如何协作。
 - 对照关系：可与 Hangman CNN、Towers of Life、Input Mouse/Keyboard 和普通 SDF 船体场景对照；本例代表大型交互 shader app。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/7dscD2-BattleShips.md`
-- Local folder: `assets/love-top-1000/000116-7dscD2-BattleShips`
-- Thumbnail: `assets/love-top-1000/000116-7dscD2-BattleShips/thumbnail.jpg`

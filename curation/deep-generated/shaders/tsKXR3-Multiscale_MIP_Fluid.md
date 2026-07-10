@@ -8,7 +8,6 @@ source_url: https://www.shadertoy.com/view/tsKXR3
 local_folder: assets/love-top-1000/000698-tsKXR3-Multiscale_MIP_Fluid
 thumbnail: assets/love-top-1000/000698-tsKXR3-Multiscale_MIP_Fluid/thumbnail.jpg
 render_sample: artifacts/render-samples/tsKXR3-Multiscale_MIP_Fluid.png
-draft_source: manual_code_visual_review
 deep_status: reviewed_visual_and_code_multiscale_mip_fluid_quality_audited
 ```
 
@@ -91,11 +90,34 @@ Buffer B 不直接更新速度，而是分析速度场。turbulence 向量来自
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：mipmap scale-space 流体主线样本；本地灰屏但源码和作者注释完整。
+- 入库理由：mipmap scale-space 流体主线样本；本地灰屏但源码和作者注释完整。
 - Pass / 状态结构：Buffer B 计算 turbulence/curl；Buffer C 计算 vorticity confinement；Buffer D 近似 Poisson pressure；Buffer A 执行 advection/velocity update；Image 做 bump/spec/occlusion。
 - 资源判断：无外部模型、贴图或音频；核心依赖是多 buffer feedback 和 mipmap。
-- 当前预览问题：需要正确生成 buffer mipmap、运行多帧 pump，并保持通道过滤/尺寸一致。
+- 预览边界：需要正确生成 buffer mipmap、运行多帧 pump，并保持通道过滤/尺寸一致。
 - 教学定位：放入“多尺度流体 / mipmap 尺度空间 / vorticity confinement / 近似压力投影 / 液体材质化”章节。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体。难度 5，定位：进阶样本。
+
+学习说明：
+
+这是一个实验性多尺度流体模拟。它把速度场的不同空间尺度交给 mipmap 表示：Buffer B 从 mip 金字塔估计 turbulence 和 curl，Buffer C 从 curl 构造 vorticity confinement，Buffer D 做近似 Poisson pressure，Buffer A 把这些力用于多步 advection 和速度更新，Image 再把压力/速度场渲染成有凹凸、高光和遮蔽的液体表面。
+
+学习要点：
+- textureLod + mipmap 可以把同一局部 kernel 扩展成多尺度分析。
+- turbulence/curl/confinement/pressure 分 pass 计算，便于调参和调试。
+- vorticity confinement 是恢复涡旋锐度的常用视觉流体技巧。
+- 近似 pressure gradient 足以改善视觉稳定性，不一定要完整迭代 Poisson。
+
+练习方向：
+- 第一阶段做三层 mip 差分。 在 mip0/mip1/mip2 上用同一 3x3 stencil 估计速度差分，理解 `textureLod` 如何把局部核变成多尺度算子。
+- 第二阶段显示尺度贡献。扩展到 turbulence/curl 多尺度累积，分别显示每个 mip 层贡献和最终总和，确认大涡和小涡都进入 Buffer B。
+- 第三阶段做 vorticity confinement。用 Buffer C 从 curl 强度梯度构造 confinement 力，单独开关它，观察涡旋边缘是否从糊状恢复成卷曲结构。
+- 第四阶段加入 pressure-like 近似。在 Buffer D 做 Poisson/pressure 近似，再把 pressure gradient、confinement、turbulence 和 pump 接回 Buffer A。
+- 第五阶段拆 Buffer A 更新。把多步 advection、velocity update、mouse/pump 注入和边界处理分别开关，观察哪一项最影响稳定性。
+- 第六阶段材质化显示。用 pressure/height 场做 bump normal、occlusion 和 GGX 高光，把“模拟可视化”和“液体表面渲染”拆成两个独立练习。
+- 第七阶段写运行边界。它依赖 mipmap、`textureLod`、多帧反馈和通道过滤顺序，是实验性视觉流体，不是入门 Navier-Stokes 求解器。
 
 ## 质量审计记录
 

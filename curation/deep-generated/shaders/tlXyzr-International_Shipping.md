@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000147-tlXyzr-International_Shipping
 thumbnail: assets/love-top-1000/000147-tlXyzr-International_Shipping/thumbnail.jpg
 render_sample: artifacts/render-samples/tlXyzr-International_Shipping.png
 deep_status: reviewed_visual_and_code_cc0_water_heightmap
-draft_source: curation/generated/shaders/tlXyzr-International_Shipping.md
 ```
 
 ## 视觉判断
@@ -63,7 +62,7 @@ CC0 折纸船水面 heightmap shader。它用 Buffer A 在 128 帧内渐进生�
 - 水面反射和船体 shading 是风格化近似，不是物理严格海洋渲染。
 - 代码自身注释承认部分 boat shading 比较 spaghetti，二次开发前应先重构。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 与 `Very fast procedural ocean`、`Moana Water Shader`、`Seascape` 对比水面建模路径。
 - 把 “multi-frame precompute buffer” 整理成工程模式页。
@@ -77,11 +76,36 @@ Buffer A 的重点是“先把海面当数据生产出来”。`phillips_spectru
 
 教学上要强调它的独特亮点是“水体 + 物体 + 反射队列 + 加载流程”的完整工程组合。很多 ocean shader 只展示漂亮海面，这条把一个小折纸船放到水面里，还用 `wake` 在高度图上补船尾扰动，学习价值更接近可交互场景。它的限制也清楚：128 帧预计算意味着首屏不是即时结果；船体是简化三角片 SDF；反射是有限近似，不是通用路径追踪。作为 CC0 参考，它很适合拆出一个“离线/跨帧生成水面数据，然后主 pass 查询”的模板。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/tlXyzr-International_Shipping.md`
-- Local folder: `assets/love-top-1000/000147-tlXyzr-International_Shipping`
-- Thumbnail: `assets/love-top-1000/000147-tlXyzr-International_Shipping/thumbnail.jpg`
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪：海面、地形与单值表面、SDF 基元、布尔组合与 Raymarching。难度 5，定位：参考样本。
+
+学习说明：
+
+CC0 折纸船水面 heightmap shader。它用 Buffer A 在 128 帧内渐进生成 Phillips spectrum 波浪高度图，Buffer B 在该 heightmap 上 raycast 水面和折纸船 SDF，并用固定队列做有限反射，Image pass 做加载条、grading 和暗角。
+
+学习要点：
+- 昂贵预计算可以拆到多帧 buffer 里完成，前几帧显示 loading bar，后续再启用高质量渲染。
+- 水面 heightmap 和局部 wake 可叠加：全局波浪来自频谱，船体附近波纹来自解析函数。
+- 用小型 ray queue 管理反射，比递归函数更适合 GLSL/WebGL。
+- 折纸类物体可以用若干三角面距离场拼出，适合低多边形纸艺视觉。
+- 它的水面不是即时噪声，而是跨 128 帧逐步累积的高度场数据；学习重点是“先生成数据，再渲染场景”。
+- Image pass 的加载条也是管线的一部分，明确告诉用户当前处于预计算阶段，这对复杂 shader 的前端展示很有参考价值。
+
+练习方向：
+- 写一个 32 或 64 帧累积的简化波浪 heightmap，前几帧只显示 loading bar、当前帧编号和累积进度；先让“跨帧生成场景数据”的管线成立。
+- 用差分从 heightmap 恢复水面 normal，再单独显示 normal 图、坡度图和高度图，确认高度场数据可用于 shading，而不是只是一张颜色纹理。
+- 在全局波浪上叠加一个局部 `wake()` 扰动，让物体附近出现额外环形/尾迹波纹；对比无船、静止船、移动船三种局部水面。
+- 用 3-5 个三角片 SDF 拼一个极简折纸船，先只渲染船体，不接反射；折纸视觉来自低多边形三角面关系，不需要复杂模型。
+- 实现固定长度 ray queue：命中水面时加入反射 ray，命中船体时着色，比较它和递归写法的可控性；GLSL/WebGL 中显式队列比递归更实际。
+- 将 Buffer A 预计算、Buffer B 场景 raycast、Image grading/vignette 三层分别截图，说明 buffer 不只是后处理，也能生产场景数据。
+- 预览与前端需要等待预计算帧数；前 128 帧属于管线状态，不应把 loading 或未收敛水面当作最终效果。前端可标注“预计算中”。
+- 保留 CC0 说明，同时记录 boat shading 和反射都是有限近似；学习重点是 heightmap 预计算、水面交互物体和有限反射队列。
+- 增加 precompute timeline。显示 0..128 帧的当前 slice、累积高度图、loading bar 和可用状态，让用户理解首屏等待是算法管线的一部分。
+- 做 heightmap 数据面板。分别显示 Phillips spectrum 累积高度、局部 wake、高度差分 normal、坡度和水面 mask，说明全局波浪与船体扰动如何叠加。
+- 建 ray queue inspector。对一个像素展开固定队列里的 primary ray、water reflection ray、boat hit、终止条件和每段贡献，展示 GLSL 中显式队列替代递归的方式。
+- 做折纸船 SDF 拆面图。列出每个 `udTriangle` 面片、法线、材质色和与水面的相对位置，解释低多边形纸船不是外部模型资源。
+- 前端展示建议：提供预计算进度、heightmap/wake/normal、boat SDF faces、ray queue、Image grading 和 CC0 可复用提示。
 
 ## 质量审计记录
 

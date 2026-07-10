@@ -47,11 +47,37 @@ another synthwave sunset thing 是“程序化 synthwave 地形构图”的完�
 
 音频部分需要谨慎标注：源码保留了 `iChannel0` 采样与 `audio_vibration_amplitude` 的设计，但顶部宏 `disable_sound_texture_sampling` 默认禁用了声纹采样。因此它可以归入“可接音频 visualizer 的 shader”，但本地当前渲染不等于已经有实时音乐输入。学习时应重点看它如何给视觉强度预留音频驱动参数，而不是把它当成完整音频播放器。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中和其他 synthwave/网格地面条目合并，讲风格化构图的固定组件。
 - 可补“真实 mesh wireframe 与噪声边缘 wireframe”的区别。
 - 前端标签建议补 pseudo-tessellation-noise、synthwave-terrain、optional-audio-visualizer。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染。辅助关联：地形、山谷、沙漠与自然场景、音频、鼠标、键盘与交互控制、Hash、随机、噪声与 fBM。难度 3，定位：核心样本。
+
+学习说明：
+
+一个程序化 synthwave 日落 shader。它用三角剖分感噪声生成线框山脉，用 raymarch/高度查询绘制远景地形，再叠加透视霓虹网格、星空和条纹太阳，并可接入音频幅度做音乐可视化。
+
+学习要点：
+- `trinoise/edgeMin` 在函数空间生成三角剖分感边缘，山体线框不是 mesh wireframe，而是噪声边界。
+- `map` 把三角噪声变成高度和边缘信号，`intersect` 再用高度场 march 找到远山表面。
+- 地面透视网格、条纹太阳、星空和紫粉/青蓝调色共同构成 synthwave 语义，单独夕阳不够。
+- 条纹太阳来自圆盘区域上的周期遮罩，地面网格来自坐标周期线，都是低成本 2D/3D 函数组件。
+- 源码保留音频幅度入口，但默认禁用 sound texture sampling；应理解为可接音频的风格化场景。
+
+练习方向：
+- 第一阶段搭最小 synthwave 构图。先实现条纹太阳、星空、透视地面网格和紫粉/青蓝调色，确认风格语义来自组件组合而不是单纯调色。
+- 第二阶段预览 pseudo-tessellation noise。写 `trinoise/edge` 三角噪声边缘调试图，分别显示高度、三角边界、edgeMin 和普通噪声轮廓线。
+- 第三阶段绘制远山高度场。用 `map/intersect` 做高度场 march，输出命中距离、山体高度、边缘信号和最终线框高光，区分函数线框与 mesh wireframe。
+- 第四阶段把远山线框、太阳条纹、地面网格和星空逐项开关，保存四张对照图。synthwave 风格通常是符号层组合，少一层语义会明显变弱。
+- 第五阶段处理运动稳定性。加入轻量 motion blur、时间抖动或网格抗闪烁，对比高速移动下地面网格、星空和山体线框的稳定性。
+- 第六阶段预留音频入口。用 `audioAmp` 驱动山体高度、网格亮度或太阳条纹，比较默认禁用采样、synthetic audio 和真实音频输入的差异。
+- 第七阶段做调色迁移：保留几何和网格，只改成冷蓝科幻、暖橙复古、黑白线稿三版，观察 synthwave 是否仍成立。这个练习能区分构图语义和配色语义。
+- 第八阶段写学习边界。把它归入 synthwave 构图和 pseudo-tessellation noise；默认本地路径是非音频驱动程序场景，不是真实地形、真实光照或 mesh wireframe 教程。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 stylized procedural terrain / pseudo-tessellation noise / optional audio visualizer。它的关键不是普通夕阳，而是用函数空间里的三角噪声边界模拟 wireframe 山体，再用网格地面、条纹太阳和紫粉调色固定 synthwave 语义。

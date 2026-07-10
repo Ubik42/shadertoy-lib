@@ -47,6 +47,34 @@ deep_status: reviewed_visual_and_code
 
 手册中应把它作为 `Image Based PBR Material` 之前的“公式实验室”。先在这里看 Cook-Torrance 公式如何影响直接光，再到 IBL/PBR 条目看环境采样和 roughness map 如何让同一类材质走向实时引擎实践。它的缺点也正好清楚：没有 BVH、没有复杂几何、透明不是物理路径追踪，但教学对比度很高。
 
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：教程样本。
+
+学习说明：
+
+一个 Cook-Torrance 材质教学 ray tracer。它在棋盘房间中摆放多组球体，用 Beckmann 分布、几何衰减、Fresnel、硬阴影、4 层反射和折射展示粗糙度、密度、反射与透明材质的差异。
+
+学习要点：
+- 这条是传统 ray tracer 中的 Cook-Torrance BRDF 参数实验室，不是现代 IBL/PBR 材质库。
+- `shadeCookTorrance` 拆出 Beckmann normal distribution、geometric attenuation 和 Schlick Fresnel 三个 specular 核心项。
+- `density` 在本 shader 中更像 diffuse/specular 混合权重，不应误读为物理体积密度。
+- 三组 5x5 球阵用参数网格展示 roughness、density、reflection 和 refraction 的视觉变化。
+- `raytrace` 用有限深度递归追加反射/折射，并通过 inside 状态切换折射率和法线方向。
+
+练习方向：
+- 第一阶段建立传统 ray tracer。只支持 sphere/plane 最近命中、法线、直接光和硬阴影，输出命中对象 id、深度、法线和 shadow mask，先把几何基础和遮挡关系校准。
+- 第二阶段拆 Cook-Torrance 公式。实现 Beckmann normal distribution、geometry attenuation、Schlick Fresnel，分别输出 D、G、F、NdotL、NdotV 和最终 specular，避免把公式当黑盒。
+- 第三阶段摆参数矩阵。做 5x5 材质球网格，横轴 roughness、纵轴 density/specular mix，观察高光宽度、能量集中、漫反射占比和视觉连续性。
+- 第四阶段加入递归反射/折射。给一组球开启 reflection，另一组开启 refraction，显示当前 bounce、inside 状态、折射率切换、法线翻转和 `1-density` 衰减。
+- 第五阶段和现代 PBR 对照。把这条作为直接光 BRDF 公式实验，再与 IBL/PBR 材质样本比较环境采样、roughness map、能量守恒和实时引擎材质参数。
+- 第六阶段写实现边界。记录 `density` 在此处更像 diffuse/specular 混合权重，不是体积密度；场景没有 BVH、没有随机路径追踪，也不是完整 PBR 材质库。
+- 增加 BRDF component dashboard。逐像素显示 D/Beckmann、G/geometry attenuation、F/Schlick、diffuse、specular、shadow mask 和最终混合颜色，让 Cook-Torrance 从公式变成可观察分量。
+- 做材质参数网格编辑器。把 roughness、density、reflection、refraction、IOR 四个轴做成可调矩阵，前端保存当前组合截图，帮助学习者比较参数连续性。
+- 建递归 ray tree 视图。选中一个像素后展开 primary、reflection bounce、refraction bounce、inside/outside 状态和每层贡献权重，避免把它误读成随机 path tracing。
+- 做现代 PBR 对照页。同一粗糙度下比较本 shader 的 Beckmann 直接光、GGX 近似、IBL roughness map 和能量守恒差异，标出历史教学写法与引擎实践的差距。
+- 前端展示建议：提供公式分量、参数矩阵、递归树、球阵视角锁定和 PBR 对照，明确这是 BRDF 教学 ray tracer。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 Cook-Torrance BRDF teaching ray tracer / analytic sphere-plane scene / reflection-refraction recursion。它不是现代 IBL/PBR 材质库，而是传统 ray tracing 中直接观察 Cook-Torrance 参数、硬阴影、反射和折射的实验室。

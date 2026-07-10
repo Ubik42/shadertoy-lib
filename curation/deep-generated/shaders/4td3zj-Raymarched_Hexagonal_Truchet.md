@@ -49,11 +49,45 @@ raymarch 部分只需要 32 步，因为它本质上是在追一个被高度图�
 
 手册中可把它和 `2d signed distance functions` 放在同一路线后面：2D SDF 先学 shape/mask/shadow，本篇进一步说明 2D 图案如何变成可光照的 3D relief。它非常适合 UI、纹样墙面、魔法阵、装饰瓷砖和程序浮雕材质。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可抽取“2D pattern -> height map -> relief shading”技术页。
 - 源码跳转重点为 `heightMap()`、`map()`、`getNormal()`。
 - 与 `UV Mapping Truchet Tiles` 和 hex grid 条目建立专题索引。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、风格化插画、海报、笔触与非真实感渲染。难度 3，定位：核心样本。
+
+学习说明：
+
+一个把六边形 Truchet 图案 raymarch 成浮雕表面的程序纹样 shader。它在 hex 网格中随机翻转局部距离场，折叠出连续圆弧和环形图案，再用轻微高度、法线边缘、Voronoi/噪声纹理和环境高光做成华丽的装饰浮雕。
+
+学习要点：
+- 2D tile/truchet 图案可以直接作为 height map，用很浅的 SDF 平面做成 3D 浮雕。
+- hex cell 的唯一中心坐标可以同时作为随机种子和局部坐标锚点。
+- 法线采样时顺便计算 edge/curvature，可以一套采样服务于光照、描边和旧化。
+- 复杂装饰感来自多层小纹理叠加，不一定需要复杂几何。
+- `map(vec3 p)` 的几何厚度很浅，学习重点是 2D pattern 如何变成可光照 relief，而不是三维管道建模。
+- `heightMap()`、`map()`、`getNormal()` 三层职责分明：图案、几何高度、法线/边缘/曲率。
+
+练习方向：
+- 先写 hex cell 坐标和稳定 cell id，用 id 随机翻转或旋转局部坐标。把 hex 中心、边界和随机方向画出来，确认图案锚点不会随相机或缩放漂移。
+- 在 hex cell 内实现 Truchet 圆弧/连接距离，只输出黑白 2D 图案。先忽略 raymarch，保证圆弧连接关系和随机翻转能形成连续纹样。
+- 把 2D 图案转换成 height map，再用 `1 - p.z - height*k` 做一张浅浮雕平面。用不同 `k` 对比纸面图案、浅浮雕和过厚几何，理解本例不是三维管道。
+- 在 `getNormal()` 中邻域采样高度，分别输出 normal、edge、curvature 三张 debug 图。练习中标清 edge 用于黑色描边，curvature 用于旧化/凹凸强调，normal 用于光照。
+- 加入描边、旧化纹理、Voronoi/噪声细节和环境高光，观察装饰复杂感如何主要来自材质层。每层都应能关闭，以免误认为几何本身很复杂。
+- 把同一 hex Truchet height map 换成方格 Truchet 或普通 2D 图案，验证“2D pattern -> height map -> relief shading”是一条通用路线。
+- 增加光照角度练习。固定 height map，只移动主光、环境反射和边缘高光，观察浮雕可读性如何变化；浅浮雕非常依赖斜向光和边缘压暗。
+- 做资产化边界。把最终图导出为 height/normal/albedo 三张贴图概念，说明这类 shader 可转成材质资产；但如果保留实时随机 tile，则更像程序纹样生成器。
+
+## 学习拆解与前端展示补充
+
+- 增加 hex-cell coordinate inspector。显示最近 hex center、cell id、局部坐标、随机翻转/旋转方向、邻接点距离和 Truchet 连接关系。
+- 做 2D-pattern-to-height pipeline。分层输出纯 2D Truchet mask、height map、薄平面 SDF `1 - p.z - height*k`、命中点高度和浅/厚浮雕对照。
+- 建 normal-edge-curvature panel。分别展示 `getNormal()` 的邻域采样、normal、edge、curvature、黑色描边、旧化凹凸和斜向光响应。
+- 做 material-layer teardown。逐层关闭 Voronoi、噪声旧化、环境高光、描边、红底/奶金调色，说明华丽感主要来自材质包装而非厚几何。
+- 前端展示建议：提供 hex-grid/id overlay、Truchet connectivity toggles、height-depth slider、normal/edge/curvature debug tabs、material-layer switches、relief-vs-true-3D compare、license-unknown badge 和“2D 图案高度化浮雕非三维管道迷宫”提示。
 
 ## 质量审计记录
 

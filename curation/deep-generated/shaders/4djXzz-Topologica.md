@@ -45,11 +45,42 @@ deep_status: reviewed_visual_and_code
 
 教学时它适合作为“如何把平滑噪声变成拓扑线团”的案例。`1/abs()` 类函数很容易出效果，但也很容易过曝和不稳定，需配合步数、缩放和 clamp 控制。CC0 许可使它适合后续抽出为可复用抽象体积小模板。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：CC0、emissive volume、noise zero-crossing、奇异密度函数、固定步进、抽象拓扑线。
 - 可与真实体积云对比：本条只做发光累积，不做透明度和散射。
 - 手册中应提醒 `1/abs(field)` 需要防止除零、过曝和闪烁。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线。辅助关联：Hash、随机、噪声与 fBM、云、雾、烟与体积积分。难度 2，定位：案例样本。
+
+学习说明：
+
+一个 CC0 的低频噪声密度场可视化。它把噪声值通过奇异函数放大成发光等值线，再沿相机射线少量步进累积，形成蓝白色拓扑线团。
+
+学习要点：
+- 视觉结构来自噪声零交叉放大：两次低频 value noise 中心化后，`1/abs(final*final*other)` 会把接近零的区域推成发光脊线。
+- 它是 emissive density-field visualization，不是线框 mesh，也不是物理体积散射；没有法线、表面命中、阴影或相函数。
+- 固定 37 步沿 ray 累积密度就能形成抽象能量团，说明很多“体积感”可以先从投影积分入门。
+- 奇异密度函数对 epsilon、clamp、曝光和步长非常敏感，复用时必须控制除零、过曝和闪烁。
+- `ZERO_TRICK` 体现了老 shader 中绕编译器展开循环的工程经验；CC0 许可让它适合作为可复用小模板候选。
+
+练习方向：
+- 写一个 3D value noise 场，先显示原始 noise，再显示减去 0.5 后的中心化场；用单独颜色标出零交叉附近区域，理解发光脊线从哪里来。
+- 将密度公式从 `abs(field)`、`1/(abs(field)+eps)` 逐步改到双噪声乘积，观察线团如何变细、变亮、变敏感；每一步都输出灰度密度，不急着加蓝白调色。
+- 给奇异函数加入不同 epsilon 和 clamp，记录除零闪烁、过曝、线条厚度和运动稳定性的变化；这个 shader 的可用性高度依赖数值保护。
+- 用固定步数累积和带吸收的体积合成各做一版，对比抽象 emissive volume 与物理体积的差异；本例的线团是发光密度投影，不是带相函数和阴影的散射介质。
+- 扫描步数 16、37、64、128，观察线条连续性、过曝和成本；固定步数少量 ray accumulation 是它的风格来源之一。
+- 把 `ZERO_TRICK` 或等价写法单独记录，说明它是编译器展开循环相关的工程经验，不是视觉公式的一部分；教学版本可以用正常循环表达。
+- 把这个 CC0 公式抽成最小可复用片段，标清输入频率、密度缩放、epsilon、clamp、曝光和风险参数。
+- 文档中归为 noise zero-crossing amplification / emissive density-field visualization，不要误写成线框 mesh、物理体积散射或真实拓扑建模。
+
+- 增加 noise zero-crossing inspector。显示两路低频 value noise、中心化场、`final*final*other`、epsilon/clamp 前后和接近零区域的发光脊线。
+- 做奇异密度稳定性面板。比较 `abs(field)`、`1/(abs(field)+eps)`、双噪声乘积、不同 epsilon、density scale、过曝和闪烁风险。
+- 建固定步进累积视图。沿单 ray 显示 37 步采样位置、Density、`inc`、累计亮度、蓝色 emissive 输出和无 absorption/phase 的边界。
+- 做抽象体积/物理体积对照。并排显示 emissive density projection、带吸收体积合成、表面 raymarch 和线框 mesh 的数据流差异。
+- 前端展示建议：提供 zero-crossing density viewer、singular-function safety controls、fixed-step accumulation graph、emissive-vs-physical-volume compare、CC0 reusable-snippet badge 和“噪声零交叉发光体积非几何线框”提示。
 
 ## 质量审计记录
 

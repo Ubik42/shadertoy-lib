@@ -47,11 +47,43 @@ Apollonian 是“折叠 + 球反演”分形距离估计的核心样本，但属
 
 手册应把它和 Mandelbulb 区分：Mandelbulb 通过球坐标幂迭代和导数估计距离；Apollonian 通过空间折叠与反演缩放形成嵌套孔洞。两者都属于分形 DE，但迭代意义完全不同。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中标注 restricted，只做机制解释和原始链接引用。
 - 可补“fold -> inversion -> scale compensation -> orbit trap”的结构图。
 - 前端标签建议增加 restricted、apollonian-DE、sphere-inversion、orbit-trap.
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：法线、阴影、AO 与基础光照。难度 4，定位：核心样本。
+
+学习说明：
+
+一个经典 Apollonian/Kleinian 分形 raymarch shader。它通过重复空间折叠和球反演生成无限多孔结构，用 orbit trap 控制金色材质和遮蔽，再用高步数距离估计和简单光照渲染出金属蜂窝般的分形空间。
+
+学习要点：
+- 这篇是 Apollonian/Kleinian 分形 DE 核心样本，结构来自折叠和球反演，不是逐个建模球洞。
+- `p = -1 + 2*fract(.5*p+.5)` 把世界折回单位重复域，负责无限重复的基础空间。
+- `k = s/dot(p,p)` 做球反演式缩放，`scale *= k` 是距离补偿；没有累计尺度，最终距离会失真。
+- `0.25*abs(p.y)/scale` 把折叠空间中的平面距离除以累计缩放，得到可 raymarch 的世界距离估计。
+- `orb` orbit trap 记录迭代过程中的最小 `abs(p)` 和 `r2`，同时服务金色材质、假 AO 和孔洞层级强调。
+- 单色金属/陶瓷调色是为了突出复杂几何；颜色太丰富会削弱 Apollonian 孔洞结构的可读性。
+- 源码许可严格受限，应在手册中标为机制学习案例，不进入可复用代码库或训练材料。
+
+练习方向：
+- 从二维截面开始画 `fract` 折叠网格，再加入球反演 `p *= s/dot(p,p)`；用网格线和半径色带观察空间如何被反复折回并向中心压缩。
+- 写一个最小 `map`：循环 fold、计算 `r2`、更新 `k/scale`，只输出距离灰度和 step count，不做金属材质；先验证距离估计能稳定 raymarch。
+- 把 `scale` 补偿关闭一次，比较 raymarch 步进错误、孔洞变形和表面穿透，理解 DE 中累计尺度为什么必须参与最终距离。
+- 单独输出 `orb` 的不同分量作为颜色、AO 和层级线，观察 orbit trap 为什么能揭示分形孔洞层次，并记录颜色太丰富时如何削弱结构可读性。
+- 和 Mandelbulb DE 做表格对照：本例是 fold/inversion/scale compensation，Mandelbulb 是幂迭代/导数估计；两者都叫分形 DE，但数学构造和调参手感不同。
+- 做步数和质量档位。比较 64、128、256、512 步 trace 下的孔洞稳定性、阴影漏光和性能，说明经典分形 DE 往往靠高步数换稳定。不要把最终精细图误解成低成本结构。
+- 做材质克制实验。分别用单色金属、彩色 orbit trap、强噪声纹理三种着色，观察哪种最能读出 Apollonian 孔洞。复杂分形通常需要克制调色来保留形体。
+- 教学手册中标为 restricted 机制学习案例，只讲 fold -> inversion -> scale compensation -> orbit trap 的结构，不进入可复用代码库或训练材料。分类上应放入 sphere inversion / Kleinian-Apollonian 分形，而不是普通蜂窝材质。
+- 增加 Apollonian 迭代 stepper。显示每轮 `fract` 折叠、球反演、`k=s/r2` 缩放、累计 `scale`、当前距离估计和迭代次数热力图。
+- 做 sphere packing / gap viewer。标出主孔洞、子孔洞、间隙、接触区域、曲率层级和不同迭代深度下的填充密度，帮助学习 Apollonian packing 的层级结构。
+- 建材质与 orbit trap 面板。显示迭代轨迹、最小 `abs(p)`、最小 `r2`、颜色相位、假 AO、边缘高光和最终金色材质之间的映射。
+- 做距离估计稳定性对照。比较低/高迭代、不同 bailout、step scale、normal epsilon 和近缝隙区域的穿透、漏采样、阴影噪声。
+- 前端展示建议：提供 Apollonian-iteration viewer、packing hierarchy map、orbit-trap/material inspector、distance-estimator stability table、iteration-depth slider、restricted badge 和“分形球填隙非真实球体模型”提示。
 
 ## 质量审计记录
 

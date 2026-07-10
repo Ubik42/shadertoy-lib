@@ -43,11 +43,44 @@ deep_status: reviewed_visual_and_code_mit
 
 教学中应强调它把“可见性/光照采样”和“材质纹理采样”解耦。左半屏是未过滤 `sampleTexture`，右半屏是过滤版，这个对比非常适合解释为什么程序材质也需要 footprint，而不只是贴图需要 mipmap。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：MIT、ray differentials、程序纹理过滤、footprint、自适应 supersampling、抗锯齿。
 - 教学中应保留 primary-ray 限制，避免夸大到完整路径追踪 filtering。
 - 可与 fwidth 等值线、texture mipmap、EWA/filtering 和 temporal aliasing 章节互相链接。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体。辅助关联：Hash、随机、噪声与 fBM、相机射线与解析几何求交。难度 4，定位：参考样本。
+
+学习说明：
+
+一个程序纹理抗锯齿教学 shader。它用 ray differentials 估计每个像素在命中表面的纹理覆盖范围，并只对程序纹理做自适应 supersampling，而不是对整个渲染和光照做高倍采样，从而以更低成本降低远处纹理闪烁。
+
+学习要点：
+- 对 raytraced/raymarched 场景，可以通过主像素、右邻像素、上邻像素射线与命中切平面的交点估算纹理 footprint。
+- 程序纹理过滤应独立于光照采样，只 supersample 纹理函数，避免把相交、阴影和光照成本整体乘上采样倍数。
+- `sampleTextureWithFilter` 根据 `ddx_uvw/ddy_uvw` footprint 自适应决定采样数，最多 10x10 平均。
+- 对比演示用屏幕分割线非常直观，适合技术说明类 shader；左侧未过滤、右侧过滤能直接暴露远处摩尔纹差异。
+- 示例只覆盖 primary ray，反射、折射和间接路径 filtering 需要额外推导。
+
+练习方向：
+- 第一阶段建立混叠基线。做一个解析 sphere/plane 场景，写高频程序棋盘、木纹或条纹函数，故意让远处和斜视角区域出现摩尔纹并保留未过滤图。
+- 第二阶段生成三条相机射线。对主像素、右邻像素、上邻像素分别生成 ray，主 ray 命中后，用邻居 ray 与命中点切平面相交，输出三个交点。
+- 第三阶段得到纹理 footprint。把三个交点转成程序纹理空间，计算 `ddx_uvw/ddy_uvw`、footprint 矩形大小、自适应采样数，并用颜色显示 footprint 随距离和视角变大。
+- 第四阶段只过滤纹理函数。对 `mytexture` 做自适应 supersampling，保留相交、光照、阴影单采样，用屏幕分割线对比过滤前后。
+- 第五阶段调采样参数。调整最大 10x10 采样、采样分布、阈值和最小采样数，记录抗锯齿收益、模糊程度和性能成本。
+- 第六阶段换纹理频率。测试棋盘、细线、噪声、木纹四种程序纹理，观察哪些纹理最需要 footprint 过滤，哪些只需要普通 smoothstep。
+- 第七阶段和全屏超采样对比。用 2x/4x 全渲染超采样作参照，说明程序纹理过滤的价值在于不把相交、阴影、光照整体乘上采样倍数。
+- 第八阶段写边界。示例只覆盖 primary ray 纹理 footprint；反射、折射、间接路径和时域过滤需要额外传递或估计 footprint，不能写成完整路径追踪 filtering。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为程序纹理过滤和 ray differentials 教学页。前端要并排显示未过滤、过滤、footprint 热力图、采样点分布和左/右分割线。
+- 公式链路要可视化：主像素 ray、右邻 ray、上邻 ray、主命中点切平面、邻居 ray 与切平面交点、`ddx_pos/ddy_pos`、`ddx_uvw/ddy_uvw`。
+- 采样成本要讲清：只 supersample 程序纹理函数，不重复相交、阴影和光照。前端应对比全屏超采样、只纹理过滤、无过滤三种成本/画质。
+- 纹理类型测试应包含棋盘、木纹、细线、噪声和 HDR/透明边缘，帮助用户判断哪些程序纹理需要 footprint 过滤。
+- 前端展示建议：做成“Procedural Filtering 实验台”，包含 ray differential 示意、footprint 可视化、自适应采样数、纹理家族对照、primary-ray 限制说明和 MIT 许可提示。
 
 ## 质量审计记录
 

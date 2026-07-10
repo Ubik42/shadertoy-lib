@@ -46,6 +46,38 @@ deep_status: reviewed_visual_and_code_fake_glassy_field
 
 它的独特亮点是非常诚实的“低预算伪科学”组合：没有二次折射 raymarch，没有内部散射，没有透明排序，但每个视觉线索都服务同一个目标。学习者可以从它抽出三件可复用东西：路径引导的抽象距离场、近表面累积 glow、反射/折射向量查环境纹理的假玻璃材质。与真正 path traced glass 对照时，它能说明为什么游戏/实时 shader 经常先做可信近似，而不是一开始追物理完整。
 
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching。难度 4，定位：进阶样本。
+
+学习说明：
+
+一个发热玻璃 blob 通道。它用路径引导的三维正弦场构造有机团块，用 raymarch 命中表面并在接近表面时累积 glow，再以伪环境映射、反射折射、高光和红紫配色做出热熔玻璃般的抽象空间。
+
+学习要点：
+- 三维正弦场取长度可以快速生成连续 blob 结构。
+- raymarch 中的接近度累积能廉价模拟内部发光。
+- 相机路径与距离场共用同一 camPath，能避免穿模并引导镜头穿过结构。
+- 反射/折射方向查环境纹理、Fresnel 混合和 bump normal 可以组合成实时假玻璃。
+
+练习方向：
+- 第一阶段只做抽象场。写三维正弦场并取长度生成连续 blob，输出距离值、命中点、步数和法线，确认它是抽象数值场，不是明确物体建模。
+- 第二阶段加入路径引导。用 `camPath` 同时控制相机位置和距离场偏移，输出相机路径、最近距离和穿模风险区域。学习相机路径和场景中心线共享同一函数如何减少空洞和穿模。
+- 第三阶段实现近表面 glow。raymarch 每步在 `abs(h)<threshold` 时累积接近度，和真正体积密度积分做概念对照。记录它只能表达“射线经过很多近表面区域会发热”。
+- 第四阶段搭假玻璃材质。用三平面纹理 bump 扰动法线，加入环境反射、折射方向采样、Fresnel 混合、软阴影和接触遮蔽。先得到实时可信玻璃，再讨论物理缺口。
+- 第五阶段逐层开关视觉线索。分别关闭 bump、反射、折射、Fresnel、glow、bloom 和调色，对比玻璃感到底由哪些层共同组成。
+- 第六阶段测试环境依赖。替换不同环境纹理、曝光、后处理和色彩曲线，记录玻璃感变化。迁移时优先固定环境贴图和曝光，再调整场函数。
+- 第七阶段和 Spectral Path Tracer、simple refraction test 做对照：前者偏物理路径，后者偏透明路径结构，本例偏实时视觉近似材质。
+- 第八阶段文档中标注它是路径引导 SDF blob + 假玻璃反射折射 + 近表面 glow，不是流体模拟、体积云或物理玻璃。
+
+## 学习拆解与前端展示补充
+
+- 增加 path-guided blob field viewer。显示 `camPath` 中心线、相机位置、场景偏移、三维正弦场、`mod/cos/sin` 组合和最终 blob 距离值。
+- 做 near-surface glow trace。沿射线展示每步距离、`abs(h)<threshold` 的接近度、`accum` 累积和最终橙红 glow，区分它与真实体积积分。
+- 建 fake-glass material stack。分层显示三平面 bump、反射方向、折射方向、环境纹理采样、Fresnel 混合、AO/soft shadow 和边缘高光。
+- 做 physical-gap comparison。和 path traced glass、普通透明折射测试、无 glow 版本并排说明：本例目标是实时可信近似，不是多次折射/吸收的物理模型。
+- 前端展示建议：提供 camPath/field alignment overlay、raymarch glow accumulator、reflection/refraction/Fresnel split、env-texture dependency panel、visual-layer toggles、fake-vs-physical glass comparison、license-unknown badge 和“实时假玻璃材质非流体/物理折射模拟”提示。
+
 ## 质量审计记录
 
 审计日期：2026-07-08

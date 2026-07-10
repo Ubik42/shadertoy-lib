@@ -20,11 +20,11 @@ deep_status: reviewed_visual_and_code
 
 单 Image pass，输入 SoundCloud musicstream。`HexCoords` 把平面坐标转换到六角网格局部坐标和 cell id，`GetSize` 为每个 cell 生成随 seed 变化的尺寸，`Hexagon` 画六角距离，`Xor` 用形状组合得到线条交叠，`Layer` 生成一层六角结构。
 
-`mainImage` 中对 `uv` 和鼠标矩阵做旋转、缩放和多层累加，`texture(iChannel0, ...)` 读取音频频谱/波形来改变节奏和亮度。截图中重复线网清晰，说明即使 musicstream 支持受限，默认采样也足以表现空间结构。
+`mainImage` 中对 `uv` 和鼠标矩阵做旋转、缩放和多层累加，用 `iTime`、鼠标和 cell id hash 改变节奏、尺寸与颜色。`shader.json` 声明了 SoundCloud musicstream，源码也在注释里标了 Music 链接，但实际 GLSL 没有采样 `iChannel0`，因此本地预览里的重复线网就是完整的程序结构，而不是音频缺失后的降级画面。
 
 ## 重写简介
 
-一个音频反应的六角线网 shader。它用六角坐标系生成 cell-local 距离场，通过 XOR 组合多组邻近六角，再把音频和时间映射到层级缩放、旋转、颜色和亮度，得到迷幻发光网格。
+一个音乐语境的六角线网 shader。它用六角坐标系生成 cell-local 距离场，通过叠亮组合多组邻近六角，再把时间、鼠标和 cell id 映射到层级缩放、旋转、颜色和亮度，得到迷幻发光网格。metadata 带 musicstream，但源码主路径没有采样音频。
 
 ## 可复用技巧
 
@@ -51,11 +51,36 @@ deep_status: reviewed_visual_and_code
 
 音乐输入来自 metadata 和注释，但当前源码没有直接采样 `iChannel0`。这意味着它是“音乐语境/舞台风格”的 shader，不是必须依赖 FFT 的音频响应 shader。手册中应把它作为 hex grid 与节奏视觉设计案例，而不是作为音频采样案例。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 与 Favela 对照：同样 hex cell，前者做城市插画，后者做发光图案。
 - 前端能力提示应识别未采样的 musicstream，避免误判为缺媒体不可看。
 - 前端源码重点跳转 `HexCoords()`、`Layer()`、平面投影段。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制。难度 3，定位：核心样本。
+
+学习说明：
+
+一个音乐语境的六角线网 shader。它用六角坐标系生成 cell-local 距离场，通过叠亮组合多组邻近六角，再把时间、鼠标和 cell id 映射到层级缩放、旋转、颜色和亮度，得到迷幻发光网格。metadata 带 musicstream，但源码主路径没有采样音频。
+
+学习要点：
+- 这条是六角坐标发光图案案例，metadata 有 musicstream，但当前源码未实际采样音频。
+- `HexCoords` 用两套错位格子选择最近六角中心，返回 cell-local 坐标和 cell id，是蜂窝图案核心。
+- `Layer` 叠当前 cell 与六个邻居的六角线框，当前 `Xor` 名称更像叠亮而非真正布尔异或。
+- 主函数把 ray 投到水平面，用 `p.xz` 作为二维图案坐标，再叠多层缩放和 fade 形成透视纵深。
+- 颜色、尺寸和呼吸由时间与 cell id 控制，因此即使没有音频也能保留舞台式节奏视觉。
+
+练习方向：
+- 实现 `HexCoords` 并输出 cell id 随机色、cell-local 坐标和六角边界线三张图。先把六角坐标函数当成基础设施读懂，再去看颜色和舞台节奏。
+- 画一个单层六角线框，再加入六个邻居叠亮，比较单 cell 与邻域结构的差别。注意当前 `Xor` 函数实际返回 `a+b`，所以视觉是线条叠亮，不是真正布尔异或。
+- 把二维图案贴到水平面投影上，调相机高度和视角生成向远处延伸的网格。这个练习能把“2D honeycomb 图案”和“3D 舞台地面透视”区分开。
+- 做三层不同缩放/fade 的 hex grid，观察纵深、闪烁和摩尔纹风险。线条越密，移动和缩放时越容易产生 aliasing，实际复用到 UI 背景时要控制亮度、线宽和频率。
+- 用 `iTime`、鼠标 x 和 cell id hash 分别控制旋转、尺寸呼吸和颜色，做一版完全无音频依赖的节奏视觉。这样可以证明作品的主要节奏来自时间和空间组织。
+- 做音频改造实验。先保持原版无音频，只用 `iTime` 驱动；再把 synthetic FFT 或音量接到层级缩放、fade 或颜色强度上，对比真正 audio-reactive 与“音乐语境动画”的差别。
+- 做投影与 UI 对照。把 hex grid 分别作为水平舞台地面、全屏 2D 背景和 UI 边框纹理，记录相机投影、线宽和 fade 需要怎样调整。六角坐标核心可复用，但空间语义不同。
+- 在源码能力标注里区分“声明 musicstream”和“实际没有 texture 音频采样”，避免误判为音频依赖。分类应是 hex-grid stage pattern，而不是 FFT 音频反应案例。
 
 ## 质量审计记录
 

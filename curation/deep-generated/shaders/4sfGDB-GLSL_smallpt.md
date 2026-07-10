@@ -51,6 +51,33 @@ Buffer A 负责 progressive accumulation。每帧每像素跑 `SAMPLES=4` 条路
 
 手册中可把它和 `Path tracing cornellbox with MIS` 对照：`smallpt` 用 feedback buffer 累积、多材质和折射，适合讲路径状态；`MIS Cornell` 单 pass、无累积、材质简单，但重点讲面积光直接采样和 MIS 权重。二者合起来能构成“从最小 path tracer 到降噪采样策略”的学习路线。
 
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照。辅助关联：相机射线与解析几何求交、多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：教程样本。
+
+学习说明：
+
+一个 GLSL 版 smallpt path tracer。它用解析 sphere 场景构造 Cornell box，在 buffer 中进行多材质路径追踪并跨帧累积样本，Image pass 只负责 gamma 校正显示。
+
+学习要点：
+- 用大球模拟平面是 smallpt 经典技巧，能用统一 sphere intersection 表达 Cornell box。
+- 自反馈 buffer 的 alpha 可保存累计样本数，RGB 保存累计均值。
+- path tracer 文档要明确材质分支：diffuse、specular、refractive。
+- 解析求交场景适合教学全局光，比 SDF raymarch 更直观。
+
+练习方向：
+- 第一阶段用 9 个 sphere 复刻 Cornell box。先只显示墙体、镜面球、折射球和顶灯的 id 色、法线与命中深度，理解“用超大球模拟平面”的 smallpt 结构如何让场景只需要一种解析求交函数。
+- 第二阶段按顺序实现 `radiance()` 的材质分支。每次只打开 `DIFF`、`SPEC` 或 `REFR` 一种材质，显示当前 bounce 的 ray direction、throughput mask、累计 radiance 和命中材质，观察路径状态机如何工作。
+- 第三阶段给 diffuse 分支加入余弦半球采样和顶灯 next event prediction。比较只靠随机反弹、直接采样顶灯、二者混合三种版本的噪声、能量偏差和收敛速度，记录源码中已知能量问题的影响。
+- 第四阶段实现 progressive accumulation。Buffer A 的 alpha 保存累计样本数，RGB 保存累计均值；分别观察 1、16、64、256、1024 帧时 Cornell box 彩色反弹、镜面反射和玻璃焦散近似如何收敛。
+- 第五阶段测试路径控制参数。调整 `SAMPLES`、最大路径深度、Fresnel 概率、Russian roulette 和是否重置累积，记录玻璃球、镜面球、漫反射墙面和顶灯周围噪声变化。
+- 最后把它和 MIS Cornell/path tracing 样本对照：smallpt 更适合学路径状态、材质分支和跨帧累积；MIS 样本更适合学直接光采样权重。不要用单帧截图评价最终质量。
+- 增加 smallpt scene inspector。9 个 sphere 的位置、半径、材质、是否为墙面/物体/灯和解析相交结果逐项显示。
+- 做 radiance path debugger。每个 bounce 的命中物体、材质分支 DIFF/SPEC/REFR、ray direction、throughput mask、emission/direct light 和累计 radiance 记录成表。
+- 建 progressive accumulation 面板。上一帧 RGB/alpha 样本数、新样本、累计均值、resize/reset 风险和 1/16/64/256/1024 帧收敛队列并排显示。
+- 做材质分支对照。只漫反射、只镜面、只折射、三者混合、带/不带 next event prediction 的噪声和能量差异并排。
+- 前端展示建议：提供 Cornell sphere scene map、path-bounce table、feedback-accumulation timeline、material-branch toggles、sample-count scrubber 和“渐进式 path tracer 单帧噪声正常”提示。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 progressive path tracing / smallpt GLSL port / feedback accumulation。它是学习路径追踪状态机的基础案例，不是通用 mesh renderer 或稳定降噪成品。

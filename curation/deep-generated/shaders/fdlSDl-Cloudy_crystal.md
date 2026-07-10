@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000146-fdlSDl-Cloudy_crystal
 thumbnail: assets/love-top-1000/000146-fdlSDl-Cloudy_crystal/thumbnail.jpg
 render_sample: artifacts/render-samples/fdlSDl-Cloudy_crystal.png
 deep_status: reviewed_visual_and_code_cc0_crystal
-draft_source: curation/generated/shaders/fdlSDl-Cloudy_crystal.md
 ```
 
 ## 视觉判断
@@ -58,7 +57,7 @@ CC0 云晶体 shader。它用四次球体解析求交生成圆角玻璃晶体外
 - 内部体积没有真实光传输或阴影，只是沿折射 ray 累积彩色密度。
 - 解析四次球体求交公式较特殊，修改外形时要重新验证交点稳定性。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 和 `Playing marble`、`Desire Crystal`、`a study of glass` 做玻璃/晶体专题。
 - 抽出“解析外壳 + 内部 marching”模板，用于液态玻璃、宝石、能量核心。
@@ -72,11 +71,42 @@ CC0 云晶体 shader。它用四次球体解析求交生成圆角玻璃晶体外
 
 如果用户要求“液态玻璃”“能量核心”“云晶体”一类效果，这条比普通玻璃球更有教学价值，因为它同时回答“透明壳里面看什么”。但它也不是完整物理玻璃：折射率、Fresnel、内部吸收都偏风格化，外部环境主要靠 procedural sky 支撑，没有焦散和真实多次反弹。可复用时建议保留三层结构：解析/近似外壳、法线与 Fresnel、内部体积纹理；形状和云雾函数可以分别替换。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/fdlSDl-Cloudy_crystal.md`
-- Local folder: `assets/love-top-1000/000146-fdlSDl-Cloudy_crystal`
-- Thumbnail: `assets/love-top-1000/000146-fdlSDl-Cloudy_crystal/thumbnail.jpg`
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：云、雾、烟与体积积分、相机射线与解析几何求交、空间重复、镜像、折叠与分形距离估计。难度 4，定位：核心样本。
+
+学习说明：
+
+CC0 云晶体 shader。它用四次球体解析求交生成圆角玻璃晶体外壳，用折射 ray 在内部 marble fractal 密度场中 marching 出青蓝/洋红云团，再叠加 sky reflection、Fresnel、高光和后处理。
+
+学习要点：
+- 四次球体/超椭球能快速得到“圆角立方玻璃”外形，比 SDF marching 外壳更便宜。
+- 外壳解析求交和内部体积 marching 可以分开写，结构清楚且易于替换内部内容。
+- 透明晶体的观感来自 Fresnel reflection、内部发光密度、地面/天空环境三者叠加。
+- CC0 样本适合提炼成内部知识库的基础代码参考。
+
+练习方向：
+- 第一阶段实现解析外壳。写 `raySphere4/iraySphere4` 四次曲面求交，并用法线色、入射/出射距离和 `sphere4Normal` 确认外壳稳定。
+- 第二阶段比较外形候选。将普通 sphere、rounded box、quartic sphere 并排，观察轮廓、圆角、法线连续性和解析求交限制。
+- 第三阶段拆透明外层。先只显示 sky reflection + Fresnel 外壳，再加入折射 ray、specular 高光和环境色，确认晶体感不依赖内部体积也能成立。
+- 第四阶段加入折射路径调试。输出入射点、出射点、折射方向、Fresnel 权重和环境采样方向，确保内外壳体交界可解释。
+- 第五阶段加入内部体积。单独可视化 `marble_df` 密度、累计颜色、步数和 early exit，理解青蓝/洋红云团来自沿折射 ray 的体积积分。
+- 第六阶段替换内部内容。把内部体积换成简单 noise、星云、烟雾或能量核，保留解析外壳，验证壳体与内容分离的可复用性。
+- 第七阶段做材质版本矩阵。比较清澈晶体、浑浊云晶体、发光能量核和冰蓝玻璃四种参数组合，观察 Fresnel、内部吸收和体积亮度的权重。
+- 第八阶段写物理边界。记录它是风格化折射晶体，`refrIndex` 服务视觉，内部体积没有真实阴影或多次散射；CC0 源码仍建议保留灵感来源说明。
+- 增加外壳求交调试。显示 `raySphere4` 的入口 t、`iraySphere4` 的出口 t、壳体厚度、交点法线和失败区域，帮助验证四次曲面解析求交的稳定性。
+- 做外壳/内部职责分离实验。只开 Fresnel 外壳、只开内部 marching、二者合成、再加环境反射四版，明确晶体读感来自壳体边界和内部内容共同作用。
+- 做折射率视觉矩阵。调整折射方向、Fresnel 强度、内部采样长度和 sky reflection 权重，记录透明、浑浊、能量核、黑玻璃四种观感的参数区间。
+- 做内部密度路径剖面。沿一条折射 ray 记录每步 `marble_df`、累积颜色、透射率和高亮贡献，解释云团不是贴在表面上，而是在壳体内部积分。
+- 前端学习页建议提供 “shell intersections / Fresnel shell / internal density / refracted path / final crystal” 五个视图，并标注 CC0 可优先学习复用。
+
+## 学习拆解与前端展示补充
+
+- 增加 shell-intersection debugger。显示 `raySphere4` 入口 t、`iraySphere4` 出口 t、壳体厚度、quartic normal、失败射线和普通 sphere/rounded box 对照。
+- 做 refractive-shell split。分层输出 sky reflection、Fresnel、specular、折射方向、入射/出射点、内部采样线和无内部体积时的透明外壳。
+- 建 internal-marble marcher。逐步显示 `marble_df` 密度、青蓝/洋红颜色映射、累计颜色、step count、路径剖面和只开内部体积图。
+- 做 reusable-crystal matrix。比较清澈晶体、云晶体、发光能量核、黑玻璃、冰蓝玻璃五种参数组合，保持外壳不变只替换内部内容。
+- 前端展示建议：提供 shell/Fresnel/internal/final tabs、quartic intersection overlay、refracted path probe、density path chart、CC0 priority badge、style-physical-boundary note 和“解析透明外壳 + 内部体积模板非物理级玻璃模拟”提示。
 
 ## 质量审计记录
 

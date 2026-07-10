@@ -45,11 +45,43 @@ deep_status: reviewed_visual_and_code
 
 键盘开关是教学界面的一部分：D demo 自动演示，S/C/W/R/P/G/V/T/N/M 分别控制 cube/sphere、配色、warp、随机、点、网格、边界、纹理和点数。当前本地截图偏淡，不能代表完整交互状态，手册应主要基于源码解释该方法。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：spherical Voronoi、cube-map domain、tangent warp、face wrapping、keyboard demo、球面程序纹理。
 - 前端应显示 keyboard 输入和 visual-only 预览状态，避免误判为渲染缺失。
 - 可与 spherical Fibonacci 分布对比：本条使用 cube face 网格，后者使用全局点序列。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统。难度 3，定位：教程样本。
+
+学习说明：
+
+一个球面 Voronoi 分布算法可视化。它把均匀点先放在 cube faces 上，再用 tangent warp 映射到球面，并在每个命中点附近跨面搜索候选 cell，用球面距离和二等分线画出比普通 3D lattice 更均匀的 spherical Voronoi。
+
+学习要点：
+- 球面采样可借 cube map face 做局部二维索引，再处理 face wrap。
+- getPT/wrapCube 是 cube-face 数据结构的关键，可复用于 cube-map procedural texture。
+- Voronoi 边界不一定要保存 cell mesh，最近点/次近点加 spherical bisector 即可着色。
+- 交互演示里把 sphere/cube、warp、randomization 都做成可切换项，有助于解释算法贡献。
+
+练习方向：
+- 先实现 `getPT`：根据最大轴选择 cube face，并把命中点转成该 face 的局部二维坐标；用六种颜色显示 face id 和局部 uv。
+- 实现 `warp/unwarp` tangent 映射，比较 cube 表面直接采样和映射到 sphere 后的面积均匀性；用等面积测试点或网格密度图观察畸变。
+- 写 `wrapCube` 跨面邻居处理，专门测试 cube face 边缘和角点附近的 Voronoi 是否连续；边界错误会立刻出现断裂 cell。
+- 在当前 face 的 4x4 邻域搜索候选点，用球面距离找最近/次近 feature point；分别输出最近点 id、距离和次近距离。
+- 用 spherical bisector 画 Voronoi 边界，并开关 sphere/cube、warp、randomization、points/grid 来解释每个模块的贡献。
+- 与普通经纬度 Voronoi、3D lattice Voronoi、spherical Fibonacci 分布做对照，说明 cube-map face domain 的优势是和 cubemap 工作流自然兼容。
+- 把 feature point 数据结构抽成“face id + cell id + random offset”，为后续球面行星纹理、护盾分区或星球国家边界做复用准备。
+- 保留 CC BY 3.0 说明，并在教学中标注它依赖 keyboard 演示开关；默认画面偏淡不能代表算法失败。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是球面程序纹理数据结构样本，应放在基础 Voronoi 之后，用来讲 cube-map face domain、跨面 wrap 和球面距离。
+- 前端应突出交互开关：sphere/cube、warp、randomization、points、grid、Voronoi edge、texture 和点数量都属于算法解释的一部分。
+- 调试视图建议：显示 face id、局部 uv、warp/unwarp 前后点密度、4x4 邻域候选、最近/次近点和 bisector edge。
+- 关键边界：当前本地截图偏淡不代表算法缺失；学习主要依赖源码和键盘 demo 状态。
+- 前端展示建议：做成“球面 Voronoi 数据结构页”，用 cube face 展开图和球面预览联动解释跨面连续性。
 
 ## 质量审计记录
 

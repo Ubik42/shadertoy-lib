@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000114-ltsyWl-Simpler_dither_godrays
 thumbnail: assets/love-top-1000/000114-ltsyWl-Simpler_dither_godrays/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_bufferless_dither_godrays_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -112,6 +111,40 @@ fragColor = vec4(vec3(.5,.7,.1)*obj/3. + occ*EXPOSURE, 1.0);
 ### 学习建议
 
 练习时先关闭 `DITHER` 看条纹，再把 `SAMPLES` 从 16、32、64 分档比较性能和质量。随后可以把 `BA` 改成读取已有场景亮度/遮挡 buffer，这样学习者能理解 demo 写法和真实后处理管线之间的工程差异。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：云、雾、烟与体积积分、2D 形状函数、mask 与抗锯齿。难度 3，定位：教程样本。
+
+学习说明：
+
+一个单 pass、无 buffer 的屏幕空间 god rays 示例。它用 `BA(uv)` 程序生成光源和遮挡 mask，然后在 main pass 中沿当前像素到光源的位置做多次径向采样、衰减累加，并用 Bayer dither 打散采样条纹。画面中的光束本质是 radial blur 后的可见光 mask。
+
+在学习地图里，它是“体积光的廉价屏幕空间近似”的案例。它不做真实体积散射，但非常适合理解遮挡 mask、径向采样、衰减和 dithering 的组合。
+
+学习要点：
+- Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向 blur。
+- 不用 buffer 也能演示算法，但会重复计算 mask。
+- Bayer dither 适合打散低采样数 radial blur 的条纹。
+- 把光源位置塞进临时通道是 demo 里常见的单 pass hack。
+
+练习方向：
+- 先写一个黑白遮挡 mask，只保留建筑、圆形或人物剪影和屏幕空间光源位置；调试图中背景必须是白、遮挡物必须是黑，确认光束只会从亮背景向遮挡边缘泄出。
+- 沿光源到当前像素方向做低采样径向累积，先输出每一步采样点位置，再输出累计权重；逐个调试 `SAMPLES`、`DECAY`、`DENSITY`、`WEIGHT` 对光束长度、亮度、衰减速度和爆白程度的影响。
+- 把采样方向理解成 radial blur：当前像素朝光源方向回看一串 mask 值，越靠近光源权重越高。建议画一张光源、像素、采样点的二维示意图，避免把它误读成场景空间里的真实光线行进。
+- 加入 Bayer dither 或随机起点偏移，对比没有抖动时的条带感，以及抖动在静帧中留下的有序纹理；练习时分别保留 4x4 Bayer、8x8 Bayer 和纯随机三种版本，看哪种最适合低采样数。
+- 把遮挡 mask 先写进一个 buffer，再和当前 single pass 重算版本比较成本。教学 demo 可以重复计算 mask，工程里更常见的是先缓存遮挡/亮度图再做后处理，这个差异要在笔记里写清楚。
+- 加一张真实体积雾或深度体积光的对照截图，标注本例没有深度体积积分、没有相机空间 z 遮挡、没有阴影贴图，只是屏幕空间近似。这样能防止把“看起来像 god rays”误归为真实 volumetric lighting。
+- 练习一个失败案例：把光源放到遮挡物后方或屏幕外，观察 radial blur 仍按屏幕坐标工作，可能产生不符合三维遮挡的光束；这正是 screen-space 方法的局限。
+- 最后总结为“低成本后处理光束”：适合标题画面、2D 剪影、风格化太阳光，不适合作为需要精确深度关系的室内体积光方案。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为屏幕空间 god rays 的最小实验台。前端要把 `BA(uv)` 生成的光源 mask、遮挡 mask、光源位置通道和最终 radial accumulation 分开显示。
+- 主循环应做采样点可视化：当前像素、光源位置、沿径向的采样点、每步 mask 值、`illumdecay`、累计 `occ`。这样用户会把它理解成 radial blur，而不是三维空间里的真实光线。
+- Dither 需要对照：关闭 dither 的条纹、4x4/8x8 Bayer、有序纹理、随机起点偏移。前端应显示低采样数下的 banding 与 dither tradeoff。
+- 工程路线要对比 bufferless 和 buffer 版：本例每次重新计算 `BA`，真实后处理管线更常见的是先缓存遮挡/亮度图再径向采样。前端可提供两种管线示意。
+- 前端展示建议：做成“screen-space god rays 实验台”，包含 mask 生成、采样线、dither 模式、SAMPLES/DECAY/DENSITY/EXPOSURE 参数、bufferless vs cached buffer 对照和真实体积光边界说明。
 
 ## 质量审计记录
 

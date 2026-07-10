@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000123-WdtGWf-Seigaiha_Mandala
 thumbnail: assets/love-top-1000/000123-WdtGWf-Seigaiha_Mandala/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/WdtGWf-Seigaiha_Mandala.md
 ```
 
 ## 视觉判断
@@ -51,19 +50,15 @@ Seigaiha Mandala 是一个纯程序 Seigaiha / mandala 极坐标纹样 shader。
 
 ## 可复用技巧
 
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- `roundPattern()` 可把同心圆 triangle wave 和 soft mask 组合成青海波鳞片。
+- `ring()` / `dblRing()` 用极角分区和半格错位排布图案，适合 mandala、徽章和装饰布纹。
+- `autoRing()` 让外圈图案数量随半径增加，是做中心到外圈密度渐变的通用方法。
+- `premulMix()` 处理相邻环覆盖关系，比普通 alpha mix 更适合层叠纹样。
+- 多个时间偏移样本可以直接做图案 motion blur，不需要额外 buffer。
 
 ## 局限
 
-- thumbnail: assets/love-top-1000/000123-WdtGWf-Seigaiha_Mandala/thumbnail.jpg
-- preview support limited by musicstream input
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
 
 ## 二次复查记录
 
@@ -86,11 +81,35 @@ Seigaiha Mandala 是一个纯程序 Seigaiha / mandala 极坐标纹样 shader。
 - 青海波纹样可以由同心圆遮罩和重复扇区构成，不需要贴图。
 - 如果需要做“随音乐呼吸”的版本，可以额外把 ring offset 或时间速度接到音频；原始源码本身没有音频特征输入。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/WdtGWf-Seigaiha_Mandala.md`
-- Local folder: `assets/love-top-1000/000123-WdtGWf-Seigaiha_Mandala`
-- Thumbnail: `assets/love-top-1000/000123-WdtGWf-Seigaiha_Mandala/thumbnail.jpg`
+主学习章节：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染。辅助关联：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制。难度 3，定位：核心样本。
+
+学习说明：
+
+Seigaiha Mandala 是一个纯程序 Seigaiha / mandala 极坐标纹样 shader。`roundPattern` 生成单个青海波鳞片，`ring` 和 `dblRing` 把鳞片排进极角扇区并做半格错位，`autoRing` 随半径增加外圈密度，`mainImage` 用多个时间偏移样本做显式 motion blur。它适合作为装饰纹样、极坐标分区和 premultiplied alpha 混合案例。
+
+学习要点：
+- `roundPattern` 用同心圆 triangle wave 和 soft mask 生成单个青海波鳞片。
+- `ring/dblRing` 通过极角分区和半格错位组织 mandala 圆环。
+- `autoRing` 随半径增加外圈鳞片数量，负责从中心到边缘的密度渐变。
+- `premulMix` 和多时间偏移采样分别解决层叠透明与显式 motion blur。
+- 风格化插画、海报、笔触与非真实感渲染：学习如何用有限形状、线条、色板和后期构成明确风格。
+
+练习方向：
+- 先实现 `roundPattern()`，用同心圆 triangle wave、soft mask 和颜色层生成单个青海波鳞片；单独输出鳞片 mask、线条和填色。
+- 用 `ring()` 把极角分成扇区，再用 `dblRing()` 做半格错位，观察奇偶层交错如何形成织物感；调试时给相邻扇区不同颜色。
+- 写 `autoRing()`，让外圈图案数量随半径增加，调试中心稀疏到边缘密集的 mandala 结构；记录半径到图案密度的映射关系。
+- 用 `premulMix()` 混合当前环、前一环和后一环，比较普通 alpha mix 与预乘 alpha 在层叠纹样上的差异；透明层叠是这个 ornament 能干净合成的关键。
+- 在 `mainImage()` 中对 4 个时间偏移样本平均做 motion blur，分别显示无模糊、2 样本、4 样本版本；这是显式时间采样，不是后处理拖影。
+- 换三组 palette：传统青海波、霓虹曼陀罗、低饱和纸艺，保持 ring 结构不变，观察配色与几何图案的分工。
+- 确认 musicstream 只是页面配乐，不驱动画面；不要把它归为音频响应 shader。
+- 文档中归为 polar ornamental pattern：学习重点是极坐标分区、半格错位、预乘 alpha 和显式 motion blur。
+- 做 `roundPattern` 分解图：同心圆 triangle wave、单个鳞片 mask、线条层和填色层分别显示。装饰纹样的最小单元要先独立成立。
+- 建立 ring 结构表：半径、扇区数量、半格错位、奇偶层偏移、当前/前/后一圈混合权重都列出来。mandala 的复杂感来自规则层级，不是随机噪声。
+- 对比 premultiplied alpha 与普通 alpha：在相邻 ring 重叠处放大，检查边缘是否发灰、变暗或穿帮。层叠纹样要把 alpha 语义讲清楚。
+- 做 motion blur 成本表：1、2、4、8 个时间样本分别截图，记录边缘柔化、拖影长度和性能。这里的 blur 是显式重采样，不是后处理 smear。
+- 前端学习页建议提供“单鳞片、单 ring、错位双 ring、完整 mandala、motion blur”五级预览，并标注 musicstream 非视觉输入。
 
 ## 质量审计记录
 

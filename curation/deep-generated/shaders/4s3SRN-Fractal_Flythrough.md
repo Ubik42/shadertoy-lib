@@ -49,11 +49,44 @@ Fractal Flythrough 是“分形建筑空间 + 样条相机路径”的综合样�
 
 材质工程也很完整：主 raymarch 92 步，远处命中阈值随距离放宽；反射只走 16 步；法线用中心差分；纹理通过 triplanar `tex3D` 投射并用 `texBump` 做细小 bump；最终加 AO、点光、伪反射、cubemap 高光和距离雾。它展示了复杂场景不是靠单个技巧，而是靠空间重复、相机、材质和性能取舍共同成立。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中应归入“分形/重复建筑飞行”章节，并和 Warped Extruded Skewed Grid、Menger Tunnel 类样本对照。
 - 可补“距离场中全局 objID 的风险”提示：normal/reflection 采样会改写 ID，必须及时保存。
 - 前端标签建议增加 fractal-architecture、catmull-camera、triplanar-material。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：大型场景组织、材质 ID、模块化与镜头、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：核心样本。
+
+学习说明：
+
+一个程序分形建筑飞行 shader：它用多尺度 `fract` 折叠空间，在网格中生成管网、面板和金属条，再用对象 ID 选择不同材质。raymarch 命中阈值随距离放宽，反射单独低步数追踪，最终形成高速穿越金属/木质分形隧道的画面。
+
+学习要点：
+- 这篇是分形建筑空间、样条飞行相机和三平面材质工程的综合样本。
+- `map()` 用多个尺度的 `fract` cell folding 生成灰色管网、木/金面板和小型结构，复杂度来自空间重复。
+- `objID` 由距离场竞争和 `step` 比较派生，材质分类不一定需要显式对象系统。
+- 全局 `objID` 在 normal/reflection 等多次 `map` 采样时可能被改写，命中后必须及时保存。
+- `trace` 远处命中阈值随距离放宽，用精度换速度和飞行画面稳定。
+- 反射只用 16 步低质量追踪，因为它服务材质丰富度，不是主观察路径。
+- `setCamPath/camPath` 用 Catmull-Rom 样条穿过 16 个节点，look-at 提前半个时间单位制造飞行感，但 up-vector 翻转是实际风险。
+- `tex3D/texBump`、AO、点光、伪反射、cubemap 高光和雾共同把抽象结构包装成金属/木质井道。
+
+练习方向：
+- 先只实现灰色管网的多尺度 `fract` folding，并用单色显示结构；把 4、2、1.5、3 等不同尺度的 cell 分别开关，观察空间重复如何从空盒子变成三轴骨架。
+- 加入 panel、strip 和小结构，让管网、木面板、金属条互相竞争距离；每一类结构先输出自己的距离灰度图，再进入 `min/max` 合成，避免材质层混在一起后看不出谁贡献了形状。
+- 用距离比较派生 `objID`，输出材质调试色，并练习在命中后缓存 ID；特别注意 normal、AO、reflection 等二次 `map()` 采样会改写全局 ID，命中点的材质必须及时保存。
+- 分别测试固定阈值和随距离放宽阈值的 trace，记录远处细节、速度和闪烁差异；飞行隧道类场景通常愿意牺牲远景精度换稳定帧率，但近景不能因此糊掉。
+- 搭建 Catmull-Rom 飞行相机，先只显示路径点、当前位置和 look-at 位置，再接入场景；专门检查 look-ahead 时间、up-vector 和 camera flipping，复杂路径相机的朝向稳定需要单独处理。
+- 给路径节点做一版低速调试模式和高速展示模式，对比速度变化对空间尺度感、运动模糊需求和远景 alias 的影响；不要只在最终高速镜头里调几何。
+- 最后添加 triplanar texture、bump、低步数反射和 fog，把灰模空间推进到完整材质场景；建议按“灰模、材质、反射、雾”四张截图保存，以便教学书解释画面可信度的来源。
+- 文档中把它归为“分形建筑空间 + 样条飞行相机 + 三平面材质”的综合样本。它不是具体建筑资产，而是空间折叠、材质 ID、相机路径和低成本反射共同制造的飞行体验。
+- 增加 multi-scale fract-cell inspector。显示各尺度 `fract` folding、cell 坐标、管网距离、panel/strip 距离、小结构距离和最终 `map` 合成。
+- 做 objID/material 调试。展示距离竞争、`step` 分类、命中后缓存 ID、normal/AO/reflection 二次采样改写 ID 的风险和材质色调试图。
+- 建 Catmull camera path 面板。显示 16 个路径节点、当前位置、look-ahead 点、up vector、速度、低速/高速模式和 camera flipping 检查。
+- 做材质与性能分层。并排展示灰模、triplanar 纹理、bump、AO、16 步反射、cubemap 高光、雾化和最终画面。
+- 前端展示建议：提供 fract-cell folding viewer、objID/material debugger、Catmull camera-path editor、trace-threshold/reflect-step controls、material/fog layer toggles 和“分形建筑飞行空间非具体建筑资产”提示。
 
 ## 质量审计记录
 

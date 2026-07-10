@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000122-XdcyDM-Creation_Stone
 thumbnail: assets/love-top-1000/000122-XdcyDM-Creation_Stone/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_creation_stone_density_feedback
-draft_source: curation/generated/shaders/XdcyDM-Creation_Stone.md
 ```
 
 ## 视觉判断
@@ -62,11 +61,35 @@ GDF 多平面外壳是第一个学习点。`sdf(p)` 对多组方向向量的点�
 
 第二个学习点是内部体积并非真实模型，而是 `density()`、`terrain()`、Worley/纹理噪声和高度分层组合出的“水晶里包着景观”的错觉。手册里应把它和 `Transparent Lattice` 对比：后者沿透明 SDF 表面累积多层高光，本例是折射进入介质后采样内部密度，技术路线不同。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 把它作为透明宝石、液态玻璃和内部体积材质的参考样本加入检索标签。
 - 二次深读时重点看 `FinalizeRaymarch()`、`density()`、`terrain()` 和 Fresnel 混合方式。
 - 如果要仿写，建议先保留两 pass 架构，再替换宝石外壳形状或内部密度函数。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：半透明、次表面散射与有机材质、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体。难度 4，定位：参考样本。
+
+学习说明：
+
+Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A raymarch 多面体外壳并缓存法线与距离，再在 Image pass 中折射进入内部密度场，混合 cubemap 反射、Fresnel、蓝色体积沉积和雪山式纹理。适合作为“宝石折射”“液态玻璃”“内部体积材质”的参考。
+
+学习要点：
+- 用 Buffer A 缓存外壳法线和距离，让 Image pass 专注折射和体积采样。
+- 用多平面 GDF 组合快速得到宝石切割形体。
+- 外部反射使用 cubemap，内部颜色用密度场积分，二者通过 Fresnel 权重合成。
+- 在内部密度里混合 Worley、纹理噪声和分层高度函数，能做出“水晶里包着景观”的感觉。
+
+练习方向：
+- 第一阶段只做外壳容器。实现 Buffer A 的多平面 GDF 宝石外壳，输出命中距离、材质 id、法线、曲率和扰动法线 debug。
+- 第二阶段调内部射线。Image pass 读取 Buffer A 后，用固定 IOR 折射进入内部，显示内部 ray 路径深度、采样次数、入射点和出射方向。
+- 第三阶段拆内部密度。分别打开 `density()`、`terrain()`、Worley/纹理噪声、雪线/沉积色和高度分层，观察“内部景观”如何由密度函数堆出来。
+- 第四阶段混合反射和内部色。用 Fresnel 权重混合 cubemap 反射与内部体积色，对比无 Fresnel、强 Fresnel、正常 Fresnel、只有内部色和只有外部反射。
+- 第五阶段替换容器和介质。测试普通玻璃球、液态玻璃块和切面宝石三种容器，并替换内部密度函数，确认“两 pass 外壳容器 + 内部介质”可复用。
+- 第六阶段记录资源依赖。列出 cubemap、纹理噪声、Buffer A 法线/深度对最终质感的影响，避免把透明材质问题误判成几何问题。
+- 第七阶段做厚度/吸收对照。让内部采样长度、密度强度和蓝色吸收分别可调，观察从清透玻璃到浑浊水晶的变化。透明材质的体积感不只来自 Fresnel，还来自内部路径沉积。
+- 第八阶段写边界。主线是透明/折射/内部介质分层，不是可编辑地形或真实水晶矿物模拟；许可待查时只作为学习分析。分类应放在透明材质/内部体积介质，而不是自然地形。
 
 ## 质量审计记录
 
@@ -75,8 +98,3 @@ GDF 多平面外壳是第一个学习点。`sdf(p)` 对多组方向向量的点�
 - 学习价值：适合讲透明材质的分层结构：先解决外表面几何，再解决内部吸收、沉积、折射和反射权重。
 - 对照关系：可与透明格栅、wax/SSS、普通玻璃球和液态玻璃实验对比；本例的独特性是内部景观感来自密度函数而不是模型。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XdcyDM-Creation_Stone.md`
-- Local folder: `assets/love-top-1000/000122-XdcyDM-Creation_Stone`
-- Thumbnail: `assets/love-top-1000/000122-XdcyDM-Creation_Stone/thumbnail.jpg`

@@ -47,11 +47,44 @@ Cubemap pass 是另一层重点。它用 512 个半球采样把 `sky()` 预积�
 
 材质处理也有学习价值：命中返回 cube id 后，代码回到对应部件局部坐标做 box mapping，给外侧面、内侧面、边缘 outline 不同颜色。也就是说，这篇同时示范了部件动画、id 材质、局部贴图坐标和多 pass 光照缓存，应该放在比普通 SDF 形体更靠后的章节。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 给手册补“世界点 -> 部件局部空间 -> 最近距离/id -> 局部材质”的流程图。
 - 在前端 pass 视图里明确 cubemap pass 对最终光照的作用。
 - 后续和机械折叠、SDF 角色、rig-like transform shader 合并成“程序化部件动画”小节。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体。辅助关联：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、大型场景组织、材质 ID、模块化与镜头。难度 5，定位：参考样本。
+
+学习说明：
+
+一个环境光驱动的 SDF 折叠玩具。它用 8 个局部 cube transform 表达 fidget cube 的展开动画，用 cubemap pass 预计算柔和光照，再用局部 box mapping 给每个小块着色。
+
+学习要点：
+- 多个刚体部件可用全局矩阵数组控制，再在 SDF 中把世界点变回各自局部空间。
+- Cubemap pass 预积分 diffuse/specular，可让主 pass 只做一次纹理查询。
+- 对 SDF 命中返回部件 id，后续材质可回到该部件局部坐标做贴图。
+- snapping 曲线让折叠动画有机械卡点感。
+- 它更像一个程序化 rig：变换矩阵、局部 SDF、材质 id 和光照缓存共同组成可动画的部件系统。
+
+练习方向：
+- 先做两个或四个 SDF box 部件，每个部件有独立 transform matrix，再把世界点变换回各自局部空间求距离；调试时显示每个部件的局部坐标轴，确认刚体变换没有把 box 拉伸或翻转。
+- 在 `sceneSDF` 中遍历部件，返回最近距离、部件 id、局部坐标和局部法线线索，为后续材质映射保留数据；这个案例要按“程序化 rig”理解，而不是普通 union box。
+- 给一个 hinge 部件加 `snapping` 曲线，先让旋转角度随时间线性变化，再加入卡点吸附；对比线性动画和 snapping 动画，观察机械玩具感来自速度曲线而不是几何复杂度。
+- 稳定后再扩展到 8 个 cube transform，把每个部件的矩阵生成、父子关系和角度状态列成表；大型 SDF 部件动画的难点是状态组织，而不是单个盒子的距离函数。
+- 在 Cubemap pass 中预积分 sky diffuse/specular，并临时显示 cubemap face，确认缓存不是黑图、方向没有颠倒、粗糙度或 mip 逻辑没有被误用。
+- 主 pass 中先关闭 cubemap，只用简单 diffuse 看部件 id 和轮廓；再接入预积分 diffuse/specular，对比环境光缓存如何提升柔和金属/塑料质感。
+- 用命中的 id/local position 区分外侧面、内侧面、边缘 outline 和局部贴图；局部 box mapping 应跟着部件旋转，不能停在世界空间里漂移。
+- 最后把文档结论写成“变换矩阵数组 + 局部 SDF + 部件 id + cubemap 光照缓存”的综合案例。它适合学习可动画 SDF 组件系统，不适合当作真实 fidget cube 模型资产。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为“多部件 SDF rig + cubemap 光照缓存”的综合案例。前端要画出世界点进入 `sceneSDF` 后如何被 8 个 transform 依次变回局部空间，再返回最近距离、部件 id 和局部坐标。
+- `cubeTransforms` 应做成动画骨架面板：每个 cube 的矩阵、父子/折叠关系、hinge 角度、snapping 曲线和当前 beat。这样用户能看到玩具展开不是一个 SDF 被扭曲，而是多个刚体部件在运动。
+- Cubemap pass 必须可见。前端应显示 cubemap face、预积分 diffuse、alpha/specular 近似和主 pass 中法线/反射方向的查询结果，说明为什么主 pass 光照成本低。
+- 材质层要按命中 id 和局部 box mapping 展示：外侧面、内侧面、边缘 outline、局部坐标轴。局部贴图如果停在世界空间里会漂移，前端应提供对照。
+- 前端展示建议：做成“SDF 部件动画实验台”，包含 transform rig、部件 id 图、局部坐标/box mapping、cubemap 预积分、snapping 动画曲线、光照缓存开关和固定部件数量边界。
 
 ## 质量审计记录
 

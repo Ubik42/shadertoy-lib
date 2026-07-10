@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000114-cll3R4-Path_Tracing_Disney_BRDF_
 thumbnail: assets/love-top-1000/000114-cll3R4-Path_Tracing_Disney_BRDF_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_disney_brdf_path_tracer
-draft_source: curation/generated/shaders/cll3R4-Path_Tracing_Disney_BRDF_.md
 ```
 
 ## 视觉判断
@@ -20,7 +19,7 @@ draft_source: curation/generated/shaders/cll3R4-Path_Tracing_Disney_BRDF_.md
 
 原始描述线索：What's better than writing a pathtracer! Next stop : BSDF!
 
-本地索引目前没有生成 render sample，因此前端只能用缩略图作为视觉证据。源码与缩略图一致：Common 负责随机数、SDF 场景、天空和相机状态编码，Buffer A 生成单帧 path tracing 样本，Buffer B 渐进累积，Image 做 ACES 和 gamma。
+本地索引目前没有生成 本地样张，因此前端只能用缩略图作为视觉证据。源码与缩略图一致：Common 负责随机数、SDF 场景、天空和相机状态编码，Buffer A 生成单帧 path tracing 样本，Buffer B 渐进累积，Image 做 ACES 和 gamma。
 
 ## 代码理解
 
@@ -82,16 +81,10 @@ SDF 在这里主要承担“可求交场景”的职责：`map()` 写出球阵�
 
 ## 局限
 
-- 当前没有本地 render sample，前端预览应使用 thumbnail，并标记为 visual-only。
+- 当前没有本地样张，前端预览应使用 thumbnail，并标记为 visual-only。
 - BRDF 只覆盖 Disney diffuse + isotropic GGX specular，不是完整 Disney principled BSDF。
 - 默认场景更像材质采样测试台，不追求复杂构图或造型。
 - Buffer B 的 temporal reprojection 代码不是默认模式，学习时应先理解 progressive accumulation，再看 reprojection 分支。
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
 ## 二次复查记录
 
@@ -115,6 +108,38 @@ SDF 在这里主要承担“可求交场景”的职责：`map()` 写出球阵�
 - `brdf.a` 作为 pdf 通道返回，再用于 throughput，是学习 Monte Carlo path tracing 的关键结构。
 - Buffer B 的累积逻辑适合复用到其他低噪声实时 path tracing shader。
 
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统。难度 5，定位：参考样本。
+
+学习说明：
+
+Path Tracing (Disney BRDF) 是一个教育向 PBR 路径追踪 shader。它用 SDF 写出一组重复球体和平面，再给每个球分配不同 albedo、metallic、roughness 和 emissive 参数。Buffer A 对每个像素做随机采样和最多 6 次 bounce，按 Disney diffuse/specular 在 diffuse lobe 与 GGX specular lobe 之间抽样；Buffer B 把连续帧平均起来降低噪声；Image pass 负责 ACES tonemapping。它适合作为“实时 shader 里如何组织 path tracer + BRDF sampling + progressive accumulation”的教学样本。
+
+学习要点：
+- 用 SDF 提供轻量可求交场景，再把主要复杂度放在材质和采样策略上。
+- 把 BRDF 采样函数设计成“返回贡献 + pdf”，方便 path tracer 用统一的 throughput 更新方式。
+- 用 GGX VNDF 采样 specular lobe，可以比直接采法线分布更贴近可见微表面。
+- 用独立 buffer 做 progressive accumulation，让单帧随机噪声随时间收敛。
+
+练习方向：
+- 第一阶段只搭 SDF 场景：球阵列、地面、法线和 material id。把每个球的 albedo、metallic、roughness、emissive 单独显示成调试图，确认材质参数网格可读。
+- 第二阶段实现 `evalDisneyDiffuse()`，先关闭 specular，只看 diffuse grazing、baseColor 和 roughness 对漫反射的影响。用同一球体扫 roughness，避免把路径追踪噪声误认为 BRDF 特性。
+- 第三阶段实现 `evalDisneySpecular()` 与 isotropic GGX，高亮观察法线方向、视角、roughness 和 metallic 对高光大小的影响。单独输出 specular lobe 权重，理解金属球为什么主要由镜面反射决定。
+- 第四阶段在 `sampleDisneyBRDF()` 中拆 diffuse lobe 与 specular lobe：diffuse 用 cosine hemisphere，specular 用 `SampleGGXVNDF()`，并把 pdf 放到 alpha 或调试通道。先看采样方向分布，再接入 path tracer。
+- 第五阶段在 `pathtrace()` 中用 `brdf.rgb / brdf.a` 更新 throughput，对比只 diffuse、只 specular、mixed lobe 三种收敛速度和噪声形态。重点记录低 roughness 金属为什么更容易出现高方差亮点。
+- 第六阶段加入 direct emissive、环境色和最多 1/2/4/6 bounce 对照。记录二次反弹如何影响暗部、彩色溢光和金属反射，明确 bounce 数是质量与成本的主要开关。
+- 第七阶段接入 Buffer B progressive accumulation、相机刷新、随机种子和重置逻辑。移动相机或修改材质时必须清空累积，否则旧样本会拖出错误残影。
+- 第八阶段接 ACES tonemapping，并写教学边界：它是实时 shader 中组织 path tracer、Disney BRDF sampling 和 progressive accumulation 的样本，不是完整离线渲染器或生产级 PBR 校准工具。
+
+## 学习拆解与前端展示补充
+
+- 增加 BRDF-material grid inspector。显示每个球的 albedo、metallic、roughness、emissive、material id、法线和命中距离。
+- 做 Disney-lobe sampler panel。拆开 `evalDisneyDiffuse`、`evalDisneySpecular`、Fresnel、GGX VNDF、diffuse/specular lobe 概率、sample direction 和 pdf。
+- 建 path-throughput debugger。逐 bounce 显示命中材质、emission、sampled lobe、`brdf.rgb/brdf.a`、throughput、sky miss 和最大 bounce 对贡献的影响。
+- 做 progressive-accumulation monitor。展示 Buffer A 单帧 raw sample、Buffer B 样本数、相机刷新、Space/W/S 控制、旧样本清空和 ACES/gamma 输出。
+- 前端展示建议：提供 material-parameter grid、diffuse/specular lobe visualizer、GGX VNDF sample distribution、bounce contribution table、accumulation convergence graph、reprojection-disabled note、thumbnail/sample-status badge 和“教育向 Disney BRDF path tracer 非完整 principled BSDF/生产渲染器”提示。
+
 ## 质量审计记录
 
 审计日期：2026-07-08
@@ -125,8 +150,3 @@ SDF 在这里主要承担“可求交场景”的职责：`map()` 写出球阵�
 
 资源判断：没有模型资源；没有 texture/media 主体输入；keyboard 只用于 W/S、Space 和相机刷新控制。本地预览能力仍是 visual-only，因为 `render_sample` 为空，但源码、thumbnail 和 pass 结构足以支撑技术审计。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/cll3R4-Path_Tracing_Disney_BRDF_.md`
-- Local folder: `assets/love-top-1000/000114-cll3R4-Path_Tracing_Disney_BRDF_`
-- Thumbnail: `assets/love-top-1000/000114-cll3R4-Path_Tracing_Disney_BRDF_/thumbnail.jpg`

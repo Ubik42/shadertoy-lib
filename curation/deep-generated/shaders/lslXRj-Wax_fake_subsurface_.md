@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000123-lslXRj-Wax_fake_subsurface_
 thumbnail: assets/love-top-1000/000123-lslXRj-Wax_fake_subsurface_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa
-draft_source: curation/generated/shaders/lslXRj-Wax_fake_subsurface_.md
 ```
 
 ## 视觉判断
@@ -54,17 +53,11 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 - 造型简单，主要服务材质演示，不适合作为复杂建模参考。
 - 本地 preview 如果缺 keyboard 状态，只能看到默认开关组合。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 作为“蜡质/假 SSS”高价值样本保留。
 - 本地应抽检 D/S/A/R/L 按键是否被 preview 正确传入。
 - 二次深读可以把 `Shade()` 中 direct、subsurface、reflection、lens 分层拆成图。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/lslXRj-Wax_fake_subsurface_.md`
-- Local folder: `assets/love-top-1000/000123-lslXRj-Wax_fake_subsurface_`
-- Thumbnail: `assets/love-top-1000/000123-lslXRj-Wax_fake_subsurface_/thumbnail.jpg`
 
 ## 二次复查记录
 
@@ -75,6 +68,38 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 反射部分同样是启发式。代码用 `reflect(ray, normal)` 查天空，再用沿反射方向的距离场采样估计 specular occlusion，避免凹陷处反射过亮；Fresnel 则控制蜡面在边缘处混入更多环境反射。最终材质不是单靠 SSS 成立，而是由暖色透光、弱 Fresnel 反射、噪声控制的高光粗糙度、AO 让阴影不死黑、镜头 flare/暗角共同组成“柔软半透明”的观感。
 
 键盘开关是教学上的亮点：`S` 切 subsurface，`A/R` 切 AO 和 reflection occlusion，`L` 切镜头效果，`D` 切暗场景。手册中可以建议用这些开关做分层截图，展示“没有 SSS 时只是紫色塑料，加上光向厚度后才像蜡”。局限也要明确：`transmissionRange = distance/10.0` 与相机距离相关，不是严格物理厚度；物体尺度、光方向和 SDF 精度变化后，透光强度需要重新调参。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质。辅助关联：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、Shader 内应用、小游戏、GUI 与文字系统。难度 4，定位：教程样本。
+
+学习说明：
+
+Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance field 组合物体，通过距离场 AO、反射遮蔽、Fresnel、镜头光晕和沿光方向的 thickness 近似制造假次表面散射。适合作为“fake SSS”“蜡/半透明材质”“键盘切换调试层”的学习样本。
+
+学习要点：
+- 沿光方向采样距离场可以便宜近似物体厚度透光。
+- SSS、AO、reflection occlusion、lens effects 做成键盘开关，适合教学演示。
+- 蜡质材质需要弱反射、暖色透光、柔和高光和轻雾化共同配合。
+- 四点法线估计比六点差分更省采样，可用于中等精度 SDF。
+
+练习方向：
+- 第一阶段只做厚度调试。从一个 SDF 球、盒框或简单雕塑开始，沿光方向多次采样距离场，用累计距离、命中次数或 `smoothstep` 估计透光厚度，先输出 thickness heatmap。
+- 第二阶段拆 `Shade()` 层级。按环境光、direct light、specular、Fresnel、AO、reflection occlusion、fake SSS 和 lens effect 分层开关，复刻它作为材质实验台的结构。
+- 第三阶段调蜡质参数。分别调整暖色透光、弱反射、柔和高光、粗糙度、轻雾化和背光强度，记录“像蜡”不是单一 SSS 项，而是多个小项共同成立。
+- 第四阶段比较法线策略。用四点法线估计和六点差分各做一版，比较采样成本、法线噪声、细节稳定性以及 fake SSS 在表面附近是否闪烁。
+- 第五阶段观察尺度敏感性。改变模型大小、`transmissionRange`、march 精度和相机距离，记录厚度近似在哪些尺度下变亮、变脏或失去透光层次。
+- 第六阶段做材质迁移。准备蜡、半透明塑料、黏液、软糖四组参数，只改 shading 不改几何，整理厚度、粗糙度、反射、色温和边缘光的可迁移边界。
+- 第七阶段做真实散射边界说明。把它明确归为 SDF 查询便利带来的启发式 thickness/BSSRDF 近似，适合风格化材质教学，不适合直接验证真实皮肤、玉石或物理散射数据。
+- 第八阶段做前端对照素材。为 D/S/A/R/L 开关导出分层截图，让读者能看到暗场景、subsurface、AO、反射遮蔽和 lens effects 对最终蜡感各自贡献了什么。
+
+## 学习拆解与前端展示补充
+
+- 学习入口应是“SDF 厚度查询驱动的 fake SSS”。这篇不是真实 BSSRDF，而是利用 `DistanceField(pos + lightDir * range)` 估计光向厚度，再混入暖色透光。
+- 前端应提供 D/S/A/R/L 开关矩阵：暗场景、subsurface、AO、reflection occlusion、lens effects 分别开关的截图与差分图。它本身就是教学实验台。
+- 调试图建议包括几何 distance、normal、AO、reflection occlusion、light thickness heatmap、subsurface term、Fresnel、specular、lens flare 和最终合成。thickness heatmap 是核心视图。
+- 可交互参数建议包括 transmissionRange、SSS 色温、SSS 强度、AO range、reflection occlusion、roughness、光源方向、模型尺度、键盘模拟和 CC BY-NC-SA 授权提示。
+- 前端展示建议：详情页做“蜡质材质分层 lab”，左侧最终材质，右侧显示 thickness 采样路径和开关矩阵；没有 keyboard texture 时用前端控件模拟 D/S/A/R/L 状态。
 
 ## 质量审计记录
 

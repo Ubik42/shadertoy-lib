@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000132-MdVSDh-Voxel_Corridor
 thumbnail: assets/love-top-1000/000132-MdVSDh-Voxel_Corridor/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_voxel_dda_corridor_brick_bump_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -118,6 +117,39 @@ AO 与阴影都是体素版本。`voxelAO` 在命中面附近读取四个边和�
 教学手册里建议把它和 `Sphere of cubes`、`Outline #1 Voxel tunnel` 放在同一小节比较：有的 shader 是直接摆放 cube，有的是后处理/描边式体素感，而本例是“连续函数定义空间，DDA 决定渲染表面”。这个区别能帮助读者理解体素 aesthetic 不只是低分辨率模型，而是一套独立的可见性、法线、AO 和阴影计算方式。
 
 源码最好的阅读顺序是先忽略砖纹，只看 `voxelTrace`。`side` 表示到下一条网格边的距离，`mask` 选择最先穿过的轴面；命中后 `mask * sign(rd)` 直接变成方块面法线。等这条线索清楚后，再看 tri-planar 砖纹、函数砖缝 bump、体素 AO 和 `voxShadow`，就能明白材质可信度是怎样一层层补上来的。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照。难度 4，定位：核心样本。
+
+学习说明：
+
+一个体素化隧道走廊 shader。它先用连续距离函数描述沿正弦路径弯曲的椭圆隧道和地板，再用 voxel DDA 按网格逐格穿行，把连续形体量化成方块表面；命中后用 hit face mask 得到法线，叠加 tri-planar 砖纹、程序砖缝 bump、体素 AO、体素 shadow、specular 和雾，形成湿润砖块走廊。
+
+在学习地图里，它是“从 SDF 到 voxel aesthetic”的案例。它说明距离函数不一定只能 sphere tracing，也可以作为 voxel 占用判断，服务完全不同的视觉风格。
+
+学习要点：
+- `path(z)` 和 `map(p)` 先定义连续的弯曲椭圆隧道和地板；它们不是最终平滑表面，而是 voxel occupancy 的设计语言。
+- `voxelTrace()` 用 `floor(ro)+.5`、`dRd`、`side` 和 `mask` 做规则网格 DDA，每格用 `map(p)<0` 判断 voxel 中心是否实体。
+- `mask * sign(rd)` 直接给出命中方块面的法线，解释了体素渲染为什么天然有轴向块面。
+- 命中后用 `tCube` 从 voxel 面反推真实表面距离，再叠加 tri-planar 砖纹、函数砖缝 bump、体素 AO 和 `voxShadow`。
+- 这篇应和普通 sphere-traced tunnel 对照：同一个连续函数因为 traversal 不同，变成完全不同的视觉风格。
+
+练习方向：
+- 先把 `map` 换成球或 box，占用逻辑保持不变，确认 voxel renderer 可复用。这个练习的关键是把连续函数当成 occupancy 设计语言：当前 voxel 中心满足 `map(p)<0` 就认为它是实体，而不是用 `map` 的距离值做 sphere tracing。
+- 输出 `mask` 的 RGB 面方向图，再用它作为法线做最小 diffuse。DDA 每次跨过 x/y/z 某个出口面，`mask` 就记录命中轴；乘上 `sign(rd)` 后即可得到方块面的轴向法线。这个调试图能解释体素为什么天然有硬边块面。
+- 注释掉 tri-planar 砖纹和 bump，只看纯色方块走廊，分清可见性和材质层。纯几何阶段只应该看到弯曲隧道、地板和体素化轮廓；湿润砖块、缝隙和反光都属于后续材质包装，不能混淆为 traversal 算法本身。
+- 分别打开砖纹、砖缝 bump、voxel AO、voxel shadow，记录每层对湿润砖块可信度的贡献。tri-planar 负责贴图方向稳定，函数 bump 负责砖缝凹凸，AO 负责块与块之间的接缝暗化，voxel shadow 负责隧道深处的遮挡感。逐层打开能看清“好看”来自哪些廉价近似。
+- 与平滑 sphere tracing 版本并排截图，说明 SDF 作为 occupancy 和 SDF 作为 surface 的区别。同一个 `map(p)` 如果用于 sphere tracing，会得到平滑隧道；如果用于 voxel DDA 的中心占用判断，会得到方块化隧道。这个案例非常适合讲“几何函数”和“遍历策略”如何共同决定风格。
+- 移植时给 `1./abs(rd)` 加下限保护，并说明函数 bump/纹理 bump 不会改变真实 voxel 轮廓。bump 只能改变法线和明暗，不能改变 DDA 命中的方块边界；如果要真实凹凸轮廓，需要改变 occupancy 或增加几何细分。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为“SDF 设计空间转 voxel occupancy”的核心实验台。前端要并排显示平滑 sphere tracing 隧道和 voxel DDA 隧道，让遍历策略差异一眼可见。
+- DDA 调试要完整：当前 voxel 中心、`dRd`、`side`、下一步 `mask`、命中轴面、`tCube` 反推距离和面法线 RGB。
+- 几何和材质要分层开关：纯色 voxel、tri-planar 砖纹、砖缝 bump、voxel AO、voxShadow、specular、蓝雾逐层打开。
+- 体素局限要做负例：薄结构丢失、斜面阶梯、`rd` 分量接近 0、bump 只改法线不改轮廓，这些都应可视化。
+- 前端展示建议：做成“Voxel Corridor DDA 实验台”，包含 SDF/sphere-trace 对照、DDA 步进动画、mask 法线图、材质层开关、voxel AO/shadow 调试和外部砖纹依赖提示。
 
 ## 质量审计记录
 

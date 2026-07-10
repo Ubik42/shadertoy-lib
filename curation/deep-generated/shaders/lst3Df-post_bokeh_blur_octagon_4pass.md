@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000119-lst3Df-post_bokeh_blur_octagon_4pass
 thumbnail: assets/love-top-1000/000119-lst3Df-post_bokeh_blur_octagon_4pass/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_multipass_octagon_bokeh_blur_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -110,6 +109,38 @@ fragColor = vec4(lin2srgb(min(s1, s3)), 1.0);
 ### 学习建议
 
 教学时可以把五个 pass 画成一张管线图：源图到 A/B 得到轴向 blur，源图到 C/D 得到对角 blur，Image 用 `min` 合成。实践练习优先改 `min/max`、`NUM_SAMPLES`、`THRESHOLD` 和 `blurdir`，比直接调颜色更能理解光圈形状的来源。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体。难度 3，定位：教程样本。
+
+学习说明：
+
+一个四 buffer 的八边形 bokeh blur 后处理。它把复杂 aperture 分解为两组可分离线性 blur：水平/垂直一组，对角/反对角一组；每组先阈值强化亮部，再做 16 sample 线性采样；最终 Image pass 对两组二维 blur 结果取 `min`，得到接近八边形的光斑轮廓。
+
+在学习地图里，它是“多 pass 后处理如何构造非圆形滤波核”的案例。它比单 pass 采样更工程化，也更能说明 buffer pass 在后处理中的作用。
+
+学习要点：
+- 非圆形 bokeh 可以通过多方向可分离 blur 近似。
+- 先提取/强化亮部，再 blur，更接近镜头散景观感。
+- 两组方向 blur 取 min 可以得到 aperture 交集，取 max 会得到星形扩张。
+- 随机化采样起点能减少低采样数 blur 的 banding。
+
+练习方向：
+- 第一阶段先做单 pass 的一维线性 blur。Buffer A 从 `p0` 到 `p1` 按固定方向取 16 个样本，先关闭阈值和亮部强化，只看采样轨迹、模糊长度和边缘 banding；随后加入 hash jitter，比较低采样数下随机抖动如何把条带伪影变成更细的噪声。
+- 第二阶段把一维 blur 串成二维核。Buffer B 读取 Buffer A，并沿正交方向再次模糊，形成水平/垂直二维核；单独输出这组结果，确认它更像方形或菱形扩散，而不是最终八边形。这里要记录多 pass 可分离滤波为什么比单 pass 大核便宜。
+- 第三阶段复制 A/B 结构到 C/D，但把方向换成对角/反对角。此时屏幕上应同时拥有两组二维模糊核：轴向核和对角核。建议做一个调试 Image，把两组核分别放在左右半屏，帮助理解“光圈形状由方向组合决定”。
+- 第四阶段在最终 Image pass 中比较 `min(s1,s3)`、`max(s1,s3)`、平均相加和直接叠加。`min` 会取两组核的交集，接近八边形 aperture；`max` 更像星形外扩；相加则容易变成普通 glow。这个对比是本案例最重要的学习产物。
+- 第五阶段分开测试 `THRESHOLD`、亮部平方强化和 sRGB 近似。关闭阈值后全画面都会变糊，关闭亮部强化后散景缺少镜头感，错误的色彩空间处理会让高光能量显得不自然。把这些差异写进笔记，区分 bokeh blur 和普通平均模糊。
+- 最后做参数表：`NUM_SAMPLES` 影响条带和成本，blur size/鼠标半径影响光斑尺度，方向向量决定 aperture 轮廓，多 buffer 数量决定可组合核的复杂度。复用时把它归入多 pass 后处理教程，而不是普通 bloom。
+
+## 学习拆解与前端展示补充
+
+- 这篇最适合用来讲“多 pass 后处理如何拼出镜头光圈形状”。它不是一次性二维卷积，而是用 A/C 做两个方向的一维模糊，再用 B/D 接续垂直和反对角方向，最后在 Image pass 里合成出八边形 bokeh。
+- 教学上应先画清楚 pass 血缘：Buffer A 处理水平线，Buffer B 继续纵向；Buffer C 处理对角线，Buffer D 继续反对角；最终 `min(s1,s3)` 取两个模糊核的交集形成八边形，`max` 则会变成更偏星芒的形状。
+- 亮部阈值和平方增强是 bokeh 读感的关键。没有阈值时只是普通模糊，有阈值时高亮区域会被抽出来扩散成光斑。前端应让用户在 source、threshold mask、四个 buffer、最终 min/max 输出之间快速切换。
+- 参数教学应围绕成本和形状展开：blur size 决定光斑半径，`NUM_SAMPLES` 决定采样成本和噪声，方向向量决定孔径几何，jitter/hash 决定采样条纹是否明显。用表格展示 pass 数、每 pass 样本数和总采样量会比单纯看代码更直观。
+- 前端展示建议：做成“多 pass bokeh pipeline”视图，上方是 A/B/C/D/Image 的方向箭头图，下方是 pass atlas 和最终画面；右侧提供 blur size、sample count、threshold、min/max/average/add 合成模式与方向向量控制。
 
 ## 质量审计记录
 

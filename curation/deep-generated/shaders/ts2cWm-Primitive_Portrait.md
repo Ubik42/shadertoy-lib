@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000140-ts2cWm-Primitive_Portrait
 thumbnail: assets/love-top-1000/000140-ts2cWm-Primitive_Portrait/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_texture_input
-draft_source: curation/generated/shaders/ts2cWm-Primitive_Portrait.md
 ```
 
 ## 视觉判断
@@ -73,17 +72,11 @@ Primitive Portrait 是一个用少量多面体和路径追踪阴影生成肖像�
 - 画面需要时间积累；低帧数或刚重置时会有采样噪声。
 - 视觉效果来自光影错觉，复用时要同时控制几何体、相机、墙面位置和光源方向。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 截取收敛前/收敛后的差异，说明 temporal accumulation 对画质的影响。
 - 把 primitive 数组和最终肖像区域对照标注，帮助人类学习“几何参数如何变成阴影肖像”。
 - 如果后续做 AI 生成参考，应提示模型优先保留“几何投影肖像”机制，而不是只模仿灰度墙面。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/ts2cWm-Primitive_Portrait.md`
-- Local folder: `assets/love-top-1000/000140-ts2cWm-Primitive_Portrait`
-- Thumbnail: `assets/love-top-1000/000140-ts2cWm-Primitive_Portrait/thumbnail.jpg`
 
 ## 二次复查记录
 
@@ -94,6 +87,31 @@ Buffer A 的 `scene()` 同时包含墙面和多面体阵列。墙面是 `-p.z` �
 `trace5()` 做短程 sphere tracing，`trace2()` 则组织路径采样和阴影贡献。它每帧只取较低样本，通过上一帧 Buffer A 累积逐步收敛，Image pass 再按 sample count 归一化，把 RGB 三个中间光照通道合成最终灰度。这里很适合讲 temporal accumulation：单帧的阴影会有噪声，但随着帧数增加，墙面上的肖像才变得柔和稳定。
 
 它的独特亮点是“图像不像图像数据，而像几何布置”。如果要复用这种思路，应该先保留三层关系：墙面材质要足够朴素，primitive 只负责投影轮廓，最终调色把所有复杂度收束成单色肖像。局限也同样明确：换一张人脸不是替换纹理，而是重新求一组遮挡物布局；所以它更适合作为程序艺术/4k 场景的结构参考，而不是通用肖像生成器。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧。辅助关联：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：参考样本。
+
+学习说明：
+
+Primitive Portrait 是一个用少量多面体和路径追踪阴影生成肖像的 executable graphics shader。它的画面看起来像灰泥墙上的人像摄影，但实现方式是把一组 icosahedron/dodecahedron/octahedron SDF 摆放到特定位置，让光照和阴影在墙面上合成肖像。知识库中应把它作为“用几何投影/阴影编码图像”的案例，而不是普通后处理或滤镜。
+
+学习要点：
+- 人像不是纹理，也不是后处理滤镜，而是硬编码的 `icosa/dodec/octah` primitive 数组在墙面上投下的阴影组合。
+- Buffer A 的 `scene/primTransform/sdf` 把多面体摆放到墙前，墙面本身只是极简平面加微弱灰泥纹理。
+- `trace5/trace2` 组织短程 sphere tracing、路径采样和阴影贡献，每帧低样本，再通过 feedback buffer 渐进收敛。
+- RGB 通道可暂存不同光照方向或采样类别，Image pass 再按权重合成单色肖像，说明中间通道不一定对应最终颜色。
+- 这篇适合学习“把目标图像转译成几何参数”的 executable graphics 思路，不适合当通用照片转几何算法。
+
+练习方向：
+- 先只显示墙面和一个多面体遮挡物，观察阴影如何投到墙上，并调节光源大小、物体到墙距离和墙面灰泥噪声。这个最小实验要建立“几何遮挡 -> 墙面图像”的基本关系。
+- 给 `icosa/dodec/octah` 数组画编号调试图，对照最终肖像区域理解每组 primitive 的贡献。可以把单个 primitive 开关显示，帮助学习者看到硬编码数组其实就是肖像数据。
+- 输出收敛第 1、8、64、256 帧，说明 temporal accumulation 如何把噪声阴影变成柔和肖像。练习时记录鼠标点击或相机改变后为什么必须重置积累。
+- 单独显示 RGB 中间通道，再展示 Image pass 灰度合成权重。重点理解 RGB 在 Buffer A 中是采样/光照类别的临时容器，不等于最终彩色画面。
+- 用 5 到 10 个自定义 primitive 做一个简单字母/图标阴影，复用“几何投影编码图像”的结构。这个小练习比直接复刻人像更可控，能说明换图像需要重新布置几何。
+- 做一版 primitive 数量扫描。分别用少量、中等、完整几何数量观察肖像识别度、噪声和渲染成本。这个实验能说明 executable graphics 里的“数据”就是参数数组和采样预算。
+- 分析墙面材质贡献。关闭灰泥噪声、暗角、曝光和 gamma，只看纯阴影，再逐层叠回最终画面。这样能分清肖像编码来自几何阴影，摄影质感来自后期和墙面。
+- 做一个工程边界说明：它不是照片转几何的通用算法，也不是贴图投影。复用时应学习“目标图像转译为 primitive 参数”的思路，而不是期待替换一张输入图就生成新肖像。
 
 ## 质量审计记录
 

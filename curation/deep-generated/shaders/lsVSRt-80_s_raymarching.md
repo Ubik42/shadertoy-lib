@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000116-lsVSRt-80_s_raymarching
 thumbnail: assets/love-top-1000/000116-lsVSRt-80_s_raymarching/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_synthwave_raymarch_crt_music
-draft_source: curation/generated/shaders/lsVSRt-80_s_raymarching.md
 ```
 
 ## 视觉判断
@@ -67,12 +66,44 @@ draft_source: curation/generated/shaders/lsVSRt-80_s_raymarching.md
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：P0；此前状态为 music limited，复查队列要求补 multi-pass 和 audio 影响范围说明。
+- 入库理由：高优先级；此前状态为 音乐受限，需要补 multi-pass 和 audio 影响范围说明。
 - 视觉复查：蓝紫网格、粉色太阳、山脊、CRT 横线和 RGB 偏移，明确属于 synthwave/80s 场景。
 - Pass / 状态结构：Buffer A 负责主 raymarch；Image 负责 CRT/RGB shift。Buffer A 输入 music ch2 和两张纹理，Image 输入 Buffer A。
 - 源码关键点：`Scene` 当前只启用 displaced plane；`MR` 是 96 步 sphere tracing；`Shade` 生成 skydome、太阳、程序网格和雾；Image pass 的 `rgbShift`/scanline/noise 是风格成立关键。
 - 资源判断：没有模型资源；音乐资源存在但只轻微采样，纹理用于地面 displacement/dither 相关路径。
 - 后续可扩展笔记：拆成“synthwave color grammar”“world-space grid with fwidth”“CRT postprocess pass”“weak vs strong audio input classification”四个教学条目。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染。辅助关联：Bloom、景深、运动模糊、色调映射与风格化后期、地形、山谷、沙漠与自然场景、音频、鼠标、键盘与交互控制、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：核心样本。
+
+学习说明：
+
+一个经典 synthwave 网格日落 raymarch shader。它用单个 displaced plane、skydome 太阳、世界坐标网格线和距离雾生成主场景，再用 RGB shift、扫描线和噪声塑造旧 CRT 屏幕质感；music 输入存在但影响很弱。适合学习复古未来主义配色、网格地面、低成本 raymarch 场景和后处理风格化。
+
+学习要点：
+- 世界坐标 mod + fwidth 是生成透视网格地面的核心方法。
+- Synthwave 视觉可以先固定三件事：低机位网格、粉色太阳、蓝紫雾。
+- 后处理独立成 Image pass，方便在同一主场景上替换 CRT、VHS、像素化或干净输出。
+- 有 music pass/input 时必须读源码确认采样方式；pass 类型不等于强音频反应。
+
+练习方向：
+- 第一阶段建立 synthwave 参数表。把 `SKY_COLOR`、`SUN_COLOR`、`GRID_COLOR`、`FOG_COLOR`、`GRID_SIZE`、`SPEED` 做成可调项，先固定低机位网格、粉色太阳、蓝紫雾。
+- 第二阶段调主场景 raymarch。只保留 displaced plane 和 skydome，调试 `MR` 步数、`STEP_MULT`、命中阈值随距离放大和远处穿透问题。
+- 第三阶段实现透视网格。用世界坐标 `mod + fwidth` 画地面线，比较关闭抗锯齿、开启 `fwidth`、改变 `GRID_LINE_SIZE` 和网格速度的线条质量。
+- 第四阶段补 80s 构图层。加入太阳圆盘、距离雾、方向空间粒子、地面起伏和弱 music 颜色补偿，确认风格主体不是由后处理单独完成。
+- 第五阶段拆 CRT 后处理。Image pass 分别打开 RGB shift、扫描线、噪声、增亮和暗角，比较 Buffer A 干净原图与 CRT/VHS 质感版本。
+- 第六阶段做风格替换。保持同一个网格地面和太阳构图，分别换成干净输出、CRT、VHS、像素化和高饱和 bloom 五种后处理，观察 80s 观感由哪些层决定。主场景和风格滤镜要分开学习。
+- 第七阶段检查音频。显示 music 采样值、颜色补偿强度和无 music fallback，对比有无音频时画面差异。保留“有 music 输入但非强音频驱动”的说明。
+- 第八阶段把它归入 synthwave 场景 + CRT 后处理，而不是音乐可视化主案例。迁移时先复现网格/太阳/雾三件套，再加后处理。
+
+## 学习拆解与前端展示补充
+
+- 这篇的教学重点是“少量几何如何靠风格语法成立”。主体几何只有 displaced plane、skydome、太阳和方向空间粒子，80s 识别度来自蓝紫网格、粉色太阳、低机位透视、雾和 CRT 后处理的组合。
+- 前端应把 Buffer A 与 Image pass 明确分开：Buffer A 是干净 synthwave 场景，Image pass 是 RGB shift、扫描线、噪声和增亮。用户只有看到两者差异，才会理解复古质感不是 raymarch 本身带来的。
+- 地面网格值得单独做成交互教学块：展示世界坐标 `mod`、到网格线距离、`fwidth` 抗锯齿和最终发光线。它比贴图网格更适合迁移，因为网格尺寸、速度和线宽都能直接参数化。
+- 音频输入应在前端标成“弱影响”。可以显示 music 采样值和实际颜色补偿强度，让用户看到它只是轻微调天空颜色，不属于强节拍驱动或频谱可视化案例。
+- 前端展示建议：做成“synthwave 场景分层实验台”，提供主场景/后处理切换、网格参数、太阳方向、雾强度、CRT 扫描线、RGB shift、噪声、速度和弱 music 影响可视化。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000125-lslSRf-Bubble_Buckey_Balls
 thumbnail: assets/love-top-1000/000125-lslSRf-Bubble_Buckey_Balls/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_buckyball_sdf_plausible_shading_deep
-draft_source: curation/generated/shaders/lslSRf-Bubble_Buckey_Balls.md
 ```
 
 ## 视觉判断
@@ -108,6 +107,36 @@ Bubble Buckey Balls 是一个重复 buckyball SDF 场景，亮点在“几何对
 ### 学习建议
 
 读它时先只看 `buckeyballsobj` 的 sphere/segment 组合，再看 `material` 和 `shadeSurface`。复用时可以把“节点球 + 连接杆 + material id”作为分子、网格、骨架类 SDF 模板，把当前手写坐标替换成数据驱动结构。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、纹理、Cubemap、视频与外部媒体。难度 4，定位：核心样本。
+
+学习说明：
+
+Bubble Buckey Balls 是一个重复 buckyball SDF 场景，亮点在“几何对称构造 + 相对完整的材质光照”。它用黄金比例坐标、球 SDF 和线段 SDF 生成球/杆笼状结构，再通过空间重复制造大量泡泡团；材质层使用 roughness、metallic、Fresnel、GGX-like specular、cubemap 环境采样、AO 和软阴影，让粉紫泡泡具有反射和软糖感。
+
+学习要点：
+- 对称结构优先用 abs(p) 折到一个象限，减少代码量。
+- 复杂 SDF 场景应尽早引入 material ID。
+- 分子、网格、骨架类形体可由 sphere + segment 组合。
+- fantasy 材质也可以借用 PBR 的 roughness/metallic/Fresnel 组织方式。
+
+练习方向：
+- 第一阶段只做 buckyball 几何骨架。让 `buckeyballsobj()` 先只返回节点球，用 `abs(p)` 折叠对称空间，减少需要显式写出的点数量。把黄金比例相关点、折叠后的坐标和节点球距离分别可视化，理解对称结构如何降低代码复杂度。
+- 第二阶段加入连接杆。用 `segmentdf()` 在节点之间生成 bond，并让距离函数返回 `vec2(distance, materialId)`，区分球节点、连接杆和背景 chamber。建议用材质 ID 调试色先确认杆不会抢节点、节点不会被 smooth 合并吞掉，再进入 PBR-like 着色。
+- 第三阶段把单个 buckyball 放入重复空间。`scenedf()` 中加入 6 单位 cell repeat，再让每个 cell 的半径、位置或相位随时间和 cell id 轻微变化，观察泡泡团簇的呼吸感。这里要检查重复边界是否出现突然跳变。
+- 第四阶段按 material id 建立材质。为节点、bond、chamber 分别设置 basecolor、roughness、metallic 和 specular 权重，然后逐步打开 GGX-like specular、Schlick Fresnel、Smith-like 几何项、AO 和 soft shadow。每层都用开关对比，看“泡泡感”如何由反射和高光堆出来。
+- 第五阶段练习环境反射。准备两套 cubemap 或环境颜色，按 roughness 混合采样，比较光滑节点、粗糙杆件和黑色 chamber 对环境的响应差异。再把它和真正多层折射泡泡对比，记录本例的透明感主要来自 Fresnel/metallic/环境反射，不是物理折射。
+- 最后把“距离 + 材质 ID”作为复杂 SDF shading 的核心模式写进笔记。这个结构可迁移到分子模型、晶格网格、骨架灯带、泡泡团簇和科幻装置；如果要扩展成数据驱动拓扑，应把手写黄金比例点替换成可遍历的节点/边列表。
+
+## 学习拆解与前端展示补充
+
+- 学习入口应是“分子骨架 SDF + material-id plausible shading”。这篇不是真折射泡泡，而是 sphere 节点、segment 杆、重复空间和 Fresnel/环境反射共同制造粉紫泡泡感。
+- 前端应提供几何/材质双检查器：节点球、连接杆、buckyball 对称折叠、重复 cell、material id、roughness、metallic、Fresnel、cubemap specular、AO、soft shadow 和最终图。
+- 调试图建议包括黄金比例点位、`abs(p)` 折叠坐标、segment distance、cell id、半径动画、matID 调试色、dir light、env light、roughness 混合 cubemap 和真正透明折射对照。
+- 可交互参数建议包括节点半径、杆半径、repeat 尺寸、cell 呼吸强度、球/杆材质参数、Fresnel、roughness、AO、softshadow 和 cubemap 切换。应提供“关闭环境反射后泡泡感消失”的对照。
+- 前端展示建议：详情页做“骨架几何 / 泡泡材质”两栏，左栏显示 buckyball 拓扑和材质 ID，右栏逐层打开 GGX-like specular、Fresnel 和环境采样，强调距离场返回材质 ID 的价值。
 
 ## 质量审计记录
 

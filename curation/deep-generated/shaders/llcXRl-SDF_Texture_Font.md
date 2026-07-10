@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000114-llcXRl-SDF_Texture_Font
 thumbnail: assets/love-top-1000/000114-llcXRl-SDF_Texture_Font/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_sdf_texture_font_cc0
-draft_source: curation/generated/shaders/llcXRl-SDF_Texture_Font.md
 ```
 
 ## 视觉判断
@@ -49,17 +48,11 @@ Pass 结构如下：
 - 示例固定为 16x16 atlas 和 Latin-1/常用符号集合，换字体资源时要同步调整索引。
 - 授权为 CC0，适合复用代码思想和本地实验，但仍应保留来源记录。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 用本地 viewer 做一组截图：atlas 初始展示、三维字墙、斜角边缘伪影。
 - 把它和普通 bitmap 字体、MSDF 字体条目做对比，整理“字体在 shader 中的三种用法”。
 - 检查前端索引是否能按 `font`、`SDF`、`distance field text` 检索到该条。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/llcXRl-SDF_Texture_Font.md`
-- Local folder: `assets/love-top-1000/000114-llcXRl-SDF_Texture_Font`
-- Thumbnail: `assets/love-top-1000/000114-llcXRl-SDF_Texture_Font/thumbnail.jpg`
 
 ## 二次复查记录
 
@@ -80,6 +73,38 @@ Pass 结构如下：
 ### 学习建议
 
 读它时先看第一秒 atlas 展示，再看三维字墙。复用时要注意字符格之间 distance field 不连续，斜视角可能露出伪影；如果要做高质量字墙，需要在字符边界或 atlas tile 边界处理 marching 连续性。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照。难度 3，定位：教程样本。
+
+学习说明：
+
+一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学习样例。
+
+学习要点：
+- 字体 atlas 可以同时存储 coverage、distance 和梯度，分别服务 2D 显示、3D raymarch 和 normal 修正。
+- 用 SDF 与 box 求交可以快速得到有厚度的挤出文字。
+- 对字体边缘用纹理梯度替代空间差分 normal，可以减少低精度距离场带来的毛边。
+- 第一秒展示 atlas，随后展示三维效果，是很适合教学/调试的呈现节奏。
+
+练习方向：
+- 第一阶段先显示 font atlas。分别查看 R 覆盖、A distance field、G/B 梯度三个通道，并用 false color 标出字形边界、padding 和格子边；确认同一资源同时服务显示、距离和法线修正。
+- 第二阶段做 2D 字符预览。只用 coverage/distance 在平面上画一个字符、描边、阴影和 scale 测试；先验证 atlas 采样、字符坐标和 padding。
+- 第三阶段把字符转成 3D 距离。用 alpha distance field 与厚度 box 相交，做单字符挤出体，输出局部距离、厚度、正面/侧面 id 和命中点；确认 2D 字体进入 raymarch 几何。
+- 第四阶段对比法线策略。分别用空间差分 normal 和 G/B 纹理梯度 normal，观察字体边缘毛边、斜角高光、低精度距离场伪影和梯度通道的改善。
+- 第五阶段测试斜角和 atlas 边界。把相机转到斜角，专门观察字符格 distance field 不连续、tile 边界、padding 不足和相邻字符泄漏。
+- 第六阶段做文本系统对照表。与 Easy Text、Sprite Sheet Text、程序数字建立表格：文本书写方式、资源通道、是否可 3D 化、长文本适配性、编辑成本和授权状态。
+- 第七阶段准备前端教学截图。提供 atlas 初始展示、单字符挤出、三维字墙、斜角伪影四张图；让用户看到它不是普通 2D 文本渲染。
+- 最后把它归为 SDF 字体纹理几何化：重点是 atlas 通道、distance field、梯度法线和厚度 box，而不是 UI 字符串排版。
+
+## 学习拆解与前端展示补充
+
+- 学习入口应是“字体 atlas 从 2D 资源变成 3D 距离场”。这篇最适合连接 UI 字体、SDF 字体和 raymarch 几何：同一张纹理的 R/G/B/A 通道分别承担 coverage、梯度和 distance。
+- 前端应首先显示 atlas 通道检查器：R 覆盖、A distance field、G/B 梯度、字符格边界和 padding。用户需要先理解资源通道，后面的挤出文字和法线修正才有意义。
+- 3D 拆解图建议包括平面字符 mask、alpha distance、厚度 box、SDF 与 box 交集、空间差分 normal、纹理梯度 normal、cubemap 反射和最终字墙。每一步都应能独立开关。
+- 可交互参数建议包括字符索引、atlas 行列、厚度、scale、edge threshold、法线模式、反射强度和斜视角测试。斜角测试要专门暴露 tile 不连续和 padding 不足导致的伪影。
+- 前端展示建议：详情页做“三阶段字体实验台”：第一阶段看 atlas，第二阶段看单字符 2D/SDF，第三阶段看 3D 挤出字墙；旁边放空间差分 normal 与 G/B 梯度 normal 的高光对照。
 
 ## 质量审计记录
 

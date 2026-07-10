@@ -45,11 +45,40 @@ Image pass 加 Sound pass。Image 中 `xoffset(z)` 让走廊中心随 z 缓慢�
 
 Sound pass 的价值很高。它复用同样的 `getSectorId`，根据 sector 决定 lamp buzz、ceiling wind，再把当前 z 前后多个 sector 的声音按距离平方衰减混合。这样画面中走过灯、管道和空洞时，声音也沿空间变化。手册中应把它作为音频支持章节的重点案例。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：sector corridor、SDF 走廊、水面反射、程序化声音、空间音频同步、黑边短片。
 - 手册中应画出视觉 sector 与 sound sector 共享 `getSectorId` 的关系。
 - 可与纯视觉 tunnel 区分：本条重点是场景重复、反射和 sound pass 联动。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制。辅助关联：大型场景组织、材质 ID、模块化与镜头、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
+
+学习说明：
+
+一个带程序化音频的废弃基地走廊。它按 z 方向重复 sector，用 SDF 组合通道、管道、水面和随机天花结构，再通过一次反射 ray、sector 灯光、雾和 sound pass 建立潮湿地下空间感。
+
+学习要点：
+- 走廊类场景适合用 mod(z, sectorLength) 做局部重复，再用 sector hash 控制差异。
+- 主命中后再追一次反射 ray，是水面/金属通道性价比很高的增强。
+- 视觉 sector 和声音 sector 共用 id，可以让程序化音频跟空间结构同步。
+- 黑边构图、固定前进相机和雾能强化“短片镜头”感。
+
+练习方向：
+- 第一阶段实现走廊分段。写 `getSectorId(z)` 和 `mod(z, sectorLength)`，把走廊按 z 分段并用颜色显示 sector 边界、局部 z 和当前相机所在段。
+- 第二阶段用 hash 控制变化。让 sector hash 控制灯光状态、天花缺口、十字结构、水面高度、滴水位置和材质变化，保留 hash seed 调试表。
+- 第三阶段搭 SDF 走廊。组合倾斜盒壳、内盒差集、管道、水面、滴水波纹和可选球体，分别输出距离、材质 id 和最近对象类型。
+- 第四阶段加入一次反射 ray。主命中后发一次反射，比较无反射、只水面反射、潮湿墙面反射三种版本，记录一次反射对空间深度的提升。
+- 第五阶段拆灯光和雾。输出 sector 灯光、闪烁、雾量、黑边和最终调色，理解潮湿地下空间感来自照明节奏和构图压暗。
+- 第六阶段让 Sound pass 复用 sector id。合成 lamp buzz、wind、drop/step 脉冲，并按相机 z 混合前后 sector，用可视化轨道标出声音事件和视觉位置如何对齐。
+- 第七阶段画音画数据流图。说明视觉 sector、材质 id、灯光、雾、反射和声音事件都从同一套空间分段派生，这是音画同步的场景结构。
+- 第八阶段写移植边界。固定前进相机、黑边和雾强化短片感；自由视角版本需要重新处理重复暴露、反射稳定和音频耦合。
+- 增加 sector debug map。显示相机 z、当前/上一/下一 sector、局部 z、hash 决策和 `xoffset`，帮助读者理解“重复走廊”如何被局部随机性伪装成连续空间。
+- 建 SDF 走廊对象表。把外壳、内盒差集、管道、水面、滴水波纹、天花洞、旋转十字结构分别列出距离、材质 id、开关条件和调试颜色。
+- 做 reflection-ray inspector。记录 primary hit、normal、reflection direction、second hit 和反射系数，解释一次反射为什么足以撑起潮湿地下空间的深度。
+- 补 Sound pass 事件时间线。按 sector 标出 lamp buzz、wind、drop/step 事件和距离衰减，让声音不再只是“有音频”，而是和视觉空间共享同一套分段逻辑。
+- 前端展示建议：此篇需要 Image/Sound 双预览、sector 数据流图、材质表和反射调试视图，否则会低估它的音画同步结构。
 
 ## 质量审计记录
 

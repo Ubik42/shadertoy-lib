@@ -47,11 +47,37 @@ Reprojection 是“把一张 2D 街景纹理投回粗 3D 代理几何”的早�
 
 鼠标按下会显示命中点的 3D grid overlay，适合调试投影空间。相机在原点附近轻微摆动，故意让几何断裂暴露出来。复用时应把它理解成“图像到 proxy scene 的解释器”：只要 proxy 几何和投影相机不准确，纹理就会在柱子、车辆和墙面边界处撕裂。输入街景纹理是外部 media，源码未见整体许可声明，知识库应把资源来源作为风险项。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中可作为“投影纹理/重投影”小节开篇，与屏幕空间 reprojection 和 temporal reprojection 区分。
 - 可补一张从相机原点投射到 proxy geometry 的示意图。
 - 前端标签建议补 image-reprojection、proxy-geometry、projective-texturing、external-texture。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体。辅助关联：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交。难度 3，定位：核心样本。
+
+学习说明：
+
+一个 2D 图像到 3D proxy 场景的重投影 demo。它用 raymarch 命中简单建筑/路面距离场，再根据命中点和对象参数从原始街景纹理取样，让平面照片呈现出可转视角的三维断裂和投影关系。
+
+学习要点：
+- 简单 box proxy geometry 就能解释一部分照片透视，用于图像空间重建演示。
+- 命中函数除了距离，还可以返回 object id 和局部参数，方便不同面使用不同 UV。
+- 网格 overlay 是调试 reprojection 是否稳定的好办法。
+- 这类 shader 适合做图像到粗 3D 的教学样例。
+- 本质是 projective texturing：从原相机位置把街景投到粗代理几何上，几何不准时裂缝和拉伸会直接暴露。
+
+练习方向：
+- 先加载街景纹理，定义原始投影相机，把未重投影的原图、投影 UV debug 和深度/方向示意放在一起比较；建立“原照片相机”和“当前观看相机”是两套坐标的概念。
+- 建一个最小 proxy 场景：floor、wall/building side、column 或 box，确认 raymarch 命中点、法线和 object id 稳定；先用纯色材质看几何，再接入照片投影。
+- 命中后用 `vHitPos.xy / vHitPos.z` 近似原相机投影 UV，从 `iChannel0` 取街景颜色；分别显示 UV、采样颜色和 object id，观察不同面、墙角、地面交界处的接缝。
+- 从原相机到命中点再发一条 visibility ray，遮挡区域做去饱和或变灰，标出原照片中本应不可见的重投影面；这一步能说明 projective texturing 为什么需要可见性判断。
+- 按鼠标显示 3D grid overlay，专门检查柱子、车辆、墙角和地面边界处的断裂、拉伸和 proxy 误差；grid 是看几何投影稳定性的工具，不是装饰层。
+- 做一个 proxy 粗细对照：只有地面墙面、加入柱子/车、加入更多 box 三档，观察几何越贴近照片，重投影越可信，但建模成本也越高。
+- 写清边界：它不是街景生成、不是照片扫描重建，也不会从单图恢复真实隐藏面；所有新视角都受粗代理几何和原始照片可见内容限制。
+- 最后归为 projective texturing 教材：学习重点是从原相机把 2D 图像投到 3D proxy，再由新相机观察这个代理场景。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 projective texturing / proxy geometry reprojection。它不是街景生成，也不是照片扫描重建；核心是把一张 2D 街景纹理从原相机投影到粗糙的 raymarched 3D 代理几何上。

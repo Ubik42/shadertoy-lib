@@ -47,11 +47,44 @@ deep_status: reviewed_visual_and_code
 
 手册中应强调它是非常好的“shader 插画分层”案例：先写世界观和构图，再用少量 SDF primitive 填充叙事物件。它不适合学习严肃物理渲染，但适合学习如何把多个程序小技法组织成完整画面。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可补“天空 -> 地貌 -> 载具 -> 后处理”的图层顺序示意。
 - 媒体缺失主要影响音乐语境，默认视觉可从源码结构学习。
 - 前端源码重点跳转 `GetMesaMaxHeight()`、mesa/sand 段、ship triangle 段、lens flare 段。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染。辅助关联：地形、山谷、沙漠与自然场景、音频、鼠标、键盘与交互控制。难度 4，定位：核心样本。
+
+学习说明：
+
+一幅程序化科幻沙漠插画。shader 用 2D SDF 圆和三角形画行星、飞船与车辆，用 fbm 和纹理层叠生成风蚀岩柱、沙丘、尾迹和大气光，并用时间变量把它做成带音乐语境的横向科幻场景。
+
+学习要点：
+- 复杂科幻场景不一定要 3D raymarch；这篇主要靠 2D SDF 图层、局部坐标变换、纹理采样和遮挡顺序完成叙事插画。
+- 世界观注释不是装饰，它解释了行星、飞船、风蚀岩柱、车辆、周期滤镜和音乐语境为什么同时存在。
+- 地貌应拆成 `GetMesaMaxHeight`、`MesaLine`、`SandLine` 和材质/阴影层，先定义高度线，再叠纹理、投影和空气尘雾。
+- 行星、月亮、飞船、车辆和推进器分别由 circle、triangle、metaDiamond 等少量 primitive 组合，复杂度来自图层组织。
+- `TimeVar` 统一推动屏幕波动、太阳遮罩、载具位置、尾迹和周期滤镜，是 2D 插画动起来的时间骨架。
+
+练习方向：
+- 第一阶段先画静态分层构图。把天空、大气渐变、太阳/行星、mesa 高度线、沙丘线、前景载具、飞船、镜头光和尘雾分别写成图层函数，只解决遮挡顺序、色块关系和画面重心。
+- 第二阶段用 2D SDF primitive 搭叙事物件。用 `sdCircle` 与圆相减做行星/月牙，用 `sdTriangle` 拼飞船、车辆和悬浮结构，用 `metaDiamond` 做星点、推进器和镜头闪光；目标是用少量几何符号让观众读懂“科幻沙漠”。
+- 第三阶段拆 mesa 地貌。把 `GetMesaMaxHeight`、`MesaLine`、`SandLine`、岩层纹理、底部阴影、投影和空气尘雾分步输出，避免把高度、材质和光照揉成一个难调颜色函数。
+- 第四阶段练习局部坐标组织。每个飞船、车辆、岩柱都先进入自己的局部坐标，完成平移、缩放、旋转后再合回屏幕空间；这一步用于理解 2D shader painting 如何在没有真实 3D 的情况下制造空间层级。
+- 第五阶段加入叙事尺度。让远处星体、巨型风蚀岩、近景车辆和尘土尾迹形成尺度递进，再用颜色饱和度和雾化强度区分远近；记录哪些元素负责世界观，哪些元素只负责装饰。
+- 第六阶段建立统一 `TimeVar`。用同一个时间变量驱动车辆位置、尾迹长度、太阳遮罩、推进器闪烁、镜头倾斜和周期滤镜，做一版静态海报与一版循环演出对照；学习重点是动画状态要服务构图，不是每层各自动。
+- 第七阶段处理音乐/语境输入。把 musicstream 作为氛围和标题语境记录，不把它当视觉核心；如果要做音频驱动变体，只让滤镜强度或推进器闪烁受音频影响，不重写地貌结构。
+- 最后把该案例归入 2D shader painting 方法：先定叙事和构图，再写 primitive 图层，最后加时间滤镜。它适合训练“用程序画插画”，不是训练 3D 物理渲染。
+
+## 学习拆解与前端展示补充
+
+- 增加 2D-scifi-layer stack。按天空渐变、行星/月牙、mesa 高度线、沙丘线、纹理层、飞船/车辆、推进器、尘雾、lens flare 和滤镜显示图层顺序。
+- 做 mesa-terrain breakdown。分别输出 `GetMesaMaxHeight`、`MesaLine`、`SandLine`、岩层纹理、底部阴影、投影和空气尘雾贡献。
+- 建 primitive-story object viewer。显示 `sdCircle`、`sdTriangle`、`metaDiamond` 如何拼出行星、飞船、hovercraft、推进器、星点和镜头闪光。
+- 做 TimeVar choreography panel。同步查看车辆位置、尾迹、太阳遮罩、推进器闪烁、镜头倾斜、周期滤镜和 musicstream/音乐语境状态。
+- 前端展示建议：提供 layer-stack toggles、mesa/sand line debug、primitive object atlas、local-coordinate transform overlay、TimeVar animation timeline、musicstream context badge、CC/music attribution note 和“2D 程序科幻插画非物理 3D 场景”提示。
 
 ## 质量审计记录
 

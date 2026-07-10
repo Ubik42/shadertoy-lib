@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000150-WfS3Dd-Plasma_238_
 thumbnail: assets/love-top-1000/000150-WfS3Dd-Plasma_238_/thumbnail.jpg
 render_sample: artifacts/render-samples/WfS3Dd-Plasma_238_.png
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/WfS3Dd-Plasma_238_.md
 ```
 
 ## 视觉判断
@@ -59,11 +58,37 @@ Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标�
 
 这篇也适合作为“可读性还原”练习。原代码 238 字符左右，但教学版应该把 `p`、`z`、`f`、`O` 拆成 uv、radialWeight、flowCoord、accumColor，让读者看到短代码背后的结构，而不是只欣赏压缩技巧。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 写一个变量语义展开版，用于教学手册解释 code-golf shader。
 - 和 `70s Melt` 对比：两者都是迭代坐标反馈，但一个直接调色，一个用径向 mask 和 HDR 压缩成能量球。
 - 进一步复查 `tanh/exp` 调色如何影响红蓝亮带位置。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧。辅助关联：火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿。难度 1，定位：案例样本。
+
+学习说明：
+
+Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标、球形深度权重、8 次三角函数反馈迭代和 `tanh/exp` 调色，在单 pass 中生成红蓝双色的流动亮带。适合作为“少量代码生成强风格抽象能量效果”的学习样本。
+
+学习要点：
+- 这篇是 code-golf 三角函数反馈能量球，应先还原成 uv、radialWeight、flowCoord、accumColor 四个概念。
+- `dot(p,p)` 构造径向权重和球形约束，球感来自屏幕空间数值场，不是真体积。
+- 8 次 `sin/cos` 互相喂入形成 flow coordinate，没有显式 noise 也能得到流体感纹理。
+- `abs(f.x-f.y)` 把坐标分量差异转成亮脊，是红蓝能量带的局部结构来源。
+- 最后一行 `exp/tanh` 通过非线性曝光和压缩重塑数值分布，决定亮带位置和高光柔和度。
+- 代码短不等于低成本或可维护；教学版应重命名变量并拆开调色路径。
+
+练习方向：
+- 第一阶段先写语义展开版。把 code-golf 变量拆成 `uv`、`radialWeight`、`flowCoord`、`ridgeValue`、`accumColor`、`toneMappedColor`，每一步都能单独显示。
+- 第二阶段观察径向权重。单独输出 `dot(p,p)` 及其派生项，调整目标半径、指数、中心偏移和屏幕比例，记录球形边界何时成立，何时退化成普通环形图案。
+- 第三阶段逐步增加三角反馈。把迭代次数设为 1、2、4、8，观察流动纹理从简单波纹到复杂能量带的变化，并记录每次迭代带来的视觉收益和 ALU 成本。
+- 第四阶段拆能量脊函数。输出 `abs(f.x-f.y)` 灰度图，确认它和最终红蓝亮带的位置关系；再改成 `dot(f,f)`、`length(f)`、`max(f.x,f.y)`，比较结构差异。
+- 第五阶段拆调色和曝光。分别用线性 clamp、`tanh`、`exp/tanh`、不同色相 palette 输出，比较视觉冲击、高光柔和度、色带位置和过曝控制。
+- 第六阶段做短代码/可维护对照。保留 238 字符原版，同时写可读版和注释版，比较两者变量生命周期；学习 code-golf 作品时先还原语义，再谈迁移。
+- 第七阶段做四种派生效果。保持坐标反馈结构，改成能量球、环形护盾、抽象背景、UI 装饰光核四种版本；验证可复用的是屏幕空间反馈和非线性调色。
+- 最后在笔记中明确：它没有真实体积、粒子、流体状态或物理等离子，属于三角函数反馈能量图案。
 
 ## 质量审计记录
 

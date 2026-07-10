@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000133-M3dSzs-Aurora_399_chars_
 thumbnail: assets/love-top-1000/000133-M3dSzs-Aurora_399_chars_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_aurora_blue_noise_cc_by_nc_sa
-draft_source: curation/generated/shaders/M3dSzs-Aurora_399_chars_.md
 ```
 
 ## 视觉判断
@@ -48,7 +47,7 @@ Pass 结构如下：
 - 体积光是视觉近似，没有真实散射、遮挡体或能量守恒。
 - 源码为 CC BY-NC-SA 4.0，复用或改写时需要保留授权约束。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 前端主题补充 `blue-noise`, `godray`, `code-golf`, `cc-by-nc-sa`。
 - 与其它 volumetric light 和 aurora 条目建立交叉引用。
@@ -62,11 +61,37 @@ Pass 结构如下：
 
 颜色由 `1.+cos(R*3.+vec4(0,1,2,0))` 做相位分离，`smoothstep(5.,0.,r)` 控制远处消失，中心则靠 `1/(.4+o)` 类项积亮。教学建议先还原为 ray setup、step jitter、density mask、phase color 四段，再讨论如何用 blue noise 优化低步数体积光。源码为 CC BY-NC-SA 4.0。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/M3dSzs-Aurora_399_chars_.md`
-- Local folder: `assets/love-top-1000/000133-M3dSzs-Aurora_399_chars_`
-- Thumbnail: `assets/love-top-1000/000133-M3dSzs-Aurora_399_chars_/thumbnail.jpg`
+主学习章节：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧。辅助关联：云、雾、烟与体积积分、火焰、极光、闪电、等离子与能量线、纹理、Cubemap、视频与外部媒体。难度 2，定位：案例样本。
+
+学习说明：
+
+一个极短 volumetric godray 参考。它用少量 raymarch 步进、blue noise 抖动和相位色彩函数，快速制造彩色棱镜极光。
+
+学习要点：
+- 这篇不是物理极光，而是 compact volumetric godray：低步数 raymarch、blue-noise step jitter、density mask 和相位调色。
+- 主循环约 44 步，`R` 是累积距离，`p = R*normalize(...)` 每步构造朝向中心的采样点。
+- `iChannel3` blue noise 直接参与步进量 `o`，在不增加大量步数的情况下打散体积条带。
+- density 由三角函数和 `smoothstep` 共同组织，模拟棱镜/极光光束，而不是真实散射介质。
+- `1.+cos(R*3.+vec4(0,1,2,0))` 让颜色随距离产生彩虹相位，不需要外部调色板。
+- 中心亮度依赖 `1/(.4+o)` 类积累，远处由半径 smoothstep 渐隐。
+- 源码 CC BY-NC-SA 4.0，教学中应保留授权约束和 blue-noise 输入依赖。
+
+练习方向：
+- 第一阶段写去 golf 版本。拆为 `setupRay`、`blueNoiseStep`、`densityMask`、`phaseColor`、`accumulateLight`，先把压缩变量语义还原清楚。
+- 第二阶段关闭 blue noise。用固定步长渲染体积光，输出步进位置、density 和累计亮度调试图。
+- 第三阶段打开 blue noise。对比 banding、颗粒感和低步数稳定性，说明 `iChannel3` 对紧凑体积光很关键。
+- 第四阶段扫描步数。将步数设为 12、24、44、80，记录低步数体积光中 jitter、密度阈值和累积亮度的成本关系。
+- 第五阶段拆相位调色。用不同 `cos(R*freq+phase)` 频率生成色带，分别做单色、双色、彩虹棱镜和过饱和版本。
+- 第六阶段做无纹理 fallback。用 hash、interleaved gradient noise 或自制蓝噪近似替代 `iChannel3`，方便本地 viewer 缺资源时展示。
+- 第七阶段和完整极光对照。把它与非 code-golf 的 `Auroras` 对照，说明一个是 compact volumetric godray，一个是远景薄层极光场景。
+- 第八阶段写授权边界。标注它不是物理极光或真实散射；源码 CC BY-NC-SA 4.0 和 blue-noise 输入依赖需要保留。
+- 增加去 golf 公式面板。把 399 字变量展开成 ray direction、march distance、step jitter、density、phase color、fade 六个命名阶段，前端可在原始短码和可读伪代码之间切换。
+- 做 blue-noise 贡献对照。固定步数下并排显示固定步长、白噪 hash、blue noise 纹理三种结果，突出它对条带、颗粒和边缘稳定性的影响。
+- 建单步累积视图。选择第 1/8/24/44 步显示采样点位置、`o` 步长、density、颜色相位和累计亮度，解释短循环如何堆出中心光束。
+- 做色相相位实验。调整 `R*freq` 和 `vec4(0,1,2,0)` 相位偏移，记录棱镜、极光、霓虹、过饱和白光四种风格边界。
+- 前端展示建议：提供原始短码、展开伪代码、blue-noise compare、step accumulation、phase palette 和 CC BY-NC-SA/纹理依赖提示。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000150-XdBGzd-Sphere_-_projection
 thumbnail: assets/love-top-1000/000150-XdBGzd-Sphere_-_projection/thumbnail.jpg
 render_sample: artifacts/render-samples/XdBGzd-Sphere_-_projection.png
 deep_status: reviewed_visual_and_code_mit
-draft_source: curation/generated/shaders/XdBGzd-Sphere_-_projection.md
 ```
 
 ## 视觉判断
@@ -59,11 +58,35 @@ Sphere - projection 是一个解析投影教学 shader：它同时渲染 3D 球�
 
 边界也要讲清楚：这是球体专用解析式，接近相机或跨过近裁剪面时需要额外保护；对 mesh、非均匀缩放体或凹形物体不能直接套用。它适合放在相机、投影、LOD 与调试可视化章节，而不是自然天体分类。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 补一页说明 camera space 下球心/半径如何推导屏幕椭圆。
 - 把计算函数和 debug overlay 绘制拆开讲，便于工程复用。
 - 与包围盒投影、屏幕空间 AABB、粒子 impostor 做对照。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交。辅助关联：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期。难度 3，定位：教程样本。
+
+学习说明：
+
+Sphere - projection 是一个解析投影教学 shader：它同时渲染 3D 球体和该球体在屏幕上的椭圆投影，并给出屏幕像素覆盖面积。它适合作为 LOD、屏幕空间估算和几何调试可视化参考，而不是作为自然天体或 SDF 场景参考。
+
+学习要点：
+- 用 camera-space 球心和半径直接推导屏幕椭圆，比对物体采样或包围盒估算更精确。
+- 把解析结果转成隐式椭圆方程，片元里可直接画出投影边界。
+- 同时画中心点、两条轴和面积数字，能让数学推导变成可检查的 debug overlay。
+- dFdx/dFdy 可用于程序网格抗锯齿，不需要贴图。
+
+练习方向：
+- 先实现真实 `iSphere()` 和地面网格渲染，建立可以和投影公式对照的 3D 场景。地面网格建议用 `dFdx/dFdy` 抗锯齿，顺便学习解析调试画面如何保持清晰。
+- 单独调用 `projectSphere()`，把屏幕面积、中心、主轴/副轴和隐式椭圆 6 个系数输出成调试表或颜色编码。先验证数据随球体远近、半径和视角变化的趋势，再画 overlay。
+- 用隐式椭圆方程在片元里画红色投影边界，并叠加黄色轴线、中心点和像素面积数字。把 overlay 强度做成时间或键盘开关，方便在真实球体和数学结果之间切换。
+- 比较解析投影椭圆与真实 ray-sphere 命中轮廓，特别检查远近、不同半径、画面边缘和强透视情况下的误差。这个练习能直接说明解析估算为什么适合 LOD 和调试。
+- 把 `projectSphere` 的计算函数和 overlay 绘制函数拆成两个模块，做一个只返回面积和屏幕椭圆的工程版。这样后续可用于粒子 impostor、屏幕空间标签、可见性估算或屏幕占比 LOD。
+- 做一组 LOD 决策实验。根据解析面积切换高模、低模、billboard 或直接剔除，再和用包围盒屏幕 AABB 的估算对比。这个练习能把数学推导连接到真实工程用途。
+- 增加数值保护测试：近裁剪面、球体穿过相机、半径过大、画面边缘和焦距变化都要跑一遍。每个异常都记录返回值应该 clamp、丢弃还是降级。
+- 最后整理适用边界：公式专用于球体，非均匀缩放、mesh 物体、拉长 capsule 和复杂实例不能直接套用。把这些写成测试清单，避免把教学公式误用到任意对象。
 
 ## 质量审计记录
 

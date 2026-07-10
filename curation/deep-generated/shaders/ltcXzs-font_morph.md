@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000117-ltcXzs-font_morph
 thumbnail: assets/love-top-1000/000117-ltcXzs-font_morph/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_sdf_font_morph_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -113,6 +112,44 @@ O = smoothstep(.5,.49,O.wwww) * O.yzww;
 ### 学习建议
 
 读源码时先只显示 `O.wwww`，观察距离场在两个字符之间如何变形；再恢复 `smoothstep` 看边界生成。练习可以比较线性 morph 和注释中的 quadratic morph，并故意改阈值宽度，理解距离场抗锯齿和形变残影之间的关系。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体。难度 1，定位：案例样本。
+
+学习说明：
+
+一个 SDF 字体 morph 小品。它从 16x16 ASCII 字体图集中采样当前字符和下一个字符，对字体纹理返回值做线性插值，再用距离场阈值生成字形 mask，从而让字符随时间在 ASCII 表中连续变形。附加的 `pInt` 和手写字符采样用于显示当前编号和标题。
+
+在学习地图里，它是“距离场不只用于清晰文字，也能用于形状过渡”的案例。它用很少代码说明 SDF 的一个重要特性：插值距离，再做阈值，往往比插值颜色更像几何 morph。
+
+学习要点：
+- 这是 SDF 字体形变小品，重点是“混合距离值再阈值化”，不是完整文本排版系统。
+- `char()` 把 ASCII 编号映射到 16x16 字体图集，并用 `textureGrad` 显式传入导数，减少自定义 atlas UV 的采样问题。
+- `mix(O,O2,fract(t))` 发生在字体纹理返回值上，其中 `.w` distance field 决定字形 morph 的几何感。
+- `smoothstep(.5,.49,O.wwww)` 把混合后的距离场重新阈值化成 mask，因此中间形态更像变形而不是位图淡入淡出。
+- `pInt` 和右下角标题复用同一个 `char` 函数，说明主视觉、数字标签和普通文字可以共用采样入口。
+
+练习方向：
+- 先只显示当前字符的 `.w` distance field，观察 16x16 atlas 中单字距离值；确认通道约定和字符编号映射正确。
+- 对两个字符的 distance field 做线性 mix，再阈值化，对比 bitmap color crossfade；重点观察中间形态是否像几何变形，而不是两个字淡入淡出。
+- 改成 quadratic morph 或 `sqrt(mix(O*O,O2*O2,t))`，比较中间形态的收缩、膨胀和残影；不同距离混合公式会改变字形过渡的体积感。
+- 调整 `smoothstep(.5,.49,...)` 阈值宽度，观察抗锯齿、断裂、粘连和残影之间的取舍；字体 SDF 的边缘质量高度依赖阈值。
+- 显式使用 `textureGrad`，再与普通 texture 采样对照，检查缩放或自定义 atlas UV 下的采样稳定性。
+- 用同一个 `char` 函数打印当前 ASCII 编号和标题，理解采样入口如何复用到主视觉、数字标签和 UI 文本。
+- 将方法迁移到图标、logo mask 或简单 SDF shape，验证“混合距离场再阈值化”不仅适用于字体。
+- 保留字体图集通道约定和许可待查提醒；SDF 字形 morph 不保证拓扑合理，复杂排版、换行、字距和真实文本输入应交给专门文本系统。
+- 做 atlas 调试图：显示 16x16 字符格、当前字符 cell、下一个字符 cell、局部 UV 和采样边界。字体 morph 的第一步是确认图集索引没有错。
+- 建立 morph 质量表：字符相似、字符差异大、空白字符、标点、数字到字母五类转场分别观察断裂和残影。SDF 插值不是万能拓扑 morph，字符差异会直接影响中间形态。
+- 前端展示可提供三个模式：距离场灰度、阈值 mask、彩色 morph 最终图。学习者需要先看距离，再看阈值，否则会把残影误判成普通 alpha 混合。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为 SDF 字体 morph 的小型核心案例。前端要提供三个模式：距离场灰度、阈值 mask、彩色最终图；用户必须先看到距离值如何混合，再看字形如何出现。
+- atlas 调试非常重要：显示 16x16 字符格、当前字符 cell、下一个字符 cell、ASCII 编号、局部 UV 和采样边界。否则字符 morph 很容易被误解成普通文本动画。
+- `textureGrad` 应做成采样稳定性说明卡。前端可以对比普通 texture 采样和显式导数采样，解释自定义 atlas UV、缩放、旋转和 morph 时为什么导数仍然重要。
+- morph 质量应有字符对照表：相似字符、大差异字符、空白、标点、数字到字母分别展示断裂、粘连和残影。SDF 插值不是万能拓扑 morph，学习页要把边界展示出来。
+- 前端展示建议：做成“SDF 字体 morph 实验台”，包含 atlas 网格、当前/下一字符采样、distance mix、阈值曲线、linear/quadratic morph 对比、编号/title 复用和字体图集许可待查提示。
 
 ## 质量审计记录
 

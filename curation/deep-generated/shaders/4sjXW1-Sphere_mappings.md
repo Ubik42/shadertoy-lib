@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000117-4sjXW1-Sphere_mappings
 thumbnail: assets/love-top-1000/000117-4sjXW1-Sphere_mappings/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_sphere_uv_projection_study_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -103,6 +102,37 @@ vec2 sph = vec2(acos(p.y/length(p)), atan(p.z,p.x));
 `cubeproj` 用 dominant axis 选择 cubemap 面，局部变形可控但面间接缝明显；`tpl` 对 yz/zx/xy 三平面采样并按方向权重混合，能减轻硬切换但会出现混合模糊；`sphproj` 用经纬坐标，最容易写但有极点压缩和 seam；`healpix` 展示更专门的球面分区思路，理解成本更高。
 
 主函数把同一套投影同时画在球面命中点和背景方向上，`sel` 随时间切换模式。教学练习可以固定 `sel`，把网格频率降低，再旋转到 seam 和极区观察。它适合和行星、环境贴图、triplanar 材质条目互链，因为很多“贴图不好看”的问题本质是坐标映射问题。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色。辅助关联：相机射线与解析几何求交、2D 形状函数、mask 与抗锯齿。难度 2，定位：教程样本。
+
+学习说明：
+
+一个球面 UV/投影方案对比 shader。它用同一个程序网格函数分别测试 cube projection、triplanar、HEALPix 和 spherical coordinates，并把结果绘制在 ray-sphere 命中的球面与背景方向上。不同颜色和网格变形直接展示了各投影的 seam、极区压缩和面切换问题。
+
+在学习地图里，它是“坐标映射本身就是技术点”的案例。它不靠材质和光照取胜，而是帮助学习者比较不同投影坐标如何改变同一张二维纹理。
+
+学习要点：
+- 用程序网格可视化 UV，是检查投影变形和 seam 的最快方法。
+- Cubemap 投影便宜且局部变形可控，适合环境方向查找。
+- Triplanar 混合适合无 UV 表面，但不是严格球面贴图。
+- 经纬映射最简单，但极点和 seam 需要单独处理。
+- HEALPix 展示了更专门的球面分区思路，但实现复杂度和数据格式约束也更高。
+- 这是投影学习 demo，不包含 mip seam 修正、边界 padding 或生产级 filtering。
+
+练习方向：
+- 第一阶段写统一的 `tex(vec2)` 程序网格。固定网格频率、线宽、颜色编码和抗锯齿方式，让 cube、triplanar、HEALPix、spherical 四种投影都使用同一张测试图。这个统一基准很重要，否则无法判断变形来自投影，还是来自纹理本身。
+- 第二阶段实现 ray-sphere 求交，并让同一种投影同时显示在球面命中点和背景方向上。这样可以比较“物体表面贴图”和“环境方向贴图”的差异：同样是方向或位置映射，观察对象不同，接缝和拉伸的视觉问题也不同。
+- 第三阶段实现 dominant-axis cubemap 投影。把六个 face 用不同颜色标出来，旋转视角到面接缝处，观察坐标如何跳变、局部变形如何控制、接缝为什么需要边界 padding 或过滤处理。它适合环境方向查找，但并不会自动解决所有 seam。
+- 第四阶段实现 triplanar projection。调整 blend power，比较硬切、柔和混合、过度模糊和纹理方向不一致的问题；再把法线方向接近轴向和对角方向的区域分别截图。这个练习能说明 triplanar 是无 UV 表面的一种实用折中，不是严格球面贴图。
+- 第五阶段实现经纬球面投影和简化 HEALPix/分区投影。把相机固定到极点、经线 seam、赤道和斜视角四个位置，逐项记录拉伸、接缝、实现成本、数据格式约束和适用场景。经纬最简单但极点严重，HEALPix 思路更专业但工程接入更重。
+- 最后整理成坐标映射对照表：cubemap 适合环境与方向，triplanar 适合无 UV 材质，经纬适合简单球体和行星入门，HEALPix 适合特定球面数据分区。这个案例应作为行星、环境贴图、过滤、mip seam 和 triplanar 材质的前置学习工具。
+- 增加 projection-mode inspector。固定同一程序网格，切换 cubemap、triplanar、HEALPix、spherical，显示当前坐标、face/region id、seam 位置和拉伸区域。
+- 做 cubemap/triplanar 调试。分别展示 dominant axis face、三平面采样、blend weight、blend power、硬切接缝和混合模糊。
+- 建 spherical/HEALPix 极区面板。显示经纬 seam、极点压缩、赤道/极区分区、HEALPix 区域选择和数据格式约束。
+- 做球面/背景方向双视图。并排展示 ray-sphere 命中表面投影与 miss 背景方向投影，说明物体贴图和环境方向查找的坐标差异。
+- 前端展示建议：提供 projection-mode switcher、UV-grid distortion viewer、cubemap-face/triplanar-weight overlays、pole/seam stress tests、sphere-vs-environment mapping compare 和“坐标映射可视化工具非完整贴图/filtering 系统”提示。
 
 ## 质量审计记录
 

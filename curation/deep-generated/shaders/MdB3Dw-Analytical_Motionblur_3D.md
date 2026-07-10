@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000145-MdB3Dw-Analytical_Motionblur_3D
 thumbnail: assets/love-top-1000/000145-MdB3Dw-Analytical_Motionblur_3D/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_mit
-draft_source: curation/generated/shaders/MdB3Dw-Analytical_Motionblur_3D.md
 ```
 
 ## 视觉判断
@@ -71,7 +70,6 @@ Analytical Motionblur 3D 可作为“无需时间超采样的几何运动模糊�
 - 示例只覆盖线性移动球体；旋转物体、形变物体、遮挡排序复杂场景不能直接套用。
 - 只在区间中点着色，和 32 次 brute force 的外观会有差异，尤其是光照和 normal 在快门内变化较大时。
 - 这不是屏幕空间通用 motion blur，不能拿来直接模糊任意已有帧。
-- thumbnail: assets/love-top-1000/000145-MdB3Dw-Analytical_Motionblur_3D/thumbnail.jpg
 - no external media dependency detected
 
 ## 二次复查记录
@@ -84,17 +82,40 @@ Analytical Motionblur 3D 的教学价值在于它把运动模糊从“后处理�
 
 迁移时可以把它作为“可解析形体的廉价运动模糊”模板：球、胶囊、圆盘、线段、粒子光斑等对象很适合；复杂 mesh、SDF 组合、相互遮挡或旋转形变则很难直接套。它和屏幕空间 velocity blur 的定位不同，前者知道几何扫掠体，适合少量关键快速物体；后者适合整帧已有图像的统一后处理。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可抽取 `iSphere` 为“moving sphere intersection”参考片段。
 - 前端源码入口应标出 `USE_ANALYTICAL_MBLUR` 和 brute force 对照分支。
 - 如果做教学页面，建议并排展示解析覆盖率和 32 samples 结果。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/MdB3Dw-Analytical_Motionblur_3D.md`
-- Local folder: `assets/love-top-1000/000145-MdB3Dw-Analytical_Motionblur_3D`
-- Thumbnail: `assets/love-top-1000/000145-MdB3Dw-Analytical_Motionblur_3D/thumbnail.jpg`
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：相机射线与解析几何求交。难度 3，定位：教程样本。
+
+学习说明：
+
+Analytical Motionblur 3D 可作为“无需时间超采样的几何运动模糊”模板。它最适合用于球体、胶囊、线性移动简单体等可写解析求交的对象；对复杂 mesh 或 SDF 场景则需要近似或回到多采样。
+
+学习要点：
+- 对可解析几何，直接求快门时间覆盖率通常比屏幕后处理 blur 更稳定。
+- 用解析结果返回 coverage，再对背景和物体色混合，可以避免大量时间采样。
+- 保留 brute force 分支做视觉对照，是写教学 shader 时很有价值的结构。
+- 单次着色取时间区间中点，能把成本压低到近似普通 raytrace。
+
+练习方向：
+- 第一阶段只保留静止球体。确认普通 `iSphere` 返回距离、normal、命中深度和背景混合，再把球心改成 `getPosition(time)` 控制的线性运动，先关闭模糊。
+- 第二阶段推导移动球覆盖率。把快门时间 `s` 作为变量带入球心位置和 ray-sphere 二次方程，求命中时间区间 `[ta,tb]` 与 coverage。
+- 第三阶段输出解析调试图。把 coverage、`ta/tb`、区间中点、命中深度和球面 normal 分别显示成灰度/伪彩，确保公式结果能被直接检查。
+- 第四阶段打开 brute force 对照。用 32 个时间样本累积普通静态球结果，和解析覆盖率在轮廓、高速运动、低速运动、相机近距下做左右分屏。
+- 第五阶段调快门参数。把快门时间、中点着色、速度缩放和球半径做成可调参数，观察拖影长度、亮度覆盖率和物体光照 normal 之间的误差。
+- 第六阶段测试遮挡局限。扩展到两个互相穿越或一前一后遮挡的移动球，记录 coverage 组合、深度排序和半透明混合出现的问题。
+- 第七阶段和其它模糊方法对比。用同一运动轨迹比较解析 coverage、时间超采样、velocity buffer 后处理三种方法，说明质量、成本和适用场景。
+- 第八阶段写边界说明。它不是屏幕空间通用 motion blur；优势只在可解析线性运动几何上，核心学习点是在求交方程里同时解空间和快门时间。
+- 增加时空求交仪表盘。显示 ray 参数 `t`、快门时间 `s`、移动球中心、二次方程系数、命中区间 `[ta,tb]` 和 coverage，把运动模糊从“拖影”还原成几何覆盖问题。
+- 做解析/brute-force 差值图。并排显示解析 coverage、32 次时间采样平均、二者差值和中点 normal 着色误差，解释解析版轮廓准但光照未完整积分。
+- 建快门参数面板。控制快门长度、球速、半径、时间区间中点/多点着色，观察拖影长度、亮度和法线变化之间的关系。
+- 做遮挡失败示例。两个移动球、移动球穿过静止墙、前后交错三种场景，标出 coverage 混合和深度排序为何不再简单。
+- 前端展示建议：提供 analytical/bruteforce toggle、coverage heatmap、coefficient table、shutter slider、occlusion caveats 和 MIT 许可提示。
 
 ## 质量审计记录
 

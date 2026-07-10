@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000132-7ds3zB-Sphere_of_cubes
 thumbnail: assets/love-top-1000/000132-7ds3zB-Sphere_of_cubes/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_grid_traversal
-draft_source: curation/generated/shaders/7ds3zB-Sphere_of_cubes.md
 ```
 
 ## 视觉判断
@@ -73,10 +72,9 @@ Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的�
 - 循环最多 50 步，体素过细或视角改变后可能漏穿复杂路径。
 - 只有包围球内的二值占用，没有法线连续性、软阴影或真实光照。
 - 原始代码派生自外部 tutorial，复用时应保留来源链路。
-- thumbnail: assets/love-top-1000/000132-7ds3zB-Sphere_of_cubes/thumbnail.jpg
 - no external media dependency detected
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可作为“网格 DDA / voxel traversal”检索入口，和 jump flooding、heightfield traversal、voxel terrain 类 shader 建立关联。
 - 如果后续做改写，可把 `length(roundpoint) < cubesRad` 替换成任意 occupancy 函数，保留相同穿越框架。
@@ -89,11 +87,31 @@ Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的�
 
 颜色按 `coord` 轴写 RGB，是很好的调试可视化：命中 x/y/z 面会显示不同颜色，球面上出现的环状错觉来自规则立方体切片和观察角度。改写时可以保留 DDA 框架，把 occupancy 换成噪声体、迷宫、稀疏 voxel 模型或距离场阈值。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/7ds3zB-Sphere_of_cubes.md`
-- Local folder: `assets/love-top-1000/000132-7ds3zB-Sphere_of_cubes`
-- Thumbnail: `assets/love-top-1000/000132-7ds3zB-Sphere_of_cubes/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：相机射线与解析几何求交、法线、阴影、AO 与基础光照。难度 3，定位：教程样本。
+
+学习说明：
+
+Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的小型 ray tracing 样本。它先用解析球体裁剪射线范围，再在规则立方体网格中逐格前进，找到第一个中心落入球体内部的立方体并按命中面轴上色。适合学习 DDA/grid traversal、体素占用判断和无需 SDF 的程序几何求交。
+
+学习要点：
+- 对规则体素世界，DDA 穿越比逐步 raymarch 更直接，步数和穿过的 cell 数相关。
+- 先用包围球求出 t/max_t，可以把网格遍历限制在物体附近。
+- 用命中面轴直接编码颜色，适合做几何调试和教学可视化。
+- 体素邻居查询可以作为廉价 AO/接缝暗化，不必引入完整光照模型。
+
+练习方向：
+- 先用解析包围球求出 ray 进入/离开区间，只在区间内做 voxel traversal，避免全屏无意义走格。这个包围球不是最终视觉，而是加速结构：视线如果不穿过球体，就不需要遍历任何体素；穿过球体后也只在 `[tEnter,tExit]` 范围内推进。
+- 用 `round(point/cubeWidth)*cubeWidth` 把初始点对齐到最近体素中心，并显示当前 cell center。理解 cell center、cell boundary 和 ray position 的区别是 DDA 的基础。建议先把每个格子的中心画成彩色点，再让相机旋转，确认格子在世界空间中稳定。
+- 实现 `step_forward`：计算到 x/y/z 三个 voxel 出口面的距离，选择最近轴推进，并返回穿出的坐标轴。这个轴信息可以直接用于调试着色：x 面红、y 面绿、z 面蓝。和 SDF sphere tracing 不同，DDA 每次跨过一个网格单元，步长由网格边界决定，而不是由距离场决定。
+- 用 `length(cellCenter)<radius` 判断二值占用，再替换成噪声、迷宫或任意 occupancy 函数，复用同一 DDA 框架。二值球只是最小例子；真正有用的是“只要能回答当前 cell 是否占用，就能渲染任意体素结构”。可以扩展成体素地形、破碎物、城市块、低分辨率模型或程序迷宫。
+- 用命中轴输出 RGB 调试色，并加入邻居体素查询做廉价接缝暗化，区分几何 traversal 与光照包装。邻居查询可以模拟 AO 或缝隙阴影，让立方体球看起来更有体积。但要记住视觉立体感主要来自命中面法线、边缘暗化和颜色包装；核心算法仍是规则网格的 DDA 遍历。
+- 增加 DDA step list。对选中像素列出每一步的 cell center、三轴出口 t、选择轴、是否占用和累计步数，直接展示“穿过哪些格子”。
+- 做包围体裁剪图。显示 sphere `tEnter/tExit`、进入点、退出点和实际 traversal 区间，说明包围球是加速/限制范围，不是被直接绘制的表面。
+- 建 occupancy 函数替换面板。球体、噪声块、棋盘、空洞球壳、迷宫五种占用规则共用同一 DDA，帮助学习网格遍历与内容生成解耦。
+- 做步数/体素尺寸扫描。`cubeWidth`、最大步数、漏穿风险和画面细度并排，解释为什么体素越细不一定越稳。
+- 前端展示建议：提供 voxel DDA inspector、axis-color legend、occupancy rule switcher、bounding-sphere interval view、step budget heatmap 和 tutorial-source note。
 
 ## 质量审计记录
 

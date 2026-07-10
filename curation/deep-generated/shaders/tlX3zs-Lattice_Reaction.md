@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000130-tlX3zs-Lattice_Reaction
 thumbnail: assets/love-top-1000/000130-tlX3zs-Lattice_Reaction/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_simulation
-draft_source: curation/generated/shaders/tlX3zs-Lattice_Reaction.md
 ```
 
 ## 视觉判断
@@ -82,10 +81,9 @@ Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本
 - A/B/C 的 pass 名义不同但代码重复，理解时应按“迭代次数”而不是独立职责来看。
 - 高度着色是视觉近似；Buffer D 的 shadow/reflection 迭代不是严格的物理光照。
 - feedback 初始化和边界条件会强烈影响图案，换分辨率或清空状态后需要重新收敛。
-- thumbnail: assets/love-top-1000/000130-tlX3zs-Lattice_Reaction/thumbnail.jpg
 - no external media dependency detected
 
-## 后续复查重点
+## 教学拆解建议
 
 - 本地预览应重点确认多 buffer 顺序是否和 Shadertoy 一致，否则 A/B/C 迭代链会改变图案。
 - 适合归入 reaction-diffusion、simulation-fluid、multi-pass-feedback 专题。
@@ -109,11 +107,32 @@ Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本
 
 教学时先只看 A/B/C 的 RGBA 状态，分别显示 `Q.x`、`Q.y`、`Q.zw`；再接 Buffer D 的高度渲染。练习可以关掉 `Q.zw` 更新，观察没有 advection 时纹理是否变成更普通的扩散斑点。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/tlX3zs-Lattice_Reaction.md`
-- Local folder: `assets/love-top-1000/000130-tlX3zs-Lattice_Reaction`
-- Thumbnail: `assets/love-top-1000/000130-tlX3zs-Lattice_Reaction/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
+
+学习说明：
+
+Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本。它的重点不是复杂函数，而是把同一更新 pass 串联多次：浓度扩散、反应项、梯度平流和高度化着色层层叠加，最终形成明亮的蜂窝/裂纹网络。
+
+学习要点：
+- 多个 buffer 轮流执行同一更新公式，可以在一帧内增加迭代次数，适合反应扩散、扩散平滑和状态传播。
+- Q.zw 存梯度/位移，Q.xy 存反应物浓度，是把 advection 和 reaction 存在同一 RGBA texture 的紧凑做法。
+- 用状态场的一通道直接转高度，再做简化高度面 ray step，可以把 2D 模拟渲染成有厚度的发光结构。
+- 鼠标清零扰动比注入常量更适合观察系统如何重新长出纹理。
+
+练习方向：
+- 第一阶段复刻 A/B/C 三个相同公式串联的 feedback 链。先只跑一个 buffer，再增加到两段、三段串联，比较一帧内多次迭代对收敛速度、纹理锐度、边界稳定性和运行成本的影响。
+- 第二阶段拆 RGBA 状态。分别显示 `Q.x`、`Q.y`、`Q.zw`、八邻域平均 `dQ`、反向平流后的采样坐标和鼠标清零 mask，确认浓度、位移、扩散和交互各自占用哪些通道。
+- 第三阶段逐项开关更新项。关闭八邻域扩散、reaction 转移、`Q.zw` 梯度写入、沿 `Q.zw` 反向平流和增长项，比较普通扩散斑点、晶格边界、竖向流痕、蜂窝亮线分别由哪一项产生。
+- 第四阶段录制扰动恢复过程。鼠标清零一块区域后，保存第 1、30、120、300 帧，观察系统如何从局部空洞重新长出反应纹理；这个时间过程比静态截图更能说明 feedback simulation 的性质。
+- 第五阶段进入 Buffer D 高度渲染。把 `state.x` 当作高度场，先做灰度高度图，再加简化法线、阴影、反射和发光；最后打开 Image pass 的方向性多采样拖影，观察数值状态如何被渲染成发光晶格。
+- 最后在文档中写清模型边界：它不是标准 Gray-Scott，也不是流体压力求解，而是经验化 reaction/advection feedback。通道职责和 buffer 顺序比最终画面更值得学。
+- 增加 pass order validator。明确 A <- C、B <- A、C <- B、D <- A/Image <- D 的读写顺序，并提供“顺序错一格”的对照截图，因为此类反馈 shader 最容易被本地运行器接线错误破坏。
+- 做通道职责 dashboard。每帧显示 `Q.x`、`Q.y`、`Q.zw` 向量场、`dQ`、reaction 项、advection 后采样坐标和 mouse reset mask，让读者从状态而非颜色理解系统。
+- 建逐项贡献开关。单独关闭扩散、反应、梯度写入、反向平流、增长项、erosion/拖影，记录蜂窝边界、竖向流痕、裂纹亮线分别消失在哪一步。
+- 做高度化渲染分解。Buffer D 里依次显示高度、法线、光源可见性、阴影长度、反射高光和 Image 方向性拖影，避免把数值模拟和后期发光混在一起。
+- 前端展示建议：必须提供重置、暂停、单步、通道切换和扰动恢复时间轴；此篇的学习重点是 feedback 状态演化，不是最终彩色缩略图。
 
 ## 质量审计记录
 

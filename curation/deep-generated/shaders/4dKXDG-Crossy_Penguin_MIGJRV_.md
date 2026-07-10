@@ -8,7 +8,6 @@ source_url: https://www.shadertoy.com/view/4dKXDG
 local_folder: assets/love-top-1000/000180-4dKXDG-Crossy_Penguin_MIGJRV_
 thumbnail: assets/love-top-1000/000180-4dKXDG-Crossy_Penguin_MIGJRV_/thumbnail.jpg
 render_sample: artifacts/render-samples/4dKXDG-Crossy_Penguin_MIGJRV_.png
-draft_source: manual_code_visual_review
 deep_status: reviewed_visual_and_code_crossy_sdf_game
 ```
 
@@ -74,11 +73,43 @@ Buffer B 只负责低分辨率世界，Image pass 再处理标题、分数和死
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：渲染编译失败、keyboard、musicstream 和多 pass feedback 使静态预览无效；源码确认它是游戏系统案例而不是静态 raymarch 画面。
+- 入库理由：渲染编译失败、keyboard、musicstream 和多 pass feedback 使静态预览无效；源码确认它是游戏系统案例而不是静态 raymarch 画面。
 - Pass / 状态结构：Buffer A 维护 `kTexState1` 到 `kTexState5`，保存标题/游戏/死亡/重启状态、随机种子、当前/下一格、运动计时、旋转、视觉坐标、死亡原因、分数和 framebuffer scale；它读取方向键、空格和 1-4 分辨率键。Buffer B 用 tile-aware `Raymarch` 渲染雪地、冰路、水面、树、雪橇和企鹅。Image 复用状态读取并叠加标题、分数和死亡 UI。
 - 资源判断：没有模型资源；企鹅、雪橇、树和地形都是 SDF/box 程序建模。通道里的 PNG 是哈希/噪声纹理；缺口报告只有 SoundCloud musicstream，当前知识库应把它标为声音/展示资源，而不是视觉必需模型。
-- 当前预览问题：本地日志有 vertex shader 编译失败，且游戏还要求空格开始；离线截图黑屏不代表源码无效。
+- 预览边界：本地日志有 vertex shader 编译失败，且游戏还要求空格开始；离线截图黑屏不代表源码无效。
 - 教学定位：放入“Shader 内游戏 / 程序化格子关卡 / 等距 SDF 低模渲染 / Tile 行为建模”章节；预览端要先解决编译失败，再注入 Space 和方向键录制。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制。难度 5，定位：综合案例。
+
+学习说明：
+
+这是一个把 Crossy Road 类型玩法改写成 Shadertoy 多 pass 游戏的作品。它用少量 buffer texel 保存玩家、分数、随机种子和状态机，用程序化 lane 生成雪地、冰路、水道、树、浮冰和移动危险物，用 tile-aware SDF raymarch 渲染等距低多边形世界，再由 Image pass 叠加标题和游戏 UI。学习价值在于“如何让一个 endless tile game 的逻辑结构和 SDF 场景结构保持一致”。
+
+学习要点：
+- 这是 shader 内小游戏系统，先读 Buffer A 的固定 texel schema，再读渲染；状态表比企鹅造型更重要。
+- `LoadState/StoreState` 把标题/游戏/死亡、随机种子、当前格、目标格、移动计时、朝向、分数和死亡原因压进少量像素。
+- 程序化 lane 同时服务视觉和玩法：`GetSceneTileIndex` 生成雪地/冰路/水道，`GetSceneTileBehaviour` 再转成 ground、obstacle、hazard、water death。
+- 移动浮冰不是简单安全格，玩家坐标需要被 tile 速度场带动，否则离散格子和连续平台运动会脱节。
+- Buffer B 的 tile-aware SDF raymarch 适合等距低模世界，Image pass 负责标题、分数和 Game Over，让 HUD 与世界渲染分离。
+
+练习方向：
+- 先设计一张 5 texel 游戏状态表，写清每个 channel 存玩家格子、目标格、移动计时、朝向、状态、分数、死亡原因还是随机种子。配套写 `LoadState/StoreState`，并把状态表可视化到屏幕角落。
+- 做一个只输出 tile 行为的版本，不渲染 3D：雪地可站、树阻挡、水死亡、浮冰可站、雪橇危险、越界死亡。先用颜色网格验证规则，再接键盘移动，保证玩法逻辑不依赖渲染是否漂亮。
+- 给移动平台加入横向速度，测试玩家站上去后是否随平台漂移、是否会被带出屏幕、离开平台后是否回到离散格子逻辑。这个练习专门解决连续平台运动和离散格子游戏之间的衔接。
+- 用 box、capsule、sphere 拼一个低模角色、树和障碍物，保持等距相机下轮廓清楚。先做白模和材质 ID 图，再加雪地、冰面、水面和阴影，避免角色造型遮盖玩法阅读。
+- 把 Buffer B 世界渲染和 Image HUD 分开调试，分别显示标题、游戏中、死亡、重启、分数和死亡原因。HUD 应直接读取 Buffer A 状态，验证 UI 与游戏状态机同步。
+- 做一次本地可预览修复清单：解决编译兼容、注入空格开始、注入方向键、处理 musicstream 缺失，并录制一小段交互路径。这个综合案例的学习价值必须通过交互状态验证，静态黑屏不能代表源码逻辑。
+- 建立 lane 生成审计表：每个 z 行记录 chunk id、tile 类型、行为类型、移动速度、障碍物位置和随机种子。endless game 的可读性来自关卡节奏，而不只是随机地形。
+- 做状态机转移测试：标题按空格、移动中连续输入、撞树、落水、被雪橇撞、重开、分辨率切换各录一帧状态表。shader 游戏也要用行为样例证明 Buffer 状态没有串。
+- 做 tile-aware raymarch 对照：关闭边界限步与开启边界限步，观察树、浮冰和雪橇在 tile 边界附近是否漏检。这里的渲染技巧直接服务格子游戏规则。
+
+- 增加游戏状态 texel inspector。显示 `kTexState1..5`、标题/游戏/死亡状态、随机种子、当前格/目标格、移动计时、朝向、视觉坐标、分数、死亡原因和 framebuffer scale。
+- 做 lane 行为网格。展示 `GetSceneTileIndex` chunk、雪地/冰路/水道、树 obstacle、浮冰 safe platform、雪橇 hazard、water death、out-of-screen 和随机 seed。
+- 建移动平台调试。显示 tile speed/sign/width、玩家是否站在浮冰上、坐标被平台带动、离散格到连续漂移的转换和落水/越界判定。
+- 做渲染/HUD 分层。Buffer B 等距 SDF 世界、tile-aware raymarch 边界限步、Image 标题/分数/Game Over/死亡提示、Space/方向键输入录制。
+- 前端展示建议：提供 state-texel table、lane-behaviour map、moving-platform coordinate debugger、tile-aware raymarch compare、HUD/state sync view、compile/input/musicstream diagnostic badge 和“完整 shader 小游戏系统非静态画面”提示。
 
 ## 质量审计记录
 

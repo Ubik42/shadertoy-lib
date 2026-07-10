@@ -58,6 +58,37 @@ deep_status: reviewed_visual_and_code
 - 最近粒子 id 场相当于一种 GPU 侧加速结构，可用于 crowd、boids、粒子轨迹和局部交互。
 - 前端预览应提示 Space/C/D/S/P 等键盘模式，否则用户只看默认画面会漏掉调试视图。
 
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统。难度 5，定位：进阶样本。
+
+学习说明：
+
+一个多 buffer 的 Voronoi 粒子追踪 shader。它把粒子或 boids 状态写进 buffer，用反馈帧维护位置和邻域，再把密集轨迹显示成黑白涡旋波纹，适合作为 Shadertoy 中用纹理存状态的群体模拟案例。
+
+学习要点：
+- 纹理 buffer 可以当粒子数据库，按像素写入位置、ID 或临时状态。
+- Voronoi/邻域追踪适合表现人群、粒子群、流场和“crowd wave”。
+- 单独的 image pass 保持简单，让复杂逻辑留在 buffer 中。
+- 键盘调试模式对状态型 shader 很重要，可以切换 ID 或中间场。
+
+练习方向：
+- 第一阶段建立粒子数据库。Buffer A 把每个粒子的 position/velocity 打包到像素中，实现前三帧初始化、边界回绕、阻尼和鼠标 repulse，并显示粒子 id 网格。
+- 第二阶段维护最近邻场。Buffer B 为屏幕像素保存最近 4 个粒子 ID，写简化 `list_insert`，输出最近 id、距离、第二近距离和 Voronoi 边界。
+- 第三阶段让邻域反推粒子运动。Buffer A 反向读取 Buffer B 的最近邻场，加入排斥压力、平均速度粘性、随机扰动和鼠标力，观察数据库如何驱动 boids-like 更新。
+- 第四阶段生成轨迹波纹。Buffer C 把最近粒子画成 Gaussian blobs 并混合上一帧轨迹，对比无历史、短历史、长历史和过强反馈下的 crowd wave。
+- 第五阶段整理交互模式。增加 Space/D/S/P 等调试视图，分别检查 Voronoi id、最终 trace、drain、swirl、push 和普通鼠标 repulse。
+- 第六阶段写分类边界。说明它是 multi-buffer particle database / nearest-id tracking，不是水面高度场；前端应保留键盘模式提示，否则静态图容易被误判为普通水波。
+- 第七阶段做粒子数量表。改变数据库尺寸、屏幕分辨率和最近邻保存数量，记录 Voronoi 边界质量、群体流动细节和成本。
+- 第八阶段做交互力对照。repulse、drain、swirl、push 四种模式分别录短序列，说明同一粒子数据库如何被不同鼠标力解释成不同 crowd wave。
+- 第九阶段做状态可视化规范。前端详情页至少显示 Buffer A 粒子状态、Buffer B 最近邻 id、Buffer C 轨迹和最终 Image 四层，避免把它当普通图案 shader。
+
+- 增加粒子数据库视图。显示 Buffer A 每个粒子的 position、velocity、id、初始化帧、边界回绕、鼠标力和当前状态纹理坐标。
+- 做最近邻 ID 场 inspector。显示 Buffer B 保存的最近 4 个粒子 id、距离、第二近距离、Voronoi 边界、`list_insert` 更新结果和丢失粒子重新插入。
+- 建轨迹反馈拆层。显示 Buffer C Gaussian blob、上一帧混合权重、短/长历史 trace、过强 feedback 残影和最终黑白 crowd wave。
+- 做键盘交互模式面板。Space/Voronoi debug、D drain、S swirl、P push、普通 repulse 分别录制或分帧显示，说明静态截图无法代表状态系统。
+- 前端展示建议：提供 BufferA particle database、BufferB nearest-id field、BufferC trace feedback、interaction-mode clips、particle-count/cost table 和“多缓冲群体追踪非水面波浪”提示。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 multi-buffer particle database / Voronoi nearest-id tracking / interactive crowd-flow simulation。它截图像水波或流体纹理，但技术核心是粒子状态纹理和最近粒子 ID 场，不是水面高度场。

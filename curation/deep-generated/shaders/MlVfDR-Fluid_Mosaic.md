@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000232-MlVfDR-Fluid_Mosaic
 thumbnail: assets/love-top-1000/000232-MlVfDR-Fluid_Mosaic/thumbnail.jpg
 render_sample: artifacts/render-samples/MlVfDR-Fluid_Mosaic.png
 deep_status: reviewed_visual_and_code_fluid_voronoi_mosaic_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -67,12 +66,46 @@ Image pass 不直接画速度场，而是读取 Buffer B 的身份场。它取�
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：P0 来自 missing musicstream、四 buffer feedback、流体/粒子混合结构、Voronoi mosaic 和音频调色；需要记录 buffer 依赖顺序与音乐影响范围。
+- 入库理由：高优先级，原因包括缺少音乐流、四 buffer feedback、流体/粒子混合结构、Voronoi mosaic 和音频调色；需要记录 buffer 依赖顺序与音乐影响范围。
 - Pass / 状态结构：Buffer C 只保存当前/上一帧鼠标坐标。Buffer A 和 Buffer D 是同一套 fluid step，读取速度/压力 feedback，`X` 对四邻域做压力/速度更新，加入固定喷口和鼠标线段扰动。Buffer B 是 Voronoi particle tracking：先沿速度场回溯，从四邻域用 `swap` 竞争/概率复制更近粒子，再用喷口和鼠标写颜色身份，最后按速度推进粒子。Image 读取 Buffer A/B，用邻域粒子距离差生成 mosaic 暗边，并采样 musicstream ch2 调制颜色相位。
 - 资源判断：没有模型资源；外部 musicstream 真实参与最终颜色，但不决定流体速度场和粒子拓扑。缺音频时仍能复核 feedback/particle 结构，只是彩色相位不准确。
 - 教学定位：反馈模拟与图案化渲染案例，重点是 velocity/pressure 场和 particle identity 场分离，以及自修复 Voronoi tracking。
-- 当前预览问题：静帧无法说明自修复 Voronoi 粒子如何随时间填洞，也无法覆盖鼠标扰动；需要序列或中间 buffer 截图。
-- 后续排查动作：导出 Buffer A velocity/pressure、Buffer B particle identity、Image 三阶段；知识库拆“fluid velocity field + identity field 分离”“self-healing Voronoi tracking”“audio color-phase render”三个条目。
+- 预览边界：静帧无法说明自修复 Voronoi 粒子如何随时间填洞，也无法覆盖鼠标扰动；需要序列或中间 buffer 截图。
+- 调试建议：导出 Buffer A velocity/pressure、Buffer B particle identity、Image 三阶段；知识库拆“fluid velocity field + identity field 分离”“self-healing Voronoi tracking”“audio color-phase render”三个条目。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制。难度 5，定位：进阶样本。
+
+学习说明：
+
+一个流体驱动的自修复 Voronoi 粒子 shader。Buffer A / D 用短反馈算法维护速度和压力，Buffer B 把每个像素当作带身份的粒子单元，通过回溯、邻域竞争和复制保持 Voronoi 分区连续，Image 再用邻域距离差画出黑色 cell 边界，并用身份参数和音频相位生成彩虹色流线马赛克。
+
+在学习地图里，它适合作为“状态场分离”的案例：速度场不负责颜色身份，粒子身份场不负责物理压力，最后渲染层再把身份差异转成图案边界。这个分工比单纯看颜色更值得学。
+
+学习要点：
+- 流体速度场和粒子身份场分离，可以同时获得平滑运动和清晰 mosaic 边界。
+- 让粒子在邻域中按距离竞争，并允许概率复制，可以自动修补空洞。
+- 鼠标轨迹可以作为速度扰动，也可以直接生成新粒子。
+- 用粒子邻域距离差做暗边，能把抽象流体转成有结构的彩色带。
+
+练习方向：
+- 第一阶段画清四层数据。Buffer C 只显示鼠标当前/上一帧，Buffer A/D 显示 velocity-pressure，Buffer B 显示 particle identity，Image 显示 mosaic edge。
+- 第二阶段只跑速度压力场。先关闭身份场和渲染边界，只看 Buffer A/D 的反馈 fluid step，分别打开固定喷口、鼠标扰动和边界阻尼，确认速度/压力能持续卷曲。
+- 第三阶段实现身份回溯。Buffer B 按速度回溯采样旧身份，再做四邻域 `swap` 竞争，让每个像素复制更近的粒子身份；关闭概率复制观察空洞和断裂。
+- 第四阶段拆 Voronoi 马赛克。用 `Q.xy` 显示粒子位置、`Q.zw` 显示颜色身份，再恢复邻域距离差黑边，说明边界来自身份场邻域差，不是普通后期描线。
+- 第五阶段检查音频作用。让 musicstream 只调制 Image 的颜色频率和相位，不参与速度、压力或身份拓扑；比较有音频、无音频和 synthetic audio 三种状态。
+- 第六阶段做自修复测试。人为清空 Buffer B 的一块区域，或关闭部分 identity texel，再观察邻域竞争和概率复制如何填补空洞。这个练习能解释为什么它的 mosaic 边界能长期保持连续。
+- 第七阶段做参数矩阵。分别调压力反馈、速度衰减、swap 半径、复制概率和边界线宽，记录从平滑流线、破碎马赛克到过度粘连的变化。状态场分离的好处要通过参数对照看出来。
+- 第八阶段写系统边界。把它归为反馈流体 + Voronoi 身份场 + 图案化渲染；不是体积云、普通音频可视化或真实流体求解器。音频只影响颜色节奏，不应作为主分类依据。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为四 buffer 状态分离案例。前端要同时显示 Buffer C 鼠标缓存、Buffer A/D velocity-pressure、Buffer B particle identity、Image mosaic edge。
+- 身份场要可调试：`Q.xy` 粒子位置、`Q.zw` 颜色身份、四邻域 `swap` 竞争、概率复制、自修复开关和人为清空区域恢复过程。
+- 流体场要独立看：固定喷口、鼠标扰动、速度衰减、压力反馈、velocity arrows 和 pressure heatmap。
+- 音频作用要核查：musicstream 只调 Image 颜色相位/频率，不参与速度、压力或 Voronoi 拓扑；有/无/synthetic audio 三态对照。
+- 前端展示建议：做成“Fluid Mosaic 状态场分离页”，包含四 buffer 拓扑、自修复 Voronoi 动画、mosaic 边界生成、音频调色核查、参数矩阵和历史 buffer 重置按钮。
 
 ## 质量审计记录
 

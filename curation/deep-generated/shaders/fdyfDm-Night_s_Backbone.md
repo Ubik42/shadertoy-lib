@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000120-fdyfDm-Night_s_Backbone
 thumbnail: assets/love-top-1000/000120-fdyfDm-Night_s_Backbone/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_galactic_backbone_kaliset
-draft_source: curation/generated/shaders/fdyfDm-Night_s_Backbone.md
 ```
 
 ## 视觉判断
@@ -49,17 +48,11 @@ Pass 结构如下：
 - 星点和尘埃颜色是经验调色，不能直接作为天文或体渲染模型。
 - `iDate` 参与随机种子，同一时间在不同日期会得到不同构图，做可复现实验时需要固定日期输入。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 和其它 space / nebula / Kaliset 条目建立交叉引用。
 - 给前端主题补充 `galaxy`, `kaliset`, `fbm-dust`, `mouse-zoom`。
 - 如果用于生成器参考，可抽出“周期随机种子”和“银河盘面遮罩”两段独立示例。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/fdyfDm-Night_s_Backbone.md`
-- Local folder: `assets/love-top-1000/000120-fdyfDm-Night_s_Backbone`
-- Thumbnail: `assets/love-top-1000/000120-fdyfDm-Night_s_Backbone/thumbnail.jpg`
 
 ## 二次复查记录
 
@@ -80,6 +73,39 @@ Pass 结构如下：
 ### 学习建议
 
 读它时先固定 `fxrand`，避免日期和时间段改变构图；再分别关闭 Kaliset 星点和 fbm 尘埃，看两层各自贡献。复用时可以抽出“周期换种子”和“鼠标局部缩放”两段，它们对生成器和浏览器预览很有价值。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：空间重复、镜像、折叠与分形距离估计、Hash、随机、噪声与 fBM、云、雾、烟与体积积分。难度 3，定位：核心样本。
+
+学习说明：
+
+一个纯程序化银河生成样本。它把 Kaliset 折叠分形当作星点密度源，再用 fbm 和屏幕空间带状遮罩做星云尘埃，适合学习“分形细节 + 大尺度云带”的组合方式。
+
+学习要点：
+- 用时间段量化随机种子，让画面周期性刷新但每段内部稳定；`iDate` 参与种子时，复现实验要固定日期输入。
+- Kaliset 折叠迭代可用变化量而不是最终距离来生成星点密度，适合做细密星点和亮带。
+- 大尺度银河盘面来自屏幕方向变量 `uvd` 和 fbm 尘埃扰动，小尺度细节来自 Kaliset 分形。
+- 鼠标局部缩放不需要移动相机，只需要围绕鼠标点重映射 `uv`，适合做望远镜式预览交互。
+- 这篇是屏幕方向场合成，不是体积介质 raymarch；它讲的是银河构图而不是物理散射。
+
+练习方向：
+- 先固定 `fxrand` 和日期，避免构图每 15 秒或每天变化，方便复查、生成可重复截图和比较参数；前端应显示或固定 `iDate` 相关种子。生成器类 shader 的第一步是保证复现。
+- 实现一层 Kaliset 迭代：`p = abs(p)/dot(p,p) - offset`，用迭代变化量而不是最终距离累积星点亮度；输出单层灰度星点。这个变化量会产生细密星光，比普通 hash 星点更有分形聚集感。
+- 逐层增加到 15 层视线累积，分别显示小尺度星点、横向亮带和整体亮度，确认分形细节不是普通噪声星空。建议保存 1、4、8、15 层对照图，观察细节何时从噪点变成银河纹理。
+- 用 `uvd` 做一条横向银河盘面遮罩，再叠加 fBM 扰动边缘和尘埃颜色，建立大尺度尘埃带；盘面 mask 决定构图，Kaliset 决定细节。两层拆开后，读者能看清“骨架”和“颗粒”的分工。
+- 加中心核光、粉紫调色和鼠标局部缩放，并分别关闭 Kaliset、尘埃、核光观察贡献；这样能拆出星点、尘埃、星核三层职责。鼠标缩放只是重映射屏幕方向，不是相机进入体积空间。
+- 做一组随机种子对照，记录哪些参数改变整体构图，哪些只改变局部星点；生成器类 shader 必须区分可复现参数和随机变化。把稳定种子、时间段种子和日期种子分开记录。
+- 与体积星云 raymarch 对照：本例是屏幕方向场构图和分形细节合成，不做真实体积散射或天文星图。它适合学习银河画面构图，不适合当物理天文渲染。
+- 标注 `iDate` 参与随机种子，前端复查必须显示或固定日期；否则同一 shader 在不同日期可能不是同一构图。教学书中应把它放在“大尺度遮罩 + 小尺度分形细节”的空间图像生成节点。
+
+## 学习拆解与前端展示补充
+
+- 增加 reproducible-seed panel。显示 `floor(iTime/period)`、`iDate.z`、`fxrand`、hash1-hash12 和“固定日期/固定段落”开关，保证截图可复现。
+- 做 galaxy-layer split。分别输出 Kaliset 星点、15 层累积亮度、fbm 尘埃、盘面遮罩、中心核光、粉紫调色和最终合成。
+- 建 kaliset-iteration microscope。显示 `p = abs(p)/dot(p,p)-offset` 每次迭代、变化量 `abs(l-pa)`、层衰减和星点密度贡献。
+- 做 telescope-zoom interaction view。展示普通视图、鼠标局部放大、放大区域边界、非相机移动说明和无鼠标 fallback。
+- 前端展示建议：提供 seed lock controls、layer toggles、Kaliset iteration charts、fbm dust mask debug、mouse zoom overlay、date-dependency badge 和“屏幕方向银河构图非物理体积星云/真实天文图”提示。
 
 ## 质量审计记录
 

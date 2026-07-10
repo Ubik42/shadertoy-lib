@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000623-MsGSRd-spilled
 thumbnail: assets/love-top-1000/000623-MsGSRd-spilled/thumbnail.jpg
 render_sample: artifacts/render-samples/MsGSRd-spilled.png
 deep_status: reviewed_visual_and_code_rotational_feedback_fluid_init_limited
-draft_source: curation/generated/shaders/MsGSRd-spilled.md
 ```
 
 ## 视觉判断
@@ -68,12 +67,39 @@ Image pass 很短，但决定了“液体表面”的观感。`getVal` 读取 Bu
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：P1；它是 top 1000 中高人气的短代码反馈流体案例，适合补入“反馈模拟 / 旋度驱动 / 高度场法线着色”章节。
+- 入库理由：高优先级；它是 top 1000 中高人气的短代码反馈流体案例，适合补入“反馈模拟 / 旋度驱动 / 高度场法线着色”章节。
 - 视觉复查：缩略图表现为湿润、厚重、带强高光的泼洒液体纹理；本地截图停在深蓝空状态，符合初始化失败风险。
 - Pass / 状态结构：Buffer A 做反馈状态、旋度估计、多尺度 self-advection、中心 motor 和初始化；Image 从 Buffer A 生成标量梯度法线并做 diffuse/specular 着色。
 - 源码关键点：`RotNum=5`、`getRot` 环形旋度采样、`randS` 每帧随机角、20 层尺度翻倍、`iFrame<=4 || KEY_I>0.5` 初始化、`getGrad` 伪法线。
 - 资源判断：没有模型资源；外部纹理用于初始化/噪声，视觉主体来自反馈模拟和着色。
 - 后续可扩展笔记：拆成“旋度驱动 self-advection”“反馈 shader 初始化策略”“标量场法线与湿润高光”三个教学条目。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照。难度 4，定位：进阶样本。
+
+学习说明：
+
+一个用反馈纹理做出的快速黏稠流体 shader。Buffer A 通过多尺度旋度采样估计局部旋转速度，再从上一帧偏移回采，实现不求解完整流体方程的 self-advection；Image pass 把颜色标量场的梯度当作高度法线，叠加漫反射和强高光，形成湿润、黏稠、被搅动的泼洒液体表面。适合学习轻量反馈模拟和“用 shading 放大模拟质感”。
+
+学习要点：
+- 只估计旋度并做反馈回采，也能产生足够可信的视觉流体，不一定要完整流体求解。
+- 多尺度采样能同时制造大涡旋和小皱褶，是这类流体纹理的关键。
+- 每帧随机采样角度可以减轻固定采样伪影，用时间平均换视觉稳定。
+- 初始纹理和重置键是反馈 shader 的重要交互设计，不应只当调试功能。
+
+练习方向：
+- 第一阶段先保证初始化链路。前几帧或按 `I` 从初始纹理重置 Buffer A，并直接显示 Buffer A 的颜色、长度和 alpha，确认反馈状态不是空蓝屏。所有后续练习都依赖非空状态，否则只能调出失败预览。
+- 第二阶段实现单尺度 `getRot` 环形旋度采样。固定半径、固定采样角数量，只可视化局部旋转趋势和回采方向，确认它估计的是“哪里该卷起来”的方向场，而不是物理意义完整的速度场。
+- 第三阶段加入多尺度 self-advection。让采样尺度逐层翻倍，叠加 20 层左右的旋度影响，并加入每帧随机角度；比较 `RotNum=3/5/7` 在细节、噪声、稳定性和成本上的差异。
+- 第四阶段拆开反馈活性来源。分别开关中心 motor、随机采样、反馈回采强度、速度缩放和纹理初始扰动，观察流体纹理如何从初始图像被持续卷曲、拉丝、破碎并保持活性。
+- 第五阶段进入 Image pass 着色。把 Buffer A 的颜色长度当作标量高度，差分得到 `getGrad`，用 `vec3(grad,z)` 构造法线；调 z 值、specular 指数、光照方向和颜色映射，观察湿润高光如何把普通反馈纹理放大成黏稠液体。
+- 最后做帧序列记录：初始化后第 1、30、120、300 帧分别截图 Buffer A 和 Image。文档中把它定位为旋度驱动 feedback fluid 与高度场湿润高光，不是 Navier-Stokes 或体积流体。
+- 增加初始化诊断页。显示 iFrame、`KEY_I`、初始纹理采样、Buffer A raw state、是否空状态和当前反馈帧数，解释本地深蓝截图的失败原因。
+- 做 `getRot` 环形采样面板。选中像素周围的 RotNum 方向、采样值、切向点积、尺度 `b` 和最终旋度估计逐项显示。
+- 建多尺度贡献条带。20 层尺度分别显示速度贡献、大涡旋/小皱褶占比、随机角偏移和累计 `v`，帮助理解多尺度反馈流动。
+- 做 Image pass 材质放大对照。直接显示 Buffer A、标量高度、梯度法线、diffuse、specular、最终凝胶质感六栏输出，区分模拟和着色贡献。
+- 前端展示建议：提供 init/reset status badge、rotational-sampling inspector、multi-scale velocity viewer、frame-sequence capture、wet-highlight layer peel 和“预览初始化受限”提示。
 
 ## 质量审计记录
 
@@ -82,5 +108,5 @@ Image pass 很短，但决定了“液体表面”的观感。`getVal` 读取 Bu
 - 分类结论：归入“旋度驱动 feedback fluid / self-advection / 初始化纹理 / 高度场湿润高光”。不归入体积渲染或真实 Navier-Stokes；它是 2D 反馈场加表面着色，不是沿射线积分的 volume。
 - 源码证据：Buffer A 的 `RotNum=5`、`getRot`、20 层尺度翻倍和 `randS` 随机角度构成旋度估计；`texture(iChannel0, fract((pos+v*vec2(-1,1)*2.0)/Res.xy))` 是反向回采 self-advection；`iFrame<=4 || KEY_I>0.5` 决定从 `iChannel2` 初始化状态。
 - 着色证据：Image pass 的 `getVal/getGrad` 把 Buffer A 颜色长度当标量高度，再用 `vec3(getGrad(...),150.0)` 构造法线，最后叠加强 specular。缩略图中的黏稠玻璃胶质感主要来自这层高光。
-- 预览状态：当前本地 render sample 是纯深蓝空状态，和缩略图差异很大，说明初始化或 settle 帧没有跑到位。因此保留 `init_limited` 状态；后续需要固定初始化帧、按 `I` 重置和长帧数序列。
+- 预览状态：当前本地样张是纯深蓝空状态，和缩略图差异很大，说明初始化或 settle 帧没有跑到位。因此保留 `init_limited` 状态；后续需要固定初始化帧、按 `I` 重置和长帧数序列。
 - 教学拆法：先直接看 Buffer A 状态，再开启 Image 高光；这样能分清“反馈模拟负责卷曲纹理”，“梯度法线负责湿润材质”。这是反馈流体近似教学，不是物理流体课程。

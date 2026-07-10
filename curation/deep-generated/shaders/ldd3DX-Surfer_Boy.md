@@ -49,11 +49,44 @@ Image pass 中的 `map` 只处理手、指甲和冲浪板：手由多段 capsule
 
 教学上，它适合回答“纯 shader 能否画角色插画”：可以，但核心不是一个万能角色算法，而是大量面向镜头的局部建模、材质 ID 管理、分层 pass 和曝光控制。手册中应把它作为复杂工程拆解案例，而不是基础 SDF 练习。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 保留版权限制说明，前端可给此类条目加“仅学习结构”提示。
 - 可单独整理一页“painted to camera 的利弊”。
 - 源码跳转重点为 pass 注释、`Buffer C map/shade`、`Image map/shade` 和背景 blur。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、多 Pass 管线、反馈 Buffer 与时间累积。难度 5，定位：综合案例。
+
+学习说明：
+
+一个为固定镜头精心建模的多 pass SDF 卡通人物场景。背景、模糊、人物主体、手和冲浪板被拆成多个 pass 以降低编译与渲染压力，材质上用皮肤/板/指甲的定制 SDF、软阴影、AO 和暖冷补光做出动画电影式海滩肖像。
+
+学习要点：
+- 这是受限源码的固定镜头角色插画案例，应学习工程拆分、painted-to-camera 和材质组织。
+- 多 pass 拆分服务编译与运行压力：背景、水面、背景模糊、人物主体、前景手和冲浪板被分开绘制。
+- `painted to camera` 意味着 SDF 形体和透视专门为当前镜头塑形，换视角后很多结构并不成立。
+- 人物由 ellipsoid、capsule、Bezier 管线、smooth union/subtraction 和局部纹理扰动堆出轮廓与表情。
+- 材质 ID 驱动皮肤、眼睛、头发、帽子、牙齿、板和指甲的不同 diffuse、specular、gloss、skin tint 与暖冷补光。
+
+练习方向：
+- 画一张 pass 架构图：Common、背景、背景 blur、人物主体、前景手板分别解决什么问题；标出哪些 pass 是降低编译/运行压力，哪些是遮挡层和景深层。先读工程切分，再读角色细节。
+- 做一个固定镜头头像小练习，只为一个相机角度调 ellipsoid、capsule、Bezier tube 和 smooth union 轮廓；随后强制旋转相机，记录 `painted-to-camera` 结构暴露出的破绽。这个对照能解释为什么它不是通用角色资产。
+- 为一个简化角色分配 5 到 8 个材质 ID，先输出纯 id 调试色，再分别添加皮肤、头发、眼睛、衣物、牙齿和道具 shading；学习材质组织，而不是复刻具体角色资产。材质 ID 是复杂角色可维护的核心。
+- 单独练面部局部。只做眼睛、鼻子、嘴和牙齿的 SDF 组合，用 smooth union/subtraction 控制表情轮廓，观察少量形体如何支撑角色读感。这个练习比直接照抄全身更适合学习。
+- 用 warm key、cool fill、bounce、Fresnel、AO 和 soft shadow 逐项搭建动画电影式角色光照；每开一层都保存对照，理解完成度来自光照栈和材质 ID 的配合。皮肤材质尤其要看暖冷补光和 specular 的比例。
+- 分析前景手和冲浪板为什么放在 Image pass 覆盖。分别关闭前景、关闭背景 blur、关闭主体 pass，观察遮挡、景深和构图层次如何变化。多 pass 不是只为特效，也是为编译预算和分层合成服务。
+- 写一段“painted-to-camera 适用边界”说明，区分插画 shader、可漫游模型和通用角色资产；这类方法适合目标镜头，不适合任意视角角色系统。学习目标是方法论，而不是获得可复用角色。
+- 保留强版权限制说明，本条只做工程拆分、固定镜头塑形和材质组织的学习案例；不要把源码或造型当可复用素材。文档里可以链接来源与截图，但不要沉淀源码片段作为训练样本。
+
+## 学习拆解与前端展示补充
+
+- 增加 multi-pass character pipeline。展示 Common、Buffer A background、Buffer B background blur、Buffer C boy body、Image hands/board/final composite 的遮挡与编译预算分工。
+- 做 painted-to-camera board。对比目标固定镜头、轻微相机偏转、自由旋转和 silhouette 破绽，说明角色 SDF 服务单张插画构图。
+- 建 material-id cinematic shading panel。按 skin、hair、eyes、teeth、hat、board、nails 输出材质 ID、diffuse、specular、gloss、skin tint、warm key、cool fill、bounce、Fresnel、AO 和 shadow。
+- 做 layer-disable study。关闭背景 blur、关闭主体、关闭前景手板、只看 Image map/shade、只看 Buffer C map/shade，观察合成层职责。
+- 前端展示建议：提供 pass architecture diagram、fixed-camera warning、material-id atlas、lighting-stack toggles、restricted-license/AI-training prohibition badge 和“受限源码固定镜头 SDF 角色插画工程非可复用角色资产”提示。
 
 ## 质量审计记录
 

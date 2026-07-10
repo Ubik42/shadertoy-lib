@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000142-ssG3Wt-Sea_the_Night
 thumbnail: assets/love-top-1000/000142-ssG3Wt-Sea_the_Night/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_night_sea_dof
-draft_source: curation/generated/shaders/ssG3Wt-Sea_the_Night.md
 ```
 
 ## 视觉判断
@@ -51,7 +50,7 @@ Pass 结构如下：
 - DOF 依赖固定采样上限，成本随 `MAX_BLUR_SIZE` 增大。
 - 静态缩略图能表现景深，但很难展示水波细节的时间演化。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 拆出 `getwaves()` 作为“程序海浪函数”独立案例。
 - 做一张 Buffer A 深度图和最终 DOF 对比图。
@@ -65,11 +64,38 @@ Buffer A 不只输出颜色，还把 ray distance 写入 alpha。Image pass 的 
 
 它与 `Seascape` 这类大尺度海洋不同，重点是低机位、夜景、近景波峰和强 DOF。可迁移到“月光海浪、暗背景水面、摄影感水体广告图”等效果。边界是水体没有真实反射/折射环境，DOF 采样成本受 `MAX_BLUR_SIZE` 影响，静态图也很难表达波函数随时间的手感。手册中建议配 Buffer A 原图和最终 DOF 对比。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/ssG3Wt-Sea_the_Night.md`
-- Local folder: `assets/love-top-1000/000142-ssG3Wt-Sea_the_Night`
-- Thumbnail: `assets/love-top-1000/000142-ssG3Wt-Sea_the_Night/thumbnail.jpg`
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面。辅助关联：高度场追踪：海面、地形与单值表面、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：核心样本。
+
+学习说明：
+
+一个夜色海面摄影感 shader。它先用多方向波函数 raymarch 出近景海浪，并把距离写入 alpha；再用单独 Image pass 做黄金角景深采样、tone mapping 和 gamma，得到月光下低机位海浪的虚化效果。
+
+学习要点：
+- 水面高度可以先用多方向指数正弦波生成，再用高度场 raymarch 求交；`DRAG_MULT` 让波形采样坐标被前一层波拖动，形成牵引感。
+- Buffer A 负责近景夜海和线性距离，Image pass 负责景深、tone mapping 和 gamma，pass 职责很清楚。
+- 渲染 pass 把 ray distance 写进 alpha，后处理 pass 就能按深度估算 CoC 做摄影感 DOF。
+- 黄金角采样适合 bokeh/DOF，采样分布均匀且状态少；强景深是这篇区别于普通海面 shader 的重点。
+- 深色场景里背景光斑、月光和少量噪声能显著增加夜景层次。
+
+练习方向：
+- 第一阶段先实现 `wavedx/getwaves`。逐层可视化方向、频率、相位、指数锐化和 `DRAG_MULT` 对采样坐标的牵引；观察近景波峰如何变尖，同时避免远处高频闪烁。
+- 第二阶段做高度场水面求交。Buffer A 中用 raymarch 命中水面，单独输出步数、命中高度差、ray distance 和 normal；低机位水面最容易出现穿透、抖动和过早终止，这一步要专门记录失败帧。
+- 第三阶段建立夜景光照。给水面加入月光高光、远处光斑、距离雾、暗部抬升和少量噪声，分项开关观察深色画面如何保留层次；夜海的难点是“暗而不糊”。
+- 第四阶段把深度写进 alpha。让 Buffer A 输出清晰渲染结果，同时在 alpha 中保存 ray distance；分屏显示 RGB 原图和 alpha 深度，确认后处理有可靠景深输入。
+- 第五阶段实现黄金角 DOF。Image pass 根据 alpha 深度计算 CoC，再用黄金角圆盘采样做虚化；分别输出原图、CoC 半径图、采样半径图和最终 bokeh，理解景深是缓存图像后处理，不是重新追踪水面。
+- 第六阶段调镜头参数。改变 `MAX_BLUR_SIZE`、focusPoint、focusScale、采样次数和噪声抖动，记录近景波峰清晰度、背景 bokeh 形状、成本和颗粒噪点；整理成低机位水面景深参数表。
+- 第七阶段做 Buffer A 与最终图对照。保存清晰夜海、强 DOF、弱 DOF、错误 focus 四组图片，帮助学习者区分水面 shader 本身和摄影镜头效果各自贡献。
+- 最后把它归入“高度场水面 + 摄影后处理”案例：波函数和水面求交负责物理感，alpha 深度与黄金角采样负责摄影感，两者不要混为一层。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是夜景近景海浪与景深后处理组合样本，适合放在高度场海面和 DOF 后处理交叉章节。
+- 前端分层建议：显示 `getwaves` 高度、ray distance alpha、normal、Buffer A 清晰图、CoC 半径、黄金角采样和最终 DOF。
+- 关键对照：无 DOF、弱 DOF、强 DOF、错误 focus、只看 alpha 深度五种模式应并排展示。
+- 参数面板建议：MAX_BLUR_SIZE、focusPoint、focusScale、采样次数、月光强度、波峰锐度和 DRAG_MULT 可调。
+- 前端展示建议：做成“Sea the Night 水面摄影页”，用 Buffer A/最终图对照解释水面求交和镜头虚化的职责分离。
 
 ## 质量审计记录
 

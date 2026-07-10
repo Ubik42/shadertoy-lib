@@ -44,11 +44,36 @@ Image pass 由两部分组成：雷电 SDF/glow 和体积云。雷电部分把�
 ## 二次复查记录
 
 - 复查日期：2026-07-02
-- 队列原因：P0 来自 preview issue、multi-pass feedback、volumetric cloud/lightning 主题和时间窗口事件；需要记录雷击触发、相机状态和体积云链路。
+- 入库理由：高优先级，原因包括预览受限、多 pass 反馈、volumetric cloud/lightning 主题和时间窗口事件；需要记录雷击触发、相机状态和体积云链路。
 - Pass / 状态结构：Buffer A 在前四个像素保存 mouse、camera position、resolution changed 和 mouse-down，默认相机围绕 `(0,20,0)` 云层。Image 用 `getSDF` 生成最多 3 条噪声扭曲 capped-cylinder bolt，`progress` 控制从云层向下推进，`distanceToScene` 32 步保守 march 并累积 glow。云层用 AABB、anvil cloud density、Perlin noise、`lightRay`、Beer-Lambert、powder term 和 Henyey-Greenstein；`mainRay` 把太阳散射、内部随机闪光、bolt exit point 光源和背景天空合成。
 - 资源判断：没有模型资源；依赖 Buffer A 相机状态和 blue-noise texture。没有外部媒体缺口。
-- 当前预览问题：白屏/过曝可能来自雷击时间窗口、曝光、Buffer A 状态或 blue-noise 初始化；需要按固定时间点导出多帧。
-- 后续排查动作：导出雷击前/推进中/接触瞬间三帧，另导出禁用 glow 和禁用云层对照；知识库拆“noise-warped cylinder lightning SDF”“volumetric cloud internal lightning lighting”“time-window event preview strategy”三个条目。
+- 预览边界：白屏/过曝可能来自雷击时间窗口、曝光、Buffer A 状态或 blue-noise 初始化；需要按固定时间点导出多帧。
+- 调试建议：导出雷击前/推进中/接触瞬间三帧，另导出禁用 glow 和禁用云层对照；知识库拆“noise-warped cylinder lightning SDF”“volumetric cloud internal lightning lighting”“time-window event preview strategy”三个条目。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线。辅助关联：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM。难度 5，定位：参考样本。
+
+学习说明：
+
+一个雷暴体积云 shader。它用噪声扭曲的 capped cylinder 表示闪电主干，用 glow raymarch 累积电光，再在 anvil cloud 体积 raymarch 中加入雷击出口点和内部闪光照明。
+
+学习要点：
+- 这是事件型体积效果：雷击有时间窗口、推进进度、落点记忆和曝光风险，不能只按静态云 shader 理解。
+- 闪电主干用沿高度变化的 fbm 扭曲 capped cylinder，比屏幕折线更容易进入 SDF march 和 3D glow 累积。
+- `progress` 控制 bolt 从云层向下推进，接触瞬间半径与 glow 变化决定雷击的爆发感。
+- 体积云用 AABB、anvil density、Perlin 噪声、Beer-Lambert、powder term 和 Henyey-Greenstein 组合成雷云。
+- 云内闪光来自 bolt exit point 和随机内部光源的局部衰减，是视觉近似，不是真实全局照明。
+
+练习方向：
+- 第一阶段实现一条垂直 capped cylinder 闪电，再用高度相关 1D fBM 扭曲 xz 偏移，并输出扭曲前后 SDF 距离。这样能看清闪电主干是可进入 3D march 的形体，不是屏幕空间折线。
+- 第二阶段给闪电加入 `progress` 参数，导出雷击前、推进中、接触瞬间三帧，观察事件窗口、半径变粗和 glow 爆发的时序。事件型效果不能只靠随机时间截一张。
+- 第三阶段只渲染 bolt glow，不画云。调半径、亮度、步数、距离衰减和曝光，先确认电光本体在空间中可读，再放进雷云。
+- 第四阶段单独渲染云密度场，再逐步加入太阳散射、Beer-Lambert 透射、powder term、内部随机闪光和 bolt exit point 局部光。每一层都保存灰度或彩色调试图。
+- 第五阶段用蓝噪声和时间 golden-ratio offset 对比 24 步体积采样中的条带、噪点和收敛感；同时调试 AABB 云层边界，确认 raymarch 只在云盒内采样。
+- 第六阶段把云和闪电合成，单独开关 bolt exit point 局部光和随机内部光源，观察云内闪光如何让雷击与云体发生视觉关联。
+- 第七阶段做禁用 glow、禁用云、固定曝光、自动曝光、固定雷击时间的对照，定位本地白屏/过曝问题来源。
+- 第八阶段写清它是事件型体积雷暴案例。预览失败常来自时间窗口、曝光和 Buffer A 状态，而不是算法必然无效；它不是普通静态云 shader。
 
 ## 质量审计记录
 

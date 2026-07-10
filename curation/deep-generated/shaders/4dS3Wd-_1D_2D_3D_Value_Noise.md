@@ -45,6 +45,37 @@ deep_status: reviewed_visual_and_code
 
 它和 gradient noise、Perlin noise 的区别也应该在学习手册里讲清：value noise 插值的是格点上的随机值，因此实现简单、便宜、适合教学和很多软纹理；gradient noise 插值的是方向梯度贡献，通常方向感和连续性更好。迁移时如果只需要云雾、色彩变化、粗糙遮罩，value fbm 足够；如果要减少格子感、做更自然的流场或法线扰动，可以再升级到 gradient/simplex/curl noise。
 
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：相机射线与解析几何求交。难度 2，定位：教程样本。
+
+学习说明：
+
+一个 value noise 教学 shader。它实现 1D、2D、3D 三个版本的整数格 value noise 和 fbm，并在同一画面里分别展示曲线、平面纹理和三维球体/地面材质效果。
+
+学习要点：
+- Value noise 的核心是整数格点 hash 出随机值，再对格点之间的位置做平滑插值。
+- `noise(float)`、`noise(vec2)`、`noise(vec3)` 展示同一思想从 1D 曲线、2D 纹理到 3D 空间场的维度递进。
+- `u = f*f*(3-2*f)` 负责平滑格点连接，避免线性插值在格点处出现明显折角。
+- `fbm` 用多 octave 累加低频到高频，2D 版本还通过旋转降低轴向偏置。
+- 画面同时给出曲线、噪声面和球体/地面材质，说明噪声是连续场，不只是随机贴图。
+
+练习方向：
+- 第一阶段从 `hash(float)` 开始，实现 1D value noise 曲线。画出整数格点、每个格点的随机值、线性插值和平滑插值结果，先理解“随机值变成连续曲线”的过程。
+- 第二阶段扩展到 2D 四角插值。分别输出四角 hash 原值、局部小数坐标 `f`、平滑插值权重 `u=f*f*(3-2*f)` 和最终噪声纹理，观察格点边界如何被平滑过渡。
+- 第三阶段实现 3D 八角插值。用三维整数格到一维 hash 的映射生成 8 个角值，再把噪声采样到球体表面、地面或体积切片上，观察连续空间场如何变成材质和形体变化。
+- 第四阶段把单层 noise 叠成 5 octave fBM。对比 amplitude、frequency、旋转矩阵、octave 数量和 lacunarity 对细节层次、轴向偏置、格子感和性能的影响。
+- 第五阶段做噪声家族对照。写一段 value noise 与 gradient/Perlin/simplex/curl noise 的差异：实现成本、连续性、方向感、格子感、适用材质和法线扰动质量分别如何。
+- 最后在教学索引中按基础函数库归档，保留 BSD license 说明。它的价值是从 hash 到 1D/2D/3D/fBM 的维度递进，不是完整视觉作品。
+- 第六阶段做插值曲线对照。把 linear、smoothstep、smootherstep 三种插值用于同一格点随机值，比较导数连续性、视觉折痕和法线扰动质量。
+- 第七阶段做采样域练习。把 2D value noise 用在屏幕纹理、UV 材质、世界坐标地面和随时间漂移的场里，观察同一函数在不同坐标域下的稳定性。
+- 第八阶段写可复用函数页。整理 `hash/noise/fbm` 的输入、输出范围、周期性、导数限制、授权和常见用途，方便后续所有 shader 分析引用。
+- 增加维度递进面板。并排显示 1D 曲线、2D 平面、3D 球体/地面采样和对应的 hash 格点，让学习者看到同一 value noise 思路如何跨维度复用。
+- 做插值权重调试。显示整数格点、局部小数坐标 `f`、`u=f*f*(3-2*f)`、linear/smooth/smoother 曲线和最终混合值，解释噪声连续性的来源。
+- 建 fBM octave stack。逐层展示每个 octave 的频率、振幅、旋转、单层贡献和累积结果，帮助区分“单层 noise”和“分形纹理”。
+- 做噪声家族对照入口。用同一采样域比较 value、gradient/Perlin、simplex、curl noise 的格子感、连续性、方向感和适用场景。
+- 前端展示建议：提供 1D/2D/3D dimension tabs、hash-grid inspector、interpolation curve viewer、fBM octave toggles、sampling-domain presets、BSD license badge 和“基础函数教材非完整视觉作品”提示。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 value noise fundamentals / dimensional progression / BSD reusable teaching shader。它不是效果作品，而是从 hash 到 1D、2D、3D value noise 与 fBm 的可运行教材。

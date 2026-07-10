@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000123-tslGz7-Stateless_Fight
 thumbnail: assets/love-top-1000/000123-tslGz7-Stateless_Fight/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_stateless_sphere_collision_motionblur_deep
-draft_source: curation/generated/shaders/tslGz7-Stateless_Fight.md
 ```
 
 ## 视觉判断
@@ -115,6 +114,31 @@ Stateless Fight 是一个无历史状态的多球碰撞渲染案例。它每帧�
 ### 学习建议
 
 读源码时先忽略 shading，只看 Buffer A 如何把 40 个球写成表；再读 Image pass 的最近球求交。不要直接复用受限代码，可以复用架构思路：确定性生成、少量局部约束、双时间采样、解析求交和运动模糊。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、法线、阴影、AO 与基础光照。难度 3，定位：核心样本。
+
+学习说明：
+
+Stateless Fight 是一个无历史状态的多球碰撞渲染案例。它每帧用 hash 和时间公式生成 40 个球，在 Buffer A 中即时做 3 轮 pairwise repulsion，并保存当前/前一时刻位置；Image pass 读取这个球表，用解析 ray/sphere 求交渲染条纹球，通过随机时间插值做 motion blur，并用解析球遮蔽和手算导数过滤条纹。它的学习价值在于展示“看起来像模拟”的画面也可以由纯函数式帧内求解完成。
+
+学习要点：
+- 这条是无历史状态的程序模拟假象：看起来像球体碰撞，但每帧都由确定性公式和当前帧松弛重建。
+- Buffer A 不读取上一帧，只把当前时间和过去时间两组球数据写成 texel 表，供 Image pass 查询。
+- 3 轮 pairwise repulsion 只做近似重叠分离，不是带速度、能量和历史的真实物理积分。
+- Image pass 对 40 个球做解析 ray/sphere intersection，比通用 SDF raymarch 更直接、更准确。
+- motion blur 来自当前/过去球表之间的随机时间插值，条纹过滤则依赖手算 ray differentials。
+
+练习方向：
+- 第一阶段生成确定性球表。用 hash 和时间公式生成 10 个球，把位置、半径、颜色种子和条纹参数写入 buffer 一行 texel，并做一个表格视图显示当前时间对象表。先确认同一帧内所有 pass 读到的对象一致。
+- 第二阶段扩展对象数量。把 10 个球扩展到 20、40、80，记录表存储布局、查询成本和画面拥挤度。对象数量有限时，解析求交和 O(n^2) 松弛可以成立；数量过大时这套方法会迅速变重。
+- 第三阶段加入帧内约束松弛。做 1、2、3、5 轮 pairwise overlap resolve，观察球体从穿插到近似分离的变化。输出重叠量热力图和每轮后的平均重叠，说明这只是当前帧局部修正，不是完整物理碰撞。
+- 第四阶段保存过去时间对象表。用同样函数在过去时间点重建另一行球数据，记录当前位置和过去位置的差异；Image pass 用随机 `mb` 在两者之间插值，得到几何 motion blur。这个设计避免依赖上一帧历史 buffer。
+- 第五阶段解析求交渲染。用 ray/sphere intersection 找最近球，输出命中球 id、深度、法线、遮挡排序和失败像素。再和 SDF 多球 raymarch 对比成本、精度、边缘稳定性和法线质量。
+- 第六阶段处理球面条纹。把条纹坐标、频率、ray differential 或 `fwidth` 过滤单独输出，比较未过滤、过度过滤和合适过滤三版。条纹 aliasing 是这个案例里很好的导数过滤教学点。
+- 第七阶段做 motion blur 质量测试。比较无 blur、固定多采样、随机时间插值和错误当前帧插值，观察速度快的球、遮挡边缘和条纹细节如何变化。这里可以说明“过去对象表”比屏幕后期拖影更几何正确。
+- 第八阶段写模拟边界。明确它是“无状态模拟假象”：当前帧确定性公式、有限轮松弛、解析球求交和随机时间插值共同制造动态可信度；它没有速度历史、能量守恒、碰撞响应或真实刚体积分。
 
 ## 质量审计记录
 

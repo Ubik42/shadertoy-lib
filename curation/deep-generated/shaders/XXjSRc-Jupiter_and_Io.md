@@ -47,11 +47,38 @@ Buffer B 是 sharpen pass，用中心减四邻域的方式增强纹理细节。I
 
 大气层是屏幕空间球面 Fresnel/halo。`atmosphere()` 对球内边缘和球外 halo 分别计算吸收色和透明度，所以行星边缘有暖色辉光。手册中可把这篇作为“远景星球够用技巧”：圆盘法线、纬线云带反馈、sharpen、Fresnel halo，比完整体积大气便宜很多。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 与真实 planet atmosphere、ray-sphere 大气散射条目做层级区分。
 - 可抽取“上一帧纹理 advect 行星云带”的技术页。
 - 检查外部 Io/star/nebula 纹理在本地 viewer 的媒体状态。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体。难度 4，定位：核心样本。
+
+学习说明：
+
+一个 billboard 行星渲染示例。它先在 buffer 中用低分辨率调色表、噪声 mask 和 curl-like 速度场生成会流动的 Jupiter 云带，再把该纹理投影到屏幕圆盘恢复的球面上，同时渲染 Io、星空、星云和大气辉光。
+
+学习要点：
+- 远景行星不一定要真实 3D 球体；从屏幕圆盘恢复球面法线和经纬 UV，就能支撑大多数固定镜头行星插画。
+- Buffer A 先用内嵌小调色表和噪声 mask 生成 Jupiter 云带，再用上一帧反馈与导数速度场让云纹持续平流。
+- `combinedVelocity` 同时包含纬向漂移和局部涡流，适合学习“行星条带”如何在稳定结构上加入活性。
+- Buffer B 的 sharpen pass 说明动态纹理也可以后续增强细节，不必在生成阶段把云带频率堆得过高。
+- `atmosphere()` 的 Fresnel/halo、Io 小球、星云背景一起服务远景构图；它的重点是 billboard 行星完整镜头，而不是单个球面材质。
+
+练习方向：
+- 先实现一个屏幕圆盘恢复球面法线的行星，不接反馈，只用程序条带纹理验证经纬 UV、球面 mask、昼夜光照和边缘 Fresnel。远景行星不一定需要真实 3D 球体网格；只要从圆盘坐标恢复球面位置和法线，就能支撑固定镜头插画。
+- 用两张小调色表或两组程序色带生成 Jupiter 基础云层，并用噪声 mask 混合，先得到稳定的红橙云带。木星识别度首先来自纬向条带和颜色层次，动态涡流只是增强。先做静态云带，可以把调色和后续反馈运动分开调。
+- 给条带纹理加入上一帧 advect：沿纬线方向漂移，再叠加由噪声导数构造的局部涡流，观察云带如何从静态色带变成持续流动。纬向漂移提供大尺度行星自转感，局部 curl-like 速度提供云团活性；二者合成后更像动态气态行星表面。
+- 单独实现 sharpen buffer，对比 sharpen 前后的云纹细节、噪声放大和边缘振铃，理解动态纹理为什么常在生成后再增强。反馈 advect 会让纹理逐渐变软，sharpen 可以恢复云带细节，但过强会放大噪声和产生 halo。
+- 为球面边缘添加 Fresnel halo，并放入 Io 小球、星云背景和暖色 overlay，练习远景行星镜头的层级合成，而不是追求近距离真实大气。这个案例的目标是完整的 billboard 行星构图：动态木星纹理、圆盘球面、边缘辉光、卫星和宇宙背景一起服务画面。
+- 增加 Buffer A 云层状态视图。分别显示 source color、previous frame、combinedVelocity、advected color、new source mix 和最终写回纹理，帮助学习者理解反馈云带不是每帧独立噪声。
+- 做速度场分解。把纬向漂移、噪声导数涡流、QuakeLavaUV 扰动和总速度分别用方向色显示，观察哪些负责大尺度条带移动，哪些负责局部旋涡。
+- 做 billboard 球面误差测试。比较圆盘恢复球面法线、真实 ray-sphere 求交和简单 UV 圆盘贴图三版，说明远景够用技巧的适用范围。
+- 做 Io/背景依赖表。分别关闭 Io、星云、星点、暖色 overlay 和 atmosphere halo，记录远景行星镜头的叙事层级，而不把 Jupiter 材质孤立出来看。
+- 前端学习页建议按 pass 展示：Common 调色表、Buffer A feedback、Buffer B sharpen、Image billboard sphere 和 atmosphere/Io/background 合成。
 
 ## 质量审计记录
 

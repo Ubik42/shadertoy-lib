@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000145-ldl3zN-Piano
 thumbnail: assets/love-top-1000/000145-ldl3zN-Piano/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_restricted
-draft_source: curation/generated/shaders/ldl3zN-Piano.md
 ```
 
 ## 视觉判断
@@ -75,9 +74,8 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 依赖纹理输入，缺失时木纹、墙面和地板细节会明显变弱。
 - 建模是手工 SDF 拼装，增加更多真实钢琴细节会迅速增加编译和运行成本。
 - 光照与构图强绑定于当前室内视角。
-- thumbnail: assets/love-top-1000/000145-ldl3zN-Piano/thumbnail.jpg
 
-## 后续复查重点
+## 教学拆解建议
 
 - 检索系统应将其标记为 restricted，只允许总结建模和材质机制，不输出可复制源码片段。
 - 可与 SDF hard-surface、procedural interior、wood material、restricted IQ samples 关联。
@@ -90,11 +88,32 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 渲染层还做了两次 bounce：第一次正常 raycast 和着色，第二次沿反射方向继续 march，用材质返回值控制反射贡献，这就是抛光木面看起来不死黑的原因。教学时应抽象成“有限重复建模、材质 id 分发、程序化木/纸材质、窗光构图、一次反射补光”五个机制，而不是鼓励复制具体源码。它适合建立“如何组织大型 SDF 场景”的阅读案例。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/ldl3zN-Piano.md`
-- Local folder: `assets/love-top-1000/000145-ldl3zN-Piano`
-- Thumbnail: `assets/love-top-1000/000145-ldl3zN-Piano/thumbnail.jpg`
+主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体。难度 5，定位：参考样本。
+
+学习说明：
+
+Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景。它的价值在于展示如何把重复琴键、简单家具、程序纸张纹理、木地板 bump 和窗光阴影组合成完整室内画面。受源码限制，它只应作为本地教育分析和技术索引，不进入可复用代码或训练素材池。
+
+学习要点：
+- 这是受限源码的 SDF 室内硬表面案例，学习时只总结机制：有限重复、材质 id、程序木/纸材质、窗光和一次反射。
+- `obj1..obj8` 把白键、黑键、琴体、地板、墙、纸、踏板、凳子拆成独立距离模块，`map` 再统一返回距离和材质 id。
+- `opRepLim` 适合做有限范围重复小物件；白键按范围重复，黑键再用取模规则跳过部分位置。
+- `boxmap/floorColor/paperColor` 把一张噪声纹理扩展成木纹、地板缝、墙面粗糙和乐谱线条，不依赖真实钢琴贴图。
+- 窗框投影、AO、soft shadow、边缘磨损和一次 reflection bounce 共同建立室内抛光木面的暗部层次。
+
+练习方向：
+- 先只学机制，不搬可复用代码：画出 `obj1..obj8 -> map -> calcColor` 的结构图，并标注每个材质 id 对应琴键、琴体、地板、墙、乐谱纸、踏板、凳子等对象；再给每个 `obj` 单独开关，确认室内场景是怎样由多个 SDF/解析物体模块合并成一个可 raymarch 的 `map()`。
+- 做一个有限重复琴键实验：第一步只用 `opRepLim` 或等价限制重复生成白键，第二步用取模/索引跳过黑键缺位，第三步加入不同高度和圆角，让键盘从机械栅格变成符合钢琴结构的对象；这个练习重点是“有限阵列建模”，不是无限重复纹理。
+- 用调试色输出材质 id，逐项验证琴键、木质琴体、地板、墙面、乐谱纸、踏板、凳子、阴影接触区的分发是否稳定；再分别调试 boxmap 木纹、地板纹理和乐谱纸材质，理解 `calcColor` 如何把几何 id 转换成具体表面质感。
+- 写一个程序乐谱纸材质，把纸面底色、高频五线谱横线、随机音符感噪声、边缘泛黄和局部阴影分成独立参数；这样能看清“可识别细节”并不一定来自复杂模型，很多室内叙事感来自贴在简单平面上的程序纹理。
+- 加入或复现一次反射 bounce，对比关闭/开启后抛光木面、琴键高光和室内暗部的差异；同时逐步打开 window light、AO、soft shadow、`calcEdges` 之类的轮廓/接触增强，记录哪些效果负责真实感，哪些效果只是插画化强化。最后写清授权边界和学习边界：适合研究室内 SDF 场景组织与材质分发，不适合直接提取为通用钢琴资产。
+- 增加 restricted 学习卡片。前端只展示机制图、授权边界和链接，不提供可复制源码摘录；把“可学习机制”和“不可复用内容”分开显示。
+- 做对象模块树。`obj1..obj8` 以树状开关展示白键、黑键、琴体、地板、墙、纸、踏板、凳子，并显示每个模块对 `map` 最近距离的贡献。
+- 建材质 id 调试图。输出 id 色块、wood/paint/paper/floor 采样来源、edge wear、AO 和 reflection 权重，说明室内可信度来自材质分发而不只是建模。
+- 做窗光构图拆层。窗框 mask、直射光、soft shadow、环境光、暗角、tone/gamma 分层显示，用于学习静态室内 shader 如何建立叙事光。
+- 前端展示建议：提供 restricted badge、module toggle tree、material-id viewer、lighting layer peel、reflection bounce A/B 和“机制学习不复用源码”提示。
 
 ## 质量审计记录
 

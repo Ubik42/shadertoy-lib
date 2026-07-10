@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000144-tl33Rn-Overcast_Cloud
 thumbnail: assets/love-top-1000/000144-tl33Rn-Overcast_Cloud/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_volumetric_raymarch
-draft_source: curation/generated/shaders/tl33Rn-Overcast_Cloud.md
 ```
 
 ## 视觉判断
@@ -65,9 +64,7 @@ Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复�
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
+- 将云高度缓存转成 `cloud_start/cloud_end` 之间的密度带，再在限定 trace range 内积分，是这篇云海成立的核心。
 - 用 buffer 缓存云高度贴图，能把昂贵噪声从每次采样中移出去。
 - 用球壳求交先给云层限定 trace range，是大气/云场性能优化的核心。
 - 云 phase function 可以不只用单一 HG；手工加入 fogbow / glory 波纹能显著增强真实摄影感。
@@ -79,9 +76,8 @@ Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复�
 - 作者在注释里说明云层不是完整球面体积，而是按当前垂直相机位置参数化的 flat band，因此物理泛化能力有限。
 - 成本很高，源码也写明总体开销 prohibitive；工程复用时需要降采样、缓存、减少积分步数或拆到 compute。
 - 当前没有建模飞机对 glory 的投影阴影，高太阳高度下颜色也可能偏白/米色。
-- thumbnail: assets/love-top-1000/000144-tl33Rn-Overcast_Cloud/thumbnail.jpg
 - no external media dependency detected
-- large shader; manual follow-up recommended
+- 源码体量较大，教学阅读应按场景层、状态层、材质层和后处理分段，不适合从 `mainImage` 线性阅读。
 
 ## 二次复查记录
 
@@ -95,17 +91,35 @@ Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复�
 
 手册中可把它和 `Volumetric cloud` 对照：后者是球形包围体内的单团云，适合学习 density + HG + Beer/Powder 的体积基础；本篇是大型镜头工程，适合学习缓存、球壳区间、大气积分和前景合成。它的局限也应客观说明：云层是 flat band 参数化，不是完整全球天气系统。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可单独抽取 `CloudPhaseFunction`、`calcCloudHeightMap_bufA`、`atmEval_WithClouds` 三个技术页。
 - 本地 viewer 需要验证三个 camera mode 和鼠标环视是否都能触发。
 - 前端源码入口应跳到 `common.glsl` 末尾宏入口和云函数，而不是 `image.glsl` 的 `IMAGE` 占位。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/tl33Rn-Overcast_Cloud.md`
-- Local folder: `assets/love-top-1000/000144-tl33Rn-Overcast_Cloud`
-- Thumbnail: `assets/love-top-1000/000144-tl33Rn-Overcast_Cloud/thumbnail.jpg`
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度。难度 5，定位：综合案例。
+
+学习说明：
+
+Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复刻时不要直接照搬 1800 行，而是拆成四层：云高度缓存、云层距离/密度函数、大气散射积分、前景窗口和镜头 flare 合成。
+
+学习要点：
+- Buffer A 缓存云高度/噪声，Buffer B 降采样预计算 sky/cloud，Image pass 负责舷窗和镜头合成。
+- `getCloudTraceRange` 用地球和云层球壳求交限定积分区间，是大气云层性能优化的关键。
+- `CloudPhaseFunction` 在 HG/Cornette 基础上叠加 fogbow/glory 特征，是这篇区别于普通云 raymarch 的核心。
+- 用 buffer 缓存云高度贴图，能把昂贵噪声从每次采样中移出去。
+
+练习方向：
+- 第一阶段只跑云高度缓存。运行 Buffer A 的 `calcCloudHeightMap_bufA()`，导出 alligator noise 云高度图、缓存刷新和分辨率变化重算逻辑。
+- 第二阶段把缓存转成云带密度。用 `getCloudDist()` 投射到 `cloud_start/cloud_end`，单独显示距离、密度、负距离区域和云底/云顶边界。
+- 第三阶段限制积分区间。实现 `getCloudTraceRange()` 的地球/云层球壳求交，只在有效区间做云积分，对比无限步进的浪费和错误采样。
+- 第四阶段拆降采样管线。Buffer B 降采样计算 sky/cloud，Image pass clamp 上采样，并单独显示低分辨率云、上采样云、边缘 artifact 和最终混合。
+- 第五阶段实验 `CloudPhaseFunction()`。从 HG/Cornette 开始，再加入前向峰、fogbow、glory 和色散波纹，观察摄影感和逆光云边的来源。
+- 第六阶段做成本拆分。分别关闭云高度缓存、降采样、phase 特征、flare 和舷窗前景，记录质量和性能变化。这个案例的学习价值在管线组织，不是某个单函数。
+- 第七阶段补镜头合成边界。叠加舷窗 SDF、太阳 glare/flare、tonemap 和 gamma；标注它是高成本云海镜头工程，不是普通体积云入门或完整全球天气系统。
+- 第八阶段整理可迁移模块：云高度缓存、球壳 trace range、phase 函数、降采样上采样和前景合成。每个模块都应有单独调试图，避免读 1800 行源码时迷失。
 
 ## 质量审计记录
 

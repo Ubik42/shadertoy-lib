@@ -49,11 +49,39 @@ deep_status: reviewed_visual_and_code_raymarching_lesson_framework_quality
 
 局限也要写清楚。默认截图只是 `LESSON 1` 的反射球，不代表整个教程；部分 lesson 有 TODO 或历史注释，不能当成生产库。手册中应把它当“地图”和“概念目录”，再用其它更小条目逐个深入。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可生成 lesson 分组索引：primitive、CSG、domain op、deformation、material。
 - 前端若支持宏重编译，可把 `LESSON` 做成教程切换控件。
 - 与 `Raymarching - Primitives`、`Menger Journey`、`Neural Stanford Bunny` 建立前后关系。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：读 ShaderToy 工程、拆函数与调试、反射、折射、Fresnel 与玻璃/水/晶体。难度 3，定位：教程样本。
+
+学习说明：
+
+一个 ray marching 入门教学 shader。它用 `LESSON` 宏把 SDF primitive、布尔运算、空间变换、重复、形变、位移、混合、反射和透明等概念放进同一套 renderer 中，让学习者通过切换课程编号观察不同距离场技术的效果。
+
+学习要点：
+- 教学型 shader 可以把“场景定义”和“renderer”分离，课程只改 draw/DE。
+- LESSON 宏适合做可编译裁剪的示例库，避免每个例子复制完整 ray marcher。
+- 课程表本身可作为 AI 技能分类：primitive、CSG、domain op、deformation、material。
+- 四面体法线、AO、shadow、reflection/transparency 都是可拆成独立笔记的基础模块。
+
+练习方向：
+- 第一阶段按课程组截图。用 `LESSON` 分组跑 primitive、CSG、domain transform、deformation 和 material 五类课程，并为每类截一张代表状态。
+- 第二阶段固定 renderer。保持 `march/normal/material` 管线不变，只改 `draw(vec3 p)`，分别实现 union、subtraction、intersection、repeat、twist 和 displacement。
+- 第三阶段调试距离与材质包装。把 `DE()` 返回的距离、材质编号、命中步数和正常命中状态分开显示，确认教程框架不是只有 primitive 列表。
+- 第四阶段拆基础渲染模块。单独调试四面体法线、AO、shadow、reflection 和 transparency，记录每个模块对相同距离场的影响。
+- 第五阶段整理学习路线。将第 1-12、13-15、16-22、23-31、101-102 课整理成路线，每组标明前置概念、输出图和容易出错的参数。
+- 第六阶段做前端课程索引。把 `LESSON` 宏整理成可切换教程索引，标出哪些 lesson 是概念演示、哪些含 TODO/fix。
+- 第七阶段写边界说明。它适合作为 ray marching lesson framework 和概念目录，不当成生产库直接复用；源码没有标准开源许可时只作为学习资料。
+- 增加 lesson manifest。为每个 `LESSON` 记录主题、核心函数、预期图、前置知识、是否含 TODO/fix 和对应学习地图节点，前端可直接生成课程目录。
+- 做 renderer/data separation 图。显示 `draw`/`DE` 是课程变化点，`march`、`normal`、`getMaterial`、`getRayColor` 是复用渲染器，训练读者分开看场景和管线。
+- 建基础模块调试页。步数图、距离场切片、材质 id、法线、阴影、AO、反射、透明分别开关，避免默认反射球掩盖教程框架价值。
+- 做 lesson 截图策略。按 primitive、CSG、domain op、deformation、material 五组生成代表帧，而不是只保留 `LESSON 1`。
+- 前端展示建议：提供 lesson picker、macro rebuild status、module toggles、distance/normal debug、known-issue badges 和教程路线说明。
 
 ## 质量审计记录
 

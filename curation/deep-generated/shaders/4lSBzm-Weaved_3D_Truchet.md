@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000149-4lSBzm-Weaved_3D_Truchet
 thumbnail: assets/love-top-1000/000149-4lSBzm-Weaved_3D_Truchet/thumbnail.jpg
 render_sample: artifacts/render-samples/4lSBzm-Weaved_3D_Truchet.png
 deep_status: reviewed_visual_and_code_texture_input
-draft_source: curation/generated/shaders/4lSBzm-Weaved_3D_Truchet.md
 ```
 
 ## 视觉判断
@@ -57,7 +56,7 @@ Pass 结构如下：
 - 代码体量较大，包含多套可切换实现和历史注释；复用时建议先抽出 `getHex()` + `Truchet()` + `m()` 的最小闭环。
 - 当前截图只验证了静态视觉，未做长时间性能统计。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 对比关闭 `NO_WEAVE`、`SHOW_GRID` 等宏后的结构差异。
 - 抽取一个最小 2D Truchet 到 3D bump 的教学版。
@@ -71,11 +70,34 @@ Pass 结构如下：
 
 它的独特亮点是“拓扑、几何、材质”三层互相呼应：六边形 Truchet 决定管线走向，pol/tor distance 决定管体厚度与穿插，tri-planar 纹理和 hue rotation 决定陶瓷/有机质感。手册里可以把它作为复杂 shader 如何分层阅读的示范。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/4lSBzm-Weaved_3D_Truchet.md`
-- Local folder: `assets/love-top-1000/000149-4lSBzm-Weaved_3D_Truchet`
-- Thumbnail: `assets/love-top-1000/000149-4lSBzm-Weaved_3D_Truchet/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照。难度 4，定位：核心样本。
+
+学习说明：
+
+三维交织 Truchet 管线 shader。它用六边形 cell 坐标和随机弧线组合生成一组互相穿插的管状路径，再用 raymarch 渲染主体、tri-planar 纹理和程序 bump 强化表面细节，适合作为“二维图案立体化”和“复杂表面细节移出距离场主循环”的参考。
+
+学习要点：
+- 先用 2D cell pattern 生成稳定拓扑，再把 pattern 作为 3D SDF 的横截面或高度控制。
+- 对昂贵装饰细节采用 bump mapping，不把所有微结构都塞进 raymarch distance function。
+- 用 tri-planar projection 给无 UV 的 SDF 物体贴材质，法线权重可以自然隐藏接缝。
+- 为 raymarch 物体保存 objID 或类似全局命中类型，便于地面、主体、边缘和材质走不同 shading 分支。
+
+练习方向：
+- 第一阶段构建 2D 六边形 cell。生成 Truchet 弧线、cell id、随机旋转和上下穿插关系，调试显示每格方向、层级和遮挡选择。
+- 第二阶段验证二维拓扑连续性。沿 cell 边界显示弧线接缝、局部坐标和随机状态，确保进入 3D 前路径没有断口。
+- 第三阶段转成三维管线主体。把弧线距离变成可 raymarch 的管状 SDF，只保留 `getHex()`、`Truchet()`、`m()` 的最小闭环，先做无材质白模。
+- 第四阶段增加命中类型。加入 `objID` 或等价 hit record，让地面、主体管线、边缘和材质走不同 shading 分支，并输出 id 图。
+- 第五阶段把细节移出主距离。将细小编织/纹理细节移到 `bumpFunc` 和 `doBumpMap`，对比把全部细节塞进主距离函数时的步进次数、闪烁和清晰度。
+- 第六阶段实现 tri-planar 材质。给无 UV 的 SDF 管线贴材质，更换输入纹理后检查陶瓷、蛇纹、金属三种质感是否仍成立。
+- 第七阶段做穿插层级对照。分别关闭上下穿插、关闭 bump、关闭 tri-planar、只保留 2D pattern，观察三维编织感来自哪些层。
+- 第八阶段写教学结构。拆成 2D pattern 生成拓扑、3D SDF 管线、bump 细节、tri-planar 材质四层，并和普通 2D Truchet、Maze Lattice 对照。
+- 增加 hex cell/truchet 拓扑面板。显示 cell id、局部坐标、随机转向、三段弧线、上下穿插层级和接缝状态，先把 2D 拓扑读清楚。
+- 做 `m` 与 `m2` 分工对照。主 raymarch 距离、细节距离、bumpFunc 输出、doBumpMap 法线扰动和步数差异并排，说明为什么微细图案应移出主循环。
+- 建 tri-planar 纹理诊断。显示 x/y/z 三向采样、法线权重、接缝区域和最终材质，帮助替换纹理时保留陶瓷/蛇纹质感。
+- 做 weave 层级剥离。只有 2D pattern、3D 管线白模、穿插高度、bump 细节、tri-planar 材质、完整光照六版并排。
+- 前端展示建议：提供 topology debug、weave toggles、m/m2 cost compare、bump normal view、triplanar texture preview 和“非入门 Truchet”提示。
 
 ## 质量审计记录
 

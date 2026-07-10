@@ -39,11 +39,37 @@ Buffer A 的 `mainImage` 对九邻域计算 laplacian、curl 和 divergence。cu
 ## 二次复查记录
 
 - 复查日期：2026-07-02
-- 队列原因：P0 来自 Top 审计、reaction/advection/diffusion 主题、keyboard reset、多 pass feedback 和 preview visual-only；需要解释它的“假流体”状态变量。
+- 入库理由：高优先级，原因包括 Top 深读、reaction/advection/diffusion 主题、keyboard reset、多 pass feedback 和预览仅覆盖视觉；需要解释它的“假流体”状态变量。
 - Pass / 状态结构：Buffer A 保存三通道状态，`xy` 是方向/速度近似，`z` 是 divergence。`advect` 对上一帧做反向平流并用九邻域平滑；主更新计算 laplacian、curl、divergence，把 curl 转成旋转角 `sc`，再结合扩散、散度修正和自放大更新方向。鼠标可注入局部方向，前 10 帧或按空格 `reset()` 用 simplex noise 初始化。Image pass 读取状态，normalize 后用 cross product 生成蓝橙颜色，并用 `norm.z` 加亮散度。
 - 资源判断：没有模型资源；依赖 feedback buffer、keyboard reset、鼠标扰动和一张纹理。视觉核心在 Buffer A，不在最终 Image 的简单调色。
-- 当前预览问题：默认截图是某个历史状态；需要记录初始化帧数、reset 是否触发、鼠标是否参与，才能比较不同运行结果。
-- 后续排查动作：导出 reset 后 10/120/600 帧状态图，并保存 Buffer A 原始 RGB；知识库拆“custom three-channel fake fluid state”“curl-driven rotation update”“divergence colored state visualization”三个条目。
+- 预览边界：默认截图是某个历史状态；需要记录初始化帧数、reset 是否触发、鼠标是否参与，才能比较不同运行结果。
+- 调试建议：导出 reset 后 10/120/600 帧状态图，并保存 Buffer A 原始 RGB；知识库拆“custom three-channel fake fluid state”“curl-driven rotation update”“divergence colored state visualization”三个条目。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM。难度 4，定位：进阶样本。
+
+学习说明：
+
+一个二维反馈状态场的假流体系统。它在 Buffer A 中保存方向和散度，反向平流历史状态，并用 laplacian、curl、divergence、旋转和自放大规则让边界持续卷曲、分叉和缝合；最终 Image pass 将状态向量映射成蓝橙色的粘性指进图案。
+
+学习要点：
+- Suture Fluid 是 fake fluid 状态系统，不是 Navier-Stokes；它用三通道纹理设计出会卷曲、缝合、扩散的视觉场。
+- `xy` 可以表示方向/速度近似，`z` 表示 divergence，这种自定义状态比完整速度/压力场更轻。
+- 反向平流上一帧状态并做九邻域高斯平滑，是反馈纹理稳定演化的基础。
+- 邻域 laplacian、curl、divergence 分别控制扩散、旋转和散度修正，学习时应逐项开关观察。
+- 把 curl 转成旋转角再旋转方向场，是产生缝合边界和粘性指进感的核心技巧。
+
+练习方向：
+- 第一阶段观察状态通道。只显示 Buffer A 的 `xy` 方向场、`z` divergence 和状态长度，用空格 reset 后记录 10/120/600 帧的状态变化。
+- 第二阶段实现反向平流。写 `advect` 的反向回采和九邻域高斯平滑，单独输出回采坐标、平滑前状态和平滑后状态。
+- 第三阶段加入邻域算子。逐步加入 laplacian、curl、divergence 三个邻域量，每一项都单独输出热力图。
+- 第四阶段调 curl 旋转。调 `cs/ls/ds/ad/pwr` 等参数，并把 curl 转成旋转角更新方向场，比较缝合边界、粘性指进、过度扩散和数值爆炸四种状态。
+- 第五阶段测试交互扰动。加入鼠标扰动和 reset 键，观察局部输入如何被历史反馈放大；记录 reset 帧数、输入半径和方向强度。
+- 第六阶段拆 Image 调色。Image pass 先做灰度、方向色、divergence 色，再做蓝橙最终调色，避免只看漂亮结果而看不懂状态。
+- 第七阶段写方法边界。明确这是三通道 fake fluid 状态系统，不是 Navier-Stokes 压力投影；核心是 advect -> curl rotation -> divergence update。
+- 第八阶段做数值稳定表。扫描 `cs/ls/ds/ad/pwr`、时间步长和衰减，标出收敛、持续卷曲、扩散消失和爆炸发散四个区域；假流体的学习价值在可控反馈，而不是只看单帧漂亮图案。
+- 第九阶段做交互绘制应用。把鼠标轨迹当作缝合线、裂缝或墨水边界注入方向场，观察状态场如何把人工输入转成流体样纹理，方便迁移到 UI 背景或图案生成工具。
 
 ## 质量审计记录
 

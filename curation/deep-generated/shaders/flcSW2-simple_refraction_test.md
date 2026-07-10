@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000119-flcSW2-simple_refraction_test
 thumbnail: assets/love-top-1000/000119-flcSW2-simple_refraction_test/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_sdf_refraction_internal_march_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -139,6 +138,40 @@ texture(iChannel0, rd.xyz).xyz
 ### 学习建议
 
 读它时把 `obj==0` 分支单独抄成流程图：入口法线、入射折射、内部 march、出口法线、出射折射、全反射。改参数时先调 `IOR` 和路径次数 `bo`，再考虑内部结构颜色。这个案例适合做透明 SDF 章节的核心样本。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期。难度 3，定位：教程样本。
+
+学习说明：
+
+一个 SDF 透明折射路径测试。它先 raymarch 到圆角盒外表面，用 `refract` 进入物体；进入后通过反向距离步进找到出口，再折射或全反射出去；路径还可能继续命中内部彩色结构、反射球/地面或 cubemap 环境。固定 6 段路径让画面呈现玻璃、镜面和内部折射混合的效果。
+
+在学习地图里，它是“玻璃不是只算一个法线高光”的案例。它展示了 SDF 透明材质最基本的路径组织：外部 march、内部 march、出口法线、IOR、全反射、环境采样。
+
+学习要点：
+- SDF 透明体可以通过“外部 march + 内部反向 march”找到出射点。
+- refract 返回零向量时需要全反射 fallback，否则路径会断掉。
+- 对透明物体，入口和出口法线方向必须分别处理，出口通常要取反。
+- 固定小次数路径循环可以在实时 shader 里近似多次反射/折射。
+
+练习方向：
+- 第一阶段画透明路径流程图。调试输出入口点、入口法线、入射折射 ray、内部 march 轨迹、出口点、出口法线和当前路径段编号，单独观察透明主体 `obj==0` 分支。
+- 第二阶段单独测试 `RayMarch(direction)`。外部 `direction=1` 与内部 `direction=-1` 分别画步进轨迹、每步距离和命中状态，确认反向 march 能从负距离区域找到出射点。
+- 第三阶段做入口/出口法线对照。入口用外表面法线，出口通常需要反向处理；把出口法线方向画错一次，观察折射方向、全反射和内部路径如何立刻变坏。
+- 第四阶段扫描 IOR。将 `IOR` 设为 1.0、1.1、1.35、1.5、2.0，观察折射强度、全反射概率、内部结构可见性、边缘畸变和数值瑕疵。
+- 第五阶段控制路径段数。把路径段数 `bo` 设为 1、2、4、6，记录多段反射/折射对画面复杂度、成本、内部反射和路径断裂的影响。
+- 第六阶段做贡献消融。关闭全反射 fallback、关闭 cubemap、关闭内部 `map2`、关闭反射球/地面，逐项确认透明路径、环境采样和内部结构各自贡献。
+- 第七阶段加入简单吸收实验。沿内部路径长度乘一个 Beer-Lambert 近似色衰减，对比原作无吸收版本，理解为什么透明体不只需要折射方向，也需要路径长度语义。
+- 第八阶段写物理边界。明确它演示的是透明 SDF 内部路径结构：入口、出口、IOR、全反射；不包含色散、能量守恒、随机多样本或完整物理路径追踪。
+
+## 学习拆解与前端展示补充
+
+- 增加 transparent-path state table。按路径段显示 object id、entry point、entry normal、refracted-in ray、internal march distance、exit point、exit normal、refracted-out ray 和 fallback branch。
+- 做 `RayMarch(direction)` visualizer。对比外部 `direction=1` 与内部 `direction=-1` 的步进轨迹、每步距离、负距离区域和出射面命中。
+- 建 IOR-and-bounce lab。扫描 IOR 1.0/1.1/1.35/1.5/2.0 与路径段数 1/2/4/6，观察折射扭曲、全反射概率、内部结构可见性和成本。
+- 做 contribution ablation。开关 cubemap、内部彩色结构、反射球/地面、全反射 fallback、Beer-like 吸收实验和 Fresnel 权重。
+- 前端展示建议：提供 path-segment scrubber、entry/exit normal overlay、internal march debug、IOR/bounce controls、cubemap dependency badge、ablation toggles 和“透明 SDF 内部路径教程非完整物理 path tracer”提示。
 
 ## 质量审计记录
 

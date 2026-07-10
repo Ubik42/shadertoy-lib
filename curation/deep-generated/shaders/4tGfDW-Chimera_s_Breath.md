@@ -41,12 +41,48 @@ Buffer A/B/C 是 ping-pong/copy 结构，用于让单步模拟在多 buffer 中�
 ## 二次复查记录
 
 - 复查日期：2026-07-02
-- 队列原因：P1 来自 top-200 audit、complex-technique 和 multi-pass feedback；需要把速度场、curl/vorticity 和颜色 advection 明确成独立知识点。
+- 入库理由：高优先级，原因包括 Top 200 深读、复杂技术和 多 pass 反馈；需要把速度场、curl/vorticity 和颜色 advection 明确成独立知识点。
 - Pass / 状态结构：Common 定义 `solveFluid()`、自动源点 `point1/point2` 和 `USE_VORTICITY_CONFINEMENT`。Buffer A/B/C 以 ping-pong/copy 方式迭代速度场，读取上一阶段 buffer 并写入速度/curl 状态；Buffer D 读取速度场和自身历史颜色，做颜色 advection 与两路 palette 注入；Image 只显示 Buffer D。
 - 核心算法：`solveFluid()` 先从上一帧速度回采 advection，再叠加自动点源和鼠标力；邻域差分计算 curl，alpha 保存旋度；开启 vorticity confinement 后沿 curl 梯度补旋转力，保持 plume 边缘卷曲。Buffer D 用速度回溯颜色，并在 `point1/point2` 注入黄橙和蓝紫 smoke。
 - 资源判断：没有模型、贴图、视频、musicstream、sound 或 volume；完全依赖反馈 buffer 和鼠标输入。
 - 当前预览状态：默认预览能显示两团烟雾，但没有覆盖鼠标拖拽注入；模拟对帧历史和 pass 顺序敏感，首帧与稳定帧差异明显。
 - 知识库用途：适合作为“2D fluid vorticity confinement”“curl 存 alpha 通道”“速度/颜色分离 advection”“自动源点 + 鼠标交互”的流体样本。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分。难度 5，定位：进阶样本。
+
+学习说明：
+
+一个带 vorticity confinement 的实时 2D 流体烟雾 shader。它在速度场 alpha 中保存 curl，通过反馈 advection、自动力源、鼠标注入力和旋度约束维持卷曲细节，再用独立颜色 pass 生成黄橙与蓝紫两股烟雾。适合学习 GPU 流体、curl/vorticity、ping-pong buffer 和烟雾上色。
+
+学习要点：
+- curl 存 alpha 通道，可以在同一个速度 buffer 中携带旋度信息。
+- vorticity confinement 能让低分辨率流体保持卷曲边缘。
+- 模拟和颜色 advection 分开，便于替换 palette。
+- 自动源点加鼠标交互，既能无人运行也能手动注入。
+
+练习方向：
+- 第一阶段只做速度 advection。回溯更新速度场，把速度 `xy`、速度长度、curl/alpha 和边界衰减分别可视化，确认同一个速度 buffer 中各通道语义。
+- 第二阶段加入源点力。开启两个自动源点和鼠标力，但先只影响速度不注入颜色，用箭头或伪彩色观察 plume 方向、扩散范围和注入力衰减。
+- 第三阶段计算 curl。用邻域差分得到 curl 并存入 alpha，显示 curl 正负、强度和边缘分布，确认旋度数据没有被颜色场或速度长度混淆。
+- 第四阶段加入 vorticity confinement。从 curl 梯度推导 confinement 力，开关对比烟雾边缘变钝、卷曲衰减和细节保持，记录 confinement 太强时出现的炸裂或噪声。
+- 第五阶段分离模拟与颜色。Buffer A/B/C 维护速度/curl ping-pong，Buffer D 只按速度回溯颜色，并在两个源点注入黄橙与蓝紫 palette，明确颜色是被速度场拖拽的结果。
+- 第六阶段做交互对照。测试只推速度、只注入颜色、速度和颜色都注入、鼠标额外注入力四种模式，给前端交互说明准备清晰截图。
+- 第七阶段写流体边界。说明它是视觉流体烟雾近似，重点是 advection、curl 和 vorticity confinement；它不包含严格压力投影、不可压约束验证或真实流体物理校准。
+- 增加 ping-pong pass 检查器。显示 Buffer A/B/C 当前读写关系、速度 xy、curl alpha、边界衰减和上一帧采样坐标，排查模拟顺序或初始化错误。
+- 做 confinement 力分解。分别显示 curl、curl 梯度、归一化梯度、confinement force 和速度增量，解释卷曲细节不是普通噪声贴图。
+- 做 plume 生命周期录屏点。导出首帧、8 帧、32 帧、稳定帧和鼠标注入帧，对比 vorticity 开关下 plume 从注入到扩散的变化。
+- 做颜色 pass 独立验证。冻结速度场，只改变 Buffer D palette 和颜色衰减；冻结颜色场，只改变速度场，明确模拟层和显示层的职责边界。
+- 前端学习页建议提供 “velocity / curl / confinement force / color advection / final plume” 五层视图，并提供 vorticity 开关与鼠标注入按钮。
+
+## 学习拆解与前端展示补充
+
+- 增加 fluid-pass dependency viewer。显示 Common、Buffer A/B/C 速度/curl ping-pong、Buffer D 颜色 advection、Image 输出之间的读写顺序和首帧初始化状态。
+- 做 velocity-curl inspector。分通道展示速度 `xy`、速度长度、alpha 中保存的 curl、curl 正负区域、curl 梯度和边界衰减。
+- 建 vorticity confinement lab。分别显示 curl、归一化梯度、confinement force、速度增量和最终 plume，支持开关对比边缘卷曲保留与过强炸裂。
+- 做 source-and-color separation。单独测试自动源点、鼠标力、只推速度、只注入颜色、速度和颜色同时注入、冻结速度改 palette 六种模式。
+- 前端展示建议：提供 pass graph、velocity/curl/confinement/color/final 五层视图、vorticity strength slider、mouse-injection recorder、plume lifecycle timeline、no-resource badge 和“视觉 2D 流体近似非严格 Navier-Stokes 求解”提示。
 
 ## 质量审计记录
 

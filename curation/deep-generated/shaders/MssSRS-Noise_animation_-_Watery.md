@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000126-MssSRS-Noise_animation_-_Watery
 thumbnail: assets/love-top-1000/000126-MssSRS-Noise_animation_-_Watery/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_domain_rotated_ridged_fbm_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -119,6 +118,36 @@ fragColor = vec4(sqrt(abs(col)),1.0);
 `atan(p.y,p.x)` 的加入让它不只是随机流动，而是带有全局旋涡方向。`rb*.2` 提供局部扰动，极角提供整体组织，两者叠加后画面才既有中心性又不死板。教学时可以让读者分别关闭这两项，对比“无旋涡、只有局部扰动”和“只有极角旋转”的差异。
 
 它的调色也很典型：`vec3(.04,.07,.45)/(.1-rz)` 用接近奇异值的倒数制造高亮蓝白细丝。手册里要把它和 `Light Circles` 的倒数光环联系起来：一个是在圆边距离上制造发光峰，一个是在噪声强度上制造能量丝。不同输入，同一种“靠近零就爆亮”的视觉逻辑。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面。辅助关联：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体。难度 1，定位：案例样本。
+
+学习说明：
+
+一个域旋转 ridged fbm 动画 shader。它用噪声纹理作为基础随机源，先通过 ridged fbm 计算局部旋转强度，再结合极角把坐标空间扭成旋涡状；随后在扭曲坐标中再次采样 ridged fbm，并用径向权重、正弦波带和 reciprocal 调色生成明亮的蓝色液态光纹。
+
+在学习地图里，它是“坐标域比颜色更重要”的代表案例。画面看起来像复杂流体，其实关键不是粒子或流体模拟，而是两阶段噪声：第一次改坐标，第二次取颜色。
+
+学习要点：
+- 先用一张低频噪声图改坐标，再采样另一层噪声，是液体/云雾/能量效果的通用套路。
+- ridged fbm 适合做光带、裂纹、云隙和液体高光，比普通 fbm 更有脊线结构。
+- atan 极角可以用极少代码给抽象纹理添加旋涡方向性。
+- reciprocal 调色能快速产生发光丝，但要配合 tone map、clamp 或后处理控制爆亮。
+- 画面像水，但没有水面求交、反射、折射和 Fresnel；它更适合作为“液态纹理/能量纹理”的噪声域变形教材。
+- 两阶段 fBM 的分工很明确：第一阶段生成坐标旋转量，第二阶段在扭曲后的坐标中生成可见亮纹。
+
+练习方向：
+- 先实现普通 fBM 和 ridged fBM，并并排比较普通云状噪声与脊线噪声，确认 `abs(noise-.5)` 如何制造液态高光和裂缝感。普通 fBM 更像雾和云，ridged fBM 更容易形成亮丝、裂纹、水波高光和能量边界。
+- 只开启局部 `rb` 旋转，输出旋转角度图，观察噪声块如何被揉成流动纹理；再关闭第二次 fbm，单独看坐标域变化。第一阶段噪声不是直接上色，而是决定每个局部区域如何旋转坐标。把旋转角可视化，是理解 domain warping 的关键。
+- 只开启基于 `atan(p.y,p.x)` 的全局旋涡，观察极角如何建立画面的中心方向性，再把局部旋转和全局旋涡叠回去。全局旋涡提供大形和中心吸入感，局部旋转提供细节流动；二者叠加才会像液态能量纹理。
+- 调整 reciprocal 调色的分母阈值和 clamp/tone map，记录从柔和蓝雾到爆亮光丝的临界点，避免移植到 HDR 管线后失控。倒数调色很容易在接近阈值时爆亮，若没有合理 tone mapping，会变成大片白色或闪烁噪声。
+- 把外部噪声纹理替换为 hash 噪声或程序 value noise，比较性能、平滑度、图案重复感和授权/资源依赖变化。纹理噪声平滑且便宜但有资源依赖，程序噪声更自包含但成本和质量要重新评估。知识库中应把它归为 domain-warp watery energy texture，而不是水面模拟。
+- 增加两阶段噪声仪表盘。分别显示基础 noise、第一次 ridged fBM `rb`、旋转角、扭曲后坐标、第二次 ridged fBM `rz` 和最终颜色，让“第一次改坐标、第二次上色”可视化。
+- 做 domain rotation 对照。无旋转、只有局部 `rb`、只有极角 `atan`、二者叠加四版并排，解释液态旋涡感的全局与局部来源。
+- 建 reciprocal 调色安全面板。显示 `.1-rz` 分母、接近零区域、clamp/tone map 后结果和过曝像素比例，帮助移植到不同 HDR/SDR 管线。
+- 做资源替换实验。外部噪声纹理、程序 value noise、hash noise 三版比较图案平滑度、重复感、成本和授权依赖。
+- 前端展示建议：提供 noise source selector、rb rotation map、domain warp compare、reciprocal threshold slider、tone-map clamp 和“非水面模拟”提示。
 
 ## 质量审计记录
 

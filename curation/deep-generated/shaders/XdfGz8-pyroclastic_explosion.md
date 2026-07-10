@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000124-XdfGz8-pyroclastic_explosion
 thumbnail: assets/love-top-1000/000124-XdfGz8-pyroclastic_explosion/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_pyroclastic_noise_displaced_sphere_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -117,6 +116,31 @@ c.rgb = mix(c.rgb, c.rgb*diffuse, clamp((displace-0.5)*2.0, 0.0, 1.0));
 最重要的学习点是同一个 `displace` 同时服务三件事：改变距离场轮廓、驱动白黄红灰的颜色梯度、决定外层烟尘是否受法线 diffuse 影响。这个耦合很适合爆炸火球：低位移像高温核心，高位移像冷却烟尘，视觉分层自然跟着形体走。
 
 它也适合作为“从简单球体到自然现象”的教学桥梁。先有 `length(p)-r`，再加旋转 octave 的 fbm，最后接 gradient 和法线明暗，就能得到可读爆炸。后续如果要进入真实体积火焰，应在这个基础上加入沿 ray 的密度积分、自发光吸收和阴影，而不是只加更多表面噪声。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线。辅助关联：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、SDF 基元、布尔组合与 Raymarching。难度 3，定位：核心样本。
+
+学习说明：
+
+一个 pyroclastic noise 爆炸表面 shader。它从动画球体距离场出发，用 3D fbm 噪声扰动距离场表面，得到块状、翻滚的爆炸轮廓；sphere tracing 命中后，用同一个噪声位移值查白黄红灰的颜色梯度，并用距离场法线给外层烟尘做简单明暗。代码中保留了体积 raymarch 版本，但当前主输出是 opaque surface 爆炸。
+
+在学习地图里，它是“从球体到爆炸火球”的基础案例。它说明 pyroclastic 效果的核心并不是复杂几何，而是噪声位移同时驱动轮廓和材质分层。
+
+学习要点：
+- 当前主路径是被 fbm 位移的 opaque sphere tracing 表面，不是完整体积爆炸；这点决定了阅读和复做顺序。
+- `distanceFunc` 从 `length(p)-radius` 出发，用 3D fbm 与负 `_NoiseAmp` 推拉球面，形成 pyroclastic 团块轮廓。
+- 同一个 `displace` 同时改变几何边界、查询白黄红灰渐变、决定外层烟尘受 diffuse 的程度，是这篇最重要的耦合设计。
+- 旋转 octave 的 fbm 能减少轴向重复，最后一层 `abs(noise)` 让小尺度火山碎屑边界更尖锐。
+- 代码保留 surface 与 volume 两条路径，适合用来比较“噪声位移表面爆炸”和“沿 ray 积分体积爆炸”的成本与读感。
+
+练习方向：
+- 第一阶段从普通球体开始。渲染 `length(p)-radius` 的平滑球，输出轮廓、法线和步数；再把球体半径做时间变化，得到最小爆炸膨胀。这个阶段只验证 sphere tracing 稳定性，先不要加入噪声和颜色。
+- 第二阶段加入 pyroclastic fBM 位移。把 `_NoiseAmp` 从 0 逐步调到负值，观察球面如何被推拉成块状火山碎屑轮廓，同时记录命中步数、漏检、法线抖动和 silhouette 破碎程度。练习时保留未位移球半透明轮廓作为对照。
+- 第三阶段拆噪声结构。分别显示基础 3D noise、旋转 octave fBM、最后一层 `abs(noise)` 和最终 displacement，观察旋转 octave 如何降低轴向重复，小尺度尖锐噪声如何制造烟尘边缘。这样能避免把所有自然感都归因于一个黑箱 fBM。
+- 第四阶段让同一个 displacement 驱动材质。低位移映射白热/黄色核心，高位移映射红色外焰和灰烟，并让外层 diffuse 更强。重点理解这篇的耦合设计：几何边界、颜色梯度和烟尘明暗共享同一个噪声位移，所以材质像贴着形体生长。
+- 第五阶段做调试分屏。分别输出 displacement、法线 diffuse、颜色 ramp、步进次数、最终颜色和时间动画偏移，检查爆炸是由半径变化、噪声平移、法线明暗还是颜色 ramp 主导。每个分量要能单独关闭。
+- 第六阶段对比体积版本。补写或打开保留的 volume raymarch 分支，比较表面爆炸与体积爆炸在透明度、内部发光、烟尘厚度、阴影和成本上的差异。总结时明确当前主输出是噪声位移 opaque surface，不是完整物理爆炸或真实吸收散射模型。
 
 ## 质量审计记录
 

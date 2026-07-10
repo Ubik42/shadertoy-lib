@@ -45,11 +45,43 @@ deep_status: reviewed_visual_and_code
 
 循环后半段体现了分形 tiling 的基本节奏：每层 `pos /= 2.0` 降低频率，`col /= 2.0` 衰减已有颜色，再叠下一层大尺度图案。最后对 RGB 使用不同 `pow` 指数塑造色彩。它适合放在手册很靠前的位置，帮助读者理解“随机格子、多 octave、palette shaping”这三个基础部件。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：2D hash、cell tiling、窗函数、多尺度累积、palette shaping、短代码纹理。
 - 手册中应把方形窗函数单独画出来，解释为什么边缘自然变暗。
 - 权利说明要保留在素材条目中，手册以算法学习和链接引用为主。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧。难度 1，定位：教程样本。
+
+学习说明：
+
+一个六层随机 cell tiling。每层用 sin hash 给格子分配颜色和亮度，再用平滑窗函数让格子中心发光，通过逐层降频和衰减生成分形拼贴纹理。
+
+学习要点：
+- sqrt(16*x*y*(1-x)*(1-y)) 是便宜的方形 cell 中心窗函数。
+- 先累积颜色，再同步缩小坐标和颜色，可以快速得到多尺度 tiling。
+- 用 iResolution.x 而不是 iResolution.y 做尺度，能让横向纹理密度更稳定。
+- 极短 2D shader 适合作为“hash + 多 octave + palette shaping”的教学条目。
+
+练习方向：
+- 先实现 `floor(pos)` cell id 和 `fract(pos)` cell local coordinate，并把二者分别可视化；cell id 用伪色显示，local coordinate 用红绿渐变显示，确认格子身份和格内坐标是两套信息。
+- 用 `sin(a.x*7+31*a.y+time)` 生成每个 cell 的随机颜色或开关，再替换成更稳定 hash，对比周期痕迹、时间闪烁和相邻格相关性；这一练习能帮助判断什么时候短代码 hash 已经够用。
+- 单独画 `sqrt(16*x*y*(1-x)*(1-y))` 方形窗函数，观察中心亮、边缘暗、四角归零的形状；再把 sqrt 去掉或替换成 smoothstep，看砖块从软发光变成硬马赛克。
+- 从一层 cell tiling 开始，逐层加入 6 个 octave，每层缩放坐标、降低颜色权重；建议输出 octave 1、2、4、6 的分层图，理解多尺度拼贴如何由简单 cell 叠出来。
+- 调整每层 `pos` 缩放方向和颜色衰减规则，观察纹理从均匀分形、横向拉伸到低频大块的变化；注意源码中使用 `iResolution.x` 统一尺度，可以避免窗口比例变化导致纹理密度失控。
+- 修改 palette `pow`、cell 开关阈值和窗函数，派生硬马赛克、软发光砖、低频拼贴三种变体；每个变体只改一类参数，方便把视觉变化归因到随机、窗函数或调色。
+- 做一次“极短 shader 解剖”：把每行代码标注为 cell id、hash、window、octave、color shaping 中的哪一类。这个案例的价值是短代码内包含完整程序纹理管线。
+- 最后把它归入基础 hash + cell texture 练习，而不是完整视觉系统；后续学习 Voronoi、fBM、Truchet 或 tiled material 时，可以把这里的 cell/local/hash/window 作为共同语言。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为基础 hash + cell texture 入门页。前端要同时显示 cell id 伪色、cell local coordinate 红绿图、hash 随机值、window 函数和最终颜色。
+- 方形窗函数要单独交互：`sqrt(16*x*y*(1-x)*(1-y))`、去掉 sqrt、smoothstep 版本、硬边版本，展示中心发光和边缘暗化如何改变 tile 气质。
+- 多 octave 层要可拆：第 1/2/4/6 层、每层坐标缩放、颜色权重、cell 开关阈值和最终叠加图。
+- 极短代码解剖要保留：每一行归类为 cell id、local coord、hash、window、octave、palette shaping，帮助初学者建立程序纹理词汇。
+- 前端展示建议：做成“Fractal Tiling 基础纹理实验台”，包含 cell/local/hash/window 四视图、octave 分层、palette `pow` 调色、hash 替换对照和受限权利提示。
 
 ## 质量审计记录
 

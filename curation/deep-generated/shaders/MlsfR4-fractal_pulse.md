@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000123-MlsfR4-fractal_pulse
 thumbnail: assets/love-top-1000/000123-MlsfR4-fractal_pulse/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_kifs_fractal_pulse_ao_deep
-draft_source: curation/generated/shaders/MlsfR4-fractal_pulse.md
 ```
 
 ## 视觉判断
@@ -104,6 +103,44 @@ fractal pulse 是一个灰度 KIFS/Julia 风格分形 raymarch。它用 28 次 a
 `length6` 是手册里必须单独解释的旋钮。普通欧氏长度会让结构更圆，六次范数会让等距面向 superquadric 靠拢，局部更硬、更瓣状。很多分形 shader 的形态差异不是来自“更复杂的公式”，而是来自范数、offset、旋转平面这些小参数的组合。
 
 它的渲染层极简，几乎只靠 AO 读结构，这反而是教学优势。复杂分形很容易被彩色灯光和反射盖住；本例用灰度 AO 把孔洞、凹陷和层级暴露出来，适合让读者先学习形体生成，再学习材质。`pulse` 也不是整体缩放，而是迭代旋转相位和轻微 FOV 同步呼吸，这一点能帮助读者理解“动画可以进入迭代内部”。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照。难度 3，定位：案例样本。
+
+学习说明：
+
+fractal pulse 是一个灰度 KIFS/Julia 风格分形 raymarch。它用 28 次 abs 折叠、缩放偏移和双平面动画旋转生成有机团块，再用六次范数塑造硬瓣状细节；渲染层几乎只靠 AO 和深度衰减读出孔洞结构。它的学习价值在于展示分形 shader 可以先把形体复杂度做到极高，再用极简灰度渲染保持视觉清晰。
+
+学习要点：
+- 28 次 `abs` 折叠、缩放偏移和双平面旋转构成 KIFS/Julia 风格有机团块，形体复杂度来自迭代本身。
+- `length6` 这种高次范数会把局部等距面推向 superquadric，让分形从圆润变得更硬、更瓣状。
+- 距离估计用 `l * pow(scale,-iterations) - .25` 把反复放大的空间缩回可 march 的距离量。
+- `pulse` 作用在迭代内部的旋转相位和轻微 FOV 上，而不是简单整体缩放模型。
+- 渲染几乎只靠法线和 5 步 AO，说明有机分形可先用灰度 AO 暴露孔洞结构，再考虑材质。
+
+练习方向：
+- 第一阶段写最小 KIFS。实现 `abs(p)`、统一缩放、Julia offset 和一次平面旋转，输出距离估计灰度，先调对迭代次数和 `pow(scale,-iterations)`。
+- 第二阶段逐步增加迭代。比较 4、8、16、28 次迭代下的孔洞密度、步数、漏步和整体 silhouette，理解复杂度来自迭代本身。
+- 第三阶段测试高次范数。把普通 `length` 依次换成 `length4`、`length6`，截图比较孔洞边缘、瓣状结构和硬表面感。
+- 第四阶段注入 pulse。把时间注入每轮迭代旋转相位，再分别测试相机 FOV pulse、整体缩放 pulse 和迭代内部 pulse，观察哪种更像呼吸。
+- 第五阶段做灰度 AO 渲染。只用法线和 5 步 AO，调 `pow(AO,k)` 压出洞穴层次；结构不清楚时回到距离估计，不急着加彩色灯光。
+- 第六阶段输出调试切片。用平面切片或固定 ray 深度显示距离场内部结构，帮助区分真正孔洞和 AO 调色造成的暗部。
+- 第七阶段扩展材质版本。给凸起、凹陷、边缘分别加冷暖色或弱发光，同时保留灰度 AO 对照图，防止调色掩盖 KIFS 形体。
+- 第八阶段写学习边界。把它定位为先学分形形体、再学材质的灰度参考；距离估计近似，metadata buffer 输入对当前源码无实际作用。
+- 做迭代参数面板：scale、juliaOffset、旋转相位、iterations、范数阶数分别调节，并保存形体变化截图。KIFS 形态学习必须把参数和 silhouette 绑定起来。
+- 建立 DE 安全性测试：步长乘数、最大步数、epsilon 和近相机距离变化时，记录漏步、闪烁和表面粗糙度。分形距离估计通常不是完美 SDF。
+- 输出 AO 采样线：沿法线的 5 个 AO 采样点、各点距离、遮蔽贡献和最终 `pow(AO,3.2)`。灰度渲染依赖 AO，不能只看最终明暗。
+- 比较灰度 AO 与单光源 diffuse：同一分形分别用 AO-only、diffuse-only、AO+diffuse 渲染，判断哪种更能暴露孔洞和层级。这个案例的教材价值就是“复杂形体先用简单材质读清楚”。
+- 前端学习页建议默认显示 AO-only 和 distance-slice 两种模式，再提供彩色材质扩展。这样能把注意力留在 KIFS 形态上。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为有机 KIFS/Julia 分形形体页。前端要默认显示 AO-only 和 distance-slice，而不是先展示彩色材质。
+- 迭代参数要可调：scale、Julia offset、双平面旋转、iterations、范数阶数、`pow(scale,-iterations)` 距离缩放和 FOV pulse。
+- `length6` 要单独对照：普通 `length`、`length4`、`length6` 下的 silhouette、孔洞边缘、硬瓣状结构和步进稳定性。
+- AO 采样要可解释：沿法线 5 个采样点、各点距离、遮蔽贡献、`pow(AO,3.2)` 和最终灰度。
+- 前端展示建议：做成“Fractal Pulse KIFS 形体实验台”，包含迭代参数面板、范数对照、distance slice、AO 采样线、DE 安全性测试和 metadata buffer 未使用提示。
 
 ## 质量审计记录
 

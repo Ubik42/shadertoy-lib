@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000127-XtSGDK-Rotating_Structure
 thumbnail: assets/love-top-1000/000127-XtSGDK-Rotating_Structure/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_rotating_structure_restricted_iq
-draft_source: curation/generated/shaders/XtSGDK-Rotating_Structure.md
 ```
 
 ## 视觉判断
@@ -49,17 +48,11 @@ Pass 结构如下：
 - 距离场经过强空间变形，步进稳定性依赖 scale 近似和保守步长。
 - 视觉和材质很完整，但代码复杂度高，不适合作为新手模板。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 前端主题补充 `restricted-rights`, `iq`, `space-deform`, `infinite-grid`。
 - 在 AI 检索上下文中标注“概念参考，代码不可复用”。
 - 与 Kali inversion / space folding / deformed SDF 条目建立交叉引用。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XtSGDK-Rotating_Structure.md`
-- Local folder: `assets/love-top-1000/000127-XtSGDK-Rotating_Structure`
-- Thumbnail: `assets/love-top-1000/000127-XtSGDK-Rotating_Structure/thumbnail.jpg`
 
 ## 二次复查记录
 
@@ -80,6 +73,33 @@ Pass 结构如下：
 ### 学习建议
 
 读它时先只看 `shape`，确认局部重复梁架是什么；再看 `deform` 如何改变空间；最后看 `map` 为什么要乘回 `s`。授权上应把它标记为受限案例：可以学习结构思想和写法模式，但不要直接复用、改写或作为生成训练素材。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照。难度 4，定位：参考样本。
+
+学习说明：
+
+一个高质量 distance field 空间变形样本。它适合学习 infinite repeated grid、非线性空间缩放、变形前后双法线和三向纹理投影的组合，但授权限制很强，只适合作为阅读和概念参考。
+
+学习要点：
+- 这篇是受限授权的 nonlinear space deformation 案例，学习重点是“形状简单，空间复杂”。
+- `shape()` 只在 `mod(p+1,2)-1` 的局部单元里组合三根 rounded box 和中心盒，基础几何很规整。
+- `deform()` 根据位置计算缩放 `s`，先归一化空间，再加入三轴正弦偏移，复杂整体结构主要由它产生。
+- `map()` 对变形后的空间调用 `shape` 并乘回 `s`，维持 sphere tracing 的近似距离尺度。
+- 着色同时使用最终 `map` 法线和局部 `shape` 法线，分别服务真实光照与 tri-planar 纹理/AO。
+- AA 子采样加入噪声时间抖动，让旋转结构边缘和动画更平滑。
+- 源码限制严格，应作为概念参考和伪代码级学习材料，不能复制、改作、托管或训练。
+
+练习方向：
+- 第一阶段只复现概念，不搬源码。用自己的 rounded box 写一个无限重复梁架 `shape()`，先不加任何 deform，确认局部单元、重复周期、梁半径和中心连接件的几何关系。
+- 第二阶段加入位置相关缩放。让空间按距离或某个轴产生 scale 变化，但先不加三轴正弦偏移；输出 scale 值、变形前坐标和变形后坐标，观察空间压缩如何影响距离值和 raymarch 步长。
+- 第三阶段加入完整的原创 `deform()`。用三轴正弦、旋转或其他原创偏移扭曲局部重复结构，并分屏显示 primitive 本身和扭曲后的整体；学习重点是“形状简单，空间复杂”。
+- 第四阶段测试 scale compensation。对比 `map()` 返回距离乘回 scale 与不乘 scale 的版本，记录穿透、过步进、表面震荡和步数变化；这一步用于理解非线性空间变形后 sphere tracing 为什么需要近似距离尺度修正。
+- 第五阶段拆双法线用途。分别输出最终 `map` 法线和局部 `shape` 法线，观察世界光照、环境遮蔽、tri-planar 纹理和局部材质方向对法线选择的不同需求。
+- 第六阶段加入材质与 AA。用原创 triplanar 纹理、AO、软阴影和少量时间抖动做边缘抗锯齿，比较无 AA/有抖动子采样的旋转结构边缘稳定性。
+- 第七阶段做一个原创空间变形小样。只复用“局部重复形体 + deform + scale compensation + 双法线思路”的概念，替换几何、变形函数、调色和材质；受限原作只保留阅读笔记和伪代码级图解。
+- 最后把该条目放入非线性空间变形章节，和空间折叠、无限重复、KIFS、domain warp 对照；它的价值是读懂空间操作，而不是复制某个梁架造型。
 
 ## 质量审计记录
 

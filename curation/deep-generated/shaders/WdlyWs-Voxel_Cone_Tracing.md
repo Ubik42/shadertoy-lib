@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000127-WdlyWs-Voxel_Cone_Tracing
 thumbnail: assets/love-top-1000/000127-WdlyWs-Voxel_Cone_Tracing/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_voxel_cone_tracing
-draft_source: curation/generated/shaders/WdlyWs-Voxel_Cone_Tracing.md
 ```
 
 ## 视觉判断
@@ -52,7 +51,7 @@ Pass 结构如下：
 - 体素分辨率固定为 64x40x64，细节和漏光都受这个离散化限制。
 - 代码和 pass 组织偏实验性，扩展场景时要同步维护 SDF、voxel packing、mip layout 和 cone sampling。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 做一次本地实时预览验证，确认 cubemap self-feedback 和 mip 区域是否按 Shadertoy 语义更新。
 - 把 cubemap face 的 voxel/mipmap 布局画成示意图，便于 AI 检索时解释。
@@ -84,11 +83,30 @@ Pass 结构如下：
 - 对 AI 检索很有价值的关键词是：voxel cone tracing、SDF voxelization、cubemap volume storage、temporal mipmap、roughness cone radius、diffuse cone sampling、emissive voxel cache。
 - 迁移到真实引擎时应把 cubemap packing 改成 3D texture / voxel mip chain；保留“主射线精确求交 + 体素 mip 查询间接光”的架构。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/WdlyWs-Voxel_Cone_Tracing.md`
-- Local folder: `assets/love-top-1000/000127-WdlyWs-Voxel_Cone_Tracing`
-- Thumbnail: `assets/love-top-1000/000127-WdlyWs-Voxel_Cone_Tracing/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、Shader 内应用、小游戏、GUI 与文字系统。难度 5，定位：参考样本。
+
+学习说明：
+
+一个把 SDF 场景离散成体素 mipmap，再在最终 pass 中用 cone tracing 近似全局光照的 Shadertoy 工程样本。重点不在几何复杂度，而在“如何用 cubemap pass 当作 3D voxel texture 和 temporal mipmap 存储”。
+
+学习要点：
+- 主可见性仍由 Common 的 SDF 场景和 Image pass 的 `TraceRay()` 求第一交点；体素体主要服务 GI、粗糙反射和漫反射，不是替代首交渲染。
+- Buffer A 前几个像素存鼠标、视角、玩家位置和太阳方向，让 Cube A 与 Image pass 共享交互状态。
+- Cube A 把 64x40x64 场景切片打包进 cubemap positive z face，并用 self-feedback 生成 LOD/mip 区域。
+- `VoxelFetch/SampleMip` 把 3D 体素坐标映射回 cubemap UV，`Cone` 根据 cone 半径和距离选择 LOD。
+- `Mat == 2` 走 emissive，`Mat < 1` 走 glossy/specular cone，其它材质走 diffuse cone 组；材质 ID 决定 GI 查询路径。
+
+练习方向：
+- 先只渲染 SDF 首交颜色、法线和材质 id，不采样体素 mip，确认可见性路径独立成立，避免把 GI 问题误判为 raymarch 求交问题。
+- 显示 Cube A positive z face 的 LOD0 和 mip 区域，画出 64x40x64 体素切片、mip packing 和 temporal self-feedback 的层级布局。
+- 在 Image pass 中单独输出 `VoxelFetch` 的 emissive cache、diffuse cache 和空体素 mask，看发光墙、房间边界和物体如何进入体素体。
+- 改变 cone 半径 `CR`、采样步长和 `log2(sD)` LOD 选择，观察反射/漫反射如何随距离变粗，以及漏光、模糊和锯齿如何变化。
+- 分别关闭 emissive、glossy cone、diffuse cone 和反射方向二次查询，对比三类间接光对最终房间读感、发光墙扩散和粗糙镜面贡献。
+- 做体素分辨率假想测试。把采样坐标量化到更粗/更细层级，观察墙角漏光、发光面扩散和细物体丢失。这个练习说明 voxel GI 的主要限制来自离散体素和 mip 查询。
+- 做动态状态测试。移动相机、改变太阳方向或发光材质，观察 Cube A self-feedback 需要多少帧稳定。Shadertoy 里的 mip/反馈语义会影响截图时机，不能只看第一帧。
+- 迁移到真实引擎时把 cubemap packing 改写成 3D texture + mip chain，保留“精确首交 + 体素 mip 查询间接光”的架构，并单独验证初始化/反馈语义。教学中应配一张 cubemap/mip 布局图。
 
 ## 质量审计记录
 

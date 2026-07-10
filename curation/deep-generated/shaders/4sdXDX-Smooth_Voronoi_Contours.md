@@ -45,11 +45,42 @@ deep_status: reviewed_visual_and_code
 
 它可以和 `Smooth Noise Contours` 配成一组：前者强调对 `fract/floor` 跳变做导数平滑，这条强调对连续场的等值线宽度做梯度补偿。两者都属于程序纹理 AA，但处理的问题不同。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：smooth Voronoi、inverse power field、contour AA、数值梯度、等值线、Shane。
 - 手册中应对比硬 Voronoi min 与 inverse-power smooth Voronoi 的场形状。
 - 可作为“contour 线宽等于像素宽度除以标量场梯度”的公式案例。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期。难度 3，定位：教程样本。
+
+学习说明：
+
+一个平滑 Voronoi 等值线示例。它用 inverse-power 累积生成连续 Voronoi 标量场，再用数值梯度调节 contour 宽度，在不做多采样的情况下得到稳定的平滑轮廓。
+
+学习要点：
+- 平滑 Voronoi 可用 `sum(1/d^falloff)` 再反幂得到，比硬 min 更适合做等值线和有机细胞场。
+- 程序化 contour 的线宽应参考标量场梯度，否则场变化快慢不同的位置会出现粗细跳动、发糊或闪烁。
+- `cos(f*freq*TAU)` 比直接 `fract` 更容易做亮线 band，并能自然形成多条等值线。
+- 单独保留 `func2D`，可以把同一套 contour 平滑技术迁移到 noise、SDF slice 或高度场。
+- 这条应重点学习“标量场 -> 梯度 -> 等值线宽度”的公式关系，而不是只记 Voronoi 图案。
+
+练习方向：
+- 第一阶段实现硬 Voronoi min 距离场，再实现 inverse-power smooth Voronoi。左右对比 cell 边界连续性、中心过渡、feature point 附近行为和 falloff 对场形状的影响。
+- 第二阶段把 `func2D` 输出为灰度标量场，不画 contour。先观察场的高低分布、falloff、两层混合和尺度变化，确认等值线将要切割的是一个连续标量场。
+- 第三阶段用 `cos(f*freq*TAU)` 生成等值线。调节 `freq`、阈值和亮线宽度，比较它与 `fract` 条纹在抗锯齿、周期连续性和视觉柔和度上的差别。
+- 第四阶段估算数值梯度。多采 `func2D(uv-e.xy)` 和 `func2D(uv-e.yx)`，用梯度长度调节线宽或亮度；对比无梯度补偿和有补偿时，场变化快慢不同位置的粗细稳定性。
+- 第五阶段迁移 contour 技术。把同一套“标量场 -> 梯度 -> 等值线宽度”应用到 fBM 高度图、简单 SDF slice 或水面高度图，验证它不是 Voronoi 专用技巧。
+- 最后记录 epsilon、频率、分辨率和 `smoothFactor` 的关系。尺度变化后线宽闪烁通常来自梯度估计和像素宽度不匹配，教学页应把这点作为主要结论。
+- 第六阶段做性能对照。硬 Voronoi、smooth Voronoi、smooth Voronoi + 梯度补偿三版比较调用次数、视觉质量和线宽稳定性，帮助决定何时值得付出成本。
+- 第七阶段做动画测试。让 feature points、频率或坐标缓慢移动，观察 contour 是否闪烁、线宽是否跳变，验证梯度补偿在动态中是否足够。
+- 第八阶段整理通用函数。把 `func2D`、`gradient`、`contourBand` 拆成可替换模块，方便以后给任意标量场套等值线渲染。
+- 增加 smooth-Voronoi field inspector。显示硬 min Voronoi、inverse-power 累积场、falloff 参数、两层 `func2D` 混合和最终标量场。
+- 做 contour-gradient 面板。分别展示 `f` 值、数值梯度、梯度长度、`cos(f*freq*TAU)` 等值带、梯度补偿前后线宽和动态闪烁情况。
+- 建通用标量场迁移对照。把同一 contour 逻辑套到 fBM、高度场、SDF slice 和水面高度图，说明技术核心不是 Voronoi 图案本身。
+- 做性能/质量矩阵。比较硬 Voronoi、smooth Voronoi、smooth + gradient、不同 epsilon、不同频率和分辨率下的调用成本与线宽稳定性。
+- 前端展示建议：提供 smooth-Voronoi field viewer、contour-gradient AA graph、hard-vs-smooth comparison、scalar-field source switcher、epsilon/frequency sweep 和“连续标量场等值线教学非材质成品”提示。
 
 ## 质量审计记录
 

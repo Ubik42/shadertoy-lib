@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000149-wlBXWK-Atmospheric_scattering_explaine
 thumbnail: assets/love-top-1000/000149-wlBXWK-Atmospheric_scattering_explained/thumbnail.jpg
 render_sample: artifacts/render-samples/wlBXWK-Atmospheric_scattering_explained.png
 deep_status: reviewed_visual_and_code_mit
-draft_source: curation/generated/shaders/wlBXWK-Atmospheric_scattering_explained.md
 ```
 
 ## 视觉判断
@@ -58,7 +57,7 @@ MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系�
 - 当前截图只验证默认 camera mode 和时间驱动太阳方向；没有抽检鼠标改变昼夜。
 - 源码为 MIT License，复用时保留版权与许可文本。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 把 `calculate_scattering()` 拆成大气散射知识页，配公式变量表。
 - 对比生产级 sky rendering 样本，标注从教学版走向 LUT/多重散射的缺口。
@@ -72,11 +71,33 @@ MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系�
 
 它的边界同样重要：没有多重散射，没有 LUT，没有云，也没有生产级地表大气透视缓存。手册中应把它定位成“可读、可调、可解释的教学骨架”，后续再接到更工程化的 sky LUT 或 Hillaire/Nishita 体系。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/wlBXWK-Atmospheric_scattering_explained.md`
-- Local folder: `assets/love-top-1000/000149-wlBXWK-Atmospheric_scattering_explained`
-- Thumbnail: `assets/love-top-1000/000149-wlBXWK-Atmospheric_scattering_explained/thumbnail.jpg`
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照。难度 4，定位：教程样本。
+
+学习说明：
+
+MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系数、臭氧吸收和双层积分计算视线上的天空颜色，代码注释直接解释 optical depth、phase function、scale height 和 light ray sampling，适合作为天空/大气实现的基础参考。
+
+学习要点：
+- 把大气层视为外球壳，先求 ray 进入/离开区间，再只在该区间积分。
+- 同时维护 view optical depth 和 light optical depth，才能解释天光颜色和地平线衰减。
+- Rayleigh、Mie、absorption 分开命名，便于调参和教学。
+- HW_PERFORMANCE 控制采样步数，可在移动端和桌面端保留同一公式但不同质量。
+
+练习方向：
+- 第一阶段实现几何壳体。画出行星球、大气外球壳、view ray 的进入/退出距离、地表遮挡和是否在大气内。先把积分区间可视化，避免天空公式在错误的 ray segment 上工作。
+- 第二阶段单独研究密度模型。绘制 Rayleigh、Mie 和 ozone absorption 随海拔变化的曲线，调 scale height、臭氧层高度和厚度。这个练习让学习者先理解每个物理量的空间分布，再看颜色结果。
+- 第三阶段只做 view optical depth。沿视线 primary samples 累计 Rayleigh/Mie/absorption 深度，输出每个 sample 的高度、密度和累计深度热力图。先不计算太阳光，专门验证相机视线路径上的积分。
+- 第四阶段加入 light optical depth。对每个 primary sample 朝太阳方向再积分光学深度，接入 Rayleigh/Mie phase function 和 Beer-Lambert 透过率。用 Rayleigh-only、Mie-only、ozone on/off、absorption off 四组图解释蓝天、日落和地平线衰减。
+- 第五阶段做昼夜和性能对照。用鼠标或时间改变太阳方向，比较低太阳、高太阳、背光、太空视角和地表视角；再在 `HW_PERFORMANCE` 不同步数下记录噪声、带状伪影、地平线辉光和成本。
+- 第六阶段连接工程边界。整理一页从教学版走向生产版的缺口：多重散射、sky LUT、地表大气透视缓存、云、大气阴影和 Hillaire/Nishita 等体系。本例保留为可读公式骨架，不包装成生产级天空系统。
+
+- 增加大气几何面板。显示行星球、大气外球、view ray entry/exit、地表遮挡、相机高度和太阳方向，让用户先把“天空颜色来自穿过一层空气壳”的几何关系看清楚。
+- 做密度/光学深度曲线。Rayleigh、Mie、ozone absorption 随高度分布，view optical depth 和 light optical depth 按采样点逐步累积，帮助区分密度函数、积分长度和最终透射率。
+- 建双层积分 stepper。primary sample、light ray samples、phase_ray、phase_mie、Beer-Lambert attenuation 和单步 scattering contribution 同屏显示，用逐步累加解释为什么同一套公式能产生蓝天、地平线雾化和日落色。
+- 做物理项开关对照。Rayleigh-only、Mie-only、ozone on/off、absorption off、低/高太阳角和太空/地表视角对比，让学习者看到每个物理项的视觉职责。
+- 前端展示建议：提供 atmosphere-shell diagram、density-scale-height graphs、optical-depth accumulator、phase-function visualizer、time-of-day scrubber 和 MIT license badge。
 
 ## 质量审计记录
 

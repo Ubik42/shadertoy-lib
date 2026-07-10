@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000146-sd3czM-The_Typist
 thumbnail: assets/love-top-1000/000146-sd3czM-The_Typist/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_typist_bokeh_font_texture
-draft_source: curation/generated/shaders/sd3czM-The_Typist.md
 ```
 
 ## 视觉判断
@@ -50,7 +49,7 @@ Pass 结构如下：
 - 代码高度压缩，变量语义不直观，不适合作为初学者直接改造的版本。
 - 源码中未看到明确授权；字体/噪声资源也要单独确认复用范围。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 在前端查看器里确认字体 atlas 和噪声纹理路径都能正确加载。
 - 拆出“随机字符选择”“散景采样”“LCD 色散”三个可学习片段。
@@ -64,11 +63,32 @@ Pass 结构如下：
 
 教学价值在于它把“文字”当作纹理采样语言，而不是排版系统。学习者可以从这条理解：字体 atlas、随机蓝噪、透视滚动、色差/LCD 和高采样散景组合起来，可以快速得到“字符雨、打字机、屏幕失焦”的视觉。但它对外部资源依赖明显，如果 font 或 blue noise 没有正确拉取，本地效果会严重退化；同时它偏 codegolf 风格，变量压缩较重，适合先看结构化解释再读源码。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/sd3czM-The_Typist.md`
-- Local folder: `assets/love-top-1000/000146-sd3czM-The_Typist`
-- Thumbnail: `assets/love-top-1000/000146-sd3czM-The_Typist/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：Bloom、景深、运动模糊、色调映射与风格化后期、纹理、Cubemap、视频与外部媒体、性能、压缩表达、Code Golf 与 Demoscene 技巧。难度 3，定位：案例样本。
+
+学习说明：
+
+一个紧凑的字符散景 shader。它用字体纹理和噪声纹理随机化字符，在单个 Image pass 中做大量旋转采样、色散和 LCD 条纹调制，生成失焦发光屏幕上的打字字符效果。
+
+学习要点：
+- 这条是 font atlas + 散景采样 + LCD 色差的字符视觉案例，不是通用文字排版系统。
+- 字体纹理被当作符号 atlas，坐标偏移和 blue/noise 随机决定当前采样字符。
+- `for(float i=1.; i<16.; i+=1./i)` 产生大量旋转偏移采样，在单 Image pass 中近似 defocus/bokeh。
+- 每次散景采样后重新读取字符 atlas，因此模糊结果像失焦发光字符，而不是普通图像 blur。
+- RGB 采样错位、正弦子像素条纹和 gamma 调色共同形成近摄屏幕/LCD 观感。
+
+练习方向：
+- 准备一个字体 atlas，先实现固定字符格采样，再加入 blue/noise texture 或 hash 随机字符偏移，确认字符选择和屏幕坐标滚动是两件独立的事。字符 atlas 决定符号形状，噪声或 hash 决定当前格子选哪个字符；滚动坐标只负责画面运动，不应和字符随机逻辑混在一起。
+- 将旋转散景采样数从少到多增加，单独输出采样偏移点分布，观察字符从清晰、轻微重影到失焦发光团的变化。这个 shader 的 bokeh 感来自大量旋转偏移采样，不是简单高斯模糊。采样点分布越密，字符越像发光屏幕上的失焦符号。
+- 对比普通 blur 字符图像和“每次偏移后重采 atlas”的散景结果，记录后者为什么更像失焦符号光点而不是被涂抹的文字。普通 blur 是把已经生成的字符图像扩散；重采 atlas 则让每个散景采样仍保留字符结构，因此更像镜头里不同焦平面的发光字。
+- 加入 RGB 通道错位、LCD 子像素正弦条纹和 gamma/brightness 调色，做近距离屏幕质感，并保留无色散版本作为对照。RGB 错位提供色差，子像素条纹提供显示器纹理，gamma 和亮度决定发光屏幕是否有过曝边缘。
+- 检查字体/噪声纹理缺失时的退化路径，给前端资源依赖写清提示；同时整理一版结构化变量名，避免直接学习压缩代码的命名风格。这个条目适合作为 font atlas + bokeh + LCD aberration 案例，不是通用文字排版系统。
+- 增加 atlas inspector。显示当前 UV 所在字符格、随机偏移后的字符索引、字体纹理采样结果和蓝噪声值，避免把随机字符逻辑误认为文本排版。
+- 做散景采样轨迹图。把 `i += 1./i` 产生的采样序列、旋转偏移半径和累计亮度画成点云，解释为什么采样越后期越密、失焦越稳定。
+- 建屏幕近摄材质分层。清晰字符、散景累积、RGB 色差、LCD 条纹、gamma/overbright 五层逐项开关，形成可学习的后处理拆解。
+- 做资源错误提示。字体 atlas 缺失、噪声纹理缺失、采样 wrap 错误三种情况分别给样张，方便前端资源面板定位问题。
+- 前端展示建议：提供 atlas cell viewer、bokeh sample cloud、LCD/chromatic toggles、resource dependency badges 和 codegolf readable rewrite 链接。
 
 ## 质量审计记录
 

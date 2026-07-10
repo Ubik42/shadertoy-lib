@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000122-Xts3WM-Cheap_curvature
 thumbnail: assets/love-top-1000/000122-Xts3WM-Cheap_curvature/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_cheap_sdf_curvature
-draft_source: curation/generated/shaders/Xts3WM-Cheap_curvature.md
 ```
 
 ## 视觉判断
@@ -65,12 +64,36 @@ draft_source: curation/generated/shaders/Xts3WM-Cheap_curvature.md
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：优先级 94；这是 SDF 微分信息中非常清晰的曲率/拉普拉斯近似教学案例，适合放入“从距离场到表面属性”的章节。
+- 入库理由：优先级 94；这是 SDF 微分信息中非常清晰的曲率/拉普拉斯近似教学案例，适合放入“从距离场到表面属性”的章节。
 - 视觉复查：扰动球表面有金蓝色曲率着色和细线，凸起和凹陷通过颜色与等值线被强调；背景为 cubemap 环境光。
 - Pass / 状态结构：单 Image pass，输入 cubemap ch0；没有 buffer feedback、模型资源或音频输入。
 - 源码关键点：`norcurv` 用四面体采样同时返回 normal 和 5 tap 曲率，`curv2` 用 x/y/z 六邻域加中心点做 7 tap 拉普拉斯近似，`mainImage` 最终使用 `curv2(pos,0.01)` 做颜色和 isoline。
 - 资源判断：没有模型资源；物体是程序 SDF 扰动球。cubemap 只用于环境反射和背景。
 - 后续可扩展笔记：拆成“SDF Laplacian approximation”“tetrahedral normal sampling reuse”“curvature-driven material masks”“epsilon scale in differential SDF sampling”四个教学条目。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照。辅助关联：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体。难度 3，定位：教程样本。
+
+学习说明：
+
+一个用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 shader。它先 raymarch 一个正弦扰动球，再用 5 tap/7 tap 的拉普拉斯近似得到曲率量，最后把曲率映射为颜色和等值线。适合学习 SDF 法线采样、曲率近似、调试可视化和基于几何微分量的材质控制。
+
+学习要点：
+- SDF 曲率可以从邻域采样估计，不一定需要解析二阶导数。
+- 如果已经在做四面体法线采样，可以顺便复用这些采样点构造低成本曲率指标。
+- 5 tap/7 tap 的差别本质是成本与方向精度的取舍，教学时应并排比较。
+- 曲率适合驱动边缘磨损、凹槽积尘、等值线、细节 mask、材质颜色或 stylized contour。
+
+练习方向：
+- 第一阶段只保留 `map` 和 `march`，用灰度深度、法线色和 step count 确认这是一个正弦扰动球；在没有曲率色前先看清基础 SDF 和噪声位移的形态。
+- 第二阶段实现 `norcurv` 的四面体采样，同时输出 normal 和 5 tap 曲率，观察“法线采样顺手得到曲率”的成本优势，并记录额外 `map` 调用次数。
+- 第三阶段并排比较 `curv` 与 `curv2`，把 epsilon 设为 0.003/0.01/0.03/0.06，记录细节保留、噪声放大、方向偏差和采样次数变化；重点理解 epsilon 是视觉尺度参数。
+- 第四阶段把曲率符号和绝对值分开显示，观察凸起、凹槽和平坦区域如何不同。很多材质用途只需要强度，有些轮廓/积尘效果需要区分凸凹。
+- 第五阶段将曲率分别映射到灰度、金蓝配色、等值线、边缘磨损 mask、凹槽积尘 mask 和 stylized contour，区分调试视图、材质驱动信号和最终审美配色。
+- 第六阶段在噪声更强、非理想 SDF 或重复空间边界上测试曲率稳定性，尝试 clamp、smoothstep、低分辨率曲率缓冲和分材质启用来控制脏值。
+- 第七阶段和 AO、法线、soft shadow 做组合实验。曲率适合描述局部几何弯曲，AO 描述遮蔽，二者都来自邻域采样但语义不同。
+- 第八阶段教学文案必须写明这里是 SDF Laplacian/mean-curvature 相关近似，不是完整高斯曲率；核心价值是“距离场邻域采样可生成表面属性”。
 
 ## 质量审计记录
 

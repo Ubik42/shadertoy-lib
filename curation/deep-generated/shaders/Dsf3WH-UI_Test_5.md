@@ -47,11 +47,44 @@ UI Test 5 是“屏幕空间 HUD + raymarched 3D UI 元件”的组件库式样�
 
 教学手册要把它拆成两个学习目标：一是 HUD primitive 的组织方式，二是 2D SDF 元件如何变成 3D 薄片和发光体。它没有数据绑定、布局系统、事件状态和可访问性，因此不等同于前端 UI 框架；但很适合做 shader HUD 视觉素材库的原型。源码未见明确许可证，公开复用需确认授权。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中和 Smiley Tutorial、Bezier neon、debug overlay 分在 2D/interface 技法下。
 - 可补一页“2D SDF HUD component -> z-thickened raymarch element”的对照。
 - 前端标签建议补 shader-hud、sdf-ui-components、raymarched-interface。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：2D 形状函数、mask 与抗锯齿、SDF 基元、布尔组合与 Raymarching。难度 4，定位：参考样本。
+
+学习说明：
+
+一个科幻 HUD 组件实验 shader。它用 SDF 字体、线框、箭头、图表和圆形仪表构成 2D 覆盖层，同时用 raymarch 渲染中心的 3D ring 组件，展示如何把屏幕空间 UI 与可旋转的 3D 界面零件合成到同一画面。
+
+学习要点：
+- 这是 visual HUD prototype，不是完整 UI runtime；学习重点是 SDF HUD primitive 和 3D ring 元件的组合。
+- 2D 层由数字笔画、圆形仪表、箭头、侧边框、图表、点阵背景等函数组成，最后集中到 `overlayUI` 合成。
+- 3D 层把 `ring0` 到 `ring6` 的 2D 环形 SDF 加上 z 厚度，变成可 raymarch 的半透明界面薄片。
+- `RayMarch` 累积接近距离形成 glow，适合 HUD 中心件这种发光半透明结构，而不是普通硬表面物体。
+- 自动镜头和鼠标镜头共用相机逻辑，便于做演示循环；它缺少真实数据绑定、布局和事件状态。
+
+练习方向：
+- 先把它当成视觉 HUD 原型学习，而不是完整 UI runtime。实现一个数字笔画函数、线段函数、圆形仪表函数和基础 SDF mask，让数字、刻度、圆环都能以统一的距离场方式抗锯齿。
+- 写一个 `overlayUI`，把侧边框、箭头、点阵、微型图表和文本占位按屏幕坐标组合起来。这个练习能帮助理解 shader 里做 HUD 的常见方法：所有元素都来自数学图形组合，而不是 DOM、组件状态或真实数据绑定。
+- 把一个 2D ring SDF 加上 `abs(p.z)-thickness`，做成 3D 薄片并 raymarch，再加入少量 glow 累积。这样可以把“屏幕叠加线框”和“场景中真实存在的扫描环”区分开，学习两种 UI 语言的空间关系。
+- 对比“先画 HUD 再画 3D”和“先画 3D 再覆盖 HUD”的遮挡、层级和可读性差异。前者更像场景内全息物，后者更像屏幕 UI；两者混用时要明确哪些元素应该被模型遮挡，哪些永远贴在屏幕上。
+- 给中心 3D ring 做鼠标 orbit 和自动 30 秒循环两种相机模式，记录镜头运动如何影响 HUD 稳定性。鼠标模式适合调试空间结构，自动循环适合展示节奏，但都还没有真实业务数据、按钮状态或交互控件。
+- 做数据绑定模拟。用几个 synthetic 数值驱动圆形仪表、图表高度、状态灯和中心 ring 速度，区分“视觉组件可响应参数”和“真实 UI runtime”。这能帮助前端学习如何把 shader HUD 接入业务数据。
+- 做分辨率/安全区测试。宽屏、竖屏、小窗口下检查边框、文本和中心环是否重叠。HUD 原型如果要迁移，必须把布局规则从固定像素改成响应式安全区。
+- 文档中明确它是 visual HUD prototype，不是 UI 框架；复用要确认授权，并补布局、事件、状态和数据语义。
+
+## 学习拆解与前端展示补充
+
+- 增加 HUD-component atlas。把数字笔画、矩形框、三角箭头、圆形仪表、点阵背景、侧边栏、图表条和静态装饰分别渲染成小图，标注对应函数入口。
+- 做 2D-to-3D-ring conversion panel。展示同一 ring SDF 在屏幕空间、加入 `abs(p.z)-thickness` 后的薄片、raymarch 距离场和 glow 累积结果。
+- 建 layering-order comparison。对比 background dots、raymarched center object、overlayUI white line mask 三层顺序，解释哪些元素属于场景内全息物，哪些属于屏幕覆盖 HUD。
+- 做 camera-and-layout safety check。展示自动镜头、鼠标镜头、正面/斜视角和不同宽高比下 HUD 元素是否遮挡中心 ring。
+- 前端展示建议：提供 HUD primitive gallery、overlay layer toggles、ring0-ring6 depth stack inspector、2D/3D SDF comparison、mouse/auto camera switch、synthetic data binding sliders、responsive safe-area preview、license-unknown badge 和“视觉 HUD 原型非完整 UI runtime”提示。
 
 ## 质量审计记录
 

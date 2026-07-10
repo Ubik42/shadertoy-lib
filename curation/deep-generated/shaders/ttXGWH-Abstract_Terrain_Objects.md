@@ -49,11 +49,35 @@ Abstract Terrain Objects 是“程序地形 + 重复抽象装置 + 选择性反�
 
 复用时应先拆模块：terrain height、object repetition、material/object ID、first pass lighting、reflection pass、sky/postprocess。注释明确说明灵感来自 Beeple/Mike Winkelmann 图像，教学书里可以作为“风格参考如何转成程序场景结构”的案例，但公开作品需要注意风格来源和授权边界。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中和 Seascape/Terrain heightfield、chrome object、selective reflection pass 交叉引用。
 - 可补“保存 objID 后如何驱动材质与反射分支”的流程图。
 - 前端标签建议补 terrain-scene-composition、repeated-chrome-objects、selective-reflection-pass。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：地形、山谷、沙漠与自然场景、SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：核心样本。
+
+学习说明：
+
+一个抽象科幻地形装置 shader。它在程序化山地上重复摆放倒角方环/torus 类金属对象，通过 raymarch、对象 ID、软阴影、AO、bump 和反射 pass 做出荒漠地景与镜面几何融合的 Beeple 风格画面。
+
+学习要点：
+- 场景 SDF 可同时保留“地形距离”和“对象距离”，后面据此做材质和反射分支。
+- 把对象位置绑定到地形采样高度，能让几何装置自然落在起伏地面上。
+- 二次反射 pass 不必覆盖全场，只对高反射对象或边界附近启用。
+- 路径函数同步驱动相机、灯光和场景 wrap，可保持运动镜头稳定。
+
+练习方向：
+- 先单独实现 `path(z)`，让相机、look-at、灯光和 map 坐标共享同一条弯曲路径；调试时画出路径中心线和相机前进方向，确认镜头运动与场景 wrap 没有错位。
+- 分别显示 `surfaceFunc` 高度、`surfaceFuncCam` 平滑相机高度和 trench 距离，理解为什么相机高度要用更平滑的低频地形，而不是直接贴着高频地面抖动。
+- 把 `objects(p)` 里的重复 cell、地形贴合高度、`distT/distP` 倒角方环拆成三个 debug 视图；先只看对象放置，再看对象 SDF，最后再接回地形，避免重复逻辑和几何逻辑互相干扰。
+- 让 `map` 同时保存 terrain/object 距离到 `objID`，用调试色标出地形、金属对象和边界区域；材质 ID 是后续 chrome、bump、反射和雾化分支的组织核心。
+- 只在 chrome 对象或对象/地形边界开启 `traceRef` 二次反射，比较全局反射、局部反射和无反射的成本/画面差异；这个案例适合说明复杂场景不必全局多弹光追。
+- 给地形和金属对象分别做材质调试：地形看高度/bump/AO，金属看反射方向、Fresnel 和环境色。两类材质的可信度来源不同，不应放进同一套参数里调。
+- 复刻一组镜头：低机位沿 path 前进、远处雾化、金属装置重复出现。观察路径函数如何同时服务构图、运动稳定和场景连续性。
+- 最后在笔记里写清它是“程序地形 + 抽象反射装置 + 选择性反射 pass”的大型场景组织案例；灵感来源和授权边界要独立标注，不包装成通用 terrain engine。
 
 ## 质量审计记录
 

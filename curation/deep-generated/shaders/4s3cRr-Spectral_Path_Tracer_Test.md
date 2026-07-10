@@ -42,12 +42,42 @@ Buffer B 默认开启 `SPECTRAL=1`，也支持 RGB 分支。每条路径随机�
 ## 二次复查记录
 
 - 复查日期：2026-07-02
-- 队列原因：P1 来自 spectral path tracing、交互相机、multi-pass feedback 和 preview-capability-gap；需要把色彩科学、介质模型和累积分层说清楚。
+- 入库理由：高优先级，原因包括 spectral path tracing、交互相机、多 pass 反馈和预览能力缺口；需要把色彩科学、介质模型和累积分层说清楚。
 - Pass / 状态结构：Image 读取 Buffer B 的累积图；Buffer A 读取 keyboard 和自身状态 buffer，保存飞行相机、鼠标状态、stationary 标记和 path count。Common 保存 CIE 1931 380-780nm 表、XYZ/sRGB 转换、Rec709/Rec2020/P3 色度、色适应和黑体函数。Buffer B 读取纹理、cubemap、状态 buffer 和自身历史帧。
 - 核心算法：源码默认 `SPECTRAL=1`，每条路径随机采样一个波长，把标量能量经 `WavelengthToXYZLinear`/sRGB 转为显示颜色。`Scene_GetMedium()` 对 wine/glass 使用 Cauchy 与 Sellmeier 方程得到波长相关 IOR，并叠加吸收、散射和透明介质状态；`TraceScene()` 最多 10 次 bounce，处理 Fresnel、GGX、反射、折射、漫反射、环境和体积散射寿命。
 - 资源判断：没有模型、视频、声音、volume 或 musicstream；依赖 cubemap、纹理、keyboard 和反馈 buffer。它是算法/色彩科学样本，不是媒体资源驱动样本。
-- 当前预览问题：静态截图噪声来自短时间 Monte Carlo 收敛不足；交互相机和累积 path count 无法在单张预览里完整体现。
+- 预览边界：静态截图噪声来自短时间 Monte Carlo 收敛不足；交互相机和累积 path count 无法在单张预览里完整体现。
 - 知识库用途：适合作为“光谱渲染入门到 GLSL 实现”“玻璃/酒液色散介质”“CIE/XYZ/sRGB 转换表”“路径追踪状态 buffer”的重点案例。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
+
+学习说明：
+
+一个 Shadertoy 上的光谱路径追踪实验。它把波长采样、CIE/XYZ/sRGB 转换、色散折射、吸收散射、玻璃/酒液介质、景深、bloom 和飞行相机都塞进多 pass 渐进渲染流程，是学习“透明材质为什么需要按波长追踪”的重点案例。
+
+学习要点：
+- 光谱路径追踪先随机采样单个波长并追踪标量能量，再用 CIE observer 表转成 XYZ/sRGB 显示颜色。
+- Common tab 集中放色彩科学、随机数和介质工具，Buffer A 管交互相机/累积计数，Buffer B 执行路径追踪，Image 只做显示。
+- `Scene_GetMedium` 用 Cauchy/Sellmeier 等方程为 wine/glass 计算波长相关 IOR，同时处理吸收和散射密度。
+- `TraceScene` 在最多 10 次 bounce 中维护 inside object、Fresnel、GGX、反射、折射、漫反射和介质散射状态。
+- 短时间截图的噪点来自 Monte Carlo 未收敛；学习时应把它当光谱透明材质和渐进累积架构样本，而不是即时预览素材。
+
+练习方向：
+- 第一阶段做 RGB path tracer 闭环。实现球/平面、漫反射、金属反射、玻璃折射、环境采样和逐帧累积，先确认 Monte Carlo 噪声与收敛逻辑。
+- 第二阶段拆状态 buffer。把相机位置、鼠标状态、stationary 标记、path count 和重置条件移到独立 Buffer，渲染 pass 只读取状态，移动相机时清空累积。
+- 第三阶段加入单波长路径。每条路径随机选 380-780nm 一个波长，只追踪标量能量，再用 CIE observer 表转 XYZ/sRGB；输出当前波长伪彩调试图。
+- 第四阶段做色彩科学检查。比较直接 RGB、XYZ 转换、sRGB gamma 和曝光/白点设置，确认彩色噪声和色偏来自光谱采样而不是显示变换错误。
+- 第五阶段实现波长相关介质。为玻璃/酒液实现固定 IOR、Cauchy、Sellmeier 三种 IOR，并加入吸收和散射，比较色散强度、焦散倾向和噪声成本。
+- 第六阶段拆 bounce 状态。显示 inside object、Fresnel 分支、反射/折射次数、介质散射事件和路径终止原因，理解透明介质追踪为什么比普通表面复杂。
+- 第七阶段做收敛对照。输出 RGB 追踪、光谱追踪、低 path count、高 path count、移动相机重置、bloom/DOF 开关下的差异，形成噪声/质量矩阵。
+- 第八阶段写预览边界。明确噪点来自光谱/路径采样未收敛，不是纹理坏了；它是光谱透明介质、色彩科学和渐进累积架构样本，不是即时预览素材。
+- 增加 pass/state graph。显示 Common 色彩科学、Buffer A 相机状态/path count、Buffer B 光谱路径追踪累积、Image 曝光显示之间的数据流。
+- 做 wavelength inspector。显示当前采样波长、CIE observer、XYZ、sRGB、光谱权重、黑体/光源颜色和 RGB fallback 对照。
+- 建 medium/material 面板。分别展示 glass/wine 的 Cauchy/Sellmeier IOR、吸收、散射密度、inside object 状态、Fresnel 反射/折射分支和 bounce 事件。
+- 做收敛/噪声矩阵。比较 RGB vs spectral、低/高 path count、移动相机重置、静止累积、DOF/bloom 开关和显示 tonemap 对噪声的影响。
+- 前端展示建议：提供 spectral-path pass graph、wavelength-to-XYZ viewer、medium IOR/absorption inspector、bounce-state timeline、progressive convergence grid、camera-reset controls 和“光谱透明介质研究样本非即时预览素材”提示。
 
 ## 质量审计记录
 

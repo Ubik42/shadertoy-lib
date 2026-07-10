@@ -47,11 +47,42 @@ deep_status: reviewed_visual_and_code
 
 渲染上它也不是纯硬表面命中。主循环中每一步都会把 `min(s, exp(-s/.08)) * H(...)` 加入颜色，所以 raymarch 同时承担了命中搜索和 glow 积分。教学时可以把它拆成“极坐标网格生成”和“沿 ray 积累发光距离场”两部分，避免读者只看到压缩宏而错过结构。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：极坐标重复、螺旋网格、圆角盒 SDF、发光积分、短代码结构、whirlpool。
 - 可补一张从 Cartesian grid 到 polar spiral 的映射图。
 - 如果后续做练习，可让读者替换 `sdRoundBox` 为圆柱、线段或文字块观察变化。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：SDF 基元、布尔组合与 Raymarching、空间重复、镜像、折叠与分形距离估计。难度 2，定位：案例样本。
+
+学习说明：
+
+一个短小的极坐标分段 SDF 漩涡。它把空间坐标映射为角度/半径，再沿角度和半径重复圆角盒，raymarch 后得到发光点阵般的螺旋 whirlpool。
+
+学习要点：
+- 极坐标变换适合把线性重复图案弯成漩涡、隧道或旋臂；这里的视觉主体先来自坐标设计，再来自圆角盒 primitive。
+- `round` 分段比 `mod` 更容易做居中重复块，适合沿半径和角度把连续空间切成灯珠段。
+- 小体块用 `sdRoundBox` 能自然形成发光牌/灯珠效果，但真正的空间感来自径向密度和角向重复。
+- 主循环边 march 边累积 glow，说明距离场不只用于命中，也能作为发光强度来源。
+- 这类 shader 可以先拆成 `polar transform -> repetition -> primitive -> emissive accumulation` 四步讲解。
+
+练习方向：
+- 第一阶段显示 polar 空间。把平面坐标转成 `atan/length`，用颜色显示角度和半径，标注角度断点、中心奇点和半径增长。中心附近要特别观察采样密度，因为那里最容易挤成亮团。
+- 第二阶段做二维分段图。先在 polar 空间里做径向行分段和角向重复，画点阵或小圆点，不做 raymarch。把普通行列重复和 polar 后的重复并排，理解坐标变换先于 primitive。
+- 第三阶段加入螺旋关系。让角度随半径偏移，观察普通行列重复如何变成螺旋和向心收束。这个步骤决定 whirlpool 读感，圆角盒只是最终块体形状。
+- 第四阶段换成圆角盒 primitive。把点阵换成 `sdRoundBox`，调节圆角、尺寸和间距，让每段像发光灯珠或小牌。练习时输出每段局部坐标，检查重复边界是否居中。
+- 第五阶段调半径相关密度。加入随半径变化的角向密度，让外圈和内圈分段数量不同，单独调试 `p.x *= radius` 一类关系。外圈段数太少会像扇形，内圈太密会过曝。
+- 第六阶段加入时间运动。用角度偏移、径向推进或 z 弯曲让漩涡从静态点阵变成旋入运动，避免随机抖动破坏结构感。运动应该沿 spiral 逻辑流动，而不是整屏平移。
+- 第七阶段做 emissive accumulation。把距离场沿 ray 累积成 glow，对比只命中表面和边 march 边发光的差异。这个练习能连接到其他距离场 glow 案例。
+- 第八阶段写公式链路。归纳 polar transform、repetition、rounded box、emissive accumulation 四步；源码许可未明时只保留方法摘要。分类应放在极坐标重复/短代码发光几何，而不是真实漩涡流体。
+
+- 增加 polar transform viewer。显示 `atan/length` 后的角度、半径、中心奇点、角度断点和从 Cartesian grid 到 spiral grid 的映射。
+- 做径向/角向分段调试。展示 `round` 径向行、角向重复、`p.x *= y` 半径相关密度、局部坐标和内圈过密/外圈稀疏问题。
+- 建 primitive 替换面板。把 `sdRoundBox` 替换为圆点、圆柱、线段、文字块，观察同一极坐标重复框架下的语义变化。
+- 做 emissive accumulation 拆层。比较只求表面命中、沿 ray 距离 glow、`exp(-s/.08)`、调色 `H(...)` 和最终发光 whirlpool。
+- 前端展示建议：提供 polar-grid transform viewer、segmentation/repetition debugger、rounded-box local-coordinate view、primitive-swap presets、emissive accumulation graph 和“极坐标发光几何非真实漩涡流体”提示。
 
 ## 质量审计记录
 

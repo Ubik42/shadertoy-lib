@@ -44,12 +44,42 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 ## 二次复查记录
 
 - 复查日期：2026-07-02
-- 队列原因：P1 来自 complex-technique、musicstream missing-media、preview-capability-gap 和 rights-risk-review；需要说明它是 4k demo part 移植，不是完整独立音乐同步演示。
+- 入库理由：高优先级，原因包括复杂技术、音乐流资源缺口、预览能力缺口和授权风险复核；需要说明它是 4k demo part 移植，不是完整独立音乐同步演示。
 - Pass / 状态结构：单 Image pass，输入 SoundCloud musicstream `https://soundcloud.com/deejay-arvy/mist-4k-intro-by-ohno`。没有模型、贴图、视频、volume 或反馈 buffer。
 - 核心算法：`time = mod(iTime, 43. + 10.4) + 45` 把普通时间映射到 demo 内部段落，多个 `glitch()` 时间窗做像素化和 splitter 转场。`de()` 用极坐标重复、镜像、cube-cross 差集和扭转管道生成抽象结构，并在距离估计中累积 `g += constant/(epsilon+d*d)` glow；`raymarch_lsdlive()` 约 50 步，带 dither 和 `max(abs(d), .002)` phantom mode。
 - 资源判断：缺口是原 SoundCloud 音轨/频谱；视觉主体是程序 demoscene raymarch。作为 4KB demo port 与 CC BY-NC-SA 类条目，应保留来源和授权风险。
-- 当前预览问题：单帧可能接近黑色，必须按内部时间段采样多帧；没有音乐同步时，glitch 和几何变化的节奏理解会打折。
+- 预览边界：单帧可能接近黑色，必须按内部时间段采样多帧；没有音乐同步时，glitch 和几何变化的节奏理解会打折。
 - 知识库用途：适合作为“时间线驱动 shader”“距离函数内 glow 累积”“phantom mode 雾状 raymarch”“demoscene port 媒体缺口”的案例。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧。辅助关联：空间重复、镜像、折叠与分形距离估计、云、雾、烟与体积积分、音频、鼠标、键盘与交互控制。难度 4，定位：案例样本。
+
+学习说明：
+
+一个 4KB demo 风格的时间编排 raymarch shader。它用极坐标重复、镜像折叠、cube-cross 差集和扭转管道构成抽象几何，并在距离函数里累积 glow，再用 glitch 段落和暗色 vignette 形成 mist demo 片段。
+
+学习要点：
+- 这篇是 4KB demo part 移植，关键是内部时间线、距离函数内 glow、phantom mode 和 glitch 段落。
+- `time=mod(iTime,43+10.4)+45` 把普通时间映射到 demo 内部段落，多个时间窗控制几何、黑场和 glitch。
+- `de()` 使用极坐标重复、镜像排序、旋转和周期重复，把少量 primitive 组织成复杂放射结构。
+- cube-cross 差集和扭转管道构成两层主体几何，union 后得到 mist/fractal 段落。
+- 全局 `g += constant/(epsilon+d*d)` 在距离函数内累积 glow，几何接近程度直接变成体积亮度。
+- `max(abs(d),.002)` phantom mode 让薄结构和雾状表面更稳定，但它不是严格 SDF。
+- 单帧可能几乎全黑，必须按内部时间段采样多帧才能理解完整视觉。
+
+练习方向：
+- 先做时间线表，把 `iTime` 到内部 demo 时间的映射、黑场、glitch、raymarch 可见段和主要几何变化列出来。这个 shader 不能只抓一帧读，时间段落本身就是结构。
+- 固定一个亮度较高的时间点，只调试 `de()` 的极坐标重复、镜像排序、旋转和 cube-cross 差集。先输出距离灰度和局部坐标颜色，再恢复完整暗色调色。
+- 分别开启扭转管道和距离函数内 glow，观察几何与雾光的分工。用一个开关只显示 `de()` 命中结构，另一个开关只显示全局 `g` glow，帮助理解主形体和体积亮度不是同一层。
+- 对比普通 `d` 步进、`abs(d)` 和 `max(abs(d),epsilon)` phantom mode 的视觉差异。记录 phantom mode 如何稳定薄结构和雾状表面，同时也会削弱严格 SDF 表面含义。
+- 导出多时间点 storyboard，记录没有 musicstream 时哪些段落仍能独立学习，哪些段落必须依赖音乐节奏才成立。把黑场和暗帧也记录进去，避免误判为渲染失败。
+- 做一个授权/来源页：标注这是 4KB demo port、带 SoundCloud 语境和 CC BY-NC-SA 风险。学习时可以拆时间线、glow 和 phantom mode，不把整段作为自由复用模板。
+- 做内部时间采样器：输入普通 `iTime`，显示映射后的 demo time、是否处于黑场、glitch 窗口或 raymarch 可见段。这个案例第一步是找到正确时间点。
+- 建立亮度监控：记录每个时间点的平均亮度、最大亮度和 `g` glow 总量，帮助区分“当前段落本来很暗”和“渲染失败”。
+- 拆 `de()` 局部空间：极坐标重复、镜像排序、cube-cross primitive、扭转管道分别输出距离或结构色。demoscene 代码压缩感强，必须用局部调试图分层。
+- 给全局 `g` 做重置实验：每条 ray 开始、每步 de 调用和法线/阴影额外采样时确认 glow 累积范围。距离函数内累积 glow 很容易因为调用时机而变得不可预测。
+- 前端学习页建议按时间轴展示 8 到 12 个关键帧，并标注音乐缺口。这个条目不能只靠一个缩略图学习。
 
 ## 质量审计记录
 

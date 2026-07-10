@@ -45,11 +45,44 @@ deep_status: reviewed_visual_and_code
 
 教学上要强调它的价值和风险：价值在于展示真实环境 shader 常常是多个模块的组合，风险在于宏、物理参数、美术参数和来源代码强耦合。手册中适合作为“系统集成案例”，不适合作为初学者直接复刻的基础模板。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：大气散射、天气合集、云密度、Seascape 海面、aurora、rainbow、模块耦合。
 - 手册中应画出 `densities -> scatter` 与 `sea tracing -> sea color` 两条主链路。
 - 前端可标注“当前截图只代表默认海面日出组合，源码含多个关闭模块”。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：云、雾、烟与体积积分、水体与海面、火焰、极光、闪电、等离子与能量线。难度 5，定位：参考样本。
+
+学习说明：
+
+一个把多个 Shadertoy 天气/天空/海面技巧拼成单 pass 的环境系统。当前画面是海面日出，但代码内部实际包含大气散射、云层、海面反射、月亮、星空、极光、彩虹、雨雪和烟花等模块。
+
+学习要点：
+- 这是环境系统集成案例，价值在“怎么拆主链路”和“参数耦合会怎样失控”，不在单个效果公式。
+- 天空主链路是 `densities -> scatter`：Rayleigh、Mie、云、雨雾和高云密度统一进入大气高度函数，再由低步数视线/光线积分合成。
+- 海面主链路是 `seaMap/seaMapHigh -> seaheightMapTracing -> seaGetNormal -> getSeaColor`，本质是 Seascape 风格 height-field sea 与天空散射拼接。
+- meteor、fireworks、aurora、rainbow、rain、snow、lens flare、moon 等模块很多，但默认组合和宏开关必须单独文档化。
+- 当前截图只代表默认海面日出，不代表全部天气功能；混合来源和缺失通道使它更适合作为系统拆解样本。
+
+练习方向：
+- 第一阶段画两条主链路。把 `densities -> scatter` 天空链路和 `seaMap/seaheightMapTracing -> getSeaColor` 海面链路画成图，先从整合代码中拆出可读模块。
+- 第二阶段拆大气密度。单独输出 Rayleigh、Mie、云、高云、雨雾密度，确认它们如何合进 `densities`，避免把天气误读成独立后期贴层。
+- 第三阶段做最小天空。只保留 8 步视线/4 步光线散射，关掉 meteor、fireworks、aurora、rainbow、rain、snow、flare 等附加模块，再逐步提高步数观察收益。
+- 第四阶段做最小海面。只保留 height-field sea tracing、法线、Fresnel 和天空反射，再把天空散射颜色接回水面，确认海面和天空的耦合点。
+- 第五阶段整理宏开关表。为每个天气/天体模块记录默认是否启用、依赖通道、影响天空/海面/后期哪一层，以及当前截图代表的默认组合。
+- 第六阶段做缺失 channel 排查：关掉或替换 `iChannel2` 相关背景，观察星空、后景和天气模块如何退化。复杂整合 shader 很容易被输入资源拖垮。
+- 第七阶段写系统警示。记录太阳高度、云密度、海面反射、星空、flare 与缺失 channel 的耦合风险。
+- 第八阶段把它作为环境系统集成拆解案例，而不是清洁可维护模板；教学重点是如何拆主链路和识别参数耦合。
+
+## 学习拆解与前端展示补充
+
+- 增加 environment-system module map。分出 `densities -> scatter` 天空链路、`seaMap -> seaheightMapTracing -> getSeaColor` 海面链路，以及 meteor/fireworks/aurora/rainbow/rain/snow/lens flare 附加模块。
+- 做 atmosphere-density inspector。分别输出 Rayleigh、Mie、云、高云、雨雾密度、optical depth、太阳/月亮散射和低步数积分误差。
+- 建 seascape-chain debug。显示 choppy wave 高度、height-field tracing 迭代、水面法线、Fresnel、sky reflection、specular 和海面/天空耦合点。
+- 做 macro-and-resource audit。列出默认启用模块、关闭模块、`iChannel2`/背景输入缺口、当前截图代表的海面日出组合和来源混合维护风险。
+- 前端展示建议：提供 sky/sea dual pipeline graph、density channel tabs、weather-module toggles、macro default table、sea tracing debug、missing-channel warning、mixed-source/license warning 和“环境系统整合拆解样本非干净基础模板”提示。
 
 ## 质量审计记录
 

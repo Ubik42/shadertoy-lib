@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000140-4tc3DX-Glorious_Line_Algorithm
 thumbnail: assets/love-top-1000/000140-4tc3DX-Glorious_Line_Algorithm/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_glorious_line_sdf_cc0_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -84,6 +83,40 @@ saturate((abs(df + outlineThick) - outlineThick) / scale)
 虚线、描边和像素单位都是同一个 SDF 的变体。dash 不是循环画很多小段，而是把 `dpx/dashScale+iTime` 送进周期函数后与原距离场相交；outline 是对距离场做带状选择；`FillLinePix`/`DrawOutlinePix` 用 `dFdy` 把像素线宽换算到 UV 空间。端点调试点和网格背景则让测试板能暴露对齐问题。
 
 教学手册里应把它和纯视觉 shader 区分开：这是一套可进入前端 overlay、debug view、HUD、标尺、流程图线段的基础组件。实际集成时建议把 `dFdy` 升级成更稳健的 `fwidth` 选项，并保留 CC0 来源说明。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：读 ShaderToy 工程、拆函数与调试。难度 2，定位：教程样本。
+
+学习说明：
+
+一个面向实用绘制的 2D SDF 线段库示例。它用 `LineDistField` 将任意端点线段转换到局部坐标，统一处理线宽、长度、圆角端点和虚线切分，再通过导数 `dFdy` 把距离场转成抗锯齿覆盖率。包装函数分别提供像素单位线、UV 单位线、填充线、描边线和虚线，`mainImage` 则把这些能力摆成测试板。
+
+在学习地图里，它适合放在“2D SDF 图形与 UI 绘制”分支。相比复杂场景，它更像一个可以直接搬进工具、调试界面和游戏 HUD 的基础组件。
+
+学习要点：
+- 任意方向线段可以先投影到局部坐标，再当作轴对齐矩形/胶囊处理。
+- 把圆角半径限制在 thick.y 内，可以防止圆角超过线宽导致形状翻转。
+- 用 dFdy 做覆盖率尺度，可以让线条在不同分辨率下保持平滑边缘。
+- 描边、虚线、圆端点都能作为同一个 SDF 的变体，而不需要维护多套绘制函数。
+
+练习方向：
+- 写 `LineDistField`：把任意端点线段投影到沿线/垂直的局部坐标，再当作轴对齐矩形或胶囊处理。先输出 `dpx/dpy/distx/disty` 调试色，确认局部坐标与端点方向一致。
+- 把圆角半径 clamp 到线宽范围内，测试半径过大时形状是否翻转。端点形状要在方端、圆端和圆角矩形之间连续变化，不能因为半径超过线宽产生反向 SDF。
+- 在同一个距离场上实现圆端点、方端点、outline、dash 四种变体，避免维护多套绘制函数。dash 应来自沿线距离的周期切分，outline 应来自距离场带状选择。
+- 分别做像素单位线宽和 UV 单位线宽版本，并用 `fwidth` 对比 `dFdy` 的抗锯齿稳定性。实际工具里最好保留两种单位，UI 细线用像素单位，几何图形用 UV/世界单位。
+- 加端点调试标记、背景网格、旋转线段和缩放测试页，把它作为 CC0 可复用 2D 线条绘制工具验证。测试页要覆盖水平、垂直、斜线、极短线段和高 DPI 缩放。
+- 最后把 API 文档写成 `fillLine / strokeLine / dashedLine / roundedRectLikeLine` 四个入口，明确输入端点、线宽单位、圆角半径、dash 参数和返回覆盖率。
+- 增加退化线段测试。让两个端点重合、长度小于线宽、dash 长度小于像素和极大线宽四种情况都进测试板，确认工具函数在 UI/HUD 中不会因为输入异常闪烁。
+- 做实际用例页。用同一套 API 画折线图、流程箭头、测量标尺和小型 HUD 边框，说明它的价值不是某张 demo 图，而是稳定可复用的 2D shader 绘线组件。
+
+## 学习拆解与前端展示补充
+
+- 增加 line-distance-field inspector。显示端点 `pA/pB`、中点、`unit/perp`、局部坐标 `dpx/dpy`、`distx/disty` 和最终 SDF，让任意方向线段如何变成局部胶囊/矩形可视化。
+- 做 endpoint-and-corner mode 面板。用同一条线切换方端、圆端、圆角矩形、极短线段、端点重合和超大圆角，检查 `rounded` 与 `thick.y` 的关系。
+- 建 dash/outline/AA 调试页。分别展示 fill、outline 带状距离、dash 周期切分、像素单位线宽、UV 单位线宽、`dFdy` 与 `fwidth` 对比。
+- 做 practical overlay examples。用同一套函数画折线图、流程连接线、调试标尺、HUD 边框和端点标记，说明它是 2D shader 绘图库而不是单张 demo。
+- 前端展示建议：提供 line endpoint draggable demo、SDF component heatmap、cap/corner/dash/outline toggles、pixel-vs-uv width switch、AA method comparison、degenerate-case test board、CC0 badge 和“可复用 2D 绘线 API”提示。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000138-MscBRs-Outline_1_Voxel_tunnel
 thumbnail: assets/love-top-1000/000138-MscBRs-Outline_1_Voxel_tunnel/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_voxel_tunnel_dda_livecoding_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -110,6 +109,42 @@ p += rd * mask;
 DDA 初始化值得逐行讲：`p = floor(ro) + .5` 把起点落到当前 voxel 中心，`drd = 1. / abs(rd)` 是射线跨过一个格子的轴向参数增量，`side` 记录到下一个 x/y/z 边界的距离。循环里的 `mask = step(side, side.yzx) * step(side, side.zxy)` 选择最近边界所在轴，然后只沿这个轴推进 `side` 和 `p`。每进入一个新 voxel，就用 `de(p) < 0.` 测试中心点是否进入体积。
 
 教学时可以把它和普通 sphere tracing 隧道并排讲：同一个场函数，march 策略不同，视觉语言完全不同。体素面方向由 `mask` 提供，因此颜色可以直接按 x/y/z 面变化；glow accumulation 则弥补 DDA 中心采样的硬块感，让画面有透明发光层。复用时适合做 voxel tunnel、栅格迷宫、Minecraft 风格 raycast 和体素化 SDF，不适合作为连续光滑表面的法线参考。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧。难度 2，定位：案例样本。
+
+学习说明：
+
+一个 live-coding 风格的体素隧道 shader。它沿弯曲路径放置相机，用简短的距离函数定义 inverted cylinder tunnel 和移动 octahedron，但射线推进不是普通 sphere tracing，而是 3D DDA：从当前 voxel 中心开始，比较到 x/y/z 三个网格边界的距离，每次跨入最近的相邻 voxel，并用 `de(p)<0` 判断命中。体素面方向、glow accumulation、红色环和 fog 共同生成高速穿越的彩色块状隧道。
+
+在学习地图里，它是区分 SDF raymarch 和 voxel grid traversal 的好案例：两者都可以问 `de(p)`，但前进策略完全不同，视觉风格也完全不同。
+
+学习要点：
+- `de` 仍然像 SDF 一样定义弯曲 inverted cylinder tunnel、移动 octahedron 和 glow 接近度，但主循环不用距离作为步长。
+- DDA 初始化中的 `floor(ro)+.5`、`drd=1./abs(rd)`、`side` 分别表示当前 voxel 中心、跨一格成本和到下个边界距离。
+- `mask = step(side, side.yzx) * step(side, side.zxy)` 选择最近轴并跨入相邻 voxel，面方向 mask 同时成为体素着色信号。
+- 每进入一个新 voxel 才用 `de(p)<0` 测试中心点占用，因此视觉天然是块状体素，而不是平滑表面。
+- `g += .015/(.01+d*d)` 的距离接近度 glow 弥补中心采样的硬块感，形成 livecoding 风格透明能量层。
+
+练习方向：
+- 把同一个 `de` 分别用 sphere tracing 和 3D DDA 渲染，做一张推进策略对照图。同一个场函数在 sphere tracing 下会读成连续隧道，在 DDA 下会读成块状体素，这个对照是理解本篇的核心。
+- 输出 `mask` 颜色图，确认每次跨格选中的轴与最终方块面方向一致。`mask` 不只是推进用的内部变量，它也直接提供体素面法线/面方向，是体素着色的基础信号。
+- 关闭 `g` glow，只保留 DDA 命中颜色，再恢复 glow 观察透明体素感的来源。没有 glow 时画面会更硬、更像栅格碰撞；恢复 near-field glow 后，块状隧道会有能量层和深度感。
+- 改变 voxel 尺度或最大步数，观察中心采样带来的断裂、漏判和块感变化。中心点 occupancy test 很便宜，但几何精度不等于连续表面，步数过低或格子过大时会明显漏判。
+- 把 `path(z)` 固定成直线，再恢复弯曲路径和滚转，观察高速穿越感如何来自相机路径。体素遍历负责块状空间，路径函数负责飞行方向和压迫感。
+- 用同一 DDA 框架替换成栅格迷宫或 Minecraft 风 occupancy，保留面方向着色。这样可以把本篇从 livecoding 隧道迁移到更通用的 voxel raycast 练习。
+- 对单条 ray 做 DDA 表格：记录当前 voxel、`side.x/y/z`、被选中的 `mask`、推进轴和累计步数。体素遍历最难的是理解“为什么下一格是这个轴”，表格比只看最终画面更清楚。
+- 对比中心点 occupancy 和子采样 occupancy：同一个 voxel 只测中心、测 2x2x2 子点、测近似距离最小值三版。这样能解释 livecoding 版本为何便宜，也能说明漏判来自哪里。
+- 做性能/视觉边界：最大步数、voxel 尺度、glow 强度、fog 强度和路径速度逐项扫描。体素 tunnel 很容易靠 glow 掩盖几何问题，教学版要把掩盖前后的样子都展示出来。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为 3D DDA 体素遍历入门。前端要把同一个 `de` 的 sphere tracing 和 DDA 结果并排显示，突出推进策略差异。
+- DDA 表格要逐步展示：当前 voxel、`side.x/y/z`、`drd`、选中的 `mask`、推进轴、累计步数和 `de(p)<0` occupancy。
+- 面方向要可视化：`mask` 法线/颜色图、x/y/z 面权重和最终体素面着色。
+- Glow 掩盖关系要拆：关闭 glow、只看 occupancy、恢复 `g`、调 fog/红环，说明 demoscene 观感如何包裹硬块几何。
+- 前端展示建议：做成“Outline Voxel Tunnel DDA 页”，包含 path 相机、DDA 步进动画、center/subsample occupancy 对照、glow/fog 参数扫描和 CC-BY-NC-SA livecoding 边界提示。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000145-llSSWW-Cosmic_Marble
 thumbnail: assets/love-top-1000/000145-llSSWW-Cosmic_Marble/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_refraction_raymarch
-draft_source: curation/generated/shaders/llSSWW-Cosmic_Marble.md
 ```
 
 ## 视觉判断
@@ -47,7 +46,7 @@ Pass 结构如下：
 - 噪声直接加在距离值上，形体会有艺术化抖动，不是物理精确玻璃。
 - 地面阴影和 AO 都是近似，适合学习，不适合直接当真实渲染基准。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 画一张外层 `map()` 与内部 `map2()` 的射线路径图。
 - 尝试加入 Beer-Lambert 吸收，让厚处更深色。
@@ -61,11 +60,37 @@ Pass 结构如下：
 
 它的边界也清楚：折射只做一次，没有真实多次反弹、吸收、焦散或能量守恒；噪声直接扰动距离场会产生艺术化形变。作为教学样本，它比复杂晶体更易读，适合安排在“第一次做透明外壳包内部物体”的章节，再引出 Beer-Lambert、Fresnel 和多次折射等高级内容。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/llSSWW-Cosmic_Marble.md`
-- Local folder: `assets/love-top-1000/000145-llSSWW-Cosmic_Marble`
-- Thumbnail: `assets/love-top-1000/000145-llSSWW-Cosmic_Marble/thumbnail.jpg`
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM。难度 4，定位：核心样本。
+
+学习说明：
+
+一个透明 marble blob 的 raymarch 示例。外层 SDF 用噪声和 smooth union 生成柔软球体，命中后发出折射射线，在内部 SDF 小球上再次求交，并用 rim、AO、软阴影和暗角强化玻璃弹珠观感。
+
+学习要点：
+- 外壳和内部物体分成 map() / map2() 两套 SDF，能清楚表达折射后的二次命中。
+- smin() 适合把球体融合成有机形体，避免硬边拼接。
+- 扰动法线不必改变真实几何，也能增加 marble 表面流动感。
+- 简单 refract() 加二次 raymarch 就能做出“透明外壳包裹内部物”的效果。
+
+练习方向：
+- 先只实现外层 `map()`：噪声扰动球体加 `smin` 融合凸起，关闭内部 `map2` 和折射。输出深度、法线和距离场切片，确认外壳轮廓本身已经像柔软 marble blob。
+- 再实现内部 `map2()` 小球/附着结构，并用普通相机 ray 直接预览内部世界。这个阶段不要折射，先确认内部物体位置、尺度和颜色可以独立成立。
+- 命中外壳后用 `refract(rd, normal, 0.85)` 发二次 ray，调试折射方向、内部命中点和未命中路径。把外壳命中点、折射 ray 和内部命中距离画成颜色，有助于理解“透明物体里看到的东西”来自第二次求交。
+- 分别打开 rim、AO、软阴影、扰动法线和暗角，每次只恢复一层。记录外壳视觉、内部内容、接触阴影和镜头包装如何分工，避免把玻璃质感全部归因给 `refract`。
+- 加一个 Beer-Lambert 厚度吸收实验：根据外壳内走过的距离让颜色变深，比较一次折射教学版和更接近玻璃体积的版本。练习中明确说明仍然没有焦散和多次反弹。
+- 做折射率扫描。比较 0.7、0.85、1.0、1.2 一组值下内部物体偏移和边缘扭曲，记录什么时候像玻璃弹珠，什么时候只是透明贴片。折射率只改变 ray 方向，不会自动带来完整玻璃物理。
+- 做一次参数对照：改变外壳噪声强度、内部小球位置、`smin` 平滑半径、rim 强度和 AO 强度。总结哪些参数影响形体，哪些影响折射可见性，哪些只影响最终观感。
+- 写清边界：它是一层外壳 SDF + 一次折射 + 内部 SDF 二次 raymarch，不包含多次反射、焦散、真实吸收或能量守恒。教学定位应放在透明材质入门到中级。
+
+## 学习拆解与前端展示补充
+
+- 学习入口应是“透明外壳与内部 SDF 分离”。这篇非常适合教初学者：外壳负责轮廓、法线和折射入口，内部结构负责被折射后看到的内容。
+- 前端应提供射线路径图：相机 ray 命中外壳、计算 normal、`refract` 生成内部 ray、二次 raymarch 命中 `map2`、再合成 rim/AO/shadow。路径图比只看最终玻璃球更关键。
+- 调试图建议包括外层 `map` distance、内部 `map2` distance、外壳 normal、折射方向、内部命中距离、rim、AO、软阴影、暗角和最终合成。还应提供无内部物体/无折射/无噪声外壳对照。
+- 可交互参数建议包括外壳噪声、`smin` 平滑、内部小球位置、折射率、rim 强度、AO、shadow、背景和 Beer-Lambert 扩展。折射率扫描应显示内部内容偏移，而不是只给数字滑块。
+- 前端展示建议：详情页做“外壳 SDF / 内部 SDF / 折射路径”三栏，点击主图时显示该像素的外壳命中点和内部二次命中点，强调它不是 alpha 混合透明球。
 
 ## 质量审计记录
 

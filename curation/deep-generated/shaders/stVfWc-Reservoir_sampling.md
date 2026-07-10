@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000118-stVfWc-Reservoir_sampling
 thumbnail: assets/love-top-1000/000118-stVfWc-Reservoir_sampling/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_reservoir_ao
-draft_source: curation/generated/shaders/stVfWc-Reservoir_sampling.md
 ```
 
 ## 视觉判断
@@ -68,12 +67,34 @@ Pass 结构可以按数据流读：
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：优先级 96；这是少数直接围绕 ReSTIR/reservoir 思想的 shader，适合补进“采样、时间复用、空间复用”教学主线。
+- 入库理由：优先级 96；这是少数直接围绕 ReSTIR/reservoir 思想的 shader，适合补进“采样、时间复用、空间复用”教学主线。
 - 视觉复查：缩略图为灰白神庙廊柱 AO 场景，遮挡集中在柱廊、台阶和屋檐内侧。画面服务于 AO 质量比较，不是模型资源展示。
 - Pass / 状态结构：Buffer A 生成初始 G-buffer 和 1 条 AO 候选方向；Buffer B 做历史相机重投影和 temporal reservoir reuse；Buffer C/D 各做一轮 32 邻域 spatial reservoir reuse；Image 读取最终 reservoir 并分屏对比朴素 AO 与 reservoir AO。
 - 源码关键点：`Reservoir(y, wsum, m)`、`combineReservoirs`、`nor_to_id/id_to_nor`、`store_gbuffer/read_gbuffer`、`camera_to_raster/raster_to_camera` 是理解这份 shader 的主轴。
 - 资源判断：没有模型资源；神庙由 SDF/raycast 程序生成，外部贴图用于随机/blue-noise 采样。
 - 后续可扩展笔记：拆成“Reservoir sample reuse 最小数学结构”“Fibonacci sphere 方向打包”“temporal reprojection validation”“spatial reuse validity heuristics”四篇技术卡。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积。辅助关联：PBR、BRDF、粗糙度与金属度、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
+
+学习说明：
+
+神庙廊柱场景中的储层采样环境遮蔽案例。它先用 SDF/raycast 生成建筑几何和 G-buffer，再把 AO 可见性方向编码成 reservoir，通过时间重投影和空间邻域合并复用方向，最后用分屏方式比较朴素少样本 AO 与 reservoir AO 的噪声差异。适合学习 ReSTIR/Reservoir 思想在 Shadertoy RGBA buffer 限制下的简化实现。
+
+学习要点：
+- Reservoir 的最小形式可以只保存候选、权重和样本数；先理解这个结构，再扩展到 direct lighting、visibility 或 importance sampling。
+- 空间复用必须有有效性检查。至少要比较深度、法线和材质/物体 ID，否则会把不同表面的采样方向错误传播。
+- 时间复用要能从当前世界点投影回历史屏幕位置，并保存历史相机信息；这比简单读取上一帧同屏幕像素可靠。
+- 在 buffer 通道紧张时，可以把单位方向量化成 Fibonacci sphere ID，用一个 float 存储，再解码回近似方向。
+
+练习方向：
+- 第一阶段先写最小 reservoir 数学结构。每个像素只保存一个候选方向 `y`、权重和样本数 `m`，用一个简单 SDF 场景做 AO/visibility 测试，并左右分屏显示朴素单样本 AO 与 reservoir AO。此时不要加 temporal/spatial reuse，先确认合并公式和权重直觉正确。
+- 第二阶段建立 G-buffer 与方向打包。Buffer A 输出深度、法线、物体/材质 id 和一条随机 AO 方向；再把单位方向量化成 Fibonacci sphere id 存进一个 float，并提供“原方向/解码方向夹角误差”调试图。这个阶段负责解决 Shadertoy 通道紧张下的数据表达问题。
+- 第三阶段做 temporal reuse。把当前世界点投影回上一帧屏幕位置，读取历史 reservoir，并用深度差、法线夹角、物体 id、历史样本数上限做有效性过滤。练习时准备移动相机和静止相机两组测试，观察没有重投影验证时为什么会产生拖影和错遮挡。
+- 第四阶段做 spatial reuse。Buffer C/D 各做一轮邻域合并，每轮采样固定数量邻居，例如 16 或 32 个；用深度、法线、物体/材质 id 过滤无效邻居，并显示“被接受邻居比例”。这样能看清 reservoir 是复用候选方向，不是简单把 AO 结果模糊掉。
+- 第五阶段比较 biased 与近似 unbiased 分支。直接使用 `r.wsum/r.m` 会更干净但可能有偏；重新 raycast 评估候选更合理但更噪、更贵。用同一帧截图和多帧累积曲线记录取舍，把它放到 ReSTIR/样本复用的大概念里理解。
+- 第六阶段写边界说明。列出本例和完整 ReSTIR 的差距：PDF/目标分布处理简化、validity heuristic 经验性强、SDF 场景而非真实网格、buffer 精度有限。最终产物是一张“AO reservoir 最小实现路线图”，而不是声称已经实现生产级 ReSTIR。
 
 ## 质量审计记录
 

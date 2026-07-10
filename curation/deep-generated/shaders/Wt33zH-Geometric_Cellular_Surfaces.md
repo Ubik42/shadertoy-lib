@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000124-Wt33zH-Geometric_Cellular_Surfaces
 thumbnail: assets/love-top-1000/000124-Wt33zH-Geometric_Cellular_Surfaces/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_geometric_cellular_cubemap
-draft_source: curation/generated/shaders/Wt33zH-Geometric_Cellular_Surfaces.md
 ```
 
 ## 视觉判断
@@ -62,17 +61,38 @@ Common 里的 packed volume 坐标转换必须拆开讲。`dimsVox=160^3`、`cub
 
 教学手册里应把它和 feedback buffer、heightmap buffer、volume atlas 放在一起。它代表“先计算场，再渲染场”的路线；和普通 raymarch 每步实时算 Voronoi 相比，本例把成本转移到初始化 pass，换来更复杂的可采样场。前端查看器若要完整支持它，cubemap pass 初始化顺序就是关键。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 前端主题补充 `multi-pass-cubemap`, `packed-volume`, `voronoi-cellular`, `precomputed-isosurface`。
 - 对本地 cubemap pass 初始化做样本抽检，确认 Cube A 输出被 Image 正确读取。
 - 与 volume atlas、feedback buffer 和 packed texture 技术建立交叉引用。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/Wt33zH-Geometric_Cellular_Surfaces.md`
-- Local folder: `assets/love-top-1000/000124-Wt33zH-Geometric_Cellular_Surfaces`
-- Thumbnail: `assets/love-top-1000/000124-Wt33zH-Geometric_Cellular_Surfaces/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
+
+学习说明：
+
+一个非常有工程价值的 cubemap 体数据打包样本。它展示了如何把昂贵的 3D cellular/Voronoi isosurface 预计算到 cubemap，再在 Image pass 中以平滑采样方式实时 raymarch。
+
+学习要点：
+- 这篇是 cubemap 预计算 3D cellular isosurface 的工程案例，重点是把纹理当小型体数据数据库。
+- `dimsVox=160^3`，3D 体素坐标和 2D texel 坐标都先转一维 index，简化 pack/unpack。
+- RGBA 四通道打包 x 方向相邻体素，使 1024x1024 单 face 能承载 160^3 级别数据。
+- Cube A 初始化把 3D Voronoi/cellular field 写入 face0，把 2D slice/背景面数据写入 face1，并写标记避免每帧重算。
+- `texMapSmoothCh()` 手动采样 8 个角并插值，把离散体素场平滑读回。
+- Image pass 的 `surfFunc3D/2D` 读取预计算场，再由 `map()` 组合银色网、红铜突起和背景墙。
+- `objID` 缓存各对象距离，命中后快速分材质；但完整效果依赖 cubemap pass 初始化顺序和 face 映射一致。
+
+练习方向：
+- 第一阶段从小尺寸 field 开始。把 16^3 或 32^3 的 3D scalar field 打包到 2D texture，练习 3D 坐标、一维 index、2D texel 坐标之间的往返映射；先输出坐标色和误差图，确认 pack/unpack 不是黑盒。
+- 第二阶段加入 RGBA 四通道打包。让 x 方向相邻 4 个体素共用一个 texel 的 RGBA，写对应读取函数，并输出 unpack 后的绝对误差、边界错位和 channel 选择；这是理解 160^3 数据如何塞进 1024^2 face 的关键。
+- 第三阶段写初始化 pass 标记。第一次运行时生成 cellular/Voronoi scalar field，后续帧检测标记避免重复计算；同时测试分辨率变化、reset、纹理未初始化时能否重新生成，避免前端展示时出现“偶然跑起来”的脆弱状态。
+- 第四阶段实现手写 trilinear。对 8 个角采样并插值，和 nearest 采样、硬阈值采样并排比较；观察表面台阶、法线稳定性和读纹理成本，理解为什么离散体数据需要平滑读回。
+- 第五阶段先做最小 isosurface raymarch。读回一个球形或简单噪声 field，找到 iso threshold 表面并估算法线；确认体数据读取正确后，再替换成 cellular/Voronoi 场。
+- 第六阶段加入多材质 `objID`。让 `map()` 同时组合银色网、红铜突起和背景墙，并缓存各对象距离；命中后根据 `objID` 快速分材质，学习“预计算场”和“最终材质逻辑”如何分层。
+- 第七阶段检查 cubemap face 协议。明确 face0 存 3D field，face1 存 2D slice/背景数据，Image pass 如何读取；把 face 映射、通道绑定和初始化顺序写成表格，因为这类 shader 的 bug 往往不是数学错，而是数据约定错。
+- 最后把它归纳为 packed volume cache 专题案例：昂贵场预计算、通道打包、平滑采样、实时 raymarch 四段各自独立，可与体素锥追踪、asteroid debris、volume bunny 放在一起学习。
 
 ## 质量审计记录
 

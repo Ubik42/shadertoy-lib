@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000139-XlcBRX-Triangulated_Heightfield_Trick
 thumbnail: assets/love-top-1000/000139-XlcBRX-Triangulated_Heightfield_Trick/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_triangulated_heightfield
-draft_source: curation/generated/shaders/XlcBRX-Triangulated_Heightfield_Trick.md
 ```
 
 ## 视觉判断
@@ -57,18 +56,38 @@ Triangulated Heightfield Trick 是“高度场精确三角遍历”的基础算�
 
 教学上它适合回答“为什么低多边形地形不一定要 mesh buffer”。只要地形是规则高度网格，就可以在 shader 内按 grid cell 逐步穿越，并用同一个 `tr2` 做主射线和 shadow ray。局限也清楚：它不能表达悬垂、洞穴或多层地貌。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 和 Triangulated Heightfield Trick 2/3、Tetrahedral Voxel Traversal 建立系列引用。
 - 把 `SINGLE_SAMPLE` 和三采样版本的差异写成算法说明。
 - 对 AI 检索增加“heightfield DDA / ray-plane triangle trick”关键词。
 - 教学书中应与 `Terrian` 的 log-bisection height tracing 对照：一个追连续高度函数，一个追三角网格面。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/XlcBRX-Triangulated_Heightfield_Trick.md`
-- Local folder: `assets/love-top-1000/000139-XlcBRX-Triangulated_Heightfield_Trick`
-- Thumbnail: `assets/love-top-1000/000139-XlcBRX-Triangulated_Heightfield_Trick/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 高度场追踪：海面、地形与单值表面。辅助关联：相机射线与解析几何求交、地形、山谷、沙漠与自然场景。难度 4，定位：教程样本。
+
+学习说明：
+
+一个针对规则高度场三角网格的 ray traversal 技巧演示。它把 grid DDA、对角线划分和滚动更新三角顶点结合起来，实现每步单 height sample 的 ray-triangle 测试。
+
+学习要点：
+- 高度场 ray tracing 可以沿 xz grid 遍历，不必做 SDF sphere tracing。
+- 将每个方格拆成两个三角面后，可把 ray-vs-triangle 简化为 ray-vs-plane + 当前 step 区间判断。
+- 保留上一步三角顶点，只更新一个新顶点，是减少 height sampling 的关键。
+- 主射线和阴影射线可共用同一个 traversal 函数，算法结构清晰。
+
+练习方向：
+- 先用规则 xz 方格高度场生成低多边形地形，不做 SDF sphere tracing，只沿网格 cell 顺序 traversal。这里的地形是单值高度函数，每个 xz 位置只有一个 y 高度；算法利用这一点沿网格前进，而不是在三维空间里按距离场安全步进。
+- 把每个方格拆成两个三角形，对当前三角面做 ray-plane 求交，并检查交点是否落在当前 step 区间内。命中条件不是“距离小于阈值”，而是射线与当前三角平面的交点是否出现在本次穿过的 cell 范围内。这个判断能让低多边形地形保留清晰三角面。
+- 实现“跨边只更新一个新顶点高度”的缓存策略，统计每步 height sample 数量，对比每格重新采三点的成本。规则网格相邻三角共享顶点，跨到下一格时大部分顶点可以复用；这个缓存是本技巧减少 height sample 的核心，而不是单纯换了求交公式。
+- 让主可见射线和 shadow ray 共用同一个 traversal 函数，观察三角面法线、硬边阴影和 low-poly 风格的一致性。主射线负责找到可见三角，阴影射线负责检查光路是否被更高三角挡住；共用 traversal 能保证阴影和可见几何基于同一套离散地形。
+- 与连续高度函数的 log-bisection tracing 做对照，说明本技巧适用于规则三角高度场，不适合悬垂、洞穴或任意 mesh。它的优势是低多边形稳定、采样少、法线明确；限制是必须是单值高度场，低角度视线和远距离 traversal 仍可能带来较高步数。
+- 增加 DDA 状态面板。显示当前 xz cell、对角线三角选择、`t0/t1` 区间、候选跨边距离、当前三角三个顶点和对应 height sample 来源。
+- 做 SINGLE_SAMPLE 对比。每格三点重采、跨边单点更新、缓存错误示例三版并排，直接展示采样成本和错顶点导致的裂缝。
+- 建命中判定示意。ray-plane 交点、当前 cell 穿越区间、三角面法线和最终命中/未命中状态逐步显示，避免把它误解为高度差阈值 march。
+- 做系列对照入口。和 `tlXSzB` 第二版共同展示：square diagonal grid vs equilateral triangle grid、程序高度 vs 纹理高度、wireframe/barycentric 差异。
+- 前端展示建议：提供 grid DDA stepper、triangle cache view、single-sample benchmark、shadow ray reuse view、series comparison 和“单值高度场限定”提示。
 
 ## 质量审计记录
 

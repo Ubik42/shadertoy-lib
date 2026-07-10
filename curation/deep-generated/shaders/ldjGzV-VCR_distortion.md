@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000129-ldjGzV-VCR_distortion
 thumbnail: assets/love-top-1000/000129-ldjGzV-VCR_distortion/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_vcr_video_cc_by_nc_sa_4
-draft_source: curation/generated/shaders/ldjGzV-VCR_distortion.md
 ```
 
 ## 视觉判断
@@ -52,17 +51,11 @@ VCR distortion 是一个单 pass 老录像带劣化滤镜。它对视频 uv 做�
 - 风格强依赖输入视频亮度；过暗或过亮素材需要重新调噪声和暗角。
 - 没有色散/RGB 分离，若要更像 VHS 可另加 chroma shift。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可作为 video runtime 的稳定样本，验证视频帧更新、噪声纹理和屏幕空间滤镜。
 - 二次深读优先拆 `getVideo()` 的 window/shift 逻辑。
 - 适合和 GM Shaders CRT、80's raymarching 的 old screen pass 对照。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/ldjGzV-VCR_distortion.md`
-- Local folder: `assets/love-top-1000/000129-ldjGzV-VCR_distortion`
-- Thumbnail: `assets/love-top-1000/000129-ldjGzV-VCR_distortion/thumbnail.jpg`
 
 ## 二次复查记录
 
@@ -83,6 +76,40 @@ VCR distortion 是一个单 pass 老录像带劣化滤镜。它对视频 uv 做�
 ### 学习建议
 
 读它时把 `getVideo` 和后处理层分开。先关闭噪声、扫描线和暗角，只观察 uv shift；再逐层打开 `stripes`、`noise`、vignette。复用时可再补 chroma shift 和 frame feedback，让 VHS 感更完整。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM。难度 3，定位：核心样本。
+
+学习说明：
+
+VCR distortion 是一个单 pass 老录像带劣化滤镜。它对视频 uv 做屏幕曲率、水平漂移、垂直跳帧、横向噪声条、雪花噪声、暗角和扫描线调制。适合作为“VHS/CRT 风格化”“视频故障”“复古监控画面”的实现参考。
+
+学习要点：
+- `getVideo` 是核心失真层：随时间移动的 y-window 控制局部水平偏移，模拟磁带局部拉扯。
+- `vShift` 对 y 坐标做周期跳动并用 `mod` 拉回 0..1，形成 VCR 垂直同步不稳。
+- `stripes`、滚动雪花噪声、扫描线和暗角分层叠加，便于单独调参和定位问题。
+- `screenDistort` 的桶形 UV 变形加暗角，把普通视频帧包装成老屏幕观看感。
+- 这是一帧后处理，没有 frame feedback；真实磁带拖尾和残影需要额外历史 buffer。
+
+练习方向：
+- 第一阶段只实现 `getVideo` 的水平 window 拉扯。关闭噪声、扫描线、暗角和屏幕曲率，直接显示输入视频 UV 与失真后 UV 的差值，观察随时间移动的 y-window 如何局部推动 x 坐标。
+- 第二阶段加入 y 方向 `vShift + mod` 垂直跳动。并排比较普通相机抖动、整帧平移和 VCR 垂直同步丢失三种故障读感，明确同步不稳不是简单的画面移动。
+- 第三阶段拆屏幕观看层。把 `screenDistort` 桶形曲率单独做成开关，再配合暗角和边缘裁切，确认“视频内容故障”和“老 CRT/录像机屏幕观看感”是两层不同效果。
+- 第四阶段逐层打开 stripes、滚动雪花噪声、扫描线和 vignette。每层保留独立强度、频率、速度和随机种子参数，并用浅色素材、暗色素材、静态图和运动视频分别测试，观察素材亮度如何影响噪声观感。
+- 第五阶段加入可选 chroma shift。让 RGB 以不同横向偏移采样，比较轻微色散、明显色边和过度错位；再把它和 `getVideo` 的局部拉扯组合，得到更完整的模拟视频故障。
+- 最后补一版 frame feedback 或历史 buffer 残影作为扩展，对比单帧 VCR 滤镜与更完整 VHS 故障。文档中记录反馈残影会增加历史状态、清屏、衰减和输入同步需求。
+- 做素材适配表：高亮视频、低亮视频、静态图、快速运动镜头四类输入分别记录噪声、扫描线、暗角和条纹的推荐强度。VCR 滤镜强依赖输入亮度和运动。
+- 建立失真层顺序图：视频采样坐标失真、屏幕曲率、磁带条纹、雪花、扫描线、暗角、可选色偏按顺序列出。后处理教学应让每层都能单独开关。
+- 前端预览建议显示原视频和处理后视频并排，附一个“失真 UV 热力图”。这样能帮助学习者看到它不是单纯加噪声，而是先改变采样坐标。
+
+## 学习拆解与前端展示补充
+
+- 增加 distortion-UV heatmap。显示原始视频 UV、`getVideo` 后 UV、水平 window 拉扯、`vShift` 垂直跳动和 `screenDistort` 桶形曲率。
+- 做 analog-layer stack。逐层开关 stripes、滚动 snow noise、scanlines、vignette、screen curvature、可选 chroma shift 和 final grade。
+- 建 input-material stress test。对高亮视频、低亮视频、静态图、快速运动视频比较噪声、扫描线、暗角、条纹强度适配。
+- 做 no-feedback-vs-feedback extension。对比当前单帧 VCR 滤镜、增加历史 buffer 拖影、清屏/衰减参数和真实磁带残影边界。
+- 前端展示建议：提供 original/processed side-by-side、UV distortion heatmap、layer toggles、video/noise dependency badges、CC BY-NC-SA 4.0 badge 和“单 pass VCR/VHS 视频劣化滤镜非真实磁带反馈模拟”提示。
 
 ## 质量审计记录
 

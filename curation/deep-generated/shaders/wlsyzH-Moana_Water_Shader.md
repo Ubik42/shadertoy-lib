@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000150-wlsyzH-Moana_Water_Shader
 thumbnail: assets/love-top-1000/000150-wlsyzH-Moana_Water_Shader/thumbnail.jpg
 render_sample: artifacts/render-samples/wlsyzH-Moana_Water_Shader.png
 deep_status: reviewed_visual_and_code_moana_volumetric_water
-draft_source: curation/generated/shaders/wlsyzH-Moana_Water_Shader.md
 ```
 
 ## 视觉判断
@@ -55,12 +54,37 @@ Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面�
 ## 二次复查记录
 
 - 复查日期：2026-07-02
-- 队列原因：P1 来自 complex-technique、interaction-audit、multi-pass feedback 和 preview-capability-gap；需要把可交互水体参数与体积折射流程写入索引。
+- 入库理由：高优先级，原因包括复杂技术、交互审计、多 pass 反馈和预览能力缺口；需要把可交互水体参数与体积折射流程写入索引。
 - Pass / 状态结构：Buffer A 是主渲染和状态 pass，读取 keyboard 与自身历史 buffer。第 0 行固定像素保存 `WaterIor`、`WaterTurbulence`、`WaterAbsorption` 和编码后的 `WaterColor`；Image pass 只拷贝 Buffer A 到屏幕。
 - 核心算法：`QueryOceanDistanceField()` 用大波、fbm 湍流和平面水位定义 SDF 水面；`IntersectVolumetric()` 先 sphere trace 找入口，再二分细化边界。进入水体后根据 Fresnel、refract/reflect、Beer-Lambert 吸收、shadow march、white water、湿沙反射和云层天空累积浅海泻湖效果。键盘 W/S、E/D、Q/A、Y/H、U/J、I/K 等修改 IOR、湍流、吸收和颜色。
 - 资源判断：没有模型、贴图、视频、musicstream、sound 或 volume；视觉主体是纯程序水体和反馈状态。标题借 Moana 灵感，复用时应保留来源语境并避免当作官方资产。
-- 当前预览问题：默认截图能显示完整水体，但 visual-only 不覆盖参数调节；前端若想教学展示，应录制几组固定参数状态，而不是只给首帧。
+- 预览边界：默认截图能显示完整水体，但 visual-only 不覆盖参数调节；前端若想教学展示，应录制几组固定参数状态，而不是只给首帧。
 - 知识库用途：适合作为“体积水体 SDF 入口/出口”“Beer-Lambert 浅海吸收”“湿沙反射与 white water”“buffer 像素保存材质参数”的案例。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面。辅助关联：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统。难度 5，定位：参考样本。
+
+学习说明：
+
+Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面入口、折射路径、Beer-Lambert 吸收、白浪泡沫、湿沙反射和云层天空组合出浅海泻湖效果，适合学习透明水体的完整渲染链路。
+
+学习要点：
+- 把水体参数写进 buffer 像素，可以在纯 shader 环境里做持久化交互，适合教学时实时调 IOR、吸收和颜色。
+- 水面入口用 sphere trace，命中后用二分细化，能减少水面边缘跳动，是体积水体比普通平面水更复杂的地方。
+- 水体颜色主要来自路径长度上的 Beer-Lambert 吸收和近似散射，不只是给表面刷一层青色。
+- 靠近岸边的 white water 可以由高度差、Voronoi 和噪声共同驱动，用来解释浅滩、泡沫和水深变化。
+- 湿沙反射、天空云层和水下沙地一起提供参照，透明水体必须和环境共同阅读。
+
+练习方向：
+- 第一阶段先实现参数持久化。用固定像素保存 `WaterIor`、`WaterAbsorption`、`WaterTurbulence` 和 `WaterColor`，键盘或 UI 调参后写回 feedback buffer，并在画面角落显示当前数值；这一步用于理解纯 shader 环境里也能保存交互状态。
+- 第二阶段只做水体 SDF 入口/出口。写一个简化水面和海底盒体，先求 ray 进入水体、离开水体的距离，再加入二分细化；输出入口距离、出口距离、二分迭代次数和失败区域，观察水面边缘为什么比普通平面水更难稳定。
+- 第三阶段接入折射路径。命中水面后用 IOR 计算 refract 方向，沿折射方向寻找水下沙地或海底交点；分屏显示反射方向、折射方向、Fresnel 权重和最终混合，确认透明水体不是单一颜色叠加。
+- 第四阶段实现 Beer-Lambert 吸收。根据水下路径长度累计吸收，用不同水深显示颜色变化；让浅滩、深水、斜视角三种情况并排，明确“浅滩透明、深水蓝绿”来自路径长度和吸收系数。
+- 第五阶段构造岸边 white water。分别用高度差、Voronoi、噪声、浪尖速度生成泡沫 mask，再组合成岸边白浪；比较泡沫贴地、漂浮、过度覆盖和边缘太硬四类常见问题。
+- 第六阶段补环境参照。保留湿沙反射、天空云层、水下沙地、岸边明暗和太阳高光，逐项关闭观察透明水体如何依靠周围物体读出折射、深度和水面形状。
+- 第七阶段录制参数组。保存低吸收清水、高湍流浪水、高吸收深水、强 IOR 夸张折射四组状态，用于前端教学对照；每组记录 IOR、吸收、湍流、泡沫强度和画面特征。
+- 最后把它归纳为可交互体积水体近似：参数状态、SDF 入口、折射路径、吸收散射、泡沫、环境参照六个模块构成完整链路；它不是水动力模拟，也不负责真实波浪物理。
 
 ## 质量审计记录
 

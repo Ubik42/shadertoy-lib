@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000134-MddcRr-deadly_halftones
 thumbnail: assets/love-top-1000/000134-MddcRr-deadly_halftones/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/MddcRr-deadly_halftones.md
 ```
 
 ## 视觉判断
@@ -54,21 +53,14 @@ deadly_halftones 是一个“SDF 主体 -> halftone 后处理 -> audio glitch”
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 把主体渲染、网点化和 glitch 分成三个 pass，能清楚控制每层风格强度。
+- Halftone pass 应读取亮度并控制点半径，而不是直接对 RGB 做普通阈值。
+- 音频 FFT 适合驱动 glitch 强度、RGB 偏移和颗粒，而不是强行改变 SDF 主体。
+- 保留可切换的原始主体 buffer，便于比较“无网点”和“网点后处理”的差异。
 
 ## 局限
 
-- thumbnail: assets/love-top-1000/000134-MddcRr-deadly_halftones/thumbnail.jpg
-- preview support limited by musicstream input
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
 
 ## 二次复查记录
 
@@ -91,11 +83,32 @@ deadly_halftones 是一个“SDF 主体 -> halftone 后处理 -> audio glitch”
 - 音频输入不是装饰性 metadata，而是 Image pass 的关键控制信号；本地预览要补足 musicstream 才能正确观察动态。
 - halftone pass 可单独复用到其他 shader，尤其适合把写实/体积画面转成平面设计风。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/MddcRr-deadly_halftones.md`
-- Local folder: `assets/love-top-1000/000134-MddcRr-deadly_halftones`
-- Thumbnail: `assets/love-top-1000/000134-MddcRr-deadly_halftones/thumbnail.jpg`
+主学习章节：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染。辅助关联：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、音频、鼠标、键盘与交互控制。难度 5，定位：参考样本。
+
+学习说明：
+
+deadly_halftones 是一个“SDF 主体 -> halftone 后处理 -> audio glitch”的三段式风格化案例。Buffer A 用 SDF/raymarch 渲染骷髅，Buffer B 根据亮度生成印刷网点，Image pass 再读取 musicstream FFT 控制 glitch、RGB split、颗粒、暗角和扫描线。它适合放在风格化后处理与音频交互的交叉章节中学习。
+
+学习要点：
+- Buffer A 的 SDF 骷髅是主体源画面，Buffer B 的 halftone 才是可迁移的风格化层。
+- Halftone pass 应根据亮度控制网点半径，而不是简单 RGB 阈值化。
+- Image pass 从 musicstream FFT 读取低/中频能量，驱动 glitch、RGB split、grain 和扫描线。
+- 三段式链路应拆开调试：原始骷髅、网点图、音频故障合成。
+
+练习方向：
+- 第一阶段只看 Buffer A 主体。调试 `sdSkull()`、`map()`、`castRay()`、`calcNormal()`、法线、阴影和基础骷髅明暗，先得到稳定源画面。
+- 第二阶段实现 halftone pass。Buffer B 读取 Buffer A 亮度，用 `make_dot()` / `get_tex()` 控制网点半径，比较亮度驱动网点、普通阈值化和固定半径网点的差异。
+- 第三阶段保持 pass 对照。Image pass 增加开关，分别观察无网点骷髅、纯 halftone、音频 glitch 前、最终合成四个阶段。这样能分清主体、风格化层和故障层。
+- 第四阶段接 musicstream FFT。读取低频/中频 `amp`，用它驱动 RGB 采样偏移、glitch 强度、颗粒密度、扫描线扰动和采样 offset。无音频时用固定/合成频谱做 fallback，并标明动态不完整。
+- 第五阶段补平面设计质感。叠加 vignette、scan/cell line、grain、颜色错位、脏旧屏幕和海报调色，每层单独开关，整理“SDF 主体 -> 网点海报 -> 音频故障合成”的三段式流程。
+- 第六阶段写可迁移边界。骷髅是场景主体，halftone pass 才是通用设计工具；音频不是 metadata，而是最终 glitch 的控制信号。源码许可未明，复用前需回查。
+- 增加 pass chain inspector。固定同一时间点并排展示 Buffer A 原始骷髅、Buffer B halftone、Image audio glitch、最终调色，帮助学习者看到风格不是在一个函数里完成的。
+- 做 halftone 网点参数面板。调 dot 网格尺寸、亮度到半径映射、旋转角、抗锯齿宽度和黑白/彩色模式，区分印刷网点与普通阈值化。
+- 建 audio FFT fallback。显示 musicstream 低频/中频能量、采样 texel、合成频谱 fallback 和最终 glitch offset，让本地无音频时也能讲清动态控制来源。
+- 做 SDF 主体简化版。用基础球/盒先走一遍 halftone/glitch 后处理，再切回骷髅，说明可迁移的是后处理链路而不是骷髅几何。
+- 前端展示建议：提供 Buffer A/B/Image 标签、halftone 参数、audio meter、glitch layer toggles、fallback 开关和源码许可待查提示。
 
 ## 质量审计记录
 

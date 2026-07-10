@@ -47,6 +47,33 @@ deep_status: reviewed_visual_and_code_hex_sdf_neon_glow_hardsurface_quality
 
 复用时应把它拆成三层：hex tiling 候选搜索、柱体/发光层距离场、发光累积和硬表面 shading。用在科幻地面、走廊、仪表盘时很有效；如果要真实 PBR 反射或动态灯光，需要额外补屏幕/环境反射和局部照明。
 
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照。难度 4，定位：核心样本。
+
+学习说明：
+
+一个实时 raymarch 的霓虹六边形科幻地面。它用重复 hex cell 生成不同高度的金属柱体和嵌入式发光薄层，在主 raymarch 中累积发光距离场，再用软阴影、AO、纹理 bump、环境光和雾化做出低视角的赛博地面镜头。
+
+学习要点：
+- Raymarch 重复 hex 网格时要同时检查错位候选 cell，否则容易跨 cell 漏检。
+- 发光对象可以作为距离场的一部分，同时输出材质 id 给 glow 累积和表面着色使用。
+- 对发光缝隙，廉价体积 glow 往往比真实反射更划算。
+- 高度随机化 + 少量脏污 bump 能避免规则 hex 地面显得过于程序化。
+
+练习方向：
+- 第一阶段实现 hex 候选搜索。写 `getHex()` 同时检查两套错位 hex 网格和邻近 cell，输出候选 id、最近距离、cell 边界和被选中的网格类型。这个阶段解决边界漏检问题，是重复硬表面 raymarch 的基础。
+- 第二阶段建金属柱体灰模。用 `sdHexagon` 和 `opExtrusion` 做有厚度的 hex pylon，用 hash 给每个 cell 高度、磨损、倒角或材质差异。先关闭发光，只用 normal/id/高度色检查地面是否有真实几何高度。
+- 第三阶段把发光层并入距离场。在 `objDist()` 中同时返回主几何距离、neon slab 距离、材质 id 和发光距离，让发光缝隙成为可查询对象，而不是最终颜色里随手画一条线。用单独的 glow distance 调试图确认薄层连续。
+- 第四阶段实现 march-time glow。`trace()` 每一步根据接近 neon slab 的程度累积廉价体积辉光，比较无 glow、廉价 glow、真实局部光照/反射三种版本。重点写清：当前方案强化“冒光空气感”，但没有严格让霓虹照亮金属。
+- 第五阶段补硬表面 shading。逐层加入 tex bump、脏污、AO、soft shadow、伪 envMap、低视角雾化和色调映射，记录每层对金属厚度、尺度和赛博地面气氛的贡献。
+- 第六阶段整理成可复用模块。把 hex 候选搜索、柱体距离场、neon slab、glow 累积和硬表面 shading 拆开说明。它适合科幻地面、走廊、面板和仪表盘；若要真实 PBR，需要另补反射、局部照明和能量一致性。
+- 增加 hex candidate search viewer。显示两套错位网格、邻近 cell 候选、每个候选距离、主几何距离、neon slab 距离和最终选择。
+- 做 geometry/emission 分流图。hex pylon、顶部薄层、缝隙 neon、材质 id、glow distance 和表面命中材质分别显示。
+- 建 march-time glow 曲线。每步距离、接近 neon 的权重、累计 glow、主命中距离和最终雾化同屏显示，解释廉价体积感。
+- 做硬表面层剥离。高度随机、倒角、tex bump、脏污、AO、soft shadow、envMap、雾、tone mapping 和最终图逐层开关。
+- 前端展示建议：提供 hex-neighbor search debugger、emissive-distance layer view、glow-accumulation graph、hard-surface shading peel、reflection-disabled note 和“霓虹不等于真实局部照明”提示。
+
 ## 质量审计记录
 
 这篇是“重复硬表面 SDF + 发光距离场”的高质量案例。它不是贴图六边形地板，而是 raymarch 出有高度的 hex pylon、发光薄层、脏污金属材质和廉价体积 glow；学习价值在重复网格的空间查询和发光对象如何进入距离场。

@@ -1,16 +1,18 @@
 # Shadertoy Lib 用户阅读入口
 
-更新时间：2026-07-09
+更新时间：2026-07-10
 
 这组文档只放“人应该怎么读、当前做到哪、下一步怎么打磨”。工程日志、机器索引和生成报告仍保留在原目录，避免打乱脚本和前端路径。
 
 ## 先读什么
 
-1. [流程复盘](process-retrospective.md)：从抓取、渲染、深读、分类、教学书到前端展示的完整链路。
-2. [分类与学习书自检](learning-system-self-audit.md)：当前分类是否足够真实细致、哪里还不够、如何继续优化。
-3. [长期执行循环](long-term-execution-loop.md)：后续每批 shader 如何审计、更新、验证、提交。
-4. [深度教学手册](../../curation/knowledge/teaching-manual/README.md)：真正面向学习者的主教材入口。
-5. [质量审计队列](../review-queue.md)：还没完成质量审计的条目和运行问题。
+1. [阶段暂停与学习价值复盘](paused-progress-and-learning-value-review-2026-07-10.md)：最新进度、质量判断、应用价值和后续方案。
+2. [学习系统开发计划](learning-system-development-plan-2026-07-10.md)：后续开发阶段、交付物和执行顺序。
+3. [流程复盘](process-retrospective.md)：从抓取、渲染、深读、分类、教学书到前端展示的完整链路。
+4. [分类与学习书自检](learning-system-self-audit.md)：历史自检记录，部分数字已被最新阶段报告覆盖。
+5. [长期执行循环](long-term-execution-loop.md)：后续每批 shader 如何审计、更新、验证、提交。
+6. [深度教学手册](../../curation/knowledge/teaching-manual/README.md)：真正面向学习者的主教材入口。
+7. [质量审计队列](../review-queue.md)：质量审计和运行问题历史队列。
 
 ## 当前状态
 
@@ -19,13 +21,19 @@
 - 二次复查：1000
 - 质量审计完成：1000
 - 仍需质量审计：0
+- 高价值二次审计候选：739
 - 有本地源码：1000
 - 有本地渲染样张：663
 - 完整可预览：914
+- 视觉可读但非完整能力预览：86
+- 已有前端展示建议：733
+- 已有学习拆解补充：394
 
 ## 人类学习主入口
 
 - [教学手册总入口](../../curation/knowledge/teaching-manual/README.md)
+- [GLSL 零基础前置课](../../curation/knowledge/teaching-manual/00-glsl-primer/README.md)
+- [技术簇规范](../../curation/knowledge/teaching-manual/technical-clusters/README.md)
 - [技术分布总览](../../curation/knowledge/teaching-manual/00-technical-distribution.md)
 - [整理质量与审计路线](../../curation/knowledge/teaching-manual/01-curation-quality.md)
 - [轻量学习书总索引](../../curation/knowledge/shader-learning-book.md)

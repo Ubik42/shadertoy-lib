@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000122-ltdcW7-_SH18_Humanimation_
 thumbnail: assets/love-top-1000/000122-ltdcW7-_SH18_Humanimation_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_humanimation_mocap_feedback
-draft_source: curation/generated/shaders/ltdcW7-_SH18_Humanimation_.md
 ```
 
 ## 视觉判断
@@ -58,7 +57,7 @@ Pass 结构：
 - Buffer A 的数组很长，代码阅读成本高；二次改动作需要回到采样/导出环节。
 - 纹理只负责材质和墙面效果，角色本体不是模型资源。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 抽检不同时间段，确认体型变体、pompom、faceted 和 radial blur 的切换节奏。
 - 如果要做“shader 角色舞蹈”参考，优先阅读 `common.glsl` 的 pin 定义、`buffer_a.glsl` 的数据解码和 `buffer_b.glsl` 的 `sdHuman()`。
@@ -82,6 +81,38 @@ Pass 结构：
 
 教学手册里建议用三张图讲：pin 数据纹理、胶囊骨架、最终舞台合成。源码阅读顺序应固定为 `common.glsl -> buffer_a.glsl -> buffer_b.glsl -> image.glsl`。练习时可以只保留上半身 pin 和 `sdHuman` 的手臂部分，先做一个可跳舞的 SDF 骨架，再逐步加入材质和后期。
 
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
+
+学习说明：
+
+[SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加 bloom、glow 和径向模糊。适合作为“无模型资源角色动画”“姿态 buffer”“SDF 胶囊骨架”的学习样本。
+
+学习要点：
+- 这条是无模型资源角色动画管线案例，动作可信度来自硬编码 mocap 采样点。
+- Common 定义关节点索引，Buffer A 解码 bit-packed 整数姿态表并插值成实时 pin 数据纹理。
+- Buffer B 用胶囊、球体和体块连接 ROOT、脊柱、头、肩肘手、髋膝踝脚等 pin，构造 SDF 人形。
+- `sdFat`、`sdTrail`、`springs`、`faceted` 等变体由时间段驱动，让同一动作切换多种舞台风格。
+- Image pass 只做 bloom、glow、radial blur 等合成，形成姿态数据、角色建模、后期的清晰分层。
+
+练习方向：
+- 先用 5 到 8 个手写关节点做一个上半身姿态 buffer，明确每个 pin 的纹理坐标、坐标系和读取函数；在屏幕上把 pin 画成彩色点，验证 Common 的索引定义和 Buffer A 的读写流程。
+- 用 capsule 连接肩、肘、手、脊柱和头部等关节点，做一个最小 SDF 骨架人；先只输出 SDF 距离和部位 id，再加 smooth union，观察人形可读性来自姿态点关系而不是模型 mesh。
+- 将两个或三个姿态帧存入 buffer 并线性插值，观察动作从静态点表变成动画；专门调试帧间插值、循环时间、关节穿插和肢体长度变化，理解硬编码 mocap 表的优缺点。
+- 给同一骨架加材质、体型、尾迹、faceted/springs 等时间段变体，练习把姿态数据、几何变体和舞台后期分层；每个变体都应能独立关闭，避免所有风格逻辑混进 `sdHuman`。
+- 做姿态质量检查。输出骨段长度随时间的变化、左右肢体镜像关系、脚底高度和头部方向，找出插值造成的拉伸或穿插。无模型角色动画最容易在关节约束上露馅。
+- 加一个后期关闭版。只看 Buffer B 的 SDF 人形，不开 bloom、glow、radial blur，再逐层恢复舞台后期。这样能分清动作/建模本身和演出包装。
+- 按 `Common -> Buffer A -> Buffer B -> Image` 顺序画出数据流图，区分动作数据、姿态缓存、SDF 建模、舞台材质和后期合成。最后写清它没有运行时 mesh 或骨骼文件，动作可信度来自预采样 mocap，二次换动作需要回到采样/导出环节。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为“shader 内角色动画管线”的重案例。前端要按 Common、Buffer A、Buffer B、Image 四层展示数据流：关节点定义、mocap 解码、SDF 人体建模、舞台后期合成。
+- 姿态数据应可视化为 pin 纹理和骨架点线图。用户需要看到 bit-packed 整数表如何被解码成 ROOT、SPINE、HEAD、肩肘手、髋膝踝脚等实时点位，再由胶囊连接成人形。
+- 建模层要拆成最小骨架、完整胶囊人体、体型变体、trail/pompom/springs/faceted 等风格段。前端可提供时间轴，标出每段改变的是姿态、材质、几何变体还是后期。
+- 质量检查应包含骨段长度、脚底高度、左右肢体、关节穿插和 Buffer B 后期关闭版。这样能把真实 mocap 动作、SDF 近似身体和演出包装区分开。
+- 前端展示建议：做成“无模型 SDF 人形动画实验台”，提供 pass 数据流图、pin 纹理、骨架/胶囊/最终舞台三视图、时间段变体开关、后期关闭对照和硬编码 mocap 可维护性说明。
+
 ## 质量审计记录
 
 - 分类确认：应归入大型场景组织/程序角色动画的重案例，同时挂接 SDF 胶囊骨架和 buffer 状态数据。它不应被当成普通舞台视觉或模型资源案例。
@@ -89,8 +120,3 @@ Pass 结构：
 - 学习价值：适合展示“shader 中也能有角色动画管线”：数据解码、姿态缓存、胶囊骨架、材质变体和镜头后期分层明确。
 - 对照关系：可与 `Eve Arrives` 的静态/局部动画角色、普通 SDF 小人、模型资源驱动角色对照；本例代表无模型但有真实动作采样的中间路线。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/ltdcW7-_SH18_Humanimation_.md`
-- Local folder: `assets/love-top-1000/000122-ltdcW7-_SH18_Humanimation_`
-- Thumbnail: `assets/love-top-1000/000122-ltdcW7-_SH18_Humanimation_/thumbnail.jpg`

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000129-3dXGWB-Stop_Motion_Fox
 thumbnail: assets/love-top-1000/000129-3dXGWB-Stop_Motion_Fox/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_multipass_mesh_animation
-draft_source: curation/generated/shaders/3dXGWB-Stop_Motion_Fox.md
 ```
 
 ## 视觉判断
@@ -78,7 +77,6 @@ Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + �
 - 狐狸网格只有 576 个三角面，靠风格化低模成立，不适合直接扩展到高精模型。
 - `intersectMesh` 是 brute force，面数增加后成本会快速上升。
 - 景深 gather 用固定屏幕步长，分辨率变化时视觉强度可能需要重新调。
-- thumbnail: assets/love-top-1000/000129-3dXGWB-Stop_Motion_Fox/thumbnail.jpg
 
 ## 二次复查记录
 
@@ -90,18 +88,42 @@ Stop Motion Fox 是教学地图里非常重要的“非 SDF 几何路线”样�
 
 教学上它可以连接两个世界：一边是 Shadertoy 的多 pass texture 数据流，另一边是传统图形学的 mesh、triangle intersection、barycentric、heightfield、depth postprocess。它不适合直接扩展到复杂模型，但非常适合说明“当模型足够小且风格低模时，暴力三角求交是可接受的”。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可作为“shader 内 mesh 编码”“多 pass 几何缓存”“低 FPS 风格动画”的重点样本。
 - 和 Triangulated Heightfield Trick、mesh/voxel 类样本建立关联，便于 AI 检索到非 SDF 的几何渲染路线。
 - 教学书中应单独标出资源/许可来源，避免把外部狐狸模型误认为纯程序生成。
 - 可补数据流图：Common packed mesh -> Buffer A animated vertices -> Buffer B ray tracing -> Image DOF。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/3dXGWB-Stop_Motion_Fox.md`
-- Local folder: `assets/love-top-1000/000129-3dXGWB-Stop_Motion_Fox`
-- Thumbnail: `assets/love-top-1000/000129-3dXGWB-Stop_Motion_Fox/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交。辅助关联：高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、风格化插画、海报、笔触与非真实感渲染。难度 5，定位：参考样本。
+
+学习说明：
+
+Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + 三角地形 ray tracing + 后期景深”的完整风格化场景。它的重点不是 SDF，而是如何把小型 mesh 和地形追踪塞进 Shadertoy 多 pass 管线，并通过 8fps 动画量化、低多边形材质、雪地色调和 DOF 做出 stop-motion 质感。
+
+学习要点：
+- 小型模型可以编码进 Common，用 buffer pass 把动画后的顶点烘成 texture，再供主渲染 pass 查询。
+- 对低面数 mesh，暴力三角形求交配合包围盒裁剪在 shader 中可行。
+- 将时间量化到 8fps 是制造 stop-motion 手感的直接方法。
+- 主渲染 pass 输出深度到 alpha，后处理 pass 可独立做景深和风格调色。
+
+练习方向：
+- 第一阶段先画数据流图。标出 Common packed mesh、Buffer A animated vertices、Buffer B triangle/terrain tracing、Image DOF 的输入输出、纹理尺寸和通道含义；这篇不是 SDF，要先切换阅读心智。
+- 第二阶段读 packed mesh。把 Common 中的顶点、三角面、face id 和模型包围盒解码成调试图或统计表，确认低模资源如何塞进 shader 常量。
+- 第三阶段在 Buffer A 烘动画顶点。把时间量化到 8fps，只给狐狸头、胸腔和尾巴做局部形变，导出动画后三角顶点 texture；同时比较连续动画和 8fps 量化的停格手感。
+- 第四阶段实现 triangle tracing。Buffer B 从 texture 取顶点，先用包围盒裁剪，再暴力遍历 576 个三角形；调试 `triIntersect()` 的距离、法线、barycentric 和 face id。
+- 第五阶段单独做 triangulated heightfield traversal。渲染雪地山谷，比较三角地形 traversal 与固定步长高度场追踪在斜坡、遮挡和远景稳定性上的差异。
+- 第六阶段组织低模材质。用 face id、法线方向和简单调色表现狐狸、雪地和背景，避免在低模场景里过度平滑；低多边形感是风格组成，不是瑕疵。
+- 第七阶段接入后期。Buffer B alpha 输出 first depth，Image pass 做 DOF gather、胶片噪声、调色和轻微 vignette；分开保存无 DOF、有 DOF、8fps 动画三组对照。
+- 最后把它归为“shader 内嵌 mesh + 多 pass 顶点动画 + ray-triangle tracing”案例，明确外部模型/地形算法来源敏感，不作为可自由复用素材。
+
+- 增加 mesh 数据流图。显示 Common packed vertices/faces、Buffer A animated vertex texture、Buffer B triangle/terrain tracing、Image depth-of-field 后期的纹理尺寸、通道和依赖关系。
+- 做 8fps 动画 inspector。并排展示连续时间、`floor(time*8)/8` 量化时间、头部/胸腔/尾巴局部形变、动画后顶点 texture 和 stop-motion 帧跳。
+- 建 triangle tracing 调试。显示包围盒命中、face id、三角顶点、barycentric 坐标、法线、距离、暴力遍历成本和 shadow mesh 命中。
+- 做地形与后期拆层。分别显示 triangulated heightfield traversal、雪地材质、狐狸 face-id 材质、Buffer B 输出 depth、DOF circle of confusion、9x9 gather、胶片噪声和调色。
+- 前端展示建议：提供 encoded-mesh database viewer、animated-vertex texture inspector、ray-triangle stepper、terrain traversal debug、DOF/depth postprocess panel、asset/source license badge 和“非 SDF 低模 mesh 管线”提示。
 
 ## 质量审计记录
 

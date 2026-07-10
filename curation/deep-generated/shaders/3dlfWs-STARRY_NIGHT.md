@@ -46,11 +46,39 @@ Image pass 先从 Buffer A 取相机方向，再计算月亮方向。星空由 `
 ## 二次复查记录
 
 - 复查日期：2026-07-02
-- 队列原因：P0 来自 preview issue、multi-pass feedback、volumetric/cloud/scattering 主题和 Buffer atlas 初始化；需要把黑屏归因到中间 buffer，而不是最终 Image 代码。
+- 入库理由：高优先级，原因包括预览受限、多 pass 反馈、volumetric/cloud/scattering 主题和 Buffer atlas 初始化；需要把黑屏归因到中间 buffer，而不是最终 Image 代码。
 - Pass / 状态结构：Buffer A 在固定像素保存 mouse、view direction、resolution changed 和 mouse-down。Buffer B 首帧生成 6x6 tile、每 tile 32x32 且带 halo 的 3D Perlin-Worley atlas，并把云图写入 blue、月面纹理写入 alpha；分辨率变化时复用旧数据并局部更新。Image 从 Buffer A 取相机方向，从 Buffer B 取星空/月面/云噪声，`mainRay` 做 64 步体积云，`lightRay` 朝月亮做 10 步透射，使用 Henyey-Greenstein、Beer-Lambert、blue-noise offset、ACES/gamma。
 - 资源判断：没有模型资源；依赖 Buffer A 状态、Buffer B atlas 和 blue-noise texture。历史黑屏通常要先看 Buffer B 是否成功初始化。
-- 当前预览问题：需要导出 Buffer A 状态像素、Buffer B atlas 和 Image；单看最终黑屏无法判断云层或星空算法。
-- 后续排查动作：保存首帧/settle 后 atlas、月面 alpha、Image 最终图；知识库拆“2D atlas for 3D Perlin-Worley clouds”“moonlit volumetric cloud scattering”“buffer state pixels for interactive sky camera”三个条目。
+- 预览边界：需要导出 Buffer A 状态像素、Buffer B atlas 和 Image；单看最终黑屏无法判断云层或星空算法。
+- 调试建议：保存首帧/settle 后 atlas、月面 alpha、Image 最终图；知识库拆“2D atlas for 3D Perlin-Worley clouds”“moonlit volumetric cloud scattering”“buffer state pixels for interactive sky camera”三个条目。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、星空、星云、行星与宇宙尺度。难度 5，定位：参考样本。
+
+学习说明：
+
+一个月光星空体积云 shader。它先在 Buffer B 生成 Perlin-Worley 3D 噪声 atlas、云图和月面纹理，再在 Image pass 中用月亮方向做体积云散射、星点和月面合成。
+
+学习要点：
+- 这条的主体是月光体积云，星空和月亮主要承担背景、光源和尺度叙事。
+- Buffer A 用固定像素保存鼠标方向、相机状态和分辨率变化，保证多 pass 共享同一视角。
+- Buffer B 首帧生成 6x6 tile 的 3D Perlin-Worley atlas，并把云图、月面纹理分别写入不同通道。
+- Image pass 用云图控制大尺度覆盖，再用 Perlin-Worley 和细节噪声削减云密度边界。
+- `mainRay` 和 `lightRay` 结合 Beer-Lambert、Henyey-Greenstein、transmittance/alpha 累积完成月光云层。
+
+练习方向：
+- 第一阶段只调 Buffer B atlas。做一个 2D atlas 调试页，显示 6x6 tile、halo、每个通道内容和 tile 坐标到 3D 采样坐标的映射。先确认 Perlin-Worley、云图和月面 alpha 都能写入/读取，再进入最终 Image。
+- 第二阶段建立最小云体。实现一层 AABB slab 云，只用高度范围和一张 2D 云覆盖图控制密度，输出 ray entry/exit、步数、密度和 alpha。目标是先有可解释的云体积，而不是一开始就叠多层噪声。
+- 第三阶段加入 3D Perlin-Worley 形状。比较无细节、只有形状噪声、形状+细节噪声、云图削边四个版本，观察云团边界如何从软块变成破碎的夜云。调试时单独显示密度切片和沿 ray 的累计 alpha。
+- 第四阶段写月光散射。让 `lightRay` 朝月亮方向采样约 10 步，加入 Beer-Lambert transmittance 和 Henyey-Greenstein phase，对比不同相位 g 值、吸收系数和步数对云亮边、暗部和银色边缘的影响。
+- 第五阶段补背景和调色。加入星点、月面采样、blue-noise offset、ACES、gamma 和曝光控制，逐项开关记录抖动、带状伪影、曝光压缩和夜景色彩的变化。要把星空/月亮定位为光源和背景，不要盖过体积云主体。
+- 第六阶段建立黑屏排查流程。若本地预览异常，按顺序导出 Buffer A 状态像素、Buffer B atlas、月面 alpha、云密度切片和最终 Image。这个条目尤其依赖多 pass 初始化，单看最终黑屏不能评价算法或视觉分类。
+- 增加 Buffer A/B 初始化检查器。显示相机状态像素、resolution changed 标志、6x6 atlas tile、halo、Perlin-Worley RG、云图 B、月面 alpha 和首帧/settle 后差异。
+- 做 atlas-to-3D sampler 面板。tile 坐标、z slice、halo 插值、3D 采样坐标、Perlin-Worley 输出和云图/细节噪声使用路径逐项显示。
+- 建云体积积分 debugger。ray entry/exit、64 步 mainRay、density、alpha/transmittance、10 步 lightRay、HG phase 和 Beer-Lambert 贡献同屏显示。
+- 做背景/云/调色剥离。星点、月亮、moon alpha、天空 haze、云体积、blue-noise offset、ACES/gamma 和最终夜景逐层开关。
+- 前端展示建议：提供 multi-pass atlas health dashboard、cloud-density slice viewer、moonlight-scattering graph、black-screen diagnosis checklist、BufferA/B/Image compare 和“月光体积云为主体/当前预览受限”提示。
 
 ## 质量审计记录
 

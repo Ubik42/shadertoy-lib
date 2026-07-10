@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000136-4ddfWX-The_Sanctuary
 thumbnail: assets/love-top-1000/000136-4ddfWX-The_Sanctuary/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_sanctuary_sound_texture
-draft_source: curation/generated/shaders/4ddfWX-The_Sanctuary.md
 ```
 
 ## 视觉判断
@@ -60,18 +59,43 @@ The Sanctuary 应放在“shader music 主导的氛围场景”章节。它不�
 
 复刻学习路径应该是：先做一个简单 SDF 室内空间；加 triplanar 纹理和两盏灯；再写一个最小 FM bell/choir；最后用 echo 和视觉光点把声音空间感反馈到画面。这样比直接看完整代码更容易理解为什么画面“像圣所”。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 前端主题补充 `sound-pass`, `shader-music`, `temple-sdf`, `triplanar-texture`, `ambient-music`。
 - 抽样验证本地 WebAudio 播放和音频状态栏显示。
 - 与其它 sound/music shader 建立专题索引，分出“视觉为主”和“音乐为主”样本。
 - 教学书中可将它列为“音乐为主、视觉配景”的代表，与纯视觉 raymarch 场景分开。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/4ddfWX-The_Sanctuary.md`
-- Local folder: `assets/love-top-1000/000136-4ddfWX-The_Sanctuary`
-- Thumbnail: `assets/love-top-1000/000136-4ddfWX-The_Sanctuary/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制。辅助关联：大型场景组织、材质 ID、模块化与镜头、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
+
+学习说明：
+
+一个“氛围音乐驱动视觉”的代表样本。视觉侧是中等复杂度 SDF 室内空间和 triplanar 纹理，音频侧则有清晰的乐器、音阶、合唱、鼓和 echo 结构，适合作为 sound pass 支持能力的重点参考。
+
+学习要点：
+- 这是音乐先行的音画场景：Sound pass 的 FM bell、vowel choir、snare 和 tempo echo 决定氛围，Image pass 是对音乐空间感的视觉配景。
+- `scene(p, details)` 返回 distance 和 material id，用倾斜墙面、地板、横梁、圆孔和悬浮球组织一个小型 SDF 圣所。
+- `trip()` 做 triplanar 石材投影，再用纹理差分扰动法线，让简单墙体获得粗糙石面细节。
+- 两盏灯、中心强光、AO、specular 和 20 个漂浮粒子共同制造封闭空间的深度，而不是依赖大规模几何。
+- Sound pass 的 `penta/choir/echo` 展示了 shader music 的基础编曲结构：音色、音阶、节奏和空间延迟要分层读。
+
+练习方向：
+- 第一阶段复刻原创 SDF 室内空间。只含墙面、地面、圆孔、横梁和悬浮球，用 material id 区分建筑和球体。最小版本先建立封闭圣所的尺度、入口和焦点，而不是先堆石材纹理。
+- 第二阶段加入 triplanar 石材。给墙面加入三平面纹理和差分法线，比较纯 SDF 平面与石材扰动后的空间质感。调试时单独输出三向投影权重、扰动前法线和扰动后法线。
+- 第三阶段建立室内光照。加入两盏灯、中心强光、AO、specular 和少量漂浮粒子，逐项观察小型室内空间如何获得深度。粒子不是随机装饰，它们暗示空气、尺度和中心能量源。
+- 第四阶段写最小 FM bell。先让单个钟声音色、包络和音高都可单独听，再加入五声音阶映射，确认声音结构不是随机蜂鸣。这个案例要把 Sound pass 当主角读。
+- 第五阶段加入 choir 与 echo。给合唱或钟声加入 tempo-synced echo，调节时间间隔、反馈强度和声像宽度，观察音乐空间感如何影响画面想象。echo 应匹配圣所空间的空旷感。
+- 第六阶段做音画联动。让中心强光、悬浮球高度、漂浮粒子亮度、镜头轻微运动或 bloom 强度跟随 Sound pass 的节拍/音符事件，保持视觉作为音乐配景。
+- 第七阶段分层演示。分别播放无声视觉、只有音乐、视觉+音乐、音画联动四个版本，观察用户对场景情绪的判断如何变化。这个练习能证明它是音乐先行样本。
+- 第八阶段写边界。视觉不需要无限扩张场景规模；重点是 shader music 的音色、音阶、节奏、echo 与中等复杂度 SDF 空间配合。音乐播放依赖 WebAudio 启动和生成时长。
+
+- 增加音画结构图。显示 Sound pass 乐器/音阶/echo、Image pass SDF 圣所、石材纹理、灯光和粒子的职责，强调这是音乐先行的氛围场景。
+- 做视觉 SDF 层面板。分别显示墙面、地板、横梁、圆孔、悬浮球、material id、triplanar 投影权重和纹理差分法线。
+- 建 Sound pass 拆层。展示 FM bell、vowel choir、squarewave-ish 乐器、penta 五声音阶、snare、tempo echo、stereo mix 和最终波形/频谱预览。
+- 做音画联动练习视图。显示无声视觉、纯音乐、视觉+音乐、节拍驱动中心光/粒子/球体运动四种版本，帮助理解音乐如何定义空间情绪。
+- 前端展示建议：提供 sound/image pass graph、SDF-material-id viewer、triplanar-normal inspector、shader-music instrument mixer、WebAudio readiness badge、timeline/audio-visual compare 和“音乐为主视觉配景”提示。
 
 ## 质量审计记录
 

@@ -45,6 +45,40 @@ Buffer A 是它区别于静态分形图的关键。相机位置、当前旋转�
 
 景深实现也很适合教学：Buffer B 做主 raymarch 并把命中距离写入 alpha，Image pass 再读取这个深度，用 40 次 golden-angle 螺旋采样制造 DOF。采样时还会比较邻域深度和中心深度，避免前景/背景被粗暴糊在一起。它展示了一个清楚的高级后期管线：主 pass 产出颜色和深度，后期 pass 只消费深度，不重新求交。手册中应把它归入“分形距离场 + 交互相机 + 深度后期”的组合案例。
 
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
+
+学习说明：
+
+一个交互式分形浏览器。它把相机控制和碰撞放在反馈 Buffer A，把 box-folding fractal raymarch、材质、阴影和深度写到 Buffer B，最后用深度 alpha 做 40 sample DOF 后处理，得到可飞行探索的有机分形场景。
+
+学习要点：
+- `Map` 是整个分形世界接口：相机碰撞、sphere tracing、法线、阴影和材质都围绕同一个 box-fold 距离函数工作。
+- Buffer A 把相机位置、旋转、鼠标基准、速度和时间写进第一行 texel，使 Shadertoy 能做连续 WASD 飞行。
+- 相机碰撞不是物理系统，而是用 `Map(camPos)` 防止相机穿进分形表面，适合 distance-field explorer。
+- Buffer B 主渲染把命中距离写入 alpha，Image pass 用这个深度做 DOF，不需要后处理重新 raymarch。
+- 40 次 golden-angle spiral 景深采样配合深度比较，可以减少方向性条纹和前后景粗暴混合。
+
+练习方向：
+- 先只可视化 Common 的 `Map` 距离，用颜色显示 box-fold 分形空间。把迭代次数、fold/clamp 范围和 scale 单独调试，确认世界接口稳定后再做相机、材质和 DOF。
+- 建一个最小相机状态 buffer，保存位置、旋转、速度和上一帧时间，并用 WASD/鼠标持续更新。练习时先把这些 texel 画成小条或数字色块，确认反馈 buffer 没有丢帧或初始化错误。
+- 用 `Map(camPos)` 做简单碰撞：距离太小时沿法线、反方向或速度反向推开相机。这个碰撞只是 distance-field explorer 的防穿模保护，不是完整物理角色控制，要记录卡墙和穿透边界。
+- 在 Buffer B 主渲染 alpha 写入命中距离，再让 Image pass 只显示深度灰度。先验证深度范围、远近关系和背景值，再把它交给景深采样。
+- 实现 16/40 sample golden-angle DOF，对比样本数、深度比较和焦距对画面的影响。没有深度比较时前景/背景容易糊在一起；样本数太低会出现旋转花纹和颗粒。
+- 最后把这套结构整理成四层模板：`Map` 世界接口、Buffer A 相机状态、Buffer B 主渲染颜色+深度、Image 后处理。以后交互探索类 shader 可以按这个骨架迁移。
+- 做相机状态故障测试：初始 texel 未写入、时间 delta 异常、鼠标拖动中断、速度过大、碰撞距离过小五种情况分别记录表现。交互分形浏览器的稳定性取决于状态 buffer 初始化和更新。
+- 输出 Map 相关调试：距离值、迭代逃逸/折叠次数、法线、材质色和 fog 深度分别可视化。复杂分形场景需要先把世界接口拆开，后期 DOF 才有意义。
+- 做前端预览路线：默认静态截图、WASD 飞行 5 秒、鼠标旋转、关闭 DOF、只看深度五种模式。这个条目是交互探索器，单帧无法展示完整价值。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为“交互分形浏览器 + 深度后期”案例。前端第一屏要显示 Common、Buffer A、Buffer B、Image 四层结构，而不是只展示最终截图。
+- Buffer A 状态要可读：position、rotation、mouse base、velocity、time、初始化状态和 delta time 都应有 texel 映射表。
+- Buffer B 要拆世界接口：`Map` 距离、迭代/折叠调试、命中距离 alpha、法线、shadow、fog、材质色分别显示。
+- DOF 后期要做样本对照：深度灰度、焦距、16/40 sample golden-angle、深度比较开关、前景/背景混合失败例。
+- 前端展示建议：做成“Fractal Explorer DOF 状态管线页”，包含状态 texel、输入回放、碰撞故障测试、主渲染深度、DOF 采样花盘、关闭 DOF 对照和 CC BY-NC-SA 提示。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 interactive fractal explorer / feedback camera controller / depth-of-field postprocess。它不是单张静态分形图，而是把距离场、第一人称相机、碰撞和 DOF 串成了完整 shader app。

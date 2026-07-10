@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000149-W3VXWc-Random_Subdivision_Traversal
 thumbnail: assets/love-top-1000/000149-W3VXWc-Random_Subdivision_Traversal/thumbnail.jpg
 render_sample: artifacts/render-samples/W3VXWc-Random_Subdivision_Traversal.png
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/W3VXWc-Random_Subdivision_Traversal.md
 ```
 
 ## 视觉判断
@@ -66,18 +65,35 @@ Random Subdivision Traversal 应作为“程序细分结构 + traversal-aware ra
 
 材质部分也值得拆：Common 里放 GGX/Schlick/Smith 相关函数，Image 里叠加 soft shadow、AO、soft reflection 和假 subsurface scattering。SSS 不是物理体积积分，而是沿方向采样少量距离场，让糖果色方块边缘有半透明暖光。教学上可把它写成“空间细分算法 + 近似材质摄影”的组合，而不是只归为 SDF box。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 提炼 `map()` 中随机 split traversal 的伪代码，写入 subdivision 知识页。
 - 把 `fldXWS` 和本条建立成互相关联的学习路径。
 - 检查 soft reflections 对性能和视觉的具体影响。
 - 教学书中补充 `t += min(d, gCD)` 的意义：结合 SDF 距离与 cell 边界距离。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/W3VXWc-Random_Subdivision_Traversal.md`
-- Local folder: `assets/love-top-1000/000149-W3VXWc-Random_Subdivision_Traversal`
-- Thumbnail: `assets/love-top-1000/000149-W3VXWc-Random_Subdivision_Traversal/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：PBR、BRDF、粗糙度与金属度、半透明、次表面散射与有机材质、Hash、随机、噪声与 fBM。难度 5，定位：参考样本。
+
+学习说明：
+
+随机细分透光方块 traversal shader。它把 offset grid 中的随机 subdivision cell 挤出成圆角方块，并在 raymarch 时记录 cell 边界、局部尺寸和 id，再叠加 GGX 风格 BRDF、软阴影、AO、假次表面散射和软反射，形成糖果色程序街区。
+
+学习要点：
+- 对随机细分结构，raymarch 时可保存 cell wall distance 和 cell-local 信息，避免每步都当作完全未知 SDF 场。
+- 把 BRDF 函数放在 common.glsl，能让主图像 pass 更集中在几何 traversal。
+- 顶部挖槽不需要布尔网格，直接在当前 cell 局部坐标里叠加另一个 sBox() 差集即可。
+- 假 SSS 可以通过沿光线/法线/视线方向采样少量距离场获得“半透明”错觉。
+
+练习方向：
+- 第一阶段只做随机 split。先在一个 offset grid cell 中实现递归细分，只输出 cell id、局部尺寸 `gDim`、局部坐标 `gP`、分割方向和层级，确认空间层级真的被切出来。
+- 第二阶段挤出几何。把每个细分 cell 挤出成圆角方块，再逐步加入高度差和顶部挖槽；这一阶段只用普通漫反射，避免材质掩盖 traversal 问题。
+- 第三阶段记录 cell wall distance。显示 `gCD`、到当前 cell 边界的距离和真实 SDF 距离，帮助理解为什么随机 subdivision 可以把空间信息带进 raymarch。
+- 第四阶段比较步进策略。在同一几何上对比普通 `t += d`、`t += min(d,gCD)` 和过度保守步进，记录 traversal-aware 步进如何减少穿越空街区的采样浪费以及何时会变慢。
+- 第五阶段恢复材质层。逐项开启 Common 中的 GGX/Schlick/Smith、soft shadow、AO、soft reflection 和 fake SSS，看 PBR 近似如何把抽象细分块变成实体材料。
+- 第六阶段拆来源贡献。只保留 fake SSS、只保留几何 traversal、只保留 soft reflection 三版对照，判断“糖果半透明感”来自材质层，街区尺度、重复节奏和挖槽来自空间细分层。
+- 第七阶段写学习路径。把它和 `Cubic Dispersal` 成对学习：一个看细分造型，一个看 cell 边界辅助 traversal 和完整材质整合。
 
 ## 质量审计记录
 

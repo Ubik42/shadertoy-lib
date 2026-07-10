@@ -64,6 +64,37 @@ Image pass 把 Buffer D 的 x 通道当高度场。它读取 3x3 邻域构造多
 - 这条说明“视觉材质”可以来自数值场，不一定来自真实物理模型。
 - 若后续做本地 renderer 回归，必须保证多 buffer 顺序和 mipmap 采样一致。
 
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、法线、阴影、AO 与基础光照。难度 5，定位：参考样本。
+
+学习说明：
+
+一个多 buffer 曲率驱动流动纹理。它在反馈场中估计离散曲率来控制 advection，再用拉普拉斯和 Poisson 卷积生成高度场，最终以抗锯齿 bump normal 和 GGX 高光渲染成红色缎面。
+
+学习要点：
+- 曲率可以从邻域角度亏损近似得到，并直接反馈到流动速度里。
+- 用独立 pass 解拉普拉斯/Poisson 场，能把模拟逻辑和最终材质 shading 分开。
+- 对 bump normal 的 3x3 组合做加权平均，可以减少高频高度场在 specular 中的闪烁。
+
+练习方向：
+- 第一阶段按 pass 拆调试。Buffer B 显示位置/状态场，Buffer A 显示曲率反馈速度，Buffer C 显示 laplacian，Buffer D 显示 Poisson 平滑高度场，Image 只做材质化；先确认数据链路。
+- 第二阶段只做基础位置场。用 simplex noise 初始化 Buffer B，只开启 gaussian blur 和 `TIMESTEP` 推进，显示长度、方向和边界；确认状态不会因为向量长度爆掉而失控。
+- 第三阶段实现曲率反馈。用 12 个邻域方向计算角度亏损 `gcurve`，把曲率反馈到 advection；分别显示无曲率、弱曲率、强曲率，观察普通烟雾如何转成缎面褶皱。
+- 第四阶段拆拉普拉斯和 Poisson。单独调 Buffer C 的 laplacian，再调 Buffer D 的 11x11 Poisson kernel，比较未经平滑的高频场、过平滑场和可用于材质的高度场。
+- 第五阶段做高度到材质的过渡。Image pass 对 Buffer D 做 3x3 bump normal 抗锯齿、mipmap occlusion、GGX 高光和红色缎面调色；比较只有高度场、只有法线、完整缎面材质三版。
+- 第六阶段测试反馈稳定性。改变曲率权重、TIMESTEP、Poisson kernel、mipmap level 和 reset，记录爆白、黑场、纹理锁格、specular 闪烁和褶皱过密的边界。
+- 第七阶段与其他反馈场对照。把 Satin Flow 和 Vein Melter、Curling Smoke、reaction-diffusion 对比，标出状态通道、邻域算子、反馈方式和最终材质化差异。
+- 最后把它定位为曲率驱动流动纹理：PBR/GGX 是最终高光层，不是主分类；核心是反馈状态、曲率 advection、Poisson 高度和抗锯齿 bump。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是多 buffer 数值纹理和材质化结合的高级样本，应放在 feedback、邻域算子、laplacian/Poisson 和 bump normal 之后学习。
+- 前端必须按 pass 展示：Buffer B 位置场、Buffer A 曲率反馈速度、Buffer C laplacian、Buffer D Poisson 高度、Image GGX 缎面高光。
+- 技术亮点：它不是布料模拟，而是让数值场产生褶皱高度，再用 GGX 和抗锯齿 bump normal 伪装成缎面材质。
+- 参数风险：TIMESTEP、曲率权重、Poisson kernel、mipmap 和 reset 状态都影响稳定性，页面应保留“稳定/爆白/锁格/闪烁”案例。
+- 前端展示建议：做成“曲率流动纹理实验页”，用 pass tabs 和调试通道解释数据如何从反馈状态变成红色缎面高光。
+
 ## 质量审计记录
 
 - 审计日期：2026-07-08

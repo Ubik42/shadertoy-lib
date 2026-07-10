@@ -46,11 +46,45 @@ deep_status: reviewed_visual_and_code
 
 这类写法很适合讲 demoscene 中的经验式渲染：它并不物理正确，但把路径、距离、辉光、反射和 tonemap 绑得很紧，视觉冲击强。教学时要提醒副作用的风险：法线差分会多次调用 `map`，如果不重置或控制 `lights`，调试会变复杂。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 拆一个无副作用版本，把 distance 和 glow contribution 分开讲。
 - 和 `Tunnel Cable` 对照：两者都是路径隧道，但一个重霓虹反射，一个重噪声洞壁和条带。
 - 记录 `tanh` 曝光压缩和红蓝通道权重如何决定最终色彩。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线。辅助关联：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体。难度 3，定位：核心样本。
+
+学习说明：
+
+一个极简霓虹隧道 raymarch shader。它沿弯曲路径飞行，在周期盒状隧道中放置两条发光曲线，用全局光累积和一次反射 march 生成强烈红蓝高光。
+
+学习要点：
+- `P(z)` 沿 z 定义弯曲路径，相机、隧道中心和红蓝发光曲线都围绕同一轨迹组织。
+- `map` 同时返回场景距离并通过全局 `lights` 累积发光曲线贡献，是强效果但高副作用的 demoscene 写法。
+- 主 march 每一步都把 `lights` 和 `1/max(s,.01)` 累加进颜色，体积辉光来自沿路积分而不只是命中点。
+- 命中后沿反射方向再 march 一次，把同一套红蓝发光结构折进金属隧道表面。
+- `tanh` 曝光压缩和红/蓝通道权重决定最终霓虹色，物理正确性让位于视觉冲击。
+
+练习方向：
+- 第一阶段实现共享路径。写 `P(z)` 弯曲路径，并让相机、look-at、隧道中心和发光曲线共享它；输出相机相对路径的偏移，确认前进时空间不会漂移或撞墙。
+- 第二阶段重写无副作用 `map`。把 distance 和 glow contribution 分离，做一个教学版，避免法线差分、阴影采样和反射采样重复污染全局 `lights`。
+- 第三阶段搭隧道与光线。加入周期盒状隧道墙和两条随 `sin(p.z)` 摆动的红蓝发光曲线，沿主 march 累积体积辉光。
+- 第四阶段拆辉光来源。分别显示表面命中色、步进 glow、命中点 glow 和最终混合结果，理解体积辉光来自沿路积分而不只是命中点。
+- 第五阶段加入反射 march。命中隧道表面后沿反射方向再 march 一轮，比较无反射、一次反射和低步数反射的金属霓虹差异，记录反射步数和发光累积成本。
+- 第六阶段调曝光与色彩。调 `tanh` 曝光压缩、红蓝通道权重和暗部提升，记录视觉冲击来自经验式辉光、反射和曝光压缩，不代表物理守恒照明。
+- 第七阶段做副作用排查。分别在法线差分、反射 march 和阴影查询时禁止 glow 累积，观察画面变化，帮助理解全局 `lights` 为什么容易让 debug 和扩展失控。
+- 第八阶段做路径主题替换。保持 `P(z)` 和辉光积分类似，改成青色数据隧道、红色血管通道或金属电缆井，观察路径同步与步进辉光的通用性。
+- 第九阶段做对照学习。和 Tunnel Cable、Neon World 对照：本例重点是路径同步、march 内辉光和全局副作用重构，适合拆出更干净的无副作用版本。
+
+## 学习拆解与前端展示补充
+
+- 增加 path-synchronized tunnel viewer。显示 `P(z)` 曲线、相机位置、隧道中心、红蓝发光线位置和相机相对路径偏移。
+- 做 distance-glow separation panel。把教学版 `map` 拆成 distance、red/blue glow contribution、`lights` 副作用和 `1/max(s,.01)` 步进辉光四层。
+- 建 reflection-march debugger。显示首次命中点、法线、反射方向、50 步反射 march、二次 glow 累积和无反射/一次反射对照。
+- 做 side-effect audit。对法线差分、阴影查询、反射 march 分别开关 glow 累积，展示全局 `lights` 为什么会让扩展和调试变复杂。
+- 前端展示建议：提供 P(z) path overlay、distance/glow split mode、red-blue cable debug、reflection raymarch trace、tanh exposure controls、global-side-effect warning、license-unknown badge 和“霓虹隧道经验式渲染非物理照明”提示。
 
 ## 质量审计记录
 

@@ -47,11 +47,46 @@ mandelbulb_ 是 Mandelbulb 距离估计和保守追踪的核心样本。它应�
 
 着色层用法线差分、soft shadow、sun/sky/back light、specular 和 orbit trap 调色，把几何细节读出来。教学手册应提醒它的许可为 CC BY-NC-SA 3.0，适合学习和标注来源，不适合作为商业模板直接复制。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中和 Mandelbulb、Fractal Explorer、Kleinian Seahorse 对照，整理“距离估计分形”的共性。
 - 可补 `dr` 导数和 `0.5*log(r)*r/dr` 的概念解释。
 - 前端标签建议增加 mandelbulb-DE、orbit-trap、noncommercial-license。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：法线、阴影、AO 与基础光照、性能、压缩表达、Code Golf 与 Demoscene 技巧。难度 4，定位：核心样本。
+
+学习说明：
+
+一个经典 power-8 Mandelbulb shader。它用球坐标幂迭代和导数估计距离，用保守的 overshoot/误差追踪寻找分形表面，再通过轨道陷阱值、软阴影和多方向光照渲染出青蓝暗红的复杂分形雕塑。
+
+学习要点：
+- 这篇是 power-8 Mandelbulb distance estimation 核心样本，不是普通 SDF primitive 或 mesh 雕塑。
+- `mb` 每轮把 `z` 转成球坐标，角度乘以 `power=8`，半径取幂，再转回笛卡尔并加原始点 `p`。
+- `dr = pow(r,power-1)*dr*power + 1` 是导数累计，最终 `0.5*log(r)*r/dr` 才能估计到分形表面的距离。
+- `t0=min(t0,r)` 是 orbit trap 信息，用于把迭代轨道历史映射成表面配色。
+- `intersect` 保存最小屏幕误差的候选命中点，并用 overshoot/回退减少越过细节的问题。
+- 分形表面薄而复杂，soft shadow、背光、specular 和多方向光照是让孔洞细节可读的必要层。
+- 许可为 CC BY-NC-SA 3.0，学习书可以讲公式与来源，项目复用要遵守非商业相同方式共享。
+
+练习方向：
+- 第一阶段只实现 power-8 Mandelbulb DE。输出灰度距离、迭代次数和 escape 状态，不加 orbit trap、复杂光照或后期；先确认球坐标幂迭代能形成基本分形体。
+- 第二阶段拆迭代公式。分别显示球坐标角度、半径 `r`、角度乘 power 后的方向和回到笛卡尔后的点位；理解 `z = z^8 + p` 的三维版本不是普通坐标缩放。
+- 第三阶段可视化导数累计。单独输出 `dr`、`r`、`0.5*log(r)*r/dr`，比较关闭导数累计、错误导数和正确导数时的步长、穿透、过步进和细节安全性。
+- 第四阶段加入 orbit trap。用 `t0=min(t0,r)` 或类似轨道信息做调色，比较无 trap、单色、轨道调色、过强调色四种表面读感；明确 trap 是迭代历史，不是额外纹理。
+- 第五阶段比较追踪策略。实现普通 sphere tracing 和带最小误差/overshoot 回退的 `intersect`，对比细节漏检、薄结构抖动、相机运动稳定性和步数；分形 DE 不能完全按普通 SDF 心态处理。
+- 第六阶段逐层加入光照。添加 soft shadow、背光、specular、多方向补光和环境暗部，记录光照如何把“公式雕塑”变成可读孔洞、褶皱和深度层级。
+- 第七阶段做参数边界图。改变 power、迭代次数、bailout、相机距离、step scale 和 epsilon，记录从清晰分形到噪声、孔洞丢失、过暗和过慢的范围。
+- 最后保留 CC BY-NC-SA 3.0 边界，并说明它是 Mandelbulb DE 核心样本，不是通用 fractal explorer、mesh 雕塑或可语义化建模工具。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为 Mandelbulb distance estimation 核心页。前端要明确它不是 mesh、不是普通 SDF primitive，而是迭代和导数共同给出距离估计。
+- 公式拆解要可视化：每轮球坐标角度、power=8 后方向、半径幂、`dr` 导数累计、escape 状态和 `0.5*log(r)*r/dr` 距离值。
+- 追踪策略要对照：普通 sphere tracing、最小屏幕误差保存、overshoot 回退、不同 epsilon/step scale 下的细节漏检和抖动。
+- Orbit trap 和光照要分开：`t0` 通道调色、法线、soft shadow、背光、specular、多方向补光逐层开关，让孔洞和鳞片细节可读。
+- 前端展示建议：做成“Mandelbulb DE 实验台”，包含迭代公式视图、`dr`/距离热图、追踪误差对照、orbit trap 材质、参数边界图和 CC BY-NC-SA 3.0 授权提示。
 
 ## 质量审计记录
 

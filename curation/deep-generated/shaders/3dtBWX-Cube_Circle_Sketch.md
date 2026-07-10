@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000124-3dtBWX-Cube_Circle_Sketch
 thumbnail: assets/love-top-1000/000124-3dtBWX-Cube_Circle_Sketch/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_2d_isometric_cube_circle_pencil_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -113,6 +112,39 @@ normal 的 xy 按 cube 角度旋转，再和光方向点乘得到 diffuse。虽�
 最值得讲的是绘制顺序和遮挡。12 个立方体沿圆环排列，`prevD` 用前一个六边形的距离场裁掉当前形状的一部分，从而避免相邻 cube 的边缘互相穿插。这是 2D 距离场里模拟图层深度的手工办法，适合固定构图插画，不等价于 3D z-buffer。
 
 风格化层让它从干净矢量图变成纸面草图。小尺度 `fbm` 扰动线条，大尺度 `fbm` 让纸面起伏；背景网格、guide line、面内 hatch、`pencil()` 噪声覆盖和纸张颗粒共同形成技术图质感。教学练习可以依次关闭 `pencil`、关闭 face normal、关闭 `prevD`，学习 3D 感、遮挡和纸面质感分别来自哪一层。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染。辅助关联：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、SDF 基元、布尔组合与 Raymarching。难度 4，定位：核心样本。
+
+学习说明：
+
+一个纯 2D 的等轴测立方体环素描 shader。它把 12 个六边形放在圆周上，每个六边形内用三块四边形 SDF 表示立方体面；通过手工遮挡、面 normal 伪光照、圆形辅助线、方格纸背景、fbm 线条扰动、铅笔 hatch 和纸张颗粒，复刻数学几何稿的纸面质感。
+
+在学习地图里，它是“2D SDF 也能画出 3D 结构感”的案例。它说明等轴测图形的深度感可以来自面分割、颜色、遮挡和线条，而不一定需要真实相机。
+
+学习要点：
+- 等轴测立方体可由一个六边形和三块四边形面组成，不需要真实 cube mesh 或 raymarch。
+- 2D SDF 绘制时，遮挡顺序可以通过距离场裁切模拟；`prevD` 这种手工遮挡适合固定插画构图。
+- 固定面 normal 能给 2D 几何带来足够的 3D 感，面分割、明暗和颜色比真实相机更重要。
+- 小尺度 fbm 负责线条不直，大尺度 fbm 负责纸面起伏；两层扰动共同制造手绘感。
+- 方格纸、guide line、纸张颗粒和 hatch 是技术稿风格的关键层，应和几何层分开调试。
+
+练习方向：
+- 第一阶段画单个等轴测 cube。用 `sdHexagon` 做外轮廓，再用三块 `sdPoly4` 做三个可见面，单独输出外轮廓距离、face mask 和边界线。先证明没有真实 3D 几何也能画 cube。
+- 第二阶段加入固定面法线。给三块面分配伪 normal 和光照，比较同色无光照、分面配色、伪光照三版 3D 感。记录深度感主要来自面分割、明暗和边线。
+- 第三阶段排布圆环遮挡。把 12 个 cube 沿圆周摆放，每个 cube 旋回局部坐标绘制，再用前一个 cube 的距离场裁切当前 cube。输出遮挡 mask，理解 `prevD` 是固定构图的手工深度顺序。
+- 第四阶段逐层加入纸面风格。方格纸、圆形 guide line、小尺度 fbm 线条扰动、大尺度纸面起伏、`pencil` hatch 和纸张颗粒逐层开启，保存矢量图到草图的过渡。
+- 第五阶段做贡献消融。分别关闭 `prevD` 遮挡、关闭 face normal、关闭 pencil 纹理、关闭纸张噪声，复盘 2D 图形里的 3D 感、遮挡感和纸面感各来自哪一层。
+- 第六阶段做几何替换。把 cube 换成等轴测圆柱、三棱柱或台阶块，保持同样的圆环排布和纸面风格，观察哪些代码是“等轴测形体语言”，哪些只是当前立方体轮廓。
+- 第七阶段做排版练习。改变 cube 数量、圆环半径、辅助圆线粗细和网格纸比例，判断技术稿读感来自几何重复还是背景工程图符号。
+- 第八阶段写边界。说明遮挡顺序只适合当前圆环固定构图，不是通用 z-buffer；铅笔效果是经验噪声覆盖，不是真实笔触模拟。
+
+- 增加单 cube 构造面板。显示 `sdHexagon` 外轮廓、三块 `sdPoly4` face mask、边线距离和六边形顶点编号，先把 3D 感拆回纯 2D SDF 形状。
+- 做遮挡顺序调试。逐个显示 12 个 cube 的圆周位置、局部旋转坐标、`prevD` 裁切 mask 和相邻 cube 穿插错误对照，说明它是固定构图图层裁切，不是 z-buffer。
+- 建伪光照与风格消融。并排比较同色面、固定 face normal 光照、彩虹配色、关闭 pencil、关闭纸张噪声、关闭 grid/guide line 的结果。
+- 做纸面扰动 inspector。显示小尺度 fbm 线条扰动、大尺度纸面起伏、hatch 噪声、纸张颗粒和最终 gamma，区分几何层与非真实感渲染层。
+- 前端展示建议：提供 isometric-face SDF viewer、ring-occlusion mask debugger、fake-normal lighting compare、pencil/paper layer toggles、style-ablation strip 和“纯 2D 技术草图非真实 3D 几何”提示。
 
 ## 质量审计记录
 

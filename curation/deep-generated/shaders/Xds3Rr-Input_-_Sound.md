@@ -57,11 +57,37 @@ deep_status: reviewed_visual_and_code_audio_contract
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：音频输入是本工程前端支持的关键能力，且该 shader 是 Shadertoy 声音纹理契约的最小、最清晰样本。
+- 入库理由：音频输入是本工程前端支持的关键能力，且该 shader 是 Shadertoy 声音纹理契约的最小、最清晰样本。
 - Pass / 状态结构：单 Image pass，输入 music texture ch0。横坐标映射到 0..511 的 `tx`，`texelFetch(iChannel0, ivec2(tx,0),0)` 读取 FFT，`texelFetch(iChannel0, ivec2(tx,1),0)` 读取 waveform；FFT 驱动颜色柱带，waveform 用 `abs(wave-uv.y)` 画成曲线。
 - 资源判断：没有模型、普通贴图或外部几何资源；依赖一个 mp3 music 输入，本地 metadata 已记录该 music 资源存在。
-- 当前预览问题：黑底/横带是缺少有效 music texture 的预期退化，不代表 shader 失败。
-- 后续排查动作：为 audio 支持补固定正弦、扫频和脉冲三种测试输入，导出 row0 FFT 与 row1 waveform 对照；知识库可以拆“Shadertoy 512x2 audio texture contract”“texelFetch discrete audio sampling”“audio tutorial classification”三个条目。
+- 预览边界：黑底/横带是缺少有效 music texture 的预期退化，不代表 shader 失败。
+- 调试建议：为 audio 支持补固定正弦、扫频和脉冲三种测试输入，导出 row0 FFT 与 row1 waveform 对照；知识库可以拆“Shadertoy 512x2 audio texture contract”“texelFetch discrete audio sampling”“audio tutorial classification”三个条目。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制。辅助关联：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿。难度 1，定位：教程样本。
+
+学习说明：
+
+一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为 waveform，并把频谱转成彩色竖条，把 waveform 叠成白色曲线。适合学习 Shadertoy 音频输入契约、`texelFetch` 离散采样和最小音频可视化结构。
+
+学习要点：
+- 声音输入要按固定纹理布局理解：row 0 是频谱，row 1 是波形。
+- texelFetch 比普通 texture 更适合读取这种离散输入数据。
+- FFT 频谱适合做能量驱动，waveform 适合做示波器式曲线，两者不要混成一个含义。
+- 本地 viewer 如果没有接入 music texture，可以先用合成正弦/扫频填充 512x2 纹理来验证 shader 逻辑。
+
+练习方向：
+- 构造一张 512x2 测试音频纹理：第 0 行填扫频 FFT，第 1 行填正弦 waveform，用它验证本地 viewer 的 music channel。这个练习的目标不是做复杂视觉，而是确认 Shadertoy 音频输入约定是否被本地渲染器正确模拟：纹理宽度、行号、采样方式和数值范围都要对齐。
+- 用 `texelFetch(iChannel0, ivec2(tx,0),0)` 读取频谱，单独画 512 个离散柱。这里应避免普通 `texture` 的线性插值，因为 FFT bin 是离散频段，不是连续图片。可以把每 16 个 bin 的平均值输出成不同颜色，帮助理解低频、中频、高频的分布。
+- 用 `texelFetch(iChannel0, ivec2(tx,1),0)` 读取 waveform，画一条示波器白线，并测试振幅归一化。waveform 更接近时间域波形，适合做震动、描边、示波器、屏幕撕裂等效果；FFT 更适合做节拍、能量柱、频段驱动的颜色或几何变化。
+- 做三个实用扩展：低/中/高频积分、峰值保持、时间平滑。低频积分可以驱动全局缩放或爆闪，中频适合驱动图案复杂度，高频适合驱动细小抖动。峰值保持让节拍更有视觉记忆，时间平滑则避免输入噪声让画面高频闪烁。
+- 在前端缺少 music texture 时显示明确 fallback，例如“未加载音频，正在使用合成测试纹理”，而不是把黑底横带当作 shader 渲染失败。对知识库来说，这个 shader 应标记为音频 API 教学样例：视觉本身很简单，但它定义了后续音乐可视化 shader 的输入基础。
+- 增加 audio texture inspector。直接显示 512x2 原始纹理、row 0 FFT、row 1 waveform、当前 `tx`、采样值和归一化范围，作为前端音频支持的基准页。
+- 做 `texelFetch` vs `texture` 对比。离散读取、线性插值读取、错误 y 坐标读取三版并排，说明为什么音频纹理不能当普通图像采样。
+- 建合成输入测试集。正弦、扫频、脉冲、低频鼓点四种生成器对应 FFT/waveform 样张，方便本地无 musicstream 时验证逻辑。
+- 做音频能力状态卡。标出 music、musicstream、mic、sound pass、fallback 的当前支持情况，避免用户把输入缺失误判为 shader 分析错误。
+- 前端展示建议：提供 audio texture table、FFT/waveform split、synthetic input selector、sampling mode compare、capability badges 和“API tutorial”标签。
 
 ## 质量审计记录
 

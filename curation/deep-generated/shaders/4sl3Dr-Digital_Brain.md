@@ -46,11 +46,41 @@ Digital Brain 是“程序纹理如何被读成科技网络”的清晰样本。
 
 这篇适合讲“如何把抽象噪声定向成设计语言”。网络感来自距离度量和边界提取，电子感来自高频移动层，屏幕感来自暗底、vignette 和幂次颜色。复用时可以把 Voronoi 层单独做成材质节点，用于 UI 背景、全息纹理或科幻表面，但不要期望它表达真实连接拓扑。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中和 Hexagonal Maze Flow、Circuit 类 shader 对照，整理“Voronoi 网、六边形网、电路线”的不同生成逻辑。
 - 可补一个距离度量对比图：Euclidean、Manhattan、Chebyshev 对科技感的影响。
 - 前端标签应强调 Voronoi network、tech texture、procedural glow。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线。难度 2，定位：核心样本。
+
+学习说明：
+
+一个 Voronoi 科技网络纹理。它用 Chebyshev Voronoi 的距离差生成矩形细胞边界，再叠加多频八度、时间移动的小尺度 Voronoi 和闪烁强度，把抽象噪声塑造成类似电子脑/神经电路的发光图案。
+
+学习要点：
+- `nearest2 - nearest1` 的 Voronoi 距离差天然在细胞边界处变小，经过反向 smoothstep 后就能得到发光线网。
+- Chebyshev 距离让细胞边界更方、更像电路板；换成 Euclidean 会更像泡沫或生物细胞。
+- 低频 Voronoi 负责大网络结构，高频移动 Voronoi 叠在边界上，形成“电子沿网络流动”的错觉。
+- `flicker` 和噪声强度控制让线网不是静态贴图，而是有轻微电流闪烁。
+- 用输入纹理采样得到 RGB 幂次指数，再对灰度强度 `v` 做 `pow`，能把单通道网络变成蓝白科技发光。
+
+练习方向：
+- 实现 Chebyshev Voronoi，并分别显示最近距离、次近距离和 `nearest2 - nearest1` 边界差，确认发光线网来自二阶距离差。边界线不是手动画的连线，而是两个最近特征点竞争区域的距离差；距离差越小，越接近 cell 交界。
+- 对比 Euclidean、Manhattan、Chebyshev 三种度量，观察同一 Voronoi 在生物细胞感、城市街区感和电路板感上的区别。Chebyshev 会让边界更方、更矩形化，因此更像电路、数字网络或城市块；欧氏距离则更像泡沫和细胞。
+- 叠加三层不同频率的 Voronoi：低频负责大网络结构，中频负责分叉细节，高频随时间平移并只在低频边界附近发光。多尺度结构能让单一 Voronoi 图案从静态分块变成有层次的科技网络。
+- 加 `flicker`、噪声强度和移动电子层，让线网从静态技术纹理变成带轻微电流感的“数字脑”背景。闪烁和移动层只改变能量表现，不代表真实电信号或图数据；这一点要在分类里写清。
+- 用不同 RGB 幂次、蓝白调色和 vignette 映射同一强度图，练习把抽象距离场转成科技 UI 背景，同时记录它不是真实图结构。它适合做 digital brain / circuitry 视觉语言，不应归为 AI 模型、神经科学或真实电路拓扑。
+- 做距离度量矩阵：横轴 Euclidean、Manhattan、Chebyshev，纵轴低频/中频/高频层，组合成九张小图。这个矩阵能让“为什么它像数字网络”从感觉变成可比较的设计选择。
+- 做电子层调试：只显示移动高频层、只显示低频边界、显示二者相乘后的亮点。所谓 moving electrons 是局部强度调制，不是真实粒子沿边追踪。
+- 做 UI 背景迁移实验：把它放进仪表盘背景、全息面板、科幻地面材质三种容器，分别降低对比度和动画强度。程序纹理如果用于界面，必须让信息可读性优先于发光强度。
+- 增加 Voronoi-metric inspector。切换 Euclidean、Manhattan、Chebyshev，显示最近距离、次近距离、`nearest2-nearest1` 边界差和网络形态变化。
+- 做 octave-network layer 面板。分别展示低频大结构、中频细节、高频 moving-electron 层、flicker 和各层相乘/相加后的强度。
+- 建 glow-color mapping 调试。显示灰度强度 `v`、输入纹理采样得到的 RGB 幂次指数、`pow(v, cexp.rgb)` 和蓝白发光调色。
+- 做“真实图结构”边界说明。对比 Voronoi 纹理、真实节点边列表、粒子沿边运动和电路拓扑数据，避免误归类为 AI/脑科学/真实电路。
+- 前端展示建议：提供 distance-metric comparison、Voronoi boundary-difference viewer、octave/electron layer toggles、glow-power color panel、UI readability presets 和“Voronoi 科技纹理非真实神经网络/电路拓扑”提示。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000140-csscD4-Voxel_Terrain_Minmax_Traversal
 thumbnail: assets/love-top-1000/000140-csscD4-Voxel_Terrain_Minmax_Traversal/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_texture_input
-draft_source: curation/generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md
 ```
 
 ## 视觉判断
@@ -73,7 +72,7 @@ Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minm
 - 算法理解成本高，重点不在“复制视觉”，而在理解 minmax mip 层如何驱动 traversal。
 - 如果要迁移到普通 WebGL/Three.js 工程，建议把 cubemap 数据结构重做成明确的 2D texture array 或多张纹理，调试会更直观。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 用本地渲染器确认 cubemap face/mipmap 生成链路是否和 Shadertoy 一致。
 - 画一张 `Cube A -> Image.trace -> shade` 的数据流图，便于后续 AI 检索时快速定位核心算法。
@@ -87,11 +86,35 @@ Image pass 的 `trace` 是核心学习点：从较粗 LOD 出发，用当前 cel
 
 教学上它和 `Desert Passage II` 可以组成“cubemap 不是只能做环境贴图”的专题：一个缓存表面函数，一个缓存地形 minmax 层。迁移到普通工程时更建议用 2D texture array 或显式 mip texture 管理数据，调试比 cubemap hack 更直观。它的难点在 LOD 下降/上升状态机，手册应配伪代码和数据流图。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md`
-- Local folder: `assets/love-top-1000/000140-csscD4-Voxel_Terrain_Minmax_Traversal`
-- Thumbnail: `assets/love-top-1000/000140-csscD4-Voxel_Terrain_Minmax_Traversal/thumbnail.jpg`
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：地形、山谷、沙漠与自然场景、高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
+
+学习说明：
+
+Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minmax mipmap/quadtree traversal 加速体素地形求交的复杂地形 shader。画面上是块状峡谷、草地、蓝天和云，但知识库里更值得索引的是它的数据组织方式：cubemap 不只是环境贴图，而是承载高度、标记和层级 minmax 的查询结构。它适合作为“体素地形加速结构”“高度场转体素渲染”“cubemap 作为 GPU 数据容器”的重点案例。
+
+学习要点：
+- 把高度场和 mip/minmax 信息编码到 cubemap face 中，绕开普通 2D texture mip 结构不方便存自定义层级数据的问题。
+- 先用粗 LOD 做“可能命中”判断，再逐级细分到 voxel/cell 级别，可显著减少地形 ray traversal 的无效步进。
+- 在高度场之上叠加 getVoxel 和 intersectObject，可以把连续高度图转成块状地形、草、特殊物件等混合表达。
+- 体素 AO 可以用邻接块占用情况快速估计，比纯法线/噪声 AO 更贴合块状地形边缘。
+
+练习方向：
+- 第一阶段只做数据容器。把基础高度、特殊块标记、占用状态和 minmax mip 层编码进 cubemap 或多张纹理，逐层画出 face、LOD、height/max 值和标记调试图。先确认 GPU 数据结构可读，再写 traversal。
+- 第二阶段实现寻址工具。复刻或重写 `cubePosToUV`、`cubeUVToPos`、LOD 采样、nearest 采样和 face 选择，做坐标往返一致性测试。这个阶段把 cubemap 当数据容器理解，而不是环境贴图。
+- 第三阶段写 minmax traversal 状态机。`trace` 从粗 LOD 开始，用当前 cell 的 minmax 高度判断是否可能命中；有命中风险则下降 LOD，确认空区域则跨过 cell 并回升。给每个像素输出当前 LOD、下降次数、回升次数和跨 cell 次数。
+- 第四阶段接体素表达。命中后再调用 `getVoxel`、`intersectObject`、voxel AO 和材质分支，把高度场变成块状地形、草和局部物件。练习时保持“加速结构、体素表达、最终着色”三层开关独立。
+- 第五阶段和普通高度场 march 对照。用相同地形跑固定步长/普通 sphere march/minmax traversal 三版，记录空跑步数、命中稳定性、近景细节和远景速度。这样能看清层级信息跳过空空间的价值。
+- 第六阶段写迁移方案。文档中说明 Shadertoy cubemap hack 适合展示，但工程中更建议显式 2D texture array、多纹理 mip 或 compute 预处理。配一段 LOD 下降/上升伪代码和 Cube A -> Image 数据流图。
+
+## 学习拆解与前端展示补充
+
+- 增加 cubemap-data-container viewer。显示 Cube A 各 face、基础高度、特殊标记、min/max LOD 层、`cubePosToUV/cubeUVToPos` 往返和采样 LOD。
+- 做 minmax-traversal state panel。逐像素输出当前 LOD、cell 边界、可能命中判断、下降 LOD、跨 cell、回升 LOD 和总 traversal 次数。
+- 建 terrain-expression split。分层显示高度场命中、`getVoxel` 块状化、`intersectObject` 草/特殊物件、voxel AO、纹理材质和假云/雾。
+- 做 migration-design notes。对比 Shadertoy cubemap hack、2D texture array、多纹理 mip、compute 预处理四种工程化数据结构选择。
+- 前端展示建议：提供 CubeA-to-Image graph、LOD minmax debug, traversal path overlay、voxel/AO/material toggles、fixed-march-vs-minmax comparison、resource completeness warning、license-unknown badge 和“cubemap minmax 体素地形遍历非普通高度场 march”提示。
 
 ## 质量审计记录
 

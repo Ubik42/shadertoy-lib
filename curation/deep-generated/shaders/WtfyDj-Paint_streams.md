@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000621-WtfyDj-Paint_streams
 thumbnail: assets/love-top-1000/000621-WtfyDj-Paint_streams/thumbnail.jpg
 render_sample: artifacts/render-samples/WtfyDj-Paint_streams.png
 deep_status: reviewed_visual_and_code_conservative_paint_streams_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -79,11 +78,37 @@ Buffer A 调 `Reintegration`，把上一阶段的粒子重新分配到当前网�
 
 学习迁移时，不要只记“两个彩色注入口”。真正可复用的模式是：把状态打包进 feedback buffer；用 reintegration 负责守恒输运；用独立 simulation pass 改速度；用独立 render pass 把密度/属性场转成材质。这个结构可以迁移到墨水、水彩、沙粒、烟雾边界、黏液和屏幕空间粒子系统，但调试时必须先看中间状态，否则很难分清是物理更新错了，还是最后的高光/alpha 映射错了。
 
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：进阶样本。
+
+学习说明：
+
+一个像素粒子追踪的保守颜料流 shader。它把每个像素当作一个 virtual particle 的存储槽，用 `encode` / `decode` 在 RGBA buffer 里保存粒子局部位置、速度、质量和颜色身份；Buffer A 通过邻域 reintegration 把移动后的粒子贡献重新分配回网格，Buffer B 根据压力、重力、鼠标和边界推进速度并持续注入两股颜料，Buffer C 把粒子卷积成密度场，Image 再从密度梯度生成法线、高光、半透明和橙蓝混色。
+
+在学习地图里，它应当放在“反馈模拟中的守恒式输运”分支。它比普通 reaction-diffusion 或噪声流线更接近一个可解释的模拟器：状态是什么、如何移动、如何守恒、如何渲染，都能在 pass 边界上看清楚。
+
+学习要点：
+- 用 encode/decode 把粒子位置和速度塞进 RGBA float buffer。
+- 每个像素一粒子，可以把粒子系统和屏幕网格合并。
+- 注入口只需在模拟 pass 中覆盖局部状态，就能持续产生流。
+- 渲染 pass 单独从密度梯度做法线/高光，模拟和视觉可以解耦。
+
+练习方向：
+- 第一阶段显示粒子状态。分别输出 `P.M.x` 密度、`P.V` 速度、`P.M.y` 颜色身份和 emitter mask，确认两个颜料注入口与状态布局正确。
+- 第二阶段验证状态打包。单独测试 `encode/decode`、`getParticle/saveParticle`，用固定粒子写入再读取，避免把打包错误误判成流体算法问题。
+- 第三阶段实现守恒重积分。Buffer A 做 5x5 reintegration，用 `distribution` 把移动后的粒子贡献投回网格，并和普通颜色 advection 对比质量损失、空洞和扩散。
+- 第四阶段拆模拟力。Buffer B 中分别开关压力、重力、边界法线、鼠标拖拽和 emitter 覆盖，观察颜料下落、堆积、反弹、卷入和边界厚度来自哪一项。
+- 第五阶段拆渲染材质。Buffer C 卷积密度，Image 由密度梯度生成法线、高光、半透明和橙蓝混色；对比模拟状态正确但材质关闭、材质好看但状态错误两种情况。
+- 第六阶段做质量守恒检查。统计每帧总密度或在局部区域做近似积分，对比 reintegration、普通 advection 和强扩散版本的质量变化。这个检查能把“颜料看起来流动”提升到“状态输运可解释”。
+- 第七阶段做演化时间对照。保存注入初期、稳定流、堆积厚层和鼠标扰动后的画面，说明本地样张和源站缩略图只是不同 settle 阶段。前端预览应明确 feedback warm-up。
+- 第八阶段写系统边界。归入反馈 buffer 中的守恒式粒子输运，不是普通颜色 advection、严格 SPH 或 Navier-Stokes；前端提示反馈模拟随时间演化，并保留状态打包/渲染解耦的教学重点。
+
 ## 质量审计记录
 
 - 审计日期：2026-07-08
 - 审计结论：本条目已完成视觉、源码与教学质量审计，可作为“feedback buffer 中的守恒式粒子输运 / 颜料流”高级案例进入教学手册。
-- 视觉定位：源站缩略图显示充分展开后的橙蓝颜料堆积，本地 render sample 是早期两条流刚注入的状态；两者不冲突，前端应提示这是反馈模拟随时间演化的不同阶段。
+- 视觉定位：源站缩略图显示充分展开后的橙蓝颜料堆积，本地样张是早期两条流刚注入的状态；两者不冲突，前端应提示这是反馈模拟随时间演化的不同阶段。
 - 技术定位：Common 的 `particle`、`encode` / `decode`、`Reintegration`、`Simulation` 是主线。Buffer A 做重积分回网格，Buffer B 做压力/重力/边界/注入口，Buffer C 卷积密度，Image 做厚度、高光和橙蓝混色。
 - 学习边界：它不是普通颜色 advection，也不是严格 SPH/Navier-Stokes。教学重点是“状态打包 + 质量守恒式输运 + 渲染解耦”。
 - 练习建议：先显示 `P.M.x` 密度，再显示 `P.V` 速度，最后恢复 Image 高光；改变两个 emitter 的位置和 `fluid_rho`，观察颜料堆积和边界厚度变化。

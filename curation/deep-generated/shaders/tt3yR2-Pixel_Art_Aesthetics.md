@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000122-tt3yR2-Pixel_Art_Aesthetics
 thumbnail: assets/love-top-1000/000122-tt3yR2-Pixel_Art_Aesthetics/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_3d_to_pixel_art_crt_deep
-draft_source: curation/generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md
 ```
 
 ## 视觉判断
@@ -125,6 +124,31 @@ Pixel Art Aesthetics 是一个把 3D 解析几何转译成手绘像素艺术的�
 ### 学习建议
 
 建议按 pass 学：先只显示 Buffer A，看每个通道表示什么；再打开 Buffer B，观察 outline 和 Bayer 如何改变读形；最后再加 CRT。做前端预览时最好提供关闭 CRT 的开关，否则学习者容易把显示器效果误认为像素画主体规则。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：风格化插画、海报、笔触与非真实感渲染、多 Pass 管线、反馈 Buffer 与时间累积、大型场景组织、材质 ID、模块化与镜头。难度 4，定位：核心样本。
+
+学习说明：
+
+Pixel Art Aesthetics 是一个把 3D 解析几何转译成手绘像素艺术的多 pass shader。Buffer A 只负责求交并输出材质、亮度、抖动和高光数据；Buffer B 根据邻域和调色板规则生成像素描边、离散明暗和 Bayer 抖动；Image pass 再叠加扫描线和 RGB 荫罩。它是学习“风格化不是降分辨率，而是规则化美术判断”的好案例。
+
+学习要点：
+- 风格化 pipeline 可以拆成三层：Buffer A 输出低分辨率几何信息，Buffer B 执行像素美术规则，Image pass 模拟 CRT 显示。
+- Buffer A 不急着出最终颜色，而是输出材质 ID、漫反射亮度、dither 强度和高光强度，供美术映射阶段决策。
+- 像素艺术的关键是调色板、轮廓、离散明暗和 Bayer 抖动，不只是降低分辨率。
+- 曲面用抖动表现体积，平面保持干净色块；不同几何类型应使用不同像素规则。
+- CRT scanline/slot mask 是最终显示层，应能独立关闭，避免把显示器效果误当像素美术主体。
+
+练习方向：
+- 先做低分辨率 Buffer A，只输出材质 ID、亮度、曲面标记和高光，不做最终颜色；确认像素网格、相机投影和几何语义已经固定，避免后面调色时掩盖 G-buffer 错误。
+- 在 Buffer A 中把平面、曲面、边缘、高光分别编码到不同通道，单独截图记录。这个 shader 的关键不是“把画面降分辨率”，而是先把几何信息变成可供像素画规则使用的离散语义。
+- Buffer B 用小调色板、四邻域描边和 Bayer matrix 把几何信息转成像素画；建议分别输出轮廓层、填色层、抖动层和高光层，观察每一层对最终像素风格的贡献。
+- 平面和曲面要使用不同策略：平面保持干净色块和少量边线，曲面用 dithering 表现明暗层次；如果所有表面都做平滑渐变，会变成低清 3D，而不是像素画。
+- 练习调色板替换：固定几何和亮度，只换 4 色、8 色、16 色 palette，观察画面风格如何变化；再反过来固定 palette 替换几何体，验证管线学到的是风格规则而不是固定 demo 画面。
+- CRT scanline、slot mask、屏幕曲面和暗角必须作为最后的显示器后处理层单独加入，并提供关闭开关；评估像素画规则时先关闭 CRT，否则 scanline 会遮蔽轮廓和 dithering 的真实效果。
+- 做一次分辨率扫描：低分辨率网格从 80、120、160、240 像素宽逐步变化，记录轮廓可读性和图案细节的临界点；像素画 shader 的关键参数往往是逻辑分辨率而不是屏幕分辨率。
+- 最后把文档结论写成“几何 G-buffer 到像素画规则再到 CRT 显示”的三段式管线。它不是简单 posterize，也不是只靠 CRT 滤镜制造复古感，而是用离散语义约束颜色、边线和抖动。
 
 ## 质量审计记录
 

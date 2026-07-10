@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000114-MttGz4-_SH16B_Mach_1
 thumbnail: assets/love-top-1000/000114-MttGz4-_SH16B_Mach_1/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_mach1_shortfilm_sound
-draft_source: curation/generated/shaders/MttGz4-_SH16B_Mach_1.md
 ```
 
 ## 视觉判断
@@ -65,6 +64,38 @@ Pass 结构如下：
 - 关键实现：`GetSceneState` 和 `CarInt_Update` 维护 Thrust SSC 的分段时间轴、车辆位移、速度、喷射器、尘尾和镜头；Buffer B 用 `Scene_Trace`、`Scene_GetSurfaceInfo`、`Scene_GetSurfaceLighting` 渲染沙漠、车辆、喷气、烟尘和反射，`FX_Apply`/`FX_ColDensity` 叠加速度尘雾。Buffer C 用前后相机状态做 reprojection、motion blur 和 CoC 景深，Buffer D 做低分辨率 bloom。
 - 声音系统：Sound pass 不是简单背景音乐，而是程序化引擎声。`GetMixerValues` 根据摄像机和声源位置计算左右声道距离衰减与 Doppler offset；`GetSource0Sample` 用车辆速度调制噪声/锯齿发动机音，`GetSource1Sample` 用喷射器强度调制喷气音，`FBoom` 做音爆。
 - 学习价值：适合作为“shader 内完整短片工程”的样本。后续研究多 pass 场景状态、程序镜头、车速物理、景深/运动模糊、bloom、程序音频和音画同步时优先索引。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、云、雾、烟与体积积分、纹理、Cubemap、视频与外部媒体。难度 5，定位：综合案例。
+
+学习说明：
+
+一个超音速车音画短片 shader。它用 cubemap、四个 buffer、image 后期和 Sound pass 组织 Thrust SSC 风格车辆、沙漠跑道、镜头时间轴、尾尘、景深、运动模糊、bloom 和程序合成音，展示 shader 内完成短片级音画工程的做法。
+
+学习要点：
+- 用一份 SceneState 同步车辆动力、相机剪辑、尾尘强度和音频参数，能避免音画各自漂移。
+- 把相机状态写进 buffer 的前几个像素，可让后续 pass 做 reprojection、motion blur 和景深。
+- 高速感不只靠模型移动，还要叠加低 FOV 长焦、相机抖动、深度景深、尾尘和径向/时间模糊。
+- Sound pass 可以直接复用视觉里的时间轴和物理量，生成与画面一致的发动机声、喷射声和音爆。
+
+练习方向：
+- 先画完整 pass 数据流：Cube A、Buffer B/C/D、Image、Sound 各自产生和消费哪些状态，标出相机历史、场景颜色、深度、bloom 和音频参数的路径。学习时不要从某个材质函数跳进去，先把它当成一条小型渲染管线。
+- 从 `GetSceneState` 开始追踪时间轴，标出车辆位置、速度、喷射器、尘尾、相机、FOV、光圈、抖动和 cue 如何同步；做一张关键时间点表。这个表要写清每个镜头的主视觉目标，例如起跑、提速、追车、音爆、远景尘尾。
+- 单独复刻车辆和沙漠跑道白模。先用简单 box/cylinder/轮廓 SDF 代替细节模型，输出材质 ID、法线和深度，确认机械主体、地面和天空的空间关系成立。大型短片 shader 的第一步是稳定场景组织，不是一次性追求最终后期。
+- 把相机状态写入/读取 buffer 前几个像素的逻辑单独复刻，用它驱动 reprojection、motion blur 和 CoC 景深；分别输出 velocity、CoC、历史采样位置和 rejection mask。这里是多 pass 工程价值最高的部分，后处理依赖上一帧状态而不是纯当前帧颜色。
+- 拆尾尘和高速感。分别输出尘尾密度、地面扬尘、径向模糊、时间模糊、长焦压缩和相机抖动，再做“关闭尾尘/关闭长焦/关闭后期”的对照。高速感来自多个线索叠加，模型位移只是其中之一。
+- 拆 Sound pass：用车辆速度、喷射强度、摄像机/声源距离和 Doppler offset 做发动机、喷气、音爆和左右声道衰减；导出 10 秒 WAV 做听感验证。重点看 Sound pass 如何复用视觉时间轴，而不是额外塞一段背景音乐。
+- 做质量档位实验。降低尾尘步数、关闭 bokeh、降低 motion blur 采样、简化 bloom 和去掉 Sound pass，记录画面损失与性能收益。这个练习能把大型 demo shader 转成可运行工程时的取舍讲清楚。
+- 教学中把它归为大型 shader 短片工程 capstone，不按单一水体/流体/机械模型学习；metadata music 输入不等于音乐可视化。最终笔记应围绕时间轴、状态像素、多 pass 后期和 Sound pass 同步，而不是只摘某个局部函数。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：这是 shader 内短片工程 capstone，学习入口应是时间轴、SceneState、多 pass 后期和 Sound pass，而不是单个车辆材质。
+- 前端数据流建议：用一张管线图串起 Cube A、Buffer B 主渲染、Buffer C reprojection/motion blur/CoC、Buffer D bloom、Image 合成和 Sound pass。
+- 关键运行展示：前 8 秒蓝图、沙漠高速段、音爆节点、尾尘段和远景镜头应做时间轴切片，让用户按镜头理解状态驱动。
+- 音频边界：metadata 有 music 输入槽，但视觉不是 FFT 音乐可视化；声音来自 Sound pass 程序合成，并复用车辆速度/喷射器/相机距离。
+- 前端展示建议：做成“Mach 1 短片工程页”，提供镜头时间表、状态像素查看、后期开关、Sound 波形和质量档位对照。
 
 ## 质量审计记录
 

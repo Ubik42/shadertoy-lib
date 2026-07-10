@@ -1,0 +1,37 @@
+# 技术簇规范
+
+[返回教学手册目录](../README.md)
+
+技术簇是介于“章节”和“单个 shader”之间的学习层。章节告诉你大方向，单个 shader 给你具体实现；技术簇负责把相似案例合并比较，说明先读哪个、差异在哪里、哪些误解要避免、前端应该展示哪些中间量。
+
+## 已落盘技术簇
+
+| 章节 | 技术簇文档 | 对应章节 |
+|---|---|---|
+| 水体与海面 | [water-ocean.md](water-ocean.md) | [04-natural/01-water-ocean.md](../04-natural/01-water-ocean.md) |
+| SDF 基元与组合 | [sdf-composition.md](sdf-composition.md) | [02-geometry/02-sdf-primitives-composition.md](../02-geometry/02-sdf-primitives-composition.md) |
+| 透明/折射/Fresnel | [reflection-refraction.md](reflection-refraction.md) | [03-material/02-reflection-refraction-fresnel.md](../03-material/02-reflection-refraction-fresnel.md) |
+| 音频与交互 | [audio-interaction.md](audio-interaction.md) | [05-systems/03-audio-interaction.md](../05-systems/03-audio-interaction.md) |
+| 多 Pass 与反馈 | [multipass-feedback.md](multipass-feedback.md) | [05-systems/01-multipass-feedback.md](../05-systems/01-multipass-feedback.md) |
+| Hash/噪声/fBM/域扭曲 | [noise-fbm-domain-warp.md](noise-fbm-domain-warp.md) | [01-foundation/03-hash-random-noise.md](../01-foundation/03-hash-random-noise.md) |
+| 云雾烟与体积积分 | [clouds-volume.md](clouds-volume.md) | [04-natural/03-clouds-fog-volume.md](../04-natural/03-clouds-fog-volume.md) |
+| 地形、高度场与自然场景 | [terrain-heightfield.md](terrain-heightfield.md) | [04-natural/02-terrain-landscape.md](../04-natural/02-terrain-landscape.md) |
+
+## 固定字段
+
+每个技术簇尽量包含：
+
+- 学习问题：这个簇解决什么。
+- 最小案例：最适合初学者打开的 shader。
+- 标准案例：最能代表该技术的 shader。
+- 变体案例：另一种实现路径。
+- 边界案例：容易误分或容易误解的 shader。
+- 常见误解：需要主动纠正的概念。
+- 练习路线：从复刻到改写。
+- 前端展示建议：哪些中间量、pass、参数应被可视化。
+
+## 后续用途
+
+- 前端详情页可以展示“当前 shader 所属技术簇”和同簇对照。
+- AI 检索可以先命中技术簇，再返回代表案例和改写路径。
+- 自动技术标签可以用技术簇做降噪：弱相关标签折叠，核心技术前置。

@@ -43,11 +43,41 @@ Buffer A 负责真正的 raymarch。`distfunc` 先按 z 轴扭曲坐标，把平
 
 后期链值得单独讲。Buffer B/C/D 分别用 5x5 kernel 做 2、4、8 像素半径 blur，Image pass 再把原图和模糊图按 vignette 混合，并额外叠加 `texBlurred*texBlurred*0.5` 做 bloom。它是一个清楚的“主渲染 + 递增 blur + bloom 合成”的 Shadertoy 多 pass 模板。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：多 pass、异星走廊、有机 SDF、噪声 bump、rim light、bloom blur chain、vignette。
 - 教学中应把 Buffer A 的几何/材质和 B/C/D/Image 的后期流程分开。
 - 可与 Biomine、Cloudy Shapes、后处理 bloom 章节互相索引。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：核心样本。
+
+学习说明：
+
+一个多 pass 异星有机走廊。主 pass 用扭曲坐标、平面走廊和重复柱体的 SDF 平滑融合生成隧道，再用噪声 bump、rim light、雾和红绿材质塑造湿润生物感；后续 blur 链和最终 bloom/暗角让画面更像发光的外星内部空间。
+
+学习要点：
+- Buffer A 的几何核心很直接：上下平面距离形成走廊，重复椭球柱体形成有机肋骨，`smin` 把两者融合成湿润外星内部。
+- z 方向扭曲、分段旋转和纹理 heightmap 共同打破直管感，让走廊在空间和表面上都更像生物洞穴。
+- 噪声 bump、材质 mask、近相机光、rim light、specular、雾和高度雾一起塑造红绿湿润表面；它不是单靠 SDF 几何成立。
+- Buffer B/C/D 是半径递增 blur 链，Image pass 再用模糊图平方叠加 bloom，构成清楚的多 pass 后期模板。
+- 教学上应把主渲染和后期分开：先理解走廊 SDF 与材质，再看 blur/bloom 如何强化强色彩氛围。
+
+练习方向：
+- 第一阶段做基础走廊 SDF。用 `planesDistance - abs(pos.y)` 控制上下平面通道厚度，再在重复空间加入椭球柱体，用 `smin` 调整柱体与墙面的有机融合半径。先输出白模距离和材质 mask。
+- 第二阶段加入空间扭曲。按 z 做连续扭曲，再加入分段旋转或分段相位偏移，截图比较直管、平滑扭曲和分段打乱三种空间读感。走廊不应只是直管贴纹理。
+- 第三阶段接表面 height/bump。用噪声纹理或程序噪声做 heightmap 改变墙体边界，再用 bumpmap 扰动法线；输出红色柱体 mask、蓝绿色墙体 mask、高度图和扰动法线。
+- 第四阶段拆主 pass 光照。逐项打开近相机光、rim light、specular、高度雾和距离雾，确认湿润生物感来自材质/光照组合，而不是单纯几何复杂。
+- 第五阶段整理颜色语义。分别调红色肋骨、蓝绿色墙面、暗部雾和高光颜色，观察外星内部空间的情绪如何由互补色、湿润高光和局部发光组成。
+- 第六阶段搭 blur/bloom 链。建立三段递增 blur pass，把原图、低半径模糊、高半径模糊、平方 bloom 和 vignette 分层显示。后期链要和主渲染分开调。
+- 第七阶段做依赖对照。替换噪声纹理、关闭 heightmap、关闭 bump、关闭 bloom，记录哪一层最影响有机表面。它的表面强依赖噪声纹理，不是纯函数无贴图洞穴。
+- 第八阶段写模板边界。整理成“主 SDF + 纹理 height/bump + 光照雾 + 多 pass bloom”的异星走廊模板，和无贴图有机洞穴、真实生物内部建模分开。
+- 增加 organic-corridor SDF inspector。显示上下平面通道、重复椭球柱体、z 扭曲、分段旋转、`smin` 融合半径和材质 mask。
+- 做 texture-driven surface 面板。分别展示 heightmap、bumpmap、红色肋骨 mask、蓝绿墙体 mask、扰动法线和噪声纹理替换效果。
+- 建 lighting/fog 分层。单独开关近相机光、rim light、specular、高度雾、距离雾、色彩语义和最终湿润有机表面。
+- 做 blur-chain 后期图。显示 Buffer A 原图、B/C/D 三个递增半径 blur、平方 bloom、vignette 合成和关闭 bloom 的对照。
+- 前端展示建议：提供 SDF corridor/column layer viewer、height-bump texture inspector、lighting/fog toggles、multi-pass blur-chain graph、texture-dependency compare 和“有机走廊多 pass 模板非无贴图真实洞穴生成”提示。
 
 ## 质量审计记录
 

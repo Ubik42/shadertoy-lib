@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000150-XdS3RW-Photoshop_blends
 thumbnail: assets/love-top-1000/000150-XdS3RW-Photoshop_blends/thumbnail.jpg
 render_sample: artifacts/render-samples/XdS3RW-Photoshop_blends.png
 deep_status: reviewed_visual_and_code_cc0
-draft_source: curation/generated/shaders/XdS3RW-Photoshop_blends.md
 ```
 
 ## 视觉判断
@@ -59,11 +58,35 @@ Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按
 
 它也适合作为工具型 shader 的样本：画面本身只是表格，但知识价值在函数库。我们的前端如果能按源码章节或函数名索引，这类 shader 会比按视觉缩略图更容易被找到。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 在 texture-media 章节增加 blend mode 家族表，并标出 source/destination。
 - 补 alpha、premultiplied alpha、linear/gamma space 的注意事项。
 - 前端索引可给工具库类 shader 增加“函数库/公式库”提示。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：纹理、Cubemap、视频与外部媒体、Shader 内应用、小游戏、GUI 与文字系统。难度 3，定位：参考样本。
+
+学习说明：
+
+Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按 25 种 Photoshop 类混合模式组合，并用 5x5 网格一次性展示差异。它适合在后处理、纹理合成、UI 特效和工具型 shader 中复用，重点学习每种混合模式的数学表达，而不是学习场景建模。
+
+学习要点：
+- 把 source / destination 语义固定下来，所有 blend 函数都用同一签名，便于切换模式。
+- 用网格 id 驱动 blend(s,d,id)，可以在一个 shader 中做公式对照和调试。
+- 对颜色属性类混合，先转换到 HSV 或显式计算 luminance，再替换目标属性。
+- screen = s + d
+
+练习方向：
+- 第一阶段固定 source/destination 语义。准备两张测试纹理或程序图案，明确哪个是 source、哪个是 destination，并用同一签名实现 multiply、screen、overlay、difference 四个基础模式。
+- 第二阶段搭 5x5 对照网格。用 grid id 驱动 `blend(s, d, id)`，每个格子显示模式名、source/destination 小预览和结果；让公式差异能在同一帧内比较。
+- 第三阶段按模式家族扩展。把变暗、变亮、对比、差值、算术、色相/饱和度/明度替换分组实现，避免把 25 个函数当无序列表背诵。
+- 第四阶段做极端输入测试。为每个模式加入全黑、全白、接近 0、接近 1、负值/超 1 值测试，专门检查 color dodge、color burn、divide 的除零、过曝和 clamp 策略。
+- 第五阶段补 alpha 与预乘 alpha。增加一列普通 alpha、一列 premultiplied alpha，与 Photoshop 风格 RGB blend 对比；明确图层混合公式和实时渲染合成管线不是同一件事。
+- 第六阶段比较颜色空间。在线性空间和 gamma 空间各跑一遍 screen、overlay、soft light、color dodge，记录亮度差别和设计软件迁移到引擎时的偏差。
+- 第七阶段拆 HSV/luminance 模式。单独实现 hue、saturation、color、luminosity，显示 RGB、HSV/luma 和替换后的结果；理解“替换颜色属性”类混合和逐通道算术类模式不同。
+- 最后把它整理成 CC0 工具函数页：每个公式附极端测试、alpha 注意事项、颜色空间注意事项，服务后处理、纹理合成、UI 特效和编辑器工具。
 
 ## 质量审计记录
 

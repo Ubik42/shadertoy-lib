@@ -43,11 +43,36 @@ deep_status: reviewed_visual_and_code
 
 它和很多 Shadertoy 风景类 shader 的差别在于：这里每个函数都对应现代实时渲染里的明确概念。学习手册里可以把它作为术语索引中心，让后续的车漆、水面、皮肤、石头等材质案例都回连到 D/V/F、diffuse、IBL、tone mapping 这些基础模块。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：PBR、SDF、GGX、Smith visibility、Schlick Fresnel、Burley diffuse、Karis DFG、ACES。
 - 教学中应保留“场景简单但管线完整”的定位。
 - 可补一个对照练习：把 roughness/metallic/baseColor 分别改动，观察 direct 与 indirect 项的变化。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期。难度 4，定位：参考样本。
+
+学习说明：
+
+一个极简 SDF 场景上的 PBR 管线示例。shader 用球和地面验证 GGX、Smith visibility、Schlick Fresnel、Burley diffuse、spherical harmonics 间接光、Karis DFG、ACES tone mapping 和雾效。
+
+学习要点：
+- 这条的几何刻意简单，重点是让 sphere/plane SDF 命中点进入一套完整 PBR 着色链。
+- `D_GGX`、`V_SmithGGXCorrelated`、`F_Schlick` 构成 Cook-Torrance specular 的 D/V/F 三件套。
+- `Fd_Burley`、球谐环境光和 `PrefilteredDFG_Karis` 补齐 diffuse、间接光与移动端常见 DFG 近似。
+- 材质参数按 baseColor、roughness、metallic 分支组织，但当前画面更像 PBR 骨架验证，不是复杂金属展示。
+- ACES、sRGB 和指数雾说明 PBR 不是止步于 BRDF，最终显示映射同样影响可信度。
+
+练习方向：
+- 第一阶段建立 sphere/plane 骨架。只渲染球和平面，输出命中距离、normal、roughness、baseColor、metallic 和阴影，确认几何简单但稳定。
+- 第二阶段拆 PBR 分量。分别输出 diffuse、specular、indirect、fog、normal 和 roughness 六个调试图，确认着色链完整。
+- 第三阶段单独实现 D/V/F。固定两个项只调第三个，观察 GGX D 项、Smith visibility 和 Schlick Fresnel 对高光形状、视角和 F0 的影响。
+- 第四阶段加入 diffuse 和间接光。接入 Burley diffuse、球谐环境光和 Karis DFG，比较只有直接光、加入间接漫反射、加入 DFG 近似三种版本。
+- 第五阶段做参数网格。横向调 roughness，纵向调 metallic/baseColor，记录直接光、间接光、漫反射消失和金属反射色如何变化。
+- 第六阶段测试显示映射。关闭 ACES 或改用 clamp/linear 输出，对比高光、地面反射斑和雾化后的显示差异，说明 tone mapping 是 PBR 可信度的一部分。
+- 第七阶段复用到其它几何。把同一套 BRDF 接到另一个 SDF 物体、一个高度场和一个简单解析体上，验证方程结构能否脱离原始 sphere/plane。
+- 第八阶段写骨架边界。把它作为材质方程骨架案例整理；缺少真实环境贴图和多光源验证时，结论只覆盖 BRDF 结构与显示映射。
 
 ## 质量审计记录
 

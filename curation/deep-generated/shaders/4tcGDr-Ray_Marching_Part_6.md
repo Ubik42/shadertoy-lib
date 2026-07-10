@@ -45,11 +45,42 @@ deep_status: reviewed_visual_and_code
 
 渲染端同样完整但不过度复杂：`viewMatrix` 从 eye/center/up 构造 camera basis，命中点法线映射成 ambient debug color，两盏移动点光走 Phong。手册中应把它作为基础章节的“可运行最小完整项目”，供后面的 smooth blend、材质 ID、阴影、AO 逐步扩展。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：raymarch 教程、SDF primitive、CSG difference、中心差分法线、Phong、view matrix。
 - 手册中应把这条放在早期基础章节，作为 SDF/CSG 的清晰参考。
 - 可与艺术型 raymarch 区分：本条优先教概念分层和函数边界。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：读 ShaderToy 工程、拆函数与调试、法线、阴影、AO 与基础光照。难度 3，定位：教程样本。
+
+学习说明：
+
+一个 ray marching 教程第六部分的 CSG 示例。它展示旋转变换、SDF primitive、union/intersection/difference、差分法线、view matrix 和 Phong 光照如何串成完整的最小 raymarch demo。
+
+学习要点：
+- 教学代码适合把 primitive、CSG、raymarch、normal、lighting、camera 分成独立函数。
+- `intersection(cube,sphere) - union(cylinders)` 是演示 CSG 差集最直观的组合。
+- 法线映射到颜色很适合 debug SDF 是否连续。
+
+练习方向：
+- 第一阶段写 primitive 与 CSG。按函数边界实现 `sphereSDF`、`boxSDF`、`cylinderSDF`、`union/intersection/difference`，每步用距离灰度和法线颜色调试。
+- 第二阶段单独实现相机。写 `viewMatrix` 与 `rayDirection`，移动 eye/center/up 后确认相机坐标系正确，再进入 CSG 组合。
+- 第三阶段复刻核心 CSG。实现 `intersection(cube,sphere) - union(three cylinders)`，逐项开关交集、差集和圆柱方向，观察 min/max/max(a,-b) 如何改变实体。
+- 第四阶段验证局部变换。加入六个沿坐标轴平移的小球，检查 union、对象平移和硬 CSG 接缝，用法线 debug 看是否符合预期。
+- 第五阶段补最小渲染链。加入 sphere tracing、中心差分 normal、两个点光的 Phong、背景色和 debug normal 输出。
+- 第六阶段做错误案例库。故意把 `union/intersection/difference` 的 min/max 写错、把法线 epsilon 改得过大/过小、把 near/far clipping 设置不当，保存对应的破面、反色法线和漏命中现象，形成 SDF 调试参照。
+- 第七阶段扩展成模板。在这个 demo 上继续加材质 ID、smooth CSG、soft shadow 和 AO，把教程骨架变成自己的基础 SDF 模板。
+- 第八阶段写学习定位。把它放在所有复杂 raymarch 场景之前，用它解释最小完整链路：坐标、距离、步进、法线、光照、调试色。后面遇到复杂作品时，都可以回到这页检查缺的是哪一层。
+
+## 学习拆解与前端展示补充
+
+- 增加 minimal-raymarch pipeline viewer。按 camera ray、sphere tracing、hit/miss、normal estimate、Phong lighting 五段显示，让这篇成为后续复杂 SDF 场景的基准链路。
+- 做 CSG operation stepper。逐项展示 `sphereSDF`、`boxSDF`、三个 `cylinderSDF`、`union`、`intersection`、`difference` 和最终三向穿孔主体。
+- 建 sceneSDF debug 面板。显示对象局部旋转、六个外侧小球平移、当前最近距离来源、法线 debug 色和硬 CSG 接缝位置。
+- 做 extension roadmap 对照。基于同一代码骨架添加材质 ID、smooth CSG、soft shadow、AO、反射和纹理，明确每一层扩展要改哪个函数边界。
+- 前端展示建议：提供 ray-step trace overlay、primitive/CSG toggles、min-max formula cards、normal-epsilon slider、camera basis viewer、Phong light controls、tutorial-reference badge 和“基础 raymarch 教程骨架非完整美术场景”提示。
 
 ## 质量审计记录
 

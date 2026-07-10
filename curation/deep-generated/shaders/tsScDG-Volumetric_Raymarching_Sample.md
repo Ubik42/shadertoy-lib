@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000147-tsScDG-Volumetric_Raymarching_Sample
 thumbnail: assets/love-top-1000/000147-tsScDG-Volumetric_Raymarching_Sample/thumbnail.jpg
 render_sample: artifacts/render-samples/tsScDG-Volumetric_Raymarching_Sample.png
 deep_status: reviewed_visual_and_code_volumetric_raymarch
-draft_source: curation/generated/shaders/tsScDG-Volumetric_Raymarching_Sample.md
 ```
 
 ## 视觉判断
@@ -58,7 +57,7 @@ Pass 结构如下：
 - 多点光二次 marching 成本较高，移动端需要降低步数和灯光数量。
 - 鼠标相机未在自动截图中抽检。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 和 `Volume raycasting`、`VolumetricIntegration`、`Chill Smoke Orb` 建立体积渲染学习路线。
 - 抽出 opaque-depth-clamped volume marching 模板。
@@ -72,11 +71,29 @@ Pass 结构如下：
 
 教学时应强调它的成本结构：主视线 marching 乘以灯光 visibility marching，点光越多、步数越高越贵。它适合当体积渲染基础骨架，不是生产级多重散射方案。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/tsScDG-Volumetric_Raymarching_Sample.md`
-- Local folder: `assets/love-top-1000/000147-tsScDG-Volumetric_Raymarching_Sample`
-- Thumbnail: `assets/love-top-1000/000147-tsScDG-Volumetric_Raymarching_Sample/thumbnail.jpg`
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching。难度 4，定位：教程样本。
+
+学习说明：
+
+多点光体积 raymarch 教学 shader。它用 SDF 球体和平滑并集定义烟雾体积，用 fbm 扰动密度边界，在 opaque scene 深度前方做 Beer-Lambert 积分，并为每个采样点朝彩色点光二次 marching 估计体积遮挡。
+
+学习要点：
+- 体积和不透明物体混合时，先求不透明深度，再把体积积分截断在该深度之前。
+- SDF 不只用于表面，也可以作为体积密度场的骨架，负值/近零区域转成 fog density。
+- 点光照体积要估计 light visibility；否则彩色灯只会染色，不会有烟雾遮挡层次。
+- PERFORMANCE_MODE 这类宏适合给体积 shader 保留低端设备路径。
+
+练习方向：
+- 第一阶段先实现不透明场景。写 `IntersectOpaqueScene()`，只渲染棋盘地面、灯球和普通几何，并输出 opaque depth、surface id 和 normal；这是后续体积截断的参照。
+- 第二阶段构造 SDF 体积骨架。用 `QueryVolumetricDistanceField()` 叠多个平滑 SDF 球，再加入 `fbm_4()` 扰动；单独显示原始 SDF、扰动后边界、密度阈值和体积包围范围。
+- 第三阶段实现体积进入/退出。写 `IntersectVolumetric()`，找到视线进入体积的位置，并把最大 marching 距离截断在 opaque depth 前方；用 debug 图证明烟雾不会覆盖前景不透明物体。
+- 第四阶段把距离场转成密度。实现 `GetFogDensity()`，调试负距离、近零边界、噪声扰动、密度 falloff 和 alpha；明确 SDF 在这里不是表面命中，而是体积密度骨架。
+- 第五阶段做主视线 Beer-Lambert 积分。在 raymarch loop 中累积 transmittance、in-scattered color 和 alpha，分屏显示密度、透射率、累积颜色和最终合成。
+- 第六阶段加入彩色点光 visibility。每个采样点朝点光做短 raymarch，估计 `GetLightVisibility()`，比较无 visibility、固定 visibility、二次 marching 三种版本；理解点光照体积时“遮挡层次”来自额外积分。
+- 第七阶段做性能矩阵。切换 `PERFORMANCE_MODE`、灯光数量、主步数、light visibility 步数和体积分辨率，记录成本如何接近“主 march x 光照 march”；这是生产级体积优化前必须建立的预算直觉。
+- 最后把它归为体积入门进阶：opaque depth 截断、SDF 密度场、Beer-Lambert、点光 visibility 四件事构成核心，暂不涉及真实相函数、多重散射或阴影缓存。
 
 ## 质量审计记录
 

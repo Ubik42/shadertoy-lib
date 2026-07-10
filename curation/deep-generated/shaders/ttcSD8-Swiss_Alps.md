@@ -49,11 +49,38 @@ Buffer C 是云体核心。它在地球半径球壳之间求 ray-sphere 交点�
 
 Buffer D 对云做 Marco Salvi/Chris Wyman 风格邻域裁剪：取当前像素和 8 邻域的均值/方差，生成 min/max box，把历史帧 clamp 进去，再以 0.95 混合历史。这一步专门解决体积云跨帧填充带来的噪声和 ghosting。Image pass 对云做 3x3 Gaussian blur，按云 alpha 与 terrain alpha 合成，添加 screen-space light scattering、lens flare、luminance Reinhard tone mapping 和少量噪声。独特亮点是它把“低采样体积云的性能、噪声和稳定性”完整串起来。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中拆出“跨帧 Bayer 更新 + temporal clamp”案例，和普通多 pass feedback 区分。
 - 可补 Swiss Alps 的 Buffer A/B/C/D/Image 数据流图。
 - 前端标签建议补 volumetric-cloud-pipeline、terrain-heightfield、temporal-reprojection-taa、perlin-worley-clouds、multi-pass-environment。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：综合案例。
+
+学习说明：
+
+一个多 pass 阿尔卑斯山体与体积云 shader。它用 fBm 高度场渲染山脉，用 Perlin/Worley 噪声和光照积分生成可昼夜变化的厚云层，再通过时间稳定、镜头光晕和 tone mapping 合成夜空或日照山景。
+
+学习要点：
+- 山体和云层分 buffer 渲染，能分别控制地形 march 和体积 march 成本。
+- Perlin/Worley 组合适合做 Horizon Zero Dawn 式的云体密度。
+- 云层 raymarch 中加入蓝噪声起点，可以减少固定步长 banding。
+- 时间稳定/邻域裁剪对体积云非常关键，否则噪声在运动时会闪。
+- 4x4 Bayer 跨帧更新和 temporal clamp 是这条的核心工程价值，它不是普通全分辨率云 raymarch。
+- Buffer A/B/C/D/Image 构成完整环境渲染管线：云噪声、地形、云积分、历史稳定、后期合成各有职责。
+
+练习方向：
+- 第一阶段先画完整数据流图。标出 Buffer A 云噪声 LUT、Buffer B 地形、Buffer C 云积分、Buffer D temporal clamp、Image 后期合成的输入输出、分辨率、历史依赖和通道含义；这篇必须按管线读。
+- 第二阶段单独实现地形 pass。Buffer B 用 fBM 高度场渲染山脉，输出高度、法线、shadow march、材质色和 depth；先确保山体在无云状态下稳定。
+- 第三阶段实现 4x4 Bayer 跨帧更新。每帧只更新 1/16 像素，并可视化当前更新格、复用历史像素和最终重建结果；学习低采样环境渲染如何把成本摊到时间上。
+- 第四阶段生成 Perlin-Worley 云密度。Buffer A 输出 base density、Worley detail、combined density 和高度 fade；单独截取切片或平面投影，确认云噪声不是最终光照。
+- 第五阶段实现云 raymarch 与蓝噪声起点。Buffer C 用球壳/高度范围 march 云体，加入蓝噪声 offset 后对比 banding、低步数层状纹和时间闪烁；记录主步数与 light march 步数的成本。
+- 第六阶段做历史稳定。Buffer D 实现邻域均值/方差或 min-max clamp，把历史云颜色夹回当前邻域范围；比较无历史、简单历史、clamp 历史下的 ghosting、闪烁和拖影。
+- 第七阶段补 Image 后期。加入云高斯模糊、light scattering、lens flare、Reinhard/tone mapping，并保存白天、黄昏、夜景三个固定时间点，避免单张暗夜样张误导。
+- 最后把它作为环境渲染 capstone：地形、体积云、跨帧更新、reprojection/clamp、后期合成各有职责；源码授权未明时只做本地学习拆解，不抽成可复用代码模板。
+
 ## 质量审计记录
 
 审计结论：这篇应归入 multi-pass environment renderer / terrain heightfield / volumetric clouds with temporal reprojection。它比普通山景复杂得多，真正学习点是低采样体积云如何通过 Bayer 跨帧更新、reprojection 和 TXAA 稳定下来。

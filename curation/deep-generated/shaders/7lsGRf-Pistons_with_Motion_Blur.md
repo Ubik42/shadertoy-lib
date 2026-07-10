@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000115-7lsGRf-Pistons_with_Motion_Blur
 thumbnail: assets/love-top-1000/000115-7lsGRf-Pistons_with_Motion_Blur/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_audio_motion_blur
-draft_source: curation/generated/shaders/7lsGRf-Pistons_with_Motion_Blur.md
 ```
 
 ## 视觉判断
@@ -57,17 +56,11 @@ Pass 结构如下：
 - Sound pass 只生成简单冲击/噪声，不是完整机械声学模拟。
 - 本地视觉预览如果不启用 sound pass，只能验证图像和运动模糊，不能验证声音输出。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 本地预览检查拖拽旋转、暂停观察和 motion blur 稳定性。
 - 把 `temporalSample()` 做成“快门时间运动模糊”专题示例。
 - 在前端查看器里给 sound pass 条目增加音频可播放/不可播放状态提示。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/7lsGRf-Pistons_with_Motion_Blur.md`
-- Local folder: `assets/love-top-1000/000115-7lsGRf-Pistons_with_Motion_Blur`
-- Thumbnail: `assets/love-top-1000/000115-7lsGRf-Pistons_with_Motion_Blur/thumbnail.jpg`
 
 ## 二次复查记录
 
@@ -76,6 +69,36 @@ Pass 结构如下：
 `sceneColor` 负责单个时间点的渲染：相机可由鼠标旋转，射线先过包围盒，命中后取 tetrahedral 法线和 AO，最多做 2 次反射，背景来自 cubemap。它不是完整 PBR，但金属感来自反射 bounce、环境图和遮蔽共同作用。对机械 SDF 学习者来说，值得关注 smooth union/intersection/subtraction 如何让关节、杆件和圆角连接更自然。
 
 `temporalSample` 是核心小课题：它取 `iTimeDelta` 作为 shutterTime，将同一像素在快门区间内采 16 次，每次使用 blue noise + golden ratio jitter 改变采样时间，并顺带使用 16 个 MSAA offset。最终颜色是 16 次完整 `sceneColor` 的平均。它展示了真实时间采样运动模糊的成本和收益：画面可信，但相当于把主渲染乘以 16，适合少量高价值机械/高速对象，不适合随便套到所有复杂场景。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：Bloom、景深、运动模糊、色调映射与风格化后期、音频、鼠标、键盘与交互控制、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体。难度 4，定位：参考样本。
+
+学习说明：
+
+一个程序机械 SDF + 真实时间采样运动模糊 + sound pass 的 shader。它把活塞机构建成可反射的距离场，在 `temporalSample()` 中按快门时间多次渲染同一像素，从而得到可从不同视角观察的 3D motion blur，同时用 Sound pass 生成同步机械噪声。
+
+学习要点：
+- 真实运动模糊可以用“多次重渲染同一像素的不同时间点”实现，适合强调几何在快门期间的位置变化。
+- 机械结构适合用 SDF smooth union / subtraction / intersection 组合，能快速得到圆角、关节和杆件。
+- 视觉动画与声音可以共用一个时间函数，如这里的 getCamAngle()，保证节奏一致。
+- 把 MSAA offsets 合并进 temporal sampling，可以在已有多时间采样成本上顺带抗锯齿。
+
+练习方向：
+- 第一阶段搭一个单活塞单元。用 SDF/CSG 做凸轮、外壳、立柱、连杆、关节、杆座、活塞头和切割孔洞，并让关键部件都由同一个 `getCamAngle(time)` 驱动。先输出材质 id 和局部坐标，确认机械关系不是靠贴图假装。
+- 第二阶段只渲染单时间点。关闭 motion blur 和 sound，检查包围盒裁剪、raymarch 命中、四面体法线、AO、反射次数和 cubemap 背景。这个阶段要把机械 SDF 本身做稳，否则多时间采样只会平均错误。
+- 第三阶段实现 `temporalSample()`。在 `iTimeDelta` 快门区间内采 8、16 个时间点，每个时间点完整重算 `sceneColor`，和屏幕空间拖影/上一帧混合做对照。重点理解真实 motion blur 来自快门期间几何状态变化，而不是事后抹颜色。
+- 第四阶段合并 AA 与时间抖动。把 MSAA offsets、blue-noise、golden-ratio time jitter 放进同一采样循环，观察边缘抗锯齿、运动模糊颗粒、采样噪声和成本。记录主渲染复杂度如何几乎按采样数倍增。
+- 第五阶段加入交互和 Sound pass。鼠标旋转视角时检查 blur 方向是否仍可信；Sound pass 使用同一相位函数生成机械冲击、摩擦或低频噪声，导出几秒音频对齐视觉活塞撞击。
+- 第六阶段总结适用范围。真实时间采样运动模糊适合少量高价值、高速机械对象，不适合直接套到所有复杂场景。文档中应把它和 TAA、屏幕拖影、velocity buffer motion blur 分开讲。
+
+## 学习拆解与前端展示补充
+
+- 增加 piston-SDF assembly viewer。按凸轮、外壳、立柱、关节、连杆、杆座、活塞头、切割孔洞和 z 方向重复单元显示 `partDistance/sceneDistance`。
+- 做 shutter-time sampling panel。展示 `iTimeDelta` 快门区间、16 个 temporal samples、blue-noise/golden-ratio jitter、MSAA offset 和每个时间点的 `sceneColor`。
+- 建 motion-blur comparison。并排显示无模糊、屏幕空间拖影、上一帧混合、8 样本真实几何重算、16 样本真实几何重算的差异和成本。
+- 做 visual-sound sync debugger。显示 `getCamAngle()`、机械相位、活塞位置、sound pass 冲击/噪声包络和鼠标旋转视角下的模糊方向。
+- 前端展示建议：提供 mechanical part toggles、time-sample strip、motion-blur mode comparison、sample-count cost meter、reflection/cubemap controls、sound waveform monitor、resource dependency badges 和“快门时间多次重渲染 motion blur 非屏幕后处理拖影”提示。
 
 ## 质量审计记录
 

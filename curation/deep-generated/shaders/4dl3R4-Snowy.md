@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000118-4dl3R4-Snowy
 thumbnail: assets/love-top-1000/000118-4dl3R4-Snowy/thumbnail.png
 render_sample:
 deep_status: reviewed_visual_and_code_worley_snow_slope_moon_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -109,6 +108,40 @@ fragColor = vec4(Snowout * 0.9, Snowout, Snowout * 1.1, 1.0);
 雪花层是最值得拆的部分。`cellular2x2` 给出最近 cell 点距离，`1.0 - cellular` 把 cell center 变成高值，再用非常窄的 `smoothstep(0.998,1.0,...)` 只留下点状雪粒。五层 `F1..F5` 用不同采样尺度、`GA` 位移倍率、阈值和强度权重，模拟近景大亮点与远景小碎点的差异。
 
 坡面和光源是氛围稳定器。`slope=0.8+uv.x-uv.y*2.3` 做出斜坡，`fbm` 让坡面边界和亮度有自然起伏，`suncent/sunsh` 提供大面积背光。教学练习可以逐层打开 N1 到 N5，再把 `GA` 显式初始化并改风向，理解“低成本自然场景”主要靠层级尺度、运动方向和颜色通道偏移建立。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染。辅助关联：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、地形、山谷、沙漠与自然场景。难度 2，定位：案例样本。
+
+学习说明：
+
+一个纯程序 2D 雪景 shader。它用距离场圆形光斑制造虚化月亮，用斜线 mask 加 simplex fbm 做雪坡，用五组 Worley/cellular 点状层生成不同尺度和速度的飘雪；最后把雪坡、光源和雪粒直接加成成冷蓝白色调。它的重点不是物理真实，而是用少量屏幕空间层次快速建立冬季氛围。
+
+在学习地图里，它是“低成本自然氛围”的案例。它说明许多自然场景并不一定先从 3D 建模开始，2D mask、噪声和分层点也能建立可读空间。
+
+学习要点：
+- 用 Worley/cellular 的 cell center 作为“随机粒子点”，比手写粒子系统更适合静态片元 shader。
+- 多层不同尺度和速度的点状噪声可以模拟景深、前后景和风向。
+- 屏幕空间斜线 mask 加低频 fbm，可以快速得到雪坡、沙丘、雾线等自然轮廓。
+- 颜色通道轻微偏移能快速建立冷暖气氛。
+
+练习方向：
+- 第一阶段画静态雪景底层。用屏幕空间斜线 mask、低频 fBM 和圆形光斑画出雪坡、雾线、月亮和背景光轮廓，确认画面主体不依赖 3D 地形或真实相机视差。
+- 第二阶段生成第一层雪点。用 Worley/cellular cell center 作为随机粒子点，先做单层雪，再输出 cell id、点心位置和距离场，理解它不是传统粒子系统。
+- 第三阶段叠加多层飘雪。增加 3 到 5 个不同尺度、速度、风向和亮度权重的雪层，模拟前景大雪、远景细雪和横向风；记录每层对景深的贡献。
+- 第四阶段做分层归因。单独显示每一层雪点、坡面、背景光、通道偏移和最终加色结果，避免把插画式加成误读为体积降雪。
+- 第五阶段调冷色氛围。加入轻微 RGB 通道偏移、冷暖调色和 vignette，观察它们如何建立雪夜气氛；记录不同 tone mapping、分辨率和曝光下雪点亮度如何变化。
+- 第六阶段做移植修正。先把源码里的 `vec2 GA` 显式初始化为 `vec2(0.0)`，并把它作为阅读 code-art shader 时检查未定义变量和平台差异的练习。
+- 第七阶段写教学定位。把它放入“2D mask + cellular 粒子 + 插画式自然氛围”章节，并与真实体积雪、GPU 粒子系统和 3D 地形雪景区分。
+- 第八阶段做风力参数表。分别调风向、风速、层间速度差和雪点大小，记录静雪、小雪、暴风雪和横风飘雪四个 preset。
+- 第九阶段做背景适配。把雪层叠到纯色、山景、城市夜景和 UI 背景上，检查雪点亮度、alpha 和前景遮挡，明确这类 2D 雪适合做屏幕空间氛围层。
+- 第十阶段做真实降雪对照。列出它缺少深度遮挡、碰撞、粒子生命周期和体积雾，说明什么时候需要升级到粒子系统或体积雪。
+
+- 增加 2D 氛围层面板。显示背景圆形光斑、`suncent/sunsh`、斜线雪坡 mask、fbm 坡面扰动和最终底图。
+- 做 cellular 雪层 inspector。分别显示 N1..N5、cell center、阈值 `smoothstep(0.998,1.0)`、尺度、速度、亮度权重和前/远景贡献。
+- 建风向/未初始化变量修正。展示 `GA` 显式初始化、风向、层间速度差、横风/暴雪/小雪 preset 和平台差异风险。
+- 做插画式合成拆层。分别显示坡面、月光、五层雪点、RGB 冷色偏移、加色结果、tone mapping/曝光差异和真实降雪缺口。
+- 前端展示建议：提供 2D-snow-scene layer stack、cellular-snow particle viewer、wind/preset controls、GA-initialization warning、illustrative-vs-physical-snow compare 和“屏幕空间自然氛围非 3D 体积雪/粒子系统”提示。
 
 ## 质量审计记录
 

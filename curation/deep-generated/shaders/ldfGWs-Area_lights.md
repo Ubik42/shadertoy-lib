@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000115-ldfGWs-Area_lights
 thumbnail: assets/love-top-1000/000115-ldfGWs-Area_lights/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_karis_area_lights_gloss_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -107,6 +106,41 @@ float roughness = 0.7 - clamp(0.5 - dot(albedo, albedo), 0.05, 0.95);
 ### 学习建议
 
 建议先只读 `sphereLight`，确认 closest point 和 `alphaPrime` 的意义；再读 `tubeLight`。改参数时先固定 roughness 和 albedo，只改 `sphereRad/tubeRad`，这样能直接看到光源尺寸如何扩宽高光。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体。难度 3，定位：教程样本。
+
+学习说明：
+
+一个 raymarched 场景中的面积光和 glossy reflection 近似示例。它把球灯和管灯作为 SDF 几何渲染出来，同时在地面材质上用 Karis 风格微表面近似计算宽高光：球光/管光先找光源形体上接近反射方向的点，再把光源尺寸折算进有效粗糙度，形成比点光更宽、更柔的反射。
+
+在学习地图里，它是“点光源之后怎么理解面积光”的案例。它不完整模拟全局照明，但很好地展示了面积光大小、粗糙度、Fresnel、normal、albedo 如何共同影响地面高光。
+
+学习要点：
+- 面积光高光可以通过“光源形体上最接近反射方向的点”来近似。
+- 光源半径可折算到有效 roughness，形成更宽的 specular lobe。
+- 球灯和管灯作为 SDF 几何渲染，有助于教学和调参。
+- 地面 albedo、noise、bump 与面积光结合后，比纯白材质更容易观察 glossy 变化。
+
+练习方向：
+- 第一阶段建立点光高光骨架。只实现 `specTrowbridgeReitz()`、`visSchlickSmithMod()`、`fresSchlickSmith()`，用固定点光输出 D、V、F、NdotL 和最终 specular。
+- 第二阶段拆球形面积光。`sphereLight()` 中画出反射方向、球心、光源球面 closest point、距离衰减和 `alphaPrime`，理解球光半径如何扩宽高光。
+- 第三阶段推广到管状光。`tubeLight()` 中把 closest-point 思路推广到线段/管状光源，分别调 `tubeRad`、线段长度和端点位置，观察高光从点状到条状的变化。
+- 第四阶段分离 roughness 与光源尺寸。固定 albedo/roughness 只改 `sphereRad/tubeRad`，再固定光源尺寸只改 roughness，记录二者对高光宽度、能量和边缘软化的不同作用。
+- 第五阶段恢复场景因素。打开地面纹理、noise、bump、动态光源和灯体 SDF 命中，比较纯材质球、纹理地面和真实场景中的 glossy 读感。
+- 第六阶段写近似边界。标明它是 Karis 风格实时面积光近似，不是严格面积光积分；没有完整遮挡、能量守恒或多重散射。
+- 第七阶段做能量感对照。改变光源半径时分别保持强度不变、按面积缩放、按经验曝光补偿三版，观察面积光变大后画面能量是否合理。
+- 第八阶段做遮挡反例。让管灯被物体部分遮挡，比较近似公式和真实可见面积不一致的情况，明确这类实时近似在遮挡复杂场景中的限制。
+- 第九阶段和解析直接光照互链。把本例的 3D glossy 面积光近似与 2D angular visibility 案例对照，说明“面积光”在不同维度和材质模型下的问题不同。
+
+## 学习拆解与前端展示补充
+
+- 增加 area-light geometry panel。显示点光、球光、管光、反射方向、球面 closest point、线段 closest point、光源半径和 `alphaPrime` 的关系。
+- 做 microfacet-term inspector。分别输出 GGX/Trowbridge-Reitz D、Schlick Fresnel F、Schlick-Smith V、NoL、roughness、light-size broadened specular 和 diffuse。
+- 建 light-size/roughness matrix。横向调 sphere/tube 半径，纵向调 roughness，记录高光宽度、能量、条状/圆形读感和近似失真。
+- 做 approximation-boundary demo。加入遮挡物、部分遮挡管灯、保持强度/按面积缩放/曝光补偿三种能量策略，显示实时近似边界。
+- 前端展示建议：提供 sphereLight/tubeLight tabs、closest-point overlay、D/F/V term toggles、roughness-light-size chart、source-license split badge 和“实时面积光 glossy 近似非完整面积光积分/PBR 渲染器”提示。
 
 ## 质量审计记录
 

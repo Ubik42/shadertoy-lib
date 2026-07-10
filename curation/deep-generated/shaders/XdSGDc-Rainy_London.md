@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000124-XdSGDc-Rainy_London
 thumbnail: assets/love-top-1000/000124-XdSGDc-Rainy_London/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/XdSGDc-Rainy_London.md
 ```
 
 ## 视觉判断
@@ -51,22 +50,15 @@ Rainy London 是一个单 pass 雨夜伦敦街景 shader。`MapToScene` 用手�
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- `MapToScene()` 将 pavement、bollard、fence、cab、bus shelter 等对象拆成手写 SDF 模块，适合学习街景组织。
+- 地面朝上时发二次 raymarch 反射，再用噪声扰动方向，可低成本模拟湿路面。
+- 12 层 rain sheets 沿视线叠加，让雨丝拾取路灯、车灯和标志色光。
+- 视角投影 3x3 纹理模糊能给墙面/地面补细节，同时避免近处纹理过硬。
+- musicstream 更像雨声背景，不是视觉驱动；场景价值在反射、雨幕和局部灯光。
 
 ## 局限
 
-- thumbnail: assets/love-top-1000/000124-XdSGDc-Rainy_London/thumbnail.jpg
-- preview support limited by musicstream input
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
 
 ## 二次复查记录
 
@@ -78,11 +70,27 @@ Rainy London 是一个单 pass 雨夜伦敦街景 shader。`MapToScene` 用手�
 - 资源与预览：Image pass 需要两张纹理和一个 SoundCloud `musicstream`。源码没有把 musicstream 纳入主要视觉公式，雨声更像背景音；当前本地预览如果缺音频，仍可分析雨幕、灯光和反射主体。
 - 学习价值：适合作为“低多边形城市 SDF + 纹理投影 + 雨幕光照”的案例。后续做雨夜街道、车灯湿路、城市橱窗反射时优先索引。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/XdSGDc-Rainy_London.md`
-- Local folder: `assets/love-top-1000/000124-XdSGDc-Rainy_London`
-- Thumbnail: `assets/love-top-1000/000124-XdSGDc-Rainy_London/thumbnail.jpg`
+主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体。难度 4，定位：核心样本。
+
+学习说明：
+
+Rainy London 是一个单 pass 雨夜伦敦街景 shader。`MapToScene` 用手写 SDF/box 组合 pavement、bollard、fence、cab、bus、bus shelter 和 railings，`Render` 使用视角投影纹理模糊、多光源、湿地二次反射和 12 层 rain sheets 组成雨夜氛围。musicstream 更像雨声背景，核心学习价值是 SDF 城市模型、湿路反射、雨幕拾光和局部灯光组织。
+
+学习要点：
+- `MapToScene` 将 pavement、bollard、fence、cab、bus shelter、railings 等街景对象拆成手写 SDF/box 模块。
+- 湿地面通过二次 raymarch 反射和噪声扰动方向获得，不需要多 pass feedback。
+- 12 层 rain sheets 沿视线叠加，让雨丝拾取路灯、车灯和 Underground 标志的彩色光。
+- 视角投影 3x3 纹理模糊能补墙面/地面细节，同时避免近处纹理过硬。
+
+练习方向：
+- 先把 `MapToScene` 里的 pavement、bollard、fence、cab、bus shelter、railings 分别输出调试距离。大型 SDF 城市场景最怕所有物体混在一个 `min` 里看不清来源；逐对象输出能帮学习者确认每个模块的位置、尺度和边界。
+- 做材质/对象 ID 调试色，确认街道模型、家具和车辆没有在距离场里互相抢命中。对象 ID 不只是为了上色，也关系到纹理投影、反射、灯光响应和材质粗糙度。复杂街景中，距离命中正确但 ID 错误会导致很隐蔽的材质错乱。
+- 实现湿地二次 raymarch 反射，并用噪声扰动反射方向，对比干地、平滑湿地和破碎湿地。干地只依赖局部漫反射，平滑湿地会像镜面，破碎湿地通过噪声扰动反射方向得到雨后路面的斑驳感。这个层是雨夜氛围成立的关键。
+- 单独显示 12 层 rain sheets 的累积结果，观察雨丝如何拾取路灯、车灯和 Underground 标志色光。雨幕不是简单白线，而是沿视线多层采样并混入场景灯色；把雨层单独输出，能看清它如何把局部灯光扩散成整幅画面的湿冷空气感。
+- 复刻视角投影 3x3 纹理模糊，比较无纹理、硬纹理、距离模糊纹理三种墙面/地面细节。投影纹理能补足手写 SDF 的表面信息，3x3 模糊则避免近处纹理过硬或远处闪烁。它是大型单 pass 场景里常见的“几何简化 + 纹理补细节”策略。
+- 标注 musicstream 更像雨声背景而非视觉驱动；缺音频不影响街景 SDF、湿地反射和雨幕光照学习。分类时应把它放在雨夜城市氛围和大型场景组织，而不是音频可视化。
 
 ## 质量审计记录
 

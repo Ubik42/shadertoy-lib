@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000121-4ldGRf-Volumetric_cloud
 thumbnail: assets/love-top-1000/000121-4ldGRf-Volumetric_cloud/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_volumetric_cloud_keyboard
-draft_source: curation/generated/shaders/4ldGRf-Volumetric_cloud.md
 ```
 
 ## 视觉判断
@@ -62,11 +61,41 @@ Pass 结构如下：
 
 手册中可把它放在 `Overcast Cloud` 前面。先理解包围体、密度场、HG phase、Beer 和 Powder，再看云海条目如何把这些概念扩展到大气层、云高度缓存、降采样合成和窗口镜头。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 抽检 1/2/3 键和鼠标旋转是否在本地 viewer 中生效。
 - 与 Horizon-style 云层、overcast clouds、sky atmosphere 类条目做术语统一。
 - 可补一张 density、phase、alpha accumulate 的流程图。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：Hash、随机、噪声与 fBM、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体。难度 4，定位：教程样本。
+
+学习说明：
+
+一个球形包围体内的体积云 raymarch shader。密度由 sphere SDF + spiral/ridged noise 生成，光照用 HG phase、Beer-Lambert 和 powder effect 组合出柔软云边。
+
+学习要点：
+- 先用包围球求 ray interval，再进入体积步进，是云/雾 shader 的基础优化。
+- Spiral noise 适合生成卷曲、翻涌的云团边缘，比普通 fbm 更有雕塑感。
+- HG 前向/后向散射 + BeerLaw + Powder effect 是写实时云的可复用组合。
+- 键盘 1/2/3 调 zoom、鼠标旋转的交互简单但适合调试体积形态。
+
+练习方向：
+- 第一阶段只建立包围体。实现 `RaySphereIntersect()`，显示 near/far、步进区间长度、命中 mask 和常量密度球，确认屏幕空区域不会进入体积循环。
+- 第二阶段塑造密度场。从 `Sphere(p,4.)` 的硬球开始，逐步加入普通 fBM、`SpiralNoiseC()`、twist 扰动和密度阈值，分别输出 density slice、边缘 mask 和最终云形。
+- 第三阶段写 front-to-back 积分。用 16、32、64 步对比 alpha 累积、early exit 阈值和步长 dithering，观察固定步进 banding 如何转成可接受的细噪声。
+- 第四阶段拆散射模型。分别显示 `HGPhase()` 相函数、`BeerLaw()` 透射率、`PowderEff()` 边缘亮度和最终颜色，理解柔软云边不是单独一个 noise 参数。
+- 第五阶段加入调试交互。测试键盘 1/2/3 zoom、鼠标旋转、步数、密度倍率和 alpha 上限，把参数整理成“孤立球形云团”教学模板。
+- 第六阶段做章节对照。把它放在复杂 cloudscape 前面，说明它只负责单体包围云团，不含天气层、地形关系或全局大气；复用时保留 CC BY-NC-SA 3.0 约束。
+- 第七阶段做相函数角度表。固定云形，只改变太阳相对视线角度，截图前向散射、侧光、背光三种状态，理解 HG 参数对云边的作用。
+- 第八阶段做体积边界测试。改变包围球半径、密度阈值和步长，观察空区浪费、边缘裁切和云团被包围体截断的问题。
+- 第九阶段输出单体云模板。保存 density、alpha、light、final 四格，作为以后复杂云海和爆炸体积分析的对照基线。
+- 增加 volume-interval inspector。显示 RaySphere near/far、步进区间、空区跳过、当前步位置、步数、early exit 和包围球裁切边界。
+- 做 density field 分层。分别展示 Sphere 基础体、普通 fBM、SpiralNoiseC、twist 扰动、密度阈值、density slice 和最终云形。
+- 建散射模型面板。显示 HG phase、BeerLaw 透射、PowderEff 边缘亮度、front-to-back alpha、dithering 噪声和最终云色。
+- 做交互/质量档位。提供键盘 zoom、鼠标旋转、16/32/64 步、密度倍率、alpha 上限、dither 开关和太阳角度预设。
+- 前端展示建议：提供 ray-sphere interval viewer、density/noise slice viewer、phase/Beer/Powder graphs、alpha accumulation timeline、quality/interaction controls、CC BY-NC-SA badge 和“孤立包围体云团非天气系统/云海”提示。
 
 ## 质量审计记录
 
@@ -75,8 +104,3 @@ Pass 结构如下：
 - 学习价值：适合放在复杂云海之前，作为体积云最小结构：密度场、步进区间、散射函数、吸收和 alpha 累积。
 - 对照关系：可与 `Sky001`、`Overcast Clouds`、爆炸体积和毛发壳层对照；本例负责“孤立云团包围体”的清晰模板。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4ldGRf-Volumetric_cloud.md`
-- Local folder: `assets/love-top-1000/000121-4ldGRf-Volumetric_cloud`
-- Thumbnail: `assets/love-top-1000/000121-4ldGRf-Volumetric_cloud/thumbnail.jpg`

@@ -45,11 +45,43 @@ deep_status: reviewed_visual_and_code_mit
 
 教学上它的亮点是“数据表示决定 shader 结构”。大块 `uint data[]` 本身就是模型；时间参数 `base=max(0,500-125*t)` 展示从少量 splat 到完整 500 splat 的渐进拟合过程。手册中适合放在压缩、图像拟合和 impostor 表示法附近。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：2D Gaussian splat、image fitting、bit packing、anisotropic kernel、progressive reveal、data-driven shader。
 - 手册中需要明确写“非 3DGS”，避免用户按游戏捕获/模型重建方向误解。
 - 可补充一张单个 splat 的解包字段表：center、radius、angle、color delta。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体。辅助关联：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧。难度 4，定位：参考样本。
+
+学习说明：
+
+一个 2D 各向异性 Gaussian splat 图像重构 demo。它把人脸拟合成 500 个椭圆 gaussian，并用紧凑 bit packing 保存中心、半径、角度和颜色。
+
+学习要点：
+- 图像压缩可以把每个 splat 的位置、形状和颜色差值 bit-pack 到两个 `uint`，数据数组本身就是模型。
+- 各向异性 gaussian 只需“平移、旋转、按半径缩放、指数衰减”四步，适合解释 splat kernel 的基础。
+- 用时间控制起始 splat index，可以清楚展示拟合从粗到细的过程，也能帮助读者理解 500 个 splat 的累积贡献。
+- 这篇是 2D image fitting，不包含现代 3DGS 的三维点云、相机投影、深度排序或协方差屏幕投影。
+
+练习方向：
+- 第一阶段手写少量 2D splat。定义 5 到 10 个 gaussian，包含中心、宽高半径、角度和颜色，重构圆、字母或简单头像轮廓。
+- 第二阶段实现各向异性核。写 `gaussian(p,c,r,a)`：像素平移到中心、按角度旋转、按半径归一化，再用 `exp(-4*dot(p,p))` 得权重。
+- 第三阶段把圆形 splat、轴对齐椭圆 splat 和旋转椭圆 splat 并排比较，观察各向异性如何用更少元素贴合边缘和轮廓。
+- 第四阶段做 bit packing。把 splat 字段打包进两个 `uint`，再解包恢复 center、radius、angle、green 和 red/blue color delta，测试 underflow/overflow。
+- 第五阶段做渐进重构。用权重把白底逐步 `mix` 到 splat 颜色，并用时间逐步增加启用 splat 数量，观察从粗块到完整头像的拟合过程。
+- 第六阶段比较循环成本。测试 50、100、500 个 splat 的固定循环成本和图像质量，记录数据量、帧率和压缩效果。
+- 第七阶段把 `uint data[]` 当作“模型数据”阅读，写出每个字段的 bit 宽度、量化范围和视觉影响。这样能把 shader 数据压缩和渲染过程联系起来。
+- 第八阶段写 3DGS 边界。强制标注它是 2D image fitting，没有 3D 点云、相机投影、深度排序或协方差屏幕投影，避免与现代 3D Gaussian Splatting 混淆。
+
+## 学习拆解与前端展示补充
+
+- 增加 splat-data unpack table。逐项显示两个 `uint` 中的 x/y、width/height、angle、green、red-green、blue-green、bit range、量化范围和解包颜色。
+- 做 gaussian-kernel microscope。展示单个 splat 的平移、旋转、半径归一化、`dot(p,p)`、`exp(-4*d)` 权重和最终椭圆影响区域。
+- 建 progressive-reconstruction slider。按启用 10/50/100/250/500 个 splat 对比图像重构质量、边缘保真、阴影涂抹感和循环成本。
+- 做 2D-vs-3DGS boundary card。列出本例缺少的 3D point cloud、camera projection、depth sorting、covariance projection 和 alpha compositing pipeline。
+- 前端展示建议：提供 uint bitfield inspector、single-splat heatmap、enabled-splat count slider、packing-error view、MIT license badge、3DGS confusion warning 和“2D 图像拟合 splat 非现代 3D Gaussian Splatting”提示。
 
 ## 质量审计记录
 

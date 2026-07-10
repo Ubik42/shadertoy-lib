@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000385-4sXBRn-Luminescence
 thumbnail: assets/love-top-1000/000385-4sXBRn-Luminescence/thumbnail.jpg
 render_sample: artifacts/render-samples/4sXBRn-Luminescence.png
 deep_status: reviewed_visual_and_code_jellyfish_volume_tentacles
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -71,17 +70,54 @@ draft_source: manual_code_visual_review
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：P0 来自 Top 200、musicstream 缺口和复杂单 pass 水母体积渲染；已有有效截图，但要确认音乐缺口不等于缺视觉资产。
+- 入库理由：高优先级，原因包括 Top 200、音乐流缺口和复杂单 pass 水母体积渲染；已有有效截图，但要确认音乐缺口不等于缺视觉资产。
 - Pass / 状态结构：单 Image pass 内完成相机、场景重复、raymarch、半透明体积和后期。`CastRay` 通过重复网格和 cell 跳跃组织水母群；`Dist` / 管线距离用于触须；`VolTex` 生成伞体内部体积纹理；`JellyTex` 生成伞体表面纹理；`render` 做射线行进、法线、背景水体、伞体密度累积和触须 shading。
 - 资源判断：没有模型资源，也没有外部贴图资源；水母伞体、触须、发光纹理和背景都是程序生成。SoundCloud musicstream 只在 metadata/注释中出现，当前 GLSL 没有采样音频通道。
 - 源码关键点：伞体是两个 sphere SDF 的平滑布尔；触须来自极坐标重复和细管距离；`pump` 控制收缩节奏；`VOLUME_STEPS` 在伞体内部累积发光密度；背景水体和距离雾统一空间深度。
 - 教学定位：半透明生物体积材质案例，重点是学习 SDF 外壳、局部体积、触须距离场和水体环境如何合成一个柔软发光生命体。
 - 后续可扩展笔记：拆“水母伞体 SDF/volume”“线段距离触须”“群体重复与相位差”“水体雾和光束背景”四个教学条目；授权记录继续保留 CC BY-NC-SA 风险。
 
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质。辅助关联：SDF 基元、布尔组合与 Raymarching、水体与海面。难度 4，定位：案例样本。
+
+学习说明：
+
+一个程序深海水母群渲染器。它用重复网格组织大量水母，用 sphere SDF 布尔构造伞体，用极坐标重复和线段距离场生成触须，再用局部体积采样、表面放射纹、菲涅尔反射、蓝绿色水体雾和光束背景表现半透明发光生物在深海中漂浮的效果。
+
+在学习地图里，它适合作为“半透明生物材质”的核心案例。它比普通 SDF 表面多了一层内部采样，也比纯体积云更有明确外形。学习它的重点不是记住某个水母公式，而是理解半透明生物通常需要同时解决外壳轮廓、内部密度、边缘反射、发光纹理、细长附属结构和环境雾化。
+
+学习要点：
+- 半透明生物适合把 SDF 表面和局部体积采样结合，而不是只画一个硬壳。
+- 重复网格渲染群体时，可以先做 cell 级距离判断，远离主体时直接跳到下个 cell 边界。
+- 触须、藤蔓、毛发一类细长结构可以用线段/管线距离场、极坐标重复和时间扰动低成本构造。
+- 表面纹理和体积纹理要分工：表面给方向性和边缘细节，体积给厚度和内部发光。
+
+练习方向：
+- 第一阶段只看单只水母。打开 `SINGLE` 或等价开关，分别隐藏伞体、内部触须、外部触须、背景水体和光束，确认视觉主体分层。先把一只 specimen 读懂，再进入群体重复。
+- 第二阶段做伞体 SDF 外壳。用两个 sphere SDF 和 smooth boolean/smax 搭伞体轮廓，输出 hood 距离、法线和材质 id。再把 `VOLUME_STEPS` 从 1 提到更高，观察局部体积发光如何增加厚度感。
+- 第三阶段构造触须。用极坐标重复、细管距离场、线段距离和时间扰动生成内部/外部触须；加入 cell hash 相位差，让群体运动不同步。输出触须距离和材质 mask，避免触须被体积光淹没。
+- 第四阶段拆表面纹理和体积纹理。分别显示 `JellyTex` 表面放射纹、`VolTex` 内部密度、Fresnel 边缘反射和最终发光。学习半透明生物通常需要外壳轮廓、表面方向性和内部发光共同工作。
+- 第五阶段加入水体环境。关闭/开启背景水体、距离雾、光束和衰减，观察环境如何反过来增强半透明材质的可读性。单独看水母会偏“塑料”，放回深海才成立。
+- 第六阶段写资源和授权边界。标明没有模型/贴图资源，musicstream 未被 GLSL 采样，视觉运动由 `iTime/hash/pump` 驱动；源码 CC BY-NC-SA，教学拆解和复用边界分开记录。
+- 增加 cell 跳跃调试。显示当前 ray 所在重复 cell、到 cell 边界距离、是否进入水母近场、跳过距离和实际 march 步数，说明群体场景如何避免每步都评估所有水母。
+- 做伞体布尔剖面。输出两个 sphere SDF、smooth boolean/smax 结果、pump 变形前后轮廓和 hood material id，帮助理解透明伞盖不是简单球壳。
+- 做触须族谱表。区分内触须、外触须、主触须和细丝，列出重复数量、半径、长度、时间相位、扰动幅度和材质贡献。
+- 做体积采样步数矩阵。比较 `VOLUME_STEPS` 为 1、3、6、10 时的厚度、发光、性能和噪声，说明局部体积不是可有可无的后期颜色。
+- 前端学习页建议提供 SINGLE specimen、group view、hood SDF、tentacle mask、volume layers 和 water environment 六个视图，防止最终整图掩盖关键结构。
+
+## 学习拆解与前端展示补充
+
+- 增加 jellyfish-instance inspector。显示重复 cell、当前水母近场判断、cell 跳跃距离、随机相位、`pump` 收缩节奏和单只/群体模式切换。
+- 做 hood SDF / volume 分层。分别展示两个 sphere SDF、smooth boolean 伞体、法线、`JellyTex` 表面放射纹、`VolTex` 内部密度和 `VOLUME_STEPS` 累积。
+- 建 tentacle distance panel。区分内触须、外触须、主触须和细丝，显示极坐标重复数量、半径、线段/管线距离、时间扰动和材质 mask。
+- 做 deep-water environment 对照。分别关闭/开启背景水体、距离雾、光束、Fresnel、内部发光和群体远景，说明半透明生物材质依赖环境。
+- 前端展示建议：提供 SINGLE specimen view、cell-jump/group viewer、hood SDF/volume layer split、tentacle mask inspector、water-environment toggles、volume-step matrix、CC BY-NC-SA badge 和“半透明水母局部体积材质非模型/贴图资源”提示。
+
 ## 质量审计记录
 
 - 审计日期：2026-07-08
-- 审计结论：本条目已经完成视觉与源码质量审计，可作为半透明生物/局部体积材质案例进入教学手册；musicstream 缺口不应继续阻塞视觉学习。
+- 审计结论：本条目已经完成视觉与源码质量审计，可作为半透明生物/局部体积材质案例进入教学手册；音乐流缺口不应继续阻塞视觉学习。
 - 技术定位：这是单 Image pass 内完成的程序水母群。`Repeat` 和 cell 边界跳跃让射线穿过大量水母实例，`map` 用两个 sphere SDF 和 `smax` 做伞体，`pModPolar` 与细管距离构造内外触须，`VolTex` / `JellyTex` 分别承担内部发光密度和表面放射纹。
 - 运行依赖判断：没有模型资源，也没有视觉贴图输入；metadata 中的 SoundCloud 音乐未被 GLSL 采样。视觉运动由 `iTime`、每个 cell 的 hash 相位和 `pump` 驱动，鼠标只影响观看角度。
 - 预览风险：单张截图会把它误读成“水母贴图群”，实际学习重点是 SDF 外壳、触须距离场和局部体积叠加。前端适合提供一只水母视角、群体视角和体积材质说明，而不是只展示最终整图。

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000400-4dlyWX-Meta_CRT
 thumbnail: assets/love-top-1000/000400-4dlyWX-Meta_CRT/thumbnail.jpg
 render_sample: artifacts/render-samples/4dlyWX-Meta_CRT.png
 deep_status: reviewed_visual_and_code_crt_screen_pipeline_preview_issue
-draft_source: curation/generated/shaders/4dlyWX-Meta_CRT.md
 ```
 
 ## 视觉判断
@@ -76,12 +75,43 @@ Cube A 把 Shadertoy LDR cubemap 预处理成 HDR-like 过滤环境：读取 cub
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：P1；它是 top 1000 中少见的 CRT 材质、复古屏幕模拟和电影后处理综合案例，适合补入“复杂场景组织 / 屏幕材质 / TAA 与镜头效果”章节。
+- 入库理由：高优先级；它是 top 1000 中少见的 CRT 材质、复古屏幕模拟和电影后处理综合案例，适合补入“复杂场景组织 / 屏幕材质 / TAA 与镜头效果”章节。
 - 视觉复查：低角度 CRT 电视近景，厚外壳、弧面屏幕、暗部反射、景深虚化和屏幕噪声构成真实拍摄感。
 - Pass / 状态结构：Common 存相机/工具；Buffer A 模拟 C64/BASIC 字符显存；Buffer B 生成低分辨率屏幕内容；Buffer C 渲染三维 CRT 场景和屏幕材质；Buffer D 做 TAA；Image 做 DOF、motion blur、vignette、tonemap；Cube A 预处理环境 cubemap。
 - 源码关键点：`init_screen` / `parse` / `print` / `list` 文本状态机，`PixelAddress` / `AttributeAddress` / `GetCharPixel` 屏幕内容生成，`Scene_GetCRT` 弧面屏幕 SDF，`SampleScreen` RGB matrix + scanline + interference，Buffer D history reprojection + color clamp，Image 64 tap DOF/motion blur。
 - 资源判断：没有模型资源；几何和屏幕效果来自程序。外部资源包括 keyboard、texture、cubemap，其中当前元数据存在部分 previz cubemap 404 记录，仍需 viewer 链路核对。
 - 后续可扩展笔记：拆成“shader 文本显存与 BASIC 状态机”“CRT 子像素/scanline 材质”“复杂 shader 的 TAA 历史重投影”“DOF 与 motion blur 后处理”四个教学条目。
+
+## 学习地图定位
+
+主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积。难度 5，定位：综合案例。
+
+学习说明：
+
+一个把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 Shadertoy 里的系统案例。Buffer A 模拟 C64/BASIC 文本内存和命令行，Buffer B 生成低分辨率加载/程序画面，Buffer C 把画面贴到弧面 CRT 屏幕并渲染外壳、玻璃、scanline、RGB 子像素和环境反射，Buffer D 做带历史重投影和颜色夹取的 TAA，Image pass 再叠加景深、运动模糊、暗角和 tonemap。适合学习复杂 shader 如何拆成“内容、物体、时域、镜头”四层。
+
+学习要点：
+- 这是“内容层、物体层、时域层、镜头层”四层系统：Buffer A/B 生成屏幕内容，Buffer C 渲染 CRT 物体，Buffer D 做 TAA，Image 做 DOF/motion blur。
+- 反馈 buffer 在这里同时扮演字符显存、BASIC 命令状态和相机历史，说明 Shadertoy texel 可以组织成多种小型内存结构。
+- CRT 质感不等于 scanline：低分辨率内容、弧面屏幕、RGB 子像素、黑电平、干扰噪声、玻璃/外壳和 cubemap 反射要一起读。
+- Buffer D 的历史重投影用当前 3x3 邻域颜色 min/max clamp 控制鬼影，是复杂多 pass shader 里非常实用的 TAA 稳定策略。
+- Image pass 把景深和运动模糊放在同一个 golden angle tap loop 中采样，把技术 demo 变成真实镜头拍摄感；当前本地黑屏应按初始化/历史链路受限处理。
+
+练习方向：
+- 第一阶段画五层数据流图。把字符显存、低分辨率屏幕内容、CRT 几何/材质、TAA 历史、最终镜头后期分开，并在图上标出每个 pass 读写的 buffer、初始化条件和反馈依赖。
+- 第二阶段写字符显存实验。用 buffer texel 存字符码、前景色、背景色和光标状态，先只实现 `print/list` 这类文本状态机的最小版本。这个阶段学习 Shadertoy texel 如何当小型内存。
+- 第三阶段生成低分辨率屏幕内容。让 Buffer B 先输出纯色格子、棋盘格、滚动文本和 BASIC 风格文本四种内容，再接入 Buffer C 的弧面屏幕，确认内容层和三维电视物体层可以独立替换。
+- 第四阶段拆 CRT 几何与材质。先渲染 CRT 外壳和弧面屏幕白模，再逐层开 RGB pixel matrix、scanline、interference、黑电平、玻璃反射和 cubemap 环境，记录每层对真实 CRT 观感的贡献。
+- 第五阶段做屏幕采样调试。显示原始低分辨率内容、弧面 UV、子像素 mask、scanline mask 和最终 emissive，理解 CRT 质感不等于在图像上叠横线。
+- 第六阶段做最小 TAA 重投影实验。存当前/上一帧相机，投回历史颜色，并加入当前 3x3 邻域颜色 clamp，对比有无 clamp 的鬼影、闪烁和过度模糊。
+- 第七阶段复刻镜头后期。用 golden angle taps 做 DOF/motion blur 采样，使用固定相机运动回归景深、运动模糊、暗角和 tonemap。这个案例是完整屏幕系统，不是单层 scanline 滤镜。
+- 第八阶段记录预览风险。当前本地近黑应按初始化/历史链路受限处理；学习时优先看中间 pass、缩略图和源码分层，前端展示应标注 cubemap 预处理、屏幕初始化和 TAA 历史依赖。
+
+- 增加五层 pass 数据流图。显示 Buffer A 字符显存/BASIC、Buffer B 低分辨率屏幕内容、Buffer C CRT 几何材质、Buffer D TAA、Image DOF/motion blur、Cube A 环境预处理。
+- 做屏幕内容/显存 inspector。展示字符码、前景色、背景色、cursor、`PixelAddress`、`AttributeAddress`、字符像素和 loading/program 图案。
+- 建 CRT 材质拆层。显示弧面屏幕 UV、RGB 子像素矩阵、scanline、interference、黑电平、emissive、玻璃/外壳、cubemap 反射。
+- 做 TAA/镜头后期调试。展示当前/上一帧相机状态像素、历史重投影、3x3 颜色 clamp、ghosting、CoC、motion vector、golden-angle DOF/MB taps 和近黑预览诊断。
+- 前端展示建议：提供 CRT-system pass graph、text-memory viewer、screen-material microscope、TAA history debugger、DOF/motion-blur sampler、preview-chain diagnostic badge 和“完整三维 CRT 系统非单层 scanline 滤镜”提示。
 
 ## 质量审计记录
 
@@ -91,5 +121,5 @@ Cube A 把 Shadertoy LDR cubemap 预处理成 HDR-like 过滤环境：读取 cub
 - 内容层证据：Buffer A 的 `init_screen`、`parse`、`print`、`list` 把 texel 当字符显存和 BASIC 命令状态；Buffer B 的 `PixelAddress`、`AttributeAddress`、`GetCharPixel` 生成低分辨率屏幕内容。屏幕里显示的内容是程序生成的，不是贴一张图片。
 - 物体与材质证据：Buffer C 的 `Scene_GetCRT` 建 CRT 曲面屏幕和外壳，`SampleScreen` 叠加 RGB pixel matrix、scanline、interference、黑电平和 emissive；Cube A 预处理 cubemap 供玻璃、chrome 和环境反射使用。
 - 时域与镜头证据：Buffer D 做当前/历史相机重投影和颜色包围盒 clamp；Image pass 用 `GetCoC`、golden angle taps、motion vector、vignette 和 tonemap 形成缩略图里的景深与运动模糊。
-- 预览状态：当前本地 render sample 仍是近黑屏，不能代表原作；保留 `preview_issue`，后续需要单独调试 cubemap 预处理、屏幕初始化和 TAA 历史链路。
+- 预览状态：当前本地样张仍是近黑屏，不能代表原作；读者应优先看缩略图、源码分层和中间 pass 说明。前端展示时应把它标成“多 pass 初始化/历史链路受限”的案例，重点提示 cubemap 预处理、屏幕初始化和 TAA 历史链路。
 - 教学拆法：按“字符显存 -> 屏幕内容 -> CRT 几何/材质 -> TAA -> DOF/motion blur”五层拆课，避免把它简化成 scanline 后处理。

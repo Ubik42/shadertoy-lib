@@ -45,11 +45,39 @@ deep_status: reviewed_visual_and_code
 
 渲染仍然是标准 SDF 管线：`model` 做全局旋转和 twist，`map` 返回距离、颜色和 id，`calcIntersection` raymarch，后面接 normal、AO、soft shadow、directional/ambient/back light 和 Fresnel。手册中应强调它是“折叠几何 + 材质索引 + 常规渲染管线”的组合。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：icosahedron folding、symmetry domain、face index、topology twist、soft SDF material、seamless loop。
 - 手册中应画出折叠域如何同时产生距离场和颜色索引。
 - 可与普通 noise twist 区分：本条 twist 轴由多面体最近顶点决定。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、坐标系统、时间驱动与调色。难度 4，定位：核心样本。
+
+学习说明：
+
+一个展示 icosahedron folding 和拓扑扭曲的 SDF 作品。它把几何折叠、面片索引、调色板和方向相关 twist 结合起来，把硬质多面体做成柔软的彩色面团。
+
+学习要点：
+- `pModIcosahedron` 把空间折回二十面体基本域，复杂形体首先来自对称域折叠，而不是噪声扰动。
+- `pModIcosahedronIndexed` 在折叠时保留面片/区域索引，几何分区可以直接成为调色板输入。
+- `pTwistIcosahedron` 围绕最近二十面体顶点方向扭转，形变贴合多面体拓扑，比普通全局轴向 twist 更自然。
+- `map` 返回距离、颜色和 id，说明材质信息可以在距离场阶段一起传递，命中后无需重新推导区域。
+- 常规 normal/AO/soft shadow/Fresnel 负责把折叠雕塑渲染成柔软面团；几何折叠与渲染管线应分开学习。
+
+练习方向：
+- 第一阶段建立二十面体基本域。先只实现 `initIcosahedron` 与 `pModIcosahedron`，让一个点被折回对称域后显示为颜色或坐标网格；不要急着 raymarch 成品。学习目标是看懂“复杂雕塑首先来自空间折叠”，而不是来自后期噪声。
+- 第二阶段做未扭曲的 inflated icosahedron SDF。单独输出距离值、法线、silhouette 和步进次数，检查折叠域边界是否连续。如果这里有裂缝，后面任何 twist、调色和光照都会把问题放大。
+- 第三阶段加入 indexed folding。让 `pModIcosahedronIndexed` 返回面片/区域索引，把索引用纯色显示，并观察相邻折叠域如何接缝。随后把索引接入 palette，理解材质分区为什么可以从几何折叠自然产生。
+- 第四阶段比较三种形变：无 twist、全局 y 轴 twist、围绕最近二十面体顶点方向的 `pTwistIcosahedron`。每种都输出同一角度截图，重点观察面片是否像软质面团一样沿拓扑扭转，而不是被一个外部轴机械拧动。
+- 第五阶段把 `map` 固定成返回 `distance/color/id` 的结构。练习时禁止在 shading 阶段重新推导区域颜色，让距离场阶段携带材质信息，体会复杂 SDF 作品里“几何查询”和“材质查询”为什么需要共同设计。
+- 第六阶段补完整渲染层：AO、soft shadow、主光、背光、Fresnel、gamma 和无缝循环时间。最后做一个原创变体，例如降低对称阶数、改变 palette 或减弱 twist，并写清哪些参数依赖二十面体拓扑，哪些可以迁移到其它多面体。
+- 增加 icosahedron domain viewer。显示折叠平面、折叠前后坐标、基本域边界、面片 index 和 palette 输入值。
+- 做 indexed folding 调试。距离场、index 色块、接缝位置、相邻域连续性和调色板映射分屏，解释几何分区如何自然成为材质分区。
+- 建 twist-axis 对照。无 twist、全局轴 twist、最近顶点方向 twist 三版并排，同时显示局部扭转轴和面片拉伸方向。
+- 做 `map` payload inspector。每次查询返回 distance、color、id 的表格，并追踪 raymarch 命中后 shading 如何直接消费这些信息。
+- 前端展示建议：提供 symmetry-domain viewer、face-index palette inspector、topology-twist compare、map-payload trace、render-layer toggles 和“二十面体拓扑绑定/非通用 twist”提示。
 
 ## 质量审计记录
 

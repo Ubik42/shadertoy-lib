@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000151-XtyGzh-Lindenmayer_Systems
 thumbnail: assets/love-top-1000/000151-XtyGzh-Lindenmayer_Systems/thumbnail.jpg
 render_sample: artifacts/render-samples/XtyGzh-Lindenmayer_Systems.png
 deep_status: reviewed_visual_and_code_mit
-draft_source: curation/generated/shaders/XtyGzh-Lindenmayer_Systems.md
 ```
 
 ## 视觉判断
@@ -59,11 +58,38 @@ Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码�
 
 这篇也适合讲优化边界。每一级会用线段附近的粗 noodle bounding 做 early bail out，否则三棵树、百级路径会非常贵。视觉上它只是黑底白线，但算法上包含 L-system、矩阵变换、2D SDF 和性能剪枝，是很好的基础教学样本。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 补“递归 L-system -> 固定循环路径编号”的转换示意。
 - 和自然树/体积植被案例分开分类，避免误认为完整植物渲染。
 - 后续可做交互版，让前端调整角度、层级和 wind 参数。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染。难度 3，定位：教程样本。
+
+学习说明：
+
+Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码遍历分支规则，用旋转/平移矩阵把采样点映射到每一级枝条局部空间，再以 capped cylinder 距离场画出树干和枝条。适合学习 L-system、IFS 路径展开、2D SDF 图形和风吹枝条动画。
+
+学习要点：
+- 这篇是 L-system 形式文法在 GLSL 固定循环中的 2D SDF 表达，不是自然树材质或体积植被。
+- GLSL 里不依赖递归，源码把整数路径编号解释成 n 叉树中的一条分支路径。
+- 内层循环逐级选择产生式，并用 `Rot/Disp` 的反向变换把采样点送入当前枝条局部空间。
+- `sdCappedCylinder` 是每条枝干的基础 2D SDF，三棵树只是三套规则的可视化对比。
+- `iTime` 只改变局部分支旋转，能得到轻微风动但不破坏整体文法结构。
+- 每级使用粗 noodle bounding 做 early bail out，否则固定循环枚举高层级分支会非常贵。
+- 源码 MIT，适合作为可复写的 L-system shader 基础模板。
+
+练习方向：
+- 第一阶段先离线写 L-system。用 CPU/伪代码列出公理、产生式、分支栈、转向角、线段序列和每级枝长衰减，画出一棵递归树；这一步给后续 shader 固定循环一个可校验参照。
+- 第二阶段把递归改成路径编号。把整数路径解释成 n 叉树中的一条分支选择序列，列出路径编号到左/中/右分支的映射表，理解 GLSL 中如何用循环枚举递归结构。
+- 第三阶段实现单条枝干 SDF。写 `Rot/Disp` 的反向变换，把采样点送回当前枝条局部空间，用 capped cylinder 距离画一段枝干，并输出局部坐标、距离和层级颜色。
+- 第四阶段逐级展开树。增加路径枚举层级，把每一级分支用不同颜色显示，观察枝条是否断裂、是否重叠、是否出现错误镜像；此时先不加风动和材质。
+- 第五阶段比较三套产生式。把 left/center/right 三棵树并排显示，只改变产生式、角度和枝长衰减，记录树冠外轮廓差异如何从形式文法中出现。
+- 第六阶段加入 early bail out。用粗 noodle bounding 或包围距离提前跳出，比较关闭剪枝、保守剪枝和激进剪枝三种版本的性能、漏画断枝和边界误差。
+- 第七阶段加入风动。让 `iTime` 只影响局部分支旋转或末端摆动，检查风动是否破坏文法层级；好的练习应能保持树干稳定、末端轻微摆动。
+- 第八阶段做教学交互版。暴露层级、角度、枝长衰减、枝宽衰减、风幅度和规则选择，最终写清它是 MIT 的 2D 形式文法/SDF 树模板，不是自然树叶、材质或体积植被系统。
 
 ## 质量审计记录
 

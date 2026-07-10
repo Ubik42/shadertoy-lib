@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000121-XdG3zd-Where_the_River_Goes_PostFX_
 thumbnail: assets/love-top-1000/000121-XdG3zd-Where_the_River_Goes_PostFX_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_heightfield_river_postfx
-draft_source: curation/generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md
 ```
 
 ## 视觉判断
@@ -53,23 +52,16 @@ Where the River Goes (+ PostFX) 是一个程序化河流漫游场景。Buffer A 
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用高度场求交和法线估计构造地形、河床和浅水面。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- `GetRiverMeander` 和 `GetRiverBedOffset` 可把普通地形高度场切成弯曲河谷。
+- `GetFlowRate` 从河床深度和梯度推导水流方向，比单纯平移水纹更稳定。
+- `SampleFlowingNormal` 用两组错相时间采样混合法线，能减少水流纹理跳变。
+- Buffer A 把 CoC 写进 alpha，后续 Buffer B 可以直接用 golden-angle blur 做景深。
+- Image pass 的 musicstream 没有参与核心视觉采样，水体学习应聚焦高度场、泡沫、吸收和 DOF 链路。
 
 ## 局限
 
-- thumbnail: assets/love-top-1000/000121-XdG3zd-Where_the_River_Goes_PostFX_/thumbnail.jpg
 - Image pass 带有 musicstream metadata，但核心 GLSL 未采样该音频；预览重点应检查本地纹理映射、DOF 和 bloom 链路。
-- large shader; manual follow-up recommended
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 源码体量较大，教学阅读应按场景层、状态层、材质层和后处理分段，不适合从 `mainImage` 线性阅读。
 
 ## 二次复查记录
 
@@ -79,6 +71,35 @@ Where the River Goes (+ PostFX) 是一个程序化河流漫游场景。Buffer A 
 - 关键实现：`GetTerrainHeight` / `GetTerrainHeightSimple` 构造河谷高度场，`GetRiverMeander`、`GetFlowRate` 和 `TraceWater` 负责河道弯曲、水流速度与水面求交，`SampleFlowingNormal`、`SampleWaterFoam`、`GetWaterExtinction` 用来叠加流动法线、泡沫和水体吸收。
 - 资源与运行：Image pass metadata 里带 `musicstream`，但源码复查未看到它参与核心视觉采样；当前预览能力缺口主要来自运行时对 musicstream 通道的保守拦截，而不是这个水体效果本身强依赖音频。
 - 学习价值：适合作为“高度场地形 + 河流水面 + 多 pass 景深后处理”的组合案例。后续生成类似河流、溪谷、水体漫游效果时，优先复用它的河道 meander、flow gradient、foam mask 和 CoC 后处理拆分。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面。辅助关联：高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
+
+学习说明：
+
+Where the River Goes (+ PostFX) 是一个程序化河流漫游场景。Buffer A 负责高度场河谷、水面求交、泡沫、反射折射和 CoC 输出；Buffer B 做 golden-angle DOF；Image pass 做 bloom、tonemap 和暗角。Buffer A 使用两张纹理作为地表/天空云纹理，Image pass metadata 中带有 musicstream，但源码未采样该音频通道。
+
+学习要点：
+- `GetTerrainHeight` 与 `GetRiverBedOffset` 负责从高度场中挖出河谷，而不是做状态流体模拟。
+- 用高度场求交和法线估计构造地形、河床和浅水面。
+- `GetFlowRate` 和 `SampleFlowingNormal` 用河床深度、梯度和错相法线制造水流方向感。
+- Buffer A 输出 CoC，Buffer B 用 golden-angle blur 做景深，Image pass 再处理 bloom、tonemap 和暗角。
+- metadata 中的 musicstream 没有参与核心视觉采样；它的水流感来自地形梯度、法线动画、泡沫和吸收，不是音频驱动。
+- 这条的价值在“河谷地形 + 浅水材质 + 镜头后期”组合，和开放海面类 shader 应分开学习。
+
+练习方向：
+- 先写一个基础高度场地形，再用 `GetRiverMeander` 式的弯曲中心线和 `GetRiverBedOffset` 式的河床偏移从地形中挖出河道。第一步只输出河道 mask、河床深度和地形高度，确认河流不是贴图贴上去的，而是改变了地形语义。
+- 根据河床深度和高度梯度推导 flow rate，只显示流向颜色或箭头场，确认水流方向跟地形坡度、河道弯曲一致。这个练习能区分“水纹平移”与“根据地形组织水流”的差别。
+- 用两组错相时间采样的水面 normal 做流动混合，比较单组平移水纹和双组混合的跳变差异。单组法线容易出现周期性滑动，错相混合可以让水面变化更连续、更像流动。
+- 加入水体 extinction、Fresnel 和泡沫 mask，让浅滩、深水和激流边界能被区分。浅水应更多透出河床，深水应颜色更厚，泡沫应出现在流速变化、边界或高扰动区域。
+- 把 Buffer A 的 CoC 写入 alpha，另一个 pass 做 golden-angle DOF，再和无景深版本对比镜头感。这个练习要单独显示 alpha 灰度图，理解景深半径如何从场景 pass 传给后处理 pass。
+- 最后把 Image pass 的 bloom、tonemap、暗角逐项打开，记录“水体材质本身”和“镜头后期”分别贡献了什么。这样阅读时不会把后处理带来的电影感误认为水体算法本身更高级。
+- 增加河道语义调试。显示 `GetRiverMeander` 中心线、河床 offset、河道 mask、地形高度和水面高度，证明河流是高度场结构的一部分。
+- 做 flow rate 向量场。用箭头、HSV 方向色和强度热图显示 `GetFlowRate`，并与河床梯度、弯曲方向和泡沫位置对齐，解释水流感来自地形组织。
+- 做水材质分层表。分别输出折射河床、Fresnel 反射、水体 extinction、foam mask、水面 normal 和最终水色，区分浅滩、深水和激流边缘。
+- 做 PostFX pass 对照。显示 Buffer A 原图+CoC、Buffer B golden-angle DOF、Image bloom/tonemap/vignette 三阶段，确认景深和 bloom 是镜头层而非水体求解。
+- 前端学习页建议把它归入“河谷地形 + 浅水材质 + 多 pass 后期”，提供场景层和后期层双面板，并标注 musicstream 未参与视觉采样。
 
 ## 质量审计记录
 
@@ -90,8 +111,3 @@ Where the River Goes (+ PostFX) 是一个程序化河流漫游场景。Buffer A 
 - 后处理重点：Buffer A 把 CoC 写入 alpha；Buffer B 用 32 taps golden-angle blur 按 CoC 做景深；Image pass 再做小范围 bloom、vignetting 和 tonemap。教学时应把“场景渲染”和“镜头后处理”拆成两个阶段看。
 - 资源判断：Buffer A 的 `iChannel0` / `iChannel1` 是纹理输入，其中 `iChannel1` 被 `GetSkyColour` 当云纹理采样；Image pass 的 SoundCloud `musicstream` 没有在 Image 源码中读取。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md`
-- Local folder: `assets/love-top-1000/000121-XdG3zd-Where_the_River_Goes_PostFX_`
-- Thumbnail: `assets/love-top-1000/000121-XdG3zd-Where_the_River_Goes_PostFX_/thumbnail.jpg`

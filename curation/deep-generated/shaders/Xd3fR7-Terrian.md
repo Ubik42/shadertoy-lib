@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000120-Xd3fR7-Terrian
 thumbnail: assets/love-top-1000/000120-Xd3fR7-Terrian/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_terrian_feedback_cc_by_nc_sa
-draft_source: curation/generated/shaders/Xd3fR7-Terrian.md
 ```
 
 ## 视觉判断
@@ -66,12 +65,37 @@ Terrian 应放在“height-field 自然景观 + 水面合成”的学习分支�
 
 材质层次来自高度、坡度、纹理和雪/植被概率：`terrian_material` 用 triplanar `texcube` 和法线高度混合植被与岩石，`bump_mapping` 增加局部粗糙，`terrian_shadow` 提供太阳遮挡，`render_sky` 与雾化补远景空间。教学上它适合做“中型自然场景的完整流水线”：高度场 -> 交点 -> 法线/材质 -> 水面 -> 天空雾 -> vignette。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 二次深读可重点拆 `march_terrian()`、水面求交和材质混合。
 - 可作为“地形 + 水面 + 雪线”的基准参考，和 Seascape、Dry Rocky Gorge、Mountains & Lakes 对照学习。
 - 如果后续本地预览出现差异，先检查自反馈 buffer 初始化和 AA 宏。
 - 教学书中应与 `Sphere FBM Terrain` 对照：height-field 稳定易控，SDF terrain 体积感更强但成本更高。
+
+## 学习地图定位
+
+主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：高度场追踪：海面、地形与单值表面、水体与海面、反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：核心样本。
+
+学习说明：
+
+Terrian 是一个程序雪山峡谷与水面场景。Buffer A 里完成高度场地形追踪、雪线/岩石/植被材质、水面反射折射、地形阴影和天空雾化，Image pass 只做最终取样和暗角。适合作为“山地高度场”“水面交界”“自然场景材质分层”的中型学习样本。
+
+学习要点：
+- 它是 height-field terrain，不是 3D SDF 地形；射线交点来自高度函数与视线高度的交叉，读法要和 sphere tracing 区分开。
+- `march_terrian()` 用 log-bisection 改善高度场交点稳定性，适合学习“先粗步进，再二分修正”的地形追踪套路。
+- 地形材质由高度、坡度、法线、纹理、雪线和 bump 共同决定，单靠高度分层会显得像彩色等高线。
+- 水面独立求交后再与地形/天空合成，反射、折射、Beer/Fresnel 和高光都能在水体模块里清楚调试。
+- Buffer A 负责主渲染，Image pass 只做最终采样和暗角，说明中型自然场景也可以保持很简单的 pass 边界。
+
+练习方向：
+- 第一阶段写最小高度场 marcher。用正弦/噪声高度生成山体，沿 ray 粗步进寻找 `pos.y - height(pos.xz)` 的符号跨越，输出命中距离、步数和失败区域。
+- 第二阶段加入 log-bisection。跨越后做 5 到 6 次二分修正，对比修正前后的山脊抖动、远景稳定性和 grazing angle 命中；强调这和 SDF sphere tracing 的步长逻辑不同。
+- 第三阶段拆地形材质视图。分别输出高度、坡度、雪线、法线、纹理/bump、material id 和最终材质，逐步组合岩石、植被和雪，避免只按高度做彩色等高线。
+- 第四阶段处理雪线和坡面。把雪只放在高海拔且低坡度区域，把岩石放在陡坡，把植被放在低海拔缓坡，截图说明自然材质分层需要多条件混合。
+- 第五阶段做水面与地形排序。实现水面和地形的命中比较，单独输出水面距离、地形距离和最终选择，确认低角度湖面能遮住后方地形。
+- 第六阶段拆水体材质。分别开关天空反射、地形折射、Fresnel、Beer 色吸收、高光和水面法线，观察每层对可信度、透明边缘和反射破碎的贡献。
+- 第七阶段加入场景环境。补地形阴影、天空雾化、远景压暗和 Image vignette，比较 Buffer A 主渲染与最终输出的关系，记录哪些效果属于 scene shading，哪些只是后期。
+- 第八阶段写取舍总结。与 3D SDF 山体对照 height-field 在远景稳定性、洞穴/悬崖表达、性能和材质分层上的取舍；保留 CC BY-NC-SA 许可和 `Terrian` 原拼写说明。
 
 ## 质量审计记录
 
@@ -80,8 +104,3 @@ Terrian 应放在“height-field 自然景观 + 水面合成”的学习分支�
 - 学习价值：适合作为自然场景中级样本。读者能学习从地形高度到水面、材质层、天空雾化的完整但仍可拆解的 pipeline。
 - 对照关系：可与 desert、Foggy Mountains、Seascape、Dry Rocky Gorge 和 Sphere FBM Terrain 对照；本例负责 height-field 景观与水面交界。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/Xd3fR7-Terrian.md`
-- Local folder: `assets/love-top-1000/000120-Xd3fR7-Terrian`
-- Thumbnail: `assets/love-top-1000/000120-Xd3fR7-Terrian/thumbnail.jpg`

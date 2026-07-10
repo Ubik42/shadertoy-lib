@@ -45,11 +45,38 @@ Cube A 的 `df` 每个 repeat cell 内处理 4 个 block center，并用 6 个 o
 
 相机路径也参与地形设计。`hmBlock` 从 height map 取高度后，会用 `path(p.y)` 挖出一条跟随相机的低谷，让穿行镜头不被高块挡死。手册中应把这条作为“为了实时性能，把昂贵的 2D 图案预计算，再在主 pass 做 3D extrusion”的大型案例。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：cubemap precompute、offset hexagon、extrusion、height quantization、城市地景、path valley。
 - 手册中应画出 `Cube A face0/face5 -> blocks extrusion -> material globals`。
 - 可与普通 hex tiling 区分：本条的价值在 buffer/cubemap 预计算和 3D 挤出。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体。辅助关联：地形、山谷、沙漠与自然场景、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积。难度 5，定位：参考样本。
+
+学习说明：
+
+一个预计算 cubemap 距离场驱动的非对称六边形地景。它先把 offset hex cell 的 2D 距离和高度烘到 cubemap，再在 Image pass 中挤出成可 raymarch 的块状城市/地形，并沿路径让相机穿行。
+
+学习要点：
+- 复杂 tiling 的 2D 距离场可预计算到 cubemap/texture，再用于主 pass extrusion。
+- 非规则六边形要保持边界拼接，offset vertices 的精度比随机性更重要。
+- 返回全局 block ID、局部顶点和 2D 距离，能在着色阶段画窗户、边线和不同高度材质。
+- 地景相机路径和 height map 挖谷结合，可以让穿行镜头始终有可读通道。
+- cubemap 在这里是距离场和高度图缓存，不是环境反射；重点是把昂贵 2D 图案预计算后再做 3D 挤出。
+
+练习方向：
+- 先实现一个 offset hexagon 的 2D polygon distance，并用 debug 色显示边界和接缝是否连续。非对称六边形的关键不是随机，而是 offset vertices 后仍然保持相邻块接缝精确；接缝一旦破，挤出后会变成明显裂缝。
+- 在 Cube A 中把 face 0 用来存 2D face distance，把 face 5 用来存 height map，单独预览两张缓存。这里的 cubemap 是距离场和高度缓存，不是环境反射；把缓存图看清楚，才能理解为什么主 pass 能更轻。
+- Image pass 读取缓存，把 hex block 按高度挤出成 pylon，并逐步加入 ground、water 和 building 区分。先只做高度挤出，再加水位和材质分类，避免一开始就被窗户、边线和雾效掩盖几何逻辑。
+- 把 `gID`、`gV`、`gP`、`d2D` 传到材质层，用它们画窗户、边线、高度分段和局部顶面/侧面差异。这些局部信息让同一个挤出块可以拥有窗户、边缘线和高度层次，是从距离缓存到城市/地景材质的桥梁。
+- 用 `path(z)` 在 height map 中挖出相机通行谷地，比较有无 valley 时镜头穿行的可读性。大型程序地景不仅要生成块，还要为镜头设计通道；否则复杂地形很容易遮挡视线或缺少方向感。
+- 做 cubemap face 调试图：face 0 的距离场、face 5 的高度图、采样过滤结果和边界 wrap 分别显示。这里的 cubemap 是数据缓存，必须让缓存内容可见。
+- 建立接缝误差测试：放大相邻 offset hexagon 接缝，记录顶点偏移、距离场符号和挤出裂缝。非对称六边形最怕随机顶点导致接缝不闭合。
+- 输出 extrusion 分解：2D 多边形距离、挤出高度、顶面距离、侧面距离和最终 `min` 分别显示。这样能把“2D 缓存 -> 3D 块”讲清楚。
+- 做路径谷地可视化：显示原始高度、被 path 挖低后的高度、相机轨迹和遮挡风险区域。程序地景要服务镜头，不只是生成满屏图案。
+- 前端学习页建议把它放在“预计算距离缓存 + 主 pass 挤出”的架构案例，并提示本地 previz cubemap 面可能不完整，应以运行 pass 为准。
 
 ## 质量审计记录
 

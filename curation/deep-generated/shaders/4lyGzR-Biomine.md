@@ -43,11 +43,39 @@ deep_status: reviewed_visual_and_code
 
 透光/液体感来自一组便宜近似。`thickness` 沿反法线方向采样，估计红色组织的厚度并生成 translucency；生物管再用反射和折射方向索引 `eMap`，假装有流体反射/折射。它不物理精确，但很适合教学“如何用隐式场 + 对象 ID + 函数材质做强风格场景”。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：gyroid、隐式曲面、异星矿洞、生物管、函数 bump、cheap SSS、假反射折射。
 - 教学中应把 `objID` 作为核心：同一 map 产生两类表面，然后走不同材质。
 - 可与洞穴、血管、organic tunnel、procedural cellular material 案例建立索引。
+
+## 学习地图定位
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质。辅助关联：空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：进阶样本。
+
+学习说明：
+
+一个 gyroid 驱动的有机矿洞 raymarch。它用同一个周期曲面同时生成隧道墙和内部生物管，再用函数式细胞纹理、bump、假反射/折射和厚度采样表现红色湿润、半透明、矿物与生物混合的异星地下空间。
+
+学习要点：
+- 这条用 gyroid 隐式场同时支撑矿洞墙和生物管，关键是同一距离场分流出两种材质身份。
+- `path(p.z)` 让相机与空间沿弯曲隧道前进，gyroid 只是在局部坐标里生成周期结构。
+- `objID` 区分墙面和 biotube，后续 bump、颜色、透光和反射折射都按对象身份分支。
+- 墙面使用高频 noise 与 `cellTile` 做矿物粗糙 bump，生物管使用 cellular tile 和正弦扰动做筋膜纹理。
+- `thickness` 反法线采样、`eMap` 假反射/折射和 Fresnel 共同制造红色湿润半透明感。
+
+练习方向：
+- 先单独实现 `path(p.z)` 式的弯曲隧道相机和空间变换，让射线进入一个会随深度转向的洞穴。确认路径正确后再叠加 gyroid，否则很难判断空间感来自通道弯曲还是来自表面纹理。
+- 只画 gyroid 标量场，并用类似 `dot(cos(...), sin(...))` 的三角函数组合生成周期隐式表面。先用阈值切出墙体，观察它如何天然产生连通、洞穿、类似矿脉/骨架的拓扑结构。
+- 将同一个 gyroid 值拆成墙体和生物管两类距离，输出 `objID` 调试色。这里的学习重点是“一个标量场可以被不同阈值和偏移解释成多个对象”，而不是把每个物体都从零写一个 SDF。
+- 给墙体和生物管分别写两套 bump：墙体用硬质、碎裂、矿物感的高频扰动；生物管用更连续、更湿润的 cellular 或条带扰动。对比两者在法线、粗糙度和高光上的差异，理解材质层如何改变同一几何的观感。
+- 实现反法线 thickness 采样，并只在生物管材质上加入红色透光。这个 cheap SSS 近似可以用少量反向采样估计厚薄，让薄处更亮更红，但它只是局部视觉技巧，不能等价于真实次表面散射。
+- 逐个打开 fake reflection、fake refraction、Fresnel 和 translucency，记录异星有机矿洞感如何形成。特别要区分“玻璃/液体般的折射暗示”和真实折射路径追踪之间的差距，这有助于以后复用到游戏 VFX 或概念场景时控制成本。
+- 增加 gyroid field viewer。显示原始 gyroid 值、bio 阈值、tun 阈值、组合距离和 `objID`，解释同一标量场如何分裂成墙和生物管。
+- 做路径局部坐标面板。世界坐标、减去 `path(z)` 后坐标、局部 gyroid 坐标和相机前进方向并排，避免把通道弯曲误读成 gyroid 本身。
+- 建材质分支剥离。墙体 noise/cellTile bump、生物管 cellular/正弦 bump、thickness、Fresnel、fake reflection/refraction 分层输出。
+- 做 cheap SSS 边界测试。不同反法线采样距离、不同厚度阈值、关闭/开启透光三组对比，标明它是视觉近似。
+- 前端展示建议：提供 gyroid split inspector、objID material debugger、thickness heatmap、fake-refraction toggles、organic/mineral material compare 和“函数材质无贴图”提示。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000133-WtBcDG-My_virtual_slime_molds
 thumbnail: assets/love-top-1000/000133-WtBcDG-My_virtual_slime_molds/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_simulation
-draft_source: curation/generated/shaders/WtBcDG-My_virtual_slime_molds.md
 ```
 
 ## 视觉判断
@@ -78,7 +77,6 @@ My virtual slime molds 是一个二维黏菌反馈系统：粒子被编码在像
 - 对 feedback 精度、pass 顺序和 float bit packing 支持敏感；部分移动端或降精度路径可能出错。
 - 初始粒子只在中心区域播种，长时间形态依赖随机 seed、边界和 trail 参数。
 - 代码大量依赖宏和短变量，建议通过状态图学习，不宜逐行照搬。
-- thumbnail: assets/love-top-1000/000133-WtBcDG-My_virtual_slime_molds/thumbnail.jpg
 - no external media dependency detected
 
 ## 二次复查记录
@@ -93,17 +91,35 @@ Buffer B 的 `Simulation()` 负责力。它先用邻域质量和 `Pf()` 形成�
 
 Image pass 只是可视化当前密度和 trail：按核函数估算像素附近质量，再用青绿色调和 `tanh` 压缩成高对比纹理。手册中可把它和 `Interactive Fluid Simulation` 对照：流体样本是连续场的多通道反馈，本篇是打包粒子的守恒再分配和传感器转向。两者都能产生有机流动，但状态表达完全不同。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 可与 Biological Particles、Lattice Reaction、Fluid solver 共同整理成“反馈模拟专题”。
 - 本地预览应观察动态演化；静态截图只能说明最终纹理，不能说明传感器转向过程。
 - 如果做改写实验，优先暴露 `sense_ang`、`sense_dis`、`sense_force`、`border`、`trailing` 等参数。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/WtBcDG-My_virtual_slime_molds.md`
-- Local folder: `assets/love-top-1000/000133-WtBcDG-My_virtual_slime_molds`
-- Thumbnail: `assets/love-top-1000/000133-WtBcDG-My_virtual_slime_molds/thumbnail.jpg`
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM。难度 5，定位：参考样本。
+
+学习说明：
+
+My virtual slime molds 是一个二维黏菌反馈系统：粒子被编码在像素中，通过 reintegration 保持连续移动，再通过 trail sensing 和压力/边界力产生自组织网络。它对 AI/人类学习的价值在于“如何把大量粒子状态打包进 texture，并用局部邻域完成稳定传播”。
+
+学习要点：
+- 用 float bit packing 存局部位置和速度，可以在 RGBA buffer 中放下较复杂的粒子状态。
+- Reintegration 先推进邻居粒子再分配质量，比简单 nearest-pixel 移动更平滑、也更守恒。
+- 黏菌 steering 可用前方左右两个 sensor 读取 trail 强度，再施加侧向力。
+- 将边界写成 SDF 并用数值法线反弹速度，可快速加入容器或障碍。
+
+练习方向：
+- 第一阶段先画状态布局图。明确 RGBA 中哪些位存局部位置 `X`、速度 `V`、质量 `M.x` 和 trail `M.y`，再写 bit packing/解包 debug 视图，确认同一个像素在不同 pass 读写后数值没有明显精度漂移。
+- 第二阶段只实现粒子初始化和静态显示。让每个 texel 代表一个局部粒子，输出位置偏移、速度方向和质量，不做移动；这一步用于建立“粒子状态打包在 texture 里”的基本心智模型。
+- 第三阶段实现 Buffer A 的 5x5 reintegration。遍历邻域，把邻居粒子按速度推进后用 `distribution` 分配回当前 cell，分别显示质量增减、速度平均和 trail 沉积；重点观察连续移动和质量守恒为何比 nearest-pixel 跳格更稳定。
+- 第四阶段加入 Buffer B 的压力和边界。先写 SPH-like pressure，让过密区域产生推开趋势；再把边界写成 SDF，通过数值法线反弹速度，确认粒子群能被容器或障碍约束。
+- 第五阶段实现 trail sensing。用前方、左前、右前三个 sensor 读取 trail，计算 steering force；分别调 `sense_ang`、`sense_dis`、`sense_force`，观察系统从团块、树枝、网状管道到过度震荡的变化。
+- 第六阶段补衰减和反馈稳定性。给 trail 加扩散/衰减，给速度加阻尼或速度上限，记录哪些参数会导致全部糊成一片，哪些会导致粒子断裂成噪点；这类系统的学习重点是反馈稳定区间。
+- 第七阶段分离 Image pass 表现。把密度核、trail 场、速度方向、边界 SDF 和最终青绿色调做成开关，区分“真实模拟状态”“信息素记忆”和“美术渲染层”。
+- 最后整理成多 pass 数据流图：Common 打包工具，Buffer A 再积分，Buffer B 模拟力，Image 展示。以后分析粒子反馈类 shader 时，先找状态存储和 pass 时序，再看颜色。
 
 ## 质量审计记录
 

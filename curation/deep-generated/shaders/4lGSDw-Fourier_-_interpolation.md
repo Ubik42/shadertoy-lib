@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000127-4lGSDw-Fourier_-_interpolation
 thumbnail: assets/love-top-1000/000127-4lGSDw-Fourier_-_interpolation/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_fourier_interpolation_mit
-draft_source: curation/generated/shaders/4lGSDw-Fourier_-_interpolation.md
 ```
 
 ## 视觉判断
@@ -49,7 +48,7 @@ Pass 结构如下：
 - 曲线是周期闭合插值，处理开放路径或尖锐转角时会有 Fourier 过冲。
 - 授权为 MIT，可复用时保留版权和许可文本。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 归入 `math-visualization`、`fourier`、`line-rendering` 主题。
 - 和 epicycle / Fourier drawing 类条目建立关联。
@@ -63,11 +62,34 @@ Pass 结构如下：
 
 它的教学价值很高，但也要说明性能边界：每个像素都重新计算 DFT 和 256 段距离，完全是小数据教学写法；生产工具应预计算 Fourier 系数，再只做反变换或直接画 polyline。它适合和 epicycle 类 shader、字体/路径插值、线段 SDF 绘制放在一起讲，帮助学习者理解“数学变换如何变成可视曲线”。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/4lGSDw-Fourier_-_interpolation.md`
-- Local folder: `assets/love-top-1000/000127-4lGSDw-Fourier_-_interpolation`
-- Thumbnail: `assets/love-top-1000/000127-4lGSDw-Fourier_-_interpolation/thumbnail.jpg`
+主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：读 ShaderToy 工程、拆函数与调试。难度 3，定位：教程样本。
+
+学习说明：
+
+一个很适合作教学的 DFT 曲线插值 shader。它把离散点路径拆成 Fourier 系数，再在片元里重建连续曲线，显示“有限点集如何变成平滑周期曲线”。
+
+学习要点：
+- 2D 点可以把 x/y 分开做 DFT，再用同一组频率反变换重建路径，这是理解 Fourier drawing 的最直接方式。
+- 对小点集，直接在 shader 中计算 Fourier 系数可读性很高，适合教学；真实工具应预计算系数。
+- 用距离到线段的 SDF 风格测试，可以无贴图绘制细线、原始折线和重建曲线。
+- 动画只需控制反变换采样上限，就能展示曲线逐步绘制过程。
+- 红色采样点、原始折线和黑色插值线应同时显示，帮助区分“数据点”和“频率重建结果”。
+
+练习方向：
+- 第一阶段准备输入点集。手写 6 到 10 个 2D 点，用 `sdPointSq` 和 `sdSegmentSq` 画采样点与原始折线；保留红点、灰色折线和编号调试，让输入数据和后续重建结果能被清楚区分。
+- 第二阶段拆 x/y 的 DFT。分别对 x 坐标和 y 坐标做 DFT，输出几个低频系数的幅度、相位和对应旋转频率，理解一条 2D 路径如何被拆成两组复数频率系数。
+- 第三阶段可视化频率项。把每个频率项画成小向量、圆轨迹或一维曲线，观察低频控制大轮廓、高频补局部细节，避免把 Fourier 重建误解为黑箱插值。
+- 第四阶段比较重建项数。用 1、3、8、20 个频率项反变换重建曲线，对比低频平滑轮廓、高频细节恢复和尖角处过冲；并排显示每个版本，说明频率项数量不是越多越无条件好。
+- 第五阶段实现无贴图描线。用 256 个参数点连成线段绘制重建曲线，并用 `ani` 控制逐步描线；单独输出当前重建点、上一点和线段距离场，理解 shader 中如何画连续细线。
+- 第六阶段测试路径类型。把点集改成开放路径、尖角路径、文字轮廓或手绘图标，观察周期闭合、Gibbs/Fourier 过冲和采样点顺序错误带来的问题。
+- 第七阶段写工程边界。标注 MIT 许可和“教学写法每像素重算 DFT，生产工具应预计算系数”的性能边界，并把它和 epicycle、字体路径、线段 SDF 绘制互相链接。
+- 增加 Fourier 系数表。按频率列出 x/y 的实部、虚部、幅度、相位和重建贡献，并用条形图标出低频/高频分别负责大轮廓和局部细节。
+- 做 epicycle/反变换双视图。左侧显示频率向量首尾相接的运动，右侧显示 shader 实际用线段距离场绘出的路径，让数学解释和片元绘制方法对齐。
+- 建采样顺序检查器。把 `kPath` 点号、折线方向、闭合边和异常长边标出来，说明点顺序错误会比频率项不足更容易毁掉曲线。
+- 做性能边界演示。比较每像素现场 DFT、预计算系数、降低线段采样数三种方案的复杂度和视觉差异，给前端标注“教学写法”的成本。
+- 前端展示建议：提供原始点/折线、频率系数表、频率项逐个开关、重建项数 slider、epicycle overlay 和线段 SDF debug。
 
 ## 质量审计记录
 

@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000118-MstGWX-Drippy_Room
 thumbnail: assets/love-top-1000/000118-MstGWX-Drippy_Room/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_feedback_water_room
-draft_source: curation/generated/shaders/MstGWX-Drippy_Room.md
 ```
 
 ## 视觉判断
@@ -62,11 +61,40 @@ Image pass 的求交很直接：水面被限制在 `h0=.1` 到 `h1=-.4`，沿 ra
 
 手册中应强调它的工程意义：这是把 2D feedback 状态接到 3D 光线追踪的一种朴素但可读的做法，适合初学 multipass；它不追求流体物理准确，而追求“水面能反射/折射房间”的视觉闭环。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 做一张 Buffer A 高度场可视化，帮助理解水面如何驱动 Image。
 - 把水面求交替换成更低步数或二分细化版本，比较性能。
 - 作为“feedback height water”案例，与纯 2D Foamy water 和大海 raymarch 条目区分。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、相机射线与解析几何求交。难度 4，定位：教程样本。
+
+学习说明：
+
+一个早期 multipass 水面房间示例。Buffer A 用 self-feedback 维护水面高度波，Image pass 把高度场当作可折反射水面，在盒子房间中追踪反射和折射，组合出木纹房间、旋转内盒、滴水扰动和水面镜像。
+
+学习要点：
+- 双通道 ping-pong 状态可在单个 buffer 中近似波动传播。
+- 高度场不必 mesh 化；沿视线扫描高度层即可做屏幕内水面求交。
+- 用 buffer 高度差估计法线，可直接接 reflect/refract。
+- 房间盒和物体盒都用解析 box intersection，结构简单、成本低。
+
+练习方向：
+- 第一阶段显示波动状态。直接显示 Buffer A 的 R/G 双通道：R 是当前高度，G 是上一帧高度，并把高度范围、零线和异常值用颜色标出来。
+- 第二阶段实现最小波方程。交换 R/G 后用 8 邻域平均减旧状态得到波动传播，对比 4 邻域、8 邻域和不同网格分辨率下的波纹形状。
+- 第三阶段调衰减与稳定性。加入 `density` 衰减并显示能量变化，对比无衰减、轻衰减、强衰减下的波纹寿命、爆炸和过快消失。
+- 第四阶段拆扰动来源。分别加入旋转内盒投影注入高度、随机 drip 点周期落下和鼠标/时间扰动，用开关观察“物体搅水”和“滴水”两种波纹。
+- 第五阶段先建解析房间。Image pass 只做外房间盒和内盒的解析 box intersection，确认木纹墙面、内部盒、相机路径和反射目标成立。
+- 第六阶段接入水面求交。沿 `h0..h1` 线性扫描高度层求水面交点，用邻近高度差估算法线，再追 `reflect` 和 `refract` 到房间/内盒。
+- 第七阶段拆折反射贡献。分别显示反射颜色、折射颜色、Fresnel 权重、水面法线和最终合成，观察 2D 波动状态如何进入 3D 光线结果。
+- 第八阶段做成本对照。比较 64、128、256 步扫描的精度、成本、抖动和折反射质量，记录它是 2D feedback 水面驱动 3D 光线渲染闭环，并标注外部木纹/噪声贴图依赖。
+- 增加 R/G ping-pong 示波器。逐帧显示当前高度、上一帧高度、邻域平均、更新后高度和衰减后结果，帮助读者确认单 buffer 双通道波动方程的时间结构。
+- 做扰动源分层。把内盒投影扰动、随机 drip、边界反弹和自然衰减分别开关，观察水波来自物体交互还是持续滴水。
+- 建水面扫描调试器。沿一条屏幕 ray 显示 256 层扫描深度、buffer 高度、首次交点和二分细化候选，解释为什么固定步数会影响折射稳定性。
+- 做折反射目标图。给房间盒、内盒、反射 ray、折射 ray 和 Fresnel 权重上色，展示 2D 水面命中如何转成 3D 房间采样。
+- 前端展示建议：提供 Buffer A 状态、扰动源、surface intersection、normal/Fresnel、reflection/refraction split 和贴图依赖说明。
 
 ## 质量审计记录
 
@@ -75,8 +103,3 @@ Image pass 的求交很直接：水面被限制在 `h0=.1` 到 `h1=-.4`，沿 ra
 - 学习价值：适合作为 multipass 入门桥梁。读者能理解一个 buffer 中的 2D 状态如何进入 3D 光线渲染闭环。
 - 对照关系：可与 Cell 音频几何、Towers of Life 状态历史、纯海面高度场和流体 feedback 案例对照；本例负责水面 feedback 与折反射。
 
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/MstGWX-Drippy_Room.md`
-- Local folder: `assets/love-top-1000/000118-MstGWX-Drippy_Room`
-- Thumbnail: `assets/love-top-1000/000118-MstGWX-Drippy_Room/thumbnail.jpg`

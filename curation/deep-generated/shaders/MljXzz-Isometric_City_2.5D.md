@@ -45,11 +45,44 @@ deep_status: reviewed_visual_and_code
 
 教学上最值得讲的是 `DrawBuilding` 和 `DrawTree` 的手写 zbuffer。每个候选对象都把像素重新投影到自身局部等距坐标，判断 roof/left/right face 或树冠/树干，再用 `tile.x+tile.y` 更新深度。它是“在一个片元里实现小型 2.5D 绘制管线”的好案例。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 标签建议：isometric tile、2.5D rendering、manual zbuffer、tile rules、water edge、procedural city。
 - 手册中建议拆出“屏幕坐标 -> 等距 tile -> tile 类型 -> 对象候选 -> zbuffer”流程。
 - 前端可标注“非 raymarch/非 mesh”，方便和 SDF 城市、体素城市区分。
+
+## 学习地图定位
+
+主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：风格化插画、海报、笔触与非真实感渲染、Hash、随机、噪声与 fBM。难度 4，定位：核心样本。
+
+学习说明：
+
+一个纯 2D 片元实现的等距城市。它用 tile id、等距坐标变换和手写 zbuffer 画出水陆道路、不同高度建筑和树木，不依赖 raymarch、mesh 或 rasterizer。
+
+学习要点：
+- 等距 tile 可由屏幕坐标线性变换反推，不需要 mesh、raymarch 或真实 rasterizer。
+- `TileID` 把噪声纹理和周期道路规则结合，先决定水、草、道路、岛屿等基础城市层。
+- 水岸、道路边线、建筑 AO 和海岸接缝都可以通过邻域 tile id 规则判断，成本远低于 3D 几何。
+- `DrawBuilding/DrawTree` 把当前像素投回对象局部等距坐标，再判断 roof/left/right face 或树冠/树干。
+- `tile.x+tile.y` 是简单但有效的 2.5D 深度排序依据，手写 zbuffer 让多个候选建筑和树能正确遮挡。
+
+练习方向：
+- 实现屏幕坐标到等距 tile 坐标的转换，并用颜色显示 tile id、局部 uv、棋盘边界和右移半格候选坐标。等距城市的第一步是反推当前像素可能属于哪些 tile，而不是从 3D 几何投影过来。
+- 写 `TileID` 规则：用噪声决定水/草/岛屿，再按 x/y 周期添加道路、交叉口和空地，先只输出平面地图。平面地图决定城市语法，建筑和树木只是后续对象层。
+- 画基础水岸、草地、道路和车道线，再用邻域 tile id 做海岸阴影、道路接缝和建筑 AO，理解 2.5D 风格里的低成本邻域规则。很多细节不需要真实几何，只要看相邻 tile 类型即可。
+- 实现 `DrawBuilding` 候选对象函数，把当前像素投回对象局部等距坐标，判断 roof/left/right face 并用 `tile.x+tile.y` 手写 zbuffer。遮挡顺序不是硬件深度，而是片元里维护的排序值。
+- 用同一套 zbuffer 规则加入树冠/树干和不同尺寸建筑，记录这个片元内绘制管线扩展到复杂遮挡时需要增加哪些规则。它是 fragment shader 手写 tile renderer，不是 mesh、raymarch 或真实 rasterizer。
+- 做候选 tile 覆盖测试。让每个像素尝试当前 tile、邻近 tile、右移半格 tile 的候选对象，观察少搜候选时建筑边缘和遮挡会缺失在哪里。2.5D 绘制的难点是候选集，而不是真 3D 求交。
+- 做风格扩展。保持同一 tile renderer，替换道路规则、建筑高度分布、水岸颜色和树木密度，生成海岛、工业区、住宅区三种小城。这样能把渲染管线和城市语法分开学习。
+- 文档中明确它是纯 2D 片元 tile renderer，不依赖 mesh、raymarch 或 rasterizer。扩展任意对象时需要继续手写局部绘制和 zbuffer 规则。
+
+## 学习拆解与前端展示补充
+
+- 这篇应作为片元内 2.5D 等距 tile renderer 案例。前端第一屏要标明非 mesh、非 raymarch、非真实 rasterizer。
+- 坐标链路要可视化：屏幕 uv、等距 `iso`、`waterIso`、右移半格 `isoR`、tile id、tile local uv 和候选对象范围。
+- 城市语法要分层：水/草/道路/岛屿基础地图、海岸接缝、道路边线、建筑 AO、建筑候选、树木候选逐项开关。
+- 手写 zbuffer 是重点：`DrawBuilding/DrawTree` 的局部投影、roof/left/right face、`tile.x+tile.y` 深度、zbuffer 更新和遮挡失败例都应展示。
+- 前端展示建议：做成“Isometric City 2.5D 片元渲染页”，包含坐标反推、TileID 规则、邻域接缝、候选对象覆盖、手写 zbuffer 和城市风格扩展预设。
 
 ## 质量审计记录
 

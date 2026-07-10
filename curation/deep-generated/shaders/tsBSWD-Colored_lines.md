@@ -45,11 +45,39 @@ Buffer A 的 `sd2d(vec2 p,float o)` 是核心。它先用 `time=.2*o+.6*iTime`�
 
 Image pass 只做后期：一个 13x13 权重 blur 得到 `blr`，用 alpha 深度 `buf.w` 通过 `smoothstep(0,near)*smoothstep(far,mid)` 计算清晰区间，再在模糊图和原图之间混合，最后加 `0.5*blr` 作为 bloom。独特亮点是它用很少的 buffer 数据实现“发光线束 + 景深”，非常适合作为前端预览多 pass 示例。
 
-## 后续复查重点
+## 教学拆解建议
 
 - 教学书中与 Apollian with a twist 对照：2D 距离场可做平面发光，也可嵌入 3D raymarch。
 - 可补 alpha 存深度后做 DOF 的简图。
 - 前端标签建议补 2d-ifs-in-3d、fold-count-coloring、buffer-depth-dof、bloom-postprocess。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：核心样本。
+
+学习说明：
+
+一个把 2D IFS 折叠图案转成空间线束的 raymarch shader。它用折叠次数生成颜色，用距离场命中和软阴影塑造体积感，再在 image pass 中通过模糊和深度混合做出发光与景深。
+
+学习要点：
+- `sd2d` 的 2D IFS 折叠不只生成平面图案，`map(vec3)` 把三维 `p.xz` 送入它，`p.y` 作为相位偏移，让图案沿空间变化。
+- x/y/diagonal 三类折叠分支同时累积 RGB 计数，颜色来自“经历过哪些折叠”，比外部调色板更贴合几何结构。
+- 最终距离按 `pow(SCALE,-i)` 还原缩放层级，是 IFS 距离估计中容易被忽略的关键。
+- Buffer A 做 raymarch、软阴影和颜色输出，并把 ray distance 存到 alpha，为 Image pass 的景深窗口提供数据。
+- Image pass 的 13x13 blur、depth smoothstep 和 bloom 展示了“少量 buffer 数据 + 后期”如何把线束变成发光空间图像。
+
+练习方向：
+- 先单独实现 `sd2d`：做 x/y/diagonal 折叠、旋转、缩放和平移，并输出距离值和 RGB 折叠计数颜色；颜色来自经历过哪些折叠。
+- 把 2D 距离场嵌入 3D：用 `p.xz` 采样，`p.y` 驱动时间/相位，完成一个空间线束 raymarch；先显示灰色线束，再接折叠计数颜色。
+- 在 IFS 距离估计中保留 `pow(SCALE,-i)` 缩放还原，对比有无还原时距离场稳定性和线宽变化；这是很多折叠距离场容易漏掉的细节。
+- 在 raymarch 中加入软阴影和命中距离记录，把 Buffer A 输出设计为 `rgb=color, a=rayDistance`，为后期准备深度信息。
+- 在 Image pass 做 13x13 或更小核模糊，用 alpha 深度 smoothstep 做清晰窗口，再叠加 bloom；把几何输出和摄影化输出分成两层。
+- 关闭/开启 bloom、景深和软阴影，对比“几何线束”“发光线束”和“摄影感空间线束”的差异。
+- 与纯 2D IFS 图案做对照：同一个折叠距离场嵌进 3D 后，深度、阴影和 DOF 会改变读感。
+- 文档中标注它是多 pass buffer shader，源码许可未明；学习重点是 2D IFS embedded in 3D 与深度后期配合。
+- 做折叠路径调试：选几个像素或采样点，记录每轮 x/y/diagonal 折叠是否触发、当前 scale、距离估计和 RGB 计数。IFS 线束的颜色不是随便调出来的，而是折叠历史的可视化。
+- 做 DOF 焦点曲线：把 alpha 中的 ray distance 映射成灰度，再显示 near/far smoothstep 形成的清晰窗口。这样能说明 Image pass 为什么知道哪里该模糊，哪里该保留锐利线条。
+- 抽成多 pass 教学模板：Buffer 输出颜色和深度，Image 负责 blur、depth mix、bloom、tonemap。后续很多 shader 都可以沿这个模板把几何渲染和摄影化后期分离。
 
 ## 质量审计记录
 

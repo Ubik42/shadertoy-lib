@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000120-wlBcWc-Raytraced_Swept_BSpline_Surface
 thumbnail: assets/love-top-1000/000120-wlBcWc-Raytraced_Swept_BSpline_Surfaces/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_bspline_quartic_surface
-draft_source: curation/generated/shaders/wlBcWc-Raytraced_Swept_BSpline_Surfaces.md
 ```
 
 ## 视觉判断
@@ -68,12 +67,34 @@ draft_source: curation/generated/shaders/wlBcWc-Raytraced_Swept_BSpline_Surfaces
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：优先级 95；这是少见的“B-spline 曲线建模 + quartic analytic intersection”样本，能补足解析几何章节。
+- 入库理由：优先级 95；这是少见的“B-spline 曲线建模 + quartic analytic intersection”样本，能补足解析几何章节。
 - 视觉复查：缩略图为玻璃壶、红酒杯、深色酒瓶和木桌；曲面连续、反射折射明显，画面主体是旋转体器皿。
 - Pass / 状态结构：单 Image pass，输入 cubemap、桌面纹理和 blue-noise/dither 纹理。没有 buffer feedback。
 - 源码关键点：`coeffsForCP`、`intersectSection`、`solve_quartic`、`traceSurface`、`traceScene`、`render` 是阅读主轴。
 - 资源判断：没有模型资源；所有器皿由 B-spline 控制点数组程序生成。外部资源用于环境、地面和抖动。
 - 后续可扩展笔记：拆成“B-spline profile to surface of revolution”“quartic ray intersection stability”“transparent vessel material stack”“analytic geometry vs raymarching”四个技术卡。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交。辅助关联：PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
+
+学习说明：
+
+解析求交的 B-spline 旋转曲面器皿案例。它用二次 B-spline 控制点定义酒杯、酒瓶和玻璃壶的侧面轮廓，把每段轮廓旋转成曲面后通过四次方程直接求交，再叠加 Fresnel、折射、液体吸收、环境贴图和桌面反射。适合学习“曲线建模如何进入 ray tracing”的完整链路。
+
+学习要点：
+- 旋转体器皿很适合用 1D 半径曲线建模；控制点数组比手调大量球/圆柱组合更自然。
+- 对每段曲线先做 bounds，再解精确方程，是复杂解析几何在 shader 里可运行的关键。
+- 当四次方程某个高阶系数接近 0 时，直接归一化会造成数值问题；反转系数并求 1/t 是值得记住的稳定性技巧。
+- 内壁可以复用同一套 surface 求交，只要缩小控制点半径并翻转 normal。
+
+练习方向：
+- 第一阶段先用控制点数组定义一个简单花瓶或酒杯剖面。调用 `coeffsForCP/applyCoeffs` 得到每段二次 B-spline 半径函数，并画出 2D profile 曲线、控制点和 section 分段，确认曲线建模比手拼球/圆柱更自然。
+- 第二阶段在 `traceSurface()` 中按高度 section 遍历。每段先用 capped cylinder 或 bounding box 剔除不可能命中的曲线段，输出被剔除和进入精确求交的 section 数量，理解解析曲面 shader 也需要粗筛加速。
+- 第三阶段单独推导一个 `intersectSection()`。从 `d^2 = r(z)^2` 出发，把 ray 代入后展开成 quartic，记录系数、有效根、根所在 section 区间、命中点和根排序。这个步骤要把 B-spline profile 和四次方程求交连起来。
+- 第四阶段处理数值稳定性。测试高阶系数接近 0、射线近切、根非常远和 section 边界命中的情况；实现反转系数求 `1/t` 或降阶处理，并记录哪类 case 会造成闪烁或漏命中。
+- 第五阶段实现解析法线。用 profile 切线和旋转方向切线叉乘得到表面法线，再复用外壁轮廓缩小半径并翻转 normal 做内壁。把外壁、内壁、液体面分别用调试色显示，确认法线方向和折射状态正确。
+- 第六阶段加入材质栈：Fresnel、折射率切换、液体吸收、环境贴图、桌面纹理和反射。最后与 SDF 玻璃器皿对比，记录解析 B-spline 旋转体的优势是平滑可控、命中精确，难点是 quartic 稳定性和材质状态管理。
 
 ## 质量审计记录
 

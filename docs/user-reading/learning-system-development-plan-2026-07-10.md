@@ -1,0 +1,156 @@
+# Shader 学习系统开发计划
+
+更新时间：2026-07-10
+
+这份计划从 [阶段暂停与学习价值复盘](paused-progress-and-learning-value-review-2026-07-10.md) 落盘而来，用于指导后续长期开发。目标不是继续堆列表，而是把 1000 个 Shadertoy 案例整理成零基础学习者能进入、AI 能检索调用、前端能展示和改写的知识系统。
+
+## 当前基线
+
+- 1000 个 shader 已有深读文档和质量审计记录。
+- 1000 个 shader 已进入学习地图。
+- 深度教学手册覆盖 6 个阶段、28 个章节。
+- 733 个深读文档已有“前端展示建议”。
+- 394 个深读文档已有“学习拆解与前端展示补充”。
+- 前端完整可预览 914 个，视觉可读但非完整能力预览 86 个。
+
+## 开发目标
+
+1. 让零基础同学能先理解 fragment shader、GLSL、坐标、颜色、形状、纹理、输入和调试。
+2. 让每个技术专题都有明确的代表案例、变体案例、边界案例和练习路线。
+3. 让 AI 检索不只是返回相似标签，而能返回概念、案例、对比、代码路径和改写建议。
+4. 让前端从“shader 列表查看器”升级成“学习导航 + 案例拆解 + 可预览实验台”。
+5. 让技术标签从宽泛召回变成核心/辅助/运行/噪声分层展示。
+
+## 阶段 1：补 GLSL 零基础前置课
+
+状态：首轮已完成，后续随案例复盘继续补例子。
+
+交付物：
+
+- `curation/knowledge/teaching-manual/00-glsl-primer/README.md`
+- `01-fragment-mental-model.md`
+- `02-types-functions-swizzle.md`
+- `03-coordinates-color.md`
+- `04-shaping-masks-aa.md`
+- `05-texture-inputs.md`
+- `06-debugging-reading.md`
+
+完成标准：
+
+- 教学手册入口把 primer 放在 6 个自动生成阶段之前。
+- `docs/teaching-manual.md` 说明 primer 是手写稳定前置课。
+- 用户阅读入口能直接指向 primer。
+- 每篇文档都绑定 2-5 个已有 shader 案例，避免脱离语料库。
+
+## 阶段 2：技术簇规范
+
+状态：进行中，已完成两批手写技术簇。
+
+为 28 个章节沉淀稳定技术簇。每个技术簇固定包含：
+
+- 学习问题：这个簇解决什么。
+- 最小案例：最适合初学者打开的 shader。
+- 标准案例：最能代表该技术的 shader。
+- 变体案例：另一种实现路径。
+- 边界案例：容易误分或容易误解的 shader。
+- 练习：从复刻到改写的 2-4 个任务。
+- 前端展示建议：哪些中间量、pass、参数应被可视化。
+
+优先章节：
+
+1. `04-natural/01-water-ocean.md` -> `technical-clusters/water-ocean.md`
+2. `02-geometry/02-sdf-primitives-composition.md` -> `technical-clusters/sdf-composition.md`
+3. `03-material/02-reflection-refraction-fresnel.md` -> `technical-clusters/reflection-refraction.md`
+4. `05-systems/03-audio-interaction.md` -> `technical-clusters/audio-interaction.md`
+5. `05-systems/01-multipass-feedback.md` -> `technical-clusters/multipass-feedback.md`
+6. `01-foundation/03-hash-random-noise.md` -> `technical-clusters/noise-fbm-domain-warp.md`
+7. `04-natural/03-clouds-fog-volume.md` -> `technical-clusters/clouds-volume.md`
+8. `04-natural/02-terrain-landscape.md` 和 `02-geometry/04-heightfield-tracing.md` -> `technical-clusters/terrain-heightfield.md`
+
+## 阶段 3：标签置信度分层
+
+状态：待开始。
+
+现有技术标签召回率高，但会把弱相关词打进前端展示。后续需要把标签拆成四类：
+
+| 类别 | 前端默认展示 | 用途 |
+|---|---|---|
+| 核心技术 | 是 | 学习主线，例如高度场海面、SDF 角色、体积云。 |
+| 辅助技术 | 折叠 | 补充画面可信度，例如 AO、tone map、Fresnel。 |
+| 运行能力 | 是 | audio、video、volume、keyboard、mouse、complete preview。 |
+| 噪声标签 | 隐藏或低权重 | 关键词误触发、旧摘要污染、泛 topic 污染。 |
+
+第一批手动校正目标：
+
+- `Ms2SD1-Seascape`：核心应是高度场海面、水体着色、Fresnel 反射；弱化 SSS、体积、多 pass。
+- `Xds3zN-Raymarching_-_Primitives`：核心应是 SDF 基元图鉴，不应被分形标签主导。
+- `NddSzl-Synthwave_song_sound_`：核心应是 Sound pass 编曲和音画同步。
+- `slccDX-CURIOUS_CRYSTAL`：核心应是透明晶体、折射、内部密度和体积散射。
+
+## 阶段 4：继续逐条深度补充
+
+状态：暂停在下一批之前。
+
+下一批：
+
+1. `ssjyWc-Lover_2.md`
+2. `ssycDR-Pseudo_Realtime_Path_Tracing.md`
+3. `st2BRd-Smoothsteps.md`
+4. `stBcW1-Stars_and_galaxy.md`
+5. `stVfWc-Reservoir_sampling.md`
+6. `t3cfWf-Music_-_Always_With_Me.md`
+
+每个条目补充格式：
+
+```md
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：...
+- 前端分层建议：...
+- 关键运行展示：...
+- 参数实验建议：...
+- 前端展示建议：...
+```
+
+## 阶段 5：前端学习视图
+
+状态：待开始。
+
+核心 UI 改造：
+
+- shader 详情页顶部增加“本 shader 学什么”卡片。
+- 展示前置阅读路径。
+- 展示同类案例差异表。
+- 展示核心函数和 pass 图入口。
+- 默认展示核心技术和运行能力，弱相关辅助标签折叠。
+- 对用户备注继续自动保存。
+
+数据来源：
+
+- `curation/knowledge/generated/shader-learning-map.json`
+- `curation/knowledge/generated/shader-index.json`
+- `curation/knowledge/generated/related-index.json`
+- `curation/deep-generated/shaders/*.md`
+- 后续新增的技术簇定义。
+
+## 阶段 6：AI 检索 chunk 化
+
+状态：待开始。
+
+把知识库拆成更适合 AI 调用的 chunk：
+
+- 概念 chunk：Fresnel、heightfield tracing、fBM、feedback buffer。
+- 案例 chunk：单个 shader 的做法、亮点、边界。
+- 对比 chunk：同类 shader 差异表。
+- 代码 chunk：关键 GLSL 函数、pass 图、输入输出。
+- 风险 chunk：外部媒体、版权、预览缺口、平台限制。
+
+完成后，AI 查询“我要一个液态玻璃效果”“黄色海面加云层”“音频控制分形”时，应返回可执行的改写路径，而不是只有相似 shader 列表。
+
+## 当前执行顺序
+
+1. 完成阶段 1 的 `00-glsl-primer`。
+2. 把 primer 入口接入教学手册、用户阅读入口和生成脚本。
+3. 继续补 PBR/BRDF、后处理、空间折叠/分形、体素网格、纹理媒体等技术簇。
+4. 回到 `ssjyWc` 批次继续逐条补深读展示段落。
+5. 做前端学习卡片和同类差异表。

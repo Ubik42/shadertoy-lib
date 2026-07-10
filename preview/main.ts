@@ -159,6 +159,15 @@ interface TopicOverrideFile {
 
 type LearningRole = 'tutorial' | 'reference' | 'core' | 'case-study' | 'advanced' | 'capstone';
 
+interface ManualLink {
+  label: string;
+  href: string;
+}
+
+interface TechnicalClusterLink extends ManualLink {
+  keywords: string[];
+}
+
 interface LearningRecord {
   schema_version: 1;
   sequence: number;
@@ -625,6 +634,131 @@ function roleLabel(role: LearningRole | string): string {
     capstone: '综合',
   };
   return labels[role] ?? role;
+}
+
+const chapterManualPaths: Record<string, string> = {
+  'foundation.coordinates-color': '/curation/knowledge/teaching-manual/01-foundation/01-coordinates-color.md',
+  'foundation.shaping-2d': '/curation/knowledge/teaching-manual/01-foundation/02-shaping-2d.md',
+  'foundation.hash-random-noise': '/curation/knowledge/teaching-manual/01-foundation/03-hash-random-noise.md',
+  'foundation.reading-debugging': '/curation/knowledge/teaching-manual/01-foundation/04-reading-debugging.md',
+  'geometry.ray-setup-intersections': '/curation/knowledge/teaching-manual/02-geometry/01-ray-setup-intersections.md',
+  'geometry.sdf-primitives-composition': '/curation/knowledge/teaching-manual/02-geometry/02-sdf-primitives-composition.md',
+  'geometry.space-repetition-folding': '/curation/knowledge/teaching-manual/02-geometry/03-space-repetition-folding.md',
+  'geometry.heightfield-tracing': '/curation/knowledge/teaching-manual/02-geometry/04-heightfield-tracing.md',
+  'geometry.voxel-grid': '/curation/knowledge/teaching-manual/02-geometry/05-voxel-grid.md',
+  'material.normals-shadows-ao': '/curation/knowledge/teaching-manual/03-material/01-normals-shadows-ao.md',
+  'material.reflection-refraction-fresnel': '/curation/knowledge/teaching-manual/03-material/02-reflection-refraction-fresnel.md',
+  'material.pbr-brdf': '/curation/knowledge/teaching-manual/03-material/03-pbr-brdf.md',
+  'material.transparency-sss': '/curation/knowledge/teaching-manual/03-material/04-transparency-sss.md',
+  'material.postprocess-color': '/curation/knowledge/teaching-manual/03-material/05-postprocess-color.md',
+  'natural.water-ocean': '/curation/knowledge/teaching-manual/04-natural/01-water-ocean.md',
+  'natural.terrain-landscape': '/curation/knowledge/teaching-manual/04-natural/02-terrain-landscape.md',
+  'natural.clouds-fog-volume': '/curation/knowledge/teaching-manual/04-natural/03-clouds-fog-volume.md',
+  'natural.fire-energy': '/curation/knowledge/teaching-manual/04-natural/04-fire-energy.md',
+  'natural.space-planet-nebula': '/curation/knowledge/teaching-manual/04-natural/05-space-planet-nebula.md',
+  'systems.multipass-feedback': '/curation/knowledge/teaching-manual/05-systems/01-multipass-feedback.md',
+  'systems.simulation-fluid-particles': '/curation/knowledge/teaching-manual/05-systems/02-simulation-fluid-particles.md',
+  'systems.audio-interaction': '/curation/knowledge/teaching-manual/05-systems/03-audio-interaction.md',
+  'systems.texture-media': '/curation/knowledge/teaching-manual/05-systems/04-texture-media.md',
+  'systems.shader-app-game-ui': '/curation/knowledge/teaching-manual/05-systems/05-shader-app-game-ui.md',
+  'composition.style-illustration': '/curation/knowledge/teaching-manual/06-composition/01-style-illustration.md',
+  'composition.large-scene-organization': '/curation/knowledge/teaching-manual/06-composition/02-large-scene-organization.md',
+  'composition.performance-codegolf': '/curation/knowledge/teaching-manual/06-composition/03-performance-codegolf.md',
+  'composition.remake-demoscene': '/curation/knowledge/teaching-manual/06-composition/04-remake-demoscene.md',
+};
+
+const technicalClusterLinks: TechnicalClusterLink[] = [
+  {
+    label: '水体与海面',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/water-ocean.md',
+    keywords: ['natural.water-ocean', 'water-ocean', '水体', '海面', '海洋', '水面', '浪', '高度场', 'water', 'ocean', 'sea', 'river', 'lake', 'wave'],
+  },
+  {
+    label: 'SDF 基元与组合',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/sdf-composition.md',
+    keywords: ['geometry.sdf-primitives-composition', 'sdf-primitives-composition', 'sdf', 'raymarch', 'ray marching', '距离场', '符号距离', '基元', '布尔', 'primitive'],
+  },
+  {
+    label: '透明/折射/Fresnel',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/reflection-refraction.md',
+    keywords: ['material.reflection-refraction-fresnel', 'reflection-refraction-fresnel', '反射', '折射', '透明', '玻璃', '晶体', 'fresnel', 'reflection', 'refraction', 'glass', 'crystal'],
+  },
+  {
+    label: '云雾烟与体积积分',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/clouds-volume.md',
+    keywords: ['natural.clouds-fog-volume', 'clouds-fog-volume', '云', '雾', '烟', '体积', '大气', '散射', 'cloud', 'fog', 'smoke', 'volume', 'volumetric', 'atmosphere', 'scattering', 'rayleigh', 'mie'],
+  },
+  {
+    label: '地形/高度场',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/terrain-heightfield.md',
+    keywords: ['natural.terrain-landscape', 'geometry.heightfield-tracing', 'terrain-landscape', 'heightfield-tracing', '地形', '山谷', '沙漠', '高度场', '侵蚀', '山脉', 'terrain', 'heightfield', 'landscape', 'mountain', 'desert', 'canyon', 'erosion'],
+  },
+  {
+    label: '多 Pass/反馈',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/multipass-feedback.md',
+    keywords: ['systems.multipass-feedback', 'multipass-feedback', '多 pass', '反馈', '时间累积', '重投影', '降噪', 'buffer', 'feedback', 'temporal', 'reprojection', 'reservoir', 'taa', 'denoising', 'radiance cascades', 'light propagation volume'],
+  },
+  {
+    label: '音频与交互',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/audio-interaction.md',
+    keywords: ['systems.audio-interaction', 'audio-interaction', '音频', '交互', 'sound pass', 'music', 'musicstream', 'mic', 'keyboard', 'mouse', 'webcam'],
+  },
+  {
+    label: 'Hash/噪声/fBM',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/noise-fbm-domain-warp.md',
+    keywords: ['foundation.hash-random-noise', 'hash-random-noise', 'hash', '随机', '噪声', 'fbm', '域扭曲', 'voronoi', 'worley', 'cellular', 'noise', 'random', 'domain warping', 'perlin', 'simplex'],
+  },
+];
+
+function clusterLinksFor(entry: CatalogEntry): TechnicalClusterLink[] {
+  const learning = learningFor(entry);
+  const record = knowledgeFor(entry);
+  const haystackParts = [
+    entry.name,
+    ...entry.tags,
+    learning?.primary_chapter,
+    learning?.primary_chapter_title,
+    learning?.primary_stage,
+    learning?.primary_stage_title,
+    learning?.visual_category,
+    learning?.preview_capability,
+    learning?.why_learn,
+    ...(learning?.secondary_chapters ?? []),
+    ...(learning?.secondary_chapter_titles ?? []),
+    ...(learning?.technique_paths ?? []),
+    ...(learning?.key_takeaways ?? []),
+    ...(record?.topics ?? []),
+    ...(record?.shadertoy_tags ?? []),
+    ...(record?.pass_names ?? []),
+    ...Object.keys(record?.pass_types ?? {}),
+    ...Object.keys(record?.input_types ?? {}),
+    record?.visual_summary,
+    record?.code_understanding,
+    record?.rewritten_summary,
+    record?.original_description,
+  ].filter((value): value is string => typeof value === 'string' && value.length > 0);
+  const haystack = haystackParts.join(' ').toLowerCase();
+  return technicalClusterLinks
+    .filter((cluster) => cluster.keywords.some((keyword) => haystack.includes(keyword.toLowerCase())))
+    .slice(0, 3);
+}
+
+function appendLearningLinks(parent: HTMLElement, titleText: string, links: ManualLink[]): void {
+  if (links.length === 0) return;
+  const title = document.createElement('strong');
+  title.textContent = titleText;
+  const row = document.createElement('nav');
+  row.className = 'learning-link-row';
+  row.setAttribute('aria-label', titleText);
+  for (const link of links) {
+    const anchor = document.createElement('a');
+    anchor.href = link.href;
+    anchor.target = '_blank';
+    anchor.rel = 'noreferrer';
+    anchor.textContent = link.label;
+    row.appendChild(anchor);
+  }
+  parent.append(title, row);
 }
 
 function normalizeUserNotes(input: Partial<UserNotesFile> | undefined): UserNotesFile {
@@ -1157,6 +1291,13 @@ function addLearningSection(parent: HTMLElement, entry: CatalogEntry): void {
     ['优先级', String(learning.priority)],
     ['复核状态', learning.review_status],
   ]);
+
+  const chapterHref = chapterManualPaths[learning.primary_chapter];
+  appendLearningLinks(section, '学习文档', [
+    { label: 'GLSL 入门', href: '/curation/knowledge/teaching-manual/00-glsl-primer/README.md' },
+    { label: '打开主章节', href: chapterHref ?? '/curation/knowledge/teaching-manual/README.md' },
+  ]);
+  appendLearningLinks(section, '技术簇', clusterLinksFor(entry));
 
   if (learning.why_learn) {
     const why = document.createElement('p');

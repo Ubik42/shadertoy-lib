@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000119-33VGzW-Mycorrhizae_294_
 thumbnail: assets/love-top-1000/000119-33VGzW-Mycorrhizae_294_/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_codegolf_fungal_tunnel_density_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -108,6 +107,42 @@ o = tanh(o/2e4/length(u));
 密度信号来自 `s = sin(p.y+p.x)` 和内层 `n=1,2,4,8,16` 的 cosine 扰动。这个内层不是标准 noise 函数，却起到了 fBM 式的多频撕裂作用：低频决定菌丝走向，高频把条纹打散成毛状细节。`s` 同时控制步长和亮度，`d += .01 + abs(s)*.8` 表示接近结构时走得更慢，`o += 1./s` 表示接近结构时累积更亮。
 
 教学时要先把压缩变量还原成 `rayDistance`、`samplePosition`、`density`、`accumulatedLight`，再解释视觉。它很适合和严格 SDF raymarch 对照：这里没有表面、法线或阴影，只有“离细丝场越近越亮”的密度积分。改写练习可以先删掉内层扰动得到干净螺旋条纹，再逐层加回 cosine octave，学习短代码如何产生有机体积感。
+
+## 学习地图定位
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM。难度 2，定位：案例样本。
+
+学习说明：
+
+一个 code-golf 风格的菌丝隧道密度 shader。它沿视线做 100 次采样，把采样点随 z 旋转成螺旋空间，用 `sin(x+y)` 定义基础条纹，再叠加多尺度 cosine 扰动形成细丝；采样点越接近条纹，步长越短且亮度按 `1/s` 累积，最后用 tanh 和中心距离压出白色菌丝洞。
+
+在学习地图里，它是“短代码体积感”的案例。它说明隧道、烟丝、菌丝不一定要显式 SDF 表面，也可以用接近度和亮度累积制造。
+
+学习要点：
+- code-golf shader 要先还原变量职责：`d` 是 ray distance，`p` 是采样点，`s` 是接近度/步长，`o` 是累积亮度。
+- `p.xy` 随 `p.z` 旋转，把普通斜向条纹卷成有中心吸入感的螺旋菌丝隧道。
+- `sin(p.x+p.y)` 提供基础条纹，内层 `n=1,2,4,8,16` 的多尺度 cosine 扰动把条纹撕成毛状细丝。
+- `s` 同时控制步长和亮度：越接近细丝走得越慢，`1/s` 累积越亮，这是空间感和发光感的核心。
+- `tanh` 压缩强累积亮度，`/length(u)` 强化中心白光；它没有表面、法线或阴影，只有密度接近度积分。
+
+练习方向：
+- 第一阶段把 code-golf 循环展开。改写成 `rayDistance`、`samplePosition`、`density`、`stepSize`、`accumulatedLight` 等命名变量，保持视觉与原版一致。先让变量职责清楚，再讨论美术效果。
+- 第二阶段只保留基础螺旋条纹。用 `sin(p.x+p.y)` 和 z 相关 xy 旋转得到干净隧道，输出采样点、旋转角度和密度值。确认空间吸入感来自深度旋转与透视采样。
+- 第三阶段逐层加回 cosine octave。分别开启 `n=1,2,4,8,16` 的多尺度扰动，保存每层结果和最终合成，观察直条纹如何被撕成菌丝、烟丝或根网。
+- 第四阶段比较亮度累积公式。测试 `1/s`、`exp(-s)`、`smoothstep`、clamp 和自定义 falloff，比较发光细丝硬度、中心过曝、背景噪点和层次感。这个阶段解释接近度积分如何替代 SDF 表面命中。
+- 第五阶段调后期压缩与构图。调整 `tanh` 压缩、`length(u)` 中心增强、步数上限、步长下限和色彩曲线，观察 code-golf 体积感如何依赖强后期。
+- 第六阶段写对照边界。和严格 SDF tunnel、真实体积云、reaction diffusion 做对照，标明本例没有表面、法线、阴影或真实菌丝模拟，只是短代码密度接近度累积。
+- 增加变量还原对照表。左列放原始压缩变量 `d/p/s/o/n`，右列放展开命名、数据范围、视觉作用和调试输出，帮助学习者跨过 code-golf 可读性门槛。
+- 做单 ray 采样剖面。沿中心和边缘各选一条射线，记录每步 distance、旋转后位置、density、stepSize、light contribution 和累计亮度，说明中心白光如何被堆出来。
+- 做伪噪声规则性测试。改变 cosine octave 的频率、相位和权重，观察菌丝何时变成规则条纹、毛状根网或杂乱烟雾，区分廉价周期噪声与真实随机噪声。
+- 做色彩迁移练习。保持密度场不变，分别调成白色菌丝、绿色菌根、红色能量隧道、蓝色星云，说明主题语义主要来自调色和后期，不来自真实生物模拟。
+- 前端学习页建议提供“原始一行循环 / 展开伪代码 / 密度切片 / 单 ray 累积 / 最终图”五个视图，把它作为 code-golf 还原训练样本。
+
+- 增加 code-golf 变量还原面板。把 `d/p/s/o/n` 映射到 rayDistance、samplePosition、densityOrStep、accumulatedLight、octave，并显示每个变量的范围和视觉职责。
+- 做螺旋条纹密度切片。分别显示 z 相关 xy 旋转前后坐标、`sin(p.x+p.y)` 基础条纹、每个 cosine octave 和最终 pseudo-fBM 细丝场，说明菌丝感来自条纹被多频扰动撕裂。
+- 建单 ray 累积剖面。选中心 ray 与边缘 ray，记录 distance、rotated position、density、stepSize、light contribution、accumulated brightness 和最终 `tanh/length(u)` 压缩结果。
+- 做非 SDF 边界提示。提供与严格 SDF tunnel 的并排对照，标出本例没有表面命中、法线、阴影或实体材质，学习对象是接近度密度积分。
+- 前端展示建议：提供 compressed-loop/expanded-pseudocode split view、octave toggles、density slice viewer、single-ray accumulation graph、SDF-vs-density compare 和“code-golf 体积感训练样本”提示。
 
 ## 质量审计记录
 

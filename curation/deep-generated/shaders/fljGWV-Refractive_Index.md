@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000142-fljGWV-Refractive_Index
 thumbnail: assets/love-top-1000/000142-fljGWV-Refractive_Index/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_feedback_refraction
-draft_source: curation/generated/shaders/fljGWV-Refractive_Index.md
 ```
 
 ## 视觉判断
@@ -79,10 +78,9 @@ Refractive Index 是一个“先追激光路径，再从相机看折射场”的
 - 激光最多记录 10 个点，复杂几何内的多次反射/折射会被截断。
 - 反馈混合会造成拖影，适合风格化画面，不适合精准瞬态模拟。
 - `scene` 是全局 int，在 shader 中按时间切换，作为教学时要说明两个 geometry 分支。
-- thumbnail: assets/love-top-1000/000142-fljGWV-Refractive_Index/thumbnail.jpg
 - no external media dependency detected
 
-## 后续复查重点
+## 教学拆解建议
 
 - 本地预览需确保 self-feedback buffer 生效，否则噪声和亮度会与原作差异很大。
 - 适合归入 raymarching-sdf、lighting-materials、postprocessing、multi-pass-feedback。
@@ -96,11 +94,37 @@ Refractive Index 是一个“先追激光路径，再从相机看折射场”的
 
 教学手册里应把它放在“折射、色散、激光路径、feedback denoise”的交叉点。它适合启发液态玻璃、激光穿晶体、彩色折射光束等效果，但不能当作物理光学模型：IOR 是 per-pixel 随机，路径数量有限，feedback 有拖影。学习重点是两阶段思路：先追路径，再把路径变成可渲染几何。
 
-## 结构化初稿来源
+## 学习地图定位
 
-- Generated card: `curation/generated/shaders/fljGWV-Refractive_Index.md`
-- Local folder: `assets/love-top-1000/000142-fljGWV-Refractive_Index`
-- Thumbnail: `assets/love-top-1000/000142-fljGWV-Refractive_Index/thumbnail.jpg`
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching。难度 4，定位：核心样本。
+
+学习说明：
+
+Refractive Index 是一个“先追激光路径，再从相机看折射场”的小型 multipass 折射样本。它用随机 IOR 近似色散，用 capsule SDF 表示激光线段，用上一帧反馈稳定噪声。适合作为折射、色散、体积光和 feedback denoise 的学习条目。
+
+学习要点：
+- 把激光路径的碰撞点存到数组，再把相邻点变成 capsule SDF，可以把 ray path 可视化到场景里。
+- 每像素轻微扰动 IOR 并映射到 RGB，是低成本 chromatic aberration / dispersion 方法。
+- refract 失败时 fallback 到 reflect，能避免全反射导致路径中断。
+- 对 noisy raymarch 结果与上一帧混合，是 live coding 场景中很实用的稳定办法。
+
+练习方向：
+- 先实现第一阶段：从激光源发射 ray，命中折射 SDF 后记录最多 10 个碰撞点、表面法线、入射方向、`refract` 后方向和全反射 fallback 的 `reflect` 方向；把这些点和方向输出成调试线，确认光路计算独立于相机渲染成立。
+- 将相邻碰撞点用 capsule SDF 变成可见激光线段，单独显示路径几何；逐步增加碰撞点数量，观察路径被截断时光束如何消失或变短，理解“先追路径，再把路径几何化”的两阶段结构。
+- 在 `map2` 中同时合并折射物体和激光 capsule，并可视化 `atm` glow 累积：一张图只看物体距离，一张图只看 laser distance，一张图看靠近光束的体积光权重，避免把 glowing beam 误判成表面材质。
+- 分别使用固定 IOR、per-pixel IOR 抖动、RGB IOR 偏移和完全随机 IOR 四版，对比物理性、噪声、色散观感和收敛速度；写清 per-pixel IOR 是风格化 chromatic aberration，不是严格材料色散。
+- 打开/关闭上一帧 feedback 混合，比较降噪、残影、拖尾和瞬态响应；同时固定相机和时间做一组对照，确认 feedback 是稳定 noisy raymarch 的工程手段，而不是折射本身的一部分。
+- 做光路表格：每次碰撞记录位置、法线、入射角、折射率、是否全反射、下一段长度。透明/激光类 shader 很适合用表格把抽象折射路径变成可检查数据。
+- 测试路径数量上限：2、4、8、10 个碰撞点分别渲染，观察复杂晶体内光束何时被截断。这个限制决定了效果能否扩展到更复杂的液态玻璃或水晶。
+- 将 Buffer A 和 Image pass 职责写成教学图：Buffer A 负责路径、激光 SDF、反馈稳定，Image 只负责 tone/gamma。这样能帮助前端索引正确展示 multipass 结构。
+
+## 学习拆解与前端展示补充
+
+- 增加 two-stage-lightpath diagram。先显示激光源、碰撞点数组、法线、折射/反射方向，再显示相邻点生成 capsule SDF 后被相机看到的光束几何。
+- 做 collision-log table。逐点记录 position、normal、incoming dir、IOR、refract result、reflect fallback、segment length 和 point limit 截断状态。
+- 建 dispersion-feedback lab。对比固定 IOR、RGB IOR 偏移、per-pixel IOR 抖动、无 feedback、0.7 feedback、过强 feedback 的色散噪声与残影。
+- 做 `map2` contribution split。分别输出折射几何距离、laser capsule distance、`atm` glow、camera raymarch hit、Buffer A raw 和 Image tone/gamma。
+- 前端展示建议：提供 BufferA/Image pass split、laser path point editor、capsule beam overlay、IOR/dispersion controls、feedback trail slider、livecoding context badge、license-unknown badge 和“先追光路再几何化激光束的风格化折射案例”提示。
 
 ## 质量审计记录
 

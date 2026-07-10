@@ -9,7 +9,6 @@ local_folder: assets/love-top-1000/000114-4dj3Dw-Raymarched_Surface_Displacement
 thumbnail: assets/love-top-1000/000114-4dj3Dw-Raymarched_Surface_Displacement/thumbnail.jpg
 render_sample:
 deep_status: reviewed_visual_and_code_raymarch_texture_displacement_deep
-draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -98,6 +97,37 @@ pos += dir * dist;
 `tex3D` 是无 UV SDF 表面的实用入口。它按法线绝对值在 yz、xz、xy 三个投影面之间混合纹理，也就是 triplanar sampling。教学时可以先让 `BUMP_FACTOR=0` 看光滑盒体，再恢复到 `.03` 看表面变粗糙；随后增大位移幅度，观察 sphere tracing 开始不稳定。这能很好说明“距离位移越强，安全步长越难保证”。
 
 这个案例也暴露了近似法线的风险。box 的采样法线使用 `normalize(samplePos-boxPos)`，更像从盒中心指向采样点的方向，不是真正立方体面法线，因此边角和侧面投影会有误差。教学结论应是：把纹理高度写进 SDF 很有表现力，但要同时管理位移幅度、法线质量、步进裕度和纹理授权。
+
+## 学习地图定位
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体。辅助关联：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、相机射线与解析几何求交。难度 3，定位：教程样本。
+
+学习说明：
+
+一个 raymarched 纹理位移表面示例。它把 box/sphere 等基础距离函数和 triplanar 纹理采样结合起来，用纹理红色通道给距离值增加小幅高度偏移；raymarch 命中、有限差分法线、环境遮蔽和软阴影都会受到这个扰动影响。最终简单几何呈现出粗糙、刻蚀、带细节的材质表面。
+
+在学习地图里，它是“从光滑 SDF 到材质化 SDF”的基础案例。重点不是复杂模型，而是看懂纹理高度如何进入距离函数，并影响几何、法线和阴影。
+
+学习要点：
+- Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。
+- 小幅纹理位移可以直接加入距离函数，而不是只改法线或颜色；命中位置、轮廓和遮蔽都会改变。
+- 有限差分法线会自然包含距离函数里的纹理扰动。
+- 位移进入 SDF 后，阴影和 AO 也会响应表面细节，比纯 normal map 更整体。
+- box 示例里的法线是近似方向，适合教学但不等于严格盒面法线；位移幅度越大，越需要关注 sphere tracing 的保守性。
+
+练习方向：
+- 第一阶段建立光滑基线。把 `BUMP_FACTOR` 设为 0，渲染光滑 box、sphere 或 ground，并保存命中轮廓、法线、AO 和软阴影调试图；然后恢复到 `.03`，用同样视角对比命中位置、轮廓和遮蔽如何变化。
+- 第二阶段手写 `tex3D` triplanar 采样。分别采样 `yz`、`xz`、`xy` 三个投影面，用 `abs(normal)` 作为混合权重，单独显示三平面采样、权重和最终混合。把相机转到盒子边缘，观察接缝、拉伸和近似法线造成的投影错误。
+- 第三阶段把纹理红通道写进距离函数。分别在 `distBox` 和 `distSphere` 中加入 `.01`、`.03`、`.06`、`.1` 的高度位移，记录何时出现破面、漏光、步进振荡或过度粗糙。这个表格能说明位移进入 SDF 后，安全步长不再天然保守。
+- 第四阶段做 normal map 对照。一版只用纹理扰动 shading normal，不改变距离；另一版把纹理写进 distance，重新求交和法线。重点比较 silhouette、接触阴影、AO 和 soft shadow 是否跟着改变，理解“材质贴图”和“几何距离输入”的差别。
+- 第五阶段重新计算被扰动距离场的有限差分 normal。把原始几何法线、近似 box 法线、位移后差分法线和最终 shading normal 并排输出，标出侧面、角点和接缝位置的误差来源。
+- 最后记录工程边界：纹理位移很适合让简单 SDF 物体材质化，但需要控制位移幅度、法线质量、march 裕度、纹理过滤和资源授权。它不是普通 bump mapping，也不是无限制的真实 mesh displacement。
+
+- 增加 triplanar texture inspector。显示 yz/xz/xy 三平面采样、`abs(normal)` 权重、混合结果、接缝、拉伸和盒面近似法线误差。
+- 做距离位移拆层。比较 `BUMP_FACTOR=0` 光滑距离、纹理红通道高度、`.01/.03/.06/.1` 位移、命中轮廓、步进振荡和漏采样。
+- 建 normal map vs distance displacement 对照。分别显示只扰动 shading normal、不改 distance、把纹理写进 distance 三版的 silhouette、AO、soft shadow 和接触阴影差异。
+- 做有限差分法线调试。输出原始几何法线、近似 box 法线、位移后 `getDist` 差分法线、最终光照和错误区域。
+- 前端展示建议：提供 triplanar projection viewer、distance-displacement strength sweep、normal-map-vs-geometry compare、march-stability table、external-texture dependency badge 和“纹理高度进入距离函数非普通 bump mapping”提示。
 
 ## 质量审计记录
 
