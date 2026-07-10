@@ -11,8 +11,9 @@
 3. [流程复盘](process-retrospective.md)：从抓取、渲染、深读、分类、教学书到前端展示的完整链路。
 4. [分类与学习书自检](learning-system-self-audit.md)：历史自检记录，部分数字已被最新阶段报告覆盖。
 5. [长期执行循环](long-term-execution-loop.md)：后续每批 shader 如何审计、更新、验证、提交。
-6. [深度教学手册](../../curation/knowledge/teaching-manual/README.md)：真正面向学习者的主教材入口。
-7. [质量审计队列](../review-queue.md)：质量审计和运行问题历史队列。
+6. [Codex 长期任务循环 Prompt](codex-long-term-loop-prompt.md)：新线程继续慢慢开发时直接复制的任务说明。
+7. [深度教学手册](../../curation/knowledge/teaching-manual/README.md)：真正面向学习者的主教材入口。
+8. [质量审计队列](../review-queue.md)：质量审计和运行问题历史队列。
 
 ## 当前状态
 
@@ -48,6 +49,7 @@
 - 树形分类：`curation/knowledge/generated/shader-taxonomy.json`
 - 教学手册 manifest：`curation/knowledge/generated/teaching-manual-manifest.json`
 - Web 查看器：`http://127.0.0.1:5177/preview/`
+- Codex 长期任务 prompt：[codex-long-term-loop-prompt.md](codex-long-term-loop-prompt.md)
 
 ## 推荐阅读方式
 
