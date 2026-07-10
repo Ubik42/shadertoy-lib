@@ -61,11 +61,12 @@
 1. `04-natural/01-water-ocean.md` -> `technical-clusters/water-ocean.md`
 2. `02-geometry/02-sdf-primitives-composition.md` -> `technical-clusters/sdf-composition.md`
 3. `03-material/02-reflection-refraction-fresnel.md` -> `technical-clusters/reflection-refraction.md`
-4. `05-systems/03-audio-interaction.md` -> `technical-clusters/audio-interaction.md`
-5. `05-systems/01-multipass-feedback.md` -> `technical-clusters/multipass-feedback.md`
-6. `01-foundation/03-hash-random-noise.md` -> `technical-clusters/noise-fbm-domain-warp.md`
-7. `04-natural/03-clouds-fog-volume.md` -> `technical-clusters/clouds-volume.md`
-8. `04-natural/02-terrain-landscape.md` 和 `02-geometry/04-heightfield-tracing.md` -> `technical-clusters/terrain-heightfield.md`
+4. `03-material/03-pbr-brdf.md` -> `technical-clusters/pbr-brdf.md`
+5. `05-systems/03-audio-interaction.md` -> `technical-clusters/audio-interaction.md`
+6. `05-systems/01-multipass-feedback.md` -> `technical-clusters/multipass-feedback.md`
+7. `01-foundation/03-hash-random-noise.md` -> `technical-clusters/noise-fbm-domain-warp.md`
+8. `04-natural/03-clouds-fog-volume.md` -> `technical-clusters/clouds-volume.md`
+9. `04-natural/02-terrain-landscape.md` 和 `02-geometry/04-heightfield-tracing.md` -> `technical-clusters/terrain-heightfield.md`
 
 ## 阶段 3：标签置信度分层
 
@@ -151,6 +152,6 @@
 
 1. 完成阶段 1 的 `00-glsl-primer`。
 2. 把 primer 入口接入教学手册、用户阅读入口和生成脚本。
-3. 继续补 PBR/BRDF、后处理、空间折叠/分形、体素网格、纹理媒体等技术簇。
+3. 继续补后处理、空间折叠/分形、体素网格、纹理媒体等技术簇。
 4. 回到 `ssjyWc` 批次继续逐条补深读展示段落。
 5. 做前端学习卡片和同类差异表。

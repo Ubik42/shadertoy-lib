@@ -684,6 +684,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     keywords: ['material.reflection-refraction-fresnel', 'reflection-refraction-fresnel', '反射', '折射', '透明', '玻璃', '晶体', 'fresnel', 'reflection', 'refraction', 'glass', 'crystal'],
   },
   {
+    label: 'PBR/BRDF/路径采样',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/pbr-brdf.md',
+    keywords: ['material.pbr-brdf', 'pbr-brdf', 'pbr', 'brdf', 'bsdf', 'ggx', 'roughness', 'metallic', 'metalness', 'cook-torrance', 'disney', 'ibl', 'area light', 'mis', 'path tracing', '路径追踪', '面积光', '粗糙度', '金属度', '采样', '材质'],
+  },
+  {
     label: '云雾烟与体积积分',
     href: '/curation/knowledge/teaching-manual/technical-clusters/clouds-volume.md',
     keywords: ['natural.clouds-fog-volume', 'clouds-fog-volume', '云', '雾', '烟', '体积', '大气', '散射', 'cloud', 'fog', 'smoke', 'volume', 'volumetric', 'atmosphere', 'scattering', 'rayleigh', 'mie'],

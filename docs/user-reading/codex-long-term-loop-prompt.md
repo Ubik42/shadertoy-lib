@@ -24,11 +24,11 @@
 当前已完成的主线：
 - 1000 个 shader 已有深读文档和学习地图。
 - GLSL 零基础前置课已落盘：curation/knowledge/teaching-manual/00-glsl-primer/
-- 已落盘技术簇：water-ocean、sdf-composition、reflection-refraction、audio-interaction、multipass-feedback、noise-fbm-domain-warp、clouds-volume、terrain-heightfield。
+- 已落盘技术簇：water-ocean、sdf-composition、reflection-refraction、pbr-brdf、audio-interaction、multipass-feedback、noise-fbm-domain-warp、clouds-volume、terrain-heightfield。
 - 前端查看器已能从 shader 学习属性区跳转到 GLSL 入门、主章节和相关技术簇。
 
 本轮优先做一小批，不要贪多。按这个顺序选一个方向推进：
-1. 继续补技术簇：PBR/BRDF、后处理、空间折叠/分形、体素网格、纹理媒体、模拟/流体粒子、Shader 内应用/游戏 UI、风格化插画、大型场景组织、性能/短代码、复刻/Demoscene。
+1. 继续补技术簇：后处理、空间折叠/分形、体素网格、纹理媒体、模拟/流体粒子、Shader 内应用/游戏 UI、风格化插画、大型场景组织、性能/短代码、复刻/Demoscene。
 2. 或继续逐条深读展示补充：ssjyWc-Lover_2.md、ssycDR-Pseudo_Realtime_Path_Tracing.md、st2BRd-Smoothsteps.md、stBcW1-Stars_and_galaxy.md、stVfWc-Reservoir_sampling.md、t3cfWf-Music_-_Always_With_Me.md。
 3. 或推进前端学习视图：本 shader 学什么、前置阅读路径、同类案例差异表、核心函数/pass 图入口、核心/辅助/运行标签分层。
 
@@ -61,13 +61,12 @@
 
 | 优先级 | 技术簇 | 对应章节 |
 |---:|---|---|
-| 1 | PBR、BRDF、粗糙度、金属度、面积光 | `03-material/03-pbr-brdf.md` |
-| 2 | Bloom、景深、运动模糊、色调映射、CRT/像素风后期 | `03-material/05-postprocess-color.md` |
-| 3 | 空间重复、镜像、折叠、分形距离估计 | `02-geometry/03-space-repetition-folding.md` |
-| 4 | 体素、网格遍历、DDA、离散空间 | `02-geometry/05-voxel-grid.md` |
-| 5 | 纹理、Cubemap、视频、Volume、外部媒体 | `05-systems/04-texture-media.md` |
-| 6 | 流体、粒子、反应扩散、元胞自动机 | `05-systems/02-simulation-fluid-particles.md` |
-| 7 | Shader 内应用、小游戏、GUI、文字系统 | `05-systems/05-shader-app-game-ui.md` |
+| 1 | Bloom、景深、运动模糊、色调映射、CRT/像素风后期 | `03-material/05-postprocess-color.md` |
+| 2 | 空间重复、镜像、折叠、分形距离估计 | `02-geometry/03-space-repetition-folding.md` |
+| 3 | 体素、网格遍历、DDA、离散空间 | `02-geometry/05-voxel-grid.md` |
+| 4 | 纹理、Cubemap、视频、Volume、外部媒体 | `05-systems/04-texture-media.md` |
+| 5 | 流体、粒子、反应扩散、元胞自动机 | `05-systems/02-simulation-fluid-particles.md` |
+| 6 | Shader 内应用、小游戏、GUI、文字系统 | `05-systems/05-shader-app-game-ui.md` |
 
 ## 批次结束标准
 

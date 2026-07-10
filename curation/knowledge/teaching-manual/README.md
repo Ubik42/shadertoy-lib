@@ -48,6 +48,7 @@
 | 水体与海面 | [打开](technical-clusters/water-ocean.md) |
 | SDF 基元、布尔组合与 Raymarching | [打开](technical-clusters/sdf-composition.md) |
 | 反射、折射、Fresnel 与透明材质 | [打开](technical-clusters/reflection-refraction.md) |
+| PBR、BRDF、面积光与路径采样 | [打开](technical-clusters/pbr-brdf.md) |
 | 音频、鼠标、键盘与交互 | [打开](technical-clusters/audio-interaction.md) |
 | 多 Pass、反馈 Buffer 与时间累积 | [打开](technical-clusters/multipass-feedback.md) |
 | Hash、噪声、fBM 与域扭曲 | [打开](technical-clusters/noise-fbm-domain-warp.md) |
