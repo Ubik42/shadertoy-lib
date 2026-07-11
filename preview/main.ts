@@ -689,6 +689,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     keywords: ['material.pbr-brdf', 'pbr-brdf', 'pbr', 'brdf', 'bsdf', 'ggx', 'roughness', 'metallic', 'metalness', 'cook-torrance', 'disney', 'ibl', 'area light', 'mis', 'path tracing', '路径追踪', '面积光', '粗糙度', '金属度', '采样', '材质'],
   },
   {
+    label: '后处理/景深/CRT',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/postprocess-color.md',
+    keywords: ['material.postprocess-color', 'postprocess-color', '后处理', 'bloom', 'glow', '景深', 'dof', 'blur', 'bokeh', 'motion blur', '运动模糊', 'tonemap', 'tone mapping', '色调映射', 'dither', 'crt', 'vcr', 'glitch', 'scanline', 'god rays', 'radial blur', 'lens flare'],
+  },
+  {
     label: '云雾烟与体积积分',
     href: '/curation/knowledge/teaching-manual/technical-clusters/clouds-volume.md',
     keywords: ['natural.clouds-fog-volume', 'clouds-fog-volume', '云', '雾', '烟', '体积', '大气', '散射', 'cloud', 'fog', 'smoke', 'volume', 'volumetric', 'atmosphere', 'scattering', 'rayleigh', 'mie'],

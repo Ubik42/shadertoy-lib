@@ -12,6 +12,7 @@
 | SDF 基元与组合 | [sdf-composition.md](sdf-composition.md) | [02-geometry/02-sdf-primitives-composition.md](../02-geometry/02-sdf-primitives-composition.md) |
 | 透明/折射/Fresnel | [reflection-refraction.md](reflection-refraction.md) | [03-material/02-reflection-refraction-fresnel.md](../03-material/02-reflection-refraction-fresnel.md) |
 | PBR/BRDF/面积光/路径采样 | [pbr-brdf.md](pbr-brdf.md) | [03-material/03-pbr-brdf.md](../03-material/03-pbr-brdf.md) |
+| Bloom/景深/运动模糊/风格化后期 | [postprocess-color.md](postprocess-color.md) | [03-material/05-postprocess-color.md](../03-material/05-postprocess-color.md) |
 | 音频与交互 | [audio-interaction.md](audio-interaction.md) | [05-systems/03-audio-interaction.md](../05-systems/03-audio-interaction.md) |
 | 多 Pass 与反馈 | [multipass-feedback.md](multipass-feedback.md) | [05-systems/01-multipass-feedback.md](../05-systems/01-multipass-feedback.md) |
 | Hash/噪声/fBM/域扭曲 | [noise-fbm-domain-warp.md](noise-fbm-domain-warp.md) | [01-foundation/03-hash-random-noise.md](../01-foundation/03-hash-random-noise.md) |
