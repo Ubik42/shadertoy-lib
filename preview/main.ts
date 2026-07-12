@@ -679,6 +679,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     keywords: ['geometry.sdf-primitives-composition', 'sdf-primitives-composition', 'sdf', 'raymarch', 'ray marching', '距离场', '符号距离', '基元', '布尔', 'primitive'],
   },
   {
+    label: '空间折叠/分形',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/space-repetition-folding.md',
+    keywords: ['geometry.space-repetition-folding', 'space-repetition-folding', '空间重复', '镜像', '折叠', '分形', 'fractal', 'folding', 'repeat', 'repetition', 'menger', 'mandelbulb', 'julia', 'kifs', 'ifs', 'orbit trap', 'kaleidoscope', 'tiling', 'poincare', 'coxeter', 'droste', 'portal', 'polyhedral', 'icosahedron'],
+  },
+  {
     label: '透明/折射/Fresnel',
     href: '/curation/knowledge/teaching-manual/technical-clusters/reflection-refraction.md',
     keywords: ['material.reflection-refraction-fresnel', 'reflection-refraction-fresnel', '反射', '折射', '透明', '玻璃', '晶体', 'fresnel', 'reflection', 'refraction', 'glass', 'crystal'],

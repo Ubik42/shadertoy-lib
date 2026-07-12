@@ -10,6 +10,7 @@
 |---|---|---|
 | 水体与海面 | [water-ocean.md](water-ocean.md) | [04-natural/01-water-ocean.md](../04-natural/01-water-ocean.md) |
 | SDF 基元与组合 | [sdf-composition.md](sdf-composition.md) | [02-geometry/02-sdf-primitives-composition.md](../02-geometry/02-sdf-primitives-composition.md) |
+| 空间重复/折叠/分形距离估计 | [space-repetition-folding.md](space-repetition-folding.md) | [02-geometry/03-space-repetition-folding.md](../02-geometry/03-space-repetition-folding.md) |
 | 透明/折射/Fresnel | [reflection-refraction.md](reflection-refraction.md) | [03-material/02-reflection-refraction-fresnel.md](../03-material/02-reflection-refraction-fresnel.md) |
 | PBR/BRDF/面积光/路径采样 | [pbr-brdf.md](pbr-brdf.md) | [03-material/03-pbr-brdf.md](../03-material/03-pbr-brdf.md) |
 | Bloom/景深/运动模糊/风格化后期 | [postprocess-color.md](postprocess-color.md) | [03-material/05-postprocess-color.md](../03-material/05-postprocess-color.md) |
