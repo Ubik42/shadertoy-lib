@@ -23,20 +23,207 @@ deep_status: reviewed_visual_and_code_lpv_sh_propagation_deep
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
-这是参考 CryEngine 3 Light Propagation Volumes 的 Shadertoy 实现，目标是用一个 `32^3` 体素网格近似 diffuse GI、遮蔽和无限反弹。源码把三件事放在一个工程里：SDF 场景、LPV 数据生成/传播、最终 raymarch 渲染。
+这是参考 CryEngine 3 Light Propagation Volumes 的 Shadertoy 实现。它和 `Voxel Cone Tracing` 都属于“体素 GI 缓存”，但数据结构不同：`Voxel Cone Tracing` 把场景体素化成 mip cache 供 cone 查询；本例把场景压进 `32^3` probe/voxel 网格，让低阶球谐光照在邻居 voxel 之间逐帧传播。
 
-Pass 结构：
+| Pass | Type | File | Inputs | Outputs |
+|---|---|---|---|---|
+| Image | image | `image.glsl` | 0:buffer Buffer C / LPV radiance volume | 0:4dfGRr |
+| Buffer A | buffer | `buffer_a.glsl` | - | 0:4dXGR8 geometry volume |
+| Buffer B | buffer | `buffer_b.glsl` | - | 0:XsXGR8 albedo volume |
+| Buffer C | buffer | `buffer_c.glsl` | 0:Buffer A geometry<br>1:Buffer B albedo<br>2:Buffer C self feedback | 0:4sXGR8 radiance volume |
+| Common | common | `common.glsl` | - | - |
 
-- Common 定义 `lpvsizei = ivec3(32)`，并提供 2D/3D pack/unpack。`packfragcoord3` 把 3D voxel 坐标线性化，`unpackfragcoord2` 再映射到 2D buffer 坐标。这里是读懂全工程的入口。
-- Common 也定义 SDF 场景 `doModel`、材质 `doMaterial`、法线 `calcNormal`、球谐投影/点积/着色 `sh_project`、`sh_dot`、`shade_probe`，以及 ACES tonemap。
-- Buffer A 是 geometry volume。它遍历 `32^3` voxel，采样 SDF，靠近表面时写入 `sh_project(normal) * opacity`，相当于把几何遮蔽方向压成低阶球谐。
-- Buffer B 是 albedo volume。它在同样的 voxel 位置调用 `doMaterial`，存储后续 bounce 使用的反照率。
-- Buffer C 是迭代传播 pass。它把 LPV 的 RGB 三个颜色通道分别分段写入同一张 2D buffer；`fetch_lpv` 会用 `channel * numvoxels` 找到 R/G/B 对应的 SH 系数段。`sample_neighbors` 从六个方向邻居取光，`accum_face` 用 solid angle、geometry volume occlusion 和 albedo bounce 计算传到当前 voxel 的 SH 能量。靠近光源时直接注入 `sh_project(-normal) * lightcolor`。
-- Image pass raymarch 原始 SDF 场景，命中后把世界坐标转换到 LPV 归一化坐标，用 `sample_lpv_trilin` 读取周围 voxel 的 SH irradiance，再乘以材质颜色。它还用 `calcFog` 沿视线采样 LPV，让间接光也影响雾化体积。
+数据流可以拆成五层：
 
-### 教学拆解
+1. Common 定义 LPV 网格和场景。`lpvsizei = ivec3(32)`，总 voxel 数是 32768；同一个 Common 还定义 SDF 场景 `doModel()`、材质 `doMaterial()`、法线 `calcNormal()` 和低阶 SH 函数。
+2. Buffer A 写 geometry volume。每个像素先反解成一个 `32^3` voxel 坐标，再映射到世界空间；如果 voxel 接近 SDF 表面，就把 `calcNormal()` 投影成 SH 并乘 opacity，作为后续传播的遮蔽方向。
+3. Buffer B 写 albedo volume。它使用同样的 voxel-to-world 映射，对每个 voxel 调用 `doMaterial()`，给后续 bounce 传播提供反照率颜色。
+4. Buffer C 写 radiance volume。它把 R/G/B 三个颜色通道分成三段写在同一张 2D buffer：第 0 段是 red SH，下一段 green，第三段 blue。每帧从上一帧 Buffer C 读邻居 SH 系数，结合 geometry occlusion 和 albedo bounce 传播一次。
+5. Image pass raymarch 原始 SDF 场景。命中后把世界坐标转回 LPV 归一化坐标，用 `sample_lpv_trilin()` 读取 R/G/B SH irradiance，再乘材质颜色；可选 `calcFog()` 也沿视线采样 LPV，让低频间接光影响雾。
+
+这条路径说明 LPV 是“状态系统 + 体素 GI”的案例，不是普通 SDF 直射光，也不是 path tracing。它牺牲高频准确性，换来固定 32^3 网格上的多帧低频漫反射和颜色串光。
+
+### 核心函数与带注释代码
+
+所有 pass 共用同一套 pack/unpack。3D voxel 先线性化为一维 index，再映射到 2D buffer 像素；Buffer C 还会在这个 index 上加 `channel * numvoxels`，把 RGB 三份 SH radiance 串联存放。
+
+```glsl
+const ivec3 lpvsizei = ivec3(32);
+const vec3 lpvsize = vec3(lpvsizei);
+
+float packfragcoord2(vec2 p, vec2 s) {
+    // 2D 像素坐标 -> 一维像素序号。
+    return floor(p.y) * s.x + p.x;
+}
+
+float packfragcoord3(vec3 p, vec3 s) {
+    // 3D voxel 坐标 -> 一维 voxel 序号。
+    return floor(p.z) * s.x * s.y + floor(p.y) * s.x + p.x;
+}
+
+vec2 unpackfragcoord2(float p, vec2 s) {
+    // 一维序号 -> 2D buffer 坐标。
+    float x = mod(p, s.x);
+    float y = (p - x) / s.x + 0.5;
+    return vec2(x, y);
+}
+```
+
+LPV 用一阶近似的球谐表示方向光。`sh_project(n)` 把方向写成 `xyz + 常数项`，`shade_probe()` 再用法线方向 `shn` 计算 irradiance。它只能表达低频漫反射方向性，所以会比 path tracing 模糊，但存储和传播成本低。
+
+```glsl
+vec4 sh_project(vec3 n) {
+    return vec4(n, sqrt(1.0/3.0));
+}
+
+float sh_dot(vec4 a, vec4 b) {
+    return max(dot(a,b), 0.0);
+}
+
+vec4 sh_irradiance_probe(vec4 v) {
+    const float sh_c0 = (2.0 - SHSharpness) * 1.0;
+    const float sh_c1 = SHSharpness * 2.0 / 3.0;
+    return vec4(v.xyz * sh_c1, v.w * sh_c0);
+}
+
+float shade_probe(vec4 sh, vec4 shn) {
+    return sh_shade(sh_irradiance_probe(sh), shn);
+}
+```
+
+Buffer A 是 geometry volume。它只处理前 32768 个有效 voxel 像素；`d > r` 表示 voxel 离表面太远，写空；否则把局部表面法线投影成 SH 并按 opacity 缩放。这个 volume 后续不是颜色，而是传播时的遮蔽方向和强度。
+
+```glsl
+float posidx = packfragcoord2(fragCoord.xy, iResolution.xy);
+if (posidx < (lpvsize.x * lpvsize.y * lpvsize.z)) {
+    vec3 pos = unpackfragcoord3(posidx, lpvsize);
+    vec3 tpos = (pos - 0.5) / lpvsize;
+    vec3 wpos = (tpos * 2.0 - 1.0) * 2.5 + vec3(0.0, 1.0, 0.0);
+
+    float r = 1.7320508075689 / lpvsize.x;
+    float d = doModel(wpos, iTime).x;
+
+    if (d > r) {
+        fragColor = vec4(0.0);
+    } else {
+        float opacity = 1.0 - max(d, 0.0) / r;
+        fragColor = sh_project(calcNormal(wpos, iTime)) * opacity;
+    }
+}
+```
+
+Buffer B 使用同样的 voxel 地址和世界坐标映射，但写的是 albedo。这样 Buffer C 在 bounce 时可以从当前 voxel 周围取材质颜色，而不用重新在传播 pass 里推断材质。
+
+```glsl
+vec3 pos = unpackfragcoord3(posidx, lpvsize);
+vec3 tpos = (pos - 0.5) / lpvsize;
+vec3 wpos = (tpos * 2.0 - 1.0) * 2.5 + vec3(0.0, 1.0, 0.0);
+
+// 只存反照率/材质色，供 LPV bounce 使用。
+fragColor = doMaterial(wpos, iTime);
+```
+
+Buffer C 的地址分段是最容易读错的部分。`posidx` 先来自当前屏幕像素；`channel = floor(posidx / numvoxels)` 判断当前像素属于 R/G/B 哪一段；回读上一帧 LPV 时同样加 `channel * numvoxels`。`cmix` 用来从 albedo volume 中取当前颜色通道。
+
+```glsl
+numvoxels = lpvsize.x * lpvsize.y * lpvsize.z;
+channel = floor(posidx / numvoxels);
+posidx -= channel * numvoxels;
+
+cmix = vec3(
+    float(channel == 0.0),
+    float(channel == 1.0),
+    float(channel == 2.0));
+
+vec4 fetch_lpv(vec3 p) {
+    float posidx = packfragcoord3(p, lpvsize) + channel * numvoxels;
+    vec2 uv = unpackfragcoord2(posidx, iChannelResolution[2].xy)
+            / iChannelResolution[2].xy;
+    return texture(iChannel2, uv);
+}
+```
+
+Buffer C 每帧有两个分支：满足直接注入条件的 voxel 写入当前光照 SH，其余 voxel 从上一帧邻居传播而来。源码用 `cmix` 给 R/G/B 通道分别选择略暖的 `lightcolor`，因此三段 radiance volume 会分别更新。
+
+```glsl
+float d = doModel(wpos, iTime).x;
+const float L = 1.0;
+
+if (d >= L) {
+    vec3 n = calcNormal(wpos, iTime);
+    float lightcolor = dot(cmix, vec3(1.0, 0.9, 0.85));
+
+    // 当前 channel 的直接光注入，写成 SH 方向分布。
+    fragColor = sh_project(-n) * 20.0 * lightcolor;
+} else {
+    // 其余 voxel 进入 neighbor propagation 分支。
+    vec4 shsumcoeffs = vec4(0.0);
+}
+```
+
+传播的核心是 `accum_face()`。它从邻居 voxel 的 SH 系数中取入射方向通量，乘 face solid angle；再用 geometry volume 的 SH 遮蔽削弱通量；如果启用 bounce，就把被当前几何反射的部分按 albedo 加回结果。
+
+```glsl
+vec4 accum_face(vec4 shcoeffs, int i, int j, int dim, int face_dim,
+                vec3 p, vec3 offset, vec3 face_offset,
+                vec4 gvcoeffs, vec4 gvrefcoeffs, float gvrefcolor) {
+    if (i == j) return vec4(0.0);
+
+    vec3 dirw = normalize(face_offset - offset);
+    vec4 indirsh = sh_project(dirw);
+    vec4 invindirsh = sh_project(-dirw);
+
+    float influx = sh_dot(shcoeffs, indirsh) * solid_angle;
+    float occluded = sh_dot(gvcoeffs, indirsh);
+    float outflux = influx * (1.0 - occluded);
+
+    vec4 result = sh_project(dirw) * outflux;
+
+    float reflected = outflux * sh_dot(gvrefcoeffs, invindirsh);
+    if (reflected > 0.0) {
+        result += gvrefcoeffs * (reflected * gvrefcolor);
+    }
+    return result;
+}
+```
+
+每个 voxel 会从六个轴向邻居收集传播结果。源码先把周围 8 个 geometry/albedo 角点平均成六个面值 `gv4/bc4`，再对六个方向调用 `sample_neighbors()`；这就是 LPV 在网格上逐帧扩散低频光的地方。
+
+```glsl
+shsumcoeffs += sample_neighbors(0, 2, pos, e.zzx, gv4[0]);
+shsumcoeffs += sample_neighbors(1, 2, pos, e.zzy, gv4[1]);
+shsumcoeffs += sample_neighbors(2, 1, pos, e.zxz, gv4[2]);
+shsumcoeffs += sample_neighbors(3, 1, pos, e.zyz, gv4[3]);
+shsumcoeffs += sample_neighbors(4, 0, pos, e.xzz, gv4[4]);
+shsumcoeffs += sample_neighbors(5, 0, pos, e.yzz, gv4[5]);
+
+fragColor = shsumcoeffs;
+```
+
+Image pass 消费 LPV。`fetch_lpv(p, channel)` 分别读 R/G/B 的 SH 系数，再用当前着色方向 `shn` 得到 RGB irradiance。`sample_lpv_trilin()` 默认启用三次二次插值，避免 32^3 体素网格在画面上显块；`doLighting()` 命中 SDF 后把世界坐标映射回 LPV 空间，并把材质色乘以 LPV 间接光。
+
+```glsl
+vec3 fetch_lpv(ivec3 p, vec4 shn) {
+    vec4 shr = fetch_lpv(p, 0);
+    vec4 shg = fetch_lpv(p, 1);
+    vec4 shb = fetch_lpv(p, 2);
+    return vec3(shade_probe(shr, shn),
+                shade_probe(shg, shn),
+                shade_probe(shb, shn));
+}
+
+vec3 doLighting(vec3 pos, vec3 nor, vec3 rd, float dis, vec4 mal) {
+    vec3 tpos = ((pos - vec3(0.0,1.0,0.0)) / 2.5) * 0.5 + 0.5;
+    vec4 shn = sh_project(-reflect(rd, nor));
+
+    // 最终 SDF 表面不重新算 GI，而是查询 LPV radiance volume。
+    return mal.rgb * sample_lpv_trilin(tpos, shn);
+}
+```
+
+### 教学拆解与改写
 
 这个 shader 适合放在“多 pass 状态系统”和“全局光照近似”交叉处学习：
 
@@ -44,11 +231,9 @@ Pass 结构：
 2. 再把 LPV 数据分三层：geometry volume 负责遮蔽方向，albedo volume 负责反弹颜色，radiance volume 负责逐帧传播的 SH 光照。
 3. 最后读 Image pass，确认最终 SDF 着色不是重新计算 GI，而是把命中点映射回 LPV 采样间接光。
 
-和 path tracing 相比，它牺牲高频准确性，换来固定体素网格上的实时低频漫反射。学习重点是数据组织和稳定传播，不是物理精确。
+和 path tracing 相比，它牺牲高频准确性，换来固定体素网格上的实时低频漫反射。学习重点是数据组织和稳定传播，不是物理精确。它也应与 `Voxel Cone Tracing` 分开：后者用体素 mip 做 cone 查询，本例用邻域传播更新 probe radiance。
 
 额外建议把它和 `Path traced GI` 对照学习：path tracing 每个像素沿随机路径采样，噪声高但细节潜力高；LPV 先把世界压进 32^3 体素，再让低阶 SH 光能逐帧扩散，结果更平滑但会光漏。
-
-### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积。辅助关联：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
 

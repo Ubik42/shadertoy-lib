@@ -35,7 +35,7 @@
 |---|---|---|
 | 算法工具 pass | #683 Jump Flooding | 用多轮 buffer 传播距离/最近点，理解算法 pass 不一定直接画最终画面。 |
 | 反馈视觉 | #562 Sinking、#827 Neuron proximitors | 上一帧纹理、衰减、注入和扰动如何制造残影、流动或神经网络感。 |
-| 光照传播 | #421 Radiance Cascades、#423 Light Propagation Volume | probe/cascade/体素光照如何被缓存、更新和查询。 |
+| 光照传播 | #421 Radiance Cascades、#423 Light Propagation Volume | probe/cascade/体素光照如何被缓存、更新和查询；LPV 要特别看 geometry volume、albedo volume 和 RGB SH radiance 三段 buffer。 |
 | 昂贵场预计算 | #692 Desert Passage II、#518 Fractal Explorer Multi-res. | 把复杂距离、分形或表面函数提前放进 buffer/cubemap，最终 pass 降成本。 |
 | 路径追踪降噪 | #404 LEGO Denoising、#942 Reservoir sampling | 采样历史、重投影、储层/滤波和画面稳定性的工程取舍。 |
 
@@ -201,7 +201,7 @@ Reservoir 的最小形式可以只保存候选、权重和样本数；先理解�
 
 **做法拆解**
 
-### 当前代码阅读 这是参考 CryEngine 3 Light Propagation Volumes 的 Shadertoy 实现，目标是用一个 32^3 体素网格近似 diffuse GI、遮蔽和无限反弹。源码把三件事放在一个工程里：SDF 场景、LPV 数据生成/传播、最终 raymarch 渲染。 Pass 结构： - Common 定义 lpvsizei = ivec3(32)，并提供 2D/3D pack/unpack。packfragcoord3 把 3D voxel 坐标线性化，unpackfragcoord2 再映射到 2D buffer 坐标。这里是读懂全工程的入口。 - Common 也定义 SDF 场景 doModel、材质 doMaterial、法线 calcNormal、球谐投影/点积/着色 sh_project、sh_dot、shade_probe，以及 ACES tonemap。 - Buffer A 是 geometry volume。它遍历 32^3 voxel，采样 SDF，靠近表面时写入 sh_project(normal) * opacity，相当于把几何遮蔽方向压成低阶球谐。 - Buffer B 是 albedo volume。它在同样的 voxel 位置调用 doMaterial，存储后续 bounce 使用的反照率。 - Buffer C 是迭代传播 pass。它把 LPV 的 RGB 三个颜色通道分别分段写入同一张 2D buffer；fetch_lpv 会用 channel * numvoxels 找到 R/G/B 对应的 SH 系数段。sample_nei…
+### Pass 与数据流 这是参考 CryEngine 3 Light Propagation Volumes 的 Shadertoy 实现。它和 Voxel Cone Tracing 都属于“体素 GI 缓存”，但数据结构不同：Voxel Cone Tracing 把场景体素化成 mip cache 供 cone 查询；本例把场景压进 32^3 probe/voxel 网格，让低阶球谐光照在邻居 voxel 之间逐帧传播。 | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer Buffer C / LPV radiance volume | 0:4dfGRr | | Buffer A | buffer | buffer_a.glsl | - | 0:4dXGR8 geometry volume | | Buffer B | buffer | buffer_b.glsl | - | 0:XsXGR8 albedo volume | | Buffer C | buffer | buffer_c.glsl | 0:Buffer A geometry<br>1:Buffer B albedo<br>2:Buffer C self feedback | 0:4sXGR8 radiance volume | | Common | common | common.glsl | - | - | 数据流可以拆成五层： 1. Common 定义 LPV 网格和场景。lpvsize…
 
 **独特亮点**
 
@@ -215,7 +215,7 @@ Reservoir 的最小形式可以只保存候选、权重和样本数；先理解�
 
 **对照阅读**
 
-#572 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...、#628 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...、#734 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#667 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例
+#734 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#572 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...、#628 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...、#667 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例
 
 **边界与注意**
 
@@ -291,7 +291,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 
 **对照阅读**
 
-#572 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...、#602 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader、#628 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...、#861 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...
+#572 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...、#602 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader、#628 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...、#734 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...
 
 **边界与注意**
 
@@ -328,7 +328,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 
 **对照阅读**
 
-#861 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#734 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#510 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#602 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader
+#734 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#861 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#510 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#602 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader
 
 **边界与注意**
 
