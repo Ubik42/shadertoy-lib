@@ -1,33 +1,33 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:22:30.531Z",
+  "generated_at": "2026-07-13T10:25:35.435Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
   "total": 1000,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 155,
+      "visual.abstract-pattern": 158,
       "visual.abstract-pattern.flow-field-lines": 11,
       "visual.abstract-pattern.fractal": 35,
-      "visual.abstract-pattern.geometry-array": 50,
-      "visual.abstract-pattern.glow-neon-abstract": 6,
+      "visual.abstract-pattern.geometry-array": 49,
+      "visual.abstract-pattern.glow-neon-abstract": 9,
       "visual.abstract-pattern.kaleidoscope-mirror": 4,
       "visual.abstract-pattern.noise-texture": 15,
-      "visual.abstract-pattern.simulation-field": 10,
+      "visual.abstract-pattern.simulation-field": 11,
       "visual.abstract-pattern.tiling-voronoi": 22,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 147,
+      "visual.cosmic-sci-fi": 145,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 80,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 78,
       "visual.cosmic-sci-fi.nebula": 12,
       "visual.cosmic-sci-fi.planet-moon": 32,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 12,
-      "visual.material-object": 230,
+      "visual.material-object": 231,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.fabric-cloth": 7,
-      "visual.material-object.glass-crystal-gem": 30,
+      "visual.material-object.glass-crystal-gem": 31,
       "visual.material-object.liquid-slime-gel": 38,
       "visual.material-object.mechanical-device": 55,
       "visual.material-object.metal-pbr": 28,
@@ -57,19 +57,19 @@
       "visual.organic-character.creature-animal": 12,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 6,
-      "visual.postprocess-media": 103,
-      "visual.postprocess-media.bloom-glow": 13,
-      "visual.postprocess-media.blur-dof-bokeh": 27,
+      "visual.postprocess-media": 100,
+      "visual.postprocess-media.bloom-glow": 11,
+      "visual.postprocess-media.blur-dof-bokeh": 26,
       "visual.postprocess-media.color-tonemapping": 5,
       "visual.postprocess-media.crt-vhs-glitch": 3,
       "visual.postprocess-media.pixel-ascii-lofi": 12,
       "visual.postprocess-media.watercolor-sketch-stylization": 43,
-      "visual.ui-game-education": 116,
+      "visual.ui-game-education": 117,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
       "visual.ui-game-education.icon-interface": 7,
       "visual.ui-game-education.interaction-demo": 5,
-      "visual.ui-game-education.tutorial-reference": 47
+      "visual.ui-game-education.tutorial-reference": 48
     },
     "all_paths": {
       "technique": 9455,
@@ -129,27 +129,27 @@
       "technique.state-simulation.reaction-diffusion": 19,
       "technique.state-simulation.temporal-accumulation": 115,
       "visual": 1000,
-      "visual.abstract-pattern": 155,
+      "visual.abstract-pattern": 158,
       "visual.abstract-pattern.flow-field-lines": 11,
       "visual.abstract-pattern.fractal": 35,
-      "visual.abstract-pattern.geometry-array": 50,
-      "visual.abstract-pattern.glow-neon-abstract": 6,
+      "visual.abstract-pattern.geometry-array": 49,
+      "visual.abstract-pattern.glow-neon-abstract": 9,
       "visual.abstract-pattern.kaleidoscope-mirror": 4,
       "visual.abstract-pattern.noise-texture": 15,
-      "visual.abstract-pattern.simulation-field": 10,
+      "visual.abstract-pattern.simulation-field": 11,
       "visual.abstract-pattern.tiling-voronoi": 22,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 147,
+      "visual.cosmic-sci-fi": 145,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 80,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 78,
       "visual.cosmic-sci-fi.nebula": 12,
       "visual.cosmic-sci-fi.planet-moon": 32,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 12,
-      "visual.material-object": 230,
+      "visual.material-object": 231,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.fabric-cloth": 7,
-      "visual.material-object.glass-crystal-gem": 30,
+      "visual.material-object.glass-crystal-gem": 31,
       "visual.material-object.liquid-slime-gel": 38,
       "visual.material-object.mechanical-device": 55,
       "visual.material-object.metal-pbr": 28,
@@ -179,19 +179,19 @@
       "visual.organic-character.creature-animal": 12,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 6,
-      "visual.postprocess-media": 103,
-      "visual.postprocess-media.bloom-glow": 13,
-      "visual.postprocess-media.blur-dof-bokeh": 27,
+      "visual.postprocess-media": 100,
+      "visual.postprocess-media.bloom-glow": 11,
+      "visual.postprocess-media.blur-dof-bokeh": 26,
       "visual.postprocess-media.color-tonemapping": 5,
       "visual.postprocess-media.crt-vhs-glitch": 3,
       "visual.postprocess-media.pixel-ascii-lofi": 12,
       "visual.postprocess-media.watercolor-sketch-stylization": 43,
-      "visual.ui-game-education": 116,
+      "visual.ui-game-education": 117,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
       "visual.ui-game-education.icon-interface": 7,
       "visual.ui-game-education.interaction-demo": 5,
-      "visual.ui-game-education.tutorial-reference": 47
+      "visual.ui-game-education.tutorial-reference": 48
     }
   },
   "records": [
@@ -5597,10 +5597,11 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.cosmic-sci-fi.black-hole-gravity"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 144,
         "matched_terms": [
+          "Gargantua With HDR Bloom|Gargantua 黑洞|引力透镜黑洞|吸积盘 HDR bloom|Interstellar black hole",
           "黑洞|引力|blackhole|gravity|gravitational",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
@@ -5615,8 +5616,7 @@
           "topic:raymarching-sdf",
           "input:texture",
           "topic:texture-media",
-          "domain warp|warping|warp|域扭曲",
-          "fbm|多层噪声|octave"
+          "domain warp|warping|warp|域扭曲"
         ],
         "topics": [
           "shader-fundamentals",
@@ -12049,10 +12049,11 @@
         "technique.state-simulation.feedback-buffer",
         "visual.ui-game-education.icon-interface"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 142,
         "matched_terms": [
+          "sound - acid jam|acid jam 合成器面板|GLSL Sound pass 合成器|电子乐合成器面板|synth control panel",
           "图标|界面|UI|GUI|interface|menu|button|picker",
           "pass:sound",
           "sound pass|mainSound|合成声音",
@@ -13722,10 +13723,11 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.postprocess-media.blur-dof-bokeh"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 144,
         "matched_terms": [
+          "Analytic Motionblur 2D|解析 2D 运动模糊|swept disk motion blur|时间覆盖率拖影",
           "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
@@ -15329,8 +15331,8 @@
       "sequence": 165,
       "source_url": "https://www.shadertoy.com/view/XdlSDs",
       "document_path": "curation/01-深读源文档/逐篇分析/XdlSDs-_SIG2014_-_Total_Noob.md",
-      "primary_visual_path": "visual.postprocess-media.bloom-glow",
-      "primary_visual_label_path": "主分类/图像后处理/Bloom_Glow",
+      "primary_visual_path": "visual.abstract-pattern.glow-neon-abstract",
+      "primary_visual_label_path": "主分类/抽象与图案/发光抽象_霓虹",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.antialiasing",
@@ -15351,18 +15353,20 @@
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
-        "visual.postprocess-media.bloom-glow"
+        "visual.abstract-pattern.glow-neon-abstract"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 139,
         "matched_terms": [
-          "bloom|glow|辉光|光晕",
+          "[SIG2014] - Total Noob|Total Noob|极坐标色相环|彩色光环|polar hue ring|beginner glow ring",
+          "发光抽象|霓虹|glow|neon|abstract|orb|vortex",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "noise|simplex|perlin|value noise|噪声",
           "topic:procedural-noise",
-          "antialias|AA|FXAA|抗锯齿"
+          "antialias|AA|FXAA|抗锯齿",
+          "bloom|glow|辉光|光晕"
         ],
         "topics": [
           "shader-fundamentals",
@@ -15395,8 +15399,8 @@
       "sequence": 166,
       "source_url": "https://www.shadertoy.com/view/3tBGRm",
       "document_path": "curation/01-深读源文档/逐篇分析/3tBGRm-UI_noise_halo.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.abstract-pattern.glow-neon-abstract",
+      "primary_visual_label_path": "主分类/抽象与图案/发光抽象_霓虹",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.postprocess.bloom-glow",
@@ -15414,13 +15418,13 @@
         "technique.postprocess.bloom-glow",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.abstract-pattern.glow-neon-abstract"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 124,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "[SIG2014] - Total Noob|Total Noob|极坐标色相环|彩色光环|polar hue ring|beginner glow ring",
           "noise|simplex|perlin|value noise|噪声",
           "topic:procedural-noise",
           "segment|bezier|curve|line distance|线段距离|曲线",
@@ -17809,8 +17813,8 @@
       "sequence": 193,
       "source_url": "https://www.shadertoy.com/view/tdjfDR",
       "document_path": "curation/01-深读源文档/逐篇分析/tdjfDR-Traced_Tunnel.md",
-      "primary_visual_path": "visual.postprocess-media.blur-dof-bokeh",
-      "primary_visual_label_path": "主分类/图像后处理/模糊_景深_散景",
+      "primary_visual_path": "visual.material-object.glass-crystal-gem",
+      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -17858,13 +17862,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.multi-pass",
-        "visual.postprocess-media.blur-dof-bokeh"
+        "visual.material-object.glass-crystal-gem"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 124,
         "matched_terms": [
-          "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
+          "Traced Tunnel|反射方形隧道|玻璃砖隧道|粗糙反射隧道|reflective tunnel",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "topic:path-tracing",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
@@ -18113,10 +18117,11 @@
         "technique.runtime.complete-preview",
         "visual.abstract-pattern.fractal"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 144,
         "matched_terms": [
+          "Menger Journey|Menger 海绵建筑|Menger/KIFS 分形飞行|分形城市旅程|Menger sponge journey",
           "分形|fractal|mandel|julia|menger|apollonian|kleinian",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
@@ -18266,8 +18271,8 @@
       "sequence": 198,
       "source_url": "https://www.shadertoy.com/view/dsGBzW",
       "document_path": "curation/01-深读源文档/逐篇分析/dsGBzW-Screen_Space_Horizon_GI.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.media-input.keyboard",
         "technique.postprocess.tonemapping",
@@ -18303,13 +18308,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.abstract-pattern.geometry-array"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.45,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 124,
         "matched_terms": [
-          "fallback:default-visual",
+          "Screen Space Horizon GI|GI 算法验证房间|暗室内测试场景|彩色发光面测试房间|screen-space GI room|horizon bitmask visualizer",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -19460,10 +19465,11 @@
         "technique.runtime.keyboard-mouse",
         "visual.postprocess-media.blur-dof-bokeh"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 144,
         "matched_terms": [
+          "Bokeh disc|黄金角圆盘散景|圆盘 bokeh|golden-angle bokeh|bokeh gather blur",
           "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
@@ -19812,8 +19818,8 @@
       "sequence": 215,
       "source_url": "https://www.shadertoy.com/view/MdSczK",
       "document_path": "curation/01-深读源文档/逐篇分析/MdSczK-Multistep_Fluid_Simulation.md",
-      "primary_visual_path": "visual.abstract-pattern.glow-neon-abstract",
-      "primary_visual_label_path": "主分类/抽象与图案/发光抽象_霓虹",
+      "primary_visual_path": "visual.abstract-pattern.simulation-field",
+      "primary_visual_label_path": "主分类/抽象与图案/模拟场可视化",
       "secondary_paths": [
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
@@ -19837,13 +19843,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.abstract-pattern.glow-neon-abstract"
+        "visual.abstract-pattern.simulation-field"
       ],
-      "confidence": 0.66,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 15,
+        "visual_score": 124,
         "matched_terms": [
-          "发光抽象|霓虹|glow|neon|abstract|orb|vortex",
+          "Multistep Fluid Simulation|二维不可压流体|压力投影流体|条纹密度尾流|fluid solver test",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -19896,8 +19902,8 @@
       "sequence": 216,
       "source_url": "https://www.shadertoy.com/view/WdK3Dz",
       "document_path": "curation/01-深读源文档/逐篇分析/WdK3Dz-NEON_LOVE.md",
-      "primary_visual_path": "visual.postprocess-media.bloom-glow",
-      "primary_visual_label_path": "主分类/图像后处理/Bloom_Glow",
+      "primary_visual_path": "visual.abstract-pattern.glow-neon-abstract",
+      "primary_visual_label_path": "主分类/抽象与图案/发光抽象_霓虹",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -19921,12 +19927,14 @@
         "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
         "technique.runtime.complete-preview",
-        "visual.postprocess-media.bloom-glow"
+        "visual.abstract-pattern.glow-neon-abstract"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 139,
         "matched_terms": [
+          "NEON LOVE|霓虹心形|Bezier 霓虹|粉蓝心形笔划|neon heart",
+          "发光抽象|霓虹|glow|neon|abstract|orb|vortex",
           "bloom|glow|辉光|光晕",
           "topic:postprocessing",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -51674,8 +51682,8 @@
       "sequence": 579,
       "source_url": "https://www.shadertoy.com/view/ctd3Rl",
       "document_path": "curation/01-深读源文档/逐篇分析/ctd3Rl-AI_not_included.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.abstract-pattern.glow-neon-abstract",
+      "primary_visual_label_path": "主分类/抽象与图案/发光抽象_霓虹",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -51714,13 +51722,14 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.abstract-pattern.glow-neon-abstract"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 139,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "NEON LOVE|霓虹心形|Bezier 霓虹|粉蓝心形笔划|neon heart",
+          "发光抽象|霓虹|glow|neon|abstract|orb|vortex",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "antialias|AA|FXAA|抗锯齿",
           "topic:postprocessing",

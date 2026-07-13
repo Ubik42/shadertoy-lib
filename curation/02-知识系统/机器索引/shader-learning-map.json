@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:22:34.789Z",
+  "generated_at": "2026-07-13T10:25:40.292Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -22357,7 +22357,7 @@
         "写一个随时间变化的调色函数",
         "把画面拆成前景/背景两层"
       ],
-      "visual_category": "主分类/图像后处理/Bloom_Glow",
+      "visual_category": "主分类/抽象与图案/发光抽象_霓虹",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/抗锯齿",
@@ -22369,21 +22369,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
           {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
@@ -22403,6 +22388,16 @@
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           },
           {
             "chapter": "foundation.reading-debugging",
@@ -22428,6 +22423,11 @@
             "chapter": "composition.large-scene-organization",
             "score": 10,
             "reason": "文本强调完整场景组织"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
           }
         ],
         "manual_reasons": [
@@ -22489,7 +22489,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/抽象与图案/发光抽象_霓虹",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/后处理/Bloom_Glow",
@@ -22537,11 +22537,6 @@
           },
           {
             "chapter": "natural.fire-energy",
-            "score": 20,
-            "reason": "主分类是能量/等离子"
-          },
-          {
-            "chapter": "natural.fire-energy",
             "score": 14,
             "reason": "文本强调发光能量"
           },
@@ -22559,6 +22554,11 @@
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 10,
+            "reason": "文本强调完整场景组织"
           }
         ],
         "manual_reasons": [
@@ -26184,7 +26184,7 @@
         "给水面加 Fresnel",
         "做 RGB 色散对比"
       ],
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -26212,11 +26212,6 @@
           },
           {
             "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
             "score": 15,
             "reason": "技术是后处理"
           },
@@ -26229,6 +26224,26 @@
             "chapter": "material.postprocess-color",
             "score": 14,
             "reason": "文本强调后处理"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -26249,21 +26264,6 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "material.pbr-brdf",
-            "score": 5,
-            "reason": "真实感渲染 topic"
           }
         ],
         "manual_reasons": [
@@ -26868,7 +26868,7 @@
         "比较硬阴影和软阴影",
         "写一个 AO 近似"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/音视频与输入/键盘",
         "技术实现/后处理/色调映射",
@@ -29181,7 +29181,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/抽象与图案/发光抽象_霓虹",
+      "visual_category": "主分类/抽象与图案/模拟场可视化",
       "technique_paths": [
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
@@ -29313,7 +29313,7 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/图像后处理/Bloom_Glow",
+      "visual_category": "主分类/抽象与图案/发光抽象_霓虹",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -29326,31 +29326,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
           {
             "chapter": "foundation.shaping-2d",
             "score": 6,
@@ -29372,6 +29347,26 @@
             "reason": "文本强调 2D/形状"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -29385,6 +29380,11 @@
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
           }
         ],
         "manual_reasons": [
@@ -78350,7 +78350,7 @@
         "用曲线距离生成电弧",
         "写一个极光帘幕"
       ],
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/抽象与图案/发光抽象_霓虹",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
