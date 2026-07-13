@@ -48,6 +48,7 @@
 | 水体与海面 | [打开](technical-clusters/water-ocean.md) |
 | SDF 基元、布尔组合与 Raymarching | [打开](technical-clusters/sdf-composition.md) |
 | 空间重复、镜像折叠与分形距离估计 | [打开](technical-clusters/space-repetition-folding.md) |
+| 体素、DDA、网格遍历与离散空间 | [打开](technical-clusters/voxel-grid.md) |
 | 反射、折射、Fresnel 与透明材质 | [打开](technical-clusters/reflection-refraction.md) |
 | PBR、BRDF、面积光与路径采样 | [打开](technical-clusters/pbr-brdf.md) |
 | Bloom、景深、运动模糊与风格化后期 | [打开](technical-clusters/postprocess-color.md) |

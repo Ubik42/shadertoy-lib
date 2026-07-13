@@ -69,6 +69,7 @@
 9. `04-natural/02-terrain-landscape.md` 和 `02-geometry/04-heightfield-tracing.md` -> `technical-clusters/terrain-heightfield.md`
 10. `03-material/05-postprocess-color.md` -> `technical-clusters/postprocess-color.md`
 11. `02-geometry/03-space-repetition-folding.md` -> `technical-clusters/space-repetition-folding.md`
+12. `02-geometry/05-voxel-grid.md` -> `technical-clusters/voxel-grid.md`
 
 ## 阶段 3：标签置信度分层
 
@@ -154,6 +155,6 @@
 
 1. 完成阶段 1 的 `00-glsl-primer`。
 2. 把 primer 入口接入教学手册、用户阅读入口和生成脚本。
-3. 继续补体素网格、纹理媒体等技术簇。
+3. 继续补纹理媒体等技术簇。
 4. 回到 `ssjyWc` 批次继续逐条补深读展示段落。
 5. 做前端学习卡片和同类差异表。

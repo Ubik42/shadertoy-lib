@@ -684,6 +684,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     keywords: ['geometry.space-repetition-folding', 'space-repetition-folding', '空间重复', '镜像', '折叠', '分形', 'fractal', 'folding', 'repeat', 'repetition', 'menger', 'mandelbulb', 'julia', 'kifs', 'ifs', 'orbit trap', 'kaleidoscope', 'tiling', 'poincare', 'coxeter', 'droste', 'portal', 'polyhedral', 'icosahedron'],
   },
   {
+    label: '体素/DDA/网格遍历',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/voxel-grid.md',
+    keywords: ['geometry.voxel-grid', 'voxel-grid', '体素', '网格遍历', '离散空间', 'dda', 'voxel', 'voxel dda', 'grid traversal', 'raycasting', 'raycaster', 'cell boundary', 'cell traversal', 'branchless', 'minecraft', 'cubemap volume', 'packed volume', 'voxel cone tracing', 'minmax', 'quadtree', 'octree'],
+  },
+  {
     label: '透明/折射/Fresnel',
     href: '/curation/knowledge/teaching-manual/technical-clusters/reflection-refraction.md',
     keywords: ['material.reflection-refraction-fresnel', 'reflection-refraction-fresnel', '反射', '折射', '透明', '玻璃', '晶体', 'fresnel', 'reflection', 'refraction', 'glass', 'crystal'],
