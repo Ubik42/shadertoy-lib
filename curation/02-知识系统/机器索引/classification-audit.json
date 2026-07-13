@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:35:26.919Z",
+  "generated_at": "2026-07-13T10:37:42.111Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -10,11 +10,11 @@
   "total": 1000,
   "issue_counts": {
     "thin-manual-reason": 46,
-    "low-visual-confidence": 163,
+    "low-visual-confidence": 151,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74,
-    "learning-visual-hard-mismatch": 40
+    "learning-visual-hard-mismatch": 39
   },
   "records": [
     {
@@ -5664,7 +5664,7 @@
       "name": "Julia - Quaternion 1",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/抽象与图案/分形",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "advanced",
@@ -6467,8 +6467,8 @@
       "name": "Shaderdough fairy",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/生物与角色/人物_人脸",
-      "visual_confidence": 0.82,
+      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 89,
@@ -8765,20 +8765,13 @@
       "name": "Shaderdough",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/图像后处理/色彩校正_Tone Mapping",
-      "visual_confidence": 0.68,
+      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.68，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 507,
@@ -8856,20 +8849,13 @@
       "name": "Bezier - Signed Distance",
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 512,
@@ -8877,20 +8863,13 @@
       "name": "Refraction + post proc",
       "primary_chapter": "material.reflection-refraction-fresnel",
       "primary_chapter_title": "反射、折射、Fresnel 与玻璃/水/晶体",
-      "visual_category": "主分类/图像后处理/Bloom_Glow",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 513,
@@ -9034,20 +9013,13 @@
       "name": "Maze Lattice",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 520,
@@ -9146,19 +9118,13 @@
       "name": "Terminator",
       "primary_chapter": "composition.remake-demoscene",
       "primary_chapter_title": "复刻、致敬、完整 demo 与工程案例",
-      "visual_category": "主分类/图像后处理/CRT_VHS_故障艺术",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/生物与角色/人物_人脸",
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
       "priority": 93,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        },
         {
           "code": "review-queue-runtime-risk",
           "severity": "P2",
@@ -9541,20 +9507,13 @@
       "name": "Puffy",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/生物与角色/动物_怪物",
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 550,
@@ -9562,26 +9521,13 @@
       "name": "Fake glints",
       "primary_chapter": "material.pbr-brdf",
       "primary_chapter_title": "PBR、BRDF、粗糙度与金属度",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "PBR 章节通常应落在材质物体、光照材质或教学技法视觉类。 当前视觉主类：主分类/抽象与图案/几何阵列"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 551,
@@ -9625,19 +9571,12 @@
       "primary_chapter": "geometry.voxel-grid",
       "primary_chapter_title": "体素、网格遍历与离散空间",
       "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 554,
@@ -9730,19 +9669,12 @@
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
       "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "advanced",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 560,
@@ -9750,20 +9682,13 @@
       "name": "Filtered grid (box, 2D)",
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 561,
@@ -9820,20 +9745,13 @@
       "name": "Alexander horned sphere zoom",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/抽象与图案/分形",
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 565,
@@ -9842,19 +9760,12 @@
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
       "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 566,

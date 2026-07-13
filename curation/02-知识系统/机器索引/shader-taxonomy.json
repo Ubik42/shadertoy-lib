@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:35:15.364Z",
+  "generated_at": "2026-07-13T10:37:31.217Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
   "total": 1000,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 145,
+      "visual.abstract-pattern": 146,
       "visual.abstract-pattern.flow-field-lines": 11,
-      "visual.abstract-pattern.fractal": 33,
-      "visual.abstract-pattern.geometry-array": 42,
+      "visual.abstract-pattern.fractal": 34,
+      "visual.abstract-pattern.geometry-array": 43,
       "visual.abstract-pattern.glow-neon-abstract": 9,
       "visual.abstract-pattern.kaleidoscope-mirror": 4,
       "visual.abstract-pattern.noise-texture": 13,
       "visual.abstract-pattern.simulation-field": 12,
-      "visual.abstract-pattern.tiling-voronoi": 19,
+      "visual.abstract-pattern.tiling-voronoi": 18,
       "visual.abstract-pattern.topology-4d": 2,
       "visual.cosmic-sci-fi": 145,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
@@ -24,10 +24,10 @@
       "visual.cosmic-sci-fi.planet-moon": 32,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 12,
-      "visual.material-object": 231,
+      "visual.material-object": 232,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.fabric-cloth": 7,
-      "visual.material-object.glass-crystal-gem": 33,
+      "visual.material-object.glass-crystal-gem": 34,
       "visual.material-object.liquid-slime-gel": 37,
       "visual.material-object.mechanical-device": 55,
       "visual.material-object.metal-pbr": 27,
@@ -52,24 +52,24 @@
       "visual.nature.water.ocean-sea": 34,
       "visual.nature.water.rain-droplets": 2,
       "visual.nature.water.river-lake": 5,
-      "visual.organic-character": 77,
+      "visual.organic-character": 78,
       "visual.organic-character.cell-biological": 50,
-      "visual.organic-character.creature-animal": 16,
+      "visual.organic-character.creature-animal": 17,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 6,
-      "visual.postprocess-media": 89,
-      "visual.postprocess-media.bloom-glow": 11,
-      "visual.postprocess-media.blur-dof-bokeh": 21,
-      "visual.postprocess-media.color-tonemapping": 5,
-      "visual.postprocess-media.crt-vhs-glitch": 3,
-      "visual.postprocess-media.pixel-ascii-lofi": 5,
+      "visual.postprocess-media": 84,
+      "visual.postprocess-media.bloom-glow": 10,
+      "visual.postprocess-media.blur-dof-bokeh": 20,
+      "visual.postprocess-media.color-tonemapping": 4,
+      "visual.postprocess-media.crt-vhs-glitch": 2,
+      "visual.postprocess-media.pixel-ascii-lofi": 4,
       "visual.postprocess-media.watercolor-sketch-stylization": 44,
-      "visual.ui-game-education": 138,
+      "visual.ui-game-education": 140,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
       "visual.ui-game-education.icon-interface": 7,
       "visual.ui-game-education.interaction-demo": 5,
-      "visual.ui-game-education.tutorial-reference": 69
+      "visual.ui-game-education.tutorial-reference": 71
     },
     "all_paths": {
       "technique": 9455,
@@ -129,15 +129,15 @@
       "technique.state-simulation.reaction-diffusion": 19,
       "technique.state-simulation.temporal-accumulation": 115,
       "visual": 1000,
-      "visual.abstract-pattern": 145,
+      "visual.abstract-pattern": 146,
       "visual.abstract-pattern.flow-field-lines": 11,
-      "visual.abstract-pattern.fractal": 33,
-      "visual.abstract-pattern.geometry-array": 42,
+      "visual.abstract-pattern.fractal": 34,
+      "visual.abstract-pattern.geometry-array": 43,
       "visual.abstract-pattern.glow-neon-abstract": 9,
       "visual.abstract-pattern.kaleidoscope-mirror": 4,
       "visual.abstract-pattern.noise-texture": 13,
       "visual.abstract-pattern.simulation-field": 12,
-      "visual.abstract-pattern.tiling-voronoi": 19,
+      "visual.abstract-pattern.tiling-voronoi": 18,
       "visual.abstract-pattern.topology-4d": 2,
       "visual.cosmic-sci-fi": 145,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
@@ -146,10 +146,10 @@
       "visual.cosmic-sci-fi.planet-moon": 32,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 12,
-      "visual.material-object": 231,
+      "visual.material-object": 232,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.fabric-cloth": 7,
-      "visual.material-object.glass-crystal-gem": 33,
+      "visual.material-object.glass-crystal-gem": 34,
       "visual.material-object.liquid-slime-gel": 37,
       "visual.material-object.mechanical-device": 55,
       "visual.material-object.metal-pbr": 27,
@@ -174,24 +174,24 @@
       "visual.nature.water.ocean-sea": 34,
       "visual.nature.water.rain-droplets": 2,
       "visual.nature.water.river-lake": 5,
-      "visual.organic-character": 77,
+      "visual.organic-character": 78,
       "visual.organic-character.cell-biological": 50,
-      "visual.organic-character.creature-animal": 16,
+      "visual.organic-character.creature-animal": 17,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 6,
-      "visual.postprocess-media": 89,
-      "visual.postprocess-media.bloom-glow": 11,
-      "visual.postprocess-media.blur-dof-bokeh": 21,
-      "visual.postprocess-media.color-tonemapping": 5,
-      "visual.postprocess-media.crt-vhs-glitch": 3,
-      "visual.postprocess-media.pixel-ascii-lofi": 5,
+      "visual.postprocess-media": 84,
+      "visual.postprocess-media.bloom-glow": 10,
+      "visual.postprocess-media.blur-dof-bokeh": 20,
+      "visual.postprocess-media.color-tonemapping": 4,
+      "visual.postprocess-media.crt-vhs-glitch": 2,
+      "visual.postprocess-media.pixel-ascii-lofi": 4,
       "visual.postprocess-media.watercolor-sketch-stylization": 44,
-      "visual.ui-game-education": 138,
+      "visual.ui-game-education": 140,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
       "visual.ui-game-education.icon-interface": 7,
       "visual.ui-game-education.interaction-demo": 5,
-      "visual.ui-game-education.tutorial-reference": 69
+      "visual.ui-game-education.tutorial-reference": 71
     }
   },
   "records": [
@@ -29436,8 +29436,8 @@
       "sequence": 322,
       "source_url": "https://www.shadertoy.com/view/MsfGRr",
       "document_path": "curation/01-深读源文档/逐篇分析/MsfGRr-Julia_-_Quaternion_1.md",
-      "primary_visual_path": "visual.material-object.metal-pbr",
-      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
+      "primary_visual_path": "visual.abstract-pattern.fractal",
+      "primary_visual_label_path": "主分类/抽象与图案/分形",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -29464,13 +29464,14 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
-        "visual.material-object.metal-pbr"
+        "visual.abstract-pattern.fractal"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 144,
         "matched_terms": [
-          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
+          "Julia - Quaternion 3|四元数 Julia 分形|quaternion Julia sculpture|orbit trap Julia|受限授权分形雕塑",
+          "分形|fractal|mandel|julia|menger|apollonian|kleinian",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -33722,8 +33723,8 @@
       "sequence": 372,
       "source_url": "https://www.shadertoy.com/view/4lGyW1",
       "document_path": "curation/01-深读源文档/逐篇分析/4lGyW1-Shaderdough_fairy.md",
-      "primary_visual_path": "visual.organic-character.human-face",
-      "primary_visual_label_path": "主分类/生物与角色/人物_人脸",
+      "primary_visual_path": "visual.abstract-pattern.geometry-array",
+      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.bloom-glow",
@@ -33750,13 +33751,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.state-simulation.temporal-accumulation",
-        "visual.organic-character.human-face"
+        "visual.abstract-pattern.geometry-array"
       ],
-      "confidence": 0.82,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 124,
         "matched_terms": [
-          "人物|人脸|人头|human|person|face|head|portrait|girl|boy",
+          "Shaderdough|彩色二十面体面团|icosahedron folding dough|拓扑扭转多面体|soft polyhedron sculpture",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -45510,8 +45511,8 @@
       "sequence": 506,
       "source_url": "https://www.shadertoy.com/view/4tc3WB",
       "document_path": "curation/01-深读源文档/逐篇分析/4tc3WB-Shaderdough.md",
-      "primary_visual_path": "visual.postprocess-media.color-tonemapping",
-      "primary_visual_label_path": "主分类/图像后处理/色彩校正_Tone Mapping",
+      "primary_visual_path": "visual.abstract-pattern.geometry-array",
+      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -45538,13 +45539,14 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
-        "visual.postprocess-media.color-tonemapping"
+        "visual.abstract-pattern.geometry-array"
       ],
-      "confidence": 0.68,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 16,
+        "visual_score": 138,
         "matched_terms": [
-          "色彩校正|调色|tonemap|tonemap|color grading|ACES|gamma",
+          "Shaderdough|彩色二十面体面团|icosahedron folding dough|拓扑扭转多面体|soft polyhedron sculpture",
+          "几何阵列|几何|geometry|lattice|grid|array|polyhedron|primitive",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -45930,8 +45932,8 @@
       "sequence": 511,
       "source_url": "https://www.shadertoy.com/view/ltXSDB",
       "document_path": "curation/01-深读源文档/逐篇分析/ltXSDB-Bezier_-_Signed_Distance.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.curve-segment",
@@ -45955,13 +45957,13 @@
         "technique.media-input.mouse",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.abstract-pattern.geometry-array"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.45,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 124,
         "matched_terms": [
-          "fallback:default-visual",
+          "Bezier - Signed Distance|二次 Bezier SDF|Bezier signed distance|曲线等距线教学|closest point cubic roots",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -45997,8 +45999,8 @@
       "sequence": 512,
       "source_url": "https://www.shadertoy.com/view/flGyDd",
       "document_path": "curation/01-深读源文档/逐篇分析/flGyDd-Refraction_post_proc.md",
-      "primary_visual_path": "visual.postprocess-media.bloom-glow",
-      "primary_visual_label_path": "主分类/图像后处理/Bloom_Glow",
+      "primary_visual_path": "visual.material-object.glass-crystal-gem",
+      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.bloom-glow",
@@ -46031,17 +46033,18 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.state-simulation.multi-pass",
-        "visual.postprocess-media.bloom-glow"
+        "visual.material-object.glass-crystal-gem"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 124,
         "matched_terms": [
-          "bloom|glow|辉光|光晕",
+          "Refraction + post proc|透明玻璃环|实时 SDF 折射|Beer 吸收玻璃|refractive torus sphere",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "RGB shift|chromatic|色散|色差",
           "topic:postprocessing",
+          "bloom|glow|辉光|光晕",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
@@ -46652,8 +46655,8 @@
       "sequence": 519,
       "source_url": "https://www.shadertoy.com/view/llGGzh",
       "document_path": "curation/01-深读源文档/逐篇分析/llGGzh-Maze_Lattice.md",
-      "primary_visual_path": "visual.abstract-pattern.tiling-voronoi",
-      "primary_visual_label_path": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "primary_visual_path": "visual.abstract-pattern.geometry-array",
+      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.tonemapping",
@@ -46683,13 +46686,14 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.state-simulation.cloth-softbody",
-        "visual.abstract-pattern.tiling-voronoi"
+        "visual.abstract-pattern.geometry-array"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 138,
         "matched_terms": [
-          "平铺|truchet|voronoi|tiling|tiles|cellular|hex",
+          "Maze Lattice|三维迷宫晶格|随机方管 lattice|maze lattice tunnel|hex Truchet lattice",
+          "几何阵列|几何|geometry|lattice|grid|array|polyhedron|primitive",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -47170,8 +47174,8 @@
       "sequence": 526,
       "source_url": "https://www.shadertoy.com/view/MdSXzG",
       "document_path": "curation/01-深读源文档/逐篇分析/MdSXzG-Terminator.md",
-      "primary_visual_path": "visual.postprocess-media.crt-vhs-glitch",
-      "primary_visual_label_path": "主分类/图像后处理/CRT_VHS_故障艺术",
+      "primary_visual_path": "visual.organic-character.human-face",
+      "primary_visual_label_path": "主分类/生物与角色/人物_人脸",
       "secondary_paths": [
         "technique.media-input.sound-pass",
         "technique.media-input.texture-sampling",
@@ -47204,13 +47208,13 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.postprocess-media.crt-vhs-glitch"
+        "visual.organic-character.human-face"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 124,
         "matched_terms": [
-          "CRT|VHS|VCR|故障|glitch|scanline|old screen|rgb shift",
+          "Terminator|终结者半脸|红眼半脸肖像|Terminator portrait|compressed portrait",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "CRT|glitch|scanline|VHS|VCR|故障|扫描线",
@@ -49131,8 +49135,8 @@
       "sequence": 549,
       "source_url": "https://www.shadertoy.com/view/ltdyDl",
       "document_path": "curation/01-深读源文档/逐篇分析/ltdyDl-Puffy.md",
-      "primary_visual_path": "visual.abstract-pattern.fractal",
-      "primary_visual_label_path": "主分类/抽象与图案/分形",
+      "primary_visual_path": "visual.organic-character.creature-animal",
+      "primary_visual_label_path": "主分类/生物与角色/动物_怪物",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -49177,13 +49181,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.abstract-pattern.fractal"
+        "visual.organic-character.creature-animal"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 124,
         "matched_terms": [
-          "分形|fractal|mandel|julia|menger|apollonian|kleinian",
+          "Puffy|SDF 河豚角色|卡通河豚|pufferfish creature|underwater pufferfish",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "sound pass|mainSound|合成声音",
@@ -49232,8 +49236,8 @@
       "sequence": 550,
       "source_url": "https://www.shadertoy.com/view/Md2Xzm",
       "document_path": "curation/01-深读源文档/逐篇分析/Md2Xzm-Fake_glints.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -49272,13 +49276,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.abstract-pattern.geometry-array"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.45,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 124,
         "matched_terms": [
-          "fallback:default-visual",
+          "Fake glints|伪微闪材质|珠光亮片材质|noisy anisotropic highlights|fake glints material",
           "cubemap|环境贴图",
           "input:cubemap",
           "input:texture",
@@ -49487,11 +49491,11 @@
         "technique.runtime.complete-preview",
         "visual.abstract-pattern.geometry-array"
       ],
-      "confidence": 0.45,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 124,
         "matched_terms": [
-          "fallback:default-visual",
+          "A lot of spheres|大量球体 DDA|规则网格球场|grid-accelerated sphere field|moving sphere lights",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "topic:path-tracing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -50029,10 +50033,11 @@
         "technique.state-simulation.multi-pass",
         "visual.postprocess-media.blur-dof-bokeh"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 144,
         "matched_terms": [
+          "Three Pass DOF Example|三 pass 景深|defocus alpha|multi-pass DOF blur|反射球景深测试场",
           "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
@@ -50084,8 +50089,8 @@
       "sequence": 560,
       "source_url": "https://www.shadertoy.com/view/XtBfzz",
       "document_path": "curation/01-深读源文档/逐篇分析/XtBfzz-Filtered_grid_box_2D_.md",
-      "primary_visual_path": "visual.postprocess-media.pixel-ascii-lofi",
-      "primary_visual_label_path": "主分类/图像后处理/像素_ASCII_低保真",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -50115,13 +50120,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.postprocess-media.pixel-ascii-lofi"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 124,
         "matched_terms": [
-          "像素|ASCII|低保真|pixel|ascii|lofi|8bit|8-bit",
+          "Filtered grid (box, 2D)|程序网格过滤|box filtered grid|ray differentials grid|解析抗锯齿网格",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -50457,8 +50462,8 @@
       "sequence": 564,
       "source_url": "https://www.shadertoy.com/view/ttyGzW",
       "document_path": "curation/01-深读源文档/逐篇分析/ttyGzW-Alexander_horned_sphere_zoom.md",
-      "primary_visual_path": "visual.postprocess-media.blur-dof-bokeh",
-      "primary_visual_label_path": "主分类/图像后处理/模糊_景深_散景",
+      "primary_visual_path": "visual.abstract-pattern.fractal",
+      "primary_visual_label_path": "主分类/抽象与图案/分形",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -50497,13 +50502,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.multi-pass",
-        "visual.postprocess-media.blur-dof-bokeh"
+        "visual.abstract-pattern.fractal"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 124,
         "matched_terms": [
-          "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
+          "Alexander horned sphere zoom|Alexander 角球体|递归角球体缩放|recursive horned sphere|bit stack topology",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
@@ -50601,10 +50606,11 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.abstract-pattern.fractal"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 144,
         "matched_terms": [
+          "Julia - Quaternion 3|四元数 Julia 分形|quaternion Julia sculpture|orbit trap Julia|受限授权分形雕塑",
           "分形|fractal|mandel|julia|menger|apollonian|kleinian",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
@@ -50619,8 +50625,7 @@
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf"
+          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
         ],
         "topics": [
           "shader-fundamentals",

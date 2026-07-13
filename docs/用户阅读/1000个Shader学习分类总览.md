@@ -1,6 +1,6 @@
 # 1000 个 Shader 学习分类总览
 
-生成时间：2026-07-13T10:35:26.908Z
+生成时间：2026-07-13T10:37:42.099Z
 
 这份文档是给人看的单文件学习分类一览。每个 shader 只出现一次，按“学习阶段 -> 学习章节 -> shader”组织；它比按热度排序的附录更适合检查分类是否合理。
 
@@ -79,11 +79,11 @@
 | 479 | Smooth Voronoi Contours | 平滑 Voronoi 等值线示例 | 3/教程/91 | 生物与角色/细胞_血管_有机结构 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sdXDX-Smooth_Voronoi_Contours.md) |
 | 486 | cube wave 3 | 极简的线框立方体波 | 1/教程/86 | 自然与环境/水体/海面_海浪 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lcSGDD-cube_wave_3.md) |
 | 487 | Jeweled Vortex | 以复平面/极坐标幂变换为核心的 2D 数学漩涡 | 3/核心/88 | 材质与物体/玻璃_水晶_宝石 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/fdjfDc-Jeweled_Vortex.md) |
-| 511 | Bezier - Signed Distance | 二次 Bezier SDF 的教学实现 | 3/教程/96 | 抽象与图案/几何阵列 | 6 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltXSDB-Bezier_-_Signed_Distance.md) |
+| 511 | Bezier - Signed Distance | 二次 Bezier SDF 的教学实现 | 3/教程/96 | UI_游戏_教学/教程_技法图鉴 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltXSDB-Bezier_-_Signed_Distance.md) |
 | 522 | Isometric City 2.5D | 纯 2D 片元实现的等距城市 | 4/核心/91 | 材质与物体/建筑_城市_室内 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MljXzz-Isometric_City_2.5D.md) |
 | 552 | Waves | 极简发光波形 shader | 1/案例/86 | 自然与环境/水体/海面_海浪 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dsGzH-Waves.md) |
 | 558 | Cyberspace data warehouse | hex grid 到等距 cube 的赛博数据仓库 shader | 3/核心/90 | 生物与角色/细胞_血管_有机结构 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/NlK3Wt-Cyberspace_data_warehouse.md) |
-| 560 | Filtered grid (box, 2D) | 解析抗锯齿程序化网格教学 shader | 3/教程/96 | 图像后处理/像素_ASCII_低保真 | 8 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtBfzz-Filtered_grid_box_2D_.md) |
+| 560 | Filtered grid (box, 2D) | 解析抗锯齿程序化网格教学 shader | 3/教程/96 | UI_游戏_教学/教程_技法图鉴 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtBfzz-Filtered_grid_box_2D_.md) |
 | 586 | A Spiral of Circles | 极简螺旋圆点动画 shader | 1/教程/87 | 抽象与图案/几何阵列 | 4 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Md2yWR-A_Spiral_of_Circles.md) |
 | 587 | tiles, interesting patterns | 短小的旋转 tile pattern shader | 1/案例/86 | 抽象与图案/平铺_Truchet_Voronoi | 3 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/mdBSRt-tiles_interesting_patterns.md) |
 | 611 | 70s Melt | 正弦迭代 warp 的迷幻色场 | 2/案例/86 | 图像后处理/色彩校正_Tone Mapping | 6 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsX3zl-70s_Melt.md) |
@@ -256,10 +256,10 @@
 | 484 | tardigrade | 多 pass 的程序化水熊虫模型 | 5/参考/92 | 生物与角色/动物_怪物 | 13 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldcyW4-tardigrade.md) |
 | 490 | Metaballs - Quintic | 演示 quintic falloff 的 metaballs... | 4/进阶/92 | 材质与物体/液体_黏液_凝胶 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ld2GRz-Metaballs_-_Quintic.md) |
 | 507 | Structures | 极简 SDF 结构实验 | 2/核心/88 | 材质与物体/建筑_城市_室内 | 3 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Ms2SDc-Structures.md) |
-| 519 | Maze Lattice | 迷宫 lattice 的表面化版本 | 4/核心/91 | 抽象与图案/平铺_Truchet_Voronoi | 8 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llGGzh-Maze_Lattice.md) |
+| 519 | Maze Lattice | 迷宫 lattice 的表面化版本 | 4/核心/91 | 抽象与图案/几何阵列 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llGGzh-Maze_Lattice.md) |
 | 533 | Echeveria | SDF 多肉植物生成器 | 4/核心/91 | 生物与角色/细胞_血管_有机结构 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wlVGRz-Echeveria.md) |
 | 542 | Inside the torus | 从 torus 内壁观察的 gyroid raymarch | 3/核心/89 | 抽象与图案/几何阵列 | 6 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XcS3zK-Inside_the_torus.md) |
-| 549 | Puffy | SDF 河豚角色 shader | 5/核心/91 | 抽象与图案/分形 | 13 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltdyDl-Puffy.md) |
+| 549 | Puffy | SDF 河豚角色 shader | 5/核心/91 | 生物与角色/动物_怪物 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltdyDl-Puffy.md) |
 | 566 | Splitting DNA | 原子级 DNA 双螺旋 SDF shader | 5/参考/93 | 生物与角色/细胞_血管_有机结构 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4d2cWd-Splitting_DNA.md) |
 | 603 | 大龙猫 - Tunnel Cable | 分段随机路径隧道 runner | 3/核心/88 | 生物与角色/动物_怪物 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MfVfz3-_-_Tunnel_Cable.md) |
 | 639 | Bacterium | 显微镜风格 SDF 细菌场景 | 4/核心/90 | 抽象与图案/几何阵列 | 10 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdBSDt-Bacterium.md) |
@@ -339,9 +339,9 @@
 | 287 | Apollian with a twist | CC0 的 2D Apollonian 分形发光图 | 3/核心/88 | 抽象与图案/分形 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Wl3fzM-Apollian_with_a_twist.md) |
 | 301 | Colored lines | 把 2D IFS 折叠图案转成空间线束的 raymarch s... | 4/核心/89 | 图像后处理/模糊_景深_散景 | 9 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tsBSWD-Colored_lines.md) |
 | 318 | Monster | 受限授权的有机分形角色/雕塑 shader | 4/进阶/88 | 生物与角色/动物_怪物 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sX3R2-Monster.md) |
-| 322 | Julia - Quaternion 1 | 四元数 Julia 集 raymarch shader | 5/进阶/91 | 材质与物体/金属_PBR 材质 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsfGRr-Julia_-_Quaternion_1.md) |
+| 322 | Julia - Quaternion 1 | 四元数 Julia 集 raymarch shader | 5/进阶/91 | 抽象与图案/分形 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsfGRr-Julia_-_Quaternion_1.md) |
 | 357 | mandelbrot orbit trap periods | Mandelbrot orbit trap 周期可视化 | 3/核心/88 | 抽象与图案/分形 | 5 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Wl2Gz1-mandelbrot_orbit_trap_periods.md) |
-| 372 | Shaderdough fairy | 二十面体折叠和扭曲生成的霓虹抽象体 | 4/核心/89 | 生物与角色/人物_人脸 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4lGyW1-Shaderdough_fairy.md) |
+| 372 | Shaderdough fairy | 二十面体折叠和扭曲生成的霓虹抽象体 | 4/核心/89 | 抽象与图案/几何阵列 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4lGyW1-Shaderdough_fairy.md) |
 | 387 | Ethereal | 短代码的体积分形渲染 | 3/案例/86 | 宇宙与科幻/星云 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltB3DG-Ethereal.md) |
 | 411 | Mandelbrot - distance | Mandelbrot distance estimation 示例 | 3/教程/92 | 抽象与图案/分形 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsX3W4-Mandelbrot_-_distance.md) |
 | 432 | Planet Fall | 基于球面 Fibonacci 分布的有机星球 raymarch... | 4/核心/91 | 宇宙与科幻/行星_卫星 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lltBWB-Planet_Fall.md) |
@@ -352,11 +352,11 @@
 | 455 | Warp speed | 极简的 warp speed shader | 2/案例/88 | 宇宙与科幻/星云 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Msl3WH-Warp_speed.md) |
 | 481 | Angels | 用重复折叠 SDF 制作的群体飞翔场景 | 4/进阶/90 | 抽象与图案/分形 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lssGRM-Angels.md) |
 | 483 | It's a Question of Time | 用 Descartes configuration 生成 Ap... | 3/核心/90 | 抽象与图案/分形 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lljfRD-It_s_a_Question_of_Time.md) |
-| 506 | Shaderdough | 展示 icosahedron folding 和拓扑扭曲的 S... | 4/核心/91 | 图像后处理/色彩校正_Tone Mapping | 7 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tc3WB-Shaderdough.md) |
+| 506 | Shaderdough | 展示 icosahedron folding 和拓扑扭曲的 S... | 4/核心/91 | 抽象与图案/几何阵列 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tc3WB-Shaderdough.md) |
 | 521 | Path to the colorful infinity | 极简分形层叠飞行 shader | 2/案例/88 | 抽象与图案/分形 | 5 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WtjyzR-Path_to_the_colorful_infinity.md) |
 | 525 | Spherical polyhedra | 球面正多面体投影 demo | 3/教程/89 | 抽象与图案/平铺_Truchet_Voronoi | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dBXWD-Spherical_polyhedra.md) |
-| 564 | Alexander horned sphere zoom | 递归拓扑几何的无限缩放 shader | 5/参考/94 | 图像后处理/模糊_景深_散景 | 11 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ttyGzW-Alexander_horned_sphere_zoom.md) |
-| 565 | Julia - Quaternion 3 | 带时间重投影的四元数 Julia path tracing s... | 5/参考/94 | 抽象与图案/分形 | 12 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3tsyzl-Julia_-_Quaternion_3.md) |
+| 564 | Alexander horned sphere zoom | 递归拓扑几何的无限缩放 shader | 5/参考/94 | 抽象与图案/分形 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ttyGzW-Alexander_horned_sphere_zoom.md) |
+| 565 | Julia - Quaternion 3 | 带时间重投影的四元数 Julia path tracing s... | 5/参考/94 | 抽象与图案/分形 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3tsyzl-Julia_-_Quaternion_3.md) |
 | 567 | Escher's prentententoonstelling | Escher Droste 画廊 shader | 5/进阶/93 | 材质与物体/建筑_城市_室内 | 2 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mdf3zM-Escher_s_prentententoonstelling.md) |
 | 570 | Simplex Truchet Tubing | 四面体 simplex Truchet 管道 shader | 4/核心/92 | 材质与物体/金属_PBR 材质 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsffWj-Simplex_Truchet_Tubing.md) |
 | 574 | Linear To Hilbert | Hilbert 曲线重排可视化 shader | 3/教程/92 | 抽象与图案/几何阵列 | 3 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llGcDm-Linear_To_Hilbert.md) |
@@ -428,7 +428,7 @@
 | 265 | Descent 3D | 基于 grid marching 的程序化霓虹城市俯冲 shader | 4/核心/91 | 自然与环境/地形/山脉_峡谷 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wdfGW4-Descent_3D.md) |
 | 401 | Branchless Voxel Raycasting | branchless DDA 体素 raycaster | 3/核心/92 | 材质与物体/建筑_城市_室内 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dX3zl-Branchless_Voxel_Raycasting.md) |
 | 469 | Volumetric Stanford Bunny | 把 32 立方 Stanford Bunny 体素硬编码进 s... | 4/核心/92 | 生物与角色/动物_怪物 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdlyDs-Volumetric_Stanford_Bunny.md) |
-| 553 | A lot of spheres | 用规则网格加速的动态球体光线追踪 shader | 4/核心/92 | 抽象与图案/几何阵列 | 7 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsX3WH-A_lot_of_spheres.md) |
+| 553 | A lot of spheres | 用规则网格加速的动态球体光线追踪 shader | 4/核心/92 | 抽象与图案/几何阵列 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsX3WH-A_lot_of_spheres.md) |
 | 554 | Minecraft | 完整的程序化 Minecraft 体素渲染器 | 5/参考/96 | 自然与环境/地形/山脉_峡谷 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ds3WS-Minecraft.md) |
 | 568 | Rounded Voxels | 混合 voxel DDA 与 cell 内 SDF 的圆角体素... | 5/参考/95 | 生物与角色/细胞_血管_有机结构 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4djGWR-Rounded_Voxels.md) |
 | 600 | Inside the Matrix | 真正 3D 的 Matrix 数字雨 shader | 4/核心/91 | 材质与物体/建筑_城市_室内 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4t3BWl-Inside_the_Matrix.md) |
@@ -505,7 +505,7 @@
 | 459 | Shuffle box | 透明盒体色散实验 | 5/进阶/93 | 材质与物体/玻璃_水晶_宝石 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/7t3SW8-Shuffle_box.md) |
 | 464 | Desire Crystal | 短代码透明晶体 raymarcher | 4/案例/90 | 材质与物体/玻璃_水晶_宝石 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/flfyRS-Desire_Crystal.md) |
 | 492 | a study of glass | 多阶段玻璃折射研究 shader | 5/进阶/94 | 材质与物体/玻璃_水晶_宝石 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lttBzN-a_study_of_glass.md) |
-| 512 | Refraction + post proc | 实时 SDF 折射和后处理示例 | 4/核心/92 | 图像后处理/Bloom_Glow | 9 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/flGyDd-Refraction_post_proc.md) |
+| 512 | Refraction + post proc | 实时 SDF 折射和后处理示例 | 4/核心/92 | 材质与物体/玻璃_水晶_宝石 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/flGyDd-Refraction_post_proc.md) |
 | 607 | Multiple Transparency | 手动 ray stack 的多透明物体实验 | 5/参考/95 | 材质与物体/玻璃_水晶_宝石 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtyGWD-Multiple_Transparency.md) |
 | 609 | 2015/12/12 | 折射实验：透明 icosahedron 外壳先折射视线，折射... | 4/核心/91 | 图像后处理/色彩校正_Tone Mapping | 7 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4d3GW7-2015_12_12.md) |
 | 663 | Cloudy crystal | CC0 云晶体 shader | 4/核心/92 | 材质与物体/玻璃_水晶_宝石 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/fdlSDl-Cloudy_crystal.md) |
@@ -537,7 +537,7 @@
 | 426 | GLSL smallpt | GLSL 版 smallpt path tracer | 4/进阶/95 | UI_游戏_教学/教程_技法图鉴 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sfGDB-GLSL_smallpt.md) |
 | 477 | Path Tracer MIS (progressive) | 本地截图是黑屏，只显示画布边框和预览遮罩 | 5/参考/96 | UI_游戏_教学/教程_技法图鉴 | 15 | P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsXfz4-Path_Tracer_MIS_progressive_.md) |
 | 515 | Spectral Path Tracer Test | Shadertoy 上的光谱路径追踪实验 | 5/参考/97 | 材质与物体/玻璃_水晶_宝石 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4s3cRr-Spectral_Path_Tracer_Test.md) |
-| 550 | Fake glints | 伪 glints 材质 demo | 4/核心/92 | 抽象与图案/几何阵列 | 11 | P2:视觉主分类低置信度；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Md2Xzm-Fake_glints.md) |
+| 550 | Fake glints | 伪 glints 材质 demo | 4/核心/92 | 材质与物体/金属_PBR 材质 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Md2Xzm-Fake_glints.md) |
 | 640 | Path tracing cornellbox with MIS | Cornell Box MIS 路径追踪 shader | 4/进阶/96 | 材质与物体/建筑_城市_室内 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4lfcDr-Path_tracing_cornellbox_with_MIS.md) |
 | 656 | Path Tracing (Disney BSDF) | Disney BSDF 茶具 path tracing shader | 5/参考/97 | 材质与物体/建筑_城市_室内 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Dtl3WS-Path_Tracing_Disney_BSDF_.md) |
 | 700 | Pseudo Realtime Path Tracing | Pseudo Realtime Path Tracing 可作... | 5/参考/94 | 抽象与图案/平铺_Truchet_Voronoi | 14 | P2:视觉主分类低置信度；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ssycDR-Pseudo_Realtime_Path_Tracing.md) |
@@ -599,7 +599,7 @@
 | 505 | [SH16B]Escape | 高速隧道逃离场景 | 4/核心/90 | 材质与物体/建筑_城市_室内 | 14 | P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4lcGWr-_SH16B_Escape.md) |
 | 513 | edge glow | 视频后处理边缘发光 shader | 2/教程/89 | 图像后处理/Bloom_Glow | 8 | P3:视觉主分类低置信度；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mdf3zr-edge_glow.md) |
 | 514 | mpeg artifacts | 视频故障后处理 shader | 2/核心/88 | 图像后处理/CRT_VHS_故障艺术 | 10 | P3:视觉主分类低置信度；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Md2GDw-mpeg_artifacts.md) |
-| 559 | Three Pass DOF Example | 多 pass 景深示例 | 4/进阶/93 | 图像后处理/模糊_景深_散景 | 9 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsG3Dz-Three_Pass_DOF_Example.md) |
+| 559 | Three Pass DOF Example | 多 pass 景深示例 | 4/进阶/93 | 图像后处理/模糊_景深_散景 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsG3Dz-Three_Pass_DOF_Example.md) |
 | 561 | when voxels wed pixels | 把 SDF、体素 DDA 和图像排线结合的 shader | 5/核心/92 | 图像后处理/水彩_素描_风格化 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsKfRw-when_voxels_wed_pixels.md) |
 | 580 | Distorted TV | 电视故障后处理 shader | 2/核心/89 | 材质与物体/机械_装置_显示设备 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldXGW4-Distorted_TV.md) |
 | 581 | Single-pass gaussian blur - fast | 单 pass 大半径高斯模糊优化 shader | 3/教程/93 | 材质与物体/建筑_城市_室内 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltScRG-Single-pass_gaussian_blur_-_fast.md) |
@@ -1247,7 +1247,7 @@
 | 300 | starDust | 很暗，画面像穿过黑色几何隧道或星尘通道，右下角有像素字体 AN... | 4/封顶/90 | UI_游戏_教学/字体_文字 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sSSWz-starDust.md) |
 | 375 | E1M1 - Hangar | 用 GLSL 复刻 Doom E1M1 起始房间的 shader | 5/封顶/94 | UI_游戏_教学/小游戏 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsSXzD-E1M1_-_Hangar.md) |
 | 471 | [SIG15] Oblivion | 时间轴驱动的程序化科幻短片 shader | 5/封顶/94 | 材质与物体/机械_装置_显示设备 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtfXDN-_SIG15_Oblivion.md) |
-| 526 | Terminator | 图像压缩和 FM 音乐合成组合 shader | 5/参考/93 | 图像后处理/CRT_VHS_故障艺术 | 9 | P2:视觉主分类低置信度；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdSXzG-Terminator.md) |
+| 526 | Terminator | 图像压缩和 FM 音乐合成组合 shader | 5/参考/93 | 生物与角色/人物_人脸 | 9 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdSXzG-Terminator.md) |
 | 534 | Unreal Intro | ShaderToy 版 Unreal 1998 intro 复刻 | 5/封顶/94 | UI_游戏_教学/小游戏 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ls2SDD-Unreal_Intro.md) |
 | 593 | SHTOY128 | 音画同步的 ZX Spectrum loader 模拟器 | 5/参考/94 | 材质与物体/机械_装置_显示设备 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlBGz3-SHTOY128.md) |
 | 631 | [SIG15] Fight Club End Scene | Fight Club 结尾音画场景 shader | 5/封顶/94 | 材质与物体/建筑_城市_室内 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltlXzl-_SIG15_Fight_Club_End_Scene.md) |
