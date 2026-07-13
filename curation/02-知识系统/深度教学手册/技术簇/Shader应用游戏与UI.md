@@ -11,6 +11,25 @@
 3. UI 和业务是否分层：控件命中、状态更新、文字绘制、最终场景是否各司其职。
 4. 最终画面是否足以证明系统正确：很多 shader 应用静态截图很弱，真正价值在状态表、输入回放和 buffer inspector。
 
+## 59 个条目的人工子路线
+
+这章要按系统职责读，而不是按画面题材读。先确认它是在解决输入、文字、控件、状态、游戏规则、运行时还是数据应用：
+
+| 子路线 | 先读 | 再读 | 判断标准 |
+|---|---|---|---|
+| 输入契约与调试回归 | `Input - Mouse`、`Input - Keyboard` | `Input - Time`、`iResolution, iMouse, iDate, etc` | 目标是理解 Shadertoy 输入数据本身，适合作为本地 viewer 回归测试。 |
+| 数字 HUD、短文本与无纹理字体 | `Numbers`、`Easy Text in Shaders` | `96-bit 8x12 Font`、`Pangram`、`A quine` | 重点是把变量、状态和小段文字显示出来，不是做完整排版系统。 |
+| 字体图集、SDF 字体与文字几何 | `Sprite Sheet Text Rendering`、`SDF Texture Font` | `Shadertext proportional spacing`、`glyphspinner`、`font morph`、`Ascii Art` | 字符数据来自 atlas、bitfield、uint 打包或 SDF 距离场，重点是采样、解码、spacing 和几何化。 |
+| 伪文字、信息墙与终端媒介 | `Matrix Rain Shader`、`Digital Rain` | `Decodering`、`runes`、`vt220 coding at night edition`、`The Typist` | 目标是信息密度和媒介风格，不一定能表达语义文本。 |
+| SDF HUD、绘图库与视觉面板 | `UI Test 5`、`UI Test 4` | `Futuristic 3D circle`、`2D Vector Graphics Library`、`Oblivion radar`、`UI noise halo` | 如果没有持久状态，主要按绘制工具/视觉 HUD 学，而不是 GUI runtime。 |
+| 交互控件、状态 texel 与 GUI runtime | `Basic Color Picker`、`Super Shader GUI 98` | `Interactive thinks`、`GRIS Pause Menu`、`Wythoff explorer`、`Aurora Explorer` | 核心是 hit test、active/hover/drag、状态存储、初始化和业务读取。 |
+| 小型规则游戏与棋盘状态 | `BattleShips`、`Pacman Game` | `Bricks Game`、`Candy Crush`、`GLSL Auto Tetris`、`Pixel Shader Dungeon` | 重点是规则状态机、棋盘/实体槽、输入历史和 render-from-state。 |
+| 完整游戏引擎与空间 runtime | `[SH16C] Doom`、`[SH16C] Voxel Game` | `Marble Marcher: SE`、`Voxel game Evolution`、`Shader Rally`、`[SH16C] Contra`、`Crossy Penguin`、`Sunset Drive Unlimited` | 这是 capstone：要拆世界数据、玩家状态、物理、地图、渲染、GUI 和调试层。 |
+| 角色动作、程序资源与可视资产生成 | `[SH18] Humanimation`、`Procedural Swords` | `Rubik's Ball`、`Relentless`、`synthetic aperture` | 不是完整游戏时，重点看数据表、程序素材、动作/谜题序列和可视化工具。 |
+| 数据应用、CNN 与教学型工具 | `Hangman+Alphabet Recognizer CNN`、`Handwritten Digit Recognizer CNN` | `quadtree 3`、`Fractal Explorer DOF`、`Clickable Starfield` | buffer 被用作张量、feature map、空间结构或相机状态，最终画面只是应用界面。 |
+
+边界判断：如果只有装饰性面板，没有 hit test 或持久状态，应归入 2D/HUD 绘制；如果只是文字/字符材质，应归入文字系统；如果重点是 voxel/Doom/sector/world data，应和引擎运行时、体素或复刻章节交叉读；如果依赖外部字体/视频，前端应标注资源依赖和可预览边界。
+
 ## Shader 内应用、小游戏、GUI 与文字系统学习判别地图
 
 这个技术簇要先按“系统职责”分，而不是按画面题材分。一个画了科幻面板的 shader 可能只是视觉 HUD；一个看起来像黑屏或启动菜单的 shader，可能已经有完整状态机、输入、地图和渲染运行时。学习时建议从下面的分支进入：
