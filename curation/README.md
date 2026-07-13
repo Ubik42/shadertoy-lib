@@ -13,6 +13,8 @@
 
 ## 人类学习入口
 
+- `../docs/用户阅读/阅读入口.md`：用户阅读总入口。
+- `../docs/用户阅读/1000个Shader分类学习路线.md`：1000 个 shader 的分阶段分类学习路线。
 - `knowledge/teaching-manual/README.md`：深度教学手册总入口，按 28 个学习章节拆分。
 - `knowledge/teaching-manual/00-technical-distribution.md`：1000 个 shader 的技术分布总览。
 - `knowledge/teaching-manual/01-curation-quality.md`：整理质量统计和下一批深读补写队列。
@@ -30,8 +32,8 @@
 整理流程见：
 
 ```text
-docs/information-architecture.md
-docs/shader-curation-workflow.md
+docs/工程说明/信息架构.md
+docs/工程说明/Shader整理流程.md
 ```
 
 生成单个分析包：

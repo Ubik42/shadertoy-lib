@@ -88,9 +88,9 @@ Pass 类型：
 
 预览能力矩阵：
 
-- complete: 849
-- missing-media: 76
-- visual-only: 75
+- complete: 914
+- visual-only: 86
+- missing-media: 0
 - unsupported-audio: 0
 - unsupported-video: 0
 - unsupported-volume: 0
@@ -100,7 +100,7 @@ Pass 类型：
 - 知识索引记录：1000
 - 有本地源码目录：1000
 - 有渲染截图引用：663
-- 结构化草稿待人工复核：131
+- 结构化草稿待人工复核：0
 
 ## 代表样本
 
@@ -120,6 +120,6 @@ Pass 类型：
 - `reports/shader-records.jsonl` 已经把每个 shader 转成一行检索记录，里面包含 `promptText` 字段，可直接用于向量化或关键词检索。
 - 当前主知识库入口是 `curation/knowledge/generated/shader-index.json/jsonl`、`search-index.json` 和 `related-index.json`；CLI 用 `npm run knowledge:query`，本地 AI 调用服务用 `npm run knowledge:serve`。
 - `npm run knowledge:validate`、`npm run knowledge:regression` 和 `npm run knowledge:smoke` 是当前知识库质量门禁，分别验证索引一致性、检索回归和 HTTP 服务关键端点。
-- `npm run media:gaps` 会生成 `reports/media-gap-report.json` 和 `docs/media-gap-report.md`，用于追踪缺失媒体、镜像失败和后续补资源队列。
-- `npm run curation:review-queue` 会生成 `reports/review-queue.json` 和 `docs/review-queue.md`，用于推进 Top 200 抽检、复杂技术二次深读和预览异常排查。
+- `npm run media:gaps` 会生成 `reports/media-gap-report.json` 和 `docs/生成报告/媒体缺口报告.md`，用于追踪缺失媒体、镜像失败和后续补资源队列。
+- `npm run curation:review-queue` 会生成 `reports/review-queue.json` 和 `docs/生成报告/质量审计队列.md`，用于推进 Top 200 抽检、复杂技术二次深读和预览异常排查。
 - 生成式 AI 后续可以先检索相似 shader，再读取对应 `shader.json` 和 `.glsl`，用“参考结构 + 用户描述”生成新 shader。

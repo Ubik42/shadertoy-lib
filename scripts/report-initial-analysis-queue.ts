@@ -44,7 +44,7 @@ interface InitialAnalysisQueueReport {
 const repoRoot = process.cwd();
 const knowledgeIndexPath = 'curation/knowledge/generated/shader-index.json';
 const outJson = 'reports/initial-analysis-queue.json';
-const outMarkdown = 'docs/initial-analysis-queue.md';
+const outMarkdown = 'docs/生成报告/初次分析队列.md';
 
 async function readJson<T>(path: string): Promise<T> {
   return JSON.parse(await readFile(resolve(repoRoot, path), 'utf8')) as T;
@@ -57,7 +57,7 @@ function countBy(items: string[]): Record<string, number> {
 }
 
 function markdownDocPath(path: string): string {
-  return path.replace(/^curation\/deep-generated\//, '../curation/deep-generated/');
+  return path.replace(/^curation\/deep-generated\//, '../../curation/deep-generated/');
 }
 
 function inputCount(record: KnowledgeRecord, type: string): number {

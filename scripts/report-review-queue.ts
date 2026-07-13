@@ -54,7 +54,7 @@ interface ReviewQueueReport {
 const repoRoot = process.cwd();
 const knowledgeIndexPath = 'curation/knowledge/generated/shader-index.json';
 const outJson = 'reports/review-queue.json';
-const outMarkdown = 'docs/review-queue.md';
+const outMarkdown = 'docs/生成报告/质量审计队列.md';
 
 const issueStatusPattern = /(issue|failed|limited|inconclusive)/i;
 const rightsRiskPattern = /(restricted|cc_by_nc_sa|restricted_source)/i;
@@ -72,7 +72,7 @@ function countBy(items: string[]): Record<string, number> {
 }
 
 function markdownDocPath(path: string): string {
-  return path.replace(/^curation\/deep-generated\//, '../curation/deep-generated/');
+  return path.replace(/^curation\/deep-generated\//, '../../curation/deep-generated/');
 }
 
 function hasTopic(record: KnowledgeRecord, topic: string): boolean {

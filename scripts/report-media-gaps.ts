@@ -81,7 +81,7 @@ const knowledgeIndexPath = 'curation/knowledge/generated/shader-index.json';
 const dataDir = 'assets/love-top-1000';
 const mediaMapPath = `${dataDir}/media-map.json`;
 const outJson = 'reports/media-gap-report.json';
-const outMarkdown = 'docs/media-gap-report.md';
+const outMarkdown = 'docs/生成报告/媒体缺口报告.md';
 
 async function readJson<T>(path: string): Promise<T> {
   return JSON.parse(await readFile(resolve(repoRoot, path), 'utf8')) as T;
@@ -205,7 +205,7 @@ function buildBackfillQueue(missingShaders: MissingShader[], failures: AssetFail
 function renderMarkdown(report: MediaGapReport): string {
   const rows = report.missing_shaders.map((shader) => {
     const inputs = shader.missing_inputs.map((input) => `${input.type}/${input.channel}: ${input.source}`).join('<br>');
-    return `| [${shader.name}](${shader.document_path.replace(/^curation\/deep-generated\//, '../curation/deep-generated/')}) | ${shader.id} | ${shader.preview_capability ?? ''} | ${inputs} |`;
+    return `| [${shader.name}](${shader.document_path.replace(/^curation\/deep-generated\//, '../../curation/deep-generated/')}) | ${shader.id} | ${shader.preview_capability ?? ''} | ${inputs} |`;
   });
 
   const queueRows = report.backfill_queue.map((item) =>

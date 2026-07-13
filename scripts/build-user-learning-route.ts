@@ -58,9 +58,9 @@ interface LearningMapFile {
 const repoRoot = resolve(process.cwd());
 const taxonomyPath = resolve(repoRoot, 'curation/knowledge/learning-taxonomy-v1.json');
 const learningMapPath = resolve(repoRoot, 'curation/knowledge/generated/shader-learning-map.json');
-const outRoot = resolve(repoRoot, 'docs/user-reading');
-const outIndexPath = resolve(outRoot, 'shader-learning-route-1000.md');
-const outStageDir = resolve(outRoot, 'shader-learning-route-1000');
+const outRoot = resolve(repoRoot, 'docs/用户阅读');
+const outIndexPath = resolve(outRoot, '1000个Shader分类学习路线.md');
+const outStageDir = resolve(outRoot, '1000个Shader分类学习路线');
 
 const roleLabels: Record<LearningRole, string> = {
   tutorial: '入门教程',
@@ -81,12 +81,12 @@ const roleOrder: Record<LearningRole, number> = {
 };
 
 const stageFileNames: Record<string, string> = {
-  foundation: '01-foundation.md',
-  geometry: '02-geometry.md',
-  material: '03-material.md',
-  natural: '04-natural.md',
-  systems: '05-systems.md',
-  composition: '06-composition.md',
+  foundation: '01-基础语言.md',
+  geometry: '02-程序几何.md',
+  material: '03-材质与后处理.md',
+  natural: '04-自然与能量现象.md',
+  systems: '05-状态系统.md',
+  composition: '06-完整作品.md',
 };
 
 function mdPath(fromFile: string, targetPath: string): string {
@@ -232,7 +232,7 @@ function buildIndexDocument(
   for (const stage of taxonomy.stages.sort((a, b) => a.order - b.order)) {
     const stageFile = stageFileNames[stage.id];
     const count = stageCounts.get(stage.id) || 0;
-    lines.push(`| ${stage.order} | [${stage.title}](shader-learning-route-1000/${stageFile}) | ${count} | ${escapeCell(stage.goal)} |`);
+    lines.push(`| ${stage.order} | [${stage.title}](1000个Shader分类学习路线/${stageFile}) | ${count} | ${escapeCell(stage.goal)} |`);
   }
   lines.push('');
   lines.push('## 章节总览');

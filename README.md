@@ -10,7 +10,7 @@
 - 主数据集：`assets/love-top-1000`
 - 中文深读：`curation/deep-generated/shaders`
 - AI 知识索引：`curation/knowledge`
-- 用户阅读入口：`docs/user-reading/README.md`
+- 用户阅读入口：`docs/用户阅读/阅读入口.md`
 - 深度教学手册：`curation/knowledge/teaching-manual/README.md`
 - Web 查看器：`preview`
 
@@ -32,7 +32,12 @@ preview/
 assets/                       # shader 源码、metadata、缩略图、媒体镜像
 artifacts/                    # 渲染截图、验证报告
 curation/                     # 中文深读、教学手册、AI 检索索引
-docs/                         # 工程入口文档、架构说明、流程说明和生成报告
+docs/                         # 中文文档入口
+  用户阅读/                   # 学习路线、阶段复盘、长期计划
+  工程说明/                   # 架构、流程、查看器和知识系统说明
+  生成报告/                   # 队列、媒体缺口、抓取/渲染报告
+  开发计划/                   # 工程开发计划
+  外部研究/                   # RenderDoc 等外部研究
 ```
 
 ## 初始化
@@ -117,7 +122,7 @@ npm run media:gaps
 输出：
 
 - `reports/media-gap-report.json`：机器可读的缺失输入、镜像失败和补资源队列。
-- `docs/media-gap-report.md`：人工阅读的缺口清单。
+- `docs/生成报告/媒体缺口报告.md`：人工阅读的缺口清单。
 
 生成质量审计队列：
 
@@ -128,7 +133,7 @@ npm run curation:review-queue
 输出：
 
 - `reports/review-queue.json`：机器可读的质量审计优先级、分类、状态和原因。
-- `docs/review-queue.md`：人工阅读的 P0/P1/P2 质量审计队列。
+- `docs/生成报告/质量审计队列.md`：人工阅读的 P0/P1/P2 质量审计队列。
 
 带监督重启的长任务：
 
@@ -287,21 +292,23 @@ npm run render:samples
 
 ## 相关文档
 
-- `docs/cloudflare-and-crawl-strategy.md`
-- `docs/README.md`
-- `docs/information-architecture.md`
-- `docs/architecture.md`
-- `docs/knowledge-system.md`
-- `docs/teaching-manual.md`
-- `docs/pipeline.md`
-- `docs/viewer.md`
-- `docs/top-1000-crawl-log.md`
-- `docs/local-rendering-validation.md`
-- `docs/development-plan.md`
-- `docs/shader-database-analysis.md`
-- `docs/shader-curation-workflow.md`
-- `docs/rendering-comparison.md`
-- `docs/renderdoc-integration-analysis.md`
+- `docs/文档导航.md`
+- `docs/用户阅读/阅读入口.md`
+- `docs/用户阅读/1000个Shader分类学习路线.md`
+- `docs/工程说明/Cloudflare与抓取策略.md`
+- `docs/工程说明/信息架构.md`
+- `docs/工程说明/工程架构.md`
+- `docs/工程说明/知识系统.md`
+- `docs/工程说明/教学手册说明.md`
+- `docs/工程说明/流程管线.md`
+- `docs/工程说明/Web查看器.md`
+- `docs/生成报告/Top1000抓取日志.md`
+- `docs/生成报告/本地渲染验证.md`
+- `docs/开发计划/工程开发计划.md`
+- `docs/生成报告/Shader数据库分析.md`
+- `docs/工程说明/Shader整理流程.md`
+- `docs/生成报告/渲染对比.md`
+- `docs/外部研究/RenderDoc集成分析.md`
 
 ## License / 授权
 

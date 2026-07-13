@@ -13,10 +13,10 @@
 把 1000 个 Shadertoy 案例整理成零基础同学能学习、AI 能检索调用、前端能展示和辅助改写的 shader 知识系统。不要只堆列表，要真实阅读已有深读文档和 GLSL/章节内容，合并相似做法，指出不同 shader 的技术差异、独特亮点、边界和练习路线。
 
 核心目的锚点：
-以 docs/user-reading/paused-progress-and-learning-value-review-2026-07-10.md 的复盘结论为准。长期任务的中心不是“持续输出状态”或“按文件名机械补字段”，而是把已有 1000 个 shader 的深读、源码结论、pass/input、运行能力和章节结构重新消化成高质量教材。真正的进度是：读懂一批案例后，能写出一段更准确的教学解释、一个更细的技术簇、一组更清楚的案例差异、一个更可用的 AI 检索 chunk 或一个更有学习价值的前端视图。
+以 docs/用户阅读/阶段暂停与学习价值复盘-2026-07-10.md 的复盘结论为准。长期任务的中心不是“持续输出状态”或“按文件名机械补字段”，而是把已有 1000 个 shader 的深读、源码结论、pass/input、运行能力和章节结构重新消化成高质量教材。真正的进度是：读懂一批案例后，能写出一段更准确的教学解释、一个更细的技术簇、一组更清楚的案例差异、一个更可用的 AI 检索 chunk 或一个更有学习价值的前端视图。
 
 最高优先级：
-把 paused-progress-and-learning-value-review-2026-07-10.md 当作本工程长期任务的主合同。所有循环、自动唤起和继续执行都服务于这件事：全面阅读和理解已有数据，持续打磨一套真实、细致、有教学价值的 ShaderToy 教学手册。任何流程性动作都只能服务于这个目标；如果一次执行主要消耗在状态记录、prompt 微调、模板字段、反复 git status、暂存区操作或切碎提交上，而没有让教学手册、技术簇、案例对照、AI chunk 或前端学习视图变得更好，就说明执行方向错了，应立刻回到阅读、比较和教材写作。
+把 阶段暂停与学习价值复盘-2026-07-10.md 当作本工程长期任务的主合同。所有循环、自动唤起和继续执行都服务于这件事：全面阅读和理解已有数据，持续打磨一套真实、细致、有教学价值的 ShaderToy 教学手册。任何流程性动作都只能服务于这个目标；如果一次执行主要消耗在状态记录、prompt 微调、模板字段、反复 git status、暂存区操作或切碎提交上，而没有让教学手册、技术簇、案例对照、AI chunk 或前端学习视图变得更好，就说明执行方向错了，应立刻回到阅读、比较和教材写作。
 
 本任务的主要进度衡量：
 一批 shader 被重新读懂以后，能沉淀出更好的教材结构。优先看已有深读文档、源码摘要、pass/input、运行能力、预览结果、章节归属和相似案例索引，把这些证据合并成“这类效果怎么成立、哪些案例其实相似、关键差异在哪里、零基础怎么学、能怎么改写”的教学内容。单纯推进文件数、频繁保存中间状态或整理任务清单不能视为主要成果。
@@ -64,13 +64,13 @@
 6. 每次落盘前做一次教学自检：是否读了足够多的代表案例和边界案例，是否合并了相似做法，是否指出了独特亮点和学习误区，是否能被前端或 AI 索引用起来。
 
 开始前先读这些文件：
-1. docs/user-reading/README.md
-2. docs/user-reading/learning-system-development-plan-2026-07-10.md
-3. docs/user-reading/paused-progress-and-learning-value-review-2026-07-10.md
+1. docs/用户阅读/阅读入口.md
+2. docs/用户阅读/Shader学习系统开发计划-2026-07-10.md
+3. docs/用户阅读/阶段暂停与学习价值复盘-2026-07-10.md
 4. curation/knowledge/teaching-manual/README.md
 5. curation/knowledge/teaching-manual/technical-clusters/README.md
-6. docs/teaching-manual.md
-7. docs/viewer.md
+6. docs/工程说明/教学手册说明.md
+7. docs/工程说明/Web查看器.md
 
 当前已完成的主线：
 - 1000 个 shader 已有深读文档和学习地图。
@@ -112,7 +112,7 @@
 - 每个技术簇要包含：学习问题、最小案例、标准案例、变体案例、边界案例、核心读法、常见误解、练习路线、前端展示建议。
 - 每个单 shader 深读补充要包含：推荐学习定位、前端分层建议、关键运行展示、参数实验建议、前端展示建议。
 - 修改教学手册入口时，同时更新 scripts/build-learning-curriculum.ts 中对应生成内容，避免下次生成覆盖人工入口。
-- 如果新增技术簇，要接入 curation/knowledge/teaching-manual/technical-clusters/README.md、curation/knowledge/teaching-manual/README.md、preview/main.ts 的技术簇匹配规则、docs/viewer.md。
+- 如果新增技术簇，要接入 curation/knowledge/teaching-manual/technical-clusters/README.md、curation/knowledge/teaching-manual/README.md、preview/main.ts 的技术簇匹配规则、docs/工程说明/Web查看器.md。
 - 如果改前端，跑 npm run typecheck。
 - 批次内集中阅读、比较和落盘，完成一个有意义的教学主题后再做必要检查和阶段性保存。
 - Git 操作按主题批次收口：阅读和写作过程中不频繁切碎提交，形成完整教学成果、必要检查通过、变更边界确认后再提交一次。
