@@ -63,7 +63,7 @@
 
 - 2D 形状函数、mask 与抗锯齿：15 个。先读 #126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#491 Voronoi - basic / 最小 2D Voronoi/Worley 教学 shader、#77 Voronoi - distances / 正确计算 Voronoi 细胞内部距离和边界的教学 shader，比较局部坐标、距离函数、填充/描边、`fwidth` 或解析过滤，以及图案如何扩展成动画或材质。
 - 读 ShaderToy 工程、拆函数与调试：8 个。先读 #22 Hash without Sine / 跨平台 hash 函数工具 shader、#210 Hash Functions for GPU Rendering / GPU hash 函数论文配套可视化 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader，比较代码命名、函数拆分、可视化调试输出和最小可运行骨架，优先抽取可复用学习模板。
-- 法线、阴影、AO 与基础光照：4 个。先读 #41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#117 Warping - procedural 1 / 经典二维域扭曲纹理、#428 Analytic Normals 3D / 3D value noise 解析法线教学 shader，比较法线来源、shadow ray、AO 采样、环境光/直射光平衡，以及哪些近似最影响体积感。
+- 法线、阴影、AO 与基础光照：3 个。先读 #41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#117 Warping - procedural 1 / 经典二维域扭曲纹理、#441 Quasi Infinite Zoom Voronoi / Voronoi 版 quasi infinite zoom s...，比较法线来源、shadow ray、AO 采样、环境光/直射光平衡，以及哪些近似最影响体积感。
 - 多 Pass 管线、反馈 Buffer 与时间累积：3 个。先读 #791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#741 Noise Flow Lines / 二维噪声流线实时近似方案、#235 Dynamism / “噪声梯度的散度”可视化 shader，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
 - 火焰、极光、闪电、等离子与能量线：3 个。先读 #279 Noise animation - Lava / 基于 flow noise 的二维熔岩动画、#68 Noise animation - Electric / 二维电场噪声动画、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
 
@@ -71,24 +71,24 @@
 
 ## 本章技术分布
 
-- Shader 数量：44
+- Shader 数量：43
 - 难度范围：1-4
-- 角色结构：教程 27，核心 11，参考 3，案例 2，进阶 1
-- 预览能力：完整可预览 43，视觉可预览 1
-- 整理质量：初次深读 44，二次复查 44，二次审计候选 29
+- 角色结构：教程 26，核心 11，参考 3，案例 2，进阶 1
+- 预览能力：完整可预览 42，视觉可预览 1
+- 整理质量：初次深读 43，二次复查 43，二次审计候选 28
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 43 |
-| 技术实现/运行能力/可完整预览 | 43 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 42 |
+| 技术实现/运行能力/可完整预览 | 42 |
 | 技术实现/程序信号/Hash_随机 | 37 |
-| 技术实现/程序信号/fBM_多层噪声 | 34 |
-| 技术实现/渲染与材质/法线_阴影_AO | 24 |
+| 技术实现/程序信号/fBM_多层噪声 | 33 |
+| 技术实现/渲染与材质/法线_阴影_AO | 23 |
 | 技术实现/程序信号/Voronoi_Cellular | 19 |
-| 技术实现/几何生成/SDF_Raymarching | 17 |
 | 技术实现/渲染与材质/体积渲染 | 17 |
+| 技术实现/几何生成/SDF_Raymarching | 16 |
 | 技术实现/程序信号/Domain Warping | 14 |
 | 技术实现/音视频与输入/纹理采样 | 12 |
 | 技术实现/运行能力/依赖外部媒体 | 12 |
@@ -124,7 +124,7 @@
 | #637 Noise - gradient - 2D / gradient noise 教学 shader | 1 | 教程 | Gradient noise 的核心不是随机值，而是格点随机方向与局部位移的 dot product。；Perlin-style 离散梯度方向可以避免昂贵三角函数。；同一套分屏展… |
 | #652 3d simplex noise / MIT 许可的 3D simplex noise 教学 shader | 2 | 教程 | 3D simplex 的关键是 skew 到 simplex lattice，再只评估 4 个 surflet，比规则网格梯度噪声更适合高维扩展。；每个 octave 使用不同旋… |
 
-### 法线、阴影、AO 与基础光照（4）
+### 法线、阴影、AO 与基础光照（3）
 
 合并读法：这一组把法线来源、阴影查询和 AO 拆开看。许多画面可信度来自少量方向光、环境项和接触阴影，而不来自复杂材质。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
@@ -132,7 +132,6 @@
 |---|---:|---|---|
 | #41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader | 3 | 教程 | 简单噪声也能通过多级 domain warp 变复杂。；把中间 warp 向量保留下来，可以同时用于颜色分区和结构判断。；手动差分法线比直接 dFdx/dFdy 慢，但质量更稳定… |
 | #117 Warping - procedural 1 / 经典二维域扭曲纹理 | 3 | 教程 | domain warping 的关键是“用噪声坐标去采样另一个噪声”，而不是简单叠加噪声值。；输出 offset o 和二级位移 n 都可参与调色，能显著提升层次。；对 2D 强… |
-| #428 Analytic Normals 3D / 3D value noise 解析法线教学 shader | 4 | 教程 | 噪声如果能返回导数，法线、bump、流向和梯度效果都能直接复用。；Raymarch 命中时把距离和法线一起返回，可减少后续重复 map 调用。；iBox 包围体相交能显著减少空射… |
 | #441 Quasi Infinite Zoom Voronoi / Voronoi 版 quasi infinite zoom s... | 3 | 核心 | Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰减，层间错相。；旋转每一层能减少缩放纹理的方向重复。；若要给程序纹理做 bump，可以在主循环内同步计… |
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（3）
@@ -327,7 +326,7 @@ Common 文件实现和列出大量 GPU hash/RNG：hashwithoutsine*、pcg3d/pcg4d
 
 **对照阅读**
 
-#117 Warping - procedural 1 / 经典二维域扭曲纹理、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#428 Analytic Normals 3D / 3D value noise 解析法线教学 shader、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质
+#117 Warping - procedural 1 / 经典二维域扭曲纹理、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质、#431 Noise Lab (3D) / 3D noise lab 教学 shader
 
 **边界与注意**
 
@@ -866,44 +865,6 @@ Simplex noise 的核心是 skew lattice、选择 simplex 三角形、顶点梯�
 - 版权标记含再分发限制，训练/公开素材要过滤。
 - 参数高度耦合，轻微缩放或时间速度变化会改变整体纹理尺度。
 
-### #428 Analytic Normals 3D / 3D value noise 解析法线教学 shader
-
-- 原站：https://www.shadertoy.com/view/XttSz2
-- 深读：[doc](../../../01-深读源文档/逐篇分析/XttSz2-Analytic_Normals_3D.md)
-- 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
-- 难度与角色：4 / 教程，优先级 94
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
-- 技术标签：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、解析几何求交、SDF_Raymarching、2D SDF 图形、抗锯齿、色调映射、fBM_多层噪声
-- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
-
-**为什么读它**
-
-一个 3D value noise 解析法线教学 shader。它在噪声函数中同时计算值和导数，把 fBm 的导数一路传到 raymarch 命中结果，从而避免每个像素再用多次 map 中心差分求法线。
-
-**做法拆解**
-
-单 Image pass，源码标注 MIT License。noised 是核心：它返回 vec4(value, derivative.xyz)，在计算 3D value noise 时同时解析求出平滑插值函数的导数。fbmd 叠加 8 层 noise，并同步累加每层导数；map 把 noise distance 与 sdBox 裁切距离比较，返回距离以及可直接使用的法线/导数方向。 interesect 先用 iBox 做盒体包围相交，再在盒内最多 128 步 raymarch。命中后默认直接使用 marching 返回的 tnor.yzw 作为法线，不再调用中心差分 calcNormal。SHOW_NUMERICAL_NORMALS 宏可切换到数值法线作对比。calcAO 用 32 个 spherical Fibonacci 方向采样环境遮蔽，最后用 Fresnel、高光和 gamma 形成当前岩块效果。
-
-**独特亮点**
-
-噪声如果能返回导数，法线、bump、流向和梯度效果都能直接复用。；Raymarch 命中时把距离和法线一起返回，可减少后续重复 map 调用。；iBox 包围体相交能显著减少空射线 marching。；Spherical Fibonacci 方向适合做少量均匀 AO 采样。
-
-**学习动作**
-
-- 实现一个 hash 工具函数
-- 把单层 noise 叠成 fBM
-- 用噪声驱动颜色、法线或位移
-
-**对照阅读**
-
-#671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono...、#448 Spherical voronoi / 球面 Voronoi 分布算法可视化、#826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader、#41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader
-
-**边界与注意**
-
-- 解析法线只覆盖可解析求导的噪声部分；复杂 boolean、min/max 和裁切边界仍可能有不连续。
-- 数值法线更容易做过滤抗锯齿，源码注释也提醒 analytic normal 并非总是更好。
-- 这是 noise distance 教学，不是完整岩石材质或通用几何建模方案。
-
 ### #791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本
 
 - 原站：https://www.shadertoy.com/view/mlsSWH
@@ -1275,7 +1236,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 
 **对照阅读**
 
-#448 Spherical voronoi / 球面 Voronoi 分布算法可视化、#826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#428 Analytic Normals 3D / 3D value noise 解析法线教学 shader
+#448 Spherical voronoi / 球面 Voronoi 分布算法可视化、#826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle...
 
 **边界与注意**
 
@@ -1389,7 +1350,7 @@ nearest2；nearest1 的 Voronoi 差值适合画细胞边和电路线。；高频
 
 **对照阅读**
 
-#671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono...、#826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader、#428 Analytic Normals 3D / 3D value noise 解析法线教学 shader、#283 Noise - value - 3D / MIT 许可的 3D value noise 教程 shader
+#671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono...、#826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader、#283 Noise - value - 3D / MIT 许可的 3D value noise 教程 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader
 
 **边界与注意**
 
@@ -1655,7 +1616,7 @@ Rorschach test 是一个镜像阈值噪声生成墨迹图案的 shader。它用 
 
 **对照阅读**
 
-#671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono...、#448 Spherical voronoi / 球面 Voronoi 分布算法可视化、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#428 Analytic Normals 3D / 3D value noise 解析法线教学 shader
+#671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono...、#448 Spherical voronoi / 球面 Voronoi 分布算法可视化、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#94 Base warp fBM / domain-warped fBM 基础纹理
 
 **边界与注意**
 

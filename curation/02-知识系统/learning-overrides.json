@@ -4703,12 +4703,12 @@
     {
       "sequence": 428,
       "id": "XttSz2",
-      "primary_chapter": "foundation.hash-random-noise",
-      "secondary_chapters": ["material.normals-shadows-ao", "geometry.sdf-primitives-composition"],
+      "primary_chapter": "material.normals-shadows-ao",
+      "secondary_chapters": ["foundation.hash-random-noise", "geometry.sdf-primitives-composition"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
-      "reasons": ["3D noise 解析导数", "noised/fbmd 同时输出值与梯度，展示噪声法线如何替代多次中心差分"],
+      "reasons": ["3D noise 解析导数与法线优化", "noised/fbmd 同时输出值与梯度，raymarch 命中直接携带 analytic normal，用来对照中心差分法线和 AO 成本"],
       "review_status": "manual_deep_read"
     },
     {
@@ -9172,9 +9172,9 @@
       "primary_chapter": "geometry.sdf-primitives-composition",
       "secondary_chapters": ["geometry.space-repetition-folding", "systems.texture-media", "material.reflection-refraction-fresnel"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
-      "reasons": ["Truchet 管段曲面 UV 推导", "raymarch 命中后找最近 arc center，用截面角和弧线角组成稳定 UV，再贴小圆/齿轮/棋盘图案"],
+      "reasons": ["Truchet 管段曲面 UV 推导进阶样本", "raymarch 命中后找最近 arc center，用截面角和弧线角组成稳定 UV，再贴小圆/齿轮/棋盘图案"],
       "review_status": "manual_deep_read"
     },
     {
@@ -9447,9 +9447,9 @@
       "primary_chapter": "natural.terrain-landscape",
       "secondary_chapters": ["geometry.heightfield-tracing", "foundation.hash-random-noise", "systems.multipass-feedback"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
-      "reasons": ["解析导数侵蚀地形噪声", "Buffer A 用 noised 解析导数和 erosion noise 生成高度/导数，Image 可在 heightmap、3D march 和 shaded map 间切换"],
+      "reasons": ["解析导数侵蚀地形噪声进阶样本", "Buffer A 用 noised 解析导数和 erosion noise 生成高度/导数，Image 可在 heightmap、3D march 和 shaded map 间切换"],
       "review_status": "manual_deep_read"
     },
     {
@@ -9645,9 +9645,9 @@
       "primary_chapter": "material.transparency-sss",
       "secondary_chapters": ["geometry.sdf-primitives-composition", "material.reflection-refraction-fresnel", "systems.shader-app-game-ui"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
-      "reasons": ["蜡质 fake subsurface 材质", "沿光方向采样 DistanceField 估计 thickness/transmission，并用键盘开关对照 AO、reflection occlusion、Fresnel 和 lens FX"],
+      "reasons": ["蜡质 fake subsurface 材质进阶样本", "沿光方向采样 DistanceField 估计 thickness/transmission，并用键盘开关对照 AO、reflection occlusion、Fresnel 和 lens FX"],
       "review_status": "manual_deep_read"
     },
     {
@@ -10393,9 +10393,9 @@
       "primary_chapter": "systems.simulation-fluid-particles",
       "secondary_chapters": ["natural.water-ocean", "systems.multipass-feedback", "material.reflection-refraction-fresnel", "geometry.ray-setup-intersections"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
-      "reasons": ["feedback 水波房间", "Buffer A 用双通道历史近似波动方程，Image 扫描高度层求交并用 reflect/refract 渲染房间水面"],
+      "reasons": ["feedback 水波房间进阶样本", "Buffer A 用双通道历史近似波动方程，Image 扫描高度层求交并用 reflect/refract 渲染房间水面"],
       "review_status": "manual_deep_read"
     },
     {
@@ -10602,9 +10602,9 @@
       "primary_chapter": "systems.simulation-fluid-particles",
       "secondary_chapters": ["systems.multipass-feedback", "systems.shader-app-game-ui", "foundation.hash-random-noise"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
-      "reasons": ["viscous fingering 连续 CA + 鼠标双涡旋", "Buffer D 记录上一帧鼠标，Buffer A 用 vortex warp、laplacian、curl、divergence 演化三通道状态场"],
+      "reasons": ["viscous fingering 连续 CA + 鼠标双涡旋进阶样本", "Buffer D 记录上一帧鼠标，Buffer A 用 vortex warp、laplacian、curl、divergence 演化三通道状态场"],
       "review_status": "manual_deep_read"
     },
     {

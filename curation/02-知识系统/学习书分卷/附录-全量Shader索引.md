@@ -431,7 +431,7 @@
 | 425 | enlightened dark cloud / 解析薄层散射实验 | 半透明、次表面散射与有机材质 | 3 | tutorial | 91 | [doc](../../01-深读源文档/逐篇分析/4slGWM-enlightened_dark_cloud.md) |
 | 426 | GLSL smallpt / GLSL 版 smallpt path tracer | PBR、BRDF、粗糙度与金属度 | 4 | advanced | 95 | [doc](../../01-深读源文档/逐篇分析/4sfGDB-GLSL_smallpt.md) |
 | 427 | Motion Blur Visualization / 极简 motion blur 教学 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | tutorial | 92 | [doc](../../01-深读源文档/逐篇分析/XdXXz4-Motion_Blur_Visualization.md) |
-| 428 | Analytic Normals 3D / 3D value noise 解析法线教学 shader | Hash、随机、噪声与 fBM | 4 | tutorial | 94 | [doc](../../01-深读源文档/逐篇分析/XttSz2-Analytic_Normals_3D.md) |
+| 428 | Analytic Normals 3D / 3D value noise 解析法线教学 shader | 法线、阴影、AO 与基础光照 | 4 | advanced | 94 | [doc](../../01-深读源文档/逐篇分析/XttSz2-Analytic_Normals_3D.md) |
 | 429 | Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 92 | [doc](../../01-深读源文档/逐篇分析/ldscWH-Smooth_Noise_Contours.md) |
 | 430 | Shiny sphere lights / 解析几何灯光 demo | 法线、阴影、AO 与基础光照 | 4 | core | 91 | [doc](../../01-深读源文档/逐篇分析/ltjGDd-Shiny_sphere_lights.md) |
 | 431 | Noise Lab (3D) / 3D noise lab 教学 shader | Hash、随机、噪声与 fBM | 2 | tutorial | 96 | [doc](../../01-深读源文档/逐篇分析/4sc3z2-Noise_Lab_3D_.md) |
@@ -837,7 +837,7 @@
 | 831 | Space Orb / 2D 风格化行星 renderer | 星空、星云、行星与宇宙尺度 | 4 | core | 91 | [doc](../../01-深读源文档/逐篇分析/4fsXDj-Space_Orb.md) |
 | 832 | GM Shaders: CRT / 结构清楚的 CRT 后处理教程 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 93 | [doc](../../01-深读源文档/逐篇分析/DtscRf-GM_Shaders_CRT.md) |
 | 833 | CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 反射、折射、Fresnel 与玻璃/水/晶体 | 5 | reference | 95 | [doc](../../01-深读源文档/逐篇分析/slccDX-CURIOUS_CRYSTAL.md) |
-| 834 | UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra... | SDF 基元、布尔组合与 Raymarching | 4 | tutorial | 94 | [doc](../../01-深读源文档/逐篇分析/NddGzH-UV_Mapping_Truchet_Tiles.md) |
+| 834 | UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra... | SDF 基元、布尔组合与 Raymarching | 4 | advanced | 94 | [doc](../../01-深读源文档/逐篇分析/NddGzH-UV_Mapping_Truchet_Tiles.md) |
 | 835 | Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景 | 相机射线与解析几何求交 | 5 | reference | 94 | [doc](../../01-深读源文档/逐篇分析/tlSSDV-Robotic_Arm_Hunting_Lights.md) |
 | 836 | You Are Here / 程序化沙发静物场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../01-深读源文档/逐篇分析/fdSGRy-You_Are_Here.md) |
 | 837 | Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap | 体素、网格遍历与离散空间 | 5 | reference | 97 | [doc](../../01-深读源文档/逐篇分析/WdlyWs-Voxel_Cone_Tracing.md) |
@@ -862,7 +862,7 @@
 | 856 | Bubble Buckey Balls / 重复 buckyball SDF 场景 | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | core | 92 | [doc](../../01-深读源文档/逐篇分析/lslSRf-Bubble_Buckey_Balls.md) |
 | 857 | Server Room / 无贴图的分形科幻通道 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../01-深读源文档/逐篇分析/MdySzc-Server_Room.md) |
 | 858 | Beneath the Sea / 海底高度场场景 shader | 水体与海面 | 3 | core | 90 | [doc](../../01-深读源文档/逐篇分析/4ljXWh-Beneath_the_Sea.md) |
-| 859 | Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra... | 地形、山谷、沙漠与自然场景 | 4 | tutorial | 94 | [doc](../../01-深读源文档/逐篇分析/MtGcWh-Eroded_Terrain_Noise.md) |
+| 859 | Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra... | 地形、山谷、沙漠与自然场景 | 4 | advanced | 94 | [doc](../../01-深读源文档/逐篇分析/MtGcWh-Eroded_Terrain_Noise.md) |
 | 860 | Video Glitch / 经典视频故障后处理 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 91 | [doc](../../01-深读源文档/逐篇分析/XtK3W3-Video_Glitch.md) |
 | 861 | Gradient Flow / 纯 2D mesh gradient / wave warp... | Hash、随机、噪声与 fBM | 1 | case-study | 84 | [doc](../../01-深读源文档/逐篇分析/wdyczG-Gradient_Flow.md) |
 | 862 | liquid warp / 基于多层 domain warping 的液态抽象纹理 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | core | 88 | [doc](../../01-深读源文档/逐篇分析/wtXXD2-liquid_warp.md) |
@@ -880,7 +880,7 @@
 | 874 | Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader | 相机射线与解析几何求交 | 4 | core | 90 | [doc](../../01-深读源文档/逐篇分析/msjXDR-Curved_Surface_Reflection.md) |
 | 875 | Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马 | 空间重复、镜像、折叠与分形距离估计 | 5 | reference | 94 | [doc](../../01-深读源文档/逐篇分析/Ns2fzy-Kleinian_Seahorse.md) |
 | 876 | Bim Boom Bam / 程序爆炸 atlas generator | 火焰、极光、闪电、等离子与能量线 | 2 | case-study | 86 | [doc](../../01-深读源文档/逐篇分析/lcKGRc-Bim_Boom_Bam.md) |
-| 877 | Wax (fake subsurface) / SDF 蜡质材质演示 | 半透明、次表面散射与有机材质 | 4 | tutorial | 94 | [doc](../../01-深读源文档/逐篇分析/lslXRj-Wax_fake_subsurface_.md) |
+| 877 | Wax (fake subsurface) / SDF 蜡质材质演示 | 半透明、次表面散射与有机材质 | 4 | advanced | 94 | [doc](../../01-深读源文档/逐篇分析/lslXRj-Wax_fake_subsurface_.md) |
 | 878 | Morning city / 无 SDF、无贴图的程序城市 shader | 大型场景组织、材质 ID、模块化与镜头 | 4 | core | 89 | [doc](../../01-深读源文档/逐篇分析/XsBSRG-Morning_city.md) |
 | 879 | Space Race / 大型单 pass 太空赛车 raymarch shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../01-深读源文档/逐篇分析/XtfGzj-Space_Race.md) |
 | 880 | fractal pulse / 灰度 KIFS/Julia 风格分形 raymarch | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 88 | [doc](../../01-深读源文档/逐篇分析/MlsfR4-fractal_pulse.md) |
@@ -948,7 +948,7 @@
 | 942 | Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 96 | [doc](../../01-深读源文档/逐篇分析/stVfWc-Reservoir_sampling.md) |
 | 943 | smoke rings / 2D 程序烟环 | 2D 形状函数、mask 与抗锯齿 | 2 | case-study | 88 | [doc](../../01-深读源文档/逐篇分析/4dVXDt-smoke_rings.md) |
 | 944 | Snowy / 纯程序 2D 雪景 shader | 风格化插画、海报、笔触与非真实感渲染 | 2 | case-study | 86 | [doc](../../01-深读源文档/逐篇分析/4dl3R4-Snowy.md) |
-| 945 | Drippy Room / 早期 multipass 水面房间示例 | 流体、粒子、反应扩散与元胞自动机 | 4 | tutorial | 94 | [doc](../../01-深读源文档/逐篇分析/MstGWX-Drippy_Room.md) |
+| 945 | Drippy Room / 早期 multipass 水面房间示例 | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 94 | [doc](../../01-深读源文档/逐篇分析/MstGWX-Drippy_Room.md) |
 | 946 | Sparse grid marching / 稀疏重复网格 marching 技术示例 | 体素、网格遍历与离散空间 | 3 | tutorial | 93 | [doc](../../01-深读源文档/逐篇分析/XlfGDs-Sparse_grid_marching.md) |
 | 947 | Windows 95 / 纯 2D 程序图形 shader | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 84 | [doc](../../01-深读源文档/逐篇分析/XstXR2-Windows_95.md) |
 | 948 | font morph / SDF 字体 morph 小品 | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 85 | [doc](../../01-深读源文档/逐篇分析/ltcXzs-font_morph.md) |
@@ -967,7 +967,7 @@
 | 961 | Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例 | 风格化插画、海报、笔触与非真实感渲染 | 5 | reference | 95 | [doc](../../01-深读源文档/逐篇分析/tsfGW4-Paper-cut_Light_Box.md) |
 | 962 | Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验 | SDF 基元、布尔组合与 Raymarching | 4 | core | 93 | [doc](../../01-深读源文档/逐篇分析/MlSXzG-Are_Gee_Be.md) |
 | 963 | Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例 | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | advanced | 96 | [doc](../../01-深读源文档/逐篇分析/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
-| 964 | Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机 | 流体、粒子、反应扩散与元胞自动机 | 4 | tutorial | 94 | [doc](../../01-深读源文档/逐篇分析/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md) |
+| 964 | Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机 | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 94 | [doc](../../01-深读源文档/逐篇分析/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md) |
 | 965 | galaxy spirals: ellipmod +Perlin / 这是一个程序化星系旋臂/密度波 shader | 星空、星云、行星与宇宙尺度 | 3 | core | 89 | [doc](../../01-深读源文档/逐篇分析/Ms3czX-galaxy_spirals_ellipmod_Perlin.md) |
 | 966 | Paroi Jaune / 黄色岩壁/地貌特写 shader | 地形、山谷、沙漠与自然场景 | 5 | reference | 95 | [doc](../../01-深读源文档/逐篇分析/XdycWG-Paroi_Jaune.md) |
 | 967 | Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 90 | [doc](../../01-深读源文档/逐篇分析/sdBSWc-Smoothstep_Integral.md) |

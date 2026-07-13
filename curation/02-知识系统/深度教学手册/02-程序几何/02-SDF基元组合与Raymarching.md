@@ -73,7 +73,7 @@
 
 - Shader 数量：91
 - 难度范围：1-5
-- 角色结构：核心 41，参考 18，教程 12，案例 11，进阶 9
+- 角色结构：核心 41，参考 18，案例 11，教程 11，进阶 10
 - 预览能力：完整可预览 91
 - 整理质量：初次深读 91，二次复查 91，二次审计候选 47
 
@@ -104,7 +104,7 @@
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra... | 4 | 教程 | 对 Truchet arc 做贴图时，必须先确定最近的 arc center，否则 UV 会跳变。；atan() 可把管截面角和沿弧方向都转成连续 UV 轴。；raymarch … |
+| #834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra... | 4 | 进阶 | 对 Truchet arc 做贴图时，必须先确定最近的 arc center，否则 UV 会跳变。；atan() 可把管截面角和沿弧方向都转成连续 UV 轴。；raymarch … |
 | #566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader | 5 | 参考 | 复杂分子可先拆成原子球集合，再用平滑并集得到连续球棍风格。；对重复结构，cell id 既可做空间加速，也可驱动随机碱基组合。；raymarch 中检测射线远离当前 strand… |
 | #696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景 | 5 | 参考 | 把昆虫拆成腹部、胸部、头、触角、腿这些局部 SDF 模块，复杂度比一次写整体模型低很多。；两圆/两段长度求交可作为腿部 IK 的轻量替代，用 capsule 连接即可形成可信腿部… |
 | #702 ᴇ  s  ᴄ  ʜ  ᴇ  ʀ  ᴡ  ᴀ  ᴠ  ᴇ / 重建模量的 SDF 人物/雕塑 shader | 5 | 参考 | 复杂角色 SDF 可以拆成脸部器官级函数，逐段用 smin/smax 调整局部体积。；用 helix() 一类数学距离场裁剪具象模型，可以快速得到强风格化结构。；对静态或近静态昂… |
@@ -852,7 +852,7 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 - 原站：https://www.shadertoy.com/view/NddGzH
 - 深读：[doc](../../../01-深读源文档/逐篇分析/NddGzH-UV_Mapping_Truchet_Tiles.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
-- 难度与角色：4 / 教程，优先级 94
+- 难度与角色：4 / 进阶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_uv_truchet_tiles_restricted）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、曲线_线段距离、SDF_Raymarching、鼠标、色调映射、分形_空间折叠
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
@@ -1673,7 +1673,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#647 Entangled Vines / Log-bisection 藤蔓穿行 shader
+#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...
 
 **边界与注意**
 
@@ -1710,7 +1710,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#273 Neon World / 重复 SDF 构建的霓虹通道 shader、#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景
+#273 Neon World / 重复 SDF 构建的霓虹通道 shader、#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...
 
 **边界与注意**
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:12:15.585Z",
+  "generated_at": "2026-07-13T10:14:57.681Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -9948,7 +9948,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/自然与环境/地形/沙漠_荒原",
+      "visual_category": "主分类/抽象与图案/噪声纹理",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Sound Pass 合成声音",
@@ -10001,21 +10001,6 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.terrain-landscape",
-            "score": 10,
-            "reason": "自然场景 topic"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 20,
-            "reason": "主分类是地形/植被"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 12,
-            "reason": "文本强调地形自然"
-          },
-          {
             "chapter": "systems.audio-interaction",
             "score": 8,
             "reason": "音频 topic"
@@ -10024,6 +10009,21 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 14,
+            "reason": "文本强调音频/交互"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
           }
         ],
         "manual_reasons": [
@@ -47534,7 +47534,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
+      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -47599,14 +47599,14 @@
             "reason": "技术是后处理"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 12,
-            "reason": "主分类是复杂对象/场景"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
@@ -57879,20 +57879,20 @@
         "postprocessing",
         "optimization-code-golf"
       ],
-      "primary_chapter": "foundation.hash-random-noise",
-      "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "primary_stage": "foundation",
-      "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
+      "primary_chapter": "material.normals-shadows-ao",
+      "primary_chapter_title": "法线、阴影、AO 与基础光照",
+      "primary_stage": "material",
+      "primary_stage_title": "材质与画面可信度：光照、透明、PBR 与后处理",
       "secondary_chapters": [
-        "material.normals-shadows-ao",
+        "foundation.hash-random-noise",
         "geometry.sdf-primitives-composition"
       ],
       "secondary_chapter_titles": [
-        "法线、阴影、AO 与基础光照",
+        "Hash、随机、噪声与 fBM",
         "SDF 基元、布尔组合与 Raymarching"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "why_learn": "一个 3D value noise 解析法线教学 shader。它在噪声函数中同时计算值和导数，把 fBm 的导数一路传到 raymarch 命中结果，从而避免每个像素再用多次 map 中心差分求法线。",
       "key_takeaways": [
@@ -57902,15 +57902,16 @@
         "Spherical Fibonacci 方向适合做少量均匀 AO 采样。"
       ],
       "prerequisites": [
-        "会打开 ShaderToy 代码",
-        "理解 fragment shader 每像素执行"
+        "相机射线",
+        "命中点与法线",
+        "基础光照"
       ],
       "practice_prompts": [
-        "实现一个 hash 工具函数",
-        "把单层 noise 叠成 fBM",
-        "用噪声驱动颜色、法线或位移"
+        "给 SDF 物体加三点光",
+        "比较硬阴影和软阴影",
+        "写一个 AO 近似"
       ],
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
+      "visual_category": "主分类/抽象与图案/噪声纹理",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -57954,11 +57955,6 @@
           },
           {
             "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
             "score": 15,
             "reason": "技术是后处理"
           },
@@ -57986,11 +57982,16 @@
             "chapter": "foundation.shaping-2d",
             "score": 14,
             "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
           }
         ],
         "manual_reasons": [
-          "3D noise 解析导数",
-          "noised/fbmd 同时输出值与梯度，展示噪声法线如何替代多次中心差分"
+          "3D noise 解析导数与法线优化",
+          "noised/fbmd 同时输出值与梯度，raymarch 命中直接携带 analytic normal，用来对照中心差分法线和 AO 成本"
         ],
         "summary_excerpt": "一个 3D value noise 解析法线教学 shader。它在噪声函数中同时计算值和导数，把 fBm 的导数一路传到 raymarch 命中结果，从而避免每个像素再用多次 map 中心差分求法线。"
       }
@@ -63926,7 +63927,7 @@
         "把分形场做成星云",
         "给行星加大气边缘"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/抽象与图案/噪声纹理",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -63986,24 +63987,24 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.space-planet-nebula",
+            "chapter": "foundation.hash-random-noise",
             "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
+            "reason": "技术是程序信号"
           },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
@@ -113358,7 +113359,7 @@
         "反射、折射、Fresnel 与玻璃/水/晶体"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "why_learn": "一个重点研究 Truchet 管段 UV mapping 的 raymarch shader。它先用重复 torus 生成曲面，再在命中点局部求最近 arc，推导出管截面角和弧线方向角，把二维图案稳定贴到曲面上。",
       "key_takeaways": [
@@ -113377,7 +113378,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/材质与物体/布料_织物_软体",
+      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -113448,18 +113449,18 @@
             "reason": "技术是分形/折叠"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
+            "chapter": "foundation.shaping-2d",
             "score": 6,
-            "reason": "光学材质 topic"
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
-          "Truchet 管段曲面 UV 推导",
+          "Truchet 管段曲面 UV 推导进阶样本",
           "raymarch 命中后找最近 arc center，用截面角和弧线角组成稳定 UV，再贴小圆/齿轮/棋盘图案"
         ],
         "summary_excerpt": "一个重点研究 Truchet 管段 UV mapping 的 raymarch shader。它先用重复 torus 生成曲面，再在命中点局部求最近 arc，推导出管截面角和弧线方向角，把二维图案稳定贴到曲面上。"
@@ -116783,7 +116784,7 @@
         "多 Pass 管线、反馈 Buffer 与时间累积"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "why_learn": "一个用解析导数噪声模拟侵蚀沟壑的 procedural terrain noise 样本。Buffer A 负责生成高度和导数，Image 默认展示灰度 heightmap，也可切换为简单 3D terrain 或着色高度图。",
       "key_takeaways": [
@@ -116882,7 +116883,7 @@
           }
         ],
         "manual_reasons": [
-          "解析导数侵蚀地形噪声",
+          "解析导数侵蚀地形噪声进阶样本",
           "Buffer A 用 noised 解析导数和 erosion noise 生成高度/导数，Image 可在 heightmap、3D march 和 shaded map 间切换"
         ],
         "summary_excerpt": "一个用解析导数噪声模拟侵蚀沟壑的 procedural terrain noise 样本。Buffer A 负责生成高度和导数，Image 默认展示灰度 heightmap，也可切换为简单 3D terrain 或着色高度图。"
@@ -119272,7 +119273,7 @@
         "Shader 内应用、小游戏、GUI 与文字系统"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "why_learn": "Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance field 组合物体，通过距离场 AO、反射遮蔽、Fresnel、镜头光晕和沿光方向的 thickness 近似制造假次表面散射。适合作为“fake SSS”“蜡/半透明材质”“键盘切换调试层”的学习样本。",
       "key_takeaways": [
@@ -119375,7 +119376,7 @@
           }
         ],
         "manual_reasons": [
-          "蜡质 fake subsurface 材质",
+          "蜡质 fake subsurface 材质进阶样本",
           "沿光方向采样 DistanceField 估计 thickness/transmission，并用键盘开关对照 AO、reflection occlusion、Fresnel 和 lens FX"
         ],
         "summary_excerpt": "Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance field 组合物体，通过距离场 AO、反射遮蔽、Fresnel、镜头光晕和沿光方向的 thickness 近似制造假次表面散射。适合作为“fake SSS”“蜡/半透明材质”“键盘切换调试层”的学习样本。"
@@ -128720,7 +128721,7 @@
         "相机射线与解析几何求交"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "why_learn": "一个早期 multipass 水面房间示例。Buffer A 用 self-feedback 维护水面高度波，Image pass 把高度场当作可折反射水面，在盒子房间中追踪反射和折射，组合出木纹房间、旋转内盒、滴水扰动和水面镜像。",
       "key_takeaways": [
@@ -128822,7 +128823,7 @@
           }
         ],
         "manual_reasons": [
-          "feedback 水波房间",
+          "feedback 水波房间进阶样本",
           "Buffer A 用双通道历史近似波动方程，Image 扫描高度层求交并用 reflect/refract 渲染房间水面"
         ],
         "summary_excerpt": "一个早期 multipass 水面房间示例。Buffer A 用 self-feedback 维护水面高度波，Image pass 把高度场当作可折反射水面，在盒子房间中追踪反射和折射，组合出木纹房间、旋转内盒、滴水扰动和水面镜像。"
@@ -131381,7 +131382,7 @@
         "Hash、随机、噪声与 fBM"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "why_learn": "一个带鼠标双涡旋扰动的连续元胞自动机。Buffer A 用 3x3 邻域计算 laplacian、curl 和 divergence 来演化三通道状态；Buffer D 记录上一帧鼠标；拖动时坐标场先被双涡旋 warp，再继续反馈演化，Image pass 把状态 z 分量调色成彩色 viscous fingering。",
       "key_takeaways": [
@@ -131483,7 +131484,7 @@
           }
         ],
         "manual_reasons": [
-          "viscous fingering 连续 CA + 鼠标双涡旋",
+          "viscous fingering 连续 CA + 鼠标双涡旋进阶样本",
           "Buffer D 记录上一帧鼠标，Buffer A 用 vortex warp、laplacian、curl、divergence 演化三通道状态场"
         ],
         "summary_excerpt": "一个带鼠标双涡旋扰动的连续元胞自动机。Buffer A 用 3x3 邻域计算 laplacian、curl 和 divergence 来演化三通道状态；Buffer D 记录上一帧鼠标；拖动时坐标场先被双涡旋 warp，再继续反馈演化，Image pass 把状态 z 分量调色成彩色 viscous fingering。"
@@ -136480,8 +136481,8 @@
     {
       "id": "foundation",
       "title": "基础语言：坐标、形状、随机与读代码",
-      "count": 120,
-      "reviewed_count": 120,
+      "count": 119,
+      "reviewed_count": 119,
       "chapters": [
         {
           "id": "foundation.coordinates-color",
@@ -136498,8 +136499,8 @@
         {
           "id": "foundation.hash-random-noise",
           "title": "Hash、随机、噪声与 fBM",
-          "count": 44,
-          "reviewed_count": 44
+          "count": 43,
+          "reviewed_count": 43
         },
         {
           "id": "foundation.reading-debugging",
@@ -136550,14 +136551,14 @@
     {
       "id": "material",
       "title": "材质与画面可信度：光照、透明、PBR 与后处理",
-      "count": 138,
-      "reviewed_count": 138,
+      "count": 139,
+      "reviewed_count": 139,
       "chapters": [
         {
           "id": "material.normals-shadows-ao",
           "title": "法线、阴影、AO 与基础光照",
-          "count": 14,
-          "reviewed_count": 14
+          "count": 15,
+          "reviewed_count": 15
         },
         {
           "id": "material.reflection-refraction-fresnel",

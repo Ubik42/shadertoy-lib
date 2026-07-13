@@ -53,7 +53,7 @@ deep_status: reviewed_visual_and_code_mit
 
 ## 学习地图定位
 
-主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching。难度 4，定位：教程样本。
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照。辅助关联：Hash、随机、噪声与 fBM、SDF 基元、布尔组合与 Raymarching。难度 4，定位：进阶样本。
 
 学习说明：
 
