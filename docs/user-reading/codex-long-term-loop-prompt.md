@@ -2,7 +2,7 @@
 
 更新时间：2026-07-10
 
-这份 prompt 用于在新的 Codex 线程中继续 `D:/cs/ubik_playground/shadertoy-lib` 的长期学习系统开发。目标是让 Codex 慢慢把 1000 个 Shadertoy 案例整理成真正可学、可查、可改写、可前端展示的 shader 知识库。
+这份 prompt 用于在新的 Codex 线程中继续 `D:/cs/ubik_playground/shadertoy-lib` 的长期学习系统开发。目标是让 Codex 慢慢把 1000 个 Shadertoy 案例整理成真正可学、可查、可改写、可前端展示的 shader 知识库。核心产物是高质量教学手册、技术簇、案例对照和 AI 可索引知识块；逐条补充深读文档只是证据层建设，不是长期任务本身。
 
 ## 直接复制使用
 
@@ -11,6 +11,9 @@
 
 总目标：
 把 1000 个 Shadertoy 案例整理成零基础同学能学习、AI 能检索调用、前端能展示和辅助改写的 shader 知识系统。不要只堆列表，要真实阅读已有深读文档和 GLSL/章节内容，合并相似做法，指出不同 shader 的技术差异、独特亮点、边界和练习路线。
+
+核心工作方式：
+不要把任务执行成“拿几个文件补模板、立刻 git 提交”的机械流程。每一轮都要先围绕一个教学问题或技术簇，横向阅读足够多的已有深读文档、教学章节和代表源码结论，再把这些证据综合成更好的教学手册内容、技术簇定义、案例对照表、前端学习视图或 AI 检索 chunk。单个 shader 的补充段落只在它能支撑手册、对照或检索质量时处理。
 
 开始前先读这些文件：
 1. docs/user-reading/README.md
@@ -23,53 +26,58 @@
 
 当前已完成的主线：
 - 1000 个 shader 已有深读文档和学习地图。
-- 400 个深读文档已有统一的“学习拆解与前端展示补充”段落，剩余 600 个继续分批补。
+- 406 个深读文档已有统一的“学习拆解与前端展示补充”段落，剩余 594 个继续分批补。
 - GLSL 零基础前置课已落盘：curation/knowledge/teaching-manual/00-glsl-primer/
 - 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、audio-interaction、multipass-feedback、texture-media、simulation-fluid-particles、shader-app-game-ui、style-illustration、large-scene-organization、performance-codegolf、remake-demoscene、noise-fbm-domain-warp、clouds-volume、terrain-heightfield。
 - 前端查看器已能从 shader 学习导航区展示“本 shader 学什么”、前置阅读路径、技术簇、技术分层、Pass/源码入口和同类案例对照。
 
-本轮优先做一小批，不要贪多。按这个顺序选一个方向推进：
-1. 继续逐条深读展示补充：332XWd-Undulating_Urchin.md、33cGDj-Clearly_a_bug.md、33VGzW-Mycorrhizae_294_.md、3c2fz1-Root_Sanctum.md、3csSWB-Singularity_381_.md、3ddGzn-Then_and_Before_-_PC4k_by_Altair.md。
-2. 或继续补更细的二级技术簇：shader 引擎工程、cine shader 固定镜头、复古媒体管线、短码展开训练。
-3. 或继续前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选。
+本轮优先做一个有教学产出的主题批次。按这个顺序选方向：
+1. 围绕一个技术簇或教学问题做横向综合：例如 shader 引擎工程、cine shader 固定镜头、复古媒体管线、短码展开训练、路径飞行隧道、程序星空、公式黑洞、密度积分隧道。
+2. 为教学手册补“怎么学、看哪些代表、相似案例差异、常见误解、练习路线”，并把代表 shader 的证据链接回深读文档。
+3. 再处理支撑该主题的逐条深读补充：当前候选为 3dGSWR-Sphere_FBM_Terrain.md、3dl3RH-GRIS_Pause_Menu.md、3dlfWs-STARRY_NIGHT.md、3dlSzs-GLSL_Auto_Tetris.md、3dtBWX-Cube_Circle_Sketch.md、3dVfDc-Decorated_Christmas_Spiral.md。
+4. 或推进前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选。
 
 执行规则：
-- 先读相关章节和代表 shader 深读原文，再写文档；不要只靠关键词搜索分类。
+- 先读相关章节、已有技术簇和代表 shader 深读原文，再写文档；不要只靠关键词搜索分类。
+- 每轮要能回答一个教学问题，例如“这类 shader 到底靠什么技术成立”“它和相似案例差在哪里”“零基础读者应该先学什么再看它”“哪些做法可以安全改写，哪些只是 demo 取舍”。
+- 优先产出教学手册、技术簇、案例对照和 AI chunk 结构。逐条深读补充服务于这些产物，不作为唯一进度指标。
 - 每个技术簇要包含：学习问题、最小案例、标准案例、变体案例、边界案例、核心读法、常见误解、练习路线、前端展示建议。
 - 每个单 shader 深读补充要包含：推荐学习定位、前端分层建议、关键运行展示、参数实验建议、前端展示建议。
 - 修改教学手册入口时，同时更新 scripts/build-learning-curriculum.ts 中对应生成内容，避免下次生成覆盖人工入口。
 - 如果新增技术簇，要接入 curation/knowledge/teaching-manual/technical-clusters/README.md、curation/knowledge/teaching-manual/README.md、preview/main.ts 的技术簇匹配规则、docs/viewer.md。
 - 如果改前端，跑 npm run typecheck。
-- 不要每一小步都重建知识库或反复验证；批次结束后做必要检查即可。
+- 不要每一小步都重建知识库、反复验证或频繁 git 提交；完成一个有意义的教学主题批次后再做必要检查和一次清晰提交。
 - 不再使用 Obsidian 分类交互作为主通路；当前主通路是工程内教学手册、技术簇、机器索引和 Web 查看器。
 - 不要把用户的问题当反问。遇到疑问句先正面回答，再执行。
 - 如果工作区有遗留改动，先判断内容；相关内容一起提交，避免留下暂存区或未提交状态。
 
 一个循环周期：
-1. 读取当前入口和计划，确认本轮选择的一个小方向。
-2. 读取对应章节、已有技术簇、5-12 个代表 shader 深读文档。
-3. 落盘文档或前端改动。
-4. 更新必要入口和计划状态。
-5. 做最小必要检查。
-6. git status，确认无暂存残留。
-7. 用清晰 commit message 提交。
-8. 最终回复只说本轮完成了什么、主要文件、检查结果和 commit。
+1. 读取复盘、计划、教学手册入口和相关技术簇，确认本轮教学问题。
+2. 横向阅读对应章节、已有技术簇和足够数量的代表 shader 深读文档，必要时查源码摘要和 pass/input 结构。
+3. 归纳相似做法和关键差异，先形成手册结构：最小例、标准例、变体例、边界例、常见误解、练习路线。
+4. 落盘教学手册、技术簇、案例对照、AI chunk 计划或前端学习视图；单 shader 补充只作为证据层同步。
+5. 更新必要入口和计划状态，避免生成脚本覆盖人工入口。
+6. 做最小必要检查。
+7. 一个完整主题批次收口后再 git status，并用一次清晰 commit message 提交；不要为几个微小模板补丁连续提交。
+8. 最终回复只说本轮完成的教学产物、主要文件、检查结果和 commit。
 ```
 
 ## 当前下一批建议
 
-优先继续补技术簇，因为这能最快提升“人类学习”和“AI 检索”的结构质量。
+优先继续补技术簇和教学手册综合，因为这能最快提升“人类学习”和“AI 检索”的结构质量。逐条补充深读文档应被安排为技术簇证据补强，而不是独立流水线。
 
 | 优先级 | 技术簇 | 对应章节 |
 |---:|---|---|
-| 1 | 逐条深读展示补充 | `curation/deep-generated/shaders/*.md` |
-| 2 | 二级技术簇细化：shader 引擎、复古媒体、cine shader、短码展开 | `curation/knowledge/teaching-manual/technical-clusters/` |
+| 1 | 二级技术簇细化：shader 引擎、复古媒体、cine shader、短码展开、路径飞行隧道、公式/密度短码 | `curation/knowledge/teaching-manual/technical-clusters/` |
+| 2 | 教学手册横向合并：代表案例、变体案例、边界案例、练习路线 | `curation/knowledge/teaching-manual/` |
 | 3 | 前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选 | `preview/main.ts` |
+| 4 | 逐条深读展示补充，作为技术簇证据层补强 | `curation/deep-generated/shaders/*.md` |
 
 ## 批次结束标准
 
 - 新增或改动的文档能从用户入口一路点到。
 - 技术簇不只是概念讲解，必须落到已有 shader 案例。
+- 教学手册要体现横向比较和学习路线，而不是只附加单条模板段落。
 - 前端相关入口和文档入口保持一致。
 - `git status --short` 为空。
 - 最终回复包含 commit hash。

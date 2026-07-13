@@ -93,3 +93,11 @@ Singularity [381] 应放在“极短公式视觉/屏幕空间黑洞近似”章�
 源码是单 Image pass 的极短公式：屏幕坐标先做中心化，再用 `dot(b,b)` 构造非线性扭曲；`log(a)` 进入旋转矩阵，把半径变化转换成螺旋角度；9 次循环用 `sin(v)` 累积波纹强度 `w`。最终颜色用多层除法和 `1. - exp(-...)` 把红蓝梯度、波纹、中心暗化、吸积盘半径和外圈 rim highlight 压到一个表达式里。
 
 教学上它最适合说明“主题感可以来自坐标变换和调色公式”，不适合作为可维护黑洞渲染模块。源码注释写着 “Feel free to code golf!”，但未见标准开源许可证；可作为公式拆解案例，物理黑洞章节应另选光线弯曲或体积吸积盘样例。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：放在“code-golf 公式意象”的短案例。它适合解释 log-polar 螺旋、正弦波累积和指数调色如何制造黑洞主题感，同时必须明确不是物理黑洞或真实透镜追踪。
+- 前端分层建议：拆成 centerUV、radius/dot warp、log-polar transform、9 次 sine wave accumulation、disk/rim masks、exponential color map。核心标签应是 formula blackhole、log-polar swirl、nonphysical code-golf。
+- 关键运行展示：提供线性亮度与指数调色对照、log-radius 网格 overlay、3/6/9 次循环对照和中心防爆版本。学习者需要看到视觉冲击主要来自坐标域和调色公式。
+- 参数实验建议：调中心半径保护、log 螺旋强度、wave loop 次数、正弦相位、disk 半径、rim 宽度、指数曝光。重点记录 alias、中心奇异点、过曝和主题感丢失。
+- 前端展示建议：详情页加“公式黑洞 vs 物理黑洞”对照卡，链接到体积吸积盘和光线弯曲案例；源码入口优先跳到 log/radius 变换、`w` 累积和最终 `1-exp(-x)` 色彩表达。

@@ -102,3 +102,11 @@ Pass 结构如下：
 教学拆解应从 `P(z)` 开始：路径函数同时驱动相机位置和朝向，形成连续穿行；`fractal` 用多次 `abs(sin(p))-1` 和反比缩放生成洞穴表面；`root` 用重复局部 xy、随 z 旋转的细管形成根须；`map` 用 smooth min 融合洞壁和根系，并用 `hitRoot` 做材质分层。march 中的亮度累积提供绿色雾光。
 
 质量边界：全局材质标记扩展性弱，纹理缺失会削弱表面质感，光照偏风格化。手册中应把它与 `Entangled Vines`、路径隧道模板和根系/管网类样本建立关联。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：放在“路径飞行隧道 + 有机管网”的核心样本。它适合讲 `P(z)` 相机路径、root/cave 两类距离组合和 march glow 如何一起形成可穿行的根系圣所。
+- 前端分层建议：拆成 path camera、fractal cave distance、root tube distance、smooth min blend、material/root flag、texture/glow 六层。核心标签应是 path-flight tunnel、root/cave distance layers、organic pipe network。
+- 关键运行展示：提供 `P(T)` 到 `P(T+1)` 的路径可视化、只看洞壁、只看根须、root/cave blend 权重、关闭纹理、关闭 glow 的对照。这样能区分形体、表面细节和绿色氛围光。
+- 参数实验建议：调路径弯曲、根须 repeat 尺度、随 z 旋转速度、fractal 迭代次数、smooth min 半径、glow 强度和三平面纹理权重。观察通道可读性、根须密度、表面碎裂和雾光过曝。
+- 前端展示建议：源码入口优先跳到 `P(z)`、`fractal`、`root`、`map` 和 march 累积段；同类案例应链接 Entangled Vines、organic tunnel、程序管网，而不是普通植物模拟。

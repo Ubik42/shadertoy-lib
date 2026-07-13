@@ -150,3 +150,11 @@ o = tanh(o/2e4/length(u));
 - 技术可信度：已有分析准确拆出 ray distance、z 相关旋转、基础 sine 条纹、多 octave cosine 扰动、步长/亮度共用 `s` 和 tanh 压缩。需要强调无可靠法线/阴影。
 - 学习价值：适合讲短代码如何做体积隧道感。读者能看到密度场不命中表面，也可以通过接近度积分产生强空间视觉。
 - 对照关系：可与 Microraymarcher、Neon Tunnel、体积云和严格 SDF tunnel 对照；本例代表 code-golf 的有机密度路线。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：放在“code-golf 密度积分隧道”的入门到中阶案例。它不是 SDF 表面，也不是真实菌丝模拟，适合训练学习者把压缩变量还原成 ray distance、sample position、density 和 accumulated light。
+- 前端分层建议：提供 compressed loop / expanded pseudocode 双栏，再拆成 z 相关旋转、基础 `sin(x+y)` 条纹、cosine octave 扰动、step/light 共用 density、tanh 中心压缩五层。
+- 关键运行展示：显示只保留基础条纹、逐层开启 n=1/2/4/8/16 octave、中心 ray/边缘 ray 累积剖面、最终白色菌丝洞四个状态。这样能看清细丝来自多频周期扰动，而不是模型或纹理。
+- 参数实验建议：调 octave 权重、频率、相位、步长下限、亮度 falloff、中心增强和 tonemap。重点记录直条纹、菌丝、烟雾、杂乱噪声之间如何切换。
+- 前端展示建议：索引中标明 non-SDF density accumulation。相似案例应连接 Microraymarcher、Neon Tunnel、体积云和严格 SDF tunnel，让学习者比较“接近度积分”和“表面命中”的差别。

@@ -132,3 +132,11 @@ deep_status: reviewed_visual_and_code_pc4k_timeline_madtracing_deep
 - 运行依赖判断：元数据里存在 SoundCloud `musicstream`，但当前视觉 GLSL 未采样音频通道；音乐会影响原始播放体验和节奏感，不影响本地视觉几何、madtracing 结构和教学拆解。
 - 预览风险：单张截图容易落在暗场、遮幅或过渡帧。前端推荐展示森林段、城市段、毁灭段、水面 outro 和黑色核心段的多时间点采样，避免把它误判为“只有一张暗色废墟图”。
 - 教学练习：固定 `seq_code` 分别隔离 forest/city/destruction；降低 `QN/QD` 对比前向体积累积与反射采样；临时禁用上一帧混合观察噪声和时域稳定差异。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：放在“PC4k/demoscene 时间线工程”的综合案例。学习者要先读 `SCENES` 和 `cb(n)` 导演表，再读几何；它不是单一废墟城市 shader，而是一套压缩多场景 intro。
+- 前端分层建议：拆成 scene timeline、bitmask controls、map distance/material/colorBias、forest/city/destruction branch isolation、QN/QD madtracing、feedback accumulation 六层。核心标签应是 demoscene timeline、bitmask scene system、madtracing。
+- 关键运行展示：按 forest、city、destruction、水面 outro、black core 各取 2-3 个推荐时间点，形成 multi-time preview strip。再提供固定 `seq_code` 的分支隔离，避免单帧暗场误导学习。
+- 参数实验建议：调 `QN/QD` 步数、关闭上一帧混合、固定 bitmask、单独打开 `vines/lattice/vcore/water/black core`，记录噪声、体积感、反射采样、残影和叙事切换。
+- 前端展示建议：详情页显示 musicstream 运行依赖和“视觉 GLSL 不采样音频”的边界；源码入口优先跳到 `SCENES`、`cb(n)`、`map`、`QN/QD` 两段循环和 feedback 混合行。
