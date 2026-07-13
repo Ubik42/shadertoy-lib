@@ -19,7 +19,7 @@
 把 阶段暂停与学习价值复盘-2026-07-10.md 当作本工程长期任务的主合同。所有循环、自动唤起和继续执行都服务于这件事：全面阅读和理解已有数据，持续打磨一套真实、细致、有教学价值的 ShaderToy 教学手册。任何流程性动作都只能服务于这个目标；如果一次执行主要消耗在状态记录、prompt 微调、模板字段、反复 git status、暂存区操作或切碎提交上，而没有让教学手册、技术簇、案例对照、AI chunk 或前端学习视图变得更好，就说明执行方向错了，应立刻回到阅读、比较和教材写作。
 
 当前即时重点：
-先把 1000 个 shader 的学习分类打磨到可信。开始工作时先读 `docs/用户阅读/1000个Shader学习分类总览.md` 和 `docs/用户阅读/1000个Shader分类质量审计.md`，以审计报告里的 P2 疑点为优先队列；逐条读对应深读文档、源码摘要、pass/input 和相邻章节，修正 `curation/02-知识系统/learning-overrides.json`、分类规则或教学手册解释。每批完成后重建 `learning:build`、`docs:learning-route`、`classification:audit`，直到 P2 队列收敛到只剩真实运行限制或明确保留的边界案例。
+围绕一个教学主题横向阅读和写作，把 1000 个 shader 的已有深读、源码摘要、pass/input、运行能力和相似案例关系消化成更好的学习路线。优先补技术簇、章节导读、案例对照、练习路线和 AI 可索引知识块；分类审计只作为收口时确认入口和索引没有被写坏的辅助工具，不作为主要工作内容。
 
 本任务的主要进度衡量：
 一批 shader 被重新读懂以后，能沉淀出更好的教材结构。优先看已有深读文档、源码摘要、pass/input、运行能力、预览结果、章节归属和相似案例索引，把这些证据合并成“这类效果怎么成立、哪些案例其实相似、关键差异在哪里、零基础怎么学、能怎么改写”的教学内容。单纯推进文件数、频繁保存中间状态或整理任务清单不能视为主要成果。
@@ -81,7 +81,8 @@
 - 1000 个 shader 已有深读文档和学习地图。
 - 406 个深读文档已有统一的“学习拆解与前端展示补充”段落，剩余 594 个继续分批补。
 - GLSL 零基础前置课已落盘：curation/02-知识系统/深度教学手册/00-GLSL零基础/
-- 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、retro-media-pipeline、audio-interaction、input-state-controls、multipass-feedback、texture-media、media-dependency-pipeline、simulation-fluid-particles、shader-app-game-ui、shader-engine-runtime、style-illustration、large-scene-organization、cinematic-cues-fixed-camera、performance-codegolf、short-code-expansion-training、formula-density-tunnels、remake-demoscene、noise-fbm-domain-warp、clouds-volume、terrain-heightfield、space-celestial-backgrounds。
+- 已落盘技术簇：shaping-2d、water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、retro-media-pipeline、audio-interaction、input-state-controls、multipass-feedback、texture-media、media-dependency-pipeline、simulation-fluid-particles、shader-app-game-ui、shader-engine-runtime、style-illustration、large-scene-organization、cinematic-cues-fixed-camera、performance-codegolf、short-code-expansion-training、formula-density-tunnels、remake-demoscene、noise-fbm-domain-warp、clouds-volume、terrain-heightfield、space-celestial-backgrounds。
+- `shaping-2d` 已补二级判别地图：按 shape mask/smoothstep、曲线线段描边、解析过滤/带限、tile/cell id、极坐标/log-polar、时间函数/Fourier、glow/halo/VFX 和 2.5D/UI 假深度组织学习入口。
 - `sdf-composition` 已补二级判别地图：按最小 sphere tracing、可读入门/材质 ID、基元词典/CSG、渲染配套、曲线路径、空间重复/度量替换、纹理位移、AA、时间采样、复杂角色和 traversal 边界组织学习入口。
 - `water-ocean` 已补二级判别地图：按无限海面高度场、海岸/河流/浅水系统、屏幕空间雨窗/涟漪折射、透明/体积水、水下氛围、焦散辅助纹理、风格化水花、叙事水体和物体交互组织学习入口。
 - `terrain-heightfield` 已补二级判别地图：按普通高度场、三角高度场 traversal、侵蚀 heightmap/滤镜、交互式地形工具链、路径空间/SDF 地貌和大型自然场景管线组织学习入口。

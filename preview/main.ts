@@ -727,6 +727,11 @@ const chapterManualPaths: Record<string, string> = {
 
 const technicalClusterLinks: TechnicalClusterLink[] = [
   {
+    label: '2D 形状/Mask/抗锯齿',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/二维形状Mask与抗锯齿.md',
+    keywords: ['foundation.shaping-2d', 'shaping-2d', '2d sdf', '2D SDF', '二维 SDF', '形状函数', 'mask', '遮罩', 'smoothstep', 'fwidth', '抗锯齿', '描边', '线段', '曲线', 'bezier', 'segment', 'stroke', 'filtered grid', 'filtered checker', 'bandlimited', 'hexagons', 'tile', 'cell id', '极坐标', 'log-polar', 'glow', 'halo', '2d signed distance functions', 'Smiley Tutorial', 'Glorious Line Algorithm', 'Bezier - Signed Distance'],
+  },
+  {
     label: '水体与海面',
     href: '/curation/02-知识系统/深度教学手册/技术簇/水体与海面.md',
     keywords: ['natural.water-ocean', 'water-ocean', '水体', '海面', '海洋', '水面', '浪', '高度场', 'water', 'ocean', 'sea', 'river', 'lake', 'wave'],
