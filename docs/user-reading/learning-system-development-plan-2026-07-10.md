@@ -27,6 +27,8 @@
 
 连续执行时，优先把时间花在全量材料的真实阅读和横向综合上：从已有深读文档、章节、源码摘要、pass/input 结构里找出一类 shader 的共同骨架，再写出读者能学习的解释、案例差异、边界和练习。Git 提交只在完整教学主题收口时进行一次，用来记录清晰成果。
 
+循环任务的正确粒度是一个教学主题，而不是一串状态更新。每个主题都要读一组真实案例，合并相似做法，指出关键差异、独特亮点、学习前置和可改写方向，再把结果写进手册、技术簇、案例对照或 AI chunk 设计。
+
 每个开发批次应围绕一个教学问题展开，例如：
 
 - 这类 shader 的核心技术骨架是什么。
@@ -96,15 +98,16 @@
 12. `02-geometry/03-space-repetition-folding.md` -> `technical-clusters/space-repetition-folding.md`
 13. `02-geometry/05-voxel-grid.md` -> `technical-clusters/voxel-grid.md`
 14. `05-systems/04-texture-media.md` -> `technical-clusters/texture-media.md`
-15. `05-systems/02-simulation-fluid-particles.md` -> `technical-clusters/simulation-fluid-particles.md`
-16. `05-systems/05-shader-app-game-ui.md` -> `technical-clusters/shader-app-game-ui.md`
-17. `05-systems/05-shader-app-game-ui.md` 和 `06-composition/04-remake-demoscene.md` -> `technical-clusters/shader-engine-runtime.md`
-18. `06-composition/01-style-illustration.md` -> `technical-clusters/style-illustration.md`
-19. `06-composition/02-large-scene-organization.md` -> `technical-clusters/large-scene-organization.md`
-20. `06-composition/02-large-scene-organization.md` -> `technical-clusters/cinematic-cues-fixed-camera.md`
-21. `06-composition/03-performance-codegolf.md` -> `technical-clusters/performance-codegolf.md`
-22. `06-composition/03-performance-codegolf.md` -> `technical-clusters/short-code-expansion-training.md`
-23. `06-composition/04-remake-demoscene.md` -> `technical-clusters/remake-demoscene.md`
+15. `05-systems/04-texture-media.md` -> `technical-clusters/media-dependency-pipeline.md`
+16. `05-systems/02-simulation-fluid-particles.md` -> `technical-clusters/simulation-fluid-particles.md`
+17. `05-systems/05-shader-app-game-ui.md` -> `technical-clusters/shader-app-game-ui.md`
+18. `05-systems/05-shader-app-game-ui.md` 和 `06-composition/04-remake-demoscene.md` -> `technical-clusters/shader-engine-runtime.md`
+19. `06-composition/01-style-illustration.md` -> `technical-clusters/style-illustration.md`
+20. `06-composition/02-large-scene-organization.md` -> `technical-clusters/large-scene-organization.md`
+21. `06-composition/02-large-scene-organization.md` -> `technical-clusters/cinematic-cues-fixed-camera.md`
+22. `06-composition/03-performance-codegolf.md` -> `technical-clusters/performance-codegolf.md`
+23. `06-composition/03-performance-codegolf.md` -> `technical-clusters/short-code-expansion-training.md`
+24. `06-composition/04-remake-demoscene.md` -> `technical-clusters/remake-demoscene.md`
 
 ## 阶段 3：标签置信度分层
 
@@ -204,6 +207,6 @@
 
 1. 完成阶段 1 的 `00-glsl-primer`。
 2. 把 primer 入口接入教学手册、用户阅读入口和生成脚本。
-3. 继续细化二级技术簇和教学手册横向综合：媒体管线，以及已落盘技术簇内的案例对照。
+3. 继续细化二级技术簇和教学手册横向综合：已落盘技术簇内的案例对照、AI 检索 chunk 化。
 4. 围绕当前技术簇补证据层深读段落；下一候选批次是 `3dGSWR` 批次。
 5. 继续前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选。

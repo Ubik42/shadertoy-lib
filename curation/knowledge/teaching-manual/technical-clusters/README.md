@@ -19,6 +19,7 @@
 | 音频与交互 | [audio-interaction.md](audio-interaction.md) | [05-systems/03-audio-interaction.md](../05-systems/03-audio-interaction.md) |
 | 多 Pass 与反馈 | [multipass-feedback.md](multipass-feedback.md) | [05-systems/01-multipass-feedback.md](../05-systems/01-multipass-feedback.md) |
 | 纹理/Cubemap/视频/Volume/外部媒体 | [texture-media.md](texture-media.md) | [05-systems/04-texture-media.md](../05-systems/04-texture-media.md) |
+| 媒体输入依赖/资源语义/本地预览诊断 | [media-dependency-pipeline.md](media-dependency-pipeline.md) | [05-systems/04-texture-media.md](../05-systems/04-texture-media.md) |
 | 流体/粒子/反应扩散/元胞自动机 | [simulation-fluid-particles.md](simulation-fluid-particles.md) | [05-systems/02-simulation-fluid-particles.md](../05-systems/02-simulation-fluid-particles.md) |
 | Shader 应用/小游戏/GUI/文字系统 | [shader-app-game-ui.md](shader-app-game-ui.md) | [05-systems/05-shader-app-game-ui.md](../05-systems/05-shader-app-game-ui.md) |
 | Shader 内引擎工程/状态纹理/运行时架构 | [shader-engine-runtime.md](shader-engine-runtime.md) | [05-systems/05-shader-app-game-ui.md](../05-systems/05-shader-app-game-ui.md) |

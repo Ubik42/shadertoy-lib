@@ -734,6 +734,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     keywords: ['systems.texture-media', 'texture-media', '纹理', '贴图', '采样', '外部媒体', 'texture', 'texture sampling', 'texturegrad', 'texturelod', 'mipmap', 'lod', 'no-tile', 'detiling', 'triplanar', 'cubemap', 'cube map', 'environment map', 'reprojection', 'video', 'webcam', 'musicstream', 'external media', 'volume', 'atlas', 'packed volume', 'media-input.texture', 'media-input.cubemap', 'media-input.video', 'media-input.volume'],
   },
   {
+    label: '媒体依赖/预览诊断',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/media-dependency-pipeline.md',
+    keywords: ['media-dependency-pipeline', '媒体依赖', '资源语义', '预览诊断', '输入诊断', 'asset manifest', 'channel manifest', 'external media dependency', 'preview diagnosis', 'missing media', 'fallback', 'musicstream', 'music texture', 'video frame missing', 'webcam', 'custom texture', 'SetTexture', 'cubemap proxy', 'generated atlas', 'buffer atlas', 'metadata-only', 'content source', 'geometry source', 'data carrier', 'Gameboy', 'oilArt', 'Ascii Art', 'Extruded Video Image', 'notebook drawings', 'Load Custom Textures', 'Reprojection II', 'STARRY NIGHT', 'Copper Flesh', 'Fantasy Escape', 'Then and Before'],
+  },
+  {
     label: '模拟/流体/粒子',
     href: '/curation/knowledge/teaching-manual/technical-clusters/simulation-fluid-particles.md',
     keywords: ['systems.simulation-fluid-particles', 'simulation-fluid-particles', '模拟', '流体', '粒子', '反应扩散', '元胞自动机', '水波', '水文', '速度场', '压力场', '密度场', 'simulation', 'fluid', 'particles', 'particle buffer', 'reaction diffusion', 'cellular automata', 'advection', 'velocity field', 'pressure', 'divergence', 'sph', 'boids', 'slime', 'life', 'game of life', 'outflow', 'lattice boltzmann', 'vorticity', 'smoke', 'ink'],

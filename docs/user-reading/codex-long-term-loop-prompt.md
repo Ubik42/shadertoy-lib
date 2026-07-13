@@ -15,6 +15,8 @@
 核心工作方式：
 连续执行的含义是持续阅读、比较、归纳和写作教材。每一轮都要先围绕一个教学问题或技术簇，横向阅读足够多的已有深读文档、教学章节和代表源码结论，再把这些证据综合成更好的教学手册内容、技术簇定义、案例对照表、前端学习视图或 AI 检索 chunk。单个 shader 的补充段落只在它能支撑手册、对照或检索质量时处理。
 
+循环任务的进度定义为“读懂一批 shader 后形成可学习的知识结构”：看清共同骨架、区分相似案例、提炼独特亮点、写出边界和练习。状态刷新、机械补字段和频繁 git 提交都不能算主要产出；一个主题批次应先集中阅读和写作，等形成完整教学成果后再检查并提交一次。
+
 核心产物分层：
 1. 证据层：curation/deep-generated/shaders/*.md，记录单个 shader 的做法、pass/input、亮点、边界和源码阅读结论。
 2. 教材层：curation/knowledge/teaching-manual/，把大量案例合并成学习路线、技术簇、案例差异和练习。
@@ -40,11 +42,11 @@
 - 1000 个 shader 已有深读文档和学习地图。
 - 406 个深读文档已有统一的“学习拆解与前端展示补充”段落，剩余 594 个继续分批补。
 - GLSL 零基础前置课已落盘：curation/knowledge/teaching-manual/00-glsl-primer/
-- 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、retro-media-pipeline、audio-interaction、multipass-feedback、texture-media、simulation-fluid-particles、shader-app-game-ui、shader-engine-runtime、style-illustration、large-scene-organization、cinematic-cues-fixed-camera、performance-codegolf、short-code-expansion-training、formula-density-tunnels、remake-demoscene、noise-fbm-domain-warp、clouds-volume、terrain-heightfield、space-celestial-backgrounds。
+- 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、retro-media-pipeline、audio-interaction、multipass-feedback、texture-media、media-dependency-pipeline、simulation-fluid-particles、shader-app-game-ui、shader-engine-runtime、style-illustration、large-scene-organization、cinematic-cues-fixed-camera、performance-codegolf、short-code-expansion-training、formula-density-tunnels、remake-demoscene、noise-fbm-domain-warp、clouds-volume、terrain-heightfield、space-celestial-backgrounds。
 - 前端查看器已能从 shader 学习导航区展示“本 shader 学什么”、前置阅读路径、技术簇、技术分层、Pass/源码入口和同类案例对照。
 
 本轮优先做一个有教学产出的主题批次。按这个顺序选方向：
-1. 围绕一个技术簇或教学问题做横向综合：例如媒体管线或已落盘技术簇内的案例对照。
+1. 围绕一个技术簇或教学问题做横向综合：例如已落盘技术簇内的案例对照、AI 检索 chunk 化或前端学习视图二期。
 2. 为教学手册补“怎么学、看哪些代表、相似案例差异、常见误解、练习路线”，并把代表 shader 的证据链接回深读文档。
 3. 再处理支撑该主题的逐条深读补充：当前候选为 3dGSWR-Sphere_FBM_Terrain.md、3dl3RH-GRIS_Pause_Menu.md、3dlfWs-STARRY_NIGHT.md、3dlSzs-GLSL_Auto_Tetris.md、3dtBWX-Cube_Circle_Sketch.md、3dVfDc-Decorated_Christmas_Spiral.md。
 4. 或推进前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选。
@@ -80,7 +82,7 @@
 
 | 优先级 | 技术簇 | 对应章节 |
 |---:|---|---|
-| 1 | 二级技术簇细化：媒体管线、技术簇内案例对照 | `curation/knowledge/teaching-manual/technical-clusters/` |
+| 1 | 二级技术簇细化：技术簇内案例对照、AI 检索 chunk 化 | `curation/knowledge/teaching-manual/technical-clusters/` |
 | 2 | 教学手册横向合并：代表案例、变体案例、边界案例、练习路线 | `curation/knowledge/teaching-manual/` |
 | 3 | 前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选 | `preview/main.ts` |
 | 4 | 逐条深读展示补充，作为技术簇证据层补强 | `curation/deep-generated/shaders/*.md` |

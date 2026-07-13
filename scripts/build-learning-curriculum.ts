@@ -1165,6 +1165,7 @@ function renderTeachingManualFiles(
     '| 音频、鼠标、键盘与交互 | [打开](technical-clusters/audio-interaction.md) |',
     '| 多 Pass、反馈 Buffer 与时间累积 | [打开](technical-clusters/multipass-feedback.md) |',
     '| 纹理、Cubemap、视频、Volume 与外部媒体 | [打开](technical-clusters/texture-media.md) |',
+    '| 媒体输入依赖、资源语义与本地预览诊断 | [打开](technical-clusters/media-dependency-pipeline.md) |',
     '| 流体、粒子、反应扩散与元胞自动机 | [打开](technical-clusters/simulation-fluid-particles.md) |',
     '| Shader 内应用、小游戏、GUI 与文字系统 | [打开](technical-clusters/shader-app-game-ui.md) |',
     '| Shader 内引擎工程、状态纹理与运行时架构 | [打开](technical-clusters/shader-engine-runtime.md) |',
