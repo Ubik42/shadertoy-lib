@@ -25,7 +25,7 @@
 - 主要文本产出落在教材层：章节导读、技术簇、案例对照、常见误解、练习路线、可改写方向。
 - 证据层更新服务于教材层：补单个 shader 段落时，要能反向支撑某个教学判断。
 - 索引和前端更新服务于使用层：让用户按问题进入案例、源码、预览和改写路径。
-- Git 提交只作为完整主题批次的收口记录，提交前再集中检查 diff、入口、生成脚本和必要命令。
+- 版本记录只作为完整主题批次的收口保存点，收口前再集中检查入口、生成脚本、必要命令和变更边界。
 
 核心产物分层：
 1. 证据层：curation/deep-generated/shaders/*.md，记录单个 shader 的做法、pass/input、亮点、边界和源码阅读结论。
@@ -36,7 +36,7 @@
 1. 先判断这批案例能教会读者什么，再决定写在哪里。
 2. 先合并相似做法，指出关键差异、独特亮点、适用边界和可改写方向。
 3. 先让教学手册和技术簇变得更真实细致，再补证据层字段。
-4. Git 只作为批次收口工具；一个完整教学主题完成后再检查和提交一次，避免把阅读和写作切碎成低价值提交。
+4. 版本保存只服务于教学产物收口；一个完整教学主题完成后再集中检查和保存，避免把阅读、比较和写作切碎成低价值动作。
 5. 本轮产出必须能帮助读者回答“我该先学什么、看哪些 shader、它们差在哪里、我能怎么改写”。
 
 开始前先读这些文件：
@@ -54,7 +54,7 @@
 - GLSL 零基础前置课已落盘：curation/knowledge/teaching-manual/00-glsl-primer/
 - 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、retro-media-pipeline、audio-interaction、input-state-controls、multipass-feedback、texture-media、media-dependency-pipeline、simulation-fluid-particles、shader-app-game-ui、shader-engine-runtime、style-illustration、large-scene-organization、cinematic-cues-fixed-camera、performance-codegolf、short-code-expansion-training、formula-density-tunnels、remake-demoscene、noise-fbm-domain-warp、clouds-volume、terrain-heightfield、space-celestial-backgrounds。
 - AI 检索 chunk 首轮已开始：`npm run knowledge:chunks` 会生成 `generated/ai-learning-chunks.jsonl`，按 concept/case/comparison/risk 拆分教学手册、单 shader、同类对照和运行风险；`npm run knowledge:chunk-query` 可按问题、类型、shader、章节和预览能力查询这些 chunk。
-- 前端查看器已能从 shader 学习导航区展示“本 shader 学什么”、前置阅读路径、技术簇、技术分层、Pass 数据流图、源码入口和同类案例对照。
+- 前端查看器已能从 shader 学习导航区展示“本 shader 学什么”、前置阅读路径、技术簇、技术分层、Pass 数据流图、输入与状态调试面板、源码入口和同类案例对照。
 
 本轮优先做一个有教学产出的主题批次。按这个顺序选方向：
 1. 围绕一个技术簇或教学问题做横向综合：例如已落盘技术簇内的案例对照、AI 检索 chunk 化或前端学习视图二期。
@@ -72,7 +72,7 @@
 - 修改教学手册入口时，同时更新 scripts/build-learning-curriculum.ts 中对应生成内容，避免下次生成覆盖人工入口。
 - 如果新增技术簇，要接入 curation/knowledge/teaching-manual/technical-clusters/README.md、curation/knowledge/teaching-manual/README.md、preview/main.ts 的技术簇匹配规则、docs/viewer.md。
 - 如果改前端，跑 npm run typecheck。
-- 批次内集中阅读和落盘，完成一个有意义的教学主题后再做必要检查和一次清晰提交。
+- 批次内集中阅读、比较和落盘，完成一个有意义的教学主题后再做必要检查和阶段性保存。
 - 不再使用 Obsidian 分类交互作为主通路；当前主通路是工程内教学手册、技术簇、机器索引和 Web 查看器。
 - 不要把用户的问题当反问。遇到疑问句先正面回答，再执行。
 - 如果工作区有遗留改动，先判断内容；相关内容一起提交，避免留下暂存区或未提交状态。
@@ -84,8 +84,8 @@
 4. 落盘教学手册、技术簇、案例对照、AI chunk 计划或前端学习视图；单 shader 补充只作为证据层同步。
 5. 更新必要入口和计划状态，避免生成脚本覆盖人工入口。
 6. 做最小必要检查；文档批次重点检查入口、链接、生成脚本同步和 diff，前端/脚本批次再跑 typecheck 或对应命令。
-7. 一个完整主题批次收口后再 git status，并用一次清晰 commit message 提交。
-8. 最终回复只说本轮完成的教学产物、主要文件、检查结果和 commit。
+7. 一个完整主题批次收口后再检查变更边界，确认没有无关暂存或遗漏文件，并做一次阶段性保存。
+8. 最终回复只说本轮完成的教学产物、主要文件、检查结果和保存记录。
 ```
 
 ## 当前下一批建议
@@ -105,5 +105,5 @@
 - 技术簇不只是概念讲解，必须落到已有 shader 案例。
 - 教学手册要体现横向比较和学习路线，而不是只附加单条模板段落。
 - 前端相关入口和文档入口保持一致。
-- `git status --short` 为空。
-- 最终回复包含 commit hash。
+- 变更已经阶段性保存，工作区没有无关暂存或遗漏文件。
+- 最终回复包含本轮教学产物、检查结果和保存记录。

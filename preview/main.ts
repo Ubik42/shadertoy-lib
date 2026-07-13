@@ -162,6 +162,13 @@ interface SourceEntry {
   code?: string;
 }
 
+interface InputStateLearningRow {
+  label: string;
+  contract: string;
+  debug: string;
+  test: string;
+}
+
 interface TopicOverride {
   add?: string[];
   remove?: string[];
@@ -1762,6 +1769,192 @@ function addPassFlowGraph(parent: HTMLElement, entry: CatalogEntry): void {
   parent.append(graph, note);
 }
 
+function inputStateHaystack(entry: CatalogEntry): string {
+  const learning = learningFor(entry);
+  const record = knowledgeFor(entry);
+  return [
+    entry.id,
+    entry.name,
+    ...entry.tags,
+    record?.deep_status,
+    record?.visual_summary,
+    record?.code_understanding,
+    record?.rewritten_summary,
+    record?.original_description,
+    ...(record?.reusable_tips ?? []),
+    ...(record?.limitations ?? []),
+    learning?.why_learn,
+    ...(learning?.key_takeaways ?? []),
+  ].filter((value): value is string => typeof value === 'string' && value.length > 0).join(' ').toLowerCase();
+}
+
+function detectedInputKinds(entry: CatalogEntry, capability: PreviewCapabilityRecord): Set<string> {
+  const record = knowledgeFor(entry);
+  const passes = shaderPassesForEntry(entry);
+  const kinds = new Set<string>();
+  const haystack = inputStateHaystack(entry);
+  const inputTypes = new Set<string>([
+    ...Object.keys(record?.input_types ?? {}),
+    ...Object.keys(capability.input_types ?? {}),
+    ...passes.flatMap((pass) => (pass.inputs ?? []).map((input) => input.type ?? '')),
+  ].filter(Boolean));
+  const passTypes = new Set<string>([
+    ...Object.keys(record?.pass_types ?? {}),
+    ...Object.keys(capability.pass_types ?? {}),
+    ...passes.map((pass) => pass.type ?? ''),
+  ].filter(Boolean));
+
+  if (inputTypes.has('keyboard') || /\binput - keyboard\b|\bkeyboard texture\b|key code|键盘纹理|方向键/.test(haystack)) kinds.add('keyboard');
+  if (/\binput - mouse\b|\bimouse\b|\bmouse ray\b|\bmouse picking\b|鼠标|拖拽/.test(haystack)) kinds.add('mouse');
+  if (['music', 'musicstream', 'mic'].some((type) => inputTypes.has(type)) || passTypes.has('sound') || /sound pass|mainsound|\bfft\b|音乐纹理|音频纹理|麦克风|musicstream/.test(haystack)) kinds.add('audio');
+  if (passTypes.has('buffer') || inputTypes.has('buffer') || /feedback buffer|state texel|状态纹理|固定 texel|active control/.test(haystack)) kinds.add('feedback');
+  if (['musicstream', 'video', 'webcam', 'volume'].some((type) => inputTypes.has(type)) || capability.missing_media_inputs.length > 0 || capability.unsupported_inputs.some((type) => ['video', 'webcam', 'volume'].includes(type))) kinds.add('media');
+
+  return kinds;
+}
+
+function inputChannelSummaries(entry: CatalogEntry, capability: PreviewCapabilityRecord): string[] {
+  const passes = shaderPassesForEntry(entry);
+  if (passes.length > 0) {
+    return passes.flatMap((pass, passIndex) =>
+      [...(pass.inputs ?? [])]
+        .sort((a, b) => (a.channel ?? 99) - (b.channel ?? 99))
+        .map((input) => {
+          const source = input.filepath ? ` · ${basename(input.filepath)}` : input.id ? ` · ${input.id}` : '';
+          return `${passDisplayName(passIndex, pass)} iChannel${input.channel ?? '?'}: ${inputTypeLabel(input.type)}${source}`;
+        }),
+    ).slice(0, 8);
+  }
+
+  const record = knowledgeFor(entry);
+  return Object.entries(record?.input_types ?? capability.input_types)
+    .map(([type, count]) => `${inputTypeLabel(type)} x${count}`)
+    .slice(0, 8);
+}
+
+function inputStateLearningRows(entry: CatalogEntry, capability: PreviewCapabilityRecord): InputStateLearningRow[] {
+  const kinds = detectedInputKinds(entry, capability);
+  const rows: InputStateLearningRow[] = [];
+
+  if (kinds.has('mouse')) {
+    rows.push({
+      label: '鼠标 iMouse',
+      contract: '`xy` 是按住位置，`abs(zw)` 是最后点击位置，`sign(z/w)` 表示按住与点击状态。',
+      debug: '先显示红点、蓝点、拖拽线和四分量数值，再接相机、画笔或 UI hit test。',
+      test: '点击、按住、拖动、释放、鼠标离开画布后返回。',
+    });
+  }
+
+  if (kinds.has('keyboard')) {
+    rows.push({
+      label: '键盘纹理',
+      contract: 'key code 是 x 坐标，row 0 held，row 1 pressed pulse，row 2 toggle，读取应使用 `texelFetch`。',
+      debug: '显示常用 key code、三行状态、上一帧值和输入动作映射。',
+      test: '长按、点按、快速连击、toggle 两次，确认持续态和边沿态没有混用。',
+    });
+  }
+
+  if (kinds.has('audio')) {
+    rows.push({
+      label: '音频输入',
+      contract: 'music/mic 通常是 FFT 与 waveform 数据；Sound pass 自合成则要找 `mainSound`、BPM、beat 和乐器层。',
+      debug: '显示频谱 row、waveform row、当前 bin、合成/真实/静音状态。',
+      test: '真实音频、合成音频、静音三种模式；检查画面在缺资源时是否仍可学习源码结构。',
+    });
+  }
+
+  if (kinds.has('feedback')) {
+    rows.push({
+      label: 'Buffer 状态',
+      contract: 'buffer 输入可能是上一帧颜色，也可能是固定 texel 状态数据库、棋盘、UI 状态或历史采样。',
+      debug: '结合 Pass 图看 input -> state buffer -> image，标出自反馈、初始化、reset 和状态 texel。',
+      test: '首次加载、等待 settle、重置、窗口尺寸变化、重复输入后的状态稳定性。',
+    });
+  }
+
+  if (kinds.has('media')) {
+    rows.push({
+      label: '媒体资源',
+      contract: 'video/webcam/volume/musicstream 依赖外部资源或浏览器权限，静态截图不能证明真实输入链路。',
+      debug: '显示资源可用性、缺失列表、合成 fallback、真实/模拟输入切换。',
+      test: '启用媒体、拒绝权限、缺资源 fallback、暂停/恢复媒体流。',
+    });
+  }
+
+  return rows;
+}
+
+function addInputStateLearningPanel(parent: HTMLElement, entry: CatalogEntry, capability: PreviewCapabilityRecord): void {
+  const rows = inputStateLearningRows(entry, capability);
+  if (rows.length === 0) return;
+
+  const block = document.createElement('div');
+  block.className = 'learning-block input-state-block';
+  appendLearningSubheading(block, '输入与状态调试');
+
+  const summary = document.createElement('p');
+  summary.className = 'input-state-summary';
+  summary.textContent = '先验证输入契约和事件边沿，再看它们如何写入 buffer 或驱动画面。这个面板用于决定该手动测试什么。';
+  block.appendChild(summary);
+
+  const channels = inputChannelSummaries(entry, capability);
+  if (channels.length > 0) {
+    const channelList = document.createElement('div');
+    channelList.className = 'input-state-channel-list';
+    for (const item of channels) {
+      const chip = document.createElement('span');
+      chip.textContent = item;
+      channelList.appendChild(chip);
+    }
+    block.appendChild(channelList);
+  }
+
+  const grid = document.createElement('div');
+  grid.className = 'input-state-grid';
+  for (const row of rows) {
+    const card = document.createElement('div');
+    card.className = 'input-state-card';
+
+    const title = document.createElement('strong');
+    title.textContent = row.label;
+
+    const list = document.createElement('dl');
+    for (const [label, value] of [
+      ['契约', row.contract],
+      ['调试', row.debug],
+      ['测试', row.test],
+    ] as Array<[string, string]>) {
+      const dt = document.createElement('dt');
+      dt.textContent = label;
+      const dd = document.createElement('dd');
+      dd.textContent = value;
+      list.append(dt, dd);
+    }
+
+    card.append(title, list);
+    grid.appendChild(card);
+  }
+  block.appendChild(grid);
+
+  appendLearningActions(block, [
+    {
+      label: '打开输入技术簇',
+      onClick: () => {
+        window.open('/curation/knowledge/teaching-manual/technical-clusters/input-state-controls.md', '_blank', 'noreferrer');
+      },
+    },
+    {
+      label: '查看 Pass 图',
+      onClick: () => {
+        selectDetailTab('analysis');
+        document.querySelector('.pass-flow-graph')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      },
+    },
+  ]);
+
+  parent.appendChild(block);
+}
+
 function addLearningPassEntry(parent: HTMLElement, entry: CatalogEntry, capability: PreviewCapabilityRecord): void {
   const record = knowledgeFor(entry);
   const passSummary = Object.entries(record?.pass_types ?? capability.pass_types)
@@ -1859,6 +2052,7 @@ function addLearningSection(parent: HTMLElement, entry: CatalogEntry): void {
   addLearningPath(section, learning, entry);
   addTechniqueLayers(section, learning, capability);
   addLearningPassEntry(section, entry, capability);
+  addInputStateLearningPanel(section, entry, capability);
   appendInlineList(section, '学习要点', learning.key_takeaways);
   appendInlineList(section, '前置概念', learning.prerequisites);
   appendInlineList(section, '练习方向', learning.practice_prompts);
