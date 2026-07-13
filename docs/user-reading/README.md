@@ -46,6 +46,7 @@
 
 - AI 索引：`curation/knowledge/generated/shader-index.jsonl`
 - AI 学习 chunk：`curation/knowledge/generated/ai-learning-chunks.jsonl`
+- AI chunk 查询：`npm run knowledge:chunk-query -- --q="液态玻璃 折射" --context`
 - 学习分类：`curation/knowledge/generated/shader-learning-map.json`
 - 树形分类：`curation/knowledge/generated/shader-taxonomy.json`
 - 教学手册 manifest：`curation/knowledge/generated/teaching-manual-manifest.json`

@@ -32,8 +32,19 @@
 3. 用户问“为什么黑屏/没有声音/能不能换资源”时，优先检索 `risk`。
 4. 输出答案时把 chunk 当路由层，最终判断仍回到 `curation/deep-generated/shaders/*.md` 和源码。
 
-## 生成命令
+## 命令
 
 ```powershell
 npm run knowledge:chunks
+npm run knowledge:chunk-query -- --q="液态玻璃 折射" --limit=8
+npm run knowledge:chunk-query -- --q="oilArt 黑屏" --type=risk --context
+npm run knowledge:chunk-query -- --shader=Ms2SD1 --type=comparison --json
 ```
+
+常用筛选：
+
+- `--type concept|case|comparison|risk`
+- `--shader Ms2SD1`
+- `--chapter natural.water-ocean`
+- `--preview complete`
+- `--context` 输出可直接给 AI 使用的上下文包。

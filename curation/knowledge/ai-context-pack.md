@@ -42,6 +42,8 @@ npm run knowledge:query -- --q="transparent refraction" --limit=8
 npm run knowledge:query -- --topic=multi-pass-feedback --limit=12
 npm run knowledge:query -- --id=XtyGWD --json
 npm run knowledge:chunks
+npm run knowledge:chunk-query -- --q="液态玻璃 折射" --type=case --limit=8
+npm run knowledge:chunk-query -- --q="oilArt 黑屏" --type=risk --context
 npm run taxonomy:build
 ```
 

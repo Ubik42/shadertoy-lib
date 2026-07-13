@@ -191,7 +191,7 @@
 
 ## 阶段 6：AI 检索 chunk 化
 
-状态：首轮已开始，已新增 `npm run knowledge:chunks` 生成 concept/case/comparison/risk 四类 AI 学习 chunk。
+状态：首轮已开始，已新增 `npm run knowledge:chunks` 生成 concept/case/comparison/risk 四类 AI 学习 chunk，并用 `npm run knowledge:chunk-query` 支持按问题、类型、shader、章节和预览能力查询。
 
 把知识库拆成更适合 AI 调用的 chunk：
 

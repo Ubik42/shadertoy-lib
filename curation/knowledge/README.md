@@ -67,6 +67,8 @@ npm run learning:build
 - `generated/teaching-manual-manifest.json`: machine-readable file map for the detailed teaching manual.
 - `npm run knowledge:query -- --q="raymarching tunnel" --limit=8`: retrieve compact context.
 - `npm run knowledge:query -- --topic=raymarching-sdf --limit=12 --json`: machine-readable topic slice.
+- `npm run knowledge:chunk-query -- --q="液态玻璃 折射" --type=case --limit=8`: retrieve AI learning chunks by intent and type.
+- `npm run knowledge:chunk-query -- --q="oilArt 黑屏" --type=risk --context`: retrieve risk/debug context chunks.
 
 ## Human Entry Points
 
@@ -93,4 +95,5 @@ Run a quick local search:
 
 ```powershell
 npm run knowledge:query -- --q="cloud raymarch scattering" --limit=5
+npm run knowledge:chunk-query -- --q="黄色海面 云层" --context
 ```
