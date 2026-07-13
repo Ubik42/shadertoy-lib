@@ -819,7 +819,7 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
   {
     label: '风格化/插画/NPR',
     href: '/curation/knowledge/teaching-manual/technical-clusters/style-illustration.md',
-    keywords: ['composition.style-illustration', 'style-illustration', '风格化', '插画', '海报', '笔触', '非真实感', '线稿', '纸雕', '剪纸', '水彩', '点描', '素描', '复古', '像素风', 'CRT', 'NPR', 'stylized', 'illustration', 'poster', 'brush', 'stroke', 'ink', 'watercolor', 'stipple', 'hatching', 'sketch', 'toon', 'cel shading', 'outline', 'halftone', 'paper cut', 'paper texture', 'synthwave', 'retro', 'pixel art', 'crt', 'vhs', 'palette', 'limited palette', 'composition'],
+    keywords: ['composition.style-illustration', 'style-illustration', '风格化', '插画', '海报', '笔触', '非真实感', '线稿', '纸雕', '剪纸', '水彩', '点描', '素描', '复古', '像素风', 'CRT', 'NPR', 'stylized', 'illustration', 'poster', 'brush', 'stroke', 'ink', 'watercolor', 'stipple', 'pointillism', 'hatching', 'sketch', 'toon', 'cel shading', 'outline', 'halftone', 'paper cut', 'paper texture', 'alpha plane', 'mask atlas', 'buffer to paint', 'gradient guided', 'G-buffer', 'normal depth edge', 'inkWeight', 'palette quantization', 'Bayer dithering', 'CRT', 'scanline', 'slot mask', 'progressive tile', 'fixed camera illustration', 'synthwave', 'retro', 'pixel art', 'crt', 'vhs', 'palette', 'limited palette', 'composition', 'Cyber Fuji', 'Painting with Code', 'Power Chainsaw Man', 'Paper-cut Light Box', 'Brush Experiment', 'Ohanami Stipple', 'Hand-drawn Sketch', 'Noise Contour', 'Ink Drawing', '80s raymarching', 'Pixel Art Aesthetics', 'Meta CRT', 'Waterfall Procedural GFX'],
   },
   {
     label: '大型场景/模块化/镜头',

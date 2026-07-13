@@ -12,6 +12,27 @@
 2. 风格语法：色板、线宽、纸感、颗粒、扫描线、笔触方向和色阶如何统一。
 3. 技术来源：2D SDF、raymarch G-buffer、视频梯度、buffer 重采样、alpha plane、progressive rendering 具体承担什么。
 
+## 风格化学习判别地图
+
+风格化案例最容易误读成“这个画面好看，所以归一类”。真正适合学习的第一步，是先判断风格来源。`Cyber Fuji 2020` 的风格来自平面符号和有限色板；`Ohanami Stipple` 来自 buffer-to-paint 重采样；`Noise Contour` 来自 normal/depth G-buffer；`Pixel Art Aesthetics` 来自低分辨率语义 buffer 和像素美术规则；`Waterfall` 则来自固定视角程序插画与渐进采样。来源不同，练习入口也不同。
+
+| 学习分支 | 先读案例 | 风格来源 | 容易误读 | 练习入口 |
+|---|---|---|---|---|
+| 平面海报与 2D 分层插画 | [Cyber Fuji 2020](../../../deep-generated/shaders/Wt33Wf-Cyber_Fuji_2020.md)、[up in the cloud sea](../../../deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md)、[Painting with Code Demo](../../../deep-generated/shaders/dtSfzR-Painting_with_Code_Demo.md) | 屏幕空间图层、有限色板、符号剪影、远中近遮挡和 2D parallax。 | 有云/山/花就当自然模拟；有透视网格就当 3D 地面。 | 先画 layer stack：背景、主体、前景、暗角和每层色板。 |
+| 纸雕、灯箱与 2.5D 舞台 | [Paper-cut Light Box](../../../deep-generated/shaders/tsfGW4-Paper-cut_Light_Box.md)、[Paper scroll](../../../deep-generated/shaders/WtjGRc-Paper_scroll.md) | 多张 alpha mask 放在不同深度，配合盒体、背光、打包通道和小幅视差。 | 视觉像 3D 就当真实森林/真实空间；忽略 layer packing 和侧视角边界。 | 先显示 mask atlas、layer depth、buffer/channel 映射和正视/侧视对照。 |
+| 2D SDF 矢量角色与图标 | [Power (Chainsaw Man)](../../../deep-generated/shaders/cljGR3-Power_Chainsaw_Man_.md)、[Windows 95](../../../deep-generated/shaders/XstXR2-Windows_95.md) | Common 工具箱、局部坐标、fill/stroke/mask、Bezier 局部重复和图层合成。 | 把角色 fan art 当可复用素材；把图标 shader 当低级图形。 | 先做 toolbox atlas，再按绘制顺序开关 fill、stroke、mask 和 alpha。 |
+| 程序笔刷、点描、水彩与纸面 | [Brush Experiment 2](../../../deep-generated/shaders/lt23D3-Brush_Experiment_2.md)、[Ohanami Stipple](../../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md)、[watercolor](../../../deep-generated/shaders/ltyGRV-watercolor.md) | 距离到 stroke 与路径进度、源 buffer 重采样、视频梯度方向、纸纹、颗粒和媒介层。 | 加一层 noise 就叫笔刷；把点描当随机撒点；把水彩当物理水流。 | 拆 source/geometry、采样轨迹、媒介层和最终纸面合成。 |
+| 3D/SDF 到 NPR 轮廓和墨色 | [Hand-drawn Sketch](../../../deep-generated/shaders/MsSGD1-Hand-drawn_Sketch.md)、[Noise Contour](../../../deep-generated/shaders/MscSzf-Noise_Contour.md)、[[SH18] Ink Drawing](../../../deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md) | raymarch edge、normal/depth G-buffer edge、几何阶段墨色权重、排线和纸面扰动。 | 把 NPR 当最终 Sobel；忽略几何信号和风格信息前置。 | 并排显示 raymarch edge、normal/depth edge、color edge 和 inkWeight。 |
+| 复古屏幕、像素风与显示管线 | [80's raymarching](../../../deep-generated/shaders/lsVSRt-80_s_raymarching.md)、[Pixel Art Aesthetics](../../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md)、[Meta CRT](../../../deep-generated/shaders/4dlyWX-Meta_CRT.md) | 逻辑低分辨率、调色板、Bayer 抖动、CRT 子像素/扫描线、屏幕曲面和后期镜头。 | 以为像素风就是降分辨率；以为 CRT 就是一层 scanline；把弱 music 输入当音频可视化。 | 分成几何/内容 buffer、美术映射、显示器后处理三层。 |
+| 固定视角程序插画与渐进出片 | [Waterfall - Procedural GFX](../../../deep-generated/shaders/ts2cWD-Waterfall_-_Procedural_GFX.md)、[Red Crash - Procedural GFX](../../../deep-generated/shaders/ssBGRG-Red_Crash_-_Procedural_GFX.md) | 固定构图、SDF 模块、视角作弊、progressive tile accumulation、版画/海报笔触。 | 当自然瀑布或普通 3D 场景；忽略相机轻移会露馅；把未收敛预览当失败。 | 先固定相机和目标构图，再做模块开关、sample 收敛和破坏测试。 |
+
+横向判断时先问四个问题：
+
+1. 风格是否能离开原图层顺序。如果不能，优先按海报/插画 layer stack 读。
+2. 风格是否依赖中间 buffer。如果是，先看 Buffer A 原图、G-buffer、mask atlas 或低分辨率语义图。
+3. 风格线索来自几何还是图像。如果来自 normal/depth、raymarch edge 或 inkWeight，就不要把它简化成最终滤镜。
+4. 风格是否包含授权、致敬或训练边界。fan art、受限源码、电影/游戏致敬和强作者表达案例只学习方法，不把造型当素材库。
+
 ## 学习顺序
 
 1. 从 `Cyber Fuji 2020` 和 `up in the cloud sea` 进入，先理解平面海报和 2D parallax。
@@ -307,4 +328,3 @@
 - 中间量：mask、distance、path progress、normal/depth、edge、inkWeight、gradient direction、palette index。
 - 对照视图：干净底图 vs 风格化结果，低噪声 vs 完整媒介，Buffer A vs Image pass。
 - 改写入口：换色板、换主体剪影、换纸纹、换描边来源、换 CRT 后处理。
-
