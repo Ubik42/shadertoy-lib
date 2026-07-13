@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:48:55.814Z",
+  "generated_at": "2026-07-13T10:52:05.251Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -14,7 +14,7 @@
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74,
-    "learning-visual-hard-mismatch": 37
+    "learning-visual-hard-mismatch": 23
   },
   "records": [
     {
@@ -1035,14 +1035,7 @@
       "role": "case-study",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动，不只是元数据输入。 当前视觉主类：主分类/自然与环境/水体/海面_海浪"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 51,
@@ -1119,20 +1112,13 @@
       "name": "Volcanic",
       "primary_chapter": "natural.terrain-landscape",
       "primary_chapter_title": "地形、山谷、沙漠与自然场景",
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "capstone",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "地形自然章节通常应落在地形、洞穴、自然环境或大型场景类。 当前视觉主类：主分类/宇宙与科幻/能量场_激光_等离子"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 56,
@@ -1446,7 +1432,7 @@
       "name": "Xyptonjtroz",
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
-      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_category": "主分类/自然与环境/天空与大气/雾_烟霾",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "case-study",
@@ -1458,12 +1444,6 @@
           "severity": "P3",
           "title": "人工分类理由偏薄",
           "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "云雾体积章节通常应落在天空大气、烟雾、星云、体积或教学技法视觉类。 当前视觉主类：主分类/抽象与图案/噪声纹理"
         }
       ]
     },
@@ -2106,20 +2086,13 @@
       "name": "Magnetismic",
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
-      "visual_category": "主分类/抽象与图案/流线_场线",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "advanced",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "云雾体积章节通常应落在天空大气、烟雾、星云、体积或教学技法视觉类。 当前视觉主类：主分类/抽象与图案/流线_场线"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 113,
@@ -2300,14 +2273,7 @@
       "role": "advanced",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动，不只是元数据输入。 当前视觉主类：主分类/图像后处理/水彩_素描_风格化"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 124,
@@ -3170,20 +3136,13 @@
       "name": "Old watch (IBL)",
       "primary_chapter": "material.pbr-brdf",
       "primary_chapter_title": "PBR、BRDF、粗糙度与金属度",
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/材质与物体/金属_PBR 材质",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "capstone",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "PBR 章节通常应落在材质物体、光照材质或教学技法视觉类。 当前视觉主类：主分类/图像后处理/水彩_素描_风格化"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 175,
@@ -4328,14 +4287,7 @@
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "云雾体积章节通常应落在天空大气、烟雾、星云、体积或教学技法视觉类。 当前视觉主类：主分类/材质与物体/建筑_城市_室内"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 244,
@@ -4503,7 +4455,7 @@
       "name": "Mouse-Paint Eroded Mountains",
       "primary_chapter": "natural.terrain-landscape",
       "primary_chapter_title": "地形、山谷、沙漠与自然场景",
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "advanced",
@@ -4515,12 +4467,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "地形自然章节通常应落在地形、洞穴、自然环境或大型场景类。 当前视觉主类：主分类/图像后处理/水彩_素描_风格化"
         }
       ]
     },
@@ -4829,7 +4775,7 @@
       "name": "Frozen Barrens",
       "primary_chapter": "natural.terrain-landscape",
       "primary_chapter_title": "地形、山谷、沙漠与自然场景",
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/自然与环境/地形/雪地_冰面",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "capstone",
@@ -4841,12 +4787,6 @@
           "severity": "P3",
           "title": "技术标签过载",
           "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "地形自然章节通常应落在地形、洞穴、自然环境或大型场景类。 当前视觉主类：主分类/材质与物体/玻璃_水晶_宝石"
         }
       ]
     },
@@ -5372,20 +5312,13 @@
       "name": "Input - Sound",
       "primary_chapter": "systems.audio-interaction",
       "primary_chapter_title": "音频、鼠标、键盘与交互控制",
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
-      "visual_confidence": 0.82,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 1,
       "role": "tutorial",
       "priority": 98,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动，不只是元数据输入。 当前视觉主类：主分类/自然与环境/水体/海面_海浪"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 306,
@@ -5501,7 +5434,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "地形自然章节通常应落在地形、洞穴、自然环境或大型场景类。 当前视觉主类：主分类/宇宙与科幻/行星_卫星"
+          "detail": "地形自然章节通常应落在地形、洞穴、自然环境、冰雪/火山或大型场景类。 当前视觉主类：主分类/宇宙与科幻/行星_卫星"
         }
       ]
     },
@@ -5626,7 +5559,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动，不只是元数据输入。 当前视觉主类：主分类/材质与物体/机械_装置_显示设备"
+          "detail": "音频交互章节要确认声音是核心驱动、输入契约或数据载体，不只是元数据输入。 当前视觉主类：主分类/材质与物体/机械_装置_显示设备"
         }
       ]
     },
@@ -7617,14 +7550,7 @@
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动，不只是元数据输入。 当前视觉主类：主分类/自然与环境/地形/山脉_峡谷"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 441,
@@ -8256,7 +8182,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "地形自然章节通常应落在地形、洞穴、自然环境或大型场景类。 当前视觉主类：主分类/材质与物体/金属_PBR 材质"
+          "detail": "地形自然章节通常应落在地形、洞穴、自然环境、冰雪/火山或大型场景类。 当前视觉主类：主分类/材质与物体/金属_PBR 材质"
         }
       ]
     },
@@ -8332,7 +8258,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动，不只是元数据输入。 当前视觉主类：主分类/材质与物体/建筑_城市_室内"
+          "detail": "音频交互章节要确认声音是核心驱动、输入契约或数据载体，不只是元数据输入。 当前视觉主类：主分类/材质与物体/建筑_城市_室内"
         }
       ]
     },
@@ -9821,14 +9747,7 @@
       "role": "core",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动，不只是元数据输入。 当前视觉主类：主分类/自然与环境/水体/海面_海浪"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 570,
@@ -10385,7 +10304,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动，不只是元数据输入。 当前视觉主类：主分类/材质与物体/机械_装置_显示设备"
+          "detail": "音频交互章节要确认声音是核心驱动、输入契约或数据载体，不只是元数据输入。 当前视觉主类：主分类/材质与物体/机械_装置_显示设备"
         }
       ]
     },
@@ -10604,14 +10523,7 @@
       "role": "reference",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动，不只是元数据输入。 当前视觉主类：主分类/自然与环境/水体/海面_海浪"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 617,
@@ -11798,7 +11710,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "地形自然章节通常应落在地形、洞穴、自然环境或大型场景类。 当前视觉主类：主分类/UI_游戏_教学/教程_技法图鉴"
+          "detail": "地形自然章节通常应落在地形、洞穴、自然环境、冰雪/火山或大型场景类。 当前视觉主类：主分类/UI_游戏_教学/教程_技法图鉴"
         }
       ]
     },
@@ -12488,7 +12400,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "地形自然章节通常应落在地形、洞穴、自然环境或大型场景类。 当前视觉主类：主分类/UI_游戏_教学/小游戏"
+          "detail": "地形自然章节通常应落在地形、洞穴、自然环境、冰雪/火山或大型场景类。 当前视觉主类：主分类/UI_游戏_教学/小游戏"
         }
       ]
     },
@@ -13020,7 +12932,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动，不只是元数据输入。 当前视觉主类：主分类/材质与物体/机械_装置_显示设备"
+          "detail": "音频交互章节要确认声音是核心驱动、输入契约或数据载体，不只是元数据输入。 当前视觉主类：主分类/材质与物体/机械_装置_显示设备"
         }
       ]
     },
@@ -13117,7 +13029,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动，不只是元数据输入。 当前视觉主类：主分类/材质与物体/建筑_城市_室内"
+          "detail": "音频交互章节要确认声音是核心驱动、输入契约或数据载体，不只是元数据输入。 当前视觉主类：主分类/材质与物体/建筑_城市_室内"
         }
       ]
     },
@@ -13627,7 +13539,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "云雾体积章节通常应落在天空大气、烟雾、星云、体积或教学技法视觉类。 当前视觉主类：主分类/材质与物体/布料_织物_软体"
+          "detail": "云雾体积章节通常应落在天空大气、烟雾、星云、体积、体积光场景、能量体积或教学技法视觉类。 当前视觉主类：主分类/材质与物体/布料_织物_软体"
         }
       ]
     },
@@ -15657,7 +15569,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "地形自然章节通常应落在地形、洞穴、自然环境或大型场景类。 当前视觉主类：主分类/材质与物体/玻璃_水晶_宝石"
+          "detail": "地形自然章节通常应落在地形、洞穴、自然环境、冰雪/火山或大型场景类。 当前视觉主类：主分类/材质与物体/玻璃_水晶_宝石"
         }
       ]
     },
@@ -15781,7 +15693,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动，不只是元数据输入。 当前视觉主类：主分类/材质与物体/蜡质_皮肤_次表面散射"
+          "detail": "音频交互章节要确认声音是核心驱动、输入契约或数据载体，不只是元数据输入。 当前视觉主类：主分类/材质与物体/蜡质_皮肤_次表面散射"
         }
       ]
     },
@@ -16898,12 +16810,6 @@
           "severity": "P3",
           "title": "技术标签过载",
           "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动，不只是元数据输入。 当前视觉主类：主分类/自然与环境/水体/河流_湖泊"
         }
       ]
     },

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:48:47.593Z",
+  "generated_at": "2026-07-13T10:51:55.646Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -7375,7 +7375,7 @@
         "加远景雾和云影",
         "用简单形状伪装远景森林"
       ],
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -9949,7 +9949,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_category": "主分类/自然与环境/天空与大气/雾_烟霾",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Sound Pass 合成声音",
@@ -9966,6 +9966,26 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -9987,21 +10007,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
-          {
             "chapter": "systems.audio-interaction",
             "score": 8,
             "reason": "音频 topic"
@@ -10020,11 +10025,6 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
           }
         ],
         "manual_reasons": [
@@ -15098,7 +15098,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/抽象与图案/流线_场线",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -15172,9 +15172,9 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
           }
         ],
         "manual_reasons": [
@@ -23577,7 +23577,7 @@
         "做 roughness 参数网格",
         "比较金属与非金属材质"
       ],
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/材质与物体/金属_PBR 材质",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -23595,6 +23595,26 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "material.pbr-brdf",
+            "score": 5,
+            "reason": "真实感渲染 topic"
+          },
+          {
+            "chapter": "material.pbr-brdf",
+            "score": 18,
+            "reason": "主分类是 PBR/金属材质"
+          },
+          {
+            "chapter": "material.pbr-brdf",
+            "score": 22,
+            "reason": "技术是 PBR/BRDF"
+          },
+          {
+            "chapter": "material.pbr-brdf",
+            "score": 18,
+            "reason": "文本强调 PBR/BRDF"
+          },
           {
             "chapter": "systems.multipass-feedback",
             "score": 10,
@@ -23616,21 +23636,6 @@
             "reason": "pass 数量 4"
           },
           {
-            "chapter": "material.pbr-brdf",
-            "score": 5,
-            "reason": "真实感渲染 topic"
-          },
-          {
-            "chapter": "material.pbr-brdf",
-            "score": 22,
-            "reason": "技术是 PBR/BRDF"
-          },
-          {
-            "chapter": "material.pbr-brdf",
-            "score": 18,
-            "reason": "文本强调 PBR/BRDF"
-          },
-          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
@@ -23649,11 +23654,6 @@
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "输入类型 cubemap"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
           }
         ],
         "manual_reasons": [
@@ -34315,7 +34315,7 @@
         "加远景雾和云影",
         "用简单形状伪装远景森林"
       ],
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -34374,24 +34374,24 @@
             "reason": "输入类型 keyboard"
           },
           {
-            "chapter": "material.postprocess-color",
+            "chapter": "natural.terrain-landscape",
+            "score": 10,
+            "reason": "自然场景 topic"
+          },
+          {
+            "chapter": "natural.terrain-landscape",
+            "score": 20,
+            "reason": "主分类是地形/植被"
+          },
+          {
+            "chapter": "natural.terrain-landscape",
             "score": 12,
-            "reason": "后处理 topic"
+            "reason": "文本强调地形自然"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 8,
-            "reason": "水体/地形 topic"
+            "chapter": "material.pbr-brdf",
+            "score": 22,
+            "reason": "技术是 PBR/BRDF"
           }
         ],
         "manual_reasons": [
@@ -36914,7 +36914,7 @@
         "加远景雾和云影",
         "用简单形状伪装远景森林"
       ],
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/自然与环境/地形/雪地_冰面",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -36962,26 +36962,6 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 16,
-            "reason": "主分类是透明/液体材质"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
-          },
-          {
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
@@ -36995,6 +36975,26 @@
             "chapter": "systems.multipass-feedback",
             "score": 16,
             "reason": "文本强调多 pass/反馈"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 7,
+            "reason": "pass 数量 5"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
@@ -41404,7 +41404,7 @@
         "用鼠标注入流体",
         "用键盘切换调试视图"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/音乐 FFT",
@@ -41449,11 +41449,6 @@
             "reason": "输入类型 music"
           },
           {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
-          },
-          {
             "chapter": "foundation.reading-debugging",
             "score": 20,
             "reason": "文本说明是教程/参考"
@@ -41472,6 +41467,11 @@
             "chapter": "systems.multipass-feedback",
             "score": 20,
             "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
           },
           {
             "chapter": "systems.texture-media",
