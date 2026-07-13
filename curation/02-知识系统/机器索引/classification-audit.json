@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:35:24.824Z",
+  "generated_at": "2026-07-13T11:38:30.769Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -9,7 +9,7 @@
   },
   "total": 1000,
   "issue_counts": {
-    "thin-manual-reason": 32,
+    "thin-manual-reason": 22,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74
@@ -153,14 +153,7 @@
       "role": "advanced",
       "priority": 84,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 11,
@@ -174,14 +167,7 @@
       "role": "advanced",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 12,
@@ -195,14 +181,7 @@
       "role": "core",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 13,
@@ -210,20 +189,13 @@
       "name": "Happy Jumping",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
-      "visual_confidence": 0.91,
+      "visual_category": "主分类/生物与角色/动物_怪物",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "case-study",
       "priority": 82,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 14,
@@ -237,14 +209,7 @@
       "role": "core",
       "priority": 87,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 15,
@@ -272,14 +237,7 @@
       "role": "core",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 17,
@@ -287,20 +245,13 @@
       "name": "The Drive Home",
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/自然与环境/水体/雨滴_玻璃水珠",
       "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "case-study",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 18,
@@ -336,20 +287,13 @@
       "name": "Voxel Edges",
       "primary_chapter": "geometry.voxel-grid",
       "primary_chapter_title": "体素、网格遍历与离散空间",
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/材质与物体/体素_方块世界",
       "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 84,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 21,
@@ -363,14 +307,7 @@
       "role": "core",
       "priority": 85,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 22,
@@ -398,14 +335,7 @@
       "role": "case-study",
       "priority": 82,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 24,

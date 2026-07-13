@@ -79,6 +79,7 @@
             { "id": "mechanical-device", "label": "机械_装置_显示设备" },
             { "id": "cables-tubes", "label": "线缆_管束" },
             { "id": "geometric-sculpture", "label": "几何体_抽象雕塑" },
+            { "id": "voxel-block-world", "label": "体素_方块世界" },
             { "id": "props-still-life", "label": "道具_静物_器物" },
             { "id": "architecture-city-interior", "label": "建筑_城市_室内" }
           ]

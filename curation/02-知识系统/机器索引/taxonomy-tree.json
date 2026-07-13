@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:35:11.812Z",
+  "generated_at": "2026-07-13T11:38:13.439Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
-  "node_count": 138,
+  "node_count": 139,
   "counts": {
     "primary_visual": {
       "visual": 1000,
@@ -32,16 +32,17 @@
       "visual.cosmic-sci-fi.planet-moon": 30,
       "visual.cosmic-sci-fi.spacecraft-structure": 7,
       "visual.cosmic-sci-fi.stars-galaxy": 7,
-      "visual.material-object": 238,
-      "visual.material-object.architecture-city-interior": 53,
+      "visual.material-object": 237,
+      "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.cables-tubes": 3,
       "visual.material-object.fabric-cloth": 6,
       "visual.material-object.geometric-sculpture": 1,
-      "visual.material-object.glass-crystal-gem": 40,
+      "visual.material-object.glass-crystal-gem": 39,
       "visual.material-object.liquid-slime-gel": 38,
       "visual.material-object.mechanical-device": 54,
       "visual.material-object.metal-pbr": 26,
       "visual.material-object.props-still-life": 1,
+      "visual.material-object.voxel-block-world": 1,
       "visual.material-object.wax-skin-sss": 16,
       "visual.nature": 184,
       "visual.nature.fire-smoke": 7,
@@ -51,24 +52,24 @@
       "visual.nature.sky-atmosphere.cloud-sea": 23,
       "visual.nature.sky-atmosphere.fog-mist": 8,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 73,
+      "visual.nature.terrain": 72,
       "visual.nature.terrain.cave-rock-wall": 6,
       "visual.nature.terrain.desert-wasteland": 5,
-      "visual.nature.terrain.mountain-canyon": 53,
+      "visual.nature.terrain.mountain-canyon": 52,
       "visual.nature.terrain.snow-ice": 9,
       "visual.nature.vegetation": 9,
       "visual.nature.vegetation.forest": 3,
       "visual.nature.vegetation.grass": 4,
       "visual.nature.vegetation.plants-flowers": 2,
-      "visual.nature.water": 46,
+      "visual.nature.water": 47,
       "visual.nature.water.caustics": 1,
       "visual.nature.water.ocean-sea": 38,
-      "visual.nature.water.rain-droplets": 2,
+      "visual.nature.water.rain-droplets": 3,
       "visual.nature.water.river-lake": 4,
       "visual.nature.water.underwater": 1,
-      "visual.organic-character": 92,
+      "visual.organic-character": 93,
       "visual.organic-character.cell-biological": 56,
-      "visual.organic-character.creature-animal": 19,
+      "visual.organic-character.creature-animal": 20,
       "visual.organic-character.eye-iris": 2,
       "visual.organic-character.human-face": 8,
       "visual.organic-character.skeleton-motion": 7,
@@ -170,16 +171,17 @@
       "visual.cosmic-sci-fi.planet-moon": 30,
       "visual.cosmic-sci-fi.spacecraft-structure": 7,
       "visual.cosmic-sci-fi.stars-galaxy": 7,
-      "visual.material-object": 238,
-      "visual.material-object.architecture-city-interior": 53,
+      "visual.material-object": 237,
+      "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.cables-tubes": 3,
       "visual.material-object.fabric-cloth": 6,
       "visual.material-object.geometric-sculpture": 1,
-      "visual.material-object.glass-crystal-gem": 40,
+      "visual.material-object.glass-crystal-gem": 39,
       "visual.material-object.liquid-slime-gel": 38,
       "visual.material-object.mechanical-device": 54,
       "visual.material-object.metal-pbr": 26,
       "visual.material-object.props-still-life": 1,
+      "visual.material-object.voxel-block-world": 1,
       "visual.material-object.wax-skin-sss": 16,
       "visual.nature": 184,
       "visual.nature.fire-smoke": 7,
@@ -189,24 +191,24 @@
       "visual.nature.sky-atmosphere.cloud-sea": 23,
       "visual.nature.sky-atmosphere.fog-mist": 8,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 73,
+      "visual.nature.terrain": 72,
       "visual.nature.terrain.cave-rock-wall": 6,
       "visual.nature.terrain.desert-wasteland": 5,
-      "visual.nature.terrain.mountain-canyon": 53,
+      "visual.nature.terrain.mountain-canyon": 52,
       "visual.nature.terrain.snow-ice": 9,
       "visual.nature.vegetation": 9,
       "visual.nature.vegetation.forest": 3,
       "visual.nature.vegetation.grass": 4,
       "visual.nature.vegetation.plants-flowers": 2,
-      "visual.nature.water": 46,
+      "visual.nature.water": 47,
       "visual.nature.water.caustics": 1,
       "visual.nature.water.ocean-sea": 38,
-      "visual.nature.water.rain-droplets": 2,
+      "visual.nature.water.rain-droplets": 3,
       "visual.nature.water.river-lake": 4,
       "visual.nature.water.underwater": 1,
-      "visual.organic-character": 92,
+      "visual.organic-character": 93,
       "visual.organic-character.cell-biological": 56,
-      "visual.organic-character.creature-animal": 19,
+      "visual.organic-character.creature-animal": 20,
       "visual.organic-character.eye-iris": 2,
       "visual.organic-character.human-face": 8,
       "visual.organic-character.skeleton-motion": 7,
@@ -275,8 +277,8 @@
         "visual.nature.water.rain-droplets",
         "visual.nature.water.caustics"
       ],
-      "primary_visual_count": 46,
-      "all_path_count": 46
+      "primary_visual_count": 47,
+      "all_path_count": 47
     },
     {
       "id": "ocean-sea",
@@ -319,8 +321,8 @@
       "depth": 3,
       "parent_path": "visual.nature.water",
       "children": [],
-      "primary_visual_count": 2,
-      "all_path_count": 2
+      "primary_visual_count": 3,
+      "all_path_count": 3
     },
     {
       "id": "caustics",
@@ -346,8 +348,8 @@
         "visual.nature.terrain.snow-ice",
         "visual.nature.terrain.cave-rock-wall"
       ],
-      "primary_visual_count": 73,
-      "all_path_count": 73
+      "primary_visual_count": 72,
+      "all_path_count": 72
     },
     {
       "id": "mountain-canyon",
@@ -357,8 +359,8 @@
       "depth": 3,
       "parent_path": "visual.nature.terrain",
       "children": [],
-      "primary_visual_count": 53,
-      "all_path_count": 53
+      "primary_visual_count": 52,
+      "all_path_count": 52
     },
     {
       "id": "desert-wasteland",
@@ -624,11 +626,12 @@
         "visual.material-object.mechanical-device",
         "visual.material-object.cables-tubes",
         "visual.material-object.geometric-sculpture",
+        "visual.material-object.voxel-block-world",
         "visual.material-object.props-still-life",
         "visual.material-object.architecture-city-interior"
       ],
-      "primary_visual_count": 238,
-      "all_path_count": 238
+      "primary_visual_count": 237,
+      "all_path_count": 237
     },
     {
       "id": "glass-crystal-gem",
@@ -638,8 +641,8 @@
       "depth": 2,
       "parent_path": "visual.material-object",
       "children": [],
-      "primary_visual_count": 40,
-      "all_path_count": 40
+      "primary_visual_count": 39,
+      "all_path_count": 39
     },
     {
       "id": "metal-pbr",
@@ -719,6 +722,17 @@
       "all_path_count": 1
     },
     {
+      "id": "voxel-block-world",
+      "path": "visual.material-object.voxel-block-world",
+      "label": "体素_方块世界",
+      "label_path": "主分类/材质与物体/体素_方块世界",
+      "depth": 2,
+      "parent_path": "visual.material-object",
+      "children": [],
+      "primary_visual_count": 1,
+      "all_path_count": 1
+    },
+    {
       "id": "props-still-life",
       "path": "visual.material-object.props-still-life",
       "label": "道具_静物_器物",
@@ -737,8 +751,8 @@
       "depth": 2,
       "parent_path": "visual.material-object",
       "children": [],
-      "primary_visual_count": 53,
-      "all_path_count": 53
+      "primary_visual_count": 52,
+      "all_path_count": 52
     },
     {
       "id": "organic-character",
@@ -754,8 +768,8 @@
         "visual.organic-character.cell-biological",
         "visual.organic-character.skeleton-motion"
       ],
-      "primary_visual_count": 92,
-      "all_path_count": 92
+      "primary_visual_count": 93,
+      "all_path_count": 93
     },
     {
       "id": "human-face",
@@ -787,8 +801,8 @@
       "depth": 2,
       "parent_path": "visual.organic-character",
       "children": [],
-      "primary_visual_count": 19,
-      "all_path_count": 19
+      "primary_visual_count": 20,
+      "all_path_count": 20
     },
     {
       "id": "cell-biological",

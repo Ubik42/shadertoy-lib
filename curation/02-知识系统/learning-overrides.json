@@ -125,7 +125,10 @@
       "difficulty": 4,
       "role": "advanced",
       "priority": 84,
-      "reasons": ["分形 raymarch 转成高饱和卡通风格的案例"],
+      "reasons": [
+        "分形 raymarch 转成高饱和卡通风格的案例",
+        "不按地形阅读，核心是 Amazing Surface 距离估计、法线映射配色和距离场二阶差异描边"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -136,7 +139,10 @@
       "difficulty": 4,
       "role": "advanced",
       "priority": 86,
-      "reasons": ["反应扩散状态、separable blur 和反馈更新结构完整"],
+      "reasons": [
+        "反应扩散状态、separable blur 和反馈更新结构完整",
+        "不只是液体或噪声材质，学习重点是 Buffer A 状态被 B/C blur、梯度偏移和反应项推进"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -147,7 +153,10 @@
       "difficulty": 3,
       "role": "core",
       "priority": 88,
-      "reasons": ["解析几何求交、表面线条、透明排序和导数过滤都适合学习"],
+      "reasons": [
+        "解析几何求交、表面线条、透明排序和导数过滤都适合学习",
+        "不是视差贴图，空间感来自 ray-box、ray-patch 真实交点、自交处理和多层半透明排序"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -158,7 +167,10 @@
       "difficulty": 3,
       "role": "case-study",
       "priority": 82,
-      "reasons": ["SDF 软体角色和程序动画的友好案例"],
+      "reasons": [
+        "SDF 软体角色和程序动画的友好案例",
+        "不按自然地形主读，天空草地只是陪衬，核心是 smin 融合的身体部件和 phase 驱动的跳跃眨眼"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -169,7 +181,10 @@
       "difficulty": 2,
       "role": "core",
       "priority": 87,
-      "reasons": ["低代码体积火焰结构明确，适合先学体积发光轮廓"],
+      "reasons": [
+        "低代码体积火焰结构明确，适合先学体积发光轮廓",
+        "不放到流体模拟，因为它没有速度/压力求解，主线是 SDF 火焰包围体、时变噪声破边和穿透发光权重"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -194,7 +209,10 @@
       "difficulty": 3,
       "role": "core",
       "priority": 86,
-      "reasons": ["玻璃外壳、内部体积纹理和 cubemap 反射关系清楚"],
+      "reasons": [
+        "玻璃外壳、内部体积纹理和 cubemap 反射关系清楚",
+        "不作为普通分形图案，球体进入/退出距离限制了内部 raymarch，外壳 Fresnel/cubemap 建立弹珠材质边界"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -205,7 +223,10 @@
       "difficulty": 3,
       "role": "case-study",
       "priority": 89,
-      "reasons": ["雨夜驾驶不是完整街景，而是 bokeh、雨窗和音乐情绪构图"],
+      "reasons": [
+        "雨夜驾驶不是完整街景，而是 bokeh、雨窗和音乐情绪构图",
+        "不归为城市建模或音频交互，GLSL 未采样 musicstream，视觉由挡风玻璃雨滴偏移和点线散景光斑组成"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -244,7 +265,10 @@
       "difficulty": 3,
       "role": "core",
       "priority": 84,
-      "reasons": ["DDA 体素遍历和非屏幕空间边线判断是清晰学习点"],
+      "reasons": [
+        "DDA 体素遍历和非屏幕空间边线判断是清晰学习点",
+        "不按后处理描边阅读，橙色线条来自命中 voxel cell 后查询邻接体素暴露边角"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -255,7 +279,10 @@
       "difficulty": 3,
       "role": "core",
       "priority": 85,
-      "reasons": ["球体裁剪、曲线路径体积发光和端点高光可复用"],
+      "reasons": [
+        "球体裁剪、曲线路径体积发光和端点高光可复用",
+        "区别于火焰噪声体和弹珠体积纹理，它把多条中心到球壳的动态曲线距离场做体积发光"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -277,7 +304,10 @@
       "difficulty": 4,
       "role": "case-study",
       "priority": 82,
-      "reasons": ["噪声 SDF、发光内部、折射和深度后处理共同制造液态金属幻觉"],
+      "reasons": [
+        "噪声 SDF、发光内部、折射和深度后处理共同制造液态金属幻觉",
+        "不是真实流体模拟，材料感来自薄盒 SDF、噪声破碎、内部折射行进、橙色 glow 和 80 tap DOF 的组合"
+      ],
       "review_status": "manual_deep_read"
     },
     {
