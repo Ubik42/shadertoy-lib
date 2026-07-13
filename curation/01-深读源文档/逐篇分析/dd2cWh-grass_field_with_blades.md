@@ -23,7 +23,7 @@ deep_status: reviewed_visual_and_code_sdf_grass_taa
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
 这是 Common + Buffer A/B/C + Image 的多 pass 草地 renderer。Buffer A 做主 raymarch：`sdGrassBlade2d()` 用圆形相减构造一片 2D 草叶轮廓，`sdGrassBlade()` 把它扩成带厚度的 3D blade。`map()` 先用低迭代 `approxTerrainHeight()` 作为 terrain guard 加速，再在接近地表时计算精确 terrain FBM，并把 xz 平面按 0.25 周期 repeat。每个 cell 通过 `hash42()` 随机旋转、偏移和缩放草叶，同时检查邻近 cell，避免边界漏检。
 
@@ -41,13 +41,101 @@ Pass 结构如下：
 | Buffer B | buffer | `buffer_b.glsl` | 0:buffer Buffer A<br>1:buffer Buffer C | 0:XsXGR8 |
 | Buffer C | buffer | `buffer_c.glsl` | 0:buffer Buffer B | 0:4sXGR8 |
 
-### 教学拆解建议
+数据流分两半。几何半边在 Buffer A：相机 jitter 后 raymarch 地形和独立草叶，写出颜色、深度和相机元数据。稳定半边在 Buffer B/C：Buffer B 用当前深度把命中点投回上一帧相机，从 Buffer C 取历史颜色并做 neighborhood clipping；Buffer C 复制 Buffer B 成为下一帧历史；Image 对 TAA 结果做轻微 sharpen。
 
-- 做关闭 TAA、开启 TAA、sharpen 后三张对比。
-- 把草叶 SDF 单独可视化，便于复用到其他 vegetation shader。
-- 检查本地 renderer 的 Buffer A/B/C 顺序和 history copy 是否与 Shadertoy 一致。
+### 核心函数与带注释代码
 
-### 学习拆解与改写
+单片草叶先从 2D 轮廓开始。`sdGrassBlade2d()` 用两个圆相减得到弯曲叶片，再用半平面裁掉底部和侧边；`sdGrassBlade()` 把这个 2D 轮廓沿 z 方向扩成有厚度的 thin blade。
+
+```glsl
+float sdGrassBlade2d(vec2 p)
+{
+    float dist = sdCircle(p - vec2(1.7, -1.3), 2.0);
+    dist = opSubtraction(dist, sdCircle(p - vec2(1.7, -1.0), 1.8));
+    dist = opSubtraction(dist, p.y + 1.0);     // 裁底部
+    dist = opSubtraction(dist, -p.x + 1.7);    // 裁侧边
+    return dist;
+}
+
+float sdGrassBlade(vec3 p, float thickness)
+{
+    p -= vec3(0, 1.0, 0);
+    float dist2d = max(0.0, sdGrassBlade2d(p.xy));
+    return sqrt(dist2d * dist2d + p.z * p.z) - thickness;
+}
+```
+
+`map()` 先用 `approxTerrainHeight()` 给出低成本地形 guard。射线离地面很远时直接返回 guard 距离，不进入草叶 repeat；只有接近地表时才计算 10 octave 精确高度和 3x3 邻域草叶。这是密集 SDF 植被能跑起来的预算关键。
+
+```glsl
+float map(vec3 p, inout float terrainHeightAtP)
+{
+    float distToTerrain = 0.5 * (p.y - terrainHeightAtP);
+    float guard = 1.1;
+    if (distToTerrain > guard) {
+        return distToTerrain - (guard - 1.0); // 远离地面：跳过草叶计算
+    }
+
+    terrainHeightAtP = calcTerrainHeight(p.xz);
+    distToTerrain = 0.5 * (p.y - terrainHeightAtP);
+    p.xz = opRepeat(p.xz, vec2(0.25), grassId);
+}
+```
+
+repeat cell 必须查 3x3 邻域，否则最近草叶可能在格子边界外。每个邻域 cell 用 `hash42(neighborId)` 随机旋转、平移和缩放，避免草场呈现整齐网格。
+
+```glsl
+for (int dy = -1; dy <= 1; ++dy)
+for (int dx = -1; dx <= 1; ++dx)
+{
+    vec3 neighborP = p - vec3(dx, 0, dy) * repeatPeriod;
+    vec2 neighborId = grassId + vec2(dx, dy);
+    neighborP.y -= terrainHeightAtP;
+
+    vec4 rand = hash42(neighborId);
+    neighborP.xz *= rotate2d(rand.z * 6.28);
+    neighborP.xz += (rand.xy - 0.5) * repeatPeriod;
+    dist = min(dist, sdGrassBlade(neighborP / sqrt(rand.w), 0.002));
+}
+dist = min(dist, distToTerrain);
+```
+
+Buffer A 的主循环最多 512 步，并随距离放宽命中阈值。这里 `dist < 0.25 * projectedPixelSize.x` 是和 TAA 配合的 LOD 选择：远处草叶不追求亚像素精确命中，而交给历史稳定和 sharpen 收尾。
+
+```glsl
+for (int i = 0; i < 512 && t < 500.0; ++i) {
+    if (rd.y > 0.0) break;
+    vec3 p = ro + t * rd;
+    float terrainHeight = approxTerrainHeight(p.xz);
+    float dist = map(p, terrainHeight);
+    vec2 projectedPixelSize = pixelSize / filmDist * t;
+    if (dist < 0.25 * projectedPixelSize.x) {
+        hit = true;
+        break;
+    }
+    t += dist;
+}
+fragColor = vec4(col, t);                 // alpha 保存深度供 TAA 重投影
+```
+
+Buffer B 不是简单混合历史颜色。它先用当前深度重建世界命中点，再投到上一帧相机；历史颜色用 Catmull-Rom 采样，随后转到 YCoCg 空间，用当前 3x3 邻域 min/max 把历史夹回合理范围，最后按 0.9 混合。
+
+```glsl
+vec3 currPos = currCamOrigin + currDepth * rd;
+vec3 prevRd = normalize(currPos - prevCamOrigin);
+vec2 prevUv = rd2uv(prevRd, prevCamOrigin, prevCamAt, filmDist, aspect);
+
+vec3 hist = sampleHistCatmullRom(prevUv.xy, iResolution.xy).rgb;
+hist = rgb2yCoCg(hist);
+hist = clipToBox(hist, neighborMin, neighborMax);
+hist = yCoCg2rgb(hist);
+
+fragColor = vec4(mix(curr, hist, vec3(0.9)), 1.0);
+```
+
+Image pass 的 sharpen 是为了抵消 TAA 模糊。关闭 TAA 时它直接显示 Buffer A；开启时显示 Buffer B/C 稳定后的图，并用 3x3 反锐化核补回草叶边缘。
+
+### 教学拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
 
@@ -72,13 +160,7 @@ Pass 结构如下：
 - 第七阶段检查历史数据一致性。确认 Buffer A/B/C 的深度、上一帧相机矩阵、motion/reprojection 和 YCoCg neighborhood clip 一致；TAA 不是简单颜色混合。
 - 第八阶段写边界说明：这是高成本独立 SDF 草叶 + TAA 稳定化案例，不是草贴图；缺真实风场、碰撞和植物生长系统，重点学习草叶几何和历史抗闪烁。
 
-### 学习拆解与前端展示补充
-
-- 增加 grass-blade SDF atlas。显示 `sdGrassBlade2d`、圆形相减轮廓、底部裁切、3D 厚度扩展、单片草叶法线和尖端形状。
-- 做 repeat-cell grass debugger。展示当前 cell、3x3 邻域、`hash42` 随机旋转/偏移/缩放、最近草叶距离、边界漏检对照和草叶分布参数。
-- 建 terrain-guard performance panel。输出 `approxTerrainHeight`、精确 terrain、跳过草叶计算区域、raymarch step 热图、近景草/远景草/地形/天空成本。
-- 做 TAA pipeline comparison。对比关闭 TAA、开启 Buffer B/C 重投影、Catmull-Rom 历史采样、YCoCg neighborhood clipping、0.9 history mix 和 Image sharpen 后的稳定性。
-- 前端展示建议：提供 blade SDF single-view、cell-neighborhood overlay、terrain guard heatmap、step-count cost map、TAA on/off/sharpen comparison、history reprojection debug、license-unknown badge 和“独立 SDF 草叶 + TAA 稳定化非草贴图”提示。
+前端展示建议：提供 blade SDF single-view、cell-neighborhood overlay、terrain guard heatmap、step-count cost map、TAA on/off/sharpen comparison、history reprojection debug、license-unknown badge 和“独立 SDF 草叶 + TAA 稳定化非草贴图”提示。grass-blade SDF atlas 应显示 `sdGrassBlade2d`、圆形相减轮廓、底部裁切、3D 厚度扩展、单片草叶法线和尖端形状；repeat-cell debugger 应展示当前 cell、3x3 邻域、`hash42` 随机旋转/偏移/缩放、最近草叶距离和边界漏检对照。
 
 ## 其他信息
 

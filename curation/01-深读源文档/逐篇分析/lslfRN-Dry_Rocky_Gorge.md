@@ -25,7 +25,7 @@ Dry Rocky Gorge 是一个单 pass 的峡谷飞行 terrain shader。它用一条�
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
 代码结构为 single image pass，复杂度为 medium。核心是一个沿 `path(z)` 扭曲的峡谷 SDF/height-like map，配合 triplanar texture、bump、软阴影、AO、远景云层和雾。
 
@@ -59,13 +59,82 @@ Pass 结构如下：
 - `doColor` 组合软阴影、AO、点光源衰减、diffuse/specular、坡度驱动的绿色植被混色。
 - `getSky` 和 `cloudLayers` 提供远景天空/稀薄云，最后用距离雾和 vignette 把场景压成峡谷飞行镜头。
 
-### 教学拆解建议
+数据流的核心顺序是：相机位置随时间沿 z 前进；`ro/lk/lp` 都加上 `path(z)`；射线方向再根据当前路径段做少量旋转；`trace()` 用同一个 `map()` 找峡谷岩壁；命中后做三平面纹理、bump、AO/soft shadow；未命中或远处混入天空云和雾。
 
-- 录制几秒 fly-through，确认路径、相机倾斜和岩壁纹理是否稳定。
-- 把 `path -> map -> trace -> texBump/doColor` 整理成教学图。
-- 如果后续生成类似峡谷效果，可优先复用路径驱动构图，而不是追求完整地形系统。
+### 核心函数与带注释代码
 
-### 学习拆解与改写
+`path(z)` 是这篇的入口。先把它改成 `vec2(0)` 可以看到一条直峡谷；恢复正弦路径后，世界空间和相机同步弯曲，才形成稳定 fly-through。
+
+```glsl
+vec2 path(in float z)
+{
+    // return vec2(0);                    // 教学调试：直峡谷
+    return vec2(sin(z * .075) * 8.0,
+                cos(z * .1) * .75);       // 弯曲峡谷中心线
+}
+```
+
+`map()` 先算基础岩石起伏 `terrain(p.xz)`，再把采样点横截面减去 `path(p.z)`，相当于进入沿路径前进的局部峡谷坐标。`ca` 是被拉伸和下移后的截面，`mix(length(ca), max(ca.x, ca.y), .25)` 在圆形管道和方形管道之间混合；`smax()` 把这个管道从平面中平滑切出。
+
+```glsl
+float map(vec3 p)
+{
+    float trSf = terrain(p.xz);           // 岩壁噪声起伏
+    p.xy -= path(p.z);                    // 进入路径局部空间
+
+    vec2 ca = abs(p.xy * vec2(1, .7) + vec2(0, -2.75));
+    float tube = 6.0 - mix(length(ca), max(ca.x, ca.y), .25);
+    float plane = p.y - 1.75;
+    return smax(tube, plane, 2.0) + (.5 - trSf) * 4.0;
+}
+```
+
+`trace()` 是普通 sphere tracing，但步长乘 `0.7` 保守推进，命中阈值随距离放宽。峡谷里的陡峭岩壁和 bump 纹理会放大误差，保守步进比追求极少步数更稳定。
+
+```glsl
+float trace(vec3 ro, vec3 rd)
+{
+    float t = 0.0;
+    for (int i = 0; i < 160; i++) {
+        float d = map(ro + rd * t);
+        if (abs(d) < .001 * (t * .025 + 1.0) || t > FAR) break;
+        t += d * .7;
+    }
+    return min(t, FAR);
+}
+```
+
+`mainImage()` 用同一条路径同步相机、look-at 和光源。后面的 `rd.xy/rd.yz` 旋转不是几何必须条件，而是为了让镜头随路径轻微摆动，增强飞行感；如果只移动相机不对 `map()` 做路径空间变换，画面会变成相机横穿普通地形。
+
+```glsl
+vec3 ro = vec3(0, 0, iTime * 5.0);
+vec3 lk = ro + vec3(0, -.04, .25);
+vec3 lp = ro + vec3(8, FAR * .26, FAR * .52) * 3.0;
+
+ro.xy += path(ro.z);
+lk.xy += path(lk.z);
+lp.xy += path(lp.z);
+
+vec2 sw = path(lk.z);
+rd.xy *= r2(-sw.x / 24.0);
+rd.yz *= r2(-sw.y / 16.0);
+```
+
+命中后的材质依赖三平面岩石纹理。`tex3D()` 用法线绝对值作为 x/y/z 三个投影面的权重，`texBump()` 再用纹理灰度差扰动法线；这让近乎垂直的峡谷岩壁不会出现普通 UV 拉伸。
+
+```glsl
+vec3 tex3D(sampler2D t, in vec3 p, in vec3 n)
+{
+    n = max(abs(n), 0.001);
+    n /= dot(n, vec3(1));
+    vec3 tx = texture(t, p.yz).xyz;
+    vec3 ty = texture(t, p.zx).xyz;
+    vec3 tz = texture(t, p.xy).xyz;
+    return tx * tx * n.x + ty * ty * n.y + tz * tz * n.z;
+}
+```
+
+### 教学拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、云、雾、烟与体积积分。难度 4，定位：核心样本。
 
@@ -90,13 +159,7 @@ Dry Rocky Gorge 是一个单 pass 的峡谷飞行 terrain shader。它用一条�
 - 做路径参数对照：直线峡谷、宽缓 S 弯、急转峡谷和窄谷飞行四版，记录相机提前看向、光源位置和雾强度需要怎样配合。路径驱动场景的镜头设计和几何设计是同一个系统。
 - 文档中标注纹理依赖和许可不明边界。它适合作为路径空间地形、飞行镜头和三平面岩壁材质案例，不适合作为开放世界地形、真实侵蚀或完整云层光照范例。
 
-### 学习拆解与前端展示补充
-
-- 学习入口应是“path-driven 峡谷飞行”。这篇不是普通高度场，而是相机、光源和峡谷中心线共用 `path(z)`，在路径空间中切出峡谷管道。
-- 前端应提供路径剖面：`path(z)` 曲线、直峡谷对照、路径弯曲后的截面、相机位置、look-at、光源位置和当前路径段。先让 `path=0` 看直峡谷，再恢复弯曲。
-- 调试图建议包括基础截面、terrain 噪声、最终 map、trace 步数、法线、三平面纹理权重、texBump、坡度材质 mask、AO/softshadow、远景云和雾因子。
-- 可交互参数建议包括路径幅度、峡谷宽度、截面圆/方混合、噪声层数、三平面纹理缩放、bump 强度、雾密度、云层强度和相机速度。需要标注纹理依赖。
-- 前端展示建议：详情页做“路径空间地形”工作台，左侧最终 fly-through 帧，右侧显示 path、截面和材质堆栈；拖动时间时同步显示相机/峡谷/光源三者如何沿同一路径移动。
+前端展示建议：详情页做“路径空间地形”工作台，左侧最终 fly-through 帧，右侧显示 path、截面和材质堆栈；拖动时间时同步显示相机/峡谷/光源三者如何沿同一路径移动。调试图包括基础截面、terrain 噪声、最终 map、trace 步数、法线、三平面纹理权重、texBump、坡度材质 mask、AO/softshadow、远景云和雾因子；可交互参数包括路径幅度、峡谷宽度、截面圆/方混合、噪声层数、三平面纹理缩放、bump 强度、雾密度、云层强度和相机速度。
 
 ## 其他信息
 
