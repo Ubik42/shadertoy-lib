@@ -51,7 +51,7 @@ npm run taxonomy:build
 
 - `shader-fundamentals` (807): Shader 基础与坐标系统
 - `raymarching-sdf` (822): 光线步进 / 距离场 SDF
-- `procedural-noise` (624): 程序噪声 / fBM
+- `procedural-noise` (625): 程序噪声 / fBM
 - `fractal-folding` (362): 分形 / 空间折叠
 - `volumetric-clouds` (501): 体积渲染 / 云 / 大气
 - `water-terrain-nature` (370): 水体 / 地形 / 自然
@@ -61,7 +61,7 @@ npm run taxonomy:build
 - `multi-pass-feedback` (480): 多 Pass / 反馈
 - `simulation-fluid` (352): 模拟 / 流体状态
 - `patterns-geometry` (567): 图案 / 几何 / 平铺
-- `space-energy` (503): 太空 / 火焰 / 能量
+- `space-energy` (504): 太空 / 火焰 / 能量
 - `audio-sound` (92): 音频 / 声音
 - `interaction-game-ui` (616): 交互 / 游戏 / UI
 - `texture-media` (513): 纹理 / 媒体采样

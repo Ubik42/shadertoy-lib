@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T13:38:27.619Z",
+  "generated_at": "2026-07-13T13:42:29.775Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -109210,12 +109210,14 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "fractal-folding",
         "volumetric-clouds",
         "lighting-materials",
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
+        "space-energy",
         "texture-media",
         "visual-composition"
       ],
