@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:54:47.439Z",
+  "generated_at": "2026-07-13T10:57:14.901Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -35945,7 +35945,7 @@
         "给体素块加边线",
         "把 hash cell 变成随机城市/方块地形"
       ],
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
+      "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -93218,7 +93218,7 @@
         "加远景雾和云影",
         "用简单形状伪装远景森林"
       ],
-      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -93790,7 +93790,7 @@
         "把场景和后期拆成两个 pass",
         "写一个简单 TAA/累积 buffer"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/自然与环境/地形/洞穴_岩壁",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/体素_网格遍历",
@@ -95067,7 +95067,7 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -95124,24 +95124,24 @@
             "reason": "pass 数量 3"
           },
           {
+            "chapter": "natural.water-ocean",
+            "score": 8,
+            "reason": "水体/地形 topic"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 14,
+            "reason": "文本强调水体"
+          },
+          {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
@@ -98679,7 +98679,7 @@
         "加远景雾和云影",
         "用简单形状伪装远景森林"
       ],
-      "visual_category": "主分类/UI_游戏_教学/小游戏",
+      "visual_category": "主分类/自然与环境/地形/洞穴_岩壁",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -98734,6 +98734,16 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "natural.terrain-landscape",
+            "score": 10,
+            "reason": "自然场景 topic"
+          },
+          {
+            "chapter": "natural.terrain-landscape",
+            "score": 20,
+            "reason": "主分类是地形/植被"
+          },
+          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
@@ -98742,16 +98752,6 @@
             "chapter": "systems.texture-media",
             "score": 14,
             "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
           }
         ],
         "manual_reasons": [
@@ -108186,7 +108186,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/材质与物体/布料_织物_软体",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -115832,7 +115832,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/图像后处理/Bloom_Glow",
+      "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -115868,26 +115868,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
@@ -115903,9 +115883,29 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
           }
         ],
         "manual_reasons": [
@@ -119433,7 +119433,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
+      "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -121779,7 +121779,7 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -121817,6 +121817,21 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "natural.water-ocean",
+            "score": 8,
+            "reason": "水体/地形 topic"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 14,
+            "reason": "文本强调水体"
+          },
+          {
             "chapter": "systems.audio-interaction",
             "score": 8,
             "reason": "音频 topic"
@@ -121840,21 +121855,6 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
           }
         ],
         "manual_reasons": [
@@ -123425,7 +123425,7 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/UI_游戏_教学/小游戏",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -123448,6 +123448,21 @@
             "chapter": "foundation.coordinates-color",
             "score": 30,
             "reason": "文本强调调色/颜色函数"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 8,
+            "reason": "水体/地形 topic"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 14,
+            "reason": "文本强调水体"
           },
           {
             "chapter": "material.reflection-refraction-fresnel",
@@ -123483,21 +123498,6 @@
             "chapter": "composition.style-illustration",
             "score": 22,
             "reason": "文本强调风格化"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 7,
-            "reason": "UI/游戏 topic"
           }
         ],
         "manual_reasons": [
@@ -125543,7 +125543,7 @@
         "加远景雾和云影",
         "用简单形状伪装远景森林"
       ],
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/高度场追踪",
@@ -125610,19 +125610,19 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 16,
-            "reason": "主分类是透明/液体材质"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
@@ -126382,7 +126382,7 @@
         "用鼠标注入流体",
         "用键盘切换调试视图"
       ],
-      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -133794,7 +133794,7 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/体素_网格遍历",
@@ -133846,29 +133846,29 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.fire-energy",
-            "score": 4,
-            "reason": "发光介质邻近 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
+            "chapter": "natural.water-ocean",
             "score": 8,
-            "reason": "能量效果 topic"
+            "reason": "水体/地形 topic"
           },
           {
-            "chapter": "natural.fire-energy",
-            "score": 20,
-            "reason": "主分类是能量/等离子"
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
           },
           {
-            "chapter": "natural.fire-energy",
+            "chapter": "natural.water-ocean",
             "score": 14,
-            "reason": "文本强调发光能量"
+            "reason": "文本强调水体"
           },
           {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [

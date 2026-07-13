@@ -1,6 +1,6 @@
 # 1000 个 Shader 学习分类总览
 
-生成时间：2026-07-13T10:54:48.778Z
+生成时间：2026-07-13T10:57:16.213Z
 
 这份文档是给人看的单文件学习分类一览。每个 shader 只出现一次，按“学习阶段 -> 学习章节 -> shader”组织；它比按热度排序的附录更适合检查分类是否合理。
 
@@ -425,7 +425,7 @@
 | 194 | Hexagonal Grid Traversal - 3D | 展示 3D 六边形网格 ray traversal 的 shader | 4/进阶/93 | 生物与角色/细胞_血管_有机结构 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WtSfWK-Hexagonal_Grid_Traversal_-_3D.md) |
 | 238 | Grid of Cylinders | 用 2D regular grid 作为加速结构的无限圆柱地形... | 4/进阶/92 | 材质与物体/建筑_城市_室内 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dSGW1-Grid_of_Cylinders.md) |
 | 244 | Wolfenstein 3D | 纯程序贴图的 Wolfenstein 3D raycaster | 3/核心/91 | UI_游戏_教学/小游戏 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sfGWX-Wolfenstein_3D.md) |
-| 265 | Descent 3D | 基于 grid marching 的程序化霓虹城市俯冲 shader | 4/核心/91 | 自然与环境/地形/山脉_峡谷 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wdfGW4-Descent_3D.md) |
+| 265 | Descent 3D | 基于 grid marching 的程序化霓虹城市俯冲 shader | 4/核心/91 | 材质与物体/建筑_城市_室内 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wdfGW4-Descent_3D.md) |
 | 401 | Branchless Voxel Raycasting | branchless DDA 体素 raycaster | 3/核心/92 | 材质与物体/建筑_城市_室内 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dX3zl-Branchless_Voxel_Raycasting.md) |
 | 469 | Volumetric Stanford Bunny | 把 32 立方 Stanford Bunny 体素硬编码进 s... | 4/核心/92 | 生物与角色/动物_怪物 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdlyDs-Volumetric_Stanford_Bunny.md) |
 | 553 | A lot of spheres | 用规则网格加速的动态球体光线追踪 shader | 4/核心/92 | 抽象与图案/几何阵列 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsX3WH-A_lot_of_spheres.md) |
@@ -543,7 +543,7 @@
 | 700 | Pseudo Realtime Path Tracing | Pseudo Realtime Path Tracing 可作... | 5/参考/94 | UI_游戏_教学/教程_技法图鉴 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ssycDR-Pseudo_Realtime_Path_Tracing.md) |
 | 714 | Veach 1997 Fig 9.4 | MIS 教学实验 shader | 5/参考/97 | UI_游戏_教学/教程_技法图鉴 | 14 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsV3zV-Veach_1997_Fig_9.4.md) |
 | 745 | PBR + IBL | 在 Shadertoy 中实现完整 PBR/image-bas... | 5/参考/98 | 材质与物体/金属_PBR 材质 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3tlBW7-PBR_IBL.md) |
-| 781 | Fractal Cave | Fractal Cave 是 iq 的分形洞穴 path tr... | 5/参考/94 | 自然与环境/地形/山脉_峡谷 | 14 | P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xtt3Wn-Fractal_Cave.md) |
+| 781 | Fractal Cave | Fractal Cave 是 iq 的分形洞穴 path tr... | 5/参考/94 | 自然与环境/地形/山脉_峡谷 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xtt3Wn-Fractal_Cave.md) |
 | 794 | Direct Light using MIS | 在 shader 内实现的直接光 MIS 教学 renderer | 5/参考/98 | UI_游戏_教学/教程_技法图鉴 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sSXWt-Direct_Light_using_MIS.md) |
 | 829 | Simple path tracer | 教学型单 pass path tracer | 4/进阶/96 | 材质与物体/建筑_城市_室内 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tl3z4-Simple_path_tracer.md) |
 | 937 | RiverScape | 水体峡湾 progressive path tracer | 5/参考/96 | 材质与物体/金属_PBR 材质 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/dlSGWD-RiverScape.md) |
@@ -660,7 +660,7 @@
 | 649 | La calanque | 峡湾浅海 raymarch shader | 4/核心/91 | 自然与环境/地形/山脉_峡谷 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mst3Wr-La_calanque.md) |
 | 660 | Day at the Lake | Nimitz 风格 cyclic noise 湖景 shader | 5/参考/94 | 自然与环境/天空与大气/云层_云海 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wl3czN-Day_at_the_Lake.md) |
 | 661 | International Shipping | CC0 折纸船水面 heightmap shader | 5/参考/94 | 自然与环境/水体/海面_海浪 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tlXyzr-International_Shipping.md) |
-| 701 | Sea the Night | 夜色海面摄影感 shader | 4/核心/92 | 宇宙与科幻/行星_卫星 | 9 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ssG3Wt-Sea_the_Night.md) |
+| 701 | Sea the Night | 夜色海面摄影感 shader | 4/核心/92 | 自然与环境/水体/海面_海浪 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ssG3Wt-Sea_the_Night.md) |
 | 715 | Foamy water | 低成本 2D 水面泡沫纹理 | 2/教程/89 | 材质与物体/液体_黏液_凝胶 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llcXW7-Foamy_water.md) |
 | 731 | Elevated coast | 适合学习“海岸线 = 地形 SDF 与海面高度场取 min”的... | 3/核心/92 | 自然与环境/地形/山脉_峡谷 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4l23Rh-Elevated_coast.md) |
 | 754 | Xor - Cool Lake | 短小的水面折射/反射参考 | 3/核心/91 | 自然与环境/水体/河流_湖泊 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MlXGWf-Xor_-_Cool_Lake.md) |
@@ -668,12 +668,12 @@
 | 849 | A river | 短小的 3D 高度场河流 shader | 2/核心/88 | 材质与物体/玻璃_水晶_宝石 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsSGWK-A_river.md) |
 | 850 | Noise animation - Watery | 域旋转 ridged fbm 动画 shader | 1/案例/84 | 材质与物体/液体_黏液_凝胶 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MssSRS-Noise_animation_-_Watery.md) |
 | 858 | Beneath the Sea | 海底高度场场景 shader | 3/核心/90 | 自然与环境/地形/山脉_峡谷 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ljXWh-Beneath_the_Sea.md) |
-| 895 | Rough Seas Porthole | 把 procedural ocean、舷窗 SDF、泡沫/水下... | 4/参考/95 | 材质与物体/金属_PBR 材质 | 10 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/DtBGWW-Rough_Seas_Porthole.md) |
+| 895 | Rough Seas Porthole | 把 procedural ocean、舷窗 SDF、泡沫/水下... | 4/参考/95 | 自然与环境/水体/海面_海浪 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/DtBGWW-Rough_Seas_Porthole.md) |
 | 898 | Even faster procedural ocean | 追求速度的单 pass 程序海面 | 3/教程/95 | 自然与环境/水体/海面_海浪 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3scfD7-Even_faster_procedural_ocean.md) |
-| 907 | Wind Waker Ocean | Wind Waker 风格的程序海面 shader | 2/核心/91 | UI_游戏_教学/小游戏 | 7 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltfGD7-Wind_Waker_Ocean.md) |
+| 907 | Wind Waker Ocean | Wind Waker 风格的程序海面 shader | 2/核心/91 | 自然与环境/水体/海面_海浪 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltfGD7-Wind_Waker_Ocean.md) |
 | 911 | Where the River Goes (+ PostFX) | 程序化河流漫游场景 | 5/参考/97 | 材质与物体/玻璃_水晶_宝石 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdG3zd-Where_the_River_Goes_PostFX_.md) |
 | 977 | Submerge | 水下氛围 shader | 4/参考/94 | 自然与环境/水体/海面_海浪 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/NdBBzm-Submerge.md) |
-| 981 | Storm in a teacup | 单 pass 微缩 SDF 场景 | 3/核心/89 | 宇宙与科幻/能量场_激光_等离子 | 9 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tsVcWt-Storm_in_a_teacup.md) |
+| 981 | Storm in a teacup | 单 pass 微缩 SDF 场景 | 3/核心/89 | 自然与环境/水体/海面_海浪 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tsVcWt-Storm_in_a_teacup.md) |
 | 983 | anime water splash FX | 动漫风格水花构造案例 | 4/核心/91 | 自然与环境/水体/河流_湖泊 | 14 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wldcW2-anime_water_splash_FX.md) |
 
 ### 地形、山谷、沙漠与自然场景（33）
@@ -704,8 +704,8 @@
 | 571 | RME4 - Crater | 程序化陨石坑地貌 shader | 3/核心/90 | 自然与环境/地形/山脉_峡谷 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MlSBDt-RME4_-_Crater.md) |
 | 626 | Bridge | 单 pass raymarch 雪地桥梁场景 | 4/核心/90 | 自然与环境/地形/雪地_冰面 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mds3z2-Bridge.md) |
 | 687 | Advanced Terrain Erosion Filter | 程序地形侵蚀滤镜 | 5/参考/94 | 自然与环境/地形/山脉_峡谷 | 14 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wXcfWn-Advanced_Terrain_Erosion_Filter.md) |
-| 688 | Sphere FBM Terrain | Sphere FBM Terrain 的核心不是“噪声高度地形” | 5/参考/94 | UI_游戏_教学/教程_技法图鉴 | 14 | P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3dGSWR-Sphere_FBM_Terrain.md) |
-| 727 | The Cave | 程序洞穴 raymarch 与三平面纹理材质结合的 shader | 3/核心/88 | UI_游戏_教学/小游戏 | 7 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsX3RH-The_Cave.md) |
+| 688 | Sphere FBM Terrain | Sphere FBM Terrain 的核心不是“噪声高度地形” | 5/参考/94 | 自然与环境/地形/山脉_峡谷 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3dGSWR-Sphere_FBM_Terrain.md) |
+| 727 | The Cave | 程序洞穴 raymarch 与三平面纹理材质结合的 shader | 3/核心/88 | 自然与环境/地形/洞穴_岩壁 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsX3RH-The_Cave.md) |
 | 751 | [SH16B] valley flight | 山谷飞行 raymarch | 4/核心/92 | 自然与环境/地形/山脉_峡谷 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XldGR7-_SH16B_valley_flight.md) |
 | 773 | grass field with blades | SDF 独立草叶草场 | 5/参考/95 | 自然与环境/植被/草地 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/dd2cWh-grass_field_with_blades.md) |
 | 779 | Dry Rocky Gorge | 单 pass 的峡谷飞行 terrain shader | 4/核心/92 | 自然与环境/地形/山脉_峡谷 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lslfRN-Dry_Rocky_Gorge.md) |
@@ -713,7 +713,7 @@
 | 859 | Eroded Terrain Noise | 用解析导数噪声模拟侵蚀沟壑的 procedural terra... | 4/进阶/94 | 自然与环境/地形/山脉_峡谷 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MtGcWh-Eroded_Terrain_Noise.md) |
 | 913 | desert | 轻量沙丘高度场 shader | 2/核心/88 | 自然与环境/地形/山脉_峡谷 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltcGDl-desert.md) |
 | 920 | Foggy Mountains 2 | 短代码雾山 raycast shader | 2/核心/89 | 自然与环境/地形/山脉_峡谷 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Msf3zX-Foggy_Mountains_2.md) |
-| 922 | Terrian | 程序雪山峡谷与水面场景 | 4/核心/94 | 材质与物体/玻璃_水晶_宝石 | 14 | P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xd3fR7-Terrian.md) |
+| 922 | Terrian | 程序雪山峡谷与水面场景 | 4/核心/94 | 自然与环境/地形/山脉_峡谷 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xd3fR7-Terrian.md) |
 | 966 | Paroi Jaune | 黄色岩壁/地貌特写 shader | 5/参考/95 | 自然与环境/地形/山脉_峡谷 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdycWG-Paroi_Jaune.md) |
 
 ### 云、雾、烟与体积积分（49）
@@ -765,7 +765,7 @@
 | 735 | Another Cloudy Tunnel 2 | 基于噪声纹理的体积云隧道样本 | 3/核心/90 | 自然与环境/天空与大气/云层_云海 | 9 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlSSzV-Another_Cloudy_Tunnel_2.md) |
 | 759 | Fast Atmosphere | 面向实时用途的半物理大气散射 shader | 5/参考/98 | 自然与环境/天空与大气/大气散射 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lcfSRl-Fast_Atmosphere.md) |
 | 770 | VOLUMETRIC CLOUD | 教学价值很高的体积云实现 | 5/参考/97 | 自然与环境/天空与大气/云层_云海 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3sffzj-VOLUMETRIC_CLOUD.md) |
-| 796 | hypertexture - trabeculum 2 | 纯程序 hypertexture 体积 shader | 3/核心/91 | 材质与物体/布料_织物_软体 | 10 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MlB3Wt-hypertexture_-_trabeculum_2.md) |
+| 796 | hypertexture - trabeculum 2 | 纯程序 hypertexture 体积 shader | 3/核心/91 | 生物与角色/细胞_血管_有机结构 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MlB3Wt-hypertexture_-_trabeculum_2.md) |
 | 807 | Equi-Angular Sampling | 参与介质重要性采样教学 shader | 4/进阶/96 | UI_游戏_教学/教程_技法图鉴 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xdf3zB-Equi-Angular_Sampling.md) |
 | 812 | Volumetric Overcast Clouds | 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区 | 4/进阶/94 | 自然与环境/天空与大气/云层_云海 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xttcz2-Volumetric_Overcast_Clouds.md) |
 | 887 | Fur Distance Field | SDF 表面毛发壳 shader | 3/核心/89 | 自然与环境/天空与大气/雾_烟霾 | 10 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsfSR8-Fur_Distance_Field.md) |
@@ -883,7 +883,7 @@
 | 539 | Face Generator | 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 5/参考/93 | 生物与角色/人物_人脸 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WtXfDs-Face_Generator_.md) |
 | 562 | Sinking | 反馈驱动的蓝绿色星云/下沉空间 shader | 3/核心/89 | 图像后处理/水彩_素描_风格化 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsVfWy-Sinking.md) |
 | 683 | Jump Flooding | 多 buffer 的 2D 距离场生成演示 | 4/进阶/95 | UI_游戏_教学/教程_技法图鉴 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4syGWK-Jump_Flooding.md) |
-| 692 | Desert Passage II | 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 5/参考/94 | 材质与物体/建筑_城市_室内 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WdGcDt-Desert_Passage_II.md) |
+| 692 | Desert Passage II | 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 5/参考/94 | 自然与环境/地形/洞穴_岩壁 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WdGcDt-Desert_Passage_II.md) |
 | 827 | ♫ Neuron proximitors | 音频驱动的 GPU 点状态网络 | 4/核心/89 | 抽象与图案/几何阵列 | 11 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlsBDj-_Neuron_proximitors_.md) |
 | 942 | Reservoir sampling | 神庙廊柱场景中的储层采样环境遮蔽案例 | 5/参考/96 | UI_游戏_教学/教程_技法图鉴 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/stVfWc-Reservoir_sampling.md) |
 
@@ -985,7 +985,7 @@
 | 806 | Ribbons | 音乐 FFT 驱动的 SDF ribbon 可视化 | 4/核心/92 | 抽象与图案/发光抽象_霓虹 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lds3zr-Ribbons.md) |
 | 863 | 3D Audio Visualizer | 真正依赖 musicstream FFT 的 3D 音频可视化... | 4/核心/92 | 宇宙与科幻/能量场_激光_等离子 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/dtl3Dr-3D_Audio_Visualizer.md) |
 | 884 | Gameboy | 复古 Game Boy 屏幕风格的音频可视化 shader | 2/案例/88 | UI_游戏_教学/小游戏 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdlGzr-Gameboy_.md) |
-| 928 | Cell | 受音乐频段驱动的有机细胞管线 shader | 4/核心/94 | 材质与物体/蜡质_皮肤_次表面散射 | 14 | P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xdl3R4-Cell.md) |
+| 928 | Cell | 受音乐频段驱动的有机细胞管线 shader | 4/核心/94 | 生物与角色/细胞_血管_有机结构 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xdl3R4-Cell.md) |
 | 949 | My First Shader Sound | 完整的 shader sound 示例 | 4/进阶/96 | 抽象与图案/几何阵列 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MtGSWc-My_First_Shader_Sound.md) |
 | 973 | Audio Eclipse | 最小化的音频日食可视化 | 1/案例/84 | UI_游戏_教学/教程_技法图鉴 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdsXWM-Audio_Eclipse.md) |
 | 993 | Fractal Audio 01 | 麦克风驱动的三次 Julia 分形 | 2/案例/86 | 抽象与图案/分形 | 6 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llB3W1-Fractal_Audio_01.md) |
@@ -1181,10 +1181,10 @@
 | 811 | Space Glider 2020 VR | 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程 | 5/封顶/96 | 自然与环境/天空与大气/大气散射 | 16 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdGfDG-Space_Glider_2020_VR.md) |
 | 830 | Wonderland | 单 pass SDF 童话 diorama | 5/封顶/95 | 材质与物体/建筑_城市_室内 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/W3fBR7-Wonderland.md) |
 | 836 | You Are Here | 程序化沙发静物场景 | 5/参考/94 | 材质与物体/布料_织物_软体 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/fdSGRy-You_Are_Here.md) |
-| 852 | Glow City | 基于 grid DDA 的程序城市夜景 shader | 3/核心/89 | 图像后处理/Bloom_Glow | 8 | P3:视觉主分类低置信度；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlsyWB-Glow_City.md) |
+| 852 | Glow City | 基于 grid DDA 的程序城市夜景 shader | 3/核心/89 | 材质与物体/建筑_城市_室内 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlsyWB-Glow_City.md) |
 | 865 | Rainy London | 单 pass 雨夜伦敦街景 shader | 4/核心/90 | 材质与物体/建筑_城市_室内 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdSGDc-Rainy_London.md) |
 | 871 | Non-Euclidean world | 以 face traversal 和 portal trans... | 5/参考/96 | 宇宙与科幻/能量场_激光_等离子 | 10 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WsXcWn-Non-Euclidean_world.md) |
-| 878 | Morning city | 无 SDF、无贴图的程序城市 shader | 4/核心/89 | 材质与物体/机械_装置_显示设备 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsBSRG-Morning_city.md) |
+| 878 | Morning city | 无 SDF、无贴图的程序城市 shader | 4/核心/89 | 材质与物体/建筑_城市_室内 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsBSRG-Morning_city.md) |
 | 879 | Space Race | 大型单 pass 太空赛车 raymarch shader | 5/参考/94 | 宇宙与科幻/行星_卫星 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtfGzj-Space_Race.md) |
 | 883 | [SIG15] Eve Arrives | 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader | 5/参考/94 | 自然与环境/地形/山脉_峡谷 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llsXRX-_SIG15_Eve_Arrives.md) |
 | 960 | I've seen... | Blade Runner 氛围的外星前哨/体素城市场景 | 5/参考/94 | 宇宙与科幻/能量场_激光_等离子 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ll3fz4-I_ve_seen.md) |

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:54:48.790Z",
+  "generated_at": "2026-07-13T10:57:16.226Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -10,11 +10,10 @@
   "total": 1000,
   "issue_counts": {
     "thin-manual-reason": 46,
-    "low-visual-confidence": 103,
+    "low-visual-confidence": 102,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
-    "high-priority-runtime-risk": 74,
-    "learning-visual-hard-mismatch": 11
+    "high-priority-runtime-risk": 74
   },
   "records": [
     {
@@ -4657,8 +4656,8 @@
       "name": "Descent 3D",
       "primary_chapter": "geometry.voxel-grid",
       "primary_chapter_title": "体素、网格遍历与离散空间",
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
-      "visual_confidence": 0.91,
+      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 91,
@@ -11627,7 +11626,7 @@
       "name": "Sphere FBM Terrain",
       "primary_chapter": "natural.terrain-landscape",
       "primary_chapter_title": "地形、山谷、沙漠与自然场景",
-      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
@@ -11639,12 +11638,6 @@
           "severity": "P3",
           "title": "技术标签过载",
           "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "地形自然章节通常应落在地形、洞穴、自然环境、冰雪/火山或大型场景类。 当前视觉主类：主分类/UI_游戏_教学/教程_技法图鉴"
         }
       ]
     },
@@ -11710,7 +11703,7 @@
       "name": "Desert Passage II",
       "primary_chapter": "systems.multipass-feedback",
       "primary_chapter_title": "多 Pass 管线、反馈 Buffer 与时间累积",
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/自然与环境/地形/洞穴_岩壁",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
@@ -11871,20 +11864,13 @@
       "name": "Sea the Night",
       "primary_chapter": "natural.water-ocean",
       "primary_chapter_title": "水体与海面",
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "水体章节通常应落在水体、液体、玻璃/折射或自然环境视觉类。 当前视觉主类：主分类/宇宙与科幻/行星_卫星"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 702,
@@ -12323,20 +12309,13 @@
       "name": "The Cave",
       "primary_chapter": "natural.terrain-landscape",
       "primary_chapter_title": "地形、山谷、沙漠与自然场景",
-      "visual_category": "主分类/UI_游戏_教学/小游戏",
+      "visual_category": "主分类/自然与环境/地形/洞穴_岩壁",
       "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "地形自然章节通常应落在地形、洞穴、自然环境、冰雪/火山或大型场景类。 当前视觉主类：主分类/UI_游戏_教学/小游戏"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 728,
@@ -13210,12 +13189,6 @@
           "severity": "P3",
           "title": "技术标签过载",
           "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "PBR 章节通常应落在材质物体、光照材质或教学技法视觉类。 当前视觉主类：主分类/自然与环境/地形/山脉_峡谷"
         }
       ]
     },
@@ -13449,20 +13422,13 @@
       "name": "hypertexture - trabeculum 2",
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
-      "visual_category": "主分类/材质与物体/布料_织物_软体",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "云雾体积章节通常应落在天空大气、烟雾、星云、体积、体积光场景、能量体积或教学技法视觉类。 当前视觉主类：主分类/材质与物体/布料_织物_软体"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 797,
@@ -14349,26 +14315,13 @@
       "name": "Glow City",
       "primary_chapter": "composition.large-scene-organization",
       "primary_chapter_title": "大型场景组织、材质 ID、模块化与镜头",
-      "visual_category": "主分类/图像后处理/Bloom_Glow",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "大型场景组织章节应有明确的场景/对象/系统组织价值。 当前视觉主类：主分类/图像后处理/Bloom_Glow"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 853,
@@ -14774,7 +14727,7 @@
       "name": "Morning city",
       "primary_chapter": "composition.large-scene-organization",
       "primary_chapter_title": "大型场景组织、材质 ID、模块化与镜头",
-      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
+      "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
@@ -15026,20 +14979,13 @@
       "name": "Rough Seas Porthole",
       "primary_chapter": "natural.water-ocean",
       "primary_chapter_title": "水体与海面",
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "reference",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "水体章节通常应落在水体、液体、玻璃/折射或自然环境视觉类。 当前视觉主类：主分类/材质与物体/金属_PBR 材质"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 896,
@@ -15208,20 +15154,13 @@
       "name": "Wind Waker Ocean",
       "primary_chapter": "natural.water-ocean",
       "primary_chapter_title": "水体与海面",
-      "visual_category": "主分类/UI_游戏_教学/小游戏",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "水体章节通常应落在水体、液体、玻璃/折射或自然环境视觉类。 当前视觉主类：主分类/UI_游戏_教学/小游戏"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 908,
@@ -15473,7 +15412,7 @@
       "name": "Terrian",
       "primary_chapter": "natural.terrain-landscape",
       "primary_chapter_title": "地形、山谷、沙漠与自然场景",
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
@@ -15485,12 +15424,6 @@
           "severity": "P3",
           "title": "技术标签过载",
           "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "地形自然章节通常应落在地形、洞穴、自然环境、冰雪/火山或大型场景类。 当前视觉主类：主分类/材质与物体/玻璃_水晶_宝石"
         }
       ]
     },
@@ -15597,7 +15530,7 @@
       "name": "Cell",
       "primary_chapter": "systems.audio-interaction",
       "primary_chapter_title": "音频、鼠标、键盘与交互控制",
-      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
@@ -15609,12 +15542,6 @@
           "severity": "P3",
           "title": "技术标签过载",
           "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动、输入契约或数据载体，不只是元数据输入。 当前视觉主类：主分类/材质与物体/蜡质_皮肤_次表面散射"
         }
       ]
     },
@@ -16468,20 +16395,13 @@
       "name": "Storm in a teacup",
       "primary_chapter": "natural.water-ocean",
       "primary_chapter_title": "水体与海面",
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "水体章节通常应落在水体、液体、玻璃/折射或自然环境视觉类。 当前视觉主类：主分类/宇宙与科幻/能量场_激光_等离子"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 982,
