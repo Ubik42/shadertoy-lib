@@ -236,7 +236,7 @@ Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 rend
 
 **做法拆解**
 
-### 当前代码阅读 代码结构为单 Image pass，无外部输入，复杂度 high。它不是多 bounce path tracer，而是一个专门展示直接光估计器差异的 Monte Carlo renderer：场景中有球光源、平面和简单材质，命中表面后根据屏幕分区选择 BSDF 采样、光源采样或二者 MIS 组合。 主要技术归类为：Monte Carlo direct lighting、multiple importance sampling、BSDF sampling、solid-angle light sampling、PDF conversion、Blinn/Lambert BRDF、stratified sampling、motion blur、shader text overlay。 - GLSL 行数：1053 - GLSL 字节数：34172 - 主要函数名：initSamplingTechnique, misWeight, PdfAtoW, PdfWtoA, sampleSphericalLight, sphericalLightSamplingPdf, chooseOneLight, sampleBSDF, sampleLight, Radiance, raySceneIntersection, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 13 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 3 - derivative…
+### Pass 与数据流 这是直接光 MIS 的锚点案例：它不是多 bounce path tracer，而是单次命中表面后的 direct lighting estimator 对照。Simple path tracer 只证明主动采样光源能降噪，Path tracing cornellbox with MIS 把 MIS 放进 path tracer bounce；本例最集中地拆开三种估计器：BSDF sampling、light sampling、BSDF+light MIS。 | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 数据流可以分成八层： 1. Sampling switches：PIXEL_SAMPLES=2、LIGHT_SAMPLES=2、BSDF_SAMPLES=2，当前启用 IMPORTANCE_SAMPLE_LIGHT_SOURCE、SAMPLE_LIGHT_SOLIDANGLE、SHADOWS、SHOW_TEXT。 2. Screen strategy：initSamplingTechnique() 根据鼠标和像素 x 选择 SAMPLING_BSDF、SAMPLING_LIGHT_AND_BSDF_MIS、SAMPLING_LIGHT 或分隔线。无鼠标时 split1=0, split2=iResolution.x，默认全屏走 MIS；三栏对照需要鼠标位置参与分割。 3. Scene setup：initScene(…
 
 **独特亮点**
 
