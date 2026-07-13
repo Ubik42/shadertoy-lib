@@ -252,7 +252,7 @@ async function readJson<T>(repoRoot: string, file: string): Promise<T> {
 
 export async function loadKnowledgeStore(
   repoRoot = process.cwd(),
-  generatedDir = 'curation/knowledge/generated',
+  generatedDir = 'curation/02-知识系统/机器索引',
 ): Promise<KnowledgeStore> {
   const records = await readJson<KnowledgeRecord[]>(
     repoRoot,

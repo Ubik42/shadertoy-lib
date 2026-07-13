@@ -36,9 +36,9 @@ interface MetaFile {
 
 const repoRoot = process.cwd();
 const dataDir = resolve(repoRoot, 'assets/love-top-1000');
-const generatedDir = resolve(repoRoot, 'curation/generated/shaders');
-const deepRoot = resolve(repoRoot, 'curation/deep-generated');
-const deepDir = join(deepRoot, 'shaders');
+const generatedDir = resolve(repoRoot, 'curation/03-批量草稿/草稿报告');
+const deepRoot = resolve(repoRoot, 'curation/01-深读源文档');
+const deepDir = join(deepRoot, '逐篇分析');
 const force = process.argv.includes('--force');
 const refreshDrafts = process.argv.includes('--refresh-drafts');
 const limitArg = process.argv.find((arg) => arg.startsWith('--limit='));
@@ -255,7 +255,7 @@ async function renderReadme(catalog: CatalogEntry[], ids: Set<string>): Promise<
     .filter((entry) => ids.has(entry.id))
     .map((entry) => {
       const file = fileMap.get(entry.id) ?? `${entry.id}-${safeName(entry.name)}.md`;
-      return `| ${escapeTableCell(entry.name)} | \`shaders/${file}\` |`;
+      return `| ${escapeTableCell(entry.name)} | \`逐篇分析/${file}\` |`;
     });
 
   return [
@@ -270,7 +270,7 @@ async function renderReadme(catalog: CatalogEntry[], ids: Set<string>): Promise<
     '- 批次：top-liked representative batches 001-051 + structured draft backfill',
     `- 状态：${ids.size} / ${catalog.length}`,
     '- 截图目录：`artifacts/render-samples/`',
-    '- 文档目录：`curation/deep-generated/shaders/`',
+    '- 文档目录：`curation/01-深读源文档/逐篇分析/`',
     '',
     '## 已深读 / 已入库草稿',
     '',
@@ -306,7 +306,7 @@ async function main(): Promise<void> {
     console.log(`[deep-draft] wrote ${repoPath(outFile)}`);
   }
 
-  await writeFile(join(deepRoot, 'README.md'), await renderReadme(catalog.shaders, await deepIds()), 'utf8');
+  await writeFile(join(deepRoot, '说明.md'), await renderReadme(catalog.shaders, await deepIds()), 'utf8');
   console.log(`[deep-draft] wrote ${written} draft document(s)`);
 }
 

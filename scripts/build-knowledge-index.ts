@@ -187,13 +187,13 @@ const getArgValue = (name: string): string | undefined => {
   return value ? value.slice(prefix.length) : undefined;
 };
 
-const sourceDir = resolve(repoRoot, getArgValue('--source-dir') ?? 'curation/deep-generated/shaders');
-const sourceReadme = resolve(repoRoot, getArgValue('--source-readme') ?? 'curation/deep-generated/README.md');
+const sourceDir = resolve(repoRoot, getArgValue('--source-dir') ?? 'curation/01-深读源文档/逐篇分析');
+const sourceReadme = resolve(repoRoot, getArgValue('--source-readme') ?? 'curation/01-深读源文档/说明.md');
 const catalogFile = resolve(repoRoot, getArgValue('--catalog') ?? 'assets/love-top-1000/index.json');
 const mediaMapFile = resolve(dirname(catalogFile), 'media-map.json');
-const knowledgeDir = resolve(repoRoot, getArgValue('--knowledge-dir') ?? 'curation/knowledge');
-const generatedDir = join(knowledgeDir, 'generated');
-const topicsDir = join(knowledgeDir, 'topics');
+const knowledgeDir = resolve(repoRoot, getArgValue('--knowledge-dir') ?? 'curation/02-知识系统');
+const generatedDir = join(knowledgeDir, '机器索引');
+const topicsDir = join(knowledgeDir, '主题页');
 const topicOverridesFile = resolve(repoRoot, getArgValue('--topic-overrides') ?? join(generatedDir, 'topic-overrides.json'));
 
 const topicRules: TopicRule[] = [
@@ -379,6 +379,31 @@ const topicRules: TopicRule[] = [
     terms: [/composition/i, /camera/i, /palette/i, /style/i, /scene/i, /构图/i, /风格/i, /镜头/i, /调色/i],
   },
 ];
+
+const topicPageFileById: Record<string, string> = {
+  'shader-fundamentals': 'Shader基础与坐标系统.md',
+  'raymarching-sdf': '光线步进与SDF.md',
+  'procedural-noise': '程序噪声与fBM.md',
+  'fractal-folding': '分形与空间折叠.md',
+  'volumetric-clouds': '体积云与大气.md',
+  'water-terrain-nature': '水体地形与自然.md',
+  'lighting-materials': '光照与材质.md',
+  'path-tracing': '路径追踪与光线追踪.md',
+  postprocessing: '后处理与图像滤镜.md',
+  'multi-pass-feedback': '多Pass与反馈.md',
+  'simulation-fluid': '模拟与流体状态.md',
+  'patterns-geometry': '图案几何与平铺.md',
+  'space-energy': '太空火焰与能量.md',
+  'audio-sound': '音频与声音.md',
+  'interaction-game-ui': '交互游戏与UI.md',
+  'texture-media': '纹理与媒体采样.md',
+  'optimization-code-golf': '优化与短代码.md',
+  'visual-composition': '视觉构图与风格.md',
+};
+
+function topicPageFileName(topicId: string): string {
+  return topicPageFileById[topicId] ?? `${topicId}.md`;
+}
 
 const topicOrder = new Map(topicRules.map((rule, index) => [rule.id, index]));
 const stopWords = new Set([
@@ -1232,8 +1257,8 @@ function renderLearningMap(records: KnowledgeRecord[], topics: TopicRecord[]): s
     '',
     `- 已索引 shader：${records.length}`,
     `- 主题页数量：${topics.filter((topic) => topic.count > 0).length}`,
-    '- 源文档：`curation/deep-generated/shaders/`',
-    '- AI 索引：`curation/knowledge/generated/shader-index.jsonl`',
+    '- 源文档：`curation/01-深读源文档/逐篇分析/`',
+    '- AI 索引：`curation/02-知识系统/机器索引/shader-index.jsonl`',
     '',
   ];
 
@@ -1247,7 +1272,7 @@ function renderLearningMap(records: KnowledgeRecord[], topics: TopicRecord[]): s
   lines.push('| 主题 | 数量 | 页面 |');
   lines.push('|---|---:|---|');
   for (const topic of topics.filter((item) => item.count > 0)) {
-    lines.push(`| ${topic.title} | ${topic.count} | [打开](topics/${topic.id}.md) |`);
+    lines.push(`| ${topic.title} | ${topic.count} | [打开](主题页/${topicPageFileName(topic.id)}) |`);
   }
   lines.push('');
 
@@ -1295,43 +1320,43 @@ function renderReadme(records: KnowledgeRecord[], topics: TopicRecord[]): string
     '## 数据流',
     '',
     '```text',
-    'curation/deep-generated/shaders/*.md',
+    'curation/01-深读源文档/逐篇分析/*.md',
     '        |',
     '        v',
     'npm run knowledge:build',
     '        |',
-    '        +--> generated/shader-index.json      # 结构化记录',
-    '        +--> generated/shader-index.jsonl     # AI/RAG 摄取文件',
-    '        +--> generated/shader-subtitles.json  # 全目录中文副标题',
-    '        +--> generated/preview-capabilities.json # 本地预览能力矩阵',
-    '        +--> generated/search-index.json      # 本地加权检索索引',
-    '        +--> generated/topics.json            # 主题图谱',
-    '        +--> learning-map.md                  # 人类学习路线',
-    '        +--> topics/*.md                      # 主题入口页',
+    '        +--> 机器索引/shader-index.json      # 结构化记录',
+    '        +--> 机器索引/shader-index.jsonl     # AI/RAG 摄取文件',
+    '        +--> 机器索引/shader-subtitles.json  # 全目录中文副标题',
+    '        +--> 机器索引/preview-capabilities.json # 本地预览能力矩阵',
+    '        +--> 机器索引/search-index.json      # 本地加权检索索引',
+    '        +--> 机器索引/topics.json            # 主题图谱',
+    '        +--> 学习地图.md                     # 人类学习路线',
+    '        +--> 主题页/*.md                     # 主题入口页',
     '        |',
     '        v',
     'npm run knowledge:chunks',
     '        |',
-    '        +--> generated/ai-learning-chunks.jsonl    # 给 AI/RAG 使用的概念/案例/对照/风险 chunk',
-    '        +--> generated/ai-learning-chunks-manifest.json',
-    '        +--> ai-learning-chunks.md                 # chunk 层使用约定',
+    '        +--> 机器索引/ai-learning-chunks.jsonl    # 给 AI/RAG 使用的概念/案例/对照/风险 chunk',
+    '        +--> 机器索引/ai-learning-chunks-manifest.json',
+    '        +--> AI学习Chunk说明.md                  # chunk 层使用约定',
     '        |',
     '        v',
     'npm run taxonomy:build',
     '        |',
-    '        +--> generated/shader-taxonomy.json   # 每个 shader 的中文树形分类',
-    '        +--> generated/taxonomy-tree.json     # 带数量的导航树',
-    '        +--> taxonomy-map.md                  # 分类浏览页',
+    '        +--> 机器索引/shader-taxonomy.json   # 每个 shader 的中文树形分类',
+    '        +--> 机器索引/taxonomy-tree.json     # 带数量的导航树',
+    '        +--> 分类地图.md                     # 分类浏览页',
     '        |',
     '        v',
     'npm run learning:build',
     '        |',
-    '        +--> generated/shader-learning-map.json  # 每个 shader 的学习章节分类',
-    '        +--> generated/shader-learning-map.jsonl # 学习路线的 AI/RAG 摄取文件',
-    '        +--> generated/teaching-manual-manifest.json # 教学手册文件清单',
-    '        +--> shader-learning-book.md             # 轻量路线索引',
-    '        +--> shader-learning-book/*.md           # 分阶段路线册',
-    '        +--> teaching-manual/*.md                # 深度章节教学手册',
+    '        +--> 机器索引/shader-learning-map.json  # 每个 shader 的学习章节分类',
+    '        +--> 机器索引/shader-learning-map.jsonl # 学习路线的 AI/RAG 摄取文件',
+    '        +--> 机器索引/深度教学手册-manifest.json # 教学手册文件清单',
+    '        +--> Shader学习书.md             # 轻量路线索引',
+    '        +--> 学习书分卷/*.md                    # 分阶段路线册',
+    '        +--> 深度教学手册/*.md                # 深度章节教学手册',
     '```',
     '',
     '## 当前状态',
@@ -1344,17 +1369,17 @@ function renderReadme(records: KnowledgeRecord[], topics: TopicRecord[]): string
     '',
     '## AI 入口',
     '',
-    '- `generated/manifest.json`：schema、统计数量和输出路径。',
-    '- `generated/shader-index.jsonl`：一行一个 shader，适合 RAG 摄取或 agent 批量读取。',
-    '- `generated/shader-subtitles.json`：本地目录中每个 shader 的中文副标题。',
-    '- `generated/preview-capabilities.json`：每个 shader 的本地预览能力矩阵。',
-    '- `generated/search-index.json`：本地查询命令使用的加权词索引。',
-    '- `generated/ai-learning-chunks.jsonl`：按概念、案例、对照、风险拆分的 AI/RAG chunk 层。',
-    '- `generated/ai-learning-chunks-manifest.json`：chunk 层 schema、来源文件和数量统计。',
-    '- `generated/shader-taxonomy.json`：主分类、技术实现和运行能力的中文树形分类。',
-    '- `generated/taxonomy-tree.json`：给前端树形导航使用的带数量节点。',
-    '- `generated/shader-learning-map.jsonl`：一行一个 shader，包含学习阶段、章节、角色、难度和复查状态。',
-    '- `generated/teaching-manual-manifest.json`：深度教学手册的机器可读文件清单。',
+    '- `机器索引/manifest.json`：schema、统计数量和输出路径。',
+    '- `机器索引/shader-index.jsonl`：一行一个 shader，适合 RAG 摄取或 agent 批量读取。',
+    '- `机器索引/shader-subtitles.json`：本地目录中每个 shader 的中文副标题。',
+    '- `机器索引/preview-capabilities.json`：每个 shader 的本地预览能力矩阵。',
+    '- `机器索引/search-index.json`：本地查询命令使用的加权词索引。',
+    '- `机器索引/ai-learning-chunks.jsonl`：按概念、案例、对照、风险拆分的 AI/RAG chunk 层。',
+    '- `机器索引/ai-learning-chunks-manifest.json`：chunk 层 schema、来源文件和数量统计。',
+    '- `机器索引/shader-taxonomy.json`：主分类、技术实现和运行能力的中文树形分类。',
+    '- `机器索引/taxonomy-tree.json`：给前端树形导航使用的带数量节点。',
+    '- `机器索引/shader-learning-map.jsonl`：一行一个 shader，包含学习阶段、章节、角色、难度和复查状态。',
+    '- `机器索引/深度教学手册-manifest.json`：深度教学手册的机器可读文件清单。',
     '- `npm run knowledge:query -- --q="raymarching tunnel" --limit=8`：检索轻量上下文。',
     '- `npm run knowledge:query -- --topic=raymarching-sdf --limit=12 --json`：检索机器可读主题切片。',
     '- `npm run knowledge:chunk-query -- --q="液态玻璃 折射" --type=case --limit=8`：按意图和类型检索学习 chunk。',
@@ -1362,17 +1387,17 @@ function renderReadme(records: KnowledgeRecord[], topics: TopicRecord[]): string
     '',
     '## 人类阅读入口',
     '',
-    '- [Shader 学习书](shader-learning-book.md)：1000 个 shader 学习路线的轻量分册索引。',
-    '- [教学手册](teaching-manual/README.md)：包含技术簇、单 shader 拆解和对照路径的深度章节手册。',
-    '- [学习地图](learning-map.md)：从 shader 基础到多 pass 系统的阶段路线。',
-    '- [分类地图](taxonomy-map.md)：浏览 1000 个 shader 语料的中文树形视图。',
-    '- [AI 上下文包](ai-context-pack.md)：给 agent/工具消费知识库的简明说明。',
-    '- [AI 学习 Chunk](ai-learning-chunks.md)：概念/案例/对照/风险 chunk 的检索约定。',
-    '- `topics/*.md`：主题页，包含推荐条目，并直接链接回深读 Markdown。',
+    '- [Shader 学习书](Shader学习书.md)：1000 个 shader 学习路线的轻量分册索引。',
+    '- [教学手册](深度教学手册/说明.md)：包含技术簇、单 shader 拆解和对照路径的深度章节手册。',
+    '- [学习地图](学习地图.md)：从 shader 基础到多 pass 系统的阶段路线。',
+    '- [分类地图](分类地图.md)：浏览 1000 个 shader 语料的中文树形视图。',
+    '- [AI 上下文包](AI上下文包.md)：给 agent/工具消费知识库的简明说明。',
+    '- [AI 学习 Chunk](AI学习Chunk说明.md)：概念/案例/对照/风险 chunk 的检索约定。',
+    '- `主题页/*.md`：主题页，包含推荐条目，并直接链接回深读 Markdown。',
     '',
     '## 刷新方式',
     '',
-    '新增或修改 `deep-generated` 深读文档后运行：',
+    '新增或修改 `01-深读源文档` 深读文档后运行：',
     '',
     '```powershell',
     'npm run knowledge:build',
@@ -1404,10 +1429,10 @@ function renderAiContextPack(records: KnowledgeRecord[], topics: TopicRecord[]):
     '## 检索约定',
     '',
     '1. 临时查询优先用 `npm run knowledge:query`。',
-    '2. 需要按概念、案例、对照、风险检索时，优先用 `generated/ai-learning-chunks.jsonl`。',
-    '3. 只需要一行一个 shader 的基础摄取时，用 `generated/shader-index.jsonl`。',
-    '4. 需要树形导航、主分类、技术筛选或前端过滤时，用 `generated/shader-taxonomy.json`。',
-    '5. `curation/deep-generated/shaders/*.md` 是人工深读后的权威来源。',
+    '2. 需要按概念、案例、对照、风险检索时，优先用 `机器索引/ai-learning-chunks.jsonl`。',
+    '3. 只需要一行一个 shader 的基础摄取时，用 `机器索引/shader-index.jsonl`。',
+    '4. 需要树形导航、主分类、技术筛选或前端过滤时，用 `机器索引/shader-taxonomy.json`。',
+    '5. `curation/01-深读源文档/逐篇分析/*.md` 是人工深读后的权威来源。',
     '6. 需要视觉或源码证据时，读取记录里的 `render_sample` 和 `source_files`。',
     '',
     '## 记录字段',
@@ -1424,15 +1449,15 @@ function renderAiContextPack(records: KnowledgeRecord[], topics: TopicRecord[]):
     '',
     '## 分类文件',
     '',
-    '- `generated/shader-taxonomy.json`：一条记录对应一个 shader，包含主分类路径、辅助技术路径、置信度和证据。',
-    '- `generated/taxonomy-tree.json`：带视觉路径/全部路径计数的扁平树节点，适合前端导航。',
-    '- `taxonomy-map.md`：带代表案例的中文分类浏览页。',
+    '- `机器索引/shader-taxonomy.json`：一条记录对应一个 shader，包含主分类路径、辅助技术路径、置信度和证据。',
+    '- `机器索引/taxonomy-tree.json`：带视觉路径/全部路径计数的扁平树节点，适合前端导航。',
+    '- `分类地图.md`：带代表案例的中文分类浏览页。',
     '',
     '## AI Chunk 文件',
     '',
-    '- `generated/ai-learning-chunks.jsonl`：给 RAG/agent 检索的概念、案例、对照和风险 chunk。',
-    '- `generated/ai-learning-chunks-manifest.json`：chunk 数量和来源约定。',
-    '- `ai-learning-chunks.md`：chunk 层的人类可读使用说明。',
+    '- `机器索引/ai-learning-chunks.jsonl`：给 RAG/agent 检索的概念、案例、对照和风险 chunk。',
+    '- `机器索引/ai-learning-chunks-manifest.json`：chunk 数量和来源约定。',
+    '- `AI学习Chunk说明.md`：chunk 层的人类可读使用说明。',
     '',
     '## 命令',
     '',
@@ -1495,28 +1520,28 @@ async function main(): Promise<void> {
       topic_overrides: repoPath(topicOverridesFile),
     },
     outputs: {
-      manifest: 'curation/knowledge/generated/manifest.json',
-      shader_index_json: 'curation/knowledge/generated/shader-index.json',
-      shader_index_jsonl: 'curation/knowledge/generated/shader-index.jsonl',
-      shader_subtitles_json: 'curation/knowledge/generated/shader-subtitles.json',
-      preview_capabilities_json: 'curation/knowledge/generated/preview-capabilities.json',
-      search_index_json: 'curation/knowledge/generated/search-index.json',
-      ai_learning_chunks_jsonl: 'curation/knowledge/generated/ai-learning-chunks.jsonl',
-      ai_learning_chunks_manifest_json: 'curation/knowledge/generated/ai-learning-chunks-manifest.json',
-      topics_json: 'curation/knowledge/generated/topics.json',
-      topic_overrides_json: 'curation/knowledge/generated/topic-overrides.json',
-      shader_taxonomy_json: 'curation/knowledge/generated/shader-taxonomy.json',
-      taxonomy_tree_json: 'curation/knowledge/generated/taxonomy-tree.json',
-      shader_learning_map_json: 'curation/knowledge/generated/shader-learning-map.json',
-      shader_learning_map_jsonl: 'curation/knowledge/generated/shader-learning-map.jsonl',
-      teaching_manual_manifest_json: 'curation/knowledge/generated/teaching-manual-manifest.json',
-      learning_map: 'curation/knowledge/learning-map.md',
-      taxonomy_map: 'curation/knowledge/taxonomy-map.md',
-      shader_learning_book: 'curation/knowledge/shader-learning-book.md',
-      teaching_manual: 'curation/knowledge/teaching-manual/README.md',
-      ai_context_pack: 'curation/knowledge/ai-context-pack.md',
-      ai_learning_chunks: 'curation/knowledge/ai-learning-chunks.md',
-      topic_pages: 'curation/knowledge/topics/*.md',
+      manifest: 'curation/02-知识系统/机器索引/manifest.json',
+      shader_index_json: 'curation/02-知识系统/机器索引/shader-index.json',
+      shader_index_jsonl: 'curation/02-知识系统/机器索引/shader-index.jsonl',
+      shader_subtitles_json: 'curation/02-知识系统/机器索引/shader-subtitles.json',
+      preview_capabilities_json: 'curation/02-知识系统/机器索引/preview-capabilities.json',
+      search_index_json: 'curation/02-知识系统/机器索引/search-index.json',
+      ai_learning_chunks_jsonl: 'curation/02-知识系统/机器索引/ai-learning-chunks.jsonl',
+      ai_learning_chunks_manifest_json: 'curation/02-知识系统/机器索引/ai-learning-chunks-manifest.json',
+      topics_json: 'curation/02-知识系统/机器索引/topics.json',
+      topic_overrides_json: 'curation/02-知识系统/机器索引/topic-overrides.json',
+      shader_taxonomy_json: 'curation/02-知识系统/机器索引/shader-taxonomy.json',
+      taxonomy_tree_json: 'curation/02-知识系统/机器索引/taxonomy-tree.json',
+      shader_learning_map_json: 'curation/02-知识系统/机器索引/shader-learning-map.json',
+      shader_learning_map_jsonl: 'curation/02-知识系统/机器索引/shader-learning-map.jsonl',
+      teaching_manual_manifest_json: 'curation/02-知识系统/机器索引/深度教学手册-manifest.json',
+      learning_map: 'curation/02-知识系统/学习地图.md',
+      taxonomy_map: 'curation/02-知识系统/分类地图.md',
+      shader_learning_book: 'curation/02-知识系统/Shader学习书.md',
+      teaching_manual: 'curation/02-知识系统/深度教学手册/说明.md',
+      ai_context_pack: 'curation/02-知识系统/AI上下文包.md',
+      ai_learning_chunks: 'curation/02-知识系统/AI学习Chunk说明.md',
+      topic_pages: 'curation/02-知识系统/主题页/*.md',
     },
     stats: {
       shader_count: records.length,
@@ -1547,11 +1572,11 @@ async function main(): Promise<void> {
   await writeFile(join(generatedDir, 'search-index.json'), `${JSON.stringify({ schema_version: 1, ...searchIndex })}\n`, 'utf8');
 
   await cleanTopicPages();
-  await writeFile(join(knowledgeDir, 'README.md'), renderReadme(records, topics), 'utf8');
-  await writeFile(join(knowledgeDir, 'learning-map.md'), renderLearningMap(records, topics), 'utf8');
-  await writeFile(join(knowledgeDir, 'ai-context-pack.md'), renderAiContextPack(records, topics), 'utf8');
+  await writeFile(join(knowledgeDir, '说明.md'), renderReadme(records, topics), 'utf8');
+  await writeFile(join(knowledgeDir, '学习地图.md'), renderLearningMap(records, topics), 'utf8');
+  await writeFile(join(knowledgeDir, 'AI上下文包.md'), renderAiContextPack(records, topics), 'utf8');
   for (const topic of topics.filter((item) => item.count > 0)) {
-    await writeFile(join(topicsDir, `${topic.id}.md`), renderTopicPage(topic), 'utf8');
+    await writeFile(join(topicsDir, topicPageFileName(topic.id)), renderTopicPage(topic), 'utf8');
   }
 
   console.log(`Indexed ${records.length} shader notes into ${repoPath(knowledgeDir)}`);

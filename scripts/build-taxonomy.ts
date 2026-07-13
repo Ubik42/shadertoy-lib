@@ -73,11 +73,11 @@ interface ClassifiedShader {
 }
 
 const repoRoot = resolve(process.cwd());
-const taxonomyFile = resolve(repoRoot, 'curation/knowledge/taxonomy-v2.json');
-const shaderIndexFile = resolve(repoRoot, 'curation/knowledge/generated/shader-index.json');
-const taxonomyOutFile = resolve(repoRoot, 'curation/knowledge/generated/shader-taxonomy.json');
-const treeOutFile = resolve(repoRoot, 'curation/knowledge/generated/taxonomy-tree.json');
-const markdownOutFile = resolve(repoRoot, 'curation/knowledge/taxonomy-map.md');
+const taxonomyFile = resolve(repoRoot, 'curation/02-知识系统/taxonomy-v2.json');
+const shaderIndexFile = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-index.json');
+const taxonomyOutFile = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-taxonomy.json');
+const treeOutFile = resolve(repoRoot, 'curation/02-知识系统/机器索引/taxonomy-tree.json');
+const markdownOutFile = resolve(repoRoot, 'curation/02-知识系统/分类地图.md');
 
 const visualRules: Rule[] = [
   { path: 'visual.nature.water.ocean-sea', topicBoosts: ['water-terrain-nature'], signals: terms([['Enscape Cube|漂浮立方体|海面体积云与漂浮立方体|ocean scene with a floating logo', 118], ['anime water splash FX|water splash|splash FX|动漫水花|风格化水花|水花|溅射|泡沫环|冲击环', 76], ['海面|海浪|海洋|大海|\\bsea\\b|ocean|waves?|seascape', 26]]) },
@@ -730,8 +730,8 @@ function renderMarkdown(taxonomy: TaxonomyFile, records: ClassifiedShader[], cou
     ...sampleRows,
     '## 机器可读文件',
     '',
-    '- `generated/shader-taxonomy.json`: 每个 shader 的主分类路径、辅助路径、置信度和 evidence。',
-    '- `generated/taxonomy-tree.json`: 带计数的分类树，适合前端树形导航。',
+    '- `机器索引/shader-taxonomy.json`: 每个 shader 的主分类路径、辅助路径、置信度和 evidence。',
+    '- `机器索引/taxonomy-tree.json`: 带计数的分类树，适合前端树形导航。',
     '- `taxonomy-v2.json`: 分类树源定义。',
     '',
   ].join('\n');
@@ -757,7 +757,7 @@ async function main(): Promise<void> {
   const tree = {
     schema_version: 1,
     generated_at: generatedAt,
-    taxonomy_source: 'curation/knowledge/taxonomy-v2.json',
+    taxonomy_source: 'curation/02-知识系统/taxonomy-v2.json',
     node_count: nodeByPath.size,
     counts,
     nodes: [...nodeByPath.values()].map((node) => ({
@@ -770,8 +770,8 @@ async function main(): Promise<void> {
   await writeJson(taxonomyOutFile, {
     schema_version: 1,
     generated_at: generatedAt,
-    taxonomy_source: 'curation/knowledge/taxonomy-v2.json',
-    shader_index_source: 'curation/knowledge/generated/shader-index.json',
+    taxonomy_source: 'curation/02-知识系统/taxonomy-v2.json',
+    shader_index_source: 'curation/02-知识系统/机器索引/shader-index.json',
     total: classified.length,
     counts,
     records: classified,

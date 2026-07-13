@@ -153,17 +153,17 @@ interface LearningMapFile {
 }
 
 const repoRoot = resolve(process.cwd());
-const taxonomyPath = resolve(repoRoot, 'curation/knowledge/learning-taxonomy-v1.json');
-const overridesPath = resolve(repoRoot, 'curation/knowledge/learning-overrides.json');
-const shaderIndexPath = resolve(repoRoot, 'curation/knowledge/generated/shader-index.json');
-const shaderTaxonomyPath = resolve(repoRoot, 'curation/knowledge/generated/shader-taxonomy.json');
-const outJsonPath = resolve(repoRoot, 'curation/knowledge/generated/shader-learning-map.json');
-const outJsonlPath = resolve(repoRoot, 'curation/knowledge/generated/shader-learning-map.jsonl');
-const outTeachingManifestPath = resolve(repoRoot, 'curation/knowledge/generated/teaching-manual-manifest.json');
-const outBookPath = resolve(repoRoot, 'curation/knowledge/shader-learning-book.md');
-const outBookDir = resolve(repoRoot, 'curation/knowledge/shader-learning-book');
-const outTeachingDir = resolve(repoRoot, 'curation/knowledge/teaching-manual');
-const outProgressPath = resolve(repoRoot, 'curation/knowledge/learning-classification-progress.md');
+const taxonomyPath = resolve(repoRoot, 'curation/02-知识系统/learning-taxonomy-v1.json');
+const overridesPath = resolve(repoRoot, 'curation/02-知识系统/learning-overrides.json');
+const shaderIndexPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-index.json');
+const shaderTaxonomyPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-taxonomy.json');
+const outJsonPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-learning-map.json');
+const outJsonlPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-learning-map.jsonl');
+const outTeachingManifestPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/深度教学手册-manifest.json');
+const outBookPath = resolve(repoRoot, 'curation/02-知识系统/Shader学习书.md');
+const outBookDir = resolve(repoRoot, 'curation/02-知识系统/学习书分卷');
+const outTeachingDir = resolve(repoRoot, 'curation/02-知识系统/深度教学手册');
+const outProgressPath = resolve(repoRoot, 'curation/02-知识系统/学习分类进度.md');
 
 const chapterStudySupplements: Record<string, string[]> = {
   'systems.audio-interaction': [
@@ -771,10 +771,10 @@ async function main(): Promise<void> {
   const learningMap: LearningMapFile = {
     schema_version: 1,
     generated_at: new Date().toISOString(),
-    taxonomy_source: 'curation/knowledge/learning-taxonomy-v1.json',
-    override_source: 'curation/knowledge/learning-overrides.json',
-    shader_index_source: 'curation/knowledge/generated/shader-index.json',
-    shader_taxonomy_source: 'curation/knowledge/generated/shader-taxonomy.json',
+    taxonomy_source: 'curation/02-知识系统/learning-taxonomy-v1.json',
+    override_source: 'curation/02-知识系统/learning-overrides.json',
+    shader_index_source: 'curation/02-知识系统/机器索引/shader-index.json',
+    shader_taxonomy_source: 'curation/02-知识系统/机器索引/shader-taxonomy.json',
     total: learningRecords.length,
     reviewed_count: learningRecords.filter((record) => record.review_status === 'manual_deep_read').length,
     reviewed_until_sequence: overrides.reviewed_until_sequence ?? 0,
@@ -1025,13 +1025,13 @@ function renderBookFiles(taxonomy: LearningTaxonomy, map: LearningMapFile): Book
   indexLines.push('|---|---:|---|');
   for (const stage of taxonomy.stages) {
     const stat = map.stages.find((item) => item.id === stage.id);
-    indexLines.push(`| [第 ${stage.order} 卷：${stage.title}](shader-learning-book/${bookVolumeFileName(stage)}) | ${stat?.count ?? 0} | ${stage.goal.replace(/\|/g, '/')} |`);
+    indexLines.push(`| [第 ${stage.order} 卷：${stage.title}](学习书分卷/${bookVolumeFileName(stage)}) | ${stat?.count ?? 0} | ${stage.goal.replace(/\|/g, '/')} |`);
   }
-  indexLines.push(`| [附录 A：全部 Shader 按原始热度序号排列](shader-learning-book/appendix-all-shaders.md) | ${map.total} | 全量索引，适合按原始热门顺序查找。 |`);
+  indexLines.push(`| [附录 A：全部 Shader 按原始热度序号排列](学习书分卷/附录-全量Shader索引.md) | ${map.total} | 全量索引，适合按原始热门顺序查找。 |`);
   indexLines.push('');
 
   indexLines.push('## 深度教学手册', '');
-  indexLines.push('轻量分卷用于快速浏览；真正的学习与拆解入口在 [Teaching Manual](teaching-manual/README.md)。');
+  indexLines.push('轻量分卷用于快速浏览；真正的学习与拆解入口在 [深度教学手册](深度教学手册/说明.md)。');
   indexLines.push('这套手册按 28 个学习章节拆分，每章包含技术分布、同类 shader 合并阅读、案例做法拆解、独特亮点和对照阅读。');
   indexLines.push('');
 
@@ -1047,7 +1047,7 @@ function renderBookFiles(taxonomy: LearningTaxonomy, map: LearningMapFile): Book
     const lines: string[] = [
       `# ${stage.order}. ${stage.title}`,
       '',
-      `[返回总目录](../shader-learning-book.md)`,
+      `[返回总目录](../Shader学习书.md)`,
       '',
       stage.goal,
       '',
@@ -1077,13 +1077,13 @@ function renderBookFiles(taxonomy: LearningTaxonomy, map: LearningMapFile): Book
   const appendixLines = [
     '# 附录 A：全部 Shader 按原始热度序号排列',
     '',
-    '[返回总目录](../shader-learning-book.md)',
+    '[返回总目录](../Shader学习书.md)',
     '',
     renderCompactRecordTable([...map.records].sort((a, b) => a.sequence - b.sequence), 1000, 2),
     '',
   ];
   files.push({
-    path: repoRelative(resolve(outBookDir, 'appendix-all-shaders.md')),
+    path: repoRelative(resolve(outBookDir, '附录-全量Shader索引.md')),
     content: appendixLines.join('\n'),
   });
 
@@ -1115,9 +1115,9 @@ function renderTeachingManualFiles(
     '',
     '## 阅读顺序',
     '',
-    '0. 如果没有 fragment shader / GLSL 基础，先读 [GLSL 零基础前置课](00-glsl-primer/README.md)。',
-    '1. 再读 [技术分布总览](00-technical-distribution.md)，建立全局地图。',
-    '2. 再看 [整理质量与二次审计路线](01-curation-quality.md)，了解初次深读覆盖、预览缺口和复杂技术的后续复核重点。',
+    '0. 如果没有 fragment shader / GLSL 基础，先读 [GLSL 零基础前置课](00-GLSL零基础/说明.md)。',
+    '1. 再读 [技术分布总览](00-技术分布总览.md)，建立全局地图。',
+    '2. 再看 [整理质量与二次审计路线](01-整理质量与审计路线.md)，了解初次深读覆盖、预览缺口和复杂技术的后续复核重点。',
     '3. 进入对应学习阶段，按章节看“导学路线”和“技术簇与合并阅读”。',
     '4. 每个 shader 先看“做法拆解”和“独特亮点”，再打开深读原文和 GLSL 源码。',
     '5. 做练习时不要孤立看一个 shader，要顺着“对照阅读”比较同类实现。',
@@ -1128,23 +1128,23 @@ function renderTeachingManualFiles(
     '',
     '| 章节 | 手册 |',
     '|---|---|',
-    '| 每个像素都在独立算什么 | [打开](00-glsl-primer/01-fragment-mental-model.md) |',
-    '| GLSL 类型、函数和 swizzle | [打开](00-glsl-primer/02-types-functions-swizzle.md) |',
-    '| 坐标、颜色和时间 | [打开](00-glsl-primer/03-coordinates-color.md) |',
-    '| 形状、mask 和抗锯齿 | [打开](00-glsl-primer/04-shaping-masks-aa.md) |',
-    '| 纹理、音频、鼠标和键盘输入 | [打开](00-glsl-primer/05-texture-inputs.md) |',
-    '| 读代码、调试和拆 pass | [打开](00-glsl-primer/06-debugging-reading.md) |',
+    '| 每个像素都在独立算什么 | [打开](00-GLSL零基础/01-片元着色思维模型.md) |',
+    '| GLSL 类型、函数和 swizzle | [打开](00-GLSL零基础/02-类型函数与Swizzle.md) |',
+    '| 坐标、颜色和时间 | [打开](00-GLSL零基础/03-坐标与颜色.md) |',
+    '| 形状、mask 和抗锯齿 | [打开](00-GLSL零基础/04-形状Mask与抗锯齿.md) |',
+    '| 纹理、音频、鼠标和键盘输入 | [打开](00-GLSL零基础/05-纹理与输入.md) |',
+    '| 读代码、调试和拆 pass | [打开](00-GLSL零基础/06-调试与读代码.md) |',
     '',
     '## 推荐学习路径',
     '',
     '| 目标 | 推荐顺序 | 读法 |',
     '|---|---|---|',
-    '| 零基础写出第一批 shader | [GLSL 前置课](00-glsl-primer/README.md) -> [坐标与调色](01-foundation/01-coordinates-color.md) -> [2D 形状](01-foundation/02-shaping-2d.md) -> [噪声](01-foundation/03-hash-random-noise.md) -> [读代码调试](01-foundation/04-reading-debugging.md) | 先理解每个像素如何算颜色，再做最小复刻；每次只改一个参数维度：坐标、颜色、时间、mask 或噪声。 |',
-    '| 学 SDF / raymarching | [解析求交](02-geometry/01-ray-setup-intersections.md) -> [SDF 基元](02-geometry/02-sdf-primitives-composition.md) -> [空间折叠](02-geometry/03-space-repetition-folding.md) -> [体素遍历](02-geometry/05-voxel-grid.md) | 先区分解析命中、距离步进、cell traversal 三种求交思想，再看材质和雾。 |',
-    '| 学自然现象 | [高度场](02-geometry/04-heightfield-tracing.md) -> [水体](04-natural/01-water-ocean.md) -> [地形](04-natural/02-terrain-landscape.md) -> [体积云雾](04-natural/03-clouds-fog-volume.md) -> [火焰能量](04-natural/04-fire-energy.md) | 把自然效果拆成几何场、噪声场、光照/散射和后处理，不按题材孤立背代码。 |',
-    '| 学材质和真实感 | [法线阴影 AO](03-material/01-normals-shadows-ao.md) -> [反射折射 Fresnel](03-material/02-reflection-refraction-fresnel.md) -> [PBR/BRDF](03-material/03-pbr-brdf.md) -> [半透明 SSS](03-material/04-transparency-sss.md) -> [后处理](03-material/05-postprocess-color.md) | 先让几何读得出来，再进入光路、材质响应和屏幕空间修饰。 |',
-    '| 学状态系统 | [多 Pass 反馈](05-systems/01-multipass-feedback.md) -> [模拟系统](05-systems/02-simulation-fluid-particles.md) -> [音频交互](05-systems/03-audio-interaction.md) -> [纹理媒体](05-systems/04-texture-media.md) -> [UI/游戏/文字](05-systems/05-shader-app-game-ui.md) | 画 pass 图，标出每个 buffer 的状态含义，再读 Image pass 如何消费状态。 |',
-    '| 学完整作品和改写 | [风格化](06-composition/01-style-illustration.md) -> [大型场景组织](06-composition/02-large-scene-organization.md) -> [性能/短代码](06-composition/03-performance-codegolf.md) -> [复刻/Demoscene](06-composition/04-remake-demoscene.md) | 先拆模块、材质 ID、镜头和预算，再决定要复刻、替换还是改写。 |',
+    '| 零基础写出第一批 shader | [GLSL 前置课](00-GLSL零基础/说明.md) -> [坐标与调色](01-基础语言/01-坐标时间与调色.md) -> [2D 形状](01-基础语言/02-二维形状Mask与抗锯齿.md) -> [噪声](01-基础语言/03-Hash随机噪声与fBM.md) -> [读代码调试](01-基础语言/04-读代码与调试.md) | 先理解每个像素如何算颜色，再做最小复刻；每次只改一个参数维度：坐标、颜色、时间、mask 或噪声。 |',
+    '| 学 SDF / raymarching | [解析求交](02-程序几何/01-相机射线与解析求交.md) -> [SDF 基元](02-程序几何/02-SDF基元组合与Raymarching.md) -> [空间折叠](02-程序几何/03-空间重复折叠与分形.md) -> [体素遍历](02-程序几何/05-体素与网格遍历.md) | 先区分解析命中、距离步进、cell traversal 三种求交思想，再看材质和雾。 |',
+    '| 学自然现象 | [高度场](02-程序几何/04-高度场追踪.md) -> [水体](04-自然与能量现象/01-水体与海面.md) -> [地形](04-自然与能量现象/02-地形与自然场景.md) -> [体积云雾](04-自然与能量现象/03-云雾烟与体积积分.md) -> [火焰能量](04-自然与能量现象/04-火焰极光与能量线.md) | 把自然效果拆成几何场、噪声场、光照/散射和后处理，不按题材孤立背代码。 |',
+    '| 学材质和真实感 | [法线阴影 AO](03-材质与后处理/01-法线阴影与AO.md) -> [反射折射 Fresnel](03-材质与后处理/02-反射折射与Fresnel.md) -> [PBR/BRDF](03-材质与后处理/03-PBR与BRDF.md) -> [半透明 SSS](03-材质与后处理/04-透明次表面与有机材质.md) -> [后处理](03-材质与后处理/05-后处理色彩与镜头.md) | 先让几何读得出来，再进入光路、材质响应和屏幕空间修饰。 |',
+    '| 学状态系统 | [多 Pass 反馈](05-状态系统/01-多Pass反馈与时间累积.md) -> [模拟系统](05-状态系统/02-流体粒子与模拟.md) -> [音频交互](05-状态系统/03-音频交互与输入.md) -> [纹理媒体](05-状态系统/04-纹理媒体与外部资源.md) -> [UI/游戏/文字](05-状态系统/05-Shader应用游戏与文字系统.md) | 画 pass 图，标出每个 buffer 的状态含义，再读 Image pass 如何消费状态。 |',
+    '| 学完整作品和改写 | [风格化](06-完整作品/01-风格化插画与非真实感.md) -> [大型场景组织](06-完整作品/02-大型场景组织.md) -> [性能/短代码](06-完整作品/03-性能压缩与Demoscene.md) -> [复刻/Demoscene](06-完整作品/04-复刻致敬与完整Demo.md) | 先拆模块、材质 ID、镜头和预算，再决定要复刻、替换还是改写。 |',
     '',
     '## 技术簇规范',
     '',
@@ -1154,33 +1154,33 @@ function renderTeachingManualFiles(
     '',
     '| 主题 | 技术簇 |',
     '|---|---|',
-    '| 水体与海面 | [打开](technical-clusters/water-ocean.md) |',
-    '| SDF 基元、布尔组合与 Raymarching | [打开](technical-clusters/sdf-composition.md) |',
-    '| 空间重复、镜像折叠与分形距离估计 | [打开](technical-clusters/space-repetition-folding.md) |',
-    '| 体素、DDA、网格遍历与离散空间 | [打开](technical-clusters/voxel-grid.md) |',
-    '| 反射、折射、Fresnel 与透明材质 | [打开](technical-clusters/reflection-refraction.md) |',
-    '| PBR、BRDF、面积光与路径采样 | [打开](technical-clusters/pbr-brdf.md) |',
-    '| Bloom、景深、运动模糊与风格化后期 | [打开](technical-clusters/postprocess-color.md) |',
-    '| 复古媒体管线、像素调色与 CRT/VHS 显示 | [打开](technical-clusters/retro-media-pipeline.md) |',
-    '| 音频、鼠标、键盘与交互 | [打开](technical-clusters/audio-interaction.md) |',
-    '| 输入通道、事件边沿与状态调试 | [打开](technical-clusters/input-state-controls.md) |',
-    '| 多 Pass、反馈 Buffer 与时间累积 | [打开](technical-clusters/multipass-feedback.md) |',
-    '| 纹理、Cubemap、视频、Volume 与外部媒体 | [打开](technical-clusters/texture-media.md) |',
-    '| 媒体输入依赖、资源语义与本地预览诊断 | [打开](technical-clusters/media-dependency-pipeline.md) |',
-    '| 流体、粒子、反应扩散与元胞自动机 | [打开](technical-clusters/simulation-fluid-particles.md) |',
-    '| Shader 内应用、小游戏、GUI 与文字系统 | [打开](technical-clusters/shader-app-game-ui.md) |',
-    '| Shader 内引擎工程、状态纹理与运行时架构 | [打开](technical-clusters/shader-engine-runtime.md) |',
-    '| 风格化插画、海报、笔触与非真实感渲染 | [打开](technical-clusters/style-illustration.md) |',
-    '| 大型场景组织、材质 ID、模块化与镜头 | [打开](technical-clusters/large-scene-organization.md) |',
-    '| CineShader、固定镜头与时间轴短片 | [打开](technical-clusters/cinematic-cues-fixed-camera.md) |',
-    '| 性能、压缩表达、Code Golf 与 Demoscene 技巧 | [打开](technical-clusters/performance-codegolf.md) |',
-    '| 短码展开训练、变量还原与可读改写 | [打开](technical-clusters/short-code-expansion-training.md) |',
-    '| 公式意象、密度积分与短码飞行隧道 | [打开](technical-clusters/formula-density-tunnels.md) |',
-    '| 复刻、致敬、完整 demo 与工程案例 | [打开](technical-clusters/remake-demoscene.md) |',
-    '| Hash、噪声、fBM 与域扭曲 | [打开](technical-clusters/noise-fbm-domain-warp.md) |',
-    '| 云、雾、烟与体积积分 | [打开](technical-clusters/clouds-volume.md) |',
-    '| 地形、高度场与自然场景 | [打开](technical-clusters/terrain-heightfield.md) |',
-    '| 程序星空、行星与宇宙背景 | [打开](technical-clusters/space-celestial-backgrounds.md) |',
+    '| 水体与海面 | [打开](技术簇/水体与海面.md) |',
+    '| SDF 基元、布尔组合与 Raymarching | [打开](技术簇/SDF构型与组合.md) |',
+    '| 空间重复、镜像折叠与分形距离估计 | [打开](技术簇/空间重复折叠.md) |',
+    '| 体素、DDA、网格遍历与离散空间 | [打开](技术簇/体素与网格遍历.md) |',
+    '| 反射、折射、Fresnel 与透明材质 | [打开](技术簇/反射折射与透明材质.md) |',
+    '| PBR、BRDF、面积光与路径采样 | [打开](技术簇/PBR与BRDF.md) |',
+    '| Bloom、景深、运动模糊与风格化后期 | [打开](技术簇/后处理与色彩.md) |',
+    '| 复古媒体管线、像素调色与 CRT/VHS 显示 | [打开](技术簇/复古媒体管线.md) |',
+    '| 音频、鼠标、键盘与交互 | [打开](技术簇/音频与交互.md) |',
+    '| 输入通道、事件边沿与状态调试 | [打开](技术簇/输入状态与控制.md) |',
+    '| 多 Pass、反馈 Buffer 与时间累积 | [打开](技术簇/多Pass反馈.md) |',
+    '| 纹理、Cubemap、视频、Volume 与外部媒体 | [打开](技术簇/纹理与媒体采样.md) |',
+    '| 媒体输入依赖、资源语义与本地预览诊断 | [打开](技术簇/媒体依赖管线.md) |',
+    '| 流体、粒子、反应扩散与元胞自动机 | [打开](技术簇/模拟流体与粒子.md) |',
+    '| Shader 内应用、小游戏、GUI 与文字系统 | [打开](技术簇/Shader应用游戏与UI.md) |',
+    '| Shader 内引擎工程、状态纹理与运行时架构 | [打开](技术簇/Shader引擎运行时.md) |',
+    '| 风格化插画、海报、笔触与非真实感渲染 | [打开](技术簇/风格化插画.md) |',
+    '| 大型场景组织、材质 ID、模块化与镜头 | [打开](技术簇/大型场景组织.md) |',
+    '| CineShader、固定镜头与时间轴短片 | [打开](技术簇/镜头线索与固定视角.md) |',
+    '| 性能、压缩表达、Code Golf 与 Demoscene 技巧 | [打开](技术簇/性能与短代码.md) |',
+    '| 短码展开训练、变量还原与可读改写 | [打开](技术簇/短代码扩展训练.md) |',
+    '| 公式意象、密度积分与短码飞行隧道 | [打开](技术簇/公式密度与隧道.md) |',
+    '| 复刻、致敬、完整 demo 与工程案例 | [打开](技术簇/复刻与Demoscene.md) |',
+    '| Hash、噪声、fBM 与域扭曲 | [打开](技术簇/噪声fBM与域扭曲.md) |',
+    '| 云、雾、烟与体积积分 | [打开](技术簇/云雾与体积渲染.md) |',
+    '| 地形、高度场与自然场景 | [打开](技术簇/地形与高度场.md) |',
+    '| 程序星空、行星与宇宙背景 | [打开](技术簇/太空天体背景.md) |',
     '',
     '## 分阶段目录',
     '',
@@ -1199,17 +1199,17 @@ function renderTeachingManualFiles(
   }
 
   files.push({
-    path: repoRelative(resolve(outTeachingDir, 'README.md')),
+    path: repoRelative(resolve(outTeachingDir, '说明.md')),
     content: indexLines.join('\n'),
   });
 
   files.push({
-    path: repoRelative(resolve(outTeachingDir, '00-technical-distribution.md')),
+    path: repoRelative(resolve(outTeachingDir, '00-技术分布总览.md')),
     content: renderTechnicalDistribution(taxonomy, map),
   });
 
   files.push({
-    path: repoRelative(resolve(outTeachingDir, '01-curation-quality.md')),
+    path: repoRelative(resolve(outTeachingDir, '01-整理质量与审计路线.md')),
     content: renderCurationQualityReport(taxonomy, map, knowledgeById),
   });
 
@@ -1235,9 +1235,9 @@ function buildTeachingManualManifest(
     schema_version: 1,
     generated_at: map.generated_at,
     source: {
-      learning_map: 'curation/knowledge/generated/shader-learning-map.json',
-      shader_index: 'curation/knowledge/generated/shader-index.json',
-      taxonomy: 'curation/knowledge/learning-taxonomy-v1.json',
+      learning_map: 'curation/02-知识系统/机器索引/shader-learning-map.json',
+      shader_index: 'curation/02-知识系统/机器索引/shader-index.json',
+      taxonomy: 'curation/02-知识系统/learning-taxonomy-v1.json',
     },
     totals: {
       shaders: map.total,
@@ -1247,9 +1247,9 @@ function buildTeachingManualManifest(
       files: files.length,
     },
     quality,
-    entry: 'curation/knowledge/teaching-manual/README.md',
-    quality_report: 'curation/knowledge/teaching-manual/01-curation-quality.md',
-    technical_distribution: 'curation/knowledge/teaching-manual/00-technical-distribution.md',
+    entry: 'curation/02-知识系统/深度教学手册/说明.md',
+    quality_report: 'curation/02-知识系统/深度教学手册/01-整理质量与审计路线.md',
+    technical_distribution: 'curation/02-知识系统/深度教学手册/00-技术分布总览.md',
     files: files.map((file) => ({
       path: file.path,
       title: /^#\s+(.+?)\s*$/m.exec(file.content)?.[1] ?? file.path,
@@ -1261,7 +1261,7 @@ function renderTechnicalDistribution(taxonomy: LearningTaxonomy, map: LearningMa
   const lines = [
     '# 技术分布总览',
     '',
-    '[返回教学手册](README.md)',
+    '[返回教学手册](说明.md)',
     '',
     '这份总览回答两个问题：1000 个 shader 的技术重心如何分布，以及从学习角度应该先合并哪些相似案例一起读。',
     '',
@@ -1298,7 +1298,7 @@ function renderCurationQualityReport(
   const lines = [
     '# 整理质量与二次审计路线',
     '',
-    '[返回教学手册](README.md)',
+    '[返回教学手册](说明.md)',
     '',
     '这页用于区分三件事：初次深读是否已经覆盖、哪些 shader 已有二次复查记录、哪些复杂技术/媒体/预览条目还需要继续审计。当前 1000 个 shader 已完成初次深读，后续重点转向复杂技术解释、预览能力、媒体资源、音频交互和教学练习质量。',
     '',
@@ -1376,7 +1376,7 @@ function renderChapterTeachingManual(
   const lines = [
     `# ${ref.stage.order}.${ref.chapterIndex + 1} ${ref.chapter.title}`,
     '',
-    '[返回教学手册目录](../README.md)',
+    '[返回教学手册目录](../说明.md)',
     '',
     `所属阶段：${ref.stage.title}`,
     '',
@@ -1720,7 +1720,49 @@ function flattenChapterRefs(taxonomy: LearningTaxonomy): ChapterRef[] {
   );
 }
 
+const chapterManualPathById: Record<string, string> = {
+  'foundation.coordinates-color': '01-基础语言/01-坐标时间与调色.md',
+  'foundation.shaping-2d': '01-基础语言/02-二维形状Mask与抗锯齿.md',
+  'foundation.hash-random-noise': '01-基础语言/03-Hash随机噪声与fBM.md',
+  'foundation.reading-debugging': '01-基础语言/04-读代码与调试.md',
+  'geometry.ray-setup-intersections': '02-程序几何/01-相机射线与解析求交.md',
+  'geometry.sdf-primitives-composition': '02-程序几何/02-SDF基元组合与Raymarching.md',
+  'geometry.space-repetition-folding': '02-程序几何/03-空间重复折叠与分形.md',
+  'geometry.heightfield-tracing': '02-程序几何/04-高度场追踪.md',
+  'geometry.voxel-grid': '02-程序几何/05-体素与网格遍历.md',
+  'material.normals-shadows-ao': '03-材质与后处理/01-法线阴影与AO.md',
+  'material.reflection-refraction-fresnel': '03-材质与后处理/02-反射折射与Fresnel.md',
+  'material.pbr-brdf': '03-材质与后处理/03-PBR与BRDF.md',
+  'material.transparency-sss': '03-材质与后处理/04-透明次表面与有机材质.md',
+  'material.postprocess-color': '03-材质与后处理/05-后处理色彩与镜头.md',
+  'natural.water-ocean': '04-自然与能量现象/01-水体与海面.md',
+  'natural.terrain-landscape': '04-自然与能量现象/02-地形与自然场景.md',
+  'natural.clouds-fog-volume': '04-自然与能量现象/03-云雾烟与体积积分.md',
+  'natural.fire-energy': '04-自然与能量现象/04-火焰极光与能量线.md',
+  'natural.space-planet-nebula': '04-自然与能量现象/05-星空星云与行星.md',
+  'systems.multipass-feedback': '05-状态系统/01-多Pass反馈与时间累积.md',
+  'systems.simulation-fluid-particles': '05-状态系统/02-流体粒子与模拟.md',
+  'systems.audio-interaction': '05-状态系统/03-音频交互与输入.md',
+  'systems.texture-media': '05-状态系统/04-纹理媒体与外部资源.md',
+  'systems.shader-app-game-ui': '05-状态系统/05-Shader应用游戏与文字系统.md',
+  'composition.style-illustration': '06-完整作品/01-风格化插画与非真实感.md',
+  'composition.large-scene-organization': '06-完整作品/02-大型场景组织.md',
+  'composition.performance-codegolf': '06-完整作品/03-性能压缩与Demoscene.md',
+  'composition.remake-demoscene': '06-完整作品/04-复刻致敬与完整Demo.md',
+};
+
+const bookVolumeFileByStage: Record<string, string> = {
+  foundation: '01-基础语言.md',
+  geometry: '02-程序几何.md',
+  material: '03-材质与后处理.md',
+  natural: '04-自然与能量现象.md',
+  systems: '05-状态系统.md',
+  composition: '06-完整作品.md',
+};
+
 function chapterManualPath(ref: ChapterRef): string {
+  const path = chapterManualPathById[ref.chapterPath];
+  if (path) return path;
   return `${String(ref.stage.order).padStart(2, '0')}-${ref.stage.id}/${String(ref.chapterIndex + 1).padStart(2, '0')}-${ref.chapter.id}.md`;
 }
 
@@ -2076,7 +2118,7 @@ function renderCompactRecordTable(records: LearningRecord[], limit: number, docD
 }
 
 function bookVolumeFileName(stage: TaxonomyStage): string {
-  return `${String(stage.order).padStart(2, '0')}-${stage.id}.md`;
+  return bookVolumeFileByStage[stage.id] ?? `${String(stage.order).padStart(2, '0')}-${stage.id}.md`;
 }
 
 function readingAdviceFor(chapterPath: string): string {

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-13T08:07:44.637Z",
+  "source": {
+    "shader_index": "curation/02-知识系统/机器索引/shader-index.json",
+    "shader_learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
+    "related_index": "curation/02-知识系统/机器索引/related-index.json",
+    "preview_capabilities": "curation/02-知识系统/机器索引/preview-capabilities.json",
+    "teaching_manual_manifest": "curation/02-知识系统/机器索引/深度教学手册-manifest.json",
+    "technical_clusters": "curation/02-知识系统/深度教学手册/技术簇/*.md"
+  },
+  "outputs": {
+    "ai_learning_chunks_jsonl": "curation/02-知识系统/机器索引/ai-learning-chunks.jsonl",
+    "ai_learning_chunks_manifest": "curation/02-知识系统/机器索引/ai-learning-chunks-manifest.json",
+    "ai_learning_chunks_guide": "curation/02-知识系统/AI学习Chunk说明.md"
+  },
+  "totals": {
+    "chunks": 2846,
+    "by_type": {
+      "concept": 58,
+      "case": 1000,
+      "comparison": 1000,
+      "risk": 788
+    },
+    "shaders": 1000,
+    "concept_sources": 58,
+    "risk_shader_count": 788
+  },
+  "contract": {
+    "concept": "教学章节和技术簇，回答学习路线、概念边界、代表案例。",
+    "case": "单 shader 证据，回答做法、亮点、源码路径、练习方向。",
+    "comparison": "同类案例对照，回答相似 shader 差异和替代参考。",
+    "risk": "运行/媒体/预览/复用风险，回答黑屏、缺声音、资源替换和授权边界。"
+  }
+}

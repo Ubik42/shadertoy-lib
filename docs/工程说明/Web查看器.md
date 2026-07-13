@@ -30,9 +30,9 @@ http://127.0.0.1:5177/preview/
 ## 前端数据来源
 
 - `assets/love-top-1000/index.json`
-- `curation/knowledge/generated/shader-index.json`
-- `curation/knowledge/generated/shader-subtitles.json`
-- `curation/knowledge/generated/preview-capabilities.json`
-- `curation/knowledge/generated/related-index.json`
-- `curation/knowledge/generated/shader-learning-map.json`
-- `curation/knowledge/user-notes.json`
+- `curation/02-知识系统/机器索引/shader-index.json`
+- `curation/02-知识系统/机器索引/shader-subtitles.json`
+- `curation/02-知识系统/机器索引/preview-capabilities.json`
+- `curation/02-知识系统/机器索引/related-index.json`
+- `curation/02-知识系统/机器索引/shader-learning-map.json`
+- `curation/02-知识系统/user-notes.json`

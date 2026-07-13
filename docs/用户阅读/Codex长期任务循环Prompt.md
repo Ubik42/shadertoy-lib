@@ -51,9 +51,9 @@
 - 如果发现工作区有遗留改动，先读内容判断归属；能形成合理成果的就纳入本次批次保存，避免留下暂存区或未提交尾巴。
 
 核心产物分层：
-1. 证据层：curation/deep-generated/shaders/*.md，记录单个 shader 的做法、pass/input、亮点、边界和源码阅读结论。
-2. 教材层：curation/knowledge/teaching-manual/，把大量案例合并成学习路线、技术簇、案例差异和练习。
-3. 索引/前端层：curation/knowledge/generated/ 与 preview/，让 AI 和人类能按问题找到案例、源码、预览和改写方向。
+1. 证据层：curation/01-深读源文档/逐篇分析/*.md，记录单个 shader 的做法、pass/input、亮点、边界和源码阅读结论。
+2. 教材层：curation/02-知识系统/深度教学手册/，把大量案例合并成学习路线、技术簇、案例差异和练习。
+3. 索引/前端层：curation/02-知识系统/机器索引/ 与 preview/，让 AI 和人类能按问题找到案例、源码、预览和改写方向。
 
 质量优先级：
 1. 先判断这批案例能教会读者什么，再决定写在哪里。
@@ -67,15 +67,15 @@
 1. docs/用户阅读/阅读入口.md
 2. docs/用户阅读/Shader学习系统开发计划-2026-07-10.md
 3. docs/用户阅读/阶段暂停与学习价值复盘-2026-07-10.md
-4. curation/knowledge/teaching-manual/README.md
-5. curation/knowledge/teaching-manual/technical-clusters/README.md
+4. curation/02-知识系统/深度教学手册/说明.md
+5. curation/02-知识系统/深度教学手册/技术簇/说明.md
 6. docs/工程说明/教学手册说明.md
 7. docs/工程说明/Web查看器.md
 
 当前已完成的主线：
 - 1000 个 shader 已有深读文档和学习地图。
 - 406 个深读文档已有统一的“学习拆解与前端展示补充”段落，剩余 594 个继续分批补。
-- GLSL 零基础前置课已落盘：curation/knowledge/teaching-manual/00-glsl-primer/
+- GLSL 零基础前置课已落盘：curation/02-知识系统/深度教学手册/00-GLSL零基础/
 - 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、retro-media-pipeline、audio-interaction、input-state-controls、multipass-feedback、texture-media、media-dependency-pipeline、simulation-fluid-particles、shader-app-game-ui、shader-engine-runtime、style-illustration、large-scene-organization、cinematic-cues-fixed-camera、performance-codegolf、short-code-expansion-training、formula-density-tunnels、remake-demoscene、noise-fbm-domain-warp、clouds-volume、terrain-heightfield、space-celestial-backgrounds。
 - `sdf-composition` 已补二级判别地图：按最小 sphere tracing、可读入门/材质 ID、基元词典/CSG、渲染配套、曲线路径、空间重复/度量替换、纹理位移、AA、时间采样、复杂角色和 traversal 边界组织学习入口。
 - `water-ocean` 已补二级判别地图：按无限海面高度场、海岸/河流/浅水系统、屏幕空间雨窗/涟漪折射、透明/体积水、水下氛围、焦散辅助纹理、风格化水花、叙事水体和物体交互组织学习入口。
@@ -112,7 +112,7 @@
 - 每个技术簇要包含：学习问题、最小案例、标准案例、变体案例、边界案例、核心读法、常见误解、练习路线、前端展示建议。
 - 每个单 shader 深读补充要包含：推荐学习定位、前端分层建议、关键运行展示、参数实验建议、前端展示建议。
 - 修改教学手册入口时，同时更新 scripts/build-learning-curriculum.ts 中对应生成内容，避免下次生成覆盖人工入口。
-- 如果新增技术簇，要接入 curation/knowledge/teaching-manual/technical-clusters/README.md、curation/knowledge/teaching-manual/README.md、preview/main.ts 的技术簇匹配规则、docs/工程说明/Web查看器.md。
+- 如果新增技术簇，要接入 curation/02-知识系统/深度教学手册/技术簇/说明.md、curation/02-知识系统/深度教学手册/说明.md、preview/main.ts 的技术簇匹配规则、docs/工程说明/Web查看器.md。
 - 如果改前端，跑 npm run typecheck。
 - 批次内集中阅读、比较和落盘，完成一个有意义的教学主题后再做必要检查和阶段性保存。
 - Git 操作按主题批次收口：阅读和写作过程中不频繁切碎提交，形成完整教学成果、必要检查通过、变更边界确认后再提交一次。
@@ -139,10 +139,10 @@
 
 | 优先级 | 技术簇 | 对应章节 |
 |---:|---|---|
-| 1 | 二级技术簇细化：技术簇内案例对照、AI 检索 chunk 化 | `curation/knowledge/teaching-manual/technical-clusters/` |
-| 2 | 教学手册横向合并：代表案例、变体案例、边界案例、练习路线 | `curation/knowledge/teaching-manual/` |
+| 1 | 二级技术簇细化：技术簇内案例对照、AI 检索 chunk 化 | `curation/02-知识系统/深度教学手册/技术簇/` |
+| 2 | 教学手册横向合并：代表案例、变体案例、边界案例、练习路线 | `curation/02-知识系统/深度教学手册/` |
 | 3 | 前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选 | `preview/main.ts` |
-| 4 | 逐条深读展示补充，作为技术簇证据层补强 | `curation/deep-generated/shaders/*.md` |
+| 4 | 逐条深读展示补充，作为技术簇证据层补强 | `curation/01-深读源文档/逐篇分析/*.md` |
 
 ## 批次结束标准
 

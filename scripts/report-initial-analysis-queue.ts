@@ -42,7 +42,7 @@ interface InitialAnalysisQueueReport {
 }
 
 const repoRoot = process.cwd();
-const knowledgeIndexPath = 'curation/knowledge/generated/shader-index.json';
+const knowledgeIndexPath = 'curation/02-知识系统/机器索引/shader-index.json';
 const outJson = 'reports/initial-analysis-queue.json';
 const outMarkdown = 'docs/生成报告/初次分析队列.md';
 
@@ -57,7 +57,7 @@ function countBy(items: string[]): Record<string, number> {
 }
 
 function markdownDocPath(path: string): string {
-  return path.replace(/^curation\/deep-generated\//, '../../curation/deep-generated/');
+  return path.replace(/^curation\/01-深读源文档\//, '../../curation/01-深读源文档/');
 }
 
 function inputCount(record: KnowledgeRecord, type: string): number {

@@ -8,11 +8,11 @@ $ErrorActionPreference = "Stop"
 
 $RepoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
 $DataDir = "assets/love-top-1000"
-$GeneratedShaderDir = "curation/generated/shaders"
-$DeepDir = "curation/deep-generated/shaders"
-$ManifestFile = "curation/knowledge/generated/manifest.json"
-$RelatedFile = "curation/knowledge/generated/related-index.json"
-$TaxonomyFile = "curation/knowledge/generated/shader-taxonomy.json"
+$GeneratedShaderDir = "curation/03-批量草稿/草稿报告"
+$DeepDir = "curation/01-深读源文档/逐篇分析"
+$ManifestFile = "curation/02-知识系统/机器索引/manifest.json"
+$RelatedFile = "curation/02-知识系统/机器索引/related-index.json"
+$TaxonomyFile = "curation/02-知识系统/机器索引/shader-taxonomy.json"
 $CorpusReportFile = "reports/shader-corpus-summary.json"
 
 function Invoke-Step {

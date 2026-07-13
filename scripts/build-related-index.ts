@@ -39,7 +39,7 @@ function getArgValue(name: string): string | undefined {
 
 async function main(): Promise<void> {
   const repoRoot = resolve(process.cwd());
-  const output = getArgValue('--out') ?? 'curation/knowledge/generated/related-index.json';
+  const output = getArgValue('--out') ?? 'curation/02-知识系统/机器索引/related-index.json';
   const relatedPerShader = Math.max(1, Number.parseInt(getArgValue('--limit') ?? '8', 10));
   const maxMatchedTerms = Math.max(1, Number.parseInt(getArgValue('--max-matched-terms') ?? '16', 10));
   const store = await loadKnowledgeStore(repoRoot);

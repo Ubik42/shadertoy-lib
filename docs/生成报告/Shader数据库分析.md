@@ -118,7 +118,7 @@ Pass 类型：
 - 现有元数据足够支撑第一版 Shader 数据库：标题、作者、点赞、浏览量、标签、描述、pass 结构、输入资源类型、缩略图都已经具备。
 - 原始 tags 很有用，但不够统一；建议在入库时保存派生分类 `categories`，便于用户用自然语言检索。
 - `reports/shader-records.jsonl` 已经把每个 shader 转成一行检索记录，里面包含 `promptText` 字段，可直接用于向量化或关键词检索。
-- 当前主知识库入口是 `curation/knowledge/generated/shader-index.json/jsonl`、`search-index.json` 和 `related-index.json`；CLI 用 `npm run knowledge:query`，本地 AI 调用服务用 `npm run knowledge:serve`。
+- 当前主知识库入口是 `curation/02-知识系统/机器索引/shader-index.json/jsonl`、`search-index.json` 和 `related-index.json`；CLI 用 `npm run knowledge:query`，本地 AI 调用服务用 `npm run knowledge:serve`。
 - `npm run knowledge:validate`、`npm run knowledge:regression` 和 `npm run knowledge:smoke` 是当前知识库质量门禁，分别验证索引一致性、检索回归和 HTTP 服务关键端点。
 - `npm run media:gaps` 会生成 `reports/media-gap-report.json` 和 `docs/生成报告/媒体缺口报告.md`，用于追踪缺失媒体、镜像失败和后续补资源队列。
 - `npm run curation:review-queue` 会生成 `reports/review-queue.json` 和 `docs/生成报告/质量审计队列.md`，用于推进 Top 200 抽检、复杂技术二次深读和预览异常排查。

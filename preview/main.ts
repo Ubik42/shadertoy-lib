@@ -253,13 +253,13 @@ interface UserNotesFile {
 }
 
 const dataRoot = '/assets/love-top-1000';
-const knowledgeUrl = '/curation/knowledge/generated/shader-index.json';
-const subtitlesUrl = '/curation/knowledge/generated/shader-subtitles.json';
-const capabilitiesUrl = '/curation/knowledge/generated/preview-capabilities.json';
-const relatedIndexUrl = '/curation/knowledge/generated/related-index.json';
-const learningMapUrl = '/curation/knowledge/generated/shader-learning-map.json';
+const knowledgeUrl = '/curation/02-知识系统/机器索引/shader-index.json';
+const subtitlesUrl = '/curation/02-知识系统/机器索引/shader-subtitles.json';
+const capabilitiesUrl = '/curation/02-知识系统/机器索引/preview-capabilities.json';
+const relatedIndexUrl = '/curation/02-知识系统/机器索引/related-index.json';
+const learningMapUrl = '/curation/02-知识系统/机器索引/shader-learning-map.json';
 const userNotesUrl = '/preview/api/user-notes';
-const topicOverridesUrl = '/curation/knowledge/generated/topic-overrides.json';
+const topicOverridesUrl = '/curation/02-知识系统/机器索引/topic-overrides.json';
 const topicOverridesStorageKey = 'shader-preview-topic-overrides';
 const sidebarWidthStorageKey = 'shader-preview-sidebar-width';
 const userNotesStorageKey = 'shader-preview-user-notes';
@@ -695,170 +695,170 @@ function roleLabel(role: LearningRole | string): string {
 }
 
 const chapterManualPaths: Record<string, string> = {
-  'foundation.coordinates-color': '/curation/knowledge/teaching-manual/01-foundation/01-coordinates-color.md',
-  'foundation.shaping-2d': '/curation/knowledge/teaching-manual/01-foundation/02-shaping-2d.md',
-  'foundation.hash-random-noise': '/curation/knowledge/teaching-manual/01-foundation/03-hash-random-noise.md',
-  'foundation.reading-debugging': '/curation/knowledge/teaching-manual/01-foundation/04-reading-debugging.md',
-  'geometry.ray-setup-intersections': '/curation/knowledge/teaching-manual/02-geometry/01-ray-setup-intersections.md',
-  'geometry.sdf-primitives-composition': '/curation/knowledge/teaching-manual/02-geometry/02-sdf-primitives-composition.md',
-  'geometry.space-repetition-folding': '/curation/knowledge/teaching-manual/02-geometry/03-space-repetition-folding.md',
-  'geometry.heightfield-tracing': '/curation/knowledge/teaching-manual/02-geometry/04-heightfield-tracing.md',
-  'geometry.voxel-grid': '/curation/knowledge/teaching-manual/02-geometry/05-voxel-grid.md',
-  'material.normals-shadows-ao': '/curation/knowledge/teaching-manual/03-material/01-normals-shadows-ao.md',
-  'material.reflection-refraction-fresnel': '/curation/knowledge/teaching-manual/03-material/02-reflection-refraction-fresnel.md',
-  'material.pbr-brdf': '/curation/knowledge/teaching-manual/03-material/03-pbr-brdf.md',
-  'material.transparency-sss': '/curation/knowledge/teaching-manual/03-material/04-transparency-sss.md',
-  'material.postprocess-color': '/curation/knowledge/teaching-manual/03-material/05-postprocess-color.md',
-  'natural.water-ocean': '/curation/knowledge/teaching-manual/04-natural/01-water-ocean.md',
-  'natural.terrain-landscape': '/curation/knowledge/teaching-manual/04-natural/02-terrain-landscape.md',
-  'natural.clouds-fog-volume': '/curation/knowledge/teaching-manual/04-natural/03-clouds-fog-volume.md',
-  'natural.fire-energy': '/curation/knowledge/teaching-manual/04-natural/04-fire-energy.md',
-  'natural.space-planet-nebula': '/curation/knowledge/teaching-manual/04-natural/05-space-planet-nebula.md',
-  'systems.multipass-feedback': '/curation/knowledge/teaching-manual/05-systems/01-multipass-feedback.md',
-  'systems.simulation-fluid-particles': '/curation/knowledge/teaching-manual/05-systems/02-simulation-fluid-particles.md',
-  'systems.audio-interaction': '/curation/knowledge/teaching-manual/05-systems/03-audio-interaction.md',
-  'systems.texture-media': '/curation/knowledge/teaching-manual/05-systems/04-texture-media.md',
-  'systems.shader-app-game-ui': '/curation/knowledge/teaching-manual/05-systems/05-shader-app-game-ui.md',
-  'composition.style-illustration': '/curation/knowledge/teaching-manual/06-composition/01-style-illustration.md',
-  'composition.large-scene-organization': '/curation/knowledge/teaching-manual/06-composition/02-large-scene-organization.md',
-  'composition.performance-codegolf': '/curation/knowledge/teaching-manual/06-composition/03-performance-codegolf.md',
-  'composition.remake-demoscene': '/curation/knowledge/teaching-manual/06-composition/04-remake-demoscene.md',
+  'foundation.coordinates-color': '/curation/02-知识系统/深度教学手册/01-基础语言/01-坐标时间与调色.md',
+  'foundation.shaping-2d': '/curation/02-知识系统/深度教学手册/01-基础语言/02-二维形状Mask与抗锯齿.md',
+  'foundation.hash-random-noise': '/curation/02-知识系统/深度教学手册/01-基础语言/03-Hash随机噪声与fBM.md',
+  'foundation.reading-debugging': '/curation/02-知识系统/深度教学手册/01-基础语言/04-读代码与调试.md',
+  'geometry.ray-setup-intersections': '/curation/02-知识系统/深度教学手册/02-程序几何/01-相机射线与解析求交.md',
+  'geometry.sdf-primitives-composition': '/curation/02-知识系统/深度教学手册/02-程序几何/02-SDF基元组合与Raymarching.md',
+  'geometry.space-repetition-folding': '/curation/02-知识系统/深度教学手册/02-程序几何/03-空间重复折叠与分形.md',
+  'geometry.heightfield-tracing': '/curation/02-知识系统/深度教学手册/02-程序几何/04-高度场追踪.md',
+  'geometry.voxel-grid': '/curation/02-知识系统/深度教学手册/02-程序几何/05-体素与网格遍历.md',
+  'material.normals-shadows-ao': '/curation/02-知识系统/深度教学手册/03-材质与后处理/01-法线阴影与AO.md',
+  'material.reflection-refraction-fresnel': '/curation/02-知识系统/深度教学手册/03-材质与后处理/02-反射折射与Fresnel.md',
+  'material.pbr-brdf': '/curation/02-知识系统/深度教学手册/03-材质与后处理/03-PBR与BRDF.md',
+  'material.transparency-sss': '/curation/02-知识系统/深度教学手册/03-材质与后处理/04-透明次表面与有机材质.md',
+  'material.postprocess-color': '/curation/02-知识系统/深度教学手册/03-材质与后处理/05-后处理色彩与镜头.md',
+  'natural.water-ocean': '/curation/02-知识系统/深度教学手册/04-自然与能量现象/01-水体与海面.md',
+  'natural.terrain-landscape': '/curation/02-知识系统/深度教学手册/04-自然与能量现象/02-地形与自然场景.md',
+  'natural.clouds-fog-volume': '/curation/02-知识系统/深度教学手册/04-自然与能量现象/03-云雾烟与体积积分.md',
+  'natural.fire-energy': '/curation/02-知识系统/深度教学手册/04-自然与能量现象/04-火焰极光与能量线.md',
+  'natural.space-planet-nebula': '/curation/02-知识系统/深度教学手册/04-自然与能量现象/05-星空星云与行星.md',
+  'systems.multipass-feedback': '/curation/02-知识系统/深度教学手册/05-状态系统/01-多Pass反馈与时间累积.md',
+  'systems.simulation-fluid-particles': '/curation/02-知识系统/深度教学手册/05-状态系统/02-流体粒子与模拟.md',
+  'systems.audio-interaction': '/curation/02-知识系统/深度教学手册/05-状态系统/03-音频交互与输入.md',
+  'systems.texture-media': '/curation/02-知识系统/深度教学手册/05-状态系统/04-纹理媒体与外部资源.md',
+  'systems.shader-app-game-ui': '/curation/02-知识系统/深度教学手册/05-状态系统/05-Shader应用游戏与文字系统.md',
+  'composition.style-illustration': '/curation/02-知识系统/深度教学手册/06-完整作品/01-风格化插画与非真实感.md',
+  'composition.large-scene-organization': '/curation/02-知识系统/深度教学手册/06-完整作品/02-大型场景组织.md',
+  'composition.performance-codegolf': '/curation/02-知识系统/深度教学手册/06-完整作品/03-性能压缩与Demoscene.md',
+  'composition.remake-demoscene': '/curation/02-知识系统/深度教学手册/06-完整作品/04-复刻致敬与完整Demo.md',
 };
 
 const technicalClusterLinks: TechnicalClusterLink[] = [
   {
     label: '水体与海面',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/water-ocean.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/水体与海面.md',
     keywords: ['natural.water-ocean', 'water-ocean', '水体', '海面', '海洋', '水面', '浪', '高度场', 'water', 'ocean', 'sea', 'river', 'lake', 'wave'],
   },
   {
     label: 'SDF 基元与组合',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/sdf-composition.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/SDF构型与组合.md',
     keywords: ['geometry.sdf-primitives-composition', 'sdf-primitives-composition', 'sdf', 'raymarch', 'ray marching', '距离场', '符号距离', '基元', '布尔', 'primitive'],
   },
   {
     label: '空间折叠/分形',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/space-repetition-folding.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/空间重复折叠.md',
     keywords: ['geometry.space-repetition-folding', 'space-repetition-folding', '空间重复', '镜像', '折叠', '分形', 'fractal', 'folding', 'repeat', 'repetition', 'menger', 'mandelbulb', 'julia', 'kifs', 'ifs', 'orbit trap', 'kaleidoscope', 'tiling', 'poincare', 'coxeter', 'droste', 'portal', 'polyhedral', 'icosahedron'],
   },
   {
     label: '体素/DDA/网格遍历',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/voxel-grid.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/体素与网格遍历.md',
     keywords: ['geometry.voxel-grid', 'voxel-grid', '体素', '网格遍历', '离散空间', 'dda', 'voxel', 'voxel dda', 'grid traversal', 'raycasting', 'raycaster', 'cell boundary', 'cell traversal', 'branchless', 'minecraft', 'cubemap volume', 'packed volume', 'voxel cone tracing', 'minmax', 'quadtree', 'octree'],
   },
   {
     label: '透明/折射/Fresnel',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/reflection-refraction.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/反射折射与透明材质.md',
     keywords: ['material.reflection-refraction-fresnel', 'reflection-refraction-fresnel', '反射', '折射', '透明', '玻璃', '晶体', 'fresnel', 'reflection', 'refraction', 'glass', 'crystal'],
   },
   {
     label: 'PBR/BRDF/路径采样',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/pbr-brdf.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/PBR与BRDF.md',
     keywords: ['material.pbr-brdf', 'pbr-brdf', 'pbr', 'brdf', 'bsdf', 'ggx', 'roughness', 'metallic', 'metalness', 'cook-torrance', 'disney', 'ibl', 'area light', 'mis', 'path tracing', '路径追踪', '面积光', '粗糙度', '金属度', '采样', '材质'],
   },
   {
     label: '后处理/景深/CRT',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/postprocess-color.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/后处理与色彩.md',
     keywords: ['material.postprocess-color', 'postprocess-color', '后处理', 'bloom', 'glow', '景深', 'dof', 'blur', 'bokeh', 'motion blur', '运动模糊', 'tonemap', 'tone mapping', '色调映射', 'dither', 'crt', 'vcr', 'glitch', 'scanline', 'god rays', 'radial blur', 'lens flare'],
   },
   {
     label: '复古媒体/像素/CRT-VHS',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/retro-media-pipeline.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/复古媒体管线.md',
     keywords: ['retro-media-pipeline', '复古媒体', '像素调色', '像素风', 'CRT', 'VHS', 'VCR', 'TV glitch', 'scanline', 'shadow mask', 'RGB mask', 'subpixel', 'Game Boy', 'Gameboy', 'C64', 'Commodore', 'Pico-8', 'NES', 'palette', 'dither', 'Bayer', 'ordered dithering', 'pixel art', 'pixelate', 'ASCII', 'bitmask font', 'sprite', 'tile', 'chiptune', 'Sound pass', 'FixingPixelArt', 'GM Shaders CRT', 'Meta CRT', 'VCR distortion', 'Distorted TV', 'Pixel Art Aesthetics', 'Palette Dithering Test', 'Ascii Art', 'Mario World 1-1'],
   },
   {
     label: '云雾烟与体积积分',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/clouds-volume.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/云雾与体积渲染.md',
     keywords: ['natural.clouds-fog-volume', 'clouds-fog-volume', '云', '雾', '烟', '体积', '大气', '散射', 'cloud', 'fog', 'smoke', 'volume', 'volumetric', 'atmosphere', 'scattering', 'rayleigh', 'mie'],
   },
   {
     label: '地形/高度场',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/terrain-heightfield.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/地形与高度场.md',
     keywords: ['natural.terrain-landscape', 'geometry.heightfield-tracing', 'terrain-landscape', 'heightfield-tracing', '地形', '山谷', '沙漠', '高度场', '侵蚀', '山脉', 'terrain', 'heightfield', 'landscape', 'mountain', 'desert', 'canyon', 'erosion'],
   },
   {
     label: '多 Pass/反馈',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/multipass-feedback.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/多Pass反馈.md',
     keywords: ['systems.multipass-feedback', 'multipass-feedback', '多 pass', '反馈', '时间累积', '重投影', '降噪', 'buffer', 'feedback', 'temporal', 'reprojection', 'reservoir', 'taa', 'denoising', 'radiance cascades', 'light propagation volume'],
   },
   {
     label: '音频与交互',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/audio-interaction.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/音频与交互.md',
     keywords: ['systems.audio-interaction', 'audio-interaction', '音频', '交互', 'sound pass', 'music', 'musicstream', 'mic', 'keyboard', 'mouse', 'webcam'],
   },
   {
     label: '输入通道/状态调试',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/input-state-controls.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/输入状态与控制.md',
     keywords: ['input-state-controls', '输入通道', '事件边沿', '状态调试', 'input channel', 'input state', 'event edge', 'iMouse', 'keyboard texture', 'texelFetch', 'key code', 'held', 'pressed', 'toggle', 'mouse', 'keyboard', 'active control', 'input replay', 'state inspector', 'Input - Mouse', 'Input - Keyboard', 'GLSL Auto Tetris', 'Super Shader GUI 98', 'BattleShips', 'Basic Color Picker', 'Commodore 64'],
   },
   {
     label: '纹理/Cubemap/媒体',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/texture-media.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/纹理与媒体采样.md',
     keywords: ['systems.texture-media', 'texture-media', '纹理', '贴图', '采样', '外部媒体', 'texture', 'texture sampling', 'texturegrad', 'texturelod', 'mipmap', 'lod', 'no-tile', 'detiling', 'triplanar', 'cubemap', 'cube map', 'environment map', 'reprojection', 'video', 'webcam', 'musicstream', 'external media', 'volume', 'atlas', 'packed volume', 'media-input.texture', 'media-input.cubemap', 'media-input.video', 'media-input.volume'],
   },
   {
     label: '媒体依赖/预览诊断',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/media-dependency-pipeline.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/媒体依赖管线.md',
     keywords: ['media-dependency-pipeline', '媒体依赖', '资源语义', '预览诊断', '输入诊断', 'asset manifest', 'channel manifest', 'external media dependency', 'preview diagnosis', 'missing media', 'fallback', 'musicstream', 'music texture', 'video frame missing', 'webcam', 'custom texture', 'SetTexture', 'cubemap proxy', 'generated atlas', 'buffer atlas', 'metadata-only', 'content source', 'geometry source', 'data carrier', 'Gameboy', 'oilArt', 'Ascii Art', 'Extruded Video Image', 'notebook drawings', 'Load Custom Textures', 'Reprojection II', 'STARRY NIGHT', 'Copper Flesh', 'Fantasy Escape', 'Then and Before'],
   },
   {
     label: '模拟/流体/粒子',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/simulation-fluid-particles.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/模拟流体与粒子.md',
     keywords: ['systems.simulation-fluid-particles', 'simulation-fluid-particles', '模拟', '流体', '粒子', '反应扩散', '元胞自动机', '水波', '水文', '速度场', '压力场', '密度场', 'simulation', 'fluid', 'particles', 'particle buffer', 'reaction diffusion', 'cellular automata', 'advection', 'velocity field', 'pressure', 'divergence', 'sph', 'boids', 'slime', 'life', 'game of life', 'outflow', 'lattice boltzmann', 'vorticity', 'smoke', 'ink'],
   },
   {
     label: '应用/游戏/UI/文字',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/shader-app-game-ui.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/Shader应用游戏与UI.md',
     keywords: ['systems.shader-app-game-ui', 'shader-app-game-ui', '应用', '小游戏', '游戏', 'GUI', 'UI', '界面', '控件', '按钮', '窗口', '文字', '字体', '文本', '调试', '状态机', '字符显存', '终端', 'shader app', 'mini game', 'game', 'gui', 'ui', 'button', 'control', 'window', 'font', 'text', 'text rendering', 'sdf font', 'bitmap font', 'hud', 'terminal', 'keyboard', 'mouse', 'state machine', 'buffer state', 'texel storage', 'cnn', 'hangman', 'battleships', 'doom', 'voxel game', 'color picker', 'vector graphics'],
   },
   {
     label: 'Shader 引擎/状态运行时',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/shader-engine-runtime.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/Shader引擎运行时.md',
     keywords: ['shader-engine-runtime', 'shader engine', 'runtime', '运行时', '引擎工程', '状态纹理', 'state texture', 'feedback state', 'texel storage', 'entity slot', 'GameState', 'update loop', 'buffer memory', 'pass dataflow', 'Doom', 'Quake', 'Voxel Game', 'BattleShips', 'Auto Tetris', 'Pixel Shader Dungeon', 'Marble Marcher', 'Commodore 64', 'Unreal Intro', 'sector', 'sidedef', 'brush', 'CSG', 'voxel chunk', 'DDA', 'bit-packed board', 'terminal VM', 'BASIC', 'lightmap', 'atlas', 'mipmap', 'HUD', 'console', 'scripted input', 'warm-up'],
   },
   {
     label: '风格化/插画/NPR',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/style-illustration.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/风格化插画.md',
     keywords: ['composition.style-illustration', 'style-illustration', '风格化', '插画', '海报', '笔触', '非真实感', '线稿', '纸雕', '剪纸', '水彩', '点描', '素描', '复古', '像素风', 'CRT', 'NPR', 'stylized', 'illustration', 'poster', 'brush', 'stroke', 'ink', 'watercolor', 'stipple', 'pointillism', 'hatching', 'sketch', 'toon', 'cel shading', 'outline', 'halftone', 'paper cut', 'paper texture', 'alpha plane', 'mask atlas', 'buffer to paint', 'gradient guided', 'G-buffer', 'normal depth edge', 'inkWeight', 'palette quantization', 'Bayer dithering', 'CRT', 'scanline', 'slot mask', 'progressive tile', 'fixed camera illustration', 'synthwave', 'retro', 'pixel art', 'crt', 'vhs', 'palette', 'limited palette', 'composition', 'Cyber Fuji', 'Painting with Code', 'Power Chainsaw Man', 'Paper-cut Light Box', 'Brush Experiment', 'Ohanami Stipple', 'Hand-drawn Sketch', 'Noise Contour', 'Ink Drawing', '80s raymarching', 'Pixel Art Aesthetics', 'Meta CRT', 'Waterfall Procedural GFX'],
   },
   {
     label: '大型场景/模块化/镜头',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/large-scene-organization.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/大型场景组织.md',
     keywords: ['composition.large-scene-organization', 'large-scene-organization', '大型场景', '场景组织', '材质 ID', '材质id', '对象 ID', '模块化', '镜头', '相机', '调试层', 'pass budget', 'scene graph', 'material id', 'object id', 'module function', 'camera path', 'shot table', 'debug layer', 'module graph', 'bounding box', 'bitmask', 'dda', 'proxy', 'reprojection', 'dof', 'motion blur', 'city', 'road', 'vehicle', 'short film', 'timeline', 'portal', 'non-euclidean', 'planet', 'flight simulator', 'vr', 'diorama', 'character', 'large sdf', 'mach 1', 'rainforest', 'shuto highway', 'wonderland', 'space glider'],
   },
   {
     label: 'CineShader/固定镜头/短片',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/cinematic-cues-fixed-camera.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/镜头线索与固定视角.md',
     keywords: ['cinematic-cues-fixed-camera', 'CineShader', 'cine shader', '固定镜头', '电影感', '短片', '片头', '镜头', '时间轴', 'cue sheet', 'camera path', 'CameraPath', 'SceneState', 'shot table', 'beatid', 'section', 'BPM', 'StartOffset', 'letterbox', 'bokeh', 'rain drop', 'rain drops', 'dof', 'motion blur', 'Sound pass', 'mainSound', 'musicstream', 'fixed camera', 'cinematic', 'timeline', 'short film', 'intro', 'storyboard', 'orthographic asset', 'alpha thickness', 'poster', 'reference layer', 'painted to camera', 'fixed shot', 'godray', 'rain sheets', 'layer solo', 'timeline scrubber', 'Oblivion', 'Mach 1', 'Tokyo', 'The Drive Home', 'Paroi Jaune', 'Rainy London', 'Morning Commute', 'The Exorcist', 'Fight Club', 'Neptune Racing', 'Desert Passage', 'Homeward', 'Fantasy Escape', 'Sync Cord', 'Eve Arrives', 'Surfer Boy', 'Journey', 'Red Crash', 'CineShader Lava', 'Phantom Star'],
   },
   {
     label: '性能/短代码/Demoscene',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/performance-codegolf.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/性能与短代码.md',
     keywords: ['composition.performance-codegolf', 'performance-codegolf', '性能', '短代码', '压缩表达', 'Code Golf', 'Demoscene', '4K intro', 'PC4k', 'executable graphics', 'live coding', 'loop budget', 'cheap approximation', 'macro', 'minified', 'golfed', 'timeline', 'beat', 'section', 'scene table', 'bitmask', 'BPM', 'StartOffset', 'sample count', 'tanh tone map', 'distance reciprocal', 'singularity', 'phosphor', 'nox', 'fantasy escape', 'mountainbytes', 'sync cord', 'ashlar', 'primitive portrait'],
   },
   {
     label: '短码展开/可读改写',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/short-code-expansion-training.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/短代码扩展训练.md',
     keywords: ['short-code-expansion-training', '短码展开', '变量还原', '可读改写', '短代码反编译', 'code golf decompile', 'golfed shader', 'readable rewrite', 'formatted source', 'raw source', 'variable reuse', 'variable lifetime', 'for-header compression', 'macro expansion', 'bitmask decode', 'integer packed data', 'tone map experiment', 'singularity heatmap', 'iteration stack', 'ring contribution', 'Microraymarcher', 'Rocaille', 'Plasma', 'Cosmic', 'Phosphor', 'Nox', 'Mycorrhizae', 'Zippy Zaps', 'Mystery Mountains', 'AsciiArt Teapot', 'Fantasy Escape'],
   },
   {
     label: '公式/密度/短码隧道',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/formula-density-tunnels.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/公式密度与隧道.md',
     keywords: ['formula-density-tunnels', '公式意象', '密度积分', '短码隧道', '飞行隧道', '非 SDF', '非sdf', 'log-polar', 'log polar', 'density accumulation', 'distance reciprocal', '1/d', '1/s', 'tanh tone map', 'formula blackhole', 'black hole formula', 'glowing tunnel', 'density tunnel', 'path flight', 'P(z)', 'mycorrhizae', 'singularity', 'clearly a bug', 'phosphor', 'root sanctum', 'then and before', 'dark transit', 'accretion', 'microraymarcher'],
   },
   {
     label: '复刻/完整Demo/工程案例',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/remake-demoscene.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/复刻与Demoscene.md',
     keywords: ['composition.remake-demoscene', 'remake-demoscene', '复刻', '致敬', '完整 demo', '工程案例', 'remake', 'tribute', 'demo production', 'compressed asset', 'procedural scene', 'Quake', 'Doom', 'Mario', 'Unreal', 'Fight Club', 'Terminator', 'ZX Spectrum', 'loader', 'CineShader', 'sector', 'brush', 'CSG', 'sprite', 'chiptune', 'Sound pass', 'CRT', 'cue sheet', 'audiovisual', 'mainSound', 'game remake', 'movie poster', 'shader engine', 'loader simulator'],
   },
   {
     label: '星空/行星/宇宙背景',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/space-celestial-backgrounds.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/太空天体背景.md',
     keywords: ['natural.space-planet-nebula', 'space-celestial-backgrounds', '星空', '星云', '行星', '宇宙', '银河', '黑洞', '天球', '程序星空', '宇宙背景', '太空背景', 'starfield', 'stars', 'galaxy', 'nebula', 'planet', 'black hole', 'celestial', 'spherical coordinate', 'ray-sphere', 'atmosphere shell', 'crater height map', 'Beer-Lambert', 'interstellar', 'stars and galaxy', 'kepler', 'protoplanet', 'night backbone', 'tiny planet clouds', 'kerr newman'],
   },
   {
     label: 'Hash/噪声/fBM',
-    href: '/curation/knowledge/teaching-manual/technical-clusters/noise-fbm-domain-warp.md',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/噪声fBM与域扭曲.md',
     keywords: ['foundation.hash-random-noise', 'hash-random-noise', 'hash', '随机', '噪声', 'fbm', '域扭曲', 'voronoi', 'worley', 'cellular', 'noise', 'random', 'domain warping', 'perlin', 'simplex'],
   },
 ];
@@ -933,7 +933,7 @@ function uniqueLinks(links: ManualLink[]): ManualLink[] {
 
 function chapterLinksForLearning(learning: LearningRecord): ManualLink[] {
   const links: ManualLink[] = [
-    { label: 'GLSL 入门', href: '/curation/knowledge/teaching-manual/00-glsl-primer/README.md' },
+    { label: 'GLSL 入门', href: '/curation/02-知识系统/深度教学手册/00-GLSL零基础/说明.md' },
   ];
 
   const primaryHref = chapterManualPaths[learning.primary_chapter];
@@ -1940,7 +1940,7 @@ function addInputStateLearningPanel(parent: HTMLElement, entry: CatalogEntry, ca
     {
       label: '打开输入技术簇',
       onClick: () => {
-        window.open('/curation/knowledge/teaching-manual/technical-clusters/input-state-controls.md', '_blank', 'noreferrer');
+        window.open('/curation/02-知识系统/深度教学手册/技术簇/输入状态与控制.md', '_blank', 'noreferrer');
       },
     },
     {
@@ -2247,7 +2247,7 @@ function renderAnalysis(entry: CatalogEntry): void {
     analysisDocLink.onclick = null;
     const empty = document.createElement('div');
     empty.className = 'empty-analysis';
-    setText(empty, '这个 shader 还没有接入中文深读文档。当前可以看本地渲染和原始 metadata，后续 deep-generated 批次补完后会自动出现在这里。');
+    setText(empty, '这个 shader 还没有接入中文深读文档。当前可以看本地渲染和原始 metadata，后续 01-深读源文档 批次补完后会自动出现在这里。');
     analysis.appendChild(empty);
     addUserNoteEditor(analysis, entry);
     addLearningSection(analysis, entry);

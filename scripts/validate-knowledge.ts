@@ -92,7 +92,7 @@ interface TeachingManualManifestFile {
 }
 
 const repoRoot = resolve(process.cwd());
-const generatedDir = 'curation/knowledge/generated';
+const generatedDir = 'curation/02-知识系统/机器索引';
 const errors: string[] = [];
 const warnings: string[] = [];
 
@@ -294,31 +294,31 @@ function validateManifest(manifest: ManifestFile, records: KnowledgeRecord[]): v
 
 function validateTeachingManual(file: TeachingManualManifestFile | undefined, recordCount: number): void {
   if (!file) {
-    warnings.push('teaching-manual: manifest not found; run npm run learning:build');
+    warnings.push('深度教学手册: manifest not found; run npm run learning:build');
     return;
   }
 
-  requireCondition(file.schema_version === 1, 'teaching-manual: unsupported schema_version');
-  requireCondition(file.totals.shaders === recordCount, `teaching-manual: shader total ${file.totals.shaders} != ${recordCount}`);
-  requireCondition(file.totals.stages === 6, `teaching-manual: stages ${file.totals.stages} != 6`);
-  requireCondition(file.totals.chapters === 28, `teaching-manual: chapters ${file.totals.chapters} != 28`);
-  requireCondition(file.totals.files === file.files.length, `teaching-manual: files ${file.totals.files} != ${file.files.length}`);
-  requireCondition(file.quality?.total === recordCount, `teaching-manual: quality total ${file.quality?.total} != ${recordCount}`);
+  requireCondition(file.schema_version === 1, '深度教学手册: unsupported schema_version');
+  requireCondition(file.totals.shaders === recordCount, `深度教学手册: shader total ${file.totals.shaders} != ${recordCount}`);
+  requireCondition(file.totals.stages === 6, `深度教学手册: stages ${file.totals.stages} != 6`);
+  requireCondition(file.totals.chapters === 28, `深度教学手册: chapters ${file.totals.chapters} != 28`);
+  requireCondition(file.totals.files === file.files.length, `深度教学手册: files ${file.totals.files} != ${file.files.length}`);
+  requireCondition(file.quality?.total === recordCount, `深度教学手册: quality total ${file.quality?.total} != ${recordCount}`);
   if (file.quality) {
     const qualityBucketTotal = (file.quality.deep_reviewed ?? 0) + (file.quality.structured_draft ?? 0) + (file.quality.generated_or_unknown ?? 0);
-    requireCondition(qualityBucketTotal === recordCount, `teaching-manual: quality buckets ${qualityBucketTotal} != ${recordCount}`);
+    requireCondition(qualityBucketTotal === recordCount, `深度教学手册: quality buckets ${qualityBucketTotal} != ${recordCount}`);
   }
-  requireCondition(existsRepo(file.entry), `teaching-manual: entry missing at ${file.entry}`);
-  requireCondition(existsRepo(file.quality_report), `teaching-manual: quality report missing at ${file.quality_report}`);
-  requireCondition(existsRepo(file.technical_distribution), `teaching-manual: technical distribution missing at ${file.technical_distribution}`);
+  requireCondition(existsRepo(file.entry), `深度教学手册: entry missing at ${file.entry}`);
+  requireCondition(existsRepo(file.quality_report), `深度教学手册: quality report missing at ${file.quality_report}`);
+  requireCondition(existsRepo(file.technical_distribution), `深度教学手册: technical distribution missing at ${file.technical_distribution}`);
 
   const seen = new Set<string>();
   for (const item of file.files) {
-    requireCondition(Boolean(item.path), 'teaching-manual: file entry missing path');
-    requireCondition(Boolean(item.title), `teaching-manual: ${item.path} missing title`);
-    requireCondition(!seen.has(item.path), `teaching-manual: duplicate file ${item.path}`);
+    requireCondition(Boolean(item.path), '深度教学手册: file entry missing path');
+    requireCondition(Boolean(item.title), `深度教学手册: ${item.path} missing title`);
+    requireCondition(!seen.has(item.path), `深度教学手册: duplicate file ${item.path}`);
     seen.add(item.path);
-    requireCondition(existsRepo(item.path), `teaching-manual: missing file ${item.path}`);
+    requireCondition(existsRepo(item.path), `深度教学手册: missing file ${item.path}`);
   }
 }
 
@@ -337,8 +337,8 @@ function main(): void {
   const taxonomyTree = existsRepo(`${generatedDir}/taxonomy-tree.json`)
     ? readJson<TaxonomyTreeFile>(`${generatedDir}/taxonomy-tree.json`)
     : undefined;
-  const teachingManual = existsRepo(`${generatedDir}/teaching-manual-manifest.json`)
-    ? readJson<TeachingManualManifestFile>(`${generatedDir}/teaching-manual-manifest.json`)
+  const teachingManual = existsRepo(`${generatedDir}/深度教学手册-manifest.json`)
+    ? readJson<TeachingManualManifestFile>(`${generatedDir}/深度教学手册-manifest.json`)
     : undefined;
 
   const recordIds = validateRecords(records);

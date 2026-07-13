@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-13T08:07:39.347Z",
+  "source": {
+    "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
+    "shader_index": "curation/02-知识系统/机器索引/shader-index.json",
+    "taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json"
+  },
+  "totals": {
+    "shaders": 1000,
+    "reviewed": 1000,
+    "stages": 6,
+    "chapters": 28,
+    "files": 31
+  },
+  "quality": {
+    "total": 1000,
+    "deep_reviewed": 1000,
+    "structured_draft": 0,
+    "generated_or_unknown": 0,
+    "second_pass_reviewed": 1000,
+    "second_pass_candidates": 739,
+    "source_available": 1000,
+    "render_available": 663,
+    "complete_preview": 914,
+    "preview_gap": 86,
+    "preview_issue": 31,
+    "missing_media": 0
+  },
+  "entry": "curation/02-知识系统/深度教学手册/说明.md",
+  "quality_report": "curation/02-知识系统/深度教学手册/01-整理质量与审计路线.md",
+  "technical_distribution": "curation/02-知识系统/深度教学手册/00-技术分布总览.md",
+  "files": [
+    {
+      "path": "curation/02-知识系统/深度教学手册/说明.md",
+      "title": "Shadertoy 1000 深度教学手册"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/00-技术分布总览.md",
+      "title": "技术分布总览"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/01-整理质量与审计路线.md",
+      "title": "整理质量与二次审计路线"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/01-基础语言/01-坐标时间与调色.md",
+      "title": "1.1 坐标系统、时间驱动与调色"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/01-基础语言/02-二维形状Mask与抗锯齿.md",
+      "title": "1.2 2D 形状函数、mask 与抗锯齿"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/01-基础语言/03-Hash随机噪声与fBM.md",
+      "title": "1.3 Hash、随机、噪声与 fBM"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/01-基础语言/04-读代码与调试.md",
+      "title": "1.4 读 ShaderToy 工程、拆函数与调试"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/02-程序几何/01-相机射线与解析求交.md",
+      "title": "2.1 相机射线与解析几何求交"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/02-程序几何/02-SDF基元组合与Raymarching.md",
+      "title": "2.2 SDF 基元、布尔组合与 Raymarching"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/02-程序几何/03-空间重复折叠与分形.md",
+      "title": "2.3 空间重复、镜像、折叠与分形距离估计"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/02-程序几何/04-高度场追踪.md",
+      "title": "2.4 高度场追踪：海面、地形与单值表面"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/02-程序几何/05-体素与网格遍历.md",
+      "title": "2.5 体素、网格遍历与离散空间"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/03-材质与后处理/01-法线阴影与AO.md",
+      "title": "3.1 法线、阴影、AO 与基础光照"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/03-材质与后处理/02-反射折射与Fresnel.md",
+      "title": "3.2 反射、折射、Fresnel 与玻璃/水/晶体"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/03-材质与后处理/03-PBR与BRDF.md",
+      "title": "3.3 PBR、BRDF、粗糙度与金属度"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/03-材质与后处理/04-透明次表面与有机材质.md",
+      "title": "3.4 半透明、次表面散射与有机材质"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/03-材质与后处理/05-后处理色彩与镜头.md",
+      "title": "3.5 Bloom、景深、运动模糊、色调映射与风格化后期"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/04-自然与能量现象/01-水体与海面.md",
+      "title": "4.1 水体与海面"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/04-自然与能量现象/02-地形与自然场景.md",
+      "title": "4.2 地形、山谷、沙漠与自然场景"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/04-自然与能量现象/03-云雾烟与体积积分.md",
+      "title": "4.3 云、雾、烟与体积积分"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/04-自然与能量现象/04-火焰极光与能量线.md",
+      "title": "4.4 火焰、极光、闪电、等离子与能量线"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/04-自然与能量现象/05-星空星云与行星.md",
+      "title": "4.5 星空、星云、行星与宇宙尺度"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/05-状态系统/01-多Pass反馈与时间累积.md",
+      "title": "5.1 多 Pass 管线、反馈 Buffer 与时间累积"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/05-状态系统/02-流体粒子与模拟.md",
+      "title": "5.2 流体、粒子、反应扩散与元胞自动机"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/05-状态系统/03-音频交互与输入.md",
+      "title": "5.3 音频、鼠标、键盘与交互控制"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/05-状态系统/04-纹理媒体与外部资源.md",
+      "title": "5.4 纹理、Cubemap、视频与外部媒体"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/05-状态系统/05-Shader应用游戏与文字系统.md",
+      "title": "5.5 Shader 内应用、小游戏、GUI 与文字系统"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/06-完整作品/01-风格化插画与非真实感.md",
+      "title": "6.1 风格化插画、海报、笔触与非真实感渲染"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/06-完整作品/02-大型场景组织.md",
+      "title": "6.2 大型场景组织、材质 ID、模块化与镜头"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/06-完整作品/03-性能压缩与Demoscene.md",
+      "title": "6.3 性能、压缩表达、Code Golf 与 Demoscene 技巧"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/06-完整作品/04-复刻致敬与完整Demo.md",
+      "title": "6.4 复刻、致敬、完整 demo 与工程案例"
+    }
+  ]
+}

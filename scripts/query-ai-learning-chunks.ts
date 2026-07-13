@@ -41,7 +41,7 @@ interface ScoredChunk {
 
 const args = process.argv.slice(2);
 const repoRoot = resolve(process.cwd());
-const defaultChunkFile = 'curation/knowledge/generated/ai-learning-chunks.jsonl';
+const defaultChunkFile = 'curation/02-知识系统/机器索引/ai-learning-chunks.jsonl';
 
 function getArgValue(name: string): string | undefined {
   const exactIndex = args.indexOf(name);

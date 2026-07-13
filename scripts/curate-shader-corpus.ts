@@ -107,8 +107,8 @@ const getArgValue = (name: string): string | undefined => {
 };
 
 const dataDir = resolve(process.cwd(), getArgValue('--data-dir') ?? process.env.CURATION_DATA_DIR ?? 'assets/love-top-1000');
-const outRoot = resolve(process.cwd(), getArgValue('--out-dir') ?? 'curation/generated');
-const shaderOutDir = join(outRoot, 'shaders');
+const outRoot = resolve(process.cwd(), getArgValue('--out-dir') ?? 'curation/03-批量草稿');
+const shaderOutDir = join(outRoot, '草稿报告');
 const force = args.has('--force');
 const limit = Number(getArgValue('--limit') ?? 0);
 const generatedAt = new Date().toISOString();
@@ -396,7 +396,7 @@ async function analyzeShader(entry: CatalogEntry): Promise<CurationRecord> {
   const codeHash = makeHash(code || JSON.stringify(meta));
   const codeLines = codeFiles.reduce((sum, file) => sum + file.lines, 0);
   const codeBytes = codeFiles.reduce((sum, file) => sum + file.bytes, 0);
-  const reportFile = `curation/generated/shaders/${entry.id}-${safeName(entry.name)}.md`;
+  const reportFile = `curation/03-批量草稿/草稿报告/${entry.id}-${safeName(entry.name)}.md`;
   const rightsFlags = scanRights([meta.description, code].join('\n'));
   const needsDeepDive = complexity === 'high' || codeLines > 800 || passes.length > 3;
   const clusterKey = makeClusterKey(visualCategories, technicalCategories, passPattern);
@@ -581,7 +581,7 @@ function renderCategoryMerge(records: CurationRecord[]): string {
     lines.push(`- 技术标签：${Object.entries(technical).map(([name, count]) => `${name} x${count}`).join(', ')}`);
     lines.push('- 代表条目：');
     for (const item of topEntries(items, 12)) {
-      lines.push(`  - [${item.name}](shaders/${basename(item.reportFile)}) - ${item.id}, likes ${item.likes}`);
+      lines.push(`  - [${item.name}](草稿报告/${basename(item.reportFile)}) - ${item.id}, likes ${item.likes}`);
     }
     lines.push('');
   }
@@ -598,7 +598,7 @@ function renderIndex(records: CurationRecord[], state: BatchState): string {
     '',
     `生成时间：${generatedAt}`,
     '',
-    '这个目录是早期批量整理草稿层，用于追溯自动扫描、分类合并和结构化记录。用户学习请优先阅读 `docs/用户阅读/阅读入口.md`，权威逐篇深读请看 `curation/deep-generated/shaders/`。',
+    '这个目录是早期批量整理草稿层，用于追溯自动扫描、分类合并和结构化记录。用户学习请优先阅读 `docs/用户阅读/阅读入口.md`，权威逐篇深读请看 `curation/01-深读源文档/逐篇分析/`。',
     '',
     `处理数量：${records.length}`,
     `失败数量：${state.failed}`,
@@ -611,17 +611,17 @@ function renderIndex(records: CurationRecord[], state: BatchState): string {
     '',
     '## 输出文件',
     '',
-    '- `shaders/`: 每个 Shader 的批量整理报告。',
+    '- `草稿报告/`: 每个 Shader 的批量整理报告。',
     '- `records.json`: 结构化整理结果。',
     '- `descriptions.jsonl`: 可导入数据库的重写简介。',
-    '- `category-merge.md`: 同类效果的分类合并报告。',
+    '- `分类合并报告.md`: 同类效果的分类合并报告。',
     '- `state.json`: 本次批处理状态。',
     '',
     '## 点赞数前 50',
     '',
     '| Shader | 点赞 | 合并簇 | 复杂度 |',
     '|---|---:|---|---|',
-    ...topEntries(records, 50).map((record) => `| [${record.name}](shaders/${basename(record.reportFile)}) | ${record.likes} | ${record.clusterKey} | ${record.complexity} |`),
+    ...topEntries(records, 50).map((record) => `| [${record.name}](草稿报告/${basename(record.reportFile)}) | ${record.likes} | ${record.clusterKey} | ${record.complexity} |`),
     '',
   ].join('\n');
 }
@@ -632,7 +632,7 @@ async function writeRecord(record: CurationRecord): Promise<void> {
   const codeFiles = await readCodeFiles(shaderDir, meta.passes ?? []);
   const outFile = resolve(process.cwd(), record.reportFile);
   if (!force && existsSync(outFile)) return;
-  await mkdir(join(outRoot, 'shaders'), { recursive: true });
+  await mkdir(shaderOutDir, { recursive: true });
   await writeFile(outFile, renderShaderReport(record, meta, codeFiles), 'utf8');
 }
 
@@ -682,8 +682,8 @@ async function main(): Promise<void> {
 
   await writeFile(join(outRoot, 'records.json'), JSON.stringify(records, null, 2), 'utf8');
   await writeFile(join(outRoot, 'descriptions.jsonl'), descriptions.map((item) => JSON.stringify(item)).join('\n') + '\n', 'utf8');
-  await writeFile(join(outRoot, 'category-merge.md'), renderCategoryMerge(records), 'utf8');
-  await writeFile(join(outRoot, 'README.md'), renderIndex(records, state), 'utf8');
+  await writeFile(join(outRoot, '分类合并报告.md'), renderCategoryMerge(records), 'utf8');
+  await writeFile(join(outRoot, '说明.md'), renderIndex(records, state), 'utf8');
   await writeFile(join(outRoot, 'state.json'), JSON.stringify(state, null, 2), 'utf8');
 
   console.log(`[curation] complete processed=${state.processed} failed=${state.failed}`);

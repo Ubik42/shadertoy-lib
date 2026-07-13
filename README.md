@@ -8,10 +8,10 @@
 - 本地渲染器包：`source\shadertoy-package`
 - NPM 包名：`@vibe-shading/shadertoy-lib`
 - 主数据集：`assets/love-top-1000`
-- 中文深读：`curation/deep-generated/shaders`
-- AI 知识索引：`curation/knowledge`
+- 中文深读：`curation/01-深读源文档/逐篇分析`
+- AI 知识索引：`curation/02-知识系统`
 - 用户阅读入口：`docs/用户阅读/阅读入口.md`
-- 深度教学手册：`curation/knowledge/teaching-manual/README.md`
+- 深度教学手册：`curation/02-知识系统/深度教学手册/说明.md`
 - Web 查看器：`preview`
 
 ## 架构边界
@@ -174,37 +174,37 @@ npm run knowledge:query -- --q="liquid glass refraction" --limit=8
 npm run knowledge:serve
 ```
 
-`npm run knowledge:build` 会从 `curation/deep-generated/shaders/*.md` 生成：
+`npm run knowledge:build` 会从 `curation/01-深读源文档/逐篇分析/*.md` 生成：
 
-- `curation/knowledge/generated/shader-index.json`
-- `curation/knowledge/generated/shader-index.jsonl`
-- `curation/knowledge/generated/search-index.json`
-- `curation/knowledge/generated/related-index.json`
-- `curation/knowledge/generated/preview-capabilities.json`
-- `curation/knowledge/generated/topics.json`
-- `curation/knowledge/learning-map.md`
-- `curation/knowledge/topics/*.md`
+- `curation/02-知识系统/机器索引/shader-index.json`
+- `curation/02-知识系统/机器索引/shader-index.jsonl`
+- `curation/02-知识系统/机器索引/search-index.json`
+- `curation/02-知识系统/机器索引/related-index.json`
+- `curation/02-知识系统/机器索引/preview-capabilities.json`
+- `curation/02-知识系统/机器索引/topics.json`
+- `curation/02-知识系统/学习地图.md`
+- `curation/02-知识系统/主题页/*.md`
 
 `npm run taxonomy:build` 会从知识库索引生成中文树形分类：
 
-- `curation/knowledge/generated/shader-taxonomy.json`
-- `curation/knowledge/generated/taxonomy-tree.json`
-- `curation/knowledge/taxonomy-map.md`
+- `curation/02-知识系统/机器索引/shader-taxonomy.json`
+- `curation/02-知识系统/机器索引/taxonomy-tree.json`
+- `curation/02-知识系统/分类地图.md`
 
 分类主轴是“主分类”，辅助路径覆盖“技术实现”，其中运行能力归入技术实现下，用于前端树形浏览和 AI 检索过滤。
 
 `npm run learning:build` 会从知识索引和人工学习分类覆盖生成：
 
-- `curation/knowledge/generated/shader-learning-map.json`
-- `curation/knowledge/generated/shader-learning-map.jsonl`
-- `curation/knowledge/generated/teaching-manual-manifest.json`
-- `curation/knowledge/shader-learning-book.md`
-- `curation/knowledge/shader-learning-book/*.md`
-- `curation/knowledge/teaching-manual/README.md`
-- `curation/knowledge/teaching-manual/01-curation-quality.md`
-- `curation/knowledge/teaching-manual/**/*.md`
+- `curation/02-知识系统/机器索引/shader-learning-map.json`
+- `curation/02-知识系统/机器索引/shader-learning-map.jsonl`
+- `curation/02-知识系统/机器索引/深度教学手册-manifest.json`
+- `curation/02-知识系统/Shader学习书.md`
+- `curation/02-知识系统/学习书分卷/*.md`
+- `curation/02-知识系统/深度教学手册/说明.md`
+- `curation/02-知识系统/深度教学手册/01-整理质量与审计路线.md`
+- `curation/02-知识系统/深度教学手册/**/*.md`
 
-其中 `shader-learning-book` 是轻量学习路线索引；`teaching-manual` 是面向人类学习的深度手册，会按 28 个学习章节拆分，包含质量分层、导学路线、技术分布、同类 shader 合并阅读、逐个 shader 做法拆解、独特亮点、边界和对照阅读。
+其中 `Shader学习书` 是轻量学习路线索引；`深度教学手册` 是面向人类学习的深度手册，会按 28 个学习章节拆分，包含质量分层、导学路线、技术分布、同类 shader 合并阅读、逐个 shader 做法拆解、独特亮点、边界和对照阅读。
 
 常用检索方式：
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
   "source": {
-    "knowledge_index": "curation/knowledge/generated/shader-index.json"
+    "knowledge_index": "curation/02-知识系统/机器索引/shader-index.json"
   },
   "totals": {
     "shader_count": 1000,
@@ -45,7 +45,7 @@
         "Preview capability is visual-only."
       ],
       "source_url": "https://www.shadertoy.com/view/MsGSRd",
-      "document_path": "curation/deep-generated/shaders/MsGSRd-spilled.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/MsGSRd-spilled.md",
       "local_folder": "assets/love-top-1000/000623-MsGSRd-spilled",
       "render_sample": "artifacts/render-samples/MsGSRd-spilled.png",
       "deep_status": "reviewed_visual_and_code_rotational_feedback_fluid_init_limited",
@@ -93,7 +93,7 @@
         "Preview capability is visual-only."
       ],
       "source_url": "https://www.shadertoy.com/view/4dlyWX",
-      "document_path": "curation/deep-generated/shaders/4dlyWX-Meta_CRT.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/4dlyWX-Meta_CRT.md",
       "local_folder": "assets/love-top-1000/000400-4dlyWX-Meta_CRT",
       "render_sample": "artifacts/render-samples/4dlyWX-Meta_CRT.png",
       "deep_status": "reviewed_visual_and_code_crt_screen_pipeline_preview_issue",
@@ -149,7 +149,7 @@
         "Preview capability is visual-only."
       ],
       "source_url": "https://www.shadertoy.com/view/lcV3Dt",
-      "document_path": "curation/deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/lcV3Dt-Ishigami_Kouko.md",
       "local_folder": "assets/love-top-1000/000169-lcV3Dt-Ishigami_Kouko",
       "render_sample": "artifacts/render-samples/lcV3Dt-Ishigami_Kouko.png",
       "deep_status": "reviewed_visual_and_code_programmatic_anime_portrait_preview_issue",
@@ -196,7 +196,7 @@
         "Deep status needs follow-up: reviewed_visual_and_code_volumetric_nebula_preview_issue."
       ],
       "source_url": "https://www.shadertoy.com/view/DtdSz7",
-      "document_path": "curation/deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/DtdSz7-STELLAR_CLOUDS.md",
       "local_folder": "assets/love-top-1000/000336-DtdSz7-STELLAR_CLOUDS",
       "render_sample": "artifacts/render-samples/DtdSz7-STELLAR_CLOUDS.png",
       "deep_status": "reviewed_visual_and_code_volumetric_nebula_preview_issue",
@@ -247,7 +247,7 @@
         "Deep status needs follow-up: reviewed_code_preview_failed_volume_sampler."
       ],
       "source_url": "https://www.shadertoy.com/view/dtVSzw",
-      "document_path": "curation/deep-generated/shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/dtVSzw-Hybrid_SDF-Voxel_Traversal.md",
       "local_folder": "assets/love-top-1000/000297-dtVSzw-Hybrid_SDF-Voxel_Traversal",
       "render_sample": "artifacts/render-samples/dtVSzw-Hybrid_SDF-Voxel_Traversal.png",
       "deep_status": "reviewed_code_preview_failed_volume_sampler",
@@ -292,7 +292,7 @@
         "Deep status needs follow-up: reviewed_visual_and_code_refractive_polyhedron_preview_failed."
       ],
       "source_url": "https://www.shadertoy.com/view/DtjSWh",
-      "document_path": "curation/deep-generated/shaders/DtjSWh-Refractive_Polyhedron.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/DtjSWh-Refractive_Polyhedron.md",
       "local_folder": "assets/love-top-1000/000272-DtjSWh-Refractive_Polyhedron",
       "render_sample": "artifacts/render-samples/DtjSWh-Refractive_Polyhedron.png",
       "deep_status": "reviewed_visual_and_code_refractive_polyhedron_preview_failed",
@@ -337,7 +337,7 @@
         "Deep status needs follow-up: reviewed_code_preview_limited_radiance_cascades_cubemap."
       ],
       "source_url": "https://www.shadertoy.com/view/X3XfRM",
-      "document_path": "curation/deep-generated/shaders/X3XfRM-Radiance_Cascades_3D.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/X3XfRM-Radiance_Cascades_3D.md",
       "local_folder": "assets/love-top-1000/000255-X3XfRM-Radiance_Cascades_3D",
       "render_sample": "artifacts/render-samples/X3XfRM-Radiance_Cascades_3D.png",
       "deep_status": "reviewed_code_preview_limited_radiance_cascades_cubemap",
@@ -380,7 +380,7 @@
         "Deep status needs follow-up: reviewed_code_preview_failed."
       ],
       "source_url": "https://www.shadertoy.com/view/3tXXRn",
-      "document_path": "curation/deep-generated/shaders/3tXXRn-Tentacle_Object.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/3tXXRn-Tentacle_Object.md",
       "local_folder": "assets/love-top-1000/000244-3tXXRn-Tentacle_Object",
       "render_sample": "artifacts/render-samples/3tXXRn-Tentacle_Object.png",
       "deep_status": "reviewed_code_preview_failed",
@@ -421,7 +421,7 @@
         "Deep status needs follow-up: reviewed_code_preview_limited_water_elemental."
       ],
       "source_url": "https://www.shadertoy.com/view/NdS3zK",
-      "document_path": "curation/deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/NdS3zK-OCEAN_ELEMENTAL.md",
       "local_folder": "assets/love-top-1000/000229-NdS3zK-OCEAN_ELEMENTAL",
       "render_sample": "artifacts/render-samples/NdS3zK-OCEAN_ELEMENTAL.png",
       "deep_status": "reviewed_code_preview_limited_water_elemental",
@@ -470,7 +470,7 @@
         "Deep status needs follow-up: reviewed_visual_and_code_lightsaber_sdf_volume_runtime_issue."
       ],
       "source_url": "https://www.shadertoy.com/view/lsVXRh",
-      "document_path": "curation/deep-generated/shaders/lsVXRh-Lightsaber_Duel.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/lsVXRh-Lightsaber_Duel.md",
       "local_folder": "assets/love-top-1000/000210-lsVXRh-Lightsaber_Duel",
       "render_sample": "artifacts/render-samples/lsVXRh-Lightsaber_Duel.png",
       "deep_status": "reviewed_visual_and_code_lightsaber_sdf_volume_runtime_issue",
@@ -515,7 +515,7 @@
         "Deep status needs follow-up: reviewed_code_preview_failed_cc0."
       ],
       "source_url": "https://www.shadertoy.com/view/WtXcWB",
-      "document_path": "curation/deep-generated/shaders/WtXcWB-Whack-A-Mole_Pistons.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/WtXcWB-Whack-A-Mole_Pistons.md",
       "local_folder": "assets/love-top-1000/000198-WtXcWB-Whack-A-Mole_Pistons",
       "render_sample": "artifacts/render-samples/WtXcWB-Whack-A-Mole_Pistons.png",
       "deep_status": "reviewed_code_preview_failed_cc0",
@@ -558,7 +558,7 @@
         "Deep status needs follow-up: reviewed_code_preview_failed_restricted_quality_audited."
       ],
       "source_url": "https://www.shadertoy.com/view/Mss3zM",
-      "document_path": "curation/deep-generated/shaders/Mss3zM-Insect.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/Mss3zM-Insect.md",
       "local_folder": "assets/love-top-1000/000196-Mss3zM-Insect",
       "render_sample": "artifacts/render-samples/Mss3zM-Insect.png",
       "deep_status": "reviewed_code_preview_failed_restricted_quality_audited",
@@ -601,7 +601,7 @@
         "Deep status needs follow-up: reviewed_visual_and_code_sound_limited."
       ],
       "source_url": "https://www.shadertoy.com/view/sls3WM",
-      "document_path": "curation/deep-generated/shaders/sls3WM-Techno_Song_sound_.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/sls3WM-Techno_Song_sound_.md",
       "local_folder": "assets/love-top-1000/000185-sls3WM-Techno_Song_sound_",
       "render_sample": "artifacts/render-samples/sls3WM-Techno_Song_sound_.png",
       "deep_status": "reviewed_visual_and_code_sound_limited",
@@ -642,7 +642,7 @@
         "Deep status needs follow-up: reviewed_visual_and_code_fake_fluid_fire_preview_issue."
       ],
       "source_url": "https://www.shadertoy.com/view/sdGBzt",
-      "document_path": "curation/deep-generated/shaders/sdGBzt-Fire_Fire_.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/sdGBzt-Fire_Fire_.md",
       "local_folder": "assets/love-top-1000/000184-sdGBzt-Fire_Fire_",
       "render_sample": "artifacts/render-samples/sdGBzt-Fire_Fire_.png",
       "deep_status": "reviewed_visual_and_code_fake_fluid_fire_preview_issue",
@@ -690,7 +690,7 @@
         "Deep status needs follow-up: reviewed_visual_and_code_subsurface_lattice_volume_runtime_issue."
       ],
       "source_url": "https://www.shadertoy.com/view/wljSz1",
-      "document_path": "curation/deep-generated/shaders/wljSz1-Subsurface_lattice.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/wljSz1-Subsurface_lattice.md",
       "local_folder": "assets/love-top-1000/000184-wljSz1-Subsurface_lattice",
       "render_sample": "artifacts/render-samples/wljSz1-Subsurface_lattice.png",
       "deep_status": "reviewed_visual_and_code_subsurface_lattice_volume_runtime_issue",
@@ -737,7 +737,7 @@
         "Deep status needs follow-up: reviewed_code_preview_limited."
       ],
       "source_url": "https://www.shadertoy.com/view/DlyyWR",
-      "document_path": "curation/deep-generated/shaders/DlyyWR-DULL_SKULL_-_Prometheus.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/DlyyWR-DULL_SKULL_-_Prometheus.md",
       "local_folder": "assets/love-top-1000/000180-DlyyWR-DULL_SKULL_-_Prometheus",
       "render_sample": "artifacts/render-samples/DlyyWR-DULL_SKULL_-_Prometheus.png",
       "deep_status": "reviewed_code_preview_limited",
@@ -780,7 +780,7 @@
         "Deep status needs follow-up: reviewed_code_local_preview_issue_volume_feedback_nebula."
       ],
       "source_url": "https://www.shadertoy.com/view/DlySDD",
-      "document_path": "curation/deep-generated/shaders/DlySDD-Nebula_Explained.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/DlySDD-Nebula_Explained.md",
       "local_folder": "assets/love-top-1000/000175-DlySDD-Nebula_Explained",
       "render_sample": "artifacts/render-samples/DlySDD-Nebula_Explained.png",
       "deep_status": "reviewed_code_local_preview_issue_volume_feedback_nebula",
@@ -825,7 +825,7 @@
         "Deep status needs follow-up: reviewed_code_local_preview_issue_progressive_mis_path_tracer."
       ],
       "source_url": "https://www.shadertoy.com/view/MsXfz4",
-      "document_path": "curation/deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/MsXfz4-Path_Tracer_MIS_progressive_.md",
       "local_folder": "assets/love-top-1000/000174-MsXfz4-Path_Tracer_MIS_progressive_",
       "render_sample": "artifacts/render-samples/MsXfz4-Path_Tracer_MIS_progressive_.png",
       "deep_status": "reviewed_code_local_preview_issue_progressive_mis_path_tracer",
@@ -872,7 +872,7 @@
         "Deep status needs follow-up: reviewed_code_local_preview_issue."
       ],
       "source_url": "https://www.shadertoy.com/view/ldcyW4",
-      "document_path": "curation/deep-generated/shaders/ldcyW4-tardigrade.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/ldcyW4-tardigrade.md",
       "local_folder": "assets/love-top-1000/000172-ldcyW4-tardigrade",
       "render_sample": "artifacts/render-samples/ldcyW4-tardigrade.png",
       "deep_status": "reviewed_code_local_preview_issue",
@@ -918,7 +918,7 @@
         "Deep status needs follow-up: reviewed_code_local_preview_issue."
       ],
       "source_url": "https://www.shadertoy.com/view/lsGGDd",
-      "document_path": "curation/deep-generated/shaders/lsGGDd-Load_Custom_Textures.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/lsGGDd-Load_Custom_Textures.md",
       "local_folder": "assets/love-top-1000/000168-lsGGDd-Load_Custom_Textures",
       "render_sample": "artifacts/render-samples/lsGGDd-Load_Custom_Textures.png",
       "deep_status": "reviewed_code_local_preview_issue",
@@ -958,7 +958,7 @@
         "Deep status needs follow-up: reviewed_code_local_preview_issue_depth_blur."
       ],
       "source_url": "https://www.shadertoy.com/view/4lcGWr",
-      "document_path": "curation/deep-generated/shaders/4lcGWr-_SH16B_Escape.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/4lcGWr-_SH16B_Escape.md",
       "local_folder": "assets/love-top-1000/000168-4lcGWr-_SH16B_Escape",
       "render_sample": "artifacts/render-samples/4lcGWr-_SH16B_Escape.png",
       "deep_status": "reviewed_code_local_preview_issue_depth_blur",
@@ -1002,7 +1002,7 @@
         "Deep status needs follow-up: reviewed_code_local_preview_issue."
       ],
       "source_url": "https://www.shadertoy.com/view/Mdf3zr",
-      "document_path": "curation/deep-generated/shaders/Mdf3zr-edge_glow.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/Mdf3zr-edge_glow.md",
       "local_folder": "assets/love-top-1000/000165-Mdf3zr-edge_glow",
       "render_sample": "artifacts/render-samples/Mdf3zr-edge_glow.png",
       "deep_status": "reviewed_code_local_preview_issue",
@@ -1043,7 +1043,7 @@
         "Deep status needs follow-up: reviewed_code_local_preview_issue."
       ],
       "source_url": "https://www.shadertoy.com/view/Md2GDw",
-      "document_path": "curation/deep-generated/shaders/Md2GDw-mpeg_artifacts.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/Md2GDw-mpeg_artifacts.md",
       "local_folder": "assets/love-top-1000/000165-Md2GDw-mpeg_artifacts",
       "render_sample": "artifacts/render-samples/Md2GDw-mpeg_artifacts.png",
       "deep_status": "reviewed_code_local_preview_issue",
@@ -1083,7 +1083,7 @@
         "Deep status needs follow-up: reviewed_visual_and_code_sound_limited."
       ],
       "source_url": "https://www.shadertoy.com/view/MdSXzG",
-      "document_path": "curation/deep-generated/shaders/MdSXzG-Terminator.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/MdSXzG-Terminator.md",
       "local_folder": "assets/love-top-1000/000164-MdSXzG-Terminator",
       "render_sample": "artifacts/render-samples/MdSXzG-Terminator.png",
       "deep_status": "reviewed_visual_and_code_sound_limited",
@@ -1129,7 +1129,7 @@
         "Deep status needs follow-up: reviewed_code_local_preview_issue_moonlit_cloud_atlas."
       ],
       "source_url": "https://www.shadertoy.com/view/3dlfWs",
-      "document_path": "curation/deep-generated/shaders/3dlfWs-STARRY_NIGHT.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/3dlfWs-STARRY_NIGHT.md",
       "local_folder": "assets/love-top-1000/000163-3dlfWs-STARRY_NIGHT",
       "render_sample": "artifacts/render-samples/3dlfWs-STARRY_NIGHT.png",
       "deep_status": "reviewed_code_local_preview_issue_moonlit_cloud_atlas",
@@ -1178,7 +1178,7 @@
         "Deep status needs follow-up: reviewed_code_local_preview_issue_lightning_cloud."
       ],
       "source_url": "https://www.shadertoy.com/view/WscyWB",
-      "document_path": "curation/deep-generated/shaders/WscyWB-LIGHTNING.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/WscyWB-LIGHTNING.md",
       "local_folder": "assets/love-top-1000/000162-WscyWB-LIGHTNING",
       "render_sample": "artifacts/render-samples/WscyWB-LIGHTNING.png",
       "deep_status": "reviewed_code_local_preview_issue_lightning_cloud",
@@ -1226,7 +1226,7 @@
         "Deep status needs follow-up: reviewed_code_local_preview_issue."
       ],
       "source_url": "https://www.shadertoy.com/view/tsdXDB",
-      "document_path": "curation/deep-generated/shaders/tsdXDB-Extruded_Video_Image.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/tsdXDB-Extruded_Video_Image.md",
       "local_folder": "assets/love-top-1000/000159-tsdXDB-Extruded_Video_Image",
       "render_sample": "artifacts/render-samples/tsdXDB-Extruded_Video_Image.png",
       "deep_status": "reviewed_code_local_preview_issue",
@@ -1267,7 +1267,7 @@
         "Deep status needs follow-up: reviewed_visual_and_code_elephant_sdf_restricted_runtime_issue."
       ],
       "source_url": "https://www.shadertoy.com/view/4dKGWm",
-      "document_path": "curation/deep-generated/shaders/4dKGWm-Elephant.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/4dKGWm-Elephant.md",
       "local_folder": "assets/love-top-1000/000153-4dKGWm-Elephant",
       "render_sample": "artifacts/render-samples/4dKGWm-Elephant.png",
       "deep_status": "reviewed_visual_and_code_elephant_sdf_restricted_runtime_issue",
@@ -1316,7 +1316,7 @@
         "Deep status needs follow-up: reviewed_code_local_preview_issue_video_ascii_quality."
       ],
       "source_url": "https://www.shadertoy.com/view/lssGDj",
-      "document_path": "curation/deep-generated/shaders/lssGDj-Ascii_Art.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/lssGDj-Ascii_Art.md",
       "local_folder": "assets/love-top-1000/000153-lssGDj-Ascii_Art",
       "render_sample": "artifacts/render-samples/lssGDj-Ascii_Art.png",
       "deep_status": "reviewed_code_local_preview_issue_video_ascii_quality",
@@ -1359,7 +1359,7 @@
         "Deep status needs follow-up: reviewed_visual_and_code_one_sample_blur_feedback_runtime_issue_cc_by_nc_sa_3."
       ],
       "source_url": "https://www.shadertoy.com/view/MsdGD2",
-      "document_path": "curation/deep-generated/shaders/MsdGD2-One_Sample_Blur.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/MsdGD2-One_Sample_Blur.md",
       "local_folder": "assets/love-top-1000/000151-MsdGD2-One_Sample_Blur",
       "render_sample": "artifacts/render-samples/MsdGD2-One_Sample_Blur.png",
       "deep_status": "reviewed_visual_and_code_one_sample_blur_feedback_runtime_issue_cc_by_nc_sa_3",
@@ -1407,7 +1407,7 @@
         "Deep status needs follow-up: reviewed_code_local_preview_issue_production_sky."
       ],
       "source_url": "https://www.shadertoy.com/view/slSXRW",
-      "document_path": "curation/deep-generated/shaders/slSXRW-Production_Sky_Rendering.md",
+      "document_path": "curation/01-深读源文档/逐篇分析/slSXRW-Production_Sky_Rendering.md",
       "local_folder": "assets/love-top-1000/000147-slSXRW-Production_Sky_Rendering",
       "render_sample": "artifacts/render-samples/slSXRW-Production_Sky_Rendering.png",
       "deep_status": "reviewed_code_local_preview_issue_production_sky",

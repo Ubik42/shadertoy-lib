@@ -77,7 +77,7 @@ interface MediaGapReport {
 }
 
 const repoRoot = process.cwd();
-const knowledgeIndexPath = 'curation/knowledge/generated/shader-index.json';
+const knowledgeIndexPath = 'curation/02-知识系统/机器索引/shader-index.json';
 const dataDir = 'assets/love-top-1000';
 const mediaMapPath = `${dataDir}/media-map.json`;
 const outJson = 'reports/media-gap-report.json';
@@ -205,7 +205,7 @@ function buildBackfillQueue(missingShaders: MissingShader[], failures: AssetFail
 function renderMarkdown(report: MediaGapReport): string {
   const rows = report.missing_shaders.map((shader) => {
     const inputs = shader.missing_inputs.map((input) => `${input.type}/${input.channel}: ${input.source}`).join('<br>');
-    return `| [${shader.name}](${shader.document_path.replace(/^curation\/deep-generated\//, '../../curation/deep-generated/')}) | ${shader.id} | ${shader.preview_capability ?? ''} | ${inputs} |`;
+    return `| [${shader.name}](${shader.document_path.replace(/^curation\/01-深读源文档\//, '../../curation/01-深读源文档/')}) | ${shader.id} | ${shader.preview_capability ?? ''} | ${inputs} |`;
   });
 
   const queueRows = report.backfill_queue.map((item) =>

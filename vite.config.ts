@@ -13,7 +13,7 @@ interface UpdateUserNoteRequest {
   note?: string;
 }
 
-const userNotesSource = 'curation/knowledge/user-notes.json';
+const userNotesSource = 'curation/02-知识系统/user-notes.json';
 const userNotesFile = resolve(process.cwd(), userNotesSource);
 
 function emptyUserNotes(): UserNotesFile {

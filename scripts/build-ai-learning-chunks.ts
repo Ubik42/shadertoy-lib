@@ -122,12 +122,12 @@ interface AiLearningChunk {
 }
 
 const repoRoot = resolve(process.cwd());
-const generatedDir = resolve(repoRoot, 'curation/knowledge/generated');
-const teachingManualDir = resolve(repoRoot, 'curation/knowledge/teaching-manual');
-const technicalClustersDir = join(teachingManualDir, 'technical-clusters');
+const generatedDir = resolve(repoRoot, 'curation/02-知识系统/机器索引');
+const teachingManualDir = resolve(repoRoot, 'curation/02-知识系统/深度教学手册');
+const technicalClustersDir = join(teachingManualDir, '技术簇');
 const outputJsonl = join(generatedDir, 'ai-learning-chunks.jsonl');
 const outputManifest = join(generatedDir, 'ai-learning-chunks-manifest.json');
-const outputGuide = resolve(repoRoot, 'curation/knowledge/ai-learning-chunks.md');
+const outputGuide = resolve(repoRoot, 'curation/02-知识系统/AI学习Chunk说明.md');
 
 function repoPath(file: string): string {
   return relative(repoRoot, file).replace(/\\/g, '/');
@@ -182,7 +182,7 @@ function titleFromMarkdown(markdown: string, fallback: string): string {
 
 function shaderIdsFromMarkdown(markdown: string, knownShaderIds: Set<string>): string[] {
   const ids = new Set<string>();
-  const deepDocPattern = /deep-generated\/shaders\/([A-Za-z0-9]+)-/g;
+  const deepDocPattern = /01-深读源文档\/逐篇分析\/([A-Za-z0-9]+)-/g;
   for (const match of markdown.matchAll(deepDocPattern)) {
     if (knownShaderIds.has(match[1])) ids.add(match[1]);
   }
@@ -203,7 +203,7 @@ async function listTechnicalClusterFiles(): Promise<string[]> {
   if (!existsSync(technicalClustersDir)) return [];
   const files = await readdir(technicalClustersDir);
   return files
-    .filter((file) => file.endsWith('.md') && file !== 'README.md')
+    .filter((file) => file.endsWith('.md') && file !== '说明.md')
     .map((file) => repoPath(join(technicalClustersDir, file)))
     .sort();
 }
@@ -221,9 +221,9 @@ async function buildConceptChunks(
     const markdown = await readFile(abs, 'utf8');
     const title = titleFromMarkdown(markdown, basename(path, '.md'));
     const shaderIds = shaderIdsFromMarkdown(markdown, knownShaderIds).slice(0, 80);
-    const isCluster = path.includes('/technical-clusters/');
+    const isCluster = path.includes('/技术簇/');
     const cleaned = cleanMarkdown(markdown);
-    const chunkId = `${isCluster ? 'technical-cluster' : 'manual'}:${path.replace(/^curation\/knowledge\/teaching-manual\//, '').replace(/\.md$/, '')}`;
+    const chunkId = `${isCluster ? 'technical-cluster' : 'manual'}:${path.replace(/^curation\/02-知识系统\/深度教学手册\//, '').replace(/\.md$/, '')}`;
 
     chunks.push({
       schema_version: 1,
@@ -234,7 +234,7 @@ async function buildConceptChunks(
       source_paths: [path],
       shader_ids: shaderIds,
       source_urls: [],
-      topics: isCluster ? ['technical-cluster'] : ['teaching-manual'],
+      topics: isCluster ? ['technical-cluster'] : ['深度教学手册'],
       retrieval_intent: isCluster
         ? ['按技术簇理解一类 shader', '查代表案例、变体案例、边界案例和练习路线', '给 AI 改写任务提供技术边界']
         : ['按教学章节学习 shader 技术', '查零基础前置阅读和章节路线', '给 AI 检索提供概念上下文'],
@@ -555,7 +555,7 @@ function renderGuide(chunks: AiLearningChunk[], manifestPath: string): string {
     '1. 用户问“我要某种效果”时，先检索 `concept` 和 `case`，确定技术簇和代表案例。',
     '2. 用户问“这个 shader 能不能改成某效果”时，追加检索 `comparison`，找相似案例和可替代路径。',
     '3. 用户问“为什么黑屏/没有声音/能不能换资源”时，优先检索 `risk`。',
-    '4. 输出答案时把 chunk 当路由层，最终判断仍回到 `curation/deep-generated/shaders/*.md` 和源码。',
+    '4. 输出答案时把 chunk 当路由层，最终判断仍回到 `curation/01-深读源文档/逐篇分析/*.md` 和源码。',
     '',
     '## 命令',
     '',
@@ -584,7 +584,7 @@ async function main(): Promise<void> {
   const learningMap = await readJson<LearningMapFile>(join(generatedDir, 'shader-learning-map.json'));
   const relatedIndex = await readJson<RelatedIndexFile>(join(generatedDir, 'related-index.json'));
   const previewCapabilities = await readJson<PreviewCapabilityFile>(join(generatedDir, 'preview-capabilities.json'));
-  const teachingManifest = await readJson<TeachingManifestFile>(join(generatedDir, 'teaching-manual-manifest.json'));
+  const teachingManifest = await readJson<TeachingManifestFile>(join(generatedDir, '深度教学手册-manifest.json'));
 
   const recordsById = new Map(records.map((record) => [record.id, record]));
   const knownShaderIds = new Set(records.map((record) => record.id));
@@ -608,12 +608,12 @@ async function main(): Promise<void> {
     schema_version: 1,
     generated_at: new Date().toISOString(),
     source: {
-      shader_index: 'curation/knowledge/generated/shader-index.json',
-      shader_learning_map: 'curation/knowledge/generated/shader-learning-map.json',
-      related_index: 'curation/knowledge/generated/related-index.json',
-      preview_capabilities: 'curation/knowledge/generated/preview-capabilities.json',
-      teaching_manual_manifest: 'curation/knowledge/generated/teaching-manual-manifest.json',
-      technical_clusters: 'curation/knowledge/teaching-manual/technical-clusters/*.md',
+      shader_index: 'curation/02-知识系统/机器索引/shader-index.json',
+      shader_learning_map: 'curation/02-知识系统/机器索引/shader-learning-map.json',
+      related_index: 'curation/02-知识系统/机器索引/related-index.json',
+      preview_capabilities: 'curation/02-知识系统/机器索引/preview-capabilities.json',
+      teaching_manual_manifest: 'curation/02-知识系统/机器索引/深度教学手册-manifest.json',
+      technical_clusters: 'curation/02-知识系统/深度教学手册/技术簇/*.md',
     },
     outputs: {
       ai_learning_chunks_jsonl: repoPath(outputJsonl),

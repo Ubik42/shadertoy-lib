@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": {
-    "knowledge_index": "curation/knowledge/generated/shader-index.json",
+    "knowledge_index": "curation/02-知识系统/机器索引/shader-index.json",
     "data_dir": "assets/love-top-1000",
     "media_map": "assets/love-top-1000/media-map.json"
   },

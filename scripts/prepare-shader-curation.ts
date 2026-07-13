@@ -37,7 +37,7 @@ interface MetaFile {
 }
 
 const dataDir = resolve(process.cwd(), process.env.CURATION_DATA_DIR ?? 'assets/love-top-1000');
-const outRoot = resolve(process.cwd(), 'curation', 'queue');
+const outRoot = resolve(process.cwd(), 'curation', '99-历史归档', '分析包队列');
 const query = process.argv[2];
 
 function safe(value: string): string {
@@ -85,10 +85,10 @@ async function main(): Promise<void> {
   }
 
   const packet = renderPacket(entry, meta, codeSummary);
-  await writeFile(join(outDir, 'packet.md'), packet, 'utf8');
+  await writeFile(join(outDir, '分析包.md'), packet, 'utf8');
   await writeFile(join(outDir, 'meta.json'), JSON.stringify({ entry, meta, codeSummary }, null, 2), 'utf8');
 
-  console.log(`[curation] wrote ${join(outDir, 'packet.md')}`);
+  console.log(`[curation] wrote ${join(outDir, '分析包.md')}`);
 }
 
 function renderPacket(

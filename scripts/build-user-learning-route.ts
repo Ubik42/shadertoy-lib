@@ -56,8 +56,8 @@ interface LearningMapFile {
 }
 
 const repoRoot = resolve(process.cwd());
-const taxonomyPath = resolve(repoRoot, 'curation/knowledge/learning-taxonomy-v1.json');
-const learningMapPath = resolve(repoRoot, 'curation/knowledge/generated/shader-learning-map.json');
+const taxonomyPath = resolve(repoRoot, 'curation/02-知识系统/learning-taxonomy-v1.json');
+const learningMapPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-learning-map.json');
 const outRoot = resolve(repoRoot, 'docs/用户阅读');
 const outIndexPath = resolve(outRoot, '1000个Shader分类学习路线.md');
 const outStageDir = resolve(outRoot, '1000个Shader分类学习路线');
@@ -220,10 +220,10 @@ function buildIndexDocument(
   lines.push('');
   lines.push('## 先按这个顺序看');
   lines.push('');
-  lines.push('1. 先读 [GLSL 零基础前置课](../../curation/knowledge/teaching-manual/00-glsl-primer/README.md)，理解每个像素如何独立算颜色。');
+  lines.push('1. 先读 [GLSL 零基础前置课](../../curation/02-知识系统/深度教学手册/00-GLSL零基础/说明.md)，理解每个像素如何独立算颜色。');
   lines.push('2. 再读本路线的 6 个阶段，先看每章“优先阅读”。');
   lines.push('3. 遇到感兴趣的 shader，再点进它的深读文档，看做法拆解、源码理解、亮点和边界。');
-  lines.push('4. 需要按专题深入时，再看 [技术簇规范](../../curation/knowledge/teaching-manual/technical-clusters/README.md)。');
+  lines.push('4. 需要按专题深入时，再看 [技术簇规范](../../curation/02-知识系统/深度教学手册/技术簇/说明.md)。');
   lines.push('');
   lines.push('## 阶段入口');
   lines.push('');

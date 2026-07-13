@@ -111,13 +111,13 @@ async function main(): Promise<void> {
   assert.match(contextPack, /https:\/\/www\.shadertoy\.com\/view\/3tfcRS/);
   assert.match(contextPack, /source: .*image\.glsl/);
 
-  const relatedIndex = await readJson<RelatedIndexFile>('curation/knowledge/generated/related-index.json');
+  const relatedIndex = await readJson<RelatedIndexFile>('curation/02-知识系统/机器索引/related-index.json');
   assert.equal(relatedIndex.total, store.records.length);
   const indexedSeascape = relatedIndex.entries.find((entry) => entry.id === 'Ms2SD1');
   assert.ok(indexedSeascape, 'related index missing Seascape');
   assert.ok(indexedSeascape.related.every((entry) => entry.matched_terms.length > 0));
 
-  const subtitles = await readJson<SubtitleFile>('curation/knowledge/generated/shader-subtitles.json');
+  const subtitles = await readJson<SubtitleFile>('curation/02-知识系统/机器索引/shader-subtitles.json');
   assert.equal(subtitles.total, store.records.length);
   assert.equal(subtitles.subtitles.length, store.records.length);
   const missingSubtitle = subtitles.subtitles.find((item) => !item.zh_subtitle.trim());
