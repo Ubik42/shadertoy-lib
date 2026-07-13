@@ -25,6 +25,74 @@
 | 后处理 | reprojection、motion blur、DOF、bloom、tone map | 看最终画面是否靠屏幕空间补稳定性、速度感和摄影感。 |
 | 调试 | debug mode、material color、depth、normal、pass view | 大型场景必须能拆层看，否则很难学习和改写。 |
 
+## 大型场景组织学习判别地图
+
+大型场景不要先按“城市、森林、角色、太空”这类视觉名词分，而要先判断复杂度来自哪里：空间索引、路径骨架、对象语义、材质 ID、相机时间轴、状态 buffer、拓扑跳转，还是多 pass 后期。下面这些分支可以作为读 1000 个 shader 中复杂作品的入口。
+
+### 1. 材质 ID 与小型场景模块入口
+
+代表案例：`Green Field Diorama`、[`Wonderland`](../../../deep-generated/shaders/W3fBR7-Wonderland.md)。
+
+学习目标是先建立 `map -> material/object id -> shade` 的管线。小型 diorama 适合做材质 ID 调试色；`Wonderland` 则把 Alice、兔子、蘑菇、花、城堡、彩虹桥和 portal world 都拆成对象级 SDF，再用 bounding-box bitmask 降低 `map()` 成本。读这一路时，最终画面可以先放一边，先画对象结构图、材质分支表和 bitmask 裁剪流程。
+
+### 2. 程序城市：空间索引决定规模
+
+代表案例：[`Infinite City`](../../../deep-generated/shaders/4df3DS-Infinite_City.md)、[`Glow City`](../../../deep-generated/shaders/XlsyWB-Glow_City.md)、[`Morning city`](../../../deep-generated/shaders/XsBSRG-Morning_city.md)、[`Shuto Highway 83`](../../../deep-generated/shaders/XdyyDV-Shuto_Highway_83.md)。
+
+城市类不能都叫 SDF city。`Infinite City` 用 Voronoi 最近点做建筑 id，次近距离差做街道/边界；`Glow City` 用 grid DDA 只访问射线经过的街区，并用解析 box hit、窗户 hash、街道 glow 和 beacon 做夜景规模；`Morning city` 走解析平面求交路线，屋顶/墙面/地面都有局部 UV；`Shuto Highway 83` 是更完整的城市道路工程，先 DDA 找建筑 cell，再进包围盒和局部 SDF，高速路中心线同时驱动道路、标线、桥墩、灯具、建筑裁切和相机。学习重点是空间索引如何控制访问成本，而不是楼有多少。
+
+### 3. 路径骨架与镜头共同组织场景
+
+代表案例：[`Shuto Highway 83`](../../../deep-generated/shaders/XdyyDV-Shuto_Highway_83.md)、`ValleyRace`、`Space Race`、`Abstract Terrain Objects`。
+
+这一类场景常有一条中心路径：道路、峡谷、赛道、飞行轨迹或相机轨道。路径不是只给相机用，它还决定地形 wrap、灯具位置、道路宽度、对象分布、速度感和镜头目标。读法是先抽 `path()` / `evalHighway()` / `getCamera()`，再看几何挂件和后期如何围绕这条骨架工作。
+
+### 4. 自然大场景：主形、代理、天气、雾和时间稳定
+
+代表案例：[`Rainforest`](../../../deep-generated/shaders/4ttSWf-Rainforest.md)、`Homeward`、`ValleyRace`。
+
+自然场景的复杂度通常来自层级组合。`Rainforest` 的核心不是某棵树，而是高度场山谷、解析导数法线、远景椭球树冠代理、云层、地表云影、雾、调色和上一帧重投影共同成立。学习时要把“可近看对象”和“远景代理”分开，记录代理成立距离；再把天气、云影、雾和调色作为场景粘合层，而不是独立后期。
+
+### 5. 语义对象 SDF 与卡通 diorama
+
+代表案例：[`Wonderland`](../../../deep-generated/shaders/W3fBR7-Wonderland.md)、`Tribute - Journey!`、`Green Field Diorama`。
+
+这一路适合学习很多物体如何共存。好的大型 SDF 场景会把语义对象拆成 `sdObject()` 和 `paintObject()`，并用材质 ID、局部坐标、包围盒和调试颜色维持可读性。`Wonderland` 的 portal 也提醒：有些“另一个世界”可以通过 ray 穿过圆盘后切换 world state 实现，不一定需要递归渲染。
+
+### 6. 程序角色：解剖模块、局部 UV 与分层渲染
+
+代表案例：[`Elephant`](../../../deep-generated/shaders/4dKGWm-Elephant.md)、[`Ishigami Kouko`](../../../deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md)、`Ladybug`、`Surfer Boy`。
+
+角色类大型 shader 的第一问题是身体如何拆模块。`Elephant` 用 ellipsoid、Bezier trunk/tusk、segment limb、thin shell 和 `matInfo` 输出局部材质参数，再把背景/重投影、前景高细节和 DOF 分 pass；`Ishigami Kouko` 用 3D SDF 建头身和头发块面，再在脸部局部 UV 用 2D SDF/Bezier 画漫画线稿，并用 buffer texel 存鼠标 quaternion。学习重点是局部坐标稳定、材质参数随距离返回、前后遮挡层，以及运行/授权边界。
+
+### 7. 短片工程：一份状态同步镜头、画面和声音
+
+代表案例：[`[SH16B] Mach 1`](../../../deep-generated/shaders/MttGz4-_SH16B_Mach_1.md)。
+
+Mach 1 不是车辆模型教程，而是 shader 内短片工程。`GetSceneState` 同步车辆速度、喷射器、尾尘、相机、FOV、抖动和 Sound pass 参数；后续 buffer 做 reprojection、motion blur、DOF、bloom，Image 再合成蓝图过场和最终调色。读这一路要先画时间轴和 pass 图，再看某个局部材质。大型短片的关键是同一份状态驱动画面与声音，避免各层漂移。
+
+### 8. 行星/飞行/VR：状态结构和资源缓存比单帧更重要
+
+代表案例：[`Space Glider 2020 VR`](../../../deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md)。
+
+这类工程有飞行器、行星、轨道、大气、地形、输入、HMD 和调试模式。`VehicleState`、`PlanetState`、Kepler 轨道和 Buffer A 状态机是入口；地形、大气、云层和 volume 噪声缓存是资源层；Image/VR/座舱/夜视才是 present 层。默认单帧不能代表自由飞行、起点选择、地图模式或 VR 体验，前端必须提供状态 buffer 和资源缓存视图。
+
+### 9. Portal / 非欧拓扑：空间连接关系就是场景结构
+
+代表案例：[`Non-Euclidean world`](../../../deep-generated/shaders/WsXcWn-Non-Euclidean_world.md)。
+
+这里的“非欧”来自离散 face graph 和 portal transition，不是连续曲率物理模拟。`castRay()` 和 `navigate()` 必须共享同一套 face 跳转规则，才能保证相机和渲染射线处在同一个空间里。学习时先画 face graph 和状态转移，再看柱子、拱门、水面和 SSAO/outline 后处理。
+
+### 10. 综合自然渲染工程：多技术块必须能单独调试
+
+代表案例：[`Enscape Cube`](../../../deep-generated/shaders/4dSBDt-Enscape_Cube.md)。
+
+这类案例把海面、体积云、SDF 物体、反射折射、泡沫、bloom、ACES、TAA 接成一个完整户外画面。学习价值在分层：Buffer A 主渲染，Buffer B bloom/曝光，Buffer C YCoCg TAA，Image 色差/暗角。黑屏或编译失败时，应该按 pass 拆：先看 Buffer A，再看 volume/`textureLod`，最后恢复 TAA 历史。它不是单一海面 shader，也不是单一云 shader。
+
+### 判别边界
+
+壮观画面不等于大型场景组织。单个海面、单朵云、单个分形或单个角色，如果主要靠一个公式或一个循环成立，应回到对应技术簇。反过来，最终截图很弱的复杂工程也可能非常有学习价值，只要它有清晰的状态、资源、对象、相机或 pass 分层。大型场景的教学产物应该能回答：场景由哪些语义模块组成，哪些模块是 proxy，材质 ID 如何流动，镜头如何遮蔽限制，前端能打开哪些调试层。
+
 ## 最小案例
 
 ### #436 Green Field Diorama
