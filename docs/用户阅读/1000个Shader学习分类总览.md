@@ -1,6 +1,6 @@
 # 1000 个 Shader 学习分类总览
 
-生成时间：2026-07-13T09:56:27.339Z
+生成时间：2026-07-13T09:59:16.083Z
 
 这份文档是给人看的单文件学习分类一览。每个 shader 只出现一次，按“学习阶段 -> 学习章节 -> shader”组织；它比按热度排序的附录更适合检查分类是否合理。
 
@@ -726,8 +726,8 @@
 |---:|---|---|---|---|---:|---|---|
 | 3 | Clouds | 基于 fbm 密度场的体积云 raymarcher | 3/核心/94 | 自然与环境/天空与大气/云层_云海 | 11 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XslGRr-Clouds.md) |
 | 4 | Protean clouds | 完全程序化的三维体积云/星云 shader | 4/进阶/91 | 宇宙与科幻/能量场_激光_等离子 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3l23Rh-Protean_clouds.md) |
-| 42 | Cloud Ten | 低空穿越云海的体积云 shader | 4/核心/90 | 图像后处理/水彩_素描_风格化 | 9 | P2:人工分类理由偏薄；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtS3DD-Cloud_Ten.md) |
-| 47 | VolumetricIntegration | 参与介质体积积分教学 shader | 3/教程/96 | 宇宙与科幻/能量场_激光_等离子 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlBSRz-VolumetricIntegration.md) |
+| 42 | Cloud Ten | 低空穿越云海的体积云 shader | 4/核心/90 | 自然与环境/天空与大气/云层_云海 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtS3DD-Cloud_Ten.md) |
+| 47 | VolumetricIntegration | 参与介质体积积分教学 shader | 3/教程/96 | UI_游戏_教学/教程_技法图鉴 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlBSRz-VolumetricIntegration.md) |
 | 62 | Ether | 极简体积距离场练习 | 3/案例/84 | 宇宙与科幻/能量场_激光_等离子 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsjSW3-Ether.md) |
 | 74 | Xyptonjtroz | 外星尘雾地表场景 | 4/案例/87 | 自然与环境/地形/沙漠_荒原 | 10 | P3:视觉主分类低置信度；P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ts3z2-Xyptonjtroz.md) |
 | 87 | Volumetric lighting | 体积数据光照实验 | 5/进阶/86 | 宇宙与科幻/星云 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tdjBR1-Volumetric_lighting.md) |
@@ -735,7 +735,7 @@
 | 121 | Atmospheric Scattering Sample | 大气散射教学样本 | 4/教程/94 | 自然与环境/天空与大气/大气散射 | 4 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lslXDr-Atmospheric_Scattering_Sample.md) |
 | 130 | STELLAR CLOUDS | 这是一个高质量体积星云 raymarch 案例 | 5/进阶/92 | 宇宙与科幻/星云 | 16 | P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/DtdSz7-STELLAR_CLOUDS.md) |
 | 164 | jetstream | 圆柱壳体积云隧道 shader | 4/核心/89 | 宇宙与科幻/能量场_激光_等离子 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlsGRs-jetstream.md) |
-| 219 | Storm | 基于体积 raymarch 的风暴云 shader | 4/核心/91 | 抽象与图案/几何阵列 | 9 | P2:视觉主分类低置信度；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xd23zh-Storm.md) |
+| 219 | Storm | 基于体积 raymarch 的风暴云 shader | 4/核心/91 | 自然与环境/天空与大气/云层_云海 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xd23zh-Storm.md) |
 | 243 | attic | 阁楼体积光场景 shader | 4/核心/91 | 材质与物体/建筑_城市_室内 | 8 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mdl3Rr-attic.md) |
 | 245 | textured ellipsoids | 当前截图是渐变天空中的一团柔软灰白椭球云状物 | 3/教程/90 | 自然与环境/天空与大气/云层_云海 | 12 | P3:视觉主分类低置信度；P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsfXW8-textured_ellipsoids.md) |
 | 268 | doski canady | 球形大气散射和反射云海 shader | 4/核心/92 | 自然与环境/天空与大气/云层_云海 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldS3Wm-doski_canady.md) |
@@ -755,22 +755,22 @@
 | 551 | Volume raycasting | 基础体积 raycasting 示例 | 2/教程/95 | 自然与环境/天空与大气/云层_云海 | 5 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lss3zr-Volume_raycasting.md) |
 | 583 | Horizon Clouds | 地平线体积云 raymarch shader | 3/教程/92 | 自然与环境/天空与大气/云层_云海 | 13 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtBXDw-Horizon_Clouds.md) |
 | 612 | Postcard | 动态云层明信片风景 | 4/核心/91 | 自然与环境/地形/山脉_峡谷 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdBSWd-Postcard.md) |
-| 633 | Single Scattering | 均匀介质单次散射教学 shader | 4/教程/94 | 材质与物体/金属_PBR 材质 | 13 | P2:教程角色与难度冲突；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltj3zW-Single_Scattering.md) |
+| 633 | Single Scattering | 均匀介质单次散射教学 shader | 4/进阶/94 | UI_游戏_教学/教程_技法图鉴 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltj3zW-Single_Scattering.md) |
 | 644 | Atmospheric scattering explained | MIT 许可的大气散射教学 shader | 4/教程/96 | 自然与环境/天空与大气/大气散射 | 6 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wlBXWK-Atmospheric_scattering_explained.md) |
 | 651 | smoke columns | 体积烟柱 raymarch shader | 3/核心/90 | 自然与环境/天空与大气/雾_烟霾 | 10 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdjGWc-smoke_columns.md) |
-| 658 | Volumetric Raymarching Sample | 多点光体积 raymarch 教学 shader | 4/教程/94 | 抽象与图案/噪声纹理 | 8 | P2:视觉主分类低置信度；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tsScDG-Volumetric_Raymarching_Sample.md) |
+| 658 | Volumetric Raymarching Sample | 多点光体积 raymarch 教学 shader | 4/进阶/94 | UI_游戏_教学/教程_技法图鉴 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tsScDG-Volumetric_Raymarching_Sample.md) |
 | 662 | Production Sky Rendering | Hillaire 2020 风格生产天空 LUT shader | 5/参考/96 | 自然与环境/天空与大气/大气散射 | 7 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/slSXRW-Production_Sky_Rendering.md) |
 | 689 | Overcast Cloud | Overcast Cloud 可作为“高成本大气云层镜头”的综合案例 | 5/封顶/96 | 自然与环境/天空与大气/大气散射 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tl33Rn-Overcast_Cloud.md) |
 | 707 | Real time PBR Volumetric Clouds | 实时体积云学习案例 | 4/教程/95 | 自然与环境/天空与大气/云层_云海 | 14 | P2:教程角色与难度冲突；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MstBWs-Real_time_PBR_Volumetric_Clouds.md) |
 | 735 | Another Cloudy Tunnel 2 | 基于噪声纹理的体积云隧道样本 | 3/核心/90 | 自然与环境/天空与大气/云层_云海 | 9 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlSSzV-Another_Cloudy_Tunnel_2.md) |
 | 759 | Fast Atmosphere | 面向实时用途的半物理大气散射 shader | 5/参考/98 | 自然与环境/天空与大气/大气散射 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lcfSRl-Fast_Atmosphere.md) |
-| 770 | VOLUMETRIC CLOUD | 教学价值很高的体积云实现 | 5/教程/97 | 自然与环境/天空与大气/云层_云海 | 15 | P3:视觉主分类低置信度；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3sffzj-VOLUMETRIC_CLOUD.md) |
+| 770 | VOLUMETRIC CLOUD | 教学价值很高的体积云实现 | 5/参考/97 | 自然与环境/天空与大气/云层_云海 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3sffzj-VOLUMETRIC_CLOUD.md) |
 | 796 | hypertexture - trabeculum 2 | 纯程序 hypertexture 体积 shader | 3/核心/91 | 材质与物体/布料_织物_软体 | 10 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MlB3Wt-hypertexture_-_trabeculum_2.md) |
-| 807 | Equi-Angular Sampling | 参与介质重要性采样教学 shader | 4/教程/96 | UI_游戏_教学/教程_技法图鉴 | 14 | P2:教程角色与难度冲突；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xdf3zB-Equi-Angular_Sampling.md) |
+| 807 | Equi-Angular Sampling | 参与介质重要性采样教学 shader | 4/进阶/96 | UI_游戏_教学/教程_技法图鉴 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xdf3zB-Equi-Angular_Sampling.md) |
 | 812 | Volumetric Overcast Clouds | 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区 | 4/教程/94 | 自然与环境/天空与大气/云层_云海 | 8 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xttcz2-Volumetric_Overcast_Clouds.md) |
 | 887 | Fur Distance Field | SDF 表面毛发壳 shader | 3/核心/89 | 自然与环境/天空与大气/雾_烟霾 | 10 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsfSR8-Fur_Distance_Field.md) |
 | 889 | Sky001 | 单 pass 体积云入门 shader | 3/核心/90 | 自然与环境/地形/山脉_峡谷 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsVGz3-Sky001_.md) |
-| 912 | Volumetric cloud | 球形包围体内的体积云 raymarch shader | 4/教程/96 | 自然与环境/天空与大气/云层_云海 | 10 | P3:视觉主分类低置信度；P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ldGRf-Volumetric_cloud.md) |
+| 912 | Volumetric cloud | 球形包围体内的体积云 raymarch shader | 4/进阶/96 | 自然与环境/天空与大气/云层_云海 | 10 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ldGRf-Volumetric_cloud.md) |
 | 991 | Fur Space 3 | 用重复横截面和半透明累积构造的空间光丝 shader | 1/案例/82 | 宇宙与科幻/能量场_激光_等离子 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ddSDS-Fur_Space_3.md) |
 | 1000 | Nox | 单 pass 短代码月夜云雾 shader | 3/教程/92 | 宇宙与科幻/行星_卫星 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WfKGRD-Nox.md) |
 

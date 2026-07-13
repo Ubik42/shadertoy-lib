@@ -462,7 +462,7 @@
       "difficulty": 4,
       "role": "core",
       "priority": 90,
-      "reasons": ["单 pass 体积云、云层高度、廉价阴影和飞行镜头的完整样本"],
+      "reasons": ["云海飞行镜头核心样本", "单 pass 中把云层高度边界、入口查找、局部体积积分、廉价光向阴影、路径相机和 lens flare 组合起来，适合学习低空穿云构图"],
       "review_status": "manual_deep_read"
     },
     {
@@ -6961,9 +6961,9 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "secondary_chapters": ["material.normals-shadows-ao", "geometry.ray-setup-intersections", "material.pbr-brdf"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
-      "reasons": ["均匀介质单次散射", "equiangular sampling 估计小光源附近体积散射，并和球光 BRDF 直接光采样合成"],
+      "reasons": ["均匀介质单次散射进阶样本", "equiangular sampling 估计小光源附近体积散射，并和球形光源 solid-angle 采样、BRDF 直接光、AA/DOF/运动模糊多样本框架合成"],
       "review_status": "manual_deep_read"
     },
     {
@@ -7236,9 +7236,9 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "secondary_chapters": ["material.normals-shadows-ao", "geometry.sdf-primitives-composition"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
-      "reasons": ["多点光体积 raymarch 教学", "先求 opaque depth，再在其前方积分 SDF 雾体，并对每个采样点估计彩色点光可见性"],
+      "reasons": ["多点光体积 raymarch 进阶骨架", "先求 opaque depth，再在其前方积分 SDF 雾体；每个采样点朝彩色点光做 visibility marching，适合学习体积与不透明几何共存的成本结构"],
       "review_status": "manual_deep_read"
     },
     {
@@ -8468,9 +8468,9 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "secondary_chapters": ["systems.multipass-feedback", "foundation.hash-random-noise", "material.postprocess-color"],
       "difficulty": 5,
-      "role": "tutorial",
+      "role": "reference",
       "priority": 97,
-      "reasons": ["完整教学型体积云 atlas 管线", "Buffer A 生成 Perlin-Worley 3D 噪声 atlas，C 管云分布，B 管相机状态，Image 做 primary/light ray、Beer-Lambert、HG 和 blue-noise 抖动"],
+      "reasons": ["完整体积云 atlas 管线参考", "Buffer A 生成 Perlin-Worley 3D 噪声 atlas，C 管云分布，B 管相机状态，Image 做 primary/light ray、Beer-Lambert、HG、powder effect 和 blue-noise 抖动，是单朵云管线的高阶参考"],
       "review_status": "manual_deep_read"
     },
     {
@@ -8875,9 +8875,9 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "secondary_chapters": ["material.pbr-brdf", "foundation.reading-debugging"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
-      "reasons": ["参与介质 equi-angular sampling 教学", "同一雾状场景左右分屏对比指数介质采样和点光等角采样，采样函数同时返回 dist/pdf 便于理解估计器"],
+      "reasons": ["参与介质 equi-angular sampling 进阶样本", "同一雾状场景左右分屏对比指数介质采样和点光等角采样；采样函数返回 dist/pdf，核心学习点是体积估计器和 PDF，而不是美术云形"],
       "review_status": "manual_deep_read"
     },
     {
@@ -10030,9 +10030,9 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "secondary_chapters": ["foundation.hash-random-noise", "systems.shader-app-game-ui", "systems.texture-media"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
-      "reasons": ["球形包围体体积云", "RaySphereIntersect 限定步进区间，VolumetricCloud/SpiralNoiseC/HGPhase/BeerLaw/PowderEff 形成实时云散射标准组合"],
+      "reasons": ["球形包围体单体云进阶样本", "RaySphereIntersect 限定步进区间，VolumetricCloud/SpiralNoiseC/HGPhase/BeerLaw/PowderEff 形成实时云散射标准组合，适合作为复杂云海前的单体云模板"],
       "review_status": "manual_deep_read"
     },
     {

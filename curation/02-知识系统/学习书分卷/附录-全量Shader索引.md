@@ -636,7 +636,7 @@
 | 630 | 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 94 | [doc](../../01-深读源文档/逐篇分析/lslXW8-2D_Vector_Graphics_Library.md) |
 | 631 | [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader | 复刻、致敬、完整 demo 与工程案例 | 5 | capstone | 94 | [doc](../../01-深读源文档/逐篇分析/ltlXzl-_SIG15_Fight_Club_End_Scene.md) |
 | 632 | Electro / 横向电弧 glow shader | 火焰、极光、闪电、等离子与能量线 | 2 | tutorial | 90 | [doc](../../01-深读源文档/逐篇分析/4scGWj-Electro.md) |
-| 633 | Single Scattering / 均匀介质单次散射教学 shader | 云、雾、烟与体积积分 | 4 | tutorial | 94 | [doc](../../01-深读源文档/逐篇分析/ltj3zW-Single_Scattering.md) |
+| 633 | Single Scattering / 均匀介质单次散射教学 shader | 云、雾、烟与体积积分 | 4 | advanced | 94 | [doc](../../01-深读源文档/逐篇分析/ltj3zW-Single_Scattering.md) |
 | 634 | Rorschach test / 镜像阈值噪声生成墨迹图案的 shader | Hash、随机、噪声与 fBM | 2 | tutorial | 89 | [doc](../../01-深读源文档/逐篇分析/Md33zB-Rorschach_test.md) |
 | 635 | Alien cocoons / 外星生物茧 raymarch shader | 半透明、次表面散射与有机材质 | 4 | core | 91 | [doc](../../01-深读源文档/逐篇分析/MsdGz2-Alien_cocoons.md) |
 | 636 | Weaved 3D Truchet / 三维交织 Truchet 管线 shader | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 91 | [doc](../../01-深读源文档/逐篇分析/4lSBzm-Weaved_3D_Truchet.md) |
@@ -661,7 +661,7 @@
 | 655 | Radiolarian #3 / 二十面体折叠的放射虫 SDF shader | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 91 | [doc](../../01-深读源文档/逐篇分析/4sdGzs-Radiolarian_3.md) |
 | 656 | Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader | PBR、BRDF、粗糙度与金属度 | 5 | reference | 97 | [doc](../../01-深读源文档/逐篇分析/Dtl3WS-Path_Tracing_Disney_BSDF_.md) |
 | 657 | Straight Flagstone Tiles / 非对称矩形石板 tiling shader | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 92 | [doc](../../01-深读源文档/逐篇分析/7tKGRc-Straight_Flagstone_Tiles.md) |
-| 658 | Volumetric Raymarching Sample / 多点光体积 raymarch 教学 shader | 云、雾、烟与体积积分 | 4 | tutorial | 94 | [doc](../../01-深读源文档/逐篇分析/tsScDG-Volumetric_Raymarching_Sample.md) |
+| 658 | Volumetric Raymarching Sample / 多点光体积 raymarch 教学 shader | 云、雾、烟与体积积分 | 4 | advanced | 94 | [doc](../../01-深读源文档/逐篇分析/tsScDG-Volumetric_Raymarching_Sample.md) |
 | 659 | Extruded Truchet Pattern / 挤出式 Truchet SDF shader | SDF 基元、布尔组合与 Raymarching | 3 | core | 90 | [doc](../../01-深读源文档/逐篇分析/ttVBzd-Extruded_Truchet_Pattern.md) |
 | 660 | Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader | 水体与海面 | 5 | reference | 94 | [doc](../../01-深读源文档/逐篇分析/wl3czN-Day_at_the_Lake.md) |
 | 661 | International Shipping / CC0 折纸船水面 heightmap shader | 水体与海面 | 5 | reference | 94 | [doc](../../01-深读源文档/逐篇分析/tlXyzr-International_Shipping.md) |
@@ -773,7 +773,7 @@
 | 767 | Fluid solver / 压缩到单 buffer 的流体模拟参考 | 流体、粒子、反应扩散与元胞自动机 | 3 | tutorial | 94 | [doc](../../01-深读源文档/逐篇分析/XlsBDf-Fluid_solver.md) |
 | 768 | Flame in the wind / 低成本程序火焰 shader | 火焰、极光、闪电、等离子与能量线 | 2 | case-study | 88 | [doc](../../01-深读源文档/逐篇分析/4tXXRn-Flame_in_the_wind.md) |
 | 769 | Gravitational waves / 把水波反馈用于引力波视觉化的 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 92 | [doc](../../01-深读源文档/逐篇分析/ldy3zK-Gravitational_waves.md) |
-| 770 | VOLUMETRIC CLOUD / 教学价值很高的体积云实现 | 云、雾、烟与体积积分 | 5 | tutorial | 97 | [doc](../../01-深读源文档/逐篇分析/3sffzj-VOLUMETRIC_CLOUD.md) |
+| 770 | VOLUMETRIC CLOUD / 教学价值很高的体积云实现 | 云、雾、烟与体积积分 | 5 | reference | 97 | [doc](../../01-深读源文档/逐篇分析/3sffzj-VOLUMETRIC_CLOUD.md) |
 | 771 | Mountains & Lakes / “可看见边界的水文模拟 diorama” | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../01-深读源文档/逐篇分析/7tSSDD-Mountains_Lakes.md) |
 | 772 | UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader | Shader 内应用、小游戏、GUI 与文字系统 | 4 | core | 92 | [doc](../../01-深读源文档/逐篇分析/7t3fzs-UI_Test_4.md) |
 | 773 | grass field with blades / SDF 独立草叶草场 | 地形、山谷、沙漠与自然场景 | 5 | reference | 95 | [doc](../../01-深读源文档/逐篇分析/dd2cWh-grass_field_with_blades.md) |
@@ -810,7 +810,7 @@
 | 804 | RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架 | SDF 基元、布尔组合与 Raymarching | 1 | tutorial | 98 | [doc](../../01-深读源文档/逐篇分析/WtGXDD-RayMarching_starting_point.md) |
 | 805 | Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 95 | [doc](../../01-深读源文档/逐篇分析/tlX3zs-Lattice_Reaction.md) |
 | 806 | Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化 | 音频、鼠标、键盘与交互控制 | 4 | core | 92 | [doc](../../01-深读源文档/逐篇分析/lds3zr-Ribbons.md) |
-| 807 | Equi-Angular Sampling / 参与介质重要性采样教学 shader | 云、雾、烟与体积积分 | 4 | tutorial | 96 | [doc](../../01-深读源文档/逐篇分析/Xdf3zB-Equi-Angular_Sampling.md) |
+| 807 | Equi-Angular Sampling / 参与介质重要性采样教学 shader | 云、雾、烟与体积积分 | 4 | advanced | 96 | [doc](../../01-深读源文档/逐篇分析/Xdf3zB-Equi-Angular_Sampling.md) |
 | 808 | Voronoi - metrics / 展示 Voronoi 距离度量影响的基础 shader | Hash、随机、噪声与 fBM | 1 | tutorial | 92 | [doc](../../01-深读源文档/逐篇分析/MdSGRc-Voronoi_-_metrics.md) |
 | 809 | runes / 程序符文生成 shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | case-study | 88 | [doc](../../01-深读源文档/逐篇分析/MsXSRn-runes.md) |
 | 810 | Terrain Tubes / “高度场地形 + SDF 管道”的完整场景 shader | 地形、山谷、沙漠与自然场景 | 4 | core | 90 | [doc](../../01-深读源文档/逐篇分析/4sjXzG-Terrain_Tubes.md) |
@@ -915,7 +915,7 @@
 | 909 | Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader | SDF 基元、布尔组合与 Raymarching | 3 | core | 89 | [doc](../../01-深读源文档/逐篇分析/XtX3R2-Page_Curl_Effect_on_Ball.md) |
 | 910 | Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 86 | [doc](../../01-深读源文档/逐篇分析/4t3SzN-Iterations_-_inversion_2.md) |
 | 911 | Where the River Goes (+ PostFX) / 程序化河流漫游场景 | 水体与海面 | 5 | reference | 97 | [doc](../../01-深读源文档/逐篇分析/XdG3zd-Where_the_River_Goes_PostFX_.md) |
-| 912 | Volumetric cloud / 球形包围体内的体积云 raymarch shader | 云、雾、烟与体积积分 | 4 | tutorial | 96 | [doc](../../01-深读源文档/逐篇分析/4ldGRf-Volumetric_cloud.md) |
+| 912 | Volumetric cloud / 球形包围体内的体积云 raymarch shader | 云、雾、烟与体积积分 | 4 | advanced | 96 | [doc](../../01-深读源文档/逐篇分析/4ldGRf-Volumetric_cloud.md) |
 | 913 | desert / 轻量沙丘高度场 shader | 地形、山谷、沙漠与自然场景 | 2 | core | 88 | [doc](../../01-深读源文档/逐篇分析/ltcGDl-desert.md) |
 | 914 | yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个交互式多面体编织链 SD... | SDF 基元、布尔组合与 Raymarching | 3 | core | 88 | [doc](../../01-深读源文档/逐篇分析/X3GGW3-yoke_-_mouse.md) |
 | 915 | HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader | 空间重复、镜像、折叠与分形距离估计 | 5 | reference | 94 | [doc](../../01-深读源文档/逐篇分析/fdGfW1-HardSurface_Sphere_2_.md) |

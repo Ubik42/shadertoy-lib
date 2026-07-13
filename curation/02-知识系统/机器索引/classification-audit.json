@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T09:56:27.354Z",
+  "generated_at": "2026-07-13T09:59:16.096Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -9,13 +9,13 @@
   },
   "total": 1000,
   "issue_counts": {
-    "thin-manual-reason": 48,
-    "low-visual-confidence": 242,
+    "thin-manual-reason": 47,
+    "low-visual-confidence": 238,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74,
-    "learning-visual-hard-mismatch": 48,
-    "tutorial-too-hard": 38
+    "learning-visual-hard-mismatch": 43,
+    "tutorial-too-hard": 33
   },
   "records": [
     {
@@ -924,26 +924,13 @@
       "name": "Cloud Ten",
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P2",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "云雾体积章节通常应落在天空大气、烟雾、星云或体积视觉类。 当前视觉主类：主分类/图像后处理/水彩_素描_风格化"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 43,
@@ -1028,7 +1015,7 @@
       "name": "VolumetricIntegration",
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
@@ -2184,7 +2171,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "云雾体积章节通常应落在天空大气、烟雾、星云或体积视觉类。 当前视觉主类：主分类/抽象与图案/流线_场线"
+          "detail": "云雾体积章节通常应落在天空大气、烟雾、星云、体积或教学技法视觉类。 当前视觉主类：主分类/抽象与图案/流线_场线"
         }
       ]
     },
@@ -4106,26 +4093,13 @@
       "name": "Storm",
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "云雾体积章节通常应落在天空大气、烟雾、星云或体积视觉类。 当前视觉主类：主分类/抽象与图案/几何阵列"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 220,
@@ -4561,7 +4535,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "云雾体积章节通常应落在天空大气、烟雾、星云或体积视觉类。 当前视觉主类：主分类/材质与物体/建筑_城市_室内"
+          "detail": "云雾体积章节通常应落在天空大气、烟雾、星云、体积或教学技法视觉类。 当前视觉主类：主分类/材质与物体/建筑_城市_室内"
         }
       ]
     },
@@ -11670,26 +11644,13 @@
       "name": "Single Scattering",
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "云雾体积章节通常应落在天空大气、烟雾、星云或体积视觉类。 当前视觉主类：主分类/材质与物体/金属_PBR 材质"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 634,
@@ -12123,32 +12084,13 @@
       "name": "Volumetric Raymarching Sample",
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
-      "visual_category": "主分类/抽象与图案/噪声纹理",
-      "visual_confidence": 0.68,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.68，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "云雾体积章节通常应落在天空大气、烟雾、星云或体积视觉类。 当前视觉主类：主分类/抽象与图案/噪声纹理"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 659,
@@ -14155,24 +14097,12 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
       "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_confidence": 0.95,
       "difficulty": 5,
-      "role": "tutorial",
+      "role": "reference",
       "priority": 97,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 5，需要确认是教程入口还是进阶课件。"
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
@@ -14658,7 +14588,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "云雾体积章节通常应落在天空大气、烟雾、星云或体积视觉类。 当前视觉主类：主分类/材质与物体/布料_织物_软体"
+          "detail": "云雾体积章节通常应落在天空大气、烟雾、星云、体积或教学技法视觉类。 当前视觉主类：主分类/材质与物体/布料_织物_软体"
         }
       ]
     },
@@ -14846,27 +14776,15 @@
       "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
           "title": "技术标签过载",
           "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "云雾体积章节通常应落在天空大气、烟雾、星云或体积视觉类。 当前视觉主类：主分类/UI_游戏_教学/教程_技法图鉴"
         }
       ]
     },
@@ -16660,29 +16578,17 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
       "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "preview_capability": "visual-only",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        },
         {
           "code": "high-priority-runtime-risk",
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 96，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
         }
       ]
     },

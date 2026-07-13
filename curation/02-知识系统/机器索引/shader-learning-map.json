@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T09:55:57.127Z",
+  "generated_at": "2026-07-13T09:59:09.393Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -5609,7 +5609,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -5625,6 +5625,26 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -5646,36 +5666,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -5684,10 +5674,21 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 8,
+            "reason": "构图风格 topic"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 22,
+            "reason": "文本强调风格化"
           }
         ],
         "manual_reasons": [
-          "单 pass 体积云、云层高度、廉价阴影和飞行镜头的完整样本"
+          "云海飞行镜头核心样本",
+          "单 pass 中把云层高度边界、入口查找、局部体积积分、廉价光向阴影、路径相机和 lens flare 组合起来，适合学习低空穿云构图"
         ],
         "summary_excerpt": "一个低空穿越云海的体积云 shader。它用 fbm 和正弦扰动定义云层密度，通过先粗略 march 再体积积分的方式渲染云体，并加入沿光方向的廉价阴影、路径相机和镜头眩光。适合学习单 pass 体积云、云层高度场和风格化飞行镜头。"
       }
@@ -6278,7 +6279,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/曲线_线段距离",
@@ -6342,19 +6343,19 @@
             "reason": "技术是后处理"
           },
           {
-            "chapter": "natural.fire-energy",
-            "score": 4,
-            "reason": "发光介质邻近 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 20,
-            "reason": "主分类是能量/等离子"
-          },
-          {
             "chapter": "geometry.ray-setup-intersections",
             "score": 4,
             "reason": "三维射线 topic"
+          },
+          {
+            "chapter": "geometry.ray-setup-intersections",
+            "score": 18,
+            "reason": "技术是解析几何求交"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "纹理/媒体 topic"
           }
         ],
         "manual_reasons": [
@@ -29709,7 +29710,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -29757,6 +29758,11 @@
           },
           {
             "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
             "score": 16,
             "reason": "技术是体积渲染"
           },
@@ -29779,11 +29785,6 @@
             "chapter": "foundation.coordinates-color",
             "score": 30,
             "reason": "文本强调调色/颜色函数"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
           }
         ],
         "manual_reasons": [
@@ -85681,7 +85682,7 @@
         "PBR、BRDF、粗糙度与金属度"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "why_learn": "Single Scattering 是一个均匀介质单次散射教学 shader。它在一个含球体、地面和两个球形光源的场景中，用 equiangular sampling 估计沿视线的体积散射，同时对表面做直接光 BRDF 采样，并通过多样本累积实现景深和运动模糊。适合学习体积采样和小光源附近的散射降噪思路。",
       "key_takeaways": [
@@ -85700,7 +85701,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/音视频与输入/纹理采样",
@@ -85746,26 +85747,6 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "material.pbr-brdf",
-            "score": 5,
-            "reason": "真实感渲染 topic"
-          },
-          {
-            "chapter": "material.pbr-brdf",
-            "score": 18,
-            "reason": "主分类是 PBR/金属材质"
-          },
-          {
-            "chapter": "material.pbr-brdf",
-            "score": 22,
-            "reason": "技术是 PBR/BRDF"
-          },
-          {
-            "chapter": "material.pbr-brdf",
-            "score": 18,
-            "reason": "文本强调 PBR/BRDF"
-          },
-          {
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
@@ -85779,11 +85760,31 @@
             "chapter": "systems.simulation-fluid-particles",
             "score": 18,
             "reason": "文本强调模拟系统"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
+            "chapter": "material.pbr-brdf",
+            "score": 5,
+            "reason": "真实感渲染 topic"
           }
         ],
         "manual_reasons": [
-          "均匀介质单次散射",
-          "equiangular sampling 估计小光源附近体积散射，并和球光 BRDF 直接光采样合成"
+          "均匀介质单次散射进阶样本",
+          "equiangular sampling 估计小光源附近体积散射，并和球形光源 solid-angle 采样、BRDF 直接光、AA/DOF/运动模糊多样本框架合成"
         ],
         "summary_excerpt": "Single Scattering 是一个均匀介质单次散射教学 shader。它在一个含球体、地面和两个球形光源的场景中，用 equiangular sampling 估计沿视线的体积散射，同时对表面做直接光 BRDF 采样，并通过多样本累积实现景深和运动模糊。适合学习体积采样和小光源附近的散射降噪思路。"
       }
@@ -89050,7 +89051,7 @@
         "SDF 基元、布尔组合与 Raymarching"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "why_learn": "多点光体积 raymarch 教学 shader。它用 SDF 球体和平滑并集定义烟雾体积，用 fbm 扰动密度边界，在 opaque scene 深度前方做 Beer-Lambert 积分，并为每个采样点朝彩色点光二次 marching 估计体积遮挡。",
       "key_takeaways": [
@@ -89069,7 +89070,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -89125,6 +89126,16 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
+          },
+          {
             "chapter": "geometry.ray-setup-intersections",
             "score": 4,
             "reason": "三维射线 topic"
@@ -89133,21 +89144,11 @@
             "chapter": "geometry.ray-setup-intersections",
             "score": 18,
             "reason": "技术是解析几何求交"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 4,
-            "reason": "交互 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
           }
         ],
         "manual_reasons": [
-          "多点光体积 raymarch 教学",
-          "先求 opaque depth，再在其前方积分 SDF 雾体，并对每个采样点估计彩色点光可见性"
+          "多点光体积 raymarch 进阶骨架",
+          "先求 opaque depth，再在其前方积分 SDF 雾体；每个采样点朝彩色点光做 visibility marching，适合学习体积与不透明几何共存的成本结构"
         ],
         "summary_excerpt": "多点光体积 raymarch 教学 shader。它用 SDF 球体和平滑并集定义烟雾体积，用 fbm 扰动密度边界，在 opaque scene 深度前方做 Beer-Lambert 积分，并为每个采样点朝彩色点光二次 marching 估计体积遮挡。"
       }
@@ -104564,7 +104565,7 @@
         "Bloom、景深、运动模糊、色调映射与风格化后期"
       ],
       "difficulty": 5,
-      "role": "tutorial",
+      "role": "reference",
       "priority": 97,
       "why_learn": "一个教学价值很高的体积云实现。它先在 Buffer A 生成可插值的 Perlin-Worley 3D 噪声 atlas，用 Buffer C 做云分布图、Buffer B 管相机状态，再在 Image pass 中对云 AABB 做密度积分、太阳方向遮挡、Beer-Lambert 衰减、HG 相位和 blue-noise 抖动。",
       "key_takeaways": [
@@ -104667,8 +104668,8 @@
           }
         ],
         "manual_reasons": [
-          "完整教学型体积云 atlas 管线",
-          "Buffer A 生成 Perlin-Worley 3D 噪声 atlas，C 管云分布，B 管相机状态，Image 做 primary/light ray、Beer-Lambert、HG 和 blue-noise 抖动"
+          "完整体积云 atlas 管线参考",
+          "Buffer A 生成 Perlin-Worley 3D 噪声 atlas，C 管云分布，B 管相机状态，Image 做 primary/light ray、Beer-Lambert、HG、powder effect 和 blue-noise 抖动，是单朵云管线的高阶参考"
         ],
         "summary_excerpt": "一个教学价值很高的体积云实现。它先在 Buffer A 生成可插值的 Perlin-Worley 3D 噪声 atlas，用 Buffer C 做云分布图、Buffer B 管相机状态，再在 Image pass 中对云 AABB 做密度积分、太阳方向遮挡、Beer-Lambert 衰减、HG 相位和 blue-noise 抖动。"
       }
@@ -109642,7 +109643,7 @@
         "读 ShaderToy 工程、拆函数与调试"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "why_learn": "Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在同一个雾状球体场景中用红线分出左右两半，左侧按介质散射距离采样，右侧按点光的等角采样，直观展示 equi-angular sampling 在点光附近能降低噪声。知识库中它应作为 volume/path tracing sampling 的算法样本，而不是视觉参考为…",
       "key_takeaways": [
@@ -109744,8 +109745,8 @@
           }
         ],
         "manual_reasons": [
-          "参与介质 equi-angular sampling 教学",
-          "同一雾状场景左右分屏对比指数介质采样和点光等角采样，采样函数同时返回 dist/pdf 便于理解估计器"
+          "参与介质 equi-angular sampling 进阶样本",
+          "同一雾状场景左右分屏对比指数介质采样和点光等角采样；采样函数返回 dist/pdf，核心学习点是体积估计器和 PDF，而不是美术云形"
         ],
         "summary_excerpt": "Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在同一个雾状球体场景中用红线分出左右两半，左侧按介质散射距离采样，右侧按点光的等角采样，直观展示 equi-angular sampling 在点光附近能降低噪声。知识库中它应作为 volume/path tracing sampling 的算法样本，而不是视觉参考为主的 shader。 在学习地图里，它适合作为“采样 PDF 改变画面噪声”的入门案例。许多体积渲染教程会直接讲相函数、体密度和多重散射，但这篇更聚焦一个非常具体的问题：当体积光主要来自一个点光源时，沿射线均匀/指数采样并不一定把样本放到高贡献区域，等角采样能更聪明地分配样本。"
       }
@@ -124100,7 +124101,7 @@
         "纹理、Cubemap、视频与外部媒体"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "why_learn": "一个球形包围体内的体积云 raymarch shader。密度由 sphere SDF + spiral/ridged noise 生成，光照用 HG phase、Beer-Lambert 和 powder effect 组合出柔软云边。",
       "key_takeaways": [
@@ -124198,8 +124199,8 @@
           }
         ],
         "manual_reasons": [
-          "球形包围体体积云",
-          "RaySphereIntersect 限定步进区间，VolumetricCloud/SpiralNoiseC/HGPhase/BeerLaw/PowderEff 形成实时云散射标准组合"
+          "球形包围体单体云进阶样本",
+          "RaySphereIntersect 限定步进区间，VolumetricCloud/SpiralNoiseC/HGPhase/BeerLaw/PowderEff 形成实时云散射标准组合，适合作为复杂云海前的单体云模板"
         ],
         "summary_excerpt": "一个球形包围体内的体积云 raymarch shader。密度由 sphere SDF + spiral/ridged noise 生成，光照用 HG phase、Beer-Lambert 和 powder effect 组合出柔软云边。"
       }
