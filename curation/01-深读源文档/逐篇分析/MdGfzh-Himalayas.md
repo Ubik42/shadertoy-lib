@@ -20,13 +20,96 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_4_terrain_cloud_reprojection_p
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
 这是大型多 pass 场景。Buffer A/B 预生成云形状 lookup：A 是云基础形状纹理，B 把 32x32x32 Worley noise 打包进 2D buffer 作为云细节。Buffer C 渲染地形，Buffer D 渲染云，Image pass 合成地形、云和人形。
 
 地形 `terrainMap` 基于 value noise 和解析导数，接近 IQ 的 Elevated，高度按 `MOUNTAIN_HEIGHT` 缩放。Buffer C 对地形做时间重投影降噪。云层在 Buffer D：`cloudMapBase` 取基础纹理，`cloudMapDetail` 采样打包的 3D 细节噪声，`renderClouds` 用 Hillaire/Frostbite 风格体积积分和自阴影，最后同样做 temporal reprojection。
 
-### 学习拆解与改写
+| Pass | Type | File | Inputs | Outputs |
+|---|---|---|---|---|
+| Buffer A | buffer | `buffer_a.glsl` | 0:self history, 1:Buffer D camera/state | cloud base shape lookup |
+| Buffer B | buffer | `buffer_b.glsl` | 0:self history, 1:Buffer D camera/state | 32x32x32 Worley detail volume packed into 2D |
+| Buffer C | buffer | `buffer_c.glsl` | 0:self history, 1:Buffer D camera/state | terrain color + terrain distance with temporal reprojection |
+| Buffer D | buffer | `buffer_d.glsl` | 0:Buffer A, 1:self history/camera, 2:Buffer C terrain distance, 3:Buffer B packed detail | volumetric clouds + cloud distance/transmittance with temporal reprojection |
+| Image | image | `image.glsl` | 0:Buffer C terrain, 1:Buffer D clouds | final composite, humanoid/flag scale reference, lens flare, letterbox |
+| Common | common | `common.glsl` | - | scene scale, camera storage/reprojection, noise helpers, sky/lighting |
+
+数据流的关键是“资源、几何、体积、合成”分层：Buffer A/B 只在分辨率变化时更新云噪声资源；Buffer C 用同一相机渲染雪山高度场并保存命中距离；Buffer D 用 terrain distance 裁剪云积分，避免云穿过前景地形，并把云也做重投影稳定；Image 不再重新求地形或云，而是把两个稳定后的结果合成，再加入人物尺度参照和后期。
+
+### 核心函数与带注释代码
+
+`terrainMap()` 继承 Elevated 式导数噪声。循环里把导数累积到 `d`，再用 `1.0 + dot(d,d)` 抑制过陡细节，这让大山有高频层次但不至于变成噪声墙。
+
+```glsl
+float terrainMap(in vec2 x, const int OCTAVES)
+{
+    vec2 p = x * (MOUNTAIN_HW_RATIO * SCENE_SCALE);
+    float a = 0.0;
+    float b = 1.0;
+    vec2 d = vec2(0.0);
+    for (int i = 0; i < OCTAVES; i++) {
+        vec3 n = noised(p);              // x: height, yz: analytic derivative
+        d += n.yz;
+        a += b * n.x / (1.0 + dot(d, d));
+        b *= 0.5;
+        p = m2 * p;
+    }
+    return a * (MOUNTAIN_HEIGHT * INV_SCENE_SCALE * 0.5);
+}
+```
+
+Buffer C 的 `render()` 先用 128 步高度场追踪雪山，命中后计算高 octave 法线、低频阴影、AO、高度雾和三点 outdoor lighting。随后 `mainImage()` 把当前命中点投回上一帧，混合少量新结果，降低地形抖动。
+
+```glsl
+vec4 res = render(ro + rd * o.z, rd);
+vec2 spos = reprojectPos(ro + rd * res.w, iResolution.xy, iChannel1);
+
+if (!resolutionChanged() && !mouseChanged()) {
+    vec4 ocol = texture(iChannel0, spos, 0.0);
+    res.rgb = mix(max(ocol.rgb, vec3(0)), res.rgb, 0.125);
+}
+```
+
+云层资源分两级。`cloudMapBase()` 从 Buffer A 的 RGB 取大形、coverage 和高度梯度；`cloudMapDetail()` 从 Buffer B 的 2D 打包纹理中按 y 切片读回 32x32x32 Worley 细节，并在相邻切片之间插值。
+
+```glsl
+float cloudMapDetail(vec3 p)
+{
+    p = abs(p) * (0.0016 * CLOUDS_BASE_SCALE * CLOUDS_DETAIL_SCALE);
+    float yi = mod(p.y, 32.0);
+    ivec2 offset = ivec2(mod(yi, 8.0), mod(floor(yi / 8.0), 4.0)) * 34 + 1;
+    float a = texture(iChannel3, (mod(p.xz, 32.0) + vec2(offset) + 1.0) / iResolution.xy).r;
+
+    yi = mod(p.y + 1.0, 32.0);
+    offset = ivec2(mod(yi, 8.0), mod(floor(yi / 8.0), 4.0)) * 34 + 1;
+    float b = texture(iChannel3, (mod(p.xz, 32.0) + vec2(offset) + 1.0) / iResolution.xy).r;
+    return mix(a, b, fract(p.y));
+}
+```
+
+`renderClouds()` 在地球曲率近似的云壳中积分 12 步。每步先查密度，再用 Henyey-Greenstein 相函数和 6 步 `volumetricShadow()` 估算太阳透射，最后用改进散射积分累加颜色并更新 transmittance；当透射率低于阈值就提前退出。
+
+```glsl
+for (int s = 0; s < CLOUD_MARCH_STEPS; s++) {
+    vec3 p = ro + d * rd;
+    float norY = clamp((length(p) - (EARTH_RADIUS + CLOUDS_BOTTOM))
+                       / (CLOUDS_TOP - CLOUDS_BOTTOM), 0.0, 1.0);
+    float alpha = cloudMap(p, rd, norY);
+    if (alpha > 0.0) {
+        vec3 S = (ambientLight + SUN_COLOR * (scattering * volumetricShadow(p, sundotrd))) * alpha;
+        float dTrans = exp(-alpha * dD);
+        scatteredLight += transmittance * (S - S * dTrans) / alpha;
+        transmittance *= dTrans;
+    }
+    if (transmittance <= CLOUDS_MIN_TRANSMITTANCE) break;
+    d += dD;
+}
+```
+
+Image pass 的人形和旗帜是教学上必须保留的部分。它们不是装饰，而是把 5000 米级雪山、千米级云层和相机距离放回可感知尺度；改写大型自然场景时，也应保留类似的尺度参照。
+
+### 教学拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、大型场景组织、材质 ID、模块化与镜头。难度 5，定位：综合案例。
 
@@ -51,13 +134,7 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_4_terrain_cloud_reprojection_p
 - 做重投影错误案例。故意关闭相机变化 reset、错用历史坐标或提高历史权重，观察云/地形拖影和鬼影，帮助理解 temporal reprojection 的边界。
 - 做管线瘦身计划。列出只保留雪山、只保留云海、保留地形+低质云、完整电影版四档，方便前端和教学手册按复杂度组织阅读路径。
 
-### 学习拆解与前端展示补充
-
-- 这篇应作为大型自然场景管线案例。前端要先展示 Buffer A/B/C/D/Image 的 pass 预算表：分辨率、采样次数、历史依赖、视觉职责和 settle 需求。
-- 地形层要单独拆：高度、法线、低频 AO、雪线/岩石 mask、高度雾、地形 temporal reprojection。这样用户能先学雪山高度场，再进入体积云。
-- 云层要按资源和积分分开：Buffer A 基础 shape lookup、Buffer B 打包 3D Worley、coverage、detail erosion、light transmittance、HG 相函数、自阴影和云重投影。
-- 重投影错误案例必须可见：关闭相机 reset、错用历史坐标、提高历史权重时的鬼影和拖影。大型自然场景的稳定性很依赖 temporal 管线。
-- 前端展示建议：做成“Himalayas 自然场景管线页”，包含 pass 图、雪山地形 debug、云 volume 切片、体积积分分层、重投影对照、小人尺度参照、管线瘦身档位和 CC BY-NC-SA 4.0 授权提示。
+前端展示建议：做成“Himalayas 自然场景管线页”，先展示 Buffer A/B/C/D/Image 的 pass 预算表：分辨率、采样次数、历史依赖、视觉职责和 settle 需求。地形层单独展示高度、法线、低频 AO、雪线/岩石 mask、高度雾和地形 temporal reprojection；云层展示基础 shape lookup、打包 3D Worley 切片、coverage、detail erosion、light transmittance、HG 相函数、自阴影和云重投影。重投影错误案例需要可见：关闭相机 reset、错用历史坐标、提高历史权重时的鬼影和拖影。
 
 ## 其他信息
 

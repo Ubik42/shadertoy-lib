@@ -657,7 +657,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '| 基础山地 | #18 Elevated、#922 Terrian | fBM 高度、法线差分、雾、天空和相机飞行的基本组合。 |',
     '| 基础高度场案例家族 | #540 sin_wave -> #830 Terrian -> #512 Elevated -> #7 Sphere FBM Terrain | 先用 `heightAtPos/world/march` 建最小高度场，再读 log-bisection 水面排序、三档高度预算和 true SDF terrain 边界。 |',
     '| 侵蚀与可编辑地貌 | #623 Eroded Terrain Noise -> #815 Advanced Terrain Erosion Filter -> #653 Mouse-Paint Eroded Mountains | 先学导数驱动沟壑，再学 packed erosion filter，最后学鼠标 raw heightmap 如何进入侵蚀解释层和最终渲染。 |',
-    '| 大型山景 | #82 Himalayas、#276 Swiss Alps | 地形、云、雪线、阴影、体积大气和后处理如何分 pass 组织。 |',
+    '| 大型自然场景管线 | #612 Postcard -> #486 Himalayas -> #712 Swiss Alps | 先用单 pass 云/山/水组合学风景层次，再读资源缓存、地形/云重投影和人形尺度参照，最后学 4x4 Bayer 分帧与 TXAA clamp。 |',
     '| 植被细节 | #773 grass field with blades | 草叶 SDF/实例、风动、密度控制和近景材质。 |',
     '| 交互地貌 | #653 Mouse-Paint Eroded Mountains | 用户输入如何改变 raw heightmap，侵蚀解释层和 Image 渲染层如何解耦。 |',
     '',

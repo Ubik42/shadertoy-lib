@@ -20,19 +20,111 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
 这是一个完整多 pass 山景/云层系统。Common 里有相机、太阳、Bayer/blue-noise 相关 helper、atmospheric scattering、value/Worley/Perlin 噪声。Buffer A 保存交互/分辨率相关状态。Buffer B 用 `terrainFbm` 生成山体高度，`raymarchTerrain` 追地形，命中后用法线、阴影和天空环境给山体着色，同时处理星空和远雾。
 
 Buffer C 是体积云核心。`cloudBase` 和 `getCloudDensity` 把 Perlin/Worley 噪声映射到云层高度分布，`marchToLight` 沿太阳方向估计云内透光，主循环沿相机射线积累散射和透射，并使用蓝噪声 offset 减少条纹。Buffer D 实现 Marco Salvi/Chris Wyman 风格的邻域裁剪抗闪烁/时间稳定处理。Image pass 再做高斯 blur、lens flare、light scattering 和 tone mapping。
 
-### 教学拆解建议
+| Pass | Type | File | Inputs | Outputs |
+|---|---|---|---|---|
+| Buffer A | buffer | `buffer_a.glsl` | 0:self history, 1:Buffer B history/state | Perlin-Worley base noise and Worley detail/inverse detail |
+| Buffer B | buffer | `buffer_b.glsl` | 0:texture noise, 1:self history | terrain color + terrain distance, updated through 4x4 Bayer pattern |
+| Buffer C | buffer | `buffer_c.glsl` | 0:Buffer B terrain distance, 1:self history, 2:Buffer A cloud noise, 3:blue-noise texture | cloud scattering/transmittance, updated through 4x4 Bayer pattern |
+| Buffer D | buffer | `buffer_d.glsl` | 0:Buffer C current clouds, 1:self history | TXAA neighborhood-clamped cloud history |
+| Image | image | `image.glsl` | 0:Buffer B terrain, 1:Buffer D stabilized clouds | cloud blur, terrain/cloud composite, light scattering, lens flare, Reinhard tone mapping |
+| Common | common | `common.glsl` | - | terrain/cloud constants, camera, Bayer matrix, noise, atmosphere helpers |
 
-- 教学书中拆出“跨帧 Bayer 更新 + temporal clamp”案例，和普通多 pass feedback 区分。
-- 可补 Swiss Alps 的 Buffer A/B/C/D/Image 数据流图。
-- 前端标签建议补 volumetric-cloud-pipeline、terrain-heightfield、temporal-reprojection-taa、perlin-worley-clouds、multi-pass-environment。
+和 `Himalayas` 相比，Swiss Alps 的独特亮点不是尺度参照，而是低采样预算管理：Buffer B 和 Buffer C 每帧只更新 4x4 Bayer 网格中的 1/16 像素，其余像素复用历史；Buffer D 再把云的历史颜色 clamp 回当前 3x3 邻域统计范围，减少蓝噪声和 ghosting。读者应把它当“低采样体积云如何稳定”的高阶变体。
 
-### 学习拆解与改写
+### 核心函数与带注释代码
+
+Common 的 `writeToPixel()` 是整条管线的性能开关。它用 4x4 Bayer 序列决定当前帧只更新哪些像素，地形和云都依赖这个函数。改写时先把更新 mask 可视化，否则很难判断历史复用和闪烁来自哪里。
+
+```glsl
+bool writeToPixel(vec2 fragCoord, int iFrame)
+{
+    ivec2 iFragCoord = ivec2(fragCoord);
+    int index = iFrame % BAYER_LIMIT;
+    return (((iFragCoord.x + BAYER_LIMIT_H * iFragCoord.y) % BAYER_LIMIT)
+            == bayerFilter[index]);
+}
+```
+
+Buffer A 生成云噪声 LUT。红通道把 Perlin fBM 通过 Worley 重新映射，绿通道保存 Worley fBM 细节，蓝通道保存反向细节；Buffer C 会把这些通道解释为云大形和边缘刻蚀。
+
+```glsl
+col.r += perlinFbm(vec3(uv, .4), 4., 15) * .5;
+col.r = abs(col.r * 2. - 1.);
+col.r = remap(col.r, worleyFbm(vec3(uv, .2), 4., true) - 1., 1., 0., 1.);
+col.g += worleyFbm(vec3(uv, .5), 8., true) * .625
+       + worleyFbm(vec3(uv, .5), 16., true) * .25
+       + worleyFbm(vec3(uv, .5), 32., true) * .125;
+col.b = 1. - col.g;
+```
+
+Buffer B 的 `terrainFbm()` 和基础高度场路线相同：value noise 带导数，`d` 累积后抑制高频；`raymarchTerrain()` 用高度误差推进，命中后 alpha 写入 terrain distance，供云和 Image 判断遮挡。
+
+```glsl
+float terrainFbm(vec2 uv, int octaves, sampler2D smp)
+{
+    vec2 p = uv * TERRAIN_FREQ;
+    float a = 0.0;
+    float b = 1.0;
+    vec2 d = vec2(0.0);
+    for (int i = 0; i < octaves; ++i) {
+        vec3 n = valueNoiseDerivative(p, smp);
+        d += n.yz;
+        a += b * n.x / (1.0 + dot(d, d));
+        b *= 0.5;
+        p = m2 * p * 2.0;
+    }
+    return smoothstep(-.95, .5, abs(a) * 2.0 - 1.0) * a * TERRAIN_HEIGHT;
+}
+```
+
+Buffer C 的云密度先从 Buffer A 读 Perlin-Worley 大形，再用高度梯度和 coverage 限制云层，只有在边缘密度区才调用昂贵的 `cloudDetail()`。主积分维护 `intScatterTrans.rgb` 和 `intScatterTrans.a`，这和 `Himalayas` 的体积积分思想一致。
+
+```glsl
+float getCloudDensity(vec3 p, float y, bool detail)
+{
+    p.xz -= WIND_DIR.xz * y * CLOUD_TOP_OFFSET;
+    float d = cloudBase(p, y);
+    d = remap01(d, CLOUD_COVERAGE, 1.0) * CLOUD_COVERAGE;
+    d *= cloudGradient(y);
+    bool edge = (d > 0.0 && d < 0.3) && detail;
+    return edge ? cloudDetail(p, d, y) : d;
+}
+
+for (int i = 0; i < CLOUD_STEPS; ++i) {
+    float density = getCloudDensity(p, heightFract, true);
+    float transmittance = exp(-density * cameraRayStepSize);
+    intScatterTrans.rgb += intScatterTrans.a * integScatter;
+    intScatterTrans.a *= transmittance;
+    if (intScatterTrans.a < .05) break;
+}
+```
+
+Buffer D 是本例最值得单独练的部分。它用当前云图的 3x3 邻域求均值和方差，构造 min/max color box，把历史帧 clamp 到当前邻域允许范围内，再以 0.95 复用历史。这样可以保留跨帧低采样收益，同时减少历史拖影。
+
+```glsl
+vec4 colorAvg = currentBuffer;
+vec4 colorVar = currentBuffer * currentBuffer;
+for (int i = 0; i < 8; i++) {
+    vec4 n = texelFetch(iChannel0, ivec2(fragCoord.xy) + offsets[i], 0);
+    colorAvg += n;
+    colorVar += n * n;
+}
+colorAvg /= 9.0;
+colorVar /= 9.0;
+vec4 sigma = sqrt(max(vec4(0), colorVar - colorAvg * colorAvg));
+historyBuffer = clamp(historyBuffer, colorAvg - .75 * sigma, colorAvg + .75 * sigma);
+fragColor = mix(currentBuffer, historyBuffer, 0.95);
+```
+
+Image pass 负责收尾：云先 3x3 高斯模糊，alpha 与 terrain distance 一起决定合成遮挡，再叠 screen-space light scattering、lens flare 和 luminance Reinhard。这里的后处理服务于隐藏低采样云和夜景噪声，不只是风格化滤镜。
+
+### 教学拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：综合案例。
 
