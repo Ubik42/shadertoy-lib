@@ -23,7 +23,7 @@ deep_status: reviewed_visual_and_code_voxel_cone_tracing
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
 这是 Common + Buffer A + Cube A + Image 的多 pass shader。Common 定义 SDF 场景、材质编号和相机辅助函数；场景里有地面、墙、棋盘发光面、旋转发光盒、重复球体和 glossy plane。`TraceRay()` 仍然用 SDF raymarch 找第一交点。
 
@@ -40,13 +40,183 @@ Pass 结构如下：
 | Buffer A | buffer | `buffer_a.glsl` | 1:keyboard `/presets/tex00.jpg`<br>0:buffer self-feedback | 0:4dXGR8 |
 | Cube A | cubemap | `cubemap.glsl` | 3:cubemap self-feedback/previz cubemap<br>0:buffer Buffer A | 0:4dX3Rr |
 
-### 教学拆解建议
+本例在“预计算体数据”路线里是高阶节点：`Geometric Cellular Surfaces` 和 `Asteroid Debris` 把体数据作为几何场读取，`Voxel Cone Tracing` 则把体素 mip 当作光照缓存。读者要先区分两条路径：屏幕可见性仍来自 Common 的 SDF `TraceRay()`，体素 cubemap 只服务 emissive cache、粗糙反射和漫反射 cone 查询。
+
+### 核心函数与带注释代码
+
+Buffer A 是状态页，不是画面。前六个像素分别保存鼠标、视角角、视角向量、玩家位置、太阳角和太阳方向；Image 与 Cube A 都通过这个 buffer 共享相机和光照状态。
+
+```glsl
+if (iFrame == 0) {
+  if (fragCoord.x < 1.0) Color = vec4(0.0, 0.0, 0.0, 0.0);          // Mouse
+  else if (fragCoord.x < 2.0) Color = vec4(-0.5, -1.5, -0.5, -1.5); // Eye angles
+  else if (fragCoord.x < 3.0) Color = vec4(0.0, 0.0, 0.0, 1.0);     // Eye vector
+  else if (fragCoord.x < 4.0) Color = vec4(7.9, 4.0, 3.9, 1.0);     // Player pos
+  else if (fragCoord.x < 5.0) Color = vec4(0.7, 0.0, 0.0, 1.0);     // Sun angles
+  else if (fragCoord.x < 6.0) Color = vec4(0.0, 0.0, 0.0, 1.0);     // Sun vector
+}
+```
+
+状态更新读取 keyboard 纹理。WASD 改玩家位置，Shift 改速度，逗号/句号调太阳角；这解释了为什么本例的本地预览不只是静态 Image pass。
+
+```glsl
+float Speed = iTimeDelta;
+if (texelFetch(iChannel1, ivec2(32, 0), 0).x > 0.0) Speed = 8.0 * iTimeDelta;
+
+vec3 Eye = texture(iChannel0, vec2(2.5, 0.5) * IRES).xyz;
+if (texelFetch(iChannel1, ivec2(87, 0), 0).x > 0.0) Color.xyz += Eye * Speed; // W
+if (texelFetch(iChannel1, ivec2(83, 0), 0).x > 0.0) Color.xyz -= Eye * Speed; // S
+
+vec3 Tan = normalize(cross(vec3(Eye.x, 0.0, Eye.z), vec3(0.0, 1.0, 0.0)));
+if (texelFetch(iChannel1, ivec2(65, 0), 0).x > 0.0) Color.xyz -= Tan * Speed; // A
+if (texelFetch(iChannel1, ivec2(68, 0), 0).x > 0.0) Color.xyz += Tan * Speed; // D
+```
+
+Common 的 `DF` / `HIT` 结构把距离、颜色和材质语义放在一起。`Mat==2` 是 emissive，`Mat<1` 是 glossy/specular，其他材质走 diffuse cone；这个材质值后面会直接决定 Image pass 查询哪类 GI。
+
+```glsl
+struct DF { float D; vec3 C; float Mat; }; // Mat 0-1 Mirror-Diffuse, 2=Emissive
+struct HIT { float D; vec3 P; vec3 N; vec3 C; float Mat; };
+
+DF SDF(vec3 p, float Time) {
+  DF df = DF(p.y - 0.25, vec3(1.0), 1.0);
+
+  vec3 ep = p;
+  ep.yz = Rotate(ep.yz, Time * 0.78 * 0.0 + 0.78);
+  MIN(df, DF(Box(p, vec3(0.125, 5.0, 8.0)),
+             vec3(1.0 + mod(floor(ep.y) + floor(ep.z), 2.0) * 2.0) * vec3(0.4, 1.0, 0.4) * 1.5,
+             mod(floor(ep.y) + floor(ep.z), 2.0) + 1.0));
+
+  MIN(df, DF(Box(p - vec3(0.0, 0.0, 7.75), vec3(8.0, 5.0, 0.25)), vec3(1.0), 1.0));
+  return df;
+}
+```
+
+`TraceRay()` 是屏幕首交路径。它先把射线限制在房间盒中，再做最多 128 步 SDF marching，命中后返回真实表面位置、法线、颜色和材质。体素 mip 没有参与这个首交过程。
+
+```glsl
+bool TraceRay(vec3 pos, vec3 dir, out HIT R, float Time) {
+  DF t;
+  float dist = 0.0;
+  R.P = pos;
+
+  float FAR = boxfar(pos, 1.0 / dir, vec3(0.0), vec3(8.0));
+
+  for (int i = 0; i < 128; i++) {
+    if (dist > FAR) break;
+    R.P = pos + dir * dist;
+    t = SDF(R.P, Time);
+
+    if (t.D < eps.x) {
+      R.D = dist;
+      R.N = Gradient(R.P, Time);
+      R.C = t.C;
+      R.Mat = t.Mat;
+      return true;
+    }
+
+    dist += t.D;
+  }
+
+  return false;
+}
+```
+
+Cube A 的 LOD0 区域把 SDF 场景体素化到 positive z face。`UV.y < 320` 表示 LOD0：每个 texel 解成一个 64x40x64 空间位置，采样 SDF，若距离小于半体素则写入占用权重；emissive 材质写颜色，非发光材质主要贡献 alpha/遮挡。
+
+```glsl
+if (rayDir.z > 0.0 && UV.y < 320.0) {
+  vec2 fragFloor = floor(UV);
+  vec3 Pos = vec3(mod(fragFloor.x, 64.0),
+                  floor(fragFloor.y * I64) + floor(fragFloor.x * I64) * 5.0,
+                  mod(fragFloor.y, 64.0)) + 0.5;
+
+  DF Sample = SDF(Pos * (I64 * 8.0), iTime);
+  if (Sample.D < I16) {
+    float Weight = min(0.9999, (1.0 - Sample.D / I16));
+    if (Sample.Mat > 1.5) {
+      Output.xyz = Sample.C; // emissive cache
+    }
+    Output = vec4(Output.xyz * Weight, Weight);
+  }
+}
+```
+
+同一个 Cube A face 的 `UV.y=320..384` 区域存 mip。Mip1 直接平均 LOD0 的相邻切片，后续 mip 用 self-feedback 从上一帧 cubemap 逐级平均；这就是用 cubemap pass 模拟 3D texture + mip chain 的关键。
+
+```glsl
+if (UV.y > 320.0 && UV.y < 384.0) {
+  vec2 fragFloor = floor(vec2(UV.x, UV.y - 320.0));
+
+  if (fragFloor.y < 32.0) {
+    float lody = floor(fragFloor.x * I32) * 2.0;
+    vec2 Offset1 = vec2(floor(lody * 0.2) * 64.0, mod(lody, 5.0) * 64.0);
+    vec2 Offset2 = vec2(floor((lody + 1.0) * 0.2) * 64.0, mod(lody + 1.0, 5.0) * 64.0);
+    vec2 fuv = mod(fragFloor, 32.0);
+    Output = (texture(iChannel3, vec3((fuv * 2.0 + 1.0 + Offset1) * I512 - 1.0, 1.0)) +
+              texture(iChannel3, vec3((fuv * 2.0 + 1.0 + Offset2) * I512 - 1.0, 1.0))) * 0.5;
+  }
+}
+```
+
+Image pass 的 `SampleMip0..5()` 和 `VoxelFetch()` 把 3D 体素坐标映回 cubemap face。`VoxelFetch()` 在相邻 mip 间线性混合，让 cone 半径产生连续 LOD，而不是突然跳层。
+
+```glsl
+vec4 VoxelFetch(vec3 p, float Lod) {
+  if (Lod < 1.0) return mix(VoxelFetch60(p, 0.0), VoxelFetch60(p, 1.0), Lod);
+  else if (Lod < 2.0) return mix(VoxelFetch60(p, 1.0), VoxelFetch60(p, 2.0), Lod - 1.0);
+  else if (Lod < 3.0) return mix(VoxelFetch60(p, 2.0), VoxelFetch60(p, 3.0), Lod - 2.0);
+  else if (Lod < 4.0) return mix(VoxelFetch60(p, 3.0), VoxelFetch60(p, 4.0), Lod - 3.0);
+  else if (Lod < 5.0) return mix(VoxelFetch60(p, 4.0), VoxelFetch60(p, 5.0), Lod - 4.0);
+  else return VoxelFetch60(p, 5.0);
+}
+```
+
+`Cone()` 是粗糙反射查询。`sD=max(1,t*CR)` 是当前采样 footprint，`Lod=log2(sD)` 把 footprint 转成 mip 层级；越远或 cone 半径越大，采样越粗。
+
+```glsl
+vec4 Cone(vec3 p, vec3 d, float CR, float Start) {
+  vec4 Light = vec4(0.0);
+  float t = Start;
+
+  for (int i = 0; i < 58; i++) {
+    vec3 sp = p + d * t;
+    float sD = max(1.0, t * CR);
+    float Lod = log2(sD);
+    vec4 sC = VoxelFetch(sp, Lod);
+    Light += sC * (1.0 - Light.w);
+    t += sD;
+  }
+
+  return Light;
+}
+```
+
+最终材质分支把 SDF 首交结果和体素 GI 接起来：发光材质直接显示颜色，镜面/粗糙材质沿反射方向做 `Cone()`，普通漫反射材质用多个 `Cone60()` 方向近似半球采样。
+
+```glsl
+if (TraceRay(Pos, Dir, Pixel, iTime)) {
+  if (Pixel.Mat == 2.0) {
+    Color = Pixel.C;
+  } else if (Pixel.Mat < 1.0) {
+    Color = Cone(Pixel.P * 8.0 + Pixel.N, reflect(Dir, Pixel.N), Pixel.Mat,
+                 texture(iChannel2, uv).x).xyz * Pixel.C;
+  } else {
+    vec3 HP = Pixel.P * 8.0 + Pixel.N * 0.5;
+    mat3 MM = TBN(Pixel.N);
+    Color += (Cone60(HP, Pixel.N).xyz
+            + Cone60(HP, vec3(0.707, 0.0, 0.707) * MM).xyz * 0.7
+            + Cone60(HP, vec3(-0.707, 0.0, 0.707) * MM).xyz * 0.7) * 0.2;
+    Color *= Pixel.C;
+  }
+}
+```
+
+### 教学拆解与改写
 
 - 做一次本地实时预览验证，确认 cubemap self-feedback 和 mip 区域是否按 Shadertoy 语义更新。
 - 把 cubemap face 的 voxel/mipmap 布局画成示意图，便于 AI 检索时解释。
 - 与 GI、voxelization、cone tracing、SDF scene storage 条目建立交叉引用。
-
-### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、Shader 内应用、小游戏、GUI 与文字系统。难度 5，定位：参考样本。
 
