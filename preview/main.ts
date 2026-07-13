@@ -21,7 +21,28 @@ interface CatalogEntry {
 
 interface MetaFile {
   description?: string;
-  passes?: Array<{ type: string; inputs?: Array<{ type: string }> }>;
+  passes?: ShaderPassInfo[];
+}
+
+interface ShaderPassInputInfo {
+  channel?: number;
+  filepath?: string;
+  id?: string;
+  src?: string;
+  type?: string;
+}
+
+interface ShaderPassOutputInfo {
+  channel?: number;
+  id?: string;
+}
+
+interface ShaderPassInfo {
+  code?: string;
+  inputs?: ShaderPassInputInfo[];
+  name?: string;
+  outputs?: ShaderPassOutputInfo[];
+  type?: string;
 }
 
 interface KnowledgeRecord {
@@ -132,12 +153,7 @@ interface RelatedIndexFile {
 type MediaMap = Record<string, string | string[]>;
 type RuntimeMediaInputType = 'music' | 'musicstream' | 'mic' | 'video' | 'webcam' | 'volume';
 type PreviewShader = ShadertoyShader & {
-  renderpass?: Array<{
-    code?: string;
-    inputs?: Array<{ channel?: number; filepath?: string; type?: string }>;
-    name?: string;
-    type?: string;
-  }>;
+  renderpass?: ShaderPassInfo[];
 };
 type DetailTab = 'analysis' | 'related' | 'source' | 'markdown' | 'meta';
 interface SourceEntry {
@@ -580,6 +596,41 @@ function basename(path: string): string {
 function passName(index: number, pass: { name?: string; type?: string }): string {
   const rawName = pass.name?.trim() || pass.type?.trim() || `pass_${index + 1}`;
   return rawName.toLowerCase().endsWith('.glsl') ? rawName : `${rawName}.glsl`;
+}
+
+function passDisplayName(index: number, pass: ShaderPassInfo): string {
+  return passName(index, pass).replace(/\.glsl$/i, '');
+}
+
+function normalizedSourceKey(value: string | undefined): string {
+  return basename(value ?? '')
+    .toLowerCase()
+    .replace(/\.glsl$/i, '')
+    .replace(/[^a-z0-9]/g, '');
+}
+
+function sourceIndexForPass(pass: ShaderPassInfo, index: number): number {
+  const keys = [
+    pass.name,
+    pass.type,
+    passName(index, pass),
+    passDisplayName(index, pass),
+  ].map(normalizedSourceKey).filter(Boolean);
+  const keySet = new Set(keys);
+  const match = currentSourceEntries.findIndex((entry) =>
+    keySet.has(normalizedSourceKey(entry.label)) ||
+    keySet.has(normalizedSourceKey(entry.path)),
+  );
+  if (match >= 0) return match;
+
+  if (currentShader?.renderpass?.length === currentSourceEntries.length) return index;
+  return -1;
+}
+
+function openSourceForPass(pass: ShaderPassInfo, index: number): void {
+  selectDetailTab('source');
+  const sourceIndex = sourceIndexForPass(pass, index);
+  void selectSourceEntry(sourceIndex >= 0 ? sourceIndex : 0);
 }
 
 async function loadText(path: string): Promise<string> {
@@ -1551,6 +1602,161 @@ function uniqueRuntimeLabels(values: string[]): string[] {
   return [...new Set(values.map((value) => value.trim()).filter(Boolean))];
 }
 
+function shaderPassesForEntry(entry: CatalogEntry): ShaderPassInfo[] {
+  return selectedId === entry.id ? currentShader?.renderpass ?? [] : [];
+}
+
+function passTypeLabel(type: string | undefined): string {
+  const labels: Record<string, string> = {
+    buffer: 'Buffer',
+    common: 'Common',
+    cubemap: 'Cubemap',
+    image: 'Image',
+    sound: 'Sound',
+  };
+  return labels[type ?? ''] ?? (type || 'Pass');
+}
+
+function inputTypeLabel(type: string | undefined): string {
+  const labels: Record<string, string> = {
+    buffer: 'buffer',
+    cubemap: 'cubemap',
+    keyboard: 'keyboard',
+    mic: 'mic',
+    music: 'music',
+    musicstream: 'musicstream',
+    texture: 'texture',
+    video: 'video',
+    volume: 'volume',
+    webcam: 'webcam',
+  };
+  return labels[type ?? ''] ?? (type || 'input');
+}
+
+function passOutputSummary(pass: ShaderPassInfo): string {
+  if (pass.outputs?.length) {
+    return `输出 ${pass.outputs.map((output) => `${output.channel ?? 0}:${output.id ?? 'unknown'}`).join(', ')}`;
+  }
+  if (pass.type === 'sound') return '输出 sound 音频';
+  if (pass.type === 'common') return '共享函数与常量';
+  return '无显式输出';
+}
+
+function buildPassOutputIndex(passes: ShaderPassInfo[]): Map<string, { index: number; label: string }> {
+  const outputs = new Map<string, { index: number; label: string }>();
+  passes.forEach((pass, index) => {
+    for (const output of pass.outputs ?? []) {
+      if (!output.id) continue;
+      outputs.set(output.id, { index, label: passDisplayName(index, pass) });
+    }
+  });
+  return outputs;
+}
+
+function passInputDescription(
+  input: ShaderPassInputInfo,
+  passIndex: number,
+  outputs: Map<string, { index: number; label: string }>,
+): { text: string; isFeedback: boolean } {
+  const type = inputTypeLabel(input.type);
+  const source = input.id ? outputs.get(input.id) : undefined;
+  if (input.type === 'buffer' && source) {
+    const isFeedback = source.index === passIndex;
+    return {
+      text: `${type} <- ${source.label}${isFeedback ? ' (自反馈)' : ''}`,
+      isFeedback,
+    };
+  }
+
+  const name = input.filepath ? basename(input.filepath) : input.id || input.src || '';
+  return {
+    text: name ? `${type} · ${name}` : type,
+    isFeedback: false,
+  };
+}
+
+function addPassFlowGraph(parent: HTMLElement, entry: CatalogEntry): void {
+  const passes = shaderPassesForEntry(entry);
+  const graph = document.createElement('div');
+  graph.className = 'pass-flow-graph';
+
+  if (passes.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'pass-flow-empty';
+    empty.textContent = '正在等待 shader JSON，加载后显示 pass、channel、buffer 反馈和媒体输入关系。';
+    graph.appendChild(empty);
+    parent.appendChild(graph);
+    return;
+  }
+
+  const outputs = buildPassOutputIndex(passes);
+  for (const [index, pass] of passes.entries()) {
+    const node = document.createElement('div');
+    node.className = 'pass-flow-node';
+
+    const header = document.createElement('div');
+    header.className = 'pass-flow-node-header';
+
+    const titleWrap = document.createElement('div');
+    titleWrap.className = 'pass-flow-title-wrap';
+    const nodeTitle = document.createElement('strong');
+    nodeTitle.textContent = passDisplayName(index, pass);
+    const nodeType = document.createElement('span');
+    nodeType.className = 'pass-flow-type';
+    nodeType.textContent = passTypeLabel(pass.type);
+    titleWrap.append(nodeTitle, nodeType);
+
+    const sourceButton = document.createElement('button');
+    sourceButton.type = 'button';
+    sourceButton.className = 'text-action pass-flow-source-button';
+    sourceButton.textContent = '源码';
+    sourceButton.setAttribute('aria-label', `打开 ${entry.name} 的 ${passDisplayName(index, pass)} 源码`);
+    sourceButton.addEventListener('click', () => {
+      openSourceForPass(pass, index);
+    });
+
+    header.append(titleWrap, sourceButton);
+    node.appendChild(header);
+
+    const output = document.createElement('div');
+    output.className = 'pass-flow-output';
+    output.textContent = passOutputSummary(pass);
+    node.appendChild(output);
+
+    const inputs = document.createElement('div');
+    inputs.className = 'pass-flow-input-list';
+    const sortedInputs = [...(pass.inputs ?? [])].sort((a, b) => (a.channel ?? 99) - (b.channel ?? 99));
+    if (sortedInputs.length === 0) {
+      const emptyInput = document.createElement('span');
+      emptyInput.className = 'pass-flow-input is-empty';
+      emptyInput.textContent = '无输入';
+      inputs.appendChild(emptyInput);
+    } else {
+      for (const input of sortedInputs) {
+        const row = document.createElement('div');
+        const description = passInputDescription(input, index, outputs);
+        row.className = description.isFeedback ? 'pass-flow-input is-feedback' : 'pass-flow-input';
+
+        const channel = document.createElement('span');
+        channel.className = 'pass-flow-channel';
+        channel.textContent = `iChannel${input.channel ?? '?'}`;
+
+        const detail = document.createElement('span');
+        detail.textContent = description.text;
+        row.append(channel, detail);
+        inputs.appendChild(row);
+      }
+    }
+    node.appendChild(inputs);
+    graph.appendChild(node);
+  }
+
+  const note = document.createElement('p');
+  note.className = 'pass-flow-note';
+  note.textContent = '按 renderpass 顺序显示；buffer 输入会标出来源 pass，自反馈表示该 pass 读取上一帧自己的输出。';
+  parent.append(graph, note);
+}
+
 function addLearningPassEntry(parent: HTMLElement, entry: CatalogEntry, capability: PreviewCapabilityRecord): void {
   const record = knowledgeFor(entry);
   const passSummary = Object.entries(record?.pass_types ?? capability.pass_types)
@@ -1575,6 +1781,7 @@ function addLearningPassEntry(parent: HTMLElement, entry: CatalogEntry, capabili
     ['源码文件', sourceFiles],
   ]);
   block.appendChild(meta);
+  addPassFlowGraph(block, entry);
 
   appendLearningActions(block, [
     {
@@ -2149,6 +2356,7 @@ async function loadShader(entry: CatalogEntry, updateUrl = false): Promise<void>
     updateAudioControls(currentShader);
     updateMediaControls(currentShader);
     renderSourceFiles(entry, shader as PreviewShader);
+    renderAnalysis(entry);
     currentRenderer = new ShadertoyRenderer(container, patchShaderForPreview(shader), {
       loop: true,
       pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
