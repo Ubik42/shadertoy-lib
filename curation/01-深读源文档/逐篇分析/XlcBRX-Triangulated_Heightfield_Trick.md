@@ -23,7 +23,7 @@ deep_status: reviewed_visual_and_code_triangulated_heightfield
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
 单 Image pass。`height()` 用 value noise + fbm 生成高度场。核心函数是 `tr2(o, r)`：它先把射线推进到高度场上界 `maxh`，再在 xz 平面的 uniform grid 中做 DDA 遍历。
 
@@ -37,14 +37,66 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | 0:4dfGRr |
 
-### 教学拆解建议
+数据流很短：`height()` 生成规则网格顶点高度，`tr2()` 沿 xz grid 遍历三角形并返回命中点，`nn` 保存命中三角法线；`mainImage()` 用同一个 `tr2()` 先追主射线，再沿光线追一次阴影。它的重点不在材质，而在“无需 mesh buffer，也能把规则高度场当三角网格精确求交”。
 
-- 和 Triangulated Heightfield Trick 2/3、Tetrahedral Voxel Traversal 建立系列引用。
-- 把 `SINGLE_SAMPLE` 和三采样版本的差异写成算法说明。
-- 对 AI 检索增加“heightfield DDA / ray-plane triangle trick”关键词。
-- 教学书中应与 `Terrian` 的 log-bisection height tracing 对照：一个追连续高度函数，一个追三角网格面。
+### 核心函数与带注释代码
 
-### 学习拆解与改写
+`height()` 是普通程序高度函数，但 `tr2()` 不是沿 `p.y-height(p.xz)` 做阈值 march。它先把射线推进到高度场上界，确定当前方格 `oc`，再根据方格对角线选择初始三角的第三个顶点。
+
+```glsl
+if(o.y > maxh)
+    o += r * (maxh - o.y) / r.y;
+
+vec2 oc = vec2(floor(o.x), floor(o.z));
+ta = vec3(oc.x,      height(oc + vec2(0,0)), oc.y);
+tc = vec3(oc.x + 1., height(oc + vec2(1,1)), oc.y + 1.);
+tb = (fract(o.z) < fract(o.x))
+   ? vec3(oc.x + 1., height(oc + vec2(1,0)), oc.y)
+   : vec3(oc.x,      height(oc + vec2(0,1)), oc.y + 1.);
+```
+
+`ta/tb/tc` 是当前三角的三个真实 3D 顶点。这个初始化阶段需要 3 次高度采样；后面进入 `SINGLE_SAMPLE` 模式后，相邻三角会复用其中两个点。
+
+每一步 traversal 先计算当前 ray 在 x/z cell 边界和方格对角线上的下一个交点，得到当前三角有效的 `t0..t1` 区间。随后只做 ray-plane 测试：
+
+```glsl
+vec3 hn = cross(ta - tb, tc - tb);
+float hh = dot(ta - o, hn) / dot(r, hn);
+
+if(hh > t0 && hh < t1) {
+    nn = hn;          // 命中三角面，法线直接来自三角面
+    return o + r*hh;
+}
+```
+
+命中条件是“平面交点落在当前三角穿越区间内”，不是“高度差足够小”。因此它不会像普通 height raymarch 那样在山脊附近靠阈值试探，而是按真实三角面求交，保留 low-poly 硬边。
+
+没命中时，`SINGLE_SAMPLE` 分支只为新进入的顶点采一次高度。跨对角线时更新 `tb`；跨 x/z cell 边界时滚动三角顶点，并推进 `oc/c`：
+
+```glsl
+vec3 tnew = vec3(oc + offset, height(oc + offset)).xzy;
+
+if(dt >= t0 && dt < c.x && dt < c.y) {
+    tb = tnew;        // 跨方格对角线，只换第三点
+} else {
+    ta = tb; tb = tc; tc = tnew; // 或反向滚动，复用两个旧顶点
+    oc.xy += rs.xz * ss;
+    c.xy += dd.xy * rs.xz * ss;
+}
+```
+
+这段是本技巧的核心：规则网格相邻三角共享两个顶点，所以每跨一步只需要一个新 height sample。把 `SINGLE_SAMPLE` 关掉，代码会每步重采三个顶点，逻辑更直接但失去算法亮点。
+
+`mainImage()` 还把 `tr2()` 当 shadow tracer 用：
+
+```glsl
+vec3 rp2 = tr2(rp + n*1e-4 + ld*1e-4, ld);
+if(distance(rp, rp2) < 1000.) col *= .4 * vec3(.65,.65,1);
+```
+
+主可见性和阴影共用同一套三角 traversal，保证 low-poly 面和遮挡来自同一张离散高度场。
+
+### 教学拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 高度场追踪：海面、地形与单值表面。辅助关联：相机射线与解析几何求交、地形、山谷、沙漠与自然场景。难度 4，定位：进阶样本。
 

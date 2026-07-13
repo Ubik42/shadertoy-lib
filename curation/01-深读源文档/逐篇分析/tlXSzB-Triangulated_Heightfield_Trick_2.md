@@ -27,7 +27,7 @@ Triangulated Heightfield Trick 2 是一个三角网格高度场 ray tracing 技�
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
 代码结构为 Common + Image，复杂度为 high。Common 只有旋转矩阵和三角形面积；Image 中 `trace` 是核心，沿等边三角形网格 traversal，每跨过一条网格线只采样新顶点高度，然后用当前三角面与射线求交。
 
@@ -66,14 +66,75 @@ Pass 结构如下：
 - `mainImage` 从移动相机 `vec3(cos(iTime/4)*4,10,-iTime)` 发射 ray，命中后用 `triNorm` 做 directional light，再从命中点沿光方向二次 `trace` 做 shadow。
 - 颜色用高度 `rp.y` 调制青绿蓝渐变，`min(bary)` 加强三角边线，最后按距离做蓝雾和 gamma。
 
-### 教学拆解建议
+这篇的数据流是 `sampleHeightfield -> triangle grid 定位 -> trace traversal -> barycentric wireframe -> shadow trace`。它比第一版多了两张高度纹理输入，也把方格对角线三角替换成更均匀的等边三角网格；但教学核心仍是“当前三角真实求交 + 跨边只采样一个新顶点”。
 
-- 适合与 `Triangulated Heightfield Trick` 系列和 voxel traversal 样本建立相似关系。
-- 可作为 AI 生成“低多边形地形 / 三角网格高度场”时的算法参考。
-- 前端源码面板可突出 `trace` 函数和 `sampleHeightfield` 的关系。
-- 教学书中补一个“第一版 vs 第二版”的对照表：square diagonal grid 与 equilateral triangle grid。
+### 核心函数与带注释代码
 
-### 学习拆解与改写
+`sampleHeightfield()` 把两张纹理乘在一起：第一张给大尺度缓慢变化，第二张给局部细节，最后 clamp 到 `[0,maxHeight)`。如果本地缺纹理，traversal 算法仍可读，但原来的低多边形地貌会失真。
+
+```glsl
+float sampleHeightfield(vec2 p)
+{
+    float h = textureLod(iChannel0, p/40. + iTime/400., 2.).b *
+              textureLod(iChannel1, p/8., 2.).r * 1.6;
+    return clamp(h, 0., 1. - 1e-4) * maxHeight;
+}
+```
+
+第二版的难点是等边三角网格定位。代码先用 `m` 把等边三角网格变换到带对角线的 square grid，判断当前点落在对角线哪一侧，再用 `mt` 把三个角点变回原坐标：
+
+```glsl
+vec2 u = m * ro.xz;
+vec2 cu = floor(u), fu = u - cu;
+tri0 = mt * cu;
+if(fu.x > fu.y) {
+    tri1 = mt * (cu + vec2(1,1));
+    tri2 = mt * (cu + vec2(1,0));
+} else {
+    tri1 = mt * (cu + vec2(1,1));
+    tri2 = mt * (cu + vec2(0,1));
+}
+```
+
+这一步解决“射线当前处在哪个等边三角形里”。第一版直接在方格对角线中判断 `fract(o.z)<fract(o.x)`；第二版要先换坐标系，换来更均匀的三角形外观和更干净的 wireframe。
+
+为了做 traversal，代码把 ray 投影到三组三角网格线法线 `ns[3]` 上，`is` 存储到下一条网格线的距离。每轮找最近的 `idx`，并把当前三角平面和 ray 求交：
+
+```glsl
+int idx = closestGridLine(is);
+triNorm = cross(triangle[2] - triangle[0], triangle[1] - triangle[0]);
+t = dot(triangle[0] - ro, triNorm) / dot(rd, triNorm);
+if(t > t0 && t < t1) break;
+```
+
+这里同样不是阈值 march。`t0..t1` 是射线穿过当前三角 cell 的有效区间，平面交点落在区间内才命中；否则跨到下一条网格线。
+
+跨边时只移动对边顶点。`triangle[idx]` 是与被跨越边相对的角点，mirror 到邻接三角形后只重新采它的高度；另外两个顶点交换顺序来保持 winding：
+
+```glsl
+is[idx] += inv[idx];                 // 下一次同方向网格线距离
+triangle[idx].xz += triSteps[idx];   // mirror 到邻接三角
+triangle[idx].y = sampleHeightfield(triangle[idx].xz);
+
+vec3 temp = triangle[idx1];
+triangle[idx1] = triangle[idx2];
+triangle[idx2] = temp;
+```
+
+这就是“每步一个 height sample”的来源。只要规则三角网格不变，两个旧顶点一定被邻接三角共享；迁移到任意 mesh 时，这个假设不成立。
+
+命中后，`area()` 算 barycentric 坐标，`min(bary.x,bary.y,bary.z)` 正好是到三角边的近似距离，可直接控制边线强化：
+
+```glsl
+float alpha = area(triangle[0], triangle[1], rp);
+float beta  = area(triangle[1], triangle[2], rp);
+float gamma = area(triangle[2], triangle[0], rp);
+bary = vec3(alpha, beta, gamma) / (alpha + beta + gamma);
+```
+
+主渲染再用同一个 `trace()` 做阴影射线。读者应把 barycentric wireframe 和 shadow trace 一起看：一个展示当前面片边界，一个验证可见面和遮挡来自同一套三角 traversal。
+
+### 教学拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 高度场追踪：海面、地形与单值表面。辅助关联：相机射线与解析几何求交、地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体。难度 5，定位：进阶样本。
 

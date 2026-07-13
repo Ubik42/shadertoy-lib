@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T12:46:08.179Z",
+  "generated_at": "2026-07-13T12:48:50.920Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -70494,6 +70494,7 @@
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
+        "simulation-fluid",
         "space-energy",
         "texture-media",
         "visual-composition"
@@ -96541,7 +96542,6 @@
         "fractal-folding",
         "water-terrain-nature",
         "lighting-materials",
-        "postprocessing",
         "visual-composition"
       ],
       "primary_chapter": "geometry.heightfield-tracing",
@@ -96622,16 +96622,6 @@
             "reason": "文本强调 2D/形状"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
             "chapter": "geometry.heightfield-tracing",
             "score": 22,
             "reason": "技术是高度场追踪"
@@ -96645,6 +96635,16 @@
             "chapter": "natural.terrain-landscape",
             "score": 12,
             "reason": "文本强调地形自然"
+          },
+          {
+            "chapter": "foundation.reading-debugging",
+            "score": 20,
+            "reason": "文本说明是教程/参考"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
           }
         ],
         "manual_reasons": [

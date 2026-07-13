@@ -611,7 +611,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '|---|---|---|',
     '| 最小高度场 | #540 sin_wave | 用简单函数建立高度、切片和法线，先理解单值表面限制。 |',
     '| 自然地形衔接 | #830 Terrian、#512 Elevated | 从函数可视化进入真实地形：先读 height-field 求交、水面排序，再读 L/M/H 高度预算、相机路径和 motion blur。 |',
-    '| 三角网格遍历 | #737 Triangulated Heightfield Trick、#743 Triangulated Heightfield Trick 2 | 把规则高度场视为三角网格，按 cell/triangle traversal 精确求交。 |',
+    '| 三角网格遍历 | #737 Triangulated Heightfield Trick、#743 Triangulated Heightfield Trick 2 | 第一版用方格对角线三角讲 `tr2()` 和单采样顶点滚动，第二版用等边三角网格讲坐标定位、mirror 更新和 barycentric 边线。 |',
     '| 预计算高度 | #248 Precalculated Voronoi Heightmap | 先在 buffer 中生成复杂 heightmap，再在最终 pass 中追踪和着色。 |',
     '| 抽象地表 | #343 Abstract Plane | tile、随机高度、局部法线和低成本材质如何组成可飞行地表。 |',
     '',
