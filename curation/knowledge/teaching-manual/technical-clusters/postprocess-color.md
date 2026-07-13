@@ -6,6 +6,52 @@
 
 后处理不要只按画面名字学习。真正需要区分的是：输入来自哪里、采样沿什么方向扩散、是否需要额外 buffer、是否依赖深度/速度/亮度/遮挡 mask，以及最后是否在线性空间和显示空间之间正确转换。这个章节里的 shader 可以拆成六条主线：亮度扩散、景深 blur、运动时间积分、色彩量化、屏幕材质、径向光束。
 
+## 后处理学习判别地图
+
+后处理的第一问题不是“画面变亮/变糊/变复古了吗”，而是这个效果读取什么输入、沿什么方向采样、需要什么中间通道。解析 glow、屏幕 bloom、景深、运动模糊、dither、CRT、VCR、god rays、lens flare 可能都发生在最终画面之后，但它们的数据需求完全不同。先按输入和采样结构判断，再进入具体簇。
+
+| 学习分支 | 先问的问题 | 代表案例 | 核心差异 | 适合学到什么 |
+|---|---|---|---|---|
+| 解析 glow / 发光公式 | 光晕是否每个像素直接按距离、半径和衰减公式算出来？ | [GLOW TUTORIAL](../../../deep-generated/shaders/3s3GDn-GLOW_TUTORIAL.md)、[glow shader test 2](../../../deep-generated/shaders/4dSfDK-glow_shader_test_2.md) | 没有亮部提取、邻域 blur 或多尺度 pass；它是距离场亮度函数，不是 bloom。 | aspect 修正、`radius/distance` 衰减、epsilon、tonemap、multi-source/metaball。 |
+| 屏幕 bloom / 多尺度亮度扩散 | 是否先有 HDR/亮部源图，再做 blur 金字塔或 atlas 合成？ | [Buffer pass bloom](../../../deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md)、[Gargantua With HDR Bloom](../../../deep-generated/shaders/lstSRS-Gargantua_With_HDR_Bloom.md) | 发光来自已有画面亮部扩散；关键是 bright source、colorRange/HDR、linear 合成、mip/atlas 和 tonemap。 | Buffer A/B/Image 数据流、bright pass、多尺度 blur、gamma/linear、曝光稳定。 |
+| 普通 blur / 大半径滤波 | 是否只是固定核或 mip 辅助滤波，不理解场景深度？ | [One Sample Blur](../../../deep-generated/shaders/MsdGD2-One_Sample_Blur.md)、[Single-pass gaussian blur - fast](../../../deep-generated/shaders/ltScRG-Single-pass_gaussian_blur_-_fast.md)、[Gaussian Blur](../../../deep-generated/shaders/XdfGDH-Gaussian_Blur.md) | 这类关心采样核、权重、mip/LOD 和性能；没有焦平面、速度或遮挡语义。 | bilinear trick、separable/one-pass blur、mip LOD、核权重和边界采样。 |
+| 后处理 DOF / defocus blur | 是否用 depth、focus error 或 defocus radius 控制 blur 半径？ | [Three Pass DOF Example](../../../deep-generated/shaders/MsG3Dz-Three_Pass_DOF_Example.md)、[Blurry Spheres](../../../deep-generated/shaders/4scBW8-Blurry_Spheres.md)、[Fractal Explorer DOF](../../../deep-generated/shaders/MdyGRW-Fractal_Explorer_DOF.md) | 景深不是整图模糊；核心是把离焦半径写进 alpha/G-buffer，再用多 pass 或 cone tracing 保护前景。 | defocus alpha、focus distance、aperture、foreground protection、bokeh kernel。 |
+| 时间采样 motion blur | 画面是否在快门时间内多次重画场景或积分运动轨迹？ | [Motion Blur Visualization](../../../deep-generated/shaders/XdXXz4-Motion_Blur_Visualization.md)、[Pistons with Motion Blur](../../../deep-generated/shaders/7lsGRf-Pistons_with_Motion_Blur.md) | 重点是 shutter interval 与时间采样；不是把当前帧沿屏幕方向拖开。 | frame quantization、sample count、shutter length、速度/曝光关系。 |
+| 解析几何 motion blur | 是否把时间作为求交变量，直接求运动几何覆盖率？ | [Analytical Motionblur 3D](../../../deep-generated/shaders/MdB3Dw-Analytical_Motionblur_3D.md)、[Analytic Motionblur 2D](../../../deep-generated/shaders/MdSGDm-Analytic_Motionblur_2D.md) | 适合球、圆、线段等可解析运动体；轮廓覆盖准，但复杂遮挡/旋转/形变很难套。 | moving intersection、coverage、brute-force 对照、遮挡边界。 |
+| Dither、量化和感知混色 | 是否在处理低位深、调色板、色带或颜色插值空间？ | [dithering: Color Banding Removal](../../../deep-generated/shaders/MslGR8-dithering_Color_Banding_Removal.md)、[oklab - optimized color mix](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md)、[Palette Dithering Test](../../../deep-generated/shaders/MtjGRd-Palette_Dithering_Test.md) | 这类不一定改变几何或光照，而是控制量化误差、噪声频谱和感知色彩路径。 | bit depth、ordered/blue-noise/hash dither、triangular PDF、RGB vs OKLab、palette mapping。 |
+| CRT/LCD/像素艺术显示管线 | 是否在模拟显示设备，而不是生成画面内容本身？ | [FixingPixelArt](../../../deep-generated/shaders/XsjSzR-FixingPixelArt.md)、[GM Shaders: CRT](../../../deep-generated/shaders/DtscRf-GM_Shaders_CRT.md)、[Meta CRT](../../../deep-generated/shaders/4dlyWX-Meta_CRT.md) | 低分辨率内容和屏幕设备是两层：采样网格、横向滤波、scanline、RGB mask、warp、vignette。 | emulated resolution、shadow mask、scanline、screen warp、sRGB/linear 和输入授权。 |
+| VCR/Glitch/信号破坏 | 是否在模拟视频信号、行同步、色度错位或数字故障？ | [VCR distortion](../../../deep-generated/shaders/ldjGzV-VCR_distortion.md)、[Hex Glitch](../../../deep-generated/shaders/lfscD7-Hex_Glitch.md)、[Glitch transform](../../../deep-generated/shaders/XtyXzW-Glitch_transform.md) | 这类更偏“信号层”而不是显示器结构：行偏移、时间抖动、噪声条、色差、对象遮罩或局部破坏。 | line offset、sync loss、chromatic shift、temporal noise、mask-driven glitch。 |
+| Screen-space god rays / radial blur | 是否沿屏幕上光源到像素的方向反复采样遮挡 mask？ | [Simpler dither godrays](../../../deep-generated/shaders/ltsyWl-Simpler_dither_godrays.md)、[Full Scene Radial Blur](../../../deep-generated/shaders/XsKGRW-Full_Scene_Radial_Blur.md)、[Light rays](../../../deep-generated/shaders/lljGDt-Light_rays.md) | 这是 radial blur 后处理，不是真实体积散射；核心是光源位置、occlusion mask、采样步长、decay 和 dither。 | mask -> radial accumulation、Bayer jitter、sample count、bufferless vs cached mask、体积光边界。 |
+| Lens flare / 镜头 artifact | 是否在模拟镜头内部 ghost、halo、starburst、aperture 形状，而不是场景光照？ | [Lens Flare Example](../../../deep-generated/shaders/4sX3Rs-Lens_Flare_Example.md)、[Circle & Polygon Lens Flare](../../../deep-generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md)、[Camera Obsession #1](../../../deep-generated/shaders/MssXDn-Camera_Obsession_1.md) | Lens flare 是镜头工艺/缺陷语言；它可以叠在画面上，但不改变真实光照路径。 | ghost placement、radial streak、aperture polygon、chromatic offset、摄影包装边界。 |
+| NPR/描边/局部后处理 | 是否从深度、法线、raymarch 步进历史或对象 mask 中提取边缘？ | [Fast edge detection](../../../deep-generated/shaders/4s2XRd-Fast_edge_detection.md)、[Glitch transform](../../../deep-generated/shaders/XtyXzW-Glitch_transform.md) | 这类通常不是全屏均匀滤镜，而是依赖对象、边缘或几何历史；应和普通 blur/bloom 分开读。 | edge mask、min distance history、object mask、局部故障、NPR outline。 |
+
+推荐学习顺序：
+
+1. 从 `GLOW TUTORIAL` 开始，理解“每像素直接算出来的辉光”与后处理 bloom 的区别。
+2. 读 `Buffer pass bloom`，把 HDR 源、blur atlas、多尺度合成和 tonemap 作为真正 bloom 管线。
+3. 读 `One Sample Blur` 和 `Single-pass gaussian blur - fast`，掌握采样核、双线性和 mip LOD 这些通用滤波工具。
+4. 读 `Three Pass DOF Example`，理解景深需要 defocus 半径和前景保护，不是普通 blur。
+5. 读 `Motion Blur Visualization` 与 `Analytical Motionblur 3D`，区分时间采样、解析覆盖和屏幕 smear。
+6. 读 `dithering: Color Banding Removal` 与 `oklab - optimized color mix`，把色彩后处理从“调色好看”推进到量化误差和感知空间。
+7. 读 `FixingPixelArt` 和 `GM Shaders: CRT`，学习显示设备模型；再读 VCR/glitch，学习信号破坏。
+8. 最后读 `Simpler dither godrays`、`Lens Flare Example`，把屏幕空间光束和镜头 artifact 作为摄影包装层，而不是场景真实光照。
+
+常见误分边界：
+
+- 解析 glow 没有邻域采样；bloom 必须从已有亮部扩散，二者数据流完全不同。
+- 景深不是整张图模糊；没有 depth/defocus/focus 的 blur 不应标成 DOF 主线。
+- Motion blur 的核心是曝光时间内的积分；radial blur、feedback 拖尾和 velocity blur 都只是不同近似。
+- Dither 的目标是分散量化误差，不是单纯加噪点；静帧、动画、TAA 和显示位深都会改变优劣。
+- CRT 不是 scanline overlay；内容分辨率、采样网格、电子束/子像素结构和曲面屏是不同层。
+- God rays 后处理不等于体积散射；没有深度介质积分时，应标为 screen-space radial accumulation。
+- Lens flare 是镜头 artifact，不应当反推成场景里真的有那些光斑或光束。
+
+前端和 AI 检索建议：
+
+- 后处理详情页先显示“输入依赖”：source color、HDR/bright pass、depth/defocus、velocity/time、occlusion mask、palette/bit depth、device grid。
+- 对每个后处理 shader 给出 pass graph：source -> intermediate buffer/atlas/mask -> final composite；无法画 pass graph 的单 pass 也要标出隐含输入和采样方向。
+- AI 查询“加 bloom”“做景深”“做运动模糊”“做 CRT”“做 god rays”时，应先按输入条件判断可行方案，再返回代表案例和最小改写路径。
+
 ## 簇 1：解析 Glow 与屏幕后处理 Bloom
 
 | 字段 | 内容 |
