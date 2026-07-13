@@ -11,6 +11,64 @@
 3. UI 和业务是否分层：控件命中、状态更新、文字绘制、最终场景是否各司其职。
 4. 最终画面是否足以证明系统正确：很多 shader 应用静态截图很弱，真正价值在状态表、输入回放和 buffer inspector。
 
+## Shader 内应用、小游戏、GUI 与文字系统学习判别地图
+
+这个技术簇要先按“系统职责”分，而不是按画面题材分。一个画了科幻面板的 shader 可能只是视觉 HUD；一个看起来像黑屏或启动菜单的 shader，可能已经有完整状态机、输入、地图和渲染运行时。学习时建议从下面的分支进入：
+
+### 1. 输入契约与 viewer 回归测试
+
+代表案例：[`Input - Mouse`](../../../deep-generated/shaders/Mss3zH-Input_-_Mouse.md)、[`Input - Keyboard`](../../../deep-generated/shaders/lsXGzf-Input_-_Keyboard.md)。
+
+学习目标不是做漂亮画面，而是确认 Shadertoy 的交互数据到底怎么进 shader：`iMouse.xy`、`abs(iMouse.zw)`、`sign(z/w)`，keyboard texture 的 held / pressed / toggle 三行，`texelFetch` 的精确读取，以及静态预览为什么常常不能代表真实运行能力。它们应该作为本地 viewer 的输入回归测试：鼠标拖拽、点击边沿、按键保持、按键脉冲和 toggle 都要能被前端明确显示。
+
+### 2. 数字 HUD、短文本和调试读数
+
+代表案例：[`Numbers`](../../../deep-generated/shaders/4sf3RN-Numbers.md)、[`Easy Text in Shaders`](../../../deep-generated/shaders/dsGXDt-Easy_Text_in_Shaders.md)。
+
+这一路解决“shader 里怎样看见内部变量”。`Numbers` 适合零资源数值调试，把时间、鼠标、步数、参数值拆成数字绘制出来；`Easy Text` 用宏 DSL 和 16x16 字体图集写短标签、模式名和动态数字。它们都不是通用排版系统，价值在于让学习者能在复杂 raymarch、反馈或游戏逻辑里先看到关键状态。
+
+### 3. 固定 texel 控件和 GUI runtime
+
+代表案例：[`Basic Color Picker`](../../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md)、[`Super Shader GUI 98`](../../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md)。
+
+这一分支的核心是持久 UI 状态。`Basic Color Picker` 用一个 texel 保存 HSV 和 active control，清楚展示 hit test、状态更新、绘制和业务读取如何分开；`Super Shader GUI 98` 把固定地址状态表扩展成窗口、按钮、滑块、颜色和鼠标 capture。学习重点是状态表设计、active/hover/drag 语义、首帧初始化、释放条件和 UI 合成协议，而不是按钮外观。
+
+### 4. 视觉 HUD、绘图库和可复用 Common API
+
+代表案例：[`UI Test 5`](../../../deep-generated/shaders/Dsf3WH-UI_Test_5.md)、[`2D Vector Graphics Library`](../../../deep-generated/shaders/lslXW8-2D_Vector_Graphics_Library.md)。
+
+这一路要把“视觉 HUD 原型”和“可复用绘图库”分开。`UI Test 5` 用数字笔画、箭头、圆形仪表、点阵、侧栏和 raymarched 3D ring 组合出科幻界面，适合学习 SDF HUD primitive 与 2D-to-3D UI 元件；但它没有真实布局、数据绑定和事件状态。`2D Vector Graphics Library` 的主角是 Common API：Context、source、path、fill/stroke、transform、query 和字体纹理，它更接近 shader 内的绘图工具层。
+
+### 5. 文字系统的四条路线
+
+代表案例：[`Sprite Sheet" Text Rendering`](../../../deep-generated/shaders/XtfyRS-_Sprite_Sheet_Text_Rendering.md)、[`Shadertext proportional spacing`](../../../deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md)、[`SDF Texture Font`](../../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md)。
+
+文字系统不能混成一个标签。固定长文本适合 `uint` 打包和 SDF 字体图集，重点是离线编码、byte 解码、字符 cell 和维护成本；无纹理英文标题适合每个 glyph 一个距离函数、proportional spacing、粗斜体和颜色 markup；3D 字体展示则把 atlas 的 distance / gradient 通道变成 raymarch 几何和法线。Matrix rain、runes、乱码墙等伪文字效果主要提供信息密度和风格，不等于语义文本渲染。
+
+### 6. 字符显存、终端和小型 VM
+
+代表案例：[`Commodore 64`](../../../deep-generated/shaders/Xs3XW4-Commodore_64.md)。
+
+这一类的学习重点是把 buffer 当成内存。`Commodore 64` 用 40x20 字符显存保存 char/fg/bg/extra，屏幕外区域保存光标、状态、程序行和 parser 信息；Image pass 只负责按 8x8 字模和 C64 palette 显示显存。它不是复古滤镜，也不是完整 C64 模拟器，而是 shader buffer 中的简化终端、脚本状态机和字符 VM。
+
+### 7. 规则小游戏和完整 shader 游戏
+
+代表案例：[`BattleShips`](../../../deep-generated/shaders/7dscD2-BattleShips.md)、[`[SH16C] Doom`](../../../deep-generated/shaders/lldGDr-_SH16C_Doom.md)、[`[SH16C] Voxel Game`](../../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md)、[`Marble Marcher: SE`](../../../deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md)。
+
+游戏类案例的判断标准是“是否有规则状态机和持久游戏内存”，不是画面是否像游戏。`BattleShips` 是固定 texel 棋盘状态、回合状态和 render-from-state 的清晰样本；`Doom` 展示 sector / sidedef / entity slot / GameState 这类运行时结构，不应误读成普通 SDF raymarch；`Voxel Game` 把三维 voxel/chunk 映射进二维 feedback texture，并拆出玩家状态、世界更新、光照传播、材质图集、DDA 渲染和热栏 GUI；`Marble Marcher: SE` 则把分形距离场同时用于碰撞和渲染，再接物理、菜单、path tracing 和 temporal 合成。它们都是 capstone，适合拆读，不适合初学者直接照抄。
+
+### 8. Shader 内数据应用和 GPGPU 布局
+
+代表案例：[`Hangman+Alphabet Recognizer CNN`](../../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md)。
+
+这一类不是“AI 题材图像”，而是把非视觉算法的张量、feature map、softmax 和应用状态映射到二维 buffer。`Hangman` 的 Buffer A 保存游戏状态和 28x28 手写画布，Buffer B/C/D 做 CNN 层和 feature map，Image 同时显示 UI、预测、画布和中间激活。学习重点是 textureized tensor layout、跨 pass 数据流和可视化调试，而不是逐行阅读大量硬编码权重。
+
+### 学习路径与前端检查
+
+零基础路线建议是：输入契约 -> 数字/短文本调试 -> 一个 texel 的控件状态 -> GUI 框架或绘图库 -> 文字系统分支 -> 字符显存/终端 -> 小规则游戏 -> 完整游戏/数据应用 capstone。每进入一个更复杂层级，都要保留能解释系统的中间视图。
+
+前端学习页应优先提供这些检查入口：输入实时表、状态 texel/状态纹理解码器、文字系统对照、font atlas inspector、字符显存视图、游戏 state-machine timeline、scripted input replay、DDA/sector/physics 调试、feature-map viewer。对大型应用来说，最终 Image 截图只能证明合成层在运行，不能证明输入、状态、规则、地图、字体、CNN 或游戏逻辑已经正确。
+
 ## 学习顺序
 
 建议按这个顺序进入，不要直接从 Doom 或 BattleShips 开始：
@@ -307,4 +365,3 @@ AI 检索时可以把用户需求拆成四类：
 - “我要 shader 内文字/数字”：优先返回 `Numbers`、`Easy Text in Shaders`、`SDF Texture Font`。
 - “我要小游戏/可交互规则”：优先返回 `BattleShips`、`Doom`、`Voxel Game`。
 - “我要 shader 内数据应用/识别/可视化”：优先返回 `Hangman+Alphabet Recognizer CNN` 和 feature map 类案例。
-
