@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:11:47.788Z",
+  "generated_at": "2026-07-13T11:13:57.380Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -10,7 +10,7 @@
   "total": 1000,
   "issue_counts": {
     "thin-manual-reason": 46,
-    "low-visual-confidence": 51,
+    "low-visual-confidence": 41,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74
@@ -2406,19 +2406,12 @@
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
       "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "advanced",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 133,
@@ -3856,20 +3849,13 @@
       "name": "Hex marching",
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 222,
@@ -5518,20 +5504,13 @@
       "name": "Weird Truchet | New Keyboard",
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
-      "visual_category": "主分类/抽象与图案/万花筒_镜像",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 326,
@@ -6021,19 +6000,12 @@
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
       "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 358,
@@ -7012,20 +6984,13 @@
       "name": "[Inércia 2022] Glowing Fibers",
       "primary_chapter": "composition.performance-codegolf",
       "primary_chapter_title": "性能、压缩表达、Code Golf 与 Demoscene 技巧",
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/抽象与图案/流线_场线",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "case-study",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 420,
@@ -7339,20 +7304,13 @@
       "name": "MetaHexaBalls",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 440,
@@ -8565,18 +8523,12 @@
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
       "visual_category": "主分类/图像后处理/CRT_VHS_故障艺术",
-      "visual_confidence": 0.74,
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "core",
       "priority": 88,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        },
         {
           "code": "review-queue-runtime-risk",
           "severity": "P2",
@@ -8702,19 +8654,12 @@
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
       "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 522,
@@ -9901,20 +9846,13 @@
       "name": "AsciiArt Teapot -  1117ch",
       "primary_chapter": "composition.performance-codegolf",
       "primary_chapter_title": "性能、压缩表达、Code Golf 与 Demoscene 技巧",
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/材质与物体/道具_静物_器物",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "case-study",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 599,
@@ -14418,19 +14356,12 @@
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
       "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "case-study",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 881,

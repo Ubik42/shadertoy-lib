@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:11:38.481Z",
+  "generated_at": "2026-07-13T11:13:50.759Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -29982,7 +29982,7 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/抗锯齿",
@@ -30002,11 +30002,6 @@
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
           },
           {
             "chapter": "material.postprocess-color",
@@ -30057,6 +30052,11 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
           }
         ],
         "manual_reasons": [
@@ -44067,7 +44067,7 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/抽象与图案/万花筒_镜像",
+      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/抗锯齿",
@@ -44124,19 +44124,19 @@
             "reason": "技术是后处理"
           },
           {
-            "chapter": "composition.performance-codegolf",
-            "score": 18,
-            "reason": "性能/短代码 topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "systems.audio-interaction",
-            "score": 4,
-            "reason": "交互 topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           },
           {
-            "chapter": "systems.audio-interaction",
-            "score": 14,
-            "reason": "文本强调音频/交互"
+            "chapter": "foundation.shaping-2d",
+            "score": 10,
+            "reason": "主分类是图案几何"
           }
         ],
         "manual_reasons": [
@@ -56678,7 +56678,7 @@
         "比较快版和高质量版",
         "记录一个可复用近似"
       ],
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
+      "visual_category": "主分类/抽象与图案/流线_场线",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/曲线_线段距离",
@@ -56695,31 +56695,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -56741,6 +56716,26 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -56754,6 +56749,11 @@
             "chapter": "composition.performance-codegolf",
             "score": 18,
             "reason": "性能/短代码 topic"
+          },
+          {
+            "chapter": "composition.performance-codegolf",
+            "score": 14,
+            "reason": "文本强调性能/短代码"
           }
         ],
         "manual_reasons": [
@@ -59409,7 +59409,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
@@ -59425,6 +59425,11 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
           },
           {
             "chapter": "material.reflection-refraction-fresnel",
@@ -59457,16 +59462,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
-          },
-          {
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
@@ -59480,6 +59475,11 @@
             "chapter": "composition.performance-codegolf",
             "score": 14,
             "reason": "文本强调性能/短代码"
+          },
+          {
+            "chapter": "material.normals-shadows-ao",
+            "score": 10,
+            "reason": "光照材质 topic"
           }
         ],
         "manual_reasons": [
@@ -80907,7 +80907,7 @@
         "比较快版和高质量版",
         "记录一个可复用近似"
       ],
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
+      "visual_category": "主分类/材质与物体/道具_静物_器物",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",

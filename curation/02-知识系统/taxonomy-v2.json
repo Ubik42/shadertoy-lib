@@ -77,6 +77,7 @@
             { "id": "liquid-slime-gel", "label": "液体_黏液_凝胶" },
             { "id": "fabric-cloth", "label": "布料_织物_软体" },
             { "id": "mechanical-device", "label": "机械_装置_显示设备" },
+            { "id": "props-still-life", "label": "道具_静物_器物" },
             { "id": "architecture-city-interior", "label": "建筑_城市_室内" }
           ]
         },
