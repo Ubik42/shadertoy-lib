@@ -6,6 +6,58 @@
 
 这个技术簇的核心问题不是“shader 有没有用贴图”，而是输入资源进入计算链路之后承担了什么角色。纹理可以只是颜色，也可以是滤波对象、随机采样入口、几何高度、cubemap 环境、伪 3D texture、初始化缓存、视频信号、音频数据流或缺资源风险点。读这一类 shader 时，先画输入资源和 pass 数据流，再判断它是在解决采样质量、材质去重复、几何位移、image based rendering、体数据打包，还是媒体信号驱动。
 
+## 纹理与媒体学习判别地图
+
+先不要把所有 `iChannel` 都看成“贴图”。同样是 `texture(iChannel0, uv)`，它可能在做颜色采样、mipmap/footprint 实验、随机偏移去重复、SDF 位移、视频高度、cubemap 环境重投影、体数据数据库、音频 packet 解码或缺资源 fallback。学习这一簇时先给每个 channel 写角色字典：来源是什么、进入哪个函数、最终影响颜色/几何/状态/缓存/媒体诊断中的哪一层。
+
+| 学习分支 | 代表案例 | 先学什么 | 判别要点 |
+|---|---|---|---|
+| 基础采样与放大过滤 | [`Texture - Better Filtering`](../../../deep-generated/shaders/XsfGDn-Texture_-_Better_Filtering.md) | texel 小数坐标、硬件 bilinear、权重 remap。 | 它只改变单次采样的 texel 内权重，不是 mipmap、各向异性过滤或 bicubic。 |
+| 去重复与导数保持 | [`Texture Repetition V`](../../../deep-generated/shaders/Xtl3zf-Texture_Repetition_V.md)、[`Texture Repetition I`](../../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) | 随机 offset、Voronoi 3x3、contrast preserving average、`textureGrad`。 | 去重复是重组已有纹理；强语义图案、文字、方向纹理仍会重影。 |
+| 程序纹理 footprint | [`Filtering procedurals`](../../../deep-generated/shaders/MdjGR1-Filtering_procedurals.md) | 主射线/邻射线与切平面求 footprint，只 supersample 程序纹理函数。 | 程序纹理没有现成 mipmap，也要解决远景闪烁；它不是全场景超采样。 |
+| 纹理写入 SDF 距离 | [`Raymarched Surface Displacement`](../../../deep-generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md) | triplanar、纹理红通道到 distance、重算法线/AO/阴影。 | 一旦纹理进入距离函数，命中点和轮廓都会变；距离场也可能不再保守。 |
+| 视频/图片变成几何 | [`Extruded Video Image`](../../../deep-generated/shaders/tsdXDB-Extruded_Video_Image.md) | 原视频帧、灰度高度、量化柱体、自适应细分。 | 它不是视频滤镜，而是 media-driven geometry；黑屏先查视频帧。 |
+| 2D 纹理伪体积 | [`Tissue`](../../../deep-generated/shaders/XdBSzd-Tissue.md) | 圆柱坐标、沿 `uv.z` 扫描高度阈值、层深调色。 | 它找阈值命中层，不是真实体素密度积分；还要标 restricted 学习边界。 |
+| Cubemap 环境重投影 | [`Reprojection II`](../../../deep-generated/shaders/Msf3z4-Reprojection_II.md) | skybox、代理几何、`SceneColor` 投影、模糊 cubemap 反射。 | 这是手调 proxy geometry 的 IBR，不是自动 3D 重建；失败模式是拉伸、错位、视差反转。 |
+| Cubemap/atlas 体数据缓存 | [`Asteroid Debris`](../../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md)、[`Geometric Cellular Surfaces`](../../../deep-generated/shaders/Wt33zH-Geometric_Cellular_Surfaces.md)、[`Copper / Flesh`](../../../deep-generated/shaders/WljSWz-Copper_Flesh.md) | 3D 坐标到 face/slice/channel、初始化标记、8 角插值、Cube pass baking。 | Cubemap 在这里是数据库，不是背景；先看 pack/unpack 和初始化，再看最终材质。 |
+| 生成 atlas 与多 pass 媒体健康 | [`STARRY NIGHT`](../../../deep-generated/shaders/3dlfWs-STARRY_NIGHT.md) | Buffer A 状态像素、Buffer B 3D 噪声 atlas、月面/云图通道、最终体积云。 | 黑屏可能是 atlas 或状态 buffer 没初始化；单看 Image 截图无法判断算法。 |
+| 视频作为亮度 mask | [`Matrix Rain Shader`](../../../deep-generated/shaders/lsXSDn-Matrix_Rain_Shader.md) | 列相位、伪字符 hash、亮头/尾迹、输入视频 luminance。 | 视频不是最终画面，而是控制雨幕密度；可加无视频 fallback 验证程序雨本身。 |
+| 视频/图像字符化 | [`Ascii Art`](../../../deep-generated/shaders/lssGDj-Ascii_Art.md)、[`Digital Rain`](../../../deep-generated/shaders/ldccW4-Digital_Rain.md) | 块采样、灰度到字符索引、整数 bitmask 字体或字体 atlas。 | 字符系统和普通像素化不同；视频为空时黑屏是资源链路问题。 |
+| 自定义资源清单 | [`Load Custom Textures`](../../../deep-generated/shaders/lsGGDd-Load_Custom_Textures.md) | channel manifest、地表/云/夜光贴图、CORS、本地归档、fallback。 | 当前蓝球预览不是完整地球效果；教学重点是资产注入和通道语义。 |
+| 音频/媒体流作为数据 | [`oilArt`](../../../deep-generated/shaders/lsKGDW-oilArt.md) | `musicstream` packet、DCT/IDCT、缺块补全、长帧 warm-up。 | `musicstream` 可能是数据通道，不是普通音乐可视化；缺资源时最终画面无法恢复。 |
+
+### 学习路线建议
+
+1. 先读 `Texture - Better Filtering`，建立“采样坐标和过滤权重也可以设计”的心智模型。
+2. 再读 `Texture Repetition V/I`，学习随机 offset、Voronoi 邻域和 `textureGrad` 为什么要一起出现。
+3. 读 `Filtering procedurals`，把过滤问题从图片纹理推进到程序纹理 footprint。
+4. 读 `Raymarched Surface Displacement`，确认纹理进入 distance 后会改变命中、法线、AO 和阴影。
+5. 读 `Extruded Video Image` 与 `Tissue`，比较“视频高度挤出”和“2D 纹理层扫描伪体积”的差异。
+6. 读 `Reprojection II`，学习 cubemap 作为环境图、投影材质和模糊反射三种职责。
+7. 读 `Asteroid Debris`、`Geometric Cellular Surfaces`、`Copper / Flesh`，把 cubemap 从背景图升级成可读写的体数据缓存。
+8. 读 `STARRY NIGHT`，理解生成 atlas 与最终体积云之间的 pass 健康检查关系。
+9. 最后读 `Matrix Rain Shader`、`Ascii Art`、`Load Custom Textures`、`oilArt`，把视频/音频/外部资源统一纳入 manifest 和预览诊断。
+
+### 容易混淆的边界
+
+- 纹理采样问题、材质去重复问题和资源归档问题是三件事：画面像“贴图效果”不代表学习重点相同。
+- Cubemap 可以是 skybox、反射环境、重投影材质、GI/体数据缓存或初始化数据库；必须看它在哪个函数里被读写。
+- 视频输入可以是最终内容、亮度 mask、几何高度、字符化源图或预览健康检查对象。
+- 纹理进入 normal map 只改 shading；纹理进入 distance/height 会改变几何命中和遮蔽。
+- 伪体积层扫描和真实体积积分要分开讲：前者找阈值层，后者累积密度、透射和散射。
+- “完整可预览”只说明 pass 类型能跑，不保证自定义 Dropbox/NASA/video/musicstream 资源已归档。
+- 资源许可、源码许可、输入资产许可和输出图像许可要分开记录；restricted 案例只做学习分析。
+- 媒体 shader 的首帧截图经常不可信。视频要看当前帧，musicstream 要看 packet/warm-up，多 pass atlas 要看初始化状态。
+
+### 前端与 AI 索引建议
+
+- 每个 shader 详情页增加 channel manifest：channel、类型、来源、用途、是否必需、授权、本地路径、fallback 和预览状态。
+- 对采样类案例提供 sampling lab：LOD、导数、footprint、采样次数、去重复 offset 和左右分屏。
+- 对几何类案例提供 signal-to-geometry 面板：原图/视频、灰度高度、distance/height 写入位置、法线/AO/阴影影响。
+- 对 cubemap/atlas 类案例提供 volume layout viewer：face、slice、tile、RGBA channel、3D 坐标反查、初始化标记和插值误差。
+- 对视频/音频类案例提供 media health panel：原始帧、luminance/mask、FFT/waveform/musicstream packet、warm-up 帧和失败原因。
+- AI 检索要先问“资源在这里承担什么角色”：颜色纹理、几何信号、环境重投影、体数据缓存、媒体 mask、数据流或缺资源风险。不同角色返回的改写路径完全不同。
+
 ## 簇 1：纹理采样、过滤、LOD 与去重复
 
 | 字段 | 内容 |
