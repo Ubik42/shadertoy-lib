@@ -17,6 +17,7 @@
 | Bloom/景深/运动模糊/风格化后期 | [postprocess-color.md](postprocess-color.md) | [03-material/05-postprocess-color.md](../03-material/05-postprocess-color.md) |
 | 音频与交互 | [audio-interaction.md](audio-interaction.md) | [05-systems/03-audio-interaction.md](../05-systems/03-audio-interaction.md) |
 | 多 Pass 与反馈 | [multipass-feedback.md](multipass-feedback.md) | [05-systems/01-multipass-feedback.md](../05-systems/01-multipass-feedback.md) |
+| 纹理/Cubemap/视频/Volume/外部媒体 | [texture-media.md](texture-media.md) | [05-systems/04-texture-media.md](../05-systems/04-texture-media.md) |
 | Hash/噪声/fBM/域扭曲 | [noise-fbm-domain-warp.md](noise-fbm-domain-warp.md) | [01-foundation/03-hash-random-noise.md](../01-foundation/03-hash-random-noise.md) |
 | 云雾烟与体积积分 | [clouds-volume.md](clouds-volume.md) | [04-natural/03-clouds-fog-volume.md](../04-natural/03-clouds-fog-volume.md) |
 | 地形、高度场与自然场景 | [terrain-heightfield.md](terrain-heightfield.md) | [04-natural/02-terrain-landscape.md](../04-natural/02-terrain-landscape.md) |

@@ -54,6 +54,7 @@
 | Bloom、景深、运动模糊与风格化后期 | [打开](technical-clusters/postprocess-color.md) |
 | 音频、鼠标、键盘与交互 | [打开](technical-clusters/audio-interaction.md) |
 | 多 Pass、反馈 Buffer 与时间累积 | [打开](technical-clusters/multipass-feedback.md) |
+| 纹理、Cubemap、视频、Volume 与外部媒体 | [打开](technical-clusters/texture-media.md) |
 | Hash、噪声、fBM 与域扭曲 | [打开](technical-clusters/noise-fbm-domain-warp.md) |
 | 云、雾、烟与体积积分 | [打开](technical-clusters/clouds-volume.md) |
 | 地形、高度场与自然场景 | [打开](technical-clusters/terrain-heightfield.md) |

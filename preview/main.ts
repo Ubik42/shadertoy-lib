@@ -724,6 +724,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     keywords: ['systems.audio-interaction', 'audio-interaction', '音频', '交互', 'sound pass', 'music', 'musicstream', 'mic', 'keyboard', 'mouse', 'webcam'],
   },
   {
+    label: '纹理/Cubemap/媒体',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/texture-media.md',
+    keywords: ['systems.texture-media', 'texture-media', '纹理', '贴图', '采样', '外部媒体', 'texture', 'texture sampling', 'texturegrad', 'texturelod', 'mipmap', 'lod', 'no-tile', 'detiling', 'triplanar', 'cubemap', 'cube map', 'environment map', 'reprojection', 'video', 'webcam', 'musicstream', 'external media', 'volume', 'atlas', 'packed volume', 'media-input.texture', 'media-input.cubemap', 'media-input.video', 'media-input.volume'],
+  },
+  {
     label: 'Hash/噪声/fBM',
     href: '/curation/knowledge/teaching-manual/technical-clusters/noise-fbm-domain-warp.md',
     keywords: ['foundation.hash-random-noise', 'hash-random-noise', 'hash', '随机', '噪声', 'fbm', '域扭曲', 'voronoi', 'worley', 'cellular', 'noise', 'random', 'domain warping', 'perlin', 'simplex'],
