@@ -352,7 +352,7 @@ Desert Passage II 是一个把“昂贵程序表面函数”提前塞进 cubemap
 
 **做法拆解**
 
-### 当前代码阅读 代码结构为 Common + Cube A 预计算 + Image raymarch，复杂度为 high。Cube A 负责把函数值打包到 cubemap，Image 负责沿通道 raymarch、取样 cubemap、做沙纹 bump、岩壁 grunge、天空和雾。 主要技术归类为：cubemap precompute、packed voxel/function texture、raymarching、height/SDF hybrid tunnel、Voronoi/cellular surface、procedural sand pattern、manual interpolation、soft shadow/AO、sky/cloud/fog、texture memory tradeoff。 - GLSL 行数：1741 - GLSL 字节数：63199 - 主要函数名：CubeFaceCoords, GrungeTex, Voronoi, bumpSurf3D, calcAO, convert2DTo3D, dist, distMetric, doBumpMap, fBm, funcFace0, funcFace1, getSky, grad, gradN2D, hash, hash21, hash22, hash33, hash33G, hash41, hash41T, mainCubemap, mainImage, map, n2D, n3D, n3DT, normal, opExtrusion, path, rot, rot2, sBoxS, sBoxSU, sFract, san…
+### Pass 与数据流 代码结构为 Common + Cube A 预计算 + Image raymarch，复杂度为 high。Cube A 负责把昂贵函数值打包到 cubemap，Image 负责沿通道 raymarch、取样 cubemap、做沙纹 bump、岩壁 grunge、天空和雾。它和 Desert Passage 共享路径通道的场景骨架，但把现场计算的 cellular/Voronoi 表面函数升级成 cubemap 函数缓存，是“用显存换 Image pass 算力”的高阶变体。 主要技术归类为：cubemap precompute、packed voxel/function texture、raymarching、height/SDF hybrid tunnel、Voronoi/cellular surface、procedural sand pattern、manual interpolation、soft shadow/AO、sky/cloud/fog、texture memory tradeoff。 - GLSL 行数：1741 - GLSL 字节数：63199 - 主要函数名：CubeFaceCoords, GrungeTex, Voronoi, bumpSurf3D, calcAO, convert2DTo3D, dist, distMetric, doBumpMap, fBm, funcFace0, funcFace1, getSky, grad, gradN2D, hash, hash21, hash22, hash33, hash33G, hash41, hash41T, m…
 
 **独特亮点**
 

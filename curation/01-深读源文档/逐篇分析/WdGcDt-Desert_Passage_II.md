@@ -27,9 +27,9 @@ Desert Passage II 是沙漠峡谷/岩洞穿行镜头：镜头沿弯曲路径向�
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
-代码结构为 Common + Cube A 预计算 + Image raymarch，复杂度为 high。Cube A 负责把函数值打包到 cubemap，Image 负责沿通道 raymarch、取样 cubemap、做沙纹 bump、岩壁 grunge、天空和雾。
+代码结构为 Common + Cube A 预计算 + Image raymarch，复杂度为 high。Cube A 负责把昂贵函数值打包到 cubemap，Image 负责沿通道 raymarch、取样 cubemap、做沙纹 bump、岩壁 grunge、天空和雾。它和 `Desert Passage` 共享路径通道的场景骨架，但把现场计算的 cellular/Voronoi 表面函数升级成 cubemap 函数缓存，是“用显存换 Image pass 算力”的高阶变体。
 
 主要技术归类为：cubemap precompute、packed voxel/function texture、raymarching、height/SDF hybrid tunnel、Voronoi/cellular surface、procedural sand pattern、manual interpolation、soft shadow/AO、sky/cloud/fog、texture memory tradeoff。
 
@@ -64,13 +64,128 @@ Pass 结构如下：
 - `mainImage` 将相机 `ro.z = iTime*5` 沿路径推进，并让 lookAt 同步经过 `path`，形成穿过沙漠通道的连续飞行镜头。
 - `getSky` 生成暖色天空、太阳散射、远处云层；最终用雾和 vignette 把岩壁与天空混合。
 
-### 教学拆解建议
+### 核心函数与带注释代码
+
+Cube A 的 face 0 不是画环境贴图，而是把 3D 表面函数离散成可查表数据。一个像素的 RGBA 四个通道存相邻体素/函数值，Image pass 后面可以少做几次昂贵 Voronoi 计算。
+
+```glsl
+vec4 funcFace0(vec3 p) {
+  vec4 col;
+
+  for (int i = 0; i < 4; i++) {
+    vec3 q = p + vec3(0, i & 1, i >> 1) / dims.x;
+
+    gSc = vec3(4);
+    vec3 sc = vec3(1, 1, 1);
+    vec3 rotF = vec3(0);
+    vec3 v = Voronoi(q * gSc, sc, rotF, 1.0, 1);
+    float res = max(1.0 - v.x, 0.0);
+
+    gSc = vec3(8);
+    // 叠加不同尺度的 Voronoi/边界距离，形成岩壁表面函数
+    v = Voronoi(q * gSc, sc, rotF, 1.0, 1);
+    res = mix(res, 1.0 - max(1.0 - v.x, 0.0), 0.125);
+
+    gSc = vec3(16);
+    rotF = vec3(1);
+    v = Voronoi(q * gSc, sc, rotF, 1.0, 1);
+    res = mix(res, max(v.y - v.x, 0.0), 0.0625);
+
+    col[i] = res;           // RGBA 分别存相邻采样点
+  }
+
+  return col;
+}
+```
+
+face 1 存 2D/切片函数，主要服务沙地和地表扰动。它同样把当前 texel 及相邻 texel 打包进 RGBA，让 Image pass 中的双线性解包更便宜。
+
+```glsl
+vec4 funcFace1(vec2 uv) {
+  vec4 col;
+
+  for (int i = 0; i < 4; i++) {
+    vec3 p;
+    p.z = floor(0.0 * cubemapRes.x) / cubemapRes.x;
+    p.xy = mod(floor(uv * cubemapRes) + vec2(i & 1, i >> 1), cubemapRes) / cubemapRes;
+
+    vec3 sc = vec3(1);
+    vec3 rotF = vec3(0);
+    gSc = vec3(8);
+    vec3 v = Voronoi(p * gSc, sc, rotF, 1.0, 0);
+    float res = 1.0 - v.x;
+
+    gSc = vec3(4);
+    float res2 = n3DT(p * gSc);
+    gSc = vec3(8);
+    res2 = mix(res2, n3DT(p * gSc), 0.333);
+    gSc = vec3(16);
+    res2 = mix(res2, n3DT(p * gSc), 0.333);
+
+    col[i] = mix(res, res2, 0.5);
+  }
+
+  return col;
+}
+```
+
+`convert2DTo3D()` 是 face 0 的关键映射：把 1024x1024 的二维像素序号重新解释成 3D 体素坐标。学习时应先单独可视化这个映射，否则很难理解 cubemap face 为什么能装 3D 函数。
+
+```glsl
+vec3 convert2DTo3D(vec2 uv) {
+  uv = floor(uv * cubemapRes);
+  float iPos = dot(uv, vec2(1.0, cubemapRes.x));
+  float xyBlock = mod(iPos, dims.x * dims.y);
+
+  vec3 p = vec3(mod(floor(vec3(xyBlock, xyBlock, iPos) /
+                    vec3(1, dims.x, dims.x * dims.y)), dims));
+
+  return p / dims;          // 2D face texel -> 归一化 3D 函数坐标
+}
+```
+
+Image pass 的 `surfFunc2D()` / `surfFunc3D()` 不再现场生成完整表面函数，而是从 cubemap 查值。`txFace1()` 一次纹理采样拿到 RGBA 四个邻值，再用 `fract()` 手动混合，等价于把插值格式写进数据协议。
+
+```glsl
+float txFace1(samplerCube tx, vec2 p) {
+  p *= cubemapRes;
+  vec2 ip = floor(p);
+  p -= ip;
+  vec2 uv = fract((ip + 0.5) / cubemapRes) - 0.5;
+
+  vec4 p4 = texture(tx, vec3(0.5, uv.y, -uv.x));
+  return mix(mix(p4.x, p4.y, p.x),
+             mix(p4.z, p4.w, p.x), p.y);
+}
+
+float surfFunc2D(vec3 p) { return txFace1(iChannel0, p.xz / 64.0); }
+float surfFunc3D(vec3 p) { return txFace0(p / 8.0); }
+```
+
+最终 `map()` 回到 `Desert Passage` 式的通道组合：`path(z)` 决定走廊中心，`surfFunc3D` 给岩壁粗糙度，`surfFunc2D` 给沙地和地表扰动，返回岩壁和沙层的最小距离供 `trace()` 使用。
+
+```glsl
+float map(vec3 p) {
+  float sf3D = surfFunc3D(p);
+  float sf2D = surfFunc2D(p);
+  vec2 pth = path(p.z);
+
+  float tun = 2.0 - dist((p.xy - pth) * vec2(0.7, 1.0));
+  float ter = p.y + (0.5 - sf2D) * 4.0 - sf2D * 2.75;
+  ter = smax(ter, tun, 3.0);
+  ter += (0.5 - sf2D) + (0.5 - sf3D);
+
+  float snd = p.y - pth.y - sf2D * 2.0 + 2.65;
+  vRID = vec2(ter, snd);    // 后续材质区分岩壁/沙层
+  return min(ter, snd);
+}
+```
+
+### 教学拆解与改写
 
 - 前端文档查看器适合给这篇加一张 pass 数据流图，重点标出 Cube A face 0/face 1 分别存什么。
 - 本地预览需要确认 cubemap pass 是否与 Shadertoy 一致，否则 Image pass 会读到空函数缓存。
 - 可和 PBR + IBL 的 cubemap 用法对照：一个把 cubemap 当照明环境，一个把 cubemap 当函数数据库。
-
-### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积。辅助关联：地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching。难度 5，定位：参考样本。
 

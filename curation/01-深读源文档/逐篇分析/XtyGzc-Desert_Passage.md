@@ -20,19 +20,90 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
-单 Image pass，输入一张岩石纹理。`path(z)` 用正弦曲线定义通道中心，camera 和 `lookAt` 都沿同一条路径前进，所以镜头始终顺着通道走。`map` 先用 gyroid-like `dot(cos(p), sin(p.yzx))` 做洞穴基底，再把 `p.xy` 减去路径偏移，叠加椭圆隧道、地面、屋顶截断和 `surfFunc` 的 cellular 纹理扰动。
+| Pass | Type | File | Inputs | Outputs |
+|---|---|---|---|---|
+| Image | image | `image.glsl` | 0: 岩石/砂岩纹理 | 最终沙漠洞穴通道画面 |
 
-`cellTile` 是一个低成本 3D cellular pattern：在同一 tile 中放四个球形对象并做旋转/最小值，不使用循环和 hash。这个 cellular 层直接扰动 SDF，另外还有 texture bump 和函数 bump。渲染上用 128 步 sphere tracing、四面体法线、soft shadow、AO、三向纹理采样、mist 积分和暖色天空反射。
+这是单 Image pass 的 path-synchronized cave。`path(z)` 是数据流中心：相机 `ro`、观察点 `lookAt` 和 `map()` 内部的局部坐标都使用同一条正弦路径，所以通道转弯时几何和镜头不会脱节。`map()` 先生成 gyroid-like 洞体基底，再把当前点拉回路径局部坐标，组合椭圆通道、地面、屋顶截断和 `surfFunc()` 岩壁扰动。
 
-### 教学拆解建议
+命中后，渲染层继续按“大形、函数细节、贴图细节、空气”分层：`trace()` 最多 128 步推进；`normal()` 做四面体法线；`softShadow()` 与 `calcAO()` 给洞壁接触阴影；`tex3D()` / bump 使用输入岩石纹理增加近景粗糙度；mist 和暖色天空负责远处深度。它继承了 `Dry Rocky Gorge` 的路径空间思想，但更偏封闭洞穴和岩壁细节，而不是开阔峡谷截面。
+
+### 核心函数与带注释代码
+
+`path(z)` 是这条 shader 的学习入口。它返回 z 截面上的通道中心偏移，x 方向大幅摆动，y 方向小幅起伏；如果只让相机走这条线，而 `map()` 不用它，画面会变成镜头穿过静态洞穴。
+
+```glsl
+vec2 path(in float z) {
+  return vec2(
+    20.0 * sin(z * 0.04),
+    4.0 * cos(z * 0.09) + 3.0 * (sin(z * 0.025) - 1.0)
+  );
+}
+```
+
+`cellTile()` 是低成本 cellular 近似。它在一个 tile 中放四个固定对象，通过旋转和取最小距离制造蜂窝状岩壁；没有完整 Voronoi 的邻域搜索，也没有 hash 循环，因此重复性更强但成本低。
+
+```glsl
+float cellTile(vec3 p) {
+  vec4 d;
+  d.x = drawObject(p - vec3(0.81, 0.62, 0.53));
+  p.xy = vec2(p.y - p.x, p.y + p.x) * 0.7071;
+  d.y = drawObject(p - vec3(0.39, 0.20, 0.11));
+  // 后续继续旋转/换对象，最后取最小值
+  d.xy = min(d.xz, d.yw);
+  return min(d.x, d.y) * 2.66;
+}
+```
+
+`map()` 体现“洞体大形 + 路径局部坐标 + 表面扰动”。`cav` 是 gyroid-like 基底；`p.xy -= path(p.z)` 把世界坐标换到通道截面坐标；`tun` 是椭圆隧道，`gr` 是地面，`rf` 是屋顶截断，最后用 smooth min/max 做软组合。
+
+```glsl
+float map(vec3 p) {
+  float sf = surfFunc(p);
+  float cav = dot(cos(p * PI / 8.0), sin(p.yzx * PI / 8.0)) + 2.0;
+
+  p.xy -= path(p.z);                // 世界点 -> 当前 z 的通道局部截面
+
+  float tun = 1.5 - length(p.xy * vec2(1.0, 0.4));
+  tun = smax(tun, 1.0 - cav, 2.0) + 0.75 + (0.5 - sf);
+
+  float gr = p.y + 7.0 - cav * 0.5 + (0.5 - sf) * 0.5;
+  float rf = p.y - 15.0;
+
+  return smax(smin(tun, gr, 0.1), rf, 1.0);
+}
+```
+
+`mainImage()` 中相机也使用同一条 `path()`。这一段是通道类场景最容易写错的地方：`ro.xy`、`lookAt.xy` 和 `map()` 的局部坐标必须同步，转弯才像沿洞道飞行。
+
+```glsl
+vec3 ro = vec3(0.0, 0.0, iTime * 4.0);
+vec3 lookAt = ro + vec3(0.0, 0.0, 0.5);
+
+ro.xy += path(ro.z);
+lookAt.xy += path(lookAt.z);
+
+// 根据前方路径横向偏移轻微滚转，让镜头贴合弯道方向
+rd.xy = rot2(path(lookAt.z).x / 64.0) * rd.xy;
+```
+
+`trace()` 的终止条件随距离放宽，远处允许更粗的误差；后面的 mist 会遮住一部分 marching 误差，这也是自然场景里常见的性能取舍。
+
+```glsl
+for (int i = 0; i < 128; i++) {
+  h = map(ro + rd * t);
+  if (abs(h) < 0.002 * (t * 0.25 + 1.0) || t > FAR) break;
+  t += h * 0.8;
+}
+```
+
+### 教学拆解与改写
 
 - 标签建议：路径隧道、gyroid 洞穴、cellular 岩壁、tri-planar bump、粉尘雾、暖色峡谷。
 - 手册中应拆成 `shared path`、`cave SDF`、`surface detail`、`mist/light` 四层讲。
 - 可与无限重复 tunnel 区分：本条更强调自然洞穴的局部路径和材质层。
-
-### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM。难度 4，定位：核心样本。
 

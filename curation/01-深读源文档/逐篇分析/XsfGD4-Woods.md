@@ -20,19 +20,103 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
-单 Image pass，使用四张纹理做噪声、树皮、地面石子和颜色变化。`terrain` 用 3D/2D `fbm` 生成地形高度，并通过 `treeBase` 在规则网格上抬高树根区域。`map` 返回距离，同时把材质和辅助量打进 `suvw`：地面、树干、蘑菇分别用不同 `matID`，树和蘑菇都在 cell 中基于 hash/fbm 做尺寸和遮挡变化。
+| Pass | Type | File | Inputs | Outputs |
+|---|---|---|---|---|
+| Image | image | `image.glsl` | 0/1/2/3: 四张纹理，分别参与噪声遮罩、树皮/草地、地面石子和颜色变化 | 最终森林画面 |
 
-`raycast` 最多 128 步，命中后 `shade` 按材质分支：地面混合 dirt/grass/flowers，树干用三向纹理和 green moss，蘑菇用程序化白点。光照由 sun、sky、indirect、soft shadow、specular 和 7 个移动点光组成。`moveLights` 让点光沿地形附近运动并避开树，`doFirefly` 用到相机深度 `t`，只在不被前景挡住时增加 glow。
+这是单 pass SDF 森林，不靠 buffer 存状态。数据流可以按五层读：`terrain()` 和 `treeBase()` 先定义地形高度与树根网格；`map()` 在同一个距离函数里放地面、树干和蘑菇，并把材质 ID、局部高度、遮罩等参数打进 `suvw`；`raycast()` 最多推进 128 步找到命中点；`shade()` 按 `suvw.x` 分地面、树干、蘑菇三套材质；最后 `moveLights()` 与 `doFirefly()` 在几何外叠加移动点光和解析萤火虫 glow。
 
-### 教学拆解建议
+它和本簇锚点 `Dry Rocky Gorge` 的共同点是“复杂自然场景仍然从一个 `map()` 入口组织”；差异在于 `Woods` 不以路径通道为主，而是用规则 cell 放树、草和蘑菇，再用材质参数打包降低 shading 阶段的重复判断。学习时应把它看作“地形 + repeat placement + 材质路由”的森林架构样板。
+
+### 核心函数与带注释代码
+
+`treeBase()` 是森林分布的最小骨架。它不是完全随机撒树，而是把平面缩放到低频网格，取 cell 内相对中心的距离；`terrain()` 再在树根位置抬高地表，让树的存在反过来影响地形。
+
+```glsl
+float treeBase(vec2 pos) {
+  float chsca = 0.2;
+  vec2 chos = fract(chsca * pos) - 0.5;
+  return length(chos);      // cell 中心附近就是树根候选区
+}
+
+float terrain(vec2 pos) {
+  float h = 12.0 * fbm(pos * 0.1);
+  float r = treeBase(pos);
+  r = max(0.0, r - 0.1);
+  float ar = 1.0 * exp(-50.0 * r * r);
+  return h + ar;            // 树根附近把地形鼓起
+}
+```
+
+`map()` 的教学重点是“距离 + 材质参数一起返回”。地面默认 `matID=0`，树干命中时把 `suvw.x` 改成 1，蘑菇命中时改成 2；`suvw.yzw` 和 `info` 承载树干高度、噪声、遮罩、蘑菇局部角度等信息，`shade()` 后面就不用重新判断对象类型。
+
+```glsl
+float h = terrain(pos.xz);
+float mindist = pos.y - h;
+float t = treeBase(pos.xz);
+float treeOcc = clamp(max(0.0, t - 0.15) * 3.0, 0.0, 1.0);
+suvw = vec4(0.0, 0.0, 0.0, treeOcc); // 默认地面材质
+
+vec3 chos = vec3(fract(chsca * pos.x) - 0.5,
+                 chsca * (pos.y - h),
+                 fract(chsca * pos.z) - 0.5);
+float y = chos.y;
+float r = length(chos.xz);
+float ss = exp(-40.0 * y * y);
+float dd = fbm(pos * vec3(1.0, 0.1, 1.0) * 2.0);
+float sh = 0.08 + (0.1 + 0.25 * ss) * dd;
+float dis = (r - sh) / chsca;
+
+if (dis < mindist) {
+  mindist = dis;
+  suvw.x = 1.0;             // 树干材质
+  suvw.y = y;               // 树干局部高度
+  suvw.z = smoothstep(0.0, 1.0, dd);
+  suvw.w = smoothstep(0.0, 1.0, dd * 1.4) * clamp(0.3 + y * 1.5, 0.0, 1.0);
+  info = atan(chos.x, chos.z);
+}
+```
+
+`raycast()` 用 SDF 距离推进，但步长会随距离增大而放宽。`map()` 最后返回 `mindist * 0.5`，等于主动保守推进，换取树干、蘑菇和地面交界处更稳定的命中。
+
+```glsl
+for (int i = 0; i < 128; i++) {
+  if (h < precis || t > maxd) break;
+  h = map(ro + rd * t, suvw, info);
+  t += h * min(0.25 + 0.15 * t, 1.0);
+}
+
+if (t > maxd) {
+  t = -1.0;
+  suvw = vec4(512.0);       // 未命中时给 shading 一个明确哨兵值
+}
+```
+
+萤火虫不是每个都 raymarch 成小球。`moveLights()` 让点光贴近地形并避开树，`doFirefly()` 用解析光斑和深度判断叠 glow：只有光点到相机的距离小于当前几何命中距离时，才认为它没有被前景遮挡。
+
+```glsl
+float doFirefly(vec3 ro, vec3 rd, float t, vec3 lpo, float ra) {
+  vec3 lv = ro - lpo;
+  float ll = dot(lv, lv);
+
+  if (ll < (t * t)) {       // 比命中点近，才允许显示 glow
+    float b = dot(rd, lv);
+    float c = ll - ra;
+    float h = max(b * b - c, 0.0) / ra;
+    return h * h * h * h;
+  }
+
+  return 0.0;
+}
+```
+
+### 教学拆解与改写
 
 - 标签建议：程序森林、地形 SDF、树木网格、蘑菇、材质参数打包、萤火虫 glow。
 - 手册中应拆成 placement、raycast、material、lighting、atmosphere 五层。
 - 权利说明保持在知识库内部，教学重点是架构拆解和技术迁移。
-
-### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、火焰、极光、闪电、等离子与能量线。难度 5，定位：核心样本。
 

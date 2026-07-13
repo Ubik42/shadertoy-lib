@@ -659,6 +659,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '| 侵蚀与可编辑地貌 | #623 Eroded Terrain Noise -> #815 Advanced Terrain Erosion Filter -> #653 Mouse-Paint Eroded Mountains | 先学导数驱动沟壑，再学 packed erosion filter，最后学鼠标 raw heightmap 如何进入侵蚀解释层和最终渲染。 |',
     '| 大型自然场景管线 | #612 Postcard -> #486 Himalayas -> #712 Swiss Alps | 先用单 pass 云/山/水组合学风景层次，再读资源缓存、地形/云重投影和人形尺度参照，最后学 4x4 Bayer 分帧与 TXAA clamp。 |',
     '| SDF 地貌与近景植被 | #389 Dry Rocky Gorge -> #239 grass field with blades -> #7 Sphere FBM Terrain | 先学 `path(z)` 路径空间峡谷，再学草叶 SDF、terrain guard、repeat 邻域和 TAA 稳定，最后用球体 SDF fBm 划清 true SDF terrain 边界。 |',
+    '| SDF 场景扩展与路径通道 | #923 Woods -> #993 Desert Passage -> #692 Desert Passage II | 从材质参数打包的森林 SDF，到 `path(z)` 同步的 gyroid/cellular 洞穴，再到 cubemap 函数缓存的昂贵表面预计算。 |',
     '| 交互地貌 | #653 Mouse-Paint Eroded Mountains | 用户输入如何改变 raw heightmap，侵蚀解释层和 Image 渲染层如何解耦。 |',
     '',
     '自然场景的难点常常不是单个 noise，而是尺度管理：近景要有法线/细节，远景要有剪影/雾，天空和地形颜色要互相统一。',
