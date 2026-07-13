@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:27:23.443Z",
+  "generated_at": "2026-07-13T10:29:47.175Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -33628,7 +33628,7 @@
         "实现海面高度场求交",
         "按距离降低法线细节"
       ],
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "visual_category": "主分类/自然与环境/地形/洞穴_岩壁",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/高度场追踪",
@@ -33687,24 +33687,24 @@
             "reason": "pass 数量 2"
           },
           {
-            "chapter": "foundation.shaping-2d",
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
-            "reason": "基础形状 topic"
+            "reason": "光学材质 topic"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 14,
-            "reason": "技术是 2D SDF/线段距离"
+            "reason": "文本强调光学透明"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
@@ -33904,7 +33904,7 @@
         "比较硬阴影和软阴影",
         "写一个 AO 近似"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -33982,9 +33982,9 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "分形/折叠 topic"
+            "reason": "体积云雾 topic"
           }
         ],
         "manual_reasons": [
@@ -35678,7 +35678,7 @@
         "比较硬阴影和软阴影",
         "写一个 AO 近似"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
@@ -35690,11 +35690,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
-          },
           {
             "chapter": "foundation.shaping-2d",
             "score": 14,
@@ -35714,6 +35709,11 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
           },
           {
             "chapter": "material.postprocess-color",
@@ -40181,7 +40181,7 @@
         "用 cubemap 做环境反射",
         "把纹理当状态表读取"
       ],
-      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -42210,7 +42210,7 @@
         "把单层 noise 叠成 fBM",
         "用噪声驱动颜色、法线或位移"
       ],
-      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/曲线_线段距离",
@@ -43567,7 +43567,7 @@
         "给水面加 Fresnel",
         "做 RGB 色散对比"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -43607,6 +43607,26 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
+          },
+          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
@@ -43625,26 +43645,6 @@
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "输入类型 cubemap"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
           }
         ],
         "manual_reasons": [
@@ -43952,7 +43952,7 @@
         "把单层 noise 叠成 fBM",
         "用噪声驱动颜色、法线或位移"
       ],
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
@@ -43989,9 +43989,9 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.postprocess-color",
+            "chapter": "systems.shader-app-game-ui",
             "score": 18,
-            "reason": "主分类是后处理"
+            "reason": "主分类是 UI/游戏/教学"
           },
           {
             "chapter": "systems.shader-app-game-ui",
@@ -45527,7 +45527,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
+      "visual_category": "主分类/抽象与图案/模拟场可视化",
       "technique_paths": [
         "技术实现/音视频与输入/纹理采样",
         "技术实现/音视频与输入/视频输入",
@@ -82922,7 +82922,7 @@
         "把单层 noise 叠成 fBM",
         "用噪声驱动颜色、法线或位移"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/程序信号/Domain Warping",
@@ -82979,23 +82979,23 @@
           },
           {
             "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "主分类是分形"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
             "score": 20,
             "reason": "技术是分形/折叠"
           },
           {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
           },
           {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 12,
+            "reason": "文本强调应用/UI/复刻"
           }
         ],
         "manual_reasons": [
@@ -86245,7 +86245,7 @@
         "把单层 noise 叠成 fBM",
         "用噪声驱动颜色、法线或位移"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/程序信号/Domain Warping",
@@ -86302,11 +86302,6 @@
           },
           {
             "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "主分类是分形"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
             "score": 20,
             "reason": "技术是分形/折叠"
           },
@@ -86319,6 +86314,11 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 14,
             "reason": "文本强调体积云雾"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
           }
         ],
         "manual_reasons": [

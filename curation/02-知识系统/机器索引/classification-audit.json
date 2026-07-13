@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:27:23.685Z",
+  "generated_at": "2026-07-13T10:29:47.072Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -10,7 +10,7 @@
   "total": 1000,
   "issue_counts": {
     "thin-manual-reason": 46,
-    "low-visual-confidence": 196,
+    "low-visual-confidence": 186,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74,
@@ -4419,20 +4419,13 @@
       "name": "Precalculated Voronoi Heightmap",
       "primary_chapter": "geometry.heightfield-tracing",
       "primary_chapter_title": "高度场追踪：海面、地形与单值表面",
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/自然与环境/地形/洞穴_岩壁",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 249,
@@ -4454,19 +4447,13 @@
       "name": "Path traced GI",
       "primary_chapter": "material.normals-shadows-ao",
       "primary_chapter_title": "法线、阴影、AO 与基础光照",
-      "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
@@ -4696,20 +4683,13 @@
       "name": "Soft Shadow Variation",
       "primary_chapter": "material.normals-shadows-ao",
       "primary_chapter_title": "法线、阴影、AO 与基础光照",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.65,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.65，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 264,
@@ -5246,19 +5226,13 @@
       "name": "Copper / Flesh",
       "primary_chapter": "systems.texture-media",
       "primary_chapter_title": "纹理、Cubemap、视频与外部媒体",
-      "visual_category": "主分类/抽象与图案/噪声纹理",
-      "visual_confidence": 0.68,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "advanced",
       "priority": 92,
       "preview_capability": "visual-only",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.68，需要结合截图和深读文档确认。"
-        },
         {
           "code": "high-priority-runtime-risk",
           "severity": "P2",
@@ -5496,20 +5470,13 @@
       "name": "1D, 2D & 3D Value Noise",
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "visual_category": "主分类/抽象与图案/噪声纹理",
-      "visual_confidence": 0.68,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "tutorial",
       "priority": 97,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.68，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 312,
@@ -5683,20 +5650,13 @@
       "name": "Fast Thin-Film Interference",
       "primary_chapter": "material.reflection-refraction-fresnel",
       "primary_chapter_title": "反射、折射、Fresnel 与玻璃/水/晶体",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "advanced",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 322,
@@ -5732,20 +5692,13 @@
       "name": "noise distributions",
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "tutorial",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 325,
@@ -5948,20 +5901,13 @@
       "name": "Sand Rain",
       "primary_chapter": "systems.simulation-fluid-particles",
       "primary_chapter_title": "流体、粒子、反应扩散与元胞自动机",
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/抽象与图案/模拟场可视化",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 337,
@@ -10910,20 +10856,13 @@
       "name": "Noise - value - 2D",
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 1,
       "role": "tutorial",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 614,
@@ -11359,20 +11298,13 @@
       "name": "Noise - gradient - 2D",
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 1,
       "role": "tutorial",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 638,
