@@ -20,13 +20,85 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
 这是一个交互式高度场系统，而不是单纯的 raymarch 风景。Buffer A 存原始鼠标绘制高度：`GetBrushDelta` 根据鼠标射线和地形交点计算笔刷，拖拽抬高，按 Shift 反向降低，并支持 Backspace 复位。Buffer B 在原始高度上叠加 `ErosionFilter`，把山体转换成带沟壑、脊线和植被权重的侵蚀地形。Buffer C 生成细节纹理，Common 放相机、天空、PBR 着色、pack/unpack 等共用函数。
 
 Image pass 渲染时先用较便宜的 `mapHeight` 做地形求交，命中后才调用完整的 `map` 取材质、法线和植被/雪线信息。这样既保留了侵蚀地形的细节，又避免每一步 raymarch 都执行完整材质逻辑。画面中的海水、反射、天空和大气也在 Image/Common 中完成，所以最终看起来像一个微型地理沙盘。
 
-### 学习拆解与改写
+| Pass | Type | File | Inputs | Outputs |
+|---|---|---|---|---|
+| Buffer A | buffer | `buffer_a.glsl` | mouse / keyboard | raw painted heightmap |
+| Buffer B | buffer | `buffer_b.glsl` | 0:Buffer A | eroded height + packed erosion/ridge/tree/debug |
+| Buffer C | buffer | `buffer_c.glsl` | - | detail noise |
+| Image | image | `image.glsl` | 0:Buffer B<br>1:Buffer C<br>keyboard/mouse | final terrain, water, sky, brush overlay |
+| Common | common | `common.glsl` | - | camera, pack/unpack, sky, material helpers |
+
+### 核心函数与带注释代码
+
+Buffer A 的核心不是渲染，而是维护可编辑高度数据。第一帧或 Backspace 会把地形重置为默认小山；鼠标按下时，源码用相机射线找到地图上的笔刷位置，再把 `GetBrushDelta()` 变成高度增量。Shift 只改变符号，因此同一支笔刷可以抬高或削低地形。
+
+```glsl
+float GetBrushDelta(vec2 mapPos, vec2 cursorPos, float brushSize)
+{
+    float d = length(mapPos - cursorPos);
+    return smoothstep(brushSize, 0.0, d); // 中心强、边缘软的笔刷权重
+}
+
+if (iFrame == 0 || IsKeyDown(KEY_BACKSPACE)) {
+    height = defaultMountain;            // 重置为默认地形
+}
+
+if (iMouse.z > 0.0) {
+    float delta = GetBrushDelta(mapPos, cursorPos, brushSize);
+    if (IsKeyDown(KEY_SHIFT)) delta *= -1.0;
+    height += delta * brushStrength;     // 用户输入只改 raw heightmap
+}
+```
+
+Buffer B 继承 `Advanced Terrain Erosion Filter` 的滤镜骨架，但输入不再是自动 fBM 山体，而是 Buffer A 的 raw painted heightmap。它先读 `texture(iChannel0, p).xyz`，用原始高度构造 `fadeTarget`，再调用 `ErosionFilter()` 把手绘地形解释成有沟壑、山脊和植被权重的自然地貌。
+
+```glsl
+vec4 Heightmap(vec2 p, bool erosion)
+{
+    vec3 n = texture(iChannel0, p).xyz;   // Buffer A: 用户画出来的原始高度
+    float fadeTarget = clamp((n.x - DEFAULT_HEIGHT) / 0.15, -1.0, 1.0);
+
+    vec4 h = ErosionFilter(p, n, fadeTarget, ..., ridgeMap, debug);
+    float eroded = n.x + h.x + offset;    // 原始高度 + 侵蚀偏移
+
+    float packed = pack4(vec4(
+        clamp01(h.x / h.w * 0.5 + 0.5),
+        clamp01(ridgeMap * 0.5 + 0.5),
+        clamp01(trees * 0.5 + 0.5),
+        clamp01(debug * 0.5 + 0.5)
+    ));
+    return vec4(eroded, 0.0, 0.0, packed);
+}
+```
+
+Image pass 的模式和标准侵蚀滤镜相同：raymarch 阶段用 `mapHeight()` 快速找地表，命中后调用 `map()` 解包完整材质数据。它额外负责把鼠标笔刷半径叠到画面上，让工具状态可见。
+
+```glsl
+float mapHeight(vec2 uv)
+{
+    return GetChannel0(uv).x;             // 每一步 marching 只读取高度
+}
+
+vec4 map(vec2 uv, out float erosion,
+         out float ridgemap, out float trees, out float debug)
+{
+    vec4 packed;
+    vec3 terrain = GetChannel0Data(uv, packed);
+    erosion = packed.x * 2.0 - 1.0;
+    ridgemap = packed.y;
+    trees = packed.z;
+    debug = packed.w;
+    return vec4(terrain.x, normal);
+}
+```
+
+### 教学拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪：海面、地形与单值表面。难度 5，定位：进阶样本。
 
@@ -52,13 +124,7 @@ Image pass 渲染时先用较便宜的 `mapHeight` 做地形求交，命中后�
 - 第七阶段做渲染层分解。分别关闭海水反射、雪线、树木、岩石、雾和大气光，只保留高度场白模，再逐层叠回最终孤岛山脉。这样能分清交互地形数据和最终风景包装。
 - 第八阶段写迁移边界。迁移成工具时把“可编辑高度”“侵蚀解释层”“最终渲染层”拆开保存；MPL 2.0 和派生来源声明需要保留。前端分类应标注鼠标/键盘交互和状态保存需求。
 
-### 学习拆解与前端展示补充
-
-- 推荐学习定位：这是交互式地形编辑工具链样本，适合放在 heightmap、反馈 buffer、鼠标输入和侵蚀滤镜之后学习。
-- 前端数据流建议：Buffer A 原始绘制高度，Buffer B 侵蚀解释层，Buffer C 细节纹理，Image 地形/海水/大气渲染，四层必须分开展示。
-- 交互展示重点：笔刷抬高、Shift 降低、Backspace 重置、输入回放、默认地形/山峰/峡谷/盆地案例都应作为课程素材。
-- 调试通道建议：raw height、eroded height、ridge、tree/snow/rock 权重、pack4 通道、mapHeight 命中和完整材质结果。
-- 前端展示建议：做成“Mouse-Paint Eroded Mountains 工具链页”，用输入高度到侵蚀到最终渲染的流程图解释交互数据如何变成孤岛山脉。
+前端展示建议：这是交互式地形编辑工具链样本，适合放在 heightmap、反馈 buffer、鼠标输入和侵蚀滤镜之后学习。展示时把 Buffer A 原始绘制高度、Buffer B 侵蚀解释层、Buffer C 细节纹理、Image 地形/海水/大气渲染分开展示；交互素材应覆盖笔刷抬高、Shift 降低、Backspace 重置、输入回放、默认地形、山峰、峡谷和盆地。调试通道可提供 raw height、eroded height、ridge、tree/snow/rock 权重、pack4 通道、mapHeight 命中和完整材质结果。
 
 ## 其他信息
 
@@ -72,7 +138,7 @@ Image pass 渲染时先用较便宜的 `mapHeight` 做地形求交，命中后�
 ### 局限
 
 - 依赖鼠标和键盘交互，本地批量截图只能捕获默认山体。
-- 源码里没有看到明确许可声明。
+- 源码包含 MPL 2.0、Fewes 地形渲染派生说明和多个外部技术来源提示，复用要保留声明。
 - 这类数据更适合归入“可交互地形生成/侵蚀滤镜”，不能只按截图归为普通山景。
 
 ### 二次复查记录

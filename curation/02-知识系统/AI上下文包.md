@@ -51,7 +51,7 @@ npm run taxonomy:build
 
 - `shader-fundamentals` (806): Shader 基础与坐标系统
 - `raymarching-sdf` (821): 光线步进 / 距离场 SDF
-- `procedural-noise` (623): 程序噪声 / fBM
+- `procedural-noise` (624): 程序噪声 / fBM
 - `fractal-folding` (362): 分形 / 空间折叠
 - `volumetric-clouds` (501): 体积渲染 / 云 / 大气
 - `water-terrain-nature` (370): 水体 / 地形 / 自然
@@ -66,6 +66,6 @@ npm run taxonomy:build
 - `interaction-game-ui` (616): 交互 / 游戏 / UI
 - `texture-media` (513): 纹理 / 媒体采样
 - `optimization-code-golf` (243): 优化 / 短代码
-- `visual-composition` (852): 视觉构图 / 风格
+- `visual-composition` (853): 视觉构图 / 风格
 
 已索引 shader 数量：1000

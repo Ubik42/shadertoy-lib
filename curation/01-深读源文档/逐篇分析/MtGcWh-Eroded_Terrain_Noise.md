@@ -23,26 +23,88 @@ deep_status: reviewed_visual_and_code_eroded_terrain_noise_mit_mixed
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
-这是 Buffer A + Image 两段结构。Buffer A 生成高度和法线数据：`noised()` 来自 iq 的 2D gradient noise with analytic derivatives，返回 value 和导数；`erosion()` 改写自 guil 的 Gavoronoise，加入方向输入并返回解析导数。`mountain()` 先用 fbm 生成基础高度和斜率，再取导数 curl 得到“沿坡下流”的方向，把这个方向传给多层 erosion noise，并让后一层方向受前一层 erosion 导数影响，形成分叉沟壑。
+这是 Buffer A + Image 两段结构。Buffer A 不是最终渲染器，而是一个 procedural heightmap 生成器：它用带解析导数的 `noised()` 做基础山体，再把导数转成顺坡方向，交给 `erosion()` 生成沿坡分叉的沟壑。输出的 `vec4(h.xyz, 1.0)` 中，`x` 是高度，`y/z` 是后续可用于法线或方向调试的导数编码。
 
-Buffer A 输出 `vec4(h.xyz,1)`，其中 x 是高度，y/z 近似法线或导数编码。Image pass 默认 `#define HEIGHTMAP`，所以直接显示 `texture(iChannel0, uv).xxxw`。如果关闭 HEIGHTMAP，`march()` 会从一个固定相机沿高度图步进，做极简 3D heightfield visualization；如果打开 `SHADED`，则按高度分层调色并用法线做简单光照。
-
-Pass 结构如下：
+Image pass 只负责查看这张数据图。源码默认打开 `#define HEIGHTMAP`，因此直接把 Buffer A 的高度显示成灰度图；注释掉这个宏后，`march()` 会从固定相机沿高度场做简单步进，把同一张 buffer 当 3D terrain visualization 来看；再打开 `SHADED` 时，Image 会按高度分层调色并用 buffer 中的导数做简易光照。它的教学重点是“如何生成侵蚀地形数据”，不是完整景观包装。
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 0:buffer Buffer A | 0:4dfGRr |
 | Buffer A | buffer | `buffer_a.glsl` | - | 0:4dXGR8 |
 
-### 教学拆解建议
+### 核心函数与带注释代码
 
-- 在知识库中标记“MIT + CC BY-NC-SA adapted component”的混合授权。
-- 把 analytic derivative noise、Gavoronoise、erosion direction 三者关系拆成学习笔记。
-- 可生成 heightmap/3D/shaded 三种模式截图，帮助人类理解宏开关。
+`noised()` 是本例的地形基础。它返回三元组：噪声高度、x 方向导数、y 方向导数。普通 fBM 只能告诉你“哪里高”，解析导数额外告诉你“坡面朝哪里变化”，后面的侵蚀方向就从这里来。
 
-### 学习拆解与改写
+```glsl
+vec3 noised(in vec2 p)
+{
+    // x: noise value, yz: analytic derivatives.
+    // 教学上可把三个通道分别显示成 height / dx / dy。
+}
+```
+
+`erosion()` 改写自 Gavoronoise，但多了 `dir` 输入。每个网格邻域点不只按距离贡献，还会沿 `dir` 投影，形成“顺着方向拉开的沟线”。返回值同样包含高度贡献和导数贡献，后续 octave 可以继续使用这些导数改变流向。
+
+```glsl
+vec3 erosion(in vec2 p, vec2 dir)
+{
+    for (int i = -2; i <= 1; i++)
+    for (int j = -2; j <= 1; j++)
+    {
+        vec2 pp = ...;                 // 当前随机特征点相对采样点的位置
+        float w = exp(-dot(pp, pp) * 2.0);
+        float mag = dot(pp, dir);       // 沿坡向投影，控制沟线方向
+        va += vec3(cos(mag * f), -sin(mag * f) * (pp + dir)) * w;
+        wt += w;
+    }
+    return va / wt;                     // x 是沟壑高度，yz 是沟壑导数
+}
+```
+
+`mountain()` 是完整骨架：先用两层导数噪声生成基础山体 `n`，再由 `n.zy` 构造方向 `dir`，最后把多层 erosion 叠上去。关键细节是 `dir + h.zy`：上一层沟壑的导数会改变下一层流向，因此沟道会分叉，而不是成为一组均匀斜纹。
+
+```glsl
+vec3 mountain(vec2 p, float s)
+{
+    vec3 n = vec3(0.0);
+    for (int i = 0; i < 2; i++)
+    {
+        n += noised(p * s * nf) * na * vec3(1.0, nf, nf);
+        na *= 0.5;
+        nf *= 2.0;
+    }
+
+    vec2 dir = n.zy * vec2(1.0, -1.0);  // 用基础高度导数得到顺坡方向
+    vec3 h = vec3(0.0);
+    for (int i = 0; i < 5; i++)
+    {
+        h += erosion(p * f, dir + h.zy * vec2(1.0, -1.0))
+             * a * vec3(1.0, f, f);
+        a *= 0.4;
+        f *= 2.0;
+    }
+
+    return vec3(smoothstep(-1.0, 1.0, n.x) + h.x * 0.05,
+                (n.yz + h.yz) * 0.5 + 0.5);
+}
+```
+
+Image pass 的 `HEIGHTMAP` 分支说明了它默认是数据查看器。改动宏开关时，学习者看到的是同一份 buffer 从灰度高度图、着色高度图到简易 3D 地形的不同解释方式。
+
+```glsl
+#define HEIGHTMAP
+
+#ifdef HEIGHTMAP
+    fragColor = texture(iChannel0, uv).xxxw; // 只显示高度，适合检查数据
+#else
+    float t = march(ro, rd);                 // 用同一 heightmap 做简单 3D 预览
+#endif
+```
+
+### 教学拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：高度场追踪：海面、地形与单值表面、Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：进阶样本。
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T12:48:50.920Z",
+  "generated_at": "2026-07-13T12:52:59.580Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -85807,7 +85807,6 @@
         "multi-pass-feedback",
         "patterns-geometry",
         "space-energy",
-        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "natural.terrain-landscape",
@@ -89963,6 +89962,7 @@
       "likes": 237,
       "topics": [
         "raymarching-sdf",
+        "procedural-noise",
         "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
@@ -89970,7 +89970,9 @@
         "multi-pass-feedback",
         "space-energy",
         "interaction-game-ui",
-        "optimization-code-golf"
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
       ],
       "primary_chapter": "natural.terrain-landscape",
       "primary_chapter_title": "地形、山谷、沙漠与自然场景",
@@ -90025,6 +90027,31 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "systems.audio-interaction",
+            "score": 4,
+            "reason": "交互 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 14,
+            "reason": "文本强调音频/交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 6,
+            "reason": "输入类型 keyboard"
+          },
+          {
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
@@ -90045,44 +90072,19 @@
             "reason": "pass 数量 5"
           },
           {
-            "chapter": "systems.audio-interaction",
-            "score": 4,
-            "reason": "交互 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
+            "chapter": "foundation.hash-random-noise",
             "score": 18,
-            "reason": "技术是音频/输入交互"
+            "reason": "程序噪声 topic"
           },
           {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 6,
-            "reason": "输入类型 keyboard"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 10,
-            "reason": "自然场景 topic"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 20,
-            "reason": "主分类是地形/植被"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
+            "chapter": "foundation.hash-random-noise",
             "score": 12,
-            "reason": "文本强调地形自然"
+            "reason": "技术是程序信号"
           },
           {
-            "chapter": "material.pbr-brdf",
-            "score": 22,
-            "reason": "技术是 PBR/BRDF"
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
           }
         ],
         "manual_reasons": [

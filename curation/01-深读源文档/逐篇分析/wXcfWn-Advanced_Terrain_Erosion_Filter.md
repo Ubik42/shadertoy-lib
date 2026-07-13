@@ -27,11 +27,13 @@ Advanced Terrain Erosion Filter 是一个程序地形侵蚀滤镜。它先用基
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
 代码结构初判为 buffer + image，复杂度为 high。
 
 主要技术归类为：height-field / terrain tracing；procedural noise / FBM；Phacelle Noise；多 octave faded gullies；ridge map；PBR-ish terrain shading；sky / fog / tonemapping；keyboard 对比切换。它不是 path tracing，也不是体积云/体积渲染；`FractalNoise` 是多层噪声函数名，不是分形折叠几何。
+
+数据流分成三层。Buffer A 是地形数据层：`Heightmap()` 先生成基础 fBM 高度，再调用 `ErosionFilter()` 得到高度偏移、侵蚀强度、ridge map、树木权重和 debug 值，并用 `pack4()` 把多个标量压进输出通道。Buffer B 提供补充噪声/detail texture。Image pass 是渲染层：marching 过程中只调用便宜的 `mapHeight()` 取高度，命中后才调用完整 `map()` 解包法线、侵蚀量、ridge、树木和调试数据，最后交给天空、雾和 BRDF 材质。
 
 - GLSL 行数：1411
 - GLSL 字节数：52544
@@ -55,7 +57,68 @@ Pass 结构如下：
 | Buffer B | buffer | `buffer_b.glsl` | - | 0:XsXGR8 |
 | Common | common | `common.glsl` | - | - |
 
-### 学习拆解与改写
+### 核心函数与带注释代码
+
+`Heightmap()` 是读这篇的入口。它先用 `FractalNoise()` 建基础山体，再把高度归一到 `n.x`，随后把基础高度、fade target 和一组侵蚀参数交给 `ErosionFilter()`。教学时应先看关闭侵蚀的 `n.x`，再看 `h.x` 如何改变坡面。
+
+```glsl
+vec4 Heightmap(vec2 p, bool erosion)
+{
+    vec3 n = FractalNoise(pHeight, HEIGHT_FREQUENCY, HEIGHT_OCTAVES,
+                          HEIGHT_LACUNARITY, HEIGHT_GAIN)
+             * HEIGHT_AMP * vec3(heightFunctionScale, 1.0, 1.0);
+
+    float fadeTarget = clamp(n.x / (HEIGHT_AMP * 0.6), -1.0, 1.0);
+    n = n * 0.5 + vec3(0.5, 0, 0);
+
+    vec4 h = ErosionFilter(p, n, fadeTarget, ..., ridgeMap, debug);
+    if (!erosion) {
+        h = vec4(0.0);       // Enter 对比开关：只看原始高度
+        ridgeMap = 1.0;
+    }
+}
+```
+
+`ErosionFilter()` 不是水量/泥沙守恒的物理模拟，而是一个视觉地貌滤镜：多层 faded gullies 按坡向、cell scale、strength、ridge rounding、crease rounding 等参数叠加，输出“看起来像被侵蚀”的高度偏移和 ridge 数据。它最适合教可控地貌生成，而不是教完整 hydraulic erosion。
+
+`Heightmap()` 最后把侵蚀结果和材质辅助量打包。`eroded` 是真正被 Image pass 用来求交的高度；packed 通道同时保存侵蚀量、ridge map、trees 和 debug。这里展示了一个重要工程习惯：把昂贵的地貌分析放到预计算 buffer，渲染 pass 只读取结果。
+
+```glsl
+float offset = mix(TERRAIN_HEIGHT_OFFSET.x, -fadeTarget,
+                   TERRAIN_HEIGHT_OFFSET.y) * h.w;
+float eroded = n.x + h.x + offset;
+
+float packed = pack4(vec4(
+    clamp01(h.x / h.w * 0.5 + 0.5),      // erosion delta
+    clamp01(ridgeMap * 0.5 + 0.5),       // ridge / drainage mask
+    clamp01(trees * 0.5 + 0.5),          // vegetation weight
+    clamp01(debug * 0.5 + 0.5)           // debug view
+));
+return vec4(eroded, 0.0, 0.0, packed);
+```
+
+Image pass 把“找表面”和“解释表面”分开。`march()` 每一步只取 `mapHeight()`，命中后才调用 `map()` 解包完整数据并求法线、材质、树木和调试值。改写时如果把 `map()` 放进每一步 marching，画面可能相同，但成本会明显上升。
+
+```glsl
+float mapHeight(vec2 uv)
+{
+    return GetChannel0(uv).x;            // marching 阶段只读高度
+}
+
+vec4 map(vec2 uv, out float erosion,
+         out float ridgemap, out float trees, out float debug)
+{
+    vec4 data;
+    vec3 tex = GetChannel0Data(uv, data); // 命中后解包完整地貌数据
+    erosion = data.x * 2.0 - 1.0;
+    ridgemap = data.y;
+    trees = data.z;
+    debug = data.w;
+    return vec4(tex.x, normal);
+}
+```
+
+### 教学拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、云、雾、烟与体积积分。难度 5，定位：参考样本。
 
