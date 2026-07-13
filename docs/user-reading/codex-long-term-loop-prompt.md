@@ -34,11 +34,11 @@
 - 1000 个 shader 已有深读文档和学习地图。
 - 406 个深读文档已有统一的“学习拆解与前端展示补充”段落，剩余 594 个继续分批补。
 - GLSL 零基础前置课已落盘：curation/knowledge/teaching-manual/00-glsl-primer/
-- 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、audio-interaction、multipass-feedback、texture-media、simulation-fluid-particles、shader-app-game-ui、style-illustration、large-scene-organization、cinematic-cues-fixed-camera、performance-codegolf、formula-density-tunnels、remake-demoscene、noise-fbm-domain-warp、clouds-volume、terrain-heightfield、space-celestial-backgrounds。
+- 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、retro-media-pipeline、audio-interaction、multipass-feedback、texture-media、simulation-fluid-particles、shader-app-game-ui、style-illustration、large-scene-organization、cinematic-cues-fixed-camera、performance-codegolf、formula-density-tunnels、remake-demoscene、noise-fbm-domain-warp、clouds-volume、terrain-heightfield、space-celestial-backgrounds。
 - 前端查看器已能从 shader 学习导航区展示“本 shader 学什么”、前置阅读路径、技术簇、技术分层、Pass/源码入口和同类案例对照。
 
 本轮优先做一个有教学产出的主题批次。按这个顺序选方向：
-1. 围绕一个技术簇或教学问题做横向综合：例如 shader 引擎工程、复古媒体管线、短码展开训练、媒体管线或已落盘技术簇内的案例对照。
+1. 围绕一个技术簇或教学问题做横向综合：例如 shader 引擎工程、短码展开训练、媒体管线或已落盘技术簇内的案例对照。
 2. 为教学手册补“怎么学、看哪些代表、相似案例差异、常见误解、练习路线”，并把代表 shader 的证据链接回深读文档。
 3. 再处理支撑该主题的逐条深读补充：当前候选为 3dGSWR-Sphere_FBM_Terrain.md、3dl3RH-GRIS_Pause_Menu.md、3dlfWs-STARRY_NIGHT.md、3dlSzs-GLSL_Auto_Tetris.md、3dtBWX-Cube_Circle_Sketch.md、3dVfDc-Decorated_Christmas_Spiral.md。
 4. 或推进前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选。
@@ -74,7 +74,7 @@
 
 | 优先级 | 技术簇 | 对应章节 |
 |---:|---|---|
-| 1 | 二级技术簇细化：shader 引擎、复古媒体、短码展开、媒体管线、技术簇内案例对照 | `curation/knowledge/teaching-manual/technical-clusters/` |
+| 1 | 二级技术簇细化：shader 引擎、短码展开、媒体管线、技术簇内案例对照 | `curation/knowledge/teaching-manual/technical-clusters/` |
 | 2 | 教学手册横向合并：代表案例、变体案例、边界案例、练习路线 | `curation/knowledge/teaching-manual/` |
 | 3 | 前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选 | `preview/main.ts` |
 | 4 | 逐条深读展示补充，作为技术簇证据层补强 | `curation/deep-generated/shaders/*.md` |

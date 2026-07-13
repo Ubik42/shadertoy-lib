@@ -1161,6 +1161,7 @@ function renderTeachingManualFiles(
     '| 反射、折射、Fresnel 与透明材质 | [打开](technical-clusters/reflection-refraction.md) |',
     '| PBR、BRDF、面积光与路径采样 | [打开](technical-clusters/pbr-brdf.md) |',
     '| Bloom、景深、运动模糊与风格化后期 | [打开](technical-clusters/postprocess-color.md) |',
+    '| 复古媒体管线、像素调色与 CRT/VHS 显示 | [打开](technical-clusters/retro-media-pipeline.md) |',
     '| 音频、鼠标、键盘与交互 | [打开](technical-clusters/audio-interaction.md) |',
     '| 多 Pass、反馈 Buffer 与时间累积 | [打开](technical-clusters/multipass-feedback.md) |',
     '| 纹理、Cubemap、视频、Volume 与外部媒体 | [打开](technical-clusters/texture-media.md) |',

@@ -15,6 +15,7 @@
 | 透明/折射/Fresnel | [reflection-refraction.md](reflection-refraction.md) | [03-material/02-reflection-refraction-fresnel.md](../03-material/02-reflection-refraction-fresnel.md) |
 | PBR/BRDF/面积光/路径采样 | [pbr-brdf.md](pbr-brdf.md) | [03-material/03-pbr-brdf.md](../03-material/03-pbr-brdf.md) |
 | Bloom/景深/运动模糊/风格化后期 | [postprocess-color.md](postprocess-color.md) | [03-material/05-postprocess-color.md](../03-material/05-postprocess-color.md) |
+| 复古媒体管线/像素调色/CRT-VHS | [retro-media-pipeline.md](retro-media-pipeline.md) | [03-material/05-postprocess-color.md](../03-material/05-postprocess-color.md) |
 | 音频与交互 | [audio-interaction.md](audio-interaction.md) | [05-systems/03-audio-interaction.md](../05-systems/03-audio-interaction.md) |
 | 多 Pass 与反馈 | [multipass-feedback.md](multipass-feedback.md) | [05-systems/01-multipass-feedback.md](../05-systems/01-multipass-feedback.md) |
 | 纹理/Cubemap/视频/Volume/外部媒体 | [texture-media.md](texture-media.md) | [05-systems/04-texture-media.md](../05-systems/04-texture-media.md) |

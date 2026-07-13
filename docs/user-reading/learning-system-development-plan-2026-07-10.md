@@ -84,16 +84,17 @@
 8. `04-natural/03-clouds-fog-volume.md` -> `technical-clusters/clouds-volume.md`
 9. `04-natural/02-terrain-landscape.md` 和 `02-geometry/04-heightfield-tracing.md` -> `technical-clusters/terrain-heightfield.md`
 10. `03-material/05-postprocess-color.md` -> `technical-clusters/postprocess-color.md`
-11. `02-geometry/03-space-repetition-folding.md` -> `technical-clusters/space-repetition-folding.md`
-12. `02-geometry/05-voxel-grid.md` -> `technical-clusters/voxel-grid.md`
-13. `05-systems/04-texture-media.md` -> `technical-clusters/texture-media.md`
-14. `05-systems/02-simulation-fluid-particles.md` -> `technical-clusters/simulation-fluid-particles.md`
-15. `05-systems/05-shader-app-game-ui.md` -> `technical-clusters/shader-app-game-ui.md`
-16. `06-composition/01-style-illustration.md` -> `technical-clusters/style-illustration.md`
-17. `06-composition/02-large-scene-organization.md` -> `technical-clusters/large-scene-organization.md`
-18. `06-composition/02-large-scene-organization.md` -> `technical-clusters/cinematic-cues-fixed-camera.md`
-19. `06-composition/03-performance-codegolf.md` -> `technical-clusters/performance-codegolf.md`
-20. `06-composition/04-remake-demoscene.md` -> `technical-clusters/remake-demoscene.md`
+11. `03-material/05-postprocess-color.md` 和 `05-systems/05-shader-app-game-ui.md` -> `technical-clusters/retro-media-pipeline.md`
+12. `02-geometry/03-space-repetition-folding.md` -> `technical-clusters/space-repetition-folding.md`
+13. `02-geometry/05-voxel-grid.md` -> `technical-clusters/voxel-grid.md`
+14. `05-systems/04-texture-media.md` -> `technical-clusters/texture-media.md`
+15. `05-systems/02-simulation-fluid-particles.md` -> `technical-clusters/simulation-fluid-particles.md`
+16. `05-systems/05-shader-app-game-ui.md` -> `technical-clusters/shader-app-game-ui.md`
+17. `06-composition/01-style-illustration.md` -> `technical-clusters/style-illustration.md`
+18. `06-composition/02-large-scene-organization.md` -> `technical-clusters/large-scene-organization.md`
+19. `06-composition/02-large-scene-organization.md` -> `technical-clusters/cinematic-cues-fixed-camera.md`
+20. `06-composition/03-performance-codegolf.md` -> `technical-clusters/performance-codegolf.md`
+21. `06-composition/04-remake-demoscene.md` -> `technical-clusters/remake-demoscene.md`
 
 ## 阶段 3：标签置信度分层
 
@@ -193,6 +194,6 @@
 
 1. 完成阶段 1 的 `00-glsl-primer`。
 2. 把 primer 入口接入教学手册、用户阅读入口和生成脚本。
-3. 继续细化二级技术簇和教学手册横向综合：shader 引擎工程、复古媒体管线、短码展开训练、媒体管线，以及已落盘技术簇内的案例对照。
+3. 继续细化二级技术簇和教学手册横向综合：shader 引擎工程、短码展开训练、媒体管线，以及已落盘技术簇内的案例对照。
 4. 围绕当前技术簇补证据层深读段落；下一候选批次是 `3dGSWR` 批次。
 5. 继续前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选。

@@ -704,6 +704,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     keywords: ['material.postprocess-color', 'postprocess-color', '后处理', 'bloom', 'glow', '景深', 'dof', 'blur', 'bokeh', 'motion blur', '运动模糊', 'tonemap', 'tone mapping', '色调映射', 'dither', 'crt', 'vcr', 'glitch', 'scanline', 'god rays', 'radial blur', 'lens flare'],
   },
   {
+    label: '复古媒体/像素/CRT-VHS',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/retro-media-pipeline.md',
+    keywords: ['retro-media-pipeline', '复古媒体', '像素调色', '像素风', 'CRT', 'VHS', 'VCR', 'TV glitch', 'scanline', 'shadow mask', 'RGB mask', 'subpixel', 'Game Boy', 'Gameboy', 'C64', 'Commodore', 'Pico-8', 'NES', 'palette', 'dither', 'Bayer', 'ordered dithering', 'pixel art', 'pixelate', 'ASCII', 'bitmask font', 'sprite', 'tile', 'chiptune', 'Sound pass', 'FixingPixelArt', 'GM Shaders CRT', 'Meta CRT', 'VCR distortion', 'Distorted TV', 'Pixel Art Aesthetics', 'Palette Dithering Test', 'Ascii Art', 'Mario World 1-1'],
+  },
+  {
     label: '云雾烟与体积积分',
     href: '/curation/knowledge/teaching-manual/technical-clusters/clouds-volume.md',
     keywords: ['natural.clouds-fog-volume', 'clouds-fog-volume', '云', '雾', '烟', '体积', '大气', '散射', 'cloud', 'fog', 'smoke', 'volume', 'volumetric', 'atmosphere', 'scattering', 'rayleigh', 'mie'],
