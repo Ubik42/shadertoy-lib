@@ -23,41 +23,144 @@ deep_status: reviewed_visual_and_code_cubemap_volume_lighting_quality
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
-这个 shader 的重点是把体积数据和光照预计算到 cubemap。Common 定义体素坐标转换、体积盒、噪声、前向 alpha 合成和 `fDensity`。体积空间是 `[-1,1]^3`，离散为 `BOX_N=128` 的 voxel 坐标 `lmn`。`vcubeFromLMN(page,lmn)` 和 `lmnFromVCube` 把三维 voxel 地址映射到 1024x1024 cubemap face：一个 page 占两个 cube face，每个 face 排列 8x8 个 128x128 slice，因此 cubemap 被当成了结构化 3D volume storage，而不是环境贴图。
+这个 shader 的重点是把体积数据和光照预计算到 cubemap。它和 [Isosurface with SSS](WdjfDG-Isosurface_with_SSS.md) 共享“128^3 density/light-penetration page”的骨架，但最后一步不同：本例不先找等值面，而是沿相机 ray 穿过整个体积盒，把每个 sample 的密度和透射光前向合成。
 
-`fDensity` 用随机纹理驱动 3D fbm。它先计算一个较低频的 `d2` 作为主密度噪声的扭曲场，再用 `d1` 生成主密度，并根据离体积中心的水平距离提高幂次，让边缘密度更空、中心团块更突出。最后通过几段 `smoothstep` 调曲线，把连续噪声变成可见烟雾密度。
+| Pass | Type | File | Inputs | Outputs |
+|---|---|---|---|---|
+| Image | image | `image.glsl` | 0:cubemap Cube A<br>1:texture random/noise<br>2:keyboard `/presets/tex00.jpg` | 0:4dfGRr |
+| Common | common | `common.glsl` | - | - |
+| Cube A | cubemap | `cubemap.glsl` | 0:cubemap self-feedback/previz cubemap<br>1:texture random/noise | 0:4dX3Rr |
 
-Cube A 分两页写入。Page 1 存当前帧 density；Page 2 对每个 voxel 从该点朝 `LIGHT_POS` 方向 march，沿途读取 Page 1 的密度并累计透射率 `lightAmount`。这等价于为每个 voxel 预计算“从光源到这里还剩多少光”。Image pass 不再每个相机采样点都重新向光源二次 march，而是直接读取 Page 2 的 `(density, lightAmount)`，再沿相机 ray 做前向体积合成。
+数据流可以按四段读：
 
-Image pass 还有两个细节。第一，`getDataInterp` 对八个相邻 voxel 做三线性插值，避免 128^3 数据被看成明显块状格子。第二，键盘 A/S/D/F 分别用于关闭颜色、关闭光照、固定密度、显示 march 步数，说明这个 shader 本身就是一个体积渲染调试实验台。
+1. Common 定义 128^3 体数据地址。体积盒是 `[-1,1]^3`，`BOX_N=128`；`lmnFromWorldPos()` / `worldPosFromLMN()` 在世界坐标和 voxel 坐标之间转换；`vcubeFromLMN(page,lmn)` / `lmnFromVCube()` 把一个 volume page 铺到 cubemap 的两个 face 上。
+2. Cube A page 1 写介质密度。`fDensity()` 用随机纹理做 3D fbm，叠加低频扭曲、径向衰减和 smoothstep 阈值，生成盒内烟云团块。
+3. Cube A page 2 写体积光照缓存。`doPage2()` 先读取当前 voxel 的 density，再从这个 voxel 朝 `LIGHT_POS` march，沿途读 page 1 密度并累计吸收，把 `(density, lightAmount)` 写进 page 2 的 `.st`。
+4. Image pass 做相机前向体积合成。`march(camPos,nvCamDir)` 只在体积盒内步进；每步通过 `readLMN()` 从 page 2 读 density/lightAmount，把 density 转为局部 alpha，把 `colormap(density) * lightAmount` 当作烟雾颜色，用 `blendOnto()` 从前往后累积。
 
-### 教学拆解
+这条路径的学习价值在边界判断：它不是普通云层 shader，因为密度和光照先写进 cubemap；它也不是 `Isosurface with SSS` 那种等值面材质，因为最终输出来自整个体积的 alpha 合成，而不是一次表面命中。
 
-### 1. Cubemap 在这里不是天空盒
+### 核心函数与带注释代码
 
-普通 cubemap 用于环境反射或天空采样。这里的 cubemap 是一大片可反馈的存储空间。作者把 128^3 voxel 切成 slice，再铺到 cubemap face 上，用 `vcubeFromLMN` 负责地址编码。读懂这个映射后，就能理解很多 Shadertoy 高级作品如何绕过没有 3D texture / SSBO 的限制。
+Cubemap 地址系统与 `WdjfDG` 同源：一个 page 占两个 cubemap face，每个 face 放 8x8 张 128x128 slice。这里 cubemap 不是天空盒，而是 Shadertoy 中模拟 3D storage texture 的数据库。
 
-### 2. Page 1 和 Page 2 对应两个阶段
+```glsl
+vec3 vcubeFromLMN(in int page, in vec3 lmn) {
+    // l 是 x 方向 slice；tmn 是 8x8 slice atlas 的格子位置。
+    float l = mod(round(lmn.x), 128.0);
+    float tm = mod(l, 8.0);
+    float tn = mod((l - tm)/8.0, 8.0);
 
-Page 1 是介质本身：每个 voxel 的密度。Page 2 是光照缓存：每个 voxel 从光源方向看过去的剩余光量。这个拆分非常清楚，等价于传统体积渲染中的“先有密度场，再求光线透射”。区别在于它把结果写进 cubemap，供最终相机 pass 直接查表。
+    // mn 是单张 slice 内的 y/z 像素。
+    vec2 mn = mod(round(lmn.yz), 128.0);
+    vec2 fragCoord = 128.0*vec2(tm, tn) + mn + 0.5;
+    vec2 p = fragCoord*(2.0/1024.0) - 1.0;
 
-### 3. `fDensity` 的视觉目标是烟云团块
+    // page 1/2/3 分别选择 x/y/z 主轴，正负 face 各装 64 张 slice。
+    vec3 fv = page == 1 ? vec3(1.0, p) :
+              page == 2 ? vec3(p.x, 1.0, p.y) :
+                          vec3(p, 1.0);
+    return l < 64.0 ? fv : -fv;
+}
+```
 
-密度不是直接一个 fbm。低频噪声先扰动主噪声采样位置，主噪声再被径向幂次压制边缘，并通过多段 smoothstep 增强云块阈值。这样得到的是柔软但有团块边界的烟雾，而不是均匀雾气。缩略图里的棕黑密度核和蓝灰薄边都来自这个密度曲线。
+`fDensity()` 不是简单噪声阈值。`d2` 是低频扭曲场，`d1` 是主密度；`len2Inf(uvw.xz)` 越接近体积盒侧边，`pow()` 的指数越大，密度越容易被压空。最后三段 smoothstep 把柔软噪声变成有团块边界的烟雾密度。
 
-### 4. 预计算光照为什么有用
+```glsl
+float fDensity(sampler2D randSrc, vec3 lmn, float t) {
+    vec3 uvw = (lmn - vec3(63.5))/63.5;
 
-朴素体积光照通常每个相机采样点都要再向光源 march 一次，成本是“相机步数 x 光照步数”。这里把光源方向的透射率提前写到 Page 2，最终 Image 只做一次相机 march，每步读取 `density` 和 `lightAmount`。这牺牲了动态光源灵活性，但让教学管线更清楚，也更适合 Shadertoy 的 pass 结构。
+    float d2 = fbm(randSrc, vec3(0.6, 0.3, 0.6)*lmn + vec3(0.0, 8.0*t, 0.0));
+    float d1 = fbm(randSrc,
+        0.3*lmn + vec3(0.0, 4.0*t, 0.0) +
+        5.0*vec3(cos(d2*TWOPI), 2.0*d2, sin(d2*TWOPI)));
 
-### 5. 前向合成的直觉
+    // 盒子边缘密度被更强地压低，中心区域保留烟团。
+    d1 = pow(d1, mix(4.0, 12.0, smoothstep(0.6, 1.0, len2Inf(uvw.xz))));
 
-Image 中每个采样点把 `density * step` 转为局部 alpha，再把 `color * lightAmount` 作为这个局部烟雾的颜色，用 `blendOnto` 从前往后累积。密度越高，alpha 越快接近 `QUIT_ALPHA`，ray 可以提前退出；光量越低，烟雾越暗。最终图像就是“可见密度”和“被光照穿透程度”的组合。
+    return 0.02
+        + 0.2*smoothstep(0.0, 0.02, d1)
+        + 0.5*smoothstep(0.02, 0.08, d1)
+        + 0.18*smoothstep(0.08, 1.0, d1);
+}
+```
 
-### 6. Debug 键位是学习入口
+Cube A 的 page 1/page 2 分工很直接。初始化前 5 帧，page 2 不能假设 page 1 已经写好，所以 `getPage1()` 直接重新计算密度；稳定后再从上帧 cubemap 回读，降低重复计算。
 
-A/S/D/F 让你分别看颜色、光照、密度和步数影响。对于体积 shader，debug 通道不是附属功能，而是理解管线的必要工具。前端若能暴露这些键位或提供固定截图，会比单张最终图更适合作为教学材料。
+```glsl
+vec4 doPage1(vec3 lmn) {
+    return vec4(fDensity(iChannel1, lmn, iTime), 1.0, 1.0, 1.0);
+}
+
+vec4 getPage1(vec3 lmn) {
+    bool isInit = iFrame < 5;
+    return isInit ? doPage1(lmn) : texture(iChannel0, vcubeFromLMN(1, lmn));
+}
+```
+
+Page 2 的 `march()` 是预计算体积光照。它从当前 voxel 的世界位置朝光源方向走，遇到高密度就按 `density * MAX_ALPHA_PER_UNIT_DIST * RAY_STEP_L` 扣掉透射率；透射率低于阈值或离开盒子就停止。
+
+```glsl
+float march(vec3 p, vec3 nv) {
+    float lightAmount = 1.0;
+    boxClip(BOX_MIN, BOX_MAX, p, nv, tRange, didHitBox);
+
+    for (int i=0; i<150; i++) {
+        if (t > tRange.t || lightAmount < 1.0-QUIT_ALPHA_L) { break; }
+
+        vec3 lmn = lmnFromWorldPos(p + t*nv);
+        float density = getPage1(lmn).s;
+        float calpha = clamp(density * MAX_ALPHA_PER_UNIT_DIST * RAY_STEP_L, 0.0, 1.0);
+
+        // 密度越高，沿光路剩下的 lightAmount 越小。
+        lightAmount *= 1.0 - calpha;
+        t += RAY_STEP_L;
+    }
+    return lightAmount;
+}
+
+vec4 doPage2(vec3 lmn) {
+    float density = getPage1(lmn).s;
+    float lightAmount = march(worldPosFromLMN(lmn), normalize(LIGHT_POS - worldPosFromLMN(lmn)));
+    return vec4(density, lightAmount, 1.0, 1.0);
+}
+```
+
+Image pass 只读 page 2 的 `.st`：`.s` 是 density，`.t` 是 lightAmount。`getDataInterp()` 手写 8 角三线性插值，避免 nearest 采样让 128^3 体素块直接暴露出来。S 键会把 `lightAmount` 固定为 1，用于观察“没有体积自遮挡”的结果。
+
+```glsl
+#define DATA(lmn) texture(iChannel0, vcubeFromLMN(2, lmn)).st
+
+void readLMN(in vec3 lmn, out float density, out float lightAmount) {
+    vec2 data = getDataInterp(lmn);
+
+    bool noLight = texelFetch(iChannel2, ivec2(KEY_S,0), 0).x > 0.5;
+    lightAmount = noLight ? 1.0 : data.t;
+    lightAmount = mix(lightAmount, 1.0, 0.025);
+    density = data.s;
+}
+```
+
+最终相机 march 是前向 alpha 合成。`boxClip()` 先求 ray 进入/离开体积盒的区间；循环里每步读 density/light，A 键把颜色固定为白色，D 键把密度固定为 0.1，F 键显示步数。`color.a > QUIT_ALPHA` 时提前退出，避免在几乎不透明的烟雾后继续采样。
+
+```glsl
+for (; i<150; i++) {
+    if (t > tRange.t || color.a > QUIT_ALPHA) { break; }
+
+    readLMN(lmnFromWorldPos(p + t*nv), density, lightAmount);
+
+    vec3 cfrag = noColor ? vec3(1.0) : colormap(0.7*density+0.8);
+    density = noDensity ? 0.1 : density;
+
+    float calpha = density * MAX_ALPHA_PER_UNIT_DIST * RAY_STEP;
+    vec4 ci = clamp(vec4(cfrag * lightAmount, 1.0) * calpha, 0.0, 1.0);
+    color = blendOnto(color, ci);
+
+    t += RAY_STEP;
+}
+```
 
 ### 学习拆解与改写
 

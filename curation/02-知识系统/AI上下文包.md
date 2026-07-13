@@ -58,7 +58,7 @@ npm run taxonomy:build
 - `lighting-materials` (834): 光照 / 材质
 - `path-tracing` (86): 路径追踪 / 光线追踪
 - `postprocessing` (585): 后处理 / 图像滤镜
-- `multi-pass-feedback` (479): 多 Pass / 反馈
+- `multi-pass-feedback` (480): 多 Pass / 反馈
 - `simulation-fluid` (352): 模拟 / 流体状态
 - `patterns-geometry` (567): 图案 / 几何 / 平铺
 - `space-energy` (503): 太空 / 火焰 / 能量
