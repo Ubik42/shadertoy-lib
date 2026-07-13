@@ -1,6 +1,6 @@
 # 1000 个 Shader 分类质量审计
 
-生成时间：2026-07-13T11:01:42.604Z
+生成时间：2026-07-13T11:04:59.222Z
 
 ## 结论
 
@@ -8,10 +8,10 @@
 
 - 总数：1000
 - 学习分类记录：1000
-- 当前命中审计疑点：307
+- 当前命中审计疑点：297
 - P1：0
 - P2：116
-- P3：191
+- P3：181
 
 ## 当前最需要做的事
 
@@ -26,8 +26,8 @@
 | 疑点 | 数量 |
 |---|---:|
 | technique-overload | 144 |
-| low-visual-confidence | 82 |
 | high-priority-runtime-risk | 74 |
+| low-visual-confidence | 72 |
 | thin-manual-reason | 46 |
 | review-queue-runtime-risk | 31 |
 
