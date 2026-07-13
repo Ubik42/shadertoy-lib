@@ -57,9 +57,9 @@ npm run taxonomy:build
 - `water-terrain-nature` (370): 水体 / 地形 / 自然
 - `lighting-materials` (834): 光照 / 材质
 - `path-tracing` (86): 路径追踪 / 光线追踪
-- `postprocessing` (586): 后处理 / 图像滤镜
+- `postprocessing` (585): 后处理 / 图像滤镜
 - `multi-pass-feedback` (479): 多 Pass / 反馈
-- `simulation-fluid` (351): 模拟 / 流体状态
+- `simulation-fluid` (352): 模拟 / 流体状态
 - `patterns-geometry` (566): 图案 / 几何 / 平铺
 - `space-energy` (502): 太空 / 火焰 / 能量
 - `audio-sound` (92): 音频 / 声音

@@ -25,7 +25,7 @@ Terrian 是一个程序雪山峡谷与水面场景。Buffer A 里完成高度场
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
 核心渲染在 Buffer A，Image pass 只采样 Buffer A 并做轻量 vignette。源码注释标注为 CC BY-NC-SA 3.0，并提到受 iq 的 Rainforest 和 Shane 的 Dry Rocky Gorge 启发。
 
@@ -42,14 +42,61 @@ Pass 结构：
 | Image | image | `image.glsl` | 0: buffer `4dXGR8` | 0: `4dfGRr` |
 | Buffer A | buffer | `buffer_a.glsl` | 1: texture `3871...90f0.jpg`<br>0: self buffer `4dXGR8` | 0: `4dXGR8` |
 
-### 教学拆解建议
+数据流可以按“天空底色 -> 水面交点 -> 地形交点 -> 谁在前面 -> 对应材质渲染 -> 雾和 tone map”来读。`scene()` 先算 `render_sky()`，再分别得到 `t0=intersect_water(ro,rd)` 和 `t1=march_terrian(ro,rd,50.,2000.)`；如果地形更近就渲染地形，否则渲染水面，并把后方地形颜色传给水体折射。Image pass 没有新的几何逻辑，只负责从 Buffer A 取色和加暗角。
 
-- 二次深读可重点拆 `march_terrian()`、水面求交和材质混合。
-- 可作为“地形 + 水面 + 雪线”的基准参考，和 Seascape、Dry Rocky Gorge、Mountains & Lakes 对照学习。
-- 如果后续本地预览出现差异，先检查自反馈 buffer 初始化和 AA 宏。
-- 教学书中应与 `Sphere FBM Terrain` 对照：height-field 稳定易控，SDF terrain 体积感更强但成本更高。
+### 核心函数与带注释代码
 
-### 学习拆解与改写
+`terrian(p)` 是单值高度场：任意 `xz` 只有一个高度。它用 9 层 value noise fBM 累积，再用 `smoothstep(-0.5,0.7,a)` 压出更明确的山体范围，最后放大到 300 的高度尺度。
+
+```glsl
+float terrian(vec2 p)
+{
+    p *= 0.0045;
+    float a = 0.0;
+    float b = 0.5;
+    for(int i=0; i<9; i++)
+    {
+        a += b * noise(p);
+        b *= 0.5;
+        p = 2.0 * m2 * p;
+    }
+    a = smoothstep(-0.5, 0.7, a);
+    return a * 300.;
+}
+```
+
+这里的 `smoothstep` 是地貌 shaping，不是抗锯齿。它把噪声的低值区域压平，把中高值推成山体。若去掉这一步，场景会更像普通 fBM 起伏；若提高上界，山体会更稀疏，水面和峡谷空隙更明显。
+
+`march_terrian()` 是本例最重要的 height-field 求交。它不是 SDF sphere tracing，而是在找 `p.y - terrian(p.xz) == 0` 的交点：远离地表时按高度差推进，靠近地表时用 `log(abs(d)+1.1)` 缩小步长；一旦符号翻转，说明射线跨过了地表，再做 6 次二分。
+
+```glsl
+float d = p.y - terrian(p.xz);
+float sgn = sign(d);
+...
+if(sign(d) != sgn) {
+    bisect = true;  // 已跨过高度面，进入二分修正
+    break;
+}
+if(d > 1.) t += d * 0.4;
+else       t += log(abs(d) + 1.1);
+```
+
+这个结构的教学价值在于“高度差不是安全距离”。在低角度视线下，大步前进可能穿过山脊，所以它需要符号检测和二分。把它和 `Sphere FBM Terrain` 的 `t += h.x*1.5` 对照，读者能看清 height-field tracing 与真正 SDF raymarch 的前提不同。
+
+水面与地形分开求交，避免把湖面硬塞进高度函数：
+
+```glsl
+float t0 = intersect_water(ro, rd);              // 固定水位附近的平面交点
+float t1 = march_terrian(ro, rd, 50., 2000.);    // 山体高度场交点
+if(t1 < t0) col = render_terrian(ro, rd, t1, fragCoord);
+else        col = render_water(ro, rd, t0, t1, fragCoord, col);
+```
+
+`render_water()` 内部会用 `water_normal()` 扰动法线，计算反射 `reflect(rd,n)`、折射 `refract(rd,n,1./1.33)`、Fresnel、高光，并沿反射方向再次调用 `march_terrian()` 找山体倒影。`t1-t` 越小，说明水面下方地形越近，折射色越强。这个排序是“湖面可信”的关键。
+
+地形材质不是单纯按高度涂色。`terrian_material()` 把三平面纹理、法线朝上程度和高度区间混合成岩石/植被；`bump_mapping()` 再用纹理亮度差分扰动法线；`terrian_shadow()` 沿太阳方向再次采高度差做遮挡。改写时应先输出 height、normal、shadow、material 四张调试图，再组合最终颜色。
+
+### 教学拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：高度场追踪：海面、地形与单值表面、水体与海面、反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：核心样本。
 

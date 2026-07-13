@@ -20,7 +20,7 @@ deep_status: reviewed_visual_and_code_restricted_terrain_flythrough_motionblur_q
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
 Buffer A + Image。Buffer A 做主要地形渲染，Image pass 读取 buffer 并做模糊/重投影类后处理。地形是高度场：
 
@@ -29,9 +29,77 @@ Buffer A + Image。Buffer A 做主要地形渲染，Image pass 读取 buffer 并
 - `raycast` / `render` 负责地形求交、软阴影、雾和户外光照。
 - `camPath` / `moveCamera` 控制飞行路径。
 
-它是 2009 demo Elevated 的 raymarched 版本，重点是地形 marching、户外光照和相机路径。
+| Pass | 源码 | 输入 | 输出 | 教学作用 |
+|---|---|---|---|---|
+| Buffer A | `buffer_a.glsl` | 噪声纹理 `iChannel0` | 主颜色 + 压缩速度/天空标记 | 渲染地形、天空、雾、材质，并把世界命中点回投成 motion vector。 |
+| Image | `image.glsl` | Buffer A | 最终颜色 | 解码 `data.w` 里的速度，沿速度方向 32 次采样做线性 motion blur，再做暗角和调色。 |
 
-### 学习拆解与改写
+阅读顺序应是 `moveCamera -> terrainL/M/H -> raycast/render -> velocity encode -> Image motion blur`。它不是单纯“噪声山体”，而是把高度函数预算、相机路径和后处理合成一条高速飞行管线。
+
+### 核心函数与带注释代码
+
+`terrainH/M/L` 是同一个高度生成器的三档预算。每一层噪声都返回值和解析导数，导数累积到 `d` 后用 `1.0+dot(d,d)` 压制过陡坡度：
+
+```glsl
+vec3 n = noised(p);     // x 是高度噪声，yz 是解析导数
+d += n.yz;
+a += b * n.x / (1.0 + dot(d,d));
+b *= 0.5;
+p = m2 * p * 2.0;
+```
+
+`terrainL` 只循环 3 次，给相机贴地用；`terrainM` 循环 9 次，给 raycast 和 soft shadow 用；`terrainH` 循环 16 次，给近处法线和细节用。把三档统一成 16 层会浪费大量求交预算；全部降到 3 层则飞行安全但山体近景会变钝。
+
+`raycast()` 沿射线寻找 `pos.y - terrainM(pos.xz)` 的零点。这里的 `h` 是相对高度差，不是严格 SDF，所以步进系数只有 `0.4`，并用随距离放大的阈值 `0.0015*t` 作为命中条件：
+
+```glsl
+for(int i=0; i<300; i++)
+{
+    vec3 pos = ro + t*rd;
+    float h = pos.y - terrainM(pos.xz);
+    if(abs(h) < (0.0015*t) || t > tmax) break;
+    t += 0.4 * h;
+}
+```
+
+阈值随 `t` 增大能让远景更早停止，避免为几乎不可见的山脊细节付出同样成本。`calcNormal()` 则反过来使用 `terrainH`，并让差分半径跟距离成比例：
+
+```glsl
+vec2 eps = vec2(0.001*t, 0.0);
+return normalize(vec3(
+    terrainH(pos.xz-eps.xy) - terrainH(pos.xz+eps.xy),
+    2.0*eps.x,
+    terrainH(pos.xz-eps.yx) - terrainH(pos.xz+eps.yx)
+));
+```
+
+这段说明地形细节不是“越近越多采样”这么简单，而是求交用中等精度稳定找到表面，着色再用高精度高度差分补局部法线。
+
+相机路径也依赖高度预算。`moveCamera()` 先沿 `camPath(time)` 取一条平面路径，再用 `terrainL(ro.xz)+22*SC` 把相机抬到地表上方；目标点取未来 3 秒路径并略向下看：
+
+```glsl
+vec3 ro = camPath(time);
+vec3 ta = camPath(time + 3.0);
+ro.y = terrainL(ro.xz) + 22.0*SC;
+ta.y = ro.y - 20.0*SC;
+```
+
+因此飞行镜头不是随便移动相机，而是用低预算地形做导航。改写时可以先冻结 `camPath`，只观察相机离地高度；若相机经常穿山，问题通常在路径高度或 `terrainL` 与 `terrainM` 的差异。
+
+Buffer A 最后把当前世界命中点投影到上一帧相机，压缩成一个浮点写入 alpha；Image pass 解码后做 32 次线性采样：
+
+```glsl
+// Buffer A: 把上一帧屏幕位移压进 data.w
+vel = floor(spos.x*1023.0) + floor(spos.y*1023.0)*1024.0;
+
+// Image: 解码速度并沿方向模糊
+vec2 dir = (-1.0 + 2.0*vec2(ss, st)) * 0.25;
+for(int i=0; i<32; i++) col += texture(iChannel0, uv + dir*h).xyz;
+```
+
+`data.w < 0` 代表天空，不走模糊路径。这个设计把“高速穿越”的镜头感从相机运动延伸到后处理数据流，适合在教学中单独输出速度图和 blur 前后对比。
+
+### 教学拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：高度场追踪：海面、地形与单值表面、法线、阴影、AO 与基础光照。难度 4，定位：核心样本。
 

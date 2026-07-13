@@ -27,7 +27,7 @@ Sphere FBM Terrain 是一个写实山地/湖泊/天空场景：镜头在低矮�
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
 代码结构为 Buffer A 渲染/积累 + Image 调色后处理，复杂度为 high。Buffer A 是核心渲染 pass，Image 只做读取、调色、暗角和轻微 dithering。
 
@@ -63,14 +63,66 @@ Pass 结构如下：
 - `USE_REPROJECTION` 把上一帧相机矩阵写在 buffer 顶部像素，并按世界命中点回投上一帧颜色，用 `mix(ocol, col, 0.25)` 做时间稳定。
 - `sceneSetup` 每 75 秒切换多段镜头、湖面高度和太阳方向；`Image` pass 只做曝光式调色、暗角和廉价 dithering。
 
-### 教学拆解建议
+### 核心函数与带注释代码
 
-- 检索系统应把它标成 restricted，只允许总结技术机制和保留原始链接。
-- 适合和普通 height-field terrain、Seascape、Elevated 等条目对照，整理“heightmap vs true SDF terrain”的差异。
-- 如果做本地教学图，应单独截图 `sdBase -> sdFbm -> map -> raycast -> reprojection` 的链路。
-- 教学书中可把 `Terrian` 作为 height-field 对照，把本条作为 SDF terrain 对照。
+`sph()` 和 `sdBase()` 是这篇和普通 heightmap 的分界线。它不是在 `xz` 上取高度，而是在 3D 网格八个角点放随机半径球，返回当前位置到最近球体的距离：
 
-### 学习拆解与改写
+```glsl
+float sph(vec3 i, vec3 f, vec3 c)
+{
+    vec3  p = 17.0*fract((i+c)*0.3183099+vec3(0.11,0.17,0.13));
+    float w = fract(p.x*p.y*p.z*(p.x+p.y+p.z));
+    float r = 0.7*w*w;
+    return length(f-c) - r; // 到 cell 角点随机球的距离
+}
+```
+
+`sdBase(p)` 对当前 cell 的 8 个角点调用 `sph()` 并取最小值，所以一层基础形体已经是三维球体集合。它天然可以形成凹陷、遮挡和局部悬垂；这正是 `Terrian` 或 `Elevated` 这类 `y=h(x,z)` 无法表达的部分。
+
+`sdFbm()` 把基础球体距离场做多 octave 组合。每层先判断是否还值得采样：`d>s*0.866` 表示当前距离已经远过该尺度可能影响的范围，`s<th` 表示小于当前像素/距离阈值；满足任一条件就提前退出。
+
+```glsl
+float n = s * sdBase(q);
+n = smax(n, d - 0.1*s, 0.3*s); // 限制新细节不要离当前地形太远
+d = smin(n, d,       0.3*s);   // 把这一层球体细节并入距离场
+q = m * q;
+s = 0.415 * s;
+```
+
+`smax` 像切削，避免小球体在空中到处生成；`smin` 像平滑并入，把新尺度岩块合到现有地形。改 `0.3*s` 会直接改变岩体接缝硬度；改 `s=0.415*s` 会改变细节尺度衰减和成本。
+
+`map()` 先给一个大球面基底，再调用 `sdFbm()`，最后把湖面作为第二种距离对象插入同一场景。返回值的 `x` 是距离，`y` 既参与材质/遮蔽，也用负值标识水面：
+
+```glsl
+float d = length(p-vec3(0.0,-250.0,0.0))-250.0; // 大尺度地表基底
+vec2 dt = sdFbm(p, dis*precis, d);
+float dp = p.y - gLakeHei;
+dp = max(dp, length(p.xz)-5.0);                 // 有半径限制的湖面
+if(dp < dt.x) { dt.y = -abs(dp-dt.x+...); dt.x = dp; }
+return dt;
+```
+
+`raycast()` 最多 512 步，命中后返回 `vec3(t, abs(h.y), materialId)`：`materialId` 为 1 表示地形，为 2 表示水。这里可以 overstep `t += h.x*1.5`，因为 `map` 是真正的三维距离场近似；这和 height-field 的符号跨越/二分读法不同。
+
+画质工程有两条主线。第一条是 ray differentials：当前像素和相邻像素的 ray 命中同一表面后，`calcDpDxy()` 估计命中点在世界空间的导数，再交给 `textureGrad` 采样岩石/水面纹理：
+
+```glsl
+calcDpDxy(ro, rd, rdx, rdy, t, nor, dposdx, dposdy);
+vec3 te1 = textureGrad(iChannel2, pos.xz, dposdx.xz, dposdy.xz).xyz;
+```
+
+相机移动时，远处纹理不会因为普通 `texture()` 的隐式导数失效而闪烁。第二条是 reprojection：Buffer A 顶部 3 个像素保存当前相机矩阵，下一帧把当前世界命中点投回旧相机，并和历史颜色混合：
+
+```glsl
+mat4 oldCam = mat4(textureLod(iChannel0, vec2(0.5,0.5)/iResolution.xy, 0.0), ...);
+vec4 wpos = vec4(ro + rd*t, 1.0);
+vec2 spos = 0.5 + 0.5 * (fl*(wpos*oldCam).xy/(wpos*oldCam).z) * vec2(asr,1.0);
+col = mix(textureLod(iChannel0, spos, 0.0).xyz, col, 0.25);
+```
+
+这套稳定化只适合镜头连续移动。快速切镜、湖面高度变化或错误的旧相机矩阵会导致 ghosting，所以教学中应把它作为“高成本 SDF 场景的画质工程”，而不是普通颜色平均技巧。
+
+### 教学拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
 

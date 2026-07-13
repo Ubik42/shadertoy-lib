@@ -20,25 +20,58 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
 两 pass，但 Common 主要是共享结构体和相机工具：`rayDirection`、`viewMatrix`、`calcLookAtMatrix` 负责从相机位置和目标点生成射线。
 
+| Pass | 源码 | 输入 | 输出 | 教学作用 |
+|---|---|---|---|---|
+| Common | `common.glsl` | 无纹理输入 | 相机射线和 look-at 矩阵工具 | 把屏幕像素变成世界空间 ray。 |
+| Image | `image.glsl` | `iTime`、`iResolution` | 黑白线框高度场 | 定义高度函数、切片距离场、保守 raymarch 和亮度。 |
+
+这篇的读法应从 `heightAtPos -> world -> march -> color` 顺着走：先有一个可独立画成 2D 图的高度函数，再用 z 方向薄切片把连续曲面变成线框，最后用保守步进找到白线。Common 的相机工具是通用基础，不是本例的算法核心。
+
+### 核心函数与带注释代码
+
 Image pass 的核心是 `heightAtPos(p)`。它先计算 `p.x + sin(p.z*.5+iTime)*3`，并 clamp 到 `[-PI, PI]`，再取 cos 映射到 0..1，随后 `pow(abs(val),4)` 强化峰谷，最后乘以 `sin(p.z*.5+iTime)*3` 得到沿 z 方向变化的高度。
+
+```glsl
+float heightAtPos(vec3 p){
+    float phase = p.x + sin(p.z*.5+iTime) * 3.;
+    float val = cos(clamp(phase, -PI, PI)) * .5 + .5;
+    return pow(abs(val), 4.) * sin(p.z*.5+iTime) * 3.;
+}
+```
+
+`phase` 让 x 方向的波形随 z/time 横向偏移；`pow(abs(val), 4.)` 把普通余弦波压成更尖的脊线；最后一项让整体高度沿 z 起伏。把 `pow` 指数降到 1，会得到更圆滑的连续波面；把最后的 `sin` 去掉，则高度不再沿深度方向翻动。
 
 `world(p)` 把这个高度函数转成距离场式的线框切片。它设定 z 方向 spacing 为 `.2`，通过 `mod(mp.z, spacing)-spacing*.5` 取得当前切片内偏移 `v`，再用两次 `opSubtraction` 把一个薄 z 条带和高度面组合起来，留下接近波面高度的细线。
 
+```glsl
+float world(vec3 p){
+    float spacing = .2;
+    float v = mod(p.z, spacing) - spacing * .5;
+    float surface = -p.y + heightAtPos(p);      // 离高度面的符号距离近似
+    float stripe = opSubtraction(v + .001, v - .001); // z 方向薄条带
+    return opSubtraction(surface, stripe);      // 高度面 ∩ 薄条带
+}
+```
+
+这里不是严格 SDF。`surface` 只表示“像素点在高度面上方还是下方”，`stripe` 只限制 z 向线宽，组合后更像一个可 march 的 mask。线宽从 `.001` 加大时，白线变粗也更不容易漏检；spacing 加大时，深度方向切片减少，曲面读起来更稀疏。
+
 `march` 最多 128 步，每步前进 `hit*.25`，阈值 `.001`。因为距离场不是严格 SDF，步长保守缩小。`color` 根据当前位置 y 与 `heightAtPos(pos)-.05` 的距离给白色，离波面越近越亮。
 
-相机从 `(0,10,10)` 看向原点，输出没有复杂光照、材质或后处理，重点是把一个简单高度函数展示成可读的线框波面。
+```glsl
+for(int i=0; i<MAX_MARCHING_STEPS; i++){
+    float hit = world(eye + marchingDirection * t);
+    if(hit < .001) return t;
+    t += hit * .25; // 非严格 SDF，用 1/4 步长换稳定
+}
+```
 
-### 教学拆解建议
+如果把 `.25` 改成 `1.0`，大步进会更快，但细切片容易被跨过去；如果把阈值调大，线更容易命中但厚度和闪烁也会增加。
 
-- 标签建议：function visualization、height field、wire slice、conservative raymarch、sine wave、minimal shading。
-- 手册中建议逐步展示“连续高度面”和“z 切片线框”的差别。
-- 可标注“非严格 SDF”，说明为什么步长系数小于 1。
-
-### 学习拆解与改写
+### 教学拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 高度场追踪：海面、地形与单值表面。辅助关联：2D 形状函数、mask 与抗锯齿、SDF 基元、布尔组合与 Raymarching。难度 2，定位：教程样本。
 
