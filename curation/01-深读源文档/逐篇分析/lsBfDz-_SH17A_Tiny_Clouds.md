@@ -10,44 +10,23 @@ render_sample: artifacts/render-samples/lsBfDz-_SH17A_Tiny_Clouds.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个极短体积云 shader。它用宏反复采样同一噪声纹理的不同尺度，在约 200 次步进中估计云密度，并把负密度区域累积成柔和白色云海。
+
+## 视觉理解
 
 截图是非常柔和的白色云层，视线像在云海内部或云顶附近穿过，顶部露出一点蓝天。细节不多，但体积感和天空渐变都成立。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是对 IQ 经典 clouds shader 的 280 字符级再解释。代码只有一个宏 `T` 和一个极短 `mainImage`。`T` 从 noise texture 中采样，并在每次调用时把尺度 `s` 翻倍；主循环最多约 200 步，用 `p=.05*t*d` 得到当前采样点，`p.xz+=iTime` 推动云层漂移，`f=p.w+1.-T-T-T-T` 相当于用多层噪声估计密度。
 
 当 `f<0` 时，代码把颜色按 `f` 累加到输出，形成白云体积；否则跳过。短代码里把 sky color、ray direction、噪声 fBm、march 和颜色累积压在几行中完成。
 
-## 重写简介
-
-一个极短体积云 shader。它用宏反复采样同一噪声纹理的不同尺度，在约 200 次步进中估计云密度，并把负密度区域累积成柔和白色云海。
-
-## 可复用技巧
-
-- 宏副作用如 `s+=s` 可以在短代码里隐藏 fBm octave 递增。
-- 体积云不一定需要复杂光照，正确的密度阈值和天空底色已能成立。
-- `p.xz += iTime` 是最便宜的云层平移动画。
-- 这类短代码适合学习思路，不适合直接做可维护工程模板。
-
-## 局限
-
-- 源码中未看到明确许可声明。
-- 它是 IQ clouds 的短代码再解释，需保留来源语境。
-- 视觉很依赖 noise texture，且缺少完整光照/阴影模型。
-
-## 二次复查记录
-
-- 复查日期：2026-07-03
-- 入库理由：高优先级，原因包括复杂技术、媒体运行时审计、资源缺口和预览能力缺口；需要说明它是极短体积云复刻，musicstream 对视觉主体不是关键。
-- Pass / 状态结构：单 Image pass，输入 noise texture 和 SoundCloud musicstream `https://soundcloud.com/gloom/electric-bullet`。没有 buffer、模型、视频、Sound pass 或 volume。
-- 核心算法：宏 `T` 通过 `texture(iChannel0, ...)` 采样噪声并副作用式翻倍尺度 `s+=s`，压缩出 fBm octave。主循环约 200 步，`p=.05*t*d` 沿 ray 采样，`p.xz+=iTime` 做云层平移，`f=p.w+1.-T-T-T-T` 判定云密度，负值区域累积白云颜色。
-- 资源判断：noise texture 是体积云必要输入；musicstream 是额外媒体通道，当前视觉主体可在无音频下分析。源码未见明确许可，需保留来源和 IQ clouds 语境。
-- 预览边界：静态截图能表达云海，但缺少阴影/光照结构；极短代码很适合学习压缩技巧，不适合作为可维护云渲染模板。
-- 知识库用途：适合作为“280 字符级体积云”“宏副作用 fBm”“IQ clouds reinterpretation”“noise texture driven volume”的代码高尔夫案例。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM。难度 3，定位：案例样本。
 
@@ -73,7 +52,7 @@ deep_status: reviewed_visual_and_code
 - 建立可读版源码旁注：把短宏、变量复用和累积公式逐行翻译成普通 GLSL 命名版本。教学书中读者应先理解可读版，再回头看 code golf 版如何压缩。
 - 与生产云渲染列对照表：缺少光照方向、阴影、相位函数、天气参数、高度剖面和 temporal reprojection。这个条目适合学短码体积思路，不适合直接作为大型天空系统。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 学习入口应是“短码体积云如何压缩 fBM 和 raymarch”。这篇要先读可读展开版，再回头看宏副作用和变量复用，否则很难理解 `T` 和密度累积。
 - 前端应提供短码/可读版双栏：左侧原始宏和压缩代码，右侧展开后的 noise octave、ray direction、采样点、密度判断和颜色累积。每个短变量都应有职责标注。
@@ -81,7 +60,32 @@ deep_status: reviewed_visual_and_code
 - 可交互参数建议包括 octave 数、步数、密度阈值、高度偏置、云层平移速度、曝光、天空色、随机起步和短码/可读版切换。另需标注 musicstream 存在但非视觉核心。
 - 前端展示建议：详情页做“code golf 反编译”体验，默认显示可读版和调试图；用户点击任一宏片段时高亮它在体积采样管线中的作用，避免只展示难读短码。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 宏副作用如 `s+=s` 可以在短代码里隐藏 fBm octave 递增。
+- 体积云不一定需要复杂光照，正确的密度阈值和天空底色已能成立。
+- `p.xz += iTime` 是最便宜的云层平移动画。
+- 这类短代码适合学习思路，不适合直接做可维护工程模板。
+
+### 局限
+
+- 源码中未看到明确许可声明。
+- 它是 IQ clouds 的短代码再解释，需保留来源语境。
+- 视觉很依赖 noise texture，且缺少完整光照/阴影模型。
+
+### 二次复查记录
+
+- 复查日期：2026-07-03
+- 入库理由：高优先级，原因包括复杂技术、媒体运行时审计、资源缺口和预览能力缺口；需要说明它是极短体积云复刻，musicstream 对视觉主体不是关键。
+- Pass / 状态结构：单 Image pass，输入 noise texture 和 SoundCloud musicstream `https://soundcloud.com/gloom/electric-bullet`。没有 buffer、模型、视频、Sound pass 或 volume。
+- 核心算法：宏 `T` 通过 `texture(iChannel0, ...)` 采样噪声并副作用式翻倍尺度 `s+=s`，压缩出 fBm octave。主循环约 200 步，`p=.05*t*d` 沿 ray 采样，`p.xz+=iTime` 做云层平移，`f=p.w+1.-T-T-T-T` 判定云密度，负值区域累积白云颜色。
+- 资源判断：noise texture 是体积云必要输入；musicstream 是额外媒体通道，当前视觉主体可在无音频下分析。源码未见明确许可，需保留来源和 IQ clouds 语境。
+- 预览边界：静态截图能表达云海，但缺少阴影/光照结构；极短代码很适合学习压缩技巧，不适合作为可维护云渲染模板。
+- 知识库用途：适合作为“280 字符级体积云”“宏副作用 fBm”“IQ clouds reinterpretation”“noise texture driven volume”的代码高尔夫案例。
+
+### 质量审计记录
 
 审计结论：这篇应归入 code-golf volumetric clouds / IQ clouds reinterpretation。它是 280 字符级体积云压缩写法，学习点在宏副作用和最小体积累积，不是完整云光照模型。
 

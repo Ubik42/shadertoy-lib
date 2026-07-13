@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_stateless_sphere_collision_motionblur_deep
 ```
 
-## 视觉判断
+## 简介
+
+Stateless Fight 是一个无历史状态的多球碰撞渲染案例。它每帧用 hash 和时间公式生成 40 个球，在 Buffer A 中即时做 3 轮 pairwise repulsion，并保存当前/前一时刻位置；Image pass 读取这个球表，用解析 ray/sphere 求交渲染条纹球，通过随机时间插值做 motion blur，并用解析球遮蔽和手算导数过滤条纹。它的学习价值在于展示“看起来像模拟”的画面也可以由纯函数式帧内求解完成。
+
+## 视觉理解
 
 画面是一群橙色、奶白色的条纹球互相挤压漂浮，近景球体巨大，背景球体层层遮挡。球面有清晰的纬线纹理，接触处有遮蔽，整体带轻微运动模糊和暗角。
 
@@ -21,7 +25,9 @@ deep_status: reviewed_visual_and_code_stateless_sphere_collision_motionblur_deep
 
 原始描述线索：No simulation or history used, all instant and pure procedural. It's really a remix of Repelling, but doing the collisions in their own pass and adding motion blur.
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 buffer + image 结构。`common.glsl` 定义球数量和 hash；`buffer_a.glsl` 计算当前帧与前一时间采样的球位置；`image.glsl` 读取 Buffer A，做解析 ray/sphere intersection、条纹纹理、遮蔽和 AA/motion blur。
 
@@ -69,11 +75,7 @@ Image pass 没有 raymarch。它对 40 个球逐个做解析 ray/sphere intersec
 
 这是本 shader 很值得学习的一点：程序线条如果不考虑导数，会在近景大球上 aliasing 很重。
 
-## 重写简介
-
-Stateless Fight 是一个无历史状态的多球碰撞渲染案例。它每帧用 hash 和时间公式生成 40 个球，在 Buffer A 中即时做 3 轮 pairwise repulsion，并保存当前/前一时刻位置；Image pass 读取这个球表，用解析 ray/sphere 求交渲染条纹球，通过随机时间插值做 motion blur，并用解析球遮蔽和手算导数过滤条纹。它的学习价值在于展示“看起来像模拟”的画面也可以由纯函数式帧内求解完成。
-
-## 教学拆解
+### 教学拆解
 
 1. 用确定性 hash 生成可重复的球初始轨迹。
 2. 在 buffer 中把球数据写成 texel 表，而不是画颜色图。
@@ -82,40 +84,7 @@ Stateless Fight 是一个无历史状态的多球碰撞渲染案例。它每帧�
 5. 在 Image pass 中对每个球做解析相交，取最近命中。
 6. 用解析 occlusion 和 filterable line texture 提升材质可读性。
 
-## 可复用技巧
-
-- Buffer 不只用于反馈，也可以当每帧重算的数据表。
-- “无状态模拟”适合确定性对象数量有限、碰撞可快速近似的场景。
-- 多球场景优先考虑解析相交，不必强行 raymarch。
-- 程序条纹要结合 ray differential 或 fwidth，否则近景会闪。
-- Motion blur 可以通过随机时间采样几何状态实现，而不是屏幕后处理。
-
-## 局限
-
-- 只做 3 轮分离，碰撞是近似解，不保证严格物理稳定。
-- pairwise O(n^2) 对 40 个球可行，球数变大需要空间划分。
-- 只支持球体解析求交；换成复杂几何后这套性能优势会下降。
-- 作者在源码中声明了较严格的使用限制，复用时需要按源页许可处理。
-
-## 二次复查记录
-
-### 学习定位
-
-这个案例适合放在“无历史状态的程序模拟假象”。它展示了一个看起来像碰撞模拟的画面，可以每帧从确定性函数重建对象表，并在当前帧内做少量分离求解，而不依赖长期 feedback。
-
-### 源码确认
-
-`common.glsl` 定义 `NUMSPHERES=40`。Buffer A 只写前两行 texel：一行当前时间球数据，一行过去时间球数据；每个球用 hash 轨迹生成，再做 3 轮 pairwise repulsion。Image pass 用 `getSphere` 在当前/过去行之间插值，用 `sphIntersect` 做解析求交，用 `sphOcclusion` 和条纹导数过滤提升材质读数，并通过随机时间采样形成 motion blur。
-
-### 和相邻案例的区别
-
-和真实物理反馈模拟相比，它没有速度积分、碰撞历史或能量守恒；和普通 raymarch 多物体场景相比，它完全使用解析球相交，性能与几何类型绑定很强。它的教育意义是“什么时候可以用帧内确定性近似替代状态模拟”。
-
-### 学习建议
-
-读源码时先忽略 shading，只看 Buffer A 如何把 40 个球写成表；再读 Image pass 的最近球求交。不要直接复用受限代码，可以复用架构思路：确定性生成、少量局部约束、双时间采样、解析求交和运动模糊。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、法线、阴影、AO 与基础光照。难度 3，定位：核心样本。
 
@@ -140,7 +109,42 @@ Stateless Fight 是一个无历史状态的多球碰撞渲染案例。它每帧�
 - 第七阶段做 motion blur 质量测试。比较无 blur、固定多采样、随机时间插值和错误当前帧插值，观察速度快的球、遮挡边缘和条纹细节如何变化。这里可以说明“过去对象表”比屏幕后期拖影更几何正确。
 - 第八阶段写模拟边界。明确它是“无状态模拟假象”：当前帧确定性公式、有限轮松弛、解析球求交和随机时间插值共同制造动态可信度；它没有速度历史、能量守恒、碰撞响应或真实刚体积分。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- Buffer 不只用于反馈，也可以当每帧重算的数据表。
+- “无状态模拟”适合确定性对象数量有限、碰撞可快速近似的场景。
+- 多球场景优先考虑解析相交，不必强行 raymarch。
+- 程序条纹要结合 ray differential 或 fwidth，否则近景会闪。
+- Motion blur 可以通过随机时间采样几何状态实现，而不是屏幕后处理。
+
+### 局限
+
+- 只做 3 轮分离，碰撞是近似解，不保证严格物理稳定。
+- pairwise O(n^2) 对 40 个球可行，球数变大需要空间划分。
+- 只支持球体解析求交；换成复杂几何后这套性能优势会下降。
+- 作者在源码中声明了较严格的使用限制，复用时需要按源页许可处理。
+
+### 二次复查记录
+
+### 学习定位
+
+这个案例适合放在“无历史状态的程序模拟假象”。它展示了一个看起来像碰撞模拟的画面，可以每帧从确定性函数重建对象表，并在当前帧内做少量分离求解，而不依赖长期 feedback。
+
+### 源码确认
+
+`common.glsl` 定义 `NUMSPHERES=40`。Buffer A 只写前两行 texel：一行当前时间球数据，一行过去时间球数据；每个球用 hash 轨迹生成，再做 3 轮 pairwise repulsion。Image pass 用 `getSphere` 在当前/过去行之间插值，用 `sphIntersect` 做解析求交，用 `sphOcclusion` 和条纹导数过滤提升材质读数，并通过随机时间采样形成 motion blur。
+
+### 和相邻案例的区别
+
+和真实物理反馈模拟相比，它没有速度积分、碰撞历史或能量守恒；和普通 raymarch 多物体场景相比，它完全使用解析球相交，性能与几何类型绑定很强。它的教育意义是“什么时候可以用帧内确定性近似替代状态模拟”。
+
+### 学习建议
+
+读源码时先忽略 shading，只看 Buffer A 如何把 40 个球写成表；再读 Image pass 的最近球求交。不要直接复用受限代码，可以复用架构思路：确定性生成、少量局部约束、双时间采样、解析求交和运动模糊。
+
+### 质量审计记录
 
 - 分类确认：主分类放在几何/解析求交与帧内约束求解是合理的；它虽然看起来像物理模拟，但教学重点不是积分器，而是“确定性对象表 + 解析球相交 + 当前帧碰撞松弛”。
 - 技术可信度：已有分析准确抓住 Buffer A 两行数据表、3 轮 pairwise repulsion、解析 sphere intersection、手算 ray differential 和随机时间 motion blur。后续写书时应避免把它讲成真实碰撞物理。

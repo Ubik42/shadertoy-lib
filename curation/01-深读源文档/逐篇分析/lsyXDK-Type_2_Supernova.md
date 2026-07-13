@@ -12,7 +12,11 @@ deep_status: reviewed_visual_and_code_type2_supernova_volumetric_remnant
 manual_focus: bounded_volumetric_supernova
 ```
 
-## 视觉判断
+## 简介
+
+Type 2 Supernova 是一个单 pass 超新星残骸体积渲染。它用球形边界限制 raymarch 范围，在包围球内部用噪声、fBM 和 spiral noise 生成爆炸密度，再沿射线累积发光、吸收、尘埃边缘和 filmic tone mapping，形成橙红色超新星/星云 remnant。
+
+## 视觉理解
 
 缩略图是橙红色超新星残骸/体积爆炸：中心有白热亮核，外圈是厚重的火焰状尘埃、丝状星云和暗部裂纹，背景是黑色星空。它不是天空大气散射，也不是普通云层；视觉主体是球形边界内的 volumetric explosion / supernova remnant。
 
@@ -22,7 +26,9 @@ manual_focus: bounded_volumetric_supernova
 
 本地没有生成 本地样张，因此当前视觉判断以缩略图、metadata 和源码为准。后续若补样张，应采集默认视角和键盘 1/2/3 调整后的几组状态。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是单 Image pass 的体积爆炸 shader。`RaySphereIntersect` 先求相机射线与爆炸包围球的 near/far，让主循环只在球体内部采样，避免无效步进。`VolumetricExplosion` 把球形距离、纹理噪声、`fbm` 和 `SpiralNoiseC` 混合成带丝状涡旋的密度场，`map()` 再随时间缩放爆炸结构。
 
@@ -34,40 +40,14 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 2:texture /media/a/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png<br>0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png<br>1:keyboard /presets/tex00.jpg | 0:4dfGRr |
 
-## 重写简介
-
-Type 2 Supernova 是一个单 pass 超新星残骸体积渲染。它用球形边界限制 raymarch 范围，在包围球内部用噪声、fBM 和 spiral noise 生成爆炸密度，再沿射线累积发光、吸收、尘埃边缘和 filmic tone mapping，形成橙红色超新星/星云 remnant。
-
-## 可复用技巧
-
-- 先用包围球裁剪 raymarch 范围，是体积爆炸/星云类 shader 的基础优化。
-- Spiral noise 适合制造丝状、卷曲、放射性的星云尘埃结构。
-- 半径与密度一起调色，可以让中心白热、外层橙红、暗部尘埃同时成立。
-- 单 pass 体积效果也能保留键盘预设，用少量状态切换不同镜头/强度。
-
-## 局限
-
-- 当前缺本地样张，视觉证据来自缩略图和源码；后续应补默认帧和键盘状态样张。
-- 这是经验式体积爆炸，不是物理超新星模拟；密度、颜色和发光都以视觉控制为主。
-- 依赖两张噪声/扰动纹理，移植时需要替换对应随机纹理输入。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 第一层只看边界：`RaySphereIntersect()` 把 raymarch 限定在半径约 `sqrt(8)` 的球体内，先避免在黑色星空中无效采样。
 - 第二层看密度：`VolumetricExplosion()` 以球体 SDF 为骨架，再叠加贴图噪声、`fbm()` 和 `SpiralNoiseC()`，形成超新星残骸的丝状/卷曲尘埃。
 - 第三层看积分：主循环用 `d<h` 判断进入介质薄层，累加 `td`、`sum.a` 和 emission；步长按距离和光源距离调节，不是固定体素采样。
 - 第四层看显示：`computeColor(td,lDist)` 负责白热核心到橙红外壳的颜色，背景星点和 `ToneMapFilmicALU()` 只在最后提升画面读图性。
 
-## 二次复查记录
-
-复查日期：2026-07-03
-
-- 结构确认：这是单 Image pass 的超新星/星云体积渲染，视觉分类以 space、volumetric、explosion、nebula、filament 为主。
-- 关键实现：`VolumetricExplosion` 把球体距离、3D noise 和 `SpiralNoiseC` 组合成爆炸密度场；`RaySphereIntersect` 先限制射线只在爆炸包围球内行进，然后主循环沿射线采样 `map(pos)`，把密度、发光、吸收和颜色逐步累积。
-- 纹理与交互：`noise` 使用 iChannel0 纹理，循环中还用 iChannel2 给碎片/尘埃边缘做扰动；iChannel1 是 keyboard，1/2/3 会修改 `key`，用于调节视角/状态强度。末尾 `ToneMapFilmicALU` 做 filmic tone mapping，并叠加星空噪声。
-- 学习价值：适合作为“球形边界内体积爆炸”的标准参考。后续做超新星、爆炸尘埃、星云 remnant、filament 亮边和 volumetric glow 时优先索引。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期。难度 4，定位：核心样本。
 
@@ -91,7 +71,7 @@ Type 2 Supernova 是一个单 pass 超新星残骸体积渲染。它用球形边
 - 导出默认状态和键盘 1/2/3 状态下的预览图，整理每个状态改变的是视角、缩放、强度还是颜色。最后在文档里写清它依赖两张纹理和 keyboard，且属于经验式体积爆炸/星云 remnant，不是物理 Type II 超新星模拟。
 - 与无边界星云、火球、等离子球做对照。它的关键是包围球内体积积分与半径调色，而不是单纯橙红噪声图。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 这篇要和普通爆炸火球区分展示：它是带星空背景和丝状尘埃的超新星残骸体积，不是单纯橙色噪声球。前端应把“有边界球形体积”和“星云/爆炸 remnant 视觉语言”同时呈现。
 - 学习拆解可沿四层组织：包围球 near/far、爆炸密度场、发光/吸收积分、星空与 filmic tone mapping。每层都应能单独开关，避免用户只看到最终橙红图却不知道体积结构从哪里来。
@@ -99,7 +79,31 @@ Type 2 Supernova 是一个单 pass 超新星残骸体积渲染。它用球形边
 - 键盘状态和资源依赖要展示清楚：这篇依赖两张噪声/扰动纹理和 keyboard，当前本地若缺少多状态样张，前端至少应标出默认缩略图来源与待补状态。
 - 前端展示建议：做成“超新星体积 remnant 实验台”，包含包围球积分区间、密度/alpha/emission/tone map 四视图、spiral noise 对比、半径-密度调色控制、星空背景开关和键盘 1/2/3 状态槽位。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 先用包围球裁剪 raymarch 范围，是体积爆炸/星云类 shader 的基础优化。
+- Spiral noise 适合制造丝状、卷曲、放射性的星云尘埃结构。
+- 半径与密度一起调色，可以让中心白热、外层橙红、暗部尘埃同时成立。
+- 单 pass 体积效果也能保留键盘预设，用少量状态切换不同镜头/强度。
+
+### 局限
+
+- 当前缺本地样张，视觉证据来自缩略图和源码；后续应补默认帧和键盘状态样张。
+- 这是经验式体积爆炸，不是物理超新星模拟；密度、颜色和发光都以视觉控制为主。
+- 依赖两张噪声/扰动纹理，移植时需要替换对应随机纹理输入。
+
+### 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是单 Image pass 的超新星/星云体积渲染，视觉分类以 space、volumetric、explosion、nebula、filament 为主。
+- 关键实现：`VolumetricExplosion` 把球体距离、3D noise 和 `SpiralNoiseC` 组合成爆炸密度场；`RaySphereIntersect` 先限制射线只在爆炸包围球内行进，然后主循环沿射线采样 `map(pos)`，把密度、发光、吸收和颜色逐步累积。
+- 纹理与交互：`noise` 使用 iChannel0 纹理，循环中还用 iChannel2 给碎片/尘埃边缘做扰动；iChannel1 是 keyboard，1/2/3 会修改 `key`，用于调节视角/状态强度。末尾 `ToneMapFilmicALU` 做 filmic tone mapping，并叠加星空噪声。
+- 学习价值：适合作为“球形边界内体积爆炸”的标准参考。后续做超新星、爆炸尘埃、星云 remnant、filament 亮边和 volumetric glow 时优先索引。
+
+### 质量审计记录
 
 - 审计日期：2026-07-08
 - 视觉证据：缩略图是橙红超新星残骸和黑色星空背景，不是大气散射或普通云层；早期自动摘要里的 cloud/atmosphere 口径会误导主分类。

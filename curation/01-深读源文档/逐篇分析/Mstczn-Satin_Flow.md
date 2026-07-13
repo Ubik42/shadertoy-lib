@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/Mstczn-Satin_Flow.png
 deep_status: reviewed_visual_and_code_satin_flow_curvature_advection
 ```
 
-## 视觉判断
+## 简介
+
+一个多 buffer 曲率驱动流动纹理。它在反馈场中估计离散曲率来控制 advection，再用拉普拉斯和 Poisson 卷积生成高度场，最终以抗锯齿 bump normal 和 GGX 高光渲染成红色缎面。
+
+## 视觉理解
 
 截图是红色织物或缎面流动纹理。表面有密集细小的褶皱、旋纹和亮暗变化，整体像一张被持续搅动的红色绸缎。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 多 pass。shader 描述写明这是用 surface curvature 控制 advection 的实验。Common 提供 IQ simplex noise 和 Noby Goo 中的 GGX 高光函数。
 
@@ -28,43 +34,7 @@ Buffer D 是定制 Poisson solver kernel。它用 11x11 权重数组 `a` 和 `b`
 
 Image pass 把 Buffer D 的 x 通道当高度场。它读取 3x3 邻域构造多个 dx/dy 组合，对 bump normal 做抗锯齿平均，然后用 GGX 计算移动点光的缎面高光。另用 mipmap 层差做 cheap occlusion，最终混合深红底色和白金色 specular。
 
-## 重写简介
-
-一个多 buffer 曲率驱动流动纹理。它在反馈场中估计离散曲率来控制 advection，再用拉普拉斯和 Poisson 卷积生成高度场，最终以抗锯齿 bump normal 和 GGX 高光渲染成红色缎面。
-
-## 可复用技巧
-
-- 曲率可以从邻域角度亏损近似得到，并直接反馈到流动速度里。
-- 用独立 pass 解拉普拉斯/Poisson 场，能把模拟逻辑和最终材质 shading 分开。
-- 对 bump normal 的 3x3 组合做加权平均，可以减少高频高度场在 specular 中的闪烁。
-
-## 局限
-
-- 多 buffer feedback 对 pass 顺序、mipmap 和 reset 通道依赖较强。
-- 物理上更接近数值纹理实验，不是布料力学模拟。
-
-## 二次复查记录
-
-复查日期：2026-07-03
-
-复查结论保持：这是曲率控制 advection 的多 buffer 数值纹理实验，最后用高度场 + GGX 高光伪装成红色缎面。它不是布料仿真，也不是普通流体烟雾。
-
-补充源码依据：
-
-- Common 提供 IQ simplex noise 和 GGX 高光函数。
-- Buffer B 保存位置/状态场，从 Buffer A 读取速度，做 3x3 gaussian blur 后用 `du = u_blur + TIMESTEP * v.xyz` 推进。
-- Buffer A 根据 12 个邻接方向的夹角亏损计算 `gcurve = TWO_PI - sum(angles)`，再把该曲率反馈到速度/导数场。
-- Buffer C 的 `laplacian()` 计算 x/y 差分组合，输出给 Poisson 求解。
-- Buffer D 用 11x11 自定义 Poisson solver kernel 卷积 Buffer C 与旧状态，生成更平滑的高度/密度场。
-- Image pass 把 Buffer D 的 x 通道当高度，3x3 读取构造抗锯齿 bump normal，并用 `ggx()` 产生缎面高光。
-
-学习价值：
-
-- 适合索引为 curvature-driven advection、Poisson smoothing、procedural satin material。
-- 这条说明“视觉材质”可以来自数值场，不一定来自真实物理模型。
-- 若后续做本地 renderer 回归，必须保证多 buffer 顺序和 mipmap 采样一致。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、法线、阴影、AO 与基础光照。难度 5，定位：参考样本。
 
@@ -87,7 +57,7 @@ Image pass 把 Buffer D 的 x 通道当高度场。它读取 3x3 邻域构造多
 - 第七阶段与其他反馈场对照。把 Satin Flow 和 Vein Melter、Curling Smoke、reaction-diffusion 对比，标出状态通道、邻域算子、反馈方式和最终材质化差异。
 - 最后把它定位为曲率驱动流动纹理：PBR/GGX 是最终高光层，不是主分类；核心是反馈状态、曲率 advection、Poisson 高度和抗锯齿 bump。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 推荐学习定位：这是多 buffer 数值纹理和材质化结合的高级样本，应放在 feedback、邻域算子、laplacian/Poisson 和 bump normal 之后学习。
 - 前端必须按 pass 展示：Buffer B 位置场、Buffer A 曲率反馈速度、Buffer C laplacian、Buffer D Poisson 高度、Image GGX 缎面高光。
@@ -95,7 +65,41 @@ Image pass 把 Buffer D 的 x 通道当高度场。它读取 3x3 邻域构造多
 - 参数风险：TIMESTEP、曲率权重、Poisson kernel、mipmap 和 reset 状态都影响稳定性，页面应保留“稳定/爆白/锁格/闪烁”案例。
 - 前端展示建议：做成“曲率流动纹理实验页”，用 pass tabs 和调试通道解释数据如何从反馈状态变成红色缎面高光。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 曲率可以从邻域角度亏损近似得到，并直接反馈到流动速度里。
+- 用独立 pass 解拉普拉斯/Poisson 场，能把模拟逻辑和最终材质 shading 分开。
+- 对 bump normal 的 3x3 组合做加权平均，可以减少高频高度场在 specular 中的闪烁。
+
+### 局限
+
+- 多 buffer feedback 对 pass 顺序、mipmap 和 reset 通道依赖较强。
+- 物理上更接近数值纹理实验，不是布料力学模拟。
+
+### 二次复查记录
+
+复查日期：2026-07-03
+
+复查结论保持：这是曲率控制 advection 的多 buffer 数值纹理实验，最后用高度场 + GGX 高光伪装成红色缎面。它不是布料仿真，也不是普通流体烟雾。
+
+补充源码依据：
+
+- Common 提供 IQ simplex noise 和 GGX 高光函数。
+- Buffer B 保存位置/状态场，从 Buffer A 读取速度，做 3x3 gaussian blur 后用 `du = u_blur + TIMESTEP * v.xyz` 推进。
+- Buffer A 根据 12 个邻接方向的夹角亏损计算 `gcurve = TWO_PI - sum(angles)`，再把该曲率反馈到速度/导数场。
+- Buffer C 的 `laplacian()` 计算 x/y 差分组合，输出给 Poisson 求解。
+- Buffer D 用 11x11 自定义 Poisson solver kernel 卷积 Buffer C 与旧状态，生成更平滑的高度/密度场。
+- Image pass 把 Buffer D 的 x 通道当高度，3x3 读取构造抗锯齿 bump normal，并用 `ggx()` 产生缎面高光。
+
+学习价值：
+
+- 适合索引为 curvature-driven advection、Poisson smoothing、procedural satin material。
+- 这条说明“视觉材质”可以来自数值场，不一定来自真实物理模型。
+- 若后续做本地 renderer 回归，必须保证多 buffer 顺序和 mipmap 采样一致。
+
+### 质量审计记录
 
 - 审计日期：2026-07-08
 - 本地样张和源码一致：样张是红色缎面/流动褶皱纹理，亮暗来自高度场法线和 GGX 高光；它不是金属 PBR 材质球，也不是布料力学模拟。

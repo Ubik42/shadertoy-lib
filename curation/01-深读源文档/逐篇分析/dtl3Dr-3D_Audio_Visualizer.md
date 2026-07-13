@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+3D Audio Visualizer 是一个真正依赖 musicstream FFT 的 3D 音频可视化 shader。`getLevel`、`logisticAmp`、`getPitch` 和 `getVol` 从频谱中提取音量、频段和音高响应，再把这些特征映射到重复 3D box grid 的亮度、颜色和深度分布。没有音频纹理时核心效果会退化，因此它适合作为本地音频支持和 FFT 到空间布局映射的回归样本。
+
+## 视觉理解
 
 这是一个真正依赖 musicstream FFT 的 3D 音频可视化 shader，音乐频谱会映射到重复 3D box grid 的亮度、颜色和深度分布。学习上应归入“音频特征提取 / FFT 驱动三维灯阵 / neon grid”，而不是普通火焰、UI 或后处理案例。
 
@@ -19,7 +23,9 @@ deep_status: reviewed_visual_and_code
 
 原始描述线索：Continuation of my attemps to extract audio features from a song
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构初判为 single image pass，复杂度为 high。
 
@@ -44,44 +50,7 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 0:musicstream https://soundcloud.com/blazerjacket/blazerjacket-x-neogarde-freedom-or-death | 0:4dfGRr |
 
-## 重写简介
-
-3D Audio Visualizer 是一个真正依赖 musicstream FFT 的 3D 音频可视化 shader。`getLevel`、`logisticAmp`、`getPitch` 和 `getVol` 从频谱中提取音量、频段和音高响应，再把这些特征映射到重复 3D box grid 的亮度、颜色和深度分布。没有音频纹理时核心效果会退化，因此它适合作为本地音频支持和 FFT 到空间布局映射的回归样本。
-
-## 可复用技巧
-
-- 用 `texelFetch` 或稳定坐标读取 FFT bin，避免频段采样在分辨率变化时漂移。
-- `logisticAmp()` 这类压缩函数适合把大动态范围音量映射到灯光亮度，避免低频爆亮。
-- 将频率、octave、深度和格子 id 绑定，可以让 3D 灯阵有明确的空间频谱结构。
-- 用 `hasSound` 检测音频通道可用性，有助于本地查看器在缺 musicstream 时走 fallback。
-
-## 局限
-
-- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
-
-## 二次复查记录
-
-复查日期：2026-07-03
-
-这是一个真正的 3D 音频可视化 shader。音乐输入不是背景元数据，而是直接控制发光盒阵列的亮度、颜色和空间频段映射。当前本地如果没有可用 musicstream，会影响核心效果判断。
-
-源码关键路径：
-
-- `getLevel(x)` 从 `iChannel0` 的 FFT 纹理读取频谱 bin：`texelFetch(iChannel0, ivec2(int(x*512.),0),0).r`。
-- `logisticAmp()` 对音量做压缩，避免频谱能量直接线性爆亮。
-- `getPitch(freq, octave)` 把频率区间聚合成不同音高/八度响应。
-- `getVol(samples)` 计算多个频谱采样点的平均音量，用于整体强度控制。
-- 主渲染通过 raymarch 进入重复的 3D box grid，`sdBox` 负责盒子距离场。
-- 每个格子的 `freq` 与深度、hash id 关联，形成“远处低频、近处高频”的灯光分布。
-- `hasSound` 会依据 `iChannelTime[0]` 做保护；没有音频时画面仍可能有基础结构，但缺少真正节奏响应。
-
-可学习点：
-
-- 适合作为 Shadertoy 音频 FFT 接入模板：频谱读取、频段聚合、音量压缩、音高映射都比较集中。
-- 三维空间不是随机闪烁，而是把频率和深度绑定，这一点适合学习“音频特征 -> 空间布局”的设计。
-- 本地渲染器支持音频后，应优先用这条做回归测试。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制。辅助关联：火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期。难度 4，定位：核心样本。
 
@@ -105,7 +74,7 @@ Pass 结构如下：
 - 第七阶段测试无音频 fallback。模拟无权限、未加载、静音、暂停和浏览器限制，验证画面是否降级为可理解的空间结构，并在前端标记 live FFT、fallback 或静音状态。这个练习直接服务当前工程的音频通道质量。
 - 第八阶段形成可迁移模板。把音频输入、特征提取、动态范围压缩、空间映射、时间平滑和无音频 fallback 分成六个模块；未来可迁移到粒子喷发、隧道、体积光、UI 仪表和音乐交互装置。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 FFT-input monitor。显示 `iChannelTime[0]`、hasSound、低/中/高频 bin、FFT texture row、采样坐标和 musicstream 加载状态。
 - 做 feature-extraction panel。拆出 `getLevel`、`getVol`、`getPitch`、octave 聚合、瞬时峰值、平滑前后值和 `logisticAmp` 压缩曲线。
@@ -113,7 +82,42 @@ Pass 结构如下：
 - 做 audio-fallback lab。对比 live musicstream、静音、未授权/未加载、冻结音频、synthetic spectrum 和 fallback 空间结构，作为本地音频支持回归。
 - 前端展示建议：提供 live FFT bars、frequency-to-depth mapping overlay、logistic compression curve、box-grid cell inspector、audio status badge、fallback switch、musicstream source link 和“真音频驱动 3D 霓虹灯阵非普通随机闪烁”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用 `texelFetch` 或稳定坐标读取 FFT bin，避免频段采样在分辨率变化时漂移。
+- `logisticAmp()` 这类压缩函数适合把大动态范围音量映射到灯光亮度，避免低频爆亮。
+- 将频率、octave、深度和格子 id 绑定，可以让 3D 灯阵有明确的空间频谱结构。
+- 用 `hasSound` 检测音频通道可用性，有助于本地查看器在缺 musicstream 时走 fallback。
+
+### 局限
+
+- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
+
+### 二次复查记录
+
+复查日期：2026-07-03
+
+这是一个真正的 3D 音频可视化 shader。音乐输入不是背景元数据，而是直接控制发光盒阵列的亮度、颜色和空间频段映射。当前本地如果没有可用 musicstream，会影响核心效果判断。
+
+源码关键路径：
+
+- `getLevel(x)` 从 `iChannel0` 的 FFT 纹理读取频谱 bin：`texelFetch(iChannel0, ivec2(int(x*512.),0),0).r`。
+- `logisticAmp()` 对音量做压缩，避免频谱能量直接线性爆亮。
+- `getPitch(freq, octave)` 把频率区间聚合成不同音高/八度响应。
+- `getVol(samples)` 计算多个频谱采样点的平均音量，用于整体强度控制。
+- 主渲染通过 raymarch 进入重复的 3D box grid，`sdBox` 负责盒子距离场。
+- 每个格子的 `freq` 与深度、hash id 关联，形成“远处低频、近处高频”的灯光分布。
+- `hasSound` 会依据 `iChannelTime[0]` 做保护；没有音频时画面仍可能有基础结构，但缺少真正节奏响应。
+
+可学习点：
+
+- 适合作为 Shadertoy 音频 FFT 接入模板：频谱读取、频段聚合、音量压缩、音高映射都比较集中。
+- 三维空间不是随机闪烁，而是把频率和深度绑定，这一点适合学习“音频特征 -> 空间布局”的设计。
+- 本地渲染器支持音频后，应优先用这条做回归测试。
+
+### 质量审计记录
 
 审计结论：这是真正依赖 musicstream FFT 的 3D 音频可视化案例，应放在 systems.audio-interaction / fft-driven 3d light grid 节点。机器初稿中的泛泛火焰/后处理分类应被覆盖；核心是音频频谱如何映射到重复 3D box grid 的亮度、颜色和深度分布。
 

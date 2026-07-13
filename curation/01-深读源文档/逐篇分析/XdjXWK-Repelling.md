@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_repelling_spheres_iq_restricted
 ```
 
-## 视觉判断
+## 简介
+
+一个解析球体渲染和简易碰撞排斥案例。它适合学习“已知 primitive 时不必 raymarch”的思路：球体可以直接求交、求法线、求阴影，再把简单的 pairwise separation 当作视觉上的碰撞响应。
+
+## 视觉理解
 
 画面是一组带纹理的球体挤在一起、彼此排斥并形成接触堆叠，色调偏棕黄，近距离看像斑点石球或纹理气泡。它的主题是 analytic sphere collision/repelling 演示，而不是噪声纹理或 temporal feedback。
 
 原始标签包括：3d, spheres, repelling。原始描述说它是在测试碰撞，并提示这种做法太慢。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是单 Image pass。`iChannel0` 是一张外部纹理，用 `textureBox()` 做 triplanar 投射到球体表面。
 
@@ -31,38 +37,13 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 0:texture `/media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg` | 0:4dfGRr |
 
-## 重写简介
-
-一个解析球体渲染和简易碰撞排斥案例。它适合学习“已知 primitive 时不必 raymarch”的思路：球体可以直接求交、求法线、求阴影，再把简单的 pairwise separation 当作视觉上的碰撞响应。
-
-## 可复用技巧
-
-- 球体、平面、盒子这类解析体可以优先用 closed-form intersection，性能和稳定性通常优于盲目 raymarch。
-- 两两排斥能快速做出“不会互相穿透”的视觉效果，适合小数量物体。
-- triplanar `textureBox()` 让没有 UV 的解析球体也能有表面纹理。
-- 单独写 sphere occlusion / soft shadow 函数，可以让解析 primitive 的光照更完整。
-
-## 局限
-
-- 排斥是 O(n^2)，球数上去会很快变慢，作者原描述也指出这一点。
-- 这是视觉碰撞，不是物理模拟；没有速度、质量、稳定迭代或真实约束求解。
-- 源码声明为 iq 严格限制授权：只适合作为教育学习分析，不应复制到产品或训练管线。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 和 raymarched sphere cluster 条目对比：解析求交、SDF 求交、混合方案的差异。
 - 在知识索引里标注 analytic intersection、pairwise collision、triplanar texture。
 - 前端卡片上显示原始 URL 和限制授权提示。
 
-## 二次复查记录
-
-这条是“已知 primitive 优先解析求交”的好例子，但仍要保持 IQ restricted 标记。它没有用通用 SDF raymarch 球群，而是为 sphere 写了完整 analytic 工具链：`sphIntersect` 求交、`sphNormal` 求法线、`sphSoftShadow` 和 `sphOcclusion` 做球体之间的阴影/遮蔽，`trace` 只是在 15 个球里选最近解析命中。
-
-运动部分 `animate` 也很值得学习。球的位置和半径先由 hash/cos 生成，再做 `NUMPASES` 次两两排斥，把相互重叠的球沿球心方向推开。它不是物理模拟，没有速度、质量或稳定约束，但足以产生“软性堆叠且不互穿”的视觉。`textureBox` 再把纹理用 triplanar 方式投到球面上，避免显式 UV。
-
-教学手册里可以把它与 raymarched sphere cluster 对照：当物体是球、平面、盒这类有 closed-form intersection 的 primitive 时，解析路线通常更稳定。局限是 O(n^2) 排斥扩展性差，授权限制严格，且碰撞只是视觉排布。它适合讲方法，不适合直接复用源码。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交。辅助关联：流体、粒子、反应扩散与元胞自动机、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照。难度 3，定位：核心样本。
 
@@ -86,7 +67,30 @@ Pass 结构如下：
 - 建立排斥迭代可视化：显示每轮重叠对数量、最大穿透深度和移动总量。这样能说明 pairwise separation 是逐步修正布局，不是瞬时物理碰撞。
 - 做扩展性边界：15、50、100 个球分别估算 O(n^2) 排斥和 O(n) trace 的成本，讨论何时需要空间哈希、BVH 或真实物理求解器。教学手册应明确这个方法的规模上限。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 球体、平面、盒子这类解析体可以优先用 closed-form intersection，性能和稳定性通常优于盲目 raymarch。
+- 两两排斥能快速做出“不会互相穿透”的视觉效果，适合小数量物体。
+- triplanar `textureBox()` 让没有 UV 的解析球体也能有表面纹理。
+- 单独写 sphere occlusion / soft shadow 函数，可以让解析 primitive 的光照更完整。
+
+### 局限
+
+- 排斥是 O(n^2)，球数上去会很快变慢，作者原描述也指出这一点。
+- 这是视觉碰撞，不是物理模拟；没有速度、质量、稳定迭代或真实约束求解。
+- 源码声明为 iq 严格限制授权：只适合作为教育学习分析，不应复制到产品或训练管线。
+
+### 二次复查记录
+
+这条是“已知 primitive 优先解析求交”的好例子，但仍要保持 IQ restricted 标记。它没有用通用 SDF raymarch 球群，而是为 sphere 写了完整 analytic 工具链：`sphIntersect` 求交、`sphNormal` 求法线、`sphSoftShadow` 和 `sphOcclusion` 做球体之间的阴影/遮蔽，`trace` 只是在 15 个球里选最近解析命中。
+
+运动部分 `animate` 也很值得学习。球的位置和半径先由 hash/cos 生成，再做 `NUMPASES` 次两两排斥，把相互重叠的球沿球心方向推开。它不是物理模拟，没有速度、质量或稳定约束，但足以产生“软性堆叠且不互穿”的视觉。`textureBox` 再把纹理用 triplanar 方式投到球面上，避免显式 UV。
+
+教学手册里可以把它与 raymarched sphere cluster 对照：当物体是球、平面、盒这类有 closed-form intersection 的 primitive 时，解析路线通常更稳定。局限是 O(n^2) 排斥扩展性差，授权限制严格，且碰撞只是视觉排布。它适合讲方法，不适合直接复用源码。
+
+### 质量审计记录
 
 审计结论：这是解析球体求交、triplanar 贴图和 O(n^2) 视觉排斥的案例，源码属于 IQ restricted，应只作为学习分析。它应放在 geometry.ray-setup-intersections / analytic primitives 与简单碰撞排布章节，而不是通用 SDF raymarch 或物理模拟章节。
 

@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_audio_nearest_neighbor_points
 ```
 
-## 视觉判断
+## 简介
+
+♫ Neuron proximitors 是一个音频驱动的 GPU 点状态网络。Buffer A 用前 64 行维护点的位置、速度、最近邻目标和音量采样；Image pass 读取这些状态，把点和最近邻线段画成会随音乐触发的发光关系图。它适合作为“buffer 存粒子状态 + 音频控制拓扑连接”的学习案例。
+
+## 视觉理解
 
 这是一个音频驱动的 GPU 点状态网络：Buffer A 保存点的位置、速度、最近邻目标和音量采样，Image pass 把点与最近邻线段画成随音乐触发的发光关系图。它应作为“buffer 存粒子状态 + 音频控制拓扑连接”学习，不是云雾、体积场或真实几何场景。
 
@@ -19,7 +23,9 @@ deep_status: reviewed_visual_and_code_audio_nearest_neighbor_points
 
 原始描述线索：Evolution of my "Buffer computed points". https://shadertoy.com/view/XllBRj
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构为 self-feedback buffer + image，复杂度为 medium-high。
 
@@ -45,32 +51,7 @@ Pass 结构如下：
 | Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
 | Buf A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png<br>1:musicstream https://soundcloud.com/talayotiksound-recording/humanon-charade | 0:4dXGR8 |
 
-## 重写简介
-
-♫ Neuron proximitors 是一个音频驱动的 GPU 点状态网络。Buffer A 用前 64 行维护点的位置、速度、最近邻目标和音量采样；Image pass 读取这些状态，把点和最近邻线段画成会随音乐触发的发光关系图。它适合作为“buffer 存粒子状态 + 音频控制拓扑连接”的学习案例。
-
-## 可复用技巧
-
-- 用上一帧 buffer 保存点的位置、速度和触发强度，让 fragment shader 形成小型状态系统。
-- 用音频频谱/波形改变连接阈值和发光强度，得到节拍驱动的拓扑变化。
-- 用点到线段距离函数把最近邻关系渲染为细线，比直接画粒子更容易读出结构。
-- 将点状态、最近邻目标和音量采样分别放在固定列里，调试时可以单独显示每个状态通道。
-- 音量越高连接阈值越明显变化，这类映射比直接把音量乘到颜色上更有结构感。
-
-## 局限
-
-- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
-
-## 二次复查记录
-
-复查日期：2026-07-03
-
-- 结构确认：这是音频驱动的 self-feedback points shader。Buffer A 在前 64 行中维护点数据，Image pass 只负责把这些点和最近邻线段画出来。
-- 关键实现：Buffer A 第 0 列保存点的位置和速度，第 1 列保存最近邻点位置和触发强度，第 2 列复制 musicstream 中的音量采样；每帧从上一帧 buffer 读回点状态并推进位置。第 1 列会遍历 64 个点，用 `distance` 找最近邻，并用音量 `vol` 改变连接阈值和触发状态。
-- 绘制方式：Image pass 遍历 64 个点，读取两列点数据和第 2 列音量，用 `SqDistancePtSegment` 把最近邻连接画成细线，同时叠加点的光斑和颜色。它不是体积渲染，而是“buffer computed points + audio reactive nearest-neighbor graph”。
-- 学习价值：适合作为“GPU buffer 存点状态、用音频控制拓扑连接”的小型案例。后续可复用到神经网络视觉、粒子关系图、节拍驱动线段生长等效果。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积。辅助关联：音频、鼠标、键盘与交互控制、流体、粒子、反应扩散与元胞自动机、云、雾、烟与体积积分。难度 4，定位：核心样本。
 
@@ -96,7 +77,30 @@ Pass 结构如下：
 - 做反馈初始化诊断。显示第 0 帧 hash 初始化、上一帧读回、边界反弹/速度更新和触发衰减，方便排查 buffer feedback 黑屏或随机抖动。
 - 前端展示建议：提供 state texture viewer、nearest-neighbor inspector、audio mapping compare、selected point focus 和 musicstream fallback 状态。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用上一帧 buffer 保存点的位置、速度和触发强度，让 fragment shader 形成小型状态系统。
+- 用音频频谱/波形改变连接阈值和发光强度，得到节拍驱动的拓扑变化。
+- 用点到线段距离函数把最近邻关系渲染为细线，比直接画粒子更容易读出结构。
+- 将点状态、最近邻目标和音量采样分别放在固定列里，调试时可以单独显示每个状态通道。
+- 音量越高连接阈值越明显变化，这类映射比直接把音量乘到颜色上更有结构感。
+
+### 局限
+
+- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
+
+### 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是音频驱动的 self-feedback points shader。Buffer A 在前 64 行中维护点数据，Image pass 只负责把这些点和最近邻线段画出来。
+- 关键实现：Buffer A 第 0 列保存点的位置和速度，第 1 列保存最近邻点位置和触发强度，第 2 列复制 musicstream 中的音量采样；每帧从上一帧 buffer 读回点状态并推进位置。第 1 列会遍历 64 个点，用 `distance` 找最近邻，并用音量 `vol` 改变连接阈值和触发状态。
+- 绘制方式：Image pass 遍历 64 个点，读取两列点数据和第 2 列音量，用 `SqDistancePtSegment` 把最近邻连接画成细线，同时叠加点的光斑和颜色。它不是体积渲染，而是“buffer computed points + audio reactive nearest-neighbor graph”。
+- 学习价值：适合作为“GPU buffer 存点状态、用音频控制拓扑连接”的小型案例。后续可复用到神经网络视觉、粒子关系图、节拍驱动线段生长等效果。
+
+### 质量审计记录
 
 复查日期：2026-07-08
 
@@ -104,4 +108,3 @@ Pass 结构如下：
 - 源码证据：Buffer A 的第 0 列保存点位置和速度，第 1 列保存最近邻点与触发衰减，第 2 列复制 `musicstream` 采样。最近邻搜索只遍历 64 个点，核心控制是 `d < 1. - vol`，所以音量越高，连接阈值和触发状态越明显改变。
 - 预览要求：需要连续帧让 Buffer A 状态稳定；音频通道可用 WebAudio/synthetic fallback 生成 FFT/waveform 纹理，但精确听感取决于原 SoundCloud 流是否可用。
 - 教学拆法：先把 Buffer A 当成 64x3 的小数据表讲清楚，再看 Image pass 如何用 `SqDistancePtSegment` 把“数据关系”变成线段视觉。这个例子比大规模粒子系统更适合入门理解“buffer 即状态表”。
-

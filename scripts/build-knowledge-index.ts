@@ -44,6 +44,11 @@ interface MediaMapFile {
   assets?: MediaMap;
 }
 
+interface CodeExplanationSection {
+  heading: string;
+  content: string;
+}
+
 type PreviewCapabilityStatus =
   | 'complete'
   | 'visual-only'
@@ -106,6 +111,7 @@ interface KnowledgeRecord {
   original_description: string;
   visual_summary: string;
   code_understanding: string;
+  code_explanation_sections: CodeExplanationSection[];
   rewritten_summary: string;
   reusable_tips: string[];
   limitations: string[];
@@ -441,6 +447,10 @@ function cleanText(value: string): string {
     .trim();
 }
 
+function firstNonEmpty(...values: Array<string | undefined>): string {
+  return values.find((value) => Boolean(value?.trim()))?.trim() ?? '';
+}
+
 function parseScalarYaml(block: string): Record<string, string> {
   const out: Record<string, string> = {};
   for (const line of block.split(/\r?\n/)) {
@@ -468,6 +478,47 @@ function parseSections(markdown: string): Record<string, string> {
   return Object.fromEntries(
     Object.entries(sections).map(([heading, lines]) => [heading, cleanText(lines.join('\n'))]),
   );
+}
+
+function rawTopLevelSection(markdown: string, targetHeading: string): string {
+  const lines: string[] = [];
+  let collecting = false;
+
+  for (const line of markdown.replace(/\r/g, '').split('\n')) {
+    const heading = /^##\s+(.+?)\s*$/.exec(line);
+    if (heading) {
+      if (collecting) break;
+      collecting = heading[1].trim() === targetHeading;
+      continue;
+    }
+    if (collecting) lines.push(line);
+  }
+
+  return lines.join('\n');
+}
+
+function parseSubsections(markdown: string, parentHeading: string): CodeExplanationSection[] {
+  const raw = rawTopLevelSection(markdown, parentHeading);
+  const sections: Array<{ heading: string; lines: string[] }> = [];
+  let current: { heading: string; lines: string[] } | undefined;
+
+  for (const line of raw.split('\n')) {
+    const heading = /^###\s+(.+?)\s*$/.exec(line);
+    if (heading) {
+      current = { heading: heading[1].trim(), lines: [] };
+      sections.push(current);
+      continue;
+    }
+    if (current) current.lines.push(line);
+  }
+
+  return sections
+    .map((section) => ({ heading: section.heading, content: cleanText(section.lines.join('\n')) }))
+    .filter((section) => section.content.length > 0);
+}
+
+function subsectionValue(sections: CodeExplanationSection[], heading: string): string {
+  return sections.find((section) => section.heading === heading)?.content ?? '';
 }
 
 function parseList(section: string): string[] {
@@ -923,14 +974,16 @@ async function buildRecord(file: string, sequence: number, mediaMap: MediaMap): 
   const sourceUrl = header.source_url ?? localMeta?.url ?? `https://www.shadertoy.com/view/${id}`;
   const renderSample = normalizeRepoPath(header.render_sample ?? '');
   const deepStatus = header.deep_status ?? 'unknown';
-  const visualSummary = sections['视觉判断'] ?? '';
-  const codeUnderstanding = sections['代码理解'] ?? '';
-  const rewrittenSummary = sections['重写简介'] ?? '';
+  const codeExplanationSections = parseSubsections(markdown, '代码理解与教学拆解');
+  const otherInformationSections = parseSubsections(markdown, '其他信息');
+  const visualSummary = firstNonEmpty(sections['视觉理解'], sections['视觉判断']);
+  const codeUnderstanding = firstNonEmpty(sections['代码理解与教学拆解'], sections['代码理解']);
+  const rewrittenSummary = firstNonEmpty(sections['简介'], sections['重写简介']);
   const originalDescription = cleanText(localMeta?.description ?? '');
-  const reusableTips = parseList(sections['可复用技巧'] ?? '');
-  const limitations = parseList(sections['局限'] ?? '');
-  const secondPassReview = sections['二次复查记录'] ?? '';
-  const qualityAudit = sections['质量审计记录'] ?? '';
+  const reusableTips = parseList(firstNonEmpty(subsectionValue(otherInformationSections, '可复用技巧'), sections['可复用技巧']));
+  const limitations = parseList(firstNonEmpty(subsectionValue(otherInformationSections, '局限'), sections['局限']));
+  const secondPassReview = firstNonEmpty(subsectionValue(otherInformationSections, '二次复查记录'), sections['二次复查记录']);
+  const qualityAudit = firstNonEmpty(subsectionValue(otherInformationSections, '质量审计记录'), sections['质量审计记录']);
   const sourceFiles = await listSourceFiles(localFolder);
   const haystack = [
     name,
@@ -1014,6 +1067,9 @@ async function buildRecord(file: string, sequence: number, mediaMap: MediaMap): 
     original_description: originalDescription,
     visual_summary: visualSummary,
     code_understanding: codeUnderstanding,
+    code_explanation_sections: codeExplanationSections.length > 0
+      ? codeExplanationSections
+      : codeUnderstanding ? [{ heading: '代码理解', content: codeUnderstanding }] : [],
     rewritten_summary: rewrittenSummary,
     reusable_tips: reusableTips,
     limitations,

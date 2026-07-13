@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/MllSDX-Dying_Universe.png
 deep_status: reviewed_visual_and_code_cc_by_nc_sa
 ```
 
-## 视觉判断
+## 简介
+
+一个解析星点和反射地面的宇宙粒子 shader。它用 bounce 曲线让 100 个星点反复升降，沿相机 ray 计算到每颗星的最近距离生成亮度，并在地面上叠加漫反射和高光反射。
+
+## 视觉理解
 
 截图是黑暗宇宙中的星点和反射地面。白色小星从地平线附近弹起/坠落，地面有微弱镜面反光，画面很暗，像恒星燃尽后的稀疏粒子舞台。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass，主体不是 SDF 场景，而是 ray 与程序化星点的解析距离。代码定义 100 个 star，每个 star 由 seed 决定位置、颜色、大小和 bounce 时间。`BounceNorm` 根据衰减参数构造多次弹跳曲线，`CalcStarPos(i)` 把星点放在 `x/z` 随机、`y` 按 bounce 高度变化的位置上，并返回 fade。
 
@@ -24,33 +30,7 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 
 相机围绕原点旋转，`camHeight` 用 `PeriodicPulse` 在高处和近地之间变化。最终输出就是 `Ground(cam.ray) + Stars(cam.ray)`，没有后期 tone mapping，所以画面保持暗背景和稀疏高亮点。
 
-## 重写简介
-
-一个解析星点和反射地面的宇宙粒子 shader。它用 bounce 曲线让 100 个星点反复升降，沿相机 ray 计算到每颗星的最近距离生成亮度，并在地面上叠加漫反射和高光反射。
-
-## 可复用技巧
-
-- 点光/星点可用 ray 到点的最近距离直接渲染，不必建 SDF 球。
-- Bounce 曲线函数适合做粒子出生、弹跳和衰减动画。
-- 地面反射可以只对点光方向做 specular 估计，成本比反射场景低很多。
-- 颜色 ramp 随时间改写全局冷热色，可让简单粒子场有音乐可视化感。
-
-## 局限
-
-- 星点数量固定为 100，密度和亮度主要靠手调。
-- 缺少真实曝光控制，静态截图可能显得偏暗。
-- 推荐搭配音乐/暗环境观看，本地截图只保留视觉结构。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括缺少音乐流、授权风险复核、暗画面预览、解析粒子/反射地面技术和 CC BY-NC-SA 标注；需要确认音乐是否参与 shader 计算。
-- Pass / 状态结构：单 Image pass。`Star` 用 seed 生成 100 个星点的位置、颜色、大小和 bounce fade，`ClosestPoint` 计算 camera ray 到星点的最近点并用距离平方倒数得到亮度；`CalcStarPos` 给 `Ground` 复用同一批星点位置。`Ground` 与 y=0 平面求交后，对每颗星做弱 diffuse 和 `FLOOR_REFLECT` specular/fresnel，最终加上 `Stars(cam.ray)`。
-- 资源判断：没有模型资源、外部图片资源或真实音频采样参与画面。shader.json 声明了外部 musicstream ch0，但源码没有采样 `iChannel0`，音乐只是作品说明/观看语境，不是视觉依赖。
-- 预览边界：静帧偏暗属于效果风格和缺少曝光校正共同造成；真正需要补的是多时间点粒子弹跳和地面反射变化。
-- 调试建议：导出高/低相机高度和星点弹跳峰值三帧；知识库拆“ray-to-point star rendering”“normalized bounce animation”“cheap reflective ground for point lights”三个条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：相机射线与解析几何求交、音频、鼠标、键盘与交互控制。难度 3，定位：案例样本。
 
@@ -79,7 +59,7 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 - 做 musicstream 依赖核查表。列出 shader.json 的 musicstream 声明、源码采样情况、实际画面输入和教学结论，避免把它误归为音频响应 shader。
 - 前端学习页建议提供时间轴滑块和星点选择器，能看单颗星的 bounce 曲线、地面反射贡献和最终合成，比静态暗截图更容易学到解析粒子做法。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 这篇应作为解析点光和廉价反射地面案例。前端要标明 shader.json 有 musicstream 语境，但源码没有采样音频。
 - 单颗星检查器要可用：seed、x/z 位置、bounce 相位、高度、fade、颜色、大小、ray-to-point 最近距离和亮度贡献。
@@ -87,7 +67,31 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 - 暗画面调试要提供：star-only、ground diffuse-only、specular-only、Fresnel-only、final，另加相机高度、星点大小、数量和曝光/色调映射对照。
 - 前端展示建议：做成“Dying Universe 解析粒子舞台页”，包含 ray-to-point 几何图、星点时间轴、反射地面分解、musicstream 核查表、暗画面可读性调参和 CC BY-NC-SA 提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 点光/星点可用 ray 到点的最近距离直接渲染，不必建 SDF 球。
+- Bounce 曲线函数适合做粒子出生、弹跳和衰减动画。
+- 地面反射可以只对点光方向做 specular 估计，成本比反射场景低很多。
+- 颜色 ramp 随时间改写全局冷热色，可让简单粒子场有音乐可视化感。
+
+### 局限
+
+- 星点数量固定为 100，密度和亮度主要靠手调。
+- 缺少真实曝光控制，静态截图可能显得偏暗。
+- 推荐搭配音乐/暗环境观看，本地截图只保留视觉结构。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括缺少音乐流、授权风险复核、暗画面预览、解析粒子/反射地面技术和 CC BY-NC-SA 标注；需要确认音乐是否参与 shader 计算。
+- Pass / 状态结构：单 Image pass。`Star` 用 seed 生成 100 个星点的位置、颜色、大小和 bounce fade，`ClosestPoint` 计算 camera ray 到星点的最近点并用距离平方倒数得到亮度；`CalcStarPos` 给 `Ground` 复用同一批星点位置。`Ground` 与 y=0 平面求交后，对每颗星做弱 diffuse 和 `FLOOR_REFLECT` specular/fresnel，最终加上 `Stars(cam.ray)`。
+- 资源判断：没有模型资源、外部图片资源或真实音频采样参与画面。shader.json 声明了外部 musicstream ch0，但源码没有采样 `iChannel0`，音乐只是作品说明/观看语境，不是视觉依赖。
+- 预览边界：静帧偏暗属于效果风格和缺少曝光校正共同造成；真正需要补的是多时间点粒子弹跳和地面反射变化。
+- 调试建议：导出高/低相机高度和星点弹跳峰值三帧；知识库拆“ray-to-point star rendering”“normalized bounce animation”“cheap reflective ground for point lights”三个条目。
+
+### 质量审计记录
 
 - 审计日期：2026-07-08
 - 审计结论：这条应作为解析粒子/点光渲染与低成本反射地面案例，而不是音频响应或常规 SDF 场景。缩略图和本地帧都显示黑暗地平面、稀疏亮点和拉长反射，视觉重点是“少量数学点光构成宇宙舞台”。

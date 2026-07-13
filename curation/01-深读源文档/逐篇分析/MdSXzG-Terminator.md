@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/MdSXzG-Terminator.png
 deep_status: reviewed_visual_and_code_sound_limited
 ```
 
-## 视觉判断
+## 简介
+
+一个图像压缩和 FM 音乐合成组合 shader。它把 Terminator 肖像压缩成浮点块常量，再通过去块、调色、红眼、噪声失真和同步音轨做成完整 audiovisual demo。
+
+## 视觉理解
 
 截图是经典 Terminator 半脸图像，右眼有红色发光点，画面有磁带/CRT 失真和冷暖分区。视觉截图完整；Sound pass 已读源码，Web 查看器可生成音频，但这份深读没有做完整听感评估。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 Image pass 的重点是样本块图像压缩/合成。`decodeBlock(bits)` 从一个浮点数中解析 27 bit 数据：指数和尾数组合出 block 的 x/y 坐标以及亮度系数。`decodeImage(uv)` 把目标图像划成 20x20 block，宏 `IMAGE_BEGIN/X/N` 展开一大段压缩浮点常量，`marchBlock` 和 `marchBlock4` 在当前像素附近维护最多 4 个相邻 block 的 queue。
 
@@ -24,31 +30,7 @@ Image pass 的重点是样本块图像压缩/合成。`decodeBlock(bits)` 从一
 
 Sound pass 则是完整 FM 合成。它定义 rhythm/lead/pad pattern，`note2Freq`、`env_ad`、unison 宏和多种 waveform；乐器包括 pad、bass、lead、drum、snare、bell。`synthWave` 按 pattern 混音，`mainSound` 叠加 delay、fade in/out、master volume，复现 Terminator 主题动机。
 
-## 重写简介
-
-一个图像压缩和 FM 音乐合成组合 shader。它把 Terminator 肖像压缩成浮点块常量，再通过去块、调色、红眼、噪声失真和同步音轨做成完整 audiovisual demo。
-
-## 可复用技巧
-
-- 小图像可通过“样本块坐标 + 亮度系数”压缩进 shader 常量，再从纹理中重构。
-- 去块可以只在 block 边缘混合相邻 block，不必全图做昂贵滤波。
-- Sound pass 与 image pass 共享节奏 pattern，能把画面亮度和音乐节拍绑定。
-
-## 局限
-
-- Web 查看器可生成并播放 Sound pass；当前深读仍主要记录源码结构，没有做完整听感校验。
-- 压缩数据与原图纹理强绑定，更适合作为 sizecoding 技巧而不是通用图像管线。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括 Sound pass 媒体运行时审计和旧 `sound_limited` 状态；静态能力为 `complete`，但仍缺实际听感样本。
-- Pass / 输入：Image + Sound。Image 使用两张 2D texture；Sound pass 纯代码合成，没有外部 music/musicstream/mic、video、volume 或 mesh/model 资源。
-- 源码确认：Image 用 `decodeBlock` / `decodeImage` 把 20x20 压缩块表重构为肖像，再叠加 `DO_DEBLOCKING`、磁带横向扰动、红眼、CRT flicker 和 `rhythm_pat` 音乐同步亮度。Sound 用 `rhythm_pat`、`lead_pat`、`pad_pat`、`synthWave` 和 `mainSound` 组织 FM pad/bass/lead/drum/snare/bell，并用 3 step delay 与 60 秒 fade。
-- 预览判断：视觉截图可信；音频需要导出或播放检查，尤其是 0-10 秒主题进入、delay 是否过载、60 秒 fade out 是否截断。
-- 教学补充：音频验证队列应记录一个 WAV/WebAudio 样本和听感备注；知识库可拆“sample-block image compression”“music-synced image shader”“FM Sound pass pattern”。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例。辅助关联：音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
 
@@ -77,7 +59,29 @@ Sound pass 则是完整 FM 合成。它定义 rhythm/lead/pad pattern，`note2Fr
 - 做 Sound pass 分轨面板。pad、bass、lead、drum、snare、bell、delay、fade 每层单独显示波形/频谱和节奏 pattern，与画面 beat 同步点对齐。
 - 前端展示建议：提供 image block decoder、deblocking compare、visual layer toggles、sound stem mixer、beat sync markers 和听感样本占位。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 小图像可通过“样本块坐标 + 亮度系数”压缩进 shader 常量，再从纹理中重构。
+- 去块可以只在 block 边缘混合相邻 block，不必全图做昂贵滤波。
+- Sound pass 与 image pass 共享节奏 pattern，能把画面亮度和音乐节拍绑定。
+
+### 局限
+
+- Web 查看器可生成并播放 Sound pass；当前深读仍主要记录源码结构，没有做完整听感校验。
+- 压缩数据与原图纹理强绑定，更适合作为 sizecoding 技巧而不是通用图像管线。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括 Sound pass 媒体运行时审计和旧 `sound_limited` 状态；静态能力为 `complete`，但仍缺实际听感样本。
+- Pass / 输入：Image + Sound。Image 使用两张 2D texture；Sound pass 纯代码合成，没有外部 music/musicstream/mic、video、volume 或 mesh/model 资源。
+- 源码确认：Image 用 `decodeBlock` / `decodeImage` 把 20x20 压缩块表重构为肖像，再叠加 `DO_DEBLOCKING`、磁带横向扰动、红眼、CRT flicker 和 `rhythm_pat` 音乐同步亮度。Sound 用 `rhythm_pat`、`lead_pat`、`pad_pat`、`synthWave` 和 `mainSound` 组织 FM pad/bass/lead/drum/snare/bell，并用 3 step delay 与 60 秒 fade。
+- 预览判断：视觉截图可信；音频需要导出或播放检查，尤其是 0-10 秒主题进入、delay 是否过载、60 秒 fade out 是否截断。
+- 教学补充：音频验证队列应记录一个 WAV/WebAudio 样本和听感备注；知识库可拆“sample-block image compression”“music-synced image shader”“FM Sound pass pattern”。
+
+### 质量审计记录
 
 审计结论：这是 CC BY-NC-SA 3.0 授权的 audiovisual remake，Image pass 做样本块图像压缩/重构，Sound pass 做 FM 合成。它适合放在“图像压缩常量 + Sound pass 同步”的综合案例，而不是单纯肖像后处理。
 

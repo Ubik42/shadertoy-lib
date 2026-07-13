@@ -10,48 +10,29 @@ render_sample: artifacts/render-samples/NdscDf-Playing_around_shader.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个实验性 buffer 光斑/分形后处理 shader。Buffer A 混合随机 lens、ring、Voronoi 和分形距离项生成高能图案；Image pass 再用大半径 bokeh blur、径向 RGB 分离和 ACES tonemap 做成彩色爆发效果。
+
+## 视觉理解
 
 截图是黑底上的高亮粒子、射线、圆环和强烈 RGB 色散，中心白色爆点向四周放射，左右还有类似眼睛或分形环的结构。它更像实验性 feedback/postprocess 作品，而不是命名清晰的单一几何场景。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 两 pass：Buffer A 生成原始图案，Image pass 对 Buffer A 做强后处理。Buffer A 里包含大量分形距离估计函数和折叠函数，如 `jb`、`DEmine`、`sphere_fold`、`de22`、`DEeerr`、`fractal`、`fractal_de46`，但主路径主要通过 `lens` 函数把 ring、box、`jb3` 分形项和 Voronoi 点亮叠加。`mainImage` 对 15 个随机 offset 做旋转和 lens 叠加，形成放射状粒子/光斑。
 
 Image pass 先用 `blur2` 做 150 点黄金角散布的能量加权模糊，再沿屏幕中心方向做 20 次 RGB 分离采样，制造径向色散。最后经过指数曝光、smoothstep、sigmoid、ACESFilm 和 gamma，把 Buffer A 的亮斑压成高对比图像。
 
-## 重写简介
-
-一个实验性 buffer 光斑/分形后处理 shader。Buffer A 混合随机 lens、ring、Voronoi 和分形距离项生成高能图案；Image pass 再用大半径 bokeh blur、径向 RGB 分离和 ACES tonemap 做成彩色爆发效果。
-
-## 可复用技巧
-
-- 复杂抽象图可以把“图案发生器”和“镜头后期”拆成两个 pass。
-- 黄金角螺旋采样适合做高质量散布 blur/bokeh。
-- 径向 RGB 偏移采样能快速做强烈 chromatic aberration。
-- 保留多个未使用 DE 函数时，文档要标出当前主路径，避免误判代码重点。
-
-## 局限
-
-- 原始描述和标签几乎无信息，语义分类只能依赖源码和截图。
-- Buffer A 里大量函数是实验残留，可读性和可复用性较弱。
-- 后处理非常重，150 次 blur 加 20 次径向采样成本高。
-
-## 二次复查记录
-
-Playing around shader 应放在“实验性图案发生器 + 强镜头后期”的分支。它不像命名清楚的场景 shader，有大量分形 DE、fold、Voronoi 和 ring 函数残留；当前有效主线是 Buffer A 生成高能 lens/ring/分形光斑，Image pass 用大半径 blur 和径向色散把它压成彩色爆发。
-
-Buffer A 的 `lens` 是学习重点：它把 ring、box、分形项、Voronoi 点亮和纹理反馈混在一个局部图案函数里。`mainImage` 对 15 个随机 offset 做旋转和 lens 累加，因此中心和周边会出现像眼睛、光环、粒子喷发的结构。那些更复杂的 DE 函数虽然存在，但不是当前视觉路径的唯一核心。
-
-Image pass 才真正决定最终观感。`blur2` 用 150 次近似黄金角散布采样做 bokeh/能量扩散；随后 20 次沿中心方向采样，并对 RGB 使用不同偏移，制造强烈 chromatic aberration。最后指数曝光、smoothstep、sigmoid、ACESFilm 和 gamma 把亮度压进屏幕范围。教学上它适合说明“后期可以把普通抽象图案变成强镜头效果”，但也要指出成本很高。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 前端源码入口应标注当前主路径是 `lens` 和 Image 后期，避免读者误以为所有 DE 函数都参与主效果。
 - 可作为“实验草稿型 shader 如何阅读”的案例：先找 main path，再判断未使用/弱使用函数。
 - 教学书中可放到 postprocess/color grading 章节，而不是纯分形章节。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、性能、压缩表达、Code Golf 与 Demoscene 技巧。难度 4，定位：案例样本。
 
@@ -78,7 +59,30 @@ Image pass 才真正决定最终观感。`blur2` 用 150 次近似黄金角散�
 - 做残留函数分类。DE/fold/Voronoi/ring 旧函数按“主路径、辅助路径、实验残留、未知”标记，形成 shader archaeology 阅读笔记。
 - 前端展示建议：提供 callgraph browser、postprocess layer peel、sample-count profiler、residual-function tags、color-grading toggles 和“实验草稿型 shader”标签。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 复杂抽象图可以把“图案发生器”和“镜头后期”拆成两个 pass。
+- 黄金角螺旋采样适合做高质量散布 blur/bokeh。
+- 径向 RGB 偏移采样能快速做强烈 chromatic aberration。
+- 保留多个未使用 DE 函数时，文档要标出当前主路径，避免误判代码重点。
+
+### 局限
+
+- 原始描述和标签几乎无信息，语义分类只能依赖源码和截图。
+- Buffer A 里大量函数是实验残留，可读性和可复用性较弱。
+- 后处理非常重，150 次 blur 加 20 次径向采样成本高。
+
+### 二次复查记录
+
+Playing around shader 应放在“实验性图案发生器 + 强镜头后期”的分支。它不像命名清楚的场景 shader，有大量分形 DE、fold、Voronoi 和 ring 函数残留；当前有效主线是 Buffer A 生成高能 lens/ring/分形光斑，Image pass 用大半径 blur 和径向色散把它压成彩色爆发。
+
+Buffer A 的 `lens` 是学习重点：它把 ring、box、分形项、Voronoi 点亮和纹理反馈混在一个局部图案函数里。`mainImage` 对 15 个随机 offset 做旋转和 lens 累加，因此中心和周边会出现像眼睛、光环、粒子喷发的结构。那些更复杂的 DE 函数虽然存在，但不是当前视觉路径的唯一核心。
+
+Image pass 才真正决定最终观感。`blur2` 用 150 次近似黄金角散布采样做 bokeh/能量扩散；随后 20 次沿中心方向采样，并对 RGB 使用不同偏移，制造强烈 chromatic aberration。最后指数曝光、smoothstep、sigmoid、ACESFilm 和 gamma 把亮度压进屏幕范围。教学上它适合说明“后期可以把普通抽象图案变成强镜头效果”，但也要指出成本很高。
+
+### 质量审计记录
 
 审计结论：这篇应归入 experimental generator-plus-postprocess / bokeh blur and chromatic aberration / shader archaeology reading case。它不是干净的分形章节核心样例，而是“草稿型抽象图案如何被镜头后期塑形”的案例。
 

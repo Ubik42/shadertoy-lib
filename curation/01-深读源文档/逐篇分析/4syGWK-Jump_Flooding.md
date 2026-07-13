@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_jfa_distance_transform
 ```
 
-## 视觉判断
+## 简介
+
+Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像素图中的轮廓点初始化为种子坐标，再通过 12 轮 3x3 大步长传播快速得到每个像素的最近种子点，最终可视化为方向场或彩虹距离场。适合学习 JFA、图像 SDF 预计算和 shader feedback buffer 的算法结构。
+
+## 视觉理解
 
 Jump Flooding 是一个 Jump Flooding Algorithm 距离变换可视化。缩略图中白色像素猫轮廓作为种子/边界，外部是彩虹同心距离场，左侧还可以显示最近点方向梯度。它不是 3D 几何场景，而是一个 2D image-to-distance-field 的算法演示。
 
@@ -19,7 +23,9 @@ Jump Flooding 是一个 Jump Flooding Algorithm 距离变换可视化。缩略�
 
 原始描述线索：作者说明它演示使用 Jump Flooding 做图像 distance transform，也适合观察 SDF ground truth；拖动鼠标可以看 gradient / distance information。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构为 Buf A + Buf B + Image，复杂度 medium。Buf A 是核心 JFA 迭代 buffer，自读上一帧；Buf B 根据当前演示阶段保存某一步快照；Image 把最近种子坐标转换成方向或距离颜色。
 
@@ -56,37 +62,12 @@ Pass 结构如下：
 - Image 从 Buf B 读取 nearest seed 坐标，计算当前像素到最近点的方向 `normalize(uv-p)` 和距离 `d`。
 - 前 12 秒/阶段显示 nearest coordinate 调试色；后续阶段用鼠标 x 作为左右分隔：一侧显示方向梯度，另一侧显示彩虹距离环和白色零距离轮廓。
 
-## 重写简介
-
-Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像素图中的轮廓点初始化为种子坐标，再通过 12 轮 3x3 大步长传播快速得到每个像素的最近种子点，最终可视化为方向场或彩虹距离场。适合学习 JFA、图像 SDF 预计算和 shader feedback buffer 的算法结构。
-
-## 可复用技巧
-
-- 距离变换 buffer 不必直接存距离，存最近种子坐标更容易后续算方向、距离和轮廓。
-- JFA 的步长从大到小指数递减，少量 pass/帧就能覆盖大分辨率。
-- 用第二个 buffer 保存某一步快照，适合做算法教学动画。
-- Image pass 只负责展示，可在同一最近点数据上切换梯度、距离环、边界等多种可视化。
-
-## 局限
-
-- JFA 是近似最近点传播，不等同严格 EDT；对某些几何可能有局部误差。
-- 算法依赖帧序和 feedback buffer，静态截图要等迭代稳定。
-- 当前 demo 使用输入 sprite atlas，不是通用 UI 工具；换图需要改输入资源或初始化逻辑。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 可作为 SDF ground truth、distance transform、多 pass 反馈 的核心算法样本。
 - AI 调用时适合提炼成“输入 mask -> seed coords -> JFA propagation -> distance visualization”流程。
 
-## 二次复查记录
-
-这条应放在“shader 里的算法与数据流”章节，而不是普通视觉特效章节。它的核心教学价值是把 Jump Flooding Algorithm 拆成可观察的 buffer 状态：Buffer A 不存最终距离，而是存“当前像素认为最近的种子坐标”；每 13 帧循环一次，第一帧从输入图初始化种子，后续 12 轮以 `2^(11-level)` 的大到小步长检查 3x3 邻居，把最近种子坐标传播到整张图。
-
-Buffer B 的作用也很重要，它不是算法必需，而是教学演示必需：根据当前时间抓取某一轮 Buffer A 快照，让 Image pass 可以稳定展示某个迭代阶段。Image 再从最近种子坐标计算 `normalize(uv-p)` 和距离 `d`，所以同一份 JFA 数据既能显示方向场，也能显示彩虹距离环和边界。这个结构非常适合讲“中间数据比最终颜色更重要”：颜色只是调试视图，核心资产是最近点场。
-
-学习者需要注意 JFA 是近似距离变换，适合实时和教学，不等同严格欧氏距离变换。它依赖反馈 buffer 和帧序，截图或本地 viewer 必须等待迭代完成。可迁移用途包括字体/图标 SDF 预计算、2D mask 边界距离、UI 外发光、流场初始化等。手册中应把它作为“mask -> seed coords -> jump propagation -> distance/gradient visualization”的标准流程页。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积。辅助关联：2D 形状函数、mask 与抗锯齿、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体。难度 4，定位：进阶样本。
 
@@ -110,7 +91,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 - 第七阶段迁移用途。把输出距离场用于描边、发光、膨胀/腐蚀、2D 阴影和碰撞近似；理解它是图像 SDF 预计算基础算法，而不是最终视觉特效。
 - 最后固化标准流程：输入 mask -> seed coords -> JFA propagation -> distance/gradient visualization。前端展示应能看中间轮次和最终距离。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 seed-coordinate buffer viewer。显示输入 mask、首帧种子坐标、非种子零值、当前像素保存的 nearest seed 和是否已初始化。
 - 做 JFA iteration stepper。逐轮展示 `stepwidth`、3x3 候选点、候选 seed 坐标、距离比较、选中 seed 和 12 轮传播进度。
@@ -118,7 +99,30 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 - 做近似误差对照。比较 JFA 与小分辨率严格 EDT、误差热力图、斜边/尖角错误、帧序未完成和历史污染样例。
 - 前端展示建议：提供 mask-to-seed initialization viewer、JFA step-by-step propagation、snapshot iteration slider、distance/gradient visualization toggles、EDT error compare 和“最近种子场算法演示非普通视觉特效”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 距离变换 buffer 不必直接存距离，存最近种子坐标更容易后续算方向、距离和轮廓。
+- JFA 的步长从大到小指数递减，少量 pass/帧就能覆盖大分辨率。
+- 用第二个 buffer 保存某一步快照，适合做算法教学动画。
+- Image pass 只负责展示，可在同一最近点数据上切换梯度、距离环、边界等多种可视化。
+
+### 局限
+
+- JFA 是近似最近点传播，不等同严格 EDT；对某些几何可能有局部误差。
+- 算法依赖帧序和 feedback buffer，静态截图要等迭代稳定。
+- 当前 demo 使用输入 sprite atlas，不是通用 UI 工具；换图需要改输入资源或初始化逻辑。
+
+### 二次复查记录
+
+这条应放在“shader 里的算法与数据流”章节，而不是普通视觉特效章节。它的核心教学价值是把 Jump Flooding Algorithm 拆成可观察的 buffer 状态：Buffer A 不存最终距离，而是存“当前像素认为最近的种子坐标”；每 13 帧循环一次，第一帧从输入图初始化种子，后续 12 轮以 `2^(11-level)` 的大到小步长检查 3x3 邻居，把最近种子坐标传播到整张图。
+
+Buffer B 的作用也很重要，它不是算法必需，而是教学演示必需：根据当前时间抓取某一轮 Buffer A 快照，让 Image pass 可以稳定展示某个迭代阶段。Image 再从最近种子坐标计算 `normalize(uv-p)` 和距离 `d`，所以同一份 JFA 数据既能显示方向场，也能显示彩虹距离环和边界。这个结构非常适合讲“中间数据比最终颜色更重要”：颜色只是调试视图，核心资产是最近点场。
+
+学习者需要注意 JFA 是近似距离变换，适合实时和教学，不等同严格欧氏距离变换。它依赖反馈 buffer 和帧序，截图或本地 viewer 必须等待迭代完成。可迁移用途包括字体/图标 SDF 预计算、2D mask 边界距离、UI 外发光、流场初始化等。手册中应把它作为“mask -> seed coords -> jump propagation -> distance/gradient visualization”的标准流程页。
+
+### 质量审计记录
 
 审计结论：这是 Jump Flooding Algorithm 的 2D 距离变换可视化案例，源码没有明确统一许可证。它应放在 shader 算法/数据流章节，而不是视觉特效章节。
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T08:07:44.637Z",
+  "generated_at": "2026-07-13T12:42:07.839Z",
   "source": {
     "shader_index": "curation/02-知识系统/机器索引/shader-index.json",
     "shader_learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
@@ -17,14 +17,14 @@
   "totals": {
     "chunks": 2846,
     "by_type": {
-      "concept": 58,
+      "concept": 60,
       "case": 1000,
       "comparison": 1000,
-      "risk": 788
+      "risk": 786
     },
     "shaders": 1000,
-    "concept_sources": 58,
-    "risk_shader_count": 788
+    "concept_sources": 60,
+    "risk_shader_count": 786
   },
   "contract": {
     "concept": "教学章节和技术簇，回答学习路线、概念边界、代表案例。",

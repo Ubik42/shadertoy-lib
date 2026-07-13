@@ -1,6 +1,6 @@
 # 技术簇：多 Pass、反馈 Buffer 与时间累积
 
-[返回技术簇目录](README.md)
+[返回技术簇目录](说明.md)
 
 对应章节：[多 Pass 管线、反馈 Buffer 与时间累积](../05-状态系统/01-多Pass反馈与时间累积.md)
 
@@ -23,7 +23,7 @@
 | Denoising 渲染管线 | [`LEGO Denoising`](../../../01-深读源文档/逐篇分析/msG3zG-LEGO_Denoising.md) | SDF volume 构建、G-buffer、noisy lighting、SVGF/wavelet、TAA、final display。 | 这是管线 capstone；黑屏常来自 BuildFrames/历史没跑完，不是 LEGO 几何失败。 |
 | 程序函数/heightmap 预计算 | [`Precalculated Voronoi Heightmap`](../../../01-深读源文档/逐篇分析/ldtGWj-Precalculated_Voronoi_Heightmap.md)、[`Desert Passage II`](../../../01-深读源文档/逐篇分析/WdGcDt-Desert_Passage_II.md) | 重程序纹理、heightmap、cubemap face、通道打包、查表 raymarch。 | 预计算 buffer/cubemap 是函数数据库；重点是 pack/unpack、初始化和插值误差。 |
 | 神经网络/特征图管线 | [`Face Generator`](../../../01-深读源文档/逐篇分析/WtXfDs-Face_Generator_.md) | latent、dense、conv2d、feature map、tile layout、embedded weights。 | 多 pass 在这里承载张量特征图；不是视觉后处理，也不是训练过程。 |
-| 完整应用/游戏状态边界 | `GLSL Auto Tetris`、`BattleShips`、`Voxel Game` | 输入、状态纹理、规则更新、渲染呈现。 | 继续读 [输入通道、事件边沿与状态调试](input-state-controls.md) 和 [Shader 引擎/状态运行时](shader-engine-runtime.md)。 |
+| 完整应用/游戏状态边界 | `GLSL Auto Tetris`、`BattleShips`、`Voxel Game` | 输入、状态纹理、规则更新、渲染呈现。 | 继续读 [输入通道、事件边沿与状态调试](输入状态与控制.md) 和 [Shader 引擎/状态运行时](Shader引擎运行时.md)。 |
 
 ### 学习路线建议
 

@@ -10,48 +10,29 @@ render_sample: artifacts/render-samples/flfyRS-Desire_Crystal.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个短代码透明晶体 raymarcher。它用折叠 lattice 和薄壳 SDF 生成碎裂晶体形体，通过多次折射/全反射和 alpha 叠加，把简单几何渲染成粉紫色玻璃水晶团。
+
+## 视觉理解
 
 截图是粉色背景中的透明晶体团，许多粉紫、蓝色碎片和圆润透明瓣片叠在一起，像折射玻璃花或水晶簇。它的重点是简单形体、多次折射和半透明叠色。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass，但变量压缩得很强。`lattice` 反复旋转、取绝对值和偏移，把空间折成重复晶格；`mp` 里把 lattice 后的点组合成 cylinder、box 和 shatter plane，`sd = abs(sd)-0.001` 变成薄壳。命中薄壳时设置 object color `oc`、折射率 `io=1.1`、opacity `oa` 和雾/体积参数 `vb`。
 
 `render` 从相机 `ro=(0,0,-15)` 发 ray，最多 20 次界面交互。每次 `tr` 做最多 512 步 tracing，`nm` 求法线，随后在折射和反射之间切换：`refract(rd, cn, i%2==0 ? 1/io : io)`，全反射时改用 reflect。`px` 根据法线、ray、fresnel、AO 近似和背景 glow 算颜色，最后用前向 alpha compositing 累积。
 
-## 重写简介
-
-一个短代码透明晶体 raymarcher。它用折叠 lattice 和薄壳 SDF 生成碎裂晶体形体，通过多次折射/全反射和 alpha 叠加，把简单几何渲染成粉紫色玻璃水晶团。
-
-## 可复用技巧
-
-- `abs(sd)-thickness` 是把实体 SDF 变成薄壳玻璃的快捷方法。
-- 简单晶体可用空间折叠 lattice 生成，不必手工摆多个晶面。
-- 多界面透明材质要把折射/全反射和前向 alpha 合成写成循环。
-- 用长度/位置混合颜色可让透明对象内部出现渐变层次。
-
-## 局限
-
-- 变量名高度压缩，可读性较差。
-- 折射率、opacity 和形体都硬编码，物理准确性有限。
-- 没有真实环境贴图，背景 glow 和颜色主要是程序近似。
-
-## 二次复查记录
-
-这条应放进“透明薄壳晶体与前向合成”章节。源码高度压缩，但结构可以拆清：`lattice(p, 3)` 反复旋转、取绝对值和偏移，把空间折成碎裂晶体分布；`mp` 中把 cylinder、box、shatter plane 等距离混合后执行 `sd = abs(sd) - 0.001`，把实体距离场变成极薄的玻璃壳。
-
-渲染循环是教学重点。`render` 最多处理 20 次界面交互，每次 `tr` 用 512 步找下一个薄壳命中点，`nm` 估法线，然后根据当前界面序号在 `refract(rd, cn, i%2==0 ? 1./io : io)` 中切换空气到介质或介质到空气。全反射时改用 `reflect`，否则继续沿折射方向前进。
-
-颜色不是一次表面着色，而是前向 alpha compositing：`fc = fc + vec4(cc*oa, oa)*(1.-fc.a)`。因此多个晶体壳层可以逐步叠出粉紫和蓝色的玻璃厚度感。教学中应把它解释为“用薄壳和多界面循环模拟水晶团”，不是物理路径追踪，也不是单层透明排序。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 标签建议：晶体薄壳、空间折叠、透明前向合成、多界面折射、全反射、短代码 shader。
 - 手册中可将 `abs(sd)-thickness` 作为独立技巧讲，并对比实体 SDF。
 - 需要保留“可读性差但结构清晰”的说明，避免把压缩变量当作学习范式。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：空间重复、镜像、折叠与分形距离估计、半透明、次表面散射与有机材质。难度 4，定位：案例样本。
 
@@ -77,7 +58,7 @@ deep_status: reviewed_visual_and_code
 - 对比薄壳厚度：0.0005、0.001、0.005、0.02 四档观察可见边、漏检、浑浊和塑料感。`abs(d)-thickness` 的厚度是这类短代码晶体的核心参数。
 - 建立可读重写版本的大纲：lattice、thinShellMap、traceInterface、shadeShell、composite 五个模块。教学手册可以沿这个大纲解释，不必沿压缩变量顺序硬读。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 thin-shell SDF panel。对比实体 SDF、`abs(d)-0.001` 薄壳、不同厚度、双面命中、漏检风险和透明膜读感。
 - 做 lattice-fold debugger。显示折叠前坐标、旋转、`abs` 镜像、偏移、重复晶格 cell、shatter plane 和最终晶体簇分布。
@@ -85,7 +66,30 @@ deep_status: reviewed_visual_and_code
 - 做 forward-compositing visualizer。把每次命中的 `cc*oa`、alpha、剩余透明度、粉紫/蓝色层和最终 `fc` 前向合成过程展开。
 - 前端展示建议：提供 thin-shell thickness slider、lattice fold maps、interface bounce table、alpha layer stack、readable-module rewrite guide、license-unknown badge 和“短代码薄壳晶体 + 多界面合成非物理排序透明”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- `abs(sd)-thickness` 是把实体 SDF 变成薄壳玻璃的快捷方法。
+- 简单晶体可用空间折叠 lattice 生成，不必手工摆多个晶面。
+- 多界面透明材质要把折射/全反射和前向 alpha 合成写成循环。
+- 用长度/位置混合颜色可让透明对象内部出现渐变层次。
+
+### 局限
+
+- 变量名高度压缩，可读性较差。
+- 折射率、opacity 和形体都硬编码，物理准确性有限。
+- 没有真实环境贴图，背景 glow 和颜色主要是程序近似。
+
+### 二次复查记录
+
+这条应放进“透明薄壳晶体与前向合成”章节。源码高度压缩，但结构可以拆清：`lattice(p, 3)` 反复旋转、取绝对值和偏移，把空间折成碎裂晶体分布；`mp` 中把 cylinder、box、shatter plane 等距离混合后执行 `sd = abs(sd) - 0.001`，把实体距离场变成极薄的玻璃壳。
+
+渲染循环是教学重点。`render` 最多处理 20 次界面交互，每次 `tr` 用 512 步找下一个薄壳命中点，`nm` 估法线，然后根据当前界面序号在 `refract(rd, cn, i%2==0 ? 1./io : io)` 中切换空气到介质或介质到空气。全反射时改用 `reflect`，否则继续沿折射方向前进。
+
+颜色不是一次表面着色，而是前向 alpha compositing：`fc = fc + vec4(cc*oa, oa)*(1.-fc.a)`。因此多个晶体壳层可以逐步叠出粉紫和蓝色的玻璃厚度感。教学中应把它解释为“用薄壳和多界面循环模拟水晶团”，不是物理路径追踪，也不是单层透明排序。
+
+### 质量审计记录
 
 审计结论：这篇应归入 transparent thin-shell crystal / compact refraction loop。它没有外部纹理、模型或环境贴图，所有晶体形体与背景色都由折叠距离场和程序颜色生成。
 

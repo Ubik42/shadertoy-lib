@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_procedural_voxel_castle_feedback
 ```
 
-## 视觉判断
+## 简介
+
+一个程序化体素城堡生成器。它先在 Buffer A/B 里生成建筑、窗户、树木和旗帜语义，再在 Buffer C 中用 voxel DDA、AO、DOF 和时间积累渲染成玩具模型般的城堡场景。
+
+## 视觉理解
 
 缩略图是一个由方块体素组成的灰色城堡，蓝色屋顶、红色旗帜和绿色树木围绕主体。画面像低多边形/体素玩具城堡，但光照、AO 和景深让它有更完整的场景感。
 
 视觉重点不是单个模型，而是“程序生成城堡布局 + voxel DDA 渲染 + 多帧降噪”的组合。它适合归入“程序建筑”“体素 raymarch”“多 pass 场景生成”参考。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这个 shader 是典型多 Buffer 流水线：Common 放全局尺寸和 hash；Buffer A 生成并缓存城堡平面高度与交互状态；Buffer B 从高度图派生窗户、屋顶、树和旗帜信息；Buffer C 负责体素 DDA、AO、DOF、抗锯齿和历史帧积累；Image pass 只做最终 gamma/亮度输出。
 
@@ -35,30 +41,61 @@ Pass 结构如下：
 | Buffer B | buffer | `buffer_b.glsl` | 0:buffer Buffer A; 1:buffer Buffer B | 0:4dXGR8 |
 | Buffer C | buffer | `buffer_c.glsl` | 0:buffer Buffer A; 1:buffer Buffer B; 2:buffer Buffer C | 0:4dXGR8 |
 
-## 重写简介
+### 教学拆解建议
+
+- 本地点击测试新城堡生成，确认鼠标状态和 Buffer A 重置逻辑。
+- 把 Buffer A/B 的数据编码画成流程图，方便前端知识库展示。
+- 复查雪/随机天气分支是否在当前运行中可见。
+
+### 学习拆解与改写
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、大型场景组织、材质 ID、模块化与镜头。难度 5，定位：参考样本。
+
+学习说明：
 
 一个程序化体素城堡生成器。它先在 Buffer A/B 里生成建筑、窗户、树木和旗帜语义，再在 Buffer C 中用 voxel DDA、AO、DOF 和时间积累渲染成玩具模型般的城堡场景。
 
-## 可复用技巧
+学习要点：
+- 这篇的工程重点是数据层和渲染层分离：Buffer A 生成粗高度场，Buffer B 把高度转成窗户、屋顶、树和旗帜语义，Buffer C 才负责体素可见性与成片。
+- `vec4(height, window, roof - tree, flag)` 是典型 shader 数据布局案例，一个通道可以用正负号压入两类互斥语义。
+- `scene()` 和 `castRay()` 把 Buffer B 的语义字段消费成体素占用，用 DDA 走整数格子，适合锐利的方块建筑。
+- `restart`、分辨率 hash、鼠标点击和 `frame.z` 共同控制历史积累，避免重新生成城堡后混入旧帧残影。
+- AO、DOF、阴影和 progressive average 都集中在 Buffer C，Image pass 几乎只做最终显示，这让它很适合讲多 buffer shader 小引擎。
+
+练习方向：
+- 第一阶段实现只含 Buffer A 高度场的 2D 调试视图，显示随机矩形块叠加出的城堡平面、高度层数和中心强制高层区域。这个阶段不要渲染 3D，先确认生成数据稳定。
+- 第二阶段在 Buffer B 中把 `height/window/roof/tree/flag` 拆成四张颜色图，确认每个通道的语义和正负号编码。特别要单独显示 `roof - tree`，理解一个通道如何压入互斥语义。
+- 第三阶段写最小 3D DDA 渲染墙体和屋顶，再逐步加入树、旗帜、窗户材质。每增加一种语义，都先用材质 ID 色显示，再加入真实颜色和阴影。
+- 第四阶段点击重新生成或分辨率变化时清零历史积累，专门测试 progressive average 是否有旧城堡残影。把 `frame.z` 显示到 UI 上，便于观察积累帧数。
+- 第五阶段把 `roof - tree` 改成两个独立通道做对照，理解压缩数据布局的收益和代价。收益是少用 buffer 通道，代价是语义耦合更强、调试更难。
+- 第六阶段逐层打开 AA jitter、DOF、AO 半球采样、阴影和历史平均，观察成片质量如何从硬体素调试图变成玩具城堡渲染。
+- 第七阶段做生成种子实验：固定种子、点击重生成、resize 后重生成三版，记录数据层变化和历史层清理是否同步。体素生成器最怕新旧数据混合。
+- 第八阶段把它归纳成“生成层 -> 语义层 -> DDA 渲染层 -> 渐进后期层”的 shader 小引擎；学习重点是数据布局，不是单个 castle 造型。
+
+### 学习拆解与前端展示补充
+
+- 增加 generator-to-renderer flowchart。按 Buffer A 高度场、Buffer B 语义场、Buffer C DDA 渲染、Image 显示串联，显示每个 pass 写入和读取的通道。
+- 做 semantic-buffer inspector。把 `height`、`window`、`roof-tree`、`flag` 拆成四张图，并提供 roof/tree 正负号编码解释和材质 ID 对照。
+- 建 voxel-DDA step debugger。逐步显示 ray cell、side distance、hit type、normal、shadow ray、AO samples 和最大 600 步退出原因。
+- 做 progressive-render lab。展示 AA jitter、DOF、AO、shadow、history average、restart/reset 和 frame.z 计数对画质与残影的影响。
+- 前端展示建议：提供 BufferA/B/C/Image pass split、heightfield/semantic map tabs、DDA ray step visualizer、material-id palette、restart/frame counter overlay、click-to-regenerate control、data-layout compression note、license-unknown badge 和“程序生成体素城堡小引擎非静态模型”提示。
+
+## 其他信息
+
+### 可复用技巧
 
 - 把场景生成数据写进低分辨率 Buffer，再由渲染 pass 采样，可避免每条光线重复生成复杂布局。
 - 体素场景可以把高度、窗户、屋顶、树、旗帜压进 vec4 通道，后续渲染按语义着色。
 - DDA 适合格子建筑和体素物体，比普通 SDF march 更容易得到锐利直角边。
 - 用历史帧计数控制 `mix(oldColor, color, 1.0/frame)`，能把 AO/DOF 的随机采样逐步收敛。
 
-## 局限
+### 局限
 
 - 动态交互或重新生成城堡时需要重置积累，否则会出现历史帧残影。
 - 建筑语义强绑定到固定 `blockSize`、`blockHeight` 和 Buffer 编码，扩展到其它建筑类型要先抽象数据布局。
 - 源码中未看到明确授权，公开复用前需要回查页面和作者信息。
 
-## 教学拆解建议
-
-- 本地点击测试新城堡生成，确认鼠标状态和 Buffer A 重置逻辑。
-- 把 Buffer A/B 的数据编码画成流程图，方便前端知识库展示。
-- 复查雪/随机天气分支是否在当前运行中可见。
-
-## 二次复查记录
+### 二次复查记录
 
 复查日期：2026-07-08
 
@@ -85,43 +122,9 @@ Pass 结构如下：
 - 对 AI 检索很有价值的关键词是：procedural castle generation、heightfield buffer、semantic voxel buffer、DDA traversal、progressive accumulation、depth of field sampling、ambient occlusion rays、shader data layout。
 - 后续教学页应先画 Buffer A/B 的数据流，再讲 DDA；否则读者会误以为城堡是硬编码模型。
 
-## 学习地图定位
-
-主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、大型场景组织、材质 ID、模块化与镜头。难度 5，定位：参考样本。
-
-学习说明：
-
-一个程序化体素城堡生成器。它先在 Buffer A/B 里生成建筑、窗户、树木和旗帜语义，再在 Buffer C 中用 voxel DDA、AO、DOF 和时间积累渲染成玩具模型般的城堡场景。
-
-学习要点：
-- 这篇的工程重点是数据层和渲染层分离：Buffer A 生成粗高度场，Buffer B 把高度转成窗户、屋顶、树和旗帜语义，Buffer C 才负责体素可见性与成片。
-- `vec4(height, window, roof - tree, flag)` 是典型 shader 数据布局案例，一个通道可以用正负号压入两类互斥语义。
-- `scene()` 和 `castRay()` 把 Buffer B 的语义字段消费成体素占用，用 DDA 走整数格子，适合锐利的方块建筑。
-- `restart`、分辨率 hash、鼠标点击和 `frame.z` 共同控制历史积累，避免重新生成城堡后混入旧帧残影。
-- AO、DOF、阴影和 progressive average 都集中在 Buffer C，Image pass 几乎只做最终显示，这让它很适合讲多 buffer shader 小引擎。
-
-练习方向：
-- 第一阶段实现只含 Buffer A 高度场的 2D 调试视图，显示随机矩形块叠加出的城堡平面、高度层数和中心强制高层区域。这个阶段不要渲染 3D，先确认生成数据稳定。
-- 第二阶段在 Buffer B 中把 `height/window/roof/tree/flag` 拆成四张颜色图，确认每个通道的语义和正负号编码。特别要单独显示 `roof - tree`，理解一个通道如何压入互斥语义。
-- 第三阶段写最小 3D DDA 渲染墙体和屋顶，再逐步加入树、旗帜、窗户材质。每增加一种语义，都先用材质 ID 色显示，再加入真实颜色和阴影。
-- 第四阶段点击重新生成或分辨率变化时清零历史积累，专门测试 progressive average 是否有旧城堡残影。把 `frame.z` 显示到 UI 上，便于观察积累帧数。
-- 第五阶段把 `roof - tree` 改成两个独立通道做对照，理解压缩数据布局的收益和代价。收益是少用 buffer 通道，代价是语义耦合更强、调试更难。
-- 第六阶段逐层打开 AA jitter、DOF、AO 半球采样、阴影和历史平均，观察成片质量如何从硬体素调试图变成玩具城堡渲染。
-- 第七阶段做生成种子实验：固定种子、点击重生成、resize 后重生成三版，记录数据层变化和历史层清理是否同步。体素生成器最怕新旧数据混合。
-- 第八阶段把它归纳成“生成层 -> 语义层 -> DDA 渲染层 -> 渐进后期层”的 shader 小引擎；学习重点是数据布局，不是单个 castle 造型。
-
-## 学习拆解与前端展示补充
-
-- 增加 generator-to-renderer flowchart。按 Buffer A 高度场、Buffer B 语义场、Buffer C DDA 渲染、Image 显示串联，显示每个 pass 写入和读取的通道。
-- 做 semantic-buffer inspector。把 `height`、`window`、`roof-tree`、`flag` 拆成四张图，并提供 roof/tree 正负号编码解释和材质 ID 对照。
-- 建 voxel-DDA step debugger。逐步显示 ray cell、side distance、hit type、normal、shadow ray、AO samples 和最大 600 步退出原因。
-- 做 progressive-render lab。展示 AA jitter、DOF、AO、shadow、history average、restart/reset 和 frame.z 计数对画质与残影的影响。
-- 前端展示建议：提供 BufferA/B/C/Image pass split、heightfield/semantic map tabs、DDA ray step visualizer、material-id palette、restart/frame counter overlay、click-to-regenerate control、data-layout compression note、license-unknown badge 和“程序生成体素城堡小引擎非静态模型”提示。
-
-## 质量审计记录
+### 质量审计记录
 
 - 分类确认：应归入体素网格/程序建筑/多 buffer 数据管线。它不是单个 voxel 模型，而是生成层、语义层、渲染层分离的 shader 小引擎。
 - 技术可信度：现有分析准确覆盖 Buffer A 高度场、Buffer B 建筑语义、Buffer C DDA/AO/DOF/历史积累和 Image 最终输出。需要在手册中强调 restart 与历史帧积累的关系。
 - 学习价值：适合作为“shader 内数据布局”的强案例。读者可以学习如何把复杂场景先编码成低分辨率语义 buffer，再由光线遍历层消费。
 - 对照关系：可与 Quadtree Prisms、Voxel Pac-Man、普通 SDF 建筑对照；本例代表更完整的体素生成与渐进式渲染管线。
-

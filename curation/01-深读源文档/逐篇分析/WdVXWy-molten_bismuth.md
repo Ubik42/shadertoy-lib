@@ -10,44 +10,25 @@ render_sample: artifacts/render-samples/WdVXWy-molten_bismuth.png
 deep_status: reviewed_visual_and_code_metallic_feedback_fluid_material
 ```
 
-## 视觉判断
+## 简介
+
+一个自反馈的金属流体表面 shader。它用多尺度旋转采样形成近似流速，反向平流上一帧纹理，并把速度场反馈回状态；最终把颜色场梯度解释成法线，叠加环境反射，做出熔融铋一样的金属旋涡表面。
+
+## 视觉理解
 
 截图像一层银绿、灰白和深色交织的熔融金属表面，纹理呈旋涡状卷曲，有明显高光和环境反射。它读起来不是普通流体墨水，而是有厚度、有金属反射的黏稠液态材质。
 
 局部重复边界能看到一点平铺感，但整体效果已经很接近“流动的铋/金属薄膜”。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是多 pass 反馈流体。Buffer A 是核心：它从上一帧颜色/速度场中多尺度采样旋转量 `getRot`，累积成速度 `v`，然后用这个速度反向 advect 当前场，并把计算出的速度少量写回颜色场，形成“self-consistent-ish velocity field”。Buffer B 只记录鼠标运动，Common 提供缩放 UV 和平滑采样。
 
 Image pass 把 Buffer A 当作高度/颜色场。`getVal` 取颜色长度，`getGrad` 做屏幕梯度，把梯度转成法线 `n`；再用 cubemap 环境反射 `myenv` 乘上颜色。材质感主要来自“流体纹理的高度梯度 + 环境反射”，而不是真正 3D 几何。
 
-## 重写简介
-
-一个自反馈的金属流体表面 shader。它用多尺度旋转采样形成近似流速，反向平流上一帧纹理，并把速度场反馈回状态；最终把颜色场梯度解释成法线，叠加环境反射，做出熔融铋一样的金属旋涡表面。
-
-## 可复用技巧
-
-- 2D 反馈场也能通过梯度法线和 cubemap 反射变成“材质表面”。
-- 多尺度旋转采样可以生成稳定的卷曲流动，不一定要完整 Navier-Stokes。
-- 鼠标扰动和初始化键适合做可交互流体画布。
-
-## 局限
-
-- 依赖反馈累积；刚启动时和长时间运行后的视觉差异很大。
-- 本质是屏幕空间高度/颜色场，不是可从侧面观察的液体。
-- 后续如果用于知识库，应归到“反馈流体材质/金属反射”，不要只按 `fluid` 标签归类。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括 Top 深读、simulation/fluid、keyboard interaction、多 buffer feedback 和预览仅覆盖视觉；需要说明反馈状态、初始化键和金属材质链路。
-- Pass / 状态结构：Common 提供缩放/平滑采样和鼠标 zoom；Buffer B 记录鼠标位置与运动差。Buffer A 通过多尺度 `getRot` 从上一帧场中估计旋转，累积速度 `v` 后做反向 advection，并把速度少量写回颜色场；未移动鼠标时中心有慢速旋转流，鼠标运动注入局部流，按 `I` 可用随机纹理初始化。Image pass 把 Buffer A 的颜色长度当高度，`getGrad` 转法线，用 cubemap `myenv` 做环境反射。
-- 资源判断：没有模型资源；依赖 feedback buffer、keyboard、随机纹理和 cubemap。默认截图可看视觉，但无法覆盖按键初始化、鼠标扰动和长时间演化。
-- 预览边界：需要记录 settle 帧数和是否按 `I` 初始化；否则同一 shader 在不同运行时段会呈现不同流纹。
-- 调试建议：导出初始、按键初始化后、鼠标扰动后三组序列；知识库拆“rotational self-advection without pressure solve”“screen-field gradient to metallic normal”“keyboard initialized feedback fluid”三个条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：进阶样本。
 
@@ -72,7 +53,30 @@ Image pass 把 Buffer A 当作高度/颜色场。`getVal` 取颜色长度，`get
 - 做一组历史截图或短动图：初始化、10 秒、30 秒、鼠标扰动后 5 秒。反馈系统的教学最好展示时间序列，否则读者很难理解状态积累如何形成复杂纹理。
 - 最后替换 palette 或环境图，测试同一反馈场是否能被读成墨水、液态玻璃或熔融金属，建立模拟层/材质层分离意识。Buffer A 负责持续纹理，最终 pass 决定它被解释成什么材质。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 2D 反馈场也能通过梯度法线和 cubemap 反射变成“材质表面”。
+- 多尺度旋转采样可以生成稳定的卷曲流动，不一定要完整 Navier-Stokes。
+- 鼠标扰动和初始化键适合做可交互流体画布。
+
+### 局限
+
+- 依赖反馈累积；刚启动时和长时间运行后的视觉差异很大。
+- 本质是屏幕空间高度/颜色场，不是可从侧面观察的液体。
+- 后续如果用于知识库，应归到“反馈流体材质/金属反射”，不要只按 `fluid` 标签归类。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括 Top 深读、simulation/fluid、keyboard interaction、多 buffer feedback 和预览仅覆盖视觉；需要说明反馈状态、初始化键和金属材质链路。
+- Pass / 状态结构：Common 提供缩放/平滑采样和鼠标 zoom；Buffer B 记录鼠标位置与运动差。Buffer A 通过多尺度 `getRot` 从上一帧场中估计旋转，累积速度 `v` 后做反向 advection，并把速度少量写回颜色场；未移动鼠标时中心有慢速旋转流，鼠标运动注入局部流，按 `I` 可用随机纹理初始化。Image pass 把 Buffer A 的颜色长度当高度，`getGrad` 转法线，用 cubemap `myenv` 做环境反射。
+- 资源判断：没有模型资源；依赖 feedback buffer、keyboard、随机纹理和 cubemap。默认截图可看视觉，但无法覆盖按键初始化、鼠标扰动和长时间演化。
+- 预览边界：需要记录 settle 帧数和是否按 `I` 初始化；否则同一 shader 在不同运行时段会呈现不同流纹。
+- 调试建议：导出初始、按键初始化后、鼠标扰动后三组序列；知识库拆“rotational self-advection without pressure solve”“screen-field gradient to metallic normal”“keyboard initialized feedback fluid”三个条目。
+
+### 质量审计记录
 
 复查日期：2026-07-08
 

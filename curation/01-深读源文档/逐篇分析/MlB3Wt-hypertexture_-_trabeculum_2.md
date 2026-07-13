@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_cc_by_nc_sa_component
 ```
 
-## 视觉判断
+## 简介
+
+一个纯程序 hypertexture 体积 shader。它用 Worley 近邻距离差构造 trabeculum 密度场，再沿视线做固定步长体积采样和 alpha 累积，得到类似骨小梁、纤维网或多孔材料的彩色体积视觉。
+
+## 视觉理解
 
 画面是一个彩色的 trabeculum / 骨小梁式三维体积纹理：大量青绿、红橙、蓝色的纤维和孔洞交织在一个近似球形体积里。它不是实体表面 raymarch，而是沿视线累积密度得到的 hypertexture。
 
 原始标签包括：procedural, noise, perlin, hypertexture, trabeculum。源码中注明 noise 函数来自 iq 的 `XslGRr`，该片段标注为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0；另外 trabeculum 公式处标有 Fabrice Neyret BSD3 说明。复用前应区分片段授权。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 single image pass，无外部输入。核心是密度场和前向 alpha 累积。
 
@@ -35,38 +41,13 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | - |
 
-## 重写简介
-
-一个纯程序 hypertexture 体积 shader。它用 Worley 近邻距离差构造 trabeculum 密度场，再沿视线做固定步长体积采样和 alpha 累积，得到类似骨小梁、纤维网或多孔材料的彩色体积视觉。
-
-## 可复用技巧
-
-- Worley 的 `w.z - w.x`、`w.a - w.x` 等距离差可以生成比普通最近点噪声更像“孔隙结构”的体积。
-- 体积 shader 可以先用简单几何 mask 限制密度区域，避免全空间采样。
-- 不做真实光照时，用采样步序驱动色相能快速展示体积层次。
-- `transp` 前向累积是最小可读的体积渲染骨架，适合改造成雾、细胞、云丝或医学风格材质。
-
-## 局限
-
-- 固定 200 步采样成本不低，也没有自适应步长或空域跳跃。
-- 当前关闭了 `SHADED` 和 `FOG`，更偏艺术可视化，不是物理体积散射。
-- 授权来源混合，作为知识库可学习算法结构；直接复制到商业项目需要重新确认各片段许可。
-
-## 二次复查记录
-
-这个条目应放在“体积密度设计”章节，不要按普通表面 raymarch 来讲。它的核心是 hypertexture：射线不是寻找一个命中表面，而是在体积中连续采样密度，把每一步的颜色按透明度前向累积。读者要先接受“这里没有唯一表面”这个概念，才能理解为什么 200 步采样会看到层层纤维和孔洞。
-
-`NOISE=3`、`VARIANT=2` 是教学切入点。Perlin 适合连续烟雾，Worley 适合细胞/孔洞，而 trabeculum 版本用 Worley 多个近邻距离差构造骨小梁结构。它和普通 Worley 最近点噪声的区别在于：视觉重点不在 cell 中心，而在近邻距离之间形成的薄梁和空隙。
-
-手册里建议把这个 shader 和云、烟、医学体绘制、Voronoi 孔洞放在同一技术树下。它的独特亮点是密度函数非常“材料化”：看起来像骨组织、珊瑚或多孔泡沫，而不是抽象噪声。后续拆书时可以把 `tweaknoise()` 单独提成知识卡，讲清楚几何 mask、Worley 距离差、时间流动和前向透明度累积各自负责什么。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 生成一个三栏对比：`NOISE=1` Perlin、`NOISE=2` Worley、`NOISE=3` trabeculum。
 - 把 `tweaknoise()` 抽成“体积密度设计”知识卡。
 - 在前端查看器里增加“体积 / surface / path tracing”筛选标签。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：Hash、随机、噪声与 fBM、半透明、次表面散射与有机材质。难度 3，定位：核心样本。
 
@@ -94,7 +75,7 @@ Pass 结构如下：
 - 做医学/材料解释对照。用同一 density 分别配骨小梁、珊瑚、金属泡沫、抽象能量网四种 palette 和尺度，标注哪些视觉语义来自密度函数，哪些来自颜色与曝光。
 - 前端学习页建议提供 density slice、ray accumulation curve、透射率热图和最终图四个视图，帮助区分“没有唯一表面”的 hypertexture 与普通 surface raymarch。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 这篇应作为 hypertexture 体积密度设计案例。前端要明确“没有唯一表面”，第一屏显示 density slice、ray accumulation curve、透射率热图和最终图。
 - `tweaknoise()` 要拆成四层：球壳/slab mask、Worley 近邻距离、距离差组合、时间流动与最终 density。
@@ -102,7 +83,30 @@ Pass 结构如下：
 - 采样成本要做矩阵：步数、local alpha、透明度累计、过密发白、层次丢失、性能变化和空域限制。
 - 前端展示建议：做成“Trabeculum Hypertexture 体绘制页”，包含 density 切片、近邻距离调试、前向 alpha 累积曲线、光照开关、医学/材料 palette 对照和混合授权提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- Worley 的 `w.z - w.x`、`w.a - w.x` 等距离差可以生成比普通最近点噪声更像“孔隙结构”的体积。
+- 体积 shader 可以先用简单几何 mask 限制密度区域，避免全空间采样。
+- 不做真实光照时，用采样步序驱动色相能快速展示体积层次。
+- `transp` 前向累积是最小可读的体积渲染骨架，适合改造成雾、细胞、云丝或医学风格材质。
+
+### 局限
+
+- 固定 200 步采样成本不低，也没有自适应步长或空域跳跃。
+- 当前关闭了 `SHADED` 和 `FOG`，更偏艺术可视化，不是物理体积散射。
+- 授权来源混合，作为知识库可学习算法结构；直接复制到商业项目需要重新确认各片段许可。
+
+### 二次复查记录
+
+这个条目应放在“体积密度设计”章节，不要按普通表面 raymarch 来讲。它的核心是 hypertexture：射线不是寻找一个命中表面，而是在体积中连续采样密度，把每一步的颜色按透明度前向累积。读者要先接受“这里没有唯一表面”这个概念，才能理解为什么 200 步采样会看到层层纤维和孔洞。
+
+`NOISE=3`、`VARIANT=2` 是教学切入点。Perlin 适合连续烟雾，Worley 适合细胞/孔洞，而 trabeculum 版本用 Worley 多个近邻距离差构造骨小梁结构。它和普通 Worley 最近点噪声的区别在于：视觉重点不在 cell 中心，而在近邻距离之间形成的薄梁和空隙。
+
+手册里建议把这个 shader 和云、烟、医学体绘制、Voronoi 孔洞放在同一技术树下。它的独特亮点是密度函数非常“材料化”：看起来像骨组织、珊瑚或多孔泡沫，而不是抽象噪声。后续拆书时可以把 `tweaknoise()` 单独提成知识卡，讲清楚几何 mask、Worley 距离差、时间流动和前向透明度累积各自负责什么。
+
+### 质量审计记录
 
 审计结论：这是 hypertexture / trabeculum 体积密度设计案例，应放在 natural.clouds-fog-volume / density field design 节点。它的重点不是找到一个表面，而是用 Worley 近邻距离差构造多孔材料密度，再做前向 alpha 累积得到彩色体积。
 

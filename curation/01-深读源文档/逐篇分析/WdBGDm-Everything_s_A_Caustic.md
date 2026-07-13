@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_sound_simulation
 ```
 
-## 视觉判断
+## 简介
+
+Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。它没有真实追踪光线穿过水面，而是把流体梯度当作折射法线，用局部线段距离和多波长加权近似 caustic，然后通过反馈和径向合成增强水下观感。Sound pass 让它成为完整的 audiovis 样本。
+
+## 视觉理解
 
 Everything's A Caustic 是一个水面焦散/折射光纹效果：画面像从水下看见漂浮剪影，周围是随流体坡度变化的亮色网状 caustics。缩略图中的主体不是海面几何，而是由模拟场驱动的折射亮纹和中心暗影。
 
@@ -21,7 +25,9 @@ Everything's A Caustic 是一个水面焦散/折射光纹效果：画面像从�
 
 这篇同时包含 Sound pass。视觉和声音都完全程序生成，音频不是外部 musicstream，而是 shader 内用随机音符与调制振荡器生成的合成音乐。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构为四个 feedback buffer + Image + Sound，复杂度为 high。Buffer A/B 维护流体与折射坡度，Buffer C 把坡度转换成多波长焦散强度，Buffer D 记录鼠标拖动，Image 做中心辐射式合成，Sound 生成随机和弦/旋律。
 
@@ -60,41 +66,13 @@ Pass 结构如下：
 - Image 以鼠标或屏幕中心为中心，对 Buffer C 做 9 次沿径向偏移采样，叠加出“从中心向外散开的水下亮纹”。
 - Sound 里 `X` 是带包络的调制振荡器，`hash31` 决定每秒根音、细分节奏和音符，`mainSound` 循环 15 个声部生成双声道合成音。
 
-## 重写简介
-
-Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。它没有真实追踪光线穿过水面，而是把流体梯度当作折射法线，用局部线段距离和多波长加权近似 caustic，然后通过反馈和径向合成增强水下观感。Sound pass 让它成为完整的 audiovis 样本。
-
-## 可复用技巧
-
-- 用一个 buffer 存 advected coordinate，另一个 buffer 存物理状态，可以把半拉格朗日回溯和状态更新拆开。
-- 焦散可以不做真实 photon tracing，先从水面坡度估计折射方向，再用局部距离衰减近似高亮线。
-- 多个折射率参数分别映射到 RGB，可以低成本产生色散感。
-- 鼠标拖动路径可通过线段距离注入力，比只在当前鼠标点注入更连续。
-- Sound pass 可作为“纯时间函数生成音乐”的参考，不依赖外部音频资源。
-
-## 局限
-
-- 焦散是视觉近似，不是能量守恒的物理 caustics。
-- 依赖多 pass feedback；本地预览器必须正确处理 Buffer A/B/C/D 的上一帧读取。
-- Sound pass 需要 WebAudio/离线音频支持；静态截图只能验证视觉，不能验证合成音乐。
-- 参数命名极短，教学时应按 pass 状态图解释，而不是直接让人读变量名。
-- no external media dependency detected
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 本地 viewer 可给这篇标注“sound + simulation”，并在详情中展示 Sound pass 入口。
 - 适合和水面 caustics、fluid solver、audio shader 三类专题交叉索引。
 - 如果后续录制样本，应同时输出几秒视频和音频波形，静态图不足以表达反馈演化。
 
-## 二次复查记录
-
-这篇是“多 buffer 反馈如何服务一个光学效果”的好案例。Buffer A 不是完整物理流体，但维护了速度、压力/高度和旋度类状态；`T(U)=A(B(U).xy)` 通过 Buffer B 的回溯坐标读取上一帧状态，相当于把 advection 和状态更新拆开。Buffer D 记录鼠标当前/上一位置，Buffer A 用点到鼠标线段的距离连续注入速度，避免只在单点打脉冲。
-
-Buffer B 的职责很清楚：用 A 的速度场做两步反向追踪，把回溯后的坐标写进 `C.xy`，同时用 A.z 的上下左右差分写出坡度 `C.zw`。这些坡度到了 Buffer C 被解释为折射法线：`normalize(vec3(B(U).zw, mu))`，对多个 `mu` 值计算光线反射方向和观察线段距离衰减，再用不同 `mu` 的高斯权重映射到 RGB。它没有真实 photon tracing，但把“水面坡度集中光线”转成了局部距离高亮。
-
-Image pass 又做了一层视觉合成：以鼠标或屏幕中心为中心，沿径向取 9 次 Buffer C，平方后指数衰减叠加，制造从中心散开的水下亮纹。Sound pass 则用 15 个随机声部合成音乐，使它成为完整 audiovis simulation。手册中应把它放在“流体反馈 -> 坡度法线 -> 焦散近似 -> 径向合成”的链路里，明确它是工程近似，不是物理正确焦散。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、反射、折射、Fresnel 与玻璃/水/晶体。难度 5，定位：参考样本。
 
@@ -121,7 +99,33 @@ Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。
 - 做 Sound stem 面板。随机根音、15 个声部、包络、左右声道波形/频谱和视觉时间轴并列，强调它是并行程序音轨。
 - 前端展示建议：提供 pass graph、slope-to-caustic debugger、mouse-force inspector、radial-composite layer peel、sound stem preview 和“非 photon tracing”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用一个 buffer 存 advected coordinate，另一个 buffer 存物理状态，可以把半拉格朗日回溯和状态更新拆开。
+- 焦散可以不做真实 photon tracing，先从水面坡度估计折射方向，再用局部距离衰减近似高亮线。
+- 多个折射率参数分别映射到 RGB，可以低成本产生色散感。
+- 鼠标拖动路径可通过线段距离注入力，比只在当前鼠标点注入更连续。
+- Sound pass 可作为“纯时间函数生成音乐”的参考，不依赖外部音频资源。
+
+### 局限
+
+- 焦散是视觉近似，不是能量守恒的物理 caustics。
+- 依赖多 pass feedback；本地预览器必须正确处理 Buffer A/B/C/D 的上一帧读取。
+- Sound pass 需要 WebAudio/离线音频支持；静态截图只能验证视觉，不能验证合成音乐。
+- 参数命名极短，教学时应按 pass 状态图解释，而不是直接让人读变量名。
+- no external media dependency detected
+
+### 二次复查记录
+
+这篇是“多 buffer 反馈如何服务一个光学效果”的好案例。Buffer A 不是完整物理流体，但维护了速度、压力/高度和旋度类状态；`T(U)=A(B(U).xy)` 通过 Buffer B 的回溯坐标读取上一帧状态，相当于把 advection 和状态更新拆开。Buffer D 记录鼠标当前/上一位置，Buffer A 用点到鼠标线段的距离连续注入速度，避免只在单点打脉冲。
+
+Buffer B 的职责很清楚：用 A 的速度场做两步反向追踪，把回溯后的坐标写进 `C.xy`，同时用 A.z 的上下左右差分写出坡度 `C.zw`。这些坡度到了 Buffer C 被解释为折射法线：`normalize(vec3(B(U).zw, mu))`，对多个 `mu` 值计算光线反射方向和观察线段距离衰减，再用不同 `mu` 的高斯权重映射到 RGB。它没有真实 photon tracing，但把“水面坡度集中光线”转成了局部距离高亮。
+
+Image pass 又做了一层视觉合成：以鼠标或屏幕中心为中心，沿径向取 9 次 Buffer C，平方后指数衰减叠加，制造从中心散开的水下亮纹。Sound pass 则用 15 个随机声部合成音乐，使它成为完整 audiovis simulation。手册中应把它放在“流体反馈 -> 坡度法线 -> 焦散近似 -> 径向合成”的链路里，明确它是工程近似，不是物理正确焦散。
+
+### 质量审计记录
 
 审计结论：这是多 buffer 流体反馈、坡度折射焦散和程序 Sound pass 组合的 audiovis simulation 案例，源码没有明确统一许可证。它应放在 systems.simulation-fluid-particles / caustic feedback 节点，并与 systems.audio-interaction 交叉引用。
 

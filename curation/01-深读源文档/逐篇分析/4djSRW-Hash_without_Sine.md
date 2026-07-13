@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/4djSRW-Hash_without_Sine.png
 deep_status: reviewed_visual_and_code_mit_hash_reference_with_cc_sound_quality
 ```
 
-## 视觉判断
+## 简介
+
+一个跨平台 hash 函数工具 shader。它提供不依赖三角函数的 hash11 到 hash44 函数族，并用左右分屏对比新 hash 与传统 sine hash 的噪声分布。它的主要价值是可复用工具函数：为噪声、随机采样、程序纹理和 sound shader 提供更稳定的伪随机数。
+
+## 视觉理解
 
 截图是左右对照的噪声测试图，中间红线分隔。左边是新的无 sine hash，右边是传统 sine hash。它是算法验证图，不是艺术场景。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 有 Common、Image、Sound。Common 中定义了完整 hash 函数族：
 
@@ -25,32 +31,7 @@ Image pass 把新 hash 和旧 sine hash 并排可视化。Sound pass 也用 hash
 
 作者动机是避免不同 GPU/驱动上 `sin()` hash 精度差异造成不一致。
 
-## 重写简介
-
-一个跨平台 hash 函数工具 shader。它提供不依赖三角函数的 hash11 到 hash44 函数族，并用左右分屏对比新 hash 与传统 sine hash 的噪声分布。它的主要价值是可复用工具函数：为噪声、随机采样、程序纹理和 sound shader 提供更稳定的伪随机数。
-
-## 可复用技巧
-
-- 对工具 shader，要把函数签名和命名规则写清楚。
-- 避免 `sin(dot())` 类 hash 可以减少跨平台差异。
-- 同一套 hash 可用于图像和音频生成。
-
-## 局限
-
-- 视觉输出只是验证图，不适合作为艺术效果库条目。
-- 需要后续单独评估统计质量和性能，而不只看截图。
-
-## 二次复查记录
-
-这个条目应该放在程序纹理学习路线的底层：它不是为了直接产生好看的画面，而是解决“GPU 上如何稳定地从整数格坐标得到伪随机数”。传统 `fract(sin(dot(p,k))*m)` 写法很短，但当输入变大、平台不同或精度实现不同，`sin()` 的微小差异会被大乘数放大，导致同一个 shader 在不同设备上出现噪声形态差异。作者用无三角函数的 `fract`、乘法、加法和 `dot` 混合来规避这个问题。
-
-Common tab 的价值在函数族完整性。命名规则 `hash[Out][In]` 很适合教学和复用：`hash12` 是 vec2 输入到 float 输出，`hash33` 是 vec3 输入到 vec3 输出，直到 `hash44`。单个函数的模式也稳定：先把输入乘以一组小常数并取 `fract`，再通过 `dot(p, p.yzx + 33.33)` 或类似 swizzle 做通道交叉混合，最后用乘法和 `fract` 输出伪随机值。这个结构比截图更重要，因为后续 value noise、fbm、路径追踪采样、粒子抖动都会依赖这种“可重复随机”。
-
-Image pass 用左右分屏比较新 hash 和旧 sine hash，中间红线只是验证边界；Sound pass 把 `hash22(iSampleRate * vec2(...))` 作为音频噪声源，说明 hash 的输入最好落在整数步进尺度上。这一点对学习者很关键：hash 负责离散随机点，noise 负责把离散随机点插值成连续场，二者不是同一个层级。
-
-它的独特亮点是工程稳定性而不是统计完美。学习时应把它记为“GLSL/WebGL 环境里可移植的轻量随机基元”，适合视觉随机、采样扰动和教学 noise；如果要做严肃采样质量评估、蓝噪声、加密随机或低差异序列，还需要另外的统计工具和采样策略。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：读 ShaderToy 工程、拆函数与调试、纹理、Cubemap、视频与外部媒体。难度 2，定位：参考样本。
 
@@ -77,7 +58,30 @@ Image pass 用左右分屏比较新 hash 和旧 sine hash，中间红线只是�
 - 做授权拆分卡。Common MIT 函数、Image 测试界面、Sound CC BY-NC-SA 使用案例分别标记，方便前端复用时不混淆。
 - 前端展示建议：提供 hash function matrix、distribution compare、value-noise builder、sound-noise example、license split badges 和“底层工具函数”标签。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 对工具 shader，要把函数签名和命名规则写清楚。
+- 避免 `sin(dot())` 类 hash 可以减少跨平台差异。
+- 同一套 hash 可用于图像和音频生成。
+
+### 局限
+
+- 视觉输出只是验证图，不适合作为艺术效果库条目。
+- 需要后续单独评估统计质量和性能，而不只看截图。
+
+### 二次复查记录
+
+这个条目应该放在程序纹理学习路线的底层：它不是为了直接产生好看的画面，而是解决“GPU 上如何稳定地从整数格坐标得到伪随机数”。传统 `fract(sin(dot(p,k))*m)` 写法很短，但当输入变大、平台不同或精度实现不同，`sin()` 的微小差异会被大乘数放大，导致同一个 shader 在不同设备上出现噪声形态差异。作者用无三角函数的 `fract`、乘法、加法和 `dot` 混合来规避这个问题。
+
+Common tab 的价值在函数族完整性。命名规则 `hash[Out][In]` 很适合教学和复用：`hash12` 是 vec2 输入到 float 输出，`hash33` 是 vec3 输入到 vec3 输出，直到 `hash44`。单个函数的模式也稳定：先把输入乘以一组小常数并取 `fract`，再通过 `dot(p, p.yzx + 33.33)` 或类似 swizzle 做通道交叉混合，最后用乘法和 `fract` 输出伪随机值。这个结构比截图更重要，因为后续 value noise、fbm、路径追踪采样、粒子抖动都会依赖这种“可重复随机”。
+
+Image pass 用左右分屏比较新 hash 和旧 sine hash，中间红线只是验证边界；Sound pass 把 `hash22(iSampleRate * vec2(...))` 作为音频噪声源，说明 hash 的输入最好落在整数步进尺度上。这一点对学习者很关键：hash 负责离散随机点，noise 负责把离散随机点插值成连续场，二者不是同一个层级。
+
+它的独特亮点是工程稳定性而不是统计完美。学习时应把它记为“GLSL/WebGL 环境里可移植的轻量随机基元”，适合视觉随机、采样扰动和教学 noise；如果要做严肃采样质量评估、蓝噪声、加密随机或低差异序列，还需要另外的统计工具和采样策略。
+
+### 质量审计记录
 
 这篇应作为“基础/哈希随机噪声”的参考条目，不应按截图归类为抽象噪声艺术。它的输出图只是测试界面：左侧无 sine hash，右侧旧 `sin(dot())` hash，中间红线用于对比；真正价值在 Common tab 的函数族。
 

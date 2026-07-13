@@ -10,43 +10,23 @@ render_sample: artifacts/render-samples/lsySzd-Volumetric_explosion.png
 deep_status: reviewed_visual_and_code_bounded_volumetric_explosion
 ```
 
-## 视觉判断
+## 简介
+
+一个球形体积爆炸 shader。它在包围球内 raymarch，用球体距离、fbm 和 spiral noise 生成翻滚的烟火密度，再按密度和半径映射到黑烟、红焰和黄白高温区。适合学习体积爆炸、包围体求交、spiral noise 和高动态范围 tone mapping。
+
+## 视觉理解
 
 本地截图可信。画面是黑底上的球形爆炸云，内部橙黄色高温发光，外部有深红/黑色烟团遮挡，边缘有体积 glow。它明显是体积 raymarch，而不是贴一张爆炸图。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass，输入噪声纹理和 keyboard。`VolumetricExplosion` 从 `Sphere(p,4.)` 开始，把球体距离与多层 `noise`、`fbm` 和 `SpiralNoiseC` 叠加，形成凹凸、旋涡和破碎的云团密度。`RaySphereIntersect` 先求射线与包围球的进入/退出距离，避免对整个空间积分。
 
 主循环沿球内射线步进，采样 `map` 得到密度，再用 `computeColor(density, radius)` 将高密度/半径映射成黑烟、红色和黄色高温。代码有 `DITHERING`、可切换质量和键盘 1/2/3 缩放。最后用 Filmic tone mapping 控制高亮。
 
-## 重写简介
-
-一个球形体积爆炸 shader。它在包围球内 raymarch，用球体距离、fbm 和 spiral noise 生成翻滚的烟火密度，再按密度和半径映射到黑烟、红焰和黄白高温区。适合学习体积爆炸、包围体求交、spiral noise 和高动态范围 tone mapping。
-
-## 可复用技巧
-
-- 先与包围球求交，可以显著减少体积步进范围。
-- Spiral noise 很适合模拟翻滚、卷曲的爆炸边缘。
-- 颜色按 density 和 radius 双变量映射，比单纯按密度更有层次。
-- dithering 能减少体积步进条带。
-
-## 局限
-
-- 爆炸不是物理流体模拟，没有压力波或真实燃烧化学。
-- 形状主要受噪声函数控制，难以精确导演烟团位置。
-- 键盘缩放在自动截图中没有覆盖。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括 Top 深读、keyboard visual-only、volumetric/cloud/explosion 和 simulation/fluid 主题；需要说明它是体积噪声积分，不是严格流体求解。
-- Pass / 状态结构：单 Image pass。`VolumetricExplosion` 从 `Sphere(p,4.)` 出发，把 IQ noise、fbm 和 `SpiralNoiseC` 加到球体距离场；`RaySphereIntersect` 先求包围球进入/退出距离，主循环只在球内步进。每步用 `map` 得到局部密度，`computeColor(density,radius)` 把密度和半径映射成黑烟、红焰和黄白核心，最后用 dithering 纹理和 Filmic tone mapping 控制条带与高亮。
-- 资源判断：没有模型资源；需要两张噪声/抖动纹理和 keyboard ch1。键 1/2/3 只改变观察距离/缩放，不改变核心体积结构。
-- 预览边界：静帧可信，但默认截图没有覆盖键盘缩放和质量宏差异。
-- 调试建议：导出不同 key 缩放和 LOW_QUALITY 开关对照；知识库拆“bounded sphere volumetric integration”“spiral noise explosion density”“density-radius fire color ramp”三个条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线。辅助关联：云、雾、烟与体积积分、Hash、随机、噪声与 fBM。难度 4，定位：核心样本。
 
@@ -74,7 +54,7 @@ deep_status: reviewed_visual_and_code_bounded_volumetric_explosion
 - 建立二变量调色面板：横轴 radius、纵轴 density，显示每个区域对应黑烟、红焰、黄白核心或透明。爆炸颜色不是单纯“密度越大越亮”，半径分层同样关键。
 - 做安全步数范围表：球内步长、最大步数、dither 强度和 early-exit alpha 逐项扫描，记录条带、噪点、核心糊白和边缘破碎的临界值。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 这篇应作为“包围球内体积爆炸”的基础实验台。前端第一层必须显示 `RaySphereIntersect` 得到的 near/far 积分区间，帮助用户理解体积 raymarch 为什么不是全屏无目标步进。
 - 密度生成建议拆成 sphere base、fBM、SpiralNoiseC、最终 density 四个视图。球形边界提供火球总体体积，fBM 提供破碎烟团，spiral noise 提供卷曲翻滚边缘，三者分开看才能知道每层负责什么。
@@ -82,7 +62,31 @@ deep_status: reviewed_visual_and_code_bounded_volumetric_explosion
 - 质量调试应包含步数、dithering、tone mapping、低质量宏和键盘缩放。体积爆炸很容易出现 banding、核心糊白或边缘噪点，教学页要把这些失败状态展示出来。
 - 前端展示建议：做成“体积爆炸密度实验台”，提供包围球交点、密度分层、density-radius 调色面板、步数/抖动/tone mapping 对比和键盘缩放状态预览。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 先与包围球求交，可以显著减少体积步进范围。
+- Spiral noise 很适合模拟翻滚、卷曲的爆炸边缘。
+- 颜色按 density 和 radius 双变量映射，比单纯按密度更有层次。
+- dithering 能减少体积步进条带。
+
+### 局限
+
+- 爆炸不是物理流体模拟，没有压力波或真实燃烧化学。
+- 形状主要受噪声函数控制，难以精确导演烟团位置。
+- 键盘缩放在自动截图中没有覆盖。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括 Top 深读、keyboard visual-only、volumetric/cloud/explosion 和 simulation/fluid 主题；需要说明它是体积噪声积分，不是严格流体求解。
+- Pass / 状态结构：单 Image pass。`VolumetricExplosion` 从 `Sphere(p,4.)` 出发，把 IQ noise、fbm 和 `SpiralNoiseC` 加到球体距离场；`RaySphereIntersect` 先求包围球进入/退出距离，主循环只在球内步进。每步用 `map` 得到局部密度，`computeColor(density,radius)` 把密度和半径映射成黑烟、红焰和黄白核心，最后用 dithering 纹理和 Filmic tone mapping 控制条带与高亮。
+- 资源判断：没有模型资源；需要两张噪声/抖动纹理和 keyboard ch1。键 1/2/3 只改变观察距离/缩放，不改变核心体积结构。
+- 预览边界：静帧可信，但默认截图没有覆盖键盘缩放和质量宏差异。
+- 调试建议：导出不同 key 缩放和 LOW_QUALITY 开关对照；知识库拆“bounded sphere volumetric integration”“spiral noise explosion density”“density-radius fire color ramp”三个条目。
+
+### 质量审计记录
 
 复查日期：2026-07-08
 

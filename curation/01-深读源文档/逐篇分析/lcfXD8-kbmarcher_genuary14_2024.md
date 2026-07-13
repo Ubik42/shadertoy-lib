@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_kilobyte_gyroid_field_march_deep
 ```
 
-## 视觉判断
+## 简介
+
+kbmarcher genuary14 2024 是一个 997B 级别的 gyroid 标量场 marching shader。它用极短的 `gyr` 函数和几组高频正弦把空间变成黑白抽象内腔，再用非严格的 marching 方式穿过这个场，并把有限差分梯度直接转成明暗。它的学习价值在于理解 kilobyte shader 的取舍：少写材质、少写结构，但把一个高信息密度的隐式场推到最大视觉产出。
+
+## 视觉理解
 
 画面是黑白高反差的抽象体积/管道结构，像在粗颗粒扫描线里看到一团扭曲的 gyroid 内腔。它没有明确材质颜色，只有白色高光、黑色阴影和强烈的点阵/线纹噪声；视觉重点是“极短代码制造复杂三维等值面”的感觉。
 
@@ -21,7 +25,9 @@ deep_status: reviewed_visual_and_code_kilobyte_gyroid_field_march_deep
 
 原始描述线索：kilobyte raymarcher for genuary14 (997B) from memory maybe we'll see (success!)
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 single image pass，无纹理输入。代码只有约 1KB，牺牲了可读性、材质层和严格 SDF 语义，换取极高的信息密度。
 
@@ -63,11 +69,7 @@ deep_status: reviewed_visual_and_code_kilobyte_gyroid_field_march_deep
 
 按距离压出明暗层次。最终 `color = vec4(vec3(bw),1.)`，所以画面完全依赖标量场梯度和距离调制，形成黑白高反差结构。
 
-## 重写简介
-
-kbmarcher genuary14 2024 是一个 997B 级别的 gyroid 标量场 marching shader。它用极短的 `gyr` 函数和几组高频正弦把空间变成黑白抽象内腔，再用非严格的 marching 方式穿过这个场，并把有限差分梯度直接转成明暗。它的学习价值在于理解 kilobyte shader 的取舍：少写材质、少写结构，但把一个高信息密度的隐式场推到最大视觉产出。
-
-## 教学拆解
+### 教学拆解
 
 1. 用 `dot(sin(p), cos(p.zxy))` 得到低成本 gyroid 基元。
 2. 把 gyroid 嵌套到自身坐标里，快速增加空间复杂度。
@@ -75,29 +77,7 @@ kbmarcher genuary14 2024 是一个 997B 级别的 gyroid 标量场 marching shad
 4. 把时间塞进 z 位移和频率项中，让静态场变成动态穿行。
 5. 用有限差分近似场梯度，再直接转成黑白亮度。
 
-## 可复用技巧
-
-- kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密度”。
-- gyroid 是低代码量生成复杂管状空间的强力基元。
-- 黑白输出并不低级，关键在于梯度、频率和距离衰减是否组织得好。
-- 不完整 normalize 的梯度也能作为风格化明暗，而不是物理法线。
-
-## 局限
-
-- `map` 不是可靠 SDF，直接复用到需要精确碰撞或干净表面的项目会出问题。
-- 参数高度压缩，缺少语义命名，教学时需要先解压成“场、march、梯度、输出”四层来读。
-- 画面稳定性依赖时间和分辨率，容易出现闪烁或 aliasing。
-- 它没有材质、阴影、AO 或颜色层，适合作为形式/结构案例，不适合作为完整渲染框架案例。
-
-## 二次复查记录
-
-这条要明确标成“kilobyte implicit field marching”，不是稳定 SDF 教程。`gyr(p)=dot(sin(p),cos(p.zxy))` 是核心基元，`map` 把嵌套 gyroid、高频 y 条纹、时间脉冲和另一组高频 gyroid 乘加在一起，形成高信息密度标量场。它追求的是 997B 内的视觉复杂度，不追求距离场正确性。
-
-march 写法也不是标准 sphere tracing：循环里 `d += dd` 后又 `p += rd*d`，前进量会越来越强；`dd = map(p)*.02` 来自非 SDF 标量场，所以结果更像穿过动态等值体，而不是求精确表面。`norm` 只做有限差分近似场梯度，甚至不 normalize，直接进入黑白亮度和 `SS(.9,.15,1./d)` 的距离调制。
-
-教学手册里它适合讲 kilobyte shader 的取舍：用一个强基元、几个高频项、非常粗的 marching 和直接梯度明暗，换取极短代码里的空间密度。学习者应借鉴“gyroid + 频率 + 梯度”的形式语言，而不是把 `map` 拿去做碰撞、精确阴影或可控材质。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧。辅助关联：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照。难度 2，定位：案例样本。
 
@@ -122,7 +102,7 @@ kbmarcher genuary14 2024 是一个 997B 级别的 gyroid 标量场 marching shad
 - 整理一个“kilobyte 可借鉴 / 不可直接复用”清单：可借鉴 gyroid 基元、嵌套场、梯度明暗、压缩表达；不可直接用于碰撞、精确阴影、可控材质或稳定工程资产。
 - 在笔记里强调 `map` 不是可靠 SDF，不能直接用于碰撞、干净表面或需要精确命中的项目；它属于 kilobyte implicit field marching 的形式语言样本。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 compressed-to-readable diff。并排显示 997B 原码和展开后的 `gyr/field/march/shade` 四层版本，标注每个短变量职责。
 - 做 gyroid-field microscope。分别显示基础 `gyr(p)`、嵌套 gyroid、高频 y 条纹、时间脉冲、第二组高频 gyroid 和最终 field。
@@ -130,7 +110,31 @@ kbmarcher genuary14 2024 是一个 997B 级别的 gyroid 标量场 marching shad
 - 做 gradient-shading lab。开关 finite difference、normalize、gradient length、黑白压缩和 `SS(.9,.15,1./d)` 距离调制。
 - 前端展示建议：提供 code-size badge、readable rewrite panel、field-term toggles、march comparison split、aliasing/flicker warning、license-unknown badge 和“kilobyte gyroid 标量场穿行非可靠 SDF 教程”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密度”。
+- gyroid 是低代码量生成复杂管状空间的强力基元。
+- 黑白输出并不低级，关键在于梯度、频率和距离衰减是否组织得好。
+- 不完整 normalize 的梯度也能作为风格化明暗，而不是物理法线。
+
+### 局限
+
+- `map` 不是可靠 SDF，直接复用到需要精确碰撞或干净表面的项目会出问题。
+- 参数高度压缩，缺少语义命名，教学时需要先解压成“场、march、梯度、输出”四层来读。
+- 画面稳定性依赖时间和分辨率，容易出现闪烁或 aliasing。
+- 它没有材质、阴影、AO 或颜色层，适合作为形式/结构案例，不适合作为完整渲染框架案例。
+
+### 二次复查记录
+
+这条要明确标成“kilobyte implicit field marching”，不是稳定 SDF 教程。`gyr(p)=dot(sin(p),cos(p.zxy))` 是核心基元，`map` 把嵌套 gyroid、高频 y 条纹、时间脉冲和另一组高频 gyroid 乘加在一起，形成高信息密度标量场。它追求的是 997B 内的视觉复杂度，不追求距离场正确性。
+
+march 写法也不是标准 sphere tracing：循环里 `d += dd` 后又 `p += rd*d`，前进量会越来越强；`dd = map(p)*.02` 来自非 SDF 标量场，所以结果更像穿过动态等值体，而不是求精确表面。`norm` 只做有限差分近似场梯度，甚至不 normalize，直接进入黑白亮度和 `SS(.9,.15,1./d)` 的距离调制。
+
+教学手册里它适合讲 kilobyte shader 的取舍：用一个强基元、几个高频项、非常粗的 marching 和直接梯度明暗，换取极短代码里的空间密度。学习者应借鉴“gyroid + 频率 + 梯度”的形式语言，而不是把 `map` 拿去做碰撞、精确阴影或可控材质。
+
+### 质量审计记录
 
 审计结论：这是 997B 级别的 gyroid 标量场 marching 案例，源码没有明确统一许可证。它应放在 composition.performance-codegolf / kilobyte implicit field 节点，而不是标准 SDF raymarch 教程。
 

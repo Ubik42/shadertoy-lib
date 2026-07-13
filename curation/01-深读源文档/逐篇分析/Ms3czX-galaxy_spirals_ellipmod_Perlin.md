@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_galaxy_spiral_elliptic_density
 ```
 
-## 视觉判断
+## 简介
+
+galaxy spirals: ellipmod +Perlin 用“倾斜椭圆边界 + 噪声调制”生成星系旋臂。它的核心想法很教学化：把星系亮带理解成一组缩放、旋转、变形的椭圆壳，每一层在自己的局部坐标里采样噪声，噪声再扰动密度和亮度。最终通过指数映射把密度累积变成柔和星系图案。
+
+这条适合放在“解析几何生成自然图案”的章节里，作为不依赖 raymarch、粒子或三维模拟也能生成宇宙尺度图像的例子。
+
+## 视觉理解
 
 这是一个程序化星系旋臂/密度波 shader。缩略图呈现灰度银河旋臂结构，主体是由多层倾斜椭圆壳和噪声扰动形成的星系密度分布，不是水体、烟雾、行星表面或真实流体模拟。
 
@@ -21,7 +27,9 @@ deep_status: reviewed_visual_and_code_galaxy_spiral_elliptic_density
 
 学习分类建议：主视觉归入“宇宙与科幻 / 星系与银河”，技术重点归入“解析几何密度场 / 椭圆二次型 / 程序噪声调制 / 键盘状态 buffer”。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构是轻量 keyboard-state buffer + image，复杂度为 medium。Buffer A 只保存两个 UI 模式值，Image pass 才是真正的星系生成逻辑：逐层构造椭圆壳，沿椭圆局部坐标读取噪声纹理，用 `smoothstep()` 和指数衰减形成柔和的旋臂密度。
 
@@ -45,28 +53,7 @@ Pass 结构如下：
 | Image | image | `image.glsl` | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png<br>3:buffer /media/previz/buffer00.png | 0:4dfGRr |
 | Buffer A | buffer | `buffer_a.glsl` | 3:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
 
-## 重写简介
-
-galaxy spirals: ellipmod +Perlin 用“倾斜椭圆边界 + 噪声调制”生成星系旋臂。它的核心想法很教学化：把星系亮带理解成一组缩放、旋转、变形的椭圆壳，每一层在自己的局部坐标里采样噪声，噪声再扰动密度和亮度。最终通过指数映射把密度累积变成柔和星系图案。
-
-这条适合放在“解析几何生成自然图案”的章节里，作为不依赖 raymarch、粒子或三维模拟也能生成宇宙尺度图像的例子。
-
-## 可复用技巧
-
-- 用椭圆二次型 `dot(V,V)` 判断像素到某一层椭圆壳的距离。
-- 用 `smoothstep(e, 0., abs(sqrt(d)-l))` 把亮度集中在壳边附近，形成银河旋臂的窄带结构。
-- 在椭圆局部坐标中读取外部噪声纹理，让旋臂有碎裂和颗粒感。
-- 用乘法噪声强化局部结构，用加法噪声得到更平滑的密度变化。
-- Buffer A 只保存键盘模式：Space 切换四种纹理解释方式，M 键切换 additive / multiplicative noise。
-
-## 局限
-
-- 这是二维解析密度图案，不是三维星云体积、真实 N-body 星系模拟或流体求解。
-- 标题写 Perlin，但源码实际依赖外部 value/noise texture；复用时要确认噪声资源和采样模式。
-- Buffer A 只保存键盘 UI 模式，不代表时间反馈模拟。
-- 旋臂结构服务视觉和教学，不能用来解释真实天体动力学或物理尺度。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统。难度 3，定位：核心样本。
 
@@ -95,7 +82,7 @@ galaxy spirals: ellipmod +Perlin 用“倾斜椭圆边界 + 噪声调制”生�
 - 第八阶段扩展构图。尝试改变星系倾角、核心亮度、旋臂数量、噪声尺度、色温和背景星点密度，做出正面旋涡星系、倾斜盘面、尘埃带星系和抽象星云四个变体。
 - 第九阶段写分类边界。它是 2D 解析星系密度场，不是体积 raymarch、流体、粒子系统或真实天体模拟；标题里的 Perlin 实际更接近外部噪声纹理调制。学习书中应把它放在解析自然图案，而不是物理宇宙模拟。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 这篇应作为 2D 解析星系密度场案例。前端要标明它不是体积 raymarch、粒子系统或真实天体动力学模拟。
 - 椭圆壳要分层显示：单层二次型、壳边 `smoothstep`、多层旋转/缩放、局部坐标、每层密度贡献和最终累积密度。
@@ -103,7 +90,24 @@ galaxy spirals: ellipmod +Perlin 用“倾斜椭圆边界 + 噪声调制”生�
 - Buffer A 要解释成 UI 状态：Space/M 键模式值、当前 `TEX/MUL`、并说明它不是画面反馈模拟。
 - 前端展示建议：做成“Galaxy Spirals 解析密度页”，包含椭圆壳调试、噪声组合矩阵、密度到亮度指数映射、键盘状态 buffer、星系倾角/核心/旋臂预设和非科学模拟提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用椭圆二次型 `dot(V,V)` 判断像素到某一层椭圆壳的距离。
+- 用 `smoothstep(e, 0., abs(sqrt(d)-l))` 把亮度集中在壳边附近，形成银河旋臂的窄带结构。
+- 在椭圆局部坐标中读取外部噪声纹理，让旋臂有碎裂和颗粒感。
+- 用乘法噪声强化局部结构，用加法噪声得到更平滑的密度变化。
+- Buffer A 只保存键盘模式：Space 切换四种纹理解释方式，M 键切换 additive / multiplicative noise。
+
+### 局限
+
+- 这是二维解析密度图案，不是三维星云体积、真实 N-body 星系模拟或流体求解。
+- 标题写 Perlin，但源码实际依赖外部 value/noise texture；复用时要确认噪声资源和采样模式。
+- Buffer A 只保存键盘 UI 模式，不代表时间反馈模拟。
+- 旋臂结构服务视觉和教学，不能用来解释真实天体动力学或物理尺度。
+
+### 质量审计记录
 
 复查日期：2026-07-08
 
@@ -112,7 +116,7 @@ galaxy spirals: ellipmod +Perlin 用“倾斜椭圆边界 + 噪声调制”生�
 - 标题里写 Perlin，但源码注释说明使用的是 value noise texture，并非真正 Perlin 函数。
 - 技术主线是解析几何密度场，不是体积 raymarch 或流体模拟。
 
-## 二次复查记录
+### 二次复查记录
 
 复查日期：2026-07-03
 
@@ -132,4 +136,3 @@ galaxy spirals: ellipmod +Perlin 用“倾斜椭圆边界 + 噪声调制”生�
 - 可以把星系理解成“多层椭圆密度场 + 局部噪声扰动”，不需要 raymarch 或粒子系统。
 - 键盘状态 buffer 是很轻量的 UI 状态保存方式，适合学习 Shadertoy 中跨帧保存模式开关。
 - multiplicative noise 会强化局部结构，additive noise 更平滑，适合对比学习程序纹理的组合方式。
-

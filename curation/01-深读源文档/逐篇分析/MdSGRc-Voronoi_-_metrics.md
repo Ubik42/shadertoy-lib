@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_voronoi_metrics_restricted_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个展示 Voronoi 距离度量影响的基础 shader。它在 5x5 邻域中寻找动画 feature point，分别计算欧氏、曼哈顿和三角距离，并随时间在三种 metric 间平滑切换；返回最近距离、cell id、辅助方向和 F2-F1 边界差，再用这些信号生成带明暗和边界的细胞/石块图案。
+
+在学习地图里，它是 Voronoi 学习的关键条目：Voronoi 不只是随机点最近分区，metric 选择会直接改变 cell 的几何语言。
+
+## 视觉理解
 
 缩略图是细胞/石块状 Voronoi 分区。每个 cell 有不同色调和柔和明暗，边界暗而清晰，某些区域呈现近似三角形或菱形的形态，而不是普通圆形距离下的经典 Voronoi 多边形。画面像湿石块、细胞膜或抽象拼贴。
 
@@ -19,7 +25,9 @@ deep_status: reviewed_visual_and_code_voronoi_metrics_restricted_deep
 
 它适合放在 Voronoi/Worley 基础章节。很多 shader 只把 Voronoi 当一种固定噪声，但这个案例说明 Voronoi 的视觉风格主要由 metric、feature point 动画和 F1/F2 差值共同决定。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 源码有严格的教育用途限制说明。`hash1` 生成 cell 颜色种子，`hash2` 为每个 lattice cell 生成 feature point 的随机偏移。
 
@@ -59,13 +67,7 @@ col *= 0.4 + 0.6*sqrt(clamp(4.0*c.w, 0, 1));
 
 颜色来自 cell id，亮度受最近距离、三角方向和 F2-F1 边界差影响。边界暗、cell 中心亮，形成石块/细胞质感。
 
-## 重写简介
-
-一个展示 Voronoi 距离度量影响的基础 shader。它在 5x5 邻域中寻找动画 feature point，分别计算欧氏、曼哈顿和三角距离，并随时间在三种 metric 间平滑切换；返回最近距离、cell id、辅助方向和 F2-F1 边界差，再用这些信号生成带明暗和边界的细胞/石块图案。
-
-在学习地图里，它是 Voronoi 学习的关键条目：Voronoi 不只是随机点最近分区，metric 选择会直接改变 cell 的几何语言。
-
-## 教学拆解
+### 教学拆解
 
 建议按五步读：
 
@@ -77,28 +79,7 @@ col *= 0.4 + 0.6*sqrt(clamp(4.0*c.w, 0, 1));
 
 练习时可以固定 `mode=0/1/2` 分别观察欧氏、曼哈顿和三角度量；再关闭 feature point 动画，理解静态分区；最后只显示 `c.w` 看边界信号。
 
-## 可复用技巧
-
-- 改 Voronoi metric 可以得到完全不同的图案风格。
-- F2-F1 是画 cell 边界、裂缝、泡沫膜的常用信号。
-- feature point 动画可让 cell 有流动感，但会增加邻域搜索要求。
-- cell id hash 可直接生成每个 cell 的颜色或材质变化。
-
-## 局限
-
-- 作者源码声明为教育用途限制，不适合作为自由复用代码直接搬运。
-- 这是 2D Voronoi metric 教学，不包含多 octave Worley、距离场法线或物理材质。
-- 三角度量的 `d.y` 带有定制方向信息，移植时需要理解用途后再改。
-
-## 二次复查记录
-
-这个条目是 Voronoi 学习路线里的“概念转折点”。在它之前，读者通常只会把 Voronoi 理解成“随机点最近分区”；这个 shader 要教的是：feature point 不变时，距离度量本身就是形状设计工具。欧氏距离给圆滑细胞感，曼哈顿距离给菱形/城市格网感，三角度量会把边界推向更明确的方向性。
-
-源码的 5x5 邻域搜索值得单独讲。普通静态 2D Voronoi 常见 3x3 搜索，但这里 feature point 会随时间在 cell 内摆动，metric 也在插值切换，最近点关系更容易跨出近邻范围。这个实现牺牲一些成本，换来 metric 过渡时更稳定的边界。
-
-手册中应把 `c.w = F2 - F1` 作为重点图示。它是 cell 边界、裂缝、泡沫膜、龟裂纹理常用的底层信号；而 `c.y` 是 cell id，适合接颜色、材质或随机属性。这个 shader 的独特亮点在于它同时把“分区形状”和“边界信号”都展示清楚，适合作为后面 Worley 石材、细胞、泡沫和体积孔洞章节的前置案例。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：2D 形状函数、mask 与抗锯齿。难度 1，定位：教程样本。
 
@@ -124,7 +105,7 @@ col *= 0.4 + 0.6*sqrt(clamp(4.0*c.w, 0, 1));
 - 第七阶段和多 octave Worley 做对照：先只叠两层 F1/F2 信号，观察尺度混合如何改变图案语义。明确本例的核心仍是 metric，而不是复杂材质。
 - 第八阶段标注源码为教育用途限制，并把本例归为 2D Voronoi metric 教学；它不覆盖距离场法线、三维 Worley 或写实材质全流程。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 这篇应作为 Voronoi metric 概念页。前端要固定同一组 feature points，同时切换欧氏、曼哈顿、三角 metric，让用户直接看到形状变化来自距离度量。
 - lattice 调试要完整：`floor/fract`、当前 cell、5x5 邻域、feature point 动画、最近点和第二近点都应可视化。
@@ -132,7 +113,30 @@ col *= 0.4 + 0.6*sqrt(clamp(4.0*c.w, 0, 1));
 - 邻域范围要做实验：3x3 与 5x5 对比，展示动画点和 metric 插值时最近点跳错、边界闪烁和成本变化。
 - 前端展示建议：做成“Voronoi Metrics 教学页”，包含 metric 三分屏、feature point 动画、F1/F2/F2-F1 调试、邻域范围对照、cell id 材质映射和教育用途限制提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 改 Voronoi metric 可以得到完全不同的图案风格。
+- F2-F1 是画 cell 边界、裂缝、泡沫膜的常用信号。
+- feature point 动画可让 cell 有流动感，但会增加邻域搜索要求。
+- cell id hash 可直接生成每个 cell 的颜色或材质变化。
+
+### 局限
+
+- 作者源码声明为教育用途限制，不适合作为自由复用代码直接搬运。
+- 这是 2D Voronoi metric 教学，不包含多 octave Worley、距离场法线或物理材质。
+- 三角度量的 `d.y` 带有定制方向信息，移植时需要理解用途后再改。
+
+### 二次复查记录
+
+这个条目是 Voronoi 学习路线里的“概念转折点”。在它之前，读者通常只会把 Voronoi 理解成“随机点最近分区”；这个 shader 要教的是：feature point 不变时，距离度量本身就是形状设计工具。欧氏距离给圆滑细胞感，曼哈顿距离给菱形/城市格网感，三角度量会把边界推向更明确的方向性。
+
+源码的 5x5 邻域搜索值得单独讲。普通静态 2D Voronoi 常见 3x3 搜索，但这里 feature point 会随时间在 cell 内摆动，metric 也在插值切换，最近点关系更容易跨出近邻范围。这个实现牺牲一些成本，换来 metric 过渡时更稳定的边界。
+
+手册中应把 `c.w = F2 - F1` 作为重点图示。它是 cell 边界、裂缝、泡沫膜、龟裂纹理常用的底层信号；而 `c.y` 是 cell id，适合接颜色、材质或随机属性。这个 shader 的独特亮点在于它同时把“分区形状”和“边界信号”都展示清楚，适合作为后面 Worley 石材、细胞、泡沫和体积孔洞章节的前置案例。
+
+### 质量审计记录
 
 审计结论：这是 Voronoi metric 选择的核心教学样本，应放在 foundation.hash-random-noise / voronoi metrics 节点。它不只是生成细胞图案，而是展示同一组 feature points 在欧氏、曼哈顿、三角等距离度量下会形成完全不同的分区语言。
 

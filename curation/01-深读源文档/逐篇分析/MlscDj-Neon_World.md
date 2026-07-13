@@ -10,52 +10,29 @@ render_sample: artifacts/render-samples/MlscDj-Neon_World.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个重复 SDF 构建的霓虹通道 shader。它用圆柱、盒子、平面和 tunnel 距离场组成高速透视空间，再通过反射 raymarch、伪面积光、AO、曲率和后期模糊生成蓝白能量隧道效果。
+
+## 视觉理解
 
 截图是高速穿越蓝白霓虹通道的画面。两侧有柱体和重复墙面，中央透视线被大量发光线条拉长，画面有反射、色差和运动模糊式的拖影，像科幻能量隧道。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 Buffer A 是主 raymarch。`distfunc` 通过 `opRep` 重复空间，并把 cylinder、sphere、box、plane 和 `tunnel` 组合成连续通道。`rayMarch` 找到最近表面，`rayMarchReflection` 沿反射方向再追一次距离场。`AOandFakeAreaLights` 用法线方向的多次采样近似 AO 和面积光，`norcurv` 还会估计曲率，让边缘发亮。
 
 材质和灯光由 `color`、`lighting` 和 `finalColor` 组织，命中 id 决定是墙体还是霓虹灯。Buffer B/Image 做后期合成，叠加模糊与色彩增强。整体不是贴图隧道，而是重复距离场和反射 raymarch 组合出的霓虹空间。
 
-## 重写简介
-
-一个重复 SDF 构建的霓虹通道 shader。它用圆柱、盒子、平面和 tunnel 距离场组成高速透视空间，再通过反射 raymarch、伪面积光、AO、曲率和后期模糊生成蓝白能量隧道效果。
-
-## 可复用技巧
-
-- `opRep` 重复空间适合制作无限通道、柱廊和科幻走廊。
-- 命中 id 可以把灯带和墙体材质在同一个距离场里区分开。
-- 反射二次 raymarch 即使采样很少，也能显著增强金属/玻璃通道的深度。
-- 曲率项能让圆柱和边缘在霓虹场景里更有轮廓。
-
-## 局限
-
-- 源码中未看到明确许可声明。
-- 视觉高度依赖后期模糊和高亮，静态几何本身相对简单。
-- 分类时应标为 neon tunnel / repeated SDF corridor / reflective raymarch。
-
-## 二次复查记录
-
-Neon World 是“重复 SDF 霓虹通道加后期拖影”的典型样本。它不是贴图隧道，也不是导入模型，而是在距离场里重复圆柱、盒子、平面和 tunnel 结构，再用反射 raymarch 与后期模糊把简单几何扩展成高速科幻空间。教学定位应是 repeated SDF corridor / neon post-processing。
-
-Buffer A 是主场景。`distfunc` 通过 `opRep` 把空间折成周期走廊，并组合 cylinders、tube、walls、lights 和 tunnel planes。返回的 `vec4` 不只包含距离，还包含材质 id、发光强度和遮蔽信息；当 `lightsGeom < epsilon` 时会标成灯体。`rayMarch` 走 100 步命中主表面，`rayMarchReflection` 再沿反射方向走 30 步，让墙面和柱体拥有金属/玻璃式二次深度。
-
-光照层使用多个近似技巧。`AOandFakeAreaLights` 沿法线方向采样三次，组合 AO 与伪面积光；`norcurv` 用 tetra offset 同时估算法线和曲率，让弯曲边缘更容易吃到高光。雾和发光通过 `dist.z`、`fog` 与 alpha 输出给后期，说明这个 shader 的亮度结构从主 pass 就为模糊链路做了准备。
-
-Buffer B 以主 pass 为输入做径向模糊和跨帧运动拖影：模糊中心随时间摆动，上一帧 alpha 混入形成 persistent glow，并把拖影转成蓝色光。Image pass 再加入扫描线、轻微横向色偏、vignette、滚动 grain 和 pow 增强。最终的“高速穿越感”很大一部分来自后期，而不是几何本身。
-
-独特亮点是它把 SDF 通道、反射、伪面积光和屏幕后期串成一个完整效果。学习时可以把 Buffer A 当作空间生成教材，把 Buffer B/Image 当作霓虹后期教材；两者缺一，最终质感都会明显下降。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 教学书中和 Descent 3D 对照：重复 SDF 隧道 vs grid marching 城市。
 - 可补主 pass alpha 如何服务后期 glow/motion blur 的说明。
 - 前端标签建议补 neon-tunnel、repeated-sdf-corridor、reflective-raymarch、post-motion-blur。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：反射、折射、Fresnel 与玻璃/水/晶体、火焰、极光、闪电、等离子与能量线、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：核心样本。
 
@@ -83,7 +60,34 @@ Buffer B 以主 pass 为输入做径向模糊和跨帧运动拖影：模糊中�
 - 做速度感剥离。固定几何相机，只开后期；关闭后期只看几何；二者都开，比较高速感到底来自相机、发光结构还是历史模糊。
 - 前端展示建议：提供 geometry/id、emission alpha、reflection ray、AO/curvature、post blur/history 和 final 三段式视图。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- `opRep` 重复空间适合制作无限通道、柱廊和科幻走廊。
+- 命中 id 可以把灯带和墙体材质在同一个距离场里区分开。
+- 反射二次 raymarch 即使采样很少，也能显著增强金属/玻璃通道的深度。
+- 曲率项能让圆柱和边缘在霓虹场景里更有轮廓。
+
+### 局限
+
+- 源码中未看到明确许可声明。
+- 视觉高度依赖后期模糊和高亮，静态几何本身相对简单。
+- 分类时应标为 neon tunnel / repeated SDF corridor / reflective raymarch。
+
+### 二次复查记录
+
+Neon World 是“重复 SDF 霓虹通道加后期拖影”的典型样本。它不是贴图隧道，也不是导入模型，而是在距离场里重复圆柱、盒子、平面和 tunnel 结构，再用反射 raymarch 与后期模糊把简单几何扩展成高速科幻空间。教学定位应是 repeated SDF corridor / neon post-processing。
+
+Buffer A 是主场景。`distfunc` 通过 `opRep` 把空间折成周期走廊，并组合 cylinders、tube、walls、lights 和 tunnel planes。返回的 `vec4` 不只包含距离，还包含材质 id、发光强度和遮蔽信息；当 `lightsGeom < epsilon` 时会标成灯体。`rayMarch` 走 100 步命中主表面，`rayMarchReflection` 再沿反射方向走 30 步，让墙面和柱体拥有金属/玻璃式二次深度。
+
+光照层使用多个近似技巧。`AOandFakeAreaLights` 沿法线方向采样三次，组合 AO 与伪面积光；`norcurv` 用 tetra offset 同时估算法线和曲率，让弯曲边缘更容易吃到高光。雾和发光通过 `dist.z`、`fog` 与 alpha 输出给后期，说明这个 shader 的亮度结构从主 pass 就为模糊链路做了准备。
+
+Buffer B 以主 pass 为输入做径向模糊和跨帧运动拖影：模糊中心随时间摆动，上一帧 alpha 混入形成 persistent glow，并把拖影转成蓝色光。Image pass 再加入扫描线、轻微横向色偏、vignette、滚动 grain 和 pow 增强。最终的“高速穿越感”很大一部分来自后期，而不是几何本身。
+
+独特亮点是它把 SDF 通道、反射、伪面积光和屏幕后期串成一个完整效果。学习时可以把 Buffer A 当作空间生成教材，把 Buffer B/Image 当作霓虹后期教材；两者缺一，最终质感都会明显下降。
+
+### 质量审计记录
 
 审计结论：这篇应归入 repeated SDF corridor / reflective raymarch / neon post pipeline。它的高速感来自“重复 SDF 空间 + 反射二次 march + 历史拖影/径向模糊”组合，不能只按霓虹截图做风格标签。
 

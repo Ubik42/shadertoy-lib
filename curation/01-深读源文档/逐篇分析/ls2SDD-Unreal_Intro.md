@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/ls2SDD-Unreal_Intro.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个 ShaderToy 版 Unreal 1998 intro 复刻。它把城堡关卡 brush 转成大规模 SDF/CSG，配合程序化砖墙、旗帜、火焰、云层和手写飞行镜头，重建复古游戏开场。
+
+## 视觉理解
 
 截图是复古 3D 城堡飞行动画的一帧：石墙、塔楼、红旗、火把和天空云层都带有 90 年代游戏 intro 的质感。局部纹理较粗糙，但场景结构复杂，视角像沿固定路线飞过城堡。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass，外加一张噪声纹理输入。作者注释说明它复刻 Unreal 1998 intro，几何来自 Unreal level brush 的转换，大部分是 cuboid、CSG 和平面裁剪。
 
@@ -26,36 +32,13 @@ deep_status: reviewed_visual_and_code
 
 命中后通过邻近距离差估计表面方向和材质坡度，再按材质采样对应程序化纹理。光照包含 AO、硬编码主光、阴影、雾、天空云层 fallback、旗帜平面、火把 flame 和反射亮斑。最终画面不是单纯 SDF demo，而是把大量关卡 brush、纹理函数和镜头脚本合成成完整怀旧场景。
 
-## 重写简介
-
-一个 ShaderToy 版 Unreal 1998 intro 复刻。它把城堡关卡 brush 转成大规模 SDF/CSG，配合程序化砖墙、旗帜、火焰、云层和手写飞行镜头，重建复古游戏开场。
-
-## 可复用技巧
-
-- 复杂硬表面场景可以由外部关卡/brush 数据转换成 shader 里的 CSG 表达式。
-- 固定镜头动画适合用手写时间段和 `smoothstep` 拼接，稳定复刻原片节奏。
-- 复古材质不必高精贴图，砖块函数、噪声和坡度判断就能生成足够风格化的表面。
-
-## 局限
-
-- `scene` 中大量自动生成代码可维护性较低，适合复刻作品，不适合手工长期迭代。
-- 几何和材质强绑定，换一个场景需要重新生成大段 CSG。
-
-## 二次复查记录
-
-这条应放进“外部关卡数据到 shader：CSG 大场景、复古材质与镜头脚本”章节。它的价值不在某个单独 SDF primitive，而在把 Unreal 1998 intro 的关卡 brush 转成 GLSL 里的 cuboid、裁剪平面和 CSG 表达式。`scene` 中大量带 Brush 名称的语句就是自动转换痕迹。
-
-材质系统也服务复刻目标。`smoothNoise2` 作为噪声基底，`brickt/brickt2/brickt3`、`tex_Roof`、`tex_wrck`、`tex_wmbrrw`、`tex_nfloor6`、`tex_wmcs` 分别模拟屋顶、岩石、墙面和地面。`sceneMaterial` 再通过位置和距离判断材质 id，把几何区域和程序贴图绑定起来。
-
-`cameraPoint` 用多段 `smoothstep` 拼接约 29 秒循环飞行路线，主渲染从较远距离开始 march，命中后补 AO、阴影、雾、天空云、旗帜和火把。手册中应把它当作“完整场景复刻工程”案例，而不是初学者手写建模模板；重点讲数据转换、材质分派和镜头控制如何形成作品规模。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 标签建议：CSG scene、Unreal intro、brush conversion、procedural brick、camera script、retro game scene。
 - 手册中建议拆成三条链路：brush/CSG、material id/texture、cameraPoint/time。
 - 前端可标注“自动生成代码量大”，帮助学习者预期维护成本。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例。辅助关联：大型场景组织、材质 ID、模块化与镜头、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体。难度 5，定位：综合案例。
 
@@ -83,7 +66,7 @@ deep_status: reviewed_visual_and_code
 - 给固定镜头做 shot list：按时间段记录位置、朝向、速度、目标物和画面主体。复杂漫游 shader 很容易只剩一条数学曲线，shot list 能帮助学习者从电影调度角度读懂镜头。
 - 明确生成代码的维护边界：结构性 brush 数据、材质分配和镜头曲线应由源数据或脚本维护；只适合手改的是局部材质函数、雾效、天空和后处理参数。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 学习入口应是“复刻工程的三条链路”。这篇不是手写小 SDF，而是 brush/CSG 生成代码、material id/程序纹理、cameraPoint/shot list 三条链路共同复刻 Unreal intro。
 - 前端应提供工程分层：Brush CSG 调试、material id、砖墙/屋顶/地面纹理、旗帜、火把、天空云、雾、固定镜头段。用户应该能关闭材质只看城堡 blockout，再逐层打开复古材质和镜头包装。
@@ -91,7 +74,28 @@ deep_status: reviewed_visual_and_code
 - 可交互参数建议包括镜头时间 scrub、shot 段跳转、material id 显示、纹理层开关、雾强度、火把/旗帜开关和生成代码/手写代码过滤。前端还应提示自动生成代码体量大、维护依赖源数据。
 - 前端展示建议：详情页做“CSG 场景复刻工作台”，左侧最终帧，右侧三条链路图；时间轴上标出约 29 秒 cameraPoint 段落，点击段落同步展示当时的相机位置、目标和主要几何组。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 复杂硬表面场景可以由外部关卡/brush 数据转换成 shader 里的 CSG 表达式。
+- 固定镜头动画适合用手写时间段和 `smoothstep` 拼接，稳定复刻原片节奏。
+- 复古材质不必高精贴图，砖块函数、噪声和坡度判断就能生成足够风格化的表面。
+
+### 局限
+
+- `scene` 中大量自动生成代码可维护性较低，适合复刻作品，不适合手工长期迭代。
+- 几何和材质强绑定，换一个场景需要重新生成大段 CSG。
+
+### 二次复查记录
+
+这条应放进“外部关卡数据到 shader：CSG 大场景、复古材质与镜头脚本”章节。它的价值不在某个单独 SDF primitive，而在把 Unreal 1998 intro 的关卡 brush 转成 GLSL 里的 cuboid、裁剪平面和 CSG 表达式。`scene` 中大量带 Brush 名称的语句就是自动转换痕迹。
+
+材质系统也服务复刻目标。`smoothNoise2` 作为噪声基底，`brickt/brickt2/brickt3`、`tex_Roof`、`tex_wrck`、`tex_wmbrrw`、`tex_nfloor6`、`tex_wmcs` 分别模拟屋顶、岩石、墙面和地面。`sceneMaterial` 再通过位置和距离判断材质 id，把几何区域和程序贴图绑定起来。
+
+`cameraPoint` 用多段 `smoothstep` 拼接约 29 秒循环飞行路线，主渲染从较远距离开始 march，命中后补 AO、阴影、雾、天空云、旗帜和火把。手册中应把它当作“完整场景复刻工程”案例，而不是初学者手写建模模板；重点讲数据转换、材质分派和镜头控制如何形成作品规模。
+
+### 质量审计记录
 
 审计结论：这是 CC BY-NC-SA 3.0 授权的完整场景复刻案例，重点是外部 Unreal level brush 到 shader CSG 的转换、程序化材质分派和固定镜头脚本。它适合作为大场景组织 capstone，而不是基础 SDF 建模教程。
 

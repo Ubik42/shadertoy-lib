@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_blobby_sdf_reflections
 ```
 
-## 视觉判断
+## 简介
+
+一个软融合 RGB SDF 球体的 raymarch 光照实验。它在重复 cell 中放置三颗随时间振荡的彩色球，用 soft-min 融合成 blobby 形体，并叠加 GGX/Fresnel、cone trace AO、雾和多次镜面反射。
+
+## 视觉理解
 
 缩略图是紫色天空/雾背景中的红色、蓝色、绿色 blobby 软体球群，主物体有高光和反射，地面带雾化透视。它像早期 SDF raymarch + 软融合球 + 低 roughness PBR 光照实验。
 
 视觉重点是 RGB 三个软融合球体、重复 cell 分布、多 bounce 反射、GGX/Fresnel 高光和高度雾。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass，无外部输入。源码开头提供一组功能开关：primary ray 数、specular importance sampling、DOF、motion blur、bounce 数、soft-min 算法、调色方案、AO/阴影 debug 等。默认 `RAY_COUNT=1`、`g_cBounce=3`，importance sampling、DOF 和 motion blur 关闭。
 
@@ -31,38 +37,13 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | 0:default image output |
 
-## 重写简介
-
-一个软融合 RGB SDF 球体的 raymarch 光照实验。它在重复 cell 中放置三颗随时间振荡的彩色球，用 soft-min 融合成 blobby 形体，并叠加 GGX/Fresnel、cone trace AO、雾和多次镜面反射。
-
-## 可复用技巧
-
-- Soft-min 不只融合距离，也可以同步插值材质，适合做多色 metaball。
-- 重复 cell 场景 raymarch 时，用 cell edge distance 限制步长可以降低穿过边界的风险。
-- 即使不开完整路径追踪，少量镜面 bounce + fog 也能显著提高空间感。
-- 开关式配置区适合作为实验 shader 模板，便于比较 DOF、motion blur、IS、debug display。
-
-## 局限
-
-- 默认每像素只有 1 条 primary ray，复杂反射和高光会有噪声/闪点风险。
-- 很多高级开关默认关闭，缩略图只能代表当前配置，不代表所有源码能力。
-- 源码中未看到明确授权，复用前需要回查页面和作者信息。
-
-## 二次复查记录
-
-这个条目适合放在“完整 SDF 小渲染器模板”章节，而不是只按 metaball 分类。它同时覆盖了软融合几何、材质插值、空间重复、多 bounce 镜面、GGX/Fresnel、AO、fog 和实验开关，是一个从短 demo 过渡到结构化 raymarch renderer 的好样本。
-
-最值得讲的是 `SdfSoftMin` 不只是融合距离，也在融合材质信息。RGB 三个球体的颜色不是后期随便涂上去的，而是跟随 soft-min 一起参与 blobby 形体生成，因此融合区域自然出现颜色过渡。这个思路可以作为“metaball 材质怎么跟几何一起混合”的教学重点。
-
-`PosWrap` 与 `DSCellEdge` 是另一个亮点。重复空间中的 SDF 很容易因为一步跨过 cell 边界而漏检，这里用到 cell edge 的距离来限制前进，说明空间重复不仅是造型技巧，也会影响 raymarch 的数值安全。手册里可以把它和无限重复地面、mod tunnel、voxel grid 放在一起，专门讲“重复坐标下的步进约束”。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 分别开启 DOF、motion blur、importance sampling 做本地对比截图。
 - 把 `SdfSoftMin` 的材质插值逻辑整理成 metaball 技巧卡。
 - 检查 shader.json 中 Image pass 输出为空的元数据异常是否影响查看器展示。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：PBR、BRDF、粗糙度与金属度、空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：核心样本。
 
@@ -90,7 +71,7 @@ Pass 结构如下：
 - 做默认配置与全开配置对照：1 ray、3 bounce、无 DOF/MB/IS 的默认样张，与开启 importance sampling、DOF、motion blur 后的噪声和成本对比。源码能力和默认缩略图要分开理解。
 - 前端学习页建议把它标成“小型 raymarch renderer 模板”，提供几何、重复、材质、反射、后期五组开关。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 这篇应作为小型 raymarch renderer 模板，而不是单纯 metaball。前端要分成几何、重复、材质、反射、后期五组开关。
 - Soft-min 要有曲线图：两个球的距离场、融合形状、材质权重、平滑半径和 RGB 过渡区。
@@ -98,10 +79,32 @@ Pass 结构如下：
 - Bounce 路径要能追踪：第一/二/三次命中点、法线、Fresnel、roughness、颜色贡献和 fog 叠加。
 - 前端展示建议：做成“Are Gee Be Blobby Renderer 页”，包含 soft-min 材质融合、cell edge guard、renderer switches、默认/全开配置对照和授权待查提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- Soft-min 不只融合距离，也可以同步插值材质，适合做多色 metaball。
+- 重复 cell 场景 raymarch 时，用 cell edge distance 限制步长可以降低穿过边界的风险。
+- 即使不开完整路径追踪，少量镜面 bounce + fog 也能显著提高空间感。
+- 开关式配置区适合作为实验 shader 模板，便于比较 DOF、motion blur、IS、debug display。
+
+### 局限
+
+- 默认每像素只有 1 条 primary ray，复杂反射和高光会有噪声/闪点风险。
+- 很多高级开关默认关闭，缩略图只能代表当前配置，不代表所有源码能力。
+- 源码中未看到明确授权，复用前需要回查页面和作者信息。
+
+### 二次复查记录
+
+这个条目适合放在“完整 SDF 小渲染器模板”章节，而不是只按 metaball 分类。它同时覆盖了软融合几何、材质插值、空间重复、多 bounce 镜面、GGX/Fresnel、AO、fog 和实验开关，是一个从短 demo 过渡到结构化 raymarch renderer 的好样本。
+
+最值得讲的是 `SdfSoftMin` 不只是融合距离，也在融合材质信息。RGB 三个球体的颜色不是后期随便涂上去的，而是跟随 soft-min 一起参与 blobby 形体生成，因此融合区域自然出现颜色过渡。这个思路可以作为“metaball 材质怎么跟几何一起混合”的教学重点。
+
+`PosWrap` 与 `DSCellEdge` 是另一个亮点。重复空间中的 SDF 很容易因为一步跨过 cell 边界而漏检，这里用到 cell edge 的距离来限制前进，说明空间重复不仅是造型技巧，也会影响 raymarch 的数值安全。手册里可以把它和无限重复地面、mod tunnel、voxel grid 放在一起，专门讲“重复坐标下的步进约束”。
+
+### 质量审计记录
 
 - 分类确认：应放在 SDF primitive/soft-min blobby 小渲染器章节。它不只是 metaball，而是带重复空间、材质插值和多 bounce 镜面的小型 raymarch renderer。
 - 技术可信度：已有分析准确覆盖 RGB 球 soft-min、材质同步插值、PosWrap、DSCellEdge、GGX/Fresnel、AO/fog、多反射和实验开关。需保留授权待查和默认配置说明。
 - 学习价值：适合作为从基础 SDF 到结构化渲染器的过渡样本。读者能学到几何、材质、空间重复和 renderer switches 如何组织。
 - 对照关系：可与 Simple path tracer、Möbius balls、Sparse grid marching 和 SDF metaball 案例对照；本例代表 blobby SDF renderer 模板。
-

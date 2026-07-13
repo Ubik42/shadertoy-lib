@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+Raymarched reaction-diffusion 可作为“2D 模拟纹理驱动 3D SDF”的清晰模板。复刻时可以先只做 buffer 的 `x/y` 两通道反馈，确认反应扩散图案能稳定演化，再把它映射到球、地形或角色表面做位移。
+
+## 视觉理解
 
 Raymarched reaction-diffusion 是一个把 2D 反应扩散纹理包到 3D 球体上的 shader：球面被黄色、绿色、红色的细胞状斑块覆盖，表面有凹凸位移、软阴影和淡蓝天空背景。
 
@@ -21,7 +25,9 @@ Raymarched reaction-diffusion 是一个把 2D 反应扩散纹理包到 3D 球体
 
 它的亮点是“反馈纹理先长出图案，再作为 SDF 位移和材质色相使用”。因此知识库中应归为 reaction-diffusion feedback + raymarched displaced sphere，而不是单纯 raymarch 球或后处理滤镜。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构是 self-feedback reaction-diffusion buffer + image raymarch，复杂度为 medium。
 
@@ -55,43 +61,13 @@ Pass 结构如下：
 - `Image` pass 把 sphere normal 转成经纬 UV，采样 `iChannel0.y` 作为 `y`，用 `0.4 + 0.1*y` 改变球半径，得到真正参与 raymarch 的凹凸位移。
 - `castRay` 最多 50 步，命中后用 `calcNormal`、`calcAO`、`softshadow` 和 hue mapping `hsv2rgb(vec3(iTime/10 + y, 1, 1))` 形成彩色凸起表面。
 
-## 重写简介
-
-Raymarched reaction-diffusion 可作为“2D 模拟纹理驱动 3D SDF”的清晰模板。复刻时可以先只做 buffer 的 `x/y` 两通道反馈，确认反应扩散图案能稳定演化，再把它映射到球、地形或角色表面做位移。
-
-## 可复用技巧
-
-- 用一个 buffer 同时存“原始值”和“模糊值”，下一帧就能低成本取近似扩散项。
-- 反应扩散纹理不只可以做颜色，也可以作为 SDF 半径、法线或粗糙度的驱动源。
-- 球面 UV 映射让二维反馈纹理快速变成 3D 生物/行星表面，但要注意极点和接缝。
-- 固定相机加鼠标旋转模型，适合做材质实验的展示模式。
-
-## 局限
-
-- Buffer 需要预热数帧，第一帧噪声状态不能代表最终图案。
-- 这里的 reaction-diffusion 是视觉化简公式，不是完整 Gray-Scott 参数系统；如果要教学严谨模型，需要另开条目。
-- 经纬 UV 会带来球体接缝和极点压缩，近距离镜头可能暴露纹理畸变。
-- no external media dependency detected
-
-## 二次复查记录
-
-这篇适合放在“feedback texture -> SDF displacement”的章节。它直接建立了一个重要学习桥梁：反馈模拟不只能作为屏幕纹理或后处理图案，也可以成为 3D 几何的形体参数。二维 reaction-diffusion buffer 先长出细胞纹理，再被 Image pass 映射到球体表面，参与 raymarch 距离场和材质色相。
-
-Buffer A 和 `Reaction Diffusion - 2 Pass` 结构同源：`x` 通道保存当前值，`y` 通道保存加权 blur，前几帧用 hash 噪声初始化，之后通过模糊场梯度、噪声扰动、衰减和 `x-y` 差值反馈生成图案。因此本篇的模拟本身不是新算法，真正的新意在 Image pass 如何消费这张反馈纹理。
-
-`map(pos)` 先把世界点移动到球体局部坐标，再根据鼠标和时间旋转模型。随后对归一化球面点做经纬 UV：`atan(p.z,p.x)` 得到横向坐标，`asin(p.y)` 得到纵向坐标。采样 `iChannel0.y` 后，用 `0.4 + 0.1*y` 改变球半径，再返回 `sdSphere(sphereO/ss, radius)*ss`。也就是说，RD 图案不是简单贴在球上，而是把细胞斑块变成凸起和凹陷。
-
-渲染端保留标准 SDF 配套：`castRay()` 做 sphere tracing，`calcNormal()` 通过距离差分读取位移后的真实法线，`calcAO()` 和 `softshadow()` 给凸起斑块增加遮蔽，`hsv2rgb(vec3(iTime/10 + y, 1, 1))` 根据同一个反馈值变化颜色。这个设计很适合教学“一个模拟通道同时驱动 displacement、normal、color”。
-
-手册中可把它和纯 2D RD、程序行星、皮肤/生物材质放在一起讲。它的局限也很具体：经纬 UV 有接缝和极点压缩，buffer 需要预热，图案不是严格化学模型。但作为“把二维反馈变成三维有机表面”的模板，它非常清晰。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 可抽一个“feedback texture -> SDF displacement”的示例页。
 - 本地预览时应等待 buffer 预热，再保存代表性截图。
 - 前端源码入口应同时展示 `buffer_a.glsl` 和 `image.glsl`，否则看不出 2D 纹理到 3D 球面的转换。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM。难度 4，定位：核心样本。
 
@@ -117,7 +93,7 @@ Raymarched reaction-diffusion 可作为“2D 模拟纹理驱动 3D SDF”的清�
 - 第八阶段迁移到其它表面。把球换成平面地形、有机墙面或简单角色头部，比较 UV 接缝、尺度拉伸和位移幅度；同一 RD 图案在不同参数化表面上的问题完全不同。
 - 第九阶段写迁移边界。注明它是视觉化简的 reaction-diffusion，不是完整 Gray-Scott 教学；迁移到地形、角色皮肤或有机墙面时重点测试接缝、尺度和预热时间。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 推荐学习定位：这是“2D feedback 纹理进入 3D SDF”的核心样本，应放在纯 2D 反应扩散之后、程序行星/有机表面之前。
 - 前端分区建议：上半区显示 Buffer A 的 RD 值、blur、差值和预热帧；下半区显示球面 UV、位移半径、法线、AO/阴影和最终材质。
@@ -125,7 +101,35 @@ Raymarched reaction-diffusion 可作为“2D 模拟纹理驱动 3D SDF”的清�
 - 学习边界：它不是严谨 Gray-Scott 化学模型，重点在纹理反馈如何驱动 SDF displacement；经纬 UV 接缝和极点压缩要显式标记。
 - 前端展示建议：做成“feedback texture -> SDF displacement 教学页”，提供预热帧控制、球面接缝显示和位移强度滑条。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用一个 buffer 同时存“原始值”和“模糊值”，下一帧就能低成本取近似扩散项。
+- 反应扩散纹理不只可以做颜色，也可以作为 SDF 半径、法线或粗糙度的驱动源。
+- 球面 UV 映射让二维反馈纹理快速变成 3D 生物/行星表面，但要注意极点和接缝。
+- 固定相机加鼠标旋转模型，适合做材质实验的展示模式。
+
+### 局限
+
+- Buffer 需要预热数帧，第一帧噪声状态不能代表最终图案。
+- 这里的 reaction-diffusion 是视觉化简公式，不是完整 Gray-Scott 参数系统；如果要教学严谨模型，需要另开条目。
+- 经纬 UV 会带来球体接缝和极点压缩，近距离镜头可能暴露纹理畸变。
+- no external media dependency detected
+
+### 二次复查记录
+
+这篇适合放在“feedback texture -> SDF displacement”的章节。它直接建立了一个重要学习桥梁：反馈模拟不只能作为屏幕纹理或后处理图案，也可以成为 3D 几何的形体参数。二维 reaction-diffusion buffer 先长出细胞纹理，再被 Image pass 映射到球体表面，参与 raymarch 距离场和材质色相。
+
+Buffer A 和 `Reaction Diffusion - 2 Pass` 结构同源：`x` 通道保存当前值，`y` 通道保存加权 blur，前几帧用 hash 噪声初始化，之后通过模糊场梯度、噪声扰动、衰减和 `x-y` 差值反馈生成图案。因此本篇的模拟本身不是新算法，真正的新意在 Image pass 如何消费这张反馈纹理。
+
+`map(pos)` 先把世界点移动到球体局部坐标，再根据鼠标和时间旋转模型。随后对归一化球面点做经纬 UV：`atan(p.z,p.x)` 得到横向坐标，`asin(p.y)` 得到纵向坐标。采样 `iChannel0.y` 后，用 `0.4 + 0.1*y` 改变球半径，再返回 `sdSphere(sphereO/ss, radius)*ss`。也就是说，RD 图案不是简单贴在球上，而是把细胞斑块变成凸起和凹陷。
+
+渲染端保留标准 SDF 配套：`castRay()` 做 sphere tracing，`calcNormal()` 通过距离差分读取位移后的真实法线，`calcAO()` 和 `softshadow()` 给凸起斑块增加遮蔽，`hsv2rgb(vec3(iTime/10 + y, 1, 1))` 根据同一个反馈值变化颜色。这个设计很适合教学“一个模拟通道同时驱动 displacement、normal、color”。
+
+手册中可把它和纯 2D RD、程序行星、皮肤/生物材质放在一起讲。它的局限也很具体：经纬 UV 有接缝和极点压缩，buffer 需要预热，图案不是严格化学模型。但作为“把二维反馈变成三维有机表面”的模板，它非常清晰。
+
+### 质量审计记录
 
 审计结论：这是 feedback reaction-diffusion 纹理驱动 3D SDF 位移和材质色相的案例，源码没有明确统一许可证。它应放在“2D 模拟纹理如何进入 3D 几何”的关键节点。
 

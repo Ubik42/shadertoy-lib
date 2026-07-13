@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/4dsXWn-Weather.png
 deep_status: reviewed_visual_and_code_cc_by_nc_sa_3
 ```
 
-## 视觉判断
+## 简介
+
+一个快速海上天气 shader。它用固定步数穿过云层体积生成大片云和太阳散射，用多层波函数生成海面法线，再把天空采样作为海面反射；云量参数同时驱动雨、闪电、远雾和镜头光斑，形成从阴雨到透光海面的动态天气。
+
+## 视觉理解
 
 截图是阴云密布的海面天气场景：上方大面积灰蓝云层，远处有暖色日光和海面反射，近处海水偏暗并带细小波纹。画面看起来像暴雨前后的海上航行，有雾化、雨线、闪电和镜头 flare 的条件逻辑。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是单 pass 天气系统，声明了 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。作者没有做严格物理模拟，而是先用 `CameraPath` 生成移动相机，再根据射线方向决定渲染天空或海面。
 
@@ -22,32 +28,7 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_3
 
 天气强度由 `cloudy` 控制，云多时会出现 lightning/flash 和雨线；晴一点时会出现更强的太阳 glare。最后用距离雾、雨线混合、gamma 和 vignette 做整体气氛。
 
-## 重写简介
-
-一个快速海上天气 shader。它用固定步数穿过云层体积生成大片云和太阳散射，用多层波函数生成海面法线，再把天空采样作为海面反射；云量参数同时驱动雨、闪电、远雾和镜头光斑，形成从阴雨到透光海面的动态天气。
-
-## 可复用技巧
-
-- 云层可用上下高度平面限定，然后固定步数采样，远处步长大也能保持可接受效果。
-- 海面反射天空时直接复用 `GetSky`，比手写天空反射颜色更统一。
-- 同一个天气参数可以同步控制云密度、雨线、闪电和太阳 flare，让场景状态一致。
-
-## 局限
-
-- 许可证是 CC BY-NC-SA 3.0，不能当作自由商用素材。
-- 云层采样方式不能真正穿入云内部视角，更适合从云下看大范围天气。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括复杂技术、音乐流资源缺口、预览能力缺口和授权风险复核；需要把天气渲染主体、音频输入和授权风险拆开。
-- Pass / 状态结构：单 Image pass，输入一张噪声 texture 和 SoundCloud musicstream `https://soundcloud.com/chill/finding-hope-wonder-premiere`。没有模型、视频、volume 或反馈 buffer。
-- 核心算法：`GetSky()` 在 `CLOUD_LOWER=2800` 到 `CLOUD_UPPER=3800` 的云层区间固定采样，`GetLighting()` 沿太阳方向估计云体受光；`SeaFBM()`/`SeaNormal()` 生成海面细波，`GetSea()` 通过反射方向复用 `GetSky()` 得到一致的海面反射。`cloudy` 同步驱动雨线、闪电 flash、太阳 glare 和雾化。
-- 资源判断：缺口是 musicstream 音频；视觉主体依赖噪声 texture 和程序天气系统，仍可完整分析。授权为 CC BY-NC-SA 3.0，应标注 rights risk。
-- 预览边界：静态预览可看天气画面，但无法还原音乐驱动段落，也不能覆盖鼠标 X 调时间、闪电随机窗口和多天气状态。
-- 知识库用途：适合作为“云层高度壳 raymarch”“海面反射复用天空函数”“天气参数统一驱动雨/闪电/雾/flare”“CC BY-NC-SA 风险标注”的案例。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：水体与海面、火焰、极光、闪电、等离子与能量线。难度 4，定位：核心样本。
 
@@ -77,7 +58,30 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_3
 - 做物理边界对照。标注哪些是屏幕空间天气贴层，哪些是云层体积采样，哪些是海面高度场反射；同时说明缺少真实降水碰撞、海面雨滴反馈和完整云微物理。
 - 前端展示建议：提供 weather-layer stack、wind/time control panel、precipitation particle viewer、cloud/noise mask toggles、sea-reflection compare、stage preset strip、CC BY-NC-SA badge 和“氛围天气合成非完整气象模拟”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 云层可用上下高度平面限定，然后固定步数采样，远处步长大也能保持可接受效果。
+- 海面反射天空时直接复用 `GetSky`，比手写天空反射颜色更统一。
+- 同一个天气参数可以同步控制云密度、雨线、闪电和太阳 flare，让场景状态一致。
+
+### 局限
+
+- 许可证是 CC BY-NC-SA 3.0，不能当作自由商用素材。
+- 云层采样方式不能真正穿入云内部视角，更适合从云下看大范围天气。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括复杂技术、音乐流资源缺口、预览能力缺口和授权风险复核；需要把天气渲染主体、音频输入和授权风险拆开。
+- Pass / 状态结构：单 Image pass，输入一张噪声 texture 和 SoundCloud musicstream `https://soundcloud.com/chill/finding-hope-wonder-premiere`。没有模型、视频、volume 或反馈 buffer。
+- 核心算法：`GetSky()` 在 `CLOUD_LOWER=2800` 到 `CLOUD_UPPER=3800` 的云层区间固定采样，`GetLighting()` 沿太阳方向估计云体受光；`SeaFBM()`/`SeaNormal()` 生成海面细波，`GetSea()` 通过反射方向复用 `GetSky()` 得到一致的海面反射。`cloudy` 同步驱动雨线、闪电 flash、太阳 glare 和雾化。
+- 资源判断：缺口是 musicstream 音频；视觉主体依赖噪声 texture 和程序天气系统，仍可完整分析。授权为 CC BY-NC-SA 3.0，应标注 rights risk。
+- 预览边界：静态预览可看天气画面，但无法还原音乐驱动段落，也不能覆盖鼠标 X 调时间、闪电随机窗口和多天气状态。
+- 知识库用途：适合作为“云层高度壳 raymarch”“海面反射复用天空函数”“天气参数统一驱动雨/闪电/雾/flare”“CC BY-NC-SA 风险标注”的案例。
+
+### 质量审计记录
 
 审计结论：这篇应归入 height-bounded cloud layer weather / sea reflection reusing sky / CC BY-NC-SA atmospheric seascape。它不是严格天气物理，而是用云层高度壳、海面波函数和统一天气参数快速组织阴雨海面。
 

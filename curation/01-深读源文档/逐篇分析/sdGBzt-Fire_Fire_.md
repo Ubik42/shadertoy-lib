@@ -10,45 +10,96 @@ render_sample: artifacts/render-samples/sdGBzt-Fire_Fire_.png
 deep_status: reviewed_visual_and_code_fake_fluid_fire_preview_issue
 ```
 
-## 视觉判断
+## 简介
+
+一个三 buffer 假流体火焰 shader。它不解 Navier-Stokes，而是用噪声、mask、邻域平均、回采样 advection 和力场旋转制造火焰运动；最终以 force magnitude 和 glow mask 生成火焰颜色。
+
+## 视觉理解
 
 本地截图是黑屏，渲染时也出现 volume 纹理 / texture overload 相关编译问题。因此当前样本不能展示原作的火焰外观。
 
 从描述和源码看，这是一个可鼠标拖动火球的假流体火焰实验，视觉目标是用速度/力场反馈生成火焰扰动，再用暖色 gradient、glow 和简化法线光照着色。
 
-## 代码理解
+## 代码理解与教学拆解
 
-Common 只放 `EncodeForce`、`DecodeForce`、旋转矩阵和 `linearStep`。Buffer A 是初始化/注入力场：采样 volume noise，根据鼠标或自动移动圆形 mask 产生径向 force、随机扰动和向上浮力，并把 force 编码到 0-1。
+### Pass 与数据流
 
-Buffer B 是移动阶段：读取 source 和上一帧 force，加入 gravity 后用 `uv - force` 回采样，相当于简化 advection。Buffer C 是更新阶段：在 5x5 邻域里按 force magnitude 加权平均，施加 damping，再用 volume noise 给总力场旋转出 turbulence。Image pass 读取两个 buffer，把 force 长度映射到冷暗到白热的 `gradient`，叠加 source 的 glow，并用 force 构造伪 normal 做光照。
+| 阶段 | 源码文件 | 写入内容 | 它在火焰中的语义 |
+|---|---|---|---|
+| 力场编码工具 | `common.glsl` | `EncodeForce` / `DecodeForce` | 把有正负方向的二维向量塞进普通 0-1 RG 纹理。 |
+| 发射器 | `buffer_a.glsl` | RG 为新注入的 force，BA 为圆形 source/glow mask | 定义火从哪里出现，以及一开始向哪里吹。 |
+| 平流 | `buffer_b.glsl` | 移动后的 force | 从上一帧 force 反向采样，把已有流场搬到新位置。 |
+| 平滑与湍流 | `buffer_c.glsl` | 阻尼、邻域平均、旋转后的 force | 让流场卷曲、扩散、衰减。 |
+| 着色 | `image.glsl` | 最终颜色 | 把 force 大小和 source mask 翻译成火焰渐变、辉光和伪法线光照。 |
 
-## 重写简介
+这个图比最终画面更值得先看：Buffer A/B/C 传递的是“可视化运动的控制向量”，不是物理温度、密度、压力和速度的完整流体状态。因此它归入“反馈力场火焰”，并作为流体章节的工程近似边界案例，而不是 Navier-Stokes 教程。
 
-一个三 buffer 假流体火焰 shader。它不解 Navier-Stokes，而是用噪声、mask、邻域平均、回采样 advection 和力场旋转制造火焰运动；最终以 force magnitude 和 glow mask 生成火焰颜色。
+### 核心函数与带注释代码
 
-## 可复用技巧
+Common 的编码对是整条管线的第一个关键：
 
-- 对视觉火焰，force field 可以比真实速度/密度方程更容易控制。
-- Encode/Decode force 能把有符号向量安全塞进普通 RG 通道。
-- 初始化、移动、更新、显示拆成独立 pass，便于替换某一阶段。
-- 用 force 当伪 normal 可以给 2D 火焰增加局部光照起伏。
+```glsl
+vec2 EncodeForce(vec2 force) {
+    force = clamp(force, -1.0, 1.0); // 有符号向量先限制范围
+    return force * 0.5 + 0.5;        // [-1, 1] 映射为纹理可保存的 [0, 1]
+}
 
-## 局限
+vec2 DecodeForce(vec2 force) {
+    return force * 2.0 - 1.0;        // 读取时还原方向与大小
+}
+```
 
-- 当前本地预览黑屏，需修复 volume 纹理 适配后再补视觉截图。
-- 这是 fake fluid，缺少压力投影、不可压缩约束和真实密度传输。
-- 效果依赖 Shadertoy volume noise 输入，离线运行要先补齐相同资源。
+只要忘掉 `DecodeForce()`，看起来平静的 0.5 就会被误当成有正方向的力，后面的平流和光照都会出错。教学时应先把 decoded RG 显示为箭头或方向色，再看最终火焰。
 
-## 二次复查记录
+Buffer A 将 source mask、噪声和浮力合成一个新注入：
 
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括 volume 纹理 编译/预览问题、多 pass fake-fluid 管线和火焰力场样本价值；当前黑屏应归因到 volume sampler 兼容和 feedback 初始化。
-- Pass / 状态结构：Common 提供 `EncodeForce/DecodeForce`；Buffer A 从 volume noise 和鼠标/自动圆形 mask 生成径向 force、随机扰动、向上浮力和 source mask；Buffer B 读取 source 与上一帧 force，加入 gravity 后用 `uv-force` 回采样，形成简化 advection；Buffer C 在 5x5 邻域按 force magnitude 加权平均、damping，并用 volume noise 旋转力场制造 turbulence；Image 根据 force magnitude 做 fire gradient，叠加 source glow，用 force 构造伪 normal 光照。
-- 资源判断：没有模型资源；唯一外部资源是 volume noise `.bin`，不是几何资产。火焰是 buffer force field 与 source mask 的反馈视觉。
-- 预览边界：本地黑屏/编译问题集中在 volume 纹理 和 texture overload；修好 volume sampler 后还需要等待 feedback 稳定。
-- 调试建议：补 renderer 的 volume 纹理 回归样例，导出 Buffer A source/force、Buffer B advection、Buffer C turbulence 和 Image；知识库拆“有符号 force 编码”“fake-fluid fire advection”“force-as-normal 着色”条目。
+```glsl
+vec2 force = circleCoord * noise.xy * circleForceAmount * masks.x;
+force += (noise.xy - 0.5) * (...);       // 打破完全径向的规则扩散
+force.y += (0.25 + 0.75 * noise.z) * (...); // 向上浮力，强度随噪声变化
+force = EncodeForce(force);
+fragColor = vec4(force.x, force.y, mask.x, mask.y);
+```
 
-## 学习地图定位
+RG 是下一帧要读取的控制向量，B/A 同时保存发射器范围和辉光范围。这里出现的 volume noise 只是一个三维噪声输入，用来让每一帧的力不规则，不代表有模型或贴图火焰资源。
+
+Buffer B 是反向平流的最小版本：
+
+```glsl
+vec2 force = DecodeForce(texture(iChannel1, uv).xy);
+force.y -= gravity;
+force *= vec2(speed / ratio, speed);
+vec2 movedForce = texture(iChannel1, uv - force).xy;
+movedForce = mix(movedForce, source.xy, source.z);
+```
+
+`uv - force` 的意思是“为了知道现在这个像素应该有什么力，去上一帧它会被吹来的位置取样”。这就是 semi-Lagrangian advection 的核心方向。`source.z` 为真时用 Buffer A 的新注入力覆盖移动结果，保证火口不会被历史场完全冲走。它只搬运 force，既没有压力投影，也没有对散度作约束。
+
+Buffer C 再把局部力场加工成湍流外观：
+
+```glsl
+totalForce += force * length(force); // 强的邻居权重更高
+totalForce /= iterations;
+totalForce -= totalForce * forceDamping;
+float turbulence = GetNoise(uv, ratio).z - 0.5;
+totalForce *= rot(turbulence);       // 旋转，不是物理解出来的涡量
+```
+
+5x5 邻域平均负责去掉过尖的向量变化，`forceDamping` 使旧运动逐渐消失，`rot(turbulence)` 给流场一个噪声角度偏转。三者的组合看上去像卷曲火焰，但代码没有求压力、密度守恒或边界条件，这就是它与完整流体求解的本质区别。
+
+Image pass 最后才决定“它看上去像火”：
+
+```glsl
+float value = length(force);
+float glow = source.w + source.z * 0.75;
+vec3 color = gradient(value);
+color += mix(glowColor1, glowColor2, glow) * glow;
+vec3 normal = normalize(vec3(force.x, force.y, 1.0) * 0.5);
+```
+
+`length(force)` 控制冷暗到白热的颜色带，source 提供火口辉光；用二维 force 拼出 z=1 的伪 normal，只是为了让 2D 图案有局部明暗起伏。它不是来自几何表面的真实法线，因此应与 SDF 体积火焰分开学习。
+
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线。辅助关联：流体、粒子、反应扩散与元胞自动机、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：进阶样本。
 
@@ -76,7 +127,31 @@ Buffer B 是移动阶段：读取 source 和上一帧 force，加入 gravity 后
 - 做 fake-fluid 边界对照。该管线与真实 Navier-Stokes 的缺项：压力投影、散度约束、密度守恒、边界条件，用表格写清。
 - 前端展示建议：提供 preview-limited badge、pass layer placeholders、force vector viewer、volume sampler diagnostics、2D fallback toggle 和 fake-fluid caveat。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 对视觉火焰，force field 可以比真实速度/密度方程更容易控制。
+- Encode/Decode force 能把有符号向量安全塞进普通 RG 通道。
+- 初始化、移动、更新、显示拆成独立 pass，便于替换某一阶段。
+- 用 force 当伪 normal 可以给 2D 火焰增加局部光照起伏。
+
+### 局限
+
+- 当前本地预览黑屏，需修复 volume 纹理 适配后再补视觉截图。
+- 这是 fake fluid，缺少压力投影、不可压缩约束和真实密度传输。
+- 效果依赖 Shadertoy volume noise 输入，离线运行要先补齐相同资源。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括 volume 纹理 编译/预览问题、多 pass fake-fluid 管线和火焰力场样本价值；当前黑屏应归因到 volume sampler 兼容和 feedback 初始化。
+- Pass / 状态结构：Common 提供 `EncodeForce/DecodeForce`；Buffer A 从 volume noise 和鼠标/自动圆形 mask 生成径向 force、随机扰动、向上浮力和 source mask；Buffer B 读取 source 与上一帧 force，加入 gravity 后用 `uv-force` 回采样，形成简化 advection；Buffer C 在 5x5 邻域按 force magnitude 加权平均、damping，并用 volume noise 旋转力场制造 turbulence；Image 根据 force magnitude 做 fire gradient，叠加 source glow，用 force 构造伪 normal 光照。
+- 资源判断：没有模型资源；唯一外部资源是 volume noise `.bin`，不是几何资产。火焰是 buffer force field 与 source mask 的反馈视觉。
+- 预览边界：本地黑屏/编译问题集中在 volume 纹理 和 texture overload；修好 volume sampler 后还需要等待 feedback 稳定。
+- 调试建议：补 renderer 的 volume 纹理 回归样例，导出 Buffer A source/force、Buffer B advection、Buffer C turbulence 和 Image；知识库拆“有符号 force 编码”“fake-fluid fire advection”“force-as-normal 着色”条目。
+
+### 质量审计记录
 
 复查日期：2026-07-08
 

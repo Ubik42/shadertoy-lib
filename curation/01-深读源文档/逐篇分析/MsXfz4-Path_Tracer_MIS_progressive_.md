@@ -10,45 +10,25 @@ render_sample: artifacts/render-samples/MsXfz4-Path_Tracer_MIS_progressive_.png
 deep_status: reviewed_code_local_preview_issue_progressive_mis_path_tracer
 ```
 
-## 视觉判断
+## 简介
+
+一个 progressive MIS path tracer。它在 Buffer A 中维护相机状态和累积颜色，使用 sphere/plane/cylinder/AABB 场景、纹理材质、GGX BRDF、球光采样和 BSDF 采样的 MIS 组合来计算直接光与多次反弹。
+
+## 视觉理解
 
 本地截图是黑屏，只显示画布边框和预览遮罩。脚本没有报告编译错误，但 progressive Buffer A 没有在本地 renderer 中产出可见累积结果；因此这张预览不能作为视觉判断依据。
 
 从源码看，原作应是带球光、纹理平面、圆柱、球体和盒子的 progressive path tracer，用来展示 next event estimation、multiple importance sampling、GGX microfacet 和法线贴图。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 三 pass：Common 放 Ray、Camera、SurfaceHitInfo、PDF 转换、MIS 权重和采样工具；Buffer A 做路径追踪和自反馈累积；Image pass 读取 Buffer A 做 gamma/色调和底部 slider UI。Buffer A 开头定义 `PIXEL_SAMPLES=1`、`DL_SAMPLES=1`、`MAX_DEPTH=4`、`LENS_SIZE=0.3`，并把累积起始帧、相机位置、相机方向塞进 buffer 的前三个像素。
 
 `initScene` 创建一个球光、两块平面、一个圆柱、两个球和一个 AABB；`createMaterial` 支持 diffuse texture、specular texture、roughness、normal map 和 tex scale。BRDF 部分实现 GGX 的 `eval/sample/pdf`、Schlick Fresnel、diffuse/specular 混合。每次 bounce 中，直接光由 light sampling 与 BSDF sampling 两条路径估计，再用 Common 的 `misWeight` 加权。`Radiance` 迭代 `MAX_DEPTH`，更新 `pathWeight` 并沿 BSDF 采样方向继续追踪。
 
-## 重写简介
-
-一个 progressive MIS path tracer。它在 Buffer A 中维护相机状态和累积颜色，使用 sphere/plane/cylinder/AABB 场景、纹理材质、GGX BRDF、球光采样和 BSDF 采样的 MIS 组合来计算直接光与多次反弹。
-
-## 可复用技巧
-
-- Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小型持久状态。
-- MIS 结构要把 light sampling PDF 和 BSDF PDF 都写清楚，后续 debug 才有抓手。
-- 材质贴图、roughness 贴图和 normal map 最好在 `fixMtl` 这类函数中统一展开。
-- Progressive path tracer 的 Image pass 应尽量只做显示和 UI，不混进采样逻辑。
-
-## 局限
-
-- 当前本地 renderer 下 progressive buffer 没有有效出图，预览为黑屏。
-- 代码规模大且包含大量 path tracing 基础设施，单个参数改动可能影响 MIS 能量守恒。
-- `PIXEL_SAMPLES=1` 依赖长时间累积，短时间截图难以代表最终质量。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括预览受限、progressive multi-pass、path tracing/MIS/GGX 主题和复杂 renderer 基础设施；需要确认黑屏是预览流程问题还是采样逻辑问题。
-- Pass / 状态结构：Common 放 MIS 权重、PDF 面积/立体角转换、采样、Ray/Camera/SurfaceHitInfo 等基础设施。Buffer A 定义 `PIXEL_SAMPLES=1`、`DL_SAMPLES=1`、`MAX_DEPTH=4`、`LENS_SIZE=0.3`，前三个像素保存 accumulation start、camera pos、camera dir；`initScene` 建球光、平面、圆柱、球体和 AABB，材质支持 diffuse/specular/roughness/normal map；`Radiance` 逐 bounce 追踪，直接光同时走 light sampling 和 BSDF sampling，并用 `misWeight` 合并。Image pass 读取 Buffer A 做显示和底部 slider UI。
-- 资源判断：没有模型资源；依赖 texture x3 和 Buffer A 自反馈累积。当前能力报告显示输入链路可支持，但历史预览仍是黑屏，需要重跑足够帧数。
-- 预览边界：`PIXEL_SAMPLES=1` 需要多帧渐进累积，截图前必须 settle；还要检查前三个状态像素是否被 viewer 当普通颜色污染或未正确保留。
-- 调试建议：导出 Buffer A 第 1/16/128/512 帧、状态像素和 Image pass；知识库拆“Shadertoy progressive path tracer state pixels”“direct lighting MIS light-vs-BSDF sampling”“GGX material sampling in GLSL”三个条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
 
@@ -72,7 +52,7 @@ deep_status: reviewed_code_local_preview_issue_progressive_mis_path_tracer
 - 第七阶段和 Cornell MIS 对照。Cornell 条目讲单 pass MIS 公式，本篇讲 progressive 状态像素、复杂材质和长期累积；把两者串成从最小 MIS 到工程化 progressive tracer 的路径。
 - 最后把它作为 progressive MIS path tracer 结构页：视觉样张要等本地 viewer 能稳定保留历史帧后再更新，当前学习重点是采样器、PDF、MIS 权重和状态像素。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 推荐学习定位：这是 progressive MIS path tracer 结构样本，应放在基础路径追踪、直接光采样、GGX BRDF 和多帧累积之后。
 - 前端首要展示不是黑屏截图，而是调试链路：状态像素、scene hit、light sampling、BSDF sampling、MIS weight、accumulation、Image pass。
@@ -80,7 +60,31 @@ deep_status: reviewed_code_local_preview_issue_progressive_mis_path_tracer
 - 调试通道建议：输出 hit id、normal、roughness、light PDF、BSDF PDF、MIS 权重、path throughput、sample count 和 reset 状态。
 - 前端展示建议：做成“Progressive MIS 调试页”，默认显示数据流和帧序列占位，视觉预览等本地 viewer 能稳定反馈后再替换。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小型持久状态。
+- MIS 结构要把 light sampling PDF 和 BSDF PDF 都写清楚，后续 debug 才有抓手。
+- 材质贴图、roughness 贴图和 normal map 最好在 `fixMtl` 这类函数中统一展开。
+- Progressive path tracer 的 Image pass 应尽量只做显示和 UI，不混进采样逻辑。
+
+### 局限
+
+- 当前本地 renderer 下 progressive buffer 没有有效出图，预览为黑屏。
+- 代码规模大且包含大量 path tracing 基础设施，单个参数改动可能影响 MIS 能量守恒。
+- `PIXEL_SAMPLES=1` 依赖长时间累积，短时间截图难以代表最终质量。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括预览受限、progressive multi-pass、path tracing/MIS/GGX 主题和复杂 renderer 基础设施；需要确认黑屏是预览流程问题还是采样逻辑问题。
+- Pass / 状态结构：Common 放 MIS 权重、PDF 面积/立体角转换、采样、Ray/Camera/SurfaceHitInfo 等基础设施。Buffer A 定义 `PIXEL_SAMPLES=1`、`DL_SAMPLES=1`、`MAX_DEPTH=4`、`LENS_SIZE=0.3`，前三个像素保存 accumulation start、camera pos、camera dir；`initScene` 建球光、平面、圆柱、球体和 AABB，材质支持 diffuse/specular/roughness/normal map；`Radiance` 逐 bounce 追踪，直接光同时走 light sampling 和 BSDF sampling，并用 `misWeight` 合并。Image pass 读取 Buffer A 做显示和底部 slider UI。
+- 资源判断：没有模型资源；依赖 texture x3 和 Buffer A 自反馈累积。当前能力报告显示输入链路可支持，但历史预览仍是黑屏，需要重跑足够帧数。
+- 预览边界：`PIXEL_SAMPLES=1` 需要多帧渐进累积，截图前必须 settle；还要检查前三个状态像素是否被 viewer 当普通颜色污染或未正确保留。
+- 调试建议：导出 Buffer A 第 1/16/128/512 帧、状态像素和 Image pass；知识库拆“Shadertoy progressive path tracer state pixels”“direct lighting MIS light-vs-BSDF sampling”“GGX material sampling in GLSL”三个条目。
+
+### 质量审计记录
 
 复查日期：2026-07-08
 

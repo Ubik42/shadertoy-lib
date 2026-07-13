@@ -10,50 +10,31 @@ render_sample: artifacts/render-samples/4sc3z2-Noise_Lab_3D_.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个 3D noise lab 教学 shader。它在同一场景中实现 value/perlin/simplex noise，并展示普通累加、绝对值累加、sin 变体等组合如何生成云、火、大理石和球体纹理。
+
+## 视觉理解
 
 截图是一张 3D noise 对照实验图，画面被红色十字分成四象限：不同象限分别展示灰度云、蓝色球面噪声、棕色大理石/云纹和橙色火焰式噪声。中心有球体轮廓，背景也显示对应噪声。
 
 这不是单一艺术效果，而是把 3D noise 的不同组合方式放在同一屏幕比较。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass，无外部资源。代码实现 `value_noise`、`perlin_noise`、`simplex_noise`，再用 `noise_sum`、`noise_sum_abs`、`noise_sum_abs_sin` 组合成不同风格。`draw_simple`、`draw_cloud`、`draw_fire`、`draw_marble` 把同一噪声值映射成不同材质色。
 
 `map` 定义一个球体，`marching` 做最多 50 步的 sphere tracing，命中后根据屏幕象限选择噪声组合和调色函数；`draw_circle_outline` 与红色分割线用于教学界面。
 
-## 重写简介
-
-一个 3D noise lab 教学 shader。它在同一场景中实现 value/perlin/simplex noise，并展示普通累加、绝对值累加、sin 变体等组合如何生成云、火、大理石和球体纹理。
-
-## 可复用技巧
-
-- 噪声教学条目最好同时展示函数、组合方式和调色结果。
-- `noise_sum_abs` 适合火焰/脊线类效果，普通 `noise_sum` 更适合云。
-- 在球体上展示 3D 噪声，比只看平面纹理更容易看出体积连续性。
-- 分屏对照是知识库截图的好格式。
-
-## 局限
-
-- 画面是教学面板，不是最终产品级材质。
-- 只展示固定几个 noise 组合，缺少频谱/导数/过滤分析。
-- 不同象限共享相机和球体，单个效果的最佳参数没有单独优化。
-
-## 二次复查记录
-
-这条应作为“3D noise 入门实验台”收录。源码把 value、Perlin、simplex 三类噪声都放在同一个文件里，并提供 `noise_sum`、`noise_sum_abs`、`noise_sum_abs_sin` 三种 fBm 组合。它的重点不是某个单一材质，而是让学习者比较“基础噪声函数”和“叠加/取绝对值/再取 sin”带来的视觉差异。
-
-`marching` 渲染一个简单球体，命中后根据屏幕 split 选择不同噪声和调色：simple 灰度、cloud 蓝白、fire 橙黄、marble 条纹。球面展示比平面纹理更有价值，因为 3D noise 在球体表面没有 UV 接缝，也能让读者看出噪声是体空间连续的。
-
-教学中应把它定位成对照实验板。它不讨论导数、滤波、tileability 或频谱控制，但非常适合放在 noise 章节前面，用来建立“同一噪声值经过不同组合和调色会变成不同材质”的基本直觉。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 标签建议：3D noise、value noise、Perlin、simplex、fBm 组合、教学分屏、程序材质。
 - 可在手册中列一个表：`noise_sum` 对云，`abs` 对火/脊线，`abs_sin` 对 marble。
 - 后续可与 `Analytic Normals 3D` 连接，说明本条只看值，后者进一步看导数。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：读 ShaderToy 工程、拆函数与调试、云、雾、烟与体积积分、火焰、极光、闪电、等离子与能量线。难度 2，定位：教程样本。
 
@@ -86,7 +67,30 @@ deep_status: reviewed_visual_and_code
 - 做 3D sampling continuity 视图。并排展示背景平面、球面体空间采样、球面 UV 采样、接缝暴露和相机/球体旋转下的连续性。
 - 前端展示建议：提供 noise-type selector、fBM combination matrix、material palette mapper、sphere-vs-plane continuity view、parameter readout table 和“3D noise 教学实验台非单一成品材质”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 噪声教学条目最好同时展示函数、组合方式和调色结果。
+- `noise_sum_abs` 适合火焰/脊线类效果，普通 `noise_sum` 更适合云。
+- 在球体上展示 3D 噪声，比只看平面纹理更容易看出体积连续性。
+- 分屏对照是知识库截图的好格式。
+
+### 局限
+
+- 画面是教学面板，不是最终产品级材质。
+- 只展示固定几个 noise 组合，缺少频谱/导数/过滤分析。
+- 不同象限共享相机和球体，单个效果的最佳参数没有单独优化。
+
+### 二次复查记录
+
+这条应作为“3D noise 入门实验台”收录。源码把 value、Perlin、simplex 三类噪声都放在同一个文件里，并提供 `noise_sum`、`noise_sum_abs`、`noise_sum_abs_sin` 三种 fBm 组合。它的重点不是某个单一材质，而是让学习者比较“基础噪声函数”和“叠加/取绝对值/再取 sin”带来的视觉差异。
+
+`marching` 渲染一个简单球体，命中后根据屏幕 split 选择不同噪声和调色：simple 灰度、cloud 蓝白、fire 橙黄、marble 条纹。球面展示比平面纹理更有价值，因为 3D noise 在球体表面没有 UV 接缝，也能让读者看出噪声是体空间连续的。
+
+教学中应把它定位成对照实验板。它不讨论导数、滤波、tileability 或频谱控制，但非常适合放在 noise 章节前面，用来建立“同一噪声值经过不同组合和调色会变成不同材质”的基本直觉。
+
+### 质量审计记录
 
 审计结论：这篇应归入 3D noise comparison lab / fBm combination teaching panel / procedural material palette mapping。它是噪声学习入口，不是单一完成度材质作品。
 

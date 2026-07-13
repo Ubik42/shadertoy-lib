@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_sound
 ```
 
-## 视觉判断
+## 简介
+
+Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audiovis 样本。它用简单平面求交组织远近层次，再在每层内部用 SDF 拼管道、齿轮、人物和机甲；声音侧用噪声和 echo 合成蒸汽机械感。适合作为程序动画、漫画剪影和 sound pass 的学习条目。
+
+## 视觉理解
 
 Industry II (sound) 是一个黑白工业剪影/漫画分层场景，同时带有程序合成音。缩略图里能看到前景粗黑管道、齿轮、吊塔、行走人物/机械、远景工厂轮廓和地面透视网格；风格像 19 世纪蒸汽朋克地下基地的剪影动画。
 
@@ -21,7 +25,9 @@ Industry II (sound) 是一个黑白工业剪影/漫画分层场景，同时带�
 
 画面和声音都完全由 GLSL 生成，没有外部媒体输入。Sound pass 会生成带机械噪声、低频敲击和 echo 的工业音景。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构为 Image + Sound，复杂度为 medium/high。Image 用多个 2D SDF/距离函数组成不同深度的平面剪影层，再用简单相机投影把这些层叠在一起；Sound 用噪声振荡器、相位包络和多 tap echo 生成机械节奏。
 
@@ -60,41 +66,13 @@ Pass 结构如下：
 - `phase` 和 `wf2` 生成带加速/刹停的调制噪声音色；`s(t)` 混合发动机、金属噪声、周期低频 thump 和短噪声击打。
 - `echo(t)` 用一串不同 delay、左右声道交换和反馈符号累加，把单声部工业噪声扩展成双声道空间感；`mainSound` 输出 `echo(t)*0.35`。
 
-## 重写简介
-
-Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audiovis 样本。它用简单平面求交组织远近层次，再在每层内部用 SDF 拼管道、齿轮、人物和机甲；声音侧用噪声和 echo 合成蒸汽机械感。适合作为程序动画、漫画剪影和 sound pass 的学习条目。
-
-## 可复用技巧
-
-- 多个固定深度平面加 2D SDF mask，可以低成本做出类 3D 的 parallax 场景。
-- 人物/机械步态可由旋转矩形和简单 IK 拼出，不需要骨骼系统或模型资源。
-- 灰度层级比真实光照更适合剪影漫画风格：近景黑、远景浅灰即可建立空间。
-- 程序音频中可用噪声、指数包络和周期 thump 快速塑造机械/工业质感。
-- echo 通过左右声道交替和多 tap delay 能显著增强空间感。
-
-## 局限
-
-- Image 和 Sound 没有共享状态；画面节奏和声音只是风格一致，不是严格音画同步。
-- 所有物体都是 2D mask 叠层，无法自由改变视角或做真实遮挡排序。
-- Sound pass 需要本地 viewer 的 WebAudio/离线音频生成支持；静态截图只能验证视觉。
-- 原作是草稿性质，部分函数和层级命名偏实验，后续教学应按 layer 结构重画示意图。
-- no external media dependency detected
-
-## 二次复查记录
-
-这个条目应作为“GLSL 直接合成声音”的核心案例。它不是 music/audio texture 可视化，而是 Sound pass 通过 `mainSound` 自己生成工业噪声、低频敲击、金属质感和 echo。对本工程音频支持来说，它比普通 music 输入更能验证 sound pass 管线。
-
-视觉侧也很适合教学，因为它不是 raymarch，而是多平面剪影。`plane(ro,rd,n,d)` 把相机射线投到固定深度平面，每层再用 2D SDF 函数画管道、齿轮、人物、机甲和工厂远景。近黑远灰的层级足以建立空间，不需要真实光照。
-
-声音侧应拆成三个概念：`engine1/nse` 提供机械底噪，`phase/wf2` 提供随时间启动和停顿的音色，`echo` 用多 tap delay 和左右声道交替制造空间感。手册里要明确它和画面只是风格同步，不共享精确状态；但作为“同一 shader 同时生成视觉和声音”的教材非常重要。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 本地 viewer 可把这篇作为 sound pass 支持的样本，检查音频按钮、静音控制和生成时长。
 - 适合放入 audio-sound、patterns-geometry、visual-composition 和 procedural animation 专题。
 - 如果后续录制，建议同时保存视频和音频片段，单张截图无法表达行走和工业节奏。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染。辅助关联：音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、大型场景组织、材质 ID、模块化与镜头。难度 4，定位：核心样本。
 
@@ -120,7 +98,33 @@ Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audi
 - 做音画关系注释。用同一时间轴标出视觉 shake、机甲步态、低频 thump 和 echo 事件，明确它们是风格同步，不要误写成逐对象状态同步。
 - 前端展示建议：提供 layer solo、parallax depth slider、walk-cycle debugger、sound stem mixer、audio on/off A/B 和“sound pass 核心样本”标记。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 多个固定深度平面加 2D SDF mask，可以低成本做出类 3D 的 parallax 场景。
+- 人物/机械步态可由旋转矩形和简单 IK 拼出，不需要骨骼系统或模型资源。
+- 灰度层级比真实光照更适合剪影漫画风格：近景黑、远景浅灰即可建立空间。
+- 程序音频中可用噪声、指数包络和周期 thump 快速塑造机械/工业质感。
+- echo 通过左右声道交替和多 tap delay 能显著增强空间感。
+
+### 局限
+
+- Image 和 Sound 没有共享状态；画面节奏和声音只是风格一致，不是严格音画同步。
+- 所有物体都是 2D mask 叠层，无法自由改变视角或做真实遮挡排序。
+- Sound pass 需要本地 viewer 的 WebAudio/离线音频生成支持；静态截图只能验证视觉。
+- 原作是草稿性质，部分函数和层级命名偏实验，后续教学应按 layer 结构重画示意图。
+- no external media dependency detected
+
+### 二次复查记录
+
+这个条目应作为“GLSL 直接合成声音”的核心案例。它不是 music/audio texture 可视化，而是 Sound pass 通过 `mainSound` 自己生成工业噪声、低频敲击、金属质感和 echo。对本工程音频支持来说，它比普通 music 输入更能验证 sound pass 管线。
+
+视觉侧也很适合教学，因为它不是 raymarch，而是多平面剪影。`plane(ro,rd,n,d)` 把相机射线投到固定深度平面，每层再用 2D SDF 函数画管道、齿轮、人物、机甲和工厂远景。近黑远灰的层级足以建立空间，不需要真实光照。
+
+声音侧应拆成三个概念：`engine1/nse` 提供机械底噪，`phase/wf2` 提供随时间启动和停顿的音色，`echo` 用多 tap delay 和左右声道交替制造空间感。手册里要明确它和画面只是风格同步，不共享精确状态；但作为“同一 shader 同时生成视觉和声音”的教材非常重要。
+
+### 质量审计记录
 
 审计结论：这是分层 2D 工业剪影动画与程序工业音景组合案例，源码没有明确统一许可证。它应放在 composition.style-illustration / parallax silhouette，同时和 systems.audio-interaction 的 sound-pass 节点交叉引用。
 

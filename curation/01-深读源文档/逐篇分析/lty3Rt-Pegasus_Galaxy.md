@@ -10,44 +10,23 @@ render_sample: artifacts/render-samples/lty3Rt-Pegasus_Galaxy.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个 4k intro 风格的银河生成 shader。它用多层 fbm、星点高次阈值、螺旋盘密度和后期噪声合成出明亮星系核心、灰蓝旋臂和紫红宇宙背景，适合学习 procedural galaxy 背景的分层方法。
+
+## 视觉理解
 
 截图是一张完整银河盘面：明亮黄白核心、灰蓝螺旋臂、暗红紫星云背景和大量细小星点。画面接近 demoscene/4k intro 中的宇宙背景，而不是物理星系模拟。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码提供 2D/3D noise、`fbmslow` 和 `fbm`。`mainImage` 从相机方向构造空间位置 `cpos`，先用高次幂 fbm 生成星点和背景星云，再分多层沿星系盘累积云状密度。核心区域用更强的噪声幂和颜色增益变亮，外侧螺旋盘用随半径和角度变化的密度形成旋臂。
 
 输入包含 `musicstream`，作者说明它来自 Pegasus 4k intro。代码尾部还带有类似老电视/扫描线的噪声和亮度处理，使画面有 demoscene 质感。
 
-## 重写简介
-
-一个 4k intro 风格的银河生成 shader。它用多层 fbm、星点高次阈值、螺旋盘密度和后期噪声合成出明亮星系核心、灰蓝旋臂和紫红宇宙背景，适合学习 procedural galaxy 背景的分层方法。
-
-## 可复用技巧
-
-- 星点可以用噪声的高次幂阈值化生成，越高次越稀疏锐利。
-- 银河盘适合分为背景星云、盘面尘埃、核心高光和细星点多层叠加。
-- 用不同频率的 fbm 控制大云雾和小颗粒，能避免单尺度噪声感。
-- 适当的扫描线/噪声后期能强化 demoscene 画面气质。
-
-## 局限
-
-- 来源是 Pegasus 4k Intro 的 galaxy shader，复用前需要确认该 intro/code 的授权边界。
-- 视觉目标是艺术化星系，不是天体物理模拟。
-- `musicstream` 输入在本地截图中只是 pass 依赖，文档暂未验证音频驱动对画面的影响。
-
-## 二次复查记录
-
-- 复查日期：2026-07-03
-- 入库理由：高优先级，原因包括复杂技术、媒体运行时审计、资源缺口和预览能力缺口；需要把 Pegasus 4k intro 来源、音乐流缺口和程序星系主体分开。
-- Pass / 状态结构：单 Image pass，输入 SoundCloud musicstream `https://soundcloud.com/virgill/4k-galaxy-pegasus-soundtrack`。没有 buffer、模型、贴图、视频、Sound pass 或 volume。
-- 核心算法：`noise()`、`fbmslow()` 和 `fbm()` 生成不同尺度的星点、星云背景和银河盘面；高次幂 `pow(fbmslow(...),7/8)` 生成稀疏亮星，分层 loop 沿视线累积盘面云状密度，中心 glow 与扫描线/噪声后期形成 4k intro 质感。
-- 资源判断：缺失的是 musicstream 音轨/频谱；视觉主体是纯程序星系背景。由于来源是 Pegasus 4k Intro，复用前要继续确认授权边界。
-- 预览边界：静态截图能代表银河构图，但不能还原音频同步、intro 时间线或原 4k demo 的完整段落感。
-- 知识库用途：适合作为“demoscene procedural galaxy”“fbm 多层星系盘”“高次幂星点生成”“musicstream 缺失但视觉主体可分析”的案例。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：Hash、随机、噪声与 fBM、性能、压缩表达、Code Golf 与 Demoscene 技巧。难度 4，定位：核心样本。
 
@@ -71,7 +50,7 @@ deep_status: reviewed_visual_and_code
 - 第七阶段准备可复用背景版。把 intro 扫描线、噪声和音乐时间线先拿掉，得到一版可作为游戏/网页背景的静态星系；再把后期层加回去，区分资产化版本和 demoscene 版本。
 - 最后记录资源和来源边界：musicstream 缺失只影响原 4k demo 同步验证，视觉主体是程序星系；来源来自 Pegasus intro，复用前需要继续确认授权，知识库中按来源敏感的程序星系分析案例处理。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 这篇应作为 demoscene 程序星系分层案例。前端要把亮星、背景雾、盘面尘埃、螺旋臂、核心 glow 和 intro 后期分层显示。
 - 星点生成适合做高次幂阈值面板：fBM 原始值、`pow(...,7/8)` 后的稀疏亮星、阈值/曝光/颜色控制。用户能看到星点不是随机贴图，而是从连续噪声中筛出来的。
@@ -79,7 +58,32 @@ deep_status: reviewed_visual_and_code
 - 来源和音频要分开标注：musicstream 缺失影响原 intro 同步验证，不影响静态程序星系；但 Pegasus 4k intro 来源敏感，复用前需要确认授权。
 - 前端展示建议：做成“procedural galaxy 分层实验台”，包含星点高次幂、背景星云、盘面/旋臂密度、核心 glow、扫描线/噪声/暗角后期、musicstream 非核心标注和来源敏感提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 星点可以用噪声的高次幂阈值化生成，越高次越稀疏锐利。
+- 银河盘适合分为背景星云、盘面尘埃、核心高光和细星点多层叠加。
+- 用不同频率的 fbm 控制大云雾和小颗粒，能避免单尺度噪声感。
+- 适当的扫描线/噪声后期能强化 demoscene 画面气质。
+
+### 局限
+
+- 来源是 Pegasus 4k Intro 的 galaxy shader，复用前需要确认该 intro/code 的授权边界。
+- 视觉目标是艺术化星系，不是天体物理模拟。
+- `musicstream` 输入在本地截图中只是 pass 依赖，文档暂未验证音频驱动对画面的影响。
+
+### 二次复查记录
+
+- 复查日期：2026-07-03
+- 入库理由：高优先级，原因包括复杂技术、媒体运行时审计、资源缺口和预览能力缺口；需要把 Pegasus 4k intro 来源、音乐流缺口和程序星系主体分开。
+- Pass / 状态结构：单 Image pass，输入 SoundCloud musicstream `https://soundcloud.com/virgill/4k-galaxy-pegasus-soundtrack`。没有 buffer、模型、贴图、视频、Sound pass 或 volume。
+- 核心算法：`noise()`、`fbmslow()` 和 `fbm()` 生成不同尺度的星点、星云背景和银河盘面；高次幂 `pow(fbmslow(...),7/8)` 生成稀疏亮星，分层 loop 沿视线累积盘面云状密度，中心 glow 与扫描线/噪声后期形成 4k intro 质感。
+- 资源判断：缺失的是 musicstream 音轨/频谱；视觉主体是纯程序星系背景。由于来源是 Pegasus 4k Intro，复用前要继续确认授权边界。
+- 预览边界：静态截图能代表银河构图，但不能还原音频同步、intro 时间线或原 4k demo 的完整段落感。
+- 知识库用途：适合作为“demoscene procedural galaxy”“fbm 多层星系盘”“高次幂星点生成”“musicstream 缺失但视觉主体可分析”的案例。
+
+### 质量审计记录
 
 审计结论：这篇应归入 demoscene procedural galaxy / layered nebula，而不是物理星系模拟。截图中的盘面、核心、星点和背景星云由多层 fbm、噪声高次幂、半透明盘层累积和后期暗角合成，视觉目标是 4k intro 风格的宇宙背景。
 

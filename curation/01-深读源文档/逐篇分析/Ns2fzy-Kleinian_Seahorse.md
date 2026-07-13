@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_kleinian_path_traced_feedback
 ```
 
-## 视觉判断
+## 简介
+
+一个带路径追踪积累的 Kleinian 分形海马。Buffer A 对分形距离场做多次采样、景深和直接光阴影，Image pass 再把累积结果 tone map 成柔焦的粉紫分形照片效果。
+
+## 视觉理解
 
 缩略图是粉紫色调的 Kleinian 分形卷曲体，外形像海马或螺旋珊瑚，背景有柔焦光斑。画面不是普通 SDF 物体，而是分形距离估计 + 景深 + 路径追踪积累后的摄影式结果。
 
 视觉重点有三层：分形折叠产生的细密边界、偏粉紫的 orbit-trap 配色、以及大光圈背景虚化。它适合归入“分形形体”“路径追踪积累”“景深/后处理”参考。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 核心渲染在 Buffer A，Image pass 只负责把累积颜色除以采样权重后做 ACES tone map 和 gamma。Buffer A 自反馈读取上一帧，所以画面质量依赖多帧积累。
 
@@ -32,41 +38,14 @@ Pass 结构如下：
 | Image | image | `image.glsl` | 0:buffer Buffer A | 0:4dfGRr |
 | Buffer A | buffer | `buffer_a.glsl` | 0:buffer Buffer A self-feedback | 0:4dXGR8 |
 
-## 重写简介
-
-一个带路径追踪积累的 Kleinian 分形海马。Buffer A 对分形距离场做多次采样、景深和直接光阴影，Image pass 再把累积结果 tone map 成柔焦的粉紫分形照片效果。
-
-## 可复用技巧
-
-- Orbit trap 不只用于调色，也能让分形不同折叠区域产生稳定的材质分区。
-- 自反馈 Buffer 可以把昂贵的路径追踪采样摊到多帧，适合静态相机或低速运动镜头。
-- 先估计焦点命中点，再做镜头抖动，可以用较少代码得到明显景深。
-- 直接光 cone sample 加阴影 march，是在分形场景里提高立体感的关键。
-
-## 局限
-
-- 依赖历史帧积累，首帧噪声和相机变化后的收敛都需要时间。
-- 分形函数、采样函数和路径追踪结构混在一个 pass 内，改造时需要先拆清距离场、材质、采样三部分。
-- 源码中引用了多个作者的算法组件，复用到公开项目时要回查页面和注释里的原始来源。
-
-## 二次复查记录
-
-Kleinian Seahorse 应放在“分形距离估计 + 摄影式路径追踪”的分支。它的视觉主体不是手工建模的海马，而是 Kleinian group 迭代后形成的卷曲边界；“海马感”来自分形在特定参数、相机距离和景深下呈现出的轮廓联想。
-
-`JosKleinian` 是核心。它对点做平移、可选球反演、`wrap` 周期折叠、分离线判断、`TransA` 变换和最多 80 次迭代，同时维护 `DF` 作为距离估计缩放因子，并把迭代中最小位置写入 `orbitTrap`。距离返回值决定 raymarch 命中，orbit trap 则交给 `shadeModel` 转成 spectrum 色带。这样几何和材质共享同一个迭代过程，颜色不是贴上去的，而是折叠轨迹的副产品。
-
-路径追踪部分给这个分形增加摄影感。`draw` 先做一次焦平面附近的 march，如果没命中就对相机原点做圆盘抖动，再重新指向焦点，形成背景柔焦。真正路径循环最多 3 bounce，每次计算法线、材质 albedo、太阳 cone sample 和阴影 march，再向法线半球采样漫反射方向。Buffer A 自反馈累积多帧，Image pass 只负责除以样本权重、ACES 和 gamma。
-
-教学上它适合说明“分形 shader 不只是炫公式”。完整拆法应是：分形迭代产生距离和 orbit trap；raymarch 找表面；orbit trap 给材质分区；path tracing 和景深把数学结构变成照片。学习者如果只调 `JosKleinian` 参数，容易迷路；应先固定渲染框架，再观察 wrap、反演、迭代次数、orbit trap 对轮廓和颜色的影响。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 本地运行多帧预览，确认积累收敛速度和截图中的柔焦程度。
 - 分离 `JosKleinian` 的可调参数，整理出“分形形体调参表”。
 - 检查是否真的需要 audio 标签；本轮源码里没有看到音频采样路径。
 - 教学书中可和 Menger/KIFS 类分形对照：这里重点是 Kleinian wrap/transform 与 orbit trap，而不是 box fold。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
 
@@ -93,7 +72,7 @@ Kleinian Seahorse 应放在“分形距离估计 + 摄影式路径追踪”的�
 - 第七阶段做“海马联想”分析。固定分形参数，改变相机角度、焦距、景深和裁切，看哪些条件下轮廓像海马，哪些条件下只是抽象 Kleinian；这能避免把参数偶然性误认为手工模型。
 - 最后回查算法组件来源并写边界：学习页重点讲 Kleinian wrap/transform、orbit trap、DOF 和多帧采样，不把混合代码直接当可复用模板。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 推荐学习定位：这是 Kleinian 分形距离估计与摄影式路径追踪结合的参考样本，适合放在 orbit trap 和普通分形 raymarch 之后。
 - 前端分层建议：显示 Kleinian distance、iteration/orbit trap、基础 raymarch、orbit trap 材质、直接光阴影、DOF、Buffer A 积累和 Image tone map。
@@ -101,7 +80,32 @@ Kleinian Seahorse 应放在“分形距离估计 + 摄影式路径追踪”的�
 - 运行边界：依赖自反馈多帧积累，前端预览应提供首帧/稳定帧对比，并标记算法组件来源需回查。
 - 前端展示建议：做成“Kleinian Seahorse 摄影分形页”，用固定渲染框架下的分形参数表解释海马轮廓如何出现。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- Orbit trap 不只用于调色，也能让分形不同折叠区域产生稳定的材质分区。
+- 自反馈 Buffer 可以把昂贵的路径追踪采样摊到多帧，适合静态相机或低速运动镜头。
+- 先估计焦点命中点，再做镜头抖动，可以用较少代码得到明显景深。
+- 直接光 cone sample 加阴影 march，是在分形场景里提高立体感的关键。
+
+### 局限
+
+- 依赖历史帧积累，首帧噪声和相机变化后的收敛都需要时间。
+- 分形函数、采样函数和路径追踪结构混在一个 pass 内，改造时需要先拆清距离场、材质、采样三部分。
+- 源码中引用了多个作者的算法组件，复用到公开项目时要回查页面和注释里的原始来源。
+
+### 二次复查记录
+
+Kleinian Seahorse 应放在“分形距离估计 + 摄影式路径追踪”的分支。它的视觉主体不是手工建模的海马，而是 Kleinian group 迭代后形成的卷曲边界；“海马感”来自分形在特定参数、相机距离和景深下呈现出的轮廓联想。
+
+`JosKleinian` 是核心。它对点做平移、可选球反演、`wrap` 周期折叠、分离线判断、`TransA` 变换和最多 80 次迭代，同时维护 `DF` 作为距离估计缩放因子，并把迭代中最小位置写入 `orbitTrap`。距离返回值决定 raymarch 命中，orbit trap 则交给 `shadeModel` 转成 spectrum 色带。这样几何和材质共享同一个迭代过程，颜色不是贴上去的，而是折叠轨迹的副产品。
+
+路径追踪部分给这个分形增加摄影感。`draw` 先做一次焦平面附近的 march，如果没命中就对相机原点做圆盘抖动，再重新指向焦点，形成背景柔焦。真正路径循环最多 3 bounce，每次计算法线、材质 albedo、太阳 cone sample 和阴影 march，再向法线半球采样漫反射方向。Buffer A 自反馈累积多帧，Image pass 只负责除以样本权重、ACES 和 gamma。
+
+教学上它适合说明“分形 shader 不只是炫公式”。完整拆法应是：分形迭代产生距离和 orbit trap；raymarch 找表面；orbit trap 给材质分区；path tracing 和景深把数学结构变成照片。学习者如果只调 `JosKleinian` 参数，容易迷路；应先固定渲染框架，再观察 wrap、反演、迭代次数、orbit trap 对轮廓和颜色的影响。
+
+### 质量审计记录
 
 审计结论：这是 Kleinian fractal distance estimator 与路径追踪/景深积累结合的摄影式分形案例，应放在 geometry.space-repetition-folding / fractal distance estimator path tracing 节点。它的“海马”来自特定分形参数、相机距离和景深下的轮廓联想，而不是手工建模。
 

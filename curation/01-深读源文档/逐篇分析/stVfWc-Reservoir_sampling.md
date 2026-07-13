@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_reservoir_ao
 ```
 
-## 视觉判断
+## 简介
+
+神庙廊柱场景中的储层采样环境遮蔽案例。它先用 SDF/raycast 生成建筑几何和 G-buffer，再把 AO 可见性方向编码成 reservoir，通过时间重投影和空间邻域合并复用方向，最后用分屏方式比较朴素少样本 AO 与 reservoir AO 的噪声差异。适合学习 ReSTIR/Reservoir 思想在 Shadertoy RGBA buffer 限制下的简化实现。
+
+## 视觉理解
 
 缩略图是一个白色石质神庙/廊柱场景，黑色背景下有明显的台阶、屋檐、柱身分段和内侧阴影。视觉主体并不是“炫技的建筑建模”，而是用一个几何细节足够丰富、遮挡关系足够密集的场景来比较 ambient occlusion 采样质量：柱廊内侧、屋檐下方和台阶接缝处最容易暴露噪声、漏光和时间抖动。
 
 这个 shader 的学习重点应放在“同样每像素只付出很少 AO 射线成本，如何通过 reservoir 在空间和时间上复用更有价值的样本”。画面本身像一张灰白 AO/材质预览图，调色很克制，正好让学生把注意力集中在噪声、阴影稳定性和样本复用策略上。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是一个多 Buffer 的 reservoir ambient occlusion 实验。作者说明它是对 ReSTIR 中 reservoir 部分的宽松实现，没有实现 PDF resampling；因此它更适合作为“sample reuse 思路入门”，不是严格论文复现。
 
@@ -33,11 +39,7 @@ Pass 结构可以按数据流读：
 
 这里最值得学习的是它没有共享“已经算好的光照值”，而是共享“值得再次尝试的采样方向”。在 AO 语境中，一个未被遮挡的方向就是有价值的信息；把这个方向传播给相邻像素和未来帧，能让低样本数画面更快接近干净结果。
 
-## 重写简介
-
-神庙廊柱场景中的储层采样环境遮蔽案例。它先用 SDF/raycast 生成建筑几何和 G-buffer，再把 AO 可见性方向编码成 reservoir，通过时间重投影和空间邻域合并复用方向，最后用分屏方式比较朴素少样本 AO 与 reservoir AO 的噪声差异。适合学习 ReSTIR/Reservoir 思想在 Shadertoy RGBA buffer 限制下的简化实现。
-
-## 教学拆解
+### 教学拆解
 
 学习时可以按四层推进：
 
@@ -48,33 +50,7 @@ Pass 结构可以按数据流读：
 
 这个案例还适合讲 Shadertoy 工程限制：RGBA32F 不够存完整结构体，所以方向和法线都被压成 Fibonacci sphere ID；上一帧相机矩阵也塞进 buffer 的前三个像素，供时间重投影使用。
 
-## 可复用技巧
-
-- Reservoir 的最小形式可以只保存候选、权重和样本数；先理解这个结构，再扩展到 direct lighting、visibility 或 importance sampling。
-- 空间复用必须有有效性检查。至少要比较深度、法线和材质/物体 ID，否则会把不同表面的采样方向错误传播。
-- 时间复用要能从当前世界点投影回历史屏幕位置，并保存历史相机信息；这比简单读取上一帧同屏幕像素可靠。
-- 在 buffer 通道紧张时，可以把单位方向量化成 Fibonacci sphere ID，用一个 float 存储，再解码回近似方向。
-- 教学演示中使用左右分屏对比非常有效，可以直接说明“同样 ray 数下 reservoir 更干净，但也可能引入偏差”。
-
-## 局限
-
-- 作者明确说明这不是严格 ReSTIR 实现，没有做 PDF resampling，数学上可能有偏差。
-- `UNBIASED` 关闭时直接使用 `r.wsum/r.m` 会更干净但不严格；打开后重新 raycast 更合理但噪声更明显。
-- 空间合并只用经验性的深度/法线阈值，不适合直接当生产级 sample validation。
-- 场景是程序 SDF，没有模型资源；外部纹理主要是 blue-noise/随机采样辅助，不是几何或材质资产。
-- 若本地 renderer 的 buffer feedback、float 精度或历史帧顺序不一致，reservoir 结果会明显退化。
-
-## 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：优先级 96；这是少数直接围绕 ReSTIR/reservoir 思想的 shader，适合补进“采样、时间复用、空间复用”教学主线。
-- 视觉复查：缩略图为灰白神庙廊柱 AO 场景，遮挡集中在柱廊、台阶和屋檐内侧。画面服务于 AO 质量比较，不是模型资源展示。
-- Pass / 状态结构：Buffer A 生成初始 G-buffer 和 1 条 AO 候选方向；Buffer B 做历史相机重投影和 temporal reservoir reuse；Buffer C/D 各做一轮 32 邻域 spatial reservoir reuse；Image 读取最终 reservoir 并分屏对比朴素 AO 与 reservoir AO。
-- 源码关键点：`Reservoir(y, wsum, m)`、`combineReservoirs`、`nor_to_id/id_to_nor`、`store_gbuffer/read_gbuffer`、`camera_to_raster/raster_to_camera` 是理解这份 shader 的主轴。
-- 资源判断：没有模型资源；神庙由 SDF/raycast 程序生成，外部贴图用于随机/blue-noise 采样。
-- 后续可扩展笔记：拆成“Reservoir sample reuse 最小数学结构”“Fibonacci sphere 方向打包”“temporal reprojection validation”“spatial reuse validity heuristics”四篇技术卡。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积。辅助关联：PBR、BRDF、粗糙度与金属度、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
 
@@ -96,17 +72,45 @@ Pass 结构可以按数据流读：
 - 第五阶段比较 biased 与近似 unbiased 分支。直接使用 `r.wsum/r.m` 会更干净但可能有偏；重新 raycast 评估候选更合理但更噪、更贵。用同一帧截图和多帧累积曲线记录取舍，把它放到 ReSTIR/样本复用的大概念里理解。
 - 第六阶段写边界说明。列出本例和完整 ReSTIR 的差距：PDF/目标分布处理简化、validity heuristic 经验性强、SDF 场景而非真实网格、buffer 精度有限。最终产物是一张“AO reservoir 最小实现路线图”，而不是声称已经实现生产级 ReSTIR。
 
-## 质量审计记录
-
-- 分类确认：应归入多 pass feedback/采样复用/Reservoir AO 章节。它不是建筑建模案例，神庙只是提供复杂遮挡测试场。
-- 技术可信度：现有分析准确覆盖 Reservoir(y,wsum,m)、Fibonacci 方向打包、Buffer A 初始候选、Buffer B temporal reuse、Buffer C/D spatial reuse 和 Image 对比。需要保留“非严格 ReSTIR/PDF resampling 缺失”的边界。
-- 学习价值：适合讲现代实时渲染中的样本复用思想。读者能理解复用方向而不是模糊结果的差别。
-- 对照关系：可与 path tracing accumulation、temporal AA、blue-noise AO 和 ReSTIR direct lighting 概念对照；本例负责 Shadertoy 中 reservoir 最小实现。
-
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 推荐学习定位：放在“现代实时采样复用”的高阶参考样本。学习者应先理解 G-buffer、AO ray、temporal reprojection 和邻域 filter，再读 reservoir 的候选/权重/样本数结构。
 - 前端分层建议：按 Buffer A 初始候选、Buffer B temporal reuse、Buffer C/D spatial reuse、Image 分屏对比四层展示。核心标签应是 reservoir AO、Fibonacci direction packing、temporal validation、spatial reuse，而不是神庙建模。
 - 关键运行展示：提供朴素少样本 AO、只开 temporal、只开 spatial、temporal+spatial、biased 与重新 raycast 分支的对照。再显示 accepted neighbor ratio、history valid mask、方向编码误差，帮助区分样本复用和简单模糊。
 - 参数实验建议：调初始 ray 数、历史样本上限、邻域采样数量、深度阈值、法线夹角阈值、UNBIASED 分支。重点记录噪声降低、漏光、拖影、偏差和额外 ray 成本。
 - 前端展示建议：详情页应明确“宽松 reservoir，不是完整 ReSTIR”，并把源码快捷入口指向 `Reservoir`、`combineReservoirs`、G-buffer pack/unpack、temporal reprojection 和 spatial validation。相似案例应连到 path tracing accumulation、TAA、blue-noise AO。
+
+## 其他信息
+
+### 可复用技巧
+
+- Reservoir 的最小形式可以只保存候选、权重和样本数；先理解这个结构，再扩展到 direct lighting、visibility 或 importance sampling。
+- 空间复用必须有有效性检查。至少要比较深度、法线和材质/物体 ID，否则会把不同表面的采样方向错误传播。
+- 时间复用要能从当前世界点投影回历史屏幕位置，并保存历史相机信息；这比简单读取上一帧同屏幕像素可靠。
+- 在 buffer 通道紧张时，可以把单位方向量化成 Fibonacci sphere ID，用一个 float 存储，再解码回近似方向。
+- 教学演示中使用左右分屏对比非常有效，可以直接说明“同样 ray 数下 reservoir 更干净，但也可能引入偏差”。
+
+### 局限
+
+- 作者明确说明这不是严格 ReSTIR 实现，没有做 PDF resampling，数学上可能有偏差。
+- `UNBIASED` 关闭时直接使用 `r.wsum/r.m` 会更干净但不严格；打开后重新 raycast 更合理但噪声更明显。
+- 空间合并只用经验性的深度/法线阈值，不适合直接当生产级 sample validation。
+- 场景是程序 SDF，没有模型资源；外部纹理主要是 blue-noise/随机采样辅助，不是几何或材质资产。
+- 若本地 renderer 的 buffer feedback、float 精度或历史帧顺序不一致，reservoir 结果会明显退化。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：优先级 96；这是少数直接围绕 ReSTIR/reservoir 思想的 shader，适合补进“采样、时间复用、空间复用”教学主线。
+- 视觉复查：缩略图为灰白神庙廊柱 AO 场景，遮挡集中在柱廊、台阶和屋檐内侧。画面服务于 AO 质量比较，不是模型资源展示。
+- Pass / 状态结构：Buffer A 生成初始 G-buffer 和 1 条 AO 候选方向；Buffer B 做历史相机重投影和 temporal reservoir reuse；Buffer C/D 各做一轮 32 邻域 spatial reservoir reuse；Image 读取最终 reservoir 并分屏对比朴素 AO 与 reservoir AO。
+- 源码关键点：`Reservoir(y, wsum, m)`、`combineReservoirs`、`nor_to_id/id_to_nor`、`store_gbuffer/read_gbuffer`、`camera_to_raster/raster_to_camera` 是理解这份 shader 的主轴。
+- 资源判断：没有模型资源；神庙由 SDF/raycast 程序生成，外部贴图用于随机/blue-noise 采样。
+- 后续可扩展笔记：拆成“Reservoir sample reuse 最小数学结构”“Fibonacci sphere 方向打包”“temporal reprojection validation”“spatial reuse validity heuristics”四篇技术卡。
+
+### 质量审计记录
+
+- 分类确认：应归入多 pass feedback/采样复用/Reservoir AO 章节。它不是建筑建模案例，神庙只是提供复杂遮挡测试场。
+- 技术可信度：现有分析准确覆盖 Reservoir(y,wsum,m)、Fibonacci 方向打包、Buffer A 初始候选、Buffer B temporal reuse、Buffer C/D spatial reuse 和 Image 对比。需要保留“非严格 ReSTIR/PDF resampling 缺失”的边界。
+- 学习价值：适合讲现代实时渲染中的样本复用思想。读者能理解复用方向而不是模糊结果的差别。
+- 对照关系：可与 path tracing accumulation、temporal AA、blue-noise AO 和 ReSTIR direct lighting 概念对照；本例负责 Shadertoy 中 reservoir 最小实现。

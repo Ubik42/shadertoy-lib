@@ -10,43 +10,23 @@ render_sample: artifacts/render-samples/3tXXRn-Tentacle_Object.png
 deep_status: reviewed_code_preview_failed
 ```
 
-## 视觉判断
+## 简介
+
+一个基于 spherical Fibonacci 点分布的有机触须物体 shader。它把球面方向映射到均匀采样点，沿这些方向长出交替长度的触须和末端球体，再用扭转、bump 法线和假次表面背光塑造旋转的生物状形体。
+
+## 视觉理解
 
 历史本地截图是纯黑，并且渲染时报 `textureLod` 重载不匹配，说明旧预览链路没有成功编译这个 shader。当前样张不能代表原作视觉。根据源码，它应当是一个带多根旋转触须、末端球体和蓝绿/黄高光的有机球状物体；读者应先按源码结构学习，等 volume 采样链路稳定后再更新视觉样张。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 Common pass 实现了 `inverseSF`，来自 spherical Fibonacci mapping 论文，用于把球面方向映射到均匀分布的 Fibonacci 点。Image pass 的 `dist(p)` 先按半径相关旋转扭动空间，再用 `inverseSF(normalize(p), precis, q)` 找到最近的球面采样点，以此决定触须方向和 ID。
 
 触须长度按 Fibonacci 点 ID 交替变化，`smax` 用来把触须主体和中心体连接，末端球体则用未旋转采样空间保持圆形。`bump(p)` 从体积/纹理通道取 fbm 细节，只在法线估计时加入，使表面有细小纹理但不会干扰主要 SDF marching。`render` 先与包围球相交，再在球内 raymarch，最后用假背光、中心体遮挡、AO、蓝绿条纹和黄色末端高光着色。
 
-## 重写简介
-
-一个基于 spherical Fibonacci 点分布的有机触须物体 shader。它把球面方向映射到均匀采样点，沿这些方向长出交替长度的触须和末端球体，再用扭转、bump 法线和假次表面背光塑造旋转的生物状形体。
-
-## 可复用技巧
-
-- Spherical Fibonacci 点适合在球面上均匀放置触须、刺、毛发或采样方向。
-- 主 SDF 和法线专用 bump 场分开，可以保留稳定 marching，又得到细节表面。
-- 包围球裁剪能减少复杂有机体 raymarch 的无效步进。
-- 末端球用未旋转空间采样，可避免触须旋转时球形被拉扯。
-
-## 局限
-
-- 历史本地预览失败，原因是旧渲染链路对 `textureLod(iChannel0, vec3, lod)` 这类 volume 采样不兼容；当前学习价值主要来自源码结构。
-- 源码没有提供当前截图可验证的视觉结果，本报告主要基于代码理解。
-- 未在源码中看到明确许可声明。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 学习定位：这是“球面均匀分布驱动 SDF 生长”的案例，预览限制来自 volume 采样链路，不改变它的几何组织价值。
-- Pass / 输入：Common + Image。Image 的 `iChannel0` 是 volume 纹理，`iChannel1` 是噪声 texture；没有 video、sound 或 mesh/model 资源。
-- 源码确认：Common 的 `inverseSF()` 把球面方向映射到 spherical Fibonacci 近邻点；Image 的 `dist()` 按半径旋转空间，用 `inverseSF(normalize(p), 35.0, q)` 决定触须方向和长度；`bump()` 只在法线估计中做 3 层 volume fbm；`render()` 先做包围球求交，再 80 步 raymarch。
-- 调试建议：如果重渲染仍报错，优先检查本地 GLSL 对 `sampler3D textureLod` 的声明/宏替换；如果能编译但黑屏，再看包围球求交和 volume 纹理采样是否全 0。
-- 教学拆分：可拆成“spherical Fibonacci placement”“normal-only volume bump”“bounding sphere clipped raymarch”三张知识卡。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：半透明、次表面散射与有机材质、纹理、Cubemap、视频与外部媒体。难度 4，定位：进阶样本。
 
@@ -78,7 +58,31 @@ Common pass 实现了 `inverseSF`，来自 spherical Fibonacci mapping 论文，
 - 做预览链路诊断。列出 volume texture、`sampler3D textureLod` overload、包围球求交、主 SDF、normal-only bump 和当前本地黑屏/编译失败状态。
 - 前端展示建议：提供 Fibonacci-sphere placement viewer、tentacle-SDF layer stack、twist/end-cap comparison、normal-only bump toggle、preview-diagnostic checklist、unknown-license badge 和“源码已分析但本地预览受限”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- Spherical Fibonacci 点适合在球面上均匀放置触须、刺、毛发或采样方向。
+- 主 SDF 和法线专用 bump 场分开，可以保留稳定 marching，又得到细节表面。
+- 包围球裁剪能减少复杂有机体 raymarch 的无效步进。
+- 末端球用未旋转空间采样，可避免触须旋转时球形被拉扯。
+
+### 局限
+
+- 历史本地预览失败，原因是旧渲染链路对 `textureLod(iChannel0, vec3, lod)` 这类 volume 采样不兼容；当前学习价值主要来自源码结构。
+- 源码没有提供当前截图可验证的视觉结果，本报告主要基于代码理解。
+- 未在源码中看到明确许可声明。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 学习定位：这是“球面均匀分布驱动 SDF 生长”的案例，预览限制来自 volume 采样链路，不改变它的几何组织价值。
+- Pass / 输入：Common + Image。Image 的 `iChannel0` 是 volume 纹理，`iChannel1` 是噪声 texture；没有 video、sound 或 mesh/model 资源。
+- 源码确认：Common 的 `inverseSF()` 把球面方向映射到 spherical Fibonacci 近邻点；Image 的 `dist()` 按半径旋转空间，用 `inverseSF(normalize(p), 35.0, q)` 决定触须方向和长度；`bump()` 只在法线估计中做 3 层 volume fbm；`render()` 先做包围球求交，再 80 步 raymarch。
+- 调试建议：如果重渲染仍报错，优先检查本地 GLSL 对 `sampler3D textureLod` 的声明/宏替换；如果能编译但黑屏，再看包围球求交和 volume 纹理采样是否全 0。
+- 教学拆分：可拆成“spherical Fibonacci placement”“normal-only volume bump”“bounding sphere clipped raymarch”三张知识卡。
+
+### 质量审计记录
 
 审计结论：这篇应归入 spherical Fibonacci placement / organic tentacle SDF，但当前本地样张仍是黑屏，应在前端明确标为“源码已分析、本地预览受限”。黑屏不代表 shader 无内容，源码已经能确认它使用球面 Fibonacci 近邻点在中心球体上均匀分配触须。
 

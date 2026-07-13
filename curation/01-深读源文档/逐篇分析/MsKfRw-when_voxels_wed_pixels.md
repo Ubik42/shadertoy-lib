@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/MsKfRw-when_voxels_wed_pixels.png
 deep_status: reviewed_visual_and_code_cc_by_nc_sa
 ```
 
-## 视觉判断
+## 简介
+
+一个把 SDF、体素 DDA 和图像排线结合的 shader。第一 pass 同时追踪光滑 torus SDF 与体素化版本，第二 pass 根据亮度和图像梯度叠加轮廓、纸张噪声和多方向 crosshatch。
+
+## 视觉理解
 
 截图像一张铅笔/钢笔素描：中心是由体素块和光滑 SDF 混合出的环状雕塑，表面有交叉排线、纸张噪声和深色轮廓。既能看出 3D 体积，又故意保留像素/体素颗粒。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 两 pass 结构。Buffer A 渲染 3D 物体和基础灰度明暗，Image pass 把它变成手绘排线风格。
 
@@ -24,38 +30,13 @@ Buffer A 的几何来自一组扭转/旋转的 torus SDF。`distTor` 使用 quat
 
 Image pass 读取 Buffer A，并用随机纹理扰动采样位置。`getGrad` 从图像亮度估计边缘梯度，三层 outline 根据梯度强度逐步压暗。排线部分准备 5 个方向的 hatch pattern，根据亮度阈值逐层启用，再叠加纸张噪声和 vignette，得到铅笔素描感。
 
-## 重写简介
-
-一个把 SDF、体素 DDA 和图像排线结合的 shader。第一 pass 同时追踪光滑 torus SDF 与体素化版本，第二 pass 根据亮度和图像梯度叠加轮廓、纸张噪声和多方向 crosshatch。
-
-## 可复用技巧
-
-- 同一距离场可同时用于连续 raymarch 和体素占用测试，形成混合材质。
-- `stepAny` 这类统一命中接口可以让阴影/AO 同时兼容两种几何表达。
-- 后处理排线不必知道 3D 几何，只需要亮度、梯度和随机纹理。
-- 多层不同尺度 outline 能模拟手绘描边的不均匀感。
-
-## 局限
-
-- 真实 AO 采样较贵，复杂场景需要控制采样数。
-- 排线来自屏幕空间，物体移动时可能出现贴屏感。
-- 体素和连续 SDF 的边界关系依赖参数微调。
-
-## 二次复查记录
-
-这条应放进“混合表达与风格化后处理：连续 SDF、体素 DDA 与 crosshatch”章节。Buffer A 的同一个 `distTor` 距离场被两套方式消费：连续 `march` 得到光滑 torus，`checkSolid` 在体素中心采样同一距离场，`gridStep` 以 `GRID=.05` 做体素 DDA，得到块状版本。
-
-`stepAny` 是统一接口。它先走体素路径，再把 `distGradX` 改为不同值走连续 SDF 路径，最后按命中距离返回背景、光滑命中或体素命中。阴影、AO 和主可见性都调用这个接口，因此两种几何表达能共用照明管线，而不是两套完全分离的 renderer。
-
-Image pass 则完全转成屏幕空间风格化：`getGrad` 从 Buffer A 亮度估计轮廓，几层 outline 按梯度压暗，5 个方向的 hatch pattern 按亮度阈值逐层启用，再叠纸张噪声和 vignette。手册中应强调“几何混合”和“图像风格化”是两个阶段。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 标签建议：SDF voxel hybrid、DDA voxelization、crosshatch、screen-space outline、stylized rendering、CC BY-NC-SA。
 - 手册中建议画出 Buffer A 几何混合与 Image pass 排线后处理两张图。
 - 可和 Minecraft 对比：Minecraft 是原生整数体素，本条是 SDF 派生体素化。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：体素、网格遍历与离散空间、SDF 基元、布尔组合与 Raymarching、风格化插画、海报、笔触与非真实感渲染。难度 5，定位：核心样本。
 
@@ -82,7 +63,7 @@ Image pass 则完全转成屏幕空间风格化：`getGrad` 从 Buffer A 亮度�
 - 做 AO 成本实验。比较真实半球随机 AO、fake voxel AO、无 AO 三档，在体素边界、光滑曲面和交界处记录视觉收益与采样成本。
 - 前端学习页建议分成 Buffer A 几何混合与 Image 风格化两个区域：上半部看连续/体素/混合命中，下半部看 outline、hatch、paper noise、final，保持两阶段教学清晰。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 推荐学习定位：它适合作为“几何表达混合 + 风格化后处理”的核心样本，前置知识包括 SDF raymarch、DDA 体素遍历、屏幕空间梯度和 hatch 图案。
 - 两阶段拆解：Buffer A 讲同一 `distTor` 如何同时派生连续表面和体素占用，Image pass 讲亮度梯度、outline、crosshatch 和纸张噪声。
@@ -90,7 +71,30 @@ Image pass 则完全转成屏幕空间风格化：`getGrad` 从 Buffer A 亮度�
 - 教学对照价值：可以和纯体素、纯 SDF、纯后处理排线并列，让用户理解本例独特处是多种表达在同一画面中互相服务。
 - 前端展示建议：做成上下分区学习页，上半区显示几何命中类型和法线，下半区显示 Image pass 的排线叠加链路。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 同一距离场可同时用于连续 raymarch 和体素占用测试，形成混合材质。
+- `stepAny` 这类统一命中接口可以让阴影/AO 同时兼容两种几何表达。
+- 后处理排线不必知道 3D 几何，只需要亮度、梯度和随机纹理。
+- 多层不同尺度 outline 能模拟手绘描边的不均匀感。
+
+### 局限
+
+- 真实 AO 采样较贵，复杂场景需要控制采样数。
+- 排线来自屏幕空间，物体移动时可能出现贴屏感。
+- 体素和连续 SDF 的边界关系依赖参数微调。
+
+### 二次复查记录
+
+这条应放进“混合表达与风格化后处理：连续 SDF、体素 DDA 与 crosshatch”章节。Buffer A 的同一个 `distTor` 距离场被两套方式消费：连续 `march` 得到光滑 torus，`checkSolid` 在体素中心采样同一距离场，`gridStep` 以 `GRID=.05` 做体素 DDA，得到块状版本。
+
+`stepAny` 是统一接口。它先走体素路径，再把 `distGradX` 改为不同值走连续 SDF 路径，最后按命中距离返回背景、光滑命中或体素命中。阴影、AO 和主可见性都调用这个接口，因此两种几何表达能共用照明管线，而不是两套完全分离的 renderer。
+
+Image pass 则完全转成屏幕空间风格化：`getGrad` 从 Buffer A 亮度估计轮廓，几层 outline 按梯度压暗，5 个方向的 hatch pattern 按亮度阈值逐层启用，再叠纸张噪声和 vignette。手册中应强调“几何混合”和“图像风格化”是两个阶段。
+
+### 质量审计记录
 
 审计结论：这是 CC BY-NC-SA 3.0 授权的混合几何与风格化后处理案例。它的核心是同一 SDF 同时被连续 raymarch 和体素 DDA 消费，再由 Image pass 转成 crosshatch 手绘风格。
 

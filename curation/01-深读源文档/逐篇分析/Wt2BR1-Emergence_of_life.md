@@ -10,52 +10,23 @@ render_sample: artifacts/render-samples/Wt2BR1-Emergence_of_life.png
 deep_status: reviewed_visual_and_code_emergent_life_particle_slime_fluid
 ```
 
-## 视觉判断
+## 简介
+
+一个粒子-流体-黏菌混合的多 buffer 生命涌现模拟。它把位置、速度和质量打包在纹理中，先保守搬运密度，再用压力梯度与 slime-mold 感知力更新速度，随后平滑密度并平流颜色，最终把密度场映射成蓝色有机纹理。
+
+## 视觉理解
 
 截图是蓝色细胞/纹理状图案，斜向出现许多分叉和波纹，局部有黄绿色高亮，像反应扩散、黏菌路径和浅水高度场混在一起。它不是静态纹理，而是多 buffer 模拟的某个时间截面。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 Common + Buffer A/B/C/D + Image 的状态模拟。Common 定义数据打包：把二维 offset/velocity 用 `PACK/UNPACK` 编进 float，从而在纹理通道中存局部位置 `X`、速度 `V` 和质量/密度 `M`。Buffer A 做保守质量搬运：对邻域内上一帧粒子分布积分，计算落入当前像素的质量、中心和速度，并把密度向目标值归一化。空格可重置初始条件。
 
 Buffer B 计算动力：压力梯度来自邻近密度，速度场可算 div/curl；同时以当前速度方向为中心发散出 slime mold sensors，从 Buffer C 的平滑密度/速度中采样，并添加转向力。Buffer C 对 A 的状态做高斯平滑，输出平滑速度和密度。Buffer D 负责颜色/场的 normal advection，根据速度回溯采样上一帧颜色。Image 默认不是 3D heightmap，而是直接用密度 `r` 的三次方进入 `sin(vec4(1,2,3,4)*25*r^3)` 上色。
 
-## 重写简介
-
-一个粒子-流体-黏菌混合的多 buffer 生命涌现模拟。它把位置、速度和质量打包在纹理中，先保守搬运密度，再用压力梯度与 slime-mold 感知力更新速度，随后平滑密度并平流颜色，最终把密度场映射成蓝色有机纹理。
-
-## 可复用技巧
-
-- 复杂 2D 模拟可以把 position offset、velocity 和 mass 打包在 RGBA texture 中循环更新。
-- 保守搬运时从邻域反向收集“会落入当前像素的质量”，比直接前向写入更适合 fragment shader。
-- slime mold sensors 与压力/流体项混合，会产生比单一 CA 更有生命感的分叉纹理。
-
-## 局限
-
-- 参数很多，稳定性和视觉结果高度依赖分辨率、帧数和反馈初始化。
-- 未见明确授权条款，先作为个人理解和技术索引资料保留。
-
-## 二次复查记录
-
-复查日期：2026-07-03
-
-已按源码再次确认：这条是粒子搬运、SPH-like 压力项、slime mold sensor 和颜色 advection 混合的多 buffer 生命涌现模拟。它不是单纯 reaction diffusion，也不是纯 CA；知识库里应归到“流体/黏菌/粒子状态打包”的交叉案例。
-
-补充源码依据：
-
-- Common 的 `PACK/UNPACK`、`ENCODE/DECODE` 把二维 offset/velocity 打进 float，说明它在普通 RGBA buffer 里模拟结构化状态。
-- Buffer A 反向收集邻域分布落入当前像素的质量，做保守搬运和 `density_target` 归一化。
-- Buffer B 读取四邻域压力梯度、div/curl，并按 `sense_num=12` 的扇形 sensor 从 Buffer C 采样，加入 slime-mold 转向力。
-- Buffer C 平滑密度和速度；Buffer D 根据速度回溯采样颜色场，Space 会重置。
-- Image 默认用密度 `r` 的三次方进入正弦调色；源码里也保留了 heightmap/3D 展示分支。
-
-学习价值：
-
-- 很适合讲解“fragment shader 如何实现保守搬运”。
-- `PACK/UNPACK` 是本库后续做 shader 状态数据库时值得重点索引的技巧。
-- 这条的视觉结果强依赖时间演化，单帧截图只能当作状态样本。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积。难度 5，定位：进阶样本。
 
@@ -81,7 +52,40 @@ Buffer B 计算动力：压力梯度来自邻近密度，速度场可算 div/cur
 - 做时间演化队列。初始化、10/50/200/1000 帧、Space reset 后状态和密度调色并排，强调它是反馈模拟而非静态纹理。
 - 前端展示建议：提供 packed-state decoder、conservative-gather visualizer、force-term toggles、sensor fan viewer、settle/reset timeline 和“多 buffer 状态系统非单帧材质”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 复杂 2D 模拟可以把 position offset、velocity 和 mass 打包在 RGBA texture 中循环更新。
+- 保守搬运时从邻域反向收集“会落入当前像素的质量”，比直接前向写入更适合 fragment shader。
+- slime mold sensors 与压力/流体项混合，会产生比单一 CA 更有生命感的分叉纹理。
+
+### 局限
+
+- 参数很多，稳定性和视觉结果高度依赖分辨率、帧数和反馈初始化。
+- 未见明确授权条款，先作为个人理解和技术索引资料保留。
+
+### 二次复查记录
+
+复查日期：2026-07-03
+
+已按源码再次确认：这条是粒子搬运、SPH-like 压力项、slime mold sensor 和颜色 advection 混合的多 buffer 生命涌现模拟。它不是单纯 reaction diffusion，也不是纯 CA；知识库里应归到“流体/黏菌/粒子状态打包”的交叉案例。
+
+补充源码依据：
+
+- Common 的 `PACK/UNPACK`、`ENCODE/DECODE` 把二维 offset/velocity 打进 float，说明它在普通 RGBA buffer 里模拟结构化状态。
+- Buffer A 反向收集邻域分布落入当前像素的质量，做保守搬运和 `density_target` 归一化。
+- Buffer B 读取四邻域压力梯度、div/curl，并按 `sense_num=12` 的扇形 sensor 从 Buffer C 采样，加入 slime-mold 转向力。
+- Buffer C 平滑密度和速度；Buffer D 根据速度回溯采样颜色场，Space 会重置。
+- Image 默认用密度 `r` 的三次方进入正弦调色；源码里也保留了 heightmap/3D 展示分支。
+
+学习价值：
+
+- 很适合讲解“fragment shader 如何实现保守搬运”。
+- `PACK/UNPACK` 是本库后续做 shader 状态数据库时值得重点索引的技巧。
+- 这条的视觉结果强依赖时间演化，单帧截图只能当作状态样本。
+
+### 质量审计记录
 
 - 审计日期：2026-07-08
 - 本地样张和源码一致：样张是蓝色浮雕状群体纹理，带黄绿色局部高亮和斜向分叉；它更像粒子/流体/黏菌反馈模拟的一个时间截面，不是静态噪声贴图。

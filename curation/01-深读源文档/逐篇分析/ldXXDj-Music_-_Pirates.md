@@ -10,44 +10,23 @@ render_sample: artifacts/render-samples/ldXXDj-Music_-_Pirates.png
 deep_status: reviewed_visual_and_code_sound_pass_program_music_pirates_quality
 ```
 
-## 视觉判断
+## 简介
+
+一个以程序音乐为核心的 shader。图像部分绘制月夜海面作为背景，声音部分用紧凑的 duration 宏和两个多声音轨合成 Pirates 风格旋律。适合学习 Shadertoy Sound pass、紧凑乐谱编码、多声部程序编曲和音乐可视背景搭配。
+
+## 视觉理解
 
 本地截图可信。画面是月光下的海面：大月亮、低角度海浪、高光反射和细小雪/水花粒子。视觉很完整，但这个 shader 的真正亮点在 Sound pass。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 Image pass 只有 73 行，用 fbm 生成海面反射/天空/月亮，作为音乐可视背景。Sound pass 278 行，作者说明这是比 Mario shader 更紧凑的音乐编排策略，支持同一 channel 内 polyphony。
 
 `instrument(freq,time)` 合成主音色；`doChannel1`、`doChannel2` 用宏 `D(a)` 累加时间片，把大量 note duration 压缩成紧凑序列。每个音符触发时把对应频率传给 instrument，再由 `mainSound` 以左右声道不同权重混合两个 channel。
 
-## 重写简介
-
-一个以程序音乐为核心的 shader。图像部分绘制月夜海面作为背景，声音部分用紧凑的 duration 宏和两个多声音轨合成 Pirates 风格旋律。适合学习 Shadertoy Sound pass、紧凑乐谱编码、多声部程序编曲和音乐可视背景搭配。
-
-## 可复用技巧
-
-- Sound pass 可以用 duration 累加宏压缩长乐谱。
-- 图像不必复杂，简单月夜海面足够承载音乐主题。
-- 多 channel 通过左右声道不同权重混合，可以营造空间感。
-- 用 fbm 月面/海面反射能快速做出“海盗/航海”氛围。
-
-## 局限
-
-- 音符序列硬编码，可编辑性弱。
-- 图像和音乐耦合较浅，视觉不随音符结构明显变化。
-- 主要价值在音乐编码，不应只按“海面 shader”分类。
-
-## 二次复查记录
-
-- 复查日期：2026-07-03
-- 入库理由：高优先级，原因包括复杂技术、媒体运行时审计和 Top 200 深读；需要明确这是本地 Sound pass 程序音乐，不是外部音乐流缺口。
-- Pass / 状态结构：Image pass 读取两张 texture，绘制月夜海面、天空和月亮；Sound pass 无输入，`mainSound()` 直接合成左右声道。没有 buffer、模型、视频、musicstream 或 volume。
-- 核心算法：`instrument(freq,time)` 生成主音色；`mainSound()` 以不同左右权重混合 `doChannel1()` 与 `doChannel2()`。宏 `D(a)` 通过累加 duration 压缩乐谱时间片，同一个 channel 内允许多个音符在同一时间段叠加，形成更紧凑的 polyphony。
-- 资源判断：音频完全由 `sound.glsl` 生成，当前工程支持 Sound pass 时可以本地发声；这不是爬虫没拉到音乐资源。Image 只是音乐主题背景。
-- 预览边界：静态截图只能证明海面背景，无法体现核心程序音乐；前端若要学习本条，应该展示 Sound pass 源码、播放/导出音频和 waveform/谱面摘要。
-- 知识库用途：适合作为“Shadertoy Sound pass 编曲”“duration 宏压缩乐谱”“polyphonic procedural music”“视觉背景与程序音乐分离”的案例。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制。辅助关联：水体与海面。难度 4，定位：案例样本。
 
@@ -74,7 +53,7 @@ Image pass 只有 73 行，用 fbm 生成海面反射/天空/月亮，作为音�
 - 第十阶段做音画同步表。把当前小节、旋律触发、低音触发、鼓点触发和画面事件画成时间轴，帮助理解 Sound pass 与 Image pass 共用时间而不是互相采样。
 - 第十一阶段测试播放约束。记录浏览器手势启动、采样率差异、导出音频长度和循环边界，避免前端只给静态截图导致声音类 shader 价值消失。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 学习入口应明确写成“Sound pass 程序编曲”。静态月夜海面只是主题背景，真正的学习对象是 `sound.glsl` 中的音色函数、duration 宏、双声部扫描和左右声道混合。
 - 前端必须给声音类 shader 单独的展示方式。建议提供播放按钮、生成 waveform、频谱图、小节时间轴、当前 note 表和左右声道电平，否则用户只能看到海面截图，无法理解本条为什么重要。
@@ -82,7 +61,32 @@ Image pass 只有 73 行，用 fbm 生成海面反射/天空/月亮，作为音�
 - 可交互参数建议包括 tempo/time scale、channel1 solo、channel2 solo、左右声道权重、instrument envelope、音色谐波强度和背景海面开关。solo 声部是理解旋律/伴奏关系的关键。
 - 前端展示建议：详情页把 Sound pass 放在首屏重点位置，使用“谱面时间轴 + waveform + 海面背景”三栏结构；播放时高亮当前小节和正在触发的音符，并允许导出一段短音频预览。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- Sound pass 可以用 duration 累加宏压缩长乐谱。
+- 图像不必复杂，简单月夜海面足够承载音乐主题。
+- 多 channel 通过左右声道不同权重混合，可以营造空间感。
+- 用 fbm 月面/海面反射能快速做出“海盗/航海”氛围。
+
+### 局限
+
+- 音符序列硬编码，可编辑性弱。
+- 图像和音乐耦合较浅，视觉不随音符结构明显变化。
+- 主要价值在音乐编码，不应只按“海面 shader”分类。
+
+### 二次复查记录
+
+- 复查日期：2026-07-03
+- 入库理由：高优先级，原因包括复杂技术、媒体运行时审计和 Top 200 深读；需要明确这是本地 Sound pass 程序音乐，不是外部音乐流缺口。
+- Pass / 状态结构：Image pass 读取两张 texture，绘制月夜海面、天空和月亮；Sound pass 无输入，`mainSound()` 直接合成左右声道。没有 buffer、模型、视频、musicstream 或 volume。
+- 核心算法：`instrument(freq,time)` 生成主音色；`mainSound()` 以不同左右权重混合 `doChannel1()` 与 `doChannel2()`。宏 `D(a)` 通过累加 duration 压缩乐谱时间片，同一个 channel 内允许多个音符在同一时间段叠加，形成更紧凑的 polyphony。
+- 资源判断：音频完全由 `sound.glsl` 生成，当前工程支持 Sound pass 时可以本地发声；这不是爬虫没拉到音乐资源。Image 只是音乐主题背景。
+- 预览边界：静态截图只能证明海面背景，无法体现核心程序音乐；前端若要学习本条，应该展示 Sound pass 源码、播放/导出音频和 waveform/谱面摘要。
+- 知识库用途：适合作为“Shadertoy Sound pass 编曲”“duration 宏压缩乐谱”“polyphonic procedural music”“视觉背景与程序音乐分离”的案例。
+
+### 质量审计记录
 
 本轮复核把它稳定归入“Sound pass 程序音乐”，而不是海面自然渲染。样张的月夜海面质量很高，但 Image pass 只是短小的主题背景；源码核心是 `sound.glsl` 里的 `instrument()`、`doChannel1()`、`doChannel2()` 和 `mainSound()`。
 

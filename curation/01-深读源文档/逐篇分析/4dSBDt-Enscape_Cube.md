@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/4dSBDt-Enscape_Cube.png
 deep_status: reviewed_visual_and_code_ocean_cloud_cube_taa_preview_gap
 ```
 
-## 视觉判断
+## 简介
+
+一个海面体积云与漂浮立方体的综合渲染器。它把程序海浪、体积云散射、天空反射、菲涅尔水面、SDF 立方体、水下折射、泡沫、bloom、ACES 和 TAA 组合起来，目标是表现一个在海面上漂浮并被云天环境反射的 Enscape logo 场景。学习价值在于“如何把多个成熟技术块接成一个统一的户外渲染画面”，而不是某个孤立公式。
+
+## 视觉理解
 
 缩略图是一张完成度很高的海面渲染：近景是粗糙起伏的蓝灰海浪，中景有一个黄色 Enscape 立方体 logo 浮在水面上，立方体下方和周围有橙色反射/折射，远处地平线接体积云和亮蓝天空。它的重点不是单独的海面或云，而是“海水、云天、漂浮物、反射、折射、泡沫、TAA 后处理”一起组成可信户外渲染器。
 
 本地截图是黑屏，渲染日志出现 `textureLod` 重载相关编译错误，因此当前图不能代表原效果。源码注释也提到某些 Chrome/WebGL 环境有编译问题；这个作品还依赖 volume 纹理、多个 buffer 和 TAA 高频反馈，离线预览必须先解决兼容性。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是多 pass 工程型 shader。Buffer A 是主场景，包含云、海水、天空、立方体、反射和水面相互作用。`clouds` 使用 weather/noise 纹理建云密度：先用大尺度 weather map 决定云团覆盖，再用 3D fbm 切出云边；`skyRay` 沿大气层 raymarch 云并用 `lightRay` 从采样点朝太阳方向估计透射光，phase function 使用作者拟合的云散射曲线。
 
@@ -27,11 +33,7 @@ deep_status: reviewed_visual_and_code_ocean_cloud_cube_taa_preview_gap
 
 后处理也很工程化。Buffer B 做随机圆盘 bloom、ACES tonemap 和轻微自动曝光。Buffer C 做 Marco Salvi 风格的 TAA：把当前帧和历史帧转到 YCoCg，用邻域均值/方差 clamp 历史，再 0.95 混合。Image pass 只做最终色差和 vignette。整条链路接近真实实时渲染器的分层思路。
 
-## 重写简介
-
-一个海面体积云与漂浮立方体的综合渲染器。它把程序海浪、体积云散射、天空反射、菲涅尔水面、SDF 立方体、水下折射、泡沫、bloom、ACES 和 TAA 组合起来，目标是表现一个在海面上漂浮并被云天环境反射的 Enscape logo 场景。学习价值在于“如何把多个成熟技术块接成一个统一的户外渲染画面”，而不是某个孤立公式。
-
-## 教学拆解
+### 教学拆解
 
 ### 1. 主场景先分成天空、海面、物体三条 ray 路径
 
@@ -57,32 +59,7 @@ Buffer A 的主函数先判断 ray 是否看天空、是否命中 cube、是否�
 
 Buffer B 做 bloom / ACES / exposure，Image 做色差 / vignette。主渲染不直接管这些显示风格，因此调试时可以先关后处理看 Buffer A，再逐层打开。对知识库前端来说，最好提供 Buffer A、Buffer B、Buffer C 和 Image 四层预览。
 
-## 可复用技巧
-
-- 水面反射可以在 `skyRay` 和 SDF 场景之间切换，得到环境与物体共同反射。
-- 浮体姿态可由局部水面高度采样估算，不必模拟刚体。
-- 体积云、海面、物体、后处理按 pass/函数分层，能让大型 shader 保持可调试。
-- YCoCg + 邻域方差 clamp 是 TAA 中常见的历史限制方法。
-- 前端复查大型 shader 时应允许查看中间 buffer，而不是只看最终 Image。
-
-## 局限
-
-- 当前本地 WebGL 编译失败，需要兼容 `textureLod` / volume 纹理 后再复核截图。
-- 代码量大且混用多来源技术，适合拆分成云、水、反射、TAA 子文档。
-- 作者注释也提到某些 Chrome 环境有编译问题。
-- 这不是通用海洋物理模拟；海浪、浮体和泡沫都服务于固定镜头的可信表现。
-- TAA 对帧率和历史稳定性敏感，批量截图单帧不一定能展示最终质量。
-
-## 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：Top 200 复查候选；体积云、海面、TAA、bloom 和 `textureLod`/volume 输入都让本地单帧容易失败。
-- Pass / 状态结构：Buffer A 是主渲染器，包含 `clouds`/`skyRay`/`lightRay` 体积云、`sea_octave`/`mapWater`/`heightMapTracing` 海面、`renderCube` 漂浮立方体和水面反射；Buffer B 做 bloom、ACES 和自动曝光；Buffer C 做 YCoCg clamp TAA；Image 做色差和 vignette。
-- 资源判断：没有传统模型资源；Enscape cube 是 SDF 组合立方体，外部依赖主要是 weather/noise 纹理和 volume 噪声。
-- 预览边界：黑屏与源码注释里的 Chrome 编译问题一致，优先看 `textureLod` 重载、volume 纹理 和 Buffer A 是否能独立出图。
-- 教学定位：放入“综合自然渲染 / 海面反射折射 / 体积云 / 工程后处理链”章节；后续先禁用后处理只渲染 Buffer A，再分别输出云层、海面、cube 反射路径。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：水体与海面、云、雾、烟与体积积分、反射、折射、Fresnel 与玻璃/水/晶体。难度 5，定位：综合案例。
 
@@ -111,7 +88,34 @@ Buffer B 做 bloom / ACES / exposure，Image 做色差 / vignette。主渲染不
 - 做运行风险诊断页。记录 `textureLod`、volume/噪声资源、Buffer A 单独出图、TAA 历史帧和黑屏编译问题的排查顺序，避免只用最终 Image 判断作品。
 - 前端展示建议：提供 pass-graph viewer、Buffer A/B/C/Image previews、cloud/sea/cube path toggles、floating-cube water-coupling inspector、TAA history clamp debug、compile-risk badge 和“综合自然渲染工程非单一海面 shader”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 水面反射可以在 `skyRay` 和 SDF 场景之间切换，得到环境与物体共同反射。
+- 浮体姿态可由局部水面高度采样估算，不必模拟刚体。
+- 体积云、海面、物体、后处理按 pass/函数分层，能让大型 shader 保持可调试。
+- YCoCg + 邻域方差 clamp 是 TAA 中常见的历史限制方法。
+- 前端复查大型 shader 时应允许查看中间 buffer，而不是只看最终 Image。
+
+### 局限
+
+- 当前本地 WebGL 编译失败，需要兼容 `textureLod` / volume 纹理 后再复核截图。
+- 代码量大且混用多来源技术，适合拆分成云、水、反射、TAA 子文档。
+- 作者注释也提到某些 Chrome 环境有编译问题。
+- 这不是通用海洋物理模拟；海浪、浮体和泡沫都服务于固定镜头的可信表现。
+- TAA 对帧率和历史稳定性敏感，批量截图单帧不一定能展示最终质量。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：Top 200 复查候选；体积云、海面、TAA、bloom 和 `textureLod`/volume 输入都让本地单帧容易失败。
+- Pass / 状态结构：Buffer A 是主渲染器，包含 `clouds`/`skyRay`/`lightRay` 体积云、`sea_octave`/`mapWater`/`heightMapTracing` 海面、`renderCube` 漂浮立方体和水面反射；Buffer B 做 bloom、ACES 和自动曝光；Buffer C 做 YCoCg clamp TAA；Image 做色差和 vignette。
+- 资源判断：没有传统模型资源；Enscape cube 是 SDF 组合立方体，外部依赖主要是 weather/noise 纹理和 volume 噪声。
+- 预览边界：黑屏与源码注释里的 Chrome 编译问题一致，优先看 `textureLod` 重载、volume 纹理 和 Buffer A 是否能独立出图。
+- 教学定位：放入“综合自然渲染 / 海面反射折射 / 体积云 / 工程后处理链”章节；后续先禁用后处理只渲染 Buffer A，再分别输出云层、海面、cube 反射路径。
+
+### 质量审计记录
 
 本条不适合作为单一“天空大气散射”分类。画面主体是海面、体积云和漂浮 Enscape 立方体的综合场景，学习路线应放在“完整作品组织/综合自然渲染”作为 capstone；视觉筛选主类更接近“海面_海浪”，辅助为云层、大气散射、反射折射、后处理 TAA。
 

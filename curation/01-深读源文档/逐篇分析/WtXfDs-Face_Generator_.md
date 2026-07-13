@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/WtXfDs-Face_Generator_.png
 deep_status: reviewed_visual_and_code_mit
 ```
 
-## 视觉判断
+## 简介
+
+一个把小型 FFHQ 生成器完整写进 GLSL 的 shader。它用多 pass 纹理保存中间特征图，将 32 维潜变量经过 dense、三层上采样卷积和 1x1 RGB 卷积，生成一格格 32x32 人脸。
+
+## 视觉理解
 
 截图是一组 32x32 风格的人脸缩略图网格。每个格子的人脸不同，五官和肤色有变化，但分辨率很低，带有生成网络小模型的模糊和块状特征。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 多 pass，MIT。Image 注释直接说明这是训练在 FFHQ downsampled 到 32x32 上的 generator。网络结构是：32 维正态潜变量，dense 到 64，reshape 为 4x4x4，然后三次 2x upscale + 3x3 conv + leaky ReLU，最后 1x1 conv 输出 RGB。
 
@@ -26,36 +32,13 @@ Buffer C 对 Buffer B 做第一层 2x 上采样卷积，层级从 4x4 到 8x8。
 
 最终 `fragCoord.y = iResolution.y - fragCoord.y` 翻转 y 轴，超出有效 tile 的区域输出灰色背景。由于每个 tile 的潜变量由 `g_coord` 和时间生成，画面会形成一整屏随时间缓慢变化的随机脸。
 
-## 重写简介
-
-一个把小型 FFHQ 生成器完整写进 GLSL 的 shader。它用多 pass 纹理保存中间特征图，将 32 维潜变量经过 dense、三层上采样卷积和 1x1 RGB 卷积，生成一格格 32x32 人脸。
-
-## 可复用技巧
-
-- 小神经网络可以拆成多个 buffer pass，把每层特征图写进纹理再给下一层读取。
-- `skip` 式 tile 管理能在同一屏同时运行许多独立 latent sample。
-- 用逆误差函数把 hash 均匀随机数近似映射到正态分布，适合 shader 内生成 latent。
-
-## 局限
-
-- 输出只有 32x32，人脸细节主要靠训练权重先验，放大后会明显模糊。
-- 权重大量内嵌在 GLSL 常量数组中，可读性和手工维护成本都很高。
-
-## 二次复查记录
-
-这条应放进“Shader 内神经网络推理：多 pass 特征图、卷积权重与 latent 采样”章节。它是真正把一个小型生成器搬进 GLSL：Common 里有 `conv2d`、tile 管理、逆误差函数和所有权重；Buffer B/C/D/Image 分别承担 dense、8x8 conv、16x16 conv、32x32 conv 与最终 RGB 输出。
-
-Buffer B 的教学价值很高。`gaussian_rand` 用 hash 生成均匀随机，再通过 `inv_error_function` 近似正态潜变量；每个 tile 由 `g_coord` 拥有独立 latent，`l_coord` 决定该 tile 内部 4x4 特征位置。随后 dense 权重把 32 维 z 映射到 4x4x4 特征图，并通过 leaky ReLU 激活。
-
-后续 pass 用 `_skip/skip` 保持一屏多张脸的 tile 排布，`conv2d` 从前一层纹理读取 3x3 邻域并输出 4 通道特征，Image pass 再做最后的 1x1 `to_rgb`。手册中应把它作为“GPU shader 也能做小型神经网络推理”的系统案例，同时明确它是低分辨率模型展示，不是实时高质量人脸生成器。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 标签建议：neural shader、multi-pass inference、latent vector、conv2d、FFHQ 32x32、embedded weights、MIT。
 - 手册中建议画出 `z -> dense -> 8x8 -> 16x16 -> 32x32 -> RGB` 的 pass 图。
 - 前端可标注“多 pass + 大量权重常量”，用于解释加载和源码阅读成本。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积。辅助关联：纹理、Cubemap、视频与外部媒体、性能、压缩表达、Code Golf 与 Demoscene 技巧。难度 5，定位：参考样本。
 
@@ -80,7 +63,28 @@ Buffer B 的教学价值很高。`gaussian_rand` 用 hash 生成均匀随机，�
 - 记录这个方案与现代模型部署的差异：低分辨率、权重常量巨大、无训练过程、无批处理调度、只做小型推理演示。
 - 在前端标注“多 pass + 大量硬编码权重 + 低分辨率推理”，帮助阅读者预期源码体积、加载成本和可维护性；MIT 授权信息保留。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 小神经网络可以拆成多个 buffer pass，把每层特征图写进纹理再给下一层读取。
+- `skip` 式 tile 管理能在同一屏同时运行许多独立 latent sample。
+- 用逆误差函数把 hash 均匀随机数近似映射到正态分布，适合 shader 内生成 latent。
+
+### 局限
+
+- 输出只有 32x32，人脸细节主要靠训练权重先验，放大后会明显模糊。
+- 权重大量内嵌在 GLSL 常量数组中，可读性和手工维护成本都很高。
+
+### 二次复查记录
+
+这条应放进“Shader 内神经网络推理：多 pass 特征图、卷积权重与 latent 采样”章节。它是真正把一个小型生成器搬进 GLSL：Common 里有 `conv2d`、tile 管理、逆误差函数和所有权重；Buffer B/C/D/Image 分别承担 dense、8x8 conv、16x16 conv、32x32 conv 与最终 RGB 输出。
+
+Buffer B 的教学价值很高。`gaussian_rand` 用 hash 生成均匀随机，再通过 `inv_error_function` 近似正态潜变量；每个 tile 由 `g_coord` 拥有独立 latent，`l_coord` 决定该 tile 内部 4x4 特征位置。随后 dense 权重把 32 维 z 映射到 4x4x4 特征图，并通过 leaky ReLU 激活。
+
+后续 pass 用 `_skip/skip` 保持一屏多张脸的 tile 排布，`conv2d` 从前一层纹理读取 3x3 邻域并输出 4 通道特征，Image pass 再做最后的 1x1 `to_rgb`。手册中应把它作为“GPU shader 也能做小型神经网络推理”的系统案例，同时明确它是低分辨率模型展示，不是实时高质量人脸生成器。
+
+### 质量审计记录
 
 审计结论：这是 MIT 授权的 shader 内神经网络推理案例，真正把一个低分辨率人脸 generator 拆成多 pass 运行。它应归入系统/多 pass/神经网络推理，而不是普通程序纹理。
 

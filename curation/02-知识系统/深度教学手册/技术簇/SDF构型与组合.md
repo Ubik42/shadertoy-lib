@@ -1,6 +1,6 @@
 # 技术簇：SDF 基元、布尔组合与 Raymarching
 
-[返回技术簇目录](README.md)
+[返回技术簇目录](说明.md)
 
 对应章节：[SDF 基元、布尔组合与 Raymarching](../02-程序几何/02-SDF基元组合与Raymarching.md)
 

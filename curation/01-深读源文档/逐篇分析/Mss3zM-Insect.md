@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/Mss3zM-Insect.png
 deep_status: reviewed_code_preview_failed_restricted_quality_audited
 ```
 
-## 视觉判断
+## 简介
+
+一个固定输入纹理驱动的程序化昆虫动画。它用路径函数移动身体，用两段 IK 解出六条腿的脚点和膝部，再把 ellipsoid 身体、眼睛和分段腿的 SDF 平滑合并，配合地形高度场、纹理 bump、软阴影和跟随相机表现一只在地面上行走的生物。
+
+## 视觉理解
 
 历史本地截图是黑屏，渲染日志显示 `texture(...)` 重载不匹配。源码使用多个 texture/volume 输入；当前索引层已经能识别这些输入类型，但这张旧截图不能判断原作视觉，仍需要重新跑实际渲染确认。源码说明它是一个“活物动画”练习，应该表现一只在地形上移动的昆虫/怪物。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 源码明确声明作者保留全部版权，不能分发、不能用于商业或非商业产品，也不能用于训练 AI 模型。这里的整理只作为本地个人理解，不进入训练语料。
 
@@ -22,31 +28,7 @@ deep_status: reviewed_code_preview_failed_restricted_quality_audited
 
 `sdMonster` 把身体建成 ellipsoid，眼睛用负形状抠出/单独材质，腿由两段 `sdSegmentH` 组成并与身体 smooth union。命中后按材质区分眼、身体、地形。身体材质使用噪声和 texture bump，地形使用 `textureGrad` 做带导数的过滤采样；光照包含太阳方向、软阴影、back light、Fresnel、specular、雾和暗角。相机跟随怪物中心并加轻微 shake 和 barrel distortion。
 
-## 重写简介
-
-一个固定输入纹理驱动的程序化昆虫动画。它用路径函数移动身体，用两段 IK 解出六条腿的脚点和膝部，再把 ellipsoid 身体、眼睛和分段腿的 SDF 平滑合并，配合地形高度场、纹理 bump、软阴影和跟随相机表现一只在地面上行走的生物。
-
-## 可复用技巧
-
-- 无状态生物动画可以每帧由时间相位直接解出身体、脚点和 IK，不必保存骨骼状态。
-- SDF 腿部适合用两段 capsule/segment 与主体 smooth union。
-- `textureGrad` 对地面纹理过滤很关键，能减少跟随镜头时的闪烁。
-
-## 局限
-
-- 历史本地预览失败，需要用当前 viewer 重新验证 texture、textureGrad、textureLod 与 volume 采样组合。
-- 版权限制极强，不能作为训练数据或可复用素材；这里只记录个人学习理解。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括旧预览失败、volume 输入和 restricted 权限风险；静态能力为 `complete`，但运行时仍需重渲染确认。
-- Pass / 输入：单 Image pass；`iChannel0`、`iChannel1`、`iChannel2` 是 2D texture，`iChannel3` 是 volume 纹理。未发现 mesh/model 资源。
-- 源码确认：`path()` 给身体中心轨迹；每帧按时间相位更新 6 个脚点，`solve()` 做两段腿 IK；`sdMonster()` 用 ellipsoid 身体、负形状眼部、两段 `sdSegmentH` 腿和 smooth union 组成生物 SDF；地形使用纹理高度场，材质用 `textureGrad` 做过滤采样。
-- 复用边界：这条只记录“无状态生物动画 + IK + SDF 角色”的方法论；受限源码不进入训练或可复用代码库。
-- 教学补充：如果重渲染仍失败，先定位是哪一个 `texture*` overload 没被本地 transpile/GLSL 版本支持，再临时关闭 volume 采样验证 SDF 生物本体。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、大型场景组织、材质 ID、模块化与镜头。难度 5，定位：进阶样本。
 
@@ -76,7 +58,29 @@ deep_status: reviewed_code_preview_failed_restricted_quality_audited
 - 做受限预览诊断。关闭 volume、关闭 textureGrad、替换低频噪声纹理、固定地形四种模式，定位本地黑屏/overload 问题来自资源还是角色主体。
 - 前端展示建议：提供 restricted banner、Monster data diagram、gait timeline、IK skeleton、SDF part masks、preview fallback modes 和源码不复用提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 无状态生物动画可以每帧由时间相位直接解出身体、脚点和 IK，不必保存骨骼状态。
+- SDF 腿部适合用两段 capsule/segment 与主体 smooth union。
+- `textureGrad` 对地面纹理过滤很关键，能减少跟随镜头时的闪烁。
+
+### 局限
+
+- 历史本地预览失败，需要用当前 viewer 重新验证 texture、textureGrad、textureLod 与 volume 采样组合。
+- 版权限制极强，不能作为训练数据或可复用素材；这里只记录个人学习理解。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括旧预览失败、volume 输入和 restricted 权限风险；静态能力为 `complete`，但运行时仍需重渲染确认。
+- Pass / 输入：单 Image pass；`iChannel0`、`iChannel1`、`iChannel2` 是 2D texture，`iChannel3` 是 volume 纹理。未发现 mesh/model 资源。
+- 源码确认：`path()` 给身体中心轨迹；每帧按时间相位更新 6 个脚点，`solve()` 做两段腿 IK；`sdMonster()` 用 ellipsoid 身体、负形状眼部、两段 `sdSegmentH` 腿和 smooth union 组成生物 SDF；地形使用纹理高度场，材质用 `textureGrad` 做过滤采样。
+- 复用边界：这条只记录“无状态生物动画 + IK + SDF 角色”的方法论；受限源码不进入训练或可复用代码库。
+- 教学补充：如果重渲染仍失败，先定位是哪一个 `texture*` overload 没被本地 transpile/GLSL 版本支持，再临时关闭 volume 采样验证 SDF 生物本体。
+
+### 质量审计记录
 
 本条的主学习对象是程序化生物角色，而不是地形。地形高度场只是为昆虫行走提供落脚和相机参照；真正值得学习的是“无状态生命动画”：身体沿 `path(atime)` 前进，六条腿按时间相位生成脚点，再用两段 IK 解膝关节，最后由 ellipsoid 身体、眼睛负形状和分段腿 SDF 平滑合并成角色。
 

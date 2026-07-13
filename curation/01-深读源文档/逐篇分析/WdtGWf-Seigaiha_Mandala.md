@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+Seigaiha Mandala 是一个纯程序 Seigaiha / mandala 极坐标纹样 shader。`roundPattern` 生成单个青海波鳞片，`ring` 和 `dblRing` 把鳞片排进极角扇区并做半格错位，`autoRing` 随半径增加外圈密度，`mainImage` 用多个时间偏移样本做显式 motion blur。它适合作为装饰纹样、极坐标分区和 premultiplied alpha 混合案例。
+
+## 视觉理解
 
 这是一个纯程序 Seigaiha / mandala 极坐标纹样案例，主体由同心圆鳞片、极角分区、半格错位 ring、premultiplied alpha 和显式 motion blur 组成。它应作为装饰纹样和风格化图案学习，不是太空星云或音频可视化。
 
@@ -19,7 +23,9 @@ deep_status: reviewed_visual_and_code
 
 原始描述线索：A design inspired by scales patterns found on traditional japanese fabric and indian mandala art. It also features motion blur. Best viewed in full screen. Try staring at it for a minute ;)
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构初判为 single image pass，复杂度为 medium。
 
@@ -44,44 +50,7 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 0:musicstream https://soundcloud.com/alvydasm/the-heart-of-reiki-1 | 0:4dfGRr |
 
-## 重写简介
-
-Seigaiha Mandala 是一个纯程序 Seigaiha / mandala 极坐标纹样 shader。`roundPattern` 生成单个青海波鳞片，`ring` 和 `dblRing` 把鳞片排进极角扇区并做半格错位，`autoRing` 随半径增加外圈密度，`mainImage` 用多个时间偏移样本做显式 motion blur。它适合作为装饰纹样、极坐标分区和 premultiplied alpha 混合案例。
-
-## 可复用技巧
-
-- `roundPattern()` 可把同心圆 triangle wave 和 soft mask 组合成青海波鳞片。
-- `ring()` / `dblRing()` 用极角分区和半格错位排布图案，适合 mandala、徽章和装饰布纹。
-- `autoRing()` 让外圈图案数量随半径增加，是做中心到外圈密度渐变的通用方法。
-- `premulMix()` 处理相邻环覆盖关系，比普通 alpha mix 更适合层叠纹样。
-- 多个时间偏移样本可以直接做图案 motion blur，不需要额外 buffer。
-
-## 局限
-
-- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
-
-## 二次复查记录
-
-复查日期：2026-07-03
-
-这是一个纯程序 Seigaiha / mandala 图案 shader，不是太空星云，也不是音频响应。metadata 里挂了 SoundCloud `musicstream`，但源码没有采样 `iChannel0`、没有 FFT 读取，也没有用 `iChannelTime[0]` 驱动画面；音乐只是页面配乐信息。
-
-源码关键路径：
-
-- `roundPattern()` 用同心圆 triangle wave 和 soft mask 生成单个青海波鳞片。
-- `ring()` 把极角切成扇区，在每个扇区中心放置圆形鳞片。
-- `dblRing()` 用两个半格错位的 ring 叠加，并让奇偶层随时间轻微上下舞动。
-- `autoRing()` 根据半径自动增加鳞片数量，越外圈越密。
-- `fullImage()` 取当前、前一、后一圈做 premultiplied alpha 混合，保证环之间覆盖关系自然。
-- `mainImage()` 对四个略有时间偏移的样本求平均，形成显式 motion blur。
-
-可学习点：
-
-- 极坐标分区 + premultiplied alpha 是做装饰纹样/mandala 的核心结构。
-- 青海波纹样可以由同心圆遮罩和重复扇区构成，不需要贴图。
-- 如果需要做“随音乐呼吸”的版本，可以额外把 ring offset 或时间速度接到音频；原始源码本身没有音频特征输入。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染。辅助关联：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制。难度 3，定位：核心样本。
 
@@ -111,7 +80,42 @@ Seigaiha Mandala 是一个纯程序 Seigaiha / mandala 极坐标纹样 shader。
 - 做 motion blur 成本表：1、2、4、8 个时间样本分别截图，记录边缘柔化、拖影长度和性能。这里的 blur 是显式重采样，不是后处理 smear。
 - 前端学习页建议提供“单鳞片、单 ring、错位双 ring、完整 mandala、motion blur”五级预览，并标注 musicstream 非视觉输入。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- `roundPattern()` 可把同心圆 triangle wave 和 soft mask 组合成青海波鳞片。
+- `ring()` / `dblRing()` 用极角分区和半格错位排布图案，适合 mandala、徽章和装饰布纹。
+- `autoRing()` 让外圈图案数量随半径增加，是做中心到外圈密度渐变的通用方法。
+- `premulMix()` 处理相邻环覆盖关系，比普通 alpha mix 更适合层叠纹样。
+- 多个时间偏移样本可以直接做图案 motion blur，不需要额外 buffer。
+
+### 局限
+
+- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
+
+### 二次复查记录
+
+复查日期：2026-07-03
+
+这是一个纯程序 Seigaiha / mandala 图案 shader，不是太空星云，也不是音频响应。metadata 里挂了 SoundCloud `musicstream`，但源码没有采样 `iChannel0`、没有 FFT 读取，也没有用 `iChannelTime[0]` 驱动画面；音乐只是页面配乐信息。
+
+源码关键路径：
+
+- `roundPattern()` 用同心圆 triangle wave 和 soft mask 生成单个青海波鳞片。
+- `ring()` 把极角切成扇区，在每个扇区中心放置圆形鳞片。
+- `dblRing()` 用两个半格错位的 ring 叠加，并让奇偶层随时间轻微上下舞动。
+- `autoRing()` 根据半径自动增加鳞片数量，越外圈越密。
+- `fullImage()` 取当前、前一、后一圈做 premultiplied alpha 混合，保证环之间覆盖关系自然。
+- `mainImage()` 对四个略有时间偏移的样本求平均，形成显式 motion blur。
+
+可学习点：
+
+- 极坐标分区 + premultiplied alpha 是做装饰纹样/mandala 的核心结构。
+- 青海波纹样可以由同心圆遮罩和重复扇区构成，不需要贴图。
+- 如果需要做“随音乐呼吸”的版本，可以额外把 ring offset 或时间速度接到音频；原始源码本身没有音频特征输入。
+
+### 质量审计记录
 
 审计结论：这是纯程序 Seigaiha / mandala 极坐标纹样案例，应放在 composition.style-illustration / polar ornamental pattern 节点。机器初稿中的太空/音频响应分类应被覆盖；metadata 虽有 musicstream，但源码没有采样音频，音乐只是页面配乐。
 

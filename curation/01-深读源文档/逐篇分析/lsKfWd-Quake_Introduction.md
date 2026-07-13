@@ -11,13 +11,21 @@ render_sample: artifacts/render-samples/lsKfWd-Quake_Introduction.png
 deep_status: reviewed_visual_and_code_quake_shader_engine_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它用多 buffer 模拟小型游戏引擎：Common 提供资源表和状态编码，Buffer A 管理程序纹理、mipmap、输入、碰撞和玩家状态，Buffer B ray trace brush 世界并输出 GBuffer/lightmap，Buffer C 累积 lightmap 与字体/UI 资源，Buffer D 做材质采样、动态效果和体积光，Image pass 合成控制台、HUD、菜单、motion blur、CRT 和最终第一人称画面。
+
+在学习地图里，它不适合当初学者第一个“游戏 shader”，而应作为工程上限案例：当单个 shader 已经需要资源管线、状态机、碰撞、渲染管线和 UI 体系时，多 pass 的职责边界比某个单独函数更重要。
+
+## 视觉理解
 
 缩略图和本地样本显示的是 Quake 1996 introduction 起始区的第一人称画面：中央是双管枪视角，前方是刻着 `QUAKE` 的石质门厅，左右有砖墙、木质屋顶、火把、彩色玻璃、粗糙岩壁和紫色天空。右上角还有 FPS 文字，说明它不是单纯离线截图，而是一个带运行状态的交互 demo。
 
 画面最值得注意的不是“像不像 Quake”这一点，而是它在 Shadertoy 里重建了一个接近小型游戏引擎的结构。墙面、天空、火把、武器、HUD、控制台、菜单、性能图和 motion blur 都来自 shader 内部的程序资源与多 pass 状态，而不是直接加载 Quake 的模型和贴图包。它应当作为“Shadertoy 工程化极限案例”来学习。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是本库里最适合当“多 pass shader 工程课”的条目之一。源码要求 WebGL2，分为 Common、Buffer A、Buffer B、Buffer C、Buffer D 和 Image。它不是把一个 raymarch 场景拆成几个后处理 pass，而是把资源生成、输入状态、玩家物理、地图追踪、lightmap、材质映射、粒子、UI 和最终 present 都塞进 Shadertoy 的 buffer 体系。
 
@@ -33,13 +41,7 @@ Buffer D 是场景材质和动态效果层。它读取 GBuffer，做 UV 映射�
 
 Image pass 是最终 present 和 UI 层。它负责 loading console、id/Quake 风格文字、HUD、菜单、FPS graph、pain blend、motion blur、颜色校正和 CRT 效果。这里的 `iFrameRate`、字体缩放、分辨率适配和调试开关都说明它已经不只是“渲染一张图”，而是在维护一个完整可运行体验。
 
-## 重写简介
-
-一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它用多 buffer 模拟小型游戏引擎：Common 提供资源表和状态编码，Buffer A 管理程序纹理、mipmap、输入、碰撞和玩家状态，Buffer B ray trace brush 世界并输出 GBuffer/lightmap，Buffer C 累积 lightmap 与字体/UI 资源，Buffer D 做材质采样、动态效果和体积光，Image pass 合成控制台、HUD、菜单、motion blur、CRT 和最终第一人称画面。
-
-在学习地图里，它不适合当初学者第一个“游戏 shader”，而应作为工程上限案例：当单个 shader 已经需要资源管线、状态机、碰撞、渲染管线和 UI 体系时，多 pass 的职责边界比某个单独函数更重要。
-
-## 教学拆解
+### 教学拆解
 
 建议按七层阅读：
 
@@ -53,32 +55,7 @@ Image pass 是最终 present 和 UI 层。它负责 loading console、id/Quake �
 
 练习时不要试图一次读完全源码。更有效的方式是先画出 pass 数据流，再单独追一个问题：例如“玩家位置怎么从输入变成相机矩阵”“一块墙面如何从 brush 命中变成 atlas 采样”“lightmap 如何累积到最终颜色”。
 
-## 可复用技巧
-
-- 大型 Shadertoy 游戏可把资源生成、持久状态、几何/GBuffer、光照贴图、后处理 UI 分层到不同 pass。
-- 传统 BSP/brush 思路可以转成 plane 数据和 ray tracing，在无模型数据下重建关卡。
-- 程序 atlas/font/lightmap 能绕过外部纹理限制，但需要大量编码和初始化状态。
-- Buffer 可以被当作小型数据库：固定地址存状态、历史、选项、性能统计和烘焙资源。
-- 复杂交互 shader 要把“渲染帧”和“游戏状态帧”分开思考，菜单暂停、输入滤波、低分辨率加载都属于状态系统问题。
-- 自动预览器应兼容 Shadertoy 常用 uniform；本批新增的 `iFrameRate` 补丁就是为了这类大型旧 shader。
-
-## 局限
-
-- 这是对 Quake 的 tribute/recreation，版权和商用复用边界要单独审查；本地文档只作为技术理解。
-- 代码规模非常大，单篇报告只能概括架构，后续应拆出“brush ray tracing”“lightmap baking”“程序纹理/字体”“Quake 物理”独立文档。
-- 自动截图仍只是启动区静态帧，不能覆盖菜单、战斗、不同 skill hall 和调试视图。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：Top 200 复杂技术样本；虽然 `deep_status=reviewed_visual_and_code` 已有有效截图，但它同时包含 keyboard、五个 pass、lightmap/atlas 历史状态和大型程序资源生成，需要作为旗舰案例二次标注。
-- Pass / 状态结构：Common 定义 atlas、GBuffer、lightmap sample、投影和编码工具；Buffer A 负责程序纹理/atlas mipmap、collision brush、`slide_move`、玩家状态、选项和性能统计；Buffer B 用轴对齐/非轴 brush 数据做 ray tracing 并输出 GBuffer/lightmap；Buffer C 累积 lightmap 和生成 UI texture/font；Buffer D 做 UV/texture mapping、粒子、传送门、动态效果和 GBuffer debug；Image 合成 console、HUD、motion blur、CRT 和最终 present。
-- 资源判断：没有模型资源，也没有传统 Quake 贴图包；地图 brush、材质 atlas、UI 和字体大多编码/生成在 shader 中。唯一外部纹理是蓝噪声类 2D 辅助纹理，不是模型或美术贴图资产。
-- 教学定位：Shadertoy 工程化旗舰案例，重点是多 pass 数据流、资源生成、玩家状态、brush tracing、lightmap 和 UI present 如何协作。
-- 预览边界：截图已能显示启动区，但只是 introduction 起始阶段；战斗、菜单、不同 skill、传送门和 lightmap 收敛质量需要多帧/交互录制。
-- 调试建议：拆成“Quake brush ray tracing”“程序 atlas/mipmap”“shader lightmap baking”“Quake 式碰撞和 `slide_move`”四个专题，并为 Web 查看器增加 Buffer B/C/D 调试视图入口。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例。辅助关联：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体。难度 5，定位：综合案例。
 
@@ -103,7 +80,7 @@ Image pass 是最终 present 和 UI 层。它负责 loading console、id/Quake �
 - 第六阶段拆 present 层。单独分析控制台、HUD、菜单、FPS graph、motion blur、颜色量化和 CRT 包装，理解它为什么像一个小型游戏引擎。
 - 第七阶段写学习路线。从教学角度拆成六个专题笔记：brush tracing、atlas/mipmap、lightmap baking、玩家碰撞、GBuffer present、HUD/console，不要求一次读完整工程。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 学习入口应是“Shadertoy 游戏引擎级工程”。这篇不能按单帧复刻画面学，必须把 Common、Buffer A/B/C/D、Image 的职责和数据流作为第一屏。
 - 前端应提供 runtime 架构图：Common 资源/编码，Buffer A 程序 atlas/mipmap/玩家状态，Buffer B brush GBuffer，Buffer C lightmap/UI 资源，Buffer D 材质与动态效果，Image HUD/console/present。每个 pass 都应能单独预览。
@@ -111,7 +88,34 @@ Image pass 是最终 present 和 UI 层。它负责 loading console、id/Quake �
 - 可交互参数建议包括固定输入回放、菜单/skill 状态跳转、debug view 切换、lightmap warm-up 帧数、motion blur 开关、HUD/console 开关和性能图。预览器应能自动推进启动流程，而不是只截一帧。
 - 前端展示建议：详情页做“引擎总览 + pass debugger”，最终画面只是一个标签；默认先显示 pass 数据流和当前状态机阶段，避免用户把启动帧误判为普通截图。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 大型 Shadertoy 游戏可把资源生成、持久状态、几何/GBuffer、光照贴图、后处理 UI 分层到不同 pass。
+- 传统 BSP/brush 思路可以转成 plane 数据和 ray tracing，在无模型数据下重建关卡。
+- 程序 atlas/font/lightmap 能绕过外部纹理限制，但需要大量编码和初始化状态。
+- Buffer 可以被当作小型数据库：固定地址存状态、历史、选项、性能统计和烘焙资源。
+- 复杂交互 shader 要把“渲染帧”和“游戏状态帧”分开思考，菜单暂停、输入滤波、低分辨率加载都属于状态系统问题。
+- 自动预览器应兼容 Shadertoy 常用 uniform；本批新增的 `iFrameRate` 补丁就是为了这类大型旧 shader。
+
+### 局限
+
+- 这是对 Quake 的 tribute/recreation，版权和商用复用边界要单独审查；本地文档只作为技术理解。
+- 代码规模非常大，单篇报告只能概括架构，后续应拆出“brush ray tracing”“lightmap baking”“程序纹理/字体”“Quake 物理”独立文档。
+- 自动截图仍只是启动区静态帧，不能覆盖菜单、战斗、不同 skill hall 和调试视图。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：Top 200 复杂技术样本；虽然 `deep_status=reviewed_visual_and_code` 已有有效截图，但它同时包含 keyboard、五个 pass、lightmap/atlas 历史状态和大型程序资源生成，需要作为旗舰案例二次标注。
+- Pass / 状态结构：Common 定义 atlas、GBuffer、lightmap sample、投影和编码工具；Buffer A 负责程序纹理/atlas mipmap、collision brush、`slide_move`、玩家状态、选项和性能统计；Buffer B 用轴对齐/非轴 brush 数据做 ray tracing 并输出 GBuffer/lightmap；Buffer C 累积 lightmap 和生成 UI texture/font；Buffer D 做 UV/texture mapping、粒子、传送门、动态效果和 GBuffer debug；Image 合成 console、HUD、motion blur、CRT 和最终 present。
+- 资源判断：没有模型资源，也没有传统 Quake 贴图包；地图 brush、材质 atlas、UI 和字体大多编码/生成在 shader 中。唯一外部纹理是蓝噪声类 2D 辅助纹理，不是模型或美术贴图资产。
+- 教学定位：Shadertoy 工程化旗舰案例，重点是多 pass 数据流、资源生成、玩家状态、brush tracing、lightmap 和 UI present 如何协作。
+- 预览边界：截图已能显示启动区，但只是 introduction 起始阶段；战斗、菜单、不同 skill、传送门和 lightmap 收敛质量需要多帧/交互录制。
+- 调试建议：拆成“Quake brush ray tracing”“程序 atlas/mipmap”“shader lightmap baking”“Quake 式碰撞和 `slide_move`”四个专题，并为 Web 查看器增加 Buffer B/C/D 调试视图入口。
+
+### 质量审计记录
 
 复查日期：2026-07-08
 

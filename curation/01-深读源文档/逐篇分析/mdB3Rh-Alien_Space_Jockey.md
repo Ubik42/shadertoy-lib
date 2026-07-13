@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_sdf_alien_scene_restricted
 ```
 
-## 视觉判断
+## 简介
+
+一个单 pass 高复杂度 SDF 电影场景。它用大量基础距离体组合出 Alien 风格驾驶舱、座椅和机械管线，通过 bounding early return 控制成本，再用雾、AO、shadow、SSS 近似、颗粒和相机动画塑造暗色科幻氛围。
+
+## 视觉理解
 
 画面是 Alien 风格的阴暗驾驶舱/生物机械空间：肋骨状墙体、管线、圆形平台、座椅和大型瞄具/装置被冷蓝雾气包围，整体有电影感和恐怖科幻气氛。
 
 原始标签包括：3d, raymarching, space, fog, halloween, movie, cineshader, navigator。源码标注 CC BY-NC-SA 3.0，公开复用需遵守非商业与署名相同方式共享限制。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是单 Image pass 的大型 SDF 场景建模。基础工具包括 box、cylinder、capsule、torus、smooth min、polar repetition、弯曲 `bend()` 和 repeat。场景被拆成多个高层函数：
 
@@ -34,48 +40,13 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | - |
 
-## 重写简介
-
-一个单 pass 高复杂度 SDF 电影场景。它用大量基础距离体组合出 Alien 风格驾驶舱、座椅和机械管线，通过 bounding early return 控制成本，再用雾、AO、shadow、SSS 近似、颗粒和相机动画塑造暗色科幻氛围。
-
-## 可复用技巧
-
-- 复杂 SDF 场景适合拆成语义部件函数，而不是把所有距离逻辑堆在一个 `map()` 中。
-- 每个部件先用粗 bounding distance early return，可显著减少细节计算。
-- polar repetition、bend、smooth min 很适合生物机械和管线结构。
-- 电影感来自建模、雾、颗粒、暗角和相机运动的组合，不只是材质。
-
-## 局限
-
-- 源码经过 shader shrinker 处理，变量紧凑，学习时需要重新格式化和分块。
-- 许可为 CC BY-NC-SA 3.0，不适合作为商业项目直接派生。
-- 所有几何都在单 pass 中实时计算，扩展更多物体会很快触碰性能上限。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 做一张部件拆解图：walls、dais、chair、scope、mounts。
 - 标注哪些函数是可复用 SDF primitive，哪些是场景特定造型。
 - 与其他 cineshader/Alien 场景条目建立“电影级 SDF 场景”集合。
 
-## 二次复查记录
-
-### 学习定位
-
-这个条目应归入“电影级 SDF 场景搭建”和“生物机械形体组合”。它的学习重点不是单个 primitive，而是如何把多个语义部件组织成完整空间：墙体、平台、座椅、瞄具和连接支架共同服务同一电影氛围。
-
-### 源码确认
-
-源码许可标注为 CC BY-NC-SA 3.0。`map` 直接串联 `walls`、`dais`、`chair`、`scope`、`mounts`，这些函数内部大量使用 capsule、cylinder、torus、box、smooth min、bend 和 polar repetition。`scene` 最多 120 步推进，命中后由 `N` 求法线，`lights` 组合 shadow、AO、SSS 近似和方向光，`fog` 再把空间推向冷蓝色恐怖科幻气氛。
-
-### 和相邻案例的区别
-
-它和抽象 SDF 物体不同，几何都带明确叙事职责；也和 `Robotic Arm Hunting Lights` 不同，本条目是 SDF/raymarch 场景建模，机器人条目是解析 primitive ray tracing。它适合作为“复杂场景靠分块命名函数维持可读性”的案例。
-
-### 学习建议
-
-教学时先不要从 `map` 的最终结果读起，而是逐个屏蔽 `walls/dais/chair/scope/mounts`。练习可以先复刻墙体肋骨和管线，再加入座椅，最后才处理雾、颗粒和暗角。这样能把“造型结构”和“电影气氛”分开吸收。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、半透明、次表面散射与有机材质。难度 5，定位：参考样本。
 
@@ -103,7 +74,40 @@ Pass 结构如下：
 - 做电影气氛分层截图。灰模、材质、AO/shadow、SSS、fog、grain/vignette、最终蓝调七层并排，说明成片感不是只靠建模。
 - 前端展示建议：提供 rights-sensitive banner、part toggles、bounding profiler、primitive atlas、atmosphere stack 和原创替代练习提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 复杂 SDF 场景适合拆成语义部件函数，而不是把所有距离逻辑堆在一个 `map()` 中。
+- 每个部件先用粗 bounding distance early return，可显著减少细节计算。
+- polar repetition、bend、smooth min 很适合生物机械和管线结构。
+- 电影感来自建模、雾、颗粒、暗角和相机运动的组合，不只是材质。
+
+### 局限
+
+- 源码经过 shader shrinker 处理，变量紧凑，学习时需要重新格式化和分块。
+- 许可为 CC BY-NC-SA 3.0，不适合作为商业项目直接派生。
+- 所有几何都在单 pass 中实时计算，扩展更多物体会很快触碰性能上限。
+
+### 二次复查记录
+
+### 学习定位
+
+这个条目应归入“电影级 SDF 场景搭建”和“生物机械形体组合”。它的学习重点不是单个 primitive，而是如何把多个语义部件组织成完整空间：墙体、平台、座椅、瞄具和连接支架共同服务同一电影氛围。
+
+### 源码确认
+
+源码许可标注为 CC BY-NC-SA 3.0。`map` 直接串联 `walls`、`dais`、`chair`、`scope`、`mounts`，这些函数内部大量使用 capsule、cylinder、torus、box、smooth min、bend 和 polar repetition。`scene` 最多 120 步推进，命中后由 `N` 求法线，`lights` 组合 shadow、AO、SSS 近似和方向光，`fog` 再把空间推向冷蓝色恐怖科幻气氛。
+
+### 和相邻案例的区别
+
+它和抽象 SDF 物体不同，几何都带明确叙事职责；也和 `Robotic Arm Hunting Lights` 不同，本条目是 SDF/raymarch 场景建模，机器人条目是解析 primitive ray tracing。它适合作为“复杂场景靠分块命名函数维持可读性”的案例。
+
+### 学习建议
+
+教学时先不要从 `map` 的最终结果读起，而是逐个屏蔽 `walls/dais/chair/scope/mounts`。练习可以先复刻墙体肋骨和管线，再加入座椅，最后才处理雾、颗粒和暗角。这样能把“造型结构”和“电影气氛”分开吸收。
+
+### 质量审计记录
 
 审计结论：这是复杂电影级 SDF 生物机械场景案例，源码标注 CC BY-NC-SA 3.0，且题材本身有明确 Alien 电影 fan-art 语境。它应放在 composition.large-scene-organization / cinematic SDF scene 节点，并保留 rights-sensitive 与非商业授权提示。
 

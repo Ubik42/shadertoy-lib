@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_bufferless_dither_godrays_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个单 pass、无 buffer 的屏幕空间 god rays 示例。它用 `BA(uv)` 程序生成光源和遮挡 mask，然后在 main pass 中沿当前像素到光源的位置做多次径向采样、衰减累加，并用 Bayer dither 打散采样条纹。画面中的光束本质是 radial blur 后的可见光 mask。
+
+在学习地图里，它是“体积光的廉价屏幕空间近似”的案例。它不做真实体积散射，但非常适合理解遮挡 mask、径向采样、衰减和 dithering 的组合。
+
+## 视觉理解
 
 缩略图是黑暗背景里的屏幕空间光束：左侧强光被圆形遮挡物和鼠标十字形遮挡后，向外拉出灰白色 crepuscular rays。绿色半透明圆形是遮挡/物体 mask 的可视化层，右侧还有一个较暗的圆形遮挡物。
 
@@ -21,7 +27,9 @@ deep_status: reviewed_visual_and_code_bufferless_dither_godrays_deep
 
 源码无外部媒体输入。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 `sun(uv)` 返回三个信息：`x` 是光源亮度，`yz` 是归一化后的光源屏幕位置。没有鼠标输入时，光源随时间在屏幕上移动；有鼠标输入时，光源位置跟随鼠标。亮度使用圆形距离和平方根做软边。
 
@@ -61,13 +69,7 @@ illumdecay *= DECAY;
 fragColor = vec4(vec3(.5,.7,.1)*obj/3. + occ*EXPOSURE, 1.0);
 ```
 
-## 重写简介
-
-一个单 pass、无 buffer 的屏幕空间 god rays 示例。它用 `BA(uv)` 程序生成光源和遮挡 mask，然后在 main pass 中沿当前像素到光源的位置做多次径向采样、衰减累加，并用 Bayer dither 打散采样条纹。画面中的光束本质是 radial blur 后的可见光 mask。
-
-在学习地图里，它是“体积光的廉价屏幕空间近似”的案例。它不做真实体积散射，但非常适合理解遮挡 mask、径向采样、衰减和 dithering 的组合。
-
-## 教学拆解
+### 教学拆解
 
 建议按五步读：
 
@@ -79,40 +81,7 @@ fragColor = vec4(vec3(.5,.7,.1)*obj/3. + occ*EXPOSURE, 1.0);
 
 练习时可以先关闭 `DITHER` 看条纹；再把 `SAMPLES` 从 16 改到 64；最后把 `BA` 改成真正的 buffer 采样，对比性能和代码结构。
 
-## 可复用技巧
-
-- Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向 blur。
-- 不用 buffer 也能演示算法，但会重复计算 mask。
-- Bayer dither 适合打散低采样数 radial blur 的条纹。
-- 把光源位置塞进临时通道是 demo 里常见的单 pass hack。
-- 参数化 `SAMPLES/DECAY/DENSITY/WEIGHT` 能快速调出不同光束质感。
-
-## 局限
-
-- 单 pass bufferless 写法重复调用 `BA`，性能不如预先缓存遮挡 mask。
-- 光束完全是屏幕空间效果，不具备真实体积深度、阴影体或相机空间遮挡。
-- Bayer 抖动会引入有序纹理，低分辨率或静帧中可能可见。
-- 源码未看到明确许可声明，复用前需要单独审查授权。
-
-## 二次复查记录
-
-### 学习定位
-
-这个条目应归入“屏幕空间光束/径向采样”章节。它非常适合用来拆解 god rays 的最低成本版本：一张光源减遮挡 mask，沿当前像素到光源的方向采样，多次衰减累积，再用曝光参数提亮。
-
-### 源码确认
-
-源码里 `BA(uv)` 承担了原本 buffer pass 的角色：生成圆形遮挡、鼠标十字遮挡、半透明圆，并返回被遮挡后的光、遮挡物可视化和光源位置。`mainImage` 计算 `dtc = (coord - lightpos) * (1/SAMPLES * DENSITY)`，循环 64 次向光源方向移动采样点，乘 `illumdecay` 和 `WEIGHT` 累加。`iib` 实际返回 `dither128`，这个 Bayer 值用于扰动采样坐标。
-
-### 和相邻案例的区别
-
-它和 bokeh blur 都是屏幕空间多采样，但 bokeh 是固定方向的可分离卷积，本条目是以光源为中心的径向累积。它和真实体积光不同，没有相机空间深度和介质积分，遮挡关系完全由 2D mask 决定。
-
-### 学习建议
-
-练习时先关闭 `DITHER` 看条纹，再把 `SAMPLES` 从 16、32、64 分档比较性能和质量。随后可以把 `BA` 改成读取已有场景亮度/遮挡 buffer，这样学习者能理解 demo 写法和真实后处理管线之间的工程差异。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：云、雾、烟与体积积分、2D 形状函数、mask 与抗锯齿。难度 3，定位：教程样本。
 
@@ -138,7 +107,7 @@ fragColor = vec4(vec3(.5,.7,.1)*obj/3. + occ*EXPOSURE, 1.0);
 - 练习一个失败案例：把光源放到遮挡物后方或屏幕外，观察 radial blur 仍按屏幕坐标工作，可能产生不符合三维遮挡的光束；这正是 screen-space 方法的局限。
 - 最后总结为“低成本后处理光束”：适合标题画面、2D 剪影、风格化太阳光，不适合作为需要精确深度关系的室内体积光方案。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 这篇应作为屏幕空间 god rays 的最小实验台。前端要把 `BA(uv)` 生成的光源 mask、遮挡 mask、光源位置通道和最终 radial accumulation 分开显示。
 - 主循环应做采样点可视化：当前像素、光源位置、沿径向的采样点、每步 mask 值、`illumdecay`、累计 `occ`。这样用户会把它理解成 radial blur，而不是三维空间里的真实光线。
@@ -146,7 +115,42 @@ fragColor = vec4(vec3(.5,.7,.1)*obj/3. + occ*EXPOSURE, 1.0);
 - 工程路线要对比 bufferless 和 buffer 版：本例每次重新计算 `BA`，真实后处理管线更常见的是先缓存遮挡/亮度图再径向采样。前端可提供两种管线示意。
 - 前端展示建议：做成“screen-space god rays 实验台”，包含 mask 生成、采样线、dither 模式、SAMPLES/DECAY/DENSITY/EXPOSURE 参数、bufferless vs cached buffer 对照和真实体积光边界说明。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向 blur。
+- 不用 buffer 也能演示算法，但会重复计算 mask。
+- Bayer dither 适合打散低采样数 radial blur 的条纹。
+- 把光源位置塞进临时通道是 demo 里常见的单 pass hack。
+- 参数化 `SAMPLES/DECAY/DENSITY/WEIGHT` 能快速调出不同光束质感。
+
+### 局限
+
+- 单 pass bufferless 写法重复调用 `BA`，性能不如预先缓存遮挡 mask。
+- 光束完全是屏幕空间效果，不具备真实体积深度、阴影体或相机空间遮挡。
+- Bayer 抖动会引入有序纹理，低分辨率或静帧中可能可见。
+- 源码未看到明确许可声明，复用前需要单独审查授权。
+
+### 二次复查记录
+
+### 学习定位
+
+这个条目应归入“屏幕空间光束/径向采样”章节。它非常适合用来拆解 god rays 的最低成本版本：一张光源减遮挡 mask，沿当前像素到光源的方向采样，多次衰减累积，再用曝光参数提亮。
+
+### 源码确认
+
+源码里 `BA(uv)` 承担了原本 buffer pass 的角色：生成圆形遮挡、鼠标十字遮挡、半透明圆，并返回被遮挡后的光、遮挡物可视化和光源位置。`mainImage` 计算 `dtc = (coord - lightpos) * (1/SAMPLES * DENSITY)`，循环 64 次向光源方向移动采样点，乘 `illumdecay` 和 `WEIGHT` 累加。`iib` 实际返回 `dither128`，这个 Bayer 值用于扰动采样坐标。
+
+### 和相邻案例的区别
+
+它和 bokeh blur 都是屏幕空间多采样，但 bokeh 是固定方向的可分离卷积，本条目是以光源为中心的径向累积。它和真实体积光不同，没有相机空间深度和介质积分，遮挡关系完全由 2D mask 决定。
+
+### 学习建议
+
+练习时先关闭 `DITHER` 看条纹，再把 `SAMPLES` 从 16、32、64 分档比较性能和质量。随后可以把 `BA` 改成读取已有场景亮度/遮挡 buffer，这样学习者能理解 demo 写法和真实后处理管线之间的工程差异。
+
+### 质量审计记录
 
 - 分类确认：保持在 `material.postprocess-color` 下合理，教学书里应细分为“屏幕空间径向采样光束 / bufferless god rays”。它不是真实体积光。
 - 技术可信度：现有分析准确抓住 `BA` 内联 mask、沿光源方向采样、衰减累积、Bayer dither 扰动和单 pass 重复计算。需要标清工程项目通常会把 mask 放进 buffer，而不是每次重算。

@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_video_gaussian_blur
 ```
 
-## 视觉判断
+## 简介
+
+Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构建 11 点一维高斯核，再用二维嵌套循环做 121 次采样，并用鼠标横坐标分屏对比原图和模糊结果。适合作为“视频纹理输入”“屏幕空间卷积”“可分离模糊优化”的入门样本。
+
+## 视觉理解
 
 这是一个非常直接的视频 Gaussian blur 教学 shader。缩略图当前帧几乎是黑场，视觉信息有限；从源码看，它的交互意图是用 `iMouse.x` 做左右分屏，鼠标左侧显示原视频，右侧显示模糊结果。它适合作为“视频输入 + 单 pass 卷积滤波”的最小样本，而不是复杂画面参考。
 
@@ -19,7 +23,9 @@ deep_status: reviewed_visual_and_code_video_gaussian_blur
 
 原始标签：gaussianblur。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码只有 Image pass，输入是一个本地已镜像的 `.ogv` 视频。`normpdf(x, sigma)` 计算一维高斯权重，`mainImage()` 中设置 `mSize=11`、`kSize=5`、`sigma=7.0`，先生成对称一维 kernel，再对 kernel 求归一化系数 `Z`。
 
@@ -33,39 +39,13 @@ Pass 结构：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 0: video `c3a0...34c.ogv` | - |
 
-## 重写简介
-
-Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构建 11 点一维高斯核，再用二维嵌套循环做 121 次采样，并用鼠标横坐标分屏对比原图和模糊结果。适合作为“视频纹理输入”“屏幕空间卷积”“可分离模糊优化”的入门样本。
-
-## 可复用技巧
-
-- 用 `normpdf()` 生成对称 kernel，比手写权重更容易调 sigma。
-- 用 `iMouse.x` 做处理前后分屏，适合滤镜教学和调参。
-- 单 pass 二维卷积便于理解，但应在性能版本里拆成横向/纵向两 pass。
-- 对视频输入做滤镜时，先确认 sampler 的 `vflip`、`wrap` 和 frame timing。
-
-## 局限
-
-- 当前实现每像素 121 次采样，实时性能不如 separable blur。
-- 没有边缘保护、深度保护或亮度阈值，因此只是普通图像模糊，不是 bloom。
-- 缩略图黑场来自视频帧和交互状态，不能代表算法本身坏掉。
-- Image pass 在 metadata 里没有显式 output id，但 Shadertoy 运行时仍是最终画面。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 可作为模糊滤镜教学样本，不需要二次深读。
 - 如果后续开发 preview 滤镜对照功能，可用它验证 `video` 纹理采样和鼠标分屏。
 - 优化版本建议单独生成 two-pass Gaussian blur 条目，和此条对照。
 
-## 二次复查记录
-
-这条是图像处理课程里的“先理解，再优化”样本。`normpdf` 根据 sigma 生成一维高斯权重，`mSize=11`、`kSize=5` 定义 11x11 邻域；主函数先构建对称 kernel 和归一化系数 `Z`，再用双层循环做 121 次视频纹理采样，权重为 `kernel[x]*kernel[y]`。数学上这是可分离核，但源码故意放在单 pass 中写清楚二维卷积。
-
-交互上，`fragCoord.x < iMouse.x` 时显示原视频，否则显示 blur 结果，这种左右分屏非常适合滤镜教学。缩略图黑场不代表算法失效，而是视频帧和鼠标状态造成的信息不足。它的学习价值是连接视频输入、kernel 生成、二维卷积、归一化和交互对照。
-
-手册中应把它作为 Gaussian blur 的基础解释，再明确工程优化：实际实时版本通常拆成 horizontal pass 和 vertical pass，把 121 次采样降到 22 次左右；如果做 bloom，还需要亮度阈值和多级降采样。这个样本是普通模糊，不是景深、不保护边缘、不做 HDR。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：纹理、Cubemap、视频与外部媒体。难度 2，定位：教程样本。
 
@@ -92,7 +72,31 @@ Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构
 - 做视频输入诊断。显示当前视频时间、帧亮度、vflip/wrap 设置、鼠标分屏位置和黑场判断，避免把暗帧误判成 shader 失败。
 - 前端展示建议：提供原/模糊 split、kernel plot、sampling footprint、separable compare、bloom extension note 和视频输入诊断。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用 `normpdf()` 生成对称 kernel，比手写权重更容易调 sigma。
+- 用 `iMouse.x` 做处理前后分屏，适合滤镜教学和调参。
+- 单 pass 二维卷积便于理解，但应在性能版本里拆成横向/纵向两 pass。
+- 对视频输入做滤镜时，先确认 sampler 的 `vflip`、`wrap` 和 frame timing。
+
+### 局限
+
+- 当前实现每像素 121 次采样，实时性能不如 separable blur。
+- 没有边缘保护、深度保护或亮度阈值，因此只是普通图像模糊，不是 bloom。
+- 缩略图黑场来自视频帧和交互状态，不能代表算法本身坏掉。
+- Image pass 在 metadata 里没有显式 output id，但 Shadertoy 运行时仍是最终画面。
+
+### 二次复查记录
+
+这条是图像处理课程里的“先理解，再优化”样本。`normpdf` 根据 sigma 生成一维高斯权重，`mSize=11`、`kSize=5` 定义 11x11 邻域；主函数先构建对称 kernel 和归一化系数 `Z`，再用双层循环做 121 次视频纹理采样，权重为 `kernel[x]*kernel[y]`。数学上这是可分离核，但源码故意放在单 pass 中写清楚二维卷积。
+
+交互上，`fragCoord.x < iMouse.x` 时显示原视频，否则显示 blur 结果，这种左右分屏非常适合滤镜教学。缩略图黑场不代表算法失效，而是视频帧和鼠标状态造成的信息不足。它的学习价值是连接视频输入、kernel 生成、二维卷积、归一化和交互对照。
+
+手册中应把它作为 Gaussian blur 的基础解释，再明确工程优化：实际实时版本通常拆成 horizontal pass 和 vertical pass，把 121 次采样降到 22 次左右；如果做 bloom，还需要亮度阈值和多级降采样。这个样本是普通模糊，不是景深、不保护边缘、不做 HDR。
+
+### 质量审计记录
 
 审计结论：这是视频输入上的单 pass Gaussian blur 教学样本，重点是让读者看懂卷积核、归一化和分屏对照。它应放在 material.postprocess-color / 图像处理基础节点，而不是 bloom、DOF 或复杂后期。
 

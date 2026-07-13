@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_quadtree_truchet_multiscale_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个多尺度 quadtree Truchet 图案 shader。它在三层 quadtree 尺度上随机选择 tile，优先铺大 tile，再在剩余区域铺小 tile；每个 tile 用 2D 距离场构造圆弧、顶点圆和可选线段，并通过正负距离场组合形成连续的编织通道。最终着色用 `smoothstep`、距离条纹和色彩渐变表现黑底上的黄绿青蓝多尺度纹样，鼠标可显示底层 quadtree grid。
+
+在学习地图里，它是程序纹样章节的重点案例：它说明复杂装饰图案不一定来自噪声，而可以来自“层级网格 + tile 语法 + 距离场组合”。
+
+## 视觉理解
 
 缩略图是多尺度 Truchet 编织图案：黑色底上铺满黄绿到青蓝的弯曲带状纹样，大小不同的弧线、圆点和通道互相接续，局部像迷宫，整体又像装饰织物或拓扑地图。能明显看到大块 tile 和小块 tile 同时存在，而且小 tile 不是简单覆盖大 tile，而是被组织成连续的多尺度结构。
 
@@ -19,7 +25,9 @@ deep_status: reviewed_visual_and_code_quadtree_truchet_multiscale_deep
 
 鼠标按下可以显示底层 quadtree grid，源码也专门生成了 grid line 和 vertex circle。这个交互对学习非常重要，因为它能把“看起来连续的装饰图案”还原成“不同层级 cell 的铺贴结果”。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 源码是单 Image pass，但注释很完整。作者明确说明它是 multiscale、multitile、overlapped、weaved Truchet pattern。核心思路是：先在大网格随机铺一部分 tile，剩下空间再细分成四份，在更小尺度继续随机铺 tile，重复三层。
 
@@ -63,13 +71,7 @@ d.x = max(min(d.x, d2.z), -d.z);
 
 按下鼠标时，代码会用 `grid.x/y/z/w` 显示 cell 边界和顶点圆，让人看到 quadtree 分割结构。
 
-## 重写简介
-
-一个多尺度 quadtree Truchet 图案 shader。它在三层 quadtree 尺度上随机选择 tile，优先铺大 tile，再在剩余区域铺小 tile；每个 tile 用 2D 距离场构造圆弧、顶点圆和可选线段，并通过正负距离场组合形成连续的编织通道。最终着色用 `smoothstep`、距离条纹和色彩渐变表现黑底上的黄绿青蓝多尺度纹样，鼠标可显示底层 quadtree grid。
-
-在学习地图里，它是程序纹样章节的重点案例：它说明复杂装饰图案不一定来自噪声，而可以来自“层级网格 + tile 语法 + 距离场组合”。
-
-## 教学拆解
+### 教学拆解
 
 建议按六步读：
 
@@ -82,29 +84,7 @@ d.x = max(min(d.x, d2.z), -d.z);
 
 练习时可以先只保留 `k=0` 一层，观察普通 Truchet；再开启 `k=1/2`；最后把 `rndTh` 改成更高或更低概率，观察大 tile 和小 tile 的比例变化。
 
-## 可复用技巧
-
-- 多尺度 Truchet 可以用 quadtree 递归思想实现，不必依赖外部图案贴图。
-- 有重叠 tile 时要检查邻居 cell，否则跨边界弧线会被截断。
-- 父层占用检测是多尺度铺贴里避免覆盖冲突的关键。
-- Truchet 弧线本质上是圆环距离场，适合用 SDF 方式描边、填充和装饰。
-- 鼠标调试显示底层网格，对这类层级算法非常有帮助。
-
-## 局限
-
-- 源码未看到明确许可声明，论文/灵感来源也需要在复用时保留引用。
-- 默认代码为了多种选项和重叠处理牺牲了可读性，学习时应先关掉宏和部分层级。
-- 它是 2D 图案生成，不是 raymarching 或自然地形；草稿里的自然分类应忽略。
-
-## 二次复查记录
-
-这条是多尺度程序纹样的重点案例。它不是普通随机 Truchet，而是三层 quadtree：每层 `dim` 翻倍，`rndTh` 控制本层 tile 出现概率，最后一层强制填满；在 k=1/2 时会检查父层 hash，若父层已占用就跳过，避免小 tile 覆盖大 tile。这是“层级铺贴”的核心。
-
-每个 tile 的形状仍然是清楚的 2D SDF：局部坐标经随机交换/翻转后，用圆环带距离构造 Truchet 弧线，并用 `d/d2` 维护主通道、顶点圆和次级颜色。后半段复杂的 `max/min` 组合负责把不同尺度的正负距离场组织成 under-over weave，而不是简单叠色。按下鼠标显示 `grid`，可以直接看到 quadtree cell 和图案之间的关系。
-
-教学手册里应把它放在“层级图案语法”章节：复杂装饰来自 quadtree 占用、邻居扫描、父层跳过和距离场组合，而不是噪声。它适合启发 UI 纹样、地图风格线网、织物装饰，但复用要注意原始灵感来源和许可不明。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染。难度 4，定位：核心样本。
 
@@ -131,7 +111,7 @@ d.x = max(min(d.x, d2.z), -d.z);
 - 做 tile 语法库：弧线、直线、顶点圆、描边、纹路线五个基础 SDF 组件分别单独展示。这样能把复杂 Truchet 织物拆成可复用的 2D 距离场词汇。
 - 与普通重复纹样对照：同一 Truchet tile 分别用固定网格、随机翻转网格、quadtree 多尺度和 quadtree under-over weave 四种方式生成，说明复杂度来自层级结构而不是单个 tile 花样。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 quadtree occupancy viewer。逐层显示 `dim`、`rndTh`、当前 cell hash、父层占用判断、被跳过的小 tile 和最终由大/中/小 tile 填充的区域比例。
 - 做 tile SDF decomposition。把圆环弧线、可选直线、顶点圆、描边宽度、局部坐标翻转/交换和 3x3 邻域扫描拆开显示，避免只把结果当作花纹贴图。
@@ -139,7 +119,31 @@ d.x = max(min(d.x, d2.z), -d.z);
 - 做 grid interaction 面板。保留鼠标显示 quadtree grid，并增加层级颜色、邻居 cell 边界、父层冲突、高亮当前采样 cell 的教学模式。
 - 前端展示建议：提供 quadtree-level toggles、occupancy heatmap、tile-SDF split、weave min/max stepper、grid/debug overlay、rndTh probability sliders、source-inspiration note 和“多尺度 2D 程序纹样非自然地形”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 多尺度 Truchet 可以用 quadtree 递归思想实现，不必依赖外部图案贴图。
+- 有重叠 tile 时要检查邻居 cell，否则跨边界弧线会被截断。
+- 父层占用检测是多尺度铺贴里避免覆盖冲突的关键。
+- Truchet 弧线本质上是圆环距离场，适合用 SDF 方式描边、填充和装饰。
+- 鼠标调试显示底层网格，对这类层级算法非常有帮助。
+
+### 局限
+
+- 源码未看到明确许可声明，论文/灵感来源也需要在复用时保留引用。
+- 默认代码为了多种选项和重叠处理牺牲了可读性，学习时应先关掉宏和部分层级。
+- 它是 2D 图案生成，不是 raymarching 或自然地形；草稿里的自然分类应忽略。
+
+### 二次复查记录
+
+这条是多尺度程序纹样的重点案例。它不是普通随机 Truchet，而是三层 quadtree：每层 `dim` 翻倍，`rndTh` 控制本层 tile 出现概率，最后一层强制填满；在 k=1/2 时会检查父层 hash，若父层已占用就跳过，避免小 tile 覆盖大 tile。这是“层级铺贴”的核心。
+
+每个 tile 的形状仍然是清楚的 2D SDF：局部坐标经随机交换/翻转后，用圆环带距离构造 Truchet 弧线，并用 `d/d2` 维护主通道、顶点圆和次级颜色。后半段复杂的 `max/min` 组合负责把不同尺度的正负距离场组织成 under-over weave，而不是简单叠色。按下鼠标显示 `grid`，可以直接看到 quadtree cell 和图案之间的关系。
+
+教学手册里应把它放在“层级图案语法”章节：复杂装饰来自 quadtree 占用、邻居扫描、父层跳过和距离场组合，而不是噪声。它适合启发 UI 纹样、地图风格线网、织物装饰，但复用要注意原始灵感来源和许可不明。
+
+### 质量审计记录
 
 审计结论：这是多尺度 quadtree Truchet 纹样和 under-over weave 距离场组合案例，源码未见明确许可证，灵感来源需保留引用。它应放在 geometry.space-repetition-folding / hierarchical 2D pattern 节点，而不是自然地形或噪声纹理。
 

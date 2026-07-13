@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_isosurface_sss_cubemap
 ```
 
-## 视觉判断
+## 简介
+
+一个把 128^3 密度场和光穿透结果打包进 cubemap page，再渲染 Mandelbulb 等值面的 SSS shader。它不是简单表面 shader，而是“预计算体光照 + 等值面命中 + 后处理 blur”的完整管线。
+
+## 视觉理解
 
 画面是半透明的青绿色 Mandelbulb/体积等值面，像被内部光照穿透的烟雾雕塑。表面不是硬质实体，而是带 subsurface scattering 的 level surface：背光处会透出内部吸收后的颜色，边缘有轻微景深/模糊感。
 
 原始描述明确说明：第一 pass 计算光穿透到每个 voxel，第二 pass 命中 level surface 并发射那部分光。输入键包括 A/S/D/F，用于 SSS debug、禁用 SSS、法线 debug、深度 debug。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 Common + Cube A + Buffer A + Buffer B + Image 的复杂体数据 shader。Common 里先定义 128^3 voxel 的打包方式：三个 page，每个 page 占 cubemap 的两个 face，每个 face 用 8x8 个 128x128 切片。`vcubeFromLMN()` / `lmnFromVCube()` 负责 world/voxel/cubemap 之间转换。
 
@@ -37,30 +43,53 @@ Pass 结构如下：
 | Buffer A | buffer | `buffer_a.glsl` | 2:cubemap sky cubemap<br>1:keyboard `/presets/tex00.jpg`<br>0:cubemap Cube A | 0:4dXGR8 |
 | Buffer B | buffer | `buffer_b.glsl` | 0:buffer Buffer A | 0:XsXGR8 |
 
-## 重写简介
+### 教学拆解建议
+
+- 专门验证 Cube A page 1/page 2 是否在本地 renderer 中正确更新。
+- 按 A/S/D/F 做一轮 debug 截图，补充到前端交互说明。
+- 把 cubemap voxel packing 和 SSS light penetration 作为独立知识条目拆出来。
+
+### 学习拆解与改写
+
+主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：半透明、次表面散射与有机材质、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统。难度 5，定位：参考样本。
+
+学习说明：
 
 一个把 128^3 密度场和光穿透结果打包进 cubemap page，再渲染 Mandelbulb 等值面的 SSS shader。它不是简单表面 shader，而是“预计算体光照 + 等值面命中 + 后处理 blur”的完整管线。
 
-## 可复用技巧
+学习要点：
+- Common 的 `BOX_N=128` 和 `vcubeFromLMN/lmnFromVCube` 定义了 3D volume 到 cubemap page 的映射，这是整篇的底层数据结构。
+- Cube A page 1 存密度，page 2 存每个 voxel 朝光源积分得到的 light penetration；最终 SSS 不是屏幕空间假光，而是查询预计算体光照。
+- Buffer A 的 `hitSurface()` 沿相机 ray 找 `density > D_SURF` 的等值面，并用二分细化命中点，再用密度梯度求法线。
+- `getLightInterp()` 手写三线性采样 page 2，避免最近邻 voxel 光照造成格子感或闪烁。
+- A/S/D/F debug 把 only SSS、no SSS、normal、depth/blur 暴露出来，是学习复杂材质管线时非常好的分层验证入口。
+
+练习方向：
+- 第一阶段画 cubemap page packing 图。标出 page 1 密度、page 2 光穿透分别落在哪些 face/切片，以及 `BOX_N=128` 的体素坐标如何通过 `vcubeFromLMN/lmnFromVCube` 映射。
+- 第二阶段直接预览密度体。把 Cube A page 1 按切片显示出来，检查密度场初始化、Mandelbulb 密度范围、feedback 顺序、空 page fallback 和边界体素是否正确。
+- 第三阶段替换简单密度。把 `fDensity()` 临时换成球体、盒体、噪声团三种密度，验证后续等值面命中和 SSS 管线不是只能服务 Mandelbulb。
+- 第四阶段计算光穿透 page。单独显示 page 2 的 light penetration，比较无吸收、弱吸收、强吸收和不同光源方向下的体内亮度分布。
+- 第五阶段验证三线性采样。对比最近邻、手写三线性、降低体素分辨率三种情况，观察格子感、闪烁和表面半透明亮度的变化。
+- 第六阶段拆等值面命中。显示 `hitSurface()` 的步数、第一次越过 `D_SURF` 的位置、二分细化结果、密度梯度法线和失败射线，理解它不是普通 SDF march。
+- 第七阶段整理 A/S/D/F debug。依次输出 only SSS、no SSS、normal、depth/blur，并把四种模式拼成教学图，用来说明预计算体光照和表面 shading 的分工。
+- 第八阶段写迁移路线。真实引擎中把 cubemap page 改成 3D texture / volume texture，把 Shadertoy feedback 改成 compute 或离线 bake；本地 renderer 后续需要专项验证 cubemap feedback 与键盘 debug。
+
+## 其他信息
+
+### 可复用技巧
 
 - cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现体数据缓存。
 - 先把密度和 light penetration 分 page 存储，再由最终渲染 pass 查询，可分摊复杂体积分。
 - `density > threshold` 的 level surface 命中后用二分细化，能得到比固定步长更稳定的表面。
 - 用键盘切换 only SSS / no SSS / normal / depth，是复杂材质调试的好模式。
 
-## 局限
+### 局限
 
 - 本地预览标记为 `visual-only`，因为 cubemap feedback、page packing、keyboard debug 和多 buffer blur 都需要样本级验证。
 - 128^3 voxel + 150 步 light march 的成本较高，实时性依赖 Shadertoy 的 cubemap pass 行为。
 - 目前密度函数写死为 Mandelbulb；替换成其他体数据需要同时考虑 density、normal 和 light page。
 
-## 教学拆解建议
-
-- 专门验证 Cube A page 1/page 2 是否在本地 renderer 中正确更新。
-- 按 A/S/D/F 做一轮 debug 截图，补充到前端交互说明。
-- 把 cubemap voxel packing 和 SSS light penetration 作为独立知识条目拆出来。
-
-## 二次复查记录
+### 二次复查记录
 
 复查日期：2026-07-08
 
@@ -87,35 +116,9 @@ Pass 结构如下：
 - 对 AI 检索很有价值的关键词是：cubemap volume packing、voxel page atlas、level surface hit、density threshold、light penetration cache、trilinear voxel lookup、subsurface scattering approximation。
 - 迁移到真实引擎时应把 cubemap page 改成 3D texture / volume 纹理；保留“密度预计算 + 光穿透预计算 + 等值面渲染”的结构即可。
 
-## 学习地图定位
-
-主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：半透明、次表面散射与有机材质、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统。难度 5，定位：参考样本。
-
-学习说明：
-
-一个把 128^3 密度场和光穿透结果打包进 cubemap page，再渲染 Mandelbulb 等值面的 SSS shader。它不是简单表面 shader，而是“预计算体光照 + 等值面命中 + 后处理 blur”的完整管线。
-
-学习要点：
-- Common 的 `BOX_N=128` 和 `vcubeFromLMN/lmnFromVCube` 定义了 3D volume 到 cubemap page 的映射，这是整篇的底层数据结构。
-- Cube A page 1 存密度，page 2 存每个 voxel 朝光源积分得到的 light penetration；最终 SSS 不是屏幕空间假光，而是查询预计算体光照。
-- Buffer A 的 `hitSurface()` 沿相机 ray 找 `density > D_SURF` 的等值面，并用二分细化命中点，再用密度梯度求法线。
-- `getLightInterp()` 手写三线性采样 page 2，避免最近邻 voxel 光照造成格子感或闪烁。
-- A/S/D/F debug 把 only SSS、no SSS、normal、depth/blur 暴露出来，是学习复杂材质管线时非常好的分层验证入口。
-
-练习方向：
-- 第一阶段画 cubemap page packing 图。标出 page 1 密度、page 2 光穿透分别落在哪些 face/切片，以及 `BOX_N=128` 的体素坐标如何通过 `vcubeFromLMN/lmnFromVCube` 映射。
-- 第二阶段直接预览密度体。把 Cube A page 1 按切片显示出来，检查密度场初始化、Mandelbulb 密度范围、feedback 顺序、空 page fallback 和边界体素是否正确。
-- 第三阶段替换简单密度。把 `fDensity()` 临时换成球体、盒体、噪声团三种密度，验证后续等值面命中和 SSS 管线不是只能服务 Mandelbulb。
-- 第四阶段计算光穿透 page。单独显示 page 2 的 light penetration，比较无吸收、弱吸收、强吸收和不同光源方向下的体内亮度分布。
-- 第五阶段验证三线性采样。对比最近邻、手写三线性、降低体素分辨率三种情况，观察格子感、闪烁和表面半透明亮度的变化。
-- 第六阶段拆等值面命中。显示 `hitSurface()` 的步数、第一次越过 `D_SURF` 的位置、二分细化结果、密度梯度法线和失败射线，理解它不是普通 SDF march。
-- 第七阶段整理 A/S/D/F debug。依次输出 only SSS、no SSS、normal、depth/blur，并把四种模式拼成教学图，用来说明预计算体光照和表面 shading 的分工。
-- 第八阶段写迁移路线。真实引擎中把 cubemap page 改成 3D texture / volume texture，把 Shadertoy feedback 改成 compute 或离线 bake；本地 renderer 后续需要专项验证 cubemap feedback 与键盘 debug。
-
-## 质量审计记录
+### 质量审计记录
 
 - 分类确认：应归入体素网格/体数据缓存/半透明 SSS 材质章节。它不是普通 Mandelbulb 表面，而是密度场与光穿透缓存驱动的等值面渲染。
 - 技术可信度：现有分析准确覆盖 128^3 cubemap page packing、密度 page、light penetration page、等值面命中、三线性采样、A/S/D/F debug 和 separable blur。需要把本地验证需求保留在后续计划里。
 - 学习价值：适合讲“Shadertoy 中如何模拟体数据管线”。读者能理解 3D texture/volume cache 的思路，即使实现上用 cubemap page 绕过限制。
 - 对照关系：可与 SSS 球体、体积云、voxel DDA、Mandelbulb 表面和真实引擎 3D texture 对照；本例代表体素缓存 SSS 的高级路线。
-

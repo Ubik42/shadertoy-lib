@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/Md2Xzm-Fake_glints.png
 deep_status: reviewed_visual_and_code_cc_by_nc_sa
 ```
 
-## 视觉判断
+## 简介
+
+一个伪 glints 材质 demo。它在解析圆角形体上用噪声构造切向各向异性方向，并按 half vector 与屏幕导数偏移噪声采样，合成两层细碎闪点。
+
+## 视觉理解
 
 截图是一个蓝紫色圆角高光物体放在环境贴图背景上。表面有细碎的闪点和方向性高光，像光泽塑料、珠光或带微划痕的材质。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass，注释说明 glints 是伪造的：真实 glints 通常需要每像素多次求解，这里用两层 noisy anisotropic highlights 近似。各向异性代码基于 TekF 的 Anisotropic Highlights。
 
@@ -26,36 +32,13 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 
 如果未定义 `NO_REFLECTIONS`，材质会从 `iChannel1` 立方/环境贴图采样反射。最终结果是环境反射、Fresnel、基础光和两层 glints 的叠加。
 
-## 重写简介
-
-一个伪 glints 材质 demo。它在解析圆角形体上用噪声构造切向各向异性方向，并按 half vector 与屏幕导数偏移噪声采样，合成两层细碎闪点。
-
-## 可复用技巧
-
-- 微闪点不一定要真实求解微表面分布，可用噪声切向方向和高次幂高光近似。
-- `fwidth(pos)` 参与噪声坐标偏移，可以让 glints 与像素覆盖和视角变化绑定。
-- 用两层频率和集中度不同的 glints，可同时得到大闪点和细碎外层火花。
-
-## 局限
-
-- 作者明确称为 fake glints，不是物理正确的 glint 渲染。
-- 授权为 CC BY-NC-SA，商业复用需另行处理。
-
-## 二次复查记录
-
-这条应放进“高光近似：噪声各向异性、屏幕导数与 fake glints”章节。形体只是 `length16(p)-.5` 的 superquadric/圆角体与拉伸球体混合，真正的教学重点在 `shade`：它用噪声生成切向方向，再用 half vector 与切向方向的关系伪造微表面闪点。
-
-第一层 glints 从 `noise(coord*pw)` 得到 `aniso`，投影到切平面后计算 `ah=abs(dot(h,aniso))` 和 `nh=abs(dot(normal,h))`，通过高次幂形成集中亮点。第二层换一套坐标和更高指数 `pow(1.-ah2*anisotropy,150.)`，生成更细的外层火花。`fwidth(pos)` 参与噪声坐标偏移，让闪点和像素覆盖/视角变化绑定。
-
-如果没有 `NO_REFLECTIONS`，材质还会采样 `iChannel1` 环境反射，并用 Fresnel 与基础光混合。手册中应明确它不是物理 glints，也不求解真实法线分布，而是用两层各向异性噪声高光在视觉上模拟闪烁珠光。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 标签建议：fake glints、anisotropic highlight、noise tangent、fwidth、environment reflection、CC BY-NC-SA。
 - 手册中建议把 inner glints 和 outer glints 两层公式分开说明。
 - 可与真实 microfacet/glint 渲染比较，强调成本和正确性的取舍。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：反射、折射、Fresnel 与玻璃/水/晶体、Hash、随机、噪声与 fBM。难度 4，定位：核心样本。
 
@@ -82,7 +65,28 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 - 做 fake/physical 对照。用普通 Blinn 高光、GGX 高光、fake glints 三种版本比较成本、可控性和物理可信度，明确它的应用边界。
 - 前端展示建议：提供 inner/outer layer toggles、tangent field、fwidth footprint、environment reflection compare 和 CC BY-NC-SA 授权提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 微闪点不一定要真实求解微表面分布，可用噪声切向方向和高次幂高光近似。
+- `fwidth(pos)` 参与噪声坐标偏移，可以让 glints 与像素覆盖和视角变化绑定。
+- 用两层频率和集中度不同的 glints，可同时得到大闪点和细碎外层火花。
+
+### 局限
+
+- 作者明确称为 fake glints，不是物理正确的 glint 渲染。
+- 授权为 CC BY-NC-SA，商业复用需另行处理。
+
+### 二次复查记录
+
+这条应放进“高光近似：噪声各向异性、屏幕导数与 fake glints”章节。形体只是 `length16(p)-.5` 的 superquadric/圆角体与拉伸球体混合，真正的教学重点在 `shade`：它用噪声生成切向方向，再用 half vector 与切向方向的关系伪造微表面闪点。
+
+第一层 glints 从 `noise(coord*pw)` 得到 `aniso`，投影到切平面后计算 `ah=abs(dot(h,aniso))` 和 `nh=abs(dot(normal,h))`，通过高次幂形成集中亮点。第二层换一套坐标和更高指数 `pow(1.-ah2*anisotropy,150.)`，生成更细的外层火花。`fwidth(pos)` 参与噪声坐标偏移，让闪点和像素覆盖/视角变化绑定。
+
+如果没有 `NO_REFLECTIONS`，材质还会采样 `iChannel1` 环境反射，并用 Fresnel 与基础光混合。手册中应明确它不是物理 glints，也不求解真实法线分布，而是用两层各向异性噪声高光在视觉上模拟闪烁珠光。
+
+### 质量审计记录
 
 审计结论：这是 CC BY-NC-SA 3.0 授权的 fake glints 材质案例。作者明确把它定义为视觉近似：用两层噪声各向异性高光模拟微闪点，而不是求解真实 glint 分布。
 

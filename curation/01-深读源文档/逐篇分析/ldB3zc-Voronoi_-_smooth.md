@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_smooth_voronoi_min_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个 smooth Voronoi 教学 shader。它遍历周围 25 个 cell 特征点，计算到每个点的距离和 cell 颜色；不是使用不连续的 `min` 选最近点，而是用带宽度参数 `w` 的 smooth-min 同时融合距离和颜色。画面左侧使用近似 hard min，右侧使用 smooth min，并用三行展示距离、颜色和形体感的差异。
+
+在学习地图里，它是学习 Worley/Voronoi 噪声时必须读的案例之一。它把“为什么普通 Voronoi 边界硬”和“如何让 cell 边界可控地软化”讲得很清楚。
+
+## 视觉理解
 
 画面被黑色分隔线划成六块，用同一套 Voronoi 细胞展示不同可视化方式。左半边细胞边界更硬，右半边更柔；上中下三行分别强调距离暗点、纯色 cell 和按距离成球状起伏的效果。它本质上是算法说明图，不是单一美术场景。
 
@@ -21,7 +27,9 @@ deep_status: reviewed_visual_and_code_smooth_voronoi_min_deep
 
 它没有外部媒体依赖。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 基础 hash 函数有两个：`hash1` 输出标量，`hash2` 输出二维随机偏移。`voronoi(vec2 x,float w)` 先把输入坐标拆成格子整数部分 `n` 和格内小数部分 `f`：
 
@@ -63,13 +71,7 @@ col *= mix(v.x,1.0,step(p.y,0.66));
 
 下方一行更强调距离场起伏，中间一行更接近纯 cell 颜色，上方一行强调 cell 中心暗点与边界过渡。黑色分隔线由 `smoothstep(abs(p.y-...))` 和 `abs(p.x-c)` 生成。
 
-## 重写简介
-
-一个 smooth Voronoi 教学 shader。它遍历周围 25 个 cell 特征点，计算到每个点的距离和 cell 颜色；不是使用不连续的 `min` 选最近点，而是用带宽度参数 `w` 的 smooth-min 同时融合距离和颜色。画面左侧使用近似 hard min，右侧使用 smooth min，并用三行展示距离、颜色和形体感的差异。
-
-在学习地图里，它是学习 Worley/Voronoi 噪声时必须读的案例之一。它把“为什么普通 Voronoi 边界硬”和“如何让 cell 边界可控地软化”讲得很清楚。
-
-## 教学拆解
+### 教学拆解
 
 建议按五步读：
 
@@ -81,42 +83,7 @@ col *= mix(v.x,1.0,step(p.y,0.66));
 
 练习时可以把 `w` 从 0.001 连续调到 0.8，观察细胞从硬边变成软团；把特征点动画注释掉，比较静态结构；也可以只平滑距离、不平滑颜色，观察两者对画面的不同影响。
 
-## 可复用技巧
-
-- Voronoi 的本质是“遍历邻域特征点并聚合距离”。
-- 把 `min` 换成 smooth-min，可以改善边界连续性和 aliasing。
-- 同一 smooth-min 权重可同时用于距离和颜色，保持视觉一致。
-- 分屏对照是讲解程序纹理算法的有效方式。
-- `w` 是美术控制参数，不只是抗锯齿参数。
-
-## 局限
-
-- 5x5 邻域比常见 3x3 更稳但更贵。
-- smooth-min 会改变原始 Voronoi 的精确边界，不适合需要硬 cell ID 的场景。
-- 这里只展示 2D Voronoi，3D 体纹理需要更高采样成本。
-- 没有显式导数抗锯齿，主要依赖平滑聚合改善连续性。
-
-## 二次复查记录
-
-### 学习定位
-
-这个 shader 应该放在“Voronoi/Worley 基础 / smooth-min 聚合”这一类。它是非常清楚的算法教学图：同一套特征点，左边用近似 hard min，右边用 smooth min，并用三行展示距离、颜色和形体感差异。源码为 MIT。
-
-### 源码确认
-
-`voronoi(x,w)` 先把坐标拆成 `floor` 的 cell id 和 `fract` 的局部坐标，随后遍历 `[-2,2]` 的 25 个邻居。每个邻居通过 `hash2(n+g)` 得到特征点偏移，再用正弦随时间动画。距离是 `length(g - f + o)`，颜色由当前邻居 id 的 hash 映射到线性空间。
-
-关键不是距离计算，而是聚合方式：`h = smoothstep(-1, 1, (m.x-d)/w)`，然后距离和颜色都用同一个 smooth-min 修正项 `h*(1-h)*w/(1+3w)` 更新。主函数用 `p.x<c ? 0.001 : 0.3` 分屏显示 hard 与 smooth 的差异，再用 y 方向三段可视化不同读法。
-
-### 和相邻案例的区别
-
-它和普通 Voronoi 纹理的区别是显式讨论边界连续性。很多 shader 只用最近 cell id 做颜色，这会产生硬边；这个案例说明聚合函数本身就是美术控制器。它也和 Voronoise 不同，这里仍然围绕特征点距离，只是把 min 做平滑。
-
-### 学习建议
-
-读它时把 `w` 当成核心参数。先固定特征点动画，把 `w` 从 0.001 调到 0.8，观察边界从硬折线变成软融合。复用时要判断自己需要硬 cell id 还是软纹理：如果要做细胞编号、离散材质或拓扑区域，smooth-min 可能会破坏语义；如果要做有机纹理，它非常有用。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期。难度 1，定位：教程样本。
 
@@ -143,7 +110,7 @@ col *= mix(v.x,1.0,step(p.y,0.66));
 - 第七阶段对照 SDF smooth union。把 smooth Voronoi 和 SDF smooth union 放在同一页，说明它们都在改变聚合函数，但一个用于纹理信号，一个用于几何距离组合。
 - 第八阶段写可复用说明。源码 MIT，适合抽成基础函数；复用时要暴露邻域范围、特征点动画、`w` 平滑宽度和颜色融合方式这四个参数。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 Voronoi-neighborhood inspector。显示 `floor/fract` cell、25 个邻域点、特征点动画、距离排序、最近点和当前候选点。
 - 做 smooth-min formula panel。逐步展示 `h=smoothstep(...)`、距离 mix、`h*(1-h)*w/(1+3w)` 修正项、颜色同步混合和 hard-min 对照。
@@ -151,7 +118,44 @@ col *= mix(v.x,1.0,step(p.y,0.66));
 - 做 usage-boundary comparison。对比离散 cell id 材质、有机细胞纹理、软泡沫、SDF smooth union 类比和 3D 扩展成本。
 - 前端展示建议：提供 hard/smooth split view、neighborhood point overlay、smooth-min equation animation、distance/color toggle、MIT badge 和“基础 smooth Voronoi 聚合教程非单一美术场景”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- Voronoi 的本质是“遍历邻域特征点并聚合距离”。
+- 把 `min` 换成 smooth-min，可以改善边界连续性和 aliasing。
+- 同一 smooth-min 权重可同时用于距离和颜色，保持视觉一致。
+- 分屏对照是讲解程序纹理算法的有效方式。
+- `w` 是美术控制参数，不只是抗锯齿参数。
+
+### 局限
+
+- 5x5 邻域比常见 3x3 更稳但更贵。
+- smooth-min 会改变原始 Voronoi 的精确边界，不适合需要硬 cell ID 的场景。
+- 这里只展示 2D Voronoi，3D 体纹理需要更高采样成本。
+- 没有显式导数抗锯齿，主要依赖平滑聚合改善连续性。
+
+### 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“Voronoi/Worley 基础 / smooth-min 聚合”这一类。它是非常清楚的算法教学图：同一套特征点，左边用近似 hard min，右边用 smooth min，并用三行展示距离、颜色和形体感差异。源码为 MIT。
+
+### 源码确认
+
+`voronoi(x,w)` 先把坐标拆成 `floor` 的 cell id 和 `fract` 的局部坐标，随后遍历 `[-2,2]` 的 25 个邻居。每个邻居通过 `hash2(n+g)` 得到特征点偏移，再用正弦随时间动画。距离是 `length(g - f + o)`，颜色由当前邻居 id 的 hash 映射到线性空间。
+
+关键不是距离计算，而是聚合方式：`h = smoothstep(-1, 1, (m.x-d)/w)`，然后距离和颜色都用同一个 smooth-min 修正项 `h*(1-h)*w/(1+3w)` 更新。主函数用 `p.x<c ? 0.001 : 0.3` 分屏显示 hard 与 smooth 的差异，再用 y 方向三段可视化不同读法。
+
+### 和相邻案例的区别
+
+它和普通 Voronoi 纹理的区别是显式讨论边界连续性。很多 shader 只用最近 cell id 做颜色，这会产生硬边；这个案例说明聚合函数本身就是美术控制器。它也和 Voronoise 不同，这里仍然围绕特征点距离，只是把 min 做平滑。
+
+### 学习建议
+
+读它时把 `w` 当成核心参数。先固定特征点动画，把 `w` 从 0.001 调到 0.8，观察边界从硬折线变成软融合。复用时要判断自己需要硬 cell id 还是软纹理：如果要做细胞编号、离散材质或拓扑区域，smooth-min 可能会破坏语义；如果要做有机纹理，它非常有用。
+
+### 质量审计记录
 
 - 分类确认：应放在基础信号/Voronoi-Worley 教程章节。主线不是某种视觉材质，而是 smooth-min 如何改变距离聚合的连续性。
 - 技术可信度：现有分析准确覆盖 5x5 邻域、特征点动画、hard/smooth 分屏、距离和颜色同步 smooth-min。源码 MIT 信息应保留在可复用函数说明中。

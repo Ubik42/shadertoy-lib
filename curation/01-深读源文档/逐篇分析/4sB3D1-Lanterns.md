@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_grid_lanterns_restricted
 ```
 
-## 视觉判断
+## 简介
+
+一个使用 2D grid DDA 加速程序化灯笼场景的 raytracing 示例。每个格子隐式生成一盏灯，射线按格子遍历，只测试当前格子的球/杆，再用邻域解析公式近似 AO 和发光贡献。
+
+## 视觉理解
 
 画面是一片程序化灯笼/发光球森林：大量竖杆和球形灯头在暗背景中延伸，近处橙红色灯体非常明亮，远处逐渐雾化。它像一片抽象的夜间发光装置，而不是具体自然场景。
 
 原始描述说明这是用 2D grid 加速 procedural content raytracing 的例子，光照无阴影所以速度快，ambient occlusion 半程序化半解析。源码顶部含非常严格的 iq 版权声明：只允许教育用途链接和未修改截图，不可托管/分发/改作/训练 AI 等。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass。`makeSphere(pos)` 用 grid cell 坐标 hash 出每个灯笼的位置、高度、半径和轻微动画；同一个 cell 还通过 `makeColor()` 和 `makeEmission()` 生成材质颜色和间歇发光强度。
 
@@ -31,38 +37,13 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | - |
 
-## 重写简介
-
-一个使用 2D grid DDA 加速程序化灯笼场景的 raytracing 示例。每个格子隐式生成一盏灯，射线按格子遍历，只测试当前格子的球/杆，再用邻域解析公式近似 AO 和发光贡献。
-
-## 可复用技巧
-
-- 无限/大规模重复对象场景可以用 grid traversal，只生成当前访问 cell 的几何。
-- 将 cell id 作为随机种子，可让物体位置、大小、颜色和发光保持稳定。
-- 周围格子的球体可用解析 AO/lighting 近似，避免发射大量 shadow rays。
-- `HW_PERFORMANCE` 控制采样数，适合给复杂 shader 做质量/性能分级。
-
-## 局限
-
-- 版权限制非常强，只应作为学习和引用 URL 使用；不要复制、改作、训练或直接集成。
-- 光照是 shadowless 的解析近似，真实遮挡和全局光照都被省略。
-- 每个 cell 只有一盏灯，结构规则性较强，变化主要来自 hash。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 在知识库 rights 标记中突出“强限制，仅教育引用”。
 - 与 grid traversal、procedural instancing、sphere AO 条目互链。
 - 若前端展示源码，应提示该条不可作为生成/改写素材直接复用。
 
-## 二次复查记录
-
-这条的教学价值在“程序实例场景的 grid traversal”，同时权利边界必须明确。源码顶部声明非常严格，手册里应把它作为阅读、链接和概念学习案例。技术上，`makeSphere(cell)` 根据 cell id 稳定生成灯笼球的位置、高度和半径，`makeColor()`/`makeEmission()` 再给同一 cell 生成颜色和发光强度。
-
-`castRay()` 是性能核心。它在 xz 平面做 2D DDA，射线每次跨入下一个 grid cell，只测试当前 cell 的球、杆和地面，最多 24 个 cell。这样场景看起来有大量灯笼，实际每条射线只生成并测试沿途访问到的少数 procedural objects。这个思路适合大规模重复物体、森林、灯阵、城市窗格等场景。
-
-着色没有发 shadow ray，而是用解析近似：`occSphere()` 对周围球做 ambient occlusion，`emmSphere()` 对本格和 8 邻域发光球做直接贡献。`HW_PERFORMANCE` 控制 VIS samples，低性能走 2 sample，高性能走 8 sample。教学时可以和 `Sphere - occlusion` 互链：两者都展示解析球体遮蔽/贡献怎样替代大量采样。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：相机射线与解析几何求交、法线、阴影、AO 与基础光照、火焰、极光、闪电、等离子与能量线。难度 4，定位：核心样本。
 
@@ -91,7 +72,30 @@ Pass 结构如下：
 - 做质量/权利边界页。提供 `HW_PERFORMANCE` 采样档、邻域范围、DDA 步数、DOF 开关、强限制版权说明和原创变体路线。
 - 前端展示建议：提供 2D grid traversal stepper、cell-instance generator inspector、analytic AO/emission panel、quality-tier switch、rights-restricted badge 和“程序灯阵 grid traversal 概念学习非可改作素材”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 无限/大规模重复对象场景可以用 grid traversal，只生成当前访问 cell 的几何。
+- 将 cell id 作为随机种子，可让物体位置、大小、颜色和发光保持稳定。
+- 周围格子的球体可用解析 AO/lighting 近似，避免发射大量 shadow rays。
+- `HW_PERFORMANCE` 控制采样数，适合给复杂 shader 做质量/性能分级。
+
+### 局限
+
+- 版权限制非常强，只应作为学习和引用 URL 使用；不要复制、改作、训练或直接集成。
+- 光照是 shadowless 的解析近似，真实遮挡和全局光照都被省略。
+- 每个 cell 只有一盏灯，结构规则性较强，变化主要来自 hash。
+
+### 二次复查记录
+
+这条的教学价值在“程序实例场景的 grid traversal”，同时权利边界必须明确。源码顶部声明非常严格，手册里应把它作为阅读、链接和概念学习案例。技术上，`makeSphere(cell)` 根据 cell id 稳定生成灯笼球的位置、高度和半径，`makeColor()`/`makeEmission()` 再给同一 cell 生成颜色和发光强度。
+
+`castRay()` 是性能核心。它在 xz 平面做 2D DDA，射线每次跨入下一个 grid cell，只测试当前 cell 的球、杆和地面，最多 24 个 cell。这样场景看起来有大量灯笼，实际每条射线只生成并测试沿途访问到的少数 procedural objects。这个思路适合大规模重复物体、森林、灯阵、城市窗格等场景。
+
+着色没有发 shadow ray，而是用解析近似：`occSphere()` 对周围球做 ambient occlusion，`emmSphere()` 对本格和 8 邻域发光球做直接贡献。`HW_PERFORMANCE` 控制 VIS samples，低性能走 2 sample，高性能走 8 sample。教学时可以和 `Sphere - occlusion` 互链：两者都展示解析球体遮蔽/贡献怎样替代大量采样。
+
+### 质量审计记录
 
 审计结论：这是大规模 procedural instance 场景的 2D grid DDA 加速案例，应放在 geometry.voxel-grid / grid traversal for procedural instances 节点。技术价值很高，但源码权利限制非常强，应作为阅读、链接和概念学习条目。
 

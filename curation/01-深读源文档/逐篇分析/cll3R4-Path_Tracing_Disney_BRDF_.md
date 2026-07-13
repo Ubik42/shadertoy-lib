@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_disney_brdf_path_tracer
 ```
 
-## 视觉判断
+## 简介
+
+Path Tracing (Disney BRDF) 是一个教育向 PBR 路径追踪 shader。它用 SDF 写出一组重复球体和平面，再给每个球分配不同 albedo、metallic、roughness 和 emissive 参数。Buffer A 对每个像素做随机采样和最多 6 次 bounce，按 Disney diffuse/specular 在 diffuse lobe 与 GGX specular lobe 之间抽样；Buffer B 把连续帧平均起来降低噪声；Image pass 负责 ACES tonemapping。它适合作为“实时 shader 里如何组织 path tracer + BRDF sampling + progressive accumulation”的教学样本。
+
+## 视觉理解
 
 缩略图显示的是一组材质球阵列：不同球体在同一平面和天空光环境下呈现金属、粗糙、镜面、半暗彩色和少量自发光材质。画面有明显路径追踪噪声，但噪声不是主体；主体是 PBR/BRDF 材质响应的对比展示。
 
@@ -21,7 +25,9 @@ deep_status: reviewed_visual_and_code_disney_brdf_path_tracer
 
 本地索引目前没有生成 本地样张，因此前端只能用缩略图作为视觉证据。源码与缩略图一致：Common 负责随机数、SDF 场景、天空和相机状态编码，Buffer A 生成单帧 path tracing 样本，Buffer B 渐进累积，Image 做 ACES 和 gamma。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构初判为 self-feedback buffer + image，复杂度为 high。
 
@@ -49,11 +55,7 @@ Pass 结构如下：
 | Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:4dXGR8 |
 | Buffer B | buffer | `buffer_b.glsl` | 2:keyboard /presets/tex00.jpg<br>1:buffer /media/previz/buffer00.png<br>0:buffer /media/previz/buffer01.png | 0:XsXGR8 |
 
-## 重写简介
-
-Path Tracing (Disney BRDF) 是一个教育向 PBR 路径追踪 shader。它用 SDF 写出一组重复球体和平面，再给每个球分配不同 albedo、metallic、roughness 和 emissive 参数。Buffer A 对每个像素做随机采样和最多 6 次 bounce，按 Disney diffuse/specular 在 diffuse lobe 与 GGX specular lobe 之间抽样；Buffer B 把连续帧平均起来降低噪声；Image pass 负责 ACES tonemapping。它适合作为“实时 shader 里如何组织 path tracer + BRDF sampling + progressive accumulation”的教学样本。
-
-## 教学拆解
+### 教学拆解
 
 ### 1. 为什么它不是普通 SDF 几何展示
 
@@ -71,44 +73,7 @@ SDF 在这里主要承担“可求交场景”的职责：`map()` 写出球阵�
 
 单帧 path tracing 必然噪声很大。Buffer B 默认 `MODE 1`，把当前 raw frame 与上一帧累积结果按样本数加权平均；相机移动、鼠标操作、W/S 缩放或 Space 会触发 refresh，让累积从新视角重新开始。源码还保留了 temporal reprojection 方案，包含 world position 重建、旧相机投影、深度 rejection 和 YCoCg 颜色夹取，适合继续学习实时降噪和 TAA 的边界。
 
-## 可复用技巧
-
-- 用 SDF 提供轻量可求交场景，再把主要复杂度放在材质和采样策略上。
-- 把 BRDF 采样函数设计成“返回贡献 + pdf”，方便 path tracer 用统一的 throughput 更新方式。
-- 用 GGX VNDF 采样 specular lobe，可以比直接采法线分布更贴近可见微表面。
-- 用独立 buffer 做 progressive accumulation，让单帧随机噪声随时间收敛。
-- 在累积 buffer 里保存相机状态和 refresh 时间，是实时 path tracing shader 常见的工程结构。
-
-## 局限
-
-- 当前没有本地样张，前端预览应使用 thumbnail，并标记为 visual-only。
-- BRDF 只覆盖 Disney diffuse + isotropic GGX specular，不是完整 Disney principled BSDF。
-- 默认场景更像材质采样测试台，不追求复杂构图或造型。
-- Buffer B 的 temporal reprojection 代码不是默认模式，学习时应先理解 progressive accumulation，再看 reprojection 分支。
-
-## 二次复查记录
-
-复查日期：2026-07-03
-
-这是一个很明确的教育向 path tracer：Buffer A 做单帧路径追踪，Buffer B 做渐进累积和相机状态管理，Image pass 做 ACES tonemapping/gamma。核心价值是 Disney diffuse + isotropic specular 的 BRDF 采样，而不是单纯 SDF 场景展示。
-
-源码关键路径：
-
-- Common 里包含随机数、hash、SDF `map()`、`trace()`、天空模拟、数据读写和相机状态编码。
-- `SampleGGXVNDF()` / `GGXVNDFPdf()` 是 specular 采样核心，使用 GGX visible normal distribution。
-- Buffer A 的 `evalDisneyDiffuse()`、`evalDisneySpecular()`、`sampleDisneyBRDF()` 负责 BRDF 评估与采样。
-- `sampleDisneyBRDF()` 根据 metallic / Fresnel 权重在 diffuse 和 specular lobe 之间选择；diffuse 用 cosine hemisphere，specular 用 microfacet normal 反射。
-- `pathtrace()` 最多 6 次 bounce，miss 时返回 skyColor，命中时累积 emission，并用 `brdf.rgb / brdf.a` 更新 throughput。
-- Buffer B 默认做 progressive accumulation；源码里也保留了 temporal reprojection 模式代码。
-- 相机控制、旧相机参数、刷新时间和鼠标状态写在首行数据区，Space / 鼠标 / W/S 都会触发或影响累积刷新。
-
-可学习点：
-
-- 适合放入“路径追踪 / PBR / BRDF 采样”知识库，不应只按画面风格归为几何 demo。
-- `brdf.a` 作为 pdf 通道返回，再用于 throughput，是学习 Monte Carlo path tracing 的关键结构。
-- Buffer B 的累积逻辑适合复用到其他低噪声实时 path tracing shader。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统。难度 5，定位：参考样本。
 
@@ -132,7 +97,7 @@ Path Tracing (Disney BRDF) 是一个教育向 PBR 路径追踪 shader。它用 S
 - 第七阶段接入 Buffer B progressive accumulation、相机刷新、随机种子和重置逻辑。移动相机或修改材质时必须清空累积，否则旧样本会拖出错误残影。
 - 第八阶段接 ACES tonemapping，并写教学边界：它是实时 shader 中组织 path tracer、Disney BRDF sampling 和 progressive accumulation 的样本，不是完整离线渲染器或生产级 PBR 校准工具。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 BRDF-material grid inspector。显示每个球的 albedo、metallic、roughness、emissive、material id、法线和命中距离。
 - 做 Disney-lobe sampler panel。拆开 `evalDisneyDiffuse`、`evalDisneySpecular`、Fresnel、GGX VNDF、diffuse/specular lobe 概率、sample direction 和 pdf。
@@ -140,7 +105,46 @@ Path Tracing (Disney BRDF) 是一个教育向 PBR 路径追踪 shader。它用 S
 - 做 progressive-accumulation monitor。展示 Buffer A 单帧 raw sample、Buffer B 样本数、相机刷新、Space/W/S 控制、旧样本清空和 ACES/gamma 输出。
 - 前端展示建议：提供 material-parameter grid、diffuse/specular lobe visualizer、GGX VNDF sample distribution、bounce contribution table、accumulation convergence graph、reprojection-disabled note、thumbnail/sample-status badge 和“教育向 Disney BRDF path tracer 非完整 principled BSDF/生产渲染器”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用 SDF 提供轻量可求交场景，再把主要复杂度放在材质和采样策略上。
+- 把 BRDF 采样函数设计成“返回贡献 + pdf”，方便 path tracer 用统一的 throughput 更新方式。
+- 用 GGX VNDF 采样 specular lobe，可以比直接采法线分布更贴近可见微表面。
+- 用独立 buffer 做 progressive accumulation，让单帧随机噪声随时间收敛。
+- 在累积 buffer 里保存相机状态和 refresh 时间，是实时 path tracing shader 常见的工程结构。
+
+### 局限
+
+- 当前没有本地样张，前端预览应使用 thumbnail，并标记为 visual-only。
+- BRDF 只覆盖 Disney diffuse + isotropic GGX specular，不是完整 Disney principled BSDF。
+- 默认场景更像材质采样测试台，不追求复杂构图或造型。
+- Buffer B 的 temporal reprojection 代码不是默认模式，学习时应先理解 progressive accumulation，再看 reprojection 分支。
+
+### 二次复查记录
+
+复查日期：2026-07-03
+
+这是一个很明确的教育向 path tracer：Buffer A 做单帧路径追踪，Buffer B 做渐进累积和相机状态管理，Image pass 做 ACES tonemapping/gamma。核心价值是 Disney diffuse + isotropic specular 的 BRDF 采样，而不是单纯 SDF 场景展示。
+
+源码关键路径：
+
+- Common 里包含随机数、hash、SDF `map()`、`trace()`、天空模拟、数据读写和相机状态编码。
+- `SampleGGXVNDF()` / `GGXVNDFPdf()` 是 specular 采样核心，使用 GGX visible normal distribution。
+- Buffer A 的 `evalDisneyDiffuse()`、`evalDisneySpecular()`、`sampleDisneyBRDF()` 负责 BRDF 评估与采样。
+- `sampleDisneyBRDF()` 根据 metallic / Fresnel 权重在 diffuse 和 specular lobe 之间选择；diffuse 用 cosine hemisphere，specular 用 microfacet normal 反射。
+- `pathtrace()` 最多 6 次 bounce，miss 时返回 skyColor，命中时累积 emission，并用 `brdf.rgb / brdf.a` 更新 throughput。
+- Buffer B 默认做 progressive accumulation；源码里也保留了 temporal reprojection 模式代码。
+- 相机控制、旧相机参数、刷新时间和鼠标状态写在首行数据区，Space / 鼠标 / W/S 都会触发或影响累积刷新。
+
+可学习点：
+
+- 适合放入“路径追踪 / PBR / BRDF 采样”知识库，不应只按画面风格归为几何 demo。
+- `brdf.a` 作为 pdf 通道返回，再用于 throughput，是学习 Monte Carlo path tracing 的关键结构。
+- Buffer B 的累积逻辑适合复用到其他低噪声实时 path tracing shader。
+
+### 质量审计记录
 
 审计日期：2026-07-08
 
@@ -149,4 +153,3 @@ Path Tracing (Disney BRDF) 是一个教育向 PBR 路径追踪 shader。它用 S
 技术标签保留“路径追踪”“PBR_BRDF”“SDF_Raymarching”“时间累积”“多 Pass 管线”“键盘/鼠标交互”“色调映射”。移除“流体模拟”“空间能量”“体积云/体积渲染”等误判；源码里的 skyColor 是环境光和雾化背景，不是星空/星云主题，也不是画面核心的体积效果。Buffer B 的累积不是流体反馈，画面里的随机颗粒是 path tracing 采样噪声，不是 procedural noise / value noise / Perlin noise 效果。
 
 资源判断：没有模型资源；没有 texture/media 主体输入；keyboard 只用于 W/S、Space 和相机刷新控制。本地预览能力仍是 visual-only，因为 `render_sample` 为空，但源码、thumbnail 和 pass 结构足以支撑技术审计。
-

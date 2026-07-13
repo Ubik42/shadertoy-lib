@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/4ljGRd-Annotated_Ray_Tracing.png
 deep_status: reviewed_visual_and_code_ray_tracing_tutorial
 ```
 
-## 视觉判断
+## 简介
+
+带大量注释的基础 ray tracing 教学 shader。它用 sphere/plane intersection、shadow ray、镜面反射 bounce、diffuse/specular 材质和 epsilon 偏移构建三球一地面的教学场景，适合作为实时 ray tracer 入门代码。
+
+## 视觉理解
 
 本地截图是一个基础 ray tracing 教学场景：灰色地面上有三个球体，分别是洋红小球、蓝色大球和白色小球；地面有镜面反射，球体投下硬阴影，背景是浅灰蓝色。画面构成简单，但反射、阴影、specular 和 diffuse 的差异很清楚，适合做入门教学。
 
 原始描述指向一篇 annotated realtime raytracing 博文，源码本身也包含大量英文讲解注释。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 single image pass 的基础 ray tracer，不是 Monte Carlo path tracer。代码用显式 `struct` 定义 ray、light、material、intersection、sphere 和 plane，然后手写 sphere/plane intersection 与多次镜面反射。
 
@@ -38,39 +44,13 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | - |
 
-## 重写简介
-
-带大量注释的基础 ray tracing 教学 shader。它用 sphere/plane intersection、shadow ray、镜面反射 bounce、diffuse/specular 材质和 epsilon 偏移构建三球一地面的教学场景，适合作为实时 ray tracer 入门代码。
-
-## 可复用技巧
-
-- 把 `Ray`、`Material`、`Intersect`、primitive 分成结构体，有助于把 ray tracing 教程写清楚。
-- shadow ray 是最小直接光照遮挡模型：从命中点沿光源方向再 trace 一次即可。
-- 镜面反射可先用固定 bounce 循环实现，再逐步扩展到随机采样 path tracing。
-- 每次生成新 ray 时用 epsilon 沿方向挪开，能避免 self-intersection 黑斑。
-
-## 局限
-
-- 本地源码没有明显许可声明，复用前需要回到原始页面或博文确认授权。
-- 这是确定性 ray tracing，不含真实全局光、随机积分、BRDF 采样或降噪。
-- 几何只覆盖 sphere 和 plane，材质也只有简单 diffuse/specular 混合。
-- 画面反射和阴影适合教学，不适合作为高质量渲染参考。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 把它和 `Basic Montecarlo`、`GLSL smallpt`、`Path Tracing (Disney BSDF)` 组成 ray tracing 学习阶梯。
 - 抽出最小 “sphere + plane + shadow ray + reflection” 教程模板。
 - 在知识库里给它标注为“教学结构优先”。
 
-## 二次复查记录
-
-这篇应作为“ray tracing 入门控制流”的标准案例。它的画面很简单，但代码结构非常适合教学：Ray、Material、Intersect、Sphere、Plane 都用结构体表达，`trace` 只负责找最近交点，`radiance` 负责光照、shadow ray 和反射 bounce。这种分层比很多短小 ray tracer 更适合初学者。
-
-核心学习顺序应该是：先看 sphere/plane intersection，理解命中距离和法线；再看 shadow ray，理解为什么从命中点沿光源方向再 trace 一次能得到硬阴影；最后看 `reflect` 和固定 bounce loop，理解镜面反射如何递归地“继续追光线”。它不是 path tracing，也没有随机采样，因此更像 deterministic ray tracer 课。
-
-它的独特价值是注释密度高、概念名清晰。手册里可以把它作为 raymarch/SDF 之外的另一条基础线：解析求交、显式 primitive、shadow ray、reflection bounce。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交。辅助关联：法线、阴影、AO 与基础光照。难度 2，定位：教程样本。
 
@@ -97,7 +77,31 @@ Pass 结构如下：
 - 做学习阶梯对照。把 deterministic ray tracing、Monte Carlo、smallpt path tracing、MIS path tracing 的差异列成表，说明这篇负责入门控制流。
 - 前端展示建议：提供 ray-bounce stepper、primitive-intersection debugger、shadow-ray visibility view、reflection-throughput timeline、material-lighting split 和“确定性 ray tracer 入门非 path tracing/GI”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 把 `Ray`、`Material`、`Intersect`、primitive 分成结构体，有助于把 ray tracing 教程写清楚。
+- shadow ray 是最小直接光照遮挡模型：从命中点沿光源方向再 trace 一次即可。
+- 镜面反射可先用固定 bounce 循环实现，再逐步扩展到随机采样 path tracing。
+- 每次生成新 ray 时用 epsilon 沿方向挪开，能避免 self-intersection 黑斑。
+
+### 局限
+
+- 本地源码没有明显许可声明，复用前需要回到原始页面或博文确认授权。
+- 这是确定性 ray tracing，不含真实全局光、随机积分、BRDF 采样或降噪。
+- 几何只覆盖 sphere 和 plane，材质也只有简单 diffuse/specular 混合。
+- 画面反射和阴影适合教学，不适合作为高质量渲染参考。
+
+### 二次复查记录
+
+这篇应作为“ray tracing 入门控制流”的标准案例。它的画面很简单，但代码结构非常适合教学：Ray、Material、Intersect、Sphere、Plane 都用结构体表达，`trace` 只负责找最近交点，`radiance` 负责光照、shadow ray 和反射 bounce。这种分层比很多短小 ray tracer 更适合初学者。
+
+核心学习顺序应该是：先看 sphere/plane intersection，理解命中距离和法线；再看 shadow ray，理解为什么从命中点沿光源方向再 trace 一次能得到硬阴影；最后看 `reflect` 和固定 bounce loop，理解镜面反射如何递归地“继续追光线”。它不是 path tracing，也没有随机采样，因此更像 deterministic ray tracer 课。
+
+它的独特价值是注释密度高、概念名清晰。手册里可以把它作为 raymarch/SDF 之外的另一条基础线：解析求交、显式 primitive、shadow ray、reflection bounce。
+
+### 质量审计记录
 
 审计结论：这是带高密度注释的确定性 ray tracing 入门案例，源码没有明确统一许可证。它应作为 ray tracing 学习阶梯的起点，用来讲解析求交、shadow ray 和固定镜面 bounce，而不是 path tracing。
 

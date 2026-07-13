@@ -10,44 +10,23 @@ render_sample: artifacts/render-samples/Xst3Dj-Viscous_Fingering.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个流体感连续元胞自动机 shader。它在反馈缓冲中用 3x3 邻域计算 laplacian、curl 和 divergence，再把局部状态旋转和扩散，最终把状态法线的 z 分量显示成黑白 viscous fingering 图案。
+
+## 视觉理解
 
 截图是黑白高对比的枝状图案，像墨水在另一种黏性液体里扩张形成的指状分叉。画面密布白色树枝状通道和黑色旋涡核心，既像 viscous fingering，也像反应扩散纹理。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 Buffer A 是连续元胞自动机反馈。每个像素保存三通道状态，代码读取 3x3 邻域，按中心、边邻居、角邻居计算 laplacian。随后从邻域向量差分得到 curl 和 divergence：curl 决定局部旋转角，divergence 与 laplacian 一起影响状态的扩散和收缩。
 
 更新规则把当前向量、laplacian、divergence 和旋转组合成新的 `a,b,div`，并 clamp 到 [-1,1]。前 10 帧或按键 reset 时用噪声初始化。Image pass 非常简单，只取 Buffer A 的三通道归一化后显示 `norm.z`，于是内部状态的 divergence/相位结构被转成黑白指状纹理。
 
-## 重写简介
-
-一个流体感连续元胞自动机 shader。它在反馈缓冲中用 3x3 邻域计算 laplacian、curl 和 divergence，再把局部状态旋转和扩散，最终把状态法线的 z 分量显示成黑白 viscous fingering 图案。
-
-## 可复用技巧
-
-- 反馈缓冲加 3x3 邻域足以生成复杂的流体/反应扩散纹理。
-- curl 控制局部旋转，divergence 控制收缩/扩张，两者组合能产生分叉。
-- 显示层可以极简，只要内部状态设计得好，黑白也很有表现力。
-- reset 输入对这类自组织系统很重要，便于重新开始图案演化。
-
-## 局限
-
-- 这是视觉类连续 CA，不是严格 Navier-Stokes 或真实黏性流体。
-- 图案高度依赖初始噪声和参数，难以精确控制局部分支。
-- 单张截图不能表达它的时间演化过程。
-
-## 二次复查记录
-
-- 复查日期：2026-07-03
-- 入库理由：高优先级，原因包括复杂技术、交互审计、多 pass 反馈和预览能力缺口；需要把连续 CA 状态、reset 和视觉化输出分开记录。
-- Pass / 状态结构：Buffer A 读取噪声 texture、keyboard 和自身历史 buffer，维护三通道连续状态；Image 读取 Buffer A 并显示归一化后的 `norm.z`。没有模型、视频、musicstream、sound 或 volume。
-- 核心算法：Buffer A 读取 3x3 邻域，计算三通道 laplacian、curl 与 divergence。`curl` 经过 `pow(abs(curl), pwr)` 变成旋转角，状态向量被局部旋转；laplacian、divergence 和 laplacian of divergence 控制扩散/收缩，前 10 帧或 space reset 时用噪声重新初始化。
-- 资源判断：外部 texture 只是初始化噪声；核心图案来自反馈自动机。keyboard 只负责 reset，视觉主体不依赖媒体资源。
-- 预览边界：静态截图不能表现枝状图案的生成过程；前端最好支持时间序列预览或 reset 前后对比。
-- 知识库用途：适合作为“continuous cellular automata”“curl/divergence 反馈纹理”“viscous fingering visual approximation”“黑白状态场可视化”的案例。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM。难度 4，定位：核心样本。
 
@@ -73,7 +52,32 @@ Buffer A 是连续元胞自动机反馈。每个像素保存三通道状态，�
 - 做 reset/keyboard 交互验证。前端显示当前是否触发 reset、使用的噪声种子和重新演化帧数，避免把单次随机结果当作确定形态。
 - 前端展示建议：提供 state channel viewer、operator inspector、evolution timeline、parameter grid、reset button 和“视觉 CA 非真实流体”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 反馈缓冲加 3x3 邻域足以生成复杂的流体/反应扩散纹理。
+- curl 控制局部旋转，divergence 控制收缩/扩张，两者组合能产生分叉。
+- 显示层可以极简，只要内部状态设计得好，黑白也很有表现力。
+- reset 输入对这类自组织系统很重要，便于重新开始图案演化。
+
+### 局限
+
+- 这是视觉类连续 CA，不是严格 Navier-Stokes 或真实黏性流体。
+- 图案高度依赖初始噪声和参数，难以精确控制局部分支。
+- 单张截图不能表达它的时间演化过程。
+
+### 二次复查记录
+
+- 复查日期：2026-07-03
+- 入库理由：高优先级，原因包括复杂技术、交互审计、多 pass 反馈和预览能力缺口；需要把连续 CA 状态、reset 和视觉化输出分开记录。
+- Pass / 状态结构：Buffer A 读取噪声 texture、keyboard 和自身历史 buffer，维护三通道连续状态；Image 读取 Buffer A 并显示归一化后的 `norm.z`。没有模型、视频、musicstream、sound 或 volume。
+- 核心算法：Buffer A 读取 3x3 邻域，计算三通道 laplacian、curl 与 divergence。`curl` 经过 `pow(abs(curl), pwr)` 变成旋转角，状态向量被局部旋转；laplacian、divergence 和 laplacian of divergence 控制扩散/收缩，前 10 帧或 space reset 时用噪声重新初始化。
+- 资源判断：外部 texture 只是初始化噪声；核心图案来自反馈自动机。keyboard 只负责 reset，视觉主体不依赖媒体资源。
+- 预览边界：静态截图不能表现枝状图案的生成过程；前端最好支持时间序列预览或 reset 前后对比。
+- 知识库用途：适合作为“continuous cellular automata”“curl/divergence 反馈纹理”“viscous fingering visual approximation”“黑白状态场可视化”的案例。
+
+### 质量审计记录
 
 审计结论：这篇应放在连续元胞自动机/反馈纹理模拟章节。截图中的黑白枝状指进图案来自 Buffer A 的三通道状态演化，不是直接绘制的分支，也不是严格 Navier-Stokes 流体求解。
 

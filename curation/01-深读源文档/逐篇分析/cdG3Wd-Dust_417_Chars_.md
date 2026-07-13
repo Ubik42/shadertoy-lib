@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/cdG3Wd-Dust_417_Chars_.png
 deep_status: reviewed_visual_and_code_codegolf_dust_volume_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 shader。Common 用宏压缩样板，Buffer A 在重复盒距离场中 raymarch，并在命中后把采样点随机拉回相机路径制造 dust 体积分布，Image pass 只显示反馈结果。最终画面像一张高噪点、高对比的体积光废墟照片。
+
+## 视觉理解
 
 缩略图是一个高反差、强噪点、带轻微色散的黑白废墟/室内空间。左上大面积过曝，右侧和下方压黑，画面里有重复盒体、断裂建筑、平台和柱状结构的暗示。它像一张低清摄影或胶片扫描，空气中充满颗粒尘埃，体积光把场景冲成粗粝的明暗块。
 
 这个效果的重点不是几何可读性，而是“尘埃中的空间感”。很多结构只是重复盒分形和体积累积带来的错觉，风格上的噪声、抖动和色差是作品有意保留的 code-golf 气质。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这个 shader 的重点是极限压缩。Common 定义了旋转矩阵宏 `R`、缩写版 `mainImage` 宏 `M` 和贴图读取宏 `T`，把常用样板代码压到很短。Image pass 只负责 `O = T`，也就是把 Buffer A 的结果显示出来；真正的体积效果全在 Buffer A。
 
@@ -29,11 +35,7 @@ Buffer A 的相机也写得很短：`d = vec3(I+I,r)-r` 从屏幕坐标和分辨
 
 最后 `O.rg = T.gb` 把上一帧/当前 buffer 的通道错开，形成基本色差。Image pass 读取 Buffer A；metadata 里的 musicstream 挂在 Image ch1，但当前 Image 代码没有采样它，视觉核心依赖的是 feedback buffer 和噪声纹理。
 
-## 重写简介
-
-一个把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 shader。Common 用宏压缩样板，Buffer A 在重复盒距离场中 raymarch，并在命中后把采样点随机拉回相机路径制造 dust 体积分布，Image pass 只显示反馈结果。最终画面像一张高噪点、高对比的体积光废墟照片。
-
-## 教学拆解
+### 教学拆解
 
 建议按五层阅读：
 
@@ -45,31 +47,7 @@ Buffer A 的相机也写得很短：`d = vec3(I+I,r)-r` 从屏幕坐标和分辨
 
 练习时可以先把源码按变量展开重写成可读版；再关掉随机拉回那一行，观察画面会如何变成普通重复盒 raymarch；最后切换注释里的静态噪声/动画噪声版本，比较尘埃稳定性。
 
-## 可复用技巧
-
-- 在极简 shader 里，宏可以把 `mainImage`、resolution、texture sample 全部缩成短符号。
-- 用 `mod` 和 `abs` 重复折叠空间，可以用很少代码生成复杂建筑/盒体结构。
-- 第一次 march 中用随机贴图把点拉回相机方向，是一种低成本的尘埃体积分布技巧。
-- 反馈 buffer 可以承接主要渲染结果，Image pass 只做显示和轻量后处理。
-
-## 局限
-
-- 为了字符数牺牲了可读性，很多变量语义只能靠执行路径和注释反推。
-- 画面是高度风格化的噪声/体积光，不适合需要稳定几何语义的场景。
-- 本地截图有强烈低清颗粒感，这是作品风格的一部分，不是渲染错误。
-- musicstream 没有参与当前视觉计算；缺音频不影响核心效果判断。
-
-## 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：高优先级，原因包括 Top 200、音乐流缺口、Buffer A feedback 和 417 字符 code-golf 技术价值；需要区分音频缺口与核心渲染资源。
-- Pass / 状态结构：Common 用宏缩短 `mainImage`、resolution 和 texture 读取；Buffer A 是主体，读取自身 feedback 和 ch1 噪声纹理，在重复盒分形场中做短代码 raymarch、尘埃采样、亮度累积和色差；Image pass 只显示 Buffer A，musicstream 挂在 Image ch1 但源码没有读取。
-- 资源判断：没有模型资源；ch1 是 2D 噪声纹理，ch0 是 feedback buffer。SoundCloud musicstream 是伴随音乐，不参与当前 GLSL 计算。
-- 教学定位：code-golf 体积光案例，重点是宏压缩、重复盒距离场、随机拉回相机路径制造 dust、以及 feedback 显示链路。
-- 预览边界：截图可作为风格样本；由于是 code-golf 和 feedback 结构，短 settle 下噪声/颗粒会更明显，但这不等于渲染失败。
-- 调试建议：拆“code-golf 宏压缩模式”“重复盒分形体积感”“噪声贴图拉回相机方向制造 dust”三个条目；预览端可增加多帧累积对比。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧。辅助关联：云、雾、烟与体积积分、空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：案例样本。
 
@@ -94,7 +72,7 @@ Buffer A 的相机也写得很短：`d = vec3(I+I,r)-r` 从屏幕坐标和分辨
 - 做低噪声教学版。固定噪声、减弱通道交换、降低反馈残影或提高采样稳定性，再和原版对照。这样可以同时保留“417 chars”风格和适合阅读的结构图。
 - 最后总结它适合学习 code-golf 体积尘埃和风格化空间感，不适合当稳定建筑模型或真实体积光模板。musicstream 只在 metadata 中出现，不进入视觉学习主线。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 code-golf expansion viewer。把 Common 中的 `M/R/T` 宏、复用变量、相机位置、射线方向、累积色和纹理采样逐项展开成可读版，对照 417 字符原写法。
 - 做 dust-trick path inspector。显示第一次 surface march 命中点、相机起点、噪声驱动的随机回拉点、改写后的二次 march 方向和最终颗粒体积光贡献。
@@ -102,7 +80,33 @@ Buffer A 的相机也写得很短：`d = vec3(I+I,r)-r` 从屏幕坐标和分辨
 - 做 feedback-chromatic layer teardown。逐步开关 Buffer A 自反馈、通道错位、色差残影、噪声纹理、settle 帧数和 Image 直显，区分风格颗粒与渲染失败。
 - 前端展示建议：提供 macro-expanded readable view、dust random-pullback overlay、repeated-box distance debug、feedback settle timeline、noise/static-vs-animated toggle、musicstream-not-used note、license-unknown badge 和“code-golf 尘埃体积光非稳定建筑模型”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 在极简 shader 里，宏可以把 `mainImage`、resolution、texture sample 全部缩成短符号。
+- 用 `mod` 和 `abs` 重复折叠空间，可以用很少代码生成复杂建筑/盒体结构。
+- 第一次 march 中用随机贴图把点拉回相机方向，是一种低成本的尘埃体积分布技巧。
+- 反馈 buffer 可以承接主要渲染结果，Image pass 只做显示和轻量后处理。
+
+### 局限
+
+- 为了字符数牺牲了可读性，很多变量语义只能靠执行路径和注释反推。
+- 画面是高度风格化的噪声/体积光，不适合需要稳定几何语义的场景。
+- 本地截图有强烈低清颗粒感，这是作品风格的一部分，不是渲染错误。
+- musicstream 没有参与当前视觉计算；缺音频不影响核心效果判断。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：高优先级，原因包括 Top 200、音乐流缺口、Buffer A feedback 和 417 字符 code-golf 技术价值；需要区分音频缺口与核心渲染资源。
+- Pass / 状态结构：Common 用宏缩短 `mainImage`、resolution 和 texture 读取；Buffer A 是主体，读取自身 feedback 和 ch1 噪声纹理，在重复盒分形场中做短代码 raymarch、尘埃采样、亮度累积和色差；Image pass 只显示 Buffer A，musicstream 挂在 Image ch1 但源码没有读取。
+- 资源判断：没有模型资源；ch1 是 2D 噪声纹理，ch0 是 feedback buffer。SoundCloud musicstream 是伴随音乐，不参与当前 GLSL 计算。
+- 教学定位：code-golf 体积光案例，重点是宏压缩、重复盒距离场、随机拉回相机路径制造 dust、以及 feedback 显示链路。
+- 预览边界：截图可作为风格样本；由于是 code-golf 和 feedback 结构，短 settle 下噪声/颗粒会更明显，但这不等于渲染失败。
+- 调试建议：拆“code-golf 宏压缩模式”“重复盒分形体积感”“噪声贴图拉回相机方向制造 dust”三个条目；预览端可增加多帧累积对比。
+
+### 质量审计记录
 
 - 审计日期：2026-07-08
 - 审计结论：本条目已经完成源码与教学质量审计，可作为 code-golf 体积尘埃案例进入教学手册；音乐流缺口不应继续阻塞视觉学习。

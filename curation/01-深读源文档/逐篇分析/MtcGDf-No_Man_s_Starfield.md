@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_mit_component
 ```
 
-## 视觉判断
+## 简介
+
+No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺噪声纹理，再沿视线遍历 3D chunk grid，用噪声和 hash 决定每个 chunk 是否含星星或黑洞，并以解析方式绘制星核、辉光、黑洞扭曲和星云背景。知识库中适合作为“体素格遍历式星场”“No Man's Sky 风格银河地图”“procedural nebula/star distribution”的参考。
+
+## 视觉理解
 
 本地缩略图是 No Man's Sky 风格的星图飞行：深蓝背景、稀疏星云噪声和大量按网格/星团分布的亮星点，其中部分星点带十字/蝶形辉光，也有概率黑洞扰动。它应归入 procedural starfield、chunk traversal、galactic map、nebula background，而不是云、火焰或抽象纹理。
 
@@ -19,7 +23,9 @@ deep_status: reviewed_visual_and_code_mit_component
 
 原始描述线索：Flight through a starfield inspired by the galactic map in No Man's Sky。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构为 buffer + image，复杂度为 medium。Buffer A 生成可平铺噪声纹理，Image 做 3D chunk traversal、星星/黑洞判定、星云背景和 alpha compositing。
 
@@ -54,39 +60,13 @@ Pass 结构如下：
 - 星星颜色由 `getStarColor` 和噪声控制，远处逐渐趋白；`getStarGlowColor` 用角度产生十字/蝶形辉光。
 - 黑洞 chunk 会吸黑核心或弯曲 rayDirection；如果前景 alpha 未满，最后用 `getNebulaColor` 叠加多层彩色星云背景。
 
-## 重写简介
-
-No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺噪声纹理，再沿视线遍历 3D chunk grid，用噪声和 hash 决定每个 chunk 是否含星星或黑洞，并以解析方式绘制星核、辉光、黑洞扭曲和星云背景。知识库中适合作为“体素格遍历式星场”“No Man's Sky 风格银河地图”“procedural nebula/star distribution”的参考。
-
-## 可复用技巧
-
-- 大规模星场不必真实生成数组；用 chunk 坐标 + hash/noise 即可按需决定是否存在星点。
-- Ray 在 unit grid 中逐格前进，比固定步长采样更适合稀疏星场。
-- 星点可以解析绘制：ray 到星心距离决定核心/辉光，避免真实 sphere raymarch。
-- 可平铺噪声 atlas 既能控制星团密度，也能生成星云层。
-- 黑洞可以作为少量特殊 chunk，直接修改 rayDirection 来制造引力透镜感。
-
-## 局限
-
-- 星体是解析 billboard/glow 表达，不是真正的 3D 天体材质。
-- chunk traversal 上限 200 次，DRAW_DISTANCE 和阈值直接影响性能与星密度。
-- Buffer A 的 simplex noise 是 MIT 组件；整体 shader 复用时仍应保留来源说明并核对作者许可。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 录制飞行过程，确认星团密度、黑洞扭曲和星云背景在运动中稳定。
 - 画出 ray chunk traversal 的流程，作为稀疏程序星场教程。
 - 如果后续做星图生成，应把 `hasStar` 阈值、cluster scale 和 draw distance 暴露为可调参数。
 
-## 二次复查记录
-
-这条适合放入“稀疏空间按需生成”的学习节点。它没有预先生成星星数组，而是把宇宙拆成 unit chunk grid，视线在网格中逐格前进。`hasStar(chunk)` 和 `hasBlackHole(chunk)` 用 chunk 坐标、hash 和 Buffer A 里的平铺噪声决定当前格是否有对象；`getStarPosition` 再在格内给星点一个确定位置。这样星场可以无限延展，但每一帧只检查射线穿过的有限 chunk。
-
-Buffer A 负责一个可平铺 noise atlas，既能控制星团密度，也能给星云背景提供连续层次。Image pass 的关键不是 raymarch SDF，而是 voxel traversal：`move` 找下一个格边界，`moveInsideBox` 更新 chunk 坐标，最多遍历 200 个格。星体本身是解析 billboard/glow：通过 ray 到星心的最近距离决定星核和十字/蝶形辉光；黑洞则是少量特殊 chunk，对 rayDirection 做扰动或吸黑核心。
-
-它的教学亮点是“稀疏对象场景不用每步采样密度场”。如果要做银河地图、航行星场、粒子云、太空背景，这种 chunk + hash/noise 的按需生成比维护大数组更适合 shader。边界是星星不是真实 3D 天体，黑洞是视觉扭曲近似，密度和性能受 traversal 上限、阈值和噪声尺度强烈控制。Buffer A 的 simplex noise 组件有 MIT 来源，复用要保留来源说明。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：体素、网格遍历与离散空间、Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：核心样本。
 
@@ -112,7 +92,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 第七阶段做稀疏对象模板迁移。把星点换成太空尘、信标、矿点或航道标记，保留 chunk traversal + hash existence + analytic draw 的结构。
 - 最后把它作为稀疏空间对象按需生成案例：大规模数组不需要真实存储，chunk 坐标和 hash/noise 就能稳定生成星场。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 推荐学习定位：这是稀疏空间对象按需生成样本，适合放在 hash、3D grid traversal 和星云背景之后学习。
 - 前端分层建议：显示 Buffer A 可平铺噪声、chunk traversal 路径、hasStar/hasBlackHole 判定、星核/glow 解析绘制、黑洞扰动和星云背景。
@@ -120,7 +100,31 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 参数面板建议：星密度阈值、cluster scale、draw distance、最大 traversal 次数、glow 半径和黑洞概率都应可调。
 - 前端展示建议：做成“No Man's Starfield 稀疏生成页”，预览旁显示当前 ray 穿过的 chunk 列表和命中对象类型。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 大规模星场不必真实生成数组；用 chunk 坐标 + hash/noise 即可按需决定是否存在星点。
+- Ray 在 unit grid 中逐格前进，比固定步长采样更适合稀疏星场。
+- 星点可以解析绘制：ray 到星心距离决定核心/辉光，避免真实 sphere raymarch。
+- 可平铺噪声 atlas 既能控制星团密度，也能生成星云层。
+- 黑洞可以作为少量特殊 chunk，直接修改 rayDirection 来制造引力透镜感。
+
+### 局限
+
+- 星体是解析 billboard/glow 表达，不是真正的 3D 天体材质。
+- chunk traversal 上限 200 次，DRAW_DISTANCE 和阈值直接影响性能与星密度。
+- Buffer A 的 simplex noise 是 MIT 组件；整体 shader 复用时仍应保留来源说明并核对作者许可。
+
+### 二次复查记录
+
+这条适合放入“稀疏空间按需生成”的学习节点。它没有预先生成星星数组，而是把宇宙拆成 unit chunk grid，视线在网格中逐格前进。`hasStar(chunk)` 和 `hasBlackHole(chunk)` 用 chunk 坐标、hash 和 Buffer A 里的平铺噪声决定当前格是否有对象；`getStarPosition` 再在格内给星点一个确定位置。这样星场可以无限延展，但每一帧只检查射线穿过的有限 chunk。
+
+Buffer A 负责一个可平铺 noise atlas，既能控制星团密度，也能给星云背景提供连续层次。Image pass 的关键不是 raymarch SDF，而是 voxel traversal：`move` 找下一个格边界，`moveInsideBox` 更新 chunk 坐标，最多遍历 200 个格。星体本身是解析 billboard/glow：通过 ray 到星心的最近距离决定星核和十字/蝶形辉光；黑洞则是少量特殊 chunk，对 rayDirection 做扰动或吸黑核心。
+
+它的教学亮点是“稀疏对象场景不用每步采样密度场”。如果要做银河地图、航行星场、粒子云、太空背景，这种 chunk + hash/noise 的按需生成比维护大数组更适合 shader。边界是星星不是真实 3D 天体，黑洞是视觉扭曲近似，密度和性能受 traversal 上限、阈值和噪声尺度强烈控制。Buffer A 的 simplex noise 组件有 MIT 来源，复用要保留来源说明。
+
+### 质量审计记录
 
 审计结论：这是稀疏星场的 chunk traversal 与按需生成案例，Buffer A 含 MIT simplex noise 组件。它应放在“稀疏空间对象如何按需生成”的学习节点，而不是普通星空背景图案。
 

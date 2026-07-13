@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_macro_text_framework_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个面向 shader 调试和 UI 的宏式文本框架。它把 ASCII 字符图集采样封装成 `_A _b _0 _EXC` 等宏，再用 `makeStr` 生成可调用的字符串函数；动态数字、动态字符和小数打印通过参数化宏进入字符串定义。Image pass 展示了静态文本、动态数字、特殊字符和彩色/缩放文本的用法。
+
+在学习地图里，它是“如何在 GLSL 没有字符串的环境里构造可维护文字系统”的案例。它的价值不在画面炫丽，而在工程表达：把难读的字符编号转换成可读的 shader 端 DSL。
+
+## 视觉理解
 
 缩略图是一个文字工具展示页：黑底上分多行显示彩色等宽字体，包括静态英文、静态数字、动态数字、小数、动态字符、特殊符号，以及缩小后的长句。它不是视觉特效场景，而是 shader 内部调试和 UI 文本绘制工具。
 
@@ -21,7 +27,9 @@ deep_status: reviewed_visual_and_code_macro_text_framework_deep
 
 源码由 Image + Common 两个 pass 组成。Common 定义文本框架，Image 展示用法。它依赖一张 ASCII 字体纹理，采样 `iChannel0`。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 Common pass 里最核心的是一套预处理宏。`makeStr(func_name)` 会展开成一个函数声明：
 
@@ -57,13 +65,7 @@ float _char(sampler2D s, vec2 u, int id) {
 
 Image pass 的主函数只负责展示：先把 `fragCoord / iResolution.y` 转成以屏幕高度归一化的坐标，再乘 `font_size` 控制字高；每打印一行就调整 `uv.y`，并用不同颜色乘上对应文本函数的 mask。最后一行把 `uv *= 2.`，展示同一套文本函数可以通过调用前缩放坐标来改变字体大小。
 
-## 重写简介
-
-一个面向 shader 调试和 UI 的宏式文本框架。它把 ASCII 字符图集采样封装成 `_A _b _0 _EXC` 等宏，再用 `makeStr` 生成可调用的字符串函数；动态数字、动态字符和小数打印通过参数化宏进入字符串定义。Image pass 展示了静态文本、动态数字、特殊字符和彩色/缩放文本的用法。
-
-在学习地图里，它是“如何在 GLSL 没有字符串的环境里构造可维护文字系统”的案例。它的价值不在画面炫丽，而在工程表达：把难读的字符编号转换成可读的 shader 端 DSL。
-
-## 教学拆解
+### 教学拆解
 
 建议按六步读：
 
@@ -76,42 +78,7 @@ Image pass 的主函数只负责展示：先把 `fragCoord / iResolution.y` 转�
 
 练习时可以先新增一行自己的 `makeStr`；再改 `CHAR_SPACING` 看等宽字距如何变化；最后写一个 `makeStr1f` 打印鼠标坐标，理解这套系统对调试 shader 参数的价值。
 
-## 可复用技巧
-
-- 用宏把字符 id 包装成可读 token，可以显著提升 shader 文本的可维护性。
-- 字符函数返回 mask，颜色、位置、缩放都留给调用方处理，复用性更好。
-- 通过调用前变换 `uv` 做排版，比在字体函数内部塞位置参数更简单。
-- 动态字符可以通过 ASCII 编号偏移实现，不需要真正的字符串类型。
-- 小数打印适合调试，但应控制位数和调用次数，避免性能开销失控。
-
-## 局限
-
-- 依赖 ASCII 字体纹理，前端预览和本地渲染必须正确绑定 `iChannel0`。
-- 宏 DSL 可读性比数字数组强，但仍然不是普通字符串，编辑长文会比较笨重。
-- `_decimal` 使用循环、`pow` 和逐位计算，适合少量调试文本，不适合大量实时表格。
-- 源码注释提示已有性能更好的新版本；当前条目应作为宏式设计样本，而不是最终性能方案。
-
-## 二次复查记录
-
-### 学习定位
-
-这个 shader 应该放在“shader 调试文本 / 宏式字符串 DSL”这一类。它的重点不是大段文本压缩效率，而是让 GLSL 源码里的字符串声明更接近人能读的形式：`_H _e _l _l _o` 这种 token 虽然笨，但比数字数组更适合调试 UI 和短文本标签。
-
-### 源码确认
-
-Common pass 里 `makeStr(func_name)` 展开为一个返回 float mask 的函数，`_print` 初始化光标和累积值，`_` 宏每打印一个字符就把 `u.x` 向左推进 `CHAR_SPACING`，`__` 只推进光标表示空格，`_end` 返回累积 mask。`_char` 把 ASCII id 映射到 16x16 字体图集，采 `FONT_TEXTURE` 的红通道，并用 `step(abs(u-.5), vec2(.5))` 裁掉字符格外区域。
-
-动态内容由 `makeStr1i`、`makeStr1f`、`makeStr2f` 提供。`_dig(i)` 是 `48+int(i)`，`_ch(i)` 是 `65+int(i)`，`_dec` 则调用 `_decimal` 逐位打印小数。Image pass 展示了静态文本、动态数字、小数、动态字符、特殊符号和彩色缩放文本，所有位置和大小都通过调用前修改 `uv` 完成。
-
-### 和相邻案例的区别
-
-它和 `"Sprite Sheet" Text Rendering` 的区别很清楚：Easy Text 牺牲大量文本效率，换来源码可读和短文本维护；Sprite Sheet 把长文本编码成整数表，适合固定段落但不适合手改。它也不同于 `Decodering`，后者是随机字体图集视觉墙，不是文本工具。
-
-### 学习建议
-
-读它时先只新增一个自己的 `makeStr`，理解宏如何展开，再看动态数字。实际工程里适合用它打印 shader 调试数值、状态标签和少量 UI 文案；如果要显示长篇内容，应转向离线编码或外部文本渲染方案。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试。难度 2，定位：教程样本。
 
@@ -136,7 +103,7 @@ Common pass 里 `makeStr(func_name)` 展开为一个返回 float mask 的函数�
 - 第五阶段做对照实验。用同一句短文本分别用 Easy Text 宏、Sprite Sheet Text、SDF Texture Font 或外部 UI 文本显示，列出源码可读性、长文本效率、动态数字、纹理依赖、排版能力和可维护性的取舍。
 - 最后把它归档为本地 viewer 的短文本/调试文字工具。适用场景是参数标签、模式提示、shader 教学标注和少量 UI 文案；长文、复杂排版、多语言和高性能 UI 应转向外部文本或预编码 sprite sheet 方案。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 macro-expansion walkthrough。把 `makeStr(printStr)`、`_print`、`_A/_b/_0`、`__`、`_end` 展开成伪代码，显示光标推进、mask 累积和函数返回值。
 - 做 font-atlas inspector。展示 16x16 ASCII 图集、字符 id、行列映射、局部 UV、格外裁剪 mask 和最终红通道采样。
@@ -144,7 +111,44 @@ Common pass 里 `makeStr(func_name)` 展开为一个返回 float mask 的函数�
 - 做 text-system comparison table。对照 Easy Text 宏、Sprite Sheet Text、SDF Texture Font、外部 HTML/Canvas 文本在短标签、长文、动态数值、多语言和排版上的取舍。
 - 前端展示建议：提供 macro-token source preview、expanded pseudo-code panel、ASCII atlas grid、dynamic int/float live inputs、font size/spacing sliders、debug-HUD examples、texture dependency badge 和“短文本调试 DSL 非长文排版系统”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用宏把字符 id 包装成可读 token，可以显著提升 shader 文本的可维护性。
+- 字符函数返回 mask，颜色、位置、缩放都留给调用方处理，复用性更好。
+- 通过调用前变换 `uv` 做排版，比在字体函数内部塞位置参数更简单。
+- 动态字符可以通过 ASCII 编号偏移实现，不需要真正的字符串类型。
+- 小数打印适合调试，但应控制位数和调用次数，避免性能开销失控。
+
+### 局限
+
+- 依赖 ASCII 字体纹理，前端预览和本地渲染必须正确绑定 `iChannel0`。
+- 宏 DSL 可读性比数字数组强，但仍然不是普通字符串，编辑长文会比较笨重。
+- `_decimal` 使用循环、`pow` 和逐位计算，适合少量调试文本，不适合大量实时表格。
+- 源码注释提示已有性能更好的新版本；当前条目应作为宏式设计样本，而不是最终性能方案。
+
+### 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“shader 调试文本 / 宏式字符串 DSL”这一类。它的重点不是大段文本压缩效率，而是让 GLSL 源码里的字符串声明更接近人能读的形式：`_H _e _l _l _o` 这种 token 虽然笨，但比数字数组更适合调试 UI 和短文本标签。
+
+### 源码确认
+
+Common pass 里 `makeStr(func_name)` 展开为一个返回 float mask 的函数，`_print` 初始化光标和累积值，`_` 宏每打印一个字符就把 `u.x` 向左推进 `CHAR_SPACING`，`__` 只推进光标表示空格，`_end` 返回累积 mask。`_char` 把 ASCII id 映射到 16x16 字体图集，采 `FONT_TEXTURE` 的红通道，并用 `step(abs(u-.5), vec2(.5))` 裁掉字符格外区域。
+
+动态内容由 `makeStr1i`、`makeStr1f`、`makeStr2f` 提供。`_dig(i)` 是 `48+int(i)`，`_ch(i)` 是 `65+int(i)`，`_dec` 则调用 `_decimal` 逐位打印小数。Image pass 展示了静态文本、动态数字、小数、动态字符、特殊符号和彩色缩放文本，所有位置和大小都通过调用前修改 `uv` 完成。
+
+### 和相邻案例的区别
+
+它和 `"Sprite Sheet" Text Rendering` 的区别很清楚：Easy Text 牺牲大量文本效率，换来源码可读和短文本维护；Sprite Sheet 把长文本编码成整数表，适合固定段落但不适合手改。它也不同于 `Decodering`，后者是随机字体图集视觉墙，不是文本工具。
+
+### 学习建议
+
+读它时先只新增一个自己的 `makeStr`，理解宏如何展开，再看动态数字。实际工程里适合用它打印 shader 调试数值、状态标签和少量 UI 文案；如果要显示长篇内容，应转向离线编码或外部文本渲染方案。
+
+### 质量审计记录
 
 - 分类确认：保持在 `systems.shader-app-game-ui` 下合理，教学书里应细分为“宏式文本 DSL / shader 调试文字工具”。它不是视觉特效，也不是长文本压缩系统。
 - 技术可信度：现有分析准确说明了 Common 宏、`_char` 图集采样、`makeStr`、动态 int/float 参数、小数打印和 Image pass 展示。需要继续提醒 `_decimal` 成本和舍入问题。

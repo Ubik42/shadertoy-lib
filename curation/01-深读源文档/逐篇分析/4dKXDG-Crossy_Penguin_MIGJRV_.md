@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/4dKXDG-Crossy_Penguin_MIGJRV_.png
 deep_status: reviewed_visual_and_code_crossy_sdf_game
 ```
 
-## 视觉判断
+## 简介
+
+这是一个把 Crossy Road 类型玩法改写成 Shadertoy 多 pass 游戏的作品。它用少量 buffer texel 保存玩家、分数、随机种子和状态机，用程序化 lane 生成雪地、冰路、水道、树、浮冰和移动危险物，用 tile-aware SDF raymarch 渲染等距低多边形世界，再由 Image pass 叠加标题和游戏 UI。学习价值在于“如何让一个 endless tile game 的逻辑结构和 SDF 场景结构保持一致”。
+
+## 视觉理解
 
 缩略图是一张很明确的 Crossy Road 变体：等距视角、低多边形雪地、方块树、横向道路/水道、紫色企鹅，以及大号标题 `CROSSY PENGUIN`。它的视觉重点是“轻量游戏规则 + 等距 SDF 场景 + 程序化低模玩具感”，不是逼真的材质或复杂光照。
 
 本地截图是黑屏，渲染日志里有 `ImageEffectRenderer: Vertex shader compilation failed`。这张预览不能代表原作。源码和元数据表明它支持空格开始/重开、方向键移动、数字键调整 render buffer 分辨率，还接入了 musicstream。离线预览需要先解决编译兼容和输入触发。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是一个完整交互游戏而不是单纯 raymarch 画面。Buffer A 负责状态更新，用 `kTexState1` 到 `kTexState5` 的几个 texel 保存游戏状态：当前是标题/游戏中/死亡/重启、状态计时、随机种子、当前格与下一格坐标、移动计时、当前旋转与目标旋转、视觉坐标、死亡原因、分数和 framebuffer scale。`LoadState` / `StoreState` 把这些结构化字段映射到 buffer 像素，`GameSetState`、`GameRestart`、`GameUpdate` 再根据键盘和 tile 行为推进状态机。
 
@@ -25,11 +31,7 @@ deep_status: reviewed_visual_and_code_crossy_sdf_game
 
 Buffer B 是低分辨率等距场景渲染。它用 SDF/box 拼出企鹅、树、雪块、冰面、水面、雪橇和环境，`Raymarch` 采用正交等距相机，并且是 tile-aware：ray 接近 z 方向 tile 边界时会限制步长，避免一次跨过不同 tile 的 SDF 变化。后面接材质、AO、阴影、直接光和间接光。Image pass 读取 Buffer A 状态和 Buffer B 画面，叠加标题、分数、Game Over、死亡提示和最终 UI。
 
-## 重写简介
-
-这是一个把 Crossy Road 类型玩法改写成 Shadertoy 多 pass 游戏的作品。它用少量 buffer texel 保存玩家、分数、随机种子和状态机，用程序化 lane 生成雪地、冰路、水道、树、浮冰和移动危险物，用 tile-aware SDF raymarch 渲染等距低多边形世界，再由 Image pass 叠加标题和游戏 UI。学习价值在于“如何让一个 endless tile game 的逻辑结构和 SDF 场景结构保持一致”。
-
-## 教学拆解
+### 教学拆解
 
 ### 1. 状态表比画面更重要
 
@@ -55,31 +57,7 @@ Crossy Road 的美术语言本来就偏积木、方块和低多边形。用 box 
 
 Buffer B 只负责低分辨率世界，Image pass 再处理标题、分数和死亡状态。这样 UI 不会被低分辨率场景渲染污染，游戏状态也能直接驱动文字提示。学习时可以把 Buffer B 当作“游戏摄像机”，Image 当作“屏幕 HUD”。
 
-## 可复用技巧
-
-- 先定义固定 texel schema，再写 `LoadState` / `StoreState`，大型交互 shader 才能读得懂。
-- 程序化 endless lane 要同时输出视觉类别和玩法行为，避免渲染和碰撞各写一套随机逻辑。
-- 移动平台需要把玩家坐标纳入 tile 速度场，而不是只在死亡检测里判断是否安全。
-- SDF 低模物体适合格子化、等距、玩具感世界，box / capsule / sphere 组合就能覆盖大部分对象。
-- Tile-aware raymarch 可用于任何“分块条件 SDF”场景，减少跨 tile 步进造成的漏检。
-
-## 局限
-
-- 本地预览编译失败，当前视觉判断以缩略图和源码结构为准。
-- 游戏依赖 keyboard、buffer feedback 和 musicstream，批量截图工具难以覆盖真实交互体验。
-- SDF raymarch 对这类小场景很有表现力，但性能和兼容性不如常规 mesh/instancing 管线稳定。
-- 程序化随机 lane 的可控性有限，若要做可设计关卡，需要另加关卡编辑数据。
-
-## 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：渲染编译失败、keyboard、musicstream 和多 pass feedback 使静态预览无效；源码确认它是游戏系统案例而不是静态 raymarch 画面。
-- Pass / 状态结构：Buffer A 维护 `kTexState1` 到 `kTexState5`，保存标题/游戏/死亡/重启状态、随机种子、当前/下一格、运动计时、旋转、视觉坐标、死亡原因、分数和 framebuffer scale；它读取方向键、空格和 1-4 分辨率键。Buffer B 用 tile-aware `Raymarch` 渲染雪地、冰路、水面、树、雪橇和企鹅。Image 复用状态读取并叠加标题、分数和死亡 UI。
-- 资源判断：没有模型资源；企鹅、雪橇、树和地形都是 SDF/box 程序建模。通道里的 PNG 是哈希/噪声纹理；缺口报告只有 SoundCloud musicstream，当前知识库应把它标为声音/展示资源，而不是视觉必需模型。
-- 预览边界：本地日志有 vertex shader 编译失败，且游戏还要求空格开始；离线截图黑屏不代表源码无效。
-- 教学定位：放入“Shader 内游戏 / 程序化格子关卡 / 等距 SDF 低模渲染 / Tile 行为建模”章节；预览端要先解决编译失败，再注入 Space 和方向键录制。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制。难度 5，定位：综合案例。
 
@@ -111,7 +89,33 @@ Buffer B 只负责低分辨率世界，Image pass 再处理标题、分数和死
 - 做渲染/HUD 分层。Buffer B 等距 SDF 世界、tile-aware raymarch 边界限步、Image 标题/分数/Game Over/死亡提示、Space/方向键输入录制。
 - 前端展示建议：提供 state-texel table、lane-behaviour map、moving-platform coordinate debugger、tile-aware raymarch compare、HUD/state sync view、compile/input/musicstream diagnostic badge 和“完整 shader 小游戏系统非静态画面”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 先定义固定 texel schema，再写 `LoadState` / `StoreState`，大型交互 shader 才能读得懂。
+- 程序化 endless lane 要同时输出视觉类别和玩法行为，避免渲染和碰撞各写一套随机逻辑。
+- 移动平台需要把玩家坐标纳入 tile 速度场，而不是只在死亡检测里判断是否安全。
+- SDF 低模物体适合格子化、等距、玩具感世界，box / capsule / sphere 组合就能覆盖大部分对象。
+- Tile-aware raymarch 可用于任何“分块条件 SDF”场景，减少跨 tile 步进造成的漏检。
+
+### 局限
+
+- 本地预览编译失败，当前视觉判断以缩略图和源码结构为准。
+- 游戏依赖 keyboard、buffer feedback 和 musicstream，批量截图工具难以覆盖真实交互体验。
+- SDF raymarch 对这类小场景很有表现力，但性能和兼容性不如常规 mesh/instancing 管线稳定。
+- 程序化随机 lane 的可控性有限，若要做可设计关卡，需要另加关卡编辑数据。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：渲染编译失败、keyboard、musicstream 和多 pass feedback 使静态预览无效；源码确认它是游戏系统案例而不是静态 raymarch 画面。
+- Pass / 状态结构：Buffer A 维护 `kTexState1` 到 `kTexState5`，保存标题/游戏/死亡/重启状态、随机种子、当前/下一格、运动计时、旋转、视觉坐标、死亡原因、分数和 framebuffer scale；它读取方向键、空格和 1-4 分辨率键。Buffer B 用 tile-aware `Raymarch` 渲染雪地、冰路、水面、树、雪橇和企鹅。Image 复用状态读取并叠加标题、分数和死亡 UI。
+- 资源判断：没有模型资源；企鹅、雪橇、树和地形都是 SDF/box 程序建模。通道里的 PNG 是哈希/噪声纹理；缺口报告只有 SoundCloud musicstream，当前知识库应把它标为声音/展示资源，而不是视觉必需模型。
+- 预览边界：本地日志有 vertex shader 编译失败，且游戏还要求空格开始；离线截图黑屏不代表源码无效。
+- 教学定位：放入“Shader 内游戏 / 程序化格子关卡 / 等距 SDF 低模渲染 / Tile 行为建模”章节；预览端要先解决编译失败，再注入 Space 和方向键录制。
+
+### 质量审计记录
 
 审计结论：这篇应归入 shader-app/game capstone / feedback-buffer state machine / procedural lane gameplay with isometric SDF rendering。它是完整小型游戏系统，不是静态 Crossy Road 风格画面。
 

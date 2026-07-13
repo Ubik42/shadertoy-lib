@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_mit
 ```
 
-## 视觉判断
+## 简介
+
+一个用解析二次 Bezier 距离函数构造三维有机曲线的 raymarch shader。它把曲线最近点、连续段生成、曲线表面 UV、纹理位移、法线、阴影和 AO 放在一个单 pass 里，是学习“程序曲线变成可渲染 SDF”的高价值样本。
+
+## 视觉理解
 
 缩略图是一组像有机藤蔓或软管的三维二次 Bezier 曲线，悬在地面上并投下阴影。材质带噪声纹理和轻微凹凸，整体是偏沙色、木质或生物组织质感的程序曲线场景。
 
 原始标签包括：procedural, 3d, raymarching, distancefield, bezier, quadratic。源码头部明确写有 MIT License，适合作为可复用的解析距离函数学习条目。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 single image pass。重点不是普通 primitive 拼接，而是把 3D 二次 Bezier 曲线转为可 raymarch 的距离场。
 
@@ -36,50 +42,13 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 0:texture `/media/a/3871...jpg` | 0:4dfGRr |
 
-## 重写简介
-
-一个用解析二次 Bezier 距离函数构造三维有机曲线的 raymarch shader。它把曲线最近点、连续段生成、曲线表面 UV、纹理位移、法线、阴影和 AO 放在一个单 pass 里，是学习“程序曲线变成可渲染 SDF”的高价值样本。
-
-## 可复用技巧
-
-- 3D 二次 Bezier 每段位于一个平面，可以复用 2D Bezier 最近点公式求距离。
-- 曲线建模可以用“上一段终点和切线外推 + hash 随机偏转”生成连续分叉感。
-- `mapDUV()` 这类同时返回距离和局部参数的函数，适合后续贴图、条纹、环向花纹和程序材质。
-- 先用 `iBox()` 裁剪 raymarch 区域，可以避免远处大量无效步进。
-
-## 局限
-
-- 半径变化后源码注释也说明距离不是严格 SDF，复杂改造时需要注意步长安全性。
-- 场景只有单束曲线和地面，不包含通用曲线编辑或多对象数据结构。
-- 纹理输入会影响材质观感；如果没有该 texture，曲线仍能渲染，但 bump 和颜色会弱很多。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 把 `sdBezier()` 单独拆成数学说明卡，解释三次方程求最近参数的分支。
 - 做一个本地 variant：固定控制点可视化、显示曲线骨架和最近点参数。
 - 和其它 SDF primitive 条目建立“解析距离函数”专题索引。
 
-## 二次复查记录
-
-### 学习定位
-
-这个 shader 应该放在“解析曲线距离函数 / 二次 Bezier SDF”这一类。它非常适合作为曲线 SDF 的核心教材，因为源码明确把最近点求解、连续曲线段生成、局部 UV、纹理 bump、包围盒裁剪和最终 shading 串起来。
-
-### 源码确认
-
-`sdBezier(pos,A,B,C)` 是核心。二次 Bezier 到点的最近距离需要解三次方程，源码里用 `cos_acos_3` 近似处理三根分支，返回距离和曲线参数。`mapD` 从起始三点出发，循环生成 8 段连续 Bezier，每段的下一控制点由 hash 和上一段方向决定，半径沿段序变化，让曲线有有机软管感。
-
-`mapDUV` 在距离之外还返回曲线参数和环向角，用于后续贴图。`mapB` 读取 `iChannel0` 纹理做微小 displacement，`calcNormal` 对带 bump 的距离场求法线。`intersect` 先处理地面，再用 `iBox` 裁剪曲线区域，只有进入包围盒后才做最多 128 步 sphere tracing。
-
-### 和相邻案例的区别
-
-它和普通 capsule/line SDF 的区别是曲线真正弯曲，并且最近点参数可用于材质；和纯程序藤蔓/管线不同，它给出了可复用的解析 Bezier 距离。源码为 MIT，复用价值高。
-
-### 学习建议
-
-读它时先把 `sdBezier` 单独拿出来画 2D 最近点图，再回到 3D 场景。真正复用时要注意半径变化会让距离不再严格保守，复杂曲线或更大 bump 下需要检查 raymarch 步长安全性。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：相机射线与解析几何求交、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照。难度 4，定位：进阶样本。
 
@@ -105,7 +74,42 @@ Pass 结构如下：
 - 做 SDF 保守性诊断。半径变化、纹理 bump、步长缩放、漏穿位置用热力图标记，提醒该距离在强改造后可能不再安全。
 - 前端展示建议：提供 Bezier distance explorer、candidate-root viewer、segment skeleton debugger、curve UV inspector、bounding-box step compare 和 MIT badge。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 3D 二次 Bezier 每段位于一个平面，可以复用 2D Bezier 最近点公式求距离。
+- 曲线建模可以用“上一段终点和切线外推 + hash 随机偏转”生成连续分叉感。
+- `mapDUV()` 这类同时返回距离和局部参数的函数，适合后续贴图、条纹、环向花纹和程序材质。
+- 先用 `iBox()` 裁剪 raymarch 区域，可以避免远处大量无效步进。
+
+### 局限
+
+- 半径变化后源码注释也说明距离不是严格 SDF，复杂改造时需要注意步长安全性。
+- 场景只有单束曲线和地面，不包含通用曲线编辑或多对象数据结构。
+- 纹理输入会影响材质观感；如果没有该 texture，曲线仍能渲染，但 bump 和颜色会弱很多。
+
+### 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“解析曲线距离函数 / 二次 Bezier SDF”这一类。它非常适合作为曲线 SDF 的核心教材，因为源码明确把最近点求解、连续曲线段生成、局部 UV、纹理 bump、包围盒裁剪和最终 shading 串起来。
+
+### 源码确认
+
+`sdBezier(pos,A,B,C)` 是核心。二次 Bezier 到点的最近距离需要解三次方程，源码里用 `cos_acos_3` 近似处理三根分支，返回距离和曲线参数。`mapD` 从起始三点出发，循环生成 8 段连续 Bezier，每段的下一控制点由 hash 和上一段方向决定，半径沿段序变化，让曲线有有机软管感。
+
+`mapDUV` 在距离之外还返回曲线参数和环向角，用于后续贴图。`mapB` 读取 `iChannel0` 纹理做微小 displacement，`calcNormal` 对带 bump 的距离场求法线。`intersect` 先处理地面，再用 `iBox` 裁剪曲线区域，只有进入包围盒后才做最多 128 步 sphere tracing。
+
+### 和相邻案例的区别
+
+它和普通 capsule/line SDF 的区别是曲线真正弯曲，并且最近点参数可用于材质；和纯程序藤蔓/管线不同，它给出了可复用的解析 Bezier 距离。源码为 MIT，复用价值高。
+
+### 学习建议
+
+读它时先把 `sdBezier` 单独拿出来画 2D 最近点图，再回到 3D 场景。真正复用时要注意半径变化会让距离不再严格保守，复杂曲线或更大 bump 下需要检查 raymarch 步长安全性。
+
+### 质量审计记录
 
 审计结论：这是 MIT 授权的二次 Bezier 曲线解析距离函数与 3D 曲线 raymarch 样本，应放在 geometry.sdf-primitives-composition / analytic curve distance 核心节点。它是可复用数学工具，优先级高。
 

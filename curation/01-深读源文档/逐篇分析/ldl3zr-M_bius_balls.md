@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_moebius_sdf_ibl_reflection_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个结合 Möbius 带造型、环形球重复和 IBL 材质的 raymarch shader。几何上，它用极坐标截面半扭转构造 Möbius 带，用角度重复生成 12 个小球，再和中心球做距离场并集；材质上，它用 cubemap 模糊采样做环境光，用纹理调制颜色和粗糙度，用 Fresnel 和最多 3 次反射增强真实感，最后用距离场 AO 压出接触关系。
+
+在学习地图里，它是从“会写 SDF primitive”走向“能做完整程序雕塑”的案例。它展示了坐标变换、domain repetition、集合运算、IBL、Fresnel、反射和 AO 如何结合。
+
+## 视觉理解
 
 画面是一个由 Möbius 带、中心球和一圈小球组成的 raymarched 物体。材质像旧石头或木质陶土，表面有纹理、粗糙反射和环境光照。背景是模糊的自然环境，物体边缘有高亮，内部环带和小球互相穿插，形成一种“拓扑雕塑”的感觉。
 
@@ -21,7 +27,9 @@ deep_status: reviewed_visual_and_code_moebius_sdf_ibl_reflection_deep
 
 依赖输入：`iChannel0` 是 cubemap 环境，`iChannel1` 和 `iChannel2` 是表面颜色/粗糙度相关纹理。资源缺失时，材质可信度会明显下降。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 基础旋转函数是：
 
@@ -90,13 +98,7 @@ sum += (len - f(v + n * len).x) * att;
 
 如果法线方向上很快遇到几何，`f` 的距离会比采样长度小，遮蔽就增加。它让小球、带和中心球的接触区域更压暗。
 
-## 重写简介
-
-一个结合 Möbius 带造型、环形球重复和 IBL 材质的 raymarch shader。几何上，它用极坐标截面半扭转构造 Möbius 带，用角度重复生成 12 个小球，再和中心球做距离场并集；材质上，它用 cubemap 模糊采样做环境光，用纹理调制颜色和粗糙度，用 Fresnel 和最多 3 次反射增强真实感，最后用距离场 AO 压出接触关系。
-
-在学习地图里，它是从“会写 SDF primitive”走向“能做完整程序雕塑”的案例。它展示了坐标变换、domain repetition、集合运算、IBL、Fresnel、反射和 AO 如何结合。
-
-## 教学拆解
+### 教学拆解
 
 建议按七步读：
 
@@ -110,43 +112,7 @@ sum += (len - f(v + n * len).x) * att;
 
 练习时可以先只返回 `dualmoebius(q)`，单独观察 Möbius 带；再只返回 `spheres(q)`，理解 domain repetition；最后关闭 `textureBlured` 或 Fresnel，看材质从环境照明退化成普通贴图的变化。
 
-## 可复用技巧
-
-- Möbius 带可以通过“环形截面 + 半角旋转”构造。
-- `atan + mod` 的角度折叠适合绕轴复制球、柱、花瓣等结构。
-- SDF 场景里可以把距离和纹理坐标打包到 `vec3(d, u, v)`。
-- 模糊 cubemap 采样能快速提供近似 IBL。
-- Fresnel 和少量反射 bounce 能显著提升 raymarch 材质可信度。
-- 沿法线采样距离场是实现 AO 的通用技巧。
-
-## 局限
-
-- `textureBlured` 是手工近似，不等同于真正预积分环境贴图。
-- 多次反射、80 步 raymarch 和 AO 采样叠加后成本较高。
-- `smin/smax` 这里是硬选择，没有平滑混合半径，局部过渡可能偏硬。
-- 材质强依赖外部 cubemap 和纹理，换资源会改变整体观感。
-
-## 二次复查记录
-
-### 学习定位
-
-这个 shader 应该放在“拓扑 SDF 造型 / Möbius 带与 IBL 材质”这一类。它的价值不只是 Möbius 带公式，而是把拓扑造型、环形重复球、中心球、cubemap 环境光、Fresnel、多次反射和 AO 做成完整雕塑。
-
-### 源码确认
-
-`rp(p,n)` 把 `p.xz` 转成极角并按 `2*pi/n` 折叠，是一圈小球的重复基础。`moebius(p,q)` 先取绕 y 轴角度 `a = atan(p.z,p.x)`，再把点转到“半径-高度”截面，关键一步是 `p2 = r(p2, a*0.5)`：绕环一圈截面只旋转半圈，从而形成 Möbius 扭转。`dualmoebius` 用内外两个带状距离裁出厚度。
-
-`f(p)` 将中心球、`spheres(q)` 和 `dualmoebius(q)` 组合。材质在 `getcolor`：miss 时直接采 cubemap；hit 时用 `iChannel1` 调颜色、`iChannel2` 调 roughness，`textureBlured(iChannel0, normal)` 近似漫环境光，再用 Fresnel 生成反射权重。主循环最多做 3 次反射，并用距离场 AO 压暗接触区域。
-
-### 和相邻案例的区别
-
-它和普通 domain repetition 的区别在于重复球只是配角，Möbius 截面半角旋转才是主造型；和数学 SDF demo 的区别在于材质完成度较高，IBL 和反射让形体像真实物体。
-
-### 学习建议
-
-先单独返回 `dualmoebius(q)` 观察半扭转，再加入 `spheres(q)` 和中心球。材质部分建议先关闭反射 bounce，只看 cubemap diffuse，再逐步加 Fresnel 和 AO，理解真实感来自哪些层。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期。难度 3，定位：核心样本。
 
@@ -173,7 +139,7 @@ sum += (len - f(v + n * len).x) * att;
 - 增加拓扑误差测试。把半扭转截面的宽度调大、半径调小或重复球半径调大，观察 Möbius 带自交、球环穿插和 AO 过暗的情况，帮助区分数学构造成立与视觉雕塑成立。
 - 做展示镜头表。正面、侧面、俯视和贴近小球四个视角分别检查拓扑、重复装饰和材质反射是否可读；完整程序雕塑不能只依赖默认相机的一张好看截图。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 Möbius-construction panel。展示环形截面坐标、角度 `a`、截面旋转 `0/a*0.5/a`、带宽/厚度和半扭转前后形体。
 - 做 repetition-and-composition view。单独显示中心球、12 重角度重复小球、`dualmoebius`、smin 合并和接触 AO 区域。
@@ -181,7 +147,45 @@ sum += (len - f(v + n * len).x) * att;
 - 做 topology-error stress test。扫描截面宽度、主半径、小球半径、重复数，标注自交、穿插、AO 过暗和默认镜头掩盖的问题。
 - 前端展示建议：提供 geometry-only tabs、cross-section twist slider、repetition cell overlay、IBL/reflection toggles、resource dependency badges 和“拓扑 SDF + IBL 程序雕塑非单公式 Möbius demo”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- Möbius 带可以通过“环形截面 + 半角旋转”构造。
+- `atan + mod` 的角度折叠适合绕轴复制球、柱、花瓣等结构。
+- SDF 场景里可以把距离和纹理坐标打包到 `vec3(d, u, v)`。
+- 模糊 cubemap 采样能快速提供近似 IBL。
+- Fresnel 和少量反射 bounce 能显著提升 raymarch 材质可信度。
+- 沿法线采样距离场是实现 AO 的通用技巧。
+
+### 局限
+
+- `textureBlured` 是手工近似，不等同于真正预积分环境贴图。
+- 多次反射、80 步 raymarch 和 AO 采样叠加后成本较高。
+- `smin/smax` 这里是硬选择，没有平滑混合半径，局部过渡可能偏硬。
+- 材质强依赖外部 cubemap 和纹理，换资源会改变整体观感。
+
+### 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“拓扑 SDF 造型 / Möbius 带与 IBL 材质”这一类。它的价值不只是 Möbius 带公式，而是把拓扑造型、环形重复球、中心球、cubemap 环境光、Fresnel、多次反射和 AO 做成完整雕塑。
+
+### 源码确认
+
+`rp(p,n)` 把 `p.xz` 转成极角并按 `2*pi/n` 折叠，是一圈小球的重复基础。`moebius(p,q)` 先取绕 y 轴角度 `a = atan(p.z,p.x)`，再把点转到“半径-高度”截面，关键一步是 `p2 = r(p2, a*0.5)`：绕环一圈截面只旋转半圈，从而形成 Möbius 扭转。`dualmoebius` 用内外两个带状距离裁出厚度。
+
+`f(p)` 将中心球、`spheres(q)` 和 `dualmoebius(q)` 组合。材质在 `getcolor`：miss 时直接采 cubemap；hit 时用 `iChannel1` 调颜色、`iChannel2` 调 roughness，`textureBlured(iChannel0, normal)` 近似漫环境光，再用 Fresnel 生成反射权重。主循环最多做 3 次反射，并用距离场 AO 压暗接触区域。
+
+### 和相邻案例的区别
+
+它和普通 domain repetition 的区别在于重复球只是配角，Möbius 截面半角旋转才是主造型；和数学 SDF demo 的区别在于材质完成度较高，IBL 和反射让形体像真实物体。
+
+### 学习建议
+
+先单独返回 `dualmoebius(q)` 观察半扭转，再加入 `spheres(q)` 和中心球。材质部分建议先关闭反射 bounce，只看 cubemap diffuse，再逐步加 Fresnel 和 AO，理解真实感来自哪些层。
+
+### 质量审计记录
 
 - 分类确认：应归入空间折叠/拓扑 SDF 造型与 IBL 材质章节。它不是单个 Möbius 公式 demo，而是完整程序雕塑。
 - 技术可信度：已有分析准确覆盖半角旋转 Möbius、角度重复球、中心球、smin 组合、cubemap 模糊环境、纹理调制、Fresnel、多次反射和 AO。需要记录外部资源对材质可信度的影响。

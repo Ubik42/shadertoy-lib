@@ -10,43 +10,23 @@ render_sample: artifacts/render-samples/X3XfRM-Radiance_Cascades_3D.png
 deep_status: reviewed_code_preview_limited_radiance_cascades_cubemap
 ```
 
-## 视觉判断
+## 简介
+
+一个把 Radiance Cascades 思路扩展到 3D 的实时全局光照实验。它用 cubemap pass 存储多级方向探针，再在主画面中把探针间接光、太阳直射、材质和反射合并，用 shader 展示多次反弹光照的近似方案。
+
+## 视觉理解
 
 本地截图基本是黑底上的白色几何/cubemap 切片，无法代表作者原始目标效果。结合代码和说明看，这个 shader 目标是 3D Radiance Cascades 全局光照实验，而不是抽象黑白图案；当前预览很可能受 cubemap pass、时间累积或本地渲染链路限制。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 Common pass 定义了场景几何、材质、天空光、太阳光、相交函数、GGX BRDF 等基础。Cubemap pass 将探针/方向数据塞进二维 cubemap 布局，逐级合并 radiance cascade。`WeightedSample` 会根据命中距离和 probe 位置估计可见性权重，用上一层级的射线距离帮助合并辐射信息。
 
 Image pass 负责相机视图：先 ray trace 场景，如果命中表面，就从周围 probe 的 cubemap texel 中取间接光，再加太阳直射和材质响应。反射表面还会沿反射方向再次追踪并采样 cascades。作者说明中也提到这个方案有 temporal merging，所以会出现滞后和 flicker。
 
-## 重写简介
-
-一个把 Radiance Cascades 思路扩展到 3D 的实时全局光照实验。它用 cubemap pass 存储多级方向探针，再在主画面中把探针间接光、太阳直射、材质和反射合并，用 shader 展示多次反弹光照的近似方案。
-
-## 可复用技巧
-
-- 多 pass 可以把“光照探针缓存”和“最终相机画面”拆开，避免主 pass 一次性做完所有工作。
-- cubemap 数据可铺平成 2D 纹理布局，在 Shadertoy buffer 中模拟方向探针。
-- probe 合并时加入命中距离/可见性权重，可减轻漏光。
-- 实验性 GI 文档要同时记录预览限制，避免错误截图污染后续训练笔记。
-
-## 局限
-
-- 当前本地预览不完整，视觉结论必须以源码结构为主。
-- 方案带有 temporal merging 的滞后和 flicker，作者也在说明中承认这一点。
-- 属于复杂 GI 实验，不是可直接复制到普通单 pass shader 的小技巧。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括预览受限、复杂 GI、path/ray tracing、simulation/lighting 和 cubemap multi-pass；需要把“黑白切片截图”与真实 3D Radiance Cascades 实验分开。
-- Pass / 状态结构：Common 定义解析 quad/box/sphere/cylinder 相交、场景材质、天空光、太阳光和 `BRDF_GGX`。Cube A 是核心 probe cache，使用 cubemap pass 和上一帧 cubemap ch3，在 5 个 cascade 中按 surface probe position、方向 theta/phi、ray interval 和 `WeightedSample` 合并 radiance 与 hit distance。Image 只负责相机视图，命中表面后从 `TextureCube` 取间接光，结合太阳直射、材质和反射二次追踪。
-- 资源判断：没有模型、贴图或音频资源；几何、材质和光照探针都是程序生成。唯一特殊依赖是本地 renderer 对 cubemap pass、mipmap/lod 和 temporal merge 的支持。
-- 预览边界：本地截图像 cubemap/debug 切片，说明 Image 对 Cube A 的采样链路或累计状态没有完全稳定；这条不适合用单帧截图训练视觉标签。
-- 调试建议：导出 Cube A 各 cascade 层和 Image 对照，加入 cubemap pass 回归；知识库拆“surface probe cubemap layout”“visibility weighted radiance cascade merge”“GI 预览失败诊断”三个条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度。难度 5，定位：参考样本。
 
@@ -73,7 +53,31 @@ Image pass 负责相机视图：先 ray trace 场景，如果命中表面，就�
 - 做 Image 光照来源剥离。只间接光、太阳直射、GGX BRDF、天空光、反射二次追踪、temporal merge 后最终图逐层开关。
 - 前端展示建议：提供 radiance-cascade atlas debugger、probe-ray direction viewer、visibility-weighted merge panel、GI/direct light layer peel、temporal-flicker timeline、preview-limited cubemap badge 和“当前黑白切片非目标视觉”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 多 pass 可以把“光照探针缓存”和“最终相机画面”拆开，避免主 pass 一次性做完所有工作。
+- cubemap 数据可铺平成 2D 纹理布局，在 Shadertoy buffer 中模拟方向探针。
+- probe 合并时加入命中距离/可见性权重，可减轻漏光。
+- 实验性 GI 文档要同时记录预览限制，避免错误截图污染后续训练笔记。
+
+### 局限
+
+- 当前本地预览不完整，视觉结论必须以源码结构为主。
+- 方案带有 temporal merging 的滞后和 flicker，作者也在说明中承认这一点。
+- 属于复杂 GI 实验，不是可直接复制到普通单 pass shader 的小技巧。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括预览受限、复杂 GI、path/ray tracing、simulation/lighting 和 cubemap multi-pass；需要把“黑白切片截图”与真实 3D Radiance Cascades 实验分开。
+- Pass / 状态结构：Common 定义解析 quad/box/sphere/cylinder 相交、场景材质、天空光、太阳光和 `BRDF_GGX`。Cube A 是核心 probe cache，使用 cubemap pass 和上一帧 cubemap ch3，在 5 个 cascade 中按 surface probe position、方向 theta/phi、ray interval 和 `WeightedSample` 合并 radiance 与 hit distance。Image 只负责相机视图，命中表面后从 `TextureCube` 取间接光，结合太阳直射、材质和反射二次追踪。
+- 资源判断：没有模型、贴图或音频资源；几何、材质和光照探针都是程序生成。唯一特殊依赖是本地 renderer 对 cubemap pass、mipmap/lod 和 temporal merge 的支持。
+- 预览边界：本地截图像 cubemap/debug 切片，说明 Image 对 Cube A 的采样链路或累计状态没有完全稳定；这条不适合用单帧截图训练视觉标签。
+- 调试建议：导出 Cube A 各 cascade 层和 Image 对照，加入 cubemap pass 回归；知识库拆“surface probe cubemap layout”“visibility weighted radiance cascade merge”“GI 预览失败诊断”三个条目。
+
+### 质量审计记录
 
 复查日期：2026-07-08
 

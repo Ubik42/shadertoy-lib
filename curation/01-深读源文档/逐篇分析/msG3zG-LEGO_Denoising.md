@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/msG3zG-LEGO_Denoising.png
 deep_status: reviewed_visual_and_code_sdf_volume_denoising_pipeline
 ```
 
-## 视觉判断
+## 简介
+
+这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”结合起来的高级案例。它先把由程序 primitive 和 brick 列表描述的 LEGO 房间注入 cubemap SDF volume，再用 primary ray 生成 G-buffer、间接光、阴影和反射的 noisy 估计，之后通过历史重投影、SVGF、wavelet filter、TAA 和 ACES tone mapping 输出干净画面。它的学习价值在于完整展示：复杂几何加速、采样噪声来源、几何感知滤波和最终合成如何在 Shadertoy 多 pass 里协作。
+
+## 视觉理解
 
 缩略图是一个 LEGO 室内小场景：白色、橙色、绿色、蓝色半透明面板、门、墙、圆柱凸点和桌面构成一个积木房间。画面里有强阳光、软阴影、明亮白墙上的曝光、高光和略带 glossy 的反射。它不是普通 SDF still life，而是专门用 LEGO 几何来展示实时降噪：积木凸点、硬边、透明面板和室内间接光都在考验采样噪声、阴影边缘、反射和 TAA。
 
 本地自动预览目前黑屏/只显示标签，原因很明确：它需要 cubemap SDF volume 构建、七帧 BuildFrames、四个 buffer 的历史反馈、键盘/鼠标状态和 TAA 历史。元数据里 cubemap 六面资源有部分 404，但代码本身会在 Cube A 中逐帧把 LEGO SDF 写进 cubemap volume；自动截图若没有跑完整构建阶段，后续 `SampleSDF` 就没有可用几何。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是一个完整的 SDF 体积加降噪渲染管线，pass 关系比普通 raymarch 复杂：
 
@@ -41,11 +47,7 @@ Buffer C 和 Buffer D 是 wavelet 式多级过滤。C 使用更大半径（如�
 
 Image pass 的注释直接说明了设计取舍：透明蓝面板本应透明，但为了编译时间没有完整实现；SDF volume 提升性能但降低几何质量并去掉 LEGO logo；SVGF 有三 pass，反射和阴影使用 wavelet filters；屏幕空间二次反弹默认开启，宏 `SecondBounce` 可切换成真正第二次射线。Image 自身只负责读取 Cube A 中 TAA 累积的最终颜色，并做 ACES 输出。
 
-## 重写简介
-
-这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”结合起来的高级案例。它先把由程序 primitive 和 brick 列表描述的 LEGO 房间注入 cubemap SDF volume，再用 primary ray 生成 G-buffer、间接光、阴影和反射的 noisy 估计，之后通过历史重投影、SVGF、wavelet filter、TAA 和 ACES tone mapping 输出干净画面。它的学习价值在于完整展示：复杂几何加速、采样噪声来源、几何感知滤波和最终合成如何在 Shadertoy 多 pass 里协作。
-
-## 教学拆解
+### 教学拆解
 
 ### 1. 为什么用 LEGO 做降噪样本
 
@@ -75,32 +77,7 @@ Glossy reflection 的模糊范围与反射锥和 hit distance 有关；软阴影
 
 大型渲染 pipeline 的最终 pass 应该尽量只做 display。这里 Image 只从 cubemap 中读取 TAA 后颜色，做 ACES filmic 和 gamma。这样前面的 buffer 可以被分别调试：先看 SDF volume，再看 G-buffer，再看 noisy lighting，再看 denoised lighting，最后看 tone mapped image。
 
-## 可复用技巧
-
-- 复杂程序 SDF 可以先写入 volume/cubemap，加速后续 sphere tracing。
-- 用固定 texel 保存相机、太阳和历史相机状态，能支撑重投影和交互移动。
-- Denoiser 必须依赖 G-buffer 属性：深度、法线、材质/颜色和 motion/reprojection。
-- 间接光适合 SVGF/moments/variance，反射和软阴影适合按 cone/hit distance 的 wavelet filter。
-- TAA 需要 neighborhood clamp，否则重投影历史容易在遮挡变化处拖影。
-- 把 Image pass 保持为 tone mapping，有助于逐层调试复杂 pipeline。
-
-## 局限
-
-- 当前本地预览失败，需要跑完 Cube A BuildFrames、cubemap 兼容和多 buffer 历史才能验证最终画面。
-- SDF volume 是近似加速结构，带来几何质量下降、颜色 bleeding 和 LEGO logo 缺失。
-- 透明窗没有完整实现，蓝色面板并非真正物理透明。
-- 这是降噪架构学习样本，不适合直接当作高保真 LEGO 模型资源。
-
-## 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：路径追踪/降噪主题的高价值样本；自动预览未完成 cubemap volume 构建。
-- Pass / 状态结构：Common 定义 LEGO SDF 和采样工具；Cube A 构建 SDF volume 与 TAA 历史；Buffer A 做状态、primary ray、G-buffer 和间接光重投影；Buffer B/C/D 做反射、阴影、SVGF/wavelet 降噪和合成；Image 做 ACES/gamma。
-- 资源判断：没有 mesh 模型；cubemap 是 SDF volume / TAA 存储和 previz 输入，主体几何由程序 primitive 与 brick 数组生成。
-- 预览边界：cubemap 六面资源有部分 404，且自动截图未完整跑 BuildFrames 和历史反馈，黑屏不代表源码无效。
-- 教学定位：放入“路径追踪降噪 / SDF 加速结构 / TAA 与 SVGF / shader 渲染管线工程”章节。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积。辅助关联：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：综合案例。
 
@@ -122,7 +99,7 @@ Glossy reflection 的模糊范围与反射锥和 hit distance 有关；软阴影
 - 第五阶段做最终 TAA 合成。加入 history validation、neighborhood clamp、ACES/gamma 和透明蓝面板的已知限制，对比无遮挡变化、快速移动、遮挡切换下的历史拖影。
 - 第六阶段写管线边界。把它作为 SDF volume + G-buffer + 重投影 + SVGF/wavelet/TAA 的 capstone，不是普通 LEGO 静态场景；本地样张要跑完 volume 构建和多帧历史才有代表性。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 推荐学习定位：这是“shader 工程管线”压轴案例，应放在多 pass、状态纹理、G-buffer、重投影和降噪之后学习；单看最终画面会低估它的价值。
 - 数据流展示重点：Common 生成 LEGO primitive 和采样工具，Cube A 构建 SDF volume，Buffer A 生成 G-buffer 与历史重投影，Buffer B/C/D 做 SVGF/wavelet 过滤，Image 只负责显示。
@@ -130,7 +107,34 @@ Glossy reflection 的模糊范围与反射锥和 hit distance 有关；软阴影
 - 可做成调试播放器：按 pass 展示 SDF volume、G-buffer、noisy indirect、denoised reflection/shadow、final TAA；每个 pass 配一个简短解释。
 - 前端展示建议：把它设为“多 pass 降噪管线专题页”，默认展示流程图与已渲染样张，预览按钮旁显示构建帧和历史帧需求。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 复杂程序 SDF 可以先写入 volume/cubemap，加速后续 sphere tracing。
+- 用固定 texel 保存相机、太阳和历史相机状态，能支撑重投影和交互移动。
+- Denoiser 必须依赖 G-buffer 属性：深度、法线、材质/颜色和 motion/reprojection。
+- 间接光适合 SVGF/moments/variance，反射和软阴影适合按 cone/hit distance 的 wavelet filter。
+- TAA 需要 neighborhood clamp，否则重投影历史容易在遮挡变化处拖影。
+- 把 Image pass 保持为 tone mapping，有助于逐层调试复杂 pipeline。
+
+### 局限
+
+- 当前本地预览失败，需要跑完 Cube A BuildFrames、cubemap 兼容和多 buffer 历史才能验证最终画面。
+- SDF volume 是近似加速结构，带来几何质量下降、颜色 bleeding 和 LEGO logo 缺失。
+- 透明窗没有完整实现，蓝色面板并非真正物理透明。
+- 这是降噪架构学习样本，不适合直接当作高保真 LEGO 模型资源。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：路径追踪/降噪主题的高价值样本；自动预览未完成 cubemap volume 构建。
+- Pass / 状态结构：Common 定义 LEGO SDF 和采样工具；Cube A 构建 SDF volume 与 TAA 历史；Buffer A 做状态、primary ray、G-buffer 和间接光重投影；Buffer B/C/D 做反射、阴影、SVGF/wavelet 降噪和合成；Image 做 ACES/gamma。
+- 资源判断：没有 mesh 模型；cubemap 是 SDF volume / TAA 存储和 previz 输入，主体几何由程序 primitive 与 brick 数组生成。
+- 预览边界：cubemap 六面资源有部分 404，且自动截图未完整跑 BuildFrames 和历史反馈，黑屏不代表源码无效。
+- 教学定位：放入“路径追踪降噪 / SDF 加速结构 / TAA 与 SVGF / shader 渲染管线工程”章节。
+
+### 质量审计记录
 
 审计结论：这篇应归入 multi-pass SDF-volume rendering pipeline / LEGO procedural geometry / TAA-SVGF-wavelet denoising capstone。它是管线工程教材，不是普通静态 SDF 小场景。
 

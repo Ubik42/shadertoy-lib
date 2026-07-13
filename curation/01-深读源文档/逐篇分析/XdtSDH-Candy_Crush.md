@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/XdtSDH-Candy_Crush.png
 deep_status: reviewed_visual_and_code_match3_buffer_game_musicstream_metadata
 ```
 
-## 视觉判断
+## 简介
+
+一个把完整 Candy Crush 式消除游戏塞进 Shadertoy 多 pass 的案例。它用 Buffer A 当游戏内存和状态机，Buffer B 并行检测横纵匹配，Buffer C 聚合全局匹配结果，Image pass 绘制糖果、棋盘、背景和 UI。适合学习 Shadertoy 中如何用反馈 buffer 做交互游戏、棋盘逻辑和小型状态机。
+
+## 视觉理解
 
 缩略图是一个完整 match-3 消除游戏界面：中心是 10 x 8 糖果棋盘，糖果有圆形、豆形、条纹、胶囊和多边形等不同轮廓；左侧/上方有 goal、moves、score 等 UI 面板；背景是彩虹、云、草坡和蓝天。它的视觉目标不是生成一个抽象图案，而是在 Shadertoy 里复刻一个可点击、可交换、可消除、可计分的小游戏。
 
 本地渲染样本只出现蓝灰背景，没有出现棋盘和糖果，说明离线 renderer 没有正确推进多帧反馈、鼠标状态或初始化 buffer。源码显示游戏逻辑完整，因此这篇分析以 shader 源码和缩略图为准，不把本地单帧当作最终画面。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 Image + Buffer A + Buffer B + Buffer C 的多 pass 交互 shader。它没有模型资源，糖果、棋盘、背景和 UI 都由 GLSL 程序绘制；外部输入主要是背景纹理、cubemap 反射和 `musicstream`。
 
@@ -41,11 +47,7 @@ Image pass 是纯渲染层。它有 `DrawCandy0` 到 `DrawCandy4` 等函数绘�
 
 这个作品的关键不在糖果形状多复杂，而在“shader 怎么保存游戏状态”。普通 fragment shader 每个像素都是无状态计算；这里通过 buffer feedback，把上一帧写入的 RGBA 数据当下一帧输入，于是棋盘、动画、鼠标选择和分数都能跨帧存在。
 
-## 重写简介
-
-一个把完整 Candy Crush 式消除游戏塞进 Shadertoy 多 pass 的案例。它用 Buffer A 当游戏内存和状态机，Buffer B 并行检测横纵匹配，Buffer C 聚合全局匹配结果，Image pass 绘制糖果、棋盘、背景和 UI。适合学习 Shadertoy 中如何用反馈 buffer 做交互游戏、棋盘逻辑和小型状态机。
-
-## 教学拆解
+### 教学拆解
 
 建议按五层学习：
 
@@ -57,32 +59,7 @@ Image pass 是纯渲染层。它有 `DrawCandy0` 到 `DrawCandy4` 等函数绘�
 
 练习时可以先把 Image pass 改成只显示棋盘 id 颜色，确认 Buffer A 初始化；再用固定鼠标输入模拟一次相邻交换；之后单独可视化 Buffer B 的匹配数量；最后恢复完整糖果绘制。这样能把“数据对不对”和“画得好不好”分开排查。
 
-## 可复用技巧
-
-- 反馈 buffer 可以作为结构化内存，适合保存棋盘、粒子、简单实体、分数和输入历史。
-- 复杂交互 shader 应把逻辑 pass 和绘制 pass 分开，Image pass 只负责表现会更容易维护。
-- 局部匹配检测适合并行写入中间 buffer，全局决策再用聚合 pass 完成。
-- 动画状态最好保存起点、终点、开始时间、持续时间，而不是每帧只保存当前位置。
-- 对小游戏来说，UI 也是 shader 表现的一部分；文字、面板和背景需要和游戏状态同源，而不是外部 DOM。
-
-## 局限
-
-- 本地 renderer 目前没有跑出完整棋盘，后续需要多帧 warm-up、固定鼠标输入回放和 buffer 尺寸检查。
-- 这种设计对 Shadertoy 的反馈 buffer 语义很敏感，移植到 WebGL/Three.js 时要显式管理 ping-pong 纹理和初始化顺序。
-- Buffer C 的全局扫描在小棋盘上合理，但扩展到大规模棋盘或更复杂规则时需要更系统的 GPU reduce 设计。
-- 视觉上复刻了消除游戏界面，但它不是通用 UI 框架；新增按钮、关卡系统或复杂文本会迅速增加 shader 负担。
-
-## 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：高优先级；它是 top 1000 中少见的完整交互棋盘游戏，适合补入“反馈 buffer 状态机 / shader 小游戏”章节。
-- 视觉复查：10 x 8 糖果棋盘、彩虹云背景、goal/moves/score 面板和多种糖果形状，目标是可玩的 match-3 游戏界面。
-- Pass / 状态结构：Buffer A 保存棋盘、鼠标、动画、分数和状态机；Buffer B 并行计算横纵匹配；Buffer C 聚合全局匹配结果；Image 绘制糖果、背景、爆炸和 UI。
-- 源码关键点：`mCellId` / `mCellPos` / `mState` 固定像素内存，`CalculateSelectedCells` 做鼠标到棋盘映射，`Switch` 交换相邻糖果，`DoKill` 消除淡出，`DoRefill` 下落补充，Image pass 的 `DrawCandy*` 系列绘制表现层。
-- 资源判断：没有模型资源；视觉主体和 UI 均为程序绘制。外部输入包括背景 texture 和 cubemap 反射；shader.json 虽声明 `musicstream`，但源码未采样 `iChannel3` / `iChannelTime[3]`，音乐只是页面配乐元数据。
-- 后续可扩展笔记：拆成“Shadertoy 反馈 buffer 当内存”“match-3 状态机”“GPU 棋盘匹配检测”“shader UI 与糖果绘制”四个教学条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿。难度 5，定位：综合案例。
 
@@ -108,7 +85,34 @@ Image pass 是纯渲染层。它有 `DrawCandy0` 到 `DrawCandy4` 等函数绘�
 - 第七阶段检查 musicstream 元数据与源码采样路径，明确音乐只是页面配乐元数据，不纳入游戏逻辑依赖，也不代表当前画面有音频响应。
 - 第八阶段把它归为 shader 内完整 match-3 小游戏：反馈 buffer 结构化内存、逻辑 pass、匹配聚合 pass、绘制 pass 四层分开学习。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 反馈 buffer 可以作为结构化内存，适合保存棋盘、粒子、简单实体、分数和输入历史。
+- 复杂交互 shader 应把逻辑 pass 和绘制 pass 分开，Image pass 只负责表现会更容易维护。
+- 局部匹配检测适合并行写入中间 buffer，全局决策再用聚合 pass 完成。
+- 动画状态最好保存起点、终点、开始时间、持续时间，而不是每帧只保存当前位置。
+- 对小游戏来说，UI 也是 shader 表现的一部分；文字、面板和背景需要和游戏状态同源，而不是外部 DOM。
+
+### 局限
+
+- 本地 renderer 目前没有跑出完整棋盘，后续需要多帧 warm-up、固定鼠标输入回放和 buffer 尺寸检查。
+- 这种设计对 Shadertoy 的反馈 buffer 语义很敏感，移植到 WebGL/Three.js 时要显式管理 ping-pong 纹理和初始化顺序。
+- Buffer C 的全局扫描在小棋盘上合理，但扩展到大规模棋盘或更复杂规则时需要更系统的 GPU reduce 设计。
+- 视觉上复刻了消除游戏界面，但它不是通用 UI 框架；新增按钮、关卡系统或复杂文本会迅速增加 shader 负担。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：高优先级；它是 top 1000 中少见的完整交互棋盘游戏，适合补入“反馈 buffer 状态机 / shader 小游戏”章节。
+- 视觉复查：10 x 8 糖果棋盘、彩虹云背景、goal/moves/score 面板和多种糖果形状，目标是可玩的 match-3 游戏界面。
+- Pass / 状态结构：Buffer A 保存棋盘、鼠标、动画、分数和状态机；Buffer B 并行计算横纵匹配；Buffer C 聚合全局匹配结果；Image 绘制糖果、背景、爆炸和 UI。
+- 源码关键点：`mCellId` / `mCellPos` / `mState` 固定像素内存，`CalculateSelectedCells` 做鼠标到棋盘映射，`Switch` 交换相邻糖果，`DoKill` 消除淡出，`DoRefill` 下落补充，Image pass 的 `DrawCandy*` 系列绘制表现层。
+- 资源判断：没有模型资源；视觉主体和 UI 均为程序绘制。外部输入包括背景 texture 和 cubemap 反射；shader.json 虽声明 `musicstream`，但源码未采样 `iChannel3` / `iChannelTime[3]`，音乐只是页面配乐元数据。
+- 后续可扩展笔记：拆成“Shadertoy 反馈 buffer 当内存”“match-3 状态机”“GPU 棋盘匹配检测”“shader UI 与糖果绘制”四个教学条目。
+
+### 质量审计记录
 
 - 审计日期：2026-07-08
 - 审计结论：这条应作为 shader 内完整 match-3 小游戏和反馈 buffer 状态机案例，不是流体/粒子/体积云案例。缩略图可信地展示了 10 x 8 棋盘、糖果、goal/moves/score 面板和彩虹云背景；本地样本只显示蓝灰背景，说明初始化/多帧反馈/输入回放没有跑到可玩状态。

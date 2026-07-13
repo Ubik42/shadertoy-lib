@@ -11,7 +11,13 @@ render_sample: artifacts/render-samples/ldfSW2-sound_-_acid_jam.png
 deep_status: reviewed_visual_and_code_sound_pass_acid_synth_deep_quality
 ```
 
-## 视觉判断
+## 简介
+
+一个完整的 Shadertoy Sound pass acid techno 小合成器。Sound 端用纯 GLSL 生成 303 风格低音线、909 倾向底鼓、开镲、噪声特效和带 echo 的高音线；Image 端用 SDF 按钮、旋钮、电路线和点阵示波器画出同步的硬件面板。它展示了 Shadertoy 里“声音就是 shader 输出”的另一条路线：不是采样外部音乐，而是在 `mainSound` 中直接写合成器、节拍器和混音。
+
+在学习地图里，它是音频章节的核心案例之一。读懂它以后，学习者会明白 GLSL 产声的几个基本部件：时间到节拍、音高到频率、谐波合成、包络、滤波、失真、鼓声瞬态、手工 echo 和视觉同步。
+
+## 视觉理解
 
 画面是一块暗色电子乐合成器面板：几个发光方形按键、三个旋钮、细线电路纹理，以及右上角的小型点阵示波器。视觉服务于声音，不是独立叙事场景。它把一个纯 GLSL Sound pass 包装成“正在播放的硬件合成器”，让浏览者即使静音看截图，也能理解它是在做 acid techno 风格的声音实验。
 
@@ -19,7 +25,9 @@ deep_status: reviewed_visual_and_code_sound_pass_acid_synth_deep_quality
 
 这个 shader 适合放在“GLSL 产声与合成器界面”章节。它不是音频可视化输入案例，而是 shader 自己生成声音：`sound.glsl` 输出左右声道，`image.glsl` 则用同一套时间节奏画出控制面板。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 工程结构有两个 pass：
 
@@ -92,13 +100,7 @@ et += tm;
 
 `synth1_echo` 和 `synth2_echo` 都采用这种“重算过去声音”的方式，并用左右声道权重交替制造空间感。`mainSound` 最后根据长周期门控决定哪些段落里 bass、kick、hat、explosion 和 synth2 出现，再整体削波输出。
 
-## 重写简介
-
-一个完整的 Shadertoy Sound pass acid techno 小合成器。Sound 端用纯 GLSL 生成 303 风格低音线、909 倾向底鼓、开镲、噪声特效和带 echo 的高音线；Image 端用 SDF 按钮、旋钮、电路线和点阵示波器画出同步的硬件面板。它展示了 Shadertoy 里“声音就是 shader 输出”的另一条路线：不是采样外部音乐，而是在 `mainSound` 中直接写合成器、节拍器和混音。
-
-在学习地图里，它是音频章节的核心案例之一。读懂它以后，学习者会明白 GLSL 产声的几个基本部件：时间到节拍、音高到频率、谐波合成、包络、滤波、失真、鼓声瞬态、手工 echo 和视觉同步。
-
-## 教学拆解
+### 教学拆解
 
 建议按七步读：
 
@@ -112,42 +114,13 @@ et += tm;
 
 练习时可以先把 `NSPC` 从 256 改成 32 或 64，听音色和性能变化；再单独输出 `kick` 或 `synth`，分离每个声部；最后修改 `nse(floor(tseq))` 的音高范围，做自己的 acid bassline。
 
-## 可复用技巧
-
-- GLSL Sound pass 可以把合成器、鼓机、编曲和混音写在同一个纯函数里。
-- `ntof` 是从 MIDI note 到频率的通用桥梁，适合程序化音序。
-- 叠加谐波、共振滤波、包络和硬削波，是构造 acid bass 的关键组合。
-- 鼓声可以用低频正弦、噪声瞬态和指数衰减快速搭建。
-- 没有延迟缓冲时，可以重算 `time - delay` 的声音来模拟 echo。
-- Image pass 不一定读取音频，只要共享时间和节拍，也能画出可信的同步界面。
-
-## 局限
-
-- `NSPC=256` 的谐波循环成本高，音质和性能需要取舍。
-- 滤波器是频率响应近似，不是物理或电路级 303 模拟。
-- 音序、段落和 UI 参数都写死在 shader 里，交互编辑能力有限。
-- 静态截图只能验证界面，不能评估实际声音的混音、响度和失真舒适度。
-- echo 通过重复计算过去声音实现，结构清晰但不适合复杂长反馈。
-
-## 二次复查记录
-
-这篇适合放在“GLSL Sound pass 入门到完整合成器”的核心章节。它已经不是普通音频可视化，而是一个完整的纯函数电子乐 loop：`mainSound(samp,time)` 直接返回左右声道，Image pass 只是用同一套节拍语言画合成器面板。
-
-Sound 端最适合按信号链拆。`tb=mod(time*9.0,16.0)` 是全曲节拍网格；`synth()` 用 `nse(floor(tseq))` 生成随机 acid bass 音序，`ntof()` 把 MIDI note 转频率，256 个谐波按 `1/h` 衰减并经过 `_filter()`，最后用 `dist()` 硬削波形成 303 式粗糙低音。
-
-鼓声和 echo 都很适合教学。`kick()` 是快速下滑低频正弦加噪声瞬态，`hat()` 是高频噪声包络，`expl()` 是 oldschool 噪声爆发。由于 Sound pass 没有延迟缓冲，`synth1_echo()` 和 `synth2_echo()` 通过反复调用 `time-et` 的旧时间点来“重算过去声音”，这是 Shadertoy 产声里非常实用的模式。
-
-Image pass 的价值在“视觉同步但不采样声音”。`button()`、`knob()`、`circuit()`、点阵示波器都由时间和节拍控制，形成硬件合成器界面。它说明 sound shader 的视觉不一定要分析声波，也可以把编曲结构可视化成控制面板。
-
-手册中应把它作为音频章节的实操起点：读者可以先静音理解 `mainSound` 的声部结构，再逐个 solo bass/kick/hat/synth2，最后把 Image 的按钮节奏和 Sound 的门控对应起来。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 前端最好提供 Sound pass 播放/静音按钮，否则这篇的核心学习价值会缺一半。
 - 源码重点跳转 `mainSound()`、`synth()`、`kick()`、`synth1_echo()`、Image 的 `pixel()`。
 - 可加练习：降低 `NSPC`、单独输出每个声部、修改 `nse()` 音序范围。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制。辅助关联：Shader 内应用、小游戏、GUI 与文字系统、2D 形状函数、mask 与抗锯齿。难度 4，定位：核心样本。
 
@@ -177,7 +150,38 @@ Image pass 的价值在“视觉同步但不采样声音”。`button()`、`knob
 - 做纯函数 echo 图。延迟时间点、每次重算的声音、衰减系数、左右声道权重和最终叠加路径画成时间线。
 - 前端展示建议：提供 Sound pass 播放/静音、stem solo、sequencer grid、harmonic/filter inspector、echo timeline 和“纯 GLSL 合成器”标签。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- GLSL Sound pass 可以把合成器、鼓机、编曲和混音写在同一个纯函数里。
+- `ntof` 是从 MIDI note 到频率的通用桥梁，适合程序化音序。
+- 叠加谐波、共振滤波、包络和硬削波，是构造 acid bass 的关键组合。
+- 鼓声可以用低频正弦、噪声瞬态和指数衰减快速搭建。
+- 没有延迟缓冲时，可以重算 `time - delay` 的声音来模拟 echo。
+- Image pass 不一定读取音频，只要共享时间和节拍，也能画出可信的同步界面。
+
+### 局限
+
+- `NSPC=256` 的谐波循环成本高，音质和性能需要取舍。
+- 滤波器是频率响应近似，不是物理或电路级 303 模拟。
+- 音序、段落和 UI 参数都写死在 shader 里，交互编辑能力有限。
+- 静态截图只能验证界面，不能评估实际声音的混音、响度和失真舒适度。
+- echo 通过重复计算过去声音实现，结构清晰但不适合复杂长反馈。
+
+### 二次复查记录
+
+这篇适合放在“GLSL Sound pass 入门到完整合成器”的核心章节。它已经不是普通音频可视化，而是一个完整的纯函数电子乐 loop：`mainSound(samp,time)` 直接返回左右声道，Image pass 只是用同一套节拍语言画合成器面板。
+
+Sound 端最适合按信号链拆。`tb=mod(time*9.0,16.0)` 是全曲节拍网格；`synth()` 用 `nse(floor(tseq))` 生成随机 acid bass 音序，`ntof()` 把 MIDI note 转频率，256 个谐波按 `1/h` 衰减并经过 `_filter()`，最后用 `dist()` 硬削波形成 303 式粗糙低音。
+
+鼓声和 echo 都很适合教学。`kick()` 是快速下滑低频正弦加噪声瞬态，`hat()` 是高频噪声包络，`expl()` 是 oldschool 噪声爆发。由于 Sound pass 没有延迟缓冲，`synth1_echo()` 和 `synth2_echo()` 通过反复调用 `time-et` 的旧时间点来“重算过去声音”，这是 Shadertoy 产声里非常实用的模式。
+
+Image pass 的价值在“视觉同步但不采样声音”。`button()`、`knob()`、`circuit()`、点阵示波器都由时间和节拍控制，形成硬件合成器界面。它说明 sound shader 的视觉不一定要分析声波，也可以把编曲结构可视化成控制面板。
+
+手册中应把它作为音频章节的实操起点：读者可以先静音理解 `mainSound` 的声部结构，再逐个 solo bass/kick/hat/synth2，最后把 Image 的按钮节奏和 Sound 的门控对应起来。
+
+### 质量审计记录
 
 这篇应放在“GLSL Sound pass / 纯函数合成器”章节。它不是导入 musicstream，也不是读取外部音频再做可视化；Sound pass 自己用 `mainSound(samp,time)` 生成双声道 acid techno loop，Image pass 只是画一个同步的合成器控制面板。
 

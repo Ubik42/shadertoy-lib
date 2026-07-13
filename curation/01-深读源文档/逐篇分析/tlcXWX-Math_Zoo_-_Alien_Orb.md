@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_alien_orb_cc_by_nc_sa
 ```
 
-## 视觉判断
+## 简介
+
+一个高质量 gyroid 形体展示样本。它把薄壳球、gyroid 花纹、中心点光、地面闪点、近似体积星芒和红色 SSS 结合在一个单 pass 中，适合学习“数学形体如何包装成强视觉对象”。
+
+## 视觉理解
 
 画面中心是一个黑白花纹的镂空球体，内部有红色发光核心，周围有径向光束和地面闪点。它像“外星生物/机械球”的数学雕塑展示，重点是 gyroid 结构、次表面红光和体积星芒。
 
 原始标签包括：sss, volumetric, gyroid, artofcode, mathzoo。源码注释来自 Martijn Steinrucken / BigWings / The Art of Code，写明 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License，并用故事化文字描述这个 alien plasma tumbler。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是单 Image pass，无外部输入。`Gyroid(p)` 是核心形体函数：对缩放后的 `p` 做旋转，然后用 `abs(dot(sin(p2), cos(p2.zxy)))` 生成周期性 gyroid 花纹。`GetDist(p)` 把薄球壳 `abs(length(p)-1.)-.03` 与 gyroid 通过 `smin()` 组合，并把地面平面加入同一距离场；球体运动方向后方还会用 wake 参数改变地面 gyroid 痕迹。
 
@@ -31,48 +37,13 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | 0:4dfGRr |
 
-## 重写简介
-
-一个高质量 gyroid 形体展示样本。它把薄壳球、gyroid 花纹、中心点光、地面闪点、近似体积星芒和红色 SSS 结合在一个单 pass 中，适合学习“数学形体如何包装成强视觉对象”。
-
-## 可复用技巧
-
-- Gyroid 可作为距离扰动，也可作为发光/星芒/vein mask 多处复用。
-- Raymarch 过程中保留最小距离，能为阴影、体积近似和发光边缘提供额外信息。
-- 地面闪点用多层 hash cell 和时间相位即可获得动态 glitter。
-- 中心点光配合前侧 SSS mask，可以让镂空球体拥有内部生命感。
-
-## 局限
-
-- `MAX_STEPS=300` 且 `AA=2`，视觉质量高但成本偏重。
-- 体积光和 SSS 是视觉近似，不是真实体积散射或材质传输。
-- 源码为 CC BY-NC-SA 3.0，复用或改写时需要保留授权约束。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 与 gyroid、SSS、volumetric starburst 和 Art of Code 条目建立交叉引用。
 - 前端主题补充 `gyroid`, `sss-approx`, `volumetric-starburst`, `cc-by-nc-sa`。
 - 后续可对比同作者 Math Zoo 系列，整理 gyroid 的不同视觉用法。
 
-## 二次复查记录
-
-### 学习定位
-
-这个案例适合放在“数学形体如何变成主视觉对象”的章节。它不是单纯展示 gyroid 公式，而是把 gyroid 同时用作壳体纹理、距离扰动、内部发光 mask 和星芒组织方式，让一个抽象数学表面获得接近生物/晶体装置的完整观感。
-
-### 源码确认
-
-源码中 `AA=2`、`MAX_STEPS=300`，说明作者优先保证镂空细节和星芒稳定性。`GetDist` 把薄壳球与 `Gyroid` 组合，`RayMarch` 不只返回命中距离，也保留沿途最小距离，用来支持近似体积光、边缘 glow 和遮挡感。`GlitterLayer` 通过地面 hash cell 生成动态闪点，中心红光与前侧 mask 构成近似 SSS，而不是物理材质传输。
-
-### 和相邻案例的区别
-
-它与普通 fractal/gyroid 例子的区别在于“包装层”更完整：地面、星芒、内部红芯、薄壳厚度和前后景深关系都服务于同一个球体主体。和真实透明材质案例相比，它没有折射路径追踪，视觉说服力主要来自 mask、glow、SSS 近似和构图。
-
-### 学习建议
-
-学习时先把发光、地面和 glitter 注释掉，只看 `GetDist` 中薄壳和 gyroid 的关系；然后恢复 `RayMarch` 的最小距离输出，观察它如何驱动 glow；最后再加回地面和中心红光。复用时优先迁移“同一个数学场多用途复用”的思路，授权上按 CC BY-NC-SA 3.0 处理。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：半透明、次表面散射与有机材质、火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照。难度 4，定位：核心样本。
 
@@ -102,7 +73,40 @@ Pass 结构如下：
 - 做质量/成本矩阵。比较 `MAX_STEPS`、AA、星芒采样、glitter 层数对镂空边缘稳定性和帧成本的影响，区分主体必需成本与展示包装成本。
 - 前端展示建议：提供 gyroid field、dM debug、red core/SSS、starburst、glitter stage、quality slider 和 CC BY-NC-SA 授权提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- Gyroid 可作为距离扰动，也可作为发光/星芒/vein mask 多处复用。
+- Raymarch 过程中保留最小距离，能为阴影、体积近似和发光边缘提供额外信息。
+- 地面闪点用多层 hash cell 和时间相位即可获得动态 glitter。
+- 中心点光配合前侧 SSS mask，可以让镂空球体拥有内部生命感。
+
+### 局限
+
+- `MAX_STEPS=300` 且 `AA=2`，视觉质量高但成本偏重。
+- 体积光和 SSS 是视觉近似，不是真实体积散射或材质传输。
+- 源码为 CC BY-NC-SA 3.0，复用或改写时需要保留授权约束。
+
+### 二次复查记录
+
+### 学习定位
+
+这个案例适合放在“数学形体如何变成主视觉对象”的章节。它不是单纯展示 gyroid 公式，而是把 gyroid 同时用作壳体纹理、距离扰动、内部发光 mask 和星芒组织方式，让一个抽象数学表面获得接近生物/晶体装置的完整观感。
+
+### 源码确认
+
+源码中 `AA=2`、`MAX_STEPS=300`，说明作者优先保证镂空细节和星芒稳定性。`GetDist` 把薄壳球与 `Gyroid` 组合，`RayMarch` 不只返回命中距离，也保留沿途最小距离，用来支持近似体积光、边缘 glow 和遮挡感。`GlitterLayer` 通过地面 hash cell 生成动态闪点，中心红光与前侧 mask 构成近似 SSS，而不是物理材质传输。
+
+### 和相邻案例的区别
+
+它与普通 fractal/gyroid 例子的区别在于“包装层”更完整：地面、星芒、内部红芯、薄壳厚度和前后景深关系都服务于同一个球体主体。和真实透明材质案例相比，它没有折射路径追踪，视觉说服力主要来自 mask、glow、SSS 近似和构图。
+
+### 学习建议
+
+学习时先把发光、地面和 glitter 注释掉，只看 `GetDist` 中薄壳和 gyroid 的关系；然后恢复 `RayMarch` 的最小距离输出，观察它如何驱动 glow；最后再加回地面和中心红光。复用时优先迁移“同一个数学场多用途复用”的思路，授权上按 CC BY-NC-SA 3.0 处理。
+
+### 质量审计记录
 
 审计结论：这是 gyroid 薄壳、内部红光、近似 SSS、星芒和地面 glitter 共同包装出的数学主视觉案例，源码标注 CC BY-NC-SA 3.0。它应放在 geometry.space-repetition-folding / gyroid hero object 节点，并与 material.transparency-sss 交叉引用。
 

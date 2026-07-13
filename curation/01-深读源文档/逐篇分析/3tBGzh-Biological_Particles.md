@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_simulation
 ```
 
-## 视觉判断
+## 简介
+
+Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 simulation，而不是普通粒子特效。
+
+## 视觉理解
 
 Biological Particles 是一个多缓冲生物粒子/化学扩散模拟：画面像显微镜下的彩色细胞群落，许多不规则区域不断扩张、挤压、吞并，黑色空洞和紫绿蓝等颜色块形成“自然选择”式竞争。
 
@@ -21,7 +25,9 @@ Biological Particles 是一个多缓冲生物粒子/化学扩散模拟：画面�
 
 它不是传统烟雾流体，也不是单纯 Voronoi 贴图，而是“粒子随流场移动 + 粒子留下克隆轨迹 + 多种 hormone 扩散 + 按自身 hormone signature 受力”的小型生态模拟。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构为四个 feedback buffer + Image，复杂度为 high。代码行数很短，但 pass 之间互相读取上一帧状态，实际行为来自迭代反馈。
 
@@ -61,45 +67,13 @@ Pass 结构如下：
 - Image pass 读取 Buffer B 的最近粒子和 hash 颜色，用粒子到当前像素的距离 `smoothstep(2.,0.,length(b.xy-U))` 显色；调试时也可直接显示 `abs(D(U))`。
 - 鼠标按下或首帧会把 Buffer B 重置为每个像素一个初始粒子，并用日期/坐标生成 id。
 
-## 重写简介
-
-Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 simulation，而不是普通粒子特效。
-
-## 可复用技巧
-
-- 多 buffer 不一定需要长代码；只要每个 pass 保存清晰状态，就能形成复杂迭代系统。
-- 用最近站点传播维护粒子归属区域，能自然得到 Voronoi-like 的细胞边界。
-- 将粒子 id hash 成四通道 signature，再让扩散场反向影响速度，是模拟“个体差异/群落竞争”的简洁办法。
-- 横向/纵向两 pass Gaussian blur 比单 pass 大核 blur 更适合 Shadertoy 反馈模拟。
-- 鼠标重置 seed 对调试很有用，适合本地预览器暴露为“重新播种”按钮。
-
-## 局限
-
-- 对 feedback 顺序和 buffer 精度非常敏感；如果本地渲染器 pass 顺序或 ping-pong 处理不一致，效果会完全不同。
-- 没有真实生物学模型，hormone/selection 是视觉和动力学隐喻。
-- 图像可读性依赖时间演化；单张缩略图不能体现吞并、扩散和群落竞争过程。
-- 代码极短但耦合密集，文档/前端最好按 pass 状态解释，而不是逐行阅读。
-- no external media dependency detected
-
-## 二次复查记录
-
-这篇适合放在“反馈模拟 / 粒子群落与扩散场”的高级章节。它的代码行数不长，但系统复杂度来自四个 buffer 形成闭环：速度场推动粒子，粒子产生 hormone 场，hormone 梯度反过来推动速度场，最终形成类似细胞群落的竞争边界。
-
-`Buffer A` 是速度/流体状态。`T(U)=A(U-A(U).xy)` 先按上一帧速度回溯采样，类似半拉格朗日 advection；随后用上下左右邻域更新速度和两个辅助通道。接着读取 `Buffer D` 的四通道 hormone 梯度，并用当前最近粒子的 `hash(b.w)` signature 加权，把不同个体对不同 hormone 的吸引/排斥写回 `Q.xy`。
-
-`Buffer B` 是粒子归属传播。`swap()` 在 8 邻域中选择离当前像素最近的粒子站点，形成 Voronoi-like 的归属区域；然后 `Q.xy += A(mix(U,Q.xy,0.7)).xy` 让粒子随速度场移动，同时注释明确说明会留下 clone trail。鼠标或首帧会把局部像素重置成新粒子，并用坐标和日期生成 id。
-
-`Buffer C/D` 是 hormone 扩散。C 沿 x 方向对附近粒子的 `hash(b.w)` 做多尺度高斯累加，D 再沿 y 方向 blur，并保留 `0.5*D(U)` 的上一帧记忆。四个通道扩散半径不同，所以不同粒子 signature 会形成不同作用范围和竞争图案。
-
-Image pass 只显示结果：取 `B(U)` 的最近粒子，hash id 得到颜色，用粒子位置到当前像素的距离做 smooth mask。真正的“自然选择感”不在 Image，而在 A/B/C/D 的反馈闭环。手册中必须按 pass 状态图解释，否则读者会误以为这只是彩色 Voronoi。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 本地 viewer 应确认四个 buffer 都按上一帧读取并正确 ping-pong。
 - 可为 AI 索引补充关键词：reaction-diffusion-like、Voronoi particles、hormone diffusion、natural selection。
 - 适合录制短视频/帧序列，因为静态图无法展示模拟核心。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM。难度 5，定位：参考样本。
 
@@ -129,7 +103,37 @@ Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 f
 - 做闭环消融实验。分别关闭速度 advection、nearest-site propagation、横向/纵向 blur、记忆累积和 hormone feedback，展示系统如何退化为静态 Voronoi、普通粒子或噪声场。
 - 前端展示建议：提供 A/B/C/D buffer state tabs、particle-site propagation view、hormone-channel heatmaps、feedback-ablation timeline、reset-seed control、frame-sequence preview 和“高级反馈模拟非真实生物模型”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 多 buffer 不一定需要长代码；只要每个 pass 保存清晰状态，就能形成复杂迭代系统。
+- 用最近站点传播维护粒子归属区域，能自然得到 Voronoi-like 的细胞边界。
+- 将粒子 id hash 成四通道 signature，再让扩散场反向影响速度，是模拟“个体差异/群落竞争”的简洁办法。
+- 横向/纵向两 pass Gaussian blur 比单 pass 大核 blur 更适合 Shadertoy 反馈模拟。
+- 鼠标重置 seed 对调试很有用，适合本地预览器暴露为“重新播种”按钮。
+
+### 局限
+
+- 对 feedback 顺序和 buffer 精度非常敏感；如果本地渲染器 pass 顺序或 ping-pong 处理不一致，效果会完全不同。
+- 没有真实生物学模型，hormone/selection 是视觉和动力学隐喻。
+- 图像可读性依赖时间演化；单张缩略图不能体现吞并、扩散和群落竞争过程。
+- 代码极短但耦合密集，文档/前端最好按 pass 状态解释，而不是逐行阅读。
+- no external media dependency detected
+
+### 二次复查记录
+
+这篇适合放在“反馈模拟 / 粒子群落与扩散场”的高级章节。它的代码行数不长，但系统复杂度来自四个 buffer 形成闭环：速度场推动粒子，粒子产生 hormone 场，hormone 梯度反过来推动速度场，最终形成类似细胞群落的竞争边界。
+
+`Buffer A` 是速度/流体状态。`T(U)=A(U-A(U).xy)` 先按上一帧速度回溯采样，类似半拉格朗日 advection；随后用上下左右邻域更新速度和两个辅助通道。接着读取 `Buffer D` 的四通道 hormone 梯度，并用当前最近粒子的 `hash(b.w)` signature 加权，把不同个体对不同 hormone 的吸引/排斥写回 `Q.xy`。
+
+`Buffer B` 是粒子归属传播。`swap()` 在 8 邻域中选择离当前像素最近的粒子站点，形成 Voronoi-like 的归属区域；然后 `Q.xy += A(mix(U,Q.xy,0.7)).xy` 让粒子随速度场移动，同时注释明确说明会留下 clone trail。鼠标或首帧会把局部像素重置成新粒子，并用坐标和日期生成 id。
+
+`Buffer C/D` 是 hormone 扩散。C 沿 x 方向对附近粒子的 `hash(b.w)` 做多尺度高斯累加，D 再沿 y 方向 blur，并保留 `0.5*D(U)` 的上一帧记忆。四个通道扩散半径不同，所以不同粒子 signature 会形成不同作用范围和竞争图案。
+
+Image pass 只显示结果：取 `B(U)` 的最近粒子，hash id 得到颜色，用粒子位置到当前像素的距离做 smooth mask。真正的“自然选择感”不在 Image，而在 A/B/C/D 的反馈闭环。手册中必须按 pass 状态图解释，否则读者会误以为这只是彩色 Voronoi。
+
+### 质量审计记录
 
 审计结论：这是四缓冲反馈驱动的粒子群落/扩散场模拟案例，应放在 systems.simulation-fluid-particles 的高级 feedback simulation 节点。它不是普通彩色 Voronoi、也不是真实生物学模型，学习重点在 pass 闭环。
 

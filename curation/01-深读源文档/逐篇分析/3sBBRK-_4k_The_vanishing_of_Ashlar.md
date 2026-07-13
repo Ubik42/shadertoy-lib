@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+[4k] The vanishing of Ashlar 是一个 PC 4k intro 风格的路径追踪/解析几何演出案例。Buffer A 用多次 bounce path tracing 和 `box`、`frontocta`、`octaedge`、`insidedist` 组合 Ashlar 几何空间，Image pass 负责 bloom、调色和淡入淡出。它适合作为 demoscene 短代码、解析几何构造、音乐时间同步和演出节奏控制的学习样本。
+
+## 视觉理解
 
 这是一个 PC 4k intro 风格的路径追踪/解析几何演出案例，核心是小体积代码中的 Ashlar 几何重构、bounce path tracing、bloom 后处理和音乐时间同步。它更适合放在 demoscene / code-size / 演出节奏专题中学习，而不是普通 SDF 示例或音频可视化。
 
@@ -19,7 +23,9 @@ deep_status: reviewed_visual_and_code
 
 原始描述线索：The vanishing of Ashlar by NuSan, PC 4k intro made for Outline Online 2020
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构初判为 buffer + image，复杂度为 high。
 
@@ -46,31 +52,7 @@ Pass 结构如下：
 | Common | common | `common.glsl` | - | - |
 | Buffer A | buffer | `buffer_a.glsl` | - | 0:4dXGR8 |
 
-## 重写简介
-
-[4k] The vanishing of Ashlar 是一个 PC 4k intro 风格的路径追踪/解析几何演出案例。Buffer A 用多次 bounce path tracing 和 `box`、`frontocta`、`octaedge`、`insidedist` 组合 Ashlar 几何空间，Image pass 负责 bloom、调色和淡入淡出。它适合作为 demoscene 短代码、解析几何构造、音乐时间同步和演出节奏控制的学习样本。
-
-## 可复用技巧
-
-- 用极少的解析 primitive 组合出可反复重构的空间，适合 4k intro 和短代码演出。
-- Buffer A 负责高成本 path tracing，Image pass 只做 bloom、调色和淡入淡出，pass 分工清晰。
-- 多次 bounce 不一定要完整通用材质系统，固定几何和固定演出镜头可以大幅压缩代码。
-- SoundCloud 在在线版本里主要承担配乐/同步，学习时应把几何与时间轴先拆出来。
-
-## 局限
-
-- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
-
-## 二次复查记录
-
-复查日期：2026-07-03
-
-- 结构确认：这是 PC 4k intro 风格的多 pass shader。Buffer A 是主路径追踪 pass，Image pass 读取 Buffer A 做 bloom、色调和淡入淡出；Common pass 提供共享定义。
-- 关键实现：Buffer A 里 `SAMPLE_COUNT` 为 30，并在主循环中做多次 bounce；`box`、`frontocta`、`octaedge`、`insidedist` 组合出盒体与八面体相关的解析求交/距离逻辑，形成不断消失或重构的 Ashlar 几何空间。
-- 资源与同步：Image pass 使用 buffer 做后处理，同时 metadata 中带 SoundCloud `musicstream`。源码注释说明原始 GPU synth 无法移植，当前在线版本依赖 SoundCloud 同步；本地学习时应把它看作“音乐时间同步的 demoscene 场景”，而不是普通音频频谱可视化。
-- 学习价值：适合作为“极小体积代码中的路径追踪、解析几何和演出节奏控制”样本。后续研究 4k intro、低代码量几何构造、bloom 后处理时优先索引。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧。辅助关联：音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、PBR、BRDF、粗糙度与金属度。难度 5，定位：参考样本。
 
@@ -101,7 +83,29 @@ Pass 结构如下：
 - 做时间线关键帧 strip。按演出时间抽几何重构、消失、亮度爆发、fade 段落和镜头状态，把音乐同步作为导演时间轴，而不是 FFT 频谱驱动。
 - 前端展示建议：提供 demoscene-pass graph、Ashlar-primitive inspector、bounce-count comparison、raw-vs-bloom/fade toggle、timeline keyframe strip、musicstream sync badge 和“PC4k 路径追踪 intro 非普通 SDF 场景”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用极少的解析 primitive 组合出可反复重构的空间，适合 4k intro 和短代码演出。
+- Buffer A 负责高成本 path tracing，Image pass 只做 bloom、调色和淡入淡出，pass 分工清晰。
+- 多次 bounce 不一定要完整通用材质系统，固定几何和固定演出镜头可以大幅压缩代码。
+- SoundCloud 在在线版本里主要承担配乐/同步，学习时应把几何与时间轴先拆出来。
+
+### 局限
+
+- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
+
+### 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是 PC 4k intro 风格的多 pass shader。Buffer A 是主路径追踪 pass，Image pass 读取 Buffer A 做 bloom、色调和淡入淡出；Common pass 提供共享定义。
+- 关键实现：Buffer A 里 `SAMPLE_COUNT` 为 30，并在主循环中做多次 bounce；`box`、`frontocta`、`octaedge`、`insidedist` 组合出盒体与八面体相关的解析求交/距离逻辑，形成不断消失或重构的 Ashlar 几何空间。
+- 资源与同步：Image pass 使用 buffer 做后处理，同时 metadata 中带 SoundCloud `musicstream`。源码注释说明原始 GPU synth 无法移植，当前在线版本依赖 SoundCloud 同步；本地学习时应把它看作“音乐时间同步的 demoscene 场景”，而不是普通音频频谱可视化。
+- 学习价值：适合作为“极小体积代码中的路径追踪、解析几何和演出节奏控制”样本。后续研究 4k intro、低代码量几何构造、bloom 后处理时优先索引。
+
+### 质量审计记录
 
 审计结论：这是 PC 4k intro 风格的路径追踪/解析几何演出案例，应放在 composition.performance-codegolf / demoscene path traced intro 节点。机器初稿中的泛泛 SDF 或音频可视化分类应被覆盖；它的核心是小体积代码里的解析几何、bounce path tracing、bloom 后处理和音乐时间同步。
 

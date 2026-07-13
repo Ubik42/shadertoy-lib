@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_feedback_refraction
 ```
 
-## 视觉判断
+## 简介
+
+Refractive Index 是一个“先追激光路径，再从相机看折射场”的小型 multipass 折射样本。它用随机 IOR 近似色散，用 capsule SDF 表示激光线段，用上一帧反馈稳定噪声。适合作为折射、色散、体积光和 feedback denoise 的学习条目。
+
+## 视觉理解
 
 Refractive Index 是一个折射/色散 laser shader。缩略图中有一个旋转的透明 SDF 物体，内部穿过一条强光激光，画面呈现 RGB 分离、颗粒噪声和反馈拖尾，像玻璃晶体中被折射的彩色光束。
 
@@ -21,7 +25,9 @@ Refractive Index 是一个折射/色散 laser shader。缩略图中有一个旋�
 
 画面完全程序生成，不依赖外部媒体；Buffer A 自读上一帧做降噪和残影，Image 只负责 tone/gamma 后处理。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构为 self-feedback Buffer A + Image，复杂度为 medium。Buffer A 先追踪激光在折射几何中的碰撞点和方向，再把激光线段加入场景 SDF 并从摄像机 raymarch，最后混合上一帧；Image 做 `smoothstep` 和 gamma。
 
@@ -60,41 +66,13 @@ Pass 结构如下：
 - 最终 `col=diff*atm`，再与上一帧 `prev` 按 `mix(col, prev, 0.7)` 混合，减少噪声并形成残影。
 - Image pass 从 Buffer A 读取颜色，做 `smoothstep(0.01,0.9)` 和 `pow(...,0.4545)`。
 
-## 重写简介
-
-Refractive Index 是一个“先追激光路径，再从相机看折射场”的小型 multipass 折射样本。它用随机 IOR 近似色散，用 capsule SDF 表示激光线段，用上一帧反馈稳定噪声。适合作为折射、色散、体积光和 feedback denoise 的学习条目。
-
-## 可复用技巧
-
-- 把激光路径的碰撞点存到数组，再把相邻点变成 capsule SDF，可以把 ray path 可视化到场景里。
-- 每像素轻微扰动 IOR 并映射到 RGB，是低成本 chromatic aberration / dispersion 方法。
-- `refract` 失败时 fallback 到 `reflect`，能避免全反射导致路径中断。
-- 对 noisy raymarch 结果与上一帧混合，是 live coding 场景中很实用的稳定办法。
-- 将重计算留在 Buffer A，Image pass 只做 tone/gamma，结构简单清晰。
-
-## 局限
-
-- IOR 按像素随机，不是物理准确的材料色散；视觉上有效但不是严格光学模型。
-- 激光最多记录 10 个点，复杂几何内的多次反射/折射会被截断。
-- 反馈混合会造成拖影，适合风格化画面，不适合精准瞬态模拟。
-- `scene` 是全局 int，在 shader 中按时间切换，作为教学时要说明两个 geometry 分支。
-- no external media dependency detected
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 本地预览需确保 self-feedback buffer 生效，否则噪声和亮度会与原作差异很大。
 - 适合归入 raymarching-sdf、lighting-materials、postprocessing、multi-pass-feedback。
 - 可作为“液态玻璃/折射光束/色散”的检索参考之一。
 
-## 二次复查记录
-
-这条是折射专题中很有价值的“小型光路可视化”案例。它不是从相机直接看透明物体就结束，而是先从激光源发射一条射线，在 `map` 的折射几何中记录最多 10 个碰撞点；相邻碰撞点再由 `caps` 变成 capsule SDF，交给 `map2` 作为可见激光线段。也就是说，第一阶段生成“光的路径几何”，第二阶段才让相机看到这些路径。
-
-色散和反馈都是风格化工程取舍。每像素 `ior` 用随机值轻微扰动，RGB 的 `diff` 根据 IOR 差异偏移，产生 chromatic aberration/dispersion；`refract` 失败时 fallback 到 `reflect`，避免全反射导致路径中断；`atm` 在靠近 laser capsule 时累积体积光；最后与上一帧 `mix(col, prev, 0.7)` 降噪并形成残影。Image pass 只做 tone/gamma。
-
-教学手册里应把它放在“折射、色散、激光路径、feedback denoise”的交叉点。它适合启发液态玻璃、激光穿晶体、彩色折射光束等效果，但不能当作物理光学模型：IOR 是 per-pixel 随机，路径数量有限，feedback 有拖影。学习重点是两阶段思路：先追路径，再把路径变成可渲染几何。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching。难度 4，定位：核心样本。
 
@@ -118,7 +96,7 @@ Refractive Index 是一个“先追激光路径，再从相机看折射场”的
 - 测试路径数量上限：2、4、8、10 个碰撞点分别渲染，观察复杂晶体内光束何时被截断。这个限制决定了效果能否扩展到更复杂的液态玻璃或水晶。
 - 将 Buffer A 和 Image pass 职责写成教学图：Buffer A 负责路径、激光 SDF、反馈稳定，Image 只负责 tone/gamma。这样能帮助前端索引正确展示 multipass 结构。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 two-stage-lightpath diagram。先显示激光源、碰撞点数组、法线、折射/反射方向，再显示相邻点生成 capsule SDF 后被相机看到的光束几何。
 - 做 collision-log table。逐点记录 position、normal、incoming dir、IOR、refract result、reflect fallback、segment length 和 point limit 截断状态。
@@ -126,7 +104,33 @@ Refractive Index 是一个“先追激光路径，再从相机看折射场”的
 - 做 `map2` contribution split。分别输出折射几何距离、laser capsule distance、`atm` glow、camera raymarch hit、Buffer A raw 和 Image tone/gamma。
 - 前端展示建议：提供 BufferA/Image pass split、laser path point editor、capsule beam overlay、IOR/dispersion controls、feedback trail slider、livecoding context badge、license-unknown badge 和“先追光路再几何化激光束的风格化折射案例”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 把激光路径的碰撞点存到数组，再把相邻点变成 capsule SDF，可以把 ray path 可视化到场景里。
+- 每像素轻微扰动 IOR 并映射到 RGB，是低成本 chromatic aberration / dispersion 方法。
+- `refract` 失败时 fallback 到 `reflect`，能避免全反射导致路径中断。
+- 对 noisy raymarch 结果与上一帧混合，是 live coding 场景中很实用的稳定办法。
+- 将重计算留在 Buffer A，Image pass 只做 tone/gamma，结构简单清晰。
+
+### 局限
+
+- IOR 按像素随机，不是物理准确的材料色散；视觉上有效但不是严格光学模型。
+- 激光最多记录 10 个点，复杂几何内的多次反射/折射会被截断。
+- 反馈混合会造成拖影，适合风格化画面，不适合精准瞬态模拟。
+- `scene` 是全局 int，在 shader 中按时间切换，作为教学时要说明两个 geometry 分支。
+- no external media dependency detected
+
+### 二次复查记录
+
+这条是折射专题中很有价值的“小型光路可视化”案例。它不是从相机直接看透明物体就结束，而是先从激光源发射一条射线，在 `map` 的折射几何中记录最多 10 个碰撞点；相邻碰撞点再由 `caps` 变成 capsule SDF，交给 `map2` 作为可见激光线段。也就是说，第一阶段生成“光的路径几何”，第二阶段才让相机看到这些路径。
+
+色散和反馈都是风格化工程取舍。每像素 `ior` 用随机值轻微扰动，RGB 的 `diff` 根据 IOR 差异偏移，产生 chromatic aberration/dispersion；`refract` 失败时 fallback 到 `reflect`，避免全反射导致路径中断；`atm` 在靠近 laser capsule 时累积体积光；最后与上一帧 `mix(col, prev, 0.7)` 降噪并形成残影。Image pass 只做 tone/gamma。
+
+教学手册里应把它放在“折射、色散、激光路径、feedback denoise”的交叉点。它适合启发液态玻璃、激光穿晶体、彩色折射光束等效果，但不能当作物理光学模型：IOR 是 per-pixel 随机，路径数量有限，feedback 有拖影。学习重点是两阶段思路：先追路径，再把路径变成可渲染几何。
+
+### 质量审计记录
 
 审计结论：这是折射几何中先追踪激光路径、再把路径变成可见 capsule 光束的 feedback raymarch 案例，源码没有明确统一许可证。它应放在折射/色散/激光路径可视化与 multipass-feedback 的交叉章节。
 

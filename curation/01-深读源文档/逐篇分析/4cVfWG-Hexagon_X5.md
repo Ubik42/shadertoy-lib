@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_hex_truchet_log_polar_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个 log-polar 六边形 Truchet 图案 shader。它先把屏幕坐标映射到对数极坐标，让普通平铺图案向中心形成螺旋递归；再用双网格最近中心法构造六边形 tile，基于 tile id 随机旋转和选择不同线段/圆弧图案；最后用统一的距离绘制函数加描边、高光、木纹底板和 gamma，形成装饰盘式的复杂图案。
+
+在学习地图里，它是 2D pattern 的进阶案例：局部 tile 规则不复杂，但经过极坐标变换后，整体会呈现远超单个 tile 的复杂度。
+
+## 视觉理解
 
 画面像一张木质/金属质感的六边形装饰盘：外圈是蜂窝状橙色六边形底板，内层有奶油色线条、圆点和弧段沿着螺旋向中心收缩，整体形成强烈的万花筒/曼陀罗图案。虽然标签里有 3D/Raymarching 的想法，但当前代码本质是 2D 程序图案，不是三维 raymarch。
 
@@ -21,7 +27,9 @@ deep_status: reviewed_visual_and_code_hex_truchet_log_polar_deep
 
 依赖输入：`iChannel0` 是木纹/噪声类纹理，用于六边形底板的材质调制。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 第一步是坐标变换。屏幕坐标先归一化，然后转成 log-polar：
 
@@ -74,13 +82,7 @@ C = mix(C,trm,smoothstep(px,-px,abs(b)-ln));
 
 不同 `hs` 分支会把 `b/g/t` 设置成直线、圆弧或双圆弧距离。最后三次 `draw(t/g/b)` 和可选的实心圆，构成每个 tile 的 Truchet 图案。
 
-## 重写简介
-
-一个 log-polar 六边形 Truchet 图案 shader。它先把屏幕坐标映射到对数极坐标，让普通平铺图案向中心形成螺旋递归；再用双网格最近中心法构造六边形 tile，基于 tile id 随机旋转和选择不同线段/圆弧图案；最后用统一的距离绘制函数加描边、高光、木纹底板和 gamma，形成装饰盘式的复杂图案。
-
-在学习地图里，它是 2D pattern 的进阶案例：局部 tile 规则不复杂，但经过极坐标变换后，整体会呈现远超单个 tile 的复杂度。
-
-## 教学拆解
+### 教学拆解
 
 建议按六步读：
 
@@ -93,30 +95,7 @@ C = mix(C,trm,smoothstep(px,-px,abs(b)-ln));
 
 练习时可以先把 log-polar 变换注释掉，只看普通六边形平铺；再固定 `hs`，观察单一 tile 图案；最后调 `tk` 和 `ln`，学习主线宽与描边厚度对装饰感的影响。
 
-## 可复用技巧
-
-- log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。
-- 六边形网格可用两套错位矩形网格比较最近中心实现。
-- tile id hash 是生成 Truchet 变化的核心。
-- 统一的距离绘制函数便于复用描边、暗边和高光。
-- 外部纹理只用于底板材质，主图案仍保持程序化可控。
-
-## 局限
-
-- 当前是 2D 图案，不是三维 raymarch 结构。
-- 图案类型由硬编码分支控制，扩展 tile 语法需要继续写距离函数。
-- log-polar 中心附近会产生极密重复，细节依赖抗锯齿和分辨率。
-- 木纹材质依赖外部纹理，换资源会改变整体质感。
-
-## 二次复查记录
-
-这条应放在“局部 tile 规则 + 全局坐标变换”的 2D pattern 章节。全局复杂度来自 `uv = -vec2(log(length(uv)), atan(uv.y, uv.x))`：普通平面坐标被转换到 log-polar 域，径向距离变成线性坐标，角度变成另一维，于是六边形平铺会向中心产生螺旋递归。鼠标和时间只是推动这个极坐标域的相位。
-
-局部复杂度来自 `hexgrid()` 和 tile id hash。`hexgrid` 用两套错位网格比较最近中心，返回当前六边形内局部坐标 `H.xy` 和格子编号 `H.zw`；`hash21(id)` 决定 tile 图案类型、旋转和局部连线方式。也就是说，每个六边形的规则并不多，但随机旋转和类型分支让整体看起来像手工装饰盘。
-
-统一的 `draw(d, px, C)` 是可复用亮点。所有直线、圆弧、点状装饰都先转换成距离值，再由 `draw` 统一处理主色、暗边、高光、trim 和 `fwidth` 抗锯齿。教学时可以先关闭 log-polar 看普通 hex Truchet，再恢复 log-polar 看空间变换如何放大复杂度。纹理只参与橙色底板的木纹质感，主图案仍是程序几何。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体。难度 2，定位：核心样本。
 
@@ -149,7 +128,32 @@ C = mix(C,trm,smoothstep(px,-px,abs(b)-ln));
 - 做统一 `draw()` 样式调试。拆开 fwidth 抗锯齿、主色、暗边、高光、trim、线宽 `tk`、描边 `ln` 和木纹底板纹理贡献。
 - 前端展示建议：提供 log-polar mapping viewer、hexgrid local-coordinate inspector、Truchet grammar tabs、draw-style layer controls、center-alias mitigation compare 和“2D 装饰图案非 3D raymarch”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。
+- 六边形网格可用两套错位矩形网格比较最近中心实现。
+- tile id hash 是生成 Truchet 变化的核心。
+- 统一的距离绘制函数便于复用描边、暗边和高光。
+- 外部纹理只用于底板材质，主图案仍保持程序化可控。
+
+### 局限
+
+- 当前是 2D 图案，不是三维 raymarch 结构。
+- 图案类型由硬编码分支控制，扩展 tile 语法需要继续写距离函数。
+- log-polar 中心附近会产生极密重复，细节依赖抗锯齿和分辨率。
+- 木纹材质依赖外部纹理，换资源会改变整体质感。
+
+### 二次复查记录
+
+这条应放在“局部 tile 规则 + 全局坐标变换”的 2D pattern 章节。全局复杂度来自 `uv = -vec2(log(length(uv)), atan(uv.y, uv.x))`：普通平面坐标被转换到 log-polar 域，径向距离变成线性坐标，角度变成另一维，于是六边形平铺会向中心产生螺旋递归。鼠标和时间只是推动这个极坐标域的相位。
+
+局部复杂度来自 `hexgrid()` 和 tile id hash。`hexgrid` 用两套错位网格比较最近中心，返回当前六边形内局部坐标 `H.xy` 和格子编号 `H.zw`；`hash21(id)` 决定 tile 图案类型、旋转和局部连线方式。也就是说，每个六边形的规则并不多，但随机旋转和类型分支让整体看起来像手工装饰盘。
+
+统一的 `draw(d, px, C)` 是可复用亮点。所有直线、圆弧、点状装饰都先转换成距离值，再由 `draw` 统一处理主色、暗边、高光、trim 和 `fwidth` 抗锯齿。教学时可以先关闭 log-polar 看普通 hex Truchet，再恢复 log-polar 看空间变换如何放大复杂度。纹理只参与橙色底板的木纹质感，主图案仍是程序几何。
+
+### 质量审计记录
 
 审计结论：这是 log-polar 全局变换与六边形 Truchet 局部规则组合的 2D pattern 案例，应放在 foundation.shaping-2d / log-polar tiled ornament 节点。它不是 3D raymarch，而是“局部 tile 语法 + 全局极坐标递归 + 材质底板”的装饰图案系统。
 

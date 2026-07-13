@@ -10,46 +10,29 @@ render_sample: artifacts/render-samples/XsjSzR-FixingPixelArt.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个公共领域 CRT 像素艺术后处理 shader。它把输入图按低分辨率网格重新采样，用横向高斯、三线扫描线权重、屏幕弯曲和 RGB shadow mask 模拟街机 CRT，并把原图/扫描线/完整 CRT 三种效果并排比较。
+
+## 视觉理解
 
 截图分成三个竖向对比区域，内容是同一张像素图的不同显示方式。左侧更接近原始/硬采样，中间有扫描线和平滑，右侧加入 CRT 弯曲、阴影罩和 RGB mask，整体像街机显示器上的像素艺术后处理对照。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 源码直接声明为 public domain CRT styled scan-line shader。它把输入纹理视作较低的模拟分辨率 `res`，先在 sRGB/linear 之间转换，`Fetch` 按 emulated pixel grid 做采样。`Horz3`、`Horz5` 用高斯权重横向混合邻近 texel，`Tri` 再把上中下三条扫描线按 `Scan` 权重合成，实现像素内部平滑和扫描线亮度衰减。
 
 `Warp` 做 CRT 屏幕弯曲，`Mask` 按屏幕位置生成 RGB shadow mask。`mainImage` 把画面分成三栏：左栏显示未处理采样，中栏关闭 shadow mask、调硬 scanline，右栏启用 warp 与 mask。两条竖向 `Bar` 画分隔线，方便直接比较。
 
-## 重写简介
-
-一个公共领域 CRT 像素艺术后处理 shader。它把输入图按低分辨率网格重新采样，用横向高斯、三线扫描线权重、屏幕弯曲和 RGB shadow mask 模拟街机 CRT，并把原图/扫描线/完整 CRT 三种效果并排比较。
-
-## 可复用技巧
-
-- 像素艺术放大不能只做 blur；要把“低分辨率采样网格”和“显示器像素结构”分开模拟。
-- CRT 效果核心组件是 scanline 权重、horizontal filter、screen warp、shadow mask。
-- 并排对比是后处理教学 shader 的好形式，能直接展示算法带来的视觉差异。
-
-## 局限
-
-- 依赖一张输入像素图；不是生成图像本身。
-- public domain 声明降低复用顾虑，但实际项目仍要确认输入图片的授权。
-
-## 二次复查记录
-
-这条应放在“后处理 / 像素艺术显示管线 / CRT 模拟”的教学章节。它的价值不是视觉怀旧，而是把像素艺术放大拆成几个明确阶段：先定义模拟输入分辨率 `res`，再把采样位置锁回低分辨率 texel 网格，随后在线性空间里做横向滤波、扫描线权重、屏幕弯曲和 shadow mask。
-
-源码很适合讲“显示设备结构”和“图像内容”分离。`Fetch` 保证所有颜色来自 emulated pixel grid；`Horz3/Horz5` 负责横向像素扩散；`Scan` 给上中下三条扫描线加高斯权重；`Warp` 模拟 CRT 曲面；`Mask` 按屏幕坐标生成 RGB 子像素遮罩。`mainImage` 三栏对比原始、扫描线、完整 CRT，让教学效果非常直接。
-
-需要强调的是它声明 public domain，但输入图像仍是另一个授权问题。工程里复用这种后处理思路风险较低，复用具体示例图则要单独确认。它也适合作为前端 shader 查看器里的“纹理后处理”样例。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 标签建议：public domain、CRT 后处理、像素艺术、scanline、shadow mask、sRGB/linear、横向高斯滤波。
 - 教学中应展示三栏对比，说明每个阶段分别解决什么视觉问题。
 - 可与 FXAA、nearest/linear scaling、LCD 子像素 mask、复古游戏滤镜放在同一章节。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：纹理、Cubemap、视频与外部媒体。难度 3，定位：参考样本。
 
@@ -74,7 +57,28 @@ deep_status: reviewed_visual_and_code
 - 第七阶段做输入分辨率实验：同一屏幕输出下切换 160x144、256x224、320x240 等模拟分辨率，观察像素大小、扫描线密度和 mask 是否协调。
 - 第八阶段写成后处理模块接口：输入低分辨率纹理、模拟分辨率、扫描线强度、mask 强度、warp 强度。代码 public domain，但示例输入图像仍需单独确认授权。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 像素艺术放大不能只做 blur；要把“低分辨率采样网格”和“显示器像素结构”分开模拟。
+- CRT 效果核心组件是 scanline 权重、horizontal filter、screen warp、shadow mask。
+- 并排对比是后处理教学 shader 的好形式，能直接展示算法带来的视觉差异。
+
+### 局限
+
+- 依赖一张输入像素图；不是生成图像本身。
+- public domain 声明降低复用顾虑，但实际项目仍要确认输入图片的授权。
+
+### 二次复查记录
+
+这条应放在“后处理 / 像素艺术显示管线 / CRT 模拟”的教学章节。它的价值不是视觉怀旧，而是把像素艺术放大拆成几个明确阶段：先定义模拟输入分辨率 `res`，再把采样位置锁回低分辨率 texel 网格，随后在线性空间里做横向滤波、扫描线权重、屏幕弯曲和 shadow mask。
+
+源码很适合讲“显示设备结构”和“图像内容”分离。`Fetch` 保证所有颜色来自 emulated pixel grid；`Horz3/Horz5` 负责横向像素扩散；`Scan` 给上中下三条扫描线加高斯权重；`Warp` 模拟 CRT 曲面；`Mask` 按屏幕坐标生成 RGB 子像素遮罩。`mainImage` 三栏对比原始、扫描线、完整 CRT，让教学效果非常直接。
+
+需要强调的是它声明 public domain，但输入图像仍是另一个授权问题。工程里复用这种后处理思路风险较低，复用具体示例图则要单独确认。它也适合作为前端 shader 查看器里的“纹理后处理”样例。
+
+### 质量审计记录
 
 审计结论：这篇应归入 public-domain CRT display pipeline / pixel-art reconstruction filter / postprocess comparison shader。它不是生成像素图，而是展示低分辨率内容如何经过显示器模型被“修复”成可看的 CRT 风格。
 

@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/tsKSzR-sin_wave.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个黑白正弦高度场切片 shader。它用随 z 和时间变化的高度函数定义波面，再用周期 z 条带只保留细线，raymarch 出线框式波浪。
+
+## 视觉理解
 
 截图是黑底白线的正弦波高度场。多条沿深度方向重复的线段组成一个起伏曲面，像用切片线框观察一张随时间摆动的波面。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 两 pass，但 Common 主要是共享结构体和相机工具：`rayDirection`、`viewMatrix`、`calcLookAtMatrix` 负责从相机位置和目标点生成射线。
 
@@ -26,36 +32,13 @@ Image pass 的核心是 `heightAtPos(p)`。它先计算 `p.x + sin(p.z*.5+iTime)
 
 相机从 `(0,10,10)` 看向原点，输出没有复杂光照、材质或后处理，重点是把一个简单高度函数展示成可读的线框波面。
 
-## 重写简介
-
-一个黑白正弦高度场切片 shader。它用随 z 和时间变化的高度函数定义波面，再用周期 z 条带只保留细线，raymarch 出线框式波浪。
-
-## 可复用技巧
-
-- 高度函数可以通过薄切片距离场转成 3D 线框，适合做教学和可视化。
-- 非严格 SDF 的场景可以用小于 1 的步长系数保守 march。
-- 单色线框不需要复杂光照，距离到目标曲面本身就能作为亮度。
-
-## 局限
-
-- 视觉表达很克制，几乎没有材质和阴影信息。
-- `world` 不是精确距离场，步数和步长对稳定性比较敏感。
-
-## 二次复查记录
-
-这条应放进“函数可视化：高度场、薄切片和保守 raymarch”章节。它的核心不是材质或光照，而是把 `heightAtPos(p)` 定义的正弦高度函数变成可观察的三维线框。`p.x` 与随 z/time 变化的相位一起进入 cos，再通过 `pow(abs(val),4)` 强化峰谷。
-
-`world(p)` 用 z 方向 `spacing=.2` 的周期条带切片高度面：`mod(mp.z, spacing)-spacing*.5` 得到当前条带偏移，两个 `opSubtraction` 把高度面和薄 z 线段相交，只留下贴近波面的白线。因为这个场不是严格 SDF，`march` 每步只走 `hit*.25`，用保守步长换稳定性。
-
-教学上它适合做“如何把数学函数变成空间可视化”的简单案例。Common 中的 `rayDirection/viewMatrix/calcLookAtMatrix` 给出标准相机工具，Image pass 则几乎只保留高度函数、切片和亮度判断，方便学习者专注于场函数本身。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 标签建议：function visualization、height field、wire slice、conservative raymarch、sine wave、minimal shading。
 - 手册中建议逐步展示“连续高度面”和“z 切片线框”的差别。
 - 可标注“非严格 SDF”，说明为什么步长系数小于 1。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 高度场追踪：海面、地形与单值表面。辅助关联：2D 形状函数、mask 与抗锯齿、SDF 基元、布尔组合与 Raymarching。难度 2，定位：教程样本。
 
@@ -83,7 +66,28 @@ Image pass 的核心是 `heightAtPos(p)`。它先计算 `p.x + sin(p.z*.5+iTime)
 - 做函数替换实验板。正弦、圆形波、多波源、噪声高度、脉冲波共享相同切片/相机结构，训练“函数可视化模板”的迁移。
 - 前端展示建议：提供 height-function graph、slice-wire stepper、raymarch heatmap、function presets、camera-block notes 和“数学可视化非材质场景”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 高度函数可以通过薄切片距离场转成 3D 线框，适合做教学和可视化。
+- 非严格 SDF 的场景可以用小于 1 的步长系数保守 march。
+- 单色线框不需要复杂光照，距离到目标曲面本身就能作为亮度。
+
+### 局限
+
+- 视觉表达很克制，几乎没有材质和阴影信息。
+- `world` 不是精确距离场，步数和步长对稳定性比较敏感。
+
+### 二次复查记录
+
+这条应放进“函数可视化：高度场、薄切片和保守 raymarch”章节。它的核心不是材质或光照，而是把 `heightAtPos(p)` 定义的正弦高度函数变成可观察的三维线框。`p.x` 与随 z/time 变化的相位一起进入 cos，再通过 `pow(abs(val),4)` 强化峰谷。
+
+`world(p)` 用 z 方向 `spacing=.2` 的周期条带切片高度面：`mod(mp.z, spacing)-spacing*.5` 得到当前条带偏移，两个 `opSubtraction` 把高度面和薄 z 线段相交，只留下贴近波面的白线。因为这个场不是严格 SDF，`march` 每步只走 `hit*.25`，用保守步长换稳定性。
+
+教学上它适合做“如何把数学函数变成空间可视化”的简单案例。Common 中的 `rayDirection/viewMatrix/calcLookAtMatrix` 给出标准相机工具，Image pass 则几乎只保留高度函数、切片和亮度判断，方便学习者专注于场函数本身。
+
+### 质量审计记录
 
 审计结论：这是一个数学函数可视化教程型 shader，源码没有明确统一许可证。它的价值是把简单正弦高度函数转成三维线框切片，适合放在 heightfield/tracing 入门前置位置。
 

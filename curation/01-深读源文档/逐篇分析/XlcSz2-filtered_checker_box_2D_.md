@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_analytic_checker_filtering_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个程序棋盘格解析滤波教学 shader。它在 ray traced 3D 场景中计算当前像素的 UV footprint，再用 checker 函数的 box-filter 积分近似返回平均黑白值，从而减少远处和斜视角棋盘格的摩尔纹。画面用竖直分割线对比未滤波点采样和解析滤波结果。
+
+在学习地图里，它是“程序纹理也需要 mipmap 思维”的案例。没有贴图不等于没有采样问题，pattern 函数必须知道当前像素覆盖范围。
+
+## 视觉理解
 
 缩略图是一个带棋盘格纹理的 3D 场景：地面和球体上都有高频黑白格。画面中间有一条竖直分割线，左侧和右侧对比不同 checker 采样方式。未经滤波的一侧在远处和斜视角上产生明显摩尔纹、闪烁和密集噪点；滤波一侧更平滑。
 
@@ -21,7 +27,9 @@ deep_status: reviewed_visual_and_code_analytic_checker_filtering_deep
 
 源码为 MIT License，无外部纹理输入。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 未滤波版本非常简单：
 
@@ -69,13 +77,7 @@ vec2 ddy_uv = texCoords(ddy_pos, mid) - uv;
 
 场景本身由解析球和地面组成。`intersect` 做 ray-sphere/ray-plane 求交，`texCoords` 对地面使用 xz，对球使用经纬坐标，`doLighting` 加上软阴影、环境遮蔽和基础光照。鼠标控制分割线位置，分割线左侧用未滤波 checker，右侧用解析滤波 checker。
 
-## 重写简介
-
-一个程序棋盘格解析滤波教学 shader。它在 ray traced 3D 场景中计算当前像素的 UV footprint，再用 checker 函数的 box-filter 积分近似返回平均黑白值，从而减少远处和斜视角棋盘格的摩尔纹。画面用竖直分割线对比未滤波点采样和解析滤波结果。
-
-在学习地图里，它是“程序纹理也需要 mipmap 思维”的案例。没有贴图不等于没有采样问题，pattern 函数必须知道当前像素覆盖范围。
-
-## 教学拆解
+### 教学拆解
 
 建议按六步读：
 
@@ -88,30 +90,7 @@ vec2 ddy_uv = texCoords(ddy_pos, mid) - uv;
 
 练习时可以把 `w` 乘以 0.5 或 2.0，观察过锐和过糊；也可以直接改用 `dFdx(uv)` 分支，对比 GPU 导数和显式 ray differentials 的差异。
 
-## 可复用技巧
-
-- 程序 checker、stripes、grid 等高频 pattern 都需要解析过滤。
-- Ray traced 表面可以通过相邻像素射线和切平面估算 UV footprint。
-- 当 footprint 很大时，checker 平均值应趋向 0.5，而不是继续黑白跳变。
-- 用屏幕分割线对比滤波前后，是展示抗锯齿算法的有效方式。
-- 程序纹理函数最好设计成接收导数或 footprint 参数。
-
-## 局限
-
-- 这是 box filter 近似，不是任意形状 footprint 的精确积分。
-- 经纬球面 UV 在极区和 seam 仍有映射问题，滤波不能解决所有畸变。
-- 只演示 checker，一般 procedural noise/图案需要各自推导滤波方式。
-- 源码为 MIT License，但描述提到参考 GPU Gems，复用文档时应保留来源说明。
-
-## 二次复查记录
-
-这个条目应放在“程序纹理过滤”章节的关键位置。它不是在讲 checker 怎么画，而是在讲 shader 里最容易被忽视的采样问题：程序图案没有硬件 mipmap，远处和斜视角如果仍然点采样，就一定会 alias。教学书里应把它作为程序纹理进入工程质量的第一课。
-
-最重要的是 ray differentials 的构造。代码并不只依赖当前像素的 `dFdx/dFdy`，而是为当前像素、右侧像素和上方像素分别构造相机射线，再把相邻射线投到当前命中点的切平面上，得到表面位置差分和 UV footprint。这个步骤直接展示 ray traced 表面如何估算“一个像素覆盖多少纹理空间”。
-
-`checkersTextureGradBox` 的教学价值在于它把 footprint 变成解析 box filter。`w` 越大，结果越接近 0.5，说明一个像素里黑白格平均掉了；`w` 越小，才保留锐利棋盘格。后续讲 grid、stripes、procedural brick、toon hatch 时都可以引用它：程序纹理函数最好从一开始就设计导数/footprint 入口。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：相机射线与解析几何求交、法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期。难度 3，定位：教程样本。
 
@@ -137,7 +116,32 @@ vec2 ddy_uv = texCoords(ddy_pos, mid) - uv;
 - 写一张和贴图 mipmap 的类比表：贴图用 mip/filter 解决采样，程序图案需要导数、footprint 或解析积分解决采样。
 - 保留 MIT 信息，并把它放在程序纹理工程质量章节；它不是棋盘造型案例，而是高频 pattern 采样理论案例。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 程序 checker、stripes、grid 等高频 pattern 都需要解析过滤。
+- Ray traced 表面可以通过相邻像素射线和切平面估算 UV footprint。
+- 当 footprint 很大时，checker 平均值应趋向 0.5，而不是继续黑白跳变。
+- 用屏幕分割线对比滤波前后，是展示抗锯齿算法的有效方式。
+- 程序纹理函数最好设计成接收导数或 footprint 参数。
+
+### 局限
+
+- 这是 box filter 近似，不是任意形状 footprint 的精确积分。
+- 经纬球面 UV 在极区和 seam 仍有映射问题，滤波不能解决所有畸变。
+- 只演示 checker，一般 procedural noise/图案需要各自推导滤波方式。
+- 源码为 MIT License，但描述提到参考 GPU Gems，复用文档时应保留来源说明。
+
+### 二次复查记录
+
+这个条目应放在“程序纹理过滤”章节的关键位置。它不是在讲 checker 怎么画，而是在讲 shader 里最容易被忽视的采样问题：程序图案没有硬件 mipmap，远处和斜视角如果仍然点采样，就一定会 alias。教学书里应把它作为程序纹理进入工程质量的第一课。
+
+最重要的是 ray differentials 的构造。代码并不只依赖当前像素的 `dFdx/dFdy`，而是为当前像素、右侧像素和上方像素分别构造相机射线，再把相邻射线投到当前命中点的切平面上，得到表面位置差分和 UV footprint。这个步骤直接展示 ray traced 表面如何估算“一个像素覆盖多少纹理空间”。
+
+`checkersTextureGradBox` 的教学价值在于它把 footprint 变成解析 box filter。`w` 越大，结果越接近 0.5，说明一个像素里黑白格平均掉了；`w` 越小，才保留锐利棋盘格。后续讲 grid、stripes、procedural brick、toon hatch 时都可以引用它：程序纹理函数最好从一开始就设计导数/footprint 入口。
+
+### 质量审计记录
 
 - 分类确认：应放在基础程序纹理/抗锯齿过滤章节。它不是 checker 造型案例，而是程序图案解析过滤与 ray differentials 教程。
 - 技术可信度：已有分析准确说明 point sampled checker 的 aliasing、box filter footprint、相邻像素 ray、切平面投影和 UV 差分。源码 MIT 信息应保留。

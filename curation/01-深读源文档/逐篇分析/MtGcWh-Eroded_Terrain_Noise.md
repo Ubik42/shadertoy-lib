@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_eroded_terrain_noise_mit_mixed
 ```
 
-## 视觉判断
+## 简介
+
+一个用解析导数噪声模拟侵蚀沟壑的 procedural terrain noise 样本。Buffer A 负责生成高度和导数，Image 默认展示灰度 heightmap，也可切换为简单 3D terrain 或着色高度图。
+
+## 视觉理解
 
 默认画面是灰度 heightmap：中心向外放射出像水流侵蚀形成的细密沟壑，视觉上接近侵蚀地形的高度/法线图。源码注释说明注释掉 `#define HEIGHTMAP` 后可以看 3D terrain visualization，打开 `SHADED` 可做基本着色。
 
 原始标签包括：noise, raytrace, derivative, erosion。它更像 procedural noise 研究样本，而不是完成的景观渲染。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 Buffer A + Image 两段结构。Buffer A 生成高度和法线数据：`noised()` 来自 iq 的 2D gradient noise with analytic derivatives，返回 value 和导数；`erosion()` 改写自 guil 的 Gavoronoise，加入方向输入并返回解析导数。`mountain()` 先用 fbm 生成基础高度和斜率，再取导数 curl 得到“沿坡下流”的方向，把这个方向传给多层 erosion noise，并让后一层方向受前一层 erosion 导数影响，形成分叉沟壑。
 
@@ -30,38 +36,13 @@ Pass 结构如下：
 | Image | image | `image.glsl` | 0:buffer Buffer A | 0:4dfGRr |
 | Buffer A | buffer | `buffer_a.glsl` | - | 0:4dXGR8 |
 
-## 重写简介
-
-一个用解析导数噪声模拟侵蚀沟壑的 procedural terrain noise 样本。Buffer A 负责生成高度和导数，Image 默认展示灰度 heightmap，也可切换为简单 3D terrain 或着色高度图。
-
-## 可复用技巧
-
-- 先生成带解析导数的基础 terrain，再用导数方向驱动 erosion noise，可得到顺坡流动的沟壑。
-- 每一层 erosion 的导数继续影响下一层方向，可以自然产生分叉结构。
-- 高度、导数/法线一起写入 buffer，便于后续渲染 pass 做 shading 或 terrain march。
-- 用宏在 heightmap、3D visualization、shaded map 间切换，适合算法实验文档化。
-
-## 局限
-
-- Buffer A 主体为 MIT，但 `erosion()` 改写自 CC BY-NC-SA 3.0 的 Gavoronoise，复用时要区分组件授权。
-- 默认输出只是 heightmap，不是完整地形场景；3D 模式也只是简单步进展示。
-- `march()` 固定 0.001 步长、最多 1400 步，主要用于调试而非高性能 terrain renderer。
-
-## 二次复查记录
-
-这个条目应放在“程序地形的算法研究”章节。它不是完成的景观渲染，而是把侵蚀纹理的生成过程放到 Buffer A 中，默认 Image pass 只展示 heightmap。对学习者来说，这比直接看最终山景更有价值，因为可以专注理解高度、导数和沟壑方向如何生成。
-
-核心思想是“导数决定侵蚀方向”。基础 `noised()` 返回高度和解析导数，代码从导数里构造沿坡向下的方向，再把方向传给改写后的 Gavoronoise；每层 erosion 的导数还会继续影响下一层方向，于是沟壑自然分叉，而不是简单叠加随机线纹。
-
-手册中要把它和 `Foggy Mountains 2` 区分开：后者是气氛场景，本例是 height/noise 算法工具。这里的 Buffer A 输出高度和导数数据，Image pass 可在 heightmap、3D visualization、shaded map 之间切换，适合教学“先做地形数据，再谈渲染”。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 在知识库中标记“MIT + CC BY-NC-SA adapted component”的混合授权。
 - 把 analytic derivative noise、Gavoronoise、erosion direction 三者关系拆成学习笔记。
 - 可生成 heightmap/3D/shaded 三种模式截图，帮助人类理解宏开关。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：高度场追踪：海面、地形与单值表面、Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：进阶样本。
 
@@ -91,7 +72,30 @@ Pass 结构如下：
 - 做输出模式对照。HEIGHTMAP、SHADED、3D visualization、normal/derivative debug 和 fixed-step march 结果并排，让用户区分“算法高度场”和“最终景观渲染”的不同学习对象。
 - 前端展示建议：提供 derivative-noise inspector、flow-direction field viewer、erosion-octave stack、heightmap/shaded/3D mode switch、mixed-license badge 和“算法 heightmap 工具非完成景观”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 先生成带解析导数的基础 terrain，再用导数方向驱动 erosion noise，可得到顺坡流动的沟壑。
+- 每一层 erosion 的导数继续影响下一层方向，可以自然产生分叉结构。
+- 高度、导数/法线一起写入 buffer，便于后续渲染 pass 做 shading 或 terrain march。
+- 用宏在 heightmap、3D visualization、shaded map 间切换，适合算法实验文档化。
+
+### 局限
+
+- Buffer A 主体为 MIT，但 `erosion()` 改写自 CC BY-NC-SA 3.0 的 Gavoronoise，复用时要区分组件授权。
+- 默认输出只是 heightmap，不是完整地形场景；3D 模式也只是简单步进展示。
+- `march()` 固定 0.001 步长、最多 1400 步，主要用于调试而非高性能 terrain renderer。
+
+### 二次复查记录
+
+这个条目应放在“程序地形的算法研究”章节。它不是完成的景观渲染，而是把侵蚀纹理的生成过程放到 Buffer A 中，默认 Image pass 只展示 heightmap。对学习者来说，这比直接看最终山景更有价值，因为可以专注理解高度、导数和沟壑方向如何生成。
+
+核心思想是“导数决定侵蚀方向”。基础 `noised()` 返回高度和解析导数，代码从导数里构造沿坡向下的方向，再把方向传给改写后的 Gavoronoise；每层 erosion 的导数还会继续影响下一层方向，于是沟壑自然分叉，而不是简单叠加随机线纹。
+
+手册中要把它和 `Foggy Mountains 2` 区分开：后者是气氛场景，本例是 height/noise 算法工具。这里的 Buffer A 输出高度和导数数据，Image pass 可在 heightmap、3D visualization、shaded map 之间切换，适合教学“先做地形数据，再谈渲染”。
+
+### 质量审计记录
 
 审计结论：这是程序地形侵蚀噪声的算法工具条目，应放在 natural.terrain-landscape / derivative driven erosion noise 节点。它默认展示 heightmap，不是完成景观；教学重点是解析导数如何驱动沟壑方向。
 

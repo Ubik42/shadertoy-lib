@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_mis_direct_lighting
 ```
 
-## 视觉判断
+## 简介
+
+Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 renderer。它把同一场景分成三栏，直观看到“只按材质采样”“只按光源采样”和“组合二者 MIS”的噪声差异。它最适合作为学习 PDF、一致性权重、球形面积光采样和直接光估计器的样本，而不是作为追求成片画质的渲染场景。
+
+## 视觉理解
 
 Direct Light using MIS 是一个直接光采样策略对比教学 shader。画面是一个简单室内场景：几块黑色平面/挡板、多个彩色球形光源和大球体，整体带强 Monte Carlo 噪声。屏幕分成三个竖向区域：左侧 BRDF/BSDF sampling，中间 MIS，右侧 Light sampling，底部还用像素字体标出策略名称。
 
@@ -19,7 +23,9 @@ Direct Light using MIS 是一个直接光采样策略对比教学 shader。画�
 
 原始描述线索：左侧只用 BSDF sampling，右侧只用 light sampling，中间组合两种策略并使用 Veach/Guibas 的 multiple importance sampling。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构为单 Image pass，无外部输入，复杂度 high。它不是多 bounce path tracer，而是一个专门展示直接光估计器差异的 Monte Carlo renderer：场景中有球光源、平面和简单材质，命中表面后根据屏幕分区选择 BSDF 采样、光源采样或二者 MIS 组合。
 
@@ -57,59 +63,12 @@ Pass 结构如下：
 - `Radiance` 根据屏幕当前策略调用 `sampleBSDF`、`sampleLight` 或两者都调用并加权。
 - `mainImage` 每像素做 `PIXEL_SAMPLES` 次分层采样，同时抖动时间和子像素，最后 gamma 校正，并叠加 BRDF/MIS/LIGHT 字样。
 
-## 重写简介
-
-Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 renderer。它把同一场景分成三栏，直观看到“只按材质采样”“只按光源采样”和“组合二者 MIS”的噪声差异。它最适合作为学习 PDF、一致性权重、球形面积光采样和直接光估计器的样本，而不是作为追求成片画质的渲染场景。
-
-## 可复用技巧
-
-- 用屏幕分区同时渲染多个算法版本，是讲解采样策略差异的好方式。
-- 做光源采样时要明确 PDF 的测度：面积 PDF 和立体角 PDF 不能直接混用。
-- MIS 权重只在两种策略都可能生成同一条路径时使用；代码中 `sampleBSDF` 和 `sampleLight` 分别补对方 PDF。
-- 多光源可先按近似贡献构建 CDF，再在单个光源内部做几何采样。
-- 文字 overlay 可以直接用简单 SDF/像素字母函数绘制，避免外部字体资源。
-
-## 局限
-
-- 单帧噪声明显，代码没有使用历史帧 accumulation buffer。
-- 示例只处理直接光，不能代表完整全局光照 path tracing。
-- 为教学可读性写了大量 UI 字母和策略分支，作为通用渲染器较臃肿。
-- 鼠标改变分隔比例会影响三种策略的屏幕区域，截图对比需固定视口。
-- 这是无历史累积的实时对比，教学时应把噪声差异作为采样策略现象解释，而不是把单帧噪声当作渲染错误。
-- 光源和材质都被简化为教学场景，不能直接覆盖复杂 BSDF、纹理材质或多次反弹路径。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 可作为 lighting-materials、path-tracing、shader-fundamentals 的重点教学样本。
 - 如果后续做 AI 调用，应优先抽取“直接光 MIS 的伪代码流程”，不要把整段 1000 行 shader 当作可复用模板。
 
-## 二次复查记录
-
-复查日期：2026-07-08
-
-复查结论保持：这是“直接光估计器对比”而不是完整 path tracer。它的教学价值在于把同一场景分为 BSDF sampling、light sampling、MIS 三栏，直接展示采样分布和 PDF 权重如何影响噪声，而不是展示最终画质。
-
-教学拆解建议按闭环讲：
-
-- 先讲屏幕分区。`initSamplingTechnique()` 用鼠标或默认位置设置 `split1/split2`，左栏只走 `sampleBSDF()`，右栏只走 `sampleLight()`，中栏两者都走并启用 `misWeight()`。
-- 再讲测度统一。`PdfWtoA()` 和 `PdfAtoW()` 负责把立体角 PDF 与面积 PDF 互转；如果这一步错了，光源采样和 BSDF 采样会用不同单位比较，MIS 权重会失真。
-- 然后讲两条路径。`sampleBSDF()` 先按 Lambert/Blinn 采方向，只有当这条方向正好打到球光源时才贡献直接光；`sampleLight()` 先选一个球光源，再在球光源张成的 solid angle 内采样方向，并用 shadow ray 验证可见性。
-- 最后讲 MIS。BSDF 路径打到光时补算 light PDF，light 路径采到方向时补算 BSDF PDF；`misWeight(bsdfPdfW, lightPdfW)` 或反向权重只在两种策略都可能生成同一路径时使用。
-
-源码复核补充：
-
-- 当前启用的是 balance heuristic，power heuristic 被保留为宏开关；这适合做对照练习，让学习者比较不同 MIS 权重的噪声变化。
-- `chooseOneLight()` 不是均匀选灯，而是用近似贡献构建 CDF；最终 `lightPdfW = lightPickPdf * sampleRec.pdf`，说明“选灯概率”也是路径 PDF 的一部分。
-- `sampleSphericalLight()` 从观察点到球光源构造 cone 采样，最后通过 `PdfAtoW()` 变成立体角 PDF，避免近距离球光源被错误估计。
-- `mainImage()` 每像素只做 `PIXEL_SAMPLES = 2`，还带 object/camera motion blur 抖动，所以单帧噪声明显是预期教学效果。
-
-学习定位：
-
-- 适合放在“采样与直接光”章节，和普通 PBR shader 分开；它讲的是估计器，不是材质外观。
-- 对 AI 检索很有价值的关键词是：multiple importance sampling、balance heuristic、solid angle sampling、area-to-solid-angle PDF、BSDF sampling、light sampling、direct lighting estimator、spherical area light。
-- 后续手册可以把这篇抽象成一段伪代码：`hit surface -> choose estimator -> compute matching PDFs -> apply MIS weight -> accumulate direct light`。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：相机射线与解析几何求交、读 ShaderToy 工程、拆函数与调试。难度 5，定位：参考样本。
 
@@ -136,7 +95,52 @@ Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 rend
 - 做策略适用性案例。分别放小亮光、大面积光、强 glossy、diffuse 遮挡四个场景，观察 BSDF sampling、light sampling 和 MIS 的优势区域。
 - 前端展示建议：同屏三栏之外，要有 sample path、PDF table、heuristic switch、sample count slider、variance heatmap 和伪代码折叠页。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用屏幕分区同时渲染多个算法版本，是讲解采样策略差异的好方式。
+- 做光源采样时要明确 PDF 的测度：面积 PDF 和立体角 PDF 不能直接混用。
+- MIS 权重只在两种策略都可能生成同一条路径时使用；代码中 `sampleBSDF` 和 `sampleLight` 分别补对方 PDF。
+- 多光源可先按近似贡献构建 CDF，再在单个光源内部做几何采样。
+- 文字 overlay 可以直接用简单 SDF/像素字母函数绘制，避免外部字体资源。
+
+### 局限
+
+- 单帧噪声明显，代码没有使用历史帧 accumulation buffer。
+- 示例只处理直接光，不能代表完整全局光照 path tracing。
+- 为教学可读性写了大量 UI 字母和策略分支，作为通用渲染器较臃肿。
+- 鼠标改变分隔比例会影响三种策略的屏幕区域，截图对比需固定视口。
+- 这是无历史累积的实时对比，教学时应把噪声差异作为采样策略现象解释，而不是把单帧噪声当作渲染错误。
+- 光源和材质都被简化为教学场景，不能直接覆盖复杂 BSDF、纹理材质或多次反弹路径。
+
+### 二次复查记录
+
+复查日期：2026-07-08
+
+复查结论保持：这是“直接光估计器对比”而不是完整 path tracer。它的教学价值在于把同一场景分为 BSDF sampling、light sampling、MIS 三栏，直接展示采样分布和 PDF 权重如何影响噪声，而不是展示最终画质。
+
+教学拆解建议按闭环讲：
+
+- 先讲屏幕分区。`initSamplingTechnique()` 用鼠标或默认位置设置 `split1/split2`，左栏只走 `sampleBSDF()`，右栏只走 `sampleLight()`，中栏两者都走并启用 `misWeight()`。
+- 再讲测度统一。`PdfWtoA()` 和 `PdfAtoW()` 负责把立体角 PDF 与面积 PDF 互转；如果这一步错了，光源采样和 BSDF 采样会用不同单位比较，MIS 权重会失真。
+- 然后讲两条路径。`sampleBSDF()` 先按 Lambert/Blinn 采方向，只有当这条方向正好打到球光源时才贡献直接光；`sampleLight()` 先选一个球光源，再在球光源张成的 solid angle 内采样方向，并用 shadow ray 验证可见性。
+- 最后讲 MIS。BSDF 路径打到光时补算 light PDF，light 路径采到方向时补算 BSDF PDF；`misWeight(bsdfPdfW, lightPdfW)` 或反向权重只在两种策略都可能生成同一路径时使用。
+
+源码复核补充：
+
+- 当前启用的是 balance heuristic，power heuristic 被保留为宏开关；这适合做对照练习，让学习者比较不同 MIS 权重的噪声变化。
+- `chooseOneLight()` 不是均匀选灯，而是用近似贡献构建 CDF；最终 `lightPdfW = lightPickPdf * sampleRec.pdf`，说明“选灯概率”也是路径 PDF 的一部分。
+- `sampleSphericalLight()` 从观察点到球光源构造 cone 采样，最后通过 `PdfAtoW()` 变成立体角 PDF，避免近距离球光源被错误估计。
+- `mainImage()` 每像素只做 `PIXEL_SAMPLES = 2`，还带 object/camera motion blur 抖动，所以单帧噪声明显是预期教学效果。
+
+学习定位：
+
+- 适合放在“采样与直接光”章节，和普通 PBR shader 分开；它讲的是估计器，不是材质外观。
+- 对 AI 检索很有价值的关键词是：multiple importance sampling、balance heuristic、solid angle sampling、area-to-solid-angle PDF、BSDF sampling、light sampling、direct lighting estimator、spherical area light。
+- 后续手册可以把这篇抽象成一段伪代码：`hit surface -> choose estimator -> compute matching PDFs -> apply MIS weight -> accumulate direct light`。
+
+### 质量审计记录
 
 审计结论：这是直接光 multiple importance sampling 的高价值教学 renderer，应放在 material.pbr-brdf / sampling and direct lighting 节点。它的核心不是 PBR 外观，而是把同一条直接光路径的 BSDF sampling、light sampling 和 MIS 估计器放在同屏三栏比较。
 

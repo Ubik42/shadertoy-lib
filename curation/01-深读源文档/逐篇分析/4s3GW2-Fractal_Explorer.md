@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_interactive_fractal_explorer_preview_gap
 ```
 
-## 视觉判断
+## 简介
+
+Fractal Explorer 是一个交互式分形空间漫游器。它用 Buffer A/B 保存鼠标初始状态、相机位置、旋转和时间，再由 Image pass 对 fold/inversion 分形距离场做 raymarch，叠加阴影、法线、纹理材质和后处理。它适合放入“可探索分形世界 / 交互相机 / 多 pass 状态持久化 / fractal distance estimation”章节，而不是归为普通太空背景。
+
+## 视觉理解
 
 这不是普通太空/星云 shader，而是一个可漫游的分形洞穴世界。缩略图显示大量球形孔洞、反复嵌套的圆洞结构、金属/岩壁质感和强烈的透光层次，像是在 Apollonian / Kleinian fold 生成的空间里向前观察。画面重点不是天体，而是“由距离场折叠生成的可进入三维结构”。
 
@@ -21,7 +25,9 @@ deep_status: reviewed_visual_and_code_interactive_fractal_explorer_preview_gap
 
 本地当前没有稳定 本地样张，知识库应优先引用缩略图和源码判断。它的学习价值在“交互相机 + feedback 状态 + 分形距离估计 + 材质采样 + 后处理”的组合，而不是单张静态图。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构初判为 self-feedback buffer + image，复杂度为 high。
 
@@ -48,32 +54,7 @@ Pass 结构如下：
 | Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
 | Buffer B | buffer | `buffer_b.glsl` | 2:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>3:musicstream https://soundcloud.com/osage69/aotb-t | 0:XsXGR8 |
 
-## 重写简介
-
-Fractal Explorer 是一个交互式分形空间漫游器。它用 Buffer A/B 保存鼠标初始状态、相机位置、旋转和时间，再由 Image pass 对 fold/inversion 分形距离场做 raymarch，叠加阴影、法线、纹理材质和后处理。它适合放入“可探索分形世界 / 交互相机 / 多 pass 状态持久化 / fractal distance estimation”章节，而不是归为普通太空背景。
-
-## 可复用技巧
-
-- 把相机位置、旋转和交互状态写进 feedback buffer，可以让 Shadertoy 获得类似第一人称漫游的连续控制。
-- 分形距离估计的核心是 `Map` 内部的重复 fold / inversion；视觉上的“洞中洞”和球形孔隙来自空间被反复折叠后的最短距离。
-- `Scene` 用较高步数搜索命中，`Shadow` 和 `DoLighting` 再把距离场变成可读的体积深度、遮挡和高光。
-- `TexCube` 把外部纹理按三平面/立方体方向混入材质，让抽象分形表面有岩石、金属或腐蚀感。
-- Image pass 末端的 `PostEffects` 负责色调、暗角、gamma 和轻微屏幕畸变，应作为“让复杂 raymarch 画面可读”的后处理样本学习。
-
-## 局限
-
-- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
-
-## 二次复查记录
-
-复查日期：2026-07-03
-
-- 结构确认：这是交互式 fractal explorer。Buffer A 用来锁存首次鼠标点击，Buffer B 负责持久化相机位置、旋转、起始点和时间状态，Image pass 读取 Buffer B 后渲染分形空间。
-- 关键实现：Buffer B 通过 `isKeyPressed` 读取键盘输入，W/A/S/D、方向键、Space、Shift 控制相机位移，鼠标拖动控制旋转。Image pass 的 `Map` 通过重复 fold/inversion 形成分形距离估计，`Scene` 做最多 120 步命中搜索，`Shadow`、`DoLighting`、`Albedo`、`TexCube`、`PostEffects` 负责阴影、材质、立方体纹理采样和最终后处理。
-- 资源与运行：metadata 中有 `musicstream`，但人工复查没有看到它成为主视觉路径的必要输入；更关键的运行条件是 keyboard/mouse 交互和多 pass feedback 状态。
-- 学习价值：适合作为“可漫游分形世界”的工程模板。后续做固定视角版本时，可以跳过 Buffer B 的键鼠状态，把相机 texel 改成常量；做交互版时则保留这一套状态 buffer。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
 
@@ -101,11 +82,33 @@ Fractal Explorer 是一个交互式分形空间漫游器。它用 Buffer A/B 保
 - 做固定视角/交互漫游对照。提供冻结相机、自动路径、键鼠漫游、状态重置、musicstream 无关性标记和纹理替换实验。
 - 前端展示建议：提供 camera-feedback buffer viewer、fold/inversion map debugger、fixed-vs-interactive mode switch、material/postprocess layer toggles、input-state reset tools 和“可漫游分形世界非普通太空背景”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 把相机位置、旋转和交互状态写进 feedback buffer，可以让 Shadertoy 获得类似第一人称漫游的连续控制。
+- 分形距离估计的核心是 `Map` 内部的重复 fold / inversion；视觉上的“洞中洞”和球形孔隙来自空间被反复折叠后的最短距离。
+- `Scene` 用较高步数搜索命中，`Shadow` 和 `DoLighting` 再把距离场变成可读的体积深度、遮挡和高光。
+- `TexCube` 把外部纹理按三平面/立方体方向混入材质，让抽象分形表面有岩石、金属或腐蚀感。
+- Image pass 末端的 `PostEffects` 负责色调、暗角、gamma 和轻微屏幕畸变，应作为“让复杂 raymarch 画面可读”的后处理样本学习。
+
+### 局限
+
+- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
+
+### 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是交互式 fractal explorer。Buffer A 用来锁存首次鼠标点击，Buffer B 负责持久化相机位置、旋转、起始点和时间状态，Image pass 读取 Buffer B 后渲染分形空间。
+- 关键实现：Buffer B 通过 `isKeyPressed` 读取键盘输入，W/A/S/D、方向键、Space、Shift 控制相机位移，鼠标拖动控制旋转。Image pass 的 `Map` 通过重复 fold/inversion 形成分形距离估计，`Scene` 做最多 120 步命中搜索，`Shadow`、`DoLighting`、`Albedo`、`TexCube`、`PostEffects` 负责阴影、材质、立方体纹理采样和最终后处理。
+- 资源与运行：metadata 中有 `musicstream`，但人工复查没有看到它成为主视觉路径的必要输入；更关键的运行条件是 keyboard/mouse 交互和多 pass feedback 状态。
+- 学习价值：适合作为“可漫游分形世界”的工程模板。后续做固定视角版本时，可以跳过 Buffer B 的键鼠状态，把相机 texel 改成常量；做交互版时则保留这一套状态 buffer。
+
+### 质量审计记录
 
 本条应从“分形形体”和“交互探索器”两个角度同时归档。前端主分类如果只落在 interaction-demo，会丢失它作为分形距离场范例的价值；如果只落在 abstract fractal，又会丢失它的相机状态系统。学习书中建议主线放在“分形距离场与空间折叠”，邻接章节链接到“交互相机与 feedback 状态”。
 
 源码路径清楚：Buffer A 锁存首次鼠标点击，Buffer B 读取 keyboard / mouse 并保存相机运动，Image pass 读取相机状态后执行 `Map`、`Scene`、`GetNormal`、`Shadow`、`DoLighting`、`Albedo`、`TexCube`、`PostEffects`。它不是靠模型资源构图，所有球洞和空间尺度感来自过程式距离场；外部纹理主要用于表面材质，musicstream 对主视觉不是必要条件。
 
 教学拆解应重点解释：fold/inversion 如何把空间坐标反复压回一个基本域，为什么 raymarch 会看到多层球形孔洞，三平面/立方体纹理如何给抽象表面提供材质锚点，以及 feedback camera 为什么能把静态分形公式变成“可学习的场景”。这类 shader 很适合做固定视角改写练习：先冻结 Buffer B 相机，再调整 `Map` 参数观察结构变化。
-

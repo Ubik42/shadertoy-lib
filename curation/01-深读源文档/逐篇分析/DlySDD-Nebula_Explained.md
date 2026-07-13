@@ -10,45 +10,25 @@ render_sample: artifacts/render-samples/DlySDD-Nebula_Explained.png
 deep_status: reviewed_code_local_preview_issue_volume_feedback_nebula
 ```
 
-## 视觉判断
+## 简介
+
+一个极短的反馈式体积星云 shader。它把 volume 噪声与 `dot(sin(pos), cos(pos.yzx))` 组合成空间密度，用 100 步沿射线累积，再把上帧颜色错通道反馈形成色差拖尾。
+
+## 视觉理解
 
 本地历史截图是黑屏，只剩预览浮层。旧渲染日志中出现 `texture` overload 编译错误，原因是 Buffer A 使用了 Shadertoy volume 输入 `iChannel1`，当时本地 renderer 还没有正确把它映射成可采样的 volume sampler。当前样张不能代表原作视觉，应把它作为 volume atlas / feedback 链路受限案例处理。
 
 从源码和标题判断，它是 Xor 风格的 code-golf nebula 教学版：通过短小循环在 3D 噪声体和 gyroid 场中累积红色发光，再用反馈做颜色拖尾/色差。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 两 pass：Image 只显示 Buffer A，`color = texture(iChannel0, coord/res.xy)`。Buffer A 才是主体，它有三个输入：上帧 Buffer A、一个 volume 噪声、一个 2D 随机纹理。开头 `color = vec4(0, texture(iChannel0, coord/res.xy)/.7)` 把上帧内容衰减并错位到后续通道，用很少代码制造 chromatic feedback。
 
 主循环固定 100 步。每步用随机纹理给起点加一点抖动，沿视线 `dir` 取样 `pos`，再用 `pos.xz *= mat2(cos(iTime*.1 + asin(vec4(0,1,-1,0))))` 做紧凑的 y 轴旋转。亮度累积到红通道：分母是 `abs(texture(iChannel1,pos*.1).r + dot(sin(pos), cos(pos.yzx)))`，也就是 3D 噪声体加 gyroid-like 三角周期场，越接近零越亮。
 
-## 重写简介
-
-一个极短的反馈式体积星云 shader。它把 volume 噪声与 `dot(sin(pos), cos(pos.yzx))` 组合成空间密度，用 100 步沿射线累积，再把上帧颜色错通道反馈形成色差拖尾。
-
-## 可复用技巧
-
-- code-golf 场景常把“噪声 + gyroid + 反比分母”压成一行来生成高亮丝状体积。
-- 反馈 buffer 不只用于累积，也能通过通道错位产生低成本色差。
-- 随机纹理抖动起点能减轻固定步长 raymarch 的条纹。
-- 文档整理时要把本地 renderer 能力和原 Shadertoy 输入类型分开记录。
-
-## 局限
-
-- 历史预览图为黑屏；当前分析以源码和缩略图为准，补图时需要确认 volume atlas 与 feedback 历史都正常。
-- 代码高尔夫写法可读性低，很多构造依赖 GLSL 构造器和隐式类型细节。
-- 画面强依赖外部 3D volume 噪声，不能仅靠源码完整复现。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 学习定位：这是“短代码体积星云 + 通道错位反馈”的案例，预览问题主要暴露本地 volume/feedback 运行链路，不影响源码层面的技术拆解。
-- Pass / 状态结构：Buffer A 是主体，读取上一帧 Buffer A、volume 噪声和 2D 随机纹理；开头 `vec4(0, texture(iChannel0,coord/res.xy)/.7)` 把上一帧颜色错通道反馈，随后 100 步沿 `dir` 采样，`texture(iChannel1,pos*.1).r + dot(sin(pos),cos(pos.yzx))` 作为密度/gyroid-like 场，越接近零越向红通道累积。Image pass 只显示 Buffer A。
-- 资源判断：没有模型资源；需要 Shadertoy BIN volume、随机纹理和多帧 feedback。当前能力报告显示 volume 可加载为 atlas texture，但旧样张仍是失败样张。
-- 调试建议：补图时应导出 Buffer A 与 Image 对照，并采样第 1/30/120 帧反馈演化；单看旧黑屏不能评价作品。
-- 教学拆分：可拆成“code-golf nebula density denominator”“volume atlas sampling requirement”“chromatic feedback via channel shift”三个条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：性能、压缩表达、Code Golf 与 Demoscene 技巧、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分。难度 3，定位：案例样本。
 
@@ -76,7 +56,31 @@ deep_status: reviewed_code_local_preview_issue_volume_feedback_nebula
 - 做 chromatic feedback viewer。上一帧 RGB、通道错位 `vec4(0, old/.7)`、当前红通道新增、30/120 帧拖尾和色差演化队列并排。
 - 前端展示建议：提供 volume-atlas sampler check、gyroid-density denominator view、ray-step jitter toggle、feedback-channel timeline、frame-settle queue 和“当前黑屏为运行链路限制/非算法视觉”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- code-golf 场景常把“噪声 + gyroid + 反比分母”压成一行来生成高亮丝状体积。
+- 反馈 buffer 不只用于累积，也能通过通道错位产生低成本色差。
+- 随机纹理抖动起点能减轻固定步长 raymarch 的条纹。
+- 文档整理时要把本地 renderer 能力和原 Shadertoy 输入类型分开记录。
+
+### 局限
+
+- 历史预览图为黑屏；当前分析以源码和缩略图为准，补图时需要确认 volume atlas 与 feedback 历史都正常。
+- 代码高尔夫写法可读性低，很多构造依赖 GLSL 构造器和隐式类型细节。
+- 画面强依赖外部 3D volume 噪声，不能仅靠源码完整复现。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 学习定位：这是“短代码体积星云 + 通道错位反馈”的案例，预览问题主要暴露本地 volume/feedback 运行链路，不影响源码层面的技术拆解。
+- Pass / 状态结构：Buffer A 是主体，读取上一帧 Buffer A、volume 噪声和 2D 随机纹理；开头 `vec4(0, texture(iChannel0,coord/res.xy)/.7)` 把上一帧颜色错通道反馈，随后 100 步沿 `dir` 采样，`texture(iChannel1,pos*.1).r + dot(sin(pos),cos(pos.yzx))` 作为密度/gyroid-like 场，越接近零越向红通道累积。Image pass 只显示 Buffer A。
+- 资源判断：没有模型资源；需要 Shadertoy BIN volume、随机纹理和多帧 feedback。当前能力报告显示 volume 可加载为 atlas texture，但旧样张仍是失败样张。
+- 调试建议：补图时应导出 Buffer A 与 Image 对照，并采样第 1/30/120 帧反馈演化；单看旧黑屏不能评价作品。
+- 教学拆分：可拆成“code-golf nebula density denominator”“volume atlas sampling requirement”“chromatic feedback via channel shift”三个条目。
+
+### 质量审计记录
 
 复查日期：2026-07-08
 

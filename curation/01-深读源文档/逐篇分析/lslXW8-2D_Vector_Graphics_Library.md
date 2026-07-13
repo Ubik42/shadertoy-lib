@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/lslXW8-2D_Vector_Graphics_Library.png
 deep_status: reviewed_visual_and_code_public_domain
 ```
 
-## 视觉判断
+## 简介
+
+Cairo 风格 GLSL 2D 矢量绘图库。它在 fragment shader 中维护绘图上下文、路径距离场、渐变/纹理 source、抗锯齿 stroke/fill、变换栈和查询接口，用一个 demo 展示图表、文字、圆角矩形、曲线和发光形状。
+
+## 视觉理解
 
 本地截图是一个 2D 矢量绘图库 demo：蓝色网格背景上有曲线图、文字字母、渐变椭圆、圆环、发光五边形、半透明圆角矩形和盾牌贝塞尔曲线。它不是三维程序几何，而是 shader 内实现的 Cairo 风格 2D path drawing API。
 
 应归入 shader-fundamentals、patterns-geometry、interaction-game-ui、texture-media 和 visual-composition。它对“怎么在 GLSL 里画 UI/图表/矢量形状”很有参考价值。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 Common tab 是库主体，开头列出公开 API：`set_source_*` 设置颜色、渐变或纹理源；`set_line_width`、`set_blur`、`premultiply_alpha`、`depth_test` 控制绘制状态；`circle`、`ellipse`、`rectangle`、`rounded_rectangle`、`grid`、`rings`、`move_to`、`line_to`、`curve_to`、`close_path` 负责 path 构造；`fill`、`stroke`、`stroke_isolines` 输出结果；`save/restore`、`translate/rotate/scale/transform` 提供上下文变换。
 
@@ -25,46 +31,13 @@ Common tab 是库主体，开头列出公开 API：`set_source_*` 设置颜色�
 
 Image tab 的 `paint` 是用法示例：清屏渐变、画 grid、画 1D/2D graph、填充椭圆和圆、描边、画模糊阴影、保存/恢复变换后绘制发光五边形、使用纹理和渐变填充圆角矩形、绘制盾牌形贝塞尔路径，最后用字体纹理画字母表。
 
-## 重写简介
-
-Cairo 风格 GLSL 2D 矢量绘图库。它在 fragment shader 中维护绘图上下文、路径距离场、渐变/纹理 source、抗锯齿 stroke/fill、变换栈和查询接口，用一个 demo 展示图表、文字、圆角矩形、曲线和发光形状。
-
-## 可复用技巧
-
-- 用 SDF/path distance 统一表示 fill、stroke、blur 和 hover 查询。
-- 把绘制状态集中到 Context，GLSL 里也能模拟 retained drawing API。
-- `save(ctx)` / `restore(ctx)` 宏能让局部变换不污染后续图形。
-- 图表可以通过函数值和数值梯度转成距离场后直接 stroke/fill。
-- 字体可作为纹理 atlas 输入，和矢量形状共用同一套 source/blend 管线。
-
-## 局限
-
-- 库作者声明主体发布到 public domain，但源码也说明部分 estimator 来自其他 shader，具体片段仍需按注释核对。
-- 这是 immediate-style fragment 绘制库，不适合大量独立对象的复杂 UI 状态管理。
-- 字体和纹理填充依赖外部 texture 输入。
-- 本条目已完成源码和本地截图复核。
-
-## 复核证据
-
-- 本地截图：`artifacts/render-samples/lslXW8-2D_Vector_Graphics_Library.png`
-- 本地源码：`assets/love-top-1000/000150-lslXW8-2D_Vector_Graphics_Library/common.glsl`、`image.glsl`
-- 输入资源：`texture` x2，本地预览可加载。
-
-## 二次复查记录
-
-这篇应放在“shader 内 2D 绘图 API/工具库”章节。它不是一个单一效果，而是在 fragment shader 中模拟 Cairo 式 immediate drawing：有 Context，有 source，有 path，有 fill/stroke，有变换栈，有 blur、depth test、premultiplied alpha 和查询接口。学习价值在于 API 设计，而不是某个图形本身。
-
-库内部用距离场统一 path 表达。`circle`、`ellipse`、`rounded_rectangle`、`line_to`、`curve_to` 等函数都把当前像素到形状的距离写入上下文，`fill` 和 `stroke` 再用距离、线宽和 AA 宽度产生覆盖率。`in_fill`、`in_stroke` 让 shader 可以根据当前 query point 做 hover 式反馈，这对 UI 原型和交互图表很有启发。
-
-这篇也提醒我们，ShaderToy 知识库不能只按“像什么”分类。它看起来是一张 demo 面板，但本质是一个 2D 绘图库和 API 样例。前端索引最好能突出 Common tab 中的库函数，否则用户只看缩略图很难知道它能解决 UI/图表/路径绘制问题。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 在手册里新增“工具库型 shader 如何阅读”的说明：先看 Common API，再看 Image demo。
 - 把 Context、path distance、source、fill/stroke 的数据流画出来。
 - 标注公共领域声明和第三方 estimator 注释并存，复用时需逐段核对来源。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
 
@@ -91,7 +64,38 @@ Cairo 风格 GLSL 2D 矢量绘图库。它在 fragment shader 中维护绘图上
 - 做 demo 到 API 映射。网格、图表、椭圆、发光五边形、圆角矩形、盾牌、字体每个示例对应调用的 API 列表，方便用户从效果反查实现能力。
 - 前端展示建议：提供 API browser、Context inspector、path distance visualizer、demo-to-callgraph panel、license/source note 和“工具库型 shader”标签。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用 SDF/path distance 统一表示 fill、stroke、blur 和 hover 查询。
+- 把绘制状态集中到 Context，GLSL 里也能模拟 retained drawing API。
+- `save(ctx)` / `restore(ctx)` 宏能让局部变换不污染后续图形。
+- 图表可以通过函数值和数值梯度转成距离场后直接 stroke/fill。
+- 字体可作为纹理 atlas 输入，和矢量形状共用同一套 source/blend 管线。
+
+### 局限
+
+- 库作者声明主体发布到 public domain，但源码也说明部分 estimator 来自其他 shader，具体片段仍需按注释核对。
+- 这是 immediate-style fragment 绘制库，不适合大量独立对象的复杂 UI 状态管理。
+- 字体和纹理填充依赖外部 texture 输入。
+- 本条目已完成源码和本地截图复核。
+
+### 复核证据
+
+- 本地截图：`artifacts/render-samples/lslXW8-2D_Vector_Graphics_Library.png`
+- 本地源码：`assets/love-top-1000/000150-lslXW8-2D_Vector_Graphics_Library/common.glsl`、`image.glsl`
+- 输入资源：`texture` x2，本地预览可加载。
+
+### 二次复查记录
+
+这篇应放在“shader 内 2D 绘图 API/工具库”章节。它不是一个单一效果，而是在 fragment shader 中模拟 Cairo 式 immediate drawing：有 Context，有 source，有 path，有 fill/stroke，有变换栈，有 blur、depth test、premultiplied alpha 和查询接口。学习价值在于 API 设计，而不是某个图形本身。
+
+库内部用距离场统一 path 表达。`circle`、`ellipse`、`rounded_rectangle`、`line_to`、`curve_to` 等函数都把当前像素到形状的距离写入上下文，`fill` 和 `stroke` 再用距离、线宽和 AA 宽度产生覆盖率。`in_fill`、`in_stroke` 让 shader 可以根据当前 query point 做 hover 式反馈，这对 UI 原型和交互图表很有启发。
+
+这篇也提醒我们，ShaderToy 知识库不能只按“像什么”分类。它看起来是一张 demo 面板，但本质是一个 2D 绘图库和 API 样例。前端索引最好能突出 Common tab 中的库函数，否则用户只看缩略图很难知道它能解决 UI/图表/路径绘制问题。
+
+### 质量审计记录
 
 审计结论：这是 shader 内 2D 矢量绘图 API/工具库案例，主体声明 public domain。它应按“可复用库”索引，重点是 Common 中的绘图上下文、path distance、source、fill/stroke 与变换栈。
 

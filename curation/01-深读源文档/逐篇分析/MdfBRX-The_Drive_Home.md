@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/MdfBRX-The_Drive_Home.png
 deep_status: reviewed_visual_and_code_cc_by_nc_sa_rain_bokeh_no_audio_dependency_quality
 ```
 
-## 视觉判断
+## 简介
+
+一个雨夜驾驶镜头 shader。它用点线距离函数构造道路灯、车灯和尾灯的散景层，再叠加程序化雨滴玻璃，让整个画面像隔着挡风玻璃看夜间交通。它的重点是情绪化摄影效果：bokeh、雨滴、暗部和音乐同步，而不是完整三维街景。
+
+## 视觉理解
 
 截图是夜晚雨中车窗：前景玻璃上有小水滴，远处交通灯变成大块 bokeh 圆斑，右侧有红色尾灯区域。画面不是写实几何街道，而是从驾驶者视角看到的抽象光斑和雨滴。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass，输入 musicstream。代码注释说作者想用 point-line distance function 做 3D 感。核心函数：
 
@@ -25,31 +31,7 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_rain_bokeh_no_audio_dependency
 
 雨滴不是 buffer 模拟，而是屏幕空间函数直接生成；背景交通是程序化光斑而不是实际城市模型。
 
-## 重写简介
-
-一个雨夜驾驶镜头 shader。它用点线距离函数构造道路灯、车灯和尾灯的散景层，再叠加程序化雨滴玻璃，让整个画面像隔着挡风玻璃看夜间交通。它的重点是情绪化摄影效果：bokeh、雨滴、暗部和音乐同步，而不是完整三维街景。
-
-## 可复用技巧
-
-- 交通夜景可以用 bokeh 光斑表达，不必建模车辆和道路。
-- 雨滴前景层能显著增强镜头感。
-- 音乐输入适合控制镜头抖动、节奏和亮度，而不是必须可视化频谱。
-
-## 局限
-
-- 完整体验依赖 musicstream。
-- 背景是程序化抽象光场，不适合当真实城市渲染参考。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括 Top 200 深读、缺少音乐流、雨夜驾驶/散景技术价值和 CC BY-NC-SA 复用风险；需要确认外部音乐是否真实驱动画面。
-- Pass / 状态结构：单 Image pass。`CameraSetup` 根据镜头位置、lookat、雨滴偏移和 `iTime` 建立驾驶视角；`GetDrops` 用屏幕空间网格、随机 seed、滑落曲线和 trail mask 生成挡风玻璃雨滴偏移；`HeadLights`、`TailLights`、`StreetLights`、`EnvironmentLights` 通过 `BokehMask` 和 ray-to-point 距离把交通灯变成散景光斑；主函数循环叠加车灯、路灯、环境光和天空色。
-- 资源判断：没有模型、贴图或真实城市资产。shader.json 声明了外部 musicstream ch0，但源码没有采样 `iChannel0`；音乐是观看语境，不是当前画面依赖。
-- 预览边界：本地静帧足以复核雨滴、散景和车灯抽象结构；缺失外部音频不应阻塞视觉索引。
-- 调试建议：导出不同 `iTime` 下雨滴滑落和车灯位置变化；知识库拆“屏幕空间雨滴折射偏移”“ray-to-point bokeh traffic”“无几何夜景摄影化”三个条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：反射、折射、Fresnel 与玻璃/水/晶体、音频、鼠标、键盘与交互控制。难度 3，定位：案例样本。
 
@@ -76,7 +58,7 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_rain_bokeh_no_audio_dependency
 - 做雨滴层失败案例：雨滴数量过多会遮蔽主体，折射过强会让背景变脏，trail 太长会破坏速度感。每个失败案例都记录参数范围，方便后续前端调参时设定默认值。
 - 前端截图序列建议拆成四帧：只有灯光、只有道路透视、加入雨滴折射、最终调色合成。这个 shader 很适合用层级开关讲“画面气氛是逐层建立的”。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 这篇应作为摄影化雨夜驾驶构图案例。前端要按“只有灯光、道路透视、加入雨滴折射、最终调色合成”四帧展示，让用户看到气氛是逐层建立的。
 - Bokeh 是主体算法之一。前端应显示 HeadLights、TailLights、StreetLights、EnvironmentLights 分层，以及 `BokehMask` 的形状、大小、曝光和色彩贡献。
@@ -84,7 +66,29 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_rain_bokeh_no_audio_dependency
 - 音频资源要标为非核心：metadata 有 musicstream，但源码未采样音频。前端可以把节奏参数作为未来扩展，不把缺音频当作视觉缺口。
 - 前端展示建议：做成“Rainy Drive 摄影化场景实验台”，包含灯光散景、道路 point-line 透视、挡风玻璃雨滴、情绪调色、摄影参数、失败参数范围和 CC BY-NC-SA 重写边界。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 交通夜景可以用 bokeh 光斑表达，不必建模车辆和道路。
+- 雨滴前景层能显著增强镜头感。
+- 音乐输入适合控制镜头抖动、节奏和亮度，而不是必须可视化频谱。
+
+### 局限
+
+- 完整体验依赖 musicstream。
+- 背景是程序化抽象光场，不适合当真实城市渲染参考。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括 Top 200 深读、缺少音乐流、雨夜驾驶/散景技术价值和 CC BY-NC-SA 复用风险；需要确认外部音乐是否真实驱动画面。
+- Pass / 状态结构：单 Image pass。`CameraSetup` 根据镜头位置、lookat、雨滴偏移和 `iTime` 建立驾驶视角；`GetDrops` 用屏幕空间网格、随机 seed、滑落曲线和 trail mask 生成挡风玻璃雨滴偏移；`HeadLights`、`TailLights`、`StreetLights`、`EnvironmentLights` 通过 `BokehMask` 和 ray-to-point 距离把交通灯变成散景光斑；主函数循环叠加车灯、路灯、环境光和天空色。
+- 资源判断：没有模型、贴图或真实城市资产。shader.json 声明了外部 musicstream ch0，但源码没有采样 `iChannel0`；音乐是观看语境，不是当前画面依赖。
+- 预览边界：本地静帧足以复核雨滴、散景和车灯抽象结构；缺失外部音频不应阻塞视觉索引。
+- 调试建议：导出不同 `iTime` 下雨滴滑落和车灯位置变化；知识库拆“屏幕空间雨滴折射偏移”“ray-to-point bokeh traffic”“无几何夜景摄影化”三个条目。
+
+### 质量审计记录
 
 这篇应作为“后处理/摄影化构图”的重点案例，而不是城市建模或真实车辆渲染。预览图已经说明核心：没有道路网格、车体模型或真实街景，只有挡风玻璃雨滴、远处车灯散景、暗部天空和车内视角共同组成雨夜驾驶感。
 

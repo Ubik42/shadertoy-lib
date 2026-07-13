@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/3tsyzl-Julia_-_Quaternion_3.png
 deep_status: reviewed_visual_and_code_restricted
 ```
 
-## 视觉判断
+## 简介
+
+一个带时间重投影的四元数 Julia path tracing shader。它用 `z^3+c` 迭代和导数传播得到分形距离估计，叠加 orbit trap 与切割平面塑造表面，再通过三次漫反射 bounce 和历史帧累积得到柔和 GI。
+
+## 视觉理解
 
 截图是一个奶油色、珊瑚状的四元数 Julia 分形雕塑，主体像被切开的多孔岩块，表面有环状纹理和柔和间接光。边缘有少量蓝色细管/阴影延伸，整体比早期 quaternion Julia 更像一个经过 path tracing 调色的艺术品。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 两 pass 结构。Buffer A 完成实际渲染并把颜色和深度写入 buffer，Image pass 只读取 Buffer A 做调色、gamma 和 vignette。源码说明它是 `f(z)=z^3+c` 的四元数 Julia 集，用于 Geodes 视频开场，并通过减少 GI bounce 与 temporal reprojection 保持实时。
 
@@ -24,34 +30,7 @@ deep_status: reviewed_visual_and_code_restricted
 
 `render` 是简化 path tracer，最多 `kNumBounces=3` 次。每次命中后用 `colorSurface` 根据迭代次数 `tn.y` 和位置给表面上色，然后用 cosine hemisphere 采样下一条漫反射射线。Buffer A 还把上一帧相机矩阵存进左下 3 个像素，并用当前命中点投影回上一帧屏幕位置，以 `mix(old,new,0.06)` 做时间累积降噪。
 
-## 重写简介
-
-一个带时间重投影的四元数 Julia path tracing shader。它用 `z^3+c` 迭代和导数传播得到分形距离估计，叠加 orbit trap 与切割平面塑造表面，再通过三次漫反射 bounce 和历史帧累积得到柔和 GI。
-
-## 可复用技巧
-
-- 四元数分形距离估计需要同步传播导数长度，不能只迭代位置。
-- orbit trap 可直接参与距离场，制造被切开的纹理/孔洞。
-- 在 buffer 低像素区域保存相机矩阵，是 Shadertoy temporal reprojection 的实用做法。
-- 对高噪声 path tracing，可用世界点重投影回上一帧做 IIR 累积。
-
-## 局限
-
-- Image pass 源码包含严格限制声明，本条仅作为个人理解资料，不作为训练候选。
-- 时间累积依赖连续帧；单张截图只代表收敛过程中的某一帧。
-- orbit trap 改动距离场后需要保守步进，性能成本较高。
-
-## 二次复查记录
-
-这篇是四元数距离分形的高级样本，适合放在“距离估计分形 -> orbit trap 造型 -> 路径追踪式柔光 -> 时间重投影降噪”的学习链路里。它不是普通 Mandelbulb，也不是单纯 raymarch 表面着色；它把一个 `f(z)=z^3+c` 的四元数 Julia 集做成可切开的雕塑，并用 3 次漫反射 bounce 和历史帧稳定得到柔和 GI。
-
-`map(p)` 是核心数学。三维点先扩成 `vec4(p,0)`，循环最多 `kNumIte=200` 次执行 `z = qCube(z) + kC`；同时 `dz2 *= 9.0*qLength2(qSquare(z))` 传播导数长度平方，最后用 `0.25*log(m2)*sqrt(m2/dz2)` 得到距离估计。这里要教的重点是：距离分形不能只迭代位置，必须同步估计导数，否则 raymarch 没有可靠步长。`TRAPS` 开启后又把 orbit trap `length(z.xz-vec2(0.45,0.55))-0.1` 和真实距离取 min，制造表面孔洞/环状纹理；`CUT` 用 `max(d,p.y)` 切开模型，让内部结构可见。
-
-`raycast()` 先与 bounding sphere 和切割平面求范围，再在范围内最多 1024 步 marching。因为 orbit trap 破坏了理想 SDF 性质，TRAPS 下步长被限制到 `min(res.x,0.01)*(0.5+0.5*frand())`，宁愿慢也要减少条纹和穿透。命中后 `render()` 不做复杂材质，只用 `colorSurface()` 由迭代次数、位置和 inside 过渡调色，然后 `cosineDirection(nor)` 继续下一次漫反射，最多 3 bounce。这是“复杂几何 + 简化 GI”的取舍。
-
-时间重投影是这篇的工程亮点。Buffer A 把当前相机矩阵写进左下角 3 个像素；下一帧从这 3 个像素取旧相机矩阵，把当前命中的世界点投影回上一帧屏幕位置，再读取旧颜色并 `mix(old,new,0.06)`。这不是普通全屏上一帧叠加，而是基于世界点的历史复用，所以相机缓慢移动时仍能稳定降噪。局限是历史有效性判断很简化，遮挡变化和边缘区域会有残影风险。由于源码授权限制严格，手册应讲算法与结构，不把它作为可直接复用实现。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照。难度 5，定位：参考样本。
 
@@ -89,7 +68,32 @@ deep_status: reviewed_visual_and_code_restricted
 - 做 temporal reprojection 调试。显示旧相机矩阵状态像素、当前世界命中点、上一帧投影坐标、历史颜色、混合权重、遮挡边缘残影和帧数收敛序列。
 - 前端展示建议：提供 quaternion-iteration viewer、derivative/distance heatmaps、orbit-trap/cut comparison、conservative-step table、temporal-reprojection debug strip、restricted-license badge 和“受限授权算法分析非复用模板”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 四元数分形距离估计需要同步传播导数长度，不能只迭代位置。
+- orbit trap 可直接参与距离场，制造被切开的纹理/孔洞。
+- 在 buffer 低像素区域保存相机矩阵，是 Shadertoy temporal reprojection 的实用做法。
+- 对高噪声 path tracing，可用世界点重投影回上一帧做 IIR 累积。
+
+### 局限
+
+- Image pass 源码包含严格限制声明，本条仅作为个人理解资料，不作为训练候选。
+- 时间累积依赖连续帧；单张截图只代表收敛过程中的某一帧。
+- orbit trap 改动距离场后需要保守步进，性能成本较高。
+
+### 二次复查记录
+
+这篇是四元数距离分形的高级样本，适合放在“距离估计分形 -> orbit trap 造型 -> 路径追踪式柔光 -> 时间重投影降噪”的学习链路里。它不是普通 Mandelbulb，也不是单纯 raymarch 表面着色；它把一个 `f(z)=z^3+c` 的四元数 Julia 集做成可切开的雕塑，并用 3 次漫反射 bounce 和历史帧稳定得到柔和 GI。
+
+`map(p)` 是核心数学。三维点先扩成 `vec4(p,0)`，循环最多 `kNumIte=200` 次执行 `z = qCube(z) + kC`；同时 `dz2 *= 9.0*qLength2(qSquare(z))` 传播导数长度平方，最后用 `0.25*log(m2)*sqrt(m2/dz2)` 得到距离估计。这里要教的重点是：距离分形不能只迭代位置，必须同步估计导数，否则 raymarch 没有可靠步长。`TRAPS` 开启后又把 orbit trap `length(z.xz-vec2(0.45,0.55))-0.1` 和真实距离取 min，制造表面孔洞/环状纹理；`CUT` 用 `max(d,p.y)` 切开模型，让内部结构可见。
+
+`raycast()` 先与 bounding sphere 和切割平面求范围，再在范围内最多 1024 步 marching。因为 orbit trap 破坏了理想 SDF 性质，TRAPS 下步长被限制到 `min(res.x,0.01)*(0.5+0.5*frand())`，宁愿慢也要减少条纹和穿透。命中后 `render()` 不做复杂材质，只用 `colorSurface()` 由迭代次数、位置和 inside 过渡调色，然后 `cosineDirection(nor)` 继续下一次漫反射，最多 3 bounce。这是“复杂几何 + 简化 GI”的取舍。
+
+时间重投影是这篇的工程亮点。Buffer A 把当前相机矩阵写进左下角 3 个像素；下一帧从这 3 个像素取旧相机矩阵，把当前命中的世界点投影回上一帧屏幕位置，再读取旧颜色并 `mix(old,new,0.06)`。这不是普通全屏上一帧叠加，而是基于世界点的历史复用，所以相机缓慢移动时仍能稳定降噪。局限是历史有效性判断很简化，遮挡变化和边缘区域会有残影风险。由于源码授权限制严格，手册应讲算法与结构，不把它作为可直接复用实现。
+
+### 质量审计记录
 
 审计结论：这是受限授权的四元数 Julia 分形/path tracing 案例，只适合阅读分析和算法理解。它的价值在“距离估计分形 + orbit trap 造型 + 简化 GI + 时间重投影”这一整套高级链路。
 

@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_smoothstep_family_mit_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个 smoothstep 家族函数的可视化教材 shader。它实现九种过渡函数，并为每种函数显示 smoothstep 曲线、inverse smoothstep、一阶导数和二阶导数。左侧面板展示值域映射和反函数，右侧面板展示速度和曲率变化，让学习者能比较 polynomial、rational、piecewise 和 trigonometric 过渡在端点平滑度、中心斜率和连续性上的差异。
+
+在学习地图里，它应作为“塑形函数与边缘控制”的基础参考。很多高级 shader 的材质边缘、体积淡出、动画曲线和 SDF 软边，最后都会落到这类 0..1 过渡函数的选择。
+
+## 视觉理解
 
 缩略图是一个 3x3 教学图表。每个 smoothstep 变体占两个小面板：左侧画 smoothstep 曲线和 inverse smoothstep，右侧画一阶导数和二阶导数。蓝色、绿色、黄色、红色曲线分别对应 smoothstep、inverse、first derivative、second derivative。整体更像数学/函数图谱，而不是传统视觉特效。
 
@@ -19,7 +25,9 @@ deep_status: reviewed_visual_and_code_smoothstep_family_mit_deep
 
 源码带 MIT License，且对应 iq 的 smoothsteps 文章。它可以作为本知识库中少数“理论公式 + 可视化 + 可复用代码”都比较完整的基础教材。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 核心函数是：
 
@@ -55,13 +63,7 @@ p = fract(p*3.0);
 
 因此这不是单纯把公式列出来，而是把函数、逆函数、一阶导数和二阶导数的关系同时可视化。对于 shader 学习，它能解释为什么有些过渡看起来更柔，有些更硬，有些在端点附近更平。
 
-## 重写简介
-
-一个 smoothstep 家族函数的可视化教材 shader。它实现九种过渡函数，并为每种函数显示 smoothstep 曲线、inverse smoothstep、一阶导数和二阶导数。左侧面板展示值域映射和反函数，右侧面板展示速度和曲率变化，让学习者能比较 polynomial、rational、piecewise 和 trigonometric 过渡在端点平滑度、中心斜率和连续性上的差异。
-
-在学习地图里，它应作为“塑形函数与边缘控制”的基础参考。很多高级 shader 的材质边缘、体积淡出、动画曲线和 SDF 软边，最后都会落到这类 0..1 过渡函数的选择。
-
-## 教学拆解
+### 教学拆解
 
 建议按六步读：
 
@@ -74,39 +76,7 @@ p = fract(p*3.0);
 
 练习时可以把某个 shader 中的经典 `smoothstep` 换成 quintic、trigonometric 或 rational 版本，观察边缘/动画的手感变化；也可以单独显示导数，理解为什么两个过渡看起来同样从 0 到 1，但运动感不同。
 
-## 可复用技巧
-
-- `smoothstep` 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软边。
-- inverse smoothstep 适合做重参数化，把输出值反推回输入空间。
-- 一阶导数描述速度，二阶导数描述曲率，调动画时比只看函数值更可靠。
-- 画函数曲线时使用斜率修正距离，可以避免斜率大处线条变粗。
-- MIT 许可让这篇成为可复用基础公式库的好来源。
-
-## 局限
-
-- 这是函数图谱，不是最终视觉效果案例，需要结合其它 shader 才能看到实际美术影响。
-- 部分 inverse 没有闭式解，源码用 `-1` 占位，不能直接用于所有变体。
-- Piecewise 变体在中点可能有导数连续性问题，使用时要根据视觉需求选择。
-
-## 二次复查记录
-
-### 学习定位
-
-这个条目是基础塑形函数章节的索引型教材。它帮助学习者把 `smoothstep` 从“一个 GLSL 内置函数”扩展为“一类 0..1 过渡函数”，并通过导数理解边缘、速度、曲率和手感差异。
-
-### 源码确认
-
-源码为 MIT License。`my_smoothstep(x,id)` 同时返回函数值、反函数和一阶导数，九个 id 覆盖 cubic、quartic、quintic、quadratic/cubic/general rational、piecewise polynomial、piecewise quadratic 和 trigonometric。`mainImage` 把画面切成 3x3，每格左侧画函数和 inverse，右侧用有限差分画一阶、二阶导数，并用斜率修正距离保持曲线线宽稳定。
-
-### 和相邻案例的区别
-
-它和 `Smoothstep Integral` 一起构成时间函数基础，但本条目偏函数族比较，Integral 偏具体运动错误修正。它也应该和 SDF 软边、材质混合、体积淡出条目建立交叉引用，因为这些高级效果本质都在选择合适的 0..1 映射。
-
-### 学习建议
-
-教学时可以要求学习者先只看黄色导数曲线，再猜蓝色曲线的“运动手感”。实践练习是把某个 shader 的 `smoothstep` 换成 trigonometric 或 quintic，比较边缘厚度、动画缓入和高光淡出的变化。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：读 ShaderToy 工程、拆函数与调试。难度 1，定位：教程样本。
 
@@ -137,18 +107,52 @@ p = fract(p*3.0);
 - 做实际应用四宫格。左上 SDF 软边、右上材质混合、左下动画 easing、右下体积淡出，同步切换九种 smoothstep，直观看到同一函数族如何影响不同场景。
 - 前端学习页建议将它做成基础公式库卡片：函数值、inverse、导数、应用预览和许可来源同屏展示，供其他 shader 条目反向链接。
 
-## 质量审计记录
-
-审计结论：这是 MIT 授权的 smoothstep 家族函数图谱和可复用塑形函数教材，应放在 foundation.shaping-2d / shaping functions 核心节点。它不是最终视觉效果，而是后续遮罩、SDF 软边、材质混合和动画 easing 的基础工具。
-
-教学拆解应按“函数值、反函数、导数”三层讲：`my_smoothstep` 把九种 polynomial、rational、piecewise、trigonometric 过渡统一到同一接口；左侧面板比较函数与 inverse，右侧面板比较一阶导数和二阶导数；斜率修正的曲线距离说明画函数图也要考虑线宽稳定。通过导数读曲线，比只看 0..1 输出更能解释边缘硬度、运动速度和曲率手感。
-
-质量边界：它是理论/工具条目，需要和具体 shader 结合才能看到美术影响；部分 inverse 只是占位或非闭式。手册中应把它作为 smoothstep 替换练习的基础，并保留 MIT 来源。
-
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 推荐学习定位：放在 GLSL 零基础到 shape/mask 之间的公式工具页。学习者应先理解 `mix`、`clamp`、`step`，再用它建立“过渡函数不只是从 0 到 1，而是控制边缘、速度和曲率”的意识。
 - 前端分层建议：把界面解释为 3x3 函数家族矩阵，每格再拆成函数/inverse 与一阶/二阶导数两个面板。核心标签应是 shaping function、inverse mapping、derivative reading、curve plotting，而不是普通视觉特效。
 - 关键运行展示：增加鼠标探针或静态读数，显示当前 id、x、f(x)、inverse、f'(x)、f''(x)。前端还可以把九种函数同步应用到 SDF 圆边、材质混合、动画 easing 和体积淡出四个小示例。
 - 参数实验建议：替换 cubic、quintic、trigonometric、rational、piecewise 公式，记录端点速度、中心斜率、二阶导突变和视觉手感。让学习者先看导数预测动画，再回看函数值验证。
 - 前端展示建议：作为基础公式库被其他 shader 反向链接；详情页应突出 MIT、公式卡片、适用场景与不适用边界，避免把它误放成普通 gallery 视觉作品。
+
+## 其他信息
+
+### 可复用技巧
+
+- `smoothstep` 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软边。
+- inverse smoothstep 适合做重参数化，把输出值反推回输入空间。
+- 一阶导数描述速度，二阶导数描述曲率，调动画时比只看函数值更可靠。
+- 画函数曲线时使用斜率修正距离，可以避免斜率大处线条变粗。
+- MIT 许可让这篇成为可复用基础公式库的好来源。
+
+### 局限
+
+- 这是函数图谱，不是最终视觉效果案例，需要结合其它 shader 才能看到实际美术影响。
+- 部分 inverse 没有闭式解，源码用 `-1` 占位，不能直接用于所有变体。
+- Piecewise 变体在中点可能有导数连续性问题，使用时要根据视觉需求选择。
+
+### 二次复查记录
+
+### 学习定位
+
+这个条目是基础塑形函数章节的索引型教材。它帮助学习者把 `smoothstep` 从“一个 GLSL 内置函数”扩展为“一类 0..1 过渡函数”，并通过导数理解边缘、速度、曲率和手感差异。
+
+### 源码确认
+
+源码为 MIT License。`my_smoothstep(x,id)` 同时返回函数值、反函数和一阶导数，九个 id 覆盖 cubic、quartic、quintic、quadratic/cubic/general rational、piecewise polynomial、piecewise quadratic 和 trigonometric。`mainImage` 把画面切成 3x3，每格左侧画函数和 inverse，右侧用有限差分画一阶、二阶导数，并用斜率修正距离保持曲线线宽稳定。
+
+### 和相邻案例的区别
+
+它和 `Smoothstep Integral` 一起构成时间函数基础，但本条目偏函数族比较，Integral 偏具体运动错误修正。它也应该和 SDF 软边、材质混合、体积淡出条目建立交叉引用，因为这些高级效果本质都在选择合适的 0..1 映射。
+
+### 学习建议
+
+教学时可以要求学习者先只看黄色导数曲线，再猜蓝色曲线的“运动手感”。实践练习是把某个 shader 的 `smoothstep` 换成 trigonometric 或 quintic，比较边缘厚度、动画缓入和高光淡出的变化。
+
+### 质量审计记录
+
+审计结论：这是 MIT 授权的 smoothstep 家族函数图谱和可复用塑形函数教材，应放在 foundation.shaping-2d / shaping functions 核心节点。它不是最终视觉效果，而是后续遮罩、SDF 软边、材质混合和动画 easing 的基础工具。
+
+教学拆解应按“函数值、反函数、导数”三层讲：`my_smoothstep` 把九种 polynomial、rational、piecewise、trigonometric 过渡统一到同一接口；左侧面板比较函数与 inverse，右侧面板比较一阶导数和二阶导数；斜率修正的曲线距离说明画函数图也要考虑线宽稳定。通过导数读曲线，比只看 0..1 输出更能解释边缘硬度、运动速度和曲率手感。
+
+质量边界：它是理论/工具条目，需要和具体 shader 结合才能看到美术影响；部分 inverse 只是占位或非闭式。手册中应把它作为 smoothstep 替换练习的基础，并保留 MIT 来源。

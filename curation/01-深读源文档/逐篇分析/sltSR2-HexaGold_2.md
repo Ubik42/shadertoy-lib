@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_hexagold_cc_by_nc_sa
 ```
 
-## 视觉判断
+## 简介
+
+一个结构清晰的六边形 SDF 隧道。它把“波动隧道壁”和“重复六边柱”分开计算，再用 smooth max 做交集式组合，很适合学习重复空间、hex prism SDF、金属反射和前进镜头的组合。
+
+## 视觉理解
 
 画面是金色六边形蜂巢/隧道，镜头沿 z 方向向前穿行，黑色空洞和金属反射让它像一条黄金六边形管廊。它属于 SDF 重复几何和金属材质条目。
 
 原始标签包括：hexagon, hex, hexa, gold。原始描述是 “An HexaGold :-)”。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是单 Image pass，`iChannel0` 是 cubemap，用来给金色表面提供反射。源码开头声明 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License。
 
@@ -31,38 +37,13 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 0:cubemap `/media/a/793a105653fbdadabdc1325ca08675e1ce48ae5f12e37973829c87bea4be3232.png` | 0:4dfGRr |
 
-## 重写简介
-
-一个结构清晰的六边形 SDF 隧道。它把“波动隧道壁”和“重复六边柱”分开计算，再用 smooth max 做交集式组合，很适合学习重复空间、hex prism SDF、金属反射和前进镜头的组合。
-
-## 可复用技巧
-
-- 两排错位 hex prism 能快速构成蜂巢/六边形网格。
-- `common_map()` 同时服务 `map()` 和 `mat()`，可以避免材质判断和几何定义分离后漂移。
-- 沿 z 方向的 `var_z` 可同时驱动几何尺度和材质色彩变化。
-- cubemap 反射乘金色基色，是低成本金属质感的有效做法。
-
-## 局限
-
-- AO 和 shadow 都是短循环近似，近景接缝可能偏硬。
-- 路径完全沿 z 自动推进，交互和构图变化有限。
-- 授权为 CC BY-NC-SA 3.0，复用时要遵守署名、非商业、相同方式共享。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 截图标注两排错位六边形和波动隧道壁的组合关系。
 - 和其它 hex/tunnel 条目做交叉索引，整理“重复空间 + 隧道镜头”的常用写法。
 - 前端展示中补充授权标识，避免被误认为无限制素材。
 
-## 二次复查记录
-
-这条适合放在“重复空间隧道 + 金属材质”的学习节点。`common_map` 是关键，它同时服务几何和材质：先对空间做随 z 变化的旋转和上下镜像，再用两排错位的 `sdHexPrism` 在 x/z 上重复出蜂巢结构；`map` 对波动隧道壁和 hex pattern 做 smooth max，形成六边形镂空/凸起关系。
-
-材质和运动也很清楚。`mat` 复用 `common_map` 的 df0/df1 判断面与侧边，避免几何和材质漂移；相机沿 z 方向高速前进，命中后做 normal、AO、soft shadow，再用 cubemap 反射乘以金色基色。它不是复杂 PBR，但“cubemap 反射 + 金色调 + 距离雾”足够让隧道像金属蜂巢。
-
-教学手册里可以把它作为 hex tunnel 的标准拆解：hex prism 重复、波动通道、几何/材质共享 map、cubemap 金属反射。授权为 CC BY-NC-SA 3.0，复用需要署名、非商业和相同方式共享；内部学习可抽象方法，不直接搬代码。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体。难度 4，定位：核心样本。
 
@@ -94,7 +75,30 @@ Pass 结构如下：
 - 做金属近似分层。基础金色、cubemap 反射、AO、soft shadow、距离雾和高速相机六层逐项开关，明确它是低成本金属感而非完整 PBR。
 - 前端展示建议：提供 common_map debug、hex grid viewer、smooth-max compare、material-id overlay、cubemap reflection toggle 和 CC BY-NC-SA 授权提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 两排错位 hex prism 能快速构成蜂巢/六边形网格。
+- `common_map()` 同时服务 `map()` 和 `mat()`，可以避免材质判断和几何定义分离后漂移。
+- 沿 z 方向的 `var_z` 可同时驱动几何尺度和材质色彩变化。
+- cubemap 反射乘金色基色，是低成本金属质感的有效做法。
+
+### 局限
+
+- AO 和 shadow 都是短循环近似，近景接缝可能偏硬。
+- 路径完全沿 z 自动推进，交互和构图变化有限。
+- 授权为 CC BY-NC-SA 3.0，复用时要遵守署名、非商业、相同方式共享。
+
+### 二次复查记录
+
+这条适合放在“重复空间隧道 + 金属材质”的学习节点。`common_map` 是关键，它同时服务几何和材质：先对空间做随 z 变化的旋转和上下镜像，再用两排错位的 `sdHexPrism` 在 x/z 上重复出蜂巢结构；`map` 对波动隧道壁和 hex pattern 做 smooth max，形成六边形镂空/凸起关系。
+
+材质和运动也很清楚。`mat` 复用 `common_map` 的 df0/df1 判断面与侧边，避免几何和材质漂移；相机沿 z 方向高速前进，命中后做 normal、AO、soft shadow，再用 cubemap 反射乘以金色基色。它不是复杂 PBR，但“cubemap 反射 + 金色调 + 距离雾”足够让隧道像金属蜂巢。
+
+教学手册里可以把它作为 hex tunnel 的标准拆解：hex prism 重复、波动通道、几何/材质共享 map、cubemap 金属反射。授权为 CC BY-NC-SA 3.0，复用需要署名、非商业和相同方式共享；内部学习可抽象方法，不直接搬代码。
+
+### 质量审计记录
 
 审计结论：这是六边形重复空间、波动隧道壁和 cubemap 金属反射的清晰案例，源码标注 CC BY-NC-SA 3.0。它应放在 geometry.space-repetition-folding / hex tunnel 节点，同时和材质章节的 cubemap 金属反射交叉引用。
 

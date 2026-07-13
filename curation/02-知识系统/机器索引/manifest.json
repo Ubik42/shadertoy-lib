@@ -611,92 +611,92 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 704
+        "count": 806
       },
       {
         "id": "raymarching-sdf",
         "title": "光线步进 / 距离场 SDF",
-        "count": 788
+        "count": 821
       },
       {
         "id": "procedural-noise",
         "title": "程序噪声 / fBM",
-        "count": 578
+        "count": 623
       },
       {
         "id": "fractal-folding",
         "title": "分形 / 空间折叠",
-        "count": 215
+        "count": 362
       },
       {
         "id": "volumetric-clouds",
         "title": "体积渲染 / 云 / 大气",
-        "count": 431
+        "count": 501
       },
       {
         "id": "water-terrain-nature",
         "title": "水体 / 地形 / 自然",
-        "count": 273
+        "count": 370
       },
       {
         "id": "lighting-materials",
         "title": "光照 / 材质",
-        "count": 792
+        "count": 834
       },
       {
         "id": "path-tracing",
         "title": "路径追踪 / 光线追踪",
-        "count": 79
+        "count": 86
       },
       {
         "id": "postprocessing",
         "title": "后处理 / 图像滤镜",
-        "count": 465
+        "count": 586
       },
       {
         "id": "multi-pass-feedback",
         "title": "多 Pass / 反馈",
-        "count": 369
+        "count": 479
       },
       {
         "id": "simulation-fluid",
         "title": "模拟 / 流体状态",
-        "count": 231
+        "count": 351
       },
       {
         "id": "patterns-geometry",
         "title": "图案 / 几何 / 平铺",
-        "count": 491
+        "count": 566
       },
       {
         "id": "space-energy",
         "title": "太空 / 火焰 / 能量",
-        "count": 378
+        "count": 502
       },
       {
         "id": "audio-sound",
         "title": "音频 / 声音",
-        "count": 96
+        "count": 92
       },
       {
         "id": "interaction-game-ui",
         "title": "交互 / 游戏 / UI",
-        "count": 415
+        "count": 616
       },
       {
         "id": "texture-media",
         "title": "纹理 / 媒体采样",
-        "count": 496
+        "count": 513
       },
       {
         "id": "optimization-code-golf",
         "title": "优化 / 短代码",
-        "count": 175
+        "count": 243
       },
       {
         "id": "visual-composition",
         "title": "视觉构图 / 风格",
-        "count": 726
+        "count": 852
       }
     ],
     "pass_types": [

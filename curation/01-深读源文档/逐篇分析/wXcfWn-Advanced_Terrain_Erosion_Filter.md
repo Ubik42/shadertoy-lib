@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_terrain_erosion_filter
 ```
 
-## 视觉判断
+## 简介
+
+Advanced Terrain Erosion Filter 是一个程序地形侵蚀滤镜。它先用基础 FBM 高度场生成山体，再用 `ErosionFilter()` 叠加多层沿坡向组织的 faded gullies，输出高度偏移、坡度变化、侵蚀强度和 ridge map。Image pass 读取这些 packed 数据做高度场 ray marching、树木/排水纹理、天空雾化和材质光照。它适合放入“地形生成 / 侵蚀地貌 / 高度场渲染”的核心教材，而不是水面或 path tracing 样本。
+
+## 视觉理解
 
 缩略图是一块被切开的程序地形：山脉、峡谷、排水沟、岩壁层理、植被色块和远处雾化山体都很明确。它不是海面、水体、星云或抽象图案；视觉主体是高度场地形经过沟蚀滤镜后的地貌结构。
 
@@ -21,7 +25,9 @@ deep_status: reviewed_visual_and_code_terrain_erosion_filter
 
 本地目前没有 本地样张，因此前端只能用 thumbnail 和源码说明作为视觉证据。缩略图与源码一致：Buffer A 生成侵蚀后的高度图、ridge map 和树木/调试数据，Image pass 以高度场 ray marching 渲染山体剖面和光照。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构初判为 buffer + image，复杂度为 high。
 
@@ -49,35 +55,7 @@ Pass 结构如下：
 | Buffer B | buffer | `buffer_b.glsl` | - | 0:XsXGR8 |
 | Common | common | `common.glsl` | - | - |
 
-## 重写简介
-
-Advanced Terrain Erosion Filter 是一个程序地形侵蚀滤镜。它先用基础 FBM 高度场生成山体，再用 `ErosionFilter()` 叠加多层沿坡向组织的 faded gullies，输出高度偏移、坡度变化、侵蚀强度和 ridge map。Image pass 读取这些 packed 数据做高度场 ray marching、树木/排水纹理、天空雾化和材质光照。它适合放入“地形生成 / 侵蚀地貌 / 高度场渲染”的核心教材，而不是水面或 path tracing 样本。
-
-## 可复用技巧
-
-- 用 Buffer A 预计算高度、侵蚀量、ridge map 和树木分布，再让 Image pass 专注渲染。
-- 沿坡向叠加多 octave gullies，比单纯 height noise 更像真实侵蚀沟和排水纹。
-- ridge map 可以同时服务排水、植被、材质分层和调试视图。
-- 高度场 ray marching 只需要快速 `mapHeight()`，命中后再读取完整 packed 数据，可降低渲染成本。
-- Enter 键对比开关和 `SHOW_RIDGEMAP` / `SHOW_BUFFER` / `SHOW_NORMALS` 宏适合做教学拆分。
-
-## 局限
-
-- 当前没有本地样张，前端预览应使用 thumbnail，并标记为 visual-only。
-- 这是侵蚀近似滤镜，不是完整水力侵蚀模拟；没有水量、沉积物传输或迭代流场守恒。
-- `FractalNoise`、`SkyColor`、`PhaseMie` 等函数名容易触发误分类，索引时应以 `ErosionFilter()` 和 `Heightmap()` 为主线。
-- 参数很多，学习时应先固定一组默认值，再逐项观察 strength、gully weight、ridge rounding、crease rounding 和 cell scale。
-
-## 二次复查记录
-
-复查日期：2026-07-03
-
-- 结构确认：这是地形侵蚀算法演示，不是水体或星云类效果。Buffer A 生成高度图和侵蚀数据，Buffer B 生成补充噪声/detail texture，Image pass 读取两者做高度场 raymarch、材质、树、排水/ridge map、水面和调试视图。
-- 关键实现：`ErosionFilter` 是核心，基于 Phacelle Noise 叠加多层 faded gullies，并输出 height delta、slope delta、erosion magnitude 和 ridge map；`Heightmap` 把基础 FBM 高度场、侵蚀强度、gully weight、detail、ridge/crease rounding、onset、cell scale 等参数组合起来，最后用 `pack4` 把侵蚀偏移、ridge map、trees、debug 打包到 Buffer A。
-- 交互与演示：Enter 键可关闭侵蚀对比，Common 里还保留 `SHOW_RIDGEMAP`、`SHOW_BUFFER`、`SHOW_NORMALS` 等调试宏；相机默认绕地形自动运动，鼠标按下可控制 orbit 角度。
-- 学习价值：适合作为“程序地形后处理滤镜”的高价值样本。后续生成山谷、沟壑、排水纹、侵蚀地貌时，应优先索引它的多 octave gully、ridge map、packed data 和 height-field renderer 拆分。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、云、雾、烟与体积积分。难度 5，定位：参考样本。
 
@@ -103,7 +81,33 @@ Advanced Terrain Erosion Filter 是一个程序地形侵蚀滤镜。它先用基
 - 加入天空雾、BRDF、树木和排水纹理前，先完成纯地形 shaded view；附加材质不能掩盖侵蚀滤镜本身的结构质量。
 - 文档中标清它是视觉近似侵蚀滤镜，不是完整水力侵蚀模拟；学习目标是可控地貌滤镜、数据打包和高度场渲染流程。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用 Buffer A 预计算高度、侵蚀量、ridge map 和树木分布，再让 Image pass 专注渲染。
+- 沿坡向叠加多 octave gullies，比单纯 height noise 更像真实侵蚀沟和排水纹。
+- ridge map 可以同时服务排水、植被、材质分层和调试视图。
+- 高度场 ray marching 只需要快速 `mapHeight()`，命中后再读取完整 packed 数据，可降低渲染成本。
+- Enter 键对比开关和 `SHOW_RIDGEMAP` / `SHOW_BUFFER` / `SHOW_NORMALS` 宏适合做教学拆分。
+
+### 局限
+
+- 当前没有本地样张，前端预览应使用 thumbnail，并标记为 visual-only。
+- 这是侵蚀近似滤镜，不是完整水力侵蚀模拟；没有水量、沉积物传输或迭代流场守恒。
+- `FractalNoise`、`SkyColor`、`PhaseMie` 等函数名容易触发误分类，索引时应以 `ErosionFilter()` 和 `Heightmap()` 为主线。
+- 参数很多，学习时应先固定一组默认值，再逐项观察 strength、gully weight、ridge rounding、crease rounding 和 cell scale。
+
+### 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是地形侵蚀算法演示，不是水体或星云类效果。Buffer A 生成高度图和侵蚀数据，Buffer B 生成补充噪声/detail texture，Image pass 读取两者做高度场 raymarch、材质、树、排水/ridge map、水面和调试视图。
+- 关键实现：`ErosionFilter` 是核心，基于 Phacelle Noise 叠加多层 faded gullies，并输出 height delta、slope delta、erosion magnitude 和 ridge map；`Heightmap` 把基础 FBM 高度场、侵蚀强度、gully weight、detail、ridge/crease rounding、onset、cell scale 等参数组合起来，最后用 `pack4` 把侵蚀偏移、ridge map、trees、debug 打包到 Buffer A。
+- 交互与演示：Enter 键可关闭侵蚀对比，Common 里还保留 `SHOW_RIDGEMAP`、`SHOW_BUFFER`、`SHOW_NORMALS` 等调试宏；相机默认绕地形自动运动，鼠标按下可控制 orbit 角度。
+- 学习价值：适合作为“程序地形后处理滤镜”的高价值样本。后续生成山谷、沟壑、排水纹、侵蚀地貌时，应优先索引它的多 octave gully、ridge map、packed data 和 height-field renderer 拆分。
+
+### 质量审计记录
 
 审计日期：2026-07-08
 
@@ -112,4 +116,3 @@ Advanced Terrain Erosion Filter 是一个程序地形侵蚀滤镜。它先用基
 技术标签保留“高度场追踪”“程序噪声 / FBM”“法线_阴影_AO”“PBR_BRDF”“键盘交互”“多 Pass 管线”“仅视觉预览”。移除 path tracing、volumetric rendering、space-energy、fractal-folding 和 optimization-code-golf 误判：`march()` 是高度场 ray marching，不是 Monte Carlo path tracing；`PhaseRayleigh` / `PhaseMie` 只服务天空背景；`FractalNoise` 是多 octave 噪声名称，不是 fractal folding；源码体量大也不是 code golf。
 
 教学定位：这是程序地形章节的高优先级案例。它最适合讲“从基础 heightmap 到侵蚀地貌”的中间层：不是物理水力侵蚀，而是用坡向、cellular/Phacelle noise、gully fade、ridge map 和 packed buffer 快速做出可控地貌。
-

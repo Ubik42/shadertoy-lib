@@ -11,44 +11,23 @@ render_sample: artifacts/render-samples/MldXWX-curtain_and_ball.png
 deep_status: reviewed_visual_and_code_cloth_gpgpu_point_raycast
 ```
 
-## 视觉判断
+## 简介
+
+一个多 buffer 布料物理实验。它在纹理中保存 128x64 布点的位置和速度，通过弹簧/阻尼/重力/风和球体碰撞逐帧更新，再用过采样体素式 raycast 把布点云渲染成一张被红球挤压的悬挂帘布。
+
+## 视觉理解
 
 截图是一个红褐色球体撞向或贴近一张悬挂布帘。布帘不是传统三角网格渲染，而像由密集小点/体素样本组成的柔性面，右侧布面被拉伸下垂，左上方有一根斜向横杆。画面证明了布料状态在本地能跑起来，但渲染风格仍偏实验性。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 四个 Buffer A-D 复制同一套布料模拟代码并串联使用，Image pass 负责渲染。模拟分辨率约 128x64 顶点，纹理里同一行区域存位置和速度：`getpos` 读位置，`getvel` 读速度。`edge` 对邻接点做弹簧约束和阻尼，`findnormal` 由左右/上下相邻位置叉乘求法线，`ballcollis` 把落入球半径内的布点推到球外并去掉朝球心的速度分量。
 
 `mainImage` 中的模拟 pass 每帧对每个布点读取旧位置/速度，应用弹簧、阻尼、重力、风和球体碰撞，顶部/边界点承担固定/约束作用。Image pass 的 `raytrace_curtain_background_rail` 没有直接画三角面，而是把线性过滤后的顶点位置当作过采样体素点，用 spatial tree 式步进在 1024x512 级别搜索离相机射线最近的布点，再与球体和背景合成。
 
-## 重写简介
-
-一个多 buffer 布料物理实验。它在纹理中保存 128x64 布点的位置和速度，通过弹簧/阻尼/重力/风和球体碰撞逐帧更新，再用过采样体素式 raycast 把布点云渲染成一张被红球挤压的悬挂帘布。
-
-## 可复用技巧
-
-- 位置和速度可以打包在同一 buffer 不同区域，适合做 Shadertoy GPGPU 粒子/布料模拟。
-- 弹簧约束只需要读邻近点，天然适合 fragment shader 并行更新。
-- 球体碰撞可以用“推回半径外 + 去掉法向速度”实现稳定的软体接触。
-- 以点/体素方式渲染布料，避免在 Shadertoy 中真正构建网格索引。
-
-## 局限
-
-- 渲染结果是点云/体素感布面，不是传统连续三角网格布料。
-- 多 buffer 串联对历史帧和线性过滤依赖强，离线截图需要足够 settle。
-- 代码实验性很强，若要做通用布料教程，建议拆出“模拟”和“点云 raycast”两篇文档。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括 Top 200 深读、复杂技术和 多 pass 反馈；需要把布料模拟和点云/体素式渲染分层记录。
-- Pass / 状态结构：Buffer A-D 复制同一套布料更新逻辑并串联，相当于一帧内多次 relaxation/update。纹理中前半区域存 `getpos()` 位置，偏移 `SIZX` 后存 `getvel()` 速度；Image 读取最终 buffer 和一张 texture，做布帘、球、背景和横杆渲染。
-- 核心算法：`edge()` 对一阶/二阶邻居施加弹簧约束和阻尼，`findnormal()` 用相邻点叉乘估计法线，`ballcollis()` 把进入球半径的布点推回表面并去掉法向速度；每步还叠加 gravity、wind 和边界固定。Image 的 `raytrace_curtain_background_rail()` 用分层搜索找离射线最近的布点，把 128x64 布点渲染成 1024x512 体素感布面。
-- 资源判断：没有模型、视频、musicstream、sound、volume 或 keyboard；一张 texture 主要用于布料/背景着色。物理状态全部来自反馈 buffer。
-- 当前预览状态：需要多帧 settle 后才体现球体压布和下垂；单帧截图可看默认构型，但不能代表碰撞时间过程。
-- 知识库用途：适合作为“Shadertoy cloth GPGPU”“位置/速度打包纹理”“弹簧布料 + 球碰撞”“无网格点云 raycast 布料”的案例。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交。难度 5，定位：进阶样本。
 
@@ -77,7 +56,32 @@ deep_status: reviewed_visual_and_code_cloth_gpgpu_point_raycast
 - 做布面重建方法面板。点云、体素厚度、近邻插值、线框网格四种渲染并排，明确模拟状态与可视表面是两层可替换模块。
 - 前端展示建议：提供 state texture decoder、spring error heatmap、collision debug、buffer relaxation timeline、rendering mode compare 和 settle-frame 提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 位置和速度可以打包在同一 buffer 不同区域，适合做 Shadertoy GPGPU 粒子/布料模拟。
+- 弹簧约束只需要读邻近点，天然适合 fragment shader 并行更新。
+- 球体碰撞可以用“推回半径外 + 去掉法向速度”实现稳定的软体接触。
+- 以点/体素方式渲染布料，避免在 Shadertoy 中真正构建网格索引。
+
+### 局限
+
+- 渲染结果是点云/体素感布面，不是传统连续三角网格布料。
+- 多 buffer 串联对历史帧和线性过滤依赖强，离线截图需要足够 settle。
+- 代码实验性很强，若要做通用布料教程，建议拆出“模拟”和“点云 raycast”两篇文档。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括 Top 200 深读、复杂技术和 多 pass 反馈；需要把布料模拟和点云/体素式渲染分层记录。
+- Pass / 状态结构：Buffer A-D 复制同一套布料更新逻辑并串联，相当于一帧内多次 relaxation/update。纹理中前半区域存 `getpos()` 位置，偏移 `SIZX` 后存 `getvel()` 速度；Image 读取最终 buffer 和一张 texture，做布帘、球、背景和横杆渲染。
+- 核心算法：`edge()` 对一阶/二阶邻居施加弹簧约束和阻尼，`findnormal()` 用相邻点叉乘估计法线，`ballcollis()` 把进入球半径的布点推回表面并去掉法向速度；每步还叠加 gravity、wind 和边界固定。Image 的 `raytrace_curtain_background_rail()` 用分层搜索找离射线最近的布点，把 128x64 布点渲染成 1024x512 体素感布面。
+- 资源判断：没有模型、视频、musicstream、sound、volume 或 keyboard；一张 texture 主要用于布料/背景着色。物理状态全部来自反馈 buffer。
+- 当前预览状态：需要多帧 settle 后才体现球体压布和下垂；单帧截图可看默认构型，但不能代表碰撞时间过程。
+- 知识库用途：适合作为“Shadertoy cloth GPGPU”“位置/速度打包纹理”“弹簧布料 + 球碰撞”“无网格点云 raycast 布料”的案例。
+
+### 质量审计记录
 
 - 审计日期：2026-07-08
 - 审计结论：本条目已完成视觉、源码与教学质量审计，可作为“纹理状态布料模拟 + 无网格点云/raycast 渲染”的高阶 GPGPU 案例进入教学手册。

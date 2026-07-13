@@ -10,43 +10,23 @@ render_sample: artifacts/render-samples/XdtfzX-vt220_coding_at_night_edition.png
 deep_status: reviewed_visual_and_code_vt220_crt_terminal_dark_preview
 ```
 
-## 视觉判断
+## 简介
+
+一个复古 VT220 夜间编码 shader。它先在缓冲里生成字符屏幕和动态内容，再在 Image pass 中把屏幕贴到弯曲 CRT 表面，并叠加外壳、反射、边缘和暗光，形成老式终端的实体感。
+
+## 视觉理解
 
 本地截图能看出复古 CRT/VT220 终端的外壳和深色屏幕，但当前帧内容偏暗，文字不明显。整体目标是夜间编码氛围：暗环境里的老式终端、曲面屏幕、微弱反射和绿色/冷色屏幕光。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是一个终端怀旧场景。Buffer B 负责生成屏幕内容：`vt220Font`、`textLines` 和 `somePlasma` 一类函数把字符、文本行和背景动态写到纹理里。Image pass 再把这张屏幕内容贴到一个曲面 CRT 表面上。
 
 Image 里 `CurvedSurface` 和 `crtCurve` 负责屏幕弯曲，后续分层处理屏幕玻璃、边框、机身外壳、反光和 glow。它不是简单的 2D 文本 shader，而是先做终端内容，再通过几何/光学层把内容“装进”一台老显示器。
 
-## 重写简介
-
-一个复古 VT220 夜间编码 shader。它先在缓冲里生成字符屏幕和动态内容，再在 Image pass 中把屏幕贴到弯曲 CRT 表面，并叠加外壳、反射、边缘和暗光，形成老式终端的实体感。
-
-## 可复用技巧
-
-- 文字内容和显示器外观应拆成不同 pass，便于分别控制排版与材质。
-- CRT 质感可由曲面坐标、屏幕边缘衰减、反射和轻微 glow 组合。
-- 自定义 bitmap font 函数能在无字体资源的 shader 中生成终端文本。
-- 低亮度场景要在本地预览时多采样不同时间点，避免误判为空画面。
-
-## 局限
-
-- 当前本地截图内容偏暗，文档对屏幕文字的判断主要来自源码结构。
-- 作品围绕固定终端构图，不是通用终端模拟器。
-- 字体和文本布局硬编码，扩展内容需要改 GLSL。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括 `reviewed_code_preview_limited`、多 pass feedback 和 Top 200 复古终端/CRT 技术价值；预览偏暗，需要补足屏幕内容层和外壳层关系。
-- Pass / 状态结构：Common 只提供少量常量；Buffer B 生成屏幕内容，`somePlasma` 做背景动态，`textLines` 决定行内容，`vt220Font` 把字符渲染成 phosphor 颜色；Image 读取 Buffer B，`CurvedSurface`/`crtCurve` 分别处理 content、screen 和 enclosure 三层 UV，再叠加玻璃反射、外壳、屏幕 glow、mip blur 和最终终端实体感。
-- 资源判断：没有模型、图片或音频资源；终端外壳、曲面屏幕、字体和代码文本全部由程序生成。唯一外部状态是 Buffer B 作为屏幕内容贴图。
-- 预览边界：截图偏暗不是空画面；文字和 glow 可能需要不同时间点、曝光或更高分辨率才能清楚。
-- 调试建议：增加固定时间抽帧和局部裁切，分别导出 Buffer B 终端内容、Image CRT 曲面合成；知识库拆“bitmap font 屏幕 pass”“CRT 曲面 UV”“暗场玻璃反射/磷光 glow”条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：参考样本。
 
@@ -71,7 +51,31 @@ Image 里 `CurvedSurface` 和 `crtCurve` 负责屏幕弯曲，后续分层处理
 - 第七阶段整理 pass 职责。文档中明确 Buffer B 负责内容纹理，Image 负责显示设备材质；内容 pass 的文字可读性不应依赖 CRT 外壳调色补救。
 - 第八阶段写应用边界。它是复古 CRT/终端实体场景，不是交互输入系统；适合学习 bitmap font、内容纹理、曲面玻璃、暗场磷光和显示器材质分离。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 文字内容和显示器外观应拆成不同 pass，便于分别控制排版与材质。
+- CRT 质感可由曲面坐标、屏幕边缘衰减、反射和轻微 glow 组合。
+- 自定义 bitmap font 函数能在无字体资源的 shader 中生成终端文本。
+- 低亮度场景要在本地预览时多采样不同时间点，避免误判为空画面。
+
+### 局限
+
+- 当前本地截图内容偏暗，文档对屏幕文字的判断主要来自源码结构。
+- 作品围绕固定终端构图，不是通用终端模拟器。
+- 字体和文本布局硬编码，扩展内容需要改 GLSL。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括 `reviewed_code_preview_limited`、多 pass feedback 和 Top 200 复古终端/CRT 技术价值；预览偏暗，需要补足屏幕内容层和外壳层关系。
+- Pass / 状态结构：Common 只提供少量常量；Buffer B 生成屏幕内容，`somePlasma` 做背景动态，`textLines` 决定行内容，`vt220Font` 把字符渲染成 phosphor 颜色；Image 读取 Buffer B，`CurvedSurface`/`crtCurve` 分别处理 content、screen 和 enclosure 三层 UV，再叠加玻璃反射、外壳、屏幕 glow、mip blur 和最终终端实体感。
+- 资源判断：没有模型、图片或音频资源；终端外壳、曲面屏幕、字体和代码文本全部由程序生成。唯一外部状态是 Buffer B 作为屏幕内容贴图。
+- 预览边界：截图偏暗不是空画面；文字和 glow 可能需要不同时间点、曝光或更高分辨率才能清楚。
+- 调试建议：增加固定时间抽帧和局部裁切，分别导出 Buffer B 终端内容、Image CRT 曲面合成；知识库拆“bitmap font 屏幕 pass”“CRT 曲面 UV”“暗场玻璃反射/磷光 glow”条目。
+
+### 质量审计记录
 
 复查日期：2026-07-08
 

@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_video_fractal_spaceship
 ```
 
-## 视觉判断
+## 简介
+
+一个 video texture 驱动的分形飞船 raymarch shader。几何来自 Amazing Surface 类迭代和周期折叠，视频不是模型资源，而是被采样到屏幕和表面发光纹理中。
+
+## 视觉理解
 
 画面像在一艘超现实分形飞船内部飞行：暗色金属结构、重复通道、强烈高光和局部屏幕/灯带组成狭窄空间。缩略图右上有彩色条纹和视频纹理参与，整体是 deliberately surreal 的 raymarch 场景。
 
 原始描述是 “Amazing Surface fractal in space + Britney Spears. Kind of surreal mess. Mouse enabled.” 原始标签包括：raymarching, fractal。它不是模型资产场景，几何主体是程序化分形。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass，输入为一个 webm video。核心距离函数 `de()` 先把 z 方向做周期折叠，再对 `formula()` 进行 8 次 amazing-surface 风格迭代，得到分形船体距离；`screen()` 额外放入两块薄屏幕 SDF，并通过 `hid` 标记命中的是否是屏幕。
 
@@ -31,38 +37,13 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 0:video mirrored webm | - |
 
-## 重写简介
-
-一个 video texture 驱动的分形飞船 raymarch shader。几何来自 Amazing Surface 类迭代和周期折叠，视频不是模型资源，而是被采样到屏幕和表面发光纹理中。
-
-## 可复用技巧
-
-- 分形通道可以用 `mod` 周期折叠 z 轴，制造无限飞船/隧道感。
-- 用 `hid` 这类命中类别标记区分屏幕和船体，方便在同一 raymarch 中走不同材质。
-- 视频纹理可作为动态屏幕内容，也可低强度混入发光条纹，增加“活的”表面细节。
-- 自动路径 `path()` + 鼠标旋转适合飞行类 fractal scene 的默认体验。
-
-## 局限
-
-- 视觉依赖本地 webm 视频输入；缺视频时屏幕和发光纹理会明显失真。
-- 分形结构和视频内容强绑定，复用时要注意视频素材授权和语义风险。
-- 这是风格化 surreal 场景，不能当作真实 spaceship 建模或物理材质参考。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 在本地 viewer 验证 video texture 播放、循环和采样坐标是否正常。
 - 与其他 video/media shader 统一记录“视频作为动态材质”的检索标签。
 - 可补一张屏幕命中 `hid` 分支和普通船体分支的材质流程说明。
 
-## 二次复查记录
-
-这条的教学位置应是“分形 raymarch + 动态媒体材质”。它不是传统飞船模型，也不是单纯把视频铺满屏幕；几何主体来自 Amazing Surface 类 `formula()` 反复迭代，`de()` 对 z 方向做周期折叠后构造出无限延伸的分形船体/通道。视频输入只是在命中屏幕和表面发光纹理时被采样，因此它应被标成 video texture material，而不是模型资源案例。
-
-`hid` 是这条里很实用的架构点。`de()` 返回 `vec2(distance, hitId)`，当距离接近 `screen()` 的薄屏幕 SDF 时把 `hid` 置为 1；后续 `light()` 根据这个标记走两套材质分支。屏幕分支高亮、增强 specular，并用视频坐标采样；船体分支使用 `colorize()` 的 orbit trap 结果和低强度视频条纹。这是学习“一个 raymarch 场景里如何区分材质类别”的好例子。
-
-相机部分也值得单独讲。`path()` 定义飞行路线，`move()` 根据前方路径点构造方向，再把鼠标旋转叠到默认飞行上。教学时可以先关闭视频采样，只看分形体和 `hid` 材质差异；再打开视频，观察动态素材如何给屏幕和船体带来叙事性。复用风险主要来自视频内容和授权，也来自这种 surreal 语义和原素材强绑定。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：纹理、Cubemap、视频与外部媒体、星空、星云、行星与宇宙尺度、大型场景组织、材质 ID、模块化与镜头。难度 4，定位：核心样本。
 
@@ -89,7 +70,7 @@ Pass 结构如下：
 - 记录一份动态媒体材质检查表：资源是否本地化、循环方式、采样坐标、授权、缺失 fallback 和是否进入训练/复用范围。视频是动态材质资源，不是模型资源，复用风险主要在素材语义和授权。
 - 文档中把它归为 Amazing Surface 分形飞船 + video texture 材质。不要把视频说成模型资源；几何来自 raymarch 分形和 SDF 屏幕，视频只驱动屏幕内容与表面条纹。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 fractal-spaceship geometry viewer。显示 z 周期折叠、Amazing Surface `formula()` 迭代次数、distance estimate、orbit trap 颜色和无限通道结构。
 - 做 hit-id material inspector。单独输出 `screen()` 薄屏幕 SDF、船体距离、`hid` 命中类别、屏幕材质分支和非屏幕船体材质分支。
@@ -97,7 +78,30 @@ Pass 结构如下：
 - 做 flythrough-camera debug。显示 `path()`、`move()`、前方路径点、自动飞行方向、鼠标旋转叠加和相机速度对可读性的影响。
 - 前端展示建议：提供 fractal DE/orbit trap split、screen hit-id overlay、video texture monitor、fallback texture switch、path/mouse camera viewer、material branch diagram、media-license warning 和“分形飞船动态材质非模型资源场景”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 分形通道可以用 `mod` 周期折叠 z 轴，制造无限飞船/隧道感。
+- 用 `hid` 这类命中类别标记区分屏幕和船体，方便在同一 raymarch 中走不同材质。
+- 视频纹理可作为动态屏幕内容，也可低强度混入发光条纹，增加“活的”表面细节。
+- 自动路径 `path()` + 鼠标旋转适合飞行类 fractal scene 的默认体验。
+
+### 局限
+
+- 视觉依赖本地 webm 视频输入；缺视频时屏幕和发光纹理会明显失真。
+- 分形结构和视频内容强绑定，复用时要注意视频素材授权和语义风险。
+- 这是风格化 surreal 场景，不能当作真实 spaceship 建模或物理材质参考。
+
+### 二次复查记录
+
+这条的教学位置应是“分形 raymarch + 动态媒体材质”。它不是传统飞船模型，也不是单纯把视频铺满屏幕；几何主体来自 Amazing Surface 类 `formula()` 反复迭代，`de()` 对 z 方向做周期折叠后构造出无限延伸的分形船体/通道。视频输入只是在命中屏幕和表面发光纹理时被采样，因此它应被标成 video texture material，而不是模型资源案例。
+
+`hid` 是这条里很实用的架构点。`de()` 返回 `vec2(distance, hitId)`，当距离接近 `screen()` 的薄屏幕 SDF 时把 `hid` 置为 1；后续 `light()` 根据这个标记走两套材质分支。屏幕分支高亮、增强 specular，并用视频坐标采样；船体分支使用 `colorize()` 的 orbit trap 结果和低强度视频条纹。这是学习“一个 raymarch 场景里如何区分材质类别”的好例子。
+
+相机部分也值得单独讲。`path()` 定义飞行路线，`move()` 根据前方路径点构造方向，再把鼠标旋转叠到默认飞行上。教学时可以先关闭视频采样，只看分形体和 `hid` 材质差异；再打开视频，观察动态素材如何给屏幕和船体带来叙事性。复用风险主要来自视频内容和授权，也来自这种 surreal 语义和原素材强绑定。
+
+### 质量审计记录
 
 审计结论：这是 Amazing Surface 风格分形飞船 raymarch 与 video texture 材质结合的案例，源码和视频素材授权都需单独确认。它应放在 geometry.space-repetition-folding / fractal spaceship material 节点，并与动态媒体材质章节交叉引用。
 

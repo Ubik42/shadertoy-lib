@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T12:10:01.334Z",
+  "generated_at": "2026-07-13T12:41:58.279Z",
   "source": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "shader_index": "curation/02-知识系统/机器索引/shader-index.json",
@@ -18,8 +18,8 @@
     "deep_reviewed": 1000,
     "structured_draft": 0,
     "generated_or_unknown": 0,
-    "second_pass_reviewed": 1000,
-    "second_pass_candidates": 739,
+    "second_pass_reviewed": 916,
+    "second_pass_candidates": 818,
     "source_available": 1000,
     "render_available": 663,
     "complete_preview": 914,

@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.png
 deep_status: reviewed_visual_and_code_shader_dungeon_game_preview_gap
 ```
 
-## 视觉判断
+## 简介
+
+这是一个完整的 shader 回合制地牢游戏。它把游戏状态编码进反馈 buffer 的少量 texel，用 Buffer A 更新规则和敌人回合，用 Buffer B 保存可变化地图，用 Buffer C/D 绘制背景和前景 sprite，最后在 Image pass 合成 fog-of-war、血条、经验、钥匙和日志。它的亮点不是某一个渲染公式，而是把“状态机、地图、AI、sprite、UI”压进 Shadertoy 多 pass 体系。
+
+## 视觉理解
 
 缩略图是一个俯视角像素地牢：暗色石砖、墙、门、水洼、尸体或骷髅细节、宝箱/道具，以及围绕玩家的小范围亮区。画面外圈被黑暗吞掉，有明显 fog-of-war / 手电筒式可见范围。顶部有红色生命条和状态 UI，整体气质接近极简 Pixel Dungeon：信息密度不高，但每个 tile 都有玩法含义。
 
 本地自动截图只显示黑色主体、顶部红条和小数字，说明当前预览没有完整进入交互地牢状态。源码证明它不是静态像素画，而是一个完整回合制小游戏：方向键移动，撞敌攻击，踩陷阱受伤，拿钥匙和食物，敌人按回合追踪，日志显示伤害、治疗和经验反馈。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这个 shader 的设计非常像一台用 fragment shader 搭出来的小型游戏机。四个 buffer 分别承担游戏状态、地图、背景 sprite、前景 sprite，Image pass 做最终合成和 UI。
 
@@ -31,11 +37,7 @@ Buffer C 绘制背景世界，包括地板、土、水、木头、墙、门、�
 
 Image pass 负责最终可读性。它读取 Buffer A 的状态、Buffer B 的地图、Buffer C/D 的 sprite 层，再画圆形可见范围、暗角、敌人血条、玩家 HP/XP 条、钥匙数量、文字和战斗日志。字体/小图块来自外部 PNG；Buffer D 还声明了 musicstream 输入，但音乐不是游戏几何或视觉主体。
 
-## 重写简介
-
-这是一个完整的 shader 回合制地牢游戏。它把游戏状态编码进反馈 buffer 的少量 texel，用 Buffer A 更新规则和敌人回合，用 Buffer B 保存可变化地图，用 Buffer C/D 绘制背景和前景 sprite，最后在 Image pass 合成 fog-of-war、血条、经验、钥匙和日志。它的亮点不是某一个渲染公式，而是把“状态机、地图、AI、sprite、UI”压进 Shadertoy 多 pass 体系。
-
-## 教学拆解
+### 教学拆解
 
 ### 1. 为什么回合制适合 shader 游戏
 
@@ -61,32 +63,7 @@ Buffer B 的地图既有 tile，也有 item。Buffer A 决定玩家做了什么�
 
 许多 shader 小游戏只展示运动，不解释状态变化；这个作品用文字日志、伤害数字、HP/XP 条让玩家理解规则。伤害、治疗、升级、经验都能通过 UI 反馈出来，说明它已经接近完整游戏原型。对教学手册来说，这可以放在“shader UI 与状态反馈”章节，而不是只当像素艺术样本。
 
-## 可复用技巧
-
-- 用 feedback buffer 的固定 texel 保存 `GameState`，可以在纯 shader 中实现存档式状态机。
-- 回合制规则比连续物理更适合 Shadertoy，因为每次输入只修改有限字段。
-- 地图数据和 sprite 渲染分离，可以让 tile 既是玩法数据又能被不同绘制层复用。
-- 背景 sprite、前景 sprite、UI 合成分 pass 后，复杂小游戏仍然能保持结构清晰。
-- 文字、血条、经验条和日志是 shader 游戏可玩性的关键，不应只关注画面主体。
-- 交互预览需要注入键盘输入并录制多帧，静态首帧通常无法展示游戏内容。
-
-## 局限
-
-- 本地自动预览还没复现完整可玩画面，需要键盘输入、feedback warm-up 和正确音乐/纹理输入。
-- 它借鉴 Pixel Dungeon 的玩法和视觉语言，教学中应强调机制学习，不应把它当作完全原创商业素材。
-- 大量状态被手工编码到 texel，扩展实体数量或规则会快速增加维护成本。
-- musicstream 只影响音频体验，当前知识库可先把视觉/玩法结构讲清楚，再补声音路径。
-
-## 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：多 pass feedback、keyboard、musicstream 和自动截图失败；源码完整度高，适合做 shader 游戏状态机专题。
-- Pass / 状态结构：Buffer A 保存并更新 GameState；Buffer B 生成和更新地图；Buffer C 绘制背景 tile / item；Buffer D 绘制玩家和敌人；Image 合成 fog-of-war、血条、XP、钥匙、文字和日志。
-- 资源判断：没有模型资源；外部 PNG 是字体/小图块纹理，musicstream 是声音输入，不是视觉主体。
-- 预览边界：需要方向键输入和多帧运行才会呈现完整地牢玩法；自动截图只看首屏容易误判。
-- 教学定位：放入“shader 小游戏 / 状态纹理 / 回合制规则 / 像素 sprite 分层 / UI 反馈”章节。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、音频、鼠标、键盘与交互控制。难度 5，定位：综合案例。
 
@@ -112,7 +89,34 @@ Buffer B 的地图既有 tile，也有 item。Buffer A 决定玩家做了什么�
 - 第七阶段做运行复现流程。记录从初始化黑场到可玩状态需要的帧数、按键输入、feedback warm-up 和资源纹理，解释为什么单帧预览可能只看到黑场或 UI 一角。
 - 第八阶段写运行边界。前端复现需要键盘输入、feedback warm-up 和纹理输入；musicstream 只影响声音体验，核心学习是 shader 游戏状态机和 tile/sprite 分层。改玩法先改 Buffer A 规则，改画风再改 C/D/Image。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用 feedback buffer 的固定 texel 保存 `GameState`，可以在纯 shader 中实现存档式状态机。
+- 回合制规则比连续物理更适合 Shadertoy，因为每次输入只修改有限字段。
+- 地图数据和 sprite 渲染分离，可以让 tile 既是玩法数据又能被不同绘制层复用。
+- 背景 sprite、前景 sprite、UI 合成分 pass 后，复杂小游戏仍然能保持结构清晰。
+- 文字、血条、经验条和日志是 shader 游戏可玩性的关键，不应只关注画面主体。
+- 交互预览需要注入键盘输入并录制多帧，静态首帧通常无法展示游戏内容。
+
+### 局限
+
+- 本地自动预览还没复现完整可玩画面，需要键盘输入、feedback warm-up 和正确音乐/纹理输入。
+- 它借鉴 Pixel Dungeon 的玩法和视觉语言，教学中应强调机制学习，不应把它当作完全原创商业素材。
+- 大量状态被手工编码到 texel，扩展实体数量或规则会快速增加维护成本。
+- musicstream 只影响音频体验，当前知识库可先把视觉/玩法结构讲清楚，再补声音路径。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：多 pass feedback、keyboard、musicstream 和自动截图失败；源码完整度高，适合做 shader 游戏状态机专题。
+- Pass / 状态结构：Buffer A 保存并更新 GameState；Buffer B 生成和更新地图；Buffer C 绘制背景 tile / item；Buffer D 绘制玩家和敌人；Image 合成 fog-of-war、血条、XP、钥匙、文字和日志。
+- 资源判断：没有模型资源；外部 PNG 是字体/小图块纹理，musicstream 是声音输入，不是视觉主体。
+- 预览边界：需要方向键输入和多帧运行才会呈现完整地牢玩法；自动截图只看首屏容易误判。
+- 教学定位：放入“shader 小游戏 / 状态纹理 / 回合制规则 / 像素 sprite 分层 / UI 反馈”章节。
+
+### 质量审计记录
 
 本条不应按“像素风图片”学习，而应作为 shader 游戏工程样本处理。截图只露出红色 HP 条和黑场，是本地预览没有完成键盘输入、feedback warm-up 和地牢状态推进导致的运行差异；源码已经能确认它包含地图、角色、敌人、道具、日志和 fog-of-war 的完整玩法闭环。
 

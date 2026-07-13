@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/mtlBzX-Radiance_Cascades.png
 deep_status: reviewed_visual_and_code_radiance_cascades_gi
 ```
 
-## 视觉判断
+## 简介
+
+这是一个把 Radiance Cascades 论文思路压进 Shadertoy 的交互式 2D 全局光照系统。它用 Buffer A/B 把鼠标笔刷变成 signed distance + emissivity 的可编辑场景，用 Cube A 把多层级、多方向 radiance interval 打包进 cubemap 并逐层合并，用 Image 从 cascade 0 插值得到屏幕 fluence。它的学习价值在于“算法数据结构如何映射到 Shadertoy pass 和纹理存储”，不是某个单独的光照公式。
+
+## 视觉理解
 
 缩略图是一张 2D 全局光照交互 demo：粗黑线是遮挡墙，彩色手绘线是发光笔刷，背景出现红、绿、蓝、紫、黄的柔和光晕，并且会被黑色遮挡线切断或绕开。它的重点不是几何复杂度，而是“发光线段、遮挡 SDF、方向辐射合并、低频漫反射”的关系。画面像一个可以随手涂光源和墙体的 2D 光照实验台。
 
 本地自动截图是黑屏，原因不在视觉内容本身，而在 Shadertoy 运行链路：它需要 Buffer A/B 的交互绘制状态、keyboard 切换、cubemap feedback，以及多帧 cascade 合并。源码还提供了无鼠标时的自动 mouse fallback，但离线 renderer 必须正确跑过这些 buffer 和 cubemap 历史，单帧黑屏不能代表算法失败。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 Radiance Cascades 的 2D Shadertoy 移植。算法目标是避免每个像素重新发射大量长距离光线，而是把辐射按空间和方向分层缓存：低层空间分辨率高、方向少、距离近；高层空间分辨率低、方向多、距离远。最终 Image 只从 cascade 0 插值出 fluence。
 
@@ -33,11 +39,7 @@ Cube A 是 GI 核心。`mainCubemap` 先把当前 cubemap texel 转换成一维 
 
 Image pass 只做最终可视化。它根据屏幕像素映射到 cascade 0 的空间格点，取四邻域 `S0..S3` 插值出 `fluence`，再乘 `2*pi`。为了修复低分辨率 cascade 对线条边缘的模糊，它又调用 `sampleDrawing` 叠加原始 SDF/emissivity，最后用 `1 - 1 / (1 + fluence)^2.5` 做简单 tonemap。
 
-## 重写简介
-
-这是一个把 Radiance Cascades 论文思路压进 Shadertoy 的交互式 2D 全局光照系统。它用 Buffer A/B 把鼠标笔刷变成 signed distance + emissivity 的可编辑场景，用 Cube A 把多层级、多方向 radiance interval 打包进 cubemap 并逐层合并，用 Image 从 cascade 0 插值得到屏幕 fluence。它的学习价值在于“算法数据结构如何映射到 Shadertoy pass 和纹理存储”，不是某个单独的光照公式。
-
-## 教学拆解
+### 教学拆解
 
 ### 1. Radiance Cascades 解决什么问题
 
@@ -63,31 +65,7 @@ Buffer B 的 SDF 让 raymarch 非常直接：沿 ray 走时，每一步读取 si
 
 方向区间和空间格点都是有限分辨率。非常小、非常亮的点光源落在某些方向 interval 里时，插值和层级合并会出现振铃或条纹。这个 demo 的线状彩色光源更稳定，因为它们在空间和方向上都有一定宽度。
 
-## 可复用技巧
-
-- 用 cubemap 线性化结构化数据，可以在 Shadertoy 中模拟多层 cache。
-- 把交互输入拆为 lazy brush 和 SDF drawing，能让绘制、遮挡、发光都稳定。
-- Radiance Cascades 文档必须画清楚空间分辨率、方向分辨率和距离区间，否则调试会非常困难。
-- `visibility` 与 radiance 一起存储，可以表达“当前没命中，但远处仍可贡献光”。
-- 最终 Image 只取 cascade 0 插值，再叠加高分辨率 SDF 边缘，是很实用的低频/高频分离。
-
-## 局限
-
-- 当前本地截图黑屏，需要正确支持 cubemap feedback、keyboard、自动鼠标和多帧 cascade settle。
-- 这是 2D GI demo，不是 3D 生产级全局光照系统。
-- 小点光会有 ringing artifact，方向/空间离散化仍然会留下误差。
-- Shadertoy 版有多帧 temporal lag，不能直接代表论文算法在正常 compute pipeline 中的延迟表现。
-
-## 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：Radiance Cascades 属于现代实时 GI 重点算法；本地黑屏但源码结构完整，适合独立教学章节。
-- Pass / 状态结构：Common 定义 cascade 布局和 `cascadeFetch`；Buffer A 平滑鼠标；Buffer B 存 SDF + emissivity；Cube A 计算 radiance interval 并与上层 cascade / sky 合并；Image 插值 cascade 0 fluence。
-- 资源判断：无模型资源；cubemap 是 radiance cache，不是视觉资产。
-- 预览边界：需要多帧 cubemap feedback 和初始化 drawing；离线单帧不可信。
-- 教学定位：放入“实时全局光照 / Radiance Cascades / 结构化纹理存储 / 交互 SDF 光源”章节。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积。辅助关联：法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、Shader 内应用、小游戏、GUI 与文字系统。难度 5，定位：参考样本。
 
@@ -112,7 +90,7 @@ Buffer B 的 SDF 让 raymarch 非常直接：沿 ray 走时，每一步读取 si
 - 第八阶段做性能账本。列出每层 cascade 的 texel 数、方向数、ray 段数、cubemap face 占用和 pass 间依赖，解释为什么它更像“把 GI 数据结构塞进 Shadertoy”而不是普通后处理。
 - 第九阶段写 GI 边界。记录小点光 ringing、temporal lag、cubemap feedback 初始化和 2D 限制，避免把 Shadertoy demo 当成完整 3D 生产 GI。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 推荐学习定位：这是现代实时 GI 数据结构移植案例，应作为独立 Radiance Cascades 专题，而不是普通光照后处理。
 - 前端首屏应放数据流图：Buffer A lazy brush，Buffer B SDF/emissivity，Cube A radiance interval cache，Image cascade 0 fluence。
@@ -120,7 +98,33 @@ Buffer B 的 SDF 让 raymarch 非常直接：沿 ray 走时，每一步读取 si
 - 预览边界：当前本地黑屏来自多帧 cubemap feedback、keyboard/mouse 和 settle 条件；页面应以算法结构和调试图为主，单帧截图不作为判断。
 - 前端展示建议：做成“Radiance Cascades 2D GI 实验页”，提供交互画笔、cascade inspector、temporal lag 说明和 ringing 测试场景。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用 cubemap 线性化结构化数据，可以在 Shadertoy 中模拟多层 cache。
+- 把交互输入拆为 lazy brush 和 SDF drawing，能让绘制、遮挡、发光都稳定。
+- Radiance Cascades 文档必须画清楚空间分辨率、方向分辨率和距离区间，否则调试会非常困难。
+- `visibility` 与 radiance 一起存储，可以表达“当前没命中，但远处仍可贡献光”。
+- 最终 Image 只取 cascade 0 插值，再叠加高分辨率 SDF 边缘，是很实用的低频/高频分离。
+
+### 局限
+
+- 当前本地截图黑屏，需要正确支持 cubemap feedback、keyboard、自动鼠标和多帧 cascade settle。
+- 这是 2D GI demo，不是 3D 生产级全局光照系统。
+- 小点光会有 ringing artifact，方向/空间离散化仍然会留下误差。
+- Shadertoy 版有多帧 temporal lag，不能直接代表论文算法在正常 compute pipeline 中的延迟表现。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：Radiance Cascades 属于现代实时 GI 重点算法；本地黑屏但源码结构完整，适合独立教学章节。
+- Pass / 状态结构：Common 定义 cascade 布局和 `cascadeFetch`；Buffer A 平滑鼠标；Buffer B 存 SDF + emissivity；Cube A 计算 radiance interval 并与上层 cascade / sky 合并；Image 插值 cascade 0 fluence。
+- 资源判断：无模型资源；cubemap 是 radiance cache，不是视觉资产。
+- 预览边界：需要多帧 cubemap feedback 和初始化 drawing；离线单帧不可信。
+- 教学定位：放入“实时全局光照 / Radiance Cascades / 结构化纹理存储 / 交互 SDF 光源”章节。
+
+### 质量审计记录
 
 审计结论：这篇应归入 interactive 2D GI system / Radiance Cascades data-structure mapping / cubemap-backed radiance cache。它是现代实时 GI 算法移植案例，重点在 cascade 布局和 Shadertoy 存储约束。
 

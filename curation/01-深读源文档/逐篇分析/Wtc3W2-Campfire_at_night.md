@@ -11,44 +11,80 @@ render_sample: artifacts/render-samples/Wtc3W2-Campfire_at_night.png
 deep_status: reviewed_visual_and_code_volumetric_campfire_taa_bloom
 ```
 
-## 视觉判断
-
-截图是一处夜间篝火：画面中央是堆叠的木柴、煤炭和火舌，周围有石块围成的火坑。火焰不是单纯的贴图，而是带有体积感的橙黄色发光介质，近处木柴被暖光照亮，远处地面逐渐沉入黑暗。
-
-## 代码理解
-
-这个 shader 的主体在 Buffer A，Image pass 主要做最后的显示和积累。场景几何由多个 SDF 组合：`fCampfireLogs` 负责木柴，`fCampfireRocks` 负责火坑石块，`fCoals` 做煤炭和火源，`fSDF` 汇总整个距离场。木柴不是一个个手建模型，而是用一组局部变换和圆柱/扰动 SDF 生成。
-
-火焰的关键不是透明贴图，而是 `displacementFire` 和体积积分。代码在重复空间里用椭球洞、噪声位移和 smooth boolean 修改火焰形状，再通过 `computeVolumetricTransmittance` 与 `computeVolumetricLighting` 在 raymarch 过程中累积吸收、发光和阴影。`march` 同时处理实体 SDF 与体积介质，因此火焰可以照亮木柴、被石块遮挡，也能形成柔和的厚度。
-
-## 重写简介
+## 简介
 
 一个高完成度的夜间篝火 shader。它用 SDF 生成木柴、火坑石块和煤炭，用重复空间与噪声扰动塑造火焰体积，再在 raymarch 中同时积分实体表面和发光介质，配合 TAA、bloom 和区域光形成真实的夜间火光。
 
-## 可复用技巧
+## 视觉理解
 
-- 火焰可以看成有密度的发光体积，而不是屏幕空间粒子。
-- 木柴、石块这类自然物体适合用少量 SDF primitive 加随机局部变换生成。
-- 体积光照和实体 SDF 共用 march 流程，可以让火焰自然投光和被遮挡。
-- 对长时间动画可以在材质或火焰强度中加入生命期参数，例如这个作品里的火会随时间燃尽。
+截图是一处夜间篝火：画面中央是堆叠的木柴、煤炭和火舌，周围有石块围成的火坑。火焰不是单纯的贴图，而是带有体积感的橙黄色发光介质，近处木柴被暖光照亮，远处地面逐渐沉入黑暗。
 
-## 局限
+## 代码理解与教学拆解
 
-- 体积积分和多次 SDF 查询成本较高，适合作为离线/展示型 shader。
-- 场景围绕固定火坑构图，不是通用火焰模拟器。
-- 真实感主要来自手调的 SDF、噪声和光照参数，迁移到其他尺度需要重新调参。
+### Pass 与数据流
 
-## 二次复查记录
+这不是“一个 Image pass 画出篝火”的作品，而是一条两段式渲染管线：
 
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括 Top 200 深读、复杂技术和 多 pass 反馈；需要把体积火焰、TAA 和 bloom 链路单独固定到索引里。
-- Pass / 状态结构：Common 保存相机、SDF 工具和共享常量。Buffer A 是主渲染与 TAA feedback，读取木纹/噪声 texture、rock/ground texture、cubemap 和自身历史帧；Image pass 读取 Buffer A，用多 mip 采样叠 bloom 后输出。
-- 核心算法：`fCampfireLogs()`、`fCampfireRocks()`、`fCoals()` 组织木柴、石块和煤炭距离场。`displacementFire()` 用噪声和 smooth boolean 扰动火焰体积；`march()` 同时处理实体 SDF 和发光介质，`computeVolumetricTransmittance()`/`computeVolumetricLighting()` 在步进中累积吸收、发光和阴影。`TAA` 根据上一帧相机和深度重投影，鼠标拖动时降低 jitter。
-- 资源判断：没有模型、视频、musicstream、sound 或 volume；外部资源是几张 texture 和 cubemap。火焰本身是程序体积，不是贴图火。
-- 当前预览状态：默认预览可看，但火会约 80 秒燃尽，短截图只覆盖一个时间点；鼠标旋转相机和长期 TAA 收敛仍属于前端增强项。
-- 知识库用途：适合作为“发光体积火焰 raymarch”“SDF 木柴/石块自然物生成”“TAA feedback in Shadertoy”“多 mip bloom”的高质量夜景案例。
+| 阶段 | 源码文件 | 写入的主要信息 | 下一阶段怎样使用 |
+|---|---|---|---|
+| 共享层 | `common.glsl` | 相机、SDF、材质、噪声和颜色工具 | 让 Buffer A 与 Image 使用同一套场景语义。 |
+| 主渲染与历史累积 | `buffer_a.glsl` | SDF 表面颜色、火焰体积的入射光/透射率、命中距离，以及 TAA 历史 | 自身上一帧用于 TAA；当前颜色交给 Image 做显示后期。 |
+| 显示后期 | `image.glsl` | 最终 LDR 颜色 | 从 Buffer A 的低 mip 取样做 bloom，再加暗角、tone map、gamma 与抖动。 |
 
-## 学习地图定位
+阅读顺序应是 `mainImage(Buffer A) -> march -> fSDF -> 木柴/石块/煤炭/火焰 -> computeVolumetricLighting -> TAA -> mainImage(Image)`。先把“光线沿场景走一遍时发生了什么”读清，再看每个自然物如何造型；反过来先盯某根木柴的 SDF，会丢掉火焰为什么能遮挡和投光的主线。
+
+### 核心函数与带注释代码
+
+`fCampfireLogs()`、`fCampfireRocks()` 与 `fCoals()` 是实体场景的三个局部建模器，`fSDF()` 比较它们的距离并输出材质。木柴/石块/煤炭和火焰共享同一个 raymarch，因此 fire 不是覆盖在画面上的半透明层。
+
+火焰形状来自对距离场的重复雕刻。`displacementFire()` 先在世界空间建立一个重复单元，再对相邻半单元各放一个纵向椭球，最后用 smooth max 把这个“洞”与原火焰距离场做平滑布尔组合：
+
+```glsl
+vec3 repSize = vec3(2.0, 4.0, 2.0) * displacementScale;
+pMod3(dPos, repSize);                       // 把火焰空间折回重复单元
+float sphereDist = sdEllipsoidY(dPos, ...); // 纵向洞，破坏过于规则的火舌
+return smax(minDist, sign(amount) * sphereDist, softenRadius);
+```
+
+这里的重点是 `amount` 的符号。正负号决定这个椭球是加入实体还是挖出空隙，`softenRadius` 则决定接缝是否仍像 SDF 的硬切割。火舌的破碎感因此来自可控的距离场布尔运算，不是噪声贴图直接贴在颜色上。
+
+体积积分把“火焰 SDF 内部”解释为有密度的发光介质：
+
+```glsl
+float density = max(0.001, -mediumD * 40.0);
+float stepTransmittance = exp(-stepD * density);
+insTrans.rgb += insTrans.a * (1.0 - stepTransmittance) * emissiveColour;
+insTrans.a *= stepTransmittance;
+```
+
+`mediumD` 在火焰内部为负，第一行把它转成正密度；第二行是 Beer-Lambert 透射；后两行先以当前尚未被吸收的光量累积黑体发光，再减少可透过的剩余光量。`blackBodyToRGB(2500.0 + material.y * 2500.0, ...)` 让不同火焰材料参数对应从橙红到更亮黄白的温度，而不是只用一条固定渐变。
+
+`march()` 的关键分支把表面追踪和介质积分放到同一次循环里：
+
+```glsl
+d = fSDF(posWS, true, outMaterial);
+if (outMaterial.x == kMatFire && d < coneWidth) {
+    float mediumD = d;
+    d = max(0.01, abs(d)) * (...) + coneWidth;
+    outInscatterTransmittance =
+        computeVolumetricLighting(outMaterial, mediumD, d, outInscatterTransmittance);
+}
+t += d;
+```
+
+`coneWidth` 是像素锥宽度。它把远处的最小步长抬高，避免过度采样；只有当前材质是 fire 且距离落入这个锥宽，才把它当介质而不是普通表面命中。随后仍继续推进 `t`，所以木柴或石块可以截断火焰后方的贡献。这正是它比屏幕粒子火更有空间感的原因。
+
+Buffer A 的末段再做时间抗锯齿。它从上一帧重投影到 `prevFrameUv`，但若当前命中距离与历史距离差太大，就降低 `taaStrength`，避免遮挡变化留下拖影；拖动鼠标时也降低 jitter。Image pass 没有重渲场景，只从 Buffer A 的 mip 4/5/6 取多尺度低频颜色：
+
+```glsl
+bloom += 0.4 * weight * textureLod(iChannel0, uv + off * exp2(4.0), 4.0).rgb;
+bloom += 0.4 * weight * textureLod(iChannel0, uv + off * exp2(5.0), 5.0).rgb;
+bloom += 0.4 * weight * textureLod(iChannel0, uv + off * exp2(6.0), 6.0).rgb;
+```
+
+这段的学习意义是区分“火焰本体发光”和“镜头 bloom”：前者在 `march()` 里积累，后者只扩大已经很亮的像素邻域。把 bloom 关掉，体积火仍应成立；若关掉后火焰完全消失，说明主体发光并没有被正确建出来。
+
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线。辅助关联：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：综合案例。
 
@@ -75,7 +111,32 @@ deep_status: reviewed_visual_and_code_volumetric_campfire_taa_bloom
 - 做时间行为采样。0/20/40/60/80 秒固定帧截图和参数表，记录燃尽过程、TAA 收敛和 bloom 变化。
 - 前端展示建议：提供 campfire layer solo、volume slice viewer、ray event log、fire-life timeline、TAA/bloom compare 和“高阶综合案例”标签。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 火焰可以看成有密度的发光体积，而不是屏幕空间粒子。
+- 木柴、石块这类自然物体适合用少量 SDF primitive 加随机局部变换生成。
+- 体积光照和实体 SDF 共用 march 流程，可以让火焰自然投光和被遮挡。
+- 对长时间动画可以在材质或火焰强度中加入生命期参数，例如这个作品里的火会随时间燃尽。
+
+### 局限
+
+- 体积积分和多次 SDF 查询成本较高，适合作为离线/展示型 shader。
+- 场景围绕固定火坑构图，不是通用火焰模拟器。
+- 真实感主要来自手调的 SDF、噪声和光照参数，迁移到其他尺度需要重新调参。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括 Top 200 深读、复杂技术和 多 pass 反馈；需要把体积火焰、TAA 和 bloom 链路单独固定到索引里。
+- Pass / 状态结构：Common 保存相机、SDF 工具和共享常量。Buffer A 是主渲染与 TAA feedback，读取木纹/噪声 texture、rock/ground texture、cubemap 和自身历史帧；Image pass 读取 Buffer A，用多 mip 采样叠 bloom 后输出。
+- 核心算法：`fCampfireLogs()`、`fCampfireRocks()`、`fCoals()` 组织木柴、石块和煤炭距离场。`displacementFire()` 用噪声和 smooth boolean 扰动火焰体积；`march()` 同时处理实体 SDF 和发光介质，`computeVolumetricTransmittance()`/`computeVolumetricLighting()` 在步进中累积吸收、发光和阴影。`TAA` 根据上一帧相机和深度重投影，鼠标拖动时降低 jitter。
+- 资源判断：没有模型、视频、musicstream、sound 或 volume；外部资源是几张 texture 和 cubemap。火焰本身是程序体积，不是贴图火。
+- 当前预览状态：默认预览可看，但火会约 80 秒燃尽，短截图只覆盖一个时间点；鼠标旋转相机和长期 TAA 收敛仍属于前端增强项。
+- 知识库用途：适合作为“发光体积火焰 raymarch”“SDF 木柴/石块自然物生成”“TAA feedback in Shadertoy”“多 mip bloom”的高质量夜景案例。
+
+### 质量审计记录
 
 - 审计日期：2026-07-09
 - 审计结论：本条目已完成视觉、源码与教学质量审计，可作为“程序化夜间篝火：SDF 自然物 + 发光体积介质 + TAA/bloom”的高阶综合案例进入教学手册。

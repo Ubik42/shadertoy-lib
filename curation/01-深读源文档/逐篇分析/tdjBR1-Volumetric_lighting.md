@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/tdjBR1-Volumetric_lighting.png
 deep_status: reviewed_visual_and_code_cubemap_volume_lighting_quality
 ```
 
-## 视觉判断
+## 简介
+
+一个体积数据光照实验。它把 cubemap 当作 3D 体素存储：Page 1 写入程序化烟雾密度，Page 2 为每个 voxel 预计算沿光源方向的透射光，最终 Image 从相机方向穿过体积盒，读取 density 和 light amount 做前向 alpha 合成。它适合学习 Shadertoy 中如何模拟 volume 纹理、如何把体积光照拆成预计算 pass，以及为什么体积渲染需要 debug 通道。
+
+## 视觉理解
 
 缩略图是一个放在透明体积盒里的烟云/星云：盒体左侧和顶部边界能看出来，内部有蓝灰、褐色、黑色密度团，右上方向有光穿入后被烟雾吸收，形成明显的体积遮蔽和柔软阴影。它的目标不是做开放天空云层，而是展示“先把 3D 密度和光照存起来，再从相机方向合成”的体积数据管线。
 
 本地截图几乎只是暗灰背景，没有呈现出明显体积云/烟雾。它没有编译报错，但依赖 Cube A 初始化、cubemap 状态、keyboard debug 状态和足够帧数 settle。当前截图只能说明离线默认帧没有读到完整体积页，不能代表原作。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这个 shader 的重点是把体积数据和光照预计算到 cubemap。Common 定义体素坐标转换、体积盒、噪声、前向 alpha 合成和 `fDensity`。体积空间是 `[-1,1]^3`，离散为 `BOX_N=128` 的 voxel 坐标 `lmn`。`vcubeFromLMN(page,lmn)` 和 `lmnFromVCube` 把三维 voxel 地址映射到 1024x1024 cubemap face：一个 page 占两个 cube face，每个 face 排列 8x8 个 128x128 slice，因此 cubemap 被当成了结构化 3D volume storage，而不是环境贴图。
 
@@ -27,11 +33,7 @@ Cube A 分两页写入。Page 1 存当前帧 density；Page 2 对每个 voxel �
 
 Image pass 还有两个细节。第一，`getDataInterp` 对八个相邻 voxel 做三线性插值，避免 128^3 数据被看成明显块状格子。第二，键盘 A/S/D/F 分别用于关闭颜色、关闭光照、固定密度、显示 march 步数，说明这个 shader 本身就是一个体积渲染调试实验台。
 
-## 重写简介
-
-一个体积数据光照实验。它把 cubemap 当作 3D 体素存储：Page 1 写入程序化烟雾密度，Page 2 为每个 voxel 预计算沿光源方向的透射光，最终 Image 从相机方向穿过体积盒，读取 density 和 light amount 做前向 alpha 合成。它适合学习 Shadertoy 中如何模拟 volume 纹理、如何把体积光照拆成预计算 pass，以及为什么体积渲染需要 debug 通道。
-
-## 教学拆解
+### 教学拆解
 
 ### 1. Cubemap 在这里不是天空盒
 
@@ -57,32 +59,7 @@ Image 中每个采样点把 `density * step` 转为局部 alpha，再把 `color 
 
 A/S/D/F 让你分别看颜色、光照、密度和步数影响。对于体积 shader，debug 通道不是附属功能，而是理解管线的必要工具。前端若能暴露这些键位或提供固定截图，会比单张最终图更适合作为教学材料。
 
-## 可复用技巧
-
-- Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。
-- 把光照穿透预计算到体素里，能把最终相机 pass 简化。
-- 三线性插值是体素数据可视化的关键，否则 128^3 volume 很容易显块。
-- `boxClip` 先求 ray 与体积盒的进入/离开距离，可以避免在空空间浪费步数。
-- 键盘切换 debug 通道对理解体积管线很有用，适合前端做教学按钮。
-
-## 局限
-
-- 本地默认截图过暗，需要后续针对初始化帧数和调试键位复核。
-- 这更像技术实验，不是完整美术场景；它展示体积光照管线，而不是最终云景美术。
-- 依赖 cubemap 状态，批量渲染时容易受 settle time 影响。
-- 预计算光照适合单主光和缓慢变化体积；若光源或密度快速变化，Page 2 会成为更新成本。
-- 真实工程里应优先使用 volume 纹理 / compute / 3D texture；cubemap 分页主要是 Shadertoy 约束下的技巧。
-
-## 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：Top 200 复查候选；依赖 Cube A 的体素页写入、keyboard ASDF debug 状态和 cubemap 反馈，本地默认截图过暗。
-- Pass / 状态结构：Common 定义 128^3 voxel 到 cubemap 的分页映射、`fDensity`、`blendOnto` 和键盘常量；Cube A 的 page 1 存 density，page 2 沿 `LIGHT_POS` march 后存 light penetration；Image pass 用 `readLMN` 从 page 2 读取 density/lightAmount 并做前向体积合成。
-- 资源判断：没有外部模型资源；体积形态由 `fDensity` 的 fbm 和径向密度曲线生成，外部输入主要是随机纹理、keyboard 和 cubemap 历史。
-- 预览边界：如果 cubemap 没有经历足够初始化帧，Image 只会读取到不完整 density/light 页，表现为暗灰或近空画面。
-- 教学定位：放入“体积渲染 / Cubemap 体素存储 / 预计算透射光 / Volume Debug 通道”章节；后续应单独导出 Cube A page 1 density、page 2 lightAmount 和最终 Image。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试。难度 5，定位：进阶样本。
 
@@ -106,7 +83,34 @@ A/S/D/F 让你分别看颜色、光照、密度和步数影响。对于体积 sh
 - 第七阶段测试分辨率和步数。比较 64^3、128^3、不同相机步长和不同光照步数下的块状感、噪声、亮度和性能；把它作为 Shadertoy 中模拟 3D texture 的工程边界案例。
 - 最后将它归为 cubemap volume lighting workaround：体素地址编码、密度页、预计算光照页、相机前向合成四个阶段必须分开教学，最终样张偏暗不影响其架构学习价值。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。
+- 把光照穿透预计算到体素里，能把最终相机 pass 简化。
+- 三线性插值是体素数据可视化的关键，否则 128^3 volume 很容易显块。
+- `boxClip` 先求 ray 与体积盒的进入/离开距离，可以避免在空空间浪费步数。
+- 键盘切换 debug 通道对理解体积管线很有用，适合前端做教学按钮。
+
+### 局限
+
+- 本地默认截图过暗，需要后续针对初始化帧数和调试键位复核。
+- 这更像技术实验，不是完整美术场景；它展示体积光照管线，而不是最终云景美术。
+- 依赖 cubemap 状态，批量渲染时容易受 settle time 影响。
+- 预计算光照适合单主光和缓慢变化体积；若光源或密度快速变化，Page 2 会成为更新成本。
+- 真实工程里应优先使用 volume 纹理 / compute / 3D texture；cubemap 分页主要是 Shadertoy 约束下的技巧。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：Top 200 复查候选；依赖 Cube A 的体素页写入、keyboard ASDF debug 状态和 cubemap 反馈，本地默认截图过暗。
+- Pass / 状态结构：Common 定义 128^3 voxel 到 cubemap 的分页映射、`fDensity`、`blendOnto` 和键盘常量；Cube A 的 page 1 存 density，page 2 沿 `LIGHT_POS` march 后存 light penetration；Image pass 用 `readLMN` 从 page 2 读取 density/lightAmount 并做前向体积合成。
+- 资源判断：没有外部模型资源；体积形态由 `fDensity` 的 fbm 和径向密度曲线生成，外部输入主要是随机纹理、keyboard 和 cubemap 历史。
+- 预览边界：如果 cubemap 没有经历足够初始化帧，Image 只会读取到不完整 density/light 页，表现为暗灰或近空画面。
+- 教学定位：放入“体积渲染 / Cubemap 体素存储 / 预计算透射光 / Volume Debug 通道”章节；后续应单独导出 Cube A page 1 density、page 2 lightAmount 和最终 Image。
+
+### 质量审计记录
 
 这篇应归到“体素体积存储 / cubemap 分页 / 预计算透射光”。本地样张仍然偏暗，不能作为最终视觉质量依据；但源码结构完整，能明确判断它是体积渲染管线实验，而不是开放天空云或普通屏幕雾效。
 

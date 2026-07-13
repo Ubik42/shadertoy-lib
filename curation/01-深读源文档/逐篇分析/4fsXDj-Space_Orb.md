@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_stylized_space_orb
 ```
 
-## 视觉判断
+## 简介
+
+一个 2D 风格化行星 renderer。Buffer A 用球面坐标、domain-warped FBM、分层阈值和云影生成 toon planet；Image pass 做 blur glow、暗角、ACES 和噪声，得到发光太空球体。
+
+## 视觉理解
 
 画面是风格化行星：黑蓝宇宙背景中有发光蓝色大气边缘，球体表面是类似地球的大陆、海洋和白色云层，但整体偏 2D toon / posterized 风格。
 
 原始标签包括：2d, space, planet, toon, stylized。原始描述提示可点击拖动旋转行星。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 Common + Buffer A + Image 的风格化行星 shader。Common 提供 hash/voronoi、value noise、FBM、blur 和 ACES tone mapping。Buffer A 负责生成行星主体：屏幕坐标先被映射到近似 sphere coords `sp`，鼠标拖动时通过偏移 `spm` 改变采样区域。`wn()` 是 domain-warped FBM，分别生成 terrain noise、cloud noise 和 cloud shadow noise。
 
@@ -31,38 +37,13 @@ Pass 结构如下：
 | Common | common | `common.glsl` | - | - |
 | Buffer A | buffer | `buffer_a.glsl` | - | 0:4dXGR8 |
 
-## 重写简介
-
-一个 2D 风格化行星 renderer。Buffer A 用球面坐标、domain-warped FBM、分层阈值和云影生成 toon planet；Image pass 做 blur glow、暗角、ACES 和噪声，得到发光太空球体。
-
-## 可复用技巧
-
-- 对行星贴图做 posterize/floor，可以快速得到 toon 地貌。
-- 云层和云影用同一噪声的偏移采样，能低成本制造厚度感。
-- 2D sphere coordinate mapping 足以做风格化行星，不必完整 3D raymarch。
-- 后处理 blur + atmosphere mask 是塑造太空发光边缘的关键。
-
-## 局限
-
-- 行星几何是屏幕空间近似，不能真实改变轮廓或支持复杂相机。
-- 鼠标旋转本质是采样偏移，不是完整球面姿态控制。
-- 噪声纹理只作为细节后处理，不提供真实星图或地貌数据。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 做 terrain/cloud/cloud shadow 三层拆分图。
 - 与 Protoplanet 对照：一个是 crater height sphere，一个是 toon 2D orb。
 - 前端交互说明中标注可拖拽改变采样/视角。
 
-## 二次复查记录
-
-这条适合放在“2D 球面映射 + toon 行星后处理”的章节。Buffer A 是主体生成 pass：屏幕 uv 先通过 `sp = uv/(sqrt(1.3-dduv)+.85)` 近似映射到球面采样坐标，鼠标拖动时改变 `spm` 的采样偏移。它不是完整三维球体旋转，而是用屏幕空间球面坐标制造可拖动的风格化行星。
-
-地貌和云层来自 `wn()`，也就是 domain-warped FBM。terrain、cloud、cloud shadow 三组噪声分别用不同尺度和偏移采样，再通过 `floor`/阈值做 posterized 分层：深海、浅海、陆地、植被、白云和云影都像海报色块一样叠上去。球外的 Voronoi 星点、边缘 atmosphere、outer glow 和阴影高光一起建立太空球体读法。
-
-Image pass 是这条完成度的另一半。它读取 Buffer A 后叠两层 `blur()`，把蓝色边缘和亮部扩成 glow，再加 vignette、ACES tone mapping 和 `iChannel1` 细噪声。教学时应和 `Protoplanet` 对照：`Protoplanet` 是高度场 crater 影响法线的球体材质，这条是 2D/toon compositing + 后处理发光，更适合作 UI/插画式行星生成。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：核心样本。
 
@@ -94,7 +75,30 @@ Image pass 是这条完成度的另一半。它读取 Buffer A 后叠两层 `blu
 - 做交互边界提示。拖拽时显示采样偏移、不是完整 3D 姿态；与 crater height sphere、真实 3D 行星 raymarch 和 cubemap 星球做对照。
 - 前端展示建议：提供 sphere-coordinate viewer、terrain-posterize table、cloud-shadow linkage panel、BufferA/Image split preview、drag-sampling debugger 和“2D 插画式行星非完整 3D 星球模拟”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 对行星贴图做 posterize/floor，可以快速得到 toon 地貌。
+- 云层和云影用同一噪声的偏移采样，能低成本制造厚度感。
+- 2D sphere coordinate mapping 足以做风格化行星，不必完整 3D raymarch。
+- 后处理 blur + atmosphere mask 是塑造太空发光边缘的关键。
+
+### 局限
+
+- 行星几何是屏幕空间近似，不能真实改变轮廓或支持复杂相机。
+- 鼠标旋转本质是采样偏移，不是完整球面姿态控制。
+- 噪声纹理只作为细节后处理，不提供真实星图或地貌数据。
+
+### 二次复查记录
+
+这条适合放在“2D 球面映射 + toon 行星后处理”的章节。Buffer A 是主体生成 pass：屏幕 uv 先通过 `sp = uv/(sqrt(1.3-dduv)+.85)` 近似映射到球面采样坐标，鼠标拖动时改变 `spm` 的采样偏移。它不是完整三维球体旋转，而是用屏幕空间球面坐标制造可拖动的风格化行星。
+
+地貌和云层来自 `wn()`，也就是 domain-warped FBM。terrain、cloud、cloud shadow 三组噪声分别用不同尺度和偏移采样，再通过 `floor`/阈值做 posterized 分层：深海、浅海、陆地、植被、白云和云影都像海报色块一样叠上去。球外的 Voronoi 星点、边缘 atmosphere、outer glow 和阴影高光一起建立太空球体读法。
+
+Image pass 是这条完成度的另一半。它读取 Buffer A 后叠两层 `blur()`，把蓝色边缘和亮部扩成 glow，再加 vignette、ACES tone mapping 和 `iChannel1` 细噪声。教学时应和 `Protoplanet` 对照：`Protoplanet` 是高度场 crater 影响法线的球体材质，这条是 2D/toon compositing + 后处理发光，更适合作 UI/插画式行星生成。
+
+### 质量审计记录
 
 审计结论：这是 2D sphere-coordinate toon planet 与后处理 glow 的案例，应放在 natural.space-planet-nebula / stylized screen-space planet 节点。它不做真实 3D raymarch，而是在 Buffer A 中用屏幕空间球面坐标和 domain-warped FBM 合成行星表层，再由 Image pass 完成发光与调色。
 

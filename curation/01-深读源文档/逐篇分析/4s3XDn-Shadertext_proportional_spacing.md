@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_proportional_shadertext_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个无纹理比例间距 SDF 字体 shader。它把每个字符写成返回笔画距离的函数，用宏把字符函数串成多行文本，并通过每个字符独立的 advance width 实现 proportional spacing；内联宏可切换粗体、斜体和 RGB 强调。渲染时当前像素只测试附近字符，把最近距离送入 `smoothstep` 得到抗锯齿笔画，鼠标按住时可查看距离场调试效果。
+
+在学习地图里，它是“shader 内文本系统”的进阶案例：相比 bit-packed bitmap font，它更适合学习矢量字形、距离场笔画、排版光标和样式状态。
+
+## 视觉理解
 
 缩略图是白底灰黑文字排版，包含多行示例文本、小写字母、大写字母、数字和符号。局部有蓝、绿、红色强调，`free` 一词为斜体，`Shadertoy` 有加粗效果。它不是位图字体，而是用距离函数直接画出的无纹理矢量/SDF 字体。
 
@@ -19,7 +25,9 @@ deep_status: reviewed_visual_and_code_proportional_shadertext_deep
 
 它适合放在“shader 内文字与 UI”章节。很多 shader 需要 debug 文本，但固定宽度像素字不够美观；这个案例说明可以用 SDF 字形、不同 advance width、颜色标记和斜体偏移做更高级的文本。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 源码开头用宏定义六行文本：
 
@@ -58,13 +66,7 @@ smoothstep(weight-px, weight+px, x)
 
 其中 `weight` 受 `us.w` 控制，`BOLD` 会改变粗细；`us.rgb` 控制颜色。按住鼠标时还会显示距离场条纹，用于调试字形距离。
 
-## 重写简介
-
-一个无纹理比例间距 SDF 字体 shader。它把每个字符写成返回笔画距离的函数，用宏把字符函数串成多行文本，并通过每个字符独立的 advance width 实现 proportional spacing；内联宏可切换粗体、斜体和 RGB 强调。渲染时当前像素只测试附近字符，把最近距离送入 `smoothstep` 得到抗锯齿笔画，鼠标按住时可查看距离场调试效果。
-
-在学习地图里，它是“shader 内文本系统”的进阶案例：相比 bit-packed bitmap font，它更适合学习矢量字形、距离场笔画、排版光标和样式状态。
-
-## 教学拆解
+### 教学拆解
 
 建议按六步读：
 
@@ -77,29 +79,7 @@ smoothstep(weight-px, weight+px, x)
 
 练习时可以新增一个标点或图标函数；再给某个字符单独调宽度；最后把这套文本系统移到其它 shader 的 debug overlay 中，只保留需要的字符集。
 
-## 可复用技巧
-
-- 每个字符可以是一个距离函数，避免字体贴图和位图数据。
-- 字符 advance width 独立控制，就能做 proportional spacing。
-- 文本宏可以承载简单 markup，如颜色、粗体、斜体。
-- `hit` 先判断像素是否靠近当前字符，可减少长文本的计算成本。
-- 鼠标触发距离场调试视图，是检查字形 SDF 的实用方法。
-
-## 局限
-
-- 源码展示文字中写了 feel free to use it，但没有看到正式许可证声明，复用仍需谨慎。
-- 字符函数很多，扩展到完整字体或中文不可行，适合作为小型 ASCII/debug 字体。
-- 宏式排版可读性强但工程化有限，动态字符串需要完全不同的数据路径。
-
-## 二次复查记录
-
-这条应放在“shader 内矢量文本系统”的进阶章节。它不是位图字体，而是每个字符一个距离函数：直线、圆弧、局部组件通过 `min`/`max` 组合成笔画距离。`line1..line6` 宏像一套小型排版语言，字符宏负责绘制并推进光标，颜色和粗斜体宏负责修改样式状态。
-
-比例间距的关键在 `ch(l,w)` 和 `hit()`。`w` 是每个字符的 advance width，`i/l` 可以很窄，`m/w` 可以更宽；`hit` 还会先判断当前像素是否靠近当前字符区域，只对可能影响该像素的字符调用字形函数。这个结构让长文本在 fragment shader 中仍然可读，也避免固定宽度像素字的机械感。
-
-样式系统也值得教学。`ITAL` 通过 `clc()` 中的 `uv.y*ital` 做斜体偏移，`BOLD` 通过最终 `weight` 改笔画粗细，`RED/GREEN/BLUE` 改当前颜色状态。它适合作为调试 overlay、演示标题和小型 ASCII 文本案例；中文或动态字符串应走完全不同的数据/字体路径。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：2D 形状函数、mask 与抗锯齿、SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试。难度 3，定位：参考样本。
 
@@ -131,7 +111,31 @@ smoothstep(weight-px, weight+px, x)
 - 做文本系统对照。并排比较 bit-packed bitmap font、无纹理 glyph SDF、SDF atlas、外部字体管线在字符集、动态字符串、抗锯齿和性能上的差异。
 - 前端展示建议：提供 glyph distance-field viewer、proportional-spacing layout debugger、style-state timeline、hit-region performance toggle、font-system comparison 和“无纹理英文 SDF 字体非通用中文/动态文本系统”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 每个字符可以是一个距离函数，避免字体贴图和位图数据。
+- 字符 advance width 独立控制，就能做 proportional spacing。
+- 文本宏可以承载简单 markup，如颜色、粗体、斜体。
+- `hit` 先判断像素是否靠近当前字符，可减少长文本的计算成本。
+- 鼠标触发距离场调试视图，是检查字形 SDF 的实用方法。
+
+### 局限
+
+- 源码展示文字中写了 feel free to use it，但没有看到正式许可证声明，复用仍需谨慎。
+- 字符函数很多，扩展到完整字体或中文不可行，适合作为小型 ASCII/debug 字体。
+- 宏式排版可读性强但工程化有限，动态字符串需要完全不同的数据路径。
+
+### 二次复查记录
+
+这条应放在“shader 内矢量文本系统”的进阶章节。它不是位图字体，而是每个字符一个距离函数：直线、圆弧、局部组件通过 `min`/`max` 组合成笔画距离。`line1..line6` 宏像一套小型排版语言，字符宏负责绘制并推进光标，颜色和粗斜体宏负责修改样式状态。
+
+比例间距的关键在 `ch(l,w)` 和 `hit()`。`w` 是每个字符的 advance width，`i/l` 可以很窄，`m/w` 可以更宽；`hit` 还会先判断当前像素是否靠近当前字符区域，只对可能影响该像素的字符调用字形函数。这个结构让长文本在 fragment shader 中仍然可读，也避免固定宽度像素字的机械感。
+
+样式系统也值得教学。`ITAL` 通过 `clc()` 中的 `uv.y*ital` 做斜体偏移，`BOLD` 通过最终 `weight` 改笔画粗细，`RED/GREEN/BLUE` 改当前颜色状态。它适合作为调试 overlay、演示标题和小型 ASCII 文本案例；中文或动态字符串应走完全不同的数据/字体路径。
+
+### 质量审计记录
 
 - 分类确认：应放入 shader 应用/UI/文字系统的进阶参考，而不是普通字体示例。它的核心是 SDF 字形函数、比例间距和内联样式状态。
 - 技术可信度：现有分析准确拆出了字符距离函数、`ch(l,w)`、`hit` 优化、斜体偏移、粗体权重和颜色状态。需要保留许可证不明确的复用提醒。

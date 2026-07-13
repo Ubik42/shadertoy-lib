@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_sdf_neon_tunnel_glow_accumulation_deep
 ```
 
-## 视觉判断
+## 简介
+
+Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧道 shader。它用同一条 displacement 曲线驱动相机、管线、圆环和周期立方体；raymarch 过程中不断调用 SDF，并把接近发光盒子的距离转成全局 glow 累积。它展示了能量通道类效果可以少做表面光照，多做路径、重复和近场发光积分。
+
+## 视觉理解
 
 画面是一个绿色霓虹隧道/能量通道：中心有强烈发光立方体或光核，周围是弯曲的管线、圆环和横向能量束，整体在黑暗中靠绿色 glow 读形。它不像 Oldschool Tube 那样靠墙面材质，而是靠 SDF 物体的近距离采样累积发光。
 
@@ -21,7 +25,9 @@ deep_status: reviewed_visual_and_code_sdf_neon_tunnel_glow_accumulation_deep
 
 原始描述线索：Quick and dirty sketch for a project at work which never got the green lights.
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 single image pass，依赖 1 张纹理作为颜色查表/调色输入。源码自称 quick prototype，结构直接但有全局状态副作用。
 
@@ -59,11 +65,7 @@ deep_status: reviewed_visual_and_code_sdf_neon_tunnel_glow_accumulation_deep
 
 最终 fragment color 直接输出累积的 `glow`，没有传统 diffuse/specular。它是非常 VFX 化的写法。
 
-## 重写简介
-
-Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧道 shader。它用同一条 displacement 曲线驱动相机、管线、圆环和周期立方体；raymarch 过程中不断调用 SDF，并把接近发光盒子的距离转成全局 glow 累积。它展示了能量通道类效果可以少做表面光照，多做路径、重复和近场发光积分。
-
-## 教学拆解
+### 教学拆解
 
 1. 先定义一条 z 方向路径 displacement。
 2. 让相机、管道和重复物体都共享这条路径。
@@ -72,40 +74,7 @@ Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧�
 5. 在 SDF 评估时把靠近发光体的贡献累积到全局 glow。
 6. 最终直接输出 glow，形成霓虹能量视觉。
 
-## 可复用技巧
-
-- 隧道飞行中，相机和场景共用路径函数能保持运动一致。
-- 发光 VFX 不一定要命中表面，raymarch 近场累积也很有效。
-- 周期重复小物体能给通道提供速度感和节奏点。
-- 纹理可以作为颜色查表，不一定是传统贴图。
-- 快速原型里可以用全局 glow 状态，但正式工程应改成显式返回。
-
-## 局限
-
-- `glow`、`lastglow`、`cubeColor` 是全局副作用，代码可控性较差。
-- 没有真实表面着色、遮挡或体积散射，视觉主要靠发光堆叠。
-- 依赖纹理查表决定盒子颜色，换资源会改变节奏和色彩。
-- 作为 prototype 很直接，作为可扩展系统需要重构 `map` 的返回信息。
-
-## 二次复查记录
-
-### 学习定位
-
-这个案例适合放在“发光隧道与能量通道 VFX”。它不是材质/光照完整的场景，而是一个用路径、一组简单 SDF 和 raymarch 近场累积做出来的高能视觉原型。
-
-### 源码确认
-
-源码用 `PHASELENGTH`、`DISTANCEPERPHASE` 和 `displacement` 定义随 z 推进的路径。`sdTube`、`sdTube2`、`sdTorus`、`sdBox` 都使用同一条 displacement，因此管道、圆环、盒子和相机保持一致运动。`map` 中通过 `opSmoothUnion` 合并结构，同时 `sdBox` 更新全局 `cubeColor`、`lastglow` 和 `glow`；`intersect` 推进时不断累积这些近场贡献，最终 `mainImage` 直接输出 glow。
-
-### 和相邻案例的区别
-
-和 Flying into digital tunnel 相比，它更依赖全局 glow 积分和能量色块，不强调可读的线框数据结构；和真实体积光相比，它没有散射方程，发光完全是距离场副作用累积。它适合快速做 VFX 方向探索，不适合直接作为可维护渲染架构。
-
-### 学习建议
-
-读源码时先把 `glow += lastglow` 的副作用标出来，理解哪些 SDF 调用会改变最终颜色。重构练习可以把 `map` 改成返回 `vec4(distance, emission.rgb)`，减少全局状态；再尝试替换 `displacement`，观察路径函数如何同时改变相机和通道形态。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：火焰、极光、闪电、等离子与能量线、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期。难度 2，定位：案例样本。
 
@@ -129,7 +98,42 @@ Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧�
 - 第六阶段做调试视图。增加 distance step count、emission contribution、nearest emissive id、路径曲率四种显示模式，用来定位画面过曝、节奏太碎、或者 tunnel 和相机路径不同步的问题。
 - 最后做一次风格变体练习：只改颜色查表、周期间距、box 尺寸、路径弯曲和后处理，不改核心 SDF 结构，分别得到赛博蓝、警报红、冷白实验室三种版本；总结哪些参数改变“主题气质”，哪些参数改变“空间可读性”。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 隧道飞行中，相机和场景共用路径函数能保持运动一致。
+- 发光 VFX 不一定要命中表面，raymarch 近场累积也很有效。
+- 周期重复小物体能给通道提供速度感和节奏点。
+- 纹理可以作为颜色查表，不一定是传统贴图。
+- 快速原型里可以用全局 glow 状态，但正式工程应改成显式返回。
+
+### 局限
+
+- `glow`、`lastglow`、`cubeColor` 是全局副作用，代码可控性较差。
+- 没有真实表面着色、遮挡或体积散射，视觉主要靠发光堆叠。
+- 依赖纹理查表决定盒子颜色，换资源会改变节奏和色彩。
+- 作为 prototype 很直接，作为可扩展系统需要重构 `map` 的返回信息。
+
+### 二次复查记录
+
+### 学习定位
+
+这个案例适合放在“发光隧道与能量通道 VFX”。它不是材质/光照完整的场景，而是一个用路径、一组简单 SDF 和 raymarch 近场累积做出来的高能视觉原型。
+
+### 源码确认
+
+源码用 `PHASELENGTH`、`DISTANCEPERPHASE` 和 `displacement` 定义随 z 推进的路径。`sdTube`、`sdTube2`、`sdTorus`、`sdBox` 都使用同一条 displacement，因此管道、圆环、盒子和相机保持一致运动。`map` 中通过 `opSmoothUnion` 合并结构，同时 `sdBox` 更新全局 `cubeColor`、`lastglow` 和 `glow`；`intersect` 推进时不断累积这些近场贡献，最终 `mainImage` 直接输出 glow。
+
+### 和相邻案例的区别
+
+和 Flying into digital tunnel 相比，它更依赖全局 glow 积分和能量色块，不强调可读的线框数据结构；和真实体积光相比，它没有散射方程，发光完全是距离场副作用累积。它适合快速做 VFX 方向探索，不适合直接作为可维护渲染架构。
+
+### 学习建议
+
+读源码时先把 `glow += lastglow` 的副作用标出来，理解哪些 SDF 调用会改变最终颜色。重构练习可以把 `map` 改成返回 `vec4(distance, emission.rgb)`，减少全局状态；再尝试替换 `displacement`，观察路径函数如何同时改变相机和通道形态。
+
+### 质量审计记录
 
 - 分类确认：应放在 SDF 场景/VFX 发光隧道章节。它的核心不是表面材质，而是路径共享、周期结构和 raymarch 过程中的近场发光累积。
 - 技术可信度：现有分析准确说明了 displacement 路径、tube/torus/box 组合、smooth union、全局 glow 副作用和相机飞行。需要在手册中明确该结构是 prototype 风格，工程化应改成显式返回 emission。

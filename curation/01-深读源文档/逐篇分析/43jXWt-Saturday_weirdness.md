@@ -10,48 +10,29 @@ render_sample: artifacts/render-samples/43jXWt-Saturday_weirdness.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个极简的旋转 superquadric raymarch 练习。Buffer A 渲染一个圆角立方体及其反射光，Image pass 再套 FXAA，让几何很简单的场景看起来像发光玻璃块。
+
+## 视觉理解
 
 截图是黑底中的一个圆角方块/超椭球体，表面有蓝紫和粉色高光，像透明塑料或霓虹玻璃。背景很简洁，重点放在旋转体的反射、边缘渐变和抗锯齿后的光滑轮廓。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 三 pass：Common 提供时间、分辨率和旋转宏；Buffer A 渲染主体；Image 对 Buffer A 做 FXAA。主体 SDF 是 `sphere4`，先 `p *= p` 再 `pow(dot(p,p), 0.25) - r`，本质上是 superquadric / rounded cube。`g_rot` 每帧由两组正弦向量构造，给物体一个不断变化的 3D 旋转。
 
 `rayMarch` 最多 80 步，并带 `BACKSTEP`：如果没正式命中，会回退到距离最小的位置，保证轮廓仍有可用法线。`render0` 负责背景平面、顶部盒光和两个点光，`render1` 命中物体后计算法线、反射方向、Fresnel、两盏彩色灯和纹理驱动的内部色带。最终 Image pass 使用 XorDev FXAA，按 luma 梯度沿边缘方向混合，减少 superquadric 边缘锯齿。
 
-## 重写简介
-
-一个极简的旋转 superquadric raymarch 练习。Buffer A 渲染一个圆角立方体及其反射光，Image pass 再套 FXAA，让几何很简单的场景看起来像发光玻璃块。
-
-## 可复用技巧
-
-- `pow(dot(p*p,p*p), 0.25)` 是快速得到圆角方块感的超二次体写法。
-- raymarch 没命中时保留最小距离位置，可作为抽象物体的轮廓 fallback。
-- 把背景光场拆成 `render0`，物体反射直接复用背景函数，结构很干净。
-- 对高反差 SDF 边缘，单独 Image pass 做 FXAA 比在主体 pass 里堆采样更清楚。
-
-## 局限
-
-- 几何只有一个超二次体，知识点集中但场景扩展性有限。
-- 视觉依赖黑底和高饱和灯光，换环境后材质可信度需要重调。
-- FXAA 是后处理近似，不能替代真实多采样对细线结构的稳定性。
-
-## 二次复查记录
-
-这条应放进“单体 SDF、反射环境与 FXAA”章节。主体几何只有 `sphere4`：先 `p *= p`，再用 `pow(dot(p,p), 0.25)-r` 得到介于球和圆角方块之间的 superquadric。`g_rot` 由两组随时间变化的方向向量构造旋转矩阵，让一个简单形体保持足够动态。
-
-`BACKSTEP` 是很实用的细节。raymarch 如果 80 步内没有正式命中，会保存距离最小的位置并回退到那里，这样高反差背景上的轮廓不会直接断掉。这个技巧适合抽象展示物体或近似距离场，但需要说明它是视觉 fallback，不代表几何命中真的准确。
-
-材质结构很干净：`render0` 渲背景平面、盒形顶光和点光，`render1` 命中物体后用反射方向再次调用 `render0` 获取环境反射，再叠 Fresnel、两个彩色灯和纹理色带。Image pass 的 FXAA 用中心和四角 luma 估边缘方向，再沿边缘混合采样。它适合教“简单几何如何靠环境函数、反射和后处理变精致”。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 标签建议：superquadric、SDF 单体、BACKSTEP、环境反射、ACES tone mapping、FXAA。
 - 手册中应把 `sphere4` 和普通 sphere/box SDF 放在同页对比。
 - 可作为后处理章节的 FXAA 示例，同时链接到材质章节的 Fresnel/反射案例。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：Bloom、景深、运动模糊、色调映射与风格化后期、反射、折射、Fresnel 与玻璃/水/晶体。难度 3，定位：案例样本。
 
@@ -85,7 +66,30 @@ deep_status: reviewed_visual_and_code
 - 做 FXAA 调试图。输出 luma 梯度、边缘方向、采样点、混合权重、无 AA/FXAA/超采样对照，把后处理与主体 pass 分清。
 - 前端展示建议：提供 sphere4 shape comparison、BACKSTEP fallback debugger、environment-reflection layer view、FXAA edge visualizer、license-fragment note 和“单体 SDF 经材质/后处理变精致”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- `pow(dot(p*p,p*p), 0.25)` 是快速得到圆角方块感的超二次体写法。
+- raymarch 没命中时保留最小距离位置，可作为抽象物体的轮廓 fallback。
+- 把背景光场拆成 `render0`，物体反射直接复用背景函数，结构很干净。
+- 对高反差 SDF 边缘，单独 Image pass 做 FXAA 比在主体 pass 里堆采样更清楚。
+
+### 局限
+
+- 几何只有一个超二次体，知识点集中但场景扩展性有限。
+- 视觉依赖黑底和高饱和灯光，换环境后材质可信度需要重调。
+- FXAA 是后处理近似，不能替代真实多采样对细线结构的稳定性。
+
+### 二次复查记录
+
+这条应放进“单体 SDF、反射环境与 FXAA”章节。主体几何只有 `sphere4`：先 `p *= p`，再用 `pow(dot(p,p), 0.25)-r` 得到介于球和圆角方块之间的 superquadric。`g_rot` 由两组随时间变化的方向向量构造旋转矩阵，让一个简单形体保持足够动态。
+
+`BACKSTEP` 是很实用的细节。raymarch 如果 80 步内没有正式命中，会保存距离最小的位置并回退到那里，这样高反差背景上的轮廓不会直接断掉。这个技巧适合抽象展示物体或近似距离场，但需要说明它是视觉 fallback，不代表几何命中真的准确。
+
+材质结构很干净：`render0` 渲背景平面、盒形顶光和点光，`render1` 命中物体后用反射方向再次调用 `render0` 获取环境反射，再叠 Fresnel、两个彩色灯和纹理色带。Image pass 的 FXAA 用中心和四角 luma 估边缘方向，再沿边缘混合采样。它适合教“简单几何如何靠环境函数、反射和后处理变精致”。
+
+### 质量审计记录
 
 审计结论：这条适合放在“SDF 单体如何做得精致”的教学位置。几何并不复杂，主体就是 `sphere4` 超二次体；真正的学习价值来自三个工程层：旋转矩阵让单体持续变化，`render0/render1` 把环境函数复用于反射，Image pass 用 FXAA 把高对比轮廓磨平。
 

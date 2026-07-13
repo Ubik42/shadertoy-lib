@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/MsG3Dz-Three_Pass_DOF_Example.png
 deep_status: reviewed_visual_and_code_cc_by_nc_sa
 ```
 
-## 视觉判断
+## 简介
+
+一个多 pass 景深示例。它先 raymarch 渲染反射球并在 alpha 中保存离焦半径，再用三次方向不同的 separable blur 累积大光斑，最后叠加轻微色差、tone mapping 和 gamma。
+
+## 视觉理解
 
 截图是暗色空间里的大量镜面球体，焦点附近清晰，前后景出现明显散焦光斑。整体像一个用于展示多 pass 景深 blur 的反射球测试场。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是四级渲染链：Buffer A 先渲染场景并把 defocus 半径写入 alpha，Buffer B/C/D 连续做三次方向不同的景深模糊，Image pass 做色差和后处理。
 
@@ -24,38 +30,13 @@ Buffer B/C/D 是同一类 blur kernel，只是方向分别为 `(0.02,0.02)`、`(
 
 Image pass 从最终 blur buffer 读取三次略微缩放的 UV，形成简单 chromatic aberration。之后做 `color/(1+color)` 风格 tone mapping，并用 `DISPLAY_GAMMA=1.8` 做显示伽马校正。
 
-## 重写简介
-
-一个多 pass 景深示例。它先 raymarch 渲染反射球并在 alpha 中保存离焦半径，再用三次方向不同的 separable blur 累积大光斑，最后叠加轻微色差、tone mapping 和 gamma。
-
-## 可复用技巧
-
-- 把 defocus 半径存在 alpha，可让后续 blur pass 不必重新理解场景深度。
-- 三个不同方向的一维 blur 可以近似圆形/多边形散焦核。
-- blur 时比较邻居 alpha，能减少前景边缘被背景散焦污染。
-- 反射步数逐级降低，是实时多反射 raymarch 的常见折中。
-
-## 局限
-
-- 景深是后处理近似，不是真实透镜积分。
-- 多 pass blur 成本较高，分辨率越高越明显。
-- alpha 同时承担 blur 半径，若后续需要透明度要另存通道。
-
-## 二次复查记录
-
-这条应放进“后处理景深：场景 pass、defocus alpha 与多方向 blur”章节。Buffer A 先做 raymarch 反射球/盒场景，并把焦点信息写到 alpha：`abs(distance(p,pos)-FOCUS_DISTANCE)*DEFOCUS_PER_UNIT` 经 `BLUR_LIMIT` 截断后成为后续 pass 的散焦半径。
-
-Buffer B/C/D 是三个方向的 blur pass，方向分别是 `(0.02,0.02)`、`(0.02,-0.02)`、`(0,0.04)`。每个 pass 采样 21 tap，偏移量由 alpha 控制，权重近似 `1-x^4`。采样时比较邻居 alpha，避免前景清晰区域被背景大模糊半径过度污染，这一点比普通均匀 blur 更值得讲。
-
-Image pass 只做最后包装：三次轻微缩放 UV 得到色差，随后 tone mapping 和 `DISPLAY_GAMMA`。手册中应明确这是实用后处理 DOF 近似，不是真实光圈积分；但“把 defocus 存 alpha，再多 pass 近似散焦核”的架构非常适合学习。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 标签建议：depth of field、multi-pass blur、defocus alpha、chromatic aberration、raymarch reflection、CC BY-NC-SA。
 - 手册中建议画出 Buffer A/B/C/D/Image 的数据流，标明 alpha 含义。
 - 可补充透明度通道冲突风险：alpha 被占用后不适合同时表达物体透明。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：进阶样本。
 
@@ -82,7 +63,30 @@ Image pass 只做最后包装：三次轻微缩放 UV 得到色差，随后 tone
 - 做三方向核形状对照。只开 B、B+C、B+C+D、真实圆盘散焦参考四版比较散焦核近似和边缘污染。
 - 前端展示建议：提供 DOF pass graph、defocus-alpha heatmap、blur-tap visualizer、foreground-protection toggle、chromatic/tone controls 和“后处理 DOF 非真实光圈积分”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 把 defocus 半径存在 alpha，可让后续 blur pass 不必重新理解场景深度。
+- 三个不同方向的一维 blur 可以近似圆形/多边形散焦核。
+- blur 时比较邻居 alpha，能减少前景边缘被背景散焦污染。
+- 反射步数逐级降低，是实时多反射 raymarch 的常见折中。
+
+### 局限
+
+- 景深是后处理近似，不是真实透镜积分。
+- 多 pass blur 成本较高，分辨率越高越明显。
+- alpha 同时承担 blur 半径，若后续需要透明度要另存通道。
+
+### 二次复查记录
+
+这条应放进“后处理景深：场景 pass、defocus alpha 与多方向 blur”章节。Buffer A 先做 raymarch 反射球/盒场景，并把焦点信息写到 alpha：`abs(distance(p,pos)-FOCUS_DISTANCE)*DEFOCUS_PER_UNIT` 经 `BLUR_LIMIT` 截断后成为后续 pass 的散焦半径。
+
+Buffer B/C/D 是三个方向的 blur pass，方向分别是 `(0.02,0.02)`、`(0.02,-0.02)`、`(0,0.04)`。每个 pass 采样 21 tap，偏移量由 alpha 控制，权重近似 `1-x^4`。采样时比较邻居 alpha，避免前景清晰区域被背景大模糊半径过度污染，这一点比普通均匀 blur 更值得讲。
+
+Image pass 只做最后包装：三次轻微缩放 UV 得到色差，随后 tone mapping 和 `DISPLAY_GAMMA`。手册中应明确这是实用后处理 DOF 近似，不是真实光圈积分；但“把 defocus 存 alpha，再多 pass 近似散焦核”的架构非常适合学习。
+
+### 质量审计记录
 
 审计结论：这是 CC BY-NC-SA 3.0 授权的多 pass 景深后处理教程。它的核心是 Buffer A 输出颜色和 defocus alpha，后续三个 blur pass 用 alpha 控制散焦半径，Image pass 做色差和 tonemap。
 

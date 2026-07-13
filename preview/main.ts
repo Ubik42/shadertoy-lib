@@ -70,6 +70,7 @@ interface KnowledgeRecord {
   original_description: string;
   visual_summary: string;
   code_understanding: string;
+  code_explanation_sections?: Array<{ heading: string; content: string }>;
   rewritten_summary: string;
   reusable_tips: string[];
   limitations: string[];
@@ -775,6 +776,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     label: '云雾烟与体积积分',
     href: '/curation/02-知识系统/深度教学手册/技术簇/云雾与体积渲染.md',
     keywords: ['natural.clouds-fog-volume', 'clouds-fog-volume', '云', '雾', '烟', '体积', '大气', '散射', 'cloud', 'fog', 'smoke', 'volume', 'volumetric', 'atmosphere', 'scattering', 'rayleigh', 'mie'],
+  },
+  {
+    label: '火焰/极光/闪电/能量线',
+    href: '/curation/02-知识系统/深度教学手册/技术簇/火焰极光与能量线.md',
+    keywords: ['natural.fire-energy', 'fire-energy', '火焰', '极光', '闪电', '等离子', '能量线', '火球', '爆炸', '电弧', '激光', 'fire', 'flame', 'aurora', 'lightning', 'plasma', 'laser', 'explosion', 'sparks', 'emissive volume', 'curve distance', 'volumetric lines', 'blackbody'],
   },
   {
     label: '地形/高度场',
@@ -2040,28 +2046,68 @@ function addRelatedLearningPreview(parent: HTMLElement, entry: CatalogEntry): vo
   parent.appendChild(block);
 }
 
-function addLearningSection(parent: HTMLElement, entry: CatalogEntry): void {
+function appendLearningDetails(parent: HTMLElement, entry: CatalogEntry, capability: PreviewCapabilityRecord): boolean {
   const learning = learningFor(entry);
-  if (!learning) return;
+  if (!learning) return false;
 
+  addLearningOverview(parent, learning, entry);
+  addLearningMeta(parent, learning);
+  addLearningPath(parent, learning, entry);
+  addTechniqueLayers(parent, learning, capability);
+  addLearningPassEntry(parent, entry, capability);
+  addInputStateLearningPanel(parent, entry, capability);
+  appendInlineList(parent, '学习要点', learning.key_takeaways);
+  appendInlineList(parent, '前置概念', learning.prerequisites);
+  appendInlineList(parent, '练习方向', learning.practice_prompts);
+  addRelatedLearningPreview(parent, entry);
+  return true;
+}
+
+function addLearningSection(parent: HTMLElement, entry: CatalogEntry): void {
+  const capability = capabilityFor(entry);
   const section = document.createElement('section');
   section.className = 'analysis-section learning-section taxonomy-section';
 
   const titleElement = document.createElement('h4');
-  titleElement.textContent = '学习导航';
+  titleElement.textContent = '教学拆解';
   section.appendChild(titleElement);
 
-  const capability = capabilityFor(entry);
-  addLearningOverview(section, learning, entry);
-  addLearningMeta(section, learning);
-  addLearningPath(section, learning, entry);
-  addTechniqueLayers(section, learning, capability);
-  addLearningPassEntry(section, entry, capability);
-  addInputStateLearningPanel(section, entry, capability);
-  appendInlineList(section, '学习要点', learning.key_takeaways);
-  appendInlineList(section, '前置概念', learning.prerequisites);
-  appendInlineList(section, '练习方向', learning.practice_prompts);
-  addRelatedLearningPreview(section, entry);
+  if (!appendLearningDetails(section, entry, capability)) return;
+  parent.appendChild(section);
+}
+
+function addCodeTeachingSection(
+  parent: HTMLElement,
+  entry: CatalogEntry,
+  record: KnowledgeRecord,
+  capability: PreviewCapabilityRecord,
+): void {
+  const section = document.createElement('section');
+  section.className = 'analysis-section code-teaching-section';
+
+  const titleElement = document.createElement('h4');
+  titleElement.textContent = '代码理解与教学拆解';
+  section.appendChild(titleElement);
+
+  const explanations = record.code_explanation_sections?.length
+    ? record.code_explanation_sections
+    : record.code_understanding ? [{ heading: '代码理解', content: record.code_understanding }] : [];
+
+  for (const explanation of explanations) {
+    const block = document.createElement('div');
+    block.className = 'code-explanation-block';
+    const heading = document.createElement('h5');
+    heading.textContent = explanation.heading;
+    block.appendChild(heading);
+    setText(block, explanation.content, 'code-explanation-copy');
+    section.appendChild(block);
+  }
+
+  const teaching = document.createElement('div');
+  teaching.className = 'learning-block code-learning-block';
+  appendLearningSubheading(teaching, '教学拆解与学习地图');
+  if (appendLearningDetails(teaching, entry, capability)) section.appendChild(teaching);
+
   parent.appendChild(section);
 }
 
@@ -2268,15 +2314,14 @@ function renderAnalysis(entry: CatalogEntry): void {
     }
   };
 
-  addUserNoteEditor(analysis, entry);
-  addLearningSection(analysis, entry);
-  addPills(analysis, record.topics.map((topic) => topicLabels[topic] ?? topic));
-  addCapabilitySection(analysis, capability);
-  addSection(analysis, '重写简介', record.rewritten_summary);
-  addSection(analysis, '视觉判断', record.visual_summary);
-  addSection(analysis, '代码理解', record.code_understanding);
+  addSection(analysis, '简介', record.rewritten_summary);
+  addSection(analysis, '视觉理解', record.visual_summary);
+  addCodeTeachingSection(analysis, entry, record, capability);
   addListSection(analysis, '可复用技巧', record.reusable_tips);
   addListSection(analysis, '局限', record.limitations);
+  addUserNoteEditor(analysis, entry);
+  addPills(analysis, record.topics.map((topic) => topicLabels[topic] ?? topic));
+  addCapabilitySection(analysis, capability);
 
   const meta = document.createElement('section');
   meta.className = 'analysis-section meta-grid';

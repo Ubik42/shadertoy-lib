@@ -10,43 +10,23 @@ render_sample: artifacts/render-samples/4ldGz4-_SH16B_Speed_Drive_80.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个复古未来高速驾驶 demo shader。它用大量 SDF 函数组合汽车、道路、隧道、灯杆、建筑和仪表盘，以时间驱动场景段落，再通过体积雾、bloom、径向模糊和色散合成 80 年代霓虹高速感。
+
+## 视觉理解
 
 截图是 80 年代复古未来风的高速驾驶画面。后方车尾在画面下方，前方是紫粉霓虹网格公路、条纹落日、星点和透视光带，整体有 CRT/色散后期。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 Buffer A 是超过千行的主场景 tracing。它定义了大量 SDF 基元和布尔操作，然后用 `StreetLamps`、`Pyramids`、`Buildings`、`Obelisks`、`Car`、`Curb`、`Tunnel`、`Dashboard` 等函数根据时间组织不同道路段。`Scene` 把地面、路沿、隧道、建筑、车体/车内和灯具合并成距离场，`CastRay` 求交，`SceneNormal`、`SceneReflection` 和 `CastReflectionRay` 处理法线与反射。
 
 画面动感来自多个层次：车的位置有 `gCarOffset`，全局时间决定从金字塔、楼群到方尖碑等段落变化；`VolumetricFog` 和 `SceneBloom` 沿射线累加雾和高亮；Image pass 只做 chromatic aberration，Buffer B 做 radial blur 和 vignette。它更像一个短 demo 的实时场景，而不是单张 retro 纹理。
 
-## 重写简介
-
-一个复古未来高速驾驶 demo shader。它用大量 SDF 函数组合汽车、道路、隧道、灯杆、建筑和仪表盘，以时间驱动场景段落，再通过体积雾、bloom、径向模糊和色散合成 80 年代霓虹高速感。
-
-## 可复用技巧
-
-- 长 demo 场景可以用全局时间在同一 `Scene` 中切换不同建筑/道路段。
-- 车外和车内仪表盘可以共用距离场，只按时间或相机状态切换。
-- 速度感不只靠几何移动，径向 blur、雾、bloom 和 CRT 色散同样关键。
-- 素材库分类时应保留“场景系统”标签，而不是只标 synthwave。
-
-## 局限
-
-- 源码中未看到明确许可声明。
-- 这是比赛/挑战风格 demo，代码体量大且强依赖时间轴。
-- 本地截图只代表某一段默认相机，没有覆盖完整驾驶流程。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括缺少音乐流、多 pass 反馈、音乐时间轴、体积雾/驾驶 demo 复杂度和预览能力缺口；需要说明音频缺口会影响时间和仪表盘，而不只是配乐。
-- Pass / 状态结构：Buffer A 是主 SDF 场景，`Scene` 组合道路/路沿/隧道、`StreetLamps`、`Pyramids/Buildings/Obelisks`、`Car/CarInterior/Dashboard` 等模块；`gTime = iChannelTime[3]`，`gCarOffset=100*gTime` 让车与镜头跟随音乐时间推进。Dashboard 还采样 `iChannel3` FFT 生成仪表/频谱显示。Buffer A 输出颜色和 blur 强度，Buffer B 做 radial blur/vignette，Image pass 做 chromatic aberration。
-- 资源判断：没有模型资源；texture ch0 用于低频噪声/材质，外部 musicstream ch3 是关键运行时输入。缺失音频时本地 fallback 可出静帧，但完整 demo 的时间线、dashboard 和节奏不可信。
-- 预览边界：截图可信但只覆盖默认时间点；需要按音乐时间轴导出多个段落，尤其是内外视角切换和建筑类型变化。
-- 调试建议：导出 0/25/77/100 秒附近帧、Buffer A 与 Buffer B 对照；知识库拆“music-clock driven SDF demo timeline”“dashboard FFT inside raymarch scene”“radial blur speed pass”三个条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例。辅助关联：大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制。难度 5，定位：综合案例。
 
@@ -73,7 +53,31 @@ Buffer A 是超过千行的主场景 tracing。它定义了大量 SDF 基元和�
 - 做模块开关表。StreetLamps、Pyramids、Buildings、Obelisks、Car、Curb、Tunnel、Dashboard 分别输出对象 ID/距离/材质贡献，帮助阅读超长 `Scene`。
 - 前端展示建议：提供 demo timeline scrubber、music fallback selector、SDF module solo、radial-blur layer peel、keyframe queue 和“music-clock driven capstone”标签。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 长 demo 场景可以用全局时间在同一 `Scene` 中切换不同建筑/道路段。
+- 车外和车内仪表盘可以共用距离场，只按时间或相机状态切换。
+- 速度感不只靠几何移动，径向 blur、雾、bloom 和 CRT 色散同样关键。
+- 素材库分类时应保留“场景系统”标签，而不是只标 synthwave。
+
+### 局限
+
+- 源码中未看到明确许可声明。
+- 这是比赛/挑战风格 demo，代码体量大且强依赖时间轴。
+- 本地截图只代表某一段默认相机，没有覆盖完整驾驶流程。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括缺少音乐流、多 pass 反馈、音乐时间轴、体积雾/驾驶 demo 复杂度和预览能力缺口；需要说明音频缺口会影响时间和仪表盘，而不只是配乐。
+- Pass / 状态结构：Buffer A 是主 SDF 场景，`Scene` 组合道路/路沿/隧道、`StreetLamps`、`Pyramids/Buildings/Obelisks`、`Car/CarInterior/Dashboard` 等模块；`gTime = iChannelTime[3]`，`gCarOffset=100*gTime` 让车与镜头跟随音乐时间推进。Dashboard 还采样 `iChannel3` FFT 生成仪表/频谱显示。Buffer A 输出颜色和 blur 强度，Buffer B 做 radial blur/vignette，Image pass 做 chromatic aberration。
+- 资源判断：没有模型资源；texture ch0 用于低频噪声/材质，外部 musicstream ch3 是关键运行时输入。缺失音频时本地 fallback 可出静帧，但完整 demo 的时间线、dashboard 和节奏不可信。
+- 预览边界：截图可信但只覆盖默认时间点；需要按音乐时间轴导出多个段落，尤其是内外视角切换和建筑类型变化。
+- 调试建议：导出 0/25/77/100 秒附近帧、Buffer A 与 Buffer B 对照；知识库拆“music-clock driven SDF demo timeline”“dashboard FFT inside raymarch scene”“radial blur speed pass”三个条目。
+
+### 质量审计记录
 
 审计结论：这篇应归入 music-clock driven SDF demoscene / synthwave driving capstone。它不是单张复古网格图，而是由 musicstream 时间轴驱动的多段 SDF 场景 demo。
 

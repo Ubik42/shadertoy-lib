@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_voxel_tunnel_dda_livecoding_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个 live-coding 风格的体素隧道 shader。它沿弯曲路径放置相机，用简短的距离函数定义 inverted cylinder tunnel 和移动 octahedron，但射线推进不是普通 sphere tracing，而是 3D DDA：从当前 voxel 中心开始，比较到 x/y/z 三个网格边界的距离，每次跨入最近的相邻 voxel，并用 `de(p)<0` 判断命中。体素面方向、glow accumulation、红色环和 fog 共同生成高速穿越的彩色块状隧道。
+
+在学习地图里，它是区分 SDF raymarch 和 voxel grid traversal 的好案例：两者都可以问 `de(p)`，但前进策略完全不同，视觉风格也完全不同。
+
+## 视觉理解
 
 缩略图是高速穿越彩色体素隧道的画面。画面由大块红、粉、青、蓝色半透明方块组成，中心有强烈透视收缩，远处像一个不断延伸的方形通道。它不是平滑 SDF 隧道，而是明显的 voxel grid：边界呈块状、颜色按体素面变化，并带有雾化和 glow。
 
@@ -19,7 +25,9 @@ deep_status: reviewed_visual_and_code_voxel_tunnel_dda_livecoding_deep
 
 它适合放在“体素遍历与网格 raycast”章节。对学习者来说，它能解释为什么 voxel shader 不一定要每步走一个距离场安全距离，而可以沿网格边界逐格前进。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 源码是单 Image pass，无外部媒体。作者注释里提到算法参考了社区实现，并声明为 Shadertoy 默认 CC-BY-NC-SA。
 
@@ -68,13 +76,7 @@ p += rd * mask;
 
 着色也很简短：`mask` 决定当前命中的面方向，因此 `length(mask * vec3(1., .5, .75))` 给不同轴一个颜色权重；随后在蓝紫色之间混合，加上 `g*.4` glow、随 z 和时间变化的红色环，再用 `exp(-.001*t*t)` 做远处雾化。
 
-## 重写简介
-
-一个 live-coding 风格的体素隧道 shader。它沿弯曲路径放置相机，用简短的距离函数定义 inverted cylinder tunnel 和移动 octahedron，但射线推进不是普通 sphere tracing，而是 3D DDA：从当前 voxel 中心开始，比较到 x/y/z 三个网格边界的距离，每次跨入最近的相邻 voxel，并用 `de(p)<0` 判断命中。体素面方向、glow accumulation、红色环和 fog 共同生成高速穿越的彩色块状隧道。
-
-在学习地图里，它是区分 SDF raymarch 和 voxel grid traversal 的好案例：两者都可以问 `de(p)`，但前进策略完全不同，视觉风格也完全不同。
-
-## 教学拆解
+### 教学拆解
 
 建议按六步读：
 
@@ -87,30 +89,7 @@ p += rd * mask;
 
 练习时可以把 sphere tracing 注释块恢复出来，对比同一个 `de` 在 sphere tracing 和 DDA 下的视觉差异；再关闭 `g`，观察 glow 对透明体素感的贡献；最后把 voxel 步长或循环次数调低，看块状隧道如何断裂。
 
-## 可复用技巧
-
-- 3D DDA 适合 voxel、Minecraft 风格空间、栅格迷宫和体素隧道。
-- `mask = step(side, side.yzx) * step(side, side.zxy)` 是选择最近轴的紧凑写法。
-- 可以把连续距离函数用作 voxel occupancy test，让 SDF 形体呈现体素化外观。
-- 在 `de` 中累计 glow 能以很低成本增加能量感和透明层次。
-- 面方向 mask 可以直接转成颜色或法线，是体素着色的基础信号。
-
-## 局限
-
-- 作者标注为 CC-BY-NC-SA，复用需要保留非商用/署名/相同方式共享约束。
-- 这是 live-coding 作品，部分结构更偏效果优先，不是严谨体素引擎。
-- 命中测试在 voxel 中心进行，几何精度和连续 SDF 不同。
-- 颜色和 glow 很依赖经验参数，适合 demoscene 风格，不适合物理材质参考。
-
-## 二次复查记录
-
-这条是“连续距离函数如何转成体素遍历视觉”的好教材。`de(p)` 本身仍像 SDF：先用 `path(p.z)` 弯曲坐标，再定义 inverted cylinder tunnel 和移动 octahedron，并在距离附近累积 `g += .015 / (.01 + d*d)`。但主循环没有用距离值作为安全步长，而是使用 3D DDA 沿网格边界跨 voxel，这就是它看起来块状、像体素隧道的根本原因。
-
-DDA 初始化值得逐行讲：`p = floor(ro) + .5` 把起点落到当前 voxel 中心，`drd = 1. / abs(rd)` 是射线跨过一个格子的轴向参数增量，`side` 记录到下一个 x/y/z 边界的距离。循环里的 `mask = step(side, side.yzx) * step(side, side.zxy)` 选择最近边界所在轴，然后只沿这个轴推进 `side` 和 `p`。每进入一个新 voxel，就用 `de(p) < 0.` 测试中心点是否进入体积。
-
-教学时可以把它和普通 sphere tracing 隧道并排讲：同一个场函数，march 策略不同，视觉语言完全不同。体素面方向由 `mask` 提供，因此颜色可以直接按 x/y/z 面变化；glow accumulation 则弥补 DDA 中心采样的硬块感，让画面有透明发光层。复用时适合做 voxel tunnel、栅格迷宫、Minecraft 风格 raycast 和体素化 SDF，不适合作为连续光滑表面的法线参考。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧。难度 2，定位：案例样本。
 
@@ -138,7 +117,7 @@ DDA 初始化值得逐行讲：`p = floor(ro) + .5` 把起点落到当前 voxel 
 - 对比中心点 occupancy 和子采样 occupancy：同一个 voxel 只测中心、测 2x2x2 子点、测近似距离最小值三版。这样能解释 livecoding 版本为何便宜，也能说明漏判来自哪里。
 - 做性能/视觉边界：最大步数、voxel 尺度、glow 强度、fog 强度和路径速度逐项扫描。体素 tunnel 很容易靠 glow 掩盖几何问题，教学版要把掩盖前后的样子都展示出来。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 这篇应作为 3D DDA 体素遍历入门。前端要把同一个 `de` 的 sphere tracing 和 DDA 结果并排显示，突出推进策略差异。
 - DDA 表格要逐步展示：当前 voxel、`side.x/y/z`、`drd`、选中的 `mask`、推进轴、累计步数和 `de(p)<0` occupancy。
@@ -146,7 +125,32 @@ DDA 初始化值得逐行讲：`p = floor(ro) + .5` 把起点落到当前 voxel 
 - Glow 掩盖关系要拆：关闭 glow、只看 occupancy、恢复 `g`、调 fog/红环，说明 demoscene 观感如何包裹硬块几何。
 - 前端展示建议：做成“Outline Voxel Tunnel DDA 页”，包含 path 相机、DDA 步进动画、center/subsample occupancy 对照、glow/fog 参数扫描和 CC-BY-NC-SA livecoding 边界提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 3D DDA 适合 voxel、Minecraft 风格空间、栅格迷宫和体素隧道。
+- `mask = step(side, side.yzx) * step(side, side.zxy)` 是选择最近轴的紧凑写法。
+- 可以把连续距离函数用作 voxel occupancy test，让 SDF 形体呈现体素化外观。
+- 在 `de` 中累计 glow 能以很低成本增加能量感和透明层次。
+- 面方向 mask 可以直接转成颜色或法线，是体素着色的基础信号。
+
+### 局限
+
+- 作者标注为 CC-BY-NC-SA，复用需要保留非商用/署名/相同方式共享约束。
+- 这是 live-coding 作品，部分结构更偏效果优先，不是严谨体素引擎。
+- 命中测试在 voxel 中心进行，几何精度和连续 SDF 不同。
+- 颜色和 glow 很依赖经验参数，适合 demoscene 风格，不适合物理材质参考。
+
+### 二次复查记录
+
+这条是“连续距离函数如何转成体素遍历视觉”的好教材。`de(p)` 本身仍像 SDF：先用 `path(p.z)` 弯曲坐标，再定义 inverted cylinder tunnel 和移动 octahedron，并在距离附近累积 `g += .015 / (.01 + d*d)`。但主循环没有用距离值作为安全步长，而是使用 3D DDA 沿网格边界跨 voxel，这就是它看起来块状、像体素隧道的根本原因。
+
+DDA 初始化值得逐行讲：`p = floor(ro) + .5` 把起点落到当前 voxel 中心，`drd = 1. / abs(rd)` 是射线跨过一个格子的轴向参数增量，`side` 记录到下一个 x/y/z 边界的距离。循环里的 `mask = step(side, side.yzx) * step(side, side.zxy)` 选择最近边界所在轴，然后只沿这个轴推进 `side` 和 `p`。每进入一个新 voxel，就用 `de(p) < 0.` 测试中心点是否进入体积。
+
+教学时可以把它和普通 sphere tracing 隧道并排讲：同一个场函数，march 策略不同，视觉语言完全不同。体素面方向由 `mask` 提供，因此颜色可以直接按 x/y/z 面变化；glow accumulation 则弥补 DDA 中心采样的硬块感，让画面有透明发光层。复用时适合做 voxel tunnel、栅格迷宫、Minecraft 风格 raycast 和体素化 SDF，不适合作为连续光滑表面的法线参考。
+
+### 质量审计记录
 
 审计结论：这是 live-coding 风格的 3D DDA 体素隧道案例，源码标注 Shadertoy 默认 CC-BY-NC-SA。它应放在 geometry.voxel-grid / voxel ray traversal 节点，而不是平滑 SDF tunnel 或普通 raymarch 分类。
 

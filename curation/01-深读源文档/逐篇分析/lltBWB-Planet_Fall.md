@@ -10,50 +10,31 @@ render_sample: artifacts/render-samples/lltBWB-Planet_Fall.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个基于球面 Fibonacci 分布的有机星球 raymarch shader。它把球面方向映射到最近的 Fibonacci 采样点，在局部坐标中重复 capsule 形状，形成类似秋季树冠/纤维簇的球形结构，再用软阴影和环境遮蔽强化厚度。
+
+## 视觉理解
 
 截图中央是一个近似星球的球形团块，表面长满秋季色调的枝状/针状结构，像由很多小树冠、珊瑚或纤维簇聚合而成。背景是低饱和灰蓝色，主体带明显环境遮蔽、软阴影和暖色漫反射。
 
 这是典型 iq 风格的 SDF 构造：视觉复杂度来自几何重复和距离场层级，而不是贴图资产。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass。`inverseSF` 是修改过的 inverse spherical Fibonacci mapping，用来从球面方向快速找附近的 Fibonacci 点；`map` 先构造基础球体，再把球面方向吸附到多组 Fibonacci 点上，局部旋转到该点切线空间后用 `sdCapsule` 生成伸出的枝条/刺状结构。三层循环使用不同点数和缩放，让表面有多尺度簇状细节。
 
 渲染部分先用 `sphIntersect` 限定球形包围体，再由 `raycast` 做最多 512 步 SDF marching。命中后 `calcNormal` 做四点法线，`calcSoftshadow` 做软阴影，主光、天光、背光、环境遮蔽和颜色 alpha 共同塑造有机星球的体积感。`AA` 会根据 `HW_PERFORMANCE` 切换，低性能路径为 1。
 
-## 重写简介
-
-一个基于球面 Fibonacci 分布的有机星球 raymarch shader。它把球面方向映射到最近的 Fibonacci 采样点，在局部坐标中重复 capsule 形状，形成类似秋季树冠/纤维簇的球形结构，再用软阴影和环境遮蔽强化厚度。
-
-## 可复用技巧
-
-- Spherical Fibonacci 点适合在球面均匀撒布细节，比经纬网重复更少极点失真。
-- `map` 返回距离同时更新颜色/遮蔽信息，可以把几何层级和材质层级绑定。
-- 复杂球面 SDF 先做球包围相交，可减少无效 marching。
-- 多层不同密度的同类 primitive 能生成自然的分形式表面。
-
-## 局限
-
-- 原作声明教育用途限制很强，不适合纳入可再分发或模型训练素材。
-- 512 步 raycast 和软阴影成本较高，移动端或批量渲染需要降采样。
-- 结构高度依赖球面场景，复用到平面地形或任意 mesh 需要重写分布逻辑。
-
-## 二次复查记录
-
-这条应作为“球面均匀分布 SDF 细节”重点案例。`inverseSF` 是核心入口：它根据方向向量估计最近的 spherical Fibonacci 样本编号，避免在球面上做经纬网分布造成极点拥挤。`map` 先以基础球作为 envelope，再在球面方向附近查找 Fibonacci 点，将局部坐标旋到样本点附近生成 capsule 枝条。
-
-几何层级是多尺度的。外层 700 点决定细密球面覆盖，中间循环用 65 到 140 左右的点数和不同 scale 再次布置 capsule 簇；`color.w` 被当作遮蔽/覆盖因子，跟随最近 primitive 的关系更新。这样材质颜色和几何密度绑定，形成秋季树冠、纤维或珊瑚一样的团簇感。
-
-渲染链路也值得教学：先用 `sphIntersect` 限定包围球区间，再在区间内 raycast；命中后用四点法线、软阴影、主光、天光、背光和 Fresnel rim 累积。它是把“空间分布算法”与“完整 SDF 着色”结合得很成熟的示例，但版权说明限制明确，只适合学习分析和链接引用。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 标签建议：spherical Fibonacci、球面细节分布、capsule SDF、有机星球、软阴影、版权受限学习材料。
 - 手册中应解释为什么不用经纬网：Fibonacci 分布更均匀、极点伪影少。
 - 可与普通 sphere displacement 对比，强调这里是真几何 capsule 簇而非贴图 bump。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照。难度 4，定位：核心样本。
 
@@ -79,7 +60,7 @@ deep_status: reviewed_visual_and_code
 - 做性能和授权边界记录。比较低点数、低步数、关闭阴影/AA 与完整版本的差异，同时在文档里保留原作强限制授权：这里只讲 spherical Fibonacci 与 capsule SDF 思路，不把源码当可复用或训练材料。
 - 与普通星球贴图、球面 Voronoi、Mandelbulb 分形做对照，说明本例是 spherical Fibonacci 几何细节，不是材质 bump 或通用行星渲染。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 学习入口应是“spherical Fibonacci 几何细节”。这篇不是普通星球贴图，而是在球面上均匀撒布 capsule 簇，形成真实 SDF 几何覆盖。
 - 前端应提供分布对照：经纬网撒点、随机球面撒点、spherical Fibonacci 撒点、`inverseSF` 查找结果和切线空间 capsule。这样能解释为什么它不走普通 UV 分布。
@@ -87,7 +68,30 @@ deep_status: reviewed_visual_and_code
 - 可交互参数建议包括点数层级、capsule 半径/长度、球包围裁剪、步数、阴影、AA、天光/背光和低质量模式。授权限制必须常驻显示，只做算法学习和链接引用。
 - 前端展示建议：详情页做“球面分布实验台”，左侧比较经纬网与 Fibonacci 分布，右侧显示最终有机星球；代码区只展示分析摘要和函数名，不抽取受限源码。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- Spherical Fibonacci 点适合在球面均匀撒布细节，比经纬网重复更少极点失真。
+- `map` 返回距离同时更新颜色/遮蔽信息，可以把几何层级和材质层级绑定。
+- 复杂球面 SDF 先做球包围相交，可减少无效 marching。
+- 多层不同密度的同类 primitive 能生成自然的分形式表面。
+
+### 局限
+
+- 原作声明教育用途限制很强，不适合纳入可再分发或模型训练素材。
+- 512 步 raycast 和软阴影成本较高，移动端或批量渲染需要降采样。
+- 结构高度依赖球面场景，复用到平面地形或任意 mesh 需要重写分布逻辑。
+
+### 二次复查记录
+
+这条应作为“球面均匀分布 SDF 细节”重点案例。`inverseSF` 是核心入口：它根据方向向量估计最近的 spherical Fibonacci 样本编号，避免在球面上做经纬网分布造成极点拥挤。`map` 先以基础球作为 envelope，再在球面方向附近查找 Fibonacci 点，将局部坐标旋到样本点附近生成 capsule 枝条。
+
+几何层级是多尺度的。外层 700 点决定细密球面覆盖，中间循环用 65 到 140 左右的点数和不同 scale 再次布置 capsule 簇；`color.w` 被当作遮蔽/覆盖因子，跟随最近 primitive 的关系更新。这样材质颜色和几何密度绑定，形成秋季树冠、纤维或珊瑚一样的团簇感。
+
+渲染链路也值得教学：先用 `sphIntersect` 限定包围球区间，再在区间内 raycast；命中后用四点法线、软阴影、主光、天光、背光和 Fresnel rim 累积。它是把“空间分布算法”与“完整 SDF 着色”结合得很成熟的示例，但版权说明限制明确，只适合学习分析和链接引用。
+
+### 质量审计记录
 
 审计结论：这篇应归入 spherical Fibonacci SDF detailing / organic capsule-cluster planet / high-cost iq educational reference。它是真几何簇状表面，不是贴图位移或普通星球材质。
 

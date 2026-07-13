@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_vcr_video_cc_by_nc_sa_4
 ```
 
-## 视觉判断
+## 简介
+
+VCR distortion 是一个单 pass 老录像带劣化滤镜。它对视频 uv 做屏幕曲率、水平漂移、垂直跳帧、横向噪声条、雪花噪声、暗角和扫描线调制。适合作为“VHS/CRT 风格化”“视频故障”“复古监控画面”的实现参考。
+
+## 视觉理解
 
 这是一个 VHS/VCR 磁带劣化风格的视频后处理。缩略图是灰黑色视频画面，带明显噪声、横向扫描线、画面弯曲、拖影和暗角，像老录像带暂停或信号不稳时的残影。它适合做“复古监控”“损坏录像”“CRT/VHS 氛围”的基础滤镜。
 
@@ -19,7 +23,9 @@ deep_status: reviewed_visual_and_code_vcr_video_cc_by_nc_sa_4
 
 原始标签：video, crt, scanline, vhs, vcr。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 `noise(p)` 从噪声纹理 `iChannel1` 采样，并用 `iTime` 滚动坐标制造时变雪花。`onOff()` 用多个正弦组合生成间歇开关，驱动偶发的水平漂移和垂直跳帧。`ramp()` 与 `stripes()` 生成横向亮条，用来模拟磁带噪声带。
 
@@ -33,51 +39,13 @@ Pass 结构：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 1: texture `0c7b...6f5.png`<br>0: video `3405...153.ogv` | 0: `4dfGRr` |
 
-## 重写简介
-
-VCR distortion 是一个单 pass 老录像带劣化滤镜。它对视频 uv 做屏幕曲率、水平漂移、垂直跳帧、横向噪声条、雪花噪声、暗角和扫描线调制。适合作为“VHS/CRT 风格化”“视频故障”“复古监控画面”的实现参考。
-
-## 可复用技巧
-
-- 用低频时间 window 控制局部水平偏移，可以模拟磁带拉扯。
-- 垂直坐标取 `mod()` 后整体跳动，能快速做 VCR 同步丢失感。
-- 噪声条、雪花和扫描线分开叠加，调参时更直观。
-- 桶形 uv 变形加暗角，是复古屏幕滤镜的基础组合。
-
-## 局限
-
-- 复用受 CC BY-NC-SA 4.0 约束。
-- 这是单帧后处理，不包含真实磁带拖尾的时间反馈。
-- 风格强依赖输入视频亮度；过暗或过亮素材需要重新调噪声和暗角。
-- 没有色散/RGB 分离，若要更像 VHS 可另加 chroma shift。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 可作为 video runtime 的稳定样本，验证视频帧更新、噪声纹理和屏幕空间滤镜。
 - 二次深读优先拆 `getVideo()` 的 window/shift 逻辑。
 - 适合和 GM Shaders CRT、80's raymarching 的 old screen pass 对照。
 
-## 二次复查记录
-
-### 学习定位
-
-这个 shader 应该放在“VHS/VCR 单帧视频后处理”这一类。它不使用反馈 buffer，而是用当前视频帧、噪声纹理和一组时间函数模拟录像带的水平拉扯、垂直同步跳动、噪声条、雪花、暗角和扫描线。
-
-### 源码确认
-
-源码声明 CC BY-NC-SA 4.0。`noise(p)` 从 `iChannel1` 噪声纹理采样，并让采样坐标随 `iTime` 滚动。`onOff(a,b,c)` 用嵌套 sin/cos 生成偶发开关，驱动 glitch 发生时机。`stripes(uv)` 用 `ramp(mod(...), .5, .6)` 生成横向磁带噪声条，再乘噪声强度。
-
-`getVideo(uv)` 是核心失真层。它构造一个随时间沿 y 移动的 window，在该局部区域内把 x 加上正弦扰动；同时 `vShift` 对 y 做周期跳动并 `mod` 回 0..1，模拟垂直同步不稳。主函数先用 `screenDistort` 做桶形曲率，再按顺序叠加条纹、噪声、暗角和扫描线亮度调制。
-
-### 和相邻案例的区别
-
-它和 `Video Glitch` 都是视频故障，但 `Video Glitch` 更强调按扫描线的 RGB shift 和横向撕裂；这个案例更像旧录像带/CRT 屏幕整体劣化，包含屏幕曲率、暗角和同步跳动。它没有时间反馈，所以真实拖影和磁带残留感有限。
-
-### 学习建议
-
-读它时把 `getVideo` 和后处理层分开。先关闭噪声、扫描线和暗角，只观察 uv shift；再逐层打开 `stripes`、`noise`、vignette。复用时可再补 chroma shift 和 frame feedback，让 VHS 感更完整。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM。难度 3，定位：核心样本。
 
@@ -103,7 +71,7 @@ VCR distortion 是一个单 pass 老录像带劣化滤镜。它对视频 uv 做�
 - 建立失真层顺序图：视频采样坐标失真、屏幕曲率、磁带条纹、雪花、扫描线、暗角、可选色偏按顺序列出。后处理教学应让每层都能单独开关。
 - 前端预览建议显示原视频和处理后视频并排，附一个“失真 UV 热力图”。这样能帮助学习者看到它不是单纯加噪声，而是先改变采样坐标。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 distortion-UV heatmap。显示原始视频 UV、`getVideo` 后 UV、水平 window 拉扯、`vShift` 垂直跳动和 `screenDistort` 桶形曲率。
 - 做 analog-layer stack。逐层开关 stripes、滚动 snow noise、scanlines、vignette、screen curvature、可选 chroma shift 和 final grade。
@@ -111,7 +79,43 @@ VCR distortion 是一个单 pass 老录像带劣化滤镜。它对视频 uv 做�
 - 做 no-feedback-vs-feedback extension。对比当前单帧 VCR 滤镜、增加历史 buffer 拖影、清屏/衰减参数和真实磁带残影边界。
 - 前端展示建议：提供 original/processed side-by-side、UV distortion heatmap、layer toggles、video/noise dependency badges、CC BY-NC-SA 4.0 badge 和“单 pass VCR/VHS 视频劣化滤镜非真实磁带反馈模拟”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用低频时间 window 控制局部水平偏移，可以模拟磁带拉扯。
+- 垂直坐标取 `mod()` 后整体跳动，能快速做 VCR 同步丢失感。
+- 噪声条、雪花和扫描线分开叠加，调参时更直观。
+- 桶形 uv 变形加暗角，是复古屏幕滤镜的基础组合。
+
+### 局限
+
+- 复用受 CC BY-NC-SA 4.0 约束。
+- 这是单帧后处理，不包含真实磁带拖尾的时间反馈。
+- 风格强依赖输入视频亮度；过暗或过亮素材需要重新调噪声和暗角。
+- 没有色散/RGB 分离，若要更像 VHS 可另加 chroma shift。
+
+### 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“VHS/VCR 单帧视频后处理”这一类。它不使用反馈 buffer，而是用当前视频帧、噪声纹理和一组时间函数模拟录像带的水平拉扯、垂直同步跳动、噪声条、雪花、暗角和扫描线。
+
+### 源码确认
+
+源码声明 CC BY-NC-SA 4.0。`noise(p)` 从 `iChannel1` 噪声纹理采样，并让采样坐标随 `iTime` 滚动。`onOff(a,b,c)` 用嵌套 sin/cos 生成偶发开关，驱动 glitch 发生时机。`stripes(uv)` 用 `ramp(mod(...), .5, .6)` 生成横向磁带噪声条，再乘噪声强度。
+
+`getVideo(uv)` 是核心失真层。它构造一个随时间沿 y 移动的 window，在该局部区域内把 x 加上正弦扰动；同时 `vShift` 对 y 做周期跳动并 `mod` 回 0..1，模拟垂直同步不稳。主函数先用 `screenDistort` 做桶形曲率，再按顺序叠加条纹、噪声、暗角和扫描线亮度调制。
+
+### 和相邻案例的区别
+
+它和 `Video Glitch` 都是视频故障，但 `Video Glitch` 更强调按扫描线的 RGB shift 和横向撕裂；这个案例更像旧录像带/CRT 屏幕整体劣化，包含屏幕曲率、暗角和同步跳动。它没有时间反馈，所以真实拖影和磁带残留感有限。
+
+### 学习建议
+
+读它时把 `getVideo` 和后处理层分开。先关闭噪声、扫描线和暗角，只观察 uv shift；再逐层打开 `stripes`、`noise`、vignette。复用时可再补 chroma shift 和 frame feedback，让 VHS 感更完整。
+
+### 质量审计记录
 
 审计结论：这是 CC BY-NC-SA 4.0 的单 pass VCR/VHS 视频劣化滤镜，应放在 material.postprocess-color / analog video distortion 节点。它不依赖反馈历史，而是用当前视频帧、噪声纹理和时间函数模拟老录像带的同步不稳、磁带噪声和屏幕显示缺陷。
 

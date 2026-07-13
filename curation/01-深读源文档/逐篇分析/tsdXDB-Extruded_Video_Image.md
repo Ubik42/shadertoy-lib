@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/tsdXDB-Extruded_Video_Image.png
 deep_status: reviewed_code_local_preview_issue
 ```
 
-## 视觉判断
+## 简介
+
+一个把视频亮度转成 3D 挤出像素柱的 raymarch shader。它按网格采样输入视频，将亮度量化为高度，并在高对比区域自动细分小块，再用法线、阴影、AO 和 sparkle 做浮雕式视频画面。
+
+## 视觉理解
 
 历史本地截图几乎全黑，未能得到原本应有的 extruded video/image 画面。源码明确依赖 `iChannel0` 视频/图像输入；旧截图更像是输入资源缺失或视频帧不可用时的输出。读者应从“视频亮度如何变成 SDF 挤出高度”学习它，而不是按旧黑屏样张评价。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass，但逻辑并不简单。注释说明它受 flockaroo 的 voxel video 启发，用 raymarched extrusion 做单 pass 版视频图像浮雕。源码默认开启 `SUBDIVIDE`、`SPARKLES` 和 `GRAYSCALE`，目标是把视频亮度变成立体方块高度。
 
@@ -24,33 +30,7 @@ deep_status: reviewed_code_local_preview_issue
 
 `map(p)` 把地面和 blocks 合并，并记录 `gID`/`objID`。`trace` 用最多 64 步 raymarch，步长乘 0.7 稳定前进。命中后计算法线、软阴影、AO、灯光和相机光；物体颜色来自视频采样或灰度，高度块上还可用 hash 加闪烁 sparkles。
 
-## 重写简介
-
-一个把视频亮度转成 3D 挤出像素柱的 raymarch shader。它按网格采样输入视频，将亮度量化为高度，并在高对比区域自动细分小块，再用法线、阴影、AO 和 sparkle 做浮雕式视频画面。
-
-## 可复用技巧
-
-- 视频/图像的灰度可直接作为高度场或柱体 extrusion 数据。
-- 大格按局部高度差自适应细分，能在成本固定时增强边缘细节。
-- 对 box extrusion 使用 SDF raymarch，可把 2D 像素图变成立体建筑/浮雕。
-- 用原图颜色回填物体表面，能保留视频内容识别度。
-
-## 局限
-
-- 历史本地自动预览未拿到有效视频输入，当前记录以源码阅读为主；前端展示应提供有效输入帧和挤出后结果。
-- 单 pass raymarch 大量柱体，复杂输入下性能压力较高。
-- 高度来自亮度，暗色但重要的图像区域会被压低。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 学习定位：这是 texture/media-driven geometry 案例，不是普通视频滤镜；视频帧必须先变成高度，再进入 SDF box extrusion。
-- Pass / 输入：单 Image pass；`iChannel0` 是 `.webm` video。没有 texture 辅助、sound、volume 或 mesh/model 资源。
-- 源码确认：`getTex()` 从 video 采样并做画面适配，`hm()` 转灰度高度；`blocks()` 以 1/16 网格生成 box extrusion，`SUBDIVIDE` 分支检查四角高度差并拆成四个小块；`map()` 合并地面和柱体，`trace()` 64 步 raymarch；表面再用 soft shadow、AO、sparkles 和灰度/原色模式着色。
-- 预览判断：黑屏优先检查 video frame；如果 frame 有效但仍黑，下一步看相机和 `fract(p/2.-.5)` 的采样范围是否在本地视频纹理尺寸下取到黑边。
-- 教学拆分：视频输入稳定后可拆“video brightness extrusion”“adaptive block subdivision”“single-pass raymarched image relief”。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体。辅助关联：SDF 基元、布尔组合与 Raymarching、高度场追踪：海面、地形与单值表面。难度 4，定位：核心样本。
 
@@ -75,7 +55,31 @@ deep_status: reviewed_code_local_preview_issue
 - 第七阶段测试输入类型。用人脸、城市、黑白图标、低对比视频、高噪声视频各跑一次，记录哪些内容适合挤出、哪些会变成碎柱或低矮暗块；前端展示应同时放有效视频帧与挤出结果对照。
 - 最后把该案例标为 media-driven geometry：视频帧先转成高度数据，再进入 SDF 建模和光照；它不是普通视频滤镜，也不是通用模型生成管线。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 视频/图像的灰度可直接作为高度场或柱体 extrusion 数据。
+- 大格按局部高度差自适应细分，能在成本固定时增强边缘细节。
+- 对 box extrusion 使用 SDF raymarch，可把 2D 像素图变成立体建筑/浮雕。
+- 用原图颜色回填物体表面，能保留视频内容识别度。
+
+### 局限
+
+- 历史本地自动预览未拿到有效视频输入，当前记录以源码阅读为主；前端展示应提供有效输入帧和挤出后结果。
+- 单 pass raymarch 大量柱体，复杂输入下性能压力较高。
+- 高度来自亮度，暗色但重要的图像区域会被压低。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 学习定位：这是 texture/media-driven geometry 案例，不是普通视频滤镜；视频帧必须先变成高度，再进入 SDF box extrusion。
+- Pass / 输入：单 Image pass；`iChannel0` 是 `.webm` video。没有 texture 辅助、sound、volume 或 mesh/model 资源。
+- 源码确认：`getTex()` 从 video 采样并做画面适配，`hm()` 转灰度高度；`blocks()` 以 1/16 网格生成 box extrusion，`SUBDIVIDE` 分支检查四角高度差并拆成四个小块；`map()` 合并地面和柱体，`trace()` 64 步 raymarch；表面再用 soft shadow、AO、sparkles 和灰度/原色模式着色。
+- 预览判断：黑屏优先检查 video frame；如果 frame 有效但仍黑，下一步看相机和 `fract(p/2.-.5)` 的采样范围是否在本地视频纹理尺寸下取到黑边。
+- 教学拆分：视频输入稳定后可拆“video brightness extrusion”“adaptive block subdivision”“single-pass raymarched image relief”。
+
+### 质量审计记录
 
 审计结论：这是一个视频亮度挤出成 3D 浮雕的单 pass raymarch 案例，源码没有明确统一许可证。当前本地黑屏主要是 video input/帧上传问题，不代表算法失效。
 

@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_sdf_refraction_internal_march_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个 SDF 透明折射路径测试。它先 raymarch 到圆角盒外表面，用 `refract` 进入物体；进入后通过反向距离步进找到出口，再折射或全反射出去；路径还可能继续命中内部彩色结构、反射球/地面或 cubemap 环境。固定 6 段路径让画面呈现玻璃、镜面和内部折射混合的效果。
+
+在学习地图里，它是“玻璃不是只算一个法线高光”的案例。它展示了 SDF 透明材质最基本的路径组织：外部 march、内部 march、出口法线、IOR、全反射、环境采样。
+
+## 视觉理解
 
 缩略图是一个灰色环境中的透明/镜面 SDF 物体：中心是倾斜的圆角立方体，表面反射和折射出蓝紫色环境色，周围有若干玻璃球和反射地面。画面重点是透明材质内部的折射路径，而不是单纯表面高光。
 
@@ -21,7 +27,9 @@ deep_status: reviewed_visual_and_code_sdf_refraction_internal_march_deep
 
 源码开头包含 The Art of Code / BigWings 的 raymarch 起点代码和 MIT License 说明；本条目还依赖 `iChannel0` cubemap 六面资源。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 基础 SDF 包括圆角盒 `sdRoundBox`、普通盒 `sdBox` 和 `opSmoothUnion`。`GetDist` 返回一个 `Hit` 结构：
 
@@ -85,13 +93,7 @@ texture(iChannel0, rd.xyz).xyz
 
 并和灰色背景按距离与 fresnel 混合。最后做 gamma correction。
 
-## 重写简介
-
-一个 SDF 透明折射路径测试。它先 raymarch 到圆角盒外表面，用 `refract` 进入物体；进入后通过反向距离步进找到出口，再折射或全反射出去；路径还可能继续命中内部彩色结构、反射球/地面或 cubemap 环境。固定 6 段路径让画面呈现玻璃、镜面和内部折射混合的效果。
-
-在学习地图里，它是“玻璃不是只算一个法线高光”的案例。它展示了 SDF 透明材质最基本的路径组织：外部 march、内部 march、出口法线、IOR、全反射、环境采样。
-
-## 教学拆解
+### 教学拆解
 
 建议按六步读：
 
@@ -104,42 +106,7 @@ texture(iChannel0, rd.xyz).xyz
 
 练习时可以把 `IOR` 从 1.35 改到 1.0、1.1、1.5，对比折射强度；再把 `bo` 从 6 改到 1、2、4，观察多段路径对画面复杂度的贡献；最后注释全内反射 fallback，看边界情况下会发生什么。
 
-## 可复用技巧
-
-- SDF 透明体可以通过“外部 march + 内部反向 march”找到出射点。
-- `refract` 返回零向量时需要全反射 fallback，否则路径会断掉。
-- 对透明物体，入口和出口法线方向必须分别处理，出口通常要取反。
-- 固定小次数路径循环可以在实时 shader 里近似多次反射/折射。
-- Cubemap 是透明材质最直接的环境来源，资源绑定质量会显著影响观感。
-
-## 局限
-
-- 这不是物理路径追踪；没有 Beer-Lambert 吸收、色散、真实能量守恒或随机采样。
-- 对象 id 和布尔结构较实验化，可读性不如教学最小例子。
-- 固定 6 次路径可能仍然漏掉复杂内部反射，也可能在某些角度出现数值瑕疵。
-- 依赖 cubemap 六面资源，本地预览必须正确加载 `iChannel0`。
-
-## 二次复查记录
-
-### 学习定位
-
-这个 shader 应该放在“SDF 透明折射路径 / 内部反向 marching”这一类。它比常见玻璃 shader 更值得学的地方是：透明物体不是表面上采一次 cubemap，而是显式组织入口、内部行进、出口、二次折射和全反射兜底。
-
-### 源码确认
-
-源码里 `Hit` 同时携带距离、对象类型和重复 cell id。`GetDist` 用对象 id 区分透明圆角盒壳体、内部彩色重复结构、反射球/地面等环境几何。`RayMarch(ro, rd, direction)` 的特殊点是 `dS = h.d * direction`：外部追踪用 `direction = 1.`，进入透明体内部后用 `direction = -1.`，让射线从负距离区域 march 到另一侧出口。
-
-主路径循环最多 6 段。命中透明体 `obj==0` 时，先用 `refract(rd,n,1./IOR)` 得到入射折射方向，再从 `p-n*.003` 开始内部反向 march；出口点法线取 `-GetNormal(pIn)`，再用 `refract(rIn,nIn,IOR)` 折射出射。如果出射折射为零向量，就用 `reflect(-rIn,nIn)` 表示全内反射 fallback。
-
-### 和相邻案例的区别
-
-它和只做 Fresnel 反射的玻璃球、或者只用屏幕偏移模拟折射的后处理不同。这个案例在 SDF 体内寻找出口点，因此可以表达厚度、内部结构遮挡和多段路径。它仍不是物理路径追踪，没有吸收、色散和随机多样本，但路径结构比表面近似完整得多。
-
-### 学习建议
-
-读它时把 `obj==0` 分支单独抄成流程图：入口法线、入射折射、内部 march、出口法线、出射折射、全反射。改参数时先调 `IOR` 和路径次数 `bo`，再考虑内部结构颜色。这个案例适合做透明 SDF 章节的核心样本。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期。难度 3，定位：教程样本。
 
@@ -165,7 +132,7 @@ texture(iChannel0, rd.xyz).xyz
 - 第七阶段加入简单吸收实验。沿内部路径长度乘一个 Beer-Lambert 近似色衰减，对比原作无吸收版本，理解为什么透明体不只需要折射方向，也需要路径长度语义。
 - 第八阶段写物理边界。明确它演示的是透明 SDF 内部路径结构：入口、出口、IOR、全反射；不包含色散、能量守恒、随机多样本或完整物理路径追踪。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 transparent-path state table。按路径段显示 object id、entry point、entry normal、refracted-in ray、internal march distance、exit point、exit normal、refracted-out ray 和 fallback branch。
 - 做 `RayMarch(direction)` visualizer。对比外部 `direction=1` 与内部 `direction=-1` 的步进轨迹、每步距离、负距离区域和出射面命中。
@@ -173,7 +140,44 @@ texture(iChannel0, rd.xyz).xyz
 - 做 contribution ablation。开关 cubemap、内部彩色结构、反射球/地面、全反射 fallback、Beer-like 吸收实验和 Fresnel 权重。
 - 前端展示建议：提供 path-segment scrubber、entry/exit normal overlay、internal march debug、IOR/bounce controls、cubemap dependency badge、ablation toggles 和“透明 SDF 内部路径教程非完整物理 path tracer”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- SDF 透明体可以通过“外部 march + 内部反向 march”找到出射点。
+- `refract` 返回零向量时需要全反射 fallback，否则路径会断掉。
+- 对透明物体，入口和出口法线方向必须分别处理，出口通常要取反。
+- 固定小次数路径循环可以在实时 shader 里近似多次反射/折射。
+- Cubemap 是透明材质最直接的环境来源，资源绑定质量会显著影响观感。
+
+### 局限
+
+- 这不是物理路径追踪；没有 Beer-Lambert 吸收、色散、真实能量守恒或随机采样。
+- 对象 id 和布尔结构较实验化，可读性不如教学最小例子。
+- 固定 6 次路径可能仍然漏掉复杂内部反射，也可能在某些角度出现数值瑕疵。
+- 依赖 cubemap 六面资源，本地预览必须正确加载 `iChannel0`。
+
+### 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“SDF 透明折射路径 / 内部反向 marching”这一类。它比常见玻璃 shader 更值得学的地方是：透明物体不是表面上采一次 cubemap，而是显式组织入口、内部行进、出口、二次折射和全反射兜底。
+
+### 源码确认
+
+源码里 `Hit` 同时携带距离、对象类型和重复 cell id。`GetDist` 用对象 id 区分透明圆角盒壳体、内部彩色重复结构、反射球/地面等环境几何。`RayMarch(ro, rd, direction)` 的特殊点是 `dS = h.d * direction`：外部追踪用 `direction = 1.`，进入透明体内部后用 `direction = -1.`，让射线从负距离区域 march 到另一侧出口。
+
+主路径循环最多 6 段。命中透明体 `obj==0` 时，先用 `refract(rd,n,1./IOR)` 得到入射折射方向，再从 `p-n*.003` 开始内部反向 march；出口点法线取 `-GetNormal(pIn)`，再用 `refract(rIn,nIn,IOR)` 折射出射。如果出射折射为零向量，就用 `reflect(-rIn,nIn)` 表示全内反射 fallback。
+
+### 和相邻案例的区别
+
+它和只做 Fresnel 反射的玻璃球、或者只用屏幕偏移模拟折射的后处理不同。这个案例在 SDF 体内寻找出口点，因此可以表达厚度、内部结构遮挡和多段路径。它仍不是物理路径追踪，没有吸收、色散和随机多样本，但路径结构比表面近似完整得多。
+
+### 学习建议
+
+读它时把 `obj==0` 分支单独抄成流程图：入口法线、入射折射、内部 march、出口法线、出射折射、全反射。改参数时先调 `IOR` 和路径次数 `bo`，再考虑内部结构颜色。这个案例适合做透明 SDF 章节的核心样本。
+
+### 质量审计记录
 
 - 分类确认：应放在透明/折射/SDF 内部路径教程。它不是表面 Fresnel 玻璃，而是显式进入 SDF 内部并寻找出口的路径结构。
 - 技术可信度：现有分析准确覆盖 `Hit` 对象分类、`RayMarch(direction)`、内部 `direction=-1`、入口/出口法线、IOR、全反射 fallback、反射物体和 cubemap 环境。需说明没有吸收/色散/能量守恒。

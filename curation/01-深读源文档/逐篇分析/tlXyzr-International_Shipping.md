@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/tlXyzr-International_Shipping.png
 deep_status: reviewed_visual_and_code_cc0_water_heightmap
 ```
 
-## 视觉判断
+## 简介
+
+CC0 折纸船水面 heightmap shader。它用 Buffer A 在 128 帧内渐进生成 Phillips spectrum 波浪高度图，Buffer B 在该 heightmap 上 raycast 水面和折纸船 SDF，并用固定队列做有限反射，Image pass 做加载条、grading 和暗角。
+
+## 视觉理解
 
 本地截图是写实风格水面上的折纸小船：近景一只棕橙色纸船漂在有波纹的水面上，背后有柔和反光和浅景深/多采样噪声，船体在水面投下暗色倒影。画面重心不是大海场景，而是水面 heightmap、反射和纸船 SDF 的组合。
 
 原始描述说明它从 International Shipping 移植到 Shadertoy，包含正确 water heightmap 和 multisampling；水面 heightmap 需要约 2 秒在前 128 帧内算完。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 Common + Buffer A + Buffer B + Image。Buffer A 逐帧生成波浪 heightmap，Buffer B 做 ray casting / recursive reflections / multisampling，Image pass 做 grading 和 loading bar。
 
@@ -44,39 +50,13 @@ Pass 结构如下：
 | Buffer B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:XsXGR8 |
 | Common | common | `common.glsl` | - | - |
 
-## 重写简介
-
-CC0 折纸船水面 heightmap shader。它用 Buffer A 在 128 帧内渐进生成 Phillips spectrum 波浪高度图，Buffer B 在该 heightmap 上 raycast 水面和折纸船 SDF，并用固定队列做有限反射，Image pass 做加载条、grading 和暗角。
-
-## 可复用技巧
-
-- 昂贵预计算可以拆到多帧 buffer 里完成，前几帧显示 loading bar，后续再启用高质量渲染。
-- 水面 heightmap 和局部 wake 可叠加：全局波浪来自频谱，船体附近波纹来自解析函数。
-- 用小型 ray queue 管理反射，比递归函数更适合 GLSL/WebGL。
-- 折纸类物体可以用若干三角面距离场拼出，适合低多边形纸艺视觉。
-
-## 局限
-
-- 源码声明 CC0，可宽松复用，但仍建议保留来源说明方便追溯。
-- 前 128 帧是预计算期，自动截图需要等待足够时间，否则只能看到 loading 或未收敛水面。
-- 水面反射和船体 shading 是风格化近似，不是物理严格海洋渲染。
-- 代码自身注释承认部分 boat shading 比较 spaghetti，二次开发前应先重构。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 与 `Very fast procedural ocean`、`Moana Water Shader`、`Seascape` 对比水面建模路径。
 - 把 “multi-frame precompute buffer” 整理成工程模式页。
 - 为 render:samples 增加按 shader id 配置 settle 时间，避免预计算样本误判。
 
-## 二次复查记录
-
-这条最适合放进“多 pass 状态工程”和“水面高度场”章节。它不是单 pass 里即时算一点波纹，而是明确把渲染分成三段：Buffer A 用 `WAVE_DEPTH 128` 帧逐步生成 Phillips spectrum 风格的波浪高度数据；Buffer B 等待高度图可用后，围绕 `heightmap`、`heightmapNormal`、`wake` 和折纸船 SDF 做主渲染；Image pass 则负责加载期提示和最终显示。这种结构能教会学习者：Shadertoy 的 buffer 不只是后处理，也可以承担预计算缓存和跨帧状态。
-
-Buffer A 的重点是“先把海面当数据生产出来”。`phillips_spectrum`、随机种子数组和帧索引一起把频谱层分摊到多个 frame，避免一帧内完成全部海浪合成。Buffer B 再把这个高度场当作可查询表面：`castRay` 同时判断船体 SDF 距离和水面高度差，命中水面后走 `heightmapNormal` 做反射/折射倾向，命中船体后走 `sceneGrad` 和 `shadeBoat`。`recursivelyRender` 用固定深度队列模拟有限反射，而不是递归调用，这对 GLSL 环境尤其实际。
-
-教学上要强调它的独特亮点是“水体 + 物体 + 反射队列 + 加载流程”的完整工程组合。很多 ocean shader 只展示漂亮海面，这条把一个小折纸船放到水面里，还用 `wake` 在高度图上补船尾扰动，学习价值更接近可交互场景。它的限制也清楚：128 帧预计算意味着首屏不是即时结果；船体是简化三角片 SDF；反射是有限近似，不是通用路径追踪。作为 CC0 参考，它很适合拆出一个“离线/跨帧生成水面数据，然后主 pass 查询”的模板。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪：海面、地形与单值表面、SDF 基元、布尔组合与 Raymarching。难度 5，定位：参考样本。
 
@@ -107,7 +87,31 @@ CC0 折纸船水面 heightmap shader。它用 Buffer A 在 128 帧内渐进生�
 - 做折纸船 SDF 拆面图。列出每个 `udTriangle` 面片、法线、材质色和与水面的相对位置，解释低多边形纸船不是外部模型资源。
 - 前端展示建议：提供预计算进度、heightmap/wake/normal、boat SDF faces、ray queue、Image grading 和 CC0 可复用提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 昂贵预计算可以拆到多帧 buffer 里完成，前几帧显示 loading bar，后续再启用高质量渲染。
+- 水面 heightmap 和局部 wake 可叠加：全局波浪来自频谱，船体附近波纹来自解析函数。
+- 用小型 ray queue 管理反射，比递归函数更适合 GLSL/WebGL。
+- 折纸类物体可以用若干三角面距离场拼出，适合低多边形纸艺视觉。
+
+### 局限
+
+- 源码声明 CC0，可宽松复用，但仍建议保留来源说明方便追溯。
+- 前 128 帧是预计算期，自动截图需要等待足够时间，否则只能看到 loading 或未收敛水面。
+- 水面反射和船体 shading 是风格化近似，不是物理严格海洋渲染。
+- 代码自身注释承认部分 boat shading 比较 spaghetti，二次开发前应先重构。
+
+### 二次复查记录
+
+这条最适合放进“多 pass 状态工程”和“水面高度场”章节。它不是单 pass 里即时算一点波纹，而是明确把渲染分成三段：Buffer A 用 `WAVE_DEPTH 128` 帧逐步生成 Phillips spectrum 风格的波浪高度数据；Buffer B 等待高度图可用后，围绕 `heightmap`、`heightmapNormal`、`wake` 和折纸船 SDF 做主渲染；Image pass 则负责加载期提示和最终显示。这种结构能教会学习者：Shadertoy 的 buffer 不只是后处理，也可以承担预计算缓存和跨帧状态。
+
+Buffer A 的重点是“先把海面当数据生产出来”。`phillips_spectrum`、随机种子数组和帧索引一起把频谱层分摊到多个 frame，避免一帧内完成全部海浪合成。Buffer B 再把这个高度场当作可查询表面：`castRay` 同时判断船体 SDF 距离和水面高度差，命中水面后走 `heightmapNormal` 做反射/折射倾向，命中船体后走 `sceneGrad` 和 `shadeBoat`。`recursivelyRender` 用固定深度队列模拟有限反射，而不是递归调用，这对 GLSL 环境尤其实际。
+
+教学上要强调它的独特亮点是“水体 + 物体 + 反射队列 + 加载流程”的完整工程组合。很多 ocean shader 只展示漂亮海面，这条把一个小折纸船放到水面里，还用 `wake` 在高度图上补船尾扰动，学习价值更接近可交互场景。它的限制也清楚：128 帧预计算意味着首屏不是即时结果；船体是简化三角片 SDF；反射是有限近似，不是通用路径追踪。作为 CC0 参考，它很适合拆出一个“离线/跨帧生成水面数据，然后主 pass 查询”的模板。
+
+### 质量审计记录
 
 审计结论：这是 CC0 水面 heightmap 预计算、纸船 SDF 和有限反射队列的多 pass 工程案例。它应放在“跨帧 buffer 预计算”和“水面高度场交互物体”两个学习路径中。
 

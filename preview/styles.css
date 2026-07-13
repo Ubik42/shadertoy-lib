@@ -594,6 +594,31 @@ button:focus-visible {
   margin: 0;
 }
 
+.code-teaching-section {
+  display: grid;
+  gap: 12px;
+}
+
+.code-explanation-block {
+  display: grid;
+  gap: 6px;
+}
+
+.code-explanation-block h5 {
+  margin: 0;
+  color: #f3f0e8;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.code-explanation-copy {
+  color: #d4cec0;
+}
+
+.code-learning-block {
+  margin-top: 1px;
+}
+
 .user-note-section {
   display: grid;
   gap: 8px;

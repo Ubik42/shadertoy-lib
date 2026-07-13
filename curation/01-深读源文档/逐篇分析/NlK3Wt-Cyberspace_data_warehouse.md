@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/NlK3Wt-Cyberspace_data_warehouse.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个 hex grid 到等距 cube 的赛博数据仓库 shader。它把每个六边形 cell 拆成方块顶面和侧面，在格子上生成开合孔洞、升降发光球和闪烁数据像素，形成无限滚动的蓝色数据空间。
+
+## 视觉理解
 
 截图是蓝色赛博空间数据仓库：等距立方格铺满画面，格子上有发光球、方形孔洞和闪烁数据块。整体像俯视的无限服务器/数据栈，既有规则重复，也有局部随机动画。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass，核心是把 2D hex grid 变成等距立方体。`getHex` 来自 Shane 的极简六边形网格工具，返回当前 hex cell 和局部坐标。`HexToSqr` 再把 hex 局部坐标划分成 cube top/right/left 三个面，使一个六边形 tile 看起来像等距立方体。
 
@@ -24,38 +30,13 @@ deep_status: reviewed_visual_and_code
 
 主函数先做屏幕坐标归一化、缩放脉冲、径向畸变和随时间平移，再绘制 tile。因为所有内容都基于 cell id/hash，本质上是一张无限滚动的等距数据地面。
 
-## 重写简介
-
-一个 hex grid 到等距 cube 的赛博数据仓库 shader。它把每个六边形 cell 拆成方块顶面和侧面，在格子上生成开合孔洞、升降发光球和闪烁数据像素，形成无限滚动的蓝色数据空间。
-
-## 可复用技巧
-
-- 六边形 tile 可通过局部坐标划分伪装成等距 cube。
-- 用 cell hash 偏移动画相位，可以让重复网格拥有丰富局部节奏。
-- 顶面物体与侧面反射共用同一球体函数，能低成本增加空间感。
-- 数据块这类 UI 细节适合用小网格 id/hash 绘制，不需要纹理。
-
-## 局限
-
-- 等距立体是 2D 构造，不是真实 3D camera 或 raymarch 场景。
-- 视觉依赖蓝色发光调色，换主题需要重写 face lightness 和 ramp。
-- 局部遮挡关系由绘制顺序近似，复杂物体叠加会受限制。
-
-## 二次复查记录
-
-这条应放进“2D 等距系统：hex cell、伪 cube 面与数据动画”章节。它不是 3D 场景，而是把 `getHex` 返回的六边形 cell 局部坐标交给 `HexToSqr`，再把一个 hex tile 划分成 cube 的 top/right/left 三个面。立体感来自面划分、明暗和绘制顺序。
-
-`sphere` 与 `pixel` 是两个数据化动效模块。`sphere` 用 cell hash 错开局部时间 `T`，让孔洞按打开、保持、关闭循环，发光球同步升降并绘制高光/内壁/孔边；`pixel` 在 cube 面上用小网格 id 和 hash 生成闪烁数据块，并根据面方向调整颜色和反射。
-
-教学上它适合放在 UI/信息可视化类 shader，而不是几何 raymarch。主函数只做缩放脉冲、径向畸变和平移滚动，复杂感完全来自 cell id、hash 和局部动画相位。它说明 2D tile 系统也能做出“无限数据仓库”的空间叙事。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 标签建议：isometric tile、hex grid、cyberspace UI、cell hash animation、data pixels、fake cube。
 - 手册中建议画出 `hex local coord -> cube face -> sphere/pixel modules`。
 - 可和 Isometric City 对比：本条是 hex/cube 数据空间，城市条目是正交等距 tile 物件排序。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：Shader 内应用、小游戏、GUI 与文字系统、火焰、极光、闪电、等离子与能量线。难度 3，定位：核心样本。
 
@@ -79,7 +60,7 @@ deep_status: reviewed_visual_and_code
 - 第七阶段做主题变体。把蓝色数据仓库改成橙色能源网格、绿色终端矩阵、灰白技术蓝图和低亮度后台监控，记录 face lightness、ramp、闪烁频率和雾化强度需要如何重调。
 - 第八阶段写边界说明。它是 2D 等距假 cube，不是真实 3D camera、raymarch 或体素场；复杂遮挡依赖绘制顺序，扩展真实 3D 物体会很困难。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 推荐学习定位：这是 2D 等距数据空间样本，适合放在 hex grid、局部坐标、UI 数据块和程序动效章节。
 - 前端分层建议：显示 hex cell、cube face id、局部坐标、孔洞动画、发光球升降、侧面反射、数据像素网格和全局滚动/径向畸变。
@@ -87,7 +68,30 @@ deep_status: reviewed_visual_and_code
 - 主题迁移：蓝色数据空间、橙色能源网格、绿色终端矩阵、灰白蓝图都可作为 preset，重点调整 ramp、闪烁频率和雾化。
 - 前端展示建议：做成“Isometric Data Tile 页”，用 `hex local coord -> cube face -> sphere/pixel modules` 流程图解释伪 3D UI 空间。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 六边形 tile 可通过局部坐标划分伪装成等距 cube。
+- 用 cell hash 偏移动画相位，可以让重复网格拥有丰富局部节奏。
+- 顶面物体与侧面反射共用同一球体函数，能低成本增加空间感。
+- 数据块这类 UI 细节适合用小网格 id/hash 绘制，不需要纹理。
+
+### 局限
+
+- 等距立体是 2D 构造，不是真实 3D camera 或 raymarch 场景。
+- 视觉依赖蓝色发光调色，换主题需要重写 face lightness 和 ramp。
+- 局部遮挡关系由绘制顺序近似，复杂物体叠加会受限制。
+
+### 二次复查记录
+
+这条应放进“2D 等距系统：hex cell、伪 cube 面与数据动画”章节。它不是 3D 场景，而是把 `getHex` 返回的六边形 cell 局部坐标交给 `HexToSqr`，再把一个 hex tile 划分成 cube 的 top/right/left 三个面。立体感来自面划分、明暗和绘制顺序。
+
+`sphere` 与 `pixel` 是两个数据化动效模块。`sphere` 用 cell hash 错开局部时间 `T`，让孔洞按打开、保持、关闭循环，发光球同步升降并绘制高光/内壁/孔边；`pixel` 在 cube 面上用小网格 id 和 hash 生成闪烁数据块，并根据面方向调整颜色和反射。
+
+教学上它适合放在 UI/信息可视化类 shader，而不是几何 raymarch。主函数只做缩放脉冲、径向畸变和平移滚动，复杂感完全来自 cell id、hash 和局部动画相位。它说明 2D tile 系统也能做出“无限数据仓库”的空间叙事。
+
+### 质量审计记录
 
 审计结论：这是一个 2D 等距数据空间案例，源码没有明确统一许可证。它不使用 3D camera 或 raymarch，而是通过 hex grid 局部坐标和伪 cube 面划分构造赛博空间叙事。
 

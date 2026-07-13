@@ -11,11 +11,17 @@ render_sample: artifacts/render-samples/4dKGWm-Elephant.png
 deep_status: reviewed_visual_and_code_elephant_sdf_restricted_runtime_issue
 ```
 
-## 视觉判断
+## 简介
+
+一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differentials 和多种光照项完成写实渲染。
+
+## 视觉理解
 
 本地截图几乎全黑，只在底部能看到渲染标签，不适合作为视觉成功样本。源码和 metadata 指向的是一组 procedural elephant：前景精细大象、背景/地形/植被、景深和重投影累积。此条按源码深读整理，并标记本地预览问题。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是四 pass 作品。Common 提供 IQ 常见 SDF 工具：smooth min/max、segment、ellipsoid、Bezier 距离、三平面采样、hash、球面采样、camera basis 等。Common 顶部是 MIT 工具代码，但 Buffer A、Buffer B 和 Image 顶部都有更严格的教育展示/不可分发限制，Image 还明确禁止用于训练 AI 模型。
 
@@ -25,33 +31,7 @@ Image pass 负责高细节前景象。`mapElephant` 和 `mapSmallElephant` 用 e
 
 Buffer B 是景深 gather。它从 Buffer A/Image 合成结果读取颜色和深度，围绕当前像素采样 11x11 邻域，根据与 `focus=7.0` 的深度差计算 circle of confusion，只累积落在半径内的样本。
 
-## 重写简介
-
-一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differentials 和多种光照项完成写实渲染。
-
-## 可复用技巧
-
-- 复杂角色 SDF 可以按解剖部件拆成 ellipsoid、Bezier 管、segment limb 和 thin shell，再用 smooth boolean 统一。
-- `matInfo` 在 distance 函数中顺手输出局部坐标，可用于鼻纹、耳朵渐变、牙齿渐变等材质。
-- 前景高细节和背景简化体分 pass 渲染，能控制编译压力和局部质量。
-- 在 buffer 角落写相机矩阵是 Shadertoy 中做重投影累积的实用技巧。
-
-## 局限
-
-- 本地 renderer 对这个受限多 pass/纹理/景深链路的预览不完整，当前截图不能反映原始作品。
-- 源码授权限制很强，只适合作为教育阅读和链接引用，不能纳入训练素材或复用代码。
-- 场景是按固定相机构图优化的，换视角会暴露简化 bounding 和层级拆分假设。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括旧本地预览受限、多 pass 反馈、Top 200 深读和受限源码风险；静态能力为 `complete`，但历史截图黑屏仍需要重跑。
-- Pass / 输入：Common + Buffer A + Buffer B + Image。Image 读三张 texture 和 Buffer A；Buffer A 读三张 texture 并 self-feedback；Buffer B 读 Buffer A 做景深 gather。未发现 mesh/model 资源。
-- 源码确认：Buffer A 用简化象、地形、树、远山和天空构成背景，并在左下角写相机矩阵做重投影累积；Image 用 `mapElephant` / `mapSmallElephant` 组合 ellipsoid、Bezier trunk/tusk、segment legs、耳朵薄壳和眼部 cut；Buffer B 以 `focus=7.0` 和 11x11 gather 计算景深。
-- 复用边界：这条只作为教育阅读、链接引用和结构分析；知识库可以记录“复杂角色 SDF 拆层、重投影、DOF gather”这些架构经验，但不抽取原源码作为训练或可复用片段。
-- 教学补充：重渲染时分别查看 Buffer A、Image、Buffer B，先确认 Buffer A 是否有背景/深度，再看 Image 前景象是否命中，最后看景深 pass 是否把画面冲黑。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照。难度 5，定位：综合案例。
 
@@ -80,7 +60,31 @@ Buffer B 是景深 gather。它从 Buffer A/Image 合成结果读取颜色和深
 - 做运行受限排查视图。列出 Buffer A 是否有背景/深度、Image 前景象是否命中、Buffer B 景深是否冲黑、纹理输入、rights-risk 和本地黑屏状态。
 - 前端展示建议：提供 elephant-anatomy SDF layer viewer、material-info inspector、pass-dependency/reprojection diagram、DOF gather debug strip、thumbnail-first fallback、restricted-license badge 和“受限复杂程序角色结构分析非复用/训练素材”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 复杂角色 SDF 可以按解剖部件拆成 ellipsoid、Bezier 管、segment limb 和 thin shell，再用 smooth boolean 统一。
+- `matInfo` 在 distance 函数中顺手输出局部坐标，可用于鼻纹、耳朵渐变、牙齿渐变等材质。
+- 前景高细节和背景简化体分 pass 渲染，能控制编译压力和局部质量。
+- 在 buffer 角落写相机矩阵是 Shadertoy 中做重投影累积的实用技巧。
+
+### 局限
+
+- 本地 renderer 对这个受限多 pass/纹理/景深链路的预览不完整，当前截图不能反映原始作品。
+- 源码授权限制很强，只适合作为教育阅读和链接引用，不能纳入训练素材或复用代码。
+- 场景是按固定相机构图优化的，换视角会暴露简化 bounding 和层级拆分假设。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括旧本地预览受限、多 pass 反馈、Top 200 深读和受限源码风险；静态能力为 `complete`，但历史截图黑屏仍需要重跑。
+- Pass / 输入：Common + Buffer A + Buffer B + Image。Image 读三张 texture 和 Buffer A；Buffer A 读三张 texture 并 self-feedback；Buffer B 读 Buffer A 做景深 gather。未发现 mesh/model 资源。
+- 源码确认：Buffer A 用简化象、地形、树、远山和天空构成背景，并在左下角写相机矩阵做重投影累积；Image 用 `mapElephant` / `mapSmallElephant` 组合 ellipsoid、Bezier trunk/tusk、segment legs、耳朵薄壳和眼部 cut；Buffer B 以 `focus=7.0` 和 11x11 gather 计算景深。
+- 复用边界：这条只作为教育阅读、链接引用和结构分析；知识库可以记录“复杂角色 SDF 拆层、重投影、DOF gather”这些架构经验，但不抽取原源码作为训练或可复用片段。
+- 教学补充：重渲染时分别查看 Buffer A、Image、Buffer B，先确认 Buffer A 是否有背景/深度，再看 Image 前景象是否命中，最后看景深 pass 是否把画面冲黑。
+
+### 质量审计记录
 
 - 审计日期：2026-07-08
 - 审计结论：本条目已完成源码与视觉质量审计，可作为“大型程序角色 SDF + 分层场景渲染 + temporal reprojection + DOF gather”的 capstone 案例进入教学手册；当前本地样张黑屏，前端应标记为运行链路受限，并优先展示缩略图与源码分析。

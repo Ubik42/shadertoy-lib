@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/MtcGDH-_SH16C_Voxel_Game.png
 deep_status: reviewed_visual_and_code_voxel_game_engine
 ```
 
-## 视觉判断
+## 简介
+
+一个在 Shadertoy 多 pass 中运行的微型 Minecraft-like 体素引擎。Buffer A 保存玩家输入、物理和选择状态，Buffer B 在二维反馈纹理里生成和维护三维 voxel 世界与光照，Buffer C 生成方块纹理图集，Buffer D 用 DDA raycasting 渲染方块世界，Image pass 叠加物品栏 GUI。适合学习 GPU 体素存储、反馈 buffer 游戏状态、DDA 光线步进和 shader 交互原型。
+
+## 视觉理解
 
 缩略图是一个 Minecraft-like 体素世界：低分辨率方块地形围出洞穴/峡谷空间，天空偏夜色，有月亮和发光方块，画面底部是物品栏热栏和选中框。它不是单纯的 voxel raycaster 展示，而是一个能移动、能选择方块、能破坏/放置、能保存局部世界状态的 Shadertoy 体素游戏原型。
 
 本地截图只显示浅色背景、底部 UI 和一个选中框，说明 Image pass 与 GUI 在跑，但世界 buffer 没有完成加载、初始化或多帧反馈。作者描述也提示如果黑屏可能是 GPU 功能不足。源码显示它的完整价值在多 pass 状态、体素存储、光照传播和 DDA 渲染上，所以本条目以缩略图和源码为主。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 Image + Buffer A + Buffer B + Buffer C + Buffer D 的完整微型 voxel game engine。它没有传统模型资源；世界、方块、纹理、光照、玩家状态和 GUI 都在 GLSL 中维护。外部输入主要是键盘通道、一个 texture、反馈 buffer 和 `musicstream`。
 
@@ -33,11 +39,7 @@ Buffer D 是主 3D 渲染器。核心是 `rayCast` 体素 DDA：从相机位置�
 
 Image pass 负责最终合成。它读取 Buffer D 的世界画面，再用 `drawGui` 画热栏、选中框和物品图标。底部 GUI 是理解本地截图的关键：即使世界没有加载出来，Image pass 仍然能画出物品栏，说明失败点更可能在反馈 buffer / 初始化 / 键盘输入 / Buffer B-D 的 warm-up，而不是最终合成完全坏掉。
 
-## 重写简介
-
-一个在 Shadertoy 多 pass 中运行的微型 Minecraft-like 体素引擎。Buffer A 保存玩家输入、物理和选择状态，Buffer B 在二维反馈纹理里生成和维护三维 voxel 世界与光照，Buffer C 生成方块纹理图集，Buffer D 用 DDA raycasting 渲染方块世界，Image pass 叠加物品栏 GUI。适合学习 GPU 体素存储、反馈 buffer 游戏状态、DDA 光线步进和 shader 交互原型。
-
-## 教学拆解
+### 教学拆解
 
 建议按六条主线学习：
 
@@ -50,34 +52,7 @@ Image pass 负责最终合成。它读取 Buffer D 的世界画面，再用 `dra
 
 练习时可以先只显示 Buffer B 的 voxel id，确认世界存储；再固定相机并只渲染 DDA 命中距离；随后打开材质图集和光照；最后接回 Buffer A 的移动、选中和放置/破坏逻辑。这样能把体素引擎拆成可验证的四步。
 
-## 可复用技巧
-
-- 三维体素世界可以映射到二维反馈 texture，关键是稳定的 chunk swizzle 和 voxel-to-texcoord 编码。
-- 交互 shader 中，玩家状态、世界状态、材质生成、主渲染和 GUI 应分 pass 处理。
-- 体素 DDA 比 SDF raymarch 更适合方块世界，因为它天然沿网格推进并返回命中面。
-- 光照传播可以在反馈 buffer 中逐帧迭代，先做局部近似，再逐步改善稳定性。
-- 程序纹理图集能让方块世界有材质差异，同时避免依赖外部贴图集。
-- 本地 viewer 调试复杂多 pass 游戏时，应保存中间 buffer，而不只看最终 Image。
-
-## 局限
-
-- 本地预览目前只看到 GUI，缺少完整世界画面；后续需要足够多帧 warm-up、键盘/鼠标输入仿真和 buffer 尺寸校验。
-- 体素世界受 Shadertoy buffer 大小限制，是局部加载和半持久化世界，不是无限开放世界引擎。
-- 光照传播是 shader 环境下的近似迭代，适合展示概念，但与完整游戏引擎的 chunk 光照、存盘和多线程更新差距很大。
-- 方块、纹理和 UI 都写在 GLSL 里，可移植性和可维护性有限；作为学习样本很好，作为生产项目需要拆到 CPU/GPU 协同架构。
-- 对键盘、反馈 buffer 和 GPU 特性依赖重，离开 Shadertoy 环境后要专门适配。
-
-## 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：高优先级；它是 top 1000 中罕见的完整体素游戏结构，适合补入“GPU 状态存储 / 体素渲染 / shader 游戏引擎”章节。
-- 视觉复查：Minecraft-like 夜景体素地形、发光方块、月亮和底部物品栏热栏，主题是可交互方块世界。
-- Pass / 状态结构：Buffer A 保存玩家输入和状态；Buffer B 维护 chunk/voxel 世界、方块修改和 sunlight/torchlight；Buffer C 生成方块纹理图集；Buffer D 用 DDA raycasting 渲染世界；Image 合成热栏 GUI。
-- 源码关键点：固定像素变量 `_pos` / `_angle` / `_vel` / `_pick` / `_selectedInventory`，`voxToTexCoord` 映射三维体素到二维 buffer，`overworld` 程序生成地形，Buffer B 光照传播，Buffer D `rayCast` 逐格 DDA，`calcLightingFancy` 采样邻域做平滑光照和 AO。
-- 资源判断：没有模型资源；体素世界、材质图集、光照和 GUI 均为程序生成。真正影响本地复现的是 keyboard 通道、反馈 buffer、texture 输入、足够的 warm-up 帧和 buffer 尺寸；`musicstream` 是背景音乐槽，当前源码没有把它接入世界状态或渲染逻辑。
-- 后续可扩展笔记：拆成“Shadertoy 中的三维体素内存布局”“DDA 体素 raycasting”“反馈 buffer 世界更新”“shader 游戏 GUI 与交互状态”四个教学条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体。难度 5，定位：综合案例。
 
@@ -108,7 +83,36 @@ Image pass 负责最终合成。它读取 Buffer D 的世界画面，再用 `dra
 - 做 DDA step inspector。逐格显示当前 voxel、`tMax/tDelta`、跨越轴、命中面法线、局部 UV 和材质采样，和 SDF raymarch 案例明确区分。
 - 前端展示建议：提供 warm-up progress、state texels、voxel decoder、DDA steps、lighting propagation、inventory GUI 和 keyboard/musicstream 依赖说明。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 三维体素世界可以映射到二维反馈 texture，关键是稳定的 chunk swizzle 和 voxel-to-texcoord 编码。
+- 交互 shader 中，玩家状态、世界状态、材质生成、主渲染和 GUI 应分 pass 处理。
+- 体素 DDA 比 SDF raymarch 更适合方块世界，因为它天然沿网格推进并返回命中面。
+- 光照传播可以在反馈 buffer 中逐帧迭代，先做局部近似，再逐步改善稳定性。
+- 程序纹理图集能让方块世界有材质差异，同时避免依赖外部贴图集。
+- 本地 viewer 调试复杂多 pass 游戏时，应保存中间 buffer，而不只看最终 Image。
+
+### 局限
+
+- 本地预览目前只看到 GUI，缺少完整世界画面；后续需要足够多帧 warm-up、键盘/鼠标输入仿真和 buffer 尺寸校验。
+- 体素世界受 Shadertoy buffer 大小限制，是局部加载和半持久化世界，不是无限开放世界引擎。
+- 光照传播是 shader 环境下的近似迭代，适合展示概念，但与完整游戏引擎的 chunk 光照、存盘和多线程更新差距很大。
+- 方块、纹理和 UI 都写在 GLSL 里，可移植性和可维护性有限；作为学习样本很好，作为生产项目需要拆到 CPU/GPU 协同架构。
+- 对键盘、反馈 buffer 和 GPU 特性依赖重，离开 Shadertoy 环境后要专门适配。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：高优先级；它是 top 1000 中罕见的完整体素游戏结构，适合补入“GPU 状态存储 / 体素渲染 / shader 游戏引擎”章节。
+- 视觉复查：Minecraft-like 夜景体素地形、发光方块、月亮和底部物品栏热栏，主题是可交互方块世界。
+- Pass / 状态结构：Buffer A 保存玩家输入和状态；Buffer B 维护 chunk/voxel 世界、方块修改和 sunlight/torchlight；Buffer C 生成方块纹理图集；Buffer D 用 DDA raycasting 渲染世界；Image 合成热栏 GUI。
+- 源码关键点：固定像素变量 `_pos` / `_angle` / `_vel` / `_pick` / `_selectedInventory`，`voxToTexCoord` 映射三维体素到二维 buffer，`overworld` 程序生成地形，Buffer B 光照传播，Buffer D `rayCast` 逐格 DDA，`calcLightingFancy` 采样邻域做平滑光照和 AO。
+- 资源判断：没有模型资源；体素世界、材质图集、光照和 GUI 均为程序生成。真正影响本地复现的是 keyboard 通道、反馈 buffer、texture 输入、足够的 warm-up 帧和 buffer 尺寸；`musicstream` 是背景音乐槽，当前源码没有把它接入世界状态或渲染逻辑。
+- 后续可扩展笔记：拆成“Shadertoy 中的三维体素内存布局”“DDA 体素 raycasting”“反馈 buffer 世界更新”“shader 游戏 GUI 与交互状态”四个教学条目。
+
+### 质量审计记录
 
 - 审计日期：2026-07-08
 - 审计结论：本条目已经完成源码与教学质量审计，可作为“GPU 体素存储 / DDA voxel raycasting / shader 游戏引擎”案例进入教学手册；音乐流缺口不应继续阻塞核心技术学习。

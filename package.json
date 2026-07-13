@@ -29,6 +29,7 @@
     "curation:batch": "tsx scripts/curate-shader-corpus.ts",
     "curation:prepare": "tsx scripts/prepare-shader-curation.ts",
     "curation:deep-draft-backfill": "tsx scripts/backfill-deep-generated-drafts.ts",
+    "curation:normalize-reports": "tsx scripts/normalize-deep-report-structure.ts",
     "knowledge:build": "tsx scripts/build-knowledge-index.ts",
     "knowledge:related-build": "tsx scripts/build-related-index.ts",
     "knowledge:query": "tsx scripts/query-knowledge.ts",

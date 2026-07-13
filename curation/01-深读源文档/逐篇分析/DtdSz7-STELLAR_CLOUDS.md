@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/DtdSz7-STELLAR_CLOUDS.png
 deep_status: reviewed_visual_and_code_volumetric_nebula_preview_issue
 ```
 
-## 视觉判断
+## 简介
+
+这是一个高质量体积星云 raymarch 案例。它把星云限制在 AABB 云盒中，用 gyroid/fbm 生成卷曲密度场，用主视线积分可见云层，用太阳方向次级光线估计体积内部的透光与遮挡，再通过 Beer-Lambert、phase function、blue noise 和分 tile 累积得到柔和、厚重、有星点嵌入感的宇宙云团。
+
+## 视觉理解
 
 缩略图是一个偏电影感的星云体积：画面中间有蓝白色透光云腔，周围被粉红、紫灰、暗红色厚云包围，局部还有细小星点。它的亮部不是普通贴图叠加，而像光从体积内部或边缘穿过云层后被散射出来；暗部也不是纯黑，而是随着密度和透射逐渐变厚。整体可以归为“有限盒体内的程序体积云/星云 raymarch”。
 
 本地自动截图是白屏，这与源码中的分 tile 渲染、历史 buffer、blue noise 检测和预览低步数逻辑有关。白屏不代表 shader 视觉为空；源码与缩略图高度一致：它用 gyroid/fbm 生成云密度，在视线方向积分密度和散射，再沿太阳方向做次级积分估计透光和阴影。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 结构由 Common、Buffer A、Buffer B 和 Image 组成。Common 只提供常量和 `saturate` 等基础工具。Buffer A 不渲染画面，只在前四个 texel 存相机状态：鼠标极角、鼠标位置、相机位置、分辨率变化标记和鼠标按下状态。这个小状态表让 Buffer B 能在交互时更新视角，并在分辨率变化时重置分帧渲染。
 
@@ -35,11 +41,7 @@ Buffer B 是主体。它先定义 `CLOUD_EXTENT` 形成一个 `[-10, 10]` 的 AA
 
 Image pass 很薄，只是读取 Buffer B 的颜色。真正的相机、体积、光照、dither、tile 更新都在 Buffer B。
 
-## 重写简介
-
-这是一个高质量体积星云 raymarch 案例。它把星云限制在 AABB 云盒中，用 gyroid/fbm 生成卷曲密度场，用主视线积分可见云层，用太阳方向次级光线估计体积内部的透光与遮挡，再通过 Beer-Lambert、phase function、blue noise 和分 tile 累积得到柔和、厚重、有星点嵌入感的宇宙云团。
-
-## 教学拆解
+### 教学拆解
 
 ### 1. 为什么先求 AABB 交点
 
@@ -65,32 +67,7 @@ Henyey-Greenstein phase function 用视线和光线夹角 `mu` 决定散射强�
 
 画面看起来像有星点和云团，但没有粒子系统、没有星云网格，也没有模型资源。所有云形来自程序密度函数，星点来自空间 hash。它适合学习体积积分和程序密度，不适合直接拿去做可编辑星云资产。
 
-## 可复用技巧
-
-- 有限体积先做 AABB/slab 交点，能显著减少 raymarch 空步。
-- gyroid/fbm 适合生成卷曲、多孔、非规则的星云或厚烟结构。
-- 主光线积分 + 光源方向次级积分，是体积云内部透光和阴影的核心。
-- Beer-Lambert 透射和 phase function 比简单密度叠色更容易形成厚度。
-- blue noise 起点抖动可以把 marching banding 变成可接受的细噪声。
-- 高成本体积效果可做交互低步数、静止分 tile 高质量刷新。
-
-## 局限
-
-- 当前本地预览白屏，需要 renderer 支持足够 settle 帧、Buffer B 历史和 blue noise 输入检测。
-- 密度和散射参数偏艺术化，不是严格天体物理模拟。
-- 星点来自 hash glow，不是天文数据或粒子资产。
-- 分 tile 历史策略对离线截图不友好，必须等完整 tile 更新后再评价最终画面。
-
-## 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：体积云/星云主线样本；自动截图白屏但源码完整，适合补充教学手册的体积积分章节。
-- Pass / 状态结构：Buffer A 存相机与分辨率状态；Buffer B 执行 AABB 体积 raymarch、太阳次级光线、blue noise 抖动和分 tile 更新；Image 输出 Buffer B。
-- 资源判断：没有模型资源；外部 2D 纹理是 blue noise 辅助输入，星云主体由程序密度生成。
-- 预览边界：白屏与历史 buffer、分 tile settle、blue noise 尺寸检测有关，单帧截图不可信。
-- 教学定位：放入“体积 raymarch / 星云云体 / 散射与透射 / 分帧高质量渲染”章节。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：星空、星云、行星与宇宙尺度、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM。难度 5，定位：进阶样本。
 
@@ -114,7 +91,7 @@ Henyey-Greenstein phase function 用视线和光线夹角 `mu` 决定散射强�
 - 建立预览状态表：首帧、交互低步数、静止未 settle、完整 tile settle 四个状态分别截图。这个条目的白屏/白块问题应该作为前端预览能力的测试，不只是文档备注。
 - 与简单星云对照：用单 pass 2D 噪声叠色、无 lightRay 体积积分、完整 mainRay+lightRay 三版比较，说明厚重云腔来自光路遮挡而不是调色。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 finite-volume entry view。显示 AABB 云盒、ray origin/direction、enter/exit distance、空射线剔除和主步进范围，先解决白屏/空画面定位。
 - 做 density-field microscope。分层输出 gyroid、fbm octaves、center cavity mask、edge thickness、background haze、final density 和星点 hash 位置。
@@ -122,7 +99,34 @@ Henyey-Greenstein phase function 用视线和光线夹角 `mu` 决定散射强�
 - 做 settle-state gallery。对比首帧、交互低步数、静止未 settle、完整 tile settle、blue-noise on/off、golden-ratio offset on/off，记录本地预览白屏风险。
 - 前端展示建议：提供 BufferA/BufferB/Image pass split、AABB intersection overlay、density/scattering debug channels、steps-primary/light sliders、blue-noise/tile-settle status、source-thumbnail fallback、preview-risk badge 和“高成本体积星云积分非粒子/贴图星云”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 有限体积先做 AABB/slab 交点，能显著减少 raymarch 空步。
+- gyroid/fbm 适合生成卷曲、多孔、非规则的星云或厚烟结构。
+- 主光线积分 + 光源方向次级积分，是体积云内部透光和阴影的核心。
+- Beer-Lambert 透射和 phase function 比简单密度叠色更容易形成厚度。
+- blue noise 起点抖动可以把 marching banding 变成可接受的细噪声。
+- 高成本体积效果可做交互低步数、静止分 tile 高质量刷新。
+
+### 局限
+
+- 当前本地预览白屏，需要 renderer 支持足够 settle 帧、Buffer B 历史和 blue noise 输入检测。
+- 密度和散射参数偏艺术化，不是严格天体物理模拟。
+- 星点来自 hash glow，不是天文数据或粒子资产。
+- 分 tile 历史策略对离线截图不友好，必须等完整 tile 更新后再评价最终画面。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：体积云/星云主线样本；自动截图白屏但源码完整，适合补充教学手册的体积积分章节。
+- Pass / 状态结构：Buffer A 存相机与分辨率状态；Buffer B 执行 AABB 体积 raymarch、太阳次级光线、blue noise 抖动和分 tile 更新；Image 输出 Buffer B。
+- 资源判断：没有模型资源；外部 2D 纹理是 blue noise 辅助输入，星云主体由程序密度生成。
+- 预览边界：白屏与历史 buffer、分 tile settle、blue noise 尺寸检测有关，单帧截图不可信。
+- 教学定位：放入“体积 raymarch / 星云云体 / 散射与透射 / 分帧高质量渲染”章节。
+
+### 质量审计记录
 
 - 审计日期：2026-07-08
 - 审计结论：本条目已完成视觉、源码与教学质量审计，可作为“有限 AABB 体积星云 + 散射积分 + 分 tile 累积”的高阶体积案例；本地预览白屏问题需继续保留在运行风险里。

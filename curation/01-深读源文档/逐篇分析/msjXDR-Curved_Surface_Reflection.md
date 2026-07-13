@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_interactive_curve_reflection_feedback_deep
 ```
 
-## 视觉判断
+## 简介
+
+Curved Surface Reflection 是一个交互式 2D 曲面反射模拟 shader。它用反馈 buffer 存储曲线采样、控制点和历史光照；每帧随机发射少量彩色光线，计算与曲线折线段的最近交点，用切线法线做反射，并通过时间积累形成连续光带。它的学习价值在于展示 Shadertoy 里如何把“UI 状态 + 几何数据 + 渲染历史”塞进同一个 buffer。
+
+## 视觉理解
 
 画面是一个 2D 光线反射教学工具：左侧有可拖动控制点组成的曲面，右侧有光源发射段和 spread 控制点，彩色光束射向曲线后发生反射，并通过反馈积累形成柔和光带。它不是材质渲染，也不是 3D 镜面，而是用 2D 线段交点和反射公式做的交互式 ray simulator。
 
@@ -21,7 +25,9 @@ deep_status: reviewed_visual_and_code_interactive_curve_reflection_feedback_deep
 
 原始描述线索：Click and drag on the control points to change the surface；Top-left knob control the spread of emitted light。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 common + self-feedback Buffer A + Image。Buffer A 的 iChannel0 读取自己上一帧，用若干行像素存储曲线、控制点、UI 状态和历史光照；Image pass 负责 tone mapping 和 UI 绘制。
 
@@ -57,11 +63,7 @@ Buffer A 不是只存颜色。它按 y 坐标划分数据：
 
 Buffer A 会把当前帧新光线结果和上一帧历史按 `timeblur = 0.9` 混合。这样每帧只发 20 条光线，也能在几秒内积累出平滑的彩色光束分布。Image pass 再做 smoothstep、gamma 和 UI 覆盖。
 
-## 重写简介
-
-Curved Surface Reflection 是一个交互式 2D 曲面反射模拟 shader。它用反馈 buffer 存储曲线采样、控制点和历史光照；每帧随机发射少量彩色光线，计算与曲线折线段的最近交点，用切线法线做反射，并通过时间积累形成连续光带。它的学习价值在于展示 Shadertoy 里如何把“UI 状态 + 几何数据 + 渲染历史”塞进同一个 buffer。
-
-## 教学拆解
+### 教学拆解
 
 1. 用 buffer 的低几行保存控制点和曲线采样。
 2. 把曲线离散成线段，先做稳定的线段相交。
@@ -70,40 +72,7 @@ Curved Surface Reflection 是一个交互式 2D 曲面反射模拟 shader。它�
 5. 每帧只发少量随机光线，用时间反馈积累平滑结果。
 6. Image pass 单独做 UI 绘制和 tone mapping。
 
-## 可复用技巧
-
-- Shadertoy buffer 可以当状态纹理使用，保存 UI 和模拟数据。
-- 交互式教学工具可以先用 2D 线段近似曲线，稳定性高。
-- 随机采样 + 时间积累适合光线、粒子、散射等高采样问题。
-- UI 控制点和渲染内容放同一个 buffer 时，要明确分区。
-- 对学习反射，2D 工具比直接上复杂 3D 材质更直观。
-
-## 局限
-
-- 曲线是折线近似，局部法线会受采样密度影响。
-- 反射只在 2D 中进行，没有折射、吸收、真实能量守恒。
-- self-feedback 状态布局不易维护，扩展更多 UI 会变复杂。
-- 每帧采样少，需要时间积累；快速拖动控制点时会有历史残影。
-
-## 二次复查记录
-
-### 学习定位
-
-这个条目是“Shadertoy 交互工具化”和“2D 光线几何”的高价值样本。它比普通视觉 shader 更像一个小应用：buffer 同时承担数据表、UI 状态、曲线采样和历史光照缓存。
-
-### 源码确认
-
-源码的 Common 定义 `line_points=30`、`ctrl_points=6`、`maxReflect=6`、`ray_per_frame=20` 和 `timeblur=0.9`。Buffer A 前两行保存曲线采样与控制点，第 5 行附近保存当前选中点，其余区域做光线路径积累。`curveIntersection` 把曲线当折线段逐段测试最近交点，再通过邻近点估计切线，`reflect(raydir,n)` 做多次反射。
-
-### 和相邻案例的区别
-
-它和后处理 god rays 不同，光线路径是显式 2D 几何线段；它和 3D 透明材质也不同，反射公式很简单，复杂度主要来自状态组织和交互。它适合作为“把 shader 写成交互学习器”的教程条目。
-
-### 学习建议
-
-教学时先讲 buffer 行布局，再讲线段相交。练习可以把曲线采样点数量从 30 改低，观察反射法线抖动；再把 `timeblur` 调低，理解时间积累如何用少量随机光线形成连续光带。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：核心样本。
 
@@ -130,7 +99,7 @@ Curved Surface Reflection 是一个交互式 2D 曲面反射模拟 shader。它�
 - 做历史清除策略：拖动控制点时立即清空、快速衰减、保留历史三种模式对比，记录残影和响应速度。交互工具必须处理状态变化后的旧样本。
 - 前端学习页建议把它标成“Shadertoy 小应用”，提供控制点拖拽、单 ray debug 和 accumulation 开关，而不是只作为静态反射效果展示。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 推荐学习定位：这是“shader 写成交互学习器”的代表案例，重点不是反射公式，而是 self-feedback buffer 如何同时保存 UI 状态、几何采样和历史光照。
 - 前端应突出数据结构：把 Buffer A 的低行纹理数据库画出来，标明曲线采样点、控制点、选中点、光照历史分别写在哪里。
@@ -138,7 +107,42 @@ Curved Surface Reflection 是一个交互式 2D 曲面反射模拟 shader。它�
 - 技术边界：它是 2D 折线近似的几何反射，没有真实能量守恒、折射或 3D 材质；适合教学和工具化，不适合作为物理光学模拟结论。
 - 前端展示建议：做成“2D 光线反射实验台”，默认显示多 ray 积累效果，同时提供单 ray debug、buffer 布局和 accumulation 开关。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- Shadertoy buffer 可以当状态纹理使用，保存 UI 和模拟数据。
+- 交互式教学工具可以先用 2D 线段近似曲线，稳定性高。
+- 随机采样 + 时间积累适合光线、粒子、散射等高采样问题。
+- UI 控制点和渲染内容放同一个 buffer 时，要明确分区。
+- 对学习反射，2D 工具比直接上复杂 3D 材质更直观。
+
+### 局限
+
+- 曲线是折线近似，局部法线会受采样密度影响。
+- 反射只在 2D 中进行，没有折射、吸收、真实能量守恒。
+- self-feedback 状态布局不易维护，扩展更多 UI 会变复杂。
+- 每帧采样少，需要时间积累；快速拖动控制点时会有历史残影。
+
+### 二次复查记录
+
+### 学习定位
+
+这个条目是“Shadertoy 交互工具化”和“2D 光线几何”的高价值样本。它比普通视觉 shader 更像一个小应用：buffer 同时承担数据表、UI 状态、曲线采样和历史光照缓存。
+
+### 源码确认
+
+源码的 Common 定义 `line_points=30`、`ctrl_points=6`、`maxReflect=6`、`ray_per_frame=20` 和 `timeblur=0.9`。Buffer A 前两行保存曲线采样与控制点，第 5 行附近保存当前选中点，其余区域做光线路径积累。`curveIntersection` 把曲线当折线段逐段测试最近交点，再通过邻近点估计切线，`reflect(raydir,n)` 做多次反射。
+
+### 和相邻案例的区别
+
+它和后处理 god rays 不同，光线路径是显式 2D 几何线段；它和 3D 透明材质也不同，反射公式很简单，复杂度主要来自状态组织和交互。它适合作为“把 shader 写成交互学习器”的教程条目。
+
+### 学习建议
+
+教学时先讲 buffer 行布局，再讲线段相交。练习可以把曲线采样点数量从 30 改低，观察反射法线抖动；再把 `timeblur` 调低，理解时间积累如何用少量随机光线形成连续光带。
+
+### 质量审计记录
 
 审计结论：这是 Shadertoy 交互工具化和 2D 光线反射模拟的高价值案例，应放在 geometry.ray-setup-intersections / interactive 2d ray reflection tool 节点。它不是 3D 材质反射，而是把曲线控制点、曲线采样、UI 状态和历史光照全部存在 self-feedback buffer 中。
 

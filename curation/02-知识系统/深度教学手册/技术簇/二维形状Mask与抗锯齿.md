@@ -33,7 +33,7 @@
 | 过滤与抗锯齿 | 图案是否在缩放或远处闪烁？ | [Filtered grid](../../../01-深读源文档/逐篇分析/XtBfzz-Filtered_grid_box_2D_.md)、[filtered checker](../../../01-深读源文档/逐篇分析/XlcSz2-filtered_checker_box_2D_.md)、[Bandlimited Synthesis 1](../../../01-深读源文档/逐篇分析/WtScDt-Bandlimited_Synthesis_1.md) | 这些案例不是炫技图案，而是在教“采样 footprint 比形状公式更重要”。 | `fwidth`、box filter、解析积分、带限函数、mipmap 前的程序纹理过滤。 |
 | 等值线和标量场 | 线条是否来自某个连续函数的等值面？ | [Isoline triangle](../../../01-深读源文档/逐篇分析/Xt3yDS-Isoline_triangle.md)、[Smooth Noise Contours](../../../01-深读源文档/逐篇分析/ldscWH-Smooth_Noise_Contours.md)、[isovalues 3](../../../01-深读源文档/逐篇分析/ldfczS-isovalues_3.md) | 它们的共同点不是“线条多”，而是先生成 scalar field，再抽取等值线并抗锯齿。 | field -> contour、导数线宽、值域量化、噪声等高线。 |
 | Tile 与 cell 系统 | 图案是否依赖稳定的格子身份？ | [Hexagons - distance](../../../01-深读源文档/逐篇分析/Xd2GR3-Hexagons_-_distance.md)、[Straight Flagstone Tiles](../../../01-深读源文档/逐篇分析/7tKGRc-Straight_Flagstone_Tiles.md) | cell id 不是辅助变量，而是颜色、随机、动画、材质和邻域查找的主索引。 | `floor/fract/mod`、hex grid、tile id、local UV、边界距离、随机种子稳定性。 |
-| 2.5D 平面空间 | 是否用纯 2D 排序制造假三维？ | [Isometric City 2.5D](../../../01-深读源文档/逐篇分析/MljXzz-Isometric_City_2_5D.md)、[Favela](../../../01-深读源文档/逐篇分析/ldGcDh-Favela.md) | 它们不是完整 3D 场景，而是等距 tile、绘制顺序、局部面片和颜色层级共同成立。 | isometric transform、tile depth sort、假立方体、层级遮挡。 |
+| 2.5D 平面空间 | 是否用纯 2D 排序制造假三维？ | [Isometric City 2.5D](../../../01-深读源文档/逐篇分析/MljXzz-Isometric_City_2.5D.md)、[Favela](../../../01-深读源文档/逐篇分析/ldGcDh-Favela.md) | 它们不是完整 3D 场景，而是等距 tile、绘制顺序、局部面片和颜色层级共同成立。 | isometric transform、tile depth sort、假立方体、层级遮挡。 |
 | 极坐标和空间变形 | 是否通过坐标重映射获得复杂结构？ | [Planetary gears](../../../01-深读源文档/逐篇分析/MsGczV-Planetary_gears.md)、[Ring Twister](../../../01-深读源文档/逐篇分析/Xt23z3-Ring_Twister.md)、[Weird Truchet](../../../01-深读源文档/逐篇分析/4ccfRn-Weird_Truchet_New_Keyboard.md) | 公式本身可能很短，但读法是“坐标空间被怎样折弯”，不是最终画面像什么。 | polar/log-polar、角度量化、环展开、螺旋、隧道变形。 |
 | 时间函数和相位 | 动画是否由函数而非物理状态驱动？ | [Smoothsteps](../../../01-深读源文档/逐篇分析/st2BRd-Smoothsteps.md)、[Smoothstep Integral](../../../01-深读源文档/逐篇分析/sdBSWc-Smoothstep_Integral.md)、[Fourier - interpolation](../../../01-深读源文档/逐篇分析/4lGSDw-Fourier_-_interpolation.md) | `Smoothsteps` 解释过渡函数；`Smoothstep Integral` 解释速度积分；Fourier 案例解释路径如何由频率叠加重建。 | easing、速度/位置区别、phase、周期路径、DFT 曲线重建。 |
 | Glow 和轻量粒子 | 亮度是否来自距离衰减而不是真实光照？ | [Glowing Offset Triangles](../../../01-深读源文档/逐篇分析/flt3zl-Glowing_Offset_Triangles.md)、[Discoteq 2](../../../01-深读源文档/逐篇分析/DtXfDr-Discoteq_2.md)、[Bubbles](../../../01-深读源文档/逐篇分析/4dl3zn-Bubbles.md) | 这类要先看 mask 和距离，再看 `1/d`、叠加、tone mapping 和颜色相位。 | glow falloff、halo、无状态粒子、能量图案、层叠透明。 |
@@ -287,4 +287,3 @@
 - 发光分母 epsilon 滑杆。
 - tone map 前后对照。
 - 粒子 cell id 可视化。
-

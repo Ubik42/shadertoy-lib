@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_interactive_volumetric_fractal_camera
 ```
 
-## 视觉判断
+## 简介
+
+Aurora Explorer [re] 是一个交互式体积分形探索 shader。Buffer A 保存相机位置、速度、旋转和鼠标状态；Image pass 读取这些状态后，对 `map` / `ROSA` 定义的彩色体积场做 raymarch，并在地面、反射球体和远景中混合高饱和辉光。
+
+## 视觉理解
 
 这是一个交互式体积分形探索 shader，画面主体是地面网格上方的彩虹色体积丝带、发光球体和高饱和辉光反射。学习上应归入“体积分形 raymarch / 相机状态 feedback / 键鼠飞行控制”，不应当按传统星云、行星或 path tracing 案例阅读。
 
@@ -19,7 +23,9 @@ deep_status: reviewed_visual_and_code_interactive_volumetric_fractal_camera
 
 原始描述线索：Must watch for at least 1 minute! Controls: WASD/Arrows, Shift, Space, Mouse!
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构初判为 self-feedback buffer + image，复杂度为 medium。
 
@@ -45,34 +51,7 @@ Pass 结构如下：
 | Image | image | `image.glsl` | 2:texture /media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png<br>1:texture /media/a/85a6d68622b36995ccb98a89bbb119edf167c914660e4450d313de049320005c.png<br>0:buffer /media/previz/buffer00.png | 0:4dfGRr |
 | Buffer A | buffer | `buffer_a.glsl` | 1:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
 
-## 重写简介
-
-Aurora Explorer [re] 是一个交互式体积分形探索 shader。Buffer A 保存相机位置、速度、旋转和鼠标状态；Image pass 读取这些状态后，对 `map` / `ROSA` 定义的彩色体积场做 raymarch，并在地面、反射球体和远景中混合高饱和辉光。
-
-## 可复用技巧
-
-- 用上一帧 buffer 保存相机位置、速度、旋转和鼠标状态，搭出 shader 内飞行控制器。
-- 用固定 texel 作为状态槽位，比把相机状态散落在全屏像素里更容易调试。
-- 用体积 raymarch 叠加彩色密度场，再用地面与反射球体提供尺度参照。
-- 将键盘加速度、最大速度和摩擦分开，可以让 shader 内自由飞行更稳定。
-- 高饱和抽象体积需要实体参照物，否则画面容易失去空间尺度。
-
-## 局限
-
-- 默认静帧不能代表完整效果，作者也提示至少观察约 1 分钟；教学预览应录制键鼠移动后的体积场变化。
-- Buffer A 是相机状态机，不是流体、粒子或物理反馈；不要把 self-feedback 结构误读成模拟系统。
-- `raytrace` 原始标签更接近碰撞/反射求交描述，不代表随机路径追踪或多 bounce path tracer。
-
-## 二次复查记录
-
-复查日期：2026-07-03
-
-- 结构确认：这是一个交互式体积/分形探索器。Buffer A 用 self-feedback 保存相机状态，Image pass 读取这些状态后执行体积 raymarch。
-- 关键实现：Buffer A 把速度、位置、旋转和鼠标状态分别写进固定 texel，`getAcceleration()` 从 keyboard 通道读取 W/S/A/D、方向键、Space、Shift，并用 MAX_ACCELERATION、MAX_VELOCITY、FRICTION 做惯性移动；Image pass 再用 `raymarch`、`traceScene`、`ROSA`、`map` 等函数渲染反射球体、地面、灯光和极光/等离子体式分形体积。
-- 交互与预览：视觉成立依赖 keyboard、mouse 和较长运行时间，描述里也提示需要观察约 1 分钟；因此它在本地查看器里应归入交互能力与预览能力双重复查，而不是普通静态图案。
-- 学习价值：适合作为“shader 内相机状态机”的案例。后续要做可飞行的分形空间、极光探索、键鼠漫游 shader，可以复用它的状态 texel 设计和体积步进结构。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线。难度 4，定位：进阶样本。
 
@@ -101,7 +80,32 @@ Aurora Explorer [re] 是一个交互式体积分形探索 shader。Buffer A 保�
 - 做预览质量分级。提供默认静帧、自动巡航、键鼠录制回放、状态重置、1 分钟长预览和交互能力缺失提示，避免用缩略图误判探索器类作品。
 - 前端展示建议：提供 buffer-state viewer、input-motion timeline、volumetric accumulation graph、scene-reference toggles、recorded-flight playback、reset-state button 和“相机 feedback 探索器非流体/path tracing”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用上一帧 buffer 保存相机位置、速度、旋转和鼠标状态，搭出 shader 内飞行控制器。
+- 用固定 texel 作为状态槽位，比把相机状态散落在全屏像素里更容易调试。
+- 用体积 raymarch 叠加彩色密度场，再用地面与反射球体提供尺度参照。
+- 将键盘加速度、最大速度和摩擦分开，可以让 shader 内自由飞行更稳定。
+- 高饱和抽象体积需要实体参照物，否则画面容易失去空间尺度。
+
+### 局限
+
+- 默认静帧不能代表完整效果，作者也提示至少观察约 1 分钟；教学预览应录制键鼠移动后的体积场变化。
+- Buffer A 是相机状态机，不是流体、粒子或物理反馈；不要把 self-feedback 结构误读成模拟系统。
+- `raytrace` 原始标签更接近碰撞/反射求交描述，不代表随机路径追踪或多 bounce path tracer。
+
+### 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是一个交互式体积/分形探索器。Buffer A 用 self-feedback 保存相机状态，Image pass 读取这些状态后执行体积 raymarch。
+- 关键实现：Buffer A 把速度、位置、旋转和鼠标状态分别写进固定 texel，`getAcceleration()` 从 keyboard 通道读取 W/S/A/D、方向键、Space、Shift，并用 MAX_ACCELERATION、MAX_VELOCITY、FRICTION 做惯性移动；Image pass 再用 `raymarch`、`traceScene`、`ROSA`、`map` 等函数渲染反射球体、地面、灯光和极光/等离子体式分形体积。
+- 交互与预览：视觉成立依赖 keyboard、mouse 和较长运行时间，描述里也提示需要观察约 1 分钟；因此它在本地查看器里应归入交互能力与预览能力双重复查，而不是普通静态图案。
+- 学习价值：适合作为“shader 内相机状态机”的案例。后续要做可飞行的分形空间、极光探索、键鼠漫游 shader，可以复用它的状态 texel 设计和体积步进结构。
+
+### 质量审计记录
 
 复查日期：2026-07-08
 
@@ -109,4 +113,3 @@ Aurora Explorer [re] 是一个交互式体积分形探索 shader。Buffer A 保�
 - 源码证据：Buffer A 的固定 texel 保存 loc、vel、rot、mouse 状态；`getAcceleration()` 从 W/A/S/D、方向键、Space、Shift 读取输入，再用 `MAX_ACCELERATION`、`MAX_VELOCITY`、`FRICTION` 控制惯性移动。Image pass 读取这些状态进入 `raymarch` 和 `traceScene`。
 - 体积重点：`map` 和 `ROSA` 定义高饱和体积/分形场，`raymarch` 沿视线累积颜色；`traceScene` 提供地面、球体等碰撞参照，反射方向会再次采样体积颜色。
 - 运行要求：默认静帧只能说明画面风格；教学截图应至少覆盖 1 分钟运行或键鼠移动后的状态。要讲清楚“Buffer A 是相机控制器”，而不是把它误读为流体/粒子模拟。
-

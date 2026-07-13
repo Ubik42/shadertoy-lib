@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/WsSBzh-Selfie_Girl.png
 deep_status: reviewed_visual_and_code_sdf_character_portrait_restricted_quality_audited
 ```
 
-## 视觉判断
+## 简介
+
+一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前景人物合成。适合研究高复杂度 SDF 角色、程序化表情动画、多 pass 景深合成，以及“复杂角色为什么需要把背景和人物拆开渲染”。当前本地预览器需要修复 volume/sampler3D 兼容性后才能可靠截图。
+
+## 视觉理解
 
 缩略图是一张完整的程序化角色肖像：女孩穿灰白帽衫，脸部接近卡通风格但有皮肤微细节、眼睛高光、睫毛、嘴唇、辫子和紫色发饰；背景是雪地、木桥和虚化的松林。它看起来像传统 3D 角色渲染，但源码说明它是数学绘画：角色、桥、树林、雪地、景深和动画都由 SDF、曲线和程序噪声生成，没有模型资源。
 
 本地截图不可信，目前是黑屏。渲染时报出 `sampler3D` 精度和 `fbm1` 重载相关编译错误，说明当前预览器没有正确处理这个 shader 的 3D volume 纹理 / GLSL 重载组合。源码和缩略图能确认视觉结构；可靠本地截图需要先修 renderer 兼容。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是一个大型多 pass SDF 作品：
 
@@ -28,11 +34,7 @@ deep_status: reviewed_visual_and_code_sdf_character_portrait_restricted_quality_
 
 这个作品的重点不是某个单一 SDF primitive，而是“角色建模 + 表情动画 + 背景环境 + 景深合成”的完整程序片。它的源码带有严格作者限制，只适合作为教学分析和原作链接，不应复用、改版或进入训练数据。
 
-## 重写简介
-
-一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前景人物合成。适合研究高复杂度 SDF 角色、程序化表情动画、多 pass 景深合成，以及“复杂角色为什么需要把背景和人物拆开渲染”。当前本地预览器需要修复 volume/sampler3D 兼容性后才能可靠截图。
-
-## 教学拆解
+### 教学拆解
 
 ### 1. 先把它看成三层电影镜头
 
@@ -58,32 +60,7 @@ Buffer A 是背景片场，Buffer B 是镜头景深，Image 是前景演员。�
 
 Buffer B 的景深不是装饰。背景 SDF 很省，但 DOF 把远处树和桥虚化成摄影感背景，突出前景脸部。没有这层，观众会看到背景几何的简化；有了它，画面更像真实摄影或动画电影镜头。
 
-## 可复用技巧
-
-- 复杂角色可以拆成 Common 几何库、背景 pass、景深 pass、前景角色 pass。
-- 用 Bezier/segment SDF 做头发、嘴唇、眉眼和衣物边缘，比纯球/盒更自然。
-- 角色动画可以只改坐标变换和局部参数，不必改整体拓扑。
-- 背景先输出深度，再用 gather blur 做可控景深。
-- 远景可以低复杂度建模，用景深和构图把预算集中在脸部。
-
-## 局限
-
-- 代码体量大，依赖 3D volume 纹理 和精确 pass 输入，本地复现成本高。
-- 单个作品的结构高度定制，不适合直接当通用角色引擎。
-- 当前没有可信本地截图，需要后续渲染链路修好后补视觉复核。
-- 作者限制非常严格；知识库只记录教学拆解和原作链接，不把它当作可复用素材。
-- 它是面向固定构图优化的数学肖像，从其他角度看角色未必成立。
-
-## 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：volume/sampler3D 编译问题、多 pass 景深和 Top 200 复杂 SDF 角色价值；需要在无截图条件下固化架构事实。
-- Pass / 状态结构：Common 是 SDF/Bezier/noise/camera 库，包含 `sampler3D` 版 `noise1/fbm1` 和 2D fBm 重载。Buffer A 渲染背景，`sdBridge`、`sdForest`、地面材质和 `renderBackground` 输出颜色/深度，并带少量历史相机状态；Buffer B 根据 Buffer A 深度做景深 gather；Image 渲染人物，`sdHair`、`sdHoodie`、`map`、Bezier 细节和 `animTurn/animBlink/animHead` 共同控制头发、脸、衣物、手和自拍设备，再与模糊背景合成。
-- 资源判断：没有模型资源；角色、森林和桥都是程序 SDF。volume 是噪声纹理，2D texture 用于噪声/材质细节，Buffer A/B 是渲染中间结果，不是外部模型或图片人像。
-- 预览边界：本地黑屏与 `sampler3D` 精度、`fbm1` 重载和 volume 采样兼容有关；修复 renderer 的 3D texture GLSL 声明后才能补可靠截图。
-- 教学定位：放入“程序角色 / SDF 肖像 / Bezier 细节 / 背景深度与 DOF”章节，并标记 restricted-reference；预览器要增加 sampler3D 精度声明和 volume overload 回归样例。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积。难度 5，定位：综合案例。
 
@@ -111,7 +88,34 @@ Buffer B 的景深不是装饰。背景 SDF 很省，但 DOF 把远处树和桥�
 - 加背景预算对比。并排显示低细节背景/无 DOF、背景 + DOF、前景人物、最终合成四个阶段，说明背景为什么可以相对粗糙，注意力和成本主要放在前景肖像。
 - 前端展示建议：此篇要标成 restricted-reference，默认入口是架构、器官 SDF、Bezier 细节、背景 DOF 和兼容说明，不能把一次失败黑屏当作最终学习证据。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 复杂角色可以拆成 Common 几何库、背景 pass、景深 pass、前景角色 pass。
+- 用 Bezier/segment SDF 做头发、嘴唇、眉眼和衣物边缘，比纯球/盒更自然。
+- 角色动画可以只改坐标变换和局部参数，不必改整体拓扑。
+- 背景先输出深度，再用 gather blur 做可控景深。
+- 远景可以低复杂度建模，用景深和构图把预算集中在脸部。
+
+### 局限
+
+- 代码体量大，依赖 3D volume 纹理 和精确 pass 输入，本地复现成本高。
+- 单个作品的结构高度定制，不适合直接当通用角色引擎。
+- 当前没有可信本地截图，需要后续渲染链路修好后补视觉复核。
+- 作者限制非常严格；知识库只记录教学拆解和原作链接，不把它当作可复用素材。
+- 它是面向固定构图优化的数学肖像，从其他角度看角色未必成立。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：volume/sampler3D 编译问题、多 pass 景深和 Top 200 复杂 SDF 角色价值；需要在无截图条件下固化架构事实。
+- Pass / 状态结构：Common 是 SDF/Bezier/noise/camera 库，包含 `sampler3D` 版 `noise1/fbm1` 和 2D fBm 重载。Buffer A 渲染背景，`sdBridge`、`sdForest`、地面材质和 `renderBackground` 输出颜色/深度，并带少量历史相机状态；Buffer B 根据 Buffer A 深度做景深 gather；Image 渲染人物，`sdHair`、`sdHoodie`、`map`、Bezier 细节和 `animTurn/animBlink/animHead` 共同控制头发、脸、衣物、手和自拍设备，再与模糊背景合成。
+- 资源判断：没有模型资源；角色、森林和桥都是程序 SDF。volume 是噪声纹理，2D texture 用于噪声/材质细节，Buffer A/B 是渲染中间结果，不是外部模型或图片人像。
+- 预览边界：本地黑屏与 `sampler3D` 精度、`fbm1` 重载和 volume 采样兼容有关；修复 renderer 的 3D texture GLSL 声明后才能补可靠截图。
+- 教学定位：放入“程序角色 / SDF 肖像 / Bezier 细节 / 背景深度与 DOF”章节，并标记 restricted-reference；预览器要增加 sampler3D 精度声明和 volume overload 回归样例。
+
+### 质量审计记录
 
 这篇是“程序角色/SDF 肖像”的高级 capstone，不应按黑屏预览降级。缩略图和源码都说明它是完整数学肖像：背景、景深、人物、头发、帽衫、五官和动画都由 SDF/Bezier/程序噪声搭建，没有模型人像资源。
 

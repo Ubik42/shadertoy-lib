@@ -10,41 +10,23 @@ render_sample: artifacts/render-samples/WtXcWB-Whack-A-Mole_Pistons.png
 deep_status: reviewed_code_preview_failed_cc0
 ```
 
-## 视觉判断
+## 简介
+
+一个 CC0 的程序化活塞阵列。它用 rhombic dodecahedron 3D 镶嵌的二维切片生成大小变化的圆孔，再为每个 cell 分配弹簧相位，让金属活塞像打地鼠一样随机上下弹出；材质使用拉丝金属、伪反射遮蔽和噪声粗糙度。
+
+## 视觉理解
 
 历史本地截图是黑屏，渲染日志显示 `texture(...)` 重载不匹配。结合源码和输入结构看，它使用 volume/texture 通道；当前索引层已识别这些输入，但仍需重新跑实际渲染确认，所以这次旧截图不能代表原作效果。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 源码声明为 CC0 1.0。核心想法是“把 rhombic dodecahedron tessellation 做 2D 切片”，从而得到不同大小圆形孔洞和活塞阵列。`grid` 在 3D 中求当前 cell 和最近相邻 cell 的圆距离，同时返回 cell ID。`scene` 把二维位置扩成 `vec3(p.xy, ds1)`，其中 `ds1` 随空间缓慢变化，因此切片出来的圆大小不同。
 
 每个 cell 用 hash 得到独立相位，`spring` 把正弦时间转成弹簧式弹出/回落高度。当前活塞的距离来自 `corner(crd, 0)`，地面孔洞来自 `gnd`，相邻活塞用最大伸出高度参与避免穿帮。材质上，命中后根据是否地面/活塞顶部改变局部坐标；顶部用角度坐标做拉丝金属纹，侧面还有小孔。粗糙度和反射来自 volume/texture 多次采样，AO 用沿 normal/reflection 的 `smpl` 场景采样近似。
 
-## 重写简介
-
-一个 CC0 的程序化活塞阵列。它用 rhombic dodecahedron 3D 镶嵌的二维切片生成大小变化的圆孔，再为每个 cell 分配弹簧相位，让金属活塞像打地鼠一样随机上下弹出；材质使用拉丝金属、伪反射遮蔽和噪声粗糙度。
-
-## 可复用技巧
-
-- 通过改变 3D 镶嵌的切片高度，可以把规则空间结构变成丰富的 2D 圆阵列。
-- `spring` 型时间曲线比普通 sin 更适合机械弹跳。
-- cell ID 同时驱动相位、旋转、颜色和高度，是大规模重复机械结构的基础。
-
-## 局限
-
-- 历史本地预览失败，原因是旧渲染器对 volume/texture 组合支持不完整；当前需要重渲染确认。
-- CC0 允许复用，但仍建议保留作者和来源以便追溯。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括旧预览失败、volume 输入和 CC0 可复用样本价值；静态能力为 `complete`。
-- Pass / 输入：单 Image pass；`iChannel0` 是 volume 纹理，`iChannel1` 是 8x8 Bayer/噪声 texture。没有 video、sound 或 mesh/model 资源。
-- 源码确认：`grid()` 返回 rhombic dodecahedron tessellation 的当前圆、相邻圆和 cell ID；`scene()` 通过 `ds1` 改变 3D 切片高度，让 2D 圆洞大小变化；`spring()` 控制每个活塞弹出；`smpl()` 沿法线/反射方向近似 AO 和反射遮蔽；粗糙度多次采样 volume 纹理。
-- 预览判断：这条是很适合入库复用的 CC0 机械阵列样本；若重渲染失败，问题大概率仍是 volume sampler 或 `floatBitsToInt`/GLSL 版本兼容。
-- 教学补充：重渲染后补一张有效截图；知识库可拆“rhombic dodecahedron slice grid”“spring impulse animation”“procedural piston metal shading”。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：Hash、随机、噪声与 fBM、PBR、BRDF、粗糙度与金属度。难度 4，定位：核心样本。
 
@@ -71,7 +53,29 @@ deep_status: reviewed_code_preview_failed_cc0
 - 做兼容性 fallback。无 volume、替代 3D noise、关闭 `floatBitsToInt` 路径三版，帮助本地 viewer 排查历史黑屏。
 - 前端展示建议：提供 slice grid、spring timeline、neighbor-height guard、material roughness layers、CC0 badge 和重渲染待补图提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 通过改变 3D 镶嵌的切片高度，可以把规则空间结构变成丰富的 2D 圆阵列。
+- `spring` 型时间曲线比普通 sin 更适合机械弹跳。
+- cell ID 同时驱动相位、旋转、颜色和高度，是大规模重复机械结构的基础。
+
+### 局限
+
+- 历史本地预览失败，原因是旧渲染器对 volume/texture 组合支持不完整；当前需要重渲染确认。
+- CC0 允许复用，但仍建议保留作者和来源以便追溯。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括旧预览失败、volume 输入和 CC0 可复用样本价值；静态能力为 `complete`。
+- Pass / 输入：单 Image pass；`iChannel0` 是 volume 纹理，`iChannel1` 是 8x8 Bayer/噪声 texture。没有 video、sound 或 mesh/model 资源。
+- 源码确认：`grid()` 返回 rhombic dodecahedron tessellation 的当前圆、相邻圆和 cell ID；`scene()` 通过 `ds1` 改变 3D 切片高度，让 2D 圆洞大小变化；`spring()` 控制每个活塞弹出；`smpl()` 沿法线/反射方向近似 AO 和反射遮蔽；粗糙度多次采样 volume 纹理。
+- 预览判断：这条是很适合入库复用的 CC0 机械阵列样本；若重渲染失败，问题大概率仍是 volume sampler 或 `floatBitsToInt`/GLSL 版本兼容。
+- 教学补充：重渲染后补一张有效截图；知识库可拆“rhombic dodecahedron slice grid”“spring impulse animation”“procedural piston metal shading”。
+
+### 质量审计记录
 
 审计结论：这篇应归入 CC0 procedural mechanical array / rhombic-dodecahedron slice grid / spring-driven piston metal shader。它的预览曾失败，但源码结构清楚，且是很有复用价值的 CC0 机械阵列样本。
 

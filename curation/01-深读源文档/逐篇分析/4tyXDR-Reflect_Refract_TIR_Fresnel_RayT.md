@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_refraction_fresnel
 ```
 
-## 视觉判断
+## 简介
+
+透明玻璃材质的反射折射与菲涅耳教学案例。它用 cubemap 作为环境、checkerboard 作为参照平面，主物体默认是玻璃球；相机光线命中玻璃后按 Fresnel 权重混合外部反射和内部折射路径，内部路径会多次反射并按距离累积吸收。适合作为透明材质光线追踪的入门范例。
+
+## 视觉理解
 
 缩略图是一个深蓝近黑的透明玻璃球，放在灰白棋盘平台上，背景是柔焦的 cubemap 环境。球体内部能看到环境和棋盘的扭曲反射/折射，球下有清晰接触阴影，边缘反射更强，中心区域透射更明显。这个画面非常适合作为玻璃、Fresnel、全反射和 Beer 吸收的基础教学案例。
 
 它不是路径追踪噪声型作品，而是一个单 Image pass 的教育向 ray tracer。场景元素很少：一个主物体、一个棋盘盒/平台、一个环境 cubemap、一个方向光。少量对象让反射、折射、全内反射和吸收的职责非常清楚。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是一个解析几何 ray tracer。源码顶部用 `#define` 暴露参数：外部折射率 `1.00029`、内部折射率 `1.125`、物体类型、基础反射率、Beer 吸收系数、是否启用 refraction/reflection/Fresnel，以及 16 次 jittered SSAA。
 
@@ -33,11 +39,7 @@ deep_status: reviewed_visual_and_code_refraction_fresnel
 
 这个 shader 的教学价值在于它把折射路径拆得很显性：第一次进入物体用外部到内部的折射率比，内部每次出射用内部到外部的折射率比；全反射不是单独画的特效，而是 Fresnel 函数返回 1 后让光线继续走 `reflect` 路径。
 
-## 重写简介
-
-透明玻璃材质的反射折射与菲涅耳教学案例。它用 cubemap 作为环境、checkerboard 作为参照平面，主物体默认是玻璃球；相机光线命中玻璃后按 Fresnel 权重混合外部反射和内部折射路径，内部路径会多次反射并按距离累积吸收。适合作为透明材质光线追踪的入门范例。
-
-## 教学拆解
+### 教学拆解
 
 建议按五步学习：
 
@@ -49,33 +51,7 @@ deep_status: reviewed_visual_and_code_refraction_fresnel
 
 如果要让学生改 shader，可以优先改 `REFRACTIVE_INDEX_INSIDE`、`OBJECT_ABSORB`、`OBJECT_TYPE` 和 `MAX_RAY_BOUNCES`。这些参数能直观看到玻璃变水晶、变浓色球、变宝石形体或内部反射次数不足造成的差别。
 
-## 可复用技巧
-
-- 透明材质调试需要一个有高频参照的背景，checkerboard 和 cubemap 都能让折射扭曲变得可见。
-- Fresnel 应同时影响反射和透射权重；边缘视角反射更强，正视角透射更强。
-- 全内反射可以自然来自折射率和入射角判断，不需要手工画亮边。
-- Beer absorption 应按光线在介质内走过的距离累积，不能只乘一个固定颜色。
-- 单 Image pass 也可以做教育向 ray tracer，只要对象数量少、求交解析、反弹次数有限。
-
-## 局限
-
-- 这不是完整物理路径追踪；没有 rough refraction、色散、能量严格守恒、多光源重要性采样或真实 caustics。
-- 主物体和棋盘都是解析几何，没有模型资源；真实复杂玻璃模型需要另外的 mesh/ray intersection 或 SDF 表达。
-- 透明效果依赖 cubemap，缺少环境贴图时折射/反射会失去大量可读信息。
-- `MAX_RAY_BOUNCES` 和 16 次 SSAA 会增加成本，移动端或低性能 viewer 需要降级。
-- 参数是教学向宏开关，适合实验，不适合直接当材质系统接口。
-
-## 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：优先级 96；这是反射/折射/Fresnel/TIR 教学链路中结构最清楚的解析 ray tracer 样本。
-- 视觉复查：缩略图为透明深蓝玻璃球、棋盘平台、柔焦 cubemap 背景和接触阴影。边缘强反射、中心折射和内部暗色吸收都清晰可见。
-- Pass / 状态结构：单 Image pass，输入 cubemap ch0；没有 buffer feedback。`mainImage` 负责 orbit camera 和 16 次 jittered SSAA。
-- 源码关键点：`FresnelReflectAmount` 中的 Schlick 和 TIR 判断、`GetObjectInternalRayColor` 的多次内部反射与 Beer 吸收、`GetSceneRayColor` 的棋盘/环境分支、`RayTracePixelColor` 的反射折射混合是阅读主轴。
-- 资源判断：没有模型资源；主物体、平台和阴影全由解析求交生成。外部资源是 cubemap 环境贴图。
-- 后续可扩展笔记：拆成“Schlick Fresnel 与 TIR”“Beer absorption by path length”“analytic ray tracing vs SDF raymarching”“透明材质调试背景设计”四个教学条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体。难度 4，定位：进阶样本。
 
@@ -99,7 +75,7 @@ deep_status: reviewed_visual_and_code_refraction_fresnel
 - 扩展练习可以加入 rough refraction、色散和 caustics 的伪实现，但文档中要标出它们不是本例核心；本例最适合学习解析 ray tracing 中透明材质的 Fresnel/TIR/Beer absorption 主链路。
 - 最后写一个“和路径追踪的边界”小结：这里有多次确定性射线和 cubemap 背景，但没有随机采样、能量守恒的 BSDF 积分、真实焦散或粗糙微表面统计，所以它是透明材质教学 ray tracer，不是完整离线路径追踪器。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 analytic-raytracing inspector。显示相机射线、球/盒/平面解析求交、命中法线、材质 ID、棋盘平台和 cubemap 环境采样。
 - 做 Fresnel-TIR debugger。分别输出 Schlick 反射率、入射角、折射率比、`sinT2`、全内反射触发状态、反射权重和透射权重。
@@ -107,7 +83,35 @@ deep_status: reviewed_visual_and_code_refraction_fresnel
 - 做 Beer-absorption lab。把内部 path length、`exp(-absorb*distance)`、固定 tint、真实距离吸收和不同 `MAX_RAY_BOUNCES` 结果并排比较。
 - 前端展示建议：提供 ray path overlay、Fresnel/TIR charts、internal bounce table、Beer absorption controls、object-type switcher、SSAA/bounce performance presets、cubemap dependency badge 和“透明材质解析 ray tracer 教学样本非完整路径追踪器”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 透明材质调试需要一个有高频参照的背景，checkerboard 和 cubemap 都能让折射扭曲变得可见。
+- Fresnel 应同时影响反射和透射权重；边缘视角反射更强，正视角透射更强。
+- 全内反射可以自然来自折射率和入射角判断，不需要手工画亮边。
+- Beer absorption 应按光线在介质内走过的距离累积，不能只乘一个固定颜色。
+- 单 Image pass 也可以做教育向 ray tracer，只要对象数量少、求交解析、反弹次数有限。
+
+### 局限
+
+- 这不是完整物理路径追踪；没有 rough refraction、色散、能量严格守恒、多光源重要性采样或真实 caustics。
+- 主物体和棋盘都是解析几何，没有模型资源；真实复杂玻璃模型需要另外的 mesh/ray intersection 或 SDF 表达。
+- 透明效果依赖 cubemap，缺少环境贴图时折射/反射会失去大量可读信息。
+- `MAX_RAY_BOUNCES` 和 16 次 SSAA 会增加成本，移动端或低性能 viewer 需要降级。
+- 参数是教学向宏开关，适合实验，不适合直接当材质系统接口。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：优先级 96；这是反射/折射/Fresnel/TIR 教学链路中结构最清楚的解析 ray tracer 样本。
+- 视觉复查：缩略图为透明深蓝玻璃球、棋盘平台、柔焦 cubemap 背景和接触阴影。边缘强反射、中心折射和内部暗色吸收都清晰可见。
+- Pass / 状态结构：单 Image pass，输入 cubemap ch0；没有 buffer feedback。`mainImage` 负责 orbit camera 和 16 次 jittered SSAA。
+- 源码关键点：`FresnelReflectAmount` 中的 Schlick 和 TIR 判断、`GetObjectInternalRayColor` 的多次内部反射与 Beer 吸收、`GetSceneRayColor` 的棋盘/环境分支、`RayTracePixelColor` 的反射折射混合是阅读主轴。
+- 资源判断：没有模型资源；主物体、平台和阴影全由解析求交生成。外部资源是 cubemap 环境贴图。
+- 后续可扩展笔记：拆成“Schlick Fresnel 与 TIR”“Beer absorption by path length”“analytic ray tracing vs SDF raymarching”“透明材质调试背景设计”四个教学条目。
+
+### 质量审计记录
 
 - 分类确认：应放在透明/折射/Fresnel/TIR 基础教程章节。它是解析 ray tracer 教学样本，不是 SDF 或路径追踪噪声型作品。
 - 技术可信度：现有分析准确覆盖 Schlick Fresnel、TIR 判断、内部多 bounce、Beer 吸收、棋盘/环境调试背景和解析求交。需要保留“非完整物理路径追踪”的边界。

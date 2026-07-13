@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/ddcGW8-For_the_neon_style_enjoyers.png
 deep_status: reviewed_visual_and_code_cc0
 ```
 
-## 视觉判断
+## 简介
+
+一个程序化 synthwave 霓虹场景。它用 ray-plane/ray-sphere/SDF 组合三角框、玻璃球、网格地面、分形行星和远山，并通过地面反射把霓虹元素串成完整画面。
+
+## 视觉理解
 
 截图是合成器浪潮风格的霓虹场景：前景有透视网格地面，中景是发光三角框和球体，远处有山脊、行星和环带。色彩以蓝紫天空、粉色霓虹和青色高光为主。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass。虽然 metadata 有 `musicstream` 输入，当前源码没有实际采样音频通道，画面主要由程序化 SDF、噪声和反射组合出来。
 
@@ -26,40 +32,13 @@ deep_status: reviewed_visual_and_code_cc0
 
 地面由 `groundRender` 处理，`mod2` 生成网格单元，随后沿反射方向重新采样天空、山脉和三角区域，形成湿润或镜面地面的 synthwave 效果。`mountainRender` 用低频和高频 fbm 组合山脊线，再用线段距离做粉色边光。
 
-## 重写简介
-
-一个程序化 synthwave 霓虹场景。它用 ray-plane/ray-sphere/SDF 组合三角框、玻璃球、网格地面、分形行星和远山，并通过地面反射把霓虹元素串成完整画面。
-
-## 可复用技巧
-
-- 霓虹风格可以先用几何 SDF 定义轮廓，再用距离场反向生成 glow。
-- 平面反射不一定要物理准确，重复调用远景渲染函数就能得到足够可信的镜面地面。
-- Kali fractal 适合做“远看像城市灯光”的高密度发光纹理。
-
-## 局限
-
-- 音频输入没有在当前代码路径中使用，实际不是音频响应 shader。
-- 场景由多个 2D/解析求交拼接，缺少统一的真实 3D 遮挡体系。
-
-## 二次复查记录
-
-这篇适合放在“解析求交场景合成 / synthwave 霓虹风格”的章节。它不是单一 raymarch，而是多个可解析层的组合：外天空、行星和环带、发光三角框、框内玻璃球、远山、地面网格与反射。
-
-`outerSkyRender()` 负责最大视觉背景。它对远处大球做 `raySphere()` 求交，在球面坐标上调用 `cityOfKali()`，用 Kali fractal 迭代生成类似城市灯光/分形纹理的行星表面；环带则通过斜平面 `rayPlane()` 求交，再按半径范围和 Fresnel 淡出。
-
-中景由 `triRender()` 处理。它把射线打到 z=2 平面，在二维平面上用 `equilateralTriangle()` 得到三角形距离；三角形内部直接调用 `sphereEffect()` 渲染一个独立小相机里的球体，外部则用 `gcol/max(abs(dt),0.001)` 把距离场转成强烈 neon glow。这是“2D SDF mask 内嵌 3D 小渲染器”的好例子。
-
-地面是视觉统一的关键。`groundRender()` 先求 y=0 平面交点，用 `mod2()` 生成网格距离，再用反射方向 `grr=reflect(rd,gpn)` 重新调用 `outerSkyRender()`、`mountainRender()`、`triRender()`。它不是完整递归反射，但对湿地/镜面网格已经足够可信。
-
-手册中应把它归为风格化场景合成模板：解析求交比 full raymarch 更容易控制构图，尤其适合 synthwave 这种轮廓、发光和反射主导的画面。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 与 Hexagone 对照：两者都用 neon，但一个是图案网格，一个是分层场景。
 - 前端能力提示应标记 musicstream 未采样，默认视觉不依赖音频。
 - 前端源码重点跳转 `cityOfKali()`、`triRender()`、`groundRender()`、`render()`。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染。辅助关联：火焰、极光、闪电、等离子与能量线、地形、山谷、沙漠与自然场景、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：核心样本。
 
@@ -84,7 +63,7 @@ deep_status: reviewed_visual_and_code_cc0
 - 第七阶段做风格迁移。保留三角框、镜面地面和远景行星，分别换成赛博城市、复古唱片封面、科幻车库和游戏加载界面，记录 synthwave 风格由构图符号、发光距离场和高饱和调色共同决定。
 - 第八阶段写边界和音频说明。标明它是 CC0 程序霓虹解析层合成，musicstream 未参与视觉路径；平面反射和分层遮挡是美术近似，不是统一 3D 遮挡体系。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 synthwave-layer compositor。分层显示天空渐变、远山、行星/环带、三角框、框内球体、网格地面和反射贡献，说明它是解析层合成。
 - 做 triangle-portal inspector。输出三角 SDF、内部 mask、边缘 glow、`sphereEffect` 小渲染器、三角内外切换和球体 Fresnel/高光。
@@ -92,7 +71,32 @@ deep_status: reviewed_visual_and_code_cc0
 - 做 cityOfKali planet breakdown。显示球面求交、球面坐标、Kali fractal 表面纹理、环带平面求交和远景科幻尺度贡献。
 - 前端展示建议：提供 sky/mountain/planet/triangle/ground layer toggles、triangle portal mask viewer、reflection ray overlay、neon distance-to-glow controls、musicstream-not-used note、CC0 badge 和“解析层 synthwave 场景合成非统一 3D raymarch/音频响应”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 霓虹风格可以先用几何 SDF 定义轮廓，再用距离场反向生成 glow。
+- 平面反射不一定要物理准确，重复调用远景渲染函数就能得到足够可信的镜面地面。
+- Kali fractal 适合做“远看像城市灯光”的高密度发光纹理。
+
+### 局限
+
+- 音频输入没有在当前代码路径中使用，实际不是音频响应 shader。
+- 场景由多个 2D/解析求交拼接，缺少统一的真实 3D 遮挡体系。
+
+### 二次复查记录
+
+这篇适合放在“解析求交场景合成 / synthwave 霓虹风格”的章节。它不是单一 raymarch，而是多个可解析层的组合：外天空、行星和环带、发光三角框、框内玻璃球、远山、地面网格与反射。
+
+`outerSkyRender()` 负责最大视觉背景。它对远处大球做 `raySphere()` 求交，在球面坐标上调用 `cityOfKali()`，用 Kali fractal 迭代生成类似城市灯光/分形纹理的行星表面；环带则通过斜平面 `rayPlane()` 求交，再按半径范围和 Fresnel 淡出。
+
+中景由 `triRender()` 处理。它把射线打到 z=2 平面，在二维平面上用 `equilateralTriangle()` 得到三角形距离；三角形内部直接调用 `sphereEffect()` 渲染一个独立小相机里的球体，外部则用 `gcol/max(abs(dt),0.001)` 把距离场转成强烈 neon glow。这是“2D SDF mask 内嵌 3D 小渲染器”的好例子。
+
+地面是视觉统一的关键。`groundRender()` 先求 y=0 平面交点，用 `mod2()` 生成网格距离，再用反射方向 `grr=reflect(rd,gpn)` 重新调用 `outerSkyRender()`、`mountainRender()`、`triRender()`。它不是完整递归反射，但对湿地/镜面网格已经足够可信。
+
+手册中应把它归为风格化场景合成模板：解析求交比 full raymarch 更容易控制构图，尤其适合 synthwave 这种轮廓、发光和反射主导的画面。
+
+### 质量审计记录
 
 审计结论：这是 CC0 的 synthwave/霓虹风格解析场景合成案例。metadata 中有 musicstream，但当前源码没有采样音频通道，视觉应按纯程序场景理解。
 

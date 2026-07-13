@@ -10,46 +10,23 @@ render_sample: artifacts/render-samples/4ddcRn-stochastic_path_tracer_v1.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个教学型随机路径追踪器。它把解析球体和 SDF 水面放在同一场景里，支持反射、折射、滤色、简单体散射和环境贴图，并通过 Buffer A progressive accumulation 降噪。
+
+## 视觉理解
 
 截图是一个灰色室内/走廊里的随机路径追踪场景，地面上有红色、青色、白色等反射/折射球体和水面块。画面带明显的 progressive path tracing 噪声，但材质反射、折射和环境光已经能读出来。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 两 pass：Buffer A 做路径追踪并把结果累加到自身，Image 读取 Buffer A 做 `sqrt((c.xyz*4096.0)/c.w)` 显示。Buffer A 同时支持 analytic ray tracing 和 SDF ray marching：`SceneIntersect` 测试一组随机球和材质展示球，`SceneMarch` 用 `DistanceToObject` 处理水面/水盒等 SDF 几何，最后取二者最近命中。
 
 材质系统包含反射、折射、滤色、发光、diffuse 和散射概率。`TraceOneRay` 每次命中后用 Schlick fresnel 随机选择反射、折射或 diffuse bounce；如果材质 RGB fresnel 不同，还会随机保留单个色彩通道并乘 3，模拟波长拆分。散射介质由 `scatterStack` 管理，进入/离开折射物时 push/pop。每条路径先从相机向前追踪并记录 `colorHits`，最后从深到浅反向合成 diffuse 和 emission。
 
-## 重写简介
-
-一个教学型随机路径追踪器。它把解析球体和 SDF 水面放在同一场景里，支持反射、折射、滤色、简单体散射和环境贴图，并通过 Buffer A progressive accumulation 降噪。
-
-## 可复用技巧
-
-- 路径追踪场景可以同时保留 analytic intersection 和 SDF marching，按最近命中统一进入材质系统。
-- 对 RGB fresnel 做随机单通道采样，是低成本展示色散/彩色反射的一种方式。
-- 介质散射用 stack 管理 inside/outside 状态，比全局布尔更能处理嵌套折射。
-- Buffer 自反馈累积时，Image pass 只负责曝光/开方显示，职责分离清楚。
-
-## 局限
-
-- Buffer 输出用 `colorSum/4096 + backpixel`，收敛和曝光强绑定，调参不直观。
-- `NUM_SAMPLES=1`、`NUM_ITERS=7` 噪声明显，单帧预览只能看结构。
-- 代码是实验性 path tracer，物理准确和实时性能之间做了很多近似。
-
-## 二次复查记录
-
-stochastic path tracer v1 是一份很完整的早期 Shadertoy 路径追踪教学样本。它不是只画 Cornell box，而是把随机数、环境光、解析求交、SDF marching、材质、折射介质、散射和 progressive accumulation 都放进一个工程里。Buffer A 负责采样和累积，Image pass 只做 `sqrt((c.xyz*4096.0)/c.w)` 的显示转换，这个职责分离很适合作为知识库里的 path tracing 总入口。
-
-场景求交分成两条线：`SceneIntersect` 做解析球/盒求交，用随机散布球和材质展示球测试反射、折射、金属等；`SceneMarch` 调 `DistanceToObject` 做 SDF 水面/水盒/房间一类的距离场 marching。`TraceOneRay` 同时调用两者，并取最近命中。这个结构说明 path tracer 不必在“analytic ray tracer”和“SDF raymarcher”之间二选一，命中结果只要统一成位置、法线、材质即可。
-
-材质系统的重点是随机决策。命中后先用 Schlick fresnel 算反射概率；若反射失败且材质允许折射，就根据 inside/outside 翻转折射率并 push/pop 散射栈；否则走 diffuse bounce。金属的 RGB reflectance 不同，代码会随机保留红/绿/蓝单通道并乘 3，低成本模拟“单条路径代表某个波长”的效果。散射介质则用 `RayLifetime` 随机决定 ray 在介质中走多远后被粒子散射。
-
-它还有一个容易被忽略的设计：路径不是边追边直接累计颜色，而是把每次命中的 diffuse/emission 存进 `colorHits`，最后从最深层往相机方向反向合成。这个写法对教学很有帮助，因为它把“路径生成”和“吞吐量/发光回传”拆开了；代价是代码更长，也不如常见 throughput 循环直观。
-
-迁移时可以把它拆成多个章节：随机数与抗锯齿、解析球求交、SDF 与 analytic 命中统一、Schlick fresnel、折射 inside/outside、介质散射栈、buffer 累积降噪。它的 CC0 许可也让它适合做可复写教学实验；真正工程化时应重写曝光/累计权重、加入相机变化重置、改进随机种子，并用更标准的 throughput path tracing 表达减少认知负担。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、水体与海面。难度 5，定位：参考样本。
 
@@ -79,7 +56,34 @@ stochastic path tracer v1 是一份很完整的早期 Shadertoy 路径追踪教�
 - 做 progressive accumulation 面板。显示 Buffer A color sum、sample count、相机变化重置、Image pass `sqrt((c*4096)/w)`、1/8/64/512 sample 收敛序列和曝光常数风险。
 - 前端展示建议：提供 analytic-vs-SDF hit-record viewer、path-branch probability debugger、medium-stack inspector、colorHits back-propagation graph、progressive accumulation strip、CC0 badge 和“教学型 path tracer 骨架非现代完整渲染器”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 路径追踪场景可以同时保留 analytic intersection 和 SDF marching，按最近命中统一进入材质系统。
+- 对 RGB fresnel 做随机单通道采样，是低成本展示色散/彩色反射的一种方式。
+- 介质散射用 stack 管理 inside/outside 状态，比全局布尔更能处理嵌套折射。
+- Buffer 自反馈累积时，Image pass 只负责曝光/开方显示，职责分离清楚。
+
+### 局限
+
+- Buffer 输出用 `colorSum/4096 + backpixel`，收敛和曝光强绑定，调参不直观。
+- `NUM_SAMPLES=1`、`NUM_ITERS=7` 噪声明显，单帧预览只能看结构。
+- 代码是实验性 path tracer，物理准确和实时性能之间做了很多近似。
+
+### 二次复查记录
+
+stochastic path tracer v1 是一份很完整的早期 Shadertoy 路径追踪教学样本。它不是只画 Cornell box，而是把随机数、环境光、解析求交、SDF marching、材质、折射介质、散射和 progressive accumulation 都放进一个工程里。Buffer A 负责采样和累积，Image pass 只做 `sqrt((c.xyz*4096.0)/c.w)` 的显示转换，这个职责分离很适合作为知识库里的 path tracing 总入口。
+
+场景求交分成两条线：`SceneIntersect` 做解析球/盒求交，用随机散布球和材质展示球测试反射、折射、金属等；`SceneMarch` 调 `DistanceToObject` 做 SDF 水面/水盒/房间一类的距离场 marching。`TraceOneRay` 同时调用两者，并取最近命中。这个结构说明 path tracer 不必在“analytic ray tracer”和“SDF raymarcher”之间二选一，命中结果只要统一成位置、法线、材质即可。
+
+材质系统的重点是随机决策。命中后先用 Schlick fresnel 算反射概率；若反射失败且材质允许折射，就根据 inside/outside 翻转折射率并 push/pop 散射栈；否则走 diffuse bounce。金属的 RGB reflectance 不同，代码会随机保留红/绿/蓝单通道并乘 3，低成本模拟“单条路径代表某个波长”的效果。散射介质则用 `RayLifetime` 随机决定 ray 在介质中走多远后被粒子散射。
+
+它还有一个容易被忽略的设计：路径不是边追边直接累计颜色，而是把每次命中的 diffuse/emission 存进 `colorHits`，最后从最深层往相机方向反向合成。这个写法对教学很有帮助，因为它把“路径生成”和“吞吐量/发光回传”拆开了；代价是代码更长，也不如常见 throughput 循环直观。
+
+迁移时可以把它拆成多个章节：随机数与抗锯齿、解析球求交、SDF 与 analytic 命中统一、Schlick fresnel、折射 inside/outside、介质散射栈、buffer 累积降噪。它的 CC0 许可也让它适合做可复写教学实验；真正工程化时应重写曝光/累计权重、加入相机变化重置、改进随机种子，并用更标准的 throughput path tracing 表达减少认知负担。
+
+### 质量审计记录
 
 审计结论：这条应作为路径追踪章节的综合入口，而不是只归到“反射折射球”。它把 analytic intersection、SDF marching、材质采样、折射介质、散射、环境光和 progressive accumulation 都放在同一套 Buffer A 里，覆盖了 Shadertoy 中实现小型 path tracer 的主要问题。
 

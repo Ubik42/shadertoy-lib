@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/MdjGWc-smoke_columns.png
 deep_status: reviewed_visual_and_code_texture_input
 ```
 
-## 视觉判断
+## 简介
+
+体积烟柱 raymarch shader。它用纹理噪声和 turbulence 扭曲烟柱密度场，沿视线积分半透明白灰烟雾，再用 alpha under 合成到干裂地面纹理上，是学习 domain distortion 烟雾的简洁样本。
+
+## 视觉理解
 
 本地截图是多个白灰色烟柱从龟裂土地上升起：地面来自一张岩石/干裂纹理，烟柱呈半透明团雾状，底部更亮更密，向上逐渐扩散并被风或域扭曲拉长。画面不是完整流体模拟，更像用密度函数 raymarch 出来的 procedural smoke billboard/volume。
 
 原始描述提到它跟随 Texturing & Modelling: A Procedural Approach 第 9 章，关键词是 distort domain、raymarch density 和 simplify。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 single image pass，依赖两张纹理：`iChannel0` 用作地面颜色纹理，`iChannel1` 用作噪声/查表纹理。核心流程是地面平面求交 + 烟雾密度体 raymarch + alpha under 合成。
 
@@ -38,39 +44,13 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 0:texture /media/a/cd4c518bc6ef165c39d4405b347b51ba40f8d7a065ab0e8d2e4f422cbc1e8a43.jpg<br>1:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | - |
 
-## 重写简介
-
-体积烟柱 raymarch shader。它用纹理噪声和 turbulence 扭曲烟柱密度场，沿视线积分半透明白灰烟雾，再用 alpha under 合成到干裂地面纹理上，是学习 domain distortion 烟雾的简洁样本。
-
-## 可复用技巧
-
-- 先写清楚 `Density(p)`，再决定 raymarch 和合成方式；烟雾观感主要由密度场决定。
-- 低频 turbulence 负责整体摆动，高频 noise 负责边缘破碎，两者分层更容易调。
-- 烟雾这类半透明体积适合用 front-to-back alpha 合成，累积 alpha 接近 1 时可提前停止。
-- 地面纹理和烟雾体积解耦，移植时可以替换地面，不影响核心烟柱算法。
-
-## 局限
-
-- 本地源码没有明显许可声明，复用前需要回到原始页面确认授权。
-- 依赖两张外部纹理，尤其噪声纹理会影响烟雾颗粒和地面观感。
-- 没有真实流体速度场、阴影投射、光散射或与地形交互，属于视觉近似。
-- 当前截图只验证默认相机，不代表密度参数在所有角度都稳定。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 和 `Curling Smoke`、`Chill Smoke Orb`、`enlightened dark cloud` 对比，整理烟雾从低成本到复杂体积光的层级。
 - 抽出 `Density + March + BlendUnder` 最小模板，作为体积烟知识页。
 - 检查 `iChannel1` 噪声纹理在本地镜像缺失时的 fallback 质量。
 
-## 二次复查记录
-
-这篇适合放在“简化体积烟：密度场与 alpha 合成”的基础案例。它没有流体速度场，也没有多重散射；核心就是 `Density(p)` 定义烟柱在哪、哪里浓、哪里破碎，`March` 沿视线采样这个密度场，`BlendUnder` 把半透明烟雾叠到地面上。
-
-教学时应把 `PhaseShift2` 单独拎出来。低频 turbulence 扭曲 `p.xz`，让烟柱横向摆动和卷曲；高频噪声则破坏边缘。这个“先扭曲 domain，再查密度”的方法是烟、云、火和魔法雾都很常见的基础套路。
-
-它的价值在于足够小：地面平面求交、噪声纹理、密度函数、固定步数 raymarch、alpha under 合成，几件事就能组成可读的烟柱。手册里可作为进入更复杂体积光之前的最低可用模板。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体。难度 3，定位：核心样本。
 
@@ -96,7 +76,7 @@ Pass 结构如下：
 - 做纹理依赖检查。分别替换地面纹理、噪声纹理、纯程序 noise 和缺失纹理 fallback，记录地面观感、烟雾颗粒和边缘破碎的变化。
 - 前端学习页建议提供 “ground baseline / density slices / distortion layers / alpha accumulation / final smoke” 五个视图，把它作为简化体积烟模板。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 这篇应作为简化体积烟模板。前端要提供 ground baseline、density slices、distortion layers、alpha accumulation、final smoke 五个同步视图。
 - `Density + PhaseShift2 + March + BlendUnder` 是学习主线。前端应显示原始柱体密度、低频 turbulence 扭曲、高频 noise 边缘破碎、最终密度和 raymarch 结果。
@@ -104,7 +84,31 @@ Pass 结构如下：
 - 纹理依赖要清楚：地面纹理、噪声纹理、纯程序 noise fallback、缺失纹理状态分别影响什么。避免把地面裂纹误当成烟雾体积细节。
 - 前端展示建议：做成“Smoke Columns 体积烟实验台”，包含地面/烟雾解耦、密度切片、domain distortion、alpha 合成曲线、纹理输入检查和无真实流体/散射边界说明。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 先写清楚 `Density(p)`，再决定 raymarch 和合成方式；烟雾观感主要由密度场决定。
+- 低频 turbulence 负责整体摆动，高频 noise 负责边缘破碎，两者分层更容易调。
+- 烟雾这类半透明体积适合用 front-to-back alpha 合成，累积 alpha 接近 1 时可提前停止。
+- 地面纹理和烟雾体积解耦，移植时可以替换地面，不影响核心烟柱算法。
+
+### 局限
+
+- 本地源码没有明显许可声明，复用前需要回到原始页面确认授权。
+- 依赖两张外部纹理，尤其噪声纹理会影响烟雾颗粒和地面观感。
+- 没有真实流体速度场、阴影投射、光散射或与地形交互，属于视觉近似。
+- 当前截图只验证默认相机，不代表密度参数在所有角度都稳定。
+
+### 二次复查记录
+
+这篇适合放在“简化体积烟：密度场与 alpha 合成”的基础案例。它没有流体速度场，也没有多重散射；核心就是 `Density(p)` 定义烟柱在哪、哪里浓、哪里破碎，`March` 沿视线采样这个密度场，`BlendUnder` 把半透明烟雾叠到地面上。
+
+教学时应把 `PhaseShift2` 单独拎出来。低频 turbulence 扭曲 `p.xz`，让烟柱横向摆动和卷曲；高频噪声则破坏边缘。这个“先扭曲 domain，再查密度”的方法是烟、云、火和魔法雾都很常见的基础套路。
+
+它的价值在于足够小：地面平面求交、噪声纹理、密度函数、固定步数 raymarch、alpha under 合成，几件事就能组成可读的烟柱。手册里可作为进入更复杂体积光之前的最低可用模板。
+
+### 质量审计记录
 
 审计结论：这是简化体积烟柱的密度场 raymarch 与 alpha under 合成案例，源码没有明确统一许可证且依赖两张纹理。它应放在体积烟雾入门，作为复杂体积光和流体模拟之前的最低可用模板。
 

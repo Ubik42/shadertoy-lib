@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/4dlyWX-Meta_CRT.png
 deep_status: reviewed_visual_and_code_crt_screen_pipeline_preview_issue
 ```
 
-## 视觉判断
+## 简介
+
+一个把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 Shadertoy 里的系统案例。Buffer A 模拟 C64/BASIC 文本内存和命令行，Buffer B 生成低分辨率加载/程序画面，Buffer C 把画面贴到弧面 CRT 屏幕并渲染外壳、玻璃、scanline、RGB 子像素和环境反射，Buffer D 做带历史重投影和颜色夹取的 TAA，Image pass 再叠加景深、运动模糊、暗角和 tonemap。适合学习复杂 shader 如何拆成“内容、物体、时域、镜头”四层。
+
+## 视觉理解
 
 缩略图是一个低角度近距离拍摄的老式 CRT 屏幕。画面里能看到厚重的米色外壳、黑色屏幕边框、弧面玻璃、暗淡发光的屏幕内容、环境反射和景深虚化。它不是一个简单的 full-screen CRT filter，而是把一台电视/显示器当作三维物体放进镜头里，屏幕内容、玻璃、外壳、反射、TAA、DOF 和 motion blur 都参与最终质感。
 
 本地样本为黑屏，不能代表原作。这个 shader 有 Buffer A/B/C/D + Image + Cube A + Common，依赖键盘输入、反馈历史、cubemap 预处理和相机状态存储；当前批量预览很可能没有完整跑通屏幕内容、CRT 场景和 TAA/后处理链路。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是一个完整的“屏幕内容模拟 + 三维 CRT 渲染 + 摄影后处理”系统。它没有外部模型；电视外壳、屏幕曲率、玻璃边框、环境、显示像素结构和后处理都在 GLSL 中组合。外部资源主要是纹理、cubemap 和键盘输入。
 
@@ -39,11 +45,7 @@ Image pass 做摄影后处理：读取 Buffer D 的颜色和深度，计算当�
 
 Cube A 把 Shadertoy LDR cubemap 预处理成 HDR-like 过滤环境：读取 cubemap，平方转线性，再用 `-log2(1.0 - color * exposure)` 扩展动态范围。它给 CRT 外壳、chrome 和背景反射提供环境光。
 
-## 重写简介
-
-一个把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 Shadertoy 里的系统案例。Buffer A 模拟 C64/BASIC 文本内存和命令行，Buffer B 生成低分辨率加载/程序画面，Buffer C 把画面贴到弧面 CRT 屏幕并渲染外壳、玻璃、scanline、RGB 子像素和环境反射，Buffer D 做带历史重投影和颜色夹取的 TAA，Image pass 再叠加景深、运动模糊、暗角和 tonemap。适合学习复杂 shader 如何拆成“内容、物体、时域、镜头”四层。
-
-## 教学拆解
+### 教学拆解
 
 建议按六层学习：
 
@@ -56,33 +58,7 @@ Cube A 把 Shadertoy LDR cubemap 预处理成 HDR-like 过滤环境：读取 cub
 
 练习时可以先让 Buffer B 输出纯色格子，确认屏幕内容链路；再单独渲染 Buffer C 并关闭 TAA/DOF，看 CRT 几何和材质；然后打开 `GetPixelMatrix` / `GetScanline`，比较屏幕微结构；最后恢复 Buffer D 和 Image，观察时域稳定、景深和运动模糊怎样改变“真实感”。
 
-## 可复用技巧
-
-- CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/外壳、环境反射和摄影后处理，而不是只加一层 scanline。
-- 反馈 buffer 可以作为字符显存、命令行状态和相机历史，多种“内存”可以共存在不同 pass。
-- 屏幕材质适合用 emissive 驱动，但仍要保留黑电平、环境亮度和干扰噪声。
-- TAA 中使用当前邻域的颜色 min/max clamp，可以减少历史重投影鬼影。
-- DOF 和 motion blur 可以在同一个 golden angle tap loop 中统一采样，节省结构复杂度。
-- Cubemap 预处理成 HDR-like 环境能显著提升玻璃、chrome 和屏幕外壳的反射可信度。
-
-## 局限
-
-- 本地黑屏说明当前 viewer 还需要单独调试初始化、cubemap 链路和多 pass 历史；单帧截图不能评价作品质量。
-- 代码体量很大，教学时应拆成屏幕内存、屏幕内容、CRT 材质、TAA 和后处理五个小课题。
-- Buffer B 中包含多套屏幕/demo 逻辑和条件编译分支，阅读时要先确定当前启用路径。
-- 它是完整小系统，不适合作为“快速 CRT 滤镜”直接复制。
-
-## 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：高优先级；它是 top 1000 中少见的 CRT 材质、复古屏幕模拟和电影后处理综合案例，适合补入“复杂场景组织 / 屏幕材质 / TAA 与镜头效果”章节。
-- 视觉复查：低角度 CRT 电视近景，厚外壳、弧面屏幕、暗部反射、景深虚化和屏幕噪声构成真实拍摄感。
-- Pass / 状态结构：Common 存相机/工具；Buffer A 模拟 C64/BASIC 字符显存；Buffer B 生成低分辨率屏幕内容；Buffer C 渲染三维 CRT 场景和屏幕材质；Buffer D 做 TAA；Image 做 DOF、motion blur、vignette、tonemap；Cube A 预处理环境 cubemap。
-- 源码关键点：`init_screen` / `parse` / `print` / `list` 文本状态机，`PixelAddress` / `AttributeAddress` / `GetCharPixel` 屏幕内容生成，`Scene_GetCRT` 弧面屏幕 SDF，`SampleScreen` RGB matrix + scanline + interference，Buffer D history reprojection + color clamp，Image 64 tap DOF/motion blur。
-- 资源判断：没有模型资源；几何和屏幕效果来自程序。外部资源包括 keyboard、texture、cubemap，其中当前元数据存在部分 previz cubemap 404 记录，仍需 viewer 链路核对。
-- 后续可扩展笔记：拆成“shader 文本显存与 BASIC 状态机”“CRT 子像素/scanline 材质”“复杂 shader 的 TAA 历史重投影”“DOF 与 motion blur 后处理”四个教学条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积。难度 5，定位：综合案例。
 
@@ -113,7 +89,35 @@ Cube A 把 Shadertoy LDR cubemap 预处理成 HDR-like 过滤环境：读取 cub
 - 做 TAA/镜头后期调试。展示当前/上一帧相机状态像素、历史重投影、3x3 颜色 clamp、ghosting、CoC、motion vector、golden-angle DOF/MB taps 和近黑预览诊断。
 - 前端展示建议：提供 CRT-system pass graph、text-memory viewer、screen-material microscope、TAA history debugger、DOF/motion-blur sampler、preview-chain diagnostic badge 和“完整三维 CRT 系统非单层 scanline 滤镜”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/外壳、环境反射和摄影后处理，而不是只加一层 scanline。
+- 反馈 buffer 可以作为字符显存、命令行状态和相机历史，多种“内存”可以共存在不同 pass。
+- 屏幕材质适合用 emissive 驱动，但仍要保留黑电平、环境亮度和干扰噪声。
+- TAA 中使用当前邻域的颜色 min/max clamp，可以减少历史重投影鬼影。
+- DOF 和 motion blur 可以在同一个 golden angle tap loop 中统一采样，节省结构复杂度。
+- Cubemap 预处理成 HDR-like 环境能显著提升玻璃、chrome 和屏幕外壳的反射可信度。
+
+### 局限
+
+- 本地黑屏说明当前 viewer 还需要单独调试初始化、cubemap 链路和多 pass 历史；单帧截图不能评价作品质量。
+- 代码体量很大，教学时应拆成屏幕内存、屏幕内容、CRT 材质、TAA 和后处理五个小课题。
+- Buffer B 中包含多套屏幕/demo 逻辑和条件编译分支，阅读时要先确定当前启用路径。
+- 它是完整小系统，不适合作为“快速 CRT 滤镜”直接复制。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：高优先级；它是 top 1000 中少见的 CRT 材质、复古屏幕模拟和电影后处理综合案例，适合补入“复杂场景组织 / 屏幕材质 / TAA 与镜头效果”章节。
+- 视觉复查：低角度 CRT 电视近景，厚外壳、弧面屏幕、暗部反射、景深虚化和屏幕噪声构成真实拍摄感。
+- Pass / 状态结构：Common 存相机/工具；Buffer A 模拟 C64/BASIC 字符显存；Buffer B 生成低分辨率屏幕内容；Buffer C 渲染三维 CRT 场景和屏幕材质；Buffer D 做 TAA；Image 做 DOF、motion blur、vignette、tonemap；Cube A 预处理环境 cubemap。
+- 源码关键点：`init_screen` / `parse` / `print` / `list` 文本状态机，`PixelAddress` / `AttributeAddress` / `GetCharPixel` 屏幕内容生成，`Scene_GetCRT` 弧面屏幕 SDF，`SampleScreen` RGB matrix + scanline + interference，Buffer D history reprojection + color clamp，Image 64 tap DOF/motion blur。
+- 资源判断：没有模型资源；几何和屏幕效果来自程序。外部资源包括 keyboard、texture、cubemap，其中当前元数据存在部分 previz cubemap 404 记录，仍需 viewer 链路核对。
+- 后续可扩展笔记：拆成“shader 文本显存与 BASIC 状态机”“CRT 子像素/scanline 材质”“复杂 shader 的 TAA 历史重投影”“DOF 与 motion blur 后处理”四个教学条目。
+
+### 质量审计记录
 
 复查日期：2026-07-08
 

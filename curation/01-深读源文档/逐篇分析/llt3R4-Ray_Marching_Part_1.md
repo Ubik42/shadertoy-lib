@@ -10,49 +10,29 @@ render_sample: artifacts/render-samples/llt3R4-Ray_Marching_Part_1.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个 SDF ray marching 入门教程 shader。它只渲染一个单位球，用最短距离步进演示如何从相机射线找到表面命中，并用红/黑二值颜色展示命中结果。
+
+## 视觉理解
 
 截图是黑色背景中一个纯红色圆形/球体，没有光照和阴影。这正是教程第一部分的极简输出，用来说明 SDF ray marching 的命中与未命中。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 `sphereSDF(samplePoint)` 返回 `length(samplePoint)-1.0`，`sceneSDF` 目前只是调用球体。`rayDirection` 根据视场角、分辨率和像素坐标构造从相机出发的归一化射线。`shortestDistanceToSurface` 从 `MIN_DIST` 开始，每步把当前点到 `sceneSDF` 的距离加到 depth 上，如果小于 `EPSILON` 就认为命中，否则超过 `MAX_DIST` 放弃。
 
 主函数中相机在 `(0,0,5)`，看向 -z，命中时输出红色，未命中时输出黑色。源码注释还列出练习题，例如把圆改黄、改变半径、移动相机或用 `iTime` 让大小振荡。
 
-## 重写简介
-
-一个 SDF ray marching 入门教程 shader。它只渲染一个单位球，用最短距离步进演示如何从相机射线找到表面命中，并用红/黑二值颜色展示命中结果。
-
-## 可复用技巧
-
-- 最小可教学 ray marcher 应只保留 SDF、射线方向和距离步进。
-- 命中阈值 `EPSILON` 与最大距离 `MAX_DIST` 是理解稳定性的第一组参数。
-- 用纯色输出能让初学者先看懂几何命中，再加入光照。
-
-## 局限
-
-- 源码中未看到明确许可声明，且它关联外部教程文章。
-- 这是教程第一步，不包含法线、光照、阴影或布尔建模。
-- 分类时应标为 educational raymarching basics。
-
-## 二次复查记录
-
-Ray Marching: Part 1 是 SDF ray marching 入门教程的最小可运行样本。它的画面只有红球和黑背景，但这正是教学重点：在加入法线、光照、阴影和布尔运算之前，先把“距离函数如何让射线安全前进到表面”讲清楚。教学书中应把它放在 raymarching fundamentals 的第一层。
-
-核心函数只有三个。`sphereSDF(samplePoint)=length(samplePoint)-1` 给出单位球的 signed distance；`sceneSDF` 当前只包装这个球，预留后续扩展；`rayDirection` 根据垂直 FOV、分辨率和像素坐标构造相机射线，`z=size.y/tan(radians(fieldOfView)/2)` 是透视投影的最小形式。
-
-`shortestDistanceToSurface` 展示了 sphere tracing 的基本循环：从 `MIN_DIST` 开始，查询当前点到场景的最短距离 `dist`，如果 `dist<EPSILON` 就命中，否则 `depth += dist`。如果超过 `MAX_DIST` 或循环 255 次仍未命中，就返回 end。这个过程的关键直觉是：SDF 给的是到最近表面的安全步长，所以只要距离函数可靠，射线不会跨过表面太多。
-
-主函数相机在 `(0,0,5)`，向 -z 看，命中输出纯红，未命中输出透明黑。源码注释中的练习题很适合教学路径：改颜色、改半径、移动相机、用 `sin(iTime)` 振荡大小。这说明它不是为了视觉完成度，而是一个让初学者逐步改动的 scaffold。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 教学书中把它作为“最小 ray marcher”，后接 Part 2/法线/光照/布尔章节。
 - 可补伪代码：depth += sceneSDF(eye + depth * dir)。
 - 前端标签建议补 raymarching-basics、sphere-sdf-tutorial、educational-scaffold。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：读 ShaderToy 工程、拆函数与调试。难度 1，定位：教程样本。
 
@@ -80,7 +60,7 @@ Ray Marching: Part 1 是 SDF ray marching 入门教程的最小可运行样本�
 - 增加“只改一件事”练习记录表：颜色、半径、位置、相机、FOV、时间动画每次只改一项，帮助新手建立因果关系。
 - 前端学习页建议提供 slider 控制 `EPSILON/MAX_DIST/steps/FOV/radius`，并实时显示步数热力图。它是入门脚手架，交互比静态文档更有教学价值。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 学习入口应是“最小 sphere tracing 脚手架”。这篇画面简单不是缺点，它负责建立 SDF、相机 ray、`depth += dist`、命中阈值和 miss 条件这五个基础概念。
 - 前端应提供逐步 ray 示意：从相机出发，每一步显示采样点、SDF 距离、安全球半径、累计 depth、是否命中和 miss 原因。初学者需要看到为什么可以按距离函数前进。
@@ -88,7 +68,31 @@ Ray Marching: Part 1 是 SDF ray marching 入门教程的最小可运行样本�
 - 可交互参数建议包括球半径、球位置、相机位置、FOV、EPSILON、MAX_DIST、最大步数、背景色和时间振荡。每个练习按钮只改一个变量，形成因果路径。
 - 前端展示建议：详情页做成 raymarch 入门控制台，左侧红球，右侧伪代码和当前像素的步进表；作为全书 SDF/raymarch 术语入口链接到法线、光照和布尔章节。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 最小可教学 ray marcher 应只保留 SDF、射线方向和距离步进。
+- 命中阈值 `EPSILON` 与最大距离 `MAX_DIST` 是理解稳定性的第一组参数。
+- 用纯色输出能让初学者先看懂几何命中，再加入光照。
+
+### 局限
+
+- 源码中未看到明确许可声明，且它关联外部教程文章。
+- 这是教程第一步，不包含法线、光照、阴影或布尔建模。
+- 分类时应标为 educational raymarching basics。
+
+### 二次复查记录
+
+Ray Marching: Part 1 是 SDF ray marching 入门教程的最小可运行样本。它的画面只有红球和黑背景，但这正是教学重点：在加入法线、光照、阴影和布尔运算之前，先把“距离函数如何让射线安全前进到表面”讲清楚。教学书中应把它放在 raymarching fundamentals 的第一层。
+
+核心函数只有三个。`sphereSDF(samplePoint)=length(samplePoint)-1` 给出单位球的 signed distance；`sceneSDF` 当前只包装这个球，预留后续扩展；`rayDirection` 根据垂直 FOV、分辨率和像素坐标构造相机射线，`z=size.y/tan(radians(fieldOfView)/2)` 是透视投影的最小形式。
+
+`shortestDistanceToSurface` 展示了 sphere tracing 的基本循环：从 `MIN_DIST` 开始，查询当前点到场景的最短距离 `dist`，如果 `dist<EPSILON` 就命中，否则 `depth += dist`。如果超过 `MAX_DIST` 或循环 255 次仍未命中，就返回 end。这个过程的关键直觉是：SDF 给的是到最近表面的安全步长，所以只要距离函数可靠，射线不会跨过表面太多。
+
+主函数相机在 `(0,0,5)`，向 -z 看，命中输出纯红，未命中输出透明黑。源码注释中的练习题很适合教学路径：改颜色、改半径、移动相机、用 `sin(iTime)` 振荡大小。这说明它不是为了视觉完成度，而是一个让初学者逐步改动的 scaffold。
+
+### 质量审计记录
 
 审计结论：这篇应归入 raymarching fundamentals / educational scaffold。它的红球画面看似简单，但在学习地图中是 SDF raymarch 的第一入口，不能按视觉复杂度低而降权。
 

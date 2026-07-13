@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_sound_animation
 ```
 
-## 视觉判断
+## 简介
+
+Rubik's Ball 是一个“魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本。它把 Rubik's cube 的层旋转逻辑压缩成位置判断和四元数变换，再把每个块做成球面圆角壳体，视觉上比普通 cube 更柔和。
+
+## 视觉理解
 
 Rubik's Ball 是一个把 2x2 Rubik's cube 变成球形软壳的程序动画。缩略图里不是传统立方体，而是由彩色圆角方块拼成的球体，块之间有明显缝隙，整体做连续转动和带惯性的层旋转，材质偏软塑料/胶质。
 
@@ -21,7 +25,9 @@ Rubik's Ball 是一个把 2x2 Rubik's cube 变成球形软壳的程序动画。�
 
 它包含 Sound pass。声音不是外部音频，而是每次魔方转动时生成短促噪声和高频敲击，和动画节拍共享 Common 中的 `LOOP_DURATION`、`MOVE_COUNT` 和 `moves`。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构为 Common + Image + Sound，复杂度为 high。Common 定义移动序列和四元数工具；Image 用 SDF raymarch 渲染球化魔方，并按 move 序列逐层旋转；Sound 根据当前 move 的 turns 强度生成点击/摩擦音。
 
@@ -60,51 +66,13 @@ Pass 结构如下：
 - `mainImage` 中可选 `AA` 分支同时做抗锯齿和轻微 motion blur，时间偏移来自每个 AA sample。
 - Sound 的 `mainSound` 取当前 move index 和 `turns`，用指数衰减噪声 `srand` 加一个高频正弦敲击，`volume=pow(turns/3,1.5)` 让大幅旋转更响。
 
-## 重写简介
-
-Rubik's Ball 是一个“魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本。它把 Rubik's cube 的层旋转逻辑压缩成位置判断和四元数变换，再把每个块做成球面圆角壳体，视觉上比普通 cube 更柔和。
-
-## 可复用技巧
-
-- Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节拍。
-- 对 SDF 空间坐标逐步应用 puzzle move，比显式管理每个 cubie 的状态更适合 shader。
-- `q_slerp` 做循环补偿，可以让复杂旋转动画无缝 loop。
-- 用包围球先裁剪 raymarch 区间，可以避免在空背景浪费大量步数。
-- 动作声不需要音频素材，短噪声加指数包络就能表达机械点击。
-
-## 局限
-
-- 这是视觉化 Rubik's 运动，不是完整可交互魔方求解器；move 序列固定。
-- 颜色和块排列被打乱用于视觉效果，不适合作为标准魔方状态教学。
-- Sound pass 只与转动节拍同步，没有真实碰撞/摩擦物理。
-- 依赖 Image/Sound 共享 Common 常量；本地查看器必须正确编译 Common 到两个 pass。
-- no external media dependency detected
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 本地 viewer 可作为 sound pass + procedural animation 的验证样本。
 - 如果后续做改写，可把 `moves` 替换为用户指定序列，保留四元数和 SDF 建模框架。
 - 适合归入 raymarching-sdf、patterns-geometry、audio-sound、visual-composition。
 
-## 二次复查记录
-
-### 学习定位
-
-这个条目适合放在“程序动画与音画同步”章节。它用固定 Rubik move 序列驱动 SDF 空间变换，同时让 Sound pass 读取同一套 Common 常量生成机械点击声，是学习 Common pass 跨图像/声音共享状态的好样本。
-
-### 源码确认
-
-`common.glsl` 定义 `LOOP_DURATION=5`、`MOVE_COUNT=6` 和 `moves[6]`，并提供 `qmul`、`rotate_vector`、`q_slerp` 等四元数工具。Image pass 中 `applyMove` 按 move 逐层变换采样坐标，`momentumLoop` 用四元数补偿让整体旋转无缝循环，`mapBox` 负责球壳化的块体、槽线和面颜色。Sound pass 的 `mainSound` 用 move turn 数控制音量，用噪声和指数包络合成点击。
-
-### 和相邻案例的区别
-
-它不是一个魔方求解器，也不是可交互 puzzle 状态机；shader 里没有显式 cubie 数据结构，而是通过“对采样点逆向应用 move”获得视觉运动。和普通音乐可视化相比，声音不是外部输入，而是由同一动作序列程序生成，音画因果关系更直接。
-
-### 学习建议
-
-先只看 Common 中的 move 数组和四元数函数，再读 `applyMove` 如何按坐标所在半边决定是否旋转。理解之后再看 `momentumLoop` 的循环补偿。做本地 viewer 验证时要同时检查 Image 和 Sound pass 是否都拿到了 Common，否则画面能动但声音节拍会失效。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、读 ShaderToy 工程、拆函数与调试。难度 5，定位：参考样本。
 
@@ -129,7 +97,43 @@ Rubik's Ball 是一个“魔方移动序列 + SDF 球壳建模 + 程序敲击声
 - 做一版“标准魔方 vs 视觉球化魔方”说明：保留 move 序列和层旋转机制，但明确颜色和块排列服务动画观感，不适合作为可交互魔方求解器教学。
 - 写工程边界：它是固定 move 序列的程序动画、SDF 球化块体和 Sound pass 机械点击声案例，不是 Rubik 状态求解器。分类应进入动作序列驱动图像和声音，而不是外部音频可视化。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节拍。
+- 对 SDF 空间坐标逐步应用 puzzle move，比显式管理每个 cubie 的状态更适合 shader。
+- `q_slerp` 做循环补偿，可以让复杂旋转动画无缝 loop。
+- 用包围球先裁剪 raymarch 区间，可以避免在空背景浪费大量步数。
+- 动作声不需要音频素材，短噪声加指数包络就能表达机械点击。
+
+### 局限
+
+- 这是视觉化 Rubik's 运动，不是完整可交互魔方求解器；move 序列固定。
+- 颜色和块排列被打乱用于视觉效果，不适合作为标准魔方状态教学。
+- Sound pass 只与转动节拍同步，没有真实碰撞/摩擦物理。
+- 依赖 Image/Sound 共享 Common 常量；本地查看器必须正确编译 Common 到两个 pass。
+- no external media dependency detected
+
+### 二次复查记录
+
+### 学习定位
+
+这个条目适合放在“程序动画与音画同步”章节。它用固定 Rubik move 序列驱动 SDF 空间变换，同时让 Sound pass 读取同一套 Common 常量生成机械点击声，是学习 Common pass 跨图像/声音共享状态的好样本。
+
+### 源码确认
+
+`common.glsl` 定义 `LOOP_DURATION=5`、`MOVE_COUNT=6` 和 `moves[6]`，并提供 `qmul`、`rotate_vector`、`q_slerp` 等四元数工具。Image pass 中 `applyMove` 按 move 逐层变换采样坐标，`momentumLoop` 用四元数补偿让整体旋转无缝循环，`mapBox` 负责球壳化的块体、槽线和面颜色。Sound pass 的 `mainSound` 用 move turn 数控制音量，用噪声和指数包络合成点击。
+
+### 和相邻案例的区别
+
+它不是一个魔方求解器，也不是可交互 puzzle 状态机；shader 里没有显式 cubie 数据结构，而是通过“对采样点逆向应用 move”获得视觉运动。和普通音乐可视化相比，声音不是外部输入，而是由同一动作序列程序生成，音画因果关系更直接。
+
+### 学习建议
+
+先只看 Common 中的 move 数组和四元数函数，再读 `applyMove` 如何按坐标所在半边决定是否旋转。理解之后再看 `momentumLoop` 的循环补偿。做本地 viewer 验证时要同时检查 Image 和 Sound pass 是否都拿到了 Common，否则画面能动但声音节拍会失效。
+
+### 质量审计记录
 
 审计结论：这是 Common 共享动作序列、Image 渲染 SDF 魔方球、Sound 合成点击音的程序动画案例，源码没有明确统一许可证。它应放在 systems.shader-app-game-ui / procedural animation with sound 节点，而不是外部音频可视化。
 

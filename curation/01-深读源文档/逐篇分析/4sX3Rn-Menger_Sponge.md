@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_menger_sponge_mit
 ```
 
-## 视觉判断
+## 简介
+
+一个标准、清晰、可复用的 Menger Sponge raymarch 参考。它把“外包盒裁剪”“递归距离场”“材质层级返回值”“阴影二次 march”都写得比较干净，适合作为分形 SDF 的基础模板。
+
+## 视觉理解
 
 画面是经典 Menger Sponge 分形立方体：外轮廓是大立方，内部递归挖出方形孔洞，材质上带有小色块和遮蔽细节。相机绕立方体慢速旋转，重点展示四层迭代后的孔洞结构。
 
 原始标签包括：3d, raymarching, fractal, menger, vr。原始描述说明它实现了 4 次迭代的著名分形结构，并链接 iq 的 Menger 文章。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是单 Image pass，另有 `mainVR()` 入口。源码开头是 MIT License。
 
@@ -31,38 +37,13 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | 0:4dfGRr |
 
-## 重写简介
-
-一个标准、清晰、可复用的 Menger Sponge raymarch 参考。它把“外包盒裁剪”“递归距离场”“材质层级返回值”“阴影二次 march”都写得比较干净，适合作为分形 SDF 的基础模板。
-
-## 可复用技巧
-
-- 对有限物体先做外包盒求交，再在盒内 raymarch，可以减少空空间步进。
-- `map()` 返回 `vec4(distance, occ, layer, extra)`，能把几何、遮蔽和材质层级一起传给 shading。
-- Menger 的核心是 3 倍缩放重复和三方向十字孔洞距离的 max/min 组合。
-- `mainVR()` 单独复用 `render()`，说明渲染核心应与普通屏幕入口解耦。
-
-## 局限
-
-- 只做 4 次迭代，近距离看仍是固定复杂度分形。
-- 场景是纯展示，没有交互参数和可切换迭代层数。
-- 授权为 MIT，可复用时保留版权与许可文本。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 与其它 Menger / box-folding fractal 条目建立交叉引用。
 - 在前端主题中标注 `MIT`, `menger`, `raymarching-sdf`, `vr-entry`。
 - 以后可补一张图标注外包盒、递归孔洞和材质层级通道。
 
-## 二次复查记录
-
-这条是“经典分形 SDF 模板”的基准案例。`map(p)` 先用 `sdBox` 定义外部立方，再循环 4 次进行 Menger 递归：空间按 3 倍缩放，`mod(p*s, 2.0)-1.0` 得到重复单元，三组 `da/db/dc` 表示沿不同轴向挖出的十字通道，最后用 max/min 组合把孔洞从实体里切出来。它适合用来讲分形 SDF 的递归空间折叠，而不是讲随机噪声。
-
-工程结构上也很干净。`intersect()` 先通过 `iBox()` 求射线与外包盒交段，只在 `vec3(1.05)` 附近的有限空间里 sphere trace；`softshadow()` 同样先裁剪到外包盒。对有限分形来说，这是很重要的性能模式，因为大量屏幕射线根本不会碰到物体，先做包围盒可以避免在空空间浪费步进。
-
-`map()` 返回 `vec4` 而不只是 float，教学时也要强调：x 是距离，y/z 存遮蔽和层级类信息，`render()` 用 `tmat.z` 做 cosine 材质色，用 `tmat.y` 参与 occ/ambient。它展示了“距离场查询同时返回材质线索”的常见写法。由于源码带 MIT License，这条还适合在本地教学库中作为可改写参考模板，用来对照其它授权更受限的 Shadertoy 案例。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照。难度 3，定位：教程样本。
 
@@ -94,7 +75,30 @@ Pass 结构如下：
 - 做层级/性能对照。1/2/3/4 次迭代分别展示细节、步数、epsilon、alias 和近景复杂度。
 - 前端展示建议：提供 Menger-iteration stepper、box-clipped raymarch debugger、distance/occ/layer channel views、iteration-performance matrix、VR-entry/render-core note、MIT license badge 和“分形 SDF 基准模板”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 对有限物体先做外包盒求交，再在盒内 raymarch，可以减少空空间步进。
+- `map()` 返回 `vec4(distance, occ, layer, extra)`，能把几何、遮蔽和材质层级一起传给 shading。
+- Menger 的核心是 3 倍缩放重复和三方向十字孔洞距离的 max/min 组合。
+- `mainVR()` 单独复用 `render()`，说明渲染核心应与普通屏幕入口解耦。
+
+### 局限
+
+- 只做 4 次迭代，近距离看仍是固定复杂度分形。
+- 场景是纯展示，没有交互参数和可切换迭代层数。
+- 授权为 MIT，可复用时保留版权与许可文本。
+
+### 二次复查记录
+
+这条是“经典分形 SDF 模板”的基准案例。`map(p)` 先用 `sdBox` 定义外部立方，再循环 4 次进行 Menger 递归：空间按 3 倍缩放，`mod(p*s, 2.0)-1.0` 得到重复单元，三组 `da/db/dc` 表示沿不同轴向挖出的十字通道，最后用 max/min 组合把孔洞从实体里切出来。它适合用来讲分形 SDF 的递归空间折叠，而不是讲随机噪声。
+
+工程结构上也很干净。`intersect()` 先通过 `iBox()` 求射线与外包盒交段，只在 `vec3(1.05)` 附近的有限空间里 sphere trace；`softshadow()` 同样先裁剪到外包盒。对有限分形来说，这是很重要的性能模式，因为大量屏幕射线根本不会碰到物体，先做包围盒可以避免在空空间浪费步进。
+
+`map()` 返回 `vec4` 而不只是 float，教学时也要强调：x 是距离，y/z 存遮蔽和层级类信息，`render()` 用 `tmat.z` 做 cosine 材质色，用 `tmat.y` 参与 occ/ambient。它展示了“距离场查询同时返回材质线索”的常见写法。由于源码带 MIT License，这条还适合在本地教学库中作为可改写参考模板，用来对照其它授权更受限的 Shadertoy 案例。
+
+### 质量审计记录
 
 审计结论：这是 MIT 授权的经典 Menger Sponge 分形 SDF 模板，应放在 geometry.space-repetition-folding / fractal SDF baseline 节点。它是库里适合教学复写的基准条目。
 

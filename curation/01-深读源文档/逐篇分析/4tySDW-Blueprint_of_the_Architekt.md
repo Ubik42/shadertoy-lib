@@ -10,41 +10,23 @@ render_sample: artifacts/render-samples/4tySDW-Blueprint_of_the_Architekt.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个音乐驱动的蓝图风 raymarch。它把房子、船、飞船和环状结构等 SDF 小物体混入 KIFS 分形，再用音频平滑数据控制分形旋转和偏移，最后用网格、边缘检测、斜线明暗和低色阶高光把 3D 结构转成工程蓝图式线稿。
+
+## 视觉理解
 
 截图像一张蓝色建筑/机械蓝图：背景有网格，中心是一个不断变化的白黄线稿结构，边缘有圆形/花形 KIFS 轮廓，也有类似房子、船、飞船、外壳轨道的图形暗示。它不像真实建筑图，而是把 raymarch 几何转成手绘线稿和剖面阴影的音乐可视化。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平滑。新的频谱值上升时混合较快，下降时混合较慢，所以视觉不会因为音频瞬态突然跳动。
 
 Image pass 才是主渲染。`map` 先根据时间打开/关闭 house、boat、spaceship、atmosphere 几个 SDF 小物体，然后再叠加一个 4 层 KIFS box 分形。KIFS 的旋转角和 offset 从平滑后的音频纹理读取，因此音频会改变分形构造。渲染时 `trace` 不只返回距离，也记录步数和最近距离，用来做线稿式 outline。最终颜色不是写实光照，而是蓝色网格背景、几何边缘、march 步数、AO、高光和斜向 hatch strokes 混合出的 blueprint 风格。
 
-## 重写简介
-
-一个音乐驱动的蓝图风 raymarch。它把房子、船、飞船和环状结构等 SDF 小物体混入 KIFS 分形，再用音频平滑数据控制分形旋转和偏移，最后用网格、边缘检测、斜线明暗和低色阶高光把 3D 结构转成工程蓝图式线稿。
-
-## 可复用技巧
-
-- 音频可先在 buffer 中做非对称平滑，上升快、下降慢，适合驱动几何参数。
-- raymarch 过程中记录最小距离和步数，可以直接转化为 outline、轮廓和 hatch 明暗。
-- SDF 小物体和 KIFS 分形混合，能做出“可识别物体被抽象结构吞并”的视觉。
-
-## 局限
-
-- 它是音乐可视化，静态截图只能看到某个时间点，无法完整体现音频驱动节奏。
-- 未见明确授权条款，先作为个人理解和技术索引资料保留。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括缺少音乐流、多 pass 反馈、music FFT 驱动 KIFS、fractal/postprocess 主题和预览能力缺口；需要确认音频缺口对几何的影响。
-- Pass / 状态结构：Buffer A 是音频平滑 pass，读取 musicstream ch0 和上一帧 Buffer A；新 FFT 上升时快混合、下降时慢衰减，输出稳定频谱。Image pass 用 `_house/_boat/_spaceship/_atmosphere` 时间窗控制可识别 SDF 小物体，再叠加 4 层 KIFS box 分形；`_kifsRot` 和 `_kifsOffset` 从平滑后的 `iChannel0` 读取。`trace` 同时记录步数和最近距离，用于 outline、edge、AO、grid、hatch strokes 和 blueprint 调色。
-- 资源判断：没有模型或贴图资源；外部 musicstream 是核心视觉输入，缺失时 KIFS 的旋转/偏移和节奏会退化，不能只靠静态截图判断音乐可视化效果。
-- 预览边界：静帧能验证蓝图风和 SDF/KIFS 结构，但不能验证真实音频节奏；需要 synthetic/真实 FFT 对照。
-- 调试建议：导出无音频、synthetic FFT 和真实音频三组 KIFS 变化；知识库拆“asymmetric FFT smoothing buffer”“audio-driven KIFS architecture sketch”“raymarch distance-to-outline blueprint rendering”三个条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染。辅助关联：音频、鼠标、键盘与交互控制、空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期。难度 4，定位：核心样本。
 
@@ -74,7 +56,7 @@ Image pass 才是主渲染。`map` 先根据时间打开/关闭 house、boat、s
 - 做可识别物体时间窗表：house、boat、spaceship、atmosphere 在哪些时间出现，和 KIFS 分形如何交叠。否则学习者只会看到抽象蓝图，不知道主体对象何时进入。
 - 前端学习视图建议同时播放短动画、频谱曲线和 KIFS 参数曲线。音乐可视化核心是“声音如何进几何”，单张静帧只能作为线稿风格证明。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 audio-smoothing buffer viewer。显示 musicstream 原始 FFT、Buffer A 上一帧、上升快/下降慢非对称平滑、`_kifsRot`、`_kifsOffset` 和合成/真实音频输入差异。
 - 做 KIFS-object timeline。列出 house、boat、spaceship、atmosphere 时间窗，显示 SDF 小物体如何与 4 层 KIFS box 分形交叠。
@@ -82,7 +64,29 @@ Image pass 才是主渲染。`map` 先根据时间打开/关闭 house、boat、s
 - 做 audio-missing matrix。比较无音频、合成低频脉冲、合成高频脉冲、真实 musicstream 四种输入下的分形旋转、偏移和线稿节奏。
 - 前端展示建议：提供 FFT smoothing graph、KIFS parameter curves、object time-window scrubber、trace-to-outline layer switches、blueprint style controls、musicstream/fallback monitor、license-unknown badge 和“音频驱动蓝图风 raymarch 非静态分形图案”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 音频可先在 buffer 中做非对称平滑，上升快、下降慢，适合驱动几何参数。
+- raymarch 过程中记录最小距离和步数，可以直接转化为 outline、轮廓和 hatch 明暗。
+- SDF 小物体和 KIFS 分形混合，能做出“可识别物体被抽象结构吞并”的视觉。
+
+### 局限
+
+- 它是音乐可视化，静态截图只能看到某个时间点，无法完整体现音频驱动节奏。
+- 未见明确授权条款，先作为个人理解和技术索引资料保留。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括缺少音乐流、多 pass 反馈、music FFT 驱动 KIFS、fractal/postprocess 主题和预览能力缺口；需要确认音频缺口对几何的影响。
+- Pass / 状态结构：Buffer A 是音频平滑 pass，读取 musicstream ch0 和上一帧 Buffer A；新 FFT 上升时快混合、下降时慢衰减，输出稳定频谱。Image pass 用 `_house/_boat/_spaceship/_atmosphere` 时间窗控制可识别 SDF 小物体，再叠加 4 层 KIFS box 分形；`_kifsRot` 和 `_kifsOffset` 从平滑后的 `iChannel0` 读取。`trace` 同时记录步数和最近距离，用于 outline、edge、AO、grid、hatch strokes 和 blueprint 调色。
+- 资源判断：没有模型或贴图资源；外部 musicstream 是核心视觉输入，缺失时 KIFS 的旋转/偏移和节奏会退化，不能只靠静态截图判断音乐可视化效果。
+- 预览边界：静帧能验证蓝图风和 SDF/KIFS 结构，但不能验证真实音频节奏；需要 synthetic/真实 FFT 对照。
+- 调试建议：导出无音频、synthetic FFT 和真实音频三组 KIFS 变化；知识库拆“asymmetric FFT smoothing buffer”“audio-driven KIFS architecture sketch”“raymarch distance-to-outline blueprint rendering”三个条目。
+
+### 质量审计记录
 
 审计结论：这篇应归入 audio-smoothed KIFS blueprint visualization / raymarch-to-linework rendering / musicstream-dependent shader。它不是静态分形图案，而是用平滑 FFT 控制 KIFS 参数，并把 raymarch 结果转成蓝图线稿的音乐可视化。
 

@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_procedural_number_debug_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个无贴图数字打印和调试图表 shader。它用矩形 XOR 或 4x5 位图程序生成数字字符，通过 `PrintValue` 把 float 拆成符号、整数位、小数点和小数位，再把数值直接绘制到片元画面上。示例场景用正弦曲线、鼠标点、时间、日期和曲线值展示了 shader 内调试文本的实际用途。
+
+在学习地图里，它是“shader 没有 console 时怎么办”的基础案例。它不追求字体美观，而追求零资源依赖、可直接复制、能显示关键数值。
+
+## 视觉理解
 
 缩略图是一个调试图表：黑底上画了一条红色正弦曲线、灰色中线、蓝色/绿色鼠标点，并在画面底部和曲线附近打印时间、日期、鼠标坐标和曲线数值。原始草稿把它误归为水体，这是明显错误；它的真实主题是 shader 内数值打印和调试可视化。
 
@@ -21,7 +27,9 @@ deep_status: reviewed_visual_and_code_procedural_number_debug_deep
 
 源码声明为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 数字字符有两套实现。默认实现使用矩形组合，备用的 `BITMAP_VERSION` 使用 4x5 位图编码。默认 `SampleDigit` 先把字符格子分成 4 列 5 行，再为每个数字设置最多三个矩形：
 
@@ -56,13 +64,7 @@ float fDistanceToCurve = abs(fSinY - fragCoord.y) / sqrt(1.0+fSinYdX*fSinYdX);
 
 后半段才是文字用途展示。它在固定像素位置打印 `iTime`、`iDate` 的年月日和时分秒；当鼠标有输入时，在鼠标附近打印归一化 x/y 坐标；还在红色曲线上打印鼠标 x 对应的 `sin` 值。所有文字绘制都是通过 `PrintValue(fragCoord, pixelCoord, fontSize, value, digits, decimals)` 得到 mask，再用 `mix` 把颜色混入画面。
 
-## 重写简介
-
-一个无贴图数字打印和调试图表 shader。它用矩形 XOR 或 4x5 位图程序生成数字字符，通过 `PrintValue` 把 float 拆成符号、整数位、小数点和小数位，再把数值直接绘制到片元画面上。示例场景用正弦曲线、鼠标点、时间、日期和曲线值展示了 shader 内调试文本的实际用途。
-
-在学习地图里，它是“shader 没有 console 时怎么办”的基础案例。它不追求字体美观，而追求零资源依赖、可直接复制、能显示关键数值。
-
-## 教学拆解
+### 教学拆解
 
 建议按六步读：
 
@@ -75,30 +77,7 @@ float fDistanceToCurve = abs(fSinY - fragCoord.y) / sqrt(1.0+fSinYdX*fSinYdX);
 
 练习时可以先把 `vFontSize` 改小，看数字笔画如何缩放；再把 `fDecimalPlaces` 改成 0、1、3；最后把打印值换成自己的 shader 参数，例如 raymarch 步数、鼠标坐标、噪声频率或帧率。
 
-## 可复用技巧
-
-- 无贴图数字可以用矩形组合实现，适合调试和小型 HUD。
-- XOR 矩形能用很少形状得到中空数字，比逐笔画开关更紧凑。
-- 打印 float 时应显式控制最大整数位和小数位，避免文本占位不可控。
-- 屏幕空间调试文本最好用像素坐标定位，避免分辨率变化影响读数。
-- 曲线可视化搭配数值打印，是调试函数、噪声、缓动曲线的好方法。
-
-## 局限
-
-- 只支持数字、小数点、负号和空白，不适合一般文字排版。
-- 默认矩形字体没有抗锯齿，缩放到非整数像素尺寸时会显得粗糙。
-- 浮点逐位打印存在精度和舍入问题，源码也明确提醒“values are not always accurate”。
-- 许可为 CC BY-NC-SA 3.0 Unported，商用或再发布需要按许可处理。
-
-## 二次复查记录
-
-这条应放在“shader 调试 HUD：无贴图数字打印”的章节。它的核心不是正弦曲线，而是 `PrintValue()` 把 float 拆成符号、整数位、小数点和小数位，再用 `SampleDigit()` 画到屏幕像素坐标上。对 shader 学习者来说，这是没有 console 时最实用的一类工具。
-
-默认 `SampleDigit()` 用矩形组合和 XOR 思路构造数字，例如先画大矩形再挖小矩形形成 0、6、8、9。备用 `BITMAP_VERSION` 则把 4x5 位图编码进 float，用位索引取像素。两种方法很适合并排教学：矩形版更矢量、更少锯齿控制，bitmap 版更像传统像素字体、逻辑直接。
-
-示例图表还演示了数值和函数可视化的配合。红色曲线用带导数的距离 `abs(fSinY-y)/sqrt(1+dydx^2)` 保持线宽稳定，鼠标点和对应曲线值用 `PrintValue` 标注。改写时可以把它接到 raymarch 步数、法线分量、FPS、噪声参数或调试开关上，作为本地 shader viewer 的轻量数值层。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试。难度 2，定位：教程样本。
 
@@ -130,7 +109,32 @@ float fDistanceToCurve = abs(fSinY - fragCoord.y) / sqrt(1.0+fSinYdX*fSinYdX);
 - 做函数图表联动。显示正弦曲线、导数修正线宽、鼠标采样点、曲线值标签和不同坐标布局下的可读性。
 - 前端展示建议：提供 digit-shape builder、float-to-digits debugger、HUD value binding panel、curve-annotation view、font-method comparison、CC BY-NC-SA badge 和“无贴图数字调试工具非通用文本排版系统”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 无贴图数字可以用矩形组合实现，适合调试和小型 HUD。
+- XOR 矩形能用很少形状得到中空数字，比逐笔画开关更紧凑。
+- 打印 float 时应显式控制最大整数位和小数位，避免文本占位不可控。
+- 屏幕空间调试文本最好用像素坐标定位，避免分辨率变化影响读数。
+- 曲线可视化搭配数值打印，是调试函数、噪声、缓动曲线的好方法。
+
+### 局限
+
+- 只支持数字、小数点、负号和空白，不适合一般文字排版。
+- 默认矩形字体没有抗锯齿，缩放到非整数像素尺寸时会显得粗糙。
+- 浮点逐位打印存在精度和舍入问题，源码也明确提醒“values are not always accurate”。
+- 许可为 CC BY-NC-SA 3.0 Unported，商用或再发布需要按许可处理。
+
+### 二次复查记录
+
+这条应放在“shader 调试 HUD：无贴图数字打印”的章节。它的核心不是正弦曲线，而是 `PrintValue()` 把 float 拆成符号、整数位、小数点和小数位，再用 `SampleDigit()` 画到屏幕像素坐标上。对 shader 学习者来说，这是没有 console 时最实用的一类工具。
+
+默认 `SampleDigit()` 用矩形组合和 XOR 思路构造数字，例如先画大矩形再挖小矩形形成 0、6、8、9。备用 `BITMAP_VERSION` 则把 4x5 位图编码进 float，用位索引取像素。两种方法很适合并排教学：矩形版更矢量、更少锯齿控制，bitmap 版更像传统像素字体、逻辑直接。
+
+示例图表还演示了数值和函数可视化的配合。红色曲线用带导数的距离 `abs(fSinY-y)/sqrt(1+dydx^2)` 保持线宽稳定，鼠标点和对应曲线值用 `PrintValue` 标注。改写时可以把它接到 raymarch 步数、法线分量、FPS、噪声参数或调试开关上，作为本地 shader viewer 的轻量数值层。
+
+### 质量审计记录
 
 - 分类确认：保持在 `systems.shader-app-game-ui` 下合理，教学书里应细分为“无贴图数字 HUD / shader 调试可视化”。它不是水体、图案或字体 atlas 示例。
 - 技术可信度：现有分析正确纠正了旧分类，并解释了矩形 XOR 数字、位图备选、`PrintValue` 浮点拆位和导数线宽。需要强调数值打印存在浮点精度和舍入误差，适合作调试而非排版系统。

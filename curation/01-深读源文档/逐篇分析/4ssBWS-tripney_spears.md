@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_cc_by_nc_sa_3_media
 ```
 
-## 视觉判断
+## 简介
+
+tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。它的算法价值在于把动态视频帧先平滑、再量化、再用 Truchet/halftone 距离场和伪 AO 重绘；具体人像素材和作品名则应作为权利敏感内容处理。
+
+## 视觉理解
 
 tripney spears 是一个视频帧驱动的 halftone / Truchet 浮雕实验。缩略图中能看到人物肖像被分解成等高线、螺旋线、分层浮雕和金属反射边缘；它不是纯抽象图案，而是把外部视频帧当亮度高度源，再用程序纹理重绘成版画式视觉。
 
@@ -21,7 +25,9 @@ tripney spears 是一个视频帧驱动的 halftone / Truchet 浮雕实验。缩
 
 源码头部声明 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License。由于主题和输入素材明显带流行文化/视频肖像属性，复用时应把程序技法和具体素材分开处理。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构为 Video -> Buffer A 横向模糊 -> Buffer B 纵向模糊 -> Image 风格化重绘，复杂度为 medium。Image 同时使用随机纹理、cubemap reflection、两个 buffer 结果，把视频亮度量化成层级，再叠加三角 Truchet 线、伪 AO、轮廓线和反射。
 
@@ -59,44 +65,14 @@ Pass 结构如下：
 - `bsgrad` 生成的法线和 `htPattern` 生成的图案法线相加，再在 `REFLECTION` 分支中采样 cubemap，得到轻微 chrome 反射。
 - 最终颜色由双向彩色 AO、亮度层级、halftone pattern、diffuse、vignetting 和 `outline=exp(-s*s)` 组合，强化量化层边界。
 
-## 重写简介
-
-tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。它的算法价值在于把动态视频帧先平滑、再量化、再用 Truchet/halftone 距离场和伪 AO 重绘；具体人像素材和作品名则应作为权利敏感内容处理。
-
-## 可复用技巧
-
-- 对视频输入先做 separable blur，可显著降低边缘噪声，让后续量化和法线估计更稳定。
-- 亮度量化不仅能做 posterize，还能当作高度层，继续派生 AO、轮廓和法线。
-- `fwidth` 参与的平滑 floor/quantize 能保留层级感，同时避免法线断裂。
-- 用程序 Truchet/halftone 填充量化层，可把照片/视频转换成可控的线稿版画风格。
-- cubemap 反射可以低成本制造金属/浮雕观感，但不必改变核心图案算法。
-
-## 局限
-
-- 依赖本地 video、随机纹理和 cubemap；缺任一项都会让画面与原作差异明显。
-- 权利上不宜复用具体视频肖像素材；推荐只复用“视频亮度 -> 量化层 -> 程序图案重绘”的流程。
-- CC BY-NC-SA 3.0 要求署名、非商用和相同方式共享。
-- Buffers 只是预处理视频，不是 simulation feedback；分类时应避免误标为物理模拟。
-- 预览支持依赖本地视频输入
-
-## 二次复查记录
-
-tripney spears 应放在“媒体输入风格化 -> 视频亮度高度场 -> 程序版画/浮雕重绘”的分支里。它的核心不是画某个具体人物，而是把视频帧转成可计算的高度层，再用 Truchet/halftone 图案、伪 AO 和 cubemap 反射把视频重绘成金属版画。教学时应把算法和肖像素材分开讲。
-
-多 pass 设计很清楚：Buffer A 做横向 5 tap blur，Buffer B 做纵向 5 tap blur，Image 只处理已经平滑过的视频亮度。这个 separable blur 的目的不是纯粹柔化，而是为后续量化、梯度法线和轮廓检测提供更稳定的输入。未平滑的视频边缘会让 `squantize` 的层级闪烁，也会让法线估计产生破碎高光。
-
-Image pass 的学习重点是把灰度当高度。`quantize` 把亮度切成离散浮雕层，`sFloor` 用 `fwidth` 平滑层边，`bsgrad` 从平滑量化结果求屏幕法线。随后 24 次随机方向采样统计邻域是否比当前层更高，得到两组从不同方向来的伪 AO/side lighting。`htPattern` 再在每一层里生成三角 Truchet 线纹，`REFLECTION` 让这些“高度层”有轻微金属反射。
-
-复刻它的最小路径是：自有视频输入 -> 分离模糊 -> 灰度量化 -> 平滑层级梯度 -> 程序填纹 -> 伪 AO/轮廓 -> 可选反射。这样可以避开原视频素材权利风险，同时保留最有价值的风格化流程。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 本地 viewer 应在详情里清楚展示 video/cubemap/texture 输入，并保留 Shadertoy URL 方便追溯。
 - 如果做 shader 改写实验，应换成自有视频素材，再复用同样的 halftone 流程。
 - 可放入 texture-media、postprocessing、visual-composition、rights-sensitive 样本集合。
 - 教学书中可和 `watercolor` 形成一组：一个偏量化浮雕/版画，一个偏梯度扩散/纸面水彩。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染。难度 4，定位：核心样本。
 
@@ -125,7 +101,35 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 做伪 AO/反射分层。输出 24 方向高度采样、side lighting、outline、cubemap chrome、vignette 和最终版画合成。
 - 前端展示建议：提供 video-to-height pass graph、blur/quantize/normal split、Truchet halftone pattern viewer、pseudo-AO sampling visualizer、safe-own-media rewrite preset、CC BY-NC-SA/rights-sensitive badge 和“媒体亮度高度场重绘非可复用肖像素材”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 对视频输入先做 separable blur，可显著降低边缘噪声，让后续量化和法线估计更稳定。
+- 亮度量化不仅能做 posterize，还能当作高度层，继续派生 AO、轮廓和法线。
+- `fwidth` 参与的平滑 floor/quantize 能保留层级感，同时避免法线断裂。
+- 用程序 Truchet/halftone 填充量化层，可把照片/视频转换成可控的线稿版画风格。
+- cubemap 反射可以低成本制造金属/浮雕观感，但不必改变核心图案算法。
+
+### 局限
+
+- 依赖本地 video、随机纹理和 cubemap；缺任一项都会让画面与原作差异明显。
+- 权利上不宜复用具体视频肖像素材；推荐只复用“视频亮度 -> 量化层 -> 程序图案重绘”的流程。
+- CC BY-NC-SA 3.0 要求署名、非商用和相同方式共享。
+- Buffers 只是预处理视频，不是 simulation feedback；分类时应避免误标为物理模拟。
+- 预览支持依赖本地视频输入
+
+### 二次复查记录
+
+tripney spears 应放在“媒体输入风格化 -> 视频亮度高度场 -> 程序版画/浮雕重绘”的分支里。它的核心不是画某个具体人物，而是把视频帧转成可计算的高度层，再用 Truchet/halftone 图案、伪 AO 和 cubemap 反射把视频重绘成金属版画。教学时应把算法和肖像素材分开讲。
+
+多 pass 设计很清楚：Buffer A 做横向 5 tap blur，Buffer B 做纵向 5 tap blur，Image 只处理已经平滑过的视频亮度。这个 separable blur 的目的不是纯粹柔化，而是为后续量化、梯度法线和轮廓检测提供更稳定的输入。未平滑的视频边缘会让 `squantize` 的层级闪烁，也会让法线估计产生破碎高光。
+
+Image pass 的学习重点是把灰度当高度。`quantize` 把亮度切成离散浮雕层，`sFloor` 用 `fwidth` 平滑层边，`bsgrad` 从平滑量化结果求屏幕法线。随后 24 次随机方向采样统计邻域是否比当前层更高，得到两组从不同方向来的伪 AO/side lighting。`htPattern` 再在每一层里生成三角 Truchet 线纹，`REFLECTION` 让这些“高度层”有轻微金属反射。
+
+复刻它的最小路径是：自有视频输入 -> 分离模糊 -> 灰度量化 -> 平滑层级梯度 -> 程序填纹 -> 伪 AO/轮廓 -> 可选反射。这样可以避开原视频素材权利风险，同时保留最有价值的风格化流程。
+
+### 质量审计记录
 
 审计结论：这是视频亮度高度场到 halftone/Truchet 浮雕重绘的媒体风格化案例，源码标注 CC BY-NC-SA 3.0，并且具体视频素材权利敏感。它应放在 texture-media/postprocess/rights-sensitive 集合。
 

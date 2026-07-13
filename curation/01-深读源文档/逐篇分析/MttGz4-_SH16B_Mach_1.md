@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_mach1_shortfilm_sound
 ```
 
-## 视觉判断
+## 简介
+
+一个超音速车音画短片 shader。它用 cubemap、四个 buffer、image 后期和 Sound pass 组织 Thrust SSC 风格车辆、沙漠跑道、镜头时间轴、尾尘、景深、运动模糊、bloom 和程序合成音，展示 shader 内完成短片级音画工程的做法。
+
+## 视觉理解
 
 缩略图是一辆黑色 Thrust SSC 风格超音速车在沙漠跑道上高速掠过，背景有强烈运动模糊、日光雾化和低角度镜头。它不是水体、海面或建筑室内场景，而是 Shader Showdown 风格的高速车辆短片：车辆、沙漠、尾尘、镜头剪辑、景深、bloom 和程序音频共同构成完整音画系统。
 
 前 8 秒还有蓝图/技术图纸式过场，之后进入沙漠高速段。视觉主题应理解为“超音速车演示短片”和“大型多 pass 场景工程”，而不是单一材质或单一后处理。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是一个 cubemap + 四个 buffer + image + sound 的大型 shader 工程，GLSL 总量约 4k 行。Cube A 先生成环境贴图；Buffer B 是主场景，`Scene_GetDistance`、`Scene_Trace`、`Scene_GetSurfaceInfo` 和 `Scene_GetColorAndDepth` 负责车辆、沙漠、天空、反射和尾尘；Buffer C 根据当前/上一帧相机状态做 reprojection、motion blur 和 CoC 景深；Buffer D 做低分辨率 bloom 并带历史衰减；Image pass 合成主画面、bloom、蓝图过场、tone map、暗角和轻微 RGB 偏移。
 
@@ -37,35 +43,7 @@ Pass 结构如下：
 | Sound | sound | `sound.glsl` | - | 0:XsfGRr |
 | Cube A | cubemap | `cubemap.glsl` | 2:texture /media/a/cd4c518bc6ef165c39d4405b347b51ba40f8d7a065ab0e8d2e4f422cbc1e8a43.jpg<br>1:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg<br>3:texture /media/a/3871e838723dd6b166e490664eead8ec60aedd6b8d95bc8e2fe3f882f0fd90f0.jpg | 0:4dX3Rr |
 
-## 重写简介
-
-一个超音速车音画短片 shader。它用 cubemap、四个 buffer、image 后期和 Sound pass 组织 Thrust SSC 风格车辆、沙漠跑道、镜头时间轴、尾尘、景深、运动模糊、bloom 和程序合成音，展示 shader 内完成短片级音画工程的做法。
-
-## 可复用技巧
-
-- 用一份 `SceneState` 同步车辆动力、相机剪辑、尾尘强度和音频参数，能避免音画各自漂移。
-- 把相机状态写进 buffer 的前几个像素，可让后续 pass 做 reprojection、motion blur 和景深。
-- 高速感不只靠模型移动，还要叠加低 FOV 长焦、相机抖动、深度景深、尾尘和径向/时间模糊。
-- Sound pass 可以直接复用视觉里的时间轴和物理量，生成与画面一致的发动机声、喷射声和音爆。
-- 蓝图过场、主渲染、bloom 和最终调色分 pass 组织，适合大型 shader 短片维护。
-
-## 局限
-
-- 工程体量很大，适合作为 capstone 读法，不适合初学者逐行照抄。
-- 视觉预览即使可跑，也只能验证图像部分；Sound pass 需要单独导出或监听才能完整评估。
-- metadata 中存在 music 输入槽，但当前代码没有把它作为视觉 FFT 采样，不能按音乐可视化案例来学。
-- 车辆形体和物理是 demo 级可信近似，不是工程 CAD 或真实空气动力模拟。
-
-## 二次复查记录
-
-复查日期：2026-07-03
-
-- 结构确认：这是 Shader Showdown / demoscene 级完整工程，不是普通水体或单一场景。它包含 Cube A 环境渲染、Buffer A/B 场景渲染、Buffer C 景深/运动模糊、Buffer D bloom、Image 后处理和 Sound pass。
-- 关键实现：`GetSceneState` 和 `CarInt_Update` 维护 Thrust SSC 的分段时间轴、车辆位移、速度、喷射器、尘尾和镜头；Buffer B 用 `Scene_Trace`、`Scene_GetSurfaceInfo`、`Scene_GetSurfaceLighting` 渲染沙漠、车辆、喷气、烟尘和反射，`FX_Apply`/`FX_ColDensity` 叠加速度尘雾。Buffer C 用前后相机状态做 reprojection、motion blur 和 CoC 景深，Buffer D 做低分辨率 bloom。
-- 声音系统：Sound pass 不是简单背景音乐，而是程序化引擎声。`GetMixerValues` 根据摄像机和声源位置计算左右声道距离衰减与 Doppler offset；`GetSource0Sample` 用车辆速度调制噪声/锯齿发动机音，`GetSource1Sample` 用喷射器强度调制喷气音，`FBoom` 做音爆。
-- 学习价值：适合作为“shader 内完整短片工程”的样本。后续研究多 pass 场景状态、程序镜头、车速物理、景深/运动模糊、bloom、程序音频和音画同步时优先索引。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、云、雾、烟与体积积分、纹理、Cubemap、视频与外部媒体。难度 5，定位：综合案例。
 
@@ -89,7 +67,7 @@ Pass 结构如下：
 - 做质量档位实验。降低尾尘步数、关闭 bokeh、降低 motion blur 采样、简化 bloom 和去掉 Sound pass，记录画面损失与性能收益。这个练习能把大型 demo shader 转成可运行工程时的取舍讲清楚。
 - 教学中把它归为大型 shader 短片工程 capstone，不按单一水体/流体/机械模型学习；metadata music 输入不等于音乐可视化。最终笔记应围绕时间轴、状态像素、多 pass 后期和 Sound pass 同步，而不是只摘某个局部函数。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 推荐学习定位：这是 shader 内短片工程 capstone，学习入口应是时间轴、SceneState、多 pass 后期和 Sound pass，而不是单个车辆材质。
 - 前端数据流建议：用一张管线图串起 Cube A、Buffer B 主渲染、Buffer C reprojection/motion blur/CoC、Buffer D bloom、Image 合成和 Sound pass。
@@ -97,7 +75,33 @@ Pass 结构如下：
 - 音频边界：metadata 有 music 输入槽，但视觉不是 FFT 音乐可视化；声音来自 Sound pass 程序合成，并复用车辆速度/喷射器/相机距离。
 - 前端展示建议：做成“Mach 1 短片工程页”，提供镜头时间表、状态像素查看、后期开关、Sound 波形和质量档位对照。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用一份 `SceneState` 同步车辆动力、相机剪辑、尾尘强度和音频参数，能避免音画各自漂移。
+- 把相机状态写进 buffer 的前几个像素，可让后续 pass 做 reprojection、motion blur 和景深。
+- 高速感不只靠模型移动，还要叠加低 FOV 长焦、相机抖动、深度景深、尾尘和径向/时间模糊。
+- Sound pass 可以直接复用视觉里的时间轴和物理量，生成与画面一致的发动机声、喷射声和音爆。
+- 蓝图过场、主渲染、bloom 和最终调色分 pass 组织，适合大型 shader 短片维护。
+
+### 局限
+
+- 工程体量很大，适合作为 capstone 读法，不适合初学者逐行照抄。
+- 视觉预览即使可跑，也只能验证图像部分；Sound pass 需要单独导出或监听才能完整评估。
+- metadata 中存在 music 输入槽，但当前代码没有把它作为视觉 FFT 采样，不能按音乐可视化案例来学。
+- 车辆形体和物理是 demo 级可信近似，不是工程 CAD 或真实空气动力模拟。
+
+### 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是 Shader Showdown / demoscene 级完整工程，不是普通水体或单一场景。它包含 Cube A 环境渲染、Buffer A/B 场景渲染、Buffer C 景深/运动模糊、Buffer D bloom、Image 后处理和 Sound pass。
+- 关键实现：`GetSceneState` 和 `CarInt_Update` 维护 Thrust SSC 的分段时间轴、车辆位移、速度、喷射器、尘尾和镜头；Buffer B 用 `Scene_Trace`、`Scene_GetSurfaceInfo`、`Scene_GetSurfaceLighting` 渲染沙漠、车辆、喷气、烟尘和反射，`FX_Apply`/`FX_ColDensity` 叠加速度尘雾。Buffer C 用前后相机状态做 reprojection、motion blur 和 CoC 景深，Buffer D 做低分辨率 bloom。
+- 声音系统：Sound pass 不是简单背景音乐，而是程序化引擎声。`GetMixerValues` 根据摄像机和声源位置计算左右声道距离衰减与 Doppler offset；`GetSource0Sample` 用车辆速度调制噪声/锯齿发动机音，`GetSource1Sample` 用喷射器强度调制喷气音，`FBoom` 做音爆。
+- 学习价值：适合作为“shader 内完整短片工程”的样本。后续研究多 pass 场景状态、程序镜头、车速物理、景深/运动模糊、bloom、程序音频和音画同步时优先索引。
+
+### 质量审计记录
 
 审计日期：2026-07-08
 

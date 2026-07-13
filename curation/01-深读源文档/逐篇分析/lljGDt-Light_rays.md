@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_light_rays_2d
 ```
 
-## 视觉判断
+## 简介
+
+一个非常干净的 2D light rays 函数样本。它适合用作后处理层或背景层：给定光源位置、主方向、seed 和速度，就能产生可动画的斜向光束。
+
+## 视觉理解
 
 画面是从上方斜射下来的蓝绿色光束，像水下焦散光柱或云层中透出的 god rays。它是纯 2D 屏幕空间效果，没有场景几何和遮挡物。
 
 原始标签包括：lighting。原始描述说明它模拟水下或穿过云层时可能看到的 light rays，并提到作者在 Seasick shader 中也用了类似技术。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是单 Image pass，无外部输入。核心函数 `rayStrength(raySource, rayRefDirection, coord, seedA, seedB, speed)` 只基于屏幕坐标计算光束强度。
 
@@ -31,49 +37,13 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | - |
 
-## 重写简介
-
-一个非常干净的 2D light rays 函数样本。它适合用作后处理层或背景层：给定光源位置、主方向、seed 和速度，就能产生可动画的斜向光束。
-
-## 可复用技巧
-
-- 用方向夹角的正弦/余弦调制可以快速生成光束条纹。
-- 两组不同 seed 的光束叠加，比单组更自然。
-- 只按屏幕 y 做蓝绿色衰减，就能获得水下或雾中深度感。
-
-## 局限
-
-- 没有遮挡采样，因此光束不会被物体切断。
-- 只适合背景或后处理，不能替代真实 volumetric lighting。
-- 光源和方向都是硬编码，需要外部场景时应参数化。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 前端主题补充 `2d-godray`, `screen-space-light-rays`, `water-light`。
 - 与 volumetric cloud 和后处理条目建立交叉引用。
 - 可把 `rayStrength()` 抽成可复用代码片段。
 
-## 二次复查记录
-
-### 学习定位
-
-这个 shader 应该放在“2D 屏幕空间光束 / 简化 god rays 背景层”这一类。它没有遮挡采样、深度图或体积积分，只用片元到光源方向的角度变化生成可动画光束，因此适合作为背景、UI 或水下氛围层。
-
-### 源码确认
-
-`rayStrength(raySource, rayRefDirection, coord, seedA, seedB, speed)` 是唯一核心。它计算 `sourceToCoord` 和参考方向的夹角余弦 `cosAngle`，再用两组不同 seed 的 `sin/cos` 组合成条纹亮度，最后乘以到光源距离的衰减。`mainImage` 设置两个屏幕外光源，分别以 0.5 和 0.4 权重相加。
-
-后处理只做一件事：根据 `coord.y` 做自上而下的亮度和颜色衰减，让 RGB 偏向蓝绿色，模拟水深或雾气中的光损失。没有场景输入，也没有物体遮挡。
-
-### 和相邻案例的区别
-
-它和真正体积光、cloud god rays 或 radial blur 后处理不同；这条的优势是干净、短、可参数化，弱点是光束不会被物体切断。适合和 `The Exorcist` 的专门体积光束对照：一个是纯屏幕函数，一个沿命中距离前积分。
-
-### 学习建议
-
-先单独调 `raySource`、`rayRefDirection` 和 seed，看光束方向和条纹如何变化。要接入真实场景时，需要另加深度/遮挡 mask，否则只能作为背景层或风格化 overlay。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：云、雾、烟与体积积分、2D 形状函数、mask 与抗锯齿。难度 2，定位：教程样本。
 
@@ -101,7 +71,41 @@ Pass 结构如下：
 - 做遮挡/深度升级实验。无遮挡、手绘 mask、深度 mask、真实体积 raymarch 四种方案用同一场景对比成本、可信度和适用范围。
 - 前端展示建议：提供 light-source gizmo、angle-stripe graph、seed/speed sliders、overlay-mask compare、style presets 和“2D 屏幕光束非体积照明”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用方向夹角的正弦/余弦调制可以快速生成光束条纹。
+- 两组不同 seed 的光束叠加，比单组更自然。
+- 只按屏幕 y 做蓝绿色衰减，就能获得水下或雾中深度感。
+
+### 局限
+
+- 没有遮挡采样，因此光束不会被物体切断。
+- 只适合背景或后处理，不能替代真实 volumetric lighting。
+- 光源和方向都是硬编码，需要外部场景时应参数化。
+
+### 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“2D 屏幕空间光束 / 简化 god rays 背景层”这一类。它没有遮挡采样、深度图或体积积分，只用片元到光源方向的角度变化生成可动画光束，因此适合作为背景、UI 或水下氛围层。
+
+### 源码确认
+
+`rayStrength(raySource, rayRefDirection, coord, seedA, seedB, speed)` 是唯一核心。它计算 `sourceToCoord` 和参考方向的夹角余弦 `cosAngle`，再用两组不同 seed 的 `sin/cos` 组合成条纹亮度，最后乘以到光源距离的衰减。`mainImage` 设置两个屏幕外光源，分别以 0.5 和 0.4 权重相加。
+
+后处理只做一件事：根据 `coord.y` 做自上而下的亮度和颜色衰减，让 RGB 偏向蓝绿色，模拟水深或雾气中的光损失。没有场景输入，也没有物体遮挡。
+
+### 和相邻案例的区别
+
+它和真正体积光、cloud god rays 或 radial blur 后处理不同；这条的优势是干净、短、可参数化，弱点是光束不会被物体切断。适合和 `The Exorcist` 的专门体积光束对照：一个是纯屏幕函数，一个沿命中距离前积分。
+
+### 学习建议
+
+先单独调 `raySource`、`rayRefDirection` 和 seed，看光束方向和条纹如何变化。要接入真实场景时，需要另加深度/遮挡 mask，否则只能作为背景层或风格化 overlay。
+
+### 质量审计记录
 
 审计结论：这是轻量 2D screen-space light rays 函数样本，应放在 material.postprocess-color / screen-space atmospheric overlay 节点。它不做遮挡、不读深度，也不做真实体积积分，而是用方向角条纹和距离衰减生成可动画背景光束。
 

@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/XdVGWt-Homecomputer.png
 deep_status: reviewed_visual_and_code_audio_input_cc_by_nc_sa_3
 ```
 
-## 视觉判断
+## 简介
+
+Homecomputer 是一个 SoundCloud 音乐可视化 shader。它把音频频谱先滤波成稳定控制信号，再用多 buffer 保存粒子速度和位置，最后用反馈拖尾与 CRT 后处理形成浅色电子屏幕上的青绿色粒子轨迹。适合学习音频纹理预处理、GPU 粒子状态存储和 feedback trail。
+
+## 视觉理解
 
 本地截图显示一个浅色 CRT/网格质感的音乐可视化画面，青绿色粒子轨迹在左侧和中部拖出雾状残影，最终 Image pass 又叠加了横竖 scanline 和暗角。由于 SoundCloud 原始流没有本地可直接解码文件，当前截图使用合成 FFT/waveform fallback，动态强度会和原曲版本有差异。
 
 它不是云天空，而是多 buffer 粒子状态模拟 + 音频驱动的可视化 shader。适合归入 multi-pass-feedback、simulation-fluid、audio-sound、postprocessing、texture-media 和 visual-composition。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 共有三个 buffer 和一个 Image pass。Buffer C 是音频预处理层，从 musicstream 纹理读取 FFT 和 waveform，输出 `x=fft`、`y=waveform`、`z=filtered waveform`、`w=filtered fft sum`，用上一帧数据做低通滤波，让后续粒子运动不会过于抖动。
 
@@ -27,42 +33,7 @@ Buffer B 负责渲染粒子和拖尾。它读取 Buffer A 的 100 个粒子位�
 
 Image pass 很薄，只读取 Buffer B，叠加横纵 scanline 和暗角，输出复古屏幕观感。
 
-## 重写简介
-
-Homecomputer 是一个 SoundCloud 音乐可视化 shader。它把音频频谱先滤波成稳定控制信号，再用多 buffer 保存粒子速度和位置，最后用反馈拖尾与 CRT 后处理形成浅色电子屏幕上的青绿色粒子轨迹。适合学习音频纹理预处理、GPU 粒子状态存储和 feedback trail。
-
-## 可复用技巧
-
-- 音频不要直接驱动画面，先在 buffer 中做低通或频段求和，视觉会稳定很多。
-- 可以把 buffer 的不同行当作结构化状态表，例如前几行存速度，其余行存位置。
-- 对高速粒子每帧做多个子步绘制，比单点绘制更容易得到连续拖尾。
-- 用上一帧颜色高比例混合可以快速得到持续残影。
-- 最终屏幕感可以用 scanline、暗角和周期性反色集中在 Image pass 处理。
-
-## 局限
-
-- 原始 SoundCloud 音频没有本地镜像时只能使用 synthetic FFT fallback，不能还原 Dubmood remix 的真实频谱响应。
-- 粒子状态使用低分辨率 buffer 坐标编码，可扩展性有限。
-- 画面依赖反馈积累，刚启动或重置后需要一小段时间进入稳定状态。
-- 源码标注为 CC BY-NC-SA 3.0，复用时需要保留署名、非商业和相同方式共享限制。
-- 本条目已完成源码和本地截图复核。
-
-## 复核证据
-
-- 本地截图：`artifacts/render-samples/XdVGWt-Homecomputer.png`
-- 本地源码：`assets/love-top-1000/000151-XdVGWt-Homecomputer/buffer_a.glsl`、`buffer_b.glsl`、`buffer_c.glsl`、`image.glsl`
-- 输入资源：`buffer` x7、`texture` x1、`musicstream` x1；musicstream 当前走合成 FFT fallback。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括 音乐流缺口、授权风险复核、多 buffer feedback 和音频可视化价值；已有有效截图，但需要明确真实音频与合成 fallback 的差异。
-- Pass / 状态结构：Buffer C 是音频预处理层，采样 SoundCloud FFT/waveform，输出 `x=fft`、`y=waveform`、`z=filtered waveform`、`w=filtered fft sum`，并用上一帧做低通；Buffer A 用前 30 行存 velocity、后续行存 position，读取 Buffer C 的滤波音频驱动 hypotrochoid 粒子；Buffer B 对 100 个粒子做每帧 9 个子步绘制，并和上一帧 trail 混合；Image 只做 scanline、暗角和最终屏幕合成。
-- 资源判断：没有模型资源；唯一真正缺口是 SoundCloud musicstream。噪声纹理是扰动辅助，主体视觉来自 GPU 粒子状态和 feedback trail。
-- 预览边界：本地 synthetic FFT fallback 能验证粒子和拖尾结构，但不能还原 Dubmood remix 的频段响应和节拍。
-- 调试建议：如果能镜像音频，导出真实音频版和 synthetic fallback 对比；知识库拆“音频低通控制信号”“buffer 粒子状态表”“feedback trail + CRT 输出”三个条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机、Bloom、景深、运动模糊、色调映射与风格化后期。难度 4，定位：参考样本。
 
@@ -85,7 +56,40 @@ Homecomputer 是一个 SoundCloud 音乐可视化 shader。它把音频频谱先
 - 用 synthetic FFT 和真实音频两种输入对比，记录管线可用性与音乐节奏真实性的差异。合成频谱能验证粒子状态、反馈和 CRT 后期，但不能代表原曲节奏、频段分布和真实音画关系。
 - 前端详情要区分真实 musicstream 和 synthetic fallback；截图只能说明粒子系统成立，不能评价“跟歌”质量。这个条目应作为真实音频输入驱动的多 buffer 粒子可视化样本，而不是普通粒子屏保。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 音频不要直接驱动画面，先在 buffer 中做低通或频段求和，视觉会稳定很多。
+- 可以把 buffer 的不同行当作结构化状态表，例如前几行存速度，其余行存位置。
+- 对高速粒子每帧做多个子步绘制，比单点绘制更容易得到连续拖尾。
+- 用上一帧颜色高比例混合可以快速得到持续残影。
+- 最终屏幕感可以用 scanline、暗角和周期性反色集中在 Image pass 处理。
+
+### 局限
+
+- 原始 SoundCloud 音频没有本地镜像时只能使用 synthetic FFT fallback，不能还原 Dubmood remix 的真实频谱响应。
+- 粒子状态使用低分辨率 buffer 坐标编码，可扩展性有限。
+- 画面依赖反馈积累，刚启动或重置后需要一小段时间进入稳定状态。
+- 源码标注为 CC BY-NC-SA 3.0，复用时需要保留署名、非商业和相同方式共享限制。
+- 本条目已完成源码和本地截图复核。
+
+### 复核证据
+
+- 本地截图：`artifacts/render-samples/XdVGWt-Homecomputer.png`
+- 本地源码：`assets/love-top-1000/000151-XdVGWt-Homecomputer/buffer_a.glsl`、`buffer_b.glsl`、`buffer_c.glsl`、`image.glsl`
+- 输入资源：`buffer` x7、`texture` x1、`musicstream` x1；musicstream 当前走合成 FFT fallback。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括 音乐流缺口、授权风险复核、多 buffer feedback 和音频可视化价值；已有有效截图，但需要明确真实音频与合成 fallback 的差异。
+- Pass / 状态结构：Buffer C 是音频预处理层，采样 SoundCloud FFT/waveform，输出 `x=fft`、`y=waveform`、`z=filtered waveform`、`w=filtered fft sum`，并用上一帧做低通；Buffer A 用前 30 行存 velocity、后续行存 position，读取 Buffer C 的滤波音频驱动 hypotrochoid 粒子；Buffer B 对 100 个粒子做每帧 9 个子步绘制，并和上一帧 trail 混合；Image 只做 scanline、暗角和最终屏幕合成。
+- 资源判断：没有模型资源；唯一真正缺口是 SoundCloud musicstream。噪声纹理是扰动辅助，主体视觉来自 GPU 粒子状态和 feedback trail。
+- 预览边界：本地 synthetic FFT fallback 能验证粒子和拖尾结构，但不能还原 Dubmood remix 的频段响应和节拍。
+- 调试建议：如果能镜像音频，导出真实音频版和 synthetic fallback 对比；知识库拆“音频低通控制信号”“buffer 粒子状态表”“feedback trail + CRT 输出”三个条目。
+
+### 质量审计记录
 
 - 审计日期：2026-07-08
 - 审计结论：本条目已经完成源码与教学质量审计，可作为“真实音频输入驱动的多 buffer 粒子可视化”案例进入教学手册；它和前面那些仅有背景音乐槽的 shader 不同，音频纹理是核心控制信号。

@@ -10,48 +10,29 @@ render_sample: artifacts/render-samples/cdVXDK-Plants_growing_from_nowhere.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个用 log-spherical 映射生成螺旋植物的单 pass raymarch shader。它把局部花瓣 SDF 放进对数极坐标重复域中，让叶片/花瓣沿空间螺旋自然生长出来。
+
+## 视觉理解
 
 截图是浅粉背景上的红蓝植物螺旋。叶片和花瓣沿几条空间螺旋向中心收束，远近层次由大小、透明感和雾化处理表现出来，整体像抽象花藤或纸片植物装置。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass。几何核心在 `df`：它对输入点进行多次坐标换轴，然后转到 `log(r), atan, z/r` 组成的 log-spherical / polar-like 空间。这里的 `e`、`f` 坐标再做周期重复，从而把平面条带卷成螺旋植物路径。
 
 `petalDcp` 和 `petal` 构造单个花瓣截面，`repRot` 把二维坐标按角度重复，`flower` 生成旋转花瓣组。`df` 同时计算细茎 `dd` 和花瓣 `ee`，用 `opSmoothUnion` 与 `min` 合成，并用全局材质标记 `m` 区分红色花瓣和蓝白叶片。`rm` 最多 500 步 sphere tracing，命中后用差分法线和单个方向光着色。
 
-## 重写简介
-
-一个用 log-spherical 映射生成螺旋植物的单 pass raymarch shader。它把局部花瓣 SDF 放进对数极坐标重复域中，让叶片/花瓣沿空间螺旋自然生长出来。
-
-## 可复用技巧
-
-- `log(r)` 加 `atan` 的坐标域适合做“向中心无限卷入”的植物/花纹。
-- 花瓣可以先写在简单局部坐标里，再通过 repetition 映射到复杂路径。
-- 用全局材质标记记录最近 primitive 类型，能在低代码量 shader 中完成双色着色。
-- 远处混回 sky color 可以隐藏 raymarch 终止和重复域断裂。
-
-## 局限
-
-- 作者说明存在 domain repetition discontinuity，局部会有不连续。
-- 500 步上限偏高，复杂视角可能成本明显。
-- 材质和光照很简化，重点是形状映射而非植物真实结构。
-
-## 二次复查记录
-
-这条应归入“坐标域变换生成有机结构”章节。`df` 的关键是把空间点换轴、旋转后转入 `vec3(log(r), atan(p.x,p.y), p.z/r)` 这种对数极坐标域。`log(r)` 让靠近中心的尺度压缩，`atan` 给出环绕方向，`p.z/r` 把高度与半径耦合，最终普通重复条带会变成向中心卷入的空间螺旋。
-
-局部 primitive 其实很简单。`petalDcp` 构造花瓣截面，`repRot` 做角向重复，`flower` 把局部花瓣组放进重复域；同一个 `df` 同时生成细茎 `dd` 和花瓣 `ee`，并通过全局材质标记 `m` 决定命中后是红色花瓣还是蓝白枝叶。复杂感主要来自 domain mapping，不来自复杂 SDF primitive。
-
-教学时应把它和 L-system 或粒子生长区分开。它不是模拟植物生长，而是用数学坐标变换把一个局部形状复制到螺旋域里，所以“growing”是视觉解释。这个案例适合放在空间扭曲/重复章节，帮助学习者理解坐标域比 primitive 本身更能决定造型。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 标签建议：log-polar domain、螺旋重复、花瓣 SDF、smooth union、材质标记、空间变换造型。
 - 可在手册中画出局部花瓣如何被映射到对数极坐标螺旋。
 - 应提示高步数和 repetition discontinuity，避免作为稳健生产植物系统引用。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、风格化插画、海报、笔触与非真实感渲染。难度 4，定位：核心样本。
 
@@ -78,7 +59,7 @@ deep_status: reviewed_visual_and_code
 - 第七阶段做坐标域迁移。把花瓣换成鳞片、羽毛、晶片或管线，保持 log-polar/log-spherical repetition，观察“植物感”其实来自局部 primitive 与坐标域共同作用。
 - 最后把它明确写作 log-polar domain repetition 造型，不是 L-system、粒子生长或真实植物模拟；学习重点是坐标域如何制造复杂结构。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 log-spherical domain viewer。显示原始空间点、换轴/旋转后的坐标、`log(r)`、`atan`、`p.z/r`、repeat cell id 和中心尺度压缩。
 - 做 local-petal-to-spiral mapping。对比普通局部花瓣 SDF、`repRot` 角向重复、log-polar 域重复和最终空间螺旋植物路径。
@@ -86,7 +67,30 @@ deep_status: reviewed_visual_and_code
 - 做 discontinuity-and-step-cost lab。放大 domain repetition discontinuity、低步数、高步数 500、sky/fog 掩盖和不同视角下的裂缝边界。
 - 前端展示建议：提供 coordinate-domain transform overlay、petal/stem distance split、spiral repeat cell debug、material-id toggles、discontinuity warning view、step-count performance meter、license-unknown badge 和“log-polar 坐标造型非真实植物生长/L-system”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- `log(r)` 加 `atan` 的坐标域适合做“向中心无限卷入”的植物/花纹。
+- 花瓣可以先写在简单局部坐标里，再通过 repetition 映射到复杂路径。
+- 用全局材质标记记录最近 primitive 类型，能在低代码量 shader 中完成双色着色。
+- 远处混回 sky color 可以隐藏 raymarch 终止和重复域断裂。
+
+### 局限
+
+- 作者说明存在 domain repetition discontinuity，局部会有不连续。
+- 500 步上限偏高，复杂视角可能成本明显。
+- 材质和光照很简化，重点是形状映射而非植物真实结构。
+
+### 二次复查记录
+
+这条应归入“坐标域变换生成有机结构”章节。`df` 的关键是把空间点换轴、旋转后转入 `vec3(log(r), atan(p.x,p.y), p.z/r)` 这种对数极坐标域。`log(r)` 让靠近中心的尺度压缩，`atan` 给出环绕方向，`p.z/r` 把高度与半径耦合，最终普通重复条带会变成向中心卷入的空间螺旋。
+
+局部 primitive 其实很简单。`petalDcp` 构造花瓣截面，`repRot` 做角向重复，`flower` 把局部花瓣组放进重复域；同一个 `df` 同时生成细茎 `dd` 和花瓣 `ee`，并通过全局材质标记 `m` 决定命中后是红色花瓣还是蓝白枝叶。复杂感主要来自 domain mapping，不来自复杂 SDF primitive。
+
+教学时应把它和 L-system 或粒子生长区分开。它不是模拟植物生长，而是用数学坐标变换把一个局部形状复制到螺旋域里，所以“growing”是视觉解释。这个案例适合放在空间扭曲/重复章节，帮助学习者理解坐标域比 primitive 本身更能决定造型。
+
+### 质量审计记录
 
 审计结论：这篇应归入 log-polar domain repetition / spiral plant-like SDF composition / coordinate-transform modeling。它是坐标域造型案例，不是 L-system、粒子生长或真实植物模拟。
 

@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/wlBXWK-Atmospheric_scattering_explained.
 deep_status: reviewed_visual_and_code_mit
 ```
 
-## 视觉判断
+## 简介
+
+MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系数、臭氧吸收和双层积分计算视线上的天空颜色，代码注释直接解释 optical depth、phase function、scale height 和 light ray sampling，适合作为天空/大气实现的基础参考。
+
+## 视觉理解
 
 本地截图是从高空看地球大气层边缘：下方是浅蓝色行星弧面，上方是黑色太空，地平线处有明亮蓝白色 Rayleigh 大气辉光。画面很克制，主要服务于教程目的，用清晰的地球曲率和薄大气边界展示散射结果。
 
 原始标签包括：raymarching、tutorial、sky、scattering、atmosphere、rayleigh、mie、absorption、ozone。描述中说明可以拖动鼠标改变 time of day，并给出开发仓库链接。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 single image pass 的大气散射教程，源码顶部包含 MIT License 和详细更新日志。核心是 `calculate_scattering()`：沿视线采样大气，再从每个视线采样点沿太阳方向采样光路，计算光学深度、Rayleigh/Mie/absorption 的衰减和入射散射。
 
@@ -40,38 +46,13 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | 0:4dfGRr |
 
-## 重写简介
-
-MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系数、臭氧吸收和双层积分计算视线上的天空颜色，代码注释直接解释 optical depth、phase function、scale height 和 light ray sampling，适合作为天空/大气实现的基础参考。
-
-## 可复用技巧
-
-- 把大气层视为外球壳，先求 ray 进入/离开区间，再只在该区间积分。
-- 同时维护 view optical depth 和 light optical depth，才能解释天光颜色和地平线衰减。
-- Rayleigh、Mie、absorption 分开命名，便于调参和教学。
-- `HW_PERFORMANCE` 控制采样步数，可在移动端和桌面端保留同一公式但不同质量。
-
-## 局限
-
-- 这是教程级实现，不含多重散射、云、地表材质、大气透视缓存或 LUT 优化。
-- 当前截图只验证默认 camera mode 和时间驱动太阳方向；没有抽检鼠标改变昼夜。
-- 源码为 MIT License，复用时保留版权与许可文本。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 把 `calculate_scattering()` 拆成大气散射知识页，配公式变量表。
 - 对比生产级 sky rendering 样本，标注从教学版走向 LUT/多重散射的缺口。
 - 在 viewer 里为大气类 shader 增加鼠标 time-of-day 抽检。
 
-## 二次复查记录
-
-这篇应该作为“大气散射基础公式”的核心教学样本。它不是只为了画漂亮天空，而是把 Rayleigh、Mie、臭氧吸收、scale height、optical depth、phase function 和 light ray sampling 都显式命名。对学习者来说，变量名和注释本身就是教材。
-
-`calculate_scattering()` 是主线：先求视线进入/离开大气球壳的区间，再沿 view ray 积分 primary samples；每个 sample 根据高度计算 Rayleigh/Mie/absorption density，同时再沿太阳方向积分 light optical depth；最后用 `exp(-beta * opticalDepth)` 得到透过率，用相函数和散射系数累计颜色。这个双层积分结构是理解天空颜色和地平线辉光的关键。
-
-它的边界同样重要：没有多重散射，没有 LUT，没有云，也没有生产级地表大气透视缓存。手册中应把它定位成“可读、可调、可解释的教学骨架”，后续再接到更工程化的 sky LUT 或 Hillaire/Nishita 体系。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照。难度 4，定位：进阶样本。
 
@@ -99,7 +80,30 @@ MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系�
 - 做物理项开关对照。Rayleigh-only、Mie-only、ozone on/off、absorption off、低/高太阳角和太空/地表视角对比，让学习者看到每个物理项的视觉职责。
 - 前端展示建议：提供 atmosphere-shell diagram、density-scale-height graphs、optical-depth accumulator、phase-function visualizer、time-of-day scrubber 和 MIT license badge。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 把大气层视为外球壳，先求 ray 进入/离开区间，再只在该区间积分。
+- 同时维护 view optical depth 和 light optical depth，才能解释天光颜色和地平线衰减。
+- Rayleigh、Mie、absorption 分开命名，便于调参和教学。
+- `HW_PERFORMANCE` 控制采样步数，可在移动端和桌面端保留同一公式但不同质量。
+
+### 局限
+
+- 这是教程级实现，不含多重散射、云、地表材质、大气透视缓存或 LUT 优化。
+- 当前截图只验证默认 camera mode 和时间驱动太阳方向；没有抽检鼠标改变昼夜。
+- 源码为 MIT License，复用时保留版权与许可文本。
+
+### 二次复查记录
+
+这篇应该作为“大气散射基础公式”的核心教学样本。它不是只为了画漂亮天空，而是把 Rayleigh、Mie、臭氧吸收、scale height、optical depth、phase function 和 light ray sampling 都显式命名。对学习者来说，变量名和注释本身就是教材。
+
+`calculate_scattering()` 是主线：先求视线进入/离开大气球壳的区间，再沿 view ray 积分 primary samples；每个 sample 根据高度计算 Rayleigh/Mie/absorption density，同时再沿太阳方向积分 light optical depth；最后用 `exp(-beta * opticalDepth)` 得到透过率，用相函数和散射系数累计颜色。这个双层积分结构是理解天空颜色和地平线辉光的关键。
+
+它的边界同样重要：没有多重散射，没有 LUT，没有云，也没有生产级地表大气透视缓存。手册中应把它定位成“可读、可调、可解释的教学骨架”，后续再接到更工程化的 sky LUT 或 Hillaire/Nishita 体系。
+
+### 质量审计记录
 
 审计结论：这是 MIT 许可的大气散射公式教学骨架，适合作为天空/大气章节的核心入门样本。它的价值在变量命名、注释和双层积分结构，而不只是最终地平线辉光。
 

@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/llGcDm-Linear_To_Hilbert.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个 Hilbert 曲线重排可视化 shader。它实现二维坐标到 Hilbert 序号及反向映射，并在两个方框中对比普通 raster order 图案和 Hilbert order 重排后的图案。
+
+## 视觉理解
 
 截图是深蓝背景上的两个方框。右侧方框显示普通 raster order 图案，左侧方框把同样图案按 Hilbert 曲线重排；当前帧能看到一小段白色形状被折叠到左框内部。它是算法可视化，不是场景渲染。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass，主题是 linear/raster order 与 Hilbert curve order 的互相映射。`hilbert(ivec2 p, int level)` 将二维整数坐标转换为 Hilbert 序号，`ihilbert(int i, int level)` 做反向转换；两者都改写自 Wikipedia 算法，用 bit shift 和象限旋转实现。
 
@@ -24,38 +30,13 @@ deep_status: reviewed_visual_and_code
 
 这个 shader 的价值在于直观看到局部连续性的差异：普通线/圆经过 Hilbert 重排后会被折成保持局部性的复杂路径，而反向模式则可以展示 Hilbert buffer 拉回 raster 后的形状变化。
 
-## 重写简介
-
-一个 Hilbert 曲线重排可视化 shader。它实现二维坐标到 Hilbert 序号及反向映射，并在两个方框中对比普通 raster order 图案和 Hilbert order 重排后的图案。
-
-## 可复用技巧
-
-- Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差。
-- 算法可视化可以用左右方框直接比较原空间和重排空间。
-- 分辨率驱动 Hilbert level，能在不同屏幕上保持方框大小和计算量合理。
-- 几种简单图形轮流播放，比静态一张图更容易观察映射特性。
-
-## 局限
-
-- 这是教学/调试图，截图字节小但画面有效。
-- 只展示 2D buffer reorder，不涉及缓存性能或实际图像压缩应用。
-- `TRANSFORM` 需要改源码切换，运行时没有 UI 控制。
-
-## 二次复查记录
-
-这条应放进“空间填充曲线与 buffer 重排：Hilbert index、反向映射和局部性可视化”章节。它是纯算法可视化，核心是 `hilbert(ivec2 p, int level)` 把二维整数坐标转成 Hilbert 序号，`ihilbert(int i, int level)` 做反向转换，二者都依赖 bit shift、象限旋转和整数运算。
-
-主函数根据屏幕宽度选择 `level`，得到 `res=1<<level`，再摆放左右两个 `res x res` 方框。右框用 raster 坐标直接采样图案；左框默认 `TRANSFORM=0`，先把左框坐标转 Hilbert 序号，再当成 raster 坐标读取同一图案。这样能直观看到线、圆、波形在 Hilbert order 下的局部性变化。
-
-教学上它适合放在“数据布局/采样路径”旁边，而不是视觉材质章节。它帮助理解为什么 Hilbert 曲线常用于空间局部性保存，但源码没有展示缓存性能、纹理压缩或实际存储系统，只做概念级映射演示。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 标签建议：Hilbert curve、space-filling curve、integer mapping、buffer reorder、algorithm visualization。
 - 手册中建议用一段伪代码说明 `hilbert` 与 `ihilbert` 的互逆关系。
 - 前端可标注“教学图/非场景渲染”，避免视觉弱条目被误判为低价值。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统。难度 3，定位：教程样本。
 
@@ -81,7 +62,7 @@ deep_status: reviewed_visual_and_code
 - 第七阶段连接应用语境。写三个概念示例：纹理存储重排、空间索引、缓存局部性；同时说明本 shader 只做可视化，不证明真实缓存性能、压缩收益或 GPU 采样速度。
 - 最后把它放在数据布局/采样路径章节，作为“空间填充曲线如何把二维局部性带到一维”的教学图，而不是材质或分形装饰。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 学习入口应是“二维坐标与一维序号的互逆映射”。这篇是算法教学图，不是视觉效果；重点是 Hilbert curve 如何在重排时尽量保留局部性。
 - 前端应提供坐标探针：鼠标悬停某个格子时显示 `ivec2 p`、Hilbert index、反向 `ihilbert(i)`、当前 level、象限旋转和 bit 层级。这样能把抽象 bit 操作变成可检查的数据。
@@ -89,7 +70,30 @@ deep_status: reviewed_visual_and_code
 - 可交互参数建议包括 `level`、transform 方向、测试图案、路径连线显示、序号渐变和是否显示格子编号。`TRANSFORM` 不应只靠改源码，前端应做成运行时开关。
 - 前端展示建议：详情页做“空间填充曲线实验台”，左侧 raster，右侧 Hilbert，中间显示当前映射公式和探针数据；下方附应用语境卡片，说明它展示概念而非直接证明缓存性能。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差。
+- 算法可视化可以用左右方框直接比较原空间和重排空间。
+- 分辨率驱动 Hilbert level，能在不同屏幕上保持方框大小和计算量合理。
+- 几种简单图形轮流播放，比静态一张图更容易观察映射特性。
+
+### 局限
+
+- 这是教学/调试图，截图字节小但画面有效。
+- 只展示 2D buffer reorder，不涉及缓存性能或实际图像压缩应用。
+- `TRANSFORM` 需要改源码切换，运行时没有 UI 控制。
+
+### 二次复查记录
+
+这条应放进“空间填充曲线与 buffer 重排：Hilbert index、反向映射和局部性可视化”章节。它是纯算法可视化，核心是 `hilbert(ivec2 p, int level)` 把二维整数坐标转成 Hilbert 序号，`ihilbert(int i, int level)` 做反向转换，二者都依赖 bit shift、象限旋转和整数运算。
+
+主函数根据屏幕宽度选择 `level`，得到 `res=1<<level`，再摆放左右两个 `res x res` 方框。右框用 raster 坐标直接采样图案；左框默认 `TRANSFORM=0`，先把左框坐标转 Hilbert 序号，再当成 raster 坐标读取同一图案。这样能直观看到线、圆、波形在 Hilbert order 下的局部性变化。
+
+教学上它适合放在“数据布局/采样路径”旁边，而不是视觉材质章节。它帮助理解为什么 Hilbert 曲线常用于空间局部性保存，但源码没有展示缓存性能、纹理压缩或实际存储系统，只做概念级映射演示。
+
+### 质量审计记录
 
 审计结论：这是一个 Hilbert curve 数据布局可视化案例，源码没有明确统一许可证。它是算法教学图，不是材质/场景 shader，但对理解 buffer reorder 和空间局部性很有价值。
 

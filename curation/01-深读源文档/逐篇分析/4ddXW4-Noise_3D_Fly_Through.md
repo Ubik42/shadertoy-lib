@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_3d_noise_flythrough_cc_by_nc_sa_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个三维噪声等值面飞行 raymarch shader。它用三层 fbm 构造 blob 状隐式表面，用正弦路径构造弯曲 tunnel，并通过 smooth max 把噪声表面与隧道空间平滑结合；相机沿路径飞行，命中后用差分法线、AO、软阴影、Fresnel、双层 specular 和距离雾渲染出湿润青绿色洞穴团块。
+
+在学习地图里，它是“噪声作为几何而不是贴图”的重点案例。读完它以后，再看云、岩洞、体积地形和有机 SDF，会更容易理解 noise field 如何参与 `map(p)`。
+
+## 视觉理解
 
 缩略图像在一条由青绿色半透明胶状团块组成的隧道中飞行。前景是光滑、湿润、带高光的 3D blob，远处有黑暗洞口和雾化深度。它不是 2D noise texture，而是把三维噪声等值面和弯曲隧道结合后 raymarch 出来的空间。
 
@@ -19,7 +25,9 @@ deep_status: reviewed_visual_and_code_3d_noise_flythrough_cc_by_nc_sa_deep
 
 它无外部纹理输入，视觉质量来自程序噪声、法线、AO、软阴影、Fresnel、specular 和距离雾。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 源码标注 CC BY-NC-SA 3.0，并说明 raymarching/noise/lighting 参考 iq，camera path 参考 Shane，额外 specular trick 参考 TDM。整体是标准单 pass SDF/raymarch 管线。
 
@@ -59,13 +67,7 @@ d  = smax(d, -d2, TunnelSmoothFactor);
 
 相机沿 `path(t)` 前进，目标点取稍前方路径位置。`up` 还随 z 旋转，避免飞行过于平直。最后 gamma correction 输出。
 
-## 重写简介
-
-一个三维噪声等值面飞行 raymarch shader。它用三层 fbm 构造 blob 状隐式表面，用正弦路径构造弯曲 tunnel，并通过 smooth max 把噪声表面与隧道空间平滑结合；相机沿路径飞行，命中后用差分法线、AO、软阴影、Fresnel、双层 specular 和距离雾渲染出湿润青绿色洞穴团块。
-
-在学习地图里，它是“噪声作为几何而不是贴图”的重点案例。读完它以后，再看云、岩洞、体积地形和有机 SDF，会更容易理解 noise field 如何参与 `map(p)`。
-
-## 教学拆解
+### 教学拆解
 
 建议按六步读：
 
@@ -78,30 +80,7 @@ d  = smax(d, -d2, TunnelSmoothFactor);
 
 练习时可以只显示 `noiseDist` 表面，关掉 tunnel；再只显示 tunnel；最后调 `TunnelSmoothFactor`，观察硬切和软融合的区别。
 
-## 可复用技巧
-
-- 3D fbm 可以作为隐式几何场，而不只是颜色贴图。
-- 非严格距离场 march 时使用 damping 能减少穿透风险。
-- smooth max/min 适合融合噪声表面和基础几何。
-- 头灯式光照适合隧道飞行，因为光源和视线方向一致。
-- 额外 specular 法线扰动能给湿润有机表面增加亮点。
-
-## 局限
-
-- 许可为 CC BY-NC-SA 3.0，并包含多处社区参考来源，复用要保留约束和 attribution。
-- `noiseDist` 不是严格 SDF，raymarch 参数需要经验调节。
-- 没有真实体积散射，雾化主要是距离 fade。
-- 单 pass 128 步 raymarch 加 AO/shadow，性能成本高于普通 2D 噪声。
-
-## 二次复查记录
-
-这条应放在“3D 噪声作为隐式几何”的核心章节。`fbm(p)` 不是用来给表面上色，而是通过 `noiseDist(p) = (fbm(p)-NoiseIsoline)*NoiseScale` 变成一个可 march 的等值面信号；当噪声场接近 isoline 时，空间里就出现湿润的 blob 表面。学习者要把 noise 从 texture thinking 转成 field thinking。
-
-隧道来自另一层基础场：`path(z)` 给出中心线，`d2 = length(p.xy-path(p.z))-TunnelRadius` 给出弯曲圆柱；`smax(d, -d2, TunnelSmoothFactor)` 把噪声 blob 和 tunnel 空间平滑合并。这里的教学重点是布尔组合的语义：不是在噪声表面外面贴一个隧道，而是让 `map(p)` 同时描述“可飞行空间”和“有机边界”。
-
-渲染管线是完整 raymarch 教材：`castRay` 对非严格距离场使用 `MarchDumping` 保守推进，命中后中心差分求 normal，沿法线采样 AO，沿光线采样 soft shadow，再叠 Fresnel 和两层 specular。它适合和 2D noise、纯体积云、严格 SDF primitive 对照，帮助学习者理解 noise field 在几何、材质和飞行相机中的不同角色。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头。难度 3，定位：核心样本。
 
@@ -133,7 +112,32 @@ d  = smax(d, -d2, TunnelSmoothFactor);
 - 做湿润洞穴材质拆层。显示差分法线、AO、soft shadow、头灯 diffuse、Fresnel、双层 specular、距离雾和最终青绿色调。
 - 前端展示建议：提供 3D-field slice viewer、isoline-surface/tunnel fusion panel、damping stability table、path-camera overlay、lighting-layer toggles、CC BY-NC-SA badge 和“噪声作为几何场非贴图”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 3D fbm 可以作为隐式几何场，而不只是颜色贴图。
+- 非严格距离场 march 时使用 damping 能减少穿透风险。
+- smooth max/min 适合融合噪声表面和基础几何。
+- 头灯式光照适合隧道飞行，因为光源和视线方向一致。
+- 额外 specular 法线扰动能给湿润有机表面增加亮点。
+
+### 局限
+
+- 许可为 CC BY-NC-SA 3.0，并包含多处社区参考来源，复用要保留约束和 attribution。
+- `noiseDist` 不是严格 SDF，raymarch 参数需要经验调节。
+- 没有真实体积散射，雾化主要是距离 fade。
+- 单 pass 128 步 raymarch 加 AO/shadow，性能成本高于普通 2D 噪声。
+
+### 二次复查记录
+
+这条应放在“3D 噪声作为隐式几何”的核心章节。`fbm(p)` 不是用来给表面上色，而是通过 `noiseDist(p) = (fbm(p)-NoiseIsoline)*NoiseScale` 变成一个可 march 的等值面信号；当噪声场接近 isoline 时，空间里就出现湿润的 blob 表面。学习者要把 noise 从 texture thinking 转成 field thinking。
+
+隧道来自另一层基础场：`path(z)` 给出中心线，`d2 = length(p.xy-path(p.z))-TunnelRadius` 给出弯曲圆柱；`smax(d, -d2, TunnelSmoothFactor)` 把噪声 blob 和 tunnel 空间平滑合并。这里的教学重点是布尔组合的语义：不是在噪声表面外面贴一个隧道，而是让 `map(p)` 同时描述“可飞行空间”和“有机边界”。
+
+渲染管线是完整 raymarch 教材：`castRay` 对非严格距离场使用 `MarchDumping` 保守推进，命中后中心差分求 normal，沿法线采样 AO，沿光线采样 soft shadow，再叠 Fresnel 和两层 specular。它适合和 2D noise、纯体积云、严格 SDF primitive 对照，帮助学习者理解 noise field 在几何、材质和飞行相机中的不同角色。
+
+### 质量审计记录
 
 审计结论：这是 CC BY-NC-SA 3.0 的 3D noise field 作为隐式几何的核心案例，应放在 foundation.hash-random-noise / noise as geometry field 节点。它把 `fbm(p)` 从颜色贴图提升为可 raymarch 的等值面信号，再与弯曲 tunnel 场平滑组合。
 

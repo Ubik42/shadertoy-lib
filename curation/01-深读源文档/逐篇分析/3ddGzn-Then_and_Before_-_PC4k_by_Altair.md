@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/3ddGzn-Then_and_Before_-_PC4k_by_Altair.
 deep_status: reviewed_visual_and_code_pc4k_timeline_madtracing_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 `map` 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 Voronoi 破坏，再用 forward marching、体积累积和反射采样形成电影感废墟画面。适合学习 demoscene 时间线压缩、多场景 SDF 复用、单 buffer 渐进渲染，以及“音乐时间线作品为什么不能只看一张随机截图”。
+
+## 视觉理解
 
 缩略图是黑白灰的 PC 4k intro 废墟城市：两侧破损高楼像被雾吞没，中央悬浮着黑色几何核心，天空有厚重云层，地面有水坑/破碎地貌，画面带上下遮幅。它不是一个静态城市 shader，而是 demo scene 的“时间线切片”：森林、城市、毁灭、水面、黑色核心等场景会按音乐推进切换。
 
 本地截图偏暗，只能作为管线可运行证明。真正的视觉判断要结合缩略图和源码中的 `SCENES` 时间表，因为这个作品的亮度、构图和主体会随片段变化，单帧很容易落在暗场或过渡段。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 Common + Buffer A + Image。Image pass 只是显示 Buffer A；Common 放场景时间表、噪声、Voronoi、lattice、重复和 vines；Buffer A 用这些工具渲染压缩的多场景 intro。理解它时不要按“一个场景一个 shader”想，而要按 demoscene 的压缩思路想：一套可复用 `map` 函数，被几十个 bitmask 组合成森林、城市、岩石、水面、毁灭和黑色核心。
 
@@ -34,11 +40,7 @@ deep_status: reviewed_visual_and_code_pc4k_timeline_madtracing_deep
 - 第二个循环 `QD=50` 从命中点沿反射方向或随机半球方向继续采样，给画面增加类似 path tracing 的反射/间接发光。标签里的 madtracing/pathtracing 指的就是这种压缩的 march + 随机反射混合，而不是传统离线 path tracer。
 - 最后一行 `mix(scol.xyzz, texture(iChannel0, uv), pow(.0001, iTimeDelta))` 把当前结果和上一帧 buffer 混合，维持时间稳定/积累感。
 
-## 重写简介
-
-一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 `map` 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 Voronoi 破坏，再用 forward marching、体积累积和反射采样形成电影感废墟画面。适合学习 demoscene 时间线压缩、多场景 SDF 复用、单 buffer 渐进渲染，以及“音乐时间线作品为什么不能只看一张随机截图”。
-
-## 教学拆解
+### 教学拆解
 
 ### 1. 先读时间线，而不是先读几何
 
@@ -66,34 +68,7 @@ deep_status: reviewed_visual_and_code_pc4k_timeline_madtracing_deep
 
 练习时可以先固定 `seq_code` 到城市段，只观察 city bitmask；再单独开 `cb(6)` / `cb(9)` 看毁灭逻辑；最后固定 `cb(7)` 看黑色核心如何压低画面并制造剪影。
 
-## 可复用技巧
-
-- 复杂 demo 场景可以用 bitmask 时间表驱动，而不是为每个镜头写独立 shader。
-- `map` 返回距离以外的材质/发光信息，能让 march 循环同时处理几何和叙事状态。
-- `lattice(rep(q,r))` 是压缩城市/楼体网格的有效写法，适合表达破损结构。
-- Voronoi 距离差可用作毁灭边界、裂解半径或材质切换 mask。
-- 多段 sampling loop 能在少量代码里混合 raymarch、体积感和粗糙反射，但需要时间反馈稳定噪声。
-- 对音乐时间线 shader，知识库应记录“推荐抽帧时间点”，否则前端预览容易误导学习者。
-
-## 局限
-
-- musicstream 没有本地化时，无法完整验证原音乐时间线与 Shadertoy 播放体验。
-- 本地样张偏暗，不能代表全部片段；需要按 `SCENES` 分段抽帧才公平。
-- 代码为 PC 4k intro 压缩风格，变量短、bitmask 多，直接复用成本高。
-- 这不是通用城市生成系统，建筑、藤蔓、核心和毁灭都服务于固定 demo 时间线。
-- 单 buffer feedback 和随机采样依赖帧历史，截图/seek 可能出现噪声、残影或暗场。
-
-## 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：高优先级，高分；Top 200 候选，需要补 PC4k 时间线、音乐流缺口和 madtracing/pathtracing 解释。
-- 视觉复查：缩略图为灰阶废墟城市、破损楼体、厚云、水坑地面和中央黑色悬浮核心；本地单帧偏暗。
-- Pass / 状态结构：Common 场景表与工具函数；Buffer A 自反馈渲染；Image passthrough。Buffer A 输入上一帧 buffer 和 SoundCloud musicstream。
-- 源码关键点：`SCENES` bitmask 时间表、`cb(n)` 场景开关、`map` 多层距离/材质返回、`lattice` 城市结构、`vines` 森林结构、`vcore` Voronoi 毁灭、`QN/QD` 两段采样循环和上一帧混合。
-- 资源判断：没有模型资源；音乐流是唯一外部运行依赖，视觉几何全部程序生成。
-- 教学定位：放入“Demoscene 时间线 / PC4k 压缩结构 / 多场景 SDF 复用 / Madtracing 电影化采样”章节；后续可扩展“scene-segment-aware preview sampling”抽帧工具。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧。辅助关联：大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、地形、山谷、沙漠与自然场景。难度 5，定位：综合案例。
 
@@ -124,7 +99,44 @@ deep_status: reviewed_visual_and_code_pc4k_timeline_madtracing_deep
 - 做 madtracing 采样拆解。显示 `QN` 前向 marching 的体积/发光累积、`QD` 反射或随机半球采样、上一帧 feedback 混合、降低步数后的噪声和残影。
 - 前端展示建议：提供 scene-timeline sampler、bitmask control table、branch isolation tabs、distance/material/colorBias viewer、QN/QD sampling profiler、multi-time preview strip 和“PC4k 时间线作品不能只看单帧”提示。
 
-## 质量审计记录
+### 学习拆解与前端展示补充
+
+- 推荐学习定位：放在“PC4k/demoscene 时间线工程”的综合案例。学习者要先读 `SCENES` 和 `cb(n)` 导演表，再读几何；它不是单一废墟城市 shader，而是一套压缩多场景 intro。
+- 前端分层建议：拆成 scene timeline、bitmask controls、map distance/material/colorBias、forest/city/destruction branch isolation、QN/QD madtracing、feedback accumulation 六层。核心标签应是 demoscene timeline、bitmask scene system、madtracing。
+- 关键运行展示：按 forest、city、destruction、水面 outro、black core 各取 2-3 个推荐时间点，形成 multi-time preview strip。再提供固定 `seq_code` 的分支隔离，避免单帧暗场误导学习。
+- 参数实验建议：调 `QN/QD` 步数、关闭上一帧混合、固定 bitmask、单独打开 `vines/lattice/vcore/water/black core`，记录噪声、体积感、反射采样、残影和叙事切换。
+- 前端展示建议：详情页显示 musicstream 运行依赖和“视觉 GLSL 不采样音频”的边界；源码入口优先跳到 `SCENES`、`cb(n)`、`map`、`QN/QD` 两段循环和 feedback 混合行。
+
+## 其他信息
+
+### 可复用技巧
+
+- 复杂 demo 场景可以用 bitmask 时间表驱动，而不是为每个镜头写独立 shader。
+- `map` 返回距离以外的材质/发光信息，能让 march 循环同时处理几何和叙事状态。
+- `lattice(rep(q,r))` 是压缩城市/楼体网格的有效写法，适合表达破损结构。
+- Voronoi 距离差可用作毁灭边界、裂解半径或材质切换 mask。
+- 多段 sampling loop 能在少量代码里混合 raymarch、体积感和粗糙反射，但需要时间反馈稳定噪声。
+- 对音乐时间线 shader，知识库应记录“推荐抽帧时间点”，否则前端预览容易误导学习者。
+
+### 局限
+
+- musicstream 没有本地化时，无法完整验证原音乐时间线与 Shadertoy 播放体验。
+- 本地样张偏暗，不能代表全部片段；需要按 `SCENES` 分段抽帧才公平。
+- 代码为 PC 4k intro 压缩风格，变量短、bitmask 多，直接复用成本高。
+- 这不是通用城市生成系统，建筑、藤蔓、核心和毁灭都服务于固定 demo 时间线。
+- 单 buffer feedback 和随机采样依赖帧历史，截图/seek 可能出现噪声、残影或暗场。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：高优先级，高分；Top 200 候选，需要补 PC4k 时间线、音乐流缺口和 madtracing/pathtracing 解释。
+- 视觉复查：缩略图为灰阶废墟城市、破损楼体、厚云、水坑地面和中央黑色悬浮核心；本地单帧偏暗。
+- Pass / 状态结构：Common 场景表与工具函数；Buffer A 自反馈渲染；Image passthrough。Buffer A 输入上一帧 buffer 和 SoundCloud musicstream。
+- 源码关键点：`SCENES` bitmask 时间表、`cb(n)` 场景开关、`map` 多层距离/材质返回、`lattice` 城市结构、`vines` 森林结构、`vcore` Voronoi 毁灭、`QN/QD` 两段采样循环和上一帧混合。
+- 资源判断：没有模型资源；音乐流是唯一外部运行依赖，视觉几何全部程序生成。
+- 教学定位：放入“Demoscene 时间线 / PC4k 压缩结构 / 多场景 SDF 复用 / Madtracing 电影化采样”章节；后续可扩展“scene-segment-aware preview sampling”抽帧工具。
+
+### 质量审计记录
 
 - 审计日期：2026-07-08
 - 审计结论：本条目的视觉、源码和教学拆解已经能覆盖主要学习价值，可从开放质量深读列表中移出；后续只需要在前端/手册里增加按时间线抽帧的展示能力。
@@ -132,11 +144,3 @@ deep_status: reviewed_visual_and_code_pc4k_timeline_madtracing_deep
 - 运行依赖判断：元数据里存在 SoundCloud `musicstream`，但当前视觉 GLSL 未采样音频通道；音乐会影响原始播放体验和节奏感，不影响本地视觉几何、madtracing 结构和教学拆解。
 - 预览风险：单张截图容易落在暗场、遮幅或过渡帧。前端推荐展示森林段、城市段、毁灭段、水面 outro 和黑色核心段的多时间点采样，避免把它误判为“只有一张暗色废墟图”。
 - 教学练习：固定 `seq_code` 分别隔离 forest/city/destruction；降低 `QN/QD` 对比前向体积累积与反射采样；临时禁用上一帧混合观察噪声和时域稳定差异。
-
-## 学习拆解与前端展示补充
-
-- 推荐学习定位：放在“PC4k/demoscene 时间线工程”的综合案例。学习者要先读 `SCENES` 和 `cb(n)` 导演表，再读几何；它不是单一废墟城市 shader，而是一套压缩多场景 intro。
-- 前端分层建议：拆成 scene timeline、bitmask controls、map distance/material/colorBias、forest/city/destruction branch isolation、QN/QD madtracing、feedback accumulation 六层。核心标签应是 demoscene timeline、bitmask scene system、madtracing。
-- 关键运行展示：按 forest、city、destruction、水面 outro、black core 各取 2-3 个推荐时间点，形成 multi-time preview strip。再提供固定 `seq_code` 的分支隔离，避免单帧暗场误导学习。
-- 参数实验建议：调 `QN/QD` 步数、关闭上一帧混合、固定 bitmask、单独打开 `vines/lattice/vcore/water/black core`，记录噪声、体积感、反射采样、残影和叙事切换。
-- 前端展示建议：详情页显示 musicstream 运行依赖和“视觉 GLSL 不采样音频”的边界；源码入口优先跳到 `SCENES`、`cb(n)`、`map`、`QN/QD` 两段循环和 feedback 混合行。

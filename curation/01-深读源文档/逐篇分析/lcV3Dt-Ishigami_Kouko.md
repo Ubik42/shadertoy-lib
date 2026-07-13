@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/lcV3Dt-Ishigami_Kouko.png
 deep_status: reviewed_visual_and_code_programmatic_anime_portrait_preview_issue
 ```
 
-## 视觉判断
+## 简介
+
+一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发块面，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。
+
+## 视觉理解
 
 本地截图是黑屏，只剩预览遮罩，不能代表原作。源码和描述显示它应是一个程序化漫画角色半身像，角色来自《Spirit Circle》，带黑白漫画质感、脸部线稿、头发和眨眼动画。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 三 pass：Common 提供工具函数、SDF、Bezier、quaternion、hash/noise 和 buffer memory 宏；Buffer B 用几个像素存鼠标旋转状态；Image 做角色建模、纹理和渲染。Buffer B 的 `POINTER_ROT/TIME/PRESS/MOUSE` 通过 `texelFetch(iChannel2, ivec2(P),0)` 读取上一帧状态，拖动鼠标时写入当前 quaternion，松开后用 `quaternionLerp` 在 `RECOVER_TIME=2` 秒内回正。
 
@@ -22,33 +28,7 @@ Image pass 的基础身体由 `animeHead`、`neck`、`body` 组成。头部用�
 
 头发单独处理：`animeHair` 用两个 `sdRoundCone` 形成粗略发体，并把极角/纵向参数写进 material；`getHairTexture` 在这个参数空间画条状发束、刘海、侧发和高光。主函数先 `march` 身体，再两次 `marchHair`：一次从 `HAIR_FAR` 反方向 march “背面”头发，一次从近处正向 march 前发，按深度覆盖到基础角色上。
 
-## 重写简介
-
-一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发块面，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。
-
-## 可复用技巧
-
-- 角色脸部可以用简单 3D SDF 建体，再把五官作为局部 2D 程序贴图投射到表面。
-- 眨眼/表情参数集中在 `FacialInfo`，比直接改几何更容易做动画。
-- 头发用独立 marching 并分前后两次覆盖，是处理透明/遮挡关系的实用技巧。
-- 小 buffer 像素可以作为跨帧交互状态内存，适合存相机旋转、按键和鼠标状态。
-
-## 局限
-
-- 当前本地 renderer 没有成功跑出 Image/Buffer B 的有效结果，预览为黑屏。
-- 代码体量大且大量参数手调，换角色或表情需要理解局部坐标和 Bezier 线稿。
-- 黑白漫画风主要靠程序线条和二值混合，抗锯齿依赖 `pixelSize`，分辨率变化需复查。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括交互审计、多 pass feedback、黑屏预览和复杂程序漫画角色技术价值；需要保留状态 buffer 与角色线稿结构。
-- Pass / 状态结构：Common 定义 `POINTER_ROT/TIME/PRESS/MOUSE` 等 texel 内存和 quaternion/Bezier 工具；Buffer B 读取 mouse/keyboard，把拖动转换成 pointer quaternion，释放后用 `quaternionLerp` 在 `RECOVER_TIME=2` 秒内回正；Image 用 `animeHead`、neck/body、`animeHair` 建 3D 头身和头发，再用 `getEyeTexture/getNoseTexture/getLipTexture/getHairTexture` 等 2D SDF/Bezier 函数在局部 UV 上画漫画线稿，并用两次 `marchHair` 处理前后头发遮挡。
-- 资源判断：没有模型、贴图或音频资源；角色、五官、头发和漫画线条全部由程序 SDF/Bezier 生成。keyboard/mouse/buffer 只用于交互旋转状态。
-- 预览边界：本地黑屏可能来自 Buffer B 状态初始化、Image pass 高复杂度或分辨率/AA 条件；需要导出 Buffer B 指针状态和 Image 分阶段结果。
-- 调试建议：拆“quaternion pointer state buffer”“3D SDF 头身 + 2D 局部线稿”“双向 hair marching”三个条目；预览器应支持默认 pointer state 注入和较长编译/settle。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：SDF 基元、布尔组合与 Raymarching、2D 形状函数、mask 与抗锯齿、多 Pass 管线、反馈 Buffer 与时间累积。难度 5，定位：综合案例。
 
@@ -74,7 +54,7 @@ Image pass 的基础身体由 `animeHead`、`neck`、`body` 组成。头部用�
 - 做局部 UV 检查图：脸部、头发、耳朵和身体各自显示局部坐标网格，确认线稿不会在旋转或表面边界处漂移。2D 程序贴图的关键是局部坐标稳定。
 - 前端预览需要默认状态注入：初始化 Buffer B quaternion、鼠标未按下状态、回正计时和固定分辨率，并提供“关闭头发/关闭线稿”的调试模式。当前黑屏条目要变成运行时能力建设样本。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 pointer-state memory panel。显示 Buffer B 的 `POINTER_ROT/TIME/PRESS/MOUSE` texel、当前 quaternion、鼠标按下状态、释放回正曲线和默认状态注入。
 - 做 programmatic-face pipeline。按 3D head SDF、face local UV、eye/nose/lip/scar/flush Bezier line art、FacialInfo 眨眼和最终漫画线稿分层展示。
@@ -82,7 +62,31 @@ Image pass 的基础身体由 `animeHead`、`neck`、`body` 组成。头部用�
 - 做 black-preview diagnosis board。提供关闭头发、关闭线稿、只渲染基础头部、固定 quaternion、显示 Buffer B texel、低 AA/固定分辨率六种排查视图。
 - 前端展示建议：提供 Common/BufferB/Image pass split、state texel inspector、face local-UV grid、Bezier line-art layer toggles、hair front/back depth tabs、preview-limited badge 和“程序漫画角色 + 交互状态 buffer 非贴图/模型角色”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 角色脸部可以用简单 3D SDF 建体，再把五官作为局部 2D 程序贴图投射到表面。
+- 眨眼/表情参数集中在 `FacialInfo`，比直接改几何更容易做动画。
+- 头发用独立 marching 并分前后两次覆盖，是处理透明/遮挡关系的实用技巧。
+- 小 buffer 像素可以作为跨帧交互状态内存，适合存相机旋转、按键和鼠标状态。
+
+### 局限
+
+- 当前本地 renderer 没有成功跑出 Image/Buffer B 的有效结果，预览为黑屏。
+- 代码体量大且大量参数手调，换角色或表情需要理解局部坐标和 Bezier 线稿。
+- 黑白漫画风主要靠程序线条和二值混合，抗锯齿依赖 `pixelSize`，分辨率变化需复查。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括交互审计、多 pass feedback、黑屏预览和复杂程序漫画角色技术价值；需要保留状态 buffer 与角色线稿结构。
+- Pass / 状态结构：Common 定义 `POINTER_ROT/TIME/PRESS/MOUSE` 等 texel 内存和 quaternion/Bezier 工具；Buffer B 读取 mouse/keyboard，把拖动转换成 pointer quaternion，释放后用 `quaternionLerp` 在 `RECOVER_TIME=2` 秒内回正；Image 用 `animeHead`、neck/body、`animeHair` 建 3D 头身和头发，再用 `getEyeTexture/getNoseTexture/getLipTexture/getHairTexture` 等 2D SDF/Bezier 函数在局部 UV 上画漫画线稿，并用两次 `marchHair` 处理前后头发遮挡。
+- 资源判断：没有模型、贴图或音频资源；角色、五官、头发和漫画线条全部由程序 SDF/Bezier 生成。keyboard/mouse/buffer 只用于交互旋转状态。
+- 预览边界：本地黑屏可能来自 Buffer B 状态初始化、Image pass 高复杂度或分辨率/AA 条件；需要导出 Buffer B 指针状态和 Image 分阶段结果。
+- 调试建议：拆“quaternion pointer state buffer”“3D SDF 头身 + 2D 局部线稿”“双向 hair marching”三个条目；预览器应支持默认 pointer state 注入和较长编译/settle。
+
+### 质量审计记录
 
 复查日期：2026-07-08
 

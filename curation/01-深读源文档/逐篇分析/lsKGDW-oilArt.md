@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/lsKGDW-oilArt.png
 deep_status: reviewed_visual_and_code_audio_image_codec_cc_by_nc_sa
 ```
 
-## 视觉判断
+## 简介
+
+一个把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成油画画面的工程实验。Buffer A/B 从两路音频流中做 pilot 采样率检测、windowed-sinc 重采样、频带相位解码和 DCT packet 定位；Buffer C 选择更可靠的解码结果并做 JPEG-like 8 x 8 IDCT 与缺块补全；Image pass 最后做 sharpen、oilify 分桶和画笔式显影。适合学习“音频不只是反应源，也可以是数据载体”。
+
+## 视觉理解
 
 当前缩略图和本地样本都接近灰白噪声/纸面底色，没有呈现完整油画。这不是普通“shader 画坏了”的情况，而是作品机制决定的：图像数据被编码在两个 SoundCloud `musicstream` 中，需要音频时间推进、相位解码、buffer 积累和缺块补全之后才会逐步形成画面。单帧离线预览缺少音频数据源时，只会看到初始化纸色、噪声态或黑屏。
 
 从作品描述和源码看，最终目标是一张被音频数据恢复出来的绘画图像，再叠加 sharpen、oilify 和 brush reveal。它更像一个“用 Shadertoy 做数据传输/图像解码”的工程实验，而不是常规图像处理滤镜。学习价值主要在音频编码、packet 定位、DCT/IDCT 重建和最终风格化之间的管线关系。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 Image + Buffer A + Buffer B + Buffer C 的四 pass 系统。它没有模型资源；关键外部资产也不是普通背景音乐，而是两路 `musicstream`，图像内容被编码在音频频谱/相位里。两个解码 pass 之后，Buffer C 才把恢复出的块重建成图像，Image pass 再做最终显示和油画化。
 
@@ -33,11 +39,7 @@ Buffer C 是图像重建层。它比较 Buffer A/B 对同一个 block 的误差�
 
 Image pass 才是最终美术处理。小分辨率或预览模式下，`drawThumbnail` 用三阶二维多项式直接画一个近似缩略图，并叠加播放按钮；正常模式下，它从 Buffer C 取恢复图像，先用高通滤波做 sharpen，再用 `oilify3` 做 3 x 3 邻域的 16 桶亮度直方图，选择像素最多的亮度桶作为主笔触色。这个 oilify 不是解码核心，只是让恢复图像更像油画块面。
 
-## 重写简介
-
-一个把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成油画画面的工程实验。Buffer A/B 从两路音频流中做 pilot 采样率检测、windowed-sinc 重采样、频带相位解码和 DCT packet 定位；Buffer C 选择更可靠的解码结果并做 JPEG-like 8 x 8 IDCT 与缺块补全；Image pass 最后做 sharpen、oilify 分桶和画笔式显影。适合学习“音频不只是反应源，也可以是数据载体”。
-
-## 教学拆解
+### 教学拆解
 
 建议按六层学习：
 
@@ -50,33 +52,7 @@ Image pass 才是最终美术处理。小分辨率或预览模式下，`drawThum
 
 练习时可以先打开 `DEBUG_SAMPLERATE` 和 `DEBUG_DECODER` 看解码内部状态；再在 Buffer C 只显示 block alpha，观察哪些块被接收；然后关闭 oilify，仅看 IDCT 重建；最后恢复 sharpen/oilify，对比滤镜前后的图像结构。
 
-## 可复用技巧
-
-- 音频/FFT 纹理可以作为低带宽数据通道，不只用于音乐可视化。
-- 对压缩音频中的数据，phase 有时比 amplitude 更适合承载离散编码。
-- 真实平台链路不稳定时，pilot tone、冗余 packet、双路解码和 error minimization 比单次解码更可靠。
-- JPEG-like 的 DCT/IDCT 思路可以用在 shader 里做块状图像重建或渐进式加载。
-- 缺块补全不一定追求真实，可用周围扩散、噪声和笔刷 alpha 把技术缺陷转化为风格。
-- Oilify 的核心是局部亮度直方图主桶，不需要复杂笔刷纹理也能产生块面感。
-
-## 局限
-
-- 本地没有拿到两路 SoundCloud 音频数据时，预览会停在纸色、噪声或黑屏，不能代表完整作品。
-- 它强依赖 WebAudio analyzer、`iChannelTime`、多帧反馈和足够长的播放时间，离线截图要专门做长帧 warm-up。
-- 作品描述标注原始绘画来源，源码注释为 CC BY-NC-SA 3.0；再利用时要单独处理图像和代码许可。
-- 这不是通用图片加载方案，工程成本高，适合作为“shader 数据载体”研究样本。
-
-## 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：高优先级；它是 top 1000 中极少见的“音频流承载图像数据 + shader 内解码”案例，适合补入“音频/媒体作为数据通道”和“图像重建”章节。
-- 视觉复查：本地和缩略图接近灰白纸面/噪声态，符合缺少音频数据时的初始化表现；最终目标应是解码后的绘画图像及油画化处理。
-- Pass / 状态结构：Buffer A/B 两路冗余音频解码；Buffer C 选择可信 block、执行 IDCT、缺块扩散和 brush reveal；Image 做缩略 fallback、sharpen、oilify 和调试显示。
-- 源码关键点：160 samples packet、6 packet redundancy、pilot tone sample-rate detection、`windowedSinc` 重采样、`FFTBand_update` 频带累积、`decodePhase` 相位位置编码、8 x 8 IDCT、16 桶 oilify。
-- 资源判断：没有模型资源；`musicstream` 是主资产载体，外部 texture 主要用于噪声/辅助采样。
-- 后续可扩展笔记：拆成“Shadertoy 音频数据通道”“mp3 相位编码与 packet 同步”“shader 中的 DCT/IDCT 图像重建”“Oilify 分桶滤镜”四个教学条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制。辅助关联：纹理、Cubemap、视频与外部媒体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：进阶样本。
 
@@ -101,7 +77,7 @@ Image pass 才是最终美术处理。小分辨率或预览模式下，`drawThum
 - 第七阶段模拟运行失败。测试缺一路 musicstream、两路都有、帧数不足、sample rate 错误四种情况，记录画面从纸色/噪声到完整图像的差异。
 - 第八阶段写媒体边界。明确它是音频流承载图像数据和 shader 内解码案例，不是普通油画滤镜；图像来源、源码和音频资产授权需要分别处理。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 学习入口应是“音频流作为图像数据载体”。这篇的核心不是 oilify，而是两路 musicstream -> packet/phase 解码 -> DCT/IDCT 图像重建 -> 油画后处理。
 - 前端应提供解码状态面板：pilot sample rate、packet locator、两路 decoder 误差、block id、block alpha、A/B 选择、IDCT 重建、缺块扩散、brush reveal、oilify 前后。缺音频时要明确显示失败原因。
@@ -109,7 +85,35 @@ Image pass 才是最终美术处理。小分辨率或预览模式下，`drawThum
 - 可交互参数建议包括真实/合成音频源、warm-up 帧数、只用 A/只用 B/合并、显示 block alpha、关闭 oilify、关闭 sharpen、sample rate 假设和 debug mode。它需要长帧运行，不适合单帧评价。
 - 前端展示建议：详情页做“媒体解码管线”而不是普通 shader 预览，首屏显示当前是否拿到两路 musicstream、解码进度和 block 覆盖率；油画成图放在最后一层。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 音频/FFT 纹理可以作为低带宽数据通道，不只用于音乐可视化。
+- 对压缩音频中的数据，phase 有时比 amplitude 更适合承载离散编码。
+- 真实平台链路不稳定时，pilot tone、冗余 packet、双路解码和 error minimization 比单次解码更可靠。
+- JPEG-like 的 DCT/IDCT 思路可以用在 shader 里做块状图像重建或渐进式加载。
+- 缺块补全不一定追求真实，可用周围扩散、噪声和笔刷 alpha 把技术缺陷转化为风格。
+- Oilify 的核心是局部亮度直方图主桶，不需要复杂笔刷纹理也能产生块面感。
+
+### 局限
+
+- 本地没有拿到两路 SoundCloud 音频数据时，预览会停在纸色、噪声或黑屏，不能代表完整作品。
+- 它强依赖 WebAudio analyzer、`iChannelTime`、多帧反馈和足够长的播放时间，离线截图要专门做长帧 warm-up。
+- 作品描述标注原始绘画来源，源码注释为 CC BY-NC-SA 3.0；再利用时要单独处理图像和代码许可。
+- 这不是通用图片加载方案，工程成本高，适合作为“shader 数据载体”研究样本。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：高优先级；它是 top 1000 中极少见的“音频流承载图像数据 + shader 内解码”案例，适合补入“音频/媒体作为数据通道”和“图像重建”章节。
+- 视觉复查：本地和缩略图接近灰白纸面/噪声态，符合缺少音频数据时的初始化表现；最终目标应是解码后的绘画图像及油画化处理。
+- Pass / 状态结构：Buffer A/B 两路冗余音频解码；Buffer C 选择可信 block、执行 IDCT、缺块扩散和 brush reveal；Image 做缩略 fallback、sharpen、oilify 和调试显示。
+- 源码关键点：160 samples packet、6 packet redundancy、pilot tone sample-rate detection、`windowedSinc` 重采样、`FFTBand_update` 频带累积、`decodePhase` 相位位置编码、8 x 8 IDCT、16 桶 oilify。
+- 资源判断：没有模型资源；`musicstream` 是主资产载体，外部 texture 主要用于噪声/辅助采样。
+- 后续可扩展笔记：拆成“Shadertoy 音频数据通道”“mp3 相位编码与 packet 同步”“shader 中的 DCT/IDCT 图像重建”“Oilify 分桶滤镜”四个教学条目。
+
+### 质量审计记录
 
 - 审计日期：2026-07-08
 - 审计结论：这条是音频数据通道/图像编解码工程案例，不应按“油画滤镜”或普通 music visualizer 处理。本地黑屏或纸面噪声是缺少两路 SoundCloud 数据和长时间 warm-up 的结果，不能代表最终画面。

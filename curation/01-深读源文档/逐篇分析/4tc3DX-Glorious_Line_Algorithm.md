@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_glorious_line_sdf_cc0_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个面向实用绘制的 2D SDF 线段库示例。它用 `LineDistField` 将任意端点线段转换到局部坐标，统一处理线宽、长度、圆角端点和虚线切分，再通过导数 `dFdy` 把距离场转成抗锯齿覆盖率。包装函数分别提供像素单位线、UV 单位线、填充线、描边线和虚线，`mainImage` 则把这些能力摆成测试板。
+
+在学习地图里，它适合放在“2D SDF 图形与 UI 绘制”分支。相比复杂场景，它更像一个可以直接搬进工具、调试界面和游戏 HUD 的基础组件。
+
+## 视觉理解
 
 缩略图像一张几何绘制测试板：白底上有浅蓝网格，中心是一条旋转的粗圆角胶囊线，内部叠着多层细描边；上方有虚线和一排旋转方块；左右有两条粗竖线；下方有一个黑色圆环。画面里还散布了红色端点标记，用来提示线段起止点。
 
@@ -19,7 +25,9 @@ deep_status: reviewed_visual_and_code_glorious_line_sdf_cc0_deep
 
 教学价值在于它把“画线”从普通 `mix` 或贴图采样提升成了可复用的距离场 primitive。对需要在 shader 里画 UI、调试 overlay、流程图、几何标尺或游戏 HUD 的人，这类代码比华丽场景更实用。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 源码开头明确声明 CC0，并在注释里列出功能：抗锯齿、矩形/正方形/线/圆/圆角矩形、方形或圆形端点、描边、虚线动画、分辨率相关或无关单位。核心函数是 `LineDistField`，其余 `FillLinePix`、`DrawOutlinePix`、`FillLine`、`FillLineDash`、`DrawOutline` 都是围绕它的包装。
 
@@ -43,13 +51,7 @@ saturate((abs(df + outlineThick) - outlineThick) / scale)
 
 `mainImage` 只是测试场。它把屏幕坐标转成方形 UV，再用旋转的端点构造各种样例：1 像素细线、1 像素圆角矩形描边、方角矩形描边、粗圆端点描边、方端虚线、圆端虚线、圆形 outline，以及若干端点标记。最后减去蓝色网格线，帮助观察抗锯齿和像素对齐。
 
-## 重写简介
-
-一个面向实用绘制的 2D SDF 线段库示例。它用 `LineDistField` 将任意端点线段转换到局部坐标，统一处理线宽、长度、圆角端点和虚线切分，再通过导数 `dFdy` 把距离场转成抗锯齿覆盖率。包装函数分别提供像素单位线、UV 单位线、填充线、描边线和虚线，`mainImage` 则把这些能力摆成测试板。
-
-在学习地图里，它适合放在“2D SDF 图形与 UI 绘制”分支。相比复杂场景，它更像一个可以直接搬进工具、调试界面和游戏 HUD 的基础组件。
-
-## 教学拆解
+### 教学拆解
 
 建议按五步读：
 
@@ -61,30 +63,7 @@ saturate((abs(df + outlineThick) - outlineThick) / scale)
 
 练习时可以先删掉 `mainImage` 中大部分测试，只保留一条 `FillLinePix`；随后改变 `rounded` 从 0 到 `thick.y`，观察方端点如何变成圆端点；最后开启 `FillLineDash`，观察 `dashScale` 与线宽的关系。
 
-## 可复用技巧
-
-- 任意方向线段可以先投影到局部坐标，再当作轴对齐矩形/胶囊处理。
-- 把圆角半径限制在 `thick.y` 内，可以防止圆角超过线宽导致形状翻转。
-- 用 `dFdy` 做覆盖率尺度，可以让线条在不同分辨率下保持平滑边缘。
-- 描边、虚线、圆端点都能作为同一个 SDF 的变体，而不需要维护多套绘制函数。
-- 端点调试标记对这类几何工具很有价值，能快速发现坐标和单位问题。
-
-## 局限
-
-- 作者注释里也提示 outline 形状可能仍有小 bug，实际工程使用前要按目标场景测试。
-- `dFdy(uv).y` 假设局部尺度较规整，复杂非均匀变换下可能需要更稳健的 `fwidth`。
-- 这是 2D 屏幕图形工具，不是 3D SDF raymarching 场景。
-- 许可为 CC0，是当前知识库里比较适合作为可复用代码范例的条目。
-
-## 二次复查记录
-
-这条应放在“2D SDF 工具库”章节，优先级很高，因为它是 CC0 且工程价值直接。`LineDistField` 先把任意端点线段投影到局部坐标，用沿线距离 `dpx` 和垂直距离 `dpy` 统一表达线段、矩形、圆端胶囊和圆角矩形。这个局部坐标化是所有后续包装函数的基础。
-
-虚线、描边和像素单位都是同一个 SDF 的变体。dash 不是循环画很多小段，而是把 `dpx/dashScale+iTime` 送进周期函数后与原距离场相交；outline 是对距离场做带状选择；`FillLinePix`/`DrawOutlinePix` 用 `dFdy` 把像素线宽换算到 UV 空间。端点调试点和网格背景则让测试板能暴露对齐问题。
-
-教学手册里应把它和纯视觉 shader 区分开：这是一套可进入前端 overlay、debug view、HUD、标尺、流程图线段的基础组件。实际集成时建议把 `dFdy` 升级成更稳健的 `fwidth` 选项，并保留 CC0 来源说明。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：读 ShaderToy 工程、拆函数与调试。难度 2，定位：教程样本。
 
@@ -110,7 +89,7 @@ saturate((abs(df + outlineThick) - outlineThick) / scale)
 - 增加退化线段测试。让两个端点重合、长度小于线宽、dash 长度小于像素和极大线宽四种情况都进测试板，确认工具函数在 UI/HUD 中不会因为输入异常闪烁。
 - 做实际用例页。用同一套 API 画折线图、流程箭头、测量标尺和小型 HUD 边框，说明它的价值不是某张 demo 图，而是稳定可复用的 2D shader 绘线组件。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 line-distance-field inspector。显示端点 `pA/pB`、中点、`unit/perp`、局部坐标 `dpx/dpy`、`distx/disty` 和最终 SDF，让任意方向线段如何变成局部胶囊/矩形可视化。
 - 做 endpoint-and-corner mode 面板。用同一条线切换方端、圆端、圆角矩形、极短线段、端点重合和超大圆角，检查 `rounded` 与 `thick.y` 的关系。
@@ -118,7 +97,32 @@ saturate((abs(df + outlineThick) - outlineThick) / scale)
 - 做 practical overlay examples。用同一套函数画折线图、流程连接线、调试标尺、HUD 边框和端点标记，说明它是 2D shader 绘图库而不是单张 demo。
 - 前端展示建议：提供 line endpoint draggable demo、SDF component heatmap、cap/corner/dash/outline toggles、pixel-vs-uv width switch、AA method comparison、degenerate-case test board、CC0 badge 和“可复用 2D 绘线 API”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 任意方向线段可以先投影到局部坐标，再当作轴对齐矩形/胶囊处理。
+- 把圆角半径限制在 `thick.y` 内，可以防止圆角超过线宽导致形状翻转。
+- 用 `dFdy` 做覆盖率尺度，可以让线条在不同分辨率下保持平滑边缘。
+- 描边、虚线、圆端点都能作为同一个 SDF 的变体，而不需要维护多套绘制函数。
+- 端点调试标记对这类几何工具很有价值，能快速发现坐标和单位问题。
+
+### 局限
+
+- 作者注释里也提示 outline 形状可能仍有小 bug，实际工程使用前要按目标场景测试。
+- `dFdy(uv).y` 假设局部尺度较规整，复杂非均匀变换下可能需要更稳健的 `fwidth`。
+- 这是 2D 屏幕图形工具，不是 3D SDF raymarching 场景。
+- 许可为 CC0，是当前知识库里比较适合作为可复用代码范例的条目。
+
+### 二次复查记录
+
+这条应放在“2D SDF 工具库”章节，优先级很高，因为它是 CC0 且工程价值直接。`LineDistField` 先把任意端点线段投影到局部坐标，用沿线距离 `dpx` 和垂直距离 `dpy` 统一表达线段、矩形、圆端胶囊和圆角矩形。这个局部坐标化是所有后续包装函数的基础。
+
+虚线、描边和像素单位都是同一个 SDF 的变体。dash 不是循环画很多小段，而是把 `dpx/dashScale+iTime` 送进周期函数后与原距离场相交；outline 是对距离场做带状选择；`FillLinePix`/`DrawOutlinePix` 用 `dFdy` 把像素线宽换算到 UV 空间。端点调试点和网格背景则让测试板能暴露对齐问题。
+
+教学手册里应把它和纯视觉 shader 区分开：这是一套可进入前端 overlay、debug view、HUD、标尺、流程图线段的基础组件。实际集成时建议把 `dFdy` 升级成更稳健的 `fwidth` 选项，并保留 CC0 来源说明。
+
+### 质量审计记录
 
 审计结论：这是 CC0 的 2D SDF 线段/描边/虚线绘制工具库样本，工程复用价值很高。它应放在 foundation.shaping-2d / UI overlay primitives 核心节点，而不是普通视觉 demo。
 

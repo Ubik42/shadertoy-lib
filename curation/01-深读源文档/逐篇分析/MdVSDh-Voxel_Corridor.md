@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_voxel_dda_corridor_brick_bump_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个体素化隧道走廊 shader。它先用连续距离函数描述沿正弦路径弯曲的椭圆隧道和地板，再用 voxel DDA 按网格逐格穿行，把连续形体量化成方块表面；命中后用 hit face mask 得到法线，叠加 tri-planar 砖纹、程序砖缝 bump、体素 AO、体素 shadow、specular 和雾，形成湿润砖块走廊。
+
+在学习地图里，它是“从 SDF 到 voxel aesthetic”的案例。它说明距离函数不一定只能 sphere tracing，也可以作为 voxel 占用判断，服务完全不同的视觉风格。
+
+## 视觉理解
 
 画面是一条由方块砖块组成的弯曲走廊，墙面、地面和天花板都呈现体素化的台阶边缘。相机沿通道向前移动，前方有蓝色雾气，砖面带湿润或金属般的高光，近处能看到清晰的砖缝和凹凸。它不是普通平滑 SDF 隧道，而是把一个连续隧道距离场离散成 voxel block 后再渲染。
 
@@ -21,7 +27,9 @@ deep_status: reviewed_visual_and_code_voxel_dda_corridor_brick_bump_deep
 
 依赖输入：`iChannel0` 是砖墙/噪声纹理，用于 tri-planar 采样和 texture bump。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 场景入口是 `map(vec3 p)`。它先把 xy 按 z 方向路径偏移：
 
@@ -75,13 +83,7 @@ AO 与阴影都是体素版本。`voxelAO` 在命中面附近读取四个边和�
 
 最终光照是经验组合：纹理颜色乘 diffuse + ambient，加一点蓝白 specular，再乘距离衰减、体素 shadow 和体素 AO，最后混入蓝色远雾并开方 gamma。
 
-## 重写简介
-
-一个体素化隧道走廊 shader。它先用连续距离函数描述沿正弦路径弯曲的椭圆隧道和地板，再用 voxel DDA 按网格逐格穿行，把连续形体量化成方块表面；命中后用 hit face mask 得到法线，叠加 tri-planar 砖纹、程序砖缝 bump、体素 AO、体素 shadow、specular 和雾，形成湿润砖块走廊。
-
-在学习地图里，它是“从 SDF 到 voxel aesthetic”的案例。它说明距离函数不一定只能 sphere tracing，也可以作为 voxel 占用判断，服务完全不同的视觉风格。
-
-## 教学拆解
+### 教学拆解
 
 建议按七步读：
 
@@ -95,30 +97,7 @@ AO 与阴影都是体素版本。`voxelAO` 在命中面附近读取四个边和�
 
 练习时可以把 `map` 换成球或 box，观察同一套 voxel renderer 如何渲染不同形体；再关掉 `doBumpMap(sp, sn, .15)`，比较只有贴图 bump 和加砖缝 bump 的差异。
 
-## 可复用技巧
-
-- 连续距离函数可以被用作 voxel occupancy，而不必直接 sphere trace。
-- DDA traversal 的 `mask` 不只用于前进，也可以直接给出命中面法线。
-- Tri-planar 采样很适合无 UV 的 voxel/墙体/岩石表面。
-- 体素 AO 可以通过查询命中面周围 side/corner 占用得到。
-- 砖缝、瓷砖、墙板这类规则 bump 可以用函数差分生成，不一定要法线贴图。
-
-## 局限
-
-- 几何被 voxel center 采样量化，薄结构和斜面会出现块状误差。
-- `1./abs(rd)` 在射线分量接近 0 时可能数值很大，移植时最好加下限保护。
-- 纹理 bump 和函数 bump 都是局部法线扰动，不改变真实 voxel 轮廓。
-- 场景材质强依赖外部砖纹；换纹理后走廊质感会明显变化。
-
-## 二次复查记录
-
-这个条目应归到“程序几何转渲染表示”的核心章节。它最值得学的不是走廊题材，而是同一个 `map(p)` 可以有两种命运：直接 sphere trace 会得到平滑隧道，拿来做 voxel occupancy 再用 DDA 穿格子，就会得到块状走廊。也就是说，SDF 在这里不是最终表面，而是体素化前的连续设计语言。
-
-教学手册里建议把它和 `Sphere of cubes`、`Outline #1 Voxel tunnel` 放在同一小节比较：有的 shader 是直接摆放 cube，有的是后处理/描边式体素感，而本例是“连续函数定义空间，DDA 决定渲染表面”。这个区别能帮助读者理解体素 aesthetic 不只是低分辨率模型，而是一套独立的可见性、法线、AO 和阴影计算方式。
-
-源码最好的阅读顺序是先忽略砖纹，只看 `voxelTrace`。`side` 表示到下一条网格边的距离，`mask` 选择最先穿过的轴面；命中后 `mask * sign(rd)` 直接变成方块面法线。等这条线索清楚后，再看 tri-planar 砖纹、函数砖缝 bump、体素 AO 和 `voxShadow`，就能明白材质可信度是怎样一层层补上来的。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照。难度 4，定位：核心样本。
 
@@ -143,7 +122,7 @@ AO 与阴影都是体素版本。`voxelAO` 在命中面附近读取四个边和�
 - 与平滑 sphere tracing 版本并排截图，说明 SDF 作为 occupancy 和 SDF 作为 surface 的区别。同一个 `map(p)` 如果用于 sphere tracing，会得到平滑隧道；如果用于 voxel DDA 的中心占用判断，会得到方块化隧道。这个案例非常适合讲“几何函数”和“遍历策略”如何共同决定风格。
 - 移植时给 `1./abs(rd)` 加下限保护，并说明函数 bump/纹理 bump 不会改变真实 voxel 轮廓。bump 只能改变法线和明暗，不能改变 DDA 命中的方块边界；如果要真实凹凸轮廓，需要改变 occupancy 或增加几何细分。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 这篇应作为“SDF 设计空间转 voxel occupancy”的核心实验台。前端要并排显示平滑 sphere tracing 隧道和 voxel DDA 隧道，让遍历策略差异一眼可见。
 - DDA 调试要完整：当前 voxel 中心、`dRd`、`side`、下一步 `mask`、命中轴面、`tCube` 反推距离和面法线 RGB。
@@ -151,7 +130,32 @@ AO 与阴影都是体素版本。`voxelAO` 在命中面附近读取四个边和�
 - 体素局限要做负例：薄结构丢失、斜面阶梯、`rd` 分量接近 0、bump 只改法线不改轮廓，这些都应可视化。
 - 前端展示建议：做成“Voxel Corridor DDA 实验台”，包含 SDF/sphere-trace 对照、DDA 步进动画、mask 法线图、材质层开关、voxel AO/shadow 调试和外部砖纹依赖提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 连续距离函数可以被用作 voxel occupancy，而不必直接 sphere trace。
+- DDA traversal 的 `mask` 不只用于前进，也可以直接给出命中面法线。
+- Tri-planar 采样很适合无 UV 的 voxel/墙体/岩石表面。
+- 体素 AO 可以通过查询命中面周围 side/corner 占用得到。
+- 砖缝、瓷砖、墙板这类规则 bump 可以用函数差分生成，不一定要法线贴图。
+
+### 局限
+
+- 几何被 voxel center 采样量化，薄结构和斜面会出现块状误差。
+- `1./abs(rd)` 在射线分量接近 0 时可能数值很大，移植时最好加下限保护。
+- 纹理 bump 和函数 bump 都是局部法线扰动，不改变真实 voxel 轮廓。
+- 场景材质强依赖外部砖纹；换纹理后走廊质感会明显变化。
+
+### 二次复查记录
+
+这个条目应归到“程序几何转渲染表示”的核心章节。它最值得学的不是走廊题材，而是同一个 `map(p)` 可以有两种命运：直接 sphere trace 会得到平滑隧道，拿来做 voxel occupancy 再用 DDA 穿格子，就会得到块状走廊。也就是说，SDF 在这里不是最终表面，而是体素化前的连续设计语言。
+
+教学手册里建议把它和 `Sphere of cubes`、`Outline #1 Voxel tunnel` 放在同一小节比较：有的 shader 是直接摆放 cube，有的是后处理/描边式体素感，而本例是“连续函数定义空间，DDA 决定渲染表面”。这个区别能帮助读者理解体素 aesthetic 不只是低分辨率模型，而是一套独立的可见性、法线、AO 和阴影计算方式。
+
+源码最好的阅读顺序是先忽略砖纹，只看 `voxelTrace`。`side` 表示到下一条网格边的距离，`mask` 选择最先穿过的轴面；命中后 `mask * sign(rd)` 直接变成方块面法线。等这条线索清楚后，再看 tri-planar 砖纹、函数砖缝 bump、体素 AO 和 `voxShadow`，就能明白材质可信度是怎样一层层补上来的。
+
+### 质量审计记录
 
 审计结论：这是“连续 SDF 设计空间 + voxel DDA 渲染表面”的核心样本，应放在 geometry.voxel-grid / sdf-to-voxel-rendering 节点。它不是单纯 Minecraft 风贴图，而是展示同一个 `map(p)` 如何从平滑隧道函数转成体素占用空间。
 

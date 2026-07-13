@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_raymarching_tutorial_part2
 ```
 
-## 视觉判断
+## 简介
+
+一个 ray marching 教程 shader。它用最小 SDF 场景渲染单个球体，完整展示从相机射线、sphere tracing、有限差分法线到 Phong 光照的基础流程。
+
+## 视觉理解
 
 缩略图是黑色背景中的一个红棕色球体，有清晰漫反射和高光。视觉上非常基础，但它的价值在于教学：这是 ray marching、SDF 法线和 Phong 光照的最小完整例子。
 
 适合归入“入门 raymarch 教程”“SDF sphere”“Phong lighting”参考，不应按复杂视觉效果排序。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass，无外部资源。代码结构清晰，基本按教学顺序展开：定义常量、球体 SDF、场景 SDF、sphere tracing、生成相机射线、估算法线、Phong 光照，最后在 `mainImage` 输出。
 
@@ -31,38 +37,13 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | 0:4dfGRr |
 
-## 重写简介
-
-一个 ray marching 教程 shader。它用最小 SDF 场景渲染单个球体，完整展示从相机射线、sphere tracing、有限差分法线到 Phong 光照的基础流程。
-
-## 可复用技巧
-
-- `shortestDistanceToSurface` 是最标准的 SDF march 模板，适合新 shader 从这里扩展。
-- `estimateNormal` 的三轴有限差分是 SDF 法线入门必备写法。
-- 先用单球体跑通相机、命中、法线、光照，比直接写复杂场景更稳定。
-- 两个移动点光源能让初学者直观看到 diffuse/specular 的区别。
-
-## 局限
-
-- 只有一个球，没有阴影、AO、反射、材质系统或复杂组合运算。
-- 教学代码优先可读性，不代表高性能或完整渲染框架。
-- 源码中未看到明确授权，公开复用前需要回查页面和原教程信息。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 和 Part 1、Part 3 等教程条目建立知识库链接。
 - 作为“AI 生成 raymarch 基础模板”的首选参考片段。
 - 补一张函数调用流程图，帮助人类学习。
 
-## 二次复查记录
-
-这条是整套教学手册里的“最小闭环”样本。它没有复杂视觉，但几乎包含 raymarch 入门必须跑通的全部步骤：`rayDirection` 从像素和 FOV 生成相机射线；`sceneSDF` 先只返回一个球的 SDF；`shortestDistanceToSurface` 按距离场数值前进；`estimateNormal` 用三轴有限差分恢复法线；`phongIllumination` 再用环境光、diffuse 和 specular 把命中点渲出来。
-
-学习价值在于它非常适合作为“不要跳步”的模板。很多复杂 shader 里的问题来自相机、阈值、法线或光照尚未理解就开始写组合 SDF，而这条能让学习者逐行验证：为什么 SDF 值可以作为安全步长，为什么 `EPSILON` 既影响命中又影响法线稳定性，为什么先用单球体确认光照方向比直接写复杂场景更可靠。它也适合给 AI 检索作为基础答案模板，因为函数命名清楚、职责单一。
-
-教学边界也要说明：它没有 shadow、AO、材质 id、反射、布尔组合或性能优化，不应该被当作完整渲染框架。手册中可以把它作为第一个可手抄练习，然后紧接着安排“多物体 union/min”“法线与阴影”“材质 id 返回”几节。它的视觉权重低，但课程权重高。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：读 ShaderToy 工程、拆函数与调试、法线、阴影、AO 与基础光照。难度 2，定位：教程样本。
 
@@ -86,7 +67,7 @@ Pass 结构如下：
 - 第七阶段加入第一个扩展目标。在不改相机和 raymarch 主循环的情况下，给 `sceneSDF` 加第二个球、union/min 和材质 id，证明 raymarch 框架可以稳定扩展；这一步是进入布尔组合、阴影和 AO 课程前的门槛。
 - 最后把该案例保留为“基础回归测试”。以后复杂 SDF shader 出问题时，先退回这个单球模板检查相机、march、normal、光照四件事是否仍然正确。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 这篇应作为 raymarch 入门“最小闭环”固定入口。前端不要因为画面简单而弱化它，应该把函数调用链清楚展示：`rayDirection -> sceneSDF -> shortestDistanceToSurface -> estimateNormal -> phongIllumination`。
 - 最有价值的调试视图包括 ray direction RGB、step count、累计距离、是否命中、normal RGB、ambient/diffuse/specular 分项。初学者需要能逐项验证相机、march、法线和光照，而不是直接看红色球体。
@@ -94,7 +75,30 @@ Pass 结构如下：
 - 这篇适合被前端标成“回归模板”。以后复杂 SDF 出问题时，用户可以回到它检查基础链路是否正确，再扩展 union/min、材质 id、阴影和 AO。
 - 前端展示建议：做成“Raymarch 最小闭环教程台”，主视口旁放函数流程图、步进调试、法线/光照分层、参数失败案例和下一课入口，包括多物体 union、材质 id、阴影与 AO。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- `shortestDistanceToSurface` 是最标准的 SDF march 模板，适合新 shader 从这里扩展。
+- `estimateNormal` 的三轴有限差分是 SDF 法线入门必备写法。
+- 先用单球体跑通相机、命中、法线、光照，比直接写复杂场景更稳定。
+- 两个移动点光源能让初学者直观看到 diffuse/specular 的区别。
+
+### 局限
+
+- 只有一个球，没有阴影、AO、反射、材质系统或复杂组合运算。
+- 教学代码优先可读性，不代表高性能或完整渲染框架。
+- 源码中未看到明确授权，公开复用前需要回查页面和原教程信息。
+
+### 二次复查记录
+
+这条是整套教学手册里的“最小闭环”样本。它没有复杂视觉，但几乎包含 raymarch 入门必须跑通的全部步骤：`rayDirection` 从像素和 FOV 生成相机射线；`sceneSDF` 先只返回一个球的 SDF；`shortestDistanceToSurface` 按距离场数值前进；`estimateNormal` 用三轴有限差分恢复法线；`phongIllumination` 再用环境光、diffuse 和 specular 把命中点渲出来。
+
+学习价值在于它非常适合作为“不要跳步”的模板。很多复杂 shader 里的问题来自相机、阈值、法线或光照尚未理解就开始写组合 SDF，而这条能让学习者逐行验证：为什么 SDF 值可以作为安全步长，为什么 `EPSILON` 既影响命中又影响法线稳定性，为什么先用单球体确认光照方向比直接写复杂场景更可靠。它也适合给 AI 检索作为基础答案模板，因为函数命名清楚、职责单一。
+
+教学边界也要说明：它没有 shadow、AO、材质 id、反射、布尔组合或性能优化，不应该被当作完整渲染框架。手册中可以把它作为第一个可手抄练习，然后紧接着安排“多物体 union/min”“法线与阴影”“材质 id 返回”几节。它的视觉权重低，但课程权重高。
+
+### 质量审计记录
 
 审计结论：这是 raymarching 入门的最小闭环教程样本，源码没有明确统一许可证。它应在学习手册中拥有高课程权重，即使视觉复杂度很低。
 

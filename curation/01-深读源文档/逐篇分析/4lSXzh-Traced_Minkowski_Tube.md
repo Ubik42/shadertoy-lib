@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_minkowski_tube_no_raymarch
 ```
 
-## 视觉判断
+## 简介
+
+一个解析求交的圆角方形 tunnel shader。它不用循环步进，而是把 oldschool cylinder tunnel 的交点公式推广到 Minkowski 截面，再用 3D Voronesque 函数给内壁上色和 bump。
+
+## 视觉理解
 
 画面是一个向前延伸的圆角方形隧道，内壁覆盖类似 Voronoi 蜂窝的红橙色块，中心逐渐变暗。它看起来像 raymarched tunnel，但作者明确强调：这个版本不使用 ray marching，而是解析求交后做 3D 函数映射和光照。
 
 原始标签包括：raytracing, voronoi, tunnel, oldschool。它适合作为“老式 tunnel demo 如何提升到带 3D 法线/点光照”的教学样本。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass。源码开头有很长注释，说明核心思想：当相机 `ro.xy` 固定在原点、沿 z 前进时，内圆柱的交点距离可以近似写成 `1/length(rd.xy)`。本 shader 将圆柱距离换成 Minkowski 距离，用 `power=6` 和 `scale=vec2(.75,1)` 得到圆角方形截面：
 
@@ -31,38 +37,13 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | 0:4dfGRr |
 
-## 重写简介
-
-一个解析求交的圆角方形 tunnel shader。它不用循环步进，而是把 oldschool cylinder tunnel 的交点公式推广到 Minkowski 截面，再用 3D Voronesque 函数给内壁上色和 bump。
-
-## 可复用技巧
-
-- 对规则 tunnel，先找解析交点比 raymarch 更便宜。
-- 通过 Minkowski power 可以在圆形、圆角方形和更硬边界之间调形状。
-- 同一个 3D procedural function 可同时驱动 albedo、bump 和伪反射，让效果成本很低。
-- 法线来自解析 surface derivative，再叠加 bump gradient，比屏幕空间假光照更稳定。
-
-## 局限
-
-- 相机假设强：`ro.xy` 固定在隧道中心，这让解析公式简单，但限制了自由飞行。
-- 只适合规则 tube/tunnel 类结构，不能直接替代通用 SDF raymarch。
-- Voronesque 是低成本近似，不是严格 Voronoi，边界质量服务于视觉而非几何精度。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 把该条和传统 cylindrical tunnel、raymarched tunnel、Voronoi bump 交叉引用。
 - 可补一张 `rd -> sDist -> sp -> uv/function` 的解析流程图。
 - 检索标签里应突出“无 raymarch / analytic tunnel intersection”。
 
-## 二次复查记录
-
-这条是“不要一看到 tunnel 就 raymarch”的反例教学。相机在管道中心附近且沿 z 方向看时，圆柱 tunnel 的交点可以直接从 `rd.xy` 推出；这里进一步把圆形截面换成 Minkowski 距离，`power=6` 和 `scale` 让截面变成圆角方形。`sDist=1/pow(dot(pow(abs(rd.xy)*scale,power)),1/power)` 就是从视线到内壁交点的解析距离。
-
-得到交点 `sp` 后，shader 才在表面上做内容：`Voronesque(sp*2.5)` 提供颜色、bump gradient 和伪反射，Minkowski surface derivative 给基础法线，再叠加 `Voronesque` 梯度形成内壁凹凸。它继承 oldschool tunnel demo 的效率，又比纯 2D tunnel 多了 3D 法线和点光照。
-
-教学手册里应把它放在解析求交章节：规则 tube、球、平面等能解析求交的形体，不必总用通用 SDF march。局限是相机假设很强，不能自由离开中心，也不适合复杂分岔隧道。它的价值是让学习者理解“求交策略要匹配几何约束”。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交。辅助关联：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照。难度 3，定位：教程样本。
 
@@ -88,7 +69,30 @@ Pass 结构如下：
 - 做解析 tunnel vs SDF raymarch 对比。相同截面下比较步数、可自由移动相机范围、分岔能力和成本，帮助学习“几何约束决定求交策略”。
 - 前端展示建议：提供 analytic-intersection diagram、cross-section controls、voronesque layer toggles、camera-boundary test、raymarch comparison 和“no raymarch”标签。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 对规则 tunnel，先找解析交点比 raymarch 更便宜。
+- 通过 Minkowski power 可以在圆形、圆角方形和更硬边界之间调形状。
+- 同一个 3D procedural function 可同时驱动 albedo、bump 和伪反射，让效果成本很低。
+- 法线来自解析 surface derivative，再叠加 bump gradient，比屏幕空间假光照更稳定。
+
+### 局限
+
+- 相机假设强：`ro.xy` 固定在隧道中心，这让解析公式简单，但限制了自由飞行。
+- 只适合规则 tube/tunnel 类结构，不能直接替代通用 SDF raymarch。
+- Voronesque 是低成本近似，不是严格 Voronoi，边界质量服务于视觉而非几何精度。
+
+### 二次复查记录
+
+这条是“不要一看到 tunnel 就 raymarch”的反例教学。相机在管道中心附近且沿 z 方向看时，圆柱 tunnel 的交点可以直接从 `rd.xy` 推出；这里进一步把圆形截面换成 Minkowski 距离，`power=6` 和 `scale` 让截面变成圆角方形。`sDist=1/pow(dot(pow(abs(rd.xy)*scale,power)),1/power)` 就是从视线到内壁交点的解析距离。
+
+得到交点 `sp` 后，shader 才在表面上做内容：`Voronesque(sp*2.5)` 提供颜色、bump gradient 和伪反射，Minkowski surface derivative 给基础法线，再叠加 `Voronesque` 梯度形成内壁凹凸。它继承 oldschool tunnel demo 的效率，又比纯 2D tunnel 多了 3D 法线和点光照。
+
+教学手册里应把它放在解析求交章节：规则 tube、球、平面等能解析求交的形体，不必总用通用 SDF march。局限是相机假设很强，不能自由离开中心，也不适合复杂分岔隧道。它的价值是让学习者理解“求交策略要匹配几何约束”。
+
+### 质量审计记录
 
 审计结论：这是解析求交的圆角方形隧道案例，源码没有明确统一许可证。它应放在 geometry.ray-setup-intersections / analytic tunnel 节点，用来反向提醒学习者：规则几何不必总用 SDF raymarch。
 

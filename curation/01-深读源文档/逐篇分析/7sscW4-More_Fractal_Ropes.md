@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_fractal_rope_fold_cubemap_reflection_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个分形绳索 raymarch shader。它在 xz 截面上反复执行 abs mirror、旋转、偏移和尺度递减，把简单圆形距离迭代成多股交织绳索；命中后用差分法线、简单漫反射、cubemap 反射和余弦调色板生成高反射材质。几何复杂度来自 folding，材质复杂度来自环境反射。
+
+在学习地图里，它是“折叠形体 + 反射材质”的案例。它说明抽象分形不一定要靠颜色花哨，给它稳定法线和 cubemap 后就会具备雕塑质感。
+
+## 视觉理解
 
 画面是一团高反射、金属/陶瓷质感的分形绳索。大量白色、蓝色、棕色弯曲条带交织，像管线、肌腱、缆绳或抽象雕塑。它不是普通圆柱阵列，而是通过反复折叠和旋转坐标，把同一个距离函数递归成复杂绳状结构。
 
@@ -21,7 +27,9 @@ deep_status: reviewed_visual_and_code_fractal_rope_fold_cubemap_reflection_deep
 
 依赖输入：`iChannel0` 是 cubemap，用于反射采样。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 Common 里提供几个工具：`pal` 是 IQ 风格余弦调色板，`thc/ths` 是 tanh 压缩的 cos/sin，`h21` 是 hash。这份 shader 实际主线主要用到 `pal`。
 
@@ -76,13 +84,7 @@ col *= pal(r.y, e, e, e, 0.35 * vec3(0.,0.33,0.66));
 
 抽象绳索之所以显得像金属或玻璃，很大程度来自 cubemap 反射和 `r.y` 调色，而不是复杂 BRDF。
 
-## 重写简介
-
-一个分形绳索 raymarch shader。它在 xz 截面上反复执行 abs mirror、旋转、偏移和尺度递减，把简单圆形距离迭代成多股交织绳索；命中后用差分法线、简单漫反射、cubemap 反射和余弦调色板生成高反射材质。几何复杂度来自 folding，材质复杂度来自环境反射。
-
-在学习地图里，它是“折叠形体 + 反射材质”的案例。它说明抽象分形不一定要靠颜色花哨，给它稳定法线和 cubemap 后就会具备雕塑质感。
-
-## 教学拆解
+### 教学拆解
 
 建议按六步读：
 
@@ -95,30 +97,7 @@ col *= pal(r.y, e, e, e, 0.35 * vec3(0.,0.33,0.66));
 
 练习时可以把循环次数从 9 改成 1、3、6，观察复杂度增长；也可以把 `texture(iChannel0,r)` 改成纯色，比较 cubemap 对材质的贡献。
 
-## 可复用技巧
-
-- 复杂绳索可以由 2D 截面 folding 生成，不一定要扫掠曲线。
-- `abs` 镜像加旋转是构造 kaleidoscopic/fractal 结构的基本积木。
-- 对不严格距离函数乘小于 1 的系数能提高 raymarch 稳定性。
-- 抽象几何加 cubemap 反射能快速获得金属/玻璃质感。
-- Common pass 适合放调色板、hash、数学工具，主 pass 更清晰。
-
-## 局限
-
-- 几何没有真实绳股拓扑，只是折叠距离场形成的视觉绳索。
-- cubemap 决定了很多质感，换环境贴图会明显改变画面。
-- 没有阴影、AO 或多次反射，结构层次主要靠法线和反射。
-- `MAX_STEPS=400` 对复杂折叠较重，低端设备可能需要降步数。
-
-## 二次复查记录
-
-这条应放在“截面 folding 生成绳索”的章节。几何主体几乎都发生在 `p.xz` 截面中：`uv.x=abs(uv.x)` 做镜像折叠，循环内先按尺度 `m` 平移，再按 `p.y` 和时间旋转，然后再次镜像。多轮之后，一个简单圆形截面被折成多股互相缠绕的绳索视觉。
-
-`m *= 0.05*cos(8*length(uv))+0.55` 是尺度递减和波纹调制的关键。它让每轮偏移半径不是固定衰减，而是随当前折叠坐标轻微起伏，绳索粗细和间距因此更有节奏。最终 `length(uv)-2*m` 仍然是折叠后圆截面的距离，乘 `0.5` 让 march 更保守。
-
-材质成立很大一部分来自 cubemap。命中后只做简单 diffuse，再用反射方向 `r=reflect(rd,n)` 采样 `iChannel0`，并用 `pal(r.y,...)` 加色。教学时可以把 cubemap 关掉看纯几何，再打开反射，理解抽象折叠形体如何靠环境反射变成抛光雕塑。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计。辅助关联：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期。难度 3，定位：核心样本。
 
@@ -145,7 +124,7 @@ col *= pal(r.y, e, e, e, 0.35 * vec3(0.,0.33,0.66));
 - 尝试用真实 curve sweep 做一根绳子，与本篇 folding rope 对比可控性和复杂度。curve sweep 更可控，folding rope 更容易生成高密度抽象结构，两者适合不同需求。
 - 文档中写清它是低维截面 folding 生成绳索视觉，不是真实绳股拓扑。分类应进入空间折叠/分形绳索/反射材质，而不是物理绳索建模。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 增加 folding-cross-section inspector。显示 `p.xz` 截面、`uv.x=abs(uv.x)` 镜像、每轮平移、旋转、再次镜像、`m` 缩放和最终 `length(uv)-2*m`。
 - 做 iteration-count lab。用 1/3/6/9 次 folding 对比绳索复杂度、局部穿插、march 稳定性和步数成本。
@@ -153,7 +132,32 @@ col *= pal(r.y, e, e, e, 0.35 * vec3(0.,0.33,0.66));
 - 做 cubemap-material teardown。比较纯色漫反射、cubemap 反射、`r.y` palette 调色、环境图替换和陶瓷/金属/橡胶四种材质语义。
 - 前端展示建议：提供 folding iteration visualizer、cross-section distance debug、march safety scale control、cubemap on/off comparison、material preset switcher、performance step counter、cubemap dependency badge 和“截面 folding 分形绳索非真实曲线扫掠绳股”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 复杂绳索可以由 2D 截面 folding 生成，不一定要扫掠曲线。
+- `abs` 镜像加旋转是构造 kaleidoscopic/fractal 结构的基本积木。
+- 对不严格距离函数乘小于 1 的系数能提高 raymarch 稳定性。
+- 抽象几何加 cubemap 反射能快速获得金属/玻璃质感。
+- Common pass 适合放调色板、hash、数学工具，主 pass 更清晰。
+
+### 局限
+
+- 几何没有真实绳股拓扑，只是折叠距离场形成的视觉绳索。
+- cubemap 决定了很多质感，换环境贴图会明显改变画面。
+- 没有阴影、AO 或多次反射，结构层次主要靠法线和反射。
+- `MAX_STEPS=400` 对复杂折叠较重，低端设备可能需要降步数。
+
+### 二次复查记录
+
+这条应放在“截面 folding 生成绳索”的章节。几何主体几乎都发生在 `p.xz` 截面中：`uv.x=abs(uv.x)` 做镜像折叠，循环内先按尺度 `m` 平移，再按 `p.y` 和时间旋转，然后再次镜像。多轮之后，一个简单圆形截面被折成多股互相缠绕的绳索视觉。
+
+`m *= 0.05*cos(8*length(uv))+0.55` 是尺度递减和波纹调制的关键。它让每轮偏移半径不是固定衰减，而是随当前折叠坐标轻微起伏，绳索粗细和间距因此更有节奏。最终 `length(uv)-2*m` 仍然是折叠后圆截面的距离，乘 `0.5` 让 march 更保守。
+
+材质成立很大一部分来自 cubemap。命中后只做简单 diffuse，再用反射方向 `r=reflect(rd,n)` 采样 `iChannel0`，并用 `pal(r.y,...)` 加色。教学时可以把 cubemap 关掉看纯几何，再打开反射，理解抽象折叠形体如何靠环境反射变成抛光雕塑。
+
+### 质量审计记录
 
 - 分类确认：应归入空间折叠/分形绳索/反射材质章节。它不是真实绳股拓扑，而是截面 folding 形成的绳索视觉。
 - 技术可信度：已有分析准确覆盖 xz 截面、abs 镜像、旋转/偏移循环、尺度调制、保守距离和 cubemap 反射调色。需要提示 cubemap 对材质观感占比很高。

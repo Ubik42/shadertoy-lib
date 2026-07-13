@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/Mdf3zr-edge_glow.png
 deep_status: reviewed_code_local_preview_issue
 ```
 
-## 视觉判断
+## 简介
+
+一个视频后处理边缘发光 shader。它对视频 luma 做 Sobel 梯度检测，再把梯度平方后的结果叠加到绿色和青色通道，形成动态 edge glow。
+
+## 视觉理解
 
 本地历史截图是黑底，只有播放器或画面边缘的少量 UI 亮度，不能代表原作。源码依赖 `iChannel0` 视频输入；没有有效视频帧时，Sobel 后处理只能处理黑画面或播放器边缘。读者应把它看成视频后处理技巧卡，而不是静态黑屏 shader。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass，目标是对视频画面做 Sobel 边缘检测并叠加发光。全局 `d = sin(iTime*5)*.5 + 1.5` 控制采样核偏移，让边缘光随时间轻微呼吸。
 
@@ -22,31 +28,7 @@ deep_status: reviewed_code_local_preview_issue
 
 注释提到使用平方后的梯度是为了掩盖视频噪声，避免弱纹理全部发光。
 
-## 重写简介
-
-一个视频后处理边缘发光 shader。它对视频 luma 做 Sobel 梯度检测，再把梯度平方后的结果叠加到绿色和青色通道，形成动态 edge glow。
-
-## 可复用技巧
-
-- 对 noisy video 做 edge detect 时，梯度平方能压低弱噪声、突出强边缘。
-- Sobel 核偏移可随时间轻微变化，让后处理有呼吸感但不改变主画面。
-- 视频后处理 shader 的文档要记录输入类型，否则本地黑屏容易被误判为代码问题。
-
-## 局限
-
-- 历史截图缺少有效视频内容，前端展示时应配输入帧与输出帧对照。
-- 只基于 luma 梯度，没有做阈值、方向色彩或时间滤波，适合轻量 demo。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 学习定位：这是单 pass 视频后处理，不是 multi-pass 反馈案例；输入帧有效时算法立即可见。
-- Pass / 状态结构：单 Image pass，无 buffer。`lookup` 对 video ch0 做偏移采样并转 luma；`gx/gy` 是标准 3x3 Sobel 卷积，`d = sin(iTime*5)*.5+1.5` 让采样核轻微呼吸；`g = gx*gx + gy*gy` 抑制弱视频噪声，`g2` 做动态第二层强度，最终把绿色/青色 edge glow 加回原视频。
-- 资源判断：没有模型或外部贴图，唯一核心输入是 video ch0。历史黑屏应按“输入帧无效”理解。
-- 展示建议：选择高对比视频帧导出 before/after；没有有效视频时只能看到背景黑或播放器边缘。
-- 教学拆分：可拆成“Sobel luma edge glow”“squared gradient noise suppression”“single-pass video postprocess classification”三个条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿。难度 2，定位：教程样本。
 
@@ -76,7 +58,7 @@ deep_status: reviewed_code_local_preview_issue
 - 做后处理链路位置测试。把 edge glow 放在 tone mapping 前、tone mapping 后、bloom 前、bloom 后四个位置，观察发光强度和颜色是否被过度放大。
 - 前端学习页建议强制展示 before/after 和 luma/edge/glow 三个中间层；这条的核心不是黑底截图，而是视频输入驱动的单 pass 后处理流程。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 这篇应作为单 pass 视频 Sobel edge glow 教学卡。前端必须显示视频输入有效性、原帧、luma、`gx`、`gy`、edge magnitude、glow 和最终输出。
 - 黑屏样张应被标记为资源问题。前端可先显示 ch0 平均亮度、当前时间和第一帧缩略图，帮助用户区分视频缺失和 Sobel 算法失败。
@@ -84,7 +66,29 @@ deep_status: reviewed_code_local_preview_issue
 - 方向可视化也应提供：`gx` 红、`gy` 蓝、magnitude 白，帮助学习者理解水平/垂直边缘如何合成 glow 源。
 - 前端展示建议：做成“Video Edge Glow 后处理实验台”，包含输入检查、Sobel 分层、噪声阈值实验、glow 颜色、后处理链路位置、before/after 和视频资源缺失告警。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 对 noisy video 做 edge detect 时，梯度平方能压低弱噪声、突出强边缘。
+- Sobel 核偏移可随时间轻微变化，让后处理有呼吸感但不改变主画面。
+- 视频后处理 shader 的文档要记录输入类型，否则本地黑屏容易被误判为代码问题。
+
+### 局限
+
+- 历史截图缺少有效视频内容，前端展示时应配输入帧与输出帧对照。
+- 只基于 luma 梯度，没有做阈值、方向色彩或时间滤波，适合轻量 demo。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 学习定位：这是单 pass 视频后处理，不是 multi-pass 反馈案例；输入帧有效时算法立即可见。
+- Pass / 状态结构：单 Image pass，无 buffer。`lookup` 对 video ch0 做偏移采样并转 luma；`gx/gy` 是标准 3x3 Sobel 卷积，`d = sin(iTime*5)*.5+1.5` 让采样核轻微呼吸；`g = gx*gx + gy*gy` 抑制弱视频噪声，`g2` 做动态第二层强度，最终把绿色/青色 edge glow 加回原视频。
+- 资源判断：没有模型或外部贴图，唯一核心输入是 video ch0。历史黑屏应按“输入帧无效”理解。
+- 展示建议：选择高对比视频帧导出 before/after；没有有效视频时只能看到背景黑或播放器边缘。
+- 教学拆分：可拆成“Sobel luma edge glow”“squared gradient noise suppression”“single-pass video postprocess classification”三个条目。
+
+### 质量审计记录
 
 审计结论：这是一个单 pass 视频 Sobel edge glow 后处理，核心输入是 `iChannel0` video。它适合放在“视频纹理后处理”章节，用来讲最基础的 luma edge detect 和发光叠加。
 

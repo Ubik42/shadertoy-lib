@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/4slGz4-Demo_-_Volumetric_Lines.png
 deep_status: reviewed_visual_and_code_audio_volumetric_lines_restricted
 ```
 
-## 视觉判断
+## 简介
+
+一个音乐同步的体积线 demo。它用一维噪声在三维空间生成连续折线，逐段计算视线到线段的解析距离，并用指数衰减把“离 ray 越近越亮”的关系累积成发光体积线。音乐 FFT 控制线宽、亮度和半径，`iChannelTime[0]` 的时间线开关控制相机速度、线条速度、曲率和淡入淡出。学习价值在于“用解析几何制造体积感”和“把音频时间线组织成 demo switchboard”。
+
+## 视觉理解
 
 缩略图是典型的黑场音乐 demo：几条蓝白和橙色的发光线在三维空间中穿过画面，亮点像沿线段移动的光源，周围有柔软光晕和很深的暗部。它的主体不是实体模型，而是“视线靠近发光折线时产生体积亮度”的积分效果。画面成立的关键是线段距离、指数衰减、音乐频谱和时间线切换。
 
 本地截图是黑屏，只有 pass 标签。源码依赖 music 输入、FFT 纹理和 `iChannelTime[0]` 的段落同步，批量渲染环境若没有正确推进音乐时间，很容易截到 fade、低能量段或未初始化音频纹理。当前截图不能代表原效果。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是单 Image pass，但结构很集中。`hash3` 和 `snoise3` 根据一维参数生成空间点，连续点之间构成一条由 128 段组成的折线。`usqdLineSegment(ro, rd, v0, v1)` 计算相机 ray 到某一段 3D 线段的最小平方距离，以及最近点在线段上的位置参数 `h`。这就是体积线渲染的核心：不需要 mesh，也不需要真正沿 ray 做密集体积步进，只要知道 ray 距离每段发光线有多近。
 
@@ -27,11 +33,7 @@ deep_status: reviewed_visual_and_code_audio_volumetric_lines_restricted
 
 源码头部带有非常严格的作者使用限制。知识库可以把它作为 educational reference 来分析原理和链接原作，但不应把源码或改版效果当作可复用素材。
 
-## 重写简介
-
-一个音乐同步的体积线 demo。它用一维噪声在三维空间生成连续折线，逐段计算视线到线段的解析距离，并用指数衰减把“离 ray 越近越亮”的关系累积成发光体积线。音乐 FFT 控制线宽、亮度和半径，`iChannelTime[0]` 的时间线开关控制相机速度、线条速度、曲率和淡入淡出。学习价值在于“用解析几何制造体积感”和“把音频时间线组织成 demo switchboard”。
-
-## 教学拆解
+### 教学拆解
 
 ### 1. 体积线不一定要真实体积 marching
 
@@ -57,32 +59,7 @@ deep_status: reviewed_visual_and_code_audio_volumetric_lines_restricted
 
 它有开场淡入、结尾淡出、低能量段和音乐时间依赖。没有真实音频或没有把 `iChannelTime[0]` 跳到合适时间，画面可能接近全黑。正确复查应固定 36s、62s、78s、140s、204s 等关键段落截图，并显示对应 FFT 状态。
 
-## 可复用技巧
-
-- 视线到线段的解析距离是体积线渲染的核心。
-- 多段折线可以当作发光体积，不必建 mesh。
-- 发光线可分成窄 core 和宽 glow 两层指数衰减，画面会更有厚度。
-- 音乐同步可以不只驱动颜色，还能驱动相机速度、线宽、半径和画面曲率。
-- 音频 demo 应记录关键时间点，否则知识库预览无法表达作品真正节奏。
-
-## 局限
-
-- 源码包含非常严格的作者使用限制；知识库只做教学分析和原作链接，不把它当作可复用素材。
-- 当前本地截图失败，需要带真实 music timeline 复核。
-- 这类 demo 强依赖音乐段落，静态截图很难完整表达。
-- 它是单 Image pass 的解析体积线，不是通用粒子系统或可编辑曲线工具。
-- 迁移思路时应复用“ray-line distance + core/glow + FFT 控制”的方法，而不是复用原代码或原时间线。
-
-## 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：Top 200 深读、渲染受限、真实 music 输入、体积线/节奏同步技术和严格版权限制；需要明确这是“可分析但不可复用素材”的样本。
-- Pass / 状态结构：单 Image pass。`freqs[16]` 从 music texture 的 FFT 行读取，`usqdLineSegment` 求 ray 到 3D 线段的最小平方距离和段内参数；`castRay` 迭代 128 段噪声折线，根据频段、线段位置和指数衰减累积发光体积线。主函数用 `iChannelTime[0]` 的 22.7、35.8、61.8、78、103、140、204、218 秒等阈值切换线速度、相机速度、beat、roll、curve 和 fade。
-- 资源判断：没有模型资源；唯一核心资源是本地 mp3 music 输入，不是外部缺失流。效果严重依赖 FFT 频谱和音频时间轴，synthetic fallback 只能验证结构，不能还原节奏段落。
-- 预览边界：黑屏多半来自 music timeline 未推进、音频纹理未初始化或截取时间落在 fade/低能量段，而不是源码本身没有画面。
-- 教学定位：放入“音频可视化 / 体积线 / Ray-Line Distance / Demo Timeline Switchboard”章节，并标记为 restricted-reference；后续用真实 mp3 在 36s、62s、78s、140s、204s 固定时间截图。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线。辅助关联：音频、鼠标、键盘与交互控制、相机射线与解析几何求交。难度 4，定位：进阶样本。
 
@@ -113,7 +90,34 @@ deep_status: reviewed_visual_and_code_audio_volumetric_lines_restricted
 - 做预览失败诊断。对照真实 music、synthetic fallback、未初始化音频、fade 段、低能量段和黑屏本地截图，标清哪种证据能说明结构可用。
 - 前端展示建议：提供 ray-line analytic-distance viewer、polyline segment accumulator、core/glow decay graph、FFT/timeline state panel、keyframe preview strip、restricted-reference badge 和“音乐同步体积线非通用粒子/可复用素材”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 视线到线段的解析距离是体积线渲染的核心。
+- 多段折线可以当作发光体积，不必建 mesh。
+- 发光线可分成窄 core 和宽 glow 两层指数衰减，画面会更有厚度。
+- 音乐同步可以不只驱动颜色，还能驱动相机速度、线宽、半径和画面曲率。
+- 音频 demo 应记录关键时间点，否则知识库预览无法表达作品真正节奏。
+
+### 局限
+
+- 源码包含非常严格的作者使用限制；知识库只做教学分析和原作链接，不把它当作可复用素材。
+- 当前本地截图失败，需要带真实 music timeline 复核。
+- 这类 demo 强依赖音乐段落，静态截图很难完整表达。
+- 它是单 Image pass 的解析体积线，不是通用粒子系统或可编辑曲线工具。
+- 迁移思路时应复用“ray-line distance + core/glow + FFT 控制”的方法，而不是复用原代码或原时间线。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：Top 200 深读、渲染受限、真实 music 输入、体积线/节奏同步技术和严格版权限制；需要明确这是“可分析但不可复用素材”的样本。
+- Pass / 状态结构：单 Image pass。`freqs[16]` 从 music texture 的 FFT 行读取，`usqdLineSegment` 求 ray 到 3D 线段的最小平方距离和段内参数；`castRay` 迭代 128 段噪声折线，根据频段、线段位置和指数衰减累积发光体积线。主函数用 `iChannelTime[0]` 的 22.7、35.8、61.8、78、103、140、204、218 秒等阈值切换线速度、相机速度、beat、roll、curve 和 fade。
+- 资源判断：没有模型资源；唯一核心资源是本地 mp3 music 输入，不是外部缺失流。效果严重依赖 FFT 频谱和音频时间轴，synthetic fallback 只能验证结构，不能还原节奏段落。
+- 预览边界：黑屏多半来自 music timeline 未推进、音频纹理未初始化或截取时间落在 fade/低能量段，而不是源码本身没有画面。
+- 教学定位：放入“音频可视化 / 体积线 / Ray-Line Distance / Demo Timeline Switchboard”章节，并标记为 restricted-reference；后续用真实 mp3 在 36s、62s、78s、140s、204s 固定时间截图。
+
+### 质量审计记录
 
 审计日期：2026-07-08
 

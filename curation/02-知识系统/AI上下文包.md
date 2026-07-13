@@ -49,23 +49,23 @@ npm run taxonomy:build
 
 ## 可用主题
 
-- `shader-fundamentals` (704): Shader 基础与坐标系统
-- `raymarching-sdf` (788): 光线步进 / 距离场 SDF
-- `procedural-noise` (578): 程序噪声 / fBM
-- `fractal-folding` (215): 分形 / 空间折叠
-- `volumetric-clouds` (431): 体积渲染 / 云 / 大气
-- `water-terrain-nature` (273): 水体 / 地形 / 自然
-- `lighting-materials` (792): 光照 / 材质
-- `path-tracing` (79): 路径追踪 / 光线追踪
-- `postprocessing` (465): 后处理 / 图像滤镜
-- `multi-pass-feedback` (369): 多 Pass / 反馈
-- `simulation-fluid` (231): 模拟 / 流体状态
-- `patterns-geometry` (491): 图案 / 几何 / 平铺
-- `space-energy` (378): 太空 / 火焰 / 能量
-- `audio-sound` (96): 音频 / 声音
-- `interaction-game-ui` (415): 交互 / 游戏 / UI
-- `texture-media` (496): 纹理 / 媒体采样
-- `optimization-code-golf` (175): 优化 / 短代码
-- `visual-composition` (726): 视觉构图 / 风格
+- `shader-fundamentals` (806): Shader 基础与坐标系统
+- `raymarching-sdf` (821): 光线步进 / 距离场 SDF
+- `procedural-noise` (623): 程序噪声 / fBM
+- `fractal-folding` (362): 分形 / 空间折叠
+- `volumetric-clouds` (501): 体积渲染 / 云 / 大气
+- `water-terrain-nature` (370): 水体 / 地形 / 自然
+- `lighting-materials` (834): 光照 / 材质
+- `path-tracing` (86): 路径追踪 / 光线追踪
+- `postprocessing` (586): 后处理 / 图像滤镜
+- `multi-pass-feedback` (479): 多 Pass / 反馈
+- `simulation-fluid` (351): 模拟 / 流体状态
+- `patterns-geometry` (566): 图案 / 几何 / 平铺
+- `space-energy` (502): 太空 / 火焰 / 能量
+- `audio-sound` (92): 音频 / 声音
+- `interaction-game-ui` (616): 交互 / 游戏 / UI
+- `texture-media` (513): 纹理 / 媒体采样
+- `optimization-code-golf` (243): 优化 / 短代码
+- `visual-composition` (852): 视觉构图 / 风格
 
 已索引 shader 数量：1000

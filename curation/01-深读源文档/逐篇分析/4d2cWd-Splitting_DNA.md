@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/4d2cWd-Splitting_DNA.png
 deep_status: reviewed_visual_and_code_cc_by_nc_sa
 ```
 
-## 视觉判断
+## 简介
+
+一个原子级 DNA 双螺旋 SDF shader。它用球体集合建模 A/T/C/G 碱基和糖磷酸骨架，通过重复 cell、hash 选择碱基对、螺旋旋转和链间 spread 形成正在分裂的 DNA 场景。
+
+## 视觉理解
 
 截图是蓝色背景中的 DNA 双螺旋断裂/分离场景。前景由大量彩色原子球组成，双链沿画面对角方向延伸，后方还有模糊的同类结构，像在分子尺度穿过正在拆开的 DNA。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass，但规模接近小型分子 SDF renderer。源码为每类原子定义半径和颜色：氢白、氮蓝、碳黑、氧红、磷黄。`Adenine`、`Thymine`、`Cytosine`、`Guanine` 和 `Backbone` 都由大量 `sdSphere` 原子位置构成，并用 `smin`/`smin2` 平滑合并，`getColor` 开关控制是只取距离还是同时混材质颜色。
 
@@ -24,33 +30,7 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 
 命中后 `GetSurfaceProps` 重新调用 `map(..., getColor=1)` 取材质色并用差分计算法线。`AtomMat` 用背景反射、fresnel、垂直方向衰减和远雾混合输出最终分子材质。相机在 `STRANDS` 模式下围绕大量重复 DNA 链飞行，鼠标可轻微调整视角。
 
-## 重写简介
-
-一个原子级 DNA 双螺旋 SDF shader。它用球体集合建模 A/T/C/G 碱基和糖磷酸骨架，通过重复 cell、hash 选择碱基对、螺旋旋转和链间 spread 形成正在分裂的 DNA 场景。
-
-## 可复用技巧
-
-- 复杂分子可先拆成原子球集合，再用平滑并集得到连续球棍风格。
-- 对重复结构，cell id 既可做空间加速，也可驱动随机碱基组合。
-- raymarch 中检测射线远离当前 strand 后跳到 cell boundary，能明显减少空场步进。
-- 距离查询和颜色查询可分开，先快速求距离，命中后再算材质。
-
-## 局限
-
-- 原子坐标来自作者手工整理，源码也提示化学结构可能存在误差。
-- SDF 原子数量多，仍然偏慢；画面规模依赖多重优化。
-- 材质是视觉化分子球，不是化学键半径和真实光学模型。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 入库理由：高优先级，原因包括缺少音乐流、授权风险复核、Top 技术复杂度、原子级 SDF 分子建模和路径/体积类主题；需要确认外部音频是否参与画面，以及复用边界。
-- Pass / 状态结构：单 Image pass。A/T/C/G 和 Backbone 都由大量原子 `sdSphere` 组合，bounding sphere 先做粗排除，命中附近才展开原子集合；`map(p,id,spread,getColor)` 用 cell hash 决定碱基对、翻转方向和两条链的 spread，`STRANDS` 模式把空间按 grid 重复并在远离 strand 时跳到 cell boundary；命中后 `GetSurfaceProps` 再走一次带颜色查询，`AtomMat` 用材质色、Fresnel、背景反射和远雾做分子球材质。
-- 资源判断：`shader.json` 声明外部 musicstream ch0，但源码没有采样 `iChannel0`；音乐是观看语境，不是视觉依赖。没有模型或贴图资源。
-- 预览边界：截图可信，但外部音频缺口和 CC BY-NC-SA 权限需要在知识库中标为 restricted-learning，不进入可直接复用代码库。
-- 调试建议：导出 spread 强弱、不同 cell/base-pair 的截图；知识库拆“atom sphere molecule SDF”“repeated strand cell skip acceleration”“material query separated from distance query”三个条目。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：空间重复、镜像、折叠与分形距离估计、大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制。难度 5，定位：参考样本。
 
@@ -78,7 +58,31 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 - 做距离/颜色查询分离图。march 期间只算距离、命中后再算颜色的调用路径，与每步算颜色的成本和材质一致性对照。
 - 前端展示建议：提供 base-pair toggles、atom color map、bounding-volume heatmap、cell-skip trace、distance/color query split 和 science-accuracy/CC 授权提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 复杂分子可先拆成原子球集合，再用平滑并集得到连续球棍风格。
+- 对重复结构，cell id 既可做空间加速，也可驱动随机碱基组合。
+- raymarch 中检测射线远离当前 strand 后跳到 cell boundary，能明显减少空场步进。
+- 距离查询和颜色查询可分开，先快速求距离，命中后再算材质。
+
+### 局限
+
+- 原子坐标来自作者手工整理，源码也提示化学结构可能存在误差。
+- SDF 原子数量多，仍然偏慢；画面规模依赖多重优化。
+- 材质是视觉化分子球，不是化学键半径和真实光学模型。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 入库理由：高优先级，原因包括缺少音乐流、授权风险复核、Top 技术复杂度、原子级 SDF 分子建模和路径/体积类主题；需要确认外部音频是否参与画面，以及复用边界。
+- Pass / 状态结构：单 Image pass。A/T/C/G 和 Backbone 都由大量原子 `sdSphere` 组合，bounding sphere 先做粗排除，命中附近才展开原子集合；`map(p,id,spread,getColor)` 用 cell hash 决定碱基对、翻转方向和两条链的 spread，`STRANDS` 模式把空间按 grid 重复并在远离 strand 时跳到 cell boundary；命中后 `GetSurfaceProps` 再走一次带颜色查询，`AtomMat` 用材质色、Fresnel、背景反射和远雾做分子球材质。
+- 资源判断：`shader.json` 声明外部 musicstream ch0，但源码没有采样 `iChannel0`；音乐是观看语境，不是视觉依赖。没有模型或贴图资源。
+- 预览边界：截图可信，但外部音频缺口和 CC BY-NC-SA 权限需要在知识库中标为 restricted-learning，不进入可直接复用代码库。
+- 调试建议：导出 spread 强弱、不同 cell/base-pair 的截图；知识库拆“atom sphere molecule SDF”“repeated strand cell skip acceleration”“material query separated from distance query”三个条目。
+
+### 质量审计记录
 
 审计结论：这是 CC BY-NC-SA 3.0 授权的原子级 DNA SDF 案例，musicstream 未被源码采样，视觉主体完全由原子球集合和重复螺旋结构生成。它适合做 restricted-learning 的分子建模案例。
 

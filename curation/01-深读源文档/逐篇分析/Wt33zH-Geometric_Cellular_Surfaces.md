@@ -11,13 +11,19 @@ render_sample:
 deep_status: reviewed_visual_and_code_geometric_cellular_cubemap
 ```
 
-## 视觉判断
+## 简介
+
+一个非常有工程价值的 cubemap 体数据打包样本。它展示了如何把昂贵的 3D cellular/Voronoi isosurface 预计算到 cubemap，再在 Image pass 中以平滑采样方式实时 raymarch。
+
+## 视觉理解
 
 画面是一个由蜂窝/细胞状管线和金属突起组成的球形结构，背后也有同类 cellular 网格墙面。中心呈红铜和银灰金属质感，整体像预计算体数据驱动的复杂几何曲面。
 
 原始标签包括：voronoi, volume, cubemap, cellular, pack。原始描述说明它先预计算 isosurface values，再把结果打包进 cubemap，用来实时生成原本开销很高的场景。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 multi-pass shader，包含 Common、Cube A 和 Image。Common 定义 `cubemapRes = vec2(1024)`、`dimsVox = vec3(160)` 和一系列 2D/3D 坐标打包读取函数。核心思想是把 160x160x160 的体素场压进 cubemap 某个 face 的 RGBA 通道：x 维每 4 个体素对应一个 texel 的 4 个 channel。
 
@@ -35,39 +41,13 @@ Pass 结构如下：
 | Common | common | `common.glsl` | - | - |
 | Cube A | cubemap | `cubemap.glsl` | 0:cubemap `_media/media/previz/cubemap00.png` | 0:4dX3Rr |
 
-## 重写简介
-
-一个非常有工程价值的 cubemap 体数据打包样本。它展示了如何把昂贵的 3D cellular/Voronoi isosurface 预计算到 cubemap，再在 Image pass 中以平滑采样方式实时 raymarch。
-
-## 可复用技巧
-
-- 3D 体素坐标和 2D texel 坐标都先转成一维 index，能简化 pack/unpack 逻辑。
-- RGBA 四通道打包 x 方向相邻体素，可把 1024x1024 单 face 提升到 160^3 级别。
-- 初始化 pass 写入分辨率标记，可避免每帧重新计算体数据。
-- `objID` 在 `map()` 中缓存各对象距离，命中后可快速分材质。
-- 预计算场不仅能用于表面距离，也能用于假反射、墙面纹理和颜色遮罩。
-
-## 局限
-
-- Pass 结构复杂，依赖 cubemap 输出和回读；本地预览若 cubemap 初始化或 face 映射不一致，结果可能偏差。
-- Metadata 中存在 cubemap 侧面历史 404 记录，当前本地只确认基础 cubemap seed 文件存在。
-- 体素分辨率和手动插值决定细节上限，仍无法完全等同实时高精度 Voronoi 计算。
-
-## 二次复查记录
-
-这个条目应放在“预计算体数据与多 pass 打包”章节。它的视觉是 cellular metal surface，但真正值得学的是工程策略：把昂贵的 3D Voronoi/isovalue 预先写进 cubemap，再在 Image pass 中平滑采样，用有限的实时成本渲染复杂表面。
-
-Common 里的 packed volume 坐标转换必须拆开讲。`dimsVox=160^3`、`cubemapRes=1024`、RGBA 四通道打包 x 方向相邻体素，这些设计说明 shader 并不只是“画几何”，也可以把纹理当作小型数据库。`texMapSmoothCh()` 手动做 8 角插值，则解决了离散体素读取的平滑问题。
-
-教学手册里应把它和 feedback buffer、heightmap buffer、volume atlas 放在一起。它代表“先计算场，再渲染场”的路线；和普通 raymarch 每步实时算 Voronoi 相比，本例把成本转移到初始化 pass，换来更复杂的可采样场。前端查看器若要完整支持它，cubemap pass 初始化顺序就是关键。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 前端主题补充 `multi-pass-cubemap`, `packed-volume`, `voronoi-cellular`, `precomputed-isosurface`。
 - 对本地 cubemap pass 初始化做样本抽检，确认 Cube A 输出被 Image 正确读取。
 - 与 volume atlas、feedback buffer 和 packed texture 技术建立交叉引用。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
 
@@ -94,7 +74,31 @@ Common 里的 packed volume 坐标转换必须拆开讲。`dimsVox=160^3`、`cub
 - 第七阶段检查 cubemap face 协议。明确 face0 存 3D field，face1 存 2D slice/背景数据，Image pass 如何读取；把 face 映射、通道绑定和初始化顺序写成表格，因为这类 shader 的 bug 往往不是数学错，而是数据约定错。
 - 最后把它归纳为 packed volume cache 专题案例：昂贵场预计算、通道打包、平滑采样、实时 raymarch 四段各自独立，可与体素锥追踪、asteroid debris、volume bunny 放在一起学习。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 3D 体素坐标和 2D texel 坐标都先转成一维 index，能简化 pack/unpack 逻辑。
+- RGBA 四通道打包 x 方向相邻体素，可把 1024x1024 单 face 提升到 160^3 级别。
+- 初始化 pass 写入分辨率标记，可避免每帧重新计算体数据。
+- `objID` 在 `map()` 中缓存各对象距离，命中后可快速分材质。
+- 预计算场不仅能用于表面距离，也能用于假反射、墙面纹理和颜色遮罩。
+
+### 局限
+
+- Pass 结构复杂，依赖 cubemap 输出和回读；本地预览若 cubemap 初始化或 face 映射不一致，结果可能偏差。
+- Metadata 中存在 cubemap 侧面历史 404 记录，当前本地只确认基础 cubemap seed 文件存在。
+- 体素分辨率和手动插值决定细节上限，仍无法完全等同实时高精度 Voronoi 计算。
+
+### 二次复查记录
+
+这个条目应放在“预计算体数据与多 pass 打包”章节。它的视觉是 cellular metal surface，但真正值得学的是工程策略：把昂贵的 3D Voronoi/isovalue 预先写进 cubemap，再在 Image pass 中平滑采样，用有限的实时成本渲染复杂表面。
+
+Common 里的 packed volume 坐标转换必须拆开讲。`dimsVox=160^3`、`cubemapRes=1024`、RGBA 四通道打包 x 方向相邻体素，这些设计说明 shader 并不只是“画几何”，也可以把纹理当作小型数据库。`texMapSmoothCh()` 手动做 8 角插值，则解决了离散体素读取的平滑问题。
+
+教学手册里应把它和 feedback buffer、heightmap buffer、volume atlas 放在一起。它代表“先计算场，再渲染场”的路线；和普通 raymarch 每步实时算 Voronoi 相比，本例把成本转移到初始化 pass，换来更复杂的可采样场。前端查看器若要完整支持它，cubemap pass 初始化顺序就是关键。
+
+### 质量审计记录
 
 审计结论：这是 cubemap 预计算 3D cellular isosurface 的工程案例，应放在 geometry.voxel-grid / packed cellular volume cache 节点。它的重点不是蜂窝金属外观，而是把昂贵 3D Voronoi/isovalue 场预先打包进 cubemap，然后在 Image pass 中平滑读取。
 

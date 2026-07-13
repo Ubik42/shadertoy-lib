@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_commented_tile_dna_raymarch_deep
 ```
 
-## 视觉判断
+## 简介
+
+GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景。它用 mod 重复圆角盒生成厚地砖，用高度相关旋转生成双螺旋 DNA，再通过路径相机、鱼眼投影、AO、cubemap 环境反射和一次反射追踪组织成红黑地面与橙色太阳环空间。它的学习价值在于代码把每个步骤写得很直白，适合作为从 primitive 到完整场景的桥梁案例。
+
+## 视觉理解
 
 画面是一个低机位穿过红黑棋盘地砖的 raymarch 场景，空间里悬挂或竖立着多条 DNA 双螺旋结构，远处有强烈的橙色太阳/光环和雾状背景。前景地砖有反射，高光偏橙，整体像一个练习相机、地面、灯光和反射的 demoscene 场景。
 
@@ -21,7 +25,9 @@ deep_status: reviewed_visual_and_code_commented_tile_dna_raymarch_deep
 
 原始描述线索：Tiled floor, camera and lighting practice with the DNA from other shaders added The shader will "run out of color" at around 5 - 10 minutes. Haven't figured that part out yet, maybe it's the noise function.
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 image + common 结构。`common.glsl` 中主要是旧版本长注释，真正运行逻辑在 `image.glsl`。它采样一个 cubemap 作为天空和反射环境。
 
@@ -90,11 +96,7 @@ deep_status: reviewed_visual_and_code_commented_tile_dna_raymarch_deep
 
 它在 ray 方向半径接近 0.4 处形成明亮圆弧，配合 cubemap 成为背景太阳环。
 
-## 重写简介
-
-GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景。它用 mod 重复圆角盒生成厚地砖，用高度相关旋转生成双螺旋 DNA，再通过路径相机、鱼眼投影、AO、cubemap 环境反射和一次反射追踪组织成红黑地面与橙色太阳环空间。它的学习价值在于代码把每个步骤写得很直白，适合作为从 primitive 到完整场景的桥梁案例。
-
-## 教学拆解
+### 教学拆解
 
 1. 用 `mod` 在 xz 平面重复 tile cell。
 2. 用 `roundBox` 让地面拥有可光照的厚度和格缝。
@@ -104,30 +106,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 6. 用路径相机和 fisheye 强化穿行感。
 7. 命中后做 AO、cubemap reflection 和一次反射追踪。
 
-## 可复用技巧
-
-- 教学场景的 `map` 可以很简单，复杂度放在几个清楚的 primitive 函数里。
-- DNA/绳索/螺旋结构可用“横截面随高度旋转”的方式构造。
-- 反射不一定要递归多次，一次 `rtrace` 已能增强地面质感。
-- Cubemap 同时作为天空和反射源，可以让材质更统一。
-- 注释版 shader 很适合做知识库教材，因为每个公式意图较明确。
-
-## 局限
-
-- 地砖和 DNA 都是硬 SDF，缺少真实粗糙度、阴影层级和材质参数化。
-- 随机 tile 色会随坐标长期变化，作者也提到长时间运行会“run out of color”。
-- 天空太阳环来自艺术公式，不是物理大气或光源模型。
-- common 中保留旧版本注释，读代码时要区分旧实验和当前运行路径。
-
-## 二次复查记录
-
-这个条目适合放在“从 primitive 走向完整 SDF 场景”的桥梁位置。它的 `map` 很克制，只是 `min(tile, helix)`，但场景完整度来自相机路径、鱼眼投影、cubemap、AO、地面反射和天空光环。它能让读者看到：完整画面未必需要很多物体，关键是空间、材质和镜头组织。
-
-DNA helix 是很好的程序造型教材。两根圆柱本身很普通，真正的双螺旋来自“横截面随 y 高度旋转”；横杆再通过 y 方向重复切成一段段连接。这种写法可迁移到绳索、弹簧、柱状花纹、螺旋栏杆等结构。
-
-一次反射追踪也值得单独讲。地砖命中后用 `reflect(rd,sn)` 发出 `rtrace`，只追 48 步并把反射结果按 0.3 混入。它不是路径追踪，但能显著提高地面质感，是 raymarch 场景里性价比很高的“第二层可见性”。注释版源码让这些步骤相对清楚，适合做教学拆解。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照。难度 4，定位：进阶样本。
 
@@ -151,7 +130,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 - 第七阶段做一次反射开关对照：无反射、只环境反射、一次 `rtrace` 反射三版。说明少量反射就能显著增强地砖质感，但不等于完整全局光照。
 - 第八阶段保持注释友好。把 `tile -> helix -> map -> camera -> reflection` 每步写成可读注释版；记录材质不是真实 PBR，天空光环是艺术公式。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 推荐学习定位：这是从 SDF primitive 走向完整 raymarch 场景的桥梁样本，适合讲重复地砖、DNA helix、路径相机、AO、cubemap 和一次反射。
 - 前端分步建议：提供 `tile`、`helix`、`map=min(tile,helix)`、camera/fisheye、AO、cubemap、一次 `rtrace` 反射和天空光环的逐步开关。
@@ -159,7 +138,32 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 - 易混点说明：源码没有音频采样，天空光环是艺术公式，地砖随机色长期运行有异常；页面应把这些作为阅读注释保留。
 - 前端展示建议：做成“注释友好 SDF 场景拆解页”，用流程 stepper 逐层打开地砖、DNA、相机和反射。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 教学场景的 `map` 可以很简单，复杂度放在几个清楚的 primitive 函数里。
+- DNA/绳索/螺旋结构可用“横截面随高度旋转”的方式构造。
+- 反射不一定要递归多次，一次 `rtrace` 已能增强地面质感。
+- Cubemap 同时作为天空和反射源，可以让材质更统一。
+- 注释版 shader 很适合做知识库教材，因为每个公式意图较明确。
+
+### 局限
+
+- 地砖和 DNA 都是硬 SDF，缺少真实粗糙度、阴影层级和材质参数化。
+- 随机 tile 色会随坐标长期变化，作者也提到长时间运行会“run out of color”。
+- 天空太阳环来自艺术公式，不是物理大气或光源模型。
+- common 中保留旧版本注释，读代码时要区分旧实验和当前运行路径。
+
+### 二次复查记录
+
+这个条目适合放在“从 primitive 走向完整 SDF 场景”的桥梁位置。它的 `map` 很克制，只是 `min(tile, helix)`，但场景完整度来自相机路径、鱼眼投影、cubemap、AO、地面反射和天空光环。它能让读者看到：完整画面未必需要很多物体，关键是空间、材质和镜头组织。
+
+DNA helix 是很好的程序造型教材。两根圆柱本身很普通，真正的双螺旋来自“横截面随 y 高度旋转”；横杆再通过 y 方向重复切成一段段连接。这种写法可迁移到绳索、弹簧、柱状花纹、螺旋栏杆等结构。
+
+一次反射追踪也值得单独讲。地砖命中后用 `reflect(rd,sn)` 发出 `rtrace`，只追 48 步并把反射结果按 0.3 混入。它不是路径追踪，但能显著提高地面质感，是 raymarch 场景里性价比很高的“第二层可见性”。注释版源码让这些步骤相对清楚，适合做教学拆解。
+
+### 质量审计记录
 
 审计结论：这是注释友好的 SDF 地砖、DNA 双螺旋、路径相机和一次反射教学案例，源码没有明确统一许可证。它应放在 geometry.sdf-primitives-composition / commented raymarch scene 节点，而不是音频或复杂生物分类。
 

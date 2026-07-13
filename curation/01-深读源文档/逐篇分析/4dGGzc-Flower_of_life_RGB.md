@@ -11,7 +11,13 @@ render_sample:
 deep_status: reviewed_visual_and_code_hex_rgb_flower_pattern_deep
 ```
 
-## 视觉判断
+## 简介
+
+一个基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader。它把屏幕坐标旋转并转换为 cube hex 坐标，在多个周期 cell 中计算 hex 距离和中心距离的混合值，再送入正弦波形成花形/晶格纹样；RGB 三个通道用轻微不同的时间采样生成色差式彩边。画面像 Flower of Life、曼陀罗和光谱干涉的混合。
+
+在学习地图里，它适合作为“hex 坐标如何塑造二维图案”的入门案例，尤其适合和普通 square grid、polar coordinate 图案对比。
+
+## 视觉理解
 
 缩略图是高饱和 RGB 曼陀罗纹样：中心向外呈六角/三角对称，青、粉、黄、蓝色边缘互相错位，像花形、晶格和光谱干涉叠在一起。它并不是传统圆圈相交版的 Flower of Life，而是用 hex 坐标和波形函数生成的六角对称图案。
 
@@ -19,7 +25,9 @@ deep_status: reviewed_visual_and_code_hex_rgb_flower_pattern_deep
 
 它适合放在“2D 坐标系和对称纹样”章节。代码不长，函数命名清楚：`coordToHex`、`hexToCell`、`hexToFloat`、`calc` 基本就是从坐标到图案强度的完整流水线。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 `rotate` 是标准二维旋转。`coordToHex(coord, scale, angle)` 先旋转输入坐标，再把笛卡尔坐标转换为 cube hex 坐标 `(q,r,-q-r)`。这种坐标满足三个分量相加为 0，适合处理六边形格和三方向对称。
 
@@ -59,13 +67,7 @@ rgb[i] += pow(calc(tx, time2), 2.0);
 
 这个微小的 `displace=0.01` 让三个通道在时间上略微错开，形成彩色边缘和干涉感。
 
-## 重写简介
-
-一个基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader。它把屏幕坐标旋转并转换为 cube hex 坐标，在多个周期 cell 中计算 hex 距离和中心距离的混合值，再送入正弦波形成花形/晶格纹样；RGB 三个通道用轻微不同的时间采样生成色差式彩边。画面像 Flower of Life、曼陀罗和光谱干涉的混合。
-
-在学习地图里，它适合作为“hex 坐标如何塑造二维图案”的入门案例，尤其适合和普通 square grid、polar coordinate 图案对比。
-
-## 教学拆解
+### 教学拆解
 
 建议按五步读：
 
@@ -77,28 +79,7 @@ rgb[i] += pow(calc(tx, time2), 2.0);
 
 练习时可以先让三个 RGB 通道使用同一个 `time`，观察图案变成灰白；再把 `displace` 调大，观察色差增强；最后把 `gridSize` 或 `wave` 改小，观察六角结构如何变化。
 
-## 可复用技巧
-
-- cube hex 坐标适合生成六边形、三角、花形和晶格类图案。
-- 在不同距离度量之间插值，可以让图案在硬几何和柔和波纹之间变化。
-- RGB 通道轻微错时采样，是制造色差和光谱边缘的简单方法。
-- 多个 cell 周期叠加能让短代码图案避免单调重复。
-
-## 局限
-
-- 源码只有 `(c) 2016 xoihazard`，没有看到明确开放许可。
-- 这是视觉图案，不是严格的 Flower of Life 几何构造教程。
-- 色彩强烈且依赖 RGB 通道错位，复用到 UI 或低饱和场景需要重新调色。
-
-## 二次复查记录
-
-这条适合放在“hex 坐标与 RGB 通道错位”的图案章节。它的六向对称不是由圆规式圆形相交得到，而是由 cube hex 坐标系得到：`coordToHex()` 把旋转后的 2D 坐标转换成 `(q, r, -q-r)`，三个分量天然对应六角格的三组方向。后续所有距离、周期和波形都在这个 hex 空间里发生。
-
-`hexToCell()` 把无限 hex 空间按周期折回局部 cell，`hexToFloat()` 在 `absMax(hex)` 的硬六边形度量和 `1.0 - length(hex)/sqrt(3.0)` 的圆形衰减之间插值。`calc()` 循环三层 cell 周期，把不同尺度的 hex 距离送进正弦波。这个结构可以解释为“hex 度量 -> 周期折叠 -> 波形相位 -> 图案强度”。
-
-RGB 分离是画面鲜艳的关键。`mainImage` 对三个颜色通道分别调用 `calc(tx, time + i*displace)`，`displace=0.01` 很小，但足以让边缘出现青、粉、黄的错位光谱感。教学练习可以先把三通道时间统一，观察图案变成灰白；再逐步增大 `displace`，理解色差不是后处理滤镜，而是图案函数在不同时间采样的结果。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染。难度 1，定位：案例样本。
 
@@ -131,7 +112,30 @@ RGB 分离是画面鲜艳的关键。`mainImage` 对三个颜色通道分别调�
 - 做 RGB 错时采样对照。比较三通道同 time 灰度版、`displace=0.01` 原版、增大 displace、低饱和 UI 版本和后期 chromatic aberration 的区别。
 - 前端展示建议：提供 cube-hex coordinate visualizer、cell-folding/distance explorer、layered-calc toggles、RGB time-offset slider、coordinate-system comparison 和“hex 坐标曼陀罗非严格 Flower of Life 几何”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- cube hex 坐标适合生成六边形、三角、花形和晶格类图案。
+- 在不同距离度量之间插值，可以让图案在硬几何和柔和波纹之间变化。
+- RGB 通道轻微错时采样，是制造色差和光谱边缘的简单方法。
+- 多个 cell 周期叠加能让短代码图案避免单调重复。
+
+### 局限
+
+- 源码只有 `(c) 2016 xoihazard`，没有看到明确开放许可。
+- 这是视觉图案，不是严格的 Flower of Life 几何构造教程。
+- 色彩强烈且依赖 RGB 通道错位，复用到 UI 或低饱和场景需要重新调色。
+
+### 二次复查记录
+
+这条适合放在“hex 坐标与 RGB 通道错位”的图案章节。它的六向对称不是由圆规式圆形相交得到，而是由 cube hex 坐标系得到：`coordToHex()` 把旋转后的 2D 坐标转换成 `(q, r, -q-r)`，三个分量天然对应六角格的三组方向。后续所有距离、周期和波形都在这个 hex 空间里发生。
+
+`hexToCell()` 把无限 hex 空间按周期折回局部 cell，`hexToFloat()` 在 `absMax(hex)` 的硬六边形度量和 `1.0 - length(hex)/sqrt(3.0)` 的圆形衰减之间插值。`calc()` 循环三层 cell 周期，把不同尺度的 hex 距离送进正弦波。这个结构可以解释为“hex 度量 -> 周期折叠 -> 波形相位 -> 图案强度”。
+
+RGB 分离是画面鲜艳的关键。`mainImage` 对三个颜色通道分别调用 `calc(tx, time + i*displace)`，`displace=0.01` 很小，但足以让边缘出现青、粉、黄的错位光谱感。教学练习可以先把三通道时间统一，观察图案变成灰白；再逐步增大 `displace`，理解色差不是后处理滤镜，而是图案函数在不同时间采样的结果。
+
+### 质量审计记录
 
 审计结论：这是 cube hex 坐标、周期 cell 和 RGB 时间错位生成六向对称图案的案例，源码只见版权标记未见明确开放许可证。它应放在 foundation.shaping-2d / hex coordinate pattern 节点，而不是严格 Flower of Life 几何教程。
 

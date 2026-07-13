@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/Md2GDw-mpeg_artifacts.png
 deep_status: reviewed_code_local_preview_issue
 ```
 
-## 视觉判断
+## 简介
+
+一个视频故障后处理 shader。它用块级随机、通道错位、灰度/绿色污染和扫描线 mask，模拟 MPEG 压缩坏块和数字视频 glitch。
+
+## 视觉理解
 
 历史本地截图同样是黑底，原因是原作依赖视频输入 `iChannel0` 和噪声纹理 `iChannel1`，旧预览没有正常拿到视频帧。当前黑屏不代表算法失败；源码实际是视频 glitch / mpeg artifact 后处理，必须有非黑输入帧才能判断效果。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass。代码先按 16x16 像素划分 block，得到 `block` id，再用 `block/64` 加时间 seed 去噪声纹理中取随机值。多个 `fract(iTime*...)` 形成时间阈值，控制某些帧、某些块、某些扫描线是否触发故障。
 
@@ -22,31 +28,7 @@ deep_status: reviewed_code_local_preview_issue
 
 这种实现不是 MPEG 解码模拟，而是把最容易被人识别的压缩故障特征拆成块随机、通道偏移、亮度丢失和横向线条几类视觉规则。
 
-## 重写简介
-
-一个视频故障后处理 shader。它用块级随机、通道错位、灰度/绿色污染和扫描线 mask，模拟 MPEG 压缩坏块和数字视频 glitch。
-
-## 可复用技巧
-
-- 压缩伪影适合以编码块为单位做随机，而不是对每个像素独立随机。
-- RGB 通道采用不同 uv 偏移，可以低成本制造色散和画面撕裂。
-- 多个时间阈值叠加能让故障“偶发”，比持续噪声更像真实视频问题。
-
-## 局限
-
-- 历史本地视频输入未正常出图，截图无法验证最终视觉；前端展示时应同时保留输入帧和处理后输出。
-- 这是风格化故障，不模拟真实 MPEG 编码流程、运动补偿或量化误差。
-
-## 二次复查记录
-
-- 复查日期：2026-07-02
-- 学习定位：这是单 pass 视频 glitch recipe，运行前提是 `iChannel0` 有有效视频帧，`iChannel1` 有随机噪声纹理。
-- Pass / 输入：单 Image pass；`iChannel0` 是 `.ogv` video，`iChannel1` 是噪声/随机 texture。没有 sound、volume 或 mesh/model 资源。
-- 源码确认：按 16x16 block 取 `uv_noise`，用 `fract(iTime*1236.0453)` 和 `fract(iTime*2236.0453)` 生成块/线故障阈值；触发后分别偏移 `uv_r/uv_g/uv_b`，再做灰度丢失、绿色线污染和 RGB scanline mask。
-- 预览判断：黑屏说明视频帧没有上传或初始帧为空；shader 本身没有复杂依赖，补图时先确认 `iChannel0` 的 video frame 是否非黑。
-- 展示建议：视频类样本需要保存一帧输入预览和一张处理后输出，方便前端区分“视频资源缺失”和“后处理效果失败”。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM。难度 2，定位：核心样本。
 
@@ -71,7 +53,7 @@ deep_status: reviewed_code_local_preview_issue
 - 第七阶段与其他 glitch 对照。和 Video Glitch、Distorted TV、VCR distortion、CRT shader 分开比较：本例偏块级数字压缩坏块，不是模拟电路噪声、磁带畸变或 CRT 显示器模型。
 - 第八阶段写边界。这个效果是风格化 glitch recipe，不是真实 MPEG DCT、运动补偿、量化矩阵、码率控制或解码错误模拟；源码没有明确统一许可证，公开复用需谨慎。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 这篇应作为视频 glitch / MPEG 坏块风格化案例。前端第一屏必须同时显示输入帧、噪声纹理状态、处理后输出和资源告警，避免把视频缺帧造成的黑屏误判成算法失败。
 - 算法拆解应从 16x16 block 开始：block id、随机触发 mask、时间阈值、RGB 通道偏移、灰度丢失、绿色污染、scanline mask。每个故障规则都要有开关和单独输出图。
@@ -79,7 +61,29 @@ deep_status: reviewed_code_local_preview_issue
 - 视频素材测试很重要：静态图、低对比视频、人脸、快速运动、字幕和高对比测试图会呈现不同的坏块语义。前端可提供输入素材槽，显示故障尺度与分辨率关系。
 - 前端展示建议：做成“MPEG glitch 后处理实验台”，包含输入/输出对照、block mask、RGB offset、污染规则、block size 扫描、视频资源状态和与 VCR/CRT/TV glitch 的对照。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 压缩伪影适合以编码块为单位做随机，而不是对每个像素独立随机。
+- RGB 通道采用不同 uv 偏移，可以低成本制造色散和画面撕裂。
+- 多个时间阈值叠加能让故障“偶发”，比持续噪声更像真实视频问题。
+
+### 局限
+
+- 历史本地视频输入未正常出图，截图无法验证最终视觉；前端展示时应同时保留输入帧和处理后输出。
+- 这是风格化故障，不模拟真实 MPEG 编码流程、运动补偿或量化误差。
+
+### 二次复查记录
+
+- 复查日期：2026-07-02
+- 学习定位：这是单 pass 视频 glitch recipe，运行前提是 `iChannel0` 有有效视频帧，`iChannel1` 有随机噪声纹理。
+- Pass / 输入：单 Image pass；`iChannel0` 是 `.ogv` video，`iChannel1` 是噪声/随机 texture。没有 sound、volume 或 mesh/model 资源。
+- 源码确认：按 16x16 block 取 `uv_noise`，用 `fract(iTime*1236.0453)` 和 `fract(iTime*2236.0453)` 生成块/线故障阈值；触发后分别偏移 `uv_r/uv_g/uv_b`，再做灰度丢失、绿色线污染和 RGB scanline mask。
+- 预览判断：黑屏说明视频帧没有上传或初始帧为空；shader 本身没有复杂依赖，补图时先确认 `iChannel0` 的 video frame 是否非黑。
+- 展示建议：视频类样本需要保存一帧输入预览和一张处理后输出，方便前端区分“视频资源缺失”和“后处理效果失败”。
+
+### 质量审计记录
 
 审计结论：这是一个单 pass 视频 glitch/mpeg artifact 风格化后处理，依赖 video 输入和噪声纹理。它不是 MPEG 编码流程模拟，而是提取“块错误、通道错位、扫描线、绿色污染、灰度丢失”等视觉特征重新组合。
 

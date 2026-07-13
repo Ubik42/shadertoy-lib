@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+Warp Speed 2 是一个单 pass 短代码 warp/starfield shader。它沿视线做约百步深度采样，在每个采样点用 `abs(p * 2.04) / dot(p,p) - .9` 一类混沌 folding 生成密度，再累积亮度和颜色形成高速星云隧道。metadata 中的 musicstream 没有被源码采样，画面主线是时间驱动的 folding 体积感。
+
+## 视觉理解
 
 这是一个超短代码 warp/starfield 折叠体积案例，视觉由外层深度采样和内层混沌 folding 累积出高速星云隧道。它适合作为 compact folding starfield 模板学习，不是音频响应、真实星点模拟或 SDF 场景。
 
@@ -19,7 +23,9 @@ deep_status: reviewed_visual_and_code
 
 原始描述线索：Warp Speed 2 Fork of:- https://www.shadertoy.com/view/Msl3WH I had another look at an old shader.
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构初判为 single image pass，复杂度为 medium。
 
@@ -44,43 +50,7 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 0:musicstream https://soundcloud.com/jeanmicheljarre/zero-gravity-album-version-preview | - |
 
-## 重写简介
-
-Warp Speed 2 是一个单 pass 短代码 warp/starfield shader。它沿视线做约百步深度采样，在每个采样点用 `abs(p * 2.04) / dot(p,p) - .9` 一类混沌 folding 生成密度，再累积亮度和颜色形成高速星云隧道。metadata 中的 musicstream 没有被源码采样，画面主线是时间驱动的 folding 体积感。
-
-## 可复用技巧
-
-- 用“外层深度采样 + 内层 folding 迭代”可以在很短代码里生成体积星云/隧道感。
-- `fract(p.z)` 一类深度循环能制造无限前进感，适合 warp speed、隧道和短代码空间飞行。
-- 把亮度累积和 `tanh` / gamma 压缩结合，能让高密度短代码效果不至于整体过曝。
-- metadata 中的 musicstream 未参与源码采样；要做音乐版应显式把 FFT 接入速度、增益或颜色。
-
-## 局限
-
-- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
-
-## 二次复查记录
-
-复查日期：2026-07-03
-
-这是 David Hoskins 风格的紧凑 warp/starfield shader，核心是沿视线方向累计混沌 folding 体积感。metadata 里虽然有 `musicstream`，源码没有任何音频采样，也没有使用 `iChannel0`，因此不应归为音频响应。
-
-源码关键路径：
-
-- 单 Image pass，代码非常短，没有外部纹理依赖。
-- `uv` 从屏幕坐标归一化到 `[-1,1]`，`time=(iTime-2.0)*58.0` 提供高速前进感。
-- `init` 是随时间变化的三维起点，z 分量随时间线性推进。
-- 外层循环 100 次沿 `s` 累积采样点：`p = init + s * vec3(uv, 0.05)`，再对 `p.z` 取 `fract()` 形成循环深度。
-- 内层循环 10 次执行 `p = abs(p * 2.04) / dot(p, p) - .9`，这是画面复杂星云/隧道纹理的混沌 folding 来源。
-- 每一步用 `pow(dot(p,p), .7)` 累计亮度 `v`，再按深度 `s` 混合颜色，最后 `tanh(col)` 做压缩。
-
-可学习点：
-
-- 适合学习超短代码的高速星际隧道：没有 raymarch SDF，也没有真实星点列表，而是 folding 迭代生成密度。
-- 外层“深度采样”与内层“混沌折叠”分工清晰，可作为 compact shader 结构模板。
-- 如果要做音乐版，可以后续把 `time` 或颜色增益接到音频 FFT；原始源码本身并未这样做。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制。难度 2，定位：案例样本。
 
@@ -107,7 +77,41 @@ Warp Speed 2 是一个单 pass 短代码 warp/starfield shader。它沿视线做
 - 做 musicstream 事实卡。metadata musicstream、源码未采样 iChannel、可选新增 FFT 驱动速度/亮度/颜色三版对照，避免误归音频响应。
 - 前端展示建议：提供 folding-tunnel stepper、depth-sample scrubber、parameter sensitivity table、exposure/tanh graph、starfield-vs-folding compare 和“compact folding tunnel 非真实星点/非原生音频响应”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用“外层深度采样 + 内层 folding 迭代”可以在很短代码里生成体积星云/隧道感。
+- `fract(p.z)` 一类深度循环能制造无限前进感，适合 warp speed、隧道和短代码空间飞行。
+- 把亮度累积和 `tanh` / gamma 压缩结合，能让高密度短代码效果不至于整体过曝。
+- metadata 中的 musicstream 未参与源码采样；要做音乐版应显式把 FFT 接入速度、增益或颜色。
+
+### 局限
+
+- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
+
+### 二次复查记录
+
+复查日期：2026-07-03
+
+这是 David Hoskins 风格的紧凑 warp/starfield shader，核心是沿视线方向累计混沌 folding 体积感。metadata 里虽然有 `musicstream`，源码没有任何音频采样，也没有使用 `iChannel0`，因此不应归为音频响应。
+
+源码关键路径：
+
+- 单 Image pass，代码非常短，没有外部纹理依赖。
+- `uv` 从屏幕坐标归一化到 `[-1,1]`，`time=(iTime-2.0)*58.0` 提供高速前进感。
+- `init` 是随时间变化的三维起点，z 分量随时间线性推进。
+- 外层循环 100 次沿 `s` 累积采样点：`p = init + s * vec3(uv, 0.05)`，再对 `p.z` 取 `fract()` 形成循环深度。
+- 内层循环 10 次执行 `p = abs(p * 2.04) / dot(p, p) - .9`，这是画面复杂星云/隧道纹理的混沌 folding 来源。
+- 每一步用 `pow(dot(p,p), .7)` 累计亮度 `v`，再按深度 `s` 混合颜色，最后 `tanh(col)` 做压缩。
+
+可学习点：
+
+- 适合学习超短代码的高速星际隧道：没有 raymarch SDF，也没有真实星点列表，而是 folding 迭代生成密度。
+- 外层“深度采样”与内层“混沌折叠”分工清晰，可作为 compact shader 结构模板。
+- 如果要做音乐版，可以后续把 `time` 或颜色增益接到音频 FFT；原始源码本身并未这样做。
+
+### 质量审计记录
 
 审计结论：这是超短代码 warp/starfield 折叠体积案例，源码没有明确统一许可证。它应放在 natural.space-planet-nebula / compact folding starfield 节点，而不是音频响应或真实星点模拟。
 

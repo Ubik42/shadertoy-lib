@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_texture_input
 ```
 
-## 视觉判断
+## 简介
+
+Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF raymarch 出晶体水滴，通过 cubemap 做环境折射/反射，再把深度交给后处理 pass 生成锐化、景深、bokeh、色差、畸变和胶片颗粒。知识库中适合作为“液态玻璃/透明液滴”“DOF bokeh 后处理”“cinematic optical shader”的参考。
+
+## 视觉理解
 
 本地缩略图是电影画幅中的透明晶体液滴：前景大水滴折射出环境，远处多个小液滴被景深虚化，画面带蓝冷色调、色差、暗角和黑边。它应归入 refractive droplets、metaball raymarching、DOF/bokeh postprocess、chromatic aberration，而不是太空或火焰。
 
@@ -19,7 +23,9 @@ deep_status: reviewed_visual_and_code_texture_input
 
 原始描述线索提到 UE4 Protostar demo、Virgill 的 Liquid Carbon、鼠标相机和 Pulfrich effect，说明它是光学/后处理导向的多 pass 演示。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构为 Buffer A + Buffer B + Image，复杂度为 medium。A 负责 raymarch 透明液滴并输出颜色+深度，B 根据深度做锐化和 bokeh DOF，Image 做桶形畸变、色差、胶片颗粒、gamma 和暗角。
 
@@ -55,39 +61,13 @@ Pass 结构如下：
 - `image.glsl` 对 Buffer B 做 barrel distortion 和 chromatic aberration，RGB 分别偏移采样，再叠加 film grain、gamma、vignette 和可选 FPS 数字。
 - 画幅裁切通过 `cas` 判断实现，避免 DOF/色差采样污染黑边。
 
-## 重写简介
-
-Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF raymarch 出晶体水滴，通过 cubemap 做环境折射/反射，再把深度交给后处理 pass 生成锐化、景深、bokeh、色差、畸变和胶片颗粒。知识库中适合作为“液态玻璃/透明液滴”“DOF bokeh 后处理”“cinematic optical shader”的参考。
-
-## 可复用技巧
-
-- 主形体和多个小球用 smooth min 组合，可以快速生成液滴聚合/晶体泡泡质感。
-- 透明材质不一定要完整路径追踪；用环境 cubemap + 反射/折射混合 + 内部吸收 mask 就能得到强烈光学感。
-- 第一 pass 输出 depth，第二 pass 用 depth mask 做 DOF，是 Shadertoy 多 pass 后处理的清晰模板。
-- Golden angle spiral bokeh 适合有限采样下做柔和散景。
-- 色差、桶形畸变、胶片颗粒和 letterbox 对“电影镜头”观感贡献很大，应作为整体设计的一部分。
-
-## 局限
-
-- 环境折射依赖 cubemap 输入，换环境会显著改变液滴视觉。
-- DOF pass 有 80 次 bokeh 采样，分辨率高时成本不低。
-- 光学是近似方案，没有真实多次折射、焦散或厚玻璃能量守恒。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 用本地 viewer 验证鼠标控制相机和 Pulfrich/景深观感。
 - 可把 A/B/Image 三段整理成“液滴渲染 -> DOF -> 电影化后处理”的流程图。
 - 若用户要求“液态玻璃”，这条可以作为透明液滴/折射材质的重要参考。
 
-## 二次复查记录
-
-这条是“液态玻璃/透明液滴”方向里非常完整的多 pass 样本。Buffer A 负责真实主体：`map` 以一个主球为基础，用 12 个移动小球和 `smin` 拼成 metaball 液滴群，再叠加微小 sine 扰动让表面不完全光滑。raymarch 命中后，`calcNormal` 给法线，`env` 从 cubemap 取环境，反射 `rl` 与折射 `rr` 通过内部步进得到的吸收 mask 混合，第四通道写入深度。这个 pass 可以独立当作“透明液滴近似渲染”的模板。
-
-Buffer B 是景深/锐化层。`sharpen` 先增强主体边缘，`depthToMask` 把 Buffer A 的深度转成 DOF 半径，`bokeh` 用 80 次 golden angle spiral 采样扩散高光，并用 alpha 记录深度差异造成的散景强度。Image pass 再做镜头语言：`barrelDistortion`、RGB 分离采样形成色差，`filmGrainColor` 加胶片颗粒，letterbox/crop 避免边缘污染。这种分工非常适合教学“主体渲染和镜头后处理不要混在一个函数里”。
-
-它的独特亮点是把近似透明材质做成完整镜头结果，而不是只停留在折射球。学习者可以从它拆出三套可复用模块：metaball 液滴形体、cubemap 环境反射/折射、depth-aware bokeh 后处理。客观边界也要写清：它不是物理正确玻璃，没有焦散、没有严格能量守恒，液滴内部折射是有限步进近似；cubemap 质量和 DOF 采样成本会强烈影响观感。作为“液态玻璃”参考时，它适合提供材质和镜头味道，不适合宣称能真实模拟复杂光学。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
 
@@ -109,7 +89,31 @@ Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF 
 - 第五阶段逐层打开 Image pass 镜头效果。单独测试 barrel distortion、RGB 色差、film grain、letterbox、gamma 和暗角，记录每个镜头层对“液态玻璃电影感”的贡献，避免把主体材质和镜头包装混在一起解释。
 - 最后写清边界：它是 cubemap 环境近似、有限内部吸收和 depth-aware bokeh 组合出的透明液滴，不是物理正确玻璃，没有真实焦散、多次能量守恒或完整折射路径追踪。适合做液态玻璃参考和多 pass 光学教学。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 主形体和多个小球用 smooth min 组合，可以快速生成液滴聚合/晶体泡泡质感。
+- 透明材质不一定要完整路径追踪；用环境 cubemap + 反射/折射混合 + 内部吸收 mask 就能得到强烈光学感。
+- 第一 pass 输出 depth，第二 pass 用 depth mask 做 DOF，是 Shadertoy 多 pass 后处理的清晰模板。
+- Golden angle spiral bokeh 适合有限采样下做柔和散景。
+- 色差、桶形畸变、胶片颗粒和 letterbox 对“电影镜头”观感贡献很大，应作为整体设计的一部分。
+
+### 局限
+
+- 环境折射依赖 cubemap 输入，换环境会显著改变液滴视觉。
+- DOF pass 有 80 次 bokeh 采样，分辨率高时成本不低。
+- 光学是近似方案，没有真实多次折射、焦散或厚玻璃能量守恒。
+
+### 二次复查记录
+
+这条是“液态玻璃/透明液滴”方向里非常完整的多 pass 样本。Buffer A 负责真实主体：`map` 以一个主球为基础，用 12 个移动小球和 `smin` 拼成 metaball 液滴群，再叠加微小 sine 扰动让表面不完全光滑。raymarch 命中后，`calcNormal` 给法线，`env` 从 cubemap 取环境，反射 `rl` 与折射 `rr` 通过内部步进得到的吸收 mask 混合，第四通道写入深度。这个 pass 可以独立当作“透明液滴近似渲染”的模板。
+
+Buffer B 是景深/锐化层。`sharpen` 先增强主体边缘，`depthToMask` 把 Buffer A 的深度转成 DOF 半径，`bokeh` 用 80 次 golden angle spiral 采样扩散高光，并用 alpha 记录深度差异造成的散景强度。Image pass 再做镜头语言：`barrelDistortion`、RGB 分离采样形成色差，`filmGrainColor` 加胶片颗粒，letterbox/crop 避免边缘污染。这种分工非常适合教学“主体渲染和镜头后处理不要混在一个函数里”。
+
+它的独特亮点是把近似透明材质做成完整镜头结果，而不是只停留在折射球。学习者可以从它拆出三套可复用模块：metaball 液滴形体、cubemap 环境反射/折射、depth-aware bokeh 后处理。客观边界也要写清：它不是物理正确玻璃，没有焦散、没有严格能量守恒，液滴内部折射是有限步进近似；cubemap 质量和 DOF 采样成本会强烈影响观感。作为“液态玻璃”参考时，它适合提供材质和镜头味道，不适合宣称能真实模拟复杂光学。
+
+### 质量审计记录
 
 审计结论：这是透明液滴/metaball、cubemap 环境折反射、depth-aware bokeh 和电影镜头后处理的多 pass 案例，源码没有明确统一许可证。它应作为“液态玻璃/透明液滴”方向的重要参考。
 

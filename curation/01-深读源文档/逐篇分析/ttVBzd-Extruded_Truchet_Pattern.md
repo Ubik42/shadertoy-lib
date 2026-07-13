@@ -11,13 +11,19 @@ render_sample: artifacts/render-samples/ttVBzd-Extruded_Truchet_Pattern.png
 deep_status: reviewed_visual_and_code_sdf_truchet
 ```
 
-## 视觉判断
+## 简介
+
+挤出式 Truchet SDF shader。它把 square-grid blobby Truchet 的 2D 距离场通过 `opExtrusion` 转成有厚度的 3D 结构，再用 raymarch、AO、软阴影、描边和分层配色渲染成插画式瓷砖图案。
+
+## 视觉理解
 
 本地截图是一个斜视角的挤出 Truchet 瓷砖图案：蓝色网格地板上铺着白色圆润管线、金色岛状块和圆形标记点，黑色描边强化了卡通/插画感。它看起来像 2D Truchet 图案被压出厚度后再做 raymarch 光照，而不是普通平面贴图。
 
 原始描述是 basic extruded square grid-based blobby Truchet pattern，源码注释也强调它从几行 2D blobby Truchet 扩展到真实 3D visual。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 这是 single image pass。核心是先定义 2D Truchet SDF，再用 extrusion 转成 3D SDF，最后用 raymarch、AO、soft shadow 和 toon-like coloring 渲染。
 
@@ -39,39 +45,13 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | 0:4dfGRr |
 
-## 重写简介
-
-挤出式 Truchet SDF shader。它把 square-grid blobby Truchet 的 2D 距离场通过 `opExtrusion` 转成有厚度的 3D 结构，再用 raymarch、AO、软阴影、描边和分层配色渲染成插画式瓷砖图案。
-
-## 可复用技巧
-
-- 复杂 3D 装饰图案可以从 2D SDF 开始，先得到稳定局部距离，再统一挤出。
-- `opExtrusion` 是把 logo、花纹、tile、字形转成 3D relief 的常用桥接函数。
-- 对象 id 或距离分层对 Truchet 很重要，否则顶面、侧边、地板和标记点会混在一起。
-- toon-like 描边可用距离场边缘和光照边界叠加实现，不必单独做后处理 pass。
-
-## 局限
-
-- 本地源码没有明显许可声明，复用前需要回到原始页面确认授权。
-- 它是特定 square-grid Truchet，不是通用 SVG/字体挤出器。
-- 圆润厚度、描边和配色大量依赖 magic numbers，换图案后需要重新调。
-- 自动截图只验证默认视角，未检查动画周期中的旋转变化。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 和 `Truchet + Kaleidoscope FTW`、`Dual 3D Truchet Tiles`、`Weaved 3D Truchet` 做 Truchet 专题。
 - 抽出 2D-SDF-to-extrusion 最小模板，用于 UI 图标、装饰纹样和 logo relief。
 - 对比平面 Truchet 与挤出 Truchet 的可读性差异。
 
-## 二次复查记录
-
-从学习路径看，这条应放在“2D 距离场如何进入 3D 渲染”的节点，而不是只归到 Truchet 图案。它的核心价值是把 `dist(vec2)`/`tr(vec2)` 里已经很清楚的平面 blobby tile 转成 `m(vec3)` 里的可 raymarch 体积：先让图案在 2D 中闭合、可重复、可随机旋转，再用 `opExtrusion` 负责厚度、倒角和上下表面的过渡。这样学习者能看到一个重要范式：许多复杂 3D 装饰并不是从 3D 建模开始，而是从稳定的 2D SDF 语言开始。
-
-实现上，`hash21` 决定格子内的方向变化，`tr` 把局部 tile 组织成圆弧、圆点和边界，`m` 再把它和背板、灯点等对象放进同一距离场。raymarch 命中后并没有追求物理写实，而是用 `nr`、`calcAO`、`softShadow` 加上对象 id/距离分层做插画式上色。它的亮点在“工程取舍”：距离场负责形状和遮挡，颜色负责可读性，软阴影和 AO 负责厚度感，不把所有视觉任务都塞进几何函数。
-
-和纯平面的 Truchet shader 相比，它更适合教学“花纹 relief”的构建方法；和大型三维 Truchet 迷宫相比，它又更容易拆成最小模板。可以把它迁移到 logo、图标、地砖、UI 装饰纹样：替换 2D SDF，保留 extrusion、法线、AO、边缘高光和描边结构即可。需要提醒的是，它不是通用字体/SVG 挤出器，局部比例和 magic numbers 与当前 square-grid pattern 绑定较深，换图案时要重新校准倒角、厚度和分层阈值。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染。难度 3，定位：核心样本。
 
@@ -98,7 +78,31 @@ Pass 结构如下：
 - 做迁移卡片。用 logo、字形、UI 图标、地砖四类替换 2D SDF，列出需要重新调的厚度、倒角、AO 半径、描边宽度和颜色阈值。
 - 前端展示建议：提供 2D SDF、extrusion cross-section、object-id layers、lighting-only、toon material 和 migration demo，作为 relief 模板教学页。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 复杂 3D 装饰图案可以从 2D SDF 开始，先得到稳定局部距离，再统一挤出。
+- `opExtrusion` 是把 logo、花纹、tile、字形转成 3D relief 的常用桥接函数。
+- 对象 id 或距离分层对 Truchet 很重要，否则顶面、侧边、地板和标记点会混在一起。
+- toon-like 描边可用距离场边缘和光照边界叠加实现，不必单独做后处理 pass。
+
+### 局限
+
+- 本地源码没有明显许可声明，复用前需要回到原始页面确认授权。
+- 它是特定 square-grid Truchet，不是通用 SVG/字体挤出器。
+- 圆润厚度、描边和配色大量依赖 magic numbers，换图案后需要重新调。
+- 自动截图只验证默认视角，未检查动画周期中的旋转变化。
+
+### 二次复查记录
+
+从学习路径看，这条应放在“2D 距离场如何进入 3D 渲染”的节点，而不是只归到 Truchet 图案。它的核心价值是把 `dist(vec2)`/`tr(vec2)` 里已经很清楚的平面 blobby tile 转成 `m(vec3)` 里的可 raymarch 体积：先让图案在 2D 中闭合、可重复、可随机旋转，再用 `opExtrusion` 负责厚度、倒角和上下表面的过渡。这样学习者能看到一个重要范式：许多复杂 3D 装饰并不是从 3D 建模开始，而是从稳定的 2D SDF 语言开始。
+
+实现上，`hash21` 决定格子内的方向变化，`tr` 把局部 tile 组织成圆弧、圆点和边界，`m` 再把它和背板、灯点等对象放进同一距离场。raymarch 命中后并没有追求物理写实，而是用 `nr`、`calcAO`、`softShadow` 加上对象 id/距离分层做插画式上色。它的亮点在“工程取舍”：距离场负责形状和遮挡，颜色负责可读性，软阴影和 AO 负责厚度感，不把所有视觉任务都塞进几何函数。
+
+和纯平面的 Truchet shader 相比，它更适合教学“花纹 relief”的构建方法；和大型三维 Truchet 迷宫相比，它又更容易拆成最小模板。可以把它迁移到 logo、图标、地砖、UI 装饰纹样：替换 2D SDF，保留 extrusion、法线、AO、边缘高光和描边结构即可。需要提醒的是，它不是通用字体/SVG 挤出器，局部比例和 magic numbers 与当前 square-grid pattern 绑定较深，换图案时要重新校准倒角、厚度和分层阈值。
+
+### 质量审计记录
 
 审计结论：这是 2D blobby Truchet 距离场挤出为 3D relief 的教学案例，源码没有明确统一许可证。它应放在“2D SDF 进入 3D 渲染”的节点，而不只是 Truchet 图案分类。
 

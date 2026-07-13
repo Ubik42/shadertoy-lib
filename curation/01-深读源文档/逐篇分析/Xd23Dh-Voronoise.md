@@ -10,51 +10,29 @@ render_sample: artifacts/render-samples/Xd23Dh-Voronoise.png
 deep_status: reviewed_visual_and_code_mit_voronoise_noise_family_quality
 ```
 
-## 视觉判断
+## 简介
+
+一个 Voronoi 与噪声之间的连续泛化函数。它对邻近网格 feature point 的随机值按距离加权平均，并用两个参数控制点的抖动程度和距离权重尖锐度，从而在细胞噪声、平滑噪声和 Voronoi 感之间过渡。
+
+## 视觉理解
 
 截图是灰度软细胞噪声。它不像硬边 Voronoi，也不像普通 Perlin，画面是模糊的块状细胞、暗洞和柔软过渡的混合。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass，是 IQ 对 cell noise、Perlin noise、Voronoi 的泛化演示。`hash3` 给每个网格点生成二维偏移和一个随机值。`voronoise(p,u,v)` 会遍历当前格子周围 5x5 邻域，计算 jittered feature point 到采样点的距离，并用一个随 `v` 变化的幂权重 `k` 做加权平均。
 
 参数 `u` 控制 feature point 在格子内的偏移量，从规则格到强随机；参数 `v` 控制权重尖锐程度，从接近 cell/Voronoi 到更平滑的噪声。`mainImage` 默认让两个参数随时间变化，鼠标按下时可手动控制。
 
-## 重写简介
-
-一个 Voronoi 与噪声之间的连续泛化函数。它对邻近网格 feature point 的随机值按距离加权平均，并用两个参数控制点的抖动程度和距离权重尖锐度，从而在细胞噪声、平滑噪声和 Voronoi 感之间过渡。
-
-## 可复用技巧
-
-- 遍历邻域 feature point 后不只取最近点，也可以按距离权重平均随机值。
-- `u` 控制点位 jitter，`v` 控制权重 sharpness，是很干净的噪声参数化方式。
-- 鼠标映射参数空间适合做程序纹理教学/调参界面。
-
-## 局限
-
-- 这是基础噪声函数演示，没有场景或材质语义。
-- 5x5 邻域比简单 value noise 或 classic Voronoi 更贵。
-- 输出是单通道灰度，实际美术使用还需要调色、域扭曲或分层。
-
-## 二次复查记录
-
-这篇适合放在“程序噪声谱系 / Voronoi 与 Perlin 的中间态”章节。它的核心不是画出某种材质，而是提供一个参数化观点：cell noise、Perlin-like noise、Voronoi 都可以看成同一个邻域特征点加权函数的不同参数端点。
-
-`hash3()` 给每个整数格点生成三维随机值，其中 `xy` 是 feature point 在 cell 内的偏移，`z` 是该点携带的随机标量。`voronoise(p,u,v)` 遍历 5x5 邻域，计算 jittered feature point 到当前采样点的距离，然后按距离权重累加 `o.z`，最后返回 `a.x/a.y`。
-
-两个参数很清晰。`u` 乘在 feature point 偏移上，`u=0` 时点固定在格点，`u=1` 时变成随机 Voronoi 点；`v` 通过 `k = 1 + 63*pow(1-v,6)` 控制权重尖锐程度，低 v 更接近硬 cell，高 v 更平滑。作者注释里给出的关系可以作为手册公式：cellnoise = pattern(0,0)，perlin = pattern(0,1)，voronoi = pattern(1,0)，voronoise = pattern(1,1)。
-
-这篇应和 `Voronoi - distances` 区分。`Voronoi - distances` 解决 cell 边界距离和等距线的几何问题；`Voronoise` 解决“如何把 feature point 的随机值连续混合成噪声”的纹理问题。二者都扫邻域，但目的不同。
-
-复用时要记住它比较贵：5x5 邻域共 25 个 feature point，每个点有 smoothstep、pow 和加权。适合作为高质量基础纹理或教学参数空间，不适合作为每像素多层高频实时噪声的唯一方案。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 可补“cellnoise / perlin-like / voronoi / voronoise”四象限图。
 - 许可证为 MIT，复用说明里保留版权声明。
 - 与 `Voronoi - distances` 和 `Perspex Web Lattice` 做概念对照。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制。难度 2，定位：教程样本。
 
@@ -79,7 +57,33 @@ deep_status: reviewed_visual_and_code_mit_voronoise_noise_family_quality
 - 第七阶段做材质化实验。在基础函数外加调色、阈值、域扭曲、少量 fBM 或 normal 估计，分别生成岩石、皮肤、泡沫、细胞组织四类预览；记录哪些外观来自 Voronoise 本体，哪些来自后续映射。
 - 最后把它和 `Voronoi - distances` 并列教学：那篇讲距离、边界和 cell 几何，本篇讲 feature point 随机值如何通过距离权重混合成连续纹理。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 遍历邻域 feature point 后不只取最近点，也可以按距离权重平均随机值。
+- `u` 控制点位 jitter，`v` 控制权重 sharpness，是很干净的噪声参数化方式。
+- 鼠标映射参数空间适合做程序纹理教学/调参界面。
+
+### 局限
+
+- 这是基础噪声函数演示，没有场景或材质语义。
+- 5x5 邻域比简单 value noise 或 classic Voronoi 更贵。
+- 输出是单通道灰度，实际美术使用还需要调色、域扭曲或分层。
+
+### 二次复查记录
+
+这篇适合放在“程序噪声谱系 / Voronoi 与 Perlin 的中间态”章节。它的核心不是画出某种材质，而是提供一个参数化观点：cell noise、Perlin-like noise、Voronoi 都可以看成同一个邻域特征点加权函数的不同参数端点。
+
+`hash3()` 给每个整数格点生成三维随机值，其中 `xy` 是 feature point 在 cell 内的偏移，`z` 是该点携带的随机标量。`voronoise(p,u,v)` 遍历 5x5 邻域，计算 jittered feature point 到当前采样点的距离，然后按距离权重累加 `o.z`，最后返回 `a.x/a.y`。
+
+两个参数很清晰。`u` 乘在 feature point 偏移上，`u=0` 时点固定在格点，`u=1` 时变成随机 Voronoi 点；`v` 通过 `k = 1 + 63*pow(1-v,6)` 控制权重尖锐程度，低 v 更接近硬 cell，高 v 更平滑。作者注释里给出的关系可以作为手册公式：cellnoise = pattern(0,0)，perlin = pattern(0,1)，voronoi = pattern(1,0)，voronoise = pattern(1,1)。
+
+这篇应和 `Voronoi - distances` 区分。`Voronoi - distances` 解决 cell 边界距离和等距线的几何问题；`Voronoise` 解决“如何把 feature point 的随机值连续混合成噪声”的纹理问题。二者都扫邻域，但目的不同。
+
+复用时要记住它比较贵：5x5 邻域共 25 个 feature point，每个点有 smoothstep、pow 和加权。适合作为高质量基础纹理或教学参数空间，不适合作为每像素多层高频实时噪声的唯一方案。
+
+### 质量审计记录
 
 这篇的学习定位应明确为“程序噪声谱系”，不是材质、场景或特效成品。画面只是灰度噪声预览，真正的知识点是把 feature point 的抖动幅度和距离权重尖锐度参数化，从而在 cell noise、Perlin-like smooth noise、Voronoi 和 Voronoise 之间连续过渡。
 

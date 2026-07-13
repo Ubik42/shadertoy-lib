@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_orbital_atmosphere_camera_paths
 ```
 
-## 视觉判断
+## 简介
+
+Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地球、大气层、云层、太阳/月球遮挡和 8 条慢速镜头路径放进同一套空间尺度里，通过 Rayleigh/Mie 相位函数、云层贴图和 Kepler 轨道相机营造近地轨道电影感。
+
+## 视觉理解
 
 这是一个单 Image pass 的近地轨道飞行与大气渲染 shader，画面重点是地球曲率、云层、晨昏线、月球遮挡和慢速轨道镜头。学习上应归入“行星大气 / 云层贴图 / 轨道相机 / 键盘快进交互”，不是抽象太空纹理或分形图案。
 
@@ -19,7 +23,9 @@ deep_status: reviewed_visual_and_code_orbital_atmosphere_camera_paths
 
 原始描述线索：Mouse to look around. The camera switches every 30 seconds, there are currently 8 different paths. It is meant to be slow pace / viewed at normal speed, but right arrow lets you fast forward.
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构初判为 single image pass，复杂度为 high。
 
@@ -44,32 +50,7 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 1:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg<br>0:keyboard /presets/tex00.jpg | 0:4dfGRr |
 
-## 重写简介
-
-Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地球、大气层、云层、太阳/月球遮挡和 8 条慢速镜头路径放进同一套空间尺度里，通过 Rayleigh/Mie 相位函数、云层贴图和 Kepler 轨道相机营造近地轨道电影感。
-
-## 可复用技巧
-
-- 用解析球体交点、大气层高度和云层高度组织行星级空间尺度。
-- 把 Rayleigh/Mie 相位函数、地影/月影和云影拆开，分别控制蓝边大气、日辉和云层遮挡。
-- 用 Kepler orbit 和手写 look-at path 生成慢速轨道镜头，比自由相机更适合展示大尺度景观。
-- 用键盘快进只改变时间推进，不破坏慢速镜头本身的构图节奏。
-- 单 Image pass brute force 可以保留清晰结构，但如果工程化应考虑把大气或云层缓存到 buffer。
-
-## 局限
-
-- 源码体量较大，教学阅读应按场景层、状态层、材质层和后处理分段，不适合从 `mainImage` 线性阅读。
-
-## 二次复查记录
-
-复查日期：2026-07-03
-
-- 结构确认：这是单 Image pass 的地球轨道飞行/大气渲染 shader。它主要依赖 keyboard 和一张噪声/云纹理，不需要 buffer feedback。
-- 关键实现：代码把地球半径、月球、太阳方向、大气层、云层高度和云影都放在同一套空间尺度里。`RayleighScattering`、`HenyeyGreensteinPhaseFunction`、`CornetteSingleScatteringPhaseFunction`、`calc_Iv`、`earthShader` 负责大气散射、日辉、地影/月影和云影；`cloudMap`、`cloudTrace`、`cloudTraceFlat` 负责贴图云层与云影投射。
-- 镜头系统：`get_earth_camera` 每 30 秒切换一个 camera path，共 8 条路线，包含 ISS 轨道、Kepler orbit、远近轨道、云层近景、日出起飞和月球视角；鼠标可偏移视线，右方向键通过 `key_state(KEY_RIGHT)` 做 5 倍快进。
-- 学习价值：适合作为“真实尺度行星渲染 + 轨道镜头调度”的样本。后续做地球、云层、日出边缘、轨道相机、Kepler 路线和空间 slow cinematic 时优先索引。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
 
@@ -101,7 +82,30 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 - 做尺度破坏对照。提供云层高度错误、大气半径错误、太阳方向错误、月球距离错误和正常值对比，帮助建立行星 shader 的单位感。
 - 前端展示建议：提供 planetary shell viewer、scattering-phase graphs、earth/cloud/shadow layer toggles、camera-path keyframe strip、fast-forward/mouse state panel 和“轨道行星大气场景非抽象星云/分形图案”提示。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用解析球体交点、大气层高度和云层高度组织行星级空间尺度。
+- 把 Rayleigh/Mie 相位函数、地影/月影和云影拆开，分别控制蓝边大气、日辉和云层遮挡。
+- 用 Kepler orbit 和手写 look-at path 生成慢速轨道镜头，比自由相机更适合展示大尺度景观。
+- 用键盘快进只改变时间推进，不破坏慢速镜头本身的构图节奏。
+- 单 Image pass brute force 可以保留清晰结构，但如果工程化应考虑把大气或云层缓存到 buffer。
+
+### 局限
+
+- 源码体量较大，教学阅读应按场景层、状态层、材质层和后处理分段，不适合从 `mainImage` 线性阅读。
+
+### 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是单 Image pass 的地球轨道飞行/大气渲染 shader。它主要依赖 keyboard 和一张噪声/云纹理，不需要 buffer feedback。
+- 关键实现：代码把地球半径、月球、太阳方向、大气层、云层高度和云影都放在同一套空间尺度里。`RayleighScattering`、`HenyeyGreensteinPhaseFunction`、`CornetteSingleScatteringPhaseFunction`、`calc_Iv`、`earthShader` 负责大气散射、日辉、地影/月影和云影；`cloudMap`、`cloudTrace`、`cloudTraceFlat` 负责贴图云层与云影投射。
+- 镜头系统：`get_earth_camera` 每 30 秒切换一个 camera path，共 8 条路线，包含 ISS 轨道、Kepler orbit、远近轨道、云层近景、日出起飞和月球视角；鼠标可偏移视线，右方向键通过 `key_state(KEY_RIGHT)` 做 5 倍快进。
+- 学习价值：适合作为“真实尺度行星渲染 + 轨道镜头调度”的样本。后续做地球、云层、日出边缘、轨道相机、Kepler 路线和空间 slow cinematic 时优先索引。
+
+### 质量审计记录
 
 复查日期：2026-07-08
 
@@ -109,4 +113,3 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 - 源码证据：`RayleighScattering`、`HenyeyGreensteinPhaseFunction` 和 `CornetteSingleScatteringPhaseFunction` 构成散射相位；`cloudMap`、`cloudTrace`、`cloudTraceFlat` 负责云层和云影；`earthShader` 汇总大气、地表、云、太阳/月影和曝光。
 - 镜头证据：`kepler_eq_solve`、`kepler_orbit`、`get_earth_camera_path_kepler` 计算轨道路径，`get_earth_camera` 负责每 30 秒切换 8 条路线；`KEY_RIGHT` 只做 5 倍快进，不改变渲染算法。
 - 运行要求：只有 keyboard 与一张云/噪声纹理输入，默认可预览为静态路径片段；完整学习时应观察至少一个 30 秒 path 切换周期，记录日出边缘、云层近景和月球视角的差异。
-

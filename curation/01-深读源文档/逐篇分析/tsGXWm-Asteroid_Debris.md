@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code_texture_input
 ```
 
-## 视觉判断
+## 简介
+
+Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image pass 再通过 8 邻域插值读回并合成岩石距离场。知识库中它适合作为“GPU texture/cubemap 作为体数据缓存”“程序小行星场”“实时 raymarch 预计算距离场”的重点案例。
+
+## 视觉理解
 
 本地缩略图是蓝紫色空间隧道中的小行星碎石带：大量岩石沿镜头方向分布，近处岩石有坑洼表面和粉红/蓝色边缘光，远处以雾化方式汇聚到亮点。它应归入 asteroid field、space tunnel、cubemap-packed distance fields、raymarched debris，而不是生物或抽象图案。
 
@@ -19,7 +23,9 @@ deep_status: reviewed_visual_and_code_texture_input
 
 原始描述线索明确说明：用一个 cubemap face 存几种 3D distance field，再实时读取并 raymarch 小行星场。这个数据打包技巧是本条的核心。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构为 cubemap + image，复杂度为 high。`Cube A` 预计算并打包三种 3D 等值场，`Image` 用平滑 3D 读取重建距离场并 raymarch。
 
@@ -55,50 +61,13 @@ Pass 结构如下：
 - `trace` 对 `map` 做 raymarch，并在步进过程中用全局 `glow3` 累积蓝色发光感。
 - 命中后用 `doBumpMap` 从 packed field 取坑洼 bump，`tex3D` 对岩石纹理做三平面映射，结合 AO、伪阴影、diffuse/specular/fresnel、fog 和 glow 输出空间碎石画面。
 
-## 重写简介
-
-Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image pass 再通过 8 邻域插值读回并合成岩石距离场。知识库中它适合作为“GPU texture/cubemap 作为体数据缓存”“程序小行星场”“实时 raymarch 预计算距离场”的重点案例。
-
-## 可复用技巧
-
-- 用 cubemap face 当 2D atlas 存 3D voxel field，可在 Shadertoy 中绕开没有 3D texture 的限制。
-- RGB 三通道可一次 texel read 取回多个场：低频密度、坑洼/中频 Voronoi、结构 mask 等。
-- 昂贵 Voronoi/gradient noise 可在 Cube pass 初始化时预计算，Image pass 只做插值读取和组合。
-- 用路径函数切出飞行隧道，既保证相机不撞岩石，又保留周围密集碎石。
-- 体数据读取出来后仍可叠加三平面纹理和函数 bump，让低分辨率 voxel field 看起来更细。
-
-## 局限
-
-- 当前只使用一个 cubemap face 的一部分容量，作者也提到还有更高效的 packing 空间。
-- `texMapSmooth` 每次 8 次 texel read，距离函数里重复调用会有成本；扩大体分辨率或增加场数量需要重新权衡。
-- cubemap 预计算依赖初始化标记和上一帧内容，本地渲染器需要确认 cubemap feedback 行为与 Shadertoy 一致。
-- 物理和光照是视觉近似，真正值得复用的是数据打包和预计算机制。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 本地渲染时单独检查 Cube A 初始化后的 cubemap face 是否写入稳定。
 - 画一张 `3D coord -> 100³ atlas -> cubemap face uv -> texMapSmooth` 的示意图，方便人类学习。
 - 如果后续扩展为通用 volume cache，评估 3D texture/texture array 替代 cubemap face 的工程实现。
 
-## 二次复查记录
-
-### 学习定位
-
-这是 1000 个样本里很重要的“GPU 数据布局”案例。它的学习重点不是小行星长得多像，而是如何把昂贵的 3D 噪声/距离信息预计算到 cubemap face，再让 Image pass 像读体纹理一样快速查询。
-
-### 源码确认
-
-`common.glsl` 明确用 `size=vec3(100)` 和 `cubeMapRes=vec2(1024)` 把 100^3 体素铺到一个 2D face 上，`convertCoord` 完成 3D 坐标到 atlas uv 的映射。`cubemap.glsl` 负责初始化/写入体场，RGB 三通道分别保存三套距离或密度信息。Image pass 的 `texMapSmooth` 做 8 邻域插值，`map` 再组合这些场，并叠加路径、bump、glow 和飞行空间。
-
-### 和相邻案例的区别
-
-和常规 raymarch 场景相比，它把距离函数的一部分从实时公式迁移成 texture lookup；和普通 buffer feedback 相比，它不是历史模拟，而是把 cubemap 当只读体数据缓存。它也不同于真正 3D texture 工程实现，因为 Shadertoy 环境下用 cubemap face 规避了资源类型限制。
-
-### 学习建议
-
-建议先画出 `3D voxel -> 2D atlas -> cubemap face -> texMapSmooth` 的数据流，再读视觉渲染。复现时先只读一个通道、关闭 bump 和 glow，确认体数据坐标稳定；本地渲染器要重点检查 cubemap 初始化和 feedback 行为，否则 Image pass 会读到空数据或上一帧残留。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、星空、星云、行星与宇宙尺度、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
 
@@ -126,7 +95,42 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 - 做路径切削可视化。显示原始体场、小行星场、`path(z)` 中心线、被 `smax` 切出的飞行隧道和相机安全距离，说明隧道是从体场中切出来的可飞空间。
 - 前端学习页建议把它放在 GPU 数据布局章节，优先展示数据流、cubemap face、通道预览和体场读取；最终小行星画面只是这个机制的应用结果。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 用 cubemap face 当 2D atlas 存 3D voxel field，可在 Shadertoy 中绕开没有 3D texture 的限制。
+- RGB 三通道可一次 texel read 取回多个场：低频密度、坑洼/中频 Voronoi、结构 mask 等。
+- 昂贵 Voronoi/gradient noise 可在 Cube pass 初始化时预计算，Image pass 只做插值读取和组合。
+- 用路径函数切出飞行隧道，既保证相机不撞岩石，又保留周围密集碎石。
+- 体数据读取出来后仍可叠加三平面纹理和函数 bump，让低分辨率 voxel field 看起来更细。
+
+### 局限
+
+- 当前只使用一个 cubemap face 的一部分容量，作者也提到还有更高效的 packing 空间。
+- `texMapSmooth` 每次 8 次 texel read，距离函数里重复调用会有成本；扩大体分辨率或增加场数量需要重新权衡。
+- cubemap 预计算依赖初始化标记和上一帧内容，本地渲染器需要确认 cubemap feedback 行为与 Shadertoy 一致。
+- 物理和光照是视觉近似，真正值得复用的是数据打包和预计算机制。
+
+### 二次复查记录
+
+### 学习定位
+
+这是 1000 个样本里很重要的“GPU 数据布局”案例。它的学习重点不是小行星长得多像，而是如何把昂贵的 3D 噪声/距离信息预计算到 cubemap face，再让 Image pass 像读体纹理一样快速查询。
+
+### 源码确认
+
+`common.glsl` 明确用 `size=vec3(100)` 和 `cubeMapRes=vec2(1024)` 把 100^3 体素铺到一个 2D face 上，`convertCoord` 完成 3D 坐标到 atlas uv 的映射。`cubemap.glsl` 负责初始化/写入体场，RGB 三通道分别保存三套距离或密度信息。Image pass 的 `texMapSmooth` 做 8 邻域插值，`map` 再组合这些场，并叠加路径、bump、glow 和飞行空间。
+
+### 和相邻案例的区别
+
+和常规 raymarch 场景相比，它把距离函数的一部分从实时公式迁移成 texture lookup；和普通 buffer feedback 相比，它不是历史模拟，而是把 cubemap 当只读体数据缓存。它也不同于真正 3D texture 工程实现，因为 Shadertoy 环境下用 cubemap face 规避了资源类型限制。
+
+### 学习建议
+
+建议先画出 `3D voxel -> 2D atlas -> cubemap face -> texMapSmooth` 的数据流，再读视觉渲染。复现时先只读一个通道、关闭 bump 和 glow，确认体数据坐标稳定；本地渲染器要重点检查 cubemap 初始化和 feedback 行为，否则 Image pass 会读到空数据或上一帧残留。
+
+### 质量审计记录
 
 审计结论：这是 cubemap face 预计算 3D distance/volume field 的重要工程案例，应放在 geometry.voxel-grid / packed 3d field atlas 节点。它的核心不是小行星题材，而是在 Shadertoy 缺少 3D texture 的限制下，用 cubemap face 当 2D atlas 存储 100^3 体数据。
 

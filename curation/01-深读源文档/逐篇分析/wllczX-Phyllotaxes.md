@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄影感”的高质量案例。复刻时建议先做 phyllotaxis cell 布局和单片叶 SDF，再做多 bloom 组合；路径追踪、bokeh 和后期调色可以后置。
+
+## 视觉理解
 
 Phyllotaxes 是一个多肉植物 / 莲座叶序的路径追踪作品：多个 succulent bloom 以螺旋叶片排布占满画面，叶片带粉紫、蓝绿、灰白色调，表面有细小斑点、边缘染色、景深和柔和全局光。
 
@@ -21,7 +25,9 @@ Phyllotaxes 是一个多肉植物 / 莲座叶序的路径追踪作品：多个 s
 
 它的核心不是普通自然景观，而是 phyllotaxis 叶序建模、SDF 叶片塑形、多 bounce 随机采样和逐帧累积。静态缩略图能体现最终效果，但代码学习价值主要在 `Buffer A`。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构是 SDF succulent model + path tracing accumulation + final color grading，复杂度为 high。
 
@@ -58,36 +64,7 @@ Pass 结构如下：
 - `Buffer A` 做最多 4 bounce 的路径追踪：`march` 找 SDF 命中，`shade` 用 Voronoi、fbm 和 cell 参数生成叶片斑点/边缘色，再向太阳方向采样阴影并进行 diffuse bounce。
 - `Buffer B` 把 `Buffer A` 每帧样本累加，`Image` 用 `iFrame+1` 求平均后做 lift/gain/gamma、luma mix、ACES。
 
-## 重写简介
-
-Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄影感”的高质量案例。复刻时建议先做 phyllotaxis cell 布局和单片叶 SDF，再做多 bloom 组合；路径追踪、bokeh 和后期调色可以后置。
-
-## 可复用技巧
-
-- phyllotaxis 不必显式生成 mesh，角坐标 cell + 邻域遍历就能在 SDF 中排布叶片。
-- 把“叶片几何参数”和“植物整体布局参数”分成 `leaf` 与 `BloomSpec`，便于生成多个品种。
-- Voronoi + fbm 适合做多肉叶片的斑点、粉霜、边缘染色。
-- 用独立 buffer 累积路径追踪样本，再由 image pass 做摄影调色，是静态高质量 shader 的通用结构。
-- bokeh jitter 直接扰动相机原点，可以低成本制造景深。
-
-## 局限
-
-- 依赖逐帧累积，低帧数会噪声明显；预览截图需要等待足够样本。
-- SDF 叶片是视觉拟合，不是植物学精确建模；叶片交叠和遮挡靠局部参数调出来。
-- `Common` 只放预览宏，真正逻辑集中在 `buffer_a.glsl`；前端不要误导用户去看 common。
-- no external media dependency detected
-
-## 二次复查记录
-
-Phyllotaxes 是“程序化植物建模 + 路径追踪摄影感”的高级样本。它不是用噪声堆出一团植物，而是先建立叶序坐标系统，再在每个 cell 中生成单片叶子的 SDF。教学上应该先讲 phyllotaxis 布局，再讲叶片造型，最后才讲多 bounce 和调色。
-
-`calcPhyllotaxis` 用 `vec2(5,8)` 构造旋转与缩放矩阵，把球面角坐标变成近似斐波那契/叶序格。`mBloom` 把点转成经纬角后，只遍历附近 3x3 cell；每个 cell 通过 `calcCellData` 得到叶片中心和生长时间，再把当前点旋到叶片局部空间交给 `leaf`。这说明复杂植物不一定要生成 mesh，局部坐标和邻域查询就能在 SDF 中隐式铺开大量叶片。
-
-`leaf` 是本条最值得教学拆解的函数。它用长度、生长时间、厚度、宽度、pointy、slice、wedge、smooth min/max 控制叶片从核心到尖端的轮廓、弯曲、边缘和厚度。`BloomSpec` 则把不同莲座的尺寸、拉伸、厚度、颜色倾向分离出来，最终 `map` 组合三团 bloom，形成多肉盆栽式构图。
-
-材质不是后贴贴图，而是从叶片的 `edge`、`slice`、`cellt`、`uv` 和 Voronoi/fbm 噪声生成粉霜、斑点、边缘染色和品种差异。路径追踪部分再用 bokeh 抖动相机原点、太阳 cone sample、阴影 march 和多 bounce 累积，把程序模型拍成一张“微距照片”。这条适合用来说明：高质量自然物体往往是结构规律、局部形态和摄影采样共同作用的结果。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 可抽取 `calcPhyllotaxis`、`leaf`、`mBloom` 为“程序化叶序建模”技术页。
 - 前端源码入口应优先展示 `buffer_a.glsl` 的 modeling 区和 `Image` 的 ACES 调色。
@@ -95,7 +72,7 @@ Phyllotaxes 是“程序化植物建模 + 路径追踪摄影感”的高级样�
 - 教学书中应和普通 terrain/noise 自然景观区分，单独归入“程序化器官/植物结构”。
 - 可补一张叶片 SDF 示意：cell -> local leaf frame -> slice/wedge/thickness -> material attributes。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching。辅助关联：PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM。难度 5，定位：参考样本。
 
@@ -119,7 +96,34 @@ Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄影感”的高�
 - 第七阶段测试收敛和视角。记录 1/16/64/256 帧噪声、不同焦距下的莲座轮廓和 bokeh 强度；前端展示应等待积累稳定。
 - 最后把 `calcPhyllotaxis`、`leaf`、`mBloom` 抽成技术页：它是程序化植物器官与叶序布局案例，不是植物学精确生长模拟。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- phyllotaxis 不必显式生成 mesh，角坐标 cell + 邻域遍历就能在 SDF 中排布叶片。
+- 把“叶片几何参数”和“植物整体布局参数”分成 `leaf` 与 `BloomSpec`，便于生成多个品种。
+- Voronoi + fbm 适合做多肉叶片的斑点、粉霜、边缘染色。
+- 用独立 buffer 累积路径追踪样本，再由 image pass 做摄影调色，是静态高质量 shader 的通用结构。
+- bokeh jitter 直接扰动相机原点，可以低成本制造景深。
+
+### 局限
+
+- 依赖逐帧累积，低帧数会噪声明显；预览截图需要等待足够样本。
+- SDF 叶片是视觉拟合，不是植物学精确建模；叶片交叠和遮挡靠局部参数调出来。
+- `Common` 只放预览宏，真正逻辑集中在 `buffer_a.glsl`；前端不要误导用户去看 common。
+- no external media dependency detected
+
+### 二次复查记录
+
+Phyllotaxes 是“程序化植物建模 + 路径追踪摄影感”的高级样本。它不是用噪声堆出一团植物，而是先建立叶序坐标系统，再在每个 cell 中生成单片叶子的 SDF。教学上应该先讲 phyllotaxis 布局，再讲叶片造型，最后才讲多 bounce 和调色。
+
+`calcPhyllotaxis` 用 `vec2(5,8)` 构造旋转与缩放矩阵，把球面角坐标变成近似斐波那契/叶序格。`mBloom` 把点转成经纬角后，只遍历附近 3x3 cell；每个 cell 通过 `calcCellData` 得到叶片中心和生长时间，再把当前点旋到叶片局部空间交给 `leaf`。这说明复杂植物不一定要生成 mesh，局部坐标和邻域查询就能在 SDF 中隐式铺开大量叶片。
+
+`leaf` 是本条最值得教学拆解的函数。它用长度、生长时间、厚度、宽度、pointy、slice、wedge、smooth min/max 控制叶片从核心到尖端的轮廓、弯曲、边缘和厚度。`BloomSpec` 则把不同莲座的尺寸、拉伸、厚度、颜色倾向分离出来，最终 `map` 组合三团 bloom，形成多肉盆栽式构图。
+
+材质不是后贴贴图，而是从叶片的 `edge`、`slice`、`cellt`、`uv` 和 Voronoi/fbm 噪声生成粉霜、斑点、边缘染色和品种差异。路径追踪部分再用 bokeh 抖动相机原点、太阳 cone sample、阴影 march 和多 bounce 累积，把程序模型拍成一张“微距照片”。这条适合用来说明：高质量自然物体往往是结构规律、局部形态和摄影采样共同作用的结果。
+
+### 质量审计记录
 
 审计结论：这是程序化叶序/多肉植物 SDF 建模与路径追踪摄影感案例，源码没有明确统一许可证。它应放在“程序化器官/植物结构”章节，而不是普通自然景观或噪声材质分类。
 

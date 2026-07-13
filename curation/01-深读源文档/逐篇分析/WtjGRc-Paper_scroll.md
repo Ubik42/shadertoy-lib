@@ -11,7 +11,11 @@ render_sample:
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+Paper scroll 是一个纸片剪贴风 2D 视差插画 shader。`ground` 用圆/椭圆距离组合草地和山丘，多层 `GRND` 以不同速度平移形成视差；`cloud` 和 `sdLine` 生成云朵、悬挂线、线影和云影；`txc` 把纸张纹理混入基础颜色。metadata 中的 SoundCloud 只是页面配乐，不驱动画面。
+
+## 视觉理解
 
 这是一个纸片剪贴风 2D 视差插画 shader，画面由圆/椭圆距离形状、草地/山丘图层、悬挂线、云影、纸张纹理和横向视差组成。它应作为 paper cutout / 2D parallax / 风格化插画案例学习，不是体积云、UI 系统或音乐可视化。
 
@@ -19,7 +23,9 @@ deep_status: reviewed_visual_and_code
 
 原始描述线索：Made with paper, scissors and a little thread. Soundcloud music : Jamal Green - Equilinox game music
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 代码结构初判为 single image pass，复杂度为 medium。
 
@@ -44,44 +50,7 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 0:texture /media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png<br>1:musicstream https://soundcloud.com/jamalgreenmusic/wonderful-waltz?in=jamalgreenmusic/sets/equilinox-full-soundtrack | 0:4dfGRr |
 
-## 重写简介
-
-Paper scroll 是一个纸片剪贴风 2D 视差插画 shader。`ground` 用圆/椭圆距离组合草地和山丘，多层 `GRND` 以不同速度平移形成视差；`cloud` 和 `sdLine` 生成云朵、悬挂线、线影和云影；`txc` 把纸张纹理混入基础颜色。metadata 中的 SoundCloud 只是页面配乐，不驱动画面。
-
-## 可复用技巧
-
-- 多层 `GRND` 以不同速度平移即可形成轻量 2D 视差，不必搭 3D 场景。
-- `cloud()` 用几个圆和线段就能做出剪纸云、悬挂线、线影和云影。
-- `txc()` 将纸张纹理混进基础颜色，是建立 paper cutout 质感的关键。
-- 风格化插画可先分前景/中景/背景图层，再用阴影和颗粒统一材质。
-- SoundCloud 只是页面配乐；要做音频响应版本需要另行把音量接到图层位移或颜色。
-
-## 局限
-
-- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
-
-## 二次复查记录
-
-复查日期：2026-07-03
-
-这是一个“纸片剪贴风”的 2D 程序动画，不是音乐可视化。metadata 描述里有 SoundCloud 音乐，但源码画面只采样 `iChannel0` 纸张/噪声纹理，没有读取 musicstream 通道。知识库里应把它标为 paper cutout、2D parallax、procedural clouds。
-
-源码关键路径：
-
-- 单 Image pass，主要函数是 `ground()`、`cloud()`、`sdLine()` 和 `mainImage()`。
-- `ground()` 通过多个宏 `GRND1` 到 `GRND5` 组合椭圆/圆形距离，分层绘制草地/山丘，并用不同速度横向平移形成视差。
-- `txc(c,n,f)` 把基础颜色与 `texture(iChannel0, op*f).r` 混合，制造纸张颗粒。
-- `sdLine()` 来自 2D distance function，用来画云朵上方细线和线的阴影。
-- `cloud()` 用三个圆的最小距离组成简单云形，再分别绘制线影、云影、云体和悬挂线。
-- `mainImage()` 依次画天空渐变、地面层和多组不同速度/高度的云，实现轻量横向滚动动画。
-
-可学习点：
-
-- 适合学习“纸艺风”不是靠真实图片拼贴，而是简单距离场形状 + 纹理颗粒 + 阴影关系。
-- 视差来自不同层的时间速度差，代码短且非常直观。
-- 如果本地音乐资源缺失，不影响画面主体；音乐只是 Shadertoy 页面配乐信息。
-
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染。辅助关联：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体。难度 3，定位：案例样本。
 
@@ -108,7 +77,42 @@ Paper scroll 是一个纸片剪贴风 2D 视差插画 shader。`ground` 用圆/�
 - 增加视差舒适度测试：低速、中速、高速三档横向滚动，观察前景是否抢主体、云绳是否跳动、背景是否像贴图滑动。视差动画要服务纸卷舞台感，而不是单纯展示速度差。
 - 设计前端图层开关：天空、远山、地面、云体、悬挂线、阴影、纸张纹理分别可开关。人类学习剪纸风时，逐层开关比只看最终画面更有价值。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 多层 `GRND` 以不同速度平移即可形成轻量 2D 视差，不必搭 3D 场景。
+- `cloud()` 用几个圆和线段就能做出剪纸云、悬挂线、线影和云影。
+- `txc()` 将纸张纹理混进基础颜色，是建立 paper cutout 质感的关键。
+- 风格化插画可先分前景/中景/背景图层，再用阴影和颗粒统一材质。
+- SoundCloud 只是页面配乐；要做音频响应版本需要另行把音量接到图层位移或颜色。
+
+### 局限
+
+- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
+
+### 二次复查记录
+
+复查日期：2026-07-03
+
+这是一个“纸片剪贴风”的 2D 程序动画，不是音乐可视化。metadata 描述里有 SoundCloud 音乐，但源码画面只采样 `iChannel0` 纸张/噪声纹理，没有读取 musicstream 通道。知识库里应把它标为 paper cutout、2D parallax、procedural clouds。
+
+源码关键路径：
+
+- 单 Image pass，主要函数是 `ground()`、`cloud()`、`sdLine()` 和 `mainImage()`。
+- `ground()` 通过多个宏 `GRND1` 到 `GRND5` 组合椭圆/圆形距离，分层绘制草地/山丘，并用不同速度横向平移形成视差。
+- `txc(c,n,f)` 把基础颜色与 `texture(iChannel0, op*f).r` 混合，制造纸张颗粒。
+- `sdLine()` 来自 2D distance function，用来画云朵上方细线和线的阴影。
+- `cloud()` 用三个圆的最小距离组成简单云形，再分别绘制线影、云影、云体和悬挂线。
+- `mainImage()` 依次画天空渐变、地面层和多组不同速度/高度的云，实现轻量横向滚动动画。
+
+可学习点：
+
+- 适合学习“纸艺风”不是靠真实图片拼贴，而是简单距离场形状 + 纹理颗粒 + 阴影关系。
+- 视差来自不同层的时间速度差，代码短且非常直观。
+- 如果本地音乐资源缺失，不影响画面主体；音乐只是 Shadertoy 页面配乐信息。
+
+### 质量审计记录
 
 审计结论：这是纸片剪贴风 2D 视差插画案例，不是云体积、音乐可视化或 UI 系统。它应放在 composition.style-illustration / paper cutout 风格章节，用来讲“简单距离形状 + 纸张纹理 + 分层视差”。
 

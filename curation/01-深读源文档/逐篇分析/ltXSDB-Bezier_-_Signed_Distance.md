@@ -10,11 +10,17 @@ render_sample: artifacts/render-samples/ltXSDB-Bezier_-_Signed_Distance.png
 deep_status: reviewed_visual_and_code
 ```
 
-## 视觉判断
+## 简介
+
+一个二次 Bezier SDF 的教学实现。它完整展示了如何通过三次方程求最近点，并补上曲线两侧符号、控制点和等距线可视化。
+
+## 视觉理解
 
 截图是二维二次 Bezier 曲线的 signed distance 可视化。橙色和蓝色分别代表曲线两侧，白线显示曲线本体，周围有等距线和控制点，属于算法教学型 shader。
 
-## 代码理解
+## 代码理解与教学拆解
+
+### 当前代码阅读
 
 单 Image pass，核心是求点到二次 Bezier 的有符号距离。`testCross` 先做线段侧向测试，`signBezier(A,B,C,p)` 把采样点放进 Bezier 的重心/参数化关系里，得到稳定的符号判断。
 
@@ -22,36 +28,13 @@ deep_status: reviewed_visual_and_code
 
 主函数固定 A 和 C，B 由鼠标或时间控制。绘制阶段把 signed distance 映射成橙蓝两侧，用周期函数叠加 iso-lines，并用小圆点和线段显示控制多边形。
 
-## 重写简介
-
-一个二次 Bezier SDF 的教学实现。它完整展示了如何通过三次方程求最近点，并补上曲线两侧符号、控制点和等距线可视化。
-
-## 可复用技巧
-
-- 曲线 SDF 的关键不是采样，而是对距离函数导数求根，找到有限个候选最近点。
-- 对退化控制点做微小扰动，是 shader 中避免 NaN 和不稳定分支的实用办法。
-- signed distance 可视化时同时画控制点、曲线和 iso-lines，能快速验证算法正确性。
-
-## 局限
-
-- 这里只覆盖二次 Bezier，三次 Bezier 或 spline 需要不同的最近点求解策略。
-- `solveCubic` 的数值稳定性足够教学和实时视觉，但工程字体渲染场景仍需更严格测试。
-
-## 二次复查记录
-
-这条应放进“解析几何 SDF：曲线、最近点与符号判定”章节。它是少见的非常干净的二次 Bezier signed distance 教材：`sdBezier` 不是采样曲线，而是对点到曲线距离的导数建三次方程，再用 `solveCubic` 得到候选参数并选择最近点。
-
-符号部分也值得单独讲。`signBezier` 结合控制三角形的 cross 测试和参数关系，解决“离曲线最近”之外的“点在曲线哪一侧”问题；`B = mix(B + vec2(1e-4), B, step(...))` 则展示了 shader 里处理近共线退化的工程手段。画面中的橙蓝两侧、白色曲线、控制点和等距线都直接服务算法验证。
-
-教学上它应作为曲线 SDF 的解析入口，而不是 UI 字体的完整方案。学习者可以先掌握二次 Bezier 的候选根、端点 clamp 和符号逻辑，再讨论三次曲线、多段 spline 或字体轮廓需要更复杂的稳定性处理。
-
-## 教学拆解建议
+### 教学拆解建议
 
 - 标签建议：Bezier SDF、closest point、cubic equation、signed distance、degenerate case、iso-line debug。
 - 手册中建议配公式说明“距离平方求导 -> 三次方程 -> 候选 t -> 最近点”。
 - 前端可标注“算法教学型 shader”，避免被误归到普通抽象图案。
 
-## 学习地图定位
+### 学习拆解与改写
 
 主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试。难度 3，定位：教程样本。
 
@@ -77,7 +60,7 @@ deep_status: reviewed_visual_and_code
 - 单独测试符号边界：采样点跨过曲线、跨过端点外延、落在控制三角形边界附近时，记录符号是否翻转合理。曲线 signed distance 的侧向判定比直线段更容易在端点附近出错。
 - 前端练习建议提供可拖拽 A/B/C 控制点、退化 preset 和 iso-line 密度滑块。这个 shader 非常适合做交互算法页，手动拖动比静态公式更容易暴露数值问题。
 
-## 学习拆解与前端展示补充
+### 学习拆解与前端展示补充
 
 - 这篇应作为二次 Bezier signed distance 的交互算法页。前端要提供可拖拽 A/B/C 控制点、控制多边形、曲线本体、iso-lines、橙蓝符号区和最近点候选。
 - `sdBezier` 的教学重点是解析最近点：距离平方求导、三次方程、`solveCubic` 候选根、clamp 到 `[0,1]`、评估候选点并取最小。前端应显示每个候选根的原始 t、clamp 后 t、曲线点和距离平方。
@@ -85,7 +68,28 @@ deep_status: reviewed_visual_and_code
 - 退化案例要做成 preset：近共线控制点、极短控制边、B 接近 A/C、点在端点外侧。每个 preset 显示微扰 B 前后的 NaN/闪烁/候选根变化。
 - 前端展示建议：做成“Bezier SDF 解析求解器”，包含公式链路、候选根表、最近点可视化、符号区、退化 preset、解析距离 vs 采样近似误差热力图和二次/三次曲线边界说明。
 
-## 质量审计记录
+## 其他信息
+
+### 可复用技巧
+
+- 曲线 SDF 的关键不是采样，而是对距离函数导数求根，找到有限个候选最近点。
+- 对退化控制点做微小扰动，是 shader 中避免 NaN 和不稳定分支的实用办法。
+- signed distance 可视化时同时画控制点、曲线和 iso-lines，能快速验证算法正确性。
+
+### 局限
+
+- 这里只覆盖二次 Bezier，三次 Bezier 或 spline 需要不同的最近点求解策略。
+- `solveCubic` 的数值稳定性足够教学和实时视觉，但工程字体渲染场景仍需更严格测试。
+
+### 二次复查记录
+
+这条应放进“解析几何 SDF：曲线、最近点与符号判定”章节。它是少见的非常干净的二次 Bezier signed distance 教材：`sdBezier` 不是采样曲线，而是对点到曲线距离的导数建三次方程，再用 `solveCubic` 得到候选参数并选择最近点。
+
+符号部分也值得单独讲。`signBezier` 结合控制三角形的 cross 测试和参数关系，解决“离曲线最近”之外的“点在曲线哪一侧”问题；`B = mix(B + vec2(1e-4), B, step(...))` 则展示了 shader 里处理近共线退化的工程手段。画面中的橙蓝两侧、白色曲线、控制点和等距线都直接服务算法验证。
+
+教学上它应作为曲线 SDF 的解析入口，而不是 UI 字体的完整方案。学习者可以先掌握二次 Bezier 的候选根、端点 clamp 和符号逻辑，再讨论三次曲线、多段 spline 或字体轮廓需要更复杂的稳定性处理。
+
+### 质量审计记录
 
 审计结论：这是 CC BY-NC-SA 3.0 授权的二次 Bezier signed distance 教学例，源码注释、可视化和算法结构都很适合直接进入教学手册。它应放在解析几何 SDF 章节，而不是风格图案章节。
 
