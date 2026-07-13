@@ -103,7 +103,8 @@
 19. `06-composition/02-large-scene-organization.md` -> `technical-clusters/large-scene-organization.md`
 20. `06-composition/02-large-scene-organization.md` -> `technical-clusters/cinematic-cues-fixed-camera.md`
 21. `06-composition/03-performance-codegolf.md` -> `technical-clusters/performance-codegolf.md`
-22. `06-composition/04-remake-demoscene.md` -> `technical-clusters/remake-demoscene.md`
+22. `06-composition/03-performance-codegolf.md` -> `technical-clusters/short-code-expansion-training.md`
+23. `06-composition/04-remake-demoscene.md` -> `technical-clusters/remake-demoscene.md`
 
 ## 阶段 3：标签置信度分层
 
@@ -203,6 +204,6 @@
 
 1. 完成阶段 1 的 `00-glsl-primer`。
 2. 把 primer 入口接入教学手册、用户阅读入口和生成脚本。
-3. 继续细化二级技术簇和教学手册横向综合：短码展开训练、媒体管线，以及已落盘技术簇内的案例对照。
+3. 继续细化二级技术簇和教学手册横向综合：媒体管线，以及已落盘技术簇内的案例对照。
 4. 围绕当前技术簇补证据层深读段落；下一候选批次是 `3dGSWR` 批次。
 5. 继续前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选。

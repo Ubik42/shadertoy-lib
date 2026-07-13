@@ -769,6 +769,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     keywords: ['composition.performance-codegolf', 'performance-codegolf', '性能', '短代码', '压缩表达', 'Code Golf', 'Demoscene', '4K intro', 'PC4k', 'executable graphics', 'live coding', 'loop budget', 'cheap approximation', 'macro', 'minified', 'golfed', 'timeline', 'beat', 'section', 'scene table', 'bitmask', 'BPM', 'StartOffset', 'sample count', 'tanh tone map', 'distance reciprocal', 'singularity', 'phosphor', 'nox', 'fantasy escape', 'mountainbytes', 'sync cord', 'ashlar', 'primitive portrait'],
   },
   {
+    label: '短码展开/可读改写',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/short-code-expansion-training.md',
+    keywords: ['short-code-expansion-training', '短码展开', '变量还原', '可读改写', '短代码反编译', 'code golf decompile', 'golfed shader', 'readable rewrite', 'formatted source', 'raw source', 'variable reuse', 'variable lifetime', 'for-header compression', 'macro expansion', 'bitmask decode', 'integer packed data', 'tone map experiment', 'singularity heatmap', 'iteration stack', 'ring contribution', 'Microraymarcher', 'Rocaille', 'Plasma', 'Cosmic', 'Phosphor', 'Nox', 'Mycorrhizae', 'Zippy Zaps', 'Mystery Mountains', 'AsciiArt Teapot', 'Fantasy Escape'],
+  },
+  {
     label: '公式/密度/短码隧道',
     href: '/curation/knowledge/teaching-manual/technical-clusters/formula-density-tunnels.md',
     keywords: ['formula-density-tunnels', '公式意象', '密度积分', '短码隧道', '飞行隧道', '非 SDF', '非sdf', 'log-polar', 'log polar', 'density accumulation', 'distance reciprocal', '1/d', '1/s', 'tanh tone map', 'formula blackhole', 'black hole formula', 'glowing tunnel', 'density tunnel', 'path flight', 'P(z)', 'mycorrhizae', 'singularity', 'clearly a bug', 'phosphor', 'root sanctum', 'then and before', 'dark transit', 'accretion', 'microraymarcher'],
