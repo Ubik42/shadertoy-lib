@@ -65,7 +65,7 @@ npm run taxonomy:build
 - `audio-sound` (92): 音频 / 声音
 - `interaction-game-ui` (616): 交互 / 游戏 / UI
 - `texture-media` (513): 纹理 / 媒体采样
-- `optimization-code-golf` (244): 优化 / 短代码
+- `optimization-code-golf` (245): 优化 / 短代码
 - `visual-composition` (853): 视觉构图 / 风格
 
 已索引 shader 数量：1000

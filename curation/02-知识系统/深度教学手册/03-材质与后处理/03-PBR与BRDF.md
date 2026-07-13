@@ -463,7 +463,7 @@ Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求
 
 **做法拆解**
 
-### 当前代码阅读 单 Image pass。场景由解析平面和球体组成：iPlane() / iSphere() 做求交，intersect() 返回最近命中距离和材质 id，intersectShadow() 只测试两个实体球是否挡住光源。材质 id 区分白/绿/红墙、玻璃/镜面球和 light sphere。 traceEyePath() 是核心 path tracing 函数，最大路径长度 EYEPATHLENGTH=4。每次命中后用 getBRDFRay() 生成下一跳方向：漫反射用 cosine weighted hemisphere；specular 材质用 Fresnel 在反射和折射之间随机选择。若 directLightSampling 开启，每个非 specular bounce 会 sampleLight() 采样球形光源，并用 shadow ray 判断遮挡，然后直接累加光贡献。 主函数每像素 SAMPLES=12，支持 DOF、animated noise、motion blur。SHOWSPLITLINE 会画出左右分割线；分割线位置默认随时间移动，也可用鼠标 x 控制。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | ### 教学拆解建议 - 和 MIS、direct light sampling、Cornell box、Monte Carlo noise 条目互链。 - 用前端截图保留左右分…
+### Pass 与数据流 这是 Basic Montecarlo 与 GLSL smallpt 之后应读的 direct light sampling 对照样本。它不使用 feedback buffer，也不做 MIS：全部路径追踪、左右分屏、DOF、运动模糊和 gamma 都在单个 Image pass 内完成。学习重点不是最终画质，而是同一个 Cornell-box 小场景中，“只靠 BRDF 路径偶然撞到光源”和“在非镜面 bounce 主动采样光源”之间的方差差异。 | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 数据流可以拆成七层： 1. Compile-time switches：EYEPATHLENGTH=4、SAMPLES=12 控制路径深度和单帧采样数；SHOWSPLITLINE、FULLBOX、DOF、ANIMATENOISE、MOTIONBLUR 控制展示功能。 2. Random stream：hash1/hash2/hash3 用 inout seed 串起像素抖动、半球采样、Fresnel 分支、DOF aperture 和运动模糊时间。 3. Scene intersection：iPlane() 和 iSphere() 做解析求交，intersect() 返回最近距离、材质 id 和 normal；intersectShadow() 只测试两个实体球遮挡光源，平面不投阴影是本教学场景的优化。 4. Materia…
 
 **独特亮点**
 
@@ -477,7 +477,7 @@ Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求
 
 **对照阅读**
 
-#159 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#664 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#134 GLSL smallpt / GLSL 版 smallpt path tracer、#98 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader
+#159 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#134 GLSL smallpt / GLSL 版 smallpt path tracer、#664 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#98 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader
 
 **边界与注意**
 
@@ -591,7 +591,7 @@ Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小
 
 **对照阅读**
 
-#245 RiverScape / 水体峡湾 progressive path tracer、#28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#259 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#955 Cook-Torrance / Cook-Torrance 材质教学 ray tracer
+#245 RiverScape / 水体峡湾 progressive path tracer、#188 Simple path tracer / 教学型单 pass path tracer、#28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#259 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader
 
 **边界与注意**
 

@@ -23,25 +23,143 @@ deep_status: reviewed_visual_and_code_simple_path_tracer_restricted
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
-单 Image pass。场景由解析平面和球体组成：`iPlane()` / `iSphere()` 做求交，`intersect()` 返回最近命中距离和材质 id，`intersectShadow()` 只测试两个实体球是否挡住光源。材质 id 区分白/绿/红墙、玻璃/镜面球和 light sphere。
-
-`traceEyePath()` 是核心 path tracing 函数，最大路径长度 `EYEPATHLENGTH=4`。每次命中后用 `getBRDFRay()` 生成下一跳方向：漫反射用 cosine weighted hemisphere；specular 材质用 Fresnel 在反射和折射之间随机选择。若 `directLightSampling` 开启，每个非 specular bounce 会 `sampleLight()` 采样球形光源，并用 shadow ray 判断遮挡，然后直接累加光贡献。
-
-主函数每像素 `SAMPLES=12`，支持 DOF、animated noise、motion blur。`SHOWSPLITLINE` 会画出左右分割线；分割线位置默认随时间移动，也可用鼠标 x 控制。
-
-Pass 结构如下：
+这是 `Basic Montecarlo` 与 `GLSL smallpt` 之后应读的 direct light sampling 对照样本。它不使用 feedback buffer，也不做 MIS：全部路径追踪、左右分屏、DOF、运动模糊和 gamma 都在单个 Image pass 内完成。学习重点不是最终画质，而是同一个 Cornell-box 小场景中，“只靠 BRDF 路径偶然撞到光源”和“在非镜面 bounce 主动采样光源”之间的方差差异。
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | 0:4dfGRr |
 
-### 教学拆解建议
+数据流可以拆成七层：
 
-- 和 MIS、direct light sampling、Cornell box、Monte Carlo noise 条目互链。
-- 用前端截图保留左右分屏位置，方便人类学习对比。
-- 可补一个“eye path + next event estimation”流程图。
+1. Compile-time switches：`EYEPATHLENGTH=4`、`SAMPLES=12` 控制路径深度和单帧采样数；`SHOWSPLITLINE`、`FULLBOX`、`DOF`、`ANIMATENOISE`、`MOTIONBLUR` 控制展示功能。
+2. Random stream：`hash1/hash2/hash3` 用 `inout seed` 串起像素抖动、半球采样、Fresnel 分支、DOF aperture 和运动模糊时间。
+3. Scene intersection：`iPlane()` 和 `iSphere()` 做解析求交，`intersect()` 返回最近距离、材质 id 和 normal；`intersectShadow()` 只测试两个实体球遮挡光源，平面不投阴影是本教学场景的优化。
+4. Material state：`matIsLight(mat<0.5)` 标记球形光源，`matIsSpecular(mat>4.5)` 标记折射/镜面球，其余 id 映射到白墙、绿墙、红墙。
+5. BRDF bounce：`getBRDFRay()` 对漫反射返回余弦加权半球方向，对 specular/refractive 材质用 Schlick Fresnel 在折射和反射之间随机选择。
+6. Eye path integration：`traceEyePath()` 用 `tcol` 累计 radiance、`fcol` 保存 throughput；`directLightSampling` 决定是否在非镜面 bounce 额外 `sampleLight()` 并发 shadow ray。
+7. Display and comparison：`mainImage()` 用屏幕 x 坐标决定左右两侧是否启用 direct light sampling，每像素跑 12 个样本后 `pow(clamp(...), vec3(0.45))` 输出，并画白色 split line。
+
+和相邻案例的关系要写清：`Basic Montecarlo` 讲 feedback accumulation 和显式 sun/sky；`GLSL smallpt` 讲 smallpt 式多材质路径状态和跨帧均值；本例讲单帧多样本下的 next-event estimation 对照；`Direct Light using MIS` 和 `Path tracing cornellbox with MIS` 再继续讲 PDF 测度与 MIS 权重。
+
+### 核心函数与带注释代码
+
+开头宏直接决定本例的教学边界：它是单帧 12 samples 的对照实验，不是长时间累积 renderer。打开 `ANIMATENOISE` 会让噪声每帧变化，适合观察采样但不适合截图收敛。
+
+```glsl
+#define EYEPATHLENGTH 4
+#define SAMPLES 12
+#define SHOWSPLITLINE
+#define FULLBOX
+#define DOF
+#define ANIMATENOISE
+#define MOTIONBLUR
+```
+
+解析求交让场景保持可读。`intersect()` 逐个测试墙面、两个球和移动光源，返回 `vec2(t, matId)`；normal 通过 `inout` 带出。材质 id 0 是光源，1 是白色漫反射，2 是绿色墙，3 是红色墙，6 是 specular/refractive 球。
+
+```glsl
+vec2 intersect(in vec3 ro, in vec3 rd, inout vec3 normal) {
+    vec2 res = vec2(1e20, -1.0);
+    float t;
+
+    t = iPlane(ro, rd, vec4(0.0, 1.0, 0.0, 0.0));
+    if (t > eps && t < res.x) { res = vec2(t, 1.); normal = vec3(0., 1., 0.); }
+
+    t = iPlane(ro, rd, vec4(1.0, 0.0, 0.0, 0.0));
+    if (t > eps && t < res.x) { res = vec2(t, 2.); normal = vec3(1., 0., 0.); }
+
+    t = iSphere(ro, rd, vec4(4.0, 1.0, 4.0, 1.0));
+    if (t > eps && t < res.x) {
+        res = vec2(t, 6.);
+        normal = nSphere(ro + t * rd, vec4(4.0, 1.0, 4.0, 1.0));
+    }
+
+    t = iSphere(ro, rd, lightSphere);
+    if (t > eps && t < res.x) {
+        res = vec2(t, 0.0);
+        normal = nSphere(ro + t * rd, lightSphere);
+    }
+    return res;
+}
+```
+
+`getBRDFRay()` 是材质分支。漫反射表面直接走 cosine-weighted hemisphere；specular 材质先根据入射方向决定空气/玻璃 IOR，再用 Schlick Fresnel 概率随机选择反射或折射。这里没有 roughness lobe，也没有 Russian roulette 终止，路径深度由 `EYEPATHLENGTH` 固定。
+
+```glsl
+vec3 getBRDFRay(vec3 n, vec3 rd, float m,
+                inout bool specularBounce, inout float seed) {
+    specularBounce = false;
+    vec3 r = cosWeightedRandomHemisphereDirection(n, seed);
+    if (!matIsSpecular(m)) return r;
+
+    specularBounce = true;
+    float n1, n2, ndotr = dot(rd, n);
+    if (ndotr > 0.) { n1 = 1.0; n2 = 1.5; n = -n; }
+    else { n1 = 1.5; n2 = 1.0; }
+
+    float r0 = (n1 - n2) / (n1 + n2); r0 *= r0;
+    float fresnel = r0 + (1. - r0) * pow(1.0 - abs(ndotr), 5.);
+    vec3 ref = refract(rd, n, n2 / n1);
+    if (ref == vec3(0) || hash1(seed) < fresnel) {
+        ref = reflect(rd, n);
+    }
+    return ref;
+}
+```
+
+`traceEyePath()` 最关键的是光源命中和直接采样的去重逻辑。未开启 direct light sampling 时，路径只要打到光源就累计 `LIGHTCOLOR`；开启后，只有 specular bounce 后直接命中光源才累计，因为 diffuse bounce 的直接光已经由 `sampleLight()` 主动估计，避免同一类贡献重复计数。
+
+```glsl
+if (matIsLight(res.y)) {
+    if (directLightSampling) {
+        if (specularBounce) tcol += fcol * LIGHTCOLOR;
+    } else {
+        tcol += fcol * LIGHTCOLOR;
+    }
+    return tcol;
+}
+```
+
+direct light sampling 分支从当前命中点主动选一个球光源表面点，发 shadow ray，如果两个实体球都没有挡住，就用光源近似立体角权重和 Lambert 项加到结果。这里没有计算对方 BSDF PDF，也没有 MIS weight，所以它是 NEE 入门，而不是 MIS 教学终点。
+
+```glsl
+if (directLightSampling) {
+    vec3 ld = sampleLight(ro, seed) - ro;
+    vec3 nld = normalize(ld);
+    if (!specularBounce && j < EYEPATHLENGTH-1 &&
+        !intersectShadow(ro, nld, length(ld))) {
+        float cos_a_max = sqrt(1. - clamp(lightSphere.w * lightSphere.w /
+                            dot(lightSphere.xyz-ro, lightSphere.xyz-ro), 0., 1.));
+        float weight = 2. * (1. - cos_a_max);
+        tcol += (fcol * LIGHTCOLOR) *
+                (weight * clamp(dot(nld, normal), 0., 1.));
+    }
+}
+```
+
+主函数负责把算法差异变成屏幕对照。`directLightSampling = fragCoord.x < splitCoord` 让左/右两边共享同一场景、样本数和相机，只切换光源采样策略；鼠标 x 可以移动分割线。采样循环里先做 AA jitter，再可选 DOF aperture 和 motion blur 时间抖动，最后调用 `traceEyePath()`。
+
+```glsl
+float splitCoord = (iMouse.x == 0.0)
+    ? iResolution.x/2. + iResolution.x*cos(iTime*.5)
+    : iMouse.x;
+bool directLightSampling = fragCoord.x < splitCoord;
+
+for (int a = 0; a < SAMPLES; a++) {
+    vec2 rpof = 2. * (hash2(seed) - vec2(0.5)) / iResolution.y;
+    vec3 rd = normalize((p.x + rpof.x) * uu +
+                        (p.y + rpof.y) * vv + 3.0 * ww);
+    vec3 fp = ro + rd * 12.0;
+    vec3 rof = ro + (uu*(hash1(seed)-0.5) +
+                     vv*(hash1(seed)-0.5)) * 0.125;
+    rd = normalize(fp - rof);
+    initLightSphere(iTime + hash1(seed) / MOTIONBLURFPS);
+    tot += traceEyePath(rof, rd, directLightSampling, seed);
+}
+tot /= float(SAMPLES);
+```
 
 ### 学习拆解与改写
 
@@ -56,22 +174,21 @@ Pass 结构如下：
 - Direct light sampling 可在漫反射 bounce 上显著降低小光源场景的噪声。
 - 用 inout seed 的 hash 随机数组织多采样、DOF 和运动模糊，结构很紧凑。
 - 解析几何求交让 path tracer 教学集中在采样策略，而不是 SDF 细节。
+- 本例不是 MIS：它只做光源主动采样，没有补算 BRDF/light 两套 PDF 和权重，因此应放在 MIS 案例之前作为动机。
 
 练习方向：
 - 第一阶段先搭解析 Cornell 小房间。实现 `iPlane()`、`iSphere()`、`intersect()` 和材质 id，做红绿白墙、地面、普通球和移动球光源；输出 hit id、normal、albedo 和是否命中光源。
 - 第二阶段只保留漫反射路径。`traceEyePath()` 中使用 `getBRDFRay()` 做 cosine hemisphere bounce，不做 direct light sampling；固定小光源观察随机路径撞到光源的低概率和高噪声。
 - 第三阶段加入左右分屏对照。左侧保持纯 BRDF 路径，右侧打开 next-event estimation；确保几何、材质、样本数、随机种子策略一致，只切换 direct light sampling。
-- 第四阶段实现 `sampleLight()` 和 shadow ray。非 specular bounce 主动采样球光源，检查 light pdf、shadow visibility、BRDF 权重和几何项；用 debug 色显示直接采样贡献。
+- 第四阶段实现 `sampleLight()` 和 shadow ray。非 specular bounce 主动采样球光源，检查 sphere sample、shadow visibility、近似立体角权重和 `dot(n,l)`；用 debug 色显示直接采样贡献。
 - 第五阶段加入 specular/refraction Fresnel。确认镜面/折射 bounce 是否仍由路径自然命中光源负责，避免和 direct light sampling 重复计数；分别调 R0、折射率和 roughness。
 - 第六阶段分析随机采样循环。分别开启 AA、DOF、motion blur、animated noise 和鼠标分割线，记录它们如何共享 inout seed 和每像素多样本；区分相机采样、时间采样和光照采样。
 - 第七阶段把它和 MIS path tracer 对照。记录只有 direct light sampling 时的限制：多光源、复杂 BSDF、环境光和 caustics 仍可能高噪声；为后续 MIS 章节建立动机。
 - 最后将该条作为 path tracing 采样策略基础：小光源场景中，next-event estimation 降噪是主线，Cornell 几何只是用于控制变量的教学场景。
 
-### 学习拆解与前端展示补充
-
 - 增加 path-tracing contribution inspector。显示 eye path、bounce index、材质 ID、throughput、是否 specular、是否命中光源和当前累计 radiance。
 - 做 direct-light-sampling split lab。固定样本数、随机种子和几何，只切换 next-event estimation，实时比较纯 BRDF 路径与主动采样球光源的噪声差异。
-- 建 light-sampling debugger。展示 `sampleLight()` 的球面采样点、shadow ray、visibility、`dot(n,l)`、BRDF 权重、light pdf 和直接光贡献。
+- 建 light-sampling debugger。展示 `sampleLight()` 的球面采样点、shadow ray、visibility、`dot(n,l)`、近似立体角权重和直接光贡献。
 - 做 camera-sampling panel。分别开关 AA jitter、DOF aperture、motion blur 时间采样、animated noise 和鼠标分割线，说明随机数 seed 在多个采样维度中复用。
 - 前端展示建议：提供 left/right NEE comparison、bounce-path table、light-sample/shadow-ray overlay、sample-count slider、noise convergence snapshots、DOF/motion blur toggles、CC BY-NC-SA badge 和“教学型 path tracer 非生产级渲染器”提示。
 
