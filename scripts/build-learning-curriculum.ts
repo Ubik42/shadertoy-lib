@@ -227,6 +227,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '| 规则网格加速实例 | #839 Lanterns、#238 Grid of Cylinders、#553 A lot of spheres | 射线只访问经过的 cell，每个 cell 内再生成局部物体；适合大量重复实例。 |',
     '| 连续 SDF 与离散遍历混合 | #568 Rounded Voxels、#157 Hybrid SDF-Voxel Traversal、#797 Voxel Corridor | 远处用距离场或 cell 跳步，近处用 DDA 或 cell 内 SDF；重点是切换条件和安全步长。 |',
     '| 非正交/非方格 cell | #969 Polar Grid Raymarch Traversal、#999 Snub Polygon Raymarch Traversal、#194 Hexagonal Grid Traversal - 3D | cell 不再是普通方格，需要计算极坐标、六边形或 snub polygon 边界的 crossing distance，防止一步跨过局部单元。 |',
+    '| 预计算地形层级 | #236 Voxel Terrain Minmax Traversal | Cube A face 0 存高度/标记，face 1 存 max pyramid；Image.trace 在粗细 LOD 间下降/回升，用层级高度跳过空 cell。 |',
     '| 预计算体数据 | #837 Voxel Cone Tracing、#867 Geometric Cellular Surfaces、#816 Asteroid Debris | 用 cubemap/atlas 存体素或距离场，再在最终 pass 采样；核心是体数据打包、mipmap 或插值。 |',
     '',
     '读 #969 和 #999 时尤其要注意：它们不是普通“后处理”或“城市外观”条目，真正的教学价值在于 traversal。#969 用极坐标网格与 SDF raymarch 结合，#999 用 snub 多边形 cell 边界距离 `gCD` 限制步长；两者都说明 `t += distance` 在复杂 cell 空间里不一定足够安全。',

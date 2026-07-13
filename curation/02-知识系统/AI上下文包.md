@@ -61,7 +61,7 @@ npm run taxonomy:build
 - `multi-pass-feedback` (479): 多 Pass / 反馈
 - `simulation-fluid` (352): 模拟 / 流体状态
 - `patterns-geometry` (567): 图案 / 几何 / 平铺
-- `space-energy` (502): 太空 / 火焰 / 能量
+- `space-energy` (503): 太空 / 火焰 / 能量
 - `audio-sound` (92): 音频 / 声音
 - `interaction-game-ui` (616): 交互 / 游戏 / UI
 - `texture-media` (513): 纹理 / 媒体采样
