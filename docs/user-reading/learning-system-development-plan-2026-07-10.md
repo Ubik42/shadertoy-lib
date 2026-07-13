@@ -76,6 +76,7 @@
 16. `06-composition/01-style-illustration.md` -> `technical-clusters/style-illustration.md`
 17. `06-composition/02-large-scene-organization.md` -> `technical-clusters/large-scene-organization.md`
 18. `06-composition/03-performance-codegolf.md` -> `technical-clusters/performance-codegolf.md`
+19. `06-composition/04-remake-demoscene.md` -> `technical-clusters/remake-demoscene.md`
 
 ## 阶段 3：标签置信度分层
 
@@ -161,6 +162,6 @@
 
 1. 完成阶段 1 的 `00-glsl-primer`。
 2. 把 primer 入口接入教学手册、用户阅读入口和生成脚本。
-3. 继续补复刻、致敬、完整 demo 与工程案例等技术簇。
+3. 做前端学习卡片和同类差异表。
 4. 回到 `ssjyWc` 批次继续逐条补深读展示段落。
-5. 做前端学习卡片和同类差异表。
+5. 继续细化二级技术簇：shader 引擎工程、cine shader 固定镜头、复古媒体管线、短码展开训练。
