@@ -1,6 +1,6 @@
 # 1000 个 Shader 学习分类总览
 
-生成时间：2026-07-13T09:59:16.083Z
+生成时间：2026-07-13T10:02:35.929Z
 
 这份文档是给人看的单文件学习分类一览。每个 shader 只出现一次，按“学习阶段 -> 学习章节 -> shader”组织；它比按热度排序的附录更适合检查分类是否合理。
 
@@ -917,14 +917,14 @@
 | 294 | strange fluid | 反馈采样式“怪流体” shader | 3/核心/88 | 抽象与图案/噪声纹理 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdcGW2-strange_fluid.md) |
 | 304 | Wave Propagation Effect | 经典二维水波传播示例 | 3/教程/96 | UI_游戏_教学/小游戏 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xsd3DB-Wave_Propagation_Effect.md) |
 | 336 | Sand Rain | 反馈 buffer 粒子雨 shader | 4/核心/90 | 图像后处理/像素_ASCII_低保真 | 9 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wdGSzw-Sand_Rain.md) |
-| 347 | physics engine | 在 Shadertoy buffer 中实现的刚体方块物理引擎 | 5/参考/94 | 图像后处理/像素_ASCII_低保真 | 10 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdXBD8-physics_engine.md) |
+| 347 | physics engine | 在 Shadertoy buffer 中实现的刚体方块物理引擎 | 5/参考/94 | UI_游戏_教学/交互演示 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdXBD8-physics_engine.md) |
 | 348 | Emergence of life | 粒子-流体-黏菌混合的多 buffer 生命涌现模拟 | 5/进阶/94 | 抽象与图案/模拟场可视化 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Wt2BR1-Emergence_of_life.md) |
 | 356 | Branching Paths | 多 buffer 反馈式分叉路径模拟 | 4/进阶/91 | 图像后处理/水彩_素描_风格化 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ts33DS-Branching_Paths.md) |
 | 360 | 2D Cloth | 极简 2D Verlet 布料模拟 | 3/教程/92 | 抽象与图案/流线_场线 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dG3R1-2D_Cloth.md) |
 | 379 | Crowdy waves 2 | 多 buffer 的 Voronoi 粒子追踪 shader | 5/进阶/91 | 自然与环境/水体/海面_海浪 | 11 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3ty3Dy-Crowdy_waves_2.md) |
 | 383 | single pass CFD | 这是一个单 buffer 的二维流体近似 | 4/进阶/89 | 抽象与图案/噪声纹理 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdKXRy-single_pass_CFD.md) |
 | 414 | Reaction Diffusion - 2 Pass | 两 pass 自反馈反应扩散 shader | 4/核心/91 | 抽象与图案/模拟场可视化 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsG3z1-Reaction_Diffusion_-_2_Pass.md) |
-| 458 | SmoothLife(L) | SmoothLife 连续细胞自动机实现 | 4/教程/95 | 生物与角色/细胞_血管_有机结构 | 15 | P2:高优先级但运行能力受限；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtdSDn-SmoothLife_L_.md) |
+| 458 | SmoothLife(L) | SmoothLife 连续细胞自动机实现 | 4/进阶/95 | 生物与角色/细胞_血管_有机结构 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtdSDn-SmoothLife_L_.md) |
 | 463 | Lover | 用反馈 buffer 模拟纸面曲线被心形场约束的情人节 shader | 5/进阶/92 | 图像后处理/像素_ASCII_低保真 | 11 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/fsjyR3-Lover.md) |
 | 493 | maze worms / graffitis 3c | 极简 feedback automata shader | 3/核心/90 | 生物与角色/细胞_血管_有机结构 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xs2cRD-maze_worms_graffitis_3c.md) |
 | 541 | Curling Smoke | curl noise 反馈烟雾 shader | 4/核心/92 | 抽象与图案/流线_场线 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/cl23Wt-Curling_Smoke.md) |
@@ -948,9 +948,9 @@
 | 786 | Everflow | 保守粒子重积分 / SPH-like 流体案例 | 5/参考/92 | 材质与物体/液体_黏液_凝胶 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ttBcWm-Everflow.md) |
 | 787 | My virtual slime molds | 二维黏菌反馈系统 | 5/参考/95 | 材质与物体/液体_黏液_凝胶 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WtBcDG-My_virtual_slime_molds.md) |
 | 805 | Lattice Reaction | 短代码但结构清晰的多 pass 反应扩散样本 | 5/参考/95 | 抽象与图案/模拟场可视化 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tlX3zs-Lattice_Reaction.md) |
-| 855 | The Chaos Factory | GPU 多 buffer 2D 刚体物理引擎案例 | 5/参考/96 | UI_游戏_教学/图标_界面 | 15 | P2:视觉主分类低置信度；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XfdyRX-The_Chaos_Factory.md) |
+| 855 | The Chaos Factory | GPU 多 buffer 2D 刚体物理引擎案例 | 5/参考/96 | UI_游戏_教学/交互演示 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XfdyRX-The_Chaos_Factory.md) |
 | 917 | 3D Water Box | 3D SPH 水箱流体模拟 | 5/参考/97 | 材质与物体/液体_黏液_凝胶 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/dscfRf-3D_Water_Box.md) |
-| 923 | Towers of Life | 把 Conway's Game of Life 历史堆叠成三维... | 5/教程/96 | UI_游戏_教学/小游戏 | 12 | P2:高优先级但运行能力受限；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsXfRH-Towers_of_Life.md) |
+| 923 | Towers of Life | 把 Conway's Game of Life 历史堆叠成三维... | 5/参考/96 | UI_游戏_教学/小游戏 | 12 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsXfRH-Towers_of_Life.md) |
 | 925 | [SH18] Humanity | 全球尺度生态/气候叙事模拟 | 5/封顶/98 | 宇宙与科幻/行星_卫星 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XttcWn-_SH18_Humanity.md) |
 | 945 | Drippy Room | 早期 multipass 水面房间示例 | 4/教程/94 | 材质与物体/建筑_城市_室内 | 14 | P2:教程角色与难度冲突；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MstGWX-Drippy_Room.md) |
 | 958 | Dynamical Flame | 用非线性反馈场做出来的火焰动态系统 | 4/核心/92 | 宇宙与科幻/能量场_激光_等离子 | 14 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lld3z8-Dynamical_Flame.md) |

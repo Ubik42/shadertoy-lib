@@ -5036,9 +5036,9 @@
       "primary_chapter": "systems.simulation-fluid-particles",
       "secondary_chapters": ["systems.multipass-feedback", "foundation.shaping-2d"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
-      "reasons": ["SmoothLife 连续元胞自动机", "通道保存细胞值与内盘/外环卷积，sigmoid 规则把 Life 推广到连续密度场"],
+      "reasons": ["SmoothLife 连续元胞自动机进阶样本", "Buffer A 保存细胞值与 inner disk/outer ring 卷积统计，sigmoid birth/survival 规则把离散 Life 推广到连续密度场，适合学习 feedback buffer 中的连续 CA 状态演化"],
       "review_status": "manual_deep_read"
     },
     {
@@ -10151,9 +10151,9 @@
       "primary_chapter": "systems.simulation-fluid-particles",
       "secondary_chapters": ["geometry.voxel-grid", "systems.multipass-feedback", "systems.shader-app-game-ui"],
       "difficulty": 5,
-      "role": "tutorial",
+      "role": "reference",
       "priority": 96,
-      "reasons": ["Game of Life 历史体素塔", "Buffer B 管 tick/reset，Buffer A 用 bit packing 保存 Life 多代历史，Image 用 DDA 把二维元胞自动机渲成三维时间体"],
+      "reasons": ["Game of Life 历史体素塔参考", "Buffer B 管 tick/reset，Buffer A 用 RGBA bit packing 保存 64x64 棋盘多代历史，Image 用 DDA 把二维元胞自动机渲成三维时间体，适合学习离散状态机历史可视化"],
       "review_status": "manual_deep_read"
     },
     {

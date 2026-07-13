@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T09:59:03.779Z",
+  "generated_at": "2026-07-13T10:02:31.000Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
   "total": 1000,
@@ -56,18 +56,18 @@
       "visual.organic-character.creature-animal": 12,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 7,
-      "visual.postprocess-media": 112,
+      "visual.postprocess-media": 111,
       "visual.postprocess-media.bloom-glow": 14,
       "visual.postprocess-media.blur-dof-bokeh": 32,
       "visual.postprocess-media.color-tonemapping": 6,
       "visual.postprocess-media.crt-vhs-glitch": 3,
-      "visual.postprocess-media.pixel-ascii-lofi": 17,
+      "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 40,
-      "visual.ui-game-education": 107,
+      "visual.ui-game-education": 108,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
-      "visual.ui-game-education.icon-interface": 8,
-      "visual.ui-game-education.interaction-demo": 3,
+      "visual.ui-game-education.icon-interface": 7,
+      "visual.ui-game-education.interaction-demo": 5,
       "visual.ui-game-education.tutorial-reference": 39
     },
     "all_paths": {
@@ -177,18 +177,18 @@
       "visual.organic-character.creature-animal": 12,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 7,
-      "visual.postprocess-media": 112,
+      "visual.postprocess-media": 111,
       "visual.postprocess-media.bloom-glow": 14,
       "visual.postprocess-media.blur-dof-bokeh": 32,
       "visual.postprocess-media.color-tonemapping": 6,
       "visual.postprocess-media.crt-vhs-glitch": 3,
-      "visual.postprocess-media.pixel-ascii-lofi": 17,
+      "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 40,
-      "visual.ui-game-education": 107,
+      "visual.ui-game-education": 108,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
-      "visual.ui-game-education.icon-interface": 8,
-      "visual.ui-game-education.interaction-demo": 3,
+      "visual.ui-game-education.icon-interface": 7,
+      "visual.ui-game-education.interaction-demo": 5,
       "visual.ui-game-education.tutorial-reference": 39
     }
   },
@@ -31512,8 +31512,8 @@
       "sequence": 347,
       "source_url": "https://www.shadertoy.com/view/MdXBD8",
       "document_path": "curation/01-深读源文档/逐篇分析/MdXBD8-physics_engine.md",
-      "primary_visual_path": "visual.postprocess-media.pixel-ascii-lofi",
-      "primary_visual_label_path": "主分类/图像后处理/像素_ASCII_低保真",
+      "primary_visual_path": "visual.ui-game-education.interaction-demo",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/交互演示",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -31549,13 +31549,13 @@
         "technique.state-simulation.cloth-softbody",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.postprocess-media.pixel-ascii-lofi"
+        "visual.ui-game-education.interaction-demo"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 120,
         "matched_terms": [
-          "像素|ASCII|低保真|pixel|ascii|lofi|8bit|8-bit",
+          "The Chaos Factory|Box2D-lite|GPU 2D 刚体物理|rigidbody|rigid body|physics engine|interactive physics|冲量求解|刚体求解器",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cloth|fabric|curtain|spring cloth|softbody|soft body|布料|织物|布帘|弹簧布料|软体",
@@ -76704,8 +76704,8 @@
       "sequence": 855,
       "source_url": "https://www.shadertoy.com/view/XfdyRX",
       "document_path": "curation/01-深读源文档/逐篇分析/XfdyRX-The_Chaos_Factory.md",
-      "primary_visual_path": "visual.ui-game-education.icon-interface",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/图标_界面",
+      "primary_visual_path": "visual.ui-game-education.interaction-demo",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/交互演示",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -76756,13 +76756,14 @@
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation",
-        "visual.ui-game-education.icon-interface"
+        "visual.ui-game-education.interaction-demo"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 135,
         "matched_terms": [
-          "图标|界面|UI|GUI|interface|menu|button|picker",
+          "The Chaos Factory|Box2D-lite|GPU 2D 刚体物理|rigidbody|rigid body|physics engine|interactive physics|冲量求解|刚体求解器",
+          "交互演示|interactive|keyboard|mouse|input",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -76776,8 +76777,7 @@
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
-          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
-          "mouse|iMouse|鼠标"
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "raymarching-sdf",

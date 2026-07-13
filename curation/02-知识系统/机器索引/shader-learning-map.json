@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T09:59:09.393Z",
+  "generated_at": "2026-07-13T10:02:34.628Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -46992,7 +46992,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
+      "visual_category": "主分类/UI_游戏_教学/交互演示",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -47060,14 +47060,14 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "geometry.ray-setup-intersections",
-            "score": 4,
-            "reason": "三维射线 topic"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
           },
           {
-            "chapter": "geometry.ray-setup-intersections",
-            "score": 18,
-            "reason": "技术是解析几何求交"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 12,
+            "reason": "文本强调应用/UI/复刻"
           }
         ],
         "manual_reasons": [
@@ -62006,7 +62006,7 @@
         "2D 形状函数、mask 与抗锯齿"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
       "why_learn": "一个 SmoothLife 连续细胞自动机实现。它在反馈 buffer 中持续保存细胞场和卷积统计，使用内盘/外环平均密度进入平滑 sigmoid 规则，产生比离散 Life 更连续的游走细胞、丝带和收缩网络。",
       "key_takeaways": [
@@ -62109,8 +62109,8 @@
           }
         ],
         "manual_reasons": [
-          "SmoothLife 连续元胞自动机",
-          "通道保存细胞值与内盘/外环卷积，sigmoid 规则把 Life 推广到连续密度场"
+          "SmoothLife 连续元胞自动机进阶样本",
+          "Buffer A 保存细胞值与 inner disk/outer ring 卷积统计，sigmoid birth/survival 规则把离散 Life 推广到连续密度场，适合学习 feedback buffer 中的连续 CA 状态演化"
         ],
         "summary_excerpt": "一个 SmoothLife 连续细胞自动机实现。它在反馈 buffer 中持续保存细胞场和卷积统计，使用内盘/外环平均密度进入平滑 sigmoid 规则，产生比离散 Life 更连续的游走细胞、丝带和收缩网络。"
       }
@@ -116240,7 +116240,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/UI_游戏_教学/图标_界面",
+      "visual_category": "主分类/UI_游戏_教学/交互演示",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -125662,7 +125662,7 @@
         "Shader 内应用、小游戏、GUI 与文字系统"
       ],
       "difficulty": 5,
-      "role": "tutorial",
+      "role": "reference",
       "priority": 96,
       "why_learn": "Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔的 shader。Buffer B 控制 tick/reset，Buffer A 用 bit packing 保存 64x64 棋盘和多代历史，Image pass 通过 DDA 遍历体素体并提供鼠标/二维视图切换。适合作为“元胞自动机可视化”“feed…",
       "key_takeaways": [
@@ -125762,8 +125762,8 @@
           }
         ],
         "manual_reasons": [
-          "Game of Life 历史体素塔",
-          "Buffer B 管 tick/reset，Buffer A 用 bit packing 保存 Life 多代历史，Image 用 DDA 把二维元胞自动机渲成三维时间体"
+          "Game of Life 历史体素塔参考",
+          "Buffer B 管 tick/reset，Buffer A 用 RGBA bit packing 保存 64x64 棋盘多代历史，Image 用 DDA 把二维元胞自动机渲成三维时间体，适合学习离散状态机历史可视化"
         ],
         "summary_excerpt": "Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔的 shader。Buffer B 控制 tick/reset，Buffer A 用 bit packing 保存 64x64 棋盘和多代历史，Image pass 通过 DDA 遍历体素体并提供鼠标/二维视图切换。适合作为“元胞自动机可视化”“feedback buffer”“voxel 时间体”的学习样本。"
       }

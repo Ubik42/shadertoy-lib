@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T09:59:03.779Z",
+  "generated_at": "2026-07-13T10:02:31.000Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
   "node_count": 124,
   "counts": {
@@ -55,18 +55,18 @@
       "visual.organic-character.creature-animal": 12,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 7,
-      "visual.postprocess-media": 112,
+      "visual.postprocess-media": 111,
       "visual.postprocess-media.bloom-glow": 14,
       "visual.postprocess-media.blur-dof-bokeh": 32,
       "visual.postprocess-media.color-tonemapping": 6,
       "visual.postprocess-media.crt-vhs-glitch": 3,
-      "visual.postprocess-media.pixel-ascii-lofi": 17,
+      "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 40,
-      "visual.ui-game-education": 107,
+      "visual.ui-game-education": 108,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
-      "visual.ui-game-education.icon-interface": 8,
-      "visual.ui-game-education.interaction-demo": 3,
+      "visual.ui-game-education.icon-interface": 7,
+      "visual.ui-game-education.interaction-demo": 5,
       "visual.ui-game-education.tutorial-reference": 39
     },
     "all_paths": {
@@ -176,18 +176,18 @@
       "visual.organic-character.creature-animal": 12,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 7,
-      "visual.postprocess-media": 112,
+      "visual.postprocess-media": 111,
       "visual.postprocess-media.bloom-glow": 14,
       "visual.postprocess-media.blur-dof-bokeh": 32,
       "visual.postprocess-media.color-tonemapping": 6,
       "visual.postprocess-media.crt-vhs-glitch": 3,
-      "visual.postprocess-media.pixel-ascii-lofi": 17,
+      "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 40,
-      "visual.ui-game-education": 107,
+      "visual.ui-game-education": 108,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
-      "visual.ui-game-education.icon-interface": 8,
-      "visual.ui-game-education.interaction-demo": 3,
+      "visual.ui-game-education.icon-interface": 7,
+      "visual.ui-game-education.interaction-demo": 5,
       "visual.ui-game-education.tutorial-reference": 39
     }
   },
@@ -865,8 +865,8 @@
         "visual.postprocess-media.pixel-ascii-lofi",
         "visual.postprocess-media.color-tonemapping"
       ],
-      "primary_visual_count": 112,
-      "all_path_count": 112
+      "primary_visual_count": 111,
+      "all_path_count": 111
     },
     {
       "id": "blur-dof-bokeh",
@@ -920,8 +920,8 @@
       "depth": 2,
       "parent_path": "visual.postprocess-media",
       "children": [],
-      "primary_visual_count": 17,
-      "all_path_count": 17
+      "primary_visual_count": 16,
+      "all_path_count": 16
     },
     {
       "id": "color-tonemapping",
@@ -948,8 +948,8 @@
         "visual.ui-game-education.interaction-demo",
         "visual.ui-game-education.tutorial-reference"
       ],
-      "primary_visual_count": 107,
-      "all_path_count": 107
+      "primary_visual_count": 108,
+      "all_path_count": 108
     },
     {
       "id": "font-text",
@@ -970,8 +970,8 @@
       "depth": 2,
       "parent_path": "visual.ui-game-education",
       "children": [],
-      "primary_visual_count": 8,
-      "all_path_count": 8
+      "primary_visual_count": 7,
+      "all_path_count": 7
     },
     {
       "id": "game",
@@ -992,8 +992,8 @@
       "depth": 2,
       "parent_path": "visual.ui-game-education",
       "children": [],
-      "primary_visual_count": 3,
-      "all_path_count": 3
+      "primary_visual_count": 5,
+      "all_path_count": 5
     },
     {
       "id": "tutorial-reference",

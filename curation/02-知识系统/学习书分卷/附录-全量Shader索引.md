@@ -461,7 +461,7 @@
 | 455 | Warp speed / 极简的 warp speed shader | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 88 | [doc](../../01-深读源文档/逐篇分析/Msl3WH-Warp_speed.md) |
 | 456 | Fractal Explorer DOF / 交互式分形浏览器 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 93 | [doc](../../01-深读源文档/逐篇分析/MdyGRW-Fractal_Explorer_DOF.md) |
 | 457 | Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 90 | [doc](../../01-深读源文档/逐篇分析/XtyGzc-Desert_Passage.md) |
-| 458 | SmoothLife(L) / SmoothLife 连续细胞自动机实现 | 流体、粒子、反应扩散与元胞自动机 | 4 | tutorial | 95 | [doc](../../01-深读源文档/逐篇分析/XtdSDn-SmoothLife_L_.md) |
+| 458 | SmoothLife(L) / SmoothLife 连续细胞自动机实现 | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 95 | [doc](../../01-深读源文档/逐篇分析/XtdSDn-SmoothLife_L_.md) |
 | 459 | Shuffle box / 透明盒体色散实验 | 反射、折射、Fresnel 与玻璃/水/晶体 | 5 | advanced | 93 | [doc](../../01-深读源文档/逐篇分析/7t3SW8-Shuffle_box.md) |
 | 460 | DULL SKULL - Prologue / SDF 骷髅头解剖练习 | SDF 基元、布尔组合与 Raymarching | 4 | tutorial | 91 | [doc](../../01-深读源文档/逐篇分析/4XsfDs-DULL_SKULL_-_Prologue.md) |
 | 461 | Raymarching Basic / 极简 raymarching 基础示例 | SDF 基元、布尔组合与 Raymarching | 2 | tutorial | 95 | [doc](../../01-深读源文档/逐篇分析/Ml2XRD-Raymarching_Basic.md) |
@@ -926,7 +926,7 @@
 | 920 | Foggy Mountains 2 / 短代码雾山 raycast shader | 地形、山谷、沙漠与自然场景 | 2 | core | 89 | [doc](../../01-深读源文档/逐篇分析/Msf3zX-Foggy_Mountains_2.md) |
 | 921 | Raytraced Quartic Surface / 解析四次曲面 ray tracing shader | 相机射线与解析几何求交 | 5 | reference | 96 | [doc](../../01-深读源文档/逐篇分析/XsGyDh-Raytraced_Quartic_Surface.md) |
 | 922 | Terrian / 程序雪山峡谷与水面场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 94 | [doc](../../01-深读源文档/逐篇分析/Xd3fR7-Terrian.md) |
-| 923 | Towers of Life / 把 Conway's Game of Life 历史堆叠成三维... | 流体、粒子、反应扩散与元胞自动机 | 5 | tutorial | 96 | [doc](../../01-深读源文档/逐篇分析/MsXfRH-Towers_of_Life.md) |
+| 923 | Towers of Life / 把 Conway's Game of Life 历史堆叠成三维... | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../01-深读源文档/逐篇分析/MsXfRH-Towers_of_Life.md) |
 | 924 | Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre... | SDF 基元、布尔组合与 Raymarching | 5 | reference | 95 | [doc](../../01-深读源文档/逐篇分析/4tXcRl-Simple_Greeble_-_Split4.md) |
 | 925 | [SH18] Humanity / 全球尺度生态/气候叙事模拟 | 流体、粒子、反应扩散与元胞自动机 | 5 | capstone | 98 | [doc](../../01-深读源文档/逐篇分析/XttcWn-_SH18_Humanity.md) |
 | 926 | [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../01-深读源文档/逐篇分析/MltcDB-_SH18_Ink_Drawing.md) |
