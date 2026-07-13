@@ -22,19 +22,165 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
-两 pass：Buffer A 负责路径追踪和累积，Image pass 只做 gamma 输出。`initSpheres` 用 9 个大/小 sphere 构造 smallpt 经典 Cornell box：超大球模拟墙面、两个物体球和顶光。`intersect` 做解析球求交。
+这是 `Basic Montecarlo` 之后最适合读的经典 path tracer。两者都用 feedback buffer 做渐进收敛，但数据语义略有差别：`Basic Montecarlo` 在 buffer 里保存颜色总和和样本数；本例 Buffer A 保存累计均值和样本数，每帧用新样本更新均值。几何也从 SDF raymarch 换成 smallpt 的解析 sphere 场景，重点转向材质分支和路径状态机。
 
-`radiance` 是核心路径追踪循环，支持 `DIFF`、`SPEC`、`REFR` 三种材质：漫反射用随机半球 `jitter`，镜面用 reflect，折射用 Fresnel/Russian roulette 分支。Buffer A 每帧读取上一帧颜色和样本数 `accum.a`，把新样本平均进去。Image pass 对 buffer 结果做 clamp 和 `pow(1/2.2)`。
+| Pass | Type | File | Inputs | Outputs |
+|---|---|---|---|---|
+| Buffer A | buffer | `buffer_a.glsl` | 0:Buffer A self feedback / previous mean | 0:`4dXGR8` accumulated mean RGB + sample count |
+| Image | image | `image.glsl` | 0:Buffer A accumulation | 0:`4dfGRr` gamma display |
 
-### 学习拆解与改写
+数据流可以分成六层：
+
+1. Scene setup：`initSpheres()` 用 9 个 sphere 构造 Cornell box。前 6 个半径 `1e5` 的大球模拟墙面，两个小球分别是镜面和折射材质，顶灯也是球。
+2. Analytic intersection：`intersect(Sphere, Ray)` 解二次方程，`intersect(Ray, out t, out Sphere, avoid)` 遍历 9 个球并跳过刚命中过的 `avoid`，避免自相交。
+3. Path state：`radiance()` 保存 `mask` throughput、`acc` radiance 和当前 `Ray`，最多走 `MAXDEPTH=6` 次。
+4. Material branch：`DIFF` 用随机半球 `jitter()`，`SPEC` 完美反射，`REFR` 计算折射方向、Fresnel 反射率和概率分支。
+5. Progressive accumulation：Buffer A 每帧跑 `SAMPLES=4` 条路径，读上一帧 `accum.rgb/accum.a`，用新样本更新均值和样本数。
+6. Display：Image 不参与路径追踪，只把 buffer RGB clamp 到 0-1，再做 `pow(1/2.2)` gamma。
+
+本例注释里有几个边界要直接写进教材：它基于 smallpt 与 David Cline slides；为了优化只考虑一个光源；Russian roulette 和 tent filter 没实现；`ENABLE_NEXT_EVENT_PREDICTION` 在炉膛测试里有已知能量过量问题；resize 不会重置累积，会把旧分辨率结果残留到新画面。
+
+### 核心函数与带注释代码
+
+`initSpheres()` 体现 smallpt 的经典教学技巧：用超大球模拟平面，这样 Cornell box 不需要 plane/box 求交，只用同一个 sphere intersection。
+
+```glsl
+#define DIFF 0
+#define SPEC 1
+#define REFR 2
+#define NUM_SPHERES 9
+
+struct Sphere {
+    float r;
+    vec3 p, e, c;
+    int refl;
+};
+
+spheres[0] = Sphere(1e5, vec3(-1e5+1., 40.8, 81.6),
+                    vec3(0.), vec3(.75, .25, .25), DIFF); // 左墙
+spheres[6] = Sphere(16.5, vec3(27., 16.5, 47.),
+                    vec3(0.), vec3(1.), SPEC);            // 镜面球
+spheres[7] = Sphere(16.5, vec3(73., 16.5, 78.),
+                    vec3(0.), vec3(.7, 1., .9), REFR);    // 折射球
+```
+
+解析球求交返回最近正根。外层 `intersect()` 遍历所有 sphere，找到最近命中，并把该 sphere 的完整材质信息带回 `radiance()`。
+
+```glsl
+float intersect(Sphere s, Ray r) {
+    vec3 op = s.p - r.o;
+    float b = dot(op, r.d);
+    float det = b*b - dot(op, op) + s.r*s.r;
+    if (det < 0.) return 0.;
+    det = sqrt(det);
+    return (b - det) > 1e-3 ? b - det :
+           ((b + det) > 1e-3 ? b + det : 0.);
+}
+```
+
+`jitter()` 负责在某个目标方向周围构造随机方向。漫反射时目标方向是表面法线，next event prediction 时目标方向是光源方向，折射分支不走它。
+
+```glsl
+vec3 jitter(vec3 d, float phi, float sina, float cosa) {
+    vec3 w = normalize(d);
+    vec3 u = normalize(cross(w.yzx, w));
+    vec3 v = cross(w, u);
+    return (u*cos(phi) + v*sin(phi)) * sina + w * cosa;
+}
+```
+
+`radiance()` 是路径状态机。`mask` 是路径 throughput，`acc` 是已收集的 radiance；每次命中都用材质类型决定下一条 ray。
+
+```glsl
+vec3 radiance(Ray r) {
+    vec3 acc = vec3(0.);
+    vec3 mask = vec3(1.);
+    int id = -1;
+    for (int depth = 0; depth < MAXDEPTH; ++depth) {
+        float t;
+        Sphere obj;
+        if ((id = intersect(r, t, obj, id)) < 0) break;
+        vec3 x = t * r.d + r.o;
+        vec3 n = normalize(x - obj.p);
+        vec3 nl = n * sign(-dot(n, r.d));
+
+        if (obj.refl == DIFF) {
+            // 漫反射：可选直接采样顶灯，然后随机半球继续。
+        } else if (obj.refl == SPEC) {
+            acc += mask * obj.e;
+            mask *= obj.c;
+            r = Ray(x, reflect(r.d, n));
+        } else {
+            // 折射：计算 Fresnel 概率，在反射和透射之间随机选一支。
+        }
+    }
+    return acc;
+}
+```
+
+漫反射分支里，`ENABLE_NEXT_EVENT_PREDICTION` 会直接朝光源球采样一次。如果这条 shadow ray 命中顶灯球，就按光源立体角 `omega` 和 Lambert 项加入贡献。注释也说明这里只有一个光源，所以作者把通用 light loop 优化成固定光源。
+
+```glsl
+Sphere s = lightSourceVolume;
+vec3 l0 = s.p - x;
+float cos_a_max = sqrt(1. - clamp(s.r*s.r / dot(l0, l0), 0., 1.));
+float cosa = mix(cos_a_max, 1., rand());
+vec3 l = jitter(l0, 2.*PI*rand(), sqrt(1. - cosa*cosa), cosa);
+
+if (intersect(Ray(x, l), t, s, id) == 8) {
+    float omega = 2. * PI * (1. - cos_a_max);
+    e += (s.e * clamp(dot(l, n),0.,1.) * omega) / PI;
+}
+```
+
+折射分支是 smallpt 里最适合教学的部分：先判断是否发生全内反射；如果可以折射，就用 Schlick Fresnel 计算反射概率 `Re`，再构造 `P/RP/TP` 做概率补偿。源码注释说 Russian roulette 未实现，指的是没有按路径亮度提前终止；这里的 `rand()<P` 是 Fresnel 反射/折射分支抽样。
+
+```glsl
+float nc=1., nt=1.5;
+float nnt=mix(nc/nt, nt/nc, float(a>0.));
+float cos2t=1.-nnt*nnt*(1.-ddn*ddn);
+r = Ray(x, reflect(r.d, n));
+if (cos2t>0.) {
+    vec3 tdir = normalize(r.d*nnt + sign(a)*n*(ddn*nnt+sqrt(cos2t)));
+    float R0=(nt-nc)*(nt-nc)/((nt+nc)*(nt+nc));
+    float c = 1.-mix(ddn,dot(tdir, n),float(a>0.));
+    float Re=R0+(1.-R0)*c*c*c*c*c;
+    float P=.25+.5*Re, RP=Re/P, TP=(1.-Re)/(1.-P);
+    if (rand()<P) { mask *= RP; }
+    else { mask *= obj.c*TP; r = Ray(x, tdir); }
+}
+```
+
+Buffer A 的累积方式和 `Basic Montecarlo` 不同：它保存的是累计均值而不是总和。每帧新生成 `SAMPLES=4` 条路径，读上一帧 `accum.a` 作为样本数，再用加权平均更新 RGB。
+
+```glsl
+vec3 color = vec3(0.);
+for (int i = 0; i < SAMPLES; ++i) {
+    vec3 rd = normalize(.53135 * (iResolution.x/iResolution.y*uv.x * cx + uv.y * cy) + cz);
+    color += radiance(Ray(camPos, rd));
+}
+vec4 accum = texture(iChannel0, fragCoord.xy / iResolution.xy);
+float samples = accum.a + float(SAMPLES);
+fragColor = vec4((accum.rgb * accum.a + color)/samples, samples);
+```
+
+Image pass 很薄，只显示结果：
+
+```glsl
+fragColor = vec4(pow(clamp(texture(iChannel0, fragCoord.xy / iResolution.xy).rgb,
+                          0., 1.),
+                     vec3(1./2.2)), 1.);
+```
+
+### 教学拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：相机射线与解析几何求交、多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：进阶样本。
 
 学习说明：
 
-一个 GLSL 版 smallpt path tracer。它用解析 sphere 场景构造 Cornell box，在 buffer 中进行多材质路径追踪并跨帧累积样本，Image pass 只负责 gamma 校正显示。
+一个 GLSL 版 smallpt path tracer。它用解析 sphere 场景构造 Cornell box，在 buffer 中进行多材质路径追踪并跨帧累积样本，Image pass 只负责 gamma 校正显示。读者应先通过 `Basic Montecarlo` 建立 progressive accumulation，再用本例学习解析 sphere Cornell box、DIFF/SPEC/REFR 材质状态机和 Fresnel 抽样。
 
 学习要点：
 - 用大球模拟平面是 smallpt 经典技巧，能用统一 sphere intersection 表达 Cornell box。
@@ -47,13 +193,18 @@ deep_status: reviewed_visual_and_code
 - 第二阶段按顺序实现 `radiance()` 的材质分支。每次只打开 `DIFF`、`SPEC` 或 `REFR` 一种材质，显示当前 bounce 的 ray direction、throughput mask、累计 radiance 和命中材质，观察路径状态机如何工作。
 - 第三阶段给 diffuse 分支加入余弦半球采样和顶灯 next event prediction。比较只靠随机反弹、直接采样顶灯、二者混合三种版本的噪声、能量偏差和收敛速度，记录源码中已知能量问题的影响。
 - 第四阶段实现 progressive accumulation。Buffer A 的 alpha 保存累计样本数，RGB 保存累计均值；分别观察 1、16、64、256、1024 帧时 Cornell box 彩色反弹、镜面反射和玻璃焦散近似如何收敛。
-- 第五阶段测试路径控制参数。调整 `SAMPLES`、最大路径深度、Fresnel 概率、Russian roulette 和是否重置累积，记录玻璃球、镜面球、漫反射墙面和顶灯周围噪声变化。
+- 第五阶段测试路径控制参数。调整 `SAMPLES`、最大路径深度、Fresnel 概率、是否补实现 Russian roulette 和是否重置累积，记录玻璃球、镜面球、漫反射墙面和顶灯周围噪声变化。
 - 最后把它和 MIS Cornell/path tracing 样本对照：smallpt 更适合学路径状态、材质分支和跨帧累积；MIS 样本更适合学直接光采样权重。不要用单帧截图评价最终质量。
 - 增加 smallpt scene inspector。9 个 sphere 的位置、半径、材质、是否为墙面/物体/灯和解析相交结果逐项显示。
 - 做 radiance path debugger。每个 bounce 的命中物体、材质分支 DIFF/SPEC/REFR、ray direction、throughput mask、emission/direct light 和累计 radiance 记录成表。
 - 建 progressive accumulation 面板。上一帧 RGB/alpha 样本数、新样本、累计均值、resize/reset 风险和 1/16/64/256/1024 帧收敛队列并排显示。
 - 做材质分支对照。只漫反射、只镜面、只折射、三者混合、带/不带 next event prediction 的噪声和能量差异并排。
-- 前端展示建议：提供 Cornell sphere scene map、path-bounce table、feedback-accumulation timeline、material-branch toggles、sample-count scrubber 和“渐进式 path tracer 单帧噪声正常”提示。
+前端展示建议：
+- 提供 Cornell sphere scene map，列出 9 个 sphere 的位置、半径、材质、是否为墙面/物体/灯和解析相交结果。
+- 做 path-bounce table，记录每个 bounce 的命中物体、材质分支 DIFF/SPEC/REFR、ray direction、throughput mask、emission/direct light 和累计 radiance。
+- 做 feedback-accumulation timeline：上一帧 RGB/alpha、新样本、累计均值、resize/reset 风险和 1/16/64/256/1024 帧收敛队列。
+- 做材质分支对照：只漫反射、只镜面、只折射、三者混合、带/不带 next event prediction 的噪声和能量差异。
+- 提供 material-branch toggles、sample-count scrubber 和“渐进式 path tracer 单帧噪声正常”提示。
 
 ## 其他信息
 
@@ -76,7 +227,7 @@ deep_status: reviewed_visual_and_code
 
 场景由 9 个 sphere 构成。前 6 个半径 `1e5` 的巨大球模拟左右墙、前后墙、地面和天花板；第 6 个小球是镜面， 第 7 个小球是折射玻璃，第 8 个大球/光源提供顶灯。用球模拟平面让 `intersect()` 只需要一种解析求交函数，这正是 smallpt 适合教学的原因：几何系统极简，注意力集中在路径采样。
 
-`radiance()` 是路径循环。每次命中后根据材质分三支：`DIFF` 用余弦半球随机方向，并可选 next event prediction 直接采样顶灯球体；`SPEC` 只做完美反射；`REFR` 计算折射方向、Fresnel 反射概率和 Russian roulette，在反射与折射之间随机选择。`mask` 保存路径 throughput，`acc` 累积发光和直接采样贡献。
+`radiance()` 是路径循环。每次命中后根据材质分三支：`DIFF` 用余弦半球随机方向，并可选 next event prediction 直接采样顶灯球体；`SPEC` 只做完美反射；`REFR` 计算折射方向和 Fresnel 反射概率，并在反射与折射之间随机选择；源码注释明确 Russian roulette 未实现。`mask` 保存路径 throughput，`acc` 累积发光和直接采样贡献。
 
 Buffer A 负责 progressive accumulation。每帧每像素跑 `SAMPLES=4` 条路径，从 iChannel0 读取上一帧累计均值和样本数 `accum.a`，再用 `(accum.rgb * accum.a + color) / samples` 更新平均值。Image pass 只把 buffer 结果 clamp 后做 `pow(1/2.2)` 显示。这个结构能解释为什么截图有噪声：它依赖时间收敛，单帧或少帧预览不会干净。
 

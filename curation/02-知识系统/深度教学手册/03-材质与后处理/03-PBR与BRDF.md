@@ -439,7 +439,7 @@ Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求
 
 **对照阅读**
 
-#188 Simple path tracer / 教学型单 pass path tracer、#608 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和预览遮罩、#664 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#159 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer
+#188 Simple path tracer / 教学型单 pass path tracer、#608 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和预览遮罩、#134 GLSL smallpt / GLSL 版 smallpt path tracer、#664 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...
 
 **边界与注意**
 
@@ -477,7 +477,7 @@ Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求
 
 **对照阅读**
 
-#159 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#664 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#98 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader、#134 GLSL smallpt / GLSL 版 smallpt path tracer
+#159 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#664 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#134 GLSL smallpt / GLSL 版 smallpt path tracer、#98 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader
 
 **边界与注意**
 
@@ -577,7 +577,7 @@ Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小
 
 **做法拆解**
 
-### 当前代码阅读 两 pass：Buffer A 负责路径追踪和累积，Image pass 只做 gamma 输出。initSpheres 用 9 个大/小 sphere 构造 smallpt 经典 Cornell box：超大球模拟墙面、两个物体球和顶光。intersect 做解析球求交。 radiance 是核心路径追踪循环，支持 DIFF、SPEC、REFR 三种材质：漫反射用随机半球 jitter，镜面用 reflect，折射用 Fresnel/Russian roulette 分支。Buffer A 每帧读取上一帧颜色和样本数 accum.a，把新样本平均进去。Image pass 对 buffer 结果做 clamp 和 pow(1/2.2)。 ### 学习拆解与改写 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：相机射线与解析几何求交、多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：进阶样本。 学习说明： 一个 GLSL 版 smallpt path tracer。它用解析 sphere 场景构造 Cornell box，在 buffer 中进行多材质路径追踪并跨帧累积样本，Image pass 只负责 gamma 校正显示。 学习要点： - 用大球模拟平面是 smallpt 经典技巧，能用统一 sphere intersection 表达 Cornell box。 - 自反馈 buffer 的 alpha 可保存累计样本数，RGB 保存累计均值。 - path trac…
+### Pass 与数据流 这是 Basic Montecarlo 之后最适合读的经典 path tracer。两者都用 feedback buffer 做渐进收敛，但数据语义略有差别：Basic Montecarlo 在 buffer 里保存颜色总和和样本数；本例 Buffer A 保存累计均值和样本数，每帧用新样本更新均值。几何也从 SDF raymarch 换成 smallpt 的解析 sphere 场景，重点转向材质分支和路径状态机。 | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Buffer A | buffer | buffer_a.glsl | 0:Buffer A self feedback / previous mean | 0:4dXGR8 accumulated mean RGB + sample count | | Image | image | image.glsl | 0:Buffer A accumulation | 0:4dfGRr gamma display | 数据流可以分成六层： 1. Scene setup：initSpheres() 用 9 个 sphere 构造 Cornell box。前 6 个半径 1e5 的大球模拟墙面，两个小球分别是镜面和折射材质，顶灯也是球。 2. Analytic intersection：intersect(Sphere, Ray) 解二次方程，intersect(Ray, out t, out Sphere, avoid) 遍历 9 个球并跳过刚命中过的 …
 
 **独特亮点**
 
@@ -591,7 +591,7 @@ Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小
 
 **对照阅读**
 
-#28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#259 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#245 RiverScape / 水体峡湾 progressive path tracer、#955 Cook-Torrance / Cook-Torrance 材质教学 ray tracer
+#245 RiverScape / 水体峡湾 progressive path tracer、#28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#259 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#955 Cook-Torrance / Cook-Torrance 材质教学 ray tracer
 
 **边界与注意**
 

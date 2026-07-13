@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T13:46:30.147Z",
+  "generated_at": "2026-07-13T13:50:36.787Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -18370,11 +18370,14 @@
       "document_path": "curation/01-深读源文档/逐篇分析/4sfGDB-GLSL_smallpt.md",
       "likes": 184,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
+        "simulation-fluid",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "material.pbr-brdf",

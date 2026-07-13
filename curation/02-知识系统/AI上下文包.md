@@ -49,7 +49,7 @@ npm run taxonomy:build
 
 ## 可用主题
 
-- `shader-fundamentals` (807): Shader 基础与坐标系统
+- `shader-fundamentals` (808): Shader 基础与坐标系统
 - `raymarching-sdf` (822): 光线步进 / 距离场 SDF
 - `procedural-noise` (625): 程序噪声 / fBM
 - `fractal-folding` (362): 分形 / 空间折叠
@@ -59,13 +59,13 @@ npm run taxonomy:build
 - `path-tracing` (86): 路径追踪 / 光线追踪
 - `postprocessing` (584): 后处理 / 图像滤镜
 - `multi-pass-feedback` (480): 多 Pass / 反馈
-- `simulation-fluid` (352): 模拟 / 流体状态
+- `simulation-fluid` (353): 模拟 / 流体状态
 - `patterns-geometry` (567): 图案 / 几何 / 平铺
 - `space-energy` (504): 太空 / 火焰 / 能量
 - `audio-sound` (92): 音频 / 声音
 - `interaction-game-ui` (616): 交互 / 游戏 / UI
 - `texture-media` (513): 纹理 / 媒体采样
-- `optimization-code-golf` (243): 优化 / 短代码
+- `optimization-code-golf` (244): 优化 / 短代码
 - `visual-composition` (853): 视觉构图 / 风格
 
 已索引 shader 数量：1000

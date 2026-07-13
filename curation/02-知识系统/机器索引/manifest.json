@@ -611,7 +611,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 807
+        "count": 808
       },
       {
         "id": "raymarching-sdf",
@@ -661,7 +661,7 @@
       {
         "id": "simulation-fluid",
         "title": "模拟 / 流体状态",
-        "count": 352
+        "count": 353
       },
       {
         "id": "patterns-geometry",
@@ -691,7 +691,7 @@
       {
         "id": "optimization-code-golf",
         "title": "优化 / 短代码",
-        "count": 243
+        "count": 244
       },
       {
         "id": "visual-composition",

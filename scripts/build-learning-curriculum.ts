@@ -627,7 +627,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '|---|---|---|',
     '| 法线与遮蔽基础 | #823 Sphere - occlusion、#888 Cheap curvature | 解析 AO、SDF 曲率、法线差分和如何把几何凹凸转成明暗层次。 |',
     '| Soft shadow | #263 Soft Shadow Variation、#799 Analytic Direct Lighting | 阴影 ray、距离比率、半影宽度和解析 2D 光照的对照。 |',
-    '| Monte Carlo 入门 | #310 Basic Montecarlo、#426 GLSL smallpt | 随机采样、路径累积、噪声和渐进收敛；Basic Montecarlo 负责讲每帧一条路径、alpha 样本数和 `rgb/a` progressive mean。 |',
+    '| Monte Carlo 入门 | #310 Basic Montecarlo、#426 GLSL smallpt | 随机采样、路径累积、噪声和渐进收敛；Basic Montecarlo 负责讲每帧一条路径、alpha 样本数和 `rgb/a` progressive mean，GLSL smallpt 负责讲 Cornell sphere scene、DIFF/SPEC/REFR 分支和 Fresnel 抽样。 |',
     '| 屏幕/场传播 GI | #198 Screen Space Horizon GI、#220 Radiance Cascades 3D、#423 Light Propagation Volume | 从局部遮蔽走向多反弹近似，理解 screen-space horizon、surface probe cascade 和 voxel SH propagation 的边界。 |',
     '| 随机路径追踪 | #250 Path traced GI、#475 stochastic path tracer v1 | 多 buffer 累积、材质采样和稳定收敛问题；Path traced GI 要特别看 world-hit reprojection、previous hit buffer 和 GI-only history。 |',
     '',
