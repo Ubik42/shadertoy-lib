@@ -1,35 +1,35 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:45:56.041Z",
+  "generated_at": "2026-07-13T10:48:43.890Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
   "total": 1000,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 129,
+      "visual.abstract-pattern": 127,
       "visual.abstract-pattern.flow-field-lines": 11,
-      "visual.abstract-pattern.fractal": 32,
-      "visual.abstract-pattern.geometry-array": 34,
+      "visual.abstract-pattern.fractal": 33,
+      "visual.abstract-pattern.geometry-array": 31,
       "visual.abstract-pattern.glow-neon-abstract": 8,
       "visual.abstract-pattern.kaleidoscope-mirror": 3,
       "visual.abstract-pattern.noise-texture": 12,
       "visual.abstract-pattern.simulation-field": 12,
       "visual.abstract-pattern.tiling-voronoi": 15,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 145,
+      "visual.cosmic-sci-fi": 146,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 78,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 79,
       "visual.cosmic-sci-fi.nebula": 12,
       "visual.cosmic-sci-fi.planet-moon": 32,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 12,
-      "visual.material-object": 234,
+      "visual.material-object": 233,
       "visual.material-object.architecture-city-interior": 50,
       "visual.material-object.fabric-cloth": 7,
       "visual.material-object.glass-crystal-gem": 36,
       "visual.material-object.liquid-slime-gel": 37,
-      "visual.material-object.mechanical-device": 57,
+      "visual.material-object.mechanical-device": 56,
       "visual.material-object.metal-pbr": 27,
       "visual.material-object.wax-skin-sss": 20,
       "visual.nature": 174,
@@ -56,19 +56,19 @@
       "visual.organic-character.creature-animal": 18,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 6,
-      "visual.postprocess-media": 80,
-      "visual.postprocess-media.bloom-glow": 10,
-      "visual.postprocess-media.blur-dof-bokeh": 19,
+      "visual.postprocess-media": 77,
+      "visual.postprocess-media.bloom-glow": 9,
+      "visual.postprocess-media.blur-dof-bokeh": 18,
       "visual.postprocess-media.color-tonemapping": 3,
       "visual.postprocess-media.crt-vhs-glitch": 2,
-      "visual.postprocess-media.pixel-ascii-lofi": 3,
+      "visual.postprocess-media.pixel-ascii-lofi": 2,
       "visual.postprocess-media.watercolor-sketch-stylization": 43,
-      "visual.ui-game-education": 155,
+      "visual.ui-game-education": 160,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
-      "visual.ui-game-education.icon-interface": 6,
-      "visual.ui-game-education.interaction-demo": 6,
-      "visual.ui-game-education.tutorial-reference": 86
+      "visual.ui-game-education.icon-interface": 5,
+      "visual.ui-game-education.interaction-demo": 7,
+      "visual.ui-game-education.tutorial-reference": 91
     },
     "all_paths": {
       "technique": 9455,
@@ -128,29 +128,29 @@
       "technique.state-simulation.reaction-diffusion": 19,
       "technique.state-simulation.temporal-accumulation": 115,
       "visual": 1000,
-      "visual.abstract-pattern": 129,
+      "visual.abstract-pattern": 127,
       "visual.abstract-pattern.flow-field-lines": 11,
-      "visual.abstract-pattern.fractal": 32,
-      "visual.abstract-pattern.geometry-array": 34,
+      "visual.abstract-pattern.fractal": 33,
+      "visual.abstract-pattern.geometry-array": 31,
       "visual.abstract-pattern.glow-neon-abstract": 8,
       "visual.abstract-pattern.kaleidoscope-mirror": 3,
       "visual.abstract-pattern.noise-texture": 12,
       "visual.abstract-pattern.simulation-field": 12,
       "visual.abstract-pattern.tiling-voronoi": 15,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 145,
+      "visual.cosmic-sci-fi": 146,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 78,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 79,
       "visual.cosmic-sci-fi.nebula": 12,
       "visual.cosmic-sci-fi.planet-moon": 32,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 12,
-      "visual.material-object": 234,
+      "visual.material-object": 233,
       "visual.material-object.architecture-city-interior": 50,
       "visual.material-object.fabric-cloth": 7,
       "visual.material-object.glass-crystal-gem": 36,
       "visual.material-object.liquid-slime-gel": 37,
-      "visual.material-object.mechanical-device": 57,
+      "visual.material-object.mechanical-device": 56,
       "visual.material-object.metal-pbr": 27,
       "visual.material-object.wax-skin-sss": 20,
       "visual.nature": 174,
@@ -177,19 +177,19 @@
       "visual.organic-character.creature-animal": 18,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 6,
-      "visual.postprocess-media": 80,
-      "visual.postprocess-media.bloom-glow": 10,
-      "visual.postprocess-media.blur-dof-bokeh": 19,
+      "visual.postprocess-media": 77,
+      "visual.postprocess-media.bloom-glow": 9,
+      "visual.postprocess-media.blur-dof-bokeh": 18,
       "visual.postprocess-media.color-tonemapping": 3,
       "visual.postprocess-media.crt-vhs-glitch": 2,
-      "visual.postprocess-media.pixel-ascii-lofi": 3,
+      "visual.postprocess-media.pixel-ascii-lofi": 2,
       "visual.postprocess-media.watercolor-sketch-stylization": 43,
-      "visual.ui-game-education": 155,
+      "visual.ui-game-education": 160,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
-      "visual.ui-game-education.icon-interface": 6,
-      "visual.ui-game-education.interaction-demo": 6,
-      "visual.ui-game-education.tutorial-reference": 86
+      "visual.ui-game-education.icon-interface": 5,
+      "visual.ui-game-education.interaction-demo": 7,
+      "visual.ui-game-education.tutorial-reference": 91
     }
   },
   "records": [
@@ -16451,8 +16451,8 @@
       "sequence": 178,
       "source_url": "https://www.shadertoy.com/view/MdXSWn",
       "document_path": "curation/01-深读源文档/逐篇分析/MdXSWn-mandelbulb_.md",
-      "primary_visual_path": "visual.material-object.mechanical-device",
-      "primary_visual_label_path": "主分类/材质与物体/机械_装置_显示设备",
+      "primary_visual_path": "visual.abstract-pattern.fractal",
+      "primary_visual_label_path": "主分类/抽象与图案/分形",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -16473,13 +16473,14 @@
         "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
-        "visual.material-object.mechanical-device"
+        "visual.abstract-pattern.fractal"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 144,
         "matched_terms": [
-          "超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|car|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "Mandelbulb - derivative|Mandelbulb 分形雕塑|解析导数 Mandelbulb|Mandelbulb analytic distance estimator|orbit trap Mandelbulb",
+          "分形|fractal|mandel|julia|menger|apollonian|kleinian",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -75794,8 +75795,8 @@
       "sequence": 844,
       "source_url": "https://www.shadertoy.com/view/4lGSDw",
       "document_path": "curation/01-深读源文档/逐篇分析/4lGSDw-Fourier_-_interpolation.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -75810,13 +75811,13 @@
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
         "technique.runtime.complete-preview",
-        "visual.abstract-pattern.geometry-array"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.65,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 14,
+        "visual_score": 124,
         "matched_terms": [
-          "几何阵列|几何|geometry|lattice|grid|array|polyhedron|primitive",
+          "Fourier - interpolation|DFT 曲线插值|Fourier 曲线重建|Fourier curve reconstruction|离散点路径插值",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "segment|bezier|curve|line distance|线段距离|曲线"
@@ -75976,10 +75977,11 @@
         "technique.runtime.complete-preview",
         "visual.abstract-pattern.fractal"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 144,
         "matched_terms": [
+          "Mandelbulb - derivative|Mandelbulb 分形雕塑|解析导数 Mandelbulb|Mandelbulb analytic distance estimator|orbit trap Mandelbulb",
           "分形|fractal|mandel|julia|menger|apollonian|kleinian",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
@@ -78120,8 +78122,8 @@
       "sequence": 869,
       "source_url": "https://www.shadertoy.com/view/3sBBRK",
       "document_path": "curation/01-深读源文档/逐篇分析/3sBBRK-_4k_The_vanishing_of_Ashlar.md",
-      "primary_visual_path": "visual.postprocess-media.bloom-glow",
-      "primary_visual_label_path": "主分类/图像后处理/Bloom_Glow",
+      "primary_visual_path": "visual.abstract-pattern.geometry-array",
+      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -78160,19 +78162,21 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.multi-pass",
-        "visual.postprocess-media.bloom-glow"
+        "visual.abstract-pattern.geometry-array"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 138,
         "matched_terms": [
-          "bloom|glow|辉光|光晕",
+          "[4k] The vanishing of Ashlar|The vanishing of Ashlar|Ashlar 几何重构|PC 4k intro 几何演出|demoscene path traced intro|八面体盒体几何演出",
+          "几何阵列|几何|geometry|lattice|grid|array|polyhedron|primitive",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "topic:path-tracing",
+          "bloom|glow|辉光|光晕",
           "topic:postprocessing",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
@@ -78465,8 +78469,8 @@
       "sequence": 873,
       "source_url": "https://www.shadertoy.com/view/wsGSRz",
       "document_path": "curation/01-深读源文档/逐篇分析/wsGSRz-Flying_into_digital_tunnel.md",
-      "primary_visual_path": "visual.postprocess-media.bloom-glow",
-      "primary_visual_label_path": "主分类/图像后处理/Bloom_Glow",
+      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
+      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.bloom-glow",
@@ -78493,19 +78497,20 @@
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.hash-random",
         "technique.runtime.complete-preview",
-        "visual.postprocess-media.bloom-glow"
+        "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 124,
         "matched_terms": [
-          "bloom|glow|辉光|光晕",
+          "Flying into digital tunnel|数字隧道|高速飞入数字隧道|repeated box digital tunnel|digital tunnel|科技穿梭通道",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
+          "bloom|glow|辉光|光晕",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机"
@@ -78544,8 +78549,8 @@
       "sequence": 874,
       "source_url": "https://www.shadertoy.com/view/msjXDR",
       "document_path": "curation/01-深读源文档/逐篇分析/msjXDR-Curved_Surface_Reflection.md",
-      "primary_visual_path": "visual.ui-game-education.icon-interface",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/图标_界面",
+      "primary_visual_path": "visual.ui-game-education.interaction-demo",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/交互演示",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.curve-segment",
@@ -78593,13 +78598,13 @@
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation",
-        "visual.ui-game-education.icon-interface"
+        "visual.ui-game-education.interaction-demo"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 124,
         "matched_terms": [
-          "图标|界面|UI|GUI|interface|menu|button|picker",
+          "Curved Surface Reflection|交互式 2D 曲面反射|2D 光线反射实验台|interactive curve reflection|2D ray simulator control points",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -79828,8 +79833,8 @@
       "sequence": 888,
       "source_url": "https://www.shadertoy.com/view/Xts3WM",
       "document_path": "curation/01-深读源文档/逐篇分析/Xts3WM-Cheap_curvature.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -79859,13 +79864,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
-        "visual.abstract-pattern.geometry-array"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.65,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 14,
+        "visual_score": 124,
         "matched_terms": [
-          "几何阵列|几何|geometry|lattice|grid|array|polyhedron|primitive",
+          "Cheap curvature|SDF 曲率可视化|曲率等值线|SDF Laplacian curvature|curvature-driven material mask",
           "cubemap|环境贴图",
           "input:cubemap",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -83836,8 +83841,8 @@
       "sequence": 930,
       "source_url": "https://www.shadertoy.com/view/XsyGRW",
       "document_path": "curation/01-深读源文档/逐篇分析/XsyGRW-2D_SDF_Toy.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -83861,13 +83866,13 @@
         "technique.postprocess.antialiasing",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
-        "visual.abstract-pattern.geometry-array"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.45,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 124,
         "matched_terms": [
-          "fallback:default-visual",
+          "2D SDF Toy|2D SDF 调试工具|距离场等值线|signed distance toy|2D sphere tracing visualizer",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
@@ -84134,10 +84139,11 @@
         "technique.state-simulation.multi-pass",
         "visual.postprocess-media.blur-dof-bokeh"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 144,
         "matched_terms": [
+          "post: bokeh blur, octagon 4pass|八边形 bokeh blur|四 pass 八边形散景|octagon bokeh blur|multipass octagon aperture",
           "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
@@ -84912,8 +84918,8 @@
       "sequence": 942,
       "source_url": "https://www.shadertoy.com/view/stVfWc",
       "document_path": "curation/01-深读源文档/逐篇分析/stVfWc-Reservoir_sampling.md",
-      "primary_visual_path": "visual.postprocess-media.pixel-ascii-lofi",
-      "primary_visual_label_path": "主分类/图像后处理/像素_ASCII_低保真",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -84955,13 +84961,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.postprocess-media.pixel-ascii-lofi"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 124,
         "matched_terms": [
-          "像素|ASCII|低保真|pixel|ascii|lofi|8bit|8-bit",
+          "Reservoir sampling|Reservoir AO|储层采样环境遮蔽|ReSTIR reservoir sample reuse|temporal spatial reservoir AO",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -89239,8 +89245,8 @@
       "sequence": 988,
       "source_url": "https://www.shadertoy.com/view/4dj3Dw",
       "document_path": "curation/01-深读源文档/逐篇分析/4dj3Dw-Raymarched_Surface_Displacement.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -89273,13 +89279,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.abstract-pattern.geometry-array"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.65,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 14,
+        "visual_score": 124,
         "matched_terms": [
-          "几何阵列|几何|geometry|lattice|grid|array|polyhedron|primitive",
+          "Raymarched Surface Displacement|纹理位移表面|raymarched texture displacement|triplanar distance displacement|纹理高度进入距离函数",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "mouse|iMouse|鼠标",
@@ -89831,8 +89837,8 @@
       "sequence": 995,
       "source_url": "https://www.shadertoy.com/view/ltsyWl",
       "document_path": "curation/01-深读源文档/逐篇分析/ltsyWl-Simpler_dither_godrays.md",
-      "primary_visual_path": "visual.postprocess-media.blur-dof-bokeh",
-      "primary_visual_label_path": "主分类/图像后处理/模糊_景深_散景",
+      "primary_visual_path": "visual.postprocess-media.bloom-glow",
+      "primary_visual_label_path": "主分类/图像后处理/Bloom_Glow",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.postprocess.antialiasing",
@@ -89859,13 +89865,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.state-simulation.multi-pass",
-        "visual.postprocess-media.blur-dof-bokeh"
+        "visual.postprocess-media.bloom-glow"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 124,
         "matched_terms": [
-          "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
+          "Simpler dither godrays|屏幕空间 god rays|径向采样光束|bufferless god rays|dithered radial light shafts",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
           "antialias|AA|FXAA|抗锯齿",
