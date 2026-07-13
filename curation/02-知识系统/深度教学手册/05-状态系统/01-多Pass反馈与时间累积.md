@@ -72,7 +72,7 @@
 
 - Shader 数量：11
 - 难度范围：3-5
-- 角色结构：参考 6，核心 2，封顶 1，教程 1，进阶 1
+- 角色结构：参考 6，核心 2，进阶 2，封顶 1
 - 预览能力：完整可预览 8，视觉可预览 3
 - 整理质量：初次深读 11，二次复查 11，二次审计候选 11
 
@@ -228,7 +228,7 @@ Reservoir 的最小形式可以只保存候选、权重和样本数；先理解�
 - 原站：https://www.shadertoy.com/view/4syGWK
 - 深读：[doc](../../../01-深读源文档/逐篇分析/4syGWK-Jump_Flooding.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
-- 难度与角色：4 / 教程，优先级 95
+- 难度与角色：4 / 进阶，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_jfa_distance_transform）
 - 技术标签：2D 形状函数、mask 与抗锯齿、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、鼠标、纹理采样、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 2，image 1；input buffer 5，texture 1；预览 完整可预览
@@ -515,7 +515,7 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 
 **对照阅读**
 
-#827 ♫ Neuron proximitors / 音频驱动的 GPU 点状态网络、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#421 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例
+#827 ♫ Neuron proximitors / 音频驱动的 GPU 点状态网络、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#683 Jump Flooding / 多 buffer 的 2D 距离场生成演示、#421 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...
 
 **边界与注意**
 

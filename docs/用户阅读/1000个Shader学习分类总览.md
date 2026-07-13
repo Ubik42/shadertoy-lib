@@ -1,6 +1,6 @@
 # 1000 个 Shader 学习分类总览
 
-生成时间：2026-07-13T10:07:47.720Z
+生成时间：2026-07-13T10:10:22.761Z
 
 这份文档是给人看的单文件学习分类一览。每个 shader 只出现一次，按“学习阶段 -> 学习章节 -> shader”组织；它比按热度排序的附录更适合检查分类是否合理。
 
@@ -218,7 +218,7 @@
 | 120 | Neural Stanford Bunny (5 kb) | 用隐式神经网络压缩的 Stanford Bunny | 4/进阶/88 | 材质与物体/金属_PBR 材质 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wtVyWK-Neural_Stanford_Bunny_5_kb_.md) |
 | 138 | Neon Lit Hexagons | 实时 raymarch 的霓虹六边形科幻地面 | 4/核心/88 | 生物与角色/细胞_血管_有机结构 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsVfz1-Neon_Lit_Hexagons.md) |
 | 143 | HOWTO: Ray Marching | ray marching 入门教学 shader | 3/教程/98 | UI_游戏_教学/教程_技法图鉴 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XllGW4-HOWTO_Ray_Marching.md) |
-| 145 | h e e e l i x | 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he... | 4/核心/89 | 图像后处理/水彩_素描_风格化 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sVczV-h_e_e_e_l_i_x.md) |
+| 145 | h e e e l i x | 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he... | 4/核心/89 | 生物与角色/细胞_血管_有机结构 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sVczV-h_e_e_e_l_i_x.md) |
 | 170 | Fish swimming | 用骨架式 SDF 建模的游鱼 shader | 4/核心/90 | 生物与角色/动物_怪物 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldj3Dm-Fish_swimming.md) |
 | 171 | Trippy Triangle | 用 box SDF 和旋转坐标拼出的彩色 Penrose tr... | 3/案例/87 | 抽象与图案/平铺_Truchet_Voronoi | 6 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/fslcDS-Trippy_Triangle.md) |
 | 172 | Full Spectrum Cyber | 赛博蜂巢隧道 shader | 4/核心/88 | 抽象与图案/平铺_Truchet_Voronoi | 6 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XcXXzS-Full_Spectrum_Cyber.md) |
@@ -246,7 +246,7 @@
 | 377 | Sculpture III | 单 pass 的抽象程序雕塑 shader | 4/核心/89 | 材质与物体/金属_PBR 材质 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtjSDK-Sculpture_III.md) |
 | 390 | Cellular Tiled Tunnel | 以廉价 3D cellular tile 近似二阶 Voron... | 4/核心/89 | 生物与角色/细胞_血管_有机结构 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MscSDB-Cellular_Tiled_Tunnel.md) |
 | 392 | Sphere FBM | 用 sphere fields 构造 FBM 距离场的 SDF 示例 | 4/核心/89 | 抽象与图案/分形 | 9 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Ws3XWl-Sphere_FBM.md) |
-| 397 | Raymarching Antialiasing | raymarched 软管场景，用来展示距离场抗锯齿 | 4/参考/92 | 图像后处理/像素_ASCII_低保真 | 5 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llXGR4-Raymarching_Antialiasing.md) |
+| 397 | Raymarching Antialiasing | raymarched 软管场景，用来展示距离场抗锯齿 | 4/参考/92 | 生物与角色/细胞_血管_有机结构 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llXGR4-Raymarching_Antialiasing.md) |
 | 408 | Steel Lattice | raymarched 钢铁晶格通道 | 4/核心/89 | 材质与物体/机械_装置_显示设备 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tlSWl-Steel_Lattice.md) |
 | 439 | MetaHexaBalls | 早期 metaball/hexa-ball raymarch... | 3/核心/88 | 抽象与图案/平铺_Truchet_Voronoi | 5 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mss3WN-MetaHexaBalls.md) |
 | 451 | DULL SKULL - Prometheus | 以人体骨骼和骷髅为主题的 SDF 雕刻 shader | 5/参考/92 | 生物与角色/骨骼_动作_程序角色 | 9 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/DlyyWR-DULL_SKULL_-_Prometheus.md) |
@@ -276,7 +276,7 @@
 | 702 | ᴇ  s  ᴄ  ʜ  ᴇ  ʀ  ᴡ  ᴀ  ᴠ  ᴇ | 重建模量的 SDF 人物/雕塑 shader | 5/参考/93 | 图像后处理/水彩_素描_风格化 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wtf3RM-_s_.md) |
 | 708 | Mike | 高质量的 SDF 角色建模案例 | 5/参考/94 | 抽象与图案/几何阵列 | 12 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsXGWr-Mike.md) |
 | 744 | Flying Centipede | 单 pass 程序生物 shader | 5/参考/94 | 生物与角色/动物_怪物 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ttlGR4-Flying_Centipede.md) |
-| 756 | Quadratic Bezier - distance | 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... | 4/教程/95 | 抽象与图案/噪声纹理 | 10 | P2:视觉主分类低置信度；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldj3Wh-Quadratic_Bezier_-_distance.md) |
+| 756 | Quadratic Bezier - distance | 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... | 4/进阶/95 | 生物与角色/细胞_血管_有机结构 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldj3Wh-Quadratic_Bezier_-_distance.md) |
 | 774 | Extruded Bauhaus Truchet Pattern | 完整的程序材质/几何构图样本 | 5/参考/95 | 生物与角色/细胞_血管_有机结构 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md) |
 | 783 | GCLH [Commented] | 注释友好的 SDF 地砖 + DNA helix raymar... | 4/教程/90 | 抽象与图案/平铺_Truchet_Voronoi | 9 | P2:视觉主分类低置信度；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mt33W2-GCLH_Commented_.md) |
 | 788 | Endless living creature | 极简有机体 raymarch shader | 2/案例/86 | 材质与物体/液体_黏液_凝胶 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tljXWy-Endless_living_creature.md) |
@@ -411,7 +411,7 @@
 | 248 | Precalculated Voronoi Heightmap | 把多尺度 Voronoi 预计算成 heightmap 再 r... | 4/核心/91 | 抽象与图案/平铺_Truchet_Voronoi | 11 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldtGWj-Precalculated_Voronoi_Heightmap.md) |
 | 343 | Abstract Plane | 随机 3D tile 抽象地表 shader | 4/核心/89 | 自然与环境/地形/山脉_峡谷 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sGSRV-Abstract_Plane.md) |
 | 540 | sin_wave | 黑白正弦高度场切片 shader | 2/教程/88 | 自然与环境/水体/海面_海浪 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tsKSzR-sin_wave.md) |
-| 737 | Triangulated Heightfield Trick | 针对规则高度场三角网格的 ray traversal 技巧演示 | 4/教程/95 | 自然与环境/地形/山脉_峡谷 | 9 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlcBRX-Triangulated_Heightfield_Trick.md) |
+| 737 | Triangulated Heightfield Trick | 针对规则高度场三角网格的 ray traversal 技巧演示 | 4/进阶/95 | 自然与环境/地形/山脉_峡谷 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlcBRX-Triangulated_Heightfield_Trick.md) |
 | 743 | Triangulated Heightfield Trick 2 | 三角网格高度场 ray tracing 技巧演示 | 5/进阶/96 | 自然与环境/地形/山脉_峡谷 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tlXSzB-Triangulated_Heightfield_Trick_2.md) |
 
 ### 体素、网格遍历与离散空间（28）
@@ -442,11 +442,11 @@
 | 839 | Lanterns | 使用 2D grid DDA 加速程序化灯笼场景的 raytr... | 4/核心/93 | 材质与物体/机械_装置_显示设备 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sB3D1-Lanterns.md) |
 | 843 | Voxel Pac-Man | 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景 | 4/核心/93 | UI_游戏_教学/小游戏 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MlfGR4-Voxel_Pac-Man.md) |
 | 867 | Geometric Cellular Surfaces | 非常有工程价值的 cubemap 体数据打包样本 | 5/参考/96 | 生物与角色/细胞_血管_有机结构 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Wt33zH-Geometric_Cellular_Surfaces.md) |
-| 894 | 2D SDF Quadtree Prisms | quadtree 方格棱柱 raymarch shader | 4/教程/95 | 生物与角色/细胞_血管_有机结构 | 10 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/mltyDX-2D_SDF_Quadtree_Prisms.md) |
+| 894 | 2D SDF Quadtree Prisms | quadtree 方格棱柱 raymarch shader | 4/进阶/95 | 抽象与图案/几何阵列 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/mltyDX-2D_SDF_Quadtree_Prisms.md) |
 | 896 | Cube Castle | 程序化体素城堡生成器 | 5/参考/97 | 材质与物体/建筑_城市_室内 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/DtBGzt-Cube_Castle.md) |
 | 940 | Isosurface with SSS | 把 128^3 密度场和光穿透结果打包进 cubemap page | 5/参考/98 | 材质与物体/蜡质_皮肤_次表面散射 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WdjfDG-Isosurface_with_SSS.md) |
 | 946 | Sparse grid marching | 稀疏重复网格 marching 技术示例 | 3/教程/93 | 生物与角色/细胞_血管_有机结构 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlfGDs-Sparse_grid_marching.md) |
-| 969 | Polar Grid Raymarch Traversal | 极坐标网格 traversal 与 SDF raymarch... | 5/参考/96 | 材质与物体/机械_装置_显示设备 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
+| 969 | Polar Grid Raymarch Traversal | 极坐标网格 traversal 与 SDF raymarch... | 5/参考/96 | 抽象与图案/几何阵列 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
 | 999 | Snub Polygon Raymarch Traversal | 基于 snub polygon 镶嵌的 raymarch 城市场景 | 5/参考/96 | 图像后处理/水彩_素描_风格化 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/W3V3zR-Snub_Polygon_Raymarch_Traversal.md) |
 
 ## 3. 材质与画面可信度：光照、透明、PBR 与后处理（138）
@@ -465,7 +465,7 @@
 | 220 | Radiance Cascades 3D | 把 Radiance Cascades 思路扩展到 3D 的实... | 5/参考/94 | 抽象与图案/几何阵列 | 10 | P2:视觉主分类低置信度；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/X3XfRM-Radiance_Cascades_3D.md) |
 | 250 | Path traced GI | 多 buffer path traced GI 实验 | 5/参考/94 | 抽象与图案/分形 | 15 | P2:视觉主分类低置信度；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Wt3XRX-Path_traced_GI.md) |
 | 263 | Soft Shadow Variation | raymarch 软阴影算法对照 shader | 3/教程/95 | 抽象与图案/几何阵列 | 5 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsKcDD-Soft_Shadow_Variation.md) |
-| 310 | Basic Montecarlo | 渐进式 Monte Carlo/path tracing 教学... | 4/教程/94 | UI_游戏_教学/教程_技法图鉴 | 13 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsdGzl-Basic_Montecarlo.md) |
+| 310 | Basic Montecarlo | 渐进式 Monte Carlo/path tracing 教学... | 4/进阶/94 | UI_游戏_教学/教程_技法图鉴 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsdGzl-Basic_Montecarlo.md) |
 | 407 | More spheres | 简单但完整的彩球 path tracer | 4/核心/91 | 图像后处理/模糊_景深_散景 | 8 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsX3DH-More_spheres.md) |
 | 430 | Shiny sphere lights | 解析几何灯光 demo | 4/核心/91 | 抽象与图案/几何阵列 | 10 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltjGDd-Shiny_sphere_lights.md) |
 | 475 | stochastic path tracer v1 | 教学型随机路径追踪器 | 5/参考/94 | 材质与物体/建筑_城市_室内 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ddcRn-stochastic_path_tracer_v1.md) |
@@ -882,7 +882,7 @@
 | 518 | Fractal Explorer Multi-res. | 可交互的 Mandalay 分形浏览器 | 5/参考/94 | 抽象与图案/分形 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdV3Wz-Fractal_Explorer_Multi-res.md) |
 | 539 | Face Generator | 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 5/参考/93 | 生物与角色/人物_人脸 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WtXfDs-Face_Generator_.md) |
 | 562 | Sinking | 反馈驱动的蓝绿色星云/下沉空间 shader | 3/核心/89 | 图像后处理/水彩_素描_风格化 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsVfWy-Sinking.md) |
-| 683 | Jump Flooding | 多 buffer 的 2D 距离场生成演示 | 4/教程/95 | 生物与角色/动物_怪物 | 11 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4syGWK-Jump_Flooding.md) |
+| 683 | Jump Flooding | 多 buffer 的 2D 距离场生成演示 | 4/进阶/95 | UI_游戏_教学/教程_技法图鉴 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4syGWK-Jump_Flooding.md) |
 | 692 | Desert Passage II | 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 5/参考/94 | 材质与物体/建筑_城市_室内 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WdGcDt-Desert_Passage_II.md) |
 | 827 | ♫ Neuron proximitors | 音频驱动的 GPU 点状态网络 | 4/核心/89 | 抽象与图案/几何阵列 | 11 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlsBDj-_Neuron_proximitors_.md) |
 | 942 | Reservoir sampling | 神庙廊柱场景中的储层采样环境遮蔽案例 | 5/参考/96 | 图像后处理/像素_ASCII_低保真 | 12 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/stVfWc-Reservoir_sampling.md) |

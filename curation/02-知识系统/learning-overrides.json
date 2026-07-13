@@ -3408,9 +3408,9 @@
       "primary_chapter": "material.normals-shadows-ao",
       "secondary_chapters": ["systems.multipass-feedback", "geometry.sdf-primitives-composition"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
-      "reasons": ["渐进式 Monte Carlo/path tracing 教学", "随机采样、SDF 求交、多 bounce、显式光源和 alpha 存 sample count 组成路径追踪基础"],
+      "reasons": ["渐进式 Monte Carlo/path tracing 进阶课", "随机采样、SDF 求交、多 bounce、显式光源和 alpha 存 sample count 组成路径追踪闭环，适合在基础光照后学习"],
       "review_status": "manual_deep_read"
     },
     {
@@ -7511,9 +7511,9 @@
       "primary_chapter": "systems.multipass-feedback",
       "secondary_chapters": ["foundation.shaping-2d", "geometry.sdf-primitives-composition", "systems.texture-media"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
-      "reasons": ["Jump Flooding 距离变换教学", "buffer 中存最近种子坐标，12 轮 3x3 大步长传播生成图像 SDF，并用第二个 buffer 保存演示快照"],
+      "reasons": ["Jump Flooding 距离变换进阶教学", "buffer 中存最近种子坐标，12 轮 3x3 大步长传播生成图像 SDF，并用第二个 buffer 保存演示快照"],
       "review_status": "manual_deep_read"
     },
     {
@@ -8105,9 +8105,9 @@
       "primary_chapter": "geometry.heightfield-tracing",
       "secondary_chapters": ["geometry.ray-setup-intersections", "natural.terrain-landscape"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
-      "reasons": ["规则高度场三角网格 traversal", "xz grid DDA、对角线划分、ray-plane 命中和每步只更新一个新顶点高度，构成低采样三角地形 ray tracing"],
+      "reasons": ["规则高度场三角网格 traversal 进阶样本", "xz grid DDA、对角线划分、ray-plane 命中和每步只更新一个新顶点高度，构成低采样三角地形 ray tracing"],
       "review_status": "manual_deep_read"
     },
     {
@@ -8314,9 +8314,9 @@
       "primary_chapter": "geometry.sdf-primitives-composition",
       "secondary_chapters": ["geometry.ray-setup-intersections", "systems.texture-media", "material.normals-shadows-ao"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
-      "reasons": ["解析二次 Bezier 距离场", "sdBezier 求曲线最近点，mapD 连续生成多段曲线，mapDUV 返回曲线局部参数用于贴图、bump、法线和 shading"],
+      "reasons": ["解析二次 Bezier 距离场进阶样本", "sdBezier 求曲线最近点，mapD 连续生成多段曲线，mapDUV 返回曲线局部参数用于贴图、bump、法线和 shading"],
       "review_status": "manual_deep_read"
     },
     {
@@ -9832,9 +9832,9 @@
       "primary_chapter": "geometry.voxel-grid",
       "secondary_chapters": ["geometry.sdf-primitives-composition", "material.normals-shadows-ao", "systems.texture-media"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
-      "reasons": ["quadtree 方格棱柱准遍历", "getGrid/map/rayMarch 同时计算 cell 细分、SDF 棱柱和 cell 边界距离，适合学习网格结构如何限制 raymarch 步长"],
+      "reasons": ["quadtree 方格棱柱准遍历进阶样本", "getGrid/map/rayMarch 同时计算 cell 细分、SDF 棱柱和 cell 边界距离，适合学习网格结构如何限制 raymarch 步长"],
       "review_status": "manual_deep_read"
     },
     {

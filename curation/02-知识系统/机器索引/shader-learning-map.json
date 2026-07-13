@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:07:46.519Z",
+  "generated_at": "2026-07-13T10:10:21.588Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -19617,7 +19617,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -19631,26 +19631,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
           {
             "chapter": "geometry.space-repetition-folding",
             "score": 18,
@@ -19687,9 +19667,29 @@
             "reason": "技术是 2D SDF/线段距离"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
           }
         ],
         "manual_reasons": [
@@ -42056,7 +42056,7 @@
         "SDF 基元、布尔组合与 Raymarching"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "why_learn": "一个渐进式 Monte Carlo/path tracing 教学 shader。它用 SDF sphere tracing 找交点，用随机半球方向做多次反弹，并把每帧的一条路径累积到 buffer 中，最终在 image pass 里平均、tone map 和 gamma 校正。",
       "key_takeaways": [
@@ -42156,8 +42156,8 @@
           }
         ],
         "manual_reasons": [
-          "渐进式 Monte Carlo/path tracing 教学",
-          "随机采样、SDF 求交、多 bounce、显式光源和 alpha 存 sample count 组成路径追踪基础"
+          "渐进式 Monte Carlo/path tracing 进阶课",
+          "随机采样、SDF 求交、多 bounce、显式光源和 alpha 存 sample count 组成路径追踪闭环，适合在基础光照后学习"
         ],
         "summary_excerpt": "一个渐进式 Monte Carlo/path tracing 教学 shader。它用 SDF sphere tracing 找交点，用随机半球方向做多次反弹，并把每帧的一条路径累积到 buffer 中，最终在 image pass 里平均、tone map 和 gamma 校正。"
       }
@@ -53713,7 +53713,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -53726,21 +53726,6 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -53749,6 +53734,16 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           },
           {
             "chapter": "foundation.shaping-2d",
@@ -53764,6 +53759,11 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "主分类是有机/半透明材质"
           },
           {
             "chapter": "composition.performance-codegolf",
@@ -92482,7 +92482,7 @@
         "纹理、Cubemap、视频与外部媒体"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
       "why_learn": "Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像素图中的轮廓点初始化为种子坐标，再通过 12 轮 3x3 大步长传播快速得到每个像素的最近种子点，最终可视化为方向场或彩虹距离场。适合学习 JFA、图像 SDF 预计算和 shader feedback buffer 的算法结构。",
       "key_takeaways": [
@@ -92501,7 +92501,7 @@
         "把场景和后期拆成两个 pass",
         "写一个简单 TAA/累积 buffer"
       ],
-      "visual_category": "主分类/生物与角色/动物_怪物",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
@@ -92560,28 +92560,28 @@
             "reason": "文本强调 2D/形状"
           },
           {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 12,
+            "reason": "文本强调应用/UI/复刻"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
           }
         ],
         "manual_reasons": [
-          "Jump Flooding 距离变换教学",
+          "Jump Flooding 距离变换进阶教学",
           "buffer 中存最近种子坐标，12 轮 3x3 大步长传播生成图像 SDF，并用第二个 buffer 保存演示快照"
         ],
         "summary_excerpt": "Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像素图中的轮廓点初始化为种子坐标，再通过 12 轮 3x3 大步长传播快速得到每个像素的最近种子点，最终可视化为方向场或彩虹距离场。适合学习 JFA、图像 SDF 预计算和 shader feedback buffer 的算法结构。"
@@ -99994,7 +99994,7 @@
         "地形、山谷、沙漠与自然场景"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
       "why_learn": "一个针对规则高度场三角网格的 ray traversal 技巧演示。它把 grid DDA、对角线划分和滚动更新三角顶点结合起来，实现每步单 height sample 的 ray-triangle 测试。",
       "key_takeaways": [
@@ -100091,7 +100091,7 @@
           }
         ],
         "manual_reasons": [
-          "规则高度场三角网格 traversal",
+          "规则高度场三角网格 traversal 进阶样本",
           "xz grid DDA、对角线划分、ray-plane 命中和每步只更新一个新顶点高度，构成低采样三角地形 ray tracing"
         ],
         "summary_excerpt": "一个针对规则高度场三角网格的 ray traversal 技巧演示。它把 grid DDA、对角线划分和滚动更新三角顶点结合起来，实现每步单 height sample 的 ray-triangle 测试。"
@@ -102641,7 +102641,7 @@
         "法线、阴影、AO 与基础光照"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
       "why_learn": "一个用解析二次 Bezier 距离函数构造三维有机曲线的 raymarch shader。它把曲线最近点、连续段生成、曲线表面 UV、纹理位移、法线、阴影和 AO 放在一个单 pass 里，是学习“程序曲线变成可渲染 SDF”的高价值样本。",
       "key_takeaways": [
@@ -102660,7 +102660,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/曲线_线段距离",
@@ -102723,23 +102723,23 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "主分类是有机/半透明材质"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "文本强调半透明/SSS"
+          },
+          {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
           }
         ],
         "manual_reasons": [
-          "解析二次 Bezier 距离场",
+          "解析二次 Bezier 距离场进阶样本",
           "sdBezier 求曲线最近点，mapD 连续生成多段曲线，mapDUV 返回曲线局部参数用于贴图、bump、法线和 shading"
         ],
         "summary_excerpt": "一个用解析二次 Bezier 距离函数构造三维有机曲线的 raymarch shader。它把曲线最近点、连续段生成、曲线表面 UV、纹理位移、法线、阴影和 AO 放在一个单 pass 里，是学习“程序曲线变成可渲染 SDF”的高价值样本。"
@@ -121615,7 +121615,7 @@
         "纹理、Cubemap、视频与外部媒体"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
       "why_learn": "一个 quadtree 方格棱柱 raymarch shader。它把二维 SDF 方块按 quadtree 规则细分，再挤出为不同高度的 3D prism，并用 cell-boundary 距离限制步进，是学习“网格结构 + SDF raymarch + 准遍历”的高价值样本。",
       "key_takeaways": [
@@ -121634,7 +121634,7 @@
         "给体素块加边线",
         "把 hash cell 变成随机城市/方块地形"
       ],
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/抽象与图案/几何阵列",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
@@ -121660,6 +121660,11 @@
             "chapter": "foundation.shaping-2d",
             "score": 8,
             "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 10,
+            "reason": "主分类是图案几何"
           },
           {
             "chapter": "foundation.shaping-2d",
@@ -121705,15 +121710,10 @@
             "chapter": "systems.texture-media",
             "score": 14,
             "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
           }
         ],
         "manual_reasons": [
-          "quadtree 方格棱柱准遍历",
+          "quadtree 方格棱柱准遍历进阶样本",
           "getGrid/map/rayMarch 同时计算 cell 细分、SDF 棱柱和 cell 边界距离，适合学习网格结构如何限制 raymarch 步长"
         ],
         "summary_excerpt": "一个 quadtree 方格棱柱 raymarch shader。它把二维 SDF 方块按 quadtree 规则细分，再挤出为不同高度的 3D prism，并用 cell-boundary 距离限制步进，是学习“网格结构 + SDF raymarch + 准遍历”的高价值样本。"
@@ -132112,7 +132112,7 @@
         "给体素块加边线",
         "把 hash cell 变成随机城市/方块地形"
       ],
-      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
+      "visual_category": "主分类/抽象与图案/几何阵列",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",

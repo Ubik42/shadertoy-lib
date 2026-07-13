@@ -313,7 +313,7 @@
 | 307 | [SH18] The Eye / 程序化眼部特写 | 反射、折射、Fresnel 与玻璃/水/晶体 | 5 | capstone | 94 | [doc](../../01-深读源文档/逐篇分析/MsKBDG-_SH18_The_Eye.md) |
 | 308 | Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画 | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 89 | [doc](../../01-深读源文档/逐篇分析/7dGfWW-Giant_Ventifacts_Of_Calientis_V.md) |
 | 309 | Transparent Cube Field / 低成本透明立方体体积场 | 半透明、次表面散射与有机材质 | 3 | core | 88 | [doc](../../01-深读源文档/逐篇分析/ll2SRy-Transparent_Cube_Field.md) |
-| 310 | Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学... | 法线、阴影、AO 与基础光照 | 4 | tutorial | 94 | [doc](../../01-深读源文档/逐篇分析/MsdGzl-Basic_Montecarlo.md) |
+| 310 | Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学... | 法线、阴影、AO 与基础光照 | 4 | advanced | 94 | [doc](../../01-深读源文档/逐篇分析/MsdGzl-Basic_Montecarlo.md) |
 | 311 | 1D, 2D & 3D Value Noise / value noise 教学 shader | Hash、随机、噪声与 fBM | 2 | tutorial | 97 | [doc](../../01-深读源文档/逐篇分析/4dS3Wd-_1D_2D_3D_Value_Noise.md) |
 | 312 | Neptune Racing / 带声音的外星地形竞速飞行 shader | 地形、山谷、沙漠与自然场景 | 4 | core | 90 | [doc](../../01-深读源文档/逐篇分析/XtX3Rr-Neptune_Racing.md) |
 | 313 | Image Based PBR Material / Shadertoy 版 image based PBR 材质实验 | PBR、BRDF、粗糙度与金属度 | 5 | reference | 95 | [doc](../../01-深读源文档/逐篇分析/ld3SRr-Image_Based_PBR_Material.md) |
@@ -686,7 +686,7 @@
 | 680 | Radial Blur / 经典径向模糊 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | tutorial | 90 | [doc](../../01-深读源文档/逐篇分析/4sfGRn-Radial_Blur.md) |
 | 681 | Blocks / 纹理化二维 Voronoi 方块 shader | Hash、随机、噪声与 fBM | 3 | core | 90 | [doc](../../01-深读源文档/逐篇分析/lsSGRc-Blocks.md) |
 | 682 | Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../01-深读源文档/逐篇分析/XtGcDK-Interactive_Fluid_Simulation.md) |
-| 683 | Jump Flooding / 多 buffer 的 2D 距离场生成演示 | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | tutorial | 95 | [doc](../../01-深读源文档/逐篇分析/4syGWK-Jump_Flooding.md) |
+| 683 | Jump Flooding / 多 buffer 的 2D 距离场生成演示 | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | advanced | 95 | [doc](../../01-深读源文档/逐篇分析/4syGWK-Jump_Flooding.md) |
 | 684 | Raymarched reaction-diffusion / Raymarched reaction-diffusion 可... | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 92 | [doc](../../01-深读源文档/逐篇分析/MstXWS-Raymarched_reaction-diffusion.md) |
 | 685 | No Man's Starfield / 程序化星图飞行 shader | 星空、星云、行星与宇宙尺度 | 4 | core | 92 | [doc](../../01-深读源文档/逐篇分析/MtcGDf-No_Man_s_Starfield.md) |
 | 686 | Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现 | 反射、折射、Fresnel 与玻璃/水/晶体 | 2 | tutorial | 91 | [doc](../../01-深读源文档/逐篇分析/4ljXDy-Rain_Screen.md) |
@@ -740,7 +740,7 @@
 | 734 | Soap bubbles 2D / 绿色背景上的多层透明肥皂泡 | Hash、随机、噪声与 fBM | 3 | core | 90 | [doc](../../01-深读源文档/逐篇分析/llsSDf-Soap_bubbles_2D.md) |
 | 735 | Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本 | 云、雾、烟与体积积分 | 3 | core | 90 | [doc](../../01-深读源文档/逐篇分析/XlSSzV-Another_Cloudy_Tunnel_2.md) |
 | 736 | Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 83 | [doc](../../01-深读源文档/逐篇分析/Mdt3Df-Snow_as_shown_in_sweden_.md) |
-| 737 | Triangulated Heightfield Trick / 针对规则高度场三角网格的 ray traversal 技巧演示 | 高度场追踪：海面、地形与单值表面 | 4 | tutorial | 95 | [doc](../../01-深读源文档/逐篇分析/XlcBRX-Triangulated_Heightfield_Trick.md) |
+| 737 | Triangulated Heightfield Trick / 针对规则高度场三角网格的 ray traversal 技巧演示 | 高度场追踪：海面、地形与单值表面 | 4 | advanced | 95 | [doc](../../01-深读源文档/逐篇分析/XlcBRX-Triangulated_Heightfield_Trick.md) |
 | 738 | Time Coordinates / Doctor Who 风格的时间坐标线框 shader | 2D 形状函数、mask 与抗锯齿 | 2 | case-study | 85 | [doc](../../01-深读源文档/逐篇分析/Xd2XWR-Time_Coordinates.md) |
 | 739 | Britney's Spaceship / video texture 驱动的分形飞船 raymarch... | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 91 | [doc](../../01-深读源文档/逐篇分析/4tX3Rj-Britney_s_Spaceship.md) |
 | 740 | Squishy balls / 把简化物理状态写进 feedback buffer | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 93 | [doc](../../01-深读源文档/逐篇分析/ltjBzK-Squishy_balls.md) |
@@ -759,7 +759,7 @@
 | 753 | Everything's A Caustic / “流体场驱动焦散”的多 pass shader | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 95 | [doc](../../01-深读源文档/逐篇分析/WdBGDm-Everything_s_A_Caustic.md) |
 | 754 | Xor - Cool Lake / 短小的水面折射/反射参考 | 水体与海面 | 3 | core | 91 | [doc](../../01-深读源文档/逐篇分析/MlXGWf-Xor_-_Cool_Lake.md) |
 | 755 | CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader | 相机射线与解析几何求交 | 2 | tutorial | 95 | [doc](../../01-深读源文档/逐篇分析/lsfGDB-CoordSys_-_intersection.md) |
-| 756 | Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... | SDF 基元、布尔组合与 Raymarching | 4 | tutorial | 95 | [doc](../../01-深读源文档/逐篇分析/ldj3Wh-Quadratic_Bezier_-_distance.md) |
+| 756 | Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... | SDF 基元、布尔组合与 Raymarching | 4 | advanced | 95 | [doc](../../01-深读源文档/逐篇分析/ldj3Wh-Quadratic_Bezier_-_distance.md) |
 | 757 | Alien Space Jockey / 单 pass 高复杂度 SDF 电影场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../01-深读源文档/逐篇分析/mdB3Rh-Alien_Space_Jockey.md) |
 | 758 | [Inércia 2022] Energetic Flyby / livecoded 分形飞行隧道 | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 88 | [doc](../../01-深读源文档/逐篇分析/csjGDD-_In_rcia_2022_Energetic_Flyby.md) |
 | 759 | Fast Atmosphere / 面向实时用途的半物理大气散射 shader | 云、雾、烟与体积积分 | 5 | reference | 98 | [doc](../../01-深读源文档/逐篇分析/lcfSRl-Fast_Atmosphere.md) |
@@ -897,7 +897,7 @@
 | 891 | [SH18] Humanimation / 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 97 | [doc](../../01-深读源文档/逐篇分析/ltdcW7-_SH18_Humanimation_.md) |
 | 892 | Creation Stone / 透明蓝色宝石/水晶 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | reference | 96 | [doc](../../01-深读源文档/逐篇分析/XdcyDM-Creation_Stone.md) |
 | 893 | kaleidoscopic iterative function / 极简 KIFS 分形 raymarch shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../01-深读源文档/逐篇分析/MdKyRw-kaleidoscopic_iterative_function.md) |
-| 894 | 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader | 体素、网格遍历与离散空间 | 4 | tutorial | 95 | [doc](../../01-深读源文档/逐篇分析/mltyDX-2D_SDF_Quadtree_Prisms.md) |
+| 894 | 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader | 体素、网格遍历与离散空间 | 4 | advanced | 95 | [doc](../../01-深读源文档/逐篇分析/mltyDX-2D_SDF_Quadtree_Prisms.md) |
 | 895 | Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... | 水体与海面 | 4 | reference | 95 | [doc](../../01-深读源文档/逐篇分析/DtBGWW-Rough_Seas_Porthole.md) |
 | 896 | Cube Castle / 程序化体素城堡生成器 | 体素、网格遍历与离散空间 | 5 | reference | 97 | [doc](../../01-深读源文档/逐篇分析/DtBGzt-Cube_Castle.md) |
 | 897 | Neon Tunnel / 以 SDF 路径和 glow accumulation 为核心... | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 86 | [doc](../../01-深读源文档/逐篇分析/wl2SRK-Neon_Tunnel.md) |

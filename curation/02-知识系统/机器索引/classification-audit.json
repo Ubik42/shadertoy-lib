@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:07:47.733Z",
+  "generated_at": "2026-07-13T10:10:22.772Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -10,12 +10,12 @@
   "total": 1000,
   "issue_counts": {
     "thin-manual-reason": 47,
-    "low-visual-confidence": 235,
+    "low-visual-confidence": 233,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74,
     "learning-visual-hard-mismatch": 43,
-    "tutorial-too-hard": 24
+    "tutorial-too-hard": 19
   },
   "records": [
     {
@@ -2778,7 +2778,7 @@
       "name": "h e e e l i x",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
@@ -5700,17 +5700,10 @@
       "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 311,
@@ -7216,20 +7209,13 @@
       "name": "Raymarching Antialiasing",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "reference",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 398,
@@ -12476,20 +12462,13 @@
       "name": "Jump Flooding",
       "primary_chapter": "systems.multipass-feedback",
       "primary_chapter_title": "多 Pass 管线、反馈 Buffer 与时间累积",
-      "visual_category": "主分类/生物与角色/动物_怪物",
-      "visual_confidence": 0.82,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 684,
@@ -13493,17 +13472,10 @@
       "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
       "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 738,
@@ -13826,26 +13798,13 @@
       "name": "Quadratic Bezier - distance",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/抽象与图案/噪声纹理",
-      "visual_confidence": 0.68,
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.68，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 757,
@@ -16222,20 +16181,13 @@
       "name": "2D SDF Quadtree Prisms",
       "primary_chapter": "geometry.voxel-grid",
       "primary_chapter_title": "体素、网格遍历与离散空间",
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/抽象与图案/几何阵列",
       "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 895,
@@ -17543,7 +17495,7 @@
       "name": "Polar Grid Raymarch Traversal",
       "primary_chapter": "geometry.voxel-grid",
       "primary_chapter_title": "体素、网格遍历与离散空间",
-      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
+      "visual_category": "主分类/抽象与图案/几何阵列",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",

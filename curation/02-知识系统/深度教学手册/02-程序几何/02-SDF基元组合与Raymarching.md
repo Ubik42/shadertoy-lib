@@ -73,7 +73,7 @@
 
 - Shader 数量：91
 - 难度范围：1-5
-- 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
+- 角色结构：核心 41，参考 18，教程 12，案例 11，进阶 9
 - 预览能力：完整可预览 91
 - 整理质量：初次深读 91，二次复查 91，二次审计候选 47
 
@@ -459,7 +459,7 @@ SDF 返回 vec2(distance, id)，可以在同一个 map 中同时做几何合并�
 
 **对照阅读**
 
-#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#482 Ray Marching: Part 6 / ray marching 教程第六部分的 CSG 示例、#2 Raymarching - Primitives / SDF/raymarching 基元图鉴
+#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目、#482 Ray Marching: Part 6 / ray marching 教程第六部分的 CSG 示例、#2 Raymarching - Primitives / SDF/raymarching 基元图鉴、#672 Ray Marching: Part 2 / ray marching 教程 shader
 
 **边界与注意**
 
@@ -548,7 +548,7 @@ shortestDistanceToSurface 是最标准的 SDF march 模板，适合新 shader �
 - 原站：https://www.shadertoy.com/view/ldj3Wh
 - 深读：[doc](../../../01-深读源文档/逐篇分析/ldj3Wh-Quadratic_Bezier_-_distance.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
-- 难度与角色：4 / 教程，优先级 95
+- 难度与角色：4 / 进阶，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
 - 技术标签：相机射线与解析几何求交、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、解析几何求交、曲线_线段距离、SDF_Raymarching、纹理采样、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
@@ -573,7 +573,7 @@ shortestDistanceToSurface 是最标准的 SDF march 模板，适合新 shader �
 
 **对照阅读**
 
-#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#708 Mike / 高质量的 SDF 角色建模案例、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader
+#708 Mike / 高质量的 SDF 角色建模案例、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader
 
 **边界与注意**
 
@@ -1371,7 +1371,7 @@ metaballs 的 field 函数要关注导数连续性，quintic 比 cubic 更适合
 
 **对照阅读**
 
-#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...
+#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...
 
 **边界与注意**
 
@@ -2010,7 +2010,7 @@ Spherical Fibonacci 点适合在球面上均匀放置触须、刺、毛发或采
 
 **对照阅读**
 
-#744 Flying Centipede / 单 pass 程序生物 shader、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader、#370 Insect / 固定输入纹理驱动的程序化昆虫动画、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...
+#744 Flying Centipede / 单 pass 程序生物 shader、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader、#370 Insect / 固定输入纹理驱动的程序化昆虫动画
 
 **边界与注意**
 
