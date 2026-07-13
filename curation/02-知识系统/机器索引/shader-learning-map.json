@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:09:13.731Z",
+  "generated_at": "2026-07-13T11:11:38.481Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -9407,7 +9407,7 @@
         "给水面加 Fresnel",
         "做 RGB 色散对比"
       ],
-      "visual_category": "主分类/图像后处理/Bloom_Glow",
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/抗锯齿",
@@ -9431,23 +9431,38 @@
           },
           {
             "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 18,
-            "reason": "主分类是后处理"
+            "reason": "技术是反射/折射/Fresnel"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
           },
           {
             "chapter": "geometry.space-repetition-folding",
@@ -9463,21 +9478,6 @@
             "chapter": "geometry.space-repetition-folding",
             "score": 20,
             "reason": "技术是分形/折叠"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
           },
           {
             "chapter": "composition.large-scene-organization",
@@ -23312,7 +23312,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/Bloom_Glow",
@@ -57377,7 +57377,7 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/UI_游戏_教学/图标_界面",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/抗锯齿",
@@ -57389,19 +57389,19 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 22,
-            "reason": "文本强调 2D/形状"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 12,
+            "reason": "文本强调应用/UI/复刻"
           },
           {
             "chapter": "geometry.sdf-primitives-composition",
@@ -57424,14 +57424,14 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 7,
-            "reason": "UI/游戏 topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 12,
-            "reason": "文本强调应用/UI/复刻"
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -64064,7 +64064,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/抽象与图案/发光抽象_霓虹",
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/抗锯齿",
@@ -64100,6 +64100,26 @@
             "reason": "文本强调后处理"
           },
           {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
+          },
+          {
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
@@ -64118,26 +64138,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 6,
             "reason": "pass 数量 3"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "分形/折叠 topic"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 20,
-            "reason": "技术是分形/折叠"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
           }
         ],
         "manual_reasons": [
@@ -67858,7 +67858,7 @@
         "用鼠标注入流体",
         "用键盘切换调试视图"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/UI_游戏_教学/图标_界面",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/音乐 FFT",
@@ -67915,24 +67915,24 @@
             "reason": "文本强调模拟系统"
           },
           {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 12,
+            "reason": "文本强调应用/UI/复刻"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
           }
         ],
         "manual_reasons": [
@@ -110770,7 +110770,7 @@
         "比较快版和高质量版",
         "记录一个可复用近似"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
+      "visual_category": "主分类/抽象与图案/发光抽象_霓虹",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/色调映射",
@@ -110788,11 +110788,6 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "主分类是天空大气"
           },
           {
             "chapter": "natural.clouds-fog-volume",
@@ -110843,6 +110838,11 @@
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
           }
         ],
         "manual_reasons": [
