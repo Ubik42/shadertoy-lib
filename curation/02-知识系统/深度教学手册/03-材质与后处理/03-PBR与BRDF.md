@@ -35,7 +35,7 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 |---|---|---|
 | 公式课件 | #36 Physically Based Shading | D/G/F、roughness、metallic、diffuse/specular 能量分配和交互式参数解释。 |
 | IBL 管线 | #745 PBR + IBL、#313 Image Based PBR Material | irradiance、prefiltered env、BRDF LUT 和 cubemap 预积分；重点是环境光如何变成材质输入。 |
-| 直接光与 MIS | #794 Direct Light using MIS、#714 Veach 1997 Fig 9.4 | BRDF sampling、light sampling、PDF 和 MIS 权重；重点是采样噪声和无偏估计。 |
+| 直接光与 MIS | #794 Direct Light using MIS、#714 Veach 1997 Fig 9.4、Path tracing cornellbox with MIS | BRDF sampling、light sampling、PDF 和 MIS 权重；Direct Light/Veach 负责三栏估计器对照，Cornell MIS 负责把 NEE 与 BRDF hit-light 权重放进 path tracer bounce。 |
 | 面积光近似 | #972 Area lights | 不完整路径追踪也能演示面积光高光：球灯/管灯在光源形体上找接近反射方向的点，并把光源角半径折算进有效 roughness。 |
 | Disney/path tracing | #997 Path Tracing (Disney BRDF)、#656 Path Tracing (Disney BSDF) | 多材质 lobe、渐进累积和真实路径采样；适合在理解前面公式后再读。 |
 
@@ -425,7 +425,7 @@ Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求
 
 **做法拆解**
 
-### 当前代码阅读 这是 single image pass 的极简 path tracer，没有外部输入，也没有累积 buffer。它把 Cornell Box 几何、采样、可见性测试和 MIS 全部写在一个 pass 里。 关键路径： - encrypt_tea() / get_random() 用 TEA hash 为每个像素和 sample 生成随机数。 - sample_disk() / sample_cos_hemisphere() 负责均匀 disk 和余弦半球采样。 - construct_ONB_frisvad() 根据表面法线构建局部坐标系，用于把半球采样方向转到世界空间。 - intersect_plane()、intersect_box()、intersect_light()、intersect() 手写 Cornell Box、两个 box 和面积光的求交。 - test_visibility() 用二次求交判断点到光源采样点之间是否被遮挡。 - pt_mis() 是主体路径追踪函数：每次 bounce 同时做 next event estimation 和 BRDF 采样，并用 light pdf / brdf pdf 做 MIS 权重。 - mainImage() 每像素采样 NUM_SAMPLES = 32 次，使用 dFdx/dFdy 做亚像素 jitter，最后 gamma 校正输出。 这个样本没有 temporal accumulation，因此截图保留噪声；它的价值是把 MIS path tracing 的核心公式压在一个可读文件里。 Pass 结构如下： | Pass |…
+### Pass 与数据流 这是 Simple path tracer 之后的下一步：它仍然是单 Image pass、硬编码 Cornell Box、单帧多样本，但不再只做“是否主动采光”的对照，而是在同一个 bounce 内把 next event estimation 与 BRDF sampling 两种估计器合并。学习重点是：同一条直接光路径既可能由“采面积光”得到，也可能由“采 BRDF 后碰到灯”得到，因此需要用两个 PDF 的相对大小分配贡献。 | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 数据流可以分成七层： 1. Render constants：NUM_SAMPLES=32、NUM_BOUNCES=3，没有 feedback buffer，所以噪声只靠单帧 sample 数压低。 2. Light state：light_size、light_area、light_position、light_normal 和 light_albedo.a 在 mainImage() 初始化；矩形面积光随时间在顶部移动。 3. Random stream：flat_idx 加 sample seed，经 encrypt_tea() 得到每像素每样本随机数，驱动相机 jitter、光源采样和 BRDF 采样。 4. Local sampling：sample_cos_hemisphere() 在局部坐标采余弦半球，construct_ONB_…
 
 **独特亮点**
 

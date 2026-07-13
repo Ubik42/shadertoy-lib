@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T13:54:04.850Z",
+  "generated_at": "2026-07-13T13:56:46.241Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -13475,7 +13475,8 @@
         "postprocessing",
         "multi-pass-feedback",
         "patterns-geometry",
-        "space-energy"
+        "space-energy",
+        "visual-composition"
       ],
       "primary_chapter": "material.pbr-brdf",
       "primary_chapter_title": "PBR、BRDF、粗糙度与金属度",
@@ -13568,24 +13569,24 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.pbr-brdf",
-            "score": 5,
-            "reason": "真实感渲染 topic"
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "路径追踪工程 topic"
           },
           {
-            "chapter": "material.pbr-brdf",
-            "score": 22,
-            "reason": "技术是 PBR/BRDF"
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           },
           {
-            "chapter": "material.pbr-brdf",
-            "score": 18,
-            "reason": "文本强调 PBR/BRDF"
-          },
-          {
-            "chapter": "material.postprocess-color",
+            "chapter": "composition.large-scene-organization",
             "score": 12,
-            "reason": "后处理 topic"
+            "reason": "主分类是复杂对象/场景"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 12,
+            "reason": "技术是路径追踪工程"
           }
         ],
         "manual_reasons": [
