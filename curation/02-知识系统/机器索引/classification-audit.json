@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:57:16.226Z",
+  "generated_at": "2026-07-13T10:59:40.972Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -10,7 +10,7 @@
   "total": 1000,
   "issue_counts": {
     "thin-manual-reason": 46,
-    "low-visual-confidence": 102,
+    "low-visual-confidence": 91,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74
@@ -1883,19 +1883,12 @@
       "primary_chapter": "natural.space-planet-nebula",
       "primary_chapter_title": "星空、星云、行星与宇宙尺度",
       "visual_category": "主分类/宇宙与科幻/星空_星系",
-      "visual_confidence": 0.79,
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 101,
@@ -2203,20 +2196,13 @@
       "name": "English Lane",
       "primary_chapter": "composition.large-scene-organization",
       "primary_chapter_title": "大型场景组织、材质 ID、模块化与镜头",
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_category": "主分类/自然与环境/植被/草地",
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "capstone",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 120,
@@ -4218,19 +4204,13 @@
       "name": "Kerr Newman Black Hole",
       "primary_chapter": "natural.space-planet-nebula",
       "primary_chapter_title": "星空、星云、行星与宇宙尺度",
-      "visual_category": "主分类/宇宙与科幻/星空_星系",
-      "visual_confidence": 0.79,
+      "visual_category": "主分类/宇宙与科幻/黑洞_引力",
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "capstone",
       "priority": 96,
       "preview_capability": "visual-only",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        },
         {
           "code": "high-priority-runtime-risk",
           "severity": "P2",
@@ -5465,20 +5445,13 @@
       "name": "Structured Vol Sampling",
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
-      "visual_category": "主分类/宇宙与科幻/星空_星系",
-      "visual_confidence": 0.79,
+      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "reference",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 316,
@@ -7616,19 +7589,12 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
       "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 446,
@@ -7761,20 +7727,13 @@
       "name": "Tileable Perlin-Worley 3D",
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "reference",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 454,
@@ -8012,19 +7971,12 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
       "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "tutorial",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 469,
@@ -9422,19 +9374,12 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
       "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "tutorial",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 552,
@@ -9919,19 +9864,12 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
       "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 584,
@@ -11054,20 +10992,13 @@
       "name": "3d simplex noise",
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "tutorial",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 653,
@@ -11892,8 +11823,8 @@
       "name": "Synth waves",
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
-      "visual_confidence": 0.82,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 1,
       "role": "case-study",
       "priority": 84,
@@ -15551,20 +15482,13 @@
       "name": "BlackHole",
       "primary_chapter": "natural.space-planet-nebula",
       "primary_chapter_title": "星空、星云、行星与宇宙尺度",
-      "visual_category": "主分类/宇宙与科幻/黑洞_引力",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/宇宙与科幻/星空_星系",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 930,

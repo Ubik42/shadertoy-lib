@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:57:14.262Z",
+  "generated_at": "2026-07-13T10:59:38.699Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
   "total": 1000,
@@ -17,13 +17,13 @@
       "visual.abstract-pattern.simulation-field": 12,
       "visual.abstract-pattern.tiling-voronoi": 15,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 143,
+      "visual.cosmic-sci-fi": 142,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
       "visual.cosmic-sci-fi.energy-laser-plasma": 78,
       "visual.cosmic-sci-fi.nebula": 12,
       "visual.cosmic-sci-fi.planet-moon": 30,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
-      "visual.cosmic-sci-fi.stars-galaxy": 12,
+      "visual.cosmic-sci-fi.stars-galaxy": 11,
       "visual.material-object": 227,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.fabric-cloth": 6,
@@ -32,23 +32,23 @@
       "visual.material-object.mechanical-device": 54,
       "visual.material-object.metal-pbr": 26,
       "visual.material-object.wax-skin-sss": 18,
-      "visual.nature": 189,
+      "visual.nature": 187,
       "visual.nature.fire-smoke": 7,
-      "visual.nature.sky-atmosphere": 54,
+      "visual.nature.sky-atmosphere": 52,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 31,
+      "visual.nature.sky-atmosphere.cloud-sea": 29,
       "visual.nature.sky-atmosphere.fog-mist": 7,
       "visual.nature.terrain": 74,
       "visual.nature.terrain.cave-rock-wall": 7,
       "visual.nature.terrain.mountain-canyon": 57,
       "visual.nature.terrain.snow-ice": 10,
-      "visual.nature.vegetation": 6,
-      "visual.nature.vegetation.grass": 3,
+      "visual.nature.vegetation": 7,
+      "visual.nature.vegetation.grass": 4,
       "visual.nature.vegetation.plants-flowers": 3,
-      "visual.nature.water": 48,
+      "visual.nature.water": 47,
       "visual.nature.water.caustics": 1,
-      "visual.nature.water.ocean-sea": 39,
+      "visual.nature.water.ocean-sea": 38,
       "visual.nature.water.rain-droplets": 2,
       "visual.nature.water.river-lake": 5,
       "visual.nature.water.underwater": 1,
@@ -64,12 +64,12 @@
       "visual.postprocess-media.crt-vhs-glitch": 2,
       "visual.postprocess-media.pixel-ascii-lofi": 2,
       "visual.postprocess-media.watercolor-sketch-stylization": 39,
-      "visual.ui-game-education": 157,
+      "visual.ui-game-education": 160,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 36,
       "visual.ui-game-education.icon-interface": 5,
       "visual.ui-game-education.interaction-demo": 7,
-      "visual.ui-game-education.tutorial-reference": 91
+      "visual.ui-game-education.tutorial-reference": 94
     },
     "all_paths": {
       "technique": 9455,
@@ -139,13 +139,13 @@
       "visual.abstract-pattern.simulation-field": 12,
       "visual.abstract-pattern.tiling-voronoi": 15,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 143,
+      "visual.cosmic-sci-fi": 142,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
       "visual.cosmic-sci-fi.energy-laser-plasma": 78,
       "visual.cosmic-sci-fi.nebula": 12,
       "visual.cosmic-sci-fi.planet-moon": 30,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
-      "visual.cosmic-sci-fi.stars-galaxy": 12,
+      "visual.cosmic-sci-fi.stars-galaxy": 11,
       "visual.material-object": 227,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.fabric-cloth": 6,
@@ -154,23 +154,23 @@
       "visual.material-object.mechanical-device": 54,
       "visual.material-object.metal-pbr": 26,
       "visual.material-object.wax-skin-sss": 18,
-      "visual.nature": 189,
+      "visual.nature": 187,
       "visual.nature.fire-smoke": 7,
-      "visual.nature.sky-atmosphere": 54,
+      "visual.nature.sky-atmosphere": 52,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 31,
+      "visual.nature.sky-atmosphere.cloud-sea": 29,
       "visual.nature.sky-atmosphere.fog-mist": 7,
       "visual.nature.terrain": 74,
       "visual.nature.terrain.cave-rock-wall": 7,
       "visual.nature.terrain.mountain-canyon": 57,
       "visual.nature.terrain.snow-ice": 10,
-      "visual.nature.vegetation": 6,
-      "visual.nature.vegetation.grass": 3,
+      "visual.nature.vegetation": 7,
+      "visual.nature.vegetation.grass": 4,
       "visual.nature.vegetation.plants-flowers": 3,
-      "visual.nature.water": 48,
+      "visual.nature.water": 47,
       "visual.nature.water.caustics": 1,
-      "visual.nature.water.ocean-sea": 39,
+      "visual.nature.water.ocean-sea": 38,
       "visual.nature.water.rain-droplets": 2,
       "visual.nature.water.river-lake": 5,
       "visual.nature.water.underwater": 1,
@@ -186,12 +186,12 @@
       "visual.postprocess-media.crt-vhs-glitch": 2,
       "visual.postprocess-media.pixel-ascii-lofi": 2,
       "visual.postprocess-media.watercolor-sketch-stylization": 39,
-      "visual.ui-game-education": 157,
+      "visual.ui-game-education": 160,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 36,
       "visual.ui-game-education.icon-interface": 5,
       "visual.ui-game-education.interaction-demo": 7,
-      "visual.ui-game-education.tutorial-reference": 91
+      "visual.ui-game-education.tutorial-reference": 94
     }
   },
   "records": [
@@ -9448,10 +9448,11 @@
         "technique.runtime.external-media",
         "visual.cosmic-sci-fi.stars-galaxy"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 148,
         "matched_terms": [
+          "Interstellar|廉价星场穿越|网格步进星点隧道|warp speed starfield|grid stepped star tunnel",
           "星空|星系|银河|starfield|stars|galax|cosmic",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
@@ -11126,8 +11127,8 @@
       "sequence": 119,
       "source_url": "https://www.shadertoy.com/view/fsXXzX",
       "document_path": "curation/01-深读源文档/逐篇分析/fsXXzX-English_Lane.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.nature.vegetation.grass",
+      "primary_visual_label_path": "主分类/自然与环境/植被/草地",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -11166,13 +11167,14 @@
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.nature.vegetation.grass"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 142,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "English Lane|英式乡间小路|绿篱草地乡村场景|English country lane|hedgerow rural lane",
+          "草地|草|grass|blade",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "topic:volumetric-clouds",
@@ -11186,8 +11188,7 @@
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "topic:lighting-materials",
-          "voronoi|cellular|worley|iqnoise"
+          "topic:lighting-materials"
         ],
         "topics": [
           "shader-fundamentals",
@@ -21964,8 +21965,8 @@
       "sequence": 240,
       "source_url": "https://www.shadertoy.com/view/wXdfzj",
       "document_path": "curation/01-深读源文档/逐篇分析/wXdfzj-Kerr_Newman_Black_Hole.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.stars-galaxy",
-      "primary_visual_label_path": "主分类/宇宙与科幻/星空_星系",
+      "primary_visual_path": "visual.cosmic-sci-fi.black-hole-gravity",
+      "primary_visual_label_path": "主分类/宇宙与科幻/黑洞_引力",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
@@ -22010,13 +22011,14 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "visual.cosmic-sci-fi.stars-galaxy"
+        "visual.cosmic-sci-fi.black-hole-gravity"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 144,
         "matched_terms": [
-          "星空|星系|银河|starfield|stars|galax|cosmic",
+          "Kerr Newman Black Hole|Kerr-Newman 黑洞|广义相对论黑洞渲染器|Kerr Newman spacetime renderer|relativistic accretion disk",
+          "黑洞|引力|blackhole|gravity|gravitational",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -22030,8 +22032,7 @@
           "topic:simulation-fluid",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf"
+          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
         ],
         "topics": [
           "shader-fundamentals",
@@ -28818,8 +28819,8 @@
       "sequence": 315,
       "source_url": "https://www.shadertoy.com/view/Mt3GWs",
       "document_path": "curation/01-深读源文档/逐篇分析/Mt3GWs-Structured_Vol_Sampling.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.stars-galaxy",
-      "primary_visual_label_path": "主分类/宇宙与科幻/星空_星系",
+      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -28855,13 +28856,14 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.temporal-accumulation",
-        "visual.cosmic-sci-fi.stars-galaxy"
+        "visual.nature.sky-atmosphere.cloud-sea"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 148,
         "matched_terms": [
-          "星空|星系|银河|starfield|stars|galax|cosmic",
+          "Structured Vol Sampling|黄昏云海结构化采样|体积内云层采样稳定性|structured volume cloud sampling|camera in volume cloud sea",
+          "云层|云海|云雾|cloud|clouds|cloudy",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
@@ -40115,10 +40117,11 @@
         "technique.state-simulation.multi-pass",
         "visual.nature.sky-atmosphere.cloud-sea"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 148,
         "matched_terms": [
+          "Photoreal Clouds|云体多次散射|随机路径追踪云层|photoreal volumetric clouds|cloud multiple scattering",
           "云层|云海|云雾|cloud|clouds|cloudy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
@@ -40133,8 +40136,7 @@
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "noise|simplex|perlin|value noise|噪声",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "topic:lighting-materials"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "raymarching-sdf",
@@ -40829,8 +40831,8 @@
       "sequence": 453,
       "source_url": "https://www.shadertoy.com/view/3dVXDc",
       "document_path": "curation/01-深读源文档/逐篇分析/3dVXDc-Tileable_Perlin-Worley_3D.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -40869,13 +40871,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.multi-pass",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 124,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "Tileable Perlin-Worley 3D|Perlin-Worley 噪声诊断面板|体积云密度资产通道图|Perlin Worley diagnostic panel|RGBA cloud shape texture viewer",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "fbm|多层噪声|octave",
@@ -42240,10 +42242,11 @@
         "technique.runtime.complete-preview",
         "visual.nature.sky-atmosphere.cloud-sea"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 148,
         "matched_terms": [
+          "Cloud raymarching|教学型体积云团|体积云 marcher|beginner cloud raymarching|density cloud sample",
           "云层|云海|云雾|cloud|clouds|cloudy",
           "antialias|AA|FXAA|抗锯齿",
           "topic:postprocessing",
@@ -49361,10 +49364,11 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.nature.sky-atmosphere.cloud-sea"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 148,
         "matched_terms": [
+          "Volume raycasting|基础体积云烟|米黄色体积云团|basic volume raycasting cloud|fixed-step volume cloud",
           "云层|云海|云雾|cloud|clouds|cloudy",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
@@ -52093,10 +52097,11 @@
         "technique.runtime.keyboard-mouse",
         "visual.nature.sky-atmosphere.cloud-sea"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 148,
         "matched_terms": [
+          "Horizon Clouds|地平线体积云|大气球壳云层|horizon volumetric clouds|atmosphere sphere clouds",
           "云层|云海|云雾|cloud|clouds|cloudy",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
@@ -52111,8 +52116,7 @@
           "noise|simplex|perlin|value noise|噪声",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "topic:lighting-materials",
-          "voronoi|cellular|worley|iqnoise",
-          "subsurface|SSS|translucency|次表面|半透明材质|蜡质透光|皮肤透光|thickness"
+          "voronoi|cellular|worley|iqnoise"
         ],
         "topics": [
           "shader-fundamentals",
@@ -58068,8 +58072,8 @@
       "sequence": 652,
       "source_url": "https://www.shadertoy.com/view/XsX3zB",
       "document_path": "curation/01-深读源文档/逐篇分析/XsX3zB-3d_simplex_noise.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.procedural-signal.domain-warp",
         "technique.procedural-signal.fbm",
@@ -58099,13 +58103,13 @@
         "technique.procedural-signal.voronoi-cellular",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 124,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "3d simplex noise|Simplex 噪声教学对照图|灰度噪声算法参考|3D simplex noise reference|simplex fBM comparison panel",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -62917,8 +62921,8 @@
       "sequence": 703,
       "source_url": "https://www.shadertoy.com/view/Wts3DB",
       "document_path": "curation/01-深读源文档/逐篇分析/Wts3DB-Synth_waves.md",
-      "primary_visual_path": "visual.nature.water.ocean-sea",
-      "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -62951,13 +62955,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
-        "visual.nature.water.ocean-sea"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.82,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 124,
         "matched_terms": [
-          "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
+          "3d simplex noise|Simplex 噪声教学对照图|灰度噪声算法参考|3D simplex noise reference|simplex fBM comparison panel",
           "antialias|AA|FXAA|抗锯齿",
           "topic:postprocessing",
           "fbm|多层噪声|octave",
@@ -83759,8 +83763,8 @@
       "sequence": 929,
       "source_url": "https://www.shadertoy.com/view/XdjXDy",
       "document_path": "curation/01-深读源文档/逐篇分析/XdjXDy-BlackHole.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.black-hole-gravity",
-      "primary_visual_label_path": "主分类/宇宙与科幻/黑洞_引力",
+      "primary_visual_path": "visual.cosmic-sci-fi.stars-galaxy",
+      "primary_visual_label_path": "主分类/宇宙与科幻/星空_星系",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -83796,13 +83800,13 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.particles",
-        "visual.cosmic-sci-fi.black-hole-gravity"
+        "visual.cosmic-sci-fi.stars-galaxy"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 124,
         "matched_terms": [
-          "黑洞|引力|blackhole|gravity|gravitational",
+          "Interstellar|廉价星场穿越|网格步进星点隧道|warp speed starfield|grid stepped star tunnel",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "bloom|glow|辉光|光晕",

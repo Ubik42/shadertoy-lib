@@ -1,6 +1,6 @@
 # 1000 个 Shader 学习分类总览
 
-生成时间：2026-07-13T10:57:16.213Z
+生成时间：2026-07-13T10:59:40.960Z
 
 这份文档是给人看的单文件学习分类一览。每个 shader 只出现一次，按“学习阶段 -> 学习章节 -> shader”组织；它比按热度排序的附录更适合检查分类是否合理。
 
@@ -90,7 +90,7 @@
 | 625 | Planetary gears | 2D 程序齿轮动画 | 2/教程/91 | 宇宙与科幻/行星_卫星 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsGczV-Planetary_gears.md) |
 | 657 | Straight Flagstone Tiles | 非对称矩形石板 tiling shader | 3/教程/92 | 材质与物体/布料_织物_软体 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/7tKGRc-Straight_Flagstone_Tiles.md) |
 | 694 | Favela | “六边形网格里的等距城市生成器” | 4/核心/92 | 生物与角色/细胞_血管_有机结构 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldGcDh-Favela.md) |
-| 703 | Synth waves | 由 simplex noise 驱动的彩色波形线场 shader | 1/案例/84 | 自然与环境/水体/海面_海浪 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Wts3DB-Synth_waves.md) |
+| 703 | Synth waves | 由 simplex noise 驱动的彩色波形线场 shader | 1/案例/84 | UI_游戏_教学/教程_技法图鉴 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Wts3DB-Synth_waves.md) |
 | 706 | wave greek frieze 5 (animated) | 极坐标螺旋饰带 shader | 2/案例/86 | 生物与角色/细胞_血管_有机结构 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtSBDK-wave_greek_frieze_5_animated_.md) |
 | 730 | Glorious Line Algorithm | 面向实用绘制的 2D SDF 线段库示例 | 2/教程/93 | UI_游戏_教学/小游戏 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tc3DX-Glorious_Line_Algorithm.md) |
 | 736 | Snow (as shown in sweden) | 无状态的 2D 多层降雪 shader | 1/案例/83 | 自然与环境/地形/雪地_冰面 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mdt3Df-Snow_as_shown_in_sweden_.md) |
@@ -136,14 +136,14 @@
 | 431 | Noise Lab (3D) | 3D noise lab 教学 shader | 2/教程/96 | 宇宙与科幻/能量场_激光_等离子 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sc3z2-Noise_Lab_3D_.md) |
 | 441 | Quasi Infinite Zoom Voronoi | Voronoi 版 quasi infinite zoom s... | 3/核心/92 | 生物与角色/细胞_血管_有机结构 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlBXWw-Quasi_Infinite_Zoom_Voronoi_.md) |
 | 448 | Spherical voronoi | 球面 Voronoi 分布算法可视化 | 3/教程/90 | 生物与角色/细胞_血管_有机结构 | 10 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MtBGRD-Spherical_voronoi.md) |
-| 453 | Tileable Perlin-Worley 3D | 用于体积云的 tileable 3D Perlin-Worle... | 4/参考/96 | 自然与环境/天空与大气/云层_云海 | 11 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3dVXDc-Tileable_Perlin-Worley_3D.md) |
+| 453 | Tileable Perlin-Worley 3D | 用于体积云的 tileable 3D Perlin-Worle... | 4/参考/96 | UI_游戏_教学/教程_技法图鉴 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3dVXDc-Tileable_Perlin-Worley_3D.md) |
 | 474 | Fractal Tiling | 六层随机 cell tiling | 1/教程/88 | 生物与角色/细胞_血管_有机结构 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Ml2GWy-Fractal_Tiling.md) |
 | 491 | Voronoi - basic | 最小 2D Voronoi/Worley 教学 shader | 1/教程/96 | UI_游戏_教学/教程_技法图鉴 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MslGD8-Voronoi_-_basic.md) |
 | 535 | Rounded Voronoi Borders | 圆角 Voronoi 边界材质 | 3/教程/91 | 宇宙与科幻/能量场_激光_等离子 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ll3GRM-Rounded_Voronoi_Borders.md) |
 | 613 | Noise - value - 2D | 这是一个 2D value noise 教学 shader | 1/教程/96 | UI_游戏_教学/教程_技法图鉴 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsf3WH-Noise_-_value_-_2D.md) |
 | 634 | Rorschach test | 镜像阈值噪声生成墨迹图案的 shader | 2/教程/89 | 图像后处理/水彩_素描_风格化 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Md33zB-Rorschach_test.md) |
 | 637 | Noise - gradient - 2D | gradient noise 教学 shader | 1/教程/96 | UI_游戏_教学/教程_技法图鉴 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdXGW8-Noise_-_gradient_-_2D.md) |
-| 652 | 3d simplex noise | MIT 许可的 3D simplex noise 教学 shader | 2/教程/96 | 自然与环境/天空与大气/云层_云海 | 8 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsX3zB-3d_simplex_noise.md) |
+| 652 | 3d simplex noise | MIT 许可的 3D simplex noise 教学 shader | 2/教程/96 | UI_游戏_教学/教程_技法图鉴 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsX3zB-3d_simplex_noise.md) |
 | 653 | Swirly Thing | Curl noise 纹理流动 shader | 3/核心/90 | 材质与物体/液体_黏液_凝胶 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4s23WK-Swirly_Thing.md) |
 | 671 | 3D Cellular Tiling | 用可重复 cellular tile 伪造 3D Vorono... | 4/核心/91 | 材质与物体/蜡质_皮肤_次表面散射 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ld3Szs-3D_Cellular_Tiling.md) |
 | 681 | Blocks | 纹理化二维 Voronoi 方块 shader | 3/核心/90 | 生物与角色/细胞_血管_有机结构 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsSGRc-Blocks.md) |
@@ -741,19 +741,19 @@
 | 268 | doski canady | 球形大气散射和反射云海 shader | 4/核心/92 | 自然与环境/天空与大气/云层_云海 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldS3Wm-doski_canady.md) |
 | 275 | The sun, the sky and the clouds | 天空现象混合实验 shader | 4/参考/91 | 自然与环境/天空与大气/大气散射 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tdSXzD-The_sun_the_sky_and_the_clouds.md) |
 | 284 | [SH17A] Tiny Clouds | 极短体积云 shader | 3/案例/88 | 自然与环境/天空与大气/云层_云海 | 11 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsBfDz-_SH17A_Tiny_Clouds.md) |
-| 315 | Structured Vol Sampling | 体积云采样算法演示 | 4/参考/93 | 宇宙与科幻/星空_星系 | 10 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mt3GWs-Structured_Vol_Sampling.md) |
+| 315 | Structured Vol Sampling | 体积云采样算法演示 | 4/参考/93 | 自然与环境/天空与大气/云层_云海 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mt3GWs-Structured_Vol_Sampling.md) |
 | 317 | Cloudy Shapes | 程序化体积云形态实验 | 4/核心/90 | 自然与环境/天空与大气/云层_云海 | 8 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WdXGRj-Cloudy_Shapes.md) |
 | 338 | Cheap Cloud Flythrough | 低成本云层穿飞 shader | 3/核心/89 | 自然与环境/天空与大气/云层_云海 | 11 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xsc3R4-Cheap_Cloud_Flythrough.md) |
 | 354 | Weather | 快速海上天气 shader | 4/核心/92 | 宇宙与科幻/能量场_激光_等离子 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dsXWn-Weather.md) |
 | 386 | Chill Smoke Orb | 短小的单 pass 体积烟雾球 | 2/案例/86 | 自然与环境/天空与大气/云层_云海 | 9 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tflBDM-Chill_Smoke_Orb.md) |
 | 396 | Atmosphere system test | 真实尺度参数的大气散射测试 | 4/进阶/94 | 自然与环境/天空与大气/大气散射 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtBXDz-Atmosphere_system_test.md) |
 | 409 | Cloudy spikeball | 云状 spikeball 体积 shader | 3/核心/88 | 自然与环境/天空与大气/云层_云海 | 7 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MljXDw-Cloudy_spikeball.md) |
-| 445 | Photoreal Clouds | 用随机路径追踪思路渲染云体多次散射的 shader | 5/参考/96 | 自然与环境/天空与大气/云层_云海 | 13 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tlcSzs-Photoreal_Clouds.md) |
-| 468 | Cloud raymarching | 教学型体积云 marcher | 2/教程/96 | 自然与环境/天空与大气/云层_云海 | 7 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WslGWl-Cloud_raymarching.md) |
+| 445 | Photoreal Clouds | 用随机路径追踪思路渲染云体多次散射的 shader | 5/参考/96 | 自然与环境/天空与大气/云层_云海 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tlcSzs-Photoreal_Clouds.md) |
+| 468 | Cloud raymarching | 教学型体积云 marcher | 2/教程/96 | 自然与环境/天空与大气/云层_云海 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WslGWl-Cloud_raymarching.md) |
 | 495 | Above the clouds | 经典体积云海 shader | 3/核心/93 | 自然与环境/地形/山脉_峡谷 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ll2SWd-Above_the_clouds.md) |
 | 532 | STARRY NIGHT | 月光星空体积云 shader | 5/参考/95 | 自然与环境/天空与大气/云层_云海 | 14 | P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3dlfWs-STARRY_NIGHT.md) |
-| 551 | Volume raycasting | 基础体积 raycasting 示例 | 2/教程/95 | 自然与环境/天空与大气/云层_云海 | 5 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lss3zr-Volume_raycasting.md) |
-| 583 | Horizon Clouds | 地平线体积云 raymarch shader | 3/教程/92 | 自然与环境/天空与大气/云层_云海 | 13 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtBXDw-Horizon_Clouds.md) |
+| 551 | Volume raycasting | 基础体积 raycasting 示例 | 2/教程/95 | 自然与环境/天空与大气/云层_云海 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lss3zr-Volume_raycasting.md) |
+| 583 | Horizon Clouds | 地平线体积云 raymarch shader | 3/教程/92 | 自然与环境/天空与大气/云层_云海 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtBXDw-Horizon_Clouds.md) |
 | 612 | Postcard | 动态云层明信片风景 | 4/核心/91 | 自然与环境/地形/山脉_峡谷 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdBSWd-Postcard.md) |
 | 633 | Single Scattering | 均匀介质单次散射教学 shader | 4/进阶/94 | UI_游戏_教学/教程_技法图鉴 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltj3zW-Single_Scattering.md) |
 | 644 | Atmospheric scattering explained | MIT 许可的大气散射教学 shader | 4/进阶/96 | 自然与环境/天空与大气/大气散射 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wlBXWK-Atmospheric_scattering_explained.md) |
@@ -833,13 +833,13 @@
 | 59 | Gargantua With HDR Bloom | 四 pass 的 Gargantua 黑洞复刻 shader | 5/封顶/91 | 宇宙与科幻/黑洞_引力 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lstSRS-Gargantua_With_HDR_Bloom.md) |
 | 81 | galaxy3 | 二维程序化旋涡星系 | 3/核心/88 | 宇宙与科幻/星空_星系 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xsl3zX-galaxy3.md) |
 | 86 | Tiny Planet: Earth | 小型地球隐式表面渲染器 | 4/核心/91 | 自然与环境/天空与大气/大气散射 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lt3XDM-Tiny_Planet_Earth.md) |
-| 100 | Interstellar | 高效的星场穿越效果 | 2/核心/91 | 宇宙与科幻/星空_星系 | 9 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xdl3D2-Interstellar.md) |
+| 100 | Interstellar | 高效的星场穿越效果 | 2/核心/91 | 宇宙与科幻/星空_星系 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xdl3D2-Interstellar.md) |
 | 113 | Supernova remnant | 超新星残骸体积云渲染器 | 4/核心/89 | 宇宙与科幻/能量场_激光_等离子 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdKXzc-Supernova_remnant.md) |
 | 158 | Tiny Planet Clouds | 球面地形与体积云结合的 tiny planet shader | 4/核心/92 | 宇宙与科幻/行星_卫星 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldyXRw-Tiny_Planet_Clouds.md) |
 | 160 | Galaxy of Universes | 极简的分形星系 shader | 3/案例/88 | 抽象与图案/流线_场线 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdXSzS-Galaxy_of_Universes.md) |
 | 199 | Dusty nebula 4 | 体积星云 shader | 4/核心/91 | 宇宙与科幻/星云 | 12 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsVXWW-Dusty_nebula_4.md) |
 | 234 | Pegasus Galaxy | 4k intro 风格的银河生成 shader | 4/核心/90 | 宇宙与科幻/星云 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lty3Rt-Pegasus_Galaxy.md) |
-| 240 | Kerr Newman Black Hole | 以 Kerr-Newman 时空为核心的实时黑洞渲染器 | 5/封顶/96 | 宇宙与科幻/星空_星系 | 13 | P3:视觉主分类低置信度；P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wXdfzj-Kerr_Newman_Black_Hole.md) |
+| 240 | Kerr Newman Black Hole | 以 Kerr-Newman 时空为核心的实时黑洞渲染器 | 5/封顶/96 | 宇宙与科幻/黑洞_引力 | 13 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wXdfzj-Kerr_Newman_Black_Hole.md) |
 | 289 | Star Nursery | 基于 IQ Clouds 的星云育星区 shader | 4/核心/91 | 宇宙与科幻/星云 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsfGzH-Star_Nursery.md) |
 | 346 | Sunrise on saturn | CC0 的环状行星日出 shader | 4/核心/90 | 宇宙与科幻/行星_卫星 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/DldXDX-Sunrise_on_saturn.md) |
 | 365 | Jupiter and Io | billboard 行星渲染示例 | 4/核心/91 | 宇宙与科幻/行星_卫星 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XXjSRc-Jupiter_and_Io.md) |
@@ -861,7 +861,7 @@
 | 831 | Space Orb | 2D 风格化行星 renderer | 4/核心/91 | 宇宙与科幻/行星_卫星 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4fsXDj-Space_Orb.md) |
 | 853 | Starship_reentry | 屏幕空间高速光轨 shader | 2/案例/85 | 宇宙与科幻/飞船_太空结构 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XX3fDH-Starship_reentry.md) |
 | 916 | Night's Backbone | 纯程序化银河生成样本 | 3/核心/93 | 生物与角色/骨骼_动作_程序角色 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/fdyfDm-Night_s_Backbone.md) |
-| 929 | BlackHole | 朴素黑洞引力弯曲 shader | 2/案例/86 | 宇宙与科幻/黑洞_引力 | 10 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdjXDy-BlackHole.md) |
+| 929 | BlackHole | 朴素黑洞引力弯曲 shader | 2/案例/86 | 宇宙与科幻/星空_星系 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdjXDy-BlackHole.md) |
 | 935 | in space | 极坐标线场与行星地平线合成的太空图形 shader | 2/核心/87 | 宇宙与科幻/行星_卫星 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/sldGDf-in_space.md) |
 | 965 | galaxy spirals: ellipmod +Perlin | 这是一个程序化星系旋臂/密度波 shader | 3/核心/89 | 宇宙与科幻/星空_星系 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Ms3czX-galaxy_spirals_ellipmod_Perlin.md) |
 
@@ -1151,7 +1151,7 @@
 | 95 | Meta CRT | 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S... | 5/封顶/92 | 材质与物体/机械_装置_显示设备 | 16 | P2:人工分类理由偏薄；P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dlyWX-Meta_CRT.md) |
 | 101 | Tree in the wind | 全程序的风中枫树场景 | 5/封顶/90 | 自然与环境/地形/山脉_峡谷 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tdjyzz-Tree_in_the_wind.md) |
 | 115 | Greek Temple | 程序希腊神庙场景 | 5/封顶/92 | 材质与物体/建筑_城市_室内 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldScDh-Greek_Temple.md) |
-| 119 | English Lane | 无限英式乡间小路场景系统 | 5/封顶/91 | 自然与环境/天空与大气/云层_云海 | 11 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/fsXXzX-English_Lane.md) |
+| 119 | English Lane | 无限英式乡间小路场景系统 | 5/封顶/91 | 自然与环境/植被/草地 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/fsXXzX-English_Lane.md) |
 | 128 | Orbital Megastructure | 用单个 GLSL shader 程序化建模的轨道环形城市 | 5/封顶/92 | 宇宙与科幻/行星_卫星 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WlKXzm-Orbital_Megastructure.md) |
 | 155 | Ladybug | 高度手工建模的 IQ 微距 SDF 场景 | 5/封顶/94 | 生物与角色/动物_怪物 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tByz3-Ladybug.md) |
 | 182 | Red Crash - Procedural GFX | 程序化科幻坠毁场景 | 5/封顶/91 | 宇宙与科幻/飞船_太空结构 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ssBGRG-Red_Crash_-_Procedural_GFX.md) |
