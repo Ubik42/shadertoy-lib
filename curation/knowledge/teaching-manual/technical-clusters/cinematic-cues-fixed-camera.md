@@ -24,6 +24,27 @@
 | 声音层 | Sound pass、固定 BPM、musicstream metadata、速度驱动声音 | 区分真实音频采样、固定节拍同步和程序音效。 |
 | 预览层 | 固定时间抽帧、stage strip、pass 图、音频可用性 | 静态截图通常不足以代表完整作品。 |
 
+## 固定镜头与电影化 cue 学习判别地图
+
+这一簇的学习入口不是“有没有 raymarch”或“画面像电影”，而是先判断作品如何组织镜头。同样是电影感，`The Drive Home` 靠摄影抽象和散景成立，`Tokyo` 靠固定街景 SDF、湿地二次反射和雨雾成立，`Oblivion` 靠 cue sheet 与 Sound pass 成立，`Fantasy Escape` 靠固定 BPM/section/storyboard 成立。读错入口会导致练习方向完全错位。
+
+| 学习分支 | 先读案例 | 核心骨架 | 容易误读 | 练习入口 |
+|---|---|---|---|---|
+| CineShader 合成素材 | [CineShader Lava](../../../deep-generated/shaders/3sySRK-CineShader_Lava.md)、[Phantom Star for CineShader](../../../deep-generated/shaders/ttKGDt-Phantom_Star_for_CineShader.md) | 正交 raymarch、alpha/thickness、phantom 距离场累积、可被背景合成的发光/透明资产。 | 标题里有 CineShader 就当短片；把 Lava 当真实熔岩材质；把 phantom 累积当普通表面 raymarch。 | 做 smooth union blob，分别显示 RGB、alpha thickness、hit depth 和背景合成。 |
+| 固定摄影镜头 | [The Drive Home](../../../deep-generated/shaders/MdfBRX-The_Drive_Home.md)、[Tokyo](../../../deep-generated/shaders/Xtf3zn-Tokyo.md)、[Rainy London](../../../deep-generated/shaders/XdSGDc-Rainy_London.md) | 构图、bokeh、雨滴/雨幕、湿地反射、雾、letterbox 和局部高亮共同建立镜头。 | 以为必须先建完整城市；把雨线、bokeh、雾和宽屏裁切当成孤立滤镜。 | 拆成只有灯光、道路/街景、雨/反射、雾和最终调色四到五层。 |
+| 固定海报/参考图复刻 | [The Exorcist](../../../deep-generated/shaders/ftGSDV-The_Exorcist.md)、[[SIG15] Fight Club End Scene](../../../deep-generated/shaders/ltlXzl-_SIG15_Fight_Club_End_Scene.md) | 固定参考构图、3D 近景或室内框架、2D 背景/人物剪影、体积光、字幕/震动和后期。 | 当作通用城市场景或角色系统；忽略固定相机下 2D mask 和专用几何的取舍。 | 先做 reference-layer breakdown：3D 层、2D 层、光束/爆炸层、人物/字幕层、后期层。 |
+| Cue sheet 叙事短片 | [[SIG15] Oblivion](../../../deep-generated/shaders/XtfXDN-_SIG15_Oblivion.md)、[[SH16B] Mach 1](../../../deep-generated/shaders/MttGz4-_SH16B_Mach_1.md)、[[SIG15] Fight Club End Scene](../../../deep-generated/shaders/ltlXzl-_SIG15_Fight_Club_End_Scene.md) | cue 常量、SceneState、相机/对象/特效/Sound pass 共用一张事件表。 | 从 SDF 模型函数开始逐行读；把 Sound pass 当背景音；用单张截图评价全片。 | 先列开场、主体、转场、高潮、结尾，每段写相机、主体、特效、后期和声音。 |
+| 4k intro / BPM 段落 | [[4k] Fantasy Escape](../../../deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md)、[[4k] Sync Cord](../../../deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) | `beatid`、`mesureid`、`section`、`StartOffset`、固定 BPM、压缩字体、固定调色板、采样累积和 storyboard。 | metadata 有 musicstream 就归成音频采样；只看开场截图；把短代码写法当普通工程架构。 | 固定 5 到 8 个 time offset 抽帧，做 section/beat/scene/light/camera 表。 |
+| 路径飞行 / 通道短片 | [Desert Passage](../../../deep-generated/shaders/XtyGzc-Desert_Passage.md)、[Neptune Racing](../../../deep-generated/shaders/XtX3Rr-Neptune_Racing.md)、[Homeward](../../../deep-generated/shaders/Xllfzl-Homeward.md) | `path(z)` 或 `CameraPath` 同时驱动相机、场景局部坐标、roll、速度、主体状态和声音。 | 当成普通地形、无限隧道或静态风景；忽略路径本身就是场景结构。 | 先画路径，再让 camera、lookAt、map 局部坐标和音效速度共用它。 |
+| Painted-to-camera 角色/插画 | [Surfer Boy](../../../deep-generated/shaders/ldd3DX-Surfer_Boy.md)、[[SIG15] Eve Arrives](../../../deep-generated/shaders/llsXRX-_SIG15_Eve_Arrives.md)、[Tribute - Journey!](../../../deep-generated/shaders/ldlcRf-Tribute_-_Journey_.md)、[Red Crash - Procedural GFX](../../../deep-generated/shaders/ssBGRG-Red_Crash_-_Procedural_GFX.md) | 为目标镜头专门建模、分 pass/材质 ID/局部空间/叙事构图，角色或残骸不保证自由视角成立。 | 当成通用模型资产；把高完成度误解为可训练/可复用素材；忽略授权和致敬边界。 | 做固定镜头、轻微偏转和自由旋转三版对照，记录哪些形体只为当前构图成立。 |
+| 室内外明暗叙事 | [Morning Commute](../../../deep-generated/shaders/wdKBz1-Morning_Commute.md)、[Rainy London](../../../deep-generated/shaders/XdSGDc-Rainy_London.md) | 室内/街景结构、窗外强光或局部灯光、深度中间量、godray/rain sheets、blur 和调色共同完成氛围。 | 把它们看成列车/城市模型；忽略主 pass 输出深度/遮挡给后期使用。 | 先输出空间结构和深度，再做 godray/rain/blur/post 的逐层合成。 |
+
+横向判断时先问三个问题：
+
+1. 镜头是不是可自由移动。如果不能，优先按固定构图、painted-to-camera 或 reference-layer 读。
+2. 时间是不是作品主体。如果是，先画 cue/beat/section/state 表，再读几何和材质。
+3. 声音是否真的参与采样。Sound pass、固定 BPM、musicstream metadata 和外部 FFT 是四种不同数据契约，前端与 AI 检索必须分开标注。
+
 ## 快速判别
 
 | 类型 | 代表案例 | 核心判断 |

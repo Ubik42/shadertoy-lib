@@ -121,6 +121,7 @@ Git 提交只作为主题成果的保存记录。一个提交应对应一个能�
 - `shader-app-game-ui.md` 已补“Shader 内应用、小游戏、GUI 与文字系统学习判别地图”，按输入契约、数字/短文本调试、固定 texel 控件、GUI runtime、视觉 HUD/绘图库、长文本/矢量/SDF 字体、字符显存/终端 VM、规则小游戏、完整 shader 游戏、体素/Doom/Marble runtime 和 CNN/GPGPU 数据应用重排学习入口。这个簇后续应继续围绕“输入从哪里来 -> 状态存在哪里 -> UI/业务是否分层 -> 文字和资源如何进入 -> 最终截图能否证明系统正确”的顺序补案例对照和前端 inspector。
 - `shader-engine-runtime.md` 已补“Shader 内引擎工程学习判别地图”，按固定 texel 状态表、bit-packed 离散状态、tile/sprite 回合制 runtime、字符显存/终端 VM、可编辑体素世界、sector/brush/CSG 老 FPS、SDF 物理游戏、程序资源缓存、时间轴复刻与数据转换工程重排学习入口。这个簇后续应继续围绕“运行时类型 -> 状态位置 -> 资源初始化 -> 世界数据结构 -> 渲染后端 -> present/UI -> 可回放验证”的顺序补案例对照和前端 runtime inspector。
 - `large-scene-organization.md` 已补“大型场景组织学习判别地图”，按材质 ID 与小型场景模块、程序城市空间索引、路径骨架与镜头、自然大场景层级、语义对象 SDF、程序角色、短片工程、行星/飞行/VR、portal 非欧拓扑、综合自然渲染工程和大型场景边界重排学习入口。这个簇后续应继续围绕“复杂度来源 -> 语义模块 -> 空间加速/proxy -> 材质 ID -> 镜头/时间轴 -> pass/后期 -> 调试层”的顺序补案例对照。
+- `cinematic-cues-fixed-camera.md` 已补“固定镜头与电影化 cue 学习判别地图”，按 CineShader 合成素材、固定摄影镜头、固定海报/参考图复刻、cue sheet 叙事短片、4k intro/BPM 段落、路径飞行、painted-to-camera 角色/插画和室内外明暗叙事重排学习入口。这个簇后续应继续围绕“镜头是否固定 -> 时间是否是主体 -> 声音数据契约 -> 层级/构图 -> 可抽帧/可调试视图”的顺序补案例对照和前端 timeline/layer inspector。
 
 为 28 个章节沉淀稳定技术簇。每个技术簇固定包含：
 

@@ -85,6 +85,7 @@
 - `shader-app-game-ui` 已补二级判别地图：按输入契约、数字/短文本调试、固定 texel 控件、GUI runtime、视觉 HUD/绘图库、长文本/矢量/SDF 字体、字符显存/终端 VM、规则小游戏、完整 shader 游戏、体素/Doom/Marble runtime 和 CNN/GPGPU 数据应用组织学习入口。
 - `shader-engine-runtime` 已补二级判别地图：按固定 texel 状态表、bit-packed 离散状态、tile/sprite 回合制 runtime、字符显存/终端 VM、可编辑体素世界、sector/brush/CSG 老 FPS、SDF 物理游戏、程序资源缓存、时间轴复刻与数据转换工程组织学习入口。
 - `large-scene-organization` 已补二级判别地图：按材质 ID 与小型场景模块、程序城市空间索引、路径骨架与镜头、自然大场景层级、语义对象 SDF、程序角色、短片工程、行星/飞行/VR、portal 非欧拓扑、综合自然渲染工程和大型场景边界组织学习入口。
+- `cinematic-cues-fixed-camera` 已补二级判别地图：按 CineShader 合成素材、固定摄影镜头、固定海报/参考图复刻、cue sheet 叙事短片、4k intro/BPM 段落、路径飞行、painted-to-camera 角色/插画和室内外明暗叙事组织学习入口。
 - AI 检索 chunk 首轮已开始：`npm run knowledge:chunks` 会生成 `generated/ai-learning-chunks.jsonl`，按 concept/case/comparison/risk 拆分教学手册、单 shader、同类对照和运行风险；`npm run knowledge:chunk-query` 可按问题、类型、shader、章节和预览能力查询这些 chunk。
 - 前端查看器已能从 shader 学习导航区展示“本 shader 学什么”、前置阅读路径、技术簇、技术分层、Pass 数据流图、输入与状态调试面板、源码入口和同类案例对照。
 

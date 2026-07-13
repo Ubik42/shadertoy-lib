@@ -829,7 +829,7 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
   {
     label: 'CineShader/固定镜头/短片',
     href: '/curation/knowledge/teaching-manual/technical-clusters/cinematic-cues-fixed-camera.md',
-    keywords: ['cinematic-cues-fixed-camera', 'CineShader', 'cine shader', '固定镜头', '电影感', '短片', '片头', '镜头', '时间轴', 'cue sheet', 'camera path', 'CameraPath', 'SceneState', 'shot table', 'beatid', 'section', 'BPM', 'StartOffset', 'letterbox', 'bokeh', 'rain drop', 'rain drops', 'dof', 'motion blur', 'Sound pass', 'mainSound', 'musicstream', 'fixed camera', 'cinematic', 'timeline', 'short film', 'intro', 'storyboard', 'orthographic asset', 'alpha thickness', 'Oblivion', 'Mach 1', 'Tokyo', 'The Drive Home', 'Paroi Jaune', 'Neptune Racing', 'Desert Passage', 'Fantasy Escape', 'Sync Cord', 'CineShader Lava', 'Phantom Star'],
+    keywords: ['cinematic-cues-fixed-camera', 'CineShader', 'cine shader', '固定镜头', '电影感', '短片', '片头', '镜头', '时间轴', 'cue sheet', 'camera path', 'CameraPath', 'SceneState', 'shot table', 'beatid', 'section', 'BPM', 'StartOffset', 'letterbox', 'bokeh', 'rain drop', 'rain drops', 'dof', 'motion blur', 'Sound pass', 'mainSound', 'musicstream', 'fixed camera', 'cinematic', 'timeline', 'short film', 'intro', 'storyboard', 'orthographic asset', 'alpha thickness', 'poster', 'reference layer', 'painted to camera', 'fixed shot', 'godray', 'rain sheets', 'layer solo', 'timeline scrubber', 'Oblivion', 'Mach 1', 'Tokyo', 'The Drive Home', 'Paroi Jaune', 'Rainy London', 'Morning Commute', 'The Exorcist', 'Fight Club', 'Neptune Racing', 'Desert Passage', 'Homeward', 'Fantasy Escape', 'Sync Cord', 'Eve Arrives', 'Surfer Boy', 'Journey', 'Red Crash', 'CineShader Lava', 'Phantom Star'],
   },
   {
     label: '性能/短代码/Demoscene',
