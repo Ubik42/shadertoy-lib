@@ -127,7 +127,7 @@ function classify(record: KnowledgeRecord, documentText: string): ReviewQueueIte
     addOpenAuditReason(state, qualityAudited, 'top-200-audit', 20, `Top 200 liked corpus audit candidate (sequence ${record.sequence}).`);
   }
 
-  if (issueStatusPattern.test(status)) {
+  if (issueStatusPattern.test(status) && !qualityAudited) {
     addReason(state, 'preview-or-render-issue', 35, `Deep status needs follow-up: ${status}.`);
   }
 

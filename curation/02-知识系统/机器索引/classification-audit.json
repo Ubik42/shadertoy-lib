@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:45:43.174Z",
+  "generated_at": "2026-07-13T11:47:42.636Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -10,7 +10,6 @@
   "total": 1000,
   "issue_counts": {
     "technique-overload": 144,
-    "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74
   },
   "records": [
@@ -489,12 +488,6 @@
       "priority": 86,
       "preview_capability": "visual-only",
       "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-capability-gap、preview-or-render-issue：Deep status needs follow-up: reviewed_visual_and_code_rotational_feedback_fluid_init_limited.；Preview capability is visual-only."
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
@@ -1446,12 +1439,6 @@
           "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
         },
         {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-capability-gap、preview-or-render-issue：Deep status needs follow-up: reviewed_visual_and_code_crt_screen_pipeline_preview_issue.；Preview capability is visual-only."
-        },
-        {
           "code": "technique-overload",
           "severity": "P3",
           "title": "技术标签过载",
@@ -2002,12 +1989,6 @@
       "preview_capability": "complete",
       "issues": [
         {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_visual_and_code_volumetric_nebula_preview_issue."
-        },
-        {
           "code": "technique-overload",
           "severity": "P3",
           "title": "技术标签过载",
@@ -2426,12 +2407,6 @@
       "priority": 91,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_preview_failed_volume_sampler."
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
@@ -2920,14 +2895,7 @@
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_visual_and_code_refractive_polyhedron_preview_failed."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 190,
@@ -3422,14 +3390,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_preview_limited_radiance_cascades_cubemap."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 221,
@@ -3667,14 +3628,7 @@
       "role": "advanced",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_preview_failed."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 237,
@@ -4331,12 +4285,6 @@
       "priority": 94,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_preview_limited_water_elemental."
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
@@ -5153,14 +5101,7 @@
       "role": "capstone",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_visual_and_code_lightsaber_sdf_volume_runtime_issue."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 332,
@@ -5705,14 +5646,7 @@
       "role": "core",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_preview_failed_cc0."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 369,
@@ -5740,14 +5674,7 @@
       "role": "advanced",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_preview_failed_restricted_quality_audited."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 371,
@@ -6459,14 +6386,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_visual_and_code_sound_limited."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 418,
@@ -6508,14 +6428,7 @@
       "role": "advanced",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_visual_and_code_fake_fluid_fire_preview_issue."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 421,
@@ -6557,12 +6470,6 @@
       "priority": 91,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_visual_and_code_subsurface_lattice_volume_runtime_issue."
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
@@ -7002,14 +6909,7 @@
       "role": "reference",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_preview_limited."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 452,
@@ -7336,14 +7236,7 @@
       "role": "case-study",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_local_preview_issue_volume_feedback_nebula."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 473,
@@ -7421,12 +7314,6 @@
       "priority": 96,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_local_preview_issue_progressive_mis_path_tracer."
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
@@ -7531,14 +7418,7 @@
       "role": "reference",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_local_preview_issue."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 485,
@@ -7742,12 +7622,6 @@
           "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
         },
         {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-capability-gap、preview-or-render-issue：Deep status needs follow-up: reviewed_visual_and_code_programmatic_anime_portrait_preview_issue.；Preview capability is visual-only."
-        },
-        {
           "code": "technique-overload",
           "severity": "P3",
           "title": "技术标签过载",
@@ -7837,14 +7711,7 @@
       "role": "tutorial",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_local_preview_issue."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 505,
@@ -7859,12 +7726,6 @@
       "priority": 90,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_local_preview_issue_depth_blur."
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
@@ -7990,14 +7851,7 @@
       "role": "tutorial",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_local_preview_issue."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 514,
@@ -8011,14 +7865,7 @@
       "role": "core",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_local_preview_issue."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 515,
@@ -8212,14 +8059,7 @@
       "role": "reference",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_visual_and_code_sound_limited."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 527,
@@ -8304,12 +8144,6 @@
       "priority": 95,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_local_preview_issue_moonlit_cloud_atlas."
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
@@ -8401,12 +8235,6 @@
       "priority": 94,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_local_preview_issue_lightning_cloud."
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
@@ -8790,14 +8618,7 @@
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_local_preview_issue."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 564,
@@ -9254,12 +9075,6 @@
       "preview_capability": "complete",
       "issues": [
         {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_visual_and_code_elephant_sdf_restricted_runtime_issue."
-        },
-        {
           "code": "technique-overload",
           "severity": "P3",
           "title": "技术标签过载",
@@ -9293,14 +9108,7 @@
       "role": "tutorial",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_local_preview_issue_video_ascii_quality."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 598,
@@ -9608,14 +9416,7 @@
       "role": "tutorial",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_visual_and_code_one_sample_blur_feedback_runtime_issue_cc_by_nc_sa_3."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 619,
@@ -10317,14 +10118,7 @@
       "role": "reference",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "review-queue-runtime-risk",
-          "severity": "P2",
-          "title": "仍在质量队列中",
-          "detail": "preview-or-render-issue：Deep status needs follow-up: reviewed_code_local_preview_issue_production_sky."
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 663,
