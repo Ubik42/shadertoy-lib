@@ -19,6 +19,7 @@
 | 多 Pass 与反馈 | [multipass-feedback.md](multipass-feedback.md) | [05-systems/01-multipass-feedback.md](../05-systems/01-multipass-feedback.md) |
 | 纹理/Cubemap/视频/Volume/外部媒体 | [texture-media.md](texture-media.md) | [05-systems/04-texture-media.md](../05-systems/04-texture-media.md) |
 | 流体/粒子/反应扩散/元胞自动机 | [simulation-fluid-particles.md](simulation-fluid-particles.md) | [05-systems/02-simulation-fluid-particles.md](../05-systems/02-simulation-fluid-particles.md) |
+| Shader 应用/小游戏/GUI/文字系统 | [shader-app-game-ui.md](shader-app-game-ui.md) | [05-systems/05-shader-app-game-ui.md](../05-systems/05-shader-app-game-ui.md) |
 | Hash/噪声/fBM/域扭曲 | [noise-fbm-domain-warp.md](noise-fbm-domain-warp.md) | [01-foundation/03-hash-random-noise.md](../01-foundation/03-hash-random-noise.md) |
 | 云雾烟与体积积分 | [clouds-volume.md](clouds-volume.md) | [04-natural/03-clouds-fog-volume.md](../04-natural/03-clouds-fog-volume.md) |
 | 地形、高度场与自然场景 | [terrain-heightfield.md](terrain-heightfield.md) | [04-natural/02-terrain-landscape.md](../04-natural/02-terrain-landscape.md) |

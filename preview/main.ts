@@ -734,6 +734,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     keywords: ['systems.simulation-fluid-particles', 'simulation-fluid-particles', '模拟', '流体', '粒子', '反应扩散', '元胞自动机', '水波', '水文', '速度场', '压力场', '密度场', 'simulation', 'fluid', 'particles', 'particle buffer', 'reaction diffusion', 'cellular automata', 'advection', 'velocity field', 'pressure', 'divergence', 'sph', 'boids', 'slime', 'life', 'game of life', 'outflow', 'lattice boltzmann', 'vorticity', 'smoke', 'ink'],
   },
   {
+    label: '应用/游戏/UI/文字',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/shader-app-game-ui.md',
+    keywords: ['systems.shader-app-game-ui', 'shader-app-game-ui', '应用', '小游戏', '游戏', 'GUI', 'UI', '界面', '控件', '按钮', '窗口', '文字', '字体', '文本', '调试', '状态机', '字符显存', '终端', 'shader app', 'mini game', 'game', 'gui', 'ui', 'button', 'control', 'window', 'font', 'text', 'text rendering', 'sdf font', 'bitmap font', 'hud', 'terminal', 'keyboard', 'mouse', 'state machine', 'buffer state', 'texel storage', 'cnn', 'hangman', 'battleships', 'doom', 'voxel game', 'color picker', 'vector graphics'],
+  },
+  {
     label: 'Hash/噪声/fBM',
     href: '/curation/knowledge/teaching-manual/technical-clusters/noise-fbm-domain-warp.md',
     keywords: ['foundation.hash-random-noise', 'hash-random-noise', 'hash', '随机', '噪声', 'fbm', '域扭曲', 'voronoi', 'worley', 'cellular', 'noise', 'random', 'domain warping', 'perlin', 'simplex'],
