@@ -6,6 +6,40 @@
 
 噪声不是一个视觉效果，而是一类程序信号。学习时不要只标注“用了 noise”，要追问：随机源是否稳定、噪声是否连续、octave 如何叠加、坐标是否被扭曲、最后被转成了颜色、法线、密度、位移还是状态。
 
+## 噪声学习判别地图
+
+学习本簇时先不要问“有没有 noise”，而要判断噪声信号处于哪一层：随机基元、连续场、octave 叠加、坐标扭曲、距离细胞、体积资产、向量场/反馈，还是视觉语义映射。很多高阶 shader 都会同时出现这些词，但真正的学习入口通常只有一个。
+
+| 学习分支 | 先问的问题 | 代表案例 | 核心差异 | 适合学到什么 |
+|---|---|---|---|---|
+| Hash/RNG 基元 | 随机来自哪个 seed，是否关心低位质量和跨平台稳定性？ | [Hash without Sine](../../../deep-generated/shaders/4djSRW-Hash_without_Sine.md)、[Hash Functions for GPU Rendering](../../../deep-generated/shaders/XlGcRh-Hash_Functions_for_GPU_Rendering.md) | 前者给出 no-sine 的 `hash11` 到 `hash44` 工具族，后者用 bitplane/RGB 网格比较 PCG、TEA、Wang、xxHash 等候选函数。 | seed 设计、输出维度、低位相关性、WebGL/GLSL 平台取舍。 |
+| 连续噪声 | 离散 hash 如何插值成可连续采样的场？ | [1D, 2D & 3D Value Noise](../../../deep-generated/shaders/4dS3Wd-_1D_2D_3D_Value_Noise.md)、[Noise - value - 3D](../../../deep-generated/shaders/4sfGzS-Noise_-_value_-_3D.md) | value noise 从格点随机值插值；3D 版本用八角点和切片/球体展示三维采样，不等于三张 2D noise 叠起来。 | `floor/fract`、插值曲线、2D/3D 采样、value 与 gradient/simplex 的边界。 |
+| fBM 与材质语义 | 单层噪声如何经 octave、abs、ridge、sin、palette 变成云、火、大理石或纸层？ | [Noise Lab (3D)](../../../deep-generated/shaders/4sc3z2-Noise_Lab_3D_.md)、[2D Clouds](../../../deep-generated/shaders/4tdSWr-2D_Clouds.md) | `noise_sum`、`noise_sum_abs`、`noise_sum_abs_sin` 的差异比“用了几层 noise”更重要；同一噪声场经过不同阈值、法线和调色会变成不同材质。 | octave 频谱、ridged/turbulence、噪声到高度/密度/mask/颜色的语义映射。 |
+| Domain Warp | 是否用噪声改下一次采样坐标？ | [Warping - procedural 1](../../../deep-generated/shaders/4s23zz-Warping_-_procedural_1.md)、[Warping - procedural 2](../../../deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md) | 关键链路是 `q -> o -> n -> p -> f`；复杂感来自低频 offset 扭曲后续采样坐标，不是把噪声值直接加到颜色里。 | offset field、warp 强度、warp 前后对照、2D 高度纹理法线。 |
+| Voronoi/Cellular | 是否围绕 feature point、最近距离、边界距离或随机值加权？ | [Voronoi - distances](../../../deep-generated/shaders/ldl3W8-Voronoi_-_distances.md)、[Voronoise](../../../deep-generated/shaders/Xd23Dh-Voronoise.md) | `Voronoi - distances` 解决 cell 边界几何；`Voronoise` 把 feature point 的随机值按距离权重混合成连续纹理。 | F1/F2、cell border、cell ID、距离权重、硬细胞到平滑噪声的连续过渡。 |
+| Tileable 3D 体积资产 | 这个 noise 是最终画面，还是给云/烟/体积用的中间资产？ | [Tileable Perlin-Worley 3D](../../../deep-generated/shaders/3dVXDc-Tileable_Perlin-Worley_3D.md)、[VOLUMETRIC CLOUD](../../../deep-generated/shaders/3sffzj-VOLUMETRIC_CLOUD.md) | Perlin-Worley/Worley erosion 往往先被打包成 3D texture 或 slice atlas，再进入体积云 raymarch；它的重点是可平铺和密度形状，不是单帧美术图案。 | tileability、shape texture、RGBA 通道语义、云密度预计算和渲染管线分工。 |
+| Derivative/Curl/Feedback | 是否对噪声求梯度或 curl，并写入 buffer 状态？ | [Visualizing Curl Noise](../../../deep-generated/shaders/mlsSWH-Visualizing_Curl_Noise.md)、[Noise Flow Lines](../../../deep-generated/shaders/lsyfDV-Noise_Flow_Lines.md) | scalar noise 经过中心差分变成向量场，反馈版本会读取上一帧积分历史；这类效果看起来像流体，但通常不是物理解算。 | gradient/curl、反馈 buffer、历史衰减、流线近似和真实流体边界。 |
+| Noise to graphic semantics | 噪声是否经过阈值、量化、调色和阴影变成明确图形物件？ | [Noise Holes](../../../deep-generated/shaders/XdyXz3-Noise_Holes.md)、`Just snow` | `Noise Holes` 的纸层洞来自 cutoff、深度量化、HSV 分层和偏移阴影；无状态雪片则用 hash+时间重建粒子，不靠 buffer 状态。 | mask、等高线、层级颜色、纸感/雪粒等设计语义。 |
+| Noise-assisted SDF/Organic boundary | 噪声只是辅助 SDF、折叠或地形主结构吗？ | [Taste of Noise 7](../../../deep-generated/shaders/NddSWs-Taste_of_Noise_7.md)、[Sphere FBM Terrain](../../../deep-generated/shaders/3dGSWR-Sphere_FBM_Terrain.md) | `Taste of Noise 7` 的主线是 repeated cell、abs folding、sphere SDF 和 smooth union；noise/hash 更像有机扰动和风格来源。 | 分类边界、核心技术和辅助信号区分、抽象有机 SDF 的读法。 |
+
+推荐学习顺序：
+
+1. 先读 hash：理解 shader 里的随机不是全局状态，而是坐标和 seed 的确定性函数。
+2. 再读连续噪声：把格点随机、插值、2D/3D 采样和可视化调试打通。
+3. 再读 fBM 与材质语义：同一套噪声如何通过 octave、阈值、法线和调色变成不同视觉对象。
+4. 再读 domain warp 和 Voronoi：学习“改变坐标”和“改变距离结构”这两类程序纹理放大器。
+5. 最后按用途分流到体积云资产、curl/feedback、图形设计语义或 SDF/地形等章节。
+
+常见误分边界：
+
+- Hash 是随机源，不是连续噪声；连续噪声至少要有格点、插值和采样语义。
+- fBM 不是“加很多层 noise”就结束；频率、振幅、变换和最终映射决定它是在做云、山、火、纸还是 mask。
+- Domain warp 改的是采样坐标；只把 noise 值叠到颜色上不是 domain warp。
+- Voronoi 最近点距离不等于真实 cell 边界距离；`Voronoise` 又是 feature 随机值的连续混合，不是单纯画细胞边。
+- Tileable 3D noise asset 不等于完整云渲染器；云渲染还需要密度采样、光照、相函数、步长和稳定策略。
+- Curl/feedback 视觉可以很像流体，但学习时要区分“噪声导数驱动的历史纹理”与 Navier-Stokes 求解。
+- `Taste of Noise 7` 这类条目名字里有 noise，但主学习入口更接近 SDF、空间折叠和有机造型。
+
 ## 簇 1：Hash 与随机函数质量
 
 | 字段 | 内容 |

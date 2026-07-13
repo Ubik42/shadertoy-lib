@@ -58,6 +58,7 @@
 - 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、retro-media-pipeline、audio-interaction、input-state-controls、multipass-feedback、texture-media、media-dependency-pipeline、simulation-fluid-particles、shader-app-game-ui、shader-engine-runtime、style-illustration、large-scene-organization、cinematic-cues-fixed-camera、performance-codegolf、short-code-expansion-training、formula-density-tunnels、remake-demoscene、noise-fbm-domain-warp、clouds-volume、terrain-heightfield、space-celestial-backgrounds。
 - `terrain-heightfield` 已补二级判别地图：按普通高度场、三角高度场 traversal、侵蚀 heightmap/滤镜、交互式地形工具链、路径空间/SDF 地貌和大型自然场景管线组织学习入口。
 - `clouds-volume` 已补二级判别地图：按参与介质公式课、入门密度云、单朵体积云、厚云层、大气散射、生产天空 LUT、随机体积路径追踪和短代码雾洞组织学习入口。
+- `noise-fbm-domain-warp` 已补二级判别地图：按 Hash/RNG、连续噪声、fBM 材质语义、Domain Warp、Voronoi、体积云噪声资产、curl/feedback、噪声转图形语义和 SDF 边界组织学习入口。
 - AI 检索 chunk 首轮已开始：`npm run knowledge:chunks` 会生成 `generated/ai-learning-chunks.jsonl`，按 concept/case/comparison/risk 拆分教学手册、单 shader、同类对照和运行风险；`npm run knowledge:chunk-query` 可按问题、类型、shader、章节和预览能力查询这些 chunk。
 - 前端查看器已能从 shader 学习导航区展示“本 shader 学什么”、前置阅读路径、技术簇、技术分层、Pass 数据流图、输入与状态调试面板、源码入口和同类案例对照。
 
