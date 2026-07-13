@@ -35,7 +35,7 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 |---|---|---|
 | 公式课件 | #36 Physically Based Shading | D/G/F、roughness、metallic、diffuse/specular 能量分配和交互式参数解释。 |
 | IBL 管线 | #745 PBR + IBL、#313 Image Based PBR Material | irradiance、prefiltered env、BRDF LUT 和 cubemap 预积分；重点是环境光如何变成材质输入。 |
-| 直接光与 MIS | #794 Direct Light using MIS、#714 Veach 1997 Fig 9.4、Path tracing cornellbox with MIS | BRDF sampling、light sampling、PDF 和 MIS 权重；Direct Light/Veach 负责三栏估计器对照，Cornell MIS 负责把 NEE 与 BRDF hit-light 权重放进 path tracer bounce。 |
+| 直接光与 MIS | #794 Direct Light using MIS、#714 Veach 1997 Fig 9.4、Path tracing cornellbox with MIS、#608 Path Tracer MIS (progressive) | BRDF sampling、light sampling、PDF 和 MIS 权重；Direct Light/Veach 负责三栏估计器对照，Cornell MIS 负责把 NEE 与 BRDF hit-light 权重放进 path tracer bounce，Progressive MIS 负责状态像素、纹理 GGX 和运行平均。 |
 | 面积光近似 | #972 Area lights | 不完整路径追踪也能演示面积光高光：球灯/管灯在光源形体上找接近反射方向的点，并把光源角半径折算进有效 roughness。 |
 | Disney/path tracing | #997 Path Tracing (Disney BRDF)、#656 Path Tracing (Disney BSDF) | 多材质 lobe、渐进累积和真实路径采样；适合在理解前面公式后再读。 |
 
@@ -539,7 +539,7 @@ Path tracing 放在 feedback buffer 中累积，Image pass 只做平均和 tone 
 
 **做法拆解**
 
-### 当前代码阅读 三 pass：Common 放 Ray、Camera、SurfaceHitInfo、PDF 转换、MIS 权重和采样工具；Buffer A 做路径追踪和自反馈累积；Image pass 读取 Buffer A 做 gamma/色调和底部 slider UI。Buffer A 开头定义 PIXEL_SAMPLES=1、DL_SAMPLES=1、MAX_DEPTH=4、LENS_SIZE=0.3，并把累积起始帧、相机位置、相机方向塞进 buffer 的前三个像素。 initScene 创建一个球光、两块平面、一个圆柱、两个球和一个 AABB；createMaterial 支持 diffuse texture、specular texture、roughness、normal map 和 tex scale。BRDF 部分实现 GGX 的 eval/sample/pdf、Schlick Fresnel、diffuse/specular 混合。每次 bounce 中，直接光由 light sampling 与 BSDF sampling 两条路径估计，再用 Common 的 misWeight 加权。Radiance 迭代 MAX_DEPTH，更新 pathWeight 并沿 BSDF 采样方向继续追踪。 ### 学习拆解与改写 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。 学习说明： 一个 p…
+### Pass 与数据流 | Pass | 类型 | 源码 | 输入通道 | 输出/职责 | |---|---|---|---|---| | Common | common | common.glsl | 无 | 定义 Ray、Camera、SurfaceHitInfo、面积/立体角 PDF 转换、misWeight、半球/圆盘/圆锥采样和几何求交。 | | Buffer A | buffer | buffer_a.glsl | iChannel0/1/2 三张纹理，iChannel3 自反馈 Buffer A | 初始化场景和材质，生成景深相机射线，执行 MIS path tracing，并把逐帧运行平均和前三个状态像素写回 Buffer A。 | | Image | image | image.glsl | iChannel0 = Buffer A | 读取已经平均好的颜色，做 gamma、轻量色调、vignette 和底部 slider UI。 | 这篇和 Path tracing cornellbox with MIS 共享同一个核心学习问题：同一条直接光路径可能由 light sampling 或 BSDF sampling 生成，必须用两边的 PDF 计算 MIS 权重。差异在于 Cornell 案例是单 pass、简化盒子和少量材质，本篇把同一估计器放进更接近工程结构的 progressive tracer：Buffer A 维护历史颜色、鼠标拖动会重置累积，材质由纹理、roughness 贴图、specular weight 和 normal map 展开，再进入 GGX BRDF。 Buffer…
 
 **独特亮点**
 

@@ -18,7 +18,7 @@ PBR 学习最容易混乱的地方，是把“公式正确”“环境光正确�
 | Shadertoy IBL 材质实验台 | 是否在没有标准预过滤 cubemap 的情况下，近似粗糙环境反射并做材质 UI？ | [Image Based PBR Material](../../../01-深读源文档/逐篇分析/ld3SRr-Image_Based_PBR_Material.md) | 几何只是一个球，重点是滑杆、roughness/scratch buffer、cubemap importance sampling 和材质实验结构。 | slider state、roughness map、金属复折射率 Fresnel、sharp/blur cubemap 近似。 |
 | 完整 split-sum IBL 管线 | 是否真的把 diffuse irradiance、specular prefilter 和 BRDF LUT 拆成缓存？ | [PBR + IBL](../../../01-深读源文档/逐篇分析/3tlBW7-PBR_IBL.md) | BufferB/BufferC 模拟引擎里的 IBL 预计算：SH diffuse、roughness atlas、BRDF LUT，再由 Image 组合材质球。 | spherical harmonics、GGX prefilter、BRDF integration LUT、atlas/state pixel 数据流。 |
 | PBR 静物/产品级综合 | PBR 是否已经和复杂 SDF 静物、材质 ID、辅助纹理和玻璃薄层合在一起？ | [Old watch (IBL)](../../../01-深读源文档/逐篇分析/lscBW4-Old_watch_IBL_.md) | 不再是单球实验，而是 Common 几何/材质、Buffer A 辅助纹理、Buffer B BRDF LUT、Image IBL 和玻璃层的产品静物管线。 | material id、bounding 优化、AO/roughness/metallic、玻璃 overlay、成片级数据流。 |
-| 直接光采样与 MIS | 问题是否从“BRDF 长什么样”变成“用什么估计器采样直接光更低噪”？ | [Direct Light using MIS](../../../01-深读源文档/逐篇分析/4sSXWt-Direct_Light_using_MIS.md)、[Veach 1997 Fig 9.4](../../../01-深读源文档/逐篇分析/lsV3zV-Veach_1997_Fig_9.4.md)、[Path tracing cornellbox with MIS](../../../01-深读源文档/逐篇分析/4lfcDr-Path_tracing_cornellbox_with_MIS.md) | 核心是 BSDF sampling、light sampling、PDF 单位和 MIS 权重；Direct Light/Veach 负责估计器对照，Cornell MIS 负责把 NEE 与 BRDF hit-light 权重放进 path tracer bounce。 | area/solid-angle PDF 转换、选灯概率、balance/power heuristic、三栏收敛对照、bounce-level MIS。 |
+| 直接光采样与 MIS | 问题是否从“BRDF 长什么样”变成“用什么估计器采样直接光更低噪”？ | [Direct Light using MIS](../../../01-深读源文档/逐篇分析/4sSXWt-Direct_Light_using_MIS.md)、[Veach 1997 Fig 9.4](../../../01-深读源文档/逐篇分析/lsV3zV-Veach_1997_Fig_9.4.md)、[Path tracing cornellbox with MIS](../../../01-深读源文档/逐篇分析/4lfcDr-Path_tracing_cornellbox_with_MIS.md)、[Path Tracer MIS (progressive)](../../../01-深读源文档/逐篇分析/MsXfz4-Path_Tracer_MIS_progressive_.md) | 核心是 BSDF sampling、light sampling、PDF 单位和 MIS 权重；Direct Light/Veach 负责估计器对照，Cornell MIS 负责把 NEE 与 BRDF hit-light 权重放进 path tracer bounce，Progressive MIS 负责把同一估计器放进状态像素、纹理 GGX 和长期运行平均。 | area/solid-angle PDF 转换、选灯概率、balance/power heuristic、三栏收敛对照、bounce-level MIS、feedback buffer 累积。 |
 | 实时面积光高光近似 | 光源有尺寸后，高光是否通过 closest point 和有效 roughness 近似，而不是完整采样积分？ | [Area lights](../../../01-深读源文档/逐篇分析/ldfGWs-Area_lights.md)、[Analytic Direct Lighting](../../../01-深读源文档/逐篇分析/dlcXR4-Analytic_Direct_Lighting.md) | 它们解决“光源形体如何改变高光/可见性”，不是完整 path tracer；适合接在点光 BRDF 之后。 | sphere/tube light、closest point、light size broadened specular、遮挡与能量边界。 |
 | Disney BRDF path tracer | 是否进入随机 bounce、BRDF lobe 概率、PDF/throughput 和逐帧累积？ | [Path Tracing (Disney BRDF)](../../../01-深读源文档/逐篇分析/cll3R4-Path_Tracing_Disney_BRDF_.md) | SDF 只提供测试场，重点是 diffuse/specular lobe、GGX VNDF、`brdf/pdf` throughput 和 progressive accumulation。 | lobe sampling、per-bounce state、raw/accumulated/tonemapped frame、相机刷新。 |
 | Disney BSDF 与透明状态 | 材质系统是否包含 transmission、IOR、inside/outside 和 Beer 吸收？ | [Path Tracing (Disney BSDF)](../../../01-深读源文档/逐篇分析/Dtl3WS-Path_Tracing_Disney_BSDF_.md) | 在 path tracer 中同时处理 diffuse、specular reflection、specular refraction 和透明介质状态；不是完整 Disney principled。 | BSDF lobe、transparent state、last IOR、Beer absorption、depth/reprojection/accumulation。 |
@@ -139,7 +139,7 @@ PBR 学习最容易混乱的地方，是把“公式正确”“环境光正确�
 | 学习问题 | 为什么只按 BRDF 采样或只按光源采样都会失败，MIS 如何用 PDF 权重合并估计器。 |
 | 最小案例 | `Direct Light using MIS`：三栏 direct-light estimator 锚点；做对照展示时要固定 split/mouse 条件，否则源码默认全屏 MIS。 |
 | 标准案例 | `Veach 1997 Fig 9.4`：多光源、多粗糙度平面、键盘切换采样策略和 progressive accumulation 的标准 MIS 实验台。 |
-| 变体案例 | `Path tracing cornellbox with MIS`：单 pass Cornell path tracer 内的 NEE + BRDF hit-light balance heuristic；`Path Tracer MIS (progressive)`：带逐帧累积的 MIS 变体。 |
+| 变体案例 | `Path tracing cornellbox with MIS`：单 pass Cornell path tracer 内的 NEE + BRDF hit-light balance heuristic；`Path Tracer MIS (progressive)`：把同一双估计器推进到 Buffer A 自反馈，前三个像素存 accumulation start / camera pos / camera dir，复杂材质由纹理、roughness 贴图和 normal map 展开，Buffer A 存运行平均，Image 只显示。 |
 | 边界案例 | `Simple path tracer`：只做球光源 next-event estimation 左右分屏，不补算 BRDF/light PDF 和 MIS 权重，适合作为进入本簇前的动机案例。 |
 
 核心读法：
@@ -149,12 +149,14 @@ PBR 学习最容易混乱的地方，是把“公式正确”“环境光正确�
 3. 对每条路径都要能算出两种策略下的 PDF。
 4. 只有两种策略都可能生成同一路径时，MIS 权重才有意义。
 5. 观察小亮光源、粗糙材质、高光材质各自的失败模式。
+6. 进入 progressive 变体时，把颜色累积方式单独拆开：有些案例存累计和再由 Image pass 除以帧数，有些案例像 `Path Tracer MIS (progressive)` 直接在 Buffer A 里存运行平均。
 
 常见误解：
 
 - MIS 不是简单把两个结果平均。
 - PDF 单位不统一时，MIS 权重会失真。
 - 直接光 MIS 不等于完整路径追踪；它只解决一部分采样方差。
+- feedback buffer 里存“累计和”还是“运行平均”会改变显示 pass 的职责，不能混用。
 
 练习路线：
 
@@ -163,6 +165,7 @@ PBR 学习最容易混乱的地方，是把“公式正确”“环境光正确�
 3. 实现 BRDF sampling 并输出 BRDF PDF。
 4. 用 balance/power heuristic 合并。
 5. 用 1/16/256 帧收敛图比较三种策略。
+6. 加入状态像素和运行平均，把相机移动、鼠标重置和历史帧失效条件写成可调试输出。
 
 前端展示建议：
 
@@ -171,6 +174,7 @@ PBR 学习最容易混乱的地方，是把“公式正确”“环境光正确�
 - sample source debug color。
 - 帧数收敛曲线。
 - 采样模式和重置状态。
+- progressive 运行平均、状态像素和当前帧编号 inspector。
 
 ## 簇 4：面积光近似与高光形状
 
