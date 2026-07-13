@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:04:58.001Z",
+  "generated_at": "2026-07-13T11:09:13.731Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -7099,7 +7099,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/图像后处理/Bloom_Glow",
+      "visual_category": "主分类/抽象与图案/几何阵列",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
@@ -7122,6 +7122,11 @@
             "chapter": "foundation.shaping-2d",
             "score": 8,
             "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 10,
+            "reason": "主分类是图案几何"
           },
           {
             "chapter": "foundation.shaping-2d",
@@ -7159,19 +7164,14 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
             "chapter": "natural.clouds-fog-volume",
             "score": 16,
             "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
@@ -40861,7 +40861,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
+      "visual_category": "主分类/抽象与图案/流线_场线",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/抗锯齿",
@@ -40881,11 +40881,6 @@
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
           },
           {
             "chapter": "material.postprocess-color",
@@ -40936,6 +40931,11 @@
             "chapter": "foundation.coordinates-color",
             "score": 30,
             "reason": "文本强调调色/颜色函数"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
           }
         ],
         "manual_reasons": [
@@ -53050,7 +53050,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/抽象与图案/噪声纹理",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
@@ -53098,11 +53098,6 @@
           },
           {
             "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "主分类是分形"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
             "score": 20,
             "reason": "技术是分形/折叠"
           },
@@ -53125,6 +53120,11 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
           }
         ],
         "manual_reasons": [
@@ -55733,7 +55733,7 @@
         "把单层 noise 叠成 fBM",
         "用噪声驱动颜色、法线或位移"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/抽象与图案/噪声纹理",
       "technique_paths": [
         "技术实现/程序信号/Domain Warping",
         "技术实现/程序信号/fBM_多层噪声",
@@ -55787,6 +55787,16 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "geometry.space-repetition-folding",
             "score": 18,
             "reason": "分形/折叠 topic"
@@ -55798,18 +55808,8 @@
           },
           {
             "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "主分类是分形"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
             "score": 20,
             "reason": "技术是分形/折叠"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
           }
         ],
         "manual_reasons": [
@@ -58852,7 +58852,7 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/图像后处理/模糊_景深_散景",
       "technique_paths": [
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
@@ -58875,6 +58875,11 @@
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
           },
           {
             "chapter": "material.postprocess-color",
@@ -58922,14 +58927,9 @@
             "reason": "pass 数量 2"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "分形/折叠 topic"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 8,
-            "reason": "重复几何 topic"
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
           }
         ],
         "manual_reasons": [
@@ -77817,7 +77817,7 @@
         "比较快版和高质量版",
         "记录一个可复用近似"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/自然与环境/天空与大气/雾_烟霾",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/音乐 FFT",
@@ -77836,19 +77836,24 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "geometry.space-repetition-folding",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "分形/折叠 topic"
+            "reason": "体积云雾 topic"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "主分类是分形"
+            "reason": "主分类是天空大气"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 20,
-            "reason": "技术是分形/折叠"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           },
           {
             "chapter": "material.postprocess-color",
@@ -77871,19 +77876,14 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "natural.clouds-fog-volume",
+            "chapter": "geometry.space-repetition-folding",
             "score": 18,
-            "reason": "体积云雾 topic"
+            "reason": "分形/折叠 topic"
           },
           {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
+            "chapter": "geometry.space-repetition-folding",
+            "score": 20,
+            "reason": "技术是分形/折叠"
           },
           {
             "chapter": "systems.multipass-feedback",

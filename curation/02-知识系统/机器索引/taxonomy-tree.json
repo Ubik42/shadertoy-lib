@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:04:57.382Z",
+  "generated_at": "2026-07-13T11:09:10.431Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
   "node_count": 124,
   "counts": {
     "primary_visual": {
       "visual": 1000,
       "visual.abstract-pattern": 122,
-      "visual.abstract-pattern.flow-field-lines": 11,
-      "visual.abstract-pattern.fractal": 33,
-      "visual.abstract-pattern.geometry-array": 24,
+      "visual.abstract-pattern.flow-field-lines": 12,
+      "visual.abstract-pattern.fractal": 29,
+      "visual.abstract-pattern.geometry-array": 25,
       "visual.abstract-pattern.glow-neon-abstract": 9,
       "visual.abstract-pattern.kaleidoscope-mirror": 3,
-      "visual.abstract-pattern.noise-texture": 11,
+      "visual.abstract-pattern.noise-texture": 13,
       "visual.abstract-pattern.simulation-field": 12,
       "visual.abstract-pattern.tiling-voronoi": 15,
       "visual.abstract-pattern.topology-4d": 4,
@@ -31,13 +31,13 @@
       "visual.material-object.mechanical-device": 54,
       "visual.material-object.metal-pbr": 26,
       "visual.material-object.wax-skin-sss": 18,
-      "visual.nature": 185,
+      "visual.nature": 186,
       "visual.nature.fire-smoke": 7,
-      "visual.nature.sky-atmosphere": 50,
+      "visual.nature.sky-atmosphere": 51,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
       "visual.nature.sky-atmosphere.aurora": 1,
       "visual.nature.sky-atmosphere.cloud-sea": 27,
-      "visual.nature.sky-atmosphere.fog-mist": 7,
+      "visual.nature.sky-atmosphere.fog-mist": 8,
       "visual.nature.terrain": 74,
       "visual.nature.terrain.cave-rock-wall": 7,
       "visual.nature.terrain.mountain-canyon": 57,
@@ -56,8 +56,8 @@
       "visual.organic-character.creature-animal": 19,
       "visual.organic-character.human-face": 6,
       "visual.organic-character.skeleton-motion": 7,
-      "visual.postprocess-media": 75,
-      "visual.postprocess-media.bloom-glow": 9,
+      "visual.postprocess-media": 74,
+      "visual.postprocess-media.bloom-glow": 8,
       "visual.postprocess-media.blur-dof-bokeh": 19,
       "visual.postprocess-media.color-tonemapping": 3,
       "visual.postprocess-media.crt-vhs-glitch": 2,
@@ -129,12 +129,12 @@
       "technique.state-simulation.temporal-accumulation": 115,
       "visual": 1000,
       "visual.abstract-pattern": 122,
-      "visual.abstract-pattern.flow-field-lines": 11,
-      "visual.abstract-pattern.fractal": 33,
-      "visual.abstract-pattern.geometry-array": 24,
+      "visual.abstract-pattern.flow-field-lines": 12,
+      "visual.abstract-pattern.fractal": 29,
+      "visual.abstract-pattern.geometry-array": 25,
       "visual.abstract-pattern.glow-neon-abstract": 9,
       "visual.abstract-pattern.kaleidoscope-mirror": 3,
-      "visual.abstract-pattern.noise-texture": 11,
+      "visual.abstract-pattern.noise-texture": 13,
       "visual.abstract-pattern.simulation-field": 12,
       "visual.abstract-pattern.tiling-voronoi": 15,
       "visual.abstract-pattern.topology-4d": 4,
@@ -153,13 +153,13 @@
       "visual.material-object.mechanical-device": 54,
       "visual.material-object.metal-pbr": 26,
       "visual.material-object.wax-skin-sss": 18,
-      "visual.nature": 185,
+      "visual.nature": 186,
       "visual.nature.fire-smoke": 7,
-      "visual.nature.sky-atmosphere": 50,
+      "visual.nature.sky-atmosphere": 51,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
       "visual.nature.sky-atmosphere.aurora": 1,
       "visual.nature.sky-atmosphere.cloud-sea": 27,
-      "visual.nature.sky-atmosphere.fog-mist": 7,
+      "visual.nature.sky-atmosphere.fog-mist": 8,
       "visual.nature.terrain": 74,
       "visual.nature.terrain.cave-rock-wall": 7,
       "visual.nature.terrain.mountain-canyon": 57,
@@ -178,8 +178,8 @@
       "visual.organic-character.creature-animal": 19,
       "visual.organic-character.human-face": 6,
       "visual.organic-character.skeleton-motion": 7,
-      "visual.postprocess-media": 75,
-      "visual.postprocess-media.bloom-glow": 9,
+      "visual.postprocess-media": 74,
+      "visual.postprocess-media.bloom-glow": 8,
       "visual.postprocess-media.blur-dof-bokeh": 19,
       "visual.postprocess-media.color-tonemapping": 3,
       "visual.postprocess-media.crt-vhs-glitch": 2,
@@ -226,8 +226,8 @@
         "visual.nature.fire-smoke",
         "visual.nature.vegetation"
       ],
-      "primary_visual_count": 185,
-      "all_path_count": 185
+      "primary_visual_count": 186,
+      "all_path_count": 186
     },
     {
       "id": "water",
@@ -375,8 +375,8 @@
         "visual.nature.sky-atmosphere.aurora",
         "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
-      "primary_visual_count": 50,
-      "all_path_count": 50
+      "primary_visual_count": 51,
+      "all_path_count": 51
     },
     {
       "id": "cloud-sea",
@@ -397,8 +397,8 @@
       "depth": 3,
       "parent_path": "visual.nature.sky-atmosphere",
       "children": [],
-      "primary_visual_count": 7,
-      "all_path_count": 7
+      "primary_visual_count": 8,
+      "all_path_count": 8
     },
     {
       "id": "sunset",
@@ -761,8 +761,8 @@
       "depth": 2,
       "parent_path": "visual.abstract-pattern",
       "children": [],
-      "primary_visual_count": 33,
-      "all_path_count": 33
+      "primary_visual_count": 29,
+      "all_path_count": 29
     },
     {
       "id": "kaleidoscope-mirror",
@@ -794,8 +794,8 @@
       "depth": 2,
       "parent_path": "visual.abstract-pattern",
       "children": [],
-      "primary_visual_count": 24,
-      "all_path_count": 24
+      "primary_visual_count": 25,
+      "all_path_count": 25
     },
     {
       "id": "topology-4d",
@@ -816,8 +816,8 @@
       "depth": 2,
       "parent_path": "visual.abstract-pattern",
       "children": [],
-      "primary_visual_count": 11,
-      "all_path_count": 11
+      "primary_visual_count": 12,
+      "all_path_count": 12
     },
     {
       "id": "simulation-field",
@@ -838,8 +838,8 @@
       "depth": 2,
       "parent_path": "visual.abstract-pattern",
       "children": [],
-      "primary_visual_count": 11,
-      "all_path_count": 11
+      "primary_visual_count": 13,
+      "all_path_count": 13
     },
     {
       "id": "glow-neon-abstract",
@@ -867,8 +867,8 @@
         "visual.postprocess-media.pixel-ascii-lofi",
         "visual.postprocess-media.color-tonemapping"
       ],
-      "primary_visual_count": 75,
-      "all_path_count": 75
+      "primary_visual_count": 74,
+      "all_path_count": 74
     },
     {
       "id": "blur-dof-bokeh",
@@ -889,8 +889,8 @@
       "depth": 2,
       "parent_path": "visual.postprocess-media",
       "children": [],
-      "primary_visual_count": 9,
-      "all_path_count": 9
+      "primary_visual_count": 8,
+      "all_path_count": 8
     },
     {
       "id": "crt-vhs-glitch",

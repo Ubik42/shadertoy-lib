@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:04:59.224Z",
+  "generated_at": "2026-07-13T11:09:22.982Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -10,7 +10,7 @@
   "total": 1000,
   "issue_counts": {
     "thin-manual-reason": 46,
-    "low-visual-confidence": 72,
+    "low-visual-confidence": 61,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74
@@ -1070,19 +1070,13 @@
       "name": "Octagrams",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/图像后处理/Bloom_Glow",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 89,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        },
         {
           "code": "thin-manual-reason",
           "severity": "P3",
@@ -2460,19 +2454,12 @@
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
       "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "advanced",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 135,
@@ -3339,19 +3326,12 @@
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
       "visual_category": "主分类/抽象与图案/万花筒_镜像",
-      "visual_confidence": 0.71,
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 189,
@@ -5215,20 +5195,13 @@
       "name": "Colored lines",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/抽象与图案/流线_场线",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 302,
@@ -5803,19 +5776,12 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
       "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 339,
@@ -6487,19 +6453,12 @@
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
       "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "advanced",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 382,
@@ -6661,20 +6620,13 @@
       "name": "Sphere FBM",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 393,
@@ -6996,20 +6948,13 @@
       "name": "Vorocracks marble",
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 413,
@@ -7386,20 +7331,13 @@
       "name": "Playing around shader",
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
-      "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/图像后处理/模糊_景深_散景",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "case-study",
       "priority": 87,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 436,
@@ -8668,18 +8606,12 @@
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
       "visual_category": "主分类/图像后处理/Bloom_Glow",
-      "visual_confidence": 0.71,
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "tutorial",
       "priority": 89,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        },
         {
           "code": "review-queue-runtime-risk",
           "severity": "P2",
@@ -9668,20 +9600,13 @@
       "name": "Mist by Ohno! - part2",
       "primary_chapter": "composition.performance-codegolf",
       "primary_chapter_title": "性能、压缩表达、Code Golf 与 Demoscene 技巧",
-      "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/自然与环境/天空与大气/雾_烟霾",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "case-study",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 576,
