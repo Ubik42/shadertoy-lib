@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T04:37:09.041Z",
+  "generated_at": "2026-07-13T04:52:49.234Z",
   "source": {
     "shader_index": "curation/knowledge/generated/shader-index.json",
     "shader_learning_map": "curation/knowledge/generated/shader-learning-map.json",
@@ -15,15 +15,15 @@
     "ai_learning_chunks_guide": "curation/knowledge/ai-learning-chunks.md"
   },
   "totals": {
-    "chunks": 2845,
+    "chunks": 2846,
     "by_type": {
-      "concept": 57,
+      "concept": 58,
       "case": 1000,
       "comparison": 1000,
       "risk": 788
     },
     "shaders": 1000,
-    "concept_sources": 57,
+    "concept_sources": 58,
     "risk_shader_count": 788
   },
   "contract": {

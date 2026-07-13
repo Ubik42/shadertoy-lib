@@ -780,6 +780,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     keywords: ['systems.audio-interaction', 'audio-interaction', '音频', '交互', 'sound pass', 'music', 'musicstream', 'mic', 'keyboard', 'mouse', 'webcam'],
   },
   {
+    label: '输入通道/状态调试',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/input-state-controls.md',
+    keywords: ['input-state-controls', '输入通道', '事件边沿', '状态调试', 'input channel', 'input state', 'event edge', 'iMouse', 'keyboard texture', 'texelFetch', 'key code', 'held', 'pressed', 'toggle', 'mouse', 'keyboard', 'active control', 'input replay', 'state inspector', 'Input - Mouse', 'Input - Keyboard', 'GLSL Auto Tetris', 'Super Shader GUI 98', 'BattleShips', 'Basic Color Picker', 'Commodore 64'],
+  },
+  {
     label: '纹理/Cubemap/媒体',
     href: '/curation/knowledge/teaching-manual/technical-clusters/texture-media.md',
     keywords: ['systems.texture-media', 'texture-media', '纹理', '贴图', '采样', '外部媒体', 'texture', 'texture sampling', 'texturegrad', 'texturelod', 'mipmap', 'lod', 'no-tile', 'detiling', 'triplanar', 'cubemap', 'cube map', 'environment map', 'reprojection', 'video', 'webcam', 'musicstream', 'external media', 'volume', 'atlas', 'packed volume', 'media-input.texture', 'media-input.cubemap', 'media-input.video', 'media-input.volume'],

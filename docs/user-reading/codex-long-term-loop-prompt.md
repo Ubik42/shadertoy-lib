@@ -52,7 +52,7 @@
 - 1000 个 shader 已有深读文档和学习地图。
 - 406 个深读文档已有统一的“学习拆解与前端展示补充”段落，剩余 594 个继续分批补。
 - GLSL 零基础前置课已落盘：curation/knowledge/teaching-manual/00-glsl-primer/
-- 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、retro-media-pipeline、audio-interaction、multipass-feedback、texture-media、media-dependency-pipeline、simulation-fluid-particles、shader-app-game-ui、shader-engine-runtime、style-illustration、large-scene-organization、cinematic-cues-fixed-camera、performance-codegolf、short-code-expansion-training、formula-density-tunnels、remake-demoscene、noise-fbm-domain-warp、clouds-volume、terrain-heightfield、space-celestial-backgrounds。
+- 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、retro-media-pipeline、audio-interaction、input-state-controls、multipass-feedback、texture-media、media-dependency-pipeline、simulation-fluid-particles、shader-app-game-ui、shader-engine-runtime、style-illustration、large-scene-organization、cinematic-cues-fixed-camera、performance-codegolf、short-code-expansion-training、formula-density-tunnels、remake-demoscene、noise-fbm-domain-warp、clouds-volume、terrain-heightfield、space-celestial-backgrounds。
 - AI 检索 chunk 首轮已开始：`npm run knowledge:chunks` 会生成 `generated/ai-learning-chunks.jsonl`，按 concept/case/comparison/risk 拆分教学手册、单 shader、同类对照和运行风险；`npm run knowledge:chunk-query` 可按问题、类型、shader、章节和预览能力查询这些 chunk。
 - 前端查看器已能从 shader 学习导航区展示“本 shader 学什么”、前置阅读路径、技术簇、技术分层、Pass 数据流图、源码入口和同类案例对照。
 

@@ -120,6 +120,7 @@
 22. `06-composition/03-performance-codegolf.md` -> `technical-clusters/performance-codegolf.md`
 23. `06-composition/03-performance-codegolf.md` -> `technical-clusters/short-code-expansion-training.md`
 24. `06-composition/04-remake-demoscene.md` -> `technical-clusters/remake-demoscene.md`
+25. `05-systems/03-audio-interaction.md` 和 `05-systems/05-shader-app-game-ui.md` -> `technical-clusters/input-state-controls.md`
 
 ## 阶段 3：标签置信度分层
 

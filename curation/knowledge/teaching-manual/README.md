@@ -54,6 +54,7 @@
 | Bloom、景深、运动模糊与风格化后期 | [打开](technical-clusters/postprocess-color.md) |
 | 复古媒体管线、像素调色与 CRT/VHS 显示 | [打开](technical-clusters/retro-media-pipeline.md) |
 | 音频、鼠标、键盘与交互 | [打开](technical-clusters/audio-interaction.md) |
+| 输入通道、事件边沿与状态调试 | [打开](technical-clusters/input-state-controls.md) |
 | 多 Pass、反馈 Buffer 与时间累积 | [打开](technical-clusters/multipass-feedback.md) |
 | 纹理、Cubemap、视频、Volume 与外部媒体 | [打开](technical-clusters/texture-media.md) |
 | 媒体输入依赖、资源语义与本地预览诊断 | [打开](technical-clusters/media-dependency-pipeline.md) |

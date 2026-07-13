@@ -17,6 +17,7 @@
 | Bloom/景深/运动模糊/风格化后期 | [postprocess-color.md](postprocess-color.md) | [03-material/05-postprocess-color.md](../03-material/05-postprocess-color.md) |
 | 复古媒体管线/像素调色/CRT-VHS | [retro-media-pipeline.md](retro-media-pipeline.md) | [03-material/05-postprocess-color.md](../03-material/05-postprocess-color.md) |
 | 音频与交互 | [audio-interaction.md](audio-interaction.md) | [05-systems/03-audio-interaction.md](../05-systems/03-audio-interaction.md) |
+| 输入通道/事件边沿/状态调试 | [input-state-controls.md](input-state-controls.md) | [05-systems/03-audio-interaction.md](../05-systems/03-audio-interaction.md)、[05-systems/05-shader-app-game-ui.md](../05-systems/05-shader-app-game-ui.md) |
 | 多 Pass 与反馈 | [multipass-feedback.md](multipass-feedback.md) | [05-systems/01-multipass-feedback.md](../05-systems/01-multipass-feedback.md) |
 | 纹理/Cubemap/视频/Volume/外部媒体 | [texture-media.md](texture-media.md) | [05-systems/04-texture-media.md](../05-systems/04-texture-media.md) |
 | 媒体输入依赖/资源语义/本地预览诊断 | [media-dependency-pipeline.md](media-dependency-pipeline.md) | [05-systems/04-texture-media.md](../05-systems/04-texture-media.md) |
