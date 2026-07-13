@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:48:46.624Z",
+  "generated_at": "2026-07-13T11:50:00.546Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -8,9 +8,8 @@
     "review_queue": "reports/review-queue.json"
   },
   "total": 1000,
-  "issue_counts": {
-    "high-priority-runtime-risk": 74
-  },
+  "issue_counts": {},
+  "runtime_boundary_count": 74,
   "records": [
     {
       "sequence": 1,
@@ -514,14 +513,7 @@
       "role": "tutorial",
       "priority": 100,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 100，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 37,
@@ -1291,14 +1283,7 @@
       "role": "tutorial",
       "priority": 100,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 100，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 92,
@@ -1354,14 +1339,7 @@
       "role": "capstone",
       "priority": 92,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 96,
@@ -1655,14 +1633,7 @@
       "role": "reference",
       "priority": 92,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 117,
@@ -1788,14 +1759,7 @@
       "role": "reference",
       "priority": 91,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 91，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 126,
@@ -1837,14 +1801,7 @@
       "role": "capstone",
       "priority": 92,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 129,
@@ -1970,14 +1927,7 @@
       "role": "capstone",
       "priority": 94,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 138,
@@ -2047,14 +1997,7 @@
       "role": "capstone",
       "priority": 94,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 143,
@@ -2082,14 +2025,7 @@
       "role": "capstone",
       "priority": 96,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 96，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 145,
@@ -2425,14 +2361,7 @@
       "role": "capstone",
       "priority": 95,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 169,
@@ -2852,14 +2781,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 199,
@@ -2873,14 +2795,7 @@
       "role": "core",
       "priority": 91,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 91，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 200,
@@ -2908,14 +2823,7 @@
       "role": "reference",
       "priority": 92,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 202,
@@ -2929,14 +2837,7 @@
       "role": "core",
       "priority": 92,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 203,
@@ -3090,14 +2991,7 @@
       "role": "capstone",
       "priority": 95,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 214,
@@ -3251,14 +3145,7 @@
       "role": "advanced",
       "priority": 91,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 91，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 225,
@@ -3482,14 +3369,7 @@
       "role": "capstone",
       "priority": 96,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 96，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 241,
@@ -3559,14 +3439,7 @@
       "role": "tutorial",
       "priority": 90,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 90，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 246,
@@ -3678,14 +3551,7 @@
       "role": "advanced",
       "priority": 94,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 254,
@@ -3713,14 +3579,7 @@
       "role": "capstone",
       "priority": 95,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 256,
@@ -3734,14 +3593,7 @@
       "role": "capstone",
       "priority": 93,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 93，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 257,
@@ -3895,14 +3747,7 @@
       "role": "advanced",
       "priority": 91,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 91，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 268,
@@ -3930,14 +3775,7 @@
       "role": "reference",
       "priority": 92,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 270,
@@ -4315,14 +4153,7 @@
       "role": "advanced",
       "priority": 92,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 297,
@@ -4742,14 +4573,7 @@
       "role": "capstone",
       "priority": 95,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 327,
@@ -5057,14 +4881,7 @@
       "role": "advanced",
       "priority": 94,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 349,
@@ -5218,14 +5035,7 @@
       "role": "reference",
       "priority": 96,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 96，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 360,
@@ -5491,14 +5301,7 @@
       "role": "capstone",
       "priority": 95,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 379,
@@ -5512,14 +5315,7 @@
       "role": "advanced",
       "priority": 91,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 91，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 380,
@@ -5785,14 +5581,7 @@
       "role": "capstone",
       "priority": 95,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 399,
@@ -5876,14 +5665,7 @@
       "role": "capstone",
       "priority": 94,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 405,
@@ -6121,14 +5903,7 @@
       "role": "reference",
       "priority": 96,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 96，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 422,
@@ -6436,14 +6211,7 @@
       "role": "core",
       "priority": 90,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 90，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 444,
@@ -6499,14 +6267,7 @@
       "role": "capstone",
       "priority": 94,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 448,
@@ -6520,14 +6281,7 @@
       "role": "tutorial",
       "priority": 90,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 90，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 449,
@@ -6611,14 +6365,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 455,
@@ -6646,14 +6393,7 @@
       "role": "reference",
       "priority": 93,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 93，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 457,
@@ -6681,14 +6421,7 @@
       "role": "advanced",
       "priority": 95,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 459,
@@ -7248,14 +6981,7 @@
       "role": "capstone",
       "priority": 95,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 499,
@@ -7493,14 +7219,7 @@
       "role": "reference",
       "priority": 97,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 97，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 516,
@@ -7542,14 +7261,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 519,
@@ -7969,14 +7681,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 549,
@@ -8088,14 +7793,7 @@
       "role": "capstone",
       "priority": 97,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 97，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 557,
@@ -9005,14 +8703,7 @@
       "role": "reference",
       "priority": 96,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 96，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 622,
@@ -9040,14 +8731,7 @@
       "role": "reference",
       "priority": 95,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 624,
@@ -9061,14 +8745,7 @@
       "role": "reference",
       "priority": 95,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 625,
@@ -9110,14 +8787,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 628,
@@ -9341,14 +9011,7 @@
       "role": "capstone",
       "priority": 94,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 644,
@@ -9530,14 +9193,7 @@
       "role": "reference",
       "priority": 97,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 97，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 657,
@@ -9803,14 +9459,7 @@
       "role": "reference",
       "priority": 90,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 90，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 676,
@@ -9978,14 +9627,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 688,
@@ -10125,14 +9767,7 @@
       "role": "core",
       "priority": 91,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 91，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 698,
@@ -10244,14 +9879,7 @@
       "role": "tutorial",
       "priority": 92,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 706,
@@ -10363,14 +9991,7 @@
       "role": "reference",
       "priority": 92,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 714,
@@ -10384,14 +10005,7 @@
       "role": "reference",
       "priority": 97,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 97，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 715,
@@ -10433,14 +10047,7 @@
       "role": "reference",
       "priority": 95,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 718,
@@ -10790,14 +10397,7 @@
       "role": "reference",
       "priority": 92,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 743,
@@ -11273,14 +10873,7 @@
       "role": "reference",
       "priority": 96,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 96，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 777,
@@ -11294,14 +10887,7 @@
       "role": "core",
       "priority": 91,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 91，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 778,
@@ -11777,14 +11363,7 @@
       "role": "capstone",
       "priority": 96,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 96，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 812,
@@ -11826,14 +11405,7 @@
       "role": "reference",
       "priority": 95,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 815,
@@ -12155,14 +11727,7 @@
       "role": "reference",
       "priority": 97,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 97，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 838,
@@ -12176,14 +11741,7 @@
       "role": "tutorial",
       "priority": 92,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 839,
@@ -12645,14 +12203,7 @@
       "role": "reference",
       "priority": 96,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 96，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 872,
@@ -12736,14 +12287,7 @@
       "role": "advanced",
       "priority": 94,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 878,
@@ -13233,14 +12777,7 @@
       "role": "advanced",
       "priority": 96,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 96，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 913,
@@ -13310,14 +12847,7 @@
       "role": "reference",
       "priority": 97,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 97，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 918,
@@ -13401,14 +12931,7 @@
       "role": "reference",
       "priority": 96,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 96，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 924,
@@ -13436,14 +12959,7 @@
       "role": "capstone",
       "priority": 98,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 98，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 926,
@@ -13527,14 +13043,7 @@
       "role": "advanced",
       "priority": 91,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 91，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 932,
@@ -13660,14 +13169,7 @@
       "role": "reference",
       "priority": 98,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 98，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 941,
@@ -13919,14 +13421,7 @@
       "role": "core",
       "priority": 92,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 959,
@@ -14276,14 +13771,7 @@
       "role": "core",
       "priority": 91,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 91，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 984,
@@ -14479,14 +13967,7 @@
       "role": "reference",
       "priority": 98,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "high-priority-runtime-risk",
-          "severity": "P2",
-          "title": "高优先级但运行能力受限",
-          "detail": "优先级 98，预览能力为 visual-only，教学入口需要写清运行边界。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 998,

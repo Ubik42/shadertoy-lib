@@ -153,6 +153,7 @@ async function main(): Promise<void> {
         },
         total: auditedRecords.length,
         issue_counts: countIssues(auditedRecords),
+        runtime_boundary_count: auditedRecords.filter(isHighPriorityRuntimeBoundary).length,
         records: auditedRecords.map((record) => ({
           sequence: record.sequence,
           id: record.id,
@@ -215,15 +216,6 @@ function auditRecord(
       severity: 'P3',
       title: '缺少辅助学习章节',
       detail: '只有主学习章节，后续检索和对照阅读不够稳定。',
-    });
-  }
-
-  if (record.priority >= 90 && record.preview_capability && record.preview_capability !== 'complete') {
-    issues.push({
-      code: 'high-priority-runtime-risk',
-      severity: 'P2',
-      title: '高优先级但运行能力受限',
-      detail: `优先级 ${record.priority}，预览能力为 ${record.preview_capability}，教学入口需要写清运行边界。`,
     });
   }
 
@@ -386,6 +378,7 @@ function renderAuditReport(
 ): string {
   const issueCounts = countIssues(records);
   const issueRecords = records.filter((record) => record.issues.length > 0).sort(compareAuditRecord);
+  const runtimeBoundaryRecords = records.filter(isHighPriorityRuntimeBoundary).sort((a, b) => b.priority - a.priority || a.sequence - b.sequence);
   const p1 = issueRecords.filter((record) => record.issues.some((issue) => issue.severity === 'P1')).length;
   const p2 = issueRecords.filter((record) => record.issues.some((issue) => issue.severity === 'P2')).length;
   const p3 = issueRecords.filter((record) => record.issues.every((issue) => issue.severity === 'P3')).length;
@@ -402,6 +395,7 @@ function renderAuditReport(
   lines.push(`- 总数：${learningMap.total}`);
   lines.push(`- 学习分类记录：${records.length}`);
   lines.push(`- 当前命中审计疑点：${issueRecords.length}`);
+  lines.push(`- 高优先级运行边界：${runtimeBoundaryRecords.length}（单独列出，不计入分类疑点）`);
   lines.push(`- P1：${p1}`);
   lines.push(`- P2：${p2}`);
   lines.push(`- P3：${p3}`);
@@ -409,7 +403,7 @@ function renderAuditReport(
   lines.push('## 当前最需要做的事');
   lines.push('');
   lines.push('1. 以“学习主分类”为唯一主线，视觉分类只作为浏览辅助，技术实现只作为多选标签。');
-  lines.push('2. 先处理 P1/P2 疑点：低视觉置信度、高优先级但本地运行受限、角色/难度冲突、学习章节与视觉主体硬冲突。');
+  lines.push('2. 先处理 P1/P2 疑点：低视觉置信度、角色/难度冲突、学习章节与视觉主体硬冲突。');
   lines.push('3. 对超过 45 条的章节补技术簇拆分和推荐顺序，避免“全塞进 SDF/折叠/后处理/模拟”这类大桶。');
   lines.push('4. 每次人工改分类都要补理由：为什么放这个章节、为什么不是相邻章节、适合谁先读。');
   lines.push('5. 每批改完重建 `learning:build`、`docs:learning-route`、`classification:audit`，再看总览文档是否更清楚。');
@@ -418,8 +412,24 @@ function renderAuditReport(
   lines.push('');
   lines.push('| 疑点 | 数量 |');
   lines.push('|---|---:|');
-  for (const [code, count] of Object.entries(issueCounts).sort((a, b) => b[1] - a[1])) {
+  const issueEntries = Object.entries(issueCounts).sort((a, b) => b[1] - a[1]);
+  if (issueEntries.length === 0) {
+    lines.push('| 无 | 0 |');
+  }
+  for (const [code, count] of issueEntries) {
     lines.push(`| ${code} | ${count} |`);
+  }
+  lines.push('');
+  lines.push('## 高优先级运行边界（不计入分类疑点）');
+  lines.push('');
+  lines.push('这些条目学习价值很高，但本地查看器只能视觉预览、需要交互、需要音频/volume/cubemap 或存在其他运行边界；它们不代表学习分类错误。');
+  lines.push('');
+  lines.push('| 序号 | Shader | 运行能力 | 当前学习章节 | 视觉主类 | 文档 |');
+  lines.push('|---:|---|---|---|---|---|');
+  for (const record of runtimeBoundaryRecords.slice(0, 120)) {
+    lines.push(
+      `| ${record.sequence} | ${escapeTable(record.name)} | ${escapeTable(record.preview_capability)} | ${escapeTable(record.primary_chapter_title)} | ${escapeTable(shortCategory(record.visual_category))} | [doc](../../${encodeMarkdownPath(record.document_path)}) |`,
+    );
   }
   lines.push('');
   lines.push('## 章节宽度');
@@ -451,7 +461,7 @@ function renderAuditReport(
   lines.push('- 如果是视觉分类错，改 `scripts/build-taxonomy.ts` 的强信号/负面规则，重建 `taxonomy:build`。');
   lines.push('- 如果是学习主分类错，改 `curation/02-知识系统/learning-overrides.json`，重建 `learning:build`。');
   lines.push('- 如果只是章节太宽，不一定改主分类，优先在深度教学手册和技术簇里补“同类合并阅读”。');
-  lines.push('- 如果高优先级样本本地不可完整预览，教学文档要写明能学源码结构还是能直接交互运行。');
+  lines.push('- 如果高优先级样本本地不可完整预览，在运行边界列表中保留说明；只有分类、理由或视觉主类不可信时才进入分类疑点。');
   lines.push('');
 
   return `${lines.join('\n')}\n`;
@@ -473,6 +483,10 @@ function countIssues(records: AuditedRecord[]): Record<string, number> {
     }
   }
   return counts;
+}
+
+function isHighPriorityRuntimeBoundary(record: Pick<AuditedRecord, 'priority' | 'preview_capability'>): boolean {
+  return Boolean(record.priority >= 90 && record.preview_capability && record.preview_capability !== 'complete');
 }
 
 function countBy<T>(items: T[], keyFn: (item: T) => string): Map<string, number> {
