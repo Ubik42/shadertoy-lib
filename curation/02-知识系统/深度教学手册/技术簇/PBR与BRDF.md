@@ -138,7 +138,7 @@ PBR 学习最容易混乱的地方，是把“公式正确”“环境光正确�
 |---|---|
 | 学习问题 | 为什么只按 BRDF 采样或只按光源采样都会失败，MIS 如何用 PDF 权重合并估计器。 |
 | 最小案例 | `Direct Light using MIS`：三栏 direct-light estimator 锚点；做对照展示时要固定 split/mouse 条件，否则源码默认全屏 MIS。 |
-| 标准案例 | `Veach 1997 Fig 9.4` |
+| 标准案例 | `Veach 1997 Fig 9.4`：多光源、多粗糙度平面、键盘切换采样策略和 progressive accumulation 的标准 MIS 实验台。 |
 | 变体案例 | `Path tracing cornellbox with MIS`：单 pass Cornell path tracer 内的 NEE + BRDF hit-light balance heuristic；`Path Tracer MIS (progressive)`：带逐帧累积的 MIS 变体。 |
 | 边界案例 | `Simple path tracer`：只做球光源 next-event estimation 左右分屏，不补算 BRDF/light PDF 和 MIS 权重，适合作为进入本簇前的动机案例。 |
 

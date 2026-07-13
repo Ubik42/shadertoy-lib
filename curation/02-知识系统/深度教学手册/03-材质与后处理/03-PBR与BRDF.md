@@ -387,7 +387,7 @@ Veach 1997 Fig 9.4 是一个 MIS 教学实验 shader。它用 SDF 搭出多光�
 
 **做法拆解**
 
-### 当前代码阅读 代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：SDF / distance field 场景；直接光照；BRDF importance sampling；light importance sampling；multiple importance sampling；power heuristic；progressive accumulation；keyboard 模式切换。它不是体积渲染、星云、音频响应或媒体资源驱动样本。 - GLSL 行数：825 - GLSL 字节数：24487 - 主要函数名：brdf, brdf_pdf, calc_binormals, calc_normal, calc_pixelColor, calc_visibility, dist_squared, envsphere_df, get_light, hash12, hash21, integrate_lighting, intersect_sphere, light_emission, light_pdf, mainImage, map, polar_to_cartesian, power_heuristic, process_inputs, rotate_xaxis, rotate_yaxis, roundbox_df, sample_brdf, sample_light, setup_globals, sphere_df, this_pixel_is_being_rendered, this_pixel_is_in_the_range, u…
+### Pass 与数据流 这是 Direct Light using MIS 之后的标准实验台：前者用三栏 renderer 讲 BSDF/light/MIS 的直接光估计器，本例把同一个思想放进 Veach Fig 9.4 风格的多光源、多粗糙度场景，并加入键盘模式切换与 progressive accumulation。它的核心不是成片画质，而是让读者看到 bright small light、large light、rough/glossy BRDF 在不同采样策略下怎样失败或收敛。 | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Buffer A | buffer | buffer_a.glsl | 0:Buffer A self feedback / previous state<br>1:keyboard | 0:4dXGR8 state pixel | | Buffer B | buffer | buffer_b.glsl | 0:Buffer B self feedback / accumulated radiance<br>1:Buffer A state | 0:XsXGR8 accumulated radiance sum | | Image | image | image.glsl | 0:Buffer B accumulated radiance<br>1:Buffer A state | 0:4dfGRr progressive resolved display | 数据流可以分成七层： 1. Stat…
 
 **独特亮点**
 
