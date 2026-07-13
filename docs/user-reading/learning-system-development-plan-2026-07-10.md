@@ -104,6 +104,7 @@ Git 提交只作为主题成果的保存记录。一个提交应对应一个能�
 - `clouds-volume.md` 已补“云雾学习判别地图”，按参与介质公式课、入门密度云、单朵体积云管线、无纹理厚云层、大气散射、生产天空 LUT、高成本随机体积路径追踪和短代码雾洞重排学习入口。这个簇后续应继续围绕“密度来源 -> 光照/采样模型 -> 缓存/稳定策略 -> 物理边界”的顺序补案例对照。
 - `noise-fbm-domain-warp.md` 已补“噪声学习判别地图”，按 Hash/RNG、连续噪声、fBM 与材质语义、Domain Warp、Voronoi/Cellular、Tileable 3D 体积资产、Derivative/Curl/Feedback、噪声转图形语义和 Noise-assisted SDF 边界重排学习入口。这个簇后续应继续围绕“随机基元 -> 连续场 -> 多尺度语义 -> 坐标/距离放大器 -> 领域用途”的顺序补案例对照。
 - `reflection-refraction.md` 已补“透明材质学习判别地图”，按快速 cubemap 透明球、Fresnel/TIR/Beer 基础光路、透明 SDF 出口追踪、ray stack、多介质容器、屏幕水膜、角膜/湿表面、体积晶体、抽象液态玻璃、光谱路径追踪和 reflection-only 边界重排学习入口。这个簇后续应继续围绕“视觉透明感 -> 介质光路 -> 内外边界 -> 多介质状态 -> 体积内容 -> 路径采样成本”的顺序补案例对照。
+- `pbr-brdf.md` 已补“PBR/BRDF 学习判别地图”，按 Microfacet 公式课件、传统 BRDF 参数实验室、最小直接光 PBR、Shadertoy IBL 材质实验台、完整 split-sum IBL、PBR 静物/产品级综合、直接光 MIS、实时面积光高光近似、Disney BRDF path tracer、Disney BSDF 透明状态、光谱透明和入门 path tracing 边界重排学习入口。这个簇后续应继续围绕“公式分量 -> 光照输入 -> 环境预计算 -> 采样估计器 -> 路径状态 -> 产品管线”的顺序补案例对照。
 
 为 28 个章节沉淀稳定技术簇。每个技术簇固定包含：
 

@@ -6,6 +6,53 @@
 
 PBR 章节不要只按“看起来真实”来学。这里至少有三条不同主线：材质公式如何响应光、光源/环境如何被采样、路径追踪如何把多次反弹和多种材质 lobe 组织起来。学习顺序应从可控公式开始，再进入 IBL 缓存和 Monte Carlo 采样。
 
+## PBR/BRDF 学习判别地图
+
+PBR 学习最容易混乱的地方，是把“公式正确”“环境光正确”“采样正确”“路径追踪正确”“成片像产品渲染”当成同一个目标。实际上这些 shader 分别解决不同问题：有的把 D/G/F 拆成课件，有的用参数矩阵观察 roughness，有的在 Shadertoy buffer 里临时搭 IBL 预计算，有的讲 PDF 和 MIS，有的只是实时面积光近似，有的进入渐进 path tracer。读每个案例前先判断它在解决哪一层。
+
+| 学习分支 | 先问的问题 | 代表案例 | 核心差异 | 适合学到什么 |
+|---|---|---|---|---|
+| Microfacet 公式课件 | 是否要先把 D/G/F、roughness、metallic、F0 和能量分配拆清楚？ | [[SH17C] Physically Based Shading](../../../deep-generated/shaders/4sSfzK-_SH17C_Physically_Based_Shading.md) | 它是 shader 内 PBR 课件：UI、公式图、参数和 3D 材质联动，比普通材质球更适合零基础理解。 | D/V/F 分量、metal/dielectric 区别、roughness 参数、状态 buffer 和教学 UI。 |
+| 传统 BRDF 参数实验室 | 是否需要在可控球阵里观察 roughness、density、反射/折射递归如何改变材质？ | [Cook-Torrance](../../../deep-generated/shaders/XsXXDB-Cook-Torrance.md) | 传统 sphere/plane ray tracer，参数网格清楚，但不是现代 IBL/PBR 管线；`density` 也不是体积密度。 | Beckmann/Cook-Torrance、硬阴影、参数矩阵、有限深度反射/折射递归。 |
+| 最小直接光 PBR 场景 | 是否只想验证一个简单 SDF 场景上的 GGX/Schlick/roughness 结构？ | [Physically-based SDF](../../../deep-generated/shaders/XlKSDR-Physically-based_SDF.md) | 几何很轻，适合把注意力放在 BRDF 函数和直接光；不要提前引入 IBL atlas 或路径追踪噪声。 | map/material separation、GGX 直接光、法线/AO、最小 PBR renderer。 |
+| Shadertoy IBL 材质实验台 | 是否在没有标准预过滤 cubemap 的情况下，近似粗糙环境反射并做材质 UI？ | [Image Based PBR Material](../../../deep-generated/shaders/ld3SRr-Image_Based_PBR_Material.md) | 几何只是一个球，重点是滑杆、roughness/scratch buffer、cubemap importance sampling 和材质实验结构。 | slider state、roughness map、金属复折射率 Fresnel、sharp/blur cubemap 近似。 |
+| 完整 split-sum IBL 管线 | 是否真的把 diffuse irradiance、specular prefilter 和 BRDF LUT 拆成缓存？ | [PBR + IBL](../../../deep-generated/shaders/3tlBW7-PBR_IBL.md) | BufferB/BufferC 模拟引擎里的 IBL 预计算：SH diffuse、roughness atlas、BRDF LUT，再由 Image 组合材质球。 | spherical harmonics、GGX prefilter、BRDF integration LUT、atlas/state pixel 数据流。 |
+| PBR 静物/产品级综合 | PBR 是否已经和复杂 SDF 静物、材质 ID、辅助纹理和玻璃薄层合在一起？ | [Old watch (IBL)](../../../deep-generated/shaders/lscBW4-Old_watch_IBL_.md) | 不再是单球实验，而是 Common 几何/材质、Buffer A 辅助纹理、Buffer B BRDF LUT、Image IBL 和玻璃层的产品静物管线。 | material id、bounding 优化、AO/roughness/metallic、玻璃 overlay、成片级数据流。 |
+| 直接光采样与 MIS | 问题是否从“BRDF 长什么样”变成“用什么估计器采样直接光更低噪”？ | [Direct Light using MIS](../../../deep-generated/shaders/4sSXWt-Direct_Light_using_MIS.md)、[Veach 1997 Fig 9.4](../../../deep-generated/shaders/lsV3zV-Veach_1997_Fig_9.4.md) | 核心是 BSDF sampling、light sampling、PDF 单位和 MIS 权重；画面噪声是学习对象，不是失败。 | area/solid-angle PDF 转换、选灯概率、balance/power heuristic、三栏收敛对照。 |
+| 实时面积光高光近似 | 光源有尺寸后，高光是否通过 closest point 和有效 roughness 近似，而不是完整采样积分？ | [Area lights](../../../deep-generated/shaders/ldfGWs-Area_lights.md)、[Analytic Direct Lighting](../../../deep-generated/shaders/dlcXR4-Analytic_Direct_Lighting.md) | 它们解决“光源形体如何改变高光/可见性”，不是完整 path tracer；适合接在点光 BRDF 之后。 | sphere/tube light、closest point、light size broadened specular、遮挡与能量边界。 |
+| Disney BRDF path tracer | 是否进入随机 bounce、BRDF lobe 概率、PDF/throughput 和逐帧累积？ | [Path Tracing (Disney BRDF)](../../../deep-generated/shaders/cll3R4-Path_Tracing_Disney_BRDF_.md) | SDF 只提供测试场，重点是 diffuse/specular lobe、GGX VNDF、`brdf/pdf` throughput 和 progressive accumulation。 | lobe sampling、per-bounce state、raw/accumulated/tonemapped frame、相机刷新。 |
+| Disney BSDF 与透明状态 | 材质系统是否包含 transmission、IOR、inside/outside 和 Beer 吸收？ | [Path Tracing (Disney BSDF)](../../../deep-generated/shaders/Dtl3WS-Path_Tracing_Disney_BSDF_.md) | 在 path tracer 中同时处理 diffuse、specular reflection、specular refraction 和透明介质状态；不是完整 Disney principled。 | BSDF lobe、transparent state、last IOR、Beer absorption、depth/reprojection/accumulation。 |
+| 光谱透明和色彩科学 | 是否需要按波长采样、转 XYZ/sRGB，并处理波长相关 IOR？ | [Spectral Path Tracer Test](../../../deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md) | 这层已经从 RGB PBR 进入光谱路径追踪；CIE 表、色域转换、介质模型和收敛成本都是主体。 | wavelength sampling、CIE observer、Cauchy/Sellmeier IOR、光谱噪声和显示转换。 |
+| 入门 path tracing 边界 | 是否只是先学路径追踪闭环，还没进入 PBR/Disney 材质系统？ | [GLSL smallpt](../../../deep-generated/shaders/4sfGDB-GLSL_smallpt.md)、[Simple path tracer](../../../deep-generated/shaders/4tl3z4-Simple_path_tracer.md) | 它们适合学 path tracing 结构，但不是 PBR/BRDF 章节的终点；不要用它们替代 D/G/F 或 IBL 学习。 | diffuse/specular/refraction 基础路径、Russian roulette、累积、最小渲染方程直觉。 |
+
+推荐学习顺序：
+
+1. 从 `[SH17C] Physically Based Shading` 或 `Cook-Torrance` 开始，把 D/G/F、roughness、metallic/F0、diffuse/specular 混合看成可观察分量。
+2. 读 `Physically-based SDF`，把公式接到一个最小 raymarched 场景，确认几何、法线、材质 ID 和 BRDF 之间的接口。
+3. 读 `Image Based PBR Material`，理解粗糙反射、roughness map、cubemap 采样和材质 UI；这是从公式进入材质实验台的过渡。
+4. 读 `PBR + IBL`，把 diffuse SH、specular prefilter、BRDF LUT 和 Image pass 组合成完整 IBL 数据流。
+5. 读 `Area lights`，补“光源有尺寸后高光怎么变”的实时近似，再读 `Direct Light using MIS` 和 `Veach 1997 Fig 9.4` 理解采样估计器。
+6. 读 `Path Tracing (Disney BRDF)`，把 PBR lobe 放进 Monte Carlo path tracer；再读 `Path Tracing (Disney BSDF)` 加透明 lobe 和介质状态。
+7. `Old watch (IBL)` 作为综合应用：几何、材质 ID、辅助纹理、IBL、玻璃层和后期一起服务产品静物。
+8. 最后读 `Spectral Path Tracer Test`，理解 RGB PBR 与光谱透明之间的成本和色彩科学差异。
+
+常见误分边界：
+
+- PBR 不是“高光更真实”的同义词；必须能说清材质参数、BRDF 项、光照输入和色彩空间。
+- 直接采 cubemap 不等于 IBL；IBL 至少要区分 diffuse irradiance、prefiltered specular 和 BRDF LUT 或其近似。
+- roughness 不只是模糊参数；它进入 NDF、visibility、prefilter mip/atlas、采样 lobe 和噪声分布。
+- MIS 是估计器组合，不是把 light sampling 和 BSDF sampling 平均；PDF 测度不统一时结果会错。
+- 面积光近似不等于完整面积光积分；closest point 和有效 roughness 很适合实时，但遮挡和能量会有边界。
+- Path tracer 噪声不是贴图噪声；学习时要看 sample count、累积 reset、lobe PDF、throughput 和 tonemap。
+- Disney BRDF/BSDF 示例通常只实现部分 lobe，不要误称完整生产级 principled renderer。
+- 产品静物案例的价值在管线组织和材质层，不是直接复用 SDF 怀表/茶具造型。
+
+前端和 AI 检索建议：
+
+- PBR 详情页先显示“本案例的学习层级”：公式课件、参数网格、IBL 实验台、split-sum IBL、面积光近似、MIS、BRDF path tracer、BSDF 透明、光谱路径。
+- 对公式类案例提供 D/G/F、diffuse/specular、roughness/metallic 矩阵；对 IBL 类案例提供 env/SH/prefilter/LUT 数据流；对 path tracer 类案例提供 lobe/PDF/throughput/bounce/accumulation 调试。
+- AI 查询“PBR 材质球”“金属粗糙度”“IBL”“面积光”“MIS”“Disney BSDF”“光谱色散”时，应先按分支选案例，再返回源码路径和可改写实验，而不是只返回所有 `PBR_BRDF` 标签案例。
+
 ## 簇 1：Microfacet 公式课件
 
 | 字段 | 内容 |
