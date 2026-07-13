@@ -40,6 +40,7 @@
     "knowledge:chunk-query": "tsx scripts/query-ai-learning-chunks.ts",
     "taxonomy:build": "tsx scripts/build-taxonomy.ts",
     "learning:build": "tsx scripts/build-learning-curriculum.ts",
+    "classification:audit": "tsx scripts/build-classification-audit.ts",
     "docs:learning-route": "tsx scripts/build-user-learning-route.ts",
     "preview:dev": "vite --host 127.0.0.1 --port 5177",
     "render:samples": "tsx scripts/render-samples.ts",
