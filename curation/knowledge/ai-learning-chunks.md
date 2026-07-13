@@ -1,4 +1,4 @@
-# AI Learning Chunks
+# AI 学习 Chunk
 
 这层索引把教学手册、技术簇、单 shader 深读、同类对照和运行风险拆成 AI 可直接检索的 JSONL chunk。它不是替代深读文档，而是给 RAG/agent 先定位“该读哪类知识、看哪些案例、差异在哪里、能不能本地预览或改写”。
 

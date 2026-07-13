@@ -1,20 +1,20 @@
-# Optimization / Code Golf
+# 优化 / 短代码
 
-- Topic ID: `optimization-code-golf`
-- Indexed shaders: 175
-- Query: `npm run knowledge:query -- --topic=optimization-code-golf --limit=12`
+- 主题 ID： `optimization-code-golf`
+- 已索引 shader： 175
+- 查询命令： `npm run knowledge:query -- --topic=optimization-code-golf --limit=12`
 
-## Learning Use
+## 学习用途
 
 适合学习 Shadertoy 里常见的压缩表达和性能技巧。
 
-## Scope
+## 范围
 
 短代码、分支优化、循环预算、近似公式和性能取舍。
 
-## Recommended Entries
+## 推荐条目
 
-| Shader | 中文副标题 | ID | Author | Likes | Doc | Summary |
+| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 摘要 |
 |---|---|---|---|---:|---|---|
 | Raymarching - Primitives | SDF/raymarching 基元图鉴 | `Xds3zN` | iq | 1671 | [doc](../../deep-generated/shaders/Xds3zN-Raymarching_-_Primitives.md) | 一个 SDF/raymarching 基元图鉴。它把常用距离函数排列成一个可观察场景，展示每个基元在 raymarching 下的几何外观、边缘质量、软阴影和地面接触关系。最重要的价值不是画面本身，而是代码中可复用的距离函数库和标准 raymarching 着色框架。 |
 | Protean clouds | 完全程序化的三维体积云/星云 shader | `3l23Rh` | nimitz | 1578 | [doc](../../deep-generated/shaders/3l23Rh-Protean_clouds.md) | 一个完全程序化的三维体积云/星云 shader。它用变形周期网格构造廉价密度场，在 raymarch 中动态调整步长，并把发光、雾化和颜色混合成漩涡状的橙金体积效果。它的价值在于“低成本体积纹理生成 + 自适应 march”，适合抽象云、星云和能量场。 |

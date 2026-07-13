@@ -1,20 +1,20 @@
-# Fractal / Folding
+# 分形 / 空间折叠
 
-- Topic ID: `fractal-folding`
-- Indexed shaders: 215
-- Query: `npm run knowledge:query -- --topic=fractal-folding --limit=12`
+- 主题 ID： `fractal-folding`
+- 已索引 shader： 215
+- 查询命令： `npm run knowledge:query -- --topic=fractal-folding --limit=12`
 
-## Learning Use
+## 学习用途
 
 适合学习少量公式如何通过迭代和折叠生成复杂形体。
 
-## Scope
+## 范围
 
 Mandelbulb、Julia、Menger、Apollonian、IFS、空间折叠和迭代构型。
 
-## Recommended Entries
+## 推荐条目
 
-| Shader | 中文副标题 | ID | Author | Likes | Doc | Summary |
+| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 摘要 |
 |---|---|---|---|---:|---|---|
 | Raymarching - Primitives | SDF/raymarching 基元图鉴 | `Xds3zN` | iq | 1671 | [doc](../../deep-generated/shaders/Xds3zN-Raymarching_-_Primitives.md) | 一个 SDF/raymarching 基元图鉴。它把常用距离函数排列成一个可观察场景，展示每个基元在 raymarching 下的几何外观、边缘质量、软阴影和地面接触关系。最重要的价值不是画面本身，而是代码中可复用的距离函数库和标准 raymarching 着色框架。 |
 | Creation by Silexars | 极简 demoscene 风格的抽象光学 shader | `XsXXDn` | Danguafer | 1351 | [doc](../../deep-generated/shaders/XsXXDn-Creation_by_Silexars.md) | 一个极简 demoscene 风格的抽象光学 shader。它用很少的 GLSL 代码生成中心彩虹环、镜像光斑、RGB 色散和暗背景透镜弧线，重点展示“短代码如何通过坐标场和颜色通道偏移做出复杂光学错觉”。适合作为 code-golf shader、镜头光斑和对称构图样本。 |

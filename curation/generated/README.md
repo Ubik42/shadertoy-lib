@@ -1,15 +1,17 @@
-# Generated Shader Curation Index
+# 批量整理草稿索引
 
 生成时间：2026-07-03T03:04:45.173Z
+
+这个目录是早期批量整理草稿层，用于追溯自动扫描、分类合并和结构化记录。用户学习请优先阅读 `docs/用户阅读/阅读入口.md`，权威逐篇深读请看 `curation/deep-generated/shaders/`。
 
 处理数量：1000
 失败数量：0
 
 ## 复杂度
 
-- high: 247
-- medium: 448
-- low: 305
+- 高：247
+- 中：448
+- 低：305
 
 ## 输出文件
 
@@ -19,9 +21,9 @@
 - `category-merge.md`: 同类效果的分类合并报告。
 - `state.json`: 本次批处理状态。
 
-## Top 50 By Likes
+## 点赞数前 50
 
-| Shader | Likes | Cluster | Complexity |
+| Shader | 点赞 | 合并簇 | 复杂度 |
 |---|---:|---|---|
 | [Seascape](shaders/Ms2SD1-Seascape.md) | 2218 | water-ocean / height-field / single-pass | low |
 | [Raymarching - Primitives](shaders/Xds3zN-Raymarching_-_Primitives.md) | 1671 | geometry-sdf-demo / raymarching / single-pass | medium |

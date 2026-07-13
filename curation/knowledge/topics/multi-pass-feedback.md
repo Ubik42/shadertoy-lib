@@ -1,20 +1,20 @@
-# Multi-pass / Feedback
+# 多 Pass / 反馈
 
-- Topic ID: `multi-pass-feedback`
-- Indexed shaders: 369
-- Query: `npm run knowledge:query -- --topic=multi-pass-feedback --limit=12`
+- 主题 ID： `multi-pass-feedback`
+- 已索引 shader： 369
+- 查询命令： `npm run knowledge:query -- --topic=multi-pass-feedback --limit=12`
 
-## Learning Use
+## 学习用途
 
 理解从单帧公式到有状态系统的升级方式。
 
-## Scope
+## 范围
 
 Buffer A-D、上一帧反馈、历史累积、ping-pong 状态和多 pass 管线。
 
-## Recommended Entries
+## 推荐条目
 
-| Shader | 中文副标题 | ID | Author | Likes | Doc | Summary |
+| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 摘要 |
 |---|---|---|---|---:|---|---|
 | Seascape | 完全程序生成的海面 shader | `Ms2SD1` | TDM | 2218 | [doc](../../deep-generated/shaders/Ms2SD1-Seascape.md) | 一个完全程序生成的海面 shader。它用多层噪声波构造动态高度场，通过高度场追踪找到视线与海面的交点，再用法线估计、Fresnel、天空反射和窄太阳高光塑造低机位海浪画面。适合学习无限海面、水体着色和无贴图波浪生成，不适合直接表达岸线、泡沫、船体交互或水下效果。 |
 | Rainforest | 程序化山地雨林渲染器 | `4ttSWf` | iq | 1336 | [doc](../../deep-generated/shaders/4ttSWf-Rainforest.md) | 一个程序化山地雨林渲染器。它用 fbm 高度场塑造山谷和崖壁，用椭球 SDF 加噪声伪装远景树冠，用解析导数计算地形和云的法线，再通过云影、雾、调色和上一帧重投影形成稳定的摄影感画面。它不是多 pass 分层画山和树，而是一个大 Buffer pass 中完成场景求交、着色和时间平滑。 |

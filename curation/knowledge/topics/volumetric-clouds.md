@@ -1,20 +1,20 @@
-# Volumetric / Clouds / Atmosphere
+# 体积渲染 / 云 / 大气
 
-- Topic ID: `volumetric-clouds`
-- Indexed shaders: 432
-- Query: `npm run knowledge:query -- --topic=volumetric-clouds --limit=12`
+- 主题 ID： `volumetric-clouds`
+- 已索引 shader： 432
+- 查询命令： `npm run knowledge:query -- --topic=volumetric-clouds --limit=12`
 
-## Learning Use
+## 学习用途
 
 用于学习沿射线累积颜色/透射率，以及噪声密度和光照的耦合方式。
 
-## Scope
+## 范围
 
 体积积分、云、雾、烟、大气散射、密度场和透明介质累积。
 
-## Recommended Entries
+## 推荐条目
 
-| Shader | 中文副标题 | ID | Author | Likes | Doc | Summary |
+| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 摘要 |
 |---|---|---|---|---:|---|---|
 | Seascape | 完全程序生成的海面 shader | `Ms2SD1` | TDM | 2218 | [doc](../../deep-generated/shaders/Ms2SD1-Seascape.md) | 一个完全程序生成的海面 shader。它用多层噪声波构造动态高度场，通过高度场追踪找到视线与海面的交点，再用法线估计、Fresnel、天空反射和窄太阳高光塑造低机位海浪画面。适合学习无限海面、水体着色和无贴图波浪生成，不适合直接表达岸线、泡沫、船体交互或水下效果。 |
 | Clouds | 基于 fbm 密度场的体积云 raymarcher | `XslGRr` | iq | 1613 | [doc](../../deep-generated/shaders/XslGRr-Clouds.md) | 一个基于 fbm 密度场的体积云 raymarcher。它通过纹理噪声构造云密度，在有限高度云层中做 alpha 累积，并用沿太阳方向的一次额外采样近似云体受光。视觉上是柔软、写实但非物理的云海，适合学习低成本体积云、LOD 噪声和方向导数光照。 |

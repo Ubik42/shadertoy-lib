@@ -1,20 +1,20 @@
-# Texture / Media Sampling
+# 纹理 / 媒体采样
 
-- Topic ID: `texture-media`
-- Indexed shaders: 496
-- Query: `npm run knowledge:query -- --topic=texture-media --limit=12`
+- 主题 ID： `texture-media`
+- 已索引 shader： 496
+- 查询命令： `npm run knowledge:query -- --topic=texture-media --limit=12`
 
-## Learning Use
+## 学习用途
 
 用于区分纯程序 shader 与依赖外部资源的 shader。
 
-## Scope
+## 范围
 
 iChannel 纹理、cubemap、视频/音乐输入、采样和媒体资源依赖。
 
-## Recommended Entries
+## 推荐条目
 
-| Shader | 中文副标题 | ID | Author | Likes | Doc | Summary |
+| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 摘要 |
 |---|---|---|---|---:|---|---|
 | Clouds | 基于 fbm 密度场的体积云 raymarcher | `XslGRr` | iq | 1613 | [doc](../../deep-generated/shaders/XslGRr-Clouds.md) | 一个基于 fbm 密度场的体积云 raymarcher。它通过纹理噪声构造云密度，在有限高度云层中做 alpha 累积，并用沿太阳方向的一次额外采样近似云体受光。视觉上是柔软、写实但非物理的云海，适合学习低成本体积云、LOD 噪声和方向导数光照。 |
 | Heartfelt | 屏幕空间雨窗 shader | `ltffzl` | BigWings | 1086 | [doc](../../deep-generated/shaders/ltffzl-Heartfelt.md) | 一个屏幕空间雨窗 shader。它用 hash 网格生成静态小水珠，用带随机相位和竖向形波的 DropLayer2 生成滑落大水滴和拖尾，再把合成出的水滴高度场转成法线，扰动背景纹理采样坐标，并用 textureLod 控制雾化玻璃的焦距。HAS_HEART 分支进一步用程序心形场控制雨量、模... |

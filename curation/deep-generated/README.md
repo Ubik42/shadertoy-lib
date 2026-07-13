@@ -1,4 +1,4 @@
-# Deep Shader Curation
+# Shader 深读源文档
 
 这里放真正结合截图、源码和 pass 结构写出来的深整理文档。
 
@@ -6,7 +6,7 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-051 + structured draft backfill
+- 批次：热门代表批次 001-051 + 结构化草稿回填
 - 状态：1000 / 1000
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`

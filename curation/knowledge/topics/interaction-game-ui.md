@@ -1,20 +1,20 @@
-# Interaction / Game / UI
+# 交互 / 游戏 / UI
 
-- Topic ID: `interaction-game-ui`
-- Indexed shaders: 415
-- Query: `npm run knowledge:query -- --topic=interaction-game-ui --limit=12`
+- 主题 ID： `interaction-game-ui`
+- 已索引 shader： 415
+- 查询命令： `npm run knowledge:query -- --topic=interaction-game-ui --limit=12`
 
-## Learning Use
+## 学习用途
 
 适合学习 iMouse、键盘纹理和 shader 内状态交互。
 
-## Scope
+## 范围
 
 鼠标键盘输入、小游戏、UI、文字、ASCII 和交互式 shader。
 
-## Recommended Entries
+## 推荐条目
 
-| Shader | 中文副标题 | ID | Author | Likes | Doc | Summary |
+| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 摘要 |
 |---|---|---|---|---:|---|---|
 | Seascape | 完全程序生成的海面 shader | `Ms2SD1` | TDM | 2218 | [doc](../../deep-generated/shaders/Ms2SD1-Seascape.md) | 一个完全程序生成的海面 shader。它用多层噪声波构造动态高度场，通过高度场追踪找到视线与海面的交点，再用法线估计、Fresnel、天空反射和窄太阳高光塑造低机位海浪画面。适合学习无限海面、水体着色和无贴图波浪生成，不适合直接表达岸线、泡沫、船体交互或水下效果。 |
 | Clouds | 基于 fbm 密度场的体积云 raymarcher | `XslGRr` | iq | 1613 | [doc](../../deep-generated/shaders/XslGRr-Clouds.md) | 一个基于 fbm 密度场的体积云 raymarcher。它通过纹理噪声构造云密度，在有限高度云层中做 alpha 累积，并用沿太阳方向的一次额外采样近似云体受光。视觉上是柔软、写实但非物理的云海，适合学习低成本体积云、LOD 噪声和方向导数光照。 |

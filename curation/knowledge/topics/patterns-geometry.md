@@ -1,20 +1,20 @@
-# Patterns / Geometry / Tiling
+# 图案 / 几何 / 平铺
 
-- Topic ID: `patterns-geometry`
-- Indexed shaders: 491
-- Query: `npm run knowledge:query -- --topic=patterns-geometry --limit=12`
+- 主题 ID： `patterns-geometry`
+- 已索引 shader： 491
+- 查询命令： `npm run knowledge:query -- --topic=patterns-geometry --limit=12`
 
-## Learning Use
+## 学习用途
 
 适合学习构图、重复、局部坐标和数学图案。
 
-## Scope
+## 范围
 
 Truchet、Voronoi、tiling、lattice、grid、hex、spiral、kaleidoscope 和 2D 程序图案。
 
-## Recommended Entries
+## 推荐条目
 
-| Shader | 中文副标题 | ID | Author | Likes | Doc | Summary |
+| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 摘要 |
 |---|---|---|---|---:|---|---|
 | Seascape | 完全程序生成的海面 shader | `Ms2SD1` | TDM | 2218 | [doc](../../deep-generated/shaders/Ms2SD1-Seascape.md) | 一个完全程序生成的海面 shader。它用多层噪声波构造动态高度场，通过高度场追踪找到视线与海面的交点，再用法线估计、Fresnel、天空反射和窄太阳高光塑造低机位海浪画面。适合学习无限海面、水体着色和无贴图波浪生成，不适合直接表达岸线、泡沫、船体交互或水下效果。 |
 | Raymarching - Primitives | SDF/raymarching 基元图鉴 | `Xds3zN` | iq | 1671 | [doc](../../deep-generated/shaders/Xds3zN-Raymarching_-_Primitives.md) | 一个 SDF/raymarching 基元图鉴。它把常用距离函数排列成一个可观察场景，展示每个基元在 raymarching 下的几何外观、边缘质量、软阴影和地面接触关系。最重要的价值不是画面本身，而是代码中可复用的距离函数库和标准 raymarching 着色框架。 |

@@ -1,20 +1,20 @@
-# Path Tracing / Ray Tracing
+# 路径追踪 / 光线追踪
 
-- Topic ID: `path-tracing`
-- Indexed shaders: 79
-- Query: `npm run knowledge:query -- --topic=path-tracing --limit=12`
+- 主题 ID： `path-tracing`
+- 已索引 shader： 79
+- 查询命令： `npm run knowledge:query -- --topic=path-tracing --limit=12`
 
-## Learning Use
+## 学习用途
 
 用于理解 Shadertoy 里如何在极小代码里模拟离线渲染管线。
 
-## Scope
+## 范围
 
 多次 bounce、Monte Carlo 采样、重要性采样、渐进累积和真实感渲染。
 
-## Recommended Entries
+## 推荐条目
 
-| Shader | 中文副标题 | ID | Author | Likes | Doc | Summary |
+| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 摘要 |
 |---|---|---|---|---:|---|---|
 | Let's self reflect | 多面体镜盒 shader | `XfyXRV` | mrange | 461 | [doc](../../deep-generated/shaders/XfyXRV-Let_s_self_reflect.md) | 一个多面体镜盒 shader。它用多面体域折叠生成对称外壳，再在外壳和内部球之间做多次反射/折射 raymarch，叠加边缘 glow、Beer 衰减和 ACES 调色，形成透明几何内部自我反射的视觉。 |
 | Singularity [381] | 极短公式写成的旋转黑洞视觉 | `3csSWB` | Xor | 370 | [doc](../../deep-generated/shaders/3csSWB-Singularity_381_.md) | 一个极短公式写成的旋转黑洞视觉。它用屏幕坐标扭曲、对数螺旋、正弦波累积和指数调色，在单 pass 中制造黑色中心、彩色吸积盘和透镜式亮环。 |

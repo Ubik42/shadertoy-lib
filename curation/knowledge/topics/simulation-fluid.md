@@ -1,20 +1,20 @@
-# Simulation / Fluid State
+# 模拟 / 流体状态
 
-- Topic ID: `simulation-fluid`
-- Indexed shaders: 231
-- Query: `npm run knowledge:query -- --topic=simulation-fluid --limit=12`
+- 主题 ID： `simulation-fluid`
+- 已索引 shader： 231
+- 查询命令： `npm run knowledge:query -- --topic=simulation-fluid --limit=12`
 
-## Learning Use
+## 学习用途
 
 学习 shader 如何把纹理当状态缓存，做出动态系统。
 
-## Scope
+## 范围
 
 流体、reaction-diffusion、粒子、速度场、压力场、CA 和迭代状态模拟。
 
-## Recommended Entries
+## 推荐条目
 
-| Shader | 中文副标题 | ID | Author | Likes | Doc | Summary |
+| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 摘要 |
 |---|---|---|---|---:|---|---|
 | Seascape | 完全程序生成的海面 shader | `Ms2SD1` | TDM | 2218 | [doc](../../deep-generated/shaders/Ms2SD1-Seascape.md) | 一个完全程序生成的海面 shader。它用多层噪声波构造动态高度场，通过高度场追踪找到视线与海面的交点，再用法线估计、Fresnel、天空反射和窄太阳高光塑造低机位海浪画面。适合学习无限海面、水体着色和无贴图波浪生成，不适合直接表达岸线、泡沫、船体交互或水下效果。 |
 | Heartfelt | 屏幕空间雨窗 shader | `ltffzl` | BigWings | 1086 | [doc](../../deep-generated/shaders/ltffzl-Heartfelt.md) | 一个屏幕空间雨窗 shader。它用 hash 网格生成静态小水珠，用带随机相位和竖向形波的 DropLayer2 生成滑落大水滴和拖尾，再把合成出的水滴高度场转成法线，扰动背景纹理采样坐标，并用 textureLod 控制雾化玻璃的焦距。HAS_HEART 分支进一步用程序心形场控制雨量、模... |

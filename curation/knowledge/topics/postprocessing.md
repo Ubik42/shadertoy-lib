@@ -1,20 +1,20 @@
-# Postprocess / Image Filter
+# 后处理 / 图像滤镜
 
-- Topic ID: `postprocessing`
-- Indexed shaders: 464
-- Query: `npm run knowledge:query -- --topic=postprocessing --limit=12`
+- 主题 ID： `postprocessing`
+- 已索引 shader： 464
+- 查询命令： `npm run knowledge:query -- --topic=postprocessing --limit=12`
 
-## Learning Use
+## 学习用途
 
 适合把最终画面从“能看”推进到“有风格”。
 
-## Scope
+## 范围
 
 bloom、blur、bokeh、edge、tonemap、色彩校正、CRT、glitch 等屏幕空间效果。
 
-## Recommended Entries
+## 推荐条目
 
-| Shader | 中文副标题 | ID | Author | Likes | Doc | Summary |
+| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 摘要 |
 |---|---|---|---|---:|---|---|
 | Creation by Silexars | 极简 demoscene 风格的抽象光学 shader | `XsXXDn` | Danguafer | 1351 | [doc](../../deep-generated/shaders/XsXXDn-Creation_by_Silexars.md) | 一个极简 demoscene 风格的抽象光学 shader。它用很少的 GLSL 代码生成中心彩虹环、镜像光斑、RGB 色散和暗背景透镜弧线，重点展示“短代码如何通过坐标场和颜色通道偏移做出复杂光学错觉”。适合作为 code-golf shader、镜头光斑和对称构图样本。 |
 | Rainforest | 程序化山地雨林渲染器 | `4ttSWf` | iq | 1336 | [doc](../../deep-generated/shaders/4ttSWf-Rainforest.md) | 一个程序化山地雨林渲染器。它用 fbm 高度场塑造山谷和崖壁，用椭球 SDF 加噪声伪装远景树冠，用解析导数计算地形和云的法线，再通过云影、雾、调色和上一帧重投影形成稳定的摄影感画面。它不是多 pass 分层画山和树，而是一个大 Buffer pass 中完成场景求交、着色和时间平滑。 |

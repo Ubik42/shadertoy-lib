@@ -1,20 +1,20 @@
-# Audio / Sound
+# 音频 / 声音
 
-- Topic ID: `audio-sound`
-- Indexed shaders: 96
-- Query: `npm run knowledge:query -- --topic=audio-sound --limit=12`
+- 主题 ID： `audio-sound`
+- 已索引 shader： 96
+- 查询命令： `npm run knowledge:query -- --topic=audio-sound --limit=12`
 
-## Learning Use
+## 学习用途
 
 适合研究 Shadertoy 把音频也当 shader 生成或驱动画面的方式。
 
-## Scope
+## 范围
 
 Sound pass、GPU 合成音乐、频谱输入和音画同步。
 
-## Recommended Entries
+## 推荐条目
 
-| Shader | 中文副标题 | ID | Author | Likes | Doc | Summary |
+| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 摘要 |
 |---|---|---|---|---:|---|---|
 | Fractal Land | 卡通化分形飞行场景 | `XsBXWt` | Kali | 1067 | [doc](../../deep-generated/shaders/XsBXWt-Fractal_Land.md) | 一个卡通化分形飞行场景。它用距离估计 raymarch 穿过重复分形结构，再用法线差和边缘增强把 3D 分形变成漫画式彩色隧道；额外叠加 Nyan Cat 纹理、彩虹尾迹、声音 pass 和镜头边框。适合学习分形 raymarch 如何转成强风格化画面，而不是写实地形。 |
 | Hash without Sine | 跨平台 hash 函数工具 shader | `4djSRW` | Dave_Hoskins | 746 | [doc](../../deep-generated/shaders/4djSRW-Hash_without_Sine.md) | 一个跨平台 hash 函数工具 shader。它提供不依赖三角函数的 hash11 到 hash44 函数族，并用左右分屏对比新 hash 与传统 sine hash 的噪声分布。它的主要价值是可复用工具函数：为噪声、随机采样、程序纹理和 sound shader 提供更稳定的伪随机数。 |

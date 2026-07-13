@@ -1,40 +1,45 @@
-# Shader Curation
+# Shader 整理后台资料层
 
-这里是 shader 知识整理层，分成三类内容：原始整理产物、逐篇深读源文档、从深读派生出来的索引和教学材料。
+结论：`curation` 值得保留，但不作为用户直接学习的主入口。这里放的是知识库的证据层、脚本产物和 AI/前端索引来源；真正面向人类连续阅读的文档放在 `docs/用户阅读/`。
 
-## 目录约定
+## 推荐阅读入口
 
-- `shaders/`：早期人工单篇知识卡，保留为参考。
-- `deep-dives/`：复杂 shader 的独立说明文档，保留为参考。
-- `queue/`：待分析 shader 的分析包，可由脚本生成。
-- `generated/`：批量整理草稿，包含每个 shader 的生成报告、重写简介、结构化记录和分类合并报告。
-- `deep-generated/`：当前知识库的源文档层，结合截图、源码和 pass 结构逐篇重写。
-- `knowledge/`：派生知识层，包含 AI 检索索引、主题页、学习分类、轻量学习书和深度教学手册。
+按这个顺序看：
 
-## 人类学习入口
+1. `../docs/文档导航.md`：整个工程文档导航。
+2. `../docs/用户阅读/阅读入口.md`：用户阅读入口。
+3. `../docs/用户阅读/1000个Shader分类学习路线.md`：1000 个 shader 的分类学习路线。
+4. `knowledge/teaching-manual/README.md`：深度教学手册入口。
+5. `knowledge/teaching-manual/00-technical-distribution.md`：技术分布总览。
+6. `knowledge/teaching-manual/01-curation-quality.md`：整理质量统计和后续补写队列。
 
-- `../docs/用户阅读/阅读入口.md`：用户阅读总入口。
-- `../docs/用户阅读/1000个Shader分类学习路线.md`：1000 个 shader 的分阶段分类学习路线。
-- `knowledge/teaching-manual/README.md`：深度教学手册总入口，按 28 个学习章节拆分。
-- `knowledge/teaching-manual/00-technical-distribution.md`：1000 个 shader 的技术分布总览。
-- `knowledge/teaching-manual/01-curation-quality.md`：整理质量统计和下一批深读补写队列。
-- `knowledge/shader-learning-book.md`：轻量学习路线索引，适合快速扫目录。
-- `knowledge/topics/*.md`：按主题聚合的推荐条目。
+## 目录保留策略
 
-## AI / 前端入口
+| 目录 | 是否保留 | 用途 | 阅读建议 |
+|---|---|---|---|
+| `deep-generated/` | 保留 | 1000 个 shader 的权威逐篇深读源文档，前端索引和教学手册都依赖这里。 | 只在查具体 shader 时打开。 |
+| `knowledge/` | 保留 | 从深读文档派生出的 AI 检索索引、主题页、分类图、学习路线和教学手册。 | 人类可以从 `teaching-manual/README.md` 开始读。 |
+| `generated/` | 保留为草稿层 | 早期批量扫描和分类合并结果，用于追溯自动整理依据。 | 不作为教学内容主入口。 |
+| `queue/` | 保留 | 单个 shader 的待分析包模板和临时工作区。 | 只在补写新分析时使用。 |
+| `shaders/` | 保留为历史样例 | 最早手写的少量 shader 知识卡，已被 `deep-generated/` 覆盖。 | 当作历史参考，不作为最终知识源。 |
+| `deep-dives/` | 保留为历史深挖 | 早期对复杂 shader 的独立深读，后续会逐步并入教学手册或归档。 | 只在复查对应案例时使用。 |
 
-- `knowledge/generated/shader-index.jsonl`：一行一个 shader 的 RAG/AI ingestion 文件。
-- `knowledge/generated/search-index.json`：本地关键词检索索引。
-- `knowledge/generated/shader-learning-map.json`：前端使用的学习分类、难度、角色、练习方向。
-- `knowledge/generated/teaching-manual-manifest.json`：教学手册文件清单和整理质量统计。
-- `knowledge/generated/preview-capabilities.json`：本地预览能力矩阵。
+## 为什么不直接删除
 
-整理流程见：
+- `deep-generated/` 和 `knowledge/generated/` 是前端展示、搜索、AI 检索、教学手册生成的输入层，删除会破坏工程链路。
+- `generated/` 记录了早期批量整理的判断和合并簇，后续复查分类质量时仍能对照。
+- `queue/` 是补写单条分析的工作流入口，后续还会用。
+- `shaders/` 和 `deep-dives/` 数量很少，保留成本低；等内容完全并入当前教学手册后，可以整体移入 `curation/archive/`。
 
-```text
-docs/工程说明/信息架构.md
-docs/工程说明/Shader整理流程.md
-```
+## 后续清理原则
+
+1. 所有用户可见说明使用中文。
+2. 脚本生成的 README、分析包和索引说明也使用中文，避免重新生成后回到英文。
+3. 历史英文卡片先中文重写并标注“历史参考”。
+4. Shader 原名、作者名、技术缩写、topic id、JSON 字段名和文件名可以保留英文，因为它们是稳定索引键。
+5. 真正不再被脚本、前端、教学手册引用的历史稿，再统一归档或删除。
+
+## 常用命令
 
 生成单个分析包：
 
@@ -48,25 +53,18 @@ npm run curation:prepare -- Ms2SD1
 npm run curation:batch -- --force
 ```
 
-主要输出：
-
-- `curation/generated/shaders/`：每个 shader 的整理报告。
-- `curation/generated/descriptions.jsonl`：可导入数据库的重写简介。
-- `curation/generated/records.json`：结构化整理记录。
-- `curation/generated/category-merge.md`：同类效果的分类合并报告。
-- `curation/generated/state.json`：长任务状态，记录处理数量和失败项。
-
-深读文档生成 AI/学习索引：
+刷新深读文档派生出的 AI/学习索引：
 
 ```powershell
 npm run knowledge:build
-npm run knowledge:query -- --q="raymarching tunnel" --limit=8
-npm run knowledge:query -- --topic=multi-pass-feedback --limit=12
+npm run knowledge:chunks
+npm run taxonomy:build
+npm run learning:build
 ```
 
-主要输出：
+本地检索：
 
-- `curation/knowledge/generated/shader-index.jsonl`：供 AI/RAG ingestion 的结构化 JSONL。
-- `curation/knowledge/generated/search-index.json`：本地关键词检索索引。
-- `curation/knowledge/learning-map.md`：人类学习路线。
-- `curation/knowledge/topics/*.md`：按技术主题聚合的学习页。
+```powershell
+npm run knowledge:query -- --q="raymarching tunnel" --limit=8
+npm run knowledge:chunk-query -- --q="液态玻璃 折射" --context
+```

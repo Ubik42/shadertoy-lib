@@ -1,21 +1,21 @@
-# Shader Learning Map
+# Shader 学习地图
 
 这份学习地图由 `npm run knowledge:build` 从深读文档自动生成。它按学习顺序组织主题，方便人类从基础概念逐步走到复杂系统。
 
-## Overview
+## 总览
 
-- Indexed shaders: 1000
-- Topic pages: 18
-- Source documents: `curation/deep-generated/shaders/`
-- AI index: `curation/knowledge/generated/shader-index.jsonl`
+- 已索引 shader： 1000
+- 主题页数量： 18
+- 源文档： `curation/deep-generated/shaders/`
+- AI 索引： `curation/knowledge/generated/shader-index.jsonl`
 
 ## 1. 读懂基础 shader：坐标、颜色、噪声
 
 先掌握 fragCoord 到 UV 的转换、时间驱动、调色和最常见的噪声/fBM。
 
-Topics: `shader-fundamentals`, `procedural-noise`, `postprocessing`
+关联主题：`shader-fundamentals`, `procedural-noise`, `postprocessing`
 
-| Shader | 中文副标题 | ID | Author | Likes | Doc | Why read |
+| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 学习价值 |
 |---|---|---|---|---:|---|---|
 | Rainforest | 程序化山地雨林渲染器 | `4ttSWf` | iq | 1336 | [doc](../deep-generated/shaders/4ttSWf-Rainforest.md) | 一个程序化山地雨林渲染器。它用 fbm 高度场塑造山谷和崖壁，用椭球 SDF 加噪声伪装远景树冠，用解析导数计算地形和云的法线，再通过云影、雾、调色和上一帧重投影形成稳定的摄影感画面。它不是多 pass 分层画山和树，而是一个大 Buffer pass... |
 | Heartfelt | 屏幕空间雨窗 shader | `ltffzl` | BigWings | 1086 | [doc](../deep-generated/shaders/ltffzl-Heartfelt.md) | 一个屏幕空间雨窗 shader。它用 hash 网格生成静态小水珠，用带随机相位和竖向形波的 DropLayer2 生成滑落大水滴和拖尾，再把合成出的水滴高度场转成法线，扰动背景纹理采样坐标，并用 textureLod 控制雾化玻璃的焦距。HAS_HEA... |
@@ -34,9 +34,9 @@ Topics: `shader-fundamentals`, `procedural-noise`, `postprocessing`
 
 围绕 map、march loop、normal、lighting 拆解距离场作品。
 
-Topics: `raymarching-sdf`, `patterns-geometry`, `lighting-materials`
+关联主题：`raymarching-sdf`, `patterns-geometry`, `lighting-materials`
 
-| Shader | 中文副标题 | ID | Author | Likes | Doc | Why read |
+| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 学习价值 |
 |---|---|---|---|---:|---|---|
 | Seascape | 完全程序生成的海面 shader | `Ms2SD1` | TDM | 2218 | [doc](../deep-generated/shaders/Ms2SD1-Seascape.md) | 一个完全程序生成的海面 shader。它用多层噪声波构造动态高度场，通过高度场追踪找到视线与海面的交点，再用法线估计、Fresnel、天空反射和窄太阳高光塑造低机位海浪画面。适合学习无限海面、水体着色和无贴图波浪生成，不适合直接表达岸线、泡沫、船体交互或... |
 | Raymarching - Primitives | SDF/raymarching 基元图鉴 | `Xds3zN` | iq | 1671 | [doc](../deep-generated/shaders/Xds3zN-Raymarching_-_Primitives.md) | 一个 SDF/raymarching 基元图鉴。它把常用距离函数排列成一个可观察场景，展示每个基元在 raymarching 下的几何外观、边缘质量、软阴影和地面接触关系。最重要的价值不是画面本身，而是代码中可复用的距离函数库和标准 raymarchin... |
@@ -55,9 +55,9 @@ Topics: `raymarching-sdf`, `patterns-geometry`, `lighting-materials`
 
 把噪声、法线、反射、雾和体积积分组合成完整自然画面。
 
-Topics: `water-terrain-nature`, `volumetric-clouds`, `space-energy`
+关联主题：`water-terrain-nature`, `volumetric-clouds`, `space-energy`
 
-| Shader | 中文副标题 | ID | Author | Likes | Doc | Why read |
+| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 学习价值 |
 |---|---|---|---|---:|---|---|
 | Protean clouds | 完全程序化的三维体积云/星云 shader | `3l23Rh` | nimitz | 1578 | [doc](../deep-generated/shaders/3l23Rh-Protean_clouds.md) | 一个完全程序化的三维体积云/星云 shader。它用变形周期网格构造廉价密度场，在 raymarch 中动态调整步长，并把发光、雾化和颜色混合成漩涡状的橙金体积效果。它的价值在于“低成本体积纹理生成 + 自适应 march”，适合抽象云、星云和能量场。 |
 | Playing marble | 玻璃弹珠/大理石球 shader | `MtX3Ws` | guil | 794 | [doc](../deep-generated/shaders/MtX3Ws-Playing_marble.md) | 一个玻璃弹珠/大理石球 shader。它先做球体相交，再在球体内部 raymarch 三维纹理场，形成绿色半透明的云状矿物纹；外层用 cubemap 做环境反射和背景，配合 Fresnel 让球体像真实玻璃。适合学习体内纹理、球体折射/反射和 cubem... |
@@ -76,9 +76,9 @@ Topics: `water-terrain-nature`, `volumetric-clouds`, `space-energy`
 
 学习画面可信度和完成度来自哪里，包括 Fresnel、AO、bloom、tonemap 和多次 bounce。
 
-Topics: `lighting-materials`, `path-tracing`, `postprocessing`, `texture-media`
+关联主题：`lighting-materials`, `path-tracing`, `postprocessing`, `texture-media`
 
-| Shader | 中文副标题 | ID | Author | Likes | Doc | Why read |
+| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 学习价值 |
 |---|---|---|---|---:|---|---|
 | Greek Temple | 程序希腊神庙场景 | `ldScDh` | iq | 357 | [doc](../deep-generated/shaders/ldScDh-Greek_Temple.md) | 一个程序希腊神庙场景。它用 SDF 重复柱廊、台阶、屋顶和石块，用纹理地形和 false perspective 构造远处海岛，再通过手工调制的太阳、AO、反弹光、阴影和天空雾把建筑合成到暖色山海景观中。 |
 | Traced Tunnel | 粗糙反射方形隧道 shader | `tdjfDR` | Shane | 271 | [doc](../deep-generated/shaders/tdjfDR-Traced_Tunnel.md) | 一个粗糙反射方形隧道 shader。它用四个平面构成无限方管，给墙面做方形极坐标纹理和发光格子，再用多次反射 bounce、随机散射、运动模糊和景深制造出类似 path tracing 的玻璃砖隧道。 |
@@ -97,9 +97,9 @@ Topics: `lighting-materials`, `path-tracing`, `postprocessing`, `texture-media`
 
 理解 shader 从单帧函数升级为有状态系统后的组织方式。
 
-Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-game-ui`
+关联主题：`multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-game-ui`
 
-| Shader | 中文副标题 | ID | Author | Likes | Doc | Why read |
+| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 学习价值 |
 |---|---|---|---|---:|---|---|
 | Fluid Mosaic | 流体驱动的自修复 Voronoi 粒子 shader | `MlVfDR` | wyatt | 232 | [doc](../deep-generated/shaders/MlVfDR-Fluid_Mosaic.md) | 一个流体驱动的自修复 Voronoi 粒子 shader。Buffer A / D 用短反馈算法维护速度和压力，Buffer B 把每个像素当作带身份的粒子单元，通过回溯、邻域竞争和复制保持 Voronoi 分区连续，Image 再用邻域距离差画出黑色... |
 | Everything's A Caustic | “流体场驱动焦散”的多 pass shader | `WdBGDm` | wyatt | 137 | [doc](../deep-generated/shaders/WdBGDm-Everything_s_A_Caustic.md) | Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。它没有真实追踪光线穿过水面，而是把流体梯度当作折射法线，用局部线段距离和多波长加权近似 caustic，然后通过反馈和径向合成增强水下观感。Sound p... |
@@ -114,25 +114,25 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Chimera's Breath | 带 vorticity confinement 的实时 2D... | `4tGfDW` | nimitz | 489 | [doc](../deep-generated/shaders/4tGfDW-Chimera_s_Breath.md) | 一个带 vorticity confinement 的实时 2D 流体烟雾 shader。它在速度场 alpha 中保存 curl，通过反馈 advection、自动力源、鼠标注入力和旋度约束维持卷曲细节，再用独立颜色 pass 生成黄橙与蓝紫两股烟雾。... |
 | Dry ice 2 | 完整的干冰雾模拟和渲染 demo | `WlVyRV` | xjorma | 476 | [doc](../deep-generated/shaders/WlVyRV-Dry_ice_2.md) | 一个完整的干冰雾模拟和渲染 demo。它用多 pass buffer 维护二维不可压速度/密度场，通过散度和压力近似让流动更像烟雾，再在 Image pass 中把密度解释成贴近地面的体积雾，加入小球光源、阴影和地面相交，形成可观察的低矮冷雾效果。 |
 
-## Topic Counts
+## 主题统计
 
-| Topic | Count | Page |
+| 主题 | 数量 | 页面 |
 |---|---:|---|
-| Shader 基础与坐标系统 | 702 | [open](topics/shader-fundamentals.md) |
-| Raymarching / SDF | 788 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 577 | [open](topics/procedural-noise.md) |
-| Fractal / Folding | 215 | [open](topics/fractal-folding.md) |
-| Volumetric / Clouds / Atmosphere | 432 | [open](topics/volumetric-clouds.md) |
-| Water / Terrain / Nature | 273 | [open](topics/water-terrain-nature.md) |
-| Lighting / Materials | 792 | [open](topics/lighting-materials.md) |
-| Path Tracing / Ray Tracing | 79 | [open](topics/path-tracing.md) |
-| Postprocess / Image Filter | 464 | [open](topics/postprocessing.md) |
-| Multi-pass / Feedback | 369 | [open](topics/multi-pass-feedback.md) |
-| Simulation / Fluid State | 231 | [open](topics/simulation-fluid.md) |
-| Patterns / Geometry / Tiling | 491 | [open](topics/patterns-geometry.md) |
-| Space / Fire / Energy | 378 | [open](topics/space-energy.md) |
-| Audio / Sound | 96 | [open](topics/audio-sound.md) |
-| Interaction / Game / UI | 415 | [open](topics/interaction-game-ui.md) |
-| Texture / Media Sampling | 496 | [open](topics/texture-media.md) |
-| Optimization / Code Golf | 175 | [open](topics/optimization-code-golf.md) |
-| Visual Composition / Style | 727 | [open](topics/visual-composition.md) |
+| Shader 基础与坐标系统 | 702 | [打开](topics/shader-fundamentals.md) |
+| 光线步进 / 距离场 SDF | 788 | [打开](topics/raymarching-sdf.md) |
+| 程序噪声 / fBM | 577 | [打开](topics/procedural-noise.md) |
+| 分形 / 空间折叠 | 215 | [打开](topics/fractal-folding.md) |
+| 体积渲染 / 云 / 大气 | 432 | [打开](topics/volumetric-clouds.md) |
+| 水体 / 地形 / 自然 | 273 | [打开](topics/water-terrain-nature.md) |
+| 光照 / 材质 | 792 | [打开](topics/lighting-materials.md) |
+| 路径追踪 / 光线追踪 | 79 | [打开](topics/path-tracing.md) |
+| 后处理 / 图像滤镜 | 464 | [打开](topics/postprocessing.md) |
+| 多 Pass / 反馈 | 369 | [打开](topics/multi-pass-feedback.md) |
+| 模拟 / 流体状态 | 231 | [打开](topics/simulation-fluid.md) |
+| 图案 / 几何 / 平铺 | 491 | [打开](topics/patterns-geometry.md) |
+| 太空 / 火焰 / 能量 | 378 | [打开](topics/space-energy.md) |
+| 音频 / 声音 | 96 | [打开](topics/audio-sound.md) |
+| 交互 / 游戏 / UI | 415 | [打开](topics/interaction-game-ui.md) |
+| 纹理 / 媒体采样 | 496 | [打开](topics/texture-media.md) |
+| 优化 / 短代码 | 175 | [打开](topics/optimization-code-golf.md) |
+| 视觉构图 / 风格 | 727 | [打开](topics/visual-composition.md) |
