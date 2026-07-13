@@ -75,6 +75,7 @@
 - `pbr-brdf` 已补二级判别地图：按 Microfacet 公式课件、传统 BRDF 参数实验、最小直接光 PBR、Shadertoy IBL 材质实验台、split-sum IBL、产品级静物、MIS、面积光近似、Disney BRDF/BSDF path tracer、光谱透明和 path tracing 入门边界组织学习入口。
 - `postprocess-color` 已补二级判别地图：按解析 glow、屏幕 bloom、普通 blur、后处理 DOF、时间采样/解析运动模糊、dither/感知混色、CRT/LCD 显示管线、VCR/glitch、screen-space god rays、lens flare 和 NPR/局部后处理组织学习入口。
 - `audio-interaction` 已补二级判别地图：按音频输入契约、频谱到 2D 图元、频谱进入 SDF/几何、音频进入分形/数学参数、Sound pass 入门合成、完整编曲、外部 musicstream、音频数据通道、权利敏感音乐、鼠标/键盘输入契约和交互状态边界组织学习入口。
+- `multipass-feedback` 已补二级判别地图：按 Pass 图与数据契约、算法中间场、屏幕空间残影反馈、标量场反馈、粒子/关系状态表、交互浏览器状态、GI 缓存、采样复用与重投影、denoising 管线、程序函数/heightmap 预计算、神经网络特征图和完整应用状态边界组织学习入口。
 - AI 检索 chunk 首轮已开始：`npm run knowledge:chunks` 会生成 `generated/ai-learning-chunks.jsonl`，按 concept/case/comparison/risk 拆分教学手册、单 shader、同类对照和运行风险；`npm run knowledge:chunk-query` 可按问题、类型、shader、章节和预览能力查询这些 chunk。
 - 前端查看器已能从 shader 学习导航区展示“本 shader 学什么”、前置阅读路径、技术簇、技术分层、Pass 数据流图、输入与状态调试面板、源码入口和同类案例对照。
 

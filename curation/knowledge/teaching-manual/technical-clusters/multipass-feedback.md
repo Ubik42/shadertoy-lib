@@ -6,6 +6,58 @@
 
 多 pass shader 的学习重点不是“pass 数量多”，而是每个 pass 的数据契约：写什么、谁来读、是否读上一帧、初始化条件是什么、最终 Image pass 如何把状态解释成画面。读这类案例时，先画 pass 图，再读视觉细节。
 
+## 多 Pass 与反馈学习判别地图
+
+先不要问“它有几个 pass”，而要问：每张纹理里存的到底是什么。多 Pass 可以是算法中间结果、上一帧残影、交互状态表、体素/函数缓存、G-buffer、采样历史、神经网络特征图，也可以只是普通后处理链。学习价值来自数据契约是否清楚，而不是 pass 数量本身。
+
+| 学习分支 | 代表案例 | 先学什么 | 判别要点 |
+|---|---|---|---|
+| Pass 图与数据契约 | 全部多 pass shader | 每个 pass 的输入、输出、历史依赖、初始化、显示职责。 | 先画图再看画面；Image pass 很薄时，真正逻辑通常在 Buffer/Cube pass。 |
+| 算法中间场 | [`Jump Flooding`](../../../deep-generated/shaders/4syGWK-Jump_Flooding.md) | mask -> seed coordinate -> JFA 传播 -> distance/gradient 可视化。 | Buffer 存最近种子坐标，不是最终颜色；颜色只是调试视图。 |
+| 屏幕空间残影反馈 | [`Sinking`](../../../deep-generated/shaders/MsVfWy-Sinking.md)、`Dynamical Flame` | 当前帧图案、上一帧采样、衰减、UV warp、mip blur。 | 它不是粒子状态表，连续感来自 `old * decay`；首帧和稳定帧完全不同。 |
+| 标量场反馈与假流体 | [`Liquid Toy`](../../../deep-generated/shaders/fljBWc-Liquid_Toy.md)、`Paint streams` | 单通道 height/density、注入、梯度反推 UV、噪声流场、材质化。 | 视觉像液体不代表物理流体；先看状态场，再看 normal/specular/rim 如何包装。 |
+| 粒子/关系状态表 | [`Neuron proximitors`](../../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) | 固定行列的点位置、速度、最近邻、触发强度和音量采样。 | Buffer 是小型数据表；Image 把关系线和点光画出来，音频改变拓扑阈值。 |
+| 交互浏览器状态与加速 | [`Fractal Explorer Multi-res.`](../../../deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) | 固定 texel 相机状态、键鼠输入、碰撞回退、低分辨率距离缓存。 | 它不是默认截图样本，而是可探索系统；需要输入回放和缓存误差图验证。 |
+| 2D/3D GI 缓存 | [`Radiance Cascades`](../../../deep-generated/shaders/mtlBzX-Radiance_Cascades.md)、[`Light Propagation Volume`](../../../deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md) | cascade/cubemap layout、SDF drawing、geometry/albedo/radiance volume、SH 传播。 | Cubemap/Buffer 是结构化光照内存，不是环境贴图；需要多帧 settle 和 debug view。 |
+| 采样复用与重投影 | [`Reservoir sampling`](../../../deep-generated/shaders/stVfWc-Reservoir_sampling.md) | G-buffer、候选方向、权重、样本数、temporal reprojection、spatial validation。 | 复用的是样本方向，不是简单模糊 AO 结果；深度/法线/ID 检查是边界。 |
+| Denoising 渲染管线 | [`LEGO Denoising`](../../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) | SDF volume 构建、G-buffer、noisy lighting、SVGF/wavelet、TAA、final display。 | 这是管线 capstone；黑屏常来自 BuildFrames/历史没跑完，不是 LEGO 几何失败。 |
+| 程序函数/heightmap 预计算 | [`Precalculated Voronoi Heightmap`](../../../deep-generated/shaders/ldtGWj-Precalculated_Voronoi_Heightmap.md)、[`Desert Passage II`](../../../deep-generated/shaders/WdGcDt-Desert_Passage_II.md) | 重程序纹理、heightmap、cubemap face、通道打包、查表 raymarch。 | 预计算 buffer/cubemap 是函数数据库；重点是 pack/unpack、初始化和插值误差。 |
+| 神经网络/特征图管线 | [`Face Generator`](../../../deep-generated/shaders/WtXfDs-Face_Generator_.md) | latent、dense、conv2d、feature map、tile layout、embedded weights。 | 多 pass 在这里承载张量特征图；不是视觉后处理，也不是训练过程。 |
+| 完整应用/游戏状态边界 | `GLSL Auto Tetris`、`BattleShips`、`Voxel Game` | 输入、状态纹理、规则更新、渲染呈现。 | 继续读 [输入通道、事件边沿与状态调试](input-state-controls.md) 和 [Shader 引擎/状态运行时](shader-engine-runtime.md)。 |
+
+### 学习路线建议
+
+1. 先用 `Jump Flooding` 建立“buffer 可以存算法数据，不是颜色图”的心智模型。
+2. 再读 `Sinking`，理解最小上一帧反馈：当前帧 + 历史衰减 + UV 变形。
+3. 读 `Liquid Toy`，把反馈从颜色残影推进到会演化的标量场和材质化结果。
+4. 读 `Neuron proximitors`，理解 buffer 可以是固定行列表，保存点状态和关系图。
+5. 读 `Fractal Explorer Multi-res.`，学习相机状态 texel 与低分辨率距离缓存如何服务复杂 raymarch。
+6. 读 `Radiance Cascades` 和 `Light Propagation Volume`，学习 cubemap/2D buffer 如何承载 GI 数据结构。
+7. 读 `Reservoir sampling`，把历史帧从“残影”升级为“可验证的采样复用”。
+8. 读 `LEGO Denoising`，把 G-buffer、重投影、SVGF/wavelet 和 TAA 放进完整渲染管线。
+9. 最后读 `Desert Passage II` 和 `Face Generator`，理解预计算函数数据库和神经网络特征图这两种更特殊的数据流。
+
+### 容易混淆的边界
+
+- 多 pass 不等于复杂后期。`Jump Flooding`、`Face Generator` 和 `Radiance Cascades` 的中间 buffer 都不是“画面”，而是算法数据。
+- 反馈不等于简单 `mix(current, history)`。残影反馈、状态表、低分辨率缓存、重投影历史和 GI 传播是不同类别。
+- Image pass 简单不代表 shader 简单。`LEGO Denoising`、`LPV`、`Face Generator` 的核心都在前置 pass。
+- 预计算 buffer 不等于外部贴图。`Precalculated Voronoi Heightmap` 和 `Desert Passage II` 都是在 Shadertoy 内生成函数缓存。
+- Cubemap 不一定是天空盒。它可以是 radiance cache、SDF volume、TAA history 或函数数据库。
+- 首帧截图经常不可信。JFA 要等迭代，反馈要等历史沉淀，LPV/Radiance Cascades 要等传播，LEGO 要等 BuildFrames。
+- 重投影需要有效性检查。没有深度、法线、材质/物体 ID、邻域 clamp 或历史 reset，TAA/reservoir 很容易 ghosting。
+- 状态 texture 要有字典。固定 texel、行列布局、RGBA channel、分辨率标记和 reset 条件不写清楚，后续无法维护或改写。
+
+### 前端与 AI 索引建议
+
+- Pass 图必须标出普通输入、上一帧反馈、自反馈、cubemap feedback、状态 texel 和最终显示 pass。
+- 每个 buffer 要有 channel dictionary：RGBA 分别存什么，哪些像素是 header/state，哪些区域是 atlas、volume、feature map 或历史帧。
+- 提供 frame stepper：第 0 帧、初始化帧、迭代中、settle 后、reset 后分别显示，避免把冷启动当失败。
+- 对算法 pass 提供中间量 inspector：JFA seed/step、LPV geometry/albedo/radiance、Reservoir candidate/weight/m、Face Generator feature map。
+- 对重投影/denoise 提供 validity mask：history UV、depth/normal/id match、accepted neighbor ratio、variance/moments、neighborhood clamp。
+- 对预计算缓存提供 atlas/cubemap viewer：face、slice、page、pack/unpack 坐标、解包误差和分辨率标记。
+- AI 检索要先区分“我要视觉拖尾”“我要保存交互状态”“我要缓存昂贵函数”“我要做 TAA/降噪”“我要把小网络拆成 pass”。不同问题应该返回完全不同的案例。
+
 ## 簇 1：算法 Buffer 与中间数据可视化
 
 | 字段 | 内容 |
