@@ -122,3 +122,11 @@ Pseudo Realtime Path Tracing 可作为“少样本伪路径追踪”的工程参
 教学拆解应按取舍讲：Buffer A 限制高度降低成本，场景只有解析球和盒体，复杂度来自 `distField` 的 emissive tile pattern；每帧 16 samples、最多 4 bounce，命中后累加 emissive 并更新 throughput；反弹方向用 `normalize(ref + rrd*rough)` 围绕镜面方向窄 cone 采样，牺牲物理严谨性换低噪声。Image pass 再上采样、硬件 bloom、tanh tone 和 gamma。
 
 质量边界：作者明确称 pseudo，时间混合无 reprojection，会 ghosting；发光格颜色和 bloom jitter 受纹理影响。手册中应和无偏 path tracing、screen-space bloom、temporal accumulation 分别对照。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：放在“实时视觉策略里的伪路径追踪”参考样本。它不适合作为物理正确 path tracing 入门公式，而适合讲 Shadertoy 如何用低分辨率、多 bounce 框架、发光格子和后处理做出近似 GI 观感。
+- 前端分层建议：将 Buffer A 标成低分辨率 trace/accumulation，Image 标成上采样、bloom、tone mapping。学习标签中核心应是 narrow-cone reflection、emissive tile room、temporal accumulation，纹理输入只作为颜色随机源与 bloom jitter。
+- 关键运行展示：提供关闭 bloom、关闭 temporal blend、单 bounce、多 bounce、半球采样与窄 cone 采样的对照截图。学习者需要看到“看起来干净”来自采样方向和后期取舍，不是无偏收敛。
+- 参数实验建议：调每帧 sample 数、bounce 数、rough cone 半径、blendNum、低分辨率渲染高度、emissive cell 强度。重点记录噪声、拖影、过曝、彩色反弹和帧率的关系。
+- 前端展示建议：详情页应给出 texture dependency 与 pseudo boundary，源码快捷入口优先跳到 `intersect`、`distField`、bounce loop 和 Image bloom 段；同类案例应和 reservoir、path tracing accumulation、postprocess bloom 做横向对照。

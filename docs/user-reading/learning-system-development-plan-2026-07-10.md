@@ -10,7 +10,7 @@
 - 1000 个 shader 已进入学习地图。
 - 深度教学手册覆盖 6 个阶段、28 个章节。
 - 733 个深读文档已有“前端展示建议”。
-- 394 个深读文档已有“学习拆解与前端展示补充”。
+- 400 个深读文档已有“学习拆解与前端展示补充”。
 - 前端完整可预览 914 个，视觉可读但非完整能力预览 86 个。
 
 ## 开发目标
@@ -100,16 +100,16 @@
 
 ## 阶段 4：继续逐条深度补充
 
-状态：暂停在下一批之前。
+状态：进行中，上一批 6 个条目已完成统一补充段落。
 
 下一批：
 
-1. `ssjyWc-Lover_2.md`
-2. `ssycDR-Pseudo_Realtime_Path_Tracing.md`
-3. `st2BRd-Smoothsteps.md`
-4. `stBcW1-Stars_and_galaxy.md`
-5. `stVfWc-Reservoir_sampling.md`
-6. `t3cfWf-Music_-_Always_With_Me.md`
+1. `332XWd-Undulating_Urchin.md`
+2. `33cGDj-Clearly_a_bug.md`
+3. `33VGzW-Mycorrhizae_294_.md`
+4. `3c2fz1-Root_Sanctum.md`
+5. `3csSWB-Singularity_381_.md`
+6. `3ddGzn-Then_and_Before_-_PC4k_by_Altair.md`
 
 每个条目补充格式：
 
@@ -125,7 +125,7 @@
 
 ## 阶段 5：前端学习视图
 
-状态：待开始。
+状态：已开始，学习导航首轮已接入 Web 查看器。
 
 核心 UI 改造：
 
@@ -170,6 +170,6 @@
 
 1. 完成阶段 1 的 `00-glsl-primer`。
 2. 把 primer 入口接入教学手册、用户阅读入口和生成脚本。
-3. 回到 `ssjyWc` 批次继续逐条补深读展示段落。
+3. 继续处理 `332XWd` 批次的逐条深读展示段落。
 4. 继续细化二级技术簇：shader 引擎工程、cine shader 固定镜头、复古媒体管线、短码展开训练。
 5. 继续前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选。

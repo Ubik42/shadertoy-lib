@@ -83,3 +83,11 @@ deep_status: reviewed_visual_and_code
 教学手册中建议拆成四层：`toSpherical(rd.xzy)` 把视线方向转成天空坐标；`stars` 用多层 hash cell 生成不同大小和温度的星点，并用 `blackbody` 给恒星冷暖；`galaxy` 用 fbm、高斯式曲线距离和亮核项形成右侧星云带；`sky`、`moon`、`grid` 叠加大气渐变、球体遮挡和经纬网格，最后用 `aces_approx` 和 sRGB 输出。它适合说明“星空背景不是一张贴图，而是星点、尘埃、大气、网格和天体遮挡的组合”。
 
 质量边界：源码顶部写 CC0，但函数段落中同时出现 Unknown、WTFPL、MIT、MIT OR CC-BY-NC-4.0、CC BY-NC-SA 3.0 等来源。学习书中可以讲技术结构；工程复用时应只抽取自己重写的模块，或逐段替换来源不清的工具函数。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：放在“程序星空/天球背景”的标准案例。它适合在 hash/fBM、坐标转换和 tone mapping 之后阅读，用来说明星空背景应绑定在视线方向和球面坐标上，而不是屏幕 UV 上。
+- 前端分层建议：拆成 spherical sky coordinate、hash stars、fbm galaxy、atmosphere/moon/grid overlay、blackbody/ACES 五层。默认显示时应把经纬网格和行星遮挡标成信息化 UI 层，避免误解为普通太空贴图。
+- 关键运行展示：提供关闭 grid、关闭 galaxy、只看 stars、只看 atmosphere、只看 tone mapping 的层级开关；再提供相机旋转/FOV 对照，验证星点和银河是否稳定贴在天球方向上。
+- 参数实验建议：调星点密度、hash cell 尺度、银河带曲线宽度、fbm octaves、黑体温度范围、ACES 曝光和网格强度。重点观察星点死白、星云糊成雾、网格抢主体这些常见失败。
+- 前端展示建议：详情页需显示 mixed-license 警告和“结构可学、代码复用需逐段核对”。同类案例应链接到宇宙尺度、程序天空盒、球面坐标和信息化背景 UI，而不是只按 noise/fBM 归档。

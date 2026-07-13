@@ -23,12 +23,13 @@
 
 当前已完成的主线：
 - 1000 个 shader 已有深读文档和学习地图。
+- 400 个深读文档已有统一的“学习拆解与前端展示补充”段落，剩余 600 个继续分批补。
 - GLSL 零基础前置课已落盘：curation/knowledge/teaching-manual/00-glsl-primer/
 - 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、audio-interaction、multipass-feedback、texture-media、simulation-fluid-particles、shader-app-game-ui、style-illustration、large-scene-organization、performance-codegolf、remake-demoscene、noise-fbm-domain-warp、clouds-volume、terrain-heightfield。
 - 前端查看器已能从 shader 学习导航区展示“本 shader 学什么”、前置阅读路径、技术簇、技术分层、Pass/源码入口和同类案例对照。
 
 本轮优先做一小批，不要贪多。按这个顺序选一个方向推进：
-1. 继续逐条深读展示补充：ssjyWc-Lover_2.md、ssycDR-Pseudo_Realtime_Path_Tracing.md、st2BRd-Smoothsteps.md、stBcW1-Stars_and_galaxy.md、stVfWc-Reservoir_sampling.md、t3cfWf-Music_-_Always_With_Me.md。
+1. 继续逐条深读展示补充：332XWd-Undulating_Urchin.md、33cGDj-Clearly_a_bug.md、33VGzW-Mycorrhizae_294_.md、3c2fz1-Root_Sanctum.md、3csSWB-Singularity_381_.md、3ddGzn-Then_and_Before_-_PC4k_by_Altair.md。
 2. 或继续补更细的二级技术簇：shader 引擎工程、cine shader 固定镜头、复古媒体管线、短码展开训练。
 3. 或继续前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选。
 

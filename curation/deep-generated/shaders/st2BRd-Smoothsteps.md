@@ -144,3 +144,11 @@ p = fract(p*3.0);
 教学拆解应按“函数值、反函数、导数”三层讲：`my_smoothstep` 把九种 polynomial、rational、piecewise、trigonometric 过渡统一到同一接口；左侧面板比较函数与 inverse，右侧面板比较一阶导数和二阶导数；斜率修正的曲线距离说明画函数图也要考虑线宽稳定。通过导数读曲线，比只看 0..1 输出更能解释边缘硬度、运动速度和曲率手感。
 
 质量边界：它是理论/工具条目，需要和具体 shader 结合才能看到美术影响；部分 inverse 只是占位或非闭式。手册中应把它作为 smoothstep 替换练习的基础，并保留 MIT 来源。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：放在 GLSL 零基础到 shape/mask 之间的公式工具页。学习者应先理解 `mix`、`clamp`、`step`，再用它建立“过渡函数不只是从 0 到 1，而是控制边缘、速度和曲率”的意识。
+- 前端分层建议：把界面解释为 3x3 函数家族矩阵，每格再拆成函数/inverse 与一阶/二阶导数两个面板。核心标签应是 shaping function、inverse mapping、derivative reading、curve plotting，而不是普通视觉特效。
+- 关键运行展示：增加鼠标探针或静态读数，显示当前 id、x、f(x)、inverse、f'(x)、f''(x)。前端还可以把九种函数同步应用到 SDF 圆边、材质混合、动画 easing 和体积淡出四个小示例。
+- 参数实验建议：替换 cubic、quintic、trigonometric、rational、piecewise 公式，记录端点速度、中心斜率、二阶导突变和视觉手感。让学习者先看导数预测动画，再回看函数值验证。
+- 前端展示建议：作为基础公式库被其他 shader 反向链接；详情页应突出 MIT、公式卡片、适用场景与不适用边界，避免把它误放成普通 gallery 视觉作品。

@@ -136,3 +136,11 @@ Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SV
 教学拆解应拆成两节：Image pass 中，整数数组保存 SVG-like path，`getNode` 解码坐标，`bezier/line` 细分三次 Bezier 并更新距离与 winding number，bounding box 剔除和 `smoothstep` 完成抗锯齿填色；Sound pass 中，`kMusic` 编码乐谱，`play` 解码 delta/sustain/MIDI note，`piano` 用多谐波、非谐性、detune 和 hammer transient 合成钢琴近似。它展示了“图像和声音都可以纯 GLSL 内嵌生成”。
 
 质量边界：具体图像、旋律和乐谱不应作为可复用素材；音色也不是高保真钢琴物理。手册中应只抽象 path 编码、winding fill、乐谱解码和程序钢琴模型，完整条目作为机制终案例。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：放在“内嵌数据驱动的视听 shader”终案例。它不适合作为零基础音频或 2D path 入门第一篇，而适合在 Bezier SDF、winding fill、Sound pass 和乐谱编码都有基础后阅读。
+- 前端分层建议：拆成 Vector Image、Sound Synthesis、Rights Notes 三个页签。Vector Image 展示 path data、bbox、Bezier 细分、winding、AA；Sound Synthesis 展示 score decoding、piano harmonics、detune、hammer transient；Rights Notes 标注 fan-art 与歌曲语境。
+- 关键运行展示：提供原创小 path 与 4 音符最小谱例作为安全可复刻版本，再链接完整作品。完整作品预览应显示 sound pass 播放状态，并允许单独静音查看矢量图渲染。
+- 参数实验建议：视觉侧调 Bezier 细分段数、bbox 剔除、AA 宽度、path 数量；音频侧调谐波数量、非谐性、detune、hammer kick、sustain。重点记录边缘质量、性能、音色明亮度和失真。
+- 前端展示建议：索引中保留 rights-sensitive 标签，避免作为可复用素材推荐；同类案例应分两路连接到 SVG/vector shader 和 procedural music/sound shader，AI 改写建议应要求替换原创图像与原创旋律。

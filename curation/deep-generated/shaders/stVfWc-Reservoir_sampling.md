@@ -102,3 +102,11 @@ Pass 结构可以按数据流读：
 - 技术可信度：现有分析准确覆盖 Reservoir(y,wsum,m)、Fibonacci 方向打包、Buffer A 初始候选、Buffer B temporal reuse、Buffer C/D spatial reuse 和 Image 对比。需要保留“非严格 ReSTIR/PDF resampling 缺失”的边界。
 - 学习价值：适合讲现代实时渲染中的样本复用思想。读者能理解复用方向而不是模糊结果的差别。
 - 对照关系：可与 path tracing accumulation、temporal AA、blue-noise AO 和 ReSTIR direct lighting 概念对照；本例负责 Shadertoy 中 reservoir 最小实现。
+
+## 学习拆解与前端展示补充
+
+- 推荐学习定位：放在“现代实时采样复用”的高阶参考样本。学习者应先理解 G-buffer、AO ray、temporal reprojection 和邻域 filter，再读 reservoir 的候选/权重/样本数结构。
+- 前端分层建议：按 Buffer A 初始候选、Buffer B temporal reuse、Buffer C/D spatial reuse、Image 分屏对比四层展示。核心标签应是 reservoir AO、Fibonacci direction packing、temporal validation、spatial reuse，而不是神庙建模。
+- 关键运行展示：提供朴素少样本 AO、只开 temporal、只开 spatial、temporal+spatial、biased 与重新 raycast 分支的对照。再显示 accepted neighbor ratio、history valid mask、方向编码误差，帮助区分样本复用和简单模糊。
+- 参数实验建议：调初始 ray 数、历史样本上限、邻域采样数量、深度阈值、法线夹角阈值、UNBIASED 分支。重点记录噪声降低、漏光、拖影、偏差和额外 ray 成本。
+- 前端展示建议：详情页应明确“宽松 reservoir，不是完整 ReSTIR”，并把源码快捷入口指向 `Reservoir`、`combineReservoirs`、G-buffer pack/unpack、temporal reprojection 和 spatial validation。相似案例应连到 path tracing accumulation、TAA、blue-noise AO。
