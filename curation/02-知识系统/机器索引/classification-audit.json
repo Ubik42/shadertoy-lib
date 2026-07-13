@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:27:21.803Z",
+  "generated_at": "2026-07-13T11:31:09.343Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -10,7 +10,6 @@
   "total": 1000,
   "issue_counts": {
     "thin-manual-reason": 46,
-    "low-visual-confidence": 9,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74
@@ -492,18 +491,12 @@
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
       "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "tutorial",
       "priority": 87,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        },
         {
           "code": "thin-manual-reason",
           "severity": "P3",
@@ -806,8 +799,8 @@
       "name": "Simplicity Galaxy",
       "primary_chapter": "natural.space-planet-nebula",
       "primary_chapter_title": "星空、星云、行星与宇宙尺度",
-      "visual_category": "主分类/宇宙与科幻/星云",
-      "visual_confidence": 0.85,
+      "visual_category": "主分类/抽象与图案/分形",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 84,
@@ -2610,20 +2603,13 @@
       "name": "Starry planes",
       "primary_chapter": "geometry.ray-setup-intersections",
       "primary_chapter_title": "相机射线与解析几何求交",
-      "visual_category": "主分类/宇宙与科幻/星空_星系",
-      "visual_confidence": 0.79,
+      "visual_category": "主分类/抽象与图案/平面切片_符号隧道",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "tutorial",
       "priority": 87,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 149,
@@ -4076,20 +4062,13 @@
       "name": "Simplicity",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_category": "主分类/抽象与图案/分形",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "case-study",
       "priority": 87,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 242,
@@ -9465,20 +9444,13 @@
       "name": "tiles, interesting patterns",
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/抽象与图案/网格_节拍图案",
+      "visual_confidence": 0.95,
       "difficulty": 1,
       "role": "case-study",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 588,
@@ -9842,20 +9814,13 @@
       "name": "70s Melt",
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
-      "visual_category": "主分类/图像后处理/色彩校正_Tone Mapping",
-      "visual_confidence": 0.68,
+      "visual_category": "主分类/抽象与图案/坐标迭代_色场",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.68，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 612,
@@ -12059,20 +12024,13 @@
       "name": "Outline #1: Voxel tunnel",
       "primary_chapter": "geometry.voxel-grid",
       "primary_chapter_title": "体素、网格遍历与离散空间",
-      "visual_category": "主分类/图像后处理/Bloom_Glow",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 87,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 749,
@@ -14589,20 +14547,13 @@
       "name": "Iterations - inversion 2",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/UI_游戏_教学/交互演示",
-      "visual_confidence": 0.66,
+      "visual_category": "主分类/抽象与图案/坐标迭代_色场",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.66，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 911,
@@ -15083,20 +15034,13 @@
       "name": "Mycorrhizae [294]",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/自然与环境/天空与大气/雾_烟霾",
-      "visual_confidence": 0.68,
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.68，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 940,
@@ -15949,19 +15893,12 @@
       "primary_chapter": "systems.audio-interaction",
       "primary_chapter_title": "音频、鼠标、键盘与交互控制",
       "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 994,

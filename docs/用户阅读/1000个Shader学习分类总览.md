@@ -1,6 +1,6 @@
 # 1000 个 Shader 学习分类总览
 
-生成时间：2026-07-13T11:27:21.792Z
+生成时间：2026-07-13T11:31:09.333Z
 
 这份文档是给人看的单文件学习分类一览。每个 shader 只出现一次，按“学习阶段 -> 学习章节 -> shader”组织；它比按热度排序的附录更适合检查分类是否合理。
 
@@ -85,8 +85,8 @@
 | 558 | Cyberspace data warehouse | hex grid 到等距 cube 的赛博数据仓库 shader | 3/核心/90 | 生物与角色/细胞_血管_有机结构 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/NlK3Wt-Cyberspace_data_warehouse.md) |
 | 560 | Filtered grid (box, 2D) | 解析抗锯齿程序化网格教学 shader | 3/教程/96 | UI_游戏_教学/教程_技法图鉴 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtBfzz-Filtered_grid_box_2D_.md) |
 | 586 | A Spiral of Circles | 极简螺旋圆点动画 shader | 1/教程/87 | 抽象与图案/几何阵列 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Md2yWR-A_Spiral_of_Circles.md) |
-| 587 | tiles, interesting patterns | 短小的旋转 tile pattern shader | 1/案例/86 | 抽象与图案/平铺_Truchet_Voronoi | 3 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/mdBSRt-tiles_interesting_patterns.md) |
-| 611 | 70s Melt | 正弦迭代 warp 的迷幻色场 | 2/案例/86 | 图像后处理/色彩校正_Tone Mapping | 6 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsX3zl-70s_Melt.md) |
+| 587 | tiles, interesting patterns | 短小的旋转 tile pattern shader | 1/案例/86 | 抽象与图案/网格_节拍图案 | 3 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/mdBSRt-tiles_interesting_patterns.md) |
+| 611 | 70s Melt | 正弦迭代 warp 的迷幻色场 | 2/案例/86 | 抽象与图案/坐标迭代_色场 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsX3zl-70s_Melt.md) |
 | 625 | Planetary gears | 2D 程序齿轮动画 | 2/教程/91 | 宇宙与科幻/行星_卫星 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsGczV-Planetary_gears.md) |
 | 657 | Straight Flagstone Tiles | 非对称矩形石板 tiling shader | 3/教程/92 | 材质与物体/布料_织物_软体 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/7tKGRc-Straight_Flagstone_Tiles.md) |
 | 694 | Favela | “六边形网格里的等距城市生成器” | 4/核心/92 | 生物与角色/细胞_血管_有机结构 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldGcDh-Favela.md) |
@@ -116,7 +116,7 @@
 | 序号 | Shader | 中文副标题 | 难度/角色/优先级 | 视觉主类 | 技术标签 | 疑点 | 文档 |
 |---:|---|---|---|---|---:|---|---|
 | 22 | Hash without Sine | 跨平台 hash 函数工具 shader | 2/参考/97 | UI_游戏_教学/教程_技法图鉴 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4djSRW-Hash_without_Sine.md) |
-| 25 | 2D Clouds | 轻量 2D 程序云 shader | 2/教程/87 | 自然与环境/天空与大气/云层_云海 | 9 | P3:视觉主分类低置信度；P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tdSWr-2D_Clouds.md) |
+| 25 | 2D Clouds | 轻量 2D 程序云 shader | 2/教程/87 | 自然与环境/天空与大气/云层_云海 | 9 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tdSWr-2D_Clouds.md) |
 | 41 | Warping - procedural 2 | IQ 的 domain warping 教学型 shader | 3/教程/96 | 抽象与图案/噪声纹理 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsl3RH-Warping_-_procedural_2.md) |
 | 68 | Noise animation - Electric | 二维电场噪声动画 | 3/核心/92 | 宇宙与科幻/能量场_激光_等离子 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldlXRS-Noise_animation_-_Electric.md) |
 | 77 | Voronoi - distances | 正确计算 Voronoi 细胞内部距离和边界的教学 shader | 2/教程/95 | 生物与角色/细胞_血管_有机结构 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldl3W8-Voronoi_-_distances.md) |
@@ -182,7 +182,7 @@
 | 序号 | Shader | 中文副标题 | 难度/角色/优先级 | 视觉主类 | 技术标签 | 疑点 | 文档 |
 |---:|---|---|---|---|---:|---|---|
 | 12 | Cube lines | 可配置的发光线条立方体 shader | 3/核心/88 | 抽象与图案/流线_场线 | 9 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/NslGRN-Cube_lines.md) |
-| 148 | Starry planes | CC0 的星形平面隧道 | 2/教程/87 | 宇宙与科幻/星空_星系 | 6 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MfjyWK-Starry_planes.md) |
+| 148 | Starry planes | CC0 的星形平面隧道 | 2/教程/87 | 抽象与图案/平面切片_符号隧道 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MfjyWK-Starry_planes.md) |
 | 314 | Ray Tracing - Primitives | ray-primitive intersection 函数库加... | 5/参考/96 | UI_游戏_教学/教程_技法图鉴 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tl23Rm-Ray_Tracing_-_Primitives.md) |
 | 382 | Da Rasterizer | 手写极简 rasterizer shader | 2/教程/89 | UI_游戏_教学/教程_技法图鉴 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsjSzz-Da_Rasterizer.md) |
 | 391 | Rasterizer - Object | 片元着色器实现的软件三角形光栅器 | 4/参考/92 | 材质与物体/金属_PBR 材质 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4slGzn-Rasterizer_-_Object.md) |
@@ -332,7 +332,7 @@
 | 203 | Undulating Urchin | 彩色极坐标管束 shader | 3/核心/87 | 材质与物体/机械_装置_显示设备 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/332XWd-Undulating_Urchin.md) |
 | 205 | Apollonian | 经典 Apollonian/Kleinian 分形 rayma... | 4/核心/91 | 抽象与图案/分形 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ds3zn-Apollonian.md) |
 | 237 | Flux Core | CC0 的科幻能量核心 raymarch shader | 4/核心/89 | 材质与物体/机械_装置_显示设备 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltlSWf-Flux_Core.md) |
-| 241 | Simplicity | 极简分形场 shader | 3/案例/87 | 自然与环境/天空与大气/云层_云海 | 4 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lslGWr-Simplicity.md) |
+| 241 | Simplicity | 极简分形场 shader | 3/案例/87 | 抽象与图案/分形 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lslGWr-Simplicity.md) |
 | 259 | Clearly a bug | 由 raymarch 中的矩阵错误演化出来的抽象发光隧道 | 3/案例/86 | 材质与物体/机械_装置_显示设备 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/33cGDj-Clearly_a_bug.md) |
 | 281 | Liberation of the True Self | 反射式分形结构 raymarch shader | 4/进阶/88 | 材质与物体/机械_装置_显示设备 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tlGfzd-Liberation_of_the_True_Self.md) |
 | 282 | The Inversion Machine | 带程序化声音的空间反演机器 shader | 3/案例/87 | 材质与物体/机械_装置_显示设备 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dsGD7-The_Inversion_Machine.md) |
@@ -395,9 +395,9 @@
 | 880 | fractal pulse | 灰度 KIFS/Julia 风格分形 raymarch | 3/案例/88 | 抽象与图案/分形 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MlsfR4-fractal_pulse.md) |
 | 893 | kaleidoscopic iterative function | 极简 KIFS 分形 raymarch shader | 3/核心/88 | 自然与环境/地形/山脉_峡谷 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdKyRw-kaleidoscopic_iterative_function.md) |
 | 908 | Ancient Temple | “分形距离估计伪装成古代神庙长廊”的 shader | 3/核心/88 | 材质与物体/建筑_城市_室内 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4lX3Rj-Ancient_Temple.md) |
-| 910 | Iterations - inversion 2 | 纯 2D 螺旋反演迭代 shader | 2/案例/86 | UI_游戏_教学/交互演示 | 11 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4t3SzN-Iterations_-_inversion_2.md) |
+| 910 | Iterations - inversion 2 | 纯 2D 螺旋反演迭代 shader | 2/案例/86 | 抽象与图案/坐标迭代_色场 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4t3SzN-Iterations_-_inversion_2.md) |
 | 915 | HardSurface Sphere [2] | 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader | 5/参考/94 | 材质与物体/金属_PBR 材质 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/fdGfW1-HardSurface_Sphere_2_.md) |
-| 939 | Mycorrhizae [294] | code-golf 风格的菌丝隧道密度 shader | 2/案例/86 | 自然与环境/天空与大气/雾_烟霾 | 8 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/33VGzW-Mycorrhizae_294_.md) |
+| 939 | Mycorrhizae [294] | code-golf 风格的菌丝隧道密度 shader | 2/案例/86 | 生物与角色/细胞_血管_有机结构 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/33VGzW-Mycorrhizae_294_.md) |
 | 950 | Möbius balls | 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra... | 3/核心/89 | 材质与物体/金属_PBR 材质 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldl3zr-M_bius_balls.md) |
 | 953 | More Fractal Ropes | 分形绳索 raymarch shader | 3/核心/88 | UI_游戏_教学/教程_技法图鉴 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/7sscW4-More_Fractal_Ropes.md) |
 
@@ -433,7 +433,7 @@
 | 568 | Rounded Voxels | 混合 voxel DDA 与 cell 内 SDF 的圆角体素... | 5/参考/95 | 生物与角色/细胞_血管_有机结构 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4djGWR-Rounded_Voxels.md) |
 | 600 | Inside the Matrix | 真正 3D 的 Matrix 数字雨 shader | 4/核心/91 | 材质与物体/建筑_城市_室内 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4t3BWl-Inside_the_Matrix.md) |
 | 720 | Voxel Terrain Minmax Traversal | 把高度场压进 cubemap | 5/参考/96 | 自然与环境/地形/山脉_峡谷 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/csscD4-Voxel_Terrain_Minmax_Traversal.md) |
-| 748 | Outline #1: Voxel tunnel | live-coding 风格的体素隧道 shader | 2/案例/87 | 图像后处理/Bloom_Glow | 7 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MscBRs-Outline_1_Voxel_tunnel.md) |
+| 748 | Outline #1: Voxel tunnel | live-coding 风格的体素隧道 shader | 2/案例/87 | 宇宙与科幻/能量场_激光_等离子 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MscBRs-Outline_1_Voxel_tunnel.md) |
 | 793 | Sphere of cubes | 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin... | 3/教程/93 | UI_游戏_教学/教程_技法图鉴 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/7ds3zB-Sphere_of_cubes.md) |
 | 797 | Voxel Corridor | 体素化隧道走廊 shader | 4/核心/90 | 材质与物体/建筑_城市_室内 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdVSDh-Voxel_Corridor.md) |
 | 816 | Asteroid Debris | 用 cubemap face 预计算 3D 距离场 | 5/参考/96 | 宇宙与科幻/行星_卫星 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tsGXWm-Asteroid_Debris.md) |
@@ -829,7 +829,7 @@
 |---:|---|---|---|---|---:|---|---|
 | 7 | Star Nest | 体积化的 kaliset 分形星云 shader | 3/核心/90 | 宇宙与科幻/星云 | 8 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlfGRj-Star_Nest.md) |
 | 31 | [NV15] Space Curvature | 空间弯曲主题的科幻 shader | 4/案例/88 | 宇宙与科幻/行星_卫星 | 13 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llj3Rz-_NV15_Space_Curvature.md) |
-| 38 | Simplicity Galaxy | 音乐响应的分形星云 shader | 3/核心/84 | 宇宙与科幻/星云 | 9 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MslGWN-Simplicity_Galaxy.md) |
+| 38 | Simplicity Galaxy | 音乐响应的分形星云 shader | 3/核心/84 | 抽象与图案/分形 | 9 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MslGWN-Simplicity_Galaxy.md) |
 | 59 | Gargantua With HDR Bloom | 四 pass 的 Gargantua 黑洞复刻 shader | 5/封顶/91 | 宇宙与科幻/黑洞_引力 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lstSRS-Gargantua_With_HDR_Bloom.md) |
 | 81 | galaxy3 | 二维程序化旋涡星系 | 3/核心/88 | 宇宙与科幻/星空_星系 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xsl3zX-galaxy3.md) |
 | 86 | Tiny Planet: Earth | 小型地球隐式表面渲染器 | 4/核心/91 | 自然与环境/天空与大气/大气散射 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lt3XDM-Tiny_Planet_Earth.md) |
@@ -988,7 +988,7 @@
 | 928 | Cell | 受音乐频段驱动的有机细胞管线 shader | 4/核心/94 | 生物与角色/细胞_血管_有机结构 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xdl3R4-Cell.md) |
 | 949 | My First Shader Sound | 完整的 shader sound 示例 | 4/进阶/96 | 抽象与图案/几何阵列 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MtGSWc-My_First_Shader_Sound.md) |
 | 973 | Audio Eclipse | 最小化的音频日食可视化 | 1/案例/84 | UI_游戏_教学/教程_技法图鉴 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdsXWM-Audio_Eclipse.md) |
-| 993 | Fractal Audio 01 | 麦克风驱动的三次 Julia 分形 | 2/案例/86 | 抽象与图案/分形 | 6 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llB3W1-Fractal_Audio_01.md) |
+| 993 | Fractal Audio 01 | 麦克风驱动的三次 Julia 分形 | 2/案例/86 | 抽象与图案/分形 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llB3W1-Fractal_Audio_01.md) |
 | 996 | Inercia Royaliptic | 依赖外部 musicstream 的抽象音频反应 raymarch | 4/核心/92 | 自然与环境/水体/河流_湖泊 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/md2GDD-Inercia_Royaliptic.md) |
 
 ### 纹理、Cubemap、视频与外部媒体（17）

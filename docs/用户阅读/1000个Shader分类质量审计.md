@@ -1,6 +1,6 @@
 # 1000 个 Shader 分类质量审计
 
-生成时间：2026-07-13T11:27:21.801Z
+生成时间：2026-07-13T11:31:09.342Z
 
 ## 结论
 
@@ -8,10 +8,10 @@
 
 - 总数：1000
 - 学习分类记录：1000
-- 当前命中审计疑点：241
+- 当前命中审计疑点：233
 - P1：0
 - P2：116
-- P3：125
+- P3：117
 
 ## 当前最需要做的事
 
@@ -29,7 +29,6 @@
 | high-priority-runtime-risk | 74 |
 | thin-manual-reason | 46 |
 | review-queue-runtime-risk | 31 |
-| low-visual-confidence | 9 |
 
 ## 章节宽度
 
@@ -187,7 +186,6 @@
 | 83 | Enscape Cube | 大型场景组织、材质 ID、模块化与镜头 | 自然与环境/水体/海面_海浪 | 5/封顶/88 | P3:人工分类理由偏薄；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dSBDt-Enscape_Cube.md) |
 | 37 | Sirenian Dawn | 地形、山谷、沙漠与自然场景 | 自然与环境/天空与大气/大气散射 | 4/核心/88 | P3:人工分类理由偏薄；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsyGWV-Sirenian_Dawn.md) |
 | 30 | The Universe Within | 音频、鼠标、键盘与交互控制 | 生物与角色/细胞_血管_有机结构 | 3/核心/86 | P3:人工分类理由偏薄；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lscczl-The_Universe_Within.md) |
-| 25 | 2D Clouds | Hash、随机、噪声与 fBM | 自然与环境/天空与大气/云层_云海 | 2/教程/87 | P3:视觉主分类低置信度；P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tdSWr-2D_Clouds.md) |
 | 745 | PBR + IBL | PBR、BRDF、粗糙度与金属度 | 材质与物体/金属_PBR 材质 | 5/参考/98 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3tlBW7-PBR_IBL.md) |
 | 759 | Fast Atmosphere | 云、雾、烟与体积积分 | 自然与环境/天空与大气/大气散射 | 5/参考/98 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lcfSRl-Fast_Atmosphere.md) |
 | 992 | [SH16B] Mach 1 | 大型场景组织、材质 ID、模块化与镜头 | 材质与物体/机械_装置_显示设备 | 5/封顶/98 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MttGz4-_SH16B_Mach_1.md) |
@@ -248,6 +246,7 @@
 | 807 | Equi-Angular Sampling | 云、雾、烟与体积积分 | UI_游戏_教学/教程_技法图鉴 | 4/进阶/96 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xdf3zB-Equi-Angular_Sampling.md) |
 | 963 | Reflect Refract TIR Fresnel RayT | 反射、折射、Fresnel 与玻璃/水/晶体 | 材质与物体/玻璃_水晶_宝石 | 4/进阶/96 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
 | 707 | Real time PBR Volumetric Clouds | 云、雾、烟与体积积分 | 自然与环境/天空与大气/云层_云海 | 4/进阶/95 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MstBWs-Real_time_PBR_Volumetric_Clouds.md) |
+| 791 | Visualizing Curl Noise | Hash、随机、噪声与 fBM | UI_游戏_教学/教程_技法图鉴 | 4/核心/94 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/mlsSWH-Visualizing_Curl_Noise.md) |
 
 ## 执行规则
 

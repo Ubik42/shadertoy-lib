@@ -108,6 +108,8 @@
             { "id": "layered-paper", "label": "纸片_层叠图案" },
             { "id": "polar-spiral-ribbon", "label": "极坐标_花结旋涡" },
             { "id": "density-field", "label": "密度场_发光等值线" },
+            { "id": "iterative-warp-field", "label": "坐标迭代_色场" },
+            { "id": "plane-slices", "label": "平面切片_符号隧道" },
             { "id": "geometry-array", "label": "几何阵列" },
             { "id": "topology-4d", "label": "拓扑_高维几何" },
             { "id": "flow-field-lines", "label": "流线_场线" },
