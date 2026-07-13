@@ -56,6 +56,7 @@
 - 406 个深读文档已有统一的“学习拆解与前端展示补充”段落，剩余 594 个继续分批补。
 - GLSL 零基础前置课已落盘：curation/knowledge/teaching-manual/00-glsl-primer/
 - 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、retro-media-pipeline、audio-interaction、input-state-controls、multipass-feedback、texture-media、media-dependency-pipeline、simulation-fluid-particles、shader-app-game-ui、shader-engine-runtime、style-illustration、large-scene-organization、cinematic-cues-fixed-camera、performance-codegolf、short-code-expansion-training、formula-density-tunnels、remake-demoscene、noise-fbm-domain-warp、clouds-volume、terrain-heightfield、space-celestial-backgrounds。
+- `water-ocean` 已补二级判别地图：按无限海面高度场、海岸/河流/浅水系统、屏幕空间雨窗/涟漪折射、透明/体积水、水下氛围、焦散辅助纹理、风格化水花、叙事水体和物体交互组织学习入口。
 - `terrain-heightfield` 已补二级判别地图：按普通高度场、三角高度场 traversal、侵蚀 heightmap/滤镜、交互式地形工具链、路径空间/SDF 地貌和大型自然场景管线组织学习入口。
 - `clouds-volume` 已补二级判别地图：按参与介质公式课、入门密度云、单朵体积云、厚云层、大气散射、生产天空 LUT、随机体积路径追踪和短代码雾洞组织学习入口。
 - `noise-fbm-domain-warp` 已补二级判别地图：按 Hash/RNG、连续噪声、fBM 材质语义、Domain Warp、Voronoi、体积云噪声资产、curl/feedback、噪声转图形语义和 SDF 边界组织学习入口。

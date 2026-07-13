@@ -6,6 +6,40 @@
 
 水体案例不能只按 `water` 合在一起。学习时要先分清：水是几何表面、屏幕折射层、透明体积、自然场景的一部分，还是风格化图形效果。
 
+## 水体学习判别地图
+
+水体 shader 的第一判断不是“像不像水”，而是水在画面中承担什么结构职责。它可能是一张可求交的高度场、一条嵌进地形的河、一层扰动背景的屏幕折射、一段透明介质路径、一组水下氛围线索、一张焦散贴图，或只是动漫 FX 的图形符号。不同职责对应完全不同的学习顺序和可改写方法。
+
+| 学习分支 | 先问的问题 | 代表案例 | 核心差异 | 适合学到什么 |
+|---|---|---|---|---|
+| 无限海面高度场 | 水面是否可以写成 `y = h(x,z)` 并沿视线求交？ | [Seascape](../../../deep-generated/shaders/Ms2SD1-Seascape.md)、[Even faster procedural ocean](../../../deep-generated/shaders/3scfD7-Even_faster_procedural_ocean.md) | `Seascape` 是完整海面基准，分 `map` 求交和 `map_detailed` 法线；fast ocean 更强调指数正弦波、迭代预算和快速 Fresnel 反射。 | 波形 octave、heightfield tracing、法线差分、Fresnel、海面色彩拆层。 |
+| 海岸/河流/浅水系统 | 水是否和地形、河床、岸线、泡沫、深度和后期共同成立？ | [Where the River Goes (+ PostFX)](../../../deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md)、[Castaway](../../../deep-generated/shaders/wt3XDj-Castaway.md)、[Malmousque](../../../deep-generated/shaders/fldSRB-Malmousque.md) | 河流和海岸不是缩小版海面，而是地形挖槽、水位、flow normal、岸线泡沫、折射河床、吸收和景深后期的系统组合。 | riverbed offset、flow field、foam mask、水深/浅滩、场景 pass 与 PostFX 分工。 |
+| 屏幕空间雨窗/涟漪折射 | 是否没有真实水体，只用局部法线偏移背景采样？ | [Rainier mood](../../../deep-generated/shaders/ldfyzl-Rainier_mood.md)、`Water`、`Rain Screen` | `Rainier mood` 用哈希网格生成扩散圆波，再用中心差分把亮度环变成折射法线；它无状态、依赖底图，不是连续水面模拟。 | hash ripple、height-to-normal、background refraction、无状态水滴与 feedback 雨痕的边界。 |
+| 透明/体积水 | 射线是否进入水体，发生折射、吸收、散射或内部路径计算？ | [Moana Water Shader](../../../deep-generated/shaders/wlsyzH-Moana_Water_Shader.md)、[OCEAN ELEMENTAL](../../../deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md) | `Moana` 是浅海水体 SDF 入口/出口与 Beer-Lambert 吸收；`OCEAN ELEMENTAL` 是 SDF 水体角色，重点是人形形体、三平面水波、PBR 表面和参与介质散射。 | IOR、Fresnel、refract/reflect、Beer-Lambert、厚度、体散射、透明介质调试。 |
+| 水下氛围/光束 | 主体是否是水下空间感，而不是水面近景几何？ | [Underwater Sun Rays](../../../deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md)、[Submerge](../../../deep-generated/shaders/NdBBzm-Submerge.md) | 水面只是边界和折射线索；水下感来自屏幕空间光束、气泡扰动、青蓝雾化、多级 blur、暗角和调色共同叠加。 | underwater layer stack、god rays 近似、bubble refraction、后期氛围与物理体积散射的边界。 |
+| 焦散/水光辅助纹理 | 这个效果是否只负责水下亮线、贴花或投影纹理？ | [Tileable Water Caustic](../../../deep-generated/shaders/MdlXz8-Tileable_Water_Caustic.md)、[Everything's A Caustic](../../../deep-generated/shaders/WdBGDm-Everything_s_A_Caustic.md) | 可平铺焦散是 2D 程序纹理，通常没有真实水面法线、光路折射或水体深度；它负责投影到池底/墙面/后期 overlay。 | tileable coordinates、periodic sin/cos、seam 检查、亮线对比增强、非物理焦散边界。 |
+| 风格化水花/图形水效 | 水是否被拆成漫画轮廓、白边、环线、水柱和色块？ | [anime water splash FX](../../../deep-generated/shaders/wldcW2-anime_water_splash_FX.md)、[Foamy water](../../../deep-generated/shaders/llcXW7-Foamy_water.md) | 动漫水花不是流体解算；它用解析圆柱/球体、极坐标环线、Voronoi 破碎白边和局部体积感组成可读 FX。 | FX 图形语言、impact rings、white edge mask、water column UV、风格化而非物理。 |
+| 微缩/舷窗/叙事水体 | 水是否服务一个容器、道具、镜头或声音叙事？ | [Rough Seas Porthole](../../../deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md)、`Storm in a teacup` | 水体不是唯一主角，舷窗/茶杯/船舱/天气/Sound pass/镜头共同定义作品；学习时要先拆场景系统，而不是只抽波函数。 | 水体与 SDF 道具、声音、镜头、后期和叙事状态的分工。 |
+| 物体交互/漂浮近似 | 水是否需要影响物体姿态或局部响应？ | [Buoy](../../../deep-generated/shaders/XdsGDB-Buoy.md)、`International Shipping` | 这类案例常用多个采样点估算物体位置和朝向，或在 buffer 中保存局部 wake；它不是严格浮力模拟，但能建立物体跟随浪面的读感。 | 局部高度采样、姿态构造、wake/扰动状态、视觉交互与真实物理的边界。 |
+
+推荐学习顺序：
+
+1. 先读 `Seascape` 或快速海面，建立“波形 -> 高度场求交 -> 法线 -> Fresnel 反射”的最小完整链路。
+2. 再读河流/海岸，理解水和地形、浅滩、泡沫、河床折射和后期之间的系统关系。
+3. 再读雨窗涟漪，学习屏幕空间水膜如何用法线扰动背景，这条线适合做 UI、玻璃和局部特效。
+4. 再读透明/体积水，进入 IOR、折射路径、吸收、散射和厚度调试。
+5. 最后按项目目标分流：水下氛围、焦散纹理、动漫水花、叙事水体或物体交互。
+
+常见误分边界：
+
+- 海面高度场不是 SDF，也不是流体模拟；它依赖单值表面和视线求交。
+- 河流不是把海面缩窄；河道、坡度、深度、泡沫和流向共同决定它是否像河。
+- 雨窗/屏幕水膜没有真实水体厚度，核心是 height field normal 对背景采样的扰动。
+- 透明水不是 alpha blend；路径长度、IOR、Fresnel、吸收和环境参照决定它是否像水。
+- 焦散纹理不是完整水体渲染器；它只是可平铺的光纹素材或 overlay。
+- 风格化水花的成功标准是轮廓、节奏和白边可读性，不是物理水动力准确。
+- 带 water 标签的完整场景要先拆“水体层、道具层、镜头层、声音/后期层”，再决定从哪一层学习。
+
 ## 簇 1：无限海面高度场
 
 | 字段 | 内容 |
