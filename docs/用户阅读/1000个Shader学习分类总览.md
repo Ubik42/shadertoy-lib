@@ -1,6 +1,6 @@
 # 1000 个 Shader 学习分类总览
 
-生成时间：2026-07-13T10:25:40.380Z
+生成时间：2026-07-13T10:27:23.675Z
 
 这份文档是给人看的单文件学习分类一览。每个 shader 只出现一次，按“学习阶段 -> 学习章节 -> shader”组织；它比按热度排序的附录更适合检查分类是否合理。
 
@@ -32,7 +32,7 @@
 | 34 | GLSL 2D Tutorials | 早期 Shadertoy GLSL 2D 入门教程合集 | 1/教程/99 | UI_游戏_教学/教程_技法图鉴 | 11 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Md23DV-GLSL_2D_Tutorials.md) |
 | 43 | Palettes | 余弦调色板公式演示 shader | 1/教程/98 | UI_游戏_教学/教程_技法图鉴 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ll2GD3-Palettes.md) |
 | 165 | [SIG2014] - Total Noob | 极坐标入门 shader | 1/教程/92 | 抽象与图案/发光抽象_霓虹 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdlSDs-_SIG2014_-_Total_Noob.md) |
-| 223 | Will it blend | 颜色插值方式对比 shader | 2/参考/95 | 抽象与图案/几何阵列 | 3 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsdGzN-Will_it_blend.md) |
+| 223 | Will it blend | 颜色插值方式对比 shader | 2/参考/95 | UI_游戏_教学/教程_技法图鉴 | 3 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsdGzN-Will_it_blend.md) |
 | 369 | Smooth HSV | 平滑 HSV 转 RGB 的颜色空间演示 | 1/教程/92 | 抽象与图案/几何阵列 | 2 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsS3Wc-Smooth_HSV.md) |
 | 938 | Glossy Gradients | 极简迭代余弦渐变 shader | 1/案例/82 | UI_游戏_教学/图标_界面 | 8 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lX2GDR-Glossy_Gradients.md) |
 | 951 | Sphere mappings | 球面 UV/投影方案对比 shader | 2/教程/92 | 宇宙与科幻/行星_卫星 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sjXW1-Sphere_mappings.md) |
@@ -223,17 +223,17 @@
 | 172 | Full Spectrum Cyber | 赛博蜂巢隧道 shader | 4/核心/88 | 抽象与图案/平铺_Truchet_Voronoi | 6 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XcXXzS-Full_Spectrum_Cyber.md) |
 | 185 | Dolphin | 无模型的程序化海豚 shader | 4/核心/91 | 材质与物体/液体_黏液_凝胶 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sS3zG-Dolphin.md) |
 | 195 | ED-209 | 用 SDF 手工建模的 ED-209 机器人 shader | 5/进阶/91 | 材质与物体/机械_装置_显示设备 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wsGczG-ED-209.md) |
-| 222 | Robin | 用 SDF 建模、raymarch 渲染并带合成声音的知更鸟场景 | 4/核心/90 | UI_游戏_教学/图标_界面 | 14 | P2:视觉主分类低置信度；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tl3RM-Robin_.md) |
+| 222 | Robin | 用 SDF 建模、raymarch 渲染并带合成声音的知更鸟场景 | 4/核心/90 | 生物与角色/动物_怪物 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tl3RM-Robin_.md) |
 | 225 | Just another cube | 极简但完整的发光圆角立方体 raymarch shader | 2/核心/87 | 图像后处理/Bloom_Glow | 7 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3XdXRr-Just_another_cube.md) |
 | 228 | Spiraled Layers | 用 SDF 生成卷曲层片阵列的 raymarch shader | 3/核心/88 | 抽象与图案/几何阵列 | 8 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Ns3XWf-Spiraled_Layers.md) |
 | 236 | Tentacle Object | 基于 spherical Fibonacci 点分布的有机触须... | 4/进阶/90 | 材质与物体/蜡质_皮肤_次表面散射 | 11 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3tXXRn-Tentacle_Object.md) |
-| 247 | Kirby Jump | 纯代码建模的 Kirby 角色 SDF shader | 3/核心/90 | 抽象与图案/几何阵列 | 4 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lt2fD3-Kirby_Jump.md) |
+| 247 | Kirby Jump | 纯代码建模的 Kirby 角色 SDF shader | 3/核心/90 | 生物与角色/动物_怪物 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lt2fD3-Kirby_Jump.md) |
 | 261 | Danger Noodle | 纯 SDF 建模的近景蛇头 shader | 4/进阶/91 | 材质与物体/蜡质_皮肤_次表面散射 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wlVSDK-Danger_Noodle.md) |
 | 273 | Neon World | 重复 SDF 构建的霓虹通道 shader | 4/核心/89 | 宇宙与科幻/能量场_激光_等离子 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MlscDj-Neon_World.md) |
 | 293 | Ray Marching: Part 1 | SDF ray marching 入门教程 shader | 1/教程/98 | UI_游戏_教学/教程_技法图鉴 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llt3R4-Ray_Marching_Part_1.md) |
 | 320 | sincos 3d | 极简 3D sine/cosine 霓虹曲线 shader | 2/案例/86 | 自然与环境/水体/海面_海浪 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XfXGz4-sincos_3d.md) |
 | 334 | Worms | 程序化 SDF 蠕虫/软管场景 | 3/核心/88 | 生物与角色/细胞_血管_有机结构 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsjXR1-Worms.md) |
-| 340 | Bender | 教育用途的 SDF 卡通角色建模示例 | 4/核心/91 | 材质与物体/金属_PBR 材质 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4slSWf-Bender.md) |
+| 340 | Bender | 教育用途的 SDF 卡通角色建模示例 | 4/核心/91 | 生物与角色/动物_怪物 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4slSWf-Bender.md) |
 | 342 | Truchet Tentacles | 3D Truchet 管道场景 | 4/核心/90 | 材质与物体/金属_PBR 材质 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldfGWn-Truchet_Tentacles.md) |
 | 345 | [SH18] Woman | 固定视角的程序人体雕塑 shader | 5/进阶/91 | 生物与角色/人物_人脸 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tdcWS-_SH18_Woman.md) |
 | 349 | Echeveria II | 程序化多肉莲座花 | 4/核心/90 | 抽象与图案/平铺_Truchet_Voronoi | 6 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WtGXWm-Echeveria_II.md) |
@@ -461,7 +461,7 @@
 | 75 | Wet stone | 程序化湿石材质/形体 shader | 3/核心/90 | 自然与环境/地形/洞穴_岩壁 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldSSzV-Wet_stone.md) |
 | 198 | Screen Space Horizon GI | 基于屏幕空间 horizon integral 的多反弹 GI... | 5/参考/94 | UI_游戏_教学/教程_技法图鉴 | 10 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/dsGBzW-Screen_Space_Horizon_GI.md) |
 | 209 | Bumped Sinusoidal Warp | 正弦反馈 warp 的 bump mapped 平面 shader | 2/核心/88 | 材质与物体/金属_PBR 材质 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4l2XWK-Bumped_Sinusoidal_Warp.md) |
-| 220 | Radiance Cascades 3D | 把 Radiance Cascades 思路扩展到 3D 的实... | 5/参考/94 | 抽象与图案/几何阵列 | 10 | P2:视觉主分类低置信度；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/X3XfRM-Radiance_Cascades_3D.md) |
+| 220 | Radiance Cascades 3D | 把 Radiance Cascades 思路扩展到 3D 的实... | 5/参考/94 | UI_游戏_教学/教程_技法图鉴 | 10 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/X3XfRM-Radiance_Cascades_3D.md) |
 | 250 | Path traced GI | 多 buffer path traced GI 实验 | 5/参考/94 | 抽象与图案/分形 | 15 | P2:视觉主分类低置信度；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Wt3XRX-Path_traced_GI.md) |
 | 263 | Soft Shadow Variation | raymarch 软阴影算法对照 shader | 3/教程/95 | 抽象与图案/几何阵列 | 5 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsKcDD-Soft_Shadow_Variation.md) |
 | 310 | Basic Montecarlo | 渐进式 Monte Carlo/path tracing 教学... | 4/进阶/94 | UI_游戏_教学/教程_技法图鉴 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsdGzl-Basic_Montecarlo.md) |
@@ -999,7 +999,7 @@
 |---:|---|---|---|---|---:|---|---|
 | 186 | [SH18] Human Document | 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader | 5/进阶/90 | 图像后处理/水彩_素描_风格化 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtcyW4-_SH18_Human_Document.md) |
 | 214 | Tissue | 把二维纹理堆叠成组织隧道的 shader | 3/核心/87 | 图像后处理/色彩校正_Tone Mapping | 10 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdBSzd-Tissue.md) |
-| 226 | Texture - Better Filtering | 单次纹理采样的改进滤波演示 | 2/教程/94 | 图像后处理/模糊_景深_散景 | 4 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsfGDn-Texture_-_Better_Filtering.md) |
+| 226 | Texture - Better Filtering | 单次纹理采样的改进滤波演示 | 2/教程/94 | UI_游戏_教学/教程_技法图鉴 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsfGDn-Texture_-_Better_Filtering.md) |
 | 274 | Reprojection | 2D 图像到 3D proxy 场景的重投影 demo | 3/核心/89 | 材质与物体/建筑_城市_室内 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdlGzH-Reprojection.md) |
 | 296 | Copper / Flesh | 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验 | 5/进阶/92 | 抽象与图案/噪声纹理 | 15 | P2:视觉主分类低置信度；P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WljSWz-Copper_Flesh.md) |
 | 363 | Filtering procedurals | 程序纹理抗锯齿教学 shader | 4/参考/93 | 图像后处理/像素_ASCII_低保真 | 9 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdjGR1-Filtering_procedurals.md) |

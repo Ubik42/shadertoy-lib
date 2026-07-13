@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:25:40.392Z",
+  "generated_at": "2026-07-13T10:27:23.685Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -10,7 +10,7 @@
   "total": 1000,
   "issue_counts": {
     "thin-manual-reason": 46,
-    "low-visual-confidence": 201,
+    "low-visual-confidence": 196,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74,
@@ -3931,19 +3931,13 @@
       "name": "Radiance Cascades 3D",
       "primary_chapter": "material.normals-shadows-ao",
       "primary_chapter_title": "法线、阴影、AO 与基础光照",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.65,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.65，需要结合截图和深读文档确认。"
-        },
         {
           "code": "review-queue-runtime-risk",
           "severity": "P2",
@@ -3979,19 +3973,13 @@
       "name": "Robin",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/UI_游戏_教学/图标_界面",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/生物与角色/动物_怪物",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
@@ -4006,20 +3994,13 @@
       "name": "Will it blend",
       "primary_chapter": "foundation.coordinates-color",
       "primary_chapter_title": "坐标系统、时间驱动与调色",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "reference",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 224,
@@ -4069,20 +4050,13 @@
       "name": "Texture - Better Filtering",
       "primary_chapter": "systems.texture-media",
       "primary_chapter_title": "纹理、Cubemap、视频与外部媒体",
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "tutorial",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 227,
@@ -4431,20 +4405,13 @@
       "name": "Kirby Jump",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_category": "主分类/生物与角色/动物_怪物",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 248,
@@ -6051,7 +6018,7 @@
       "name": "Bender",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/生物与角色/动物_怪物",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",

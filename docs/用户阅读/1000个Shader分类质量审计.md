@@ -1,6 +1,6 @@
 # 1000 个 Shader 分类质量审计
 
-生成时间：2026-07-13T10:25:40.390Z
+生成时间：2026-07-13T10:27:23.683Z
 
 ## 结论
 
@@ -8,10 +8,10 @@
 
 - 总数：1000
 - 学习分类记录：1000
-- 当前命中审计疑点：433
+- 当前命中审计疑点：430
 - P1：0
-- P2：238
-- P3：195
+- P2：234
+- P3：196
 
 ## 当前最需要做的事
 
@@ -25,7 +25,7 @@
 
 | 疑点 | 数量 |
 |---|---:|
-| low-visual-confidence | 201 |
+| low-visual-confidence | 196 |
 | technique-overload | 144 |
 | high-priority-runtime-risk | 74 |
 | thin-manual-reason | 46 |
@@ -75,7 +75,6 @@
 | 700 | Pseudo Realtime Path Tracing | PBR、BRDF、粗糙度与金属度 | 抽象与图案/平铺_Truchet_Voronoi | 5/参考/94 | P2:视觉主分类低置信度；P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ssycDR-Pseudo_Realtime_Path_Tracing.md) |
 | 296 | Copper / Flesh | 纹理、Cubemap、视频与外部媒体 | 抽象与图案/噪声纹理 | 5/进阶/92 | P2:视觉主分类低置信度；P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WljSWz-Copper_Flesh.md) |
 | 359 | Super Shader GUI 98 | Shader 内应用、小游戏、GUI 与文字系统 | 图像后处理/像素_ASCII_低保真 | 5/参考/96 | P2:视觉主分类低置信度；P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xs2cR1-Super_Shader_GUI_98.md) |
-| 220 | Radiance Cascades 3D | 法线、阴影、AO 与基础光照 | 抽象与图案/几何阵列 | 5/参考/94 | P2:视觉主分类低置信度；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/X3XfRM-Radiance_Cascades_3D.md) |
 | 253 | Mouse-Paint Eroded Mountains | 地形、山谷、沙漠与自然场景 | 图像后处理/水彩_素描_风格化 | 5/进阶/94 | P2:高优先级但运行能力受限；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/sf23W1-Mouse-Paint_Eroded_Mountains.md) |
 | 417 | Techno Song (sound) | 音频、鼠标、键盘与交互控制 | UI_游戏_教学/图标_界面 | 5/参考/94 | P2:视觉主分类低置信度；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/sls3WM-Techno_Song_sound_.md) |
 | 526 | Terminator | 复刻、致敬、完整 demo 与工程案例 | 图像后处理/CRT_VHS_故障艺术 | 5/参考/93 | P2:视觉主分类低置信度；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdSXzG-Terminator.md) |
@@ -145,7 +144,6 @@
 | 931 | Aurora Explorer [re] | Shader 内应用、小游戏、GUI 与文字系统 | UI_游戏_教学/交互演示 | 4/进阶/91 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dtSzX-Aurora_Explorer_re_.md) |
 | 983 | anime water splash FX | 水体与海面 | 自然与环境/水体/河流_湖泊 | 4/核心/91 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wldcW2-anime_water_splash_FX.md) |
 | 36 | [SH17C] Physically Based Shading | PBR、BRDF、粗糙度与金属度 | UI_游戏_教学/教程_技法图鉴 | 3/教程/100 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sSfzK-_SH17C_Physically_Based_Shading.md) |
-| 222 | Robin | SDF 基元、布尔组合与 Raymarching | UI_游戏_教学/图标_界面 | 4/核心/90 | P2:视觉主分类低置信度；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tl3RM-Robin_.md) |
 | 312 | Neptune Racing | 地形、山谷、沙漠与自然场景 | 宇宙与科幻/行星_卫星 | 4/核心/90 | P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtX3Rr-Neptune_Racing.md) |
 | 505 | [SH16B]Escape | Bloom、景深、运动模糊、色调映射与风格化后期 | 材质与物体/建筑_城市_室内 | 4/核心/90 | P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4lcGWr-_SH16B_Escape.md) |
 | 874 | Curved Surface Reflection | 相机射线与解析几何求交 | UI_游戏_教学/图标_界面 | 4/核心/90 | P2:视觉主分类低置信度；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/msjXDR-Curved_Surface_Reflection.md) |
@@ -174,6 +172,7 @@
 | 142 | Voxel game Evolution | Shader 内应用、小游戏、GUI 与文字系统 | UI_游戏_教学/小游戏 | 5/封顶/94 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wsByWV-Voxel_game_Evolution.md) |
 | 174 | Old watch (IBL) | PBR、BRDF、粗糙度与金属度 | 图像后处理/水彩_素描_风格化 | 5/封顶/94 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lscBW4-Old_watch_IBL_.md) |
 | 198 | Screen Space Horizon GI | 法线、阴影、AO 与基础光照 | UI_游戏_教学/教程_技法图鉴 | 5/参考/94 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/dsGBzW-Screen_Space_Horizon_GI.md) |
+| 220 | Radiance Cascades 3D | 法线、阴影、AO 与基础光照 | UI_游戏_教学/教程_技法图鉴 | 5/参考/94 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/X3XfRM-Radiance_Cascades_3D.md) |
 | 436 | Green Field Diorama | 大型场景组织、材质 ID、模块化与镜头 | 自然与环境/植被/草地 | 5/参考/94 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/7dSGW1-Green_Field_Diorama.md) |
 | 454 | Liquid in glass | 反射、折射、Fresnel 与玻璃/水/晶体 | 材质与物体/液体_黏液_凝胶 | 5/参考/94 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3tfcRS-Liquid_in_glass.md) |
 | 564 | Alexander horned sphere zoom | 空间重复、镜像、折叠与分形距离估计 | 图像后处理/模糊_景深_散景 | 5/参考/94 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ttyGzW-Alexander_horned_sphere_zoom.md) |
@@ -249,6 +248,7 @@
 | 368 | Whack-A-Mole Pistons | SDF 基元、布尔组合与 Raymarching | 材质与物体/机械_装置_显示设备 | 4/核心/89 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WtXcWB-Whack-A-Mole_Pistons.md) |
 | 395 | SDF Tracing Visualization | 读 ShaderToy 工程、拆函数与调试 | 抽象与图案/几何阵列 | 3/教程/96 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lslXD8-SDF_Tracing_Visualization.md) |
 | 511 | Bezier - Signed Distance | 2D 形状函数、mask 与抗锯齿 | 抽象与图案/几何阵列 | 3/教程/96 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltXSDB-Bezier_-_Signed_Distance.md) |
+| 560 | Filtered grid (box, 2D) | 2D 形状函数、mask 与抗锯齿 | 图像后处理/像素_ASCII_低保真 | 3/教程/96 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtBfzz-Filtered_grid_box_2D_.md) |
 
 ## 执行规则
 

@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:25:35.435Z",
+  "generated_at": "2026-07-13T10:27:15.418Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
   "total": 1000,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 158,
+      "visual.abstract-pattern": 155,
       "visual.abstract-pattern.flow-field-lines": 11,
       "visual.abstract-pattern.fractal": 35,
-      "visual.abstract-pattern.geometry-array": 49,
+      "visual.abstract-pattern.geometry-array": 46,
       "visual.abstract-pattern.glow-neon-abstract": 9,
       "visual.abstract-pattern.kaleidoscope-mirror": 4,
       "visual.abstract-pattern.noise-texture": 15,
@@ -24,13 +24,13 @@
       "visual.cosmic-sci-fi.planet-moon": 32,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 12,
-      "visual.material-object": 231,
+      "visual.material-object": 230,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.fabric-cloth": 7,
       "visual.material-object.glass-crystal-gem": 31,
       "visual.material-object.liquid-slime-gel": 38,
       "visual.material-object.mechanical-device": 55,
-      "visual.material-object.metal-pbr": 28,
+      "visual.material-object.metal-pbr": 27,
       "visual.material-object.wax-skin-sss": 20,
       "visual.nature": 174,
       "visual.nature.fire-smoke": 7,
@@ -52,24 +52,24 @@
       "visual.nature.water.ocean-sea": 34,
       "visual.nature.water.rain-droplets": 2,
       "visual.nature.water.river-lake": 5,
-      "visual.organic-character": 75,
+      "visual.organic-character": 78,
       "visual.organic-character.cell-biological": 52,
-      "visual.organic-character.creature-animal": 12,
+      "visual.organic-character.creature-animal": 15,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 6,
-      "visual.postprocess-media": 100,
+      "visual.postprocess-media": 99,
       "visual.postprocess-media.bloom-glow": 11,
-      "visual.postprocess-media.blur-dof-bokeh": 26,
+      "visual.postprocess-media.blur-dof-bokeh": 25,
       "visual.postprocess-media.color-tonemapping": 5,
       "visual.postprocess-media.crt-vhs-glitch": 3,
       "visual.postprocess-media.pixel-ascii-lofi": 12,
       "visual.postprocess-media.watercolor-sketch-stylization": 43,
-      "visual.ui-game-education": 117,
+      "visual.ui-game-education": 119,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
-      "visual.ui-game-education.icon-interface": 7,
+      "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 5,
-      "visual.ui-game-education.tutorial-reference": 48
+      "visual.ui-game-education.tutorial-reference": 51
     },
     "all_paths": {
       "technique": 9455,
@@ -129,10 +129,10 @@
       "technique.state-simulation.reaction-diffusion": 19,
       "technique.state-simulation.temporal-accumulation": 115,
       "visual": 1000,
-      "visual.abstract-pattern": 158,
+      "visual.abstract-pattern": 155,
       "visual.abstract-pattern.flow-field-lines": 11,
       "visual.abstract-pattern.fractal": 35,
-      "visual.abstract-pattern.geometry-array": 49,
+      "visual.abstract-pattern.geometry-array": 46,
       "visual.abstract-pattern.glow-neon-abstract": 9,
       "visual.abstract-pattern.kaleidoscope-mirror": 4,
       "visual.abstract-pattern.noise-texture": 15,
@@ -146,13 +146,13 @@
       "visual.cosmic-sci-fi.planet-moon": 32,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 12,
-      "visual.material-object": 231,
+      "visual.material-object": 230,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.fabric-cloth": 7,
       "visual.material-object.glass-crystal-gem": 31,
       "visual.material-object.liquid-slime-gel": 38,
       "visual.material-object.mechanical-device": 55,
-      "visual.material-object.metal-pbr": 28,
+      "visual.material-object.metal-pbr": 27,
       "visual.material-object.wax-skin-sss": 20,
       "visual.nature": 174,
       "visual.nature.fire-smoke": 7,
@@ -174,24 +174,24 @@
       "visual.nature.water.ocean-sea": 34,
       "visual.nature.water.rain-droplets": 2,
       "visual.nature.water.river-lake": 5,
-      "visual.organic-character": 75,
+      "visual.organic-character": 78,
       "visual.organic-character.cell-biological": 52,
-      "visual.organic-character.creature-animal": 12,
+      "visual.organic-character.creature-animal": 15,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 6,
-      "visual.postprocess-media": 100,
+      "visual.postprocess-media": 99,
       "visual.postprocess-media.bloom-glow": 11,
-      "visual.postprocess-media.blur-dof-bokeh": 26,
+      "visual.postprocess-media.blur-dof-bokeh": 25,
       "visual.postprocess-media.color-tonemapping": 5,
       "visual.postprocess-media.crt-vhs-glitch": 3,
       "visual.postprocess-media.pixel-ascii-lofi": 12,
       "visual.postprocess-media.watercolor-sketch-stylization": 43,
-      "visual.ui-game-education": 117,
+      "visual.ui-game-education": 119,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
-      "visual.ui-game-education.icon-interface": 7,
+      "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 5,
-      "visual.ui-game-education.tutorial-reference": 48
+      "visual.ui-game-education.tutorial-reference": 51
     }
   },
   "records": [
@@ -20248,8 +20248,8 @@
       "sequence": 220,
       "source_url": "https://www.shadertoy.com/view/X3XfRM",
       "document_path": "curation/01-深读源文档/逐篇分析/X3XfRM-Radiance_Cascades_3D.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.media-input.cubemap",
@@ -20285,13 +20285,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.abstract-pattern.geometry-array"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.65,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 14,
+        "visual_score": 124,
         "matched_terms": [
-          "几何阵列|几何|geometry|lattice|grid|array|polyhedron|primitive",
+          "Radiance Cascades 3D|3D Radiance Cascades|probe cubemap cache|radiance-cascade atlas debugger|黑白切片非目标视觉",
           "cubemap|环境贴图",
           "input:cubemap",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -20429,8 +20429,8 @@
       "sequence": 222,
       "source_url": "https://www.shadertoy.com/view/4tl3RM",
       "document_path": "curation/01-深读源文档/逐篇分析/4tl3RM-Robin_.md",
-      "primary_visual_path": "visual.ui-game-education.icon-interface",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/图标_界面",
+      "primary_visual_path": "visual.organic-character.creature-animal",
+      "primary_visual_label_path": "主分类/生物与角色/动物_怪物",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -20478,13 +20478,13 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.ui-game-education.icon-interface"
+        "visual.organic-character.creature-animal"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 124,
         "matched_terms": [
-          "图标|界面|UI|GUI|interface|menu|button|picker",
+          "Robin|知更鸟|SDF 小鸟|程序化知更鸟|procedural robin",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "cubemap|环境贴图",
@@ -20539,8 +20539,8 @@
       "sequence": 223,
       "source_url": "https://www.shadertoy.com/view/lsdGzN",
       "document_path": "curation/01-深读源文档/逐篇分析/lsdGzN-Will_it_blend.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.media-input.mouse",
         "technique.runtime.complete-preview",
@@ -20555,13 +20555,13 @@
         "technique.media-input.mouse",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.abstract-pattern.geometry-array"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.45,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 124,
         "matched_terms": [
-          "fallback:default-visual",
+          "Will it blend|颜色插值实验台|RGB HSV Lch 对比|color-space blending|gradient quality lab",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui"
         ],
@@ -20777,8 +20777,8 @@
       "sequence": 226,
       "source_url": "https://www.shadertoy.com/view/XsfGDn",
       "document_path": "curation/01-深读源文档/逐篇分析/XsfGDn-Texture_-_Better_Filtering.md",
-      "primary_visual_path": "visual.postprocess-media.blur-dof-bokeh",
-      "primary_visual_label_path": "主分类/图像后处理/模糊_景深_散景",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.media-input.texture-sampling",
@@ -20796,13 +20796,13 @@
         "technique.media-input.texture-sampling",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.postprocess-media.blur-dof-bokeh"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 124,
         "matched_terms": [
-          "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
+          "Texture - Better Filtering|改进纹理滤波|textureNice|单次纹理采样滤波|texel fractional remapping",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "segment|bezier|curve|line distance|线段距离|曲线"
@@ -22562,8 +22562,8 @@
       "sequence": 247,
       "source_url": "https://www.shadertoy.com/view/lt2fD3",
       "document_path": "curation/01-深读源文档/逐篇分析/lt2fD3-Kirby_Jump.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.organic-character.creature-animal",
+      "primary_visual_label_path": "主分类/生物与角色/动物_怪物",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.rendering-material.normal-shadow-ao",
@@ -22581,13 +22581,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
-        "visual.abstract-pattern.geometry-array"
+        "visual.organic-character.creature-animal"
       ],
-      "confidence": 0.45,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 124,
         "matched_terms": [
-          "fallback:default-visual",
+          "Kirby Jump|SDF 卡通角色|卡通角色静帧|Kirby 跳跃|cartoon character SDF",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -30966,8 +30966,8 @@
       "sequence": 340,
       "source_url": "https://www.shadertoy.com/view/4slSWf",
       "document_path": "curation/01-深读源文档/逐篇分析/4slSWf-Bender.md",
-      "primary_visual_path": "visual.material-object.metal-pbr",
-      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
+      "primary_visual_path": "visual.organic-character.creature-animal",
+      "primary_visual_label_path": "主分类/生物与角色/动物_怪物",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -30988,13 +30988,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
-        "visual.material-object.metal-pbr"
+        "visual.organic-character.creature-animal"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 124,
         "matched_terms": [
-          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
+          "Kirby Jump|SDF 卡通角色|卡通角色静帧|Kirby 跳跃|cartoon character SDF",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",

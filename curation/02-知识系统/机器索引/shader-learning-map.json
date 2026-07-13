@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:25:40.292Z",
+  "generated_at": "2026-07-13T10:27:23.443Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -29844,7 +29844,7 @@
         "比较硬阴影和软阴影",
         "写一个 AO 近似"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/音视频与输入/Cubemap",
@@ -30117,7 +30117,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/UI_游戏_教学/图标_界面",
+      "visual_category": "主分类/生物与角色/动物_怪物",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -30252,7 +30252,7 @@
         "写一个随时间变化的调色函数",
         "把画面拆成前景/背景两层"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/音视频与输入/鼠标",
         "技术实现/运行能力/可完整预览",
@@ -30262,6 +30262,21 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 12,
+            "reason": "文本强调应用/UI/复刻"
+          },
           {
             "chapter": "foundation.coordinates-color",
             "score": 30,
@@ -30298,16 +30313,6 @@
             "reason": "技术是音频/输入交互"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 7,
-            "reason": "UI/游戏 topic"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 12,
-            "reason": "文本强调应用/UI/复刻"
-          },
-          {
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
@@ -30316,11 +30321,6 @@
             "chapter": "composition.large-scene-organization",
             "score": 10,
             "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "composition.performance-codegolf",
-            "score": 14,
-            "reason": "文本强调性能/短代码"
           }
         ],
         "manual_reasons": [
@@ -30651,7 +30651,7 @@
         "用 cubemap 做环境反射",
         "把纹理当状态表读取"
       ],
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/纹理采样",
@@ -30662,21 +30662,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
           {
             "chapter": "foundation.shaping-2d",
             "score": 6,
@@ -30693,6 +30678,16 @@
             "reason": "技术是 2D SDF/线段距离"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
@@ -30706,6 +30701,11 @@
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "输入类型 texture"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
           },
           {
             "chapter": "foundation.coordinates-color",
@@ -33495,7 +33495,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/生物与角色/动物_怪物",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -33506,21 +33506,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 22,
-            "reason": "文本强调 2D/形状"
-          },
           {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
@@ -33547,6 +33532,16 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "主分类是有机/半透明材质"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "文本强调半透明/SSS"
+          },
+          {
             "chapter": "composition.style-illustration",
             "score": 8,
             "reason": "构图风格 topic"
@@ -33557,14 +33552,19 @@
             "reason": "文本强调风格化"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
-          {
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 12,
+            "reason": "主分类是复杂对象/场景"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 10,
+            "reason": "文本强调完整场景组织"
           }
         ],
         "manual_reasons": [
@@ -46067,7 +46067,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/生物与角色/动物_怪物",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -46135,9 +46135,9 @@
             "reason": "文本强调风格化"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [
