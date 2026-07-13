@@ -6,14 +6,15 @@
 
 ## 先读什么
 
-1. [阶段暂停与学习价值复盘](paused-progress-and-learning-value-review-2026-07-10.md)：最新进度、质量判断、应用价值和后续方案。
-2. [学习系统开发计划](learning-system-development-plan-2026-07-10.md)：后续开发阶段、交付物和执行顺序。
-3. [流程复盘](process-retrospective.md)：从抓取、渲染、深读、分类、教学书到前端展示的完整链路。
-4. [分类与学习书自检](learning-system-self-audit.md)：历史自检记录，部分数字已被最新阶段报告覆盖。
-5. [长期执行循环](long-term-execution-loop.md)：后续每批 shader 如何审计、更新、验证、提交。
-6. [Codex 长期任务循环 Prompt](codex-long-term-loop-prompt.md)：新线程继续慢慢开发时直接复制的任务说明。
-7. [深度教学手册](../../curation/knowledge/teaching-manual/README.md)：真正面向学习者的主教材入口。
-8. [质量审计队列](../review-queue.md)：质量审计和运行问题历史队列。
+1. [1000 个 Shader 分类学习路线](shader-learning-route-1000.md)：先按阶段和章节看完整学习地图，每章有优先阅读和完整列表。
+2. [深度教学手册](../../curation/knowledge/teaching-manual/README.md)：面向学习者的主教材入口，按技术章节解释怎么学。
+3. [阶段暂停与学习价值复盘](paused-progress-and-learning-value-review-2026-07-10.md)：最新进度、质量判断、应用价值和后续方案。
+4. [学习系统开发计划](learning-system-development-plan-2026-07-10.md)：后续开发阶段、交付物和执行顺序。
+5. [流程复盘](process-retrospective.md)：从抓取、渲染、深读、分类、教学书到前端展示的完整链路。
+6. [分类与学习书自检](learning-system-self-audit.md)：历史自检记录，部分数字已被最新阶段报告覆盖。
+7. [长期执行循环](long-term-execution-loop.md)：后续每批 shader 如何审计、更新、验证、提交。
+8. [Codex 长期任务循环 Prompt](codex-long-term-loop-prompt.md)：新线程继续慢慢开发时直接复制的任务说明。
+9. [质量审计队列](../review-queue.md)：质量审计和运行问题历史队列。
 
 ## 当前状态
 
@@ -32,6 +33,7 @@
 
 ## 人类学习主入口
 
+- [1000 个 Shader 分类学习路线](shader-learning-route-1000.md)
 - [教学手册总入口](../../curation/knowledge/teaching-manual/README.md)
 - [GLSL 零基础前置课](../../curation/knowledge/teaching-manual/00-glsl-primer/README.md)
 - [技术簇规范](../../curation/knowledge/teaching-manual/technical-clusters/README.md)
@@ -55,7 +57,7 @@
 
 ## 推荐阅读方式
 
-不要从 1000 条列表硬读。先用教学手册建立技术地图，再打开章节下的代表 shader，对照深读原文和 GLSL 源码。
+不要从 1000 个散落深读文档硬读。先打开 [1000 个 Shader 分类学习路线](shader-learning-route-1000.md)，按阶段选择章节，先读每章的“优先阅读”，再用完整列表查同类案例。需要解释原理时，再回到教学手册和技术簇。
 
 教学手册当前以拆分章节为主入口，重点章节已经补入人工“分层读法”：音频、文字/UI、traversal、SDF 几何、透明材质、PBR/面积光、纹理、自然水体、云雾、噪声、后处理、风格化、短代码和宇宙类视觉都可以先看章节顶部的分层表，再进入具体 shader。
 
