@@ -1329,9 +1329,9 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "secondary_chapters": ["natural.space-planet-nebula", "material.normals-shadows-ao"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
-      "reasons": ["GPU Gems 大气散射教学样本", "同心球壳、Rayleigh/Mie、视线积分和太阳方向光学厚度是体积散射核心"],
+      "reasons": ["GPU Gems 大气散射进阶样本", "同心球壳、Rayleigh/Mie、视线积分和太阳方向光学厚度是体积散射核心，适合作为公式骨架课"],
       "review_status": "manual_deep_read"
     },
     {
@@ -4354,9 +4354,9 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "secondary_chapters": ["natural.space-planet-nebula"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
-      "reasons": ["真实尺度大气散射测试", "地球/大气球体求交、Rayleigh/Mie 双重积分和太空/地表视角切换是大气教程核心"],
+      "reasons": ["真实尺度大气散射测试进阶样本", "地球/大气球体求交、Rayleigh/Mie 双重积分和太空/地表视角切换是理解大气模型边界的核心"],
       "review_status": "manual_deep_read"
     },
     {
@@ -7775,9 +7775,9 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "secondary_chapters": ["material.pbr-brdf", "foundation.hash-random-noise", "material.postprocess-color"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
-      "reasons": ["实时 PBR 体积云与大气散射", "球壳云层、packed 3D noise、主视线积分、太阳方向 shadowing、Rayleigh/Mie 和 Bayer dither 组成可运行云海模板"],
+      "reasons": ["实时 PBR 体积云与大气散射进阶样本", "球壳云层、packed 3D noise、主视线积分、太阳方向 shadowing、Rayleigh/Mie 和 Bayer dither 组成可运行云海模板"],
       "review_status": "manual_deep_read"
     },
     {
@@ -8930,9 +8930,9 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "secondary_chapters": ["foundation.hash-random-noise", "material.normals-shadows-ao"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
-      "reasons": ["textureless overcast 体积云", "内置 simplex/fBM 生成厚云密度，单 pass 50 步 Beer-Lambert 积分并封装 volume_sampler_t"],
+      "reasons": ["textureless overcast 体积云进阶样本", "内置 simplex/fBM 生成厚云密度，单 pass 50 步 Beer-Lambert 积分并封装 volume_sampler_t"],
       "review_status": "manual_deep_read"
     },
     {

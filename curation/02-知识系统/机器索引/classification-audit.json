@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:10:22.772Z",
+  "generated_at": "2026-07-13T10:12:16.952Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -15,7 +15,7 @@
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74,
     "learning-visual-hard-mismatch": 43,
-    "tutorial-too-hard": 19
+    "tutorial-too-hard": 15
   },
   "records": [
     {
@@ -2323,17 +2323,10 @@
       "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 122,
@@ -7191,17 +7184,10 @@
       "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 397,
@@ -12896,16 +12882,10 @@
       "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
       "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
@@ -14784,17 +14764,10 @@
       "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
       "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 813,

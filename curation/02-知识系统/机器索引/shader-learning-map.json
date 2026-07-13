@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:10:21.588Z",
+  "generated_at": "2026-07-13T10:12:15.585Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -16299,7 +16299,7 @@
         "法线、阴影、AO 与基础光照"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "why_learn": "一个大气散射教学样本。它把行星和大气建成同心球壳，沿视线积分 Rayleigh/Mie 密度，并沿太阳方向估算光学厚度，从而得到行星边缘的蓝色外晕和红橙色地平线辉光。",
       "key_takeaways": [
@@ -16390,8 +16390,8 @@
           }
         ],
         "manual_reasons": [
-          "GPU Gems 大气散射教学样本",
-          "同心球壳、Rayleigh/Mie、视线积分和太阳方向光学厚度是体积散射核心"
+          "GPU Gems 大气散射进阶样本",
+          "同心球壳、Rayleigh/Mie、视线积分和太阳方向光学厚度是体积散射核心，适合作为公式骨架课"
         ],
         "summary_excerpt": "一个大气散射教学样本。它把行星和大气建成同心球壳，沿视线积分 Rayleigh/Mie 密度，并沿太阳方向估算光学厚度，从而得到行星边缘的蓝色外晕和红橙色地平线辉光。"
       }
@@ -53567,7 +53567,7 @@
         "星空、星云、行星与宇宙尺度"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "why_learn": "一个真实尺度参数的大气散射测试。它把地球和大气都建成球体，先求射线穿过大气的区间，再沿视线和太阳方向双重积分 Rayleigh/Mie 密度，得到行星边缘和天空透射色。",
       "key_takeaways": [
@@ -53660,8 +53660,8 @@
           }
         ],
         "manual_reasons": [
-          "真实尺度大气散射测试",
-          "地球/大气球体求交、Rayleigh/Mie 双重积分和太空/地表视角切换是大气教程核心"
+          "真实尺度大气散射测试进阶样本",
+          "地球/大气球体求交、Rayleigh/Mie 双重积分和太空/地表视角切换是理解大气模型边界的核心"
         ],
         "summary_excerpt": "一个真实尺度参数的大气散射测试。它把地球和大气都建成球体，先求射线穿过大气的区间，再沿视线和太阳方向双重积分 Rayleigh/Mie 密度，得到行星边缘和天空透射色。"
       }
@@ -95856,7 +95856,7 @@
         "Bloom、景深、运动模糊、色调映射与风格化后期"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
       "why_learn": "一个实时体积云学习案例。它把云层建成地球周围的球壳，在球壳内采 packed 3D noise 得到密度，再分别对视线散射、太阳可见性、体积光和大气散射做低步数积分，通过 Bayer dither 和 tone mapping 获得可实时运行的云海效果。",
       "key_takeaways": [
@@ -95958,7 +95958,7 @@
           }
         ],
         "manual_reasons": [
-          "实时 PBR 体积云与大气散射",
+          "实时 PBR 体积云与大气散射进阶样本",
           "球壳云层、packed 3D noise、主视线积分、太阳方向 shadowing、Rayleigh/Mie 和 Bayer dither 组成可运行云海模板"
         ],
         "summary_excerpt": "一个实时体积云学习案例。它把云层建成地球周围的球壳，在球壳内采 packed 3D noise 得到密度，再分别对视线散射、太阳可见性、体积光和大气散射做低步数积分，通过 Bayer dither 和 tone mapping 获得可实时运行的云海效果。"
@@ -110343,7 +110343,7 @@
         "法线、阴影、AO 与基础光照"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 94,
       "why_learn": "一个 textureless overcast volumetric cloud shader。它用内置 simplex/fbm 噪声生成大面积云层密度，在单 pass 中沿视线做 50 步 Beer-Lambert 积分，再和解析天空色混合，形成厚云遮天的效果。",
       "key_takeaways": [
@@ -110439,7 +110439,7 @@
           }
         ],
         "manual_reasons": [
-          "textureless overcast 体积云",
+          "textureless overcast 体积云进阶样本",
           "内置 simplex/fBM 生成厚云密度，单 pass 50 步 Beer-Lambert 积分并封装 volume_sampler_t"
         ],
         "summary_excerpt": "一个 textureless overcast volumetric cloud shader。它用内置 simplex/fbm 噪声生成大面积云层密度，在单 pass 中沿视线做 50 步 Beer-Lambert 积分，再和解析天空色混合，形成厚云遮天的效果。"

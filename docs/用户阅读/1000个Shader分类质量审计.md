@@ -1,6 +1,6 @@
 # 1000 个 Shader 分类质量审计
 
-生成时间：2026-07-13T10:10:22.771Z
+生成时间：2026-07-13T10:12:16.951Z
 
 ## 结论
 
@@ -8,10 +8,10 @@
 
 - 总数：1000
 - 学习分类记录：1000
-- 当前命中审计疑点：468
+- 当前命中审计疑点：465
 - P1：0
-- P2：272
-- P3：196
+- P2：268
+- P3：197
 
 ## 当前最需要做的事
 
@@ -31,7 +31,7 @@
 | thin-manual-reason | 47 |
 | learning-visual-hard-mismatch | 43 |
 | review-queue-runtime-risk | 31 |
-| tutorial-too-hard | 19 |
+| tutorial-too-hard | 15 |
 
 ## 章节宽度
 
@@ -151,7 +151,6 @@
 | 157 | Hybrid SDF-Voxel Traversal | 体素、网格遍历与离散空间 | 自然与环境/地形/山脉_峡谷 | 5/进阶/91 | P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/dtVSzw-Hybrid_SDF-Voxel_Traversal.md) |
 | 29 | Selfie Girl | 大型场景组织、材质 ID、模块化与镜头 | 自然与环境/地形/雪地_冰面 | 5/封顶/90 | P2:人工分类理由偏薄；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WsSBzh-Selfie_Girl.md) |
 | 458 | SmoothLife(L) | 流体、粒子、反应扩散与元胞自动机 | 生物与角色/细胞_血管_有机结构 | 4/进阶/95 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtdSDn-SmoothLife_L_.md) |
-| 707 | Real time PBR Volumetric Clouds | 云、雾、烟与体积积分 | 自然与环境/天空与大气/云层_云海 | 4/教程/95 | P2:教程角色与难度冲突；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MstBWs-Real_time_PBR_Volumetric_Clouds.md) |
 | 922 | Terrian | 地形、山谷、沙漠与自然场景 | 材质与物体/玻璃_水晶_宝石 | 4/核心/94 | P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xd3fR7-Terrian.md) |
 | 928 | Cell | 音频、鼠标、键盘与交互控制 | 材质与物体/蜡质_皮肤_次表面散射 | 4/核心/94 | P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xdl3R4-Cell.md) |
 | 945 | Drippy Room | 流体、粒子、反应扩散与元胞自动机 | 材质与物体/建筑_城市_室内 | 4/教程/94 | P2:教程角色与难度冲突；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MstGWX-Drippy_Room.md) |
@@ -221,9 +220,6 @@
 | 123 | oilArt | 音频、鼠标、键盘与交互控制 | 图像后处理/水彩_素描_风格化 | 5/进阶/86 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsKGDW-oilArt.md) |
 | 912 | Volumetric cloud | 云、雾、烟与体积积分 | 自然与环境/天空与大气/云层_云海 | 4/进阶/96 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ldGRf-Volumetric_cloud.md) |
 | 895 | Rough Seas Porthole | 水体与海面 | 材质与物体/金属_PBR 材质 | 4/参考/95 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/DtBGWW-Rough_Seas_Porthole.md) |
-| 121 | Atmospheric Scattering Sample | 云、雾、烟与体积积分 | 自然与环境/天空与大气/大气散射 | 4/教程/94 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lslXDr-Atmospheric_Scattering_Sample.md) |
-| 396 | Atmosphere system test | 云、雾、烟与体积积分 | 自然与环境/天空与大气/大气散射 | 4/教程/94 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtBXDz-Atmosphere_system_test.md) |
-| 812 | Volumetric Overcast Clouds | 云、雾、烟与体积积分 | 自然与环境/天空与大气/云层_云海 | 4/教程/94 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xttcz2-Volumetric_Overcast_Clouds.md) |
 | 834 | UV Mapping Truchet Tiles | SDF 基元、布尔组合与 Raymarching | 材质与物体/布料_织物_软体 | 4/教程/94 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/NddGzH-UV_Mapping_Truchet_Tiles.md) |
 | 859 | Eroded Terrain Noise | 地形、山谷、沙漠与自然场景 | 自然与环境/地形/山脉_峡谷 | 4/教程/94 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MtGcWh-Eroded_Terrain_Noise.md) |
 | 18 | Elevated | 地形、山谷、沙漠与自然场景 | 自然与环境/地形/山脉_峡谷 | 4/核心/93 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdX3Rr-Elevated.md) |
@@ -250,6 +246,10 @@
 | 460 | DULL SKULL - Prologue | SDF 基元、布尔组合与 Raymarching | 生物与角色/骨骼_动作_程序角色 | 4/教程/91 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4XsfDs-DULL_SKULL_-_Prologue.md) |
 | 506 | Shaderdough | 空间重复、镜像、折叠与分形距离估计 | 图像后处理/色彩校正_Tone Mapping | 4/核心/91 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tc3WB-Shaderdough.md) |
 | 519 | Maze Lattice | SDF 基元、布尔组合与 Raymarching | 抽象与图案/平铺_Truchet_Voronoi | 4/核心/91 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llGGzh-Maze_Lattice.md) |
+| 563 | Extruded Video Image | 纹理、Cubemap、视频与外部媒体 | 自然与环境/火焰_烟火 | 4/核心/91 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tsdXDB-Extruded_Video_Image.md) |
+| 609 | 2015/12/12 | 反射、折射、Fresnel 与玻璃/水/晶体 | 图像后处理/色彩校正_Tone Mapping | 4/核心/91 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4d3GW7-2015_12_12.md) |
+| 655 | Radiolarian #3 | 空间重复、镜像、折叠与分形距离估计 | 抽象与图案/几何阵列 | 4/核心/91 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sdGzs-Radiolarian_3.md) |
+| 697 | Type 2 Supernova | 星空、星云、行星与宇宙尺度 | 宇宙与科幻/能量场_激光_等离子 | 4/核心/91 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsyXDK-Type_2_Supernova.md) |
 
 ## 执行规则
 

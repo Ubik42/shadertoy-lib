@@ -124,7 +124,7 @@
 | 118 | Oblivion radar / 纯 2D 科幻雷达界面 | Shader 内应用、小游戏、GUI 与文字系统 | 2 | core | 88 | [doc](../../01-深读源文档/逐篇分析/4s2SRt-Oblivion_radar.md) |
 | 119 | English Lane / 无限英式乡间小路场景系统 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 91 | [doc](../../01-深读源文档/逐篇分析/fsXXzX-English_Lane.md) |
 | 120 | Neural Stanford Bunny (5 kb) / 用隐式神经网络压缩的 Stanford Bunny | SDF 基元、布尔组合与 Raymarching | 4 | advanced | 88 | [doc](../../01-深读源文档/逐篇分析/wtVyWK-Neural_Stanford_Bunny_5_kb_.md) |
-| 121 | Atmospheric Scattering Sample / 大气散射教学样本 | 云、雾、烟与体积积分 | 4 | tutorial | 94 | [doc](../../01-深读源文档/逐篇分析/lslXDr-Atmospheric_Scattering_Sample.md) |
+| 121 | Atmospheric Scattering Sample / 大气散射教学样本 | 云、雾、烟与体积积分 | 4 | advanced | 94 | [doc](../../01-深读源文档/逐篇分析/lslXDr-Atmospheric_Scattering_Sample.md) |
 | 122 | isovalues 3 / 短小的噪声等值线反馈 shader | 2D 形状函数、mask 与抗锯齿 | 3 | core | 88 | [doc](../../01-深读源文档/逐篇分析/ldfczS-isovalues_3.md) |
 | 123 | oilArt / 把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成... | 音频、鼠标、键盘与交互控制 | 5 | advanced | 86 | [doc](../../01-深读源文档/逐篇分析/lsKGDW-oilArt.md) |
 | 124 | Noise Contour / 多 pass 非真实感轮廓渲染 | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 89 | [doc](../../01-深读源文档/逐篇分析/MscSzf-Noise_Contour.md) |
@@ -399,7 +399,7 @@
 | 393 | Terrain Erosion Noise / 多 pass 地形侵蚀噪声示例 | 地形、山谷、沙漠与自然场景 | 4 | core | 92 | [doc](../../01-深读源文档/逐篇分析/7ljcRW-Terrain_Erosion_Noise.md) |
 | 394 | Torus_Thingy_8 / raymarched 发光 torus/knot 小品 | 火焰、极光、闪电、等离子与能量线 | 3 | case-study | 86 | [doc](../../01-深读源文档/逐篇分析/lt2fDz-Torus_Thingy_8.md) |
 | 395 | SDF Tracing Visualization / 用于解释 SDF sphere tracing 的可视化 sh... | 读 ShaderToy 工程、拆函数与调试 | 3 | tutorial | 96 | [doc](../../01-深读源文档/逐篇分析/lslXD8-SDF_Tracing_Visualization.md) |
-| 396 | Atmosphere system test / 真实尺度参数的大气散射测试 | 云、雾、烟与体积积分 | 4 | tutorial | 94 | [doc](../../01-深读源文档/逐篇分析/XtBXDz-Atmosphere_system_test.md) |
+| 396 | Atmosphere system test / 真实尺度参数的大气散射测试 | 云、雾、烟与体积积分 | 4 | advanced | 94 | [doc](../../01-深读源文档/逐篇分析/XtBXDz-Atmosphere_system_test.md) |
 | 397 | Raymarching Antialiasing / raymarched 软管场景，用来展示距离场抗锯齿 | SDF 基元、布尔组合与 Raymarching | 4 | reference | 92 | [doc](../../01-深读源文档/逐篇分析/llXGR4-Raymarching_Antialiasing.md) |
 | 398 | [SH16C] Contra / 这是一个把 Contra 横版动作游戏压进 Shadertoy... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../01-深读源文档/逐篇分析/XltGDr-_SH16C_Contra.md) |
 | 399 | [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt... | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 5 | capstone | 90 | [doc](../../01-深读源文档/逐篇分析/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) |
@@ -710,7 +710,7 @@
 | 704 | Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass... | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | core | 92 | [doc](../../01-深读源文档/逐篇分析/fljGWV-Refractive_Index.md) |
 | 705 | GRIS Pause Menu / 键盘驱动的极简暂停菜单 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 92 | [doc](../../01-深读源文档/逐篇分析/3dl3RH-GRIS_Pause_Menu.md) |
 | 706 | wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader | 2D 形状函数、mask 与抗锯齿 | 2 | case-study | 86 | [doc](../../01-深读源文档/逐篇分析/XtSBDK-wave_greek_frieze_5_animated_.md) |
-| 707 | Real time PBR Volumetric Clouds / 实时体积云学习案例 | 云、雾、烟与体积积分 | 4 | tutorial | 95 | [doc](../../01-深读源文档/逐篇分析/MstBWs-Real_time_PBR_Volumetric_Clouds.md) |
+| 707 | Real time PBR Volumetric Clouds / 实时体积云学习案例 | 云、雾、烟与体积积分 | 4 | advanced | 95 | [doc](../../01-深读源文档/逐篇分析/MstBWs-Real_time_PBR_Volumetric_Clouds.md) |
 | 708 | Mike / 高质量的 SDF 角色建模案例 | SDF 基元、布尔组合与 Raymarching | 5 | reference | 94 | [doc](../../01-深读源文档/逐篇分析/MsXGWr-Mike.md) |
 | 709 | Mandelbrot - smooth / 用于讲解 Mandelbrot 平滑迭代计数的基础 shader | 空间重复、镜像、折叠与分形距离估计 | 2 | tutorial | 90 | [doc](../../01-深读源文档/逐篇分析/4df3Rn-Mandelbrot_-_smooth.md) |
 | 710 | Gaussian Blur / 单 pass 视频高斯模糊示例 | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | tutorial | 92 | [doc](../../01-深读源文档/逐篇分析/XdfGDH-Gaussian_Blur.md) |
@@ -815,7 +815,7 @@
 | 809 | runes / 程序符文生成 shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | case-study | 88 | [doc](../../01-深读源文档/逐篇分析/MsXSRn-runes.md) |
 | 810 | Terrain Tubes / “高度场地形 + SDF 管道”的完整场景 shader | 地形、山谷、沙漠与自然场景 | 4 | core | 90 | [doc](../../01-深读源文档/逐篇分析/4sjXzG-Terrain_Tubes.md) |
 | 811 | Space Glider 2020 VR / 把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 96 | [doc](../../01-深读源文档/逐篇分析/MdGfDG-Space_Glider_2020_VR.md) |
-| 812 | Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区 | 云、雾、烟与体积积分 | 4 | tutorial | 94 | [doc](../../01-深读源文档/逐篇分析/Xttcz2-Volumetric_Overcast_Clouds.md) |
+| 812 | Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区 | 云、雾、烟与体积积分 | 4 | advanced | 94 | [doc](../../01-深读源文档/逐篇分析/Xttcz2-Volumetric_Overcast_Clouds.md) |
 | 813 | [SIG15] sigmoids n sines / 纯数学 2D procedural 条目 | 2D 形状函数、mask 与抗锯齿 | 2 | case-study | 89 | [doc](../../01-深读源文档/逐篇分析/ltfXzj-_SIG15_sigmoids_n_sines.md) |
 | 814 | Orbital Flights / 单 Image pass 的地球轨道飞行 shader | 星空、星云、行星与宇宙尺度 | 5 | reference | 95 | [doc](../../01-深读源文档/逐篇分析/4lVGRy-Orbital_Flights.md) |
 | 815 | Stormy Torus [527] / code golf 风格的体积环面风暴样本 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 3 | case-study | 89 | [doc](../../01-深读源文档/逐篇分析/tcccRl-Stormy_Torus_527_.md) |
