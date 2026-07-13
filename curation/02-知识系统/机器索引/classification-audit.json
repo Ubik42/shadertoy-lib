@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:37:42.111Z",
+  "generated_at": "2026-07-13T10:39:50.196Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -10,7 +10,7 @@
   "total": 1000,
   "issue_counts": {
     "thin-manual-reason": 46,
-    "low-visual-confidence": 151,
+    "low-visual-confidence": 139,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74,
@@ -9906,20 +9906,13 @@
       "name": "Linear To Hilbert",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 575,
@@ -9976,20 +9969,13 @@
       "name": "Fractal Texturing",
       "primary_chapter": "systems.texture-media",
       "primary_chapter_title": "纹理、Cubemap、视频与外部媒体",
-      "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 579,
@@ -10200,20 +10186,13 @@
       "name": "Buffer pass bloom",
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/图像后处理/Bloom_Glow",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 592,
@@ -10312,18 +10291,12 @@
       "primary_chapter": "systems.shader-app-game-ui",
       "primary_chapter_title": "Shader 内应用、小游戏、GUI 与文字系统",
       "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
-      "visual_confidence": 0.71,
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "tutorial",
       "priority": 90,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        },
         {
           "code": "review-queue-runtime-risk",
           "severity": "P2",
@@ -10359,20 +10332,13 @@
       "name": "Fast edge detection",
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.65,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.65，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 600,
@@ -10443,19 +10409,13 @@
       "name": "Fidget Cube",
       "primary_chapter": "systems.texture-media",
       "primary_chapter_title": "纹理、Cubemap、视频与外部媒体",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
       "priority": 92,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
@@ -10485,19 +10445,12 @@
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
       "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 607,
@@ -10533,20 +10486,13 @@
       "name": "2015/12/12",
       "primary_chapter": "material.reflection-refraction-fresnel",
       "primary_chapter_title": "反射、折射、Fresnel 与玻璃/水/晶体",
-      "visual_category": "主分类/图像后处理/色彩校正_Tone Mapping",
-      "visual_confidence": 0.68,
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.68，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 610,
@@ -10688,18 +10634,12 @@
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
       "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "tutorial",
       "priority": 95,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        },
         {
           "code": "review-queue-runtime-risk",
           "severity": "P2",
@@ -10912,20 +10852,13 @@
       "name": "Photoshop blends",
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
-      "visual_category": "主分类/抽象与图案/万花筒_镜像",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "reference",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 629,
@@ -10933,20 +10866,13 @@
       "name": "Sphere - projection",
       "primary_chapter": "geometry.ray-setup-intersections",
       "primary_chapter_title": "相机射线与解析几何求交",
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 630,
@@ -11087,20 +11013,13 @@
       "name": "Bacterium",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.65,
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.65，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 640,
