@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:42:07.422Z",
+  "generated_at": "2026-07-13T10:45:59.551Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -11847,7 +11847,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -11887,21 +11887,6 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 12,
-            "reason": "主分类是复杂对象/场景"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
-          },
-          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
@@ -11920,6 +11905,21 @@
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [
@@ -46195,7 +46195,7 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览"
@@ -46230,29 +46230,29 @@
             "reason": "文本强调调色/颜色函数"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 12,
-            "reason": "主分类是复杂对象/场景"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
-          },
-          {
             "chapter": "systems.shader-app-game-ui",
             "score": 7,
             "reason": "UI/游戏 topic"
           },
           {
             "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
             "score": 12,
             "reason": "文本强调应用/UI/复刻"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 10,
+            "reason": "文本强调完整场景组织"
           },
           {
             "chapter": "composition.performance-codegolf",
@@ -96554,7 +96554,7 @@
         "给解析几何加阴影",
         "把表面坐标传给程序纹理"
       ],
-      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_category": "主分类/抽象与图案/几何阵列",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -98122,7 +98122,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "visual_category": "主分类/UI_游戏_教学/图标_界面",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/fBM_多层噪声",
@@ -102101,7 +102101,7 @@
         "实现一个简单 thickness map",
         "做一组皮肤/蜡/黏液材质对比"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -102114,6 +102114,26 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
+          },
           {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
@@ -102128,21 +102148,6 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 14,
             "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
           },
           {
             "chapter": "geometry.sdf-primitives-composition",
@@ -102165,14 +102170,9 @@
             "reason": "技术是多 pass/反馈/时间累积"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "文本强调半透明/SSS"
           }
         ],
         "manual_reasons": [
@@ -102526,7 +102526,7 @@
         "给解析几何加阴影",
         "把表面坐标传给程序纹理"
       ],
-      "visual_category": "主分类/图像后处理/Bloom_Glow",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -102571,6 +102571,21 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 12,
+            "reason": "文本强调应用/UI/复刻"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -102581,24 +102596,9 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
             "chapter": "geometry.ray-setup-intersections",
             "score": 4,
             "reason": "三维射线 topic"
-          },
-          {
-            "chapter": "geometry.ray-setup-intersections",
-            "score": 18,
-            "reason": "技术是解析几何求交"
           }
         ],
         "manual_reasons": [
@@ -107377,7 +107377,7 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/UI_游戏_教学/图标_界面",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -108983,7 +108983,7 @@
         "把单层 noise 叠成 fBM",
         "用噪声驱动颜色、法线或位移"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Hash_随机",
@@ -109025,19 +109025,9 @@
             "reason": "文本强调性能/短代码"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
           },
           {
             "chapter": "foundation.coordinates-color",
@@ -109048,6 +109038,16 @@
             "chapter": "material.postprocess-color",
             "score": 15,
             "reason": "技术是后处理"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           },
           {
             "chapter": "material.normals-shadows-ao",
@@ -111714,7 +111714,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/抽象与图案/发光抽象_霓虹",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -111846,7 +111846,7 @@
         "比较硬阴影和软阴影",
         "写一个 AO 近似"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/音视频与输入/鼠标",
@@ -111890,6 +111890,16 @@
             "reason": "文本强调 PBR/BRDF"
           },
           {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
+          },
+          {
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
@@ -111913,16 +111923,6 @@
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "输入类型 texture"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "geometry.ray-setup-intersections",
-            "score": 18,
-            "reason": "技术是解析几何求交"
           }
         ],
         "manual_reasons": [
@@ -113945,7 +113945,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/UI_游戏_教学/图标_界面",
+      "visual_category": "主分类/UI_游戏_教学/交互演示",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
@@ -119844,7 +119844,7 @@
         "给解析几何加阴影",
         "把表面坐标传给程序纹理"
       ],
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
+      "visual_category": "主分类/抽象与图案/几何阵列",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -119863,31 +119863,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
           {
             "chapter": "systems.multipass-feedback",
             "score": 10,
@@ -119914,9 +119889,34 @@
             "reason": "pass 数量 3"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
           },
           {
             "chapter": "systems.simulation-fluid-particles",
