@@ -23,17 +23,9 @@ deep_status: reviewed_visual_and_code_isosurface_sss_cubemap
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
-这是 Common + Cube A + Buffer A + Buffer B + Image 的复杂体数据 shader。Common 里先定义 128^3 voxel 的打包方式：三个 page，每个 page 占 cubemap 的两个 face，每个 face 用 8x8 个 128x128 切片。`vcubeFromLMN()` / `lmnFromVCube()` 负责 world/voxel/cubemap 之间转换。
-
-密度由 `fDensity()` 生成：当前启用的是 Mandelbulb distance estimation，`distanceEstimation()` 迭代 8 次，最后用 `smoothstep(0.1, -0.1, dRaw)` 转成体密度。Cube A 写两类数据：page 1 存密度，page 2 用 `march()` 从 voxel 朝光源积分，得到光穿透量 `lightAmount`。
-
-Buffer A 读取 keyboard：A 只看 SSS，S 禁用 SSS，D 显示法线，F 显示深度/blur mask。正常情况下它调用 `mainRender()`：相机自动绕物体运动或由鼠标控制，`hitSurface()` 在体盒中步进寻找 `density > D_SURF` 的等值面，再用二分细化命中点。命中后用 `getNormalInterp()` 求密度梯度法线，用 `getLightInterp()` 从 cubemap page 2 三线性采样光穿透量，最后混合 SSS 颜色、Schlick 反射和 Blinn specular。
-
-Buffer B 对 Buffer A 做竖向 blur；Image pass 再横向 blur，并根据 Buffer A alpha 中的 blur amount 混合清晰图和模糊图，形成简单景深/柔化。
-
-Pass 结构如下：
+这是 Common + Cube A + Buffer A + Buffer B + Image 的复杂体数据 shader。它的主线不是普通表面 raymarch，而是先把三维密度场和透光结果塞进 cubemap page，再在 Image/Buffer 中把等值面渲染成半透明材质。
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
@@ -43,11 +35,147 @@ Pass 结构如下：
 | Buffer A | buffer | `buffer_a.glsl` | 2:cubemap sky cubemap<br>1:keyboard `/presets/tex00.jpg`<br>0:cubemap Cube A | 0:4dXGR8 |
 | Buffer B | buffer | `buffer_b.glsl` | 0:buffer Buffer A | 0:XsXGR8 |
 
-### 教学拆解建议
+数据流可以拆成五层：
 
-- 专门验证 Cube A page 1/page 2 是否在本地 renderer 中正确更新。
-- 按 A/S/D/F 做一轮 debug 截图，补充到前端交互说明。
-- 把 cubemap voxel packing 和 SSS light penetration 作为独立知识条目拆出来。
+1. Common 定义体素空间。`BOX_MIN=-1`、`BOX_MAX=1`、`BOX_N=128` 形成 128^3 体素盒；`lmnFromWorldPos()` / `worldPosFromLMN()` 在世界空间和体素坐标之间转换。
+2. Common 定义 cubemap page atlas。每个 128^3 page 占 cubemap 的两个 face，每个 face 是 8x8 个 128x128 切片；`vcubeFromLMN(page,lmn)` 把 page + voxel 坐标转成 cubemap 采样方向，`lmnFromVCube()` 在 cubemap pass 中从 rayDir 反推 page 和 voxel。
+3. Cube A page 1 写密度。`fDensity()` 当前用 Mandelbulb distance estimation 生成连续密度，再写入 page 1 的 `.s` 通道。
+4. Cube A page 2 写光穿透。`doPage2()` 从每个 voxel 的世界位置朝 `LIGHT_POS` 走光线，沿途读 page 1 密度并累计吸收，最终把能到达该点的 `lightAmount` 写入 page 2。
+5. Buffer A 和 Image 做表面渲染与后处理。`hitSurface()` 沿相机 ray 在体盒中寻找 `density > D_SURF` 的等值面；命中后用密度梯度求法线，用 page 2 的 `lightAmount` 做 SSS 颜色混合，再叠加 Schlick 反射和 Blinn 高光。Buffer A 的 alpha 存 blur amount，Buffer B 竖向 blur，Image 横向 blur 并按 alpha 在清晰/模糊之间混合。
+
+这条路径说明本例和 `Voxel Cone Tracing` 的共同点是“把空间信息缓存成体素页”，差异是用途：`Voxel Cone Tracing` 用体素 mip 查询间接光和粗糙反射，本例用 density/light-penetration page 查询等值面 SSS。
+
+### 核心函数与带注释代码
+
+体数据打包是本例最值得先读懂的代码。`l` 是第几张 x 切片，`tmn` 决定这张切片落在 8x8 atlas 的哪个格子，`mn` 是切片内部 y/z 坐标；page 1/2/3 分别复用 cubemap 的 x/y/z 主轴，`l < 64` 和 `-fv` 用两个相反 face 装满 128 张切片。
+
+```glsl
+vec3 vcubeFromLMN(in int page, in vec3 lmn) {
+    // l 是 128 张 x-slice 中的第几张，tmn 是 8x8 atlas 格子坐标。
+    float l = mod(round(lmn.x), 128.0);
+    vec2 tmn = vec2(mod(l, 8.0), mod((l - mod(l, 8.0))/8.0, 8.0));
+
+    // mn 是当前 slice 内部的 y/z 像素坐标。
+    vec2 mn = mod(round(lmn.yz), 128.0);
+    vec2 fragCoord = 128.0*tmn + mn + 0.5;
+    vec2 p = fragCoord*(2.0/1024.0) - 1.0;
+
+    // 不同 page 选择不同 cubemap 主轴；正负两个 face 各存 64 张 slice。
+    vec3 fv = page == 1 ? vec3(1.0, p) :
+              page == 2 ? vec3(p.x, 1.0, p.y) :
+                          vec3(p, 1.0);
+    return l < 64.0 ? fv : -fv;
+}
+```
+
+密度函数当前不是直接 SDF，而是 Mandelbulb distance estimation 转成密度。`distanceEstimation()` 最多迭代 8 次，`r > 1.5` 提前退出；`smoothstep(0.1, -0.1, dRaw)` 把距离估计值映射成“外部低密度、内部高密度”的体数据。把这一段替换成球体、噪声云或 3D texture，后面的 SSS 管线仍然能工作。
+
+```glsl
+float fDensity(vec3 lmn, float time) {
+    // 体素坐标归一到 [-1, 1]^3，作为 Mandelbulb 的采样点。
+    vec3 uvw = (lmn - vec3(63.5))/63.5;
+
+    Power = 5.0;
+    ThetaShift = time - 1.5;
+    PhiShift = 0.5 * (time - 1.5);
+
+    float dRaw = distanceEstimation(uvw*1.3);
+
+    // dRaw 越小越靠近/进入形体；反向 smoothstep 把它转为 density。
+    return 0.01 + smoothstep(0.1, -0.1, dRaw);
+}
+```
+
+Cube A 的 page 2 是“光穿透缓存”。每个 voxel 从自身位置朝光源方向走，读 page 1 密度，把密度转成当前步的 alpha 吸收，再让 `lightAmount` 乘上剩余透射率。循环最多 150 步，并在透射率很低时提前退出。
+
+```glsl
+float march(vec3 p, vec3 nv) {
+    float lightAmount = 1.0;
+    boxClip(BOX_MIN, BOX_MAX, p, nv, tRange, didHitBox);
+
+    for (int i = 0; i < 150; i++) {
+        if (t > tRange.t || lightAmount < 1.0-QUIT_ALPHA_L) { break; }
+
+        vec3 lmn = lmnFromWorldPos(p + t*nv);
+        float density = getPage1(lmn).s;
+        float calpha = clamp(density * MAX_ALPHA_PER_UNIT_DIST * RAY_STEP_L, 0.0, 1.0);
+
+        // 越密的区域吸收越多，到达该 voxel 的光越少。
+        lightAmount *= 1.0 - calpha;
+        t += RAY_STEP_L;
+    }
+    return lightAmount;
+}
+```
+
+`getPage1()` 的初始化分支是 cubemap feedback 的关键：前三帧 page 2 不能依赖上帧 page 1 已经正确写好，所以直接调用 `doPage1(lmn)` 算密度；初始化后再从 Cube A 采样，避免每个 voxel 的透光计算重复跑 Mandelbulb。
+
+```glsl
+vec4 getPage1(vec3 lmn) {
+    return INITIALIZING ? doPage1(lmn)
+                        : texture(CUBE_SAMPLER, vcubeFromLMN(1, lmn));
+}
+```
+
+表面命中不是 SDF sphere tracing，而是固定步长穿过体盒，寻找密度第一次超过 `D_SURF=0.5` 的等值面。找到越界点后，用 4 次二分在“上一段低密度/当前高密度”之间细化，得到更稳定的表面位置。
+
+```glsl
+void hitSurface(vec3 p, vec3 nv, float time, vec2 fragCoord,
+                out float tHit, out bool didHit) {
+    boxClip(BOX_MIN, BOX_MAX, p, nv, tRange, didHitBox);
+    float t = tRange.s + min(tRange.t-tRange.s, RAY_STEP)*hash12(fragCoord);
+
+    for (int i = 0; i < 150; i++) {
+        vec3 lmn = lmnFromWorldPos(p + t*nv);
+        float density = DENSITY(lmn);
+
+        if (density > D_SURF) {
+            // 从跨过阈值的一小段里反复折半，修正固定步长造成的表面误差。
+            float substep = (max(tRange.s, t-RAY_STEP) - t) * 0.5;
+            for(int j=0; j<4; j++) { /* binary refinement */ }
+            tHit = t;
+            didHit = true;
+            return;
+        }
+        t += RAY_STEP;
+    }
+    didHit = false;
+}
+```
+
+命中后的光照分成三件事：`getNormalInterp()` 对密度差分求法线，`getLightInterp()` 手写 8 点三线性采样 page 2，`mainRender()` 用 `lightAmount` 在内外表面颜色之间混合，并把它乘到 SSS、specular 上。Schlick 反射被 clamp 到 0.025-0.125，说明反射只是湿润边缘的辅助项，不是玻璃主效果。
+
+```glsl
+float lightAmount = getLightInterp(cubeSampler, lmn);
+vec3 cSurfIn  = colormap(0.1*time);
+vec3 cSurfOut = mix(colormap(0.1*time+0.375), vec3(1.0), 0.5);
+vec3 cSurfMix = mix(cSurfIn, cSurfOut, lightAmount);
+
+// 先铺弱环境色，再把透光颜色、反射和高光依次叠到前景。
+color = vec4(0.1*cSurfOut, 1.0);
+color = blendOnto(lightAmount*vec4(cSurfMix, 1.0), color);
+color = blendOnto(valRefl*vec4(cRefl, 1.0), color);
+color = blendOnto(lightAmount*valSpecular*vec4(1.0), color);
+```
+
+Buffer A 读取 keyboard：A 只看 SSS，S 禁用 SSS，D 显示法线，F 显示深度/blur mask。这四个开关把复杂材质管线拆成可验证层，适合教学时依次截图。
+
+```glsl
+inputOnlySSS     = texelFetch(KEY_SAMPLER, ivec2(KEY_A,0), 0).x > 0.5;
+inputNoSSS       = texelFetch(KEY_SAMPLER, ivec2(KEY_S,0), 0).x > 0.5;
+inputDebugNormal = texelFetch(KEY_SAMPLER, ivec2(KEY_D,0), 0).x > 0.5;
+inputDebugDepth  = texelFetch(KEY_SAMPLER, ivec2(KEY_F,0), 0).x > 0.5;
+```
+
+最后的 blur 是屏幕空间后处理，但它的控制量来自主渲染 pass 的 alpha。`mainRender()` 返回 `vec4(finalColor, blurAmount)`，Buffer B 做竖向 blur，Image 再做横向 blur，并按 alpha 混合清晰图和模糊图。也就是说 alpha 在这里不是透明度，而是景深/柔化 mask。
+
+```glsl
+vec4 data = textureLod(IMAGE_SAMPLER, uv, 0.0);
+vec3 rgbBlur = blurH(BLUR_V_SAMPLER, uv);
+
+// data.a 越大，越偏向 separable blur 后的柔化结果。
+finalRGB = mix(data.rgb, rgbBlur, clamp(data.a, 0.05, 1.0));
+```
 
 ### 学习拆解与改写
 
