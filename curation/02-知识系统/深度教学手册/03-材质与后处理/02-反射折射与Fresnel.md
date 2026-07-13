@@ -41,6 +41,25 @@
 
 #975 DragonBall 适合当“透明材质起步练习”，但要明确星形和 glow 是屏幕空间伪装；#963 则适合当“真正讨论折射路径”的入门。两者放在一起读，能帮助区分“视觉看起来像玻璃”和“光路结构真的成立”。
 
+### 41 个条目的人工子路线
+
+这一章按“光线到底走到哪里”来排课：一次环境贴图、真实出入射、SDF 出口、状态机、屏幕水膜、内部体积、光谱色散和反射边界，学习价值完全不同。
+
+| 子路线 | 先读 | 再读 | 判断标准 |
+|---|---|---|---|
+| 环境贴图透明起步 | #975 DragonBall、#16 Playing marble | #285 Ray Marching Experiment n°35、#39 Perspex Web Lattice | 固定几何 + cubemap 反射/折射 + Fresnel/rim 就能成立，但不讨论真实厚度和多次内部反射。 |
+| Fresnel、TIR 与 Beer 基础光路 | #963 Reflect Refract TIR Fresnel RayT、#492 a study of glass | #936 simple refraction test、#704 Refractive Index、#932 A lonely diamond... | 显式处理 IOR、inside/outside、全内反射、内部路径长度和吸收，适合建立透明材质的物理骨架。 |
+| SDF 透明体出口追踪 | #290 IcePrimitives、#512 Refraction + post proc | #149 Spout、#239 prism liquid、#189 Refractive Polyhedron | 命中外表面后还要在介质内部继续 march 到出射面；重点是 entry/exit、出口法线、厚度和吸收。 |
+| 多层透明、液体容器与 ray tree | #607 Multiple Transparency、#454 Liquid in glass | #668 Crystal Drops、#609 2015/12/12、#676 Cosmic Marble | 需要记录当前介质、子光线、能量和反向合成；透明对象互相穿透时不能靠简单 alpha 排序。 |
+| 屏幕水膜、高度场与反馈折射 | #8 Heartfelt、#686 Rain Screen | #905 Water、#224 Displacement with Dispersion | 透明感来自 2D height/normal 对背景 UV 的扰动，或 feedback 位移场；没有真实三维水滴体积。 |
+| 体积晶体与内部密度 | #892 Creation Stone、#833 CURIOUS CRYSTAL | #663 Cloudy crystal、#402 marble | 外壳负责入射/出射和 Fresnel，内部密度场负责真正可看的内容；要分开读壳体、厚度和 volume march。 |
+| 光谱、薄膜与色散路径 | #321 Fast Thin-Film Interference、#459 Shuffle box | #269 Bidirectional Laser Tracer、#197 Fractured Orb | 颜色差异来自波长、膜厚、IOR 或路径采样，不应和普通 RGB shift 后期混为一谈。 |
+| 生物湿表面与解剖透明层 | #307 [SH18] The Eye | 可对照 #492 a study of glass、#16 Playing marble | 透明层服务于眼球结构：角膜折射、虹膜深度、湿润反射、眼睑遮挡和皮肤/血丝共同成立。 |
+| 反射边界、镜面空间与非透射案例 | #366 Raymarched Reflections、#193 Traced Tunnel | #207 Corridor Travel、#254 Protophore、#70 Let's self reflect、#856 Bubble Buckey Balls | 这组重点是反射射线、粗糙镜面、封闭反射空间或产品式镜面，不应误当成完整透明折射教材。 |
+| 抽象液态玻璃与薄壳幻觉 | #114 Abstract Glassy Field、#23 Rhodium liquid carbon | #464 Desire Crystal | 主要靠薄壳、接近度发光、强后期和镜头运动制造液态/玻璃联想；适合学风格化材质幻觉。 |
+
+边界判断：看起来像玻璃不等于真的追踪了透明光路；Fresnel 不是边缘高光；RGB 色偏不是光谱色散；屏幕水膜不是三维液体；反射-only 案例要作为镜面边界课而不是折射课来读。
+
 ## 导学路线
 
 ### 先读代表案例
