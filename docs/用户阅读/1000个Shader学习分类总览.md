@@ -1,6 +1,6 @@
 # 1000 个 Shader 学习分类总览
 
-生成时间：2026-07-13T09:18:07.666Z
+生成时间：2026-07-13T09:56:27.339Z
 
 这份文档是给人看的单文件学习分类一览。每个 shader 只出现一次，按“学习阶段 -> 学习章节 -> shader”组织；它比按热度排序的附录更适合检查分类是否合理。
 
@@ -453,7 +453,7 @@
 
 理解画面从“有形体”变成“可信且好看”的关键公式。
 
-### 法线、阴影、AO 与基础光照（15）
+### 法线、阴影、AO 与基础光照（14）
 
 掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。
 
@@ -467,7 +467,6 @@
 | 263 | Soft Shadow Variation | raymarch 软阴影算法对照 shader | 3/教程/95 | 抽象与图案/几何阵列 | 5 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsKcDD-Soft_Shadow_Variation.md) |
 | 310 | Basic Montecarlo | 渐进式 Monte Carlo/path tracing 教学... | 4/教程/94 | UI_游戏_教学/教程_技法图鉴 | 13 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsdGzl-Basic_Montecarlo.md) |
 | 407 | More spheres | 简单但完整的彩球 path tracer | 4/核心/91 | 图像后处理/模糊_景深_散景 | 8 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsX3DH-More_spheres.md) |
-| 426 | GLSL smallpt | GLSL 版 smallpt path tracer | 4/教程/95 | 自然与环境/水体/焦散_水光 | 11 | P2:视觉主分类低置信度；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sfGDB-GLSL_smallpt.md) |
 | 430 | Shiny sphere lights | 解析几何灯光 demo | 4/核心/91 | 抽象与图案/几何阵列 | 10 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltjGDd-Shiny_sphere_lights.md) |
 | 475 | stochastic path tracer v1 | 教学型随机路径追踪器 | 5/参考/94 | 材质与物体/建筑_城市_室内 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ddcRn-stochastic_path_tracer_v1.md) |
 | 620 | Raytraced Rolling Ball | 实时伪路径追踪走廊场景 | 5/参考/93 | 材质与物体/建筑_城市_室内 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/DstcWn-Raytraced_Rolling_Ball.md) |
@@ -523,28 +522,29 @@
 | 963 | Reflect Refract TIR Fresnel RayT | 透明玻璃材质的反射折射与菲涅耳教学案例 | 4/教程/96 | 材质与物体/玻璃_水晶_宝石 | 15 | P2:教程角色与难度冲突；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
 | 975 | DragonBall | 极简透明橙色球 SDF shader | 2/案例/86 | 材质与物体/玻璃_水晶_宝石 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mtd3DB-DragonBall_.md) |
 
-### PBR、BRDF、粗糙度与金属度（20）
+### PBR、BRDF、粗糙度与金属度（21）
 
 理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
 
 | 序号 | Shader | 中文副标题 | 难度/角色/优先级 | 视觉主类 | 技术标签 | 疑点 | 文档 |
 |---:|---|---|---|---|---:|---|---|
-| 36 | [SH17C] Physically Based Shading | 完整的 PBR 教学 shader/课件 | 3/教程/100 | UI_游戏_教学/教程_技法图鉴 | 15 | P2:人工分类理由偏薄；P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sSfzK-_SH17C_Physically_Based_Shading.md) |
+| 36 | [SH17C] Physically Based Shading | 完整的 PBR 教学 shader/课件 | 3/教程/100 | UI_游戏_教学/教程_技法图鉴 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sSfzK-_SH17C_Physically_Based_Shading.md) |
 | 174 | Old watch (IBL) | 多 pass 的 PBR 怀表静物 shader | 5/封顶/94 | 图像后处理/水彩_素描_风格化 | 11 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lscBW4-Old_watch_IBL_.md) |
-| 313 | Image Based PBR Material | Shadertoy 版 image based PBR 材质实验 | 5/参考/95 | UI_游戏_教学/小游戏 | 13 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ld3SRr-Image_Based_PBR_Material.md) |
+| 313 | Image Based PBR Material | Shadertoy 版 image based PBR 材质实验 | 5/参考/95 | UI_游戏_教学/小游戏 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ld3SRr-Image_Based_PBR_Material.md) |
 | 316 | Physically-based SDF | 极简 SDF 场景上的 PBR 管线示例 | 4/参考/95 | 材质与物体/金属_PBR 材质 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlKSDR-Physically-based_SDF.md) |
 | 339 | Cook-Torrance | Cook-Torrance 材质教学 ray tracer | 4/教程/93 | 材质与物体/建筑_城市_室内 | 12 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsXXDB-Cook-Torrance.md) |
 | 389 | Geomechanical | 工程化的距离场六边形柱阵 | 4/参考/91 | 材质与物体/机械_装置_显示设备 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdcXzn-Geomechanical.md) |
+| 426 | GLSL smallpt | GLSL 版 smallpt path tracer | 4/进阶/95 | UI_游戏_教学/教程_技法图鉴 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sfGDB-GLSL_smallpt.md) |
 | 477 | Path Tracer MIS (progressive) | 本地截图是黑屏，只显示画布边框和预览遮罩 | 5/参考/96 | UI_游戏_教学/教程_技法图鉴 | 15 | P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsXfz4-Path_Tracer_MIS_progressive_.md) |
 | 515 | Spectral Path Tracer Test | Shadertoy 上的光谱路径追踪实验 | 5/参考/97 | 材质与物体/玻璃_水晶_宝石 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4s3cRr-Spectral_Path_Tracer_Test.md) |
 | 550 | Fake glints | 伪 glints 材质 demo | 4/核心/92 | 抽象与图案/几何阵列 | 11 | P2:视觉主分类低置信度；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Md2Xzm-Fake_glints.md) |
 | 640 | Path tracing cornellbox with MIS | Cornell Box MIS 路径追踪 shader | 4/教程/96 | 材质与物体/建筑_城市_室内 | 11 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4lfcDr-Path_tracing_cornellbox_with_MIS.md) |
 | 656 | Path Tracing (Disney BSDF) | Disney BSDF 茶具 path tracing shader | 5/参考/97 | 材质与物体/建筑_城市_室内 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Dtl3WS-Path_Tracing_Disney_BSDF_.md) |
 | 700 | Pseudo Realtime Path Tracing | Pseudo Realtime Path Tracing 可作... | 5/参考/94 | 抽象与图案/平铺_Truchet_Voronoi | 14 | P2:视觉主分类低置信度；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ssycDR-Pseudo_Realtime_Path_Tracing.md) |
-| 714 | Veach 1997 Fig 9.4 | MIS 教学实验 shader | 5/教程/97 | 宇宙与科幻/行星_卫星 | 14 | P2:高优先级但运行能力受限；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsV3zV-Veach_1997_Fig_9.4.md) |
+| 714 | Veach 1997 Fig 9.4 | MIS 教学实验 shader | 5/参考/97 | UI_游戏_教学/教程_技法图鉴 | 14 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsV3zV-Veach_1997_Fig_9.4.md) |
 | 745 | PBR + IBL | 在 Shadertoy 中实现完整 PBR/image-bas... | 5/参考/98 | 材质与物体/金属_PBR 材质 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3tlBW7-PBR_IBL.md) |
 | 781 | Fractal Cave | Fractal Cave 是 iq 的分形洞穴 path tr... | 5/参考/94 | 自然与环境/地形/山脉_峡谷 | 14 | P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xtt3Wn-Fractal_Cave.md) |
-| 794 | Direct Light using MIS | 在 shader 内实现的直接光 MIS 教学 renderer | 5/教程/98 | UI_游戏_教学/教程_技法图鉴 | 12 | P2:教程角色与难度冲突；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sSXWt-Direct_Light_using_MIS.md) |
+| 794 | Direct Light using MIS | 在 shader 内实现的直接光 MIS 教学 renderer | 5/参考/98 | UI_游戏_教学/教程_技法图鉴 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sSXWt-Direct_Light_using_MIS.md) |
 | 829 | Simple path tracer | 教学型单 pass path tracer | 4/教程/96 | 材质与物体/建筑_城市_室内 | 13 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tl3z4-Simple_path_tracer.md) |
 | 937 | RiverScape | 水体峡湾 progressive path tracer | 5/参考/96 | 材质与物体/金属_PBR 材质 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/dlSGWD-RiverScape.md) |
 | 972 | Area lights | raymarched 场景中的面积光和 glossy refl... | 3/教程/92 | 材质与物体/金属_PBR 材质 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldfGWs-Area_lights.md) |

@@ -1,6 +1,6 @@
 # 1000 个 Shader 分类质量审计
 
-生成时间：2026-07-13T09:18:07.678Z
+生成时间：2026-07-13T09:56:27.352Z
 
 ## 结论
 
@@ -8,9 +8,9 @@
 
 - 总数：1000
 - 学习分类记录：1000
-- 当前命中审计疑点：488
+- 当前命中审计疑点：485
 - P1：0
-- P2：296
+- P2：293
 - P3：192
 
 ## 当前最需要做的事
@@ -25,12 +25,12 @@
 
 | 疑点 | 数量 |
 |---|---:|
-| low-visual-confidence | 243 |
+| low-visual-confidence | 242 |
 | technique-overload | 144 |
 | high-priority-runtime-risk | 74 |
-| learning-visual-hard-mismatch | 53 |
-| thin-manual-reason | 49 |
-| tutorial-too-hard | 41 |
+| thin-manual-reason | 48 |
+| learning-visual-hard-mismatch | 48 |
+| tutorial-too-hard | 38 |
 | review-queue-runtime-risk | 31 |
 
 ## 章节宽度
@@ -46,9 +46,9 @@
 | 程序几何：射线、SDF、高度场、体素与空间折叠 | 空间重复、镜像、折叠与分形距离估计 | 92 | 需要按技术簇继续拆读法和代表案例。 |
 | 程序几何：射线、SDF、高度场、体素与空间折叠 | 高度场追踪：海面、地形与单值表面 | 5 | 数量可控，重点看疑点样本。 |
 | 程序几何：射线、SDF、高度场、体素与空间折叠 | 体素、网格遍历与离散空间 | 28 | 数量可控，重点看疑点样本。 |
-| 材质与画面可信度：光照、透明、PBR 与后处理 | 法线、阴影、AO 与基础光照 | 15 | 数量可控，重点看疑点样本。 |
+| 材质与画面可信度：光照、透明、PBR 与后处理 | 法线、阴影、AO 与基础光照 | 14 | 数量可控，重点看疑点样本。 |
 | 材质与画面可信度：光照、透明、PBR 与后处理 | 反射、折射、Fresnel 与玻璃/水/晶体 | 41 | 数量可控，重点看疑点样本。 |
-| 材质与画面可信度：光照、透明、PBR 与后处理 | PBR、BRDF、粗糙度与金属度 | 20 | 数量可控，重点看疑点样本。 |
+| 材质与画面可信度：光照、透明、PBR 与后处理 | PBR、BRDF、粗糙度与金属度 | 21 | 数量可控，重点看疑点样本。 |
 | 材质与画面可信度：光照、透明、PBR 与后处理 | 半透明、次表面散射与有机材质 | 16 | 数量可控，重点看疑点样本。 |
 | 材质与画面可信度：光照、透明、PBR 与后处理 | Bloom、景深、运动模糊、色调映射与风格化后期 | 46 | 需要按技术簇继续拆读法和代表案例。 |
 | 自然与能量现象：水、地形、云、火焰、宇宙 | 水体与海面 | 37 | 数量可控，重点看疑点样本。 |
@@ -70,12 +70,9 @@
 
 | 序号 | Shader | 当前学习章节 | 视觉主类 | 难度/角色/优先级 | 疑点 | 文档 |
 |---:|---|---|---|---|---|---|
-| 714 | Veach 1997 Fig 9.4 | PBR、BRDF、粗糙度与金属度 | 宇宙与科幻/行星_卫星 | 5/教程/97 | P2:高优先级但运行能力受限；P2:教程角色与难度冲突；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsV3zV-Veach_1997_Fig_9.4.md) |
 | 498 | Ishigami Kouko | 大型场景组织、材质 ID、模块化与镜头 | 图像后处理/水彩_素描_风格化 | 5/封顶/95 | P2:高优先级但运行能力受限；P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lcV3Dt-Ishigami_Kouko.md) |
 | 95 | Meta CRT | 大型场景组织、材质 ID、模块化与镜头 | 材质与物体/机械_装置_显示设备 | 5/封顶/92 | P2:人工分类理由偏薄；P2:高优先级但运行能力受限；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dlyWX-Meta_CRT.md) |
-| 36 | [SH17C] Physically Based Shading | PBR、BRDF、粗糙度与金属度 | UI_游戏_教学/教程_技法图鉴 | 3/教程/100 | P2:人工分类理由偏薄；P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sSfzK-_SH17C_Physically_Based_Shading.md) |
 | 658 | Volumetric Raymarching Sample | 云、雾、烟与体积积分 | 抽象与图案/噪声纹理 | 4/教程/94 | P2:视觉主分类低置信度；P2:教程角色与难度冲突；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tsScDG-Volumetric_Raymarching_Sample.md) |
-| 477 | Path Tracer MIS (progressive) | PBR、BRDF、粗糙度与金属度 | UI_游戏_教学/教程_技法图鉴 | 5/参考/96 | P2:仍在质量队列中；P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsXfz4-Path_Tracer_MIS_progressive_.md) |
 | 624 | Castaway | 水体与海面 | UI_游戏_教学/小游戏 | 5/参考/95 | P2:高优先级但运行能力受限；P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wt3XDj-Castaway.md) |
 | 700 | Pseudo Realtime Path Tracing | PBR、BRDF、粗糙度与金属度 | 抽象与图案/平铺_Truchet_Voronoi | 5/参考/94 | P2:视觉主分类低置信度；P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ssycDR-Pseudo_Realtime_Path_Tracing.md) |
 | 296 | Copper / Flesh | 纹理、Cubemap、视频与外部媒体 | 抽象与图案/噪声纹理 | 5/进阶/92 | P2:视觉主分类低置信度；P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WljSWz-Copper_Flesh.md) |
@@ -83,7 +80,6 @@
 | 912 | Volumetric cloud | 云、雾、烟与体积积分 | 自然与环境/天空与大气/云层_云海 | 4/教程/96 | P3:视觉主分类低置信度；P2:高优先级但运行能力受限；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ldGRf-Volumetric_cloud.md) |
 | 458 | SmoothLife(L) | 流体、粒子、反应扩散与元胞自动机 | 生物与角色/细胞_血管_有机结构 | 4/教程/95 | P2:高优先级但运行能力受限；P2:教程角色与难度冲突；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtdSDn-SmoothLife_L_.md) |
 | 877 | Wax (fake subsurface) | 半透明、次表面散射与有机材质 | 材质与物体/蜡质_皮肤_次表面散射 | 4/教程/94 | P2:高优先级但运行能力受限；P2:教程角色与难度冲突；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lslXRj-Wax_fake_subsurface_.md) |
-| 794 | Direct Light using MIS | PBR、BRDF、粗糙度与金属度 | UI_游戏_教学/教程_技法图鉴 | 5/教程/98 | P2:教程角色与难度冲突；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sSXWt-Direct_Light_using_MIS.md) |
 | 359 | Super Shader GUI 98 | Shader 内应用、小游戏、GUI 与文字系统 | 图像后处理/像素_ASCII_低保真 | 5/参考/96 | P2:视觉主分类低置信度；P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xs2cR1-Super_Shader_GUI_98.md) |
 | 923 | Towers of Life | 流体、粒子、反应扩散与元胞自动机 | UI_游戏_教学/小游戏 | 5/教程/96 | P2:高优先级但运行能力受限；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsXfRH-Towers_of_Life.md) |
 | 155 | Ladybug | 大型场景组织、材质 ID、模块化与镜头 | 图像后处理/模糊_景深_散景 | 5/封顶/94 | P2:视觉主分类低置信度；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tByz3-Ladybug.md) |
@@ -95,7 +91,6 @@
 | 484 | tardigrade | SDF 基元、布尔组合与 Raymarching | 图像后处理/模糊_景深_散景 | 5/参考/92 | P2:视觉主分类低置信度；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldcyW4-tardigrade.md) |
 | 678 | Piano | 大型场景组织、材质 ID、模块化与镜头 | 抽象与图案/几何阵列 | 5/参考/91 | P2:视觉主分类低置信度；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldl3zN-Piano.md) |
 | 949 | My First Shader Sound | 音频、鼠标、键盘与交互控制 | 抽象与图案/平铺_Truchet_Voronoi | 4/教程/96 | P2:视觉主分类低置信度；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MtGSWc-My_First_Shader_Sound.md) |
-| 426 | GLSL smallpt | 法线、阴影、AO 与基础光照 | 自然与环境/水体/焦散_水光 | 4/教程/95 | P2:视觉主分类低置信度；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sfGDB-GLSL_smallpt.md) |
 | 756 | Quadratic Bezier - distance | SDF 基元、布尔组合与 Raymarching | 抽象与图案/噪声纹理 | 4/教程/95 | P2:视觉主分类低置信度；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldj3Wh-Quadratic_Bezier_-_distance.md) |
 | 428 | Analytic Normals 3D | Hash、随机、噪声与 fBM | 图像后处理/像素_ASCII_低保真 | 4/教程/94 | P2:视觉主分类低置信度；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XttSz2-Analytic_Normals_3D.md) |
 | 633 | Single Scattering | 云、雾、烟与体积积分 | 材质与物体/金属_PBR 材质 | 4/教程/94 | P2:教程角色与难度冲突；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltj3zW-Single_Scattering.md) |
@@ -123,11 +118,13 @@
 | 997 | Path Tracing (Disney BRDF) | PBR、BRDF、粗糙度与金属度 | 材质与物体/金属_PBR 材质 | 5/参考/98 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/cll3R4-Path_Tracing_Disney_BRDF_.md) |
 | 515 | Spectral Path Tracer Test | PBR、BRDF、粗糙度与金属度 | 材质与物体/玻璃_水晶_宝石 | 5/参考/97 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4s3cRr-Spectral_Path_Tracer_Test.md) |
 | 656 | Path Tracing (Disney BSDF) | PBR、BRDF、粗糙度与金属度 | 材质与物体/建筑_城市_室内 | 5/参考/97 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Dtl3WS-Path_Tracing_Disney_BSDF_.md) |
+| 714 | Veach 1997 Fig 9.4 | PBR、BRDF、粗糙度与金属度 | UI_游戏_教学/教程_技法图鉴 | 5/参考/97 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsV3zV-Veach_1997_Fig_9.4.md) |
 | 837 | Voxel Cone Tracing | 体素、网格遍历与离散空间 | 材质与物体/建筑_城市_室内 | 5/参考/97 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WdlyWs-Voxel_Cone_Tracing.md) |
 | 917 | 3D Water Box | 流体、粒子、反应扩散与元胞自动机 | 材质与物体/液体_黏液_凝胶 | 5/参考/97 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/dscfRf-3D_Water_Box.md) |
 | 144 | Quake / Introduction | 复刻、致敬、完整 demo 与工程案例 | UI_游戏_教学/小游戏 | 5/封顶/96 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsKfWd-Quake_Introduction.md) |
 | 240 | Kerr Newman Black Hole | 星空、星云、行星与宇宙尺度 | 宇宙与科幻/星空_星系 | 5/封顶/96 | P3:视觉主分类低置信度；P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wXdfzj-Kerr_Newman_Black_Hole.md) |
 | 421 | Radiance Cascades | 多 Pass 管线、反馈 Buffer 与时间累积 | 图像后处理/水彩_素描_风格化 | 5/参考/96 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/mtlBzX-Radiance_Cascades.md) |
+| 477 | Path Tracer MIS (progressive) | PBR、BRDF、粗糙度与金属度 | UI_游戏_教学/教程_技法图鉴 | 5/参考/96 | P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsXfz4-Path_Tracer_MIS_progressive_.md) |
 | 595 | Elephant | 大型场景组织、材质 ID、模块化与镜头 | 生物与角色/动物_怪物 | 5/封顶/96 | P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dKGWm-Elephant.md) |
 | 621 | Anisotropic surface reconstruct | 流体、粒子、反应扩散与元胞自动机 | 材质与物体/液体_黏液_凝胶 | 5/参考/96 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/csdfD2-Anisotropic_surface_reconstruct.md) |
 | 811 | Space Glider 2020 VR | 大型场景组织、材质 ID、模块化与镜头 | 自然与环境/天空与大气/大气散射 | 5/封顶/96 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdGfDG-Space_Glider_2020_VR.md) |
@@ -177,6 +174,7 @@
 | 422 | Subsurface lattice | 半透明、次表面散射与有机材质 | 材质与物体/蜡质_皮肤_次表面散射 | 4/核心/91 | P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wljSz1-Subsurface_lattice.md) |
 | 931 | Aurora Explorer [re] | Shader 内应用、小游戏、GUI 与文字系统 | UI_游戏_教学/交互演示 | 4/进阶/91 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dtSzX-Aurora_Explorer_re_.md) |
 | 983 | anime water splash FX | 水体与海面 | 自然与环境/水体/海面_海浪 | 4/核心/91 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wldcW2-anime_water_splash_FX.md) |
+| 36 | [SH17C] Physically Based Shading | PBR、BRDF、粗糙度与金属度 | UI_游戏_教学/教程_技法图鉴 | 3/教程/100 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sSfzK-_SH17C_Physically_Based_Shading.md) |
 | 193 | Traced Tunnel | 反射、折射、Fresnel 与玻璃/水/晶体 | 图像后处理/模糊_景深_散景 | 4/进阶/90 | P2:视觉主分类低置信度；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tdjfDR-Traced_Tunnel.md) |
 | 222 | Robin | SDF 基元、布尔组合与 Raymarching | UI_游戏_教学/图标_界面 | 4/核心/90 | P2:视觉主分类低置信度；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tl3RM-Robin_.md) |
 | 312 | Neptune Racing | 地形、山谷、沙漠与自然场景 | 宇宙与科幻/行星_卫星 | 4/核心/90 | P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtX3Rr-Neptune_Racing.md) |
@@ -201,7 +199,6 @@
 | 942 | Reservoir sampling | 多 Pass 管线、反馈 Buffer 与时间累积 | 图像后处理/像素_ASCII_低保真 | 5/参考/96 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/stVfWc-Reservoir_sampling.md) |
 | 215 | Multistep Fluid Simulation | 流体、粒子、反应扩散与元胞自动机 | 抽象与图案/发光抽象_霓虹 | 5/进阶/95 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdSczK-Multistep_Fluid_Simulation.md) |
 | 255 | [SH17B] Pixel Shader Dungeon | Shader 内应用、小游戏、GUI 与文字系统 | UI_游戏_教学/小游戏 | 5/封顶/95 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) |
-| 313 | Image Based PBR Material | PBR、BRDF、粗糙度与金属度 | UI_游戏_教学/小游戏 | 5/参考/95 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ld3SRr-Image_Based_PBR_Material.md) |
 | 398 | [SH16C] Contra | Shader 内应用、小游戏、GUI 与文字系统 | 材质与物体/机械_装置_显示设备 | 5/封顶/95 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XltGDr-_SH16C_Contra.md) |
 | 760 | Music - Always With Me | 音频、鼠标、键盘与交互控制 | 图像后处理/水彩_素描_风格化 | 5/参考/95 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/t3cfWf-Music_-_Always_With_Me.md) |
 | 773 | grass field with blades | 地形、山谷、沙漠与自然场景 | 生物与角色/细胞_血管_有机结构 | 5/参考/95 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/dd2cWh-grass_field_with_blades.md) |
@@ -250,6 +247,9 @@
 | 834 | UV Mapping Truchet Tiles | SDF 基元、布尔组合与 Raymarching | 材质与物体/布料_织物_软体 | 4/教程/94 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/NddGzH-UV_Mapping_Truchet_Tiles.md) |
 | 859 | Eroded Terrain Noise | 地形、山谷、沙漠与自然场景 | 自然与环境/地形/山脉_峡谷 | 4/教程/94 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MtGcWh-Eroded_Terrain_Noise.md) |
 | 18 | Elevated | 地形、山谷、沙漠与自然场景 | 自然与环境/地形/山脉_峡谷 | 4/核心/93 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdX3Rr-Elevated.md) |
+| 129 | sound - acid jam | 音频、鼠标、键盘与交互控制 | UI_游戏_教学/图标_界面 | 4/核心/93 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldfSW2-sound_-_acid_jam.md) |
+| 339 | Cook-Torrance | PBR、BRDF、粗糙度与金属度 | 材质与物体/建筑_城市_室内 | 4/教程/93 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsXXDB-Cook-Torrance.md) |
+| 363 | Filtering procedurals | 纹理、Cubemap、视频与外部媒体 | 图像后处理/像素_ASCII_低保真 | 4/参考/93 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdjGR1-Filtering_procedurals.md) |
 
 ## 执行规则
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T09:18:07.680Z",
+  "generated_at": "2026-07-13T09:56:27.354Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -9,13 +9,13 @@
   },
   "total": 1000,
   "issue_counts": {
-    "thin-manual-reason": 49,
-    "low-visual-confidence": 243,
+    "thin-manual-reason": 48,
+    "low-visual-confidence": 242,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74,
-    "learning-visual-hard-mismatch": 53,
-    "tutorial-too-hard": 41
+    "learning-visual-hard-mismatch": 48,
+    "tutorial-too-hard": 38
   },
   "records": [
     {
@@ -788,12 +788,6 @@
       "preview_capability": "visual-only",
       "issues": [
         {
-          "code": "thin-manual-reason",
-          "severity": "P2",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        },
-        {
           "code": "high-priority-runtime-risk",
           "severity": "P2",
           "title": "高优先级但运行能力受限",
@@ -804,12 +798,6 @@
           "severity": "P3",
           "title": "技术标签过载",
           "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "PBR 章节通常应落在材质物体或光照材质视觉类。 当前视觉主类：主分类/UI_游戏_教学/教程_技法图鉴"
         }
       ]
     },
@@ -3335,7 +3323,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "PBR 章节通常应落在材质物体或光照材质视觉类。 当前视觉主类：主分类/图像后处理/水彩_素描_风格化"
+          "detail": "PBR 章节通常应落在材质物体、光照材质或教学技法视觉类。 当前视觉主类：主分类/图像后处理/水彩_素描_风格化"
         }
       ]
     },
@@ -5810,14 +5798,7 @@
       "role": "reference",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "PBR 章节通常应落在材质物体或光照材质视觉类。 当前视觉主类：主分类/UI_游戏_教学/小游戏"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 314,
@@ -7822,28 +7803,15 @@
       "sequence": 426,
       "id": "4sfGDB",
       "name": "GLSL smallpt",
-      "primary_chapter": "material.normals-shadows-ao",
-      "primary_chapter_title": "法线、阴影、AO 与基础光照",
-      "visual_category": "主分类/自然与环境/水体/焦散_水光",
-      "visual_confidence": 0.71,
+      "primary_chapter": "material.pbr-brdf",
+      "primary_chapter_title": "PBR、BRDF、粗糙度与金属度",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 427,
@@ -8815,12 +8783,6 @@
           "severity": "P3",
           "title": "技术标签过载",
           "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "PBR 章节通常应落在材质物体或光照材质视觉类。 当前视觉主类：主分类/UI_游戏_教学/教程_技法图鉴"
         }
       ]
     },
@@ -10169,7 +10131,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "PBR 章节通常应落在材质物体或光照材质视觉类。 当前视觉主类：主分类/抽象与图案/几何阵列"
+          "detail": "PBR 章节通常应落在材质物体、光照材质或教学技法视觉类。 当前视觉主类：主分类/抽象与图案/几何阵列"
         }
       ]
     },
@@ -12929,7 +12891,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "PBR 章节通常应落在材质物体或光照材质视觉类。 当前视觉主类：主分类/抽象与图案/平铺_Truchet_Voronoi"
+          "detail": "PBR 章节通常应落在材质物体、光照材质或教学技法视觉类。 当前视觉主类：主分类/抽象与图案/平铺_Truchet_Voronoi"
         }
       ]
     },
@@ -13202,10 +13164,10 @@
       "name": "Veach 1997 Fig 9.4",
       "primary_chapter": "material.pbr-brdf",
       "primary_chapter_title": "PBR、BRDF、粗糙度与金属度",
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "visual_confidence": 0.95,
       "difficulty": 5,
-      "role": "tutorial",
+      "role": "reference",
       "priority": 97,
       "preview_capability": "visual-only",
       "issues": [
@@ -13216,22 +13178,10 @@
           "detail": "优先级 97，预览能力为 visual-only，教学入口需要写清运行边界。"
         },
         {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 5，需要确认是教程入口还是进阶课件。"
-        },
-        {
           "code": "technique-overload",
           "severity": "P3",
           "title": "技术标签过载",
           "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "PBR 章节通常应落在材质物体或光照材质视觉类。 当前视觉主类：主分类/宇宙与科幻/行星_卫星"
         }
       ]
     },
@@ -14436,7 +14386,7 @@
           "code": "learning-visual-hard-mismatch",
           "severity": "P2",
           "title": "学习主类与视觉主类需要复核",
-          "detail": "PBR 章节通常应落在材质物体或光照材质视觉类。 当前视觉主类：主分类/自然与环境/地形/山脉_峡谷"
+          "detail": "PBR 章节通常应落在材质物体、光照材质或教学技法视觉类。 当前视觉主类：主分类/自然与环境/地形/山脉_峡谷"
         }
       ]
     },
@@ -14672,23 +14622,10 @@
       "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "visual_confidence": 0.95,
       "difficulty": 5,
-      "role": "tutorial",
+      "role": "reference",
       "priority": 98,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 5，需要确认是教程入口还是进阶课件。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "PBR 章节通常应落在材质物体或光照材质视觉类。 当前视觉主类：主分类/UI_游戏_教学/教程_技法图鉴"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 795,

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T08:07:35.039Z",
+  "generated_at": "2026-07-13T09:55:51.874Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
   "node_count": 124,
   "counts": {
@@ -16,11 +16,11 @@
       "visual.abstract-pattern.simulation-field": 10,
       "visual.abstract-pattern.tiling-voronoi": 19,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 151,
+      "visual.cosmic-sci-fi": 150,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
       "visual.cosmic-sci-fi.energy-laser-plasma": 82,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 33,
+      "visual.cosmic-sci-fi.planet-moon": 32,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 12,
       "visual.material-object": 235,
@@ -31,7 +31,7 @@
       "visual.material-object.mechanical-device": 57,
       "visual.material-object.metal-pbr": 31,
       "visual.material-object.wax-skin-sss": 20,
-      "visual.nature": 167,
+      "visual.nature": 166,
       "visual.nature.fire-smoke": 7,
       "visual.nature.sky-atmosphere": 55,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
@@ -47,8 +47,7 @@
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 39,
-      "visual.nature.water.caustics": 1,
+      "visual.nature.water": 38,
       "visual.nature.water.ocean-sea": 35,
       "visual.nature.water.river-lake": 3,
       "visual.organic-character": 76,
@@ -63,12 +62,12 @@
       "visual.postprocess-media.crt-vhs-glitch": 3,
       "visual.postprocess-media.pixel-ascii-lofi": 17,
       "visual.postprocess-media.watercolor-sketch-stylization": 41,
-      "visual.ui-game-education": 102,
+      "visual.ui-game-education": 104,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
       "visual.ui-game-education.icon-interface": 8,
       "visual.ui-game-education.interaction-demo": 3,
-      "visual.ui-game-education.tutorial-reference": 34
+      "visual.ui-game-education.tutorial-reference": 36
     },
     "all_paths": {
       "technique": 9455,
@@ -138,11 +137,11 @@
       "visual.abstract-pattern.simulation-field": 10,
       "visual.abstract-pattern.tiling-voronoi": 19,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 151,
+      "visual.cosmic-sci-fi": 150,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
       "visual.cosmic-sci-fi.energy-laser-plasma": 82,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 33,
+      "visual.cosmic-sci-fi.planet-moon": 32,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 12,
       "visual.material-object": 235,
@@ -153,7 +152,7 @@
       "visual.material-object.mechanical-device": 57,
       "visual.material-object.metal-pbr": 31,
       "visual.material-object.wax-skin-sss": 20,
-      "visual.nature": 167,
+      "visual.nature": 166,
       "visual.nature.fire-smoke": 7,
       "visual.nature.sky-atmosphere": 55,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
@@ -169,8 +168,7 @@
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 39,
-      "visual.nature.water.caustics": 1,
+      "visual.nature.water": 38,
       "visual.nature.water.ocean-sea": 35,
       "visual.nature.water.river-lake": 3,
       "visual.organic-character": 76,
@@ -185,12 +183,12 @@
       "visual.postprocess-media.crt-vhs-glitch": 3,
       "visual.postprocess-media.pixel-ascii-lofi": 17,
       "visual.postprocess-media.watercolor-sketch-stylization": 41,
-      "visual.ui-game-education": 102,
+      "visual.ui-game-education": 104,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
       "visual.ui-game-education.icon-interface": 8,
       "visual.ui-game-education.interaction-demo": 3,
-      "visual.ui-game-education.tutorial-reference": 34
+      "visual.ui-game-education.tutorial-reference": 36
     }
   },
   "nodes": [
@@ -226,8 +224,8 @@
         "visual.nature.fire-smoke",
         "visual.nature.vegetation"
       ],
-      "primary_visual_count": 167,
-      "all_path_count": 167
+      "primary_visual_count": 166,
+      "all_path_count": 166
     },
     {
       "id": "water",
@@ -243,8 +241,8 @@
         "visual.nature.water.rain-droplets",
         "visual.nature.water.caustics"
       ],
-      "primary_visual_count": 39,
-      "all_path_count": 39
+      "primary_visual_count": 38,
+      "all_path_count": 38
     },
     {
       "id": "ocean-sea",
@@ -298,8 +296,8 @@
       "depth": 3,
       "parent_path": "visual.nature.water",
       "children": [],
-      "primary_visual_count": 1,
-      "all_path_count": 1
+      "primary_visual_count": 0,
+      "all_path_count": 0
     },
     {
       "id": "terrain",
@@ -507,8 +505,8 @@
         "visual.cosmic-sci-fi.spacecraft-structure",
         "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
-      "primary_visual_count": 151,
-      "all_path_count": 151
+      "primary_visual_count": 150,
+      "all_path_count": 150
     },
     {
       "id": "stars-galaxy",
@@ -540,8 +538,8 @@
       "depth": 2,
       "parent_path": "visual.cosmic-sci-fi",
       "children": [],
-      "primary_visual_count": 33,
-      "all_path_count": 33
+      "primary_visual_count": 32,
+      "all_path_count": 32
     },
     {
       "id": "black-hole-gravity",
@@ -950,8 +948,8 @@
         "visual.ui-game-education.interaction-demo",
         "visual.ui-game-education.tutorial-reference"
       ],
-      "primary_visual_count": 102,
-      "all_path_count": 102
+      "primary_visual_count": 104,
+      "all_path_count": 104
     },
     {
       "id": "font-text",
@@ -1005,8 +1003,8 @@
       "depth": 2,
       "parent_path": "visual.ui-game-education",
       "children": [],
-      "primary_visual_count": 34,
-      "all_path_count": 34
+      "primary_visual_count": 36,
+      "all_path_count": 36
     },
     {
       "id": "technique",

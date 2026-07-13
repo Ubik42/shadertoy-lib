@@ -429,7 +429,7 @@
 | 423 | Light Propagation Volume / Shadertoy 版 32^3 Light Propagat... | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 96 | [doc](../../01-深读源文档/逐篇分析/XdtSRn-Light_Propagation_Volume.md) |
 | 424 | Heart - 2D / 极简 2D 心形公式 shader | 2D 形状函数、mask 与抗锯齿 | 1 | tutorial | 88 | [doc](../../01-深读源文档/逐篇分析/XsfGRn-Heart_-_2D.md) |
 | 425 | enlightened dark cloud / 解析薄层散射实验 | 半透明、次表面散射与有机材质 | 3 | tutorial | 91 | [doc](../../01-深读源文档/逐篇分析/4slGWM-enlightened_dark_cloud.md) |
-| 426 | GLSL smallpt / GLSL 版 smallpt path tracer | 法线、阴影、AO 与基础光照 | 4 | tutorial | 95 | [doc](../../01-深读源文档/逐篇分析/4sfGDB-GLSL_smallpt.md) |
+| 426 | GLSL smallpt / GLSL 版 smallpt path tracer | PBR、BRDF、粗糙度与金属度 | 4 | advanced | 95 | [doc](../../01-深读源文档/逐篇分析/4sfGDB-GLSL_smallpt.md) |
 | 427 | Motion Blur Visualization / 极简 motion blur 教学 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | tutorial | 92 | [doc](../../01-深读源文档/逐篇分析/XdXXz4-Motion_Blur_Visualization.md) |
 | 428 | Analytic Normals 3D / 3D value noise 解析法线教学 shader | Hash、随机、噪声与 fBM | 4 | tutorial | 94 | [doc](../../01-深读源文档/逐篇分析/XttSz2-Analytic_Normals_3D.md) |
 | 429 | Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 92 | [doc](../../01-深读源文档/逐篇分析/ldscWH-Smooth_Noise_Contours.md) |
@@ -717,7 +717,7 @@
 | 711 | 2D Vector Field Flow / 矢量场/速度场可视化工具 | 读 ShaderToy 工程、拆函数与调试 | 2 | tutorial | 91 | [doc](../../01-深读源文档/逐篇分析/4s23DG-2D_Vector_Field_Flow.md) |
 | 712 | Repelling / 解析球体渲染和简易碰撞排斥案例 | 相机射线与解析几何求交 | 3 | core | 91 | [doc](../../01-深读源文档/逐篇分析/XdjXWK-Repelling.md) |
 | 713 | Fractal Explorer / 交互式分形空间漫游器 | 空间重复、镜像、折叠与分形距离估计 | 5 | reference | 92 | [doc](../../01-深读源文档/逐篇分析/4s3GW2-Fractal_Explorer.md) |
-| 714 | Veach 1997 Fig 9.4 / MIS 教学实验 shader | PBR、BRDF、粗糙度与金属度 | 5 | tutorial | 97 | [doc](../../01-深读源文档/逐篇分析/lsV3zV-Veach_1997_Fig_9.4.md) |
+| 714 | Veach 1997 Fig 9.4 / MIS 教学实验 shader | PBR、BRDF、粗糙度与金属度 | 5 | reference | 97 | [doc](../../01-深读源文档/逐篇分析/lsV3zV-Veach_1997_Fig_9.4.md) |
 | 715 | Foamy water / 低成本 2D 水面泡沫纹理 | 水体与海面 | 2 | tutorial | 89 | [doc](../../01-深读源文档/逐篇分析/llcXW7-Foamy_water.md) |
 | 716 | Paper scroll / 纸片剪贴风 2D 视差插画 shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | case-study | 88 | [doc](../../01-深读源文档/逐篇分析/WtjGRc-Paper_scroll.md) |
 | 717 | Volumetric 3D fluid / 用 cubemap 保存 128^3 体素场的 3D 流体模拟... | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 95 | [doc](../../01-深读源文档/逐篇分析/wlG3RW-Volumetric_3D_fluid.md) |
@@ -797,7 +797,7 @@
 | 791 | Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本 | Hash、随机、噪声与 fBM | 4 | core | 94 | [doc](../../01-深读源文档/逐篇分析/mlsSWH-Visualizing_Curl_Noise.md) |
 | 792 | Aurora [399 chars] / 极短 volumetric godray 参考 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 2 | case-study | 88 | [doc](../../01-深读源文档/逐篇分析/M3dSzs-Aurora_399_chars_.md) |
 | 793 | Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin... | 体素、网格遍历与离散空间 | 3 | tutorial | 93 | [doc](../../01-深读源文档/逐篇分析/7ds3zB-Sphere_of_cubes.md) |
-| 794 | Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer | PBR、BRDF、粗糙度与金属度 | 5 | tutorial | 98 | [doc](../../01-深读源文档/逐篇分析/4sSXWt-Direct_Light_using_MIS.md) |
+| 794 | Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer | PBR、BRDF、粗糙度与金属度 | 5 | reference | 98 | [doc](../../01-深读源文档/逐篇分析/4sSXWt-Direct_Light_using_MIS.md) |
 | 795 | kali-traps d / 以 Kali-set surface trap 为主体的体积穿行样本 | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 90 | [doc](../../01-深读源文档/逐篇分析/4lX3RB-kali-traps_d.md) |
 | 796 | hypertexture - trabeculum 2 / 纯程序 hypertexture 体积 shader | 云、雾、烟与体积积分 | 3 | core | 91 | [doc](../../01-深读源文档/逐篇分析/MlB3Wt-hypertexture_-_trabeculum_2.md) |
 | 797 | Voxel Corridor / 体素化隧道走廊 shader | 体素、网格遍历与离散空间 | 4 | core | 90 | [doc](../../01-深读源文档/逐篇分析/MdVSDh-Voxel_Corridor.md) |

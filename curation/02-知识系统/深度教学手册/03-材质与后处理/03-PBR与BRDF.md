@@ -61,7 +61,7 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 ### 横向比较顺序
 
 - 多 Pass 管线、反馈 Buffer 与时间累积：7 个。先读 #745 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#997 Path Tracing (Disney BRDF) / 教育向 PBR 路径追踪 shader、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
-- 相机射线与解析几何求交：4 个。先读 #794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader、#829 Simple path tracer / 教学型单 pass path tracer，比较相机射线构造、解析求交公式、命中信息返回方式，以及解析几何何时比 raymarch 更稳定。
+- 相机射线与解析几何求交：5 个。先读 #794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader、#829 Simple path tracer / 教学型单 pass path tracer，比较相机射线构造、解析求交公式、命中信息返回方式，以及解析几何何时比 raymarch 更稳定。
 - SDF 基元、布尔组合与 Raymarching：4 个。先读 #316 Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例、#174 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader、#972 Area lights / raymarched 场景中的面积光和 glossy refl...，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
 - Shader 内应用、小游戏、GUI 与文字系统：2 个。先读 #36 [SH17C] Physically Based Shading / 完整的 PBR 教学 shader/课件、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验，比较输入、状态、控件绘制、字体编码、碰撞/规则和图形输出之间的职责划分。
 - 水体与海面：1 个。先读 #937 RiverScape / 水体峡湾 progressive path tracer，比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。
@@ -70,28 +70,28 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 
 ## 本章技术分布
 
-- Shader 数量：20
+- Shader 数量：21
 - 难度范围：3-5
-- 角色结构：参考 11，教程 7，封顶 1，核心 1
-- 预览能力：完整可预览 15，视觉可预览 5
-- 整理质量：初次深读 20，二次复查 20，二次审计候选 18
+- 角色结构：参考 13，教程 5，封顶 1，核心 1，进阶 1
+- 预览能力：完整可预览 16，视觉可预览 5
+- 整理质量：初次深读 21，二次复查 21，二次审计候选 19
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
+| 技术实现/渲染与材质/反射_折射_Fresnel | 20 |
 | 技术实现/渲染与材质/PBR_BRDF | 20 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 19 |
-| 技术实现/几何生成/SDF_Raymarching | 18 |
-| 技术实现/渲染与材质/路径追踪 | 16 |
-| 技术实现/运行能力/可完整预览 | 15 |
-| 技术实现/后处理/色调映射 | 14 |
+| 技术实现/几何生成/SDF_Raymarching | 19 |
+| 技术实现/渲染与材质/路径追踪 | 17 |
+| 技术实现/运行能力/可完整预览 | 16 |
+| 技术实现/后处理/色调映射 | 15 |
 | 技术实现/渲染与材质/法线_阴影_AO | 14 |
-| 技术实现/状态与模拟/多 Pass 管线 | 12 |
+| 技术实现/状态与模拟/多 Pass 管线 | 13 |
+| 技术实现/状态与模拟/反馈 Buffer | 12 |
 | 技术实现/音视频与输入/纹理采样 | 11 |
 | 技术实现/运行能力/依赖外部媒体 | 11 |
-| 技术实现/状态与模拟/反馈 Buffer | 11 |
-| 技术实现/音视频与输入/Cubemap | 10 |
+| 技术实现/状态与模拟/时间累积 | 11 |
 
 ## 技术簇与合并阅读
 
@@ -107,18 +107,19 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 | #997 Path Tracing (Disney BRDF) / 教育向 PBR 路径追踪 shader | 5 | 参考 | 用 SDF 提供轻量可求交场景，再把主要复杂度放在材质和采样策略上。；把 BRDF 采样函数设计成“返回贡献 + pdf”，方便 path tracer 用统一的 through… |
 | #515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验 | 5 | 参考 | 光谱渲染可先按波长追踪标量能量，再通过 CIE observer 转回 XYZ/sRGB。；交互相机和累积计数适合放到独立 Buffer，渲染 pass 只读取状态。；玻璃色散可… |
 | #656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader | 5 | 参考 | 把 BSDF 公式、SDF 场景、pathtrace loop、累积 buffer 和 tonemapping 分 pass/模块管理，复杂度会低很多。；透明材质需要维护 ref… |
-| #714 Veach 1997 Fig 9.4 / MIS 教学实验 shader | 5 | 教程 | 用单像素状态 buffer 管理采样模式，比把 UI 状态塞进主渲染 pass 更清晰。；同一场景同时实现 sample_light()、sample_brdf()、light_… |
+| #714 Veach 1997 Fig 9.4 / MIS 教学实验 shader | 5 | 参考 | 用单像素状态 buffer 管理采样模式，比把 UI 状态塞进主渲染 pass 更清晰。；同一场景同时实现 sample_light()、sample_brdf()、light_… |
 | #477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和预览遮罩 | 5 | 参考 | Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小型持久状态。；MIS 结构要把 light sampling PDF 和 BSDF PDF 都写清楚，… |
 
-### 相机射线与解析几何求交（4）
+### 相机射线与解析几何求交（5）
 
-合并读法：这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。 共享技术主要是 技术实现/几何生成/解析几何求交、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/路径追踪。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
+合并读法：这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。 共享技术主要是 技术实现/几何生成/解析几何求交、技术实现/渲染与材质/路径追踪、技术实现/运行能力/可完整预览。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer | 5 | 教程 | 用屏幕分区同时渲染多个算法版本，是讲解采样策略差异的好方式。；做光源采样时要明确 PDF 的测度：面积 PDF 和立体角 PDF 不能直接混用。；MIS 权重只在两种策略都可能生… |
+| #794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer | 5 | 参考 | 用屏幕分区同时渲染多个算法版本，是讲解采样策略差异的好方式。；做光源采样时要明确 PDF 的测度：面积 PDF 和立体角 PDF 不能直接混用。；MIS 权重只在两种策略都可能生… |
 | #640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader | 4 | 教程 | 用 Cornell Box 做 path tracing 教学时，先手写 plane / box / light 求交，能避免场景加载和 BVH 分散注意力。；在每个 bounc… |
 | #829 Simple path tracer / 教学型单 pass path tracer | 4 | 教程 | 用左右分屏展示算法开关，是解释渲染技术差异的有效方式。；Direct light sampling 可在漫反射 bounce 上显著降低小光源场景的噪声。；用 inout see… |
+| #426 GLSL smallpt / GLSL 版 smallpt path tracer | 4 | 进阶 | 用大球模拟平面是 smallpt 经典技巧，能用统一 sphere intersection 表达 Cornell box。；自反馈 buffer 的 alpha 可保存累计样本… |
 | #339 Cook-Torrance / Cook-Torrance 材质教学 ray tracer | 4 | 教程 | 材质教学场景适合用参数网格：横纵轴分别变化 roughness 和 density。；Cook-Torrance 的 specular 项由 Fresnel、geometry、n… |
 
 ### SDF 基元、布尔组合与 Raymarching（4）
@@ -173,7 +174,7 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 
 **对照阅读**
 
-#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#714 Veach 1997 Fig 9.4 / MIS 教学实验 shader、#997 Path Tracing (Disney BRDF) / 教育向 PBR 路径追踪 shader、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验
+#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#997 Path Tracing (Disney BRDF) / 教育向 PBR 路径追踪 shader、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#714 Veach 1997 Fig 9.4 / MIS 教学实验 shader
 
 **边界与注意**
 
@@ -224,7 +225,7 @@ PBR + IBL 是一个在 Shadertoy 中实现完整 PBR/image-based lighting 管线
 - 原站：https://www.shadertoy.com/view/4sSXWt
 - 深读：[doc](../../../01-深读源文档/逐篇分析/4sSXWt-Direct_Light_using_MIS.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
-- 难度与角色：5 / 教程，优先级 98
+- 难度与角色：5 / 参考，优先级 98
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mis_direct_lighting）
 - 技术标签：相机射线与解析几何求交、读 ShaderToy 工程、拆函数与调试、解析几何求交、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
@@ -249,7 +250,7 @@ Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 rend
 
 **对照阅读**
 
-#829 Simple path tracer / 教学型单 pass path tracer、#339 Cook-Torrance / Cook-Torrance 材质教学 ray tracer、#937 RiverScape / 水体峡湾 progressive path tracer、#640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader
+#829 Simple path tracer / 教学型单 pass path tracer、#937 RiverScape / 水体峡湾 progressive path tracer、#745 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader
 
 **边界与注意**
 
@@ -375,7 +376,7 @@ Disney BSDF 茶具 path tracing shader。它用 SDF 建模茶壶、玻璃杯、�
 - 原站：https://www.shadertoy.com/view/lsV3zV
 - 深读：[doc](../../../01-深读源文档/逐篇分析/lsV3zV-Veach_1997_Fig_9.4.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
-- 难度与角色：5 / 教程，优先级 97
+- 难度与角色：5 / 参考，优先级 97
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mis_teaching_sample）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、解析几何求交、SDF_Raymarching、键盘、色调映射、Hash_随机
 - Pass/Input：pass buffer 2，image 1；input buffer 5，keyboard 1；预览 视觉可预览
@@ -476,7 +477,7 @@ Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求
 
 **对照阅读**
 
-#829 Simple path tracer / 教学型单 pass path tracer、#794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和预览遮罩、#937 RiverScape / 水体峡湾 progressive path tracer
+#829 Simple path tracer / 教学型单 pass path tracer、#794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和预览遮罩、#426 GLSL smallpt / GLSL 版 smallpt path tracer
 
 **边界与注意**
 
@@ -633,6 +634,44 @@ scene 只包含 plane 和 sphere，traceRay 做 sphere tracing，normal 用差�
 
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
 - 只有单 image pass，缺少真实环境贴图，间接光主要来自解析近似。
+
+### #426 GLSL smallpt / GLSL 版 smallpt path tracer
+
+- 原站：https://www.shadertoy.com/view/4sfGDB
+- 深读：[doc](../../../01-深读源文档/逐篇分析/4sfGDB-GLSL_smallpt.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：4 / 进阶，优先级 95
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 技术标签：相机射线与解析几何求交、多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
+- Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
+
+**为什么读它**
+
+一个 GLSL 版 smallpt path tracer。它用解析 sphere 场景构造 Cornell box，在 buffer 中进行多材质路径追踪并跨帧累积样本，Image pass 只负责 gamma 校正显示。
+
+**做法拆解**
+
+两 pass：Buffer A 负责路径追踪和累积，Image pass 只做 gamma 输出。initSpheres 用 9 个大/小 sphere 构造 smallpt 经典 Cornell box：超大球模拟墙面、两个物体球和顶光。intersect 做解析球求交。 radiance 是核心路径追踪循环，支持 DIFF、SPEC、REFR 三种材质：漫反射用随机半球 jitter，镜面用 reflect，折射用 Fresnel/Russian roulette 分支。Buffer A 每帧读取上一帧颜色和样本数 accum.a，把新样本平均进去。Image pass 对 buffer 结果做 clamp 和 pow(1/2.2)。
+
+**独特亮点**
+
+用大球模拟平面是 smallpt 经典技巧，能用统一 sphere intersection 表达 Cornell box。；自反馈 buffer 的 alpha 可保存累计样本数，RGB 保存累计均值。；path tracer 文档要明确材质分支：diffuse、specular、refractive。；解析求交场景适合教学全局光，比 SDF raymarch 更直观。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#745 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#937 RiverScape / 水体峡湾 progressive path tracer、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验
+
+**边界与注意**
+
+- 需要多帧收敛，自动截图仍有明显噪声。
+- 原注释说明不支持 resize，累积 buffer 尺寸变化会破坏结果。
+- 只支持固定球场景，不是通用 mesh/path tracing 管线。
 
 ### #174 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader
 

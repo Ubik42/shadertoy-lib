@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T08:07:39.347Z",
+  "generated_at": "2026-07-13T09:55:57.127Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -4878,7 +4878,8 @@
           }
         ],
         "manual_reasons": [
-          "完整 PBR 课件，包含 GUI、状态保存和 D/V/F/IBL 拆解"
+          "完整 PBR 课件",
+          "Buffer 状态、SDF 自绘 UI、D/V/F/IBL 公式页和 3D 材质响应联动，适合作为 microfacet PBR 的零基础主入口"
         ],
         "summary_excerpt": "一个完整的 PBR 教学 shader/课件。它用 Buffer A 存交互状态，Image 中同时实现 SDF UI、文本、示意图、raymarched 展示物体和基于 microfacet 的 PBR 着色。用户可切换表面、光照、diffuse、specular、distribution、Fresnel、geometry 等章节，观察 metal/roughness/base color 等参数如何改变材质。适合学习 shader 内 GUI、状态保存和实时 PBR 教学可视化。"
       }
@@ -57607,8 +57608,8 @@
         "postprocessing",
         "multi-pass-feedback"
       ],
-      "primary_chapter": "material.normals-shadows-ao",
-      "primary_chapter_title": "法线、阴影、AO 与基础光照",
+      "primary_chapter": "material.pbr-brdf",
+      "primary_chapter_title": "PBR、BRDF、粗糙度与金属度",
       "primary_stage": "material",
       "primary_stage_title": "材质与画面可信度：光照、透明、PBR 与后处理",
       "secondary_chapters": [
@@ -57622,7 +57623,7 @@
         "反射、折射、Fresnel 与玻璃/水/晶体"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
       "why_learn": "一个 GLSL 版 smallpt path tracer。它用解析 sphere 场景构造 Cornell box，在 buffer 中进行多材质路径追踪并跨帧累积样本，Image pass 只负责 gamma 校正显示。",
       "key_takeaways": [
@@ -57637,11 +57638,11 @@
         "基础光照"
       ],
       "practice_prompts": [
-        "给 SDF 物体加三点光",
-        "比较硬阴影和软阴影",
-        "写一个 AO 近似"
+        "实现一个 GGX 高光",
+        "做 roughness 参数网格",
+        "比较金属与非金属材质"
       ],
-      "visual_category": "主分类/自然与环境/水体/焦散_水光",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -57722,7 +57723,7 @@
         ],
         "manual_reasons": [
           "GLSL smallpt path tracer",
-          "Cornell box、大球模拟墙面、漫反射/镜面/折射路径和跨帧累积构成全局光教程核心"
+          "Cornell box、大球模拟墙面、DIFF/SPEC/REFR 材质分支、Russian roulette 和 feedback 累积共同构成 path tracing 入门闭环；它应作为 PBR/path tracing 边界案例，而不是普通阴影/AO 案例"
         ],
         "summary_excerpt": "一个 GLSL 版 smallpt path tracer。它用解析 sphere 场景构造 Cornell box，在 buffer 中进行多材质路径追踪并跨帧累积样本，Image pass 只负责 gamma 校正显示。"
       }
@@ -96825,7 +96826,7 @@
         "Shader 内应用、小游戏、GUI 与文字系统"
       ],
       "difficulty": 5,
-      "role": "tutorial",
+      "role": "reference",
       "priority": 97,
       "why_learn": "Veach 1997 Fig 9.4 是一个 MIS 教学实验 shader。它用 SDF 搭出多光源、多粗糙度平面场景，Buffer A 用单像素状态记录采样模式，Buffer B 在 BRDF sampling、light sampling 和 multiple importance sampling 之间切换并逐帧累积，Image pass 按帧数归…",
       "key_takeaways": [
@@ -96844,7 +96845,7 @@
         "做 roughness 参数网格",
         "比较金属与非金属材质"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -96928,7 +96929,7 @@
         ],
         "manual_reasons": [
           "Veach 1997 Fig 9.4 MIS 复现",
-          "sample_light/sample_brdf/light_pdf/brdf_pdf/power_heuristic 对照 BRDF 采样、灯光采样和 MIS，键盘可切模式"
+          "它不是入门教程，而是直接光采样高阶参考：sample_light/sample_brdf/light_pdf/brdf_pdf/power_heuristic 对照小亮光源、粗糙 BRDF 与 MIS 的收敛差异，键盘状态和 progressive buffer 适合做采样策略实验台"
         ],
         "summary_excerpt": "Veach 1997 Fig 9.4 是一个 MIS 教学实验 shader。它用 SDF 搭出多光源、多粗糙度平面场景，Buffer A 用单像素状态记录采样模式，Buffer B 在 BRDF sampling、light sampling 和 multiple importance sampling 之间切换并逐帧累积，Image pass 按帧数归一化输出。它适合作为“为什么 MIS 能稳定处理亮小光源与高光 BRDF”的最小可读案例。"
       }
@@ -107892,7 +107893,7 @@
         "读 ShaderToy 工程、拆函数与调试"
       ],
       "difficulty": 5,
-      "role": "tutorial",
+      "role": "reference",
       "priority": 98,
       "why_learn": "Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 renderer。它把同一场景分成三栏，直观看到“只按材质采样”“只按光源采样”和“组合二者 MIS”的噪声差异。它最适合作为学习 PDF、一致性权重、球形面积光采样和直接光估计器的样本，而不是作为追求成片画质的渲染场景。",
       "key_takeaways": [
@@ -107993,7 +107994,7 @@
         ],
         "manual_reasons": [
           "直接光 MIS 教学 renderer",
-          "三栏对比 BSDF 采样、光源采样和 MIS，完整展示 solid-angle light sampling、PDF 互转、权重和文字 overlay"
+          "它是采样估计器参考而非零基础教程：三栏对比 BSDF sampling、light sampling 和 MIS，重点在 solid-angle light sampling、面积/立体角 PDF 互转、选灯概率与权重计算"
         ],
         "summary_excerpt": "Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 renderer。它把同一场景分成三栏，直观看到“只按材质采样”“只按光源采样”和“组合二者 MIS”的噪声差异。它最适合作为学习 PDF、一致性权重、球形面积光采样和直接光估计器的样本，而不是作为追求成片画质的渲染场景。"
       }
@@ -136554,8 +136555,8 @@
         {
           "id": "material.normals-shadows-ao",
           "title": "法线、阴影、AO 与基础光照",
-          "count": 15,
-          "reviewed_count": 15
+          "count": 14,
+          "reviewed_count": 14
         },
         {
           "id": "material.reflection-refraction-fresnel",
@@ -136566,8 +136567,8 @@
         {
           "id": "material.pbr-brdf",
           "title": "PBR、BRDF、粗糙度与金属度",
-          "count": 20,
-          "reviewed_count": 20
+          "count": 21,
+          "reviewed_count": 21
         },
         {
           "id": "material.transparency-sss",

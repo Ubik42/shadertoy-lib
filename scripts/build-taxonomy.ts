@@ -134,7 +134,7 @@ const visualRules: Rule[] = [
   { path: 'visual.ui-game-education.icon-interface', topicBoosts: ['interaction-game-ui'], signals: terms([['图标|界面|\\bUI\\b|\\bGUI\\b|\\binterface\\b|\\bmenu\\b|\\bbutton\\b|\\bpicker\\b', 18]]) },
   { path: 'visual.ui-game-education.game', topicBoosts: ['interaction-game-ui'], signals: terms([['Quake|第一人称|FPS|HUD|gameplay|小游戏|游戏|game|pac.?man|battle|chess|pong', 50]]) },
   { path: 'visual.ui-game-education.interaction-demo', topicBoosts: ['interaction-game-ui'], signals: terms([['交互探索器|几何探索器|交互工具|interactive explorer|explorer|tool|可交互几何|Wythoff explorer', 48], ['交互演示|interactive|keyboard|mouse|input', 15]]) },
-  { path: 'visual.ui-game-education.tutorial-reference', signals: terms([['Shader Art Coding Introduction|kishimisu|first youtube tutorial|第一支 shader art|入门型发光图案|坐标重复与发光线条', 120], ['Veach|MIS 教学|Multiple Importance Sampling|multiple importance sampling|PBRT|采样策略|教程|课件|技法图鉴|函数(?:图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library', 46]]) },
+  { path: 'visual.ui-game-education.tutorial-reference', signals: terms([['Shader Art Coding Introduction|kishimisu|first youtube tutorial|第一支 shader art|入门型发光图案|坐标重复与发光线条', 120], ['GLSL smallpt|smallpt path tracer|Cornell box path tracing|Direct Light using MIS|Veach 1997 Fig 9\\.4|direct light MIS|MIS 教学实验|直接光 MIS|采样估计器|采样策略实验台', 120], ['Veach|MIS 教学|Multiple Importance Sampling|multiple importance sampling|PBRT|采样策略|教程|课件|技法图鉴|函数(?:图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library', 46]]) },
 ];
 
 const techniqueRules: Rule[] = [

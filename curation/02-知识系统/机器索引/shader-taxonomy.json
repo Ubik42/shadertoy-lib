@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T08:07:35.039Z",
+  "generated_at": "2026-07-13T09:55:51.874Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
   "total": 1000,
@@ -17,11 +17,11 @@
       "visual.abstract-pattern.simulation-field": 10,
       "visual.abstract-pattern.tiling-voronoi": 19,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 151,
+      "visual.cosmic-sci-fi": 150,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
       "visual.cosmic-sci-fi.energy-laser-plasma": 82,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 33,
+      "visual.cosmic-sci-fi.planet-moon": 32,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 12,
       "visual.material-object": 235,
@@ -32,7 +32,7 @@
       "visual.material-object.mechanical-device": 57,
       "visual.material-object.metal-pbr": 31,
       "visual.material-object.wax-skin-sss": 20,
-      "visual.nature": 167,
+      "visual.nature": 166,
       "visual.nature.fire-smoke": 7,
       "visual.nature.sky-atmosphere": 55,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
@@ -48,8 +48,7 @@
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 39,
-      "visual.nature.water.caustics": 1,
+      "visual.nature.water": 38,
       "visual.nature.water.ocean-sea": 35,
       "visual.nature.water.river-lake": 3,
       "visual.organic-character": 76,
@@ -64,12 +63,12 @@
       "visual.postprocess-media.crt-vhs-glitch": 3,
       "visual.postprocess-media.pixel-ascii-lofi": 17,
       "visual.postprocess-media.watercolor-sketch-stylization": 41,
-      "visual.ui-game-education": 102,
+      "visual.ui-game-education": 104,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
       "visual.ui-game-education.icon-interface": 8,
       "visual.ui-game-education.interaction-demo": 3,
-      "visual.ui-game-education.tutorial-reference": 34
+      "visual.ui-game-education.tutorial-reference": 36
     },
     "all_paths": {
       "technique": 9455,
@@ -139,11 +138,11 @@
       "visual.abstract-pattern.simulation-field": 10,
       "visual.abstract-pattern.tiling-voronoi": 19,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 151,
+      "visual.cosmic-sci-fi": 150,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
       "visual.cosmic-sci-fi.energy-laser-plasma": 82,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 33,
+      "visual.cosmic-sci-fi.planet-moon": 32,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 12,
       "visual.material-object": 235,
@@ -154,7 +153,7 @@
       "visual.material-object.mechanical-device": 57,
       "visual.material-object.metal-pbr": 31,
       "visual.material-object.wax-skin-sss": 20,
-      "visual.nature": 167,
+      "visual.nature": 166,
       "visual.nature.fire-smoke": 7,
       "visual.nature.sky-atmosphere": 55,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
@@ -170,8 +169,7 @@
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 39,
-      "visual.nature.water.caustics": 1,
+      "visual.nature.water": 38,
       "visual.nature.water.ocean-sea": 35,
       "visual.nature.water.river-lake": 3,
       "visual.organic-character": 76,
@@ -186,12 +184,12 @@
       "visual.postprocess-media.crt-vhs-glitch": 3,
       "visual.postprocess-media.pixel-ascii-lofi": 17,
       "visual.postprocess-media.watercolor-sketch-stylization": 41,
-      "visual.ui-game-education": 102,
+      "visual.ui-game-education": 104,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
       "visual.ui-game-education.icon-interface": 8,
       "visual.ui-game-education.interaction-demo": 3,
-      "visual.ui-game-education.tutorial-reference": 34
+      "visual.ui-game-education.tutorial-reference": 36
     }
   },
   "records": [
@@ -38400,8 +38398,8 @@
       "sequence": 426,
       "source_url": "https://www.shadertoy.com/view/4sfGDB",
       "document_path": "curation/01-深读源文档/逐篇分析/4sfGDB-GLSL_smallpt.md",
-      "primary_visual_path": "visual.nature.water.caustics",
-      "primary_visual_label_path": "主分类/自然与环境/水体/焦散_水光",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -38440,13 +38438,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.nature.water.caustics"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 120,
         "matched_terms": [
-          "焦散|水光|caustic|caustics",
+          "GLSL smallpt|smallpt path tracer|Cornell box path tracing|Direct Light using MIS|Veach 1997 Fig 9.4|direct light MIS|MIS 教学实验|直接光 MIS|采样估计器|采样策略实验台",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -63875,8 +63873,8 @@
       "sequence": 714,
       "source_url": "https://www.shadertoy.com/view/lsV3zV",
       "document_path": "curation/01-深读源文档/逐篇分析/lsV3zV-Veach_1997_Fig_9.4.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -63924,13 +63922,14 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.ui-game-education.tutorial-reference"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 166,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "GLSL smallpt|smallpt path tracer|Cornell box path tracing|Direct Light using MIS|Veach 1997 Fig 9.4|direct light MIS|MIS 教学实验|直接光 MIS|采样估计器|采样策略实验台",
+          "Veach|MIS 教学|Multiple Importance Sampling|multiple importance sampling|PBRT|采样策略|教程|课件|技法图鉴|函数(图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -63944,8 +63943,7 @@
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
-          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲"
         ],
         "topics": [
           "shader-fundamentals",
@@ -71348,8 +71346,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 46,
+        "visual_score": 166,
         "matched_terms": [
+          "GLSL smallpt|smallpt path tracer|Cornell box path tracing|Direct Light using MIS|Veach 1997 Fig 9.4|direct light MIS|MIS 教学实验|直接光 MIS|采样估计器|采样策略实验台",
           "Veach|MIS 教学|Multiple Importance Sampling|multiple importance sampling|PBRT|采样策略|教程|课件|技法图鉴|函数(图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "topic:path-tracing",
@@ -71364,8 +71363,7 @@
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "shader-fundamentals",

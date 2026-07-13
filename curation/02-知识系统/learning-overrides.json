@@ -396,7 +396,7 @@
       "difficulty": 3,
       "role": "tutorial",
       "priority": 100,
-      "reasons": ["完整 PBR 课件，包含 GUI、状态保存和 D/V/F/IBL 拆解"],
+      "reasons": ["完整 PBR 课件", "Buffer 状态、SDF 自绘 UI、D/V/F/IBL 公式页和 3D 材质响应联动，适合作为 microfacet PBR 的零基础主入口"],
       "review_status": "manual_deep_read"
     },
     {
@@ -4681,12 +4681,12 @@
     {
       "sequence": 426,
       "id": "4sfGDB",
-      "primary_chapter": "material.normals-shadows-ao",
+      "primary_chapter": "material.pbr-brdf",
       "secondary_chapters": ["geometry.ray-setup-intersections", "systems.multipass-feedback", "material.reflection-refraction-fresnel"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 95,
-      "reasons": ["GLSL smallpt path tracer", "Cornell box、大球模拟墙面、漫反射/镜面/折射路径和跨帧累积构成全局光教程核心"],
+      "reasons": ["GLSL smallpt path tracer", "Cornell box、大球模拟墙面、DIFF/SPEC/REFR 材质分支、Russian roulette 和 feedback 累积共同构成 path tracing 入门闭环；它应作为 PBR/path tracing 边界案例，而不是普通阴影/AO 案例"],
       "review_status": "manual_deep_read"
     },
     {
@@ -7852,9 +7852,9 @@
       "primary_chapter": "material.pbr-brdf",
       "secondary_chapters": ["systems.multipass-feedback", "geometry.sdf-primitives-composition", "systems.shader-app-game-ui"],
       "difficulty": 5,
-      "role": "tutorial",
+      "role": "reference",
       "priority": 97,
-      "reasons": ["Veach 1997 Fig 9.4 MIS 复现", "sample_light/sample_brdf/light_pdf/brdf_pdf/power_heuristic 对照 BRDF 采样、灯光采样和 MIS，键盘可切模式"],
+      "reasons": ["Veach 1997 Fig 9.4 MIS 复现", "它不是入门教程，而是直接光采样高阶参考：sample_light/sample_brdf/light_pdf/brdf_pdf/power_heuristic 对照小亮光源、粗糙 BRDF 与 MIS 的收敛差异，键盘状态和 progressive buffer 适合做采样策略实验台"],
       "review_status": "manual_deep_read"
     },
     {
@@ -8732,9 +8732,9 @@
       "primary_chapter": "material.pbr-brdf",
       "secondary_chapters": ["geometry.ray-setup-intersections", "foundation.reading-debugging"],
       "difficulty": 5,
-      "role": "tutorial",
+      "role": "reference",
       "priority": 98,
-      "reasons": ["直接光 MIS 教学 renderer", "三栏对比 BSDF 采样、光源采样和 MIS，完整展示 solid-angle light sampling、PDF 互转、权重和文字 overlay"],
+      "reasons": ["直接光 MIS 教学 renderer", "它是采样估计器参考而非零基础教程：三栏对比 BSDF sampling、light sampling 和 MIS，重点在 solid-angle light sampling、面积/立体角 PDF 互转、选灯概率与权重计算"],
       "review_status": "manual_deep_read"
     },
     {
