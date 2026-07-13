@@ -25,6 +25,8 @@
 
 长期任务的核心产物是教学手册、技术簇、案例对照和 AI 可索引知识块。单个 shader 的“学习拆解与前端展示补充”是证据层和前端展示层，不应成为唯一进度指标。
 
+连续执行时，优先把时间花在全量材料的真实阅读和横向综合上：从已有深读文档、章节、源码摘要、pass/input 结构里找出一类 shader 的共同骨架，再写出读者能学习的解释、案例差异、边界和练习。Git 提交只在完整教学主题收口时进行一次，用来记录清晰成果。
+
 每个开发批次应围绕一个教学问题展开，例如：
 
 - 这类 shader 的核心技术骨架是什么。
@@ -89,8 +91,9 @@
 15. `05-systems/05-shader-app-game-ui.md` -> `technical-clusters/shader-app-game-ui.md`
 16. `06-composition/01-style-illustration.md` -> `technical-clusters/style-illustration.md`
 17. `06-composition/02-large-scene-organization.md` -> `technical-clusters/large-scene-organization.md`
-18. `06-composition/03-performance-codegolf.md` -> `technical-clusters/performance-codegolf.md`
-19. `06-composition/04-remake-demoscene.md` -> `technical-clusters/remake-demoscene.md`
+18. `06-composition/02-large-scene-organization.md` -> `technical-clusters/cinematic-cues-fixed-camera.md`
+19. `06-composition/03-performance-codegolf.md` -> `technical-clusters/performance-codegolf.md`
+20. `06-composition/04-remake-demoscene.md` -> `technical-clusters/remake-demoscene.md`
 
 ## 阶段 3：标签置信度分层
 
@@ -190,6 +193,6 @@
 
 1. 完成阶段 1 的 `00-glsl-primer`。
 2. 把 primer 入口接入教学手册、用户阅读入口和生成脚本。
-3. 继续细化二级技术簇和教学手册横向综合：shader 引擎工程、cine shader 固定镜头、复古媒体管线、短码展开训练、媒体管线。
+3. 继续细化二级技术簇和教学手册横向综合：shader 引擎工程、复古媒体管线、短码展开训练、媒体管线，以及已落盘技术簇内的案例对照。
 4. 围绕当前技术簇补证据层深读段落；下一候选批次是 `3dGSWR` 批次。
 5. 继续前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选。

@@ -1168,6 +1168,7 @@ function renderTeachingManualFiles(
     '| Shader 内应用、小游戏、GUI 与文字系统 | [打开](technical-clusters/shader-app-game-ui.md) |',
     '| 风格化插画、海报、笔触与非真实感渲染 | [打开](technical-clusters/style-illustration.md) |',
     '| 大型场景组织、材质 ID、模块化与镜头 | [打开](technical-clusters/large-scene-organization.md) |',
+    '| CineShader、固定镜头与时间轴短片 | [打开](technical-clusters/cinematic-cues-fixed-camera.md) |',
     '| 性能、压缩表达、Code Golf 与 Demoscene 技巧 | [打开](technical-clusters/performance-codegolf.md) |',
     '| 公式意象、密度积分与短码飞行隧道 | [打开](technical-clusters/formula-density-tunnels.md) |',
     '| 复刻、致敬、完整 demo 与工程案例 | [打开](technical-clusters/remake-demoscene.md) |',

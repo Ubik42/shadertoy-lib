@@ -13,7 +13,13 @@
 把 1000 个 Shadertoy 案例整理成零基础同学能学习、AI 能检索调用、前端能展示和辅助改写的 shader 知识系统。不要只堆列表，要真实阅读已有深读文档和 GLSL/章节内容，合并相似做法，指出不同 shader 的技术差异、独特亮点、边界和练习路线。
 
 核心工作方式：
-不要把任务执行成“拿几个文件补模板、立刻 git 提交”的机械流程。每一轮都要先围绕一个教学问题或技术簇，横向阅读足够多的已有深读文档、教学章节和代表源码结论，再把这些证据综合成更好的教学手册内容、技术簇定义、案例对照表、前端学习视图或 AI 检索 chunk。单个 shader 的补充段落只在它能支撑手册、对照或检索质量时处理。
+连续执行的含义是持续阅读、比较、归纳和写作教材。每一轮都要先围绕一个教学问题或技术簇，横向阅读足够多的已有深读文档、教学章节和代表源码结论，再把这些证据综合成更好的教学手册内容、技术簇定义、案例对照表、前端学习视图或 AI 检索 chunk。单个 shader 的补充段落只在它能支撑手册、对照或检索质量时处理。
+
+质量优先级：
+1. 先判断这批案例能教会读者什么，再决定写在哪里。
+2. 先合并相似做法，指出关键差异、独特亮点、适用边界和可改写方向。
+3. 先让教学手册和技术簇变得更真实细致，再补证据层字段。
+4. Git 只作为批次收口工具；一个完整教学主题完成后再检查和提交一次。
 
 开始前先读这些文件：
 1. docs/user-reading/README.md
@@ -28,11 +34,11 @@
 - 1000 个 shader 已有深读文档和学习地图。
 - 406 个深读文档已有统一的“学习拆解与前端展示补充”段落，剩余 594 个继续分批补。
 - GLSL 零基础前置课已落盘：curation/knowledge/teaching-manual/00-glsl-primer/
-- 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、audio-interaction、multipass-feedback、texture-media、simulation-fluid-particles、shader-app-game-ui、style-illustration、large-scene-organization、performance-codegolf、formula-density-tunnels、remake-demoscene、noise-fbm-domain-warp、clouds-volume、terrain-heightfield、space-celestial-backgrounds。
+- 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、audio-interaction、multipass-feedback、texture-media、simulation-fluid-particles、shader-app-game-ui、style-illustration、large-scene-organization、cinematic-cues-fixed-camera、performance-codegolf、formula-density-tunnels、remake-demoscene、noise-fbm-domain-warp、clouds-volume、terrain-heightfield、space-celestial-backgrounds。
 - 前端查看器已能从 shader 学习导航区展示“本 shader 学什么”、前置阅读路径、技术簇、技术分层、Pass/源码入口和同类案例对照。
 
 本轮优先做一个有教学产出的主题批次。按这个顺序选方向：
-1. 围绕一个技术簇或教学问题做横向综合：例如 shader 引擎工程、cine shader 固定镜头、复古媒体管线、短码展开训练。
+1. 围绕一个技术簇或教学问题做横向综合：例如 shader 引擎工程、复古媒体管线、短码展开训练、媒体管线或已落盘技术簇内的案例对照。
 2. 为教学手册补“怎么学、看哪些代表、相似案例差异、常见误解、练习路线”，并把代表 shader 的证据链接回深读文档。
 3. 再处理支撑该主题的逐条深读补充：当前候选为 3dGSWR-Sphere_FBM_Terrain.md、3dl3RH-GRIS_Pause_Menu.md、3dlfWs-STARRY_NIGHT.md、3dlSzs-GLSL_Auto_Tetris.md、3dtBWX-Cube_Circle_Sketch.md、3dVfDc-Decorated_Christmas_Spiral.md。
 4. 或推进前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选。
@@ -46,7 +52,7 @@
 - 修改教学手册入口时，同时更新 scripts/build-learning-curriculum.ts 中对应生成内容，避免下次生成覆盖人工入口。
 - 如果新增技术簇，要接入 curation/knowledge/teaching-manual/technical-clusters/README.md、curation/knowledge/teaching-manual/README.md、preview/main.ts 的技术簇匹配规则、docs/viewer.md。
 - 如果改前端，跑 npm run typecheck。
-- 不要每一小步都重建知识库、反复验证或频繁 git 提交；完成一个有意义的教学主题批次后再做必要检查和一次清晰提交。
+- 批次内集中阅读和落盘，完成一个有意义的教学主题后再做必要检查和一次清晰提交。
 - 不再使用 Obsidian 分类交互作为主通路；当前主通路是工程内教学手册、技术簇、机器索引和 Web 查看器。
 - 不要把用户的问题当反问。遇到疑问句先正面回答，再执行。
 - 如果工作区有遗留改动，先判断内容；相关内容一起提交，避免留下暂存区或未提交状态。
@@ -58,7 +64,7 @@
 4. 落盘教学手册、技术簇、案例对照、AI chunk 计划或前端学习视图；单 shader 补充只作为证据层同步。
 5. 更新必要入口和计划状态，避免生成脚本覆盖人工入口。
 6. 做最小必要检查。
-7. 一个完整主题批次收口后再 git status，并用一次清晰 commit message 提交；不要为几个微小模板补丁连续提交。
+7. 一个完整主题批次收口后再 git status，并用一次清晰 commit message 提交。
 8. 最终回复只说本轮完成的教学产物、主要文件、检查结果和 commit。
 ```
 
@@ -68,7 +74,7 @@
 
 | 优先级 | 技术簇 | 对应章节 |
 |---:|---|---|
-| 1 | 二级技术簇细化：shader 引擎、复古媒体、cine shader、短码展开、程序星空、媒体管线 | `curation/knowledge/teaching-manual/technical-clusters/` |
+| 1 | 二级技术簇细化：shader 引擎、复古媒体、短码展开、媒体管线、技术簇内案例对照 | `curation/knowledge/teaching-manual/technical-clusters/` |
 | 2 | 教学手册横向合并：代表案例、变体案例、边界案例、练习路线 | `curation/knowledge/teaching-manual/` |
 | 3 | 前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选 | `preview/main.ts` |
 | 4 | 逐条深读展示补充，作为技术簇证据层补强 | `curation/deep-generated/shaders/*.md` |
