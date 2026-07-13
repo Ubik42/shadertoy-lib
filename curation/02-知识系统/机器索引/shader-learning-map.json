@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T13:29:54.153Z",
+  "generated_at": "2026-07-13T13:34:44.475Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -113338,6 +113338,8 @@
       "document_path": "curation/01-深读源文档/逐篇分析/X3XfRM-Radiance_Cascades_3D.md",
       "likes": 255,
       "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
         "lighting-materials",
         "path-tracing",
         "postprocessing",

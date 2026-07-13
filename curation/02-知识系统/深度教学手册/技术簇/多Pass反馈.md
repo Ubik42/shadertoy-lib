@@ -18,7 +18,7 @@
 | 标量场反馈与假流体 | [`Liquid Toy`](../../../01-深读源文档/逐篇分析/fljBWc-Liquid_Toy.md)、`Paint streams` | 单通道 height/density、注入、梯度反推 UV、噪声流场、材质化。 | 视觉像液体不代表物理流体；先看状态场，再看 normal/specular/rim 如何包装。 |
 | 粒子/关系状态表 | [`Neuron proximitors`](../../../01-深读源文档/逐篇分析/XlsBDj-_Neuron_proximitors_.md) | 固定行列的点位置、速度、最近邻、触发强度和音量采样。 | Buffer 是小型数据表；Image 把关系线和点光画出来，音频改变拓扑阈值。 |
 | 交互浏览器状态与加速 | [`Fractal Explorer Multi-res.`](../../../01-深读源文档/逐篇分析/MdV3Wz-Fractal_Explorer_Multi-res.md) | 固定 texel 相机状态、键鼠输入、碰撞回退、低分辨率距离缓存。 | 它不是默认截图样本，而是可探索系统；需要输入回放和缓存误差图验证。 |
-| 2D/3D GI 缓存 | [`Radiance Cascades`](../../../01-深读源文档/逐篇分析/mtlBzX-Radiance_Cascades.md)、[`Light Propagation Volume`](../../../01-深读源文档/逐篇分析/XdtSRn-Light_Propagation_Volume.md) | cascade/cubemap layout、SDF drawing、geometry/albedo/radiance volume、SH 传播。 | Cubemap/Buffer 是结构化光照内存，不是环境贴图；需要多帧 settle 和 debug view。 |
+| 2D/3D GI 缓存 | [`Radiance Cascades`](../../../01-深读源文档/逐篇分析/mtlBzX-Radiance_Cascades.md)、[`Radiance Cascades 3D`](../../../01-深读源文档/逐篇分析/X3XfRM-Radiance_Cascades_3D.md)、[`Light Propagation Volume`](../../../01-深读源文档/逐篇分析/XdtSRn-Light_Propagation_Volume.md) | cascade/cubemap layout、surface probe atlas、hit distance、visibility-weighted merge、geometry/albedo/radiance volume、SH 传播。 | Cubemap/Buffer 是结构化光照内存，不是环境贴图；需要多帧 settle、atlas viewer 和 debug view。 |
 | 采样复用与重投影 | [`Reservoir sampling`](../../../01-深读源文档/逐篇分析/stVfWc-Reservoir_sampling.md) | G-buffer、候选方向、权重、样本数、temporal reprojection、spatial validation。 | 复用的是样本方向，不是简单模糊 AO 结果；深度/法线/ID 检查是边界。 |
 | Denoising 渲染管线 | [`LEGO Denoising`](../../../01-深读源文档/逐篇分析/msG3zG-LEGO_Denoising.md) | SDF volume 构建、G-buffer、noisy lighting、SVGF/wavelet、TAA、final display。 | 这是管线 capstone；黑屏常来自 BuildFrames/历史没跑完，不是 LEGO 几何失败。 |
 | 程序函数/heightmap 预计算 | [`Precalculated Voronoi Heightmap`](../../../01-深读源文档/逐篇分析/ldtGWj-Precalculated_Voronoi_Heightmap.md)、[`Desert Passage II`](../../../01-深读源文档/逐篇分析/WdGcDt-Desert_Passage_II.md) | 重程序纹理、heightmap、cubemap face、通道打包、查表 raymarch。 | 预计算 buffer/cubemap 是函数数据库；重点是 pack/unpack、初始化和插值误差。 |
@@ -32,19 +32,19 @@
 3. 读 `Liquid Toy`，把反馈从颜色残影推进到会演化的标量场和材质化结果。
 4. 读 `Neuron proximitors`，理解 buffer 可以是固定行列表，保存点状态和关系图。
 5. 读 `Fractal Explorer Multi-res.`，学习相机状态 texel 与低分辨率距离缓存如何服务复杂 raymarch。
-6. 读 `Radiance Cascades` 和 `Light Propagation Volume`，学习 cubemap/2D buffer 如何承载 GI 数据结构。
+6. 读 `Radiance Cascades`、`Radiance Cascades 3D` 和 `Light Propagation Volume`，学习 cubemap/2D buffer 如何承载 2D cascade、3D surface probe 和 voxel SH 三类 GI 数据结构。
 7. 读 `Reservoir sampling`，把历史帧从“残影”升级为“可验证的采样复用”。
 8. 读 `LEGO Denoising`，把 G-buffer、重投影、SVGF/wavelet 和 TAA 放进完整渲染管线。
 9. 最后读 `Desert Passage II` 和 `Face Generator`，理解预计算函数数据库和神经网络特征图这两种更特殊的数据流。
 
 ### 容易混淆的边界
 
-- 多 pass 不等于复杂后期。`Jump Flooding`、`Face Generator` 和 `Radiance Cascades` 的中间 buffer 都不是“画面”，而是算法数据。
+- 多 pass 不等于复杂后期。`Jump Flooding`、`Face Generator`、`Radiance Cascades` 和 `Radiance Cascades 3D` 的中间 buffer 都不是“画面”，而是算法数据。
 - 反馈不等于简单 `mix(current, history)`。残影反馈、状态表、低分辨率缓存、重投影历史和 GI 传播是不同类别。
 - Image pass 简单不代表 shader 简单。`LEGO Denoising`、`LPV`、`Face Generator` 的核心都在前置 pass。
 - 预计算 buffer 不等于外部贴图。`Precalculated Voronoi Heightmap` 和 `Desert Passage II` 都是在 Shadertoy 内生成函数缓存。
 - Cubemap 不一定是天空盒。它可以是 radiance cache、SDF volume、TAA history 或函数数据库。
-- 首帧截图经常不可信。JFA 要等迭代，反馈要等历史沉淀，LPV/Radiance Cascades 要等传播，LEGO 要等 BuildFrames。
+- 首帧截图经常不可信。JFA 要等迭代，反馈要等历史沉淀，LPV/Radiance Cascades 要等传播或 cubemap history 稳定，LEGO 要等 BuildFrames。
 - 重投影需要有效性检查。没有深度、法线、材质/物体 ID、邻域 clamp 或历史 reset，TAA/reservoir 很容易 ghosting。
 - 状态 texture 要有字典。固定 texel、行列布局、RGBA channel、分辨率标记和 reset 条件不写清楚，后续无法维护或改写。
 

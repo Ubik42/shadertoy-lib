@@ -35,7 +35,7 @@
 |---|---|---|
 | 算法工具 pass | #683 Jump Flooding | 用多轮 buffer 传播距离/最近点，理解算法 pass 不一定直接画最终画面。 |
 | 反馈视觉 | #562 Sinking、#827 Neuron proximitors | 上一帧纹理、衰减、注入和扰动如何制造残影、流动或神经网络感。 |
-| 光照传播 | #421 Radiance Cascades、#423 Light Propagation Volume | probe/cascade/体素光照如何被缓存、更新和查询；LPV 要特别看 geometry volume、albedo volume 和 RGB SH radiance 三段 buffer。 |
+| 光照传播 | #421 Radiance Cascades、#220 Radiance Cascades 3D、#423 Light Propagation Volume | 2D cascade、3D surface probe 和体素光照如何被缓存、更新和查询；3D Radiance Cascades 要看 surface atlas、hit distance 和 visibility-weighted merge，LPV 要看 geometry volume、albedo volume 和 RGB SH radiance 三段 buffer。 |
 | 昂贵场预计算 | #692 Desert Passage II、#518 Fractal Explorer Multi-res. | 把复杂距离、分形或表面函数提前放进 buffer/cubemap，最终 pass 降成本。 |
 | 路径追踪降噪 | #404 LEGO Denoising、#942 Reservoir sampling | 采样历史、重投影、储层/滤波和画面稳定性的工程取舍。 |
 

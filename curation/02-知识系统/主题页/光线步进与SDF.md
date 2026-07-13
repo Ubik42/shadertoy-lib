@@ -1,7 +1,7 @@
 # 光线步进 / 距离场 SDF
 
 - 主题 ID：`raymarching-sdf`
-- 已索引 shader：821
+- 已索引 shader：822
 - 查询命令：`npm run knowledge:query -- --topic=raymarching-sdf --limit=12`
 
 ## 学习用途

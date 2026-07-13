@@ -1,7 +1,7 @@
 # Shader 基础与坐标系统
 
 - 主题 ID：`shader-fundamentals`
-- 已索引 shader：806
+- 已索引 shader：807
 - 查询命令：`npm run knowledge:query -- --topic=shader-fundamentals --limit=12`
 
 ## 学习用途

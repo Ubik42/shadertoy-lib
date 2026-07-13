@@ -49,8 +49,8 @@ npm run taxonomy:build
 
 ## 可用主题
 
-- `shader-fundamentals` (806): Shader 基础与坐标系统
-- `raymarching-sdf` (821): 光线步进 / 距离场 SDF
+- `shader-fundamentals` (807): Shader 基础与坐标系统
+- `raymarching-sdf` (822): 光线步进 / 距离场 SDF
 - `procedural-noise` (624): 程序噪声 / fBM
 - `fractal-folding` (362): 分形 / 空间折叠
 - `volumetric-clouds` (501): 体积渲染 / 云 / 大气
