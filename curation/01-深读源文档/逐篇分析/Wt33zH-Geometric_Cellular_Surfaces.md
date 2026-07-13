@@ -23,7 +23,7 @@ deep_status: reviewed_visual_and_code_geometric_cellular_cubemap
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
 这是 multi-pass shader，包含 Common、Cube A 和 Image。Common 定义 `cubemapRes = vec2(1024)`、`dimsVox = vec3(160)` 和一系列 2D/3D 坐标打包读取函数。核心思想是把 160x160x160 的体素场压进 cubemap 某个 face 的 RGBA 通道：x 维每 4 个体素对应一个 texel 的 4 个 channel。
 
@@ -31,7 +31,7 @@ deep_status: reviewed_visual_and_code_geometric_cellular_cubemap
 
 Cube A pass 负责初始化 cubemap。`funcFace0(p)` 把 3D Voronoi isovalue 写入第一个 cube face 的四个通道；`funcFace1(uv)` 把一个 2D slice/邻域值写入第二个 face，用于背景墙面。`mainCubemap()` 通过 `CubeFaceCoords(rayDir)` 识别 face，首次运行时填充数据，并在第 5 face 的 `w` 通道记录分辨率作为初始化标记；后续帧直接回读已有 cubemap。
 
-Image pass 用 `surfFunc3D()` 从 cubemap 读取 3D cellular surface，用 `surfFunc2D()` 读取 2D 面数据。`map(p)` 组合四类对象：球形银色网、红铜突起球、背后网格、背墙凸起，并把各对象距离保存到 `objID`。`trace()` 对这个 map 做 raymarch；命中后根据 `objID` 分材质，使用 triplanar rusty metal 纹理、AO、soft shadow、Schlick Fresnel、specular 和基于 `txFace0(reflect(...))` 的假反射。
+Image pass 用 `surfFunc3D()` 从 cubemap 读取 3D cellular surface，用 `surfFunc2D()` 读取 2D 面数据。`map(p)` 组合四类对象：球形银色网、红铜突起球、背后网格、背墙凸起，并把各对象距离保存到 `objID`。`trace()` 对这个 map 做 raymarch；命中后根据 `objID` 分材质，使用 triplanar rusty metal 纹理、AO、soft shadow、Schlick Fresnel、specular 和基于反射方向采样 `txFace0` 的假反射。
 
 Pass 结构如下：
 
@@ -41,13 +41,130 @@ Pass 结构如下：
 | Common | common | `common.glsl` | - | - |
 | Cube A | cubemap | `cubemap.glsl` | 0:cubemap `_media/media/previz/cubemap00.png` | 0:4dX3Rr |
 
-### 教学拆解建议
+它是“packed volume cache”路线的锚点案例：Common 定义存储协议，Cube A 初始化体数据，Image 像读 3D texture 一样读回场值，再把场值组合成可 raymarch 的对象。和 `Desert Passage II` 相比，它的 3D 场是主体几何；和 `Asteroid Debris` 相比，它用 RGBA 打包 x 方向相邻体素，而不是 RGB 存多种场。
+
+### 核心函数与带注释代码
+
+Common 的存储设计直接解释了为什么 1024² 的一个 face 足够。`dimsVox=160^3`，四通道提供 `1024*1024*4` 个标量槽；`scale=vec3(4,1,1)` 表示 x 维每四个体素合并成一个 texel 的 RGBA。
+
+```glsl
+#define cubemapRes vec2(1024)
+
+const vec3 dimsVox = vec3(160, 160, 160);
+const vec3 scale = vec3(4, 1, 1);
+const vec3 dims = dimsVox / scale; // 实际 texel 网格：x 维除以 4
+```
+
+`texMapCh()` 是 nearest 版本的读法：把 3D 坐标放大到 `dims`，用一维 offset 映射到 2D face，再按 `p.x` 的低两位选择 RGBA 通道。这个函数说明“体素坐标 -> 一维 index -> 2D uv -> channel”的完整数据路径。
+
+```glsl
+vec4 texMapCh(samplerCube tx, vec3 p) {
+  p *= dims;
+  int ch = (int(p.x * 4.0) & 3);
+  p = mod(floor(p), dims);
+
+  float offset = dot(p, vec3(1, dims.x, dims.x * dims.y));
+  vec2 uv = mod(floor(offset / vec2(1, cubemapRes.x)), cubemapRes);
+  uv = fract((uv + 0.5) / cubemapRes) - 0.5;
+
+  return vec4(1) * texture(tx, vec3(-0.5, uv.yx))[ch];
+}
+```
+
+`texMapSmoothCh()` 做手写三线性插值。因为 x 方向被打包进 RGBA，插值时既要查当前通道，也要查下一个通道；这比普通 3D texture 更繁琐，但能在 Shadertoy 的 cubemap face 中模拟体数据。
+
+```glsl
+vec4 texMapSmoothCh(samplerCube tx, vec3 p) {
+  const vec3 e = vec3(0, 1, 1.0 / 4.0);
+
+  p *= dimsVox;
+  vec3 ip = floor(p);
+  p -= ip;
+
+  int ch = (int(ip.x) & 3);
+  int chNxt = ((ch + 1) & 3);
+  ip.x /= 4.0;
+
+  return mix(mix(mix(txChSm(tx, ip + e.xxx, ch), txChSm(tx, ip + e.zxx, chNxt), p.x),
+                 mix(txChSm(tx, ip + e.xyx, ch), txChSm(tx, ip + e.zyx, chNxt), p.x), p.y),
+             mix(mix(txChSm(tx, ip + e.xxy, ch), txChSm(tx, ip + e.zxy, chNxt), p.x),
+                 mix(txChSm(tx, ip + e.xyy, ch), txChSm(tx, ip + e.zyy, chNxt), p.x), p.y), p.z);
+}
+```
+
+Cube A 的 face 0 负责生成 3D cellular isovalue。`funcFace0()` 每个 texel 写四个连续 x 方向采样值；循环内部运行昂贵的 `Voronoi()`，结果被旋转进 `col.xyzw`，最后作为 RGBA 存储。
+
+```glsl
+vec4 funcFace0(vec3 p) {
+  vec3 pix = vec3(1.0 / 4.0 / dims.x, 0, 0);
+  vec4 col = vec4(0);
+
+  for (int i = 0; i < 4; i++) {
+    gSc = 5.0;
+    vec3 v = Voronoi(p * gSc, vec3(0));
+    col.x = v.x;
+    col.xyzw = col.yzwx;  // 避免动态 col[i]，让四个采样进入 RGBA
+    p += pix;
+  }
+
+  return col;
+}
+```
+
+Cube A 的初始化逻辑决定 face 的语义：face 0 是 3D field，face 1 是 2D slice/背景面，face 5 的 `w` 写入分辨率作为初始化标记。后续帧直接回读已有 cubemap，避免每帧重算 Voronoi。
+
+```glsl
+if (abs(tx(iChannel0, uv, 5).w - iResolution.y) > 0.001) {
+  if (faceID == 0) {
+    vec3 p = convert2DTo3D(uv);
+    col = funcFace0(p);
+  }
+
+  if (faceID == 1) {
+    col = funcFace1(uv);
+  }
+
+  if (faceID == 5) {
+    col.w = iResolution.y; // 初始化完成/分辨率标记
+  }
+} else {
+  col = tx(iChannel0, uv, faceID);
+}
+```
+
+Image pass 的 `map()` 把读回的 3D/2D 场变成四个对象距离。`surfFunc3D()` 控制球形 cellular 网和红铜突起，`surfFunc2D()` 控制背景网格和墙面；`objID=d` 缓存每个对象距离，命中后材质分支不用重新拆场。
+
+```glsl
+float sf2D = surfFunc2D(q);
+d.z = smax(abs(-q.z + 6.0 - 0.5) - 0.05, (sf2D / 2.0 - 0.025), 0.02);
+d.w = smin(-q.z + 6.0,
+           smax(abs(-q.z + 6.0) - 0.75, -(sf2D / 2.0 - 0.025 - 0.04), 0.02), 0.02);
+
+q = rotObj(p);
+float sf3D = surfFunc3D(q);
+d.x = length(q) - 1.0;
+d.y = smin(d.x + 0.1, smax(d.x - 0.2, -(sf3D / 2.0 - 0.025 - 0.06), 0.02), 0.1);
+d.x = smax(abs(d.x) - 0.025, sf3D / 2.0 - 0.025, 0.01);
+
+objID = d;
+return min(min(d.x, d.y), min(d.z, d.w));
+```
+
+`trace()` 仍是常规 sphere tracing，但它的 `map()` 已经把昂贵 cellular 计算换成了 cubemap lookup。学习时要把成本分成“Cube A 初始化成本”和“Image pass 采样成本”，不要把它误读成单 pass 现场 Voronoi。
+
+```glsl
+for (int i = min(0, iFrame); i < 80; i++) {
+  d = map(ro + rd * t);
+  if (abs(d) < 0.001 * (1.0 + t * 0.05) || t > FAR) break;
+  t += d * 0.75;
+}
+```
+
+### 教学拆解与改写
 
 - 前端主题补充 `multi-pass-cubemap`, `packed-volume`, `voronoi-cellular`, `precomputed-isosurface`。
 - 对本地 cubemap pass 初始化做样本抽检，确认 Cube A 输出被 Image 正确读取。
 - 与 volume atlas、feedback buffer 和 packed texture 技术建立交叉引用。
-
-### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
 

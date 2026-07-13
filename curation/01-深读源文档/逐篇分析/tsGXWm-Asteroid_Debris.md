@@ -25,7 +25,7 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
 代码结构为 cubemap + image，复杂度为 high。`Cube A` 预计算并打包三种 3D 等值场，`Image` 用平滑 3D 读取重建距离场并 raymarch。
 
@@ -61,13 +61,117 @@ Pass 结构如下：
 - `trace` 对 `map` 做 raymarch，并在步进过程中用全局 `glow3` 累积蓝色发光感。
 - 命中后用 `doBumpMap` 从 packed field 取坑洼 bump，`tex3D` 对岩石纹理做三平面映射，结合 AO、伪阴影、diffuse/specular/fresnel、fog 和 glow 输出空间碎石画面。
 
-### 教学拆解建议
+它继承了 `Geometric Cellular Surfaces` 的核心思路：先在 Cube A 生成昂贵 3D field，再在 Image pass 读回。但本例的差异很明确：体数据不是 160³ RGBA x-pack，而是 100³ 体素按 z 切片铺成 10x10 atlas，RGB 三个通道存三种不同场；最终 `map()` 把这些场吸附成小行星密度，并用 `path(z)` 切出可飞行隧道。
+
+### 核心函数与带注释代码
+
+Common 的 atlas 协议很适合先单独画图。`convertCoord()` 把 cubemap face 的 2D 像素还原为 100³ 体素坐标：每个 100x100 tile 是一个 z slice，10x10 tile 正好容纳 100 层 z。
+
+```glsl
+const vec3 size = vec3(100);
+vec2 cubeMapRes = vec2(1024);
+
+vec3 convertCoord(vec2 p) {
+  p *= cubeMapRes;
+  float z = floor(p.x / 100.0) + floor(p.y / 100.0) * 10.0;
+  return vec3(mod(floor(p.xy), 100.0), z) / 100.0;
+}
+```
+
+`tMap()` / `tMapSm()` 是从 3D 坐标读回 atlas 的反向映射。`p.z` 决定当前 100x100 tile 的列和行，`p.xy` 是 tile 内坐标；最后把 UV 映射到 cubemap 的一个 face 上读取。
+
+```glsl
+vec4 tMapSm(samplerCube iCh, vec3 p) {
+  vec2 offset = mod(floor(vec2(p.z, p.z / 10.0)), vec2(10, 10));
+  vec2 uv = (mod(p.xy, 100.0) + offset * 100.0 + 0.5) / cubeMapRes;
+  return texture(iCh, vec3(fract(uv) - 0.5, 0.5));
+}
+```
+
+`texMapSmooth()` 对 8 个角做三线性插值。它比 nearest 采样贵，但能让 100³ 低分辨率体场在 raymarch 里不出现明显台阶；这也是 Image pass 可以把它当“伪 3D texture”使用的原因。
+
+```glsl
+vec4 texMapSmooth(samplerCube tx, vec3 p) {
+  vec2 e = vec2(0, 1);
+  p *= 100.0;
+
+  vec3 ip = floor(p);
+  p -= ip;
+
+  return mix(mix(mix(tMapSm(tx, ip + e.xxx), tMapSm(tx, ip + e.yxx), p.x),
+                 mix(tMapSm(tx, ip + e.xyx), tMapSm(tx, ip + e.yyx), p.x), p.y),
+             mix(mix(tMapSm(tx, ip + e.xxy), tMapSm(tx, ip + e.yxy), p.x),
+                 mix(tMapSm(tx, ip + e.xyy), tMapSm(tx, ip + e.yyy), p.x), p.y), p.z);
+}
+```
+
+Cube A 初始化时写的不是颜色，而是三个 isovalue。R 通道是低频 gradient noise 骨架，G 通道是 Voronoi 与高频噪声混合的坑洼层，B 通道是另一组 Voronoi 结构 mask；`alpha` 存分辨率标记，避免后续帧重复生成。
+
+```glsl
+if (abs(tx(iChannel0, uv).w - iResolution.y) > 0.001) {
+  vec3 p = convertCoord(uv);
+
+  gSc = 12.0;
+  float c = gradN3D(p * gSc);
+  gSc = 24.0;
+  c = c * 0.66 + gradN3D(p * gSc) * 0.34;
+
+  gSc = 10.0;
+  vec3 v2 = Voronoi(p * gSc, vec3(0));
+  gSc = 40.0;
+  float c2 = gradN3D(p * gSc);
+  c2 = mix(1.0 - smoothstep(0.0, 0.35, v2.x - 0.01), c2, 0.5);
+
+  gSc = 6.0;
+  vec3 v3 = Voronoi(p * gSc, vec3(0));
+  float c3 = smoothstep(0.0, 0.525, v3.x);
+
+  fragColor = vec4(c, c2, c3, iResolution.y);
+}
+```
+
+Image pass 的 `map()` 先读低频场形成主密度，再用高频场吸附小行星，最后用 `smax(main, -tun, .25)` 从密集体场中挖出沿 `path(z)` 的通道。这里的隧道不是另一个几何物体，而是从 asteroid field 里切出来的安全飞行空间。
+
+```glsl
+vec2 pth = path(p.z);
+vec2 dp = (path(p.z + 0.1) - pth) / 0.1;
+vec2 a = cos(atan(dp));
+float tun = length((p.xy - pth) * a);
+
+vec3 tx3D = texMapSmooth(iChannel0, p / 3.0).xyz;
+float main = (tx3D.x - 0.55) / 2.0;
+
+tx3D = texMapSmooth(iChannel0, p * 2.0).xyz;
+glow3 = tx3D;
+
+main = smax(main, -(tx3D.z + 0.05) / 6.0, 0.17);
+main += (abs(tx3D.x - 0.5) * 2.0 - 0.15) * 0.04;
+
+return smax(main, -tun, 0.25);
+```
+
+`trace()` 是常规距离推进，但每步都会触发 packed field lookup；`glow3` 在 `map()` 中更新，trace 中按距离累计 glow，形成蓝紫色空间雾。命中后 `bumpSurf3D()` 再以更高频率读取 G 通道，给岩石表面加坑洼 bump。
+
+```glsl
+for (int i = min(iFrame, 0); i < 128; i++) {
+  d = map(ro + rd * t);
+  if (abs(d) < 0.001 * (t * 0.1 + 1.0) || t > FAR) break;
+
+  glow += 0.04 / (0.0001 + l) * glow3.x;
+  t += d * 0.7;             // 场不严格 Lipschitz，步长主动缩短
+}
+
+float bumpSurf3D(vec3 p) {
+  vec3 tx3D = texMapSmooth(iChannel0, p * 6.0).xyz;
+  return tx3D.y;            // G 通道作为坑洼 bump 来源
+}
+```
+
+### 教学拆解与改写
 
 - 本地渲染时单独检查 Cube A 初始化后的 cubemap face 是否写入稳定。
 - 画一张 `3D coord -> 100³ atlas -> cubemap face uv -> texMapSmooth` 的示意图，方便人类学习。
 - 如果后续扩展为通用 volume cache，评估 3D texture/texture array 替代 cubemap face 的工程实现。
-
-### 学习拆解与改写
 
 主学习章节：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、星空、星云、行星与宇宙尺度、纹理、Cubemap、视频与外部媒体。难度 5，定位：参考样本。
 
