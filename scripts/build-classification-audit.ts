@@ -187,7 +187,7 @@ function auditRecord(
   const issues: ClassificationIssue[] = [];
   const visualConfidence = visual?.confidence;
   const manualReasons = record.evidence?.manual_reasons ?? [];
-  const techniqueCount = record.technique_paths.length;
+  const techniqueCount = record.technique_paths.filter((path) => !path.includes('/运行能力/')).length;
 
   void chapterCount;
 
@@ -259,7 +259,7 @@ function auditRecord(
       code: 'technique-overload',
       severity: 'P3',
       title: '技术标签过载',
-      detail: `当前技术路径 ${techniqueCount} 条，可能需要区分核心技术和附带技术。`,
+      detail: `当前非运行能力技术路径 ${techniqueCount} 条，可能需要区分核心技术和附带技术。`,
     });
   }
 

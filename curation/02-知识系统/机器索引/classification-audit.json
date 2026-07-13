@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:47:42.636Z",
+  "generated_at": "2026-07-13T11:48:46.624Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -9,7 +9,6 @@
   },
   "total": 1000,
   "issue_counts": {
-    "technique-overload": 144,
     "high-priority-runtime-risk": 74
   },
   "records": [
@@ -417,14 +416,7 @@
       "role": "capstone",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 16 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 30,
@@ -438,14 +430,7 @@
       "role": "core",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 31,
@@ -487,14 +472,7 @@
       "role": "advanced",
       "priority": 86,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 34,
@@ -542,12 +520,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 100，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -563,14 +535,7 @@
       "role": "core",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 38,
@@ -878,14 +843,7 @@
       "role": "capstone",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 60,
@@ -1053,14 +1011,7 @@
       "role": "capstone",
       "priority": 88,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 72,
@@ -1228,14 +1179,7 @@
       "role": "capstone",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 16 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 84,
@@ -1277,14 +1221,7 @@
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 87,
@@ -1298,14 +1235,7 @@
       "role": "advanced",
       "priority": 86,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 88,
@@ -1396,14 +1326,7 @@
       "role": "capstone",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 94,
@@ -1437,12 +1360,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 16 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -1528,14 +1445,7 @@
       "role": "capstone",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 102,
@@ -1731,14 +1641,7 @@
       "role": "capstone",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 116,
@@ -1758,12 +1661,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 16 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -1897,12 +1794,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 91，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -1952,12 +1843,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -1987,14 +1872,7 @@
       "role": "advanced",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 16 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 131,
@@ -2210,12 +2088,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 96，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -2301,14 +2173,7 @@
       "role": "core",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 151,
@@ -2406,14 +2271,7 @@
       "role": "advanced",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 158,
@@ -2441,14 +2299,7 @@
       "role": "advanced",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 160,
@@ -2580,12 +2431,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -2769,14 +2614,7 @@
       "role": "capstone",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 182,
@@ -2818,14 +2656,7 @@
       "role": "capstone",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 185,
@@ -2951,14 +2782,7 @@
       "role": "advanced",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 194,
@@ -3111,12 +2935,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -3258,14 +3076,7 @@
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 213,
@@ -3285,12 +3096,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -3418,14 +3223,7 @@
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 223,
@@ -3838,14 +3636,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 251,
@@ -3949,12 +3740,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 93，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -4151,12 +3936,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -4200,14 +3979,7 @@
       "role": "capstone",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 273,
@@ -4263,14 +4035,7 @@
       "role": "capstone",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 277,
@@ -4284,14 +4049,7 @@
       "role": "capstone",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 278,
@@ -4333,14 +4091,7 @@
       "role": "capstone",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 281,
@@ -4570,12 +4321,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -4801,14 +4546,7 @@
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 313,
@@ -4906,14 +4644,7 @@
       "role": "advanced",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 320,
@@ -5017,12 +4748,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 16 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -5038,14 +4763,7 @@
       "role": "capstone",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 328,
@@ -5345,12 +5063,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -5436,14 +5148,7 @@
       "role": "core",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 355,
@@ -5792,12 +5497,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -5876,14 +5575,7 @@
       "role": "advanced",
       "priority": 89,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 384,
@@ -6023,14 +5715,7 @@
       "role": "core",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 394,
@@ -6197,12 +5882,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 16 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -6448,12 +6127,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 96，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 16 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -6469,14 +6142,7 @@
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 423,
@@ -6839,12 +6505,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -6992,12 +6652,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 93，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -7033,12 +6687,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -7278,14 +6926,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 476,
@@ -7313,14 +6954,7 @@
       "role": "reference",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 478,
@@ -7620,12 +7254,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -7725,14 +7353,7 @@
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 506,
@@ -7788,14 +7409,7 @@
       "role": "reference",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 510,
@@ -7885,12 +7499,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 97，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -7940,12 +7548,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -8143,14 +7745,7 @@
       "role": "reference",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 533,
@@ -8234,14 +7829,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 16 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 539,
@@ -8387,12 +7975,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -8527,14 +8109,7 @@
       "role": "reference",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 558,
@@ -8982,14 +8557,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 590,
@@ -9073,14 +8641,7 @@
       "role": "capstone",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 596,
@@ -9206,14 +8767,7 @@
       "role": "reference",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 605,
@@ -9325,14 +8879,7 @@
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 613,
@@ -9430,14 +8977,7 @@
       "role": "capstone",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 620,
@@ -9451,14 +8991,7 @@
       "role": "reference",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 621,
@@ -9478,12 +9011,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 96，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -9519,12 +9046,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -9546,12 +9067,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -9601,12 +9116,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -10027,12 +9536,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 97，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -10202,14 +9705,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 669,
@@ -10342,14 +9838,7 @@
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 678,
@@ -10495,12 +9984,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -10516,14 +9999,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 689,
@@ -10537,14 +10013,7 @@
       "role": "capstone",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 690,
@@ -10586,14 +10055,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 693,
@@ -10635,14 +10097,7 @@
       "role": "reference",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 696,
@@ -10705,14 +10160,7 @@
       "role": "capstone",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 700,
@@ -10726,14 +10174,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 701,
@@ -10838,14 +10279,7 @@
       "role": "advanced",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 708,
@@ -10915,14 +10349,7 @@
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 713,
@@ -10942,12 +10369,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 16 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -10969,12 +10390,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 97，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -11024,12 +10439,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -11073,14 +10482,7 @@
       "role": "reference",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 721,
@@ -11094,14 +10496,7 @@
       "role": "reference",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 722,
@@ -11171,14 +10566,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 727,
@@ -11437,14 +10825,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 745,
@@ -11458,14 +10839,7 @@
       "role": "reference",
       "priority": 98,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 746,
@@ -11549,14 +10923,7 @@
       "role": "core",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 752,
@@ -11584,14 +10951,7 @@
       "role": "reference",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 754,
@@ -11605,14 +10965,7 @@
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 755,
@@ -11682,14 +11035,7 @@
       "role": "reference",
       "priority": 98,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 760,
@@ -11787,14 +11133,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 767,
@@ -11850,14 +11189,7 @@
       "role": "reference",
       "priority": 97,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 771,
@@ -11871,14 +11203,7 @@
       "role": "reference",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 772,
@@ -11920,14 +11245,7 @@
       "role": "reference",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 775,
@@ -12025,14 +11343,7 @@
       "role": "reference",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 781,
@@ -12046,14 +11357,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 782,
@@ -12123,14 +11427,7 @@
       "role": "reference",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 787,
@@ -12144,14 +11441,7 @@
       "role": "reference",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 788,
@@ -12179,14 +11469,7 @@
       "role": "core",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 790,
@@ -12214,14 +11497,7 @@
       "role": "core",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 792,
@@ -12445,14 +11721,7 @@
       "role": "advanced",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 808,
@@ -12514,12 +11783,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 96，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 16 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -12569,12 +11832,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 95，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -12604,14 +11861,7 @@
       "role": "reference",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 817,
@@ -12723,14 +11973,7 @@
       "role": "reference",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 825,
@@ -12828,14 +12071,7 @@
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 832,
@@ -12863,14 +12099,7 @@
       "role": "reference",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 834,
@@ -12912,14 +12141,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 837,
@@ -12939,12 +12161,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 97，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -13205,14 +12421,7 @@
       "role": "reference",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 856,
@@ -13352,14 +12561,7 @@
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 866,
@@ -13387,14 +12589,7 @@
       "role": "reference",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 868,
@@ -13499,14 +12694,7 @@
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 875,
@@ -13554,12 +12742,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 94，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -13827,14 +13009,7 @@
       "role": "reference",
       "priority": 97,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 897,
@@ -14044,14 +13219,7 @@
       "role": "reference",
       "priority": 97,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 912,
@@ -14148,12 +13316,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 97，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -14169,14 +13331,7 @@
       "role": "reference",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 919,
@@ -14232,14 +13387,7 @@
       "role": "core",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 923,
@@ -14294,12 +13442,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 98，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -14343,14 +13485,7 @@
       "role": "core",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 929,
@@ -14398,12 +13533,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 91，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -14537,12 +13666,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 98，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -14614,14 +13737,7 @@
       "role": "advanced",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 946,
@@ -14789,14 +13905,7 @@
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 16 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 958,
@@ -14816,12 +13925,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 92，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -14851,14 +13954,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 961,
@@ -14900,14 +13996,7 @@
       "role": "advanced",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 964,
@@ -14921,14 +14010,7 @@
       "role": "advanced",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 965,
@@ -14956,14 +14038,7 @@
       "role": "reference",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 967,
@@ -15117,14 +14192,7 @@
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 978,
@@ -15166,14 +14234,7 @@
       "role": "reference",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 16 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 981,
@@ -15221,12 +14282,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 91，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
@@ -15354,14 +14409,7 @@
       "role": "capstone",
       "priority": 98,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 993,
@@ -15417,14 +14465,7 @@
       "role": "core",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 997,
@@ -15444,12 +14485,6 @@
           "severity": "P2",
           "title": "高优先级但运行能力受限",
           "detail": "优先级 98，预览能力为 visual-only，教学入口需要写清运行边界。"
-        },
-        {
-          "code": "technique-overload",
-          "severity": "P3",
-          "title": "技术标签过载",
-          "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
         }
       ]
     },
