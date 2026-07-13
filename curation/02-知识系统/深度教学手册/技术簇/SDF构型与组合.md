@@ -6,6 +6,24 @@
 
 SDF 章节样本最多，不能只按“用了 raymarch”合并。学习时应先判断几何复杂度来自哪里：基础基元、空间变换、曲线局部坐标、材质 ID、还是大型场景组织。
 
+## 91 个条目的人工子路线
+
+不要按热度把 91 个条目一路读完。先判断每个 shader 的几何问题属于哪一类，再选择代表案例深读：
+
+| 子路线 | 先读 | 再读 | 判断标准 |
+|---|---|---|---|
+| 最小 sphere tracing 与调试常量 | `Ray Marching: Part 1`、`RayMarching starting point` | `SDF Tutorial 1 : box & balloon`、`Ray Marching: Part 2` | 重点是 ray、`MAX_STEPS/MAX_DIST/SURF_DIST`、hit/miss、normal，而不是复杂造型。 |
+| 基元词典、CSG 与材质 ID | `Raymarching - Primitives`、`HOWTO: Ray Marching` | `Ray Marching: Part 6`、`Raymarching Basic` | 主要学习 primitive 函数、union/subtract/intersect、smooth min、`vec2(distance,id)`。 |
+| 曲线、路径局部坐标与管线 | `Quadratic Bezier - distance`、`cables2` | `Decorated Christmas Spiral`、`h e e e l i x`、`Tunnel Cable` | 复杂度来自 closest point、arc length、path local coord，而不是硬建每根线。 |
+| 2D 图案挤出成 3D relief | `Extruded Truchet Pattern`、`Extruded Bauhaus Truchet Pattern` | `Abandoned Construction`、`Warped Extruded Skewed Grid`、`Truchet Tentacles` | 先有稳定 2D SDF pattern，再进入 `opExtrusion`、height、bevel、material。 |
+| 重复、折叠、度量替换与细胞空间 | `Torus Hive`、`Cellular Tiled Tunnel` | `Dual 3D Truchet Tiles`、`Maze Lattice`、`Random Subdivision Traversal` | 复杂度来自 local space transform、cell id、norm 替换，而不是更多对象。 |
+| 有机角色、骨架体块与平滑布尔 | `Happy Jumping`、`Mike` | `Arlo`、`Flying Centipede`、`Rabbit Character`、`DULL SKULL - Prometheus`、`Meditation for dummies` | 关注 ellipsoid/capsule/Bezier tube/segment、material id、简化 shadow SDF。 |
+| 植物、分子、微观有机 SDF | `Echeveria`、`Echeveria II` | `Splitting DNA`、`Bacterium`、`Entangled Vines`、`Crypt Roots` | 重点是 phyllotaxis、cell repeat、biology semantics，而不是泛泛的抽象管线。 |
+| 非严格 SDF、位移、抗锯齿与时间采样 | `Raymarching Antialiasing`、`Metaballs - Quintic` | `Page Curl Effect on Ball`、`Ray Marching Experiment 43`、`Pistons with Motion Blur` | distance 可能只是近似；主题是 step safety、filtering、temporal sampling。 |
+| 大型道具、机械装置与场景工程 | `ED-209`、`CyberTruck` | `Simple Greeble - Split4`、`Shadering Chameleon V2.0`、`Storm in a teacup` | `map` 已经是工程协议，要看模块边界、材质 ID、镜头和渲染预算。 |
+
+边界判断：如果主要问题是 cell boundary / DDA / quadtree traversal，应转到体素/网格遍历；如果主要问题是折叠递归/分形 DE，应转到空间重复折叠；如果主要问题是风格化构图/角色叙事，SDF 只是实现手段，主分类应跟学习目的走。
+
 ## SDF 学习判别地图
 
 SDF 学习的第一问题不是“是不是 raymarch”，而是这个距离场在解决哪一层问题：最小步进、基元词典、布尔/材质 ID、局部坐标、空间重复、表面位移、抗锯齿、时间采样、复杂角色，还是和网格 traversal 混合。很多作品都会同时出现 `map`、normal、shadow 和 AO，但真正的学习入口通常由几何复杂度来源决定。
