@@ -754,6 +754,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     keywords: ['composition.performance-codegolf', 'performance-codegolf', '性能', '短代码', '压缩表达', 'Code Golf', 'Demoscene', '4K intro', 'PC4k', 'executable graphics', 'live coding', 'loop budget', 'cheap approximation', 'macro', 'minified', 'golfed', 'timeline', 'beat', 'section', 'scene table', 'bitmask', 'BPM', 'StartOffset', 'sample count', 'tanh tone map', 'distance reciprocal', 'singularity', 'phosphor', 'nox', 'fantasy escape', 'mountainbytes', 'sync cord', 'ashlar', 'primitive portrait'],
   },
   {
+    label: '公式/密度/短码隧道',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/formula-density-tunnels.md',
+    keywords: ['formula-density-tunnels', '公式意象', '密度积分', '短码隧道', '飞行隧道', '非 SDF', '非sdf', 'log-polar', 'log polar', 'density accumulation', 'distance reciprocal', '1/d', '1/s', 'tanh tone map', 'formula blackhole', 'black hole formula', 'glowing tunnel', 'density tunnel', 'path flight', 'P(z)', 'mycorrhizae', 'singularity', 'clearly a bug', 'phosphor', 'root sanctum', 'then and before', 'dark transit', 'accretion', 'microraymarcher'],
+  },
+  {
     label: '复刻/完整Demo/工程案例',
     href: '/curation/knowledge/teaching-manual/technical-clusters/remake-demoscene.md',
     keywords: ['composition.remake-demoscene', 'remake-demoscene', '复刻', '致敬', '完整 demo', '工程案例', 'remake', 'tribute', 'demo production', 'compressed asset', 'procedural scene', 'Quake', 'Doom', 'Mario', 'Unreal', 'Fight Club', 'Terminator', 'ZX Spectrum', 'loader', 'CineShader', 'sector', 'brush', 'CSG', 'sprite', 'chiptune', 'Sound pass', 'CRT', 'cue sheet', 'audiovisual', 'mainSound', 'game remake', 'movie poster', 'shader engine', 'loader simulator'],

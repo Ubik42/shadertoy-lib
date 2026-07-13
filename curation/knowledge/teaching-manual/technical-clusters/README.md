@@ -23,6 +23,7 @@
 | 风格化插画/海报/NPR/笔触 | [style-illustration.md](style-illustration.md) | [06-composition/01-style-illustration.md](../06-composition/01-style-illustration.md) |
 | 大型场景/材质 ID/模块化/镜头 | [large-scene-organization.md](large-scene-organization.md) | [06-composition/02-large-scene-organization.md](../06-composition/02-large-scene-organization.md) |
 | 性能/压缩表达/Code Golf/Demoscene | [performance-codegolf.md](performance-codegolf.md) | [06-composition/03-performance-codegolf.md](../06-composition/03-performance-codegolf.md) |
+| 公式意象/密度积分/短码飞行隧道 | [formula-density-tunnels.md](formula-density-tunnels.md) | [06-composition/03-performance-codegolf.md](../06-composition/03-performance-codegolf.md) |
 | 复刻/致敬/完整 demo/工程案例 | [remake-demoscene.md](remake-demoscene.md) | [06-composition/04-remake-demoscene.md](../06-composition/04-remake-demoscene.md) |
 | Hash/噪声/fBM/域扭曲 | [noise-fbm-domain-warp.md](noise-fbm-domain-warp.md) | [01-foundation/03-hash-random-noise.md](../01-foundation/03-hash-random-noise.md) |
 | 云雾烟与体积积分 | [clouds-volume.md](clouds-volume.md) | [04-natural/03-clouds-fog-volume.md](../04-natural/03-clouds-fog-volume.md) |

@@ -60,6 +60,7 @@
 | 风格化插画、海报、笔触与非真实感渲染 | [打开](technical-clusters/style-illustration.md) |
 | 大型场景组织、材质 ID、模块化与镜头 | [打开](technical-clusters/large-scene-organization.md) |
 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | [打开](technical-clusters/performance-codegolf.md) |
+| 公式意象、密度积分与短码飞行隧道 | [打开](technical-clusters/formula-density-tunnels.md) |
 | 复刻、致敬、完整 demo 与工程案例 | [打开](technical-clusters/remake-demoscene.md) |
 | Hash、噪声、fBM 与域扭曲 | [打开](technical-clusters/noise-fbm-domain-warp.md) |
 | 云、雾、烟与体积积分 | [打开](technical-clusters/clouds-volume.md) |
