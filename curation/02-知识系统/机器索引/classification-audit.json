@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:29:47.072Z",
+  "generated_at": "2026-07-13T10:33:08.751Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -10,11 +10,11 @@
   "total": 1000,
   "issue_counts": {
     "thin-manual-reason": 46,
-    "low-visual-confidence": 186,
+    "low-visual-confidence": 175,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74,
-    "learning-visual-hard-mismatch": 41
+    "learning-visual-hard-mismatch": 40
   },
   "records": [
     {
@@ -6103,20 +6103,13 @@
       "name": "Echeveria II",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/自然与环境/植被/花朵_植物",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 350,
@@ -6264,19 +6257,13 @@
       "name": "Super Shader GUI 98",
       "primary_chapter": "systems.shader-app-game-ui",
       "primary_chapter_title": "Shader 内应用、小游戏、GUI 与文字系统",
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/UI_游戏_教学/图标_界面",
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
       "priority": 96,
       "preview_capability": "visual-only",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        },
         {
           "code": "high-priority-runtime-risk",
           "severity": "P2",
@@ -6319,26 +6306,13 @@
       "name": "Rolling hills",
       "primary_chapter": "natural.terrain-landscape",
       "primary_chapter_title": "地形、山谷、沙漠与自然场景",
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/自然与环境/植被/草地",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "地形自然章节通常应落在地形、洞穴、自然环境或大型场景类。 当前视觉主类：主分类/图像后处理/模糊_景深_散景"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 363,
@@ -6346,20 +6320,13 @@
       "name": "Filtering procedurals",
       "primary_chapter": "systems.texture-media",
       "primary_chapter_title": "纹理、Cubemap、视频与外部媒体",
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "reference",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 364,
@@ -6451,20 +6418,13 @@
       "name": "Smooth HSV",
       "primary_chapter": "foundation.coordinates-color",
       "primary_chapter_title": "坐标系统、时间驱动与调色",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 1,
       "role": "tutorial",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 370,
@@ -6891,20 +6851,13 @@
       "name": "SDF Tracing Visualization",
       "primary_chapter": "foundation.reading-debugging",
       "primary_chapter_title": "读 ShaderToy 工程、拆函数与调试",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.65,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.65，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 396,
@@ -7093,20 +7046,13 @@
       "name": "More spheres",
       "primary_chapter": "material.normals-shadows-ao",
       "primary_chapter_title": "法线、阴影、AO 与基础光照",
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 408,
@@ -7171,19 +7117,12 @@
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
       "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 412,
@@ -7240,20 +7179,13 @@
       "name": "Bandlimited Synthesis 1",
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 416,
@@ -7276,18 +7208,12 @@
       "primary_chapter": "systems.audio-interaction",
       "primary_chapter_title": "音频、鼠标、键盘与交互控制",
       "visual_category": "主分类/UI_游戏_教学/图标_界面",
-      "visual_confidence": 0.71,
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        },
         {
           "code": "review-queue-runtime-risk",
           "severity": "P2",
@@ -10516,7 +10442,7 @@
       "name": "Elephant",
       "primary_chapter": "composition.large-scene-organization",
       "primary_chapter_title": "大型场景组织、材质 ID、模块化与镜头",
-      "visual_category": "主分类/生物与角色/动物_怪物",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "capstone",
@@ -12163,8 +12089,8 @@
       "name": "Sphere FBM Terrain",
       "primary_chapter": "natural.terrain-landscape",
       "primary_chapter_title": "地形、山谷、沙漠与自然场景",
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
-      "visual_confidence": 0.91,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
       "priority": 94,
@@ -12175,6 +12101,12 @@
           "severity": "P3",
           "title": "技术标签过载",
           "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
+        },
+        {
+          "code": "learning-visual-hard-mismatch",
+          "severity": "P2",
+          "title": "学习主类与视觉主类需要复核",
+          "detail": "地形自然章节通常应落在地形、洞穴、自然环境或大型场景类。 当前视觉主类：主分类/UI_游戏_教学/教程_技法图鉴"
         }
       ]
     },
@@ -12205,7 +12137,7 @@
       "name": "Phyllotaxes",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/自然与环境/植被/花朵_植物",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
@@ -13682,20 +13614,13 @@
       "name": "grass field with blades",
       "primary_chapter": "natural.terrain-landscape",
       "primary_chapter_title": "地形、山谷、沙漠与自然场景",
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/自然与环境/植被/草地",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "地形自然章节通常应落在地形、洞穴、自然环境或大型场景类。 当前视觉主类：主分类/生物与角色/细胞_血管_有机结构"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 774,
@@ -14979,7 +14904,7 @@
       "name": "Arlo",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
@@ -16448,20 +16373,13 @@
       "name": "filtered checker (box, 2D)",
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 935,

@@ -1,6 +1,6 @@
 # 1000 个 Shader 学习分类总览
 
-生成时间：2026-07-13T10:29:47.061Z
+生成时间：2026-07-13T10:33:08.740Z
 
 这份文档是给人看的单文件学习分类一览。每个 shader 只出现一次，按“学习阶段 -> 学习章节 -> shader”组织；它比按热度排序的附录更适合检查分类是否合理。
 
@@ -33,7 +33,7 @@
 | 43 | Palettes | 余弦调色板公式演示 shader | 1/教程/98 | UI_游戏_教学/教程_技法图鉴 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ll2GD3-Palettes.md) |
 | 165 | [SIG2014] - Total Noob | 极坐标入门 shader | 1/教程/92 | 抽象与图案/发光抽象_霓虹 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdlSDs-_SIG2014_-_Total_Noob.md) |
 | 223 | Will it blend | 颜色插值方式对比 shader | 2/参考/95 | UI_游戏_教学/教程_技法图鉴 | 3 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsdGzN-Will_it_blend.md) |
-| 369 | Smooth HSV | 平滑 HSV 转 RGB 的颜色空间演示 | 1/教程/92 | 抽象与图案/几何阵列 | 2 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsS3Wc-Smooth_HSV.md) |
+| 369 | Smooth HSV | 平滑 HSV 转 RGB 的颜色空间演示 | 1/教程/92 | UI_游戏_教学/教程_技法图鉴 | 2 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsS3Wc-Smooth_HSV.md) |
 | 938 | Glossy Gradients | 极简迭代余弦渐变 shader | 1/案例/82 | UI_游戏_教学/图标_界面 | 8 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lX2GDR-Glossy_Gradients.md) |
 | 951 | Sphere mappings | 球面 UV/投影方案对比 shader | 2/教程/92 | 宇宙与科幻/行星_卫星 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sjXW1-Sphere_mappings.md) |
 
@@ -71,7 +71,7 @@
 | 385 | Shiny Circle | 低复杂度的 2D 发光圆环 | 1/教程/85 | 宇宙与科幻/能量场_激光_等离子 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltBXRc-Shiny_Circle.md) |
 | 400 | Segmented spiral whirlpool | 短小的极坐标分段 SDF 漩涡 | 2/案例/86 | 抽象与图案/发光抽象_霓虹 | 6 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ctcRl-Segmented_spiral_whirlpool.md) |
 | 410 | Bokeh Paralax | 程序化 2D bokeh 背景 | 2/案例/86 | 图像后处理/模糊_景深_散景 | 6 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4s2yW1-Bokeh_Paralax.md) |
-| 415 | Bandlimited Synthesis 1 | 余弦调色函数的带限合成示例 | 3/教程/92 | 图像后处理/像素_ASCII_低保真 | 8 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WtScDt-Bandlimited_Synthesis_1.md) |
+| 415 | Bandlimited Synthesis 1 | 余弦调色函数的带限合成示例 | 3/教程/92 | UI_游戏_教学/教程_技法图鉴 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WtScDt-Bandlimited_Synthesis_1.md) |
 | 424 | Heart - 2D | 极简 2D 心形公式 shader | 1/教程/88 | 抽象与图案/几何阵列 | 4 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsfGRn-Heart_-_2D.md) |
 | 429 | Smooth Noise Contours | 单 pass 的抗锯齿噪声等高线 shader | 3/教程/92 | 自然与环境/地形/山脉_峡谷 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldscWH-Smooth_Noise_Contours.md) |
 | 442 | Ring Twister | 完全 2D 的扭转环带 shader | 2/核心/89 | 抽象与图案/几何阵列 | 5 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xt23z3-Ring_Twister.md) |
@@ -103,7 +103,7 @@
 | 844 | Fourier - interpolation | 很适合作教学的 DFT 曲线插值 shader | 3/教程/95 | 抽象与图案/几何阵列 | 3 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4lGSDw-Fourier_-_interpolation.md) |
 | 854 | Hexagon X5 | log-polar 六边形 Truchet 图案 shader | 2/核心/88 | 材质与物体/金属_PBR 材质 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4cVfWG-Hexagon_X5.md) |
 | 930 | 2D SDF Toy | 2D SDF 调试与教学 shader | 2/教程/93 | 抽象与图案/几何阵列 | 6 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsyGRW-2D_SDF_Toy.md) |
-| 934 | filtered checker (box, 2D) | 程序棋盘格解析滤波教学 shader | 3/教程/93 | 图像后处理/像素_ASCII_低保真 | 9 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlcSz2-filtered_checker_box_2D_.md) |
+| 934 | filtered checker (box, 2D) | 程序棋盘格解析滤波教学 shader | 3/教程/93 | UI_游戏_教学/教程_技法图鉴 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlcSz2-filtered_checker_box_2D_.md) |
 | 943 | smoke rings | 2D 程序烟环 | 2/案例/88 | 图像后处理/水彩_素描_风格化 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dVXDt-smoke_rings.md) |
 | 959 | Light Circles | 19 行极简日食 halo shader | 1/案例/82 | 宇宙与科幻/行星_卫星 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MlyGzW-Light_Circles.md) |
 | 967 | Smoothstep Integral | 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader | 3/教程/90 | 材质与物体/液体_黏液_凝胶 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/sdBSWc-Smoothstep_Integral.md) |
@@ -167,7 +167,7 @@
 |---:|---|---|---|---|---:|---|---|
 | 91 | [SH17C] Raymarching tutorial | 完全用 Shadertoy 实现的 raymarching 交互教程 | 3/教程/100 | UI_游戏_教学/教程_技法图鉴 | 11 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dSfRc-_SH17C_Raymarching_tutorial.md) |
 | 152 | Raymarching in Raymarching | 把 raymarching 过程本身 raymarch 出来的... | 3/教程/95 | UI_游戏_教学/教程_技法图鉴 | 2 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wlSGWy-Raymarching_in_Raymarching.md) |
-| 395 | SDF Tracing Visualization | 用于解释 SDF sphere tracing 的可视化 sh... | 3/教程/96 | 抽象与图案/几何阵列 | 6 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lslXD8-SDF_Tracing_Visualization.md) |
+| 395 | SDF Tracing Visualization | 用于解释 SDF sphere tracing 的可视化 sh... | 3/教程/96 | UI_游戏_教学/教程_技法图鉴 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lslXD8-SDF_Tracing_Visualization.md) |
 | 646 | [SH17C] Let's Make A Ray Marcher | 交互式 raymarching 教程 shader | 3/教程/97 | UI_游戏_教学/教程_技法图鉴 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdBfRK-_SH17C_Let_s_Make_A_Ray_Marcher.md) |
 | 711 | 2D Vector Field Flow | 矢量场/速度场可视化工具 | 2/教程/91 | 抽象与图案/平铺_Truchet_Voronoi | 6 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4s23DG-2D_Vector_Field_Flow.md) |
 
@@ -236,7 +236,7 @@
 | 340 | Bender | 教育用途的 SDF 卡通角色建模示例 | 4/核心/91 | 生物与角色/动物_怪物 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4slSWf-Bender.md) |
 | 342 | Truchet Tentacles | 3D Truchet 管道场景 | 4/核心/90 | 材质与物体/金属_PBR 材质 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldfGWn-Truchet_Tentacles.md) |
 | 345 | [SH18] Woman | 固定视角的程序人体雕塑 shader | 5/进阶/91 | 生物与角色/人物_人脸 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tdcWS-_SH18_Woman.md) |
-| 349 | Echeveria II | 程序化多肉莲座花 | 4/核心/90 | 抽象与图案/平铺_Truchet_Voronoi | 6 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WtGXWm-Echeveria_II.md) |
+| 349 | Echeveria II | 程序化多肉莲座花 | 4/核心/90 | 自然与环境/植被/花朵_植物 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WtGXWm-Echeveria_II.md) |
 | 350 | Hologram Boxes | 全息沙盘式 raymarch 场景 | 3/核心/87 | 材质与物体/机械_装置_显示设备 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3tX3R4-Hologram_Boxes.md) |
 | 351 | Dual 3D Truchet Tiles | 高密度 3D Truchet 管道迷宫 | 4/进阶/91 | 抽象与图案/平铺_Truchet_Voronoi | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4l2cD3-Dual_3D_Truchet_Tiles.md) |
 | 367 | Wait.. what? CyberTruck! | 手工 SDF 建模的 Cybertruck 霓虹展示 | 5/进阶/91 | 材质与物体/机械_装置_显示设备 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wdGXzK-Wait.._what_CyberTruck_.md) |
@@ -269,7 +269,7 @@
 | 648 | Meditation for dummies | SDF 人头角色建模 shader | 5/参考/92 | 材质与物体/蜡质_皮肤_次表面散射 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Md3GR4-Meditation_for_dummies.md) |
 | 659 | Extruded Truchet Pattern | 挤出式 Truchet SDF shader | 3/核心/90 | UI_游戏_教学/教程_技法图鉴 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ttVBzd-Extruded_Truchet_Pattern.md) |
 | 672 | Ray Marching: Part 2 | ray marching 教程 shader | 2/教程/96 | UI_游戏_教学/教程_技法图鉴 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lt33z7-Ray_Marching_Part_2.md) |
-| 690 | Phyllotaxes | Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄... | 5/参考/93 | 生物与角色/细胞_血管_有机结构 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wllczX-Phyllotaxes.md) |
+| 690 | Phyllotaxes | Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄... | 5/参考/93 | 自然与环境/植被/花朵_植物 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wllczX-Phyllotaxes.md) |
 | 693 | SDF Tutorial 1 : box & balloon | 这是一个非常适合人类学习的 SDF 教程条目 | 2/教程/98 | UI_游戏_教学/教程_技法图鉴 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xl2XWt-SDF_Tutorial_1_box_balloon.md) |
 | 696 | Moebius Ants | Moebius Ants 是纯程序 SDF 场景 | 5/参考/93 | 生物与角色/动物_怪物 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XssczX-Moebius_Ants.md) |
 | 702 | ᴇ  s  ᴄ  ʜ  ᴇ  ʀ  ᴡ  ᴀ  ᴠ  ᴇ | 重建模量的 SDF 人物/雕塑 shader | 5/参考/93 | 图像后处理/水彩_素描_风格化 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wtf3RM-_s_.md) |
@@ -285,7 +285,7 @@
 | 825 | [SH18] Rabbit Character | 用 SDF 平滑布尔组合搭出来的卡通角色 shader | 4/核心/93 | 生物与角色/骨骼_动作_程序角色 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlccWH-_SH18_Rabbit_Character.md) |
 | 834 | UV Mapping Truchet Tiles | 重点研究 Truchet 管段 UV mapping 的 ra... | 4/进阶/94 | 抽象与图案/平铺_Truchet_Voronoi | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/NddGzH-UV_Mapping_Truchet_Tiles.md) |
 | 847 | Shadering Chameleon V2.0 | 很完整的 SDF 角色小场景 | 5/参考/94 | 材质与物体/机械_装置_显示设备 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Msc3z8-Shadering_Chameleon_V2.0.md) |
-| 848 | Arlo | Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景 | 5/参考/95 | 材质与物体/液体_黏液_凝胶 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dtGWM-Arlo.md) |
+| 848 | Arlo | Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景 | 5/参考/95 | UI_游戏_教学/教程_技法图鉴 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dtGWM-Arlo.md) |
 | 866 | Abandoned Construction | 程序化 herringbone 建筑场景 shader | 5/参考/93 | UI_游戏_教学/小游戏 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wdVGD3-Abandoned_Construction.md) |
 | 870 | Crypt Roots | 程序根系洞穴 raymarch | 3/核心/88 | 生物与角色/细胞_血管_有机结构 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wdXSWn-Crypt_Roots.md) |
 | 897 | Neon Tunnel | 以 SDF 路径和 glow accumulation 为核心... | 2/案例/86 | 图像后处理/水彩_素描_风格化 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wl2SRK-Neon_Tunnel.md) |
@@ -343,7 +343,7 @@
 | 357 | mandelbrot orbit trap periods | Mandelbrot orbit trap 周期可视化 | 3/核心/88 | 抽象与图案/分形 | 5 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Wl2Gz1-mandelbrot_orbit_trap_periods.md) |
 | 372 | Shaderdough fairy | 二十面体折叠和扭曲生成的霓虹抽象体 | 4/核心/89 | 生物与角色/人物_人脸 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4lGyW1-Shaderdough_fairy.md) |
 | 387 | Ethereal | 短代码的体积分形渲染 | 3/案例/86 | 宇宙与科幻/星云 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltB3DG-Ethereal.md) |
-| 411 | Mandelbrot - distance | Mandelbrot distance estimation 示例 | 3/教程/92 | 抽象与图案/分形 | 6 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsX3W4-Mandelbrot_-_distance.md) |
+| 411 | Mandelbrot - distance | Mandelbrot distance estimation 示例 | 3/教程/92 | 抽象与图案/分形 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsX3W4-Mandelbrot_-_distance.md) |
 | 432 | Planet Fall | 基于球面 Fibonacci 分布的有机星球 raymarch... | 4/核心/91 | 宇宙与科幻/行星_卫星 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lltBWB-Planet_Fall.md) |
 | 434 | Plants growing from nowhere | 用 log-spherical 映射生成螺旋植物的单 pass... | 4/核心/91 | 材质与物体/机械_装置_显示设备 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/cdVXDK-Plants_growing_from_nowhere.md) |
 | 438 | Portal 1 | 把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起... | 5/进阶/93 | 材质与物体/金属_PBR 材质 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tl3GW2-Portal_1.md) |
@@ -465,7 +465,7 @@
 | 250 | Path traced GI | 多 buffer path traced GI 实验 | 5/参考/94 | UI_游戏_教学/教程_技法图鉴 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Wt3XRX-Path_traced_GI.md) |
 | 263 | Soft Shadow Variation | raymarch 软阴影算法对照 shader | 3/教程/95 | UI_游戏_教学/教程_技法图鉴 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsKcDD-Soft_Shadow_Variation.md) |
 | 310 | Basic Montecarlo | 渐进式 Monte Carlo/path tracing 教学... | 4/进阶/94 | UI_游戏_教学/教程_技法图鉴 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsdGzl-Basic_Montecarlo.md) |
-| 407 | More spheres | 简单但完整的彩球 path tracer | 4/核心/91 | 图像后处理/模糊_景深_散景 | 8 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsX3DH-More_spheres.md) |
+| 407 | More spheres | 简单但完整的彩球 path tracer | 4/核心/91 | 抽象与图案/几何阵列 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsX3DH-More_spheres.md) |
 | 428 | Analytic Normals 3D | 3D value noise 解析法线教学 shader | 4/进阶/94 | 抽象与图案/噪声纹理 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XttSz2-Analytic_Normals_3D.md) |
 | 430 | Shiny sphere lights | 解析几何灯光 demo | 4/核心/91 | 抽象与图案/几何阵列 | 10 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltjGDd-Shiny_sphere_lights.md) |
 | 475 | stochastic path tracer v1 | 教学型随机路径追踪器 | 5/参考/94 | 材质与物体/建筑_城市_室内 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ddcRn-stochastic_path_tracer_v1.md) |
@@ -695,7 +695,7 @@
 | 272 | Frozen Barrens | 多 pass 科幻冰原 shader | 5/封顶/92 | 材质与物体/玻璃_水晶_宝石 | 15 | P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XltGRX-Frozen_Barrens.md) |
 | 276 | Swiss Alps | 多 pass 阿尔卑斯山体与体积云 shader | 5/封顶/94 | 自然与环境/地形/山脉_峡谷 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ttcSD8-Swiss_Alps.md) |
 | 312 | Neptune Racing | 带声音的外星地形竞速飞行 shader | 4/核心/90 | 宇宙与科幻/行星_卫星 | 15 | P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtX3Rr-Neptune_Racing.md) |
-| 362 | Rolling hills | 低机位草坡 raymarch 场景 | 4/核心/90 | 图像后处理/模糊_景深_散景 | 8 | P2:视觉主分类低置信度；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xsf3zX-Rolling_hills.md) |
+| 362 | Rolling hills | 低机位草坡 raymarch 场景 | 4/核心/90 | 自然与环境/植被/草地 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xsf3zX-Rolling_hills.md) |
 | 393 | Terrain Erosion Noise | 多 pass 地形侵蚀噪声示例 | 4/核心/92 | 自然与环境/地形/山脉_峡谷 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/7ljcRW-Terrain_Erosion_Noise.md) |
 | 457 | Desert Passage | 沿正弦路径前进的沙漠洞穴 raymarch 场景 | 4/核心/90 | 自然与环境/地形/山脉_峡谷 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtyGzc-Desert_Passage.md) |
 | 470 | Woods | 程序化森林 SDF 场景 | 5/核心/91 | 自然与环境/地形/山脉_峡谷 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsfGD4-Woods.md) |
@@ -704,10 +704,10 @@
 | 571 | RME4 - Crater | 程序化陨石坑地貌 shader | 3/核心/90 | 自然与环境/地形/山脉_峡谷 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MlSBDt-RME4_-_Crater.md) |
 | 626 | Bridge | 单 pass raymarch 雪地桥梁场景 | 4/核心/90 | 自然与环境/地形/雪地_冰面 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mds3z2-Bridge.md) |
 | 687 | Advanced Terrain Erosion Filter | 程序地形侵蚀滤镜 | 5/参考/94 | 自然与环境/地形/山脉_峡谷 | 14 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wXcfWn-Advanced_Terrain_Erosion_Filter.md) |
-| 688 | Sphere FBM Terrain | Sphere FBM Terrain 的核心不是“噪声高度地形” | 5/参考/94 | 自然与环境/地形/山脉_峡谷 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3dGSWR-Sphere_FBM_Terrain.md) |
+| 688 | Sphere FBM Terrain | Sphere FBM Terrain 的核心不是“噪声高度地形” | 5/参考/94 | UI_游戏_教学/教程_技法图鉴 | 14 | P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3dGSWR-Sphere_FBM_Terrain.md) |
 | 727 | The Cave | 程序洞穴 raymarch 与三平面纹理材质结合的 shader | 3/核心/88 | UI_游戏_教学/小游戏 | 7 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsX3RH-The_Cave.md) |
 | 751 | [SH16B] valley flight | 山谷飞行 raymarch | 4/核心/92 | 自然与环境/地形/山脉_峡谷 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XldGR7-_SH16B_valley_flight.md) |
-| 773 | grass field with blades | SDF 独立草叶草场 | 5/参考/95 | 生物与角色/细胞_血管_有机结构 | 12 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/dd2cWh-grass_field_with_blades.md) |
+| 773 | grass field with blades | SDF 独立草叶草场 | 5/参考/95 | 自然与环境/植被/草地 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/dd2cWh-grass_field_with_blades.md) |
 | 779 | Dry Rocky Gorge | 单 pass 的峡谷飞行 terrain shader | 4/核心/92 | 自然与环境/地形/山脉_峡谷 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lslfRN-Dry_Rocky_Gorge.md) |
 | 810 | Terrain Tubes | “高度场地形 + SDF 管道”的完整场景 shader | 4/核心/90 | 自然与环境/地形/山脉_峡谷 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sjXzG-Terrain_Tubes.md) |
 | 859 | Eroded Terrain Noise | 用解析导数噪声模拟侵蚀沟壑的 procedural terra... | 4/进阶/94 | 自然与环境/地形/山脉_峡谷 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MtGcWh-Eroded_Terrain_Noise.md) |
@@ -971,7 +971,7 @@
 | 319 | pixelScreen | LED 屏幕音频可视化与 bloom 管线 | 5/进阶/93 | 材质与物体/机械_装置_显示设备 | 14 | P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdG3Wc-pixelScreen.md) |
 | 388 | Hexagone | 音乐语境的六角线网 shader | 3/核心/89 | 生物与角色/细胞_血管_有机结构 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wsl3WB-Hexagone.md) |
 | 405 | 4D Beats | 音频同步的 4D 网格发光 shader | 4/进阶/90 | 宇宙与科幻/能量场_激光_等离子 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tfK3Dy-4D_Beats.md) |
-| 417 | Techno Song (sound) | GPU techno song + 可视化界面 | 5/参考/94 | UI_游戏_教学/图标_界面 | 6 | P2:视觉主分类低置信度；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/sls3WM-Techno_Song_sound_.md) |
+| 417 | Techno Song (sound) | GPU techno song + 可视化界面 | 5/参考/94 | UI_游戏_教学/图标_界面 | 6 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/sls3WM-Techno_Song_sound_.md) |
 | 418 | Starleidoscope | 音乐驱动的星空万花筒 | 3/核心/89 | UI_游戏_教学/教程_技法图鉴 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ftt3R7-Starleidoscope.md) |
 | 440 | ♫ Sailing Beyond - Hyper Tunnel | demoscene 风格的音乐隧道 shader | 4/核心/90 | 自然与环境/地形/山脉_峡谷 | 12 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel.md) |
 | 480 | Abandoned base | 带程序化音频的废弃基地走廊 | 5/参考/92 | 材质与物体/建筑_城市_室内 | 12 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsSSRW-Abandoned_base.md) |
@@ -1002,7 +1002,7 @@
 | 226 | Texture - Better Filtering | 单次纹理采样的改进滤波演示 | 2/教程/94 | UI_游戏_教学/教程_技法图鉴 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsfGDn-Texture_-_Better_Filtering.md) |
 | 274 | Reprojection | 2D 图像到 3D proxy 场景的重投影 demo | 3/核心/89 | 材质与物体/建筑_城市_室内 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdlGzH-Reprojection.md) |
 | 296 | Copper / Flesh | 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验 | 5/进阶/92 | UI_游戏_教学/教程_技法图鉴 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WljSWz-Copper_Flesh.md) |
-| 363 | Filtering procedurals | 程序纹理抗锯齿教学 shader | 4/参考/93 | 图像后处理/像素_ASCII_低保真 | 9 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdjGR1-Filtering_procedurals.md) |
+| 363 | Filtering procedurals | 程序纹理抗锯齿教学 shader | 4/参考/93 | UI_游戏_教学/教程_技法图鉴 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdjGR1-Filtering_procedurals.md) |
 | 374 | Reprojection II | cubemap 重投影实验 | 4/核心/90 | 材质与物体/建筑_城市_室内 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Msf3z4-Reprojection_II.md) |
 | 376 | Twisted Columns | 2D 纹理扭曲/柱阵旋涡 shader | 2/案例/85 | 材质与物体/建筑_城市_室内 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xl2GRc-Twisted_Columns.md) |
 | 488 | Asymmetric Hexagon Landscape | 预计算 cubemap 距离场驱动的非对称六边形地景 | 5/参考/93 | 生物与角色/细胞_血管_有机结构 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tdtyDs-Asymmetric_Hexagon_Landscape.md) |
@@ -1042,7 +1042,7 @@
 | 295 | synthetic aperture | 合成孔径/相控阵干涉可视化 shader | 3/参考/88 | 宇宙与科幻/能量场_激光_等离子 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldlSzX-synthetic_aperture.md) |
 | 326 | Sunset Drive Unlimited | Shadertoy 内的可玩 synthwave endles... | 5/封顶/95 | 材质与物体/机械_装置_显示设备 | 16 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wtS3W3-Sunset_Drive_Unlimited.md) |
 | 335 | quadtree 3 | 极短的 quadtree 可视化 shader | 2/教程/88 | 生物与角色/细胞_血管_有机结构 | 2 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lljSDy-quadtree_3.md) |
-| 359 | Super Shader GUI 98 | 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 5/参考/96 | 图像后处理/像素_ASCII_低保真 | 9 | P2:视觉主分类低置信度；P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xs2cR1-Super_Shader_GUI_98.md) |
+| 359 | Super Shader GUI 98 | 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 5/参考/96 | UI_游戏_教学/图标_界面 | 9 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xs2cR1-Super_Shader_GUI_98.md) |
 | 378 | Marble Marcher: SE | 把 Marble Marcher 移植到 Shadertoy... | 5/封顶/95 | UI_游戏_教学/小游戏 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3lKyDR-Marble_Marcher_SE.md) |
 | 398 | [SH16C] Contra | 这是一个把 Contra 横版动作游戏压进 Shadertoy... | 5/封顶/95 | 材质与物体/机械_装置_显示设备 | 12 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XltGDr-_SH16C_Contra.md) |
 | 447 | Crossy Penguin [MIGJRV] | 这是一个把 Crossy Road 类型玩法改写成 Shade... | 5/封顶/94 | 自然与环境/地形/雪地_冰面 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dKXDG-Crossy_Penguin_MIGJRV_.md) |
@@ -1170,7 +1170,7 @@
 | 524 | The Popular Shader | demoscene 风格的机器人舞台 shader | 5/参考/92 | 材质与物体/建筑_城市_室内 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdB3Dw-The_Popular_Shader.md) |
 | 537 | Industrial Complex | 重复工业走廊 raymarch 场景 | 4/核心/90 | 材质与物体/建筑_城市_室内 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MtdSWS-Industrial_Complex.md) |
 | 545 | M-O (from Wall-E) | 无贴图 SDF 角色场景 | 5/核心/92 | 材质与物体/建筑_城市_室内 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WdVfRc-M-O_from_Wall-E_.md) |
-| 595 | Elephant | 复杂的 procedural SDF 象群场景 | 5/封顶/96 | 生物与角色/动物_怪物 | 14 | P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dKGWm-Elephant.md) |
+| 595 | Elephant | 复杂的 procedural SDF 象群场景 | 5/封顶/96 | UI_游戏_教学/教程_技法图鉴 | 14 | P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dKGWm-Elephant.md) |
 | 596 | Infinite City | 用 2D Voronoi 快速生成无限城市等值面的 shader | 4/核心/90 | 生物与角色/细胞_血管_有机结构 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4df3DS-Infinite_City.md) |
 | 619 | Shuto Highway 83 | 单 pass 程序化城市/高速道路 shader | 5/封顶/96 | 材质与物体/建筑_城市_室内 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdyyDV-Shuto_Highway_83.md) |
 | 665 | On the salt lake | 单 pass SDF 人物步行动画 | 5/参考/94 | 图像后处理/水彩_素描_风格化 | 9 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/fsXcR8-On_the_salt_lake.md) |
