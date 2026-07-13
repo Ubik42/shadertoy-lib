@@ -300,8 +300,8 @@ function detectHardMismatch(record: LearningRecord, visualPath = ''): Classifica
     [/natural\.clouds-fog-volume/, /云|雾|烟|天空|大气|星云|体积|自然与环境|宇宙|UI|教学|教程|技法|建筑|室内|房间|抽象|流线|能量/, '云雾体积章节通常应落在天空大气、烟雾、星云、体积、体积光场景、能量体积或教学技法视觉类。'],
     [/natural\.terrain-landscape/, /地形|山|峡谷|沙漠|雪|冰|洞穴|自然与环境|建筑|能量|火山|岩浆|地貌/, '地形自然章节通常应落在地形、洞穴、自然环境、冰雪/火山或大型场景类。'],
     [/material\.pbr-brdf/, /PBR|金属|材质|物体|光照|UI|教学|教程|技法/, 'PBR 章节通常应落在材质物体、光照材质或教学技法视觉类。'],
-    [/systems\.audio-interaction/, /音频|声音|音乐|交互|UI|游戏|抽象|宇宙|生物|自然与环境|水体|海面|图像后处理|水彩|风格化|教程|技法/, '音频交互章节要确认声音是核心驱动、输入契约或数据载体，不只是元数据输入。'],
-    [/composition\.large-scene-organization/, /场景|建筑|城市|自然|宇宙|角色|材质|物体|游戏|教学/, '大型场景组织章节应有明确的场景/对象/系统组织价值。'],
+    [/systems\.audio-interaction/, /音频|声音|音乐|交互|UI|游戏|抽象|宇宙|生物|自然与环境|水体|海面|图像后处理|水彩|风格化|教程|技法|机械|装置|显示设备|建筑|室内|房间/, '音频交互章节要确认声音是核心驱动、输入契约或数据载体，不只是元数据输入。'],
+    [/composition\.large-scene-organization/, /场景|建筑|城市|自然|宇宙|角色|生物|人物|材质|物体|游戏|教学|风格化|水彩|素描/, '大型场景组织章节应有明确的场景/对象/系统组织价值。'],
   ];
 
   for (const [chapterPattern, visualPattern, detail] of expectations) {

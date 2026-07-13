@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:52:05.251Z",
+  "generated_at": "2026-07-13T10:54:48.790Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -14,7 +14,7 @@
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74,
-    "learning-visual-hard-mismatch": 23
+    "learning-visual-hard-mismatch": 11
   },
   "records": [
     {
@@ -5417,7 +5417,7 @@
       "name": "Neptune Racing",
       "primary_chapter": "natural.terrain-landscape",
       "primary_chapter_title": "地形、山谷、沙漠与自然场景",
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/地形/雪地_冰面",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
@@ -5429,12 +5429,6 @@
           "severity": "P3",
           "title": "技术标签过载",
           "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "地形自然章节通常应落在地形、洞穴、自然环境、冰雪/火山或大型场景类。 当前视觉主类：主分类/宇宙与科幻/行星_卫星"
         }
       ]
     },
@@ -5554,12 +5548,6 @@
           "severity": "P3",
           "title": "技术标签过载",
           "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动、输入契约或数据载体，不只是元数据输入。 当前视觉主类：主分类/材质与物体/机械_装置_显示设备"
         }
       ]
     },
@@ -8010,20 +7998,13 @@
       "name": "Kelp Forest",
       "primary_chapter": "natural.water-ocean",
       "primary_chapter_title": "水体与海面",
-      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "visual_category": "主分类/自然与环境/水体/水下_潜水感",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "水体章节通常应落在水体、液体、玻璃/折射或自然环境视觉类。 当前视觉主类：主分类/材质与物体/蜡质_皮肤_次表面散射"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 468,
@@ -8171,20 +8152,13 @@
       "name": "Underground Passageway",
       "primary_chapter": "natural.terrain-landscape",
       "primary_chapter_title": "地形、山谷、沙漠与自然场景",
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/自然与环境/地形/洞穴_岩壁",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "地形自然章节通常应落在地形、洞穴、自然环境、冰雪/火山或大型场景类。 当前视觉主类：主分类/材质与物体/金属_PBR 材质"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 477,
@@ -8253,14 +8227,7 @@
       "role": "reference",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动、输入契约或数据载体，不只是元数据输入。 当前视觉主类：主分类/材质与物体/建筑_城市_室内"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 481,
@@ -8520,7 +8487,7 @@
       "name": "Ishigami Kouko",
       "primary_chapter": "composition.large-scene-organization",
       "primary_chapter_title": "大型场景组织、材质 ID、模块化与镜头",
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/生物与角色/人物_人脸",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "capstone",
@@ -8544,12 +8511,6 @@
           "severity": "P3",
           "title": "技术标签过载",
           "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "大型场景组织章节应有明确的场景/对象/系统组织价值。 当前视觉主类：主分类/图像后处理/水彩_素描_风格化"
         }
       ]
     },
@@ -10147,20 +10108,13 @@
       "name": "Cross-Galactic Ocean",
       "primary_chapter": "natural.water-ocean",
       "primary_chapter_title": "水体与海面",
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "水体章节通常应落在水体、液体、玻璃/折射或自然环境视觉类。 当前视觉主类：主分类/生物与角色/细胞_血管_有机结构"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 595,
@@ -10293,20 +10247,13 @@
       "name": "Synthwave song (sound)",
       "primary_chapter": "systems.audio-interaction",
       "primary_chapter_title": "音频、鼠标、键盘与交互控制",
-      "visual_category": "主分类/材质与物体/机械_装置_显示设备",
+      "visual_category": "主分类/抽象与图案/发光抽象_霓虹",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动、输入契约或数据载体，不只是元数据输入。 当前视觉主类：主分类/材质与物体/机械_装置_显示设备"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 603,
@@ -10676,7 +10623,7 @@
       "name": "Castaway",
       "primary_chapter": "natural.water-ocean",
       "primary_chapter_title": "水体与海面",
-      "visual_category": "主分类/UI_游戏_教学/小游戏",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
@@ -10694,12 +10641,6 @@
           "severity": "P3",
           "title": "技术标签过载",
           "detail": "当前技术路径 15 条，可能需要区分核心技术和附带技术。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "水体章节通常应落在水体、液体、玻璃/折射或自然环境视觉类。 当前视觉主类：主分类/UI_游戏_教学/小游戏"
         }
       ]
     },
@@ -11323,20 +11264,13 @@
       "name": "On the salt lake",
       "primary_chapter": "composition.large-scene-organization",
       "primary_chapter_title": "大型场景组织、材质 ID、模块化与镜头",
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "大型场景组织章节应有明确的场景/对象/系统组织价值。 当前视觉主类：主分类/图像后处理/水彩_素描_风格化"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 666,
@@ -12927,14 +12861,7 @@
       "role": "reference",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动、输入契约或数据载体，不只是元数据输入。 当前视觉主类：主分类/材质与物体/机械_装置_显示设备"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 761,
@@ -13024,12 +12951,6 @@
           "severity": "P3",
           "title": "技术标签过载",
           "detail": "当前技术路径 14 条，可能需要区分核心技术和附带技术。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "音频交互章节要确认声音是核心驱动、输入契约或数据载体，不只是元数据输入。 当前视觉主类：主分类/材质与物体/建筑_城市_室内"
         }
       ]
     },
