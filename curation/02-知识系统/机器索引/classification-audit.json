@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:19:23.122Z",
+  "generated_at": "2026-07-13T10:22:39.828Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -9,12 +9,12 @@
   },
   "total": 1000,
   "issue_counts": {
-    "thin-manual-reason": 47,
-    "low-visual-confidence": 225,
+    "thin-manual-reason": 46,
+    "low-visual-confidence": 211,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74,
-    "learning-visual-hard-mismatch": 44
+    "learning-visual-hard-mismatch": 41
   },
   "records": [
     {
@@ -449,26 +449,13 @@
       "name": "Hash without Sine",
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "visual_category": "主分类/抽象与图案/噪声纹理",
-      "visual_confidence": 0.68,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "reference",
       "priority": 97,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.68，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "thin-manual-reason",
-          "severity": "P2",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 23,
@@ -758,7 +745,7 @@
       "name": "Paint streams",
       "primary_chapter": "systems.simulation-fluid-particles",
       "primary_chapter_title": "流体、粒子、反应扩散与元胞自动机",
-      "visual_category": "主分类/抽象与图案/流线_场线",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "advanced",
@@ -903,19 +890,12 @@
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
       "visual_category": "主分类/抽象与图案/噪声纹理",
-      "visual_confidence": 0.68,
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.68，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 42,
@@ -937,20 +917,13 @@
       "name": "Palettes",
       "primary_chapter": "foundation.coordinates-color",
       "primary_chapter_title": "坐标系统、时间驱动与调色",
-      "visual_category": "主分类/图像后处理/色彩校正_Tone Mapping",
-      "visual_confidence": 0.68,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 1,
       "role": "tutorial",
       "priority": 98,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.68，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 44,
@@ -1167,26 +1140,13 @@
       "name": "Tileable Water Caustic",
       "primary_chapter": "natural.water-ocean",
       "primary_chapter_title": "水体与海面",
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/自然与环境/水体/焦散_水光",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "水体章节通常应落在水体、液体、玻璃/折射或自然环境视觉类。 当前视觉主类：主分类/抽象与图案/平铺_Truchet_Voronoi"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 57,
@@ -1353,7 +1313,7 @@
       "name": "Taste of Noise 7",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "advanced",
@@ -1519,20 +1479,13 @@
       "name": "Wet stone",
       "primary_chapter": "material.normals-shadows-ao",
       "primary_chapter_title": "法线、阴影、AO 与基础光照",
-      "visual_category": "主分类/抽象与图案/噪声纹理",
-      "visual_confidence": 0.68,
+      "visual_category": "主分类/自然与环境/地形/洞穴_岩壁",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.68，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 76,
@@ -2423,20 +2376,13 @@
       "name": "Brush Experiment 3",
       "primary_chapter": "composition.style-illustration",
       "primary_chapter_title": "风格化插画、海报、笔触与非真实感渲染",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 128,
@@ -2840,20 +2786,13 @@
       "name": "Spout",
       "primary_chapter": "material.reflection-refraction-fresnel",
       "primary_chapter_title": "反射、折射、Fresnel 与玻璃/水/晶体",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_category": "主分类/自然与环境/水体/河流_湖泊",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 150,
@@ -2896,20 +2835,13 @@
       "name": "Raymarching in Raymarching",
       "primary_chapter": "foundation.reading-debugging",
       "primary_chapter_title": "读 ShaderToy 工程、拆函数与调试",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 95,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 153,
@@ -2945,26 +2877,13 @@
       "name": "Ladybug",
       "primary_chapter": "composition.large-scene-organization",
       "primary_chapter_title": "大型场景组织、材质 ID、模块化与镜头",
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/生物与角色/动物_怪物",
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "capstone",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "大型场景组织章节应有明确的场景/对象/系统组织价值。 当前视觉主类：主分类/图像后处理/模糊_景深_散景"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 156,
@@ -3153,26 +3072,13 @@
       "name": "Rainier mood",
       "primary_chapter": "natural.water-ocean",
       "primary_chapter_title": "水体与海面",
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/自然与环境/水体/雨滴_玻璃水珠",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "learning-visual-hard-mismatch",
-          "severity": "P2",
-          "title": "学习主类与视觉主类需要复核",
-          "detail": "水体章节通常应落在水体、液体、玻璃/折射或自然环境视觉类。 当前视觉主类：主分类/图像后处理/模糊_景深_散景"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 168,
@@ -3848,20 +3754,13 @@
       "name": "Noise blur",
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 207,
@@ -4960,19 +4859,13 @@
       "name": "Anisotropic Blur Image Warp",
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "advanced",
       "priority": 91,
       "preview_capability": "visual-only",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        },
         {
           "code": "high-priority-runtime-risk",
           "severity": "P2",
@@ -12397,7 +12290,7 @@
       "name": "Rain Screen",
       "primary_chapter": "material.reflection-refraction-fresnel",
       "primary_chapter_title": "反射、折射、Fresnel 与玻璃/水/晶体",
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/自然与环境/水体/雨滴_玻璃水珠",
       "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "tutorial",
@@ -14159,20 +14052,13 @@
       "name": "Brush Experiment 2",
       "primary_chapter": "composition.style-illustration",
       "primary_chapter_title": "风格化插画、海报、笔触与非真实感渲染",
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 785,
@@ -14404,20 +14290,13 @@
       "name": "Disco Sun Vortex",
       "primary_chapter": "natural.fire-energy",
       "primary_chapter_title": "火焰、极光、闪电、等离子与能量线",
-      "visual_category": "主分类/图像后处理/Bloom_Glow",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "case-study",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 799,
@@ -14579,7 +14458,7 @@
       "name": "Voronoi - metrics",
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/自然与环境/地形/洞穴_岩壁",
       "visual_confidence": 0.95,
       "difficulty": 1,
       "role": "tutorial",
@@ -17051,7 +16930,7 @@
       "name": "More Fractal Ropes",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
@@ -17540,7 +17419,7 @@
       "name": "anime water splash FX",
       "primary_chapter": "natural.water-ocean",
       "primary_chapter_title": "水体与海面",
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/自然与环境/水体/河流_湖泊",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",

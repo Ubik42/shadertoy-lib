@@ -1,38 +1,38 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:19:13.890Z",
+  "generated_at": "2026-07-13T10:22:30.531Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
   "total": 1000,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 162,
-      "visual.abstract-pattern.flow-field-lines": 12,
+      "visual.abstract-pattern": 155,
+      "visual.abstract-pattern.flow-field-lines": 11,
       "visual.abstract-pattern.fractal": 35,
-      "visual.abstract-pattern.geometry-array": 53,
+      "visual.abstract-pattern.geometry-array": 50,
       "visual.abstract-pattern.glow-neon-abstract": 6,
       "visual.abstract-pattern.kaleidoscope-mirror": 4,
-      "visual.abstract-pattern.noise-texture": 17,
+      "visual.abstract-pattern.noise-texture": 15,
       "visual.abstract-pattern.simulation-field": 10,
-      "visual.abstract-pattern.tiling-voronoi": 23,
+      "visual.abstract-pattern.tiling-voronoi": 22,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 148,
+      "visual.cosmic-sci-fi": 147,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 81,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 80,
       "visual.cosmic-sci-fi.nebula": 12,
       "visual.cosmic-sci-fi.planet-moon": 32,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 12,
-      "visual.material-object": 232,
-      "visual.material-object.architecture-city-interior": 53,
+      "visual.material-object": 230,
+      "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.fabric-cloth": 7,
       "visual.material-object.glass-crystal-gem": 30,
       "visual.material-object.liquid-slime-gel": 38,
       "visual.material-object.mechanical-device": 55,
-      "visual.material-object.metal-pbr": 29,
+      "visual.material-object.metal-pbr": 28,
       "visual.material-object.wax-skin-sss": 20,
-      "visual.nature": 168,
+      "visual.nature": 174,
       "visual.nature.fire-smoke": 7,
       "visual.nature.sky-atmosphere": 57,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
@@ -40,34 +40,36 @@
       "visual.nature.sky-atmosphere.cloud-sea": 31,
       "visual.nature.sky-atmosphere.fog-mist": 9,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 64,
-      "visual.nature.terrain.cave-rock-wall": 1,
+      "visual.nature.terrain": 66,
+      "visual.nature.terrain.cave-rock-wall": 3,
       "visual.nature.terrain.mountain-canyon": 55,
       "visual.nature.terrain.snow-ice": 8,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 38,
-      "visual.nature.water.ocean-sea": 35,
-      "visual.nature.water.river-lake": 3,
+      "visual.nature.water": 42,
+      "visual.nature.water.caustics": 1,
+      "visual.nature.water.ocean-sea": 34,
+      "visual.nature.water.rain-droplets": 2,
+      "visual.nature.water.river-lake": 5,
       "visual.organic-character": 75,
-      "visual.organic-character.cell-biological": 53,
-      "visual.organic-character.creature-animal": 11,
+      "visual.organic-character.cell-biological": 52,
+      "visual.organic-character.creature-animal": 12,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 6,
-      "visual.postprocess-media": 105,
-      "visual.postprocess-media.bloom-glow": 14,
-      "visual.postprocess-media.blur-dof-bokeh": 31,
-      "visual.postprocess-media.color-tonemapping": 6,
+      "visual.postprocess-media": 103,
+      "visual.postprocess-media.bloom-glow": 13,
+      "visual.postprocess-media.blur-dof-bokeh": 27,
+      "visual.postprocess-media.color-tonemapping": 5,
       "visual.postprocess-media.crt-vhs-glitch": 3,
-      "visual.postprocess-media.pixel-ascii-lofi": 13,
-      "visual.postprocess-media.watercolor-sketch-stylization": 38,
-      "visual.ui-game-education": 110,
+      "visual.postprocess-media.pixel-ascii-lofi": 12,
+      "visual.postprocess-media.watercolor-sketch-stylization": 43,
+      "visual.ui-game-education": 116,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
       "visual.ui-game-education.icon-interface": 7,
       "visual.ui-game-education.interaction-demo": 5,
-      "visual.ui-game-education.tutorial-reference": 41
+      "visual.ui-game-education.tutorial-reference": 47
     },
     "all_paths": {
       "technique": 9455,
@@ -127,32 +129,32 @@
       "technique.state-simulation.reaction-diffusion": 19,
       "technique.state-simulation.temporal-accumulation": 115,
       "visual": 1000,
-      "visual.abstract-pattern": 162,
-      "visual.abstract-pattern.flow-field-lines": 12,
+      "visual.abstract-pattern": 155,
+      "visual.abstract-pattern.flow-field-lines": 11,
       "visual.abstract-pattern.fractal": 35,
-      "visual.abstract-pattern.geometry-array": 53,
+      "visual.abstract-pattern.geometry-array": 50,
       "visual.abstract-pattern.glow-neon-abstract": 6,
       "visual.abstract-pattern.kaleidoscope-mirror": 4,
-      "visual.abstract-pattern.noise-texture": 17,
+      "visual.abstract-pattern.noise-texture": 15,
       "visual.abstract-pattern.simulation-field": 10,
-      "visual.abstract-pattern.tiling-voronoi": 23,
+      "visual.abstract-pattern.tiling-voronoi": 22,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 148,
+      "visual.cosmic-sci-fi": 147,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 81,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 80,
       "visual.cosmic-sci-fi.nebula": 12,
       "visual.cosmic-sci-fi.planet-moon": 32,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 12,
-      "visual.material-object": 232,
-      "visual.material-object.architecture-city-interior": 53,
+      "visual.material-object": 230,
+      "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.fabric-cloth": 7,
       "visual.material-object.glass-crystal-gem": 30,
       "visual.material-object.liquid-slime-gel": 38,
       "visual.material-object.mechanical-device": 55,
-      "visual.material-object.metal-pbr": 29,
+      "visual.material-object.metal-pbr": 28,
       "visual.material-object.wax-skin-sss": 20,
-      "visual.nature": 168,
+      "visual.nature": 174,
       "visual.nature.fire-smoke": 7,
       "visual.nature.sky-atmosphere": 57,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
@@ -160,34 +162,36 @@
       "visual.nature.sky-atmosphere.cloud-sea": 31,
       "visual.nature.sky-atmosphere.fog-mist": 9,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 64,
-      "visual.nature.terrain.cave-rock-wall": 1,
+      "visual.nature.terrain": 66,
+      "visual.nature.terrain.cave-rock-wall": 3,
       "visual.nature.terrain.mountain-canyon": 55,
       "visual.nature.terrain.snow-ice": 8,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 38,
-      "visual.nature.water.ocean-sea": 35,
-      "visual.nature.water.river-lake": 3,
+      "visual.nature.water": 42,
+      "visual.nature.water.caustics": 1,
+      "visual.nature.water.ocean-sea": 34,
+      "visual.nature.water.rain-droplets": 2,
+      "visual.nature.water.river-lake": 5,
       "visual.organic-character": 75,
-      "visual.organic-character.cell-biological": 53,
-      "visual.organic-character.creature-animal": 11,
+      "visual.organic-character.cell-biological": 52,
+      "visual.organic-character.creature-animal": 12,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 6,
-      "visual.postprocess-media": 105,
-      "visual.postprocess-media.bloom-glow": 14,
-      "visual.postprocess-media.blur-dof-bokeh": 31,
-      "visual.postprocess-media.color-tonemapping": 6,
+      "visual.postprocess-media": 103,
+      "visual.postprocess-media.bloom-glow": 13,
+      "visual.postprocess-media.blur-dof-bokeh": 27,
+      "visual.postprocess-media.color-tonemapping": 5,
       "visual.postprocess-media.crt-vhs-glitch": 3,
-      "visual.postprocess-media.pixel-ascii-lofi": 13,
-      "visual.postprocess-media.watercolor-sketch-stylization": 38,
-      "visual.ui-game-education": 110,
+      "visual.postprocess-media.pixel-ascii-lofi": 12,
+      "visual.postprocess-media.watercolor-sketch-stylization": 43,
+      "visual.ui-game-education": 116,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
       "visual.ui-game-education.icon-interface": 7,
       "visual.ui-game-education.interaction-demo": 5,
-      "visual.ui-game-education.tutorial-reference": 41
+      "visual.ui-game-education.tutorial-reference": 47
     }
   },
   "records": [
@@ -2117,8 +2121,8 @@
       "sequence": 22,
       "source_url": "https://www.shadertoy.com/view/4djSRW",
       "document_path": "curation/01-深读源文档/逐篇分析/4djSRW-Hash_without_Sine.md",
-      "primary_visual_path": "visual.abstract-pattern.noise-texture",
-      "primary_visual_label_path": "主分类/抽象与图案/噪声纹理",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.media-input.sound-pass",
         "technique.procedural-signal.fbm",
@@ -2148,13 +2152,13 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.state-simulation.particles",
-        "visual.abstract-pattern.noise-texture"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.68,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 16,
+        "visual_score": 124,
         "matched_terms": [
-          "噪声纹理|程序纹理|noise texture|procedural texture|fbm|domain warp",
+          "Hash without Sine|无 sine hash|hash11|hash44|算法验证图|左右分屏 hash 对比",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "fbm|多层噪声|octave",
@@ -3346,8 +3350,8 @@
       "sequence": 35,
       "source_url": "https://www.shadertoy.com/view/WtfyDj",
       "document_path": "curation/01-深读源文档/逐篇分析/WtfyDj-Paint_streams.md",
-      "primary_visual_path": "visual.abstract-pattern.flow-field-lines",
-      "primary_visual_label_path": "主分类/抽象与图案/流线_场线",
+      "primary_visual_path": "visual.postprocess-media.watercolor-sketch-stylization",
+      "primary_visual_label_path": "主分类/图像后处理/水彩_素描_风格化",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.media-input.mouse",
@@ -3389,13 +3393,14 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.reaction-diffusion",
-        "visual.abstract-pattern.flow-field-lines"
+        "visual.postprocess-media.watercolor-sketch-stylization"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 118,
+        "visual_score": 170,
         "matched_terms": [
-          "Sinuous|fake fluid particle flow|noise angle field|粒子拖尾|丝状流线|流线|场线|轨迹丝线|流体丝线",
+          "Brush Experiment 3|书法笔刷|水墨笔刷|ink brush|brush stroke|paper bleed|宣纸|笔触",
+          "视频输入后处理|手绘|素描|线稿|方格纸|铅笔|炭笔|水彩|风格化|watercolor|sketch|stylization|paint|ink|drawing|drawings",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "reactiondiffusion|反应扩散",
@@ -3409,8 +3414,7 @@
           "topic:lighting-materials",
           "voronoi|cellular|worley|iqnoise",
           "segment|bezier|curve|line distance|线段距离|曲线",
-          "mouse|iMouse|鼠标",
-          "noise|simplex|perlin|value noise|噪声"
+          "mouse|iMouse|鼠标"
         ],
         "topics": [
           "volumetric-clouds",
@@ -3869,8 +3873,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 46,
+        "visual_score": 170,
         "matched_terms": [
+          "Brush Experiment 3|书法笔刷|水墨笔刷|ink brush|brush stroke|paper bleed|宣纸|笔触",
           "视频输入后处理|手绘|素描|线稿|方格纸|铅笔|炭笔|水彩|风格化|watercolor|sketch|stylization|paint|ink|drawing|drawings",
           "RGB shift|chromatic|色散|色差",
           "topic:postprocessing",
@@ -3946,10 +3951,11 @@
         "technique.state-simulation.particles",
         "visual.abstract-pattern.noise-texture"
       ],
-      "confidence": 0.68,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 16,
+        "visual_score": 140,
         "matched_terms": [
+          "Warping - procedural 2|domain warping texture|液态纸纹|流体大理石纹理|噪声驱动噪声",
           "噪声纹理|程序纹理|noise texture|procedural texture|fbm|domain warp",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "domain warp|warping|warp|域扭曲",
@@ -4086,8 +4092,8 @@
       "sequence": 43,
       "source_url": "https://www.shadertoy.com/view/ll2GD3",
       "document_path": "curation/01-深读源文档/逐篇分析/ll2GD3-Palettes.md",
-      "primary_visual_path": "visual.postprocess-media.color-tonemapping",
-      "primary_visual_label_path": "主分类/图像后处理/色彩校正_Tone Mapping",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -4114,13 +4120,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.state-simulation.particles",
-        "visual.postprocess-media.color-tonemapping"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.68,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 16,
+        "visual_score": 124,
         "matched_terms": [
-          "色彩校正|调色|tonemap|tonemap|color grading|ACES|gamma",
+          "Palettes|cosine palette|余弦调色板|pal(t,a,b,c,d)|七条横向颜色带",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "topic:volumetric-clouds",
@@ -5279,8 +5285,8 @@
       "sequence": 56,
       "source_url": "https://www.shadertoy.com/view/MdlXz8",
       "document_path": "curation/01-深读源文档/逐篇分析/MdlXz8-Tileable_Water_Caustic.md",
-      "primary_visual_path": "visual.abstract-pattern.tiling-voronoi",
-      "primary_visual_label_path": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "primary_visual_path": "visual.nature.water.caustics",
+      "primary_visual_label_path": "主分类/自然与环境/水体/焦散_水光",
       "secondary_paths": [
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
@@ -5298,13 +5304,14 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.abstract-pattern.tiling-voronoi"
+        "visual.nature.water.caustics"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 142,
         "matched_terms": [
-          "平铺|truchet|voronoi|tiling|tiles|cellular|hex",
+          "Tileable Water Caustic|可平铺水下焦散|水下焦散纹理|tileable water caustic",
+          "焦散|水光|caustic|caustics",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
@@ -6167,8 +6174,8 @@
       "sequence": 66,
       "source_url": "https://www.shadertoy.com/view/NddSWs",
       "document_path": "curation/01-深读源文档/逐篇分析/NddSWs-Taste_of_Noise_7.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -6201,13 +6208,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.ui-game-education.tutorial-reference"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 124,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "Palettes|cosine palette|余弦调色板|pal(t,a,b,c,d)|七条横向颜色带",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -7027,8 +7034,8 @@
       "sequence": 75,
       "source_url": "https://www.shadertoy.com/view/ldSSzV",
       "document_path": "curation/01-深读源文档/逐篇分析/ldSSzV-Wet_stone.md",
-      "primary_visual_path": "visual.abstract-pattern.noise-texture",
-      "primary_visual_label_path": "主分类/抽象与图案/噪声纹理",
+      "primary_visual_path": "visual.nature.terrain.cave-rock-wall",
+      "primary_visual_label_path": "主分类/自然与环境/地形/洞穴_岩壁",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.procedural-signal.fbm",
@@ -7058,13 +7065,13 @@
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
-        "visual.abstract-pattern.noise-texture"
+        "visual.nature.terrain.cave-rock-wall"
       ],
-      "confidence": 0.68,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 16,
+        "visual_score": 124,
         "matched_terms": [
-          "噪声纹理|程序纹理|noise texture|procedural texture|fbm|domain warp",
+          "Wet stone|湿润石头|湿石|程序湿石|wet stone|湿润高光石块",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "fbm|多层噪声|octave",
@@ -11808,8 +11815,8 @@
       "sequence": 127,
       "source_url": "https://www.shadertoy.com/view/ltj3Wc",
       "document_path": "curation/01-深读源文档/逐篇分析/ltj3Wc-Brush_Experiment_3.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.postprocess-media.watercolor-sketch-stylization",
+      "primary_visual_label_path": "主分类/图像后处理/水彩_素描_风格化",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -11836,13 +11843,13 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
-        "visual.abstract-pattern.geometry-array"
+        "visual.postprocess-media.watercolor-sketch-stylization"
       ],
-      "confidence": 0.45,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 124,
         "matched_terms": [
-          "fallback:default-visual",
+          "Brush Experiment 3|书法笔刷|水墨笔刷|ink brush|brush stroke|paper bleed|宣纸|笔触",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -13835,8 +13842,8 @@
       "sequence": 149,
       "source_url": "https://www.shadertoy.com/view/lsXGzH",
       "document_path": "curation/01-深读源文档/逐篇分析/lsXGzH-Spout.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -13872,13 +13879,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.abstract-pattern.geometry-array"
+        "visual.nature.water.river-lake"
       ],
-      "confidence": 0.45,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 124,
         "matched_terms": [
-          "fallback:default-visual",
+          "Spout|透明水柱|管口喷流|水柱|water spout|transparent water column",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "topic:path-tracing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -14149,8 +14156,8 @@
       "sequence": 152,
       "source_url": "https://www.shadertoy.com/view/wlSGWy",
       "document_path": "curation/01-深读源文档/逐篇分析/wlSGWy-Raymarching_in_Raymarching.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.runtime.complete-preview"
@@ -14162,13 +14169,13 @@
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.runtime.complete-preview",
-        "visual.abstract-pattern.geometry-array"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.45,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 124,
         "matched_terms": [
-          "fallback:default-visual",
+          "Raymarching in Raymarching|sphere tracing 教学可视化|raymarching process visualization|步进圆球|debug gizmo",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf"
         ],
@@ -14368,8 +14375,8 @@
       "sequence": 155,
       "source_url": "https://www.shadertoy.com/view/4tByz3",
       "document_path": "curation/01-深读源文档/逐篇分析/4tByz3-Ladybug.md",
-      "primary_visual_path": "visual.postprocess-media.blur-dof-bokeh",
-      "primary_visual_label_path": "主分类/图像后处理/模糊_景深_散景",
+      "primary_visual_path": "visual.organic-character.creature-animal",
+      "primary_visual_label_path": "主分类/生物与角色/动物_怪物",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -14408,13 +14415,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.multi-pass",
-        "visual.postprocess-media.blur-dof-bokeh"
+        "visual.organic-character.creature-animal"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 124,
         "matched_terms": [
-          "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
+          "Ladybug|瓢虫|程序瓢虫|SDF ladybug|macro ladybug",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
@@ -15449,8 +15456,8 @@
       "sequence": 167,
       "source_url": "https://www.shadertoy.com/view/ldfyzl",
       "document_path": "curation/01-深读源文档/逐篇分析/ldfyzl-Rainier_mood.md",
-      "primary_visual_path": "visual.postprocess-media.blur-dof-bokeh",
-      "primary_visual_label_path": "主分类/图像后处理/模糊_景深_散景",
+      "primary_visual_path": "visual.nature.water.rain-droplets",
+      "primary_visual_label_path": "主分类/自然与环境/水体/雨滴_玻璃水珠",
       "secondary_paths": [
         "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
@@ -15492,13 +15499,14 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.particles",
-        "visual.postprocess-media.blur-dof-bokeh"
+        "visual.nature.water.rain-droplets"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 142,
         "matched_terms": [
-          "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
+          "Rainier mood|哈希网格生成雨滴涟漪|雨滴涟漪|雨天玻璃|hash ripple|ripple normal",
+          "雨滴|水珠|玻璃水|raindrop|rain drop|droplet|wet glass",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "CRT|glitch|scanline|VHS|VCR|故障|扫描线",
@@ -15512,8 +15520,7 @@
           "particle|particles|粒子",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
-          "hash|random|rand (|随机",
-          "topic:procedural-noise"
+          "hash|random|rand (|随机"
         ],
         "topics": [
           "shader-fundamentals",
@@ -19004,8 +19011,8 @@
       "sequence": 206,
       "source_url": "https://www.shadertoy.com/view/4dlGDN",
       "document_path": "curation/01-深读源文档/逐篇分析/4dlGDN-Noise_blur.md",
-      "primary_visual_path": "visual.postprocess-media.blur-dof-bokeh",
-      "primary_visual_label_path": "主分类/图像后处理/模糊_景深_散景",
+      "primary_visual_path": "visual.postprocess-media.watercolor-sketch-stylization",
+      "primary_visual_label_path": "主分类/图像后处理/水彩_素描_风格化",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -19041,13 +19048,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.fluid",
-        "visual.postprocess-media.blur-dof-bokeh"
+        "visual.postprocess-media.watercolor-sketch-stylization"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 124,
         "matched_terms": [
-          "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
+          "Brush Experiment 3|书法笔刷|水墨笔刷|ink brush|brush stroke|paper bleed|宣纸|笔触",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -24330,8 +24337,8 @@
       "sequence": 267,
       "source_url": "https://www.shadertoy.com/view/ldcSDB",
       "document_path": "curation/01-深读源文档/逐篇分析/ldcSDB-Anisotropic_Blur_Image_Warp.md",
-      "primary_visual_path": "visual.postprocess-media.blur-dof-bokeh",
-      "primary_visual_label_path": "主分类/图像后处理/模糊_景深_散景",
+      "primary_visual_path": "visual.postprocess-media.watercolor-sketch-stylization",
+      "primary_visual_label_path": "主分类/图像后处理/水彩_素描_风格化",
       "secondary_paths": [
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
@@ -24376,13 +24383,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.postprocess-media.blur-dof-bokeh"
+        "visual.postprocess-media.watercolor-sketch-stylization"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 124,
         "matched_terms": [
-          "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
+          "Brush Experiment 3|书法笔刷|水墨笔刷|ink brush|brush stroke|paper bleed|宣纸|笔触",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -40743,8 +40750,9 @@
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 46,
+        "visual_score": 170,
         "matched_terms": [
+          "Brush Experiment 3|书法笔刷|水墨笔刷|ink brush|brush stroke|paper bleed|宣纸|笔触",
           "视频输入后处理|手绘|素描|线稿|方格纸|铅笔|炭笔|水彩|风格化|watercolor|sketch|stylization|paint|ink|drawing|drawings",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
@@ -40759,8 +40767,7 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
-          "topic:procedural-noise",
-          "noise|simplex|perlin|value noise|噪声"
+          "topic:procedural-noise"
         ],
         "topics": [
           "raymarching-sdf",
@@ -61146,8 +61153,8 @@
       "sequence": 686,
       "source_url": "https://www.shadertoy.com/view/4ljXDy",
       "document_path": "curation/01-深读源文档/逐篇分析/4ljXDy-Rain_Screen.md",
-      "primary_visual_path": "visual.material-object.architecture-city-interior",
-      "primary_visual_label_path": "主分类/材质与物体/建筑_城市_室内",
+      "primary_visual_path": "visual.nature.water.rain-droplets",
+      "primary_visual_label_path": "主分类/自然与环境/水体/雨滴_玻璃水珠",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -61189,13 +61196,14 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.fluid",
-        "visual.material-object.architecture-city-interior"
+        "visual.nature.water.rain-droplets"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 142,
         "matched_terms": [
-          "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
+          "Rainier mood|哈希网格生成雨滴涟漪|雨滴涟漪|雨天玻璃|hash ripple|ripple normal",
+          "雨滴|水珠|玻璃水|raindrop|rain drop|droplet|wet glass",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
@@ -61209,8 +61217,7 @@
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "hash|random|rand (|随机",
-          "noise|simplex|perlin|value noise|噪声"
+          "hash|random|rand (|随机"
         ],
         "topics": [
           "shader-fundamentals",
@@ -70428,8 +70435,8 @@
       "sequence": 784,
       "source_url": "https://www.shadertoy.com/view/lt23D3",
       "document_path": "curation/01-深读源文档/逐篇分析/lt23D3-Brush_Experiment_2.md",
-      "primary_visual_path": "visual.postprocess-media.pixel-ascii-lofi",
-      "primary_visual_label_path": "主分类/图像后处理/像素_ASCII_低保真",
+      "primary_visual_path": "visual.postprocess-media.watercolor-sketch-stylization",
+      "primary_visual_label_path": "主分类/图像后处理/水彩_素描_风格化",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -70456,13 +70463,13 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
-        "visual.postprocess-media.pixel-ascii-lofi"
+        "visual.postprocess-media.watercolor-sketch-stylization"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 124,
         "matched_terms": [
-          "像素|ASCII|低保真|pixel|ascii|lofi|8bit|8-bit",
+          "Brush Experiment 3|书法笔刷|水墨笔刷|ink brush|brush stroke|paper bleed|宣纸|笔触",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
@@ -71668,8 +71675,8 @@
       "sequence": 798,
       "source_url": "https://www.shadertoy.com/view/7cfGzn",
       "document_path": "curation/01-深读源文档/逐篇分析/7cfGzn-Disco_Sun_Vortex.md",
-      "primary_visual_path": "visual.postprocess-media.bloom-glow",
-      "primary_visual_label_path": "主分类/图像后处理/Bloom_Glow",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.bloom-glow",
@@ -71690,12 +71697,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.postprocess-media.bloom-glow"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 124,
         "matched_terms": [
+          "Palettes|cosine palette|余弦调色板|pal(t,a,b,c,d)|七条横向颜色带",
           "bloom|glow|辉光|光晕",
           "topic:postprocessing",
           "topic:volumetric-clouds",
@@ -72487,8 +72495,8 @@
       "sequence": 808,
       "source_url": "https://www.shadertoy.com/view/MdSGRc",
       "document_path": "curation/01-深读源文档/逐篇分析/MdSGRc-Voronoi_-_metrics.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.nature.terrain.cave-rock-wall",
+      "primary_visual_label_path": "主分类/自然与环境/地形/洞穴_岩壁",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.procedural-signal.fbm",
@@ -72518,13 +72526,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.organic-character.cell-biological"
+        "visual.nature.terrain.cave-rock-wall"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 124,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "Wet stone|湿润石头|湿石|程序湿石|wet stone|湿润高光石块",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -85830,8 +85838,8 @@
       "sequence": 953,
       "source_url": "https://www.shadertoy.com/view/7sscW4",
       "document_path": "curation/01-深读源文档/逐篇分析/7sscW4-More_Fractal_Ropes.md",
-      "primary_visual_path": "visual.material-object.metal-pbr",
-      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -85867,13 +85875,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.material-object.metal-pbr"
+        "visual.ui-game-education.tutorial-reference"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 124,
         "matched_terms": [
-          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
+          "Palettes|cosine palette|余弦调色板|pal(t,a,b,c,d)|七条横向颜色带",
           "cubemap|环境贴图",
           "input:cubemap",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -88771,8 +88779,8 @@
       "sequence": 983,
       "source_url": "https://www.shadertoy.com/view/wldcW2",
       "document_path": "curation/01-深读源文档/逐篇分析/wldcW2-anime_water_splash_FX.md",
-      "primary_visual_path": "visual.nature.water.ocean-sea",
-      "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
+      "primary_visual_path": "visual.nature.water.river-lake",
+      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
@@ -88820,14 +88828,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "visual.nature.water.ocean-sea"
+        "visual.nature.water.river-lake"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 102,
+        "visual_score": 124,
         "matched_terms": [
-          "anime water splash FX|water splash|splash FX|动漫水花|风格化水花|水花|溅射|泡沫环|冲击环",
-          "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
+          "Spout|透明水柱|管口喷流|水柱|water spout|transparent water column",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -88841,7 +88848,8 @@
           "particle|particles|粒子",
           "topic:simulation-fluid",
           "mouse|iMouse|鼠标",
-          "topic:interaction-game-ui"
+          "topic:interaction-game-ui",
+          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
         ],
         "topics": [
           "shader-fundamentals",

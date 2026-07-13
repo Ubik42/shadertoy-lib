@@ -242,7 +242,7 @@
       "difficulty": 2,
       "role": "reference",
       "priority": 97,
-      "reasons": ["跨平台 hash 函数族，适合作为噪声和采样基础工具"],
+      "reasons": ["跨平台 hash 函数族参考", "Common tab 提供 hash11 到 hash44 的无 sine 可移植随机基元，应该排在 value noise、fBM、采样 jitter 和程序音频之前"],
       "review_status": "manual_deep_read"
     },
     {

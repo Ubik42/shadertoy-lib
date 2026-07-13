@@ -1,37 +1,37 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:19:13.890Z",
+  "generated_at": "2026-07-13T10:22:30.531Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
   "node_count": 124,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 162,
-      "visual.abstract-pattern.flow-field-lines": 12,
+      "visual.abstract-pattern": 155,
+      "visual.abstract-pattern.flow-field-lines": 11,
       "visual.abstract-pattern.fractal": 35,
-      "visual.abstract-pattern.geometry-array": 53,
+      "visual.abstract-pattern.geometry-array": 50,
       "visual.abstract-pattern.glow-neon-abstract": 6,
       "visual.abstract-pattern.kaleidoscope-mirror": 4,
-      "visual.abstract-pattern.noise-texture": 17,
+      "visual.abstract-pattern.noise-texture": 15,
       "visual.abstract-pattern.simulation-field": 10,
-      "visual.abstract-pattern.tiling-voronoi": 23,
+      "visual.abstract-pattern.tiling-voronoi": 22,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 148,
+      "visual.cosmic-sci-fi": 147,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 81,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 80,
       "visual.cosmic-sci-fi.nebula": 12,
       "visual.cosmic-sci-fi.planet-moon": 32,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 12,
-      "visual.material-object": 232,
-      "visual.material-object.architecture-city-interior": 53,
+      "visual.material-object": 230,
+      "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.fabric-cloth": 7,
       "visual.material-object.glass-crystal-gem": 30,
       "visual.material-object.liquid-slime-gel": 38,
       "visual.material-object.mechanical-device": 55,
-      "visual.material-object.metal-pbr": 29,
+      "visual.material-object.metal-pbr": 28,
       "visual.material-object.wax-skin-sss": 20,
-      "visual.nature": 168,
+      "visual.nature": 174,
       "visual.nature.fire-smoke": 7,
       "visual.nature.sky-atmosphere": 57,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
@@ -39,34 +39,36 @@
       "visual.nature.sky-atmosphere.cloud-sea": 31,
       "visual.nature.sky-atmosphere.fog-mist": 9,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 64,
-      "visual.nature.terrain.cave-rock-wall": 1,
+      "visual.nature.terrain": 66,
+      "visual.nature.terrain.cave-rock-wall": 3,
       "visual.nature.terrain.mountain-canyon": 55,
       "visual.nature.terrain.snow-ice": 8,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 38,
-      "visual.nature.water.ocean-sea": 35,
-      "visual.nature.water.river-lake": 3,
+      "visual.nature.water": 42,
+      "visual.nature.water.caustics": 1,
+      "visual.nature.water.ocean-sea": 34,
+      "visual.nature.water.rain-droplets": 2,
+      "visual.nature.water.river-lake": 5,
       "visual.organic-character": 75,
-      "visual.organic-character.cell-biological": 53,
-      "visual.organic-character.creature-animal": 11,
+      "visual.organic-character.cell-biological": 52,
+      "visual.organic-character.creature-animal": 12,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 6,
-      "visual.postprocess-media": 105,
-      "visual.postprocess-media.bloom-glow": 14,
-      "visual.postprocess-media.blur-dof-bokeh": 31,
-      "visual.postprocess-media.color-tonemapping": 6,
+      "visual.postprocess-media": 103,
+      "visual.postprocess-media.bloom-glow": 13,
+      "visual.postprocess-media.blur-dof-bokeh": 27,
+      "visual.postprocess-media.color-tonemapping": 5,
       "visual.postprocess-media.crt-vhs-glitch": 3,
-      "visual.postprocess-media.pixel-ascii-lofi": 13,
-      "visual.postprocess-media.watercolor-sketch-stylization": 38,
-      "visual.ui-game-education": 110,
+      "visual.postprocess-media.pixel-ascii-lofi": 12,
+      "visual.postprocess-media.watercolor-sketch-stylization": 43,
+      "visual.ui-game-education": 116,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
       "visual.ui-game-education.icon-interface": 7,
       "visual.ui-game-education.interaction-demo": 5,
-      "visual.ui-game-education.tutorial-reference": 41
+      "visual.ui-game-education.tutorial-reference": 47
     },
     "all_paths": {
       "technique": 9455,
@@ -126,32 +128,32 @@
       "technique.state-simulation.reaction-diffusion": 19,
       "technique.state-simulation.temporal-accumulation": 115,
       "visual": 1000,
-      "visual.abstract-pattern": 162,
-      "visual.abstract-pattern.flow-field-lines": 12,
+      "visual.abstract-pattern": 155,
+      "visual.abstract-pattern.flow-field-lines": 11,
       "visual.abstract-pattern.fractal": 35,
-      "visual.abstract-pattern.geometry-array": 53,
+      "visual.abstract-pattern.geometry-array": 50,
       "visual.abstract-pattern.glow-neon-abstract": 6,
       "visual.abstract-pattern.kaleidoscope-mirror": 4,
-      "visual.abstract-pattern.noise-texture": 17,
+      "visual.abstract-pattern.noise-texture": 15,
       "visual.abstract-pattern.simulation-field": 10,
-      "visual.abstract-pattern.tiling-voronoi": 23,
+      "visual.abstract-pattern.tiling-voronoi": 22,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 148,
+      "visual.cosmic-sci-fi": 147,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 81,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 80,
       "visual.cosmic-sci-fi.nebula": 12,
       "visual.cosmic-sci-fi.planet-moon": 32,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 12,
-      "visual.material-object": 232,
-      "visual.material-object.architecture-city-interior": 53,
+      "visual.material-object": 230,
+      "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.fabric-cloth": 7,
       "visual.material-object.glass-crystal-gem": 30,
       "visual.material-object.liquid-slime-gel": 38,
       "visual.material-object.mechanical-device": 55,
-      "visual.material-object.metal-pbr": 29,
+      "visual.material-object.metal-pbr": 28,
       "visual.material-object.wax-skin-sss": 20,
-      "visual.nature": 168,
+      "visual.nature": 174,
       "visual.nature.fire-smoke": 7,
       "visual.nature.sky-atmosphere": 57,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
@@ -159,34 +161,36 @@
       "visual.nature.sky-atmosphere.cloud-sea": 31,
       "visual.nature.sky-atmosphere.fog-mist": 9,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 64,
-      "visual.nature.terrain.cave-rock-wall": 1,
+      "visual.nature.terrain": 66,
+      "visual.nature.terrain.cave-rock-wall": 3,
       "visual.nature.terrain.mountain-canyon": 55,
       "visual.nature.terrain.snow-ice": 8,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 38,
-      "visual.nature.water.ocean-sea": 35,
-      "visual.nature.water.river-lake": 3,
+      "visual.nature.water": 42,
+      "visual.nature.water.caustics": 1,
+      "visual.nature.water.ocean-sea": 34,
+      "visual.nature.water.rain-droplets": 2,
+      "visual.nature.water.river-lake": 5,
       "visual.organic-character": 75,
-      "visual.organic-character.cell-biological": 53,
-      "visual.organic-character.creature-animal": 11,
+      "visual.organic-character.cell-biological": 52,
+      "visual.organic-character.creature-animal": 12,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 6,
-      "visual.postprocess-media": 105,
-      "visual.postprocess-media.bloom-glow": 14,
-      "visual.postprocess-media.blur-dof-bokeh": 31,
-      "visual.postprocess-media.color-tonemapping": 6,
+      "visual.postprocess-media": 103,
+      "visual.postprocess-media.bloom-glow": 13,
+      "visual.postprocess-media.blur-dof-bokeh": 27,
+      "visual.postprocess-media.color-tonemapping": 5,
       "visual.postprocess-media.crt-vhs-glitch": 3,
-      "visual.postprocess-media.pixel-ascii-lofi": 13,
-      "visual.postprocess-media.watercolor-sketch-stylization": 38,
-      "visual.ui-game-education": 110,
+      "visual.postprocess-media.pixel-ascii-lofi": 12,
+      "visual.postprocess-media.watercolor-sketch-stylization": 43,
+      "visual.ui-game-education": 116,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 39,
       "visual.ui-game-education.icon-interface": 7,
       "visual.ui-game-education.interaction-demo": 5,
-      "visual.ui-game-education.tutorial-reference": 41
+      "visual.ui-game-education.tutorial-reference": 47
     }
   },
   "nodes": [
@@ -222,8 +226,8 @@
         "visual.nature.fire-smoke",
         "visual.nature.vegetation"
       ],
-      "primary_visual_count": 168,
-      "all_path_count": 168
+      "primary_visual_count": 174,
+      "all_path_count": 174
     },
     {
       "id": "water",
@@ -239,8 +243,8 @@
         "visual.nature.water.rain-droplets",
         "visual.nature.water.caustics"
       ],
-      "primary_visual_count": 38,
-      "all_path_count": 38
+      "primary_visual_count": 42,
+      "all_path_count": 42
     },
     {
       "id": "ocean-sea",
@@ -250,8 +254,8 @@
       "depth": 3,
       "parent_path": "visual.nature.water",
       "children": [],
-      "primary_visual_count": 35,
-      "all_path_count": 35
+      "primary_visual_count": 34,
+      "all_path_count": 34
     },
     {
       "id": "river-lake",
@@ -261,8 +265,8 @@
       "depth": 3,
       "parent_path": "visual.nature.water",
       "children": [],
-      "primary_visual_count": 3,
-      "all_path_count": 3
+      "primary_visual_count": 5,
+      "all_path_count": 5
     },
     {
       "id": "underwater",
@@ -283,8 +287,8 @@
       "depth": 3,
       "parent_path": "visual.nature.water",
       "children": [],
-      "primary_visual_count": 0,
-      "all_path_count": 0
+      "primary_visual_count": 2,
+      "all_path_count": 2
     },
     {
       "id": "caustics",
@@ -294,8 +298,8 @@
       "depth": 3,
       "parent_path": "visual.nature.water",
       "children": [],
-      "primary_visual_count": 0,
-      "all_path_count": 0
+      "primary_visual_count": 1,
+      "all_path_count": 1
     },
     {
       "id": "terrain",
@@ -310,8 +314,8 @@
         "visual.nature.terrain.snow-ice",
         "visual.nature.terrain.cave-rock-wall"
       ],
-      "primary_visual_count": 64,
-      "all_path_count": 64
+      "primary_visual_count": 66,
+      "all_path_count": 66
     },
     {
       "id": "mountain-canyon",
@@ -354,8 +358,8 @@
       "depth": 3,
       "parent_path": "visual.nature.terrain",
       "children": [],
-      "primary_visual_count": 1,
-      "all_path_count": 1
+      "primary_visual_count": 3,
+      "all_path_count": 3
     },
     {
       "id": "sky-atmosphere",
@@ -503,8 +507,8 @@
         "visual.cosmic-sci-fi.spacecraft-structure",
         "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
-      "primary_visual_count": 148,
-      "all_path_count": 148
+      "primary_visual_count": 147,
+      "all_path_count": 147
     },
     {
       "id": "stars-galaxy",
@@ -569,8 +573,8 @@
       "depth": 2,
       "parent_path": "visual.cosmic-sci-fi",
       "children": [],
-      "primary_visual_count": 81,
-      "all_path_count": 81
+      "primary_visual_count": 80,
+      "all_path_count": 80
     },
     {
       "id": "material-object",
@@ -588,8 +592,8 @@
         "visual.material-object.mechanical-device",
         "visual.material-object.architecture-city-interior"
       ],
-      "primary_visual_count": 232,
-      "all_path_count": 232
+      "primary_visual_count": 230,
+      "all_path_count": 230
     },
     {
       "id": "glass-crystal-gem",
@@ -610,8 +614,8 @@
       "depth": 2,
       "parent_path": "visual.material-object",
       "children": [],
-      "primary_visual_count": 29,
-      "all_path_count": 29
+      "primary_visual_count": 28,
+      "all_path_count": 28
     },
     {
       "id": "wax-skin-sss",
@@ -665,8 +669,8 @@
       "depth": 2,
       "parent_path": "visual.material-object",
       "children": [],
-      "primary_visual_count": 53,
-      "all_path_count": 53
+      "primary_visual_count": 52,
+      "all_path_count": 52
     },
     {
       "id": "organic-character",
@@ -703,8 +707,8 @@
       "depth": 2,
       "parent_path": "visual.organic-character",
       "children": [],
-      "primary_visual_count": 11,
-      "all_path_count": 11
+      "primary_visual_count": 12,
+      "all_path_count": 12
     },
     {
       "id": "cell-biological",
@@ -714,8 +718,8 @@
       "depth": 2,
       "parent_path": "visual.organic-character",
       "children": [],
-      "primary_visual_count": 53,
-      "all_path_count": 53
+      "primary_visual_count": 52,
+      "all_path_count": 52
     },
     {
       "id": "skeleton-motion",
@@ -746,8 +750,8 @@
         "visual.abstract-pattern.noise-texture",
         "visual.abstract-pattern.glow-neon-abstract"
       ],
-      "primary_visual_count": 162,
-      "all_path_count": 162
+      "primary_visual_count": 155,
+      "all_path_count": 155
     },
     {
       "id": "fractal",
@@ -779,8 +783,8 @@
       "depth": 2,
       "parent_path": "visual.abstract-pattern",
       "children": [],
-      "primary_visual_count": 23,
-      "all_path_count": 23
+      "primary_visual_count": 22,
+      "all_path_count": 22
     },
     {
       "id": "geometry-array",
@@ -790,8 +794,8 @@
       "depth": 2,
       "parent_path": "visual.abstract-pattern",
       "children": [],
-      "primary_visual_count": 53,
-      "all_path_count": 53
+      "primary_visual_count": 50,
+      "all_path_count": 50
     },
     {
       "id": "topology-4d",
@@ -812,8 +816,8 @@
       "depth": 2,
       "parent_path": "visual.abstract-pattern",
       "children": [],
-      "primary_visual_count": 12,
-      "all_path_count": 12
+      "primary_visual_count": 11,
+      "all_path_count": 11
     },
     {
       "id": "simulation-field",
@@ -834,8 +838,8 @@
       "depth": 2,
       "parent_path": "visual.abstract-pattern",
       "children": [],
-      "primary_visual_count": 17,
-      "all_path_count": 17
+      "primary_visual_count": 15,
+      "all_path_count": 15
     },
     {
       "id": "glow-neon-abstract",
@@ -863,8 +867,8 @@
         "visual.postprocess-media.pixel-ascii-lofi",
         "visual.postprocess-media.color-tonemapping"
       ],
-      "primary_visual_count": 105,
-      "all_path_count": 105
+      "primary_visual_count": 103,
+      "all_path_count": 103
     },
     {
       "id": "blur-dof-bokeh",
@@ -874,8 +878,8 @@
       "depth": 2,
       "parent_path": "visual.postprocess-media",
       "children": [],
-      "primary_visual_count": 31,
-      "all_path_count": 31
+      "primary_visual_count": 27,
+      "all_path_count": 27
     },
     {
       "id": "bloom-glow",
@@ -885,8 +889,8 @@
       "depth": 2,
       "parent_path": "visual.postprocess-media",
       "children": [],
-      "primary_visual_count": 14,
-      "all_path_count": 14
+      "primary_visual_count": 13,
+      "all_path_count": 13
     },
     {
       "id": "crt-vhs-glitch",
@@ -907,8 +911,8 @@
       "depth": 2,
       "parent_path": "visual.postprocess-media",
       "children": [],
-      "primary_visual_count": 38,
-      "all_path_count": 38
+      "primary_visual_count": 43,
+      "all_path_count": 43
     },
     {
       "id": "pixel-ascii-lofi",
@@ -918,8 +922,8 @@
       "depth": 2,
       "parent_path": "visual.postprocess-media",
       "children": [],
-      "primary_visual_count": 13,
-      "all_path_count": 13
+      "primary_visual_count": 12,
+      "all_path_count": 12
     },
     {
       "id": "color-tonemapping",
@@ -929,8 +933,8 @@
       "depth": 2,
       "parent_path": "visual.postprocess-media",
       "children": [],
-      "primary_visual_count": 6,
-      "all_path_count": 6
+      "primary_visual_count": 5,
+      "all_path_count": 5
     },
     {
       "id": "ui-game-education",
@@ -946,8 +950,8 @@
         "visual.ui-game-education.interaction-demo",
         "visual.ui-game-education.tutorial-reference"
       ],
-      "primary_visual_count": 110,
-      "all_path_count": 110
+      "primary_visual_count": 116,
+      "all_path_count": 116
     },
     {
       "id": "font-text",
@@ -1001,8 +1005,8 @@
       "depth": 2,
       "parent_path": "visual.ui-game-education",
       "children": [],
-      "primary_visual_count": 41,
-      "all_path_count": 41
+      "primary_visual_count": 47,
+      "all_path_count": 47
     },
     {
       "id": "technique",
