@@ -6,6 +6,42 @@
 
 体积类 shader 要先分清两个问题：密度场从哪里来，光如何在密度场中累积。不要把短代码雾洞、教学体积积分、生产型云层和大气散射混在同一个复杂度层级里。
 
+## 云雾学习判别地图
+
+云、雾、烟、大气和星云都可能写成“沿 ray 累积颜色”，但学习入口完全不同。先判断密度来源和光照模型，再决定该读公式、噪声、pass 管线、LUT、路径采样还是短代码表达式。
+
+| 学习分支 | 先问的问题 | 代表案例 | 核心差异 | 适合学到什么 |
+|---|---|---|---|---|
+| 参与介质公式课 | 这篇主要在解释 `sigmaS/sigmaE`、transmittance、步内积分或采样 PDF 吗？ | [VolumetricIntegration](../../../deep-generated/shaders/XlBSRz-VolumetricIntegration.md)、[Single Scattering](../../../deep-generated/shaders/ltj3zW-Single_Scattering.md) | 前者讲高消光介质里的解析步长积分；后者在均匀介质中用 equiangular sampling 估计小光源单次散射。 | 透射率、消光/散射系数、单次散射、体积阴影、均匀采样与重要性采样。 |
+| 入门密度云 | `scene(pos)` 返回的是 density，而不是 SDF surface distance 吗？ | [Cloud raymarching](../../../deep-generated/shaders/WslGWl-Cloud_raymarching.md)、[Volume raycasting](../../../deep-generated/shaders/lss3zr-Volume_raycasting.md) | 固定步长 view ray 积分 density、absorption 和 opacity；光照 march 可先关掉，等 density/alpha 正确后再打开。 | density field、固定步长、early-out、view ray 与 light ray 分离。 |
+| 单朵体积云管线 | 云是否有明确的 shape map、detail noise、AABB、light ray 和抖动稳定策略？ | [VOLUMETRIC CLOUD](../../../deep-generated/shaders/3sffzj-VOLUMETRIC_CLOUD.md) | Buffer A 生成 3D 噪声 atlas，Buffer C 控制云图，Image 用 primary/light ray、Beer-Lambert、HG 相函数和 blue-noise 抖动渲染单朵云。 | 3D noise atlas、cloud map、density carving、primary/light ray、banding 处理。 |
+| 无纹理厚云层 | 云层是否是一整片 overcast slab，而不是单朵英雄云？ | [Volumetric Overcast Clouds](../../../deep-generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md) | 用内置 simplex/fBM 生成大面积云层密度，`volume_sampler_t` 保存透射率/颜色/alpha，光照是简化高度亮度。 | coverage、cloud thickness、Beer-Lambert slab、textureless 密度、阴天参数表。 |
+| 大气散射公式与快速近似 | 主体是行星大气、Rayleigh/Mie、optical depth 和 aerial perspective 吗？ | [Atmospheric scattering explained](../../../deep-generated/shaders/wlBXWK-Atmospheric_scattering_explained.md)、[Fast Atmosphere](../../../deep-generated/shaders/lcfSRl-Fast_Atmosphere.md) | 前者是 MIT 教学版双层积分；后者把大气压成可迁移 `GetAtmosphere()` 近似，并用多 pass 缓存地形、云和遮挡。 | 行星球壳、光学深度、相函数、臭氧吸收、快速大气函数与自然场景缓存。 |
+| 生产天空 LUT | 是否把大气积分预计算成多张 LUT，再由最终 pass 查表？ | [Production Sky Rendering](../../../deep-generated/shaders/slSXRW-Production_Sky_Rendering.md) | Buffer A/B/C 分别生成 transmittance、multiple-scattering 和 sky-view LUT；本地最终预览黑屏时也要先调试 LUT 中间图。 | LUT 参数化、sky-view 映射、多重散射近似、生产大气架构调试。 |
+| 高成本随机体积路径追踪 | 光是否在体积、地面和固体之间随机改向并多帧收敛？ | [Photoreal Clouds](../../../deep-generated/shaders/tlcSzs-Photoreal_Clouds.md) | 用 `ScatterData` 统一空气、云、地面和固体，Buffer A 随机散射并自反馈累积，Image 做 HDR-to-LDR。 | 多次散射、统一介质接口、progressive accumulation、噪声和能量偏差。 |
+| 短代码雾洞/发光体积 | 它更像 `1./distance` 亮度累积和 tone map，而不是物理散射吗？ | [Nox](../../../deep-generated/shaders/WfKGRD-Nox.md)、[Tiny Clouds](../../../deep-generated/shaders/lsBfDz-_SH17A_Tiny_Clouds.md) | 用圆柱/球/重复空间距离、多尺度 sine 或短 fBM 扰动、`1./s` 累积和 `tanh` 压缩制造云洞氛围。 | code-golf 展开、距离反比累积、动态范围压缩、视觉骨架与物理模型的边界。 |
+
+推荐学习顺序：
+
+1. 从 `VolumetricIntegration` 开始，先把 `sigmaS`、`sigmaE`、transmittance 和步内积分学清楚。
+2. 读 `Cloud raymarching`，只看 density、view ray、light ray、absorption 和 early-out，不急着追求真实云。
+3. 读 `Single Scattering`，理解均匀介质中为什么小光源附近要用 equiangular sampling。
+4. 读 `VOLUMETRIC CLOUD`，把噪声 atlas、cloud map、density carving、primary/light ray 和抖动稳定串起来。
+5. 读 `Volumetric Overcast Clouds`，学习不靠外部贴图的大面积厚云层参数。
+6. 再进入 `Atmospheric scattering explained` 和 `Fast Atmosphere`，区分可读公式版和工程近似版大气。
+7. 读 `Production Sky Rendering`，把大气积分从每像素计算推进到 LUT 架构。
+8. 最后读 `Photoreal Clouds` 与 `Nox`：一个说明真实多次散射为什么贵，一个说明短代码体积视觉为什么不能当物理云。
+
+最容易混淆的边界：
+
+- density field 不是 SDF。`Cloud raymarching` 的 `scene(pos)` 是密度，不能用 sphere tracing 距离步长去读。
+- `VolumetricIntegration` 和 `Single Scattering` 是公式/采样教学，不是美术云层模板；画面朴素是为了让变量关系清楚。
+- `VOLUMETRIC CLOUD` 是单朵 AABB 云，不是天气系统；它的价值在数据层、形状层、光照层和稳定层清晰分工。
+- `Volumetric Overcast Clouds` 是无纹理厚云层骨架，光照近似简化；不要把它和带太阳方向 shadow ray 的高质量云混为一谈。
+- `Atmospheric scattering explained` 是可读双层积分公式版，`Fast Atmosphere` 是可迁移近似函数 + 多 pass 自然场景缓存，`Production Sky Rendering` 是 LUT 架构；三者都属于大气，但学习目标不同。
+- `Photoreal Clouds` 是多帧收敛的随机体积路径追踪，单帧噪声高是模型特点，不是普通预览失败。
+- `Nox` 这类短代码雾洞靠距离扰动、倒数亮度和 tone map 成立；它适合学视觉骨架和代码展开，不适合当生产云层参考。
+
 ## 簇 1：基础体积积分与参与介质
 
 | 字段 | 内容 |
