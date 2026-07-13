@@ -764,6 +764,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     keywords: ['composition.remake-demoscene', 'remake-demoscene', '复刻', '致敬', '完整 demo', '工程案例', 'remake', 'tribute', 'demo production', 'compressed asset', 'procedural scene', 'Quake', 'Doom', 'Mario', 'Unreal', 'Fight Club', 'Terminator', 'ZX Spectrum', 'loader', 'CineShader', 'sector', 'brush', 'CSG', 'sprite', 'chiptune', 'Sound pass', 'CRT', 'cue sheet', 'audiovisual', 'mainSound', 'game remake', 'movie poster', 'shader engine', 'loader simulator'],
   },
   {
+    label: '星空/行星/宇宙背景',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/space-celestial-backgrounds.md',
+    keywords: ['natural.space-planet-nebula', 'space-celestial-backgrounds', '星空', '星云', '行星', '宇宙', '银河', '黑洞', '天球', '程序星空', '宇宙背景', '太空背景', 'starfield', 'stars', 'galaxy', 'nebula', 'planet', 'black hole', 'celestial', 'spherical coordinate', 'ray-sphere', 'atmosphere shell', 'crater height map', 'Beer-Lambert', 'interstellar', 'stars and galaxy', 'kepler', 'protoplanet', 'night backbone', 'tiny planet clouds', 'kerr newman'],
+  },
+  {
     label: 'Hash/噪声/fBM',
     href: '/curation/knowledge/teaching-manual/technical-clusters/noise-fbm-domain-warp.md',
     keywords: ['foundation.hash-random-noise', 'hash-random-noise', 'hash', '随机', '噪声', 'fbm', '域扭曲', 'voronoi', 'worley', 'cellular', 'noise', 'random', 'domain warping', 'perlin', 'simplex'],

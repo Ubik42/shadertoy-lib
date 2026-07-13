@@ -28,6 +28,7 @@
 | Hash/噪声/fBM/域扭曲 | [noise-fbm-domain-warp.md](noise-fbm-domain-warp.md) | [01-foundation/03-hash-random-noise.md](../01-foundation/03-hash-random-noise.md) |
 | 云雾烟与体积积分 | [clouds-volume.md](clouds-volume.md) | [04-natural/03-clouds-fog-volume.md](../04-natural/03-clouds-fog-volume.md) |
 | 地形、高度场与自然场景 | [terrain-heightfield.md](terrain-heightfield.md) | [04-natural/02-terrain-landscape.md](../04-natural/02-terrain-landscape.md) |
+| 程序星空/行星/宇宙背景 | [space-celestial-backgrounds.md](space-celestial-backgrounds.md) | [04-natural/05-space-planet-nebula.md](../04-natural/05-space-planet-nebula.md) |
 
 ## 固定字段
 

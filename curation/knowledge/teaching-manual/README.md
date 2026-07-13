@@ -65,6 +65,7 @@
 | Hash、噪声、fBM 与域扭曲 | [打开](technical-clusters/noise-fbm-domain-warp.md) |
 | 云、雾、烟与体积积分 | [打开](technical-clusters/clouds-volume.md) |
 | 地形、高度场与自然场景 | [打开](technical-clusters/terrain-heightfield.md) |
+| 程序星空、行星与宇宙背景 | [打开](technical-clusters/space-celestial-backgrounds.md) |
 
 ## 分阶段目录
 
