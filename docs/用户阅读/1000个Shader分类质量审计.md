@@ -1,6 +1,6 @@
 # 1000 个 Shader 分类质量审计
 
-生成时间：2026-07-13T10:14:58.884Z
+生成时间：2026-07-13T10:19:23.120Z
 
 ## 结论
 
@@ -8,10 +8,10 @@
 
 - 总数：1000
 - 学习分类记录：1000
-- 当前命中审计疑点：462
+- 当前命中审计疑点：453
 - P1：0
-- P2：264
-- P3：198
+- P2：257
+- P3：196
 
 ## 当前最需要做的事
 
@@ -25,13 +25,12 @@
 
 | 疑点 | 数量 |
 |---|---:|
-| low-visual-confidence | 231 |
+| low-visual-confidence | 225 |
 | technique-overload | 144 |
 | high-priority-runtime-risk | 74 |
 | thin-manual-reason | 47 |
 | learning-visual-hard-mismatch | 44 |
 | review-queue-runtime-risk | 31 |
-| tutorial-too-hard | 9 |
 
 ## 章节宽度
 
@@ -84,15 +83,9 @@
 | 526 | Terminator | 复刻、致敬、完整 demo 与工程案例 | 图像后处理/CRT_VHS_故障艺术 | 5/参考/93 | P2:视觉主分类低置信度；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdSXzG-Terminator.md) |
 | 484 | tardigrade | SDF 基元、布尔组合与 Raymarching | 图像后处理/模糊_景深_散景 | 5/参考/92 | P2:视觉主分类低置信度；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldcyW4-tardigrade.md) |
 | 678 | Piano | 大型场景组织、材质 ID、模块化与镜头 | 抽象与图案/几何阵列 | 5/参考/91 | P2:视觉主分类低置信度；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldl3zN-Piano.md) |
-| 536 | Sphere - antialias | 相机射线与解析几何求交 | 图像后处理/像素_ASCII_低保真 | 4/教程/93 | P2:视觉主分类低置信度；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsSSWV-Sphere_-_antialias.md) |
-| 559 | Three Pass DOF Example | Bloom、景深、运动模糊、色调映射与风格化后期 | 图像后处理/模糊_景深_散景 | 4/教程/93 | P2:视觉主分类低置信度；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsG3Dz-Three_Pass_DOF_Example.md) |
-| 462 | Full Scene Radial Blur | Bloom、景深、运动模糊、色调映射与风格化后期 | 图像后处理/模糊_景深_散景 | 4/教程/92 | P2:视觉主分类低置信度；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsKGRW-Full_Scene_Radial_Blur.md) |
-| 490 | Metaballs - Quintic | SDF 基元、布尔组合与 Raymarching | 图像后处理/模糊_景深_散景 | 4/教程/92 | P2:视觉主分类低置信度；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ld2GRz-Metaballs_-_Quintic.md) |
 | 550 | Fake glints | PBR、BRDF、粗糙度与金属度 | 抽象与图案/几何阵列 | 4/核心/92 | P2:视觉主分类低置信度；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Md2Xzm-Fake_glints.md) |
-| 576 | Tilings | 空间重复、镜像、折叠与分形距离估计 | 抽象与图案/平铺_Truchet_Voronoi | 4/教程/92 | P2:视觉主分类低置信度；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sf3zX-Tilings.md) |
 | 267 | Anisotropic Blur Image Warp | Bloom、景深、运动模糊、色调映射与风格化后期 | 图像后处理/模糊_景深_散景 | 4/进阶/91 | P2:视觉主分类低置信度；P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldcSDB-Anisotropic_Blur_Image_Warp.md) |
 | 362 | Rolling hills | 地形、山谷、沙漠与自然场景 | 图像后处理/模糊_景深_散景 | 4/核心/90 | P2:视觉主分类低置信度；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xsf3zX-Rolling_hills.md) |
-| 783 | GCLH [Commented] | SDF 基元、布尔组合与 Raymarching | 抽象与图案/平铺_Truchet_Voronoi | 4/教程/90 | P2:视觉主分类低置信度；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mt33W2-GCLH_Commented_.md) |
 | 167 | Rainier mood | 水体与海面 | 图像后处理/模糊_景深_散景 | 3/核心/91 | P2:视觉主分类低置信度；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldfyzl-Rainier_mood.md) |
 | 22 | Hash without Sine | Hash、随机、噪声与 fBM | 抽象与图案/噪声纹理 | 2/参考/97 | P2:视觉主分类低置信度；P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4djSRW-Hash_without_Sine.md) |
 | 618 | One Sample Blur | Bloom、景深、运动模糊、色调映射与风格化后期 | 图像后处理/模糊_景深_散景 | 2/教程/95 | P2:视觉主分类低置信度；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsdGD2-One_Sample_Blur.md) |
@@ -220,14 +213,14 @@
 | 895 | Rough Seas Porthole | 水体与海面 | 材质与物体/金属_PBR 材质 | 4/参考/95 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/DtBGWW-Rough_Seas_Porthole.md) |
 | 18 | Elevated | 地形、山谷、沙漠与自然场景 | 自然与环境/地形/山脉_峡谷 | 4/核心/93 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdX3Rr-Elevated.md) |
 | 129 | sound - acid jam | 音频、鼠标、键盘与交互控制 | UI_游戏_教学/图标_界面 | 4/核心/93 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldfSW2-sound_-_acid_jam.md) |
-| 339 | Cook-Torrance | PBR、BRDF、粗糙度与金属度 | 材质与物体/建筑_城市_室内 | 4/教程/93 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsXXDB-Cook-Torrance.md) |
 | 363 | Filtering procedurals | 纹理、Cubemap、视频与外部媒体 | 图像后处理/像素_ASCII_低保真 | 4/参考/93 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdjGR1-Filtering_procedurals.md) |
+| 559 | Three Pass DOF Example | Bloom、景深、运动模糊、色调映射与风格化后期 | 图像后处理/模糊_景深_散景 | 4/进阶/93 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsG3Dz-Three_Pass_DOF_Example.md) |
 | 616 | Homecomputer | 音频、鼠标、键盘与交互控制 | 自然与环境/水体/海面_海浪 | 4/参考/93 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdVGWt-Homecomputer.md) |
 | 420 | Fire!Fire! | 火焰、极光、闪电、等离子与能量线 | 宇宙与科幻/能量场_激光_等离子 | 4/进阶/92 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/sdGBzt-Fire_Fire_.md) |
+| 462 | Full Scene Radial Blur | Bloom、景深、运动模糊、色调映射与风格化后期 | 图像后处理/模糊_景深_散景 | 4/进阶/92 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsKGRW-Full_Scene_Radial_Blur.md) |
 | 469 | Volumetric Stanford Bunny | 体素、网格遍历与离散空间 | 自然与环境/天空与大气/雾_烟霾 | 4/核心/92 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdlyDs-Volumetric_Stanford_Bunny.md) |
 | 512 | Refraction + post proc | 反射、折射、Fresnel 与玻璃/水/晶体 | 图像后处理/Bloom_Glow | 4/核心/92 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/flGyDd-Refraction_post_proc.md) |
 | 553 | A lot of spheres | 体素、网格遍历与离散空间 | 抽象与图案/几何阵列 | 4/核心/92 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsX3WH-A_lot_of_spheres.md) |
-| 605 | Poincare Disc Animation | 空间重复、镜像、折叠与分形距离估计 | 生物与角色/骨骼_动作_程序角色 | 4/教程/92 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/mlGfzV-Poincare_Disc_Animation.md) |
 | 701 | Sea the Night | 水体与海面 | 宇宙与科幻/行星_卫星 | 4/核心/92 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ssG3Wt-Sea_the_Night.md) |
 | 724 | Unstable Universe | Bloom、景深、运动模糊、色调映射与风格化后期 | 图像后处理/模糊_景深_散景 | 4/核心/92 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wtlfz8-Unstable_Universe.md) |
 | 752 | Transparent Lattice | 半透明、次表面散射与有机材质 | 抽象与图案/几何阵列 | 4/核心/92 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xd3SDs-Transparent_Lattice.md) |
@@ -239,7 +232,6 @@
 | 248 | Precalculated Voronoi Heightmap | 高度场追踪：海面、地形与单值表面 | 抽象与图案/平铺_Truchet_Voronoi | 4/核心/91 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldtGWj-Precalculated_Voronoi_Heightmap.md) |
 | 407 | More spheres | 法线、阴影、AO 与基础光照 | 图像后处理/模糊_景深_散景 | 4/核心/91 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsX3DH-More_spheres.md) |
 | 430 | Shiny sphere lights | 法线、阴影、AO 与基础光照 | 抽象与图案/几何阵列 | 4/核心/91 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltjGDd-Shiny_sphere_lights.md) |
-| 460 | DULL SKULL - Prologue | SDF 基元、布尔组合与 Raymarching | 生物与角色/骨骼_动作_程序角色 | 4/教程/91 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4XsfDs-DULL_SKULL_-_Prologue.md) |
 | 506 | Shaderdough | 空间重复、镜像、折叠与分形距离估计 | 图像后处理/色彩校正_Tone Mapping | 4/核心/91 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tc3WB-Shaderdough.md) |
 | 519 | Maze Lattice | SDF 基元、布尔组合与 Raymarching | 抽象与图案/平铺_Truchet_Voronoi | 4/核心/91 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llGGzh-Maze_Lattice.md) |
 | 563 | Extruded Video Image | 纹理、Cubemap、视频与外部媒体 | 自然与环境/火焰_烟火 | 4/核心/91 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tsdXDB-Extruded_Video_Image.md) |
@@ -250,6 +242,13 @@
 | 873 | Flying into digital tunnel | 空间重复、镜像、折叠与分形距离估计 | 图像后处理/Bloom_Glow | 4/核心/91 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wsGSRz-Flying_into_digital_tunnel.md) |
 | 50 | Music - Pirates | 音频、鼠标、键盘与交互控制 | 自然与环境/水体/海面_海浪 | 4/案例/90 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldXXDj-Music_-_Pirates.md) |
 | 91 | [SH17C] Raymarching tutorial | 读 ShaderToy 工程、拆函数与调试 | UI_游戏_教学/教程_技法图鉴 | 3/教程/100 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dSfRc-_SH17C_Raymarching_tutorial.md) |
+| 189 | Refractive Polyhedron | 反射、折射、Fresnel 与玻璃/水/晶体 | 材质与物体/玻璃_水晶_宝石 | 4/核心/90 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/DtjSWh-Refractive_Polyhedron.md) |
+| 196 | Menger Journey | 空间重复、镜像、折叠与分形距离估计 | 抽象与图案/分形 | 4/核心/90 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mdf3z7-Menger_Journey.md) |
+| 236 | Tentacle Object | SDF 基元、布尔组合与 Raymarching | 材质与物体/蜡质_皮肤_次表面散射 | 4/进阶/90 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3tXXRn-Tentacle_Object.md) |
+| 336 | Sand Rain | 流体、粒子、反应扩散与元胞自动机 | 图像后处理/像素_ASCII_低保真 | 4/核心/90 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wdGSzw-Sand_Rain.md) |
+| 349 | Echeveria II | SDF 基元、布尔组合与 Raymarching | 抽象与图案/平铺_Truchet_Voronoi | 4/核心/90 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WtGXWm-Echeveria_II.md) |
+| 440 | ♫ Sailing Beyond - Hyper Tunnel | 音频、鼠标、键盘与交互控制 | 自然与环境/地形/山脉_峡谷 | 4/核心/90 | P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel.md) |
+| 443 | Protoplanetary disk | 星空、星云、行星与宇宙尺度 | 宇宙与科幻/行星_卫星 | 4/核心/90 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdtGRl-Protoplanetary_disk.md) |
 
 ## 执行规则
 

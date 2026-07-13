@@ -72,7 +72,7 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 
 - Shader 数量：21
 - 难度范围：3-5
-- 角色结构：参考 13，教程 3，进阶 3，封顶 1，核心 1
+- 角色结构：参考 13，进阶 4，教程 2，封顶 1，核心 1
 - 预览能力：完整可预览 16，视觉可预览 5
 - 整理质量：初次深读 21，二次复查 21，二次审计候选 19
 
@@ -120,7 +120,7 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 | #640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader | 4 | 进阶 | 用 Cornell Box 做 path tracing 教学时，先手写 plane / box / light 求交，能避免场景加载和 BVH 分散注意力。；在每个 bounc… |
 | #829 Simple path tracer / 教学型单 pass path tracer | 4 | 进阶 | 用左右分屏展示算法开关，是解释渲染技术差异的有效方式。；Direct light sampling 可在漫反射 bounce 上显著降低小光源场景的噪声。；用 inout see… |
 | #426 GLSL smallpt / GLSL 版 smallpt path tracer | 4 | 进阶 | 用大球模拟平面是 smallpt 经典技巧，能用统一 sphere intersection 表达 Cornell box。；自反馈 buffer 的 alpha 可保存累计样本… |
-| #339 Cook-Torrance / Cook-Torrance 材质教学 ray tracer | 4 | 教程 | 材质教学场景适合用参数网格：横纵轴分别变化 roughness 和 density。；Cook-Torrance 的 specular 项由 Fresnel、geometry、n… |
+| #339 Cook-Torrance / Cook-Torrance 材质教学 ray tracer | 4 | 进阶 | 材质教学场景适合用参数网格：横纵轴分别变化 roughness 和 density。；Cook-Torrance 的 specular 项由 Fresnel、geometry、n… |
 
 ### SDF 基元、布尔组合与 Raymarching（4）
 
@@ -792,7 +792,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 - 原站：https://www.shadertoy.com/view/XsXXDB
 - 深读：[doc](../../../01-深读源文档/逐篇分析/XsXXDB-Cook-Torrance.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
-- 难度与角色：4 / 教程，优先级 93
+- 难度与角色：4 / 进阶，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、Cubemap、鼠标、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
@@ -817,7 +817,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 
 **对照阅读**
 
-#745 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#937 RiverScape / 水体峡湾 progressive path tracer、#794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer
+#745 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#937 RiverScape / 水体峡湾 progressive path tracer、#426 GLSL smallpt / GLSL 版 smallpt path tracer
 
 **边界与注意**
 

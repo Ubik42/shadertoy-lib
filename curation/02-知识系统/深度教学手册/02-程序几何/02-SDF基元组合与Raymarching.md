@@ -73,7 +73,7 @@
 
 - Shader 数量：91
 - 难度范围：1-5
-- 角色结构：核心 41，参考 18，案例 11，教程 11，进阶 10
+- 角色结构：核心 41，参考 18，进阶 13，案例 11，教程 8
 - 预览能力：完整可预览 91
 - 整理质量：初次深读 91，二次复查 91，二次审计候选 47
 
@@ -143,7 +143,7 @@
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #490 Metaballs - Quintic / 演示 quintic falloff 的 metaballs... | 4 | 教程 | metaballs 的 field 函数要关注导数连续性，quintic 比 cubic 更适合平滑法线。；对每个 blob 设置 bounding sphere，可在影响范围外… |
+| #490 Metaballs - Quintic / 演示 quintic falloff 的 metaballs... | 4 | 进阶 | metaballs 的 field 函数要关注导数连续性，quintic 比 cubic 更适合平滑法线。；对每个 blob 设置 bounding sphere，可在影响范围外… |
 | #261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader | 4 | 进阶 | 生物头部可由拉伸球体和平滑布尔组合建立基础体块。；鳞片可以在局部 UV 中生成，再反馈到距离/材质，而不是依赖贴图模型。；曲率估计能帮助鳞片和头部边缘获得更自然的高光。；鼠标视角… |
 | #533 Echeveria / SDF 多肉植物生成器 | 4 | 核心 | 植物叶序可以用极坐标 cell 和角步长控制，而不必逐片手写位置。；lightingPass 这类标记适合区分主 raymarch 的快速包围体和法线/阴影阶段的精确距离。；单片… |
 | #88 Abstract Corridor / 抽象破碎隧道 raymarch | 3 | 核心 | 隧道中心线 path(z) 应同时作用于相机、光源和距离场。；粗几何放 SDF，细划痕放 bump map，可以控制成本。；曲率函数很适合给抽象 SDF 增加“网格/硬边”读感。 |
@@ -573,7 +573,7 @@ shortestDistanceToSurface 是最标准的 SDF march 模板，适合新 shader �
 
 **对照阅读**
 
-#708 Mike / 高质量的 SDF 角色建模案例、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader
+#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#708 Mike / 高质量的 SDF 角色建模案例、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader
 
 **边界与注意**
 
@@ -1346,7 +1346,7 @@ Common 收集基础 SDF：smooth min/max、sphere、ellipsoid、rounded box、ca
 - 原站：https://www.shadertoy.com/view/ld2GRz
 - 深读：[doc](../../../01-深读源文档/逐篇分析/ld2GRz-Metaballs_-_Quintic.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
-- 难度与角色：4 / 教程，优先级 92
+- 难度与角色：4 / 进阶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、Cubemap、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
@@ -1371,7 +1371,7 @@ metaballs 的 field 函数要关注导数连续性，quintic 比 cubic 更适合
 
 **对照阅读**
 
-#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...
+#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader
 
 **边界与注意**
 
@@ -1561,7 +1561,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#708 Mike / 高质量的 SDF 角色建模案例、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#377 Sculpture III / 单 pass 的抽象程序雕塑 shader
+#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#708 Mike / 高质量的 SDF 角色建模案例、#377 Sculpture III / 单 pass 的抽象程序雕塑 shader
 
 **边界与注意**
 
@@ -1722,7 +1722,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - 原站：https://www.shadertoy.com/view/4XsfDs
 - 深读：[doc](../../../01-深读源文档/逐篇分析/4XsfDs-DULL_SKULL_-_Prologue.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
-- 难度与角色：4 / 教程，优先级 91
+- 难度与角色：4 / 进阶，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、法线、阴影、AO 与基础光照、SDF_Raymarching、色调映射、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
@@ -1747,7 +1747,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 
 **对照阅读**
 
-#708 Mike / 高质量的 SDF 角色建模案例、#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#195 ED-209 / 用 SDF 手工建模的 ED-209 机器人 shader、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景
+#195 ED-209 / 用 SDF 手工建模的 ED-209 机器人 shader、#708 Mike / 高质量的 SDF 角色建模案例、#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#345 [SH18] Woman / 固定视角的程序人体雕塑 shader
 
 **边界与注意**
 
@@ -2286,7 +2286,7 @@ Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 
 - 原站：https://www.shadertoy.com/view/Mt33W2
 - 深读：[doc](../../../01-深读源文档/逐篇分析/Mt33W2-GCLH_Commented_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
-- 难度与角色：4 / 教程，优先级 90
+- 难度与角色：4 / 进阶，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_commented_tile_dna_raymarch_deep）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass common 1，image 1；input cubemap 1；预览 完整可预览

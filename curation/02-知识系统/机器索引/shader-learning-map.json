@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:14:57.681Z",
+  "generated_at": "2026-07-13T10:19:18.455Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -45912,7 +45912,7 @@
         "反射、折射、Fresnel 与玻璃/水/晶体"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 93,
       "why_learn": "一个 Cook-Torrance 材质教学 ray tracer。它在棋盘房间中摆放多组球体，用 Beckmann 分布、几何衰减、Fresnel、硬阴影、4 层反射和折射展示粗糙度、密度、反射与透明材质的差异。",
       "key_takeaways": [
@@ -60358,7 +60358,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/分形_空间折叠",
@@ -60426,9 +60426,9 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.pbr-brdf",
-            "score": 18,
-            "reason": "主分类是 PBR/金属材质"
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
@@ -62284,7 +62284,7 @@
         "法线、阴影、AO 与基础光照"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 91,
       "why_learn": "一个 SDF 骷髅头解剖练习。它把头骨拆成 ellipsoid、capsule、hollow sphere 和 smooth boolean 切割，重点展示如何用简单线性代数和布尔操作塑造眼窝、颧骨、鼻腔、下颌和牙齿，再用 fresnel/雾突出形体。",
       "key_takeaways": [
@@ -62537,7 +62537,7 @@
         "纹理、Cubemap、视频与外部媒体"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 92,
       "why_learn": "一个展示全场景径向模糊/god rays 后处理的 shader。Buffer A 只负责提供高对比 raymarched lattice，Image pass 沿屏幕焦点方向重复采样并衰减累积，让整个场景像被强光从焦点向外拉伸。",
       "key_takeaways": [
@@ -66346,7 +66346,7 @@
         "反射、折射、Fresnel 与玻璃/水/晶体"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 92,
       "why_learn": "一个演示 quintic falloff 的 metaballs shader。它用有界影响半径加速 raymarch，用五次多项式保证 field 和法线平滑，并用解析梯度给融合软球提供稳定表面法线。",
       "key_takeaways": [
@@ -66365,7 +66365,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -66403,24 +66403,14 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
           },
           {
             "chapter": "material.reflection-refraction-fresnel",
@@ -66441,6 +66431,16 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
           }
         ],
         "manual_reasons": [
@@ -72535,7 +72535,7 @@
         "法线、阴影、AO 与基础光照"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 93,
       "why_learn": "一个解析球体抗锯齿 demo。它对每个球估算像素覆盖率，排序后按覆盖合成，再叠加解析软阴影、遮蔽和 Fresnel，从单 ray 生成平滑球体轮廓。",
       "key_takeaways": [
@@ -72553,7 +72553,7 @@
         "给解析几何加阴影",
         "把表面坐标传给程序纹理"
       ],
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -72569,26 +72569,6 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -72602,6 +72582,21 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           },
           {
             "chapter": "material.reflection-refraction-fresnel",
@@ -72627,6 +72622,11 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "geometry.ray-setup-intersections",
+            "score": 4,
+            "reason": "三维射线 topic"
           }
         ],
         "manual_reasons": [
@@ -75634,7 +75634,7 @@
         "反射、折射、Fresnel 与玻璃/水/晶体"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 93,
       "why_learn": "一个多 pass 景深示例。它先 raymarch 渲染反射球并在 alpha 中保存离焦半径，再用三次方向不同的 separable blur 累积大光斑，最后叠加轻微色差、tone mapping 和 gamma。",
       "key_takeaways": [
@@ -77934,7 +77934,7 @@
         "坐标系统、时间驱动与调色"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 92,
       "why_learn": "一个 Coxeter triangle group tiling shader。它根据 p/q/r 判断球面、欧氏或双曲空间，构造反射平面并反复折叠点到基本三角域，再用到三条边的距离绘制抗锯齿 tiling 线。",
       "key_takeaways": [
@@ -81824,7 +81824,7 @@
         "坐标系统、时间驱动与调色"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 92,
       "why_learn": "一个基于圆反演的 Poincare disc 平铺动画。它把点反复反射回中心 polygon，利用反射次数着色，再在局部 polygon 的边弧上绘制随时间运动的矩形图案。",
       "key_takeaways": [
@@ -81843,7 +81843,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
+      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -89895,7 +89895,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -98393,7 +98393,7 @@
         "比较快版和高质量版",
         "记录一个可复用近似"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/CRT_Glitch_扫描线",
@@ -98462,9 +98462,9 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "foundation.reading-debugging",
-            "score": 20,
-            "reason": "文本说明是教程/参考"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
           }
         ],
         "manual_reasons": [
@@ -106405,7 +106405,7 @@
         "法线、阴影、AO 与基础光照"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 90,
       "why_learn": "GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景。它用 mod 重复圆角盒生成厚地砖，用高度相关旋转生成双螺旋 DNA，再通过路径相机、鱼眼投影、AO、cubemap 环境反射和一次反射追踪组织成红黑地面与橙色太阳环空间。它的学习价值在于代码把每个步骤写得很直白，适合作为从 primitive…",
       "key_takeaways": [

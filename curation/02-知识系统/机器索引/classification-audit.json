@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:14:58.886Z",
+  "generated_at": "2026-07-13T10:19:23.122Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -10,12 +10,11 @@
   "total": 1000,
   "issue_counts": {
     "thin-manual-reason": 47,
-    "low-visual-confidence": 231,
+    "low-visual-confidence": 225,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74,
-    "learning-visual-hard-mismatch": 44,
-    "tutorial-too-hard": 9
+    "learning-visual-hard-mismatch": 44
   },
   "records": [
     {
@@ -6215,17 +6214,10 @@
       "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 340,
@@ -8094,7 +8086,7 @@
       "name": "Hyperbolic Group Limit Set",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "advanced",
@@ -8374,17 +8366,10 @@
       "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
       "visual_confidence": 0.88,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 461,
@@ -8409,7 +8394,7 @@
       "visual_category": "主分类/图像后处理/模糊_景深_散景",
       "visual_confidence": 0.74,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 92,
       "preview_capability": "complete",
       "issues": [
@@ -8418,12 +8403,6 @@
           "severity": "P2",
           "title": "视觉主分类低置信度",
           "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
         }
       ]
     },
@@ -8907,26 +8886,13 @@
       "name": "Metaballs - Quintic",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
+      "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 491,
@@ -9585,19 +9551,12 @@
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
       "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
-      "visual_confidence": 0.71,
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 526,
@@ -9778,26 +9737,13 @@
       "name": "Sphere - antialias",
       "primary_chapter": "geometry.ray-setup-intersections",
       "primary_chapter_title": "相机射线与解析几何求交",
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 537,
@@ -10204,7 +10150,7 @@
       "visual_category": "主分类/图像后处理/模糊_景深_散景",
       "visual_confidence": 0.74,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 93,
       "preview_capability": "complete",
       "issues": [
@@ -10213,12 +10159,6 @@
           "severity": "P2",
           "title": "视觉主分类低置信度",
           "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
         }
       ]
     },
@@ -10516,25 +10456,12 @@
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
       "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
-      "visual_confidence": 0.71,
+      "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 577,
@@ -11050,20 +10977,13 @@
       "name": "Poincare Disc Animation",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
-      "visual_confidence": 0.88,
+      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 606,
@@ -12107,7 +12027,7 @@
       "name": "Hyperbolic Poincare Weave",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
@@ -13233,20 +13153,13 @@
       "name": "kbmarcher genuary14 2024",
       "primary_chapter": "composition.performance-codegolf",
       "primary_chapter_title": "性能、压缩表达、Code Golf 与 Demoscene 技巧",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 85,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 726,
@@ -14233,25 +14146,12 @@
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
       "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
-      "visual_confidence": 0.71,
+      "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 784,

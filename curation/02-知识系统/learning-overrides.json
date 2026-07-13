@@ -3727,7 +3727,7 @@
       "primary_chapter": "material.pbr-brdf",
       "secondary_chapters": ["geometry.ray-setup-intersections", "material.reflection-refraction-fresnel"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 93,
       "reasons": ["Cook-Torrance 材质教学 ray tracer", "Beckmann、几何衰减、Schlick Fresnel、参数球阵列和反射/折射递归对比材质差异"],
       "review_status": "manual_deep_read"
@@ -5058,7 +5058,7 @@
       "primary_chapter": "geometry.sdf-primitives-composition",
       "secondary_chapters": ["composition.large-scene-organization", "material.normals-shadows-ao"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 91,
       "reasons": ["骷髅头 SDF 解剖练习", "头骨大形、眼窝、鼻腔、下颌和牙齿都由基础 primitive 与 smooth boolean 分块构成"],
       "review_status": "manual_deep_read"
@@ -5080,7 +5080,7 @@
       "primary_chapter": "material.postprocess-color",
       "secondary_chapters": ["systems.multipass-feedback", "geometry.sdf-primitives-composition", "systems.texture-media"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 92,
       "reasons": ["全场景径向模糊/god rays", "把高对比底图和径向回采样拆成独立 pass，是学习后期光束的清晰案例"],
       "review_status": "manual_deep_read"
@@ -5388,7 +5388,7 @@
       "primary_chapter": "geometry.sdf-primitives-composition",
       "secondary_chapters": ["material.normals-shadows-ao", "material.reflection-refraction-fresnel"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 92,
       "reasons": ["quintic metaballs", "有界影响半径、五次 falloff、Lipschitz 推进和解析梯度展示 implicit field 的稳定建模"],
       "review_status": "manual_deep_read"
@@ -5894,7 +5894,7 @@
       "primary_chapter": "geometry.ray-setup-intersections",
       "secondary_chapters": ["material.postprocess-color", "material.normals-shadows-ao"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 93,
       "reasons": ["解析球体覆盖率抗锯齿", "球体求交、轮廓覆盖估计、排序合成和解析 AO/soft shadow 展示单 ray 高质量 AA"],
       "review_status": "manual_deep_read"
@@ -6147,7 +6147,7 @@
       "primary_chapter": "material.postprocess-color",
       "secondary_chapters": ["systems.multipass-feedback", "geometry.sdf-primitives-composition", "material.reflection-refraction-fresnel"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 93,
       "reasons": ["多 pass 景深示例", "Buffer A alpha 保存 defocus 半径，三次方向 blur 近似散焦核，再加色差和 tone mapping"],
       "review_status": "manual_deep_read"
@@ -6334,7 +6334,7 @@
       "primary_chapter": "geometry.space-repetition-folding",
       "secondary_chapters": ["foundation.shaping-2d", "foundation.coordinates-color"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 92,
       "reasons": ["Coxeter triangle group tiling", "根据 p/q/r 切换球面/欧氏/双曲度量，反射折叠到基本域后绘制抗锯齿边界"],
       "review_status": "manual_deep_read"
@@ -6653,7 +6653,7 @@
       "primary_chapter": "geometry.space-repetition-folding",
       "secondary_chapters": ["foundation.shaping-2d", "foundation.coordinates-color"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 92,
       "reasons": ["Poincare disc 圆反演平铺", "极角重复、圆反演/Mobius 反射、反射次数上色和基域图案复制组成双曲 tiling 教程"],
       "review_status": "manual_deep_read"
@@ -8611,7 +8611,7 @@
       "primary_chapter": "geometry.sdf-primitives-composition",
       "secondary_chapters": ["geometry.space-repetition-folding", "systems.texture-media", "material.normals-shadows-ao"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 90,
       "reasons": ["带注释 helix/tile/plane SDF 场景", "helix、tile、plane、roundBox 和 cubemap 反射组合地面/螺旋结构，适合作为注释版中型 raymarch 阅读样本"],
       "review_status": "manual_deep_read"

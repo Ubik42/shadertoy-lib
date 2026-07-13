@@ -342,7 +342,7 @@
 | 336 | Sand Rain / 反馈 buffer 粒子雨 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 90 | [doc](../../01-深读源文档/逐篇分析/wdGSzw-Sand_Rain.md) |
 | 337 | Lonely Waters / 轻量程序海洋 shader | 水体与海面 | 3 | core | 90 | [doc](../../01-深读源文档/逐篇分析/NlKGWK-Lonely_Waters.md) |
 | 338 | Cheap Cloud Flythrough / 低成本云层穿飞 shader | 云、雾、烟与体积积分 | 3 | core | 89 | [doc](../../01-深读源文档/逐篇分析/Xsc3R4-Cheap_Cloud_Flythrough.md) |
-| 339 | Cook-Torrance / Cook-Torrance 材质教学 ray tracer | PBR、BRDF、粗糙度与金属度 | 4 | tutorial | 93 | [doc](../../01-深读源文档/逐篇分析/XsXXDB-Cook-Torrance.md) |
+| 339 | Cook-Torrance / Cook-Torrance 材质教学 ray tracer | PBR、BRDF、粗糙度与金属度 | 4 | advanced | 93 | [doc](../../01-深读源文档/逐篇分析/XsXXDB-Cook-Torrance.md) |
 | 340 | Bender / 教育用途的 SDF 卡通角色建模示例 | SDF 基元、布尔组合与 Raymarching | 4 | core | 91 | [doc](../../01-深读源文档/逐篇分析/4slSWf-Bender.md) |
 | 341 | Overly satisfying / 极坐标同心弧动画 shader | 2D 形状函数、mask 与抗锯齿 | 2 | core | 87 | [doc](../../01-深读源文档/逐篇分析/Mts3zM-Overly_satisfying.md) |
 | 342 | Truchet Tentacles / 3D Truchet 管道场景 | SDF 基元、布尔组合与 Raymarching | 4 | core | 90 | [doc](../../01-深读源文档/逐篇分析/ldfGWn-Truchet_Tentacles.md) |
@@ -463,9 +463,9 @@
 | 457 | Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 90 | [doc](../../01-深读源文档/逐篇分析/XtyGzc-Desert_Passage.md) |
 | 458 | SmoothLife(L) / SmoothLife 连续细胞自动机实现 | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 95 | [doc](../../01-深读源文档/逐篇分析/XtdSDn-SmoothLife_L_.md) |
 | 459 | Shuffle box / 透明盒体色散实验 | 反射、折射、Fresnel 与玻璃/水/晶体 | 5 | advanced | 93 | [doc](../../01-深读源文档/逐篇分析/7t3SW8-Shuffle_box.md) |
-| 460 | DULL SKULL - Prologue / SDF 骷髅头解剖练习 | SDF 基元、布尔组合与 Raymarching | 4 | tutorial | 91 | [doc](../../01-深读源文档/逐篇分析/4XsfDs-DULL_SKULL_-_Prologue.md) |
+| 460 | DULL SKULL - Prologue / SDF 骷髅头解剖练习 | SDF 基元、布尔组合与 Raymarching | 4 | advanced | 91 | [doc](../../01-深读源文档/逐篇分析/4XsfDs-DULL_SKULL_-_Prologue.md) |
 | 461 | Raymarching Basic / 极简 raymarching 基础示例 | SDF 基元、布尔组合与 Raymarching | 2 | tutorial | 95 | [doc](../../01-深读源文档/逐篇分析/Ml2XRD-Raymarching_Basic.md) |
-| 462 | Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | tutorial | 92 | [doc](../../01-深读源文档/逐篇分析/XsKGRW-Full_Scene_Radial_Blur.md) |
+| 462 | Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | advanced | 92 | [doc](../../01-深读源文档/逐篇分析/XsKGRW-Full_Scene_Radial_Blur.md) |
 | 463 | Lover / 用反馈 buffer 模拟纸面曲线被心形场约束的情人节 shader | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 92 | [doc](../../01-深读源文档/逐篇分析/fsjyR3-Lover.md) |
 | 464 | Desire Crystal / 短代码透明晶体 raymarcher | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | case-study | 90 | [doc](../../01-深读源文档/逐篇分析/flfyRS-Desire_Crystal.md) |
 | 465 | Painting with Code Demo / 纯 2D 程序绘画 demo | 风格化插画、海报、笔触与非真实感渲染 | 3 | tutorial | 92 | [doc](../../01-深读源文档/逐篇分析/dtSfzR-Painting_with_Code_Demo.md) |
@@ -493,7 +493,7 @@
 | 487 | Jeweled Vortex / 以复平面/极坐标幂变换为核心的 2D 数学漩涡 | 2D 形状函数、mask 与抗锯齿 | 3 | core | 88 | [doc](../../01-深读源文档/逐篇分析/fdjfDc-Jeweled_Vortex.md) |
 | 488 | Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景 | 纹理、Cubemap、视频与外部媒体 | 5 | reference | 93 | [doc](../../01-深读源文档/逐篇分析/tdtyDs-Asymmetric_Hexagon_Landscape.md) |
 | 489 | Frozen Lake / 平面冰湖 shader | 水体与海面 | 4 | core | 91 | [doc](../../01-深读源文档/逐篇分析/MsXyzN-Frozen_Lake.md) |
-| 490 | Metaballs - Quintic / 演示 quintic falloff 的 metaballs... | SDF 基元、布尔组合与 Raymarching | 4 | tutorial | 92 | [doc](../../01-深读源文档/逐篇分析/ld2GRz-Metaballs_-_Quintic.md) |
+| 490 | Metaballs - Quintic / 演示 quintic falloff 的 metaballs... | SDF 基元、布尔组合与 Raymarching | 4 | advanced | 92 | [doc](../../01-深读源文档/逐篇分析/ld2GRz-Metaballs_-_Quintic.md) |
 | 491 | Voronoi - basic / 最小 2D Voronoi/Worley 教学 shader | Hash、随机、噪声与 fBM | 1 | tutorial | 96 | [doc](../../01-深读源文档/逐篇分析/MslGD8-Voronoi_-_basic.md) |
 | 492 | a study of glass / 多阶段玻璃折射研究 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 5 | advanced | 94 | [doc](../../01-深读源文档/逐篇分析/lttBzN-a_study_of_glass.md) |
 | 493 | maze worms / graffitis 3c / 极简 feedback automata shader | 流体、粒子、反应扩散与元胞自动机 | 3 | core | 90 | [doc](../../01-深读源文档/逐篇分析/Xs2cRD-maze_worms_graffitis_3c.md) |
@@ -539,7 +539,7 @@
 | 533 | Echeveria / SDF 多肉植物生成器 | SDF 基元、布尔组合与 Raymarching | 4 | core | 91 | [doc](../../01-深读源文档/逐篇分析/wlVGRz-Echeveria.md) |
 | 534 | Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻 | 复刻、致敬、完整 demo 与工程案例 | 5 | capstone | 94 | [doc](../../01-深读源文档/逐篇分析/ls2SDD-Unreal_Intro.md) |
 | 535 | Rounded Voronoi Borders / 圆角 Voronoi 边界材质 | Hash、随机、噪声与 fBM | 3 | tutorial | 91 | [doc](../../01-深读源文档/逐篇分析/ll3GRM-Rounded_Voronoi_Borders.md) |
-| 536 | Sphere - antialias / 解析球体抗锯齿 demo | 相机射线与解析几何求交 | 4 | tutorial | 93 | [doc](../../01-深读源文档/逐篇分析/MsSSWV-Sphere_-_antialias.md) |
+| 536 | Sphere - antialias / 解析球体抗锯齿 demo | 相机射线与解析几何求交 | 4 | advanced | 93 | [doc](../../01-深读源文档/逐篇分析/MsSSWV-Sphere_-_antialias.md) |
 | 537 | Industrial Complex / 重复工业走廊 raymarch 场景 | 大型场景组织、材质 ID、模块化与镜头 | 4 | core | 90 | [doc](../../01-深读源文档/逐篇分析/MtdSWS-Industrial_Complex.md) |
 | 538 | LIGHTNING / 雷暴体积云 shader | 火焰、极光、闪电、等离子与能量线 | 5 | reference | 94 | [doc](../../01-深读源文档/逐篇分析/WscyWB-LIGHTNING.md) |
 | 539 | Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 93 | [doc](../../01-深读源文档/逐篇分析/WtXfDs-Face_Generator_.md) |
@@ -562,7 +562,7 @@
 | 556 | [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 97 | [doc](../../01-深读源文档/逐篇分析/lldGDr-_SH16C_Doom.md) |
 | 557 | MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 5 | reference | 93 | [doc](../../01-深读源文档/逐篇分析/lX2GzD-MountainBytes_PPPP_4KiB_Windows.md) |
 | 558 | Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader | 2D 形状函数、mask 与抗锯齿 | 3 | core | 90 | [doc](../../01-深读源文档/逐篇分析/NlK3Wt-Cyberspace_data_warehouse.md) |
-| 559 | Three Pass DOF Example / 多 pass 景深示例 | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | tutorial | 93 | [doc](../../01-深读源文档/逐篇分析/MsG3Dz-Three_Pass_DOF_Example.md) |
+| 559 | Three Pass DOF Example / 多 pass 景深示例 | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | advanced | 93 | [doc](../../01-深读源文档/逐篇分析/MsG3Dz-Three_Pass_DOF_Example.md) |
 | 560 | Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 96 | [doc](../../01-深读源文档/逐篇分析/XtBfzz-Filtered_grid_box_2D_.md) |
 | 561 | when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 5 | core | 92 | [doc](../../01-深读源文档/逐篇分析/MsKfRw-when_voxels_wed_pixels.md) |
 | 562 | Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 3 | core | 89 | [doc](../../01-深读源文档/逐篇分析/MsVfWy-Sinking.md) |
@@ -579,7 +579,7 @@
 | 573 | Magic Particles Multi-Pass / feedback motion blur 的魔法粒子 shader | 流体、粒子、反应扩散与元胞自动机 | 3 | core | 90 | [doc](../../01-深读源文档/逐篇分析/ld3GWS-Magic_Particles_Multi-Pass.md) |
 | 574 | Linear To Hilbert / Hilbert 曲线重排可视化 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | tutorial | 92 | [doc](../../01-深读源文档/逐篇分析/llGcDm-Linear_To_Hilbert.md) |
 | 575 | Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 4 | case-study | 89 | [doc](../../01-深读源文档/逐篇分析/wdBGWD-Mist_by_Ohno_-_part2.md) |
-| 576 | Tilings / 白底黑线的圆盘 tiling | 空间重复、镜像、折叠与分形距离估计 | 4 | tutorial | 92 | [doc](../../01-深读源文档/逐篇分析/4sf3zX-Tilings.md) |
+| 576 | Tilings / 白底黑线的圆盘 tiling | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 92 | [doc](../../01-深读源文档/逐篇分析/4sf3zX-Tilings.md) |
 | 577 | KITTIES!! / 完全程序化的 2D 小猫贴纸 shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../01-深读源文档/逐篇分析/7lcyz8-KITTIES_.md) |
 | 578 | Fractal Texturing / 多尺度纹理采样教学 shader | 纹理、Cubemap、视频与外部媒体 | 3 | tutorial | 94 | [doc](../../01-深读源文档/逐篇分析/mds3R4-Fractal_Texturing.md) |
 | 579 | AI not included / CC0 的霓虹心形 shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 90 | [doc](../../01-深读源文档/逐篇分析/ctd3Rl-AI_not_included.md) |
@@ -608,7 +608,7 @@
 | 602 | Synthwave song (sound) / 完整 GPU synthwave 音画 demo | 音频、鼠标、键盘与交互控制 | 5 | reference | 96 | [doc](../../01-深读源文档/逐篇分析/NddSzl-Synthwave_song_sound_.md) |
 | 603 | 大龙猫 - Tunnel Cable / 分段随机路径隧道 runner | SDF 基元、布尔组合与 Raymarching | 3 | core | 88 | [doc](../../01-深读源文档/逐篇分析/MfVfz3-_-_Tunnel_Cable.md) |
 | 604 | Fidget Cube / 环境光驱动的 SDF 折叠玩具 | 纹理、Cubemap、视频与外部媒体 | 5 | reference | 92 | [doc](../../01-深读源文档/逐篇分析/M3sXDS-Fidget_Cube.md) |
-| 605 | Poincare Disc Animation / 基于圆反演的 Poincare disc 平铺动画 | 空间重复、镜像、折叠与分形距离估计 | 4 | tutorial | 92 | [doc](../../01-深读源文档/逐篇分析/mlGfzV-Poincare_Disc_Animation.md) |
+| 605 | Poincare Disc Animation / 基于圆反演的 Poincare disc 平铺动画 | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 92 | [doc](../../01-深读源文档/逐篇分析/mlGfzV-Poincare_Disc_Animation.md) |
 | 606 | Icosahedron twist / “按最近 icosahedron 顶点扭曲空间”的 SDF demo | 空间重复、镜像、折叠与分形距离估计 | 3 | tutorial | 90 | [doc](../../01-深读源文档/逐篇分析/Mtc3RX-Icosahedron_twist.md) |
 | 607 | Multiple Transparency / 手动 ray stack 的多透明物体实验 | 反射、折射、Fresnel 与玻璃/水/晶体 | 5 | reference | 95 | [doc](../../01-深读源文档/逐篇分析/XtyGWD-Multiple_Transparency.md) |
 | 608 | sphere intersect pub / 解析球体交点加 procedural 热流纹理的 shader | 相机射线与解析几何求交 | 3 | case-study | 88 | [doc](../../01-深读源文档/逐篇分析/XsfBRH-sphere_intersect_pub.md) |
@@ -786,7 +786,7 @@
 | 780 | deadly_halftones / “SDF 主体 -> halftone 后处理 -> audi... | 风格化插画、海报、笔触与非真实感渲染 | 5 | reference | 90 | [doc](../../01-深读源文档/逐篇分析/MddcRr-deadly_halftones.md) |
 | 781 | Fractal Cave / Fractal Cave 是 iq 的分形洞穴 path tr... | PBR、BRDF、粗糙度与金属度 | 5 | reference | 94 | [doc](../../01-深读源文档/逐篇分析/Xtt3Wn-Fractal_Cave.md) |
 | 782 | Circle & Polygon Lens Flare / 纯 screen-space 程序镜头光晕 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | case-study | 88 | [doc](../../01-深读源文档/逐篇分析/Xlc3D2-Circle_Polygon_Lens_Flare_.md) |
-| 783 | GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar... | SDF 基元、布尔组合与 Raymarching | 4 | tutorial | 90 | [doc](../../01-深读源文档/逐篇分析/Mt33W2-GCLH_Commented_.md) |
+| 783 | GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar... | SDF 基元、布尔组合与 Raymarching | 4 | advanced | 90 | [doc](../../01-深读源文档/逐篇分析/Mt33W2-GCLH_Commented_.md) |
 | 784 | Brush Experiment 2 / 2D 程序笔刷实验 | 风格化插画、海报、笔触与非真实感渲染 | 2 | case-study | 88 | [doc](../../01-深读源文档/逐篇分析/lt23D3-Brush_Experiment_2.md) |
 | 785 | Industry / 纯程序 2D 工业场景 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../01-深读源文档/逐篇分析/Msf3D7-Industry.md) |
 | 786 | Everflow / 保守粒子重积分 / SPH-like 流体案例 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 92 | [doc](../../01-深读源文档/逐篇分析/ttBcWm-Everflow.md) |
