@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:38:30.769Z",
+  "generated_at": "2026-07-13T11:45:43.174Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -9,7 +9,6 @@
   },
   "total": 1000,
   "issue_counts": {
-    "thin-manual-reason": 22,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74
@@ -363,14 +362,7 @@
       "role": "tutorial",
       "priority": 87,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 26,
@@ -384,14 +376,7 @@
       "role": "advanced",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 27,
@@ -413,20 +398,13 @@
       "name": "fractal pyramid",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/材质与物体/建筑_城市_室内",
+      "visual_category": "主分类/抽象与图案/分形",
       "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 82,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 29,
@@ -455,19 +433,13 @@
       "name": "The Universe Within",
       "primary_chapter": "systems.audio-interaction",
       "primary_chapter_title": "音频、鼠标、键盘与交互控制",
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/抽象与图案/流线_场线",
       "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 86,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
@@ -488,14 +460,7 @@
       "role": "case-study",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 32,
@@ -509,14 +474,7 @@
       "role": "case-study",
       "priority": 80,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 33,
@@ -531,12 +489,6 @@
       "priority": 86,
       "preview_capability": "visual-only",
       "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        },
         {
           "code": "review-queue-runtime-risk",
           "severity": "P2",
@@ -577,14 +529,7 @@
       "role": "advanced",
       "priority": 83,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 36,
@@ -619,19 +564,13 @@
       "name": "Sirenian Dawn",
       "primary_chapter": "natural.terrain-landscape",
       "primary_chapter_title": "地形、山谷、沙漠与自然场景",
-      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
+      "visual_category": "主分类/自然与环境/地形/沙漠_荒原",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 88,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
@@ -646,20 +585,13 @@
       "name": "Simplicity Galaxy",
       "primary_chapter": "natural.space-planet-nebula",
       "primary_chapter_title": "星空、星云、行星与宇宙尺度",
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/宇宙与科幻/星云",
       "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 84,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 39,
@@ -673,14 +605,7 @@
       "role": "core",
       "priority": 87,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 40,
@@ -694,14 +619,7 @@
       "role": "core",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 41,
@@ -751,20 +669,13 @@
       "name": "Hex Glitch",
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
-      "visual_category": "主分类/抽象与图案/拓扑_高维几何",
+      "visual_category": "主分类/图像后处理/CRT_VHS_故障艺术",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "advanced",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 45,
@@ -792,14 +703,7 @@
       "role": "core",
       "priority": 88,
       "preview_capability": "visual-only",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 47,
@@ -897,14 +801,7 @@
       "role": "core",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 54,
@@ -1065,14 +962,7 @@
       "role": "advanced",
       "priority": 84,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 65,
@@ -1094,20 +984,13 @@
       "name": "Taste of Noise 7",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "visual_category": "主分类/抽象与图案/噪声纹理",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "advanced",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 67,
@@ -1163,14 +1046,7 @@
       "role": "advanced",
       "priority": 88,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 71,
@@ -1233,14 +1109,7 @@
       "role": "case-study",
       "priority": 87,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 75,
@@ -1310,14 +1179,7 @@
       "role": "advanced",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 80,
@@ -1325,20 +1187,13 @@
       "name": "Remnant X",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/抽象与图案/分形",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "advanced",
       "priority": 89,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 81,
@@ -1381,12 +1236,6 @@
       "priority": 88,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P3",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
@@ -6052,7 +5901,7 @@
       "name": "[TWITCH] Mandelbox Sweeper",
       "primary_chapter": "composition.performance-codegolf",
       "primary_chapter_title": "性能、压缩表达、Code Golf 与 Demoscene 技巧",
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/抽象与图案/分形",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "case-study",
@@ -12033,7 +11882,7 @@
       "name": "Fast Atmosphere",
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
-      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
+      "visual_category": "主分类/自然与环境/地形/沙漠_荒原",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",

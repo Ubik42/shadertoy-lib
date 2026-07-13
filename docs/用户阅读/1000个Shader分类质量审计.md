@@ -1,6 +1,6 @@
 # 1000 个 Shader 分类质量审计
 
-生成时间：2026-07-13T11:38:30.767Z
+生成时间：2026-07-13T11:45:43.172Z
 
 ## 结论
 
@@ -8,10 +8,10 @@
 
 - 总数：1000
 - 学习分类记录：1000
-- 当前命中审计疑点：211
+- 当前命中审计疑点：193
 - P1：0
 - P2：103
-- P3：108
+- P3：90
 
 ## 当前最需要做的事
 
@@ -28,7 +28,6 @@
 | technique-overload | 144 |
 | high-priority-runtime-risk | 74 |
 | review-queue-runtime-risk | 31 |
-| thin-manual-reason | 22 |
 
 ## 章节宽度
 
@@ -69,7 +68,6 @@
 |---:|---|---|---|---|---|---|
 | 498 | Ishigami Kouko | 大型场景组织、材质 ID、模块化与镜头 | 生物与角色/人物_人脸 | 5/封顶/95 | P2:高优先级但运行能力受限；P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lcV3Dt-Ishigami_Kouko.md) |
 | 95 | Meta CRT | 大型场景组织、材质 ID、模块化与镜头 | 材质与物体/机械_装置_显示设备 | 5/封顶/92 | P2:高优先级但运行能力受限；P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dlyWX-Meta_CRT.md) |
-| 33 | spilled | 流体、粒子、反应扩散与元胞自动机 | 材质与物体/液体_黏液_凝胶 | 4/进阶/86 | P3:人工分类理由偏薄；P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsGSRd-spilled.md) |
 | 925 | [SH18] Humanity | 流体、粒子、反应扩散与元胞自动机 | 宇宙与科幻/行星_卫星 | 5/封顶/98 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XttcWn-_SH18_Humanity.md) |
 | 940 | Isosurface with SSS | 体素、网格遍历与离散空间 | 材质与物体/蜡质_皮肤_次表面散射 | 5/参考/98 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WdjfDG-Isosurface_with_SSS.md) |
 | 997 | Path Tracing (Disney BRDF) | PBR、BRDF、粗糙度与金属度 | 材质与物体/金属_PBR 材质 | 5/参考/98 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/cll3R4-Path_Tracing_Disney_BRDF_.md) |
@@ -120,6 +118,7 @@
 | 983 | anime water splash FX | 水体与海面 | 自然与环境/水体/河流_湖泊 | 4/核心/91 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wldcW2-anime_water_splash_FX.md) |
 | 36 | [SH17C] Physically Based Shading | PBR、BRDF、粗糙度与金属度 | UI_游戏_教学/教程_技法图鉴 | 3/教程/100 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sSfzK-_SH17C_Physically_Based_Shading.md) |
 | 505 | [SH16B]Escape | Bloom、景深、运动模糊、色调映射与风格化后期 | 材质与物体/建筑_城市_室内 | 4/核心/90 | P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4lcGWr-_SH16B_Escape.md) |
+| 33 | spilled | 流体、粒子、反应扩散与元胞自动机 | 材质与物体/液体_黏液_凝胶 | 4/进阶/86 | P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsGSRd-spilled.md) |
 | 116 | iResolution, iMouse, iDate, etc | Shader 内应用、小游戏、GUI 与文字系统 | UI_游戏_教学/字体_文字 | 3/参考/92 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llySRh-iResolution_iMouse_iDate_etc.md) |
 | 556 | [SH16C] Doom | Shader 内应用、小游戏、GUI 与文字系统 | UI_游戏_教学/小游戏 | 5/封顶/97 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lldGDr-_SH16C_Doom.md) |
 | 240 | Kerr Newman Black Hole | 星空、星云、行星与宇宙尺度 | 宇宙与科幻/黑洞_引力 | 5/封顶/96 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wXdfzj-Kerr_Newman_Black_Hole.md) |
@@ -170,11 +169,8 @@
 | 513 | edge glow | Bloom、景深、运动模糊、色调映射与风格化后期 | 图像后处理/Bloom_Glow | 2/教程/89 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mdf3zr-edge_glow.md) |
 | 514 | mpeg artifacts | Bloom、景深、运动模糊、色调映射与风格化后期 | 图像后处理/CRT_VHS_故障艺术 | 2/核心/88 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Md2GDw-mpeg_artifacts.md) |
 | 838 | Input - Keyboard | Shader 内应用、小游戏、GUI 与文字系统 | UI_游戏_教学/交互演示 | 1/教程/92 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsXGzf-Input_-_Keyboard.md) |
-| 83 | Enscape Cube | 大型场景组织、材质 ID、模块化与镜头 | 自然与环境/水体/海面_海浪 | 5/封顶/88 | P3:人工分类理由偏薄；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dSBDt-Enscape_Cube.md) |
-| 37 | Sirenian Dawn | 地形、山谷、沙漠与自然场景 | 自然与环境/天空与大气/大气散射 | 4/核心/88 | P3:人工分类理由偏薄；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsyGWV-Sirenian_Dawn.md) |
-| 30 | The Universe Within | 音频、鼠标、键盘与交互控制 | 生物与角色/细胞_血管_有机结构 | 3/核心/86 | P3:人工分类理由偏薄；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lscczl-The_Universe_Within.md) |
 | 745 | PBR + IBL | PBR、BRDF、粗糙度与金属度 | 材质与物体/金属_PBR 材质 | 5/参考/98 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3tlBW7-PBR_IBL.md) |
-| 759 | Fast Atmosphere | 云、雾、烟与体积积分 | 自然与环境/天空与大气/大气散射 | 5/参考/98 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lcfSRl-Fast_Atmosphere.md) |
+| 759 | Fast Atmosphere | 云、雾、烟与体积积分 | 自然与环境/地形/沙漠_荒原 | 5/参考/98 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lcfSRl-Fast_Atmosphere.md) |
 | 992 | [SH16B] Mach 1 | 大型场景组织、材质 ID、模块化与镜头 | 材质与物体/机械_装置_显示设备 | 5/封顶/98 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MttGz4-_SH16B_Mach_1.md) |
 | 770 | VOLUMETRIC CLOUD | 云、雾、烟与体积积分 | 自然与环境/天空与大气/云层_云海 | 5/参考/97 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3sffzj-VOLUMETRIC_CLOUD.md) |
 | 896 | Cube Castle | 体素、网格遍历与离散空间 | 材质与物体/建筑_城市_室内 | 5/参考/97 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/DtBGzt-Cube_Castle.md) |
@@ -225,11 +221,9 @@
 | 101 | Tree in the wind | 大型场景组织、材质 ID、模块化与镜头 | 自然与环境/地形/山脉_峡谷 | 5/封顶/90 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tdjyzz-Tree_in_the_wind.md) |
 | 695 | Rhodium Fractalscape | 空间重复、镜像、折叠与分形距离估计 | 材质与物体/玻璃_水晶_宝石 | 5/参考/90 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltKGzc-Rhodium_Fractalscape.md) |
 | 780 | deadly_halftones | 风格化插画、海报、笔触与非真实感渲染 | 图像后处理/水彩_素描_风格化 | 5/参考/90 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MddcRr-deadly_halftones.md) |
-| 80 | Remnant X | 空间重复、镜像、折叠与分形距离估计 | 宇宙与科幻/能量场_激光_等离子 | 5/进阶/89 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sjSW1-Remnant_X.md) |
 | 184 | Then and Before - PC4k by Altair | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 自然与环境/地形/山脉_峡谷 | 5/封顶/89 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) |
-| 70 | Let's self reflect | 反射、折射、Fresnel 与玻璃/水/晶体 | 材质与物体/玻璃_水晶_宝石 | 5/进阶/88 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XfyXRV-Let_s_self_reflect.md) |
 | 71 | Bricks Game | Shader 内应用、小游戏、GUI 与文字系统 | UI_游戏_教学/小游戏 | 5/封顶/88 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MddGzf-Bricks_Game.md) |
-| 26 | Multiscale MIP Fluid | 流体、粒子、反应扩散与元胞自动机 | 材质与物体/液体_黏液_凝胶 | 5/进阶/86 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tsKXR3-Multiscale_MIP_Fluid.md) |
+| 83 | Enscape Cube | 大型场景组织、材质 ID、模块化与镜头 | 自然与环境/水体/海面_海浪 | 5/封顶/88 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dSBDt-Enscape_Cube.md) |
 | 87 | Volumetric lighting | 云、雾、烟与体积积分 | 宇宙与科幻/星云 | 5/进阶/86 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tdjBR1-Volumetric_lighting.md) |
 | 807 | Equi-Angular Sampling | 云、雾、烟与体积积分 | UI_游戏_教学/教程_技法图鉴 | 4/进阶/96 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xdf3zB-Equi-Angular_Sampling.md) |
 | 963 | Reflect Refract TIR Fresnel RayT | 反射、折射、Fresnel 与玻璃/水/晶体 | 材质与物体/玻璃_水晶_宝石 | 4/进阶/96 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
@@ -247,6 +241,11 @@
 | 721 | Primitive Portrait | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 生物与角色/人物_人脸 | 4/参考/92 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ts2cWm-Primitive_Portrait.md) |
 | 751 | [SH16B] valley flight | 地形、山谷、沙漠与自然场景 | 自然与环境/地形/山脉_峡谷 | 4/核心/92 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XldGR7-_SH16B_valley_flight.md) |
 | 789 | Math Zoo - Alien Orb | 空间重复、镜像、折叠与分形距离估计 | 材质与物体/蜡质_皮肤_次表面散射 | 4/核心/92 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tlcXWX-Math_Zoo_-_Alien_Orb.md) |
+| 996 | Inercia Royaliptic | 音频、鼠标、键盘与交互控制 | 自然与环境/水体/河流_湖泊 | 4/核心/92 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/md2GDD-Inercia_Royaliptic.md) |
+| 86 | Tiny Planet: Earth | 星空、星云、行星与宇宙尺度 | 自然与环境/天空与大气/大气散射 | 4/核心/91 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lt3XDM-Tiny_Planet_Earth.md) |
+| 612 | Postcard | 云、雾、烟与体积积分 | 自然与环境/地形/山脉_峡谷 | 4/核心/91 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdBSWd-Postcard.md) |
+| 831 | Space Orb | 星空、星云、行星与宇宙尺度 | 宇宙与科幻/行星_卫星 | 4/核心/91 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4fsXDj-Space_Orb.md) |
+| 957 | 80's raymarching | 风格化插画、海报、笔触与非真实感渲染 | 图像后处理/水彩_素描_风格化 | 4/核心/91 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsVSRt-80_s_raymarching.md) |
 
 ## 执行规则
 

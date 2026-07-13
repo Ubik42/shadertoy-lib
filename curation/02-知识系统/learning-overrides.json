@@ -332,7 +332,10 @@
       "difficulty": 2,
       "role": "tutorial",
       "priority": 87,
-      "reasons": ["2D 程序云适合讲噪声分层、ridged noise 和天空合成"],
+      "reasons": [
+        "2D 程序云适合讲噪声分层、ridged noise 和天空合成",
+        "不放在体积云主线，因为它只在屏幕平面生成云遮罩和颜色层次，没有 3D 穿行、投影或真实散射"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -343,7 +346,10 @@
       "difficulty": 5,
       "role": "advanced",
       "priority": 86,
-      "reasons": ["多尺度 mipmap 流体、湍流、压力修正和反馈顺序是高级系统主题"],
+      "reasons": [
+        "多尺度 mipmap 流体、湍流、压力修正和反馈顺序是高级系统主题",
+        "不按液体材质阅读，核心是 Buffer B/C/D/A 依次用 mip 尺度空间估计 curl、涡量约束、压力和速度更新"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -368,7 +374,10 @@
       "difficulty": 3,
       "role": "core",
       "priority": 82,
-      "reasons": ["短小空间折叠分形和距离反比 glow 很适合做折叠入门"],
+      "reasons": [
+        "短小空间折叠分形和距离反比 glow 很适合做折叠入门",
+        "不作为实体金字塔建模，紫蓝拱门来自旋转、abs 镜像折叠、平移和每步距离反比发光累积"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -393,7 +402,10 @@
       "difficulty": 3,
       "role": "core",
       "priority": 86,
-      "reasons": ["稳定 cell hash 节点网络、多层视差和音频驱动 glow 的可读案例"],
+      "reasons": [
+        "稳定 cell hash 节点网络、多层视差和音频驱动 glow 的可读案例",
+        "不是真粒子系统或生物细胞，拓扑由屏幕空间 cell hash 与 3x3 邻域线段距离生成，FFT 只调制亮度氛围"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -404,7 +416,10 @@
       "difficulty": 4,
       "role": "case-study",
       "priority": 88,
-      "reasons": ["解析球体求交、弯曲网格 raymarch、星空和大气边缘组合"],
+      "reasons": [
+        "解析球体求交、弯曲网格 raymarch、星空和大气边缘组合",
+        "不当作严肃引力物理模拟，发光网格是空间弯曲隐喻，技术主线是解析球体与 raymarched 变形平面的混合"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -415,7 +430,10 @@
       "difficulty": 4,
       "role": "case-study",
       "priority": 80,
-      "reasons": ["394 字符闪电适合先转写再学习，核心是奇异函数和坐标反馈"],
+      "reasons": [
+        "394 字符闪电适合先转写再学习，核心是奇异函数和坐标反馈",
+        "不提供可控闪电路径，学习价值在 code golf 里用迭代坐标扭曲、分母尖峰和 tone compression 制造能量线"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -426,7 +444,10 @@
       "difficulty": 4,
       "role": "advanced",
       "priority": 86,
-      "reasons": ["轻量 CFD 近似、旋度驱动流动和梯度法线材质化"],
+      "reasons": [
+        "轻量 CFD 近似、旋度驱动流动和梯度法线材质化",
+        "不是体积流体或真实 Navier-Stokes，Buffer A 的旋度 self-advection 与 Image pass 高光共同放大黏稠质感"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -451,7 +472,10 @@
       "difficulty": 4,
       "role": "advanced",
       "priority": 83,
-      "reasons": ["像素粒子、状态打包、守恒式 advection 和颜料流可视化"],
+      "reasons": [
+        "像素粒子、状态打包、守恒式 advection 和颜料流可视化",
+        "不只是颜色 feedback，核心是把局部位置、速度、质量和颜色身份编码进 RGBA，再用 Reintegration 重新分配回网格"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -473,7 +497,10 @@
       "difficulty": 4,
       "role": "core",
       "priority": 88,
-      "reasons": ["远距离地形、曲率、雾和低太阳氛围适合自然场景进阶"],
+      "reasons": [
+        "远距离地形、曲率、雾和低太阳氛围适合自然场景进阶",
+        "不按单纯大气散射阅读，几何核心是高度场 terrain marching，低太阳、fog、stars 只是强化外星黎明地平线"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -484,7 +511,10 @@
       "difficulty": 3,
       "role": "core",
       "priority": 84,
-      "reasons": ["简单分形星云、视差层叠和音频驱动宇宙背景"],
+      "reasons": [
+        "简单分形星云、视差层叠和音频驱动宇宙背景",
+        "不按普通分形抽象分类，视觉目标是两层 fractal inversion 星云、稀疏星点和音乐调色组成的宇宙背景"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -495,7 +525,10 @@
       "difficulty": 3,
       "role": "core",
       "priority": 87,
-      "reasons": ["Voronoi 高度场晶格、透明塑料/玻璃和假环境映射组合明确"],
+      "reasons": [
+        "Voronoi 高度场晶格、透明塑料/玻璃和假环境映射组合明确",
+        "不是真 3D 网格或纯玻璃物体，关键是二阶 Voronoi 距离差被转成高度、材质 ID、边缘暗化和假环境反射"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -506,7 +539,10 @@
       "difficulty": 3,
       "role": "core",
       "priority": 89,
-      "reasons": ["程序笔触、分层绘制和有限色板构成风格化 2D 场景"],
+      "reasons": [
+        "程序笔触、分层绘制和有限色板构成风格化 2D 场景",
+        "不作为自然海岸或后处理滤镜，它直接用局部坐标、hash、noise 和短线段 mask 生成太阳、水面、草地与树冠"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -550,7 +586,10 @@
       "difficulty": 4,
       "role": "advanced",
       "priority": 89,
-      "reasons": ["hex tiling、屏幕空间坐标变形、glitch 和 bloom 管线结合"],
+      "reasons": [
+        "hex tiling、屏幕空间坐标变形、glitch 和 bloom 管线结合",
+        "不只是 RGB 偏移后期，主体先由六边形 tiling、phase/morph 与反立体投影变形生成，再进入干扰和 separable bloom 管线"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -572,7 +611,10 @@
       "difficulty": 4,
       "role": "core",
       "priority": 88,
-      "reasons": ["包围球体积爆炸、spiral noise、黑烟与高温区映射清楚"],
+      "reasons": [
+        "包围球体积爆炸、spiral noise、黑烟与高温区映射清楚",
+        "不按流体求解器阅读，volumetric 指在包围球内积分程序密度场，黑烟红焰来自密度与半径共同调色"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -649,7 +691,10 @@
       "difficulty": 3,
       "role": "core",
       "priority": 89,
-      "reasons": ["重复空间 SDF 图案和非表面式 glow raymarch 的短小样本"],
+      "reasons": [
+        "重复空间 SDF 图案和非表面式 glow raymarch 的短小样本",
+        "不是复杂建模，重点是一个局部 box 图案经 mod 周期空间扩展成八角纹样，并用 exp(-d) 当作发光密度"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -773,7 +818,10 @@
       "difficulty": 4,
       "role": "advanced",
       "priority": 84,
-      "reasons": ["二十面体折叠减少球面图案畸变，适合学球面铺砖"],
+      "reasons": [
+        "二十面体折叠减少球面图案畸变，适合学球面铺砖",
+        "不走经纬度 UV，先把球面方向折入二十面体基本域，再在局部三角面生成 tile 并投回球面"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -795,7 +843,10 @@
       "difficulty": 4,
       "role": "advanced",
       "priority": 86,
-      "reasons": ["折叠、重复、SDF 和调色生成有机抽象形态"],
+      "reasons": [
+        "折叠、重复、SDF 和调色生成有机抽象形态",
+        "不当作教程封面或具体植物，画面是重复网格、abs 折叠、球体 SDF 与平滑并集生成的抽象有机噪声形态"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -839,7 +890,10 @@
       "difficulty": 5,
       "role": "advanced",
       "priority": 88,
-      "reasons": ["多面体镜盒、多次反射/折射、Beer 衰减和自我反射空间"],
+      "reasons": [
+        "多面体镜盒、多次反射/折射、Beer 衰减和自我反射空间",
+        "不是普通透明材质，复杂度来自多面体壳把光线折入封闭空间后进行少量确定性反射/折射 bounce"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -883,7 +937,10 @@
       "difficulty": 4,
       "role": "case-study",
       "priority": 87,
-      "reasons": ["几何地表与低采样体积尘雾融合，适合作为氛围体积案例"],
+      "reasons": [
+        "几何地表与低采样体积尘雾融合，适合作为氛围体积案例",
+        "不靠复杂几何建模，学习重点是 7 层 triangle-noise 贴地雾按几何命中距离收住，避免低采样体积穿帮"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -938,7 +995,10 @@
       "difficulty": 4,
       "role": "advanced",
       "priority": 86,
-      "reasons": ["IFS box、周期空间、极角重复和发光体积的分形样本"],
+      "reasons": [
+        "IFS box、周期空间、极角重复和发光体积的分形样本",
+        "不是常规表面 raymarch，距离场在这里是体积密度提示器，沿射线累计接近隐式结构的位置"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -949,7 +1009,10 @@
       "difficulty": 5,
       "role": "advanced",
       "priority": 89,
-      "reasons": ["Mandelbox 类折叠/反演距离估计、orbit trap 材质和程序音乐组合"],
+      "reasons": [
+        "Mandelbox 类折叠/反演距离估计、orbit trap 材质和程序音乐组合",
+        "不按机械模型或爆炸能量体阅读，密集残骸峡谷来自 box fold、sphere inversion 和 orbit trap 的分形距离估计"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -982,7 +1045,10 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 88,
-      "reasons": ["海面、体积云、SDF 立方体、TAA、bloom 和 ACES 组合成完整产品级镜头"],
+      "reasons": [
+        "海面、体积云、SDF 立方体、TAA、bloom 和 ACES 组合成完整产品级镜头",
+        "不作为单一海面或天空教程，学习价值在 Buffer A 主渲染、Buffer B 显示映射、Buffer C TAA、Image 风格化的系统集成"
+      ],
       "review_status": "manual_deep_read"
     },
     {
