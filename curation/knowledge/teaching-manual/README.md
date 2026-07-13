@@ -57,6 +57,7 @@
 | 纹理、Cubemap、视频、Volume 与外部媒体 | [打开](technical-clusters/texture-media.md) |
 | 流体、粒子、反应扩散与元胞自动机 | [打开](technical-clusters/simulation-fluid-particles.md) |
 | Shader 内应用、小游戏、GUI 与文字系统 | [打开](technical-clusters/shader-app-game-ui.md) |
+| 风格化插画、海报、笔触与非真实感渲染 | [打开](technical-clusters/style-illustration.md) |
 | Hash、噪声、fBM 与域扭曲 | [打开](technical-clusters/noise-fbm-domain-warp.md) |
 | 云、雾、烟与体积积分 | [打开](technical-clusters/clouds-volume.md) |
 | 地形、高度场与自然场景 | [打开](technical-clusters/terrain-heightfield.md) |

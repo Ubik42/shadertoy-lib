@@ -739,6 +739,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     keywords: ['systems.shader-app-game-ui', 'shader-app-game-ui', '应用', '小游戏', '游戏', 'GUI', 'UI', '界面', '控件', '按钮', '窗口', '文字', '字体', '文本', '调试', '状态机', '字符显存', '终端', 'shader app', 'mini game', 'game', 'gui', 'ui', 'button', 'control', 'window', 'font', 'text', 'text rendering', 'sdf font', 'bitmap font', 'hud', 'terminal', 'keyboard', 'mouse', 'state machine', 'buffer state', 'texel storage', 'cnn', 'hangman', 'battleships', 'doom', 'voxel game', 'color picker', 'vector graphics'],
   },
   {
+    label: '风格化/插画/NPR',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/style-illustration.md',
+    keywords: ['composition.style-illustration', 'style-illustration', '风格化', '插画', '海报', '笔触', '非真实感', '线稿', '纸雕', '剪纸', '水彩', '点描', '素描', '复古', '像素风', 'CRT', 'NPR', 'stylized', 'illustration', 'poster', 'brush', 'stroke', 'ink', 'watercolor', 'stipple', 'hatching', 'sketch', 'toon', 'cel shading', 'outline', 'halftone', 'paper cut', 'paper texture', 'synthwave', 'retro', 'pixel art', 'crt', 'vhs', 'palette', 'limited palette', 'composition'],
+  },
+  {
     label: 'Hash/噪声/fBM',
     href: '/curation/knowledge/teaching-manual/technical-clusters/noise-fbm-domain-warp.md',
     keywords: ['foundation.hash-random-noise', 'hash-random-noise', 'hash', '随机', '噪声', 'fbm', '域扭曲', 'voronoi', 'worley', 'cellular', 'noise', 'random', 'domain warping', 'perlin', 'simplex'],
