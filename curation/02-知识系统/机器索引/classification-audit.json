@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:24:35.994Z",
+  "generated_at": "2026-07-13T11:27:21.803Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -10,7 +10,7 @@
   "total": 1000,
   "issue_counts": {
     "thin-manual-reason": 46,
-    "low-visual-confidence": 21,
+    "low-visual-confidence": 9,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74
@@ -309,19 +309,13 @@
       "name": "Playing marble",
       "primary_chapter": "material.reflection-refraction-fresnel",
       "primary_chapter_title": "反射、折射、Fresnel 与玻璃/水/晶体",
-      "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 86,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        },
         {
           "code": "thin-manual-reason",
           "severity": "P3",
@@ -1929,19 +1923,12 @@
       "primary_chapter": "composition.performance-codegolf",
       "primary_chapter_title": "性能、压缩表达、Code Golf 与 Demoscene 技巧",
       "visual_category": "主分类/宇宙与科幻/黑洞_引力",
-      "visual_confidence": 0.74,
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 106,
@@ -1992,19 +1979,12 @@
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
       "visual_category": "主分类/图像后处理/CRT_VHS_故障艺术",
-      "visual_confidence": 0.74,
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 110,
@@ -3300,20 +3280,13 @@
       "name": "fractal trees gif",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/抽象与图案/分形",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/自然与环境/植被/森林",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "case-study",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 192,
@@ -4187,20 +4160,13 @@
       "name": "Sunset [280]",
       "primary_chapter": "composition.performance-codegolf",
       "primary_chapter_title": "性能、压缩表达、Code Golf 与 Demoscene 技巧",
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_category": "主分类/自然与环境/天空与大气/日出日落",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 247,
@@ -4424,20 +4390,13 @@
       "name": "Origami [318]",
       "primary_chapter": "composition.performance-codegolf",
       "primary_chapter_title": "性能、压缩表达、Code Golf 与 Demoscene 技巧",
-      "visual_category": "主分类/图像后处理/色彩校正_Tone Mapping",
-      "visual_confidence": 0.68,
+      "visual_category": "主分类/抽象与图案/纸片_层叠图案",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.68，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 261,
@@ -4933,20 +4892,13 @@
       "name": "rosace 3c",
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
-      "visual_category": "主分类/自然与环境/植被/花朵_植物",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/抽象与图案/极坐标_花结旋涡",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 293,
@@ -6378,20 +6330,13 @@
       "name": "Chill Smoke Orb",
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_category": "主分类/自然与环境/天空与大气/雾_烟霾",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 387,
@@ -6595,20 +6540,13 @@
       "name": "Segmented spiral whirlpool",
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
-      "visual_category": "主分类/抽象与图案/发光抽象_霓虹",
-      "visual_confidence": 0.66,
+      "visual_category": "主分类/抽象与图案/极坐标_花结旋涡",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.66，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 401,
@@ -6756,19 +6694,12 @@
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
       "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 411,
@@ -7124,20 +7055,13 @@
       "name": "Topologica",
       "primary_chapter": "natural.fire-energy",
       "primary_chapter_title": "火焰、极光、闪电、等离子与能量线",
-      "visual_category": "主分类/图像后处理/Bloom_Glow",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/抽象与图案/密度场_发光等值线",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 434,
@@ -8128,20 +8052,13 @@
       "name": "Dark Transit",
       "primary_chapter": "composition.performance-codegolf",
       "primary_chapter_title": "性能、压缩表达、Code Golf 与 Demoscene 技巧",
-      "visual_category": "主分类/抽象与图案/发光抽象_霓虹",
-      "visual_confidence": 0.66,
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.66，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 498,

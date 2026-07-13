@@ -1,6 +1,6 @@
 # 1000 个 Shader 学习分类总览
 
-生成时间：2026-07-13T11:24:35.982Z
+生成时间：2026-07-13T11:27:21.792Z
 
 这份文档是给人看的单文件学习分类一览。每个 shader 只出现一次，按“学习阶段 -> 学习章节 -> shader”组织；它比按热度排序的附录更适合检查分类是否合理。
 
@@ -60,7 +60,7 @@
 | 227 | Smiley Tutorial | 2D 卡通笑脸绘制教程 shader | 2/教程/95 | UI_游戏_教学/教程_技法图鉴 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsXcWn-Smiley_Tutorial.md) |
 | 233 | glow shader test 2 | 极坐标噪声驱动的发光环测试 shader | 2/教程/86 | 宇宙与科幻/能量场_激光_等离子 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dSfDK-glow_shader_test_2.md) |
 | 258 | DVD Bounce | 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader | 2/案例/86 | 自然与环境/水体/海面_海浪 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wtcSzN-DVD_Bounce.md) |
-| 292 | rosace 3c | 短代码极坐标花结 shader | 2/案例/86 | 自然与环境/植被/花朵_植物 | 8 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Ms3SzB-rosace_3c.md) |
+| 292 | rosace 3c | 短代码极坐标花结 shader | 2/案例/86 | 抽象与图案/极坐标_花结旋涡 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Ms3SzB-rosace_3c.md) |
 | 306 | Circle pattern | 交错双网格程序图案 | 2/核心/88 | 抽象与图案/几何阵列 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lss3Df-Circle_pattern.md) |
 | 323 | [SH2014] Cellular | 简洁的 2D 细胞图案动画 | 1/教程/84 | 生物与角色/细胞_血管_有机结构 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xs2GDd-_SH2014_Cellular.md) |
 | 325 | Weird Truchet \| New Keyboard | log-polar Truchet 图案练习 | 3/核心/88 | 抽象与图案/平铺_Truchet_Voronoi | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ccfRn-Weird_Truchet_New_Keyboard.md) |
@@ -69,8 +69,8 @@
 | 344 | Isoline triangle | fwidth 等值线三角图案 shader | 3/教程/92 | 自然与环境/地形/山脉_峡谷 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xt3yDS-Isoline_triangle.md) |
 | 364 | Pretty Hip | 极简 2D 菱形方格动效 | 1/案例/84 | 抽象与图案/网格_节拍图案 | 3 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsBfRW-Pretty_Hip.md) |
 | 385 | Shiny Circle | 低复杂度的 2D 发光圆环 | 1/教程/85 | 宇宙与科幻/能量场_激光_等离子 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltBXRc-Shiny_Circle.md) |
-| 400 | Segmented spiral whirlpool | 短小的极坐标分段 SDF 漩涡 | 2/案例/86 | 抽象与图案/发光抽象_霓虹 | 6 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ctcRl-Segmented_spiral_whirlpool.md) |
-| 410 | Bokeh Paralax | 程序化 2D bokeh 背景 | 2/案例/86 | 图像后处理/模糊_景深_散景 | 6 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4s2yW1-Bokeh_Paralax.md) |
+| 400 | Segmented spiral whirlpool | 短小的极坐标分段 SDF 漩涡 | 2/案例/86 | 抽象与图案/极坐标_花结旋涡 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ctcRl-Segmented_spiral_whirlpool.md) |
+| 410 | Bokeh Paralax | 程序化 2D bokeh 背景 | 2/案例/86 | 图像后处理/模糊_景深_散景 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4s2yW1-Bokeh_Paralax.md) |
 | 415 | Bandlimited Synthesis 1 | 余弦调色函数的带限合成示例 | 3/教程/92 | UI_游戏_教学/教程_技法图鉴 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WtScDt-Bandlimited_Synthesis_1.md) |
 | 424 | Heart - 2D | 极简 2D 心形公式 shader | 1/教程/88 | UI_游戏_教学/图标_界面 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsfGRn-Heart_-_2D.md) |
 | 429 | Smooth Noise Contours | 单 pass 的抗锯齿噪声等高线 shader | 3/教程/92 | 自然与环境/地形/山脉_峡谷 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldscWH-Smooth_Noise_Contours.md) |
@@ -326,7 +326,7 @@
 | 178 | mandelbulb_ | 经典 power-8 Mandelbulb shader | 4/核心/91 | 抽象与图案/分形 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdXSWn-mandelbulb_.md) |
 | 180 | Tribute to Marc-Antoine Mathieu | 用 SDF 构造的黑白建筑悖论 shader | 4/进阶/88 | 材质与物体/建筑_城市_室内 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlfBR7-Tribute_to_Marc-Antoine_Mathieu.md) |
 | 188 | Truchet + Kaleidoscope FTW | 把 Truchet tile 和万花筒折叠结合的装饰 shader | 3/核心/89 | 抽象与图案/万花筒_镜像 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/7lKSWW-Truchet_Kaleidoscope_FTW.md) |
-| 191 | fractal trees gif | 绿色有机分形树 shader | 3/案例/86 | 抽象与图案/分形 | 6 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llXfRr-fractal_trees_gif.md) |
+| 191 | fractal trees gif | 绿色有机分形树 shader | 3/案例/86 | 自然与环境/植被/森林 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llXfRr-fractal_trees_gif.md) |
 | 196 | Menger Journey | 经典 Menger/KIFS 分形飞行 shader | 4/核心/90 | 抽象与图案/分形 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mdf3z7-Menger_Journey.md) |
 | 200 | Circuits | 短小的 2D 分形线路 shader | 3/案例/87 | 材质与物体/机械_装置_显示设备 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlX3Rj-Circuits.md) |
 | 203 | Undulating Urchin | 彩色极坐标管束 shader | 3/核心/87 | 材质与物体/机械_装置_显示设备 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/332XWd-Undulating_Urchin.md) |
@@ -481,7 +481,7 @@
 | 序号 | Shader | 中文副标题 | 难度/角色/优先级 | 视觉主类 | 技术标签 | 疑点 | 文档 |
 |---:|---|---|---|---|---:|---|---|
 | 8 | Heartfelt | 屏幕空间雨窗 shader | 3/核心/93 | 材质与物体/玻璃_水晶_宝石 | 12 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltffzl-Heartfelt.md) |
-| 16 | Playing marble | 玻璃弹珠/大理石球 shader | 3/核心/86 | 抽象与图案/分形 | 9 | P3:视觉主分类低置信度；P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MtX3Ws-Playing_marble.md) |
+| 16 | Playing marble | 玻璃弹珠/大理石球 shader | 3/核心/86 | 材质与物体/玻璃_水晶_宝石 | 9 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MtX3Ws-Playing_marble.md) |
 | 23 | Rhodium liquid carbon | demoscene 风格的液态碳/熔融金属 shader | 4/案例/82 | 材质与物体/液体_黏液_凝胶 | 11 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llK3Dy-Rhodium_liquid_carbon.md) |
 | 39 | Perspex Web Lattice | 二阶 Voronoi 高度场晶格 shader | 3/核心/87 | 材质与物体/玻璃_水晶_宝石 | 9 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mld3Rn-Perspex_Web_Lattice.md) |
 | 70 | Let's self reflect | 多面体镜盒 shader | 5/进阶/88 | 材质与物体/玻璃_水晶_宝石 | 10 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XfyXRV-Let_s_self_reflect.md) |
@@ -583,7 +583,7 @@
 |---:|---|---|---|---|---:|---|---|
 | 17 | The Drive Home | 雨夜驾驶镜头 shader | 3/案例/89 | 材质与物体/玻璃_水晶_宝石 | 8 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdfBRX-The_Drive_Home.md) |
 | 44 | Hex Glitch | 复杂的六边形故障/干扰 shader | 4/进阶/89 | 抽象与图案/拓扑_高维几何 | 11 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lfscD7-Hex_Glitch.md) |
-| 109 | Glitch transform | 物体驱动的 glitch 变形 shader | 3/核心/86 | 图像后处理/CRT_VHS_故障艺术 | 5 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtyXzW-Glitch_transform.md) |
+| 109 | Glitch transform | 物体驱动的 glitch 变形 shader | 3/核心/86 | 图像后处理/CRT_VHS_故障艺术 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtyXzW-Glitch_transform.md) |
 | 147 | Analytic Motionblur 2D | 解析 2D 运动模糊示例 | 3/教程/91 | 图像后处理/模糊_景深_散景 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdSGDm-Analytic_Motionblur_2D.md) |
 | 206 | Noise blur | 沿噪声方向场做积分模糊的 2D shader | 3/核心/88 | 图像后处理/水彩_素描_风格化 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dlGDN-Noise_blur.md) |
 | 211 | Bokeh disc | 圆盘 bokeh 后处理 shader | 3/教程/91 | 图像后处理/模糊_景深_散景 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4d2Xzw-Bokeh_disc.md) |
@@ -745,7 +745,7 @@
 | 317 | Cloudy Shapes | 程序化体积云形态实验 | 4/核心/90 | 自然与环境/天空与大气/云层_云海 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WdXGRj-Cloudy_Shapes.md) |
 | 338 | Cheap Cloud Flythrough | 低成本云层穿飞 shader | 3/核心/89 | 自然与环境/天空与大气/云层_云海 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xsc3R4-Cheap_Cloud_Flythrough.md) |
 | 354 | Weather | 快速海上天气 shader | 4/核心/92 | 宇宙与科幻/能量场_激光_等离子 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dsXWn-Weather.md) |
-| 386 | Chill Smoke Orb | 短小的单 pass 体积烟雾球 | 2/案例/86 | 自然与环境/天空与大气/云层_云海 | 9 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tflBDM-Chill_Smoke_Orb.md) |
+| 386 | Chill Smoke Orb | 短小的单 pass 体积烟雾球 | 2/案例/86 | 自然与环境/天空与大气/雾_烟霾 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tflBDM-Chill_Smoke_Orb.md) |
 | 396 | Atmosphere system test | 真实尺度参数的大气散射测试 | 4/进阶/94 | 自然与环境/天空与大气/大气散射 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtBXDz-Atmosphere_system_test.md) |
 | 409 | Cloudy spikeball | 云状 spikeball 体积 shader | 3/核心/88 | 自然与环境/天空与大气/云层_云海 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MljXDw-Cloudy_spikeball.md) |
 | 445 | Photoreal Clouds | 用随机路径追踪思路渲染云体多次散射的 shader | 5/参考/96 | 自然与环境/天空与大气/云层_云海 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tlcSzs-Photoreal_Clouds.md) |
@@ -803,7 +803,7 @@
 | 384 | 301's Fire Shader - Remix 3 | 短小的 plasma-fire remix shader | 2/核心/86 | 材质与物体/建筑_城市_室内 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ttGWM-301_s_Fire_Shader_-_Remix_3.md) |
 | 394 | Torus_Thingy_8 | raymarched 发光 torus/knot 小品 | 3/案例/86 | 宇宙与科幻/能量场_激光_等离子 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lt2fDz-Torus_Thingy_8.md) |
 | 420 | Fire!Fire! | 三 buffer 假流体火焰 shader | 4/进阶/92 | 宇宙与科幻/能量场_激光_等离子 | 12 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/sdGBzt-Fire_Fire_.md) |
-| 433 | Topologica | CC0 的低频噪声密度场可视化 | 2/案例/86 | 图像后处理/Bloom_Glow | 10 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4djXzz-Topologica.md) |
+| 433 | Topologica | CC0 的低频噪声密度场可视化 | 2/案例/86 | 抽象与图案/密度场_发光等值线 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4djXzz-Topologica.md) |
 | 437 | Sparks from fire | 纯 2D 火星素材生成 shader | 3/核心/89 | 自然与环境/火焰_烟火 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wl2Gzc-Sparks_from_fire.md) |
 | 450 | Flaring | 用 ridged/domain-warped FBM 生成程序... | 3/核心/90 | 宇宙与科幻/能量场_激光_等离子 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsSGzy-Flaring.md) |
 | 503 | Rainbow Laser Beam | 屏幕空间彩虹激光特效 | 1/案例/86 | 宇宙与科幻/能量场_激光_等离子 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtBXW3-Rainbow_Laser_Beam.md) |
@@ -1200,13 +1200,13 @@
 | 32 | Zippy Zaps [394 Chars] | 394 字符级别的压缩闪电 shader | 4/案例/80 | 宇宙与科幻/能量场_激光_等离子 | 4 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XXyGzh-Zippy_Zaps_394_Chars_.md) |
 | 73 | [2TC 15] Mystery Mountains | 极限压缩的程序化山脉 shader | 4/案例/82 | 自然与环境/地形/山脉_峡谷 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llsGW7-_2TC_15_Mystery_Mountains.md) |
 | 89 | Starship [320] | 320/512 字符风格的飞船残骸发光轨迹 shader | 2/案例/82 | 宇宙与科幻/飞船_太空结构 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/l3cfW4-Starship_320_.md) |
-| 105 | Singularity [381] | 极短公式写成的旋转黑洞视觉 | 2/案例/86 | 宇宙与科幻/黑洞_引力 | 4 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3csSWB-Singularity_381_.md) |
+| 105 | Singularity [381] | 极短公式写成的旋转黑洞视觉 | 2/案例/86 | 宇宙与科幻/黑洞_引力 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3csSWB-Singularity_381_.md) |
 | 161 | Dust [417 Chars] | 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh... | 4/案例/86 | 材质与物体/建筑_城市_室内 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/cdG3Wd-Dust_417_Chars_.md) |
 | 184 | Then and Before - PC4k by Altair | PC 4k intro 式的灰阶多场景 madtracing... | 5/封顶/89 | 自然与环境/地形/山脉_峡谷 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) |
-| 246 | Sunset [280] | 极短代码的日落云带 raymarch shader | 2/案例/86 | 自然与环境/天空与大气/云层_云海 | 7 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wXjSRt-Sunset_280_.md) |
+| 246 | Sunset [280] | 极短代码的日落云带 raymarch shader | 2/案例/86 | 自然与环境/天空与大气/日出日落 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wXjSRt-Sunset_280_.md) |
 | 249 | Accretion [312] | 312 字符短码风格的吸积盘 shader | 2/案例/86 | 宇宙与科幻/能量场_激光_等离子 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WcKXDV-Accretion_312_.md) |
 | 252 | Cosmic [256 Chars] | 256 字符级别的彩色宇宙轨道 shader | 1/案例/84 | 宇宙与科幻/星空_星系 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/msjXRK-Cosmic_256_Chars_.md) |
-| 260 | Origami [318] | 318 字符级别的软阴影纸片 shader | 2/案例/86 | 图像后处理/色彩校正_Tone Mapping | 7 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ctGyWK-Origami_318_.md) |
+| 260 | Origami [318] | 318 字符级别的软阴影纸片 shader | 2/案例/86 | 抽象与图案/纸片_层叠图案 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ctGyWK-Origami_318_.md) |
 | 270 | in my crawl space | 4k intro 移植的灰度通道 raymarch shader | 5/封顶/89 | 材质与物体/建筑_城市_室内 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ttlXRf-in_my_crawl_space.md) |
 | 297 | Reclaim the streets | live-coded 正交城市 morph shader | 5/封顶/89 | 生物与角色/细胞_血管_有机结构 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/fdSGWw-Reclaim_the_streets.md) |
 | 328 | 20210930_CLUB-CAVE-09 | 现场 live-coded 的反馈路径追踪洞穴 | 4/案例/88 | 自然与环境/地形/洞穴_岩壁 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ss3SD8-20210930_CLUB-CAVE-09.md) |
@@ -1215,7 +1215,7 @@
 | 406 | glowingMarblingBlack | 极短的黑白 marbling 片元 shader | 1/案例/84 | 抽象与图案/流线_场线 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WtdXR8-glowingMarblingBlack.md) |
 | 419 | [Inércia 2022] Glowing Fibers | live coding 风格的发光纤维 raycasting... | 4/案例/88 | 抽象与图案/流线_场线 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/md2GWW-_In_rcia_2022_Glowing_Fibers.md) |
 | 485 | Shield [284] | 极短的科幻 hex shield shader | 2/案例/86 | 宇宙与科幻/能量场_激光_等离子 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/cltfRf-Shield_284_.md) |
-| 497 | Dark Transit | 极短的低步数隧道 raymarch | 2/案例/86 | 抽象与图案/发光抽象_霓虹 | 7 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WcdczB-Dark_Transit.md) |
+| 497 | Dark Transit | 极短的低步数隧道 raymarch | 2/案例/86 | 宇宙与科幻/能量场_激光_等离子 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WcdczB-Dark_Transit.md) |
 | 508 | [SH17B] HellCarting | 4k/比赛风格的地狱隧道飞行 shader | 4/案例/89 | 宇宙与科幻/能量场_激光_等离子 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Ms2fWW-_SH17B_HellCarting.md) |
 | 529 | Enter The Matrix [399 chars] | 399 字符 Matrix 隧道 | 3/案例/88 | UI_游戏_教学/字体_文字 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/cl3XRX-Enter_The_Matrix_399_chars_.md) |
 | 531 | Rocaille [200] | 200 字符级别的抽象光流 shader | 1/案例/86 | 宇宙与科幻/能量场_激光_等离子 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WXyczK-Rocaille_200_.md) |

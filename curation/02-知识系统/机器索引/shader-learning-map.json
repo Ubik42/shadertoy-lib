@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:24:31.433Z",
+  "generated_at": "2026-07-13T11:27:16.328Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -1688,7 +1688,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/生物与角色/眼睛_虹膜",
+      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -1717,6 +1717,21 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "natural.terrain-landscape",
+            "score": 10,
+            "reason": "自然场景 topic"
+          },
+          {
+            "chapter": "natural.terrain-landscape",
+            "score": 20,
+            "reason": "主分类是地形/植被"
+          },
+          {
+            "chapter": "natural.terrain-landscape",
+            "score": 12,
+            "reason": "文本强调地形自然"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -1725,16 +1740,6 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "主分类是有机/半透明材质"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
           },
           {
             "chapter": "composition.style-illustration",
@@ -1747,19 +1752,14 @@
             "reason": "文本强调风格化"
           },
           {
-            "chapter": "natural.terrain-landscape",
-            "score": 10,
-            "reason": "自然场景 topic"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 12,
-            "reason": "文本强调地形自然"
-          },
-          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [
@@ -35411,7 +35411,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/生物与角色/眼睛_虹膜",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
@@ -78084,7 +78084,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/生物与角色/眼睛_虹膜",
+      "visual_category": "主分类/生物与角色/动物_怪物",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -80088,7 +80088,7 @@
         "比较快版和高质量版",
         "记录一个可复用近似"
       ],
-      "visual_category": "主分类/生物与角色/眼睛_虹膜",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
@@ -80150,14 +80150,14 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
           },
           {
             "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
+            "score": 6,
+            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [
@@ -105301,7 +105301,7 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/抽象与图案/粒子_气泡_精灵",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -105369,14 +105369,14 @@
             "reason": "文本强调调色/颜色函数"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
+            "chapter": "natural.water-ocean",
+            "score": 8,
+            "reason": "水体/地形 topic"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
           }
         ],
         "manual_reasons": [
@@ -112129,7 +112129,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/生物与角色/眼睛_虹膜",
+      "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -114477,7 +114477,7 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/生物与角色/眼睛_虹膜",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色散_RGB Shift",
