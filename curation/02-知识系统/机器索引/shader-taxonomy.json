@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:59:38.699Z",
+  "generated_at": "2026-07-13T11:01:40.536Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
   "total": 1000,
@@ -17,28 +17,28 @@
       "visual.abstract-pattern.simulation-field": 12,
       "visual.abstract-pattern.tiling-voronoi": 15,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 142,
+      "visual.cosmic-sci-fi": 140,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 78,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 79,
       "visual.cosmic-sci-fi.nebula": 12,
       "visual.cosmic-sci-fi.planet-moon": 30,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
-      "visual.cosmic-sci-fi.stars-galaxy": 11,
-      "visual.material-object": 227,
+      "visual.cosmic-sci-fi.stars-galaxy": 8,
+      "visual.material-object": 228,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.fabric-cloth": 6,
-      "visual.material-object.glass-crystal-gem": 34,
+      "visual.material-object.glass-crystal-gem": 35,
       "visual.material-object.liquid-slime-gel": 37,
       "visual.material-object.mechanical-device": 54,
       "visual.material-object.metal-pbr": 26,
       "visual.material-object.wax-skin-sss": 18,
-      "visual.nature": 187,
+      "visual.nature": 186,
       "visual.nature.fire-smoke": 7,
-      "visual.nature.sky-atmosphere": 52,
+      "visual.nature.sky-atmosphere": 51,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 29,
-      "visual.nature.sky-atmosphere.fog-mist": 7,
+      "visual.nature.sky-atmosphere.cloud-sea": 27,
+      "visual.nature.sky-atmosphere.fog-mist": 8,
       "visual.nature.terrain": 74,
       "visual.nature.terrain.cave-rock-wall": 7,
       "visual.nature.terrain.mountain-canyon": 57,
@@ -57,9 +57,9 @@
       "visual.organic-character.creature-animal": 18,
       "visual.organic-character.human-face": 6,
       "visual.organic-character.skeleton-motion": 7,
-      "visual.postprocess-media": 72,
-      "visual.postprocess-media.bloom-glow": 8,
-      "visual.postprocess-media.blur-dof-bokeh": 18,
+      "visual.postprocess-media": 74,
+      "visual.postprocess-media.bloom-glow": 9,
+      "visual.postprocess-media.blur-dof-bokeh": 19,
       "visual.postprocess-media.color-tonemapping": 3,
       "visual.postprocess-media.crt-vhs-glitch": 2,
       "visual.postprocess-media.pixel-ascii-lofi": 2,
@@ -139,28 +139,28 @@
       "visual.abstract-pattern.simulation-field": 12,
       "visual.abstract-pattern.tiling-voronoi": 15,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 142,
+      "visual.cosmic-sci-fi": 140,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 78,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 79,
       "visual.cosmic-sci-fi.nebula": 12,
       "visual.cosmic-sci-fi.planet-moon": 30,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
-      "visual.cosmic-sci-fi.stars-galaxy": 11,
-      "visual.material-object": 227,
+      "visual.cosmic-sci-fi.stars-galaxy": 8,
+      "visual.material-object": 228,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.fabric-cloth": 6,
-      "visual.material-object.glass-crystal-gem": 34,
+      "visual.material-object.glass-crystal-gem": 35,
       "visual.material-object.liquid-slime-gel": 37,
       "visual.material-object.mechanical-device": 54,
       "visual.material-object.metal-pbr": 26,
       "visual.material-object.wax-skin-sss": 18,
-      "visual.nature": 187,
+      "visual.nature": 186,
       "visual.nature.fire-smoke": 7,
-      "visual.nature.sky-atmosphere": 52,
+      "visual.nature.sky-atmosphere": 51,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 29,
-      "visual.nature.sky-atmosphere.fog-mist": 7,
+      "visual.nature.sky-atmosphere.cloud-sea": 27,
+      "visual.nature.sky-atmosphere.fog-mist": 8,
       "visual.nature.terrain": 74,
       "visual.nature.terrain.cave-rock-wall": 7,
       "visual.nature.terrain.mountain-canyon": 57,
@@ -179,9 +179,9 @@
       "visual.organic-character.creature-animal": 18,
       "visual.organic-character.human-face": 6,
       "visual.organic-character.skeleton-motion": 7,
-      "visual.postprocess-media": 72,
-      "visual.postprocess-media.bloom-glow": 8,
-      "visual.postprocess-media.blur-dof-bokeh": 18,
+      "visual.postprocess-media": 74,
+      "visual.postprocess-media.bloom-glow": 9,
+      "visual.postprocess-media.blur-dof-bokeh": 19,
       "visual.postprocess-media.color-tonemapping": 3,
       "visual.postprocess-media.crt-vhs-glitch": 2,
       "visual.postprocess-media.pixel-ascii-lofi": 2,
@@ -22429,10 +22429,11 @@
         "technique.state-simulation.particles",
         "visual.nature.sky-atmosphere.cloud-sea"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 148,
         "matched_terms": [
+          "textured ellipsoids|椭球假体积云团|Gardner textured ellipsoid cloud|fake hypertexture ellipsoid cloud",
           "云层|云海|云雾|cloud|clouds|cloudy",
           "cloth|fabric|curtain|spring cloth|softbody|soft body|布料|织物|布帘|弹簧布料|软体",
           "topic:simulation-fluid",
@@ -22447,8 +22448,7 @@
           "topic:raymarching-sdf",
           "noise|simplex|perlin|value noise|噪声",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "topic:lighting-materials",
-          "subsurface|SSS|translucency|次表面|半透明材质|蜡质透光|皮肤透光|thickness"
+          "topic:lighting-materials"
         ],
         "topics": [
           "raymarching-sdf",
@@ -29024,10 +29024,11 @@
         "technique.state-simulation.cloth-softbody",
         "visual.nature.sky-atmosphere.cloud-sea"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 148,
         "matched_terms": [
+          "Cloudy Shapes|形状驱动体积云|云环体积雕塑|shape driven volumetric cloud|torus cloud sculpture",
           "云层|云海|云雾|cloud|clouds|cloudy",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
@@ -38372,10 +38373,11 @@
         "technique.state-simulation.cloth-softbody",
         "visual.nature.sky-atmosphere.cloud-sea"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 148,
         "matched_terms": [
+          "enlightened dark cloud|解析薄层云透射实验|薄层散射云壳诊断|thin shell cloud transmittance|perturbed cloud sphere",
           "云层|云海|云雾|cloud|clouds|cloudy",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
@@ -38390,8 +38392,7 @@
           "noise|simplex|perlin|value noise|噪声",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "topic:lighting-materials",
-          "subsurface|SSS|translucency|次表面|半透明材质|蜡质透光|皮肤透光|thickness",
-          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
+          "subsurface|SSS|translucency|次表面|半透明材质|蜡质透光|皮肤透光|thickness"
         ],
         "topics": [
           "raymarching-sdf",
@@ -47302,10 +47303,11 @@
         "technique.state-simulation.multi-pass",
         "visual.cosmic-sci-fi.stars-galaxy"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 148,
         "matched_terms": [
+          "Cartoon Galaxy|交互式体积卡通星系|螺旋臂星系盘|cartoon spiral galaxy|interactive volume galaxy",
           "星空|星系|银河|starfield|stars|galax|cosmic",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
@@ -51238,8 +51240,8 @@
       "sequence": 573,
       "source_url": "https://www.shadertoy.com/view/ld3GWS",
       "document_path": "curation/01-深读源文档/逐篇分析/ld3GWS-Magic_Particles_Multi-Pass.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.stars-galaxy",
-      "primary_visual_label_path": "主分类/宇宙与科幻/星空_星系",
+      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
+      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.media-input.texture-sampling",
@@ -51269,13 +51271,13 @@
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.cosmic-sci-fi.stars-galaxy"
+        "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 124,
         "matched_terms": [
-          "星空|星系|银河|starfield|stars|galax|cosmic",
+          "Magic Particles Multi-Pass|魔法粒子彩色拖尾|反馈粒子星芒光迹|magic particles feedback trail|sparkle particle VFX",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
@@ -56908,8 +56910,8 @@
       "sequence": 638,
       "source_url": "https://www.shadertoy.com/view/MssXDn",
       "document_path": "curation/01-深读源文档/逐篇分析/MssXDn-Camera_Obsession_1.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.stars-galaxy",
-      "primary_visual_label_path": "主分类/宇宙与科幻/星空_星系",
+      "primary_visual_path": "visual.postprocess-media.blur-dof-bokeh",
+      "primary_visual_label_path": "主分类/图像后处理/模糊_景深_散景",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.postprocess.bloom-glow",
@@ -56930,13 +56932,14 @@
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.chromatic-rgb-shift",
         "technique.runtime.complete-preview",
-        "visual.cosmic-sci-fi.stars-galaxy"
+        "visual.postprocess-media.blur-dof-bokeh"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 144,
         "matched_terms": [
-          "星空|星系|银河|starfield|stars|galax|cosmic",
+          "Camera Obsession #1|相机散景星芒粒子|薄透镜 circle of confusion|bokeh diffraction particle camera|circle of confusion starburst",
+          "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
           "RGB shift|chromatic|色散|色差",
@@ -60258,8 +60261,8 @@
       "sequence": 676,
       "source_url": "https://www.shadertoy.com/view/llSSWW",
       "document_path": "curation/01-深读源文档/逐篇分析/llSSWW-Cosmic_Marble.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.stars-galaxy",
-      "primary_visual_label_path": "主分类/宇宙与科幻/星空_星系",
+      "primary_visual_path": "visual.material-object.glass-crystal-gem",
+      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.procedural-signal.noise",
@@ -60283,13 +60286,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.state-simulation.multi-pass",
-        "visual.cosmic-sci-fi.stars-galaxy"
+        "visual.material-object.glass-crystal-gem"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 124,
         "matched_terms": [
-          "星空|星系|银河|starfield|stars|galax|cosmic",
+          "Cosmic Marble|透明宇宙弹珠|折射 marble blob|transparent marble blob|refraction cosmic marble",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "buffer [a-d]|multipass|多 pass",
@@ -65862,8 +65865,8 @@
       "sequence": 735,
       "source_url": "https://www.shadertoy.com/view/XlSSzV",
       "document_path": "curation/01-深读源文档/逐篇分析/XlSSzV-Another_Cloudy_Tunnel_2.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.nature.sky-atmosphere.fog-mist",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/雾_烟霾",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -65896,13 +65899,14 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.nature.sky-atmosphere.fog-mist"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 140,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "Another Cloudy Tunnel 2|蓝白云雾隧道|噪声密度云洞|cloudy tunnel fog passage|density tunnel cloud",
+          "雾|烟霾|薄雾|fog|mist|haze|smoke",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
@@ -71961,8 +71965,8 @@
       "sequence": 801,
       "source_url": "https://www.shadertoy.com/view/lljGDt",
       "document_path": "curation/01-深读源文档/逐篇分析/lljGDt-Light_rays.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.postprocess-media.bloom-glow",
+      "primary_visual_label_path": "主分类/图像后处理/Bloom_Glow",
       "secondary_paths": [
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview"
@@ -71974,13 +71978,13 @@
       "all_paths": [
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.postprocess-media.bloom-glow"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 124,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "Light rays|2D 屏幕空间光束|蓝绿色 god rays 函数|screen-space light rays|2D godray overlay",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射"
         ],

@@ -1,6 +1,6 @@
 # 1000 个 Shader 分类质量审计
 
-生成时间：2026-07-13T10:59:40.971Z
+生成时间：2026-07-13T11:01:42.604Z
 
 ## 结论
 
@@ -8,10 +8,10 @@
 
 - 总数：1000
 - 学习分类记录：1000
-- 当前命中审计疑点：315
+- 当前命中审计疑点：307
 - P1：0
 - P2：116
-- P3：199
+- P3：191
 
 ## 当前最需要做的事
 
@@ -26,7 +26,7 @@
 | 疑点 | 数量 |
 |---|---:|
 | technique-overload | 144 |
-| low-visual-confidence | 91 |
+| low-visual-confidence | 82 |
 | high-priority-runtime-risk | 74 |
 | thin-manual-reason | 46 |
 | review-queue-runtime-risk | 31 |
@@ -123,7 +123,6 @@
 | 36 | [SH17C] Physically Based Shading | PBR、BRDF、粗糙度与金属度 | UI_游戏_教学/教程_技法图鉴 | 3/教程/100 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sSfzK-_SH17C_Physically_Based_Shading.md) |
 | 505 | [SH16B]Escape | Bloom、景深、运动模糊、色调映射与风格化后期 | 材质与物体/建筑_城市_室内 | 4/核心/90 | P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4lcGWr-_SH16B_Escape.md) |
 | 116 | iResolution, iMouse, iDate, etc | Shader 内应用、小游戏、GUI 与文字系统 | UI_游戏_教学/字体_文字 | 3/参考/92 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llySRh-iResolution_iMouse_iDate_etc.md) |
-| 245 | textured ellipsoids | 云、雾、烟与体积积分 | 自然与环境/天空与大气/云层_云海 | 3/教程/90 | P3:视觉主分类低置信度；P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsfXW8-textured_ellipsoids.md) |
 | 513 | edge glow | Bloom、景深、运动模糊、色调映射与风格化后期 | 图像后处理/Bloom_Glow | 2/教程/89 | P3:视觉主分类低置信度；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mdf3zr-edge_glow.md) |
 | 514 | mpeg artifacts | Bloom、景深、运动模糊、色调映射与风格化后期 | 图像后处理/CRT_VHS_故障艺术 | 2/核心/88 | P3:视觉主分类低置信度；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Md2GDw-mpeg_artifacts.md) |
 | 556 | [SH16C] Doom | Shader 内应用、小游戏、GUI 与文字系统 | UI_游戏_教学/小游戏 | 5/封顶/97 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lldGDr-_SH16C_Doom.md) |
@@ -176,6 +175,7 @@
 | 27 | Very fast procedural ocean | 水体与海面 | 自然与环境/水体/海面_海浪 | 3/核心/91 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdXyzX-Very_fast_procedural_ocean.md) |
 | 7 | Star Nest | 星空、星云、行星与宇宙尺度 | 宇宙与科幻/星云 | 3/核心/90 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlfGRj-Star_Nest.md) |
 | 24 | Auroras | 火焰、极光、闪电、等离子与能量线 | 自然与环境/天空与大气/大气散射 | 3/核心/90 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtGGRt-Auroras.md) |
+| 245 | textured ellipsoids | 云、雾、烟与体积积分 | 自然与环境/天空与大气/云层_云海 | 3/教程/90 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsfXW8-textured_ellipsoids.md) |
 | 448 | Spherical voronoi | Hash、随机、噪声与 fBM | 生物与角色/细胞_血管_有机结构 | 3/教程/90 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MtBGRD-Spherical_voronoi.md) |
 | 504 | Load Custom Textures | 纹理、Cubemap、视频与外部媒体 | 宇宙与科幻/行星_卫星 | 3/教程/90 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsGGDd-Load_Custom_Textures.md) |
 | 472 | Nebula Explained | 星空、星云、行星与宇宙尺度 | 抽象与图案/噪声纹理 | 3/案例/89 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/DlySDD-Nebula_Explained.md) |

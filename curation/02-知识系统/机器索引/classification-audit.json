@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:59:40.972Z",
+  "generated_at": "2026-07-13T11:01:42.605Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -10,7 +10,7 @@
   "total": 1000,
   "issue_counts": {
     "thin-manual-reason": 46,
-    "low-visual-confidence": 91,
+    "low-visual-confidence": 82,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74
@@ -4289,18 +4289,12 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
       "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 90,
       "preview_capability": "visual-only",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        },
         {
           "code": "high-priority-runtime-risk",
           "severity": "P2",
@@ -5474,19 +5468,12 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
       "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 318,
@@ -7267,19 +7254,12 @@
       "primary_chapter": "material.transparency-sss",
       "primary_chapter_title": "半透明、次表面散射与有机材质",
       "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 426,
@@ -8978,19 +8958,12 @@
       "primary_chapter": "natural.space-planet-nebula",
       "primary_chapter_title": "星空、星云、行星与宇宙尺度",
       "visual_category": "主分类/宇宙与科幻/星空_星系",
-      "visual_confidence": 0.79,
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 528,
@@ -9709,20 +9682,13 @@
       "name": "Magic Particles Multi-Pass",
       "primary_chapter": "systems.simulation-fluid-particles",
       "primary_chapter_title": "流体、粒子、反应扩散与元胞自动机",
-      "visual_category": "主分类/宇宙与科幻/星空_星系",
-      "visual_confidence": 0.79,
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 574,
@@ -10782,20 +10748,13 @@
       "name": "Camera Obsession #1",
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
-      "visual_category": "主分类/宇宙与科幻/星空_星系",
-      "visual_confidence": 0.79,
+      "visual_category": "主分类/图像后处理/模糊_景深_散景",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "tutorial",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 639,
@@ -11362,20 +11321,13 @@
       "name": "Cosmic Marble",
       "primary_chapter": "material.reflection-refraction-fresnel",
       "primary_chapter_title": "反射、折射、Fresnel 与玻璃/水/晶体",
-      "visual_category": "主分类/宇宙与科幻/星空_星系",
-      "visual_confidence": 0.79,
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 677,
@@ -12352,20 +12304,13 @@
       "name": "Another Cloudy Tunnel 2",
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_category": "主分类/自然与环境/天空与大气/雾_烟霾",
+      "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 736,
@@ -13423,20 +13368,13 @@
       "name": "Light rays",
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
-      "visual_confidence": 0.79,
+      "visual_category": "主分类/图像后处理/Bloom_Glow",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "tutorial",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 802,

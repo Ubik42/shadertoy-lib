@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:59:38.699Z",
+  "generated_at": "2026-07-13T11:01:40.536Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
   "node_count": 124,
   "counts": {
@@ -16,28 +16,28 @@
       "visual.abstract-pattern.simulation-field": 12,
       "visual.abstract-pattern.tiling-voronoi": 15,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 142,
+      "visual.cosmic-sci-fi": 140,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 78,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 79,
       "visual.cosmic-sci-fi.nebula": 12,
       "visual.cosmic-sci-fi.planet-moon": 30,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
-      "visual.cosmic-sci-fi.stars-galaxy": 11,
-      "visual.material-object": 227,
+      "visual.cosmic-sci-fi.stars-galaxy": 8,
+      "visual.material-object": 228,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.fabric-cloth": 6,
-      "visual.material-object.glass-crystal-gem": 34,
+      "visual.material-object.glass-crystal-gem": 35,
       "visual.material-object.liquid-slime-gel": 37,
       "visual.material-object.mechanical-device": 54,
       "visual.material-object.metal-pbr": 26,
       "visual.material-object.wax-skin-sss": 18,
-      "visual.nature": 187,
+      "visual.nature": 186,
       "visual.nature.fire-smoke": 7,
-      "visual.nature.sky-atmosphere": 52,
+      "visual.nature.sky-atmosphere": 51,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 29,
-      "visual.nature.sky-atmosphere.fog-mist": 7,
+      "visual.nature.sky-atmosphere.cloud-sea": 27,
+      "visual.nature.sky-atmosphere.fog-mist": 8,
       "visual.nature.terrain": 74,
       "visual.nature.terrain.cave-rock-wall": 7,
       "visual.nature.terrain.mountain-canyon": 57,
@@ -56,9 +56,9 @@
       "visual.organic-character.creature-animal": 18,
       "visual.organic-character.human-face": 6,
       "visual.organic-character.skeleton-motion": 7,
-      "visual.postprocess-media": 72,
-      "visual.postprocess-media.bloom-glow": 8,
-      "visual.postprocess-media.blur-dof-bokeh": 18,
+      "visual.postprocess-media": 74,
+      "visual.postprocess-media.bloom-glow": 9,
+      "visual.postprocess-media.blur-dof-bokeh": 19,
       "visual.postprocess-media.color-tonemapping": 3,
       "visual.postprocess-media.crt-vhs-glitch": 2,
       "visual.postprocess-media.pixel-ascii-lofi": 2,
@@ -138,28 +138,28 @@
       "visual.abstract-pattern.simulation-field": 12,
       "visual.abstract-pattern.tiling-voronoi": 15,
       "visual.abstract-pattern.topology-4d": 2,
-      "visual.cosmic-sci-fi": 142,
+      "visual.cosmic-sci-fi": 140,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 78,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 79,
       "visual.cosmic-sci-fi.nebula": 12,
       "visual.cosmic-sci-fi.planet-moon": 30,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
-      "visual.cosmic-sci-fi.stars-galaxy": 11,
-      "visual.material-object": 227,
+      "visual.cosmic-sci-fi.stars-galaxy": 8,
+      "visual.material-object": 228,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.fabric-cloth": 6,
-      "visual.material-object.glass-crystal-gem": 34,
+      "visual.material-object.glass-crystal-gem": 35,
       "visual.material-object.liquid-slime-gel": 37,
       "visual.material-object.mechanical-device": 54,
       "visual.material-object.metal-pbr": 26,
       "visual.material-object.wax-skin-sss": 18,
-      "visual.nature": 187,
+      "visual.nature": 186,
       "visual.nature.fire-smoke": 7,
-      "visual.nature.sky-atmosphere": 52,
+      "visual.nature.sky-atmosphere": 51,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 29,
-      "visual.nature.sky-atmosphere.fog-mist": 7,
+      "visual.nature.sky-atmosphere.cloud-sea": 27,
+      "visual.nature.sky-atmosphere.fog-mist": 8,
       "visual.nature.terrain": 74,
       "visual.nature.terrain.cave-rock-wall": 7,
       "visual.nature.terrain.mountain-canyon": 57,
@@ -178,9 +178,9 @@
       "visual.organic-character.creature-animal": 18,
       "visual.organic-character.human-face": 6,
       "visual.organic-character.skeleton-motion": 7,
-      "visual.postprocess-media": 72,
-      "visual.postprocess-media.bloom-glow": 8,
-      "visual.postprocess-media.blur-dof-bokeh": 18,
+      "visual.postprocess-media": 74,
+      "visual.postprocess-media.bloom-glow": 9,
+      "visual.postprocess-media.blur-dof-bokeh": 19,
       "visual.postprocess-media.color-tonemapping": 3,
       "visual.postprocess-media.crt-vhs-glitch": 2,
       "visual.postprocess-media.pixel-ascii-lofi": 2,
@@ -226,8 +226,8 @@
         "visual.nature.fire-smoke",
         "visual.nature.vegetation"
       ],
-      "primary_visual_count": 187,
-      "all_path_count": 187
+      "primary_visual_count": 186,
+      "all_path_count": 186
     },
     {
       "id": "water",
@@ -375,8 +375,8 @@
         "visual.nature.sky-atmosphere.aurora",
         "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
-      "primary_visual_count": 52,
-      "all_path_count": 52
+      "primary_visual_count": 51,
+      "all_path_count": 51
     },
     {
       "id": "cloud-sea",
@@ -386,8 +386,8 @@
       "depth": 3,
       "parent_path": "visual.nature.sky-atmosphere",
       "children": [],
-      "primary_visual_count": 29,
-      "all_path_count": 29
+      "primary_visual_count": 27,
+      "all_path_count": 27
     },
     {
       "id": "fog-mist",
@@ -397,8 +397,8 @@
       "depth": 3,
       "parent_path": "visual.nature.sky-atmosphere",
       "children": [],
-      "primary_visual_count": 7,
-      "all_path_count": 7
+      "primary_visual_count": 8,
+      "all_path_count": 8
     },
     {
       "id": "sunset",
@@ -507,8 +507,8 @@
         "visual.cosmic-sci-fi.spacecraft-structure",
         "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
-      "primary_visual_count": 142,
-      "all_path_count": 142
+      "primary_visual_count": 140,
+      "all_path_count": 140
     },
     {
       "id": "stars-galaxy",
@@ -518,8 +518,8 @@
       "depth": 2,
       "parent_path": "visual.cosmic-sci-fi",
       "children": [],
-      "primary_visual_count": 11,
-      "all_path_count": 11
+      "primary_visual_count": 8,
+      "all_path_count": 8
     },
     {
       "id": "nebula",
@@ -573,8 +573,8 @@
       "depth": 2,
       "parent_path": "visual.cosmic-sci-fi",
       "children": [],
-      "primary_visual_count": 78,
-      "all_path_count": 78
+      "primary_visual_count": 79,
+      "all_path_count": 79
     },
     {
       "id": "material-object",
@@ -592,8 +592,8 @@
         "visual.material-object.mechanical-device",
         "visual.material-object.architecture-city-interior"
       ],
-      "primary_visual_count": 227,
-      "all_path_count": 227
+      "primary_visual_count": 228,
+      "all_path_count": 228
     },
     {
       "id": "glass-crystal-gem",
@@ -603,8 +603,8 @@
       "depth": 2,
       "parent_path": "visual.material-object",
       "children": [],
-      "primary_visual_count": 34,
-      "all_path_count": 34
+      "primary_visual_count": 35,
+      "all_path_count": 35
     },
     {
       "id": "metal-pbr",
@@ -867,8 +867,8 @@
         "visual.postprocess-media.pixel-ascii-lofi",
         "visual.postprocess-media.color-tonemapping"
       ],
-      "primary_visual_count": 72,
-      "all_path_count": 72
+      "primary_visual_count": 74,
+      "all_path_count": 74
     },
     {
       "id": "blur-dof-bokeh",
@@ -878,8 +878,8 @@
       "depth": 2,
       "parent_path": "visual.postprocess-media",
       "children": [],
-      "primary_visual_count": 18,
-      "all_path_count": 18
+      "primary_visual_count": 19,
+      "all_path_count": 19
     },
     {
       "id": "bloom-glow",
@@ -889,8 +889,8 @@
       "depth": 2,
       "parent_path": "visual.postprocess-media",
       "children": [],
-      "primary_visual_count": 8,
-      "all_path_count": 8
+      "primary_visual_count": 9,
+      "all_path_count": 9
     },
     {
       "id": "crt-vhs-glitch",

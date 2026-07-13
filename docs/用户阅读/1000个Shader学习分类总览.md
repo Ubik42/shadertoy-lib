@@ -1,6 +1,6 @@
 # 1000 个 Shader 学习分类总览
 
-生成时间：2026-07-13T10:59:40.960Z
+生成时间：2026-07-13T11:01:42.594Z
 
 这份文档是给人看的单文件学习分类一览。每个 shader 只出现一次，按“学习阶段 -> 学习章节 -> shader”组织；它比按热度排序的附录更适合检查分类是否合理。
 
@@ -510,7 +510,7 @@
 | 609 | 2015/12/12 | 折射实验：透明 icosahedron 外壳先折射视线，折射... | 4/核心/91 | 材质与物体/玻璃_水晶_宝石 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4d3GW7-2015_12_12.md) |
 | 663 | Cloudy crystal | CC0 云晶体 shader | 4/核心/92 | 材质与物体/玻璃_水晶_宝石 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/fdlSDl-Cloudy_crystal.md) |
 | 668 | Crystal Drops | 多 pass 透明液滴光学 shader | 5/参考/94 | 材质与物体/液体_黏液_凝胶 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlSBRW-Crystal_Drops.md) |
-| 676 | Cosmic Marble | 透明 marble blob 的 raymarch 示例 | 4/核心/91 | 宇宙与科幻/星空_星系 | 6 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llSSWW-Cosmic_Marble.md) |
+| 676 | Cosmic Marble | 透明 marble blob 的 raymarch 示例 | 4/核心/91 | 材质与物体/玻璃_水晶_宝石 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llSSWW-Cosmic_Marble.md) |
 | 686 | Rain Screen | Rain Screen 可作为“背景纹理折射类雨窗”的最小实现 | 2/教程/91 | 自然与环境/水体/雨滴_玻璃水珠 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ljXDy-Rain_Screen.md) |
 | 704 | Refractive Index | “先追激光路径，再从相机看折射场”的小型 multipass... | 4/核心/92 | 宇宙与科幻/能量场_激光_等离子 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/fljGWV-Refractive_Index.md) |
 | 833 | CURIOUS CRYSTAL | 透明晶体里的体积散射案例 | 5/参考/95 | 材质与物体/玻璃_水晶_宝石 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/slccDX-CURIOUS_CRYSTAL.md) |
@@ -564,7 +564,7 @@
 | 309 | Transparent Cube Field | 低成本透明立方体体积场 | 3/核心/88 | 自然与环境/地形/山脉_峡谷 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ll2SRy-Transparent_Cube_Field.md) |
 | 355 | Biomine | gyroid 驱动的有机矿洞 raymarch | 4/进阶/90 | 生物与角色/细胞_血管_有机结构 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4lyGzR-Biomine.md) |
 | 422 | Subsurface lattice | 体积纹理驱动的 SDF lattice 材质实验 | 4/核心/91 | 材质与物体/蜡质_皮肤_次表面散射 | 14 | P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wljSz1-Subsurface_lattice.md) |
-| 425 | enlightened dark cloud | 解析薄层散射实验 | 3/教程/91 | 自然与环境/天空与大气/云层_云海 | 12 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4slGWM-enlightened_dark_cloud.md) |
+| 425 | enlightened dark cloud | 解析薄层散射实验 | 3/教程/91 | 自然与环境/天空与大气/云层_云海 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4slGWM-enlightened_dark_cloud.md) |
 | 546 | protoplasm | 透明壳层原生质 shader | 3/核心/88 | 材质与物体/液体_黏液_凝胶 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lllSWr-protoplasm.md) |
 | 615 | [SH18] BabyToy | 胎儿羊膜 SDF 有机体 shader | 5/参考/93 | 材质与物体/蜡质_皮肤_次表面散射 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lldyWn-_SH18_BabyToy.md) |
 | 627 | Realistic Eye | 眼球材质 R&D shader | 5/参考/94 | UI_游戏_教学/小游戏 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsfGWj-Realistic_Eye.md) |
@@ -608,7 +608,7 @@
 | 599 | Fast edge detection | 基于 raymarch 步进历史的快速描边技术 demo | 3/教程/93 | UI_游戏_教学/教程_技法图鉴 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4s2XRd-Fast_edge_detection.md) |
 | 618 | One Sample Blur | 利用硬件双线性过滤做 2x2 box blur 的教学 shader | 2/教程/95 | 图像后处理/模糊_景深_散景 | 9 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsdGD2-One_Sample_Blur.md) |
 | 628 | Photoshop blends | GLSL 图层混合公式库 | 3/参考/95 | UI_游戏_教学/教程_技法图鉴 | 3 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdS3RW-Photoshop_blends.md) |
-| 638 | Camera Obsession #1 | 相机景深与衍射星芒粒子 shader | 3/教程/91 | 宇宙与科幻/星空_星系 | 5 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MssXDn-Camera_Obsession_1.md) |
+| 638 | Camera Obsession #1 | 相机景深与衍射星芒粒子 shader | 3/教程/91 | 图像后处理/模糊_景深_散景 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MssXDn-Camera_Obsession_1.md) |
 | 677 | tripney spears | tripney spears 是“视频亮度高度图 + 程序版画... | 4/核心/90 | 材质与物体/金属_PBR 材质 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ssBWS-tripney_spears.md) |
 | 679 | Analytical Motionblur 3D | Analytical Motionblur 3D 可作为“无需... | 3/教程/93 | 图像后处理/模糊_景深_散景 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdB3Dw-Analytical_Motionblur_3D.md) |
 | 680 | Radial Blur | 经典径向模糊 shader | 2/教程/90 | 宇宙与科幻/能量场_激光_等离子 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sfGRn-Radial_Blur.md) |
@@ -617,7 +617,7 @@
 | 729 | Blurry Spheres | 紧凑的单 pass 景深示例 | 3/教程/92 | 图像后处理/模糊_景深_散景 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4scBW8-Blurry_Spheres.md) |
 | 782 | Circle & Polygon Lens Flare | 纯 screen-space 程序镜头光晕 shader | 2/案例/88 | 图像后处理/水彩_素描_风格化 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xlc3D2-Circle_Polygon_Lens_Flare_.md) |
 | 800 | watercolor | 视频水彩风格化 shader | 3/核心/92 | 图像后处理/水彩_素描_风格化 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltyGRV-watercolor.md) |
-| 801 | Light rays | 非常干净的 2D light rays 函数样本 | 2/教程/90 | 自然与环境/天空与大气/云层_云海 | 2 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lljGDt-Light_rays.md) |
+| 801 | Light rays | 非常干净的 2D light rays 函数样本 | 2/教程/90 | 图像后处理/Bloom_Glow | 2 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lljGDt-Light_rays.md) |
 | 820 | VCR distortion | 单 pass 老录像带劣化滤镜 | 3/核心/92 | 图像后处理/水彩_素描_风格化 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldjGzV-VCR_distortion.md) |
 | 832 | GM Shaders: CRT | 结构清楚的 CRT 后处理教程 | 3/教程/93 | 材质与物体/机械_装置_显示设备 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/DtscRf-GM_Shaders_CRT.md) |
 | 842 | The Eye | 极坐标重复盒子加时间采样模糊的 2D shader | 2/案例/87 | 自然与环境/水体/海面_海浪 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xd2XDm-The_Eye.md) |
@@ -737,12 +737,12 @@
 | 164 | jetstream | 圆柱壳体积云隧道 shader | 4/核心/89 | 宇宙与科幻/能量场_激光_等离子 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlsGRs-jetstream.md) |
 | 219 | Storm | 基于体积 raymarch 的风暴云 shader | 4/核心/91 | 自然与环境/天空与大气/云层_云海 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xd23zh-Storm.md) |
 | 243 | attic | 阁楼体积光场景 shader | 4/核心/91 | 材质与物体/建筑_城市_室内 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mdl3Rr-attic.md) |
-| 245 | textured ellipsoids | 当前截图是渐变天空中的一团柔软灰白椭球云状物 | 3/教程/90 | 自然与环境/天空与大气/云层_云海 | 12 | P3:视觉主分类低置信度；P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsfXW8-textured_ellipsoids.md) |
+| 245 | textured ellipsoids | 当前截图是渐变天空中的一团柔软灰白椭球云状物 | 3/教程/90 | 自然与环境/天空与大气/云层_云海 | 12 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsfXW8-textured_ellipsoids.md) |
 | 268 | doski canady | 球形大气散射和反射云海 shader | 4/核心/92 | 自然与环境/天空与大气/云层_云海 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldS3Wm-doski_canady.md) |
 | 275 | The sun, the sky and the clouds | 天空现象混合实验 shader | 4/参考/91 | 自然与环境/天空与大气/大气散射 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tdSXzD-The_sun_the_sky_and_the_clouds.md) |
 | 284 | [SH17A] Tiny Clouds | 极短体积云 shader | 3/案例/88 | 自然与环境/天空与大气/云层_云海 | 11 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsBfDz-_SH17A_Tiny_Clouds.md) |
 | 315 | Structured Vol Sampling | 体积云采样算法演示 | 4/参考/93 | 自然与环境/天空与大气/云层_云海 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mt3GWs-Structured_Vol_Sampling.md) |
-| 317 | Cloudy Shapes | 程序化体积云形态实验 | 4/核心/90 | 自然与环境/天空与大气/云层_云海 | 8 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WdXGRj-Cloudy_Shapes.md) |
+| 317 | Cloudy Shapes | 程序化体积云形态实验 | 4/核心/90 | 自然与环境/天空与大气/云层_云海 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WdXGRj-Cloudy_Shapes.md) |
 | 338 | Cheap Cloud Flythrough | 低成本云层穿飞 shader | 3/核心/89 | 自然与环境/天空与大气/云层_云海 | 11 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xsc3R4-Cheap_Cloud_Flythrough.md) |
 | 354 | Weather | 快速海上天气 shader | 4/核心/92 | 宇宙与科幻/能量场_激光_等离子 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dsXWn-Weather.md) |
 | 386 | Chill Smoke Orb | 短小的单 pass 体积烟雾球 | 2/案例/86 | 自然与环境/天空与大气/云层_云海 | 9 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tflBDM-Chill_Smoke_Orb.md) |
@@ -762,7 +762,7 @@
 | 662 | Production Sky Rendering | Hillaire 2020 风格生产天空 LUT shader | 5/参考/96 | 自然与环境/天空与大气/大气散射 | 7 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/slSXRW-Production_Sky_Rendering.md) |
 | 689 | Overcast Cloud | Overcast Cloud 可作为“高成本大气云层镜头”的综合案例 | 5/封顶/96 | 自然与环境/天空与大气/大气散射 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tl33Rn-Overcast_Cloud.md) |
 | 707 | Real time PBR Volumetric Clouds | 实时体积云学习案例 | 4/进阶/95 | 自然与环境/天空与大气/云层_云海 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MstBWs-Real_time_PBR_Volumetric_Clouds.md) |
-| 735 | Another Cloudy Tunnel 2 | 基于噪声纹理的体积云隧道样本 | 3/核心/90 | 自然与环境/天空与大气/云层_云海 | 9 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlSSzV-Another_Cloudy_Tunnel_2.md) |
+| 735 | Another Cloudy Tunnel 2 | 基于噪声纹理的体积云隧道样本 | 3/核心/90 | 自然与环境/天空与大气/雾_烟霾 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlSSzV-Another_Cloudy_Tunnel_2.md) |
 | 759 | Fast Atmosphere | 面向实时用途的半物理大气散射 shader | 5/参考/98 | 自然与环境/天空与大气/大气散射 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lcfSRl-Fast_Atmosphere.md) |
 | 770 | VOLUMETRIC CLOUD | 教学价值很高的体积云实现 | 5/参考/97 | 自然与环境/天空与大气/云层_云海 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3sffzj-VOLUMETRIC_CLOUD.md) |
 | 796 | hypertexture - trabeculum 2 | 纯程序 hypertexture 体积 shader | 3/核心/91 | 生物与角色/细胞_血管_有机结构 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MlB3Wt-hypertexture_-_trabeculum_2.md) |
@@ -848,7 +848,7 @@
 | 443 | Protoplanetary disk | 圆柱包围内的体积尘埃盘 renderer | 4/核心/90 | 宇宙与科幻/行星_卫星 | 13 | P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdtGRl-Protoplanetary_disk.md) |
 | 472 | Nebula Explained | 极短的反馈式体积星云 shader | 3/案例/89 | 抽象与图案/噪声纹理 | 12 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/DlySDD-Nebula_Explained.md) |
 | 494 | Gas Giant! | 解析球体加程序化大气条带的 gas giant shader | 3/核心/91 | 宇宙与科幻/行星_卫星 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llj3zV-Gas_Giant_.md) |
-| 527 | Cartoon Galaxy | 可调参数的体积卡通星系 | 4/核心/91 | 宇宙与科幻/星空_星系 | 8 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4lGGRG-Cartoon_Galaxy.md) |
+| 527 | Cartoon Galaxy | 可调参数的体积卡通星系 | 4/核心/91 | 宇宙与科幻/星空_星系 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4lGGRG-Cartoon_Galaxy.md) |
 | 544 | Black hole with accretion disk | 近似黑洞透镜 shader | 4/核心/91 | 宇宙与科幻/星云 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tsBXW3-Black_hole_with_accretion_disk.md) |
 | 555 | Awesome star | 程序化恒星 shader | 3/核心/91 | 宇宙与科幻/能量场_激光_等离子 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4lfSzS-Awesome_star.md) |
 | 572 | Dying Universe | 解析星点和反射地面的宇宙粒子 shader | 3/案例/88 | 宇宙与科幻/星空_星系 | 8 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MllSDX-Dying_Universe.md) |
@@ -929,7 +929,7 @@
 | 493 | maze worms / graffitis 3c | 极简 feedback automata shader | 3/核心/90 | 生物与角色/细胞_血管_有机结构 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xs2cRD-maze_worms_graffitis_3c.md) |
 | 541 | Curling Smoke | curl noise 反馈烟雾 shader | 4/核心/92 | 抽象与图案/流线_场线 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/cl23Wt-Curling_Smoke.md) |
 | 548 | Satin Flow | 多 buffer 曲率驱动流动纹理 | 5/参考/94 | 材质与物体/布料_织物_软体 | 14 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mstczn-Satin_Flow.md) |
-| 573 | Magic Particles Multi-Pass | feedback motion blur 的魔法粒子 shader | 3/核心/90 | 宇宙与科幻/星空_星系 | 8 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ld3GWS-Magic_Particles_Multi-Pass.md) |
+| 573 | Magic Particles Multi-Pass | feedback motion blur 的魔法粒子 shader | 3/核心/90 | 宇宙与科幻/能量场_激光_等离子 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ld3GWS-Magic_Particles_Multi-Pass.md) |
 | 585 | Waving particle surface | 多 pass 粒子波面 shader | 4/核心/90 | 自然与环境/水体/海面_海浪 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ttB3Rt-Waving_particle_surface.md) |
 | 621 | Anisotropic surface reconstruct | SPH 粒子各向异性液体重建 shader | 5/参考/96 | 材质与物体/液体_黏液_凝胶 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/csdfD2-Anisotropic_surface_reconstruct.md) |
 | 670 | Bloody | Bloody 可以作为“外部媒体驱动的 2D 波动方程 | 5/参考/91 | 材质与物体/液体_黏液_凝胶 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sKGWw-Bloody.md) |
