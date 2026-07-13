@@ -74,6 +74,7 @@
 14. `05-systems/02-simulation-fluid-particles.md` -> `technical-clusters/simulation-fluid-particles.md`
 15. `05-systems/05-shader-app-game-ui.md` -> `technical-clusters/shader-app-game-ui.md`
 16. `06-composition/01-style-illustration.md` -> `technical-clusters/style-illustration.md`
+17. `06-composition/02-large-scene-organization.md` -> `technical-clusters/large-scene-organization.md`
 
 ## 阶段 3：标签置信度分层
 
@@ -159,6 +160,6 @@
 
 1. 完成阶段 1 的 `00-glsl-primer`。
 2. 把 primer 入口接入教学手册、用户阅读入口和生成脚本。
-3. 继续补大型场景组织、材质 ID、模块化与镜头等技术簇。
+3. 继续补性能、压缩表达、Code Golf 与 Demoscene 技巧等技术簇。
 4. 回到 `ssjyWc` 批次继续逐条补深读展示段落。
 5. 做前端学习卡片和同类差异表。

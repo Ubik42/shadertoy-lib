@@ -58,6 +58,7 @@
 | 流体、粒子、反应扩散与元胞自动机 | [打开](technical-clusters/simulation-fluid-particles.md) |
 | Shader 内应用、小游戏、GUI 与文字系统 | [打开](technical-clusters/shader-app-game-ui.md) |
 | 风格化插画、海报、笔触与非真实感渲染 | [打开](technical-clusters/style-illustration.md) |
+| 大型场景组织、材质 ID、模块化与镜头 | [打开](technical-clusters/large-scene-organization.md) |
 | Hash、噪声、fBM 与域扭曲 | [打开](technical-clusters/noise-fbm-domain-warp.md) |
 | 云、雾、烟与体积积分 | [打开](technical-clusters/clouds-volume.md) |
 | 地形、高度场与自然场景 | [打开](technical-clusters/terrain-heightfield.md) |

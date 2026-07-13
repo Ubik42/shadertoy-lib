@@ -21,6 +21,7 @@
 | 流体/粒子/反应扩散/元胞自动机 | [simulation-fluid-particles.md](simulation-fluid-particles.md) | [05-systems/02-simulation-fluid-particles.md](../05-systems/02-simulation-fluid-particles.md) |
 | Shader 应用/小游戏/GUI/文字系统 | [shader-app-game-ui.md](shader-app-game-ui.md) | [05-systems/05-shader-app-game-ui.md](../05-systems/05-shader-app-game-ui.md) |
 | 风格化插画/海报/NPR/笔触 | [style-illustration.md](style-illustration.md) | [06-composition/01-style-illustration.md](../06-composition/01-style-illustration.md) |
+| 大型场景/材质 ID/模块化/镜头 | [large-scene-organization.md](large-scene-organization.md) | [06-composition/02-large-scene-organization.md](../06-composition/02-large-scene-organization.md) |
 | Hash/噪声/fBM/域扭曲 | [noise-fbm-domain-warp.md](noise-fbm-domain-warp.md) | [01-foundation/03-hash-random-noise.md](../01-foundation/03-hash-random-noise.md) |
 | 云雾烟与体积积分 | [clouds-volume.md](clouds-volume.md) | [04-natural/03-clouds-fog-volume.md](../04-natural/03-clouds-fog-volume.md) |
 | 地形、高度场与自然场景 | [terrain-heightfield.md](terrain-heightfield.md) | [04-natural/02-terrain-landscape.md](../04-natural/02-terrain-landscape.md) |

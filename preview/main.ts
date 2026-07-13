@@ -744,6 +744,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     keywords: ['composition.style-illustration', 'style-illustration', '风格化', '插画', '海报', '笔触', '非真实感', '线稿', '纸雕', '剪纸', '水彩', '点描', '素描', '复古', '像素风', 'CRT', 'NPR', 'stylized', 'illustration', 'poster', 'brush', 'stroke', 'ink', 'watercolor', 'stipple', 'hatching', 'sketch', 'toon', 'cel shading', 'outline', 'halftone', 'paper cut', 'paper texture', 'synthwave', 'retro', 'pixel art', 'crt', 'vhs', 'palette', 'limited palette', 'composition'],
   },
   {
+    label: '大型场景/模块化/镜头',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/large-scene-organization.md',
+    keywords: ['composition.large-scene-organization', 'large-scene-organization', '大型场景', '场景组织', '材质 ID', '材质id', '对象 ID', '模块化', '镜头', '相机', '调试层', 'pass budget', 'scene graph', 'material id', 'object id', 'module function', 'camera path', 'shot table', 'debug layer', 'module graph', 'bounding box', 'bitmask', 'dda', 'proxy', 'reprojection', 'dof', 'motion blur', 'city', 'road', 'vehicle', 'short film', 'timeline', 'portal', 'non-euclidean', 'planet', 'flight simulator', 'vr', 'diorama', 'character', 'large sdf', 'mach 1', 'rainforest', 'shuto highway', 'wonderland', 'space glider'],
+  },
+  {
     label: 'Hash/噪声/fBM',
     href: '/curation/knowledge/teaching-manual/technical-clusters/noise-fbm-domain-warp.md',
     keywords: ['foundation.hash-random-noise', 'hash-random-noise', 'hash', '随机', '噪声', 'fbm', '域扭曲', 'voronoi', 'worley', 'cellular', 'noise', 'random', 'domain warping', 'perlin', 'simplex'],
