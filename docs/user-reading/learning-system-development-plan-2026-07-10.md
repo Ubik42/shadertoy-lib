@@ -44,7 +44,7 @@
 
 ## 阶段 2：技术簇规范
 
-状态：进行中，已完成两批手写技术簇。
+状态：进行中，已完成多批手写技术簇。
 
 为 28 个章节沉淀稳定技术簇。每个技术簇固定包含：
 
@@ -71,6 +71,7 @@
 11. `02-geometry/03-space-repetition-folding.md` -> `technical-clusters/space-repetition-folding.md`
 12. `02-geometry/05-voxel-grid.md` -> `technical-clusters/voxel-grid.md`
 13. `05-systems/04-texture-media.md` -> `technical-clusters/texture-media.md`
+14. `05-systems/02-simulation-fluid-particles.md` -> `technical-clusters/simulation-fluid-particles.md`
 
 ## 阶段 3：标签置信度分层
 
@@ -156,6 +157,6 @@
 
 1. 完成阶段 1 的 `00-glsl-primer`。
 2. 把 primer 入口接入教学手册、用户阅读入口和生成脚本。
-3. 继续补模拟/流体粒子等技术簇。
+3. 继续补 Shader 内应用、小游戏、GUI 与文字系统等技术簇。
 4. 回到 `ssjyWc` 批次继续逐条补深读展示段落。
 5. 做前端学习卡片和同类差异表。

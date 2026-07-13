@@ -729,6 +729,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     keywords: ['systems.texture-media', 'texture-media', '纹理', '贴图', '采样', '外部媒体', 'texture', 'texture sampling', 'texturegrad', 'texturelod', 'mipmap', 'lod', 'no-tile', 'detiling', 'triplanar', 'cubemap', 'cube map', 'environment map', 'reprojection', 'video', 'webcam', 'musicstream', 'external media', 'volume', 'atlas', 'packed volume', 'media-input.texture', 'media-input.cubemap', 'media-input.video', 'media-input.volume'],
   },
   {
+    label: '模拟/流体/粒子',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/simulation-fluid-particles.md',
+    keywords: ['systems.simulation-fluid-particles', 'simulation-fluid-particles', '模拟', '流体', '粒子', '反应扩散', '元胞自动机', '水波', '水文', '速度场', '压力场', '密度场', 'simulation', 'fluid', 'particles', 'particle buffer', 'reaction diffusion', 'cellular automata', 'advection', 'velocity field', 'pressure', 'divergence', 'sph', 'boids', 'slime', 'life', 'game of life', 'outflow', 'lattice boltzmann', 'vorticity', 'smoke', 'ink'],
+  },
+  {
     label: 'Hash/噪声/fBM',
     href: '/curation/knowledge/teaching-manual/technical-clusters/noise-fbm-domain-warp.md',
     keywords: ['foundation.hash-random-noise', 'hash-random-noise', 'hash', '随机', '噪声', 'fbm', '域扭曲', 'voronoi', 'worley', 'cellular', 'noise', 'random', 'domain warping', 'perlin', 'simplex'],

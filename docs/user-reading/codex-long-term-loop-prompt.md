@@ -24,11 +24,11 @@
 当前已完成的主线：
 - 1000 个 shader 已有深读文档和学习地图。
 - GLSL 零基础前置课已落盘：curation/knowledge/teaching-manual/00-glsl-primer/
-- 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、audio-interaction、multipass-feedback、texture-media、noise-fbm-domain-warp、clouds-volume、terrain-heightfield。
+- 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、audio-interaction、multipass-feedback、texture-media、simulation-fluid-particles、noise-fbm-domain-warp、clouds-volume、terrain-heightfield。
 - 前端查看器已能从 shader 学习属性区跳转到 GLSL 入门、主章节和相关技术簇。
 
 本轮优先做一小批，不要贪多。按这个顺序选一个方向推进：
-1. 继续补技术簇：模拟/流体粒子、Shader 内应用/游戏 UI、风格化插画、大型场景组织、性能/短代码、复刻/Demoscene。
+1. 继续补技术簇：Shader 内应用/游戏 UI、风格化插画、大型场景组织、性能/短代码、复刻/Demoscene。
 2. 或继续逐条深读展示补充：ssjyWc-Lover_2.md、ssycDR-Pseudo_Realtime_Path_Tracing.md、st2BRd-Smoothsteps.md、stBcW1-Stars_and_galaxy.md、stVfWc-Reservoir_sampling.md、t3cfWf-Music_-_Always_With_Me.md。
 3. 或推进前端学习视图：本 shader 学什么、前置阅读路径、同类案例差异表、核心函数/pass 图入口、核心/辅助/运行标签分层。
 
@@ -61,9 +61,9 @@
 
 | 优先级 | 技术簇 | 对应章节 |
 |---:|---|---|
-| 1 | 流体、粒子、反应扩散、元胞自动机 | `05-systems/02-simulation-fluid-particles.md` |
-| 2 | Shader 内应用、小游戏、GUI、文字系统 | `05-systems/05-shader-app-game-ui.md` |
-| 3 | 风格化插画、海报、笔触与非真实感渲染 | `06-composition/01-style-illustration.md` |
+| 1 | Shader 内应用、小游戏、GUI、文字系统 | `05-systems/05-shader-app-game-ui.md` |
+| 2 | 风格化插画、海报、笔触与非真实感渲染 | `06-composition/01-style-illustration.md` |
+| 3 | 大型场景组织、材质 ID、模块化与镜头 | `06-composition/02-large-scene-organization.md` |
 
 ## 批次结束标准
 
