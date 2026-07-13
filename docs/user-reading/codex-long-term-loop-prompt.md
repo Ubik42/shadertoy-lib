@@ -25,12 +25,12 @@
 - 1000 个 shader 已有深读文档和学习地图。
 - GLSL 零基础前置课已落盘：curation/knowledge/teaching-manual/00-glsl-primer/
 - 已落盘技术簇：water-ocean、sdf-composition、space-repetition-folding、voxel-grid、reflection-refraction、pbr-brdf、postprocess-color、audio-interaction、multipass-feedback、texture-media、simulation-fluid-particles、shader-app-game-ui、style-illustration、large-scene-organization、performance-codegolf、remake-demoscene、noise-fbm-domain-warp、clouds-volume、terrain-heightfield。
-- 前端查看器已能从 shader 学习属性区跳转到 GLSL 入门、主章节和相关技术簇。
+- 前端查看器已能从 shader 学习导航区展示“本 shader 学什么”、前置阅读路径、技术簇、技术分层、Pass/源码入口和同类案例对照。
 
 本轮优先做一小批，不要贪多。按这个顺序选一个方向推进：
-1. 推进前端学习视图：本 shader 学什么、前置阅读路径、同类案例差异表、核心函数/pass 图入口、核心/辅助/运行标签分层。
-2. 或继续逐条深读展示补充：ssjyWc-Lover_2.md、ssycDR-Pseudo_Realtime_Path_Tracing.md、st2BRd-Smoothsteps.md、stBcW1-Stars_and_galaxy.md、stVfWc-Reservoir_sampling.md、t3cfWf-Music_-_Always_With_Me.md。
-3. 或继续补更细的二级技术簇：shader 引擎工程、cine shader 固定镜头、复古媒体管线、短码展开训练。
+1. 继续逐条深读展示补充：ssjyWc-Lover_2.md、ssycDR-Pseudo_Realtime_Path_Tracing.md、st2BRd-Smoothsteps.md、stBcW1-Stars_and_galaxy.md、stVfWc-Reservoir_sampling.md、t3cfWf-Music_-_Always_With_Me.md。
+2. 或继续补更细的二级技术簇：shader 引擎工程、cine shader 固定镜头、复古媒体管线、短码展开训练。
+3. 或继续前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选。
 
 执行规则：
 - 先读相关章节和代表 shader 深读原文，再写文档；不要只靠关键词搜索分类。
@@ -61,9 +61,9 @@
 
 | 优先级 | 技术簇 | 对应章节 |
 |---:|---|---|
-| 1 | 前端学习视图补强：本 shader 学什么、同类差异表、pass 图入口 | `preview/main.ts` |
-| 2 | 逐条深读展示补充 | `curation/deep-generated/shaders/*.md` |
-| 3 | 二级技术簇细化：shader 引擎、复古媒体、cine shader、短码展开 | `curation/knowledge/teaching-manual/technical-clusters/` |
+| 1 | 逐条深读展示补充 | `curation/deep-generated/shaders/*.md` |
+| 2 | 二级技术簇细化：shader 引擎、复古媒体、cine shader、短码展开 | `curation/knowledge/teaching-manual/technical-clusters/` |
+| 3 | 前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选 | `preview/main.ts` |
 
 ## 批次结束标准
 

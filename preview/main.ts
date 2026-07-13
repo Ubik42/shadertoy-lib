@@ -816,6 +816,70 @@ function appendLearningLinks(parent: HTMLElement, titleText: string, links: Manu
   parent.append(title, row);
 }
 
+function compactText(value: string, limit: number): string {
+  const text = value.replace(/\s+/g, ' ').trim();
+  if (text.length <= limit) return text;
+  return `${text.slice(0, limit - 1)}…`;
+}
+
+function uniqueLinks(links: ManualLink[]): ManualLink[] {
+  const seen = new Set<string>();
+  const out: ManualLink[] = [];
+  for (const link of links) {
+    if (!link.href || seen.has(link.href)) continue;
+    seen.add(link.href);
+    out.push(link);
+  }
+  return out;
+}
+
+function chapterLinksForLearning(learning: LearningRecord): ManualLink[] {
+  const links: ManualLink[] = [
+    { label: 'GLSL 入门', href: '/curation/knowledge/teaching-manual/00-glsl-primer/README.md' },
+  ];
+
+  const primaryHref = chapterManualPaths[learning.primary_chapter];
+  if (primaryHref) links.push({ label: '主章节', href: primaryHref });
+
+  for (let index = 0; index < learning.secondary_chapters.length; index += 1) {
+    const chapter = learning.secondary_chapters[index];
+    const href = chapterManualPaths[chapter];
+    if (!href) continue;
+    links.push({
+      label: learning.secondary_chapter_titles[index] ? `辅助：${learning.secondary_chapter_titles[index]}` : '辅助章节',
+      href,
+    });
+  }
+
+  return uniqueLinks(links).slice(0, 4);
+}
+
+function techniqueName(path: string): string {
+  return path.split('/').pop()?.replace(/_/g, '/') ?? path;
+}
+
+function appendLearningSubheading(parent: HTMLElement, text: string): void {
+  const title = document.createElement('strong');
+  title.className = 'learning-subheading';
+  title.textContent = text;
+  parent.appendChild(title);
+}
+
+function appendLearningActions(parent: HTMLElement, actions: Array<{ label: string; onClick: () => void }>): void {
+  if (actions.length === 0) return;
+  const row = document.createElement('div');
+  row.className = 'learning-action-row';
+  for (const action of actions) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'text-action';
+    button.textContent = action.label;
+    button.addEventListener('click', action.onClick);
+    row.appendChild(button);
+  }
+  parent.appendChild(row);
+}
+
 function normalizeUserNotes(input: Partial<UserNotesFile> | undefined): UserNotesFile {
   const notes: Record<string, string> = {};
   for (const [id, note] of Object.entries(input?.notes ?? {})) {
@@ -1327,41 +1391,231 @@ function addUserNoteEditor(parent: HTMLElement, entry: CatalogEntry): void {
   parent.appendChild(section);
 }
 
+function addLearningOverview(parent: HTMLElement, learning: LearningRecord, entry: CatalogEntry): void {
+  const overview = document.createElement('div');
+  overview.className = 'learning-overview';
+
+  const heading = document.createElement('strong');
+  heading.textContent = '本 shader 学什么';
+
+  const summary = document.createElement('p');
+  summary.textContent = compactText(learning.why_learn || `${entry.name} 适合学习 ${learning.primary_chapter_title}。`, 360);
+
+  const badgeRow = document.createElement('div');
+  badgeRow.className = 'learning-badge-row';
+  const badges = [
+    learning.primary_stage_title,
+    learning.primary_chapter_title,
+    `${roleLabel(learning.role)} / 难度 ${learning.difficulty}`,
+    `优先级 ${learning.priority}`,
+  ];
+  for (const value of badges) {
+    const badge = document.createElement('span');
+    badge.className = 'learning-badge';
+    badge.textContent = value;
+    badgeRow.appendChild(badge);
+  }
+
+  overview.append(heading, summary, badgeRow);
+  parent.appendChild(overview);
+}
+
+function addLearningMeta(parent: HTMLElement, learning: LearningRecord): void {
+  const meta = document.createElement('div');
+  meta.className = 'meta-grid learning-meta-grid';
+  appendMetaRows(meta, [
+    ['学习阶段', learning.primary_stage_title],
+    ['学习分类', learning.primary_chapter_title],
+    ['辅助章节', learning.secondary_chapter_titles.join(' | ') || '无'],
+    ['复核状态', learning.review_status],
+  ]);
+  parent.appendChild(meta);
+}
+
+function addLearningPath(parent: HTMLElement, learning: LearningRecord, entry: CatalogEntry): void {
+  const block = document.createElement('div');
+  block.className = 'learning-block';
+  appendLearningSubheading(block, '前置阅读与入口');
+  appendLearningLinks(block, '阅读路径', chapterLinksForLearning(learning));
+  appendLearningLinks(block, '技术簇', clusterLinksFor(entry));
+  appendLearningActions(block, [
+    {
+      label: '查看深读原文',
+      onClick: () => {
+        selectDetailTab('markdown');
+        void renderMarkdownDocument(knowledgeFor(entry));
+      },
+    },
+    {
+      label: '查看 GLSL 源码',
+      onClick: () => {
+        selectDetailTab('source');
+      },
+    },
+    {
+      label: '查看相似参考',
+      onClick: () => {
+        selectDetailTab('related');
+      },
+    },
+  ]);
+  parent.appendChild(block);
+}
+
+function addTechniqueLayers(parent: HTMLElement, learning: LearningRecord, capability: PreviewCapabilityRecord): void {
+  const runtime = learning.technique_paths
+    .filter((path) => path.includes('/运行能力/'))
+    .map(techniqueName);
+  const implementation = learning.technique_paths
+    .filter((path) => !path.includes('/运行能力/') && !path.includes('/音视频与输入/'))
+    .map(techniqueName);
+  const mediaAndInputs = learning.technique_paths
+    .filter((path) => path.includes('/音视频与输入/'))
+    .map(techniqueName);
+
+  const layers = [
+    ['核心实现', implementation.slice(0, 5)],
+    ['辅助/输入', mediaAndInputs.concat(implementation.slice(5, 8)).slice(0, 5)],
+    ['运行能力', uniqueRuntimeLabels([capability.label, ...runtime]).slice(0, 5)],
+  ];
+
+  if (layers.every(([, items]) => items.length === 0)) return;
+
+  const block = document.createElement('div');
+  block.className = 'learning-block';
+  appendLearningSubheading(block, '技术分层');
+
+  const grid = document.createElement('div');
+  grid.className = 'learning-tech-grid';
+  for (const [label, items] of layers) {
+    const column = document.createElement('div');
+    column.className = 'learning-tech-column';
+    const title = document.createElement('span');
+    title.textContent = label;
+    column.appendChild(title);
+    if (items.length === 0) {
+      const empty = document.createElement('em');
+      empty.textContent = '无明确标签';
+      column.appendChild(empty);
+    } else {
+      const list = document.createElement('ul');
+      for (const item of items) {
+        const li = document.createElement('li');
+        li.textContent = item;
+        list.appendChild(li);
+      }
+      column.appendChild(list);
+    }
+    grid.appendChild(column);
+  }
+  block.appendChild(grid);
+  parent.appendChild(block);
+}
+
+function uniqueRuntimeLabels(values: string[]): string[] {
+  return [...new Set(values.map((value) => value.trim()).filter(Boolean))];
+}
+
+function addLearningPassEntry(parent: HTMLElement, entry: CatalogEntry, capability: PreviewCapabilityRecord): void {
+  const record = knowledgeFor(entry);
+  const passSummary = Object.entries(record?.pass_types ?? capability.pass_types)
+    .map(([type, count]) => `${type} x${count}`)
+    .join(', ') || 'image x1';
+  const inputSummary = Object.entries(record?.input_types ?? capability.input_types)
+    .map(([type, count]) => `${type} x${count}`)
+    .join(', ') || '无';
+  const passNames = (record?.pass_names ?? []).slice(0, 8).join(' | ') || '未记录 pass 名称';
+  const sourceFiles = (record?.source_files ?? []).map(basename).slice(0, 8).join(' | ') || '加载 shader 后查看源码 pass';
+
+  const block = document.createElement('div');
+  block.className = 'learning-block';
+  appendLearningSubheading(block, 'Pass 与源码入口');
+
+  const meta = document.createElement('div');
+  meta.className = 'meta-grid learning-meta-grid';
+  appendMetaRows(meta, [
+    ['Pass', passSummary],
+    ['输入', inputSummary],
+    ['Pass 名称', passNames],
+    ['源码文件', sourceFiles],
+  ]);
+  block.appendChild(meta);
+
+  appendLearningActions(block, [
+    {
+      label: '打开源码面板',
+      onClick: () => {
+        selectDetailTab('source');
+      },
+    },
+    {
+      label: '打开原站',
+      onClick: () => {
+        window.open(shaderUrlFor(entry), '_blank', 'noreferrer');
+      },
+    },
+  ]);
+  parent.appendChild(block);
+}
+
+function addRelatedLearningPreview(parent: HTMLElement, entry: CatalogEntry): void {
+  const related = (relatedById.get(entry.id)?.related ?? []).slice(0, 4);
+  if (related.length === 0) return;
+
+  const block = document.createElement('div');
+  block.className = 'learning-block';
+  appendLearningSubheading(block, '同类案例对照');
+
+  const list = document.createElement('div');
+  list.className = 'learning-related-list';
+  for (const item of related) {
+    const row = document.createElement('div');
+    row.className = 'learning-related-row';
+
+    const title = document.createElement('button');
+    title.type = 'button';
+    title.className = 'text-action learning-related-title';
+    title.textContent = item.zh_subtitle ? `${item.name} / ${item.zh_subtitle}` : item.name;
+    title.addEventListener('click', () => {
+      const target = selectEntryById(item.id);
+      if (!target) return;
+      void loadShader(target, true).then(() => {
+        selectDetailTab('analysis');
+      });
+    });
+
+    const meta = document.createElement('span');
+    meta.textContent = compactMatchedTerms(item.matched_terms, 4).join(' · ') || item.topics.slice(0, 3).map((topic) => topicLabel(topic)).join(' · ');
+
+    row.append(title, meta);
+    list.appendChild(row);
+  }
+
+  block.appendChild(list);
+  parent.appendChild(block);
+}
+
 function addLearningSection(parent: HTMLElement, entry: CatalogEntry): void {
   const learning = learningFor(entry);
   if (!learning) return;
 
   const section = document.createElement('section');
-  section.className = 'analysis-section meta-grid taxonomy-section';
+  section.className = 'analysis-section learning-section taxonomy-section';
 
   const titleElement = document.createElement('h4');
-  titleElement.textContent = '学习属性';
+  titleElement.textContent = '学习导航';
   section.appendChild(titleElement);
 
-  appendMetaRows(section, [
-    ['学习阶段', learning.primary_stage_title],
-    ['学习分类', learning.primary_chapter_title],
-    ['辅助章节', learning.secondary_chapter_titles.join(' | ') || '无'],
-    ['难度 / 角色', `${learning.difficulty} / ${roleLabel(learning.role)}`],
-    ['优先级', String(learning.priority)],
-    ['复核状态', learning.review_status],
-  ]);
-
-  const chapterHref = chapterManualPaths[learning.primary_chapter];
-  appendLearningLinks(section, '学习文档', [
-    { label: 'GLSL 入门', href: '/curation/knowledge/teaching-manual/00-glsl-primer/README.md' },
-    { label: '打开主章节', href: chapterHref ?? '/curation/knowledge/teaching-manual/README.md' },
-  ]);
-  appendLearningLinks(section, '技术簇', clusterLinksFor(entry));
-
-  if (learning.why_learn) {
-    const why = document.createElement('p');
-    why.textContent = learning.why_learn;
-    section.appendChild(why);
-  }
-
+  const capability = capabilityFor(entry);
+  addLearningOverview(section, learning, entry);
+  addLearningMeta(section, learning);
+  addLearningPath(section, learning, entry);
+  addTechniqueLayers(section, learning, capability);
+  addLearningPassEntry(section, entry, capability);
   appendInlineList(section, '学习要点', learning.key_takeaways);
+  appendInlineList(section, '前置概念', learning.prerequisites);
   appendInlineList(section, '练习方向', learning.practice_prompts);
+  addRelatedLearningPreview(section, entry);
   parent.appendChild(section);
 }
 
