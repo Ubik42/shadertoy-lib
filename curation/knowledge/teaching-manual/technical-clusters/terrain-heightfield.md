@@ -6,6 +6,37 @@
 
 地形案例要同时看几何和画面组织。高度函数只决定“地面在哪里”；真正的自然场景还需要法线、侵蚀细节、材质分层、雾、天空、云影、水体、相机路径和后处理共同成立。
 
+## 地形学习判别地图
+
+读地形 shader 时，第一步不是找 `noise` 或 `terrain` 关键词，而是判断“地表到底是什么数据结构”。同样看起来是山、峡谷或草地，底层可能是单值高度场、三角高度网格、侵蚀 heightmap、SDF 路径峡谷、真实三维 SDF 地貌，或者完整多 pass 自然场景。学习顺序应从数据结构进入，再读求交、材质和镜头。
+
+| 学习分支 | 先问的问题 | 代表案例 | 核心差异 | 适合学到什么 |
+|---|---|---|---|---|
+| 普通高度场 fly-through | 地表是否能写成 `y = h(x,z)`，ray 只需要找高度差为 0 的点吗？ | [Elevated](../../../deep-generated/shaders/MdX3Rr-Elevated.md)、[Terrian](../../../deep-generated/shaders/Xd3fR7-Terrian.md) | `Elevated` 把高度函数拆成 L/M/H 三档预算；`Terrian` 用 log-bisection 稳定高度场交点，并单独处理水面。 | 高度函数、raycast、法线差分、坡度/海拔材质、雾和飞行镜头。 |
+| 三角高度场 traversal | 高度场是否被当成显式三角网格逐 cell 遍历？ | [Triangulated Heightfield Trick](../../../deep-generated/shaders/XlcBRX-Triangulated_Heightfield_Trick.md)、[Triangulated Heightfield Trick 2](../../../deep-generated/shaders/tlXSzB-Triangulated_Heightfield_Trick_2.md) | 不是 sphere tracing；每跨过一个格子或三角边，只更新一个新顶点高度，用 ray-plane/ray-triangle 判断命中。 | 网格 traversal、height sample 缓存、barycentric 边线、低多边形地形求交。 |
+| 侵蚀算法与 heightmap 工具 | 画面重点是完成景观，还是生成 height/ridge/slope 数据？ | [Eroded Terrain Noise](../../../deep-generated/shaders/MtGcWh-Eroded_Terrain_Noise.md)、[Advanced Terrain Erosion Filter](../../../deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md) | 前者默认是 heightmap/导数工具；后者把高度、侵蚀量、ridge map、树木和调试数据打包后再渲染。 | 解析导数、顺坡沟壑、ridge map、packed terrain data、侵蚀近似和真实水力模拟的区别。 |
+| 交互式地形工具链 | 用户输入是否先改变高度数据，再由后续 pass 解释？ | [Mouse-Paint Eroded Mountains](../../../deep-generated/shaders/sf23W1-Mouse-Paint_Eroded_Mountains.md) | Buffer A 保存原始绘制高度，Buffer B 做侵蚀解释，Image 用便宜 `mapHeight` 求交后再解包完整材质。 | 鼠标笔刷、状态 buffer、输入回放、可编辑 heightmap、渲染和数据层解耦。 |
+| 路径空间峡谷与 SDF 地貌 | 地形是否还能用单值高度描述，还是需要路径截面、悬垂、草叶或洞穴？ | [Dry Rocky Gorge](../../../deep-generated/shaders/lslfRN-Dry_Rocky_Gorge.md)、[grass field with blades](../../../deep-generated/shaders/dd2cWh-grass_field_with_blades.md)、[Sphere FBM Terrain](../../../deep-generated/shaders/3dGSWR-Sphere_FBM_Terrain.md) | `Dry Rocky Gorge` 用 `path(z)` 同时弯曲世界和相机；`grass field` 在地形 guard 上 raymarch 独立草叶；`Sphere FBM Terrain` 用随机球体 SDF fBm 生成真实三维岩体。 | SDF map、材质 ID、terrain guard、repeat cell、ray differentials、SDF terrain 与 heightmap 的边界。 |
+| 大型自然场景管线 | 地形、云、水、后期和镜头是否已经拆成多个职责明确的 pass？ | [Himalayas](../../../deep-generated/shaders/MdGfzh-Himalayas.md)、[Swiss Alps](../../../deep-generated/shaders/ttcSD8-Swiss_Alps.md) | 地形和云分 pass 渲染并各自做 temporal reprojection，Image 再合成尺度参照、lens flare、letterbox 和调色。 | pass 预算、体积云缓存、地形/云重投影、尺度参照、从 demo 到课程案例的拆解方式。 |
+
+推荐学习顺序：
+
+1. 先看 `sin_wave` 或 `Terrian`，理解高度场求交和水面/地形排序。
+2. 再读 `Elevated`，学习 L/M/H 高度预算、飞行镜头和 motion blur 如何服务地形。
+3. 接着读 `Triangulated Heightfield Trick 2`，建立“高度场不一定要 raymarch，也可以按网格 traversal”的概念。
+4. 然后读 `Eroded Terrain Noise` 与 `Advanced Terrain Erosion Filter`，区分算法 heightmap、视觉侵蚀滤镜和完成景观。
+5. 再进入 `Dry Rocky Gorge`、`grass field with blades`、`Sphere FBM Terrain`，学习高度场不够用时如何转向 SDF、路径空间和显式近景几何。
+6. 最后读 `Himalayas`，把地形、云、重投影、合成和尺度参照看成完整自然场景管线。
+
+最容易混淆的边界：
+
+- `Sphere FBM Terrain` 视觉上像山地，但它不是每个 `xz` 一个高度的 heightmap，而是三维球体 SDF fBm；能表达凹洞、悬垂和遮挡，成本也高得多。
+- `Eroded Terrain Noise` 默认输出的是算法 heightmap，不是完整风景；它适合先教导数、坡向和沟壑生成，再进入渲染。
+- `Advanced Terrain Erosion Filter` 是视觉近似侵蚀滤镜，不是物理水力侵蚀模拟；学习重点是 gully/ridge 数据如何服务材质和调试。
+- `Dry Rocky Gorge` 不是开放世界地形，而是路径空间中的峡谷管道；先让 `path(z)=0` 看直峡谷，再恢复路径。
+- `grass field with blades` 不是草贴图，它把独立草叶 SDF、terrain guard 和 TAA 稳定化绑在一起，重点是近景植被几何和历史抗闪烁。
+- `Himalayas` 不适合当轻量地形模板；它是多 pass 自然场景组织案例，核心在 pass 职责、云缓存、重投影和合成。
+
 ## 簇 1：基础高度场地形与飞行
 
 | 字段 | 内容 |
