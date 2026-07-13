@@ -1,6 +1,6 @@
 # Shader 学习系统开发计划
 
-更新时间：2026-07-10
+更新时间：2026-07-13
 
 这份计划从 [阶段暂停与学习价值复盘](paused-progress-and-learning-value-review-2026-07-10.md) 落盘而来，用于指导后续长期开发。目标不是继续堆列表，而是把 1000 个 Shadertoy 案例整理成零基础学习者能进入、AI 能检索调用、前端能展示和改写的知识系统。
 
@@ -36,6 +36,14 @@
 - 哪些技术可以安全改写，哪些依赖特定素材、版权、帧历史或 demo 取舍。
 
 提交节奏按完整主题批次收口。批次内可以连续阅读、比较和落盘，不需要为几个模板段落频繁提交。
+
+长期产出的验收方式：
+
+- 教学手册能把一组 shader 的共同骨架、关键差异、代表案例、边界案例和练习路线讲清楚。
+- 技术簇能指导用户从最小例走到标准例，再读高质量参考和容易误解的边界例。
+- 单个 shader 深读补充能反向支撑手册判断，而不是孤立堆模板段落。
+- 前端和 AI 索引能把“我要学/改一个效果”的问题导向可读章节、代表 shader、源码和预览。
+- 每次提交对应一个完整教学主题，commit message 能看出本批次新增了什么学习价值。
 
 ## 阶段 1：补 GLSL 零基础前置课
 
@@ -90,11 +98,12 @@
 14. `05-systems/04-texture-media.md` -> `technical-clusters/texture-media.md`
 15. `05-systems/02-simulation-fluid-particles.md` -> `technical-clusters/simulation-fluid-particles.md`
 16. `05-systems/05-shader-app-game-ui.md` -> `technical-clusters/shader-app-game-ui.md`
-17. `06-composition/01-style-illustration.md` -> `technical-clusters/style-illustration.md`
-18. `06-composition/02-large-scene-organization.md` -> `technical-clusters/large-scene-organization.md`
-19. `06-composition/02-large-scene-organization.md` -> `technical-clusters/cinematic-cues-fixed-camera.md`
-20. `06-composition/03-performance-codegolf.md` -> `technical-clusters/performance-codegolf.md`
-21. `06-composition/04-remake-demoscene.md` -> `technical-clusters/remake-demoscene.md`
+17. `05-systems/05-shader-app-game-ui.md` 和 `06-composition/04-remake-demoscene.md` -> `technical-clusters/shader-engine-runtime.md`
+18. `06-composition/01-style-illustration.md` -> `technical-clusters/style-illustration.md`
+19. `06-composition/02-large-scene-organization.md` -> `technical-clusters/large-scene-organization.md`
+20. `06-composition/02-large-scene-organization.md` -> `technical-clusters/cinematic-cues-fixed-camera.md`
+21. `06-composition/03-performance-codegolf.md` -> `technical-clusters/performance-codegolf.md`
+22. `06-composition/04-remake-demoscene.md` -> `technical-clusters/remake-demoscene.md`
 
 ## 阶段 3：标签置信度分层
 
@@ -194,6 +203,6 @@
 
 1. 完成阶段 1 的 `00-glsl-primer`。
 2. 把 primer 入口接入教学手册、用户阅读入口和生成脚本。
-3. 继续细化二级技术簇和教学手册横向综合：shader 引擎工程、短码展开训练、媒体管线，以及已落盘技术簇内的案例对照。
+3. 继续细化二级技术簇和教学手册横向综合：短码展开训练、媒体管线，以及已落盘技术簇内的案例对照。
 4. 围绕当前技术簇补证据层深读段落；下一候选批次是 `3dGSWR` 批次。
 5. 继续前端学习视图二期：核心函数自动抽取、Pass 图可视化、章节内路线筛选。

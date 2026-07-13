@@ -1167,6 +1167,7 @@ function renderTeachingManualFiles(
     '| 纹理、Cubemap、视频、Volume 与外部媒体 | [打开](technical-clusters/texture-media.md) |',
     '| 流体、粒子、反应扩散与元胞自动机 | [打开](technical-clusters/simulation-fluid-particles.md) |',
     '| Shader 内应用、小游戏、GUI 与文字系统 | [打开](technical-clusters/shader-app-game-ui.md) |',
+    '| Shader 内引擎工程、状态纹理与运行时架构 | [打开](technical-clusters/shader-engine-runtime.md) |',
     '| 风格化插画、海报、笔触与非真实感渲染 | [打开](technical-clusters/style-illustration.md) |',
     '| 大型场景组织、材质 ID、模块化与镜头 | [打开](technical-clusters/large-scene-organization.md) |',
     '| CineShader、固定镜头与时间轴短片 | [打开](technical-clusters/cinematic-cues-fixed-camera.md) |',

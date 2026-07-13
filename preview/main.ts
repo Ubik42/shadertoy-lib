@@ -744,6 +744,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     keywords: ['systems.shader-app-game-ui', 'shader-app-game-ui', '应用', '小游戏', '游戏', 'GUI', 'UI', '界面', '控件', '按钮', '窗口', '文字', '字体', '文本', '调试', '状态机', '字符显存', '终端', 'shader app', 'mini game', 'game', 'gui', 'ui', 'button', 'control', 'window', 'font', 'text', 'text rendering', 'sdf font', 'bitmap font', 'hud', 'terminal', 'keyboard', 'mouse', 'state machine', 'buffer state', 'texel storage', 'cnn', 'hangman', 'battleships', 'doom', 'voxel game', 'color picker', 'vector graphics'],
   },
   {
+    label: 'Shader 引擎/状态运行时',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/shader-engine-runtime.md',
+    keywords: ['shader-engine-runtime', 'shader engine', 'runtime', '运行时', '引擎工程', '状态纹理', 'state texture', 'feedback state', 'texel storage', 'entity slot', 'GameState', 'update loop', 'buffer memory', 'pass dataflow', 'Doom', 'Quake', 'Voxel Game', 'BattleShips', 'Auto Tetris', 'Pixel Shader Dungeon', 'Marble Marcher', 'Commodore 64', 'Unreal Intro', 'sector', 'sidedef', 'brush', 'CSG', 'voxel chunk', 'DDA', 'bit-packed board', 'terminal VM', 'BASIC', 'lightmap', 'atlas', 'mipmap', 'HUD', 'console', 'scripted input', 'warm-up'],
+  },
+  {
     label: '风格化/插画/NPR',
     href: '/curation/knowledge/teaching-manual/technical-clusters/style-illustration.md',
     keywords: ['composition.style-illustration', 'style-illustration', '风格化', '插画', '海报', '笔触', '非真实感', '线稿', '纸雕', '剪纸', '水彩', '点描', '素描', '复古', '像素风', 'CRT', 'NPR', 'stylized', 'illustration', 'poster', 'brush', 'stroke', 'ink', 'watercolor', 'stipple', 'hatching', 'sketch', 'toon', 'cel shading', 'outline', 'halftone', 'paper cut', 'paper texture', 'synthwave', 'retro', 'pixel art', 'crt', 'vhs', 'palette', 'limited palette', 'composition'],

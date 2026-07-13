@@ -21,6 +21,7 @@
 | 纹理/Cubemap/视频/Volume/外部媒体 | [texture-media.md](texture-media.md) | [05-systems/04-texture-media.md](../05-systems/04-texture-media.md) |
 | 流体/粒子/反应扩散/元胞自动机 | [simulation-fluid-particles.md](simulation-fluid-particles.md) | [05-systems/02-simulation-fluid-particles.md](../05-systems/02-simulation-fluid-particles.md) |
 | Shader 应用/小游戏/GUI/文字系统 | [shader-app-game-ui.md](shader-app-game-ui.md) | [05-systems/05-shader-app-game-ui.md](../05-systems/05-shader-app-game-ui.md) |
+| Shader 内引擎工程/状态纹理/运行时架构 | [shader-engine-runtime.md](shader-engine-runtime.md) | [05-systems/05-shader-app-game-ui.md](../05-systems/05-shader-app-game-ui.md) |
 | 风格化插画/海报/NPR/笔触 | [style-illustration.md](style-illustration.md) | [06-composition/01-style-illustration.md](../06-composition/01-style-illustration.md) |
 | 大型场景/材质 ID/模块化/镜头 | [large-scene-organization.md](large-scene-organization.md) | [06-composition/02-large-scene-organization.md](../06-composition/02-large-scene-organization.md) |
 | CineShader/固定镜头/时间轴短片 | [cinematic-cues-fixed-camera.md](cinematic-cues-fixed-camera.md) | [06-composition/02-large-scene-organization.md](../06-composition/02-large-scene-organization.md) |
