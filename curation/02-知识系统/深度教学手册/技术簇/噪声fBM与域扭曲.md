@@ -6,6 +6,25 @@
 
 噪声不是一个视觉效果，而是一类程序信号。学习时不要只标注“用了 noise”，要追问：随机源是否稳定、噪声是否连续、octave 如何叠加、坐标是否被扭曲、最后被转成了颜色、法线、密度、位移还是状态。
 
+## 43 个条目的人工子路线
+
+噪声章节按“信号生成 -> 连续插值 -> 多尺度 -> 坐标扭曲 -> 语义映射”来学，避免把所有 noise 作品混成一类：
+
+| 子路线 | 先读 | 再读 | 判断标准 |
+|---|---|---|---|
+| Hash/RNG 质量与诊断 | `Hash without Sine`、`Hash Functions for GPU Rendering` | `noise distributions`、`A faster triangle noise` | 主体是随机函数、seed、低位质量、分布和跨平台稳定性。 |
+| Value/Gradient/Simplex 基础噪声 | `1D, 2D & 3D Value Noise`、`Noise - value - 2D` | `Noise - value - 3D`、`Noise - gradient - 2D`、`3d simplex noise`、`Noise - simplex - 2D`、`Noise Lab` | 重点是 lattice、floor/fract、插值、梯度点乘、skew simplex 和维度扩展。 |
+| fBM、ridged 与材质语义 | `Noise Lab`、`2D Clouds` | `Noise Holes`、`Rorschach test`、`Beautypi`、`Noise 3D Fly Through` | 同一噪声经过 octave、abs/ridge、阈值、量化、调色后变成云、纸层、虹膜或隐式几何。 |
+| Domain warp 与嵌套 fBM | `Warping - procedural 1`、`Warping - procedural 2` | `Base warp fBM`、`Warping - procedural 4`、`Noise animation - Lava`、`Noise animation - Electric`、`Noise animation - Flow` | 核心是用低频噪声改下一次采样坐标，而不是直接把噪声加到颜色。 |
+| Voronoi/Worley 基础与边界距离 | `Voronoi - basic`、`Voronoi - distances` | `Voronoise`、`Voronoi - smooth`、`Voronoi - metrics`、`Rounded Voronoi Borders` | 重点是 feature point、F1/F2、cell id、边界距离、metric 和 smooth-min。 |
+| Cellular/tiling/crack 材质 | `3D Cellular Tiling`、`Vorocracks marble` | `Spherical voronoi`、`Digital Brain`、`Blocks`、`Soap bubbles 2D` | Voronoi 输出被进一步转成裂纹、泡泡、cellular surface、wireframe 或材质通道。 |
+| 噪声导数、curl 与反馈流线 | `Visualizing Curl Noise`、`Noise Flow Lines` | `Swirly Thing`、`Dynamism`、`Gradient Flow` | 对噪声求梯度/curl 或写入反馈状态，看起来像流体但学习入口是向量场。 |
+| Tileable 3D 噪声和体积资产 | `Tileable Perlin-Worley 3D`、`Noise 3D Fly Through` | `3D Cellular Tiling`、`Noise Lab` | 噪声是给体积云、烟、3D 材质或 atlas 使用的中间资产，不是最终画面。 |
+| 噪声转图形设计语义 | `Noise Holes`、`Rorschach test` | `Gradient Flow`、`Beautypi`、`2D Clouds`、`Fractal Tiling` | 重点是 cutoff、mirror、polar、量化、mask、层级颜色和阴影如何把噪声变成可识别图案。 |
+| 噪声辅助 SDF/空间结构边界 | `Quasi Infinite Zoom Voronoi`、`Noise 3D Fly Through` | `3D Cellular Tiling`、`Voronoi - metrics` | 噪声/细胞场只是几何、隧道、体积或折叠空间的辅助信号，主分类要看最终学习问题。 |
+
+边界判断：hash 不是连续噪声；domain warp 必须改变采样坐标；Voronoi cell 边界不是最近点距离；curl noise/feedback 不等于真实流体；tileable 3D noise 是资产层，完整云还需要体积积分和光照。
+
 ## 噪声学习判别地图
 
 学习本簇时先不要问“有没有 noise”，而要判断噪声信号处于哪一层：随机基元、连续场、octave 叠加、坐标扭曲、距离细胞、体积资产、向量场/反馈，还是视觉语义映射。很多高阶 shader 都会同时出现这些词，但真正的学习入口通常只有一个。
