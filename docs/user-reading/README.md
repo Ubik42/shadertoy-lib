@@ -1,6 +1,6 @@
 # Shadertoy Lib 用户阅读入口
 
-更新时间：2026-07-10
+更新时间：2026-07-13
 
 这组文档只放“人应该怎么读、当前做到哪、下一步怎么打磨”。工程日志、机器索引和生成报告仍保留在原目录，避免打乱脚本和前端路径。
 
@@ -28,7 +28,7 @@
 - 完整可预览：914
 - 视觉可读但非完整能力预览：86
 - 已有前端展示建议：733
-- 已有学习拆解补充：394
+- 已有学习拆解补充：406
 
 ## 人类学习主入口
 
@@ -45,6 +45,7 @@
 ## AI 和前端入口
 
 - AI 索引：`curation/knowledge/generated/shader-index.jsonl`
+- AI 学习 chunk：`curation/knowledge/generated/ai-learning-chunks.jsonl`
 - 学习分类：`curation/knowledge/generated/shader-learning-map.json`
 - 树形分类：`curation/knowledge/generated/shader-taxonomy.json`
 - 教学手册 manifest：`curation/knowledge/generated/teaching-manual-manifest.json`

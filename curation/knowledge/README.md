@@ -20,6 +20,13 @@ npm run knowledge:build
         +--> topics/*.md                      # topic entry pages
         |
         v
+npm run knowledge:chunks
+        |
+        +--> generated/ai-learning-chunks.jsonl    # concept/case/comparison/risk chunks for AI/RAG
+        +--> generated/ai-learning-chunks-manifest.json
+        +--> ai-learning-chunks.md                 # human contract for chunk usage
+        |
+        v
 npm run taxonomy:build
         |
         +--> generated/shader-taxonomy.json   # per-shader Chinese tree classification
@@ -52,6 +59,8 @@ npm run learning:build
 - `generated/shader-subtitles.json`: Chinese subtitles for every shader in the local catalog.
 - `generated/preview-capabilities.json`: per-shader local preview capability matrix.
 - `generated/search-index.json`: weighted term index used by the local query command.
+- `generated/ai-learning-chunks.jsonl`: AI/RAG chunk layer split into concept, case, comparison and risk records.
+- `generated/ai-learning-chunks-manifest.json`: schema, source files and chunk counts for the chunk layer.
 - `generated/shader-taxonomy.json`: Chinese tree classification for main category and technique implementation, including runtime capability.
 - `generated/taxonomy-tree.json`: counted taxonomy nodes for front-end tree navigation.
 - `generated/shader-learning-map.jsonl`: one shader per line with learning stage, chapter, role, difficulty, and review status.
@@ -66,6 +75,7 @@ npm run learning:build
 - [Learning Map](learning-map.md): staged route from shader basics to multi-pass systems.
 - [Taxonomy Map](taxonomy-map.md): Chinese tree view for browsing the 1000 shader corpus.
 - [AI Context Pack](ai-context-pack.md): compact guide for agents/tools consuming this knowledge base.
+- [AI Learning Chunks](ai-learning-chunks.md): contract for concept/case/comparison/risk chunk retrieval.
 - `topics/*.md`: topic pages with recommended entries and direct links back to deep-dive Markdown.
 
 ## Refresh
@@ -74,6 +84,7 @@ Run this after adding or editing deep-generated shader notes:
 
 ```powershell
 npm run knowledge:build
+npm run knowledge:chunks
 npm run taxonomy:build
 npm run learning:build
 ```

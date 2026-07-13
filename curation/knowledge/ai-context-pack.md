@@ -5,10 +5,11 @@ Use this file as the compact operating guide for agents that need to retrieve sh
 ## Retrieval Contract
 
 1. Prefer `npm run knowledge:query` for ad-hoc lookup.
-2. Prefer `generated/shader-index.jsonl` for ingestion into a vector store or external RAG pipeline.
-3. Use `generated/shader-taxonomy.json` when the task needs tree navigation, main categories, technique filters or front-end filters.
-4. Treat `curation/deep-generated/shaders/*.md` as the human-authored source of truth.
-5. Use `render_sample` and `source_files` from each record when visual or code evidence is required.
+2. Prefer `generated/ai-learning-chunks.jsonl` when the task needs concept/case/comparison/risk retrieval rather than one-record-per-shader lookup.
+3. Prefer `generated/shader-index.jsonl` for simple one shader per line ingestion.
+4. Use `generated/shader-taxonomy.json` when the task needs tree navigation, main categories, technique filters or front-end filters.
+5. Treat `curation/deep-generated/shaders/*.md` as the human-authored source of truth.
+6. Use `render_sample` and `source_files` from each record when visual or code evidence is required.
 
 ## Record Fields
 
@@ -28,12 +29,19 @@ Use this file as the compact operating guide for agents that need to retrieve sh
 - `generated/taxonomy-tree.json`: flattened tree nodes with visual/all-path counts, suitable for front-end navigation.
 - `taxonomy-map.md`: human-readable Chinese classification map with representative samples.
 
+## AI Chunk Files
+
+- `generated/ai-learning-chunks.jsonl`: concept, case, comparison and risk chunks for RAG/agent retrieval.
+- `generated/ai-learning-chunks-manifest.json`: chunk counts and source contract.
+- `ai-learning-chunks.md`: human-readable usage guide for the chunk layer.
+
 ## Commands
 
 ```powershell
 npm run knowledge:query -- --q="transparent refraction" --limit=8
 npm run knowledge:query -- --topic=multi-pass-feedback --limit=12
 npm run knowledge:query -- --id=XtyGWD --json
+npm run knowledge:chunks
 npm run taxonomy:build
 ```
 
