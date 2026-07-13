@@ -77,6 +77,7 @@
             { "id": "liquid-slime-gel", "label": "液体_黏液_凝胶" },
             { "id": "fabric-cloth", "label": "布料_织物_软体" },
             { "id": "mechanical-device", "label": "机械_装置_显示设备" },
+            { "id": "cables-tubes", "label": "线缆_管束" },
             { "id": "geometric-sculpture", "label": "几何体_抽象雕塑" },
             { "id": "props-still-life", "label": "道具_静物_器物" },
             { "id": "architecture-city-interior", "label": "建筑_城市_室内" }
@@ -87,6 +88,7 @@
           "label": "生物与角色",
           "children": [
             { "id": "human-face", "label": "人物_人脸" },
+            { "id": "eye-iris", "label": "眼睛_虹膜" },
             { "id": "creature-animal", "label": "动物_怪物" },
             { "id": "cell-biological", "label": "细胞_血管_有机结构" },
             { "id": "skeleton-motion", "label": "骨骼_动作_程序角色" }
@@ -99,6 +101,10 @@
             { "id": "fractal", "label": "分形" },
             { "id": "kaleidoscope-mirror", "label": "万花筒_镜像" },
             { "id": "tiling-voronoi", "label": "平铺_Truchet_Voronoi" },
+            { "id": "spherical-geodesic", "label": "球面_测地线铺砖" },
+            { "id": "gradient-field", "label": "渐变_调色场" },
+            { "id": "particle-sprites", "label": "粒子_气泡_精灵" },
+            { "id": "grid-rhythm", "label": "网格_节拍图案" },
             { "id": "geometry-array", "label": "几何阵列" },
             { "id": "topology-4d", "label": "拓扑_高维几何" },
             { "id": "flow-field-lines", "label": "流线_场线" },
@@ -127,6 +133,7 @@
             { "id": "icon-interface", "label": "图标_界面" },
             { "id": "game", "label": "小游戏" },
             { "id": "interaction-demo", "label": "交互演示" },
+            { "id": "perception-experiment", "label": "视觉感知实验" },
             { "id": "tutorial-reference", "label": "教程_技法图鉴" }
           ]
         }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:18:16.965Z",
+  "generated_at": "2026-07-13T11:24:31.783Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
   "total": 1000,
@@ -8,14 +8,18 @@
     "primary_visual": {
       "visual": 1000,
       "visual.abstract-pattern": 117,
-      "visual.abstract-pattern.flow-field-lines": 13,
+      "visual.abstract-pattern.flow-field-lines": 14,
       "visual.abstract-pattern.fractal": 28,
-      "visual.abstract-pattern.geometry-array": 23,
+      "visual.abstract-pattern.geometry-array": 19,
       "visual.abstract-pattern.glow-neon-abstract": 9,
+      "visual.abstract-pattern.gradient-field": 1,
+      "visual.abstract-pattern.grid-rhythm": 1,
       "visual.abstract-pattern.kaleidoscope-mirror": 2,
-      "visual.abstract-pattern.noise-texture": 13,
+      "visual.abstract-pattern.noise-texture": 12,
+      "visual.abstract-pattern.particle-sprites": 2,
       "visual.abstract-pattern.simulation-field": 12,
-      "visual.abstract-pattern.tiling-voronoi": 12,
+      "visual.abstract-pattern.spherical-geodesic": 1,
+      "visual.abstract-pattern.tiling-voronoi": 11,
       "visual.abstract-pattern.topology-4d": 5,
       "visual.cosmic-sci-fi": 143,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
@@ -24,8 +28,9 @@
       "visual.cosmic-sci-fi.planet-moon": 30,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 8,
-      "visual.material-object": 236,
+      "visual.material-object": 238,
       "visual.material-object.architecture-city-interior": 53,
+      "visual.material-object.cables-tubes": 3,
       "visual.material-object.fabric-cloth": 6,
       "visual.material-object.geometric-sculpture": 1,
       "visual.material-object.glass-crystal-gem": 39,
@@ -33,8 +38,8 @@
       "visual.material-object.mechanical-device": 54,
       "visual.material-object.metal-pbr": 26,
       "visual.material-object.props-still-life": 1,
-      "visual.material-object.wax-skin-sss": 18,
-      "visual.nature": 185,
+      "visual.material-object.wax-skin-sss": 17,
+      "visual.nature": 184,
       "visual.nature.fire-smoke": 7,
       "visual.nature.sky-atmosphere": 50,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
@@ -48,20 +53,21 @@
       "visual.nature.vegetation": 7,
       "visual.nature.vegetation.grass": 4,
       "visual.nature.vegetation.plants-flowers": 3,
-      "visual.nature.water": 47,
+      "visual.nature.water": 46,
       "visual.nature.water.caustics": 1,
       "visual.nature.water.ocean-sea": 38,
       "visual.nature.water.rain-droplets": 2,
-      "visual.nature.water.river-lake": 5,
+      "visual.nature.water.river-lake": 4,
       "visual.nature.water.underwater": 1,
       "visual.organic-character": 88,
-      "visual.organic-character.cell-biological": 56,
-      "visual.organic-character.creature-animal": 19,
+      "visual.organic-character.cell-biological": 55,
+      "visual.organic-character.creature-animal": 18,
+      "visual.organic-character.eye-iris": 2,
       "visual.organic-character.human-face": 6,
       "visual.organic-character.skeleton-motion": 7,
-      "visual.postprocess-media": 68,
+      "visual.postprocess-media": 67,
       "visual.postprocess-media.bloom-glow": 6,
-      "visual.postprocess-media.blur-dof-bokeh": 17,
+      "visual.postprocess-media.blur-dof-bokeh": 16,
       "visual.postprocess-media.color-tonemapping": 2,
       "visual.postprocess-media.crt-vhs-glitch": 2,
       "visual.postprocess-media.pixel-ascii-lofi": 1,
@@ -69,8 +75,9 @@
       "visual.ui-game-education": 163,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 36,
-      "visual.ui-game-education.icon-interface": 7,
+      "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 7,
+      "visual.ui-game-education.perception-experiment": 1,
       "visual.ui-game-education.tutorial-reference": 95
     },
     "all_paths": {
@@ -132,14 +139,18 @@
       "technique.state-simulation.temporal-accumulation": 115,
       "visual": 1000,
       "visual.abstract-pattern": 117,
-      "visual.abstract-pattern.flow-field-lines": 13,
+      "visual.abstract-pattern.flow-field-lines": 14,
       "visual.abstract-pattern.fractal": 28,
-      "visual.abstract-pattern.geometry-array": 23,
+      "visual.abstract-pattern.geometry-array": 19,
       "visual.abstract-pattern.glow-neon-abstract": 9,
+      "visual.abstract-pattern.gradient-field": 1,
+      "visual.abstract-pattern.grid-rhythm": 1,
       "visual.abstract-pattern.kaleidoscope-mirror": 2,
-      "visual.abstract-pattern.noise-texture": 13,
+      "visual.abstract-pattern.noise-texture": 12,
+      "visual.abstract-pattern.particle-sprites": 2,
       "visual.abstract-pattern.simulation-field": 12,
-      "visual.abstract-pattern.tiling-voronoi": 12,
+      "visual.abstract-pattern.spherical-geodesic": 1,
+      "visual.abstract-pattern.tiling-voronoi": 11,
       "visual.abstract-pattern.topology-4d": 5,
       "visual.cosmic-sci-fi": 143,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
@@ -148,8 +159,9 @@
       "visual.cosmic-sci-fi.planet-moon": 30,
       "visual.cosmic-sci-fi.spacecraft-structure": 8,
       "visual.cosmic-sci-fi.stars-galaxy": 8,
-      "visual.material-object": 236,
+      "visual.material-object": 238,
       "visual.material-object.architecture-city-interior": 53,
+      "visual.material-object.cables-tubes": 3,
       "visual.material-object.fabric-cloth": 6,
       "visual.material-object.geometric-sculpture": 1,
       "visual.material-object.glass-crystal-gem": 39,
@@ -157,8 +169,8 @@
       "visual.material-object.mechanical-device": 54,
       "visual.material-object.metal-pbr": 26,
       "visual.material-object.props-still-life": 1,
-      "visual.material-object.wax-skin-sss": 18,
-      "visual.nature": 185,
+      "visual.material-object.wax-skin-sss": 17,
+      "visual.nature": 184,
       "visual.nature.fire-smoke": 7,
       "visual.nature.sky-atmosphere": 50,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
@@ -172,20 +184,21 @@
       "visual.nature.vegetation": 7,
       "visual.nature.vegetation.grass": 4,
       "visual.nature.vegetation.plants-flowers": 3,
-      "visual.nature.water": 47,
+      "visual.nature.water": 46,
       "visual.nature.water.caustics": 1,
       "visual.nature.water.ocean-sea": 38,
       "visual.nature.water.rain-droplets": 2,
-      "visual.nature.water.river-lake": 5,
+      "visual.nature.water.river-lake": 4,
       "visual.nature.water.underwater": 1,
       "visual.organic-character": 88,
-      "visual.organic-character.cell-biological": 56,
-      "visual.organic-character.creature-animal": 19,
+      "visual.organic-character.cell-biological": 55,
+      "visual.organic-character.creature-animal": 18,
+      "visual.organic-character.eye-iris": 2,
       "visual.organic-character.human-face": 6,
       "visual.organic-character.skeleton-motion": 7,
-      "visual.postprocess-media": 68,
+      "visual.postprocess-media": 67,
       "visual.postprocess-media.bloom-glow": 6,
-      "visual.postprocess-media.blur-dof-bokeh": 17,
+      "visual.postprocess-media.blur-dof-bokeh": 16,
       "visual.postprocess-media.color-tonemapping": 2,
       "visual.postprocess-media.crt-vhs-glitch": 2,
       "visual.postprocess-media.pixel-ascii-lofi": 1,
@@ -193,8 +206,9 @@
       "visual.ui-game-education": 163,
       "visual.ui-game-education.font-text": 18,
       "visual.ui-game-education.game": 36,
-      "visual.ui-game-education.icon-interface": 7,
+      "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 7,
+      "visual.ui-game-education.perception-experiment": 1,
       "visual.ui-game-education.tutorial-reference": 95
     }
   },
@@ -580,10 +594,11 @@
         "technique.runtime.complete-preview",
         "visual.abstract-pattern.kaleidoscope-mirror"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 142,
         "matched_terms": [
+          "Creation by Silexars|极简 demoscene 风格的抽象光学|中心彩虹环|镜像光斑|RGB 色散|demoscene optical symmetry",
           "万花筒|镜像|kaleidoscope|mirror|symmetry",
           "RGB shift|chromatic|色散|色差",
           "topic:postprocessing",
@@ -6002,8 +6017,8 @@
       "sequence": 64,
       "source_url": "https://www.shadertoy.com/view/llVXRd",
       "document_path": "curation/01-深读源文档/逐篇分析/llVXRd-Geodesic_tiling.md",
-      "primary_visual_path": "visual.abstract-pattern.tiling-voronoi",
-      "primary_visual_label_path": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "primary_visual_path": "visual.abstract-pattern.spherical-geodesic",
+      "primary_visual_label_path": "主分类/抽象与图案/球面_测地线铺砖",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -6033,13 +6048,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.abstract-pattern.tiling-voronoi"
+        "visual.abstract-pattern.spherical-geodesic"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 124,
         "matched_terms": [
-          "平铺|truchet|voronoi|tiling|tiles|cellular|hex",
+          "Geodesic tiling|基于二十面体折叠的球面测地线铺砖|球面测地线铺砖|二十面体对称域折叠|geodesic sphere tiling|icosahedron folding sphere",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -10388,8 +10403,8 @@
       "sequence": 111,
       "source_url": "https://www.shadertoy.com/view/4dl3zn",
       "document_path": "curation/01-深读源文档/逐篇分析/4dl3zn-Bubbles.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.abstract-pattern.particle-sprites",
+      "primary_visual_label_path": "主分类/抽象与图案/粒子_气泡_精灵",
       "secondary_paths": [
         "technique.procedural-signal.hash-random",
         "technique.rendering-material.reflection-refraction-fresnel",
@@ -10407,13 +10422,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.state-simulation.particles",
-        "visual.abstract-pattern.geometry-array"
+        "visual.abstract-pattern.particle-sprites"
       ],
-      "confidence": 0.45,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 124,
         "matched_terms": [
-          "fallback:default-visual",
+          "^Bubbles|^Soap bubbles 2D|极简二维气泡动画|无状态 2D 程序粒子|彩色半透明圆形气泡|bubble particles|2D bubble sprites|stateless bubble particles",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "particle|particles|粒子",
@@ -13161,8 +13176,8 @@
       "sequence": 141,
       "source_url": "https://www.shadertoy.com/view/DtXfDr",
       "document_path": "curation/01-深读源文档/逐篇分析/DtXfDr-Discoteq_2.md",
-      "primary_visual_path": "visual.postprocess-media.blur-dof-bokeh",
-      "primary_visual_label_path": "主分类/图像后处理/模糊_景深_散景",
+      "primary_visual_path": "visual.abstract-pattern.flow-field-lines",
+      "primary_visual_label_path": "主分类/抽象与图案/流线_场线",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.postprocess.bloom-glow",
@@ -13177,13 +13192,13 @@
         "technique.geometry.curve-segment",
         "technique.postprocess.bloom-glow",
         "technique.runtime.complete-preview",
-        "visual.postprocess-media.blur-dof-bokeh"
+        "visual.abstract-pattern.flow-field-lines"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 124,
         "matched_terms": [
-          "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
+          "Discoteq 2|极简发光线条 shader|smoothstep 发光曲线|舞池灯光轨迹|minimal smoothstep glow curve",
           "bloom|glow|辉光|光晕",
           "topic:postprocessing",
           "segment|bezier|curve|line distance|线段距离|曲线"
@@ -16529,8 +16544,8 @@
       "sequence": 179,
       "source_url": "https://www.shadertoy.com/view/4dsXzM",
       "document_path": "curation/01-深读源文档/逐篇分析/4dsXzM-Fovea_detector.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.ui-game-education.perception-experiment",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/视觉感知实验",
       "secondary_paths": [
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
@@ -16548,13 +16563,13 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.subsurface-scattering",
         "technique.runtime.complete-preview",
-        "visual.abstract-pattern.geometry-array"
+        "visual.ui-game-education.perception-experiment"
       ],
-      "confidence": 0.45,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 124,
         "matched_terms": [
-          "fallback:default-visual",
+          "Fovea detector|中央凹视觉范围|视觉感知实验|fovea detector|rotating-cross-field|perception test|peripheral vision",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "noise|simplex|perlin|value noise|噪声",
@@ -23048,10 +23063,11 @@
         "technique.runtime.complete-preview",
         "visual.cosmic-sci-fi.stars-galaxy"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 148,
         "matched_terms": [
+          "Cosmic [256 Chars]|256 字符级别的彩色宇宙轨道|彩色宇宙轨道盘|code-golf orbital disc|orbital arcs",
           "星空|星系|银河|starfield|stars|galax|cosmic",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
@@ -28021,8 +28037,8 @@
       "sequence": 307,
       "source_url": "https://www.shadertoy.com/view/MsKBDG",
       "document_path": "curation/01-深读源文档/逐篇分析/MsKBDG-_SH18_The_Eye.md",
-      "primary_visual_path": "visual.material-object.wax-skin-sss",
-      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "primary_visual_path": "visual.organic-character.eye-iris",
+      "primary_visual_label_path": "主分类/生物与角色/眼睛_虹膜",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -28067,13 +28083,13 @@
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.wax-skin-sss"
+        "visual.organic-character.eye-iris"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 118,
         "matched_terms": [
-          "蜡质|皮肤|次表面|skin|wax",
+          "[SH18] The Eye|程序化眼部特写|procedural eye close-up|eye close-up shader",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -33077,8 +33093,8 @@
       "sequence": 364,
       "source_url": "https://www.shadertoy.com/view/XsBfRW",
       "document_path": "curation/01-深读源文档/逐篇分析/XsBfRW-Pretty_Hip.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.abstract-pattern.grid-rhythm",
+      "primary_visual_label_path": "主分类/抽象与图案/网格_节拍图案",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.procedural-signal.noise",
@@ -33093,13 +33109,13 @@
         "technique.geometry.sdf-raymarching",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
-        "visual.abstract-pattern.geometry-array"
+        "visual.abstract-pattern.grid-rhythm"
       ],
-      "confidence": 0.65,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 14,
+        "visual_score": 124,
         "matched_terms": [
-          "几何阵列|几何|geometry|lattice|grid|array|polyhedron|primitive",
+          "Pretty Hip|极简 2D 菱形方格动效|菱形方格|网格节拍图案|rotated cell distance|fract grid rhythm|minimal 2D grid rhythm",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "noise|simplex|perlin|value noise|噪声"
@@ -36064,8 +36080,8 @@
       "sequence": 399,
       "source_url": "https://www.shadertoy.com/view/Ws2cDD",
       "document_path": "curation/01-深读源文档/逐篇分析/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md",
-      "primary_visual_path": "visual.nature.water.river-lake",
-      "primary_visual_label_path": "主分类/自然与环境/水体/河流_湖泊",
+      "primary_visual_path": "visual.material-object.cables-tubes",
+      "primary_visual_label_path": "主分类/材质与物体/线缆_管束",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -36110,13 +36126,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.multi-pass",
-        "visual.nature.water.river-lake"
+        "visual.material-object.cables-tubes"
       ],
-      "confidence": 0.85,
+      "confidence": 0.94,
       "evidence": {
-        "visual_score": 28,
+        "visual_score": 34,
         "matched_terms": [
-          "河流|湖泊|湖水|river|lake|stream",
+          "线缆|管束|电缆|cables|tube bundle",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -53735,8 +53751,8 @@
       "sequence": 603,
       "source_url": "https://www.shadertoy.com/view/MfVfz3",
       "document_path": "curation/01-深读源文档/逐篇分析/MfVfz3-_-_Tunnel_Cable.md",
-      "primary_visual_path": "visual.organic-character.creature-animal",
-      "primary_visual_label_path": "主分类/生物与角色/动物_怪物",
+      "primary_visual_path": "visual.material-object.cables-tubes",
+      "primary_visual_label_path": "主分类/材质与物体/线缆_管束",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.procedural-signal.hash-random",
@@ -53757,13 +53773,13 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
-        "visual.organic-character.creature-animal"
+        "visual.material-object.cables-tubes"
       ],
-      "confidence": 0.82,
+      "confidence": 0.94,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 34,
         "matched_terms": [
-          "动物|怪物|生物角色|猫|蜗牛|creature|animal|dragon|fish|rabbit|fox|kitty|kitties|furball|snail|monster|insect",
+          "线缆|管束|电缆|cables|tube bundle",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -65799,8 +65815,8 @@
       "sequence": 734,
       "source_url": "https://www.shadertoy.com/view/llsSDf",
       "document_path": "curation/01-深读源文档/逐篇分析/llsSDf-Soap_bubbles_2D.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.abstract-pattern.particle-sprites",
+      "primary_visual_label_path": "主分类/抽象与图案/粒子_气泡_精灵",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.sound-pass",
@@ -65833,13 +65849,13 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.state-simulation.fluid",
-        "visual.organic-character.cell-biological"
+        "visual.abstract-pattern.particle-sprites"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 124,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "^Bubbles|^Soap bubbles 2D|极简二维气泡动画|无状态 2D 程序粒子|彩色半透明圆形气泡|bubble particles|2D bubble sprites|stateless bubble particles",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -83600,8 +83616,8 @@
       "sequence": 927,
       "source_url": "https://www.shadertoy.com/view/lsfGRr",
       "document_path": "curation/01-深读源文档/逐篇分析/lsfGRr-Beautypi.md",
-      "primary_visual_path": "visual.abstract-pattern.noise-texture",
-      "primary_visual_label_path": "主分类/抽象与图案/噪声纹理",
+      "primary_visual_path": "visual.organic-character.eye-iris",
+      "primary_visual_label_path": "主分类/生物与角色/眼睛_虹膜",
       "secondary_paths": [
         "technique.postprocess.chromatic-rgb-shift",
         "technique.procedural-signal.fbm",
@@ -83634,13 +83650,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.abstract-pattern.noise-texture"
+        "visual.organic-character.eye-iris"
       ],
-      "confidence": 0.68,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 16,
+        "visual_score": 124,
         "matched_terms": [
-          "噪声纹理|程序纹理|noise texture|procedural texture|fbm|domain warp",
+          "Beautypi|程序化虹膜|2D procedural iris|procedural iris shader|极坐标虹膜|虹膜 logo|iris layering",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -84624,8 +84640,8 @@
       "sequence": 938,
       "source_url": "https://www.shadertoy.com/view/lX2GDR",
       "document_path": "curation/01-深读源文档/逐篇分析/lX2GDR-Glossy_Gradients.md",
-      "primary_visual_path": "visual.ui-game-education.icon-interface",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/图标_界面",
+      "primary_visual_path": "visual.abstract-pattern.gradient-field",
+      "primary_visual_label_path": "主分类/抽象与图案/渐变_调色场",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.postprocess.tonemapping",
@@ -84655,13 +84671,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
-        "visual.ui-game-education.icon-interface"
+        "visual.abstract-pattern.gradient-field"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 124,
         "matched_terms": [
-          "图标|界面|UI|GUI|interface|menu|button|picker",
+          "Glossy Gradients|极简迭代余弦渐变|公式渐变|余弦调色背景|procedural gradient field|iterative cosine glossy gradient",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -88979,8 +88995,8 @@
       "sequence": 984,
       "source_url": "https://www.shadertoy.com/view/wlKXWc",
       "document_path": "curation/01-深读源文档/逐篇分析/wlKXWc-cables2.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.material-object.cables-tubes",
+      "primary_visual_label_path": "主分类/材质与物体/线缆_管束",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -89004,13 +89020,14 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.abstract-pattern.geometry-array"
+        "visual.material-object.cables-tubes"
       ],
-      "confidence": 0.45,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 158,
         "matched_terms": [
-          "fallback:default-visual",
+          "cables2|极坐标多股线束|多股电缆|多管线束|polar cable bundle|cable bundle|many-tube minimum distance",
+          "线缆|管束|电缆|cables|tube bundle",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",

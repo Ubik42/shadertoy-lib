@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:18:30.768Z",
+  "generated_at": "2026-07-13T11:24:35.994Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -10,7 +10,7 @@
   "total": 1000,
   "issue_counts": {
     "thin-manual-reason": 46,
-    "low-visual-confidence": 31,
+    "low-visual-confidence": 21,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74
@@ -86,19 +86,12 @@
       "primary_chapter": "composition.performance-codegolf",
       "primary_chapter_title": "性能、压缩表达、Code Golf 与 Demoscene 技巧",
       "visual_category": "主分类/抽象与图案/万花筒_镜像",
-      "visual_confidence": 0.71,
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "case-study",
       "priority": 68,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 6,
@@ -1239,19 +1232,13 @@
       "name": "Geodesic tiling",
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/抽象与图案/球面_测地线铺砖",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "advanced",
       "priority": 84,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        },
         {
           "code": "thin-manual-reason",
           "severity": "P3",
@@ -2039,20 +2026,13 @@
       "name": "Bubbles",
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_category": "主分类/抽象与图案/粒子_气泡_精灵",
+      "visual_confidence": 0.95,
       "difficulty": 1,
       "role": "tutorial",
       "priority": 84,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 112,
@@ -2532,20 +2512,13 @@
       "name": "Discoteq 2",
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
-      "visual_confidence": 0.74,
+      "visual_category": "主分类/抽象与图案/流线_场线",
+      "visual_confidence": 0.95,
       "difficulty": 1,
       "role": "tutorial",
       "priority": 85,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.74，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 142,
@@ -3138,20 +3111,13 @@
       "name": "Fovea detector",
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_category": "主分类/UI_游戏_教学/视觉感知实验",
+      "visual_confidence": 0.95,
       "difficulty": 1,
       "role": "case-study",
       "priority": 83,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 180,
@@ -4320,19 +4286,12 @@
       "primary_chapter": "composition.performance-codegolf",
       "primary_chapter_title": "性能、压缩表达、Code Golf 与 Demoscene 技巧",
       "visual_category": "主分类/宇宙与科幻/星空_星系",
-      "visual_confidence": 0.79,
+      "visual_confidence": 0.95,
       "difficulty": 1,
       "role": "case-study",
       "priority": 84,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.79，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 253,
@@ -5204,8 +5163,8 @@
       "name": "[SH18] The Eye",
       "primary_chapter": "material.reflection-refraction-fresnel",
       "primary_chapter_title": "反射、折射、Fresnel 与玻璃/水/晶体",
-      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
-      "visual_confidence": 0.88,
+      "visual_category": "主分类/生物与角色/眼睛_虹膜",
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "capstone",
       "priority": 94,
@@ -6070,20 +6029,13 @@
       "name": "Pretty Hip",
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.65,
+      "visual_category": "主分类/抽象与图案/网格_节拍图案",
+      "visual_confidence": 0.95,
       "difficulty": 1,
       "role": "case-study",
       "priority": 84,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.65，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 365,
@@ -6629,8 +6581,8 @@
       "name": "[4k] Sync Cord - Revision 2020",
       "primary_chapter": "composition.performance-codegolf",
       "primary_chapter_title": "性能、压缩表达、Code Golf 与 Demoscene 技巧",
-      "visual_category": "主分类/自然与环境/水体/河流_湖泊",
-      "visual_confidence": 0.85,
+      "visual_category": "主分类/材质与物体/线缆_管束",
+      "visual_confidence": 0.94,
       "difficulty": 5,
       "role": "capstone",
       "priority": 90,
@@ -9854,8 +9806,8 @@
       "name": "大龙猫 - Tunnel Cable",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/生物与角色/动物_怪物",
-      "visual_confidence": 0.82,
+      "visual_category": "主分类/材质与物体/线缆_管束",
+      "visual_confidence": 0.94,
       "difficulty": 3,
       "role": "core",
       "priority": 88,
@@ -11973,7 +11925,7 @@
       "name": "Soap bubbles 2D",
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/抽象与图案/粒子_气泡_精灵",
       "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
@@ -15026,20 +14978,13 @@
       "name": "Beautypi",
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "visual_category": "主分类/抽象与图案/噪声纹理",
-      "visual_confidence": 0.68,
+      "visual_category": "主分类/生物与角色/眼睛_虹膜",
+      "visual_confidence": 0.95,
       "difficulty": 1,
       "role": "case-study",
       "priority": 84,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.68，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 928,
@@ -15207,20 +15152,13 @@
       "name": "Glossy Gradients",
       "primary_chapter": "foundation.coordinates-color",
       "primary_chapter_title": "坐标系统、时间驱动与调色",
-      "visual_category": "主分类/UI_游戏_教学/图标_界面",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/抽象与图案/渐变_调色场",
+      "visual_confidence": 0.95,
       "difficulty": 1,
       "role": "case-study",
       "priority": 82,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 939,
@@ -15960,20 +15898,13 @@
       "name": "cables2",
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
-      "visual_category": "主分类/抽象与图案/几何阵列",
-      "visual_confidence": 0.45,
+      "visual_category": "主分类/材质与物体/线缆_管束",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "case-study",
       "priority": 85,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P3",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.45，需要结合截图和深读文档确认。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 985,
