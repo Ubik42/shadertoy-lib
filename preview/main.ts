@@ -749,6 +749,11 @@ const technicalClusterLinks: TechnicalClusterLink[] = [
     keywords: ['composition.large-scene-organization', 'large-scene-organization', '大型场景', '场景组织', '材质 ID', '材质id', '对象 ID', '模块化', '镜头', '相机', '调试层', 'pass budget', 'scene graph', 'material id', 'object id', 'module function', 'camera path', 'shot table', 'debug layer', 'module graph', 'bounding box', 'bitmask', 'dda', 'proxy', 'reprojection', 'dof', 'motion blur', 'city', 'road', 'vehicle', 'short film', 'timeline', 'portal', 'non-euclidean', 'planet', 'flight simulator', 'vr', 'diorama', 'character', 'large sdf', 'mach 1', 'rainforest', 'shuto highway', 'wonderland', 'space glider'],
   },
   {
+    label: '性能/短代码/Demoscene',
+    href: '/curation/knowledge/teaching-manual/technical-clusters/performance-codegolf.md',
+    keywords: ['composition.performance-codegolf', 'performance-codegolf', '性能', '短代码', '压缩表达', 'Code Golf', 'Demoscene', '4K intro', 'PC4k', 'executable graphics', 'live coding', 'loop budget', 'cheap approximation', 'macro', 'minified', 'golfed', 'timeline', 'beat', 'section', 'scene table', 'bitmask', 'BPM', 'StartOffset', 'sample count', 'tanh tone map', 'distance reciprocal', 'singularity', 'phosphor', 'nox', 'fantasy escape', 'mountainbytes', 'sync cord', 'ashlar', 'primitive portrait'],
+  },
+  {
     label: 'Hash/噪声/fBM',
     href: '/curation/knowledge/teaching-manual/technical-clusters/noise-fbm-domain-warp.md',
     keywords: ['foundation.hash-random-noise', 'hash-random-noise', 'hash', '随机', '噪声', 'fbm', '域扭曲', 'voronoi', 'worley', 'cellular', 'noise', 'random', 'domain warping', 'perlin', 'simplex'],
