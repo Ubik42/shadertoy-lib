@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:30:54.973Z",
+  "generated_at": "2026-07-13T11:35:11.812Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
   "node_count": 138,
   "counts": {
@@ -25,14 +25,14 @@
       "visual.abstract-pattern.spherical-geodesic": 1,
       "visual.abstract-pattern.tiling-voronoi": 10,
       "visual.abstract-pattern.topology-4d": 5,
-      "visual.cosmic-sci-fi": 143,
+      "visual.cosmic-sci-fi": 142,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
       "visual.cosmic-sci-fi.energy-laser-plasma": 84,
       "visual.cosmic-sci-fi.nebula": 11,
       "visual.cosmic-sci-fi.planet-moon": 30,
-      "visual.cosmic-sci-fi.spacecraft-structure": 8,
+      "visual.cosmic-sci-fi.spacecraft-structure": 7,
       "visual.cosmic-sci-fi.stars-galaxy": 7,
-      "visual.material-object": 239,
+      "visual.material-object": 238,
       "visual.material-object.architecture-city-interior": 53,
       "visual.material-object.cables-tubes": 3,
       "visual.material-object.fabric-cloth": 6,
@@ -42,21 +42,22 @@
       "visual.material-object.mechanical-device": 54,
       "visual.material-object.metal-pbr": 26,
       "visual.material-object.props-still-life": 1,
-      "visual.material-object.wax-skin-sss": 17,
-      "visual.nature": 182,
+      "visual.material-object.wax-skin-sss": 16,
+      "visual.nature": 184,
       "visual.nature.fire-smoke": 7,
-      "visual.nature.sky-atmosphere": 48,
-      "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
-      "visual.nature.sky-atmosphere.aurora": 1,
+      "visual.nature.sky-atmosphere": 49,
+      "visual.nature.sky-atmosphere.atmospheric-scattering": 14,
+      "visual.nature.sky-atmosphere.aurora": 3,
       "visual.nature.sky-atmosphere.cloud-sea": 23,
       "visual.nature.sky-atmosphere.fog-mist": 8,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 74,
-      "visual.nature.terrain.cave-rock-wall": 7,
-      "visual.nature.terrain.mountain-canyon": 57,
-      "visual.nature.terrain.snow-ice": 10,
-      "visual.nature.vegetation": 7,
-      "visual.nature.vegetation.forest": 1,
+      "visual.nature.terrain": 73,
+      "visual.nature.terrain.cave-rock-wall": 6,
+      "visual.nature.terrain.desert-wasteland": 5,
+      "visual.nature.terrain.mountain-canyon": 53,
+      "visual.nature.terrain.snow-ice": 9,
+      "visual.nature.vegetation": 9,
+      "visual.nature.vegetation.forest": 3,
       "visual.nature.vegetation.grass": 4,
       "visual.nature.vegetation.plants-flowers": 2,
       "visual.nature.water": 46,
@@ -65,23 +66,23 @@
       "visual.nature.water.rain-droplets": 2,
       "visual.nature.water.river-lake": 4,
       "visual.nature.water.underwater": 1,
-      "visual.organic-character": 89,
+      "visual.organic-character": 92,
       "visual.organic-character.cell-biological": 56,
-      "visual.organic-character.creature-animal": 18,
+      "visual.organic-character.creature-animal": 19,
       "visual.organic-character.eye-iris": 2,
-      "visual.organic-character.human-face": 6,
+      "visual.organic-character.human-face": 8,
       "visual.organic-character.skeleton-motion": 7,
-      "visual.postprocess-media": 63,
+      "visual.postprocess-media": 62,
       "visual.postprocess-media.bloom-glow": 4,
       "visual.postprocess-media.blur-dof-bokeh": 16,
       "visual.postprocess-media.crt-vhs-glitch": 2,
       "visual.postprocess-media.pixel-ascii-lofi": 1,
-      "visual.postprocess-media.watercolor-sketch-stylization": 40,
-      "visual.ui-game-education": 162,
+      "visual.postprocess-media.watercolor-sketch-stylization": 39,
+      "visual.ui-game-education": 160,
       "visual.ui-game-education.font-text": 18,
-      "visual.ui-game-education.game": 36,
+      "visual.ui-game-education.game": 35,
       "visual.ui-game-education.icon-interface": 6,
-      "visual.ui-game-education.interaction-demo": 6,
+      "visual.ui-game-education.interaction-demo": 5,
       "visual.ui-game-education.perception-experiment": 1,
       "visual.ui-game-education.tutorial-reference": 95
     },
@@ -162,14 +163,14 @@
       "visual.abstract-pattern.spherical-geodesic": 1,
       "visual.abstract-pattern.tiling-voronoi": 10,
       "visual.abstract-pattern.topology-4d": 5,
-      "visual.cosmic-sci-fi": 143,
+      "visual.cosmic-sci-fi": 142,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
       "visual.cosmic-sci-fi.energy-laser-plasma": 84,
       "visual.cosmic-sci-fi.nebula": 11,
       "visual.cosmic-sci-fi.planet-moon": 30,
-      "visual.cosmic-sci-fi.spacecraft-structure": 8,
+      "visual.cosmic-sci-fi.spacecraft-structure": 7,
       "visual.cosmic-sci-fi.stars-galaxy": 7,
-      "visual.material-object": 239,
+      "visual.material-object": 238,
       "visual.material-object.architecture-city-interior": 53,
       "visual.material-object.cables-tubes": 3,
       "visual.material-object.fabric-cloth": 6,
@@ -179,21 +180,22 @@
       "visual.material-object.mechanical-device": 54,
       "visual.material-object.metal-pbr": 26,
       "visual.material-object.props-still-life": 1,
-      "visual.material-object.wax-skin-sss": 17,
-      "visual.nature": 182,
+      "visual.material-object.wax-skin-sss": 16,
+      "visual.nature": 184,
       "visual.nature.fire-smoke": 7,
-      "visual.nature.sky-atmosphere": 48,
-      "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
-      "visual.nature.sky-atmosphere.aurora": 1,
+      "visual.nature.sky-atmosphere": 49,
+      "visual.nature.sky-atmosphere.atmospheric-scattering": 14,
+      "visual.nature.sky-atmosphere.aurora": 3,
       "visual.nature.sky-atmosphere.cloud-sea": 23,
       "visual.nature.sky-atmosphere.fog-mist": 8,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 74,
-      "visual.nature.terrain.cave-rock-wall": 7,
-      "visual.nature.terrain.mountain-canyon": 57,
-      "visual.nature.terrain.snow-ice": 10,
-      "visual.nature.vegetation": 7,
-      "visual.nature.vegetation.forest": 1,
+      "visual.nature.terrain": 73,
+      "visual.nature.terrain.cave-rock-wall": 6,
+      "visual.nature.terrain.desert-wasteland": 5,
+      "visual.nature.terrain.mountain-canyon": 53,
+      "visual.nature.terrain.snow-ice": 9,
+      "visual.nature.vegetation": 9,
+      "visual.nature.vegetation.forest": 3,
       "visual.nature.vegetation.grass": 4,
       "visual.nature.vegetation.plants-flowers": 2,
       "visual.nature.water": 46,
@@ -202,23 +204,23 @@
       "visual.nature.water.rain-droplets": 2,
       "visual.nature.water.river-lake": 4,
       "visual.nature.water.underwater": 1,
-      "visual.organic-character": 89,
+      "visual.organic-character": 92,
       "visual.organic-character.cell-biological": 56,
-      "visual.organic-character.creature-animal": 18,
+      "visual.organic-character.creature-animal": 19,
       "visual.organic-character.eye-iris": 2,
-      "visual.organic-character.human-face": 6,
+      "visual.organic-character.human-face": 8,
       "visual.organic-character.skeleton-motion": 7,
-      "visual.postprocess-media": 63,
+      "visual.postprocess-media": 62,
       "visual.postprocess-media.bloom-glow": 4,
       "visual.postprocess-media.blur-dof-bokeh": 16,
       "visual.postprocess-media.crt-vhs-glitch": 2,
       "visual.postprocess-media.pixel-ascii-lofi": 1,
-      "visual.postprocess-media.watercolor-sketch-stylization": 40,
-      "visual.ui-game-education": 162,
+      "visual.postprocess-media.watercolor-sketch-stylization": 39,
+      "visual.ui-game-education": 160,
       "visual.ui-game-education.font-text": 18,
-      "visual.ui-game-education.game": 36,
+      "visual.ui-game-education.game": 35,
       "visual.ui-game-education.icon-interface": 6,
-      "visual.ui-game-education.interaction-demo": 6,
+      "visual.ui-game-education.interaction-demo": 5,
       "visual.ui-game-education.perception-experiment": 1,
       "visual.ui-game-education.tutorial-reference": 95
     }
@@ -256,8 +258,8 @@
         "visual.nature.fire-smoke",
         "visual.nature.vegetation"
       ],
-      "primary_visual_count": 182,
-      "all_path_count": 182
+      "primary_visual_count": 184,
+      "all_path_count": 184
     },
     {
       "id": "water",
@@ -344,8 +346,8 @@
         "visual.nature.terrain.snow-ice",
         "visual.nature.terrain.cave-rock-wall"
       ],
-      "primary_visual_count": 74,
-      "all_path_count": 74
+      "primary_visual_count": 73,
+      "all_path_count": 73
     },
     {
       "id": "mountain-canyon",
@@ -355,8 +357,8 @@
       "depth": 3,
       "parent_path": "visual.nature.terrain",
       "children": [],
-      "primary_visual_count": 57,
-      "all_path_count": 57
+      "primary_visual_count": 53,
+      "all_path_count": 53
     },
     {
       "id": "desert-wasteland",
@@ -366,8 +368,8 @@
       "depth": 3,
       "parent_path": "visual.nature.terrain",
       "children": [],
-      "primary_visual_count": 0,
-      "all_path_count": 0
+      "primary_visual_count": 5,
+      "all_path_count": 5
     },
     {
       "id": "snow-ice",
@@ -377,8 +379,8 @@
       "depth": 3,
       "parent_path": "visual.nature.terrain",
       "children": [],
-      "primary_visual_count": 10,
-      "all_path_count": 10
+      "primary_visual_count": 9,
+      "all_path_count": 9
     },
     {
       "id": "cave-rock-wall",
@@ -388,8 +390,8 @@
       "depth": 3,
       "parent_path": "visual.nature.terrain",
       "children": [],
-      "primary_visual_count": 7,
-      "all_path_count": 7
+      "primary_visual_count": 6,
+      "all_path_count": 6
     },
     {
       "id": "sky-atmosphere",
@@ -405,8 +407,8 @@
         "visual.nature.sky-atmosphere.aurora",
         "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
-      "primary_visual_count": 48,
-      "all_path_count": 48
+      "primary_visual_count": 49,
+      "all_path_count": 49
     },
     {
       "id": "cloud-sea",
@@ -449,8 +451,8 @@
       "depth": 3,
       "parent_path": "visual.nature.sky-atmosphere",
       "children": [],
-      "primary_visual_count": 1,
-      "all_path_count": 1
+      "primary_visual_count": 3,
+      "all_path_count": 3
     },
     {
       "id": "atmospheric-scattering",
@@ -460,8 +462,8 @@
       "depth": 3,
       "parent_path": "visual.nature.sky-atmosphere",
       "children": [],
-      "primary_visual_count": 15,
-      "all_path_count": 15
+      "primary_visual_count": 14,
+      "all_path_count": 14
     },
     {
       "id": "fire-smoke",
@@ -486,8 +488,8 @@
         "visual.nature.vegetation.grass",
         "visual.nature.vegetation.plants-flowers"
       ],
-      "primary_visual_count": 7,
-      "all_path_count": 7
+      "primary_visual_count": 9,
+      "all_path_count": 9
     },
     {
       "id": "forest",
@@ -497,8 +499,8 @@
       "depth": 3,
       "parent_path": "visual.nature.vegetation",
       "children": [],
-      "primary_visual_count": 1,
-      "all_path_count": 1
+      "primary_visual_count": 3,
+      "all_path_count": 3
     },
     {
       "id": "grass",
@@ -537,8 +539,8 @@
         "visual.cosmic-sci-fi.spacecraft-structure",
         "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
-      "primary_visual_count": 143,
-      "all_path_count": 143
+      "primary_visual_count": 142,
+      "all_path_count": 142
     },
     {
       "id": "stars-galaxy",
@@ -592,8 +594,8 @@
       "depth": 2,
       "parent_path": "visual.cosmic-sci-fi",
       "children": [],
-      "primary_visual_count": 8,
-      "all_path_count": 8
+      "primary_visual_count": 7,
+      "all_path_count": 7
     },
     {
       "id": "energy-laser-plasma",
@@ -625,8 +627,8 @@
         "visual.material-object.props-still-life",
         "visual.material-object.architecture-city-interior"
       ],
-      "primary_visual_count": 239,
-      "all_path_count": 239
+      "primary_visual_count": 238,
+      "all_path_count": 238
     },
     {
       "id": "glass-crystal-gem",
@@ -658,8 +660,8 @@
       "depth": 2,
       "parent_path": "visual.material-object",
       "children": [],
-      "primary_visual_count": 17,
-      "all_path_count": 17
+      "primary_visual_count": 16,
+      "all_path_count": 16
     },
     {
       "id": "liquid-slime-gel",
@@ -752,8 +754,8 @@
         "visual.organic-character.cell-biological",
         "visual.organic-character.skeleton-motion"
       ],
-      "primary_visual_count": 89,
-      "all_path_count": 89
+      "primary_visual_count": 92,
+      "all_path_count": 92
     },
     {
       "id": "human-face",
@@ -763,8 +765,8 @@
       "depth": 2,
       "parent_path": "visual.organic-character",
       "children": [],
-      "primary_visual_count": 6,
-      "all_path_count": 6
+      "primary_visual_count": 8,
+      "all_path_count": 8
     },
     {
       "id": "eye-iris",
@@ -785,8 +787,8 @@
       "depth": 2,
       "parent_path": "visual.organic-character",
       "children": [],
-      "primary_visual_count": 18,
-      "all_path_count": 18
+      "primary_visual_count": 19,
+      "all_path_count": 19
     },
     {
       "id": "cell-biological",
@@ -1053,8 +1055,8 @@
         "visual.postprocess-media.pixel-ascii-lofi",
         "visual.postprocess-media.color-tonemapping"
       ],
-      "primary_visual_count": 63,
-      "all_path_count": 63
+      "primary_visual_count": 62,
+      "all_path_count": 62
     },
     {
       "id": "blur-dof-bokeh",
@@ -1097,8 +1099,8 @@
       "depth": 2,
       "parent_path": "visual.postprocess-media",
       "children": [],
-      "primary_visual_count": 40,
-      "all_path_count": 40
+      "primary_visual_count": 39,
+      "all_path_count": 39
     },
     {
       "id": "pixel-ascii-lofi",
@@ -1137,8 +1139,8 @@
         "visual.ui-game-education.perception-experiment",
         "visual.ui-game-education.tutorial-reference"
       ],
-      "primary_visual_count": 162,
-      "all_path_count": 162
+      "primary_visual_count": 160,
+      "all_path_count": 160
     },
     {
       "id": "font-text",
@@ -1170,8 +1172,8 @@
       "depth": 2,
       "parent_path": "visual.ui-game-education",
       "children": [],
-      "primary_visual_count": 36,
-      "all_path_count": 36
+      "primary_visual_count": 35,
+      "all_path_count": 35
     },
     {
       "id": "interaction-demo",
@@ -1181,8 +1183,8 @@
       "depth": 2,
       "parent_path": "visual.ui-game-education",
       "children": [],
-      "primary_visual_count": 6,
-      "all_path_count": 6
+      "primary_visual_count": 5,
+      "all_path_count": 5
     },
     {
       "id": "perception-experiment",

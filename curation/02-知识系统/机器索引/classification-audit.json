@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:31:09.343Z",
+  "generated_at": "2026-07-13T11:35:24.824Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -9,7 +9,7 @@
   },
   "total": 1000,
   "issue_counts": {
-    "thin-manual-reason": 46,
+    "thin-manual-reason": 32,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74
@@ -55,14 +55,7 @@
       "role": "core",
       "priority": 94,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P2",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 4,
@@ -98,20 +91,13 @@
       "name": "Rainforest",
       "primary_chapter": "composition.large-scene-organization",
       "primary_chapter_title": "大型场景组织、材质 ID、模块化与镜头",
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
-      "visual_confidence": 0.91,
+      "visual_category": "主分类/自然与环境/植被/森林",
+      "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "capstone",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P2",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 7,
@@ -125,14 +111,7 @@
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P2",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 8,
@@ -146,14 +125,7 @@
       "role": "core",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P2",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 9,
@@ -167,14 +139,7 @@
       "role": "tutorial",
       "priority": 99,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P2",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 10,
@@ -287,20 +252,13 @@
       "name": "Snail",
       "primary_chapter": "material.transparency-sss",
       "primary_chapter_title": "半透明、次表面散射与有机材质",
-      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "visual_category": "主分类/生物与角色/动物_怪物",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "capstone",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P2",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 16,
@@ -350,20 +308,13 @@
       "name": "Elevated",
       "primary_chapter": "natural.terrain-landscape",
       "primary_chapter_title": "地形、山谷、沙漠与自然场景",
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
-      "visual_confidence": 0.91,
+      "visual_category": "主分类/自然与环境/植被/森林",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 93,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P2",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 19,
@@ -371,20 +322,13 @@
       "name": "Tribute - Journey!",
       "primary_chapter": "composition.large-scene-organization",
       "primary_chapter_title": "大型场景组织、材质 ID、模块化与镜头",
-      "visual_category": "主分类/UI_游戏_教学/小游戏",
+      "visual_category": "主分类/自然与环境/地形/沙漠_荒原",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "capstone",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P2",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 20,
@@ -469,20 +413,13 @@
       "name": "Auroras",
       "primary_chapter": "natural.fire-energy",
       "primary_chapter_title": "火焰、极光、闪电、等离子与能量线",
-      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
+      "visual_category": "主分类/自然与环境/天空与大气/极光",
       "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
       "priority": 90,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P2",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 25,
@@ -538,14 +475,7 @@
       "role": "core",
       "priority": 91,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P2",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 28,
@@ -574,19 +504,13 @@
       "name": "Selfie Girl",
       "primary_chapter": "composition.large-scene-organization",
       "primary_chapter_title": "大型场景组织、材质 ID、模块化与镜头",
-      "visual_category": "主分类/自然与环境/地形/雪地_冰面",
+      "visual_category": "主分类/生物与角色/人物_人脸",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "capstone",
       "priority": 90,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P2",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        },
         {
           "code": "technique-overload",
           "severity": "P3",
@@ -709,14 +633,7 @@
       "role": "tutorial",
       "priority": 99,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P2",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 35,
@@ -1162,14 +1079,7 @@
       "role": "advanced",
       "priority": 92,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P2",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 61,
@@ -1750,12 +1660,6 @@
       "priority": 92,
       "preview_capability": "visual-only",
       "issues": [
-        {
-          "code": "thin-manual-reason",
-          "severity": "P2",
-          "title": "人工分类理由偏薄",
-          "detail": "当前理由 1 条，建议补“为什么放这里”和“为什么不是相邻章节”。"
-        },
         {
           "code": "high-priority-runtime-risk",
           "severity": "P2",
@@ -5108,7 +5012,7 @@
       "name": "Giant Ventifacts Of Calientis V",
       "primary_chapter": "composition.style-illustration",
       "primary_chapter_title": "风格化插画、海报、笔触与非真实感渲染",
-      "visual_category": "主分类/宇宙与科幻/飞船_太空结构",
+      "visual_category": "主分类/自然与环境/地形/沙漠_荒原",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
@@ -8370,8 +8274,8 @@
       "name": "Desert Sand",
       "primary_chapter": "natural.terrain-landscape",
       "primary_chapter_title": "地形、山谷、沙漠与自然场景",
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
-      "visual_confidence": 0.91,
+      "visual_category": "主分类/自然与环境/地形/沙漠_荒原",
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "core",
       "priority": 92,
@@ -11103,7 +11007,7 @@
       "name": "Desert Passage II",
       "primary_chapter": "systems.multipass-feedback",
       "primary_chapter_title": "多 Pass 管线、反馈 Buffer 与时间累积",
-      "visual_category": "主分类/自然与环境/地形/洞穴_岩壁",
+      "visual_category": "主分类/自然与环境/地形/沙漠_荒原",
       "visual_confidence": 0.95,
       "difficulty": 5,
       "role": "reference",
@@ -14603,8 +14507,8 @@
       "name": "desert",
       "primary_chapter": "natural.terrain-landscape",
       "primary_chapter_title": "地形、山谷、沙漠与自然场景",
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
-      "visual_confidence": 0.91,
+      "visual_category": "主分类/自然与环境/地形/沙漠_荒原",
+      "visual_confidence": 0.95,
       "difficulty": 2,
       "role": "core",
       "priority": 88,
@@ -14832,7 +14736,7 @@
       "name": "[SH18] Ink Drawing",
       "primary_chapter": "composition.style-illustration",
       "primary_chapter_title": "风格化插画、海报、笔触与非真实感渲染",
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/生物与角色/人物_人脸",
       "visual_confidence": 0.95,
       "difficulty": 3,
       "role": "core",
@@ -14909,7 +14813,7 @@
       "name": "Aurora Explorer [re]",
       "primary_chapter": "systems.shader-app-game-ui",
       "primary_chapter_title": "Shader 内应用、小游戏、GUI 与文字系统",
-      "visual_category": "主分类/UI_游戏_教学/交互演示",
+      "visual_category": "主分类/自然与环境/天空与大气/极光",
       "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "advanced",

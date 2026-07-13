@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T11:30:58.605Z",
+  "generated_at": "2026-07-13T11:35:15.578Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -415,7 +415,8 @@
           }
         ],
         "manual_reasons": [
-          "有限高度云层、密度累积和一次光照采样结构明确"
+          "有限高度云层、密度累积和一次光照采样结构明确",
+          "不放到大气散射主线，因为它是 fBM density slab、LOD 步长和方向导数光照的体积云案例"
         ],
         "summary_excerpt": "一个基于 fbm 密度场的体积云 raymarcher。它通过纹理噪声构造云密度，在有限高度云层中做 alpha 累积，并用沿太阳方向的一次额外采样近似云体受光。视觉上是柔软、写实但非物理的云海，适合学习低成本体积云、LOD 噪声和方向导数光照。"
       }
@@ -735,7 +736,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
+      "visual_category": "主分类/自然与环境/植被/森林",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/高度场追踪",
@@ -816,7 +817,8 @@
           }
         ],
         "manual_reasons": [
-          "高度场、远景植被、云、时间重投影和摄影调色组成完整自然场景"
+          "高度场、远景植被、云、时间重投影和摄影调色组成完整自然场景",
+          "不只作为地形样本阅读，核心价值在山谷、假树冠、云影、fog 和重投影的场景层次组织"
         ],
         "summary_excerpt": "一个程序化山地雨林渲染器。它用 fbm 高度场塑造山谷和崖壁，用椭球 SDF 加噪声伪装远景树冠，用解析导数计算地形和云的法线，再通过云影、雾、调色和上一帧重投影形成稳定的摄影感画面。它不是多 pass 分层画山和树，而是一个大 Buffer pass 中完成场景求交、着色和时间平滑。"
       }
@@ -949,7 +951,8 @@
           }
         ],
         "manual_reasons": [
-          "外层 raymarch 加内层分形迭代，是星云类效果的核心样本"
+          "外层 raymarch 加内层分形迭代，是星云类效果的核心样本",
+          "区别于屏幕空间星空背景，它用 kaliset 轨道变化量沿 ray 累积出体积星尘和暗尘结构"
         ],
         "summary_excerpt": "一个体积化的 kaliset 分形星云 shader。它沿视线多步采样，每个采样点再做多次折叠迭代，把迭代变化量累积为星尘密度和亮点强度。视觉上接近深空星团照片：大量微小星点、暗尘埃和蓝白高亮云核。适合学习“分形公式如何变成体积星云”。"
       }
@@ -1090,7 +1093,8 @@
           }
         ],
         "manual_reasons": [
-          "雨滴 height field、背景模糊和折射采样的屏幕空间案例"
+          "雨滴 height field、背景模糊和折射采样的屏幕空间案例",
+          "不归为三维水体或音频交互，视觉算法只依赖 2D 水滴高度场扰动背景纹理采样"
         ],
         "summary_excerpt": "一个屏幕空间雨窗 shader。它用 hash 网格生成静态小水珠，用带随机相位和竖向形波的 DropLayer2 生成滑落大水滴和拖尾，再把合成出的水滴高度场转成法线，扰动背景纹理采样坐标，并用 textureLod 控制雾化玻璃的焦距。HAS_HEART 分支进一步用程序心形场控制雨量、模糊和时间节奏，让技术性的雨滴折射变成带叙事感的“悲伤雨窗”。 在学习地图里，它是学习程序水滴最好的入口之一：代码规模不大，层次清楚，效果直接，而且它把“水滴形状”“水滴轨迹”“折射法线”“背景焦距”“情绪后处理”拆成了容易单独观察的模块。"
       }
@@ -1222,7 +1226,8 @@
           }
         ],
         "manual_reasons": [
-          "从坐标到重复图形、palette 和 glow 的入门路径非常清晰"
+          "从坐标到重复图形、palette 和 glow 的入门路径非常清晰",
+          "不按发光抽象效果优先分类，因为它最适合作为 fragCoord、局部坐标、palette 与 glow 的第一支 shader art 练习"
         ],
         "summary_excerpt": "一个 shader art 入门型发光图案。它用规范化坐标、重复空间、距离线条和调色板函数构造对称的霓虹徽章。适合学习如何从一个片元坐标出发，逐步得到重复图形、颜色变化和 glow，而不是学习复杂 3D 或物理渲染。"
       }
@@ -1953,7 +1958,7 @@
         "实现一个简单 thickness map",
         "做一组皮肤/蜡/黏液材质对比"
       ],
-      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "visual_category": "主分类/生物与角色/动物_怪物",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/曲线_线段距离",
@@ -2035,7 +2040,8 @@
           }
         ],
         "manual_reasons": [
-          "有机 SDF、水滴透明、SSS 和微距构图结合度高"
+          "有机 SDF、水滴透明、SSS 和微距构图结合度高",
+          "主线放在透明/SSS 高级案例，因为它显式拆分 mapOpaque 与 mapTransparent，再把水滴叠加到不透明深度之前"
         ],
         "summary_excerpt": "一个高度完整的程序化微距自然场景。它用 SDF 构造蜗牛身体、壳、触角、叶片和水滴，并把不透明材质、透明水滴、SSS、软阴影、纹理细节和背景虚化组合成摄影感画面。适合学习复杂有机体建模、透明/不透明分层和微距构图。"
       }
@@ -2356,7 +2362,7 @@
         "加远景雾和云影",
         "用简单形状伪装远景森林"
       ],
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
+      "visual_category": "主分类/自然与环境/植被/森林",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -2436,7 +2442,8 @@
           }
         ],
         "manual_reasons": [
-          "经典地形高度场、解析噪声导数和飞行镜头样本"
+          "经典地形高度场、解析噪声导数和飞行镜头样本",
+          "不只是普通噪声山体，关键是 terrainL/M/H 三档精度分别服务相机、求交阴影和近处法线"
         ],
         "summary_excerpt": "一个程序化山地飞行场景。它用噪声高度场生成大尺度山脉，通过不同精度的高度函数控制 raymarch、法线和细节，再加上户外光照、雾、云和相机飞行路径，形成高速穿越山谷的 demo 场景。适合学习 terrain marching、解析噪声导数和飞行镜头构图。"
       }
@@ -2491,7 +2498,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/UI_游戏_教学/小游戏",
+      "visual_category": "主分类/自然与环境/地形/沙漠_荒原",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -2527,19 +2534,19 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 7,
-            "reason": "UI/游戏 topic"
+            "chapter": "natural.terrain-landscape",
+            "score": 10,
+            "reason": "自然场景 topic"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 18,
-            "reason": "主分类是 UI/游戏/教学"
+            "chapter": "natural.terrain-landscape",
+            "score": 20,
+            "reason": "主分类是地形/植被"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
+            "chapter": "natural.terrain-landscape",
             "score": 12,
-            "reason": "文本强调应用/UI/复刻"
+            "reason": "文本强调地形自然"
           },
           {
             "chapter": "geometry.sdf-primitives-composition",
@@ -2568,7 +2575,8 @@
           }
         ],
         "manual_reasons": [
-          "大型单 pass 场景、角色、沙丘、道具、材质 ID 和风格化逆光组织完整"
+          "大型单 pass 场景、角色、沙丘、道具、材质 ID 和风格化逆光组织完整",
+          "不只作为沙漠地形或角色 SDF，它展示 map 返回距离与材质编号后统一组织叙事镜头"
         ],
         "summary_excerpt": "一个 Journey 风格的程序化沙漠场景。它用大量 SDF 模块分别构造旅人、披风、长围巾、沙丘、云层、远山、墓碑和飞行风筝，再通过材质 ID、阴影、rim light、沙面高光和雾化组合出强烈的金色逆光画面。适合学习大型单 pass 场景如何组织对象、材质和风格化构图。"
       }
@@ -3164,7 +3172,7 @@
         "用曲线距离生成电弧",
         "写一个极光帘幕"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
+      "visual_category": "主分类/自然与环境/天空与大气/极光",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/程序信号/fBM_多层噪声",
@@ -3239,7 +3247,8 @@
           }
         ],
         "manual_reasons": [
-          "极光薄帘幕、大范围廉价体积累积和水面反射完整"
+          "极光薄帘幕、大范围廉价体积累积和水面反射完整",
+          "区别于普通云雾或火焰，核心形态是远景半透明竖向光幕，并由夜空和水面反射承接"
         ],
         "summary_excerpt": "一个全程序极光 shader。它用三角波噪声和沿视线的廉价体积累积生成大范围绿色光幕，再叠加星空、暗地平线和水面反射，形成北极光夜景。它的重点是大尺度半透明光幕的低成本建模，而不是云式密度体积或物理等离子模拟。"
       }
@@ -3649,7 +3658,8 @@
           }
         ],
         "manual_reasons": [
-          "与 Seascape 对比：用正弦波和短步数追求快速海面"
+          "与 Seascape 对比：用正弦波和短步数追求快速海面",
+          "不依赖噪声纹理，求交迭代和高质量法线迭代分离，是解析波海面的低成本模板"
         ],
         "summary_excerpt": "一个追求速度的程序海面 shader。它不用噪声纹理，而是叠加多组方向变化的正弦波构造高度场，通过短步数 raymarch 找到水面，再用高迭代法线、天空反射、太阳高光和 ACES 色调映射形成明亮真实的海洋视图。适合学习低成本无限海面和无噪声波浪合成。"
       }
@@ -3839,7 +3849,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/自然与环境/地形/雪地_冰面",
+      "visual_category": "主分类/生物与角色/人物_人脸",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -3924,7 +3934,8 @@
           }
         ],
         "manual_reasons": [
-          "复杂角色 SDF、背景 pass、景深和角色动画组织非常完整"
+          "复杂角色 SDF、背景 pass、景深和角色动画组织非常完整",
+          "不因本地 sampler3D 预览问题降级，源码显示背景深度、DOF 和前景 SDF 角色是完整三层镜头结构"
         ],
         "summary_excerpt": "一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前景人物合成。适合研究高复杂度 SDF 角色、程序化表情动画、多 pass 景深合成，以及“复杂角色为什么需要把背景和人物拆开渲染”。当前本地预览器需要修复 volume/sampler3D 兼容性后才能可靠截图。"
       }
@@ -4605,7 +4616,8 @@
           }
         ],
         "manual_reasons": [
-          "28 个 2D 入门教程合集，是基础路线的结构化样本"
+          "28 个 2D 入门教程合集，是基础路线的结构化样本",
+          "不按封面文字或抽象图案分类，真正内容是宏分支组织的 fragCoord、mask、smoothstep、变换、纹理和随机课程"
         ],
         "summary_excerpt": "一个早期 Shadertoy GLSL 2D 入门教程合集。它把 28 个教程塞进同一个 Image pass，通过 TUTORIAL 宏切换章节，从最基础的颜色输出、坐标系统和形状函数，一路讲到抗锯齿、混色、变换、动画、纹理、鼠标输入和伪随机。适合作为 AI/人类学习 2D shader 基础概念的结构化样本。"
       }
@@ -8133,7 +8145,8 @@
           }
         ],
         "manual_reasons": [
-          "vorticity confinement、反馈 advection、鼠标注入和烟雾上色的 GPU 流体核心样本"
+          "vorticity confinement、反馈 advection、鼠标注入和烟雾上色的 GPU 流体核心样本",
+          "不只是烟雾视觉，学习主线是速度/curl ping-pong、颜色 advection 和 vorticity confinement 的状态模拟"
         ],
         "summary_excerpt": "一个带 vorticity confinement 的实时 2D 流体烟雾 shader。它在速度场 alpha 中保存 curl，通过反馈 advection、自动力源、鼠标注入力和旋度约束维持卷曲细节，再用独立颜色 pass 生成黄橙与蓝紫两股烟雾。适合学习 GPU 流体、curl/vorticity、ping-pong buffer 和烟雾上色。"
       }
@@ -12879,7 +12892,8 @@
           }
         ],
         "manual_reasons": [
-          "复古电脑屏幕、BASIC 状态、3D CRT、TAA 和电影后期打包成完整工程样本"
+          "复古电脑屏幕、BASIC 状态、3D CRT、TAA 和电影后期打包成完整工程样本",
+          "不只是 CRT 滤镜，它把程序屏幕内容、三维电视物体、历史重投影和镜头后期拆成四层管线"
         ],
         "summary_excerpt": "一个把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 Shadertoy 里的系统案例。Buffer A 模拟 C64/BASIC 文本内存和命令行，Buffer B 生成低分辨率加载/程序画面，Buffer C 把画面贴到弧面 CRT 屏幕并渲染外壳、玻璃、scanline、RGB 子像素和环境反射，Buffer D 做带历史重投影和颜色夹取的 TAA，Image pass 再叠加景深、运动模糊、暗角和 tonemap。适合学习复杂 shader 如何拆成“内容、物体、时域、镜头”四层。"
       }
@@ -41806,7 +41820,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/宇宙与科幻/飞船_太空结构",
+      "visual_category": "主分类/自然与环境/地形/沙漠_荒原",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
@@ -41853,6 +41867,21 @@
             "reason": "文本强调 2D/形状"
           },
           {
+            "chapter": "natural.terrain-landscape",
+            "score": 10,
+            "reason": "自然场景 topic"
+          },
+          {
+            "chapter": "natural.terrain-landscape",
+            "score": 20,
+            "reason": "主分类是地形/植被"
+          },
+          {
+            "chapter": "natural.terrain-landscape",
+            "score": 12,
+            "reason": "文本强调地形自然"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -41866,21 +41895,6 @@
             "chapter": "composition.style-illustration",
             "score": 8,
             "reason": "构图风格 topic"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 22,
-            "reason": "文本强调风格化"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
@@ -69877,7 +69891,7 @@
         "加远景雾和云影",
         "用简单形状伪装远景森林"
       ],
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
+      "visual_category": "主分类/自然与环境/地形/沙漠_荒原",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -93790,7 +93804,7 @@
         "把场景和后期拆成两个 pass",
         "写一个简单 TAA/累积 buffer"
       ],
-      "visual_category": "主分类/自然与环境/地形/洞穴_岩壁",
+      "visual_category": "主分类/自然与环境/地形/沙漠_荒原",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/体素_网格遍历",
@@ -124260,7 +124274,7 @@
         "加远景雾和云影",
         "用简单形状伪装远景森林"
       ],
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
+      "visual_category": "主分类/自然与环境/地形/沙漠_荒原",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/曲线_线段距离",
@@ -126113,7 +126127,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/生物与角色/人物_人脸",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/fBM_多层噪声",
@@ -126147,21 +126161,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
             "chapter": "material.pbr-brdf",
             "score": 22,
             "reason": "技术是 PBR/BRDF"
@@ -126185,6 +126184,21 @@
             "chapter": "composition.style-illustration",
             "score": 8,
             "reason": "构图风格 topic"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 22,
+            "reason": "文本强调风格化"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 12,
+            "reason": "主分类是复杂对象/场景"
           }
         ],
         "manual_reasons": [
@@ -126801,7 +126815,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/UI_游戏_教学/交互演示",
+      "visual_category": "主分类/自然与环境/天空与大气/极光",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
@@ -126854,6 +126868,26 @@
             "reason": "pass 数量 2"
           },
           {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
@@ -126862,26 +126896,6 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 14,
-            "reason": "文本强调音频/交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 6,
-            "reason": "输入类型 keyboard"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
           }
         ],
         "manual_reasons": [

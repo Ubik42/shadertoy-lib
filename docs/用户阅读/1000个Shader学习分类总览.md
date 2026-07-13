@@ -1,6 +1,6 @@
 # 1000 个 Shader 学习分类总览
 
-生成时间：2026-07-13T11:31:09.333Z
+生成时间：2026-07-13T11:35:24.813Z
 
 这份文档是给人看的单文件学习分类一览。每个 shader 只出现一次，按“学习阶段 -> 学习章节 -> shader”组织；它比按热度排序的附录更适合检查分类是否合理。
 
@@ -28,8 +28,8 @@
 
 | 序号 | Shader | 中文副标题 | 难度/角色/优先级 | 视觉主类 | 技术标签 | 疑点 | 文档 |
 |---:|---|---|---|---|---:|---|---|
-| 9 | Shader Art Coding Introduction | shader art 入门型发光图案 | 1/教程/99 | UI_游戏_教学/教程_技法图鉴 | 7 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/mtyGWy-Shader_Art_Coding_Introduction.md) |
-| 34 | GLSL 2D Tutorials | 早期 Shadertoy GLSL 2D 入门教程合集 | 1/教程/99 | UI_游戏_教学/教程_技法图鉴 | 11 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Md23DV-GLSL_2D_Tutorials.md) |
+| 9 | Shader Art Coding Introduction | shader art 入门型发光图案 | 1/教程/99 | UI_游戏_教学/教程_技法图鉴 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/mtyGWy-Shader_Art_Coding_Introduction.md) |
+| 34 | GLSL 2D Tutorials | 早期 Shadertoy GLSL 2D 入门教程合集 | 1/教程/99 | UI_游戏_教学/教程_技法图鉴 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Md23DV-GLSL_2D_Tutorials.md) |
 | 43 | Palettes | 余弦调色板公式演示 shader | 1/教程/98 | UI_游戏_教学/教程_技法图鉴 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ll2GD3-Palettes.md) |
 | 165 | [SIG2014] - Total Noob | 极坐标入门 shader | 1/教程/92 | 抽象与图案/发光抽象_霓虹 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdlSDs-_SIG2014_-_Total_Noob.md) |
 | 223 | Will it blend | 颜色插值方式对比 shader | 2/参考/95 | UI_游戏_教学/教程_技法图鉴 | 3 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsdGzN-Will_it_blend.md) |
@@ -480,7 +480,7 @@
 
 | 序号 | Shader | 中文副标题 | 难度/角色/优先级 | 视觉主类 | 技术标签 | 疑点 | 文档 |
 |---:|---|---|---|---|---:|---|---|
-| 8 | Heartfelt | 屏幕空间雨窗 shader | 3/核心/93 | 材质与物体/玻璃_水晶_宝石 | 12 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltffzl-Heartfelt.md) |
+| 8 | Heartfelt | 屏幕空间雨窗 shader | 3/核心/93 | 材质与物体/玻璃_水晶_宝石 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltffzl-Heartfelt.md) |
 | 16 | Playing marble | 玻璃弹珠/大理石球 shader | 3/核心/86 | 材质与物体/玻璃_水晶_宝石 | 9 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MtX3Ws-Playing_marble.md) |
 | 23 | Rhodium liquid carbon | demoscene 风格的液态碳/熔融金属 shader | 4/案例/82 | 材质与物体/液体_黏液_凝胶 | 11 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llK3Dy-Rhodium_liquid_carbon.md) |
 | 39 | Perspex Web Lattice | 二阶 Voronoi 高度场晶格 shader | 3/核心/87 | 材质与物体/玻璃_水晶_宝石 | 9 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mld3Rn-Perspex_Web_Lattice.md) |
@@ -556,7 +556,7 @@
 
 | 序号 | Shader | 中文副标题 | 难度/角色/优先级 | 视觉主类 | 技术标签 | 疑点 | 文档 |
 |---:|---|---|---|---|---:|---|---|
-| 15 | Snail | 高度完整的程序化微距自然场景 | 5/封顶/92 | 材质与物体/蜡质_皮肤_次表面散射 | 13 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ld3Gz2-Snail.md) |
+| 15 | Snail | 高度完整的程序化微距自然场景 | 5/封顶/92 | 生物与角色/动物_怪物 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ld3Gz2-Snail.md) |
 | 51 | Goo | 半透明黏液材质 shader | 4/核心/92 | 材质与物体/液体_黏液_凝胶 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lllBDM-Goo.md) |
 | 92 | furball | raymarched 毛球 | 4/进阶/85 | 生物与角色/动物_怪物 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsfGWN-furball.md) |
 | 98 | Luminescence | 程序深海水母群渲染器 | 4/案例/86 | 自然与环境/水体/海面_海浪 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sXBRn-Luminescence.md) |
@@ -639,7 +639,7 @@
 | 序号 | Shader | 中文副标题 | 难度/角色/优先级 | 视觉主类 | 技术标签 | 疑点 | 文档 |
 |---:|---|---|---|---|---:|---|---|
 | 1 | Seascape | 完全程序生成的海面 shader | 3/核心/98 | 自然与环境/水体/海面_海浪 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Ms2SD1-Seascape.md) |
-| 27 | Very fast procedural ocean | 追求速度的程序海面 shader | 3/核心/91 | 自然与环境/水体/海面_海浪 | 10 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdXyzX-Very_fast_procedural_ocean.md) |
+| 27 | Very fast procedural ocean | 追求速度的程序海面 shader | 3/核心/91 | 自然与环境/水体/海面_海浪 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdXyzX-Very_fast_procedural_ocean.md) |
 | 56 | Tileable Water Caustic | 极简可平铺水下焦散 shader | 2/核心/91 | 自然与环境/水体/焦散_水光 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdlXz8-Tileable_Water_Caustic.md) |
 | 96 | Where the River Goes | 河流地形与水流渲染器 | 4/核心/91 | 自然与环境/地形/山脉_峡谷 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xl2XRW-Where_the_River_Goes.md) |
 | 102 | Buoy | 浮标与程序海面的交互渲染器 | 4/核心/89 | 自然与环境/水体/海面_海浪 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdsGDB-Buoy.md) |
@@ -682,7 +682,7 @@
 
 | 序号 | Shader | 中文副标题 | 难度/角色/优先级 | 视觉主类 | 技术标签 | 疑点 | 文档 |
 |---:|---|---|---|---|---:|---|---|
-| 18 | Elevated | 程序化山地飞行场景 | 4/核心/93 | 自然与环境/地形/山脉_峡谷 | 11 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdX3Rr-Elevated.md) |
+| 18 | Elevated | 程序化山地飞行场景 | 4/核心/93 | 自然与环境/植被/森林 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdX3Rr-Elevated.md) |
 | 37 | Sirenian Dawn | 程序化外星黎明地形 shader | 4/核心/88 | 自然与环境/天空与大气/大气散射 | 14 | P3:人工分类理由偏薄；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsyGWV-Sirenian_Dawn.md) |
 | 55 | Volcanic | 外星火山地形 shader | 5/封顶/93 | 自然与环境/地形/山脉_峡谷 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsX3RB-Volcanic.md) |
 | 82 | Himalayas | 雪山与实时体积云综合场景 | 5/封顶/94 | 自然与环境/天空与大气/大气散射 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdGfzh-Himalayas.md) |
@@ -700,7 +700,7 @@
 | 457 | Desert Passage | 沿正弦路径前进的沙漠洞穴 raymarch 场景 | 4/核心/90 | 自然与环境/地形/山脉_峡谷 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtyGzc-Desert_Passage.md) |
 | 470 | Woods | 程序化森林 SDF 场景 | 5/核心/91 | 自然与环境/地形/山脉_峡谷 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsfGD4-Woods.md) |
 | 476 | Underground Passageway | 路径同步的地下通道 raymarch 场景 | 4/核心/90 | 自然与环境/地形/洞穴_岩壁 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdcfDf-Underground_Passageway.md) |
-| 516 | Desert Sand | 程序化沙漠地形 shader | 4/核心/92 | 自然与环境/地形/山脉_峡谷 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ld3BzM-Desert_Sand.md) |
+| 516 | Desert Sand | 程序化沙漠地形 shader | 4/核心/92 | 自然与环境/地形/沙漠_荒原 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ld3BzM-Desert_Sand.md) |
 | 571 | RME4 - Crater | 程序化陨石坑地貌 shader | 3/核心/90 | 自然与环境/地形/山脉_峡谷 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MlSBDt-RME4_-_Crater.md) |
 | 626 | Bridge | 单 pass raymarch 雪地桥梁场景 | 4/核心/90 | 自然与环境/地形/雪地_冰面 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mds3z2-Bridge.md) |
 | 687 | Advanced Terrain Erosion Filter | 程序地形侵蚀滤镜 | 5/参考/94 | 自然与环境/地形/山脉_峡谷 | 14 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wXcfWn-Advanced_Terrain_Erosion_Filter.md) |
@@ -711,7 +711,7 @@
 | 779 | Dry Rocky Gorge | 单 pass 的峡谷飞行 terrain shader | 4/核心/92 | 自然与环境/地形/山脉_峡谷 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lslfRN-Dry_Rocky_Gorge.md) |
 | 810 | Terrain Tubes | “高度场地形 + SDF 管道”的完整场景 shader | 4/核心/90 | 自然与环境/地形/山脉_峡谷 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sjXzG-Terrain_Tubes.md) |
 | 859 | Eroded Terrain Noise | 用解析导数噪声模拟侵蚀沟壑的 procedural terra... | 4/进阶/94 | 自然与环境/地形/山脉_峡谷 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MtGcWh-Eroded_Terrain_Noise.md) |
-| 913 | desert | 轻量沙丘高度场 shader | 2/核心/88 | 自然与环境/地形/山脉_峡谷 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltcGDl-desert.md) |
+| 913 | desert | 轻量沙丘高度场 shader | 2/核心/88 | 自然与环境/地形/沙漠_荒原 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltcGDl-desert.md) |
 | 920 | Foggy Mountains 2 | 短代码雾山 raycast shader | 2/核心/89 | 自然与环境/地形/山脉_峡谷 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Msf3zX-Foggy_Mountains_2.md) |
 | 922 | Terrian | 程序雪山峡谷与水面场景 | 4/核心/94 | 自然与环境/地形/山脉_峡谷 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xd3fR7-Terrian.md) |
 | 966 | Paroi Jaune | 黄色岩壁/地貌特写 shader | 5/参考/95 | 自然与环境/地形/山脉_峡谷 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdycWG-Paroi_Jaune.md) |
@@ -724,7 +724,7 @@
 
 | 序号 | Shader | 中文副标题 | 难度/角色/优先级 | 视觉主类 | 技术标签 | 疑点 | 文档 |
 |---:|---|---|---|---|---:|---|---|
-| 3 | Clouds | 基于 fbm 密度场的体积云 raymarcher | 3/核心/94 | 自然与环境/天空与大气/云层_云海 | 11 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XslGRr-Clouds.md) |
+| 3 | Clouds | 基于 fbm 密度场的体积云 raymarcher | 3/核心/94 | 自然与环境/天空与大气/云层_云海 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XslGRr-Clouds.md) |
 | 4 | Protean clouds | 完全程序化的三维体积云/星云 shader | 4/进阶/91 | 宇宙与科幻/能量场_激光_等离子 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3l23Rh-Protean_clouds.md) |
 | 42 | Cloud Ten | 低空穿越云海的体积云 shader | 4/核心/90 | 自然与环境/天空与大气/云层_云海 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtS3DD-Cloud_Ten.md) |
 | 47 | VolumetricIntegration | 参与介质体积积分教学 shader | 3/教程/96 | UI_游戏_教学/教程_技法图鉴 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlBSRz-VolumetricIntegration.md) |
@@ -782,7 +782,7 @@
 |---:|---|---|---|---|---:|---|---|
 | 14 | Flame | 简洁的距离场火焰 shader | 2/核心/87 | 自然与环境/火焰_烟火 | 8 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdX3zr-Flame.md) |
 | 21 | Plasma Globe | 程序化等离子球 shader | 3/核心/85 | 宇宙与科幻/能量场_激光_等离子 | 12 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XsjXRm-Plasma_Globe.md) |
-| 24 | Auroras | 全程序极光 shader | 3/核心/90 | 自然与环境/天空与大气/大气散射 | 6 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtGGRt-Auroras.md) |
+| 24 | Auroras | 全程序极光 shader | 3/核心/90 | 自然与环境/天空与大气/极光 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtGGRt-Auroras.md) |
 | 46 | Volumetric explosion | 球形体积爆炸 shader | 4/核心/88 | 宇宙与科幻/能量场_激光_等离子 | 12 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsySzd-Volumetric_explosion.md) |
 | 57 | Hell | 体积地狱/火焰云 shader | 4/进阶/88 | 宇宙与科幻/能量场_激光_等离子 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdfGRX-Hell.md) |
 | 61 | Main Sequence Star | 音乐响应的程序化恒星 | 3/核心/87 | 抽象与图案/噪声纹理 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dXGR4-Main_Sequence_Star.md) |
@@ -827,7 +827,7 @@
 
 | 序号 | Shader | 中文副标题 | 难度/角色/优先级 | 视觉主类 | 技术标签 | 疑点 | 文档 |
 |---:|---|---|---|---|---:|---|---|
-| 7 | Star Nest | 体积化的 kaliset 分形星云 shader | 3/核心/90 | 宇宙与科幻/星云 | 8 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlfGRj-Star_Nest.md) |
+| 7 | Star Nest | 体积化的 kaliset 分形星云 shader | 3/核心/90 | 宇宙与科幻/星云 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlfGRj-Star_Nest.md) |
 | 31 | [NV15] Space Curvature | 空间弯曲主题的科幻 shader | 4/案例/88 | 宇宙与科幻/行星_卫星 | 13 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llj3Rz-_NV15_Space_Curvature.md) |
 | 38 | Simplicity Galaxy | 音乐响应的分形星云 shader | 3/核心/84 | 抽象与图案/分形 | 9 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MslGWN-Simplicity_Galaxy.md) |
 | 59 | Gargantua With HDR Bloom | 四 pass 的 Gargantua 黑洞复刻 shader | 5/封顶/91 | 宇宙与科幻/黑洞_引力 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lstSRS-Gargantua_With_HDR_Bloom.md) |
@@ -883,7 +883,7 @@
 | 539 | Face Generator | 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 5/参考/93 | 生物与角色/人物_人脸 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WtXfDs-Face_Generator_.md) |
 | 562 | Sinking | 反馈驱动的蓝绿色星云/下沉空间 shader | 3/核心/89 | 图像后处理/水彩_素描_风格化 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsVfWy-Sinking.md) |
 | 683 | Jump Flooding | 多 buffer 的 2D 距离场生成演示 | 4/进阶/95 | UI_游戏_教学/教程_技法图鉴 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4syGWK-Jump_Flooding.md) |
-| 692 | Desert Passage II | 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 5/参考/94 | 自然与环境/地形/洞穴_岩壁 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WdGcDt-Desert_Passage_II.md) |
+| 692 | Desert Passage II | 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 5/参考/94 | 自然与环境/地形/沙漠_荒原 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WdGcDt-Desert_Passage_II.md) |
 | 827 | ♫ Neuron proximitors | 音频驱动的 GPU 点状态网络 | 4/核心/89 | 抽象与图案/流线_场线 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlsBDj-_Neuron_proximitors_.md) |
 | 942 | Reservoir sampling | 神庙廊柱场景中的储层采样环境遮蔽案例 | 5/参考/96 | UI_游戏_教学/教程_技法图鉴 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/stVfWc-Reservoir_sampling.md) |
 
@@ -900,7 +900,7 @@
 | 33 | spilled | 用反馈纹理做出的快速黏稠流体 shader | 4/进阶/86 | 材质与物体/液体_黏液_凝胶 | 14 | P3:人工分类理由偏薄；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsGSRd-spilled.md) |
 | 35 | Paint streams | 像素粒子追踪的保守颜料流 shader | 4/进阶/83 | 图像后处理/水彩_素描_风格化 | 12 | P3:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WtfyDj-Paint_streams.md) |
 | 54 | Lover 2 | 多 buffer 的生成式一笔画曲线 shader | 4/进阶/84 | 图像后处理/水彩_素描_风格化 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ssjyWc-Lover_2.md) |
-| 60 | Chimera's Breath | 带 vorticity confinement 的实时 2D... | 5/进阶/92 | 自然与环境/天空与大气/雾_烟霾 | 5 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tGfDW-Chimera_s_Breath.md) |
+| 60 | Chimera's Breath | 带 vorticity confinement 的实时 2D... | 5/进阶/92 | 自然与环境/天空与大气/雾_烟霾 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tGfDW-Chimera_s_Breath.md) |
 | 65 | Dry ice 2 | 完整的干冰雾模拟和渲染 demo | 5/封顶/91 | 自然与环境/天空与大气/雾_烟霾 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WlVyRV-Dry_ice_2.md) |
 | 67 | molten bismuth | 自反馈的金属流体表面 shader | 4/进阶/86 | 抽象与图案/噪声纹理 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WdVXWy-molten_bismuth.md) |
 | 99 | Rock-Paper-Scissor-4D | 四通道循环反应扩散反馈系统 | 5/进阶/90 | 抽象与图案/模拟场可视化 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sK3RD-Rock-Paper-Scissor-4D.md) |
@@ -1072,7 +1072,7 @@
 | 890 | Shadertext proportional spacing | 无纹理比例间距 SDF 字体 shader | 3/参考/90 | UI_游戏_教学/字体_文字 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4s3XDn-Shadertext_proportional_spacing.md) |
 | 891 | [SH18] Humanimation | 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader | 5/参考/97 | 宇宙与科幻/能量场_激光_等离子 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltdcW7-_SH18_Humanimation_.md) |
 | 903 | Digital Rain | 最小 Matrix 数字雨 shader | 1/案例/84 | UI_游戏_教学/字体_文字 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldccW4-Digital_Rain.md) |
-| 931 | Aurora Explorer [re] | 交互式体积分形探索 shader | 4/进阶/91 | UI_游戏_教学/交互演示 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dtSzX-Aurora_Explorer_re_.md) |
+| 931 | Aurora Explorer [re] | 交互式体积分形探索 shader | 4/进阶/91 | 自然与环境/天空与大气/极光 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dtSzX-Aurora_Explorer_re_.md) |
 | 948 | font morph | SDF 字体 morph 小品 | 1/案例/85 | UI_游戏_教学/字体_文字 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltcXzs-font_morph.md) |
 | 952 | Hangman+Alphabet Recognizer CNN | Shadertoy 内的吊人游戏与手写字母识别器 | 5/参考/96 | 材质与物体/机械_装置_显示设备 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
 | 954 | BattleShips | 在 Shadertoy 里实现完整 Battleship 玩法... | 5/封顶/98 | UI_游戏_教学/小游戏 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/7dscD2-BattleShips.md) |
@@ -1105,7 +1105,7 @@
 | 262 | another synthwave sunset thing | 程序化 synthwave 日落 shader | 3/核心/88 | 自然与环境/地形/山脉_峡谷 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tsScRK-another_synthwave_sunset_thing.md) |
 | 278 | generative art deco 4 | 2D 迭代 art deco 图案 shader | 3/核心/88 | 材质与物体/金属_PBR 材质 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/mds3DX-generative_art_deco_4.md) |
 | 298 | Miracle Snowflakes | 带静音 sound 草稿遗留的雪花场景 shader | 4/核心/89 | 自然与环境/地形/雪地_冰面 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xsd3zf-Miracle_Snowflakes.md) |
-| 308 | Giant Ventifacts Of Calientis V | 一幅程序化科幻沙漠插画 | 4/核心/89 | 宇宙与科幻/飞船_太空结构 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/7dGfWW-Giant_Ventifacts_Of_Calientis_V.md) |
+| 308 | Giant Ventifacts Of Calientis V | 一幅程序化科幻沙漠插画 | 4/核心/89 | 自然与环境/地形/沙漠_荒原 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/7dGfWW-Giant_Ventifacts_Of_Calientis_V.md) |
 | 352 | Blueprint of the Architekt | 音乐驱动的蓝图风 raymarch | 4/核心/90 | 宇宙与科幻/飞船_太空结构 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tySDW-Blueprint_of_the_Architekt.md) |
 | 416 | [TWITCH] Sous l'ocean | Voronoi stained-glass 海底图 | 3/核心/88 | 材质与物体/玻璃_水晶_宝石 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wsfXDS-_TWITCH_Sous_l_ocean.md) |
 | 452 | Waterfall - Procedural GFX | 用 SDF 和渐进采样重现 Escher《Waterfall》... | 5/封顶/93 | 图像后处理/水彩_素描_风格化 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ts2cWD-Waterfall_-_Procedural_GFX.md) |
@@ -1125,7 +1125,7 @@
 | 851 | Ohanami Stipple | “程序樱花树 + 点描绘画后处理”的多 pass shader | 3/核心/90 | 图像后处理/水彩_素描_风格化 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tVcWR-Ohanami_Stipple.md) |
 | 868 | Cube Circle Sketch | 纯 2D 的等轴测立方体环素描 shader | 4/核心/90 | 图像后处理/水彩_素描_风格化 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3dtBWX-Cube_Circle_Sketch.md) |
 | 872 | Seigaiha Mandala | 纯程序 Seigaiha / mandala 极坐标纹样 sh... | 3/核心/88 | 材质与物体/布料_织物_软体 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WdtGWf-Seigaiha_Mandala.md) |
-| 926 | [SH18] Ink Drawing | SDF 肖像转墨水画的 NPR shader | 3/核心/90 | 图像后处理/水彩_素描_风格化 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MltcDB-_SH18_Ink_Drawing.md) |
+| 926 | [SH18] Ink Drawing | SDF 肖像转墨水画的 NPR shader | 3/核心/90 | 生物与角色/人物_人脸 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MltcDB-_SH18_Ink_Drawing.md) |
 | 944 | Snowy | 纯程序 2D 雪景 shader | 2/案例/86 | 宇宙与科幻/行星_卫星 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dl3R4-Snowy.md) |
 | 947 | Windows 95 | 纯 2D 程序图形 shader | 1/案例/84 | 自然与环境/水体/海面_海浪 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XstXR2-Windows_95.md) |
 | 956 | Haunted Forest | 2D 树剪影加程序大气的月夜森林 shader | 3/核心/89 | 宇宙与科幻/行星_卫星 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dl3z7-Haunted_Forest.md) |
@@ -1142,13 +1142,13 @@
 
 | 序号 | Shader | 中文副标题 | 难度/角色/优先级 | 视觉主类 | 技术标签 | 疑点 | 文档 |
 |---:|---|---|---|---|---:|---|---|
-| 6 | Rainforest | 程序化山地雨林渲染器 | 5/封顶/96 | 自然与环境/地形/山脉_峡谷 | 12 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ttSWf-Rainforest.md) |
-| 19 | Tribute - Journey! | Journey 风格的程序化沙漠场景 | 5/封顶/91 | UI_游戏_教学/小游戏 | 8 | P2:人工分类理由偏薄 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldlcRf-Tribute_-_Journey_.md) |
-| 29 | Selfie Girl | 复杂的程序化角色 SDF shader | 5/封顶/90 | 自然与环境/地形/雪地_冰面 | 16 | P2:人工分类理由偏薄；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WsSBzh-Selfie_Girl.md) |
+| 6 | Rainforest | 程序化山地雨林渲染器 | 5/封顶/96 | 自然与环境/植被/森林 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ttSWf-Rainforest.md) |
+| 19 | Tribute - Journey! | Journey 风格的程序化沙漠场景 | 5/封顶/91 | 自然与环境/地形/沙漠_荒原 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldlcRf-Tribute_-_Journey_.md) |
+| 29 | Selfie Girl | 复杂的程序化角色 SDF shader | 5/封顶/90 | 生物与角色/人物_人脸 | 16 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/WsSBzh-Selfie_Girl.md) |
 | 63 | Planet Shadertoy | 程序化行星飞行 demo | 5/封顶/94 | 自然与环境/天空与大气/大气散射 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tjGRh-Planet_Shadertoy.md) |
 | 83 | Enscape Cube | 海面体积云与漂浮立方体的综合渲染器 | 5/封顶/88 | 自然与环境/水体/海面_海浪 | 16 | P3:人工分类理由偏薄；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dSBDt-Enscape_Cube.md) |
 | 85 | Skyline | 程序化 SDF 城市生成器 | 4/案例/90 | 材质与物体/机械_装置_显示设备 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtsSWs-Skyline.md) |
-| 95 | Meta CRT | 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S... | 5/封顶/92 | 材质与物体/机械_装置_显示设备 | 16 | P2:人工分类理由偏薄；P2:高优先级但运行能力受限 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dlyWX-Meta_CRT.md) |
+| 95 | Meta CRT | 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S... | 5/封顶/92 | 材质与物体/机械_装置_显示设备 | 16 | P2:高优先级但运行能力受限；P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4dlyWX-Meta_CRT.md) |
 | 101 | Tree in the wind | 全程序的风中枫树场景 | 5/封顶/90 | 自然与环境/地形/山脉_峡谷 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tdjyzz-Tree_in_the_wind.md) |
 | 115 | Greek Temple | 程序希腊神庙场景 | 5/封顶/92 | 材质与物体/建筑_城市_室内 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldScDh-Greek_Temple.md) |
 | 119 | English Lane | 无限英式乡间小路场景系统 | 5/封顶/91 | 自然与环境/植被/草地 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/fsXXzX-English_Lane.md) |

@@ -33,7 +33,10 @@
       "difficulty": 3,
       "role": "core",
       "priority": 94,
-      "reasons": ["有限高度云层、密度累积和一次光照采样结构明确"],
+      "reasons": [
+        "有限高度云层、密度累积和一次光照采样结构明确",
+        "不放到大气散射主线，因为它是 fBM density slab、LOD 步长和方向导数光照的体积云案例"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -66,7 +69,10 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 96,
-      "reasons": ["高度场、远景植被、云、时间重投影和摄影调色组成完整自然场景"],
+      "reasons": [
+        "高度场、远景植被、云、时间重投影和摄影调色组成完整自然场景",
+        "不只作为地形样本阅读，核心价值在山谷、假树冠、云影、fog 和重投影的场景层次组织"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -77,7 +83,10 @@
       "difficulty": 3,
       "role": "core",
       "priority": 90,
-      "reasons": ["外层 raymarch 加内层分形迭代，是星云类效果的核心样本"],
+      "reasons": [
+        "外层 raymarch 加内层分形迭代，是星云类效果的核心样本",
+        "区别于屏幕空间星空背景，它用 kaliset 轨道变化量沿 ray 累积出体积星尘和暗尘结构"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -88,7 +97,10 @@
       "difficulty": 3,
       "role": "core",
       "priority": 93,
-      "reasons": ["雨滴 height field、背景模糊和折射采样的屏幕空间案例"],
+      "reasons": [
+        "雨滴 height field、背景模糊和折射采样的屏幕空间案例",
+        "不归为三维水体或音频交互，视觉算法只依赖 2D 水滴高度场扰动背景纹理采样"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -99,7 +111,10 @@
       "difficulty": 1,
       "role": "tutorial",
       "priority": 99,
-      "reasons": ["从坐标到重复图形、palette 和 glow 的入门路径非常清晰"],
+      "reasons": [
+        "从坐标到重复图形、palette 和 glow 的入门路径非常清晰",
+        "不按发光抽象效果优先分类，因为它最适合作为 fragCoord、局部坐标、palette 与 glow 的第一支 shader art 练习"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -165,7 +180,10 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 92,
-      "reasons": ["有机 SDF、水滴透明、SSS 和微距构图结合度高"],
+      "reasons": [
+        "有机 SDF、水滴透明、SSS 和微距构图结合度高",
+        "主线放在透明/SSS 高级案例，因为它显式拆分 mapOpaque 与 mapTransparent，再把水滴叠加到不透明深度之前"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -198,7 +216,10 @@
       "difficulty": 4,
       "role": "core",
       "priority": 93,
-      "reasons": ["经典地形高度场、解析噪声导数和飞行镜头样本"],
+      "reasons": [
+        "经典地形高度场、解析噪声导数和飞行镜头样本",
+        "不只是普通噪声山体，关键是 terrainL/M/H 三档精度分别服务相机、求交阴影和近处法线"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -209,7 +230,10 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 91,
-      "reasons": ["大型单 pass 场景、角色、沙丘、道具、材质 ID 和风格化逆光组织完整"],
+      "reasons": [
+        "大型单 pass 场景、角色、沙丘、道具、材质 ID 和风格化逆光组织完整",
+        "不只作为沙漠地形或角色 SDF，它展示 map 返回距离与材质编号后统一组织叙事镜头"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -264,7 +288,10 @@
       "difficulty": 3,
       "role": "core",
       "priority": 90,
-      "reasons": ["极光薄帘幕、大范围廉价体积累积和水面反射完整"],
+      "reasons": [
+        "极光薄帘幕、大范围廉价体积累积和水面反射完整",
+        "区别于普通云雾或火焰，核心形态是远景半透明竖向光幕，并由夜空和水面反射承接"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -297,7 +324,10 @@
       "difficulty": 3,
       "role": "core",
       "priority": 91,
-      "reasons": ["与 Seascape 对比：用正弦波和短步数追求快速海面"],
+      "reasons": [
+        "与 Seascape 对比：用正弦波和短步数追求快速海面",
+        "不依赖噪声纹理，求交迭代和高质量法线迭代分离，是解析波海面的低成本模板"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -319,7 +349,10 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 90,
-      "reasons": ["复杂角色 SDF、背景 pass、景深和角色动画组织非常完整"],
+      "reasons": [
+        "复杂角色 SDF、背景 pass、景深和角色动画组织非常完整",
+        "不因本地 sampler3D 预览问题降级，源码显示背景深度、DOF 和前景 SDF 角色是完整三层镜头结构"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -374,7 +407,10 @@
       "difficulty": 1,
       "role": "tutorial",
       "priority": 99,
-      "reasons": ["28 个 2D 入门教程合集，是基础路线的结构化样本"],
+      "reasons": [
+        "28 个 2D 入门教程合集，是基础路线的结构化样本",
+        "不按封面文字或抽象图案分类，真正内容是宏分支组织的 fragCoord、mask、smoothstep、变换、纹理和随机课程"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -660,7 +696,10 @@
       "difficulty": 5,
       "role": "advanced",
       "priority": 92,
-      "reasons": ["vorticity confinement、反馈 advection、鼠标注入和烟雾上色的 GPU 流体核心样本"],
+      "reasons": [
+        "vorticity confinement、反馈 advection、鼠标注入和烟雾上色的 GPU 流体核心样本",
+        "不只是烟雾视觉，学习主线是速度/curl ping-pong、颜色 advection 和 vorticity confinement 的状态模拟"
+      ],
       "review_status": "manual_deep_read"
     },
     {
@@ -1045,7 +1084,10 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 92,
-      "reasons": ["复古电脑屏幕、BASIC 状态、3D CRT、TAA 和电影后期打包成完整工程样本"],
+      "reasons": [
+        "复古电脑屏幕、BASIC 状态、3D CRT、TAA 和电影后期打包成完整工程样本",
+        "不只是 CRT 滤镜，它把程序屏幕内容、三维电视物体、历史重投影和镜头后期拆成四层管线"
+      ],
       "review_status": "manual_deep_read"
     },
     {
