@@ -1,6 +1,6 @@
 # 1000 个 Shader 学习分类总览
 
-生成时间：2026-07-13T10:02:35.929Z
+生成时间：2026-07-13T10:07:47.720Z
 
 这份文档是给人看的单文件学习分类一览。每个 shader 只出现一次，按“学习阶段 -> 学习章节 -> shader”组织；它比按热度排序的附录更适合检查分类是否合理。
 
@@ -412,7 +412,7 @@
 | 343 | Abstract Plane | 随机 3D tile 抽象地表 shader | 4/核心/89 | 自然与环境/地形/山脉_峡谷 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sGSRV-Abstract_Plane.md) |
 | 540 | sin_wave | 黑白正弦高度场切片 shader | 2/教程/88 | 自然与环境/水体/海面_海浪 | 4 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tsKSzR-sin_wave.md) |
 | 737 | Triangulated Heightfield Trick | 针对规则高度场三角网格的 ray traversal 技巧演示 | 4/教程/95 | 自然与环境/地形/山脉_峡谷 | 9 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XlcBRX-Triangulated_Heightfield_Trick.md) |
-| 743 | Triangulated Heightfield Trick 2 | 三角网格高度场 ray tracing 技巧演示 | 5/教程/96 | 生物与角色/细胞_血管_有机结构 | 11 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tlXSzB-Triangulated_Heightfield_Trick_2.md) |
+| 743 | Triangulated Heightfield Trick 2 | 三角网格高度场 ray tracing 技巧演示 | 5/进阶/96 | 自然与环境/地形/山脉_峡谷 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tlXSzB-Triangulated_Heightfield_Trick_2.md) |
 
 ### 体素、网格遍历与离散空间（28）
 
@@ -470,7 +470,7 @@
 | 430 | Shiny sphere lights | 解析几何灯光 demo | 4/核心/91 | 抽象与图案/几何阵列 | 10 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltjGDd-Shiny_sphere_lights.md) |
 | 475 | stochastic path tracer v1 | 教学型随机路径追踪器 | 5/参考/94 | 材质与物体/建筑_城市_室内 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4ddcRn-stochastic_path_tracer_v1.md) |
 | 620 | Raytraced Rolling Ball | 实时伪路径追踪走廊场景 | 5/参考/93 | 材质与物体/建筑_城市_室内 | 14 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/DstcWn-Raytraced_Rolling_Ball.md) |
-| 799 | Analytic Direct Lighting | 2D 解析直接光照和软阴影 demo | 5/教程/96 | 材质与物体/建筑_城市_室内 | 9 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/dlcXR4-Analytic_Direct_Lighting.md) |
+| 799 | Analytic Direct Lighting | 2D 解析直接光照和软阴影 demo | 5/进阶/96 | 材质与物体/建筑_城市_室内 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/dlcXR4-Analytic_Direct_Lighting.md) |
 | 823 | Sphere - occlusion | 解析球体环境遮蔽教学 shader | 2/教程/94 | 抽象与图案/几何阵列 | 11 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4djSDy-Sphere_-_occlusion.md) |
 | 888 | Cheap curvature | 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh... | 3/教程/94 | 抽象与图案/几何阵列 | 8 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xts3WM-Cheap_curvature.md) |
 
@@ -519,7 +519,7 @@
 | 905 | Water | 2D 水波折射 shader | 2/教程/88 | 自然与环境/水体/海面_海浪 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4slGRM-Water.md) |
 | 932 | A lonely diamond... | raymarch 透明钻石 shader | 3/核心/90 | 材质与物体/玻璃_水晶_宝石 | 9 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltfXDM-A_lonely_diamond.md) |
 | 936 | simple refraction test | SDF 透明折射路径测试 | 3/教程/91 | 材质与物体/玻璃_水晶_宝石 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/flcSW2-simple_refraction_test.md) |
-| 963 | Reflect Refract TIR Fresnel RayT | 透明玻璃材质的反射折射与菲涅耳教学案例 | 4/教程/96 | 材质与物体/玻璃_水晶_宝石 | 15 | P2:教程角色与难度冲突；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
+| 963 | Reflect Refract TIR Fresnel RayT | 透明玻璃材质的反射折射与菲涅耳教学案例 | 4/进阶/96 | 材质与物体/玻璃_水晶_宝石 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
 | 975 | DragonBall | 极简透明橙色球 SDF shader | 2/案例/86 | 材质与物体/玻璃_水晶_宝石 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Mtd3DB-DragonBall_.md) |
 
 ### PBR、BRDF、粗糙度与金属度（21）
@@ -538,14 +538,14 @@
 | 477 | Path Tracer MIS (progressive) | 本地截图是黑屏，只显示画布边框和预览遮罩 | 5/参考/96 | UI_游戏_教学/教程_技法图鉴 | 15 | P2:仍在质量队列中；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MsXfz4-Path_Tracer_MIS_progressive_.md) |
 | 515 | Spectral Path Tracer Test | Shadertoy 上的光谱路径追踪实验 | 5/参考/97 | 材质与物体/玻璃_水晶_宝石 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4s3cRr-Spectral_Path_Tracer_Test.md) |
 | 550 | Fake glints | 伪 glints 材质 demo | 4/核心/92 | 抽象与图案/几何阵列 | 11 | P2:视觉主分类低置信度；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Md2Xzm-Fake_glints.md) |
-| 640 | Path tracing cornellbox with MIS | Cornell Box MIS 路径追踪 shader | 4/教程/96 | 材质与物体/建筑_城市_室内 | 11 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4lfcDr-Path_tracing_cornellbox_with_MIS.md) |
+| 640 | Path tracing cornellbox with MIS | Cornell Box MIS 路径追踪 shader | 4/进阶/96 | 材质与物体/建筑_城市_室内 | 11 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4lfcDr-Path_tracing_cornellbox_with_MIS.md) |
 | 656 | Path Tracing (Disney BSDF) | Disney BSDF 茶具 path tracing shader | 5/参考/97 | 材质与物体/建筑_城市_室内 | 15 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Dtl3WS-Path_Tracing_Disney_BSDF_.md) |
 | 700 | Pseudo Realtime Path Tracing | Pseudo Realtime Path Tracing 可作... | 5/参考/94 | 抽象与图案/平铺_Truchet_Voronoi | 14 | P2:视觉主分类低置信度；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ssycDR-Pseudo_Realtime_Path_Tracing.md) |
 | 714 | Veach 1997 Fig 9.4 | MIS 教学实验 shader | 5/参考/97 | UI_游戏_教学/教程_技法图鉴 | 14 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/lsV3zV-Veach_1997_Fig_9.4.md) |
 | 745 | PBR + IBL | 在 Shadertoy 中实现完整 PBR/image-bas... | 5/参考/98 | 材质与物体/金属_PBR 材质 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/3tlBW7-PBR_IBL.md) |
 | 781 | Fractal Cave | Fractal Cave 是 iq 的分形洞穴 path tr... | 5/参考/94 | 自然与环境/地形/山脉_峡谷 | 14 | P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xtt3Wn-Fractal_Cave.md) |
 | 794 | Direct Light using MIS | 在 shader 内实现的直接光 MIS 教学 renderer | 5/参考/98 | UI_游戏_教学/教程_技法图鉴 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4sSXWt-Direct_Light_using_MIS.md) |
-| 829 | Simple path tracer | 教学型单 pass path tracer | 4/教程/96 | 材质与物体/建筑_城市_室内 | 13 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tl3z4-Simple_path_tracer.md) |
+| 829 | Simple path tracer | 教学型单 pass path tracer | 4/进阶/96 | 材质与物体/建筑_城市_室内 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/4tl3z4-Simple_path_tracer.md) |
 | 937 | RiverScape | 水体峡湾 progressive path tracer | 5/参考/96 | 材质与物体/金属_PBR 材质 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/dlSGWD-RiverScape.md) |
 | 972 | Area lights | raymarched 场景中的面积光和 glossy refl... | 3/教程/92 | 材质与物体/金属_PBR 材质 | 12 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ldfGWs-Area_lights.md) |
 | 997 | Path Tracing (Disney BRDF) | 教育向 PBR 路径追踪 shader | 5/参考/98 | 材质与物体/金属_PBR 材质 | 14 | P2:高优先级但运行能力受限；P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/cll3R4-Path_Tracing_Disney_BRDF_.md) |
@@ -756,7 +756,7 @@
 | 583 | Horizon Clouds | 地平线体积云 raymarch shader | 3/教程/92 | 自然与环境/天空与大气/云层_云海 | 13 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XtBXDw-Horizon_Clouds.md) |
 | 612 | Postcard | 动态云层明信片风景 | 4/核心/91 | 自然与环境/地形/山脉_峡谷 | 15 | P3:技术标签过载 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdBSWd-Postcard.md) |
 | 633 | Single Scattering | 均匀介质单次散射教学 shader | 4/进阶/94 | UI_游戏_教学/教程_技法图鉴 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/ltj3zW-Single_Scattering.md) |
-| 644 | Atmospheric scattering explained | MIT 许可的大气散射教学 shader | 4/教程/96 | 自然与环境/天空与大气/大气散射 | 6 | P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wlBXWK-Atmospheric_scattering_explained.md) |
+| 644 | Atmospheric scattering explained | MIT 许可的大气散射教学 shader | 4/进阶/96 | 自然与环境/天空与大气/大气散射 | 6 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/wlBXWK-Atmospheric_scattering_explained.md) |
 | 651 | smoke columns | 体积烟柱 raymarch shader | 3/核心/90 | 自然与环境/天空与大气/雾_烟霾 | 10 | P2:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdjGWc-smoke_columns.md) |
 | 658 | Volumetric Raymarching Sample | 多点光体积 raymarch 教学 shader | 4/进阶/94 | UI_游戏_教学/教程_技法图鉴 | 8 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/tsScDG-Volumetric_Raymarching_Sample.md) |
 | 662 | Production Sky Rendering | Hillaire 2020 风格生产天空 LUT shader | 5/参考/96 | 自然与环境/天空与大气/大气散射 | 7 | P2:仍在质量队列中 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/slSXRW-Production_Sky_Rendering.md) |
@@ -986,7 +986,7 @@
 | 863 | 3D Audio Visualizer | 真正依赖 musicstream FFT 的 3D 音频可视化... | 4/核心/92 | 宇宙与科幻/能量场_激光_等离子 | 13 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/dtl3Dr-3D_Audio_Visualizer.md) |
 | 884 | Gameboy | 复古 Game Boy 屏幕风格的音频可视化 shader | 2/案例/88 | UI_游戏_教学/小游戏 | 5 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/XdlGzr-Gameboy_.md) |
 | 928 | Cell | 受音乐频段驱动的有机细胞管线 shader | 4/核心/94 | 材质与物体/蜡质_皮肤_次表面散射 | 14 | P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/Xdl3R4-Cell.md) |
-| 949 | My First Shader Sound | 完整的 shader sound 示例 | 4/教程/96 | 抽象与图案/平铺_Truchet_Voronoi | 7 | P2:视觉主分类低置信度；P2:教程角色与难度冲突 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MtGSWc-My_First_Shader_Sound.md) |
+| 949 | My First Shader Sound | 完整的 shader sound 示例 | 4/进阶/96 | 抽象与图案/几何阵列 | 7 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MtGSWc-My_First_Shader_Sound.md) |
 | 973 | Audio Eclipse | 最小化的音频日食可视化 | 1/案例/84 | UI_游戏_教学/教程_技法图鉴 | 10 |  | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/MdsXWM-Audio_Eclipse.md) |
 | 993 | Fractal Audio 01 | 麦克风驱动的三次 Julia 分形 | 2/案例/86 | 抽象与图案/分形 | 6 | P3:视觉主分类低置信度 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/llB3W1-Fractal_Audio_01.md) |
 | 996 | Inercia Royaliptic | 依赖外部 musicstream 的抽象音频反应 raymarch | 4/核心/92 | 自然与环境/水体/河流_湖泊 | 15 | P3:技术标签过载；P2:学习主类与视觉主类需要复核 | [doc](../../curation/01-%E6%B7%B1%E8%AF%BB%E6%BA%90%E6%96%87%E6%A1%A3/%E9%80%90%E7%AF%87%E5%88%86%E6%9E%90/md2GDD-Inercia_Royaliptic.md) |

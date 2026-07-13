@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:02:35.941Z",
+  "generated_at": "2026-07-13T10:07:47.733Z",
   "sources": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
@@ -10,12 +10,12 @@
   "total": 1000,
   "issue_counts": {
     "thin-manual-reason": 47,
-    "low-visual-confidence": 236,
+    "low-visual-confidence": 235,
     "technique-overload": 144,
     "review-queue-runtime-risk": 31,
     "high-priority-runtime-risk": 74,
     "learning-visual-hard-mismatch": 43,
-    "tutorial-too-hard": 31
+    "tutorial-too-hard": 24
   },
   "records": [
     {
@@ -11753,17 +11753,10 @@
       "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 641,
@@ -11823,17 +11816,10 @@
       "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 645,
@@ -13505,7 +13491,7 @@
       "primary_chapter": "geometry.heightfield-tracing",
       "primary_chapter_title": "高度场追踪：海面、地形与单值表面",
       "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
-      "visual_confidence": 0.91,
+      "visual_confidence": 0.95,
       "difficulty": 4,
       "role": "tutorial",
       "priority": 95,
@@ -13602,20 +13588,13 @@
       "name": "Triangulated Heightfield Trick 2",
       "primary_chapter": "geometry.heightfield-tracing",
       "primary_chapter_title": "高度场追踪：海面、地形与单值表面",
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
       "visual_confidence": 0.95,
       "difficulty": 5,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 5，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 744,
@@ -14623,17 +14602,10 @@
       "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "visual_confidence": 0.95,
       "difficulty": 5,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 5，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 800,
@@ -15153,17 +15125,10 @@
       "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 830,
@@ -17244,26 +17209,13 @@
       "name": "My First Shader Sound",
       "primary_chapter": "systems.audio-interaction",
       "primary_chapter_title": "音频、鼠标、键盘与交互控制",
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
-      "visual_confidence": 0.71,
+      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "preview_capability": "complete",
-      "issues": [
-        {
-          "code": "low-visual-confidence",
-          "severity": "P2",
-          "title": "视觉主分类低置信度",
-          "detail": "视觉分类置信度 0.71，需要结合截图和深读文档确认。"
-        },
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        }
-      ]
+      "issues": []
     },
     {
       "sequence": 950,
@@ -17483,16 +17435,10 @@
       "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "visual_confidence": 0.95,
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "preview_capability": "complete",
       "issues": [
-        {
-          "code": "tutorial-too-hard",
-          "severity": "P2",
-          "title": "教程角色与难度冲突",
-          "detail": "教程样本难度为 4，需要确认是教程入口还是进阶课件。"
-        },
         {
           "code": "technique-overload",
           "severity": "P3",

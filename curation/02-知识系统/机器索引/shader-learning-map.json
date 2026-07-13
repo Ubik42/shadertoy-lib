@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:02:34.628Z",
+  "generated_at": "2026-07-13T10:07:46.519Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -86626,7 +86626,7 @@
         "法线、阴影、AO 与基础光照"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "why_learn": "Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求交、TEA 随机数、余弦半球采样、面积光 next event estimation 和 BRDF/light 双策略 MIS，是学习小型 GLSL path tracer 的高密度参考。",
       "key_takeaways": [
@@ -86725,8 +86725,8 @@
           }
         ],
         "manual_reasons": [
-          "Cornell Box MIS path tracer",
-          "手写 plane/box/light 求交、余弦半球采样、面积光 NEE 和 BRDF/light 双策略 MIS 是路径追踪高密度教程"
+          "Cornell Box MIS path tracer 进阶教程",
+          "手写 plane/box/light 求交、余弦半球采样、面积光 NEE 和 BRDF/light 双策略 MIS，是理解路径追踪采样策略的高密度样本"
         ],
         "summary_excerpt": "Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求交、TEA 随机数、余弦半球采样、面积光 next event estimation 和 BRDF/light 双策略 MIS，是学习小型 GLSL path tracer 的高密度参考。"
       }
@@ -87165,7 +87165,7 @@
         "法线、阴影、AO 与基础光照"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "why_learn": "MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系数、臭氧吸收和双层积分计算视线上的天空颜色，代码注释直接解释 optical depth、phase function、scale height 和 light ray sampling，适合作为天空/大气实现的基础参考。",
       "key_takeaways": [
@@ -87259,8 +87259,8 @@
           }
         ],
         "manual_reasons": [
-          "物理大气散射教学",
-          "Rayleigh/Mie/ozone、view/light optical depth、phase function 和 scale height 注释清楚，是天空散射基础参考"
+          "物理大气散射公式教程",
+          "Rayleigh/Mie/ozone、view/light optical depth、phase function 和 scale height 注释清楚，适合作为天空散射高阶入门骨架"
         ],
         "summary_excerpt": "MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系数、臭氧吸收和双层积分计算视线上的天空颜色，代码注释直接解释 optical depth、phase function、scale height 和 light ray sampling，适合作为天空/大气实现的基础参考。"
       }
@@ -100817,7 +100817,7 @@
         "纹理、Cubemap、视频与外部媒体"
       ],
       "difficulty": 5,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "why_learn": "Triangulated Heightfield Trick 2 的价值在 traversal 算法：它不是普通 height raymarch，也不是逐点采样 signed distance，而是在等边三角网格上逐 cell 前进，每跨一个三角只采样一个新顶点高度。这样能以低采样成本得到严格的低多边形地形交点和法线。",
       "key_takeaways": [
@@ -100836,7 +100836,7 @@
         "实现海面高度场求交",
         "按距离降低法线细节"
       ],
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/高度场追踪",
@@ -100870,6 +100870,21 @@
             "reason": "技术是分形/折叠"
           },
           {
+            "chapter": "natural.terrain-landscape",
+            "score": 10,
+            "reason": "自然场景 topic"
+          },
+          {
+            "chapter": "natural.terrain-landscape",
+            "score": 20,
+            "reason": "主分类是地形/植被"
+          },
+          {
+            "chapter": "natural.terrain-landscape",
+            "score": 12,
+            "reason": "文本强调地形自然"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -100898,21 +100913,6 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "路径追踪工程 topic"
           }
         ],
         "manual_reasons": [
@@ -108570,7 +108570,7 @@
         "2D 形状函数、mask 与抗锯齿"
       ],
       "difficulty": 5,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "why_learn": "一个 2D 解析直接光照和软阴影 demo。它把所有线段端点按角度排序，对每个角区间判断首个遮挡/发光线段，再解析积分天空光和 area line light，Buffer A 让线段端点可拖动。",
       "key_takeaways": [
@@ -108667,8 +108667,8 @@
           }
         ],
         "manual_reasons": [
-          "2D 解析直接光照与软阴影",
-          "端点角度排序把可见性转成角域分段，解析积分天空光和 emissive line light，Buffer A 支持拖拽控制点"
+          "2D 解析直接光照与软阴影进阶",
+          "端点角度排序把可见性转成角域分段，解析积分天空光和 emissive line light，Buffer A 支持拖拽控制点，适合在基础光照之后学习"
         ],
         "summary_excerpt": "一个 2D 解析直接光照和软阴影 demo。它把所有线段端点按角度排序，对每个角区间判断首个遮挡/发光线段，再解析积分天空光和 area line light，Buffer A 让线段端点可拖动。"
       }
@@ -112648,7 +112648,7 @@
         "Bloom、景深、运动模糊、色调映射与风格化后期"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "why_learn": "一个教学型单 pass path tracer，重点演示 direct light sampling 对收敛速度和噪声的影响。场景简单，但路径采样、BRDF bounce、Fresnel、DOF 和 motion blur 都有完整示例。",
       "key_takeaways": [
@@ -112749,7 +112749,7 @@
           }
         ],
         "manual_reasons": [
-          "教学型单 pass path tracer",
+          "教学型单 pass path tracer 进阶样本",
           "解析平面/球求交、4 bounce、Fresnel 反射折射、direct light sampling 分屏、DOF 和 motion blur 全部在一个 pass 中展示"
         ],
         "summary_excerpt": "一个教学型单 pass path tracer，重点演示 direct light sampling 对收敛速度和噪声的影响。场景简单，但路径采样、BRDF bounce、Fresnel、DOF 和 motion blur 都有完整示例。"
@@ -129267,7 +129267,7 @@
         "法线、阴影、AO 与基础光照"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "why_learn": "一个完整的 shader sound 示例。Image pass 用 144 BPM 驱动重复 hex 几何的呼吸动画，Sound pass 用 GLSL 直接合成鼓、贝斯、lead、pad 和噪声效果，并通过宏编排成循环音乐。",
       "key_takeaways": [
@@ -129286,7 +129286,7 @@
         "用鼠标注入流体",
         "用键盘切换调试视图"
       ],
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "visual_category": "主分类/抽象与图案/几何阵列",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Sound Pass 合成声音",
@@ -129362,7 +129362,7 @@
           }
         ],
         "manual_reasons": [
-          "完整 GPU shader sound",
+          "完整 GPU shader sound 进阶入口",
           "Sound pass 用 mainSound、ADSR、note-to-frequency 和乐器函数合成鼓/贝斯/lead/pad，Image 用同一 BPM 驱动 SDF hex 场景"
         ],
         "summary_excerpt": "一个完整的 shader sound 示例。Image pass 用 144 BPM 驱动重复 hex 几何的呼吸动画，Sound pass 用 GLSL 直接合成鼓、贝斯、lead、pad 和噪声效果，并通过宏编排成循环音乐。"
@@ -131237,7 +131237,7 @@
         "纹理、Cubemap、视频与外部媒体"
       ],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "why_learn": "透明玻璃材质的反射折射与菲涅耳教学案例。它用 cubemap 作为环境、checkerboard 作为参照平面，主物体默认是玻璃球；相机光线命中玻璃后按 Fresnel 权重混合外部反射和内部折射路径，内部路径会多次反射并按距离累积吸收。适合作为透明材质光线追踪的入门范例。",
       "key_takeaways": [
@@ -131340,7 +131340,7 @@
           }
         ],
         "manual_reasons": [
-          "反射、折射、全反射和 Fresnel 教学",
+          "反射、折射、全反射和 Fresnel 进阶教程",
           "RayIntersectSphere/Box/Plane、FresnelReflectAmount 和内部 ray color 路径直接演示 TIR 与介质切换逻辑"
         ],
         "summary_excerpt": "透明玻璃材质的反射折射与菲涅耳教学案例。它用 cubemap 作为环境、checkerboard 作为参照平面，主物体默认是玻璃球；相机光线命中玻璃后按 Fresnel 权重混合外部反射和内部折射路径，内部路径会多次反射并按距离累积吸收。适合作为透明材质光线追踪的入门范例。"

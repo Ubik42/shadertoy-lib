@@ -72,7 +72,7 @@
 
 - Shader 数量：41
 - 难度范围：2-5
-- 角色结构：核心 16，进阶 8，参考 7，教程 5，案例 4，封顶 1
+- 角色结构：核心 16，进阶 9，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 38，视觉可预览 3
 - 整理质量：初次深读 41，二次复查 41，二次审计候选 28
 
@@ -139,7 +139,7 @@
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例 | 4 | 教程 | 透明材质调试需要一个有高频参照的背景，checkerboard 和 cubemap 都能让折射扭曲变得可见。；Fresnel 应同时影响反射和透射权重；边缘视角反射更强，正视角透… |
+| #963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例 | 4 | 进阶 | 透明材质调试需要一个有高频参照的背景，checkerboard 和 cubemap 都能让折射扭曲变得可见。；Fresnel 应同时影响反射和透射权重；边缘视角反射更强，正视角透… |
 | #193 Traced Tunnel / 粗糙反射方形隧道 shader | 4 | 进阶 | 对规则方形隧道，四个平面交点比通用盒体 SDF 更直接。；粗糙反射可以从 reflect 方向混入随机半球方向开始。；每像素少量时间采样可以同时承担抗锯齿、DOF 和 motio… |
 | #207 Corridor Travel / 低采样路径追踪风格的赛博走廊 shader | 4 | 案例 | 无限走廊可以只求 x/y 墙面交点，不必完整建模。；发光图案可由墙面 UV 的整数格 ID 哈希生成。；Fresnel 适合控制每次反射后的能量留存。；少量路径采样加 motio… |
 
@@ -226,7 +226,7 @@ Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A ra
 - 原站：https://www.shadertoy.com/view/4tyXDR
 - 深读：[doc](../../../01-深读源文档/逐篇分析/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
-- 难度与角色：4 / 教程，优先级 96
+- 难度与角色：4 / 进阶，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_refraction_fresnel）
 - 技术标签：相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、Cubemap、鼠标、抗锯齿
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
@@ -251,7 +251,7 @@ Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A ra
 
 **对照阅读**
 
-#193 Traced Tunnel / 粗糙反射方形隧道 shader、#307 [SH18] The Eye / 程序化眼部特写、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例
+#193 Traced Tunnel / 粗糙反射方形隧道 shader、#307 [SH18] The Eye / 程序化眼部特写、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#321 Fast Thin-Film Interference / 快速薄膜干涉和色散模拟 shader
 
 **边界与注意**
 
@@ -592,7 +592,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 
 **对照阅读**
 
-#459 Shuffle box / 透明盒体色散实验、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#307 [SH18] The Eye / 程序化眼部特写、#668 Crystal Drops / 多 pass 透明液滴光学 shader
+#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#459 Shuffle box / 透明盒体色散实验、#307 [SH18] The Eye / 程序化眼部特写、#668 Crystal Drops / 多 pass 透明液滴光学 shader
 
 **边界与注意**
 
@@ -629,7 +629,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 
 **对照阅读**
 
-#932 A lonely diamond... / raymarch 透明钻石 shader、#321 Fast Thin-Film Interference / 快速薄膜干涉和色散模拟 shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例
+#932 A lonely diamond... / raymarch 透明钻石 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#321 Fast Thin-Film Interference / 快速薄膜干涉和色散模拟 shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader
 
 **边界与注意**
 
@@ -1577,7 +1577,7 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 
 **对照阅读**
 
-#686 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#8 Heartfelt / 屏幕空间雨窗 shader、#149 Spout / 折射水柱 raymarch 实验
+#686 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现、#8 Heartfelt / 屏幕空间雨窗 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#149 Spout / 折射水柱 raymarch 实验
 
 **边界与注意**
 

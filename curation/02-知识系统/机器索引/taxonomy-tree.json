@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-13T10:02:31.000Z",
+  "generated_at": "2026-07-13T10:07:45.828Z",
   "taxonomy_source": "curation/02-知识系统/taxonomy-v2.json",
   "node_count": 124,
   "counts": {
@@ -9,12 +9,12 @@
       "visual.abstract-pattern": 154,
       "visual.abstract-pattern.flow-field-lines": 12,
       "visual.abstract-pattern.fractal": 35,
-      "visual.abstract-pattern.geometry-array": 51,
+      "visual.abstract-pattern.geometry-array": 52,
       "visual.abstract-pattern.glow-neon-abstract": 6,
       "visual.abstract-pattern.kaleidoscope-mirror": 4,
       "visual.abstract-pattern.noise-texture": 15,
       "visual.abstract-pattern.simulation-field": 10,
-      "visual.abstract-pattern.tiling-voronoi": 19,
+      "visual.abstract-pattern.tiling-voronoi": 18,
       "visual.abstract-pattern.topology-4d": 2,
       "visual.cosmic-sci-fi": 149,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
@@ -31,7 +31,7 @@
       "visual.material-object.mechanical-device": 57,
       "visual.material-object.metal-pbr": 30,
       "visual.material-object.wax-skin-sss": 20,
-      "visual.nature": 168,
+      "visual.nature": 169,
       "visual.nature.fire-smoke": 7,
       "visual.nature.sky-atmosphere": 57,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
@@ -39,10 +39,10 @@
       "visual.nature.sky-atmosphere.cloud-sea": 31,
       "visual.nature.sky-atmosphere.fog-mist": 9,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 64,
+      "visual.nature.terrain": 65,
       "visual.nature.terrain.cave-rock-wall": 1,
       "visual.nature.terrain.desert-wasteland": 1,
-      "visual.nature.terrain.mountain-canyon": 54,
+      "visual.nature.terrain.mountain-canyon": 55,
       "visual.nature.terrain.snow-ice": 8,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
@@ -50,8 +50,8 @@
       "visual.nature.water": 38,
       "visual.nature.water.ocean-sea": 35,
       "visual.nature.water.river-lake": 3,
-      "visual.organic-character": 76,
-      "visual.organic-character.cell-biological": 52,
+      "visual.organic-character": 75,
+      "visual.organic-character.cell-biological": 51,
       "visual.organic-character.creature-animal": 12,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 7,
@@ -130,12 +130,12 @@
       "visual.abstract-pattern": 154,
       "visual.abstract-pattern.flow-field-lines": 12,
       "visual.abstract-pattern.fractal": 35,
-      "visual.abstract-pattern.geometry-array": 51,
+      "visual.abstract-pattern.geometry-array": 52,
       "visual.abstract-pattern.glow-neon-abstract": 6,
       "visual.abstract-pattern.kaleidoscope-mirror": 4,
       "visual.abstract-pattern.noise-texture": 15,
       "visual.abstract-pattern.simulation-field": 10,
-      "visual.abstract-pattern.tiling-voronoi": 19,
+      "visual.abstract-pattern.tiling-voronoi": 18,
       "visual.abstract-pattern.topology-4d": 2,
       "visual.cosmic-sci-fi": 149,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
@@ -152,7 +152,7 @@
       "visual.material-object.mechanical-device": 57,
       "visual.material-object.metal-pbr": 30,
       "visual.material-object.wax-skin-sss": 20,
-      "visual.nature": 168,
+      "visual.nature": 169,
       "visual.nature.fire-smoke": 7,
       "visual.nature.sky-atmosphere": 57,
       "visual.nature.sky-atmosphere.atmospheric-scattering": 15,
@@ -160,10 +160,10 @@
       "visual.nature.sky-atmosphere.cloud-sea": 31,
       "visual.nature.sky-atmosphere.fog-mist": 9,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 64,
+      "visual.nature.terrain": 65,
       "visual.nature.terrain.cave-rock-wall": 1,
       "visual.nature.terrain.desert-wasteland": 1,
-      "visual.nature.terrain.mountain-canyon": 54,
+      "visual.nature.terrain.mountain-canyon": 55,
       "visual.nature.terrain.snow-ice": 8,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
@@ -171,8 +171,8 @@
       "visual.nature.water": 38,
       "visual.nature.water.ocean-sea": 35,
       "visual.nature.water.river-lake": 3,
-      "visual.organic-character": 76,
-      "visual.organic-character.cell-biological": 52,
+      "visual.organic-character": 75,
+      "visual.organic-character.cell-biological": 51,
       "visual.organic-character.creature-animal": 12,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 7,
@@ -224,8 +224,8 @@
         "visual.nature.fire-smoke",
         "visual.nature.vegetation"
       ],
-      "primary_visual_count": 168,
-      "all_path_count": 168
+      "primary_visual_count": 169,
+      "all_path_count": 169
     },
     {
       "id": "water",
@@ -312,8 +312,8 @@
         "visual.nature.terrain.snow-ice",
         "visual.nature.terrain.cave-rock-wall"
       ],
-      "primary_visual_count": 64,
-      "all_path_count": 64
+      "primary_visual_count": 65,
+      "all_path_count": 65
     },
     {
       "id": "mountain-canyon",
@@ -323,8 +323,8 @@
       "depth": 3,
       "parent_path": "visual.nature.terrain",
       "children": [],
-      "primary_visual_count": 54,
-      "all_path_count": 54
+      "primary_visual_count": 55,
+      "all_path_count": 55
     },
     {
       "id": "desert-wasteland",
@@ -683,8 +683,8 @@
         "visual.organic-character.cell-biological",
         "visual.organic-character.skeleton-motion"
       ],
-      "primary_visual_count": 76,
-      "all_path_count": 76
+      "primary_visual_count": 75,
+      "all_path_count": 75
     },
     {
       "id": "human-face",
@@ -716,8 +716,8 @@
       "depth": 2,
       "parent_path": "visual.organic-character",
       "children": [],
-      "primary_visual_count": 52,
-      "all_path_count": 52
+      "primary_visual_count": 51,
+      "all_path_count": 51
     },
     {
       "id": "skeleton-motion",
@@ -781,8 +781,8 @@
       "depth": 2,
       "parent_path": "visual.abstract-pattern",
       "children": [],
-      "primary_visual_count": 19,
-      "all_path_count": 19
+      "primary_visual_count": 18,
+      "all_path_count": 18
     },
     {
       "id": "geometry-array",
@@ -792,8 +792,8 @@
       "depth": 2,
       "parent_path": "visual.abstract-pattern",
       "children": [],
-      "primary_visual_count": 51,
-      "all_path_count": 51
+      "primary_visual_count": 52,
+      "all_path_count": 52
     },
     {
       "id": "topology-4d",

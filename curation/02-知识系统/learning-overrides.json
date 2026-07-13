@@ -7038,9 +7038,9 @@
       "primary_chapter": "material.pbr-brdf",
       "secondary_chapters": ["geometry.ray-setup-intersections", "material.normals-shadows-ao"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
-      "reasons": ["Cornell Box MIS path tracer", "手写 plane/box/light 求交、余弦半球采样、面积光 NEE 和 BRDF/light 双策略 MIS 是路径追踪高密度教程"],
+      "reasons": ["Cornell Box MIS path tracer 进阶教程", "手写 plane/box/light 求交、余弦半球采样、面积光 NEE 和 BRDF/light 双策略 MIS，是理解路径追踪采样策略的高密度样本"],
       "review_status": "manual_deep_read"
     },
     {
@@ -7082,9 +7082,9 @@
       "primary_chapter": "natural.clouds-fog-volume",
       "secondary_chapters": ["natural.space-planet-nebula", "material.normals-shadows-ao"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
-      "reasons": ["物理大气散射教学", "Rayleigh/Mie/ozone、view/light optical depth、phase function 和 scale height 注释清楚，是天空散射基础参考"],
+      "reasons": ["物理大气散射公式教程", "Rayleigh/Mie/ozone、view/light optical depth、phase function 和 scale height 注释清楚，适合作为天空散射高阶入门骨架"],
       "review_status": "manual_deep_read"
     },
     {
@@ -8171,7 +8171,7 @@
       "primary_chapter": "geometry.heightfield-tracing",
       "secondary_chapters": ["geometry.ray-setup-intersections", "natural.terrain-landscape", "systems.texture-media"],
       "difficulty": 5,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
       "reasons": ["等边三角高度场 traversal 进阶", "把三角网格变换到 square grid 定位，每跨边只采样对侧新顶点，并用 barycentric min 绘制边线和阴影"],
       "review_status": "manual_deep_read"
@@ -8787,9 +8787,9 @@
       "primary_chapter": "material.normals-shadows-ao",
       "secondary_chapters": ["geometry.ray-setup-intersections", "systems.multipass-feedback", "foundation.shaping-2d"],
       "difficulty": 5,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
-      "reasons": ["2D 解析直接光照与软阴影", "端点角度排序把可见性转成角域分段，解析积分天空光和 emissive line light，Buffer A 支持拖拽控制点"],
+      "reasons": ["2D 解析直接光照与软阴影进阶", "端点角度排序把可见性转成角域分段，解析积分天空光和 emissive line light，Buffer A 支持拖拽控制点，适合在基础光照之后学习"],
       "review_status": "manual_deep_read"
     },
     {
@@ -9117,9 +9117,9 @@
       "primary_chapter": "material.pbr-brdf",
       "secondary_chapters": ["geometry.ray-setup-intersections", "foundation.reading-debugging", "material.postprocess-color"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
-      "reasons": ["教学型单 pass path tracer", "解析平面/球求交、4 bounce、Fresnel 反射折射、direct light sampling 分屏、DOF 和 motion blur 全部在一个 pass 中展示"],
+      "reasons": ["教学型单 pass path tracer 进阶样本", "解析平面/球求交、4 bounce、Fresnel 反射折射、direct light sampling 分屏、DOF 和 motion blur 全部在一个 pass 中展示"],
       "review_status": "manual_deep_read"
     },
     {
@@ -10437,9 +10437,9 @@
       "primary_chapter": "systems.audio-interaction",
       "secondary_chapters": ["geometry.sdf-primitives-composition", "composition.large-scene-organization", "material.normals-shadows-ao"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
-      "reasons": ["完整 GPU shader sound", "Sound pass 用 mainSound、ADSR、note-to-frequency 和乐器函数合成鼓/贝斯/lead/pad，Image 用同一 BPM 驱动 SDF hex 场景"],
+      "reasons": ["完整 GPU shader sound 进阶入口", "Sound pass 用 mainSound、ADSR、note-to-frequency 和乐器函数合成鼓/贝斯/lead/pad，Image 用同一 BPM 驱动 SDF hex 场景"],
       "review_status": "manual_deep_read"
     },
     {
@@ -10591,9 +10591,9 @@
       "primary_chapter": "material.reflection-refraction-fresnel",
       "secondary_chapters": ["geometry.ray-setup-intersections", "material.pbr-brdf", "systems.texture-media"],
       "difficulty": 4,
-      "role": "tutorial",
+      "role": "advanced",
       "priority": 96,
-      "reasons": ["反射、折射、全反射和 Fresnel 教学", "RayIntersectSphere/Box/Plane、FresnelReflectAmount 和内部 ray color 路径直接演示 TIR 与介质切换逻辑"],
+      "reasons": ["反射、折射、全反射和 Fresnel 进阶教程", "RayIntersectSphere/Box/Plane、FresnelReflectAmount 和内部 ray color 路径直接演示 TIR 与介质切换逻辑"],
       "review_status": "manual_deep_read"
     },
     {

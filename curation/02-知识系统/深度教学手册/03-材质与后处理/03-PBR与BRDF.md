@@ -72,7 +72,7 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 
 - Shader 数量：21
 - 难度范围：3-5
-- 角色结构：参考 13，教程 5，封顶 1，核心 1，进阶 1
+- 角色结构：参考 13，教程 3，进阶 3，封顶 1，核心 1
 - 预览能力：完整可预览 16，视觉可预览 5
 - 整理质量：初次深读 21，二次复查 21，二次审计候选 19
 
@@ -117,8 +117,8 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer | 5 | 参考 | 用屏幕分区同时渲染多个算法版本，是讲解采样策略差异的好方式。；做光源采样时要明确 PDF 的测度：面积 PDF 和立体角 PDF 不能直接混用。；MIS 权重只在两种策略都可能生… |
-| #640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader | 4 | 教程 | 用 Cornell Box 做 path tracing 教学时，先手写 plane / box / light 求交，能避免场景加载和 BVH 分散注意力。；在每个 bounc… |
-| #829 Simple path tracer / 教学型单 pass path tracer | 4 | 教程 | 用左右分屏展示算法开关，是解释渲染技术差异的有效方式。；Direct light sampling 可在漫反射 bounce 上显著降低小光源场景的噪声。；用 inout see… |
+| #640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader | 4 | 进阶 | 用 Cornell Box 做 path tracing 教学时，先手写 plane / box / light 求交，能避免场景加载和 BVH 分散注意力。；在每个 bounc… |
+| #829 Simple path tracer / 教学型单 pass path tracer | 4 | 进阶 | 用左右分屏展示算法开关，是解释渲染技术差异的有效方式。；Direct light sampling 可在漫反射 bounce 上显著降低小光源场景的噪声。；用 inout see… |
 | #426 GLSL smallpt / GLSL 版 smallpt path tracer | 4 | 进阶 | 用大球模拟平面是 smallpt 经典技巧，能用统一 sphere intersection 表达 Cornell box。；自反馈 buffer 的 alpha 可保存累计样本… |
 | #339 Cook-Torrance / Cook-Torrance 材质教学 ray tracer | 4 | 教程 | 材质教学场景适合用参数网格：横纵轴分别变化 roughness 和 density。；Cook-Torrance 的 specular 项由 Fresnel、geometry、n… |
 
@@ -452,7 +452,7 @@ Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小
 - 原站：https://www.shadertoy.com/view/4lfcDr
 - 深读：[doc](../../../01-深读源文档/逐篇分析/4lfcDr-Path_tracing_cornellbox_with_MIS.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
-- 难度与角色：4 / 教程，优先级 96
+- 难度与角色：4 / 进阶，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_path_tracing）
 - 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、解析几何求交、色调映射、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、路径追踪
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
@@ -477,7 +477,7 @@ Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求
 
 **对照阅读**
 
-#829 Simple path tracer / 教学型单 pass path tracer、#794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和预览遮罩、#426 GLSL smallpt / GLSL 版 smallpt path tracer
+#829 Simple path tracer / 教学型单 pass path tracer、#794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#426 GLSL smallpt / GLSL 版 smallpt path tracer、#477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和预览遮罩
 
 **边界与注意**
 
@@ -490,7 +490,7 @@ Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求
 - 原站：https://www.shadertoy.com/view/4tl3z4
 - 深读：[doc](../../../01-深读源文档/逐篇分析/4tl3z4-Simple_path_tracer.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
-- 难度与角色：4 / 教程，优先级 96
+- 难度与角色：4 / 进阶，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_simple_path_tracer_restricted）
 - 技术标签：相机射线与解析几何求交、读 ShaderToy 工程、拆函数与调试、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
@@ -515,7 +515,7 @@ Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求
 
 **对照阅读**
 
-#794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader、#937 RiverScape / 水体峡湾 progressive path tracer
+#794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader、#426 GLSL smallpt / GLSL 版 smallpt path tracer
 
 **边界与注意**
 
