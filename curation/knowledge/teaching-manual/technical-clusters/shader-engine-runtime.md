@@ -29,6 +29,68 @@
 | Present/UI | HUD、menu、console、inventory、log、debug overlay | 最终 Image 通常只是状态解释和用户反馈。 |
 | Verification | scripted input、warm-up、state inspector、pass debugger | 引擎型 shader 必须能回放和拆层验证。 |
 
+## Shader 内引擎工程学习判别地图
+
+判断一个 shader 是否进入“引擎工程”层级，关键不是它像不像游戏，也不是 pass 数量多不多，而是它是否拥有一套可持续推进的运行时协议：输入进入哪里、状态写在哪里、资源如何初始化、世界数据如何被更新、渲染后端如何解释这些数据、最终 UI 如何 present。下面按学习入口分支阅读。
+
+### 1. 固定 texel 状态表：从对象到地址
+
+代表案例：[`BattleShips`](../../../deep-generated/shaders/7dscD2-BattleShips.md)、[`[SH16C] Contra`](../../../deep-generated/shaders/XltGDr-_SH16C_Contra.md)。
+
+这一路最适合学习“fragment shader 里没有对象系统时怎么做游戏内存”。`BattleShips` 用固定行列保存船、棋盘、按钮、回合状态和射击历史；`Contra` 把玩家、武器、子弹槽、敌人、Boss、桥和 game state 写进固定 texel。学习重点是地址表、字段语义、slot pool、上一帧读取、本帧写回和 Image 只读状态渲染。能画出状态表，才算读懂这类 shader。
+
+### 2. Bit-packed 离散状态：棋盘、自动机和同帧读写
+
+代表案例：[`GLSL Auto Tetris`](../../../deep-generated/shaders/3dlSzs-GLSL_Auto_Tetris.md)。
+
+这一路解决“状态格子太多怎么办”。Tetris 把 10x22 共 220 个格子压成 7 个 `uint`，并把 data pixel 与 logic pixel 分开：一个保存持久棋盘，一个判断本帧动作是否合法。它比普通 fixed texel 表更强调 bit index、解包/写回、动作候选、碰撞判断和同帧读写污染。学习者应先做 board-bit inspector，再看 UI 和 AI。
+
+### 3. Tile / sprite 回合制 runtime：地图既是画面也是玩法数据
+
+代表案例：[`Pixel Shader Dungeon`](../../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md)。
+
+地牢案例把 Buffer A 的 `GameState`、Buffer B 的 tile/item 地图、Buffer C/D 的背景/前景 sprite、Image 的 fog-of-war 和日志分开。它说明地图不是贴图，而是会被钥匙、陷阱、敌人死亡、楼梯和道具拾取修改的玩法数据。和 `Contra` 的连续动作不同，它更适合讲回合制规则、敌人数组、事件日志和 UI 反馈。
+
+### 4. 字符显存、终端和 VM：buffer 作为逻辑屏幕
+
+代表案例：[`Commodore 64`](../../../deep-generated/shaders/Xs3XW4-Commodore_64.md)。
+
+这一路不追求 3D 世界，而是把 buffer 当 screen memory 和解释器状态。40x20 字符区、metadata、光标、程序行、parser state、keyboard 输入和 Image 字模渲染共同形成一个小型终端 VM。学习重点是显存布局和状态迁移，而不是复古调色或 CRT 滤镜。
+
+### 5. 可编辑体素世界：近区完整缓存 + 远区表面缓存
+
+代表案例：[`[SH16C] Voxel Game`](../../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md)、[`Voxel game Evolution`](../../../deep-generated/shaders/wsByWV-Voxel_game_Evolution.md)。
+
+体素游戏要同时解决输入、世界修改、光照、材质、DDA 渲染和 UI。基础版把玩家状态、voxel/chunk、光照传播、方块纹理图集和 DDA renderer 拆成 pass；Evolution 进一步把近区 voxel cache、surface/height cache、水/草/树/地图 UI 和 subvoxel intersection 接起来。这里的核心不是“Minecraft-like 外观”，而是 RGBA 如何编码 id、shape、rotation、light、water life、modified flag，以及为何近处和远处需要不同缓存。
+
+### 6. Sector / brush / CSG：老 FPS 世界不是普通 SDF
+
+代表案例：[`[SH16C] Doom`](../../../deep-generated/shaders/lldGDr-_SH16C_Doom.md)、[`E1M1 - Hangar`](../../../deep-generated/shaders/lsSXzD-E1M1_-_Hangar.md)、[`Quake / Introduction`](../../../deep-generated/shaders/lsKfWd-Quake_Introduction.md)、[`Unreal Intro`](../../../deep-generated/shaders/ls2SDD-Unreal_Intro.md)。
+
+这一路最容易被误分成 raymarch。`Doom` 和 `E1M1` 的核心是 sector/sidedef、墙段、地板天花、portal/door 和 billboard sprite；`Quake` 的核心是 brush/plane tracing、GBuffer、lightmap、程序 atlas 和 present；`Unreal Intro` 则是外部 brush 转 GLSL CSG 加固定镜头，不是交互运行时。学习时先判断世界数据结构，再看渲染后端：sector trace、brush trace、CSG/SDF 转换代表三种完全不同的工程路线。
+
+### 7. SDF 同时服务渲染和物理
+
+代表案例：[`Marble Marcher: SE`](../../../deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md)。
+
+这一路的重点是同一个距离场既定义视觉关卡，也提供碰撞法线和物理约束。Buffer A 维护菜单、关卡、球位置/速度和 `PhysicsIteration`，Buffer B/C 做 pathtrace 与 temporal 合成，Image 覆盖菜单文字。读它时不要只看分形渲染，也要看距离估计如何被游戏物理消费。
+
+### 8. 程序资源生成与缓存：atlas、mipmap、lightmap、font
+
+代表案例：[`Quake / Introduction`](../../../deep-generated/shaders/lsKfWd-Quake_Introduction.md)。
+
+大型 shader runtime 往往不只是“每帧画世界”，还要在 buffer 中生成资源。Quake 的 Buffer A 生成程序纹理和 mipmap，Buffer C 累积 lightmap 并生成 UI/font 资源，Buffer D 才消费这些缓存。学习者要区分资源初始化帧、正常游戏状态帧和最终 present；前端也必须显示 warm-up、cache validity 和资源 atlas，而不是只截 Image。
+
+### 9. 时间轴复刻与数据转换工程：借鉴引擎方法，但不是运行时
+
+代表案例：[`[SIG15] Mario World 1-1`](../../../deep-generated/shaders/XtlSD7-_SIG15_Mario_World_1-1.md)、[`Unreal Intro`](../../../deep-generated/shaders/ls2SDD-Unreal_Intro.md)。
+
+`Mario World 1-1` 有 sprite 解码、关卡坐标、Sound pass 和 CRT，但动作由时间轴脚本驱动，不保存玩家输入和游戏规则状态；`Unreal Intro` 的规模来自 brush 数据转换和 `cameraPoint` 固定飞行动线，也不是可编辑运行时。这些案例适合学习资源压缩、关卡坐标、sound/timeline 和生成管线边界，但不要误写成“shader 游戏引擎”。
+
+### 前端和 AI 的判别检查
+
+前端学习页对引擎型 shader 应默认提供：pass dataflow、state texel table、memory decoder、resource cache view、scripted input replay、warm-up timeline、render-backend debugger 和 final/debug split。AI 检索时也应先返回“运行时类型 + 状态位置 + 渲染后端 + 验证方式”，再给用户具体 shader。没有这些中间量，用户看到黑屏、菜单或 UI 框时无法判断是预览失败、状态未启动、资源未初始化，还是本来就是固定时间轴作品。
+
 ## 快速判别
 
 | 类型 | 代表案例 | 核心判断 |
@@ -36,12 +98,16 @@
 | 棋盘/回合状态机 | [BattleShips](../../../deep-generated/shaders/7dscD2-BattleShips.md) | Buffer A 的固定行列保存船、棋盘、按钮、回合和射击历史，Image 只是读状态渲染。 |
 | 并行离散状态机 | [GLSL Auto Tetris](../../../deep-generated/shaders/3dlSzs-GLSL_Auto_Tetris.md) | 10x22 棋盘压成 7 个 `uint`，data pixel 和 logic pixel 分层避免同帧读写污染。 |
 | tile/sprite 地牢 runtime | [Pixel Shader Dungeon](../../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) | GameState、地图、背景 sprite、前景 sprite、UI 日志分 pass 组织。 |
+| 横版动作 fixed-slot runtime | [[SH16C] Contra](../../../deep-generated/shaders/XltGDr-_SH16C_Contra.md) | 固定 texel 保存玩家、武器、子弹、敌人、Boss、桥和游戏状态，B/C/D 形成 2D layer stack。 |
 | 体素世界引擎 | [[SH16C] Voxel Game](../../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) | 三维 voxel/chunk 映射到二维反馈 texture，Buffer B 更新世界和光照，Buffer D 用 DDA 渲染。 |
+| 体素世界扩展 runtime | [Voxel game Evolution](../../../deep-generated/shaders/wsByWV-Voxel_game_Evolution.md) | 近区 voxel cache 与远区 surface cache 分层，RGBA 编码 id、shape、rotation、light、水量和修改标记。 |
 | Doom-like sector runtime | [[SH16C] Doom](../../../deep-generated/shaders/lldGDr-_SH16C_Doom.md) | Common/Buffer C 维护 GameState 和实体，渲染后端是 sector/sidedef 拓扑 trace。 |
+| Sector 复刻 + 程序音乐 | [E1M1 - Hangar](../../../deep-generated/shaders/lsSXzD-E1M1_-_Hangar.md) | 单 Image + Sound pass，用 sector、wall、floor/ceiling、billboard sprite 和 MIDI-like 合成复刻老 FPS 房间。 |
 | Quake-like brush engine | [Quake / Introduction](../../../deep-generated/shaders/lsKfWd-Quake_Introduction.md) | 多 pass 做资源生成、玩家物理、brush GBuffer、lightmap、材质和 present。 |
 | SDF 物理/PBR 游戏 | [Marble Marcher: SE](../../../deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md) | 距离场同时用于渲染和 marble 碰撞，Buffer A 状态/物理，B/C pathtrace 和 temporal 合成。 |
 | 字符 VM/终端 | [Commodore 64](../../../deep-generated/shaders/Xs3XW4-Commodore_64.md) | 字符显存、metadata、BASIC 状态机、键盘输入和 Image 字模渲染分层。 |
 | 外部数据转场景 | [Unreal Intro](../../../deep-generated/shaders/ls2SDD-Unreal_Intro.md) | Unreal brush 转 GLSL CSG，重点是数据转换、材质分派和固定镜头，不是长期可编辑引擎。 |
+| 时间轴复古媒体 | [Mario World 1-1](../../../deep-generated/shaders/XtlSD7-_SIG15_Mario_World_1-1.md) | sprite 解码、关卡坐标、Sound pass 和 CRT 后期完整，但由时间轴脚本驱动，不是可玩运行时。 |
 
 ## 最小案例
 
