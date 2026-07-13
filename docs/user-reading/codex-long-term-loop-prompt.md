@@ -81,6 +81,7 @@
 - `audio-interaction` 已补二级判别地图：按音频输入契约、频谱到 2D 图元、频谱进入 SDF/几何、音频进入分形/数学参数、Sound pass 入门合成、完整编曲、外部 musicstream、音频数据通道、权利敏感音乐、鼠标/键盘输入契约和交互状态边界组织学习入口。
 - `multipass-feedback` 已补二级判别地图：按 Pass 图与数据契约、算法中间场、屏幕空间残影反馈、标量场反馈、粒子/关系状态表、交互浏览器状态、GI 缓存、采样复用与重投影、denoising 管线、程序函数/heightmap 预计算、神经网络特征图和完整应用状态边界组织学习入口。
 - `texture-media` 已补二级判别地图：按基础采样、去重复与导数保持、程序纹理 footprint、纹理写入 SDF、视频/图片几何、2D 纹理伪体积、cubemap 重投影、cubemap/atlas 体数据缓存、生成 atlas、多 pass 媒体健康、视频 mask、字符化、自定义资源清单和音频/媒体流数据组织学习入口。
+- `simulation-fluid-particles` 已补二级判别地图：按状态字典、标量波场、反应扩散、旋度回采、交互墨迹、不可压流体、MIP/LBM solver、守恒粒子输运、SPH、各向异性表面重建、格点水文、生态反馈、元胞历史、3D 体素流体、焦散/音画效果和全球多场科学叙事组织学习入口。
 - AI 检索 chunk 首轮已开始：`npm run knowledge:chunks` 会生成 `generated/ai-learning-chunks.jsonl`，按 concept/case/comparison/risk 拆分教学手册、单 shader、同类对照和运行风险；`npm run knowledge:chunk-query` 可按问题、类型、shader、章节和预览能力查询这些 chunk。
 - 前端查看器已能从 shader 学习导航区展示“本 shader 学什么”、前置阅读路径、技术簇、技术分层、Pass 数据流图、输入与状态调试面板、源码入口和同类案例对照。
 

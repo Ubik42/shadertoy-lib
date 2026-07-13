@@ -6,6 +6,61 @@
 
 这个技术簇的学习入口不是“画面像水、烟、生命还是火”，而是 shader 在纹理里保存了什么状态、每帧如何推进、最终如何把状态解释成画面。模拟类 Shadertoy 通常把普通 RGBA buffer 当成小型内存：高度、速度、压力、密度、粒子、流量、生态变量、元胞历史都可以压进去。读这类 shader 时，先画 pass 图和状态字典，再看数值更新、外力注入、边界、重置、显示层。
 
+## 流体、粒子与模拟系统学习判别地图
+
+先把最终画面放到最后看。模拟类 shader 的第一问题是：纹理里存的是标量场、速度/压力、粒子、流量、归属 id、历史 bit，还是体素 page。第二问题是：下一帧由邻域规则、回溯平流、压力投影、粒子重积分、SPH 力、outflow 守恒、扩散反馈、元胞规则还是跨场因果推进。第三问题才是 Image pass 如何把状态包装成水、烟、颜料、生命、焦散或科学叙事。
+
+| 学习分支 | 代表案例 | 先学什么 | 判别要点 |
+|---|---|---|---|
+| 状态字典与 pass 图 | 全部模拟 shader | 每个 pass 的 RGBA 含义、上一帧依赖、初始化/reset、Image 消费方式。 | 没有状态字典时不要直接读颜色；Image pass 常常只是显示层。 |
+| 标量波场 | [`Wave Propagation Effect`](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) | A/B ping-pong、0.5 静止基线、四邻域波方程、阻尼和脉冲注入。 | 它只存高度标量，不是 Navier-Stokes；水感来自梯度折射背景。 |
+| 反应扩散标量场 | [`Reaction Diffusion - 2 Pass`](../../../deep-generated/shaders/XsG3z1-Reaction_Diffusion_-_2_Pass.md) | `x` 原值、`y` blur、噪声、梯度偏移、衰减和显示层高光。 | 这是视觉 RD 近似，不是严格 Gray-Scott；帧数和 settle 阶段必须记录。 |
+| 轻量反馈流体/旋度回采 | [`spilled`](../../../deep-generated/shaders/MsGSRd-spilled.md)、[`molten bismuth`](../../../deep-generated/shaders/WdVXWy-molten_bismuth.md) | 初始化纹理、`getRot` 多尺度旋度估计、self-advection、标量场法线高光。 | 视觉像黏稠液体，但没有显式压力投影和守恒；初始化失败会只剩空状态。 |
+| 交互墨迹与局部压力反馈 | [`Interactive Fluid Simulation`](../../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) | `xy` 速度、`z` 压力、`w` ink，三段 solver 和鼠标线段注入。 | 它是视觉可用的压力/粒子反馈，不是标准不可压 solver；核心是状态打包和 pass 顺序。 |
+| 不可压流体管线 | [`Multistep Fluid Simulation`](../../../deep-generated/shaders/MdSczK-Multistep_Fluid_Simulation.md) | advection、divergence、pressure solve、gradient subtraction、障碍尾流。 | 这是最适合讲投影法结构的案例；关闭 pressure/gradient 是重要负例。 |
+| 多尺度/MIP/LBM solver 变体 | [`Multiscale MIP Fluid`](../../../deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md)、[`Lattice Boltzmann`](../../../deep-generated/shaders/WdyGzy-Lattice_Boltzmann_.md) | `textureLod` 尺度空间、curl/confinement、四方向分布、坐标场 advection。 | 它们是实验性/艺术化 solver，不适合作入门 CFD，但很适合讲状态编码与尺度分析。 |
+| 守恒式像素粒子输运 | [`Paint streams`](../../../deep-generated/shaders/WtfyDj-Paint_streams.md) | virtual particle、encode/decode、5x5 reintegration、压力/重力/边界、密度渲染。 | 每个像素是粒子存储槽；重点是质量重积分，不是普通颜色回溯。 |
+| SPH 粒子液体 | [`3D Water Box`](../../../deep-generated/shaders/dscfRf-3D_Water_Box.md) | 3D-to-2D 映射、粒子打包、density、pressure/viscosity/surface tension、透明水材质。 | 这是水箱内局部液体，不是开放海面；最终蓝色水面只是 SPH 状态的显示。 |
+| 各向异性表面重建 | [`Anisotropic surface reconstruct`](../../../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) | 协方差、SVD/polar、椭球求交、密度法线、Fresnel/Beer/cubemap。 | 它不是普通透明材质，而是粒子表面几何重建再叠透明渲染。 |
+| 格点水文 outflow | [`Mountains & Lakes`](../../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) | terrain height、water depth、RGBA 四方向 outflow、inflow、守恒监控、diorama 渲染。 | 河流/湖泊是水深状态，不是蓝色材质；它不是完整侵蚀或 CFD。 |
+| 生态/群落反馈闭环 | [`Biological Particles`](../../../deep-generated/shaders/3tBGzh-Biological_Particles.md) | velocity、nearest site、hormone blur、memory、signature feedback。 | 它不是彩色 Voronoi 或真实生物模型；生命感来自 A/B/C/D 的闭环。 |
+| 离散状态机与历史几何 | [`Towers of Life`](../../../deep-generated/shaders/MsXfRH-Towers_of_Life.md) | tick buffer、Life board、RGBA bit stack、历史 z 层、DDA voxel traversal。 | 它是二维 CA 的时间体，不是普通 voxel tower；模拟时钟和渲染帧率分离。 |
+| 3D 体素流体与 cubemap feedback | [`Volumetric 3D fluid`](../../../deep-generated/shaders/wlG3RW-Volumetric_3D_fluid.md) | cubemap page、velocity/density/curl、vorticity confinement、体素盒 raymarch。 | Cubemap 是 3D 状态数组，不是环境贴图；重点是 page 映射和反馈更新。 |
+| 流场服务光学/音画效果 | [`Everything's A Caustic`](../../../deep-generated/shaders/WdBGDm-Everything_s_A_Caustic.md) | 流体坡度、回溯坐标、RGB 折射率近似、径向合成、Sound pass。 | 这里的流场为焦散近似服务；声音是并行程序音轨，不是外部音频驱动画面。 |
+| 全球多场科学叙事 | [`[SH18] Humanity`](../../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) | plate/height、pressure/temp/wind、moisture/CO2、life/human、storyboard。 | 它是多场状态系统和叙事可视化，不应简化成地球贴图、水体或音频响应。 |
+
+### 学习路线建议
+
+1. 先读 `Wave Propagation Effect`，建立“buffer 里存状态，Image 只解释状态”的基本心智模型。
+2. 再读 `Reaction Diffusion - 2 Pass`，学习标量场如何靠 blur、反馈和衰减从噪声演化出图案。
+3. 读 `spilled`，理解视觉流体可以只靠旋度估计和 self-advection 成立，但要清楚初始化与物理边界。
+4. 读 `Interactive Fluid Simulation`，把状态从单标量推进到速度/压力/density 打包和鼠标线段注入。
+5. 读 `Multistep Fluid Simulation`，进入更标准的 advection -> divergence -> pressure -> projection 管线。
+6. 读 `Paint streams`，学习粒子移动后如何重积分回网格，区别普通颜色回溯和守恒输运。
+7. 读 `3D Water Box` 与 `Anisotropic surface reconstruct`，从 3D buffer 粒子状态走到透明液体表面重建。
+8. 读 `Mountains & Lakes`，理解网格水深与四方向 outflow 如何产生湖泊/河流。
+9. 读 `Biological Particles` 与 `Towers of Life`，把模拟从连续场扩展到群落反馈和离散状态机历史。
+10. 最后读 `Volumetric 3D fluid`、`Multiscale MIP Fluid` 和 `[SH18] Humanity`，作为大型数据布局、多尺度 solver 和科学叙事综合案例。
+
+### 容易混淆的边界
+
+- 流动视觉不等于流体求解器。curl noise、旋度回采、局部压力反馈、投影法、LBM、SPH 和水文 outflow 是不同层级。
+- 水体材质不等于水体模拟。Fresnel/折射/Beer 只能解释表面，不能替代粒子、波场、水深或流量状态。
+- 粒子系统不一定是 SPH；SPH 需要密度、压力、核函数和邻域力，sprite 或点状粒子只是显示层。
+- 反应扩散、生物群落和科学叙事都可能长得像“生命”，但状态变量和更新规则完全不同。
+- 多 pass 数量不是复杂度本身；关键是 pass 是否存状态、是否读上一帧、是否有 reset/初始化和长期收敛。
+- 首帧/短截图经常不可信。反馈流体要 warm-up，RD 要 settle，SPH 要看稳定性，Towers of Life 要 tick，Humanity 要 storyboard。
+- 视觉近似要客观标注。许多案例足够适合学习 shader 状态设计，但不是工程 CFD、真实生物、真实水文或物理正确焦散。
+
+### 前端与 AI 索引建议
+
+- 每个模拟 shader 都要有 state dictionary：pass、channel、含义、更新时间、初始化条件、reset/keyboard/mouse 依赖。
+- 提供 simulation timeline：第 0 帧、初始化后、warm-up、稳定期、交互扰动后和 reset 后的状态对比。
+- 对流体 solver 显示 velocity、pressure、divergence、curl、density/ink、projection 前后和关闭关键项的负例。
+- 对粒子/SPH 显示 pack/unpack、cell/slice layout、粒子数、density、force、surface reconstruction 和透明材质剥离。
+- 对格点/CA/生态系统显示 grid arrows、bit stack、hormone channels、state maps、conservation/total mass 和 storyboard。
+- AI 检索要先区分需求：我要“视觉上像液体”的反馈材质、可交互墨迹、标准不可压流体、SPH 水滴、水文湖泊、生态群落、CA 历史体还是 3D 体素流体。不同目标返回的案例和改写步骤不同。
+
 ## 簇 1：波动方程与单标量反馈场
 
 | 字段 | 内容 |
