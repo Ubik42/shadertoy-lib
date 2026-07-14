@@ -23,43 +23,52 @@ Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-单 Image pass，采样 `iChannel0` 作为上层 source，采样 `iChannel1` 作为下层 destination。`uv` 被映射为 5x5 网格，`id = floor(uv.x*5) + floor(uv.y*5)*5` 决定当前像素使用哪一个 blending mode。
+```text
+函数 f主图像(输出颜色, 像素坐标):
+    网格坐标 = 像素坐标 / 屏幕分辨率
+    网格坐标.y = 1.0 - 网格坐标.y
+    [1] 模式编号 = f向下取整(5 * 网格坐标.x) + 5 * f向下取整(5 * 网格坐标.y)
+    上层坐标 = 像素坐标 / 通道0分辨率
+    下层坐标 = 像素坐标 / 通道1分辨率
+    上层颜色 = f纹理采样(通道0, 上层坐标).rgb
+    下层颜色 = f纹理采样(通道1, 下层坐标).rgb
+    [2] 混合颜色 = f按编号混合(上层颜色, 下层颜色, 模式编号)
+    输出颜色 = (混合颜色, 1.0)
+函数 f按编号混合(上层颜色, 下层颜色, 模式编号):
+    [3] 如果 模式编号 属于 0..9: 返回 f变暗或变亮家族(上层颜色, 下层颜色, 模式编号)
+    如果 模式编号 属于 10..16: 返回 f对比家族(上层颜色, 下层颜色, 模式编号)
+    如果 模式编号 属于 17..20: 返回 f差值与算术家族(上层颜色, 下层颜色, 模式编号)
+    [4] 如果 模式编号 属于 21..24: 返回 f颜色属性家族(上层颜色, 下层颜色, 模式编号)
+    返回 (0.0, 0.0, 0.0)
+```
 
-源码实现了 25 种混合模式：darken、multiply、colorBurn、linearBurn、darkerColor、lighten、screen、colorDodge、linearDodge、lighterColor、overlay、softLight、hardLight、vividLight、linearLight、pinLight、hardMix、difference、exclusion、subtract、divide、hue、color、saturation、luminosity。
+### 逻辑梳理
 
-暗/亮类公式大多是 RGB 分量级操作；overlay、softLight、hardLight 这类对比模式会根据 source 或 destination 的亮度分段；hue/color/saturation/luminosity 先用 `rgb2hsv` / `hsv2rgb` 或亮度估计拆分颜色属性，再把某一属性从 source 迁移到 destination。
+1. 唯一的 Image Pass 用输出分辨率把屏幕划成 5x5 网格，并只为模式布局翻转纵轴；它没有 Buffer、历史帧或额外合成 Pass。
+2. 每个像素分别从通道 0 读取上层 source、从通道 1 读取下层 destination；两张纹理都是 repeat、mipmap、`srgb:false`，源码忽略输入 alpha。
+3. 纹理坐标使用 `fragCoord/各自纹理分辨率`，并不在每个格子内重映射，所以 25 格比较的是同一屏幕位置上的同一对输入颜色。
+4. 网格编号选择 25 个 RGB 公式之一，依次覆盖变暗、变亮、对比、差值/算术和颜色属性替换五组。
+5. 逐通道模式直接处理 RGB 分量；overlay 等模式按某个分量是否低于 0.5 分段；hue、color、saturation 使用 HSV 转换，luminosity 使用加权亮度和越界回缩。
+6. 混合结果没有 clamp、曝光映射或 gamma 变换，直接写入 RGB；输出 alpha 强制为 1，因此它展示的是颜色公式，不是完整图层 alpha 合成。
+7. 正常 `fragCoord` 只产生编号 0..24；异常坐标落到范围外时函数返回黑色。除法类公式在 0 或 1 边界没有保护，可能产生无穷或 NaN。
 
-### 教学拆解建议
+### 关键算法
 
-- 在 texture-media 章节增加 blend mode 家族表，并标出 source/destination。
-- 补 alpha、premultiplied alpha、linear/gamma space 的注意事项。
-- 前端索引可给工具库类 shader 增加“函数库/公式库”提示。
+**1. 网格只选择公式，不切分输入图像。** `uv=fragCoord/iResolution*vec2(1,-1)+vec2(0,1)` 让顶行编号为 0..4、底行为 20..24。纹理采样却使用 `fragCoord/iChannelResolution[n]`，没有减去格子原点或乘 5；因此每格不是一张缩略图，而是在同一个像素位置换用另一混合函数。若输出分辨率不同于输入纹理，repeat sampler 会按纹理尺寸决定覆盖与重复范围。
 
-### 学习拆解与改写
+**2. 固定 source/destination 后的动态分派。** `s` 明确是通道 0 上层，`d` 是通道 1 下层，`blend(s,d,id)` 源码以 25 个顺序 `if` 返回。每像素固定执行 2 次纹理采样和 1 次 blend 分派，最多测试 25 个编号条件；选中的模式函数执行 1 次。overlay、softLight、hardLight、vividLight、pinLight 的向量包装还分别调用标量版本 3 次；颜色属性模式最多再调用 2 次 `rgb2hsv` 和 1 次 `hsv2rgb`。没有循环、邻域核、场查询或提前终止之外的迭代，也没有显式 `dFdx/dFdy`；两次 mipmap `texture` 由纹理坐标的屏幕导数隐式选择 LOD。
 
-主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：纹理、Cubemap、视频与外部媒体、Shader 内应用、小游戏、GUI 与文字系统。难度 3，定位：参考样本。
+**3. 四类逐通道公式的数学边界。** 0..9 包含 `min`、`s*d`、burn、`s+d-1`、通道和比较、`max`、`s+d-s*d`、dodge、`s+d`；10..16 用 0.5 分段组合乘法/屏幕、soft-light 曲线、pin 和 `floor(s+d)`；17..20 是 `abs(d-s)`、`s+d-2sd`、`s-d`、`s/d`。这些公式默认输入约在 `[0,1]`，但源码不钳制。`colorBurn` 在 `s=0`、`colorDodge` 在 `s=1`、`vividLight` 在分支端点、`divide` 在 `d=0` 都可能除零；linear dodge/light、subtract 等也可输出范围外值。
 
-学习说明：
+**4. 颜色属性替换不等于现代感知空间混合。** hue、color、saturation 把输入转到 HSV，替换 H、SV 或 S 后再转回 RGB；转换内部用 `1e-10` 保护灰色附近的除法。luminosity 另用 `dot(rgb,(0.3,0.59,0.11))` 计算上下层亮度差，加到 destination 后再按最小/最大分量把越界颜色拉回。整个 Shader 没有线性 RGB、gamma RGB 或 Oklab 的显式转换，sampler 还声明 `srgb:false`，所以结果只是对输入代码值执行公式；不能保证与 Photoshop 在具体色彩管理、精度或透明图层设置下逐像素一致。
 
-Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按 25 种 Photoshop 类混合模式组合，并用 5x5 网格一次性展示差异。它适合在后处理、纹理合成、UI 特效和工具型 shader 中复用，重点学习每种混合模式的数学表达，而不是学习场景建模。
+### 难点效果怎样形成
 
-学习要点：
-- 把 source / destination 语义固定下来，所有 blend 函数都用同一签名，便于切换模式。
-- 用网格 id 驱动 blend(s,d,id)，可以在一个 shader 中做公式对照和调试。
-- 对颜色属性类混合，先转换到 HSV 或显式计算 luminance，再替换目标属性。
-- screen = s + d
+这个作品的难点不是滤镜卷积，而是“同一对 source/destination + 稳定的 5x5 编号 + 25 个公式家族 + 极端输入时的分段与越界行为”。不同格子的明暗、反差和色相变化全来自局部 RGB 代数或 HSV/亮度属性迁移，没有 blur、motion blur、景深、空间邻域或跨帧积分。
 
-练习方向：
-- 第一阶段固定 source/destination 语义。准备两张测试纹理或程序图案，明确哪个是 source、哪个是 destination，并用同一签名实现 multiply、screen、overlay、difference 四个基础模式。
-- 第二阶段搭 5x5 对照网格。用 grid id 驱动 `blend(s, d, id)`，每个格子显示模式名、source/destination 小预览和结果；让公式差异能在同一帧内比较。
-- 第三阶段按模式家族扩展。把变暗、变亮、对比、差值、算术、色相/饱和度/明度替换分组实现，避免把 25 个函数当无序列表背诵。
-- 第四阶段做极端输入测试。为每个模式加入全黑、全白、接近 0、接近 1、负值/超 1 值测试，专门检查 color dodge、color burn、divide 的除零、过曝和 clamp 策略。
-- 第五阶段补 alpha 与预乘 alpha。增加一列普通 alpha、一列 premultiplied alpha，与 Photoshop 风格 RGB blend 对比；明确图层混合公式和实时渲染合成管线不是同一件事。
-- 第六阶段比较颜色空间。在线性空间和 gamma 空间各跑一遍 screen、overlay、soft light、color dodge，记录亮度差别和设计软件迁移到引擎时的偏差。
-- 第七阶段拆 HSV/luminance 模式。单独实现 hue、saturation、color、luminosity，显示 RGB、HSV/luma 和替换后的结果；理解“替换颜色属性”类混合和逐通道算术类模式不同。
-- 最后把它整理成 CC0 工具函数页：每个公式附极端测试、alpha 注意事项、颜色空间注意事项，服务后处理、纹理合成、UI 特效和编辑器工具。
+删除网格编号、把 `id` 固定为 6 时，两张输入及采样路径完全保留，但 25 格差异会消失，整屏只剩 screen 模式；把 `s` 与 `d` 对调后，multiply、screen、difference 等交换律模式不变，color burn/dodge、overlay、soft light 和属性替换模式会明显变化。若只删掉最终 `alpha=1` 并改用输入 alpha 而不补预乘/非预乘合成，RGB 公式仍执行，却不会自动成为正确的透明图层管线。
 
 ## 其他信息
 
@@ -99,3 +108,33 @@ Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按
 教学拆解应按模式家族组织：变暗、变亮、对比、差值、算术、色相/饱和度/明度替换。重点是固定 source/destination 语义，并说明 RGB 分量操作、HSV/亮度属性替换、以及 5x5 网格如何帮助同屏比较。
 
 质量边界：没有 alpha、预乘 alpha、颜色空间和除零保护，不能直接代表完整引擎合成管线。手册中应把它作为公式索引，并补充集成注意事项。
+
+### 教学拆解建议
+
+- 在 texture-media 章节增加 blend mode 家族表，并标出 source/destination。
+- 补 alpha、premultiplied alpha、linear/gamma space 的注意事项。
+- 前端索引可给工具库类 shader 增加“函数库/公式库”提示。
+
+### 学习拆解与改写
+
+主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期。辅助关联：纹理、Cubemap、视频与外部媒体、Shader 内应用、小游戏、GUI 与文字系统。难度 3，定位：参考样本。
+
+学习说明：
+
+Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按 25 种 Photoshop 类混合模式组合，并用 5x5 网格一次性展示差异。它适合在后处理、纹理合成、UI 特效和工具型 shader 中复用，重点学习每种混合模式的数学表达，而不是学习场景建模。
+
+学习要点：
+- 把 source / destination 语义固定下来，所有 blend 函数都用同一签名，便于切换模式。
+- 用网格 id 驱动 blend(s,d,id)，可以在一个 shader 中做公式对照和调试。
+- 对颜色属性类混合，先转换到 HSV 或显式计算 luminance，再替换目标属性。
+- screen = s + d
+
+练习方向：
+- 第一阶段固定 source/destination 语义。准备两张测试纹理或程序图案，明确哪个是 source、哪个是 destination，并用同一签名实现 multiply、screen、overlay、difference 四个基础模式。
+- 第二阶段搭 5x5 对照网格。用 grid id 驱动 `blend(s, d, id)`，每个格子显示模式名、source/destination 小预览和结果；让公式差异能在同一帧内比较。
+- 第三阶段按模式家族扩展。把变暗、变亮、对比、差值、算术、色相/饱和度/明度替换分组实现，避免把 25 个函数当无序列表背诵。
+- 第四阶段做极端输入测试。为每个模式加入全黑、全白、接近 0、接近 1、负值/超 1 值测试，专门检查 color dodge、color burn、divide 的除零、过曝和 clamp 策略。
+- 第五阶段补 alpha 与预乘 alpha。增加一列普通 alpha、一列 premultiplied alpha，与 Photoshop 风格 RGB blend 对比；明确图层混合公式和实时渲染合成管线不是同一件事。
+- 第六阶段比较颜色空间。在线性空间和 gamma 空间各跑一遍 screen、overlay、soft light、color dodge，记录亮度差别和设计软件迁移到引擎时的偏差。
+- 第七阶段拆 HSV/luminance 模式。单独实现 hue、saturation、color、luminosity，显示 RGB、HSV/luma 和替换后的结果；理解“替换颜色属性”类混合和逐通道算术类模式不同。
+- 最后把它整理成 CC0 工具函数页：每个公式附极端测试、alpha 注意事项、颜色空间注意事项，服务后处理、纹理合成、UI 特效和编辑器工具。
