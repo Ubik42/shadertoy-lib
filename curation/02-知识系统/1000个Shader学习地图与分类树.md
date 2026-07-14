@@ -522,6 +522,8 @@
 
 学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。
 
+本节按真实颜色路径分成五条子路线：`N·L` 无厚度曲线、SDF 内部探针、等值带沿程加色、前到后 Alpha 体积，以及内部图样/解析薄层。前三条经常都被源码命名为 SSS，却分别只修改表面颜色、估计局部薄厚或直接累加 RGB；只有维护 Alpha/透射率的路线具有明确前后遮挡。专题总章见[半透明、次表面散射与有机材质](../../docs/技术专题/半透明、次表面散射与有机材质.md)。
+
 - [`dltGWl` subsurface lighting model](../01-深读源文档/逐篇分析/dltGWl-subsurface_lighting_model.md)：SSS 近似材质测试 shader。难度 3，教程
 - [`lslXRj` Wax (fake subsurface)](../01-深读源文档/逐篇分析/lslXRj-Wax_fake_subsurface_.md)：SDF 蜡质材质演示。难度 4，进阶
 - [`XsfGWj` Realistic Eye](../01-深读源文档/逐篇分析/XsfGWj-Realistic_Eye.md)：眼球材质 R&D shader。难度 5，参考
@@ -1179,4 +1181,3 @@
 - [`XtlSD7` [SIG15] Mario World 1-1](../01-深读源文档/逐篇分析/XtlSD7-_SIG15_Mario_World_1-1.md)：完整的单 shader NES Mario 1-1 复刻。难度 5，封顶
 - [`4sSSWz` starDust](../01-深读源文档/逐篇分析/4sSSWz-starDust.md)：很暗，画面像穿过黑色几何隧道或星尘通道，右下角有像素字体 AN...。难度 4，封顶
 - [`ftGSDV` The Exorcist](../01-深读源文档/逐篇分析/ftGSDV-The_Exorcist.md)：电影海报复刻 shader。难度 4，参考
-
