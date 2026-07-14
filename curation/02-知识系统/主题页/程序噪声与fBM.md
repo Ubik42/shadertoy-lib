@@ -1,7 +1,7 @@
 # 程序噪声 / fBM
 
 - 主题 ID：`procedural-noise`
-- 已索引 shader：625
+- 已索引 shader：624
 - 查询命令：`npm run knowledge:query -- --topic=procedural-noise --limit=12`
 
 ## 学习用途

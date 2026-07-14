@@ -23,35 +23,145 @@ deep_status: reviewed_visual_and_code_refraction_fresnel
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
-这是一个解析几何 ray tracer。源码顶部用 `#define` 暴露参数：外部折射率 `1.00029`、内部折射率 `1.125`、物体类型、基础反射率、Beer 吸收系数、是否启用 refraction/reflection/Fresnel，以及 16 次 jittered SSAA。
+这是单 Image pass 的解析几何 ray tracer。唯一外部输入是 `iChannel0` cubemap，用来给玻璃的反射和折射提供高频环境参照；没有 feedback buffer，也没有随机路径累积。`mainImage()` 只负责 orbit camera、鼠标控制、4x4 jittered SSAA 和 gamma correction，透明材质光路全部发生在 `RayTracePixelColor()` 与 `GetObjectInternalRayColor()` 中。
 
-核心函数分工如下：
+| 阶段 | 输入 | 输出 | 教学重点 |
+|---|---|---|---|
+| Camera / SSAA | `iMouse`、`iTime`、`fragCoord` | 16 条 jittered camera rays | 相机和采样只是画面稳定性层，和玻璃光路可以分开读。 |
+| 外部场景求交 | camera ray、解析球/盒/平面 | 最近命中对象和法线 | 平台 checkerboard 与 cubemap 是折射调试背景，主物体由 `OBJECT_TYPE` 切换球、盒、宝石。 |
+| 表面第一次命中 | 外部 IOR、内部 IOR、表面法线 | 外部反射色 + 内部折射入口 | `RayTracePixelColor()` 先用 Fresnel 分配反射/透射，再把折射光线送进物体内部。 |
+| 内部 bounce | 内部 ray、`MAX_RAY_BOUNCES`、吸收系数 | 折射出射贡献 + 内部反射续传 | `GetObjectInternalRayColor()` 累计内部距离，按 Beer 吸收衰减，遇到 TIR 时继续反射。 |
+| 外部采样 | 出射 ray 或反射 ray | checkerboard / cubemap 颜色 | `GetSceneRayColor()` 表示“离开玻璃后看到什么”。 |
 
-- `RayIntersectSphere`、`RayIntersectBox`、`RayIntersectPlane` 做解析求交，返回命中距离和法线。主物体可在球、盒、几何宝石之间切换，缩略图使用球。
-- `LightPixel` 做环境光、方向光、简单阴影和可选高光。棋盘平台的接触阴影通过从平台点朝光源方向再求交主物体实现。
-- `FresnelReflectAmount` 使用 Schlick approximation。若光线从高折射率介质进入低折射率介质，会计算 `sinT2`；当 `sinT2 > 1.0` 时返回 1，表示 total internal reflection。
-- `GetSceneRayColor` 表示“离开主物体后看到什么”：命中棋盘盒则返回带光照的 checkerboard，否则采样 cubemap。
-- `GetObjectInternalRayColor` 是玻璃教学核心。光线进入物体后，在最多 `MAX_RAY_BOUNCES` 次循环中求内部交点，累积 Beer 吸收 `exp(-OBJECT_ABSORB * distance)`，按 Fresnel 权重把一部分光折射出物体采样外部场景，另一部分沿反射方向继续在物体内部弹射。
-- `RayTracePixelColor` 从相机光线出发，先测试棋盘/平台，再测试主物体；命中主物体时分别计算反射方向和折射方向，把外部反射色与内部折射/全反射色混合。
-- `mainImage` 做 orbit camera、鼠标控制和 4x4 jittered supersampling，最后进行 gamma correction。
+这条数据流的重点是“显式光路”，不是 path tracing。它没有随机 BSDF lobe、没有逐帧累积、没有真实 caustics；但它非常适合第一次讲清楚透明材质的四个基础问题：反射和折射怎么分权重、全内反射怎么触发、内部路径长度怎么影响颜色、为什么需要高频背景来观察折射。
 
-这个 shader 的教学价值在于它把折射路径拆得很显性：第一次进入物体用外部到内部的折射率比，内部每次出射用内部到外部的折射率比；全反射不是单独画的特效，而是 Fresnel 函数返回 1 后让光线继续走 `reflect` 路径。
+### 核心函数与带注释代码
 
-### 教学拆解
+源码顶部的宏就是教学参数面板。`REFRACTIVE_INDEX_OUTSIDE` 和 `REFRACTIVE_INDEX_INSIDE` 决定折射率比，`OBJECT_ABSORB` 是 Beer-Lambert 吸收系数，`OBJECT_TYPE` 决定主物体是球、盒还是宝石切面。
 
-建议按五步学习：
+```glsl
+#define REFRACTIVE_INDEX_OUTSIDE 1.00029
+#define REFRACTIVE_INDEX_INSIDE  1.125
+#define OBJECT_TYPE 0
+#define OBJECT_REFLECTIVITY 0.01
+#define OBJECT_ABSORB vec3(8.0, 8.0, 3.0)
+#define MAX_RAY_BOUNCES 10
+```
 
-1. 先读解析求交：球、盒、平面各自返回距离和法线，理解它和 SDF raymarching 的区别。
-2. 再读 `FresnelReflectAmount`：Schlick 近似给出角度相关反射率，`sinT2 > 1` 就是全内反射触发条件。
-3. 再读 `RayTracePixelColor`：表面第一次命中时同时产生 reflection 和 refraction 两条路径，分别取外部场景色和内部传播色。
-4. 再读 `GetObjectInternalRayColor`：光线在玻璃内部一边尝试折射出射，一边沿反射路径继续，Beer 吸收让走得越远的光颜色越暗、越偏色。
-5. 最后读 `mainImage` 的抗锯齿和鼠标 orbit，相机/采样部分与材质物理部分解耦，便于改成固定镜头或替换物体。
+解析求交返回 `vec4(t, normal)`。球体求交里如果相机射线从球体内部出发，会取另一侧交点并把法线翻转；这保证内部 bounce 看到的是“向介质外侧”的边界法线。
 
-如果要让学生改 shader，可以优先改 `REFRACTIVE_INDEX_INSIDE`、`OBJECT_ABSORB`、`OBJECT_TYPE` 和 `MAX_RAY_BOUNCES`。这些参数能直观看到玻璃变水晶、变浓色球、变宝石形体或内部反射次数不足造成的差别。
+```glsl
+vec4 RayIntersectSphere(in vec3 rayPos, in vec3 rayDir, in vec4 sphere)
+{
+    vec3 m = rayPos - sphere.xyz;
+    float b = dot(m, rayDir);
+    float c = dot(m, m) - sphere.w * sphere.w;
+    float discr = b * b - c;
+    if(c > 0.0 && b > 0.0) return vec4(-1.0);
+    if(discr < 0.0) return vec4(-1.0);
 
-### 学习拆解与改写
+    float normalMultiplier = 1.0;
+    float collisionTime = -b - sqrt(discr);
+    if (collisionTime < 0.0) {
+        collisionTime = -b + sqrt(discr);
+        normalMultiplier = -1.0; // 从内部命中另一侧，法线要翻过来
+    }
+    vec3 normal = normalize((rayPos + rayDir * collisionTime) - sphere.xyz) * normalMultiplier;
+    return vec4(collisionTime, normal);
+}
+```
+
+`FresnelReflectAmount()` 是本例的第一锚点函数。Schlick 近似先给角度相关反射率；当 `n1 > n2` 时说明光线正从高折射率介质射向低折射率介质，需要额外判断 `sinT2 > 1.0`。这个条件成立时折射方向不存在，函数直接返回 1，也就是全内反射。
+
+```glsl
+float FresnelReflectAmount(float n1, float n2, vec3 normal, vec3 incident)
+{
+    float r0 = (n1 - n2) / (n1 + n2);
+    r0 *= r0;
+    float cosX = -dot(normal, incident);
+
+    if (n1 > n2) {
+        float n = n1 / n2;
+        float sinT2 = n * n * (1.0 - cosX * cosX);
+        if (sinT2 > 1.0) return 1.0; // total internal reflection
+        cosX = sqrt(1.0 - sinT2);
+    }
+
+    float x = 1.0 - cosX;
+    float ret = r0 + (1.0 - r0) * x * x * x * x * x;
+    return OBJECT_REFLECTIVITY + (1.0 - OBJECT_REFLECTIVITY) * ret;
+}
+```
+
+`RayTracePixelColor()` 负责第一次从空气打到玻璃。它先同时测试平台和主物体；如果主物体更近，就把表面贡献拆成两条路径：反射路径立刻采外部场景，折射路径进入 `GetObjectInternalRayColor()`。
+
+```glsl
+float reflectMultiplier =
+    FresnelReflectAmount(REFRACTIVE_INDEX_OUTSIDE,
+                         REFRACTIVE_INDEX_INSIDE,
+                         rayDir, rayInfo.yzw);
+float refractMultiplier = 1.0 - reflectMultiplier;
+
+vec3 reflectDir = reflect(rayDir, rayInfo.yzw);
+ret += GetSceneRayColor(rayPos + reflectDir * 0.001, reflectDir)
+     * reflectMultiplier;
+
+vec3 refractDir = refract(rayDir, rayInfo.yzw,
+                          REFRACTIVE_INDEX_OUTSIDE / REFRACTIVE_INDEX_INSIDE);
+ret += GetObjectInternalRayColor(rayPos + refractDir * 0.001, refractDir)
+     * refractMultiplier;
+```
+
+`GetObjectInternalRayColor()` 是本例最值得逐行读的部分。每次内部命中都会增加 `absorbDistance`，用 `exp(-OBJECT_ABSORB * absorbDistance)` 得到距离吸收；同时再次计算内部到外部的 Fresnel，把能出射的部分采样外部场景，剩下的部分沿反射方向继续。
+
+```glsl
+float multiplier = 1.0;
+float absorbDistance = 0.0;
+for (int i = 0; i < MAX_RAY_BOUNCES; ++i)
+{
+    vec4 rayInfo = RayIntersectObject(rayPos, rayDir);
+    if (rayInfo.x < 0.0) return ret;
+
+    rayPos += rayDir * rayInfo.x;
+    absorbDistance += rayInfo.x;
+    vec3 absorb = exp(-OBJECT_ABSORB * absorbDistance);
+
+    float reflectMultiplier =
+        FresnelReflectAmount(REFRACTIVE_INDEX_INSIDE,
+                             REFRACTIVE_INDEX_OUTSIDE,
+                             rayDir, rayInfo.yzw);
+    float refractMultiplier = 1.0 - reflectMultiplier;
+
+    vec3 refractDir = refract(rayDir, rayInfo.yzw,
+                              REFRACTIVE_INDEX_INSIDE / REFRACTIVE_INDEX_OUTSIDE);
+    ret += GetSceneRayColor(rayPos + refractDir * 0.001, refractDir)
+         * refractMultiplier * multiplier * absorb;
+
+    rayDir = reflect(rayDir, rayInfo.yzw);
+    rayPos += rayDir * 0.001;
+    multiplier *= reflectMultiplier;
+}
+```
+
+最后，`GetSceneRayColor()` 让出射光线看到棋盘盒或 cubemap。checkerboard 是教学必需品：没有高频格子或环境纹理，折射扭曲很难被观察到。
+
+```glsl
+vec3 GetSceneRayColor(in vec3 rayPos, in vec3 rayDir)
+{
+    vec2 uv;
+    vec4 hit = RayIntersectBox(rayPos + vec3(0.0, 1.51, 0.0),
+                               rayDir, vec3(1.0), uv);
+    if (hit.x >= 0.0) {
+        return LightPixel(rayPos + rayDir * hit.x, rayDir,
+                          Checkerboard(uv), hit.yzw, 100.0, true);
+    }
+    return texture(iChannel0, rayDir).rgb;
+}
+```
+
+### 教学拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体。难度 4，定位：进阶样本。
 
@@ -64,6 +174,7 @@ deep_status: reviewed_visual_and_code_refraction_fresnel
 - Fresnel 应同时影响反射和透射权重；边缘视角反射更强，正视角透射更强。
 - 全内反射可以自然来自折射率和入射角判断，不需要手工画亮边。
 - Beer absorption 应按光线在介质内走过的距离累积，不能只乘一个固定颜色。
+- 它是 `a study of glass` 之前更易读的解析锚点：本例用球/盒解析求交把 Fresnel/TIR/Beer 主链路讲清楚，后者再把相同问题迁移到 SDF inside marching 和多阶段材质实验。
 
 练习方向：
 - 先写最小解析求交框架：球、平面、盒子各自返回 hit distance、normal、material id，用棋盘平台和 cubemap 背景做折射参照；这一步不要急着加玻璃颜色，目标是确认射线方向、法线朝向、内外介质判断都稳定。
@@ -75,7 +186,7 @@ deep_status: reviewed_visual_and_code_refraction_fresnel
 - 扩展练习可以加入 rough refraction、色散和 caustics 的伪实现，但文档中要标出它们不是本例核心；本例最适合学习解析 ray tracing 中透明材质的 Fresnel/TIR/Beer absorption 主链路。
 - 最后写一个“和路径追踪的边界”小结：这里有多次确定性射线和 cubemap 背景，但没有随机采样、能量守恒的 BSDF 积分、真实焦散或粗糙微表面统计，所以它是透明材质教学 ray tracer，不是完整离线路径追踪器。
 
-### 学习拆解与前端展示补充
+前端展示建议：
 
 - 增加 analytic-raytracing inspector。显示相机射线、球/盒/平面解析求交、命中法线、材质 ID、棋盘平台和 cubemap 环境采样。
 - 做 Fresnel-TIR debugger。分别输出 Schlick 反射率、入射角、折射率比、`sinT2`、全内反射触发状态、反射权重和透射权重。

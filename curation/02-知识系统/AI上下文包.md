@@ -51,7 +51,7 @@ npm run taxonomy:build
 
 - `shader-fundamentals` (808): Shader 基础与坐标系统
 - `raymarching-sdf` (823): 光线步进 / 距离场 SDF
-- `procedural-noise` (625): 程序噪声 / fBM
+- `procedural-noise` (624): 程序噪声 / fBM
 - `fractal-folding` (362): 分形 / 空间折叠
 - `volumetric-clouds` (501): 体积渲染 / 云 / 大气
 - `water-terrain-nature` (370): 水体 / 地形 / 自然

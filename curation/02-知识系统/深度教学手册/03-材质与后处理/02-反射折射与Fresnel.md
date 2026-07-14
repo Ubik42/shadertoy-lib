@@ -34,7 +34,7 @@
 | 层级 | 代表案例 | 学习重点 |
 |---|---|---|
 | 单次环境折反射 | #975 DragonBall、#16 Playing marble | 最小球体 SDF、cubemap reflection/refraction、rim/Fresnel 近似和主题化 decal；适合先建立透明物体观感。 |
-| Fresnel/TIR 教学 | #963 Reflect Refract TIR Fresnel RayT、#492 a study of glass | 反射路径、折射路径、全内反射、吸收和 Fresnel 权重如何组织；这层开始关注光路而不是只看外观。 |
+| Fresnel/TIR 教学 | #963 Reflect Refract TIR Fresnel RayT、#492 a study of glass | #963 用解析球/盒、cubemap/checkerboard、Schlick、TIR、内部 bounce 和 Beer 吸收建立最小透明光路；#492 再把同一主链路迁移到 SDF inside marching，`distanceField` 同时返回材质参数并用 `dmod=-1` 找出射面。 |
 | 多层透明 | #607 Multiple Transparency、#454 Liquid in glass | ray stack、air/glass/water 状态机、多介质边界和吸收累积；适合理解玻璃容器、液体和多物体穿透。 |
 | 体积晶体 | #892 Creation Stone、#833 CURIOUS CRYSTAL、#663 Cloudy crystal | 外壳折射进入内部密度场，结合 cubemap、Beer-Lambert、体积散射和后处理。 |
 | 光谱/路径追踪 | #656 Path Tracing (Disney BSDF)、#515 Spectral Path Tracer Test | Disney BSDF 先用 `specTrans/ior/absorption`、State、Beer 吸收和渐进累积建立 RGB 透明 path tracing；Spectral 再把路径颜色改成单波长标量能量，用 CIE/XYZ/sRGB 显示转换、Cauchy/Sellmeier IOR 和 Buffer B 的 sum+alpha 累积解释光谱色散。 |
@@ -48,7 +48,7 @@
 | 子路线 | 先读 | 再读 | 判断标准 |
 |---|---|---|---|
 | 环境贴图透明起步 | #975 DragonBall、#16 Playing marble | #285 Ray Marching Experiment n°35、#39 Perspex Web Lattice | 固定几何 + cubemap 反射/折射 + Fresnel/rim 就能成立，但不讨论真实厚度和多次内部反射。 |
-| Fresnel、TIR 与 Beer 基础光路 | #963 Reflect Refract TIR Fresnel RayT、#492 a study of glass | #936 simple refraction test、#704 Refractive Index、#932 A lonely diamond... | 显式处理 IOR、inside/outside、全内反射、内部路径长度和吸收，适合建立透明材质的物理骨架。 |
+| Fresnel、TIR 与 Beer 基础光路 | #963 Reflect Refract TIR Fresnel RayT、#492 a study of glass | #936 simple refraction test、#704 Refractive Index、#932 A lonely diamond... | #963 是解析求交锚点，负责 Schlick/TIR/Beer/内部 bounce；#492 是 SDF 迁移版，负责 `inside`、`dmod=-1`、distance+材质参数和阶段化 glass study。 |
 | SDF 透明体出口追踪 | #290 IcePrimitives、#512 Refraction + post proc | #149 Spout、#239 prism liquid、#189 Refractive Polyhedron | 命中外表面后还要在介质内部继续 march 到出射面；重点是 entry/exit、出口法线、厚度和吸收。 |
 | 多层透明、液体容器与 ray tree | #607 Multiple Transparency、#454 Liquid in glass | #668 Crystal Drops、#609 2015/12/12、#676 Cosmic Marble | 需要记录当前介质、子光线、能量和反向合成；透明对象互相穿透时不能靠简单 alpha 排序。 |
 | 屏幕水膜、高度场与反馈折射 | #8 Heartfelt、#686 Rain Screen | #905 Water、#224 Displacement with Dispersion | 透明感来自 2D height/normal 对背景 UV 的扰动，或 feedback 位移场；没有真实三维水滴体积。 |
@@ -225,7 +225,7 @@
 
 **做法拆解**
 
-### 当前代码阅读 这是一个解析几何 ray tracer。源码顶部用 #define 暴露参数：外部折射率 1.00029、内部折射率 1.125、物体类型、基础反射率、Beer 吸收系数、是否启用 refraction/reflection/Fresnel，以及 16 次 jittered SSAA。 核心函数分工如下： - RayIntersectSphere、RayIntersectBox、RayIntersectPlane 做解析求交，返回命中距离和法线。主物体可在球、盒、几何宝石之间切换，缩略图使用球。 - LightPixel 做环境光、方向光、简单阴影和可选高光。棋盘平台的接触阴影通过从平台点朝光源方向再求交主物体实现。 - FresnelReflectAmount 使用 Schlick approximation。若光线从高折射率介质进入低折射率介质，会计算 sinT2；当 sinT2 > 1.0 时返回 1，表示 total internal reflection。 - GetSceneRayColor 表示“离开主物体后看到什么”：命中棋盘盒则返回带光照的 checkerboard，否则采样 cubemap。 - GetObjectInternalRayColor 是玻璃教学核心。光线进入物体后，在最多 MAX_RAY_BOUNCES 次循环中求内部交点，累积 Beer 吸收 exp(-OBJECT_ABSORB * distance)，按 Fresnel 权重把一部分光折射出物体采样外部场景，另一部分沿反射方向继续在物体内部弹射。 - RayTracePixelColor 从相机光线出发，…
+### Pass 与数据流 这是单 Image pass 的解析几何 ray tracer。唯一外部输入是 iChannel0 cubemap，用来给玻璃的反射和折射提供高频环境参照；没有 feedback buffer，也没有随机路径累积。mainImage() 只负责 orbit camera、鼠标控制、4x4 jittered SSAA 和 gamma correction，透明材质光路全部发生在 RayTracePixelColor() 与 GetObjectInternalRayColor() 中。 | 阶段 | 输入 | 输出 | 教学重点 | |---|---|---|---| | Camera / SSAA | iMouse、iTime、fragCoord | 16 条 jittered camera rays | 相机和采样只是画面稳定性层，和玻璃光路可以分开读。 | | 外部场景求交 | camera ray、解析球/盒/平面 | 最近命中对象和法线 | 平台 checkerboard 与 cubemap 是折射调试背景，主物体由 OBJECT_TYPE 切换球、盒、宝石。 | | 表面第一次命中 | 外部 IOR、内部 IOR、表面法线 | 外部反射色 + 内部折射入口 | RayTracePixelColor() 先用 Fresnel 分配反射/透射，再把折射光线送进物体内部。 | | 内部 bounce | 内部 ray、MAX_RAY_BOUNCES、吸收系数 | 折射出射贡献 + 内部反射续传 | GetObjectInternalRayColor() 累计内部距离，按 Beer 吸收…
 
 **独特亮点**
 
@@ -415,7 +415,7 @@ GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成
 
 **做法拆解**
 
-### 当前代码阅读 单 Image pass，声明了 musicstream 输入但图像代码主要自足。核心是 9 个 PERIODTIME=25 秒的场景周期，distanceField 根据 PERIOD 在多个 impulse 之间切换：圆角立方体包球、重复小球挖空、mandelbulb 切割、bubble field 等。每个 impulse 不只返回距离，还输出 col/ref/trans/absorb，也就是颜色、反射率、透射率和 Beer 吸收。 render 最多 MAX_BOUNCES=8 次折反射。每次 raymarch 时用 dmod=inside?-1:1 支持从物体内部向外 marching；命中后计算 Fresnel，把反射 ref 提高、透射 trans 降低。若在物体内部，使用 beer = exp(-absorb*t) 做吸收，并在 reflect/refract 之间更新 inside 状态。未命中时采样 procedural sky。最后按周期前后 FADETIME=4 秒混到白色，形成不同玻璃实验的切换。 ### 学习拆解与改写 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质。难度 5，定位：进阶样本。 学习说明： 一个多阶段玻璃折射研究 shader。它把不同 SDF impulse 作为周期性实验对象，在 raymarch 循环中追踪反射、折射、Fresnel、透射和 Beer-Lambert 吸收，展示透明物体内部结构与…
+### Pass 与数据流 这篇也是单 Image pass，但它和 Reflect Refract TIR Fresnel RayT 的解析求交不同：这里用 SDF raymarching 处理透明物体。shader.json 声明了 SoundCloud musicstream 输入，但图像源码没有采样 iChannel0；视觉主体由程序 SDF、程序天空和 iTime 驱动。单帧接近白色时通常是 FADETIME=4 秒的阶段切换，不代表 shader 空白。 | 阶段 | 输入 | 输出 | 教学重点 | |---|---|---|---| | 时间阶段选择 | iTime、PERIODTIME=25、PERIOD mod 9 | 当前 impulse 形体 | 9 个玻璃实验轮播，前后 4 秒 fade-to-white。 | | SDF + 材质返回 | distanceField(p, out col, out ref, out trans, out absorb) | 距离、颜色、反射率、透射率、吸收 | 距离场不只给几何，还把透明材质参数随命中点一起传回。 | | 外部/内部 raymarch | inside、dmod = inside ? -1 : 1 | 命中距离和材质参数 | 从外部找入口用正距离，从内部找出射表面要反转距离语义。 | | 折反射循环 | MAX_BOUNCES=8、ragg、refraction | 多次反射/折射贡献 | 每次命中计算 Fresnel、reflect/refract、Beer 吸收并更新 inside 状态。 | | 后处理显示 | postProces…
 
 **独特亮点**
 
@@ -429,7 +429,7 @@ GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成
 
 **对照阅读**
 
-#391 Bubble Buckey Balls / 重复 buckyball SDF 场景、#944 marble / 玻璃弹珠 raymarch shader、#839 Creation Stone / 透明蓝色宝石/水晶 shader、#807 prism liquid / 透明棱镜与液滴的 raymarch 小品
+#391 Bubble Buckey Balls / 重复 buckyball SDF 场景、#839 Creation Stone / 透明蓝色宝石/水晶 shader、#944 marble / 玻璃弹珠 raymarch shader、#807 prism liquid / 透明棱镜与液滴的 raymarch 小品
 
 **边界与注意**
 

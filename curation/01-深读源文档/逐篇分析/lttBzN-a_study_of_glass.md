@@ -20,13 +20,141 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
-单 Image pass，声明了 musicstream 输入但图像代码主要自足。核心是 9 个 `PERIODTIME=25` 秒的场景周期，`distanceField` 根据 `PERIOD` 在多个 impulse 之间切换：圆角立方体包球、重复小球挖空、mandelbulb 切割、bubble field 等。每个 impulse 不只返回距离，还输出 `col/ref/trans/absorb`，也就是颜色、反射率、透射率和 Beer 吸收。
+这篇也是单 Image pass，但它和 `Reflect Refract TIR Fresnel RayT` 的解析求交不同：这里用 SDF raymarching 处理透明物体。`shader.json` 声明了 SoundCloud `musicstream` 输入，但图像源码没有采样 `iChannel0`；视觉主体由程序 SDF、程序天空和 `iTime` 驱动。单帧接近白色时通常是 `FADETIME=4` 秒的阶段切换，不代表 shader 空白。
 
-`render` 最多 `MAX_BOUNCES=8` 次折反射。每次 raymarch 时用 `dmod=inside?-1:1` 支持从物体内部向外 marching；命中后计算 Fresnel，把反射 `ref` 提高、透射 `trans` 降低。若在物体内部，使用 `beer = exp(-absorb*t)` 做吸收，并在 `reflect`/`refract` 之间更新 `inside` 状态。未命中时采样 procedural sky。最后按周期前后 `FADETIME=4` 秒混到白色，形成不同玻璃实验的切换。
+| 阶段 | 输入 | 输出 | 教学重点 |
+|---|---|---|---|
+| 时间阶段选择 | `iTime`、`PERIODTIME=25`、`PERIOD mod 9` | 当前 impulse 形体 | 9 个玻璃实验轮播，前后 4 秒 fade-to-white。 |
+| SDF + 材质返回 | `distanceField(p, out col, out ref, out trans, out absorb)` | 距离、颜色、反射率、透射率、吸收 | 距离场不只给几何，还把透明材质参数随命中点一起传回。 |
+| 外部/内部 raymarch | `inside`、`dmod = inside ? -1 : 1` | 命中距离和材质参数 | 从外部找入口用正距离，从内部找出射表面要反转距离语义。 |
+| 折反射循环 | `MAX_BOUNCES=8`、`ragg`、`refraction` | 多次反射/折射贡献 | 每次命中计算 Fresnel、reflect/refract、Beer 吸收并更新 inside 状态。 |
+| 后处理显示 | `postProcess()`、white fade | 最终画面 | 低对比玻璃需要多时间点查看，不适合只看默认单帧。 |
 
-### 学习拆解与改写
+核心数据流是：`mainImage()` 生成屏幕射线，`getSample()` 根据当前周期布置相机，`render()` 循环追踪折反射，`rayMarch()` 调 `distanceField()` 找命中点并带回材质参数。它的学习位置正好接在 `Reflect Refract TIR Fresnel RayT` 之后：先用解析球理解 Fresnel/TIR/Beer，再看这里如何把同一光路迁移到 SDF 内部 marching。
+
+### 核心函数与带注释代码
+
+每个 impulse 都返回几何距离和材质参数。普通 SDF 只返回一个 float；这里把 `col/ref/trans/absorb` 作为 `out` 参数返回，因此 shading 阶段不需要重新猜材质。
+
+```glsl
+float impulse1(in vec3 p, out vec3 col,
+               out float ref, out float trans, out vec3 absorb)
+{
+    col    = vec3(0.3);
+    ref    = 0.2;                  // 基础反射率
+    trans  = 0.9;                  // 透射比例
+    absorb = 0.5 * vec3(1.0, 2.0, 3.0);
+
+    float s  = sdSphere(p, 0.6);
+    float is = sdSphere(p, 0.8);
+    float rc = sdRoundCube(p, 1.0);
+    float d = max(rc, -is);        // 圆角盒挖空
+    d = min(d, s);                 // 再与球体组合
+    return d;
+}
+```
+
+`distanceField()` 用 `PERIOD` 在 9 个实验阶段中切换。阶段里会复用圆角立方体、重复球、mandelbulb、bubble field 等 impulse；地面/背景盒也在同一函数里返回，这让每次 march 都能得到“最近几何 + 当前材质”。
+
+```glsl
+float distanceField(in vec3 p, out vec3 col,
+                    out float ref, out float trans, out vec3 absorb)
+{
+    int period = int(PERIOD);
+    float i = 10000000.0;
+    if (period == 0)      i = impulse1(p, col, ref, trans, absorb);
+    else if (period == 1) i = impulse2(p, col, ref, trans, absorb);
+    else if (period == 2) i = impulse4(p, col, ref, trans, absorb);
+    else if (period == 3) i = impulse3(p, col, ref, trans, absorb);
+    // ...
+
+    float rc = sdRoundCube(p - vec3(0.0, -5.05, 0.0), 4.0);
+    float d = min(rc, i);
+    if (d == rc) {
+        col = vec3(1.0);
+        ref = 0.2;
+        trans = 0.0;               // 底部盒子不透明
+    }
+    return d;
+}
+```
+
+内部 marching 的关键是 `dmod`。外部时 `dmod=1`，距离越小越接近表面；进入透明体后，普通 SDF 距离为负，源码用 `dmod=-1` 把“向外找出射面”的问题重新变成正步长 marching。
+
+```glsl
+float rayMarch(float dmod, vec3 ro, inout vec3 rd,
+               float mint, float minstep,
+               out int rep, out vec3 col,
+               out float ref, out float trans, out vec3 absorb)
+{
+    float t = mint;
+    for (int i = 0; i < MAX_RAY_MARCHES; i++) {
+        float distance_ = distanceField(ro + rd * t, col, ref, trans, absorb);
+        float distance = dmod * distance_; // inside 时把负距离翻成正步长
+        if (distance < TOLERANCE * t || t > MAX_RAY_LENGTH) break;
+        t += max(distance, minstep);
+        rep = i;
+    }
+    return t;
+}
+```
+
+`render()` 是多 bounce 透明状态机。`ragg` 是剩余贡献权重，`inside` 决定当前是在空气还是玻璃内部。每次命中后，源码用 `pow(1.0 - abs(dot(nor, rd)), 2.0)` 做一个简化 Fresnel，把反射率推向 1、透射推向 0；在内部时翻转法线并使用倒数折射率。
+
+```glsl
+for (int i = 0; i < MAX_BOUNCES; ++i)
+{
+    if (maxComp(ragg) < 0.01) break;
+    float dmod = inside ? -1.0 : 1.0;
+    float t = rayMarch(dmod, ro, rd, mint, minstep, rep, col, ref, trans, absorb);
+
+    vec3 pos = ro + t * rd;
+    vec3 nor = normal(pos);
+    float fresnel = pow(1.0 - abs(dot(nor, rd)), 2.0);
+    ref = mix(ref, 1.0, fresnel);
+    trans = mix(trans, 0.0, fresnel);
+
+    float mref = refraction;
+    if (inside) {
+        nor = -nor;
+        mref = 1.0 / refraction;
+    }
+
+    vec3 refl = reflect(rd, nor);
+    vec3 refr = refract(rd, nor, mref);
+```
+
+Beer-Lambert 吸收只在内部段生效。`beer = exp(-absorb * t)` 让本次内部行进距离越长，颜色衰减越强；这和把透明物体简单乘一个固定 tint 完全不同。
+
+```glsl
+vec3 beer = vec3(1.0);
+if (inside) {
+    beer = exp(-absorb * t);       // 内部段按路径长度吸收
+}
+
+final += (1.0 - trans) * ragg * beer * mcol;
+ragg  *= trans * beer;             // 透射剩余能量进入下一段
+ro = pos;
+
+if (refr == vec3(0.0)) {
+    rd = refl;                     // refract 失败，走全内反射
+} else {
+    rd = refr;
+    inside = !inside;              // 成功折射后切换介质状态
+}
+```
+
+时间切换发生在 `mainImage()`。每个 25 秒阶段开头和结尾各有白色淡入/淡出，所以前端预览或教材截图要避开 0-4 秒和 21-25 秒。
+
+```glsl
+float whiteIn  = 1.0 - smoothstep(0.0, FADETIME, time);
+float whiteOut = smoothstep(PERIODTIME - FADETIME, PERIODTIME, time);
+fragColor = vec4(mix(postProcess(col, q), vec3(1.0), whiteOut + whiteIn), 1.0);
+```
+
+### 教学拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质。难度 5，定位：进阶样本。
 
@@ -39,6 +167,7 @@ deep_status: reviewed_visual_and_code
 - inside 状态配合 dmod=-1 是处理透明物体内部 marching 的关键。
 - Beer 吸收 exp(-absorb*t) 能让玻璃厚度和颜色相关联。
 - 用周期切换多个 impulse，是整理材质实验合集的简单框架。
+- 与 `Reflect Refract TIR Fresnel RayT` 的差异：前者用解析球/盒讲最小光路，后者把相同概念搬进 SDF，新增了距离场材质返回、内部负距离 marching、阶段化 impulse 和 white fade 预览边界。
 
 练习方向：
 - 第一阶段建立多时间点预览。只显示 9 个 `PERIODTIME=25` 秒玻璃 impulse 的 SDF 外形，避开 fade-to-white 时段，并为每个阶段保存固定时间截图。
@@ -51,7 +180,7 @@ deep_status: reviewed_visual_and_code
 - 加 total internal reflection 失败/成功案例：从内部向外射出时改变入射角，观察何时 `refract` 失败并应转为反射。inside marching 如果不处理这个分支，玻璃边缘会出现穿透或黑斑。
 - 为前端预览生成九宫格时间轴方案：每个 PERIOD 选避开 fade 的时间点，缩略图显示 impulse 名称和当前材质参数。单帧接近白色时，这种 shader 必须靠时间切片学习。
 
-### 学习拆解与前端展示补充
+前端展示建议：
 
 - 这篇应作为透明介质 raymarching 的多阶段实验合集。前端不能只取单帧截图，必须按 9 个 `PERIODTIME=25` 秒阶段做时间轴九宫格，并避开 fade-to-white 的时段。
 - 距离场返回材质参数是第一学习重点。前端应显示每个 impulse 的 distance、`col`、`ref`、`trans`、`absorb`，让用户看到透明材质数据不是只在 shading 函数里凭空生成。
