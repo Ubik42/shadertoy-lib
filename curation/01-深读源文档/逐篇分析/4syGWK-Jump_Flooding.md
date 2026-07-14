@@ -25,6 +25,16 @@ Jump Flooding 是一个 Jump Flooding Algorithm 距离变换可视化。缩略�
 
 ## 代码理解与教学拆解
 
+### 完整带中文注释源码
+
+完整教学源码已迁移到 [中文注释源码/4syGWK-Jump_Flooding](../中文注释源码/4syGWK-Jump_Flooding/)。
+
+| Pass | 完整中文注释源码 |
+|---|---|
+| Buffer A | [buffer_a.glsl](../中文注释源码/4syGWK-Jump_Flooding/buffer_a.glsl) |
+| Buffer B | [buffer_b.glsl](../中文注释源码/4syGWK-Jump_Flooding/buffer_b.glsl) |
+| Image | [image.glsl](../中文注释源码/4syGWK-Jump_Flooding/image.glsl) |
+
 ### 当前代码阅读
 
 代码结构为 Buf A + Buf B + Image，复杂度 medium。Buf A 是核心 JFA 迭代 buffer，自读上一帧；Buf B 根据当前演示阶段保存某一步快照；Image 把最近种子坐标转换成方向或距离颜色。

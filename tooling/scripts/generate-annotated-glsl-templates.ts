@@ -266,6 +266,35 @@ const targets: Target[] = [
       ['t += clamp(0.5 - dn*dn*.05, 0.09, 0.3);', '// 辅助密度越关键步子越小，空区步子越大；改它时必须与 fog/opacity 的积分误差一起检查。\n\t\tt += clamp(0.5 - dn*dn*.05, 0.09, 0.3);'],
     ],
   },
+  {
+    shader: '4syGWK-Jump_Flooding',
+    sourceFolder: '000144-4syGWK-Jump_Flooding',
+    file: 'buffer_a.glsl',
+    notes: [
+      ['void mainImage( out vec4 fragColor, in vec2 fragCoord )', '// JFA 主状态 Pass：RG 始终保存“最近种子像素坐标”，不是距离或最终颜色。\nvoid mainImage( out vec4 fragColor, in vec2 fragCoord )'],
+      ['if (iter < 0.5) {', '// 第 0 轮初始化：输入 mask 的种子像素写自己的 fragCoord，其他像素写零。\n    if (iter < 0.5) {'],
+      ['int stepwidth = int(exp2(11.0 - level)+0.5);', '// 步长按 2 的幂从大到小缩短；12 轮即可在大分辨率上近似传播最近种子。\n        int stepwidth = int(exp2(11.0 - level)+0.5);'],
+      ['for (int y = -1; y <= 1; ++y) {', '// 3x3 候选窗口：从上一帧读取相隔 stepwidth 的 nearest seed，选择到当前像素距离最小者。\n        for (int y = -1; y <= 1; ++y) {'],
+    ],
+  },
+  {
+    shader: '4syGWK-Jump_Flooding',
+    sourceFolder: '000144-4syGWK-Jump_Flooding',
+    file: 'buffer_b.glsl',
+    notes: [
+      ['void mainImage( out vec4 fragColor, in vec2 fragCoord )', '// 教学快照 Pass：按时间冻结 Buffer A 的某轮传播，否则保持上一张快照，算法本身不依赖它。\nvoid mainImage( out vec4 fragColor, in vec2 fragCoord )'],
+      ['if ((iter == frame) || ((frame > 12) && (iter == 12))) {', '// 仅在目标迭代抵达时复制 Buffer A；这让 Image 能稳定展示中间传播阶段。\n    if ((iter == frame) || ((frame > 12) && (iter == 12))) {'],
+    ],
+  },
+  {
+    shader: '4syGWK-Jump_Flooding',
+    sourceFolder: '000144-4syGWK-Jump_Flooding',
+    file: 'image.glsl',
+    notes: [
+      ['void mainImage( out vec4 fragColor, in vec2 fragCoord )', '// 展示 Pass：从最近 seed 坐标派生方向、距离环和边界；不再改变 JFA 状态。\nvoid mainImage( out vec4 fragColor, in vec2 fragCoord )'],
+      ['vec2 nearest = load1(ivec2(fragCoord + 0.5)).xy / iResolution.xy;', '// Buffer B 的 RG 是最近种子坐标；除以分辨率后才得到可用于距离和方向的 UV。\n    vec2 nearest = load1(ivec2(fragCoord + 0.5)).xy / iResolution.xy;'],
+    ],
+  },
 ];
 
 async function main(): Promise<void> {
