@@ -60,3 +60,6 @@
 - `4ddcRn`：解析球与最多 128 次查询的 SDF 水体竞争最近命中，并维护介质内外状态。
 - `Wt3XRX`：Buffer B 只写世界命中点，后续 Pass 由该点重建法线、材质与历史对应。
 - `ldSSzV`：主追踪使用低频几何场，命中着色才切换到高频细场求法线和 AO。
+- `XdcyDM`、`slccDX`：外壳步进后分别把几何缓存或出口距离交给内部晶体密度路径。
+- `lttBzN`、`MscXzn`、`flGyDd`、`flcSW2`、`lsXGzH`：在外部命中骨架上增加内部负距离出射追踪。
+- `MsKBDG`、`XlSBRW`、`7t3SW8`、`4dt3zn`、`fljGWV`、`lslSRf`、`4d3GW7`、`llSSWW`：以各自距离场、预算和材质协议接入同一命中骨架。

@@ -55,3 +55,4 @@
 - [Entangled Vines](../逐篇分析/MlBSDW-Entangled_Vines.md)：锐化法线权重，凹凸与材质色合计 15 次纹理采样。
 - [Steel Lattice](../逐篇分析/4tlSWl-Steel_Lattice.md)：三向投影负责钢材与反射噪声，程序 bump 采用同一切平面梯度协议。
 - [Cellular Tiled Tunnel](../逐篇分析/MscSDB-Cellular_Tiled_Tunnel.md)：同一纹理同时提供铜色底纹和三向差分微法线。
+- `MscXzn`：三频三向纹理查询构造冰面粗糙法线；实现直接加入三维梯度，未投影到切平面。

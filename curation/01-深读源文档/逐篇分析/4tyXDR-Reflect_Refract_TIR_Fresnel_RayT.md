@@ -23,143 +23,86 @@ deep_status: reviewed_visual_and_code_refraction_fresnel
 
 ## 代码理解与教学拆解
 
-### Pass 与数据流
+### 整体流程伪代码
 
-这是单 Image pass 的解析几何 ray tracer。唯一外部输入是 `iChannel0` cubemap，用来给玻璃的反射和折射提供高频环境参照；没有 feedback buffer，也没有随机路径累积。`mainImage()` 只负责 orbit camera、鼠标控制、4x4 jittered SSAA 和 gamma correction，透明材质光路全部发生在 `RayTracePixelColor()` 与 `GetObjectInternalRayColor()` 中。
-
-| 阶段 | 输入 | 输出 | 教学重点 |
-|---|---|---|---|
-| Camera / SSAA | `iMouse`、`iTime`、`fragCoord` | 16 条 jittered camera rays | 相机和采样只是画面稳定性层，和玻璃光路可以分开读。 |
-| 外部场景求交 | camera ray、解析球/盒/平面 | 最近命中对象和法线 | 平台 checkerboard 与 cubemap 是折射调试背景，主物体由 `OBJECT_TYPE` 切换球、盒、宝石。 |
-| 表面第一次命中 | 外部 IOR、内部 IOR、表面法线 | 外部反射色 + 内部折射入口 | `RayTracePixelColor()` 先用 Fresnel 分配反射/透射，再把折射光线送进物体内部。 |
-| 内部 bounce | 内部 ray、`MAX_RAY_BOUNCES`、吸收系数 | 折射出射贡献 + 内部反射续传 | `GetObjectInternalRayColor()` 累计内部距离，按 Beer 吸收衰减，遇到 TIR 时继续反射。 |
-| 外部采样 | 出射 ray 或反射 ray | checkerboard / cubemap 颜色 | `GetSceneRayColor()` 表示“离开玻璃后看到什么”。 |
-
-这条数据流的重点是“显式光路”，不是 path tracing。它没有随机 BSDF lobe、没有逐帧累积、没有真实 caustics；但它非常适合第一次讲清楚透明材质的四个基础问题：反射和折射怎么分权重、全内反射怎么触发、内部路径长度怎么影响颜色、为什么需要高频背景来观察折射。
-
-### 核心函数与带注释代码
-
-源码顶部的宏就是教学参数面板。`REFRACTIVE_INDEX_OUTSIDE` 和 `REFRACTIVE_INDEX_INSIDE` 决定折射率比，`OBJECT_ABSORB` 是 Beer-Lambert 吸收系数，`OBJECT_TYPE` 决定主物体是球、盒还是宝石切面。
-
-```glsl
-#define REFRACTIVE_INDEX_OUTSIDE 1.00029
-#define REFRACTIVE_INDEX_INSIDE  1.125
-#define OBJECT_TYPE 0
-#define OBJECT_REFLECTIVITY 0.01
-#define OBJECT_ABSORB vec3(8.0, 8.0, 3.0)
-#define MAX_RAY_BOUNCES 10
+```text
+引用 公共逻辑::解析射线基元求交与最近命中
+引用 公共逻辑::透明介质的Fresnel全反射与Beer吸收
+函数 f主图像(像素坐标):
+    相机 = f建立世界空间环绕相机(鼠标, 时间)
+    累计颜色 = (0, 0, 0)
+    对 子样本 从 1 到 16:
+        抖动射线 = f构造分层抖动相机射线(像素坐标, 子样本, 相机)
+        [1] 最近命中 = f合并最近命中(f解析平台盒求交(抖动射线), f解析主物体求交(抖动射线))
+        如果 最近命中是天空: 子样本颜色 = f采样立方体环境(抖动射线.方向)
+        否则如果 最近命中是平台: 子样本颜色 = f棋盘平台光照(最近命中)
+        否则:
+            [2] 外表反射率 = fSchlick与全反射权重(外部折射率, 内部折射率, 最近命中)
+            反射方向 = f反射(抖动射线.方向, 最近命中.法线)
+            反射颜色 = f场景射线颜色(最近命中.位置 + 0.001 * 反射方向, 反射方向)
+            入射方向 = f折射(抖动射线.方向, 最近命中.法线, 外部折射率 / 内部折射率)
+            [3] 内部颜色 = f追踪内部主链(最近命中.位置 + 0.001 * 入射方向, 入射方向)
+            子样本颜色 = 外表反射率 * 反射颜色 + (1 - 外表反射率) * 内部颜色
+        累计颜色 = f增量平均(累计颜色, 子样本颜色, 子样本)
+    返回 f伽马编码(累计颜色, 1 / 2.2)
+函数 f追踪内部主链(起点, 方向):
+    剩余权重 = 1; 累计内距 = 0; 出射累计 = (0, 0, 0)
+    最多循环 10 次:
+        [4] 出口命中 = f解析主物体求交(起点, 方向)
+        如果 出口命中无效: 返回 出射累计
+        累计内距 += 出口命中.距离
+        [5] 吸收 = f指数(-吸收系数 * 累计内距)
+        内反射率 = fSchlick与全反射权重(内部折射率, 外部折射率, 出口命中)
+        出射方向 = f折射(方向, 出口命中.法线, 内部折射率 / 外部折射率)
+        出射累计 += f场景射线颜色(出口命中.位置 + 0.001 * 出射方向, 出射方向) * (1 - 内反射率) * 剩余权重 * 吸收
+        方向 = f反射(方向, 出口命中.法线); 起点 = 出口命中.位置 + 0.001 * 方向; 剩余权重 *= 内反射率
+    返回 出射累计
 ```
 
-解析求交返回 `vec4(t, normal)`。球体求交里如果相机射线从球体内部出发，会取另一侧交点并把法线翻转；这保证内部 bounce 看到的是“向介质外侧”的边界法线。
+### 逻辑梳理
 
-```glsl
-vec4 RayIntersectSphere(in vec3 rayPos, in vec3 rayDir, in vec4 sphere)
-{
-    vec3 m = rayPos - sphere.xyz;
-    float b = dot(m, rayDir);
-    float c = dot(m, m) - sphere.w * sphere.w;
-    float discr = b * b - c;
-    if(c > 0.0 && b > 0.0) return vec4(-1.0);
-    if(discr < 0.0) return vec4(-1.0);
+1. Image 是唯一 Pass，`iChannel0` 是 cubemap；像素先转成以世界原点为目标的环绕相机射线，鼠标未按下时相机随时间旋转。
+2. 每像素执行 16 条抖动射线。每条射线都解析测试棋盘平台盒和默认半径 `0.5` 的球，并以距离决定最近可见物；盒和 gem 只是 `OBJECT_TYPE` 的未启用编译分支。
+3. 未命中时直接采 cubemap，平台命中时做棋盘纹理、方向光和可选主物体阴影；命中透明球时才进入折反射主链。
+4. 外表面用 `FresnelReflectAmount()` 分配反射与入射能量，反射光去查询平台或 cubemap，折射光进入球内。
+5. 内部路径最多命中球面 10 次；每次累计真实段长、加入当前可出射贡献，再把剩余权重沿镜面反射方向传给下一次循环。无交点或预算耗尽即停止，没有按低吞吐量提前结束。
+6. 16 个子样本以增量平均合成，最后只做 `1/2.2` gamma。画面中的厚处偏蓝、掠射亮边和背景扭曲分别来自累计吸收、Fresnel/TIR 和环境折射，而不是 alpha 混合。
 
-    float normalMultiplier = 1.0;
-    float collisionTime = -b - sqrt(discr);
-    if (collisionTime < 0.0) {
-        collisionTime = -b + sqrt(discr);
-        normalMultiplier = -1.0; // 从内部命中另一侧，法线要翻过来
-    }
-    vec3 normal = normalize((rayPos + rayDir * collisionTime) - sphere.xyz) * normalMultiplier;
-    return vec4(collisionTime, normal);
-}
-```
+### 关键算法
 
-`FresnelReflectAmount()` 是本例的第一锚点函数。Schlick 近似先给角度相关反射率；当 `n1 > n2` 时说明光线正从高折射率介质射向低折射率介质，需要额外判断 `sinT2 > 1.0`。这个条件成立时折射方向不存在，函数直接返回 1，也就是全内反射。
+**1. 解析求交与最近命中。** 复用[解析射线基元求交与最近命中](../公共逻辑/解析射线基元求交与最近命中.md)。本例的 `RayIntersectSphere()` 在近根为负时选择远根并翻转法线，因此同一函数同时处理球外入射和球内出射；平台使用 slab 盒求交。默认每条子样本固定做 1 次平台盒测试和 1 次主物体测试，透明命中后还会再做 1 次反射场景盒测试以及最多 10 次内部主物体、10 次出射场景盒测试。
 
-```glsl
-float FresnelReflectAmount(float n1, float n2, vec3 normal, vec3 incident)
-{
-    float r0 = (n1 - n2) / (n1 + n2);
-    r0 *= r0;
-    float cosX = -dot(normal, incident);
+**2. Schlick 权重同时处理临界角。** 复用[透明介质的 Fresnel、全反射与 Beer 吸收](../公共逻辑/透明介质的Fresnel全反射与Beer吸收.md)。`r0=((n1-n2)/(n1+n2))^2` 给出正入射基础反射率，`r0+(1-r0)(1-cosX)^5` 让掠射角趋向全反射。从高折射率到低折射率时，代码先算 `sinT2=(n1/n2)^2(1-cosX^2)`；大于 1 就返回反射率 1。默认 `n外=1.00029`、`n内=1.125`，折射较弱；提高内部 IOR 会增强弯折并扩大 TIR 角域。调用处把 `normal` 与 `incident` 的语义顺序写反，但函数只使用二者点积，所以当前结果不变。
 
-    if (n1 > n2) {
-        float n = n1 / n2;
-        float sinT2 = n * n * (1.0 - cosX * cosX);
-        if (sinT2 > 1.0) return 1.0; // total internal reflection
-        cosX = sqrt(1.0 - sinT2);
-    }
+**3. 外反射与内部主链分工。** `RayTracePixelColor()` 只在外表分一次权：反射方向立即调用 `GetSceneRayColor()`，折射方向交给 `GetObjectInternalRayColor()`。每条透明子样本最多执行 11 次场景颜色查询，即外反射 1 次、每个内部 bounce 出射 1 次；这些查询命中平台时不采 cubemap，错过平台时各采 1 次 cubemap，因此 cubemap 上限是每像素 `16*11=176` 次。
 
-    float x = 1.0 - cosX;
-    float ret = r0 + (1.0 - r0) * x * x * x * x * x;
-    return OBJECT_REFLECTIVITY + (1.0 - OBJECT_REFLECTIVITY) * ret;
-}
-```
+**4. 固定十次内部反射。** `GetObjectInternalRayColor()` 每轮先求下一出口，再计算出射贡献，随后无条件沿反射方向继续。默认球体会持续有出口交点，所以通常跑满 10 轮；完整透明命中链每条子样本有 11 次核心主物体求交，平台光照若触发阴影判断，还可额外调用最多 11 次主物体求交。乘上 16x SSAA，核心主物体求交上限为 176 次，阴影附加上限也是 176 次。TIR 时 `refract()` 会给零向量，但代码仍发起一个权重为零的场景查询，这是实现冗余而非额外光路。
 
-`RayTracePixelColor()` 负责第一次从空气打到玻璃。它先同时测试平台和主物体；如果主物体更近，就把表面贡献拆成两条路径：反射路径立刻采外部场景，折射路径进入 `GetObjectInternalRayColor()`。
+**5. 累计距离吸收。** 每段长度先加到 `absorbDistance`，再计算 `exp(-OBJECT_ABSORB*absorbDistance)`；默认吸收系数 `(8,8,3)` 让红绿衰减比蓝色快，路径越长越偏蓝。它适合表现均匀介质，但每个 bounce 都用“从入口至当前出口”的累计吸收乘当前出射项，并非完整 BSDF 路径积分。`OBJECT_DIFFUSE=0` 且 `OBJECT_SPECPOWER=0`，两处 `LightPixel()` 表面附加项当前恒为零，属于保留但不生效的代码。
 
-```glsl
-float reflectMultiplier =
-    FresnelReflectAmount(REFRACTIVE_INDEX_OUTSIDE,
-                         REFRACTIVE_INDEX_INSIDE,
-                         rayDir, rayInfo.yzw);
-float refractMultiplier = 1.0 - reflectMultiplier;
+### 难点效果怎样形成
 
-vec3 reflectDir = reflect(rayDir, rayInfo.yzw);
-ret += GetSceneRayColor(rayPos + reflectDir * 0.001, reflectDir)
-     * reflectMultiplier;
+玻璃感由三层共同成立。第一层是棋盘平台与 cubemap 提供高频参照，使反射和折射方向变化可见；第二层是外表 Fresnel 与内部 TIR 把正视透射、掠射反射分开；第三层是累计段长吸收把几何厚度变成颜色差异。16x SSAA 只平滑轮廓与高频棋盘，不产生透明光路。
 
-vec3 refractDir = refract(rayDir, rayInfo.yzw,
-                          REFRACTIVE_INDEX_OUTSIDE / REFRACTIVE_INDEX_INSIDE);
-ret += GetObjectInternalRayColor(rayPos + refractDir * 0.001, refractDir)
-     * refractMultiplier;
-```
+可验证删层：删除 `GetObjectInternalRayColor()` 中的 `absorbDistance` 累加与 `exp(...)` 乘法，球的反射、折射扭曲、TIR 亮边和棋盘背景仍保留，但厚路径的蓝色染色消失，球会接近无色清玻璃；再把内部循环改成只执行一次，首个背面折射仍在，后续内部反射形成的边缘层次消失。实现边界是确定性解析 ray tracer：没有粗糙微表面、随机 BSDF 积分、焦散或递归分支树，`MAX_RAY_BOUNCES` 只是固定预算。
 
-`GetObjectInternalRayColor()` 是本例最值得逐行读的部分。每次内部命中都会增加 `absorbDistance`，用 `exp(-OBJECT_ABSORB * absorbDistance)` 得到距离吸收；同时再次计算内部到外部的 Fresnel，把能出射的部分采样外部场景，剩下的部分沿反射方向继续。
+## 其他信息
 
-```glsl
-float multiplier = 1.0;
-float absorbDistance = 0.0;
-for (int i = 0; i < MAX_RAY_BOUNCES; ++i)
-{
-    vec4 rayInfo = RayIntersectObject(rayPos, rayDir);
-    if (rayInfo.x < 0.0) return ret;
+### 可复用技巧
 
-    rayPos += rayDir * rayInfo.x;
-    absorbDistance += rayInfo.x;
-    vec3 absorb = exp(-OBJECT_ABSORB * absorbDistance);
+- 透明材质调试需要一个有高频参照的背景，checkerboard 和 cubemap 都能让折射扭曲变得可见。
+- Fresnel 应同时影响反射和透射权重；边缘视角反射更强，正视角透射更强。
+- 全内反射可以自然来自折射率和入射角判断，不需要手工画亮边。
+- Beer absorption 应按光线在介质内走过的距离累积，不能只乘一个固定颜色。
+- 单 Image pass 也可以做教育向 ray tracer，只要对象数量少、求交解析、反弹次数有限。
 
-    float reflectMultiplier =
-        FresnelReflectAmount(REFRACTIVE_INDEX_INSIDE,
-                             REFRACTIVE_INDEX_OUTSIDE,
-                             rayDir, rayInfo.yzw);
-    float refractMultiplier = 1.0 - reflectMultiplier;
+### 局限
 
-    vec3 refractDir = refract(rayDir, rayInfo.yzw,
-                              REFRACTIVE_INDEX_INSIDE / REFRACTIVE_INDEX_OUTSIDE);
-    ret += GetSceneRayColor(rayPos + refractDir * 0.001, refractDir)
-         * refractMultiplier * multiplier * absorb;
-
-    rayDir = reflect(rayDir, rayInfo.yzw);
-    rayPos += rayDir * 0.001;
-    multiplier *= reflectMultiplier;
-}
-```
-
-最后，`GetSceneRayColor()` 让出射光线看到棋盘盒或 cubemap。checkerboard 是教学必需品：没有高频格子或环境纹理，折射扭曲很难被观察到。
-
-```glsl
-vec3 GetSceneRayColor(in vec3 rayPos, in vec3 rayDir)
-{
-    vec2 uv;
-    vec4 hit = RayIntersectBox(rayPos + vec3(0.0, 1.51, 0.0),
-                               rayDir, vec3(1.0), uv);
-    if (hit.x >= 0.0) {
-        return LightPixel(rayPos + rayDir * hit.x, rayDir,
-                          Checkerboard(uv), hit.yzw, 100.0, true);
-    }
-    return texture(iChannel0, rayDir).rgb;
-}
-```
+- 这不是完整物理路径追踪；没有 rough refraction、色散、能量严格守恒、多光源重要性采样或真实 caustics。
+- 主物体和棋盘都是解析几何，没有模型资源；真实复杂玻璃模型需要另外的 mesh/ray intersection 或 SDF 表达。
+- 透明效果依赖 cubemap，缺少环境贴图时折射/反射会失去大量可读信息。
+- `MAX_RAY_BOUNCES` 和 16 次 SSAA 会增加成本，移动端或低性能 viewer 需要降级。
+- 参数是教学向宏开关，适合实验，不适合直接当材质系统接口。
 
 ### 教学拆解与改写
 
@@ -193,24 +136,6 @@ vec3 GetSceneRayColor(in vec3 rayPos, in vec3 rayDir)
 - 建 internal-bounce path viewer。逐 bounce 显示内部交点、法线翻转、反射方向、折射出射方向、ray origin 偏移、路径长度和是否继续在介质内弹射。
 - 做 Beer-absorption lab。把内部 path length、`exp(-absorb*distance)`、固定 tint、真实距离吸收和不同 `MAX_RAY_BOUNCES` 结果并排比较。
 - 前端展示建议：提供 ray path overlay、Fresnel/TIR charts、internal bounce table、Beer absorption controls、object-type switcher、SSAA/bounce performance presets、cubemap dependency badge 和“透明材质解析 ray tracer 教学样本非完整路径追踪器”提示。
-
-## 其他信息
-
-### 可复用技巧
-
-- 透明材质调试需要一个有高频参照的背景，checkerboard 和 cubemap 都能让折射扭曲变得可见。
-- Fresnel 应同时影响反射和透射权重；边缘视角反射更强，正视角透射更强。
-- 全内反射可以自然来自折射率和入射角判断，不需要手工画亮边。
-- Beer absorption 应按光线在介质内走过的距离累积，不能只乘一个固定颜色。
-- 单 Image pass 也可以做教育向 ray tracer，只要对象数量少、求交解析、反弹次数有限。
-
-### 局限
-
-- 这不是完整物理路径追踪；没有 rough refraction、色散、能量严格守恒、多光源重要性采样或真实 caustics。
-- 主物体和棋盘都是解析几何，没有模型资源；真实复杂玻璃模型需要另外的 mesh/ray intersection 或 SDF 表达。
-- 透明效果依赖 cubemap，缺少环境贴图时折射/反射会失去大量可读信息。
-- `MAX_RAY_BOUNCES` 和 16 次 SSAA 会增加成本，移动端或低性能 viewer 需要降级。
-- 参数是教学向宏开关，适合实验，不适合直接当材质系统接口。
 
 ### 二次复查记录
 

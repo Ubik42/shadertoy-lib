@@ -20,172 +20,84 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### Pass 与数据流
+### 整体流程伪代码
 
-这篇是“多层透明 ray tree”的标准案例。它解决的是 `Liquid in glass` 没有解决的问题：一次命中透明物体时，反射和折射两条贡献都应该保留，而 GLSL 没有递归函数可用。作者用固定长度数组 `RayInfo rayStack[12]` 先前向展开反射/折射子光线，再从栈尾反向合成颜色。
-
-| Pass | 输入 | 输出 | 教学作用 |
-|---|---|---|---|
-| Buffer A | channel 1 cubemap、channel 2/3 纹理、可读上一帧 buffer | HDR 颜色 + alpha 中的 CoC | SDF 场景、材质、光照、`RayInfo rayStack[12]`、透明 ray tree 展开与反向合成。 |
-| Image | `iChannel0 = Buffer A` | 最终颜色 | 读取 Buffer A 的 RGB 和 CoC，用黄金角 32 taps 做景深，再做 exposure、ColorGrade 和 Tonemap。 |
-
-Buffer A 可以分成三层数据流：
-
-1. 场景层：`Scene_GetDistance()` 组织地面、gloss paint 球、玻璃球/碗、酒杯和酒液。`iInsideObject` 控制当前 ray 在某个透明物体内时该物体距离取反，从而找出射面。
-2. 材质层：`Scene_GetSurfaceInfo()` 按 material id 输出 `vR0`、`fSmoothness`、`fTransparency`、`fRefractiveIndex`。玻璃 IOR 为 1.5，酒液 IOR 为 1.3，透明度和颜色由局部位置/纹理调制。
-3. 光线树层：`Scene_GetColorAndDepth()` 初始化主 ray，前向循环创建 child ray 并记录 `iChild0/iChild1`，反向循环读取 child 颜色，按 `vAmount` 累加回父 ray，再应用玻璃/酒液吸收和环境 FX。
-
-### 核心函数与带注释代码
-
-`RayInfo` 是这篇的核心数据结构。它把递归调用栈显式写成数组元素：每个元素知道自己从哪里来、往哪走、还剩多少距离、当前介质折射率、当前 inside object、颜色、能量权重和两个 child index。
-
-```glsl
-struct RayInfo
-{
-    vec3 vRayOrigin;
-    vec3 vRayDir;
-    float fStartDist;
-    float fLengthRemaining;
-
-    float fRefractiveIndex; // 当前介质 IOR
-
-    int iObjectId;          // 当前所在透明物体，-1 表示空气/外部
-    float fDist;
-    vec3 vColor;
-    vec3 vAmount;           // 本 ray 对父节点的能量权重
-
-    int iChild0;            // 反射 child
-    int iChild1;            // 折射 child
-};
-
-#define RAY_STACK_SIZE 12
-RayInfo rayStack[RAY_STACK_SIZE];
+```text
+引用 公共逻辑::符号翻转的SDF介质内部出射追踪
+引用 公共逻辑::透明介质的Fresnel全反射与Beer吸收
+函数 f缓冲区A(像素坐标):
+    世界射线 = f建立世界空间相机射线(像素坐标, 鼠标相机)
+    [1] 光线栈 = f初始化固定数组(容量12, 根射线, 空气折射率1, 能量1)
+    当前槽 = 0; 下一空槽 = 1
+    最多循环 12 次:
+        如果 当前槽 >= 12: 结束循环
+        当前光线 = f读取槽(光线栈, 当前槽)
+        如果 当前光线.剩余长度 <= 0: 继续循环
+        [2] 命中 = f场景距离步进(当前光线, 当前介质物体, 最多96步, 阈值0.001, 最远为剩余长度)
+        如果 命中天空: 当前光线.颜色 = f采样立方体环境(当前光线.方向)
+        否则:
+            表面 = f重建材质法线光照(命中, 当前介质物体)
+            反射权重 = fSchlick反射率(当前光线, 表面); 透射权重 = (1 - 反射权重) * 表面.透明度
+            [3] 如果 透射有效 且 f能量和(透射权重 * 当前光线.能量) > 0.01:
+                折射子光线 = f建立折射子光线并切换所在物体与折射率(当前光线, 表面, 命中)
+                如果 折射方向有效: f写入子槽(下一空槽, 折射子光线); 当前光线.折射子槽 = 下一空槽; 下一空槽 += 1
+            否则如果 f能量和(反射权重 * 当前光线.能量) > 0.01:
+                反射子光线 = f建立反射子光线并继承介质(当前光线, 表面)
+                f写入子槽(下一空槽, 反射子光线); 当前光线.反射子槽 = 下一空槽; 下一空槽 += 1
+        f写入槽(光线栈, 当前槽, 当前光线); 当前槽 += 1
+    [4] 对 槽号 从 11 递减到 0:
+        当前回收光线 = f读取槽(光线栈, 槽号); 当前回收光线.颜色 += f按子槽索引回收颜色(光线栈, 槽号)
+        当前回收光线.颜色 = f按所在玻璃或酒液距离消光(当前回收光线); f写入槽(光线栈, 槽号, 当前回收光线)
+    根光线 = f读取槽(光线栈, 0); 根颜色 = 根光线.颜色; 根距离 = 根光线.命中距离
+    返回 (根颜色, f弥散圈半径(根距离, 焦平面5))
+函数 f图像输出(像素坐标):
+    当前颜色与弥散圈 = f采样当前帧缓冲区A(像素坐标)
+    [5] 如果 弥散圈 != 0: 颜色 = f黄金角聚集采样(当前帧缓冲区A, 中心1次, 邻域31次)
+    返回 f色彩分级与色调映射(3 * 颜色)
 ```
 
-主 ray 初始化为相机光线、空气折射率和满能量。`stackCurrent` 指向正在处理的 ray，`stackEnd` 指向下一个可写位置。
+### 逻辑梳理
 
-```glsl
-int stackCurrent = 0;
-int stackEnd = 1;
-RayStack_Reset();
+1. Buffer A 为每个像素建立世界空间相机射线，并在局部固定数组 `RayInfo[12]` 中保存起点、方向、剩余距离、当前 IOR、所在透明物体、能量、颜色和两个 child 索引。
+2. 前向阶段最多处理 12 个槽。每条有效光线用 SDF 最多步进 96 次；命中后再求表面法线、方向光阴影、5 点 AO 和材质，玻璃、酒液与不透明物体分别给出不同透明度和 IOR。
+3. 成功折射会更新 `iObjectId`：进入物体时记命中对象，离开同一对象时置 `-1`；距离场也会在当前所在玻璃/酒液内部翻转符号以寻找出口。
+4. 虽然结构有反射、折射两个 child 字段，但成功创建折射 child 后源码令 `doReflection=false`，所以同一透明命中不会同时保留反射 child；折射失败/TIR 或不透明命中才创建反射 child，当前实现通常是一条路径链而非分支 ray tree。
+5. 反向阶段从槽 11 回到 0，按 child 索引把颜色乘 `vAmount` 加回父槽，并按本段位于玻璃或酒液中的距离做指数消光；Buffer A 把 HDR 根颜色写 RGB，把由根命中距离计算的 CoC 写 alpha。
+6. Image 读取当前帧 Buffer A。CoC 非零时做中心加 31 个黄金角邻域样本，共 32 taps；随后曝光、暖色 ColorGrade 和 Tonemap 形成静物摄影观感。
+7. Buffer A 的 `iChannel1` 是 cubemap，`iChannel2/3` 是材质纹理；普通 `mainImage()` 不读自反馈 `iChannel0`，只有可选 `mainVR()` 用它读取上一帧双眼相机元数据。
 
-rayStack[0].vRayOrigin = vInRayOrigin;
-rayStack[0].vRayDir = vInRayDir;
-rayStack[0].fLengthRemaining = kMaxTraceDist;
-rayStack[0].fRefractiveIndex = 1.0;
-rayStack[0].vAmount = vec3(1.0);
-rayStack[0].iChild0 = -1;
-rayStack[0].iChild1 = -1;
-```
+### 关键算法
 
-前向展开阶段：每条 ray 命中后先算 surface 和 Fresnel。如果表面透明且折射贡献足够大，就创建折射 child。`traceResult.iObjectId == rayInfo.iObjectId` 表示当前 ray 正在离开同一个物体，child 的 `iObjectId` 要重置为空气；否则 child 进入新的透明物体。
+**1. 固定数组承载路径状态。** `RayStack_Reset()` 先清 12 个槽，根光线使用空气 IOR 1、最大长度 1000 和单位能量。数组避免 GLSL 递归，但 `stackEnd` 写入前没有 `stackEnd<RAY_STACK_SIZE` 检查；一旦生成第 13 条光线就可能越界。另一个边界是无效槽触发 `continue` 时不增加 `stackCurrent`，只靠外层 12 次预算最终结束。
 
-```glsl
-vec3 vReflectance = Light_GetFresnel(
-    -rayInfo.vRayDir, surfaceInfo.vBumpNormal,
-    surfaceInfo.vR0, surfaceInfo.fSmoothness
-);
+**2. 每槽的 SDF 成本。** 每个槽沿用[符号翻转的 SDF 介质内部出射追踪](../公共逻辑/符号翻转的SDF介质内部出射追踪.md)，但把布尔状态升级为 `iInsideObject` 对象编号。`Scene_Trace()` 每槽最多调用 `Scene_GetDistance()` 96 次，停止于 `abs(distance)<0.001`、累计距离超过剩余长度或预算耗尽。命中槽还需四面体法线 4 次、方向光阴影最多 16 次、AO 5 次场查询，即每个完整命中槽最多 121 次；12 槽理论上限为 1452 次场查询。距离场把地面、彩球、玻璃球/碗/酒杯和酒液合并，并只对当前对象翻转对应介质距离。
 
-vec3 vTransmitAmount = (vec3(1.0) - vReflectance) * surfaceInfo.fTransparency;
+**3. 透明命中的单子路径选择。** 折射方向使用 `当前IOR/表面目标IOR`；离开同一对象时 `Scene_GetSurfaceInfo()` 把目标 IOR 设为 1，并把 child 的对象设为空气。能量判定使用 RGB 分量和大于 `0.01`。关键实现差异是成功折射后 `doReflection=false`，所以 Fresnel 反射权重没有生成并行 child；只有 `refract()` 返回零向量时，透射权重才并入反射权重并创建反射路径。`NdotV` 局部变量未使用，钢材分支与 `GetDistanceMug()` 也被注释或未接线。
 
-if (surfaceInfo.fTransparency > 0.0)
-{
-    vec3 vTestAmount = vTransmitAmount * rayInfo.vAmount;
-    if ((vTestAmount.x + vTestAmount.y + vTestAmount.z) > 0.01)
-    {
-        RayInfo refractRayInfo;
-        refractRayInfo.vAmount = vTransmitAmount;
-        refractRayInfo.vRayOrigin = surfaceInfo.vPos;
-        refractRayInfo.iObjectId = traceResult.iObjectId;
-        refractRayInfo.vRayDir = refract(rayInfo.vRayDir, surfaceInfo.vBumpNormal,
-                                         rayInfo.fRefractiveIndex / surfaceInfo.fRefractiveIndex);
+**4. 反向合成与介质消光。** 介质段长吸收对应[透明介质的 Fresnel、全反射与 Beer 吸收](../公共逻辑/透明介质的Fresnel全反射与Beer吸收.md)，但本例只保留一个透明 child，不是完整反射/透射双分支。每槽最多读取 `iChild0/iChild1` 各一次；有效 child 颜色按 child 自身 `vAmount` 乘回父槽。随后 `Env_ApplyAtmosphere()` 对 `iInsideObject` 为玻璃或酒液的整段使用 `exp(-distance*extinction)`。源码中的 `firstTraceResult` 赋值已被注释，却在反向循环后读取其 `iObjectId`，这是未定义读取；该分支只修改随后未使用的局部值，不影响实际返回的根深度。
 
-        if (traceResult.iObjectId == rayInfo.iObjectId)
-            refractRayInfo.iObjectId = -1; // 从物体内部出射回空气
+**5. CoC 驱动的黄金角景深。** Image 先固定采中心 1 次；`fCoC!=0` 时循环 `i=1..31` 再采 31 次，半径按 `CoC*sqrt(i/32)` 增长，权重取邻样本 alpha 的 `max(0.001,CoC)`。因此每像素是 1 或 32 次 Buffer A 纹理采样。该层只模糊已完成的透明结果，ColorGrade/Tonemap 也只改变摄影表现，不改变介质状态。
 
-        rayInfo.iChild1 = stackEnd;
-        RayStack_Set(stackEnd, refractRayInfo);
-        stackEnd++;
-    }
-}
-```
+### 难点效果怎样形成
 
-反射 child 只在 `doReflection` 允许时生成。注意它继承父 ray 的 `iObjectId` 和 `fRefractiveIndex`，因为反射不会穿过介质边界。
+多透明静物的可读性来自三层：SDF 和 `iInsideObject` 让路径能连续穿过玻璃/酒液边界，固定槽保存每段 IOR、能量和 child 链并反向回收颜色，环境纹理与路径段消光提供折射参照和厚度染色；景深、暖色分级只在最后包装画面。这里最容易误判的是“两个 child 字段等于实际 ray tree”：当前控制流在成功折射后关闭反射，实际没有同时保留两个 lobe。
 
-```glsl
-if (doReflection)
-{
-    RayInfo reflectRayInfo;
-    reflectRayInfo.vAmount = vReflectance;
-    reflectRayInfo.vRayOrigin = surfaceInfo.vPos;
-    reflectRayInfo.vRayDir = normalize(reflect(rayInfo.vRayDir, surfaceInfo.vBumpNormal));
-    reflectRayInfo.iObjectId = rayInfo.iObjectId;
-    reflectRayInfo.fRefractiveIndex = rayInfo.fRefractiveIndex;
+可验证删层：删除 Image 的 31 次邻域循环，透明球、酒杯、酒液的折射、路径消光、环境反射和材质颜色全部保留，只会失去焦外散景与静物摄影柔化；删除 Buffer A 中 `iInsideObject` 的距离翻转和出入对象更新，地面与不透明彩球仍可见，但玻璃/酒液射线无法稳定找到出口，多层透明会出现卡面、错误 IOR 或黑块。固定 12 槽、无并行透明反射 child 和越界保护缺失共同限定了它只是演示级多介质路径栈，不是完整路径追踪器。
 
-    rayInfo.iChild0 = stackEnd;
-    RayStack_Set(stackEnd, reflectRayInfo);
-    stackEnd++;
-}
-```
+## 其他信息
 
-反向合成阶段才真正把 child 颜色加回父 ray。这一步是替代递归返回值的关键：前面只是建立边，后面才沿 child index 折叠光线树。
+### 可复用技巧
 
-```glsl
-for (int iStackPos = RAY_STACK_SIZE - 1; iStackPos >= 0; iStackPos--)
-{
-    RayInfo rayInfo = RayStack_Get(iStackPos);
+- GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成子 ray。
+- 透明材质需要同时记录当前 inside object 和 refractive index，才能判断出入介质。
+- 子 ray 的能量阈值可用于早停，防止反射/折射栈爆满。
+- CoC 写入 alpha 后再做单独景深 pass，是 Shadertoy 多 pass 中常见结构。
 
-    if (rayInfo.iChild0 >= 0) {
-        RayInfo childRayInfo = RayStack_Get(rayInfo.iChild0);
-        if (childRayInfo.fDist > 0.0)
-            rayInfo.vColor += childRayInfo.vAmount * childRayInfo.vColor;
-    }
+### 局限
 
-    if (rayInfo.iChild1 >= 0) {
-        RayInfo childRayInfo = RayStack_Get(rayInfo.iChild1);
-        if (childRayInfo.fDist > 0.0)
-            rayInfo.vColor += childRayInfo.vAmount * childRayInfo.vColor;
-    }
-
-    rayInfo.vColor = Env_ApplyAtmosphere(rayInfo.vColor,
-        rayInfo.vRayOrigin, rayInfo.vRayDir, rayInfo.fDist, rayInfo.iObjectId);
-    RayStack_Set(iStackPos, rayInfo);
-}
-```
-
-材质层把 glass/wine 分开，给 ray tree 提供真正的状态差异：
-
-```glsl
-if (traceResult.iObjectId == MAT_GLASS) {
-    surfaceInfo.fTransparency = clamp(surfaceInfo.vPos.y * 5.0 + vAlbedo.g * 3.0, 0.0, 1.0);
-    surfaceInfo.fRefractiveIndex = 1.5;
-}
-
-if (traceResult.iObjectId == MAT_WINE) {
-    surfaceInfo.fTransparency = 1.0;
-    surfaceInfo.fRefractiveIndex = 1.3;
-}
-
-if (traceResult.iObjectId == iInsideObject) {
-    surfaceInfo.fRefractiveIndex = 1.0; // 当前 ray 正在离开同一物体
-}
-```
-
-Image pass 的景深不是透明算法的一部分。Buffer A 把 CoC 写入 alpha，Image 再用黄金角 32 taps gather：
-
-```glsl
-vec4 vSample = textureLod(iChannel0, vUV, 0.0).rgba;
-float fCoC = vSample.w;
-
-for (int i = 1; i < BLUR_TAPS; i++) {
-    float t = float(i) / float(BLUR_TAPS);
-    float fTheta = t * float(BLUR_TAPS) * fGolden;
-    float fRadius = fCoC * sqrt(t * float(BLUR_TAPS)) / sqrt(float(BLUR_TAPS));
-    vec2 vTapUV = vUV + vec2(sin(fTheta), cos(fTheta)) * fRadius;
-    vec4 vTapSample = textureLod(iChannel0, vTapUV, 0.0).rgba;
-    vResult += vTapSample.rgb * max(0.001, vTapSample.w);
-}
-```
+- `RAY_STACK_SIZE` 固定为 12，多层复杂透明会被截断。
+- 折射、吸收和景深均为演示级近似，不是完整 path tracing。
+- 代码把材质、场景和 stack 调度放在一个大 Buffer 中，后续维护成本高。
 
 ### 教学拆解与改写
 
@@ -219,21 +131,6 @@ for (int i = 1; i < BLUR_TAPS; i++) {
 - 改写方向：先把 `RAY_STACK_SIZE`、能量阈值、反射/折射 child 开关做成可视化调试，再改材质和场景。固定栈最容易出错的不是 Fresnel 公式，而是 child index、inside object 和截断策略。
 
 前端展示建议：提供 ray stack 表、child link 图、当前介质 IOR、`vAmount` 能量、栈截断计数、反向合成步骤和 Buffer A/Image 分屏。景深 pass 要和透明 ray tree 分开开关，避免把摄影后处理误当成多层透明算法的一部分。
-
-## 其他信息
-
-### 可复用技巧
-
-- GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成子 ray。
-- 透明材质需要同时记录当前 inside object 和 refractive index，才能判断出入介质。
-- 子 ray 的能量阈值可用于早停，防止反射/折射栈爆满。
-- CoC 写入 alpha 后再做单独景深 pass，是 Shadertoy 多 pass 中常见结构。
-
-### 局限
-
-- `RAY_STACK_SIZE` 固定为 12，多层复杂透明会被截断。
-- 折射、吸收和景深均为演示级近似，不是完整 path tracing。
-- 代码把材质、场景和 stack 调度放在一个大 Buffer 中，后续维护成本高。
 
 ### 二次复查记录
 

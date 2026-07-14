@@ -20,117 +20,90 @@ deep_status: reviewed_visual_and_code_transparent_sdf_spout_refraction_quality
 
 ## 代码理解与教学拆解
 
-### Pass 与数据流
+### 整体流程伪代码
 
-`Spout` 是透明 SDF 出口追踪路线里的高阶应用案例。它只有一个 Image pass，但这个 pass 同时完成场景建模、透明水柱求交、反射/折射、局部光照、阴影、AO 和雾。教学时要先把它从“喷泉/粒子”误解中拿出来：源码没有粒子系统，水柱是一个沿抛物线运动学路径变形的连续 SDF 管状体。
-
-| Pass | 输入 | 输出 | 教学作用 |
-|---|---|---|---|
-| Image | `iChannel0` 砖墙/地面纹理 | 最终水柱场景 | `GetDistanceScene()` 构建墙、地面、水槽、管口和水体；主 ray 先用 `kTransparency` 命中水面，再在 `GetTransmission()` 里用 `kInverseTransparency` 找背面出口。 |
-
-核心数据流：
-
-1. `GetDistanceScene(vPos, fTransparentScale)` 同时返回场景距离和材质 ID。砖墙、管口、地面是普通不透明 SDF，水柱和沟槽水面是透明 SDF。
-2. 水柱先把世界点移动到管口局部空间，再用 `t = x / velocity` 和 `s = 0.5 * a * t * t` 把局部圆柱弯成下落水流。
-3. 主 ray 用 `Raymarch(..., kTransparency)` 命中透明前表面；`GetObjectMaterial()` 发现 `kMaterialIdWater` 后启用透射。
-4. `GetTransmission()` 先用 `refract()` 进入水体，再用 `Raymarch(..., kInverseTransparency)` 找背面出射点，最后从出口折射出去采样二级场景。
-5. 内部路径长度用于吸收，反射和透射通过 Fresnel/Schlick 与局部 Blinn-Phong 光照合成。
-
-### 核心函数与带注释代码
-
-水柱不是用曲线 mesh 建出来的，而是在距离函数中把采样点反向变换到“水柱局部直圆柱”空间。只要局部空间变换正确，一个普通圆柱 SDF 就会在世界空间看起来像抛物线喷流。
-
-```glsl
-vec3 vWaterDomain = vPos - vec3(0.0, kPipeHeight, 0.0);
-
-float t = max(vWaterDomain.x / kWaterVelocity, 0.0);
-float s = 0.5 * kWaterAccel * t * t;
-float v = -kWaterAccel * t;
-
-// 扣掉下落位移后，抛物线水流重新变成局部直圆柱。
-vWaterDomain.y -= s;
-float fDistWater = length(vWaterDomain.yz) - kPipeRadius;
-
-// 下落速度越大，距离场步长做一点补偿，减轻变形后的 raymarch 误差。
-fDistWater /= (1.0 + v * 0.5);
+```text
+引用 公共逻辑::SDF光线步进与几何缓冲
+引用 公共逻辑::距离场几何与材质载荷同步合并
+引用 公共逻辑::符号翻转的SDF介质内部出射追踪
+引用 公共逻辑::透明介质的Fresnel全反射与Beer吸收
+函数 f场景距离(世界点, 透明模式):
+    水局部点 = 世界点 - (0, 2, 0)
+    飞行时间 = f最大值(水局部点.x / 1, 0)
+    [1] 下落位移, 下落速度 = 0.5 * (-1) * 飞行时间^2, 飞行时间
+    水局部点.y -= 下落位移
+    喷流水距 = (f长度(水局部点.yz) - 0.4) / (1 + 0.5 * 下落速度)
+    沟槽水距 = 世界点.y + 0.1
+    水距 = f最小值(喷流水距, 沟槽水距) + f水面噪声(世界点, 飞行时间, 时间)
+    返回 f同步合并墙地管距离与载荷(世界点, 水距 * f透明距离符号(透明模式))
+函数 f图像输出(像素坐标, 分辨率, 鼠标):
+    相机射线 = f轨道观察射线(像素坐标, 分辨率, 鼠标, 最远距离=30)
+    [2] 主命中 = f光线步进命中(相机射线, f场景距离(透明前表面), 33, 0.01, 30)
+    如果 主命中.无效: 场景色 = f天空渐变(相机射线.方向)
+    否则:
+        主法线 = f四面体差分法线(主命中.点, f场景距离(透明前表面), 0.025)
+        材质 = f按命中载荷取材质(主命中, 墙纹理通道0)
+        [3] 反射色 = f二级场景颜色(f反射射线(相机射线, 主命中, 主法线), 忽略透明水体)
+        透射色 = (0, 0, 0)
+        如果 材质是水:
+            [4] 透射色 = f双面水体透射(相机射线, 主命中, 主法线, 材质)
+        [5] 场景色 = f局部光照AO阴影与Schlick混合(主命中, 主法线, 材质, 反射色, 透射色)
+    场景色 = f距离雾与方向光耀斑(场景色, 相机射线, 主命中)
+    返回 (f色调映射(1.5 * 场景色), 1)
+函数 f双面水体透射(入射线, 入口命中, 入口法线, 水材质):
+    内部方向 = f折射(入射线.方向, 入口法线, 1 / 1.333)
+    出口命中 = f光线步进命中(f偏移射线(入口命中.点, 内部方向, 0.05), f场景距离(透明反相), 33, 0.01, 16)
+    出口法线 = f四面体差分法线(出口命中.点, f场景距离(透明反相), 0.025)
+    出射方向 = f折射(内部方向, 出口法线, 1.333)
+    背景场景色 = f二级场景颜色(f射线(出口命中.点, 出射方向, 0, 16), 忽略透明水体)
+    厚度衰减 = 1 / (1 + 水材质.吸收系数 * 出口命中.距离)
+    返回 背景场景色 * 厚度衰减
 ```
 
-透明对象进入场景 SDF 的方式由 `fTransparentScale` 控制。同一个水体距离，在主 ray、内部出射 ray 和二级场景 ray 中有三种语义。
+### 逻辑梳理
 
-```glsl
-vec4 DistCombineUnionTransparent(vec4 v1, vec4 v2, float fTransparentScale)
-{
-    vec4 vScaled = vec4(v2.x * (fTransparentScale * 2.0 - 1.0), v2.yzw);
+1. Image 是唯一 Pass；iChannel0 只在墙/地材质命中时按材质载荷 UV 采样一张 repeat+mipmap 砖纹理，没有上一帧反馈。像素坐标先生成世界空间相机射线，最远距离 30。
+2. GetDistanceScene() 在世界空间组合墙、地面、沟槽和管口；水体先移到管口局部空间，再用飞行时间和重力位移把抛物线喷流反变换回直圆柱距离，并与沟槽水面合并。
+3. 主射线用正常透明距离语义同时命中不透明场景和水前表面；命中后以 4 次场查询重建法线，并由距离记录中的材质 ID/UV 选择墙、管或水材质。
+4. 所有主命中都会发一条反射二级射线；二级射线忽略水体，只着色首次命中的墙/管或天空，不再递归反射和透射。
+5. 水材质额外把射线折入水体，用反相水距离寻找背面出口，再按反向折射率折出；出射射线同样忽略水体查询二级场景，内部行进距离控制近似吸收。
+6. 主表面最后执行 6 点 AO、方向光阴影、环境漫反射与镜面项，Schlick 权重在透射/漫反射和反射/高光之间混合；水在 AO 和阴影查询中被忽略。
+7. 距离雾、方向光耀斑、1.5 曝光和指数色调映射把几何与光路包装成可见的砖墙、金属管口和透明弯曲水柱。
 
-    // kTransparency = 1：正常命中透明前表面。
-    // kInverseTransparency = 0：距离符号翻转，从内部找背面出口。
-    // kNoTransparency = -1：透明物体不参与 secondary scene。
-    return mix(v1, vScaled, step(vScaled.x, v1.x) * step(0.0, fTransparentScale));
-}
-```
+### 关键算法
 
-`Raymarch()` 使用 `abs(vSceneDist.x)` 判断命中，原因是透明体内部追踪时距离可能被翻成负值。这个写法配合上面的 `kInverseTransparency`，才能从水体内部找到背面。
+**1. 抛物线局部空间中的水柱 SDF。** 世界点先减去管口高度得到 vWaterDomain，再由 t=max(x/kWaterVelocity,0) 和 s=0.5*kWaterAccel*t*t 计算飞行时间与竖直位移；执行 vWaterDomain.y -= s 后，弯曲水柱重新变成 length(yz)-kPipeRadius 的直圆柱。这里 kWaterAccel=-1，所以 s 为负、世界水柱随 x 下落；距离再除以 1+0.5*t 补偿域变形，降低漏步风险，但仍不是严格的变形 SDF。喷流与 y=-0.1 沟槽水面取最小值，二维正弦噪声按飞行时间或涟漪半径调幅。
 
-```glsl
-void Raymarch(C_Ray ray, out C_HitInfo result, int maxIter, float fTransparentScale)
-{
-    for (int i = 0; i < maxIter; ++i)
-    {
-        result.vPos = ray.vOrigin + ray.vDir * result.fDistance;
-        vec4 vSceneDist = GetDistanceScene(result.vPos, fTransparentScale);
+**2. 透明距离语义和真实循环上限。** 主循环复用[SDF 光线步进与几何缓冲](../公共逻辑/SDF光线步进与几何缓冲.md)，场记录再复用[距离场几何与材质载荷同步合并](../公共逻辑/距离场几何与材质载荷同步合并.md)。DistCombineUnionTransparent() 在正常模式保留水距离、反相模式乘以 -1 以从水内找出口、禁用模式则让水不参与二级场景。默认源码的循环是 i=0..kRaymarchMaxIter，kRaymarchMaxIter=32，所以每条射线最多 33 次 GetDistanceScene；传入主射线的 maxIter=256 不会增加预算，且 i>maxIter 对实际传入的 32/256 都不会触发。停止条件是 abs(distance)<=0.01、累计距离达到射线长度或耗尽 33 次；耗尽但未超长时没有单独的未收敛标记。
 
-        if (abs(vSceneDist.x) <= result.fSurfaceDist) break;
-        result.fDistance += vSceneDist.x;
-    }
-}
-```
+**3. 非递归反射二级场景。** GetReflection() 从命中点沿 reflect(rd,n) 发出长度 16 的射线，并以 0.1/abs(dot(dir,n)) 跳过原表面。GetSceneColourSecondary() 用禁用透明模式追踪，命中后只使用天空反射、局部 AO/阴影和材质，不再创建子射线。若二级命中不透明物，最坏成本是 33 次步进、4 次法线、6 次 AO 和 33 次阴影，共 76 次场查询；墙材质另采样一次 iChannel0。
 
-水材质把折射率、透明度和吸收集中在 `GetObjectMaterial()`。这里的 IOR 使用 `1.0 / 1.3330`，因为 GLSL `refract(I, N, eta)` 需要传入两侧折射率比。
+**4. 双面折射、出口与厚度衰减。** 复用[符号翻转的 SDF 介质内部出射追踪](../公共逻辑/符号翻转的SDF介质内部出射追踪.md)，本例以 `kInverseTransparency` 实现内部负距离翻转。水的入口方向是 refract(rd,n,1/1.333)，入口偏移为 0.05/abs(dot(dir,n))；反相距离步进找到出口后，4 次查询重建反相法线，再以 1.333 折出并查询一次禁用透明的二级场景。衰减使用 1/(1+cAlbedo*distance)，不是注释中更物理的指数 Beer-Lambert。透射分支最坏为内部 33、出口法线 4、出射二级命中链 76，共 113 次场查询；加上主命中与法线 37、反射 76、主表面 AO/阴影 39，水像素整条最坏调用链为 265 次 GetDistanceScene。与公共骨架不同，代码不检查 refract 零向量或出口失败，TIR 会令起步偏移除零，失败出口仍会继续算法线与出射色。
 
-```glsl
-if (hitInfo.fMaterialId == kMaterialIdWater)
-{
-    material.fR0 = 0.01;
-    material.fSmoothness = 1.0;
-    material.fTransparency = 1.0;
-    material.fRefractiveIndex = 1.0 / 1.3330;
-    material.cExtinction = vec3(0.7, 0.3, 0.1); // 按路径长度吸收后的水色
-}
-```
+**5. 材质、可见度与 Schlick 合成。** 对应[透明介质的 Fresnel、全反射与 Beer 吸收](../公共逻辑/透明介质的Fresnel全反射与Beer吸收.md)的 Fresnel 分权，但厚度衰减使用有理式而非 Beer 指数。墙面从场记录取得投影 UV，管口使用 R0=0.8，水使用 R0=0.01 和 1/1.333 折射率。主表面 AO 固定 6 次，方向光阴影最多 33 次；`ApplyFresnel()` 用 Schlick 五次幂混合透射与反射。关闭的点光、旋转和 CSG 辅助函数不进入当前输出；opaque 命中还把未初始化的 `cTransmission` 传给权重为零的 `mix`。
 
-`GetTransmission()` 是透明教学核心。它不是只把背景 UV 偏一下，而是真正做“前表面折入 -> 内部 travel -> 背面折出 -> 采样二级场景”。
+### 难点效果怎样形成
 
-```glsl
-refractRay.vDir = refract(ray.vDir, surface.vNormal, material.fRefractiveIndex);
-refractRay.vOrigin = hitInfo.vPos;
-refractRay.fLength = 16.0;
-refractRay.fStartDistance = fSeparation / abs(dot(refractRay.vDir, surface.vNormal));
+水柱可读性来自四层：抛物线域变换决定连续喷流轮廓，沿程噪声和沟槽涟漪打破光滑圆柱，入口/出口两次折射让砖纹理发生厚度相关扭曲，Fresnel 反射、方向光高光和近似吸收把水面边缘与内部区分开。砖墙、管口和水槽不是装饰，它们提供折射前后可比较的高频参照。
 
-#ifdef DOUBLE_SIDED_TRANSPARENCY
-    C_HitInfo hitInfo2;
-    Raymarch(refractRay, hitInfo2, 32, kInverseTransparency);
+稳定性依赖变形距离除数、表面偏移、有限 33 步和 abs(distance) 命中；它不包含流体守恒、粒子断裂、表面张力、TIR 修复或出口有效性判断。透明水还被阴影、AO 和所有二级场景显式忽略，所以这是单一透明体的专用光路，而不是通用多介质渲染器。
 
-    vec3 vNormal = GetSceneNormal(hitInfo2.vPos, kInverseTransparency);
+可验证删层：删除 GetTransmission() 调用并令 surface.cTransmission=vec3(0)，抛物线水柱轮廓、噪声波纹、反射、高光、管口、砖墙和雾仍保留，但透过水体看到的砖纹扭曲、背面出射和随内部距离变化的水色全部消失，水柱会更像镜面金属或黑玻璃；只删除 vWaterDomain.y -= s，透明材质各层仍工作，但弯曲下落的喷流退化成水平直管。
 
-    C_Ray refractRay2;
-    refractRay2.vDir = refract(refractRay.vDir, vNormal, 1.0 / material.fRefractiveIndex);
-    refractRay2.vOrigin = hitInfo2.vPos;
-    refractRay2.fLength = 16.0;
-    refractRay2.fStartDistance = 0.0;
+## 其他信息
 
-    float fExtinctionDist = hitInfo2.fDistance;
-    vec3 vSceneColour = GetSceneColourSecondary(refractRay2);
-#else
-    float fExtinctionDist = 0.5;
-    vec3 vSceneColour = GetSceneColourSecondary(refractRay);
-#endif
+### 可复用技巧
 
-vec3 cMaterialExtinction = material.cAlbedo;
-vec3 cExtinction = 1.0 / (1.0 + cMaterialExtinction * fExtinctionDist);
-return vSceneColour * cExtinction;
-```
+- 水流路径可以先用简单运动学定义，再在路径局部坐标里构造圆柱 SDF。
+- 透明 SDF 需要双面追踪：进入表面、内部传播、离开表面，再采样背景。
+- Fresnel + Schlick + 吸收距离是做水/玻璃质感的核心组合。
+- `GetSceneColourPrimary/Secondary` 分层很适合递归反射/折射结构。
 
-最终合成发生在 `GetSceneColourPrimary()` 和 `ShadeSurface()`：主 ray 命中水时同时计算 `surface.cReflection` 和 `surface.cTransmission`，局部 diffuse/specular 负责管口和墙面读得出来，Fresnel 决定水面斜视角更偏反射、正视角更偏透射。
+### 局限
+
+- 水柱不是流体模拟，形状主要来自抛物线轨迹和噪声扰动。
+- 透明折射成本较高，低质量宏会明显影响结果。
+- 砖墙和水槽是专用 SDF 场景，不是通用材质库。
 
 ### 教学拆解与改写
 
@@ -164,21 +137,6 @@ return vSceneColour * cExtinction;
 - 改写优先级：先改轨迹参数和水柱半径，再改折射率/吸收/法线扰动；不要一开始就加粒子飞溅，否则会掩盖这篇真正的教学核心。
 
 前端展示建议：做成“透明水柱 raymarch 实验台”。先显示轨迹 debug：`t=x/velocity`、`s=0.5*a*t*t`、扣掉下落后的局部圆柱距离、噪声扰动和沟槽水面合并；再显示透明追踪流程：主 ray 命中前表面、折射进入水体、内部传播、命中背面、折射离开、采样环境、按距离吸收、与反射/Fresnel 混合。材质参数可组织成“玻璃/清水/厚蓝水/脏水”预设，同时显示内部路径长度和透射颜色。
-
-## 其他信息
-
-### 可复用技巧
-
-- 水流路径可以先用简单运动学定义，再在路径局部坐标里构造圆柱 SDF。
-- 透明 SDF 需要双面追踪：进入表面、内部传播、离开表面，再采样背景。
-- Fresnel + Schlick + 吸收距离是做水/玻璃质感的核心组合。
-- `GetSceneColourPrimary/Secondary` 分层很适合递归反射/折射结构。
-
-### 局限
-
-- 水柱不是流体模拟，形状主要来自抛物线轨迹和噪声扰动。
-- 透明折射成本较高，低质量宏会明显影响结果。
-- 砖墙和水槽是专用 SDF 场景，不是通用材质库。
 
 ### 二次复查记录
 
