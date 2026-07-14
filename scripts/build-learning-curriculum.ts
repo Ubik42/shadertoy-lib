@@ -256,7 +256,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '| 环境贴图透明起步 | #975 DragonBall、#16 Playing marble | #285 Ray Marching Experiment n°35、#39 Perspex Web Lattice | 固定几何 + cubemap 反射/折射 + Fresnel/rim 就能成立，但不讨论真实厚度和多次内部反射。 |',
     '| Fresnel、TIR 与 Beer 基础光路 | #963 Reflect Refract TIR Fresnel RayT、#492 a study of glass | #936 simple refraction test、#704 Refractive Index、#932 A lonely diamond... | #963 是解析求交锚点，负责 Schlick/TIR/Beer/内部 bounce；#492 是 SDF 迁移版，负责 `inside`、`dmod=-1`、distance+材质参数和阶段化 glass study。 |',
     '| SDF 透明体出口追踪 | #290 IcePrimitives、#512 Refraction + post proc | #149 Spout、#239 prism liquid、#189 Refractive Polyhedron | #290 是可调冰材质实验台，#512 是紧凑 inside/outside 状态机 + bloom，#149 是抛物线水柱高阶应用；共同点是命中外表面后还要在介质内部继续 march 到出射面。 |',
-    '| 多层透明、液体容器与 ray tree | #607 Multiple Transparency、#454 Liquid in glass | #668 Crystal Drops、#609 2015/12/12、#676 Cosmic Marble | 需要记录当前介质、子光线、能量和反向合成；透明对象互相穿透时不能靠简单 alpha 排序。 |',
+    '| 多层透明、液体容器与 ray tree | #454 Liquid in glass、#607 Multiple Transparency | #668 Crystal Drops、#609 2015/12/12、#676 Cosmic Marble | #454 先讲 air/glass/water 介质事件和反馈 texel 交互状态，#607 再讲固定数组 ray stack、child index、能量权重和反向合成；透明对象互相穿透时不能靠简单 alpha 排序。 |',
     '| 屏幕水膜、高度场与反馈折射 | #8 Heartfelt、#686 Rain Screen | #905 Water、#224 Displacement with Dispersion | 透明感来自 2D height/normal 对背景 UV 的扰动，或 feedback 位移场；没有真实三维水滴体积。 |',
     '| 体积晶体与内部密度 | #892 Creation Stone、#833 CURIOUS CRYSTAL | #663 Cloudy crystal、#402 marble | 外壳负责入射/出射和 Fresnel，内部密度场负责真正可看的内容；要分开读壳体、厚度和 volume march。 |',
     '| 光谱、薄膜与色散路径 | #321 Fast Thin-Film Interference、#459 Shuffle box | #269 Bidirectional Laser Tracer、#197 Fractured Orb | 颜色差异来自波长、膜厚、IOR 或路径采样，不应和普通 RGB shift 后期混为一谈。 |',
