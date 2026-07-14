@@ -12,7 +12,7 @@
 ## 内容范围
 
 - 全量学习树与技术分布总览。
-- 水体、地表形态/侵蚀/交互印记、透明材质/多介质光路、体积介质/云雾/发光现象、多 Pass 反馈/缓存/GPU 状态机、视差/空间错位/域扭曲、光照/阴影/法线/材质响应、风格化/NPR/插画图形语言八个专题。
+- 水体、地表形态/侵蚀/交互印记、透明材质/多介质光路、体积介质/云雾/发光现象、多 Pass 反馈/缓存/GPU 状态机、视差/空间错位/域扭曲、光照/阴影/法线/材质响应、风格化/NPR/插画图形语言、火焰/极光/闪电/能量线九个专题。
 - 水体、透明、体积火焰、地形编辑等代表案例的深读报告。
 - `Liquid in glass`、`Reflect Refract TIR Fresnel RayT`、`IcePrimitives`、`Multiple Transparency`、`Volumetric cloud`、`Protean clouds`、`Jump Flooding`、`Fire!Fire!`、`LIGHTNING`、`Auroras` 的中文注释 GLSL 样例。
 
