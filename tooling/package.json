@@ -40,6 +40,7 @@
     "knowledge:chunk-query": "tsx run-tool.mjs scripts/query-ai-learning-chunks.ts",
     "taxonomy:build": "tsx run-tool.mjs scripts/build-taxonomy.ts",
     "learning:build": "tsx run-tool.mjs scripts/build-learning-curriculum.ts",
+    "learning:tree": "tsx run-tool.mjs scripts/build-learning-tree.ts",
     "classification:audit": "tsx run-tool.mjs scripts/build-classification-audit.ts",
     "docs:learning-route": "tsx run-tool.mjs scripts/build-user-learning-route.ts",
     "render:samples": "tsx run-tool.mjs scripts/render-samples.ts",
