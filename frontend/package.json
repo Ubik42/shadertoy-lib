@@ -1,0 +1,18 @@
+{
+  "name": "@vibe-shading/shadertoy-lib-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5177",
+    "build": "vite build",
+    "renderer:build": "powershell -ExecutionPolicy Bypass -File scripts/sync-renderer.ps1",
+    "renderer:update": "powershell -ExecutionPolicy Bypass -File scripts/sync-renderer.ps1 -Update && npm install"
+  },
+  "dependencies": {
+    "@reindernijhoff/shadertoy": "file:vendor/shadertoy-package"
+  },
+  "devDependencies": {
+    "vite": "^8.1.2"
+  }
+}

@@ -43,7 +43,7 @@ interface InitialAnalysisQueueReport {
 
 const repoRoot = process.cwd();
 const knowledgeIndexPath = 'curation/02-知识系统/机器索引/shader-index.json';
-const outJson = 'reports/initial-analysis-queue.json';
+const outJson = 'artifacts/reports/initial-analysis-queue.json';
 const outMarkdown = 'docs/生成报告/初次分析队列.md';
 
 async function readJson<T>(path: string): Promise<T> {

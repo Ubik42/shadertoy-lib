@@ -150,8 +150,7 @@
 ## 执行规则
 
 - P1/P2 疑点优先读深读文档和源码摘要，再决定是否改 `learning-overrides.json`。
-- 如果是视觉分类错，改 `scripts/build-taxonomy.ts` 的强信号/负面规则，重建 `taxonomy:build`。
+- 如果是视觉分类错，改 `tooling/scripts/build-taxonomy.ts` 的强信号/负面规则，重建 `taxonomy:build`。
 - 如果是学习主分类错，改 `curation/02-知识系统/learning-overrides.json`，重建 `learning:build`。
 - 如果只是章节太宽，不一定改主分类，优先在深度教学手册和技术簇里补“同类合并阅读”。
 - 如果高优先级样本本地不可完整预览，在运行边界列表中保留说明；只有分类、理由或视觉主类不可信时才进入分类疑点。
-

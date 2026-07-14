@@ -1,12 +1,11 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { readFile, writeFile } from 'node:fs/promises';
+import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 
-interface UserNotesFile {
-  schema_version: 1;
-  updated_at: string;
-  notes: Record<string, string>;
+interface KnowledgeRecord {
+  id?: string;
+  document_path?: string;
 }
 
 interface UpdateUserNoteRequest {
@@ -14,31 +13,36 @@ interface UpdateUserNoteRequest {
   note?: string;
 }
 
-const userNotesSource = 'curation/02-知识系统/user-notes.json';
-const frontendDir = dirname(fileURLToPath(import.meta.url));
-const repoRoot = resolve(frontendDir, '..');
-const userNotesFile = resolve(repoRoot, userNotesSource);
-
-function emptyUserNotes(): UserNotesFile {
-  return {
-    schema_version: 1,
-    updated_at: '',
-    notes: {},
-  };
+interface UserNoteResponse {
+  id: string;
+  note: string;
+  document_path: string;
 }
 
-function normalizeUserNotes(input: Partial<UserNotesFile> | undefined): UserNotesFile {
-  const notes: Record<string, string> = {};
-  for (const [id, note] of Object.entries(input?.notes ?? {})) {
-    if (typeof note !== 'string') continue;
-    const value = note.trim();
-    if (id && value) notes[id] = value;
+const shaderIndexSource = 'curation/02-知识系统/机器索引/shader-index.json';
+const deepAnalysisSource = 'curation/01-深读源文档/逐篇分析';
+const frontendDir = dirname(fileURLToPath(import.meta.url));
+const repoRoot = resolve(frontendDir, '..');
+const shaderIndexFile = resolve(repoRoot, shaderIndexSource);
+const deepAnalysisDir = resolve(repoRoot, deepAnalysisSource);
+
+function getSectionEnd(lines: string[], sectionStart: number): number {
+  const nextSection = lines.findIndex((line, index) => index > sectionStart && /^##\s+/.test(line));
+  return nextSection === -1 ? lines.length : nextSection;
+}
+
+function findUserNoteRange(lines: string[]): { introEnd: number; noteStart: number; noteEnd: number } {
+  const introStart = lines.findIndex((line) => line.trim() === '## 简介');
+  if (introStart === -1) {
+    throw new Error('deep analysis is missing a ## 简介 section');
   }
-  return {
-    schema_version: 1,
-    updated_at: typeof input?.updated_at === 'string' ? input.updated_at : '',
-    notes,
-  };
+
+  const introEnd = getSectionEnd(lines, introStart);
+  const noteStart = lines.findIndex((line, index) => index > introStart && index < introEnd && line.trim() === '### 用户笔记');
+  if (noteStart === -1) return { introEnd, noteStart, noteEnd: noteStart };
+
+  const noteEnd = lines.findIndex((line, index) => index > noteStart && index < introEnd && /^#{1,3}\s+/.test(line));
+  return { introEnd, noteStart, noteEnd: noteEnd === -1 ? introEnd : noteEnd };
 }
 
 function sendJson(res: import('node:http').ServerResponse, status: number, payload: unknown): void {
@@ -62,29 +66,67 @@ function readRequestJson<T>(req: import('node:http').IncomingMessage): Promise<T
   });
 }
 
-async function readUserNotesFile(): Promise<UserNotesFile> {
-  try {
-    return normalizeUserNotes(JSON.parse(await readFile(userNotesFile, 'utf8')) as Partial<UserNotesFile>);
-  } catch (err) {
-    const error = err as NodeJS.ErrnoException;
-    if (error.code !== 'ENOENT') throw err;
-    return emptyUserNotes();
+async function resolveDeepAnalysis(id: string): Promise<{ documentPath: string; file: string }> {
+  const records = JSON.parse(await readFile(shaderIndexFile, 'utf8')) as KnowledgeRecord[];
+  const documentPath = records.find((record) => record.id === id)?.document_path;
+  if (!documentPath) {
+    throw new Error(`deep analysis was not found for shader ${id}`);
   }
+
+  const normalizedPath = documentPath.replace(/\\/g, '/');
+  if (!normalizedPath.startsWith(`${deepAnalysisSource}/`)) {
+    throw new Error(`deep analysis path is outside ${deepAnalysisSource}`);
+  }
+
+  const file = resolve(repoRoot, normalizedPath);
+  if (relative(deepAnalysisDir, file).startsWith('..')) {
+    throw new Error('deep analysis path escapes the allowed directory');
+  }
+  return { documentPath: normalizedPath, file };
 }
 
-async function writeUserNote(request: UpdateUserNoteRequest): Promise<UserNotesFile> {
+function readUserNote(markdown: string): string {
+  const lines = markdown.split(/\r?\n/);
+  const { noteStart, noteEnd } = findUserNoteRange(lines);
+  if (noteStart === -1) return '';
+  return lines.slice(noteStart + 1, noteEnd).join('\n').trim();
+}
+
+function writeUserNote(markdown: string, note: string): string {
+  const newline = markdown.includes('\r\n') ? '\r\n' : '\n';
+  const lines = markdown.split(/\r?\n/);
+  const { introEnd, noteStart, noteEnd } = findUserNoteRange(lines);
+  const noteLines = note ? ['### 用户笔记', '', ...note.split(/\r?\n/), ''] : [];
+
+  if (noteStart !== -1) {
+    lines.splice(noteStart, noteEnd - noteStart, ...noteLines);
+  } else if (noteLines.length > 0) {
+    if (introEnd > 0 && lines[introEnd - 1] !== '') noteLines.unshift('');
+    lines.splice(introEnd, 0, ...noteLines);
+  }
+  return lines.join(newline);
+}
+
+async function getUserNote(id: string): Promise<UserNoteResponse> {
+  const { documentPath, file } = await resolveDeepAnalysis(id);
+  return {
+    id,
+    note: readUserNote(await readFile(file, 'utf8')),
+    document_path: documentPath,
+  };
+}
+
+async function updateUserNote(request: UpdateUserNoteRequest): Promise<UserNoteResponse> {
   const id = request.id?.trim();
   if (!id) throw new Error('shader id is required');
 
-  const payload = await readUserNotesFile();
+  const { documentPath, file } = await resolveDeepAnalysis(id);
   const note = request.note?.trim() ?? '';
-  if (note) payload.notes[id] = note;
-  else delete payload.notes[id];
-  payload.updated_at = new Date().toISOString();
+  const current = await readFile(file, 'utf8');
+  const updated = writeUserNote(current, note);
+  if (updated !== current) await writeFile(file, updated, 'utf8');
 
-  await mkdir(dirname(userNotesFile), { recursive: true });
-  await writeFile(userNotesFile, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
-  return payload;
+  return { id, note, document_path: documentPath };
 }
 
 function userNotesApi(): Plugin {
@@ -93,21 +135,23 @@ function userNotesApi(): Plugin {
     configureServer(server) {
       server.middlewares.use('/preview/api/user-notes', async (req, res) => {
         try {
-          const pathname = new URL(req.url ?? '/', 'http://localhost').pathname;
-          if (pathname === '/' && req.method === 'GET') {
-            sendJson(res, 200, await readUserNotesFile());
+          const requestUrl = new URL(req.url ?? '/', 'http://localhost');
+          if (requestUrl.pathname === '/' && req.method === 'GET') {
+            const id = requestUrl.searchParams.get('id')?.trim();
+            if (!id) throw new Error('shader id is required');
+            sendJson(res, 200, await getUserNote(id));
             return;
           }
 
-          if (pathname === '/' && (req.method === 'PATCH' || req.method === 'POST' || req.method === 'PUT')) {
-            sendJson(res, 200, await writeUserNote(await readRequestJson<UpdateUserNoteRequest>(req)));
+          if (requestUrl.pathname === '/' && (req.method === 'PATCH' || req.method === 'POST' || req.method === 'PUT')) {
+            sendJson(res, 200, await updateUserNote(await readRequestJson<UpdateUserNoteRequest>(req)));
             return;
           }
 
-          sendJson(res, pathname === '/' ? 405 : 404, { error: pathname === '/' ? 'method_not_allowed' : 'not_found' });
+          sendJson(res, requestUrl.pathname === '/' ? 405 : 404, { error: requestUrl.pathname === '/' ? 'method_not_allowed' : 'not_found' });
         } catch (err) {
           const message = err instanceof Error ? err.message : String(err);
-          sendJson(res, 500, { error: message, source: userNotesSource });
+          sendJson(res, 500, { error: message, source: deepAnalysisSource });
         }
       });
     },
@@ -140,8 +184,12 @@ function previewRouteAlias(): Plugin {
 }
 
 export default defineConfig({
+  root: repoRoot,
+  cacheDir: resolve(frontendDir, 'node_modules/.vite'),
   plugins: [previewRouteAlias(), userNotesApi()],
   build: {
+    outDir: resolve(frontendDir, 'dist'),
+    emptyOutDir: true,
     rollupOptions: {
       input: resolve(repoRoot, 'frontend/preview/index.html'),
     },

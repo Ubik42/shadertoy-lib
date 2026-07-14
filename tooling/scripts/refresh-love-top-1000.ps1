@@ -6,14 +6,14 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$RepoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
+$RepoRoot = Resolve-Path (Join-Path $PSScriptRoot "..\\..")
 $DataDir = "assets/love-top-1000"
 $GeneratedShaderDir = "curation/03-批量草稿/草稿报告"
 $DeepDir = "curation/01-深读源文档/逐篇分析"
 $ManifestFile = "curation/02-知识系统/机器索引/manifest.json"
 $RelatedFile = "curation/02-知识系统/机器索引/related-index.json"
 $TaxonomyFile = "curation/02-知识系统/机器索引/shader-taxonomy.json"
-$CorpusReportFile = "reports/shader-corpus-summary.json"
+$CorpusReportFile = "artifacts/reports/shader-corpus-summary.json"
 
 function Invoke-Step {
   param(
@@ -28,6 +28,9 @@ function Invoke-Step {
   $CmdArgs = @()
   if ($Command.Length -gt 1) {
     $CmdArgs = $Command[1..($Command.Length - 1)]
+  }
+  if ($Exe -eq "npm") {
+    $CmdArgs = @("--prefix", "tooling") + $CmdArgs
   }
 
   & $Exe @CmdArgs

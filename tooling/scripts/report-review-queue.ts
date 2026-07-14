@@ -53,7 +53,7 @@ interface ReviewQueueReport {
 
 const repoRoot = process.cwd();
 const knowledgeIndexPath = 'curation/02-知识系统/机器索引/shader-index.json';
-const outJson = 'reports/review-queue.json';
+const outJson = 'artifacts/reports/review-queue.json';
 const outMarkdown = 'docs/生成报告/质量审计队列.md';
 
 const issueStatusPattern = /(issue|failed|limited|inconclusive)/i;

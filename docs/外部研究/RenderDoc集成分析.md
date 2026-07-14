@@ -157,9 +157,9 @@ artifacts/renderdoc/
 建议新增三段命令，但先从手动样本验证开始：
 
 ```powershell
-npm run renderdoc:capture -- --id=Ms2SD1 --frame=120
-npm run renderdoc:export -- --id=Ms2SD1
-npm run knowledge:build
+npm --prefix tooling run renderdoc:capture -- --id=Ms2SD1 --frame=120
+npm --prefix tooling run renderdoc:export -- --id=Ms2SD1
+npm --prefix tooling run knowledge:build
 ```
 
 预期流程：

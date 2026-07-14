@@ -19,8 +19,9 @@ function findProjectRoot(startDir: string): string {
   }
 }
 
-const projectRoot = findProjectRoot(__dirname);
-const envPath = resolve(projectRoot, '.env');
+const toolingRoot = findProjectRoot(__dirname);
+const repoRoot = resolve(toolingRoot, '..');
+const envPath = resolve(toolingRoot, '.env');
 
 function parseBoolRaw(raw: string | undefined, fallback = false): boolean {
   const value = raw?.trim().toLowerCase();
@@ -103,8 +104,8 @@ export function loadConfig(): Config {
   return {
     browserCdpUrl,
     outDir: process.env.OUT_DIR
-      ? resolve(projectRoot, process.env.OUT_DIR)
-      : resolve(projectRoot, 'assets', 'shaders'),
+      ? resolve(repoRoot, process.env.OUT_DIR)
+      : resolve(repoRoot, 'assets', 'shaders'),
     sort,
     limit: parseIntEnv('SCRAPE_LIMIT', 24),
     delayMs: parseIntEnv('DELAY_MS', 1200),

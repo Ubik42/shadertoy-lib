@@ -5,7 +5,7 @@
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "learning_taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json",
     "shader_taxonomy": "curation/02-知识系统/机器索引/shader-taxonomy.json",
-    "review_queue": "reports/review-queue.json"
+    "review_queue": "artifacts/reports/review-queue.json"
   },
   "total": 1000,
   "issue_counts": {},

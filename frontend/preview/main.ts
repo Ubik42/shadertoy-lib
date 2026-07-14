@@ -247,10 +247,10 @@ interface LearningMapFile {
   }>;
 }
 
-interface UserNotesFile {
-  schema_version: 1;
-  updated_at: string;
-  notes: Record<string, string>;
+interface UserNoteResponse {
+  id: string;
+  note: string;
+  document_path: string;
 }
 
 const dataRoot = '/assets/love-top-1000';
@@ -263,7 +263,6 @@ const userNotesUrl = '/preview/api/user-notes';
 const topicOverridesUrl = '/curation/02-知识系统/机器索引/topic-overrides.json';
 const topicOverridesStorageKey = 'shader-preview-topic-overrides';
 const sidebarWidthStorageKey = 'shader-preview-sidebar-width';
-const userNotesStorageKey = 'shader-preview-user-notes';
 const search = document.getElementById('search') as HTMLInputElement;
 const capabilityFilter = document.getElementById('capability-filter') as HTMLSelectElement;
 const resetFilters = document.getElementById('reset-filters') as HTMLButtonElement;
@@ -318,7 +317,7 @@ let selectedId = '';
 let currentSourceEntries: SourceEntry[] = [];
 let currentMarkdownPath = '';
 let currentShader: PreviewShader | null = null;
-let userNotes: UserNotesFile = { schema_version: 1, updated_at: '', notes: {} };
+let userNotes: Record<string, string> = {};
 let fpsFrameHandle = 0;
 let fpsLastSampleTime = 0;
 let fpsFrames = 0;
@@ -989,68 +988,35 @@ function appendLearningActions(parent: HTMLElement, actions: Array<{ label: stri
   parent.appendChild(row);
 }
 
-function normalizeUserNotes(input: Partial<UserNotesFile> | undefined): UserNotesFile {
-  const notes: Record<string, string> = {};
-  for (const [id, note] of Object.entries(input?.notes ?? {})) {
-    if (typeof note !== 'string') continue;
-    const value = note.trim();
-    if (id && value) notes[id] = value;
-  }
-  return {
-    schema_version: 1,
-    updated_at: typeof input?.updated_at === 'string' ? input.updated_at : '',
-    notes,
-  };
-}
-
-function readLocalUserNotes(): UserNotesFile {
-  try {
-    return normalizeUserNotes(JSON.parse(window.localStorage.getItem(userNotesStorageKey) ?? '{}') as Partial<UserNotesFile>);
-  } catch {
-    return normalizeUserNotes(undefined);
-  }
-}
-
-function writeLocalUserNotes(): void {
-  userNotes.updated_at = new Date().toISOString();
-  window.localStorage.setItem(userNotesStorageKey, JSON.stringify(userNotes));
-}
-
-async function loadUserNotes(): Promise<UserNotesFile> {
-  try {
-    const response = await fetch(userNotesUrl);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    userNotes = normalizeUserNotes(await response.json() as Partial<UserNotesFile>);
-    window.localStorage.setItem(userNotesStorageKey, JSON.stringify(userNotes));
-    return userNotes;
-  } catch {
-    return readLocalUserNotes();
-  }
-}
-
 function userNoteFor(entry: CatalogEntry): string {
-  return userNotes.notes[entry.id] ?? '';
+  return userNotes[entry.id] ?? '';
 }
 
-async function saveUserNote(entry: CatalogEntry, value: string): Promise<'file' | 'browser'> {
-  const note = value.trim();
-  if (note) userNotes.notes[entry.id] = note;
-  else delete userNotes.notes[entry.id];
-  writeLocalUserNotes();
+async function loadUserNote(entry: CatalogEntry): Promise<string> {
+  const response = await fetch(`${userNotesUrl}?id=${encodeURIComponent(entry.id)}`);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-  try {
-    const response = await fetch(userNotesUrl, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: entry.id, note }),
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    userNotes = normalizeUserNotes(await response.json() as Partial<UserNotesFile>);
-    window.localStorage.setItem(userNotesStorageKey, JSON.stringify(userNotes));
-    return 'file';
-  } catch {
-    return 'browser';
-  }
+  const payload = await response.json() as UserNoteResponse;
+  const note = typeof payload.note === 'string' ? payload.note.trim() : '';
+  if (note) userNotes[entry.id] = note;
+  else delete userNotes[entry.id];
+  return note;
+}
+
+async function saveUserNote(entry: CatalogEntry, value: string): Promise<string> {
+  const note = value.trim();
+  const response = await fetch(userNotesUrl, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id: entry.id, note }),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+  const payload = await response.json() as UserNoteResponse;
+  const savedNote = typeof payload.note === 'string' ? payload.note.trim() : '';
+  if (savedNote) userNotes[entry.id] = savedNote;
+  else delete userNotes[entry.id];
+  return savedNote;
 }
 
 function subtitleFor(entry: CatalogEntry): string {
@@ -1472,26 +1438,41 @@ function addUserNoteEditor(parent: HTMLElement, entry: CatalogEntry): void {
   section.className = 'analysis-section user-note-section';
 
   const titleElement = document.createElement('h4');
-  titleElement.textContent = '备注';
+  titleElement.textContent = '用户笔记';
 
   const input = document.createElement('textarea');
   input.className = 'user-note-input';
   input.value = userNoteFor(entry);
-  input.placeholder = '输入这个 shader 的个人学习备注、实验想法或复用场景。内容会自动保存到本地项目。';
-  input.setAttribute('aria-label', `${entry.name} 的备注`);
+  input.placeholder = '输入这个 shader 的个人学习笔记、实验想法或复用场景。内容会自动保存到逐篇分析。';
+  input.setAttribute('aria-label', `${entry.name} 的用户笔记`);
 
   const saveState = document.createElement('p');
   saveState.className = 'user-note-status';
-  saveState.textContent = input.value ? '已保存。' : '未填写备注。';
+  saveState.textContent = '正在读取逐篇分析中的笔记...';
 
   let saveTimer = 0;
+  let isDirty = false;
+  let saveVersion = 0;
+  void loadUserNote(entry).then((note) => {
+    if (isDirty) return;
+    input.value = note;
+    saveState.textContent = note ? '已从逐篇分析读取。' : '未填写用户笔记。';
+  }).catch((error) => {
+    if (!isDirty) saveState.textContent = `读取失败：${error instanceof Error ? error.message : String(error)}`;
+  });
+
   input.addEventListener('input', () => {
+    isDirty = true;
+    const version = ++saveVersion;
     saveState.textContent = '正在保存...';
     window.clearTimeout(saveTimer);
     saveTimer = window.setTimeout(() => {
-      void saveUserNote(entry, input.value).then((target) => {
-        const suffix = target === 'file' ? '本地项目文件' : '浏览器缓存';
-        saveState.textContent = input.value.trim() ? `已自动保存到${suffix}。` : `备注已从${suffix}清空。`;
+      void saveUserNote(entry, input.value).then((note) => {
+        if (version !== saveVersion) return;
+        saveState.textContent = note ? '已保存到逐篇分析。' : '已从逐篇分析清除。';
+      }).catch((error) => {
+        if (version !== saveVersion) return;
+        saveState.textContent = `保存失败：${error instanceof Error ? error.message : String(error)}`;
       });
     }, 280);
   });
@@ -2300,7 +2281,6 @@ function renderAnalysis(entry: CatalogEntry): void {
     empty.className = 'empty-analysis';
     setText(empty, '这个 shader 还没有接入中文深读文档。当前可以看本地渲染和原始 metadata，后续 01-深读源文档 批次补完后会自动出现在这里。');
     analysis.appendChild(empty);
-    addUserNoteEditor(analysis, entry);
     addLearningSection(analysis, entry);
     addCapabilitySection(analysis, capability);
     return;
@@ -2338,7 +2318,6 @@ function renderAnalysis(entry: CatalogEntry): void {
     ['输入', Object.entries(record.input_types).map(([key, count]) => `${key} x${count}`).join(', ') || '无'],
     ['学习分类', learningFor(entry)?.primary_chapter_title ?? '无'],
     ['学习阶段', learningFor(entry)?.primary_stage_title ?? '无'],
-    ['用户备注', userNoteFor(entry) || '未填写'],
     ['预览能力', capability.label],
     ['权限标记', record.rights_flags.join(', ') || '无'],
     ['本地源码', record.source_files.join(' | ') || record.local_folder],
@@ -2471,7 +2450,6 @@ function renderDescription(entry: CatalogEntry, meta?: MetaFile): void {
     ['本地预览', capability.label],
     ['学习分类', learning?.primary_chapter_title ?? '无'],
     ['学习阶段', learning?.primary_stage_title ?? '无'],
-    ['用户备注', userNoteFor(entry) || '未填写'],
     ['资源目录', record?.local_folder ?? `${dataRoot}/${entry.folder}`],
     ['标签', [...new Set([...(entry.tags ?? []), ...(record?.shadertoy_tags ?? [])])].join(', ') || '无'],
   ];
@@ -2667,7 +2645,6 @@ async function main(): Promise<void> {
     capabilities,
     relatedIndex,
     learningMap,
-    loadedUserNotes,
     loadedTopicOverrides,
   ] = await Promise.all([
     loadJson<CatalogFile>(`${dataRoot}/index.json`),
@@ -2706,7 +2683,6 @@ async function main(): Promise<void> {
       records: [],
       stages: [],
     })),
-    loadUserNotes(),
     loadTopicOverrides(),
   ]);
 
@@ -2722,7 +2698,6 @@ async function main(): Promise<void> {
   relatedById = new Map(relatedIndex.entries.map((record): [string, RelatedIndexEntry] => [record.id, record]));
   learningById = new Map(learningMap.records.map((record): [string, LearningRecord] => [record.id, record]));
   sequenceById = new Map(learningMap.records.map((record): [string, number] => [record.id, record.sequence]));
-  userNotes = loadedUserNotes;
   setupFilterOptions(capabilities);
   summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读 | ${learningMap.reviewed_count}/${learningMap.total} 条学习分类 | ${countsText(capabilities.counts)}`;
   renderShaderList();

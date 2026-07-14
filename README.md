@@ -5,8 +5,8 @@
 ## 本机标准化路径
 
 - 项目根目录：`D:\cs\ubik_playground\shadertoy-lib`
-- 本地渲染器包：`source\shadertoy-package`
-- NPM 包名：`@vibe-shading/shadertoy-lib`
+- 本地渲染器包：`frontend/vendor/shadertoy-package`
+- 工具包：`tooling/package.json`（`@vibe-shading/shadertoy-lib`）
 - 主数据集：`assets/love-top-1000`
 - 中文深读：`curation/01-深读源文档/逐篇分析`
 - AI 知识索引：`curation/02-知识系统`
@@ -17,18 +17,17 @@
 ## 架构边界
 
 ```text
-src/index.ts
-  -> src/ingest/              # 抓取、资产镜像、catalog、断点续跑
-
-scripts/
-  -> analyze / backfill       # 数据质量、补 shader.json、补资源
-  -> curation                 # 批量生成中文整理文档
-  -> knowledge                # Markdown -> JSON/JSONL/topic/search index
-  -> render                   # 本地渲染截图和验证
+tooling/
+  package.json                # 抓取、知识构建和渲染验证工具包
+  src/ingest/                 # 抓取、资产镜像、catalog、断点续跑
+  scripts/                    # analyze / backfill / curation / knowledge / render
+  dist/                       # 工具包 TypeScript 构建产物
 
 frontend/
   vite.config.ts
   preview/                   # 本地 shader 渲染、中文分析、GLSL 源码、深读原文查看
+  scripts/                   # 前端渲染器同步脚本
+  vendor/shadertoy-package/  # 本地渲染器源码链接
 
 assets/                       # shader 源码、metadata、缩略图、媒体镜像
 artifacts/                    # 渲染截图、验证报告
@@ -45,14 +44,15 @@ docs/                         # 中文文档入口
 准备 Node.js 20+，然后安装依赖：
 
 ```powershell
-npm run renderer:build
-npm install
+npm --prefix tooling install
+npm --prefix frontend run renderer:build
+npm --prefix frontend install
 ```
 
 需要重新同步本地渲染器构建产物时：
 
 ```powershell
-npm run renderer:update
+npm --prefix frontend run renderer:update
 ```
 
 ## 启动带 CDP 的 Chrome
@@ -60,7 +60,7 @@ npm run renderer:update
 推荐用项目脚本：
 
 ```powershell
-npm run chrome:launch
+npm --prefix tooling run chrome:launch
 ```
 
 手动启动方式：
@@ -68,18 +68,18 @@ npm run chrome:launch
 ```powershell
 & "C:\Program Files\Google\Chrome\Application\chrome.exe" `
   --remote-debugging-port=9222 `
-  --user-data-dir="D:\cs\ubik_playground\shadertoy-lib\.chrome-profile"
+  --user-data-dir="D:\cs\ubik_playground\shadertoy-lib\tooling\.chrome-profile"
 ```
 
 如果要复用主 Chrome 登录态，先关闭普通 Chrome，再运行：
 
 ```powershell
-.\scripts\launch-chrome.ps1 -UseDefaultProfile
+.\tooling\scripts\launch-chrome.ps1 -UseDefaultProfile
 ```
 
 ## 抓取配置
 
-主要配置在 `.env`：
+主要配置在 `tooling/.env`：
 
 ```dotenv
 BROWSER_CDP_URL=http://127.0.0.1:9222
@@ -96,19 +96,19 @@ MANUAL_LOGIN=false
 ```powershell
 $env:SCRAPE_LIMIT='2'
 $env:OUT_DIR='assets/sample-shaders'
-npm run ingest:scrape
+npm --prefix tooling run ingest:scrape
 ```
 
 抓取 love Top 1000：
 
 ```powershell
-npm run ingest:scrape-love-top-1000
+npm --prefix tooling run ingest:scrape-love-top-1000
 ```
 
 抓到新增 shader 后刷新本地整理、AI 索引和校验：
 
 ```powershell
-npm run corpus:refresh-love-top-1000
+npm --prefix tooling run corpus:refresh-love-top-1000
 ```
 
 这个入口会先重建 `assets/love-top-1000` 的 catalog，再按数量差异决定是否刷新批量整理卡、中文深读草稿、知识索引、相似索引、中文树形分类、语料报告、媒体缺口报告和复查队列，最后执行知识库校验、检索回归、服务 smoke test 和 TypeScript 构建。
@@ -116,32 +116,32 @@ npm run corpus:refresh-love-top-1000
 查看媒体资源缺口：
 
 ```powershell
-npm run media:gaps
+npm --prefix tooling run media:gaps
 ```
 
 输出：
 
-- `reports/media-gap-report.json`：机器可读的缺失输入、镜像失败和补资源队列。
+- `artifacts/reports/media-gap-report.json`：机器可读的缺失输入、镜像失败和补资源队列。
 - `docs/生成报告/媒体缺口报告.md`：人工阅读的缺口清单。
 
 生成质量审计队列：
 
 ```powershell
-npm run curation:review-queue
+npm --prefix tooling run curation:review-queue
 ```
 
 输出：
 
-- `reports/review-queue.json`：机器可读的质量审计优先级、分类、状态和原因。
+- `artifacts/reports/review-queue.json`：机器可读的质量审计优先级、分类、状态和原因。
 - `docs/生成报告/质量审计队列.md`：人工阅读的 P0/P1/P2 质量审计队列。
 
 带监督重启的长任务：
 
 ```powershell
-npm run ingest:supervise
+npm --prefix tooling run ingest:supervise
 ```
 
-旧脚本名 `npm run scrape`、`npm run scrape:supervise`、`npm run scrape:love-top-1000` 仍然保留为兼容入口。
+旧脚本名 `npm --prefix tooling run scrape`、`npm --prefix tooling run scrape:supervise`、`npm --prefix tooling run scrape:love-top-1000` 仍然保留为兼容入口。
 
 ## 数据输出
 
@@ -164,17 +164,17 @@ npm run ingest:supervise
 中文深读和 AI 索引的当前主链路：
 
 ```powershell
-npm run curation:prepare
-npm run curation:batch
-npm run knowledge:build
-npm run knowledge:related-build
-npm run taxonomy:build
-npm run learning:build
-npm run knowledge:query -- --q="liquid glass refraction" --limit=8
-npm run knowledge:serve
+npm --prefix tooling run curation:prepare
+npm --prefix tooling run curation:batch
+npm --prefix tooling run knowledge:build
+npm --prefix tooling run knowledge:related-build
+npm --prefix tooling run taxonomy:build
+npm --prefix tooling run learning:build
+npm --prefix tooling run knowledge:query -- --q="liquid glass refraction" --limit=8
+npm --prefix tooling run knowledge:serve
 ```
 
-`npm run knowledge:build` 会从 `curation/01-深读源文档/逐篇分析/*.md` 生成：
+`npm --prefix tooling run knowledge:build` 会从 `curation/01-深读源文档/逐篇分析/*.md` 生成：
 
 - `curation/02-知识系统/机器索引/shader-index.json`
 - `curation/02-知识系统/机器索引/shader-index.jsonl`
@@ -185,7 +185,7 @@ npm run knowledge:serve
 - `curation/02-知识系统/学习地图.md`
 - `curation/02-知识系统/主题页/*.md`
 
-`npm run taxonomy:build` 会从知识库索引生成中文树形分类：
+`npm --prefix tooling run taxonomy:build` 会从知识库索引生成中文树形分类：
 
 - `curation/02-知识系统/机器索引/shader-taxonomy.json`
 - `curation/02-知识系统/机器索引/taxonomy-tree.json`
@@ -193,7 +193,7 @@ npm run knowledge:serve
 
 分类主轴是“主分类”，辅助路径覆盖“技术实现”，其中运行能力归入技术实现下，用于前端树形浏览和 AI 检索过滤。
 
-`npm run learning:build` 会从知识索引和人工学习分类覆盖生成：
+`npm --prefix tooling run learning:build` 会从知识索引和人工学习分类覆盖生成：
 
 - `curation/02-知识系统/机器索引/shader-learning-map.json`
 - `curation/02-知识系统/机器索引/shader-learning-map.jsonl`
@@ -209,16 +209,16 @@ npm run knowledge:serve
 常用检索方式：
 
 ```powershell
-npm run knowledge:query -- --q="liquid glass refraction" --limit=3
-npm run knowledge:query -- --q="液态玻璃 折射" --limit=3
-npm run knowledge:query -- --topic=water-terrain-nature --has-render --limit=3 --context
-npm run knowledge:query -- --related=Ms2SD1 --limit=5 --context
+npm --prefix tooling run knowledge:query -- --q="liquid glass refraction" --limit=3
+npm --prefix tooling run knowledge:query -- --q="液态玻璃 折射" --limit=3
+npm --prefix tooling run knowledge:query -- --topic=water-terrain-nature --has-render --limit=3 --context
+npm --prefix tooling run knowledge:query -- --related=Ms2SD1 --limit=5 --context
 ```
 
 本地 AI 调用服务：
 
 ```powershell
-npm run knowledge:serve -- --port=8765
+npm --prefix tooling run knowledge:serve -- --port=8765
 ```
 
 默认端点：
@@ -235,9 +235,9 @@ npm run knowledge:serve -- --port=8765
 知识库门禁：
 
 ```powershell
-npm run knowledge:validate
-npm run knowledge:regression
-npm run knowledge:smoke
+npm --prefix tooling run knowledge:validate
+npm --prefix tooling run knowledge:regression
+npm --prefix tooling run knowledge:smoke
 ```
 
 `knowledge:validate` 检查索引 schema、路径、倒排索引、topic、preview capability、树形分类和 manifest 一致性；`knowledge:regression` 检查中文查询扩展、topic/filter、相似参考、Shadertoy URL、context pack 和副标题索引；`knowledge:smoke` 会启动随机端口服务并测试 `/health`、`/search`、`/shader`、`/topics`、GET/POST `/context`。
@@ -247,7 +247,7 @@ npm run knowledge:smoke
 启动本地查看器：
 
 ```powershell
-npm run preview:dev
+npm --prefix frontend run dev
 ```
 
 默认地址：
@@ -275,19 +275,19 @@ http://127.0.0.1:5177/preview/
 ## 维护命令
 
 ```powershell
-npm run typecheck
-npm run build
-npm run media:gaps
-npm run curation:review-queue
-npm run knowledge:related-build
-npm run taxonomy:build
-npm run knowledge:validate
-npm run knowledge:smoke
-npm run ingest:shader-json-backfill -- assets/sample-shaders
-npm run ingest:assets-backfill -- assets/sample-shaders
-npm run ingest:catalog-rebuild -- assets/sample-shaders
-npm run corpus:analyze
-npm run render:samples
+npm --prefix tooling run typecheck
+npm --prefix tooling run build
+npm --prefix tooling run media:gaps
+npm --prefix tooling run curation:review-queue
+npm --prefix tooling run knowledge:related-build
+npm --prefix tooling run taxonomy:build
+npm --prefix tooling run knowledge:validate
+npm --prefix tooling run knowledge:smoke
+npm --prefix tooling run ingest:shader-json-backfill -- assets/sample-shaders
+npm --prefix tooling run ingest:assets-backfill -- assets/sample-shaders
+npm --prefix tooling run ingest:catalog-rebuild -- assets/sample-shaders
+npm --prefix tooling run corpus:analyze
+npm --prefix tooling run render:samples
 ```
 
 ## 相关文档

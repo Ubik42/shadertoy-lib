@@ -80,7 +80,7 @@ const repoRoot = process.cwd();
 const knowledgeIndexPath = 'curation/02-知识系统/机器索引/shader-index.json';
 const dataDir = 'assets/love-top-1000';
 const mediaMapPath = `${dataDir}/media-map.json`;
-const outJson = 'reports/media-gap-report.json';
+const outJson = 'artifacts/reports/media-gap-report.json';
 const outMarkdown = 'docs/生成报告/媒体缺口报告.md';
 
 async function readJson<T>(path: string): Promise<T> {

@@ -125,9 +125,12 @@ function pickSamples(items: Awaited<ReturnType<typeof loadMetas>>): Sample[] {
 }
 
 function startVite(): ChildProcess {
-  const viteBin = join(process.cwd(), 'node_modules', 'vite', 'bin', 'vite.js');
+  const frontendDir = resolve(process.cwd(), 'frontend');
+  const viteBin = join(frontendDir, 'node_modules', 'vite', 'bin', 'vite.js');
   return spawn(process.execPath, [
     viteBin,
+    '--config',
+    join(frontendDir, 'vite.config.ts'),
     '--host',
     '127.0.0.1',
     '--port',

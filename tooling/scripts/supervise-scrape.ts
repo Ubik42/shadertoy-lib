@@ -12,13 +12,13 @@ function runScrapeOnce(run: number): Promise<number | null> {
   return new Promise((resolve) => {
     let child: ChildProcess;
     if (isWindows) {
-      child = spawn('cmd.exe', ['/d', '/s', '/c', 'npm run scrape'], {
+      child = spawn('cmd.exe', ['/d', '/s', '/c', 'npm --prefix tooling run scrape'], {
         cwd: process.cwd(),
         env: process.env,
         stdio: 'inherit',
       });
     } else {
-      child = spawn('npm', ['run', 'scrape'], {
+      child = spawn('npm', ['--prefix', 'tooling', 'run', 'scrape'], {
         cwd: process.cwd(),
         env: process.env,
         stdio: 'inherit',

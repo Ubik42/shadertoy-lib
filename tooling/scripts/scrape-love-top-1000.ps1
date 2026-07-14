@@ -20,4 +20,4 @@ $env:DELAY_MS = "$DelayMs"
 $env:SUPERVISOR_MAX_RESTARTS = "20"
 $env:SUPERVISOR_RESTART_DELAY_MS = "30000"
 
-npm run scrape:supervise
+npm --prefix tooling run scrape:supervise

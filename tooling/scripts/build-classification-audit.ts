@@ -108,7 +108,7 @@ const repoRoot = resolve(process.cwd());
 const learningMapPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-learning-map.json');
 const learningTaxonomyPath = resolve(repoRoot, 'curation/02-知识系统/learning-taxonomy-v1.json');
 const shaderTaxonomyPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-taxonomy.json');
-const reviewQueuePath = resolve(repoRoot, 'reports/review-queue.json');
+const reviewQueuePath = resolve(repoRoot, 'artifacts/reports/review-queue.json');
 const overviewOutPath = resolve(repoRoot, 'docs/用户阅读/1000个Shader学习分类总览.md');
 const auditOutPath = resolve(repoRoot, 'docs/用户阅读/1000个Shader分类质量审计.md');
 const auditJsonOutPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/classification-audit.json');
@@ -149,7 +149,7 @@ async function main(): Promise<void> {
           learning_map: 'curation/02-知识系统/机器索引/shader-learning-map.json',
           learning_taxonomy: 'curation/02-知识系统/learning-taxonomy-v1.json',
           shader_taxonomy: 'curation/02-知识系统/机器索引/shader-taxonomy.json',
-          review_queue: 'reports/review-queue.json',
+          review_queue: 'artifacts/reports/review-queue.json',
         },
         total: auditedRecords.length,
         issue_counts: countIssues(auditedRecords),

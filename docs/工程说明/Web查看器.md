@@ -3,7 +3,7 @@
 启动：
 
 ```powershell
-npm run preview:dev
+npm --prefix frontend run dev
 ```
 
 默认地址：
@@ -24,7 +24,7 @@ http://127.0.0.1:5177/preview/
 - Pass 数据流图按 renderpass 顺序展示 Image、Buffer、Sound、Common 等节点，标出 iChannel 输入、buffer 来源、自反馈、媒体/键盘/纹理依赖，并可直接跳到对应源码。
 - 输入与状态调试面板会按当前 shader 检测鼠标、键盘、音频、buffer 状态和媒体依赖，给出数据契约、调试动作和人工测试清单。
 - 显示本地预览能力和帧率。
-- 支持用户备注自动保存。
+- 支持用户笔记自动保存到对应逐篇分析的 `## 简介` 下的 `### 用户笔记`。
 - 支持 sound pass、本地/合成音频纹理、mic、webcam、video 和 volume 预览能力。
 
 ## 前端数据来源
@@ -35,4 +35,4 @@ http://127.0.0.1:5177/preview/
 - `curation/02-知识系统/机器索引/preview-capabilities.json`
 - `curation/02-知识系统/机器索引/related-index.json`
 - `curation/02-知识系统/机器索引/shader-learning-map.json`
-- `curation/02-知识系统/user-notes.json`
+- `curation/01-深读源文档/逐篇分析/*.md` 中的 `### 用户笔记`

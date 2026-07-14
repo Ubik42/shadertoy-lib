@@ -52,7 +52,7 @@ Cloudflare 验证分两类：
 人工处理浏览器验证后，可以先运行：
 
 ```powershell
-npm run shadertoy:session-check
+npm --prefix tooling run shadertoy:session-check
 ```
 
 它只检查当前 Chrome CDP 会话和 `/shadertoy` 接口，不会写入 shader 数据。
@@ -73,7 +73,7 @@ $env:CHALLENGE_MAX_RECOVERIES='3'
 $env:RATE_LIMIT_MAX_RECOVERIES='10'
 $env:RATE_LIMIT_BACKOFF_MS='60000'
 $env:MAX_ASSET_BYTES='52428800'
-npm run scrape:supervise
+npm --prefix tooling run scrape:supervise
 ```
 
 这会抓取 shader JSON、拆分 GLSL、缩略图，并尽量镜像 Shadertoy 托管的 texture、cubemap、video、music、volume 等媒体文件。

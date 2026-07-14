@@ -4,8 +4,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$projectRoot = Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')
-$linkPath = Join-Path $projectRoot 'source\shadertoy-package'
+$frontendRoot = Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')
+$linkPath = Join-Path $frontendRoot 'vendor\shadertoy-package'
 $link = Get-Item -LiteralPath $linkPath
 
 $target = $link.Target
