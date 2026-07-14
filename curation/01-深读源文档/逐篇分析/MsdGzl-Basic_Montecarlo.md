@@ -20,135 +20,90 @@ deep_status: reviewed_visual_and_code_restricted
 
 ## 代码理解与教学拆解
 
-### Pass 与数据流
+### 整体流程伪代码
 
-这是渐进式 Monte Carlo/path tracing 的入门锚点。它只有 Buffer A 和 Image 两个 pass：Buffer A 每帧每像素打一条随机路径，并把颜色总和与样本数累积在同一张 buffer；Image 只把累计值转成可看的平均颜色。它和刚读的 `Path traced GI` 不同：本例没有复杂重投影，只让静态相机下的样本数逐帧增加，用最少工程解释“为什么路径追踪需要多帧收敛”。
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Buffer A | buffer | `buffer_a.glsl` | 0:Buffer A self feedback / previous accumulation | 0:`4dXGR8` accumulated RGB + sample count |
-| Image | image | `image.glsl` | 0:Buffer A accumulation | final display，`rgb/a` mean + tone map + gamma + vignette |
-
-数据流可以分成五层：
-
-1. 随机层：`srand(ivec2(fragCoord), iFrame)` 用像素坐标和帧号初始化旧式随机数。作者描述里也提醒随机数质量较差，因此会更噪且可能有偏。
-2. 几何层：`map()` 返回 `vec2(distance, materialId)`，场景包含重复盒体/分形式空间、一个金属球和地面；`intersect()` 用最多 128 步 sphere tracing 找首交。
-3. 采样层：`cosineDirection(nor)` 采样漫反射半球方向；`uniformVector()` 给金属粗糙反射扰动和可选天空均匀采样使用。
-4. 路径层：`calculateColor()` 最多做 4 次 bounce。每个命中点先显式采样太阳和天空，再按材质更新 `colorMask` 和新方向，继续收集间接光。
-5. 累积层：Buffer A 读取上一帧 `data`，首帧清零，然后 `data += vec4(sampleColor, 1.0)`；Image 用 `data.xyz / data.w` 得到当前均值，再做显示映射。
-
-授权边界必须和技术结构一起讲：本条是受限教育参考，适合链接、未改截图和思想归纳；教材应讲 Monte Carlo 累积、显式光源采样、随机 bounce 和吞吐量，不把源码当可复用模板。
-
-### 核心函数与带注释代码
-
-随机数初始化把当前像素和帧号混成一个整数 seed。这个设计让同一像素每帧得到不同路径，同时让不同像素不共享同一随机序列。
-
-```glsl
-void srand( ivec2 p, int frame )
-{
-    int n = frame;
-    n = (n<<13)^n; n=n*(n*n*15731+789221)+1376312589;
-    n += p.y;
-    n = (n<<13)^n; n=n*(n*n*15731+789221)+1376312589;
-    n += p.x;
-    n = (n<<13)^n; n=n*(n*n*15731+789221)+1376312589;
-    seed = n;
-}
+```text
+引用 公共逻辑::SDF光线步进与几何缓冲
+引用 公共逻辑::距离场方向可见度步进
+引用 公共逻辑::反馈状态生命周期
+引用 公共逻辑::固定反弹随机路径积分与吞吐量更新
+引用 公共逻辑::随机积分的跨帧累积与历史有效性
+函数 f缓冲区A(像素坐标, 上一帧累计, 帧号):
+    f设置随机种子(像素坐标, 帧号)
+    抖动坐标 = 像素坐标 - 0.5 + f二维随机数()
+    世界射线 = f构造静态相机射线(抖动坐标, 视点=(0,0,0), 目标=(1.5,0.7,1.5))
+    [1] 历史 = f读取上一帧状态(上一帧累计, 像素坐标); 如果 帧号 == 0: 历史 = (0,0,0,0)
+    当前样本 = f追踪路径(世界射线.起点, 世界射线.方向)
+    返回 历史 + (当前样本.r, 当前样本.g, 当前样本.b, 1)
+函数 f追踪路径(射线起点, 射线方向):
+    路径吞吐 = (1,1,1); 辐亮度 = (0,0,0); 首交距离 = 0
+    最多循环 4 个反弹，不使用俄罗斯轮盘赌:
+        [2] 命中 = f光线步进命中(射线起点, 射线方向, f场景距离, 128, 0.0001, 16)
+        如果 未命中 且 是首段: 返回 f首段天空颜色(射线方向)
+        如果 未命中: 结束循环
+        命中点 = 射线起点 + 命中.距离 * 射线方向
+        [3] 法线 = f六次中心差分法线(命中点, f场景距离, 0.0001)
+        材质 = f按材质编号选择表面(命中.材质编号)
+        [4] 太阳可见度 = f方向可见度步进(命中点, 太阳方向, 最大80步, 最远12)
+        天空方向 = f余弦半球采样(法线); 如果 天空方向.y < 0: 天空方向 = -天空方向
+        天空可见度 = f方向可见度步进(命中点, 天空方向, 最大80步, 最远12)
+        辐亮度 += f计算太阳与天空直接光(材质, 路径吞吐, 法线, 太阳可见度, 天空可见度)
+        [5] 路径吞吐 *= 材质.表面色
+        射线方向 = f采样漫反射或粗糙金属方向(射线方向, 法线, 材质)
+        射线起点 = 命中点
+    返回 f按首交距离混合空气雾(辐亮度, 首交距离)
+函数 f图像输出(像素坐标, 当前帧累计):
+    [6] 均值 = 当前帧累计.rgb / 当前帧累计.a
+    显示色 = f暗部压缩(f色调映射(均值, 1.4), 0.4545)
+    输出颜色 = (显示色 * f暗角(像素坐标), 1)
+    返回 输出颜色
 ```
 
-它的教学价值在于展示 seed 维度，而不是随机质量本身。替换为更好的 hash、blue noise 或低差异序列后，同样帧数下噪声会明显改变；这是很适合做 A/B 实验的入口。
+### 逻辑梳理
 
-`cosineDirection()` 负责漫反射 bounce。源码里保留了三种构造方法，实际启用的是不显式构造 TBN 的 compact 版本：随机生成一个单位球方向，再和法线相加并归一化，让方向集中在法线附近。
+1. Buffer A 的 `iChannel0` 是自身上一帧的 RGBA：RGB 保存历帧颜色总和，A 保存样本数；只有 `iFrame==0` 时清零。
+2. 当前帧用像素坐标和帧号播种，每像素只生成 1 条带子像素抖动的相机路径，场景和相机本身都不随时间变化。
+3. 每段路径在世界空间调用 `intersect`，以最多 128 次 `map` 查询、`0.0001` 命中阈值和 16 单位最远距离寻找重复盒分形、金属球或地面。
+4. 命中后用 6 次额外场查询求法线，再分别向固定太阳和随机天空方向做最多 80 步的二值遮挡查询。
+5. 直接光加入当前辐亮度后，`colorMask` 乘表面色；漫反射走余弦半球方向，金属走镜面反射加极小球内扰动，最多固定 4 段，遇到天空提前结束，不做俄罗斯轮盘赌。
+6. 当前样本以 `(rgb,1)` 加到历史；Image 在当前帧读取 Buffer A，除以 A 得到均值，再执行 tone map、gamma 和暗角，形成逐帧收敛的噪声画面。
 
-```glsl
-vec3 cosineDirection( in vec3 nor)
-{
-    float u = frand();
-    float v = frand();
-    float a = 6.2831853*v;
-    float b = 2.0*u-1.0;
-    vec3 dir = vec3(sqrt(1.0-b*b)*vec2(cos(a),sin(a)), b);
-    return normalize( nor + dir );
-}
-```
+### 关键算法
 
-这一段说明 path tracer 的“随机”不是随便乱打方向，而是按 BRDF 需要的分布采样。把它换成完全均匀半球采样，需要同步修改权重，否则会改变亮度和收敛速度。
+下文第 1 项把[随机积分的跨帧累积与历史有效性](../公共逻辑/随机积分的跨帧累积与历史有效性.md)接成未缩放样本和与计数，第 5 项把[固定反弹随机路径积分与吞吐量更新](../公共逻辑/固定反弹随机路径积分与吞吐量更新.md)接成 4 段、无俄罗斯轮盘赌且逐顶点加入显式直接光的版本。
 
-`map()` 的返回值把几何距离和材质 ID 合在一起。`intersect()` 不直接知道材质，它只沿 ray 前进，命中后把最近的 `materialId` 交给 `calculateColor()`。
+本节事实核对自本地 [buffer_a.glsl](../../../assets/love-top-1000/000218-MsdGzl-Basic_Montecarlo/buffer_a.glsl)、[image.glsl](../../../assets/love-top-1000/000218-MsdGzl-Basic_Montecarlo/image.glsl) 与 [shader.json](../../../assets/love-top-1000/000218-MsdGzl-Basic_Montecarlo/shader.json)。
 
-```glsl
-vec2 intersect( in vec3 ro, in vec3 rd )
-{
-    vec2 res = vec2(-1.0,-1.0);
-    float t = 0.01;
-    for(int i=0; i<128; i++ )
-    {
-        vec2 h = map(ro+rd*t);
-        res = vec2(t,h.y);
-        if( h.x<0.0001 || t>16.0 ) break;
-        t += h.x;
-    }
-    if( t>16.0 ) res.x = -1.0;
-    return res;
-}
-```
+**1. 上一帧累计是 Monte Carlo 样本和，不是颜色反馈特效。** 这部分接线遵循[反馈状态生命周期](../公共逻辑/反馈状态生命周期.md)，但状态更新只是 `data += vec4(calculateColor(...), 1.0)`。第 `N` 帧后 `data.rgb=ΣL_k`、`data.a=N`，Image 显示 `ΣL_k/N`。每像素每帧恰好 1 个样本；全局 `seed` 被 `frand` 按调用顺序原地更新，并由像素坐标和 `iFrame` 重播种，作者元数据也明确警告该旧随机数更噪且有偏。代码仅在 `iFrame==0` 重置，没有相机、分辨率或场景变化检测。当前相机和几何是静态的，所以现状可累积；一旦把时间或交互接入场景，就必须同步清历史。
 
-`calculateColor()` 是路径积分闭环。每次命中后，它先显式问一次太阳和天空是否可见，再决定下一条随机 bounce。`colorMask` 是 throughput：路径经过的每个材质都会继续衰减后续贡献。
+**2. 主射线是标准 SDF 步进，材质编号随最近距离一起返回。** `intersect` 对应[SDF光线步进与几何缓冲](../公共逻辑/SDF光线步进与几何缓冲.md)中的命中骨架：`t` 从 `0.01` 开始，每步执行 `h=map(ro+rd*t)` 和 `t+=h.x`，在 `h.x<0.0001` 或 `t>16` 时停止，最多 128 次。`map` 的 XZ 坐标先按周期 2 重复，再做 6 轮分形盒折叠，并与小球和地面取最近值；循环内的 `float h=float(m)/6.0` 从未参与后续表达式，是可直接删除的死变量。减小阈值会提高贴面精度但增加步数，扩大场形变而不保持保守距离则会增加跨面风险。每个像素路径最多 4 段，因此主射线上限是 `4×128=512` 次 `map`。
 
-```glsl
-vec3 calculateColor(vec3 ro, vec3 rd )
-{
-    vec3 colorMask = vec3(1.0);
-    vec3 accumulatedColor = vec3(0.0);
+**3. 法线固定使用 6 次中心差分场查询。** `calcNormal` 分别计算 `map(p+εx)-map(p-εx)`、Y 差分和 Z 差分，再归一化，其中 `ε=0.0001`。这使每个有效命中额外调用 6 次 `map`，四次命中最多 24 次；它没有 AO、曲率或纹理法线查询。增大 ε 会平滑细节，过小则更容易放大浮点误差。
 
-    for( int bounce = 0; bounce<4; bounce++ )
-    {
-        vec2 tm = intersect( ro, rd );
-        if( tm.x < 0.0 ) break;
+**4. 每个顶点显式查询太阳和天空可见度。** 两次 `light` 都在 `dot(lightDir,nor)>0.00001` 时调用 `shadow`，其行为是[距离场方向可见度步进](../公共逻辑/距离场方向可见度步进.md)的硬遮挡变体：从 `t=0.001` 出发，最多 80 次 `map`，在距离低于 `0.0001` 或超过 12 时停止，只返回 0/1。天空方向由余弦半球采样后强制翻到 `y>=0`，贡献再除以 `dot(nor,skyDir)+0.00001`。最坏情况下每个命中有 160 次阴影场查询，四个命中是 640 次；连同主射线 512 次和法线 24 次，完整路径的 `map` 调用上限为 **1176 次**。每次 `map` 又固定执行 6 轮分形折叠，因此对应最多 7056 轮内部折叠；阴影因背光而跳过时实际成本更低。
 
-        vec3 pos = ro + rd * tm.x;
-        vec3 nor = calcNormal( pos );
-        // 根据 tm.y 选择 surfColor / surfIsMetal / surfSpecN。
+**5. 路径以固定深度和吞吐累乘终止。** `colorMask *= surfColor` 让后续直接光经过此前材质衰减；非金属以 `cosineDirection(nor)` 继续，金属以 `normalize(reflect(...)) + glo*uniformVector()` 继续，其中金属 `surfSpecN=2000` 使 `glo²` 很小。没有 Russian roulette、MIS 权重或显式 PDF 状态，终止只来自 4 次固定上限或 `intersect` 未命中。首段 miss 直接返回天空，后续 miss 结束；首交距离还通过 `exp2(-0.2*fdis)` 混入经验雾。元数据声称关闭镜面反射，但可执行代码仍保留金属反射和直接光中的高光，只是非金属的随机镜面分支被注释。
 
-        accumulatedColor += light(surfColor*colorMask, surfSpecN, surfIsMetal,
-                                  pos, nor, rd, sunDir, sunCol);
-        vec3 skyDir = cosineDirection(nor);
-        if( skyDir.y<0.0 ) skyDir=-skyDir;
-        accumulatedColor += light(surfColor*colorMask, surfSpecN, surfIsMetal,
-                                  pos, nor, rd, skyDir, skyCol)
-                            /(dot(nor,skyDir)+0.00001);
+**6. Image 只负责从累计状态恢复显示色。** `col=data.xyz/data.w` 后使用 `col*1.4/(1+col)` 压缩高亮、`pow(col,0.4545)` 做近似 gamma，再乘四边变暗的暗角。Buffer A 的 `iChannel0` 是上一帧，Image 的 `iChannel0` 是当前帧已写完的 Buffer A；两个 Pass 都没有外部纹理。tone map 强度增大会整体更亮但更早压缩高光，它不改变路径积分的样本权重。
 
-        colorMask *= surfColor;
-        float glo = surfIsMetal ? clamp(1.0-surfSpecN/2048.0,0.0,1.0) : 0.0;
-        rd = surfIsMetal ? normalize(reflect(rd,nor)) + glo*glo*uniformVector()
-                         : cosineDirection(nor);
-        ro = pos;
-   }
-   return accumulatedColor;
-}
-```
+### 难点效果怎样形成
 
-这不是“路径随机撞到太阳才有光”的最朴素版本。每个顶点都会主动采样太阳和天空，再继续随机反弹。这正好引出 next-event estimation：显式采样光源能降低小光源方差，但仍需要随机 bounce 来近似间接光。
+噪点、间接照明和清晰硬阴影来自三层不同机制：帧间累计控制噪声；随机 bounce 与 `colorMask` 传播前序材质的间接贡献；每个顶点额外执行太阳/天空可见度查询，保证直接光不必靠路径偶然撞中光源。分形峡谷则完全来自 `map` 的 XZ 重复与 6 轮盒折叠，不是路径追踪自动生成的复杂几何。
 
-Buffer A 的主函数展示了渐进累积的最小写法：当前帧路径贡献加到历史 RGB，alpha 加 1。只要相机和场景不变，`data.w` 越大，均值越稳定。
+可执行删层验证：把两处 `shadow(...)` 替换为 `1.0` 后，分形轮廓、金属球、随机 bounce 和渐进降噪都仍在，但太阳与天空会穿过遮挡，缝隙、球底和峡谷内的硬阴影消失；若只把上一帧 `data` 固定清零，光照结构仍在，却会永久停留在每像素 1 样本的强噪声状态。
 
-```glsl
-srand( ivec2(fragCoord), iFrame );
-vec4 data = texture( iChannel0, fragCoord/iResolution.xy );
-if( iFrame==0 ) data = vec4(0.0);
-data += vec4( calculateColor( ro, rd ), 1.0 );
-fragColor = data;
-```
+## 其他信息
 
-Image pass 不做采样，只负责显示平均值。`data.xyz / data.w` 是 Monte Carlo 估计的当前均值；后面的 tone map、gamma 和 vignette 都是显示层，不应和 path tracing 本体混在一起。
+### 可复用技巧
 
-```glsl
-vec4 data = texelFetch( iChannel0, ivec2(fragCoord), 0 );
-vec3 col = data.xyz/data.w;
-col = col*1.4/(1.0+col);
-col = pow( col, vec3(0.4545) );
-fragColor = vec4( col, 1.0 );
-```
+- path tracing 示例可拆成随机数、采样方向、SDF 求交、显式光源采样、累积显示五层。
+- 将 sample count 存在累计 buffer 的 alpha 里，image pass 可直接 `rgb/a` 得到收敛结果。
+- 低质量随机数会显著影响噪点和偏差，作者也在描述里明确提示。
+
+### 局限
+
+- 源码明确限制托管、展示、分发、商业/非商业项目使用、NFT 和 AI 训练；本条仅作为个人理解资料，不作为训练候选。
+- 本地截图只跑了有限帧，画面噪点会比长时间累积更强。
 
 ### 教学拆解与改写
 
@@ -181,19 +136,6 @@ fragColor = vec4( col, 1.0 );
 - 拆路径状态：随机种子、first hit、normal、material、throughput、sun/sky 直接光、bounce 方向和每次贡献。
 - 用时间轴展示 1/4/16/64/256/1024 帧截图、噪声下降、暗部收敛、小光源方差和随机数质量对照。
 - 做成“Basic Montecarlo 渐进路径追踪页”，包含累积 buffer、bounce 路径调试、next-event estimation 对照、随机质量测试和严格受限授权提示。
-
-## 其他信息
-
-### 可复用技巧
-
-- path tracing 示例可拆成随机数、采样方向、SDF 求交、显式光源采样、累积显示五层。
-- 将 sample count 存在累计 buffer 的 alpha 里，image pass 可直接 `rgb/a` 得到收敛结果。
-- 低质量随机数会显著影响噪点和偏差，作者也在描述里明确提示。
-
-### 局限
-
-- 源码明确限制托管、展示、分发、商业/非商业项目使用、NFT 和 AI 训练；本条仅作为个人理解资料，不作为训练候选。
-- 本地截图只跑了有限帧，画面噪点会比长时间累积更强。
 
 ### 二次复查记录
 

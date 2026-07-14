@@ -20,123 +20,99 @@ deep_status: reviewed_code_preview_limited_radiance_cascades_cubemap
 
 ## 代码理解与教学拆解
 
-### Pass 与数据流
+### 整体流程伪代码
 
-这个工程不是把 cubemap 当环境贴图使用，而是把 Cube A 当成 surface probe radiance cache。Common 定义解析场景和材质；Cube A 在 cubemap pass 内按表面区域、cascade 层、probe 位置和方向 bin 写入间接光；Image 只做相机首交、读取 probe cache、叠加直射光和反射分支。
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 3:cubemap `4dX3Rr` / Cube A radiance cache | 0:`4dfGRr` 最终相机画面 |
-| Common | common | `common.glsl` | - | 场景求交、天空/太阳、材质标记和 BRDF 函数 |
-| Cube A | cubemap | `cubemap.glsl` | 3:cubemap `4dX3Rr` / 上一帧或预览 cubemap；0:buffer `4dXGR8` 在 meta 中声明但当前 GLSL 没有采样 | 0:`4dX3Rr` surface probe radiance cache |
-
-数据流可以分成四层：
-
-1. Common 的 `TraceRay()` 是全工程共享的几何查询。它返回 `HIT(t, uv, uvo, res, n, c)`：`uv` 是命中表面的局部坐标，`uvo/res` 指向该表面在 probe atlas 中的偏移和尺寸，`n` 是法线，`c` 是材质颜色或特殊标记。`c.x < -1.5` 表示镜面物体，`c.x > 1.0` 表示发光体。
-2. Cube A 先把 cubemap 的 `rayDir` 反解成一个二维 `UV`，只处理 `1024 x 3072` 的 atlas 有效区域。前 `1536` 高度描述房间六个面，后 `1536` 高度描述内部墙面；每个表面块都绑定自己的 `gTan/gBit/gNor/gPos/gRes`。
-3. 在每个表面块内部，`probeCascade = floor(mod(UV.y, 1536.) / 256.)` 把 1536 高度拆成 6 个 256 高的 band。源码中的有效近场层是 cascade 0-4，最高 band 5 使用 `tInterval = 10000.` 做远场/天空兜底。`probeSize = 2^(cascade+1)` 同时决定一个 probe 的方向格大小、表面 probe 间距和 ray interval。
-4. Image 的相机 ray 命中普通表面后，用 `uv + uvo` 找回对应表面 atlas 位置，再从 Cube A 的四个象限读间接光；随后做一次太阳 shadow ray。镜面物体不直接采 cache，而是先反射追踪到第二个表面，再读取第二表面的 probe cache。
-
-和刚读完的 `Light Propagation Volume` 对照：LPV 把整个空间离散为 `32^3` voxel/probe，并在邻居 voxel 之间传播低阶 SH radiance；本例只在真实几何表面放 probe，用 cubemap atlas 存方向 bin 和 hit distance。前者适合低频体素 GI，后者更像 surface radiosity/radiance cascade cache，内存跟表面积而不是体积直接相关。
-
-### 核心函数与带注释代码
-
-`TextureCube()` 是理解本例的第一把钥匙。它把二维 atlas 坐标还原成 cubemap 方向，再从 `iChannel3` 采样。也就是说，`uv` 不是普通图片 UV，而是“某个 surface probe、某个方向 bin、某个 cascade band”的线性化地址。
-
-```glsl
-vec4 TextureCube(vec2 uv, float lod) {
-    float tcSign = -mod(floor(uv.y*I1024), 2.)*2. + 1.;
-    vec3 tcD = vec3(vec2(uv.x, mod(uv.y, 1024.))*I512 - 1., tcSign);
-    if (uv.y > 4096.) tcD = tcD.xzy;
-    else if (uv.y > 2048.) tcD = tcD.zxy;
-    return textureLod(iChannel3, tcD, lod);
-}
+```text
+函数 f可见父层样本(父层地址, 父探针位置, 当前探针位置):
+    父命中距离 = f采样上一帧通道3(父层地址.反向方向格).w
+    如果 父命中距离 < -0.5 或 f探针间可见(父命中距离, 父探针位置, 当前探针位置):
+        返回 (f求和上一帧父层四象限(父层地址), 1)
+    返回 (0, 0)
+函数 f立方体缓存(立方体方向):
+    历史值 = f采样上一帧通道3(立方体方向)
+    图集坐标 = f立方体方向转图集(立方体方向, 面宽1024)
+    如果 f在有效图集外(图集坐标, 宽1024, 高3072): 返回 历史值
+    [1] 表面数据 = f解码硬编码表面(图集坐标)
+    [2] (层级, 探针位置, 半球方向, 射线长度) = f解码层级方向格(图集坐标, 表面数据)
+    命中 = f解析场景求交(探针位置 + 0.001 * 表面数据.法线, 半球方向, 射线长度)
+    如果 命中为天空: 辐射 = f天空光(半球方向); 命中距离 = -1
+    否则如果 命中为普通正面:
+        辐射 = f求和上一帧命中表面四象限(命中.图集地址)
+        辐射 += f可见太阳直射(命中点, 命中.法线)
+        辐射 *= 命中.材质色; 命中距离 = 命中.距离
+    否则: 辐射 = 0; 命中距离 = 命中.距离
+    [3] 辐射 *= f方向格立体角(层级, 半球方向) * f余弦权重(半球方向, 表面数据.法线)
+    如果 层级 < 5:
+        [4] 父层值 = f双线性合并四个可见父层样本(上一帧通道3, 探针位置)
+        辐射 = f按命中距离混合(辐射, 父层值)
+    返回 (辐射, 命中距离)
+函数 f图像输出(像素坐标):
+    (相机位置, 世界射线) = f构造环绕相机(像素坐标, 时间, 鼠标)
+    [5] 首命中 = f解析场景求交(相机位置, 世界射线, 1000000)
+    如果 首命中为镜面: 可见命中 = f解析场景求交(首命中点, f反射方向(世界射线, 首命中.法线), 1000000)
+    否则: 可见命中 = 首命中
+    如果 可见命中为天空: 颜色 = f天空光(f命中对应射线方向(可见命中, 世界射线))
+    否则: 颜色 = (f求和当前帧通道3中命中表面四象限(可见命中.图集地址) + f可见太阳直射(可见命中点, 可见命中.法线)) * 可见命中.材质色
+    [6] 输出颜色 = (f伽马编码(fACES映射(f非负钳制(颜色))), 1)
 ```
 
-这里的 `1024` 是 cubemap face 的展开尺度。修改 face 高度、`I512/I1024` 或分支阈值，会直接让 atlas 地址和实际 cubemap face 错位，表现为 probe 读到错误方向、整片表面漏光或变黑。
+### 逻辑梳理
 
-Cube A 的表面 probe 分布由 `probeCascade/probeSize/probePositions` 决定。层级越高，`probeSize` 越大：同一块表面上 probe 位置更稀疏，但每个 probe 方向格更大，射线也走得更远。
+1. Common 只提供世界空间解析求交。`HIT.t/n/c` 是距离、法线和材质标记，`HIT.uv/uvo/res` 把命中表面局部坐标接回 surface-probe 图集；`TraceRay()` 固定测试解析基元，不做 SDF 步进。
+2. Cube A 的通道 3 是自身上一帧 cubemap。入口先读历史 texel；`1024×3072` 有效图集外原样保留历史，内部则按地板、顶面、四壁和内部墙两面解码世界表面。元数据声明的通道 0 Buffer 没有被 GLSL 读取，工程也没有对应 Buffer Pass。
+3. 每块表面按层级 0..5 划分。`probeSize=2,4,8,16,32,64` 使探针位置逐层变稀、方向格逐层变密；射线长度依次为 `0.0625,0.125,0.25,0.5,1,10000`。
+4. Cube A 每个有效 texel 只追一条确定性半球射线。天空写 RGB 与 `A=-1`；普通表面从上一帧命中表面缓存取一次 bounce，再加太阳直射并乘材质色；镜面只写命中距离。
+5. 层级 0..4 从上一帧父层读取四个空间邻居，先用父探针反向射线的 `A` 命中距离估计可见性，再双线性合并；层级 5 是不再上合并的终端远场。跨帧父层和 bounce 共同产生传播延迟。
+6. Image 在 Cube A 当前帧输出完成后读取通道 3。普通命中直接查当前缓存；镜面命中先追一条反射射线，再查第二表面缓存；两者至多再追一条太阳遮挡射线，未命中返回天空。
+7. 最终只做非负钳制、ACES 与 0.45 次幂。Image 没有历史积累；Cube A 没有随机采样、相机重投影或显式重置，缺失历史依赖绑定的 cubemap 预览资源，动态变化只能逐帧传播。
 
+### 关键算法
+
+**1. 世界表面与 cubemap 图集使用同一寻址协议。** `mainCubemap()` 把 `rayDir` 主轴面反解成宽 1024 的二维地址，只更新 `DFBox(UV,vec2(1024,3072))<0`。前 1536 行放房间六面，后 1536 行的 `x<256` 放内部墙两面；每块保存世界空间 `gPos/gTan/gBit/gNor` 和 `gRes`。`TraceRay()` 返回 `uv/uvo/res`，让 probe bounce 和 Image 都能把世界命中点映回同一表面缓存。越界 Cube A texel 保留上一帧；Image 通道 3 读取当前帧 Cube A，而 Cube A 通道 3 读取自身上一帧，二者数据时序不同。提取资源中只有 `cubemap00.png` 存在，其余五个 face 记录为 404，故本地单帧预览不能替代完整反馈运行。
+
+**2. 一个层级公式同时决定空间密度、方向分辨率和射程。**
 ```glsl
 float probeCascade = floor(mod(UV.y, 1536.)/256.);
 float probeSize = pow(2., probeCascade + 1.);
 vec2 probePositions = gRes/probeSize;
-
-vec3 probePos = gPos
-    + mod(modUV.x, probePositions.x)*probeSize/256.*gTan
-    + mod(modUV.y, probePositions.y)*probeSize/256.*gBit;
-
-vec2 probeUV = floor(modUV/probePositions) + 0.5;
-vec2 probeRel = probeUV - probeSize*0.5;
-float probeThetai = max(abs(probeRel.x), abs(probeRel.y));
-float probeTheta = probeThetai/probeSize*3.14192653;
-```
-
-这段代码同时做三件事：定位当前 texel 属于哪个表面 probe，定位它在该 probe 的方向方阵内哪个位置，并把方阵外圈转换成半球方向。调试时可以先把 `probeCascade`、`probeSize`、`probePos`、`probeTheta` 分别着色，确认 atlas 分块没有混乱。
-
-每个 probe 方向只追一条 ray。近层 ray 短，负责细节；远层 ray 长，负责远处光和天空。命中普通表面时，Cube A 会读取那个表面自己的旧 probe cache 来形成一次 bounce；命中太阳可见方向时加直射光；没命中时写入天空光并用 `Output.w = -1.` 标记无实体命中。
-
-```glsl
-float tInterval = (1./64.)*probeSize*2.;
+float tInterval = probeSize/32.;
 if (probeCascade > 4.5) tInterval = 10000.;
-
-HIT rayHit = TraceRay(probePos + gNor*0.001, probeDir, tInterval, iTime);
-if (rayHit.n.x > -1.5) {
-    Output.w = rayHit.t;
-    if (rayHit.c.x > 1.) {
-        Output.xyz += rayHit.c;        // 发光材质直接注入 radiance
-    } else if (dot(rayHit.n, probeDir) < 0.) {
-        vec2 suv = clamp(rayHit.uv*128., vec2(0.5),
-                         rayHit.res*0.5 - 0.5) + rayHit.uvo;
-        Output.xyz = TextureCube(suv, 0.).xyz
-                   + TextureCube(suv + vec2(rayHit.res.x*0.5, 0.), 0.).xyz
-                   + TextureCube(suv + vec2(0., rayHit.res.y*0.5), 0.).xyz
-                   + TextureCube(suv + rayHit.res*0.5, 0.).xyz;
-        // 后面再加太阳 shadow ray，并乘以 rayHit.c 作为漫反射材质色。
-    }
-} else {
-    Output.w = -1.;
-    Output.xyz = GetSkyLight(probeDir);
-}
 ```
+`gRes/probeSize` 是每轴探针数，`probeSize` 又是每探针的方向方格边长。方格 Chebyshev 外圈产生 `theta`，周长 `4+8*floor(probeThetai)` 产生 `phi`，再由表面 TBN 转成世界半球方向。注释称“5 cascades”，可执行索引却是 0..5；准确说法是 0..4 五个可合并层，加第 5 个终端远场父层。每 texel 每帧 1 条射线，没有随机样本、bounce 循环或 Russian roulette。
 
-`Output.xyz` 随后乘上半球方向 bin 面积和 `cos(theta)`，相当于把方向采样折算成 diffuse irradiance 的一个离散积分项。删掉 `cos(theta)` 会让掠射方向贡献过强，房间边缘更容易过亮。
-
-`WeightedSample()` 是本例和普通 bilinear 采样的关键区别。它先找到父层 probe 的表面位置，再用父层对应方向的 `w` 通道 hit distance 判断当前 probe 是否被父层 probe “看见”。能看见时返回父层四个方向象限的 radiance 和权重 1；看不见时返回 0，避免把墙背后的光插值过来。
-
+**3. 探针局部辐射来自解析命中、上一帧一次 bounce 和半球离散积分。** 一次 `TraceRay()` 最多调用 8 次 `AQuad`、2 次 `ACylZ`、1 次 `ASphere`、1 次 `ABoxNormal`；前六个房间面候选最多触发 6 次 `DFIntersection`，内部墙最多触发 2 次 `InteriorIntersection`。它以最近候选或 `maxt` 为终止，不含迭代。普通正面命中读上一帧缓存 4 次，并在朝向太阳时再做 1 次 `TraceRay(...,10000)`；天空写 `w=-1`，实体写真实距离。RGB 再乘
 ```glsl
-float lProbeRayDist = TextureCube(luvo + floor(phiUV)*uvo + luvp).w;
-
-if (lProbeRayDist < -0.5 ||
-    length(relVec) < lProbeRayDist*cos(3.141592653*0.5 - theta) + 0.01) {
-    vec2 luv = luvo + luvd + clamp(luvp, vec2(0.5), uvo - 0.5);
-    return vec4(TextureCube(luv).xyz
-              + TextureCube(luv + vec2(uvo.x, 0.)).xyz
-              + TextureCube(luv + vec2(0., uvo.y)).xyz
-              + TextureCube(luv + uvo).xyz, 1.);
-}
-return vec4(0.);
+(cos(theta-PI/probeSize)-cos(theta+PI/probeSize))
+/ (4.+8.*floor(thetaIndex)) * cos(theta)
 ```
+前项近似方向 bin 立体角，后项是漫反射余弦。`BRDF_GGX()` 从未调用，实际只积分 diffuse；源码描述中的 BRDF integration 与实现不一致。
 
-这不是严格三维可见性测试，而是作者注释中说的 flatland assumption。它能减少局部漏光，但在复杂几何、静态 probe 和 temporal merging 下仍会 flicker。把这段换成普通 bilinear，画面会更平滑但墙角漏光更明显；把权重判定调得过严，间接光会断裂和变暗。
+**4. 父层可见性合并的上限是 20 次历史缓存读取。** 层 0..4 固定调用 `WeightedSample()` 4 次；每次先读父探针反向方向的 `w`，若 `w< -0.5` 或 `length(relVec)<w*cos(PI/2-theta)+0.01`，再读四个方向象限，否则返回零。故每邻居最多 5 次、四邻居最多 20 次。`l=1-clamp((rayHit.t-interpMinDist)/interpMaxInterval,0,1)` 让近命中保留本层、远命中转向父层。计入入口历史 1 次和普通命中 bounce 4 次，层 0..4 单 texel 上限为 25 次上一帧 cubemap 读取、2 次 `TraceRay()`；层 5 上限为 5 次读取、2 次求交。该判定是源码所说的 flatland assumption，不是完整三维可见性；四邻居全拒绝时分母钳到 0.01，父层为黑，`NaN` 时保留本层。
 
-Image pass 的读取路径很薄。普通表面只从四个 cache 区域相加，再叠加太阳直射并乘材质色；镜面分支多做一次反射追踪后读取第二命中表面的 cache。
+**5. Image 每像素最多三次解析求交和四次当前缓存读取。** 普通材质最多是首射线加太阳阴影两次 `TraceRay()`；镜面路径增加反射射线，所以上限为三次。命中普通表面后固定用 4 次 `TextureCube(...,0)` 求和缓存象限，未命中直接用天空。反射分支把发光判断写成 `rayHit.c.x>1` 而不是 `rayHit2.c.x>1`，对镜面首命中的 `-2` 永远为假；当前 `TraceRay()` 也没有生成 `c.x>1` 的材质，所以现有 emissive 路径不可达。
 
-```glsl
-vec2 suv = clamp(rayHit.uv*128., vec2(0.5),
-                 rayHit.res*0.5 - 0.5) + rayHit.uvo;
-Color = TextureCube(suv, 0.).xyz
-      + TextureCube(suv + vec2(rayHit.res.x*0.5, 0.), 0.).xyz
-      + TextureCube(suv + vec2(0., rayHit.res.y*0.5), 0.).xyz
-      + TextureCube(suv + rayHit.res*0.5, 0.).xyz;
+**6. 合成阶段不再做时间或空间累积。** 颜色是“当前缓存间接光 + 可见太阳”乘材质色，镜面看见天空时直接取天空，再执行 `AcesFilm(max(0,Color))` 与 0.45 次幂。Common 的 `BRDF_GGX()`、`ABox()`、Cube A 的 `iChannel0` 和注释掉的缓存可视化都不参与结果；全局副作用只有 Cube A 自反馈。Image 虽配置 mipmap sampler，所有显式缓存查询都传 LOD 0。
 
-if (TraceRay(sPos, sunDir, 10000., iTime).n.x < -1.5) {
-    Color += sunLight*dot(rayHit.n, sunDir);
-}
-Color *= rayHit.c;
-```
+### 难点效果怎样形成
 
-因此本例的主画面质量主要由 Cube A 是否稳定、probe atlas 是否正确、上一帧 cubemap 是否可用决定；Image 自身不是复杂 path tracer。
+观感由三层共同形成：硬编码表面图集让缓存随表面积组织；近层密集探针与短射线保留局部变化，远层稀疏探针与长射线引入天空和远墙；上一帧命中表面缓存给出一次 bounce，父层命中距离再抑制一部分跨墙插值。Image 只是把缓存投回相机命中点并补太阳与镜面二次命中。
+
+删除 Cube A 普通命中分支的 4 次 `TextureCube(suv...)` 后，天空、太阳直射、硬阴影、房间几何和镜面方向仍在，但彩色反弹光与多帧传播消失。保留 bounce、把 `WeightedSample()` 换成源码注释中的普通双线性父层读取，远近层仍会合并且更平滑，但内墙和边缘漏光明显增加；把可见性收紧到几乎全拒绝则会让父层辐射断裂、远处间接光变黑。清空历史且没有完整初始化资源时，首帧只能从天空/太阳重新注入，间接光需多帧建立。
+
+## 其他信息
+
+### 可复用技巧
+
+- 多 pass 可以把“光照探针缓存”和“最终相机画面”拆开，避免主 pass 一次性做完所有工作。
+- cubemap 数据可铺平成 2D 纹理布局，在 Shadertoy buffer 中模拟方向探针。
+- probe 合并时加入命中距离/可见性权重，可减轻漏光。
+- 实验性 GI 文档要同时记录预览限制，避免错误截图污染后续训练笔记。
+
+### 局限
+
+- 当前本地预览不完整，视觉结论必须以源码结构为主。
+- 方案带有 temporal merging 的滞后和 flicker，作者也在说明中承认这一点。
+- 属于复杂 GI 实验，不是可直接复制到普通单 pass shader 的小技巧。
 
 ### 教学拆解与改写
 
@@ -165,21 +141,6 @@ Color *= rayHit.c;
 - 建 `WeightedSample` 合并调试。上一层 probe radiance、hit distance、可见性权重、距离权重过强/过弱、漏光/变暗 artifact 并排比较。
 - 做 Image 光照来源剥离。只间接光、太阳直射、GGX BRDF、天空光、反射二次追踪、temporal merge 后最终图逐层开关。
 - 前端展示建议：提供 radiance-cascade atlas debugger、probe-ray direction viewer、visibility-weighted merge panel、GI/direct light layer peel、temporal-flicker timeline、preview-limited cubemap badge 和“当前黑白切片非目标视觉”提示。
-
-## 其他信息
-
-### 可复用技巧
-
-- 多 pass 可以把“光照探针缓存”和“最终相机画面”拆开，避免主 pass 一次性做完所有工作。
-- cubemap 数据可铺平成 2D 纹理布局，在 Shadertoy buffer 中模拟方向探针。
-- probe 合并时加入命中距离/可见性权重，可减轻漏光。
-- 实验性 GI 文档要同时记录预览限制，避免错误截图污染后续训练笔记。
-
-### 局限
-
-- 当前本地预览不完整，视觉结论必须以源码结构为主。
-- 方案带有 temporal merging 的滞后和 flicker，作者也在说明中承认这一点。
-- 属于复杂 GI 实验，不是可直接复制到普通单 pass shader 的小技巧。
 
 ### 二次复查记录
 

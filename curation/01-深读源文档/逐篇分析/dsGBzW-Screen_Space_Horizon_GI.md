@@ -21,132 +21,105 @@ deep_status: reviewed_visual_and_code_screen_space_horizon_gi
 
 ## 代码理解与教学拆解
 
-### Pass 与数据流
+### 整体流程伪代码
 
-这是 screen-space GI 路线的锚点案例。它不像 `Radiance Cascades 3D` 那样在几何表面上缓存 probe，也不像 `Light Propagation Volume` 那样在 3D voxel 中传播 SH；它先把当前屏幕可见世界写成 G-buffer，再只沿屏幕方向做 horizon integral，最后用历史帧和空间滤波稳定结果。
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 2:Buffer C / accumulated GI；meta 也声明 0/1 但当前 GLSL 只采 `iChannel2` | 0:`4dfGRr` tone mapped final |
-| Common | common | `common.glsl` | - | `Trace()` 场景、pack/unpack、TBN、盒体求交和天空函数 |
-| Buffer A | buffer | `buffer_a.glsl` | 0:Buffer A self/history；1:keyboard；2:Buffer C history GI | 0:`4dXGR8` G-buffer + camera state |
-| Buffer B | buffer | `buffer_b.glsl` | 0:Buffer A G-buffer；1:Buffer B self 在 meta 中声明但当前 GLSL 没有采样 | 0:`XsXGR8` 单帧 horizon GI |
-| Buffer C | buffer | `buffer_c.glsl` | 0:Buffer A current G-buffer；1:Buffer B new GI；2:Buffer C history；3:Buffer D previous G-buffer | 0:`4sXGR8` temporal accumulated GI + sample count |
-| Buffer D | buffer | `buffer_d.glsl` | 0:Buffer A current G-buffer | 0:`XdfGR8` previous-frame G-buffer copy |
-
-Buffer A 的前几个 texel 是状态表，不是画面像素：`x<1` 存 mouse，`x<2` 存 eye angles，`x<3` 存 eye vector，`x<4` 存 player position，`x<5` 存 sun angles，`x<6` 存 sun direction，`x<7/8/9` 存上一帧 eye、position、sun direction。其他屏幕像素才是 G-buffer：`.x` 保存上一帧或发光 radiance，`.y` 保存 packed material color，`.z` 保存 packed normal，`.w` 保存 depth。
-
-整条数据流的关键循环是：
-
-1. Buffer A 用 `Trace(Pos, Dir, iTime)` 生成当前帧可见表面，并把颜色、法线、深度打进 float。它还会把上一帧 Buffer C 的 accumulated GI 重投影到当前 G-buffer 的 `.x`，让 Buffer B 的采样可以看到历史反弹光。
-2. Buffer B 只读 Buffer A，不再追踪 3D 场景。它把屏幕邻居像素还原到 view space，沿 4 个屏幕方向各走最多 32 步，用 horizon bitmask 计算“新露出的角度区间”贡献。
-3. Buffer C 用 Buffer D 保存的上一帧 G-buffer 做 temporal reprojection：位置接近、法线接近才接受历史 GI；然后对 Buffer B 当前单帧结果做自适应邻域 denoise，并把样本数累到最多 64。
-4. Buffer D 是一帧延迟的 G-buffer copy，专门给 Buffer C 验证历史。Image 只读取 Buffer C 的 RGB，做 ACES 和 gamma。
-
-因此这条案例的“世界”是屏幕空间 G-buffer。屏幕外发光面、背后遮挡和已经离开画面的间接光不会凭空出现；速度来自少量 texture fetch，边界也来自同一个假设。
-
-### 核心函数与带注释代码
-
-Common 的打包函数把三个 10-bit 分量塞进一个 float。Buffer A 用它写材质、法线和 radiance；Buffer B/C 再用 `FloatToVec3()` 还原。教学时必须把这个 pack/unpack 当作数据契约，而不是普通颜色值。
-
-```glsl
-vec3 FloatToVec3(float v) {
-    int VPInt = floatBitsToInt(v);
-    int VPInt1024 = VPInt%1024;
-    int VPInt10241024 = ((VPInt-VPInt1024)/1024)%1024;
-    return vec3(VPInt1024, VPInt10241024,
-                ((VPInt-VPInt1024-VPInt10241024)/1048576))*I1024;
-}
-
-float Vec3ToFloat(vec3 v) {
-    ivec3 intv = min(ivec3(floor(v*1024.)), ivec3(1023));
-    return intBitsToFloat(intv.x + intv.y*1024 + intv.z*1048576);
-}
+```text
+函数 f缓冲区A(像素, 上一帧A, 上一帧C, 键盘鼠标):
+    如果 像素属于状态行: 返回 f更新相机当前状态与上一帧状态(上一帧A, 键盘鼠标)
+    相机射线 = f生成世界空间射线(f读取相机状态(上一帧A), 像素); [1] 命中 = f解析场景最近求交(相机射线)
+    如果 命中为发光面: 返回 (f打包辐亮度(f去除发光标记(命中颜色) / 10), -1, f打包法线(命中法线), 射线深度)
+    如果 命中为普通面: 当前点与属性 = f重建世界点并打包材质法线深度(命中)
+    如果 普通面可投回上一帧屏幕: 历史辐亮度, 权重 = f四点验证采样(上一帧A, 上一帧C)
+    普通面.x = 权重有效 ? f打包辐亮度(历史辐亮度 / 10) : 0
+    如果 未命中: 返回 (0, -2, 0, 100000)
+函数 f缓冲区B(像素, 当前帧A):
+    如果 帧号 <= 1 或像素在一像素边框外: 返回 0
+    属性 = f读取(当前帧A, 像素)
+    如果 属性为普通面:
+        对 4 个按帧抖动的屏幕方向:
+            可见角掩码 = 0; 屏幕步距 = 1
+            最多循环 32 次:
+                采样点 = 像素 + 屏幕方向 * 屏幕步距; 屏幕步距 += f最大值(1, 屏幕步距 * 随机步长系数)
+                如果采样点越界: 结束当前方向
+                邻居属性 = f读取(当前帧A, 采样点)
+                如果邻居是天空: 继续循环
+                邻居点与邻居法线 = f从深度重建视空间几何(邻居属性)
+                [2] 样本角段 = f量化半地平线角段(当前点, 邻居点, 当前法线, 32)
+                新可见角 = 样本角段 且 非 可见角掩码
+                入射光 += f角覆盖加权(新可见角, 邻居属性.x, 邻居法线)
+                可见角掩码 = 可见角掩码 或 样本角段
+    否则: 入射光 = f解包辐亮度(属性.x) * 10
+函数 f缓冲区C(像素, 当前帧A, 当前帧B, 上一帧C, 上一帧D):
+    如果 帧号 <= 1 或像素越界: 返回 0
+    属性 = f读取(当前帧A, 像素)
+    如果 属性.y <= -0.5: 返回 (f解包辐亮度(属性.x) * 10, 计数1)
+    当前几何 = f从A重建世界点法线材质()
+    [3] 历史颜色与计数 = f重投影四点验证(上一帧D, 上一帧C, 当前几何)
+    半径 = 历史计数 < 4 ? 2 : 1; 新入射光 = f双边邻域过滤(当前帧A, 当前帧B, 半径)
+    [4] 返回 ((历史颜色 * 历史计数 + 新入射光 * 当前材质) / (历史计数 + 1), f最小值(64, 历史计数 + 1))
+函数 f缓冲区D(像素, 当前帧A): 返回 f读取(当前帧A, 像素)
+函数 f图像输出(像素, 当前帧C): 返回 f伽马校正(fACES(f最大值(0, f读取(当前帧C, 像素).rgb)))
 ```
 
-Buffer A 写 G-buffer 时用材质标记区分发光、普通几何和天空。发光面把 radiance 放入 `.x`，`.y = -1.`；普通几何把 material 放 `.y`，normal 放 `.z`，depth 放 `.w`；天空用 `.y = -2.`。后续 pass 都靠这些哨兵值判断如何采样。
+### 逻辑梳理
 
-```glsl
-HIT Pixel = Trace(Pos, Dir, iTime);
-if (Pixel.C.x > 1.) {
-    // 发光材质：.x 是 radiance，.y=-1 表示 emissive。
-    Output = vec4(Vec3ToFloat(vec3(Pixel.C.x-1., Pixel.C.yz)*ILightCoeff),
-                  -1., Vec3ToFloat(Pixel.N*0.5+0.5), Pixel.D);
-} else if (Pixel.C.x > -0.5) {
-    // 普通几何：.y 材质色，.z 法线，.w 深度。
-    Output.w = Pixel.D;
-    Output.z = Vec3ToFloat(Pixel.N*0.5+0.5);
-    Output.y = Vec3ToFloat(Pixel.C);
-} else {
-    Output = vec4(0., -2., 0., 100000.); // 天空
-}
+1. Buffer A 的状态行从自身上一帧读取鼠标、视线和位置，并把当前/上一帧相机状态保存在前 9 个纹素；画面区则为每个像素生成世界空间射线。
+2. Buffer A 每像素只调用一次 Common 的解析 `Trace`，把最近平面、盒体或程序裁剪平面编码为 G-buffer：普通面是历史辐亮度、材质、世界法线、射线深度，发光面与天空分别用 `.y=-1`、`.y=-2` 标记。
+3. 普通面的世界点会投回上一帧相机；Buffer A 用上一帧 A 验证位置/法线，再从上一帧 C 取得已累积光，写回当前 A 的 `.x`，因此后续 horizon 能再次采到旧帧反弹光。
+4. Buffer B 读取当前 A，在视空间中沿 4 个屏幕方向各走最多 32 步；每个邻居深度重建为视空间点，32 位掩码只让此前未覆盖的半地平线角段贡献辐亮度。
+5. Buffer C 同时读取当前 A、当前 B、上一帧 C 和上一帧 D：D 提供上一帧几何验证，C 提供上一帧颜色与计数；重投影失败或越界时该像素从零历史重新开始。
+6. Buffer C 对单帧 GI 做几何感知空间过滤：历史计数 0 到 3 时用半径 2 的 5×5 窗，之后用半径 1 的 3×3 窗，再乘当前材质并按计数平均，计数最多 64。
+7. Buffer D 在本帧末复制当前 A，供下一帧 C 使用；Image 只采当前 C 的 RGB，做 ACES 与指数 0.45 的显示变换。前两帧 B/C 为零，屏幕外或历史无效的数据不会回填世界空间信息。
+
+### 关键算法
+
+**1. 解析场景 G-buffer 与历史辐亮度注入。** [`buffer_a.glsl`](../../../assets/love-top-1000/000268-dsGBzW-Screen_Space_Horizon_GI/buffer_a.glsl) 对画面像素调用一次 [`Trace`](../../../assets/love-top-1000/000268-dsGBzW-Screen_Space_Horizon_GI/common.glsl)。它不是 [公共逻辑::SDF光线步进与几何缓冲](../公共逻辑/SDF光线步进与几何缓冲.md) 的 sphere tracing：`Trace(P,D,Time)` 直接比较平面、解析盒面和程序裁剪平面的最近正交点，唯一循环是 5 组地板条，既没有命中阈值，也没有最大步数或收敛条件；参数 `Time` 实际未读取。普通面通道为 `(packed 上一帧累积辐亮度/10, packed albedo, packed world normal, ray depth)`；发光面先用 `C.x>1` 识别，再把红通道减去标记 1，写成 `(packed ((C.x-1,C.y,C.z)/10),-1,packed normal,depth)`；天空为 `(0,-2,0,100000)`。有效重投影调用一次 `ManualBilinear`，内部 4 次 `SampleMB` 各读上一帧 A 的几何和上一帧 C 的颜色，共 8 次纹理读取；平面距离需小于 `0.01`、法线点积需大于 `0.9`，混合权重低于 `0.01` 或打包结果非有限时写零。状态行还保存当前与上一帧视线/位置，但维护的太阳状态没有进入 `Trace`；`Speed`、多个 `CurrentFrame/SSOffset` 也是无效果变量。
+
+**2. 32 位半地平线可见角积分。** [`buffer_b.glsl`](../../../assets/love-top-1000/000268-dsGBzW-Screen_Space_Horizon_GI/buffer_b.glsl) 先把当前点、法线和邻居点都变换到视空间，再计算
+
+```text
+高度 = dot(n_v, s - p) - 0.001
+切向距离 = length((s - p) - 高度 * n_v)
+a1 = atan(高度, 切向距离)
+a2 = atan(高度 - 0.03 * max(1, 0.07 * d), 切向距离)
 ```
 
-Buffer A 还会把上一帧的 accumulated GI 投回当前像素。这一步使用上一帧相机位置和方向，把当前世界点 `PPos` 转进上一帧 view space，再用 `ManualBilinear()` 从 Buffer C history 采样。权重同时检查平面距离和法线相似度，避免把旧 GI 贴到另一面墙上。
+其中 `p,s` 是当前与邻居视空间位置，`n_v` 是当前视空间法线，`d` 是更新后的屏幕步距；`[a2,a1]` 被量化到半球的 32 个 bit。`SBitMask & (~BitMask)` 只保留新露出的角段，贡献还乘邻居 `.x` 辐亮度、余弦平方角积分差和邻居法线朝向的平方根。四个方向的起始角由 4×4 像素相位和帧号抖动；每方向固定预算 32，步距系数在约 `0.15..0.30`，只在屏幕越界时提前停止，不会因掩码已满停止。完整上限是 4×32=128 次邻居 G-buffer 读取，加位置、视线和中心属性 3 次，共 131 次 Buffer A 读取；结果没有除以方向数。天空样本跳过，发光面和普通面都可供光。
 
-```glsl
-vec3 RPPos = PPos - LastPos;
-RPPos = vec3(dot(RPPos, LastTan), dot(RPPos, LastBit), dot(RPPos, LastEye));
-vec2 LastUV = (RPPos.xy/(RPPos.z*(ASPECT*CFOV)))*0.5 + 0.5;
+**3. 几何验证的时间重投影与自适应空间滤波。** [`buffer_c.glsl`](../../../assets/love-top-1000/000268-dsGBzW-Screen_Space_Horizon_GI/buffer_c.glsl) 用当前世界点投到上一帧相机，再以 4 个上一帧 D 样本验证几何、4 个上一帧 C 样本取历史颜色；另读 D 的上一帧位置和视线，所以有效重投影是 6 次 D 与 4 次历史 C 读取。越界或总权重低于 `0.01` 时 `LastPixel=0`，没有屏幕外替代值。注释称“bilateral 3x3”，实现却在历史计数小于 4 时令 `NewRadius=2`，实际遍历 5×5：最多读 25 次当前 A，并在跳过中心后读 24 次当前 B，另有 1 次中心 B；稳定后则是 9 次 A、8 次邻居 B 和 1 次中心 B。连同当前状态/属性，几何像素在有效历史下的整 Pass 上限约为低历史 63 次、稳定历史 31 次纹理读取。邻域位置判据使用带符号的 `dot(...)<0.01`，不同于重投影的 `abs(dot(...))<0.01`，因此它不是严格对称的平面距离测试。
 
-if (DFBox(LastUV*RES-1., RES-1.) < 0.) {
-    float LastWeight;
-    vec4 LastPixel = ManualBilinear(LastUV*RES, PPos, Pixel.N,
-                                    LastPos, TBN(LastEye), LastWeight);
-    Output.x = Vec3ToFloat(LastPixel.xyz*ILightCoeff);
-    if (LastWeight < 0.01 || isnan(Output.x) || isinf(Output.x)) Output.x = 0.;
-}
+**4. 有限历史平均形成“多反弹”反馈。** 当前单帧入射光先乘当前材质，再按
+
+```text
+C_t = (C_(t-1) * w_(t-1) + L_t * rho_t) / (w_(t-1) + 1)
+w_t = min(64, w_(t-1) + 1)
 ```
 
-Buffer B 的 `CountBits()` 是 horizon visibility 的核心工具。它计算一个 32-bit mask 中有多少个 bit 为 1；Buffer B 用它得到“当前样本新增覆盖了多少 horizon 角度”。
+写入 Buffer C；`C_(t-1)` 是重投影历史，`w` 是样本计数，`L_t` 是 Buffer B 的 horizon 入射光，`rho_t` 是当前 packed 材质解码值。下一帧 A 又把 `C_t` 注入普通面的 `.x`，于是链路是“上一帧 C → 当前 A → 当前 B → 当前 C”，屏幕可见表面能递归传播更多跳光。它不是每像素随机路径积分：每像素每帧只有一组四方向 horizon 估计，没有 bounce 循环、Russian roulette 或路径吞吐量；64 只是时间平均计数。相机运动没有全局清空，位置/法线拒绝按像素局部重置；前两帧、越界和拒绝历史均从零开始。Buffer D 每像素固定 1 次 A 读取，Image 固定 1 次 C 读取；Buffer B 元数据声明的自反馈通道 1 和 Image 声明的 A/B 通道都未被 GLSL 采样。
 
-```glsl
-int CountBits(int val) {
-    val = (val&0x55555555) + ((val>>1)&0x55555555);
-    val = (val&0x33333333) + ((val>>2)&0x33333333);
-    val = (val&0x0F0F0F0F) + ((val>>4)&0x0F0F0F0F);
-    val = (val&0x00FF00FF) + ((val>>8)&0x00FF00FF);
-    val = (val&0x0000FFFF) + ((val>>16)&0x0000FFFF);
-    return val;
-}
-```
+### 难点效果怎样形成
 
-实际 horizon trace 每个方向从近到远走。样本点 `SUV` 只来自屏幕坐标；`SAttr.w` 是该像素深度。源码把样本点和当前点都放进 view space，计算相对于当前法线的高度 `NorDot` 和切向距离 `TanDist`，得到一段角度区间 `[Angle2, Angle1]`。`SBitMask & (~BitMask)` 是“以前没被近处挡住的新角度”，只有这些 bit 才贡献光。
+彩色间接光来自四层接线，而不是一次“GI 采样”：解析 G-buffer 提供可重建的几何；半地平线 bitmask 让近处遮挡角覆盖远处重复角；上一帧 C 注入 A 使已着色表面继续成为后续辐亮度来源；重投影与 5×5/3×3 过滤压低每帧方向抖动。稳定性依赖上一帧 D 的几何验证，但所有信息仍限于当前或历史中曾经可见的屏幕表面，屏幕外光源、背面和新显露区域没有世界空间补偿。
 
-```glsl
-float NorDot = dot(VNormal, SVPPos - VPPos) - 0.001;
-float TanDist = length(SVPPos - VPPos - NorDot*VNormal);
-float Angle1f = atan(NorDot, TanDist);
-float Angle2f = atan(NorDot - 0.03*max(1., StepDist*0.07), TanDist);
-float Angle1 = max(0., ceil(Angle1f/(PI*0.5)*32.));
-float Angle2 = max(0., floor(Angle2f/(PI*0.5)*32.));
+可执行删层验证有三条。把 `SBitMask & (~BitMask)` 改成 `SBitMask`，房间和洞口仍会被照亮，但远处样本会重复累计已被近处覆盖的角段，结果明显过亮并在薄墙处漏光；把 Buffer A 普通面的 `Output.x` 固定为零，发光窗到表面的首跳串色仍在，多帧表面再发光形成的后续反弹会消失；禁用 Buffer C 的上一帧 C/D，只保留当前 B，几何与彩色光源仍在，但四方向相位随帧变化会产生强烈闪烁，暗部最明显。
 
-int SBitMask = (int(pow(2., Angle1-Angle2)) - 1) << int(Angle2);
-Output.xyz += float(CountBits(SBitMask & (~BitMask))) / max(1., Angle1-Angle2)
-            * FloatToVec3(SAttr.x)*LightCoeff
-            * (pow(cos(Angle2*I64*PI), 2.) - pow(cos(Angle1*I64*PI), 2.));
-BitMask = BitMask | SBitMask;
-```
+## 其他信息
 
-这段是本例最适合做交互教学的部分：关闭 `~BitMask` 后，远处样本会重复累加已经被近处挡住的角度，画面变亮且漏光；降低步数会噪声更大；增加方向数会更稳但更贵。
+### 可复用技巧
 
-Buffer C 是稳定器。它先从 Buffer D 取上一帧 G-buffer 做 reprojection，然后对 Buffer B 的新 GI 做小半径邻域滤波。最后的 `Output.w` 是样本计数，最多 64；`LastPixel.w` 越大，历史越稳定，空间滤波半径越小。
+- 屏幕空间 GI 可以把 horizon 可见性压缩成 bitmask，降低重复遮挡计算。
+- G-buffer、horizon trace、temporal accumulation、display 的 pass 分工很清晰。
+- 重投影采样需要同时比较深度/位置和法线，避免把旧帧混错。
+- 暗场景加彩色发光面适合验证多次反弹是否生效。
+- 用穿孔墙、彩色发光面和薄物体可以快速暴露屏幕空间 GI 的漏光、遮挡和 history 问题。
 
-```glsl
-vec4 LastPixel = ManualBilinear(LastUV*RES, PPos, Normal,
-                                LastPos, TBN(LastEye), LastWeight);
-if (LastWeight < 0.01) LastPixel = vec4(0.);
+### 局限
 
-vec4 NewPixel = texture(iChannel1, fragCoord*IRES);
-float NewRadius = max(1., ceil(1.99 - LastPixel.w*0.25));
-// 邻域滤波也用位置/法线一致性筛选，避免跨边缘糊光。
-
-Output = vec4((LastPixel.xyz*LastPixel.w + NewPixel.xyz*FloatToVec3(Attr.y)) /
-              (LastPixel.w + 1.),
-              min(64., LastPixel.w + 1.));
-```
-
-注意这里把 `NewPixel.xyz` 乘以 `FloatToVec3(Attr.y)`，即当前材质色。Buffer B 更像在估计入射光，Buffer C 再把它和当前表面反射率结合并累积。
+- 屏幕空间方法看不到屏幕外几何，遮挡和间接光有天然缺失。
+- 注释也说明动态场景需要更好的 denoiser，当前只是简单时域累积。
+- 本地截图偏暗，适合作为算法验证，不适合作为最终视觉风格样本。
+- Horizon 在屏幕空间按直线采样，真实世界中的 horizon 形状可能更复杂。
+- 依赖 G-buffer 精度和法线/深度打包，压缩误差会直接影响 GI 稳定性。
 
 ### 教学拆解与改写
 
@@ -178,24 +151,6 @@ Output = vec4((LastPixel.xyz*LastPixel.w + NewPixel.xyz*FloatToVec3(Attr.y)) /
 - 建 temporal-denoise lab。输出 single-frame horizon GI、history reprojection、position/normal/depth rejection mask、3x3 bilateral filter、frame count 和 64 帧累计结果。
 - 做 failure-case gallery。用屏幕外光源、薄物体、穿孔墙、快速相机、遮挡边缘和暗室彩色发光面展示漏光、缺失、拖影和过度累积。
 - 提供 BufferA/B/C/D/Image pass split、direct-only vs horizon-GI toggle、bitmask step scrubber、history rejection overlay、accumulation frame slider、path-tracing comparison note、keyboard/mouse interaction badge 和“屏幕空间 GI 快速近似非完整世界空间全局光照”提示。
-
-## 其他信息
-
-### 可复用技巧
-
-- 屏幕空间 GI 可以把 horizon 可见性压缩成 bitmask，降低重复遮挡计算。
-- G-buffer、horizon trace、temporal accumulation、display 的 pass 分工很清晰。
-- 重投影采样需要同时比较深度/位置和法线，避免把旧帧混错。
-- 暗场景加彩色发光面适合验证多次反弹是否生效。
-- 用穿孔墙、彩色发光面和薄物体可以快速暴露屏幕空间 GI 的漏光、遮挡和 history 问题。
-
-### 局限
-
-- 屏幕空间方法看不到屏幕外几何，遮挡和间接光有天然缺失。
-- 注释也说明动态场景需要更好的 denoiser，当前只是简单时域累积。
-- 本地截图偏暗，适合作为算法验证，不适合作为最终视觉风格样本。
-- Horizon 在屏幕空间按直线采样，真实世界中的 horizon 形状可能更复杂。
-- 依赖 G-buffer 精度和法线/深度打包，压缩误差会直接影响 GI 稳定性。
 
 ### 二次复查记录
 

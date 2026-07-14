@@ -23,168 +23,88 @@ deep_status: reviewed_visual_and_code_path_traced_gi_reprojection
 
 ## 代码理解与教学拆解
 
-### Pass 与数据流
+### 整体流程伪代码
 
-这条是“世界空间 hit reprojection + GI-only temporal accumulation”的锚点案例。它和 `Screen Space Horizon GI` 都依赖历史验证，但验证对象不同：Screen Space Horizon GI 用当前/上一帧 G-buffer 的位置和法线筛历史；本例让 Buffer B 写真实世界 hit position，Buffer A 保存上一帧 hit position，Buffer C 把当前 hit 投到上一帧相机下，在 3x3 邻域里按世界距离找历史样本。
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:Buffer D composite | 0:`4dfGRr` DOF + bloom + ACES final |
-| Buffer A | buffer | `buffer_a.glsl` | 0:Buffer B current hit position | 0:`4dXGR8` previous hit buffer |
-| Buffer B | buffer | `buffer_b.glsl` | - | 0:`XsXGR8` current hit position / alpha hit flag |
-| Buffer C | buffer | `buffer_c.glsl` | 0:Buffer C self history；1:Buffer B current hit；2:Buffer A previous hit | 0:`4sXGR8` accumulated indirect GI + sample count |
-| Buffer D | buffer | `buffer_d.glsl` | 0:Buffer C GI；1:Buffer B current hit；2:noise texture jitter | 0:`XdfGR8` direct + GI + fog composite，alpha 为相机距离 |
-| Common | common | `common.glsl` | - | camera、fractal SDF、direct light、fog phase、normal 和参数 |
-
-主数据流如下：
-
-1. Common 的 `sdf()` 是一个 Mandelbox/折叠类 fractal，`getCam()` 给出当前时间相机，`directLight()` 用 SDF shadow march 估计面光源可见性。常量里 `IndirectSamples=1`、`Bounces=1`、`SamplesLimit=150` 表明它追求实时稳定，不追求单帧高精度。
-2. Buffer B 只做主视线命中。命中时输出 `vec4(worldHit, 1.)`，没命中则输出 0。它不计算颜色。
-3. Buffer A 只是把本帧 Buffer B 复制到自己的输出。由于下一帧 Buffer C 会读取 Buffer A，这张 buffer 实际上就是 previous hit buffer。
-4. Buffer C 是唯一做随机间接光和历史累积的 pass。它读取当前 hit、上一帧 hit 和自身上一帧 GI；如果当前像素未命中，就写背景雾光；如果命中，就用 cosine-weighted hemisphere 采一个间接方向，再通过 `previousSample()` 接入历史。
-5. Buffer D 每帧重新合成清晰项：命中处用 `emissive + diffuse * (GI + directLight)`，未命中走远处背景；随后沿视线分 `FogSteps=8` 采样体积雾。雾和直射不进入 Buffer C 的历史。
-6. Image 在 Buffer D 上做可变半径 DOF gather 和一层 bloom，最后用 ACESFilm 输出。
-
-这条和前一条 `Screen Space Horizon GI` 的对照很重要：前者是 screen-space horizon integral，Buffer B 不再追踪世界；本例是真正对 SDF 发随机 bounce，但只把 noisy GI 历史化。读者应把它当“低样本 path tracing 如何工程化稳定”的案例，而不是离线 path tracer。
-
-### 核心函数与带注释代码
-
-Buffer B 的 `trace()` 只负责找到当前主射线的世界命中点。它先做两次 `pos += dir*sdf(pos)` 跳过相机附近空域，再最多走 `MaxStepsDirect=128` 步；命中后沿反方向微调，避免 hit 点陷进表面。
-
-```glsl
-bool trace(inout vec3 pos, in vec3 dir){
-    pos += dir*sdf(pos);
-    pos += dir*sdf(pos);
-    for(int i = 0; i < MaxStepsDirect; i++){
-        float dist = sdf(pos);
-        if(dist > MaxDist) break;
-        if(dist < MinDist){
-            pos -= (2.*MinDist-dist) * dir;
-            pos -= (2.*MinDist-sdf(pos)) * dir;
-            pos -= (2.*MinDist-sdf(pos)) * dir;
-            return true;
-        }
-        pos += dir*dist;
-    }
-    return false;
-}
+```text
+引用 公共逻辑::SDF光线步进与几何缓冲
+引用 公共逻辑::距离场方向可见度步进
+引用 公共逻辑::固定反弹随机路径积分与吞吐量更新
+引用 公共逻辑::随机积分的跨帧累积与历史有效性
+函数 f缓冲区B(像素坐标):
+    屏幕坐标 = (像素坐标 - 0.5 * 分辨率) / 分辨率.y; 世界射线 = f相机生成射线(屏幕坐标)
+    [1] 命中 = f光线步进命中(相机位置, 世界射线, f分形距离场, 两次预跳, 128, 0.015, 4)
+    输出 命中 ? (世界命中点, 1) : (0, 0, 0, 0)
+函数 f缓冲区A(像素坐标):
+    输出 = f读取上一帧缓冲区B(像素坐标)
+函数 f缓冲区C(像素坐标):
+    当前命中 = f读取当前帧缓冲区B(像素坐标)
+    如果 当前命中.alpha == 0: 输出 = (f背景散射(f当前像素相机射线(像素坐标)), 1); 返回
+    几何法线 = f六次距离差分法线(当前命中.xyz)
+    [2] 间接方向 = f余弦加权半球采样(几何法线, f像素时间随机数)
+    [3] 间接光 = f固定一次弹射(当前命中.xyz, 间接方向, 最多32步, f方向可见度步进)
+    [4] 历史 = f世界命中重投影(当前命中, 上一帧相机, f读取当前帧缓冲区A, 3x3邻域)
+    样本数 = 历史.alpha + (历史.alpha > 150 ? 0 : 1)
+    输出 = (f增量混合(历史.rgb, f低样本夹取(间接光, 样本数), 1 / 样本数), 样本数)
+函数 f缓冲区D(像素坐标):
+    累积GI = f读取当前帧缓冲区C(像素坐标); 当前命中 = f读取当前帧缓冲区B(像素坐标)
+    [5] 表面颜色 = 当前命中.alpha != 0 ? f合成发光材质直射与GI(当前命中, 累积GI, f方向可见度步进) : 累积GI.rgb
+    随机起点 = f读取噪声纹理alpha(像素坐标); 雾颜色, 透射率 = f八段带阴影体积积分(f当前像素相机射线(像素坐标), 随机起点)
+    输出 = (表面颜色 * 透射率 + 雾颜色, f相机到命中距离(当前命中))
+函数 f图像输出(像素坐标):
+    [6] 景深色 = f可变圆盘聚合(f读取当前帧缓冲区D, 焦距7.5, 光圈0.025)
+    泛光 = f二十五次高斯mip采样(f读取当前帧缓冲区D)
+    输出 = (fACES映射(景深色 + 0.06 * 泛光), 1)
 ```
 
-Buffer B 的 `mainImage()` 因此非常薄：由相机和像素 UV 得到主射线，命中则把 world position 写入 RGB，alpha 写 1。后续所有历史判断都靠这张 hit texture，而不是颜色图。
+### 逻辑梳理
 
-```glsl
-vec3 pos = cam.pos;
-if(trace(pos, dir)) fragColor = vec4(pos, 1.);
-```
+1. Common 的相机先把像素变成世界射线；Buffer B 用分形距离场找当前帧命中，RGB 写世界位置，alpha 只是命中标志。
+2. Buffer A 在 Buffer B 之前执行，它的 `iChannel0` 因此是上一帧 Buffer B；它逐像素复制这份世界命中记忆，不产生颜色。
+3. Buffer C 的 `iChannel1` 读当前 Buffer B，`iChannel2` 读当前 Buffer A 中的上一帧命中，`iChannel0` 读自身上一帧 GI 和样本数。未命中像素直接写背景散射。
+4. 命中像素每帧只发一条余弦半球间接射线，最多一次 bounce；它命中时计算该点的直射，逃离时取 Henyey-Greenstein 背景。
+5. Buffer C 把当前世界点投回上一帧相机，在 Buffer A 的 3x3 候选中验证几何，只把通过的 Buffer C 历史与本帧一个 GI 样本混合。
+6. Buffer D 的 `iChannel0/1/2` 分别承载当前 GI、当前命中和外部噪声 alpha。它重算表面直射，再做 8 段带阴影雾积分，并把相机距离写入 alpha。
+7. Image 只读 Buffer D，先按 alpha 深度做可变半径景深，再用 25 次 mip 采样加泛光，最后 ACES 压缩成可显示颜色。
 
-Buffer A 的全部职责是一行复制：
+### 关键算法
 
-```glsl
-fragColor = texelFetch(iChannel0, ivec2(fragCoord), 0);
-```
+下文第 2 项把[固定反弹随机路径积分与吞吐量更新](../公共逻辑/固定反弹随机路径积分与吞吐量更新.md)缩成一个 GI 样本和一次 bounce，第 4 项按[随机积分的跨帧累积与历史有效性](../公共逻辑/随机积分的跨帧累积与历史有效性.md)执行世界命中重投影、邻域验证和封顶计数运行平均。
 
-这行看似没有算法，但它建立了“上一帧 hit buffer”。如果本地 renderer 没按 Shadertoy 的 pass 顺序保留反馈，Buffer C 的 `previousSample()` 就会一直拿不到有效 history，最终 Image 可能黑屏或只剩单帧噪声。
+**1. 主射线步进只生产世界命中位置。** Buffer B 对应[「SDF 光线步进与几何缓冲」](../公共逻辑/SDF光线步进与几何缓冲.md)，但本例在主循环前还做两次 `pos += dir*sdf(pos)`，命中后再做两次 SDF 回退校正。循环最多 128 步，`dist < 0.015` 命中，`dist > 4` 或步数耗尽为未命中；最坏是 `2 + 128 + 2 = 132` 次 `sdf` 调用。每次 `sdf` 内部固定做 7 轮分形折叠，且局部 `time=15` 把分形本身固定，运动主要来自相机。Buffer B 不写法线或射线深度，后续用 RGB 世界点重建它们。
 
-Buffer C 的随机方向是 cosine-weighted hemisphere。`getCosineWeightedSample(normal)` 构造法线周围的正交基，用两个随机数生成偏向法线的半球方向，适合漫反射 GI。
+**2. 单帧 GI 是一样本、一 bounce 的余弦半球积分。** `getCosineWeightedSample` 用两个随机数得到 `dir = cos(phi)*sqrt(1-r^2)*o1 + sin(phi)*sqrt(1-r^2)*o2 + r*n`，其中 `n` 是当前法线，`o1/o2` 是切平面正交基，`phi` 是方位角，`r=sqrt(random)` 产生余弦权重。`IndirectSamples=1`、`Bounces=1`，没有 Russian roulette；间接射线逃离、命中或固定一 bounce 后终止。提高样本数能降低单帧方差，提高 bounce 会增加多次反弹，但两者都线性增加步进成本。
 
-```glsl
-vec3 getCosineWeightedSample(vec3 dir) {
-    vec3 o1 = normalize(ortho(dir));
-    vec3 o2 = normalize(cross(dir, o1));
-    vec2 r = vec2(randomFloat(), randomFloat());
-    r.x = r.x * 2.0 * Pi;
-    r.y = pow(r.y, .5);
-    float oneminus = sqrt(1.0-r.y*r.y);
-    return cos(r.x)*oneminus*o1 + sin(r.x)*oneminus*o2 + r.y*dir;
-}
-```
+**3. 间接命中的直射使用另一条距离场方向可见度链。** `sampleIndirectLight` 最坏调用 32 次间接 `sdf`，命中后法线差分再调 6 次，材质查询 1 次，`directLight` 最多调 32 次，共 71 次；加上 Buffer C 开头的 6 次法线查询，每个命中像素最多 77 次场查询。阴影循环对应[「距离场方向可见度步进」](../公共逻辑/距离场方向可见度步进.md)：遇 `dist < 0.015` 返回黑，`dist > 4` 或 32 步后停止，每步以 `2.5*dist` 超步进并用最小角估计软阴影。该场的 `diffuseColor=1`、`emissionColor=0` 后面的赋值已被注释，所以默认 throughput 不染色，也没有真实发光表面。
 
-`sampleIndirectLight()` 是低样本 path tracing 本体。默认只跑 1 个 bounce：沿随机漫反射方向继续 trace；命中则加发光和直接光，再用 diffuse color 更新 throughput；未命中返回带相函数的背景雾光。
+**4. 历史接受依赖世界命中而不只是屏幕 UV。** `previousSample` 以上一帧相机把当前点投影为 `prevFragCoord`，在间距 `PixelCheckDistance=0.5` 的 3x3 邻域最多读 9 次 Buffer A，候选距离实际是 `length(prevPos-hit)` 的四分量距离，两者 alpha 均为 1 时才等同世界位置距离。仅当最小值小于 `1.5 * |hit-cam| / focalLength / resolution.y` 时再读 1 次上一帧 Buffer C。拒绝历史或反馈初始为空时，计数从 1 重启；没有额外的相机或几何变更重置。`alpha > 150` 才停止加一，因此计数实际可到 151；此后 RGB 仍每帧以 `1/151` 混入新样本。边界检查的两个条件用了 `&&`，单侧越界可能落入 clamp sampler，这是实现边界而非理想重投影行为。
 
-```glsl
-vec3 sampleIndirectLight(vec3 pos, vec3 normal){
-    vec3 abso = vec3(1.), light = vec3(0.), dc, ec;
-    for(int i = 0; i < Bounces; i++){
-        vec3 dir = getCosineWeightedSample(normal);
-        if(!trace(pos, dir, normal)) return light + abso*background(dir);
-        sdf(pos, dc, ec);
-        light += abso * (ec + dc*directLight(pos, normal));
-        abso *= dc;
-    }
-    return light;
-}
-```
+**5. 只有 GI 进入历史，直射和雾在 Buffer D 每帧重算。** 命中表面使用 `ec + dc*(GI + directLight)`，随后 8 段雾按 `stepAbs=exp(-Density*stepDist)` 更新透射率，每段都调用一次最多 32 步的 `directLight`。Buffer D 命中路径的上限是材质 1 + 法线 6 + 表面阴影 32 + 雾阴影 `8*32 = 256`，共295 次场查询；从 Buffer B 经 C 到 D 的最坏总上限是 `132+77+295=504` 次，不含 Image 纹理读取。外部噪声纹理只读 1 次 alpha 打散雾的起点。未命中时 `col.a` 在 `finalPos` 仍为零向量时已写成相机到世界原点的距离，后面的 `finalPos=cam+dir*100` 没有重算 alpha，因此背景 DOF 读到的不是 100 单位远度。
 
-`previousSample(hit)` 是整条教程的关键。它用上一帧相机 `getCam(iTime-iTimeDelta)` 把当前 world hit 投回上一帧屏幕，在 3x3 邻域中读取 Buffer A 的 previous hit，找与当前 hit 距离最近的候选。接受阈值随当前点到相机距离、焦距和分辨率缩放，远处允许更大的世界误差。
+**6. Image 的景深成本由分辨率决定，而不是 `DoFSamples`。** 源码以 `frd = resolution.y * 0.025 * 0.3`定义圆盘半径，聚合读取数是该整数圆盘覆盖的像素数 `N_dof`；450p 时 `frd=3.375`，实际读 45 次 Buffer D。随后 `bloom` 固定做 5x5，即 25 次 `textureLod`，所以 450p 总计 70 次 Buffer D 读取。`DoFSamples=128` 未被使用；提高竖直分辨率会以圆面积速度增加 DOF 成本，光圈或 `DoFClamping` 越大也会同时增加模糊和读取数。
 
-```glsl
-vec4 previousSample(vec4 hit){
-    vec2 prevUv = pos2uv(getCam(iTime-iTimeDelta), hit.xyz);
-    vec2 prevFragCoord = prevUv * iResolution.y + iResolution.xy/2.0;
+### 难点效果怎样形成
 
-    vec2 finalpfc = prevFragCoord;
-    float finaldist = MaxDist;
-    for(int x = -1; x <= 1; x++)
-    for(int y = -1; y <= 1; y++){
-        vec2 pfc = prevFragCoord + PixelCheckDistance*vec2(x, y);
-        float dist = distancePixel(pfc, hit);
-        if(dist < finaldist){
-            finalpfc = pfc;
-            finaldist = dist;
-        }
-    }
+这张图的稳定感来自分层而不是单一的高样本路径追踪：Buffer B 给出可重投影的世界几何，Buffer C 只平均一样本 GI，Buffer D 重算清晰直射和带阴影雾，Image 再用深度景深与 mip 泛光隐藏剩余噪声。它没有独立 AO；暗部主要由 SDF 直射遮挡、低样本 GI 和雾透射共同决定。
 
-    Camera cam = getCam(iTime);
-    if(finaldist < PixelAcceptance*length(hit.xyz-cam.pos)/cam.focalLength/iResolution.y)
-        return texture(iChannel0, finalpfc/iResolution.xy);
-    return vec4(0.);
-}
-```
+可执行删层验证是让 Buffer C 跳过 `previousSample` 并直接输出本帧 `iLight`：分形轮廓、Buffer D 的直射阴影和 8 段雾仍在，但阴影中的间接光会变成每帧闪烁的 1 spp 噪声。反过来，若把 Buffer D 最终合成也送入历史，GI 更平滑，但相机运动时直射边缘和雾会一起拖影。再单独把雾循环中的 `directLight` 替换为 1，表面 GI 与几何仍在，但雾会变成穿过遮挡物的均匀发亮层。
 
-这和纯 screen-space TAA 的差别在于：它不因为 UV 接近就接受历史，而是要求上一帧邻域里确实有一个世界 hit 和当前 hit 足够接近。阈值太大，GI 会贴错表面；阈值太小，history 经常断掉，噪声难以收敛。
+## 其他信息
 
-Buffer C 的最终累积把历史样本数存在 alpha。`SamplesLimit=150` 控制样本数上限；`iLight` 先按低样本 count 做 clamp，再用 `1.0/(sampleCount/IndirectSamples)` 做增量平均。
+### 可复用技巧
 
-```glsl
-vec3 iLight = vec3(0.);
-for(int i = 0; i < IndirectSamples; i++)
-    iLight += sampleIndirectLight(hit.xyz, normal)/float(IndirectSamples);
+- GI 的历史累积可以按命中点位置重投影，而不是简单屏幕空间累积。
+- `previousSample` 用上一帧相机把世界点投回屏幕，再用邻域距离筛选历史样本。
+- 间接光采样和体积雾合成分 pass，便于分别调噪声和清晰度。
+- 对预览器来说，历史 buffer 自拷贝/反馈链路是必须重点验证的能力。
+- 低样本 path tracing 可以只稳定噪声项，把 direct lighting、fog、postprocess 留在当前帧。
 
-fragColor = previousSample(hit);
-fragColor.a += fragColor.a > float(SamplesLimit) ? 0. : float(IndirectSamples);
-iLight = clamp(iLight, vec3(.0), vec3(fragColor.a/10.));
-fragColor.rgb = mix(fragColor.rgb, iLight,
-                    1.0/(fragColor.a/float(IndirectSamples)));
-```
+### 局限
 
-Buffer D 再把这个稳定后的 GI 与本帧清晰直射、材质和雾合成。命中表面时，`col.rgb` 来自 Buffer C 的 GI；`tx.rgb` 是 Buffer B 的 hit position；`col.a` 被改成相机到 hit 的距离，供 Image 的 DOF 使用。
-
-```glsl
-vec4 col = texelFetch(iChannel0, ivec2(fragCoord), 0); // GI
-vec4 tx = texelFetch(iChannel1, ivec2(fragCoord), 0);  // hit
-vec3 finalPos = tx.rgb;
-col.a = length(cam.pos-finalPos);
-
-if(tx.a != 0.) {
-    sdf(finalPos, dc, ec);
-    col.rgb = ec + dc * (col.rgb + directLight(finalPos, normalEstimation(finalPos)));
-}
-```
-
-随后 `FogSteps=8` 沿视线累积体积散射。雾没有被写回 Buffer C history，所以相机运动时不会把整张雾图拖糊；代价是每帧都要重新算雾。
-
-```glsl
-float stepDist = (tx.a == 0. ? FogRange : min(FogRange, col.a))/float(FogSteps);
-vec3 stepAbs = exp(-Density*stepDist);
-vec3 stepCol = (vec3(1.) - stepAbs) * henyeyGreenstein(-LightDir, dir);
-pos += stepDist * dir * texture(iChannel2, fragCoord/vec2(1024)).a;
-for(int i = 0; i < FogSteps; i++){
-    volAbs *= stepAbs;
-    volCol += stepCol*volAbs*directLight(pos, -LightDir);
-    pos += dir * stepDist;
-}
-col.rgb = col.rgb*volAbs + volCol;
-```
+- 当前本地预览黑屏，文档只记录代码结构；后续应修复 preview 对反馈 buffer 的支持后重截。
+- 单帧 GI 噪声高，必须依赖多帧积累。
+- 未在源码中看到明确许可声明。
+- 默认 bounce/sample 数很低，目标是实时稳定感，不是离线路径追踪精度。
+- fractal SDF 场景适合展示复杂遮挡，但不代表通用 mesh 场景的重投影成本。
 
 ### 教学拆解与改写
 
@@ -216,24 +136,6 @@ col.rgb = col.rgb*volAbs + volCol;
 - 给 `previousSample()` 做重投影调试层：previous UV、3x3 search candidate、final distance、accept/reject mask 和 sample count。
 - 提供 GI-only accumulation 开关：current-only GI、history GI、direct-only、GI+direct、fog-only、full composite。
 - 加黑屏排查向导：先查 Buffer B alpha，再查 Buffer C alpha/sample count，再查 Buffer D RGB，最后查 Image DOF 半径和 bloom。
-
-## 其他信息
-
-### 可复用技巧
-
-- GI 的历史累积可以按命中点位置重投影，而不是简单屏幕空间累积。
-- `previousSample` 用上一帧相机把世界点投回屏幕，再用邻域距离筛选历史样本。
-- 间接光采样和体积雾合成分 pass，便于分别调噪声和清晰度。
-- 对预览器来说，历史 buffer 自拷贝/反馈链路是必须重点验证的能力。
-- 低样本 path tracing 可以只稳定噪声项，把 direct lighting、fog、postprocess 留在当前帧。
-
-### 局限
-
-- 当前本地预览黑屏，文档只记录代码结构；后续应修复 preview 对反馈 buffer 的支持后重截。
-- 单帧 GI 噪声高，必须依赖多帧积累。
-- 未在源码中看到明确许可声明。
-- 默认 bounce/sample 数很低，目标是实时稳定感，不是离线路径追踪精度。
-- fractal SDF 场景适合展示复杂遮挡，但不代表通用 mesh 场景的重投影成本。
 
 ### 二次复查记录
 

@@ -23,13 +23,90 @@ Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-结构是 Buffer A + Image。Buffer A 负责渲染和时间积累。场景求交由 `intersect` 在一个滚动球和盒状走廊内表面之间取最近命中，球用解析 sphere intersection，走廊用改造的 box intersection。球和墙面的图案来自 `distField` / `distField2`，用随机 cell、旋转条纹和方格生成 emissive 面板。
+```text
+引用 公共逻辑::解析射线基元求交与最近命中
+引用 公共逻辑::固定反弹随机路径积分与吞吐量更新
+引用 公共逻辑::随机积分的跨帧累积与历史有效性
+函数 f缓冲区A(像素坐标, 当前帧):
+    屏幕坐标 = (像素坐标 - 0.5 * 分辨率) / 分辨率.y
+    世界相机 = f构建移动摇摆相机(时间, 鼠标); 球心 = f更新滚动球(时间, 世界相机)
+    帧颜色 = 0; 平均首次距离 = 0
+    最多循环 12 个像素样本:
+        世界射线 = f像素抖动并转换到世界(屏幕坐标, 世界相机); 辐射量 = 0; 通量 = 1; 首次距离 = 1e8
+        最多循环 3 次弹射:
+            [1] 命中 = f合并最近命中(f解析球体求交(世界射线, 球心), f解析走廊求交(世界射线))
+            如果 弹射索引 == 0: 首次距离 = 命中.距离; 平均首次距离 += 首次距离 / 12
+            世界命中点 += 世界射线.方向 * 命中.距离
+            如果 命中.距离 < 1e8:
+                [2] 材质 = f程序方格材质(世界命中点, 命中.法线, 命中.物体编号, f噪声纹理)
+                [3] 辐射量 += 材质.发光 * 通量; 通量 *= 材质.底色
+                [4] 世界射线.方向 = f混合镜面与余弦半球(反射方向, 随机半球方向, 材质.粗糙度)
+                世界命中点 += 1e-5 * 命中.法线
+            如果 帧颜色.x > 1e5: 终止本样本弹射
+        辐射量 *= 1 / (1 + 0.02 * 首次距离^2); 帧颜色 += 辐射量
+        如果 辐射量.x > 1e5: 终止样本循环
+    本帧样本 = (帧颜色 / 12, 平均首次距离)
+    [5] 输出 = f线性混合(f读取上一帧缓冲区A(像素坐标), 本帧样本, 当前帧 < 2 ? 1 : 0.5)
+函数 f图像输出(像素坐标):
+    归一化坐标 = 像素坐标 / 分辨率
+    [6] 景深色 = f二十五点深度聚合(f读取当前帧缓冲区A, 归一化坐标, 焦距3.5, 模糊范围2)
+    [7] 泛光 = f八层噪声抖动mip聚合(f读取当前帧缓冲区A, f读取泛光噪声纹理)
+    输出 = f伽马校正(f彩色边缘混合(景深色 + 泛光))
+```
 
-每个像素每帧做 `sampNum=12` 个采样，每条路径最多 3 次 bounce。命中表面后先把当前 emissive 乘以 throughput 累加，再把 throughput 乘以表面颜色，下一跳用 `reflect` 和 cosine hemisphere 方向按 roughness 混合。这样可以让彩色发光格子通过反射和多跳把颜色带到球体、墙面和地面上。
+### 逻辑梳理
 
-Buffer A 的 alpha 存第一跳距离，颜色和上一帧同像素结果混合做 temporal accumulation。源码也说明没有 camera reprojection，因此运动时会有时间模糊。Image pass 读取 Buffer A，用 `DpthFld` 按 alpha 深度做 25 taps 景深，再用 `HARDWARE_BLOOM` 从 mip/随机偏移采样亮部，最后做彩色暗角和 gamma。
+1. Buffer A 先把以屏幕高度归一化的像素坐标变成世界射线，相机沿 Z 前进并摇摆，球体在相机前方 4 单位处左右滚动。
+2. 每像素每帧最多发 12 条抖动主射线，每条固定最多 3 段。每段都同时求交球体和无前后端盖的走廊四壁，然后取较近者。
+3. 球面先转到球心局部坐标，再用 cube mapping 选面；墙、顶和地面按法线选世界平面坐标。`distField/distField2` 在这些二维坐标上生成底色、发光 mask 和粗糙度。
+4. 每次命中把 `emissive*through` 加入辐射量，再以底色衰减 throughput；下一方向在镜面反射与随机余弦半球之间按 roughness 混合。
+5. 12 条路径平均成本帧 RGB，12 个第一段距离平均成 alpha。Buffer A 的 `iChannel0` 是自身上一帧；前两帧用当前值，之后每帧都做同像素 50/50 混合。
+6. Image 的 `iChannel0` 以 mipmap 方式读 Buffer A，先用 alpha 距离做 25 点景深，再用 `iChannel1` 的第二张外部噪声纹理为 8 层 mip 泛光打散偏移。
+7. 泛光加回后，画面边缘混入 `col.yzx`形成彩色暗角，最后用 `pow(color, 1/2.2)` 输出。
+
+### 关键算法
+
+下文第 3、4 项把[固定反弹随机路径积分与吞吐量更新](../公共逻辑/固定反弹随机路径积分与吞吐量更新.md)实现为 12 条三段风格化反射路径，第 5 项则采用[随机积分的跨帧累积与历史有效性](../公共逻辑/随机积分的跨帧累积与历史有效性.md)中的无重投影固定权重 EMA。
+
+**1. 解析球/走廊求交把几何成本固定在两个候选。** 本例复用[「解析射线基元求交与最近命中」](../公共逻辑/解析射线基元求交与最近命中.md)的最近命中协议。`sphereIntersect` 以 `h=b*b-c` 判断球根，`b=dot(ro-center,rd)`、`c=|ro-center|^2-radius^2`；`b>0` 或 `h<0` 返回 `1e8`，否则取近根 `-b-sqrt(h)`。`boxIntersect` 分别求 X/Y 两组平面，Z 方向尺寸是 `1e8`，因此实际是无端盖走廊。正常路径是 `12*3=36` 次 `intersect`，即 36 次球求交和 36 次盒求交；只有两个 `>1e5` 的极端颜色守卫可提前停止。`boxNrm` 是 `intersect` 写、`getNorm` 读的全局副作用，不能把两者乱序。
+
+**2. 发光面板是命中后计算的程序材质，不是额外几何。** 球体局部点经旋转和 `cubeMap` 得到面 UV，走廊则从 `xy/yz/xz` 中按墙面选择。`distField2` 分格并以距离 `d` 生成边框，`distField` 生成随机旋转条纹；两者输出的 cell id 继续驱动颜色、闪烁发光和 roughness。`hash21` 真实读取 Buffer A `iChannel1` 的 nearest/repeat 噪声纹理：球材质最多 7 次，墙体分支最多 8 次，因此全部 36 段命中时最坏为 288 次该纹理读取。图案尺度越大，格子越密，但 `sf=1/resolution.y` 的边界平滑仍只是近似像素宽度。
+
+**3. 路径能量是简化的 emission/throughput 递推。** 每次命中执行 `sCol += emissive*through; through *= oCol`：`emissive` 是当前表面发光，`through` 是之前表面底色的连乘，`oCol` 是本表面底色。每像素每帧 12 个样本，每个最多 3 bounce，最终等权除以 12；没有 Russian roulette，也没有 BRDF、余弦项和 PDF 的显式除法。因此它是为观感调出的伪路径积分，不是无偏估计。每个样本最后还乘 `1/(1+0.02*fogD^2)`，这只是按第一次距离做的艺术化衰减。
+
+**4. 粗糙反射是方向插值，不是微表面采样。** 源码以 `rd = normalize(mix(reflect(rd,sn), cosDir(0.,sn), rough))` 生成下一段，`rough` 由 cell 哈希和世界点哈希调制，大致从 0.025 向 0.3 增大。越小越接近清晰镜面，越大越接近随机半球并增加噪声。若插值后落入表面，`dot(rd,sn)<0` 会翻转它；起点沿法线偏移 `1e-5`避免自交。循环固定三轮，未命中时源码也没有立即 `break`，只是跳过材质分支。`cosDir` 的 `seed` 形参没有使用；`cam`、`col`、外层 `emissive`、`retVal`、`gT`、`sRnd` 以及 `sBoxS` 也都不参与最终输出。
+
+**5. Buffer A 是固定权重的同像素反馈，不会随帧数收敛为全历史平均。** `fragColor = mix(preCol, current, blend)` 在 `iFrame<2` 时以 `blend=1` 直接重置为当前帧，之后始终是 0.5；RGB 和 alpha 深度都以相同权重混合。它没有运动矢量、世界点验证或相机重投影，而相机、球和发光格又都持续运动，所以它是短记忆指数平滑，拖影是必然代价。把当前帧权重降到 0.1 会更平滑，但运动残影会明显变长。
+
+**6. 景深先读一次 alpha，再固定聚合 25 个 RGB 样本。** `l=abs(depth-focD-coc)-coc`、`dof=clamp(l/coc,0,1)`，其中 `focD=3.5` 是焦点距离，`coc=2` 控制清晰深度带，`dof` 控制 5x5 样本的偏移。因此 `DpthFld` 实际读 26 次 Buffer A，不是 25 次。偏移分母写死为 `vec2(800,450)`，分辨率改变时模糊像素半径不会保持一致。
+
+**7. 硬件泛光使用噪声偏移和显式 mip 层近似大半径模糊。** 8 轮中每轮读 1 次 Image `iChannel1` 噪声和 1 次 Buffer A，LOD 为 `i/2`，权重每轮乘 0.7071。Image 的完整成本是 34 次 Buffer A 读取（景深26 + 泛光8）与 8 次外部噪声读取，共42 次纹理读取。降低 mip 增量会使光晕更窄更细，提高则更宽但更容易丢失局部结构。Buffer A 的哈希噪声与 Image 的泛光噪声是两张不同的本地纹理，两者都被真实读取。
+
+### 难点效果怎样形成
+
+彩色走廊不是由 bloom 直接“画亮”：解析几何先保证 36 段射线便宜命中，程序方格在命中表面上给出 emission/albedo/roughness，三段 throughput 让镜面与间接发光出现在球体和走廊中，50/50 反馈压低 Monte Carlo 闪烁，最后 DOF 和 mip bloom 才增加镜头感。这里的“GI”是简化多段发光命中，没有物理 BRDF/PDF 或 Russian roulette。
+
+可执行删层验证是把 `sCol += emissive*through` 改为只在 `i==0` 时累加：球和走廊的程序方格、几何轮廓与第一次直接发光仍在，但反射中看到的后续发光格和彩色间接层会消失。另一个对照是注释 Image 的 `HARDWARE_BLOOM`：Buffer A 中的彩色传播、反射和时域拖影完全保留，只有亮格周围的宽光晕消失，这能明确区分路径贡献与后期泛光。
+
+## 其他信息
+
+### 可复用技巧
+
+- 简单场景可以用解析求交替代 SDF march，把预算留给多采样和多 bounce。
+- emissive 面板不一定要是真几何，程序化图案也能作为光源参与路径累积。
+- 通过 `throughput *= surfaceColor` 可以模拟彩色反射对后续 bounce 的染色。
+- alpha 通道存线性距离，后处理阶段就能做景深。
+- 用上一帧 buffer 混合能降低路径追踪噪声，但运动画面会产生拖影。
+
+### 局限
+
+- 这是实时伪路径追踪，采样数和 bounce 数都较低，噪声明显。
+- temporal accumulation 没有重投影，球体和相机运动时会产生模糊。
+- bloom 使用 mip/jitter 的硬件近似，便宜但不可精确控制亮部扩散。
+- 源码没有明确整体许可证标记，后续复用应保留来源链接。
+- 本条目已完成源码和本地截图复核。
 
 ### 教学拆解建议
 
@@ -66,24 +143,6 @@ Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析
 - 建 temporal-accumulation comparison。对比 1/4/16/64 帧、静止相机、滚动球、相机移动三组，标注无重投影造成的 smear。
 - 做 postprocess split。显示 Buffer A raw path trace、alpha depth、25 taps DOF、hardware bloom、vignette、grade/gamma 和最终图。
 - 前端展示建议：提供 BufferA/Image pass split、bounce contribution scrubber、emissive tile debug、throughput color trail、accumulation frame slider、DOF/bloom toggles、motion-smear warning、license-unknown badge 和“低样本伪路径追踪 + 摄影后期非完整离线 path tracer”提示。
-
-## 其他信息
-
-### 可复用技巧
-
-- 简单场景可以用解析求交替代 SDF march，把预算留给多采样和多 bounce。
-- emissive 面板不一定要是真几何，程序化图案也能作为光源参与路径累积。
-- 通过 `throughput *= surfaceColor` 可以模拟彩色反射对后续 bounce 的染色。
-- alpha 通道存线性距离，后处理阶段就能做景深。
-- 用上一帧 buffer 混合能降低路径追踪噪声，但运动画面会产生拖影。
-
-### 局限
-
-- 这是实时伪路径追踪，采样数和 bounce 数都较低，噪声明显。
-- temporal accumulation 没有重投影，球体和相机运动时会产生模糊。
-- bloom 使用 mip/jitter 的硬件近似，便宜但不可精确控制亮部扩散。
-- 源码没有明确整体许可证标记，后续复用应保留来源链接。
-- 本条目已完成源码和本地截图复核。
 
 ### 二次复查记录
 
