@@ -20,13 +20,127 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
-两 pass：Image 直接复制 Buffer A；Buffer A 同时负责物理状态、raymarch 和最终颜色。它在 buffer 前几个 texel 存 `state`：容器位置 `p`、鼠标目标 `q`、液体法线/pendulum bob `v`、角动量 `L` 和容器旋转四元数 `pr`。`updateState` 用鼠标在地面上的投影驱动目标点，用简化 pendulum torque 更新液面方向，并用 slerp 让容器周期旋转。
+这篇是“玻璃容器与液体状态机”的最小核心案例。它和 `Multiple Transparency` 的区别很明确：这里没有保留反射/折射子树，也没有固定 ray stack；它沿一条 ray 前进，并维护当前 ray 正处在 `air`、`glass` 还是 `water`。教学重点是“介质状态和界面事件”，不是多透明对象的分支合成。
 
-几何由三个 SDF 组成：`sdfContainer` 是 superellipse 外形减去内部圆柱，`sdfWater` 是容器内被液面平面切出的水体，`sdfGlass` 是容器 SDF 的壳层 interval。`march` 维护当前 ray 所处介质：air、glass、water。进入/离开界面时计算法线、specular、Schlick 反射和 `refractFix` 折射，介质内部按厚度叠加 glass/water opacity，最后用 cubemap skybox 作为背景和反射源。键盘 ASDF 分别控制 opacity、refraction、steps、normal debug。
+| Pass | 输入 | 输出 | 教学作用 |
+|---|---|---|---|
+| Buffer A | `iChannel0 = Buffer A` 上一帧、`iChannel1` cubemap、`iChannel2` keyboard、`iMouse` | 画面颜色，同时在前 5 个 texel 保存状态 | 读取/更新交互物理状态，构建容器/玻璃/水体 SDF，并在 `march()` 中维护 air/glass/water 介质状态。 |
+| Image | `iChannel0 = Buffer A` | 最终颜色 | 只复制 Buffer A，说明主体算法全部在 Buffer A。 |
 
-### 学习拆解与改写
+Buffer A 的数据流分两条线：
+
+1. 状态线：`readState()` 从上一帧前 5 个 texel 读取容器位置 `p`、鼠标目标 `q`、液面法线/摆锤向量 `v`、角动量 `L` 和容器旋转四元数 `pr`；`updateState()` 用鼠标投影、简化 torque 和 slerp 更新它们；`writeState()` 把新状态写回同一批 texel。
+2. 渲染线：相机 ray 进入 `march()`，先被变换到容器局部空间，再同时查询 `sdfGlass()` 和 `sdfWater()`；每遇到界面就根据当前介质切换状态、计算 Schlick 反射、`refractFix()` 折射、内部 opacity 和调试视图。
+
+`shader.json` 的输入也说明了这一点：Buffer A 的 channel 0 是自反馈，channel 1 是 cubemap，channel 2 是键盘；Image pass 只从 Buffer A 取最终像素。
+
+### 核心函数与带注释代码
+
+前 5 个 texel 是这篇的交互状态表。它们和普通画面像素共存在 Buffer A 中，所以初始化、读取和写回都必须保持 texel 坐标稳定。
+
+```glsl
+struct state {
+    vec3 p;  // 容器当前位置 / pendulum pivot
+    vec3 q;  // 鼠标投影得到的目标点
+    vec3 v;  // 液面法线或摆锤 bob，控制液面倾斜
+    vec3 L;  // 角动量
+    vec4 pr; // 容器旋转四元数
+};
+
+state readState() {
+    state s = state(...);
+    if (iFrame > 0) {
+        s.p  = texelFetch(LAST_FRAME, ivec2(0, 0), 0).xyz;
+        s.q  = texelFetch(LAST_FRAME, ivec2(1, 0), 0).xyz;
+        s.v  = texelFetch(LAST_FRAME, ivec2(2, 0), 0).xyz;
+        s.L  = texelFetch(LAST_FRAME, ivec2(3, 0), 0).xyz;
+        s.pr = texelFetch(LAST_FRAME, ivec2(4, 0), 0);
+    }
+    return s;
+}
+```
+
+几何层拆成三个函数。容器外形、玻璃厚度和液面裁切互相独立，所以后续改成瓶子、杯子或异形罐时，不需要重写整个 marcher。
+
+```glsl
+float sdfContainer(vec3 p, state s) {
+    vec3 d = abs(p - s.p);
+    vec3 d2 = d * d;
+    float sdBase = pow(dot(d2, d2), 0.25) - 2.0; // superellipse 外壳
+    float sdInner = length(d.xz) - 0.6;          // 内腔
+    return opSmoothSubtraction(sdInner, sdBase, 0.5);
+}
+
+float sdfWater(vec3 p, state s) {
+    float dglass = sdfContainer(p, s);
+    float depth = -0.25;
+    float dsurf = sdfPlane(s.p + depth * s.v, -s.v, p); // 倾斜液面
+    return opSubtraction(opSmoothSubtraction(dsurf, dglass, 0.15), dglass);
+}
+
+float sdfGlass(vec3 p, state s) {
+    return sdfInterval(0.0, GLASS_THICKNESS, sdfContainer(p, s)); // 壳层 interval
+}
+```
+
+`refractFix()` 是透明状态机的安全阀。GLSL `refract()` 在全内反射时返回零向量，这会让后续 ray 方向失效；这里直接退回 `reflect()`。
+
+```glsl
+vec3 refractFix(vec3 I, vec3 N, float eta) {
+    float k = 1.0 - eta * eta * (1.0 - dot(N, I) * dot(N, I));
+    return k < 0.0
+        ? reflect(I, N) // 全内反射
+        : eta * I - (eta * dot(N, I) + sqrt(k)) * N;
+}
+```
+
+`march()` 的关键不是最近距离，而是 `curSubstance`。同样的 `sdGlass/sdWater`，在空气、玻璃内部和水内部的语义不同；进入和离开界面时要用不同 IOR 比值。
+
+```glsl
+int curSubstance = SUBSTANCE_AIR;
+
+for (int i = 0; i < STEPS; i++) {
+    float sdGlass = sdfGlass(pCur, s);
+    float sdWater = sdfWater(pCur, s);
+    vec3 nvGlass = SDF_NORMAL(sdfGlass, pCur, s);
+    vec3 nvWater = SDF_NORMAL(sdfWater, pCur, s);
+
+    if (curSubstance == SUBSTANCE_AIR) {
+        if (sdGlass < SDF_EPS && dot(nvGlass, nvRayCur) < 0.0) {
+            curSubstance = SUBSTANCE_GLASS;
+            // 空气 -> 玻璃：Schlick 反射 + cubemap，高折射率进入。
+            nvRayCur = refractFix(nvRayCur, nvGlass, IR_AIR / IR_GLASS);
+        } else if (sdWater < SDF_EPS && dot(nvWater, nvRayCur) < 0.0) {
+            curSubstance = SUBSTANCE_WATER;
+            nvRayCur = refractFix(nvRayCur, nvWater, IR_AIR / IR_WATER);
+        }
+    } else if (curSubstance == SUBSTANCE_GLASS) {
+        float sdGlassInv = -sdGlass;
+        vec3 nvGlassInv = -nvGlass;
+        color = blendOnto(color, clamp(GLASS_OPACITY * sdGlassInv, 0.0, 1.0)
+                                * vec4(GLASS_COLOR, 1.0));
+        if (sdGlassInv < SDF_EPS && dot(nvGlassInv, nvRayCur) < 0.0) {
+            curSubstance = SUBSTANCE_AIR;
+            nvRayCur = refractFix(nvRayCur, nvGlassInv, IR_GLASS / IR_AIR);
+        }
+    } else if (curSubstance == SUBSTANCE_WATER) {
+        float sdWaterInv = -sdWater;
+        vec3 nvWaterInv = -nvWater;
+        color = blendOnto(color, clamp(WATER_OPACITY * sdWaterInv, 0.0, 1.0)
+                                * vec4(WATER_COLOR, 1.0));
+        if (sdWaterInv < SDF_EPS && dot(nvWaterInv, nvRayCur) < 0.0) {
+            curSubstance = SUBSTANCE_AIR;
+            nvRayCur = refractFix(nvRayCur, nvWaterInv, IR_WATER / IR_AIR);
+        }
+    }
+}
+```
+
+ASDF 键是长期调试入口：A 跳过 opacity，S 跳过 refraction，D 输出 step 数，F 输出 normal。透明容器 shader 出错时，先用这些开关判断问题来自厚度、折射方向、步进还是法线。
+
+### 教学拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机。难度 5，定位：参考样本。
 
@@ -51,6 +165,13 @@ deep_status: reviewed_visual_and_code
 - 建几何层剥离。container outer SDF、inner cavity、glass interval、水体平面裁切、最终最近界面五栏显示，帮助替换瓶子形状。
 - 做调试键前端化。A/S/D/F 对应 opacity、refraction、step、normal 的状态直接显示在 UI 上，并提供鼠标拖动/固定姿态两种重放。
 - 前端展示建议：提供 state texel inspector、medium event log、geometry layer toggles、slosh replay、keyboard debug badges 和 cubemap dependency 提示。
+
+案例关系：
+
+- 锚点角色：本篇是玻璃容器与液体介质状态机的最小核心案例，负责讲 `air -> glass -> water -> air` 这类界面事件如何在单条 ray 中维护。
+- 与 `IcePrimitives` 的关系：两者都要处理介质内步进，但 `IcePrimitives` 重点是同一个透明 SDF 的出口追踪，本篇重点是多个介质的 IOR、opacity 和界面顺序。
+- 与 `Multiple Transparency` 的关系：本篇保留一个当前介质状态；`Multiple Transparency` 保留反射/折射 child ray 的固定数组栈。先读本篇能理解“光线在哪个介质里”，再读 ray stack 才能理解多个 child 的状态继承。
+- 边界提醒：液体晃动只是 pendulum-like 平面近似，不是自由表面流体；cubemap 是主要反射/折射参照，场景内多次折射并不完整。
 
 ## 其他信息
 
