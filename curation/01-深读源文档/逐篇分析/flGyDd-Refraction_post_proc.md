@@ -20,15 +20,121 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
-三 pass：Buffer A 渲染折射场景，Buffer B 做模糊/bloom，Image 做色调映射。Buffer A 的 `df` 旋转场景并组合 3 个不同朝向的扁 torus 和一个球体，同时写入 `g_mat` 和 `g_beer`，用于材质与 Beer 吸收。
+这篇是 `IcePrimitives` 之后的紧凑变体：它没有 slider，也不展示很多基元，而是用很少的代码把“透明 SDF 内外状态机 + 后处理 glow”拆成三个 pass。学习时要把玻璃主体和 bloom 分开看，主体的折射来自 Buffer A，画面高级感很大一部分来自 Buffer B 的模糊扩散和 Image pass 的 ACES/sRGB。
 
-`render` 最多处理 6 次 bounce。它维护 `isInside`，在物体内部把 distance factor 取负，以便继续从内部 marching 到出射面。命中后根据 `1+dot(rd,sn)` 得到 Fresnel 权重，在反射和折射之间切换；内部传播按行进距离用 `exp(-st*g_beer)` 做吸收。未命中时返回带平面 glow 的 skyColor。
+| Pass | 输入 | 输出 | 教学作用 |
+|---|---|---|---|
+| Buffer A | 无外部纹理 | 透明 torus/球体的 raw HDR color | `df()` 组合几何并写 `g_mat/g_beer`，`render()` 用最多 6 次 bounce 维护 inside/outside、反射、折射和 Beer 吸收。 |
+| Buffer B | `iChannel0 = Buffer A`、`iChannel1 = Buffer B` | bloom/blur 后的 HDR color | `dblur()` 用 30 次旋转采样扩散高亮，形成折射体周围的光晕。 |
+| Image | `iChannel0 = Buffer B` | 最终 LDR color | `aces_approx()` 压缩 HDR，再做 sRGB 输出。 |
 
-Buffer B 的 `dblur` 以旋转步进采样 30 次，结合动画径向 mask 给高亮区域增加模糊 bloom。最终 Image pass 使用 `aces_approx` 和 sRGB 转换输出。
+Buffer A 的数据流是：相机 ray -> `render()` -> 当前是否在介质内 -> 带 `dfactor` 的 raymarch -> 命中点材质副作用 `g_mat/g_beer` -> Fresnel/反射/折射 -> 如果在内部就按行进距离 Beer 衰减 -> 更新 ray 和 inside 状态。Buffer B/Image 不改变几何光路，只负责让高亮更像镜头里的发光玻璃。
 
-### 学习拆解与改写
+### 核心函数与带注释代码
+
+`df()` 是短 shader 里常见的“距离查询顺便写材质”模式。它不只返回距离，还把最近几何对应的折射/反射参数和吸收颜色写到全局变量，供命中后使用。
+
+```glsl
+vec3 g_mat  = vec3(0.0);
+vec3 g_beer = vec3(0.0);
+
+float df(vec3 p)
+{
+    // 旋转空间里组合三个 flat torus 和一个 sphere。
+    // 选出最近距离时，同时更新 mat / beer。
+    g_mat = mat;   // 材质参数，后续用于反射/折射权重和 IOR
+    g_beer = beer; // 内部传播吸收色
+    return d;
+}
+```
+
+内部/外部出口追踪靠 `dfactor` 完成。外部追踪使用正距离；光线已经在物体内部时，距离值为负，所以乘以 `-1` 才能继续向出口推进。
+
+```glsl
+float rayMarch(vec3 ro, vec3 rd, float dfactor, out int ii)
+{
+    float t = MIN_RAY_LENGTH;
+    for (ii = 0; ii < MAX_RAY_MARCHES; ++ii)
+    {
+        float d = dfactor * df(ro + rd * t);
+        if (d < TOLERANCE || t > MAX_RAY_LENGTH) break;
+        t += d;
+    }
+    return t;
+}
+```
+
+`render()` 是这篇的核心状态机。它用 `isInside` 决定当前 ray 应该找入口还是出口，用 `dfactor * normal` 保证法线朝当前介质外侧，再用 `refract()` 的成功/失败决定是切换介质还是走全反射。
+
+```glsl
+bool isInside = df(ro) < 0.0;
+
+for (int bounce = 0; bounce < MAX_BOUNCES; ++bounce)
+{
+    float dfactor = isInside ? -1.0 : 1.0;
+    float st = rayMarch(ro, rd, dfactor, iter);
+
+    vec3 sp = ro + rd * st;
+    vec3 sn = dfactor * normal(sp); // 内部出射时翻转法线
+
+    float fre = 1.0 + dot(rd, sn);
+    fre *= fre;
+    fre = mix(0.1, 1.0, fre);       // 近似 Fresnel
+
+    vec3 ref  = reflect(rd, sn);
+    vec3 refr = refract(rd, sn, !isInside ? mat.z : 1.0 / mat.z);
+
+    if (isInside)
+        ragg *= exp(-st * g_beer);  // 内部路径越长，吸收越强
+
+    if (dot(refr, refr) == 0.0)
+        rd = ref;                   // 折射失败，按全反射继续
+    else
+    {
+        ragg *= mat.x;
+        isInside = !isInside;       // 穿过边界后切换介质状态
+        rd = refr;
+    }
+
+    ro = sp + INIT_DISTANCE * rd;   // 偏移，避免自命中
+}
+```
+
+Buffer B 的后处理要单独看。它不是透明体求交的一部分，而是把 Buffer A 的高亮沿旋转方向采样扩散：
+
+```glsl
+vec3 dblur(vec2 q, float rad)
+{
+    vec3 acc = vec3(0.0);
+    vec2 pixel = vec2(0.0025 * RESOLUTION.y / RESOLUTION.x, 0.0025);
+    vec2 angle = vec2(0.0, rad);
+
+    for (int j = 0; j < 30; ++j)
+    {
+        rad += 1.0 / rad;
+        angle *= brot; // 旋转采样方向，形成柔和的 directional blur。
+        vec4 col = texture(iChannel1, q + pixel * (rad - 1.0) * angle);
+        acc += clamp(col.xyz, 0.0, 10.0);
+    }
+    return acc / 30.0;
+}
+
+col = texture(iChannel0, q).xyz; // raw transparent render
+col += bcol * bf;                // 只把高亮/径向区域扩散出来
+```
+
+Image pass 最后做 tone mapping：
+
+```glsl
+vec3 col = texture(iChannel0, q).xyz;
+col = aces_approx(col);
+col = sRGB(col);
+fragColor = vec4(col, 1.0);
+```
+
+### 教学拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF 基元、布尔组合与 Raymarching。难度 4，定位：核心样本。
 
@@ -57,13 +163,14 @@ Buffer B 的 `dblur` 以旋转步进采样 30 次，结合动画径向 mask 给�
 - 做最大 bounce 表：1、2、4、6、10 次 bounce 下记录漏光、黑块、成本和过曝。实时透明体要有明确的层数预算。
 - 前端学习页建议显示 Buffer A/Buffer B/Image 三个 pass 输出，并提供 bounce 调试表，方便区分透明体求交和后处理光晕。
 
-### 学习拆解与前端展示补充
+案例关系：
 
-- 增加 refractive-bounce table。每次 bounce 显示 inside/outside、dfactor、hit distance、normal、Fresnel、reflection direction、refraction direction、Beer 累积和下一段 ray。
-- 做 BufferA-vs-post split。对比透明体 raw render、只开 Beer、只开 Fresnel、只开 bloom、Buffer B directional blur 和 Image ACES/sRGB。
-- 建 material-side-effect inspector。展示 `df()` 顺便写出的 `g_mat/g_beer`、最近物体材质、吸收颜色和几何距离，说明短 shader 的材质传递方式。
-- 做 bounce-budget lab。扫描 1/2/4/6/10 次 bounce，对比漏光、过曝、黑块、成本和视觉收益递减。
-- 前端展示建议：提供 BufferA/BufferB/Image pass split、inside-outside state overlay、Beer absorption graph、bloom toggle stack、bounce-budget chart、CC0/license-note badge 和“实时 SDF 折射状态机 + bloom 后期非物理路径追踪”提示。
+- 继承骨架：它继承 `IcePrimitives` 和 `a study of glass` 的 inside/outside SDF 追踪思想，核心仍是“进入后翻转距离语义，找到出口，再根据 Fresnel/Beer 合成”。
+- 自身差异：本篇把几何压缩成 flat torus + sphere，把材质参数通过 `g_mat/g_beer` 副作用传出，并把画面完成度交给 Buffer B bloom 和 Image tone mapping。
+- 学习价值：适合作为“实时透明状态机最小工程版”。它比 `IcePrimitives` 少 UI 和多 primitive 展示，比 `Multiple Transparency` 少 ray stack 管理，刚好用来练习单 ray 多次转向和 pass 拆分。
+- 边界提醒：它不是物理正确路径追踪，也不是多透明物体排序方案。反射/折射选择、Fresnel 和 Beer 都是实时近似，成本和视觉收益受 `MAX_BOUNCES` 强烈限制。
+
+前端展示建议：提供 BufferA/BufferB/Image pass split、inside-outside state overlay、refractive-bounce table、Beer absorption graph、bloom toggle stack、bounce-budget chart、CC0/license-note badge 和“实时 SDF 折射状态机 + bloom 后期”提示。每次 bounce 显示 inside/outside、dfactor、hit distance、normal、Fresnel、reflection direction、refraction direction、Beer 累积和下一段 ray；同时展示 `df()` 顺便写出的 `g_mat/g_beer`，说明短 shader 的材质传递方式。
 
 ## 其他信息
 

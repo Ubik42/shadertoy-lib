@@ -63,7 +63,7 @@ npm run taxonomy:build
 - `patterns-geometry` (567): 图案 / 几何 / 平铺
 - `space-energy` (504): 太空 / 火焰 / 能量
 - `audio-sound` (92): 音频 / 声音
-- `interaction-game-ui` (616): 交互 / 游戏 / UI
+- `interaction-game-ui` (617): 交互 / 游戏 / UI
 - `texture-media` (513): 纹理 / 媒体采样
 - `optimization-code-golf` (245): 优化 / 短代码
 - `visual-composition` (854): 视觉构图 / 风格

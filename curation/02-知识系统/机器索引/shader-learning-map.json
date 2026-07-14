@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-14T02:55:48.166Z",
+  "generated_at": "2026-07-14T03:01:05.937Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -37941,6 +37941,7 @@
         "postprocessing",
         "multi-pass-feedback",
         "space-energy",
+        "interaction-game-ui",
         "optimization-code-golf",
         "visual-composition"
       ],

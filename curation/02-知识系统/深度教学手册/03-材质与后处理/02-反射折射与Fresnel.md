@@ -49,7 +49,7 @@
 |---|---|---|---|
 | 环境贴图透明起步 | #975 DragonBall、#16 Playing marble | #285 Ray Marching Experiment n°35、#39 Perspex Web Lattice | 固定几何 + cubemap 反射/折射 + Fresnel/rim 就能成立，但不讨论真实厚度和多次内部反射。 |
 | Fresnel、TIR 与 Beer 基础光路 | #963 Reflect Refract TIR Fresnel RayT、#492 a study of glass | #936 simple refraction test、#704 Refractive Index、#932 A lonely diamond... | #963 是解析求交锚点，负责 Schlick/TIR/Beer/内部 bounce；#492 是 SDF 迁移版，负责 `inside`、`dmod=-1`、distance+材质参数和阶段化 glass study。 |
-| SDF 透明体出口追踪 | #290 IcePrimitives、#512 Refraction + post proc | #149 Spout、#239 prism liquid、#189 Refractive Polyhedron | 命中外表面后还要在介质内部继续 march 到出射面；重点是 entry/exit、出口法线、厚度和吸收。 |
+| SDF 透明体出口追踪 | #290 IcePrimitives、#512 Refraction + post proc | #149 Spout、#239 prism liquid、#189 Refractive Polyhedron | #290 是可调冰材质实验台，#512 是紧凑 inside/outside 状态机 + bloom，#149 是抛物线水柱高阶应用；共同点是命中外表面后还要在介质内部继续 march 到出射面。 |
 | 多层透明、液体容器与 ray tree | #607 Multiple Transparency、#454 Liquid in glass | #668 Crystal Drops、#609 2015/12/12、#676 Cosmic Marble | 需要记录当前介质、子光线、能量和反向合成；透明对象互相穿透时不能靠简单 alpha 排序。 |
 | 屏幕水膜、高度场与反馈折射 | #8 Heartfelt、#686 Rain Screen | #905 Water、#224 Displacement with Dispersion | 透明感来自 2D height/normal 对背景 UV 的扰动，或 feedback 位移场；没有真实三维水滴体积。 |
 | 体积晶体与内部密度 | #892 Creation Stone、#833 CURIOUS CRYSTAL | #663 Cloudy crystal、#402 marble | 外壳负责入射/出射和 Fresnel，内部密度场负责真正可看的内容；要分开读壳体、厚度和 volume march。 |
@@ -453,7 +453,7 @@ GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成
 
 **做法拆解**
 
-### 当前代码阅读 Image pass 基于 IQ primitives 的 SDF 集合，包含 plane、sphere、box、round box、torus、tri prism、cylinder、torus88 和 twist。map 把这些基元 union 成一组冰物体，并用 ISOVALUE 调整等值面厚度。Buffer A 只是 slider 管理，四个 slider 分别控制 normal map scale、isosurface thickness、color/debug 和 refraction index。 渲染上，renderIce 会在命中外层冰表面后计算 normal map 扰动，分别追踪反射、折射进入冰内部、离开冰体后的环境，并用旅行距离混合内部冰色/消光。TRACE_translucentDensity 使用改造后的 sphere tracing 从内部 march 到出口。作者注释明确说内散射和消光是近似，但这个结构非常适合学习任意 SDF 几何的冰/玻璃折射。 ### 教学拆解建议 - 教学书中与 Ray Marching Experiment n°35、Frozen Barrens 的冰材质对照，建立“表面折射、内部出口追踪、场景级冰雪”的层级。 - 可补透明 SDF 的数据流图：outer hit -> refract -> internal trace -> exit normal -> environment trace。 - 前端标签建议补 transparent-sdf-material、internal-sphere-tracing、ice-primitives…
+### Pass 与数据流 这篇是“透明 SDF 出口追踪”的锚点案例。它不像 DragonBall 那类一次 cubemap 折射，也不是完整路径追踪，而是把普通 SDF 表面命中继续扩展成一条介质内路径：先从外部 hit 冰表面，再折射进入物体内部，用同一个 SDF 反向解释距离找出射面，最后从出口折射/反射去采样地面或天空。 | Pass | 输入 | 输出 | 教学作用 | |---|---|---|---| | Buffer A | iChannel0 = Buffer A 自反馈、iMouse | iChannel2 里的 slider 状态和右上 UI | 在像素 (0,0) 保存四个交互参数：粗糙法线、等值面厚度、冰色/调试、折射率。 | | Image | iChannel0 噪声纹理、iChannel1 地面纹理、iChannel2 Buffer A | 最终冰基元展示 | 读取 slider，raymarch 多个 SDF 基元，命中外层冰后执行反射、入射折射、内部出口追踪、二次折射和近似吸收/散射合成。 | Image pass 的数据流可以按 6 步读： 1. processSliders() 从 Buffer A 的 (0,0) 读 sliderVal，映射为 ROUGHNESS、ISOVALUE、ICE_COLOR、REFRACTION_IDX。 2. TRACE_geometry() 调 sphereTracing(..., false)，在外部距离场中找第一个冰表面或地面。 3. renderIce() 在入口点叠加三平面噪声法线，得到粗糙冰面 normal。 4. 同一个入口点分…
 
 **独特亮点**
 
@@ -467,7 +467,7 @@ GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成
 
 **对照阅读**
 
-#839 Creation Stone / 透明蓝色宝石/水晶 shader、#257 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader、#277 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#720 Fractured Orb / 碎裂透明球体 shader
+#839 Creation Stone / 透明蓝色宝石/水晶 shader、#257 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader、#275 Refraction + post proc / 实时 SDF 折射和后处理示例、#277 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...
 
 **边界与注意**
 
@@ -542,7 +542,7 @@ Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF 
 
 **对照阅读**
 
-#720 Fractured Orb / 碎裂透明球体 shader、#655 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#257 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader、#839 Creation Stone / 透明蓝色宝石/水晶 shader
+#720 Fractured Orb / 碎裂透明球体 shader、#655 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#275 Refraction + post proc / 实时 SDF 折射和后处理示例、#257 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader
 
 **边界与注意**
 
@@ -792,7 +792,7 @@ CC0 云晶体 shader。它用四次球体解析求交生成圆角玻璃晶体外
 
 **做法拆解**
 
-### 当前代码阅读 三 pass：Buffer A 渲染折射场景，Buffer B 做模糊/bloom，Image 做色调映射。Buffer A 的 df 旋转场景并组合 3 个不同朝向的扁 torus 和一个球体，同时写入 g_mat 和 g_beer，用于材质与 Beer 吸收。 render 最多处理 6 次 bounce。它维护 isInside，在物体内部把 distance factor 取负，以便继续从内部 marching 到出射面。命中后根据 1+dot(rd,sn) 得到 Fresnel 权重，在反射和折射之间切换；内部传播按行进距离用 exp(-st*g_beer) 做吸收。未命中时返回带平面 glow 的 skyColor。 Buffer B 的 dblur 以旋转步进采样 30 次，结合动画径向 mask 给高亮区域增加模糊 bloom。最终 Image pass 使用 aces_approx 和 sRGB 转换输出。 ### 学习拆解与改写 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF 基元、布尔组合与 Raymarching。难度 4，定位：核心样本。 学习说明： 一个实时 SDF 折射和后处理示例。它用有限 bounce、内外侧 marching、Fresnel、Beer 吸收和 bloom，把简单 torus/球体做成玻璃感强的画面。 学习要点： - 学习主线是实时 SDF 折射状态机：进入透明体、…
+### Pass 与数据流 这篇是 IcePrimitives 之后的紧凑变体：它没有 slider，也不展示很多基元，而是用很少的代码把“透明 SDF 内外状态机 + 后处理 glow”拆成三个 pass。学习时要把玻璃主体和 bloom 分开看，主体的折射来自 Buffer A，画面高级感很大一部分来自 Buffer B 的模糊扩散和 Image pass 的 ACES/sRGB。 | Pass | 输入 | 输出 | 教学作用 | |---|---|---|---| | Buffer A | 无外部纹理 | 透明 torus/球体的 raw HDR color | df() 组合几何并写 g_mat/g_beer，render() 用最多 6 次 bounce 维护 inside/outside、反射、折射和 Beer 吸收。 | | Buffer B | iChannel0 = Buffer A、iChannel1 = Buffer B | bloom/blur 后的 HDR color | dblur() 用 30 次旋转采样扩散高亮，形成折射体周围的光晕。 | | Image | iChannel0 = Buffer B | 最终 LDR color | aces_approx() 压缩 HDR，再做 sRGB 输出。 | Buffer A 的数据流是：相机 ray -> render() -> 当前是否在介质内 -> 带 dfactor 的 raymarch -> 命中点材质副作用 g_mat/g_beer -> Fresnel/反射/折射 -> 如果在内部就按行进距离 Beer 衰减 -> 更新 r…
 
 **独特亮点**
 
@@ -806,7 +806,7 @@ CC0 云晶体 shader。它用四次球体解析求交生成圆角玻璃晶体外
 
 **对照阅读**
 
-#720 Fractured Orb / 碎裂透明球体 shader、#257 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader、#277 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#899 Crystal Drops / 多 pass 透明液滴光学 shader
+#720 Fractured Orb / 碎裂透明球体 shader、#257 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader、#899 Crystal Drops / 多 pass 透明液滴光学 shader、#277 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...
 
 **边界与注意**
 
@@ -957,7 +957,7 @@ Bubble Buckey Balls 是一个重复 buckyball SDF 场景，亮点在“几何对
 
 **对照阅读**
 
-#27 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#899 Crystal Drops / 多 pass 透明液滴光学 shader、#720 Fractured Orb / 碎裂透明球体 shader、#992 Multiple Transparency / 手动 ray stack 的多透明物体实验
+#27 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#899 Crystal Drops / 多 pass 透明液滴光学 shader、#275 Refraction + post proc / 实时 SDF 折射和后处理示例、#720 Fractured Orb / 碎裂透明球体 shader
 
 **边界与注意**
 
@@ -1095,7 +1095,7 @@ SDF 透明体可以通过“外部 march + 内部反向 march”找到出射点�
 
 **做法拆解**
 
-### 当前代码阅读 单 Image pass。GetDistanceScene 建立墙、地面/沟槽、管口和水体距离场。水柱部分使用简单运动学：根据 x / velocity 得到时间 t，用 s = 0.5*a*t*t 把水柱 y 方向下落，形成从管口抛出的弧线；水的 SDF 是被这个轨迹变形后的圆柱/管状体，并叠加噪声产生表面波纹。 Raymarch 支持透明物体的正反方向步进。GetReflection 发出反射 ray，GetTransmission 对透明材质做折射 ray，并在 DOUBLE_SIDED_TRANSPARENCY 下追到水体背面再折出，同时按传播距离做吸收。GetSceneColourPrimary 把命中点的材质、反射、透射、Fresnel、Blinn-Phong、阴影、AO 和雾合成。 ### 学习拆解与改写 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：水体与海面、SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照。难度 4，定位：核心样本。 学习说明： 一个折射水柱 raymarch 实验。它用 SDF 建出砖墙、管口、地面水槽和由运动学抛物线变形的透明水流，再用反射、双面折射、Fresnel、吸收、阴影和 AO 让水柱扭曲并反射周围环境。 学习要点： - 水流路径可以先用简单运动学定义，再在路径局部坐标里构造圆柱 SDF。 - 透明 SDF 需要双面追踪：进入表面、内部传播、离开表面，再采样背景。 - Fresnel + Schlick + 吸收距离是做水/玻璃质感的核心组合。…
+### Pass 与数据流 Spout 是透明 SDF 出口追踪路线里的高阶应用案例。它只有一个 Image pass，但这个 pass 同时完成场景建模、透明水柱求交、反射/折射、局部光照、阴影、AO 和雾。教学时要先把它从“喷泉/粒子”误解中拿出来：源码没有粒子系统，水柱是一个沿抛物线运动学路径变形的连续 SDF 管状体。 | Pass | 输入 | 输出 | 教学作用 | |---|---|---|---| | Image | iChannel0 砖墙/地面纹理 | 最终水柱场景 | GetDistanceScene() 构建墙、地面、水槽、管口和水体；主 ray 先用 kTransparency 命中水面，再在 GetTransmission() 里用 kInverseTransparency 找背面出口。 | 核心数据流： 1. GetDistanceScene(vPos, fTransparentScale) 同时返回场景距离和材质 ID。砖墙、管口、地面是普通不透明 SDF，水柱和沟槽水面是透明 SDF。 2. 水柱先把世界点移动到管口局部空间，再用 t = x / velocity 和 s = 0.5 * a * t * t 把局部圆柱弯成下落水流。 3. 主 ray 用 Raymarch(..., kTransparency) 命中透明前表面；GetObjectMaterial() 发现 kMaterialIdWater 后启用透射。 4. GetTransmission() 先用 refract() 进入水体，再用 Raymarch(..., kInverseTransparency) 找背面出…
 
 **独特亮点**
 
@@ -1147,7 +1147,7 @@ SDF 透明体可以通过“外部 march + 内部反向 march”找到出射点�
 
 **对照阅读**
 
-#257 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader、#899 Crystal Drops / 多 pass 透明液滴光学 shader、#275 Refraction + post proc / 实时 SDF 折射和后处理示例、#94 Displacement with Dispersion / 由反馈动力系统驱动的色散位移 shader
+#275 Refraction + post proc / 实时 SDF 折射和后处理示例、#257 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader、#899 Crystal Drops / 多 pass 透明液滴光学 shader、#94 Displacement with Dispersion / 由反馈动力系统驱动的色散位移 shader
 
 **边界与注意**
 
@@ -1413,7 +1413,7 @@ abs(sd)-thickness 是把实体 SDF 变成薄壳玻璃的快捷方法。；简单
 
 **对照阅读**
 
-#391 Bubble Buckey Balls / 重复 buckyball SDF 场景、#944 marble / 玻璃弹珠 raymarch shader、#839 Creation Stone / 透明蓝色宝石/水晶 shader、#275 Refraction + post proc / 实时 SDF 折射和后处理示例
+#391 Bubble Buckey Balls / 重复 buckyball SDF 场景、#944 marble / 玻璃弹珠 raymarch shader、#275 Refraction + post proc / 实时 SDF 折射和后处理示例、#839 Creation Stone / 透明蓝色宝石/水晶 shader
 
 **边界与注意**
 
@@ -1754,7 +1754,7 @@ DragonBall 是一个极简透明橙色球 SDF shader。它用 32 步 sphere trac
 
 **对照阅读**
 
-#899 Crystal Drops / 多 pass 透明液滴光学 shader、#435 Heartfelt / 屏幕空间雨窗 shader、#94 Displacement with Dispersion / 由反馈动力系统驱动的色散位移 shader、#720 Fractured Orb / 碎裂透明球体 shader
+#899 Crystal Drops / 多 pass 透明液滴光学 shader、#435 Heartfelt / 屏幕空间雨窗 shader、#275 Refraction + post proc / 实时 SDF 折射和后处理示例、#94 Displacement with Dispersion / 由反馈动力系统驱动的色散位移 shader
 
 **边界与注意**
 

@@ -20,13 +20,119 @@ deep_status: reviewed_visual_and_code_transparent_sdf_spout_refraction_quality
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
-单 Image pass。`GetDistanceScene` 建立墙、地面/沟槽、管口和水体距离场。水柱部分使用简单运动学：根据 `x / velocity` 得到时间 `t`，用 `s = 0.5*a*t*t` 把水柱 y 方向下落，形成从管口抛出的弧线；水的 SDF 是被这个轨迹变形后的圆柱/管状体，并叠加噪声产生表面波纹。
+`Spout` 是透明 SDF 出口追踪路线里的高阶应用案例。它只有一个 Image pass，但这个 pass 同时完成场景建模、透明水柱求交、反射/折射、局部光照、阴影、AO 和雾。教学时要先把它从“喷泉/粒子”误解中拿出来：源码没有粒子系统，水柱是一个沿抛物线运动学路径变形的连续 SDF 管状体。
 
-`Raymarch` 支持透明物体的正反方向步进。`GetReflection` 发出反射 ray，`GetTransmission` 对透明材质做折射 ray，并在 `DOUBLE_SIDED_TRANSPARENCY` 下追到水体背面再折出，同时按传播距离做吸收。`GetSceneColourPrimary` 把命中点的材质、反射、透射、Fresnel、Blinn-Phong、阴影、AO 和雾合成。
+| Pass | 输入 | 输出 | 教学作用 |
+|---|---|---|---|
+| Image | `iChannel0` 砖墙/地面纹理 | 最终水柱场景 | `GetDistanceScene()` 构建墙、地面、水槽、管口和水体；主 ray 先用 `kTransparency` 命中水面，再在 `GetTransmission()` 里用 `kInverseTransparency` 找背面出口。 |
 
-### 学习拆解与改写
+核心数据流：
+
+1. `GetDistanceScene(vPos, fTransparentScale)` 同时返回场景距离和材质 ID。砖墙、管口、地面是普通不透明 SDF，水柱和沟槽水面是透明 SDF。
+2. 水柱先把世界点移动到管口局部空间，再用 `t = x / velocity` 和 `s = 0.5 * a * t * t` 把局部圆柱弯成下落水流。
+3. 主 ray 用 `Raymarch(..., kTransparency)` 命中透明前表面；`GetObjectMaterial()` 发现 `kMaterialIdWater` 后启用透射。
+4. `GetTransmission()` 先用 `refract()` 进入水体，再用 `Raymarch(..., kInverseTransparency)` 找背面出射点，最后从出口折射出去采样二级场景。
+5. 内部路径长度用于吸收，反射和透射通过 Fresnel/Schlick 与局部 Blinn-Phong 光照合成。
+
+### 核心函数与带注释代码
+
+水柱不是用曲线 mesh 建出来的，而是在距离函数中把采样点反向变换到“水柱局部直圆柱”空间。只要局部空间变换正确，一个普通圆柱 SDF 就会在世界空间看起来像抛物线喷流。
+
+```glsl
+vec3 vWaterDomain = vPos - vec3(0.0, kPipeHeight, 0.0);
+
+float t = max(vWaterDomain.x / kWaterVelocity, 0.0);
+float s = 0.5 * kWaterAccel * t * t;
+float v = -kWaterAccel * t;
+
+// 扣掉下落位移后，抛物线水流重新变成局部直圆柱。
+vWaterDomain.y -= s;
+float fDistWater = length(vWaterDomain.yz) - kPipeRadius;
+
+// 下落速度越大，距离场步长做一点补偿，减轻变形后的 raymarch 误差。
+fDistWater /= (1.0 + v * 0.5);
+```
+
+透明对象进入场景 SDF 的方式由 `fTransparentScale` 控制。同一个水体距离，在主 ray、内部出射 ray 和二级场景 ray 中有三种语义。
+
+```glsl
+vec4 DistCombineUnionTransparent(vec4 v1, vec4 v2, float fTransparentScale)
+{
+    vec4 vScaled = vec4(v2.x * (fTransparentScale * 2.0 - 1.0), v2.yzw);
+
+    // kTransparency = 1：正常命中透明前表面。
+    // kInverseTransparency = 0：距离符号翻转，从内部找背面出口。
+    // kNoTransparency = -1：透明物体不参与 secondary scene。
+    return mix(v1, vScaled, step(vScaled.x, v1.x) * step(0.0, fTransparentScale));
+}
+```
+
+`Raymarch()` 使用 `abs(vSceneDist.x)` 判断命中，原因是透明体内部追踪时距离可能被翻成负值。这个写法配合上面的 `kInverseTransparency`，才能从水体内部找到背面。
+
+```glsl
+void Raymarch(C_Ray ray, out C_HitInfo result, int maxIter, float fTransparentScale)
+{
+    for (int i = 0; i < maxIter; ++i)
+    {
+        result.vPos = ray.vOrigin + ray.vDir * result.fDistance;
+        vec4 vSceneDist = GetDistanceScene(result.vPos, fTransparentScale);
+
+        if (abs(vSceneDist.x) <= result.fSurfaceDist) break;
+        result.fDistance += vSceneDist.x;
+    }
+}
+```
+
+水材质把折射率、透明度和吸收集中在 `GetObjectMaterial()`。这里的 IOR 使用 `1.0 / 1.3330`，因为 GLSL `refract(I, N, eta)` 需要传入两侧折射率比。
+
+```glsl
+if (hitInfo.fMaterialId == kMaterialIdWater)
+{
+    material.fR0 = 0.01;
+    material.fSmoothness = 1.0;
+    material.fTransparency = 1.0;
+    material.fRefractiveIndex = 1.0 / 1.3330;
+    material.cExtinction = vec3(0.7, 0.3, 0.1); // 按路径长度吸收后的水色
+}
+```
+
+`GetTransmission()` 是透明教学核心。它不是只把背景 UV 偏一下，而是真正做“前表面折入 -> 内部 travel -> 背面折出 -> 采样二级场景”。
+
+```glsl
+refractRay.vDir = refract(ray.vDir, surface.vNormal, material.fRefractiveIndex);
+refractRay.vOrigin = hitInfo.vPos;
+refractRay.fLength = 16.0;
+refractRay.fStartDistance = fSeparation / abs(dot(refractRay.vDir, surface.vNormal));
+
+#ifdef DOUBLE_SIDED_TRANSPARENCY
+    C_HitInfo hitInfo2;
+    Raymarch(refractRay, hitInfo2, 32, kInverseTransparency);
+
+    vec3 vNormal = GetSceneNormal(hitInfo2.vPos, kInverseTransparency);
+
+    C_Ray refractRay2;
+    refractRay2.vDir = refract(refractRay.vDir, vNormal, 1.0 / material.fRefractiveIndex);
+    refractRay2.vOrigin = hitInfo2.vPos;
+    refractRay2.fLength = 16.0;
+    refractRay2.fStartDistance = 0.0;
+
+    float fExtinctionDist = hitInfo2.fDistance;
+    vec3 vSceneColour = GetSceneColourSecondary(refractRay2);
+#else
+    float fExtinctionDist = 0.5;
+    vec3 vSceneColour = GetSceneColourSecondary(refractRay);
+#endif
+
+vec3 cMaterialExtinction = material.cAlbedo;
+vec3 cExtinction = 1.0 / (1.0 + cMaterialExtinction * fExtinctionDist);
+return vSceneColour * cExtinction;
+```
+
+最终合成发生在 `GetSceneColourPrimary()` 和 `ShadeSurface()`：主 ray 命中水时同时计算 `surface.cReflection` 和 `surface.cTransmission`，局部 diffuse/specular 负责管口和墙面读得出来，Fresnel 决定水面斜视角更偏反射、正视角更偏透射。
+
+### 教学拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：水体与海面、SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照。难度 4，定位：核心样本。
 
@@ -50,13 +156,14 @@ deep_status: reviewed_visual_and_code_transparent_sdf_spout_refraction_quality
 - 把砖墙、管口、地面水槽和水体分层显示，说明场景 SDF 与水材质互相配合，不是一个孤立通用水材质函数。水柱要靠周围环境提供反射/折射参照物。
 - 标清它是运动学轨迹 + 透明 SDF 近似，不是流体模拟；没有粒子飞溅、体积流体求解或真实表面张力。学习重点是路径变形后的透明材质追踪。
 
-### 学习拆解与前端展示补充
+案例关系：
 
-- 这篇应作为透明 SDF 水体的核心案例。前端要明确展示它不是粒子喷泉，而是把点先变换到管口局部坐标，再用运动学抛物线把圆柱 SDF 弯成水柱。
-- 学习拆解建议先显示轨迹，再显示材质：`t=x/velocity`、`s=0.5*a*t*t`、扣掉下落后的局部圆柱距离、噪声扰动、沟槽水面合并。只有先看懂路径变形，后面的折射才有几何基础。
-- 透明追踪需要做成可视化流程：主 ray 命中前表面、折射进入水体、内部传播、命中背面、折射离开、采样环境、按距离吸收、与反射/Fresnel 混合。这个流程比最终水柱截图更有学习价值。
-- 材质参数可以组织成“玻璃/清水/厚蓝水/脏水”预设，分别调折射率、吸收色、Fresnel 强度、法线扰动和水柱半径。前端同时显示内部路径长度和透射颜色，帮助用户理解厚度吸收。
-- 前端展示建议：做成“透明水柱 raymarch 实验台”，包含轨迹 debug、SDF 分层、前后表面折射路径、反射/透射/Fresnel/吸收开关、环境参照层和管口/墙面/水槽分层显示。
+- 高阶角色：本篇不是新的透明算法锚点，而是 `IcePrimitives` 的出口追踪骨架在完整场景里的应用。它额外加入路径变形、墙面纹理参照、管口/水槽几何和局部光照。
+- 与 `Refraction + post proc` 的差异：`Refraction + post proc` 靠抽象 torus、有限 bounce 和 bloom 做玻璃装置；`Spout` 靠可读环境和双面水体出射让折射扭曲成立。
+- 与水面案例的边界：`RiverScape`、`Buoy` 等水面案例重点是表面波、高度场或路径追踪水面；本篇重点是透明 SDF 体的 entry/exit 和厚度吸收。
+- 改写优先级：先改轨迹参数和水柱半径，再改折射率/吸收/法线扰动；不要一开始就加粒子飞溅，否则会掩盖这篇真正的教学核心。
+
+前端展示建议：做成“透明水柱 raymarch 实验台”。先显示轨迹 debug：`t=x/velocity`、`s=0.5*a*t*t`、扣掉下落后的局部圆柱距离、噪声扰动和沟槽水面合并；再显示透明追踪流程：主 ray 命中前表面、折射进入水体、内部传播、命中背面、折射离开、采样环境、按距离吸收、与反射/Fresnel 混合。材质参数可组织成“玻璃/清水/厚蓝水/脏水”预设，同时显示内部路径长度和透射颜色。
 
 ## 其他信息
 

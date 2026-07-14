@@ -20,19 +20,117 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### Pass 与数据流
 
-Image pass 基于 IQ primitives 的 SDF 集合，包含 plane、sphere、box、round box、torus、tri prism、cylinder、torus88 和 twist。`map` 把这些基元 union 成一组冰物体，并用 `ISOVALUE` 调整等值面厚度。Buffer A 只是 slider 管理，四个 slider 分别控制 normal map scale、isosurface thickness、color/debug 和 refraction index。
+这篇是“透明 SDF 出口追踪”的锚点案例。它不像 `DragonBall` 那类一次 cubemap 折射，也不是完整路径追踪，而是把普通 SDF 表面命中继续扩展成一条介质内路径：先从外部 hit 冰表面，再折射进入物体内部，用同一个 SDF 反向解释距离找出射面，最后从出口折射/反射去采样地面或天空。
 
-渲染上，`renderIce` 会在命中外层冰表面后计算 normal map 扰动，分别追踪反射、折射进入冰内部、离开冰体后的环境，并用旅行距离混合内部冰色/消光。`TRACE_translucentDensity` 使用改造后的 sphere tracing 从内部 march 到出口。作者注释明确说内散射和消光是近似，但这个结构非常适合学习任意 SDF 几何的冰/玻璃折射。
+| Pass | 输入 | 输出 | 教学作用 |
+|---|---|---|---|
+| Buffer A | `iChannel0 = Buffer A` 自反馈、`iMouse` | `iChannel2` 里的 slider 状态和右上 UI | 在像素 `(0,0)` 保存四个交互参数：粗糙法线、等值面厚度、冰色/调试、折射率。 |
+| Image | `iChannel0` 噪声纹理、`iChannel1` 地面纹理、`iChannel2` Buffer A | 最终冰基元展示 | 读取 slider，raymarch 多个 SDF 基元，命中外层冰后执行反射、入射折射、内部出口追踪、二次折射和近似吸收/散射合成。 |
 
-### 教学拆解建议
+Image pass 的数据流可以按 6 步读：
 
-- 教学书中与 Ray Marching Experiment n°35、Frozen Barrens 的冰材质对照，建立“表面折射、内部出口追踪、场景级冰雪”的层级。
-- 可补透明 SDF 的数据流图：outer hit -> refract -> internal trace -> exit normal -> environment trace。
-- 前端标签建议补 transparent-sdf-material、internal-sphere-tracing、ice-primitives、slider-buffer-ui、noncommercial-license。
+1. `processSliders()` 从 Buffer A 的 `(0,0)` 读 `sliderVal`，映射为 `ROUGHNESS`、`ISOVALUE`、`ICE_COLOR`、`REFRACTION_IDX`。
+2. `TRACE_geometry()` 调 `sphereTracing(..., false)`，在外部距离场中找第一个冰表面或地面。
+3. `renderIce()` 在入口点叠加三平面噪声法线，得到粗糙冰面 normal。
+4. 同一个入口点分出反射 ray 和折射进入 ray，反射 ray 只走便宜场景采样，折射 ray 进入冰体。
+5. `TRACE_translucentDensity()` 调 `sphereTracing(..., true)`，把距离符号翻转，从物体内部找出口、出口法线和内部旅行距离。
+6. 出口处再用 `refract()` 折出到空气；如果折射失败或方向长度异常，就退回反射方向近似全反射。最后用 `rayLen`、近似 Fresnel 和内部色混合出冰块厚度感。
 
-### 学习拆解与改写
+### 核心函数与带注释代码
+
+Buffer A 的 UI 不是装饰，它是一个很小的状态系统。默认值和鼠标更新都落在 `sliderVal`，Image pass 只需要采样一个像素就能拿到交互参数。
+
+```glsl
+// Buffer A：默认 slider 值，范围都是 0..1。
+vec4 sliderVal = vec4(0.25, 0.22, 0, 0.31);
+
+void SLIDER_init(vec2 mousePos, vec2 cMin, vec2 cMax)
+{
+    // 从上一帧 Buffer A 的 (0,0) 读回状态，形成反馈参数。
+    vec4 cPingPong = texture(iChannel0, vec2(0.0));
+    if (iFrame > 0) sliderVal = cPingPong;
+
+    // 鼠标落在右上 slider 区域时，按 x 位置选择 4 个参数之一。
+    if (SLIDER_within(mousePos, cMin, cMax))
+        SLIDER_setValue((mousePos.x - cMin.x) / (cMax.x - cMin.x),
+                        (mousePos.y - cMin.y) / (cMax.y - cMin.y));
+}
+```
+
+```glsl
+// Image：把四个 UI 值转换成材质和几何参数。
+vec4 sliderVal = texture(iChannel2, vec2(0, 0));
+ROUGHNESS      = sliderVal[0] * 4.0;        // 噪声法线强度/频率
+ISOVALUE       = 0.005 + sliderVal[1] * 0.1; // SDF 等值面膨胀厚度
+ICE_COLOR      = sliderVal[2];              // 冰色和调试通道
+REFRACTION_IDX = 1.0 + sliderVal[3];         // IOR，默认约 1.31
+```
+
+几何 `map()` 把 sphere、round box、torus、tri prism、cylinder、hollow box、twisted torus 等 IQ primitive 合成展示台。关键不是某一个基元，而是所有冰物体最后共享同一个材质 ID 和等值面偏移：
+
+```glsl
+// dist 是多个冰基元 union/smooth subtract 后的最小距离。
+outData.d     = dist - ISOVALUE;      // slider 控制冰壳膨胀/厚度感
+outData.matID = MATERIALID_ICE_OUTER; // 外部命中先标为冰表面
+```
+
+透明 SDF 的核心是这段改造后的 sphere tracing。普通外部追踪使用 `map(p).d`；进入物体后，点已经在负距离一侧，必须把符号翻过来，才能沿 ray 推进到出射面。
+
+```glsl
+vec2 sphereTracing(vec3 o, vec3 d, float tmin, float eps, bool bInternal)
+{
+    float t = tmin;
+    for (int i = 0; i < 128; i++)
+    {
+        vec3 p = o + d * t;
+        float dist = (bInternal ? -1.0 : 1.0) * map(p).d;
+
+        // 外部：dist 趋近 0 表示打到表面。
+        // 内部：-map(p).d 趋近 0 表示从负距离区域走到出口。
+        if (abs(dist) < eps || t > tmax) break;
+        t += dist;
+    }
+    return vec2(t, dist);
+}
+```
+
+`renderIce()` 是这篇的教学主函数。它把“表面材质”和“体内路径”接起来：入口粗糙法线影响反射和入射折射，内部出口追踪提供厚度，出口法线决定二次折射，失败时用反射兜底。
+
+```glsl
+vec3 normalDelta = normalMap(ptIce * ROUGHNESS, iceSurface.normal) * ROUGHNESS / 10.0;
+vec3 iceSurfaceNormal = normalize(iceSurface.normal + normalDelta);
+
+vec3 refract_dir = refract(dir, iceSurfaceNormal, 1.0 / REFRACTION_IDX);
+vec3 reflect_dir = reflect(dir, iceSurfaceNormal);
+
+iceData.reflectTraceData     = TRACE_reflexion(ptIce, reflect_dir);
+iceData.translucentTraceData = TRACE_translucentDensity(ptIce, refract_dir);
+
+// 出口点和出口法线来自内部 tracing。
+vec3 ptRefract = ptIce + refract_dir * iceData.translucentTraceData.rayLen;
+vec3 exitRefract_dir = refract(refract_dir,
+                               -iceData.translucentTraceData.normal,
+                               REFRACTION_IDX);
+
+// 方向异常时近似按全反射处理，避免折射路径断掉。
+if (length(exitRefract_dir) <= 0.95)
+    exitRefract_dir = reflect(refract_dir, -iceData.translucentTraceData.normal);
+```
+
+最终合成也要按数据来源拆开，而不是把它理解成一个神秘冰色公式：
+
+```glsl
+float fTrav = iceData.translucentTraceData.rayLen; // 内部路径长度
+vec3 cRefract = mix(cTerrain, cIceInner, 0.3 * fTrav + 0.2 * sqrt(fTrav * 3.0));
+cRefract += fTrav * 0.3;                           // 近似浑浊散射/雾化
+vec3 cIce = mix(cRefract, cReflect, iceData.reflectTraceData.alpha);
+```
+
+`ICE_COLOR > 0.80` 之后的几个分支是隐藏调试视图：反射权重、内部路径长度、出口材质坐标和出射方向。把它们做成显式前端开关，比只看最终截图更适合教学。
+
+### 教学拆解与改写
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积。难度 5，定位：参考样本。
 
@@ -57,13 +155,14 @@ Image pass 基于 IQ primitives 的 SDF 集合，包含 plane、sphere、box、r
 - 加入全反射与出口失败调试：显示 `refract` 失败、内部 march 未找到出口、出口法线异常三种状态。透明 SDF 的黑斑和爆亮通常来自这些分支没有被显式处理。
 - 与 `a study of glass` 做对照表：本条是多 primitive + slider UI + 内部出口追踪，glass study 是多 impulse 周期实验 + Beer 吸收。两者都讲透明介质，但教学角色不同。
 
-### 学习拆解与前端展示补充
+案例关系：
 
-- 这篇应作为 transparent SDF material lab。前端要显示 outer hit、refract enter、internal trace、exit normal、second refract/total internal reflection、environment trace 的数据流。
-- Slider 状态要可见：Buffer A 反馈像素、roughness、ISOVALUE/thickness、ICE_COLOR、IOR 当前值和 preset。
-- 透明路径要拆：反射颜色、折射颜色、内部旅行距离、Fresnel 权重、吸收/散射近似和最终合成。
-- 失败调试要提供：内部距离符号错误、未找到出口、出口法线异常、`refract` 失败、法线扰动过强。
-- 前端展示建议：做成“IcePrimitives 透明 SDF 实验台”，包含多 primitive ID、slider 面板、内部追踪剖面、反射/折射分层、preset 对照和 NC 授权提示。
+- 锚点角色：本篇承担透明 SDF 材质实验台，负责完整讲清 outer hit -> refract enter -> internal trace -> exit normal -> second refract/TIR -> environment trace。
+- 继承前置：读者应先读 `Reflect Refract TIR Fresnel RayT` 的解析 Fresnel/TIR/Beer，再读 `a study of glass` 的 SDF inside marching；本篇把这套骨架扩展到多 primitive、可调 UI 和粗糙冰面。
+- 变体连接：`Refraction + post proc` 用更短的 inside/outside 状态机和 bloom 后处理做抽象玻璃；`Spout` 把同一出口追踪能力放进抛物线水柱场景。
+- 边界提醒：本篇不是严格物理冰模拟。源码也说明内散射和消光是近似，重点是透明 SDF 光路结构和调试方法。
+
+前端展示建议：做成“IcePrimitives 透明 SDF 实验台”。界面应显示 outer hit、refract enter、internal trace、exit normal、second refract/total internal reflection、environment trace 的数据流；显示 Buffer A 反馈像素、roughness、ISOVALUE/thickness、ICE_COLOR、IOR 当前值和 preset；提供反射颜色、折射颜色、内部旅行距离、Fresnel 权重、吸收/散射近似和最终合成分屏；失败调试应覆盖内部距离符号错误、未找到出口、出口法线异常、`refract` 失败和法线扰动过强。
 
 ## 其他信息
 

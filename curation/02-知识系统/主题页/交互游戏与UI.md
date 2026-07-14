@@ -1,7 +1,7 @@
 # 交互 / 游戏 / UI
 
 - 主题 ID：`interaction-game-ui`
-- 已索引 shader：616
+- 已索引 shader：617
 - 查询命令：`npm run knowledge:query -- --topic=interaction-game-ui --limit=12`
 
 ## 学习用途
