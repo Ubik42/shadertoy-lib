@@ -20,6 +20,14 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_thin_aurora_volume_quality
 
 ## 代码理解与教学拆解
 
+### 完整带中文注释源码
+
+完整教学源码位于 [中文注释源码/XtGGRt-Auroras](../中文注释源码/XtGGRt-Auroras/)。单 Image Pass 的 171 行 GLSL 完整保留，中文注释标出光丝生成、层累积、夜景承接和水面倒影。
+
+| Pass | 完整中文注释源码 |
+|---|---|
+| Image | [image.glsl](../中文注释源码/XtGGRt-Auroras/image.glsl) |
+
 ### Pass 与数据流
 
 这条是单 Image pass，没有外部纹理、buffer 或模型输入。数据流很短，但每一步承担明确的画面职责：

@@ -1,8 +1,34 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-14T03:47:09.209Z",
+  "generated_at": "2026-07-14T03:51:10.395Z",
   "source_root": "curation/01-深读源文档/中文注释源码",
   "shaders": [
+    {
+      "id": "sdGBzt",
+      "folder": "sdGBzt-Fire_Fire_",
+      "files": [
+        "common.glsl",
+        "buffer_a.glsl",
+        "buffer_b.glsl",
+        "buffer_c.glsl",
+        "image.glsl"
+      ]
+    },
+    {
+      "id": "WscyWB",
+      "folder": "WscyWB-LIGHTNING",
+      "files": [
+        "buffer_a.glsl",
+        "image.glsl"
+      ]
+    },
+    {
+      "id": "XtGGRt",
+      "folder": "XtGGRt-Auroras",
+      "files": [
+        "image.glsl"
+      ]
+    },
     {
       "id": "3tfcRS",
       "folder": "3tfcRS-Liquid_in_glass",
