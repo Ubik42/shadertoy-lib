@@ -27,112 +27,127 @@ Triangulated Heightfield Trick 2 是一个三角网格高度场 ray tracing 技�
 
 ## 代码理解与教学拆解
 
-### Pass 与数据流
+### 整体流程伪代码
 
-代码结构为 Common + Image，复杂度为 high。Common 只有旋转矩阵和三角形面积；Image 中 `trace` 是核心，沿等边三角形网格 traversal，每跨过一条网格线只采样新顶点高度，然后用当前三角面与射线求交。
-
-主要技术归类为：triangulated heightfield tracing、equilateral triangle grid traversal、single-sample-per-step height update、barycentric edge rendering、shadow by secondary trace、low-poly terrain shading。
-
-- GLSL 行数：280
-- GLSL 字节数：8192
-- 主要函数名：`area`, `sampleHeightfield`, `trace`, `rfunc`, `mainImage`
-
-- bufferReads: 0
-- textureSamples: 2
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 3
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg<br>1:texture /media/a/3871e838723dd6b166e490664eead8ec60aedd6b8d95bc8e2fe3f882f0fd90f0.jpg | 0:4dfGRr |
-| Common | common | `common.glsl` | - | - |
-
-核心链路：
-
-- `sampleHeightfield(p)` 从两张纹理读取高度：一张大尺度缓慢移动，一张较高频细节，两者相乘后 clamp 到 `[0,maxHeight)`，`maxHeight=6`。
-- 等边三角形网格由三组方向法线 `ns[3]` 定义。代码先通过矩阵 `m` 把等边三角网格变换成带对角线的 square grid，方便定位当前三角形，再用 `mt` 变回原坐标。
-- `trace(ro,rd,out triNorm,out bary)` 先把 ray 起点推进到 heightfield 的 y slab 边界，避免从场外无效 traversal。
-- 起始三角形的三个角点通过 `fu.x > fu.y` 分支确定；随后对三个角点分别调用 `sampleHeightfield` 得到初始三角面。
-- `rod` 和 `rdd` 把 ray 投影到三组三角网格线坐标中，`is` 存到下一条网格线的距离。
-- 主循环最多 200 次：每次找最近的网格线 `idx`，在当前三角平面上求 ray-plane 交点 `t`。如果 `t` 落在当前 cell 的 `[t0,t1]` 范围内，就命中这个三角面。
-- 如果没命中，就跨过最近网格线，把对侧角点沿 `triSteps[idx]` mirror 到邻接三角形，只对这个新角点重新采样高度；另外两个角点 swap 保持 winding。
-- 命中后通过三角面积算 barycentric 坐标，用于后续画三角边线。
-- `mainImage` 从移动相机 `vec3(cos(iTime/4)*4,10,-iTime)` 发射 ray，命中后用 `triNorm` 做 directional light，再从命中点沿光方向二次 `trace` 做 shadow。
-- 颜色用高度 `rp.y` 调制青绿蓝渐变，`min(bary)` 加强三角边线，最后按距离做蓝雾和 gamma。
-
-这篇的数据流是 `sampleHeightfield -> triangle grid 定位 -> trace traversal -> barycentric wireframe -> shadow trace`。它比第一版多了两张高度纹理输入，也把方格对角线三角替换成更均匀的等边三角网格；但教学核心仍是“当前三角真实求交 + 跨边只采样一个新顶点”。
-
-### 核心函数与带注释代码
-
-`sampleHeightfield()` 把两张纹理乘在一起：第一张给大尺度缓慢变化，第二张给局部细节，最后 clamp 到 `[0,maxHeight)`。如果本地缺纹理，traversal 算法仍可读，但原来的低多边形地貌会失真。
-
-```glsl
-float sampleHeightfield(vec2 p)
-{
-    float h = textureLod(iChannel0, p/40. + iTime/400., 2.).b *
-              textureLod(iChannel1, p/8., 2.).r * 1.6;
-    return clamp(h, 0., 1. - 1e-4) * maxHeight;
-}
+```text
+引用 公共逻辑::三角网格高度场逐单元遍历
+函数 f采样纹理高度(平面位置):
+    [1] 低频值 = f纹理层级采样(通道0, 平面位置 / 40 + 时间 / 400, 2).蓝
+    高频值 = f纹理层级采样(通道1, 平面位置 / 8, 2).红
+    返回 f钳制(低频值 * 高频值 * 1.6, 0, 1 - 1e-4) * 6
+函数 f等边三角高度场遍历(原始起点, 射线方向):
+    [2] 射线起点 = f推进到高度层边界(原始起点, 射线方向, 0, 6)
+    方格位置 = 等边到方格矩阵 * 射线起点.xz; 方格坐标 = f向下取整(方格位置)
+    依据 f小数部分(方格位置).x > f小数部分(方格位置).y 选择半格，并反变换出三个等边顶点
+    [3] 三线坐标起点, 三线坐标方向 = f投影到三组网格线法线(射线起点, 射线方向)
+    下次边参数 = f计算三组下一整数网格线(三线坐标起点, 三线坐标方向)
+    [4] 循环 对边编号 = 0..2: 排列该边对面的顶点，并用 f采样纹理高度() 填入顶点.y
+    区间起点 = 0
+    离开高度层参数 = f计算离开边界(射线起点, 射线方向, 0, 6)
+    循环 次数 = 0..199:
+        [5] 跨边编号, 区间终点 = f最小分量及索引(下次边参数)
+        平面法线 = f叉积(顶点2 - 顶点0, 顶点1 - 顶点0)
+        平面参数 = f点积(顶点0 - 射线起点, 平面法线) / f点积(射线方向, 平面法线)
+        若 区间起点 < 平面参数 < 区间终点: 跳出循环
+        [6] 若 区间终点 > 离开高度层参数: 返回 1e5
+        下次边参数[跨边编号] += 同线间隔参数[跨边编号]
+        顶点[跨边编号].xz += 对边镜像步长[跨边编号]
+        顶点[跨边编号].y = f采样纹理高度(顶点[跨边编号].xz)
+        交换另外两个顶点，并令 区间起点 = 区间终点
+    [7] 命中点 = 射线起点 + 射线方向 * 平面参数
+    面法线 = f归一化(平面法线)
+    重心坐标 = f三个子三角面积(三个顶点, 命中点) / f总面积(三个子三角面积)
+    返回 f距离(原始起点, 命中点), 面法线, 重心坐标
+函数 f主图像(像素坐标):
+    主射线 = f构造移动相机射线(像素坐标, 分辨率, 时间)
+    [8] 距离, 面法线, 重心坐标 = f等边三角高度场遍历(主射线.起点, 主射线.方向)
+    阴影距离 = f等边三角高度场遍历(命中点 + 光方向 * 1e-2, 光方向).距离
+    颜色 = f方向光与环境光(面法线) * f高度余弦色带(命中点.y) * f阴影系数(阴影距离)
+    颜色 *= f重心边线增强(f最小分量(重心坐标), 距离, 视线夹角)
+    输出颜色 = f伽马校正(f雾混合(颜色, 距离))
 ```
 
-第二版的难点是等边三角网格定位。代码先用 `m` 把等边三角网格变换到带对角线的 square grid，判断当前点落在对角线哪一侧，再用 `mt` 把三个角点变回原坐标：
+### 逻辑梳理
 
-```glsl
-vec2 u = m * ro.xz;
-vec2 cu = floor(u), fu = u - cu;
-tri0 = mt * cu;
-if(fu.x > fu.y) {
-    tri1 = mt * (cu + vec2(1,1));
-    tri2 = mt * (cu + vec2(1,0));
-} else {
-    tri1 = mt * (cu + vec2(1,1));
-    tri2 = mt * (cu + vec2(0,1));
-}
-```
+1. Common 只提供旋转矩阵和三角面积函数，不产生纹理；唯一 Image Pass 从 `iChannel0`、`iChannel1` 各读取一张重复、mipmap 纹理，没有帧间反馈。
+2. `sampleHeightfield()` 用缓慢平移的大尺度蓝通道乘较密的红通道，把结果限制在 `[0,5.9994]`，从而保证全部顶点位于 `y=0..6` 的高度层内。
+3. `trace()` 先把射线推进到高度层的入射边界，再用矩阵 `m` 把等边三角格变成带对角线的方格；`floor` 和方格内的 `fu.x>fu.y` 定位起始三角，`mt` 把三个角点还原到等边格。
+4. 三角格的边属于三组平行线。代码把射线起点和方向投影到三条线族的法线坐标，保存到每组下一条网格线的参数，从而知道当前三角将从哪条边离开。
+5. 当前三角平面与射线的交点只有位于本轮 `t0..t1` 内才命中；未命中就镜像跨边编号所对应的对顶点、重新采一个高度，并交换另两个顶点保持统一绕序。
+6. 主射线与阴影射线无条件各调用一次 `trace()`；命中后面法线直接来自三角平面，三个子三角面积给出重心坐标，阴影仍使用完全相同的三角遍历。
+7. 方向光、向上环境光、高度余弦色带、重心边线、阴影和远雾依次合成最终 low-poly 地形；第二版有真实的面内边缘坐标，而不是只靠相邻面颜色差暗示三角划分。
 
-这一步解决“射线当前处在哪个等边三角形里”。第一版直接在方格对角线中判断 `fract(o.z)<fract(o.x)`；第二版要先换坐标系，换来更均匀的三角形外观和更干净的 wireframe。
+### 关键算法
 
-为了做 traversal，代码把 ray 投影到三组三角网格线法线 `ns[3]` 上，`is` 存储到下一条网格线的距离。每轮找最近的 `idx`，并把当前三角平面和 ray 求交：
+这篇复用[三角网格高度场逐单元遍历](../公共逻辑/三角网格高度场逐单元遍历.md)的“边事件区间、平面求交、跨边只换一个顶点”骨架；下面只展开等边网格、纹理高度、预算边界和本例材质接线。
 
-```glsl
-int idx = closestGridLine(is);
-triNorm = cross(triangle[2] - triangle[0], triangle[1] - triangle[0]);
-t = dot(triangle[0] - ro, triNorm) / dot(rd, triNorm);
-if(t > t0 && t < t1) break;
-```
+**1. 两张纹理组成受界高度。** 高度公式是
 
-这里同样不是阈值 march。`t0..t1` 是射线穿过当前三角 cell 的有效区间，平面交点落在区间内才命中；否则跨到下一条网格线。
+\[
+h(\mathbf p)=6\,\operatorname{clamp}\left(1.6\,T_0^b(\mathbf p/40+t/400,2)\,T_1^r(\mathbf p/8,2),\ 0,\ 1-10^{-4}\right).
+\]
 
-跨边时只移动对边顶点。`triangle[idx]` 是与被跨越边相对的角点，mirror 到邻接三角形后只重新采它的高度；另外两个顶点交换顺序来保持 winding：
+`p` 是等边格顶点的 xz 坐标，`T0.b` 是通道 0 的蓝色低频形体，`T1.r` 是通道 1 的红色细节，最后一个参数 2 是显式 LOD。两张资源在元数据中都存在，采样器为 repeat+mipmap；每次高度查询固定执行 2 次纹理读取。上限刻意低于 6，避免顶点恰落在 slab 上界造成进入/离开歧义。与[第一版](./XlcBRX-Triangulated_Heightfield_Trick.md)的程序噪声不同，这里的地形随通道 0 缓慢平移，并且高度边界与采样范围一致。
 
-```glsl
-is[idx] += inv[idx];                 // 下一次同方向网格线距离
-triangle[idx].xz += triSteps[idx];   // mirror 到邻接三角
-triangle[idx].y = sampleHeightfield(triangle[idx].xz);
+**2. 用可逆坐标变换定位等边三角。** `u=m*ro.xz` 把等边三角 tiling 形变为带统一对角线的方格；`cu=floor(u)` 是方格编号，`fu=u-cu` 是局部坐标。`fu.x>fu.y` 决定选择对角线哪一半，三个方格角再经逆矩阵 `mt` 回到原 xz 空间。射线进入参数 `mint=(6*step(rd.y,0)-ro.y)/rd.y` 先选择运动方向上的 slab 边界，再只在 `mint>0` 时推进。`rd.y=0` 没有显式保护，依赖浮点结果。
 
-vec3 temp = triangle[idx1];
-triangle[idx1] = triangle[idx2];
-triangle[idx2] = temp;
-```
+**3. 三线族坐标把跨边化为最小参数。** 三个单位法线为 `ns[0]=(1,0)`、`ns[1]=(cos(2π/3),sin(2π/3))`、`ns[2]=(cos(4π/3),sin(4π/3))`。`rod` 和 `rdd` 分别是起点、方向在这三条法线上的投影；
 
-这就是“每步一个 height sample”的来源。只要规则三角网格不变，两个旧顶点一定被邻接三角共享；迁移到任意 mesh 时，这个假设不成立。
+\[
+\mathbf{is}=\bigl(\lfloor\mathbf{rod}\rfloor+\operatorname{step}(0,\mathbf{rdd})-\mathbf{rod}\bigr)/\mathbf{rdd}
+\]
 
-命中后，`area()` 算 barycentric 坐标，`min(bary.x,bary.y,bary.z)` 正好是到三角边的近似距离，可直接控制边线强化：
+给出每一线族下一条整数网格线的射线参数。每轮取 `is` 最小分量就是最先跨越的边。这与第一版分别维护 x 边、z 边和一条方格对角线同源，但等边格的三类边地位完全对称；仍然是事件驱动的拓扑 traversal，不是 sphere tracing 或固定步长采样。
 
-```glsl
-float alpha = area(triangle[0], triangle[1], rp);
-float beta  = area(triangle[1], triangle[2], rp);
-float gamma = area(triangle[2], triangle[0], rp);
-bary = vec3(alpha, beta, gamma) / (alpha + beta + gamma);
-```
+**4. 顶点索引同时编码“哪条边的对面”。** 起始三角的三个 xz 角点确定后，初始化循环针对每个 `ns[j]` 比较三条边在该法线方向上的投影差，把与第 `j` 组网格线所在线段相对的角点放进 `triangle[j]`，并各采一次高度。这样 `idx=argmin(is)` 既是下一条跨边的线族编号，也是唯一需要移动的对顶点编号。初始化固定 3 次高度查询；这种重排是后续只改一个数组元素仍保持拓扑正确的前提。
 
-主渲染再用同一个 `trace()` 做阴影射线。读者应把 barycentric wireframe 和 shadow trace 一起看：一个展示当前面片边界，一个验证可见面和遮挡来自同一套三角 traversal。
+**5. 平面交点只在当前 cell 参数区间内有效。** 当前面法线和交点参数为
+
+\[
+\mathbf n=(\mathbf v_2-\mathbf v_0)\times(\mathbf v_1-\mathbf v_0),\qquad
+t=\frac{(\mathbf v_0-\mathbf r_o)\cdot\mathbf n}{\mathbf r_d\cdot\mathbf n}.
+\]
+
+由于 `[t0,t1]` 正是射线投影位于当前三角内的区间，`t0<t<t1` 已经完成面内约束，不需要再次做 Möller-Trumbore 的三条边测试。法线由真实三个高度顶点确定，因此每个面内部恒定。严格不等号避免把恰在共享边上的交点重复归给两面；平行面分母接近零时源码没有单独保护。
+
+**6. 镜像跨边、slab 退出与预算缺口。** 未命中时先令 `is[idx]+=abs(1/rdd[idx])`，推进到同线族的下一条边；再用 `triangle[idx].xz += 2*ns[idx]*sign(rdd[idx])` 把对顶点镜像到邻接三角，只为它重新采一次高度。另两个顶点交换，抵消镜像造成的绕序翻转。若 `t1>maxt`，遍历在离开 `y=0..6` 时返回 `1e5`。循环上限是 200，但源码没有记录“是否因命中而 break”：如果 200 轮全部失败且尚未触发 slab 退出，它会继续用最后一次平面参数计算 `rp`，而不是返回未命中，这是明确的预算耗尽误判。
+
+提前因 `t1>maxt` 返回时，`bary` 尚未写入，`triNorm` 也只保留最后一次未归一化叉积；`mainImage()` 没有单独的 miss 分支，仍会继续读取这些输出。200 轮耗尽更特殊：第 200 次失败后已经把 `triangle[idx]` 更新到邻接三角，循环外却继续使用更新前最后一次平面测试留下的 `t` 与 `triNorm`，再对更新后的三角计算重心坐标，因此距离、法线和边线数据可能彼此不一致。
+
+**7. 法线、重心坐标和返回数据。** 真正命中后，`triNorm=normalize(triNorm)`。命中点 `rp=ro+rd*t` 与原始起点 `oro` 的距离是返回值；三个量
+
+\[
+(\alpha,\beta,\gamma)=\frac{(A(v_0,v_1,p),A(v_1,v_2,p),A(v_2,v_0,p))}{\alpha+\beta+\gamma}
+\]
+
+是按三维子三角面积归一化得到的重心坐标。某个分量接近零表示点靠近它对应的边，`min(bary)` 因而可做三边统一遮罩。单次 `trace()` 初始固定 3 次高度查询，200 次失败循环最多再增加 200 次，因此上限为 203 次；主、阴影两次合计最多 400 次平面测试、406 次高度查询，即 812 次纹理读取。Common 中 `rotY()` 没有调用，是死辅助函数。
+
+**8. 共享几何数据怎样接入材质。** 主调用输出距离、面法线和重心坐标；阴影调用只使用返回距离，却把同一个 `triNorm` 变量同时传给两个 `out` 参数，输出存在别名写入，但调用后这些输出不再参与着色，所以当前画面只依赖阴影距离。边线宽度 `w=t/800 + max(0,1-dot(-r,n))^4*0.2` 随距离和掠射角增大，再用 `smoothstep(0.02-w,0.02+w,min(bary))` 将边缘亮度提高到 1.4。方向光、环境光和高度余弦色带给面片着色，`exp2(-t/400)` 混入蓝色远雾。
+
+### 难点效果怎样形成
+
+第二版的规整低多边形外观来自五层耦合：等边三角格让三个方向的边长和角度一致；每次镜像一个对顶点保证邻接面无裂缝；三点叉积保留硬面法线；重心最小分量产生真正沿三条边分布的线条；同构阴影遍历让遮挡和可见几何一致。两张纹理只决定顶点高度及运动，不改变 traversal 的拓扑。
+
+它与普通 sphere tracing 的关键差别是没有 SDF，也不把场值当安全距离；与固定步长高度采样的差别是每步长度不是常数。射线总是精确推进到下一条三角边，随后检查当前三角平面交点是否处于这个拓扑区间。代价是几何必须是规则、单值、共享顶点的三角高度场，不能表示悬垂、洞穴或任意 mesh。
+
+删除重心坐标和 `min(bary)` 线条后，等边三角求交、硬面法线、纹理山形、阴影与雾全部保留，但清楚的三边 wireframe 消失，只剩光照折面。将 `triangle[idx]` 的单点镜像更新替换成每轮重采当前三个角点，画面应基本不变而纹理读取接近三倍；若只移动对顶点却不交换另两个顶点，索引与对边线族失配，后续会镜像错误角点并产生跳面。把三线族事件改成固定射线步长，则无法继续用 `[t0,t1]` 保证平面交点位于当前三角，算法已不再等价。
+
+## 其他信息
+
+### 可复用技巧
+
+- 把三角网格变换到 square grid 定位，再变回等边三角坐标，可以简化起始 cell 选择。
+- traversal 时只更新跨边对面的那个顶点高度，另外两个顶点复用，是“每步一个 height sample”的关键。
+- `barycentric min` 可直接用于绘制三角边线或 wireframe 风格。
+- 同一个 `trace` 函数可用于主可见性和阴影测试，保证几何一致。
+- 高度场纹理可以用多张纹理组合，算法并不依赖具体噪声函数。
+
+### 局限
+
+- 适用于规则三角高度场，不适用于任意 mesh 或会折叠的 overhang 几何。
+- 纹理高度需要本地资源；缺纹理时地形会塌成错误形态。
+- 单步一个采样的效率来自网格结构约束，迁移到非规则网格需要重写 traversal。
+- 二次 shadow trace 成本不低，复杂场景可能需要降低步数或简化阴影。
 
 ### 教学拆解与改写
 
@@ -159,23 +174,6 @@ Triangulated Heightfield Trick 2 的价值在 traversal 算法：它不是普通
 - 建第一版/第二版对照。方格对角线三角网格、等边三角网格、顶点更新方式、height source、边线显示和阴影 trace 用表格比较。
 - 做纹理依赖 fallback。两张 height texture 分别单独显示，缺失时用 procedural height 替代，并在前端标出“算法可读、原视觉不完整”的状态。
 - 前端展示建议：提供 triangle grid overlay、trace stepper、height sample cache view、barycentric wireframe toggle、shadow trace compare 和 height texture dependency badge。
-
-## 其他信息
-
-### 可复用技巧
-
-- 把三角网格变换到 square grid 定位，再变回等边三角坐标，可以简化起始 cell 选择。
-- traversal 时只更新跨边对面的那个顶点高度，另外两个顶点复用，是“每步一个 height sample”的关键。
-- `barycentric min` 可直接用于绘制三角边线或 wireframe 风格。
-- 同一个 `trace` 函数可用于主可见性和阴影测试，保证几何一致。
-- 高度场纹理可以用多张纹理组合，算法并不依赖具体噪声函数。
-
-### 局限
-
-- 适用于规则三角高度场，不适用于任意 mesh 或会折叠的 overhang 几何。
-- 纹理高度需要本地资源；缺纹理时地形会塌成错误形态。
-- 单步一个采样的效率来自网格结构约束，迁移到非规则网格需要重写 traversal。
-- 二次 shadow trace 成本不低，复杂场景可能需要降低步数或简化阴影。
 
 ### 二次复查记录
 
