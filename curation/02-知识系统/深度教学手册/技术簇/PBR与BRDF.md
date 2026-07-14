@@ -20,7 +20,7 @@ PBR 学习最容易混乱的地方，是把“公式正确”“环境光正确�
 | PBR 静物/产品级综合 | PBR 是否已经和复杂 SDF 静物、材质 ID、辅助纹理和玻璃薄层合在一起？ | [Old watch (IBL)](../../../01-深读源文档/逐篇分析/lscBW4-Old_watch_IBL_.md) | 不再是单球实验，而是 Common 几何/材质、Buffer A 辅助纹理、Buffer B BRDF LUT、Image IBL 和玻璃层的产品静物管线。 | material id、bounding 优化、AO/roughness/metallic、玻璃 overlay、成片级数据流。 |
 | 直接光采样与 MIS | 问题是否从“BRDF 长什么样”变成“用什么估计器采样直接光更低噪”？ | [Direct Light using MIS](../../../01-深读源文档/逐篇分析/4sSXWt-Direct_Light_using_MIS.md)、[Veach 1997 Fig 9.4](../../../01-深读源文档/逐篇分析/lsV3zV-Veach_1997_Fig_9.4.md)、[Path tracing cornellbox with MIS](../../../01-深读源文档/逐篇分析/4lfcDr-Path_tracing_cornellbox_with_MIS.md)、[Path Tracer MIS (progressive)](../../../01-深读源文档/逐篇分析/MsXfz4-Path_Tracer_MIS_progressive_.md) | 核心是 BSDF sampling、light sampling、PDF 单位和 MIS 权重；Direct Light/Veach 负责估计器对照，Cornell MIS 负责把 NEE 与 BRDF hit-light 权重放进 path tracer bounce，Progressive MIS 负责把同一估计器放进状态像素、纹理 GGX 和长期运行平均。 | area/solid-angle PDF 转换、选灯概率、balance/power heuristic、三栏收敛对照、bounce-level MIS、feedback buffer 累积。 |
 | 实时面积光高光近似 | 光源有尺寸后，高光是否通过 closest point 和有效 roughness 近似，而不是完整采样积分？ | [Area lights](../../../01-深读源文档/逐篇分析/ldfGWs-Area_lights.md)、[Analytic Direct Lighting](../../../01-深读源文档/逐篇分析/dlcXR4-Analytic_Direct_Lighting.md) | 它们解决“光源形体如何改变高光/可见性”，不是完整 path tracer；适合接在点光 BRDF 之后。 | sphere/tube light、closest point、light size broadened specular、遮挡与能量边界。 |
-| Disney BRDF path tracer | 是否进入随机 bounce、BRDF lobe 概率、PDF/throughput 和逐帧累积？ | [Path Tracing (Disney BRDF)](../../../01-深读源文档/逐篇分析/cll3R4-Path_Tracing_Disney_BRDF_.md) | SDF 只提供测试场，重点是 diffuse/specular lobe、GGX VNDF、`brdf/pdf` throughput 和 progressive accumulation。 | lobe sampling、per-bounce state、raw/accumulated/tonemapped frame、相机刷新。 |
+| Disney BRDF path tracer | 是否进入随机 bounce、BRDF lobe 概率、PDF/throughput 和逐帧累积？ | [Path Tracing (Disney BRDF)](../../../01-深读源文档/逐篇分析/cll3R4-Path_Tracing_Disney_BRDF_.md) | SDF 只提供测试场，重点是 diffuse/specular lobe、GGX VNDF、`brdf.rgb/brdf.a` throughput、Buffer A raw frame、Buffer B running average 和 ACES 输出。 | lobe sampling、per-bounce state、raw/accumulated/tonemapped frame、相机刷新、状态像素。 |
 | Disney BSDF 与透明状态 | 材质系统是否包含 transmission、IOR、inside/outside 和 Beer 吸收？ | [Path Tracing (Disney BSDF)](../../../01-深读源文档/逐篇分析/Dtl3WS-Path_Tracing_Disney_BSDF_.md) | 在 path tracer 中同时处理 diffuse、specular reflection、specular refraction 和透明介质状态；不是完整 Disney principled。 | BSDF lobe、transparent state、last IOR、Beer absorption、depth/reprojection/accumulation。 |
 | 光谱透明和色彩科学 | 是否需要按波长采样、转 XYZ/sRGB，并处理波长相关 IOR？ | [Spectral Path Tracer Test](../../../01-深读源文档/逐篇分析/4s3cRr-Spectral_Path_Tracer_Test.md) | 这层已经从 RGB PBR 进入光谱路径追踪；CIE 表、色域转换、介质模型和收敛成本都是主体。 | wavelength sampling、CIE observer、Cauchy/Sellmeier IOR、光谱噪声和显示转换。 |
 | 入门 path tracing 边界 | 是否只是先学路径追踪闭环，还没进入 PBR/Disney 材质系统？ | [Basic Montecarlo](../../../01-深读源文档/逐篇分析/MsdGzl-Basic_Montecarlo.md)、[GLSL smallpt](../../../01-深读源文档/逐篇分析/4sfGDB-GLSL_smallpt.md)、[Simple path tracer](../../../01-深读源文档/逐篇分析/4tl3z4-Simple_path_tracer.md) | 它们适合学 path tracing 结构，但不是 PBR/BRDF 章节的终点；Basic Montecarlo 讲 progressive accumulation 和显式 sun/sky sampling，GLSL smallpt 讲 DIFF/SPEC/REFR 与 Fresnel 分支，Simple path tracer 讲单帧左右分屏和 next-event estimation 降噪动机。 | diffuse/specular/refraction 基础路径、progressive mean、Fresnel branch、NEE、累积、最小渲染方程直觉。 |
@@ -220,10 +220,10 @@ PBR 学习最容易混乱的地方，是把“公式正确”“环境光正确�
 | 字段 | 内容 |
 |---|---|
 | 学习问题 | 如何在 path tracer 中组织 diffuse、specular、transmission 等 lobe，并用 pdf/throughput 推进路径。 |
-| 最小案例 | `Path Tracing (Disney BRDF)` |
-| 标准案例 | `Path Tracing (Disney BSDF)` |
+| 最小案例 | `Path Tracing (Disney BRDF)`：只保留 Disney diffuse + isotropic GGX specular，用 SDF 球阵列提供材质测试场，`sampleDisneyBRDF()` 返回贡献和 pdf，`pathtrace()` 用 `brdf.rgb/brdf.a` 更新 throughput。 |
+| 标准案例 | `Path Tracing (Disney BSDF)`：在 BRDF 骨架上增加 specular refraction、transmission、IOR、inside/outside 和 Beer absorption。 |
 | 变体案例 | `Pseudo Realtime Path Tracing`、`RiverScape` |
-| 边界案例 | `GLSL smallpt`：是路径追踪入门，但不是 Disney/PBR 材质系统。 |
+| 边界案例 | `GLSL smallpt`：是路径追踪入门，但不是 Disney/PBR 材质系统；`Path Tracer MIS (progressive)`：同样 progressive，但重心是 direct-light MIS 和纹理 GGX，而不是 Disney lobe 体系。 |
 
 核心读法：
 
@@ -231,7 +231,7 @@ PBR 学习最容易混乱的地方，是把“公式正确”“环境光正确�
 2. 找 lobe 权重：diffuse、specular reflection、specular refraction 如何选择。
 3. 找采样函数是否返回 direction、contribution 和 pdf。
 4. 看 throughput 如何乘以 `brdf / pdf` 或等价权重。
-5. 看 progressive accumulation、reset 和相机状态如何组织。
+5. 分清 raw frame、accumulated frame 和 tonemapped frame：`Path Tracing (Disney BRDF)` 是 Buffer A 采一帧、Buffer B 按 `refreshTime` 运行平均、Image 做 ACES/gamma。
 6. 对透明材质，额外看 inside/outside、IOR 栈和 Beer 吸收。
 
 常见误解：
@@ -239,6 +239,7 @@ PBR 学习最容易混乱的地方，是把“公式正确”“环境光正确�
 - Disney BRDF 案例通常只实现部分 lobe，不是完整生产级 principled BSDF。
 - path tracer 的噪声不是 bug；关键是采样策略、累积和重置条件。
 - SDF 场景在这里只是轻量求交载体，学习核心在材质采样和路径状态。
+- `brdf.rgb/brdf.a` 这类写法里的 alpha 通道通常是 pdf 或采样权重，不是透明度。
 
 练习路线：
 
@@ -247,6 +248,7 @@ PBR 学习最容易混乱的地方，是把“公式正确”“环境光正确�
 3. 让采样函数返回贡献和 pdf。
 4. 加多 bounce path loop 和 progressive buffer。
 5. 增加透明 lobe、IOR 状态和吸收。
+6. 对比 BRDF 与 BSDF：同一材质球先只反射，再加入 transmission 和 Beer absorption，记录需要新增哪些路径状态。
 
 前端展示建议：
 

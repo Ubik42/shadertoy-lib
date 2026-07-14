@@ -37,7 +37,7 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 | IBL 管线 | #745 PBR + IBL、#313 Image Based PBR Material | irradiance、prefiltered env、BRDF LUT 和 cubemap 预积分；重点是环境光如何变成材质输入。 |
 | 直接光与 MIS | #794 Direct Light using MIS、#714 Veach 1997 Fig 9.4、Path tracing cornellbox with MIS、#608 Path Tracer MIS (progressive) | BRDF sampling、light sampling、PDF 和 MIS 权重；Direct Light/Veach 负责三栏估计器对照，Cornell MIS 负责把 NEE 与 BRDF hit-light 权重放进 path tracer bounce，Progressive MIS 负责状态像素、纹理 GGX 和运行平均。 |
 | 面积光近似 | #972 Area lights | 不完整路径追踪也能演示面积光高光：球灯/管灯在光源形体上找接近反射方向的点，并把光源角半径折算进有效 roughness。 |
-| Disney/path tracing | #997 Path Tracing (Disney BRDF)、#656 Path Tracing (Disney BSDF) | 多材质 lobe、渐进累积和真实路径采样；适合在理解前面公式后再读。 |
+| Disney/path tracing | #997 Path Tracing (Disney BRDF)、#656 Path Tracing (Disney BSDF) | BRDF 先讲 diffuse/specular lobe、GGX VNDF、`brdf.rgb/brdf.a` throughput、Buffer A raw frame 和 Buffer B running average；BSDF 再加入 transmission、IOR、inside/outside 与 Beer absorption。 |
 
 #972 Area lights 应放在点光源与完整 path tracing 之间。它的价值是解释“光源有尺寸后，高光形状为什么变宽、为什么不再只指向光源中心”，而不是宣称它已经解决完整面积光积分。
 
@@ -274,7 +274,7 @@ Path Tracing (Disney BRDF) 是一个教育向 PBR 路径追踪 shader。它用 S
 
 **做法拆解**
 
-### 当前代码阅读 代码结构初判为 self-feedback buffer + image，复杂度为 high。 主要技术归类为：SDF / distance field 场景；Disney diffuse + isotropic specular BRDF；GGX VNDF microfacet 采样；Monte Carlo path tracing；progressive accumulation；ACES tonemapping。它有 keyboard 输入用于相机/刷新控制，但不是音频响应，也不依赖外部模型或贴图资源。 - GLSL 行数：899 - GLSL 字节数：23826 - 主要函数名：ACES, D_GTR, F_Schlick, GGXVNDFPdf, GeometryTerm, RGBToYCoCg, SampleGGXVNDF, SmithG, YCoCgToRGB, basis, box, cosineSampleHemisphere, evalDisneyDiffuse, evalDisneySpecular, frand, frand2, frand3, hash3, iSphere, lookat, luma, mainImage, map, normal, pathtrace, rand, readData1, readData3, readData4, rot, sampleDisneyBRDF, skyColor, srand, toLocal, toWorld, trace, writeData - bufferReads: 3 - textureSamples: 6 …
+### Pass 与数据流 | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer01.png | 0:4dfGRr | | Common | common | common.glsl | - | - | | Buffer A | buffer | buffer_a.glsl | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:4dXGR8 | | Buffer B | buffer | buffer_b.glsl | 2:keyboard /presets/tex00.jpg<br>1:buffer /media/previz/buffer00.png<br>0:buffer /media/previz/buffer01.png | 0:XsXGR8 | 这篇是 Disney BRDF/BSDF 与路径追踪材质系统 子路线的最小案例。它和前一批 MIS 案例的学习重心不同：MIS 路线问“同一条直接光路径由哪种估计器生成更稳”，本篇问“每个 bounce 如何在材质 lobe 中抽样，并用 brdf / pdf 推进路径能量”。源码没有显式 direct-light MIS，光来自 emissive 材质和 skyColor() 环境；采样重点是 diffuse lobe 与 specular GGX VNDF l…
 
 **独特亮点**
 
