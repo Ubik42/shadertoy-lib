@@ -23,24 +23,7 @@ Disney BSDF 茶具 path tracing shader。它用 SDF 建模茶壶、玻璃杯、�
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
-
-这是 Common + Buffer A + Buffer B + Image 的多 pass path tracer。
-
-关键路径：
-
-- Common 定义随机数、采样、Fresnel、Schlick、GTR/GGX、Smith geometry、GGX VNDF sampling、tri-planar bump、camera data IO 和 SDF scene。
-- 场景几何由 `teapot()` / `teapot2()`、`bowl()`、`tea()`、`boxLight()` 和地面 `p.y` 组成，`map()` 返回最近距离。
-- `tex3D()` / `bumpMapping()` 用木纹 texture 做桌面 tri-planar bump，`getMaterial()` 根据 `map()` 命中的对象分配白瓷、玻璃杯、茶水、面光和金属/粗糙地面材质。
-- `sampleDisneyBSDF()` 根据 diffuse、specular reflection、specular refraction 的权重选择 lobe：diffuse 用 cosine hemisphere，反射/折射用 GGX VNDF 微表面法线。
-- `pathtrace()` 最多 8 bounce，遇到天空时采样 cubemap，遇到 emissive box light 时累积面光；透明介质用 `State` 记录是否处于 refraction 内部，并做 Beer-style absorption。
-- Buffer A 生成 raw path traced frame，同时写入 first depth。
-- Buffer B 默认 `MODE 1` 做累积平均；也保留 MODE 2 temporal reprojection。它还读取 mouse/keyboard，W/S 控制缩放，space 或相机变化时刷新累积。
-- Image pass 从 Buffer B 读取累积结果，做 ACES tonemapping、暗角和 gamma。
-
-这个样本适合学习“在 Shadertoy buffer 体系内组织一个清晰的 PBR path tracer”：SDF 场景、BSDF 采样、介质吸收、相机状态、累积 buffer 和 tone mapping 都放在可拆分的位置。
-
-Pass 结构如下：
+### Pass 与数据流
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
@@ -49,13 +32,225 @@ Pass 结构如下：
 | Buffer A | buffer | `buffer_a.glsl` | 2:texture /media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg<br>3:cubemap /media/a/585f9546c092f53ded45332b343144396c0b2d70d9965f585ebc172080d8aa58.jpg<br>0:buffer /media/previz/buffer01.png | 0:4dXGR8 |
 | Buffer B | buffer | `buffer_b.glsl` | 2:keyboard /presets/tex00.jpg<br>1:buffer /media/previz/buffer00.png<br>0:buffer /media/previz/buffer01.png | 0:XsXGR8 |
 
-### 教学拆解建议
+这篇是 `Path Tracing (Disney BRDF)` 的标准扩展：BRDF 篇只处理 diffuse 和 specular reflection，本篇加入 specular refraction、transmission 权重、IOR、inside/outside state 和 Beer absorption。学习时不要把它当作普通茶具 SDF 场景，茶壶/玻璃杯/茶水只是为了让透明 BSDF 路径可观察。
 
-- 和 `GLSL smallpt`、`Path Tracer MIS (progressive)`、`Path tracing cornellbox with MIS` 做 path tracing 主题页。
-- 把 `sampleDisneyBSDF()` 拆成 lobe 权重、采样方向、pdf 和 throughput 四段解释。
-- 给 viewer 增加“累积帧数/重置累积”显示，便于这类 shader 学习。
+数据流按四层读：
 
-### 学习拆解与改写
+1. `Common` 提供随机数、采样基、Fresnel、Schlick、GTR/GGX、Smith geometry、GGX VNDF、tri-planar bump、相机状态 IO，以及 `teapot2()`、`bowl()`、`tea()`、`boxLight()`、地面的 SDF。
+2. `Buffer A` 读取木纹 texture、环境 cubemap 和 Buffer B 的相机状态，生成带景深的 raw path traced frame；alpha 写 first depth，供 Buffer B 的 reprojection/depth rejection 使用。
+3. `Buffer B` 读取 Buffer A raw frame、自身历史和 keyboard。默认 `MODE 1` 做 progressive running average；`MODE 2` 保留 temporal reprojection、深度 rejection 和 YCoCg color clipping。
+4. `Image` 从 Buffer B 读累积颜色，执行 `ACES(col*1.2)`、vignetting 和 gamma。
+
+通道职责要分清：Buffer A 的 `iChannel2` 是桌面木纹，`iChannel3` 是环境 cubemap，`iChannel0` 是 Buffer B 状态；Buffer B 的 `iChannel1` 是 Buffer A raw frame，`iChannel0` 是自身历史，`iChannel2` 是键盘。调试顺序应是 raw pathtrace、BSDF state、Buffer B average、Image tonemap。
+
+### 核心函数与带注释代码
+
+SDF 场景由茶壶、玻璃杯、茶水、面光和地面组成。`trace()` 在起点 inside/outside 不同的情况下用 `sign(map(ro))` 调整距离前进方向，这对透明物体内部继续追踪很重要。
+
+```glsl
+float map(vec3 p) {
+    float d = p.y;               // ground
+    d = min(d, teapot2(p));      // white teapot
+    d = min(d, min(bowl(p), tea(p)));
+    d = min(d, boxLight(p));     // emissive area light
+    return d;
+}
+
+float trace(vec3 ro, vec3 rd, vec2 nf) {
+    float t = nf.x;
+    float s = sign(map(ro));     // inside 时反向使用距离，避免卡在介质内壁。
+    for(int i = 0; i < 256; i++) {
+        float d = map(ro + rd * t) * s;
+        if(t > nf.y || abs(d) < 0.001) break;
+        t += d;
+    }
+    return t;
+}
+```
+
+材质结构在 BRDF 篇的 `albedo/metallic/roughness/emissive` 上增加 `specTrans/ior/absorption`。玻璃杯 `ior=1.5`、透明但不吸收；茶水 `ior=1.33`、`absorption=5.`，并用负 albedo 参与源码里的吸收表达；地面读木纹 texture 并做 bump mapping。
+
+```glsl
+struct Material {
+    vec3 albedo;
+    float metallic;
+    float roughness;
+    vec3 emissive;
+    float specTrans;   // 是否走透明/折射 lobe
+    float ior;
+    float absorption;
+};
+
+if (d == bowl(p)) {
+    mat.specTrans = 1.;
+    mat.absorption = 0.;
+    mat.ior = 1.5;
+} else if (d == tea(p)) {
+    mat.albedo = vec3(0., -1., -2.);
+    mat.specTrans = 1.;
+    mat.absorption = 5.;
+    mat.ior = 1.33;
+} else if (d == boxLight(p)) {
+    mat.emissive = vec3(3.0);
+} else {
+    mat.albedo = texture(iChannel2, p.zx).rgb;
+    n = bumpMapping(iChannel2, p.zyx, n, 0.01);
+    mat.roughness = luma(mat.albedo);
+}
+```
+
+透明路径的关键状态集中在 `State`。`isRefracted` 表示当前路径是否处在介质内部；`hasBeenRefracted` 保存本次采样前的状态，用于之后判断是否需要介质吸收；`lastIOR` 保存上一介质的折射率，从空气默认 1.0 开始。
+
+```glsl
+struct State {
+    bool isRefracted;
+    bool hasBeenRefracted;
+    float lastIOR;
+};
+
+State initState() {
+    State s;
+    s.hasBeenRefracted = false;
+    s.isRefracted = false;
+    s.lastIOR = 1.;
+    return s;
+}
+```
+
+`sampleDisneyBSDF()` 先沿用 BRDF 篇的 GGX VNDF 采样 microfacet normal，再计算三类 lobe 权重：diffuse、specular reflection、specular refraction。折射权重由 `specTrans` 和介质 Fresnel 的 `(1 - dielF)` 控制，因此玻璃/茶水在掠射角更容易反射，正入射时更容易折射。
+
+```glsl
+float dielF = Fresnel(state.lastIOR, mat.ior, abs(VoH), 0., 1.);
+
+float diffW = (1. - mat.metallic) * (1. - mat.specTrans);
+float reflectW = luma(F);
+float refractW = (1. - mat.metallic) * mat.specTrans * (1. - dielF);
+float invW = 1. / (diffW + reflectW + refractW);
+diffW *= invW;
+reflectW *= invW;
+refractW *= invW;
+```
+
+diffuse 和 reflection 分支分别对应 BRDF 篇的漫反射和镜面反射。refraction 分支会翻转 `state.isRefracted`，用 `eta = state.lastIOR / mat.ior` 计算折射方向，再把 `lastIOR` 更新为当前材质 IOR。源码没有显式处理 `refract()` 返回零向量的全反射 fallback，教学实现时要把这个作为边界检查点。
+
+```glsl
+else { // refraction
+    state.isRefracted = !state.isRefracted;
+    float eta = state.lastIOR / mat.ior;
+    l = refract(-v, h, eta);
+    state.lastIOR = mat.ior;
+
+    float NoL = dot(n, l);
+    if (NoL <= 0.) return vec4(0.);
+
+    float pdf;
+    vec3 spec = evalDisneySpecularRefraction(
+        mat, dielF, NoH, NoV, NoL, VoH, LoH, eta, pdf
+    );
+
+    bsdf.rgb = spec;
+    bsdf.a = refractW * pdf;
+}
+
+bsdf.rgb *= abs(dot(n, l)); // 最终统一乘 cos 项
+```
+
+`pathtrace()` 最多 8 次 bounce。它在进入/离开介质时翻转法线、更新 ray origin 偏移，命中 cubemap 或面光时累积能量，并用 `bsdf.rgb / bsdf.a` 推进 throughput。介质吸收发生在 `state.hasBeenRefracted` 为真时，相当于沿上一段介质距离做 Beer-style attenuation。
+
+```glsl
+State state = initState();
+vec3 acc = vec3(0.);
+vec3 abso = vec3(1.);
+
+for(int i = 0; i < 8; i++) {
+    float t = trace(ro, rd, vec2(0.01, 1000.));
+    vec3 p = ro + rd * t;
+
+    if(t >= 1000.) {
+        acc += pow(texture(iChannel3, rd).rgb, vec3(2.2)) * abso;
+        break;
+    }
+
+    vec3 n = normal(p, t);
+    if(state.isRefracted) n = -n;
+    Material mat = getMaterial(p, n);
+
+    vec4 bsdf = sampleDisneyBSDF(-rd, n, mat, outDir, state);
+    acc += mat.emissive * abso;
+    if(bsdf.a > 0.) abso *= bsdf.rgb / bsdf.a;
+
+    if(state.hasBeenRefracted) {
+        abso *= exp(-t * ((vec3(1.) - mat.albedo) * mat.absorption));
+    }
+
+    ro = p;
+    rd = outDir;
+    if(state.isRefracted) {
+        ro += -n * 0.01;
+    } else if(state.hasBeenRefracted && !state.isRefracted) {
+        ro += -n * 0.01;
+        state.lastIOR = 1.;
+    } else {
+        ro += n * 0.01;
+    }
+}
+```
+
+Buffer A 还加入了 autofocus depth of field：先沿相机 forward 方向 `trace()` 出 focus distance，再在镜头平面随机偏移 `ro`，把 `rd` 指向 focal point。这会增加玻璃高光和面光噪声，调试 BSDF 时可以先关闭。
+
+```glsl
+float focusDistance = trace(ro, fw, vec2(0.01, 100.));
+vec3 focalPoint = ro + rd * focusDistance;
+vec3 go = blurAmount * vec3(normalize(frand2() * 2. - 1.) * sqrt(frand()), 0.0);
+ro += go.x * uu + go.y * vv;
+rd = normalize(focalPoint - ro);
+```
+
+Buffer B 与 BRDF 篇同构：默认 `MODE 1` 做运行平均，W/S、Space 或鼠标交互刷新累积；`MODE 2` 留有 reprojection 分支，使用 alpha 中的 first depth 做 world position 重建和 depth rejection。
+
+```glsl
+#define MODE 1
+
+vec4 rawCol = texture(iChannel1, rawUv);
+vec4 col = rawCol;
+Data data = readData(iChannel0, invRes);
+
+if(!needRefresh) {
+    float w = 1. / (float(iFrame) - data.refreshTime + 1.);
+    col = lastCol * (1. - w) + col * w;
+} else {
+    data.refreshTime = float(iFrame);
+}
+
+if(fragCoord.y < 1.) {
+    col = writeData(col, fragCoord, data);
+}
+```
+
+Image pass 是最终显示层：
+
+```glsl
+vec3 col = texture(iChannel0, uv).rgb;
+col = ACES(col * 1.2);
+col *= smoothstep(1.8, .5, length(uv * 2. - 1.)) * .5 + .5;
+fragColor = vec4(pow(col, vec3(1./2.2)), 1.0);
+```
+
+### 教学拆解与改写
+
+案例家族关系：
+- 锚点案例：`Path Tracing (Disney BRDF)` 负责 diffuse/specular reflection、GGX VNDF、`brdf.rgb/brdf.a` throughput 和 Buffer A/B/Image 的 raw/accumulated/tonemapped 分层。
+- 标准案例：本篇在 BRDF 骨架上加入 specular refraction、`State`、IOR 切换、Beer absorption、texture bump、environment cubemap 和 first-depth reprojection 接口。
+- 边界案例：`GLSL smallpt` 有 DIFF/SPEC/REFR 递归分支，但不是 PBR/Disney 材质系统；`Reflect Refract TIR Fresnel RayT` 讲显式折射物理，但没有完整 progressive BSDF path tracer。
+- 高阶案例：`Spectral Path Tracer Test` 把透明路径进一步扩展到 wavelength sampling、CIE 转换和波长相关 IOR。
+
+核心学习问题：
+
+1. `specTrans` 如何把一个材质从纯 BRDF 推到 BSDF。
+2. `State` 如何记录路径当前是否在介质内部，以及上一段介质的 IOR。
+3. 折射分支的 PDF 和 throughput 如何进入同一条 path loop。
+4. Beer absorption 需要沿介质内路径距离衰减，而不是在表面简单乘一个颜色。
+5. raw frame、累积 frame、reprojection depth 和 tonemap frame 如何分 pass 管理。
 
 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、SDF 基元、布尔组合与 Raymarching。难度 5，定位：参考样本。
 
@@ -78,8 +273,7 @@ Disney BSDF 茶具 path tracing shader。它用 SDF 建模茶壶、玻璃杯、�
 - 第六阶段拆输出后期。Image pass 做 ACES、vignette、gamma，同时记录累积帧数不足时玻璃噪声、面光噪声和火点表现。
 - 第七阶段写进阶定位。把它接在 smallpt、MIS Cornell Box 之后学习；它是 Disney 风格 BSDF 与透明状态练习，不是完整 Disney principled 生产实现。
 
-### 学习拆解与前端展示补充
-
+前端与 AI 索引展示建议：
 - 增加 BSDF-lobe inspector。逐 bounce 显示 diffuse、specular reflection、specular refraction 权重、随机选择、sample direction、pdf、throughput 和贡献。
 - 做 transparent-state debugger。展示 glass/tea 的 inside-outside 状态、last IOR、enter/exit event、Beer absorption、surface normal flip 和折射失败/全反射分支。
 - 建 SDF-tea-scene material atlas。按 teapot、glass cup、tea volume、wood table、box light、environment cubemap 输出 material id、roughness、IOR、albedo、emission 和 bump 来源。

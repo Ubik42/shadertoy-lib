@@ -37,7 +37,7 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 | IBL 管线 | #745 PBR + IBL、#313 Image Based PBR Material | irradiance、prefiltered env、BRDF LUT 和 cubemap 预积分；重点是环境光如何变成材质输入。 |
 | 直接光与 MIS | #794 Direct Light using MIS、#714 Veach 1997 Fig 9.4、Path tracing cornellbox with MIS、#608 Path Tracer MIS (progressive) | BRDF sampling、light sampling、PDF 和 MIS 权重；Direct Light/Veach 负责三栏估计器对照，Cornell MIS 负责把 NEE 与 BRDF hit-light 权重放进 path tracer bounce，Progressive MIS 负责状态像素、纹理 GGX 和运行平均。 |
 | 面积光近似 | #972 Area lights | 不完整路径追踪也能演示面积光高光：球灯/管灯在光源形体上找接近反射方向的点，并把光源角半径折算进有效 roughness。 |
-| Disney/path tracing | #997 Path Tracing (Disney BRDF)、#656 Path Tracing (Disney BSDF) | BRDF 先讲 diffuse/specular lobe、GGX VNDF、`brdf.rgb/brdf.a` throughput、Buffer A raw frame 和 Buffer B running average；BSDF 再加入 transmission、IOR、inside/outside 与 Beer absorption。 |
+| Disney/path tracing | #997 Path Tracing (Disney BRDF)、#656 Path Tracing (Disney BSDF) | BRDF 先讲 diffuse/specular lobe、GGX VNDF、`brdf.rgb/brdf.a` throughput、Buffer A raw frame 和 Buffer B running average；BSDF 再加入 `specTrans/ior/absorption`、State、specular refraction、Beer absorption、cubemap 和 first-depth reprojection 接口。 |
 
 #972 Area lights 应放在点光源与完整 path tracing 之间。它的价值是解释“光源有尺寸后，高光形状为什么变宽、为什么不再只指向光源中心”，而不是宣称它已经解决完整面积光积分。
 
@@ -349,7 +349,7 @@ Disney BSDF 茶具 path tracing shader。它用 SDF 建模茶壶、玻璃杯、�
 
 **做法拆解**
 
-### 当前代码阅读 这是 Common + Buffer A + Buffer B + Image 的多 pass path tracer。 关键路径： - Common 定义随机数、采样、Fresnel、Schlick、GTR/GGX、Smith geometry、GGX VNDF sampling、tri-planar bump、camera data IO 和 SDF scene。 - 场景几何由 teapot() / teapot2()、bowl()、tea()、boxLight() 和地面 p.y 组成，map() 返回最近距离。 - tex3D() / bumpMapping() 用木纹 texture 做桌面 tri-planar bump，getMaterial() 根据 map() 命中的对象分配白瓷、玻璃杯、茶水、面光和金属/粗糙地面材质。 - sampleDisneyBSDF() 根据 diffuse、specular reflection、specular refraction 的权重选择 lobe：diffuse 用 cosine hemisphere，反射/折射用 GGX VNDF 微表面法线。 - pathtrace() 最多 8 bounce，遇到天空时采样 cubemap，遇到 emissive box light 时累积面光；透明介质用 State 记录是否处于 refraction 内部，并做 Beer-style absorption。 - Buffer A 生成 raw path traced frame，同时写入 first depth。 - Buffer B 默认 M…
+### Pass 与数据流 | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer01.png | 0:4dfGRr | | Common | common | common.glsl | - | - | | Buffer A | buffer | buffer_a.glsl | 2:texture /media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg<br>3:cubemap /media/a/585f9546c092f53ded45332b343144396c0b2d70d9965f585ebc172080d8aa58.jpg<br>0:buffer /media/previz/buffer01.png | 0:4dXGR8 | | Buffer B | buffer | buffer_b.glsl | 2:keyboard /presets/tex00.jpg<br>1:buffer /media/previz/buffer00.png<br>0:buffer /media/previz/buffer01.png | 0:XsXGR8 | 这篇是 Path Tracing (Disney BRDF) 的标准扩展：BRDF 篇只处理 diffuse 和 specular reflection，本篇加入 specular …
 
 **独特亮点**
 
