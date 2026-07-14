@@ -174,7 +174,7 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 
 **对照阅读**
 
-#230 Path Tracing (Disney BRDF) / 教育向 PBR 路径追踪 shader、#408 Veach 1997 Fig 9.4 / MIS 教学实验 shader、#298 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#121 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验
+#230 Path Tracing (Disney BRDF) / 教育向 PBR 路径追踪 shader、#121 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#408 Veach 1997 Fig 9.4 / MIS 教学实验 shader、#298 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验
 
 **边界与注意**
 
@@ -212,7 +212,7 @@ PBR + IBL 是一个在 Shadertoy 中实现完整 PBR/image-based lighting 管线
 
 **对照阅读**
 
-#259 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#121 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#608 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和预览遮罩、#298 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验
+#121 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#259 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#608 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和预览遮罩、#298 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验
 
 **边界与注意**
 
@@ -312,7 +312,7 @@ Path Tracing (Disney BRDF) 是一个教育向 PBR 路径追踪 shader。它用 S
 
 **做法拆解**
 
-### 当前代码阅读 四段结构：Common 提供随机数、相机、色彩科学和光谱表；Buffer A 管理可交互飞行相机和每帧路径数量；Buffer B 执行路径追踪并累积；Image 读取累积结果做曝光、色调和显示。 Common 中内置 CIE 1931 380-780nm 标准观察者表、WavelengthToXYZ、XYZ/sRGB 转换、色适应、Rec709/Rec2020/P3 色度和黑体辐射。Buffer A 把相机位置、角度、鼠标状态和 path count 存到固定像素，支持 WASD/QE/Shift 和鼠标视角；相机静止时提升累积路径数，分辨率变化时重置。 Buffer B 默认开启 SPECTRAL=1，也支持 RGB 分支。每条路径随机选择一个波长，使用波长到 XYZ/sRGB 的转换把标量光谱强度转回显示颜色。场景 distance function 默认走 test scene，包含透明/有色/磨砂玻璃、纹理地面、发光体、金属、酒液、支架等材质。 Scene_GetMedium 用 Cauchy 和 Sellmeier 方程给 wine 和 glass 计算折射率，透明材质还带吸收和散射密度。TraceScene 最多 10 次 bounce，处理球追踪命中、体积散射寿命、吸收、环境、Fresnel、GGX 采样、反射、折射、漫反射、透明和 inside object 状态。Buffer B 把当前帧结果和上一帧累积相加，alpha 记录已追踪路径数。Image 再除以 alpha、调色、tonemap。 ### 学习拆解与改写 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理…
+### Pass 与数据流 这篇是“状态 pass + 光谱路径追踪 pass + 显示 pass”的渐进渲染结构。Common 不直接输出画面，但它是全局依赖：随机数、相机存取、CIE 1931 标准观察者表、WavelengthToXYZ、XYZ/sRGB 矩阵、色适应和黑体辐射都放在这里。真正的帧数据在三个 render pass 之间流动。 | Pass | 输入 | 输出 | 教学重点 | |---|---|---|---| | Image | iChannel0 = Buffer B 累积图 | 最终 LDR 画面 | 读取 Buffer B 的累积和，用 alpha 路径计数做平均，再执行 ColorGrade 和 Tonemap。 | | Buffer A | iChannel0 = Buffer A 历史状态、iChannel1 = keyboard、iMouse、iTimeDelta | Buffer A 状态图 | 只写少量固定像素：0-3 保存 CameraState，4-6 保存 FlyCamState，7 保存分辨率和每帧 path count。 | | Common | 无通道输入 | 被其他 pass include | 提供 CIE 表、相机射线、随机数和数据存取工具。 | | Buffer B | iChannel0 = Buffer B 历史累积、iChannel1 = cubemap 环境、iChannel2 = texture 材质纹理、iChannel3 = Buffer A 状态 | Buffer B 累积图 | 每像素追多条路径，每条路径采一个波长；rgb 存颜色累积…
 
 **独特亮点**
 
@@ -515,7 +515,7 @@ Path tracing 放在 feedback buffer 中累积，Image pass 只做平均和 tone 
 
 **对照阅读**
 
-#985 Fractal Cave / Fractal Cave 是 iq 的分形洞穴 path tr...、#28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#121 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#259 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader
+#985 Fractal Cave / Fractal Cave 是 iq 的分形洞穴 path tr...、#121 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#259 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader
 
 **边界与注意**
 
@@ -553,7 +553,7 @@ Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小
 
 **对照阅读**
 
-#28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#298 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#375 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader、#121 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验
+#28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#121 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#298 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#375 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader
 
 **边界与注意**
 
@@ -591,7 +591,7 @@ Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小
 
 **对照阅读**
 
-#245 RiverScape / 水体峡湾 progressive path tracer、#188 Simple path tracer / 教学型单 pass path tracer、#28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#259 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader
+#245 RiverScape / 水体峡湾 progressive path tracer、#188 Simple path tracer / 教学型单 pass path tracer、#28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#121 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验
 
 **边界与注意**
 
@@ -779,7 +779,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 
 **对照阅读**
 
-#245 RiverScape / 水体峡湾 progressive path tracer、#608 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和预览遮罩、#298 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#664 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...
+#245 RiverScape / 水体峡湾 progressive path tracer、#121 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#608 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和预览遮罩、#298 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验
 
 **边界与注意**
 
@@ -817,7 +817,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 
 **对照阅读**
 
-#245 RiverScape / 水体峡湾 progressive path tracer、#134 GLSL smallpt / GLSL 版 smallpt path tracer、#28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#259 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader
+#245 RiverScape / 水体峡湾 progressive path tracer、#134 GLSL smallpt / GLSL 版 smallpt path tracer、#28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#121 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验
 
 **边界与注意**
 
@@ -854,7 +854,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 
 **对照阅读**
 
-#28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#259 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#664 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#375 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader
+#28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#259 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#664 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#121 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验
 
 **边界与注意**
 
@@ -892,7 +892,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 
 **对照阅读**
 
-#245 RiverScape / 水体峡湾 progressive path tracer、#310 Area lights / raymarched 场景中的面积光和 glossy refl...、#28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#259 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader
+#245 RiverScape / 水体峡湾 progressive path tracer、#310 Area lights / raymarched 场景中的面积光和 glossy refl...、#28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#121 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验
 
 **边界与注意**
 

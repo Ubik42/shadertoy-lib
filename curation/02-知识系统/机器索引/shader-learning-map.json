@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-14T02:42:43.348Z",
+  "generated_at": "2026-07-14T02:47:26.392Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -16582,6 +16582,7 @@
       "likes": 165,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "volumetric-clouds",
         "lighting-materials",
         "path-tracing",

@@ -37,7 +37,7 @@
 | Fresnel/TIR 教学 | #963 Reflect Refract TIR Fresnel RayT、#492 a study of glass | 反射路径、折射路径、全内反射、吸收和 Fresnel 权重如何组织；这层开始关注光路而不是只看外观。 |
 | 多层透明 | #607 Multiple Transparency、#454 Liquid in glass | ray stack、air/glass/water 状态机、多介质边界和吸收累积；适合理解玻璃容器、液体和多物体穿透。 |
 | 体积晶体 | #892 Creation Stone、#833 CURIOUS CRYSTAL、#663 Cloudy crystal | 外壳折射进入内部密度场，结合 cubemap、Beer-Lambert、体积散射和后处理。 |
-| 光谱/路径追踪 | #515 Spectral Path Tracer Test、#656 Path Tracing (Disney BSDF) | Disney BSDF 先用 `specTrans/ior/absorption`、State、Beer 吸收和渐进累积建立 RGB 透明 path tracing；Spectral 再进入波长采样、色散和显示转换。 |
+| 光谱/路径追踪 | #656 Path Tracing (Disney BSDF)、#515 Spectral Path Tracer Test | Disney BSDF 先用 `specTrans/ior/absorption`、State、Beer 吸收和渐进累积建立 RGB 透明 path tracing；Spectral 再把路径颜色改成单波长标量能量，用 CIE/XYZ/sRGB 显示转换、Cauchy/Sellmeier IOR 和 Buffer B 的 sum+alpha 累积解释光谱色散。 |
 
 #975 DragonBall 适合当“透明材质起步练习”，但要明确星形和 glow 是屏幕空间伪装；#963 则适合当“真正讨论折射路径”的入门。两者放在一起读，能帮助区分“视觉看起来像玻璃”和“光路结构真的成立”。
 

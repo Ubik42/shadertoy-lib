@@ -265,31 +265,36 @@ PBR 学习最容易混乱的地方，是把“公式正确”“环境光正确�
 | 字段 | 内容 |
 |---|---|
 | 学习问题 | 当材质有色散、吸收、透明体积或波长相关响应时，PBR 如何从 RGB 近似进入光谱路径。 |
-| 最小案例 | `Spectral Path Tracer Test` |
-| 标准案例 | `Path Tracing (Disney BSDF)` 的玻璃/茶水状态 |
-| 变体案例 | `RiverScape`、`Reflect Refract TIR Fresnel RayT` |
+| 最小案例 | `Path Tracing (Disney BSDF)` 的玻璃/茶水状态：先在 RGB path tracer 里理解 `specTrans/ior/absorption`、inside/outside、Beer 吸收和渐进累积。 |
+| 标准案例 | `Spectral Path Tracer Test`：把 RGB 路径色改成单波长标量能量，Common 用 CIE 1931/XYZ/sRGB 显示转换，`Scene_GetMedium()` 用 Cauchy/Sellmeier 做波长相关 IOR。 |
+| 变体案例 | `RiverScape`、`Reflect Refract TIR Fresnel RayT`：保留透明/折射骨架，但更偏实时水体或显式 Fresnel/TIR 教学。 |
 | 边界案例 | `a study of glass`：透明光路教学很强，但不以 PBR 材质系统为主。 |
 
 核心读法：
 
 1. 先区分 RGB 材质、介质吸收和按波长采样。
-2. 光谱路径中通常每条路径选一个 wavelength，再转 XYZ/sRGB。
-3. 透明介质需要维护 IOR、吸收、散射、inside/outside 状态。
-4. 色散来自 IOR 随波长变化，不是后期彩边。
-5. 最终显示仍要经过色彩空间转换和 tone map。
+2. 从 Disney BSDF 过渡到 Spectral 时，注意颜色状态从 `vec3 throughput` 变成 `PathColor.fIntensity`，每条路径只采一个 wavelength。
+3. 光谱路径中通常每条路径选一个 wavelength，再用 CIE observer 表转 XYZ/sRGB；sRGB 材质参数只能近似映射到光谱响应。
+4. 透明介质需要维护 IOR、吸收、散射、inside/outside 状态。
+5. 色散来自 IOR 随波长变化，不是后期彩边。
+6. 渐进累积要看清存储语义：`Spectral Path Tracer Test` 的 Buffer B 存颜色总和和 alpha 路径数，Image 再除以 alpha。
+7. 最终显示仍要经过色彩空间转换、曝光和 tone map。
 
 常见误解：
 
 - 彩虹边不等于真实光谱渲染。
 - 透明材质不能只靠 alpha 混合表达路径长度和吸收。
 - 光谱路径追踪成本高，教学时应先理解 RGB path tracer。
+- CIE/XYZ/sRGB 只解决“如何显示采样波长”，不自动让所有 RGB 材质都变成真实光谱反射率。
 
 练习路线：
 
 1. 在 RGB path tracer 中加 Beer 吸收。
 2. 给 glass/water 增加 IOR state。
-3. 单独抽样 wavelength 并转回显示颜色。
-4. 对比 RGB 玻璃和光谱色散玻璃。
+3. 把累积 buffer 拆成当前帧、历史总和和样本计数，先确认移动相机时重置历史。
+4. 单独抽样 wavelength 并转回显示颜色。
+5. 为 glass/wine 分别实现固定 IOR、Cauchy、Sellmeier，比较色散强度。
+6. 对比 RGB 玻璃、近似三通道色散玻璃和单波长光谱玻璃。
 
 前端展示建议：
 
@@ -297,4 +302,5 @@ PBR 学习最容易混乱的地方，是把“公式正确”“环境光正确�
 - XYZ/sRGB 转换结果。
 - inside/outside medium state。
 - absorption distance heatmap。
+- accumulation sum/alpha inspector。
 - RGB/光谱路径分屏。
