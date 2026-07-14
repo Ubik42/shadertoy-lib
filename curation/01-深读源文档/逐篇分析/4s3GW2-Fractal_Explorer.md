@@ -27,32 +27,86 @@ Fractal Explorer 是一个交互式分形空间漫游器。它用 Buffer A/B 保
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-代码结构初判为 self-feedback buffer + image，复杂度为 high。
+```text
+引用 公共逻辑::反馈状态生命周期
+引用 公共逻辑::无UV表面的三向纹理投影与差分凹凸
+引用 公共逻辑::距离场方向可见度步进
+引用 公共逻辑::折叠反演分形距离估计与尺度补偿
+函数 f缓冲区A(像素坐标):
+    上帧点击值 = f读取上一帧缓冲区A(通道0, 状态像素4_0)
+    [1] 点击脉冲 = f鼠标按下且上帧值为零(鼠标, 上帧点击值, 帧号)
+    f写状态像素(像素坐标, 状态像素4_0, 点击脉冲)
+函数 f缓冲区B(像素坐标):
+    上帧状态 = f读取上一帧缓冲区B(通道1, 相机位置, 旋转, 拖动起点, 上帧时间)
+    如果 帧号为零: 上帧状态 = f初始相机状态()
+    [2] 旋转 = f按当前缓冲区A点击脉冲和鼠标拖动更新(通道0, 上帧状态)
+    帧间隔 = 当前时间 - 上帧状态.时间
+    相机位置 = f按通道2键盘和旋转移动(上帧状态.位置, 帧间隔 * 0.4)
+    f写稀疏状态像素(像素坐标, 相机位置, 旋转, 拖动起点, 当前时间)
+函数 f分形距离(世界点):
+    迭代点 = f换轴(世界点); 累计尺度 = 1
+    重复 12 次:
+        折叠点 = 2 * f钳制(迭代点, -单元尺寸, 单元尺寸) - 迭代点
+        反演尺度 = f取大值(2 / f点积(折叠点, 折叠点), 0.027)
+        迭代点 = 折叠点 * 反演尺度
+        累计尺度 *= 反演尺度
+    [3] 返回 f裁切环柱距离(迭代点) / f绝对值(累计尺度)
+函数 f图像输出(像素坐标):
+    相机位置, 旋转 = f读取当前缓冲区B(通道0)
+    射线方向 = f构造畸变相机射线(像素坐标, 旋转)
+    [4] 捕获栈 = f像素锥距离步进(相机位置, 射线方向, f分形距离, 最多120步, 最多8层, 最远14)
+    阴影 = f方向可见度步进(捕获栈.最远层位置, 灯方向, 15步)
+    对 捕获栈 从近到远:
+        [5] 法线 = f六次中心差分法线(捕获层.位置, 捕获层.像素锥半径)
+        材质 = f三向纹理投影(通道1, 捕获层.位置, 法线) * f折叠纹理(通道3, 捕获层.位置)
+        颜色 += f光照雾化(材质, 法线, 阴影) * f前向透明度(捕获层)
+    输出颜色 = f后处理(颜色 + 剩余透明度 * 雾色)
+```
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+### 逻辑梳理
 
-- GLSL 行数：539
-- GLSL 字节数：14917
-- 主要函数名：`Albedo`, `BarrelDistortion`, `Colour`, `DoLighting`, `GetNormal`, `Hash`, `Map`, `PostEffects`, `RotationMatrix`, `Scene`, `Shadow`, `SphereRadius`, `TexCube`, `isInside`, `isKeyPressed`, `loadValue1`, `loadValue2`, `loadValue3`, `loadValue4`, `loadValueA1`, `mainImage`, `rot2D`, `storeValue1`, `storeValue2`, `storeValue3`, `storeValue4`
+1. Buffer A 从自身 `iChannel0` 读取上一帧 `(4,0)`，把鼠标按下且旧值为零编码成一个稀疏点击脉冲；其余像素写零。
+2. Buffer B 从当前 Buffer A 的 `iChannel0` 读脉冲，从自身上一帧 `iChannel1` 读相机状态，并从 `iChannel2` 读键盘；WASD/方向键移动，Space 或 Shift 把速度加倍，鼠标拖动更新旋转。
+3. Image 从当前 Buffer B 的 `iChannel0` 读取相机位置和旋转，构造带 barrel distortion 的射线；Image 声明的键盘 `iChannel2` 未被源码读取。
+4. 每次 `Map` 固定做 12 轮盒折叠、球反演和尺度累计，再用裁切环柱的局部距离除以累计尺度，得到可推进的分形距离估计。
+5. `Scene` 不是只找一个表面：它用随深度扩大的像素锥半径，最多走 120 步并保存最多 8 个近表面覆盖层，随后按近到远做透明度合成。
+6. 每层用距离场中心差分求法线，`iChannel1` 提供三向表面纹理，`iChannel3` 在另一套 5 轮折叠坐标上提供颜色变化；阴影和雾建立洞内纵深。
+7. Gamma、对比度、饱和度、亮度和暗角得到缩略图中的多孔金属/岩壁空间。`musicstream` 只出现在 Buffer B 元数据的 `iChannel3`，源码完全未采样；两个外部纹理文件当前也不在本地工作区，视觉证据因此以缩略图为准。
 
-- bufferReads: 0
-- textureSamples: 10
-- loops: 9
-- noiseMentions: 2
-- raymarchMentions: 0
-- sdfMentions: 7
-- lightingMentions: 15
-- derivativeMentions: 0
+### 关键算法
 
-Pass 结构如下：
+**1. Buffer A 的点击状态并非永久锁存。** 这属于[反馈状态生命周期](../公共逻辑/反馈状态生命周期.md)的稀疏状态纹理：首帧强制旧值为 0，当前鼠标按下且旧值为 0 时写 1，否则写 0。由于它每帧覆盖该像素，持续按住鼠标会产生 `1,0,1,0...` 的交替脉冲，而不是注释所称“只记录第一次点击”；这个脉冲供当前帧后续 Buffer B 重置拖动起点。每像素固定读取一次上一帧 A，没有耗散、邻域或模拟方程。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 1:texture /media/a/e6e5631ce1237ae4c05b3563eda686400a401df4548d0f9fad40ecac1659c46c.jpg<br>3:texture /media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62026323501aa.jpg<br>2:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer01.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
-| Buffer B | buffer | `buffer_b.glsl` | 2:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>3:musicstream https://soundcloud.com/osage69/aotb-t | 0:XsXGR8 |
+**2. Buffer B 的稀疏相机反馈协议。** 三个 Pass 的有效时序是 Buffer A -> Buffer B -> Image：B 读取当前帧 A 和上一帧自身，Image 再读取当前帧 B。该状态更新复用[反馈状态生命周期](../公共逻辑/反馈状态生命周期.md)，但状态只占 `(0,0)` 相机 XYZ、`(1,0)` 旋转 XY、`(3,0)` 拖动起点和 `(6,0)` 时间。首帧位置为 `(-13,-1.2,2.5)`、旋转为 `(0.2,0)`；之后以 `dt=iTime-上帧时间` 更新，速度为 `0.4dt`，Space/Shift 任一按下乘 2。每个片元在非首帧最多读 5 次状态纹理，并因短路逻辑最多读 10 次键盘纹理；`musicstream iChannel3`、`mouseStore`、`loadValue4/storeValue4` 未使用。`loadValue1` 从通道1采样却用通道0分辨率作分母，当前同尺寸 Buffer 下才等价。
+
+**3. 12 轮盒折叠、反演与距离补偿。** 复用[折叠反演分形距离估计与尺度补偿](../公共逻辑/折叠反演分形距离估计与尺度补偿.md)。`Map` 先交换 Y/Z，然后固定 12 轮执行 `p=2*clamp(p,-CSize,CSize)-p`，它把盒内坐标保留并把盒外坐标镜回；再算 `r2=dot(p,p)`、`k=max(2/r2,0.027)`、`p*=k`、`scale*=k`。本例的差异是给反演尺度设置 `0.027` 下限，并用 `max(length(p.xy)-4,-length(p.xy)*p.z/4)` 作为圆管式终端形状；世界距离为该值除以 `abs(scale)`。循环没有逃逸、收敛或动态终止，`r2=0` 也没有上界保护。这里没有 orbit trap；`eStack/dStack` 记录的是不同射线深度的覆盖层，不是分形轨道最小值。
+
+**4. 像素锥捕获、循环终止与最坏查询量。** `Scene` 从 `0.05*Hash(fragCoord)` 起步，每轮算 `de=Map(ro+t*rd)`；像素锥半径为 `(0.01*t*400/iResolution.y)^2+0.005`，当 `de<sphereR` 时把 `de-0.001` 和深度压入 8 槽栈，仍执行 `t+=de`。达到 8 层、`t>14` 或 120 轮时停止，所以这是覆盖率采样，不是严格的首命中 sphere tracing。随后 `Shadow` 固定 15 次 `Map`，没有提前退出；源码注释说找“first hit”，但扫描后用于阴影的 `d` 实际是最后赋值的最远捕获层。最多 8 层各用 6 次 `Map` 求法线，因此 Image 每像素最坏 `120+15+48=183` 次 `Map`，即 2196 轮 12 次分形迭代。
+
+**5. 法线、材质、透明合成与资源成本。** `GetNormal` 以 `sphereR*0.5` 做三轴中心差分，共 6 次 `Map`；差分尺度随深度像素锥增大，远处法线更平滑。三向材质复用[无 UV 表面的三向纹理投影与差分凹凸](../公共逻辑/无UV表面的三向纹理投影与差分凹凸.md)，每层对通道1采 3 次；`Colour` 另做固定 5 轮折叠/反演后采通道3一次，其内部累加的 `col` 从未进入返回值，是死变量而非 orbit trap。8 层最多再做 40 轮颜色折叠和 32 次材质纹理采样；加上 Image 的 2 次相机状态读取，总纹理读取最多 34 次。透明度按 `(1-alphaAcc)*min((sphereR-de)/sphereR,1)` 从近到远累积，剩余部分填雾色；阴影复用[距离场方向可见度步进](../公共逻辑/距离场方向可见度步进.md)的固定预算变体。
+
+### 难点效果怎样形成
+
+- **交互层：** 两个 Buffer 把鼠标、键盘、相机和时间从渲染中拆开。把 Image 的相机读取替换为常量后，分形几何、材质和多层透明度全部保留，但无法连续漫游，画面变成固定视角展示。
+- **几何层：** 盒折叠决定镜像基本域，球反演与累计尺度制造跨尺度孔洞，裁切环柱给出最终局部表面。删除 `scale*=k` 或最终 `/abs(scale)` 后局部迭代图案仍存在，世界步长失真，细孔会漏采样、穿透或产生不稳定层数。
+- **覆盖层：** 深度增长的 `SphereRadius` 和 8 槽栈捕获亚像素薄层，透明合成让孔洞边缘既连续又能看见后层。若把 `Scene` 替换成单次首命中，主要大孔轮廓仍在，但远处细孔和层层透视会明显闪烁、断裂，画面更像实心壳。
+- **材质层：** 通道1三向纹理、通道3折叠纹理、法线、阴影与后期共同提供岩石/金属可读性。删掉 `TexCube` 与 `Colour` 后多孔几何和雾深仍保留，表面退化为平滑单色；删掉 `PostEffects` 只会降低对比、饱和和暗角，不会改变孔洞拓扑。
+
+## 其他信息
+
+### 可复用技巧
+
+- 把相机位置、旋转和交互状态写进 feedback buffer，可以让 Shadertoy 获得类似第一人称漫游的连续控制。
+- 分形距离估计的核心是 `Map` 内部的重复 fold / inversion；视觉上的“洞中洞”和球形孔隙来自空间被反复折叠后的最短距离。
+- `Scene` 用较高步数搜索命中，`Shadow` 和 `DoLighting` 再把距离场变成可读的体积深度、遮挡和高光。
+- `TexCube` 把外部纹理按三平面/立方体方向混入材质，让抽象分形表面有岩石、金属或腐蚀感。
+- Image pass 末端的 `PostEffects` 负责色调、暗角、gamma 和轻微屏幕畸变，应作为“让复杂 raymarch 画面可读”的后处理样本学习。
+
+### 局限
+
+- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
 
 ### 学习拆解与改写
 
@@ -81,20 +135,6 @@ Fractal Explorer 是一个交互式分形空间漫游器。它用 Buffer A/B 保
 - 建渲染链路分层。分别显示 Scene 命中、normal、shadow、lighting、Albedo、TexCube 材质、PostEffects、barrel distortion 和最终画面。
 - 做固定视角/交互漫游对照。提供冻结相机、自动路径、键鼠漫游、状态重置、musicstream 无关性标记和纹理替换实验。
 - 前端展示建议：提供 camera-feedback buffer viewer、fold/inversion map debugger、fixed-vs-interactive mode switch、material/postprocess layer toggles、input-state reset tools 和“可漫游分形世界非普通太空背景”提示。
-
-## 其他信息
-
-### 可复用技巧
-
-- 把相机位置、旋转和交互状态写进 feedback buffer，可以让 Shadertoy 获得类似第一人称漫游的连续控制。
-- 分形距离估计的核心是 `Map` 内部的重复 fold / inversion；视觉上的“洞中洞”和球形孔隙来自空间被反复折叠后的最短距离。
-- `Scene` 用较高步数搜索命中，`Shadow` 和 `DoLighting` 再把距离场变成可读的体积深度、遮挡和高光。
-- `TexCube` 把外部纹理按三平面/立方体方向混入材质，让抽象分形表面有岩石、金属或腐蚀感。
-- Image pass 末端的 `PostEffects` 负责色调、暗角、gamma 和轻微屏幕畸变，应作为“让复杂 raymarch 画面可读”的后处理样本学习。
-
-### 局限
-
-- 本地预览需要正确处理 `musicstream` 通道；若源码未实际采样，应在文档中把它和核心视觉链路区分开。
 
 ### 二次复查记录
 

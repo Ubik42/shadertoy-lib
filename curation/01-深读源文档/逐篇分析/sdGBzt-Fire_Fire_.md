@@ -22,18 +22,6 @@ deep_status: reviewed_visual_and_code_fake_fluid_fire_preview_issue
 
 ## 代码理解与教学拆解
 
-### 完整带中文注释源码
-
-完整教学源码位于 [中文注释源码/sdGBzt-Fire_Fire_](../中文注释源码/sdGBzt-Fire_Fire_/)。保留原始可执行顺序，只在真实函数和数据写入点插入中文注释。
-
-| Pass | 完整中文注释源码 |
-|---|---|
-| Common | [common.glsl](../中文注释源码/sdGBzt-Fire_Fire_/common.glsl) |
-| Buffer A | [buffer_a.glsl](../中文注释源码/sdGBzt-Fire_Fire_/buffer_a.glsl) |
-| Buffer B | [buffer_b.glsl](../中文注释源码/sdGBzt-Fire_Fire_/buffer_b.glsl) |
-| Buffer C | [buffer_c.glsl](../中文注释源码/sdGBzt-Fire_Fire_/buffer_c.glsl) |
-| Image | [image.glsl](../中文注释源码/sdGBzt-Fire_Fire_/image.glsl) |
-
 ### Pass 与数据流
 
 | 阶段 | 源码文件 | 写入内容 | 它在火焰中的语义 |

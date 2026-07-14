@@ -20,15 +20,6 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### 完整带中文注释源码
-
-完整教学源码已迁移到 [中文注释源码/3tfcRS-Liquid_in_glass](../中文注释源码/3tfcRS-Liquid_in_glass/)。
-
-| Pass | 完整中文注释源码 |
-|---|---|
-| Buffer A | [buffer_a.glsl](../中文注释源码/3tfcRS-Liquid_in_glass/buffer_a.glsl) |
-| Image | [image.glsl](../中文注释源码/3tfcRS-Liquid_in_glass/image.glsl) |
-
 ### Pass 与数据流
 
 这篇是“玻璃容器与液体状态机”的最小核心案例。它和 `Multiple Transparency` 的区别很明确：这里没有保留反射/折射子树，也没有固定 ray stack；它沿一条 ray 前进，并维护当前 ray 正处在 `air`、`glass` 还是 `water`。教学重点是“介质状态和界面事件”，不是多透明对象的分支合成。

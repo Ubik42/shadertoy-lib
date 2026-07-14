@@ -20,15 +20,6 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### 完整带中文注释源码
-
-完整教学源码已迁移到 [中文注释源码/XtyGWD-Multiple_Transparency](../中文注释源码/XtyGWD-Multiple_Transparency/)。
-
-| Pass | 完整中文注释源码 |
-|---|---|
-| Buffer A | [buffer_a.glsl](../中文注释源码/XtyGWD-Multiple_Transparency/buffer_a.glsl) |
-| Image | [image.glsl](../中文注释源码/XtyGWD-Multiple_Transparency/image.glsl) |
-
 ### Pass 与数据流
 
 这篇是“多层透明 ray tree”的标准案例。它解决的是 `Liquid in glass` 没有解决的问题：一次命中透明物体时，反射和折射两条贡献都应该保留，而 GLSL 没有递归函数可用。作者用固定长度数组 `RayInfo rayStack[12]` 先前向展开反射/折射子光线，再从栈尾反向合成颜色。

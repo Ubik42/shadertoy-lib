@@ -28,6 +28,13 @@
               <option value="unsupported-volume">Volume 受限</option>
             </select>
           </label>
+          <div class="filter-sort" role="group" aria-label="Shader 列表排序">
+            <span>列表顺序</span>
+            <div class="sort-mode" role="group" aria-label="选择列表顺序">
+              <button id="sort-popular" class="sort-mode-button is-active" type="button" aria-pressed="true">热门</button>
+              <button id="sort-learning" class="sort-mode-button" type="button" aria-pressed="false">学习地图</button>
+            </div>
+          </div>
           <button id="reset-filters" class="filter-reset" type="button">重置筛选</button>
         </div>
         <div id="shader-list" class="shader-list" role="listbox" aria-label="Shader 列表"></div>
@@ -92,13 +99,20 @@
 
           <article id="panel-source" class="detail-panel source-code-panel" data-panel="source" role="tabpanel" hidden>
             <div class="section-title">
-              <h3>中文注释 GLSL</h3>
-              <a id="source-raw-link" target="_blank" rel="noreferrer" hidden>打开源码文件</a>
+              <h3 id="source-panel-title">原始 GLSL</h3>
+              <div class="section-actions">
+                <button id="source-copy" class="text-action" type="button" disabled>复制源码</button>
+                <a id="source-raw-link" target="_blank" rel="noreferrer" hidden>打开原始文件</a>
+              </div>
             </div>
             <div class="source-code-layout">
               <div id="source-file-list" class="source-file-list" aria-label="源码文件列表"></div>
               <pre id="source-code" class="source-code">选择一个源码文件。</pre>
             </div>
+            <section id="source-pseudocode" class="source-pseudocode" hidden>
+              <h4>解析伪代码</h4>
+              <pre id="source-pseudocode-content" class="source-pseudocode-content"></pre>
+            </section>
           </article>
 
           <article id="panel-markdown" class="detail-panel markdown-panel" data-panel="markdown" role="tabpanel" hidden>

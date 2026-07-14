@@ -53,8 +53,6 @@ interface LearningRecord {
   key_takeaways: string[];
   prerequisites: string[];
   practice_prompts: string[];
-  visual_category?: string;
-  technique_paths?: string[];
   preview_capability?: string;
 }
 
@@ -297,7 +295,6 @@ function buildCaseChunk(record: KnowledgeRecord, learning?: LearningRecord): AiL
       record.second_pass_review,
       record.quality_audit,
       learning?.practice_prompts,
-      learning?.technique_paths,
       record.preview_capability_label,
       record.preview_capability_notes,
       inputTypes,
@@ -323,8 +320,6 @@ function buildCaseChunk(record: KnowledgeRecord, learning?: LearningRecord): AiL
         key_takeaways: trimItems(learning.key_takeaways, 8, 260),
         prerequisites: learning.prerequisites,
         practice_prompts: trimItems(learning.practice_prompts, 8, 260),
-        visual_category: learning.visual_category,
-        technique_paths: learning.technique_paths,
       } : undefined,
       implementation: {
         summary: truncate(record.rewritten_summary || record.visual_summary, 800),

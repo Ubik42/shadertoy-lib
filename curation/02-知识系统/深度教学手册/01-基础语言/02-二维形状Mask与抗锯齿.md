@@ -103,20 +103,20 @@
 
 高频辅助技术：
 
-| 技术路径 | 数量 |
+| 辅助章节 | 数量 |
 |---|---:|
-| 技术实现/运行能力/可完整预览 | 63 |
-| 技术实现/几何生成/SDF_Raymarching | 44 |
-| 技术实现/后处理/抗锯齿 | 30 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 29 |
-| 技术实现/渲染与材质/法线_阴影_AO | 22 |
-| 技术实现/几何生成/曲线_线段距离 | 20 |
-| 技术实现/程序信号/Hash_随机 | 19 |
-| 技术实现/音视频与输入/纹理采样 | 14 |
-| 技术实现/音视频与输入/鼠标 | 11 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 11 |
-| 技术实现/运行能力/依赖外部媒体 | 11 |
-| 技术实现/后处理/Bloom_Glow | 10 |
+| Hash、随机、噪声与 fBM | 17 |
+| 风格化插画、海报、笔触与非真实感渲染 | 14 |
+| Bloom、景深、运动模糊、色调映射与风格化后期 | 14 |
+| 坐标系统、时间驱动与调色 | 13 |
+| Shader 内应用、小游戏、GUI 与文字系统 | 8 |
+| 读 ShaderToy 工程、拆函数与调试 | 7 |
+| 火焰、极光、闪电、等离子与能量线 | 7 |
+| 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 7 |
+| 空间重复、镜像、折叠与分形距离估计 | 6 |
+| SDF 基元、布尔组合与 Raymarching | 6 |
+| 纹理、Cubemap、视频与外部媒体 | 4 |
+| 法线、阴影、AO 与基础光照 | 3 |
 
 ## 技术簇与合并阅读
 
@@ -124,7 +124,7 @@
 
 ### 坐标系统、时间驱动与调色（13）
 
-合并读法：这一组先比较主函数路径、数据流和视觉目标，再提炼可迁移技巧，避免只按画面相似度归类。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组先比较主函数路径、数据流和视觉目标，再提炼可迁移技巧，避免只按画面相似度归类。 共享技术主要是 坐标系统、时间驱动与调色、Bloom、景深、运动模糊、色调映射与风格化后期、Hash、随机、噪声与 fBM。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -137,7 +137,7 @@
 
 ### Hash、随机、噪声与 fBM（11）
 
-合并读法：这一组不要停在“用了噪声”。先看随机源和连续性，再看 octave、域扭曲、阈值和量化怎样把信号变成云、水、岩石、纸层或粒子。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组不要停在“用了噪声”。先看随机源和连续性，再看 octave、域扭曲、阈值和量化怎样把信号变成云、水、岩石、纸层或粒子。 共享技术主要是 Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、Bloom、景深、运动模糊、色调映射与风格化后期。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -150,7 +150,7 @@
 
 ### 读 ShaderToy 工程、拆函数与调试（5）
 
-合并读法：这一组的价值在可读性。优先抽取函数拆分、命名、调试显示和最小骨架，而不是追求最终画面复杂度。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/几何生成/曲线_线段距离。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组的价值在可读性。优先抽取函数拆分、命名、调试显示和最小骨架，而不是追求最终画面复杂度。 共享技术主要是 读 ShaderToy 工程、拆函数与调试、法线、阴影、AO 与基础光照、Hash、随机、噪声与 fBM。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -162,7 +162,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（5）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/几何生成/曲线_线段距离。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试、风格化插画、海报、笔触与非真实感渲染。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -174,7 +174,7 @@
 
 ### 空间重复、镜像、折叠与分形距离估计（5）
 
-合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Hash_随机。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、纹理、Cubemap、视频与外部媒体。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -186,7 +186,7 @@
 
 ### 性能、压缩表达、Code Golf 与 Demoscene 技巧（5）
 
-合并读法：这一组要先把短代码还原成可读结构，再判断哪些近似、变量复用和循环压缩值得迁移到正常工程里。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/后处理/抗锯齿、技术实现/程序信号/分形_空间折叠。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组要先把短代码还原成可读结构，再判断哪些近似、变量复用和循环压缩值得迁移到正常工程里。 共享技术主要是 性能、压缩表达、Code Golf 与 Demoscene 技巧、风格化插画、海报、笔触与非真实感渲染、水体与海面。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -198,7 +198,7 @@
 
 ### 风格化插画、海报、笔触与非真实感渲染（4）
 
-合并读法：这一组先找风格来源：轮廓、色板、笔触、纸张/屏幕材质、固定构图或后处理。不要只按题材相似度比较。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组先找风格来源：轮廓、色板、笔触、纸张/屏幕材质、固定构图或后处理。不要只按题材相似度比较。 共享技术主要是 风格化插画、海报、笔触与非真实感渲染、Bloom、景深、运动模糊、色调映射与风格化后期、Hash、随机、噪声与 fBM。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -209,7 +209,7 @@
 
 ### 火焰、极光、闪电、等离子与能量线（4）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/后处理/Bloom_Glow、技术实现/几何生成/曲线_线段距离。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、性能、压缩表达、Code Golf 与 Demoscene 技巧。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -220,7 +220,7 @@
 
 ### Bloom、景深、运动模糊、色调映射与风格化后期（3）
 
-合并读法：这一组主体常在屏幕空间完成。先确认输入颜色/深度/亮度，再比较采样核、阈值、混合和 tonemap。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/后处理/Bloom_Glow。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组主体常在屏幕空间完成。先确认输入颜色/深度/亮度，再比较采样核、阈值、混合和 tonemap。 共享技术主要是 Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、Hash、随机、噪声与 fBM。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -230,7 +230,7 @@
 
 ### 相机射线与解析几何求交（2）
 
-合并读法：这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。 共享技术主要是 技术实现/后处理/抗锯齿、技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。 共享技术主要是 相机射线与解析几何求交、Bloom、景深、运动模糊、色调映射与风格化后期、法线、阴影、AO 与基础光照。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -239,7 +239,7 @@
 
 ### Shader 内应用、小游戏、GUI 与文字系统（2）
 
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 Shader 内应用、小游戏、GUI 与文字系统、火焰、极光、闪电、等离子与能量线。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -255,7 +255,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_2d_sdf_soft_shadow_playground_quality）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、2D SDF 图形、抗锯齿、Voronoi_Cellular、法线_阴影_AO
+- 技术标签：读 ShaderToy 工程、拆函数与调试、法线、阴影、AO 与基础光照
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -293,7 +293,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试、解析几何求交、曲线_线段距离、SDF_Raymarching、鼠标、可完整预览、依赖键盘_鼠标交互
+- 技术标签：SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -330,7 +330,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
-- 技术标签：相机射线与解析几何求交、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、鼠标、纹理采样、抗锯齿、法线_阴影_AO
+- 技术标签：相机射线与解析几何求交、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -368,7 +368,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fourier_interpolation_mit）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、可完整预览
+- 技术标签：读 ShaderToy 工程、拆函数与调试
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -406,7 +406,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、SDF_Raymarching、鼠标、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、依赖键盘_鼠标交互
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -444,7 +444,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、Shader 内应用、小游戏、GUI 与文字系统、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、依赖外部媒体
+- 技术标签：Hash、随机、噪声与 fBM、Shader 内应用、小游戏、GUI 与文字系统
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -482,7 +482,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_glorious_line_sdf_cc0_deep）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、2D SDF 图形、纹理采样、抗锯齿、可完整预览
+- 技术标签：读 ShaderToy 工程、拆函数与调试
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -520,7 +520,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 93
 - 整理质量：已深读，建议二次审计（reviewed_visual_and_code_smoothstep_family_mit_deep）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、体积渲染、可完整预览
+- 技术标签：读 ShaderToy 工程、拆函数与调试
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -558,7 +558,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_analytic_checker_filtering_deep）
-- 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、鼠标、纹理采样、抗锯齿
+- 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -596,7 +596,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 93
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_2d_sdf_debug_distance_trace_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、2D SDF 图形、抗锯齿、法线_阴影_AO、可完整预览
+- 技术标签：SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -634,7 +634,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_texture_input_mit_component）
-- 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、解析几何求交、纹理采样、Bloom_Glow、Hash_随机、法线_阴影_AO、可完整预览
+- 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -672,7 +672,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：4 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3_musicstream_unused）
-- 技术标签：Hash、随机、噪声与 fBM、大型场景组织、材质 ID、模块化与镜头、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：Hash、随机、噪声与 fBM、大型场景组织、材质 ID、模块化与镜头、风格化插画、海报、笔触与非真实感渲染
 - Pass/Input：pass common 1，image 1；input musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -710,7 +710,7 @@ Favela 是一个“六边形网格里的等距城市生成器”。它没有真�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、抗锯齿、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
+- 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -748,7 +748,7 @@ fwidth 可以用来给程序化阶梯、fract、floor、grid line 做屏幕空�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、鼠标、抗锯齿、Value_Perlin_Simplex 噪声、Voronoi_Cellular
+- 技术标签：坐标系统、时间驱动与调色、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -786,7 +786,7 @@ fwidth 可以用来给程序化阶梯、fract、floor、grid line 做屏幕空�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、抗锯齿、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
+- 技术标签：Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -823,7 +823,7 @@ fwidth 可以用来给程序化阶梯、fract、floor、grid line 做屏幕空�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、高度场追踪、SDF_Raymarching、抗锯齿、Value_Perlin_Simplex 噪声、Voronoi_Cellular
+- 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -861,7 +861,7 @@ fwidth 可以用来给程序化阶梯、fract、floor、grid line 做屏幕空�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：风格化插画、海报、笔触与非真实感渲染、Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
+- 技术标签：风格化插画、海报、笔触与非真实感渲染、Hash、随机、噪声与 fBM
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -898,7 +898,7 @@ fwidth 可以用来给程序化阶梯、fract、floor、grid line 做屏幕空�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、抗锯齿、法线_阴影_AO、可完整预览
+- 技术标签：空间重复、镜像、折叠与分形距离估计
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -936,7 +936,7 @@ Planetary gears 是一个 2D 程序齿轮动画。它用极坐标 sine 周期函
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_glowing_offset_triangles）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、纹理采样、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、风格化插画、海报、笔触与非真实感渲染
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -974,7 +974,7 @@ Planetary gears 是一个 2D 程序齿轮动画。它用极坐标 sine 周期函
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Hash_随机、法线_阴影_AO、可完整预览
+- 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1012,7 +1012,7 @@ getHex 同时返回局部坐标和 cell ID，是做六边形图案的基础工�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、Hash、随机、噪声与 fBM、抗锯齿、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览、流体模拟
+- 技术标签：坐标系统、时间驱动与调色、Hash、随机、噪声与 fBM
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1050,7 +1050,7 @@ getHex 同时返回局部坐标和 cell ID，是做六边形图案的基础工�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Hash_随机、反射_折射_Fresnel、体积渲染、可完整预览
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、火焰、极光、闪电、等离子与能量线
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1088,7 +1088,7 @@ getHex 同时返回局部坐标和 cell ID，是做六边形图案的基础工�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 90
 - 整理质量：已深读，建议二次审计（reviewed_visual_and_code_smoothstep_integral_motion_deep）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、抗锯齿、Blur_Gaussian_Bokeh、Hash_随机
+- 技术标签：读 ShaderToy 工程、拆函数与调试、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1126,7 +1126,7 @@ getHex 同时返回局部坐标和 cell ID，是做六边形图案的基础工�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、2D SDF 图形、Bloom_Glow、色调映射、可完整预览
+- 技术标签：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1164,7 +1164,7 @@ getHex 同时返回局部坐标和 cell ID，是做六边形图案的基础工�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 89
 - 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sigmoids_sines_2d）
-- 技术标签：风格化插画、海报、笔触与非真实感渲染、Bloom、景深、运动模糊、色调映射与风格化后期、抗锯齿、Blur_Gaussian_Bokeh、可完整预览、反馈 Buffer、流体模拟、时间累积
+- 技术标签：风格化插画、海报、笔触与非真实感渲染、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1202,7 +1202,7 @@ x/(1+abs(x)) 是便宜稳定的软限幅函数，适合把激烈函数压回可�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、抗锯齿、色调映射、法线_阴影_AO、可完整预览
+- 技术标签：坐标系统、时间驱动与调色、风格化插画、海报、笔触与非真实感渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1240,7 +1240,7 @@ x/(1+abs(x)) 是便宜稳定的软限幅函数，适合把激烈函数压回可�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、抗锯齿、Hash_随机、可完整预览
+- 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1277,7 +1277,7 @@ Truchet tile 不必只画弧线；用 SDF box/切口组合也能产生很强的�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_hex_truchet_log_polar_deep）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、纹理采样、抗锯齿、色调映射、Hash_随机
+- 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1315,7 +1315,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_smoke_ring_texture_noise）
-- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、纹理采样、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、依赖外部媒体
+- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1353,7 +1353,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_hex_truchet_heightfield_relief_quality）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、风格化插画、海报、笔触与非真实感渲染、曲线_线段距离、高度场追踪、SDF_Raymarching、2D SDF 图形、分形_空间折叠
+- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、风格化插画、海报、笔触与非真实感渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1391,7 +1391,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fourier_epicycle_square_wave_visualization_quality）
-- 技术标签：坐标系统、时间驱动与调色、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、可完整预览、时间累积
+- 技术标签：坐标系统、时间驱动与调色、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1429,7 +1429,7 @@ Fourier series 可以用一串 epicycle 圆直观可视化。；奇次谐波半�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、鼠标、纹理采样、分形_空间折叠、可完整预览、依赖外部媒体
+- 技术标签：坐标系统、时间驱动与调色、Shader 内应用、小游戏、GUI 与文字系统
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1467,7 +1467,7 @@ exp(log(r)/e) 比直接 pow(r,1/e) 更便于在极端指数下控制。；ceil(r
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_noise_isolines_fwidth_feedback_quality）
-- 技术标签：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、抗锯齿、Value_Perlin_Simplex 噪声、可完整预览、布料_软体模拟、反馈 Buffer
+- 技术标签：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -1505,7 +1505,7 @@ sin(k * scalarField) 的零交叉可以快速生成等值线。；fwidth 是屏�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted）
-- 技术标签：Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、抗锯齿、Value_Perlin_Simplex 噪声、可完整预览、依赖外部媒体、布料_软体模拟
+- 技术标签：Hash、随机、噪声与 fBM
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1542,7 +1542,7 @@ sin(k * scalarField) 的零交叉可以快速生成等值线。；fwidth 是屏�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、相机射线与解析几何求交、SDF_Raymarching、抗锯齿、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、相机射线与解析几何求交
 - Pass/Input：pass buffer 2，image 1；input buffer 3；预览 完整可预览
 
 **为什么读它**
@@ -1580,7 +1580,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、SDF_Raymarching、抗锯齿、体积渲染、可完整预览
+- 技术标签：坐标系统、时间驱动与调色
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1618,7 +1618,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 87
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、SDF_Raymarching、2D SDF 图形、色散_RGB Shift、可完整预览
+- 技术标签：坐标系统、时间驱动与调色
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1656,7 +1656,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 核心，优先级 87
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Hash、随机、噪声与 fBM、Shader 内应用、小游戏、GUI 与文字系统、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：Hash、随机、噪声与 fBM、Shader 内应用、小游戏、GUI 与文字系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1693,7 +1693,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 案例，优先级 87
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_simplex_triangle_contour_algorithm_quality）
-- 技术标签：Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1731,7 +1731,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、空间重复、镜像、折叠与分形距离估计、曲线_线段距离、SDF_Raymarching、Bloom_Glow、法线_阴影_AO、可完整预览、时间累积
+- 技术标签：SDF 基元、布尔组合与 Raymarching、空间重复、镜像、折叠与分形距离估计
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1769,7 +1769,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、鼠标、Bloom_Glow、fBM_多层噪声
+- 技术标签：坐标系统、时间驱动与调色、火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、Shader 内应用、小游戏、GUI 与文字系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1807,7 +1807,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、抗锯齿、色调映射、可完整预览
+- 技术标签：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1844,7 +1844,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、可完整预览
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、Hash、随机、噪声与 fBM
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1882,7 +1882,7 @@ Bokeh 背景可用 cell 随机圆形 SDF 实现，不需要输入照片。；多
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、SDF_Raymarching、可完整预览、布料_软体模拟
+- 技术标签：坐标系统、时间驱动与调色、性能、压缩表达、Code Golf 与 Demoscene 技巧
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1920,7 +1920,7 @@ Bokeh 背景可用 cell 随机圆形 SDF 实现，不需要输入照片。；多
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、抗锯齿、分形_空间折叠、可完整预览
+- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1958,7 +1958,7 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、SDF_Raymarching、鼠标、抗锯齿、法线_阴影_AO、可完整预览、依赖键盘_鼠标交互
+- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1996,7 +1996,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、解析几何求交、高度场追踪、SDF_Raymarching、2D SDF 图形、鼠标、纹理采样、分形_空间折叠
+- 技术标签：坐标系统、时间驱动与调色
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -2034,7 +2034,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted_source）
-- 技术标签：风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Domain Warping、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、反馈 Buffer
+- 技术标签：风格化插画、海报、笔触与非真实感渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2072,7 +2072,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_polar_frieze_spiral_shortcode_deep）
-- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、风格化插画、海报、笔触与非真实感渲染、纹理采样、抗锯齿、Voronoi_Cellular、可完整预览、布料_软体模拟
+- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、风格化插画、海报、笔触与非真实感渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2110,7 +2110,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 85
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_minimal_smoothstep_glow_curve_quality）
-- 技术标签：火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、Bloom_Glow、可完整预览
+- 技术标签：火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2148,7 +2148,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 85
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：火焰、极光、闪电、等离子与能量线、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、2D SDF 图形、鼠标、抗锯齿、Bloom_Glow、Value_Perlin_Simplex 噪声
+- 技术标签：火焰、极光、闪电、等离子与能量线、Shader 内应用、小游戏、GUI 与文字系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2186,7 +2186,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 85
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_drwho_time_coordinates_deep）
-- 技术标签：风格化插画、海报、笔触与非真实感渲染、曲线_线段距离、SDF_Raymarching、抗锯齿、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：风格化插画、海报、笔触与非真实感渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2224,7 +2224,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_hex_rgb_flower_pattern_deep）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、色散_RGB Shift、分形_空间折叠、可完整预览
+- 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2262,7 +2262,7 @@ cube hex 坐标适合生成六边形、三角、花形和晶格类图案。；�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted_2d_bubble_particles_quality）
-- 技术标签：半透明、次表面散射与有机材质、Hash_随机、反射_折射_Fresnel、可完整预览、粒子系统
+- 技术标签：半透明、次表面散射与有机材质
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2300,7 +2300,7 @@ cube hex 坐标适合生成六边形、三角、花形和晶格类图案。；�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、Shader 内应用、小游戏、GUI 与文字系统、解析几何求交、SDF_Raymarching、Cubemap、反射_折射_Fresnel、可完整预览
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、Shader 内应用、小游戏、GUI 与文字系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2337,7 +2337,7 @@ cube hex 坐标适合生成六边形、三角、花形和晶格类图案。；�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_square_tunnel_texturegrad_derivatives_deep）
-- 技术标签：纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、分形_空间折叠、可完整预览、依赖外部媒体
+- 技术标签：纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -2375,7 +2375,7 @@ atan + 1/r 是 tunnel/极坐标变形的基本公式。；高阶 Lp norm 可以�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_simplex_noise_wave_contours_deep）
-- 技术标签：Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、抗锯齿、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 技术标签：Hash、随机、噪声与 fBM
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2413,7 +2413,7 @@ atan + 1/r 是 tunnel/极坐标变形的基本公式。；高阶 Lp norm 可以�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、抗锯齿、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览、流体模拟、粒子系统
+- 技术标签：坐标系统、时间驱动与调色
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2450,7 +2450,7 @@ atan + 1/r 是 tunnel/极坐标变形的基本公式。；高阶 Lp norm 可以�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：坐标系统、时间驱动与调色
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2487,7 +2487,7 @@ fract 方格坐标加中心距离相位，能快速做可循环的网格波纹�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 83
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：坐标系统、时间驱动与调色、Hash_随机、Value_Perlin_Simplex 噪声、次表面散射、可完整预览
+- 技术标签：坐标系统、时间驱动与调色
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2525,7 +2525,7 @@ fract 方格坐标加中心距离相位，能快速做可循环的网格波纹�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 83
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_parallax_snow_particles_deep）
-- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、云、雾、烟与体积积分、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览、流体模拟
+- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、云、雾、烟与体积积分
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2563,7 +2563,7 @@ fract 方格坐标加中心距离相位，能快速做可循环的网格波纹�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 82
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_iterative_sine_crumple_deep）
-- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、水体与海面、抗锯齿、色调映射、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
+- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、水体与海面
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2601,7 +2601,7 @@ fract 方格坐标加中心距离相位，能快速做可循环的网格波纹�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 82
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_minimal_eclipse_halo_deep）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、SDF_Raymarching、抗锯齿、Bloom_Glow、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

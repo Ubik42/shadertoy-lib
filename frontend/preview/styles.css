@@ -155,6 +155,51 @@ button:focus-visible {
   outline: none;
 }
 
+.filter-sort {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  color: #a9a295;
+  font-size: 12px;
+}
+
+.sort-mode {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid #383a35;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.sort-mode-button {
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 7px;
+  border: 0;
+  border-right: 1px solid #383a35;
+  background: #10110f;
+  color: #a9a295;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sort-mode-button:last-child {
+  border-right: 0;
+}
+
+.sort-mode-button:hover,
+.sort-mode-button:focus-visible {
+  color: #f3f0e8;
+  outline: none;
+}
+
+.sort-mode-button.is-active {
+  background: #29261d;
+  color: #dfbf7a;
+}
+
 .filter-heading {
   display: flex;
   align-items: center;
@@ -194,6 +239,102 @@ button:focus-visible {
   align-items: flex-start;
   gap: 10px;
   padding-right: 2px;
+}
+
+.shader-list.is-learning-layout {
+  display: block;
+  padding-right: 8px;
+}
+
+.learning-map-stage {
+  margin: 0 0 20px;
+}
+
+.learning-map-stage-title {
+  margin: 0 0 10px;
+}
+
+.learning-map-stage-toggle,
+.learning-map-chapter-toggle {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 18px;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.learning-map-stage-toggle {
+  padding: 0 0 8px;
+  border-bottom: 1px solid #494439;
+  color: #dfbf7a;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.learning-map-chapter-toggle {
+  color: #e3ddd0;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.learning-map-stage-toggle:hover,
+.learning-map-stage-toggle:focus-visible,
+.learning-map-chapter-toggle:hover,
+.learning-map-chapter-toggle:focus-visible {
+  color: #f3f0e8;
+  outline: none;
+}
+
+.learning-map-chapter + .learning-map-chapter {
+  margin-top: 14px;
+}
+
+.learning-map-chapter-title {
+  margin: 0 0 8px;
+}
+
+.learning-map-chapter-title h4 {
+  margin: 0;
+}
+
+.learning-map-group-count {
+  flex: 0 0 auto;
+  color: #9f988b;
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+}
+
+.learning-map-toggle-indicator {
+  color: #7ac7b8;
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+
+.learning-map-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.learning-map-stage-content[hidden],
+.learning-map-card-grid[hidden] {
+  display: none;
+}
+
+.learning-map-card-grid .shader-item {
+  min-width: 0;
+  width: 100%;
 }
 
 .shader-item {
@@ -460,6 +601,12 @@ button:focus-visible {
   outline: none;
 }
 
+.text-action:disabled {
+  color: #77766f;
+  cursor: default;
+  text-decoration: none;
+}
+
 .stage {
   position: relative;
   min-height: 0;
@@ -559,6 +706,13 @@ button:focus-visible {
   gap: 12px;
 }
 
+.section-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
 .analysis-panel h3,
 .source-panel h3,
 .section-title h3 {
@@ -613,6 +767,19 @@ button:focus-visible {
 
 .code-explanation-copy {
   color: #d4cec0;
+}
+
+.code-pseudocode-copy {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #2f312d;
+  border-radius: 6px;
+  background: #191a17;
+  color: #d8d1c3;
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
 }
 
 .code-learning-block {
@@ -1018,10 +1185,28 @@ button:focus-visible {
 
 .related-item {
   min-width: 0;
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr);
+  gap: 12px;
   padding: 12px;
   border: 1px solid #2f312d;
   border-radius: 7px;
   background: #191a17;
+}
+
+.related-thumbnail {
+  width: 144px;
+  aspect-ratio: 16 / 9;
+  align-self: start;
+  display: block;
+  object-fit: cover;
+  border: 1px solid #34362f;
+  border-radius: 5px;
+  background: #0b0c0d;
+}
+
+.related-item-content {
+  min-width: 0;
 }
 
 .related-item-header {
@@ -1077,45 +1262,6 @@ button:focus-visible {
 .related-meta {
   color: #a9a295;
   font-size: 12px;
-}
-
-.related-url {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  margin-top: 6px;
-  overflow: hidden;
-  color: #7ac7b8;
-  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-  font-size: 12px;
-  line-height: 1.45;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.related-url:hover,
-.related-url:focus-visible {
-  outline: none;
-  text-decoration: underline;
-}
-
-.related-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 8px;
-}
-
-.related-actions a {
-  color: #7ac7b8;
-  font-size: 13px;
-  text-decoration: none;
-}
-
-.related-actions a:hover,
-.related-actions a:focus-visible {
-  outline: none;
-  text-decoration: underline;
 }
 
 .term-pill {
@@ -1185,6 +1331,31 @@ button:focus-visible {
   white-space: pre-wrap;
 }
 
+.source-pseudocode {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #2f312d;
+  border-radius: 7px;
+  background: #191a17;
+}
+
+.source-pseudocode h4 {
+  margin: 0 0 8px;
+  color: #dfbf7a;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.source-pseudocode-content {
+  margin: 0;
+  color: #d8d1c3;
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  tab-size: 2;
+  white-space: pre-wrap;
+}
+
 .path-label {
   min-width: 0;
   overflow: hidden;
@@ -1216,7 +1387,13 @@ button:focus-visible {
   }
 
   .source-code-layout {
+    height: auto;
     grid-template-columns: 1fr;
+  }
+
+  .source-file-list {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    overflow: visible;
   }
 }
 
@@ -1243,6 +1420,14 @@ button:focus-visible {
 
   .shader-item {
     flex-basis: 168px;
+  }
+
+  .related-item {
+    grid-template-columns: 1fr;
+  }
+
+  .related-thumbnail {
+    width: 100%;
   }
 
   .toolbar {

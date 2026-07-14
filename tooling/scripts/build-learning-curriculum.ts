@@ -55,20 +55,6 @@ interface LearningTaxonomy {
   stages: TaxonomyStage[];
 }
 
-interface ShaderTaxonomyRecord {
-  id: string;
-  sequence: number;
-  primary_visual_path: string;
-  primary_visual_label_path: string;
-  secondary_paths: string[];
-  secondary_label_paths: string[];
-  confidence: number;
-}
-
-interface ShaderTaxonomyFile {
-  records: ShaderTaxonomyRecord[];
-}
-
 interface LearningOverride {
   sequence?: number;
   id: string;
@@ -121,8 +107,6 @@ interface LearningRecord {
   key_takeaways: string[];
   prerequisites: string[];
   practice_prompts: string[];
-  visual_category?: string;
-  technique_paths: string[];
   preview_capability?: string;
   review_status: ReviewStatus;
   evidence: {
@@ -138,7 +122,6 @@ interface LearningMapFile {
   taxonomy_source: string;
   override_source: string;
   shader_index_source: string;
-  shader_taxonomy_source: string;
   total: number;
   reviewed_count: number;
   reviewed_until_sequence: number;
@@ -156,7 +139,6 @@ const repoRoot = resolve(process.cwd());
 const taxonomyPath = resolve(repoRoot, 'curation/02-知识系统/learning-taxonomy-v1.json');
 const overridesPath = resolve(repoRoot, 'curation/02-知识系统/learning-overrides.json');
 const shaderIndexPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-index.json');
-const shaderTaxonomyPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-taxonomy.json');
 const outJsonPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-learning-map.json');
 const outJsonlPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-learning-map.jsonl');
 const outTeachingManifestPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/深度教学手册-manifest.json');
@@ -869,42 +851,6 @@ const topicScores: Record<string, ScoreSignal[]> = {
   ],
 };
 
-const visualPathScores: Array<[RegExp, ScoreSignal[]]> = [
-  [/water|ocean|rain-droplets|caustics/, [score('natural.water-ocean', 22, '主分类是水体')]],
-  [/terrain|vegetation/, [score('natural.terrain-landscape', 20, '主分类是地形/植被')]],
-  [/sky-atmosphere/, [score('natural.clouds-fog-volume', 18, '主分类是天空大气')]],
-  [/cosmic-sci-fi\.stars|cosmic-sci-fi\.nebula|planet|black-hole/, [score('natural.space-planet-nebula', 22, '主分类是宇宙/行星')]],
-  [/energy-laser-plasma/, [score('natural.fire-energy', 20, '主分类是能量/等离子')]],
-  [/glass|crystal|gem|liquid|slime/, [score('material.reflection-refraction-fresnel', 16, '主分类是透明/液体材质')]],
-  [/wax-skin|organic-character/, [score('material.transparency-sss', 16, '主分类是有机/半透明材质')]],
-  [/metal-pbr/, [score('material.pbr-brdf', 18, '主分类是 PBR/金属材质')]],
-  [/abstract-pattern\.fractal/, [score('geometry.space-repetition-folding', 18, '主分类是分形')]],
-  [/tiling|geometry-array/, [score('foundation.shaping-2d', 10, '主分类是图案几何')]],
-  [/postprocess-media/, [score('material.postprocess-color', 18, '主分类是后处理')]],
-  [/ui-game-education/, [score('systems.shader-app-game-ui', 18, '主分类是 UI/游戏/教学')]],
-  [/architecture|mechanical|human-face|creature/, [score('composition.large-scene-organization', 12, '主分类是复杂对象/场景')]],
-];
-
-const techniquePathScores: Array<[RegExp, ScoreSignal[]]> = [
-  [/geometry\.heightfield/, [score('geometry.heightfield-tracing', 22, '技术是高度场追踪')]],
-  [/geometry\.sdf-raymarching/, [score('geometry.sdf-primitives-composition', 18, '技术是 SDF/Raymarching')]],
-  [/geometry\.analytic-intersection/, [score('geometry.ray-setup-intersections', 18, '技术是解析几何求交')]],
-  [/geometry\.voxel-grid/, [score('geometry.voxel-grid', 22, '技术是体素/网格遍历')]],
-  [/geometry\.two-d-sdf|geometry\.curve-segment/, [score('foundation.shaping-2d', 14, '技术是 2D SDF/线段距离')]],
-  [/procedural-signal\.(hash-random|noise|fbm|domain-warp|voronoi)/, [score('foundation.hash-random-noise', 12, '技术是程序信号')]],
-  [/procedural-signal\.fractal-folding/, [score('geometry.space-repetition-folding', 20, '技术是分形/折叠')]],
-  [/rendering-material\.reflection-refraction-fresnel/, [score('material.reflection-refraction-fresnel', 18, '技术是反射/折射/Fresnel')]],
-  [/rendering-material\.pbr-brdf/, [score('material.pbr-brdf', 22, '技术是 PBR/BRDF')]],
-  [/rendering-material\.subsurface-scattering/, [score('material.transparency-sss', 20, '技术是次表面散射')]],
-  [/rendering-material\.volumetric-rendering/, [score('natural.clouds-fog-volume', 16, '技术是体积渲染')]],
-  [/rendering-material\.path-tracing/, [score('composition.large-scene-organization', 12, '技术是路径追踪工程')]],
-  [/postprocess/, [score('material.postprocess-color', 15, '技术是后处理')]],
-  [/state-simulation\.(multi-pass|feedback-buffer|temporal-accumulation)/, [score('systems.multipass-feedback', 20, '技术是多 pass/反馈/时间累积')]],
-  [/state-simulation\.(fluid|particles|reaction-diffusion|cellular-automata)/, [score('systems.simulation-fluid-particles', 22, '技术是模拟/粒子/反应扩散')]],
-  [/media-input\.(music|sound|keyboard|mouse|mic|webcam)/, [score('systems.audio-interaction', 18, '技术是音频/输入交互')]],
-  [/media-input\.(texture|cubemap|video)/, [score('systems.texture-media', 14, '技术是纹理/媒体输入')]],
-];
-
 const textSignals: Array<[RegExp, ScoreSignal[]]> = [
   [/教程|tutorial|introduction|lesson|howto|reference|函数库|图鉴|入门/i, [score('foundation.reading-debugging', 20, '文本说明是教程/参考')]],
   [/palette|调色|颜色序列|配色|color palette|余弦调色/i, [score('foundation.coordinates-color', 30, '文本强调调色/颜色函数')]],
@@ -956,10 +902,9 @@ function hasActiveAudioInput(record: KnowledgeRecord, text: string): boolean {
 }
 
 async function main(): Promise<void> {
-  const [taxonomy, records, shaderTaxonomy, overrides] = await Promise.all([
+  const [taxonomy, records, overrides] = await Promise.all([
     readJson<LearningTaxonomy>(taxonomyPath),
     readJson<KnowledgeRecord[]>(shaderIndexPath),
-    readJson<ShaderTaxonomyFile>(shaderTaxonomyPath),
     readJson<LearningOverrideFile>(overridesPath).catch(() => ({
       schema_version: 1,
       reviewed_until_sequence: 0,
@@ -969,11 +914,10 @@ async function main(): Promise<void> {
 
   const chapterByPath = flattenChapters(taxonomy);
   const stageByChapter = buildStageByChapter(taxonomy);
-  const shaderTaxonomyById = new Map(shaderTaxonomy.records.map((record): [string, ShaderTaxonomyRecord] => [record.id, record]));
   const overrideById = new Map(overrides.entries.map((entry): [string, LearningOverride] => [entry.id, entry]));
   const knowledgeById = new Map(records.map((record): [string, KnowledgeRecord] => [record.id, record]));
 
-  const learningRecords = records.map((record) => classifyRecord(record, shaderTaxonomyById.get(record.id), overrideById.get(record.id), chapterByPath, stageByChapter));
+  const learningRecords = records.map((record) => classifyRecord(record, overrideById.get(record.id), chapterByPath, stageByChapter));
   learningRecords.sort((a, b) => a.sequence - b.sequence);
 
   const learningMap: LearningMapFile = {
@@ -982,7 +926,6 @@ async function main(): Promise<void> {
     taxonomy_source: 'curation/02-知识系统/learning-taxonomy-v1.json',
     override_source: 'curation/02-知识系统/learning-overrides.json',
     shader_index_source: 'curation/02-知识系统/机器索引/shader-index.json',
-    shader_taxonomy_source: 'curation/02-知识系统/机器索引/shader-taxonomy.json',
     total: learningRecords.length,
     reviewed_count: learningRecords.filter((record) => record.review_status === 'manual_deep_read').length,
     reviewed_until_sequence: overrides.reviewed_until_sequence ?? 0,
@@ -1012,7 +955,6 @@ async function main(): Promise<void> {
 
 function classifyRecord(
   record: KnowledgeRecord,
-  taxonomy: ShaderTaxonomyRecord | undefined,
   override: LearningOverride | undefined,
   chapterByPath: Map<string, TaxonomyChapter>,
   stageByChapter: Map<string, TaxonomyStage>,
@@ -1028,17 +970,6 @@ function classifyRecord(
 
   for (const topic of record.topics ?? []) {
     for (const signal of topicScores[topic] ?? []) add(signal);
-  }
-
-  if (taxonomy) {
-    for (const [pattern, signals] of visualPathScores) {
-      if (pattern.test(taxonomy.primary_visual_path)) for (const signal of signals) add(signal);
-    }
-    for (const path of taxonomy.secondary_paths ?? []) {
-      for (const [pattern, signals] of techniquePathScores) {
-        if (pattern.test(path)) for (const signal of signals) add(signal);
-      }
-    }
   }
 
   const text = [
@@ -1081,7 +1012,7 @@ function classifyRecord(
   const stage = stageByChapter.get(primary) ?? stageByChapter.get('foundation.reading-debugging');
   if (!chapter || !stage) throw new Error(`invalid chapter path: ${primary}`);
 
-  const difficulty = override?.difficulty ?? inferDifficulty(record, taxonomy, primary, passCount);
+  const difficulty = override?.difficulty ?? inferDifficulty(record, primary, passCount);
   const role = override?.role ?? inferRole(record, primary, difficulty);
   const priority = override?.priority ?? inferPriority(record, role, difficulty, ranked[0]?.[1].score ?? 0);
   const signals = ranked.flatMap(([, item]) => item.signals).slice(0, 12);
@@ -1108,11 +1039,9 @@ function classifyRecord(
     role,
     priority,
     why_learn: compact(summary, 180),
-    key_takeaways: takeawaysFor(record, chapter, taxonomy),
+    key_takeaways: takeawaysFor(record, chapter, secondary.map((path) => chapterByPath.get(path)?.title ?? path)),
     prerequisites: prerequisitesFor(primary),
     practice_prompts: chapter.practice.slice(0, 3),
-    visual_category: taxonomy?.primary_visual_label_path,
-    technique_paths: taxonomy?.secondary_label_paths ?? [],
     preview_capability: record.preview_capability,
     review_status: override?.review_status ?? 'auto_from_deep_analysis',
     evidence: {
@@ -1123,14 +1052,13 @@ function classifyRecord(
   };
 }
 
-function inferDifficulty(record: KnowledgeRecord, taxonomy: ShaderTaxonomyRecord | undefined, primary: string, passCount: number): number {
+function inferDifficulty(record: KnowledgeRecord, primary: string, passCount: number): number {
   let level = 2;
   if (record.topics?.includes('raymarching-sdf')) level += 1;
   if (record.topics?.includes('fractal-folding') || record.topics?.includes('volumetric-clouds')) level += 1;
   if (record.topics?.includes('multi-pass-feedback') || record.topics?.includes('simulation-fluid')) level += 1;
   if (record.topics?.includes('path-tracing')) level += 1;
   if (passCount > 1) level += 1;
-  if ((taxonomy?.secondary_paths.length ?? 0) > 8) level += 1;
   if (primary.startsWith('foundation.')) level -= 1;
   if (/tutorial|introduction|basic|hash/i.test(`${record.name} ${record.zh_subtitle}`)) level -= 1;
   return clamp(level, 1, 5);
@@ -1161,12 +1089,12 @@ function inferPriority(record: KnowledgeRecord, role: LearningRole, difficulty: 
   return Math.round(clamp(32 + likes + roleBoost[role] + previewBoost + deepBoost + Math.min(10, scoreValue / 8) - difficultyPenalty, 1, 100));
 }
 
-function takeawaysFor(record: KnowledgeRecord, chapter: TaxonomyChapter, taxonomy: ShaderTaxonomyRecord | undefined): string[] {
+function takeawaysFor(record: KnowledgeRecord, chapter: TaxonomyChapter, secondaryChapterTitles: string[]): string[] {
   const tips = (record.reusable_tips ?? []).filter(Boolean).slice(0, 4);
   if (tips.length >= 3) return tips;
   const additions = [
     `${chapter.title}：${chapter.goal}`,
-    ...(taxonomy?.secondary_label_paths.slice(0, 2) ?? []),
+    ...secondaryChapterTitles.slice(0, 2),
   ];
   return unique([...tips, ...additions]).slice(0, 4);
 }
@@ -1202,7 +1130,7 @@ function renderBookFiles(taxonomy: LearningTaxonomy, map: LearningMapFile): Book
     '1. 先按阶段阅读：基础语言 -> 程序几何 -> 材质 -> 自然现象 -> 状态系统 -> 完整作品。',
     '2. 每章先看“核心样本”，再看“进阶/案例/封顶样本”。',
     '3. 遇到大型 shader，不要从第一行开始硬读；先定位 pass、相机、几何、材质、后处理，再回到章节练习。',
-    '4. 当前分类由深读摘要全量生成，并叠加人工阅读覆盖；后续会继续按批次扩大人工覆盖范围。',
+    '4. 当前 1000 篇主章节、辅助章节、难度与角色均已完成人工深读校正；分类判断以人工覆盖记录为准。',
     '',
     '## 全书状态',
     '',
@@ -1243,7 +1171,7 @@ function renderBookFiles(taxonomy: LearningTaxonomy, map: LearningMapFile): Book
   indexLines.push('这套手册按 28 个学习章节拆分，每章包含技术分布、同类 shader 合并阅读、案例做法拆解、独特亮点和对照阅读。');
   indexLines.push('');
 
-  indexLines.push('## 首批人工阅读校正样本', '');
+  indexLines.push('## 人工阅读校正样本', '');
   indexLines.push(renderCompactRecordTable(reviewed.sort((a, b) => a.sequence - b.sequence), 60, 1), '');
 
   files.push({
@@ -1489,7 +1417,7 @@ function renderTechnicalDistribution(taxonomy: LearningTaxonomy, map: LearningMa
 
   lines.push('', '## 角色分布', '', renderCountTable(countByValues(map.records.map((record) => roleLabelForManual(record.role))), '角色', '数量'), '');
   lines.push('## 难度分布', '', renderCountTable(countByValues(map.records.map((record) => `难度 ${record.difficulty}`)), '难度', '数量'), '');
-  lines.push('## 高频技术路径', '', renderCountTable(topCountsFromValues(map.records.flatMap((record) => record.technique_paths), 30), '技术路径', '数量'), '');
+  lines.push('## 高频辅助章节', '', renderCountTable(topCountsFromValues(map.records.flatMap((record) => record.secondary_chapter_titles), 30), '辅助章节', '数量'), '');
 
   return lines.join('\n');
 }
@@ -1616,7 +1544,7 @@ function renderChapterTeachingManual(
     '',
     '高频辅助技术：',
     '',
-    renderCountTable(topCountsFromValues(chapterRecords.flatMap((record) => record.technique_paths), 12), '技术路径', '数量'),
+    renderCountTable(topCountsFromValues(chapterRecords.flatMap((record) => record.secondary_chapter_titles), 12), '辅助章节', '数量'),
     '',
     '## 技术簇与合并阅读',
     '',
@@ -1724,18 +1652,11 @@ function buildTechnicalClusters(records: LearningRecord[]): TechnicalCluster[] {
 function technicalSignature(record: LearningRecord): string {
   const secondary = record.secondary_chapter_titles.slice(0, 1);
   if (secondary.length > 0) return secondary.join(' + ');
-
-  const techniques = record.technique_paths
-    .filter((path) => !path.includes('/运行能力/'))
-    .map((path) => path.split('/').slice(-1)[0])
-    .slice(0, 2);
-  if (techniques.length > 0) return techniques.join(' + ');
-
   return '本章核心技术';
 }
 
 function clusterCommonPoint(cluster: TechnicalCluster, chapter: TaxonomyChapter): string {
-  const topTechniques = topCountsFromValues(cluster.records.flatMap((record) => record.technique_paths), 3)
+  const topTechniques = topCountsFromValues(cluster.records.flatMap((record) => record.secondary_chapter_titles), 3)
     .map((item) => item.id)
     .join('、');
   const techniqueText = topTechniques ? ` 共享技术主要是 ${topTechniques}。` : '';
@@ -1976,10 +1897,7 @@ function manualRecordLink(record: LearningRecord): string {
 }
 
 function manualTags(record: LearningRecord): string {
-  const tags = unique([
-    ...record.secondary_chapter_titles,
-    ...record.technique_paths.map((path) => path.split('/').slice(-1)[0]),
-  ]).slice(0, 8);
+  const tags = unique(record.secondary_chapter_titles).slice(0, 8);
   return tags.length > 0 ? tags.join('、') : '本章核心技术';
 }
 
@@ -2187,9 +2105,9 @@ function implementationForManual(record: LearningRecord, source: KnowledgeRecord
 function draftReviewFocus(record: LearningRecord, source: KnowledgeRecord | undefined): string {
   const functions = extractFunctionNames(source).slice(0, 6);
   const functionText = functions.length > 0 ? `核对 ${functions.join('、')} 的职责` : '核对核心函数和 mainImage 数据流';
-  const techniqueText = record.technique_paths.length > 0
-    ? `确认 ${record.technique_paths.slice(0, 3).join('、')} 是否真的构成画面主体`
-    : '确认当前技术标签是否对应画面主体';
+  const techniqueText = record.secondary_chapter_titles.length > 0
+    ? `确认 ${record.secondary_chapter_titles.slice(0, 3).join('、')} 与主章节的关系`
+    : '确认当前主章节是否对应画面主体';
   const previewText = source?.preview_capability_label ? `结合本地预览能力“${source.preview_capability_label}”补截图判断` : '补截图判断';
   if (source && isReviewedKnowledgeRecord(source)) {
     return `二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 ${functionText}；${techniqueText}；${previewText}。`;

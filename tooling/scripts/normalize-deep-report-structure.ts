@@ -6,6 +6,12 @@ interface TopLevelSection {
   content: string;
 }
 
+interface TitledSubsection {
+  heading: string;
+  content: string;
+  index: number;
+}
+
 const repoRoot = process.cwd();
 const deepDir = resolve(repoRoot, 'curation/01-深读源文档/逐篇分析');
 const onlyId = process.argv.find((arg) => arg.startsWith('--id='))?.slice('--id='.length);
@@ -14,6 +20,8 @@ const teachingHeadings = new Set([
   '学习地图定位',
   '教学拆解',
   '教学拆解建议',
+  '后续教学拆解',
+  '学习拆解与改写',
   '学习拆解与前端展示补充',
 ]);
 
@@ -59,6 +67,35 @@ function renderTitledSubsection(heading: string, content: string): string {
   return content ? `### ${heading}\n\n${content}` : '';
 }
 
+function normalizeTeachingHeading(heading: string): string {
+  return heading === '学习地图定位' ? '学习拆解与改写' : heading;
+}
+
+function reorderOtherSubsections(content: string): string {
+  const preamble: string[] = [];
+  const subsections: TitledSubsection[] = [];
+  let current: TitledSubsection | undefined;
+
+  for (const line of content.split('\n')) {
+    const heading = /^###\s+(.+?)\s*$/.exec(line);
+    if (heading) {
+      current = { heading: heading[1].trim(), content: '', index: subsections.length };
+      subsections.push(current);
+      continue;
+    }
+    if (current) current.content += `${line}\n`;
+    else preamble.push(line);
+  }
+
+  if (subsections.length === 0) return content;
+  const priority = (heading: string): number => heading === '可复用技巧' ? 0 : heading === '局限' ? 1 : 2;
+  const ordered = [...subsections].sort((a, b) => priority(a.heading) - priority(b.heading) || a.index - b.index);
+  return [
+    trimBlock(preamble.join('\n')),
+    ...ordered.map((section) => renderTitledSubsection(section.heading, trimBlock(section.content))),
+  ].filter(Boolean).join('\n\n');
+}
+
 function normalize(markdown: string): string {
   const { preamble, sections } = parseTopLevelSections(markdown);
   const isCanonical = sections.some((section) => section.heading === '代码理解与教学拆解');
@@ -67,19 +104,17 @@ function normalize(markdown: string): string {
   const codeAndTeaching = isCanonical
     ? sectionContent(sections, '代码理解与教学拆解')
     : [
-      renderTitledSubsection('当前代码阅读', sectionContent(sections, '代码理解')),
-      ...sections
-        .filter((section) => teachingHeadings.has(section.heading))
-        .map((section) => renderTitledSubsection(
-          section.heading === '学习地图定位' ? '学习拆解与改写' : section.heading,
-          section.content,
-        )),
+      renderTitledSubsection('整体流程伪代码', '> 需要阅读本地 GLSL 后，按最终伪代码规范人工补写。'),
+      renderTitledSubsection('逻辑梳理', sectionContent(sections, '代码理解')),
+      renderTitledSubsection('关键算法', '> 待伪代码编号确定后，按相同编号人工补写。'),
+      renderTitledSubsection('难点效果怎样形成', '> 需要结合源码和视觉结果人工补写。'),
     ].filter(Boolean).join('\n\n');
 
   const otherInformation = isCanonical
-    ? sectionContent(sections, '其他信息')
-    : sections
-      .filter((section) => ![
+    ? reorderOtherSubsections(sectionContent(sections, '其他信息'))
+    : [
+      ...sections.filter((section) => ['可复用技巧', '局限'].includes(section.heading)),
+      ...sections.filter((section) => ![
         '简介',
         '重写简介',
         '视觉理解',
@@ -87,8 +122,12 @@ function normalize(markdown: string): string {
         '代码理解',
         '代码理解与教学拆解',
         '其他信息',
-      ].includes(section.heading) && !teachingHeadings.has(section.heading))
-      .map((section) => renderTitledSubsection(section.heading, section.content))
+        '可复用技巧',
+        '局限',
+      ].includes(section.heading) && !teachingHeadings.has(section.heading)),
+      ...sections.filter((section) => teachingHeadings.has(section.heading)),
+    ]
+      .map((section) => renderTitledSubsection(normalizeTeachingHeading(section.heading), section.content))
       .filter(Boolean)
       .join('\n\n');
 

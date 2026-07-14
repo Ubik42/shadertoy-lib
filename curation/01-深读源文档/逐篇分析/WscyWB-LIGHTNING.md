@@ -20,15 +20,6 @@ deep_status: reviewed_code_local_preview_issue_lightning_cloud
 
 ## 代码理解与教学拆解
 
-### 完整带中文注释源码
-
-完整教学源码位于 [中文注释源码/WscyWB-LIGHTNING](../中文注释源码/WscyWB-LIGHTNING/)。Image 的原始 639 行逻辑完整保留，中文注释标出状态、闪电、云体积和最终合成的函数边界。
-
-| Pass | 完整中文注释源码 |
-|---|---|
-| Buffer A | [buffer_a.glsl](../中文注释源码/WscyWB-LIGHTNING/buffer_a.glsl) |
-| Image | [image.glsl](../中文注释源码/WscyWB-LIGHTNING/image.glsl) |
-
 ### Pass 与数据流
 
 | 阶段 | 源码文件 | 作用 | 这里真正保存的状态 |

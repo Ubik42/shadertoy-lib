@@ -20,11 +20,83 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-单 Image pass，无外部输入。代码是教学式结构：先定义 `rotateX/Y/Z`，再定义 CSG 操作 `unionSDF`、`intersectSDF`、`differenceSDF`，以及 `boxSDF`、`sphereSDF`、`cylinderSDF` 三个基础 primitive。`sceneSDF` 先让整个采样点绕 Y 轴慢速旋转，再用 cube 与 sphere 的交集减去三个互相垂直的 cylinder，得到一个 csg nut；同时把 6 个小球 union 到场景里。
+```text
+引用 公共逻辑::二维SDF组合与覆盖率
+引用 公共逻辑::SDF光线步进与几何缓冲
 
-`shortestDistanceToSurface` 是标准 sphere tracing，最多 255 步，`estimateNormal` 用中心差分。相机固定在 `eye=vec3(8, 5*sin(.2*time), 7)`，通过 `viewMatrix` 生成世界空间光线。材质直接把法线映射到 ambient/diffuse 颜色，照明是两个移动点光的 Phong 模型。
+函数 f场景距离(世界点, 时间):
+    局部点 = f绕Y轴旋转(世界点, 时间 / 2)
+    [1] 穿孔主体 = f差集(f交集(f盒距离(局部点), f球距离(局部点)),
+                         f并集(f三个正交圆柱距离(局部点)))
+    [2] 外侧小球 = f并集(f六轴向球距离(局部点, 时间))
+    返回 f并集(穿孔主体, 外侧小球)
+
+函数 f追踪表面(射线起点, 射线方向):
+    行进距离 = 0
+    最多循环 255 次:
+        跳距 = f场景距离(射线起点 + 行进距离 * 射线方向, 时间)
+        [3] 如果 跳距 < 0.0001: 返回 行进距离
+        行进距离 += 跳距
+        如果 行进距离 >= 100: 返回 未命中
+    返回 未命中
+
+函数 f主图像(像素坐标):
+    观察空间射线 = f生成透视射线(45度, 分辨率, 像素坐标)
+    相机位置 = (8, 5 * f正弦(0.2 * 时间), 7)
+    [4] 世界射线 = f观察矩阵(相机位置, 原点, 世界上方向) * 观察空间射线
+    行进距离 = f追踪表面(相机位置, 世界射线)
+    如果 未命中: 返回 (0, 0, 0, 0)
+    命中点 = 相机位置 + 行进距离 * 世界射线
+    [5] 法线颜色 = (f中心差分法线(命中点) + 1) / 2
+    [6] 颜色 = f双点光Phong(法线颜色, 白色高光, 10, 命中点, 相机位置)
+    返回 (颜色, 1)
+```
+
+### 逻辑梳理
+
+1. Image Pass 直接从像素构造 45 度视场角的观察空间射线，没有纹理、Buffer 或帧间反馈。
+2. `viewMatrix()` 用相机位置、原点和世界上方向建立正交基，把观察空间射线变换到世界空间；相机高度随时间摆动。
+3. `sceneSDF()` 先旋转采样点，再把盒、球和三根圆柱组合成三向穿孔主体，同时并入沿六个轴向运动的小球。
+4. `shortestDistanceToSurface()` 最多推进 255 次，以当前距离值作为步长；距离低于 `0.0001` 命中，累计距离达到 100 或耗尽循环则未命中。
+5. 命中后用六次场景采样做中心差分法线，并把法线从 `[-1,1]` 映射到 `[0,1]`，直接作为环境色和漫反射底色。
+6. 两个随时间移动的点光分别计算 Phong 漫反射与高光，叠加常量环境光后输出；未命中像素输出透明黑色。
+
+### 关键算法
+
+**1. 硬 CSG 穿孔主体。** `sceneSDF()` 计算 `differenceSDF(intersectSDF(cube, sphere), unionSDF(cylinder1, unionSDF(cylinder2, cylinder3)))`。交集取 `max`，并集取 `min`，差集取 `max(a,-b)`，对应[二维 SDF 组合与覆盖率](../公共逻辑/二维SDF组合与覆盖率.md)的符号逻辑。三根圆柱分别沿 Z、Y、X 轴，因而从盒球交集中切出三个正交通孔。组成函数都来自解析基元，但硬 CSG 接缝附近的返回值不保证仍是到组合边界的全局精确欧氏距离，只保持适合本例步进的保守距离场结构。
+
+**2. 平移后并入六个动态球。** `ballOffset = 1.4 + sin(1.7*iTime)`，六个半径 `0.3` 的球分别平移到 `+-X`、`+-Y`、`+-Z`。它们与主体只做 `min` 并集，不返回材质 ID；因此几何能分开运动，着色端却无法按对象类型设置不同材质。
+
+**3. 标准 sphere tracing 的停止协议。** `shortestDistanceToSurface()` 对应[SDF 光线步进与几何缓冲](../公共逻辑/SDF光线步进与几何缓冲.md)：每轮调用一次 `sceneSDF()`，以 `dist` 原值推进，最多 255 轮。`dist<EPSILON` 是命中，`depth>=100` 是越过远平面，耗尽循环同样返回 100。单条命中射线最坏会在追踪中调用 255 次 `sceneSDF()`；这里不是固定小步长采样。
+
+**4. 观察空间到世界空间。** `rayDirection()` 先以 `z = resolution.y / tan(FOV/2)` 构造朝观察空间负 Z 的归一化射线；`viewMatrix()` 再用 `f=normalize(center-eye)`、`s=normalize(cross(f,up))`、`u=cross(s,f)` 组成相机基。相机只改变射线，不改变场景距离函数的世界空间约定。
+
+**5. 中心差分法线及真实调用成本。** `estimateNormal()` 在 X/Y/Z 三轴各采样正负偏移，共调用 6 次 `sceneSDF()`。主函数先为法线颜色调用一次，两个 `phongContribForLight()` 又各自重新计算一次法线，所以命中后额外调用 18 次；连同主追踪，单像素最坏是 273 次 `sceneSDF()`。每次场景查询固定评估 3 个圆柱、1 个盒和 7 个球，共 11 个基元距离。
+
+**6. 法线着色的双点光 Phong。** 环境项为 `0.5*K_a`，每盏点光计算 `max(dot(L,N),0)` 的漫反射与 `pow(max(dot(R,V),0),10)` 的高光。`K_a=K_d=(N+1)/2` 让颜色同时承担法线调试作用；两盏灯没有发射阴影射线，因此凹槽的明暗来自法线方向和光位，而不是遮挡检测。
+
+### 难点效果怎样形成
+
+- 主体辨识度来自“盒与球的交集轮廓 + 三根正交圆柱差集”，六个运动小球只是补充空间方向和动画。删除圆柱差集后，三向孔洞完全消失，但盒球交集、外侧小球、相机和 Phong 光照都仍然保留。
+- 彩色表面不是纹理或材质 ID，而是世界空间法线映射。把 `K_a/K_d` 替换为常量色后，几何和高光仍在，但不同朝向的彩色分区消失。
+- 画面没有软阴影、AO、反射或后处理。凹槽看起来有层次，主要依赖真实 CSG 轮廓、中心差分法线和两个移动点光，不能把暗部误解为阴影追踪结果。
+
+## 其他信息
+
+### 可复用技巧
+
+- 教学代码适合把 primitive、CSG、raymarch、normal、lighting、camera 分成独立函数。
+- `intersection(cube,sphere) - union(cylinders)` 是演示 CSG 差集最直观的组合。
+- 法线映射到颜色很适合 debug SDF 是否连续。
+- 小球沿坐标轴 union 到主体外侧，可以直观看到平移和 union 的效果。
+
+### 局限
+
+- 没有阴影、AO、环境和材质纹理，视觉目标是教学清晰而不是写实。
+- `sceneSDF` 只返回距离，没有材质 ID，扩展多材质要改结构。
+- CSG 交界是硬 min/max，缺少 smooth blend。
 
 ### 教学拆解建议
 
@@ -62,21 +134,6 @@ deep_status: reviewed_visual_and_code
 - 建 sceneSDF debug 面板。显示对象局部旋转、六个外侧小球平移、当前最近距离来源、法线 debug 色和硬 CSG 接缝位置。
 - 做 extension roadmap 对照。基于同一代码骨架添加材质 ID、smooth CSG、soft shadow、AO、反射和纹理，明确每一层扩展要改哪个函数边界。
 - 前端展示建议：提供 ray-step trace overlay、primitive/CSG toggles、min-max formula cards、normal-epsilon slider、camera basis viewer、Phong light controls、tutorial-reference badge 和“基础 raymarch 教程骨架非完整美术场景”提示。
-
-## 其他信息
-
-### 可复用技巧
-
-- 教学代码适合把 primitive、CSG、raymarch、normal、lighting、camera 分成独立函数。
-- `intersection(cube,sphere) - union(cylinders)` 是演示 CSG 差集最直观的组合。
-- 法线映射到颜色很适合 debug SDF 是否连续。
-- 小球沿坐标轴 union 到主体外侧，可以直观看到平移和 union 的效果。
-
-### 局限
-
-- 没有阴影、AO、环境和材质纹理，视觉目标是教学清晰而不是写实。
-- `sceneSDF` 只返回距离，没有材质 ID，扩展多材质要改结构。
-- CSG 交界是硬 min/max，缺少 smooth blend。
 
 ### 二次复查记录
 

@@ -157,16 +157,11 @@ type PreviewShader = ShadertoyShader & {
   renderpass?: ShaderPassInfo[];
 };
 type DetailTab = 'analysis' | 'related' | 'source' | 'markdown' | 'meta';
+type ShaderListOrder = 'popular' | 'learning';
 interface SourceEntry {
   label: string;
   path?: string;
   code?: string;
-}
-
-interface AnnotatedSourceManifest {
-  schema_version: 1;
-  source_root: string;
-  shaders: Array<{ id: string; folder: string; files: string[] }>;
 }
 
 interface InputStateLearningRow {
@@ -222,8 +217,6 @@ interface LearningRecord {
   key_takeaways: string[];
   prerequisites: string[];
   practice_prompts: string[];
-  visual_category?: string;
-  technique_paths: string[];
   preview_capability?: string;
   review_status: string;
   evidence?: {
@@ -265,7 +258,6 @@ const subtitlesUrl = '/curation/02-知识系统/机器索引/shader-subtitles.js
 const capabilitiesUrl = '/curation/02-知识系统/机器索引/preview-capabilities.json';
 const relatedIndexUrl = '/curation/02-知识系统/机器索引/related-index.json';
 const learningMapUrl = '/curation/02-知识系统/机器索引/shader-learning-map.json';
-const annotatedSourceManifestUrl = '/curation/01-深读源文档/中文注释源码/manifest.json';
 const userNotesUrl = '/preview/api/user-notes';
 const topicOverridesUrl = '/curation/02-知识系统/机器索引/topic-overrides.json';
 const topicOverridesStorageKey = 'shader-preview-topic-overrides';
@@ -273,6 +265,8 @@ const sidebarWidthStorageKey = 'shader-preview-sidebar-width';
 const search = document.getElementById('search') as HTMLInputElement;
 const capabilityFilter = document.getElementById('capability-filter') as HTMLSelectElement;
 const resetFilters = document.getElementById('reset-filters') as HTMLButtonElement;
+const sortPopular = document.getElementById('sort-popular') as HTMLButtonElement;
+const sortLearning = document.getElementById('sort-learning') as HTMLButtonElement;
 const shaderList = document.getElementById('shader-list') as HTMLElement;
 const shell = document.querySelector('.shell') as HTMLElement;
 const sidebarResize = document.getElementById('sidebar-resize') as HTMLElement;
@@ -300,7 +294,11 @@ const tabButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[dat
 const detailPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'));
 const sourceFileList = document.getElementById('source-file-list') as HTMLElement;
 const sourceCode = document.getElementById('source-code') as HTMLElement;
+const sourceCopy = document.getElementById('source-copy') as HTMLButtonElement;
 const sourceRawLink = document.getElementById('source-raw-link') as HTMLAnchorElement;
+const sourcePanelTitle = document.getElementById('source-panel-title') as HTMLElement;
+const sourcePseudocode = document.getElementById('source-pseudocode') as HTMLElement;
+const sourcePseudocodeContent = document.getElementById('source-pseudocode-content') as HTMLElement;
 const markdownDoc = document.getElementById('markdown-doc') as HTMLElement;
 const markdownPath = document.getElementById('markdown-path') as HTMLElement;
 const relatedList = document.getElementById('related-list') as HTMLElement;
@@ -319,17 +317,26 @@ let capabilityById = new Map<string, PreviewCapabilityRecord>();
 let relatedById = new Map<string, RelatedIndexEntry>();
 let learningById = new Map<string, LearningRecord>();
 let sequenceById = new Map<string, number>();
+let learningStageOrderById = new Map<string, number>();
+let learningChapterOrderById = new Map<string, number>();
 let topicOverrides: TopicOverrideFile = { schema_version: 1, updated_at: '', overrides: {} };
 let selectedId = '';
 let currentSourceEntries: SourceEntry[] = [];
-let annotatedSourceById = new Map<string, { folder: string; files: string[] }>();
 let currentMarkdownPath = '';
 let currentShader: PreviewShader | null = null;
 let userNotes: Record<string, string> = {};
+let shaderListOrder: ShaderListOrder = 'popular';
 let fpsFrameHandle = 0;
 let fpsLastSampleTime = 0;
 let fpsFrames = 0;
 const textCache = new Map<string, string>();
+let sourcePseudocodeRequestId = 0;
+let sourceLoadRequestId = 0;
+let sourceCopyStateId = 0;
+let sourceCopyTimer: number | undefined;
+const collapsedLearningStages = new Set<string>();
+const collapsedLearningChapters = new Set<string>();
+const codeTeachingHeadings = ['整体流程伪代码', '逻辑梳理', '关键算法'];
 const soundPlayer = new ShaderSoundPlayer({
   durationSeconds: 30,
   mediaMapping: mapMedia,
@@ -621,6 +628,7 @@ function normalizedSourceKey(value: string | undefined): string {
   return basename(value ?? '')
     .toLowerCase()
     .replace(/\.glsl$/i, '')
+    .replace(/^buf\s*([a-z0-9])$/, 'buffer$1')
     .replace(/[^a-z0-9]/g, '');
 }
 
@@ -891,12 +899,10 @@ function clusterLinksFor(entry: CatalogEntry): TechnicalClusterLink[] {
     learning?.primary_chapter_title,
     learning?.primary_stage,
     learning?.primary_stage_title,
-    learning?.visual_category,
     learning?.preview_capability,
     learning?.why_learn,
     ...(learning?.secondary_chapters ?? []),
     ...(learning?.secondary_chapter_titles ?? []),
-    ...(learning?.technique_paths ?? []),
     ...(learning?.key_takeaways ?? []),
     ...(record?.topics ?? []),
     ...(record?.shadertoy_tags ?? []),
@@ -968,10 +974,6 @@ function chapterLinksForLearning(learning: LearningRecord): ManualLink[] {
   }
 
   return uniqueLinks(links).slice(0, 4);
-}
-
-function techniqueName(path: string): string {
-  return path.split('/').pop()?.replace(/_/g, '/') ?? path;
 }
 
 function appendLearningSubheading(parent: HTMLElement, text: string): void {
@@ -1062,13 +1064,23 @@ function setupSidebarResize(): void {
   if (Number.isFinite(stored) && stored > 0) setSidebarWidth(stored);
 
   let dragging = false;
-  const stopDrag = () => {
+  let activePointerId: number | null = null;
+  const stopDrag = (event?: PointerEvent) => {
+    if (event && activePointerId !== null && event.pointerId !== activePointerId) return;
+    const pointerId = activePointerId;
+    if (pointerId !== null && sidebarResize.hasPointerCapture(pointerId)) {
+      sidebarResize.releasePointerCapture(pointerId);
+    }
+    activePointerId = null;
     dragging = false;
     sidebarResize.classList.remove('is-dragging');
     document.body.classList.remove('is-resizing-sidebar');
   };
 
   sidebarResize.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    activePointerId = event.pointerId;
     dragging = true;
     sidebarResize.classList.add('is-dragging');
     document.body.classList.add('is-resizing-sidebar');
@@ -1076,11 +1088,19 @@ function setupSidebarResize(): void {
     setSidebarWidth(event.clientX, true);
   });
   sidebarResize.addEventListener('pointermove', (event) => {
-    if (!dragging) return;
+    if (!dragging || event.pointerId !== activePointerId) return;
     setSidebarWidth(event.clientX, true);
   });
   sidebarResize.addEventListener('pointerup', stopDrag);
   sidebarResize.addEventListener('pointercancel', stopDrag);
+  sidebarResize.addEventListener('lostpointercapture', stopDrag);
+  window.addEventListener('pointerup', stopDrag, true);
+  window.addEventListener('pointercancel', stopDrag, true);
+  window.addEventListener('mouseup', () => stopDrag(), true);
+  window.addEventListener('blur', () => stopDrag());
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopDrag();
+  });
   sidebarResize.addEventListener('keydown', (event) => {
     const current = Number.parseFloat(getComputedStyle(shell).getPropertyValue('--sidebar-width')) || 640;
     if (event.key === 'ArrowLeft') {
@@ -1205,8 +1225,6 @@ function matches(entry: CatalogEntry, query: string): boolean {
     ...(learning?.key_takeaways ?? []),
     ...(learning?.prerequisites ?? []),
     ...(learning?.practice_prompts ?? []),
-    ...(learning?.technique_paths ?? []),
-    learning?.visual_category,
   ].join(' ').toLowerCase();
 
   if (haystack.includes(normalized)) return true;
@@ -1257,7 +1275,6 @@ function matchScore(entry: CatalogEntry, query: string): number {
     learning?.why_learn,
     ...(learning?.secondary_chapter_titles ?? []),
     ...(learning?.key_takeaways ?? []),
-    ...(learning?.technique_paths ?? []),
   ].join(' ').toLowerCase();
   const combined = `${name} ${summary}`;
   let score = 0;
@@ -1524,20 +1541,15 @@ function addLearningPath(parent: HTMLElement, learning: LearningRecord, entry: C
 }
 
 function addTechniqueLayers(parent: HTMLElement, learning: LearningRecord, capability: PreviewCapabilityRecord): void {
-  const runtime = learning.technique_paths
-    .filter((path) => path.includes('/运行能力/'))
-    .map(techniqueName);
-  const implementation = learning.technique_paths
-    .filter((path) => !path.includes('/运行能力/') && !path.includes('/音视频与输入/'))
-    .map(techniqueName);
-  const mediaAndInputs = learning.technique_paths
-    .filter((path) => path.includes('/音视频与输入/'))
-    .map(techniqueName);
+  const mediaPattern = /音频|鼠标|键盘|交互|纹理|Cubemap|视频|外部媒体/;
+  const mediaAndInputs = learning.secondary_chapter_titles.filter((title) => mediaPattern.test(title));
+  const implementation = [learning.primary_chapter_title, ...learning.secondary_chapter_titles]
+    .filter((title) => !mediaPattern.test(title));
 
   const layers = [
     ['核心实现', implementation.slice(0, 5)],
     ['辅助/输入', mediaAndInputs.concat(implementation.slice(5, 8)).slice(0, 5)],
-    ['运行能力', uniqueRuntimeLabels([capability.label, ...runtime]).slice(0, 5)],
+    ['运行能力', uniqueRuntimeLabels([capability.label]).slice(0, 5)],
   ];
 
   if (layers.every(([, items]) => items.length === 0)) return;
@@ -1998,32 +2010,8 @@ function addRelatedLearningPreview(parent: HTMLElement, entry: CatalogEntry): vo
   parent.appendChild(block);
 }
 
-function appendLearningDetails(parent: HTMLElement, entry: CatalogEntry): boolean {
-  const learning = learningFor(entry);
-  if (!learning) return false;
-
-  appendInlineList(parent, '学习要点', learning.key_takeaways.slice(0, 4));
-  appendInlineList(parent, '前置概念', learning.prerequisites.slice(0, 3));
-  appendInlineList(parent, '练习方向', learning.practice_prompts.slice(0, 3));
-  addLearningPath(parent, learning, entry);
-  return true;
-}
-
-function addLearningSection(parent: HTMLElement, entry: CatalogEntry): void {
-  const section = document.createElement('section');
-  section.className = 'analysis-section learning-section taxonomy-section';
-
-  const titleElement = document.createElement('h4');
-  titleElement.textContent = '教学拆解';
-  section.appendChild(titleElement);
-
-  if (!appendLearningDetails(section, entry)) return;
-  parent.appendChild(section);
-}
-
 function addCodeTeachingSection(
   parent: HTMLElement,
-  entry: CatalogEntry,
   record: KnowledgeRecord,
 ): void {
   const section = document.createElement('section');
@@ -2037,36 +2025,27 @@ function addCodeTeachingSection(
     ? record.code_explanation_sections
     : record.code_understanding ? [{ heading: '代码理解', content: record.code_understanding }] : [];
 
-  const codeExplanations = explanations.filter((explanation) => !/(学习|练习|前置|教学|改写|复用|局限)/.test(explanation.heading));
+  const explanationByHeading = new Map(explanations.map((explanation) => [explanation.heading.trim(), explanation]));
+  const standardExplanations = codeTeachingHeadings
+    .map((heading) => explanationByHeading.get(heading))
+    .filter((explanation): explanation is { heading: string; content: string } => Boolean(explanation));
+  const codeExplanations = standardExplanations.length > 0
+    ? standardExplanations
+    : explanations.filter((explanation) => !/(学习|练习|前置|教学|改写|复用|局限)/.test(explanation.heading));
   for (const explanation of codeExplanations) {
     const block = document.createElement('div');
     block.className = 'code-explanation-block';
     const heading = document.createElement('h5');
     heading.textContent = explanation.heading;
     block.appendChild(heading);
-    setText(block, explanation.content, 'code-explanation-copy');
+    const isPseudocode = explanation.heading.trim() === '整体流程伪代码';
+    setText(block, explanation.content, isPseudocode
+      ? 'code-explanation-copy code-pseudocode-copy'
+      : 'code-explanation-copy');
     section.appendChild(block);
   }
 
-  const teaching = document.createElement('div');
-  teaching.className = 'learning-block code-learning-block';
-  appendLearningSubheading(teaching, '学习重点');
-  if (appendLearningDetails(teaching, entry)) section.appendChild(teaching);
-
   parent.appendChild(section);
-}
-
-function appendInlineList(parent: HTMLElement, titleText: string, items: string[]): void {
-  if (items.length === 0) return;
-  const title = document.createElement('strong');
-  title.textContent = titleText;
-  const list = document.createElement('ul');
-  for (const item of items) {
-    const li = document.createElement('li');
-    li.textContent = item;
-    list.appendChild(li);
-  }
-  parent.append(title, list);
 }
 
 function updateAudioControls(shader: PreviewShader | null): void {
@@ -2169,9 +2148,94 @@ async function renderMarkdownDocument(record: KnowledgeRecord | undefined): Prom
   }
 }
 
+function extractPseudocode(markdown: string): string {
+  const lines = markdown.replace(/\r\n/g, '\n').split('\n');
+  const headingIndex = lines.findIndex((line) => /^###\s+整体流程伪代码\s*$/.test(line));
+  if (headingIndex < 0) return '';
+
+  const nextHeadingIndex = lines.findIndex((line, index) => index > headingIndex && /^#{1,3}\s+/.test(line));
+  const section = lines.slice(headingIndex + 1, nextHeadingIndex < 0 ? lines.length : nextHeadingIndex).join('\n').trim();
+  const fencedCode = section.match(/```[^\n]*\n([\s\S]*?)```/);
+  return (fencedCode?.[1] ?? section).trim();
+}
+
+async function renderSourcePseudocode(record: KnowledgeRecord | undefined): Promise<void> {
+  const requestId = ++sourcePseudocodeRequestId;
+  sourcePseudocode.hidden = true;
+  sourcePseudocodeContent.textContent = '';
+  if (!record) return;
+
+  try {
+    const pseudocode = extractPseudocode(await loadText(record.document_path));
+    if (requestId !== sourcePseudocodeRequestId || !pseudocode) return;
+    sourcePseudocodeContent.textContent = pseudocode;
+    sourcePseudocode.hidden = false;
+  } catch {
+    // The source tab remains usable when an optional deep-reading document cannot be loaded.
+  }
+}
+
+function resetSourceCopyButton(): void {
+  sourceCopyStateId += 1;
+  if (sourceCopyTimer !== undefined) {
+    window.clearTimeout(sourceCopyTimer);
+    sourceCopyTimer = undefined;
+  }
+  sourceCopy.textContent = '复制源码';
+  sourceCopy.disabled = true;
+}
+
+function enableSourceCopyButton(source: string): void {
+  sourceCopy.disabled = source.length === 0;
+}
+
+async function copyText(text: string): Promise<void> {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch {
+      // Some local browser contexts deny Clipboard API access; use the legacy path below.
+    }
+  }
+
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  const copied = document.execCommand('copy');
+  textarea.remove();
+  if (!copied) throw new Error('浏览器拒绝复制操作');
+}
+
+async function copyCurrentSource(): Promise<void> {
+  const code = sourceCode.textContent ?? '';
+  if (sourceCopy.disabled || code.length === 0) return;
+
+  const stateId = ++sourceCopyStateId;
+  sourceCopy.disabled = true;
+  try {
+    await copyText(code);
+    sourceCopy.textContent = '已复制';
+  } catch {
+    sourceCopy.textContent = '复制失败';
+  }
+
+  sourceCopyTimer = window.setTimeout(() => {
+    if (stateId !== sourceCopyStateId) return;
+    sourceCopy.textContent = '复制源码';
+    sourceCopy.disabled = false;
+    sourceCopyTimer = undefined;
+  }, 1600);
+}
+
 async function selectSourceEntry(index: number): Promise<void> {
   const entry = currentSourceEntries[index];
   if (!entry) return;
+  const loadRequestId = ++sourceLoadRequestId;
 
   const buttons = Array.from(sourceFileList.querySelectorAll<HTMLButtonElement>('.source-file-button'));
   buttons.forEach((button, buttonIndex) => {
@@ -2179,6 +2243,7 @@ async function selectSourceEntry(index: number): Promise<void> {
   });
 
   sourceCode.textContent = '正在加载源码...';
+  resetSourceCopyButton();
   if (entry.path) {
     sourceRawLink.hidden = false;
     sourceRawLink.href = `/${entry.path}`;
@@ -2188,8 +2253,12 @@ async function selectSourceEntry(index: number): Promise<void> {
   }
 
   try {
-    sourceCode.textContent = entry.code ?? (await loadText(entry.path ?? ''));
+    const code = entry.code ?? (await loadText(entry.path ?? ''));
+    if (loadRequestId !== sourceLoadRequestId) return;
+    sourceCode.textContent = code;
+    enableSourceCopyButton(code);
   } catch (err) {
+    if (loadRequestId !== sourceLoadRequestId) return;
     const message = err instanceof Error ? err.message : String(err);
     sourceCode.textContent = `源码加载失败: ${message}`;
   }
@@ -2197,19 +2266,32 @@ async function selectSourceEntry(index: number): Promise<void> {
 
 function renderSourceFiles(entry: CatalogEntry, shader?: PreviewShader): void {
   const record = knowledgeFor(entry);
-  const annotated = annotatedSourceById.get(entry.id);
-  currentSourceEntries = annotated?.files.map((file) => ({
-    label: file,
-    path: `curation/01-深读源文档/中文注释源码/${annotated.folder}/${file}`,
-  })) ?? [];
+  const rawSourceEntries = (shader?.renderpass ?? []).map((pass, index) => {
+    const sourceFiles = record?.source_files ?? [];
+    const path = sourceFiles.find((file) =>
+      normalizedSourceKey(file) === normalizedSourceKey(pass.name) ||
+      normalizedSourceKey(file) === normalizedSourceKey(pass.type),
+    ) ?? sourceFiles[index];
+    return {
+      label: path ? basename(path) : passName(index, pass),
+      path,
+      code: pass.code,
+    };
+  });
+  currentSourceEntries = rawSourceEntries;
+  sourceLoadRequestId += 1;
+  resetSourceCopyButton();
   sourceFileList.innerHTML = '';
   sourceRawLink.hidden = true;
   sourceRawLink.removeAttribute('href');
+  sourcePanelTitle.textContent = '原始 GLSL';
+  sourceRawLink.textContent = '打开原始文件';
+  void renderSourcePseudocode(record);
 
   if (currentSourceEntries.length === 0) {
-    sourceCode.textContent = record || shader
-      ? '这个案例暂未生成中文注释 GLSL。原始源码保留在 assets，待完成教学注释后才会显示在这里。'
-      : '这个案例还没有中文注释 GLSL。';
+    sourceCode.textContent = shader
+      ? '这个 shader 没有可读取的原始 GLSL。'
+      : '正在加载原始 GLSL...';
     return;
   }
 
@@ -2251,7 +2333,7 @@ function renderAnalysis(entry: CatalogEntry): void {
 
   addSection(analysis, '简介', record.rewritten_summary);
   addSection(analysis, '视觉理解', record.visual_summary);
-  addCodeTeachingSection(analysis, entry, record);
+  addCodeTeachingSection(analysis, record);
   addListSection(analysis, '可复用技巧', record.reusable_tips);
   addListSection(analysis, '局限', record.limitations);
   addUserNoteEditor(analysis, entry);
@@ -2277,6 +2359,18 @@ function renderRelated(entry: CatalogEntry): void {
     const targetCapability = target ? capabilityFor(target) : undefined;
     const section = document.createElement('section');
     section.className = 'related-item';
+
+    if (target) {
+      const thumbnail = document.createElement('img');
+      thumbnail.className = 'related-thumbnail';
+      thumbnail.src = thumbnailUrl(target);
+      thumbnail.alt = '';
+      thumbnail.loading = 'lazy';
+      section.appendChild(thumbnail);
+    }
+
+    const content = document.createElement('div');
+    content.className = 'related-item-content';
 
     const header = document.createElement('div');
     header.className = 'related-item-header';
@@ -2310,39 +2404,10 @@ function renderRelated(entry: CatalogEntry): void {
       targetCapability?.label,
     ].filter(Boolean).join(' · ');
 
-    const url = document.createElement('a');
-    url.className = 'related-url';
-    url.href = item.source_url;
-    url.target = '_blank';
-    url.rel = 'noreferrer';
-    url.textContent = item.source_url;
-
-    const actions = document.createElement('div');
-    actions.className = 'related-actions';
-    const openShader = document.createElement('a');
-    openShader.href = item.source_url;
-    openShader.target = '_blank';
-    openShader.rel = 'noreferrer';
-    openShader.textContent = '打开 Shadertoy';
-    actions.appendChild(openShader);
-
-    if (target) {
-      const openDoc = document.createElement('button');
-      openDoc.type = 'button';
-      openDoc.className = 'text-action';
-      openDoc.textContent = '查看深读';
-      openDoc.addEventListener('click', () => {
-        void loadShader(target, true).then(() => {
-          selectDetailTab('markdown');
-          void renderMarkdownDocument(knowledgeById.get(target.id));
-        });
-      });
-      actions.appendChild(openDoc);
-    }
-
     const terms = compactMatchedTerms(item.matched_terms);
-    section.append(header, subtitle, meta, url, actions);
-    if (terms.length > 0) addPills(section, terms, 'pill term-pill');
+    content.append(header, subtitle, meta);
+    if (terms.length > 0) addPills(content, terms, 'pill term-pill');
+    section.appendChild(content);
     relatedList.appendChild(section);
   }
 }
@@ -2387,10 +2452,7 @@ function renderDescription(entry: CatalogEntry, meta?: MetaFile): void {
   description.appendChild(local);
 }
 
-function renderShaderList(): void {
-  shaderList.innerHTML = '';
-
-  for (const entry of filtered) {
+function createShaderCard(entry: CatalogEntry): HTMLElement {
     const capability = capabilityFor(entry);
     const item = document.createElement('article');
     item.className = `shader-item${entry.id === selectedId ? ' is-active' : ''}`;
@@ -2429,7 +2491,159 @@ function renderShaderList(): void {
     });
 
     item.append(button);
-    shaderList.appendChild(item);
+    return item;
+}
+
+interface LearningListChapter {
+  id: string;
+  title: string;
+  entries: CatalogEntry[];
+  firstSequence: number;
+}
+
+interface LearningListStage {
+  id: string;
+  title: string;
+  chapters: Map<string, LearningListChapter>;
+  firstSequence: number;
+}
+
+function renderLearningMapList(): void {
+  const stages = new Map<string, LearningListStage>();
+
+  for (const entry of filtered) {
+    const learning = learningFor(entry);
+    const stageId = learning?.primary_stage ?? 'other';
+    const stageTitle = learning?.primary_stage_title ?? '其他学习内容';
+    const chapterId = learning?.primary_chapter ?? 'other';
+    const chapterTitle = learning?.primary_chapter_title ?? '其他';
+    const sequence = shaderSequenceFor(entry);
+    let stage = stages.get(stageId);
+
+    if (!stage) {
+      stage = {
+        id: stageId,
+        title: stageTitle,
+        chapters: new Map(),
+        firstSequence: sequence,
+      };
+      stages.set(stageId, stage);
+    }
+
+    stage.firstSequence = Math.min(stage.firstSequence, sequence);
+    let chapter = stage.chapters.get(chapterId);
+    if (!chapter) {
+      chapter = {
+        id: chapterId,
+        title: chapterTitle,
+        entries: [],
+        firstSequence: sequence,
+      };
+      stage.chapters.set(chapterId, chapter);
+    }
+
+    chapter.firstSequence = Math.min(chapter.firstSequence, sequence);
+    chapter.entries.push(entry);
+  }
+
+  for (const stage of [...stages.values()].sort((a, b) => {
+    const orderDelta = (learningStageOrderById.get(a.id) ?? Number.MAX_SAFE_INTEGER)
+      - (learningStageOrderById.get(b.id) ?? Number.MAX_SAFE_INTEGER);
+    return orderDelta || a.firstSequence - b.firstSequence;
+  })) {
+    const stageSection = document.createElement('section');
+    stageSection.className = 'learning-map-stage';
+    stageSection.setAttribute('aria-label', stage.title);
+
+    const stageHeading = document.createElement('h3');
+    stageHeading.className = 'learning-map-stage-title';
+    const stageToggle = document.createElement('button');
+    stageToggle.type = 'button';
+    stageToggle.className = 'learning-map-stage-toggle';
+    const stageName = document.createElement('span');
+    stageName.textContent = stage.title;
+    const stageCount = document.createElement('span');
+    stageCount.className = 'learning-map-group-count';
+    stageCount.textContent = String([...stage.chapters.values()].reduce((count, chapter) => count + chapter.entries.length, 0));
+    const stageIndicator = document.createElement('span');
+    stageIndicator.className = 'learning-map-toggle-indicator';
+    stageToggle.append(stageName, stageCount, stageIndicator);
+    stageHeading.appendChild(stageToggle);
+    stageSection.appendChild(stageHeading);
+
+    const stageContent = document.createElement('div');
+    stageContent.className = 'learning-map-stage-content';
+    const stageCollapsed = collapsedLearningStages.has(stage.id);
+    stageContent.hidden = stageCollapsed;
+    stageToggle.setAttribute('aria-expanded', String(!stageCollapsed));
+    stageIndicator.textContent = stageCollapsed ? '+' : '-';
+    stageToggle.addEventListener('click', () => {
+      const collapsed = !collapsedLearningStages.has(stage.id);
+      stageContent.hidden = collapsed;
+      stageToggle.setAttribute('aria-expanded', String(!collapsed));
+      stageIndicator.textContent = collapsed ? '+' : '-';
+      if (collapsed) collapsedLearningStages.add(stage.id);
+      else collapsedLearningStages.delete(stage.id);
+    });
+
+    for (const chapter of [...stage.chapters.values()].sort((a, b) => {
+      const orderDelta = (learningChapterOrderById.get(a.id) ?? Number.MAX_SAFE_INTEGER)
+        - (learningChapterOrderById.get(b.id) ?? Number.MAX_SAFE_INTEGER);
+      return orderDelta || a.firstSequence - b.firstSequence;
+    })) {
+      const chapterSection = document.createElement('section');
+      chapterSection.className = 'learning-map-chapter';
+
+      const chapterHeading = document.createElement('div');
+      chapterHeading.className = 'learning-map-chapter-title';
+      const chapterName = document.createElement('h4');
+      const chapterToggle = document.createElement('button');
+      chapterToggle.type = 'button';
+      chapterToggle.className = 'learning-map-chapter-toggle';
+      const chapterLabel = document.createElement('span');
+      chapterLabel.textContent = chapter.title;
+      const chapterCount = document.createElement('span');
+      chapterCount.className = 'learning-map-group-count';
+      chapterCount.textContent = `${chapter.entries.length}`;
+      const chapterIndicator = document.createElement('span');
+      chapterIndicator.className = 'learning-map-toggle-indicator';
+      chapterToggle.append(chapterLabel, chapterCount, chapterIndicator);
+      chapterName.appendChild(chapterToggle);
+      chapterHeading.appendChild(chapterName);
+
+      const cards = document.createElement('div');
+      cards.className = 'learning-map-card-grid';
+      const chapterKey = `${stage.id}:${chapter.id}`;
+      const chapterCollapsed = collapsedLearningChapters.has(chapterKey);
+      cards.hidden = chapterCollapsed;
+      chapterToggle.setAttribute('aria-expanded', String(!chapterCollapsed));
+      chapterIndicator.textContent = chapterCollapsed ? '+' : '-';
+      chapterToggle.addEventListener('click', () => {
+        const collapsed = !collapsedLearningChapters.has(chapterKey);
+        cards.hidden = collapsed;
+        chapterToggle.setAttribute('aria-expanded', String(!collapsed));
+        chapterIndicator.textContent = collapsed ? '+' : '-';
+        if (collapsed) collapsedLearningChapters.add(chapterKey);
+        else collapsedLearningChapters.delete(chapterKey);
+      });
+      for (const chapterEntry of chapter.entries) cards.appendChild(createShaderCard(chapterEntry));
+      chapterSection.append(chapterHeading, cards);
+      stageContent.appendChild(chapterSection);
+    }
+
+    stageSection.appendChild(stageContent);
+    shaderList.appendChild(stageSection);
+  }
+}
+
+function renderShaderList(): void {
+  shaderList.innerHTML = '';
+  shaderList.classList.toggle('is-learning-layout', shaderListOrder === 'learning');
+
+  if (shaderListOrder === 'learning') {
+    renderLearningMapList();
+  } else {
+    for (const entry of filtered) shaderList.appendChild(createShaderCard(entry));
   }
 
   if (filtered.length === 0) {
@@ -2543,10 +2757,28 @@ function updateFilter(): void {
     capabilityMatches(entry) &&
     matches(entry, query)
   );
-  if (query.trim()) {
+  if (shaderListOrder === 'learning') {
+    filtered.sort((a, b) => {
+      const sequenceDelta = shaderSequenceFor(a) - shaderSequenceFor(b);
+      return sequenceDelta || b.likes - a.likes;
+    });
+  } else if (query.trim()) {
     filtered.sort((a, b) => matchScore(b, query) - matchScore(a, query) || b.likes - a.likes);
+  } else {
+    filtered.sort((a, b) => b.likes - a.likes);
   }
   renderShaderList();
+}
+
+function setShaderListOrder(order: ShaderListOrder): void {
+  shaderListOrder = order;
+  const learningActive = order === 'learning';
+  sortPopular.classList.toggle('is-active', !learningActive);
+  sortPopular.setAttribute('aria-pressed', String(!learningActive));
+  sortLearning.classList.toggle('is-active', learningActive);
+  sortLearning.setAttribute('aria-pressed', String(learningActive));
+  updateFilter();
+  if (learningActive) shaderList.scrollTop = 0;
 }
 
 function resetAllFilters(): void {
@@ -2566,7 +2798,6 @@ async function main(): Promise<void> {
     capabilities,
     relatedIndex,
     learningMap,
-    annotatedSourceManifest,
     loadedTopicOverrides,
   ] = await Promise.all([
     loadJson<CatalogFile>(`${dataRoot}/index.json`),
@@ -2605,11 +2836,6 @@ async function main(): Promise<void> {
       records: [],
       stages: [],
     })),
-    loadJson<AnnotatedSourceManifest>(annotatedSourceManifestUrl).catch(() => ({
-      schema_version: 1,
-      source_root: '',
-      shaders: [],
-    })),
     loadTopicOverrides(),
   ]);
 
@@ -2624,13 +2850,13 @@ async function main(): Promise<void> {
   capabilityById = new Map(capabilities.capabilities.map((record): [string, PreviewCapabilityRecord] => [record.id, record]));
   relatedById = new Map(relatedIndex.entries.map((record): [string, RelatedIndexEntry] => [record.id, record]));
   learningById = new Map(learningMap.records.map((record): [string, LearningRecord] => [record.id, record]));
-  annotatedSourceById = new Map(annotatedSourceManifest.shaders.map((entry) => [entry.id, {
-    folder: entry.folder,
-    files: entry.files,
-  }]));
   sequenceById = new Map(learningMap.records.map((record): [string, number] => [record.id, record.sequence]));
+  learningStageOrderById = new Map(learningMap.stages.map((stage, index): [string, number] => [stage.id, index]));
+  learningChapterOrderById = new Map(learningMap.stages.flatMap((stage, stageIndex) =>
+    stage.chapters.map((chapter, chapterIndex): [string, number] => [chapter.id, stageIndex * 100 + chapterIndex]),
+  ));
   setupFilterOptions(capabilities);
-  summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读 | ${annotatedSourceById.size} 份注释源码 | ${learningMap.reviewed_count}/${learningMap.total} 条学习分类 | ${countsText(capabilities.counts)}`;
+  summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读 | ${learningMap.reviewed_count}/${learningMap.total} 条学习分类 | ${countsText(capabilities.counts)}`;
   renderShaderList();
 
   search.addEventListener('input', () => {
@@ -2641,6 +2867,15 @@ async function main(): Promise<void> {
   });
   resetFilters.addEventListener('click', () => {
     resetAllFilters();
+  });
+  sortPopular.addEventListener('click', () => {
+    setShaderListOrder('popular');
+  });
+  sortLearning.addEventListener('click', () => {
+    setShaderListOrder('learning');
+  });
+  sourceCopy.addEventListener('click', () => {
+    void copyCurrentSource();
   });
   audioPlay.addEventListener('click', () => {
     void playCurrentSound();

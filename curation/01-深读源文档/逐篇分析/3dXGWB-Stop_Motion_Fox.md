@@ -25,45 +25,98 @@ Stop Motion Fox 是一个低多边形狐狸站在雪地山谷里的风格化 3D 
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-代码结构为 Common + Buffer A + Buffer B + Image，复杂度 high。Common 内嵌狐狸网格的顶点和三角面索引；Buffer A 把动画后的顶点烘到一张 64x64 texture；Buffer B 做主要 ray tracing，追踪狐狸三角网格和三角地形；Image 从 Buffer B 取颜色/深度做景深、调色、暗角和胶片噪声。
+```text
+引用 公共逻辑::射线到局部二维基的解析求交
+Common: 压缩顶点数量 = 290, 压缩三角面数量 = 576
+函数 f缓冲区A(像素坐标):
+    面编号 = (像素坐标.y / 3) * 64 + 像素坐标.x; 面内顶点 = 像素坐标.y % 3
+    如果 面编号 >= 576: 丢弃
+    [1] 顶点索引 = f解码九位索引(压缩三角面[面编号], 面内顶点)
+    原始顶点 = f解码十位坐标(压缩顶点[顶点索引])
+    [2] 量化时间 = f向下取整((时间 + 13) * 8) / 8
+    动画顶点 = f身体分区动画(原始顶点, 量化时间)
+    输出缓存A = (动画顶点, 1)
+函数 f网格求交(射线, 最大距离):
+    如果 f包围盒求交(射线, 狐狸包围盒) 为假: 返回 未命中
+    [3] 对 面编号 = 0..575: 从 缓存A f读取三顶点并 f三角形求交; 保留最小正距离
+    返回 (距离, 面法线, 重心坐标, 面编号)
+函数 f地形求交(射线):
+    初始化当前格、当前三角形、下一横纵边界距离
+    [4] 对 穿越步 = 0..449: 测试当前三角平面; 命中则返回; 否则跨对角线或格边并只读取一个新高度
+    如果 射线向上越过高度上界 或 穿越距离 > 200: 停止循环
+    返回 未命中哨兵
+函数 f缓冲区B(像素坐标):
+    [5] 相机射线 = f轨道相机射线(像素坐标, 时间); 最近距离 = 极大值
+    网格命中 = f网格求交(相机射线, 最近距离)
+    地形命中 = f地形求交(f缩放射线空间(相机射线, 0.5))
+    如果 地形距离 < 网格距离: 当前命中 = 地形命中; 否则 当前命中 = 网格命中
+    材质 = f按面编号与法线着色(当前命中, 外部纹理0)
+    [6] 如果 受光且靠近狐狸: 用 f网格阴影求交(命中点 + 0.001 * 法线, 光照方向) 修正直射光
+    输出缓存B = (f环境直射雾合成(材质, 法线, 距离), 最近距离)
+函数 f图像输出(像素坐标):
+    累积 = 0
+    [7] 对 偏移.y = -4..4, 偏移.x = -4..4: 读取 缓存B颜色深度; 按弥散圆半径接纳并加权
+    景深颜色 = 累积颜色 / 累积权重
+    [8] 最终颜色 = f调色对比暗角(景深颜色) * f读取二十四帧噪声(外部纹理1)
+    输出颜色 = (最终颜色, 1)
+```
 
-主要技术归类为：encoded mesh in shader、procedural vertex animation、buffer-baked geometry texture、brute-force triangle intersection、triangulated heightfield traversal、stylized low-poly shading、depth of field postprocess、rights-sensitive asset reuse。
+### 逻辑梳理
 
-- GLSL 行数：679
-- GLSL 字节数：25147
-- 主要函数名：`animate`, `getVertex`, `triIntersect`, `intersectMesh`, `intersectShadowMesh`, `height`, `intersectTerrain`, `setCamera`, `mainImage`
+1. Common 不是渲染 Pass，而是向 Buffer A、Buffer B 共同提供 290 个压缩顶点、576 个压缩三角面和解码函数。
+2. Buffer A 把每个面拆成三个纹素位置，解码原始顶点后用 8 fps 量化时间驱动胸腔、尾巴和头部形变，再把 1728 个按面重复的动画顶点写入 64×64 缓存；声明的外部通道 0 实际读取 0 次。
+3. Buffer B 从当前帧 Buffer A 的通道 1 精确读取三角顶点，先做狐狸包围盒裁剪，再暴力测试 576 个面并保留最近正距离。
+4. 同一条相机射线还进入三角化高度场穿越器；它沿 XZ 网格逐三角前进，每次只补一个新高度，找到当前穿越区间内的三角平面交点后停止。
+5. 狐狸和放大两倍后的地形用世界射线距离比较，较近者提供面法线、材质编号和最终深度；这条显式深度比较把两套非 SDF 几何接在一起。
+6. 狐狸按面编号分白、棕、深色块，地形按法线、格编号哈希和外部纹理形成雪地斑驳；天空、方向光、背光、Fresnel、雾和只检测狐狸的硬阴影构成 Buffer B 的 RGB。
+7. Buffer B 把最近距离写入 alpha。Image Pass 固定读取 9×9 的 81 个颜色/深度样本，根据每个样本相对焦距 `1.5` 的弥散圆筛选并加权，得到近似景深。
+8. Image 最后做分通道幂调色、暗角、S 曲线对比和按 24 fps 跳变的外部噪声调制；整条管线没有上一帧反馈。
 
-- bufferReads: 1
-- textureSamples: 4
-- loops: 7
-- noiseMentions: 1
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+### 关键算法
 
-Pass 结构如下：
+**1. 压缩网格怎样进入顶点缓存。** Common 的每个 `uint` 顶点用三个 10 位字段保存 XYZ：`(d,d>>10,d>>20)&1023`，除以 `1023` 后再加固定模型偏移；每个面用三个 9 位字段保存顶点索引：`(face>>(9·vertexID))&511`。Buffer A 的二维地址把 `x` 当面列、每三行当三个面内顶点，因此 576 个面写出 `576×3=1728` 个记录，而不是只写 290 个共享顶点。这样 Buffer B 可按面连续取三点，代价是共享顶点被重复动画和存储。`shader.json` 给 Buffer A 声明了外部纹理通道 0，但源码没有任何采样。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 1:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png<br>0:buffer /media/previz/buffer01.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 0:texture /media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png | 0:4dXGR8 |
-| Buffer B | buffer | `buffer_b.glsl` | 0:texture /media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png<br>1:buffer /media/previz/buffer00.png | 0:XsXGR8 |
-| Common | common | `common.glsl` | - | - |
+**2. 8 fps 时间量化与局部分区动画。** `animate()` 先执行 `floor((iTime+13)·8)/8`，所有正弦都在这条阶梯时间上求值。胸腔以距 `(0,0.05,0.23)` 的平滑权重做径向缩放；`z<-0.18` 的尾部绕 XZ 平面枢轴摆动；`z>0.16` 的头部先绕 XZ、再绕 YZ 枢轴转动。Buffer A 对 1728 个有效纹素各调用一次动画。删除时间量化而保留形变公式，姿势轨迹不变，但逐帧停顿会变成连续平滑动画。
 
-核心链路：
+**3. 双面三角解析求交与最近面选择。** 本例把[射线到局部二维基的解析求交](../公共逻辑/射线到局部二维基的解析求交.md)具体化为三角形边基和重心范围测试。`triIntersect()` 令 `e1=v1-v0`、`e2=v2-v0`、`n=e1×e2`、`q=(ro-v0)×rd`，再用 `1/(rd·n)` 求 `t,u,v`。条件 `u>=0、v>=0、u+v<=1` 把平面交点限制在三角形内；调用者再要求 `t>0` 并以 `t<tmin` 保留最近面。公式不剔除背面，但也没有 `abs(rd·n)>epsilon` 的近平行保护。主射线包围盒命中时最多调用 576 次三角求交和 1728 次 `texelFetch`；局部硬阴影最坏再调用 576 次、读取 1728 个顶点，但遇到第一个正交点就提前停止。
 
-- Common 定义 `numVertices=290` 和 `numFaces=576`，用 packed uint 数组存狐狸模型顶点与 face index。
-- Buffer A 的 `animate` 先把时间量化为 8 fps：`floor(time*8.0)/8.0`，这是 stop-motion 感的来源。
-- `animate` 分别对胸腔呼吸、尾巴摆动和头部点头/转动做局部形变，然后把每个三角形三个顶点写入 64x64 buffer。
-- Buffer B 的 `getVertex(faceID, vertexID)` 从 Buffer A 取动画后的顶点，`intersectMesh` 先用包围盒裁剪，再 brute force 遍历 576 个三角形。
-- `triIntersect` 使用 iq intersectors 中的三角形射线求交，返回距离和 barycentric 坐标。
-- 地形来自 Fizzer 的 triangulated heightfield tracer：`intersectTerrain` 不是高度场 raymarch，而是按三角网格逐格穿越，每步只采样新的高度顶点。
-- Buffer B 同时比较狐狸网格和雪地地形命中，给狐狸按三角面 id 分 brown/white/dark 材质，给地形按法线和 hash 做雪地斑驳。
-- 光照包含蓝色天空环境、暖色太阳、背面 bounce、fresnel 和雾；狐狸投影通过 `intersectShadowMesh` 做硬阴影。
-- Buffer B 输出 `vec4(color, depth)`，Image pass 用 alpha/depth 算 circle of confusion，做 9x9 近似 DOF gather，再进行调色、暗角和 24fps 噪声。
+**4. 三角化高度场的区间穿越。** `intersectTerrain()` 把每个整数 XZ 网格拆成两个三角形，维护当前三点 `ta/tb/tc`、射线到下一 X/Z 格边的参数 `c`，以及到单元对角线的参数 `dt`。只在当前区间 `(t0,t1)` 内接受三角平面根 `hh`，否则跨对角线或格边、旋转旧顶点并读取一个新高度。初始读取 3 次高度，最多 450 轮再各读 1 次，所以上限是 453 次 `height()`；命中、向上越过 `maxh`、`t0>200` 或循环耗尽时结束。它是离散三角网格遍历，不是用高度差推进的 sphere tracing。
+
+**5. 两套几何的坐标缩放与深度合并。** 相机由 `setCamera()` 生成世界射线，默认 `AA=1`，每像素一条主射线。狐狸在 `intersectMesh()` 内把射线起点的 z 加 `0.5` 来对齐模型局部空间；地形调用 `intersectTerrain(ro*0.5,rd)/0.5`，等价于把地形整体放大两倍，再用 `length(pos-ro)` 转回世界距离。网格先写 `tmin`，地形只有更近才覆盖，因此深度顺序是正确的。边界是地形未命中时返回 `vec3(10000)`，调用处没有检查 `tid==-1`，只比较巨大距离与初值 `1e10`；脱离预设相机后应增加显式未命中判断。
+
+**6. 面编号材质、方向光与局部阴影。** 狐狸先按 `ttri<126`、`ttri>419` 和中间区间选择三组低多边形颜色，再乘重心坐标纹理、面编号哈希和固定缩放；法线直接取面叉积，保持硬折面。地形材质由法线朝上程度、格编号哈希和位置纹理组成。光照把蓝色环境、暖色方向光、背面反弹和视角 Fresnel 相加。阴影只在直射光有效且命中点靠近狐狸时调用 `intersectShadowMesh()`，只测试狐狸，不测试地形，也没有软阴影采样。
+
+**7. 深度驱动的 9×9 gather 景深。** Buffer B 输出 `vec4(color,tmin)`，Image 对 81 个偏移先全部采样，再为每个样本计算 `coc=0.05+6·abs(depth-1.5)/depth`。只有 `|offset|²<coc²` 才累加，权重是 `1/coc²`；焦平面附近通常只接纳中心样本，离焦样本接纳更大的圆形邻域。采样步长固定为 `1/(800,450)` 而不是当前分辨率，且景深只是屏幕空间 gather，不会补出被前景遮住的真实背景，也不是几何边缘抗锯齿。
+
+**8. 调色与资源边界。** 景深后依次执行分通道 `pow(0.8,0.95,1)`、中心暗角、`x²(3-2x)` 对比曲线，再用 `floor(iTime·24)` 改变噪声纹理坐标。Image 每像素固定读取 Buffer B 81 次、外部噪声 1 次，共 82 次纹理采样；Buffer B 的材质纹理最多再采样两次。本地目录没有两张外部纹理实体，只能从 `shader.json` 确认其通道、mipmap/repeat 等采样协议，不能从本地证据断言具体图案。
+
+### 难点效果怎样形成
+
+- 停格感由“阶梯时间 + 局部枢轴形变”形成，不是播放离散骨骼帧。去掉 `floor(time*8)/8` 后狐狸仍呼吸、摆尾和点头，但动作变为连续平滑，作品最显著的 stop-motion 节奏消失。
+- 低模狐狸由压缩网格、Buffer A 动画顶点缓存、双面三角求交、硬面法线和面编号色块共同形成。绕过 Buffer A、让 Buffer B 直接解码 Common 静态顶点后，几何和材质仍在，但所有身体动画消失。
+- 雪地山谷不是 SDF，也不是固定步长高度场。删除地形的“只在 `(t0,t1)` 接受平面根”约束后，射线可能选到当前网格之外的三角平面延长线，地形遮挡顺序立即错误。
+- 狐狸与地形的组合依赖最小世界距离。去掉 `t<tmin` 让后计算的地形无条件覆盖后，狐狸即使在地形前方也会消失；反过来无条件保留网格则会让被山坡遮住的狐狸穿透显示。
+- 景深依赖 Buffer B alpha 中的真实距离。把 alpha 固定为 1 后，主渲染颜色、光照和雾仍存在，但所有像素按同一个离焦半径聚合，焦点层次消失。完全删除 9×9 gather 后，停格、低模和雪景仍保留，只剩清晰的单样本画面。
+- 默认 `AA=1`，Buffer B 没有子像素抗锯齿；Image 的景深可软化部分边缘，却不能替代覆盖率采样。把宏改为 2 会产生 4 条主射线、颜色平均并取最小深度，成本近似按四倍增长。
+
+## 其他信息
+
+### 可复用技巧
+
+- 小型模型可以编码进 Common，用 buffer pass 把动画后的顶点烘成 texture，再供主渲染 pass 查询。
+- 对低面数 mesh，暴力三角形求交配合包围盒裁剪在 shader 中可行。
+- 将时间量化到 8fps 是制造 stop-motion 手感的直接方法。
+- 主渲染 pass 输出深度到 alpha，后处理 pass 可独立做景深和风格调色。
+- 地形单三角穿越算法适合雪地/山谷这类单值高度场，比固定步进更稳定。
+
+### 局限
+
+- 源码包含 CC BY-NC-SA 声明，并使用外部狐狸模型和外部地形算法；知识库中应作为本地学习和来源明确的技术分析，不当作无约束训练/复用素材。
+- 狐狸网格只有 576 个三角面，靠风格化低模成立，不适合直接扩展到高精模型。
+- `intersectMesh` 是 brute force，面数增加后成本会快速上升。
+- 景深 gather 用固定屏幕步长，分辨率变化时视觉强度可能需要重新调。
 
 ### 教学拆解建议
 
@@ -101,23 +154,6 @@ Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + �
 - 建 triangle tracing 调试。显示包围盒命中、face id、三角顶点、barycentric 坐标、法线、距离、暴力遍历成本和 shadow mesh 命中。
 - 做地形与后期拆层。分别显示 triangulated heightfield traversal、雪地材质、狐狸 face-id 材质、Buffer B 输出 depth、DOF circle of confusion、9x9 gather、胶片噪声和调色。
 - 前端展示建议：提供 encoded-mesh database viewer、animated-vertex texture inspector、ray-triangle stepper、terrain traversal debug、DOF/depth postprocess panel、asset/source license badge 和“非 SDF 低模 mesh 管线”提示。
-
-## 其他信息
-
-### 可复用技巧
-
-- 小型模型可以编码进 Common，用 buffer pass 把动画后的顶点烘成 texture，再供主渲染 pass 查询。
-- 对低面数 mesh，暴力三角形求交配合包围盒裁剪在 shader 中可行。
-- 将时间量化到 8fps 是制造 stop-motion 手感的直接方法。
-- 主渲染 pass 输出深度到 alpha，后处理 pass 可独立做景深和风格调色。
-- 地形单三角穿越算法适合雪地/山谷这类单值高度场，比固定步进更稳定。
-
-### 局限
-
-- 源码包含 CC BY-NC-SA 声明，并使用外部狐狸模型和外部地形算法；知识库中应作为本地学习和来源明确的技术分析，不当作无约束训练/复用素材。
-- 狐狸网格只有 576 个三角面，靠风格化低模成立，不适合直接扩展到高精模型。
-- `intersectMesh` 是 brute force，面数增加后成本会快速上升。
-- 景深 gather 用固定屏幕步长，分辨率变化时视觉强度可能需要重新调。
 
 ### 二次复查记录
 

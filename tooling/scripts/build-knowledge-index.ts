@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 
 interface PassInfo {
@@ -48,6 +48,8 @@ interface CodeExplanationSection {
   heading: string;
   content: string;
 }
+
+const codeTeachingHeadings = ['整体流程伪代码', '逻辑梳理', '关键算法'];
 
 type PreviewCapabilityStatus =
   | 'complete'
@@ -199,7 +201,6 @@ const catalogFile = resolve(repoRoot, getArgValue('--catalog') ?? 'assets/love-t
 const mediaMapFile = resolve(dirname(catalogFile), 'media-map.json');
 const knowledgeDir = resolve(repoRoot, getArgValue('--knowledge-dir') ?? 'curation/02-知识系统');
 const generatedDir = join(knowledgeDir, '机器索引');
-const topicsDir = join(knowledgeDir, '主题页');
 const topicOverridesFile = resolve(repoRoot, getArgValue('--topic-overrides') ?? join(generatedDir, 'topic-overrides.json'));
 
 const topicRules: TopicRule[] = [
@@ -386,31 +387,6 @@ const topicRules: TopicRule[] = [
   },
 ];
 
-const topicPageFileById: Record<string, string> = {
-  'shader-fundamentals': 'Shader基础与坐标系统.md',
-  'raymarching-sdf': '光线步进与SDF.md',
-  'procedural-noise': '程序噪声与fBM.md',
-  'fractal-folding': '分形与空间折叠.md',
-  'volumetric-clouds': '体积云与大气.md',
-  'water-terrain-nature': '水体地形与自然.md',
-  'lighting-materials': '光照与材质.md',
-  'path-tracing': '路径追踪与光线追踪.md',
-  postprocessing: '后处理与图像滤镜.md',
-  'multi-pass-feedback': '多Pass与反馈.md',
-  'simulation-fluid': '模拟与流体状态.md',
-  'patterns-geometry': '图案几何与平铺.md',
-  'space-energy': '太空火焰与能量.md',
-  'audio-sound': '音频与声音.md',
-  'interaction-game-ui': '交互游戏与UI.md',
-  'texture-media': '纹理与媒体采样.md',
-  'optimization-code-golf': '优化与短代码.md',
-  'visual-composition': '视觉构图与风格.md',
-};
-
-function topicPageFileName(topicId: string): string {
-  return topicPageFileById[topicId] ?? `${topicId}.md`;
-}
-
 const topicOrder = new Map(topicRules.map((rule, index) => [rule.id, index]));
 const stopWords = new Set([
   'the',
@@ -444,6 +420,18 @@ function cleanText(value: string): string {
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
     .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function cleanPseudocode(value: string): string {
+  return value
+    .replace(/\r/g, '')
+    .replace(/^```[^\n]*\n?/gm, '')
+    .replace(/^```\s*$/gm, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
     .trim();
 }
 
@@ -513,12 +501,25 @@ function parseSubsections(markdown: string, parentHeading: string): CodeExplanat
   }
 
   return sections
-    .map((section) => ({ heading: section.heading, content: cleanText(section.lines.join('\n')) }))
+    .map((section) => ({
+      heading: section.heading,
+      content: section.heading === '整体流程伪代码'
+        ? cleanPseudocode(section.lines.join('\n'))
+        : cleanText(section.lines.join('\n')),
+    }))
     .filter((section) => section.content.length > 0);
 }
 
 function subsectionValue(sections: CodeExplanationSection[], heading: string): string {
   return sections.find((section) => section.heading === heading)?.content ?? '';
+}
+
+function preferredCodeExplanationSections(sections: CodeExplanationSection[]): CodeExplanationSection[] {
+  const byHeading = new Map(sections.map((section) => [section.heading.trim(), section]));
+  const preferred = codeTeachingHeadings
+    .map((heading) => byHeading.get(heading))
+    .filter((section): section is CodeExplanationSection => Boolean(section));
+  return preferred.length > 0 ? preferred : sections;
 }
 
 function parseList(section: string): string[] {
@@ -974,7 +975,7 @@ async function buildRecord(file: string, sequence: number, mediaMap: MediaMap): 
   const sourceUrl = header.source_url ?? localMeta?.url ?? `https://www.shadertoy.com/view/${id}`;
   const renderSample = normalizeRepoPath(header.render_sample ?? '');
   const deepStatus = header.deep_status ?? 'unknown';
-  const codeExplanationSections = parseSubsections(markdown, '代码理解与教学拆解');
+  const codeExplanationSections = preferredCodeExplanationSections(parseSubsections(markdown, '代码理解与教学拆解'));
   const otherInformationSections = parseSubsections(markdown, '其他信息');
   const visualSummary = firstNonEmpty(sections['视觉理解'], sections['视觉判断']);
   const codeUnderstanding = firstNonEmpty(sections['代码理解与教学拆解'], sections['代码理解']);
@@ -1249,125 +1250,7 @@ async function buildPreviewCapabilities(
   };
 }
 
-function deepDocLink(label: string, file: string, from: 'knowledge-root' | 'topic-page'): string {
-  const pathFromCuration = file.replace(/\\/g, '/').replace(/^curation\//, '');
-  const prefix = from === 'topic-page' ? '../../' : '../';
-  return `[${label}](${prefix}${pathFromCuration})`;
-}
-
-function renderRecordTable(records: KnowledgeRecord[], limit: number): string {
-  const rows = records.slice(0, limit).map((record) => {
-    const likes = record.likes === null ? '' : String(record.likes);
-    const summary = truncate(record.rewritten_summary || record.visual_summary, 130).replace(/\|/g, '/');
-    return `| ${record.name.replace(/\|/g, '/')} | ${record.zh_subtitle.replace(/\|/g, '/')} | \`${record.id}\` | ${record.author.replace(/\|/g, '/')} | ${likes} | ${deepDocLink('doc', record.document_path, 'knowledge-root')} | ${summary} |`;
-  });
-  return ['| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 学习价值 |', '|---|---|---|---|---:|---|---|', ...rows].join('\n');
-}
-
-function stageRecords(records: KnowledgeRecord[], topicIds: string[], limit: number): KnowledgeRecord[] {
-  return records
-    .filter((record) => topicIds.some((topic) => record.topics.includes(topic)))
-    .sort((a, b) => {
-      const aScore = topicIds.filter((topic) => a.topics.includes(topic)).length * 100000 + (a.likes ?? 0);
-      const bScore = topicIds.filter((topic) => b.topics.includes(topic)).length * 100000 + (b.likes ?? 0);
-      return bScore - aScore || a.sequence - b.sequence;
-    })
-    .slice(0, limit);
-}
-
-function renderLearningMap(records: KnowledgeRecord[], topics: TopicRecord[]): string {
-  const stages = [
-    {
-      title: '1. 读懂基础 shader：坐标、颜色、噪声',
-      goal: '先掌握 fragCoord 到 UV 的转换、时间驱动、调色和最常见的噪声/fBM。',
-      topics: ['shader-fundamentals', 'procedural-noise', 'postprocessing'],
-    },
-    {
-      title: '2. 进入程序几何：Raymarching 与 SDF',
-      goal: '围绕 map、march loop、normal、lighting 拆解距离场作品。',
-      topics: ['raymarching-sdf', 'patterns-geometry', 'lighting-materials'],
-    },
-    {
-      title: '3. 自然场景：水、地形、云和大气',
-      goal: '把噪声、法线、反射、雾和体积积分组合成完整自然画面。',
-      topics: ['water-terrain-nature', 'volumetric-clouds', 'space-energy'],
-    },
-    {
-      title: '4. 真实感与风格化：材质、路径追踪、后处理',
-      goal: '学习画面可信度和完成度来自哪里，包括 Fresnel、AO、bloom、tonemap 和多次 bounce。',
-      topics: ['lighting-materials', 'path-tracing', 'postprocessing', 'texture-media'],
-    },
-    {
-      title: '5. 状态系统：多 pass、反馈、模拟和音频',
-      goal: '理解 shader 从单帧函数升级为有状态系统后的组织方式。',
-      topics: ['multi-pass-feedback', 'simulation-fluid', 'audio-sound', 'interaction-game-ui'],
-    },
-  ];
-
-  const lines: string[] = [
-    '# Shader 学习地图',
-    '',
-    '这份学习地图由 `npm run knowledge:build` 从深读文档自动生成。它按学习顺序组织主题，方便人类从基础概念逐步走到复杂系统。',
-    '',
-    '## 总览',
-    '',
-    `- 已索引 shader：${records.length}`,
-    `- 主题页数量：${topics.filter((topic) => topic.count > 0).length}`,
-    '- 源文档：`curation/01-深读源文档/逐篇分析/`',
-    '- AI 索引：`curation/02-知识系统/机器索引/shader-index.jsonl`',
-    '',
-  ];
-
-  for (const stage of stages) {
-    lines.push(`## ${stage.title}`, '', stage.goal, '');
-    lines.push(`关联主题：${stage.topics.map((topic) => `\`${topic}\``).join(', ')}`, '');
-    lines.push(renderRecordTable(stageRecords(records, stage.topics, 12), 12), '');
-  }
-
-  lines.push('## 主题统计', '');
-  lines.push('| 主题 | 数量 | 页面 |');
-  lines.push('|---|---:|---|');
-  for (const topic of topics.filter((item) => item.count > 0)) {
-    lines.push(`| ${topic.title} | ${topic.count} | [打开](主题页/${topicPageFileName(topic.id)}) |`);
-  }
-  lines.push('');
-
-  return lines.join('\n');
-}
-
-function renderTopicPage(topic: TopicRecord): string {
-  const lines = [
-    `# ${topic.title}`,
-    '',
-    `- 主题 ID：\`${topic.id}\``,
-    `- 已索引 shader：${topic.count}`,
-    `- 查询命令：\`npm run knowledge:query -- --topic=${topic.id} --limit=12\``,
-    '',
-    '## 学习用途',
-    '',
-    topic.learning_use,
-    '',
-    '## 范围',
-    '',
-    topic.description,
-    '',
-    '## 推荐条目',
-    '',
-    '| Shader | 中文副标题 | ID | 作者 | 点赞 | 文档 | 摘要 |',
-    '|---|---|---|---|---:|---|---|',
-  ];
-
-  for (const record of topic.records.slice(0, 50)) {
-    const likes = record.likes === null ? '' : String(record.likes);
-    const summary = truncate(record.summary, 150).replace(/\|/g, '/');
-    lines.push(`| ${record.name.replace(/\|/g, '/')} | ${record.zh_subtitle.replace(/\|/g, '/')} | \`${record.id}\` | ${record.author.replace(/\|/g, '/')} | ${likes} | ${deepDocLink('doc', record.document_path, 'topic-page')} | ${summary} |`);
-  }
-  lines.push('');
-  return lines.join('\n');
-}
-
 function renderReadme(records: KnowledgeRecord[], topics: TopicRecord[]): string {
-  const topicCount = topics.filter((topic) => topic.count > 0).length;
   return [
     '# Shader 知识系统',
     '',
@@ -1386,9 +1269,7 @@ function renderReadme(records: KnowledgeRecord[], topics: TopicRecord[]): string
     '        +--> 机器索引/shader-subtitles.json  # 全目录中文副标题',
     '        +--> 机器索引/preview-capabilities.json # 本地预览能力矩阵',
     '        +--> 机器索引/search-index.json      # 本地加权检索索引',
-    '        +--> 机器索引/topics.json            # 主题图谱',
-    '        +--> 学习地图.md                     # 人类学习路线',
-    '        +--> 主题页/*.md                     # 主题入口页',
+    '        +--> 机器索引/topics.json            # 仅用于检索召回的宽泛主题词',
     '        |',
     '        v',
     'npm run knowledge:chunks',
@@ -1396,13 +1277,6 @@ function renderReadme(records: KnowledgeRecord[], topics: TopicRecord[]): string
     '        +--> 机器索引/ai-learning-chunks.jsonl    # 给 AI/RAG 使用的概念/案例/对照/风险 chunk',
     '        +--> 机器索引/ai-learning-chunks-manifest.json',
     '        +--> AI学习Chunk说明.md                  # chunk 层使用约定',
-    '        |',
-    '        v',
-    'npm run taxonomy:build',
-    '        |',
-    '        +--> 机器索引/shader-taxonomy.json   # 每个 shader 的中文树形分类',
-    '        +--> 机器索引/taxonomy-tree.json     # 带数量的导航树',
-    '        +--> 分类地图.md                     # 分类浏览页',
     '        |',
     '        v',
     'npm run learning:build',
@@ -1413,12 +1287,16 @@ function renderReadme(records: KnowledgeRecord[], topics: TopicRecord[]): string
     '        +--> Shader学习书.md             # 轻量路线索引',
     '        +--> 学习书分卷/*.md                    # 分阶段路线册',
     '        +--> 深度教学手册/*.md                # 深度章节教学手册',
+    '        |',
+    '        v',
+    'npm run learning:tree',
+    '        +--> 1000个Shader学习地图与分类树.md # 唯一全量分类树',
     '```',
     '',
     '## 当前状态',
     '',
     `- 已索引 shader：${records.length}`,
-    `- 有效主题：${topicCount}`,
+    '- 人工学习分类：1000/1000',
     `- 有本地渲染截图：${records.filter((record) => record.render_available).length}`,
     `- 有本地源码目录：${records.filter((record) => record.source_available).length}`,
     `- 完整可预览记录：${records.filter((record) => record.preview_capability === 'complete').length}`,
@@ -1432,8 +1310,6 @@ function renderReadme(records: KnowledgeRecord[], topics: TopicRecord[]): string
     '- `机器索引/search-index.json`：本地查询命令使用的加权词索引。',
     '- `机器索引/ai-learning-chunks.jsonl`：按概念、案例、对照、风险拆分的 AI/RAG chunk 层。',
     '- `机器索引/ai-learning-chunks-manifest.json`：chunk 层 schema、来源文件和数量统计。',
-    '- `机器索引/shader-taxonomy.json`：主分类、技术实现和运行能力的中文树形分类。',
-    '- `机器索引/taxonomy-tree.json`：给前端树形导航使用的带数量节点。',
     '- `机器索引/shader-learning-map.jsonl`：一行一个 shader，包含学习阶段、章节、角色、难度和复查状态。',
     '- `机器索引/深度教学手册-manifest.json`：深度教学手册的机器可读文件清单。',
     '- `npm run knowledge:query -- --q="raymarching tunnel" --limit=8`：检索轻量上下文。',
@@ -1444,12 +1320,10 @@ function renderReadme(records: KnowledgeRecord[], topics: TopicRecord[]): string
     '## 人类阅读入口',
     '',
     '- [Shader 学习书](Shader学习书.md)：1000 个 shader 学习路线的轻量分册索引。',
+    '- [1000 个 Shader 学习地图与分类树](1000个Shader学习地图与分类树.md)：1000 篇唯一主学习位置和正式阅读顺序。',
     '- [教学手册](深度教学手册/说明.md)：包含技术簇、单 shader 拆解和对照路径的深度章节手册。',
-    '- [学习地图](学习地图.md)：从 shader 基础到多 pass 系统的阶段路线。',
-    '- [分类地图](分类地图.md)：浏览 1000 个 shader 语料的中文树形视图。',
     '- [AI 上下文包](AI上下文包.md)：给 agent/工具消费知识库的简明说明。',
     '- [AI 学习 Chunk](AI学习Chunk说明.md)：概念/案例/对照/风险 chunk 的检索约定。',
-    '- `主题页/*.md`：主题页，包含推荐条目，并直接链接回深读 Markdown。',
     '',
     '## 刷新方式',
     '',
@@ -1458,8 +1332,8 @@ function renderReadme(records: KnowledgeRecord[], topics: TopicRecord[]): string
     '```powershell',
     'npm run knowledge:build',
     'npm run knowledge:chunks',
-    'npm run taxonomy:build',
     'npm run learning:build',
+    'npm run learning:tree',
     '```',
     '',
     '快速做一次本地检索：',
@@ -1487,9 +1361,10 @@ function renderAiContextPack(records: KnowledgeRecord[], topics: TopicRecord[]):
     '1. 临时查询优先用 `npm run knowledge:query`。',
     '2. 需要按概念、案例、对照、风险检索时，优先用 `机器索引/ai-learning-chunks.jsonl`。',
     '3. 只需要一行一个 shader 的基础摄取时，用 `机器索引/shader-index.jsonl`。',
-    '4. 需要树形导航、主分类、技术筛选或前端过滤时，用 `机器索引/shader-taxonomy.json`。',
-    '5. `curation/01-深读源文档/逐篇分析/*.md` 是人工深读后的权威来源。',
-    '6. 需要视觉或源码证据时，读取记录里的 `render_sample` 和 `source_files`。',
+    '4. 需要分类、学习顺序和章节关系时，只用 `机器索引/shader-learning-map.jsonl` 与 `1000个Shader学习地图与分类树.md`。',
+    '5. `topics` 只用于扩大检索召回，不能作为 Shader 的主分类或学习顺序。',
+    '6. `curation/01-深读源文档/逐篇分析/*.md` 是单篇算法判断的权威来源。',
+    '7. 需要视觉或源码证据时，读取记录里的 `render_sample` 和 `source_files`。',
     '',
     '## 记录字段',
     '',
@@ -1498,16 +1373,17 @@ function renderAiContextPack(records: KnowledgeRecord[], topics: TopicRecord[]):
     '- `document_path`：深读分析 Markdown。',
     '- `render_sample`：本地截图路径。',
     '- `source_files`：`local_folder` 下的本地 GLSL 文件。',
-    '- `topics`：归一化后的学习/检索主题。',
+    '- `topics`：宽泛检索主题，只能用来召回候选，不能替代人工学习分类。',
     '- `preview_capability`, `preview_capability_label`, `preview_capability_notes`：当前本地预览支持状态。',
     '- `rewritten_summary`, `visual_summary`, `code_understanding`, `reusable_tips`, `limitations`, `second_pass_review`, `quality_audit`：整理后的分析段落。',
     '- `rights_flags`：从深读状态提取的本地复用和署名风险标记。',
     '',
-    '## 分类文件',
+    '## 权威分类文件',
     '',
-    '- `机器索引/shader-taxonomy.json`：一条记录对应一个 shader，包含主分类路径、辅助技术路径、置信度和证据。',
-    '- `机器索引/taxonomy-tree.json`：带视觉路径/全部路径计数的扁平树节点，适合前端导航。',
-    '- `分类地图.md`：带代表案例的中文分类浏览页。',
+    '- `learning-overrides.json`：1000 条人工深读分类覆盖，`review_status` 全部为 `manual_deep_read`。',
+    '- `机器索引/shader-learning-map.jsonl`：每篇唯一主章节、辅助章节、难度、角色与人工复核状态。',
+    '- `1000个Shader学习地图与分类树.md`：1000 篇唯一归类的全量树与正式学习顺序。',
+    '- `学习分类进度.md`：人工覆盖数量和各阶段、章节计数。',
     '',
     '## AI Chunk 文件',
     '',
@@ -1524,10 +1400,9 @@ function renderAiContextPack(records: KnowledgeRecord[], topics: TopicRecord[]):
     'npm run knowledge:chunks',
     'npm run knowledge:chunk-query -- --q="液态玻璃 折射" --type=case --limit=8',
     'npm run knowledge:chunk-query -- --q="oilArt 黑屏" --type=risk --context',
-    'npm run taxonomy:build',
     '```',
     '',
-    '## 可用主题',
+    '## 检索主题（非分类）',
     '',
     ...topicLines,
     '',
@@ -1536,16 +1411,8 @@ function renderAiContextPack(records: KnowledgeRecord[], topics: TopicRecord[]):
   ].join('\n');
 }
 
-async function cleanTopicPages(): Promise<void> {
-  await mkdir(topicsDir, { recursive: true });
-  for (const file of await readdir(topicsDir)) {
-    if (file.endsWith('.md')) await unlink(join(topicsDir, file));
-  }
-}
-
 async function main(): Promise<void> {
   await mkdir(generatedDir, { recursive: true });
-  await mkdir(topicsDir, { recursive: true });
 
   const mediaMap = (await readJson<MediaMapFile>(mediaMapFile))?.assets ?? {};
   const markdownFiles = await listMarkdownFiles();
@@ -1586,18 +1453,14 @@ async function main(): Promise<void> {
       ai_learning_chunks_manifest_json: 'curation/02-知识系统/机器索引/ai-learning-chunks-manifest.json',
       topics_json: 'curation/02-知识系统/机器索引/topics.json',
       topic_overrides_json: 'curation/02-知识系统/机器索引/topic-overrides.json',
-      shader_taxonomy_json: 'curation/02-知识系统/机器索引/shader-taxonomy.json',
-      taxonomy_tree_json: 'curation/02-知识系统/机器索引/taxonomy-tree.json',
       shader_learning_map_json: 'curation/02-知识系统/机器索引/shader-learning-map.json',
       shader_learning_map_jsonl: 'curation/02-知识系统/机器索引/shader-learning-map.jsonl',
       teaching_manual_manifest_json: 'curation/02-知识系统/机器索引/深度教学手册-manifest.json',
-      learning_map: 'curation/02-知识系统/学习地图.md',
-      taxonomy_map: 'curation/02-知识系统/分类地图.md',
+      learning_tree: 'curation/02-知识系统/1000个Shader学习地图与分类树.md',
       shader_learning_book: 'curation/02-知识系统/Shader学习书.md',
       teaching_manual: 'curation/02-知识系统/深度教学手册/说明.md',
       ai_context_pack: 'curation/02-知识系统/AI上下文包.md',
       ai_learning_chunks: 'curation/02-知识系统/AI学习Chunk说明.md',
-      topic_pages: 'curation/02-知识系统/主题页/*.md',
     },
     stats: {
       shader_count: records.length,
@@ -1627,18 +1490,12 @@ async function main(): Promise<void> {
   await writeFile(join(generatedDir, 'topics.json'), `${JSON.stringify(topics)}\n`, 'utf8');
   await writeFile(join(generatedDir, 'search-index.json'), `${JSON.stringify({ schema_version: 1, ...searchIndex })}\n`, 'utf8');
 
-  await cleanTopicPages();
   await writeFile(join(knowledgeDir, '说明.md'), renderReadme(records, topics), 'utf8');
-  await writeFile(join(knowledgeDir, '学习地图.md'), renderLearningMap(records, topics), 'utf8');
   await writeFile(join(knowledgeDir, 'AI上下文包.md'), renderAiContextPack(records, topics), 'utf8');
-  for (const topic of topics.filter((item) => item.count > 0)) {
-    await writeFile(join(topicsDir, topicPageFileName(topic.id)), renderTopicPage(topic), 'utf8');
-  }
 
   console.log(`Indexed ${records.length} shader notes into ${repoPath(knowledgeDir)}`);
   console.log(`Generated ${subtitleRecords.length} Chinese shader subtitles`);
   console.log(`Generated ${previewCapabilities.total} preview capability records`);
-  console.log(`Generated ${topics.filter((topic) => topic.count > 0).length} topic pages`);
 }
 
 main().catch((error: unknown) => {

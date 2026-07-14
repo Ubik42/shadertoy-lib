@@ -78,20 +78,20 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 
 高频辅助技术：
 
-| 技术路径 | 数量 |
+| 辅助章节 | 数量 |
 |---|---:|
-| 技术实现/渲染与材质/反射_折射_Fresnel | 20 |
-| 技术实现/渲染与材质/PBR_BRDF | 20 |
-| 技术实现/几何生成/SDF_Raymarching | 19 |
-| 技术实现/渲染与材质/路径追踪 | 17 |
-| 技术实现/运行能力/可完整预览 | 16 |
-| 技术实现/后处理/色调映射 | 15 |
-| 技术实现/渲染与材质/法线_阴影_AO | 14 |
-| 技术实现/状态与模拟/多 Pass 管线 | 13 |
-| 技术实现/状态与模拟/反馈 Buffer | 12 |
-| 技术实现/音视频与输入/纹理采样 | 11 |
-| 技术实现/运行能力/依赖外部媒体 | 11 |
-| 技术实现/状态与模拟/时间累积 | 11 |
+| 多 Pass 管线、反馈 Buffer 与时间累积 | 13 |
+| 反射、折射、Fresnel 与玻璃/水/晶体 | 8 |
+| SDF 基元、布尔组合与 Raymarching | 8 |
+| 纹理、Cubemap、视频与外部媒体 | 6 |
+| 相机射线与解析几何求交 | 5 |
+| Shader 内应用、小游戏、GUI 与文字系统 | 5 |
+| 法线、阴影、AO 与基础光照 | 3 |
+| Bloom、景深、运动模糊、色调映射与风格化后期 | 3 |
+| 读 ShaderToy 工程、拆函数与调试 | 2 |
+| 空间重复、镜像、折叠与分形距离估计 | 2 |
+| 水体与海面 | 1 |
+| 云、雾、烟与体积积分 | 1 |
 
 ## 技术簇与合并阅读
 
@@ -99,7 +99,7 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（7）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/后处理/色调映射、技术实现/渲染与材质/反射_折射_Fresnel、技术实现/渲染与材质/路径追踪。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -112,7 +112,7 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 
 ### 相机射线与解析几何求交（5）
 
-合并读法：这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。 共享技术主要是 技术实现/几何生成/解析几何求交、技术实现/渲染与材质/路径追踪、技术实现/运行能力/可完整预览。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
+合并读法：这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。 共享技术主要是 相机射线与解析几何求交、读 ShaderToy 工程、拆函数与调试、反射、折射、Fresnel 与玻璃/水/晶体。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -124,7 +124,7 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 
 ### SDF 基元、布尔组合与 Raymarching（4）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/反射_折射_Fresnel。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、多 Pass 管线、反馈 Buffer 与时间累积。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -135,7 +135,7 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 
 ### Shader 内应用、小游戏、GUI 与文字系统（2）
 
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/反射_折射_Fresnel、技术实现/渲染与材质/路径追踪。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -151,7 +151,7 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：3 / 教程，优先级 100
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_pbr_courseware）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、键盘、鼠标、纹理采样、法线_阴影_AO
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积
 - Pass/Input：pass buffer 1，image 1；input buffer 2，cubemap 2，keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
@@ -189,7 +189,7 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 98
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、鼠标、纹理采样、抗锯齿
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 9，cubemap 1，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -227,7 +227,7 @@ PBR + IBL 是一个在 Shadertoy 中实现完整 PBR/image-based lighting 管线
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 98
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mis_direct_lighting）
-- 技术标签：相机射线与解析几何求交、读 ShaderToy 工程、拆函数与调试、解析几何求交、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声
+- 技术标签：相机射线与解析几何求交、读 ShaderToy 工程、拆函数与调试
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -265,7 +265,7 @@ Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 rend
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 98
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_disney_brdf_path_tracer）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、鼠标、色调映射、Hash_随机
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -303,7 +303,7 @@ Path Tracing (Disney BRDF) 是一个教育向 PBR 路径追踪 shader。它用 S
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 97
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_spectral_path_tracer）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、Cubemap、键盘、纹理采样、Bloom_Glow
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，cubemap 1，keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
@@ -340,7 +340,7 @@ Path Tracing (Disney BRDF) 是一个教育向 PBR 路径追踪 shader。它用 S
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 97
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_path_tracing_visual_only）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Cubemap、键盘、纹理采样、抗锯齿
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、SDF 基元、布尔组合与 Raymarching
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，cubemap 1，keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
@@ -378,7 +378,7 @@ Disney BSDF 茶具 path tracing shader。它用 SDF 建模茶壶、玻璃杯、�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 97
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mis_teaching_sample）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、解析几何求交、SDF_Raymarching、键盘、色调映射、Hash_随机
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统
 - Pass/Input：pass buffer 2，image 1；input buffer 5，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -416,7 +416,7 @@ Veach 1997 Fig 9.4 是一个 MIS 教学实验 shader。它用 SDF 搭出多光�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：4 / 进阶，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_path_tracing）
-- 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、解析几何求交、色调映射、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、路径追踪
+- 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -454,7 +454,7 @@ Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：4 / 进阶，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_simple_path_tracer_restricted）
-- 技术标签：相机射线与解析几何求交、读 ShaderToy 工程、拆函数与调试、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、Hash_随机
+- 技术标签：相机射线与解析几何求交、读 ShaderToy 工程、拆函数与调试、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -492,7 +492,7 @@ Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_path_tracing_accumulation）
-- 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、fBM_多层噪声
+- 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -530,7 +530,7 @@ Path tracing 放在 feedback buffer 中累积，Image pass 只做平均和 tone 
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue_progressive_mis_path_tracer）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、色调映射
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体
 - Pass/Input：pass buffer 1，common 1，image 1；input texture 3，buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -568,7 +568,7 @@ Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：4 / 进阶，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：相机射线与解析几何求交、多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：相机射线与解析几何求交、多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -606,7 +606,7 @@ Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、纹理采样、色调映射、Hash_随机
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、多 Pass 管线、反馈 Buffer 与时间累积
 - Pass/Input：pass buffer 2，image 1；input buffer 4，cubemap 2，texture 2；预览 完整可预览
 
 **为什么读它**
@@ -643,7 +643,7 @@ Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：4 / 参考，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、色调映射、法线_阴影_AO、PBR_BRDF、反射_折射_Fresnel
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -680,7 +680,7 @@ Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，texture 3，cubemap 1；预览 完整可预览
 
 **为什么读它**
@@ -718,7 +718,7 @@ Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_texture_input）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow、色调映射
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF 基元、布尔组合与 Raymarching
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
 **为什么读它**
@@ -756,7 +756,7 @@ Pseudo Realtime Path Tracing 可作为“少样本伪路径追踪”的工程参
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、SDF_Raymarching、纹理采样、色调映射、分形_空间折叠、Hash_随机
+- 技术标签：空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -794,7 +794,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：4 / 进阶，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、Cubemap、鼠标、Hash_随机、法线_阴影_AO
+- 技术标签：相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -831,7 +831,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：3 / 教程，优先级 92
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_karis_area_lights_gloss_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、Cubemap、纹理采样、抗锯齿
+- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**
@@ -869,7 +869,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：4 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
-- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、Hash、随机、噪声与 fBM、SDF_Raymarching、Cubemap、鼠标、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、Hash、随机、噪声与 fBM
 - Pass/Input：pass image 1；input cubemap 1，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -906,7 +906,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：4 / 参考，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、法线_阴影_AO、PBR_BRDF、反射_折射_Fresnel
+- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

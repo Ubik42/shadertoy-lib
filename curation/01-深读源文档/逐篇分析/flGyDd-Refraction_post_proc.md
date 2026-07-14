@@ -20,16 +20,6 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### 完整带中文注释源码
-
-完整教学源码已迁移到 [中文注释源码/flGyDd-Refraction_post_proc](../中文注释源码/flGyDd-Refraction_post_proc/)。
-
-| Pass | 完整中文注释源码 |
-|---|---|
-| Buffer A | [buffer_a.glsl](../中文注释源码/flGyDd-Refraction_post_proc/buffer_a.glsl) |
-| Buffer B | [buffer_b.glsl](../中文注释源码/flGyDd-Refraction_post_proc/buffer_b.glsl) |
-| Image | [image.glsl](../中文注释源码/flGyDd-Refraction_post_proc/image.glsl) |
-
 ### Pass 与数据流
 
 这篇是 `IcePrimitives` 之后的紧凑变体：它没有 slider，也不展示很多基元，而是用很少的代码把“透明 SDF 内外状态机 + 后处理 glow”拆成三个 pass。学习时要把玻璃主体和 bloom 分开看，主体的折射来自 Buffer A，画面高级感很大一部分来自 Buffer B 的模糊扩散和 Image pass 的 ACES/sRGB。

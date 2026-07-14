@@ -84,20 +84,20 @@
 
 高频辅助技术：
 
-| 技术路径 | 数量 |
+| 辅助章节 | 数量 |
 |---|---:|
-| 技术实现/运行能力/可完整预览 | 11 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 10 |
-| 技术实现/几何生成/SDF_Raymarching | 9 |
-| 技术实现/运行能力/依赖音频 | 9 |
-| 技术实现/音视频与输入/Sound Pass 合成声音 | 8 |
-| 技术实现/音视频与输入/纹理采样 | 7 |
-| 技术实现/渲染与材质/法线_阴影_AO | 6 |
-| 技术实现/运行能力/依赖外部媒体 | 6 |
-| 技术实现/后处理/CRT_Glitch_扫描线 | 5 |
-| 技术实现/程序信号/Hash_随机 | 4 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 4 |
-| 技术实现/渲染与材质/体积渲染 | 4 |
+| 音频、鼠标、键盘与交互控制 | 9 |
+| 大型场景组织、材质 ID、模块化与镜头 | 4 |
+| 纹理、Cubemap、视频与外部媒体 | 4 |
+| Shader 内应用、小游戏、GUI 与文字系统 | 4 |
+| Bloom、景深、运动模糊、色调映射与风格化后期 | 3 |
+| SDF 基元、布尔组合与 Raymarching | 3 |
+| 多 Pass 管线、反馈 Buffer 与时间累积 | 2 |
+| 火焰、极光、闪电、等离子与能量线 | 2 |
+| 体素、网格遍历与离散空间 | 1 |
+| 相机射线与解析几何求交 | 1 |
+| 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 1 |
+| Hash、随机、噪声与 fBM | 1 |
 
 ## 技术簇与合并阅读
 
@@ -105,7 +105,7 @@
 
 ### 音频、鼠标、键盘与交互控制（4）
 
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/音视频与输入/Sound Pass 合成声音、技术实现/运行能力/可完整预览。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、大型场景组织、材质 ID、模块化与镜头。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -116,7 +116,7 @@
 
 ### Shader 内应用、小游戏、GUI 与文字系统（3）
 
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/后处理/CRT_Glitch_扫描线、技术实现/几何生成/曲线_线段距离。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、多 Pass 管线、反馈 Buffer 与时间累积。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -126,7 +126,7 @@
 
 ### 大型场景组织、材质 ID、模块化与镜头（3）
 
-合并读法：这一组先拆工程结构：场景模块、材质 ID、相机路径、包围体/裁剪和后处理如何把多个技术组织成一个完整作品。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/音视频与输入/纹理采样。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
+合并读法：这一组先拆工程结构：场景模块、材质 ID、相机路径、包围体/裁剪和后处理如何把多个技术组织成一个完整作品。 共享技术主要是 大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、SDF 基元、布尔组合与 Raymarching。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -143,7 +143,7 @@
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_quake_shader_engine_deep）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、键盘、鼠标、纹理采样
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 12，texture 3，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -181,7 +181,7 @@
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow、色散_RGB Shift
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制
 - Pass/Input：pass buffer 2，image 1；input buffer 2，musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -219,7 +219,7 @@
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_pathtraced_intro_sound）
-- 技术标签：PBR、BRDF、粗糙度与金属度、音频、鼠标、键盘与交互控制、多 Pass 管线、反馈 Buffer 与时间累积、体素、网格遍历与离散空间、解析几何求交、SDF_Raymarching、Sound Pass 合成声音、纹理采样
+- 技术标签：PBR、BRDF、粗糙度与金属度、音频、鼠标、键盘与交互控制、多 Pass 管线、反馈 Buffer 与时间累积、体素、网格遍历与离散空间
 - Pass/Input：pass buffer 1，image 1，sound 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -257,7 +257,7 @@
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：大型场景组织、材质 ID、模块化与镜头、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -294,7 +294,7 @@
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、相机射线与解析几何求交、曲线_线段距离、SDF_Raymarching、鼠标、Sound Pass 合成声音、抗锯齿
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、相机射线与解析几何求交
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -332,7 +332,7 @@
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cinematic_timeline_sound_pass）
-- 技术标签：音频、鼠标、键盘与交互控制、大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Sound Pass 合成声音、纹理采样、色调映射、fBM_多层噪声
+- 技术标签：音频、鼠标、键盘与交互控制、大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线
 - Pass/Input：pass image 1，sound 1；input texture 5；预览 完整可预览
 
 **为什么读它**
@@ -370,7 +370,7 @@ Fight Club 结尾音画场景 shader。它把室内 SDF、窗外 2D 城市、程
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
-- 技术标签：音频、鼠标、键盘与交互控制、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、Sound Pass 合成声音、CRT_Glitch_扫描线、色调映射、Value_Perlin_Simplex 噪声、依赖音频
+- 技术标签：音频、鼠标、键盘与交互控制、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -408,7 +408,7 @@ Fight Club 结尾音画场景 shader。它把室内 SDF、窗外 2D 城市、程
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Cubemap、Sound Pass 合成声音、纹理采样、抗锯齿
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、SDF 基元、布尔组合与 Raymarching
 - Pass/Input：pass image 1，sound 1；input texture 5，cubemap 1；预览 完整可预览
 
 **为什么读它**
@@ -446,7 +446,7 @@ Fight Club 结尾音画场景 shader。它把室内 SDF、窗外 2D 城市、程
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 参考，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound_limited）
-- 技术标签：音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、Sound Pass 合成声音、纹理采样、CRT_Glitch_扫描线、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 技术标签：音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass image 1，sound 1；input texture 2；预览 完整可预览
 
 **为什么读它**
@@ -483,7 +483,7 @@ Fight Club 结尾音画场景 shader。它把室内 SDF、窗外 2D 城市、程
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound_sprite_crt_mario_remake_quality）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、Sound Pass 合成声音、CRT_Glitch_扫描线、Value_Perlin_Simplex 噪声、依赖音频
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -521,7 +521,7 @@ Fight Club 结尾音画场景 shader。它把室内 SDF、窗外 2D 城市、程
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：4 / 封顶，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：音频、鼠标、键盘与交互控制、性能、压缩表达、Code Golf 与 Demoscene 技巧、解析几何求交、SDF_Raymarching、Sound Pass 合成声音、Hash_随机、Value_Perlin_Simplex 噪声、依赖音频
+- 技术标签：音频、鼠标、键盘与交互控制、性能、压缩表达、Code Golf 与 Demoscene 技巧
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -559,7 +559,7 @@ intro 类 shader 应把视觉、logo 和声音一起分析，而不是只看静�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：4 / 参考，优先级 90
 - 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cineshader_poster_sdf_spotlight_silhouette_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、2D SDF 图形、色调映射、分形_空间折叠、Value_Perlin_Simplex 噪声
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

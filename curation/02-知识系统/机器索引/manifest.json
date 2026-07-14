@@ -18,18 +18,14 @@
     "ai_learning_chunks_manifest_json": "curation/02-知识系统/机器索引/ai-learning-chunks-manifest.json",
     "topics_json": "curation/02-知识系统/机器索引/topics.json",
     "topic_overrides_json": "curation/02-知识系统/机器索引/topic-overrides.json",
-    "shader_taxonomy_json": "curation/02-知识系统/机器索引/shader-taxonomy.json",
-    "taxonomy_tree_json": "curation/02-知识系统/机器索引/taxonomy-tree.json",
     "shader_learning_map_json": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "shader_learning_map_jsonl": "curation/02-知识系统/机器索引/shader-learning-map.jsonl",
     "teaching_manual_manifest_json": "curation/02-知识系统/机器索引/深度教学手册-manifest.json",
-    "learning_map": "curation/02-知识系统/学习地图.md",
-    "taxonomy_map": "curation/02-知识系统/分类地图.md",
+    "learning_tree": "curation/02-知识系统/1000个Shader学习地图与分类树.md",
     "shader_learning_book": "curation/02-知识系统/Shader学习书.md",
     "teaching_manual": "curation/02-知识系统/深度教学手册/说明.md",
     "ai_context_pack": "curation/02-知识系统/AI上下文包.md",
-    "ai_learning_chunks": "curation/02-知识系统/AI学习Chunk说明.md",
-    "topic_pages": "curation/02-知识系统/主题页/*.md"
+    "ai_learning_chunks": "curation/02-知识系统/AI学习Chunk说明.md"
   },
   "stats": {
     "shader_count": 1000,
@@ -48,6 +44,7 @@
       "unsupported-volume": 0
     },
     "status_counts": {
+      "reader_facing_pseudocode_template": 3,
       "reviewed_code_audio_led_screen_black_render_explained": 1,
       "reviewed_code_local_preview_issue": 5,
       "reviewed_code_local_preview_issue_depth_blur": 1,
@@ -266,7 +263,6 @@
       "reviewed_visual_and_code_heartfelt_rain_window_deep": 1,
       "reviewed_visual_and_code_heightfield_raymarch_river_reflection_deep": 1,
       "reviewed_visual_and_code_heightfield_river_postfx": 1,
-      "reviewed_visual_and_code_heightfield_seascape": 1,
       "reviewed_visual_and_code_heightfield_traversal": 1,
       "reviewed_visual_and_code_heightfield_tubes_terrain_deep": 1,
       "reviewed_visual_and_code_helix_path_local_sdf_outline_quality": 1,
@@ -293,7 +289,6 @@
       "reviewed_visual_and_code_iterative_cosine_glossy_gradient_deep": 1,
       "reviewed_visual_and_code_iterative_sine_crumple_deep": 1,
       "reviewed_visual_and_code_jellyfish_volume_tentacles": 1,
-      "reviewed_visual_and_code_jfa_distance_transform": 1,
       "reviewed_visual_and_code_kali_traps_agplv3": 1,
       "reviewed_visual_and_code_kaliset_hot_wind_volume_obstacle_quality": 1,
       "reviewed_visual_and_code_karis_area_lights_gloss_deep": 1,
@@ -360,7 +355,6 @@
       "reviewed_visual_and_code_noise_roots_tunnel_raymarch_deep": 1,
       "reviewed_visual_and_code_non_euclidean_keyboard_feedback": 1,
       "reviewed_visual_and_code_nox_cloud_tunnel": 1,
-      "reviewed_visual_and_code_npr_normal_depth_contour_pipeline_quality": 1,
       "reviewed_visual_and_code_object_aware_glitch_sdf_morph_quality": 1,
       "reviewed_visual_and_code_ocean_cloud_cube_taa_preview_gap": 1,
       "reviewed_visual_and_code_one_pixel_hsv_picker_deep": 1,
@@ -596,7 +590,7 @@
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 979
+        "count": 976
       },
       {
         "id": "cc_by_nc_sa",
@@ -611,12 +605,12 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 810
+        "count": 809
       },
       {
         "id": "raymarching-sdf",
         "title": "光线步进 / 距离场 SDF",
-        "count": 823
+        "count": 824
       },
       {
         "id": "procedural-noise",
@@ -636,7 +630,7 @@
       {
         "id": "water-terrain-nature",
         "title": "水体 / 地形 / 自然",
-        "count": 370
+        "count": 368
       },
       {
         "id": "lighting-materials",
@@ -651,17 +645,17 @@
       {
         "id": "postprocessing",
         "title": "后处理 / 图像滤镜",
-        "count": 584
+        "count": 587
       },
       {
         "id": "multi-pass-feedback",
         "title": "多 Pass / 反馈",
-        "count": 480
+        "count": 479
       },
       {
         "id": "simulation-fluid",
         "title": "模拟 / 流体状态",
-        "count": 353
+        "count": 350
       },
       {
         "id": "patterns-geometry",
@@ -671,7 +665,7 @@
       {
         "id": "space-energy",
         "title": "太空 / 火焰 / 能量",
-        "count": 504
+        "count": 501
       },
       {
         "id": "audio-sound",
@@ -681,22 +675,22 @@
       {
         "id": "interaction-game-ui",
         "title": "交互 / 游戏 / UI",
-        "count": 617
+        "count": 612
       },
       {
         "id": "texture-media",
         "title": "纹理 / 媒体采样",
-        "count": 513
+        "count": 512
       },
       {
         "id": "optimization-code-golf",
         "title": "优化 / 短代码",
-        "count": 245
+        "count": 244
       },
       {
         "id": "visual-composition",
         "title": "视觉构图 / 风格",
-        "count": 854
+        "count": 852
       }
     ],
     "pass_types": [

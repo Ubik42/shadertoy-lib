@@ -7,70 +7,132 @@ author: paniq
 source_url: https://www.shadertoy.com/view/4syGWK
 local_folder: assets/love-top-1000/000144-4syGWK-Jump_Flooding
 thumbnail: assets/love-top-1000/000144-4syGWK-Jump_Flooding/thumbnail.jpg
-render_sample:
-deep_status: reviewed_visual_and_code_jfa_distance_transform
+deep_status: reader_facing_pseudocode_template
 ```
 
 ## 简介
 
-Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像素图中的轮廓点初始化为种子坐标，再通过 12 轮 3x3 大步长传播快速得到每个像素的最近种子点，最终可视化为方向场或彩虹距离场。适合学习 JFA、图像 SDF 预计算和 shader feedback buffer 的算法结构。
+这是一个把二维 mask 变成近似距离场的多 Pass 算法演示。它不直接传播距离，而是在每个像素保存“目前已知的最近种子坐标”，经过从大到小的跳跃传播后，再从这个坐标求距离、方向或轮廓。它是字体 SDF、UI 外发光、二维边界效果和 Voronoi 最近点场的重要基础。
 
 ## 视觉理解
 
-Jump Flooding 是一个 Jump Flooding Algorithm 距离变换可视化。缩略图中白色像素猫轮廓作为种子/边界，外部是彩虹同心距离场，左侧还可以显示最近点方向梯度。它不是 3D 几何场景，而是一个 2D image-to-distance-field 的算法演示。
-
-原始标签包括：jump, flooding, jfa。
-
-原始描述线索：作者说明它演示使用 Jump Flooding 做图像 distance transform，也适合观察 SDF ground truth；拖动鼠标可以看 gradient / distance information。
+画面中显示为白色的猫形区域对应种子集合；彩虹环表示到最近种子的距离，方向色表示“从种子指向当前像素”的二维向量。画面看起来像一个视觉特效，实质上是在把中间数据 `nearest seed field` 可视化。
 
 ## 代码理解与教学拆解
 
-### 完整带中文注释源码
+### 整体流程伪代码
 
-完整教学源码已迁移到 [中文注释源码/4syGWK-Jump_Flooding](../中文注释源码/4syGWK-Jump_Flooding/)。
+```text
+引用 公共逻辑::跳跃泛洪最近种子传播
 
-| Pass | 完整中文注释源码 |
-|---|---|
-| Buffer A | [buffer_a.glsl](../中文注释源码/4syGWK-Jump_Flooding/buffer_a.glsl) |
-| Buffer B | [buffer_b.glsl](../中文注释源码/4syGWK-Jump_Flooding/buffer_b.glsl) |
-| Image | [image.glsl](../中文注释源码/4syGWK-Jump_Flooding/image.glsl) |
+函数 f缓冲区A(输出种子数据 A, 当前像素坐标 F):
+    轮次 = f取余(iFrame, 13)
 
-### 当前代码阅读
+    [1] 如果 轮次 == 0:
+        遮罩颜色 = f采样当前图形(精灵图集, F, iTime)
+        遮罩亮度 = f点积(遮罩颜色.rgb, (0.299, 0.587, 0.114))
+        A.xy = f初始化种子场(F, 遮罩亮度 < 0.4)
+        返回
 
-代码结构为 Buf A + Buf B + Image，复杂度 medium。Buf A 是核心 JFA 迭代 buffer，自读上一帧；Buf B 根据当前演示阶段保存某一步快照；Image 把最近种子坐标转换成方向或距离颜色。
+    [2] A.xy = f传播最近种子(F, 上一帧 Buffer A.xy, 轮次)
 
-主要技术归类为：jump flooding algorithm、distance transform、2D SDF ground truth、self-feedback buffer、nearest seed propagation、gradient visualization、distance ring visualization。
+函数 f缓冲区B(输出快照 S, 当前像素坐标 F):
+    传播轮次 = f取余(iFrame, 13)
+    演示阶段 = f取余(iTime, 15)
+    如果 传播轮次 == 演示阶段 或 (演示阶段 > 12 且 传播轮次 == 12):
+        S = BufferA[F]
+    否则:
+        S = 上一帧 Buffer B[F]
 
-- GLSL 行数：132
-- GLSL 字节数：3693
-- 主要函数名：`load0`, `load1`, `store`, `mainImage`
+函数 f图像输出(输出颜色 O, 当前像素坐标 F):
+    最近种子 = Buffer B[F].xy
+    像素位置 = f宽高比坐标(F)
+    种子位置 = f宽高比坐标(最近种子)
+    [3] 距离 = f向量长度(像素位置 - 种子位置)
+    方向色 = f归一化(像素位置 - 种子位置) * 0.5 + 0.5
+    O = f选择演示颜色(演示阶段, 鼠标分界, f种子坐标色(最近种子), 方向色, f彩虹距离色(距离))
+```
 
-- bufferReads: 0
-- textureSamples: 6
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+### 逻辑梳理
 
-Pass 结构如下：
+1. Buffer A 在第 0 轮读取黑白图，把符合亮度条件的像素初始化成种子；RG 保存的不是颜色或距离，而是种子自己的像素坐标。
+2. 后续 12 轮读取上一帧 Buffer A。每轮只检查 3 x 3 个位置，但采样间距从 2048、1024 一直缩小到 1，使远处种子先快速传播，再逐像素修正边界。
+3. 每个像素比较九个候选种子到自己的欧氏距离，把最近候选坐标写回 Buffer A，逐步形成完整的最近种子场。
+4. Buffer B 不参与 JFA 计算，只在指定轮次复制 Buffer A，并通过自身反馈保持这张快照，方便稳定观察传播阶段。
+5. Image 从 Buffer B 的种子坐标派生距离和方向，再显示为坐标调试色、方向渐变或彩虹距离环。
+6. 整套算法每 13 帧重新初始化一次；如果没有正确连接 Buffer A 自反馈或没有等待最后一个跳长，看到的就只是未收敛的中间结果。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:4dfGRr |
-| Buf A | buffer | `buffer_a.glsl` | 1:texture /media/a/cbcbb5a6cfb55c36f8f021fbb0e3f69ac96339a39fa85cd96f2017a2192821b5.png<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
-| Buf B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:XsXGR8 |
+### 关键算法
 
-核心链路：
+**1. 从遮罩初始化最近种子坐标场。** 伪代码中的 `[1]` 复用[跳跃泛洪最近种子传播](../公共逻辑/跳跃泛洪最近种子传播.md)的初始化阶段，对应 Buffer A 的初始化分支。本例把输入纹理中亮度小于 `0.4` 的所有像素当作种子，并把种子自己的像素坐标写进 RG；非种子写 `(0,0)`。对每个像素 `p`，最终希望保存最近种子 `s(p)`：
 
-- Buf A 每 13 帧循环一次，`iter = mod(iFrame,13)`。
-- 当 `iter < 0.5` 时，Buf A 从输入 sprite atlas 取当前帧图像，亮度低于阈值的像素写入自己的 `fragCoord`，其他像素写零。这个 buffer 存的是“最近种子像素坐标”。
-- 后续 12 步中，Buf A 计算 `stepwidth = 2^(11-level)`，在当前像素周围 3x3、间距为 stepwidth 的候选点读取上一轮 nearest coordinate。
-- 每个像素选择距离自己最近的非零种子坐标写回，完成从大步长到小步长的 nearest seed propagation。
-- Buf B 的作用是演示快照：根据 `frame = mod(iTime,15)`，在指定 JFA iter 到来时复制 Buf A，否则保持上一张快照。
-- Image 从 Buf B 读取 nearest seed 坐标，计算当前像素到最近点的方向 `normalize(uv-p)` 和距离 `d`。
-- 前 12 秒/阶段显示 nearest coordinate 调试色；后续阶段用鼠标 x 作为左右分隔：一侧显示方向梯度，另一侧显示彩虹距离环和白色零距离轮廓。
+```text
+A[p].xy = s(p)
+d(p) = ||p - s(p)||
+direction(p) = normalize(p - s(p))
+```
+
+同一份 `s(p)` 可以派生距离、梯度方向、最近点身份或 Voronoi 分区；若一开始只存距离，这些信息就丢失了。
+
+这里得到的是“到种子集合的无符号距离”。若项目需要常见的有正负 SDF，必须再确定像素在形状内还是形状外，或者分别对内外区域做距离传播后相减；JFA 本身不会自动赋予距离正负号。
+
+**2. 指数跳距传播与最近候选比较。** 伪代码中的 `[2]` 调用公共逻辑的 `f传播最近种子`，本例对应 Buffer A 的 12 轮反馈传播。当前跳距为：
+
+```glsl
+float level = clamp(iter - 1.0, 0.0, 11.0);
+int stepwidth = int(exp2(11.0 - level) + 0.5);
+```
+
+它依次产生 `2048, 1024, ..., 1` 的采样间隔。每一轮只检查九个位置，但这些位置保存的候选种子已经从更远处传播而来，因此少量轮次就能覆盖整张图。每个阶段仍然用普通欧氏距离选择赢家：
+
+```glsl
+vec2 candidate = load0(p + offset * stepwidth).xy;
+float d = length(candidate - p);
+if (candidateIsValid && d < bestDistance) {
+    bestSeed = candidate;
+    bestDistance = d;
+}
+```
+
+源码用 `(0,0)` 当无效种子，因此左下角的真实种子会与哨兵值冲突；通用实现更适合增加有效性通道，或使用纹理范围外坐标。
+
+若图像最大边长为 `N`，跳长通常从不小于 `N/2` 的二次幂开始，经过约 `ceil(log2(N))` 轮到达 1。每轮每像素固定比较 9 个候选，所以工作量大致是 `9 * width * height * log2(N)`，而不是“每个像素遍历所有种子”。本例固定从 2048 开始，因此覆盖最高约 4096 像素的画幅。
+
+**3. 快照保持与距离/方向派生。** 伪代码中的 `[3]` 对应 Image 从最近种子坐标派生显示量。Buffer B 先在指定传播轮次复制 Buffer A，其他帧继续写回上一帧快照；它不参与最近点计算，只让某个阶段稳定停留。Image 把种子和当前像素转换到同一宽高比空间，再计算：
+
+```text
+d = length(uv - seedUv)
+n = normalize(uv - seedUv)
+```
+
+`d` 是到最近种子的距离，`n` 是从种子指向当前像素的单位方向。时间前半段显示种子坐标本身，后半段用鼠标分屏显示方向色和循环彩虹距离环。白色零距离区域来自 `abs(d)` 接近零，并没有再次执行轮廓检测。
+
+### 难点效果怎样形成
+
+**为什么 3x3 采样能处理整张图。** 单轮的 3x3 范围很小，但它采样的是“已经从远方带来候选种子的格子”。跳长从大到小，先解决“谁大致在哪个区域最近”，再把边界推进到像素级。这是 JFA 的核心直觉。
+
+**为什么某些角落会有轻微误差。** JFA 不保证每个像素都遇到严格最近的种子。细斜线、尖角、种子密集且距离接近的区域可能有局部错误；严格欧氏距离变换需要不同算法或额外修正。对于实时描边、发光和多数 SDF 预处理，这种误差通常可以接受。
+
+**为什么必须等待完整循环。** Buffer A 的每一帧都在读取上一轮状态。只完成前几轮时，大片区域仍拿着很粗的候选；跳到 `1` 像素尺度后才得到细边界。静态截图、离屏渲染或重置系统若未等待 13 帧，看到的是未收敛的中间场。
+
+**为什么它还不是可直接使用的 signed distance field。** 当前种子是输入图中所有暗像素，所以形状内部大量像素距离为 0，外部得到正距离。要做内描边、布尔运算或内外一致的字体 SDF，还需要边界提取与符号判定。彩虹距离环只能证明最近点传播成立，不能证明已经得到完整有符号距离。
+
+**删层验证。** 关闭上一帧反馈后，每一帧都只能看到初始化种子，远处像素永远收不到最近点；保留反馈但去掉后半段小跳长轮次，大片归属大致正确，细斜边和种子分界会停留在粗糙近似。
+
+## 其他信息
+
+### 可复用技巧
+
+- 为每个像素保存最近种子坐标，再派生距离、方向和区域信息。
+- 用指数递减的跳长在少量反馈帧中传播全局最近点候选。
+- 用第二个 buffer 保存某一步快照，适合做算法教学动画。
+- Image pass 只负责展示，可在同一最近点数据上切换梯度、距离环、边界等多种可视化。
+
+### 局限
+
+- JFA 是近似最近点传播，不等同严格 EDT；对某些几何可能有局部误差。
+- 算法依赖帧序和 feedback buffer，静态截图要等迭代稳定。
+- 当前 demo 使用输入 sprite atlas，不是通用 UI 工具；换图需要改输入资源或初始化逻辑。
 
 ### 教学拆解建议
 
@@ -108,21 +170,6 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 - 建 Buffer B snapshot 面板。显示冻结的某一轮 Buffer A、当前演示阶段、nearest-seed field、方向场、彩虹距离环和边界轮廓。
 - 做近似误差对照。比较 JFA 与小分辨率严格 EDT、误差热力图、斜边/尖角错误、帧序未完成和历史污染样例。
 - 前端展示建议：提供 mask-to-seed initialization viewer、JFA step-by-step propagation、snapshot iteration slider、distance/gradient visualization toggles、EDT error compare 和“最近种子场算法演示非普通视觉特效”提示。
-
-## 其他信息
-
-### 可复用技巧
-
-- 距离变换 buffer 不必直接存距离，存最近种子坐标更容易后续算方向、距离和轮廓。
-- JFA 的步长从大到小指数递减，少量 pass/帧就能覆盖大分辨率。
-- 用第二个 buffer 保存某一步快照，适合做算法教学动画。
-- Image pass 只负责展示，可在同一最近点数据上切换梯度、距离环、边界等多种可视化。
-
-### 局限
-
-- JFA 是近似最近点传播，不等同严格 EDT；对某些几何可能有局部误差。
-- 算法依赖帧序和 feedback buffer，静态截图要等迭代稳定。
-- 当前 demo 使用输入 sprite atlas，不是通用 UI 工具；换图需要改输入资源或初始化逻辑。
 
 ### 二次复查记录
 

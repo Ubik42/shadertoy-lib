@@ -78,20 +78,20 @@
 
 高频辅助技术：
 
-| 技术路径 | 数量 |
+| 辅助章节 | 数量 |
 |---|---:|
-| 技术实现/状态与模拟/多 Pass 管线 | 11 |
-| 技术实现/状态与模拟/反馈 Buffer | 10 |
-| 技术实现/运行能力/依赖外部媒体 | 9 |
-| 技术实现/几何生成/SDF_Raymarching | 8 |
-| 技术实现/运行能力/可完整预览 | 8 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 7 |
-| 技术实现/后处理/色调映射 | 6 |
-| 技术实现/渲染与材质/法线_阴影_AO | 6 |
-| 技术实现/程序信号/Hash_随机 | 5 |
-| 技术实现/音视频与输入/纹理采样 | 5 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 4 |
-| 技术实现/渲染与材质/体积渲染 | 4 |
+| 纹理、Cubemap、视频与外部媒体 | 6 |
+| SDF 基元、布尔组合与 Raymarching | 5 |
+| 法线、阴影、AO 与基础光照 | 3 |
+| Bloom、景深、运动模糊、色调映射与风格化后期 | 3 |
+| 流体、粒子、反应扩散与元胞自动机 | 2 |
+| Shader 内应用、小游戏、GUI 与文字系统 | 2 |
+| 2D 形状函数、mask 与抗锯齿 | 1 |
+| 地形、山谷、沙漠与自然场景 | 1 |
+| 反射、折射、Fresnel 与玻璃/水/晶体 | 1 |
+| 空间重复、镜像、折叠与分形距离估计 | 1 |
+| 星空、星云、行星与宇宙尺度 | 1 |
+| 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 1 |
 
 ## 技术簇与合并阅读
 
@@ -99,7 +99,7 @@
 
 ### 法线、阴影、AO 与基础光照（3）
 
-合并读法：这一组把法线来源、阴影查询和 AO 拆开看。许多画面可信度来自少量方向光、环境项和接触阴影，而不来自复杂材质。 共享技术主要是 技术实现/后处理/色调映射、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/反射_折射_Fresnel。 本章目标仍然是：掌握 Buffer A/B/C/D、上一帧反馈、历史累积、重投影和 pass 分工。
+合并读法：这一组把法线来源、阴影查询和 AO 拆开看。许多画面可信度来自少量方向光、环境项和接触阴影，而不来自复杂材质。 共享技术主要是 法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching。 本章目标仍然是：掌握 Buffer A/B/C/D、上一帧反馈、历史累积、重投影和 pass 分工。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -116,7 +116,7 @@
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_radiance_cascades_gi）
-- 技术标签：法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、Shader 内应用、小游戏、GUI 与文字系统、解析几何求交、曲线_线段距离、SDF_Raymarching、Cubemap、键盘
+- 技术标签：法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、Shader 内应用、小游戏、GUI 与文字系统
 - Pass/Input：pass buffer 2，common 1，cubemap 1，image 1；input buffer 5，keyboard 3，cubemap 2；预览 视觉可预览
 
 **为什么读它**
@@ -154,7 +154,7 @@
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_reservoir_ao）
-- 技术标签：PBR、BRDF、粗糙度与金属度、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、抗锯齿、Hash_随机
+- 技术标签：PBR、BRDF、粗糙度与金属度、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 9，texture 4；预览 完整可预览
 
 **为什么读它**
@@ -192,7 +192,7 @@ Reservoir 的最小形式可以只保存候选、权重和样本数；先理解�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_lpv_sh_propagation_deep）
-- 技术标签：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、体素_网格遍历、色调映射、法线_阴影_AO、路径追踪
+- 技术标签：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 4；预览 完整可预览
 
 **为什么读它**
@@ -230,7 +230,7 @@ Reservoir 的最小形式可以只保存候选、权重和样本数；先理解�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：4 / 进阶，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_jfa_distance_transform）
-- 技术标签：2D 形状函数、mask 与抗锯齿、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、鼠标、纹理采样、Value_Perlin_Simplex 噪声
+- 技术标签：2D 形状函数、mask 与抗锯齿、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体
 - Pass/Input：pass buffer 2，image 1；input buffer 5，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -268,7 +268,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、鼠标、纹理采样、色调映射
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，keyboard 1，musicstream 1，texture 1；预览 视觉可预览
 
 **为什么读它**
@@ -305,7 +305,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sdf_volume_denoising_pipeline）
-- 技术标签：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、键盘、鼠标、抗锯齿
+- 技术标签：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass buffer 4，common 1，cubemap 1，image 1；input buffer 14，cubemap 4，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -343,7 +343,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cubemap_precompute）
-- 技术标签：地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、体素_网格遍历、Cubemap、fBM_多层噪声、Hash_随机
+- 技术标签：地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching
 - Pass/Input：pass common 1，cubemap 1，image 1；input cubemap 2；预览 完整可预览
 
 **为什么读它**
@@ -381,7 +381,7 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
-- 技术标签：纹理、Cubemap、视频与外部媒体、性能、压缩表达、Code Golf 与 Demoscene 技巧、色调映射、Hash_随机、可完整预览、多 Pass 管线
+- 技术标签：纹理、Cubemap、视频与外部媒体、性能、压缩表达、Code Golf 与 Demoscene 技巧
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 3；预览 完整可预览
 
 **为什么读它**
@@ -418,7 +418,7 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：星空、星云、行星与宇宙尺度、Bloom、景深、运动模糊、色调映射与风格化后期、纹理采样、Bloom_Glow、色调映射、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：星空、星云、行星与宇宙尺度、Bloom、景深、运动模糊、色调映射与风格化后期
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
 **为什么读它**
@@ -456,7 +456,7 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：4 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_nearest_neighbor_points）
-- 技术标签：音频、鼠标、键盘与交互控制、流体、粒子、反应扩散与元胞自动机、云、雾、烟与体积积分、曲线_线段距离、SDF_Raymarching、音乐 FFT、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：音频、鼠标、键盘与交互控制、流体、粒子、反应扩散与元胞自动机、云、雾、烟与体积积分
 - Pass/Input：pass buffer 1，image 1；input buffer 2，musicstream 1；预览 完整可预览
 
 **为什么读它**
@@ -492,7 +492,7 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：4 / 进阶，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fake_liquid_heightmap_volume_noise）
-- 技术标签：流体、粒子、反应扩散与元胞自动机、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
+- 技术标签：流体、粒子、反应扩散与元胞自动机、反射、折射、Fresnel 与玻璃/水/晶体
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 1，volume 1；预览 完整可预览
 
 **为什么读它**

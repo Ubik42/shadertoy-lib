@@ -27,39 +27,115 @@ Raymarched reaction-diffusion 是一个把 2D 反应扩散纹理包到 3D 球体
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-代码结构是 self-feedback reaction-diffusion buffer + image raymarch，复杂度为 medium。
+```text
+引用 公共逻辑::反馈状态生命周期
+引用 公共逻辑::双通道模糊竞争反馈
+引用 公共逻辑::状态纹理驱动SDF位移
+引用 公共逻辑::SDF光线步进与几何缓冲
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+函数 f缓冲区A(输出状态 S, 当前像素坐标 F):
+    [1] S = f双通道模糊竞争更新(F / iResolution.xy, iFrame, 上一帧 Buffer A)
 
-- GLSL 行数：343
-- GLSL 字节数：11869
-- 主要函数名：`blur`, `calcAO`, `calcNormal`, `castRay`, `hash`, `hash33`, `hsv2rgb`, `mainImage`, `map`, `noise`, `render`, `rotationMatrix`, `sdSphere`, `setCamera`, `softshadow`, `tx`
+函数 f场景距离(世界点):
+    局部点 = 世界点 - (0, -1.5, 0)
+    局部点 = f应用鼠标与时间旋转(局部点, iMouse, iTime)
+    [2] 球面坐标 = f方向转经纬坐标(f归一化(局部点))
+    模糊状态 = Buffer A[球面坐标].g
 
-- bufferReads: 0
-- textureSamples: 2
-- loops: 3
-- noiseMentions: 22
-- raymarchMentions: 2
-- sdfMentions: 9
-- lightingMentions: 0
-- derivativeMentions: 4
+    [3] 局部半径 = 0.4 + 0.1 * 模糊状态
+    距离 = f球距离(局部点 / 5, 局部半径) * 5
+    材质参数 = iTime / 10 + 模糊状态
+    返回 (距离, 材质参数)
 
-Pass 结构如下：
+函数 f追踪位移球(射线起点, 射线方向):
+    行进距离 = 1
+    材质参数 = 无效
+    [4] 最多循环 50 次:
+        表面距离, 当前材质 = f场景距离(射线起点 + 行进距离 * 射线方向)
+        如果 表面距离 < 0.002 或 行进距离 > 20: 结束循环
+        行进距离 += 表面距离
+        材质参数 = 当前材质
+    返回 (行进距离 <= 20, 行进距离, 材质参数)
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buf A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
+函数 f图像输出(输出颜色 O, 当前像素坐标 F):
+    相机射线 = f生成固定相机射线(F, iResolution)
+    命中数据 = f追踪位移球(相机位置, 相机射线)
+    如果 命中数据.有效:
+        命中点 = 相机位置 + 命中数据.距离 * 相机射线
+        法线 = f距离场中心差分法线(命中点, f场景距离)
+        [5] 基础色 = f色相转RGB(命中数据.材质参数, 饱和度=1, 明度=1)
+        [6] 光照 = f组合软阴影环境遮蔽漫反射镜面与菲涅耳(命中点, 法线, 相机射线)
+        颜色 = f距离雾混合(基础色 * 光照, 命中数据.距离)
+    否则: 颜色 = f天空色(相机射线)
+    O = (f伽马校正(颜色), 1)
+```
 
-核心链路：
+### 逻辑梳理
 
-- `Buf A` 的 `x` 通道保存当前 reaction-diffusion 值，`y` 通道保存 `x` 的 3x3 加权 blur；前几帧用 `hash33` 噪声初始化。
-- 每帧先计算 `avgReactDiff = blur(uv)`，再从上一帧 `y` 通道取邻域差分近似 Laplacian / gradient，把 `uv` 沿梯度偏移一点。
-- `newReactDiff` 由上一帧 `x`、随机衰减项和 `dot(texture(...).xy, vec2(1,-1))*0.145` 更新，形成会持续长出斑纹的反馈纹理。
-- `Image` pass 把 sphere normal 转成经纬 UV，采样 `iChannel0.y` 作为 `y`，用 `0.4 + 0.1*y` 改变球半径，得到真正参与 raymarch 的凹凸位移。
-- `castRay` 最多 50 步，命中后用 `calcNormal`、`calcAO`、`softshadow` 和 hue mapping `hsv2rgb(vec3(iTime/10 + y, 1, 1))` 形成彩色凸起表面。
+1. Buffer A 完整复用二维双通道竞争反馈：R 是主值，G 是 R 的 3x3 模糊，前 10 帧噪声初始化。
+2. Image 对每个 raymarch 查询点先平移到球体局部空间，再按鼠标和时间旋转模型。
+3. 局部点归一化后转成经纬 UV，使用该 UV 从 Buffer A 的 G 通道读取已经沉淀的细胞纹理。
+4. G 将局部球半径从 0.4 提高到 0.5；整体再乘尺度 5，所以世界空间球半径在 2.0 到 2.5 之间变化。
+5. 射线最多推进 50 步，命中后重新差分这条位移距离场，法线、AO 和软阴影都会读取真实凸起。
+6. 同一个 G 还与时间相加成为 HSV 色相，细胞状态因此同时控制几何和颜色。
+7. 天空、直接光、背光、菲涅耳、镜面和距离雾完成最终三维展示。
+
+### 关键算法
+
+**1. 模拟部分完全继承二维锚点。** 伪代码中的 `[1]` 复用[双通道模糊竞争反馈](../公共逻辑/双通道模糊竞争反馈.md)，源码与 [Reaction Diffusion - 2 Pass](XsG3z1-Reaction_Diffusion_-_2_Pass.md) 使用同一结构：3x3 模糊写 G，G 梯度偏移 UV，R 按噪声、衰减和 `0.145*(R-G)` 更新。这里没有新增化学模型；本例真正新增的是 Image 如何消费 G。
+
+**2. 经纬 UV 把二维状态贴到球面参数域。** 伪代码中的 `[2]` 对应：
+
+```glsl
+vec3 p = normalize(pos);
+uv.x = 0.5 + atan(p.z, p.x) / (2.0*PI);
+uv.y = 0.5 - asin(p.y) / PI;
+```
+
+经度由 x/z 方向角得到，纬度由 y 的反正弦得到。`uv.x=0/1` 是同一条经线，纹理若不水平无缝会出现接缝；纬线在极点汇聚，同样大小的二维细胞会被横向压缩。鼠标和时间先旋转局部点，改变的是球体朝向而不是 Buffer 本身。
+
+**3. G 真正进入 SDF 半径。** 伪代码中的 `[3]` 复用[状态纹理驱动 SDF 位移](../公共逻辑/状态纹理驱动SDF位移.md)：
+
+```glsl
+float y = texture(iChannel0, uv).y;
+float sd = sdSphere(pos/5.0, 0.4 + 0.1*y) * 5.0;
+```
+
+展开后约为 `length(pos)-5*(0.4+0.1y)`，所以基础世界半径为 2，最大外凸 0.5。它不是只改法线的 bump；零等值面、轮廓和阴影都会随 G 改变。状态高频越强，这个径向函数越偏离严格 SDF，固定 `t+=distance` 越可能跨过细凸起。
+
+**4. 位移场上的 sphere tracing。** 伪代码中的 `[4]` 复用[SDF 光线步进与几何缓冲](../公共逻辑/SDF光线步进与几何缓冲.md)。射线从 `t=1` 开始，最大距离 20、阈值 `0.002`、上限 50 步。源码只在成功推进后保存材质参数 `m`，命中循环触发 break 时使用的是前一步附近的值；由于状态沿表面连续，颜色通常仍接近命中点，但更严谨的实现应在最终命中点重新查询材质。
+
+**5. 状态同时控制色相。** 伪代码中的 `[5]` 使用 `m=iTime/10+G` 作为 HSV hue。时间让全局色相缓慢轮转，G 让不同细胞处于不同色相；几何幅度固定为 `0.1*G`，颜色变化幅度却是完整 G，说明同一状态在几何和材质中使用了不同尺度。
+
+**6. 光照读取的是位移后的表面。** 伪代码中的 `[6]` 对最终距离场做 `0.001` 中心差分法线，AO 沿法线采 5 次，软阴影沿光线最多 16 步；漫反射、镜面、背光、天光、Fresnel 和雾再合成。因为这些查询都会调用 `map` 并采样 Buffer A，位移纹理不只改变基础命中，也进入所有二级几何查询，成本明显高于把 RD 当普通颜色贴图。
+
+### 难点效果怎样形成
+
+**为什么二维斑图会成为真实凸起。** G 被加入球半径，sphere tracing 命中点随状态改变；法线、AO 和阴影再从位移后的距离场重建。去掉 `0.1*G` 后仍有彩色细胞，但轮廓、遮蔽和表面起伏都会消失。
+
+**为什么球面接缝和极点是算法问题。** Buffer 在方形 UV 中连续演化，并不知道左右边界将在球上相接，也不知道极点会汇聚。若反馈采样器没有 repeat 或图案不匹配，三维映射会暴露二维拓扑差异。
+
+**为什么这条距离不再严格安全。** 半径随方向快速变化，`length(p)-radius(direction)` 只是径向隐式面，不保证给出到最近表面的欧氏距离。位移幅度 0.5 相对球半径不小，细胞高频处可能需要步长缩放才能更稳。
+
+**为什么本篇应在二维 RD 之后阅读。** Buffer 算法没有新内容，难点全部转移到“状态怎样进入三维参数域与 SDF”。先掌握二维 RG 状态，才能判断三维起伏来自模拟、映射还是光照。
+
+## 其他信息
+
+### 可复用技巧
+
+- 用一个 buffer 同时存“原始值”和“模糊值”，下一帧就能低成本取近似扩散项。
+- 反应扩散纹理不只可以做颜色，也可以作为 SDF 半径、法线或粗糙度的驱动源。
+- 球面 UV 映射让二维反馈纹理快速变成 3D 生物/行星表面，但要注意极点和接缝。
+- 固定相机加鼠标旋转模型，适合做材质实验的展示模式。
+
+### 局限
+
+- Buffer 需要预热数帧，第一帧噪声状态不能代表最终图案。
+- 这里的 reaction-diffusion 是视觉化简公式，不是完整 Gray-Scott 参数系统；如果要教学严谨模型，需要另开条目。
+- 经纬 UV 会带来球体接缝和极点压缩，近距离镜头可能暴露纹理畸变。
+- no external media dependency detected
 
 ### 教学拆解建议
 
@@ -100,22 +176,6 @@ Raymarched reaction-diffusion 可作为“2D 模拟纹理驱动 3D SDF”的清�
 - 关键对照：只贴色球、RD 位移球、位移加法线阴影三种模式应并排展示，帮助用户理解同一个反馈通道如何从颜色变成几何。
 - 学习边界：它不是严谨 Gray-Scott 化学模型，重点在纹理反馈如何驱动 SDF displacement；经纬 UV 接缝和极点压缩要显式标记。
 - 前端展示建议：做成“feedback texture -> SDF displacement 教学页”，提供预热帧控制、球面接缝显示和位移强度滑条。
-
-## 其他信息
-
-### 可复用技巧
-
-- 用一个 buffer 同时存“原始值”和“模糊值”，下一帧就能低成本取近似扩散项。
-- 反应扩散纹理不只可以做颜色，也可以作为 SDF 半径、法线或粗糙度的驱动源。
-- 球面 UV 映射让二维反馈纹理快速变成 3D 生物/行星表面，但要注意极点和接缝。
-- 固定相机加鼠标旋转模型，适合做材质实验的展示模式。
-
-### 局限
-
-- Buffer 需要预热数帧，第一帧噪声状态不能代表最终图案。
-- 这里的 reaction-diffusion 是视觉化简公式，不是完整 Gray-Scott 参数系统；如果要教学严谨模型，需要另开条目。
-- 经纬 UV 会带来球体接缝和极点压缩，近距离镜头可能暴露纹理畸变。
-- no external media dependency detected
 
 ### 二次复查记录
 

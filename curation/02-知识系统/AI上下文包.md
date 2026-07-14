@@ -7,9 +7,10 @@
 1. 临时查询优先用 `npm run knowledge:query`。
 2. 需要按概念、案例、对照、风险检索时，优先用 `机器索引/ai-learning-chunks.jsonl`。
 3. 只需要一行一个 shader 的基础摄取时，用 `机器索引/shader-index.jsonl`。
-4. 需要树形导航、主分类、技术筛选或前端过滤时，用 `机器索引/shader-taxonomy.json`。
-5. `curation/01-深读源文档/逐篇分析/*.md` 是人工深读后的权威来源。
-6. 需要视觉或源码证据时，读取记录里的 `render_sample` 和 `source_files`。
+4. 需要分类、学习顺序和章节关系时，只用 `机器索引/shader-learning-map.jsonl` 与 `1000个Shader学习地图与分类树.md`。
+5. `topics` 只用于扩大检索召回，不能作为 Shader 的主分类或学习顺序。
+6. `curation/01-深读源文档/逐篇分析/*.md` 是单篇算法判断的权威来源。
+7. 需要视觉或源码证据时，读取记录里的 `render_sample` 和 `source_files`。
 
 ## 记录字段
 
@@ -18,16 +19,17 @@
 - `document_path`：深读分析 Markdown。
 - `render_sample`：本地截图路径。
 - `source_files`：`local_folder` 下的本地 GLSL 文件。
-- `topics`：归一化后的学习/检索主题。
+- `topics`：宽泛检索主题，只能用来召回候选，不能替代人工学习分类。
 - `preview_capability`, `preview_capability_label`, `preview_capability_notes`：当前本地预览支持状态。
 - `rewritten_summary`, `visual_summary`, `code_understanding`, `reusable_tips`, `limitations`, `second_pass_review`, `quality_audit`：整理后的分析段落。
 - `rights_flags`：从深读状态提取的本地复用和署名风险标记。
 
-## 分类文件
+## 权威分类文件
 
-- `机器索引/shader-taxonomy.json`：一条记录对应一个 shader，包含主分类路径、辅助技术路径、置信度和证据。
-- `机器索引/taxonomy-tree.json`：带视觉路径/全部路径计数的扁平树节点，适合前端导航。
-- `分类地图.md`：带代表案例的中文分类浏览页。
+- `learning-overrides.json`：1000 条人工深读分类覆盖，`review_status` 全部为 `manual_deep_read`。
+- `机器索引/shader-learning-map.jsonl`：每篇唯一主章节、辅助章节、难度、角色与人工复核状态。
+- `1000个Shader学习地图与分类树.md`：1000 篇唯一归类的全量树与正式学习顺序。
+- `学习分类进度.md`：人工覆盖数量和各阶段、章节计数。
 
 ## AI Chunk 文件
 
@@ -44,28 +46,27 @@ npm run knowledge:query -- --id=XtyGWD --json
 npm run knowledge:chunks
 npm run knowledge:chunk-query -- --q="液态玻璃 折射" --type=case --limit=8
 npm run knowledge:chunk-query -- --q="oilArt 黑屏" --type=risk --context
-npm run taxonomy:build
 ```
 
-## 可用主题
+## 检索主题（非分类）
 
-- `shader-fundamentals` (810): Shader 基础与坐标系统
-- `raymarching-sdf` (823): 光线步进 / 距离场 SDF
+- `shader-fundamentals` (809): Shader 基础与坐标系统
+- `raymarching-sdf` (824): 光线步进 / 距离场 SDF
 - `procedural-noise` (624): 程序噪声 / fBM
 - `fractal-folding` (362): 分形 / 空间折叠
 - `volumetric-clouds` (501): 体积渲染 / 云 / 大气
-- `water-terrain-nature` (370): 水体 / 地形 / 自然
+- `water-terrain-nature` (368): 水体 / 地形 / 自然
 - `lighting-materials` (834): 光照 / 材质
 - `path-tracing` (86): 路径追踪 / 光线追踪
-- `postprocessing` (584): 后处理 / 图像滤镜
-- `multi-pass-feedback` (480): 多 Pass / 反馈
-- `simulation-fluid` (353): 模拟 / 流体状态
+- `postprocessing` (587): 后处理 / 图像滤镜
+- `multi-pass-feedback` (479): 多 Pass / 反馈
+- `simulation-fluid` (350): 模拟 / 流体状态
 - `patterns-geometry` (567): 图案 / 几何 / 平铺
-- `space-energy` (504): 太空 / 火焰 / 能量
+- `space-energy` (501): 太空 / 火焰 / 能量
 - `audio-sound` (92): 音频 / 声音
-- `interaction-game-ui` (617): 交互 / 游戏 / UI
-- `texture-media` (513): 纹理 / 媒体采样
-- `optimization-code-golf` (245): 优化 / 短代码
-- `visual-composition` (854): 视觉构图 / 风格
+- `interaction-game-ui` (612): 交互 / 游戏 / UI
+- `texture-media` (512): 纹理 / 媒体采样
+- `optimization-code-golf` (244): 优化 / 短代码
+- `visual-composition` (852): 视觉构图 / 风格
 
 已索引 shader 数量：1000
