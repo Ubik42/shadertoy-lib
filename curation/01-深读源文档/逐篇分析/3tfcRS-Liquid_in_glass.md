@@ -20,6 +20,313 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
+### 完整带中文注释源码
+
+以下按本地文件和实际执行顺序收录。中文注释标出状态 texel、坐标变换、介质切换和停止条件；保留原函数顺序，读者可以直接将这段与 `assets/love-top-1000/000179-3tfcRS-Liquid_in_glass/` 对照。
+
+#### Buffer A：状态、SDF 与透明介质 raymarch
+
+```glsl
+// Buffer A：既保存上一帧交互状态，也输出本帧画面。
+#define LAST_FRAME iChannel0
+#define SKYBOX(v) texture(iChannel1, v).rgb
+#define KEY_SAMPLER iChannel2
+
+#define PI 3.141592653589793
+#define HALFPI 1.570796326794896
+#define SQRT2INV 0.7071067811865475
+#define POLAR(theta) vec3(cos(theta), 0.0, sin(theta))
+#define SPHERICAL(theta, phi) (sin(phi) * POLAR(theta) + vec3(0.0, cos(phi), 0.0))
+
+// 键盘纹理中的按键索引：分别切掉 opacity、折射，或显示步数/法线。
+#define KEY_A 65
+#define KEY_S 83
+#define KEY_D 68
+#define KEY_F 70
+
+// GLSL refract 在全反射时返回零向量；改用反射方向可以让 ray 继续有效。
+vec3 refractFix(vec3 I, vec3 N, float eta) {
+    float k = 1.0 - eta * eta * (1.0 - dot(N, I) * dot(N, I));
+    return k < 0.0
+        ? reflect(I, N)
+        : eta * I - (eta * dot(N, I) + sqrt(k)) * N;
+}
+
+// 前景以 alpha 覆盖背景。内部介质每步写入的颜色会按这个规则累积。
+vec4 blendOnto(vec4 cFront, vec4 cBehind) {
+    return cFront + (1.0 - cFront.a) * cBehind;
+}
+vec4 blendOnto(vec4 cFront, vec3 cBehind) {
+    return cFront + (1.0 - cFront.a) * vec4(cBehind, 1.0);
+}
+
+// 四元数只用于容器的演示旋转；状态仍只占一个 vec4 texel。
+#define QID vec4(0.0, 0.0, 0.0, 1.0)
+vec4 slerp(vec4 a, vec4 b, float t) {
+    float d = dot(a, b);
+    vec4 a2 = a;
+    if (d < 0.0) { d = -d; a2 = -a; }
+    if (d > 0.999) return normalize(mix(a2, b, t));
+    float theta = acos(d);
+    return (sin((1.0-t) * theta) * a2 + sin(t * theta) * b) / sin(theta);
+}
+vec4 qMul(vec4 a, vec4 b) {
+    return vec4(
+        a.w*b.x + a.x*b.w + a.y*b.z - a.z*b.y,
+        a.w*b.y - a.x*b.z + a.y*b.w + a.z*b.x,
+        a.w*b.z + a.x*b.y - a.y*b.x + a.z*b.w,
+        a.w*b.w - a.x*b.x - a.y*b.y - a.z*b.z
+    );
+}
+vec4 qConj(vec4 q) { return vec4(-q.xyz, q.w); }
+vec4 qRot(vec3 nvAxis, float angle) {
+    return vec4(nvAxis * sin(angle * 0.5), cos(angle * 0.5));
+}
+mat3 qToMat(vec4 q) {
+    float wx = q.w*q.x, wy = q.w*q.y, wz = q.w*q.z;
+    float xx = q.x*q.x, xy = q.x*q.y, xz = q.x*q.z;
+    float yy = q.y*q.y, yz = q.y*q.z, zz = q.z*q.z;
+    return mat3(
+        1.0 - 2.0*(yy + zz), 2.0*(xy + wz),       2.0*(xz - wy),
+        2.0*(xy - wz),       1.0 - 2.0*(xx + zz), 2.0*(yz + wx),
+        2.0*(xz + wy),       2.0*(yz - wx),       1.0 - 2.0*(xx + yy)
+    );
+}
+
+// Buffer A 的 (0..4, 0) 五个 texel 是状态表，不能被普通画面覆盖。
+struct state {
+    vec3 p;  // 容器/摆锤中心
+    vec3 q;  // 鼠标投影得到的目标位置
+    vec3 v;  // 液面法线，同时是摆锤 bob 方向
+    vec3 L;  // 简化角动量
+    vec4 pr; // 容器旋转四元数
+};
+
+state readState() {
+    state s = state(vec3(0.0), vec3(0.0),
+        vec3(0.0, -cos(0.25*PI), sin(0.25*PI)), vec3(0.0, 0.5, 0.0), QID);
+    if (iFrame > 0) {
+        s.p  = texelFetch(LAST_FRAME, ivec2(0, 0), 0).xyz;
+        s.q  = texelFetch(LAST_FRAME, ivec2(1, 0), 0).xyz;
+        s.v  = texelFetch(LAST_FRAME, ivec2(2, 0), 0).xyz;
+        s.L  = texelFetch(LAST_FRAME, ivec2(3, 0), 0).xyz;
+        s.pr = texelFetch(LAST_FRAME, ivec2(4, 0), 0);
+    }
+    return s;
+}
+
+// 只在这五个像素写状态；其他像素保留 mainColor 的画面输出。
+void writeState(in state s, in vec2 fragCoord, inout vec4 fragColor) {
+    if (abs(fragCoord.y - 0.5) < 0.5) {
+        if      (abs(fragCoord.x - 0.5) < 0.5) fragColor = vec4(s.p, 1.0);
+        else if (abs(fragCoord.x - 1.5) < 0.5) fragColor = vec4(s.q, 1.0);
+        else if (abs(fragCoord.x - 2.5) < 0.5) fragColor = vec4(s.v, 1.0);
+        else if (abs(fragCoord.x - 3.5) < 0.5) fragColor = vec4(s.L, 1.0);
+        else if (abs(fragCoord.x - 4.5) < 0.5) fragColor = s.pr;
+    }
+}
+
+#define RES iResolution
+#define TAN_HALF_FOVY 0.5773502691896257
+vec3 nvCamDirFromClip(vec3 iResolution, vec3 nvFw, vec2 clip) {
+    vec3 nvRt = normalize(cross(nvFw, vec3(0.0, 1.0, 0.0)));
+    vec3 nvUp = cross(nvRt, nvFw);
+    return normalize(TAN_HALF_FOVY *
+        (clip.x * (RES.x / RES.y) * nvRt + clip.y * nvUp) + nvFw);
+}
+void getCamera(in state s, in vec2 uv, out vec3 camPos, out vec3 nvCamDir) {
+    vec2 mouseAng = vec2(HALFPI*0.75, PI*0.45) +
+        0.2 * vec2(cos(0.5*iTime), sin(0.5*iTime));
+    camPos = vec3(0.0, 2.0, 0.0) + 5.0 * SPHERICAL(mouseAng.x, mouseAng.y);
+    vec3 lookTarget = mix(vec3(0.0), s.p, 0.05);
+    vec3 nvCamFw = normalize(lookTarget - camPos);
+    nvCamDir = nvCamDirFromClip(iResolution, nvCamFw, uv*2.0 - 1.0);
+}
+
+// 鼠标驱动目标 q，目标产生加速度/扭矩，扭矩再改变液面方向 v。
+void updateState(inout state s) {
+    if (iMouse.z > 0.5) {
+        vec3 camPos, nvCamDir;
+        getCamera(s, iMouse.xy / iResolution.xy, camPos, nvCamDir);
+        float t = -camPos.y / nvCamDir.y; // 相机 ray 与 y=0 平面的交点
+        if (t > 0.0 && t < 50.0) {
+            s.q = camPos + t * nvCamDir;
+            float qToCenter = length(s.q);
+            if (qToCenter > 5.0) s.q *= 5.0 / qToCenter;
+        }
+    }
+    float tmod = mod(iTime + 6.0, 9.0);
+    vec4 qr = tmod < 3.0 ? qRot(vec3( SQRT2INV, 0.0, SQRT2INV), 0.75*PI) :
+              tmod < 6.0 ? qRot(vec3(-SQRT2INV, 0.0, SQRT2INV), 0.5*PI) : QID;
+    s.p += 0.25 * (s.q - s.p);
+    s.pr = normalize(slerp(s.pr, qr, 0.075));
+    vec3 a = -0.25 * (s.q - s.p) + vec3(0.0, -1.0, 0.0);
+    a = qToMat(qConj(s.pr)) * a; // 转到容器局部空间
+    vec3 T = cross(s.v, a);
+    s.L = 0.96 * s.L + 0.2 * T;
+    float ang = 0.25 * length(s.L);
+    if (ang > 0.0001) s.v = normalize(qToMat(qRot(normalize(s.L), ang)) * s.v);
+}
+
+#define BOUNDING_SPHERE_RADIUS 4.0
+#define GLASS_THICKNESS 0.25
+float sdfPlane(vec3 planePoint, vec3 nvPlaneN, vec3 p) {
+    return dot(p - planePoint, nvPlaneN);
+}
+// 将任意 signed distance 限在 [a,b] 厚度区间内，得到玻璃壳。
+float sdfInterval(float a, float b, float x) {
+    return abs(x - 0.5*(a+b)) - 0.5*(b-a);
+}
+float opSubtraction(float d1, float d2) { return max(-d1, d2); }
+float opSmoothSubtraction(float d1, float d2, float k) {
+    float h = clamp(0.5 - 0.5*(d2+d1)/k, 0.0, 1.0);
+    return mix(d2, -d1, h) + k*h*(1.0-h);
+}
+// 外壳为超椭球，挖掉内圆柱。这里是容器的母体距离场。
+float sdfContainer(vec3 p, state s) {
+    vec3 d = abs(p - s.p);
+    vec3 d2 = d*d;
+    float sdBase = pow(dot(d2, d2), 0.25) - 2.0;
+    float sdInner = length(d.xz) - 0.6;
+    return opSmoothSubtraction(sdInner, sdBase, 0.5);
+}
+// 水体是容器内部再被倾斜平面裁切；v 直接决定液面方向。
+float sdfWater(vec3 p, state s) {
+    float dglass = sdfContainer(p, s);
+    float dsurf = sdfPlane(s.p - 0.25*s.v, -s.v, p);
+    return opSubtraction(opSmoothSubtraction(dsurf, dglass, 0.15), dglass);
+}
+float sdfGlass(vec3 p, state s) {
+    return sdfInterval(0.0, GLASS_THICKNESS, sdfContainer(p, s));
+}
+#define SDF_N_EPS 0.005
+#define SDF_NORMAL(sdfFn, p, s) normalize(vec3( \
+    sdfFn(p+vec3(SDF_N_EPS,0.0,0.0),s)-sdfFn(p-vec3(SDF_N_EPS,0.0,0.0),s), \
+    sdfFn(p+vec3(0.0,SDF_N_EPS,0.0),s)-sdfFn(p-vec3(0.0,SDF_N_EPS,0.0),s), \
+    sdfFn(p+vec3(0.0,0.0,SDF_N_EPS),s)-sdfFn(p-vec3(0.0,0.0,SDF_N_EPS),s)))
+
+#define SDF_EPS 0.01
+#define DSTEP_ADJUST_EPS 0.02
+#define STEPS 80
+#define LIGHT_COLOR vec3(1.0)
+#define GLASS_COLOR vec3(0.01, 0.0, 0.4)
+#define GLASS_OPACITY 0.6
+#define WATER_COLOR vec3(1.0)
+#define WATER_OPACITY 0.15
+#define IR_AIR 1.0
+#define IR_GLASS 1.5
+#define IR_WATER 1.333
+#define SUBSTANCE_AIR 0
+#define SUBSTANCE_GLASS 1
+#define SUBSTANCE_WATER 2
+
+vec4 computeSpecular(float coefficient, float exponent, vec3 n, vec3 toLight, vec3 toCam) {
+    vec3 h = normalize(toLight + toCam);
+    return coefficient * pow(max(0.0, dot(n, h)), exponent) * vec4(LIGHT_COLOR, 1.0);
+}
+
+// 一条 ray 只保存当前介质；遇到界面时切换 air/glass/water 并更新方向。
+void march(in state s, in vec3 pRay, in vec3 nvRayIn, out vec4 color, out vec3 nvRayOut) {
+    bool skipOpacity = texelFetch(KEY_SAMPLER, ivec2(KEY_A, 0), 0).x > 0.5;
+    bool skipRefraction = texelFetch(KEY_SAMPLER, ivec2(KEY_S, 0), 0).x > 0.5;
+    bool debugSteps = texelFetch(KEY_SAMPLER, ivec2(KEY_D, 0), 0).x > 0.5;
+    bool debugNormal = texelFetch(KEY_SAMPLER, ivec2(KEY_F, 0), 0).x > 0.5;
+    vec3 pLightO = pRay + vec3(0.0, 10.0, 0.0);
+    mat3 prMatInv = qToMat(qConj(s.pr));
+    vec3 pCam = prMatInv * (pRay - s.p) + s.p;
+    vec3 pLight = prMatInv * (pLightO - s.p) + s.p;
+    vec3 pCur = pCam;
+    vec3 nvRayCur = prMatInv * nvRayIn;
+    color = vec4(0.0);
+    int curSubstance = SUBSTANCE_AIR;
+    int i = 0;
+    for (; i < STEPS; i++) {
+        vec3 centerToCur = pCur - s.p;
+        // 远离包围球且继续朝外，或颜色已不透明，均停止 marcher。
+        if ((length(centerToCur) > BOUNDING_SPHERE_RADIUS && dot(nvRayCur, centerToCur) > 0.0) ||
+            color.a > 0.95) break;
+
+        float sdGlass = sdfGlass(pCur, s);
+        float sdWater = sdfWater(pCur, s);
+        vec3 dpStep = abs(min(sdGlass, sdWater)) * nvRayCur;
+        vec3 nvGlass = SDF_NORMAL(sdfGlass, pCur, s);
+        vec3 nvWater = SDF_NORMAL(sdfWater, pCur, s);
+
+        if (curSubstance == SUBSTANCE_AIR) {
+            if (sdGlass < SDF_EPS && dot(nvGlass, nvRayCur) < 0.0) {
+                curSubstance = SUBSTANCE_GLASS;
+                color = blendOnto(color, computeSpecular(0.8, 80.0, nvGlass,
+                    normalize(pLight-pCur), normalize(pCam-pCur)));
+                float cosHit = clamp(dot(nvGlass, -nvRayCur), 0.0, 1.0);
+                float r0 = pow((IR_GLASS-IR_AIR)/(IR_GLASS+IR_AIR), 2.0);
+                float refl = mix(r0, 1.0, pow(1.0-cosHit, 3.0));
+                color = blendOnto(color, refl * vec4(SKYBOX(reflect(nvRayCur, nvGlass)), 1.0));
+                dpStep = sdGlass*nvRayCur - DSTEP_ADJUST_EPS*nvGlass;
+                if (!skipRefraction) nvRayCur = refractFix(nvRayCur, nvGlass, IR_AIR/IR_GLASS);
+            } else if (sdWater < SDF_EPS && dot(nvWater, nvRayCur) < 0.0) {
+                curSubstance = SUBSTANCE_WATER;
+                color = blendOnto(color, computeSpecular(1.0, 40.0, nvWater,
+                    normalize(pLight-pCur), normalize(pCam-pCur)));
+                float cosHit = clamp(dot(nvWater, -nvRayCur), 0.0, 1.0);
+                float r0 = pow((IR_WATER-IR_AIR)/(IR_WATER+IR_AIR), 2.0);
+                float refl = mix(r0, 1.0, pow(1.0-cosHit, 5.0));
+                color = blendOnto(color, refl * vec4(SKYBOX(reflect(nvRayCur, nvWater)), 1.0));
+                dpStep = sdWater*nvRayCur - DSTEP_ADJUST_EPS*nvWater;
+                if (!skipRefraction) nvRayCur = refractFix(nvRayCur, nvWater, IR_AIR/IR_WATER);
+            }
+        } else if (curSubstance == SUBSTANCE_GLASS) {
+            float d = -sdGlass; vec3 n = -nvGlass; // 内部距离和法线都反向解释
+            dpStep = abs(d) * nvRayCur;
+            if (!skipOpacity) color = blendOnto(color,
+                clamp(GLASS_OPACITY*d, 0.0, 1.0) * vec4(GLASS_COLOR, 1.0));
+            if (d < SDF_EPS && dot(n, nvRayCur) < 0.0) {
+                curSubstance = SUBSTANCE_AIR;
+                dpStep = d*nvRayCur - DSTEP_ADJUST_EPS*n;
+                if (!skipRefraction) nvRayCur = refractFix(nvRayCur, n, IR_GLASS/IR_AIR);
+            }
+        } else {
+            float d = -sdWater; vec3 n = -nvWater;
+            dpStep = abs(d) * nvRayCur;
+            if (!skipOpacity) color = blendOnto(color,
+                clamp(WATER_OPACITY*d, 0.0, 1.0) * vec4(WATER_COLOR, 1.0));
+            if (d < SDF_EPS && dot(n, nvRayCur) < 0.0) {
+                curSubstance = SUBSTANCE_AIR;
+                dpStep = d*nvRayCur - DSTEP_ADJUST_EPS*n;
+                if (!skipRefraction) nvRayCur = refractFix(nvRayCur, n, IR_WATER/IR_AIR);
+            }
+        }
+        pCur += dpStep;
+    }
+    nvRayOut = qToMat(s.pr) * nvRayCur; // 采样 cubemap 前回到世界空间
+    if (debugSteps) color = vec4(vec3(float(i)/float(STEPS)), 1.0);
+    else if (debugNormal) color = vec4(0.5 + 0.5*nvRayOut, 1.0);
+}
+
+vec4 mainColor(vec2 fragCoord, state s) {
+    vec3 camPos, nvCamDir;
+    getCamera(s, fragCoord / RES.xy, camPos, nvCamDir);
+    vec4 color; vec3 nvRayOut;
+    march(s, camPos, nvCamDir, color, nvRayOut);
+    return blendOnto(color, SKYBOX(nvRayOut)); // 未被介质覆盖的部分才显示天空盒
+}
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    state s = readState();
+    fragColor = mainColor(fragCoord, s);
+    updateState(s);
+    writeState(s, fragCoord, fragColor);
+}
+```
+
+#### Image：仅呈现 Buffer A
+
+```glsl
+// Image 不参与物理或透明计算，只复制 Buffer A 的最终画面。
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = fragCoord / iResolution.xy;
+    fragColor = textureLod(iChannel0, uv, 0.0);
+}
+```
+
 ### Pass 与数据流
 
 这篇是“玻璃容器与液体状态机”的最小核心案例。它和 `Multiple Transparency` 的区别很明确：这里没有保留反射/折射子树，也没有固定 ray stack；它沿一条 ray 前进，并维护当前 ray 正处在 `air`、`glass` 还是 `water`。教学重点是“介质状态和界面事件”，不是多透明对象的分支合成。

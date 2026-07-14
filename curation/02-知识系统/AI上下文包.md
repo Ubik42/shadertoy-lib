@@ -49,7 +49,7 @@ npm run taxonomy:build
 
 ## 可用主题
 
-- `shader-fundamentals` (808): Shader 基础与坐标系统
+- `shader-fundamentals` (810): Shader 基础与坐标系统
 - `raymarching-sdf` (823): 光线步进 / 距离场 SDF
 - `procedural-noise` (624): 程序噪声 / fBM
 - `fractal-folding` (362): 分形 / 空间折叠

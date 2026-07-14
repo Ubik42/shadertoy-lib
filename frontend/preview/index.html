@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Shader 知识库预览</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h1>Shader 知识库</h1>
+          <p id="corpus-summary">Loading...</p>
+        </div>
+        <input id="search" type="search" placeholder="搜索编号、中文分析、效果、标签、作者、ID" />
+        <div class="filter-grid" aria-label="结构化筛选">
+          <label class="filter-control">
+            <span>预览能力</span>
+            <select id="capability-filter" aria-label="按本地预览能力筛选">
+              <option value="all">全部</option>
+              <option value="complete">完整可预览</option>
+              <option value="visual-only">视觉可预览</option>
+              <option value="missing-media">媒体缺失</option>
+              <option value="unsupported-audio">音频受限</option>
+              <option value="unsupported-video">视频受限</option>
+              <option value="unsupported-volume">Volume 受限</option>
+            </select>
+          </label>
+          <button id="reset-filters" class="filter-reset" type="button">重置筛选</button>
+        </div>
+        <div id="shader-list" class="shader-list" role="listbox" aria-label="Shader 列表"></div>
+      </aside>
+
+      <div id="sidebar-resize" class="sidebar-resize" role="separator" aria-label="调整左侧索引宽度" aria-orientation="vertical" tabindex="0"></div>
+
+      <section class="stage-wrap">
+        <div class="toolbar">
+          <div>
+            <h2 id="shader-title">Loading shader</h2>
+            <p id="shader-subtitle" class="shader-subtitle"></p>
+            <p id="shader-meta"></p>
+            <div id="shader-capability-row" class="capability-row" aria-label="本地预览能力"></div>
+            <div id="audio-controls" class="audio-controls" hidden>
+              <button id="audio-play" class="audio-button" type="button">播放声音</button>
+              <button id="audio-stop" class="audio-button secondary" type="button" disabled>停止</button>
+              <span id="audio-status" class="audio-status">Sound pass 可生成</span>
+            </div>
+            <div id="media-controls" class="audio-controls" hidden>
+              <button id="media-enable" class="audio-button" type="button">启用媒体输入</button>
+              <button id="media-stop" class="audio-button secondary" type="button" disabled>停止媒体</button>
+              <span id="media-status" class="audio-status">媒体输入待启用</span>
+            </div>
+          </div>
+          <div class="toolbar-actions">
+            <span id="fps-meter" class="fps-meter" aria-label="当前渲染帧率">FPS --</span>
+            <a id="glsl-intro-link" href="/curation/02-知识系统/深度教学手册/00-GLSL零基础/说明.md" target="_blank" rel="noreferrer">GLSL 入门</a>
+            <a id="teaching-manual-link" href="/curation/02-知识系统/深度教学手册/说明.md" target="_blank" rel="noreferrer">教学手册</a>
+            <a id="technical-cluster-link" href="/curation/02-知识系统/深度教学手册/技术簇/说明.md" target="_blank" rel="noreferrer">技术簇</a>
+            <a id="shader-link" target="_blank" rel="noreferrer">打开 Shadertoy</a>
+          </div>
+        </div>
+        <div id="stage" class="stage">
+          <div id="canvas-container" class="canvas-container"></div>
+          <pre id="status" class="status">Preparing renderer...</pre>
+        </div>
+        <section class="details">
+          <div class="detail-tabs" role="tablist" aria-label="Shader 详情">
+            <button class="detail-tab is-active" type="button" data-tab="analysis" role="tab" aria-selected="true">中文分析</button>
+            <button class="detail-tab" type="button" data-tab="related" role="tab" aria-selected="false">相似参考</button>
+            <button class="detail-tab" type="button" data-tab="source" role="tab" aria-selected="false">GLSL 源码</button>
+            <button class="detail-tab" type="button" data-tab="markdown" role="tab" aria-selected="false">深读原文</button>
+            <button class="detail-tab" type="button" data-tab="meta" role="tab" aria-selected="false">原始信息</button>
+          </div>
+
+          <article id="panel-analysis" class="detail-panel analysis-panel is-active" data-panel="analysis" role="tabpanel">
+            <div class="section-title">
+              <h3>中文分析</h3>
+              <button id="analysis-doc-link" class="text-action" type="button">查看深读原文</button>
+            </div>
+            <div id="analysis" class="analysis"></div>
+          </article>
+
+          <article id="panel-related" class="detail-panel related-panel" data-panel="related" role="tabpanel" hidden>
+            <div class="section-title">
+              <h3>相似参考</h3>
+              <span id="related-summary" class="path-label"></span>
+            </div>
+            <div id="related-list" class="related-list"></div>
+          </article>
+
+          <article id="panel-source" class="detail-panel source-code-panel" data-panel="source" role="tabpanel" hidden>
+            <div class="section-title">
+              <h3>GLSL 源码</h3>
+              <a id="source-raw-link" target="_blank" rel="noreferrer" hidden>打开原始文件</a>
+            </div>
+            <div class="source-code-layout">
+              <div id="source-file-list" class="source-file-list" aria-label="源码文件列表"></div>
+              <pre id="source-code" class="source-code">选择一个源码文件。</pre>
+            </div>
+          </article>
+
+          <article id="panel-markdown" class="detail-panel markdown-panel" data-panel="markdown" role="tabpanel" hidden>
+            <div class="section-title">
+              <h3>深读原文</h3>
+              <span id="markdown-path" class="path-label"></span>
+            </div>
+            <pre id="markdown-doc" class="markdown-doc">选择带中文深读的 shader 后查看。</pre>
+          </article>
+
+          <article id="panel-meta" class="detail-panel source-panel" data-panel="meta" role="tabpanel" hidden>
+            <h3>原始描述与本地信息</h3>
+            <div id="description" class="description"></div>
+          </article>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

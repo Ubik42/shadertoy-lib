@@ -43,7 +43,7 @@
     "learning:build": "tsx scripts/build-learning-curriculum.ts",
     "classification:audit": "tsx scripts/build-classification-audit.ts",
     "docs:learning-route": "tsx scripts/build-user-learning-route.ts",
-    "preview:dev": "vite --host 127.0.0.1 --port 5177",
+    "preview:dev": "vite --config frontend/vite.config.ts --host 127.0.0.1 --port 5177",
     "render:samples": "tsx scripts/render-samples.ts",
     "preview:render-samples": "npm run render:samples --",
     "scrape": "npm run ingest:scrape --",

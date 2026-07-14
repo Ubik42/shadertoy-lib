@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-14T03:01:05.937Z",
+  "generated_at": "2026-07-14T03:04:47.971Z",
   "taxonomy_source": "curation/02-知识系统/learning-taxonomy-v1.json",
   "override_source": "curation/02-知识系统/learning-overrides.json",
   "shader_index_source": "curation/02-知识系统/机器索引/shader-index.json",
@@ -3647,6 +3647,7 @@
       "document_path": "curation/01-深读源文档/逐篇分析/3tfcRS-Liquid_in_glass.md",
       "likes": 179,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "water-terrain-nature",
         "lighting-materials",
@@ -136890,6 +136891,7 @@
       "document_path": "curation/01-深读源文档/逐篇分析/XtyGWD-Multiple_Transparency.md",
       "likes": 152,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
         "volumetric-clouds",

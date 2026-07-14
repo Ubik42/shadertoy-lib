@@ -12,7 +12,7 @@
 - AI 知识索引：`curation/02-知识系统`
 - 用户阅读入口：`docs/用户阅读/阅读入口.md`
 - 深度教学手册：`curation/02-知识系统/深度教学手册/说明.md`
-- Web 查看器：`preview`
+- Web 查看器：`frontend/preview`
 
 ## 架构边界
 
@@ -26,17 +26,17 @@ scripts/
   -> knowledge                # Markdown -> JSON/JSONL/topic/search index
   -> render                   # 本地渲染截图和验证
 
-preview/
-  -> 本地 shader 渲染、中文分析、GLSL 源码、深读原文查看
+frontend/
+  vite.config.ts
+  preview/                   # 本地 shader 渲染、中文分析、GLSL 源码、深读原文查看
 
 assets/                       # shader 源码、metadata、缩略图、媒体镜像
 artifacts/                    # 渲染截图、验证报告
 curation/                     # 中文深读、教学手册、AI 检索索引
 docs/                         # 中文文档入口
-  用户阅读/                   # 学习路线、阶段复盘、长期计划
+  用户阅读/                   # 学习路线、质量审计、教学手册入口
   工程说明/                   # 架构、流程、查看器和知识系统说明
   生成报告/                   # 队列、媒体缺口、抓取/渲染报告
-  开发计划/                   # 工程开发计划
   外部研究/                   # RenderDoc 等外部研究
 ```
 
@@ -300,13 +300,10 @@ npm run render:samples
 - `docs/工程说明/工程架构.md`
 - `docs/工程说明/知识系统.md`
 - `docs/工程说明/教学手册说明.md`
-- `docs/工程说明/流程管线.md`
 - `docs/工程说明/Web查看器.md`
 - `docs/生成报告/Top1000抓取日志.md`
 - `docs/生成报告/本地渲染验证.md`
-- `docs/开发计划/工程开发计划.md`
 - `docs/生成报告/Shader数据库分析.md`
-- `docs/工程说明/Shader整理流程.md`
 - `docs/生成报告/渲染对比.md`
 - `docs/外部研究/RenderDoc集成分析.md`
 

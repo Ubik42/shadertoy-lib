@@ -50,7 +50,7 @@
 | 环境贴图透明起步 | #975 DragonBall、#16 Playing marble | #285 Ray Marching Experiment n°35、#39 Perspex Web Lattice | 固定几何 + cubemap 反射/折射 + Fresnel/rim 就能成立，但不讨论真实厚度和多次内部反射。 |
 | Fresnel、TIR 与 Beer 基础光路 | #963 Reflect Refract TIR Fresnel RayT、#492 a study of glass | #936 simple refraction test、#704 Refractive Index、#932 A lonely diamond... | #963 是解析求交锚点，负责 Schlick/TIR/Beer/内部 bounce；#492 是 SDF 迁移版，负责 `inside`、`dmod=-1`、distance+材质参数和阶段化 glass study。 |
 | SDF 透明体出口追踪 | #290 IcePrimitives、#512 Refraction + post proc | #149 Spout、#239 prism liquid、#189 Refractive Polyhedron | #290 是可调冰材质实验台，#512 是紧凑 inside/outside 状态机 + bloom，#149 是抛物线水柱高阶应用；共同点是命中外表面后还要在介质内部继续 march 到出射面。 |
-| 多层透明、液体容器与 ray tree | #607 Multiple Transparency、#454 Liquid in glass | #668 Crystal Drops、#609 2015/12/12、#676 Cosmic Marble | 需要记录当前介质、子光线、能量和反向合成；透明对象互相穿透时不能靠简单 alpha 排序。 |
+| 多层透明、液体容器与 ray tree | #454 Liquid in glass、#607 Multiple Transparency | #668 Crystal Drops、#609 2015/12/12、#676 Cosmic Marble | #454 先讲 air/glass/water 介质事件和反馈 texel 交互状态，#607 再讲固定数组 ray stack、child index、能量权重和反向合成；透明对象互相穿透时不能靠简单 alpha 排序。 |
 | 屏幕水膜、高度场与反馈折射 | #8 Heartfelt、#686 Rain Screen | #905 Water、#224 Displacement with Dispersion | 透明感来自 2D height/normal 对背景 UV 的扰动，或 feedback 位移场；没有真实三维水滴体积。 |
 | 体积晶体与内部密度 | #892 Creation Stone、#833 CURIOUS CRYSTAL | #663 Cloudy crystal、#402 marble | 外壳负责入射/出射和 Fresnel，内部密度场负责真正可看的内容；要分开读壳体、厚度和 volume march。 |
 | 光谱、薄膜与色散路径 | #321 Fast Thin-Film Interference、#459 Shuffle box | #269 Bidirectional Laser Tracer、#197 Fractured Orb | 颜色差异来自波长、膜厚、IOR 或路径采样，不应和普通 RGB shift 后期混为一谈。 |
@@ -339,7 +339,7 @@ Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A ra
 
 **做法拆解**
 
-### 当前代码阅读 两 pass 结构。Buffer A 是主场景渲染，Image 是景深与 tonemap。Buffer A 顶部定义 camera、SDF trace、surface lighting 和环境函数，核心实验在 Scene_GetColorAndDepth：它用固定长度 RayInfo rayStack[12] 手动模拟递归光线。 每条 ray 命中后先算 surfaceInfo 和 Fresnel。透明材质会创建折射子 ray，反射材质会创建反射子 ray，并把子 ray 的 index 存在 iChild0/iChild1。前向遍历阶段只生成 ray 树，反向遍历阶段从 stack 尾部向前累积子 ray 颜色，再应用玻璃/酒液吸收和 FX。这样在 GLSL 没有递归的情况下也能处理多层透明。 场景 SDF 包括地面、两个 gloss paint 球、玻璃球/碗、酒杯和酒液。Scene_GetSurfaceInfo 按 material id 设置 albedo、R0、smoothness、transparency 和 refractive index；玻璃和酒液分别有不同折射率和颜色 extinction。Image pass 从 Buffer A 读取颜色和 CoC，用黄金角 32 taps 做景深 gather，再做暖色 ColorGrade 和 Tonemap。 ### 学习拆解与改写 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、…
+### Pass 与数据流 这篇是“多层透明 ray tree”的标准案例。它解决的是 Liquid in glass 没有解决的问题：一次命中透明物体时，反射和折射两条贡献都应该保留，而 GLSL 没有递归函数可用。作者用固定长度数组 RayInfo rayStack[12] 先前向展开反射/折射子光线，再从栈尾反向合成颜色。 | Pass | 输入 | 输出 | 教学作用 | |---|---|---|---| | Buffer A | channel 1 cubemap、channel 2/3 纹理、可读上一帧 buffer | HDR 颜色 + alpha 中的 CoC | SDF 场景、材质、光照、RayInfo rayStack[12]、透明 ray tree 展开与反向合成。 | | Image | iChannel0 = Buffer A | 最终颜色 | 读取 Buffer A 的 RGB 和 CoC，用黄金角 32 taps 做景深，再做 exposure、ColorGrade 和 Tonemap。 | Buffer A 可以分成三层数据流： 1. 场景层：Scene_GetDistance() 组织地面、gloss paint 球、玻璃球/碗、酒杯和酒液。iInsideObject 控制当前 ray 在某个透明物体内时该物体距离取反，从而找出射面。 2. 材质层：Scene_GetSurfaceInfo() 按 material id 输出 vR0、fSmoothness、fTransparency、fRefractiveIndex。玻璃 IOR 为 1.5，酒液 IOR 为 1.3，透明度和…
 
 **独特亮点**
 
@@ -353,7 +353,7 @@ GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成
 
 **对照阅读**
 
-#655 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#899 Crystal Drops / 多 pass 透明液滴光学 shader、#218 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#839 Creation Stone / 透明蓝色宝石/水晶 shader
+#655 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#94 Displacement with Dispersion / 由反馈动力系统驱动的色散位移 shader、#899 Crystal Drops / 多 pass 透明液滴光学 shader、#218 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader
 
 **边界与注意**
 
@@ -377,7 +377,7 @@ GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成
 
 **做法拆解**
 
-### 当前代码阅读 两 pass：Image 直接复制 Buffer A；Buffer A 同时负责物理状态、raymarch 和最终颜色。它在 buffer 前几个 texel 存 state：容器位置 p、鼠标目标 q、液体法线/pendulum bob v、角动量 L 和容器旋转四元数 pr。updateState 用鼠标在地面上的投影驱动目标点，用简化 pendulum torque 更新液面方向，并用 slerp 让容器周期旋转。 几何由三个 SDF 组成：sdfContainer 是 superellipse 外形减去内部圆柱，sdfWater 是容器内被液面平面切出的水体，sdfGlass 是容器 SDF 的壳层 interval。march 维护当前 ray 所处介质：air、glass、water。进入/离开界面时计算法线、specular、Schlick 反射和 refractFix 折射，介质内部按厚度叠加 glass/water opacity，最后用 cubemap skybox 作为背景和反射源。键盘 ASDF 分别控制 opacity、refraction、steps、normal debug。 ### 学习拆解与改写 主学习章节：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体。辅助关联：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机。难度 5，定位：参考样本。 学习说明： 一个把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的 shader。它用少量 texel 保存简化物…
+### Pass 与数据流 这篇是“玻璃容器与液体状态机”的最小核心案例。它和 Multiple Transparency 的区别很明确：这里没有保留反射/折射子树，也没有固定 ray stack；它沿一条 ray 前进，并维护当前 ray 正处在 air、glass 还是 water。教学重点是“介质状态和界面事件”，不是多透明对象的分支合成。 | Pass | 输入 | 输出 | 教学作用 | |---|---|---|---| | Buffer A | iChannel0 = Buffer A 上一帧、iChannel1 cubemap、iChannel2 keyboard、iMouse | 画面颜色，同时在前 5 个 texel 保存状态 | 读取/更新交互物理状态，构建容器/玻璃/水体 SDF，并在 march() 中维护 air/glass/water 介质状态。 | | Image | iChannel0 = Buffer A | 最终颜色 | 只复制 Buffer A，说明主体算法全部在 Buffer A。 | Buffer A 的数据流分两条线： 1. 状态线：readState() 从上一帧前 5 个 texel 读取容器位置 p、鼠标目标 q、液面法线/摆锤向量 v、角动量 L 和容器旋转四元数 pr；updateState() 用鼠标投影、简化 torque 和 slerp 更新它们；writeState() 把新状态写回同一批 texel。 2. 渲染线：相机 ray 进入 march()，先被变换到容器局部空间，再同时查询 sdfGlass() 和 sdfWater()；每遇到界面就根据…
 
 **独特亮点**
 
@@ -391,7 +391,7 @@ GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成
 
 **对照阅读**
 
-#94 Displacement with Dispersion / 由反馈动力系统驱动的色散位移 shader、#839 Creation Stone / 透明蓝色宝石/水晶 shader、#655 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#562 IcePrimitives / 可调参数的 SDF 冰材质基元展示
+#94 Displacement with Dispersion / 由反馈动力系统驱动的色散位移 shader、#562 IcePrimitives / 可调参数的 SDF 冰材质基元展示、#435 Heartfelt / 屏幕空间雨窗 shader、#417 Spout / 折射水柱 raymarch 实验
 
 **边界与注意**
 
@@ -467,7 +467,7 @@ GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成
 
 **对照阅读**
 
-#839 Creation Stone / 透明蓝色宝石/水晶 shader、#257 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader、#275 Refraction + post proc / 实时 SDF 折射和后处理示例、#277 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...
+#839 Creation Stone / 透明蓝色宝石/水晶 shader、#257 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader、#27 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#275 Refraction + post proc / 实时 SDF 折射和后处理示例
 
 **边界与注意**
 
@@ -655,7 +655,7 @@ Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF 
 
 **对照阅读**
 
-#417 Spout / 折射水柱 raymarch 实验、#106 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现、#672 Traced Tunnel / 粗糙反射方形隧道 shader、#94 Displacement with Dispersion / 由反馈动力系统驱动的色散位移 shader
+#417 Spout / 折射水柱 raymarch 实验、#106 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现、#672 Traced Tunnel / 粗糙反射方形隧道 shader、#27 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...
 
 **边界与注意**
 
@@ -957,7 +957,7 @@ Bubble Buckey Balls 是一个重复 buckyball SDF 场景，亮点在“几何对
 
 **对照阅读**
 
-#27 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#899 Crystal Drops / 多 pass 透明液滴光学 shader、#275 Refraction + post proc / 实时 SDF 折射和后处理示例、#720 Fractured Orb / 碎裂透明球体 shader
+#27 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#992 Multiple Transparency / 手动 ray stack 的多透明物体实验、#899 Crystal Drops / 多 pass 透明液滴光学 shader、#275 Refraction + post proc / 实时 SDF 折射和后处理示例
 
 **边界与注意**
 
@@ -995,7 +995,7 @@ Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。复刻�
 
 **对照阅读**
 
-#148 Water / 2D 水波折射 shader、#435 Heartfelt / 屏幕空间雨窗 shader、#621 DragonBall / 极简透明橙色球 SDF shader、#171 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验
+#148 Water / 2D 水波折射 shader、#435 Heartfelt / 屏幕空间雨窗 shader、#621 DragonBall / 极简透明橙色球 SDF shader、#27 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...
 
 **边界与注意**
 
@@ -1109,7 +1109,7 @@ SDF 透明体可以通过“外部 march + 内部反向 march”找到出射点�
 
 **对照阅读**
 
-#435 Heartfelt / 屏幕空间雨窗 shader、#391 Bubble Buckey Balls / 重复 buckyball SDF 场景、#944 marble / 玻璃弹珠 raymarch shader、#807 prism liquid / 透明棱镜与液滴的 raymarch 小品
+#435 Heartfelt / 屏幕空间雨窗 shader、#27 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#391 Bubble Buckey Balls / 重复 buckyball SDF 场景、#944 marble / 玻璃弹珠 raymarch shader
 
 **边界与注意**
 
@@ -1527,7 +1527,7 @@ abs(sd)-thickness 是把实体 SDF 变成薄壳玻璃的快捷方法。；简单
 
 **对照阅读**
 
-#106 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现、#435 Heartfelt / 屏幕空间雨窗 shader、#202 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#417 Spout / 折射水柱 raymarch 实验
+#106 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现、#435 Heartfelt / 屏幕空间雨窗 shader、#202 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#27 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...
 
 **边界与注意**
 
