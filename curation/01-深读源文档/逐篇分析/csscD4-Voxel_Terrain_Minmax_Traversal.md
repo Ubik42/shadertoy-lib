@@ -25,178 +25,97 @@ Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minm
 
 ## 代码理解与教学拆解
 
-### Pass 与数据流
+### 整体流程伪代码
 
-代码结构为 Common + Cube A + Image，复杂度为 high。`Cube A` 负责把高度信息、特殊块标记和层级最大高度写进 cubemap，`Image` 再用这个 cubemap 做地形 traversal、体素命中和最终着色。原始描述使用 minmax mipmaps/quadtree displacement mapping；从本地源码看，核心缓存是 max pyramid：每个高层 cell 存下一层 2x2 邻域的最大高度，用来判断当前 ray cell 是否可能撞到地形。
+```text
+函数 f立方体缓存(输出数据, 像素坐标, 面编号):
+    [1] 如果 面编号 == 0:
+        原始高度 = f亮度(f线性化(f采样纹理(高度纹理通道1, 像素坐标)))
+        量化高度 = f向下取整(原始高度 * 1024 * 0.1)
+        特殊标记, 量化高度 = f按哈希加入草片或加高块(像素坐标, 原始高度, 量化高度)
+        输出数据 = (f饱和(量化高度 / (1024 * 0.1)), 0, 0, 特殊标记)
+    [2] 否则如果 面编号 == 1:
+        层级 = f由横向区间取得层级(像素坐标.x)
+        如果 层级 > 8 或 像素坐标.y 超出层级尺寸: 返回 (0,0,0,0)
+        上一帧四个子格最大高 = f最近邻读取四格(自反馈立方体通道0, 层级 - 1)
+        输出数据.r = f最大值(上一帧四个子格最大高)
+    否则: 输出数据 = (0,0,0,0)
 
-主要技术归类应收敛为：voxel terrain、minmax mipmap traversal、quadtree traversal、height-field displacement、cubemap data storage、terrain shading、fake 2D clouds、voxel ambient occlusion、texture-driven material blending。
+函数 f层级地形遍历(射线起点, 射线方向, 起始距离, 终止距离):
+    如果 帧号 < 8 或 射线背离高度区间: 返回 未命中
+    层级 = 8; 格宽 = 1 / (f层级尺寸(层级) * 0.1); 行进距离 = 0; 当前点 = 射线起点; 当前格 = f定位格(当前点.xz, 格宽)
+    最多循环 256 次:
+        层级数据 = f最近邻读取层级页(图像通道0, 当前格, 层级)
+        最大高度 = 层级数据.r
+        出格距离, 出格轴 = f射线到当前方格出口(射线起点, 射线方向, 当前格, 格宽)
+        [3] 如果 当前点.y < 最大高度 或 出格点.y < 最大高度:
+            如果 层级 == 0: 返回 f解析最细体素或特殊草片命中(...)
+            层级 -= 1; 格宽 *= 0.5; 当前格 = f选择包含候选点的子格(...)
+            继续循环
+        [4] 如果 出格距离 + 起始距离 > 终止距离 或 出格点离开高度区间: 返回 未命中
+        行进距离 = 出格距离; 当前点 = 射线起点 + 行进距离 * 射线方向; 当前格 = f跨到相邻格(当前格, 出格轴, 格宽)
+        如果 当前格离开父格 且 层级 < 8: 层级 += 1; 格宽 *= 2; 当前格 = f定位父格(...)
+    返回 预算耗尽未命中
 
-- GLSL 行数：1102
-- GLSL 字节数：29339
-- 主要函数名：`ACESFilm`, `CatmullRomSpline`, `ReinhardExtLuma`, `SampleCubemapLod`, `SampleCubemapLodNearest`, `asign`, `cubeID`, `cubeIntersect`, `cubeNearest`, `cubePosToUV`, `cubeUVToPos`, `getCamPath`, `getCameraMatrix`, `getClouds`, `getLodSize`, `getVoxel`, `grad`, `hash11`, `hash12`, `hash13`, `hash22`, `hash23`, `hash33`, `henyeyGreenstein`, `intersectObject`, `linearTosRGB`, `luminance`, `mainCubemap`, `mainImage`, `map`, `noise`, `palette`, `rot2D`, `sRGBToLinear`, `safeacos`, `saturate`, `shade`, `smax`, `smin`, `sphereIntersection`, `sqr`, `trace`, `turbo`, `vertexAo`, `voxelAo`
-
-- bufferReads: 0
-- textureSamples: 17
-- loops: 4
-- noiseMentions: 6
-- raymarchMentions: 0
-- sdfMentions: 5
-- lightingMentions: 15
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 1:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg<br>2:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg<br>3:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png<br>0:cubemap /media/a//media/previz/cubemap00.png | 0:4dfGRr |
-| Common | common | `common.glsl` | - | - |
-| Cube A | cubemap | `cubemap.glsl` | 1:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg<br>0:cubemap /media/a//media/previz/cubemap00.png<br>2:texture /media/a/8979352a182bde7c3c651ba2b2f4e0615de819585cc37b7175bcefbca15a6683.jpg | 0:4dX3Rr |
-
-核心链路：
-
-- `cubemap.glsl` 的 `mainCubemap` 按 cubemap face 写数据：face 0 存基础高度和特殊块标记，face 1 逐级从上一帧/上一层 cubemap 采样 2x2 邻域并写 max 值，形成供 traversal 使用的层级高度结构。
-- `common.glsl` 提供 `cubePosToUV`、`cubeUVToPos`、`cubeIntersect`、`SampleCubemapLod`、`SampleCubemapLodNearest` 等 cubemap 数据寻址工具，把 cubemap 当作二维高度/层级数据容器使用。
-- `image.glsl` 的 `trace` 是核心：从高 LOD 开始，用当前 cell 的最大高度判断射线是否可能命中地形；如果可能命中就下降 LOD，越过 cell 边界后再上升，形成类似 quadtree 的步进搜索。
-- `getVoxel`、`voxelAo`、`intersectObject` 负责把高度场命中转成体素块、草等特殊交互，并在顶面/边缘加入体素 AO。
-- 最终 `shade` 和 `mainImage` 混合岩石、草地、细节纹理、阴影、雾、云层、太阳散射和 ACES/sRGB 输出。云是作者注释里说明的 2D fake cloud，不是完整体积云。
-
-### 核心函数与带注释代码
-
-Common 里的 cubemap 寻址决定了这条 shader 的数据协议。`LOD_TEX_START/END` 把 face 1 横向切成多个 LOD 区间；`SampleCubemapLod()` 对 `lod=0` 直接读 face 0，高层 LOD 则读 face 1 中对应区间。
-
-```glsl
-const int[] LOD_TEX_START = int[](0, 512, 768, 896, 960, 992, 1008, 1016, 1020, 1022);
-const int[] LOD_TEX_END   = int[](512, 768, 896, 960, 992, 1008, 1016, 1020, 1022, 1023);
-
-int getLodSize(int lod) {
-  return 1024 >> lod;
-}
-
-vec4 SampleCubemapLodNearest(samplerCube tex, vec2 uv, vec2 res, int lod) {
-  if (lod <= 0) {
-    uv = (floor(uv * res) + 0.5) / res;
-    return texture(tex, cubeUVToPos(uv, 0));       // face 0: 基础高度/标记
-  }
-
-  vec2 size = vec2(getLodSize(lod));
-  vec2 offset = vec2(LOD_TEX_START[lod - 1], 0);
-  uv = floor(uv * size) + 0.5;
-  return texture(tex, cubeUVToPos((uv + offset) / res, 1)); // face 1: 高层缓存
-}
+函数 f图像输出(输出颜色, 像素坐标):
+    相机射线 = f由路径相机生成射线(像素坐标, 时间, 鼠标)
+    [5] 主命中 = f层级地形遍历(相机射线, 高度区间入口, 200)
+    [6] 阴影命中 = f层级地形遍历(主命中点, 太阳方向, 0, 200); 未使用反射命中 = f层级地形遍历(主命中点, f反射方向(...), 0, 200)
+    [7] 表面颜色 = f混合岩层草地体素遮蔽(图像通道0, 图像通道1, 图像通道2, 主命中)
+    输出颜色 = f色调映射(f合成太阳假云雾(图像通道3, 表面颜色, 阴影命中))
 ```
 
-Cube A 的 face 0 把输入高度纹理变成数据。`r` 存高度，`a` 用作特殊块/草或局部物件标记；这说明它不是单纯颜色贴图，而是 terrain traversal 的基础数据页。
+### 逻辑梳理
 
-```glsl
-if (id == 0) {
-  fragColor = vec4(0);
+1. Cube A 的 face 0 从通道 1 高度纹理取得二维亮度，量化成体素层高写入 R，并把草片或额外加高块的类别写入 A；它存的是二维高度页，不是三维体纹理。
+2. Cube A 的 face 1 把 LOD 1 至 8 横向铺在同一面，每个输出格从上一帧的低一级读取四个子格并写最大高度，因此完整最大值金字塔要经过八帧传播。
+3. Image 把世界坐标的 XZ 平面映到高度格，从 LOD 8 粗格开始；当前格的最大高度只回答“这一格是否可能挡住射线”。
+4. 可能相交时下降到子格，确认整格为空时直接跨到格边；跨出父格再回升一级，以粗粒度继续跳过远处空区。
+5. 到达 LOD 0 后，普通高度柱直接给出顶面或侧面命中；A 通道标记为 1 的格还会解析求交两张交叉草片。
+6. Image 对主射线和太阳阴影各执行一次同样的层级遍历，并额外执行一次结果未被消费的反射遍历；命中后再读取原始高度纹理估法线，并以邻接占据构造体素 AO。
+7. 岩层、草面、太阳、二维假云、雾和 ACES/sRGB 变换最终形成连续光照包裹的块状峡谷。
 
-  vec3 tex = sRGBToLinear(texture(iChannel1, uv).rgb);
-  float h = luminance(tex);
-  float ha = h;
-  h = floor(h * 1024.0 * SCALE);
+### 关键算法
 
-  if (hash12(fragCoord) < 0.08 * smoothstep(0.25, 0.0, ha)) {
-    fragColor.a = 1.0;          // 特殊体素/草类标记
-    h++;
-  } else if (hash12(-fragCoord.yx) < 0.0035 * smoothstep(0.1, 0.0, ha)) {
-    fragColor.a = floor(hash12(fragCoord.yx) * 4.0) + 2.0;
-    h += fragColor.a;
-  }
+**1. 基础页保存量化高度与离散标记。** `mainCubemap` 先把 Cube A 通道 1 的 sRGB 高度纹理转线性并取亮度，执行
+\[
+q=\lfloor L\cdot1024\cdot0.1\rfloor,\qquad h=q/(1024\cdot0.1).
+\]
+`L` 是原始亮度，`q` 是整数层数，`h` 是写入 R 的归一化高度；LOD 0 的世界格宽同样是 \(1/(1024\cdot0.1)=0.009765625\)，所以高度量化与体素尺寸一致。A=1 表示顶层要尝试交叉草片，A=2 至 5 表示额外加高和材质类别。Cube A 元数据还声明了通道 2 纹理，但 `cubemap.glsl` 没有读取它。
 
-  fragColor.r = saturate(h / (1024.0 * SCALE));
-}
-```
+**2. 跨帧构建的只有最大高度金字塔。** face 1 用 `LOD_TEX_START/END` 把 512、256、128 直到 4 的各级页面横向拼接；每个格读取上一帧低一级的四个值并取 `max`。因此它虽然以 “minmax” 命名，实际缓存没有最小值，只有可用于保守剔除的最大高度。一级依赖前一帧一级，`trace` 用 `iFrame < MAX_LOD` 禁止前八帧进入遍历。源码中的 `prev` 采样、`hres`、`px` 和 `p` 都不参与输出，是额外的死读取或死变量。
 
-Cube A 的 face 1 是层级结构。它根据当前像素 x 所在区间判断要写哪一级 LOD，再从低一级采四个邻居，写入最大高度。这样 Image pass 在粗 cell 里只要看一个 max 值，就能判断这一片是否可能有地形。
+**3. 最大高度驱动 LOD 下降与回升。** `trace` 在当前 XZ 格计算射线离开格子的参数 \(t_F\)，比较当前点和出口点的 Y 与缓存最大高度。只要区间可能穿过地形，就把格宽减半并下降一级；确定为空时直接推进到 \(t_F\)。跨出当前父格后再把格宽加倍、回升 LOD。它不是 sphere tracing，也不是每格占据 DDA：格内判据来自二维高度上界，层级状态决定跳空尺度。
 
-```glsl
-if (id == 1) {
-  int lod = 0;
-  for (; lod <= MAX_LOD; lod++) {
-    if (fragCoord.x < float(LOD_TEX_END[lod])) break;
-  }
-  lod += 1;
+**4. 命中与停止是显式状态机。** 最细层普通格以当前点低于高度或射线与顶面相交为命中；A=1 时改为两张随机朝向竖直矩形和下方顶面的解析求交。未命中停止条件是 `tF+tmin>tmax`、射线离开 \([0,MAX_HEIGHT]\) 或 256 次预算耗尽。预算耗尽直接返回 `false`；而函数开头在 `iFrame<8` 或射线已背离高度区间时早退在 `hit` 初始化之前，Image 随后仍读取 `hit.t/type`，启动阶段存在未初始化输出风险。
 
-  vec2 res2 = vec2(getLodSize(lod - 1));
-  vec2 px2 = 1.0 / res2;
-  vec2 uv2 = ((uv * res2) + 0.5) / res2;
+**5. 屏幕射线与地形坐标协议。** `mainImage` 用 Catmull-Rom 路径得到相机位置和目标，再把屏幕中心坐标变成世界射线。若相机在高度上界之上且射线向下，先解析进入 \(y=1\) 平面的参数作为 `tmin`；`trace` 内部以该入口重置射线起点，返回值再与入口距离相加。Image 通道 0 是层级 cubemap，通道 2 是同一基础高度纹理，只在四次 `map` 调用中为 X/Z 中心差分法线服务。
 
-  vec4 tex00 = SampleCubemapLodNearest(iChannel0, uv2, iResolution.xy, lod - 1);
-  vec4 tex10 = SampleCubemapLodNearest(iChannel0, uv2 - vec2(px2.x, 0), iResolution.xy, lod - 1);
-  vec4 tex01 = SampleCubemapLodNearest(iChannel0, uv2 - vec2(0, px2.y), iResolution.xy, lod - 1);
-  vec4 tex11 = SampleCubemapLodNearest(iChannel0, uv2 - px2, iResolution.xy, lod - 1);
+**6. 三次层级遍历中有一次完全无效。** 每像素固定发起主射线、太阳阴影和反射三次 `trace`，每次最多 256 次层级读取，因此最坏是 768 次层级 cubemap 采样。规则体素命中还会有两次基础页读取和 `voxelAo` 的八次邻接占据读取，达到 778 次 cubemap 读取；阴影通常提前停止。`hitR/isHitR` 在反射追踪后再未使用，删除这一次调用会在当前源码下保持画面不变，并最多省去 256 次层级查询。
 
-  fragColor.r = max(max(tex00.x, tex10.x), max(tex01.x, tex11.x));
-}
-```
+**7. 方块感来自几何法线、占据 AO 与连续材质共同叠加。** 命中侧面使用跨格轴法线，顶面使用 Y 法线；八个邻格占据经过 `vertexAo` 形成四顶点 AO，再按面内坐标双线性混合。Image 通道 1 提供岩石/草地纹理，通道 3 提供层纹扰动和四频假云；云只在未命中天空分支中以二维噪声、偏移阴影和雾合成，不是体积积分。
 
-`trace()` 的关键不是固定步长，而是 LOD 状态机。它从 `MAX_LOD` 粗格开始，读当前格的最大高度 `h`；如果当前 ray 位置或 cell 出口之后可能低于 `h`，说明该格可能命中，就下降到更细 LOD；确认空格则跨到下一个 cell；跨出父格时再回升 LOD。
+### 难点效果怎样形成
 
-```glsl
-int lod = MAX_LOD;
-float s = 1.0 / (float(getLodSize(lod)) * SCALE);
-vec2 id = (floor(pos.xz / s) + 0.5) * s;
+- **远距离仍能保留尖峰地形：** 最大高度页给粗格保守上界，下降到 LOD 0 才决定真实命中。若把四子格 `max` 换成平均值，整体高度纹理和材质仍在，但孤立高柱会被低估，射线会把含峰值的粗格当空区跨过，出现缺块。
+- **块状轮廓与柔和表面并存：** traversal 命中的是离散高度柱，侧面法线和占据 AO 保留方块边；原始高度差分、岩层纹理、雾和假云只在着色层软化观感。删除 `voxelAo` 后地形轮廓、材质和阴影仍保留，但格角接触处的压暗消失，块体更像互不接触的平面片。
+- **加速结构和视觉层彼此独立：** 将层级查询全部替换为 LOD 0 逐格穿越，最终可保持同一高度与材质，但远景空区需要跨越大量细格，步数和超预算概率显著增加。相反，删除未使用的反射 `trace` 不改变任何可见层，只减少成本。
 
-for (int i = min(0, iFrame); i < STEPS; i++) {
-  vec4 data = SampleCubemapLodNearest(iChannel0, fract(id * SCALE), vec2(1024), lod);
-  float h = data.r * MAX_HEIGHT;
+## 其他信息
 
-  // tF 是射线离开当前 xz cell 的参数距离。
-  vec2 n = iro.xz - id * ird.xz;
-  vec2 k = ard.xz * s * 0.5;
-  float tF = min((-n + k).x, (-n + k).y);
+### 可复用技巧
 
-  if (pos.y < h) {
-    if (lod == MIN_LOD) {
-      hit.t = t;
-      hit.n = vec3(-nrd, 0).xzy;
-      hit.id = id;
-      return true;
-    }
+- 把高度场和 mip/minmax 信息编码到 cubemap face 中，绕开普通 2D texture mip 结构不方便存自定义层级数据的问题。
+- 先用粗 LOD 做“可能命中”判断，再逐级细分到 voxel/cell 级别，可显著减少地形 ray traversal 的无效步进。
+- 在高度场之上叠加 `getVoxel` 和 `intersectObject`，可以把连续高度图转成块状地形、草、特殊物件等混合表达。
+- 体素 AO 可以用邻接块占用情况快速估计，比纯法线/噪声 AO 更贴合块状地形边缘。
+- 远景云层不必总上体积积分；2D 云 + 假阴影 + 雾能在地形 shader 中提供足够空间层次。
 
-    s *= 0.5;               // 可能命中：下降到更细 cell
-    lod--;
-    id += asign(pos.xz - id) * s * 0.5;
-    continue;
-  }
+### 局限
 
-  pos = ro + rd * tF;       // 空格：跨到当前 cell 边界
-  nrd = (-n + k).x <= (-n + k).y ? vec2(srd.x, 0) : vec2(0, srd.z);
-  pid = id;
-  id += nrd * s;
-
-  if (floor((id / s) * 0.5) != floor((pid / s) * 0.5) && lod < MAX_LOD) {
-    s *= 2.0;               // 离开父格：回升 LOD，继续粗粒度跳空
-    lod++;
-  }
-}
-```
-
-命中后并不是马上只做普通地形着色。`getVoxel()` 会回查基础高度页和 `a` 标记，把连续高度解释成占用体素；`voxelAo()` 查询命中点周围边和角的占用，生成更贴合方块边缘的 AO。
-
-```glsl
-float getVoxel(vec3 id) {
-  float s = 1.0 / (float(getLodSize(MIN_LOD)) * SCALE);
-  vec3 p = (floor(id) + 0.5) * s;
-  vec4 data = SampleCubemapLodNearest(iChannel0, fract(p.xz * SCALE), vec2(1024), 0);
-  float h = data.r * MAX_HEIGHT;
-  return float(p.y < h - (data.a == 1.0 ? s : 0.0));
-}
-
-vec4 voxelAo(vec3 pos, vec3 d1, vec3 d2) {
-  vec4 side = vec4(getVoxel(pos + d1), getVoxel(pos + d2),
-                   getVoxel(pos - d1), getVoxel(pos - d2));
-  vec4 corner = vec4(getVoxel(pos + d1 + d2), getVoxel(pos - d1 + d2),
-                     getVoxel(pos - d1 - d2), getVoxel(pos + d1 - d2));
-  vec4 ao;
-  ao.x = vertexAo(side.xy, corner.x);
-  ao.y = vertexAo(side.yz, corner.y);
-  ao.z = vertexAo(side.zw, corner.z);
-  ao.w = vertexAo(side.wx, corner.w);
-  return 1.0 - ao;          // side/corner 占用越多，顶点遮蔽越强
-}
-```
+- 该 shader 依赖多张地形/细节纹理和 cubemap 预览资源，本地资源完整性会影响最终画面一致性；当前历史拉取中 cubemap 部分 face 曾出现过预览路径 404，需要渲染时再核对实际可用资源。
+- 算法理解成本高，重点不在“复制视觉”，而在理解 minmax mip 层如何驱动 traversal。
+- 如果要迁移到普通 WebGL/Three.js 工程，建议把 cubemap 数据结构重做成明确的 2D texture array 或多张纹理，调试会更直观。
 
 ### 教学拆解与改写
 
@@ -231,22 +150,6 @@ Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minm
 - 建 terrain-expression split。分层显示高度场命中、`getVoxel` 块状化、`intersectObject` 草/特殊物件、voxel AO、纹理材质和假云/雾。
 - 做 migration-design notes。对比 Shadertoy cubemap hack、2D texture array、多纹理 mip、compute 预处理四种工程化数据结构选择。
 - 前端展示建议：提供 CubeA-to-Image graph、LOD minmax debug, traversal path overlay、voxel/AO/material toggles、fixed-march-vs-minmax comparison、resource completeness warning、license-unknown badge 和“cubemap minmax 体素地形遍历非普通高度场 march”提示。
-
-## 其他信息
-
-### 可复用技巧
-
-- 把高度场和 mip/minmax 信息编码到 cubemap face 中，绕开普通 2D texture mip 结构不方便存自定义层级数据的问题。
-- 先用粗 LOD 做“可能命中”判断，再逐级细分到 voxel/cell 级别，可显著减少地形 ray traversal 的无效步进。
-- 在高度场之上叠加 `getVoxel` 和 `intersectObject`，可以把连续高度图转成块状地形、草、特殊物件等混合表达。
-- 体素 AO 可以用邻接块占用情况快速估计，比纯法线/噪声 AO 更贴合块状地形边缘。
-- 远景云层不必总上体积积分；2D 云 + 假阴影 + 雾能在地形 shader 中提供足够空间层次。
-
-### 局限
-
-- 该 shader 依赖多张地形/细节纹理和 cubemap 预览资源，本地资源完整性会影响最终画面一致性；当前历史拉取中 cubemap 部分 face 曾出现过预览路径 404，需要渲染时再核对实际可用资源。
-- 算法理解成本高，重点不在“复制视觉”，而在理解 minmax mip 层如何驱动 traversal。
-- 如果要迁移到普通 WebGL/Three.js 工程，建议把 cubemap 数据结构重做成明确的 2D texture array 或多张纹理，调试会更直观。
 
 ### 二次复查记录
 

@@ -25,147 +25,102 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 
 ## 代码理解与教学拆解
 
-### Pass 与数据流
+### 整体流程伪代码
 
-代码结构为 cubemap + image，复杂度为 high。`Cube A` 预计算并打包三种 3D 等值场，`Image` 用平滑 3D 读取重建距离场并 raymarch。
+```text
+引用 公共逻辑::立方体贴图中的三维体数据分页
+函数 f立方体缓存(输出数据, 像素坐标):
+    缓存坐标 = f小数部分(像素坐标 / 立方体分辨率 * (1,-1))
+    [1] 如果 f绝对值(f读取上一帧缓存(通道0, 缓存坐标).a - 立方体分辨率) > 0.001:
+        体坐标 = f把100乘100切片图集还原为三维坐标(缓存坐标)
+        红场 = f混合两层梯度噪声(体坐标, 频率12, 频率24); 绿场 = f混合细胞边界与两层梯度噪声(体坐标, 频率10, 频率40与160)
+        蓝场 = f平滑阈值(f细胞边界(体坐标 * 6))
+        输出数据.rgb = f钳制((红场, 绿场, 蓝场), -1, 1)
+    否则: 输出数据.rgb = f读取上一帧缓存(通道0, 缓存坐标).rgb
+    输出数据.a = 立方体分辨率
 
-主要技术归类应收敛为：cubemap data packing、3D distance field atlas、voxel field precomputation、asteroid field raymarching、Voronoi/gradient noise rocks、trilinear interpolation from cubemap face、triplanar rock texture、bump mapping、space fog/glow。
+函数 f读取连续体场(连续坐标):
+    格点基址 = f向下取整(连续坐标 * 100); 小数坐标 = f小数部分(连续坐标 * 100)
+    [2] 八角值 = f从立方体通道0读取八个相邻体素(格点基址)
+    返回 f三线性插值(八角值, 小数坐标)
 
-- GLSL 行数：1096
-- GLSL 字节数：42100
-- 主要函数名：`BlurTri`, `Voronoi`, `bumpSurf3D`, `calcAO`, `convertCoord`, `doBumpMap`, `fBm`, `fBm2`, `getView`, `gradN3D`, `hash33`, `hash33G`, `hash41`, `mainCubemap`, `mainImage`, `map`, `n3D`, `normal`, `path`, `rot2`, `smax`, `smaxExp`, `smin`, `sminExp`, `softShadow`, `tMap`, `tMapSm`, `tex3D`, `texMapSmooth`, `trace`, `tx`
+函数 f场景距离(世界点):
+    路径中心, 路径切向缩放 = f计算弯曲隧道路径(世界点.z)
+    [3] 低频场 = f读取连续体场(世界点 / 3)
+    高频场 = f读取连续体场(世界点 * 2); 发光载荷 = 高频场
+    岩群场 = f平滑最大值((低频场.r - 0.55) / 2, -(高频场.b + 0.05) / 6, 0.17)
+    岩群场 += (f绝对值(高频场.r - 0.5) * 2 - 0.15) * 0.04
+    返回 f平滑最大值(岩群场, -f隧道半径(世界点, 路径中心, 路径切向缩放), 0.25)
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 12
-- noiseMentions: 42
-- raymarchMentions: 2
-- sdfMentions: 10
-- lightingMentions: 26
-- derivativeMentions: 19
+函数 f追踪(射线起点, 射线方向, 光源位置):
+    行进距离 = 0; 发光和 = 0; 光源距离 = f长度(光源位置 - 射线起点)
+    [4] 最多循环 128 次:
+        场距离 = f场景距离(射线起点 + 行进距离 * 射线方向)
+        如果 f绝对值(场距离) < 0.001 * (0.1 * 行进距离 + 1) 或 行进距离 > 6: 结束循环
+        发光和 += 0.04 * 发光载荷.r / (0.0001 + 光源距离)
+        行进距离 += 0.7 * 场距离
+    返回 (f最小值(行进距离, 6), 发光和)
 
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 1:texture /media/a/95b90082f799f48677b4f206d856ad572f1d178c676269eac6347631d4447258.jpg<br>0:cubemap /media/a//media/previz/cubemap00.png | 0:4dfGRr |
-| Cube A | cubemap | `cubemap.glsl` | 0:cubemap /media/a//media/previz/cubemap00.png | 0:4dX3Rr |
-| Common | common | `common.glsl` | - | - |
-
-核心链路：
-
-- `common.glsl` 先解释 3D 坐标如何塞进 1024x1024 cubemap face：使用 100x100x100 voxel cube，Z 切片按 10x10 小方块铺在一张 face 上，RGB 三通道分别存三种等值场。
-- `convertCoord` 把 cubemap face 的 2D uv 还原成 0..1 的 3D 坐标；`tMap`/`tMapSm`/`texMapSmooth` 把场景 3D 坐标映射回 cubemap face，并做 8 邻域三线性插值。
-- `cubemap.glsl` 的 `mainCubemap` 初始化时计算三组昂贵场：梯度噪声基础场、Voronoi/gradient 混合中频场、另一组 Voronoi 结构场，并把结果写入 RGB；alpha 写分辨率作为初始化标记。
-- `image.glsl` 的 `map` 读取低频和高频 packed fields，把小行星吸附到主密度结构上，再用 `smax` 从中间切出沿 `path(z)` 的飞行隧道。
-- `trace` 对 `map` 做 raymarch，并在步进过程中用全局 `glow3` 累积蓝色发光感。
-- 命中后用 `doBumpMap` 从 packed field 取坑洼 bump，`tex3D` 对岩石纹理做三平面映射，结合 AO、伪阴影、diffuse/specular/fresnel、fog 和 glow 输出空间碎石画面。
-
-它继承了 `Geometric Cellular Surfaces` 的核心思路：先在 Cube A 生成昂贵 3D field，再在 Image pass 读回。但本例的差异很明确：体数据不是 160³ RGBA x-pack，而是 100³ 体素按 z 切片铺成 10x10 atlas，RGB 三个通道存三种不同场；最终 `map()` 把这些场吸附成小行星密度，并用 `path(z)` 切出可飞行隧道。
-
-### 核心函数与带注释代码
-
-Common 的 atlas 协议很适合先单独画图。`convertCoord()` 把 cubemap face 的 2D 像素还原为 100³ 体素坐标：每个 100x100 tile 是一个 z slice，10x10 tile 正好容纳 100 层 z。
-
-```glsl
-const vec3 size = vec3(100);
-vec2 cubeMapRes = vec2(1024);
-
-vec3 convertCoord(vec2 p) {
-  p *= cubeMapRes;
-  float z = floor(p.x / 100.0) + floor(p.y / 100.0) * 10.0;
-  return vec3(mod(floor(p.xy), 100.0), z) / 100.0;
-}
+函数 f图像输出(输出颜色, 像素坐标):
+    相机射线, 相机位置, 光源位置 = f生成弯曲路径相机(像素坐标, 时间)
+    [5] 命中距离, 发光和 = f追踪(相机位置, 相机射线, 光源位置)
+    [6] 如果 命中距离 < 6: 表面颜色 = f计算法线凹凸岩石材质遮蔽(通道0, 通道1, 命中点)
+    [7] 最终颜色 = f合成距离雾太阳散射与蓝色沿程发光(表面颜色, 命中距离, 发光和)
+    输出颜色 = (f平方根(f最大值(最终颜色, 0)), 1)
 ```
 
-`tMap()` / `tMapSm()` 是从 3D 坐标读回 atlas 的反向映射。`p.z` 决定当前 100x100 tile 的列和行，`p.xy` 是 tile 内坐标；最后把 UV 映射到 cubemap 的一个 face 上读取。
+### 逻辑梳理
 
-```glsl
-vec4 tMapSm(samplerCube iCh, vec3 p) {
-  vec2 offset = mod(floor(vec2(p.z, p.z / 10.0)), vec2(10, 10));
-  vec2 uv = (mod(p.xy, 100.0) + offset * 100.0 + 0.5) / cubeMapRes;
-  return texture(iCh, vec3(fract(uv) - 0.5, 0.5));
-}
-```
+1. Cube A 通过自身通道 0 检查上一帧 A 通道中的分辨率哨兵；哨兵不匹配时，把 100³ 三维坐标铺到 1024² 地址并计算三个程序标量场，匹配时只回读缓存。
+2. 三个场分别写进 RGB：R 是低/中频梯度噪声，G 是细胞边界与高频噪声混合，B 是较大尺度细胞边界遮罩；A 只保存初始化分辨率。
+3. Image 的通道 0 把查询坐标拆成体素整数基址和小数权重，每次连续场查询读取八个角并做三线性插值；通道 1 仅在命中后提供岩石三向材质。
+4. `map` 先以低频 R 建立岩群基底，再用高频 B 控制岩块聚集、用高频 R 扰动表面，并从弯曲路径中减去一条相机隧道。
+5. 主追踪最多做 128 次保守距离步进；每次场查询同时更新全局 `glow3`，追踪器把它的 R 分量累加成蓝色发光。
+6. 命中后，六次距离差分求几何法线，四次额外体场查询求凹凸，五次距离查询估 AO；预计算场还被复用成廉价阴影和表面明暗。
+7. 三向岩石纹理、漫反射、镜面、Fresnel、距离雾、太阳散射和沿程发光共同形成蓝紫色碎石隧道。
 
-`texMapSmooth()` 对 8 个角做三线性插值。它比 nearest 采样贵，但能让 100³ 低分辨率体场在 raymarch 里不出现明显台阶；这也是 Image pass 可以把它当“伪 3D texture”使用的原因。
+### 关键算法
 
-```glsl
-vec4 texMapSmooth(samplerCube tx, vec3 p) {
-  vec2 e = vec2(0, 1);
-  p *= 100.0;
+**1. 三字段体页的初始化协议。** 本例接入[立方体贴图中的三维体数据分页](../公共逻辑/立方体贴图中的三维体数据分页.md)。`convertCoord` 把 1024² 像素先换成整数地址，再用
+\[
+z=\lfloor x/100\rfloor+10\lfloor y/100\rfloor,\qquad p=(x\bmod100,\ y\bmod100,\ z)/100
+\]
+还原 100³ 坐标。有效图集主要占前 1000×1000 区域，边缘 24 像素属于布局余量。Cube A 忽略 `rayDir`，所以六个 face 实际写入相同结果，而读取函数固定使用 +Z face；这不是环境 cubemap。R/G/B 是构造距离函数的三个标量信号，并非三个都满足单位 Lipschitz 的精确 SDF。每个初始化纹素包含两次 `Voronoi`，每次执行 125 次最近点候选和 343 次边界候选，合计 936 次候选遍历，另有四次梯度噪声。
 
-  vec3 ip = floor(p);
-  p -= ip;
+**2. 一次连续场查询固定读取八个 cubemap 纹素。** `texMapSmooth` 将 \(p\cdot100\) 分成 `ip=floor(p)` 与 `fract(p)`，把 z 切片铺进 10×10 图块，再读取八个角做三线性混合。本例直接复用公共逻辑的八角重建，但通道不是 RGBA 地址：每个纹素的 RGB 同时返回三种字段。改用注释中的 `tMap` 最近邻版只需一次读取，却会把连续等值面变成 100³ 台阶。
 
-  return mix(mix(mix(tMapSm(tx, ip + e.xxx), tMapSm(tx, ip + e.yxx), p.x),
-                 mix(tMapSm(tx, ip + e.xyx), tMapSm(tx, ip + e.yyx), p.x), p.y),
-             mix(mix(tMapSm(tx, ip + e.xxy), tMapSm(tx, ip + e.yxy), p.x),
-                 mix(tMapSm(tx, ip + e.xyy), tMapSm(tx, ip + e.yyy), p.x), p.y), p.z);
-}
-```
+**3. 预计算字段在实时阶段重新组合成非严格距离场。** 低频查询 `p/3` 的 R 建立基底；高频查询 `p*2` 的 B 经 `smax` 决定岩块聚集区，R 再添加小尺度凹凸。路径半径 `tun` 被取负后与岩群做平滑最大值，相当于从实体中挖出连续隧道。第二次查询还写全局 `glow3`，所以 `map` 除返回距离外有副作用；法线和 AO 的额外 `map` 调用也会覆盖它，但只有主追踪循环读取并累计发光。
 
-Cube A 初始化时写的不是颜色，而是三个 isovalue。R 通道是低频 gradient noise 骨架，G 通道是 Voronoi 与高频噪声混合的坑洼层，B 通道是另一组 Voronoi 结构 mask；`alpha` 存分辨率标记，避免后续帧重复生成。
+**4. 步进、停止和最坏成本。** `trace` 使用 `t += 0.7*d`，因为插值场、平滑布尔和噪声并非严格 SDF。命中阈值随深度变为 \(0.001(0.1t+1)\)，另以 `t>6` 或 128 次预算停止。函数末尾只返回 `min(t,6)`，没有独立命中标志；若预算耗尽时 \(t<6\)，Image 会把它误当命中。主追踪最坏 128 次 `map`，每次两次连续体场查询、每次八个 cubemap 纹素，即 2048 次 cubemap 读取。
 
-```glsl
-if (abs(tx(iChannel0, uv).w - iResolution.y) > 0.001) {
-  vec3 p = convertCoord(uv);
+**5. 弯曲路径相机与场使用同一坐标。** 相机和灯光沿 `path(z)` 取位置，视图矩阵用相邻路径点差分作为前向方向。`map` 对同一 `path(p.z)` 求中心和切向缩放，保证隧道跟随相机弯曲而岩石本身不被整段坐标扭曲。屏幕坐标还先做轻微桶形畸变，因此边缘射线比中心更外扩。
 
-  gSc = 12.0;
-  float c = gradN3D(p * gSc);
-  gSc = 24.0;
-  c = c * 0.66 + gradN3D(p * gSc) * 0.34;
+**6. 命中路径将缓存读取放大到 2272 次。** 除 128 次主追踪外，六次法线和五次 AO 共再调用 11 次 `map`：139 次 `map` × 16 次 cubemap 读取为 2224 次。四次凹凸查询、一次凹凸明暗和一次缓存假阴影各做八角读取，再加 48 次，最坏共 2272 次 cubemap 读取；外部通道 1 的三向岩石材质另取三次二维纹理。源码中的完整软阴影函数被注释，实际 `sh=tx3D.x`。
 
-  gSc = 10.0;
-  vec3 v2 = Voronoi(p * gSc, vec3(0));
-  gSc = 40.0;
-  float c2 = gradN3D(p * gSc);
-  c2 = mix(1.0 - smoothstep(0.0, 0.35, v2.x - 0.01), c2, 0.5);
+**7. 远景颜色来自表面与空气两条路径。** 命中表面使用三向纹理、凹凸法线、AO、漫反射、镜面和 Fresnel；未命中先得到雾色。随后两者都按 `smoothstep(t/6)` 混入距离雾，再加灯光方向散射和 `min(glow,1)` 的蓝色发光，最后平方根近似 gamma。因而蓝色隧道感不是 Bloom 后处理，而是主追踪期间显式累计的场载荷。
 
-  gSc = 6.0;
-  vec3 v3 = Voronoi(p * gSc, vec3(0));
-  float c3 = smoothstep(0.0, 0.525, v3.x);
+### 难点效果怎样形成
 
-  fragColor = vec4(c, c2, c3, iResolution.y);
-}
-```
+- **连续岩块来自“缓存离散、读取连续”：** Cube A 只保存 100³ 格点，但 Image 每次读八角并插值，法线才不会直接暴露体素边。把 `texMapSmooth` 换成最近邻后，岩群的大体分布和隧道仍在，球状碎石表面会出现立方台阶，差分法线与高光产生明显跳变。
+- **碎石带不是单一 Voronoi 等值面：** R 的梯度噪声给出承载体，B 决定哪里形成岩团，隧道负场再清出镜头通路。删除 `smax(main, -(tx3D.z+.05)/6., .17)` 后，噪声主体和通道仍保留，但离散聚团/碎石孔隙退化为更连续的噪声壳。
+- **蓝色纵深由雾和沿程载荷共同产生：** 距离雾负责远处融入背景，`glow` 负责每步增加冷色。删除发光累积后岩石、材质、雾和太阳散射都还在，但靠近高 R 区域的蓝色亮带消失；删除雾则亮带仍在，远处碎石不再柔和汇聚。
 
-Image pass 的 `map()` 先读低频场形成主密度，再用高频场吸附小行星，最后用 `smax(main, -tun, .25)` 从密集体场中挖出沿 `path(z)` 的通道。这里的隧道不是另一个几何物体，而是从 asteroid field 里切出来的安全飞行空间。
+## 其他信息
 
-```glsl
-vec2 pth = path(p.z);
-vec2 dp = (path(p.z + 0.1) - pth) / 0.1;
-vec2 a = cos(atan(dp));
-float tun = length((p.xy - pth) * a);
+### 可复用技巧
 
-vec3 tx3D = texMapSmooth(iChannel0, p / 3.0).xyz;
-float main = (tx3D.x - 0.55) / 2.0;
+- 用 cubemap face 当 2D atlas 存 3D voxel field，可在 Shadertoy 中绕开没有 3D texture 的限制。
+- RGB 三通道可一次 texel read 取回多个场：低频密度、坑洼/中频 Voronoi、结构 mask 等。
+- 昂贵 Voronoi/gradient noise 可在 Cube pass 初始化时预计算，Image pass 只做插值读取和组合。
+- 用路径函数切出飞行隧道，既保证相机不撞岩石，又保留周围密集碎石。
+- 体数据读取出来后仍可叠加三平面纹理和函数 bump，让低分辨率 voxel field 看起来更细。
 
-tx3D = texMapSmooth(iChannel0, p * 2.0).xyz;
-glow3 = tx3D;
+### 局限
 
-main = smax(main, -(tx3D.z + 0.05) / 6.0, 0.17);
-main += (abs(tx3D.x - 0.5) * 2.0 - 0.15) * 0.04;
-
-return smax(main, -tun, 0.25);
-```
-
-`trace()` 是常规距离推进，但每步都会触发 packed field lookup；`glow3` 在 `map()` 中更新，trace 中按距离累计 glow，形成蓝紫色空间雾。命中后 `bumpSurf3D()` 再以更高频率读取 G 通道，给岩石表面加坑洼 bump。
-
-```glsl
-for (int i = min(iFrame, 0); i < 128; i++) {
-  d = map(ro + rd * t);
-  if (abs(d) < 0.001 * (t * 0.1 + 1.0) || t > FAR) break;
-
-  glow += 0.04 / (0.0001 + l) * glow3.x;
-  t += d * 0.7;             // 场不严格 Lipschitz，步长主动缩短
-}
-
-float bumpSurf3D(vec3 p) {
-  vec3 tx3D = texMapSmooth(iChannel0, p * 6.0).xyz;
-  return tx3D.y;            // G 通道作为坑洼 bump 来源
-}
-```
+- 当前只使用一个 cubemap face 的一部分容量，作者也提到还有更高效的 packing 空间。
+- `texMapSmooth` 每次 8 次 texel read，距离函数里重复调用会有成本；扩大体分辨率或增加场数量需要重新权衡。
+- cubemap 预计算依赖初始化标记和上一帧内容，本地渲染器需要确认 cubemap feedback 行为与 Shadertoy 一致。
+- 物理和光照是视觉近似，真正值得复用的是数据打包和预计算机制。
 
 ### 教学拆解与改写
 
@@ -198,23 +153,6 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 - 做通道组合矩阵。分别启用 R/G/B、RG、RB、GB、RGB 七种组合，观察低频骨架、坑洼细节、结构 mask 和最终碎石密度的贡献。
 - 做路径切削可视化。显示原始体场、小行星场、`path(z)` 中心线、被 `smax` 切出的飞行隧道和相机安全距离，说明隧道是从体场中切出来的可飞空间。
 - 前端学习页建议把它放在 GPU 数据布局章节，优先展示数据流、cubemap face、通道预览和体场读取；最终小行星画面只是这个机制的应用结果。
-
-## 其他信息
-
-### 可复用技巧
-
-- 用 cubemap face 当 2D atlas 存 3D voxel field，可在 Shadertoy 中绕开没有 3D texture 的限制。
-- RGB 三通道可一次 texel read 取回多个场：低频密度、坑洼/中频 Voronoi、结构 mask 等。
-- 昂贵 Voronoi/gradient noise 可在 Cube pass 初始化时预计算，Image pass 只做插值读取和组合。
-- 用路径函数切出飞行隧道，既保证相机不撞岩石，又保留周围密集碎石。
-- 体数据读取出来后仍可叠加三平面纹理和函数 bump，让低分辨率 voxel field 看起来更细。
-
-### 局限
-
-- 当前只使用一个 cubemap face 的一部分容量，作者也提到还有更高效的 packing 空间。
-- `texMapSmooth` 每次 8 次 texel read，距离函数里重复调用会有成本；扩大体分辨率或增加场数量需要重新权衡。
-- cubemap 预计算依赖初始化标记和上一帧内容，本地渲染器需要确认 cubemap feedback 行为与 Shadertoy 一致。
-- 物理和光照是视觉近似，真正值得复用的是数据打包和预计算机制。
 
 ### 二次复查记录
 

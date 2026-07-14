@@ -23,142 +23,98 @@ deep_status: reviewed_visual_and_code_geometric_cellular_cubemap
 
 ## 代码理解与教学拆解
 
-### Pass 与数据流
+### 整体流程伪代码
 
-这是 multi-pass shader，包含 Common、Cube A 和 Image。Common 定义 `cubemapRes = vec2(1024)`、`dimsVox = vec3(160)` 和一系列 2D/3D 坐标打包读取函数。核心思想是把 160x160x160 的体素场压进 cubemap 某个 face 的 RGBA 通道：x 维每 4 个体素对应一个 texel 的 4 个 channel。
+```text
+引用 公共逻辑::立方体贴图中的三维体数据分页
+函数 f立方体缓存(输出数据, 像素坐标, 面编号):
+    缓存坐标 = f小数部分(像素坐标 / 立方体分辨率 * (1,-1)); 初始化失配 = f绝对值(f读取上一帧面5(通道0, 缓存坐标).a - 立方体分辨率) > 0.001
+    [1] 如果 初始化失配 且 面编号 == 0: 体纹素坐标 = f把二维地址还原为纹素坐标(缓存坐标, (40,160,160))
+        循环 四个相邻x体素: 通道值[体素序号] = f平滑细胞边界(体纹素坐标 + x偏移)
+        输出数据.rgba = f按x顺序打包四个通道值(通道值)
+    [2] 否则如果 初始化失配 且 面编号 == 1:
+        循环 当前像素与右上三个邻点: 邻值[邻点] = f平滑细胞边界(二维坐标, 固定z切片); 输出数据.rgba = f打包四个二维邻值(邻值)
+    [3] 否则如果 初始化失配 且 面编号 == 5: 输出数据.a = 立方体分辨率
+    否则如果 非初始化失配: 输出数据 = f读取上一帧同面同坐标(通道0)
 
-`Voronoi(p, rd)` 在 Common 中实现 3D cellular field。它先找最近 cell point，再二次遍历邻居求到 cell border 的距离，并用 smooth minimum 得到圆滑边界。`texMapSmoothCh()` 从 cubemap 中按 8 个角采样并手动插值，解决体素场读取时的平滑问题。
+函数 f读取三维场(连续体坐标):
+    体素基址 = f向下取整(连续体坐标 * (160,160,160)); 小数坐标 = f小数部分(...)
+    [4] 八角值 = f按纹素地址与RGBA通道读取八个角(立方体通道0, 体素基址)
+    返回 f三线性插值(八角值, 小数坐标)
 
-Cube A pass 负责初始化 cubemap。`funcFace0(p)` 把 3D Voronoi isovalue 写入第一个 cube face 的四个通道；`funcFace1(uv)` 把一个 2D slice/邻域值写入第二个 face，用于背景墙面。`mainCubemap()` 通过 `CubeFaceCoords(rayDir)` 识别 face，首次运行时填充数据，并在第 5 face 的 `w` 通道记录分辨率作为初始化标记；后续帧直接回读已有 cubemap。
+函数 f读取二维场(平面坐标):
+    四邻值 = f一次读取面1的RGBA(立方体通道0, 平面坐标); 返回 f双线性插值(四邻值, f小数部分(平面坐标 * 1024))
 
-Image pass 用 `surfFunc3D()` 从 cubemap 读取 3D cellular surface，用 `surfFunc2D()` 读取 2D 面数据。`map(p)` 组合四类对象：球形银色网、红铜突起球、背后网格、背墙凸起，并把各对象距离保存到 `objID`。`trace()` 对这个 map 做 raymarch；命中后根据 `objID` 分材质，使用 triplanar rusty metal 纹理、AO、soft shadow、Schlick Fresnel、specular 和基于反射方向采样 `txFace0` 的假反射。
+函数 f场景距离(世界点):
+    扭曲点 = 世界点 + 0.1 * f正弦扭曲(世界点)
+    二维细胞值 = f读取二维场(扭曲点.xy / 8 - 0.5)
+    三维细胞值 = f读取三维场(f归一化(f旋转物体(世界点)) / 1.5)
+    [5] 四对象距离 = f组合球形网壳铜色突起背景网与背墙(世界点, 二维细胞值, 三维细胞值)
+    f保存全局四对象距离(四对象距离)
+    返回 f最小值(四对象距离)
 
-Pass 结构如下：
+函数 f追踪(射线起点, 射线方向):
+    行进距离 = 0
+    [6] 最多循环 80 次:
+        场距离 = f场景距离(射线起点 + 行进距离 * 射线方向)
+        如果 f绝对值(场距离) < 0.001 * (1 + 0.05 * 行进距离) 或 行进距离 > 20: 结束循环
+        行进距离 += 0.75 * 场距离
+    返回 f最小值(行进距离, 20)
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:cubemap `_media/media/previz/cubemap00.png`<br>1:texture `_media/media/a/95b90082f799f48677b4f206d856ad572f1d178c676269eac6347631d4447258.jpg` | 0:4dfGRr |
-| Common | common | `common.glsl` | - | - |
-| Cube A | cubemap | `cubemap.glsl` | 0:cubemap `_media/media/previz/cubemap00.png` | 0:4dX3Rr |
-
-它是“packed volume cache”路线的锚点案例：Common 定义存储协议，Cube A 初始化体数据，Image 像读 3D texture 一样读回场值，再把场值组合成可 raymarch 的对象。和 `Desert Passage II` 相比，它的 3D 场是主体几何；和 `Asteroid Debris` 相比，它用 RGBA 打包 x 方向相邻体素，而不是 RGB 存多种场。
-
-### 核心函数与带注释代码
-
-Common 的存储设计直接解释了为什么 1024² 的一个 face 足够。`dimsVox=160^3`，四通道提供 `1024*1024*4` 个标量槽；`scale=vec3(4,1,1)` 表示 x 维每四个体素合并成一个 texel 的 RGBA。
-
-```glsl
-#define cubemapRes vec2(1024)
-
-const vec3 dimsVox = vec3(160, 160, 160);
-const vec3 scale = vec3(4, 1, 1);
-const vec3 dims = dimsVox / scale; // 实际 texel 网格：x 维除以 4
+函数 f图像输出(输出颜色, 像素坐标):
+    相机射线, 相机位置, 光源位置 = f生成旋转相机(像素坐标, 时间)
+    命中距离 = f追踪(相机位置, 相机射线); 材质编号 = f选择最小全局对象距离()
+    [7] 如果 命中距离 < 20: 表面颜色 = f计算差分法线纹理阴影遮蔽Fresnel与缓存假反射(通道0, 通道1, 材质编号)
+    输出颜色 = (f伽马编码(f钳制(表面颜色, 0, 1)), 1)
 ```
 
-`texMapCh()` 是 nearest 版本的读法：把 3D 坐标放大到 `dims`，用一维 offset 映射到 2D face，再按 `p.x` 的低两位选择 RGBA 通道。这个函数说明“体素坐标 -> 一维 index -> 2D uv -> channel”的完整数据路径。
+### 逻辑梳理
 
-```glsl
-vec4 texMapCh(samplerCube tx, vec3 p) {
-  p *= dims;
-  int ch = (int(p.x * 4.0) & 3);
-  p = mod(floor(p), dims);
+1. Cube A 用自身通道 0 的 face 5.A 检查分辨率哨兵；失配时计算缓存，匹配时逐面回读上一帧，因此这是一次性场缓存而不是时间演化模拟。
+2. face 0 将 160³ 三维 cellular 标量场分页到二维：每个纹素的 RGBA 保存连续四个 X 体素；face 1 则把二维 cellular 切片的当前、右、上、右上四值写进 RGBA。
+3. Image 的通道 0 读取缓存：三维查询要按地址和通道取八角再三线性插值，二维查询只需一次 RGBA 读取再双线性插值；通道 1 是命中后的金属三向纹理。
+4. `map` 用三维场切出旋转球体上的银色网壳和铜色突起，用二维场建立背景网与背墙，并把四个候选距离写入全局 `objID`。
+5. 主射线对这个组合场最多步进 80 次；场并非严格 SDF，所以每步只走 `0.75*d`，命中阈值随深度略微放宽。
+6. Image 在追踪结束后立即选出材质编号，再让六次法线、32 步阴影和五次 AO 重新查询场；这些辅助查询会覆盖 `objID`，但不会破坏已保存编号。
+7. 金属纹理、Schlick Fresnel、镜面、缓存场假反射和直接光把等值面包装成蜂窝金属球；背景使用同一二维场形成呼应的细胞墙面。
 
-  float offset = dot(p, vec3(1, dims.x, dims.x * dims.y));
-  vec2 uv = mod(floor(offset / vec2(1, cubemapRes.x)), cubemapRes);
-  uv = fract((uv + 0.5) / cubemapRes) - 0.5;
+### 关键算法
 
-  return vec4(1) * texture(tx, vec3(-0.5, uv.yx))[ch];
-}
-```
+**1. RGBA 打包的是相邻 X 体素，不是四种字段。** 本例接入[立方体贴图中的三维体数据分页](../公共逻辑/立方体贴图中的三维体数据分页.md)。`dimsVox=(160,160,160)`，`scale=(4,1,1)`，所以实际纹素网格是 `dims=(40,160,160)`，共 1,024,000 个纹素槽；1024² face 的剩余 24,576 地址会按取模布局回绕。`funcFace0` 对每个纹素连续计算四次 `Voronoi(...).x`，经通道轮转写入 RGBA。这里的 `.x` 是平滑 cell 边界距离信号，四个通道属于同一字段的相邻样本。
 
-`texMapSmoothCh()` 做手写三线性插值。因为 x 方向被打包进 RGBA，插值时既要查当前通道，也要查下一个通道；这比普通 3D texture 更繁琐，但能在 Shadertoy 的 cubemap face 中模拟体数据。
+**2. face 1 的 RGBA 是二维插值邻域。** `funcFace1` 固定一个 z 切片，在同一输出纹素中保存 `(0,0)`、`(1,0)`、`(0,1)`、`(1,1)` 四个 cellular 值。Image 的 `txFace1` 一次 cubemap 读取即可执行双线性混合。它不是三维体字段的第二通道，也不是 min/max 层级；它是专门供背景墙面使用的二维标量页。
 
-```glsl
-vec4 texMapSmoothCh(samplerCube tx, vec3 p) {
-  const vec3 e = vec3(0, 1, 1.0 / 4.0);
+**3. 分辨率哨兵冻结预计算结果。** Cube A 检查 face 5.A 是否等于 `iResolution.y`：不等时填 face 0、face 1 并在 face 5 写哨兵，相等时复制上一帧。face 0 和 face 1 每个初始化纹素各调用四次 `Voronoi`；每次含 125 次最近点和 343 次边界候选，故每纹素是 1872 次候选遍历。初始化分支的 `col` 没有统一清零，face 2 至 4 完全未赋值、face 5 只写 A；这些未初始化通道当前不被 Image 读取，但属于真实数据协议缺口。`gIFrame` 只用于编译器展开技巧，对非负帧号的循环下界没有改变。
 
-  p *= dimsVox;
-  vec3 ip = floor(p);
-  p -= ip;
+**4. 三维读取要同时处理空间邻角与通道跨越。** `texMapSmoothCh` 把连续坐标乘 160，保存 `ip=floor(p)` 和小数权重；`ip.x&3` 选择当前 RGBA 通道，`(ch+1)&3` 处理下一个 X 体素，八次 `txChSm` 再完成三线性插值。它与公共逻辑的八角读取一致，但本例的地址函数还要在 X 每四格切换纹素。最近邻 `texMapCh` 是编译关闭的替代路径，只需一次读取但会暴露台阶。
 
-  int ch = (int(ip.x) & 3);
-  int chNxt = ((ch + 1) & 3);
-  ip.x /= 4.0;
+**5. 预计算标量只参与构造，最终 `map` 才返回场距离。** 三维值先在单位方向上查询，再与球壳 `length(q)-1` 做平滑交、差和挤出，形成银色网与铜色突起；二维值与 z 平面组合成背景网和背墙。`objID` 保存四个距离而非单一材质整数，主追踪结束后比较四分量得到材质。正弦坐标扭曲、平滑布尔和插值 cellular 值使结果不是严格距离场。
 
-  return mix(mix(mix(txChSm(tx, ip + e.xxx, ch), txChSm(tx, ip + e.zxx, chNxt), p.x),
-                 mix(txChSm(tx, ip + e.xyx, ch), txChSm(tx, ip + e.zyx, chNxt), p.x), p.y),
-             mix(mix(txChSm(tx, ip + e.xxy, ch), txChSm(tx, ip + e.zxy, chNxt), p.x),
-                 mix(txChSm(tx, ip + e.xyy, ch), txChSm(tx, ip + e.zyy, chNxt), p.x), p.y), p.z);
-}
-```
+**6. 实时读取成本和停止边界。** 主追踪 80 次、六点法线、32 步软阴影和五点 AO 最坏共 123 次 `map`。每次 `map` 包含八次三维 cubemap 读取和一次二维 cubemap 读取，即 1107 次；球体材质再读一次三维场作颜色、一次三维场沿反射方向作假反射，增加 16 次，最坏 1123 次 cubemap 读取。外部通道 1 的三向金属纹理另有三次二维采样。`trace` 以命中阈值、`t>20` 或 80 次预算停止，但只返回 `min(t,20)`；预算耗尽且 \(t<20\) 时仍会被 `mainImage` 误判为命中。
 
-Cube A 的 face 0 负责生成 3D cellular isovalue。`funcFace0()` 每个 texel 写四个连续 x 方向采样值；循环内部运行昂贵的 `Voronoi()`，结果被旋转进 `col.xyzw`，最后作为 RGBA 存储。
+**7. “反射”再次采样的是 cellular 场，不是环境。** 表面先按四对象编号选金属底色和纹理，再计算漫反射、32 次软阴影、五次 AO、32 次幂镜面与 Schlick Fresnel。`txFace0(reflect(rd,n)/1.5)` 把反射方向当作体场坐标，返回结构化亮暗遮罩并按材质放大；它不会返回天空颜色，也不是 cubemap 环境反射。最终只做 gamma 编码，没有雾或额外后处理。
 
-```glsl
-vec4 funcFace0(vec3 p) {
-  vec3 pix = vec3(1.0 / 4.0 / dims.x, 0, 0);
-  vec4 col = vec4(0);
+### 难点效果怎样形成
 
-  for (int i = 0; i < 4; i++) {
-    gSc = 5.0;
-    vec3 v = Voronoi(p * gSc, vec3(0));
-    col.x = v.x;
-    col.xyzw = col.yzwx;  // 避免动态 col[i]，让四个采样进入 RGBA
-    p += pix;
-  }
+- **光滑蜂窝曲面来自离散缓存的八角重建：** RGBA 打包提高容量，三线性插值恢复连续标量。把 `texMapSmoothCh` 换成最近邻后，球体、背景和材质分区仍在，但网壳边缘会呈 160³ 体素台阶，法线和高光出现跳变。
+- **中央球与背景使用两种不同分页：** face 0 是三维体场，face 1 是一次读取可重建的二维四邻域。删除 face 1 的 `sf2D` 接线后，中央球的网壳、突起和金属光照全部保留，背景细胞网与凸起退化为简单平面；这能验证两页不是同一个三维场的不同 LOD。
+- **金属观感由真实光照和假反射叠加：** Fresnel、镜面、三向纹理负责基本金属层，反射方向的体场采样只增加结构化色斑。删除 `refCol` 后几何、纹理、阴影、AO 和 Fresnel 都保留，强烈的蓝红细胞状反射纹理消失，但不会改变轮廓。
 
-  return col;
-}
-```
+## 其他信息
 
-Cube A 的初始化逻辑决定 face 的语义：face 0 是 3D field，face 1 是 2D slice/背景面，face 5 的 `w` 写入分辨率作为初始化标记。后续帧直接回读已有 cubemap，避免每帧重算 Voronoi。
+### 可复用技巧
 
-```glsl
-if (abs(tx(iChannel0, uv, 5).w - iResolution.y) > 0.001) {
-  if (faceID == 0) {
-    vec3 p = convert2DTo3D(uv);
-    col = funcFace0(p);
-  }
+- 3D 体素坐标和 2D texel 坐标都先转成一维 index，能简化 pack/unpack 逻辑。
+- RGBA 四通道打包 x 方向相邻体素，可把 1024x1024 单 face 提升到 160^3 级别。
+- 初始化 pass 写入分辨率标记，可避免每帧重新计算体数据。
+- `objID` 在 `map()` 中缓存各对象距离，命中后可快速分材质。
+- 预计算场不仅能用于表面距离，也能用于假反射、墙面纹理和颜色遮罩。
 
-  if (faceID == 1) {
-    col = funcFace1(uv);
-  }
+### 局限
 
-  if (faceID == 5) {
-    col.w = iResolution.y; // 初始化完成/分辨率标记
-  }
-} else {
-  col = tx(iChannel0, uv, faceID);
-}
-```
-
-Image pass 的 `map()` 把读回的 3D/2D 场变成四个对象距离。`surfFunc3D()` 控制球形 cellular 网和红铜突起，`surfFunc2D()` 控制背景网格和墙面；`objID=d` 缓存每个对象距离，命中后材质分支不用重新拆场。
-
-```glsl
-float sf2D = surfFunc2D(q);
-d.z = smax(abs(-q.z + 6.0 - 0.5) - 0.05, (sf2D / 2.0 - 0.025), 0.02);
-d.w = smin(-q.z + 6.0,
-           smax(abs(-q.z + 6.0) - 0.75, -(sf2D / 2.0 - 0.025 - 0.04), 0.02), 0.02);
-
-q = rotObj(p);
-float sf3D = surfFunc3D(q);
-d.x = length(q) - 1.0;
-d.y = smin(d.x + 0.1, smax(d.x - 0.2, -(sf3D / 2.0 - 0.025 - 0.06), 0.02), 0.1);
-d.x = smax(abs(d.x) - 0.025, sf3D / 2.0 - 0.025, 0.01);
-
-objID = d;
-return min(min(d.x, d.y), min(d.z, d.w));
-```
-
-`trace()` 仍是常规 sphere tracing，但它的 `map()` 已经把昂贵 cellular 计算换成了 cubemap lookup。学习时要把成本分成“Cube A 初始化成本”和“Image pass 采样成本”，不要把它误读成单 pass 现场 Voronoi。
-
-```glsl
-for (int i = min(0, iFrame); i < 80; i++) {
-  d = map(ro + rd * t);
-  if (abs(d) < 0.001 * (1.0 + t * 0.05) || t > FAR) break;
-  t += d * 0.75;
-}
-```
+- Pass 结构复杂，依赖 cubemap 输出和回读；本地预览若 cubemap 初始化或 face 映射不一致，结果可能偏差。
+- Metadata 中存在 cubemap 侧面历史 404 记录，当前本地只确认基础 cubemap seed 文件存在。
+- 体素分辨率和手动插值决定细节上限，仍无法完全等同实时高精度 Voronoi 计算。
 
 ### 教学拆解与改写
 
@@ -190,22 +146,6 @@ for (int i = min(0, iFrame); i < 80; i++) {
 - 第六阶段加入多材质 `objID`。让 `map()` 同时组合银色网、红铜突起和背景墙，并缓存各对象距离；命中后根据 `objID` 快速分材质，学习“预计算场”和“最终材质逻辑”如何分层。
 - 第七阶段检查 cubemap face 协议。明确 face0 存 3D field，face1 存 2D slice/背景数据，Image pass 如何读取；把 face 映射、通道绑定和初始化顺序写成表格，因为这类 shader 的 bug 往往不是数学错，而是数据约定错。
 - 最后把它归纳为 packed volume cache 专题案例：昂贵场预计算、通道打包、平滑采样、实时 raymarch 四段各自独立，可与体素锥追踪、asteroid debris、volume bunny 放在一起学习。
-
-## 其他信息
-
-### 可复用技巧
-
-- 3D 体素坐标和 2D texel 坐标都先转成一维 index，能简化 pack/unpack 逻辑。
-- RGBA 四通道打包 x 方向相邻体素，可把 1024x1024 单 face 提升到 160^3 级别。
-- 初始化 pass 写入分辨率标记，可避免每帧重新计算体数据。
-- `objID` 在 `map()` 中缓存各对象距离，命中后可快速分材质。
-- 预计算场不仅能用于表面距离，也能用于假反射、墙面纹理和颜色遮罩。
-
-### 局限
-
-- Pass 结构复杂，依赖 cubemap 输出和回读；本地预览若 cubemap 初始化或 face 映射不一致，结果可能偏差。
-- Metadata 中存在 cubemap 侧面历史 404 记录，当前本地只确认基础 cubemap seed 文件存在。
-- 体素分辨率和手动插值决定细节上限，仍无法完全等同实时高精度 Voronoi 计算。
 
 ### 二次复查记录
 
