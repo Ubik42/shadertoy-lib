@@ -23,6 +23,94 @@ Disney BSDF 茶具 path tracing shader。它用 SDF 建模茶壶、玻璃杯、�
 
 ## 代码理解与教学拆解
 
+### 整体流程伪代码
+
+```text
+引用 公共逻辑::SDF光线步进与几何缓冲
+引用 公共逻辑::固定反弹随机路径积分与吞吐量更新
+引用 公共逻辑::随机积分的跨帧累积与历史有效性
+引用 公共逻辑::多叶BSDF采样与混合PDF通量更新
+函数 f缓冲区A(像素坐标, 上一帧缓冲区B状态, 材质纹理, 环境立方图):
+    相机状态 = f读取上一帧缓冲区B低地址数据(); 如果 首帧: 相机状态 = f初始化()
+    屏幕坐标 = f带抖动归一化(像素坐标); 世界射线 = f相机空间转世界空间(屏幕坐标, 相机状态)
+    [1] 对焦距离 = f最多256步追踪(相机位置, 相机前向); 世界射线 = f采样薄透镜(世界射线, 对焦距离)
+    累计辐射 = 0; 通量 = 1; 介质状态 = f初始化介质状态()
+    循环 反弹编号 = 0 .. 7:
+        [2] 命中距离 = f最多256步追踪(世界射线, 0.01, 1000)
+        如果 命中距离 >= 1000: 累计辐射 += 通量 * f采样环境立方图(世界射线.方向); 结束循环
+        命中点, 法线 = f重建命中与法线(世界射线, 命中距离)
+        材质 = f按SDF对象读取材质纹理粗糙度金属度透射率和IOR(命中点, 法线)
+        累计辐射 += 通量 * 材质.自发光
+        [3] 下一方向, BSDF值, 混合概率 = f采样Disney三叶BSDF(入射方向, 法线, 材质, 介质状态)
+        如果 混合概率 > 0: 通量 *= BSDF值 / 混合概率
+        [4] 如果 上一段在介质内: 通量 *= f指数Beer吸收(材质, 命中距离)
+        世界射线 = f按介质内外偏移并更新(命中点, 下一方向, 法线, 介质状态)
+        存活概率 = f最大通量分量(通量)
+        如果 f随机数() > 存活概率: 结束循环
+        通量 /= 存活概率
+    写出 当前缓冲区A = (f限制累计辐射到10, 首次命中深度或-1)
+函数 f缓冲区B(像素坐标, 当前缓冲区A, 上一帧缓冲区B, 键盘鼠标):
+    当前样本 = f读取当前缓冲区A(); 状态 = f读取上一帧缓冲区B低地址数据()
+    状态 = f更新轨道相机和刷新帧(状态, 键盘鼠标)
+    [5] 如果 未刷新: 累积均值 = f混合(上一帧缓冲区B, 当前样本, 1 / 累积帧数)
+    否则: 累积均值 = 当前样本; 状态.刷新帧 = 当前帧
+    在首行覆写相机状态; 写出 当前缓冲区B = 累积均值
+函数 f图像输出(像素坐标, 当前缓冲区B):
+    [6] 线性颜色 = f读取当前缓冲区B(); 输出 = f伪ACES色调映射暗角与伽马(线性颜色)
+```
+
+### 逻辑梳理
+
+1. Common 不是独立图像 Pass，而是为 Buffer A/B 共享随机数、相机状态编解码、GGX/Disney 函数、三向纹理和 SDF 场景。Buffer A 的 `iChannel0` 指向上一帧 Buffer B，从其首行恢复相机状态；`iChannel2` 是二维材质纹理，`iChannel3` 是环境 cubemap。
+2. Buffer A 给像素坐标加随机抖动并从相机空间转成世界射线；它额外沿相机前向追踪一次获得自动对焦距离，再在薄透镜圆盘上移动射线起点。
+3. 每条路径最多 8 次 SDF 命中。命中后按茶杯、茶壶、茶水、面积光或地面选择材质，随后在漫反射、GGX 镜面反射和 GGX 微表面折射三种叶片中随机选一条继续。
+4. 路径通过 `bsdf.rgb/bsdf.a` 更新通量，命中发光盒时累积辐射；在介质内传播的段再按距离做 Beer 吸收。逃逸时读取 cubemap，俄罗斯轮盘赌按通量最大分量提前结束低能路径。
+5. Buffer B 的 `iChannel1` 是当前帧 Buffer A 原始样本，`iChannel0` 是它自己的上一帧均值，`iChannel2` 是键盘。默认 `MODE=1` 使用从刷新帧开始的运行平均，并把相机数据覆写到首行供下一帧 Buffer A 读取。
+6. Image 的 `iChannel0` 是当前 Buffer B，只做 tone mapping、暗角和 `1/2.2` 显示变换。所有随机积分在近似线性空间累计，显示非线性不会回写历史。
+
+### 关键算法
+
+**1. 自动对焦和路径追踪共用同一个 SDF marcher。** `trace()` 先调用 1 次 `map(ro)` 确定距离符号，再最多循环 256 次，以 `t>far` 或 `abs(d)<0.001` 停止；预算耗尽时直接返回当前 `t`，没有单独命中布尔值。每像素固定 1 次对焦追踪，路径最多再追踪 8 次，所以最多 9 次 `trace()`。每次最坏 257 次 `map()`，每个有效命中还由 `normal()` 调 4 次、`getMaterial()` 调 1 次 `map()`；八段都命中时总上界是 `9*257+8*5=2353` 次场函数。它接入[SDF光线步进与几何缓冲](../公共逻辑/SDF光线步进与几何缓冲.md)，但这里场函数以起点符号翻转支持薄壳内部，且耗尽预算可能把非命中位置继续当表面。
+
+**2. SDF 命中记录没有材质 id，而是用浮点距离相等重新判类。** `getMaterial()` 先求 `d=map(p)`，再依次比较 `d==bowl(p)`、`d==teapot2(p)`、`d==tea(p)`、`d==boxLight(p)`；否则当作地面。该写法依赖命中点数值与同一函数重算完全一致，平滑并集或浮点扰动可能误分类。地面先采 1 次纹理作为 albedo，再由 `bumpMapping()` 调 4 次 `tex3D()`、每次三向采样 3 次，总计一次地面材质查询最多 13 次 `iChannel2` 纹理读取。输入纹理经 `pow(rgb,2.2)` 近似转到线性空间，粗糙度取亮度；环境 cubemap 也以 `pow(...,2.2)` 解码。
+
+**3. 三叶 BSDF 是本例真正的 PBR 核心。** 本例把[多叶 BSDF 采样与混合 PDF 通量更新](../公共逻辑/多叶BSDF采样与混合PDF通量更新.md)扩展到透射。漫反射使用 Disney diffuse：`FD90=0.5+2*roughness*LoH^2`，两侧 Schlick 因子修正掠射反照率。镜面反射采用 GTR2/GGX 的 NDF `D_GTR`、Smith 几何项和 Schlick Fresnel，`F0=mix(0.04,albedo,metallic)` 让金属把底色带入镜面；折射叶使用 GGX 微表面法线、Jacobian 和 `(1-F)`。方向来自 `SampleGGXVNDF()` 或余弦半球，`bsdf.a` 保存“叶片选择概率 × 该叶 PDF”，路径以 `BSDF*|n·l|/pdf` 更新。源码仅包含 diffuse、specular reflection、specular refraction，没有 clearcoat、sheen、subsurface、anisotropy，也没有 IBL 预过滤或 BRDF LUT，因此是 Disney 风格 BSDF 子集，不是完整 Principled 材质。
+
+叶片权重为 `diffW=(1-metallic)(1-specTrans)`、`reflectW=luma(F)`、`refractW=(1-metallic)*specTrans*(1-dielF)`，归一化后作 CDF。这里没有显式光源采样、light PDF 或 MIS；盒灯只能被随机路径命中，所以小发光体噪声较高。反射 PDF 使用 `GGXVNDFPdf`，折射 PDF 在 `evalDisneySpecularRefraction()` 中计算；roughness 先平方，再进入 NDF/几何项，参数接近 0 时高光极尖、收敛更慢。
+
+**4. 介质状态、Beer 吸收与俄罗斯轮盘赌决定长路径。** 本例扩展[固定反弹随机路径积分与吞吐量更新](../公共逻辑/固定反弹随机路径积分与吞吐量更新.md)：`State` 记录 `isRefracted/hasBeenRefracted/lastIOR`，法线在介质内翻转，传播段以 `exp(-t*(1-albedo)*absorption)` 衰减。随后以 `q=max(abso)` 存活，存活路径除以 `q` 保持期望。实现边界是折射分支直接令 `lastIOR=mat.ior`；从同一材质出射时计算的 `eta=lastIOR/mat.ior` 会成为 1，之后才重置为空气，出口折射并未严格使用 `n_material/n_air`。`refract()` 返回零向量时也没有显式全反射回退；若 BSDF 因非法半球返回 alpha 0，通量不更新但路径仍使用已写出的方向继续。
+
+**5. 默认历史是运行平均，不是样本和。** Buffer B 当前样本来自当前 Buffer A，历史来自上一帧自身；`w=1/(iFrame-refreshTime+1)` 后执行 `old*(1-w)+new*w`，接入[随机积分的跨帧累积与历史有效性](../公共逻辑/随机积分的跨帧累积与历史有效性.md)。鼠标、W/S、空格会刷新，首帧初始化。首行既保存图像均值又覆写 9 个状态槽，因此这些像素不是渲染结果。`MODE=2` 的重投影代码当前未编译；其中还有 `data.oldTa=data.oldTa`，即使启用也不会更新上一目标点，需先修正才能把它当可靠 TAA。
+
+**6. 显示阶段不是物理 ACES。** `ACES()` 是常见的 Narkowicz 有理式近似，之后乘暗角并做 gamma；没有曝光估计、色域转换或真正 ACES RRT/ODT。Buffer A 把单样本 RGB 截到 10，属于抑制 firefly 的有偏裁剪。Image 每像素只采 Buffer B 一次，所有 roughness、metallic、Fresnel 与透射差异都已在路径阶段形成。
+
+### 难点效果怎样形成
+
+茶具材质差异由“SDF 薄壳几何 + 材质叶片概率 + GGX VNDF 方向 + 环境/盒灯终端”共同形成。茶壶是低粗糙度不透明介电反射，杯体用 `specTrans=1`，茶水同时有 IOR 和强 Beer 吸收，地面则把纹理亮度变成 roughness 并用三向差分扰动法线。把地面 `metallic` 从 1 改成 0，木纹形状与凹凸仍在，但镜面 F0 不再带底色，反射会从有色金属变成介电高光加漫反射。
+
+透明层最难之处不是 `refract()` 本身，而是界面法线、介质状态、PDF 和段长吸收必须落在同一条路径。关闭 `specTrans` 后杯和茶仍保留 SDF 轮廓与表面镜面，但穿透背景、内部层叠和厚度着色消失；只把 `absorption` 设为 0，折射与界面 Fresnel 保留，茶水却会像无色、无厚度衰减的透明体。
+
+稳定画面由跨帧均值承担。关闭 Buffer B 的上一帧混合后，完整 BSDF、景深和 tone mapping 都仍工作，但每帧每像素只有一条路径，盒灯与低粗糙度反射会强烈闪烁。删除 Image 的 gamma 只会让显示整体偏暗，不会改变噪声分布或材质路径，说明显示变换与线性积分是两层不同问题。
+
+## 其他信息
+
+### 可复用技巧
+
+- 把 BSDF 公式、SDF 场景、pathtrace loop、累积 buffer 和 tonemapping 分 pass/模块管理，复杂度会低很多。
+- 透明材质需要维护 refracted state 和 last IOR，否则玻璃/液体内外切换很容易错。
+- 用 first depth 写进 alpha，可为 temporal reprojection 或深度 rejection 留接口。
+- path tracer 场景适合先做小 SDF 物体，茶壶/茶杯比大场景更容易观察材质差异。
+- 自动截图要给累积 buffer 足够时间，否则会保留明显 Monte Carlo 噪声。
+
+### 局限
+
+- 本地源码没有明显许可声明，复用前需要回到原始页面确认授权。
+- 当前 viewer 只做 visual-only 验证：cubemap、keyboard、mouse 和累积交互路径没有完整人工操作测试。
+- 源码注释说明 BSDF 目前只覆盖 diffuse、specular 和 transmittance，不是完整 Disney principled model。
+- 多 pass 累积依赖帧历史，相机或输入变化后需要刷新，否则会混入旧样本。
+
+### 历史代码阅读
+
 ### Pass 与数据流
 
 | Pass | Type | File | Inputs | Outputs |
@@ -279,23 +367,6 @@ Disney BSDF 茶具 path tracing shader。它用 SDF 建模茶壶、玻璃杯、�
 - 建 SDF-tea-scene material atlas。按 teapot、glass cup、tea volume、wood table、box light、environment cubemap 输出 material id、roughness、IOR、albedo、emission 和 bump 来源。
 - 做 accumulation-quality lab。对比 Buffer A raw、Buffer B progressive average、temporal reprojection branch、first-depth alpha、reset condition、1/16/128/512 帧噪声和 Image ACES 输出。
 - 前端展示建议：提供 Common/BufferA/BufferB/Image pass split、BSDF lobe probability chart、per-bounce path table、transparent medium state overlay、accumulation frame counter、reset/reprojection controls、cubemap/texture/keyboard badges 和“Disney 风格 BSDF 教学实现非完整 principled renderer”提示。
-
-## 其他信息
-
-### 可复用技巧
-
-- 把 BSDF 公式、SDF 场景、pathtrace loop、累积 buffer 和 tonemapping 分 pass/模块管理，复杂度会低很多。
-- 透明材质需要维护 refracted state 和 last IOR，否则玻璃/液体内外切换很容易错。
-- 用 first depth 写进 alpha，可为 temporal reprojection 或深度 rejection 留接口。
-- path tracer 场景适合先做小 SDF 物体，茶壶/茶杯比大场景更容易观察材质差异。
-- 自动截图要给累积 buffer 足够时间，否则会保留明显 Monte Carlo 噪声。
-
-### 局限
-
-- 本地源码没有明显许可声明，复用前需要回到原始页面确认授权。
-- 当前 viewer 只做 visual-only 验证：cubemap、keyboard、mouse 和累积交互路径没有完整人工操作测试。
-- 源码注释说明 BSDF 目前只覆盖 diffuse、specular 和 transmittance，不是完整 Disney principled model。
-- 多 pass 累积依赖帧历史，相机或输入变化后需要刷新，否则会混入旧样本。
 
 ### 二次复查记录
 

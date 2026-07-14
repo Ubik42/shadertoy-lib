@@ -27,40 +27,87 @@ Pseudo Realtime Path Tracing 是一个彩色发光瓷砖房间里的伪实时路
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-代码结构是 path tracing accumulation buffer + presentation/bloom image，复杂度为 medium-high。
+```text
+引用 公共逻辑::解析射线基元求交与最近命中
+引用 公共逻辑::固定反弹随机路径积分与吞吐量更新
+引用 公共逻辑::随机积分的跨帧累积与历史有效性
+函数 f缓冲区A(像素坐标):
+    [1] 渲染高度 = f最小(屏幕高度, 540); 当前颜色 = (0,0,0,1)
+    如果 f位于低分辨率窗口外(像素坐标, 渲染高度): 返回 当前颜色
+    中心坐标 = (像素坐标 - 0.5 * 屏幕尺寸) / 渲染高度
+    相机基 = f构造并旋转相机基(时间); 样本和 = (0,0,0)
+    [2] 循环 样本编号 = 0 .. 15:
+        射线 = f生成抖动相机射线(中心坐标, 样本编号); 通量 = (1,1,1); 路径辐射 = 0
+        [3] 循环 反弹编号 = 0 .. 3:
+            命中 = f合并球体与房间盒最近命中(射线)
+            射线.起点 += 命中.距离 * 射线.方向
+            如果 命中.距离 < 1e8:
+                [4] 底色, 发光, 粗糙度 = f生成球面或墙面发光格(命中, 通道1颜色纹理)
+                路径辐射 += 发光 * 通量; 通量 *= 底色
+                随机半球方向 = f余弦半球方向(命中.法线)
+                [5] 射线.方向 = f归一化(f反射(射线.方向, 命中.法线) + 粗糙度 * 随机半球方向)
+                如果 f点积(射线.方向, 命中.法线) < 0: 射线.方向 = -射线.方向
+                射线.起点 += 1e-5 * 命中.法线
+        路径辐射 *= 1 / (1 + 0.02 * 首次命中距离^2); 样本和 += 路径辐射
+    当前均值 = f钳制(样本和 / 16, 0, 1)
+    上一帧均值 = f读取上一帧缓冲区A(通道0, 像素坐标)
+    [6] 当前权重 = 1 当 帧号 < 2 否则 1/4; 写出 f混合(上一帧均值, 当前均值, 当前权重)
+函数 f图像输出(像素坐标):
+    显示坐标 = f换算到540高缓冲区(像素坐标); 基础色 = f采样当前帧缓冲区A(通道0, 显示坐标)
+    [7] 泛光 = f用通道1噪声抖动并对缓冲区A做8次不同层级采样(显示坐标)
+    合成色 = 基础色 + 2 * f平滑阈值(泛光)
+    输出颜色 = f幂(f双曲正切(合成色), 1 / 2.2)
+```
 
-主要技术归类为：sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+### 逻辑梳理
 
-- GLSL 行数：694
-- GLSL 字节数：24367
-- 主要函数名：`boxIntersect`, `cosDir`, `distField`, `getNorm`, `hash21`, `hash22`, `hash23`, `intersect`, `mainImage`, `rot`, `rot2`, `sBox`, `sBoxS`, `sphereIntersect`, `sphereNorm`
+1. Buffer A 先把有效渲染区域限制为最高 540 像素；区域外直接写黑。屏幕坐标在这个低分辨率窗口中归一化，再经旋转相机基变成世界空间射线。
+2. 每个有效像素生成 16 条抖动射线。每条射线最多走 4 段，每段都解析测试中央球和房间盒，并保留距离更近者；这里没有 SDF raymarch。
+3. 命中球时把世界点换成球面经纬格，命中房间时按法线选取墙面平面坐标。两路都生成错行或细分方格，再从 Buffer A 的 `iChannel1` 颜色纹理取样，决定底色、随机发光和粗糙度。
+4. 每次命中先把 `发光 * 通量` 加入当前路径，再把底色乘进通量。下一方向由理想反射和余弦半球随机方向相加得到，因此彩色发光格可以经多次反弹染到其他表面。
+5. 16 条路径平均后，Buffer A 从 `iChannel0` 读取同像素上一帧结果：前两帧完全采用新值，之后固定用 1/4 新值做指数平均。它保存的是历史均值，不是样本和或样本数。
+6. Image 在当前帧读取 Buffer A；分辨率超过 540 时先把屏幕坐标压回有效窗口。随后用自身 `iChannel1` 噪声纹理产生 8 次抖动，并从 Buffer A 的 8 个 Mip 层取泛光。
+7. 最后把泛光加回基础色，用 `tanh` 压缩高亮，再做 `1/2.2` 幂变换，形成低噪声、强彩色溢光的伪实时 GI 画面。
 
-- bufferReads: 1
-- textureSamples: 5
-- loops: 4
-- noiseMentions: 4
-- raymarchMentions: 0
-- sdfMentions: 5
-- lightingMentions: 9
-- derivativeMentions: 0
+### 关键算法
 
-Pass 结构如下：
+**1. 540 像素裁剪改变的是实际计算域。** `iRes=min(iResolution.y,540)` 后，Buffer A 只在居中的等比例窗口内追踪，窗口外提前返回黑色；Image 再把全屏 UV 映射回该窗口。这不是动态分辨率采样器，而是明确少算像素再放大，性能换来边缘变软。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png<br>1:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 1:texture /media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62026323501aa.jpg<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
+**2. 每帧 16 条独立路径。** 外层 `sampNum=16`，每条路径用全局 `seed` 的哈希序列产生亚像素抖动。固定平均除以 16；源码两个 `>1e5` 提前退出条件在正常的 `[0,1]` 累积下基本不可达，若异常触发仍除以 16，会把未完成样本当作零贡献。
 
-核心链路：
+**3. 解析几何与完整预算。** 本例接入[解析射线基元求交与最近命中](../公共逻辑/解析射线基元求交与最近命中.md)，每条路径最多 4 次 `intersect`，每次固定比较 1 个球和 1 个房间盒；每像素每帧上界是 64 次场景求交、128 个对象候选。盒只启用顶/底与前/后面，左右墙代码被注释。未命中以距离 `1e8` 表示，但循环不会 `break`，而是把起点推进 `1e8` 后继续剩余反弹；`retVal`、`cam`、`col`、外层 `emissive` 和注释掉的 `hash23` 均不参与结果。
 
-- `Buffer A` 限制最大渲染高度为 540，再由 `Image` upsample，降低路径追踪成本。
-- 场景交点只有两类：`sphereIntersect` 命中中央球，`boxIntersect` 命中房间墙/地/顶；`intersect` 返回最近距离和对象 ID。
-- 球面和墙面都用方块 grid SDF 生成瓷砖边界，墙面通过 `distField` 做错行、随机 subdivision 和 rounded square。
-- 发光格子颜色来自 `iChannel1` 纹理采样；球面按经纬方格随机点亮，墙面按 cell ID 和高度筛选，形成多 emitter 照明。
-- 每像素每帧 `sampNum=16`，每样本最多 4 bounce。反弹方向不是完整半球随机，而是 `rd = normalize(ref + rrd*rough)`，即围绕理想反射方向的窄 cone，减少收敛噪声。
-- 结果与上一帧按 `blendNum=4` 混合，没有 reprojection，因此质量更平滑但会有 ghosting。`Image` pass 追加廉价硬件 bloom、`tanh` tone 和 gamma。
+**4. 发光格同时承担材质和灯光。** 球面路径把世界点转成经纬角并随机细分，房间路径按法线把世界点投到 `xy/xz` 平面；两者每次有效命中各采样 Buffer A 的 `iChannel1` 一次，所以最多 64 次颜色纹理采样。纹理值平方后同时参与亮度筛选和发光色，格边 SDF 只画材质图案，不参与几何求交。
+
+**5. 这是偏置窄锥反射，不是微表面 BSDF。** 本例沿用[固定反弹随机路径积分与吞吐量更新](../公共逻辑/固定反弹随机路径积分与吞吐量更新.md)的“辐射与通量分离”骨架，但源码只做 `through *= oCol`，方向则是 `normalize(reflect(rd,n)+rough*cosDir(n))`。`rough` 只是 `[0,0.5)` 的方向扰动幅度；没有 NDF、几何遮蔽项、Fresnel、metallic、BRDF/PDF 比值、分支概率补偿、MIS 或俄罗斯轮盘赌。固定 4 段耗尽时保留此前命中的发光贡献，因此它是视觉导向的模糊多反弹，而非无偏 PBR 路径积分。
+
+**6. 无重投影的短记忆 EMA。** 本例是[随机积分的跨帧累积与历史有效性](../公共逻辑/随机积分的跨帧累积与历史有效性.md)中的固定权重分支：帧号至少为 2 后执行 `mix(previous,current,1/4)`，等效记忆约 4 帧。通道 0 是上一帧 Buffer A，不携带深度、法线或样本数；相机滚转和发光纹理都随时间变化，却没有重投影或几何验证，因此平滑与拖影同时出现。
+
+**7. 后期采样与显示边界。** Image 先采样一次当前帧 Buffer A，8 轮中每轮再采一次噪声纹理和一次 Buffer A 指定 LOD，总计 9 次缓冲采样与 8 次噪声采样。Mip 扩散和 `smoothstep` 是经验泛光，`tanh` 是经验高亮压缩；历史缓冲已在 `[0,1]` 被钳制，且输入纹理声明为非 sRGB，源码没有严格线性 HDR、预过滤 IBL 或 BRDF LUT 管线。
+
+### 难点效果怎样形成
+
+彩色 GI 的主体来自“程序格子发光 + 底色通量连乘 + 4 段窄锥反射”。格子纹理提供空间变化的发光色；通量让先前表面的颜色影响后续发光；反射附近的小范围随机方向在只取 16 样本时仍保留可辨认的反射结构。低分辨率、四帧 EMA 和 Mip 泛光再把剩余噪声与像素边缘藏起来，所以画面的“实时干净”有很大一部分是采样偏置与后期共同形成的。
+
+把 `rd = normalize(ref + rrd*rough)` 替换为纯 `rd=ref`，解析房间、格子底色和发光仍存在，但粗糙高光、柔软色彩扩散和模糊反射会退化成锐利镜面路径；关闭 Image 的 `HARDWARE_BLOOM` 后，多次反弹颜色仍在，灯格周围的大范围光晕消失，能直接区分 GI 贡献与后处理泛光。
+
+## 其他信息
+
+### 可复用技巧
+
+- 对 demo 级 GI，可以让反弹围绕镜面方向小范围随机，而不是全半球随机，以显著降低噪声。
+- 发光体不一定要真实灯具，tile pattern 的 emissive cell 可以制造丰富色彩反弹。
+- 低分辨率 path trace + presentation pass 上采样，是实时 shader 常见性能策略。
+- 时间混合能提升样本质量，但没有 reprojection 时要接受动态 ghosting。
+- 外部纹理可以作为颜色随机源，而不是最终贴图主体。
+
+### 局限
+
+- 作者明确称为 pseudo path tracing，结果不应当作物理正确参考。
+- 依赖两个本地纹理输入；素材缺失时发光格子的颜色和 bloom jitter 会变化。
+- 时间混合无 reprojection，摄像机或灯光快速变化会拖影。
 
 ### 教学拆解建议
 
@@ -100,22 +147,6 @@ Pseudo Realtime Path Tracing 可作为“少样本伪路径追踪”的工程参
 - 关键运行展示：提供关闭 bloom、关闭 temporal blend、单 bounce、多 bounce、半球采样与窄 cone 采样的对照截图。学习者需要看到“看起来干净”来自采样方向和后期取舍，不是无偏收敛。
 - 参数实验建议：调每帧 sample 数、bounce 数、rough cone 半径、blendNum、低分辨率渲染高度、emissive cell 强度。重点记录噪声、拖影、过曝、彩色反弹和帧率的关系。
 - 前端展示建议：详情页应给出 texture dependency 与 pseudo boundary，源码快捷入口优先跳到 `intersect`、`distField`、bounce loop 和 Image bloom 段；同类案例应和 reservoir、path tracing accumulation、postprocess bloom 做横向对照。
-
-## 其他信息
-
-### 可复用技巧
-
-- 对 demo 级 GI，可以让反弹围绕镜面方向小范围随机，而不是全半球随机，以显著降低噪声。
-- 发光体不一定要真实灯具，tile pattern 的 emissive cell 可以制造丰富色彩反弹。
-- 低分辨率 path trace + presentation pass 上采样，是实时 shader 常见性能策略。
-- 时间混合能提升样本质量，但没有 reprojection 时要接受动态 ghosting。
-- 外部纹理可以作为颜色随机源，而不是最终贴图主体。
-
-### 局限
-
-- 作者明确称为 pseudo path tracing，结果不应当作物理正确参考。
-- 依赖两个本地纹理输入；素材缺失时发光格子的颜色和 bloom jitter 会变化。
-- 时间混合无 reprojection，摄像机或灯光快速变化会拖影。
 
 ### 二次复查记录
 

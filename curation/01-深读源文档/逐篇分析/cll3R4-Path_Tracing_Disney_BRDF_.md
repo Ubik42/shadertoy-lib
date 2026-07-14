@@ -27,6 +27,95 @@ Path Tracing (Disney BRDF) 是一个教育向 PBR 路径追踪 shader。它用 S
 
 ## 代码理解与教学拆解
 
+### 整体流程伪代码
+
+```text
+引用 公共逻辑::SDF光线步进与几何缓冲
+引用 公共逻辑::固定反弹随机路径积分与吞吐量更新
+引用 公共逻辑::随机积分的跨帧累积与历史有效性
+引用 公共逻辑::多叶BSDF采样与混合PDF通量更新
+函数 f缓冲区A(像素坐标):
+    相机状态 = f读取上一帧缓冲区B首行状态(); 随机状态 = f由像素和帧编号初始化()
+    相机射线 = f生成带子像素抖动的世界空间射线(相机状态)
+    辐射量 = 0; 通量 = (1,1,1); 首命中深度 = 0
+    [1] 重复最多 6 次反弹:
+        命中距离 = f距离场步进(相机射线, 256, 0.001, 1000)
+        如果 首次反弹: 首命中深度 = 命中距离
+        如果 命中距离 > 1000: 辐射量 += 通量 * f大气天空(射线方向); 结束反弹
+        法线 = f四次距离查询求法线(命中点); 材质 = f按重复格位置生成材质(命中点)
+        辐射量 += 通量 * 材质.自发光
+        [2] 微表面法线 = f采样可见微表面法线(视线, 法线, 材质.粗糙度)
+        [3] 分支概率 = f由金属度与菲涅耳亮度归一化(材质, 微表面法线)
+        如果 f随机数() < 分支概率.漫反射:
+            下一方向 = f余弦半球采样(法线); 反射值, 概率 = f迪士尼漫反射及混合概率()
+        否则: 下一方向 = f按微表面法线反射(); 反射值, 概率 = f微表面镜面及可见法线概率()
+        [4] 如果 概率 > 0: 通量 *= 反射值 * f法线余弦(下一方向) / 概率
+        相机射线 = f从命中点沿法线偏移并更新方向(下一方向)
+    [5] 辐射量 = f按首命中深度混合另一份大气天空雾(辐射量)
+    返回 f限制高亮并写入(辐射量, 首命中深度)
+函数 f缓冲区B(像素坐标):
+    当前样本 = f读取当前缓冲区A(); 上一帧均值与状态 = f读取上一帧缓冲区B()
+    [6] 相机状态, 需要重置 = f由鼠标与键盘更新相机(上一帧状态)
+    如果 非 需要重置: 当前均值 = f运行平均(上一帧均值, 当前样本, 当前帧编号-刷新帧+1)
+    否则: 当前均值 = 当前样本; 刷新帧 = 当前帧编号
+    如果 位于首行: 当前均值 = f编码相机鼠标刷新帧状态(当前均值)
+    返回 当前均值
+函数 f图像输出(像素坐标):
+    [7] 线性颜色 = f读取当前缓冲区B均值(); 显示颜色 = f伽马编码(f电影色调映射(线性颜色))
+    返回 (显示颜色, 1)
+```
+
+### 逻辑梳理
+
+1. Common 定义随机数、GGX 可见法线采样、Disney 漫反射、SDF 场景、大气天空和首行状态编码。场景是重复球阵列加地面，球的 albedo、metallic、roughness 与少量 emissive 由格点哈希生成。
+2. Buffer A 从上一帧 Buffer B 的首行读取相机状态，为当前像素抖动相机射线，并追踪一条最多 6 段的随机路径；它绑定的 `iChannel0` 自身历史 raw frame 没有被读取。
+3. 每段先用最多 256 步 SDF 找命中；逃逸时以当前 throughput 加入程序大气天空，命中时加入自发光，再在 diffuse 与 GGX specular 两个 lobe 中随机选择下一方向。
+4. 每次有效采样都按 `BRDF * cos / (lobeProbability * directionalPdf)` 更新 throughput；射线从命中点沿法线偏移 `0.01`，避免下一段立即自交。
+5. Buffer A 还根据相机首命中深度混入第二次天空作为距离雾，并把 raw radiance 与深度写给 Buffer B；它不显式采样灯光，照明只能由随机路径命中发光球或逃逸天空获得。
+6. Buffer B 读取当前 Buffer A 和自身上一帧，默认 `MODE 1` 按帧数运行平均；鼠标、W/S、Space 更新相机并刷新历史，首行同时被覆盖为下一帧要读的相机/鼠标/刷新时间状态。
+7. Image 读取当前 Buffer B 的线性累积均值，应用 ACES 曲线与 `1/2.2` gamma。随着静止帧增加，随机材质球、间接反射和天空噪声逐渐收敛。
+
+### 关键算法
+
+**1. 固定六反弹路径和 SDF 成本。** 控制骨架复用[《固定反弹随机路径积分与吞吐量更新》](../公共逻辑/固定反弹随机路径积分与吞吐量更新.md)，求交则接入[《SDF 光线步进与几何缓冲》](../公共逻辑/SDF光线步进与几何缓冲.md)。每段 `trace()` 最多调用 256 次 `map()`，在 `t>1000` 或 `abs(d)<0.001` 时停；命中后 `normal()` 再调用 4 次，`getMaterial()` 为区分地面再调用 1 次。六段都被当作命中时上界为 `6*(256+4+1)=1566` 次场函数。若 256 步耗尽且 `t<=1000`，源码没有失败标记，仍把当前位置当表面着色；达到第六反弹也只保留已经累计的 emission，不补环境终端且没有 Russian roulette。
+
+**2. GGX VNDF 只服务各向同性镜面 lobe。** `SampleGGXVNDF()` 先把视线按 `alpha=roughness^2` 拉伸到半球，采样对当前视线可见的微表面法线，再变回世界空间。镜面评估为 `D*F*G/(4NoLNoV)`：`D_GTR` 是 GGX/GTR2 形状，`GeometryTerm` 是 Smith 双向遮蔽，`F_Schlick` 从 `F0=mix(0.04,albedo,metallic)` 得到角度反射率。镜面 PDF 用 `D*G1/(4NoV)`。没有 anisotropy、clearcoat、sheen、transmission 或次表面项，所以“Disney BRDF”在本例只指 diffuse + isotropic GGX specular 的简化组合。
+
+**3. lobe 选择概率与 lobe 内 PDF 相乘。** 本例接入[多叶 BSDF 采样与混合 PDF 通量更新](../公共逻辑/多叶BSDF采样与混合PDF通量更新.md)。漫反射权重先取 `1-metallic`，镜面权重取当前 Fresnel RGB 的亮度，两者归一化后随机选分支。Diffuse 方向用 cosine hemisphere，条件 PDF 为 `NoL/PI`；specular 方向由 VNDF 半程法线反射。返回 alpha 保存 `p_lobe * p_direction`，RGB 保存 `f * NoL`，因此 `abso *= brdf.rgb/brdf.a` 才是完整 Monte Carlo 权重。代码没有 MIS：它只在两个材质 lobe 之间做 mixture sampling，没有显式 light sampling，也不存在 MIS 权重。另一个实现偏差是：`F` 在分支前由预采样的 GGX 半程向量算出；漫反射分支随后重建了 `h=normalize(l+v)`，却没有重算 `F`，因此 diffuse 的 `(1-F)` 与最终方向并非严格配对。
+
+**4. 零 PDF 分支没有终止路径。** 当采样方向落到表面下方时 `sampleDisneyBRDF()` 返回零 alpha；`pathtrace()` 只是跳过 throughput 更新，却仍沿已经写入的 `outDir` 继续下一段，旧 throughput 被错误保留。更稳健的实现应在 `brdf.a<=0` 时结束路径或把 throughput 清零。变量名 `abso` 也并非 Beer 吸收，它实际是路径 throughput；场景没有介质、折射或 BSDF transmission。
+
+**5. 大气天空在一条像素路径中最多计算两次。** 路径逃逸时 `skyColor()` 作为环境终端调用一次，Buffer A 随后又无条件用初始相机方向调用一次做距离雾。每次天空固定 16 个视线层样本，每层最多 16 个向太阳的光学深度样本，即最多 272 个循环采样位置；逃逸像素上界为 544。第二次调用使用的 `rd` 是 `mainImage` 中未被 `pathtrace()` 修改的初始方向，因为函数参数按值传递。首命中 miss 时深度会被写成负值供后续，但雾混合在写负值前已经按大于 1000 的深度几乎完全选择天空。
+
+**6. 运行平均和历史有效性。** 本例复用[《随机积分的跨帧累积与历史有效性》](../公共逻辑/随机积分的跨帧累积与历史有效性.md)的同像素运行平均：权重为 `1/(iFrame-refreshTime+1)`，Buffer B 的 `iChannel0` 是自身上一帧，`iChannel1` 是当前 Buffer A raw sample，`iChannel2` 是键盘。每个普通像素固定读取 1 次 raw、`readData()` 的 9 个状态 texel 和 1 次上一帧颜色；相机条件成立时最多再取 3 个键盘 texel。默认 `MODE 1` 没有重投影，镜头移动期间用 `needRefresh` 重新开始。源码保留的 `MODE 2` 包含 3x3 深度与 5x5 YCoCg 邻域，但编译期未启用；`data.oldTa=data.oldTa` 也是自赋值 bug，不过 target 每次被固定为 `(0,0.5,0)`，当前模式下影响被掩盖。
+
+**7. 显示变换与历史分离。** Buffer B 保存未 tone-map 的线性均值，Image 每像素只采样一次后做 ACES 和 gamma，因此高亮压缩不会污染下一帧积分。Buffer A 已把 raw RGB 截到 10，这仍会裁掉极端高能样本并给估计带来偏差。源码没有 IBL 预过滤、BRDF LUT 或纹理环境；天空是程序积分，所有材质光照都通过随机路径传播。
+
+### 难点效果怎样形成
+
+- 材质球差异来自“哈希材质参数 + Disney diffuse + GGX VNDF specular + 六段 throughput + emissive/天空终端 + 跨帧平均”。SDF 只决定命中位置；把 bounce 降为 1 后球阵列和首层高光仍在，但多次反射、颜色串染和被遮挡区域的间接亮度显著减少。
+- 把 `metallic` 固定为 0 后，彩色漫反射仍存在，所有球的 `F0` 回到约 0.04，彩色金属倒影消失；把它固定为 1 则 diffuse lobe 概率归零，球体主要靠环境和发光反射显形。
+- 关闭 Buffer B 的历史混合并直接输出 `rawCol`，几何、材质和平均亮度关系都保留，但每帧只剩一条随机路径，噪声持续跳动；这能验证渐进清晰来自跨帧积分而不是 BRDF 本身。
+- 删除 `brdf.rgb/brdf.a` 中的 PDF 除法会让高概率方向被重复偏爱：漫反射和粗糙高光的亮度关系改变，而不是只增加噪声。PDF 是估计器权重，不是可选的降噪参数。
+- 删除 Image 的 ACES 后再保留 gamma，累积仍然收敛，但发光球和天空高亮更容易过曝；删除 gamma 则线性值直接显示，整体明显偏暗。这两层属于显示变换，不参与路径传播。
+
+## 其他信息
+
+### 可复用技巧
+
+- 用 SDF 提供轻量可求交场景，再把主要复杂度放在材质和采样策略上。
+- 把 BRDF 采样函数设计成“返回贡献 + pdf”，方便 path tracer 用统一的 throughput 更新方式。
+- 用 GGX VNDF 采样 specular lobe，可以比直接采法线分布更贴近可见微表面。
+- 用独立 buffer 做 progressive accumulation，让单帧随机噪声随时间收敛。
+- 在累积 buffer 里保存相机状态和 refresh 时间，是实时 path tracing shader 常见的工程结构。
+
+### 局限
+
+- 当前没有本地样张，前端预览应使用 thumbnail，并标记为 visual-only。
+- BRDF 只覆盖 Disney diffuse + isotropic GGX specular，不是完整 Disney principled BSDF。
+- 默认场景更像材质采样测试台，不追求复杂构图或造型。
+- Buffer B 的 temporal reprojection 代码不是默认模式，学习时应先理解 progressive accumulation，再看 reprojection 分支。
+
 ### Pass 与数据流
 
 | Pass | Type | File | Inputs | Outputs |
@@ -275,23 +364,6 @@ Path Tracing (Disney BRDF) 是一个教育向 PBR 路径追踪 shader。它用 S
 - 建 path-throughput debugger。逐 bounce 显示命中材质、emission、sampled lobe、`brdf.rgb/brdf.a`、throughput、sky miss 和最大 bounce 对贡献的影响。
 - 做 progressive-accumulation monitor。展示 Buffer A 单帧 raw sample、Buffer B 样本数、相机刷新、Space/W/S 控制、旧样本清空和 ACES/gamma 输出。
 - 前端展示建议：提供 material-parameter grid、diffuse/specular lobe visualizer、GGX VNDF sample distribution、bounce contribution table、accumulation convergence graph、reprojection-disabled note、thumbnail/sample-status badge 和“教育向 Disney BRDF path tracer 非完整 principled BSDF/生产渲染器”提示。
-
-## 其他信息
-
-### 可复用技巧
-
-- 用 SDF 提供轻量可求交场景，再把主要复杂度放在材质和采样策略上。
-- 把 BRDF 采样函数设计成“返回贡献 + pdf”，方便 path tracer 用统一的 throughput 更新方式。
-- 用 GGX VNDF 采样 specular lobe，可以比直接采法线分布更贴近可见微表面。
-- 用独立 buffer 做 progressive accumulation，让单帧随机噪声随时间收敛。
-- 在累积 buffer 里保存相机状态和 refresh 时间，是实时 path tracing shader 常见的工程结构。
-
-### 局限
-
-- 当前没有本地样张，前端预览应使用 thumbnail，并标记为 visual-only。
-- BRDF 只覆盖 Disney diffuse + isotropic GGX specular，不是完整 Disney principled BSDF。
-- 默认场景更像材质采样测试台，不追求复杂构图或造型。
-- Buffer B 的 temporal reprojection 代码不是默认模式，学习时应先理解 progressive accumulation，再看 reprojection 分支。
 
 ### 二次复查记录
 

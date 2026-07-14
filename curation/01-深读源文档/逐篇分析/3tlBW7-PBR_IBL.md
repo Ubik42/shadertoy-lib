@@ -25,6 +25,99 @@ PBR + IBL 是一个在 Shadertoy 中实现完整 PBR/image-based lighting 管线
 
 ## 代码理解与教学拆解
 
+### 整体流程伪代码
+
+```text
+引用 公共逻辑::SDF光线步进与几何缓冲
+引用 公共逻辑::无UV表面的三向纹理投影与差分凹凸
+引用 公共逻辑::实时微表面直接光的DFV分项与金属度分流
+引用 公共逻辑::Split-sum镜面IBL的预过滤环境与DFG查找
+函数 f缓冲区A(像素坐标):
+    上一帧状态 = f读取上一帧缓冲区A前四个像素()
+    [1] 当前相机状态 = f按鼠标拖动更新极角并记录分辨率变化(上一帧状态)
+    返回 f把极角相机位置分辨率和按键状态写回前四个像素()
+函数 f缓冲区B(像素坐标):
+    环境已变化 = f比较立方体贴图固定方向颜色与上一帧缓冲区B标记(); 如果 首帧 或 环境已变化:
+        环境投影颜色 = f立方体贴图转等距柱状投影(像素坐标)
+        [2] 如果 位于左上4x4区域: 球谐矩阵 = f以球面Fibonacci方向积分九个系数(1024或128次)
+        返回 f把环境投影球谐矩阵环境标记和尺寸写入缓冲区B()
+    否则: 返回 f读取上一帧缓冲区B同像素()
+函数 f缓冲区C(像素坐标):
+    需要重算 = 首帧 或 第10帧 或 f检测缓冲区B环境标记变化()
+    如果 非 需要重算: 返回 f读取上一帧缓冲区C同像素()
+    [3] 如果 位于下半区: 返回 f生成五级微表面预过滤环境图集(缓冲区B, 1024或128次)
+    [4] 如果 位于左上半区 且 当前帧为0或10: 返回 f积分二维反射查找表(1024或128次)
+    返回 空值或状态标记
+函数 f图像输出(像素坐标):
+    相机 = f读取当前缓冲区A相机位置(); 图集尺度 = f读取当前缓冲区C尺寸()
+    相机射线 = f从屏幕空间变换到世界空间(像素坐标, 相机)
+    [5] 灯光命中距离 = f光线步进命中(相机射线, f灯光距离, 128, 0.001, 100)
+    场景命中 = f光线步进命中(相机射线, f球阵列距离, 128, 0.001, 灯光命中距离)
+    如果 未命中: 返回 f读取缓冲区B环境投影(相机射线.方向)
+    几何法线 = f四面体差分法线(命中点)
+    如果 场景命中.距离 == 灯光命中距离: 返回 f伽马编码(灯光颜色)
+    [6] 细节法线与材质 = f三向纹理构造法线基色金属度粗糙度各向异性(命中点, 几何法线)
+    [7] 直接光 = f对两盏灯计算软阴影和微表面反射(细节法线, 材质)
+    漫反射环境 = f读取缓冲区B球谐矩阵(细节法线) * 材质.漫反射色
+    预过滤环境 = f读取缓冲区C相邻粗糙度图块并插值(反射方向)
+    查找表 = f读取缓冲区C的反射查找表(法线视线夹角, 材质.粗糙度)
+    [8] 镜面环境 = f分离求和合成并做多重散射补偿(预过滤环境, 查找表, 材质.镜面基色)
+    返回 f伽马编码(f电影色调映射(直接光 + 漫反射环境 + 镜面环境))
+```
+
+### 逻辑梳理
+
+1. Buffer A 是四像素状态页：从自身上一帧读取相机极角、鼠标与分辨率，只在鼠标连续按下时更新角度，并把当前世界空间相机位置写给后续 Pass。
+2. Buffer B 读取 cubemap，把整张输出写成线性的等距柱状环境图；左上角少量像素额外覆盖为 RGB 三组 `4x4` 球谐矩阵，并用 `(4,4)` 保存环境探针颜色。环境不变时直接复制自身上一帧。
+3. Buffer C 读取当前 Buffer B，在下半区打包 roughness 为 `0/0.25/0.5/0.75/1` 的预过滤环境图，在左上半区打包二通道 BRDF LUT；未触发重算时复制自身上一帧。
+4. Image 从 Buffer A 取得相机，从 Buffer B 取得环境图和 SH，从 Buffer C 取得预过滤图集与 LUT，再对两盏发光小球和九个重复材质球分别做 SDF 步进，决定画灯、材质球还是环境。
+5. 材质球命中后先用四面体差分求几何法线，再用二维纹理的三向投影构造细节法线、局部金属度和粗糙度；所有量都留在世界空间参与光照。
+6. 两盏解析位置的点状光分别做一次最多 128 步软阴影，并评估 Lambert + GGX Cook-Torrance；金属度通过 `F0` 和 `(1-F)(1-metalness)` 同时控制镜面染色与漫反射消失。
+7. 环境漫反射查询低频 SH，环境镜面按反射方向读取相邻两级预过滤图，再用 `(NdotV, roughness)` 查询 split-sum LUT；三部分在线性空间相加、ACES 压缩并 gamma 编码，形成材质球矩阵。
+
+### 关键算法
+
+**1. Buffer A 是当前帧管线的相机协议。** 只有 `x==0.5` 且 `y<4` 的四个像素有定义：第 0 行存极角和鼠标，第 1 行存世界空间相机位置，第 2 行存分辨率变化标记，第 3 行存鼠标是否按下。它从 `iChannel0` 读取自身上一帧，前 10 帧把极角固定为 `(PI/4,1.33)`。其他像素没有给 `fragColor` 赋值，是未初始化输出，但后续只读取约定像素。Image 读取的是当前 Buffer A 的相机位置；Buffer B/C 的相机通道只用于潜在状态判断，实际预计算不依赖视角。
+
+**2. 九系数球谐把 cubemap 压成低频漫反射。** Buffer B 的 `getRadiance()` 对 cubemap 做 `pow(c,2.2)` 解 gamma，并额外加 `0.5*c^2` 人工增强。左上 `4x4` 区的每个像素沿球面 Fibonacci 序列积分 9 个二阶 SH 基函数，再乘 `4PI/N`，最后覆盖写入 R/G/B 三个 `4x4` 矩阵。分辨率小于 2000 时 `N=1024`，否则反而降为 128；系数像素每次重算有 1 次环境变化探针采样、1 次该像素环境投影采样和 1024/128 次积分采样，上界 1026 次 cubemap 读取。源码注释承认条件本应是 `fragCoord.x<3` 却使用 `<4`；第 4 列计算后没有矩阵写入，保留投影色，是已知布局异常。
+
+**3. GGX 图集与 split-sum LUT 是两种不同预计算。** 本例是[Split-sum 镜面 IBL 的预过滤环境与 DFG 查找](../公共逻辑/Split-sum镜面IBL的预过滤环境与DFG查找.md)完整锚点。Buffer C 的 `getPreFilteredColour()` 令 `N=V=R`，用 Hammersley 序列和 GGX 半程向量生成 `L=reflect(-V,H)`，按 `NdotL` 加权环境色；粗糙度 0 直接复制环境，其他图块各做 1024/128 次 Buffer B 采样。`integrateBRDF()` 不读取环境，只对同样数量的方向累计 `F_c*S` 与 `S` 两项，供运行时恢复任意 `F0`。这里没有 MIS；PDF 只在关闭的 `ENV_FILTERING==1` 分支用于选择环境 mip，默认预过滤依靠重要性采样和归一化权重。
+
+**4. 缓存刷新协议存在一个真实边界。** Buffer B 在首帧或 cubemap 探针颜色变化时重算，否则从自身上一帧复制。Buffer C 在第 0、10 帧或检测到 Buffer B 标记变化时进入 `run`；但 BRDF LUT 只在 `iFrame==0 || iFrame==10` 时计算。若运行中更换 cubemap，预过滤图会重算，而左上 LUT 区会被初始零值覆盖，不会复用旧 LUT。环境变化只比较一个固定方向的 RGB，也可能漏掉该方向颜色相同的不同 cubemap。
+
+**5. 两次主步进以灯光距离裁剪场景。** 本例接入[《SDF 光线步进与几何缓冲》](../公共逻辑/SDF光线步进与几何缓冲.md)。Image 先对两盏小球组成的灯光距离场步进最多 128 次，再以所得距离为 `end` 对重复球阵列步进最多 128 次；距离小于 `0.001`、达到 `end` 或预算耗尽即返回。函数没有独立命中标记，预算耗尽返回当前 `depth`，可能被当作场景命中。普通材质像素随后用 4 次 `getSDF()` 求法线，并为两盏灯各做最多 128 次软阴影，因此完整上界是 388 次场景距离查询，加 128 次灯光场查询；每次灯光场查询内部固定评估两个球。
+
+**6. 三向纹理同时承担微法线和离散材质。** 本例复用[《无 UV 表面的三向纹理投影与差分凹凸》](../公共逻辑/无UV表面的三向纹理投影与差分凹凸.md)，但它不是公共文档的三轴世界差分：`getDetailNormal()` 在切线与副切线正负方向调用 4 次 extrusion，每次三向投影 3 次纹理，共 12 次 `iChannel3` 采样。混合球的 metalness 与 roughness 最多再各查一次三向纹理，总计 18 次；铜球的额外纹理与混合球分支互斥。纹理只改变着色法线和参数，不改变 SDF 球轮廓。
+
+**7. 直接光是有各向异性分支的确定性 Cook-Torrance。** 对照[实时微表面直接光的 D/F/V 分项与金属度分流](../公共逻辑/实时微表面直接光的DFV分项与金属度分流.md)，漫反射为 `albedo/PI`；镜面为 `D*F*V`，其中各向同性分支的 `V=G/(4NoVNoL)`，各向异性铜球改用 Filament 的 anisotropic GGX `D` 与 correlated visibility。`F0=((IOR-1)/(IOR+1))^2=0.04`，再按二值 metalness 混到金属色。每盏灯的最终贡献乘 radiance、`NdotL` 与软阴影。没有随机采样方向、PDF、throughput 或 direct-light MIS；roughness 是 BRDF 参数，不是路径分布状态。
+
+**8. split-sum 合成还加入经验能量补偿。** Image 每个材质像素读取 12 个 Buffer B texel 重建 SH 矩阵，读取 Buffer C 一次 LUT、两次相邻粗糙度图块。`envBRDF=(A,B)` 后，镜面写为 `prefiltered * mix(A,B,F0)`，并以 `1 + F0*(1/B-1)` 补偿单次微表面散射损失；直接光 BRDF也乘同一补偿。该实现没有独立 irradiance cubemap、运行时 IBL PDF 或可见法线采样，图集接缝仅靠方向坐标 clamp 缓解。最终 `ACESFilm` 后才 `pow(col,1/2.2)`，预计算和光照主体均按线性值工作。
+
+### 难点效果怎样形成
+
+- 材质差异不是单个 roughness 滑块造成的，而是“纹理细节法线 + 二值金属度 + 粗糙度 + GGX 直接光 + SH 漫反射 + 预过滤镜面 + BRDF LUT”共同形成。关闭 `getDetailNormal()` 后球轮廓、金属/介质分类和 IBL 仍在，但细碎高光与表面起伏消失。
+- 粗糙环境反射依赖 Buffer C 的图集。把 `getEnvironment(R,roughness,scaleSize)` 替换成 Buffer B 原始环境查询后，直接光高光仍会随 roughness 展宽，环境倒影却始终锐利，可以验证预过滤图与运行时 BRDF 是两条独立链路。
+- 删除 `getBRDFIntegrationMap()` 并固定 `(1,0)` 后，预过滤倒影仍可见，但掠射角 Fresnel响应和不同 `F0` 的亮度关系失真；LUT不是模糊图本身，而是剩余 BRDF 角度积分。
+- 关闭两次 `softShadow()` 会保留所有 BRDF 与 IBL 材质特征，只让直接光穿过其他球体，说明阴影是可见度层，不是 GGX 几何项。
+- SH 只保留低频环境。删除 SH 漫反射后，金属球影响较小，介质球阴影面会明显变黑；这也划清了 diffuse irradiance 与 specular prefilter 的职责边界。
+
+## 其他信息
+
+### 可复用技巧
+
+- 把 diffuse IBL 和 specular IBL 预计算拆进独立 buffer，可避免 Image pass 每帧重复昂贵积分。
+- spherical harmonics 适合缓存低频漫反射环境光；prefilter atlas + BRDF LUT 适合缓存不同 roughness 下的高频镜面反射。
+- BufferB 同时保存 equirectangular environment map 和 SH 数据，BufferC 再基于它生成 specular 数据，是一个清晰的多 pass 数据依赖示例。
+- 在 Shadertoy 里可以用少量像素存全局矩阵/状态，用整张 buffer 的其他区域存 atlas 或 LUT。
+- 三平面贴图和细节法线能让简单球体具备材质层次，适合做材质教学和 debug。
+
+### 局限
+
+- 作者注释提到 Shadertoy cubemap 不是 HDR，漫反射 irradiance 可能偏暗，因此代码中有人工强度补偿。
+- BufferC 使用 texture atlas 存不同 roughness 的预滤波图，分辨率变化或 atlas 边界可能产生 seam artifacts。
+- 这是教学/实验型 PBR 管线，不等同于完整引擎 renderer；迁移时应优先复用算法结构，而不是逐行照搬 Shadertoy buffer 布局。
+- License 为 MIT，适合后续作为工程参考，但仍应保留作者和来源信息。
+
 ### 当前代码阅读
 
 代码结构为 multi-buffer feedback renderer，复杂度为 high。它不是为了反馈动画，而是用多个 buffer 缓存相机状态、漫反射 SH、环境贴图投影、specular prefilter atlas 和 BRDF LUT。
@@ -98,23 +191,6 @@ PBR + IBL 是一个在 Shadertoy 中实现完整 PBR/image-based lighting 管线
 - 建 IBL 缓存查看器。放大 Buffer B 的环境投影、SH 系数状态像素、Buffer C 的不同 roughness prefilter atlas、BRDF integration LUT 和 atlas seam。
 - 做材质贡献矩阵。对 dielectric、metal、rough plastic、mirror、anisotropic 五类球分别显示 direct、SH diffuse、prefiltered specular、BRDF LUT、energy compensation 和 tone-mapped final。
 - 前端展示建议：提供 PBR-pass dependency graph、BRDF-term visualizer、SH/prefilter/LUT atlas viewer、material-contribution matrix、cubemap-change recompute indicator、MIT badge 和“Shadertoy 打包版 IBL 管线非通用引擎 API”提示。
-
-## 其他信息
-
-### 可复用技巧
-
-- 把 diffuse IBL 和 specular IBL 预计算拆进独立 buffer，可避免 Image pass 每帧重复昂贵积分。
-- spherical harmonics 适合缓存低频漫反射环境光；prefilter atlas + BRDF LUT 适合缓存不同 roughness 下的高频镜面反射。
-- BufferB 同时保存 equirectangular environment map 和 SH 数据，BufferC 再基于它生成 specular 数据，是一个清晰的多 pass 数据依赖示例。
-- 在 Shadertoy 里可以用少量像素存全局矩阵/状态，用整张 buffer 的其他区域存 atlas 或 LUT。
-- 三平面贴图和细节法线能让简单球体具备材质层次，适合做材质教学和 debug。
-
-### 局限
-
-- 作者注释提到 Shadertoy cubemap 不是 HDR，漫反射 irradiance 可能偏暗，因此代码中有人工强度补偿。
-- BufferC 使用 texture atlas 存不同 roughness 的预滤波图，分辨率变化或 atlas 边界可能产生 seam artifacts。
-- 这是教学/实验型 PBR 管线，不等同于完整引擎 renderer；迁移时应优先复用算法结构，而不是逐行照搬 Shadertoy buffer 布局。
-- License 为 MIT，适合后续作为工程参考，但仍应保留作者和来源信息。
 
 ### 二次复查记录
 
