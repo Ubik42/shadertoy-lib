@@ -30,7 +30,8 @@ deep_status: reviewed_visual_and_code_quadtree_truchet_multiscale_deep
 ### 整体流程伪代码
 
 ```text
-引用 公共逻辑::Truchet重复格局部朝向协议、二维SDF组合与覆盖率
+引用 公共逻辑::Truchet重复格局部朝向协议
+引用 公共逻辑::二维SDF组合与覆盖率
 函数 f主图像(输出颜色, 像素坐标):
     屏幕点 = (像素坐标 - 0.5 * 分辨率.xy) / 分辨率.y
     图案点 = f旋转(5 * 屏幕点, f正弦(时间 / 8) * 圆周率 / 8) + (0, 时间)
