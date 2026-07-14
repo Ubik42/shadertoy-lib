@@ -163,6 +163,12 @@ interface SourceEntry {
   code?: string;
 }
 
+interface AnnotatedSourceManifest {
+  schema_version: 1;
+  source_root: string;
+  shaders: Array<{ id: string; folder: string; files: string[] }>;
+}
+
 interface InputStateLearningRow {
   label: string;
   contract: string;
@@ -259,6 +265,7 @@ const subtitlesUrl = '/curation/02-知识系统/机器索引/shader-subtitles.js
 const capabilitiesUrl = '/curation/02-知识系统/机器索引/preview-capabilities.json';
 const relatedIndexUrl = '/curation/02-知识系统/机器索引/related-index.json';
 const learningMapUrl = '/curation/02-知识系统/机器索引/shader-learning-map.json';
+const annotatedSourceManifestUrl = '/curation/01-深读源文档/中文注释源码/manifest.json';
 const userNotesUrl = '/preview/api/user-notes';
 const topicOverridesUrl = '/curation/02-知识系统/机器索引/topic-overrides.json';
 const topicOverridesStorageKey = 'shader-preview-topic-overrides';
@@ -315,6 +322,7 @@ let sequenceById = new Map<string, number>();
 let topicOverrides: TopicOverrideFile = { schema_version: 1, updated_at: '', overrides: {} };
 let selectedId = '';
 let currentSourceEntries: SourceEntry[] = [];
+let annotatedSourceById = new Map<string, { folder: string; files: string[] }>();
 let currentMarkdownPath = '';
 let currentShader: PreviewShader | null = null;
 let userNotes: Record<string, string> = {};
@@ -2233,25 +2241,19 @@ async function selectSourceEntry(index: number): Promise<void> {
 
 function renderSourceFiles(entry: CatalogEntry, shader?: PreviewShader): void {
   const record = knowledgeFor(entry);
-  const fromFiles = record?.source_files.map((path) => ({
-    label: basename(path),
-    path,
+  const annotated = annotatedSourceById.get(entry.id);
+  currentSourceEntries = annotated?.files.map((file) => ({
+    label: file,
+    path: `curation/01-深读源文档/中文注释源码/${annotated.folder}/${file}`,
   })) ?? [];
-
-  const fromShader = (shader?.renderpass ?? [])
-    .filter((pass) => pass.code)
-    .map((pass, index) => ({
-      label: passName(index, pass),
-      code: pass.code,
-    }));
-
-  currentSourceEntries = fromFiles.length > 0 ? fromFiles : fromShader;
   sourceFileList.innerHTML = '';
   sourceRawLink.hidden = true;
   sourceRawLink.removeAttribute('href');
 
   if (currentSourceEntries.length === 0) {
-    sourceCode.textContent = '没有找到本地 GLSL 源码。';
+    sourceCode.textContent = record || shader
+      ? '这个案例暂未生成中文注释 GLSL。原始源码保留在 assets，待完成教学注释后才会显示在这里。'
+      : '这个案例还没有中文注释 GLSL。';
     return;
   }
 
@@ -2645,6 +2647,7 @@ async function main(): Promise<void> {
     capabilities,
     relatedIndex,
     learningMap,
+    annotatedSourceManifest,
     loadedTopicOverrides,
   ] = await Promise.all([
     loadJson<CatalogFile>(`${dataRoot}/index.json`),
@@ -2683,6 +2686,11 @@ async function main(): Promise<void> {
       records: [],
       stages: [],
     })),
+    loadJson<AnnotatedSourceManifest>(annotatedSourceManifestUrl).catch(() => ({
+      schema_version: 1,
+      source_root: '',
+      shaders: [],
+    })),
     loadTopicOverrides(),
   ]);
 
@@ -2697,9 +2705,13 @@ async function main(): Promise<void> {
   capabilityById = new Map(capabilities.capabilities.map((record): [string, PreviewCapabilityRecord] => [record.id, record]));
   relatedById = new Map(relatedIndex.entries.map((record): [string, RelatedIndexEntry] => [record.id, record]));
   learningById = new Map(learningMap.records.map((record): [string, LearningRecord] => [record.id, record]));
+  annotatedSourceById = new Map(annotatedSourceManifest.shaders.map((entry) => [entry.id, {
+    folder: entry.folder,
+    files: entry.files,
+  }]));
   sequenceById = new Map(learningMap.records.map((record): [string, number] => [record.id, record.sequence]));
   setupFilterOptions(capabilities);
-  summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读 | ${learningMap.reviewed_count}/${learningMap.total} 条学习分类 | ${countsText(capabilities.counts)}`;
+  summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读 | ${annotatedSourceById.size} 份注释源码 | ${learningMap.reviewed_count}/${learningMap.total} 条学习分类 | ${countsText(capabilities.counts)}`;
   renderShaderList();
 
   search.addEventListener('input', () => {

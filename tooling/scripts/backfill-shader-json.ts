@@ -92,6 +92,6 @@ async function backfill(dir: string): Promise<number> {
   return written;
 }
 
-const targetDir = resolve(process.cwd(), process.argv[2] ?? 'assets/sample-shaders');
+const targetDir = resolve(process.cwd(), process.argv[2] ?? 'assets/love-top-1000');
 const count = await backfill(targetDir);
 console.log(`[backfill] wrote ${count} shader.json file(s) in ${targetDir}`);

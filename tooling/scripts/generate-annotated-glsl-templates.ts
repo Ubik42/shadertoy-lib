@@ -69,6 +69,7 @@ const targets: Target[] = [
 ];
 
 async function main(): Promise<void> {
+  const shaderFiles = new Map<string, string[]>();
   for (const target of targets) {
     const sourcePath = join(assetRoot, target.sourceFolder, target.file);
     let source = await readFile(sourcePath, 'utf8');
@@ -84,8 +85,21 @@ async function main(): Promise<void> {
     const outputPath = join(outputRoot, target.shader, target.file);
     await mkdir(dirname(outputPath), { recursive: true });
     await writeFile(outputPath, `${header}${source.trimEnd()}\n`, 'utf8');
+    shaderFiles.set(target.shader, [...(shaderFiles.get(target.shader) ?? []), target.file]);
     console.log(`generated ${outputPath}`);
   }
+
+  const manifest = {
+    schema_version: 1,
+    generated_at: new Date().toISOString(),
+    source_root: 'curation/01-深读源文档/中文注释源码',
+    shaders: [...shaderFiles].map(([folder, files]) => ({
+      id: folder.split('-', 1)[0],
+      folder,
+      files,
+    })),
+  };
+  await writeFile(join(outputRoot, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
 }
 
 main().catch((error: unknown) => {

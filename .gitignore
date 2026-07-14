@@ -4,6 +4,7 @@ dist/
 .env.local
 .chrome-profile/
 assets/love-top-1000/
+artifacts/scratch-shaders/
 data/*
 !data/README.md
 

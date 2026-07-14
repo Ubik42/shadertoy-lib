@@ -95,7 +95,7 @@ MANUAL_LOGIN=false
 
 ```powershell
 $env:SCRAPE_LIMIT='2'
-$env:OUT_DIR='assets/sample-shaders'
+$env:OUT_DIR='artifacts/scratch-shaders'
 npm --prefix tooling run ingest:scrape
 ```
 
@@ -283,9 +283,9 @@ npm --prefix tooling run knowledge:related-build
 npm --prefix tooling run taxonomy:build
 npm --prefix tooling run knowledge:validate
 npm --prefix tooling run knowledge:smoke
-npm --prefix tooling run ingest:shader-json-backfill -- assets/sample-shaders
-npm --prefix tooling run ingest:assets-backfill -- assets/sample-shaders
-npm --prefix tooling run ingest:catalog-rebuild -- assets/sample-shaders
+npm --prefix tooling run ingest:shader-json-backfill -- assets/love-top-1000
+npm --prefix tooling run ingest:assets-backfill -- assets/love-top-1000
+npm --prefix tooling run ingest:catalog-rebuild -- assets/love-top-1000
 npm --prefix tooling run corpus:analyze
 npm --prefix tooling run render:samples
 ```
