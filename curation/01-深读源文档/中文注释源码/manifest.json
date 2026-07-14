@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-14T04:34:40.035Z",
+  "generated_at": "2026-07-14T04:38:05.763Z",
   "source_root": "curation/01-深读源文档/中文注释源码",
   "shaders": [
     {
@@ -73,6 +73,20 @@
       "folder": "XtyGWD-Multiple_Transparency",
       "files": [
         "buffer_a.glsl",
+        "image.glsl"
+      ]
+    },
+    {
+      "id": "4ldGRf",
+      "folder": "4ldGRf-Volumetric_cloud",
+      "files": [
+        "image.glsl"
+      ]
+    },
+    {
+      "id": "3l23Rh",
+      "folder": "3l23Rh-Protean_clouds",
+      "files": [
         "image.glsl"
       ]
     }

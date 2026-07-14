@@ -23,6 +23,14 @@ deep_status: reviewed_visual_and_code_volumetric_cloud_keyboard
 
 ## 代码理解与教学拆解
 
+### 完整带中文注释源码
+
+完整教学源码已迁移到 [中文注释源码/4ldGRf-Volumetric_cloud](../中文注释源码/4ldGRf-Volumetric_cloud/)。
+
+| Pass | 完整中文注释源码 |
+|---|---|
+| Image | [image.glsl](../中文注释源码/4ldGRf-Volumetric_cloud/image.glsl) |
+
 ### 当前代码阅读
 
 单 Image pass 完成所有工作。`noise()` 采样 iChannel0 的噪声纹理，`fbm()` 叠加多尺度噪声；`SpiralNoiseC()` 通过不断旋转 sin/cos 波形生成卷曲的 ridged noise。`VolumetricCloud()` 以 `Sphere(p, 4.)` 为基础，再叠加 twisted spiral noise 得到云团密度边界。

@@ -20,6 +20,14 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_protean_volume_quality
 
 ## 代码理解与教学拆解
 
+### 完整带中文注释源码
+
+完整教学源码已迁移到 [中文注释源码/3l23Rh-Protean_clouds](../中文注释源码/3l23Rh-Protean_clouds/)。
+
+| Pass | 完整中文注释源码 |
+|---|---|
+| Image | [image.glsl](../中文注释源码/3l23Rh-Protean_clouds/image.glsl) |
+
 ### 当前代码阅读
 
 单 Image pass，无外部输入。源码注释说明主密度来自“deformed periodic grid”，即变形周期网格生成的廉价体积噪声。`map` 返回密度和辅助值，`render` 在体积中 march。它为了速度做了两件事：

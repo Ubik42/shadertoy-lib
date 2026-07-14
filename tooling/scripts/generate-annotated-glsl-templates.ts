@@ -243,6 +243,29 @@ const targets: Target[] = [
       ['void mainImage', '// Image 只消费 Buffer A 的颜色与 CoC；景深/色调是摄影层，不参与 ray tree 展开。\nvoid mainImage'],
     ],
   },
+  {
+    shader: '4ldGRf-Volumetric_cloud',
+    sourceFolder: '000121-4ldGRf-Volumetric_cloud',
+    file: 'image.glsl',
+    notes: [
+      ['float VolumetricCloud(vec3 p)', '// 密度函数：球形包围体内叠 spiral/ridged 噪声，决定云团的可见边界。\nfloat VolumetricCloud(vec3 p)'],
+      ['bool RaySphereIntersect(vec3 org, vec3 dir, out float near, out float far)', '// 先求 ray 在云包围球内的 near/far，空天空不进入 64 步体积循环。\nbool RaySphereIntersect(vec3 org, vec3 dir, out float near, out float far)'],
+      ['float HGPhase( float cosAngle, float g)', '// Henyey-Greenstein 相函数：以太阳和视线夹角近似前向/后向散射。\nfloat HGPhase( float cosAngle, float g)'],
+      ['float BeerLaw(float DenSample, float DenCoef)', '// Beer-Lambert 吸收：密度或光路越厚，能够穿过当前云样本的光越少。\nfloat BeerLaw(float DenSample, float DenCoef)'],
+      ['for (int i=0; i<64; i++)', '// front-to-back 体积积分：每步采密度/光照，alpha 足够高或走出 near/far 时提前结束。\n    for (int i=0; i<64; i++)'],
+    ],
+  },
+  {
+    shader: '3l23Rh-Protean_clouds',
+    sourceFolder: '001578-3l23Rh-Protean_clouds',
+    file: 'image.glsl',
+    notes: [
+      ['vec2 map(vec3 p)', '// 双通道体积场：一个值负责可见密度，另一个辅助值用于自适应步长。\nvec2 map(vec3 p)'],
+      ['vec4 render( in vec3 ro, in vec3 rd, float time )', '// 自适应体积主循环：变形周期网格、可见颜色、fog 积分差与动态步长在这里汇合。\nvec4 render( in vec3 ro, in vec3 rd, float time )'],
+      ['float fogT = 0.;', '// 保存上一积分值；非均匀步长时通过 fogC - fogT 取差，避免按循环次数累加导致亮度漂移。\n\tfloat fogT = 0.;'],
+      ['t += clamp(0.5 - dn*dn*.05, 0.09, 0.3);', '// 辅助密度越关键步子越小，空区步子越大；改它时必须与 fog/opacity 的积分误差一起检查。\n\t\tt += clamp(0.5 - dn*dn*.05, 0.09, 0.3);'],
+    ],
+  },
 ];
 
 async function main(): Promise<void> {

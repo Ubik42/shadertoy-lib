@@ -12,9 +12,9 @@
 ## 内容范围
 
 - 全量学习树与技术分布总览。
-- 水体、地表形态/侵蚀/交互印记、透明材质/多介质光路三个专题。
+- 水体、地表形态/侵蚀/交互印记、透明材质/多介质光路、体积介质/云雾/发光现象四个专题。
 - 水体、透明、体积火焰、地形编辑等代表案例的深读报告。
-- `Liquid in glass`、`Reflect Refract TIR Fresnel RayT`、`IcePrimitives`、`Multiple Transparency`、`Fire!Fire!`、`LIGHTNING`、`Auroras` 的中文注释 GLSL 样例。
+- `Liquid in glass`、`Reflect Refract TIR Fresnel RayT`、`IcePrimitives`、`Multiple Transparency`、`Volumetric cloud`、`Protean clouds`、`Fire!Fire!`、`LIGHTNING`、`Auroras` 的中文注释 GLSL 样例。
 
 ## 边界与使用
 
