@@ -23,6 +23,14 @@ deep_status: reviewed_visual_and_code_refraction_fresnel
 
 ## 代码理解与教学拆解
 
+### 完整带中文注释源码
+
+完整教学源码已迁移到 [中文注释源码/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT](../中文注释源码/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT/)。
+
+| Pass | 完整中文注释源码 |
+|---|---|
+| Image | [image.glsl](../中文注释源码/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT/image.glsl) |
+
 ### Pass 与数据流
 
 这是单 Image pass 的解析几何 ray tracer。唯一外部输入是 `iChannel0` cubemap，用来给玻璃的反射和折射提供高频环境参照；没有 feedback buffer，也没有随机路径累积。`mainImage()` 只负责 orbit camera、鼠标控制、4x4 jittered SSAA 和 gamma correction，透明材质光路全部发生在 `RayTracePixelColor()` 与 `GetObjectInternalRayColor()` 中。

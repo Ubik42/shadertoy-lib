@@ -197,6 +197,52 @@ const targets: Target[] = [
       ['void mainImage', '// 单次折射主路径：相机 -> 外壳 -> refract -> 内部实体或背景。\nvoid mainImage'],
     ],
   },
+  {
+    shader: '4tyXDR-Reflect_Refract_TIR_Fresnel_RayT',
+    sourceFolder: '000116-4tyXDR-Reflect_Refract_TIR_Fresnel_RayT',
+    file: 'image.glsl',
+    notes: [
+      ['float FresnelReflectAmount (float n1, float n2, vec3 normal, vec3 incident)', '// Schlick Fresnel 之外还检查高 IOR -> 低 IOR 的全内反射；返回值同时分配反射与透射能量。\nfloat FresnelReflectAmount (float n1, float n2, vec3 normal, vec3 incident)'],
+      ['vec3 GetObjectInternalRayColor (in vec3 rayPos, in vec3 rayDir)', '// 玻璃内部 loop：累计真实路径长度做 Beer 吸收；每次边界命中都可能折出或继续内部反射。\nvec3 GetObjectInternalRayColor (in vec3 rayPos, in vec3 rayDir)'],
+      ['vec3 RayTracePixelColor (in vec3 rayPos, in vec3 rayDir)', '// 首次外部命中：反射 ray 立即看环境，折射 ray 进入内部函数；checkerboard/cubemap 是折射参照。\nvec3 RayTracePixelColor (in vec3 rayPos, in vec3 rayDir)'],
+    ],
+  },
+  {
+    shader: 'MscXzn-IcePrimitives',
+    sourceFolder: '000224-MscXzn-IcePrimitives',
+    file: 'buffer_a.glsl',
+    notes: [
+      ['void mainImage(out vec4 fragColor, in vec2 fragCoord)', '// 参数状态 Pass：将四个 slider 值反馈到固定 texel，Image 再把它们映射为冰材质与 IOR。\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord)'],
+    ],
+  },
+  {
+    shader: 'MscXzn-IcePrimitives',
+    sourceFolder: '000224-MscXzn-IcePrimitives',
+    file: 'image.glsl',
+    notes: [
+      ['IceTracingData renderIce(TraceData iceSurface, vec3 ptIce, vec3 dir)', '// 冰材质主路径：外表面法线 -> 入射折射 -> 内部出口追踪 -> 出射折射或全内反射。\nIceTracingData renderIce(TraceData iceSurface, vec3 ptIce, vec3 dir)'],
+      ['vec2 sphereTracing( const vec3 o, const vec3 d, const float tmin, const float eps, const bool bInternal)', '// 同一 SDF marcher 由 bInternal 切换距离语义：false 找入口，true 从冰内找出口。\nvec2 sphereTracing( const vec3 o, const vec3 d, const float tmin, const float eps, const bool bInternal)'],
+      ['TraceData TRACE_translucentDensity(vec3 o, vec3 d)', '// 只在冰体内部追踪到出口，返回路径长度与出口法线，供厚度、吸收和二次折射使用。\nTraceData TRACE_translucentDensity(vec3 o, vec3 d)'],
+    ],
+  },
+  {
+    shader: 'XtyGWD-Multiple_Transparency',
+    sourceFolder: '000152-XtyGWD-Multiple_Transparency',
+    file: 'buffer_a.glsl',
+    notes: [
+      ['struct RayInfo', '// 每个栈元素保存一条尚待合成的 ray：介质 IOR、inside object、能量和两个 child 索引缺一不可。\nstruct RayInfo'],
+      ['vec4 Scene_GetColorAndDepth( const in vec3 vInRayOrigin, const in vec3 vInRayDir )', '// GLSL 无递归的透明主调度：先前向展开反射/折射 child，再从栈尾反向合成颜色。\nvec4 Scene_GetColorAndDepth( const in vec3 vInRayOrigin, const in vec3 vInRayDir )'],
+      ['for ( int iStackPos = stackEnd - 1; iStackPos >= 0; --iStackPos )', '// 反向折叠 child ray：子 ray 已先完成，父 ray 才能按 vAmount 累加反射和透射贡献。\nfor ( int iStackPos = stackEnd - 1; iStackPos >= 0; --iStackPos )'],
+    ],
+  },
+  {
+    shader: 'XtyGWD-Multiple_Transparency',
+    sourceFolder: '000152-XtyGWD-Multiple_Transparency',
+    file: 'image.glsl',
+    notes: [
+      ['void mainImage', '// Image 只消费 Buffer A 的颜色与 CoC；景深/色调是摄影层，不参与 ray tree 展开。\nvoid mainImage'],
+    ],
+  },
 ];
 
 async function main(): Promise<void> {

@@ -20,6 +20,15 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
+### 完整带中文注释源码
+
+完整教学源码已迁移到 [中文注释源码/MscXzn-IcePrimitives](../中文注释源码/MscXzn-IcePrimitives/)。
+
+| Pass | 完整中文注释源码 |
+|---|---|
+| Buffer A | [buffer_a.glsl](../中文注释源码/MscXzn-IcePrimitives/buffer_a.glsl) |
+| Image | [image.glsl](../中文注释源码/MscXzn-IcePrimitives/image.glsl) |
+
 ### Pass 与数据流
 
 这篇是“透明 SDF 出口追踪”的锚点案例。它不像 `DragonBall` 那类一次 cubemap 折射，也不是完整路径追踪，而是把普通 SDF 表面命中继续扩展成一条介质内路径：先从外部 hit 冰表面，再折射进入物体内部，用同一个 SDF 反向解释距离找出射面，最后从出口折射/反射去采样地面或天空。

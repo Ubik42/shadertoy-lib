@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-14T03:51:10.395Z",
+  "generated_at": "2026-07-14T04:34:40.035Z",
   "source_root": "curation/01-深读源文档/中文注释源码",
   "shaders": [
     {
@@ -50,6 +50,29 @@
       "id": "4d3GW7",
       "folder": "4d3GW7-2015_12_12",
       "files": [
+        "image.glsl"
+      ]
+    },
+    {
+      "id": "4tyXDR",
+      "folder": "4tyXDR-Reflect_Refract_TIR_Fresnel_RayT",
+      "files": [
+        "image.glsl"
+      ]
+    },
+    {
+      "id": "MscXzn",
+      "folder": "MscXzn-IcePrimitives",
+      "files": [
+        "buffer_a.glsl",
+        "image.glsl"
+      ]
+    },
+    {
+      "id": "XtyGWD",
+      "folder": "XtyGWD-Multiple_Transparency",
+      "files": [
+        "buffer_a.glsl",
         "image.glsl"
       ]
     }
