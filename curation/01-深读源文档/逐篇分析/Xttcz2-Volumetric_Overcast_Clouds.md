@@ -23,19 +23,93 @@ deep_status: reviewed_visual_and_code_textureless_overcast_clouds
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-这是单 Image pass、无外部纹理的体积云 shader。源码保留了跨 GLSL/HLSL/C++ 的宏包装，但 Shadertoy 下核心路径是 `setup_camera()`、`render()`、`render_clouds()`。
+```text
+引用 公共逻辑::固定步长前到后体积Alpha合成
+引用 公共逻辑::多频信号叠加
 
-相机固定在接近地面的点向上看。`render_sky_color()` 根据视线方向和固定太阳方向生成蓝天与太阳高光。若 ray 方向过低则直接返回天空，否则 `render_clouds()` 从云层下方开始沿 ray marcher 采样 50 步，步长来自 `cld_thick / cld_march_steps`。密度 `density_func()` 使用 textureless simplex/fbm noise，叠加 `cld_wind_dir` 做随时间漂移，并用 `cld_coverage` 阈值控制云覆盖。
+函数 f云密度(世界点):
+    风移坐标 = 世界点 * 0.001 + (0, 0, -0.2 * 时间)
+    [1] 多频值 = f五层绝对值Simplex叠加(风移坐标 * 2.032, 频率倍率2.6434, 振幅衰减0.5)
+    返回 多频值 * f平滑步进(0.3125, 0.3475, 多频值)
 
-体积积分通过 `volume_sampler_t` 保存 transmittance、颜色和 alpha。`integrate_volume()` 使用 Beer-Lambert 衰减更新 `T`，再用 `illuminate_volume()` 给样本提供高度相关亮度。最后 cloud alpha 会乘一个 horizon cutoff，避免贴近地平线的伪影。输出用 `linear_to_srgb()` 转换。
+函数 f积分一个云样本(状态, 密度, dt):
+    [2] 本段透射率 = f指数(-状态.吸收系数 * 密度 * dt)
+    状态.透射率 *= 本段透射率
+    高度光照 = f指数(状态.归一化高度) / 1.95
+    状态.颜色 += 状态.透射率 * 高度光照 * 密度 * dt
+    状态.Alpha += (1 - 本段透射率) * (1 - 状态.Alpha)
 
-Pass 结构如下：
+函数 f渲染云层(观察射线):
+    步长 = 90 / 50
+    投影方向 = 观察射线.方向 / 观察射线.方向.y
+    世界步进 = 投影方向 * 步长
+    [3] 状态 = f开始体积(观察射线.起点 + 投影方向 * 100, 吸收系数1)
+    最多循环 50 次:
+        状态.归一化高度 = (状态.位置.y - 状态.起点.y) / 90
+        密度 = f云密度(状态.位置)
+        f积分一个云样本(状态, 密度, 步长)
+        状态.位置 += 世界步进
+        [4] 如果 状态.Alpha > 0.999: 结束循环
+    地平线权重 = f平滑步进(0, 0.2, 观察射线.方向.y)
+    返回 (状态.颜色, 状态.Alpha * 地平线权重)
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+函数 f渲染(观察射线):
+    天空 = f解析天空与太阳高光(观察射线.方向)
+    如果 观察射线.方向.y < 0.05: 返回 天空
+    云 = f渲染云层(观察射线)
+    [5] 返回 f混合(天空, 云.rgb, 云.a)
+
+函数 f主图像(像素):
+    观察射线 = f固定相机射线(起点(0,1,0), 目标(0,1.6,-1), 像素)
+    线性颜色 = f渲染(观察射线)
+    输出 = (f线性转sRGB(线性颜色), 1)
+```
+
+### 逻辑梳理
+
+1. `Image` 是唯一 Pass，`shader.json` 没有输入通道；源码中的跨 C++、HLSL、GLSL 包装和多组几何工具大多不进入 Shadertoy 的实际云渲染路径。
+2. 相机处于世界点 `(0,1,0)`，朝 `(0,1.6,-1)`；低于 `direction.y=0.05` 的射线只画解析天空，避免近水平射线令 `direction/direction.y` 爆增。
+3. 云层不是球壳求交，而是把射线方向除以 `y`，从沿该投影前进 100 个垂直单位的位置开始，再走 90 个垂直单位。这样每轮 Y 增量固定为 `1.8`，世界空间实际段长会随视线倾斜增大。
+4. 每个位置用五层绝对值 simplex fBM 生成非负噪声，并用 coverage 平滑阈值再次压低稀疏区域；Z 方向时间偏移让云层平流。
+5. `volume_sampler_t` 同时保存位置、归一化高度、透射率、颜色和 alpha。循环固定预算 50 步，alpha 超过 `0.999` 时早停，没有距离、出界或帧历史条件。
+6. 光照函数只返回 `exp(height)/1.95`，参数 `V`、`L` 和固定太阳方向都未被使用；云顶随高度变亮，不存在太阳方向 shadow ray。
+7. 循环结束后，alpha 乘近地平线 cutoff，再用 `mix(sky, cloud.C, alpha)` 合成并做 `pow(1/2.2)`。`coverage_map`、`h` 参数、`setup_scene()` 及多组相位/求交工具在当前调用链中无效。
+
+### 关键算法
+
+**1. 五层绝对值 simplex fBM 生成无纹理云密度。** `fbm_clouds()` 由宏展开为 5 次 `abs(snoise(p))`，输入世界坐标的千分之一尺度、频率倍率 `2.6434`、初始/递减振幅 `0.5`。这对应[多频信号叠加](../公共逻辑/多频信号叠加.md)；每像素满 50 步时调用 250 次 simplex，coverage 的 `smoothstep` 只做阈值塑形，不减少噪声调用。
+
+**2. Beer-Lambert 递推同时维护透射率和 Alpha。** `integrate_volume()` 计算 `T_i=exp(-density*1.8)`，令 `T*=T_i`，并以 `(1-T_i)*(1-alpha)` 累加不透明度。它与[固定步长前到后体积 Alpha 合成](../公共逻辑/固定步长前到后体积Alpha合成.md)共享固定样本数、指数消光和剩余透明度骨架，但颜色使用更新后的 `T` 再乘 `density*dt`，不是公共逻辑中的解析段贡献；大密度段会因此先衰减再发光。
+
+**3. 除以 `direction.y` 把射线参数化为垂直云层高度。** `projection=dir/dir.y` 使起点固定在相机上方 100 个 Y 单位，每步也固定上升 `1.8` 个 Y 单位，因此 `height` 从 0 走向约 1。输入是观察射线，输出是穿过厚度 90 的斜向采样列。低仰角下 `length(projection)` 很大，但积分 `dt` 仍固定为 `1.8`，并未按真实世界段长增加消光，这是该艺术模型的重要边界。
+
+**4. Alpha 饱和是唯一循环早停。** 循环最多 50 次，在位置推进后检查 `alpha>0.999`；已经执行当前密度查询和积分。稀疏云会走满预算，浓云才提前结束。地平线 cutoff 只修改返回 alpha，不参与积分，也不会减少已经发生的 50 步成本。
+
+**5. 最终混合对累计颜色再次使用 Alpha。** `cloud.C` 已经由透射率加权累计，但 `render()` 又执行 `mix(sky,cld.rgb,cld.a)`；这不是严格的预乘公式 `C + T*sky`，而是风格化合成。删除 coverage 阈值后五层噪声仍存在，但低密度背景会填满整片天空；把最终混合改为严格透射率合成会改变整体曝光和云层厚度，需要同步重新标定颜色积分。
+
+### 难点效果怎样形成
+
+- **阴天的大面积覆盖**来自绝对值 simplex 的偏正分布与 `coverage=0.3125` 的阈值。提高 coverage 会留下更碎的孔洞；移除阈值则低密度雾填充整个 slab，云隙显著减少。
+- **云层由暗到亮的垂直层次**主要来自 `exp(cloud.height)/1.95`，而非太阳方向。把该函数改成常量后云体仍有噪声遮挡，但上下层明暗梯度消失。
+- **厚度与遮挡**来自 50 段 Beer-Lambert 递推和 alpha 饱和早停。删除剩余 alpha 因子后，不透明度会线性堆叠并更快夹到 1，采样数变化也更容易改变曝光。
+- **地平线稳定性**依赖两道门：`direction.y<0.05` 直接返回天空，返回云 alpha 再乘 `smoothstep(0,0.2,cutoff)`。关闭后，低仰角会访问非常远的世界坐标并把云层硬贴到地平线。
+
+## 其他信息
+
+### 可复用技巧
+
+- 体积云不一定需要 noise texture；内置 simplex/fbm 可直接生成密度。
+- 用 coverage 阈值控制密度，可以快速从碎云切到阴天云层。
+- `volume_sampler_t` 把 transmittance、color、alpha 封装起来，便于复用积分逻辑。
+- horizon cutoff 可以减少低角度 raymarch 的边界问题。
+
+### 局限
+
+- 单 pass 没有预计算 noise atlas，密度噪声每像素重复计算，成本集中在 Image pass。
+- 光照是简化高度亮度，不像多 pass 体积云那样沿太阳方向采样 shadow。
+- 相机和云层结构较固定，主要适合作为 overcast sky 背景案例。
 
 ### 教学拆解建议
 
@@ -65,21 +139,6 @@ Pass 结构如下：
 - 第五阶段整理参数表。系统调 `cld_coverage`、`cld_thick`、`cld_march_steps`、`cld_absorb_coeff`、风速和噪声尺度，整理碎云、厚云、阴天三档参数。
 - 第六阶段和其它云案例对照。把它与有 noise texture 的云、单朵英雄云、生产级 sky LUT 云分开比较，明确本例优势是无纹理厚云层骨架，短板是缺少太阳方向 shadow ray 和高阶散射。
 - 第七阶段做性能练习。把步数从 16、32、50、80 逐档调整，观察遮挡厚度、噪声、banding 和帧率变化，为前端预览准备质量档位建议。
-
-## 其他信息
-
-### 可复用技巧
-
-- 体积云不一定需要 noise texture；内置 simplex/fbm 可直接生成密度。
-- 用 coverage 阈值控制密度，可以快速从碎云切到阴天云层。
-- `volume_sampler_t` 把 transmittance、color、alpha 封装起来，便于复用积分逻辑。
-- horizon cutoff 可以减少低角度 raymarch 的边界问题。
-
-### 局限
-
-- 单 pass 没有预计算 noise atlas，密度噪声每像素重复计算，成本集中在 Image pass。
-- 光照是简化高度亮度，不像多 pass 体积云那样沿太阳方向采样 shadow。
-- 相机和云层结构较固定，主要适合作为 overcast sky 背景案例。
 
 ### 二次复查记录
 
