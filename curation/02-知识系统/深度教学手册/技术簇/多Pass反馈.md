@@ -4,240 +4,193 @@
 
 对应章节：[多 Pass 管线、反馈 Buffer 与时间累积](../05-状态系统/01-多Pass反馈与时间累积.md)
 
-多 pass shader 的学习重点不是“pass 数量多”，而是每个 pass 的数据契约：写什么、谁来读、是否读上一帧、初始化条件是什么、最终 Image pass 如何把状态解释成画面。读这类案例时，先画 pass 图，再读视觉细节。
+这一技术簇不按“用了几个 Buffer”分类，而按纹理中传递的数据和更新方式分类。同样是 `Buffer A -> Buffer B -> Image`，中间纹理可能是最近种子坐标、上一帧状态、低分辨率距离、储层样本、球谐系数、神经网络特征图或待滤波的光照。只有先确认数据契约，才能判断它是普通前馈管线、跨帧迭代、状态模拟、缓存还是时间采样。
 
-## 多 Pass 与反馈学习判别地图
+## 统一读法：先画数据流，再读画面
 
-先不要问“它有几个 pass”，而要问：每张纹理里存的到底是什么。多 Pass 可以是算法中间结果、上一帧残影、交互状态表、体素/函数缓存、G-buffer、采样历史、神经网络特征图，也可以只是普通后处理链。学习价值来自数据契约是否清楚，而不是 pass 数量本身。
+对每个 Pass 记录六件事：
 
-| 学习分支 | 代表案例 | 先学什么 | 判别要点 |
-|---|---|---|---|
-| Pass 图与数据契约 | 全部多 pass shader | 每个 pass 的输入、输出、历史依赖、初始化、显示职责。 | 先画图再看画面；Image pass 很薄时，真正逻辑通常在 Buffer/Cube pass。 |
-| 算法中间场 | [`Jump Flooding`](../../../01-深读源文档/逐篇分析/4syGWK-Jump_Flooding.md) | mask -> seed coordinate -> JFA 传播 -> distance/gradient 可视化。 | Buffer 存最近种子坐标，不是最终颜色；颜色只是调试视图。 |
-| 屏幕空间残影反馈 | [`Sinking`](../../../01-深读源文档/逐篇分析/MsVfWy-Sinking.md)、`Dynamical Flame` | 当前帧图案、上一帧采样、衰减、UV warp、mip blur。 | 它不是粒子状态表，连续感来自 `old * decay`；首帧和稳定帧完全不同。 |
-| 标量场反馈与假流体 | [`Liquid Toy`](../../../01-深读源文档/逐篇分析/fljBWc-Liquid_Toy.md)、`Paint streams` | 单通道 height/density、注入、梯度反推 UV、噪声流场、材质化。 | 视觉像液体不代表物理流体；先看状态场，再看 normal/specular/rim 如何包装。 |
-| 粒子/关系状态表 | [`Neuron proximitors`](../../../01-深读源文档/逐篇分析/XlsBDj-_Neuron_proximitors_.md) | 固定行列的点位置、速度、最近邻、触发强度和音量采样。 | Buffer 是小型数据表；Image 把关系线和点光画出来，音频改变拓扑阈值。 |
-| 交互浏览器状态与加速 | [`Fractal Explorer Multi-res.`](../../../01-深读源文档/逐篇分析/MdV3Wz-Fractal_Explorer_Multi-res.md) | 固定 texel 相机状态、键鼠输入、碰撞回退、低分辨率距离缓存。 | 它不是默认截图样本，而是可探索系统；需要输入回放和缓存误差图验证。 |
-| 屏幕空间 GI 与历史重投影 | [`Screen Space Horizon GI`](../../../01-深读源文档/逐篇分析/dsGBzW-Screen_Space_Horizon_GI.md)、[`Path traced GI`](../../../01-深读源文档/逐篇分析/Wt3XRX-Path_traced_GI.md) | G-buffer、horizon bitmask、world-hit reprojection、previous hit buffer、GI-only accumulation、bilateral denoise。 | 速度来自复用屏幕可见信息和历史；必须显示 rejection mask、sample count、previous-hit match 和 screen-off failure。 |
-| 2D/3D GI 缓存 | [`Radiance Cascades`](../../../01-深读源文档/逐篇分析/mtlBzX-Radiance_Cascades.md)、[`Radiance Cascades 3D`](../../../01-深读源文档/逐篇分析/X3XfRM-Radiance_Cascades_3D.md)、[`Light Propagation Volume`](../../../01-深读源文档/逐篇分析/XdtSRn-Light_Propagation_Volume.md) | cascade/cubemap layout、surface probe atlas、hit distance、visibility-weighted merge、geometry/albedo/radiance volume、SH 传播。 | Cubemap/Buffer 是结构化光照内存，不是环境贴图；需要多帧 settle、atlas viewer 和 debug view。 |
-| 采样复用与重投影 | [`Reservoir sampling`](../../../01-深读源文档/逐篇分析/stVfWc-Reservoir_sampling.md) | G-buffer、候选方向、权重、样本数、temporal reprojection、spatial validation。 | 复用的是样本方向，不是简单模糊 AO 结果；深度/法线/ID 检查是边界。 |
-| Denoising 渲染管线 | [`LEGO Denoising`](../../../01-深读源文档/逐篇分析/msG3zG-LEGO_Denoising.md) | SDF volume 构建、G-buffer、noisy lighting、SVGF/wavelet、TAA、final display。 | 这是管线 capstone；黑屏常来自 BuildFrames/历史没跑完，不是 LEGO 几何失败。 |
-| 程序函数/heightmap 预计算 | [`Precalculated Voronoi Heightmap`](../../../01-深读源文档/逐篇分析/ldtGWj-Precalculated_Voronoi_Heightmap.md)、[`Desert Passage II`](../../../01-深读源文档/逐篇分析/WdGcDt-Desert_Passage_II.md) | 重程序纹理、heightmap、cubemap face、通道打包、查表 raymarch。 | 预计算 buffer/cubemap 是函数数据库；重点是 pack/unpack、初始化和插值误差。 |
-| 神经网络/特征图管线 | [`Face Generator`](../../../01-深读源文档/逐篇分析/WtXfDs-Face_Generator_.md) | latent、dense、conv2d、feature map、tile layout、embedded weights。 | 多 pass 在这里承载张量特征图；不是视觉后处理，也不是训练过程。 |
-| 完整应用/游戏状态边界 | `GLSL Auto Tetris`、`BattleShips`、`Voxel Game` | 输入、状态纹理、规则更新、渲染呈现。 | 继续读 [输入通道、事件边沿与状态调试](输入状态与控制.md) 和 [Shader 引擎/状态运行时](Shader引擎运行时.md)。 |
+1. **地址空间**：像素坐标是在表示屏幕、固定状态 texel、二维场、三维体素展开、Cubemap face，还是特征图 tile。
+2. **通道语义**：RGBA 各自保存颜色、坐标、距离、方向编号、样本权重、法线、球谐系数或别的数据。
+3. **读取时序**：输入来自同帧已经完成的前置 Pass，还是该 Buffer 自己的上一帧。
+4. **更新规则**：当前值是覆盖写入、邻域传播、历史合并、衰减注入，还是卷积变换。
+5. **初始化与重置**：`iFrame == 0`、分辨率变化、相机变化、迭代周期或交互事件怎样使历史失效。
+6. **显示解释**：Image 是直接显示中间值，还是继续解码、插值、求法线、光照、滤波和色调映射。
 
-### 学习路线建议
+最常见的跨帧状态可写成：
 
-1. 先用 `Jump Flooding` 建立“buffer 可以存算法数据，不是颜色图”的心智模型。
-2. 再读 `Sinking`，理解最小上一帧反馈：当前帧 + 历史衰减 + UV 变形。
-3. 读 `Liquid Toy`，把反馈从颜色残影推进到会演化的标量场和材质化结果。
-4. 读 `Neuron proximitors`，理解 buffer 可以是固定行列表，保存点状态和关系图。
-5. 读 `Fractal Explorer Multi-res.`，学习相机状态 texel 与低分辨率距离缓存如何服务复杂 raymarch。
-6. 读 `Screen Space Horizon GI`，先理解 G-buffer、horizon bitmask 和 temporal denoise 这条 screen-space GI 路线。
-7. 读 `Radiance Cascades`、`Radiance Cascades 3D` 和 `Light Propagation Volume`，学习 cubemap/2D buffer 如何承载 2D cascade、3D surface probe 和 voxel SH 三类 GI 数据结构。
-8. 读 `Reservoir sampling`，把历史帧从“残影”升级为“可验证的采样复用”。
-9. 读 `LEGO Denoising`，把 G-buffer、重投影、SVGF/wavelet 和 TAA 放进完整渲染管线。
-10. 最后读 `Desert Passage II` 和 `Face Generator`，理解预计算函数数据库和神经网络特征图这两种更特殊的数据流。
+\[
+S_t(x)=U\bigl(S_{t-1}, I_t, x\bigr)
+\]
 
-### 容易混淆的边界
+这里的 `S` 不一定是颜色。`Jump Flooding` 的 `S` 是最近种子坐标，`Light Propagation Volume` 是体素球谐光照，`Liquid Toy` 是标量高度，`Neuron proximitors` 是点的位置和速度。更新函数 `U` 的含义决定算法类别，不能把所有自反馈都解释成残影混合。
 
-- 多 pass 不等于复杂后期。`Jump Flooding`、`Face Generator`、`Radiance Cascades` 和 `Radiance Cascades 3D` 的中间 buffer 都不是“画面”，而是算法数据。
-- 反馈不等于简单 `mix(current, history)`。残影反馈、状态表、低分辨率缓存、重投影历史和 GI 传播是不同类别。
-- Image pass 简单不代表 shader 简单。`LEGO Denoising`、`LPV`、`Face Generator` 的核心都在前置 pass。
-- 预计算 buffer 不等于外部贴图。`Precalculated Voronoi Heightmap` 和 `Desert Passage II` 都是在 Shadertoy 内生成函数缓存。
-- Cubemap 不一定是天空盒。它可以是 radiance cache、SDF volume、TAA history 或函数数据库。
-- 首帧截图经常不可信。JFA 要等迭代，反馈要等历史沉淀，LPV/Radiance Cascades 要等传播或 cubemap history 稳定，LEGO 要等 BuildFrames。
-- 重投影需要有效性检查。没有深度、法线、材质/物体 ID、邻域 clamp 或历史 reset，TAA/reservoir 很容易 ghosting。
-- 状态 texture 要有字典。固定 texel、行列布局、RGBA channel、分辨率标记和 reset 条件不写清楚，后续无法维护或改写。
+普通前馈多 Pass 则是：
 
-### 前端与 AI 索引建议
+\[
+X_{k+1}=F_k(X_k),\qquad C=G(X_n)
+\]
 
-- Pass 图必须标出普通输入、上一帧反馈、自反馈、cubemap feedback、状态 texel 和最终显示 pass。
-- 每个 buffer 要有 channel dictionary：RGBA 分别存什么，哪些像素是 header/state，哪些区域是 atlas、volume、feature map 或历史帧。
-- 提供 frame stepper：第 0 帧、初始化帧、迭代中、settle 后、reset 后分别显示，避免把冷启动当失败。
-- 对算法 pass 提供中间量 inspector：JFA seed/step、LPV geometry/albedo/radiance、Reservoir candidate/weight/m、Face Generator feature map。
-- 对重投影/denoise 提供 validity mask：history UV、depth/normal/id match、accepted neighbor ratio、variance/moments、neighborhood clamp。
-- 对预计算缓存提供 atlas/cubemap viewer：face、slice、page、pack/unpack 坐标、解包误差和分辨率标记。
-- AI 检索要先区分“我要视觉拖尾”“我要保存交互状态”“我要缓存昂贵函数”“我要做 TAA/降噪”“我要把小网络拆成 pass”。不同问题应该返回完全不同的案例。
+`Face Generator` 就属于这一类：每层只消费前一层特征图，不读取自身历史。`Desert Passage II` 的 Cubemap 也主要是预计算函数缓存，而非不断演化的视觉状态。
 
-## 簇 1：算法 Buffer 与中间数据可视化
+## 11 篇案例的真实数据契约
 
-| 字段 | 内容 |
-|---|---|
-| 学习问题 | 如何把一个算法拆成多个纹理 pass，让中间状态可见、可复用、可调试。 |
-| 最小案例 | `Jump Flooding` |
-| 标准案例 | `Radiance Cascades` |
-| 变体案例 | `Structured Vol Sampling` |
-| 边界案例 | `Face Generator`：也是多 pass 数据流，但核心更接近神经网络推理和特征图打包。 |
+| 案例 | 中间数据 | 帧间依赖 | 核心更新 | 案例位置 |
+|---|---|---|---|---|
+| [Jump Flooding](../../../01-深读源文档/逐篇分析/4syGWK-Jump_Flooding.md) | 每个像素当前最近的种子坐标 | Buffer 自反馈，按 13 帧周期推进 | 以递减跳长比较邻域候选 | **锚点**：最适合第一次理解“Buffer 存算法状态” |
+| [Sinking](../../../01-深读源文档/逐篇分析/MsVfWy-Sinking.md) | 上一帧已经合成的发光颜色 | Buffer 自反馈 | UV 变换后读取历史并乘 `0.85`，再叠当前星云 | **锚点**：最小颜色残影反馈 |
+| [Liquid Toy](../../../01-深读源文档/逐篇分析/fljBWc-Liquid_Toy.md) | 单通道高度/密度场 | Buffer 自反馈 | 梯度回采样、噪声平流、注入与衰减 | **变体**：从颜色历史升级为可材质化标量场 |
+| [♫ Neuron proximitors](../../../01-深读源文档/逐篇分析/XlsBDj-_Neuron_proximitors_.md) | 固定列中的点位置、运动量和音频响应 | 小型状态表自反馈 | 按索引选首个半径命中、位置更新和触发值更新 | **边界**：反馈纹理是数据表，不是全屏场 |
+| [Fractal Explorer Multi-res.](../../../01-深读源文档/逐篇分析/MdV3Wz-Fractal_Explorer_Multi-res.md) | 固定 texel 相机状态；低分辨率粗距离 | 相机状态跨帧，粗距离同帧供 Image 使用 | 输入积分、碰撞回退、粗到细 raymarch | **锚点**：状态寄存器与多分辨率缓存 |
+| [Desert Passage II](../../../01-深读源文档/逐篇分析/WdGcDt-Desert_Passage_II.md) | Cubemap face 中的三维/二维程序函数样本 | 首帧生成后复用 | 昂贵 Voronoi/噪声函数预计算并查表 | **变体**：Cubemap 是函数数据库 |
+| [Radiance Cascades](../../../01-深读源文档/逐篇分析/mtlBzX-Radiance_Cascades.md) | 笔刷状态、SDF/发光场、分层方向辐射区间 | 绘制场和 Cubemap 均需历史；级联合并跨帧 | 局部射线积分后与更高层级联合并 | **高阶锚点**：结构化辐射缓存 |
+| [Light Propagation Volume](../../../01-深读源文档/逐篇分析/XdtSRn-Light_Propagation_Volume.md) | 几何体素、反照率体素、RGB 球谐辐射体素 | 辐射体自反馈，每帧传播一步 | 从六个轴向邻居收集、遮蔽并反弹 | **高阶变体**：规则网格上的低频光传播 |
+| [Reservoir sampling](../../../01-深读源文档/逐篇分析/stVfWc-Reservoir_sampling.md) | 候选方向编号、权重和候选数，以及 G-buffer | 时间储层读取历史；空间复用为同帧串联 | 按权重随机保留代表样本，并做几何有效性检查 | **高阶锚点**：复用样本而非复用最终颜色 |
+| [LEGO Denoising](../../../01-深读源文档/逐篇分析/msG3zG-LEGO_Denoising.md) | SDF 体、G-buffer、噪声光照、矩与方差、TAA 历史 | 多处历史重投影和 Cubemap 历史 | 几何感知时域合并与多尺度空间滤波 | **封顶案例**：完整实时降噪管线 |
+| [Face Generator](../../../01-深读源文档/逐篇分析/WtXfDs-Face_Generator_.md) | 4 通道特征图 tile | 无自反馈，逐层前馈 | 潜变量、全连接、上采样卷积、激活和 RGB 投影 | **边界**：多 Pass 神经网络推理，不是时间系统 |
 
-核心读法：
+## 路线一：离散传播算法
 
-1. 先列出每个 pass 的输入纹理和输出通道。
-2. 找出哪些像素是“算法状态”，哪些像素只是最终颜色。
-3. 检查 pass 是否依赖 `iFrame` 初始化、固定迭代次数或上一帧结果。
-4. 看 Image pass 是否只是显示结果，还是继续做解释、插值和调色。
+### Jump Flooding：坐标传播而不是颜色扩散
 
-常见误解：
+种子像素首先保存自身坐标，空像素保存无效标记。第 `k` 轮以跳长 `j_k` 检查周围候选，把欧氏距离更小的种子坐标写回：
 
-- 多 pass 不等于后处理链；很多 pass 是算法数据结构。
-- Buffer 纹理不是图片时，不能用“颜色好不好看”判断它是否正确。
-- Cubemap 在 Shadertoy 中也可能是结构化存储，不一定是天空盒。
+\[
+s_k(x)=\underset{s\in N_{j_k}(x)}{\arg\min}\;\|x-s\|,
+\qquad j_{k+1}=\frac{j_k}{2}
+\]
 
-练习路线：
+因此中间 Buffer 看起来像彩色坐标图，但真正状态是“当前已知最近种子”。Image 再由 `x-s(x)` 求距离或梯度。这个案例适合作为全簇入口，因为读者能清楚看到初始化、传播和显示是三件不同的事。共同骨架见[跳跃泛洪最近种子传播](../../../01-深读源文档/公共逻辑/跳跃泛洪最近种子传播.md)。
 
-1. 用一个 Buffer 保存二值种子图。
-2. 在第二个 Buffer 中做 4-8 轮最近种子传播。
-3. Image pass 同时显示距离热力图和最终轮廓。
-4. 给每个 pass 增加 debug 模式，显示坐标、距离或层级。
+### Radiance Cascades：空间分辨率与方向分辨率交换
 
-前端展示建议：
+每层级联保存一组 radiance interval。低层空间网格密、方向少、负责近距离；高层空间网格疏、方向多、负责远距离。当前区间先沿 SDF 场积分，若射线仍可见，再与更高层插值得到的远场区间合并：
 
-- Pass 图：节点、输入、输出、是否读历史帧。
-- Buffer 通道解释：RGBA 分别存什么。
-- 中间 buffer 缩略图和鼠标取样值。
-- `iFrame == 0` 初始化状态和收敛后状态对比。
+\[
+L_n=L_n^{\text{near}}+V_nL_{n+1}^{\text{far}}
+\]
 
-## 簇 2：上一帧反馈与视觉残影
+`Cube A` 并不是天空盒，而是把“层级、空间单元、方向区间”线性化后放进六个 face。Shadertoy 无法在一个 Pass 内从最高层反向合并到第 0 层，所以源码借 Cubemap 历史每帧推进一级；画面延迟来自平台调度，不是级联算法本身要求多帧。
 
-| 字段 | 内容 |
-|---|---|
-| 学习问题 | 如何用上一帧颜色或状态制造拖尾、扩散、流动、燃烧和渐隐。 |
-| 最小案例 | `Dynamical Flame` |
-| 标准案例 | `Sinking` |
-| 变体案例 | `Neuron proximitors`、`Visualizing Curl Noise` |
-| 边界案例 | `Radial Blur`：有时间感，但核心是屏幕空间采样后期，不是状态反馈系统。 |
+### Light Propagation Volume：球谐系数在体素邻域传播
 
-核心读法：
+`Buffer A` 写几何遮蔽方向，`Buffer B` 写反照率，`Buffer C` 把 RGB 三组低阶球谐系数分段存进二维纹理。每帧只做一次六邻域传播：
 
-1. 找读取上一帧的位置：通常是 `texture(iChannel0, uv)` 或 buffer 自反馈。
-2. 看 UV 是否被速度场、噪声、curl、鼠标或深度扰动。
-3. 看衰减项、注入项和清屏条件。
-4. 确认反馈的是颜色、密度、速度、坐标还是别的状态。
+\[
+L_t(v)=L_{\text{inject}}(v)+
+\sum_{u\in N_6(v)}T(u\rightarrow v)\,L_{t-1}(u)
+\]
 
-常见误解：
+传播权重 `T` 同时受方向基函数、几何遮蔽和反照率影响。它与 Radiance Cascades 都是光照缓存，但前者传播体素中的低频方向光，后者合并分层射线区间；二者不能仅因为“都用了 Cubemap/Buffer”而归成同一算法。
 
-- 反馈不是“多画几层透明图”。它是把上一帧当成当前帧的输入。
-- 反馈 shader 很容易在首帧、暂停、分辨率变化时出错，必须看初始化。
-- 视觉残影不一定稳定，过强反馈会导致亮度爆炸或画面糊死。
+## 路线二：历史样本复用与降噪
 
-练习路线：
+### Reservoir sampling：保留一个有统计意义的代表候选
 
-1. 写一个把上一帧向上偏移并衰减的 buffer。
-2. 鼠标点击时注入一个亮点。
-3. 用噪声扰动反馈采样坐标。
-4. 加一个阈值或 tone map 防止无限累亮。
+储层保存 `y`、`wsum`、`m`：代表方向、累计权重、参与候选数。两个储层合并时，以权重比例随机保留其中一个代表方向，同时累计权重和数量：
 
-前端展示建议：
+\[
+P(y=y_a)=\frac{w_a}{w_a+w_b},\qquad
+w'=w_a+w_b,\qquad m'=m_a+m_b
+\]
 
-- 历史帧读取开关。
-- 衰减系数 slider。
-- 注入 mask。
-- 反馈 UV 偏移向量场。
-- 首帧初始化和运行 100 帧后的状态对比。
+`Buffer A` 先为每个命中点产生一个 AO 候选；`Buffer B` 把世界点投回上一帧并做时间复用；`Buffer C/D` 各做一轮邻域空间复用。深度、法线和物体信息用于阻止样本跨越几何边界。源码明确是 reservoir 思想的宽松实现，没有完整 PDF 重采样，因此应把它读成“代表样本复用”，而不是严格 ReSTIR 复现。
 
-## 簇 3：时间重投影、采样复用与降噪
+### LEGO Denoising：不同噪声必须使用不同过滤证据
 
-| 字段 | 内容 |
-|---|---|
-| 学习问题 | 如何把昂贵采样分摊到多帧，同时避免 ghosting 和错误历史。 |
-| 最小案例 | `grass field with blades` 的 TAA pass |
-| 标准案例 | `Reservoir sampling` |
-| 变体案例 | `LEGO Denoising` |
-| 边界案例 | `Photoreal Clouds`：也有历史累积，但学习重点更偏体积路径采样。 |
+这个案例把完整链路串起来：先逐帧构建 LEGO SDF 体，再生成主射线 G-buffer、单样本间接光、软阴影和光泽反射，随后做历史重投影、多尺度滤波、最终合成和 TAA。滤波不是普通颜色模糊：
 
-核心读法：
+\[
+w(p,q)=w_n(n_p,n_q)\,w_z(z_p,z_q)\,w_c(c_p,c_q)\,w_v(\sigma_p^2)
+\]
 
-1. 找当前帧的 G-buffer：深度、法线、材质 ID、世界坐标或物体 ID。
-2. 找上一帧相机矩阵或历史相机状态。
-3. 看当前像素如何投影回历史屏幕坐标。
-4. 看有效性检查：深度差、法线差、物体 ID、邻域 clamp。
-5. 看历史权重和 reset 条件。
+间接光依赖法线、深度、颜色与方差；反射和阴影还要考虑命中距离、反射锥或太阳锥。去掉几何权重会跨 LEGO 砖边缘漏色，去掉历史验证会在相机运动和显露区域留下残影。通用时域部分可接续[随机积分的跨帧累积与历史有效性](../../../01-深读源文档/公共逻辑/随机积分的跨帧累积与历史有效性.md)，但本例还多出 SDF 体构建和按噪声类型定制的空间过滤。
 
-常见误解：
+## 路线三：反馈视觉场与状态表
 
-- TAA 不是简单 `mix(current, history, 0.9)`。
-- 没有有效性检查的历史复用会把不同表面的信息混在一起。
-- Reservoir sampling 的核心数据是候选、权重和样本数，不是某个固定画法。
+### Sinking：颜色历史形成轨迹
 
-练习路线：
+它的更新可概括为：
 
-1. 渲染一个带深度的简单 SDF 场景。
-2. 保存上一帧颜色和上一帧相机。
-3. 重投影当前世界点到上一帧屏幕。
-4. 加深度/法线有效性检查。
-5. 用左右分屏比较单帧噪声和累积结果。
+\[
+C_t(x)=C_{\text{current}}(x)+0.85\,C_{t-1}(W(x,t))
+\]
 
-前端展示建议：
+当前帧包含多层星点、噪声和中心光，历史帧经过坐标变换后再衰减叠加。删除历史项，主体图案仍在，但连续的下沉轨迹和发光拖尾消失。它是理解[反馈状态生命周期](../../../01-深读源文档/公共逻辑/反馈状态生命周期.md)的最小颜色案例。
 
-- 当前帧、历史帧、重投影 UV、有效性 mask 分屏。
-- 历史权重曲线。
-- Reservoir 中候选方向、权重、样本数的像素取样显示。
-- ghosting 前后对比。
+### Liquid Toy：高度场演化与材质化分离
 
-## 簇 4：预计算体、LUT 与昂贵场缓存
+Buffer 保存标量高度 `h`。它先用相邻采样估计梯度，再沿梯度和噪声偏移反向读取上一帧：
 
-| 字段 | 内容 |
-|---|---|
-| 学习问题 | 如何把昂贵的噪声、体素、距离、天空积分或 GI 数据提前写入 buffer，降低最终 pass 成本。 |
-| 最小案例 | `Precalculated Voronoi Heightmap` |
-| 标准案例 | `Light Propagation Volume` |
-| 变体案例 | `VOLUMETRIC CLOUD`、`Production Sky Rendering`、`Desert Passage II` |
-| 边界案例 | `Image Based PBR Material`：依赖外部纹理和 IBL，更适合纹理媒体/PBR 章节。 |
+\[
+h_t(x)=\max\left(I_t(x),
+h_{t-1}\bigl(x-\alpha\nabla h-\beta v_{noise}\bigr)-\lambda\Delta t\right)
+\]
 
-核心读法：
+Image 才从 `h` 的差分构造法线、高光、背光和彩虹薄膜色。视觉像液体来自“标量场运输 + 表面着色”，并没有速度、压力和不可压缩约束，不能当作 Navier-Stokes 流体。共同回采样骨架见[反馈场反向回采样与平流](../../../01-深读源文档/公共逻辑/反馈场反向回采样与平流.md)。
 
-1. 找预计算数据的空间：2D atlas、cubemap face、固定像素区、体素分页或 LUT。
-2. 找 pack/unpack 函数。
-3. 区分 geometry volume、albedo volume、radiance volume、density texture 等语义。
-4. 看最终 pass 是否只采样缓存，还是还要继续 march。
+### Neuron proximitors：把纹理当作小型结构化表
 
-常见误解：
+它只使用 Buffer 的少数列和固定数量行。每一行对应一个点，列分别保存点状态、派生目标/门控和音频响应。更新阶段按行扫描候选，并在第一个进入音量半径的候选处退出；循环包含自身，所以它并不计算真正最近邻。Image 再把点与目标线段画成网络。删除自反馈后，点每帧重新初始化，关系无法连续演化；删除音频采样后，几何网络仍存在，但触发亮度和连接变化失去音乐驱动。
 
-- 预计算不一定来自离线资源，Shadertoy 可以在 buffer 里实时生成。
-- 2D 纹理可以模拟 3D volume，但 pack/unpack 规则必须讲清楚。
-- LUT 提速的代价是空间、精度、更新频率和调试复杂度。
+这个案例的重点不是全屏反馈，而是“纹理地址就是结构体索引”。读这类代码必须先写出行列字典，再分析运动和绘制。
 
-练习路线：
+## 路线四：状态寄存器与程序函数缓存
 
-1. Buffer A 生成一张噪声 heightmap。
-2. Image pass 只采样 heightmap 做地表。
-3. 把 heightmap 扩展成多层 atlas。
-4. 用一个 debug view 显示 atlas 页、采样坐标和最终颜色。
+### Fractal Explorer Multi-res.：粗距离只是精细追踪的起点
 
-前端展示建议：
+`Buffer A` 把相机位置、旋转、速度和时间放在第 0 行固定 texel，并根据键鼠输入积分更新；碰撞检测失败时回退位置。`Buffer B` 在低分辨率区域估计每条射线的粗距离 `t_coarse`，Image 从该位置附近继续精细距离估计：
 
-- Atlas/cubemap 分页查看。
-- 3D voxel 坐标到 2D texel 的映射演示。
-- LUT 输入参数和输出颜色/透射率取样。
-- 缓存关闭/开启性能与画质对比。
+\[
+t_{fine}=fMarch(\,t_{start}=t_{coarse}-\epsilon\,)
+\]
 
-## 簇 5：交互状态与工具型 shader
+粗缓存没有替代最终命中判断，只减少从相机起点开始的昂贵分形距离估计。低分辨率值过大或缺少保守回退会越过薄结构；把它误解成最终深度图，就无法解释 Image 为什么仍需 raymarch。
 
-| 字段 | 内容 |
-|---|---|
-| 学习问题 | 如何把 shader 变成可编辑工具、小应用或可探索系统。 |
-| 最小案例 | `Input - Keyboard`、`Input - Time` |
-| 标准案例 | `Fractal Explorer Multi-res.` |
-| 变体案例 | `Radiance Cascades` 的鼠标绘制场景 |
-| 边界案例 | `GLSL Auto Tetris`：是完整小游戏，核心更偏 Shader 内应用/游戏 UI。 |
+### Desert Passage II：Cubemap face 作为函数数据库
 
-核心读法：
+Cube Pass 把昂贵的三维岩壁表面函数和二维沙地函数写到不同 face。Image 中的 `surfFunc3D`、`surfFunc2D` 通过坐标映射和插值查表，随后仍由 `map`、raymarch、bump、阴影、AO、天空和雾完成画面。这里缓存的是函数值，不是场景颜色，也不是环境光。
 
-1. 找输入：鼠标、键盘、时间、音频或合成轨迹。
-2. 找状态存储：固定 texel、整张 buffer、历史纹理。
-3. 找 UI/控制和渲染主体之间的职责分离。
-4. 看没有真实输入时是否有 fallback。
+它与 Fractal Explorer 都用“低成本查表辅助高成本 march”，但缓存生命周期不同：前者随相机生成屏幕射线粗距离，后者预计算与相机无关的程序函数。这个差异决定缓存是否需要每帧更新。
 
-练习路线：
+## 路线五：前馈特征图管线
 
-1. 用固定 texel 保存一个可拖动点。
-2. 用这个点控制 SDF 圆的位置。
-3. 增加键盘切换模式。
-4. 用 Buffer 保存绘制轨迹，再由 Image pass 渲染。
+### Face Generator：Pass 是网络层，不是历史帧
 
-前端展示建议：
+每个画面 tile 先生成 32 维近似高斯潜变量，经全连接层得到 `4×4×4` 特征图，再经过三次 `2×` 上采样与 `3×3` 卷积，最后用 `1×1` 投影到 RGB：
 
-- 输入状态面板。
-- 固定状态 texel 可视化。
-- 鼠标/键盘 fallback 状态。
-- 工具模式、绘制层、最终渲染层分开开关。
+\[
+z_{32}\rightarrow 4^2\times4
+\rightarrow 8^2\times4
+\rightarrow16^2\times4
+\rightarrow32^2\times4
+\rightarrow32^2\times3
+\]
+
+特征通道被打包为 RGBA，多个样本通过 tile 地址并排存放。权重全部硬编码在 Common 中，运行阶段只有推理，没有训练和参数更新。删除任一卷积 Pass 会破坏网络层级和输入尺寸，而不是简单少一层后处理。
+
+## 推荐学习顺序
+
+1. `Jump Flooding`：认识算法状态、初始化、迭代和显示分离。
+2. `Sinking`：理解最小上一帧颜色反馈。
+3. `Liquid Toy`：把反馈推进到标量场回采样和材质化。
+4. `Neuron proximitors`：认识固定 texel/行列状态表。
+5. `Fractal Explorer Multi-res.`：组合交互状态与同帧粗距离缓存。
+6. `Desert Passage II`：理解 Cubemap 也能保存程序函数。
+7. `Face Generator`：划清前馈特征图与时间反馈的边界。
+8. `Reservoir sampling`：学习带几何验证的历史与邻域样本复用。
+9. `Radiance Cascades`：学习分层、分方向的结构化辐射缓存。
+10. `Light Propagation Volume`：学习体素地址、球谐表示和逐帧传播。
+11. `LEGO Denoising`：把缓存、G-buffer、重投影、方差和多尺度滤波合成完整管线。
+
+## 分类边界与失效模式
+
+- **多 Pass 不等于反馈。** `Face Generator` 是前馈网络；`Desert Passage II` 主要是预计算缓存；只有读取自身上一帧的 Pass 才有帧间状态。
+- **反馈不等于颜色混合。** 最近种子、体素辐射、储层、点表和标量高度都不是最终颜色。
+- **同帧输入与上一帧输入必须分开。** Shadertoy 中前置 Buffer 可在同帧供后置 Pass 读取，自反馈通道则代表上一帧；混淆两者会把迭代次数和延迟全部读错。
+- **首帧不是稳定结果。** JFA 需要跑完跳长周期，LPV 与 Radiance Cascades 需要传播/合并，LEGO 需要完成体积构建和历史沉淀，颜色反馈也需要积累。
+- **重投影历史必须验证。** 相机投影成功只说明 UV 可算，不代表还是同一表面；深度、法线、物体/材质标识和邻域限制决定历史是否可信。
+- **缓存精度决定可见误差。** 低分辨率距离可能越过细结构，函数缓存会有插值误差，体素 GI 会漏光，特征图 tile 的地址错误会串样本。
+- **Image 很薄不代表算法简单。** Radiance Cascades、LPV、LEGO 和 Face Generator 的主要工作都发生在前置 Pass；Image 只负责最后解释和显示。
+
+掌握本簇后，读者应该能仅根据 Pass 图和通道字典回答：状态是什么、地址怎样解释、每帧更新一次还是同帧串联、历史何时失效、最终颜色在哪一步形成。这比记住某个具体 Buffer 名称更能迁移到实际渲染管线。

@@ -52,6 +52,8 @@
 
 ## 已接入案例
 
+- [Reservoir sampling](../逐篇分析/stVfWc-Reservoir_sampling.md)：主射线与 AO 候选都用同一 SDF 追踪，几何缓冲紧凑编码方向、法线、物体标识和距离，供时间/空间储层验证。
+- [Light Propagation Volume](../逐篇分析/XdtSRn-Light_Propagation_Volume.md)：Image 最多 90 步追踪场景，命中后再求法线和材质；耗尽步数但距离未超界时缺少最终命中复核。
 - [Noise Contour](../逐篇分析/MscSzf-Noise_Contour.md)：50 步 SDF tracing，输出相机空间法线、相对深度和漫反射/阴影。
 - `lsKcDD`：主射线最多 64 步，命中后继续计算数值法线、两种软阴影和 5 点 AO。
 - `Xts3WM`：80 步主追踪后以两组邻域差分同时估算法线和曲率。
