@@ -354,7 +354,7 @@ let currentSourceEntries: SourceEntry[] = [];
 let currentMarkdownPath = '';
 let currentShader: PreviewShader | null = null;
 let userNotes: Record<string, string> = {};
-let shaderListOrder: ShaderListOrder = 'popular';
+let shaderListOrder: ShaderListOrder = 'learning';
 let fpsFrameHandle = 0;
 let fpsLastSampleTime = 0;
 let fpsFrames = 0;
@@ -2592,7 +2592,6 @@ function renderDescription(entry: CatalogEntry, meta?: MetaFile): void {
 }
 
 function createShaderCard(entry: CatalogEntry): HTMLElement {
-    const capability = capabilityFor(entry);
     const item = document.createElement('article');
     item.className = `shader-item${entry.id === selectedId ? ' is-active' : ''}`;
     item.dataset.id = entry.id;
@@ -2622,7 +2621,7 @@ function createShaderCard(entry: CatalogEntry): HTMLElement {
 
     const attributes = document.createElement('span');
     attributes.className = 'shader-card-attributes';
-    attributes.textContent = `${capability.label} · ${categorySummaryFor(entry)}`;
+    attributes.textContent = entry.tags.join(' · ') || '无标签';
     overlay.append(subtitle, attributes);
     button.append(image, sequence, overlay);
     button.addEventListener('click', () => {
@@ -2685,13 +2684,110 @@ function renderLearningMapList(): void {
     chapter.entries.push(entry);
   }
 
-  for (const stage of [...stages.values()].sort((a, b) => {
+  const sortedStages = [...stages.values()].sort((a, b) => {
     const orderDelta = (learningStageOrderById.get(a.id) ?? Number.MAX_SAFE_INTEGER)
       - (learningStageOrderById.get(b.id) ?? Number.MAX_SAFE_INTEGER);
     return orderDelta || a.firstSequence - b.firstSequence;
-  })) {
+  });
+
+  const jumpToGroup = (stageId: string, chapterId?: string): void => {
+    collapsedLearningStages.delete(stageId);
+    if (chapterId) collapsedLearningChapters.delete(`${stageId}:${chapterId}`);
+
+    const stageSection = document.getElementById(`learning-stage-${stageId}`);
+    if (!stageSection) return;
+    const stageContent = stageSection.querySelector<HTMLElement>('.learning-map-stage-content');
+    const stageToggle = stageSection.querySelector<HTMLButtonElement>('.learning-map-stage-toggle');
+    const stageIndicator = stageToggle?.querySelector<HTMLElement>('.learning-map-toggle-indicator');
+    if (stageContent) stageContent.hidden = false;
+    stageToggle?.setAttribute('aria-expanded', 'true');
+    if (stageIndicator) stageIndicator.textContent = '-';
+
+    let target: HTMLElement = stageSection;
+    if (chapterId) {
+      const chapterSection = document.getElementById(`learning-chapter-${chapterId}`);
+      if (chapterSection) {
+        const chapterContent = chapterSection.querySelector<HTMLElement>('.learning-map-chapter-content');
+        const chapterToggle = chapterSection.querySelector<HTMLButtonElement>('.learning-map-chapter-toggle');
+        const chapterIndicator = chapterToggle?.querySelector<HTMLElement>('.learning-map-toggle-indicator');
+        if (chapterContent) chapterContent.hidden = false;
+        chapterToggle?.setAttribute('aria-expanded', 'true');
+        if (chapterIndicator) chapterIndicator.textContent = '-';
+        target = chapterSection;
+      }
+    }
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const outline = document.createElement('nav');
+  outline.className = 'learning-outline';
+  outline.setAttribute('aria-label', '学习地图大纲');
+  const outlineTitle = document.createElement('strong');
+  outlineTitle.className = 'learning-outline-title';
+  outlineTitle.textContent = '学习大纲';
+  const outlineControls = document.createElement('div');
+  outlineControls.className = 'learning-outline-controls';
+  const stageSelect = document.createElement('select');
+  stageSelect.className = 'learning-outline-select';
+  stageSelect.setAttribute('aria-label', '跳转到学习阶段');
+  const chapterSelect = document.createElement('select');
+  chapterSelect.className = 'learning-outline-select';
+  chapterSelect.setAttribute('aria-label', '跳转到学习章节');
+
+  const selectedLearning = selectedId ? learningFor(catalog.find((entry) => entry.id === selectedId) ?? filtered[0]) : undefined;
+  const initialStageId = selectedLearning?.primary_stage && stages.has(selectedLearning.primary_stage)
+    ? selectedLearning.primary_stage
+    : sortedStages[0]?.id;
+
+  for (const stage of sortedStages) {
+    const option = document.createElement('option');
+    option.value = stage.id;
+    option.textContent = stage.title;
+    option.selected = stage.id === initialStageId;
+    stageSelect.appendChild(option);
+  }
+
+  const populateChapterSelect = (stageId: string): void => {
+    chapterSelect.innerHTML = '';
+    const stage = stages.get(stageId);
+    if (!stage) return;
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = '选择章节';
+    chapterSelect.appendChild(placeholder);
+    for (const chapter of [...stage.chapters.values()].sort((a, b) => {
+      const orderDelta = (learningChapterOrderById.get(a.id) ?? Number.MAX_SAFE_INTEGER)
+        - (learningChapterOrderById.get(b.id) ?? Number.MAX_SAFE_INTEGER);
+      return orderDelta || a.firstSequence - b.firstSequence;
+    })) {
+      const option = document.createElement('option');
+      option.value = chapter.id;
+      option.textContent = chapter.title;
+      chapterSelect.appendChild(option);
+    }
+  };
+
+  if (initialStageId) {
+    populateChapterSelect(initialStageId);
+    if (selectedLearning?.primary_chapter && stages.get(initialStageId)?.chapters.has(selectedLearning.primary_chapter)) {
+      chapterSelect.value = selectedLearning.primary_chapter;
+    }
+  }
+  stageSelect.addEventListener('change', () => {
+    populateChapterSelect(stageSelect.value);
+    jumpToGroup(stageSelect.value);
+  });
+  chapterSelect.addEventListener('change', () => {
+    if (chapterSelect.value) jumpToGroup(stageSelect.value, chapterSelect.value);
+  });
+  outlineControls.append(stageSelect, chapterSelect);
+  outline.append(outlineTitle, outlineControls);
+  shaderList.appendChild(outline);
+
+  for (const stage of sortedStages) {
     const stageSection = document.createElement('section');
     stageSection.className = 'learning-map-stage';
+    stageSection.id = `learning-stage-${stage.id}`;
     stageSection.setAttribute('aria-label', stage.title);
 
     const stageHeading = document.createElement('h3');
@@ -2732,6 +2828,7 @@ function renderLearningMapList(): void {
     })) {
       const chapterSection = document.createElement('section');
       chapterSection.className = 'learning-map-chapter';
+      chapterSection.id = `learning-chapter-${chapter.id}`;
 
       const chapterHeading = document.createElement('div');
       chapterHeading.className = 'learning-map-chapter-title';

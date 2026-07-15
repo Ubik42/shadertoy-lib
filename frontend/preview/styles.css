@@ -246,6 +246,54 @@ button:focus-visible {
   padding-right: 8px;
 }
 
+.learning-outline {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: grid;
+  gap: 7px;
+  margin: 0 0 18px;
+  padding: 10px 0 12px;
+  border-bottom: 1px solid #494439;
+  background: #171816;
+}
+
+.learning-outline-title {
+  color: #dfbf7a;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.learning-outline-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 7px;
+}
+
+.learning-outline-select {
+  min-width: 0;
+  width: 100%;
+  height: 32px;
+  padding: 0 28px 0 8px;
+  border: 1px solid #3b3d37;
+  border-radius: 5px;
+  background: #20211e;
+  color: #e3ddd0;
+  font: inherit;
+  font-size: 12px;
+}
+
+.learning-outline-select:hover,
+.learning-outline-select:focus-visible {
+  border-color: #5fb8a6;
+  outline: none;
+}
+
+.learning-map-stage,
+.learning-map-chapter {
+  scroll-margin-top: 98px;
+}
+
 .learning-map-stage {
   margin: 0 0 20px;
 }
@@ -1444,7 +1492,7 @@ button:focus-visible {
 @media (max-width: 820px) {
   .shell {
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(420px, 48vh) minmax(0, 1fr);
+    grid-template-rows: minmax(520px, 60vh) minmax(0, 1fr);
   }
 
   .sidebar {
