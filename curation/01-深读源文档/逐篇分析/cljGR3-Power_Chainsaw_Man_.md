@@ -20,54 +20,54 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-Common pass 提供了一套 2D SDF 插画工具箱，包括圆、盒、线段、二次 Bezier、描边、遮罩和 alpha 合成。Image pass 再按“身体、后发、头部、嘴、牙齿、前发、血液/液滴、背景”的顺序分层绘制，每层先生成局部距离场，再用填充色、描边色和 mask 合成。
+```text
+引用 公共逻辑::二维SDF组合与覆盖率
+引用 公共逻辑::屏幕导数阈值抗锯齿
 
-角色五官和头发不是模型数据。嘴部由 Bezier 曲线和三角形牙齿距离场组合，头发由大量圆形、胶囊和遮罩切出卷曲形状，血滴则由细线段与圆端点生成。背景使用 fbm 噪声扰动，让绿色底色和角色轮廓有一点手绘式不稳定。
+函数 f绘制Power肖像(像素, 时间):
+    [1] 建立纵向归一化坐标，用两组 3 octave fBM 抖动画面，并求周期 shift、局部 displacement 与 stroke
+    [2] 在复对数坐标中组合 19 octave 的多层 fBM 和 3x3 Voronoi，得到流动背景
+    [3] 按“后发、身体、头、嘴、鼻、血迹、前发”的顺序计算二维距离并 alpha over
+    对每个填充、描边或高光距离:
+        [4] 用 fwidth 控制边界覆盖率，再与当前不透明底图合成
+    如果 像素位于 uv.y > -0.1:
+        [5] 额外求头部、牙齿、舌头、鼻子和血迹；否则保留大距离占位
+    [6] 做底部渐隐、分通道幂调色、暗角和高频噪声
+    输出不透明 RGB
+```
 
-### 教学拆解建议
+### 逻辑梳理
 
-- 可补一页“Common 工具箱 -> 角色图层”的流程图。
-- 前端源码重点跳转 `sd_bezier_rep()`、`make_mouth()`、`make_hair_front()`、`LayerStrokedMask`。
-- 标注 fan art 与 CC BY-NC-SA，知识学习和公开复用要分开处理。
+1. shader.json 只有 Common 与 Image。Common 提供颜色、hash/noise、圆/盒/线/三角/胶囊/蛋形/二次 Bezier 距离、平滑布尔、抗锯齿和 alpha 宏；Image 负责角色分层。绑定在 iChannel3 的 musicstream 从未被 Common 或 Image 采样。
+2. 像素坐标按屏高归一化后放大 1.5。两次 3 octave fBM 只依赖时间，形成全画面小幅平移；另一次 2 octave fBM 产生逐像素 displacement，既扰动局部细节，也进入 stroke 宽度。
+3. background 先转到复对数坐标，再计算 5、5、4、5 共 19 次 noise octave，并调用一个 3x3 Voronoi。时间只沿对数坐标 x 平移，所以背景读成绕中心流动的纹理。
+4. 角色严格按 painter 顺序绘制：后发在身体后面；身体含轮廓、锁骨、手臂、胸部和高光；上半屏再叠头、嘴、鼻和血；前发最后压住脸与身体。
+5. make_mouth 用两条二次 Bezier 的局部切线坐标重复上下牙齿；make_head 用蛋形、非均匀胶囊和平滑布尔拼头与耳；身体和头发大量使用 Bezier、有符号曲线和 hook 裁切。
+6. LayerFlat、LayerStroked、LayerStrokedMask 最终都调用 alpha_blend_inplace。final_color 从 alpha=1 的背景开始，因此自定义 alpha 公式在当前路径上等价于把新层按其 alpha 覆盖到不透明底图。
+7. 最后先按 uv.y 把底部压黑，再做多轮非线性颜色幂、全屏暗角与一层 500 倍频 value noise。没有反馈、raymarch 或多 Pass 资源采样。
 
-### 学习拆解与改写
+### 关键算法
 
-主学习章节：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染。辅助关联：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制。难度 4，定位：核心样本。
+**1. 时间抖动与参数总线。** 主函数固定调用两次 fbm(...,3) 生成全局 xy 抖动，再调用 fbm(...,2) 得 p.displacement；p.shift=0.5*cos(time)+0.5 驱动头部轻微位移、嘴唇、牙齿和发梢。p.stroke=fwidth(uv.y)*0.5+displacement*0.05，把像素尺度和噪声厚度合并。输入只有像素、分辨率和时间，输出 Params 被所有角色子过程共享。
 
-学习说明：
+**2. 复对数背景的噪声预算。** background 先执行 clog，令半径变 log(r)、角度变 atan，再沿 log 轴滚动；四次 fbm 共 19 次 noise，Voronoi 的 9 个邻居又各调用一次 noise。连同主函数的 8 次 noise 和末尾 1 次，普通像素固定 37 次 noise；上半屏 make_blood 再加 4 次，最多 41 次。每个 noise 读取 4 个 hash21 角点，因此最多约 164 次 hash21，不读取外部纹理。
 
-一个用 2D SDF 分层绘制的 Power 角色肖像 shader。它把动漫头像拆成头发、脸、嘴、牙齿、身体和液滴等矢量层，通过 Bezier 距离场、遮罩和 alpha 合成还原粗黑描边的手绘插画效果。
+**3. 二维距离图元与曲线装配。** 这一层对应[二维 SDF 组合与覆盖率](../公共逻辑/二维SDF组合与覆盖率.md)：圆、盒、有限线、hook、三角、非均匀胶囊、蛋形和二次 Bezier 先返回距离，再用 min/max/smin/smax 和 intersection 组合。sd_bezier_base 解析三次方程找最近参数；但在 h<0 的三根分支中，源码最后写 t=res（平方距离），而不是获胜的 tt.x/tt.y，sd_bezier_rep 随后会把它当曲线参数。嘴部牙齿重复和部分发丝宽度因此带有实现误差，移植时应先修正并做视觉对照。
 
-学习要点：
-- 用 Common pass 封装 2D SDF 图形 primitives，可以把 shader 当作矢量插画系统使用。
-- 复杂角色不一定需要纹理或模型，可由局部坐标、圆/胶囊/Bezier/mask 分层拼出。
-- 黑色描边可通过同一距离场的 fill 区和 stroke 区分别着色实现。
-- fbm 用在背景和坐标微扰上，能让硬边插画少一点机械感。
+**4. 屏幕导数覆盖率和描边。** 本例对应[屏幕导数阈值抗锯齿](../公共逻辑/屏幕导数阈值抗锯齿.md)：AAstep 把 -d 除以 min(0.03,fwidth(d))，再在 -0.5..0.5 平滑。render 用它生成填充 alpha，render_stroked_masked 分别生成黑色外描边、彩色内层和 mask。这里 0.03 是过渡宽度上限而非最小保护；p.stroke 还叠加正值 displacement，所以轮廓厚度会随噪声改变，并非纯一像素线。
 
-练习方向：
-- 先只复用 Common 里的 circle、box、line、Bezier、capsule 和 alpha blend，画一个带描边的简单原创头像；先学工具箱，不从角色复刻开始。
-- 按身体、后发、脸、嘴、牙齿、前发、液滴、背景的顺序逐层合成，记录每层 mask 如何遮挡下一层；复杂插画首先是图层顺序问题。
-- 单独研究 `sd_bezier_rep()`：沿嘴唇曲线取得局部坐标和参数 `t`，再重复三角牙齿；输出曲线距离、局部坐标和重复单元 id。
-- 用 egg、hook、Bezier、圆形裁剪和 `LayerStrokedMask` 组合头发块面，比较 smooth union 与硬 mask 的角色插画效果。
-- 给 uv、stroke 宽度和背景加入少量 fbm/fwidth 抖动，观察硬边 SDF 插画如何获得手绘不稳定感；抖动要服务边缘，不要破坏角色轮廓。
-- 将 fill、stroke、mask、alpha blend 四层分别显示，建立一套 2D SDF 矢量插画调试视图。
-- 做一个原创角色头像改写，保留图层方法、Bezier 重复和描边系统，替换 fan-art 形象。
-- 保留 CC BY-NC-SA 与 IP 风险说明；metadata 中 musicstream 不是教学主体，当前分类应按 2D SDF 插画处理。
-- 做 Common 工具箱索引页：circle、box、capsule、Bezier、hook、stroke、mask、blend 每个函数配一个最小图形。复杂角色插画应先学工具，再看最终肖像。
-- 建立图层顺序时间轴：背景、身体、后发、脸、嘴、牙齿、前发、血液、噪声抖动按绘制顺序列出，并显示每层 alpha。2D 插画的遮挡关系来自图层，不来自深度缓冲。
-- 专项拆嘴部：显示上下唇 Bezier、曲线局部坐标、牙齿重复单元、尖牙 mask 和最终描边。`sd_bezier_rep()` 是这篇最值得单独成卡的技巧。
-- 做描边稳定性测试：不同分辨率、不同 stroke 宽度、开启/关闭 `fwidth` 和噪声抖动，对比黑描边是否断裂或发毛。硬边角色插画需要稳定描边。
-- 前端学习视图建议增加“原创化练习”入口：保留工具箱和图层流程，替换发型、五官和配色，帮助把 fan-art 案例转成可学习的方法。
+**5. 上半屏条件裁剪成本。** uv.y>-0.1 时依次调用 make_head、make_mouth、make_nose、make_blood；下半屏将 dhead/dmouth 保持 1e9，但 make_hair_front 仍始终执行，并用这些大距离使相关裁切失效。该分支省掉最复杂的脸部曲线和 4 octave 血迹噪声，却不改变身体、前后发和背景成本。边界只按像素坐标切换，脸部图形本身位于上方，因此正常构图不会看到断层。
 
-### 学习拆解与前端展示补充
+**6. 非物理调色与暗角。** final_color 先钳制，再依次做 1/1.9、smoothstep 和 vec3(1.74,1.71,1.48) 的通道幂，最后乘四边乘积暗角，并加 uv*500 的细噪声。它会改变中间层 alpha 合成后的色彩关系。删掉此段，SDF 轮廓、角色层次和动画均保留，但亮红/紫阴影会变平，边缘失去海报式压暗和颗粒。
 
-- 增加 Common-toolbox atlas。单独展示 circle、box、capsule、Bezier、hook、stroke、mask、alpha blend 等 2D SDF 插画基元。
-- 做 layer-order timeline。按背景、身体、后发、脸、嘴、牙齿、前发、液滴、噪声抖动列出绘制顺序、alpha、遮挡和描边贡献。
-- 建 `sd_bezier_rep` mouth debugger。显示上下唇 Bezier、曲线参数 `t`、局部坐标、牙齿重复单元、尖牙 mask、fill/stroke 和最终嘴部合成。
-- 做 outline-stability panel。比较不同分辨率、`fwidth`、stroke 宽度、噪声抖动和关闭/开启手绘边缘后的黑描边稳定性。
-- 前端展示建议：提供 SDF toolbox index、layer compositing toggles、Bezier local-coordinate viewer、fill/stroke/mask split、outline stability tests、originalization exercise note、CC BY-NC-SA/IP-risk badge 和“2D SDF 矢量角色插画非通用角色骨骼/贴图素材”提示。
+### 难点效果怎样形成
+
+- **角色结构层。** 身体、头、耳、嘴和头发不是一张贴图，而是大量局部坐标中的距离图元和 Bezier 裁切。删掉 make_hair_front 后脸、嘴和身体仍完整，但遮脸卷发与前后层次消失；删掉 make_head 只保留嘴鼻并会产生悬浮五官，说明头部填充承担主轮廓。
+- **牙齿与表情层。** 上下唇 Bezier 同时提供嘴形距离、切线坐标和沿曲线参数，sd_teeth 再做有限重复和犬齿长度变化。把 teeth_upper/lower 两层替换为纯嘴内色后张嘴轮廓与舌头仍在，但角色最强的尖牙识别点消失。
+- **线稿层。** 每个部件通常包含皮肤/头发填充、黑描边、阴影 mask 和窄高光，fwidth 让缩放时边缘相对稳定。把所有 LayerStroked 改为 LayerFlat 后色块和动画不变，但发束、面部和身体边界会相互粘连，失去漫画墨线。
+- **动态层。** p.shift 负责周期摆动，时间 fBM 负责镜头抖动，displacement 负责细线起伏，背景在复对数空间慢速流动。把时间固定后仍是一张完整肖像；只将 iChannel3 静音或移除不会产生任何画面变化，因为该 musicstream 是 metadata-only。
 
 ## 其他信息
 
