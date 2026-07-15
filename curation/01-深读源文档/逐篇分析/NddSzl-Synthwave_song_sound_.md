@@ -20,50 +20,71 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-这个 shader 的重点在 Common/Sound。Sound pass 只提示逻辑在 Common，真正的 `mainSound` 也写在 Common 末尾。Common 先定义 MIDI 音高换算、节拍 `bpm=100`、噪声、colored noise、包络、portamento 相位积分和低通 saw。后面按乐器拆分：`kick`、`snare`、`hihat`、`tomDrum`、`clap`、`bassStab`、`analogBrass`、`fmLead`、`shepardRiser`、`crashCymbal` 等。
+```text
+引用 公共逻辑::节拍小节与包络驱动的程序编曲
 
-编曲层通过 `pentatonicArp`、`bassLine`、`brassPad`、`fmLeadPhrase` 等函数生成旋律和和声，再由 `introSequence`、`chorusPattern`、`bootUp`、`fullSong` 组织成完整结构。`mainSound` 先播放 4 秒 boot-up/glitch，再进入 intro，48 拍后叠加 chorus。
+函数 f生成乐器与Pattern(绝对时间, 触发后时间, 音符或和弦):
+    [1] 由MIDI音符计算频率，以低通锯齿、正弦、FM或带限噪声生成声源
+    以指数、曲线或平滑阶跃形成起音和释放包络
+    以双振荡器失谐、独立噪声或声像权重形成左右声道
+    返回 立体声乐器信号
 
-Image pass 是音乐可视化式的 synthwave 画面。`sceneOne` 画地面网格、太阳、halo 和随 kick/snare/arp 变化的点光；47 拍附近有白闪转场；48 拍后切到 `sceneTwo`，画落日、天空网格、远处 skyline、像素化跑车和随 bass 节奏移动的光杆。最后用指数 tonemap 和 gamma 输出。
+函数 f连续滑音相位(时间, 起始频率, 结束频率, 滑音起止):
+    [2] 对分段线性瞬时频率积分
+    返回 对1取模后的连续相位
 
-### 教学拆解建议
+函数 f完整歌曲(时间秒):
+    [3] 合成0到4秒的机器按键与加速琶音boot-up
+    乐谱时间 = 时间秒 - 4
+    [4] 在乐谱时间上依次加入琶音、8拍后鼓、16拍后brass、40拍后riser/clap、44拍后tom fill
+    如果 乐谱时间 > 48拍: 叠加crash、FM lead、bass chorus
+    返回 局部ducking后的双声道混音
 
-- 在教学手册音频章拆出“波形 -> 乐器 -> pattern -> song structure”的层级图。
-- 前端索引应标出 `mainSound` 可能定义在 Common，而不是只看 sound pass 文件。
-- 后续和 `SHTOY128`、`Cross-Galactic Ocean` 对比三种音频写法：芯片模拟、氛围合成、完整编曲。
+函数 f第一视觉场景(屏幕坐标, 乐谱时间):
+    [5] 投影并滚动透视网格，按最近kick增强网格
+    绘制条纹太阳和halo，按最近snare增强太阳
+    循环17个五声音阶指示点，按各自音符时间衰减亮度
+    返回 HDR颜色
 
-### 学习拆解与改写
+函数 f图像输出(片元坐标, 时间秒):
+    乐谱时间 = 时间秒 - 4
+    颜色 = f第一视觉场景(片元坐标, 乐谱时间)
+    [6] 如果 乐谱时间 > 47拍: 输出一次白闪衰减
+    如果 乐谱时间 > 48拍: 改为落日、天空网格、skyline、跑车与节拍灯杆场景
+    指数色调映射并做gamma输出
+```
 
-主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制。辅助关联：复刻、致敬、完整 demo 与工程案例、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
+### 逻辑梳理
 
-学习说明：
+1. `shader.json` 有 Image、Sound、Common 三个 pass，全部无外部通道或资源；`sound.glsl` 只有说明注释，真正的 `mainSound` 位于 Common，因此这是 Sound pass 自合成而非 music/mic/musicstream。
+2. Common 以 `bpm=100` 得到 `beatdur=0.6 s`；`mainSound(int samp,float t)` 忽略采样编号，只用绝对秒坐标，先生成4秒 boot-up，再把时间平移到歌曲乐谱轴。
+3. 音源层包含低通 saw、FM、正弦和 colored noise；乐器层为 kick、snare、hat、tom、clap、bass、brass、lead、crash 等；pattern 层再提供鼓组、五声音阶琶音、bassline、和弦和 lead phrase。
+4. `introSequence` 分阶段加入各层，`fullSong` 在48拍后叠加 chorus；局部用鼓/tom 做幅度 ducking，但 `mainSound` 末尾的总线 soft clip 已注释掉。
+5. Image 不读取 Sound 输出，也不计算 FFT/waveform；它重复同一 `beatdur` 和已知 pattern 时间，推导“距离最近 kick/snare/arp 多久”来驱动亮度。
+6. 乐谱第47拍先用白闪覆盖第一场景，第48拍切到跑车场景；相同的第48拍也是声音叠加 chorus 的边界。
+7. 视觉最后进行 `1-exp(-col)` 色调映射和 `pow(1/2.2)` gamma；没有跨帧反馈或音频纹理静音基线。
 
-一个完整 GPU synthwave 音画 demo。音频部分在 Common 中手写鼓、bass、pad、lead、riser 和编曲结构；画面部分按乐曲阶段切换 synthwave 网格太阳和跑车场景，并让 kick/snare/arp 控制视觉强度。
+### 关键算法
 
-学习要点：
-- 复杂 Sound pass 可按“基础波形 -> 乐器 -> pattern -> song structure”分层组织。
-- phasePortamento 用频率积分而不是直接插值相位，可避免滑音不连续。
-- 图像可复用同一 beatdur 和 score time，让视觉事件准确卡音乐结构。
-- 用 boot-up 段给音频和画面留出进入状态，适合 demo 开场。
+**1. 乐器层同时定义频率、包络与立体声。** `midicps` 把 MIDI note 变成 Hz；kick 对下滑频率积分成相位并叠加20 kHz噪声 click，snare 组合180 Hz body、白噪声与6.5 kHz colored noise，bass/brass/arp 使用 `lpfSaw3`，lead 使用 FM。`coloredNoise2` 为左右声道采用不同噪声种子，bass 用延迟和 `(-1,1)` 权重展宽，brass 把四个和弦频率分配到不同声像。包络由 `exp`、`curve`、`percEnv` 和 `smoothstep` 明确限制起音/释放；`kick` 中算出的 `ifreq` 未被后续使用，snare 的 `click` 也因加法被注释而不进入输出。
 
-练习方向：
-- 第一阶段画音频架构图。把基础波形/噪声、鼓组、bass、pad、lead、riser、pattern、intro/chorus/song structure 分成四层，并标出哪些常量控制段落。
-- 第二阶段复刻 `phasePortamento`。用频率积分做滑音，与直接插值相位的 click、相位断裂和音高跳变对比，明确 GPU synth 中相位连续性的重要性。
-- 第三阶段单独导出 Sound pass。检查 `mainSound` 定义在 Common 的情况，确保本地工具链能识别 Common 内音频入口，并导出鼓组、bass、lead、pad 分轨或分段波形。
-- 第四阶段建立视觉同步。让 Image pass 使用同一 `beatdur`/score time 驱动太阳、网格、闪白、相机、跑车和场景切换，验证 48 拍前后转场是否卡到音乐结构。
-- 第五阶段做编曲时间线。导出 0-10 秒、48 拍转场、chorus、尾段四段音频/视频样本，检查 boot-up、drop、bass、lead、pad 和鼓组层次。
-- 第六阶段做音画解耦实验。保留音乐不变换画面，保留画面不播放音乐，再做完整版本，帮助读者理解它是完整 audiovisual demo，不是普通背景音乐。
-- 第七阶段写分类边界。把它作为完整编曲型 shader sound，与简单 sound pass、musicstream 可视化和 mic 响应分开；前端应标记 Common 内音频引擎。
+**2. `phasePortamento` 对频率积分以保持相位连续。** 先用 `rampIntegral(clamp式斜坡)` 积分从 `f1` 到 `f2` 的线性频率，再加 `f1*t` 并对1取模。`fmLead` 以该相位生成滑音、双声道微失谐、5.5 Hz vibrato 与多层FM；直接插值两端相位会在 note 切换处产生不连续，当前公式则让频率变化而相位不断裂。
 
-### 学习拆解与前端展示补充
+**3. `mainSound` 的采样坐标和混音边界完全由时间决定。** `samp` 未用；0到4秒为 `bootUp`，4秒后进入 `fullSong`。`mainSound` 中计算的 `pumping` 没有被使用。最终立体声直接返回，注释掉的 `sig /= 1+0.5*abs(sig)` 表明总线没有 limiter；只有 kick/snare/tom 等乐器内软饱和，以及 intro 中 `sig/(1+3*abs(drumSig))` 和 `sig/(1+2*abs(fill))` 的局部 ducking/失真。
 
-- 推荐学习定位：这是完整 GPU synthwave 音画工程，适合在简单 Sound pass 后学习波形、乐器、pattern 和 song structure。
-- 前端展示重点：必须识别 `mainSound` 定义在 Common 内，详情页应显示音频架构图、分轨波形、节拍时间线和 Image 场景切换点。
-- 音画同步说明：Sound 和 Image 共享 `beatdur/score time`，48 拍后同时进入 chorus/第二场景；页面应提供 beat/bar 指示器。
-- 对照建议：简单播放音频、只看画面、完整音画三种模式，帮助区分它是 audiovisual demo，不是单独 synthwave 背景图。
-- 前端展示建议：做成“Synthwave Song 音画时间线页”，含播放控件、分轨 solo、波形/频谱和视觉事件时间轴。
+**4. 编曲是可计算的 section 时间线。** 以歌曲轴计，琶音从0拍开始，鼓在8拍加入，brass在16拍加入，riser/clap在40拍附近出现，tom fill 在44拍后进入；48拍即 `28.8 s` 歌曲时间、绝对 `32.8 s` 时，`chorusPattern` 叠加 crash、FM lead 和 bass。`pentatonicArp` 每次循环8个旧音符尾音，每个 `sawLead` 调两次滤波 saw；带三抽头的 `pentatonicArpVerb` 单次最多形成48次 `lpfSaw3` 调用，是主要音频成本之一。它展示了[节拍、小节与包络驱动的程序编曲](../公共逻辑/节拍小节与包络驱动的程序编曲.md)中“段落选择+事件尾音”的高成本变体。
+
+**5. 第一场景用“已知事件时间”伪装成音频响应。** `timeSinceKick` 和 `timeSinceSnare` 只对固定鼓点周期取模，网格/太阳分别按指数衰减增亮；17次循环重建琶音点的触发时间。没有频谱 bin、waveform 行、平滑或动态压缩，静音 Sound pass 时画面仍按100 BPM变化，因此音频影响层级是共享时间语义，而不是信号驱动画面。
+
+**6. 47到48拍是一拍长的显式转场。** 第47拍后先以 `10*exp(-8*tClap)*smoothstep(1,0,tClap)` 覆盖为快速衰减白闪；第48拍后 `sceneTwo` 完全替换 `sceneOne`，同时声音开始 chorus。第二场景的太阳、天空网格、随机 skyline、跑车和灯杆均为2D解析绘制；`wheelPos/drawWheel` 没有被 `mainImage` 调用，是遗留的死路径。
+
+### 难点效果怎样形成
+
+声音的完整感来自分层工程而非单个复杂振荡器：colored noise 和低通 saw 提供频谱材料，包络把材料塑成具体乐器，pattern 负责节奏与音符，intro/chorus 再控制何时叠加。双声道主要来自独立噪声、失谐延迟、左右权重和多抽头回声。视觉没有分析这些信号，而是复用固定 BPM、section 边界和事件表，让网格、太阳、琶音点、白闪、跑车场景与乐曲在语义上同步。
+
+删除 `chorusPattern` 后，32.8秒起画面仍切到跑车，但声音不会加入 crash、lead 和 bass，音画 section 对齐会明显断裂；把注释掉的总线 soft clip 恢复可压住叠层峰值，但也会改变鼓击时其它声部的动态。视觉中把 `timeSinceKick/timeSinceSnare` 替换为常数，网格和太阳仍存在但节拍脉冲消失；关闭47拍白闪则两场景直接硬切，转场冲击层被拿掉。
 
 ## 其他信息
 

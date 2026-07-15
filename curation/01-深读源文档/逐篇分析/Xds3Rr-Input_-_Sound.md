@@ -22,50 +22,43 @@ deep_status: reviewed_visual_and_code_audio_contract
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-这是极小的单 Image pass。Shadertoy 把声音上传成 `512x2` 纹理，代码把屏幕横坐标映射为 `tx = int(uv.x * 512.0)`，然后用 `texelFetch` 精确读取离散 texel。
+```text
+函数 f图像输出(片元坐标, 分辨率, 外部音乐纹理):
+    归一化坐标 = 片元坐标 / 分辨率
+    [1] bin地址 = 整数截断(归一化坐标.x * 512)
+    [2] 频谱值 = 按整数纹素读取(外部音乐纹理, (bin地址, 0), mip=0).x
+    波形值 = 按整数纹素读取(外部音乐纹理, (bin地址, 1), mip=0).x
+    [3] 频谱颜色 = (频谱值, 4 * 频谱值 * (1 - 频谱值), 1 - 频谱值) * 频谱值
+    [4] 波形遮罩 = 1 - 平滑阶跃(0, 0.15, 绝对值(波形值 - 归一化坐标.y))
+    输出颜色 = (频谱颜色 + 波形遮罩, 1)
+```
 
-- `texelFetch(iChannel0, ivec2(tx, 0), 0).x` 读取第一行 FFT 频谱。源码注释说明 48kHz/4 被压进 512 个 texel，约每个 texel 23Hz。
-- `texelFetch(iChannel0, ivec2(tx, 1), 0).x` 读取第二行 waveform，单个 texel 是一个 mono sample。
-- 频谱值转成 `vec3(fft, 4.0*fft*(1.0-fft), 1.0-fft) * fft`，形成随能量增强的红绿蓝柱带。
-- waveform 用 `1.0 - smoothstep(0.0, 0.15, abs(wave - uv.y))` 叠加到颜色上，因此白色曲线就是“当前 x 对应的时域采样值”。
+### 逻辑梳理
 
-这段代码的关键不是视觉复杂度，而是说明音频输入不是普通贴图。row 0 和 row 1 语义不同，坐标应按离散索引读；如果用平滑采样读取，会把相邻频段/采样混在一起，教学意义会变差。
+1. `shader.json` 只有一个 Image pass；`iChannel0` 是 metadata 标为 `music` 的外部 MP3，不是 Sound pass、自合成音乐、麦克风或仅用于登记的音频元数据。
+2. 屏幕 `x` 从 `[0,1)` 映射到整数 `0..511`，因此每一列只选择一个离散音频 texel；纵坐标仍保留为画图用的连续 `uv.y`。
+3. 同一个 `bin地址` 分别读取 row 0 的 FFT 和 row 1 的 mono waveform；每像素固定执行两次 `texelFetch`，sampler metadata 的 linear filter 不参与这两次整数读取。
+4. FFT 未做跨 bin 聚合、对数压缩、时间平滑或峰值保持，而是直接同时控制 RGB 色相和亮度，所以音频影响位于最终像素颜色层。
+5. waveform 也未平滑，只把当前离散采样值当作曲线高度，用宽度 `0.15` 的 `smoothstep` 遮罩覆盖为灰白色。
+6. 最终 Image 直接相加两层；没有反馈、Pass 间状态或音频到几何的间接驱动。
 
-### 教学拆解
+### 关键算法
 
-学习这个 shader 时应按三步读：
+**1. 离散 bin 地址保持音频数据表语义。** `tx=int(uv.x*512.0)` 在正常片元中心范围内得到 `0..511`。源码注释把 row 0 描述为约 `48 kHz / 4` 覆盖 512 texel，即约 `23 Hz/bin`；这里没有对低、中、高频分段积分。若把地址改为归一化 `texture` 采样，linear filter 会混合相邻 bin 和两行边界，读到的就不再是原始离散槽值。
 
-1. 先把 iChannel0 当作数据表，不要当普通图片；横向是 512 个样本，纵向只有两行。
-2. 再区分频域和时域：FFT 更适合驱动颜色、柱状图、粒子强度；waveform 更适合画波形线、示波器和相位类效果。
-3. 最后再把这个最小例子扩展到真实音乐可视化：可以对低频/中频/高频分段积分，也可以对 waveform 做平滑、峰值保持或时间反馈。
+**2. 两行是两种数据，不是图片的上下半区。** `texelFetch(... ivec2(tx,0) ...)` 读取 FFT，`texelFetch(... ivec2(tx,1) ...)` 读取一个 mono waveform sample；每像素各调用一次，总计两次纹理读取。代码没有读取左右声道，也没有从 Sound pass 回采样。外部 MP3 是否真正上传为 `512x2` 运行时纹理决定了本地预览能否工作。
 
-### 学习拆解与改写
+**3. FFT 直接映射彩色能量柱。** `vec3(fft, 4*fft*(1-fft), 1-fft)*fft` 令红色约为 `fft²`、绿色在中等能量更突出、蓝色约为 `fft*(1-fft)`；三个通道都随 `fft=0` 回到黑色。它既没有 `log`/`pow` 动态范围压缩，也没有跨帧平滑，所以真实输入噪动会逐帧原样反映在整列颜色上。
 
-主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制。辅助关联：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿。难度 1，定位：教程样本。
+**4. waveform 是覆盖在频谱上的示波线。** `abs(wave-uv.y)` 测量像素高度到采样值的距离，`1-smoothstep(0,0.15,...)` 生成较粗软边线，并以标量同时加到 RGB。若运行时静音行返回 `wave=0`，频谱也为零，结果就是黑底和贴近底边的浅色带；若通道根本未按音频契约填充，退化外观只能证明输入缺失，不能证明公式失败。
 
-学习说明：
+### 难点效果怎样形成
 
-一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为 waveform，并把频谱转成彩色竖条，把 waveform 叠成白色曲线。适合学习 Shadertoy 音频输入契约、`texelFetch` 离散采样和最小音频可视化结构。
+观感只有两层，但两层使用了音频纹理的不同语义。底层是每个 FFT bin 对应的一整列彩色能量，既承担频率位置也承担亮度；上层是同一横向地址的时域采样曲线，粗白线让 waveform 在彩色柱上仍清晰可读。两者都直接作用于最终颜色，FFT 不改变曲线位置，waveform 也不改变频谱强度。
 
-学习要点：
-- 声音输入要按固定纹理布局理解：row 0 是频谱，row 1 是波形。
-- texelFetch 比普通 texture 更适合读取这种离散输入数据。
-- FFT 频谱适合做能量驱动，waveform 适合做示波器式曲线，两者不要混成一个含义。
-- 本地 viewer 如果没有接入 music texture，可以先用合成正弦/扫频填充 512x2 纹理来验证 shader 逻辑。
-
-练习方向：
-- 构造一张 512x2 测试音频纹理：第 0 行填扫频 FFT，第 1 行填正弦 waveform，用它验证本地 viewer 的 music channel。这个练习的目标不是做复杂视觉，而是确认 Shadertoy 音频输入约定是否被本地渲染器正确模拟：纹理宽度、行号、采样方式和数值范围都要对齐。
-- 用 `texelFetch(iChannel0, ivec2(tx,0),0)` 读取频谱，单独画 512 个离散柱。这里应避免普通 `texture` 的线性插值，因为 FFT bin 是离散频段，不是连续图片。可以把每 16 个 bin 的平均值输出成不同颜色，帮助理解低频、中频、高频的分布。
-- 用 `texelFetch(iChannel0, ivec2(tx,1),0)` 读取 waveform，画一条示波器白线，并测试振幅归一化。waveform 更接近时间域波形，适合做震动、描边、示波器、屏幕撕裂等效果；FFT 更适合做节拍、能量柱、频段驱动的颜色或几何变化。
-- 做三个实用扩展：低/中/高频积分、峰值保持、时间平滑。低频积分可以驱动全局缩放或爆闪，中频适合驱动图案复杂度，高频适合驱动细小抖动。峰值保持让节拍更有视觉记忆，时间平滑则避免输入噪声让画面高频闪烁。
-- 在前端缺少 music texture 时显示明确 fallback，例如“未加载音频，正在使用合成测试纹理”，而不是把黑底横带当作 shader 渲染失败。对知识库来说，这个 shader 应标记为音频 API 教学样例：视觉本身很简单，但它定义了后续音乐可视化 shader 的输入基础。
-- 增加 audio texture inspector。直接显示 512x2 原始纹理、row 0 FFT、row 1 waveform、当前 `tx`、采样值和归一化范围，作为前端音频支持的基准页。
-- 做 `texelFetch` vs `texture` 对比。离散读取、线性插值读取、错误 y 坐标读取三版并排，说明为什么音频纹理不能当普通图像采样。
-- 建合成输入测试集。正弦、扫频、脉冲、低频鼓点四种生成器对应 FFT/waveform 样张，方便本地无 musicstream 时验证逻辑。
-- 做音频能力状态卡。标出 music、musicstream、mic、sound pass、fallback 的当前支持情况，避免用户把输入缺失误判为 shader 分析错误。
-- 前端展示建议：提供 audio texture table、FFT/waveform split、synthetic input selector、sampling mode compare、capability badges 和“API tutorial”标签。
+删掉 waveform 遮罩后只剩 512 列原始 FFT 色带，可以单独验证 row 0；把 FFT 颜色设为零后只剩示波线，可以验证 row 1 和静音基线。若把 `texelFetch` 替换为 linear `texture`，柱边和相邻采样会被插值，API 教学所强调的离散 bin 对应关系会消失。
 
 ## 其他信息
 

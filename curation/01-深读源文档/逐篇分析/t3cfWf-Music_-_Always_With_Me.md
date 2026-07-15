@@ -27,83 +27,78 @@ Music - Always With Me 是一个手工矢量化动画静帧 + 程序钢琴音乐
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-代码结构为 Image + Sound，复杂度为 high。Image pass 渲染压缩在整型数组中的矢量图；Sound pass 解码乐谱并用物理近似钢琴模型合成双声道声音。
+```text
+函数 f解码并合成乐谱(时间秒):
+    累计tick = 0
+    [1] 对1573条编码事件从头扫描:
+        解码 delta12位、sustain12位、MIDI音符7位
+        累计tick += delta
+        按 940 tick/秒计算按键时间并加入确定性微抖动
+        如果 按键时间 > 时间秒: 停止扫描
+        力度 = f由事件编号生成轻微变化()
+        混音 += f钢琴音符(MIDI音符, 时间秒-按键时间, sustain/940, 力度)
+    返回 混音
 
-主要技术归类为：procedural vector image、Bezier SDF antialiasing、winding fill、encoded SVG-like paths、procedural piano synthesis、encoded MIDI score、sound pass、fan-art rights-sensitive。
+函数 f钢琴音符(MIDI音符, 触发后时间, 持续时间, 力度):
+    如果 触发后时间 > 5秒: 返回 静音
+    [2] 由stretch tuning和弦刚度非谐性计算基频与系数B
+    对谐波编号1到24:
+        谐波频率 = 编号 * 基频 * sqrt(1 + B * 编号平方)
+        如果 谐波频率 > 22050Hz: 停止谐波循环
+        计算敲弦位置、频率相关阻尼、释键阻尼和短时FM
+        累加两根弦；高于MIDI 53时再累加第三根失谐弦
+    [3] 加入低音纵向振动和hammer kick，应用0.2毫秒起音
+    返回 双声道音符
 
-- GLSL 行数：588
-- GLSL 字节数：57420
-- 主要函数名：`bezier`, `evalBezier`, `fm`, `getNode`, `line`, `mainImage`, `mainSound`, `note2freq`, `piano`, `play`, `rgb`, `sig`
+函数 f声音输出(采样编号, 时间秒):
+    [4] 返回 0.3 * f解码并合成乐谱(时间秒)
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 5
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 2
-- lightingMentions: 1
-- derivativeMentions: 0
+函数 f路径覆盖(像素点, 一条路径):
+    [5] 如果 像素点不在路径bbox扩张范围内: 返回 未命中
+    对路径内每条三次Bezier:
+        取10个曲线采样点形成9条线段
+        更新像素到线段的最短距离与内外符号
+    返回 基于距离和内外符号的抗锯齿覆盖率
 
-Pass 结构如下：
+函数 f图像输出(片元坐标, 时间秒):
+    把片元变换到随40秒周期轻微缩放的矢量画布坐标
+    绘制背景与4颗星
+    [6] 顺序扫描116条路径，解码颜色、Bezier数量、bbox和控制点
+    对bbox命中的路径调用f路径覆盖并按覆盖率混色
+    应用上下letterbox并输出颜色/255
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
-| Sound | sound | `sound.glsl` | - | - |
+### 逻辑梳理
 
-核心链路：
+1. `shader.json` 只有无输入通道的 Image 与 Sound pass；图像和声音都由内嵌整数数组生成，没有外部 music、mic、musicstream、音频纹理或资源采样。
+2. Sound 的 `mainSound(int samp,float time)` 忽略 `samp`，以绝对秒为采样坐标；`play` 每个采样都从乐谱开头累加 delta tick，遇到第一条未来事件才停止。
+3. 每条已发生事件调用 `piano`；超过5秒的旧音符立即返回零，未超过5秒的音符最多计算24个非谐性谐波、两或三根失谐弦、释键阻尼和hammer瞬态。
+4. 所有音符直接累加为 `vec2` 后乘0.3输出；没有 pattern/section 函数、固定 BPM、总线压缩或 limiter，段落结构完全编码在1573条演奏事件的 delta/sustain/note 中。
+5. Image 将2999个整数解码成116条 path、共845条 cubic Bezier；每条 path 携带颜色、Bezier 数量、中心/半尺寸 bbox 和控制点。
+6. 每像素先做 path bbox 剔除，只对命中的 path 把每条 Bezier 采成10点/9线段，同时求最近距离和内外符号，再用距离做边缘抗锯齿。
+7. 路径按数组顺序覆盖背景，最后加轻微缩放、星点和 letterbox；Image 与 Sound 没有共享节拍或互相采样，只是并列输出同一视听作品。
 
-- Image 注释写明：矢量图由 845 个 cubic Bezier、116 条 path 组成，编码在 2999 个整数中，未做复杂压缩。
-- `getNode` 从整型 path data 中用 bit 操作解出坐标；每条 path 的第一个 int 同时存 Bezier 数量和颜色。
-- `evalBezier` 计算三次 Bezier 点，`bezier` 将曲线细分成 10 段，用 `line` 同时更新最近距离和 winding number。
-- `mainImage` 对每条 path 先做 bounding box 剔除，再计算当前像素到 path 的距离/内外关系，用 `smoothstep` 做 SDF 抗锯齿填充；最后加轻微 zoom animation 和 letterbox。
-- Sound 中 `piano` 从 MIDI key 计算频率，加入钢琴 stretch tuning、Fletcher stiff string inharmonicity、1 到 24 次谐波、敲弦位置衰减、双/三弦 detune、短暂 FM 和 hammer kick。
-- `kMusic[1573]` 存编码乐谱；`play` 逐项解码 delta time、sustain、MIDI note 和力度扰动，累加所有已经发生且仍在衰减的音符；`mainSound` 输出 `0.3*play(time)`。
+### 关键算法
 
-### 教学拆解建议
+**1. 乐谱扫描以事件流决定停止，而不是固定拍号。** 每个32位整数用高12位保存 delta、中12位保存 sustain、低7位保存 MIDI note；`b` 累加 delta，以 `tps=940` 转秒，并给按键时刻加约6 ms的确定性扰动。循环最多检查1573项，`bt>t` 时停止；在歌曲后段可能扫描几乎整个数组。代码仍会对所有历史事件调用 `piano`，只是其中早于当前时间5秒以上者在函数入口快速返回，因此没有只维护“活跃音符列表”的状态优化。
 
-- Web 查看器应给这篇显示 sound pass 播放入口，同时标出 rights-sensitive。
-- 可拆成两个学习条目：`Bezier path SDF rendering` 和 `procedural piano from encoded score`。
-- 若后续做相似检索，应该和 SVG/vector shader、sound shader、fan-art rights-risk 分别关联。
+**2. 钢琴音高不是简单等律正弦。** 基频先以 `0.00035*(k-66)^3` cents 做 stretch tuning，再由 `B=0.0002+exp(-0.07k-6.5)+exp(0.09k-15)` 令第 `n` 个谐波变成 `n*f*sqrt(1+B*n²)`。谐波循环上限24，并在频率超过 `44100/2=22050 Hz` 时提前停止；低音通常计算更多谐波，高音更早截断。每个谐波最多调用三次 `fm`，单音上限72次FM振荡。
 
-### 学习拆解与改写
+**3. 音符包络、左右声道与释放都在 `piano` 内形成。** 敲弦位置让接近每第7个谐波衰减，高次谐波按力度相关幂次降低；`exp(-(ka+kb*fn²)*...)` 同时施加自然阻尼和 `max(t-s,0)` 后更强的释键阻尼。两根弦按 `(0.8,0.2)`、`(0.2,0.8)` 分到左右，高于MIDI 53再加居中的第三根失谐弦；低音纵向振动和左右不同的hammer sin/cos补瞬态，`min(t/0.0002,1)` 避免零时刻突跳。
 
-主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制。辅助关联：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、风格化插画、海报、笔触与非真实感渲染。难度 5，定位：参考样本。
+**4. `mainSound` 没有 BPM、pattern 或总线限幅。** `samp` 未参与随机或相位，`time` 是唯一采样坐标；`play` 的事件时间就是完整乐曲结构。输出仅做 `0.3` 增益，不做 soft clip、压缩或峰值归一化，所以复音峰值需要实际播放/导出检查。它也不生成供视觉读取的FFT/waveform，静音只影响声音，不改变 Image。
 
-学习说明：
+**5. Bezier 距离是固定折线近似。** `bezier` 先按控制点y范围做一次局部剔除，再令 `num=10`，从 `i=1..9` 生成9条线段；`line` 用投影钳制求点到线段距离，并乘符号更新内外判定。若一个像素理论上命中全部845条曲线的 bbox，上限是7605次线段求距，但 path bbox 和曲线y范围会大幅减少实际调用；固定细分的边界是高曲率处误差不会自适应缩小。
 
-Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”。它是 audiovis shader，但不是可自由复用的素材库条目。
+**6. 路径数据协议决定绘制顺序和填色。** 每条 path 的首整数高8位是 Bezier 数，低24位是RGB；随后两个节点编码 bbox，后续节点每个用低12位x和接着11位y。外层固定扫描116条 path，bbox 命中才解码曲线并以 `sd.x<0 ? 1 : smoothstep(bo,0,sd.y)` 覆盖旧颜色。`ZERO=min(iFrame,0)` 对正常非负帧恒为0，只是阻止编译器完全展开循环；`col.x>1000` 的 break 同样是防展开保护，正常颜色范围下不会成为真实停止条件。
 
-学习要点：
-- 静态矢量插画可以编码成 path 数组，shader 端用 Bezier 距离和 winding number 实时填色。
-- 每条 path 先做 bounding box 剔除，可以避免对所有 Bezier 都计算距离。
-- SDF 距离 + winding fill 适合在 fragment shader 中做干净的线稿/扁平色块抗锯齿。
-- 乐谱可用 delta/sustain/note 的紧凑整数格式存储，在 Sound pass 中按时间流式解码。
+### 难点效果怎样形成
 
-练习方向：
-- 先用一个自制小 Bezier 图形练习 path 编码：整数数组 -> `getNode` 解码 -> Bezier 细分 -> winding fill；不要从具体 fan-art 图像开始。
-- 给每条 path 加 bounding box 剔除，再比较全量曲线求距和剔除后的成本；矢量插画 shader 的瓶颈通常是路径数量。
-- 用 `smoothstep` 把曲线距离变成抗锯齿填色，拆出线稿、填充、winding、bbox 命中四个 debug 视图。
-- 用 4 个音符构造最小 `kMusic`，练习 delta time、sustain、MIDI note 和力度扰动解码；先验证乐谱流式读取，再扩展曲子。
-- 单独实现 `piano` 的谐波、非谐性、detune 和 hammer transient，并分别开关；理解音色不是单个正弦，而是一组随时间衰减的谐波。
-- 把图像路径系统和声音乐谱系统画成两张流程图：Image pass 负责矢量重绘，Sound pass 负责程序钢琴，两者都是内嵌数据驱动。
-- 做一个原创图标 + 原创短旋律的安全改写练习，保留机制但替换 fan-art 图像和电影歌曲语境。
-- 文档中标注 rights-sensitive：具体图像、旋律和乐谱不应复用；学习目标是 path 编码、winding fill、乐谱解码和程序钢琴模型。
-- 增加 path 数据解码面板。选中一条 path 时显示原始 int、颜色、Bezier 数量、bbox、解码控制点和 winding 贡献，帮助理解 SVG-like 数据如何进入 shader。
-- 做 Bezier 细分误差测试。比较 4、8、10、20 段细分下的曲线距离、边缘 AA 和性能，说明完整插画成本来自大量路径与分段。
-- 做 Sound pass 最小谱例。用 4 个原创音符展示 delta time、sustain、note、velocity 解码，再逐项打开谐波、detune、hammer transient 和非谐性。
-- 做图像/音频权利替换清单。列出需要替换的 fan-art 图形、旋律、乐谱和文本标注，再列保留的机制：path encoding、winding fill、score decoding、piano synthesis。
-- 前端学习页建议分成 “Vector Image / Sound Synthesis / Rights Notes” 三页签，默认展示机制图和原创最小示例，再链接完整条目的来源说明。
+声音的“钢琴感”由四层近似叠成：stretch tuning 调整键间关系，刚弦非谐性拉开高次泛音，敲弦位置与频率阻尼塑造频谱包络，两/三根轻微失谐弦和hammer瞬态产生宽度与起音。它没有外部音频，也没有逐段 pattern API；演奏力度、和声、节奏和段落都藏在事件表。画面则靠 path 顺序建立扁平色块，bbox 降低完整插画的求距成本，距离场覆盖率只处理边缘，轻微40秒缩放让静态矢量图保持呼吸感。
 
-### 学习拆解与前端展示补充
-
-- 推荐学习定位：放在“内嵌数据驱动的视听 shader”终案例。它不适合作为零基础音频或 2D path 入门第一篇，而适合在 Bezier SDF、winding fill、Sound pass 和乐谱编码都有基础后阅读。
-- 前端分层建议：拆成 Vector Image、Sound Synthesis、Rights Notes 三个页签。Vector Image 展示 path data、bbox、Bezier 细分、winding、AA；Sound Synthesis 展示 score decoding、piano harmonics、detune、hammer transient；Rights Notes 标注 fan-art 与歌曲语境。
-- 关键运行展示：提供原创小 path 与 4 音符最小谱例作为安全可复刻版本，再链接完整作品。完整作品预览应显示 sound pass 播放状态，并允许单独静音查看矢量图渲染。
-- 参数实验建议：视觉侧调 Bezier 细分段数、bbox 剔除、AA 宽度、path 数量；音频侧调谐波数量、非谐性、detune、hammer kick、sustain。重点记录边缘质量、性能、音色明亮度和失真。
-- 前端展示建议：索引中保留 rights-sensitive 标签，避免作为可复用素材推荐；同类案例应分两路连接到 SVG/vector shader 和 procedural music/sound shader，AI 改写建议应要求替换原创图像与原创旋律。
+删除第三根弦分支后，高于MIDI 53的音符会变薄、居中能量减少，但乐谱与基频不变；把非谐性系数 `B` 替换为0会让泛音回到整数倍，更像规则振荡器。视觉中关闭 bbox 判断不会改变正确图像，却会让每像素遍历更多Bezier；把10个采样点替换为4个会显著降成本，但高曲率轮廓出现折线误差。具体图像和旋律属于 rights-sensitive 内容，机制练习应替换为原创 path 与原创短谱。
 
 ## 其他信息
 
