@@ -23,27 +23,123 @@ deep_status: reviewed_visual_and_code_multiscale_mip_fluid_quality_audited
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-这是一个以 mipmap 尺度空间近似流体动力学的多 pass shader。作者在 Image 注释里直接说明：Buffer B 计算 multiscale turbulence 和 curl，Buffer C 做 multiscale vorticity confinement，Buffer D 做 multiscale Poisson solver，Buffer A 做 subsampled advection 和 velocity update，Image 用 pressure/height 做 bump lighting。
+```text
+引用 公共逻辑::反馈状态生命周期
+引用 公共逻辑::反馈场反向回采样与平流
+引用 公共逻辑::当前帧派生场与下一帧主求解闭环
 
-Common 是参数中心。`TURBULENCE_SCALES=11`、`VORTICITY_SCALES=11`、`POISSON_SCALES=11` 表示三个子系统都读取 11 个 mip 层级。`ADVECTION_STEPS=3`、`ADVECTION_SCALE=40` 控制平流步长；`VELOCITY_CONFINEMENT`、`VELOCITY_LAPLACIAN`、`DIVERGENCE_MINIMIZATION`、`DAMPING` 控制速度更新；`PUMP_SCALE` 和鼠标参数提供外力。这里的核心思路是把大范围采样交给 mipmap，而不是在每个 pass 里做巨大的随机核。
+函数 f多尺度湍流与旋度(当前A的mip链):
+    对 11 个LOD尺度:
+        [1] 在步长2^LOD的3×3邻域读取9个速度样本
+        累加各向异性二阶核得到湍流xy
+        累加一阶核得到curl
+    返回 B=(湍流xy,0,curl)
 
-Buffer B 从 Buffer A 的速度场读取多级 mip。每个尺度 `degree` 对应 `mip = degree` 和 `stride = 2^degree`，用 3x3 stencil 采样该 mip 的 xy 速度。它用一组矩阵核计算 turbulence 向量和 curl 标量，再按权重函数累加。由于 mip 层已经是降采样的低频信息，单个 3x3 stencil 实际代表了更大尺度的流场结构。
+函数 f多尺度涡量约束(当前B的mip链):
+    对 11 个LOD尺度:
+        [2] 读取9个|curl|样本和中心curl
+        计算|curl|梯度方向并乘有符号curl
+    返回 C.xy
 
-Buffer C 读取 Buffer B 的 curl。它对 `abs(curl)` 做梯度，得到涡量强度变化方向，再把方向向量乘以 curl，生成 vorticity confinement force。这个力的作用是给涡旋边缘补能，防止数值扩散把旋涡完全抹平。它同样跨 11 个 mip 级别累加，因此既能增强小涡边界，也能影响大尺度卷动。
+函数 f多尺度压力代理(当前A的mip链, 上一帧D的mip链):
+    对 11 个LOD尺度:
+        [3] 读取9个速度样本与9个旧压力样本
+        累加速度散度核与压力高斯核
+    返回 D=两项之和
 
-Buffer D 做压力/Poisson 近似。它读取 confinement/vorticity 相关量和自身上一帧压力，用多尺度 stencil 得到一个 pressure-like 标量。源码注释说它收敛很快但不是精确解；用于 divergence minimization 时只需要梯度，所以不追求严格 Poisson 收敛。`diff` / pressure gradient 后续在 Buffer A 中参与修正速度。
+函数 f推进速度场(上一帧A, 上一帧B/C/D):
+    初始化偏移、速度增量和三次平流累计
+    固定循环3个子步:
+        读取湍流B、约束C、速度A
+        [4] 按子步比例重算来源偏移
+        在偏移前方读取D的9点梯度和A的9点Laplacian
+        累加来源A与速度修正
+    平均三次累计
+    [5] 加入四边交替pump或中心pump，并与旧状态按UPDATE_SMOOTHING混合
+    如果 鼠标按下: 按拖动方向注入局部速度
+    如果 首帧: 写1e-6随机扰动
+    返回 A=(新速度xy, 最终偏移zw)
 
-Buffer A 是主状态更新。它从 turbulence、confinement、pressure、velocity 四个输入取值，在 `RECALCULATE_OFFSET` 模式下做 3 个 advection substeps。每个 substep 重新计算 offset：
+函数 f每帧():
+    当前A = f推进速度场(上一帧A/B/C/D)
+    当前B = f多尺度湍流与旋度(当前A)
+    当前C = f多尺度涡量约束(当前B)
+    当前D = f多尺度压力代理(当前A, 上一帧D)
+    [6] 硬件为A/B/C/D生成mip链，供下一帧与后续Pass的textureLod读取
+    [7] Image跨10个LOD重建D的高度梯度与遮蔽，再叠GGX高光和速度配色
+```
 
-`offset = -ADVECTION_SCALE * (ADVECTION_VELOCITY * vel + ADVECTION_TURBULENCE * turb - ADVECTION_CONFINEMENT * confine + ADVECTION_DIVERGENCE * div)`
+### 逻辑梳理
 
-然后它采样 advected velocity，累加 `delta_v`：速度 Laplacian 提供扩散，confinement 增强涡旋，pressure gradient / divergence minimization 降低散度，damping 抑制爆炸。最后再加 pump 或鼠标力，把新的速度和 advection offset 写回 Buffer A 的 RGBA。
+1. A 保存速度 xy 与最终平流偏移 zw；B 保存多尺度湍流 xy 和 curl w；C 保存涡量约束 xy；D 保存多尺度散度/压力代理标量。
+2. A 最先执行，读取的 A/B/C/D 都是上一帧；B/C 随后读取当前 A、当前 B，D 读取当前 A 与上一帧自身。
+3. B/C/D 各在 11 个 LOD 上以 2^LOD 步长采样 3×3 邻域，把全分辨率到粗尺度的信息压回每个像素。
+4. A 开启 RECALCULATE_OFFSET，固定做 3 个回采样子步；每步重算来源偏移、D 梯度和 A Laplacian，再平均状态与速度增量。
+5. 四个边缘 pump 交替注入水平/垂直速度；鼠标按下时按“按下起点减当前位置”的方向注入局部速度。
+6. 所有模拟地址使用 fract，边界周期回卷；首帧给每个 Buffer 写 1e-6 随机扰动，没有后续重置键。
+7. Image 把 D 当高度/遮蔽场，默认又以 A.xy 着色，因此最终液面同时显示速度颜色、压力起伏和 GGX 高光。
 
-Image pass 把 simulation 变成可看的液面。它从 pressure/height 场的 mipmap 读梯度 `diff(uv, mip)`，跨多个 mip 累积一个更平滑的法线梯度，并用 mip 差分做 cheap occlusion。`BUMP=3200` 把很小的压力梯度放大成强烈凹凸，GGX 高光让表面像凝胶/水膜。默认 `VIEW_VELOCITY` 开启，diffuse 颜色来自速度场 xy，最终叠加 spec 和 occlusion。
+### 关键算法
 
-### 教学拆解
+**1. 11尺度湍流与curl。** Buffer B 每尺度 textureLod 读取 9 个当前 A.xy 样本，步长与 LOD 同为 2^i，共 99 次。矩阵核分别近似二阶湍流项和一阶 curl；权重 TURB=1、CURL=1/(i+1)。源码只把 curl_wc 初始化为0，turb_wc 未初始化却参与累加和除法，严格 GLSL 下湍流结果未定义，不能假定局部变量自动为零。
+
+**2. 多尺度涡量约束。** Buffer C 每尺度读取 9 个 |B.w| 邻居，再额外读取中心有符号 curl，共 10 次、11尺度合计110次。|curl|梯度归一化后乘 curl，PREMULTIPLY_CURL 令每尺度先相乘再平均；零梯度由 normz 返回零，避免 normalize(0)。
+
+**3. 压力代理而非精确Poisson解。** Buffer D 每尺度读取当前 A.xy 的9邻域和上一帧 D.x 的9邻域，共198次，累加速度散度核与旧压力高斯项。USE_PRESSURE_ADVECTION 未定义，后面的压力平流和 laplacian_poisson 不执行；输出是快速多尺度递推近似，没有迭代到残差阈值或精确边界解。
+
+**4. 三子步回采样与速度修正。** A 每步读取 B、C、A 各1次，D梯度9次、A Laplacian9次、来源A再1次，共21次；3步63次，加初始 A 一次约64次采样。偏移为 -40*(-0.05*vel+turb-0.6*confine)，每步按 (i+1)/3 缩放后更新；公共回采样方向见[反馈场反向回采样与平流](../公共逻辑/反馈场反向回采样与平流.md)。
+
+**5. pump、鼠标与状态写回。** 默认四边 pump 以周期0.2交替向内注入，PUMP_SCALE=0.001；A 最终写 mix(adv+(delta_v+pump),init,0)，即 UPDATE_SMOOTHING=0 时完全采用新值。鼠标半径0.001，注入方向 normz(mouse.zw-mouse.xy)；首帧随机覆盖所有更新。生命周期见[反馈状态生命周期](../公共逻辑/反馈状态生命周期.md)，而 A 读取旧 B/C/D、当前 B/C/D 再从新 A 重建的关系接入[当前帧派生场与下一帧主求解闭环](../公共逻辑/当前帧派生场与下一帧主求解闭环.md)。
+
+**6. mip链是算法输入。** B/C/D 明确使用 textureLod，LOD与采样步长同时增大；这不是只为显示生成 mipmap。非2次幂纹理、各向异性下采样和硬件 mip 过滤都会改变多尺度算子，且每个 Pass 是否能读取当前上游新生成的完整 mip 链取决于宿主实现。
+
+**7. 十尺度高度着色。** Image 先读 D.w 一次，循环10层每层用9次梯度采样和1次遮蔽采样，默认再读 A.xy 一次，约102次。dxy 经多尺度平均后进入法线与 GGX，D 的粗层差用于遮蔽。源码的 occ 未初始化就累加，严格 GLSL 下最终明暗未定义，是与 Buffer B 相同的局部变量初始化缺陷。
+
+### 难点效果怎样形成
+
+- **大小涡同屏：** B/C/D 在11个mip尺度累积微分量。把尺度数改为1后模拟仍能动，但只剩局部卷曲，大范围回流与层级遮蔽消失。
+- **涡核不被数值耗散抹平：** C 的约束沿 |curl| 梯度推回有符号涡量。删除 VELOCITY_CONFINEMENT 项后平流与pump仍在，细小旋涡更快被九点算子磨平。
+- **稳定的长距离搬运：** 三子步重算 offset，避免一次跨40倍尺度直接取样。改成单步后成本下降，但大位移更容易跨过结构、产生折叠和闪烁。
+- **液体起伏与高光：** 将 Image 替换为直接显示 A.xy 会保留速度色场，却失去 D 多尺度高度、遮蔽和 GGX 表面；将 D 替换为零则法线变平。
+
+## 其他信息
+
+### 可复用技巧
+
+- `textureLod` + mipmap 可以把同一局部 kernel 扩展成多尺度分析。
+- turbulence/curl/confinement/pressure 分 pass 计算，便于调参和调试。
+- vorticity confinement 是恢复涡旋锐度的常用视觉流体技巧。
+- 近似 pressure gradient 足以改善视觉稳定性，不一定要完整迭代 Poisson。
+- 大 advection scale 应拆成 substeps，必要时每步重算 offset。
+- 渲染液体时可把 pressure 当 height，用多 mip 梯度做 bump 和 occlusion。
+
+### 局限
+
+- 强依赖 buffer mipmap 生成和 `textureLod`，本地 renderer 兼容性要求高。
+- 它是实验性视觉流体，不是严格 Navier-Stokes 求解器。
+- mipmap 会引入插值、各向异性和 NPOT 纹理问题，源码注释也列为主要缺点。
+- 参数很多，`ADVECTION_SCALE`、confinement、pressure 和 pump 稍有不当就会爆炸或糊掉。
+
+### 二次复查记录
+
+- 复查日期：2026-07-07
+- 入库理由：mipmap scale-space 流体主线样本；本地灰屏但源码和作者注释完整。
+- Pass / 状态结构：Buffer B 计算 turbulence/curl；Buffer C 计算 vorticity confinement；Buffer D 近似 Poisson pressure；Buffer A 执行 advection/velocity update；Image 做 bump/spec/occlusion。
+- 资源判断：无外部模型、贴图或音频；核心依赖是多 buffer feedback 和 mipmap。
+- 预览边界：需要正确生成 buffer mipmap、运行多帧 pump，并保持通道过滤/尺寸一致。
+- 教学定位：放入“多尺度流体 / mipmap 尺度空间 / vorticity confinement / 近似压力投影 / 液体材质化”章节。
+
+### 质量审计记录
+
+这篇应作为“系统/流体模拟”的高级样本，而不是液体材质或普通 feedback shader。当前本地灰屏不是内容不可用，而是预览链路没有正确满足多 buffer、mipmap、`textureLod`、多帧 pump 和通道过滤顺序；分类和教学应以源码结构与作者注释为准。
+
+学习价值在于把 mipmap 当作尺度空间：Buffer B 跨 `TURBULENCE_SCALES` 估计 turbulence/curl，Buffer C 跨 `VORTICITY_SCALES` 做 vorticity confinement，Buffer D 跨 `POISSON_SCALES` 做近似 pressure/Poisson，Buffer A 再用 `ADVECTION_STEPS` 和 pump/mouse 更新速度场。Image 只是把 pressure/height 与 velocity 渲染成凝胶液面。
+
+授权要拆开标注：主 shader 注释为 CC BY-NC-SA，Common 中包含 MIT 工具片段和引用来源。手册中应明确它是实验性视觉流体，不是严格 Navier-Stokes 求解器；它适合讲多尺度近似、涡量补偿、压力梯度和材质化解释，不适合当入门流体第一课。
+
+### 教学拆解（旧稿保留）
 
 ### 1. 为什么用 mipmap 做流体尺度空间
 
@@ -95,38 +191,3 @@ Buffer B 不直接更新速度，而是分析速度场。turbulence 向量来自
 - 第五阶段拆 Buffer A 更新。把多步 advection、velocity update、mouse/pump 注入和边界处理分别开关，观察哪一项最影响稳定性。
 - 第六阶段材质化显示。用 pressure/height 场做 bump normal、occlusion 和 GGX 高光，把“模拟可视化”和“液体表面渲染”拆成两个独立练习。
 - 第七阶段写运行边界。它依赖 mipmap、`textureLod`、多帧反馈和通道过滤顺序，是实验性视觉流体，不是入门 Navier-Stokes 求解器。
-
-## 其他信息
-
-### 可复用技巧
-
-- `textureLod` + mipmap 可以把同一局部 kernel 扩展成多尺度分析。
-- turbulence/curl/confinement/pressure 分 pass 计算，便于调参和调试。
-- vorticity confinement 是恢复涡旋锐度的常用视觉流体技巧。
-- 近似 pressure gradient 足以改善视觉稳定性，不一定要完整迭代 Poisson。
-- 大 advection scale 应拆成 substeps，必要时每步重算 offset。
-- 渲染液体时可把 pressure 当 height，用多 mip 梯度做 bump 和 occlusion。
-
-### 局限
-
-- 强依赖 buffer mipmap 生成和 `textureLod`，本地 renderer 兼容性要求高。
-- 它是实验性视觉流体，不是严格 Navier-Stokes 求解器。
-- mipmap 会引入插值、各向异性和 NPOT 纹理问题，源码注释也列为主要缺点。
-- 参数很多，`ADVECTION_SCALE`、confinement、pressure 和 pump 稍有不当就会爆炸或糊掉。
-
-### 二次复查记录
-
-- 复查日期：2026-07-07
-- 入库理由：mipmap scale-space 流体主线样本；本地灰屏但源码和作者注释完整。
-- Pass / 状态结构：Buffer B 计算 turbulence/curl；Buffer C 计算 vorticity confinement；Buffer D 近似 Poisson pressure；Buffer A 执行 advection/velocity update；Image 做 bump/spec/occlusion。
-- 资源判断：无外部模型、贴图或音频；核心依赖是多 buffer feedback 和 mipmap。
-- 预览边界：需要正确生成 buffer mipmap、运行多帧 pump，并保持通道过滤/尺寸一致。
-- 教学定位：放入“多尺度流体 / mipmap 尺度空间 / vorticity confinement / 近似压力投影 / 液体材质化”章节。
-
-### 质量审计记录
-
-这篇应作为“系统/流体模拟”的高级样本，而不是液体材质或普通 feedback shader。当前本地灰屏不是内容不可用，而是预览链路没有正确满足多 buffer、mipmap、`textureLod`、多帧 pump 和通道过滤顺序；分类和教学应以源码结构与作者注释为准。
-
-学习价值在于把 mipmap 当作尺度空间：Buffer B 跨 `TURBULENCE_SCALES` 估计 turbulence/curl，Buffer C 跨 `VORTICITY_SCALES` 做 vorticity confinement，Buffer D 跨 `POISSON_SCALES` 做近似 pressure/Poisson，Buffer A 再用 `ADVECTION_STEPS` 和 pump/mouse 更新速度场。Image 只是把 pressure/height 与 velocity 渲染成凝胶液面。
-
-授权要拆开标注：主 shader 注释为 CC BY-NC-SA，Common 中包含 MIT 工具片段和引用来源。手册中应明确它是实验性视觉流体，不是严格 Navier-Stokes 求解器；它适合讲多尺度近似、涡量补偿、压力梯度和材质化解释，不适合当入门流体第一课。

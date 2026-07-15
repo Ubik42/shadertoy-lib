@@ -27,81 +27,72 @@ Biological Particles 是一个多缓冲生物粒子/化学扩散模拟：画面�
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-代码结构为四个 feedback buffer + Image，复杂度为 high。代码行数很短，但 pass 之间互相读取上一帧状态，实际行为来自迭代反馈。
+```text
+引用 公共逻辑::反馈状态生命周期
 
-主要技术归类为：multi-buffer simulation、fluid velocity field、particle nearest-site propagation、trail cloning、multi-channel hormone diffusion、two-pass Gaussian blur、reaction/competition visual、mouse reset/seed、no external media。
+函数 f更新流场(上一帧A, 上一帧B, 上一帧D, 像素, 时间):
+    [1] 从 像素 - 上一帧速度 回溯读取中心及四邻域 A
+    用速度散度与旋度式耦合更新 A 的 xyzw
+    读取上一帧 D 的四邻域，计算四种 hormone 梯度
+    从上一帧 B 取得本像素最近粒子的物种标识并生成四维签名
+    按签名加权 hormone 梯度，把力加入速度 xy
+    周期性注入局部旋转扰动，边界与首帧清零 xyw
+    返回 新流场A
 
-- GLSL 行数：149
-- GLSL 字节数：4227
-- 主要函数名：`T`, `hash`, `mainImage`, `swap`
+函数 f传播最近粒子(当前A, 上一帧B, 像素, 鼠标):
+    [2] 在中心及八邻域 B 中选择离当前像素最近的粒子记录
+    位置 += f采样当前流速(像素与粒子位置之间的 0.7 插值点)
+    如果 首帧 或 鼠标圆内:
+        位置 = 当前像素
+        物种标识 = f由像素日期生成标识()
+    返回 (粒子位置, 0, 物种标识)
 
-- bufferReads: 0
-- textureSamples: 6
-- loops: 2
-- noiseMentions: 7
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 1
+函数 f扩散四种激素(当前B, 当前C, 上一帧D, 像素):
+    [3] 当前C = 水平方向从 -12 到 12:
+        累加 f粒子签名(B) * 四组不同宽度Gaussian权重
+    当前D = 0.5 * 上一帧D
+    当前D += 垂直方向从 -12 到 12:
+        累加 当前C * 四组不同宽度Gaussian权重
+    首帧把 D 清零
+    返回 (当前C, 当前D)
 
-Pass 结构如下：
+函数 f反馈闭环并显示():
+    [4] 当前A = f更新流场(上一帧A, 上一帧B, 上一帧D)
+    当前B = f传播最近粒子(当前A, 上一帧B)
+    当前C, 当前D = f扩散四种激素(当前B, 当前C, 上一帧D)
+    每个像素读取当前B的物种签名，并按离粒子中心距离着色
+    返回 最终群落颜色
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png<br>3:buffer /media/previz/buffer03.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png<br>3:buffer /media/previz/buffer03.png | 0:4dXGR8 |
-| Buffer B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png<br>3:buffer /media/previz/buffer03.png | 0:XsXGR8 |
-| Buffer C | buffer | `buffer_c.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png<br>3:buffer /media/previz/buffer03.png | 0:4sXGR8 |
-| Buffer D | buffer | `buffer_d.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png<br>3:buffer /media/previz/buffer03.png | 0:XdfGR8 |
-| Common | common | `common.glsl` | - | - |
+### 逻辑梳理
 
-核心链路：
+1. Buffer A 是四分量流场反馈。它先用自身 xy 作为像素单位回溯位移，再从中心和四邻域更新速度、散度/压力样量与旋度样量。
+2. A 同时读取 B 上一帧的粒子标识和 D 上一帧的四种激素场；物种签名决定四个浓度梯度对该粒子的吸引或排斥方向。
+3. Buffer B 在上一帧 B 的 3x3 邻域执行最近记录传播，再由当前 A 推进位置。因为每个目标像素都复制最近记录，移动粒子会留下克隆轨迹，而不是守恒的固定粒子集合。
+4. 鼠标圆和首帧会把 B 重置为“每像素一个原位粒子”，并以像素、分辨率和日期生成连续物种标识；这既是播种也是局部重置。
+5. Buffer C 对当前 B 做 25 抽样水平 Gaussian，Buffer D 对当前 C 做 25 抽样垂直 Gaussian，并保留 50% 上一帧 D，得到四个半径和寿命不同的激素场。
+6. Image 只读取当前 B：以粒子中心两像素范围的 smoothstep 作遮罩，以物种标识的四维 hash 作颜色。A、C、D 没有直接显示。
 
-- `Common` 定义 `A/B/C/D(U)` 读取四张 buffer，`hash(b.w)` 把粒子 id 转成四通道 hormone signature。
-- Buffer A 是流体/速度场。`T(U)` 读取被自身速度回溯的位置，随后用邻域差分更新速度/压力/旋度，并根据 Buffer D 的 hormone 梯度给粒子施加吸引或排斥。
-- Buffer B 做空间排序/最近粒子传播。`swap` 比较 8 邻域中哪个粒子位置离当前像素更近，保留最近粒子；随后 `Q.xy += A(mix(U,Q.xy,0.7)).xy` 让粒子随流场移动并留下克隆轨迹。
-- Buffer C 是横向 blur：遍历 `[-I, I]`，把附近粒子的 `hash(b.w)` 按多尺度高斯权重累加成 hormone 场第一阶段。
-- Buffer D 是纵向 blur：继续对 C 做纵向扩散，并叠加上一帧 `0.5*D(U)`，形成带记忆的四通道 hormone 场。
-- Image pass 读取 Buffer B 的最近粒子和 hash 颜色，用粒子到当前像素的距离 `smoothstep(2.,0.,length(b.xy-U))` 显色；调试时也可直接显示 `abs(D(U))`。
-- 鼠标按下或首帧会把 Buffer B 重置为每个像素一个初始粒子，并用日期/坐标生成 id。
+### 关键算法
 
-### 教学拆解建议
+**1. 半拉格朗日式流场回溯与激素力。** `T(U)=A(U-A(U).xy)` 每次调用读取 A 两次，主函数对中心和四邻域调用 5 次，即仅这一步就有 10 次 A 采样。随后四次 D 邻域采样形成每种激素的中心差分梯度，B 的 `w` 经 `hash` 变成 [-1,1] 四维签名，加权梯度只在像素靠近该粒子位置时作用于速度。它是视觉动力系统，不是带压力投影和时间步长控制的严格不可压 Navier-Stokes。
 
-- 本地 viewer 应确认四个 buffer 都按上一帧读取并正确 ping-pong。
-- 可为 AI 索引补充关键词：reaction-diffusion-like、Voronoi particles、hormone diffusion、natural selection。
-- 适合录制短视频/帧序列，因为静态图无法展示模拟核心。
+**2. 3x3 最近点传播与克隆。** `buffer_b.glsl` 读取中心加八邻域共 9 次上一帧 B，选使 `|U-particle.xy|` 最小的记录，再在 `mix(U,Q.xy,0.7)` 处采样一次当前 A 推进位置。该更新没有唯一粒子 ID、占用冲突或质量守恒：同一记录可被多个像素同时选中，正是注释所说的 trail of clones。纹理 sampler 为 linear+clamp，虽然偏移大多是整数，速度采样位置可能插值；边缘则夹取。
 
-### 学习拆解与改写
+**3. 25x25 可分离多尺度 Gaussian 与时间残留。** C 固定循环 25 次，每次读 B、计算一次物种 hash，并用 `M*exp(-i²*O)` 同时累加四个尺度；D 再固定循环 25 次读当前 C，并额外读取一次上一帧 D。四通道尺度 `S=(2,4,6,8)`、振幅 `M=0.1*(4,3,2,1)`，所以扩散越宽初始权重越低。D 的 `0.5*D(U)` 让场跨帧指数残留。它不是归一化卷积，幅值同时受粒子密度、权重总和与历史累积影响。
 
-主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM。难度 5，定位：参考样本。
+**4. 按 Pass 顺序闭合的反馈生态。** 本例接入[反馈状态生命周期](../公共逻辑/反馈状态生命周期.md)：A 只能看到上一帧 B/D；B 看到当前 A；C 看到当前 B；D 看到当前 C 和上一帧自身。输出 D 要到下一帧 A 才成为力，因此完整感知-运动闭环至少有一帧延迟。这里没有“收敛后停止”，每帧固定推进一次；仅首帧、边界、鼠标和周期扰动改变生命周期。
 
-学习说明：
+### 难点效果怎样形成
 
-Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 simulation，而不是普通粒子特效。
-
-学习要点：
-- 多 buffer 不一定需要长代码；只要每个 pass 保存清晰状态，就能形成复杂迭代系统。
-- 用最近站点传播维护粒子归属区域，能自然得到 Voronoi-like 的细胞边界。
-- 将粒子 id hash 成四通道 signature，再让扩散场反向影响速度，是模拟“个体差异/群落竞争”的简洁办法。
-- 横向/纵向两 pass Gaussian blur 比单 pass 大核 blur 更适合 Shadertoy 反馈模拟。
-
-练习方向：
-- 画出 A/B/C/D 四个 buffer 的状态闭环：速度场、最近粒子/归属、横向 hormone blur、纵向带记忆 hormone 场；先按数据流理解系统，再读压缩代码。
-- 用最近站点传播维护粒子归属区域，先显示 Voronoi-like cell 边界，再让粒子随速度场移动并留下 clone trail；把“最近粒子 id”和“距离边界”分成两张调试图。
-- 把粒子 id hash 成四通道 signature，分别显示四个 hormone 通道，观察个体差异如何被扩散场保存；这一步能解释为什么群落看起来有不同颜色和竞争边界。
-- 用横向/纵向两 pass Gaussian blur 扩散 hormone，再让扩散场梯度反过来推动 Buffer A 速度场；分别关闭横向 blur、纵向 blur、记忆累积和反馈力，观察闭环缺哪一环会退化。
-- 做一个鼠标重置/重新播种按钮，并录制短帧序列，因为单张图无法展示吞并、扩散和群落竞争过程；教学页至少需要初始、扩散中、稳定/竞争后三个阶段。
-- 检查 pass 顺序、ping-pong、精度和初始化帧：这类 shader 的行为高度依赖状态缓冲，如果前端只截第一帧或缓冲格式不对，会误判为算法失败。
-- 把它和普通彩色 Voronoi、粒子 sprite、反应扩散各做一条对照：本例的核心是多 buffer feedback 闭环，不是静态图案或真实生物学模型。
-- 文档中标注它是高级 feedback simulation 参考样本；学习目标是状态设计和 pass 依赖，而不是逐行模仿压缩实现。
-
-- 增加四缓冲状态闭环图。显示 Buffer A velocity、Buffer B nearest particle/site、Buffer C horizontal hormone blur、Buffer D vertical/memory hormone field 和 Image 显示层的读写依赖。
-- 做粒子归属传播 inspector。显示最近粒子 id、粒子位置、到当前像素距离、Voronoi-like 边界、clone trail 和鼠标重置/重新播种结果。
-- 建 hormone signature 面板。把粒子 id hash 成四通道 signature，分别显示四个 hormone 通道、横向 blur、纵向 blur、上一帧记忆和梯度反馈力。
-- 做闭环消融实验。分别关闭速度 advection、nearest-site propagation、横向/纵向 blur、记忆累积和 hormone feedback，展示系统如何退化为静态 Voronoi、普通粒子或噪声场。
-- 前端展示建议：提供 A/B/C/D buffer state tabs、particle-site propagation view、hormone-channel heatmaps、feedback-ablation timeline、reset-seed control、frame-sequence preview 和“高级反馈模拟非真实生物模型”提示。
+- **不规则细胞边界**来自最近粒子传播，不是 Voronoi 着色函数。删掉八次 `swap` 后，每格只保留自己的旧记录，群落不会竞争占据邻域。
+- **群落会自组织而非单纯随流漂移**来自 D 梯度按物种签名反馈到 A。把 `Q.xy += v*...` 删掉后，粒子仍受流场和平周期扰动搬运，但不同物种不再因激素产生选择性吸引/排斥。
+- **四种作用距离**来自 `S=(2,4,6,8)` 的可分离模糊。把四个 S 全设为同值后，颜色仍有四通道签名，但所有激素拥有相同空间尺度，竞争边界明显更单一。
+- **拖尾和扩张**来自 B 的多对一复制。若改成每个记录只能写入一个目标格，需要冲突解决和守恒搬运，画面会变成稀疏移动粒子，不再快速长出连续区域。
+- **激素记忆**来自 D 混入 0.5 上一帧。删掉该项后空间模糊仍存在，但力场只反映当前粒子分布，边界响应更短促、历史滞后减弱。
+- **最终颜色只是读出层**。把 Image 改为 `abs(D(U))` 可直接看到激素云，却会失去粒子中心和物种边界；模拟本身仍照常运行。
 
 ## 其他信息
 

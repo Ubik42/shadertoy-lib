@@ -29,64 +29,85 @@ deep_status: reviewed_visual_and_code_sph_water_box_refraction
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-代码结构是高复杂度 multi-buffer 3D 粒子流体：Common 定义粒子数据结构和 SPH 核函数，三个 buffer 负责粒子迁移、密度计算、受力积分，Image pass 再把粒子密度追踪成透明水体。
+```text
+引用 公共逻辑::反馈状态生命周期
+引用 公共逻辑::多维状态纹理的线性化与分段寻址
+引用 公共逻辑::二维纹理中的三维双簇SPH粒子管线
 
-- GLSL 行数：955
-- GLSL 字节数：24260
-- 主要函数名：`AddDensity`, `ApplyForce`, `Background`, `BlendParticle`, `ClosestCluster`, `Clusterize`, `DE`, `Density`, `Gaussian`, `GaussianGrad`, `GaussianGrad2`, `InitGrid`, `IntegrateParticle`, `KernelPoly6`, `KernelPoly6Grad`, `ParticleDensity`, `ParticleGradient`, `Pressure`, `Shadow`, `SplitParticle`, `TraceCell`, `TraceCells`, `TraceDensity`, `TraceIsoSurface`, `border_grad`, `calcNormal`, `cub`, `dim2from3`, `dim3from2`, `distance2border`, `getCamera`, `getRay`, `hash21`, `hash23`, `hsv2rgb`, `iBox`, `iSphere`, `isKeyPressed`, `mainImage`, `maxv`, `minv`, `packParticles`, `pixel`, `sdBox`, `sqr`, `trilinear`, `udir`, `unpackMassPos`
+函数 f映射三维体素到二维纹素(三维格坐标, 输出分辨率):
+    [1] 由分辨率计算切片网格 SCALE 与三维尺寸 size3d
+    以 z 选择二维切片图块，以 xy 选择图块内纹素
+    返回 二维整数纹素
 
-- bufferReads: 1
-- textureSamples: 1
-- loops: 5
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 2
-- lightingMentions: 19
-- derivativeMentions: 0
+函数 f迁移聚类粒子(上一帧粒子状态):
+    [2] 对目标体素周围 3x3x3 体素:
+        解包每格最多两个粒子的质量、格内位置和速度
+        位置 += 速度
+        如果粒子落入目标体素: 按质量差或最近中心聚合到两个簇之一
+    如果只剩一个非空簇: f沿伪随机方向拆成两个簇()
+    返回 f压缩两个粒子簇()
 
-Pass 结构如下：
+函数 f计算密度(当前迁移状态):
+    [3] 对目标格及其 5x5x5 邻域的每个粒子:
+        用 Gaussian 核累加两个本地粒子的 SPH 密度
+        用半径 1 的 Gaussian 核累加体素中心密度
+    返回 (粒子0密度, 粒子1密度, 体素中心密度, 0)
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 3:cubemap /media/a/94284d43be78f00eb6b298e6d78656a1b34e2b91b34940d02f1ca8b22310e8a0.png<br>0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:4dfGRr |
-| Common | common | `common.glsl` | - | - |
-| Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer02.png | 0:4dXGR8 |
-| Buffer B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png | 0:XsXGR8 |
-| Buffer C | buffer | `buffer_c.glsl` | 3:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:4sXGR8 |
+函数 f积分受力(当前粒子, 当前密度, 键盘, 时间):
+    [4] 对 5x5x5 邻域的粒子对累加压力、黏性、表面张力和 spike 力
+    加入摆动重力与指数盒边界排斥
+    速度 += 合力，并把速度长度限制到 1
+    前 10 帧重建左侧水块；按键可发射、删除或旋转粒子
+    返回 f压缩新状态供下一帧 Buffer A 读取()
 
-### 学习拆解与改写
+函数 f寻找水体表面(射线, 当前粒子, 当前密度):
+    [5] 与整个体素盒求交
+    从入盒点开始最多循环 200 次，每次前进 2.5:
+        如果当前中心密度足够大:
+            检查周围 3x3x3 格中最多 54 个粒子球
+        如果最近粒子球命中早于出盒点: 结束循环
+        如果越过出盒点: 结束循环
+    返回 最近命中或未命中
 
-主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、体素、网格遍历与离散空间、水体与海面、反射、折射、Fresnel 与玻璃/水/晶体。难度 5，定位：参考样本。
+函数 f透明水着色(命中, 射线, 密度场, 环境立方体贴图):
+    [6] 用 3x3x3 粒子核梯度和四面体密度差分混合法线
+    沿光方向最多 100 次、步长 2 积分阴影密度
+    计算环境反射、折射和沿折射方向的吸收密度
+    返回 色调映射后的透明水颜色
+```
 
-学习说明：
+### 逻辑梳理
 
-3D Water Box 是一个 3D SPH 水箱流体模拟。它最有价值的地方不是单纯画出蓝色水面，而是展示了如何在二维贴图里编码三维网格、每格压缩多个粒子、分阶段计算密度和受力，再在最终 pass 中用密度追踪、法线估计、反射折射和吸收衰减把模拟结果渲染成透明水体。
+1. Common 根据输出分辨率动态计算 `SCALE` 与 `size3d`，把 z 切片平铺到二维纹理；每个体素用一个 RGBA 纹素保存两个聚类粒子。
+2. Buffer A 最先执行，读取 Buffer C 上一帧状态。它把邻格粒子推进后重新聚类到目标格，所以这是 gather 式迁移；输出当前帧粒子状态。
+3. Buffer B 读取当前 A，在 5x5x5 邻域计算两个粒子的 SPH 密度，并额外计算体素中心密度供 Image 做空区跳过和连续场法线。
+4. Buffer C 读取当前 A/B，累加粒子对作用力、重力和边界力，更新速度后写回；下一帧 A 才会搬运这个结果。前 10 帧在这里强制重建初始水块。
+5. Image 读取当前 A/B 和 cubemap。它先做盒交，再以固定 2.5 步长扫描，密度非空时才检查周围粒子球；源码中 `TraceIsoSurface` 的 300 步等值面追踪被注释掉，没有参与命中。
+6. 命中后，粒子核梯度与体素密度梯度决定平滑法线；两条固定步长密度积分分别控制阴影和折射吸收，cubemap 提供反射/折射背景。
 
-这类 shader 适合放在教学手册的“GPU 状态模拟”和“透明液体材质”交叉章节里：前半部分学习 SPH 数据结构与状态迭代，后半部分学习体密度如何变成可见的折射表面。
+### 关键算法
 
-学习要点：
-- 用 dim3from2 / dim2from3 把 3D 体素网格铺到 2D buffer，适合 Shadertoy 里没有 3D storage texture 时保存体数据。
-- 用 packParticles / unpackParticles 在一个 texel 里编码两个粒子的局部位置、速度和质量，减少粒子状态贴图数量。
-- 用 Buffer A 做粒子搬运和聚类，Buffer B 做密度，Buffer C 做压力、黏性、表面张力、边界力和积分，把 SPH 拆成可维护的阶段。
-- 渲染时先用 iBox 限定水箱体积，再用 TraceCells / TraceDensity 查找液体密度，用 ParticleGradient 与 calcNormal 得到折射法线。
+**1. 三维网格的二维切片寻址与粒子压缩。** `dim2from3` 把 z 拆成切片图块坐标，再加 xy 图块内坐标；`dim3from2` 执行逆映射。它接入[多维状态纹理的线性化与分段寻址](../公共逻辑/多维状态纹理的线性化与分段寻址.md)，但物理存储是普通 2D Buffer，不是 cubemap。一个纹素的 RG 分别用 8 位质量和 3x8 位格内位置编码两个粒子，BA 用共享 5 位指数和每轴 9 位尾数编码两条速度；必须使用 nearest/`texelFetch`，线性过滤会破坏位模式。
 
-练习方向：
-- 第一阶段验证 3D/2D 数据布局。用 `dim3from2/dim2from3` 把 3D 体素网格铺到 2D buffer，输出 xyz 坐标渐变、slice id 和往返误差图，确认寻址一致后再写粒子状态。
-- 第二阶段实现粒子打包。用 `packParticles/unpackParticles` 在一个 texel 中编码两个粒子的局部位置、速度和质量；测试不同范围、精度和粒子数量，记录局部细节、碰撞稳定性和 buffer 数量之间的取舍。
-- 第三阶段分 pass 实现 SPH 状态。Buffer A 做粒子搬运、邻域收集和 cell 内聚类，Buffer B 计算 density，Buffer C 计算压力、黏性、表面张力、边界力并积分速度位置。每个 pass 都输出独立调试视图，不要只看最终水面。
-- 第四阶段做水箱渲染前的密度查询。Image pass 先用 `iBox` 限定水箱体积，再用 `TraceCells/TraceDensity` 查找液体密度，用 `ParticleGradient` 和 `calcNormal` 得到折射法线；分别显示密度、梯度、法线和命中深度。
-- 第五阶段加入透明水材质。叠加 cubemap 反射、折射路径、液体密度、Beer-like 衰减和水箱阴影，对比只显示粒子、只显示密度体、完整透明水三种版本，理解模拟数据如何变成可见液体。
-- 第六阶段记录运行边界：多 buffer 状态对初始化、帧顺序、分辨率和键盘控制敏感；每个 texel 压缩多个粒子限制规模。它是水箱 SPH 粒子液体教学，不是开放海面、河流或工程级流体解算器。
+**2. Gather 迁移、双簇合并与拆分。** `buffer_a.glsl` 对 27 个邻格、每格最多两个粒子执行 `pos += vel*dt`，只收集推进后落入当前格的粒子。`ClosestCluster` 优先选择质量小于另一簇 1% 的簇，否则按距离选最近簇；单簇随后由 `SplitParticle` 沿哈希方向分成两份。完整的迁移、密度与受力骨架接入[二维纹理中的三维双簇 SPH 粒子管线](../公共逻辑/二维纹理中的三维双簇SPH粒子管线.md)，其三段 Pass 再遵循[反馈状态生命周期](../公共逻辑/反馈状态生命周期.md)：C 的积分结果跨帧进入 A，A/B/C 在当前帧内依次产生迁移、密度和新速度。
 
-### 学习拆解与前端展示补充
+**3. Gaussian SPH 密度预计算。** `buffer_b.glsl` 扫描 125 个体素位置，每格解包两个候选粒子；对每个有效本地粒子累加半径 1 的 `GD`，同时对体素中心 `pV` 累加密度。最坏情况下是 250 个输入粒子，各自可能影响 p0、p1 和 pV。默认宏选择无限支撑但快速衰减的 Gaussian，注释中的 Poly6 路径没有启用；因此“proper SPH kernels”在当前版本中具体是 Gaussian 配置。
 
-- 增加 SPH-state pipeline view。按 Buffer A 粒子搬运/聚类、Buffer B density、Buffer C pressure/viscosity/surface-tension/integration、Image 水体渲染排列，显示每阶段输入输出贴图和帧反馈依赖。
-- 做 particle-pack inspector。把一个 texel 内的两个粒子拆成局部 position、velocity、mass、cell id、packing error 和聚类前后对照，说明 Shadertoy 里用 RGBA buffer 保存 3D 粒子状态的代价。
-- 建 density-to-surface debugger。分层输出 cell traversal、particle density、gradient normal、iso surface hit depth、box clipping 和水箱边界力，帮助区分“模拟粒子”和“最终连续水面”。
-- 做 transparent-water material split。分别显示 cubemap reflection、refraction ray、Beer-like attenuation、water density shadow、Fresnel mix 和背景折射偏移。
-- 前端展示建议：提供 SPH pass timeline、3D slice-to-2D layout viewer、particle packing table、density/normal/surface debug toggles、reflection-refraction split、keyboard emitter controls、simulation reset button、license/asset dependency badge 和“复杂多 pass SPH 水箱 + 透明体渲染非开放海面”提示。
+**4. 粒子对受力与有界积分。** `buffer_c.glsl` 对除中心外 124 格执行每格四次 `ApplyForce`，再补同格 p0/p1 两次，最坏 498 次粒子对调用。每次组合压力 `F_SPH`、沿速度差的黏性 `F_VISC`、表面张力和 spike 项；随后加入随时间摆动的重力、盒边界指数排斥并限速。键盘 Space 在稀疏偶数格发射粒子，Up 删除 `p0`，Left/Right 只旋转 `p0`；`p1` 不受这些三种后处理，属于明确的不对称边界。
+
+**5. 粗密度门控的粒子球求交。** `Image::mainImage` 最多走 200 个固定 2.5 单位步；`TraceCells` 先读体素中心密度，低于 `1e-3` 就跳过，否则检查 27 格、每格两个半径 `0.65*1.5` 的解析球。它不是 SDF sphere tracing，也不是已启用的密度等值面重建。步长大于单格，依赖体素中心 Gaussian 的宽支撑把邻近液体标为非空；过稀或高速粒子可能被跨过。
+
+**6. 平滑法线、体密度阴影与折射。** 命中点的 `ParticleGradient` 读取 27 格、最多 54 个粒子核梯度；`calcNormal` 做 4 次 `Density`，而每次三线性读取由两个双线性 `voxel` 组成，即最多 8 个原始纹素读取。阴影和折射各调用一次 `TraceDensity`，每条最多 100 步、每步 2 单位，并在离开 `[1,size3d-1]` 时停止。折射率固定为 1/1.33，`exp(-0.5*density*(1-waterColor))` 形成 Beer-Lambert 式吸收，cubemap 的六张本地资源只作为环境方向图使用。
+
+### 难点效果怎样形成
+
+- **流体连续感**首先来自两粒子聚类状态与 Gaussian 密度，不是最终蓝色。去掉 `SplitParticle` 后质量仍守恒，但很多格只剩单簇，表面采样会更稀、更容易出现颗粒断裂。
+- **表面能快速命中**来自“固定步进 + 中心密度门控 + 局部解析球”三层。去掉 `rho.z < 1e-3` 的门控，命中形状近似不变，但每个步点都会额外检查最多 54 个球，成本显著上升。
+- **水面看起来不是球堆**来自混合后的密度法线。把 `NORMAL_SMOOTHNESS` 从 1 改为 0，会只保留粒子核梯度，细节更贴近粒子分布；直接使用命中球法线则会显露圆球轮廓。
+- **透明厚度**来自沿折射方向再次积分密度。删掉 `TraceDensity` 并把 `liquid_color` 设为 1，仍有反射折射轮廓，但深水与薄水颜色相同，蓝色厚度感消失。
+- **箱内运动**来自摆动重力、边界排斥和键盘源。删掉边界力后，粒子位置会被 `dim2from3` 的 clamp 寻址掩盖而堆在边缘，模拟不再是封闭水箱。
 
 ## 其他信息
 

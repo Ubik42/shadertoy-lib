@@ -25,59 +25,89 @@ deep_status: reviewed_visual_and_code_global_ecology_simulation
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。
+```text
+引用 公共逻辑::反馈状态生命周期
+引用 公共逻辑::多维状态纹理的线性化与分段寻址
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；keyboard-interaction: keyboard interaction；texture-sampling: texture / media sampling。
+函数 f更新地形板块(像素, 上一帧地形, 时间, 帧号, 鼠标键盘):
+    [1] 如果 帧号 < 10 或 海洋出现前每 50 帧重建:
+        返回 (无板块, 零抬升, f五层原行星地形(), 随机流域标记)
+    读取四邻域与八邻域
+    扩散抬升并执行构造抬升、热侵蚀、汇流累计、河流侵蚀和沉积
+    按板块速度从邻格搬入状态，处理俯冲、裂谷与周期性重新播种
+    故事结束后按鼠标和 D/U 键修改高度或抬升
+    返回 (板块编号, 抬升, 地形高度, 整数汇流量 + 小数流域颜色)
 
-- GLSL 行数：1465
-- GLSL 字节数：48668
-- 主要函数名：`FBM`, `Noise`, `background`, `climate`, `craters`, `density`, `edge`, `fromlatlon`, `getPosition`, `getVelocity`, `hash11`, `hash12`, `hash13`, `hash21`, `hash22`, `hash23`, `hash31`, `hash32`, `hash33`, `hash41`, `hash42`, `hash43`, `hash44`, `in_scatter`, `mainImage`, `map`, `map_co2`, `map_flow`, `map_land`, `map_life`, `map_night`, `map_plates`, `map_rivers`, `map_sat`, `map_temp`, `marble`, `move`, `mslp`, `network`, `normpdf`, `ocean_depth`, `offset`, `optic`, `pass1`, `pass2`, `pass3`, `pass4`, `phase_mie`
+函数 f更新气候四象限(当前地形, 上一帧气候, 键盘):
+    [2] 左下 = f水平高斯模糊海平面气压与地形()
+    左上 = f垂直高斯模糊(上一帧气候.左下)
+    右下 = f季节气压与温度(上一帧气候.左上, 当前地形)
+    右上 = f气压梯度与科氏偏转风(上一帧气候.右下)
+    把键盘纹理前 256 列、3 行复制到输出 alpha
+    返回 四象限气候纹理
 
-- bufferReads: 3
-- textureSamples: 25
-- loops: 14
-- noiseMentions: 28
-- raymarchMentions: 0
-- sdfMentions: 19
-- lightingMentions: 2
-- derivativeMentions: 0
+函数 f更新水汽污染与风迹(当前地形, 当前气候, 上一帧自身, 上一帧生态):
+    [3] 前 10 帧返回零
+    在目标像素的 3x3 邻域寻找经当前风速推进后落入本像素的风迹粒子
+    回溯上一帧自身场，按海洋蒸发、辐合、气压、降水和地形抬升更新水汽
+    人类格增加 CO2，非人类格按植物生长吸收 CO2
+    返回 (风迹位置或轨迹强度, CO2, 水汽)
 
-Pass 结构如下：
+函数 f更新生态(当前地形, 当前气候, 当前水汽, 上一帧生态):
+    [4] 海洋出现前返回零
+    按板块搬运偏移读取旧生态，更新蒸发、降水补水与海洋饱和湿度
+    海洋形成期间播种植物、猎物和捕食者
+    对陆地执行广义 Lotka-Volterra 增长与四邻域扩散
+    在适宜湿热区随机产生或邻接传播人类，以负的 B 通道编码人类
+    高温削减人类；故事结束后清除人类
+    返回 (植物, 猎物, 捕食者或负人类, 土壤湿度)
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png<br>3:buffer /media/previz/buffer03.png | 0:4dfGRr |
-| Common | common | `common.glsl` | - | - |
-| Buffer A | buffer | `buffer_a.glsl` | 3:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer00.png<br>1:musicstream https://soundcloud.com/john-murphy-composer/adagio-in-d-minor-2014 | 0:4dXGR8 |
-| Buffer B | buffer | `buffer_b.glsl` | 3:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:XsXGR8 |
-| Buffer C | buffer | `buffer_c.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png<br>3:buffer /media/previz/buffer03.png | 0:4sXGR8 |
-| Buffer D | buffer | `buffer_d.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png<br>3:buffer /media/previz/buffer03.png | 0:XdfGR8 |
+函数 f生成叙事地图(当前四个状态, 时间, 键盘):
+    [5] 依时间依次混合卫星、板块、河流、温度、风场和生命图层
+    在故事后按 C/F/L/R/T 键选择专题图
+    返回 地图颜色
 
-### 学习拆解与改写
+函数 f最终显示(像素, 时间, 鼠标):
+    [6] 如果 时间 < 20: 返回 f从球体展开到平面地图()
+    如果 时间 < 103: 返回 f生成叙事地图()
+    如果 时间 < 113: 返回 f把平面地图重新包回球体()
+    如果 时间 < 250: 返回 f球体昼夜与CO2叠加()
+    如果 启用小游戏: 返回 f交互地图或球体()
+    返回 未定义颜色
+```
 
-主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：星空、星云、行星与宇宙尺度、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、云、雾、烟与体积积分。难度 5，定位：综合案例。
+### 逻辑梳理
 
-学习说明：
+1. Buffer A 以全分辨率纹理自反馈，RGBA 分别保存板块编号、抬升、原始地形高度，以及“整数汇流量 + 小数流域颜色”。它先造原行星，再持续做板块搬运、抬升、侵蚀和沉积。
+2. Buffer B 把一张纹理切成四个半宽半高象限。当前帧只读取 Buffer A 的新地形，但 `pass2/3/4` 读取的是 Buffer B 上一帧相应象限，因此水平模糊、垂直模糊、温度和风之间各有一帧流水延迟。
+3. Buffer C 自反馈 RG 风迹粒子、B 污染和 A 水汽。它读取当前帧 A/B，却只能读取上一帧自身与上一帧 D；水汽和 CO2 都通过风速回溯采样后再加源、汇与钳制。
+4. Buffer D 读取当前 A/B/C 和上一帧自身，先随板块尝试搬运生态，再更新湿度、三种群 Lotka-Volterra 方程、四邻域扩散和人类扩张。
+5. Image 读取当前帧四个 Buffer。前 113 秒把多个科学专题层按时间渐变串成平面叙事，之后转成球体、昼夜和 CO2 覆盖层。
+6. `image.glsl` 顶部实际定义了 `DISABLE_SCATTERING` 与 `DISABLE_MINIGAME`：80 次内散射乘每次两组 8 次外散射的路径未编译，250 秒后的小游戏分支也未编译，届时 `fragColor` 没有被主分支赋值。
 
-[SH18] Humanity 是一个全球尺度生态/气候叙事模拟。Buffer A 维护 plate id、uplift、height 和 flow accumulation；Buffer B 计算气压、温度和风场；Buffer C 做风驱动水汽、降水和 CO2 平流；Buffer D 做 soil moisture、vegetation、prey、predator 和 human colonisation；Image pass 按时间线切换地图展开、球体重包裹和多种可视化层。musicstream 是外部配乐元数据，本地 GLSL 未采样音频。
+### 关键算法
 
-学习要点：
-- Buffer A/B/C/D 分别承担地形水文、气压温度风、水汽 CO2 平流、生态种群与人类扩张，不应混成一个普通贴图 pass。
-- Image pass 按时间线切换地图展开、球体重包裹、可视化层和叙事镜头，是科学模拟结果的展示层。
-- 键盘可视化层适合大型模拟调试，可直接查看 CO2、wind、life、river、plates 等中间场。
-- musicstream 只是外部配乐元数据，本地 GLSL 主路径未采样音频，不应归为音频响应 shader。
+**1. 多字段地球表面反馈。** 对应 `buffer_a.glsl::mainImage`。初始化时 `protoplanet` 固定执行 5 层，每层调用一次 125 邻格的 `craters` 和一次 6 octave `FBM`；进入水文阶段后，`rec` 从八方向选最陡下坡，并让流入邻格的整数汇流量参与 `flow^0.8 * slope^2` 河蚀。板块以离散四方向随机移动，5000 帧周期附近重建边界。它接入[反馈状态生命周期](../公共逻辑/反馈状态生命周期.md)：初态、邻域更新、鼠标源和钳制都在同一反馈状态内。边界是 `buf` 对 UV 使用 `fract`，全球地图横纵两轴都会回卷；这符合经度，却也把南北极直接相接。
 
-练习方向：
-- 第一阶段先做状态字典。把 Buffer A/B/C/D 的 RGBA 含义整理成表格：plate id/uplift/height/flow、pressure/temp/wind、moisture/rain/CO2、vegetation/prey/predator/human，并为每个通道做独立调试色。
-- 第二阶段单独复刻地形层。只运行 Buffer A 的板块、uplift、高度和 flow accumulation，导出高度图、河流汇流图和板块 id 图，确认地球系统叙事的基础不是最终贴图而是可持续更新的状态场。
-- 第三阶段复刻气候层。让地形高度影响温度、气压和风，再让风驱动水汽或降水，观察山脉、海陆和纬度如何改变气候分布；这一步重点不是物理精确，而是跨场因果是否可解释。
-- 第四阶段复刻生态层。让 soil moisture、temperature 和 rainfall 控制 vegetation，再让 prey/predator/human 在 Buffer D 中演化，记录生态变量如何从环境场派生，而不是凭空动画。
-- 第五阶段做最小跨 pass 链路。地形高度影响降水，降水影响植被，植被和人口影响 CO2 或夜间灯光，用最少变量走完整条链，帮助读者理解四个 buffer 为什么要拆开。
-- 第六阶段整理 Image pass 可视化层。为 CO2、wind、life、river、plates、sphere/map 等键盘层建立截图清单，用中间场反查最终叙事画面背后的数据来源。
-- 第七阶段导出叙事 storyboard。按造陆、海洋、气候、生物、人类扩张、变暖、恢复等关键时间点截图或录屏，并标注对应的状态变化和时间常量。
-- 第八阶段写运行边界。说明 musicstream 是外部配乐元数据，GLSL 主路径不采样音频；核心依赖是四个长期反馈 buffer 和键盘可视化层，适合作为科学叙事 shader，而不是普通地球贴图或音频响应案例。
+**2. 单纹理四象限气候流水线。** 对应 `buffer_b.glsl` 的 `pass1..pass4`。左下和左上分别做 41 抽样的一维高斯模糊，右下从气压、纬度、海陆和高度得到季节温度，右上由四邻域气压梯度加 `15*sin(latitude)` 科氏旋转得到风。象限偏移 `PASS1..PASS4` 是本例的分段地址，接入[多维状态纹理的线性化与分段寻址](../公共逻辑/多维状态纹理的线性化与分段寻址.md)；区别在于这里不是线性数组，而是固定四象限。末尾把键盘的 256x3 状态复制进 alpha，Image 再从 Buffer B 的 alpha 读键，因此气候数值与输入桥接共享纹理。
+
+**3. 风驱动水汽、污染与示踪粒子。** 对应 `buffer_c.glsl`。每个像素最多检查 3x3 九个候选；每个候选从上一帧 C 取粒子，再用当前气候风推进一像素以内。主更新另外读取中心和四邻域共 5 次风速来算散度，并回溯 `fragCoord-v` 搬运水汽与 CO2。水汽源包括早期噪声和海洋蒸发，汇包括固定 `0.005*w` 降水及 `0.3*|地形梯度|` 地形抬升；CO2 在人类格每帧加 0.015，在其他格按植物生长减去最多 0.01。
+
+**4. 湿度、食物链和人类共用状态。** 对应 `buffer_d.glsl`。RGBA 是植物、猎物、捕食者/人类复用、湿度；人类用负 B 值表示，所以捕食者与人类不能同时保存。陆地每帧以 `dt=0.1` 更新三条乘性 Lotka-Volterra 方程，再从四邻域以 `(0.25,0.5,1.0)` 的不同扩散率混合。125 秒后且 200 秒前，人类只在湿度大于 4.9、温度 5..30 摄氏度的格点随机播种或从四邻格扩张。实现边界是 `offset` 在已有板块、无邻格搬入且无裂谷时缺少显式 `return`，该路径结果在 GLSL 中未定义。
+
+**5. 时间驱动的专题图叙事。** 对应 `image.glsl::map` 与 `map_sat/map_plates/map_rivers/map_temp/map_flow/map_life`。Image 不改变模拟，只把同一状态解释成不同图层：高度与湿度形成卫星地表，汇流整数控制河流强度，气压/风迹形成风图，三种群形成生命图。各层通过带 `uv.x` 偏移的 `smoothstep` 从 35 秒后依次切换，因而专题切换像横向扫过地图，而不是瞬间改色。
+
+**6. 展开、重包裹与球体昼夜显示。** 对应 `unwrap`、`rewrap`、`marble` 和 `mainImage`。前两者用解析射线球交把屏幕投影与经纬 UV 互换；球体阶段先做解析球求交，再按太阳点积混合日景和程序夜景，并在 180..230 秒间叠加 CO2 色标。源码中的大气 `in_scatter` 若启用会执行 80 个视线样本，每个样本调用两次 8 步 `optic`，但当前宏明确禁用它。当前同样禁用小游戏，所以 `iTime>=250` 没有合法输出分支，这是最终显示的硬边界。
+
+### 难点效果怎样形成
+
+- **“地球在演化”的主体层**来自 Buffer A 的板块搬运、抬升、侵蚀和沉积，而不是 Image 中的颜色动画。删掉板块搬运后，专题图仍会切换，但大陆与山系不再重排；删掉河蚀后，地形仍隆起，却失去由汇流量刻出的谷地和河网。
+- **气候具有全球带状结构**来自纬度基准气压、41x41 可分离模糊、季节项和科氏偏转。把 `pass4` 的科氏项替换为零后，风只沿气压负梯度直冲，旋转气团与南北半球反向偏折消失。
+- **云、水汽和污染能“随天气走”**来自 C 的速度回溯与源汇，而非最终噪声贴图。删掉 `texture(iChannel2, fract((fragCoord-v)/resolution))` 的回溯后，CO2 与水汽会在原地增减，不再形成被风拉开的带状输运。
+- **生命与城市叙事**来自 D 的湿度/温度门控和食物链，再由 `map_night` 把负 B 通道人类状态变成道路、散点与闪烁灯光。只删 Image 的夜间城市层，人类仍继续排放 CO2 和扩张，但画面失去文明出现的直接证据。
+- **电影式尺度变化**来自 Image 的展开、平面专题、重包裹和球体四阶段。固定为 `map_sat` 可保留所有模拟事实，却会失去“从地质演化过渡到全球人类故事”的镜头结构。
 
 ## 其他信息
 

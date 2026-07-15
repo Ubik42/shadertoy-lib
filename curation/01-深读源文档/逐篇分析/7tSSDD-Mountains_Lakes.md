@@ -27,83 +27,77 @@ Mountains & Lakes 是一个微缩地形盒/水流模拟 shader：画面像一块
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-代码结构为 Common + 四个 buffer 模拟 + Image 渲染，复杂度为 high。Buffer A/C 存 terrain height + water depth，Buffer B/D 存四方向 outflow；Image 读取水位高度场并做盒体内的 terrain/water height tracing。
+```text
+引用 公共逻辑::反馈状态生命周期
+引用 公共逻辑::同构Buffer串联的固定子步求解
 
-主要技术归类为：heightfield terrain、grid water simulation、outflow hydraulic model、ping-pong buffers、diorama rendering、box intersection、heightfield raymarching、mouse orbit camera、CC BY-NC-SA 3.0。
+函数 f生成时变地形(像素, 时间):
+    [1] 当前地形 = f七层旋转值噪声(时间段 floor(时间/5))
+    下一地形 = f七层旋转值噪声(下一时间段)
+    仅在每段最后 30% 时间平滑混合两者
+    返回 0.5 * 混合地形
 
-- GLSL 行数：502
-- GLSL 字节数：13230
-- 主要函数名：`Render`, `Terrain`, `applyFog`, `boxIntersection`, `boxNoise`, `computeOutFlowDir`, `getHeight`, `getNormal`, `hash12`, `hash13`, `mainImage`, `readHeight`, `readOutFlow`, `rot`, `setCamera`, `terrainColor`, `undergroundColor`, `vignette`
+函数 f更新水深(旧地形水深, 旧四向流量, 当前地形):
+    [2] 总流出 = 四向流量之和
+    总流入 = 东邻的向西流 + 北邻的向南流 + 西邻的向东流 + 南邻的向北流
+    新水深 = 旧水深 - 总流出 + 总流入
+    返回 (当前地形, 新水深)
 
-- bufferReads: 12
-- textureSamples: 2
-- loops: 4
-- noiseMentions: 1
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+函数 f更新四向流量(当前地形水深, 上一步流量):
+    [3] 对 东北西南:
+        候选流量 = max(0, 中心水面总高 - 邻格水面总高)
+    新流量 = 0.995 * 上一步流量 + 0.25 * 候选流量
+    如果 总流量 < 0.0001: 新流量 = 0
+    如果 总流量 > 当前水深: 按比例缩放到当前水深
+    返回 新四向流量
 
-Pass 结构如下：
+函数 f每帧双子步(上一帧C, 上一帧D):
+    当前A = f更新水深(上一帧C, 上一帧D, f生成时变地形())
+    当前B = f更新四向流量(当前A, 上一帧D)
+    当前C = f更新水深(当前A, 当前B, 当前A.地形)
+    当前D = f更新四向流量(当前C, 当前B)
+    返回 (当前C地形水深, 当前D流量)
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 1:texture /media/a/8979352a182bde7c3c651ba2b2f4e0615de819585cc37b7175bcefbca15a6683.jpg<br>0:buffer /media/previz/buffer02.png | 0:4dfGRr |
-| Common | common | `common.glsl` | - | - |
-| Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer02.png<br>1:buffer /media/previz/buffer03.png | 0:4dXGR8 |
-| Buffer B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer03.png | 0:XsXGR8 |
-| Buffer C | buffer | `buffer_c.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:4sXGR8 |
-| Buffer D | buffer | `buffer_d.glsl` | 1:buffer /media/previz/buffer01.png<br>0:buffer /media/previz/buffer02.png | 0:XdfGR8 |
+函数 f高度场渲染(射线, 当前C):
+    [4] 与地形盒求交
+    地形距离 = 从入盒点最多循环 80 次，以 0.4 * 竖直高度差推进
+    水面距离 = 从入盒点最多循环 80 次，推进到地形或出盒为止
+    分别计算地形法线、水面法线、材质和水下雾
+    [5] 对四个 rook 子像素重复渲染并平均，叠加暗角与 gamma
+    返回 最终颜色
+```
 
-核心链路：
+### 逻辑梳理
 
-- `Common` 固定模拟贴图大小为 256，并定义地形转场、水流衰减、流量强度、最小流量和初始水位。
-- Buffer A 生成随时间在不同 noise seed 间平滑转场的 terrain elevation，并根据上一组 outflow 计算新的 water depth。
-- Buffer B 读取当前 height/water，对东西南北四个方向计算 `(terrain+water)` 高差，得到四通道 outflow，并限制总流量不超过当前水量。
-- Buffer C/D 对水位和 outflow 再做一轮同类更新，相当于每帧跑两步水流传播，提高小分辨率下的动态速度。
-- Image 的 `getHeight` 从 buffer 中读 `terrain` 和 `terrain+water` 两个高度；`getNormal` 用邻近高度差估计地形或水面法线。
-- `Render` 先用 `boxIntersection` 与地形盒相交，再分别 march terrain height 和 water height；水下段用蓝色 fog 混合，水面加镜面高光。
-- `terrainColor` 用法线斜率区分草地/悬崖，按高度加雪，并叠加一张外部纹理；鼠标控制相机绕盒体旋转。
+1. 模拟只使用每张 Buffer 左上角 256x256 区域。A/C 的 RG 保存地形高度和水深，B/D 的 RGBA 保存东、北、西、南四个方向的 outflow。
+2. A 读取上一帧 C/D，重新生成当前时刻地形，并按“旧水深 - 流出 + 邻格流入”得到第一次水深更新；首帧直接把水深设为 0.05。
+3. B 读取当前 A 和上一帧 D，按水面总高差生成第一次 outflow，同时保留 0.995 的旧流量并确保总流量不超过本格水量。
+4. C 读取当前 A/B，执行第二次守恒水深更新；D 再读取当前 C/B，执行第二次 outflow 更新。Image 显示当前 C，所以每个显示帧完成两个子步。
+5. Image 把盒内 xz 从 [-1,1] 映射到 256x256 状态区，分别追踪地形高度和“地形 + 水深”高度；外部纹理只用于地表颜色调制。
+6. 每像素启用 4 个 rook 抗锯齿样本，每个样本最多执行 80 次地形推进和 80 次水面推进；停止条件是竖直高度差低于 0.0002，或超过盒出口/先命中的地形。
 
-### 教学拆解建议
+### 关键算法
 
-- Web 查看器应把它标为 simulation + CC BY-NC-SA 3.0。
-- 可和 Fluid solver、Biological Particles、My virtual slime molds 对照，整理“连续流体 vs 格点水流 vs 粒子/黏菌”的差异。
-- 如果做教学图，建议画出 Buffer A/B/C/D 的 ping-pong 数据流。
+**1. 分段平滑变化的程序地形。** `Terrain` 固定执行 7 octave：每层振幅乘 0.45，坐标放大 2 倍并旋转 41 度。时间以 5 秒为段，前 70% 保持当前随机地形，最后 30% 才用 smoothstep 过渡到下一随机种子。输入是 uv、时间段和 octave 数，输出是 0..约 0.9 的地形高度。地形变化本身不增减水深，只会改变后续水面总高差，因此快速抬升可对流场注入非物理能量。
 
-### 学习拆解与改写
+**2. 局部守恒的水深更新。** A/C 都执行 `waterDepth = oldDepth - totalOutFlow + totalInFlow`；每格读取自身四向流量和四个邻格朝向自己的分量。边界外流量由 `readOutFlow` 返回零，地形/水深读取则 clamp 到边缘，所以模拟是封闭边界。它接入[反馈状态生命周期](../公共逻辑/反馈状态生命周期.md)与[同构 Buffer 串联的固定子步求解](../公共逻辑/同构Buffer串联的固定子步求解.md)：首帧初水位、跨帧状态、同帧上游子步和写回顺序都决定真实时间层；A/B 与 C/D 是两次固定子步，不是残差收敛迭代。
 
-主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：水体与海面、高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、地形、山谷、沙漠与自然场景。难度 5，定位：参考样本。
+**3. 带惯性的四向 outflow。** B/D 根据 `terrain+water` 的四个正高度差产生候选流，混合 `0.995*old + 0.25*candidate`。总流小于 `1e-4` 时归零；大于当前水深时整体按 `waterDepth/totalFlow` 缩放，因此单步流出不会超过可用水量。每次调用读取中心高度、四邻高度和一份旧流量，固定成本不随水量变化。旧流量的高保留率制造持续流向，但这里没有速度矢量、压力或地形侵蚀。
 
-学习说明：
+**4. 非 SDF 高度差步进。** `Render` 先做解析盒交，再分别用 `h=p.y-height(x,z)`、`tt += 0.4*h` 追踪地形与水面，每条最多 80 步。`h` 是竖直高度差，不是到表面的欧氏保守距离，所以 0.4 是经验安全系数；浅角度、陡坡和动态地形都可能需要更多步。法线各调用 3 次 `getHeight`，由中心、+x、+z 前向差分构造。若起点已在地形/水面下，则直接使用盒面法线。
 
-Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把水流模型压缩在 256x256 高度图上，通过四方向 outflow 做湖泊和河流传播，再把模拟结果作为 heightfield 渲染。对知识库来说，它比普通山水图更适合作为“格点水流模拟 + 高度场渲染”的案例。
+**5. 地形材质、水下雾与四采样。** 地形以法线 y 区分草地/崖壁，以高度和坡向混入雪，再采样一次 repeat+mipmap 外部纹理。水层没有折射：`applyFog` 只根据水面到地形/盒出口的射线距离，把已有地形色向深蓝混合，并叠加 20 次幂高光。AA 宏让完整 `Render` 调用 4 次，因此最坏可达每像素 640 次高度推进循环，最后才做暗角和 2.2 gamma。
 
-学习要点：
-- 用 RGBA 存四方向 outflow，下一步用邻格反向通道累计 inflow，是网格水流模拟的直观结构。
-- terrain height 和 water depth 分开存，渲染时再组合成 terrain+water，便于分别算地面和水面。
-- 在低分辨率模拟上每帧跑两轮 update，可以用较低成本获得更快的水流反馈。
-- 把模拟结果限制在一个 box diorama 中，能避免无限地形渲染成本，同时更容易展示水位剖面。
+### 难点效果怎样形成
 
-练习方向：
-- 用两个通道存 terrain height 与 water depth，再用 RGBA 存东/北/西/南四方向 outflow，先做状态纹理调试视图。水文模拟的第一步是数据布局：地形、水深和四向流量必须能被单独查看，否则后续水位异常无法定位。
-- 根据 `terrain+water` 高差计算每个方向流出量，并限制总流出不超过当前水量，避免水量被数值更新凭空放大。outflow 模型的基本约束是水只能从高处流向低处，且流出的总量不能超过当前 cell 的水量。
-- 用邻格反向通道累计 inflow，分别显示 outflow、inflow 和更新后的 water depth。当前格的流入来自邻居朝向自己的流出通道，方向映射如果写错，水会逆流、丢失或凭空增加。
-- 用 A/B/C/D 做一帧两次 ping-pong 更新，对比一轮和两轮传播在 256 分辨率下的动态速度。低分辨率水文模拟每帧多跑一轮能让水流反馈更快，但也会增加数值扩散和成本。
-- 把状态渲染成可旋转地形盒，分别 march terrain height 和 water height，并标清这是简化 outflow 模型，不含真实侵蚀/蒸发。这个案例适合讲格点水流模拟和 heightfield 渲染的连接，不应被描述为完整水文物理。
-- 增加水量守恒监控。统计全图 water depth 总量、outflow 总量和边界流失量，检查更新过程中是否凭空增减水，形成格点水文模拟的基本验证指标。
-- 做雨源/排水口实验。加入固定降雨、局部水源、边界排水和封闭盆地四种场景，观察湖泊、河道和溢流如何形成，帮助理解地形和 outflow 的关系。
-- 输出 diorama 剖面。沿一条横截线显示地形高度、水面高度和流量方向，让学习者看到“湖”和“河”是 water depth 状态，不只是最终渲染颜色。
-
-### 学习拆解与前端展示补充
-
-- 增加 water-simulation state viewer。显示 A/C 的 terrain height、water depth，以及 B/D RGBA 四方向 outflow，用箭头图表示东/北/西/南流量。
-- 做 outflow-update debugger。展示 `terrain+water` 高差、潜在流量、总流出限制、邻格反向 inflow、更新后 water depth 和一帧两次 ping-pong。
-- 建 conservation monitor。统计全图 water depth、outflow 总量、边界流失和水量变化，检查是否凭空增减水。
-- 做 diorama-heightfield render split。显示 box intersection、terrain height march、water height march、侧面剖面、水下 fog、镜面高光和鼠标 orbit 视角。
-- 前端展示建议：提供 A/B/C/D buffer graph、outflow arrow grid、terrain/water depth channels、water conservation chart、diorama cross-section view、rain/source/drain experiments、CC BY-NC-SA badge 和“格点水文 outflow 模拟非完整流体/侵蚀模型”提示。
+- **湖泊和河道会随地势出现**来自四向水面高度差与守恒搬运。删掉邻格流入项后，水只会从高处消失而不会在低处汇聚，湖泊无法积累。
+- **流动具有惯性**来自 0.995 的旧 outflow。把该项设为零后，流向每个子步只响应瞬时坡度，变化更快但连续性更弱。
+- **一帧两次求解**来自 A/B/C/D 串联。只保留 A/B 并让 Image 读 A，水仍能流动，但单位显示帧推进减半，且 D 作为下一帧历史流量的协议必须同步改写。
+- **微缩地形盒**来自解析盒边界、有限高度场和地下分层色。去掉盒交后，高度场缺少侧壁与底部，画面会更像无限地形而不是 diorama。
+- **“水体厚度”主要是雾，不是透明折射**。删掉 `applyFog` 后水面高光仍在，但水下地形不再随路径变蓝，湖泊深浅最明显的视觉线索消失。
+- **地形不断变形**来自每 5 秒的噪声种子过渡。固定 `floor(t)` 后水模拟仍运行，却不会出现山脉缓慢换形推动水系重排的效果。
 
 ## 其他信息
 

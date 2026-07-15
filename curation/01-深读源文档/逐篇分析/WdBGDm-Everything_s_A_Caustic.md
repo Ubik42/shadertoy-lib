@@ -27,44 +27,95 @@ Everything's A Caustic 是一个水面焦散/折射光纹效果：画面像从�
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-代码结构为四个 feedback buffer + Image + Sound，复杂度为 high。Buffer A/B 维护流体与折射坡度，Buffer C 把坡度转换成多波长焦散强度，Buffer D 记录鼠标拖动，Image 做中心辐射式合成，Sound 生成随机和弦/旋律。
+```text
+引用 公共逻辑::反馈状态生命周期
+引用 公共逻辑::反馈场反向回采样与平流
+函数 f记录鼠标(上一帧D, 当前鼠标, 分辨率):
+    [1] 如果 鼠标按下: 返回 (当前位置, 上一位置或当前位置)
+    返回 (-分辨率,-分辨率)
 
-主要技术归类为：fluid feedback、caustic approximation、slope-to-normal refraction、multi-buffer simulation、mouse force injection、temporal accumulation、radial blur composition、procedural sound synthesis。
+函数 f更新流体状态(上一帧A, 上一帧B, 上一帧D, 像素坐标):
+    回采样坐标 = f采样上一帧B(像素坐标).xy
+    中心与四邻 = f在上一帧A按各自B坐标回采样()
+    [2] 更新xy速度与z/w两个耦合波状态
+    在中心几像素内把速度拉向缓慢旋转向量
+    边缘速度清零; 首帧全状态清零
+    如果 鼠标轨迹有效且距线段<2: 注入沿轨迹位移的速度
+    返回 新A
 
-- GLSL 行数：194
-- GLSL 字节数：5383
-- 主要函数名：`A`, `B`, `C`, `I`, `S`, `T`, `X`, `dI`, `hash31`, `ln`, `mainImage`, `mainSound`
+函数 f生成回溯坐标与坡度(当前A, 像素坐标):
+    坐标=像素坐标
+    固定循环2次: 坐标 -= f采样A(坐标).xy/2
+    [3] 坡度 = (A.z右-A.z左, A.z上-A.z下)
+    返回 (回溯坐标, 坡度)
 
-- bufferReads: 0
-- textureSamples: 12
-- loops: 6
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+函数 f估计焦散(当前B, 上一帧C, 像素坐标, 分辨率):
+    颜色=0
+    对 mu 取0.4,0.8,1.2,1.6:
+        对 11×11 邻域:
+            法线=f归一化((B.zw,0.1*mu))
+            [4] 反射向量=f反射(水面点-远光源,法线)
+            强度 += 2.5*exp(-1.7*f观察点到启发式反射直线距离())
+        颜色 += 强度*fRGB波段高斯权重(mu)
+    当前焦散=0.03*颜色
+    [5] 如果 宽度>=800: 当前焦散=f混合(当前焦散,上一帧C,0.5)
+    返回 当前焦散
 
-Pass 结构如下：
+函数 f图像与声音(当前C, 像素坐标, 时间):
+    沿鼠标或屏幕中心的径向方向采样C共9次并平方衰减累加
+    图像=f混合(C原图,径向累加*中心衰减,0.5)
+    [6] 声音=固定15个散列音符声部的调频双振荡器与包络之和/15
+    返回 图像, (声音,声音)
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>3:buffer /media/previz/buffer03.png | 0:4dXGR8 |
-| Buffer B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:XsXGR8 |
-| Buffer C | buffer | `buffer_c.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png | 0:4sXGR8 |
-| Buffer D | buffer | `buffer_d.glsl` | 0:buffer /media/previz/buffer03.png | 0:XdfGR8 |
-| Sound | sound | `sound.glsl` | - | - |
+### 逻辑梳理
 
-核心链路：
+1. Buffer D 自反馈记录鼠标当前/上一位置；Buffer A 在下一帧读取这条轨迹，向状态 xy 注入连续速度。
+2. A 的 `T(U)=A(B(U).xy)` 用上一帧 B 保存的回溯坐标读取上一帧 A，再由中心和四邻更新 xy 速度与 z/w 两个耦合波状态。
+3. Buffer B 读取当前 A，两次沿速度反向移动坐标，并在原像素处计算 A.z 的左右/上下差，输出 `(回溯坐标,坡度)` 供下一帧 A 和当前 C 使用。
+4. Buffer C 对 4 个 mu、每个 121 个邻域点估计反射线聚集度，并以三组高斯权重映射 RGB；没有外部图片或真实 photon map。
+5. 高分辨率时 C 与自身上一帧各占一半形成时间积累；Image 只读取当前 C 做 9 次径向平方采样，声明的 A/B 通道未使用。
+6. Sound 与视觉并行：每个音频样本独立合成 15 个随机声部，视觉 Buffer 不读取声音，声音也不读取模拟状态。
 
-- Buffer A 是流体状态更新。`T(U)=A(B(U).xy)` 通过 Buffer B 里的回溯坐标采样上一帧状态，然后用上下左右邻域更新速度、压力/高度和旋度类分量。
-- Buffer D 保存鼠标当前位置和上一位置；Buffer A 用线段距离 `ln(U, mo.xy, mo.zw)` 在鼠标拖动路径附近注入速度扰动。
-- Buffer B 从 Buffer A 的速度场做两步反向追踪，输出 `C.xy=U` 作为下一帧回溯坐标，同时把 `A.z` 的梯度写入 `C.zw`，供焦散法线使用。
-- Buffer C 把 `B(U).zw` 解释成折射法线坡度，对多个 `mu` 值计算从水面到观察点/光源的线段距离衰减，形成 RGB 分离的 caustic intensity；大分辨率下还会和上一帧 C 混合做积累。
-- Image 以鼠标或屏幕中心为中心，对 Buffer C 做 9 次沿径向偏移采样，叠加出“从中心向外散开的水下亮纹”。
-- Sound 里 `X` 是带包络的调制振荡器，`hash31` 决定每秒根音、细分节奏和音符，`mainSound` 循环 15 个声部生成双声道合成音。
+### 关键算法
+
+**1. 全屏鼠标历史只服务连续线段注入。** Buffer D 与前篇同类，按下首帧写 `(current,current)`、拖动写 `(current,previous)`、松开写负分辨率。A 用点到线段距离，小于 2 像素时加 `3*(2-l)*(current-previous)/resolution.y` 到 xy。复用[反馈状态生命周期](../公共逻辑/反馈状态生命周期.md)：输入要到下一帧 A 才生效；零长度轨迹仍先进入除以 `dot(b-a,b-a)` 的距离函数，移植时应先保护分母。
+
+**2. 四邻耦合更新是视觉流体近似。** A 通过上一帧 B.xy 对上一帧 A 做中心加四邻共 5 次间接回采样；xy 受 z 梯度和 w 邻差耦合，z 由速度散度样项与四邻 z 平均更新，w 由另一组速度差与四邻 w 负平均更新。它没有标准压力 Poisson 解、粘性参数或明确守恒量，应按自定义波/流体状态解释。中心源 `exp(-distance)` 只在几像素范围把速度拉向旋转向量，边界则清零 xy。
+
+**3. B 同时准备下一帧平流与本帧光学坡度。** 复用[反馈场反向回采样与平流](../公共逻辑/反馈场反向回采样与平流.md)。B 对当前 A 固定两次执行 `U-=A(U).xy/2`，没有收敛停止；另在未移动的原像素读取 A.z 四邻，输出未除 2 的中心差 `(e-w,n-s)`。B 声明的自反馈 iChannel1 和函数 `B` 实际未使用，当前结果完全由 A 决定。
+
+**4. 每像素 484 条启发式“反射线”形成焦散。** C 的 mu 循环恰好 4 次，`I` 每次遍历 `[-5,5]²` 共 121 点，因此 `dI` 与 B 坡度采样共 484 次。法线为 `normalize(vec3(slope,0.1*mu))`，强度为 `2.5*exp(-1.7*lineDistance)`。源码先令 `li=reflect(r-light,n)` 得到向量，却把 li 直接当作距离函数的第二个端点而不是 `r+li`，且距离未 clamp 到线段；这是产生亮网的工程启发式，不是物理正确折射或光子追踪。
+
+**5. 分辨率条件决定时间积累，Image 再做径向后期。** C 仅在 `resolution.x>=800` 时与上一帧 C 以 0.5 混合，低分辨率没有时间反馈。Image 以鼠标或屏幕中心为 M，构造 `r=2(U-M)/Ry/sqrt(length(...))`，沿 `U-i*r` 取 9 次 C，平方后乘 `exp(-0.2i)`，再额外取一次原 C 混合；中心像素会除以零。该层只扩散和增强已有焦散，不生成坡度。
+
+**6. Sound 是固定 15 声部的独立程序合成。** `mainSound` 每个样本循环 15 次并逐声部把 t 增加 0.01；散列按整数秒选择根音，再概率性细分到半秒，音符为偶数阶偏移。`X` 用攻/持续/释包络包住两个带低频相位调制的余弦振荡器，15 声部平均后复制为左右声道。每声部固定调用一次 X，没有外部 musicstream，也没有视觉同步输入。
+
+### 难点效果怎样形成
+
+亮网先由 A/B 的反馈波场生成不断变化的 z 坡度，C 再把邻域中“反射线靠近观察点”的位置累成高强度，并用四个 mu 的 RGB 权重制造轻微色散；高分辨率时间混合稳定闪烁，Image 的径向平方累积则把中心附近亮纹向外拉开。Sound 只提供并列的随机和声音景，不负责驱动画面。
+
+删层验证：把 B.zw 固定为 0 后，A 的流动状态和鼠标扰动仍会演化，但 C 的法线处处相同，蜂窝状焦散会退化成平滑、缺少聚焦线的场；保留 C 而删除 Image 的 9 次径向采样，局部亮网与色散仍在，中心向外的放射扩散和额外辉光消失。关闭高分辨率 C 反馈只会增加帧间闪烁，不会停止坡度到焦散的当前帧计算；删除 Sound 对任何视觉 Pass 都没有影响。
+
+## 其他信息
+
+### 可复用技巧
+
+- 用一个 buffer 存 advected coordinate，另一个 buffer 存物理状态，可以把半拉格朗日回溯和状态更新拆开。
+- 焦散可以不做真实 photon tracing，先从水面坡度估计折射方向，再用局部距离衰减近似高亮线。
+- 多个折射率参数分别映射到 RGB，可以低成本产生色散感。
+- 鼠标拖动路径可通过线段距离注入力，比只在当前鼠标点注入更连续。
+- Sound pass 可作为“纯时间函数生成音乐”的参考，不依赖外部音频资源。
+
+### 局限
+
+- 焦散是视觉近似，不是能量守恒的物理 caustics。
+- 依赖多 pass feedback；本地预览器必须正确处理 Buffer A/B/C/D 的上一帧读取。
+- Sound pass 需要 WebAudio/离线音频支持；静态截图只能验证视觉，不能验证合成音乐。
+- 参数命名极短，教学时应按 pass 状态图解释，而不是直接让人读变量名。
+- no external media dependency detected
 
 ### 教学拆解建议
 
@@ -98,24 +149,6 @@ Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。
 - 建鼠标力注入诊断。当前/上一帧鼠标、线段距离、注入力方向、注入强度和对 A 状态的差分输出，解释连续拖动为什么比点脉冲稳定。
 - 做 Sound stem 面板。随机根音、15 个声部、包络、左右声道波形/频谱和视觉时间轴并列，强调它是并行程序音轨。
 - 前端展示建议：提供 pass graph、slope-to-caustic debugger、mouse-force inspector、radial-composite layer peel、sound stem preview 和“非 photon tracing”提示。
-
-## 其他信息
-
-### 可复用技巧
-
-- 用一个 buffer 存 advected coordinate，另一个 buffer 存物理状态，可以把半拉格朗日回溯和状态更新拆开。
-- 焦散可以不做真实 photon tracing，先从水面坡度估计折射方向，再用局部距离衰减近似高亮线。
-- 多个折射率参数分别映射到 RGB，可以低成本产生色散感。
-- 鼠标拖动路径可通过线段距离注入力，比只在当前鼠标点注入更连续。
-- Sound pass 可作为“纯时间函数生成音乐”的参考，不依赖外部音频资源。
-
-### 局限
-
-- 焦散是视觉近似，不是能量守恒的物理 caustics。
-- 依赖多 pass feedback；本地预览器必须正确处理 Buffer A/B/C/D 的上一帧读取。
-- Sound pass 需要 WebAudio/离线音频支持；静态截图只能验证视觉，不能验证合成音乐。
-- 参数命名极短，教学时应按 pass 状态图解释，而不是直接让人读变量名。
-- no external media dependency detected
 
 ### 二次复查记录
 

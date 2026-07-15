@@ -27,72 +27,97 @@ Bloody 是一个把视频扰动映射成红色液面高度场的流体效果：�
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-代码结构是双 buffer 波动模拟加最终高度场渲染，复杂度为 high。
+```text
+引用 公共逻辑::反馈状态生命周期
+引用 公共逻辑::高度场割线求交
 
-主要技术归类为：raymarching: raymarching / sphere tracing；height-field: height-field / terrain tracing；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+函数 f解码波动步(中心编码高度, 四邻编码高度, 外力):
+    中心高度 = 2 * 中心编码高度 - 1
+    四邻高度和 = f求和(2 * 四邻编码高度 - 1)
+    [1] 新高度 = 0.97 * (外力 - 中心高度 + 0.5 * 四邻高度和)
+    返回 0.5 * 新高度 + 0.5
 
-- GLSL 行数：283
-- GLSL 字节数：7580
-- 主要函数名：`DE`, `cam`, `h`, `mainImage`
+函数 f鼠标液面外力(当前像素 F):
+    鼠标射线 = f固定相机射线(2 * iMouse.xy / iResolution.xy - 1)
+    如果 鼠标未按下 或 鼠标射线.y >= 0: 返回 0
+    平面交点 = f射线与Y零平面相交(鼠标射线)
+    液面纹理坐标 = 平面交点.xz / 90 + 0.5
+    [2] 返回 0.06 * f平滑圆笔刷(液面纹理坐标, 当前像素, 分辨率缩放)
 
-- bufferReads: 0
-- textureSamples: 14
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 4
-- sdfMentions: 0
-- lightingMentions: 2
-- derivativeMentions: 0
+函数 f缓冲区A(当前像素 F):
+    鼠标力 = f鼠标液面外力(F)
+    视频力 = 上一帧BufferB[F].g
+    当前A = 上一帧BufferA[F].r
+    四邻B = f采样四邻(上一帧BufferB, F).r
+    [3] A.r = f解码波动步(当前A, 四邻B, 鼠标力 + 视频力)
+    如果 iFrame == 0: A.r = 0.5
+    A.gba = 0
 
-Pass 结构如下：
+函数 f缓冲区B(当前像素 F):
+    视频坐标 = F / iResolution.xy * 3 - (1,0.17)
+    视频力 = 0.06 * (f采样视频(iChannel2, 视频坐标).r - 0.7)
+    当前B = 上一帧BufferB[F].r
+    四邻A = f采样四邻(当前BufferA, F).r
+    B.r = f解码波动步(当前B, 四邻A, f鼠标液面外力(F) + 视频力)
+    如果 iFrame == 0: B.r = 0.5
+    B.g = 视频力
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buf A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:4dXGR8 |
-| Buf B | buffer | `buffer_b.glsl` | 2:video /media/a/35c87bcb8d7af24c54d41122dadb619dd920646a0bd0e477e7bdc6d12876df17.webm<br>1:buffer /media/previz/buffer00.png<br>0:buffer /media/previz/buffer01.png | 0:XsXGR8 |
+函数 f高度场追踪(射线起点 ro, 射线方向 rd):
+    t = 0
+    距离 = f高度差(ro)
+    对 步编号 从 0 到 7:
+        [4] 如果 f绝对值(距离) < 0.1: 结束循环
+        下一距离 = f高度差(ro + (t + 距离) * rd)
+        如果 下一距离 / 距离 < 0:
+            距离 = 距离 / (1 - 下一距离 / 距离)
+            下一距离 = f高度差(ro + (t + 距离) * rd)
+        t += 距离
+        距离 = 下一距离
+    返回 ro + t * rd
 
-核心链路：
+函数 f图像输出(当前像素 F):
+    命中点 = f高度场追踪(f固定相机(F))
+    [5] 法线 = f高度有限差分法线(命中点, 采样间距0.01)
+    颜色 = (0.82,0,0) * f漫反射与高度AO(法线, 命中高度)
+    颜色 += 0.6 * f幂(f限制(f点积(光方向, f反射(视线, 法线)),0,1), 4000)
+    [6] 颜色 *= 1 - f长度平方(F / iResolution.xy - 0.5)
+    返回 颜色
+```
 
-- `Buf B` 采样视频 `iChannel2`，把亮度偏差写入 `d_vid`，并把这个值放到输出的 `y` 通道；它同时用上下左右四邻域和上一状态做 wave equation 更新。
-- `Buf A` 再走一遍近似相同的波动传播，但读取 `Buf B` 的 `y` 通道作为外部力，源码注释说明这是为了避开视频同步问题，也等于每帧做两次模拟步。
-- 鼠标输入会通过相机射线投到液面平面上，再向附近像素注入扰动，所以这个 shader 既能被视频驱动，也能交互搅动。
-- `Image` pass 把 `Buf A` 当作高度图，`h(p)` 从 `p.xz / HEIGHTMAPSCALE + 0.5` 采样高度，`DE(p)=p.y-h(p)` 形成高度场距离估计。
-- raymarch 只走 8 步，但遇到符号翻转会用 secant correction 修正表面交点；法线来自高度场有限差分，材质是红色 diffuse/subsurface 加非常高指数的 specular。
+### 逻辑梳理
 
-### 教学拆解建议
+1. A/B 的红通道都保存由 `[0,1]` 编码的有符号波高，B 的绿通道额外保存当前视频力。
+2. 本帧先执行 A：它用上一帧 A 的中心、上一帧 B 的四邻和上一帧 B.g 视频力推进一次波动。
+3. 随后执行 B：它用上一帧 B 的中心和本帧 A 的四邻再推进一次，并从 webm 视频生成下一帧 A 将读取的力。
+4. 鼠标射线投到世界 `y=0` 平面后转换成高度图 UV，在 A、B 两步都注入局部正扰动。
+5. Image 把当前 A.r 映射成 `h=4*A.r`，用最多 8 步高度差推进射线；距离过零时做一次割线修正。
+6. 命中后由高度有限差分构造法线，再叠加暗红漫反射、轻微高度 AO、指数 4000 的尖锐高光和暗角。
 
-- 用本地 viewer 验证视频输入路径和 `webm` 解码是否稳定。
-- 如果要给 AI 生成任务复用，优先抽取 `Buf A/B` 的 wave equation 与 `Image` 的 heightfield raymarch，而不是直接学习红色调色。
-- 可以做一个无视频版本，把 `d_vid` 改成噪声或音频能量，便于工程内无素材演示。
+### 关键算法
 
-### 学习拆解与改写
+**1. 交错网格波动方程。** `[1]` 在解码空间等价于 `h新=0.97*(force-h中心+0.5*Σh四邻)`。输入中心与四邻来自不同 Buffer，输出重新编码到 `[0,1]` 附近；0.97 是每次子步阻尼。它是二维标量波面，不保存水平速度，也不是三维流体。
 
-主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、高度场追踪：海面、地形与单值表面。难度 5，定位：参考样本。
+**2. 鼠标从相机空间映射到模拟空间。** `[2]` 使用和 Image 相同的固定相机，求射线与 `y=0` 平面的交点，再以 `HEIGHTMAPSCALE=90` 转成纹理域。笔刷半径按屏幕宽度相对 640 缩放；射线向上时不注入。
 
-学习说明：
+**3. A/B 的真实执行时序。** `[3]` 复用[反馈状态生命周期](../公共逻辑/反馈状态生命周期.md)的当前/上一帧规则：A 在 B 之前，无法读到本帧 B；B 能读到本帧 A。视频力先写进本帧 B.g，到下一帧才进入 A。首帧两张高度都强制为 0.5，但 B.g 仍保留视频力。
 
-Bloody 可以作为“外部媒体驱动的 2D 波动方程，再提升成 3D 液面”的案例。复刻时可以先做 `x=height, y=external force` 的反馈 buffer，再用固定相机 raymarch 高度图；如果不需要视频素材，可以把 `d_vid` 替换成程序噪声、鼠标笔刷或音频能量。
+**4. 八步追踪与割线纠正。** `[4]` 是[高度场割线求交](../公共逻辑/高度场割线求交.md)的非夹根变体：最多执行 8 次，以 `abs(DE)<0.1` 提前停止，只在单步检测到 `dNext/d<0` 时用 `d/(1-dNext/d)` 修正交点，而不维护完整近远异号区间。循环结束后源码不再验证命中，仍会在最终位置着色，因此自由相机或高度范围改变时可能出现伪命中。
 
-学习要点：
-- 把视频亮度先写成外部力场，再让它进入波动方程。
-- 双 buffer 交替推进高度状态，能在 Shadertoy pass 模型里做更快的液面振荡。
-- Image pass 把反馈高度图当成 3D 高度场，用少量步进和 secant correction 求表面。
-- 有限差分法线、红色 diffuse/subsurface 和高指数 specular 共同塑造厚重液体感。
+**5. 高度差分法线与材质。** `[5]` 以世界空间 0.01 偏移采样 x/z 两方向高度，输出表面法线。红色厚重感来自固定 `difCol`、最低 0.7 的漫反射包装、窄范围 AO 和指数 4000 高光；模拟 Buffer 本身没有红色或黏度材质。
 
-练习方向：
-- 做一个 `x=height, y=external force` 的 feedback buffer，先用调试色显示高度和外部力的分离。height 是波面当前状态，external force 是视频、鼠标或程序噪声注入的扰动源。把二者分开看，才能理解它不是直接把视频贴在液体上，而是把外部素材转成波动方程的激励。
-- 用视频亮度、鼠标投影或程序噪声生成外部力，观察波动方程如何把输入素材变成液面扰动。没有视频资源时，建议用鼠标圆形压力或低频噪声替代，这样本地复现不会依赖外部 media。练习时分别调阻尼、传播速度和 force 强度，记录液面从“水波”变成“粘稠红色表面”的临界点。
-- 用 Buffer B 写外力并推进一轮，Buffer A 再读取外力推进第二轮，对比单步和双 buffer 更新的振荡速度。双 pass 的意义是让同一帧内做更多波动迭代，使扰动扩散更快、更连续；代价是反馈链更难调试，任何通道格式或清屏错误都会积累成异常能量。
-- 将高度图 raymarch 成红色液面：距离估计可以写成 `DE(p)=p.y-h(p.xz)`，少量步进后用 secant correction 修正 surface crossing。打开和关闭 secant correction 对比，可以看到交点修正对薄高度场很关键，否则液面边缘容易抖动、穿透或出现阶梯感。
-- 替换红色 diffuse/subsurface 和高指数 specular，确认“厚重液体感”来自材质包装，不等于完整 3D 血液或流体模拟。这个 shader 的核心是 2D 高度场波动 + 红色材质 + 高光反射；它能做表面液体、血池、黏液、颜料池，但不能表达真实体积血液、飞溅粒子或复杂三维流体卷曲。
-- 增加 force/height 双通道查看器。Buffer B 视频力、Buffer A 主高度、鼠标扰动和最终高度图分别显示，避免把视频纹理误当作直接颜色层。
-- 做波动方程邻域面板。选中像素显示上下左右高度、上一帧状态、阻尼、外力和更新后值，用于诊断反馈爆炸或过度衰减。
-- 建 secant correction 对照。少步数 raymarch、无修正、有修正、高步数参考四版并排，说明薄高度场为什么需要交点修正。
-- 做输入替换实验。video、鼠标笔刷、程序噪声、音频低频四种 force source 共用同一模拟/渲染链，方便无视频时学习。
-- 前端展示建议：提供 video/force badges、wave equation inspector、heightfield raymarch debug、secant compare、force-source selector 和“高度场非 3D 流体”提示。
+**6. 后期只压暗边缘。** `[6]` 乘 `1-dot(uv-0.5,uv-0.5)`，不写回波面。RAYMARCH 分支只赋值 `fragColor.xyz`，alpha 未显式初始化；移植时应补写 alpha 以避免依赖宿主行为。
+
+### 难点效果怎样形成
+
+**视频轮廓通过力场间接显形。** 视频只在 B 生成 `0.06*(red-0.7)`，再经过一帧延迟和交错波传播进入 A。直接显示视频会是贴图；保留这条链才会出现扩散、振荡和拖尾。
+
+**快速振荡来自一帧两个交错子步。** A、B 不是简单双缓冲拷贝。删掉 B 并让 A 单独自反馈，传播速度和稳定区间都会改变，画面会明显迟缓。
+
+**少步数仍能得到连续液面靠过零修正。** 关闭割线分支后，8 步推进更容易跨越薄表面，边缘出现阶梯或穿透；提高到大量步数可以缓解，但成本更高。
+
+**删层验证。** 将视频力设为零后，鼠标仍能激发红色波面，但人物轮廓消失；把材质改为灰度法线显示，波动几何保持不变，只失去“血液”语义。
 
 ## 其他信息
 
