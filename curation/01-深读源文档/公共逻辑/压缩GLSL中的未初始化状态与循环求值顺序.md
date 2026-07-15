@@ -60,6 +60,7 @@ Code Golf 常把初始化、条件、副作用和更新塞进一条 `for` 语句
 
 ## 已接入案例
 
+- [Brainfiller](../逐篇分析/lctGRB-20240331_Brainfiller.md)：四叉树第一次细分条件读取尚未赋值的 `gen`，会让首层阈值选择跨驱动不确定。
 - [Aurora](../逐篇分析/M3dSzs-Aurora_399_chars_.md)：`O/u/R` 未初始化，循环条件中的后置自增决定 44 次固定采样。
 - [Enter The Matrix](../逐篇分析/cl3XRX-Enter_The_Matrix_399_chars_.md)：未初始化累计量、函数实参赋值顺序与反向 `smoothstep` 同时影响结果。
 - [Stormy Torus](../逐篇分析/tcccRl-Stormy_Torus_527_.md)：外层和内层循环都读取隐含初值，多个累计变量可能传播非有限值。

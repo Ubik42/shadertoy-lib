@@ -30,6 +30,8 @@ deep_status: reviewed_visual_and_code_drwho_time_coordinates_deep
 ### 整体流程伪代码
 
 ```text
+引用 公共逻辑::二维SDF组合与覆盖率
+
 函数 f圆环遮罩(点, 半径):
     返回 f钳制((0.01 - f绝对值(f长度(点) - 半径)) * 100, 0, 1)
 函数 f实心圆遮罩(点, 半径):

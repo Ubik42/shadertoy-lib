@@ -63,6 +63,11 @@
 
 ## 已接入案例
 
+- [Fight Club End Scene](../逐篇分析/ltlXzl-_SIG15_Fight_Club_End_Scene.md)：25 位整数按二进制开关恢复电影字幕字形。
+- [SHTOY128](../逐篇分析/XlBGz3-SHTOY128.md)：浮点指数与尾数共同保存四个字符，另有固定字形位图常量表。
+- [Terminator](../逐篇分析/MdSXzG-Terminator.md)：从浮点指数和尾数恢复三组 9 位字段，得到源图块坐标与亮度增益。
+- [Mario World 1-1](../逐篇分析/XtlSD7-_SIG15_Mario_World_1-1.md)：四进制数字按每像素 2 bit 恢复精灵调色板编号。
+- [starDust](../逐篇分析/4sSSWz-starDust.md)：整数位图常量恢复 intro logo，视觉内容仍由平面走廊单独生成。
 - [Gabor²](../逐篇分析/4ljSRR-Gabor_2.md)：每个 `vec4` 以 512 为分隔基数保存八个量化字段，解码后驱动 128 个 Gabor 基函数。
 - [[4k] Fantasy Escape](../逐篇分析/7lcczj-_4k_Fantasy_Escape.md)：15 位整数保存 3x5 字形，文本整数按 5 位字符编号逐个取出。
 - [AsciiArt Teapot](../逐篇分析/XsSGzG-AsciiArt_Teapot_-_1117ch.md)：整数数组按 6 位字段恢复二维轮廓控制点，再由曲线距离解释器重建茶壶。

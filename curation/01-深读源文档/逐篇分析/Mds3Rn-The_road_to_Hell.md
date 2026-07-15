@@ -32,6 +32,7 @@ deep_status: reviewed_visual_and_code_periodic_boolean_tube_tunnel_deep
 ### 整体流程伪代码
 
 ```text
+引用 公共逻辑::SDF光线步进与几何缓冲
 函数 f周期圆柱场(点, 投影平面, 周期, 半径):
     格内坐标 = f取模(点.投影平面, 周期) - 0.5 * 周期
     返回 f长度(格内坐标) - 半径

@@ -23,6 +23,8 @@ deep_status: reviewed_visual_and_code
 ### 整体流程伪代码
 
 ```text
+引用 公共逻辑::CoC载荷驱动的屏幕空间景深
+
 函数 f投影(三维点):
     返回 三维点.xy / (三维点.z + 14)
 函数 f四边形散焦覆盖(像素, 四角, 缩放):

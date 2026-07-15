@@ -1,250 +1,217 @@
-# 技术簇：复刻、致敬、完整 demo 与工程案例
+# 技术簇：复刻、致敬、完整 Demo 与工程案例
 
 [返回技术簇规范](说明.md) | [返回教学手册目录](../说明.md) | [对应章节](../06-完整作品/04-复刻致敬与完整Demo.md)
 
-复刻与完整 demo 的学习价值不在“像不像原作”这一句，而在限制条件下如何重建系统：没有模型、没有传统资源管线、没有引擎对象树，却要表达关卡、人物、镜头、UI、音频、复古设备或电影段落。学习时先列原作必须保留的识别信号，再看 shader 用哪些程序结构替代模型、贴图、动画、音轨和交互。
+## 这个技术簇解决什么问题
 
-## 学习问题
+完整复刻案例要在 Shadertoy 的少量 Pass、纹理通道和逐像素执行模型中，重建传统引擎本来分散在资产、世界表示、游戏状态、相机、声音、UI 和显示设备里的职责。最终画面“像原作”只是结果，真正可学习的是作者选择了哪一种最小系统来保留原作识别信号。
 
-- 一个 Shadertoy 如何承载完整游戏场景、短片、loader、音乐 demo 或电影海报。
-- 复刻案例里哪些是可迁移结构，哪些只是具体 IP、镜头、素材或旋律。
-- 如何拆解数据编码：sprite、字体、block 图像、brush、sector、bitfield、Sound pass pattern。
-- 如何写改写边界说明：保留技术方法，替换具体题材与素材。
+- 关卡复刻要决定世界由凸 Brush、CSG 距离场、Sector/墙段还是二维精灵层表达。
+- 交互作品要把键盘、玩家状态、碰撞、弹丸和选项编码进反馈纹理。
+- 音画短片要用绝对时间、BPM 或 cue 表让 Image 与 Sound 独立重建同一段落。
+- 复古媒体要先实现低分辨率像素、字符属性和有限调色板，再模拟 CRT、磁带或芯片声音。
+- 固定电影镜头可以混合三维命中、二维替身、屏幕剪影和经验光束，不必把所有元素建进同一空间。
 
-先用这张表分类：
+前置知识包括：Pass 与通道、反馈生命周期、射线求交/SDF、二维图层合成、位段与常量解码、Sound Pass 逐样本求值。读者不需要先熟悉原游戏引擎，但必须能区分“运行时算法”和“离线生成的固定数据”。
 
-| 类型 | 代表案例 | 主要学习点 |
+## 完整工程的共同流程
+
+```text
+函数 f构建Shader完整作品(宿主输入, 绝对时间, 上一帧状态, 程序资产):
+    [1] 资产 = f解码关卡精灵字体图像与乐谱(程序资产)
+    [2] 时钟 = f解析绝对时间节拍段落与事件表(绝对时间)
+    [3] 当前状态 = f读取并更新输入玩家相机菜单与事件(宿主输入, 上一帧状态, 时钟)
+    [4] 几何记录 = f按专用世界表示查询可见内容(资产.世界, 当前状态.相机)
+    [5] 画面 = f解释材质并按深度或显式层序合成(几何记录, 资产, 时钟)
+    [6] 声音 = f从同一时钟逐样本重建乐谱音效与空间事件(时钟, 当前状态)
+    [7] 最终颜色 = f按目标媒体做低分辨率CRT故障辉光与调色(画面, 时钟)
+    [8] 写回 当前状态、几何缓冲、烘焙资源或历史颜色
+    返回 (最终颜色, 声音, 下一帧数据)
+```
+
+### 关键算法
+
+**1. 程序资产先定义“世界里有什么”。** 常量表可以保存 Brush 平面、Sector 墙段、sprite 行、字体位图、压缩图块和乐谱事件。运行时只按固定 schema 解码和解释；更换关卡、人物或图片通常需要重新导出数据，而不是改一个材质参数。
+
+**2. 时间轴是完整作品的导演状态。** 固定 cue 让任意时间点都能重建相机、爆炸、字幕和歌曲段落。BPM 只适合音乐网格；电影事件常直接用秒。多处散落偏移也能工作，但修改片长时容易错位。
+
+**3. 只有真正交互的作品需要跨帧游戏状态。** 纯演出可由绝对时间无状态重建；Quake 则必须保存位置、速度、相机、菜单、弹丸和选项。把可重建的时间动画也写进反馈，会增加重置和跳播复杂度。
+
+**4. 世界表示必须与原作结构和目标镜头匹配。** 凸 Brush 适合平面关卡与碰撞，Sector 适合 2.5D 地板/墙段，CSG SDF 适合固定镜头城堡，二维 sprite painter 适合横版关卡。它们视觉上都能“复刻游戏”，运行时查询却完全不同。
+
+**5. 完整画面常是异构合成。** 三维世界先给深度和材质，旗帜、火焰、城市、云、人物或字幕再用解析平面、剩余 alpha 或调用顺序叠加。固定镜头使二维替身成立；移动相机时这些层可能立刻穿帮。
+
+**6. Sound Pass 与 Image 共享事件，不共享波形状态。** 每个声音样本从绝对时间重算 pattern、包络、音色与延迟。Image 通常不读取 Sound 输出；音画同步来自同一 BPM/cue。只有 Speed Drive 80 直接读取外部 musicstream 的时间与频谱。
+
+**7. 复古感先来自内容约束，再来自显示后期。** 320x240 射线、32x24 字符属性、2-bit sprite 和有限调色板决定轮廓；扫描线、荫罩、暗角和 gamma 只负责显示设备。关闭 CRT 后，逻辑内容应仍然完整。
+
+**8. Pass 写回是一份跨阶段契约。** 状态表、GBuffer、lightmap、历史颜色和程序 atlas 都要明确地址、通道语义与生命周期。声明输入不代表源码使用：Quake 的 Buffer D 绑定自反馈却没有读取，Brainfiller 的历史是固定 0.5 EMA而非样本计数平均。
+
+## 案例家族与阅读顺序
+
+| 角色 | 案例 | 建立的核心判断 |
 |---|---|---|
-| 游戏/关卡复刻 | #144 Quake、#375 E1M1、#52 Mario 1-1 | 输入状态、关卡结构、sprite/sector/brush、UI、Sound pass、复刻边界。 |
-| 复古设备/媒体管线 | #593 SHTOY128、#526 Terminator | 低分辨率逻辑屏、压缩字体/图像、CRT present、程序音乐。 |
-| 电影/海报复刻 | #631 Fight Club、#901 The Exorcist | 固定镜头分层、3D/2D 混合、体积光、剪影、cue sheet。 |
-| 完整音画 intro | #699 Brainfiller、#300 starDust、#471 Oblivion | 视觉、Sound pass、节拍、路径追踪、cue 事件表。 |
-| 外部数据转 shader | #534 Unreal Intro、#144 Quake | brush/CSG/plane/atlas/lightmap 数据如何变成 shader 内结构。 |
+| 锚点：固定镜头拆层 | [The Exorcist](../../../01-深读源文档/逐篇分析/ftGSDV-The_Exorcist.md) | 用三维街景、经验光束、湿地反射和二维人物解释“复刻不等于统一建模”。 |
+| 锚点：低分辨率媒体 | [Mario World 1-1](../../../01-深读源文档/逐篇分析/XtlSD7-_SIG15_Mario_World_1-1.md) | 精灵常量、时间脚本、Sound Pass 和 CRT 构成最容易看清的完整二维管线。 |
+| 锚点：专用关卡查询 | [E1M1 - Hangar](../../../01-深读源文档/逐篇分析/lsSXzD-E1M1_-_Hangar.md) | Sector、墙段奇偶覆盖和 billboard 说明老 FPS 不必使用 SDF。 |
+| 锚点：音画 cue | [Oblivion](../../../01-深读源文档/逐篇分析/XtfXDN-_SIG15_Oblivion.md) | 五个 cue 统一无人机、相机、特效与 Sound，是短片结构的标准例。 |
+| 锚点：程序音画渲染 | [Brainfiller](../../../01-深读源文档/逐篇分析/lctGRB-20240331_Brainfiller.md) | 程序单元遍历、路径追踪 EMA 与高成本 Sound 合成组合成 4K intro。 |
+| 变体：设备模拟 | [SHTOY128](../../../01-深读源文档/逐篇分析/XlBGz3-SHTOY128.md) | 逻辑内容从像素关卡换成字符属性屏，声音换成三轨 AY 芯片模型。 |
+| 边界：外部音乐输入 | [Speed Drive 80](../../../01-深读源文档/逐篇分析/4ldGz4-_SH16B_Speed_Drive_80.md) | musicstream 同时提供时间与频谱，不是完全无资源的固定 cue 演出。 |
+| 高阶：完整 Shader 引擎 | [Quake / Introduction](../../../01-深读源文档/逐篇分析/lsKfWd-Quake_Introduction.md) | 资源初始化、状态、碰撞、Brush、GBuffer、Lightmap、材质、UI 与呈现全部跨 Pass 协作。 |
 
-## 最小案例
+建议按 `The Exorcist -> Mario -> E1M1 -> SHTOY128 -> Oblivion -> Brainfiller -> Speed Drive 80 -> Quake` 阅读。先学固定构图、二维资产和专用空间，再进入音画管线、路径追踪与多 Pass 小引擎。
 
-### #901 The Exorcist
+## 子路线一：程序资产与离线转译
 
-它适合做“固定参考图拆层”的入口。背景街景是 3D SDF/raymarch，体积光束单独 march，地面有简化二次反射，前景人物是屏幕空间 2D SDF 剪影。它说明复刻参考图时不需要所有元素都进入同一套 3D 系统，固定镜头下可以大胆混合 3D、2D、后期和经验光效。
+[Unreal Intro](../../../01-深读源文档/逐篇分析/ls2SDD-Unreal_Intro.md) 的注释明确说明关卡 Brush 先由外部工具识别为长方体或“包围盒 + 少量裁剪平面”，再生成大段 `min/max/cuboid/plane` CSG 源码。运行时 `scene` 每步顺序求值整段表达式；成本来自 Brush 数量乘最多 130 步。这里的核心资产不是纹理，而是生成后的代码。
 
-### #52 Mario World 1-1
+[Quake / Introduction](../../../01-深读源文档/逐篇分析/lsKfWd-Quake_Introduction.md) 把轴向 Brush、非轴向平面、材质、BVL 节点和 atlas tile 压成整数表，运行时再解码并解析求交。[E1M1](../../../01-深读源文档/逐篇分析/lsSXzD-E1M1_-_Hangar.md) 把九个 Sector 的墙段和材质分派直接写进函数调用；[Mario](../../../01-深读源文档/逐篇分析/XtlSD7-_SIG15_Mario_World_1-1.md) 用四进制数字保存每像素 2 bit 的 sprite。
 
-它适合做“复古媒体管线”的入口。压缩 sprite、world coordinate、时间轴关卡脚本、Sound pass chiptune 和 CRT 后期组成完整 2D 复刻。它不是完整可玩游戏引擎，而是一段用时间脚本组织的演出流程。
+[Terminator](../../../01-深读源文档/逐篇分析/MdSXzG-Terminator.md) 更接近图像编码：一个浮点块的指数和尾数恢复 9 位 x、9 位 y 与 9 位亮度字段，再从样本纹理拼 20x20 重构表。[SHTOY128](../../../01-深读源文档/逐篇分析/XlBGz3-SHTOY128.md) 则让每个浮点常量保存四个字符，另用位图常量保存字体。共同原则是先写 schema，再解释运行时解码；不能把固定数据表误称为能自动生成任意内容的算法。
 
-## 标准案例
+## 子路线二：四种游戏世界表示
 
-### #144 Quake / Introduction
+### 1. Quake：凸 Brush 解析求交
 
-这是 Shadertoy 工程化上限案例。Common 定义 atlas、GBuffer、lightmap、材质和状态编码；Buffer A 生成程序纹理、mipmap、输入、碰撞和玩家状态；Buffer B 做 brush ray tracing 并输出 GBuffer/lightmap；Buffer C 累积 lightmap 和 UI/font 资源；Buffer D 做材质采样、动态效果和 debug；Image 合成控制台、HUD、motion blur、CRT 和最终第一人称画面。
+轴向 Brush 使用 slab 盒；非轴 Brush 对每个平面求交，取所有入射平面的最大 `t_enter` 与所有出射平面的最小 `t_leave`，仅当区间有效时命中。十个轴向和十个非轴 BVL 节点先裁候选。相同平面数据还进入 Buffer A 的玩家碰撞，使渲染和运动共享关卡定义。
 
-读它时先画 pass 数据流，不要从某个函数开始。它最适合拆成六门课：brush tracing、atlas/mipmap、lightmap baking、玩家碰撞、GBuffer present、HUD/console。
+### 2. Unreal：生成式 CSG 距离场
 
-### #375 E1M1 - Hangar
+长方体距离通过 `min` 并入、通过 `max(d,2-cuboid)` 挖空，斜面用 `max` 裁切。它便于固定镜头下 raymarch 和程序材质，却不是严格保守 SDF；无远裁剪的 130 步循环耗尽后仍继续着色最后采样点。
 
-这是 Doom 风格 sector renderer。视觉 pass 用 `BeginSector/Wall/Open/Upper/Lower/EndSector` 组织 2.5D 关卡，sprite mask 放置桶、尸体等细节，材质函数重建低分辨率地面、墙、门、灯箱和毒液池。Sound pass 用 MIDI-like note、instrument 和 `PlayMidi` 合成音乐。
+### 3. Doom：Sector 与墙段
 
-它适合学习老 FPS 空间不是通用 raymarch，而是 sector、墙段、地板/天花高度和 billboard sprite 的系统。
+每条启用墙段都执行二维射线/线段解析交叉；地板和天花用穿越奇偶数判断是否落在 Sector 多边形内。`Null` 墙不直接绘制，却必须更新覆盖计数。默认测试九个 Sector 与四个 billboard，没有 raymarch 或数值收敛。
 
-### #593 SHTOY128
+### 4. Mario：二维 painter 世界
 
-这是复古设备约束案例。Image pass 先在 256x192 逻辑屏幕里画 loader、滚动文本、编辑器和 Spectrum 颜色属性，再做 CRT mask、暗角和 gamma。Sound pass 复刻 AY 三通道芯片：pattern、ornament、方波、噪声和声道混音共同构成 chiptune。
+世界 x 坐标由时间脚本滚动，地面、砖块、管道、敌人、Mario 和前景按函数调用顺序覆盖。角色动作来自固定事件比较和局部正弦跳跃，不保存游戏状态。它重建的是一段可跳播演出，不是可交互平台游戏。
 
-学习重点是“模拟设备约束”。不是给高清 UI 加扫描线，而是先把内容放进低分辨率规则、字符 bitfield 和颜色属性限制里。
+这四类不能混成“程序关卡”一个算法标签。选择标准是场景维度、是否交互、原作拓扑和相机自由度。
 
-## 变体案例
+## 子路线三：Quake 的多 Pass 小引擎
 
-### #534 Unreal Intro
+Quake 是本章唯一必须先读 Pass 图再读函数的案例：
 
-它是外部关卡 brush 到 shader CSG 的案例。大量 `scene` 代码来自 Unreal level brush 转换，`cuboid`、裁剪平面和 CSG 组合城堡、塔楼、洞口和楼板；`sceneMaterial` 把位置和距离映射到砖墙、屋顶、岩石、地面、旗帜和火焰纹理；`cameraPoint` 用多段 `smoothstep` 复刻约 29 秒飞行动线。
+1. **Common** 定义材质、atlas、状态结构、编码和资源表。
+2. **Buffer A** 自反馈保存玩家/相机/选项/弹丸/统计，处理键盘与碰撞，并生成程序 atlas 与 mip。
+3. **Buffer B** 前 32 帧烘焙 lightmap；之后解析求交 Brush，受最近 Brush 深度限制地 march 实体，输出 GBuffer。
+4. **Buffer C** 自反馈累计 lightmap，执行一次 dilation，并承载四逻辑行压 RGBA 的字体/UI 资源。
+5. **Buffer D** 解码 GBuffer，采样世界或实体材质，加入粒子、液体、天空、光柱、武器和调试显示；绑定的自反馈通道未被 GLSL 读取。
+6. **Image** 从深度重建世界点，用上一帧相机做运动重投影，固定采样 D 九次，再覆盖控制台、HUD 和菜单。
 
-它适合学习“数据转换管线”，不适合鼓励手工维护同等规模 CSG。
+关键跨 Pass 契约是 `R=八面体压缩法线，G=光照，B=归一化深度，A=(material<<3)|(axis<<1)|edge`。Buffer A 还从 B 的深度反投影开火命中，因此 GBuffer 错误会同时破坏画面和游戏规则。Lightmap 使用 8 个 AA 样本乘四个区域，严格 32 帧结束，不依赖数值收敛。
 
-### #631 Fight Club End Scene
+## 子路线四：时间轴与电影式 cue
 
-它是电影时间轴案例。ROOM 用 SDF raymarch 画室内，CITY/EXPLOSIONS/PARTICLES 用屏幕空间函数画窗外事件，SILHOUETTES/TEXT/POST 叠前景人物、字幕、抖动和调色。Sound pass 合成爆炸、riff、sub bass 和 echo。`eStart/wtcStart` 统一控制爆炸、字幕、闪光和震动。
+[Speed Drive 80](../../../01-深读源文档/逐篇分析/4ldGz4-_SH16B_Speed_Drive_80.md) 用 musicstream 通道时间驱动道路位置，在 25、59、67、77、100 秒附近切换场景和机位；后写条件覆盖先写条件，不是互斥状态机。[Unreal Intro](../../../01-深读源文档/逐篇分析/ls2SDD-Unreal_Intro.md) 用 `mod(t,29)` 循环镜头，各中心时间附近的平滑脉冲直接叠到位置和旋转。
 
-它适合学习 cue sheet：同一张事件表同时驱动画面分层和声音事件。
+[Fight Club End Scene](../../../01-深读源文档/逐篇分析/ltlXzl-_SIG15_Fight_Club_End_Scene.md) 用约 15、16.5、17.7、18 秒的散落偏移对齐声音、坍塌、爆炸、抖动和字幕。[Oblivion](../../../01-深读源文档/逐篇分析/XtfXDN-_SIG15_Oblivion.md) 则先定义 0、14、24、29、48 秒五个 cue，再让路径、相机、枪臂、扫描器与声音共同读取，结构更容易审计。
 
-### #699 Brainfiller
+[Mario](../../../01-深读源文档/逐篇分析/XtlSD7-_SIG15_Mario_World_1-1.md) 在变大与旗杆事件中从相机时间扣除 2 秒和 1.5 秒暂停；[starDust](../../../01-深读源文档/逐篇分析/4sSSWz-starDust.md) 用 1.7 秒音乐 pattern 对齐视觉时间推进 2 的 16/32/64 段落节点。时间轴是否清晰，直接决定作品能否跳播、调试和替换片长。
 
-它是 4K intro 级程序路径追踪音画案例。Buffer A 用 quadtree cell traversal、解析 box/sphere、emissive panel 和 single-buffer accumulation 生成黑色数据城市；Sound pass 合成 kick、hihat、clap、riff、drone 和 sidechain。
+## 子路线五：Sound Pass 是作品管线
 
-它说明完整 demo 可以没有外部模型、贴图或音频文件，复杂度来自程序 cell、材质打包、路径追踪反馈和 `mainSound` 编曲。
+本章八篇具有 Sound Pass，且都按声音采样时间独立求值：
 
-### #526 Terminator
+| 案例 | 声音组织 | 主要成本或边界 |
+|---|---|---|
+| [Brainfiller](../../../01-深读源文档/逐篇分析/lctGRB-20240331_Brainfiller.md) | 鼓、sidechain、128 分音 riff、Oidos drone | 前 224 拍每样本最多 2500 个随机 partial。 |
+| [E1M1](../../../01-深读源文档/逐篇分析/lsSXzD-E1M1_-_Hangar.md) | 八张 MIDI 式宏音符表 | 每样本从头查询八轨，输出单声道。 |
+| [Fight Club](../../../01-深读源文档/逐篇分析/ltlXzl-_SIG15_Fight_Club_End_Scene.md) | 爆炸、riff、低音、十级回声 | 11 组双爆炸每样本最多 66 次噪声纹理读取。 |
+| [SHTOY128](../../../01-深读源文档/逐篇分析/XlBGz3-SHTOY128.md) | 三轨 AY、ornament、音量表与共享噪声 | 设备模型决定音色，而不是普通波形换皮。 |
+| [Oblivion](../../../01-深读源文档/逐篇分析/XtfXDN-_SIG15_Oblivion.md) | 引擎、枪声、提示、人声与三次延迟 | `allsounds` 对当前和三个过去时刻完整求值四次。 |
+| [Terminator](../../../01-深读源文档/逐篇分析/MdSXzG-Terminator.md) | 12-step 节奏、192-step lead/pad、FM 齐奏 | 主混音 26 voice，delay 使其近似翻倍为 52。 |
+| [Mario](../../../01-深读源文档/逐篇分析/XtlSD7-_SIG15_Mario_World_1-1.md) | 宏乐谱与固定游戏音效事件 | Sound 提前 0.1 秒做人为听觉补偿。 |
+| [starDust](../../../01-深读源文档/逐篇分析/4sSSWz-starDust.md) | 16-step pattern 与局部共振器回放 | 主奏每样本 33 次更新，delay 开启时最多 66 次。 |
 
-它是图像压缩常量加 FM 音乐。`decodeBlock` 从浮点常量解析 block 坐标和亮度系数，`marchBlock4` 做邻块队列和 deblocking，主图再叠磁带扰动、红眼、CRT flicker 和节奏亮度。Sound pass 用 rhythm/lead/pad pattern、FM 波形、包络、unison 和 delay 复现主题动机。
+“无状态”指每个样本不读取上一个样本，不代表计算便宜。解析 delay 往往把整套合成器再求值一次；局部重放共振器则用几十次历史冲激重建一个本来有状态的滤波器。
 
-它适合学习“小图像如何压进 shader 常量”，同时也要标出肖像和旋律的复刻边界。
+## 子路线六：程序路径追踪音画 Demo
 
-### #471 Oblivion
+Brainfiller 的 Buffer A 每帧取 15 条相机路径，每条共享最多 30 次循环。一次循环可能只是跨越当前四叉树 cell，也可能命中 box/sphere 并产生反弹，所以理论上限是 450 次“跨格或表面事件”，不是 30 bounce。每个负 z 单元位置又固定做五层细分。
 
-它是 cue-sheet cinematic shader。`cueINCLOUDS/cueFLYIN/cueFRONTOF/cueTHREAT/cueFLYOFF` 先定义叙事阶段，`dronePath`、`cameraAni`、gun、scanner、cloud、heat haze 和 Sound pass 都服从同一时间轴。复杂 SDF 无人机用 stack raymarch 收集多层近表面，再按 alpha 合成薄壳和发光部件。
+解析盒/球只接受当前设计中的外部近根；材质分支用 Fresnel 概率和补偿更新通量，没有显式直接光采样，照明主要靠路径撞到发光面板与循环后的环境脉冲。历史 `mix(current,previous,0.5)` 是约两帧记忆的 EMA，作用是抑制闪烁，不是按样本计数无限收敛。
 
-它适合学习短片结构：先读 cue，再读模型。
+这是“完整 demo”和“路径追踪教材”的边界：作品结构值得学，但 `gen` 首轮未初始化、固定短历史和超高成本 Sound 都必须在可维护版中显式处理。
 
-## 边界案例
+## 子路线七：异构画面分层
 
-### 复刻不是素材库
+[Fight Club](../../../01-深读源文档/逐篇分析/ltlXzl-_SIG15_Fight_Club_End_Scene.md) 只用 SDF march 室内；窗外城市、坍塌和爆炸是屏幕空间图形，人物与字幕最后覆盖。[Oblivion](../../../01-深读源文档/逐篇分析/XtfXDN-_SIG15_Oblivion.md) 在最多 55 步内收集六个像素锥候选、只保留四层，再按剩余 alpha 补地面、天空、七层云和扫描器。
 
-Mario、Doom、Quake、Unreal、Terminator、Fight Club、The Exorcist 都涉及明确原作记忆。教学中可学习结构、数据编码、镜头和约束，不应把具体图像、旋律、logo、关卡或人物当成通用资产。
+[The Exorcist](../../../01-深读源文档/逐篇分析/ftGSDV-The_Exorcist.md) 主街景最多 80 步，地面水坑可追加 50 步反射，光束另 march 最多 80 步，人物却只是最终屏幕遮罩。固定相机是二维人物和专用建筑成立的前提。[Unreal Intro](../../../01-深读源文档/逐篇分析/ls2SDD-Unreal_Intro.md) 也在城堡命中后，以解析平面和主深度门控叠旗帜与火把。
 
-### 完整 demo 不等于大型场景
+分层的判断顺序是：这一层是否需要参与深度、阴影、反射和相机运动？若只需固定构图中的覆盖与动画，二维或解析平面通常更便宜；若镜头自由移动，就要把它纳入真实世界表示。
 
-大型场景簇关注材质 ID、模块化和镜头。复刻/demo 簇关注“系统重建”：某个已知关卡、设备、电影片段、intro 或音画作品如何被压进 shader 环境。
+## 子路线八：低分辨率与媒体呈现
 
-### 有 Sound pass 不等于音乐可视化
+[E1M1](../../../01-深读源文档/逐篇分析/lsSXzD-E1M1_-_Hangar.md) 在发射射线前把屏幕吸附到 320x240，所以墙段、billboard 和材质坐标共同稳定在像素格。[Mario](../../../01-深读源文档/逐篇分析/XtlSD7-_SIG15_Mario_World_1-1.md) 先按至少 224x192 的整数倍率求游戏像素，再叠 240 行扫描线和横向 640 周期荫罩；其 `CRTCurveUV` 只做越界与暗角，未重采样内部游戏画面。
 
-很多完整 demo 的声音是程序合成，与画面共享时间轴。它们不一定读取 FFT 或 waveform。前端和文档要显示 Sound pass 结构，而不是只按“音频输入”归类。
+[SHTOY128](../../../01-深读源文档/逐篇分析/XlBGz3-SHTOY128.md) 先构造 32x24 字符格、前景/背景属性、bright 和边框，再叠 RGB mask、扫描波、闪烁、暗角和 gamma。关闭后处理时字符和 loader 动画仍完整。[Terminator](../../../01-深读源文档/逐篇分析/MdSXzG-Terminator.md) 是边界：主体来自压缩灰度图块，磁带横向撕裂发生在图块查询前，红眼、蓝色故障和 CRT 闪烁属于识别性媒体层。
 
-### 静态截图经常不够
+## 性能与停止条件审计
 
-Loader、intro、电影场景和音乐 demo 都需要时间点、阶段、Sound pass 和 cue sheet。单帧只能证明可渲染，不能代表完整作品。
+完整作品的标题容易掩盖真实预算，至少要记录：
 
-## 核心读法
+- Quake：lightmap 固定 32 帧；实体最多 96 步并受最近 Brush 深度裁剪；Image 固定九次运动模糊采样。
+- Speed Drive 80：主场景 64 步、简化反射 16 步、雾 32 层、径向模糊 16 样本。
+- Unreal Intro：130 步、`d<0.1` 停止，无远裁剪和耗尽后的命中确认。
+- Fight Club：室内 60 步、阴影固定 35 步，法线和边缘还会额外查询场。
+- Oblivion：最多 55 步，接受六个候选但只保存四层；阴影 12 步、云七层。
+- The Exorcist：主追踪 80、反射 50、光束 80、阴影 30；自适应 AA 边缘像素把整套场景求值增至五样本。
+- starDust：常规视觉测试 128 个解析平面，不是 raymarch；Sound 主奏最多 66 次局部共振更新。
 
-### 1. 先列原作信号
+源码注释和作品描述不能替代计数。Oblivion 的注释声称更多 stack 点，实际只有 `hits==6` 和 `vec4` 容量；Quake 的 Buffer D 虽绑定自身输入，源码却不读取；这些都应以执行路径为准。
 
-复刻前先写“必须保留的识别信号”：
+## 分类边界
 
-- 关卡：空间拓扑、材质语言、HUD、相机高度、武器/角色。
-- 设备：分辨率、字体、颜色属性、音频芯片、显示失真。
-- 电影：构图、光源、剪影、关键事件、字幕或画面震动。
-- Intro：logo、节拍、段落、材质、主视觉、音频层。
+### 复刻不是一种渲染算法
 
-然后看 shader 如何用低成本方法替代资产。
+Quake、Doom、Unreal 和 Mario 分别使用 Brush、Sector、CSG SDF 与二维 painter。它们共享“系统重建”目标，不共享空间查询器。技术索引应同时保留复刻簇和真实算法簇。
 
-### 2. 找数据编码
+### 完整 Demo 不等于交互应用
 
-复刻案例里的数据常见形式：
+Mario、Unreal、Fight Club、Oblivion 和 starDust 都能由绝对时间跳播重建，不保存玩家状态。Quake 才是有输入、碰撞、菜单和弹丸的运行时应用。不要把时间脚本描述成游戏状态机。
 
-- sector 和墙段：Doom 风格空间。
-- brush plane / CSG：Quake、Unreal 风格空间。
-- compressed sprite：Mario。
-- font bitfield / character stream：SHTOY128。
-- sample block image compression：Terminator。
-- cue sheet / scene table：Oblivion、Fight Club、intro。
-- Sound pass pattern：SHTOY128、Mario、Terminator、Brainfiller。
+### Sound Pass 不等于音频可视化
 
-### 3. 区分可迁移结构和不可迁移内容
+八个程序 Sound 案例都由绝对时间合成，视觉不读取其波形。Speed Drive 80 是例外：它读取外部 musicstream 时间和频谱，缺失通道会让演出时钟与仪表同时失效。
 
-可迁移结构包括：
+### CRT 不等于复古内容
 
-- 低分辨率逻辑屏再 CRT present。
-- sector renderer。
-- brush/plane ray tracing。
-- compressed sprite decoder。
-- `Hit(d,id,p)` 材质 ID。
-- cue sheet 驱动画面和声音。
-- path tracing accumulation。
-- Sound pass pattern 和分轨。
+低分辨率射线、字符属性、2-bit sprite 和有限调色板是内容约束；扫描线和暗角是呈现。只有后者的高清画面仍是现代内容套滤镜。
 
-不可直接迁移内容包括具体关卡布局、商标文本、角色、电影构图、图像压缩表和旋律。
+### 固定镜头近似不等于通用场景
 
-### 4. 给完整作品画数据流
+The Exorcist 的人物不在三维世界，Fight Club 的城市是二维，Unreal 的旗帜/火焰是解析平面。它们在指定镜头下有效，不能直接支持自由相机、统一阴影和反射。
 
-完整 demo 至少要画：
+### 固定 IP 数据不等于可复用资产
 
-- pass 数据流。
-- 时间线。
-- 资源/数据编码表。
-- 画面分层。
-- Sound pass 分轨。
-- 预览能力与缺口。
-- 授权和 reference-only 边界。
+具体关卡、sprite、肖像块、字幕、logo 和旋律只用于理解编码协议。可迁移的是数据 schema、查询器、时间轴、合成与显示管线；替换题材必须重新生成内容并检查授权。
 
-## 常见误解
+## 12 个案例的完整落位
 
-- 误解 1：复刻案例只要看最终像不像。更重要的是原作信号被怎样拆成代码结构。
-- 误解 2：单 shader 可以直接变成通用引擎。多数复刻强绑定固定场景、固定镜头或固定时间轴。
-- 误解 3：Sound pass 是附属。很多完整 demo 的声音和画面共享 cue，是作品结构的一部分。
-- 误解 4：CRT 后期就能代表复古。真正的复古通常先有低分辨率逻辑屏、调色限制和数据编码。
-- 误解 5：外部数据转 CSG 后就容易维护。没有生成管线时，大段 CSG 手改成本很高。
-- 误解 6：程序复刻没有版权风险。教学分析可以保留来源和边界，公开复用要替换具体题材和素材。
+| 主路线 | 案例 |
+|---|---|
+| 多 Pass 交互引擎 | Quake / Introduction |
+| 专用游戏空间 | Quake、Unreal Intro、E1M1、Mario World 1-1 |
+| 音画时间轴 | Speed Drive 80、Brainfiller、Unreal Intro、Fight Club、SHTOY128、Oblivion、Terminator、Mario、starDust |
+| 程序资产解码 | Quake、Unreal Intro、E1M1、Fight Club、SHTOY128、Terminator、Mario、starDust |
+| 路径追踪 Demo | Brainfiller |
+| 固定镜头异构合成 | Unreal Intro、Fight Club、Oblivion、The Exorcist |
+| 低分辨率/媒体呈现 | E1M1、SHTOY128、Terminator、Mario |
+| 程序 Sound Pass | Brainfiller、E1M1、Fight Club、SHTOY128、Oblivion、Terminator、Mario、starDust |
 
-## 练习路线
+同一案例进入多个路线是必要的，因为完整作品本来就是多个系统的组合。主学习位置由它最适合第一次讲清的系统决定，辅助路线用于横向比较。
 
-### 练习 1：参考图拆层
+## 阅读本章后应能回答
 
-选 #901 The Exorcist，列出固定相机、街景、体积光、湿地反射、2D 人物剪影和后期。分别开关每层，写出哪些层需要 3D，哪些层适合屏幕空间。
-
-### 练习 2：复古 2D 媒体管线
-
-借鉴 #52 Mario 或 #593 SHTOY128，写一个 8x8 原创 sprite、4 小节原创旋律和 CRT present。保留管线，替换具体商业素材。
-
-### 练习 3：最小 sector renderer
-
-借鉴 #375 E1M1，用墙面列表、地板/天花高度和 billboard sprite 渲染一个原创小走廊。输出当前墙段、sector id 和 sprite mask。
-
-### 练习 4：brush/CSG 数据转换
-
-借鉴 #534 Unreal Intro，用 3 个 box 和 1 个斜面生成一段 GLSL CSG。保留源数据表和生成代码，说明哪些不应手改。
-
-### 练习 5：cue sheet 短片
-
-借鉴 #471 Oblivion 或 #631 Fight Club，写 20 秒原创 cue sheet，让相机、主体、特效、字幕和 Sound pass 事件共用时间表。
-
-### 练习 6：音画 demo 分轨
-
-借鉴 #699 Brainfiller 或 #526 Terminator，把 Sound pass 拆成 kick、lead、pad、noise 和 delay。让画面亮度或事件使用同一个 beat 值，而不是读取音频。
-
-## 前端展示建议
-
-### 复刻工程卡片
-
-详情页应显示：
-
-- 原作信号：关卡、设备、电影、intro、音乐。
-- 可学习结构：sector、brush、sprite、cue、Sound pass、CRT。
-- reference-only 边界：IP、许可证、音频听感缺口、固定镜头。
-
-### 数据编码 inspector
-
-可为不同案例提供：
-
-- sprite decoder。
-- font bitfield。
-- image block decoder。
-- sector wall list。
-- brush/CSG group。
-- cue sheet。
-- Sound pass pattern。
-
-### 时间线与音频
-
-复刻/demo 类需要：
-
-- fixed-time screenshot strip。
-- cue timeline。
-- Sound pass 分轨或波形占位。
-- visual layer solo。
-- pass graph。
-
-### 技术簇匹配关键词
-
-前端匹配应覆盖：
-
-- `composition.remake-demoscene`
-- 复刻、致敬、完整 demo、remake、tribute、demo production、compressed asset、procedural scene。
-- Quake、Doom、Mario、Unreal、Fight Club、Terminator、ZX Spectrum、loader、CineShader。
-- sector、brush、CSG、sprite、chiptune、Sound pass、CRT、cue sheet、audiovisual、mainSound。
-
-## 推荐阅读顺序
-
-1. #901 The Exorcist，学习固定参考图拆层。
-2. #52 Mario World 1-1，学习 sprite、时间轴、Sound pass、CRT。
-3. #593 SHTOY128，学习设备约束和 AY 音频。
-4. #375 E1M1，学习 sector renderer 和程序音乐。
-5. #534 Unreal Intro，学习外部 brush 数据到 CSG。
-6. #631 Fight Club，学习电影 cue sheet 和画面/声音同步。
-7. #699 Brainfiller，学习路径追踪音画 intro 和 Sound pass 分轨。
-8. #144 Quake，最后读工程上限，多 pass 小引擎。
-
-## AI 检索与改写用途
-
-当用户提出“做一个 Doom 风格 shader”“把电影海报变成 shader”“复古 loader 界面”“用 Shadertoy 做完整音画 demo”时，AI 应先命中本簇，并返回：
-
-- 结构路线：原作信号、数据编码、pass 分工、时间线、Sound pass。
-- 代表案例：#144、#375、#52、#593、#631、#699、#901。
-- 改写边界：替换具体 IP、角色、关卡、旋律和图像压缩表，保留技术管线。
-- 验证建议：多时间点预览、Sound pass 播放、layer solo、数据编码 inspector。
+- 原作的识别信号分别由关卡数据、材质、相机、时间轴、声音、UI 和显示设备中的哪一层承担。
+- 固定内容以什么 schema 编进常量或生成式源码，运行时解释器输出什么。
+- 世界使用 Brush、Sector、SDF/CSG、解析基元还是二维图层，查询怎样停止或覆盖。
+- 哪些状态必须跨帧保存，哪些事件可从绝对时间直接重建。
+- Image 与 Sound 共享的是 BPM/cue、外部音频数据，还是仅仅相似的硬编码时间。
+- 低分辨率发生在射线/精灵求值前，还是只在最终颜色后处理阶段。
+- 每个 Pass 的真实输入输出、循环预算、历史有效性和耗尽边界是什么。
+- 哪些结构可以迁移到原创作品，哪些关卡、图像、角色、文本与旋律必须替换。

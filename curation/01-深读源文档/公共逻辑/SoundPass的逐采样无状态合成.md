@@ -41,5 +41,13 @@
 
 ## 已接入案例
 
+- [Brainfiller](../逐篇分析/lctGRB-20240331_Brainfiller.md)：每个声音样本重算鼓组、128 分音 riff 和最多 2500 partial 的 drone。
+- [E1M1 - Hangar](../逐篇分析/lsSXzD-E1M1_-_Hangar.md)：每样本从八张宏音符表重建单声道乐器混音。
+- [Fight Club End Scene](../逐篇分析/ltlXzl-_SIG15_Fight_Club_End_Scene.md)：爆炸噪声、riff 高通差分与十级回声全部从绝对时间重算。
+- [SHTOY128](../逐篇分析/XlBGz3-SHTOY128.md)：三轨 AY 音高、ornament、音量表和共享噪声逐样本合成。
+- [Oblivion](../逐篇分析/XtfXDN-_SIG15_Oblivion.md)：当前事件和三次延迟各自完整重算包含引擎、枪声与语音的 `allsounds`。
+- [Terminator](../逐篇分析/MdSXzG-Terminator.md)：26 个齐奏 voice 的主混音和延迟副本都由绝对时间独立求值。
+- [Mario World 1-1](../逐篇分析/XtlSD7-_SIG15_Mario_World_1-1.md)：乐谱、跳跃、金币和旗杆音效从绝对事件表重建。
+- [starDust](../逐篇分析/4sSSWz-starDust.md)：33 次局部共振器回放近似有状态音色，延迟通过重算过去时刻实现。
 - [My First Shader Sound](../逐篇分析/MtGSWc-My_First_Shader_Sound.md)：以 `mainSound(int samp,float t)` 直接混合鼓、贝斯、和弦与旋律。
 - [Abandoned base](../逐篇分析/XsSSRW-Abandoned_base.md)：Sound pass 为视觉场景生成程序音轨。

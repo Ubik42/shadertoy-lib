@@ -86,7 +86,9 @@ Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析
 
 ### 难点效果怎样形成
 
-彩色走廊不是由 bloom 直接“画亮”：解析几何先保证 36 段射线便宜命中，程序方格在命中表面上给出 emission/albedo/roughness，三段 throughput 让镜面与间接发光出现在球体和走廊中，50/50 反馈压低 Monte Carlo 闪烁，最后 DOF 和 mip bloom 才增加镜头感。这里的“GI”是简化多段发光命中，没有物理 BRDF/PDF 或 Russian roulette。
+  彩色走廊不是由 bloom 直接“画亮”：解析几何先保证 36 段射线便宜命中，程序方格在命中表面上给出 emission/albedo/roughness，三段 throughput 让镜面与间接发光出现在球体和走廊中，50/50 反馈压低 Monte Carlo 闪烁，最后 DOF 和 mip bloom 才增加镜头感。这里的“GI”是简化多段发光命中，没有物理 BRDF/PDF 或 Russian roulette。
+
+删除第二、第三段反弹并在首次命中后结束路径，球体和墙面的发光方格仍会直接可见，但由 `sCol += emissive*through` 传播到后续表面的彩色反射与间接照明会消失；关闭 Image 的八级 mip bloom 只会收紧亮区光晕，不会删除 Buffer A 已算出的发光和反射。
 
 可执行删层验证是把 `sCol += emissive*through` 改为只在 `i==0` 时累加：球和走廊的程序方格、几何轮廓与第一次直接发光仍在，但反射中看到的后续发光格和彩色间接层会消失。另一个对照是注释 Image 的 `HARDWARE_BLOOM`：Buffer A 中的彩色传播、反射和时域拖影完全保留，只有亮格周围的宽光晕消失，这能明确区分路径贡献与后期泛光。
 

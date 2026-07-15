@@ -23,6 +23,7 @@ deep_status: reviewed_code_local_preview_issue
 ### 整体流程伪代码
 
 ```text
+引用 公共逻辑::当前帧屏幕空间加权邻域Bloom
 函数 f亮度采样(像素坐标, 核偏移, 核半径):
     视频UV = (像素坐标 + 核偏移 * 核半径) / 分辨率
     视频色 = f采样当前视频帧(视频UV)

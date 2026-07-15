@@ -32,6 +32,7 @@ deep_status: reviewed_visual_and_code_analytic_sphere_ambient_occlusion_deep
 ### 整体流程伪代码
 
 ```text
+引用 公共逻辑::距离场方向可见度步进
 函数 f射线球求交(射线起点, 射线方向, 球):
     偏移 = 射线起点 - 球.球心
     判别式 = f点积(偏移, 射线方向)² - (f点积(偏移, 偏移) - 球.半径²)
