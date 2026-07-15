@@ -29,6 +29,79 @@ deep_status: reviewed_visual_and_code_macro_text_framework_deep
 
 ## 代码理解与教学拆解
 
+### 整体流程伪代码
+
+```text
+引用 公共逻辑::着色器端字形寻址覆盖与排版
+函数 f采样字符(字体图集, 字符局部坐标, ASCII编号):
+    图块坐标 = (编号 mod 16, 15-floor(编号/16))
+    atlasUV = (局部坐标 + 图块坐标) / 16
+    字符框遮罩 = f判断局部坐标位于0到1方格()
+    [1] 返回 f采样字体红通道一次(atlasUV) * 字符框遮罩
+
+函数 f宏生成的字符串(输入坐标, 可选动态参数):
+    覆盖 = 0; 光标.x += 字距
+    对 每个字符token:
+        光标.x -= 字距
+        [2] 覆盖 += f采样字符(字体图集, 光标, token对应ASCII)
+    对 每个空格token: 光标.x -= 字距
+    返回 覆盖
+
+函数 f打印小数(光标, 数值, 小数位数):
+    如果 数值 < 0: 打印负号并取绝对值
+    [3] 循环除以10直到小于10，得到整数位数
+    循环 整数位数 次: 由高到低打印数字
+    打印小数点
+    循环 小数位数 次: 逐位打印小数
+    返回 覆盖并更新光标
+
+函数 f展示文本(像素坐标):
+    uv = 像素坐标 / 分辨率.y * 9，并移到顶部
+    [4] 依次调用七个宏字符串函数，传入时间数字、时间小数和动态字母
+    每行调整uv.y并按红绿蓝或彩虹色累加mask
+    最后一行把uv再放大2倍以显示更小文字
+    输出 不透明颜色
+```
+
+### 逻辑梳理
+
+1. Common + Image 共享源码；Image 通道 0 是 16x16 ASCII atlas，没有 Buffer、反馈或其他资源。
+2. `makeStr/makeStr1i/makeStr1f/makeStr2f` 把 token 序列展开成普通 float 函数，`_print` 初始化累积值，`_end` 返回。
+3. 每个 `_A/_b/_0` 最终展开为光标左移与一次 `_char` 调用；`__` 只左移形成空格，动态 token 通过 ASCII 基址加参数生成编号。
+4. `_char` 把 ASCII 映射到 atlas 图块，并以局部方格 mask 裁切；采样表达式先执行再乘 mask，因此每个字符调用在语义上都有一次纹理读取。
+5. `_decimal` 按数值大小动态计算整数位数，再逐位打印整数、小数点和指定小数位；当前演示固定打印 `iTime` 的 3 位小数。
+6. Image 每个片元都调用全部七行字符串函数，位置、字号与颜色完全由调用前的 `uv` 变换控制。
+
+### 关键算法
+
+**1. 字符图集是唯一渲染资源。** 本例复用[着色器端字形寻址、覆盖与排版](../公共逻辑/着色器端字形寻址覆盖与排版.md)的 atlas 路线。`_char` 每次调用一次 `texture(iChannel0,...)`，红通道作为 glyph mask；16 列由 `id%16` 得到，行用 `15-floor(id/16)` 翻转。repeat+mipmap sampler 允许缩放，但字符框裁切仍是硬 `step`。
+
+**2. 宏 token 构成编译期字符串 DSL。** 每个非空格 token 都生成一次 `_char` 调用和一次全局式光标更新，调用顺序就是排版顺序。运行时没有字符数组或字符串循环，成本与源码中的字符 token 数线性增长。
+
+**3. 小数格式化包含两个动态循环。** 第一循环在 `x<10` 时停止，次数约为十进制位数减一；第二循环执行 `N` 次打印整数；第三循环严格执行调用参数 `decimals` 次。当前 `_dec(i,3)` 还额外打印小数点，使用 `pow/floor` 且不做可靠舍入，源码注释也明确它只适合调试。
+
+**4. 同一 mask API 支持动态内容与任意颜色。** Image 固定调用七个字符串函数各一次；动态数字用 `int(iTime)%10`，动态大写字母用 `mod(iTime,26)` 和 `mod(iTime*2,26)`。函数只返回标量覆盖，因此颜色、行距与二次 `uv*=2` 缩放都留在调用侧。
+
+### 难点效果怎样形成
+
+- 可读源码来自预处理器把 `_H _e _l _l _o` 映射到 ASCII，而不是 GLSL 获得了真正字符串类型。
+- 多色文本不需要改字体函数：每行 mask 乘不同 RGB，特殊字符行再用 `cos(uv.x+offset)` 生成横向彩虹。
+- 小字号来自最后一行调用前继续放大坐标；atlas 的 mipmap 过滤承担缩小时的细节整合。
+- 删除 `_decimal` 行只移除时间小数展示，其他静态/动态字符不受影响；把 atlas 通道移除则所有非空格 token 都返回无有效字形，整页文字消失。
+
+## 其他信息
+
+### 可复用技巧
+
+- 预处理 token 可把 ASCII 编号包装成可维护的短文本 DSL。
+- 文本函数只返回 mask，颜色、位置和缩放由调用方组合。
+- 动态数字和字母可用 ASCII 基址偏移嵌入静态 token 序列。
+
+### 局限
+
+- 每个字符 token 都触发 atlas 采样，长文成本与源码体积线性增长。
+- `_decimal` 动态循环、`pow` 和截断会带来高成本及舍入错误。
+
 ### 当前代码阅读
 
 Common pass 里最核心的是一套预处理宏。`makeStr(func_name)` 会展开成一个函数声明：
@@ -111,7 +184,7 @@ Image pass 的主函数只负责展示：先把 `fragCoord / iResolution.y` 转�
 - 做 text-system comparison table。对照 Easy Text 宏、Sprite Sheet Text、SDF Texture Font、外部 HTML/Canvas 文本在短标签、长文、动态数值、多语言和排版上的取舍。
 - 前端展示建议：提供 macro-token source preview、expanded pseudo-code panel、ASCII atlas grid、dynamic int/float live inputs、font size/spacing sliders、debug-HUD examples、texture dependency badge 和“短文本调试 DSL 非长文排版系统”提示。
 
-## 其他信息
+### 既有其他信息
 
 ### 可复用技巧
 

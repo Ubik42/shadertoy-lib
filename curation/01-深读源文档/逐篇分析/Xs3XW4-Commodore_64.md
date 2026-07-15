@@ -23,52 +23,85 @@ deep_status: reviewed_visual_and_code_c64_basic_keyboard
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-这是 Buffer A + Image 的键盘交互模拟器。Buffer A 是核心状态机和字符显存。每个屏幕字符 texel 存 `vec4(char, fg, bg, extra)`；第 0 行 40 以后的位置存 `CURSOR` 和 `STATE` 等元数据。`init_screen()` 初始化 C64 标题和 RAM 文本；`putc()`、`NL()`、`copy()`、`memcpy()` 管理字符写入、换行、滚动和复制。
+```text
+引用 公共逻辑::固定纹素结构化反馈状态表
+引用 公共逻辑::反馈状态生命周期
+fBufferA(像素, 上一帧A, 键盘纹理):
+  若前3帧：初始化光标、解释器状态与20行启动屏 [1]
+  否则从(40,0)、(41,0)恢复光标和解释器状态
+  先把当前片元默认设为上一帧同地址
 
-解析器支持极简 BASIC：`parse()` 识别 `LIST`、`RUN`、`GOTO`、`PRINT`、行号存储、空行删除和语法错误。`STATE_LISTING` 逐行输出存储程序；`STATE_RUNNING` 逐行执行并支持 ESC break；普通 ready 状态读取 keyboard texture，把按键转为 C64 字符，Enter 后解析当前行，Backspace 做行内删除。Buffer A 还处理光标闪烁和滚动。
+  若状态是LISTING：
+    在最多50个后续行号中找第一个非空程序行
+    找到则 f登记复制(程序行 -> 当前屏幕行)，推进待查行号；否则转READY
+  否则若状态是RUNNING：
+    若Esc按下：转BREAK
+    否则在最多50个后续行号中找第一个非空程序行
+    找到则跳过最多3位行号并 f解析语句；否则转READY [2]
+  否则若状态是BREAK/PRINT_READY/PRINT_READY_NL：
+    登记BREAK或READY消息复制并推进状态
+  否则：
+    扫描64个键位，把按键映射为C64字符并推进光标 [3]
+    Enter时 f解析(当前40字符输入行)
+    Backspace时登记左移复制并回退光标
 
-Image pass 是显示层。`font2()` 把 0..126 字符的 8x8 bitmap 写成十六进制字模，`font()` 支持反色字符，`colors()` 给出 C64 palette。`mainImage()` 把屏幕映射成 40x20 字符网格，再按当前像素所在的 8x8 字模位选择前景/背景色。
+f解析(位置):
+  最多跳过3个空格
+  若前缀是LIST：转LISTING
+  若前缀是RUN：读取最多3位起始行号并转RUNNING
+  若前缀匹配源码的GOTO条件：读取目标行并转RUNNING
+  若前缀是PRINT：在后续33字符内找第一个引号，登记字符串复制 [4]
+  若输入以行号开头：把整行登记复制到纹理行 LINE_ZERO+行号；仅空内容时登记清零
+  否则登记“?SYNTAX ERROR”并转PRINT_READY
 
-Pass 结构如下：
+f提交当前片元(像素):
+  若在40×20字符屏：按scroll读取上一帧字符，应用新按键、光标反相和已登记复制 [5]
+  若在状态地址：写回光标/解释器状态
+  若在程序区：仅当落入登记复制区间时覆盖，否则保留上一帧
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer Buffer A | 0:4dfGRr |
-| Buf A | buffer | `buffer_a.glsl` | 1:keyboard `/presets/tex00.jpg`<br>0:buffer self-feedback | 0:4dXGR8 |
+fImage(当前A):
+  把屏幕UV映射到40×20字符格，再映射到格内8×8位图坐标
+  从内置字符表取8行bit mask；字符码>=128时反相字形
+  按bit选择字符前景色或背景色，并经16色C64调色板输出 [6]
 
-### 教学拆解建议
+f帧循环():
+  每帧执行 Buffer A -> Image
+  LIST/RUN每帧最多执行或列出一条程序行；未结束时依靠A反馈进入下一帧
+  找不到后续行、收到Esc或语句改变状态时停止本轮运行推进
+```
 
-- 在前端说明可输入 `10 PRINT "HELLO WORLD!"`、`20 GOTO 10`、`LIST`、`RUN`。
-- 验证本地 keyboard texture 对 Enter、Backspace、Shift、Esc 的兼容性。
-- 与 shader 游戏/解释器类条目归到“buffer as VM/state machine”学习主题。
+### 逻辑梳理
 
-### 学习拆解与改写
+1. Buffer A 的 `iChannel0` 指向自身反馈，`iChannel1` 是键盘纹理。可见屏幕占 `40×20` 个字符纹素，`(40,0)` 与 `(41,0)` 分别保存光标和解释器状态，程序行从纹理第 `LINE_ZERO + 行号` 行开始。
+2. 前两帧由 `init_screen` 写入 C64 BASIC 标题和 RAM 信息，前三帧设置光标与 `STATE_PRINT_READY`；之后所有字符、程序和状态都从上一帧恢复。
+3. READY 状态读取键盘：循环 64 个字符键并处理 Shift 映射，另行检测 Enter、Backspace；字符写入只推进光标，真正的当前字符由目标片元在提交阶段覆盖。
+4. 解析器支持 `LIST`、`RUN`、`GOTO`、`PRINT` 与带行号的程序录入。行号转换最多读 3 位，`skipwhite` 最多跳 3 个空格，`PRINT` 最多检查 33 个位置。
+5. `LIST` 和 `RUN` 都是逐帧解释：每帧从当前行号起最多搜索 50 行，找到第一条非空行后列出或执行一条并保存下一行号；搜索失败就进入 READY。Esc 把 RUNNING 转成 BREAK，并在下一帧打印 `BREAK IN <line>`。
+6. 所谓 `memcpy` 只记录源、目标和长度；每个片元最后调用 `copy`，若自身线性地址落在目标区间才从反馈纹理取对应源字符。这是 fragment shader 中实现区间复制的关键。
+7. Image 不依赖外部字体：它把 A 的字符码、前景色号和背景色号解码为内置 8×8 bit mask，再从 16 色表选择输出；字符码加 128 用于闪烁光标反相。
 
-主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、读 ShaderToy 工程、拆函数与调试。难度 5，定位：参考样本。
+### 关键算法
 
-学习说明：
+**1. 同纹理承载屏幕、状态和程序内存。** [固定纹素结构化反馈状态表](../公共逻辑/固定纹素结构化反馈状态表.md) 与 [反馈状态生命周期](../公共逻辑/反馈状态生命周期.md) 在本例中扩展为稀疏地址空间：可见屏幕、两枚状态纹素和按行号寻址的程序区共享 Buffer A。`MAX_LINES=200` 虽被声明，但录入路径没有用它做边界检查；真正可用范围还受 Buffer 尺寸约束。
 
-一个在 Shadertoy buffer 中实现的简化 Commodore 64 BASIC。Buffer A 同时保存字符屏幕、光标、程序行、解析状态和键盘输入；Image pass 用内置 8x8 字模和 C64 调色板渲染蓝底终端。
+**2. 每帧一语句的 BASIC 状态机。** `STATE_LISTING/STATE_RUNNING/STATE_BREAK/STATE_PRINT_READY` 决定下一帧动作。LIST/RUN 的 50 次固定搜索遇到首个非空行就 `break`，因此一帧至多推进一行；无匹配则回到 READY。RUN 遇 Esc 先转 BREAK，下一帧再格式化消息，属于明确的反馈生命周期。
 
-学习要点：
-- shader buffer 可以当字符显存和状态内存使用，不只是图像历史。
-- 小型解释器可拆成显存、输入、解析、状态机和渲染 pass。
-- 将 8x8 字模硬编码为 bitfield，可不依赖字体纹理。
-- 用同一 buffer 存屏幕区和 metadata 区，是 Shadertoy 小系统常见模式。
-- Buffer A 的 40x20 字符区保存 `char/fg/bg/extra`，屏幕外区域保存光标、状态和程序行，是一个小型 VM 内存布局。
-- Image pass 只负责字模和 C64 palette，输入编辑、滚动、LIST/RUN 都在状态层完成。
+**3. 键盘纹理到字符码。** Buffer A 从键盘纹理读取按住态：64 次循环覆盖 ASCII 区间映射，Shift 改变字母/符号区；Enter 与 Backspace用独立键位检测。光标坐标保存在反馈纹素，行宽超过 40 或换行到第 20 行时增加 `scroll`，并把可见窗口向上取样一行。
 
-练习方向：
-- 第一阶段定义 shader 内存布局。实现 40x20 字符显存，每个 texel 保存字符码、前景色、背景色和 extra，并把屏幕外 metadata 区域用调试色显示出来。
-- 第二阶段写基础终端操作。实现 `putc`、换行、滚动、清屏和光标闪烁，用固定字符串回放测试滚屏、边界换行、颜色写入和光标位置更新。
-- 第三阶段接 keyboard texture。先只支持普通字符、Enter、Backspace、Esc，再记录本地 viewer 对 Shift、重复按键、焦点状态和 key release 的兼容性。
-- 第四阶段区分显示和程序内存。把屏幕显示区、当前输入行、程序行存储区和解释器状态区分开，用调试页显示每个区域的 texel 范围。
-- 第五阶段实现极简 BASIC。支持 `PRINT`、行号存储、`LIST`、`RUN`、`BREAK` 或错误提示，观察解析状态如何跨帧保存在 Buffer A 中。
-- 第六阶段做 Image pass 字符渲染。用硬编码 8x8 字模和 C64 palette 渲染字符、反色光标和背景，保持显示层只读显存，不参与输入编辑或 BASIC 解析。
-- 第七阶段测试状态机。切换 ready、listing、running、break、error 等状态，截图说明输入事件、程序内存和输出显存如何互相影响。
-- 第八阶段写系统定位。把它归为 shader buffer VM/state machine，不是真实 C64 CPU 或硬件模拟；可迁移价值是字符显存、metadata 区、键盘输入、解释器状态和 bitmap font。
+**4. 极小命令解析器。** `parse` 只比较开头 3到4个字符，不做完整 token 化；数字解析最多 3 位。`PRINT` 从 `pos+7` 起扫描 33 次找引号并复制引号前内容。源码的 GOTO 分支条件写成 `c1==7 && c2==15 && c3==20 && c2==15`，最后重复检查 `c2` 而没有检查 `c4`，因此教学时应按实际的三字符 `GOT` 前缀行为理解。
+
+**5. 延迟区间复制。** `memcpy(dst,src,len)` 只设置三个全局变量；`copy(pos,tmp)` 根据 `pos-copy_to` 判断当前片元是否命中，并从 A 反馈读取源地址。消息使用负源地址分支现场生成。一次 invocation 只保留最后登记的一次复制操作，这是它能用 SIMD 片元执行模拟内存搬运的边界。
+
+**6. 内置字模与调色板。** `font2` 用一串 `mix/step` 选择 0..127 的 8×8 字模，`font` 对 128..255 返回按位反相效果。Image 将每个字符格拆成 8×8，选定字模行并测试对应 bit，最后用 Buffer A 的 `y/z` 分量索引 16 色 C64 调色板；没有外部纹理采样或迭代停止问题。
+
+### 难点效果怎样形成
+
+- **终端“活着”的原因：** 屏幕字符、光标与解释器状态都在反馈纹理中延续，READY、RUN、BREAK 不是预录动画，而是每帧执行一步的状态机。
+- **程序即纹理行：** BASIC 行号直接映射到 `LINE_ZERO+行号`，LIST/RUN 通过纹理地址搜索代码；字符屏与程序存储共用同一复制原语。
+- **C64 观感：** 40×20 布局、8×8 字模、字符高位反相和固定 16 色表共同形成机器特征，Image 本身只是确定性位图解码。
+- **删层验证：** 将 Buffer A 的自反馈替换为零后，启动帧结束即丢失屏幕、程序和状态，无法形成 READY 交互；保留反馈但删除字符码 `+128` 的反相分支，BASIC 仍能输入运行，闪烁块光标会失去可见反相效果。
 
 ## 其他信息
 
@@ -102,3 +135,52 @@ Image pass 是纯显示层：硬编码 8x8 字模，按 40x20 网格把字符 te
 教学拆解应按职责分层：Buffer A 的 40x20 字符区保存 `char/fg/bg/extra`，屏幕外区域保存 `CURSOR/STATE` 和程序行；状态机处理 ready、listing、running、break，`parse` 支持少量 BASIC 命令和行号存储；Image pass 只负责 8x8 bitmap 字模、反色字符和 C64 palette 渲染。键盘 texture 是输入通道，self-feedback buffer 是持久内存。
 
 质量边界：它不是真实 C64 CPU/硬件模拟，BASIC 语法极简，强依赖 keyboard texture。手册中应把“字符显存 + metadata 行 + 状态机 + bitmap font”作为可迁移结构，适用于 shader 控制台、文本冒险和调试终端。
+
+### 原教学材料（迁移保留）
+
+#### 当前代码阅读
+
+这是 Buffer A + Image 的键盘交互模拟器。Buffer A 是核心状态机和字符显存。每个屏幕字符 texel 存 `vec4(char, fg, bg, extra)`；第 0 行 40 以后的位置存 `CURSOR` 和 `STATE` 等元数据。`init_screen()` 初始化 C64 标题和 RAM 文本；`putc()`、`NL()`、`copy()`、`memcpy()` 管理字符写入、换行、滚动和复制。
+
+解析器支持极简 BASIC：`parse()` 识别 `LIST`、`RUN`、`GOTO`、`PRINT`、行号存储、空行删除和语法错误。`STATE_LISTING` 逐行输出存储程序；`STATE_RUNNING` 逐行执行并支持 ESC break；普通 ready 状态读取 keyboard texture，把按键转为 C64 字符，Enter 后解析当前行，Backspace 做行内删除。Buffer A 还处理光标闪烁和滚动。
+
+Image pass 是显示层。`font2()` 把 0..126 字符的 8x8 bitmap 写成十六进制字模，`font()` 支持反色字符，`colors()` 给出 C64 palette。`mainImage()` 把屏幕映射成 40x20 字符网格，再按当前像素所在的 8x8 字模位选择前景/背景色。
+
+Pass 结构如下：
+
+| Pass | Type | File | Inputs | Outputs |
+|---|---|---|---|---|
+| Image | image | `image.glsl` | 0:buffer Buffer A | 0:4dfGRr |
+| Buf A | buffer | `buffer_a.glsl` | 1:keyboard `/presets/tex00.jpg`<br>0:buffer self-feedback | 0:4dXGR8 |
+
+#### 教学拆解建议
+
+- 在前端说明可输入 `10 PRINT "HELLO WORLD!"`、`20 GOTO 10`、`LIST`、`RUN`。
+- 验证本地 keyboard texture 对 Enter、Backspace、Shift、Esc 的兼容性。
+- 与 shader 游戏/解释器类条目归到“buffer as VM/state machine”学习主题。
+
+#### 学习拆解与改写
+
+主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、读 ShaderToy 工程、拆函数与调试。难度 5，定位：参考样本。
+
+学习说明：
+
+一个在 Shadertoy buffer 中实现的简化 Commodore 64 BASIC。Buffer A 同时保存字符屏幕、光标、程序行、解析状态和键盘输入；Image pass 用内置 8x8 字模和 C64 调色板渲染蓝底终端。
+
+学习要点：
+- shader buffer 可以当字符显存和状态内存使用，不只是图像历史。
+- 小型解释器可拆成显存、输入、解析、状态机和渲染 pass。
+- 将 8x8 字模硬编码为 bitfield，可不依赖字体纹理。
+- 用同一 buffer 存屏幕区和 metadata 区，是 Shadertoy 小系统常见模式。
+- Buffer A 的 40x20 字符区保存 `char/fg/bg/extra`，屏幕外区域保存光标、状态和程序行，是一个小型 VM 内存布局。
+- Image pass 只负责字模和 C64 palette，输入编辑、滚动、LIST/RUN 都在状态层完成。
+
+练习方向：
+- 第一阶段定义 shader 内存布局。实现 40x20 字符显存，每个 texel 保存字符码、前景色、背景色和 extra，并把屏幕外 metadata 区域用调试色显示出来。
+- 第二阶段写基础终端操作。实现 `putc`、换行、滚动、清屏和光标闪烁，用固定字符串回放测试滚屏、边界换行、颜色写入和光标位置更新。
+- 第三阶段接 keyboard texture。先只支持普通字符、Enter、Backspace、Esc，再记录本地 viewer 对 Shift、重复按键、焦点状态和 key release 的兼容性。
+- 第四阶段区分显示和程序内存。把屏幕显示区、当前输入行、程序行存储区和解释器状态区分开，用调试页显示每个区域的 texel 范围。
+- 第五阶段实现极简 BASIC。支持 `PRINT`、行号存储、`LIST`、`RUN`、`BREAK` 或错误提示，观察解析状态如何跨帧保存在 Buffer A 中。
+- 第六阶段做 Image pass 字符渲染。用硬编码 8x8 字模和 C64 palette 渲染字符、反色光标和背景，保持显示层只读显存，不参与输入编辑或 BASIC 解析。
+- 第七阶段测试状态机。切换 ready、listing、running、break、error 等状态，截图说明输入事件、程序内存和输出显存如何互相影响。
+- 第八阶段写系统定位。把它归为 shader buffer VM/state machine，不是真实 C64 CPU 或硬件模拟；可迁移价值是字符显存、metadata 区、键盘输入、解释器状态和 bitmap font。

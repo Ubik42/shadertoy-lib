@@ -4,383 +4,176 @@
 
 对应章节：[Shader 内应用、小游戏、GUI 与文字系统](../05-状态系统/05-Shader应用游戏与文字系统.md)
 
-这一簇的核心不是“画了按钮”或“画了文字”，而是 shader 在没有传统 CPU 状态、DOM UI、字符串和内存结构的环境里，怎样把输入、状态、文字、控件、规则和最终渲染组织成一个小型实时系统。读这类案例时，要先问四个问题：
+这一簇研究的是 Shader 如何从“每像素求颜色”扩展成一个有输入、内存、规则、工具和显示层的实时应用。判断案例位置时不能只看画面像不像游戏或 UI，而要沿数据流回答：输入以什么协议到达，状态保存在哪些纹素，哪一个 Pass 更新规则，最终 Image 是只读显示还是也参与业务。
 
-1. 输入来自哪里：`iMouse`、keyboard texture、时间、音频，还是 buffer 中保存的上一帧交互。
-2. 状态存在哪里：一个固定 texel、一张字符显存、整张状态 texture、packed entity 表，还是多 pass feature map。
-3. UI 和业务是否分层：控件命中、状态更新、文字绘制、最终场景是否各司其职。
-4. 最终画面是否足以证明系统正确：很多 shader 应用静态截图很弱，真正价值在状态表、输入回放和 buffer inspector。
+## 59 个案例的家族关系
 
-## 59 个条目的人工子路线
-
-这章要按系统职责读，而不是按画面题材读。先确认它是在解决输入、文字、控件、状态、游戏规则、运行时还是数据应用：
-
-| 子路线 | 先读 | 再读 | 判断标准 |
+| 家族 | 锚点案例 | 变体、高阶与边界案例 | 共同学习问题 |
 |---|---|---|---|
-| 输入契约与调试回归 | `Input - Mouse`、`Input - Keyboard` | `Input - Time`、`iResolution, iMouse, iDate, etc` | 目标是理解 Shadertoy 输入数据本身，适合作为本地 viewer 回归测试。 |
-| 数字 HUD、短文本与无纹理字体 | `Numbers`、`Easy Text in Shaders` | `96-bit 8x12 Font`、`Pangram`、`A quine` | 重点是把变量、状态和小段文字显示出来，不是做完整排版系统。 |
-| 字体图集、SDF 字体与文字几何 | `Sprite Sheet Text Rendering`、`SDF Texture Font` | `Shadertext proportional spacing`、`glyphspinner`、`font morph`、`Ascii Art` | 字符数据来自 atlas、bitfield、uint 打包或 SDF 距离场，重点是采样、解码、spacing 和几何化。 |
-| 伪文字、信息墙与终端媒介 | `Matrix Rain Shader`、`Digital Rain` | `Decodering`、`runes`、`vt220 coding at night edition`、`The Typist` | 目标是信息密度和媒介风格，不一定能表达语义文本。 |
-| SDF HUD、绘图库与视觉面板 | `UI Test 5`、`UI Test 4` | `Futuristic 3D circle`、`2D Vector Graphics Library`、`Oblivion radar`、`UI noise halo` | 如果没有持久状态，主要按绘制工具/视觉 HUD 学，而不是 GUI runtime。 |
-| 交互控件、状态 texel 与 GUI runtime | `Basic Color Picker`、`Super Shader GUI 98` | `Interactive thinks`、`GRIS Pause Menu`、`Wythoff explorer`、`Aurora Explorer` | 核心是 hit test、active/hover/drag、状态存储、初始化和业务读取。 |
-| 小型规则游戏与棋盘状态 | `BattleShips`、`Pacman Game` | `Bricks Game`、`Candy Crush`、`GLSL Auto Tetris`、`Pixel Shader Dungeon` | 重点是规则状态机、棋盘/实体槽、输入历史和 render-from-state。 |
-| 完整游戏引擎与空间 runtime | `[SH16C] Doom`、`[SH16C] Voxel Game` | `Marble Marcher: SE`、`Voxel game Evolution`、`Shader Rally`、`[SH16C] Contra`、`Crossy Penguin`、`Sunset Drive Unlimited` | 这是 capstone：要拆世界数据、玩家状态、物理、地图、渲染、GUI 和调试层。 |
-| 角色动作、程序资源与可视资产生成 | `[SH18] Humanimation`、`Procedural Swords` | `Rubik's Ball`、`Relentless`、`synthetic aperture` | 不是完整游戏时，重点看数据表、程序素材、动作/谜题序列和可视化工具。 |
-| 数据应用、CNN 与教学型工具 | `Hangman+Alphabet Recognizer CNN`、`Handwritten Digit Recognizer CNN` | `quadtree 3`、`Fractal Explorer DOF`、`Clickable Starfield` | buffer 被用作张量、feature map、空间结构或相机状态，最终画面只是应用界面。 |
+| 输入契约与调试读数 | [Input - Keyboard](../../../01-深读源文档/逐篇分析/lsXGzf-Input_-_Keyboard.md)、[Input - Mouse](../../../01-深读源文档/逐篇分析/Mss3zH-Input_-_Mouse.md) | `Input - Time`、`iResolution, iMouse, iDate, etc`、`Numbers` | uniform 与特殊输入纹理的分量分别表示什么，怎样先验证再接入业务？ |
+| 字形寻址与语义文本 | [Easy Text in Shaders](../../../01-深读源文档/逐篇分析/dsGXDt-Easy_Text_in_Shaders.md)、[Sprite Sheet Text Rendering](../../../01-深读源文档/逐篇分析/XtfyRS-_Sprite_Sheet_Text_Rendering.md) | `96-bit 8x12 Font`、`Shadertext proportional spacing`、`Pangram`、`A quine`、`SDF Texture Font`、`font morph`、`glyphspinner`、`Ascii Art` | 字符数据在哪里，像素怎样找到字符格、字形局部坐标和覆盖率？ |
+| 伪文字与媒介风格 | [Matrix Rain Shader](../../../01-深读源文档/逐篇分析/lsXSDn-Matrix_Rain_Shader.md) | `Digital Rain`、`Decodering`、`runes`、`vt220 coding at night edition`、`The Typist`、`TextCandy` | 字符是否承载语义，还是只承担信息密度、节奏和空间材质？ |
+| 2D 绘图库与视觉 HUD | [2D Vector Graphics Library](../../../01-深读源文档/逐篇分析/lslXW8-2D_Vector_Graphics_Library.md) | `UI Test 4`、`UI Test 5`、`Futuristic 3D circle`、`UI noise halo`、`Oblivion radar`、`Relentless`、`synthetic aperture`、`quadtree 3` | 图元怎样共享坐标、路径、覆盖率和颜色源；无状态 HUD 与 GUI 有何区别？ |
+| 持久控件与交互工具 | [Basic Color Picker](../../../01-深读源文档/逐篇分析/4cjBDc-Basic_Color_Picker.md) | `Super Shader GUI 98`、`GRIS Pause Menu`、`Wythoff explorer`、`Aurora Explorer [re] (4dtSzX)`、`Clickable Starfield`、`Interactive thinks`、`Fractal Explorer DOF` | hit test、active/drag、状态更新和绘制怎样分层？ |
+| 字符显存与数据应用 | [Commodore 64](../../../01-深读源文档/逐篇分析/Xs3XW4-Commodore_64.md)、[Hangman+Alphabet Recognizer CNN](../../../01-深读源文档/逐篇分析/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) | `Handwritten Digit Recognizer CNN` | Buffer 怎样同时充当显存、程序状态、画布、张量和跨帧调度器？ |
+| 规则小游戏 | [BattleShips](../../../01-深读源文档/逐篇分析/7dscD2-BattleShips.md)、[Pacman Game](../../../01-深读源文档/逐篇分析/Ms3XWN-Pacman_Game.md) | `Candy Crush`、`[SH17B] Pixel Shader Dungeon (Xs2fWD)`、`GLSL Auto Tetris`、`Bricks Game`、`Crossy Penguin [MIGJRV] (4dKXDG)` | 棋盘、实体槽、动作表、回合和碰撞怎样编码到反馈纹理？ |
+| 完整游戏运行时 | [[SH16C] Doom](../../../01-深读源文档/逐篇分析/lldGDr-_SH16C_Doom.md)、[[SH16C] Voxel Game](../../../01-深读源文档/逐篇分析/MtcGDH-_SH16C_Voxel_Game.md) | `Sunset Drive Unlimited`、`Shader Rally`、`[SH16C] Contra (XltGDr)`、`Voxel game Evolution`、`Marble Marcher: SE (3lKyDR)` | 玩家、世界、物理、空间查询、材质、后期与 UI 怎样形成多 Pass 闭环？ |
+| 程序资产与动作应用 | [[SH18] Humanimation](../../../01-深读源文档/逐篇分析/ltdcW7-_SH18_Humanimation_.md) | `Procedural Swords`、`Rubik's Ball` | 动作表、生成阶段和共享时间轴怎样驱动资产或演出，而不必成为完整游戏？ |
 
-边界判断：如果只有装饰性面板，没有 hit test 或持久状态，应归入 2D/HUD 绘制；如果只是文字/字符材质，应归入文字系统；如果重点是 voxel/Doom/sector/world data，应和引擎运行时、体素或复刻章节交叉读；如果依赖外部字体/视频，前端应标注资源依赖和可预览边界。
+这张表中的“边界案例”仍属于本章，但学习重点不同。例如 `UI Test 4` 有独立 Sound pass，却没有反馈状态，因此它是视听 HUD，不是 GUI runtime；`Ascii Art` 有字符输出，却由视频亮度选择位图字符，不是字符串排版；`Rubik's Ball` 有动作和声音，却没有玩家状态或碰撞事件反馈。
 
-## Shader 内应用、小游戏、GUI 与文字系统学习判别地图
+## 1. 从输入纹理到业务事件
 
-这个技术簇要先按“系统职责”分，而不是按画面题材分。一个画了科幻面板的 shader 可能只是视觉 HUD；一个看起来像黑屏或启动菜单的 shader，可能已经有完整状态机、输入、地图和渲染运行时。学习时建议从下面的分支进入：
+### 键盘三行不是三个等价开关
 
-### 1. 输入契约与 viewer 回归测试
+`Input - Keyboard` 是最小锚点。它按键码 37 到 40 读取 256×3 keyboard texture：第 0 行持续表示 held，第 1 行是宿主生成的 keypress 脉冲，第 2 行是 toggle。四个方向键各读三次，共 12 次 `texelFetch`，分别驱动圆盘、外环和内环。
 
-代表案例：[`Input - Mouse`](../../../01-深读源文档/逐篇分析/Mss3zH-Input_-_Mouse.md)、[`Input - Keyboard`](../../../01-深读源文档/逐篇分析/lsXGzf-Input_-_Keyboard.md)。
+`GRIS Pause Menu` 只读第 1 行，使一次按键改变菜单目标位置，再由单纹素反馈做平滑追随。`Pacman Game` 把方向输入保存为“下一方向缓存”，直到角色走到格点且目标格可走才提交。完整游戏常只信任第 0 行，再把上一帧 held 保存到状态纹素中自行计算边沿。
 
-学习目标不是做漂亮画面，而是确认 Shadertoy 的交互数据到底怎么进 shader：`iMouse.xy`、`abs(iMouse.zw)`、`sign(z/w)`，keyboard texture 的 held / pressed / toggle 三行，`texelFetch` 的精确读取，以及静态预览为什么常常不能代表真实运行能力。它们应该作为本地 viewer 的输入回归测试：鼠标拖拽、点击边沿、按键保持、按键脉冲和 toggle 都要能被前端明确显示。
+这些案例共享[键盘纹理三行状态与边沿事件](../../../01-深读源文档/公共逻辑/键盘纹理三行状态与边沿事件.md)。先确定输入是连续量还是事件，再进入业务状态机；否则长按可能每帧重复开始游戏，脉冲又可能无法持续驱动车辆。
 
-### 2. 数字 HUD、短文本和调试读数
+### 鼠标四分量要区分当前位置与按下起点
 
-代表案例：[`Numbers`](../../../01-深读源文档/逐篇分析/4sf3RN-Numbers.md)、[`Easy Text in Shaders`](../../../01-深读源文档/逐篇分析/dsGXDt-Easy_Text_in_Shaders.md)。
+`Input - Mouse` 直接显示 `iMouse.xy`、按下起点和拖拽线。`Basic Color Picker` 使用按下状态锁定 hue 条或 SV 方块，指针移出控件后仍按 active id 更新，松开才释放。`BattleShips` 则把屏幕鼠标变成世界射线，与海平面求交后量化到棋盘半格中心。
 
-这一路解决“shader 里怎样看见内部变量”。`Numbers` 适合零资源数值调试，把时间、鼠标、步数、参数值拆成数字绘制出来；`Easy Text` 用宏 DSL 和 16x16 字体图集写短标签、模式名和动态数字。它们都不是通用排版系统，价值在于让学习者能在复杂 raymarch、反馈或游戏逻辑里先看到关键状态。
+鼠标数据本身没有控件语义。hover、press、capture、drag 和 release 必须由 Shader 的状态表定义；同一套 `iMouse` 在取色器、窗口拖拽和三维落点中进入完全不同的坐标空间。
 
-### 3. 固定 texel 控件和 GUI runtime
+### 时间输入与调试显示
 
-代表案例：[`Basic Color Picker`](../../../01-深读源文档/逐篇分析/4cjBDc-Basic_Color_Picker.md)、[`Super Shader GUI 98`](../../../01-深读源文档/逐篇分析/Xs2cR1-Super_Shader_GUI_98.md)。
+`Input - Time` 用 `iDate.w` 生成时、分、秒指针，三根指针各画阴影和前景，共 6 次线段距离。`Numbers` 无纹理地打印时间、坐标和曲线值，固定调用 8 次数值打印，鼠标有效时为 10 次。`iResolution, iMouse, iDate, etc` 同时展示视频、音乐、键盘和字体输入，但它的 Buffer A/Cube A 不进入最终 Image，是“通道声明存在”不等于“数据流参与”的边界样本。
 
-这一分支的核心是持久 UI 状态。`Basic Color Picker` 用一个 texel 保存 HSV 和 active control，清楚展示 hit test、状态更新、绘制和业务读取如何分开；`Super Shader GUI 98` 把固定地址状态表扩展成窗口、按钮、滑块、颜色和鼠标 capture。学习重点是状态表设计、active/hover/drag 语义、首帧初始化、释放条件和 UI 合成协议，而不是按钮外观。
+## 2. 状态纹理是应用内存，不只是历史图像
 
-### 4. 视觉 HUD、绘图库和可复用 Common API
+### 单纹素控件
 
-代表案例：[`UI Test 5`](../../../01-深读源文档/逐篇分析/Dsf3WH-UI_Test_5.md)、[`2D Vector Graphics Library`](../../../01-深读源文档/逐篇分析/lslXW8-2D_Vector_Graphics_Library.md)。
+`Basic Color Picker` 的 Buffer A 只使用 `(0,0)`：RGB 保存 HSV，A 保存活动控件 0/1/2。首帧初始化后，每帧从上一帧读回、更新一次，Image 在当前帧读取结果。`Interactive thinks` 用原点纹素保存四个滑杆；`GRIS Pause Menu` 只保存当前位置和目标位置。
 
-这一路要把“视觉 HUD 原型”和“可复用绘图库”分开。`UI Test 5` 用数字笔画、箭头、圆形仪表、点阵、侧栏和 raymarched 3D ring 组合出科幻界面，适合学习 SDF HUD primitive 与 2D-to-3D UI 元件；但它没有真实布局、数据绑定和事件状态。`2D Vector Graphics Library` 的主角是 Common API：Context、source、path、fill/stroke、transform、query 和字体纹理，它更接近 shader 内的绘图工具层。
+单纹素结构最适合参数控件，但仍需定义 schema、首帧 reset 和跨槽时序。它不是“免费全局变量”：同一 Buffer 中各片元并行执行，一个状态槽在本帧看不到另一个槽刚写入的新值。
 
-### 5. 文字系统的四条路线
+### 固定地址表、密集棋盘与动作表
 
-代表案例：[`Sprite Sheet" Text Rendering`](../../../01-深读源文档/逐篇分析/XtfyRS-_Sprite_Sheet_Text_Rendering.md)、[`Shadertext proportional spacing`](../../../01-深读源文档/逐篇分析/4s3XDn-Shadertext_proportional_spacing.md)、[`SDF Texture Font`](../../../01-深读源文档/逐篇分析/llcXRl-SDF_Texture_Font.md)。
+`BattleShips` 前十列的多行分别存船位、旋转和拖拽，其他固定槽存回合、按钮、最近射击和命中计数，底部区域再存两块棋盘。`Pacman Game` 用 32×32 区域同时保存迷宫、角色位置、格内进度、方向缓存、四个幽灵、生命和能量模式。
 
-文字系统不能混成一个标签。固定长文本适合 `uint` 打包和 SDF 字体图集，重点是离线编码、byte 解码、字符 cell 和维护成本；无纹理英文标题适合每个 glyph 一个距离函数、proportional spacing、粗斜体和颜色 markup；3D 字体展示则把 atlas 的 distance / gradient 通道变成 raymarch 几何和法线。Matrix rain、runes、乱码墙等伪文字效果主要提供信息密度和风格，不等于语义文本渲染。
+`Candy Crush` 使用 80 格糖果表与 80 格动画表；每个糖果更新最坏读取 32 个候选，合成 Pass 又逐像素归约 80 格。`GLSL Auto Tetris` 每个棋盘只用三个像素保存 220 位地图，并用 35/5 帧 TTL 传递跨帧动作。`Bricks Game` 使用 14×14 状态表保存 132 块有效砖，每帧最多做三次 sweep，每次只检查最多九块邻近砖。
 
-### 6. 字符显存、终端和小型 VM
+这些布局都建立在[固定纹素结构化反馈状态表](../../../01-深读源文档/公共逻辑/固定纹素结构化反馈状态表.md)和[反馈状态生命周期](../../../01-深读源文档/公共逻辑/反馈状态生命周期.md)上，但数据结构不同：稀疏槽适合少量实体，密集网格适合棋盘，位打包适合固定小地图，短生命周期表适合动画过渡。
 
-代表案例：[`Commodore 64`](../../../01-深读源文档/逐篇分析/Xs3XW4-Commodore_64.md)。
+### 字符显存与解释器状态
 
-这一类的学习重点是把 buffer 当成内存。`Commodore 64` 用 40x20 字符显存保存 char/fg/bg/extra，屏幕外区域保存光标、状态、程序行和 parser 信息；Image pass 只负责按 8x8 字模和 C64 palette 显示显存。它不是复古滤镜，也不是完整 C64 模拟器，而是 shader buffer 中的简化终端、脚本状态机和字符 VM。
+`Commodore 64` 的 Buffer A 把 40×20 区域当字符显存，每格保存字符码、前景色、背景色和 extra；屏幕外区域存光标、解释器状态和程序行。每帧最多扫描 64 个键，`LIST/RUN` 最多找 50 行，`PRINT` 最多扫描 33 个字符。Image 只把字符显存映射到 8×8 字模与 C64 调色板。
 
-### 7. 规则小游戏和完整 shader 游戏
+它不是 C64 硬件模拟器，也不只是 CRT 风格。关键是“输入与解析修改显存，显示 Pass 只读显存”的分层。删除反馈后，字符、程序、光标和解释器状态全部无法持续。
 
-代表案例：[`BattleShips`](../../../01-深读源文档/逐篇分析/7dscD2-BattleShips.md)、[`[SH16C] Doom`](../../../01-深读源文档/逐篇分析/lldGDr-_SH16C_Doom.md)、[`[SH16C] Voxel Game`](../../../01-深读源文档/逐篇分析/MtcGDH-_SH16C_Voxel_Game.md)、[`Marble Marcher: SE`](../../../01-深读源文档/逐篇分析/3lKyDR-Marble_Marcher_SE.md)。
+## 3. 文字系统的四种表示
 
-游戏类案例的判断标准是“是否有规则状态机和持久游戏内存”，不是画面是否像游戏。`BattleShips` 是固定 texel 棋盘状态、回合状态和 render-from-state 的清晰样本；`Doom` 展示 sector / sidedef / entity slot / GameState 这类运行时结构，不应误读成普通 SDF raymarch；`Voxel Game` 把三维 voxel/chunk 映射进二维 feedback texture，并拆出玩家状态、世界更新、光照传播、材质图集、DDA 渲染和热栏 GUI；`Marble Marcher: SE` 则把分形距离场同时用于碰撞和渲染，再接物理、菜单、path tracing 和 temporal 合成。它们都是 capstone，适合拆读，不适合初学者直接照抄。
+### 压缩位图与无纹理调试字
 
-### 8. Shader 内数据应用和 GPGPU 布局
+`96-bit 8x12 Font` 把一个字形分为四段 24-bit 浮点常量，每次字符查询固定做四次取位；全局 `print_pos` 的副作用负责推进光标。`Numbers` 用程序位图和数位拆分直接显示数值。`A quine` 的 151 个 `uint` 同时保存字形和自身源码数据，删除正文查询函数就会破坏自复制闭环。
 
-代表案例：[`Hangman+Alphabet Recognizer CNN`](../../../01-深读源文档/逐篇分析/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md)。
+这种路线没有字体资源，适合调试 HUD 和像素风；代价是字符集与分辨率固定，字形数据占用源码空间，立即模式调用顺序成为排版协议。
 
-这一类不是“AI 题材图像”，而是把非视觉算法的张量、feature map、softmax 和应用状态映射到二维 buffer。`Hangman` 的 Buffer A 保存游戏状态和 28x28 手写画布，Buffer B/C/D 做 CNN 层和 feature map，Image 同时显示 UI、预测、画布和中间激活。学习重点是 textureized tensor layout、跨 pass 数据流和可视化调试，而不是逐行阅读大量硬编码权重。
+### Atlas 与打包文本
 
-### 学习路径与前端检查
+`Easy Text in Shaders` 用宏 token 生成编译期短文本，每个非空格 token 调用一次 16×16 atlas。`Sprite Sheet Text Rendering` 把四个 ASCII 字节压入一个 `uint`，当前像素先定位 13×48 段落中的字符格，再只采一次 SDF 图集；源码对大于等于 32 位的移位存在移植风险。
 
-零基础路线建议是：输入契约 -> 数字/短文本调试 -> 一个 texel 的控件状态 -> GUI 框架或绘图库 -> 文字系统分支 -> 字符显存/终端 -> 小规则游戏 -> 完整游戏/数据应用 capstone。每进入一个更复杂层级，都要保留能解释系统的中间视图。
+`font morph` 每次读取当前与下一字符的 SDF，再混合距离场；它产生的是等值线重组，不是轮廓点对应。`Digital Rain`、`Decodering` 和 `The Typist` 也使用 atlas，但字符编号来自噪声、列地址或散景循环，不承载普通字符串。
 
-前端学习页应优先提供这些检查入口：输入实时表、状态 texel/状态纹理解码器、文字系统对照、font atlas inspector、字符显存视图、游戏 state-machine timeline、scripted input replay、DDA/sector/physics 调试、feature-map viewer。对大型应用来说，最终 Image 截图只能证明合成层在运行，不能证明输入、状态、规则、地图、字体、CNN 或游戏逻辑已经正确。
+### 解析比例字形与线段字
 
-## 学习顺序
+`Shadertext proportional spacing` 用线段、圆弧和盒距离组合字母，并按每字宽度推进笔位置；宏展开六行文本，没有运行时字符串。`Pangram` 展开 120 次线段调用并按时间截断显示。解析字形可连续缩放和变化字重，但每个像素可能执行大量笔画距离，因此局部候选裁剪比 atlas 路线更重要。
 
-建议按这个顺序进入，不要直接从 Doom 或 BattleShips 开始：
+上述三条路线共享[着色器端字形寻址、覆盖与排版](../../../01-深读源文档/公共逻辑/着色器端字形寻址覆盖与排版.md)：先得到字符编号与局部坐标，再插入 atlas、位段或解析字形查询，最后按像素宽度生成覆盖率。它不把几种字形内部实现强行统一。
 
-1. 先读 `Input - Mouse` 和 `Input - Keyboard`，理解 Shadertoy 输入契约。
-2. 再读 `Numbers`、`Easy Text in Shaders`、`Basic Color Picker`，建立数字 HUD、短文本和持久控件的最小工具链。
-3. 再读 `Super Shader GUI 98` 和 `2D Vector Graphics Library`，看工具如何升级成可复用 UI/绘图库。
-4. 再读 `Commodore 64`，理解 buffer 作为字符显存、metadata 区和小型解释器内存。
-5. 最后读 `BattleShips`、`Hangman+Alphabet Recognizer CNN`、`[SH16C] Doom`、`[SH16C] Voxel Game`，把它们当作 shader 内应用/游戏引擎 capstone。
+### 字体进入三维几何
 
-## 簇 1：输入语义、调试面板与最小交互
+`SDF Texture Font` 把 atlas 的 alpha distance 与厚度盒相交，最多 march 160 次；命中后通常再做六次距离查询求法线，并用 G/B 梯度修正字体边缘。`glyphspinner` 每次场查询采样 27 个字形平面，主追踪最多 80 步，理论最坏约 2187 次字体读取。
 
-| 字段 | 内容 |
-|---|---|
-| 学习问题 | 如何把 Shadertoy 的鼠标、键盘和时间输入先可视化，再接入真实效果。 |
-| 最小案例 | [`Input - Mouse`](../../../01-深读源文档/逐篇分析/Mss3zH-Input_-_Mouse.md)、[`Input - Keyboard`](../../../01-深读源文档/逐篇分析/lsXGzf-Input_-_Keyboard.md) |
-| 标准案例 | `Input - Time`、[`Numbers`](../../../01-深读源文档/逐篇分析/4sf3RN-Numbers.md) |
-| 变体案例 | `iResolution, iMouse, iDate, etc`、`Basic Color Picker` |
-| 边界案例 | 只有鼠标驱动相机的视觉 shader 不一定属于应用系统；如果没有状态、UI 或工具层，仍应归到对应视觉主题。 |
+这两例的字体不再只是 UI 覆盖层，而是进入三维距离查询。成本应按“每次 map 的 atlas 读取 × march 次数 + 法线/阴影附加查询”计算，不能只说一张字体纹理很便宜。
 
-核心读法：
+## 4. HUD、绘图库与 GUI 的分类边界
 
-1. 对 `iMouse`，先分清 `xy`、`abs(zw)`、`sign(z)`、`sign(w)`。红点、蓝点、拖拽线和点击状态应先能独立显示。
-2. 对 keyboard texture，先按 key code 和 3 行语义读：row 0 是 held，row 1 是 pressed pulse，row 2 是 toggle。
-3. 对时间和调试数字，不要只看最终 UI，重点看像素坐标、数字拆位、线宽和分辨率适配。
-4. 把输入接进复杂渲染之前，保留 debug 开关，随时显示原始输入状态。
+### 无状态视觉 HUD
 
-常见误解：
+`UI Test 4` 每帧由时间重建中心刻度、图表、波形和数字；Sound pass 独立生成声音，不驱动画面。`Oblivion radar` 用圆环、有限线段和极角尾迹解析构成扫描盘；目标轨迹来自三组正弦演示数据。`UI noise halo` 只有一次 simplex 噪声扰动环半径，没有输入或反馈。
 
-- 静态黑屏或暗态不代表输入 shader 失败，很多条目必须点击、拖动或按键才完整。
-- `iMouse.zw` 不能直接当点击坐标使用，需要取绝对值后再读符号状态。
-- keyboard channel 不是普通贴图，应该用 `texelFetch` 读取精确 key code 和状态行。
-- 数字 HUD 是调试工具，不是通用文本排版系统。
+这些案例没有持久控件状态。它们适合学习[二维 SDF 组合与覆盖率](../../../01-深读源文档/公共逻辑/二维SDF组合与覆盖率.md)、坐标变换和图层装配，但不应被称为 GUI runtime。
 
-练习路线：
-
-1. 画出 `iMouse.xy`、`abs(iMouse.zw)`、按住状态和点击状态。
-2. 做一个方向键状态面板，用填充、外环和内环分别表示 held、pressed、toggle。
-3. 用 `Numbers` 打印时间、鼠标坐标、当前 mode、raymarch 步数或帧率估计。
-4. 把输入接到一个 SDF 圆的位置、颜色或半径，但保留输入调试层。
+### 绘图库上下文
 
-前端展示建议：
-
-- 输入状态表：鼠标四分量、常用 key code、row 0/1/2 数值。
-- 事件时间线：点击、按住、拖动、释放、长按、toggle。
-- 静态预览旁明确标注“需要交互才完整”。
-- 把 `Input - Mouse` 和 `Input - Keyboard` 作为本地 viewer 输入回归测试。
+`2D Vector Graphics Library` 用 Common 提供 Context、路径、fill/stroke、仿射变换、颜色源和查询。绘制位置与鼠标查询位置作为两个距离槽并行维护；五边形固定由五条二次 Bezier 构成，字母演示固定 26 次图集读取。`preserve` 允许同一路径连续做填充、实线和模糊描边。
 
-## 簇 2：固定 texel 状态、轻量控件与 GUI 框架
+绘图库解决的是“多个图元共享接口”，不是“控件保存状态”。几何路径、颜色源和合成协议先统一，hit query 只是可选输出。
 
-| 字段 | 内容 |
-|---|---|
-| 学习问题 | 如何在 shader 中保存 UI 状态，并把命中测试、状态更新、绘制和业务渲染分开。 |
-| 最小案例 | [`Basic Color Picker`](../../../01-深读源文档/逐篇分析/4cjBDc-Basic_Color_Picker.md) |
-| 标准案例 | [`Super Shader GUI 98`](../../../01-深读源文档/逐篇分析/Xs2cR1-Super_Shader_GUI_98.md) |
-| 变体案例 | `UI Test 4`、`UI Test 5`、`Wythoff explorer`、`Interactive thinks` |
-| 边界案例 | 纯 HUD 装饰和贴图面板不等于 GUI 框架；如果没有 hit test 和持久状态，只能算 2D 绘制或风格化 UI。 |
+### 持久 GUI
 
-核心读法：
+`Super Shader GUI 98` 的 Buffer A 在前两行保存窗口、控件和鼠标状态，负 alpha 还编码窗口坐标、ID 与阴影。Image 读取三张业务纹理并解释 GUI 输出。`Basic Color Picker` 是它的最小前置：一个纹素、两个可捕获控件、三个公开接口。
 
-1. 先找状态地址。`Basic Color Picker` 只用 Buffer A 的 `(0,0)` 保存 HSV 和 active control；`Super Shader GUI 98` 用大量固定像素保存 bool、float、颜色、窗口 rect、active control 和鼠标状态。
-2. 再找输入消费。鼠标落在 hue 条、SV 方块、按钮、滑块或标题栏时，哪个控件获得 active capture，松开后如何释放。
-3. 再看绘制层。SDF box、圆环、位图字体、premultiplied alpha、窗口阴影和颜色选择器都只是状态解释后的表现。
-4. 最后看业务层如何读取控件状态，例如取色器控制球体颜色，GUI 窗口控制背景、图片或参数。
+`Wythoff explorer`、`Aurora Explorer`、`Clickable Starfield` 和 `Fractal Explorer DOF` 都属于交互工具，但业务不同：前者保存几何/相机参数，Aurora 固定做 128 层体积积分，Clickable Starfield 用九个槽维护导航状态，Fractal Explorer 最后对场景 Buffer 固定做 42 次景深采样。判断它们时要分开“控件状态”和“被控算法”。
 
-常见误解：
+## 5. 从规则小游戏到完整运行时
 
-- 控件外观不是难点，难点是跨帧保存 active control、hover、drag、z-order 和窗口 rect。
-- 一个固定 texel 可以是完整状态表，不必一开始就申请整张 buffer。
-- `Super Shader GUI 98` 的负 alpha 协议不是透明度技巧，而是在颜色通道里额外编码窗口 ID、canvas 坐标和 shadow 等语义。
-- 复杂 GUI 不能只看 Image pass，核心状态大多在 Buffer A 和 Common。
+### 小游戏：规则优先于画面
 
-练习路线：
+`BattleShips` 是回合制状态表锚点。船体渲染先对十个包围盒求交并保留最近两个候选，再对候选做最多 33 次精细 SDF 查询；战争雾和火箭各用最多 32 个体积样本。删除 UI 或体积表现不会改变落船、命中和换回合。
 
-1. 用一个 texel 保存 checkbox 的 bool，做跨帧保持。
-2. 扩展成 HSV 取色器，保存 `h/s/v/activeControl`。
-3. 增加一个 slider 和一个 button，把命中测试、状态更新、绘制拆成三个函数。
-4. 做一个可拖拽小窗口，保存 rect、drag offset 和 z-order。
-5. 给 UI buffer 做 inspector，显示每个状态 texel 的当前值。
+`Pacman Game` 的规则层与 CRT 显示层分离：Buffer A 更新迷宫和四个幽灵，Buffer B 绘制清晰游戏，Image 固定做 11 次 Buffer B 重建并额外加辉光。`Pixel Shader Dungeon` 用 8×8 状态区、32×32 地图、三个敌人和四条日志固定槽；`Crossy Penguin` 用五个状态纹素和 lane 行为重建道路。
 
-前端展示建议：
+这类报告先读 reset、输入门控、一次 tick 更新哪些槽，再读渲染。最终截图无法证明碰撞、回合或重开逻辑正确。
 
-- One-pixel state viewer：显示 `(0,0)` 像素的 HSV、active control 和首帧初始化。
-- UI state atlas：显示 GUI 框架中 bool、float、color、window rect、mouse state 的固定地址。
-- 控件三分法：hit test、state update、draw output 分栏显示。
-- Alpha protocol inspector：正 alpha UI 合成、负 alpha 语义编码、Image pass 合成结果。
+### Doom 与体素世界：世界表示决定渲染算法
 
-## 簇 3：字体、数字、HUD 与文字系统
+`Doom` 的 A/B 保存世界与拓扑，C 自反馈推进实体，D 读取当前 A/B/C 做 sector portal trace，并固定扫描 128 个实体；portal 循环没有显式次数上限。它的核心是 sector/sidedef/实体槽，不是普通 SDF 场景。
 
-| 字段 | 内容 |
-|---|---|
-| 学习问题 | GLSL 没有字符串和文字 API 时，如何显示数字、短文本、长文本、字体 atlas、SDF 字体和伪文字墙。 |
-| 最小案例 | [`Numbers`](../../../01-深读源文档/逐篇分析/4sf3RN-Numbers.md) |
-| 标准案例 | [`Easy Text in Shaders`](../../../01-深读源文档/逐篇分析/dsGXDt-Easy_Text_in_Shaders.md)、[`SDF Texture Font`](../../../01-深读源文档/逐篇分析/llcXRl-SDF_Texture_Font.md) |
-| 变体案例 | `Sprite Sheet" Text Rendering`、`Shadertext proportional spacing`、`font morph`、`glyphspinner`、`runes`、`Digital Rain` |
-| 边界案例 | Matrix 数字雨、符文墙和乱码墙常常只是“像文字”的视觉密度，不等于语义文本渲染。 |
+`[SH16C] Voxel Game` 的 Buffer A 存玩家状态，B 将分块体素与光照写入反馈世界，C 生成方块 atlas，D 用最多 384 步 DDA 渲染，Image 叠热栏。`Voxel game Evolution` 进一步加入近场 B、地表高度 C、单元内 15 步窄相、48 步草追踪和最坏两次外层 DDA；默认射线限制为 500，硬上限 1000。
 
-核心读法：
+体素案例应复用[规则网格 DDA 与体素边界遍历](../../../01-深读源文档/公共逻辑/规则网格DDA与体素边界遍历.md)，而不是套 SDF sphere tracing。世界存储、局部更新、空间遍历和命中面材质是四个独立层。
 
-1. `Numbers` 解决调试数值，不依赖纹理。重点是矩形 XOR、4x5 bitmap 备选、`PrintValue` 拆位和浮点误差。
-2. `Easy Text in Shaders` 解决短文本源码可读性。重点是宏 DSL、ASCII id、16x16 字体图集、动态 int/float 打印。
-3. `Sprite Sheet" Text Rendering` 解决固定长文本。重点是离线编码、`uint` 打包字符、字体图集和维护成本。
-4. `SDF Texture Font` 把字体 atlas 的 alpha distance field 变成 3D raymarch 距离，并用 G/B 梯度修正法线，重点不再是排版，而是字体几何化。
-5. `runes`、`Digital Rain`、`Decodering` 重点是伪文字的信息密度、节奏和风格，不要误读成通用文本系统。
+### 车辆与动作游戏：物理状态、场景查询与后期
 
-常见误解：
+`Sunset Drive Unlimited` 用六个状态纹素保存局面，以格号和种子重建无限道路；主场最多 128 步、简化反射 32 步，后续还有 11 tap 方向模糊、24 次色差读取和 FXAA。源码计算了桶形坐标却没有传给色差函数，是可验证死路径。
 
-- 文字系统不是单一技术。数字 HUD、短文本 DSL、长文本编码、SDF 字体几何化、伪文字效果解决的是不同问题。
-- 字体 atlas 不一定只用于 2D 贴图，也可以提供 distance、gradient 和 3D 挤出几何。
-- 宏式文本提升源码可读性，但不适合长篇内容和复杂排版。
-- 无贴图数字适合调试值，不适合 UI 多语言或长文本。
+`Shader Rally` 把车辆固定步长模拟写入 A，40×40 赛道写入 B，C 做 64 步主追踪、两段反射与 32 次时域采样。`Contra` 使用 19 类固定地址状态、有限弹丸池和三层 sprite。`Marble Marcher: SE` 每帧做 4 到 32 个物理子步，主 trace 256 步，阴影 40 步、AO 7 步，C 的历史再做 4×4 邻域 TAA。
 
-练习路线：
+这些作品的 musicstream 通道常只负责背景播放，甚至完全未被 GLSL 采样。声明了音乐输入不能推断玩法或视觉由音频驱动。
 
-1. 先用 `Numbers` 打印 `iTime`、鼠标坐标和一个自定义参数。
-2. 用 `Easy Text` 写一行模式标签和一个动态数字。
-3. 做一个文本系统对照表：无贴图数字、宏短文本、sprite sheet 长文本、SDF texture font。
-4. 把一个字符从 atlas 中采样出来，分别显示 coverage、distance、gradient。
-5. 用 SDF 字体做一个单字符挤出体，对比空间差分 normal 和纹理梯度 normal。
+## 6. Shader 作为数据应用和程序资产工具
 
-前端展示建议：
+### CNN 是跨 Pass 计算图
 
-- Font-atlas inspector：ASCII grid、字符 id、局部 UV、coverage/distance/gradient 通道。
-- Float-to-digits debugger：符号、整数位、小数点、小数位、舍入风险。
-- Text-system comparison table：短标签、长文本、动态数字、资源依赖、3D 化能力和授权状态。
-- 字体几何化分阶段：atlas、2D 字符、distance field、厚度 box、3D 挤出、法线修正。
+`Hangman+Alphabet Recognizer CNN` 的 A 保存游戏与 28×28 画布，B/C/D 交错计算卷积、池化和全连接，Image 显示预测与 feature map。每类全连接累加 160 项，softmax 扫描 26 类；输入需要稳定数帧才能走完整个反馈计算图。
 
-## 簇 4：字符显存、终端、脚本与小型 VM
+`Handwritten Digit Recognizer CNN` 的第一层每输出固定读取 25 项，第二层 200 项，全连接 80 项，softmax 扫描十类。删除 feature map 可视化不会改变 logits。两例共享[纹理化多 Pass 小型神经网络推理](../../../01-深读源文档/公共逻辑/纹理化多Pass小型神经网络推理.md)，学习重点是张量地址、层间 Pass 和跨帧调度，而不是“AI 风格画面”。
 
-| 字段 | 内容 |
-|---|---|
-| 学习问题 | 如何把 buffer 当成字符屏幕、metadata 区、键盘输入状态和解释器内存。 |
-| 最小案例 | `A quine`、`Terminator` 等短文本/终端类实验 |
-| 标准案例 | [`Commodore 64`](../../../01-深读源文档/逐篇分析/Xs3XW4-Commodore_64.md) |
-| 变体案例 | `SHTOY128`、文本冒险、console shader、代码显示/自复制类 shader |
-| 边界案例 | 只有 CRT 滤镜或复古调色不属于 VM 系统，除非它真的维护字符显存或解释器状态。 |
+### 动作与资产生成
 
-核心读法：
+`Humanimation` 的 Buffer A 重建 200 帧、20 个 pin 姿态，B 做最多 60 步人体 SDF 渲染，Image 只读 B；舞台与人体可独立删层。`Procedural Swords` 的剑刃每帧无状态生成，手柄 Buffer B 在一代中执行八次 CA 和十帧轮廓清理，阶段 20 到 118 保持，119 清零。`Rubik's Ball` 共享六段动作时间表给 Image 与 Sound，但二者没有通道回传。
 
-1. 先画内存布局。`Commodore 64` 的 40x20 字符区保存 `char/fg/bg/extra`，屏幕外区域保存光标、状态和程序行。
-2. 再看状态机：ready、print ready、listing、running、break、error。
-3. 再看键盘输入如何进入字符显存：普通字符、Enter、Backspace、Esc、滚屏和光标。
-4. 最后看 Image pass。它只用 8x8 bitmap 字模和 C64 palette 渲染显存，不参与解析和编辑。
+它们有完整数据管线，却不一定有“玩家、规则、胜负”。应归为动作播放器、程序资产生成器或演出系统，而不是为了题材相似塞进小游戏。
 
-常见误解：
+## 7. 性能与故障边界
 
-- `Commodore 64` 不是 C64 硬件模拟器，它是 shader buffer 中的简化 BASIC 终端和字符 VM。
-- 终端类 shader 的难点不在画字，而在输入编辑、滚动、程序行存储、状态迁移和显示层解耦。
-- 如果把 parser、显存、光标和渲染全混在 Image pass，系统会很快失控。
+1. **按完整调用链计成本。** `glyphspinner` 的 27 次字形读取发生在每次 `map` 内；视频/字体/CNN 采样必须乘追踪步数、卷积通道或后期 tap。
+2. **状态延迟是协议的一部分。** 同一反馈 Pass 的不同纹素只能读上一帧，当前槽写入不会即时被另一槽看见；跨 Pass 当前帧读取则可能立即消费前序结果。
+3. **声明输入不证明使用。** Voxel Game、Sunset Drive、Contra、Pixel Dungeon、Crossy Penguin 和 Bricks Game 都存在未参与核心路径的 musicstream；`iResolution...` 的额外 Buffer/Cube 也没有接到 Image。
+4. **固定预算不等于成功命中。** SDF、DDA、portal、体积与 CNN 都要分别记录终止条件。`Doom` 的 portal 循环缺显式上限，`SDF Texture Font` 预算耗尽后缺最终命中复核。
+5. **无状态视觉与应用状态要分开。** HUD、数字雨和伪终端可以每帧解析重建；GUI、字符 VM 和游戏必须有反馈内存。画面相似不代表运行条件相同。
+6. **输入宿主决定可复现性。** 键盘第 1/2 行、鼠标符号、musicstream、视频和足够 warm-up 帧都属于运行契约，静态截图不能替代状态检查。
 
-练习路线：
+## 推荐学习顺序
 
-1. 做 40x20 字符显存，每个 texel 存字符码和颜色。
-2. 实现 `putc`、换行、滚屏、清屏和闪烁光标。
-3. 接 keyboard texture，只支持字符、Enter、Backspace、Esc。
-4. 增加 `PRINT`、`LIST`、`RUN` 三个极简命令。
-5. 做 memory inspector，显示屏幕区、metadata 行和程序行存储区。
+1. `Input - Mouse`、`Input - Keyboard`、`Input - Time`：先掌握输入分量和事件语义。
+2. `Numbers`、`96-bit 8x12 Font`、`Easy Text in Shaders`：建立调试读数和字形寻址能力。
+3. `Basic Color Picker`、`GRIS Pause Menu`：用一个纹素完成 capture、状态更新和显示。
+4. `2D Vector Graphics Library`、`Super Shader GUI 98`：比较绘图库上下文与持久 GUI runtime。
+5. `Commodore 64`：理解字符显存、metadata 与解释器状态。
+6. `Pacman Game`、`BattleShips`、`Candy Crush`：学习网格规则、实体槽和回合状态。
+7. `Hangman CNN`、`Procedural Swords`：进入多 Pass 计算图与阶段式生成。
+8. `Doom`、`Voxel Game`、`Marble Marcher: SE`：最后拆世界表示、物理、空间查询、渲染和后期组成的完整运行时。
 
-前端展示建议：
+## 与相邻技术簇的关系
 
-- 字符显存视图：每个 cell 的 char、fg、bg、extra。
-- Metadata 区视图：cursor、state、program line、parser state。
-- Keyboard event recorder：输入字符、退格、回车、运行脚本。
-- Image-only 渲染层开关：验证显示层只读显存。
-
-## 簇 5：完整小游戏、规则状态机与游戏引擎
-
-| 字段 | 内容 |
-|---|---|
-| 学习问题 | 如何把 shader 写成有规则、有输入、有状态、有 UI、有渲染层的完整游戏或游戏引擎。 |
-| 最小案例 | `Crossy Penguin`、小型棋盘/点击类游戏 |
-| 标准案例 | [`BattleShips`](../../../01-深读源文档/逐篇分析/7dscD2-BattleShips.md) |
-| 变体案例 | [`[SH16C] Doom`](../../../01-深读源文档/逐篇分析/lldGDr-_SH16C_Doom.md)、`[SH16C] Voxel Game`、`Shader Rally`、`Marble Marcher: SE` |
-| 边界案例 | 只是“画面像游戏”的 shader 不等于游戏。必须有输入、规则或状态机，才归入这一簇。 |
-
-核心读法：
-
-1. 对 `BattleShips`，先画 Buffer A 状态表：船位置、旋转、交互、棋盘、按钮、回合状态、最近射击、命中计数。
-2. 区分状态层和表现层。海面、舰船 SDF、战争迷雾、火箭、爆炸、坐标和按钮 UI 都是 Image pass 对状态的解释。
-3. 对 Doom 类项目，先读 Common runtime API、byte packing、sector/sidedef、entity slot 和 GameState，不要被最终黑屏或启动帧误导。
-4. 对体素游戏，重点看三维 voxel 世界如何映射到二维 feedback texture，以及玩家状态、世界缓存、表面缓存和 UI 的 pass 分工。
-
-常见误解：
-
-- 游戏 shader 不是“多 pass 加 UI”这么简单，真正核心是规则状态机和持久状态表。
-- 最终画面静态不好看不代表价值低，很多大型游戏 shader 必须经过 boot、init、输入和状态推进才进入可玩画面。
-- Doom-style sector trace 不是 SDF raymarch，它沿墙段和 sector 拓扑求交。
-- 大型游戏 shader 不适合初学者照抄，适合拆成输入、状态、规则、渲染、HUD 五层学习。
-
-练习路线：
-
-1. 做一个 5x5 棋盘、1 条船、3 个状态的最小 Battleship：POSITIONING、READY、FIRE。
-2. 用固定 texel 保存棋盘、当前状态、最近点击和胜负。
-3. 鼠标点击先只更新 cell 和命中状态，再补 UI、动画和 3D 表现。
-4. 增加 state-machine viewer，显示当前状态、允许输入和迁移条件。
-5. 再读 Doom 或 Voxel Game，比较棋盘状态、实体 slot、地图拓扑、体素世界缓存这几种“游戏内存”。
-
-前端展示建议：
-
-- Buffer memory inspector：状态行列、棋盘区、实体表、玩家状态。
-- State-machine timeline：状态名、进入时间、允许输入、迁移原因。
-- Mouse/key replay：固定输入脚本驱动游戏进入关键状态。
-- Render-from-state 分层：状态、候选几何、细节渲染、HUD、最终合成。
-
-## 簇 6：Shader 内数据应用、CNN 与 GPGPU 式布局
-
-| 字段 | 内容 |
-|---|---|
-| 学习问题 | 如何把非视觉算法的数据结构映射到二维 buffer，再用 Image pass 解释和展示。 |
-| 最小案例 | 手写画布、feature map 可视化、简单分类器演示 |
-| 标准案例 | [`Hangman+Alphabet Recognizer CNN`](../../../01-深读源文档/逐篇分析/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
-| 变体案例 | `Face Generator`、小型 GPGPU 可视化、feature-map/神经网络展示类 shader |
-| 边界案例 | 使用 AI 题材图像或神经网络风格后处理，不等于 shader 内推理。必须能看到张量布局或计算 pass。 |
-
-核心读法：
-
-1. 先读应用状态。`Hangman` 的 Buffer A 保存游戏状态、手写输入画布、当前预测、单词、按钮和点击锁。
-2. 再读张量布局。Buffer B/C/D 把卷积、池化、全连接和 softmax 的中间 feature map 放到固定矩形区域。
-3. 最后读 Image pass。它同时显示游戏 UI、画布、预测结果和 feature map，可视化不是附属品，而是理解计算图的入口。
-4. 权重硬编码只是可行性展示，不是推荐的生产部署方案。
-
-常见误解：
-
-- “shader 会 AI”不是重点，重点是纹理化张量布局和跨 pass 数据流。
-- 不能逐个阅读大量权重常数，应该读 feature map 尺寸、坐标映射、`texelFetch` 和层间数据依赖。
-- CNN 应用既是游戏又是推理系统，Buffer A 的应用状态和 B/C/D 的计算图要分开看。
-
-练习路线：
-
-1. 做 28x28 手写画布，鼠标写入 buffer，Clear 清空。
-2. 用一个 3x3 卷积核输出单层 feature map，并在 Image pass 中放大显示。
-3. 增加 max pooling、简单 fully connected 和 2 到 3 类 softmax。
-4. 把预测结果写回应用状态，驱动一个最小猜字游戏。
-5. 显示 top-3、logits、概率和输入画布，定位误判来自输入还是模型。
-
-前端展示建议：
-
-- Tensor layout view：每层 feature map 的矩形范围、通道号和坐标。
-- Feature-map magnifier：鼠标悬停查看激活值。
-- Prediction debugger：top-3、logits、softmax、当前字母状态。
-- App state + compute graph 双视图：左边是游戏状态，右边是 CNN 数据流。
-
-## 簇 7：2D 矢量库、HUD 组件与工具型 Common
-
-| 字段 | 内容 |
-|---|---|
-| 学习问题 | 如何把 shader 组织成可复用绘图库或 HUD 组件库，而不是一次性画面。 |
-| 最小案例 | `UI Test 4`、`UI Test 5` |
-| 标准案例 | [`2D Vector Graphics Library`](../../../01-深读源文档/逐篇分析/lslXW8-2D_Vector_Graphics_Library.md) |
-| 变体案例 | `Futuristic 3D circle`、图表/HUD/仪表盘类 shader |
-| 边界案例 | 一张好看的 HUD 海报不等于工具库；必须能从 Common API 看到 shape、source、fill/stroke、transform 或 query。 |
-
-核心读法：
-
-1. 先读 Common API，不要先看 demo 画面。`2D Vector Graphics Library` 的价值在 Context、source、path、fill/stroke、transform、query。
-2. 看 shape/path 如何把当前像素到路径的距离写入上下文，再由 fill、stroke、blur 和 hover 查询共享。
-3. 看 source 系统如何把纯色、渐变、纹理和字体 atlas 统一进同一套 blend 管线。
-4. 看 save/restore 和局部 transform，确认复杂 UI/HUD 不会因状态泄漏变形。
-
-常见误解：
-
-- 工具库型 shader 的主角不是最终 demo 拼贴，而是 Common 中可复用的 API 和状态机。
-- SDF/path distance 既能绘制形状，也能回答 hit/query 问题。
-- 图表、曲线、圆角矩形、字体纹理和渐变不是孤立效果，应该由同一套绘图上下文管理。
-
-练习路线：
-
-1. 写一个最小 Context，只支持 circle、fill、stroke。
-2. 增加 line、rounded rectangle、linear gradient、texture source。
-3. 实现 save/restore 和 translate/rotate/scale。
-4. 做 hover/query，让鼠标进入 fill 或 stroke 时变色。
-5. 做 demo-to-callgraph，把每个 HUD 元件对应的 API 调用列出来。
-
-前端展示建议：
-
-- API browser：state、source、shape/path、fill/stroke、transform、query、font。
-- Context inspector：当前 source、path distance、line width、blur、clip、transform。
-- Path distance visualizer：distance、coverage、stroke mask、fill mask。
-- Demo-to-callgraph：从画面元件反查 Common API。
-
-## 总体前端入口建议
-
-这个技术簇在 Web 查看器中不应只显示“相关标签”。更好的入口是：
-
-- 输入契约：鼠标、键盘、时间、音频的实时状态。
-- 状态内存：固定 texel、状态行、字符显存、实体槽、feature map 区域。
-- 系统图：pass 图、状态机、UI 事件流、渲染分层。
-- 文字工具：数字 HUD、短文本 DSL、字体 atlas、SDF 字体几何化的对照表。
-- 应用回放：固定输入脚本推动游戏/GUI/CNN 应用进入关键状态。
-
-AI 检索时可以把用户需求拆成四类：
-
-- “我要一个可拖控件/调参面板”：优先返回 `Basic Color Picker`、`Super Shader GUI 98`、`Input - Mouse`。
-- “我要 shader 内文字/数字”：优先返回 `Numbers`、`Easy Text in Shaders`、`SDF Texture Font`。
-- “我要小游戏/可交互规则”：优先返回 `BattleShips`、`Doom`、`Voxel Game`。
-- “我要 shader 内数据应用/识别/可视化”：优先返回 `Hangman+Alphabet Recognizer CNN` 和 feature map 类案例。
+- [多 Pass、反馈 Buffer 与时间累积](多Pass反馈.md)：所有持久状态、跨帧计算和历史后期的基础。
+- [体素、DDA、网格遍历与离散空间](体素与网格遍历.md)：体素游戏、棋盘、地图和离散碰撞的数据结构前置。
+- [纹理、Cubemap、视频与外部媒体](纹理与媒体采样.md)：字体 atlas、视频输入、Cubemap 环境和 media manifest 的资源协议。
+- [Shader 引擎与运行时](Shader引擎运行时.md)：Doom、Voxel Game、Marble Marcher 等完整作品的系统级拆分。
+- [复古显示、CRT 与媒体管线](复古媒体管线.md)：C64、VT220、Pacman CRT、数字雨的显示风格层。

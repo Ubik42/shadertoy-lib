@@ -23,46 +23,73 @@ Cairo 风格 GLSL 2D 矢量绘图库。它在 fragment shader 中维护绘图上
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-Common tab 是库主体，开头列出公开 API：`set_source_*` 设置颜色、渐变或纹理源；`set_line_width`、`set_blur`、`premultiply_alpha`、`depth_test` 控制绘制状态；`circle`、`ellipse`、`rectangle`、`rounded_rectangle`、`grid`、`rings`、`move_to`、`line_to`、`curve_to`、`close_path` 负责 path 构造；`fill`、`stroke`、`stroke_isolines` 输出结果；`save/restore`、`translate/rotate/scale/transform` 提供上下文变换。
+```text
+引用 公共逻辑::二维SDF组合与覆盖率
+函数 f初始化绘图上下文(像素坐标, 鼠标坐标, 分辨率):
+    [1] 屏幕高 = f最小值(分辨率.x, 分辨率.y); 像素半宽倒数 = 2 / 屏幕高
+    当前像素与查询点 = f转到按宽高比修正的中心坐标(像素坐标, 鼠标坐标)
+    上下文 = f写入默认路径距离、颜色源、线宽、模糊、深度与单位变换()
+函数 f加入路径距离(像素距离, 查询距离):
+    [2] 上下文.形状距离 = f逐分量最小值(上下文.形状距离, (像素距离, 查询距离))
+函数 f构造路径(形状命令):
+    对每个圆、椭圆、圆角矩形、网格、线段或二次Bezier命令:
+        局部像素, 局部查询点 = f应用当前逆变换(当前像素, 查询点)
+        距离对 = f解析距离或最近点距离(局部像素, 局部查询点, 命令参数)
+        f加入路径距离(距离对.x, 距离对.y)
+函数 f绘制并决定是否清路径(绘制模式, 是否保留):
+    [3] 若 绘制模式是填充: 边界量 = 上下文.形状距离.x
+    否则: 边界量 = f绝对值(上下文.形状距离.x) - 上下文.线宽 / 上下文.缩放
+    [4] 覆盖率 = f抗锯齿与模糊核(边界量, 屏幕高, 上下文.缩放, 上下文.模糊)
+    f按普通或预乘Alpha及可选深度测试混合(上下文.颜色源, 覆盖率)
+    如果 非保留: f清空路径距离与裁剪状态()
+函数 f设置颜色源(类型, 参数):
+    [5] 颜色源 = f计算纯色、线性渐变、径向渐变或纹理采样(局部像素, 参数)
+    上下文.颜色源 = f按Replace、Alpha或Multiply更新(旧颜色源, 颜色源)
+函数 f演示绘制():
+    f渐变清屏(); f绘制网格与一维/二维函数图()
+    f绘制椭圆和移动圆并用查询点改变配色()
+    [6] f保存上下文(); f局部平移缩放旋转(); 循环5次加入二次Bezier边; f恢复上下文()
+    f以填充、模糊预乘描边和细描边三层绘制发光五边形()
+    f用通道0纹理乘渐变填充旋转圆角矩形(); f绘制两个Bezier盾牌()
+    [7] 循环26次平移并从通道1字体图集采样字形距离; f描边并填充()
+函数 f主图像(像素坐标):
+    f初始化绘图上下文(像素坐标, 鼠标.xy, 分辨率.xy)
+    f演示绘制()
+    输出 = f将线性累计色做1/2.2幂编码()
+```
 
-内部 `Context` 保存当前像素位置、query 位置、shape 距离、clip、scale、line width、blur、source、path 起点/终点、blend mode 和 depth。库通过 SDF/距离场方式累积当前路径，再根据 fill/stroke 的距离和像素宽度做抗锯齿。`in_fill` 和 `in_stroke` 让 demo 能根据鼠标/查询点改变颜色，形成 hover 式反馈。
+### 逻辑梳理
 
-Image tab 的 `paint` 是用法示例：清屏渐变、画 grid、画 1D/2D graph、填充椭圆和圆、描边、画模糊阴影、保存/恢复变换后绘制发光五边形、使用纹理和渐变填充圆角矩形、绘制盾牌形贝塞尔路径，最后用字体纹理画字母表。
+1. Image 是唯一输出 Pass，Common 只是编译进 Image 的函数库；Image 的通道 0 是可重复 mipmap 纹理，通道 1 是可重复 mipmap 字体图集，两者都声明 `vflip=true`。
+2. `init` 把像素和鼠标同时转换到按画面高归一化的中心坐标，并把两套位置一起塞进 `Context.position.xy/zw`，所以每条形状命令能同时算绘制距离与 hover 查询距离。
+3. `transform` 立即求传入仿射矩阵的逆并变换当前坐标；`save/restore` 恢复绘制状态和坐标，却特意保留已累计的 `shape/clip/source`，因此局部造型可以回到外层坐标后继续统一填充或描边。
+4. 每个形状把 `(当前像素距离, 查询点距离)` 以 `min` 并入路径；线段和 Bezier 还用带符号裁剪量支持封闭路径填充。`new_path` 才真正清空这些全局状态。
+5. `fill_preserve/stroke_preserve` 只消费路径，`fill/stroke` 在消费后清路径；演示依靠 preserve 连续叠加宽描边、细描边、模糊光晕和不同颜色源。
+6. `paint` 从网格、函数图、椭圆/圆，依次走到发光五边形、纹理圆角矩形、Bezier 盾牌和 26 个字母，最后 `blit` 对累计线性色做 gamma 编码。
 
-### 教学拆解建议
+### 关键算法
 
-- 在手册里新增“工具库型 shader 如何阅读”的说明：先看 Common API，再看 Image demo。
-- 把 Context、path distance、source、fill/stroke 的数据流画出来。
-- 标注公共领域声明和第三方 estimator 注释并存，复用时需逐段核对来源。
+**1. 一次初始化同时建立绘制与查询坐标。** `init` 令 `position=(2*((fragCoord-.5)/resolution)-1)*aspect`，鼠标也使用同一变换；`AA=0.5*min(resolution)`、`AAINV=1/AA`。这使一个归一化距离单位对应固定屏幕高度，`in_fill/in_stroke` 无需再次跑一遍 API。鼠标未按下时源码没有默认查询点，直接使用 `iMouse.xy`。
 
-### 学习拆解与改写
+**2. 路径是两个并行距离槽的硬并集。** `add_field(vec2 d)` 先除以当前逆变换尺度，再执行 `shape=min(shape,d)`，对应[二维 SDF 组合与覆盖率](../公共逻辑/二维SDF组合与覆盖率.md)的并集骨架；`.x` 服务当前像素，`.y` 服务查询点。圆、圆角矩形和椭圆提供带符号距离，线段加入无符号最近距离并把叉积符号写进 `clip`，Bezier 则解三次方程得到最多三个候选参数后取最近距离。非均匀缩放只逐轴除尺度，复杂组合不保证仍是严格欧氏 SDF。
 
-主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
+**3. 填充与描边共享距离但消费规则不同。** `fill_preserve` 直接把 `shape.x` 交给覆盖核；`stroke_shape` 使用 `abs(shape)-line_width/scale` 得到内外对称描边。`fill/stroke` 随后调用 `new_path`，而 preserve 版本留下路径供下一层复用。`in_fill` 和 `in_stroke` 只测试 `.y<=0`，查询结果不包含抗锯齿覆盖率。
 
-学习说明：
+**4. 抗锯齿和模糊是两个钳制核的乘积。** `calc_aa_blur(w)` 先减模糊半径，再算 `clamp(-w*AA*uniform_scale_for_aa,0,1)` 与 `clamp(-w/blur.x+blur.y,0,1)` 的乘积。模糊为零时第二项恒为 1；这不是 `smoothstep/fwidth`，而是按屏幕高和上下文尺度估计的一像素线性过渡。`set_line_width_px` 也通过 `AAINV` 把像素线宽换回局部距离。
 
-Cairo 风格 GLSL 2D 矢量绘图库。它在 fragment shader 中维护绘图上下文、路径距离场、渐变/纹理 source、抗锯齿 stroke/fill、变换栈和查询接口，用一个 demo 展示图表、文字、圆角矩形、曲线和发光形状。
+**5. 几何与颜色源解耦。** `set_source_rgba` 先逐分量平方，把输入近似转入线性空间，再按 Replace、Alpha、Multiply 更新上下文；线性/径向渐变每像素解析求参数，`set_source(iChannel0)` 每次调用只采样一次纹理。最终 `write_color` 根据覆盖率、普通或预乘 alpha 以及可选深度测试混色，`blit` 再做 `pow(rgb,1/2.2)`。
 
-学习要点：
-- 先按工具库读 Common API，而不是按 demo 画面读；核心是 Context、source、path、fill/stroke、transform 和 query。
-- `circle/ellipse/rounded_rectangle/line_to/curve_to` 等函数都把当前像素到形状的距离写进 Context，fill、stroke、blur 和 hover 查询共享这套距离表达。
-- `set_source_*` 把纯色、渐变、纹理填充纳入统一 source/blend 管线，字体纹理也能和矢量形状共用。
-- `save(ctx)/restore(ctx)` 让局部 translate/rotate/scale 不污染后续绘制，是 shader 里模拟 immediate drawing API 的关键。
-- 图表可以由函数值和数值梯度转成距离场后直接 stroke/fill，这让 shader UI 不只限于装饰形状。
+**6. 五边形实际由五条二次 Bezier 构成。** `for(i=1;i<6;i++)` 恰好调用 5 次 `curve_to`，每次对当前像素和查询点各调用一次 `bezier`；每次 `bezier` 解一组三次方程并评估三个夹到 `[0,1]` 的根。`restore(ctx)` 不清路径，所以变换后的曲线距离被保留，随后依次执行一次填充、两次 preserve 描边和一次最终描边。
 
-练习方向：
-- 先写一个最小 Context，只支持 `circle -> fill -> stroke`，确认距离、线宽和 AA 的关系。Context 中应保存当前像素到路径的距离、当前 source、stroke 宽度和抗锯齿范围；理解这个最小闭环后，再读完整库会容易很多。
-- 增加 `set_source_linear_gradient` 和 `set_source_texture`，让同一个圆分别使用纯色、渐变和纹理填充。source 系统的意义是把形状距离和填充来源分离：同一条路径可以用纯色、渐变、纹理或字体 atlas 填充，而 fill/stroke 逻辑保持一致。
-- 实现 `save/restore + translate/rotate/scale`，画一个局部旋转的五边形，确认后续图形不受影响。变换栈是 immediate-style 绘图 API 的关键，局部坐标变换必须可恢复，否则复杂 UI 或图表会因为状态泄漏而变形。
-- 用 `curve_to` 画一条 Bezier 盾牌轮廓，并分别输出 fill、stroke、stroke_isolines。曲线距离比圆和矩形更能检验 path 系统是否稳定；stroke isolines 还能帮助调试距离场是否连续、线宽是否一致。
-- 做一个 hover/query 实验：鼠标进入 fill 或 stroke 时改变 source 颜色。query 接口说明距离场不仅能绘制形状，也能回答“当前像素是否在形状内部/描边上”，这对 shader 内 UI、图表交互和命中测试很有价值。
-- 增加 Common API 索引页。按 state、source、shape/path、fill/stroke、transform、query、font/texture 分类列出函数，前端从库入口阅读，而不是只看 demo 截图。
-- 做 Context 状态检查器。显示当前 source、path distance、line width、blur、clip、transform、depth 和 premultiplied alpha，帮助理解 immediate drawing 状态机。
-- 建 path distance 可视化。圆、圆角矩形、线段、Bezier curve 分别输出 signed distance、coverage、stroke mask 和 fill mask，说明库如何用距离统一绘制。
-- 做 demo 到 API 映射。网格、图表、椭圆、发光五边形、圆角矩形、盾牌、字体每个示例对应调用的 API 列表，方便用户从效果反查实现能力。
-- 前端展示建议：提供 API browser、Context inspector、path distance visualizer、demo-to-callgraph panel、license/source note 和“工具库型 shader”标签。
+**7. 字母循环有固定 26 次纹理查询。** 每次 `letter(iChannel1,48+i,0)` 平移 0.4，按 16×16 图集定位并调用一次 `texture`，其 `.gba-0.5` 中蓝分量作为距离；26 个字形距离以 `min` 合并后统一黑色描边、白色填充。通道 1 不参与其他图元，通道 0 只在圆角矩形内部条件分支中采样一次。
+
+### 难点效果怎样形成
+
+这个 demo 的丰富感不是许多互不相关的绘制公式，而是四层状态复用：解析距离把所有图元并入同一路径，preserve 让同一路径可被多次填充/描边，source 系统把纯色、渐变和纹理从几何中拆开，局部逆变换与查询槽再提供动画和 hover。发光五边形尤其依靠半透明填充、预乘 alpha 的宽模糊描边和最后的 1.2 像素实线三层叠加。
+
+删层结果可直接验证：删除五边形的模糊 `stroke_preserve` 后，曲线轮廓、填色、旋转和鼠标变色全部保留，只失去外扩光晕；把 `fill_preserve/stroke_preserve` 都换成会清路径的版本，则后续描边拿到默认大距离，椭圆/圆、五边形和圆角矩形的多层叠画会依次断掉。去掉通道 0 采样仅使粉色圆角矩形退化为纯渐变，其他矢量图元不受影响。
 
 ## 其他信息
 
