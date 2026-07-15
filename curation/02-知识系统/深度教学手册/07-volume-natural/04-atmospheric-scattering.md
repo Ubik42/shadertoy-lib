@@ -34,7 +34,7 @@
 | #287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_mit） | Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它把昂贵的大气积分压缩为 GetAtmosphere 近似函数，再用多 buffer 缓存地形、云层和遮挡，最终得到日落地表、空中透视和太空视角都可用的行星… | [doc](../../../01-深读源文档/逐篇分析/lcfSRl-Fast_Atmosphere.md) |
 | #680 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例 | 已深读，已有二次复查记录（reviewed_visual_and_code_volumetric_raymarch） | Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复刻时不要直接照搬 1800 行，而是拆成四层：云高度缓存、云层距离/密度函数、大气散射积分、前景窗口和镜头 flare 合成。 | [doc](../../../01-深读源文档/逐篇分析/tl33Rn-Overcast_Cloud.md) |
 | #759 Atmospheric scattering explained / MIT 许可的大气散射教学 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_mit） | MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系数、臭氧吸收和双层积分计算视线上的天空颜色，代码注释直接解释 optical depth、phase function、scale height 和 li… | [doc](../../../01-深读源文档/逐篇分析/wlBXWK-Atmospheric_scattering_explained.md) |
-| #110 Orbital Flights / 单 Image pass 的地球轨道飞行 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_orbital_atmosphere_camera_paths） | Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地球、大气层、云层、太阳/月球遮挡和 8 条慢速镜头路径放进同一套空间尺度里，通过 Rayleigh/Mie 相位函数、云层贴图和 Kepl… | [doc](../../../01-深读源文档/逐篇分析/4lVGRy-Orbital_Flights.md) |
+| #110 Orbital Flights / 单 Image pass 的地球轨道飞行 shader | 已深读，建议二次审计（reviewed_visual_and_code_orbital_atmosphere_camera_paths） | Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地球、大气层、云层、太阳/月球遮挡和 8 条慢速镜头路径放进同一套空间尺度里，通过 Rayleigh/Mie 相位函数、云层贴图和 Kepl… | [doc](../../../01-深读源文档/逐篇分析/4lVGRy-Orbital_Flights.md) |
 | #598 Real time PBR Volumetric Clouds / 实时体积云学习案例 | 已深读，已有二次复查记录（reviewed_visual_and_code_volumetric_clouds） | 一个实时体积云学习案例。它把云层建成地球周围的球壳，在球壳内采 packed 3D noise 得到密度，再分别对视线散射、太阳可见性、体积光和大气散射做低步数积分，通过 Bayer dither 和 tone mapping 获得可实时… | [doc](../../../01-深读源文档/逐篇分析/MstBWs-Real_time_PBR_Volumetric_Clouds.md) |
 | #224 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas... | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个把多个 Shadertoy 天气/天空/海面技巧拼成单 pass 的环境系统。当前画面是海面日出，但代码内部实际包含大气散射、云层、海面反射、月亮、星空、极光、彩虹、雨雪和烟花等模块。 | [doc](../../../01-深读源文档/逐篇分析/cdlyWr-Imposter_Syndrome.md) |
 | #393 Atmospheric Scattering Sample / 大气散射教学样本 | 已深读，已有二次复查记录（reviewed_visual_and_code_atmospheric_rayleigh_mie_scattering_quality） | 一个大气散射教学样本。它把行星和大气建成同心球壳，沿视线积分 Rayleigh/Mie 密度，并沿太阳方向估算光学厚度，从而得到行星边缘的蓝色外晕和红橙色地平线辉光。 | [doc](../../../01-深读源文档/逐篇分析/lslXDr-Atmospheric_Scattering_Sample.md) |
@@ -46,6 +46,12 @@
 - 密度场采样与体积积分：3 个。先读 #964 Atmosphere system test / 真实尺度参数的大气散射测试、#598 Real time PBR Volumetric Clouds / 实时体积云学习案例、#287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader，比较 BRDF lobe、PDF、直接光/环境光、roughness 映射、累积采样和噪声控制。
 - Hash、噪声与多频程序信号：1 个。先读 #110 Orbital Flights / 单 Image pass 的地球轨道飞行 shader，比较随机源、插值方式、octave 累积、域扭曲、阈值/量化，以及噪声最后被转成什么视觉语义。
 
+### 下一批二次审计重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #110 Orbital Flights / 单 Image pass 的地球轨道飞行 shader | 已深读，建议二次审计（reviewed_visual_and_code_orbital_atmosphere_camera_paths） | Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地球、大气层、云层、太阳/月球遮挡和 8 条慢速镜头路径放进同一套空间尺度里，通过 Rayleigh/Mie 相位函数、云层贴图和 Kepl… | [doc](../../../01-深读源文档/逐篇分析/4lVGRy-Orbital_Flights.md) |
+
 本章学习目标：理解视线/光线双积分、Rayleigh/Mie 和行星壳层。
 
 ## 本章技术分布
@@ -54,7 +60,7 @@
 - 难度范围：4-5
 - 角色结构：参考 4，进阶 4，封顶 1，核心 1
 - 预览能力：完整可预览 9，视觉可预览 1
-- 整理质量：初次深读 10，二次复查 10，二次审计候选 10
+- 整理质量：初次深读 10，二次复查 9，二次审计候选 10
 
 高频辅助技术：
 
@@ -116,7 +122,73 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 
 **做法拆解**
 
-### 当前代码阅读 代码结构为 multi-buffer cached renderer，复杂度为 high。它不是普通反馈动画，而是把地形、遮挡、云和最终合成分到多个 buffer 中缓存/复用，再由 Image pass 做 FXAA 和抖动输出。 主要技术归类应收敛为：analytic atmospheric scattering、Rayleigh/Mie approximation、aerial perspective、terrain depth cache、cloud layer raymarching、god rays and occlusion buffer、planet intersection、multi-pass compositing、FXAA/dither postprocess。 - GLSL 行数：1487 - GLSL 字节数：46691 - 主要函数名：Cloud, CloudShape, ExpandPackedNormal, GetCamera, GetCloudShadow, GetFogWeight, GetRayleighMie, GetTemporalStability, GetTerrain, GetUV, Height, Lum, MarchTerrain, Noise, Noised, PhaseM, PhaseR, Random, Render, ResolveClouds, Terrain, TerrainNormal, TonemapACES, fxaa, hash11, hash12, hash14, hash21, hash32, mainImage, …
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::固定步长前到后体积 Alpha 合成
+引用 公共逻辑::随机积分的跨帧累积与历史有效性
+引用 公共逻辑::多频信号叠加
+
+函数 f缓存地形(像素, 上一帧A):
+    如果 帧号大于0 且 分辨率哨兵匹配: 返回 上一帧A同像素
+    [1] 地形深度, 压缩法线, 边缘量 = f步进十二频地形(相机射线, 最多512步, 最远200000)
+    返回 (地形深度, 压缩法线, 边缘量)
+
+函数 f积分云层(像素, 当前A, 上一帧C):
+    云段 = f求射线与云层双球壳及地形的交集()
+    [2] 云结果 = f前到后步进云层(云段, 最多64步, 初始步长100且每步乘1.05, 透射率阈值1e-5)
+    [3] 返回 f固定权重历史混合(云结果, 上一帧C, 鼠标按下或首帧时重置, 历史权重0.85)
+
+函数 f估计遮挡(像素, 当前A, 当前C, 上一帧B):
+    [4] 当前遮挡 = f重投影采样地形深度与云深度(大气遮挡4样本, 日月阴影各4样本, 云阴影2样本, AO4样本)
+    返回 f按太阳与分辨率哈希混合历史(当前遮挡, 上一帧B, 权重上限0.98)
+
+函数 f快速大气(射线, 距离, 光源, 雾, 遮挡):
+    [5] 根据行星与大气球交、Rayleigh_Mie_Ozone系数和相函数解析近似散射与透射率
+    返回 (散射颜色, RGB透射率, 行星未遮挡标记)
+
+函数 f合成场景(像素, 当前A, 当前B, 当前C, 上一帧D):
+    地表颜色 = f着色地形雪草水面(当前A, 当前B)
+    大气颜色 = f快速大气(视线, 地表或水面距离, 太阳与月亮, 高度雾, 大气遮挡)
+    [6] 颜色 = f按云深度解析并合成地表_水面反射_云_星空_日月_大气(地表颜色, 大气颜色, 当前C)
+    如果 命中水面: 颜色 = f固定权重历史混合(颜色, 上一帧D, 历史权重0.95)
+    返回 fACES曝光与伽马(颜色)
+
+函数 f最终输出(像素, 当前D):
+    [7] 返回 f应用FXAA与蓝噪声抖动(当前D)
+```
+
+#### 逻辑梳理
+
+1. Common 定义米制行星、大气参数、相机映射、噪声和 GetAtmosphere；各 Pass 共享同一坐标约定，地面位于半径 6371000 的球面附近。
+2. Buffer A 只在首帧或横向分辨率变化时重建。Terrain 做 12 octave 导数噪声与 curl warp，MarchTerrain 最多推进 512 次，并把深度、法线 xz 和边缘量缓存下来。
+3. Buffer C 先由云层内外球求出视线区间，再受行星和当前 Buffer A 地形深度截断；最多 64 次云密度采样，每个非空样本额外调用一次 Lum，其中有 4 次太阳向和 2 次天顶向密度查询。
+4. Buffer B 读取当前 A、当前 C 和上一帧自身，利用屏幕深度重投影估计大气遮挡、日月地形/云阴影和 AO，再以太阳位置或分辨率哈希控制同像素历史混合。
+5. Buffer D 读取当前 A/B/C 与上一帧 D，分别完成地表材质、水面反射、解析大气、云层 resolve、天体和曝光色调映射；只有水面路径把上一帧 D 以 0.95 权重混回当前颜色。
+6. Image 只消费当前 Buffer D，FXAA 最多进行 9 次 D 采样，再加入蓝噪声量化抖动并输出不透明颜色。
+
+#### 关键算法
+
+1. 地形缓存把昂贵几何查询从逐帧合成中移出。 Terrain 对 Noised 做 12 层多频信号叠加，同时累计导数用于抑制陡峭区域振幅并施加 curl warp。MarchTerrain 的推进量是 t*1e-3+h*0.7，低于地形时回退半个上步长，超过 200000 写 -1。A 的 (x,yz,w) 分别是深度、压缩法线和边缘近似；左下角 w 被复用为分辨率哨兵。源码中 Render 的 n1/n3、n2/n4 实际成对重复采样，是可删除的重复计算而非四个方向。
+
+2. 云积分是受球壳和地形共同约束的前到后消光。 该段对应固定步长前到后体积 Alpha 合成的透射率形式。Cloud 每次取 3 个二维噪声频率并做高度 shaping；主循环上限 64，步长从 100 每次乘 1.05，lt=exp(-density*step)、is=T*(1-lt)，在出云层、超过 exit 或 T<1e-5 时停止。最坏情况下主密度 64 次，每个非空样本的 Lum 再查询 6 次密度。
+
+3. 云历史是无重投影的固定权重 EMA。 它符合随机积分的跨帧累积与历史有效性中的固定权重分支：Buffer C 用 mix(current, prev, 0.85)，仅首帧或鼠标按下清空。代码虽然读取角落哈希，却注释掉了 GetTemporalStability，而角落 z/w 又覆盖原本的 alpha/depth；所以动画云和分辨率变化没有可靠历史验证，角落像素也不是普通云数据。
+
+4. 遮挡不是世界空间二次求交，而是屏幕深度重投影近似。 Buffer B 把地表点沿太阳、月亮或随机半球方向偏移，再用 GetUV 投回当前 A/C，比对缓存深度与目标距离。样本预算分别为 4/4/2/4；随后 B 对上一帧同像素做最高 0.98 的 EMA。太阳哈希变化会降低阴影历史，分辨率哈希只约束 AO，且没有几何重投影，镜头运动时不能视作严格时域重建。
+
+5. GetAtmosphere 用解析经验式替代大气 raymarch。 它先求行星/大气球交并把可见长度压成 optical depth，再由高度偏置得到 Rayleigh/Mie 密度，GetLightTransmittance 处理低太阳高度的波长消光，PhaseR/PhaseM 决定角向散射。函数输出散射和 transmittance.xyz，w=step(planetHit,0) 是未被行星遮挡标记；雾权重大于零时才做第二次“到大气出口”的近似采样。
+
+6. ResolveClouds 在云深度处重新接入大气，而不是再次 march 云。 C 的 x/y/z/w 是直射亮度、环境亮度、alpha、加权深度；D 在该深度查询大气透射率与散射，再按 cloudColor + background*(1-alpha) 合成。水面反射则沿反射方向最多重投影查询 A 64 次，并复用 C/B，因此缓存误差也会进入倒影。
+
+7. 后处理与线性场景合成分离。 D 已完成曝光、ACES 和 gamma=2，Image 的 FXAA 只对 D 做邻域亮度判定，最后蓝噪声增加 dither/255*8。这意味着抖动加在显示域而非线性辐射域；关闭 Image 的 FXAA/dither 后，几何、云和大气关系保持不变，只会暴露锯齿与量化带。
+
+#### 难点效果怎样形成
+
+- 地平线暖色来自低太阳高度下 GetLightTransmittance 对 Rayleigh/Mie/Ozone 的波长选择性衰减，再由 PhaseM 在太阳附近形成强前向亮斑；这不是一张天空渐变纹理。
+- 山体远近层次由 A 的真实深度、B 的缓存阴影/AO 和 D 的 aerial perspective 共同产生。只保留地表直射光会失去远山褪色和地平线空气厚度。
+- 云的团块来自三档二维噪声和高度轮廓，内部明暗来自每个非空视线样本的 4+2 次光路密度查询，最后在云深度处重新通过大气。关闭 Lum 后轮廓仍在，但云会退化为由 alpha 控制的平涂层。
+- 水面不是屏幕空间简单翻转，而是反射方向再次查询地形、云和大气。删除水面反射的 64 步地形重投影后，水仍存在并保留 Fresnel/天空，但不会再映出山体。
 
 **独特亮点**
 
@@ -130,7 +202,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 
 **对照阅读**
 
-#675 The sun, the sky and the clouds / 天空现象混合实验 shader、#224 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#680 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#759 Atmospheric scattering explained / MIT 许可的大气散射教学 shader
+#224 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#675 The sun, the sky and the clouds / 天空现象混合实验 shader、#680 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#110 Orbital Flights / 单 Image pass 的地球轨道飞行 shader
 
 **边界与注意**
 
@@ -154,7 +226,101 @@ Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复�
 
 **做法拆解**
 
-### 当前代码阅读 代码结构是 common 宏入口驱动的 cloud cache + downsampled sky/cloud buffer + final composite，复杂度为 very high。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；height-field: height-field / terrain tracing；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：1803 - GLSL 字节数：69962 - 主要函数名：ApproximateSGIntegral, CloudPhaseFunction, CornetteSingleScatteringPhaseFu…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::多频信号叠加
+引用 公共逻辑::视线样本的光向光学深度单次散射
+
+函数 f生成云高度缓存(像素, 当前帧, 上一帧A, 上一帧B):
+    [1] 读取上一帧B右上角记录的分辨率
+    如果 分辨率未变 且 当前帧 > 2:
+        返回 上一帧A同位置值
+    uv = 像素 / 分辨率
+    高度缓存.x = f六层Alligator叠加(uv * 8, 周期8)
+    高度缓存.y = f六层Alligator叠加(uv * 4, 周期4)
+    高度缓存.z = f六层Alligator叠加(uv * 10, 周期10)
+    返回 高度缓存
+
+函数 f计算半分辨率天空云(像素, 当前A):
+    如果 像素是右上角: 返回 当前分辨率
+    如果 像素不在左下半宽半高区域: 返回 红色哨兵值
+    [2] 场景参数 = f按时间段选择日落飞行机舱镜头并叠加鼠标旋转()
+    视线 = f由相机生成世界射线(像素映射后的全分辨率uv)
+    云区间 = f求视线与地球云底云顶球面的有效段(视线)
+    如果是机舱镜头 且 f舷窗遮挡测试(视线) 表明看不到外部: 返回 遮挡色
+    [3] 首云距离 = f距离步进云高度场(视线, 云区间, 当前A, 最多100次)
+    返回 f联合积分大气与云(视线, 首云距离, 云区间, 当前A)
+
+函数 f联合积分大气与云(视线, 首云距离, 云区间, 云高度缓存):
+    求地球与大气球交点，确定视线积分起止
+    眼向光学深度 = 0; 入射辐射积分 = 0
+    云距离 = 首云距离; 已用云步数 = 0
+    [4] 循环 41 个大气采样点:
+        采样Rayleigh和Mie密度
+        若样本不在地球阴影:
+            用15段梯形积分估计样本到太阳的大气光学深度
+            累加入射辐射，并更新眼向大气光学深度
+        当大气步跨过云距离:
+            本条视线云预算 = 按近地平线从25到70次平滑增加
+            在全条视线上共享该预算循环:
+                读取云密度与到高度边界的距离
+                云步长 = 在绝对距离与剩余距离均分之间渐变
+                若跨出当前大气段或云区间: 截断本步并暂停云循环
+                若不在地球阴影:
+                    沿太阳方向最多取10个云样本积分云光学深度
+                    累加受眼向与光向透射衰减的云散射
+                更新眼向云光学深度与云距离
+    [5] 分别用Rayleigh相函数、Cornette-Mie相函数、云相函数加权积分
+    若命中地球则合成地表漫反射，否则合成透射后的太阳盘
+    返回 辐射颜色
+
+函数 f最终合成(像素, 当前B):
+    重新构造当前镜头与视线
+    若机舱镜头: [6] 最多120步追踪舱壁SDF并计算5点AO和太阳阴影
+    从当前B左下半区钳制读取4个像素并双线性重建天空云
+    从当前B的太阳中心取样得到太阳实际颜色
+    叠加太阳glow、五向尖峰、光谱flare
+    应用Reinhard曝光、暗角、ITU gamma和镜头切换淡入淡出
+    输出最终颜色
+
+执行顺序:
+    当前Buffer A = f生成云高度缓存(上一帧A, 上一帧B)
+    当前Buffer B = f计算半分辨率天空云(当前Buffer A)
+    Image = f最终合成(当前Buffer B)
+```
+
+#### 逻辑梳理
+
+1. 三个短 Pass 文件只展开 common.glsl 末尾的宏。实际顺序是 Buffer A 先生成或复用高度缓存，Buffer B 读取当前 A 计算天空云，Image 再读取当前 B；A 读取 B 时得到上一帧内容，只用于分辨率失效判断。
+2. Buffer A 的 RGB 是三张周期不同的高度噪声缓存。每个通道调用一次六层 Alligator 叠加，每层内部检查 3×3 邻域；首三帧或分辨率变化时重算，之后直接回读上一帧 A。
+3. getCloudDist 把地心世界点投影到局部云平面，读取 A 的多通道高度并构造 cloud_start=1 km 到 cloud_end=6 km 的上下边界；getCloudTraceRange 则用球面交点裁出可采样段。
+4. Buffer B 只使用纹理左下角 0.5×0.5 区域表示完整画面。它先用最多 100 次距离步进找首个云表面，再在 40 个大气分段中穿插云积分，形成同一条视线上的大气和云透射。
+5. 每个可见大气样本都额外做 15 段太阳向大气积分；每个云样本还会做最多 10 个太阳向云样本。云步预算在整条视线上共享，普通方向约 25 到 35 次，近地平线最多增到 70 次。
+6. 云颜色不只来自密度：CloudPhaseFunction 在基础前向散射轮廓上手工加入尾波、fogbow 和 glory 的分色振荡，然后与 Rayleigh、Mie 三类积分分别加权。
+7. Image 对 B 的有效半区做边缘钳制双线性重建；机舱镜头另行追踪舱壁 SDF，最后才加太阳眩光、flare、曝光、暗角、gamma 和镜头淡变。
+
+#### 关键算法
+
+1. 带显式失效条件的多频云高度缓存。 calcCloudHeightMap_bufA 的输入是当前像素、iFrame、上一帧 A/B，输出是三通道高度噪声。它复用了多频信号叠加的频率递增、振幅递减骨架；本例每个 alligator6_12 固定展开 6 层，频率倍率 2、持久度 0.5，而 RGB 又分别以周期 8、4、10 生成三组场。缓存只在前 3 帧或 B 右上角记录的分辨率不匹配时重算。删除缓存复用不会改变公式，但会把这些 6×9 邻域查询重新施加到每帧每像素。
+
+2. 镜头与坐标系同时决定云投影。 getSceneParams 在 69 秒周期内依次选择 15 秒日落、28 秒飞行、26 秒机舱镜头，输出相机矩阵、太阳方向、局部基 b、云滚动量和前景开关。世界点先按 b.x/y/z 投影，再用 8e6*n.xy/n.z 映射到平面云纹理；因此源码注释所说的云是随当前竖直坐标系参数化的平带，并非完整球形天气体。
+
+3. 球壳区间加首表面距离调度。 getCloudTraceRange 根据相机处于云顶外、云层内或云底内分别组合云底/云顶球交点，输出 [t0,t1] 或 (0,0)。traceClouds 从 t0 起最多迭代 100 次，以高度场距离推进，到 abs(d)<=0.0004*t 或越过 t1 停止。它找的是启动细密云积分的首距离，不直接输出表面颜色。
+
+4. 大气固定分段与云自适应步进交织。 太阳侧与相机侧的联合衰减属于视线样本的光向光学深度单次散射，但本例把大气和云分配到不同采样调度中。atmEval_WithClouds 对视线使用 40 段、41 个端点；太阳向大气光学深度由 opticalDepth2 的 15 段梯形积分得到。云循环则维护全局 cloud_step，按离边界距离和剩余预算渐变步长，并在每个大气段边界暂停，直到云区间结束或 25 到 70 次总预算耗尽。它没有 Alpha 饱和早停，停止条件是大气段数、云预算和区间边界。
+
+5. 三类密度各自配对相函数。 Iv_sum.r/m/c 分别保存 Rayleigh、Mie、cloud 的受透射散射积分，结尾用 calc_Fr_r、calc_Fr_m(g=0.8)、calc_Fr_c 加权。CloudPhaseFunction 把视线太阳夹角变成角度，叠加前向峰、尾波、fogbow 与 glory，并对 RGB 使用不同正弦频率；这是一条艺术化拟合，源码也注明其球面积分归一化仍需调整。
+
+6. 半分辨率云与全分辨率舱壁分工。 Buffer B 只在左下半宽半高计算完整天空，其余像素写红色哨兵，右上角单像素写分辨率。Image 用 4 次 texelFetch 对有效区域做钳制双线性重建，而舱壁保留全分辨率最多 120 步 SDF、5 点 AO 和一次太阳阴影追踪。这样舷窗轮廓保持清晰，高成本体积层则以四分之一像素数计算。
+
+#### 难点效果怎样形成
+
+- 厚云与地平线层次来自高度缓存定义的上下边界、球壳有效区间、眼向/光向两套光学深度共同作用。删掉太阳向 opticalDepth3 后，云轮廓仍在，但内部遮光与逆光亮边会塌成近似均匀亮度。
+- fogbow 与 glory来自 CloudPhaseFunction 在特定散射角附近的窄波和 RGB 错相振荡。替换成单一 HG 后仍是可读云海，但太阳反方向的彩色环和尾波会消失。
+- 飞机舷窗的尺度感由独立的舱体 SDF、AO、软/硬太阳阴影和窗口内缘辉光形成。删除 renderPlaneCabin 只留下大气云海，画面会失去近景遮挡和“从机内观察”的空间叙事。
+- 低步数仍较平滑依赖 Buffer B 半分辨率计算后的边缘钳制重建以及近地平线额外云预算。把 NICER_HORIZON 关闭会降低成本，但源码指出的地平线闪点与奶油色伪影会更明显。
+- 摄影镜头感最后由真实太阳中心取色、glow、五向尖峰、光谱 flare、Reinhard 曝光、暗角和 ITU gamma 叠加；关闭这些后体积积分仍成立，但不再具有缩略图中的舷窗摄影观感。
 
 **独特亮点**
 
@@ -168,7 +334,7 @@ Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复�
 
 **对照阅读**
 
-#287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#675 The sun, the sky and the clouds / 天空现象混合实验 shader、#598 Real time PBR Volumetric Clouds / 实时体积云学习案例、#759 Atmospheric scattering explained / MIT 许可的大气散射教学 shader
+#287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#224 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#675 The sun, the sky and the clouds / 天空现象混合实验 shader、#110 Orbital Flights / 单 Image pass 的地球轨道飞行 shader
 
 **边界与注意**
 
@@ -192,7 +358,75 @@ MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系�
 
 **做法拆解**
 
-### 当前代码阅读 这是 single image pass 的大气散射教程，源码顶部包含 MIT License 和详细更新日志。核心是 calculate_scattering()：沿视线采样大气，再从每个视线采样点沿太阳方向采样光路，计算光学深度、Rayleigh/Mie/absorption 的衰减和入射散射。 关键路径： - 常量区定义行星半径、气层半径、Rayleigh/Mie 系数、臭氧吸收系数、Mie 相函数参数 G、尺度高度和采样步数。 - calculate_scattering() 先求 ray 与大气球的进入/退出距离，再进行 primary ray integration。 - 每个 primary sample 计算海拔高度、Rayleigh/Mie 指数密度、臭氧吸收分布，并累积 view ray 的 optical depth。 - 内层 light ray loop 从采样点往太阳方向积分，得到该点能接收到多少太阳光。 - 相函数由 phase_ray 和 phase_mie 表示，最终与 beta_ray/beta_mie/attn 合成散射光，再用 opacity 混合 scene color。 - ray_sphere_intersect() 只保留给行星本体求交；大气求交已内联在 calculate_scattering() 中。 - skylight() 额外沿表面法线采样大气，用于给行星暗面补一点 sky light。 - mainImage() 选择 camera mode，读取鼠标或时间决定太阳方向，渲染行星和大气。 这个样本适合当作“物理参数可解释的大气散射骨架…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::视线样本的光向光学深度单次散射
+
+函数 f计算大气散射(起点, 方向, 场景深度与颜色, 太阳方向, 参数):
+    起点 -= 行星位置
+    [1] 积分区间 = f求视线与大气外球交集并由场景深度截断()
+    如果 区间无效: 返回 场景颜色
+    允许Mie = 场景没有在大气出口前遮住视线
+    Rayleigh相位, Mie相位 = f由视线太阳夹角计算相函数(允许Mie)
+    视线光学深度 = 0; Rayleigh累计 = 0; Mie累计 = 0
+    沿积分区间中心固定采样 PRIMARY_STEPS 次:
+        [2] 当前密度 = f按海拔计算Rayleigh_Mie指数密度与臭氧层分布()
+        视线光学深度 += 当前密度乘视线步长
+        光路长度 = f求当前点沿太阳到大气外球出口()
+        光路光学深度 = 0
+        沿光路中心固定采样 LIGHT_STEPS 次:
+            [3] 光路光学深度 += f按海拔计算三种密度()乘光路步长
+        [4] 衰减 = exp(-各散射吸收系数乘(视线光学深度+光路光学深度))
+        Rayleigh累计 += 当前Rayleigh密度乘衰减
+        Mie累计 += 当前Mie密度乘衰减
+    [5] 场景透射率 = exp(-各系数乘最终视线光学深度)
+    返回 (相位乘散射系数乘累计散射 + 环境项)乘太阳强度 + 场景颜色乘场景透射率
+
+函数 f渲染场景(相机, 视线, 太阳):
+    场景 = f求视线与行星球交并计算Lommel_Seeliger表面光()
+    如果 命中行星:
+        天光 = f计算大气散射(表面点, 朝太阳偏转的法线, 无遮挡黑背景, 太阳, 低步数)
+        场景颜色 += 天光乘绿色反照率
+    返回 (场景颜色, 场景深度)
+
+函数 f最终输出(像素):
+    [6] 相机高度 = f按CAMERA_MODE_2在地表附近到大气外侧往返(iTime)
+    太阳方向 = f由鼠标Y或时间决定()
+    场景颜色与深度 = f渲染场景(相机, 视线, 太阳方向)
+    颜色 = f计算大气散射(相机, 视线, 场景颜色与深度, 太阳方向, 桌面32乘8或移动12乘4步)
+    返回 1 - exp(-颜色)
+```
+
+#### 逻辑梳理
+
+1. 单一 Image Pass 无通道输入和历史状态；常量以米为单位定义地球半径 6371 km、大气顶 6471 km、三类系数和尺度高度。
+2. 默认 CAMERA_MODE=2，相机 y 在地表上方约 1 米与大气顶外约 100 km 之间往返；太阳由时间旋转，鼠标 y 非零时改为手动昼夜角。
+3. render_scene 解析求交行星，天空像素先放入一个小太阳盘；地表像素用 Lommel-Seeliger 项着色，并额外调用一次低步数 skylight 大气积分。
+4. 主 calculate_scattering 内联求大气球的近远根，以场景深度截断后做 32 个桌面视线样本（移动端 12）；每个视线样本再做 8 个桌面太阳向样本（移动端 4）。
+5. 每个样本分别累计 Rayleigh、Mie 与臭氧吸收密度，组合 view/light optical depth 得到太阳到样本再到相机的衰减；循环固定执行，没有透射率 early-out。
+6. 最终散射与经过大气衰减的场景颜色相加，使用 1-exp(-color) 曝光压缩后输出；没有 LUT、多重散射、gamma 或独立后处理 Pass。
+
+#### 关键算法
+
+1. 大气外球和场景深度共同限定视线区间。 calculate_scattering 先把起点转到行星中心坐标，内联解大气球二次方程，并把远端钳到 max_dist。若场景在大气出口前命中，allow_mie 变为 false，Mie 相位被置零，避免太阳亮斑穿过行星或物体。
+
+2. 三类高度密度有不同空间职责。 Rayleigh/Mie 分别按 exp(-h/8km) 与 exp(-h/1.2km) 衰减；吸收密度以 30 km 为峰、4 km 为尺度的 1/(x^2+1) 分布，再乘 Rayleigh 密度。当前样本密度先乘 view step 后同时进入累计光学深度和散射源。
+
+3. 太阳向内层积分计算当前点的入射透射率。 这里完整复用视线样本的光向光学深度单次散射的双层积分骨架。对每个 primary 点再次求太阳方向到外球出口，取 8 或 4 个中心样本，累计独立 opt_l。桌面主调用最坏是 32 次视线密度和 32x8=256 次光路密度；行星像素的 skylight 还会额外执行 8x8 的低步数双层积分。
+
+4. 衰减包含相机侧与太阳侧的完整光学深度。 attn=exp(-betaRay*(opt_i.x+opt_l.x)-betaMie*(...)-betaAbs*(...))，随后当前密度乘该衰减进入 Rayleigh/Mie 累计。它是离散光学深度积分，不是逐段 alpha 合成；采样预算固定，地平线长路径最容易出现离散误差。
+
+5. 相函数与场景透射分开计算。 Rayleigh 相位近似对称，Mie 由 g=0.7 形成太阳附近前向峰；最终 opacity 只用视线光学深度衰减 scene_color。AMBIENT_BETA 当前为零，所以代码保留的环境散射通道不产生贡献。
+
+6. 场景渲染会递归式复用大气函数一次，但不是函数递归。 render_scene -> skylight -> calculate_scattering 先求地表天光，然后 mainImage 再对最终视线调用 calculate_scattering。skylight 把法线向太阳混合 60%，并使用 LIGHT_STEPS 同时作为内外循环步数；它不会再次调用 render_scene。
+
+#### 难点效果怎样形成
+
+- 蓝天来自波长相关 Rayleigh 系数与较大尺度高度，太阳附近白亮区域来自 Mie 前向相位；删除 Mie 后蓝色穹顶仍在，但太阳周围的宽亮斑消失。
+- 日落暖色来自低太阳高度时太阳光路显著增长，短波在 opt_l 中先被 Rayleigh/臭氧衰减。关闭光路内层积分后，天空仍会随视线厚度变化，却失去可信的昼夜和地平线染色。
+- 行星暗面可读性来自 skylight 额外采样法线方向的大气。删除该项不会影响天空，但绿色地表背光侧会更接近全黑。
+- 把 32x8 替换为 12x4 可显著降成本，整体物理项仍保留，但地平线和太阳附近会更容易出现带状与亮度偏差。
 
 **独特亮点**
 
@@ -206,13 +440,13 @@ MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系�
 
 **对照阅读**
 
-#287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#393 Atmospheric Scattering Sample / 大气散射教学样本、#680 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#675 The sun, the sky and the clouds / 天空现象混合实验 shader
+#287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#964 Atmosphere system test / 真实尺度参数的大气散射测试、#224 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#675 The sun, the sky and the clouds / 天空现象混合实验 shader
 
 **边界与注意**
 
 - 这是教程级实现，不含多重散射、云、地表材质、大气透视缓存或 LUT 优化。
+- 双层积分固定执行，桌面主视线每像素最多需要 32x8 次太阳向密度采样。
 - 当前截图只验证默认 camera mode 和时间驱动太阳方向；没有抽检鼠标改变昼夜。
-- 源码为 MIT License，复用时保留版权与许可文本。
 
 ### #110 Orbital Flights / 单 Image pass 的地球轨道飞行 shader
 
@@ -220,7 +454,7 @@ MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系�
 - 深读：[doc](../../../01-深读源文档/逐篇分析/4lVGRy-Orbital_Flights.md)
 - 学习位置：07 体积场与自然现象 / 光学深度、大气散射与行星天空
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_orbital_atmosphere_camera_paths）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_orbital_atmosphere_camera_paths）
 - 技术标签：云、烟、雾的多尺度密度场、球、平面、盒与解析最近命中、fBM、Ridged 与多频分形信号
 - Pass/Input：pass image 1；input keyboard 1，texture 1；预览 视觉可预览
 
@@ -230,7 +464,77 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **做法拆解**
 
-### 当前代码阅读 代码结构初判为 single image pass，复杂度为 high。 主要技术归类为：planet-atmosphere: analytic sphere / atmosphere scattering；volumetric-rendering: cloud layer / atmospheric integration；lighting-materials: Rayleigh/Mie phase functions, shadowing and exposure；camera-paths: Kepler orbit and cinematic path scheduling；texture-sampling: cloud/noise texture sampling；interaction: keyboard fast-forward and mouse look offset。 - GLSL 行数：1342 - GLSL 字节数：45786 - 主要函数名：CornetteSingleScatteringPhaseFunction, HenyeyGreensteinPhaseFunction, Ie_ie_params_init, RayleighScattering, add_vec6, bounce_time, calcFallOff, calc_Fr_m, calc_Fr_r, calc_Ie_shaderfunc, calc_Iv, calc_angle, calc_rho, cloudMap, cloudSphereMap, contrast, earthShader, fb…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::解析射线基元求交与最近命中
+引用 公共逻辑::多频信号叠加
+
+函数 f选择轨道镜头(时间, 鼠标, 右方向键):
+    有效时间 = 时间 * (右方向键按下 ? 5 : 1)
+    镜头编号 = f取模(f向下取整(有效时间 / 30秒), 8)
+    [1] 按镜头编号生成Kepler轨道或手写近景位置、切点朝向、滚转、视场角、曝光和云流参数
+    返回 相机矩阵与材质参数
+
+函数 f积分大气(视线):
+    [2] f解析求交地球球与大气球，裁出视线在大气内且位于地表之前的区间
+    如果 未命中大气、交点全在身后或相机位于地球内部: 提前返回背景或调试色
+    对 51个梯形积分端点:
+        f计算当前高度的Rayleigh与Mie密度
+        如果 当前点不在地影中:
+            f沿太阳方向解析求交大气出口
+            [3] 用21个端点积分当前点到太阳的大气光学深度
+            累积视线散射
+        累积当前点到相机的光学深度
+    f按Rayleigh和Cornette相位函数合成大气颜色
+    返回 散射颜色、地表命中、视线透射
+
+函数 f采样云壳(视线, 相机参数):
+    f解析求交两层云壳得到采样区间
+    对 8个固定步:
+        f把球面法线映射到经纬坐标并施加地球旋转
+        [4] f叠加5频贴图云与两组涡旋扰动，沿高度函数寻找云面
+    返回 云密度与云法线
+
+函数 f着色像素(像素):
+    相机 = f选择轨道镜头(时间, 鼠标, 键盘)
+    视线 = f从像素生成世界射线(相机)
+    大气结果 = f积分大气(视线)
+    如果 命中地表: f额外采样3条云影射线并计算地表镜面项
+    云结果 = f采样云壳(视线, 相机参数)
+    [5] f合成地表、云、云影、Rayleigh/Mie散射、月球、太阳辉光与曝光
+    输出 颜色 * 镜头切换淡入淡出
+```
+
+#### 逻辑梳理
+
+1. 这是单 Image pass；iChannel0 是键盘纹理，iChannel1 是 repeat+mipmap 的蘑菇纹理。没有 Buffer、上一帧依赖或跨帧累积，每帧都从当前时间完整重算。
+2. get_earth_camera()以 30 秒为一段在 8 个镜头间切换，右方向键把时间乘 5，鼠标只修改相机朝向。源码定义了 get_earth_camera_path_iss()，但当前八分支没有调用它；真正使用 Kepler 解算的是远近轨道分支。
+3. 地球、大气、云层与月球都用 sphere_trace()解析二次方程得到近远根。函数名虽含 trace，它没有循环推进，也不是 SDF sphere tracing。
+4. calc_Iv()在裁好的大气段上固定取 51 个梯形积分端点；每个受太阳照明的端点再调用一次 opticalDepth()，后者固定取 21 个端点，因此最坏有 51×21=1071 次太阳路径密度采样，另加 51 次视线路径密度采样。
+5. 云不是物理体积积分：cloudTrace()在两层云壳间固定走 8 步，用程序高度 hc与采样点高度差判断命中；命中地表时另用 3 次 cloudTraceFlat()估算软云影。
+6. cloudMap()把球面法线转为经纬 UV，组合涡旋 bombing 与两次五频纹理云。定义的 HenyeyGreensteinPhaseFunction()和 key_toggle()当前未调用；Mie 分支实际使用 CornetteSingleScatteringPhaseFunction(g=0.8)。
+7. earthShader()把大气散射、地表漫反射/高光、云、云影、月面、太阳辉光和指数曝光一次性合成。默认 SUPER_SAMPLE_HORIZON关闭，所以每像素只调用一次 earthShader()。
+
+#### 关键算法
+
+1. 八段镜头调度把算法变成轨道叙事。 镜头编号由 floor(time/30) mod 8决定，每个分支输出眼点、观察点、up、滚转、视场和材质调节；Kepler 分支用 3 次 Newton 迭代解偏近点角。bounce_time()在路径端部反射时间并压暗切换区，停止条件是固定三次求解而非误差收敛；偏心率若提高到源码注释所说的 0.8 以上，三次迭代可能不足。
+
+2. 球壳区间来自解析根筛选。 对应公共逻辑解析射线基元求交与最近命中。sphere_trace()输入射线、球心和半径，输出近远根或 FLT_MAX；调用者根据相机在球壳外、壳内或地表下的位置选择积分区间。它保留负近根以支持内部起射，边界风险是调用者必须自行判断根在射线前方。
+
+3. 单次散射采用嵌套固定步梯形积分。 外层 51 点累积观察方向密度与入射太阳光，内层每次 21 点求太阳到大气出口的光学深度；密度为 exp(-h/H0)，透射为指数衰减，最后乘 Rayleigh 和 Cornette 相位。成本上限超过一千次密度计算/像素，且源码明确物理常量经过艺术化修改；HenyeyGreensteinPhaseFunction()虽存在但不参与当前输出。
+
+4. 云层使用多频贴图高度，不维护透射率。 对应公共逻辑多频信号叠加。每次 cloudMap()执行两组五频 fbm5_tiled_clouds()，每个频率的 tile_tex()取 4 次纹理来补接缝，因此单次云查询为 40 次纹理采样；视线云固定 8 查询即 320 次，地表像素的三条云影再增加 120 次。五频的频率翻倍、振幅减半，涡旋 bombing 负责大尺度旋卷，边界是它生成的是云面高度与经验亮度，不是 Beer-Lambert 体积云。
+
+5. 地表、遮挡和散射在 earthShader()中汇合。 地表命中时用三条略微偏转的太阳射线平均云影，再算 75 次幂镜面；未命中地表时可解析命中月球。太阳耀斑固定 6 条长射线和 5 条细射线，最终用 1-exp(-exposure*color)压缩。in_moon_shadow()当前没有接入大气积分，所以源码描述中的月影能力并未完整进入主散射路径。
+
+#### 难点效果怎样形成
+
+- 尺度层： 6378.15 km 地球半径、20 km 大气、云高、月球距离和太阳方向共用一个坐标尺度，地平线薄边才不会失真。
+- 散射层： 高度指数密度、双程光学深度、Rayleigh 波长色与 Cornette 前向峰共同形成蓝边、晨昏线和太阳附近白亮辉光。
+- 云与阴影层： 球面贴图云经五频叠加和涡旋变形获得细节，三条偏转光线把云投到地表，避免云只是没有光照关系的白色贴花。
+- 镜头层： 30 秒路径、视场角、滚转和曝光联动，使同一物理模型依次展示近云、镜面海面、远轨道、日出和月球方向。
+- 删层验证： 关闭大气散射并将 calc_Iv()返回值暂时置零，地球球面、云纹理和太阳/月球解析轮廓仍在，但大气薄边与晨昏渐变消失；保留散射而删除云层、让 cloudMap()返回 0，则蓝边与日辉仍在，云团和地表云影同时消失，能验证散射层与云遮挡层彼此独立。
 
 **独特亮点**
 
@@ -244,11 +548,13 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **对照阅读**
 
-#287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#675 The sun, the sky and the clouds / 天空现象混合实验 shader、#680 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#598 Real time PBR Volumetric Clouds / 实时体积云学习案例
+#287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#675 The sun, the sky and the clouds / 天空现象混合实验 shader、#224 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#680 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例
 
 **边界与注意**
 
-- 源码体量较大，教学阅读应按场景层、状态层、材质层和后处理分段，不适合从 mainImage 线性阅读。
+- 源码体量较大，教学阅读应按场景层、状态层、材质层和后处理分段，不适合从 mainImage 线性阅读。 +### 历史学习拆解与改写 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。 学习说明： Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地球、大气层、云层、太阳/月球遮挡和 8 条慢速镜头路径放进同一套空间尺度里，通过 Rayleigh/Mie 相位函数、云层贴图和 Kepler 轨道相机营造近地轨道电影感。 学习要点：
+- 行星级空间先靠解析球体组织：地球、云层高度、大气层边界、月球和太阳方向必须处在同一尺度体系里。
+- Rayleigh、Henyey-Greenstein 和 Cornette 相位函数分别服务蓝边大气、Mie 日辉和前向散射质感，不能只当作调色公式。
 
 ### #598 Real time PBR Volumetric Clouds / 实时体积云学习案例
 
@@ -266,7 +572,91 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **做法拆解**
 
-### 当前代码阅读 这是单 Image pass 的体积云和大气散射 shader。gatherPositions() 从屏幕坐标和鼠标生成视线、太阳方向和世界方向；rsi() 用 ray-sphere intersection 找云层上下边界，把地球半径、云底 cloudHeight 和云厚 cloudThickness 当成球壳处理。 云密度由 getClouds() 生成：Get3DNoise() 把一张 2D 噪声纹理当作 packed 3D noise 分层采样，然后叠加 1x、2x、7x、16x 四个频率，并用高度阈值让云只存在于云层中部。calculateVolumetricClouds() 沿视线做 16 步积分，累积 scattering，并用 transmittance 做 Beer 式衰减；getSunVisibility() 沿太阳方向做 12 步 shadowing，让云体内部有明暗遮挡。 大气部分由 calcAtmosphericScatter() 和 calcAtmosphericScatterTop() 计算 Rayleigh/Mie 近似，calculateVolumetricLight() 还会沿视线对高度雾做 8 步体积光积分，并通过 getCloudShadow() 让云影响光束。最后使用 robobo1221Tonemap() 和 gamma 输出。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:text…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::多频信号叠加
+引用 公共逻辑::固定步长前到后体积Alpha合成
+引用 公共逻辑::视线样本的光向光学深度单次散射
+
+函数 f读取伪三维噪声(三维坐标):
+    [1] 取z的相邻两个整数切片
+    从iChannel0按切片偏移读取两个红通道值
+    返回 两切片间线性插值
+
+函数 f云密度(世界点):
+    把世界点y转换成相对地球球面的高度
+    若高度不在1600到2100米: 返回0
+    [2] 叠加1x、2x、7x、16x四层移动噪声，权重0.5、0.25、0.125、0.0625
+    用smoothstep覆盖阈值和上下高度曲线整形
+    返回 密度 * 0.03
+
+函数 f太阳可见度(云样本点):
+    沿太阳方向以500/12为步长循环12次累计f云密度
+    [3] 返回 exp2(-累计密度 * 500/12)
+
+函数 f积分云层(视线, 天空颜色, 抖动, 太阳颜色):
+    用射线球交取云底球与云顶球的正向远根
+    起点 = 视线*云底根; 终点 = 视线*云顶根
+    步长向量 = (终点-起点)/16; 样本点 = 起点 + 抖动*步长向量
+    散射 = 0; 透射率 = 1
+    [4] 循环16步:
+        光学厚度 = f云密度(样本点) * length(步长向量)
+        若 光学厚度 > 0:
+            入射散射 = f双叶HG相函数与Beer-Powder光照(光学厚度, f太阳可见度)
+            散射 += 入射散射 * 透射率
+            透射率 *= exp2(-光学厚度)
+        样本点 += 步长向量
+    返回 按云入口距离淡回天空(天空*透射率 + 散射)
+
+函数 f积分高度雾体积光(视线, 已有颜色, 抖动, 太阳颜色):
+    从相机到云底高度切成8步
+    [5] 循环8步:
+        用指数高度雾得到本步光学厚度
+        沿太阳方向跨云层取4个云密度样本作为云影
+        累加HG太阳散射与天空散射，并更新透射率
+    返回 已有颜色*透射率 + 雾散射
+
+函数 f渲染像素(像素):
+    [6] 从屏幕和鼠标生成世界视线与太阳方向
+    抖动 = f16阶Bayer(像素)
+    天空颜色, 太阳透射色 = f解析RayleighMie大气近似()
+    颜色 = f积分云层(视线, 天空颜色, 抖动, 太阳透射色)
+    颜色 = f积分高度雾体积光(视线, 颜色, 抖动, 太阳透射色)
+    应用自定义tone mapping与2.2 gamma
+    输出颜色
+```
+
+#### 逻辑梳理
+
+1. 这是单 Image Pass；iChannel0 是线性过滤、repeat 包裹的 2D 噪声纹理，代码把它按 z 切片偏移读取成伪 3D 噪声。没有反馈状态。
+2. gatherPositions 把屏幕点转为世界视线。当前 cameraMode=2 固定相机方向，让鼠标控制太阳方向；未启用球面投影宏。
+3. 云层位于地球半径外 1600 到 2100 米。rsi 给云底、云顶球交点，主云积分取两者正向远根之间的 16 等分段，并用 Bayer 值偏移首样本。
+4. 每个有密度的视线样本沿太阳方向再取 12 个云密度样本，结合双叶 HG、powder 和 Beer 衰减计算单次散射；主循环没有透射阈值早停。
+5. 云层之后还有独立的 8 步高度雾积分。每个雾样本用 4 个太阳向云样本估计云影，使云也能遮挡近地体积光。
+6. 最终顺序是解析大气天空、云层合成、高度雾体积光、自定义 tone map、gamma；这些层都在同一个像素调用内完成。
+
+#### 关键算法
+
+1. 两张切片插值的伪 3D 采样。 Get3DNoise 输入三维坐标，将 floor(z) 乘 17/64 作为二维偏移，读取当前和下一切片后按 fract(z) 插值。每次调用固定产生 2 次 texture(iChannel0)；repeat 包裹允许切片偏移循环，但纹理布局是否真以 17/64 排列决定空间连续性。
+
+2. 四频云密度与高度门控。 getClouds 每次调用 4 次 Get3DNoise，即 8 次纹理读取，并以 1,2,7,16 倍频率和 0.5,0.25,0.125,0.0625 权重展开多频信号叠加。smoothstep(0.55,0.6,noise) 控覆盖率，(1-exp2(-0.01h))*exp2(-0.004h) 让云底渐入、云顶渐出。
+
+3. 十二步太阳向消光。 这一段实现视线样本的光向光学深度单次散射中的光向光学深度，但使用实时预算。getSunVisibility 从当前点前移半步后，以 cloudThickness/12 循环 12 次累计云密度，返回 exp2(-sum*ds)。它不按太阳仰角延长步长，所以斜射时实际只追固定 500 米射线长度，可能未走完整个云层；停止只来自固定 12 步。
+
+4. 十六步前到后云积分。 calculateVolumetricClouds 维护 scattering 与 transmittance，对应固定步长前到后体积Alpha合成的剩余透射骨架。每步用 exp2(-opticalDepth) 衰减，再将双叶 HG、太阳可见度、powder 与天空光组成的散射乘旧透射累加。它使用以 2 为底的指数且散射闭式积分系数为 1.11，是视觉近似；没有 Alpha 阈值早停。
+
+5. 八步高度雾与四步云影。 calculateVolumetricLight 把相机到云底的距离切成 8 段，每段调用 getCloudShadow；后者按太阳 y 分量调整跨层距离并取 4 个云样本。若所有主云和雾样本都有效，单像素最多调用 240 次 getClouds，每次 8 个纹理读取，共约 1920 次噪声纹理采样，是本例主要成本。
+
+6. 屏幕抖动和分层合成。 bayer16 给每个像素一个稳定的 [0,1) 首样本偏移，减少 16/8 低步数积分的固定层带，但会留下静态颗粒。天空由解析 Rayleigh/Mie 近似先生成，云结果又按入口距离 length(startPosition)*1e-5 淡回天空；最后的 tone map 和 gamma 只处理显示值。
+
+#### 难点效果怎样形成
+
+- 远景球壳云海来自地球曲率高度换算和云底/云顶两个球交点。替换成固定 y 平板后近处仍能见云，但地平线路径长度和远处弯曲关系会改变。
+- 云的团块与碎边由四层 packed noise 和高度曲线共同形成。删除 7x/16x 两层只会损失细边；删除 1x 层则大尺度覆盖结构明显破碎。
+- 亮边和暗腹由双叶 HG、powder、太阳 12 步可见度共同形成。把 getSunVisibility 固定为 1 后轮廓仍在，但云内遮挡消失，厚云会被均匀照亮。
+- 云下光束来自独立高度雾积分乘云影。关闭 VOLUMETRIC_LIGHT 后天空和云层仍完整，但近地太阳光柱与云投影雾化层消失。
+- 低步数颗粒感来自 Bayer 首样本偏移。把 dither 固定为 0 会让采样面对齐，静态噪点减少但 16 步云层和 8 步雾的条带更明显。
 
 **独特亮点**
 
@@ -280,7 +670,7 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **对照阅读**
 
-#675 The sun, the sky and the clouds / 天空现象混合实验 shader、#287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#680 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#110 Orbital Flights / 单 Image pass 的地球轨道飞行 shader
+#224 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#675 The sun, the sky and the clouds / 天空现象混合实验 shader、#287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#680 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例
 
 **边界与注意**
 
@@ -304,7 +694,71 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **做法拆解**
 
-### 当前代码阅读 单 Image pass，但代码是一个组合天气系统。前半部分定义大量宏开关和参数：云密度、rain/snow/fireworks、Rayleigh/Mie 散射、海面、月亮、太阳、aurora 等。densities 在大气高度 h=length(pos-C)-R0 上返回 Rayleigh 和 Mie 密度，并在 mincloudheight/maxcloudheight 之间把 cloud(pos+wind,t) 加入 Mie；rain/high-cloud 也作为额外密度项合入。 scatter 是天空主积分：先用 escape 求射线离开大气球的距离，再走 8 步视线积分，每步又用 4 步朝光源做 optical depth，累积 Rayleigh、Mie、太阳/月亮和 aurora 相关项。stars、meteorstorm、fireworks、lensFlare 等屏幕/方向空间函数随后叠加到颜色里。海面部分来自 Seascape 风格高度场：seaMap/seaMapHigh 叠加多 octave choppy wave，seaheightMapTracing 用二分式 height map tracing 找水面，seaGetNormal 算法线，getSeaColor 用 Fresnel、sky reflection、specular 和月光高光生成水色。最后主函数根据鼠标/默认太阳位置调参，混合天空和 getPixel 返回的海面颜色，再做 saturation、vibrance 和 hue shift。 ### 教学拆解建议 - 标签建议：大气散射、天气合集、云密度、Se…
+#### 整体流程伪代码
+
+```text
+函数 f大气密度(世界点, 参数):
+    高度 = f长度(世界点-行星中心) - 行星半径
+    Rayleigh = exp(-高度/7994)
+    云 = 如果 高度位于[5000,8000] 则 f六层纹理噪声云(世界点+风偏移, 时间) 否则 0
+    [1] Mie = exp(-高度/1200) + 云 + 雾与当前启用的天气密度
+    返回 Rayleigh, Mie
+函数 f散射天空(相机射线, 太阳, 月亮, 极光方向):
+    离开距离 = f射线球相交远根(大气半径)
+    对 8 个固定视线样本:
+        当前密度 = f大气密度(样本点)
+        [2] 对 太阳、低地平线补光、月亮、极光方向中的有效方向: 各用4个样本累计光学深度
+        累计各光源的Rayleigh与Mie透射贡献
+    返回 天空散射、太阳/月亮项、Mie深度与天空透射
+函数 f极光(相机射线):
+    对 50 层: [3] 求射线与层高的交点，计算五层三角噪声，并按前一平均色与指数权重累加
+    返回 极光颜色与alpha
+函数 f海面样本(像素坐标, 已合成天空):
+    射线 = f海面相机射线(像素坐标)
+    [4] 交点 = f七轮割线式高度场求交(每次低频海面3 octave)
+    法线 = f三次高频海面查询(每次5 octave)
+    返回 f菲涅耳混合天空反射折射太阳月亮高光(交点, 法线, 已合成天空)
+函数 f主图像(像素坐标):
+    太阳与月亮方向 = f由鼠标或默认值构造()
+    背景星空 = f程序星空与未绑定iChannel2采样()
+    极光 = f极光(相机射线)
+    [5] 天空 = f散射天空(相机射线, 太阳, 月亮, 极光方向) + 星空 + 月亮纹理 + 流星 + 镜头光斑
+    如果 雨雪烟花彩虹亮度参数非零: 叠加对应模块
+    海颜色 = 0
+    对 2×2 子像素: 海颜色 += f海面样本(子像素, 天空)
+    [6] 颜色 = f按视线地平线权重混合(天空, 海颜色/4)
+    输出 = f色相偏移(f振动度(f饱和度与Gamma(颜色)))
+```
+
+#### 逻辑梳理
+
+1. 这是单 Image Pass：iChannel0 是 256 级重复噪声纹理，iChannel1 是月面纹理；源码还读取 iChannel2 背景，但 shader.json 没有绑定该通道。
+2. 默认鼠标为零时会被改成接近地平线下方的太阳位置；rainvol=0、snowvol=0、fireworkson=0、RAINBOW_BRIGHTNESS=0，这些模块有代码但对默认输出无可见贡献。
+3. densities 把指数 Rayleigh/Mie、5–8 km 云层、固定 haze 以及可选雨/高云统一成密度；scatter 固定走 8 个视线样本，并为多个光方向各走 4 个光学深度样本。
+4. 默认太阳在地平线下方，因此除太阳、月亮和极光的 lightcalc 外，还执行一条低地平线补光的 4 样本支路；极光本身另固定计算 50 层。
+5. 天空合成继续叠加程序星空、流星、月面纹理、散射太阳/月亮、极光和 lens flare；未绑定的 iChannel2 样本在本地通常退化为零，ENABLE_BACK_TEXTURE 宏并未实际包住该读取。
+6. 海面每像素默认执行 i,j=-1..0 的 2×2 四个子样本；每个子样本做 7 轮高度场区间更新、三次高频高度查询求法线，再用天空颜色提供反射与高光。
+7. 最终按视线是否落向地平线混合天空和海，随后执行饱和度、vibrance 与 hue shift；没有 Buffer、上一帧依赖或跨帧收敛。
+
+#### 关键算法
+
+1. 云被并入 Mie 密度而非后期贴层。 第一版 densities 计算 h=length(pos-C)-R0，Rayleigh 为 exp(-h/Hr)；当 5000<h<8000 时，cloud 用六层 Noise2 纹理噪声，经高度正弦窗和 cloudy=0.3 缩放后加入 Mie，另恒加 haze=0.01。当前 ENABLE_DENSE_RAIN=1 让视线样本调用这版函数，但 rainvol=0 使雨密度分支无贡献。云区内一次 fnoise2 固定读取 iChannel0 6 次，积分成本会随采样点是否落入云层而变。
+
+2. 8×多光路的固定预算散射。 scatter 用 escape 求大气远根 L，把视线分成 8 段且没有提前终止。每段先查询一次当前密度，再对太阳、月亮、极光各调用 lightcalc；默认太阳低于 hz0 时还执行低地平线补光。每个有效方向的 subscatter 固定 4 次密度查询，所以默认每视线段最多 1+4*4=17 次密度查询，整条射线最多 136 次；其中光路因 ENABLE_DENSE_RAIN2=0 使用简化 densities。scat=1-clamp(depthM*3e-5,0,0.99) 是积分后的透射近似，不是 alpha 合成。
+
+3. 50 层极光的有序颜色累加。 aurora_steps=50，每层按 pow(i,1.4) 计算交点距离，用 gl_FragCoord hash 抖动层位，再调用 triNoise2d；后者固定 5 轮程序三角噪声，不读纹理。颜色先 avgCol=mix(avgCol,col2,0.5)，再按 exp2(-i*0.065-2.5) 和入口 smoothstep 累加。它没有不透明度饱和停止，50 层无论是否很暗都会执行；默认太阳低于地平线时主射线与反射分支都会选一条极光调用路径，但每像素只执行其中一个分支。
+
+4. Seascape 高度场的真实调用次数。 seaheightMapTracing 先调用 seaMap 两次建立 [0,1000] 高度符号，再固定迭代 7 次，所以每个海面子样本最多 9 次低频 seaMap。每次低频查询有 3 octave、每 octave正反时间方向各一次 seaOctave；默认 tonemap=9 走程序 sea_noise，不读纹理。seaGetNormal 再调用 seaMapHigh 3 次，每次 5 octave。2×2 AA 因而每像素最多 36 次低频海面查询和 12 次高频查询，停止条件只有固定 7 轮或最远点已在水面上方时的早退。
+
+5. 模块开关与资源实际状态。 月面固定从绑定的 iChannel1 读取一次，噪声/云/flare 从 iChannel0 读取；iChannel2 虽被 textureLod 调用，但 metadata 没有输入，且 ENABLE_BACK_TEXTURE 只被定义、从未用于 #if。雨、雪、烟花以运行时常量 0 包住，编译器可能消去；彩虹函数仍被调用但末尾乘 max((0-0.75)*1.5,0)=0。报告和重构都应按这些默认值区分“源码库存模块”和“当前真实画面链路”。
+
+6. 天空先完成、海面再复用的耦合点。 海面 getPixel 接收已经 gamma 处理前后的天空合成色作为 skycolor，getSeaColor 用 Fresnel、折射基色、太阳/月亮高光与该色相乘。默认 4 个海面样本平均后，仅当 L2=camera_position.y/camera_vector.y<1 才按 pow(smoothstep(0,-0.05,-camera_vector.y),0.5) 混回天空。这使太阳高度、散射透射和月亮参数同时改变天空与海反射，是该整合 shader 参数强耦合的根源。
+
+#### 难点效果怎样形成
+
+海上日出的观感来自两条主链共享同一光环境：大气积分把云作为 Mie 密度吸收/散射太阳光，海面高度场用这份天空色做反射和高光，星空、月亮、极光与 flare 再按太阳高度衰减。大量天气函数并不等于默认画面同时启用所有天气，当前主体仍是散射天空、云、海面和极光。
+
+具体删层验证：把 ENABLE_SEA 设为 0 后，云、大气、太阳、月亮、星空、极光和 flare 仍会输出，但地平线下方不再出现波浪法线、Fresnel 反射与四样本海面，画面变成纯天空。把 aurora_steps 替换为 0 会保留日出海面主结构，但夜侧绿色层纹和极光参与散射的颜色消失，并省去每像素 50×5 轮三角噪声。
 
 **独特亮点**
 
@@ -318,7 +772,7 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **对照阅读**
 
-#675 The sun, the sky and the clouds / 天空现象混合实验 shader、#287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#323 doski canady / 球形大气散射和反射云海 shader、#680 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例
+#675 The sun, the sky and the clouds / 天空现象混合实验 shader、#287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#680 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#598 Real time PBR Volumetric Clouds / 实时体积云学习案例
 
 **边界与注意**
 
@@ -342,7 +796,78 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **做法拆解**
 
-### 当前代码阅读 单 Image pass，是 GPU Gems 2 大气散射公式的教学实现。ray_vs_sphere 求视线和内外两个球壳的交点；density 用高度指数衰减表示大气密度；optic 沿一段路径积分光学厚度。 in_scatter 是主积分：沿相机视线采样 80 次，分别累积 Rayleigh 和 Mie 密度，并对每个采样点再沿太阳方向做 8 次 optic 估计外散射遮挡。phase_ray 和 phase_mie 决定不同散射相函数，k_ray、k_mie、k_mie_ex 控制波长依赖和消光。最后相机绕行星旋转，射线只在外层大气球和内层行星球之间积分。 ### 学习拆解与改写 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照。难度 4，定位：进阶样本。 学习说明： 一个大气散射教学样本。它把行星和大气建成同心球壳，沿视线积分 Rayleigh/Mie 密度，并沿太阳方向估算光学厚度，从而得到行星边缘的蓝色外晕和红橙色地平线辉光。 学习要点： - 行星大气首先是同心球壳问题：内球负责遮挡地表，外球定义可积分的大气边界，射线只在两者之间采样。 - 高度指数衰减决定空气密度随海拔快速降低，这是大气边缘从厚红到薄蓝变化的基础。 - 主视线积分加太阳方向光学厚度估计，是单次散射的核心框架；每个采样点都要考虑太阳光到达那里时已经损失了多少。 - Rayleigh 和 Mie 要分开看：前者负责蓝色短波散射，后者负责尘埃/气溶胶式前向散射和地平线霞光。 - 这不是完整天空系统；缺少地表、云、多重散射…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::视线样本的光向光学深度单次散射
+
+函数 f射线球交(起点, 方向, 半径):
+    [1] 解单位方向射线的二次方程
+    若判别式<0: 返回(10000,-10000)
+    返回(近根, 远根)
+
+函数 f高度密度(世界点, 尺度高度):
+    高度 = max(length(世界点)-1, 0)
+    返回 exp(-高度/尺度高度)
+
+函数 f线段光学厚度(起点, 终点, 尺度高度):
+    将线段切成8段并从每段中点采样
+    [2] 返回 8个f高度密度之和 * 单段长度
+
+函数 f单次散射(相机起点, 视线方向, 视线区间, 太阳方向):
+    Rayleigh眼向深度=0; Mie眼向深度=0
+    Rayleigh散射和=0; Mie散射和=0
+    将视线区间切成80段并从每段中点采样
+    [3] 循环80次:
+        累加当前段Rayleigh与Mie眼向密度
+        求当前点沿太阳方向与外大气球的远交点
+        Rayleigh光向深度 = f线段光学厚度(当前点, 外球出口, 0.05)
+        Mie光向深度 = f线段光学厚度(当前点, 外球出口, 0.02)
+        [4] 衰减 = exp(-(眼向+光向)Rayleigh*k_ray -(眼向+光向)Mie*k_mie*1.1)
+        分别累加 当前段密度 * 衰减
+    散射角 = dot(视线方向, -太阳方向)
+    [5] 结果 = Rayleigh和*k_ray*fRayleigh相函数 + Mie和*k_mie*fMie相函数(g=-0.78)
+    返回 10*结果
+
+函数 f渲染像素(像素):
+    构造45度相机射线和位于(0,0,3)的相机
+    按时间绕y轴同时旋转相机起点与方向，太阳固定为+z
+    外球区间 = f射线球交(相机, 视线, 1.5)
+    若未命中外球: 输出黑色
+    内球区间 = f射线球交(相机, 视线, 1.0)
+    将外球终点截到内球近根，得到大气可见段
+    颜色 = f单次散射(相机, 视线, 大气可见段, 太阳)
+    输出 pow(颜色,1/2.2)
+```
+
+#### 逻辑梳理
+
+1. 单 Image Pass、无通道、无反馈。场景只有半径 1 的黑色行星和半径 1.5 的大气外球，相机位于半径 3 的轨道上。
+2. ray_vs_sphere 用 (MAX,-MAX) 表示 miss。主函数先求外球，miss 直接黑；再用内球近根截短外球远根，使行星盘遮住其后的大气。
+3. 大气密度是按离内球表面的高度指数衰减，Rayleigh 尺度高度 0.05，Mie 为 0.02，都是相对半径单位。
+4. in_scatter 固定取 80 个视线中点；每个点分别对 Rayleigh/Mie 调一次 optic，而每次 optic 固定取 8 个太阳向中点。
+5. 眼向累计深度和当前点到外球太阳出口的光向深度共同进入指数消光；Rayleigh 使用 RGB 波长系数，Mie 使用常量 RGB 系数和额外 1.1 消光倍率。
+6. 结尾分别乘 Rayleigh 与 Mie 相函数，整体曝光乘 10 后只做 2.2 gamma。循环没有自适应、透射早停或多重散射。
+
+#### 关键算法
+
+1. 同心球壳可见区间。 ray_vs_sphere 输入世界起点、单位方向和半径，输出近远根。相机始终在外球之外，所以外球近根为积分入口；若内球命中，就用内球近根作为终点，否则 miss 哨兵的近根是 10000，min 后仍保留外球远根。该逻辑只渲染相机可见的大气前段，行星表面本身保持黑色。
+
+2. 八点中点光学厚度。 optic(p,q,ph) 将任意线段均分为 8 段，从半步位置开始累加 density，最后乘段长。输入输出是起终点、尺度高度到标量光学厚度；它只近似密度积分，不包含散射系数，系数在外层指数中统一应用。
+
+3. 80×双介质嵌套积分。 每个视线样本先调用 2 次局部 density，再调用两次各 8 点的 optic，因此最多 80×18=1440 次密度计算，另有 80 次太阳向外球求交。停止仅由固定 80/8 步预算决定；近地平线长路径不会自动增加分辨率。
+
+4. 眼向与光向共同消光。 这一项对应视线样本的光向光学深度单次散射：n_ray0/n_mie0 是从视线入口累计到当前点的深度，n_ray1/n_mie1 是当前点到太阳向外球出口的深度。att=exp(-(n0+n1)*k) 同时表达散射光到相机和太阳光到样本的损失。源码中检测太阳射线是否穿过内球的代码被 #if 0 禁用，所以行星背光侧不会得到严格的地表阴影裁切。
+
+5. Rayleigh/Mie 分项与显示。 Rayleigh 系数 (3.8,13.5,33.1) 强化短波，Mie 系数为 (21,21,21)；角度项使用 phase_ray(c²) 和 phase_mie(-0.78,c,c²)。最终线性散射先整体乘 10，再直接 gamma，没有 tone map 或负值保护；参数是归一化教学尺度而非真实米制标定。
+
+#### 难点效果怎样形成
+
+- 蓝色外晕来自 Rayleigh RGB 系数对短波的更强散射。把 k_ray 改成等通道后球壳亮度仍在，但蓝色边缘会变成灰白。
+- 橙红擦边层来自近地表长光路、Rayleigh/Mie 不同尺度高度和强指数消光共同筛掉短波。把密度改为常量后高度分层消失，外晕厚度和颜色过渡会变得均匀。
+- 太阳角度变化来自相机绕行星转而太阳固定，dot(dir,-l) 同时改变相函数和光向路径。删除 Mie 项会削弱窄角度霞光，但保留较宽的 Rayleigh 蓝环。
+- 黑色行星盘由内球近根截断积分而不是地表着色形成。去掉这次截断会把远侧大气也积到行星盘内部，使黑盘被错误辉光填亮。
+- 背光边界误差来自禁用的内球太阳遮挡测试。重新启用并正确判断太阳射线穿球后，夜侧大气会更暗，当前实现的穿行星入射光会被移除。
 
 **独特亮点**
 
@@ -356,7 +881,7 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **对照阅读**
 
-#675 The sun, the sky and the clouds / 天空现象混合实验 shader、#759 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#224 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...
+#759 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#224 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#675 The sun, the sky and the clouds / 天空现象混合实验 shader
 
 **边界与注意**
 
@@ -380,7 +905,89 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **做法拆解**
 
-### 当前代码阅读 单 Image pass，无外部资源。代码定义地球半径 6360e3、大气半径 6420e3，isect_sphere 求射线与球体交点。get_incident_light 沿视线做 16 次主采样，get_sun_light 对每个采样点朝太阳方向再做 8 次积分，用高度指数衰减估算 optical depth。 散射相函数包括 rayleigh_phase_func、henyey_greenstein_phase_func 和 Schlick 近似。mainImage 根据鼠标状态切换视角；无鼠标时用随时间绕 x 轴旋转的太空视角，鼠标交互可切到接近地表的观察模式。 ### 教学拆解建议 - 标签建议：大气散射、Rayleigh、Mie、optical depth、单散射、双重积分、真实尺度。 - 手册中应把 get_incident_light 与 get_sun_light 分别画成视线路径和太阳路径。 - 可与廉价天空渐变 shader 对比，说明物理模型的成本和可控性差异。 ### 学习拆解与改写 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：星空、星云、行星与宇宙尺度。难度 4，定位：进阶样本。 学习说明： 一个真实尺度参数的大气散射测试。它把地球和大气都建成球体，先求射线穿过大气的区间，再沿视线和太阳方向双重积分 Rayleigh/Mie 密度，得到行星边缘和天空透射色。 学习要点： - 大气渲染先解球体求交，再只在大气段内积分，可避免无效采样，并清楚区分行星球体和大气壳。 - 主视线采样乘以太阳光方向采样，是单散射模型的最小骨架：…
+#### 整体流程伪代码
+
+```text
+函数 f求射线与大气球交点(射线):
+    投影长度 = f点积(球心 - 射线.起点, 射线.方向)
+    如果 射线到球心的垂距平方 > 大气半径平方: 返回 未命中
+    返回 (投影长度 - 半弦长, 投影长度 + 半弦长)
+
+函数 f积分采样点到太阳(采样点, 太阳方向):
+    [1] (_, 大气出口距离) = f求射线与大气球交点((采样点, 太阳方向))
+    步长 = 大气出口距离 / 8
+    光路瑞利深度 = 0; 光路米氏深度 = 0
+    循环 8 次:
+        中点 = 采样点 + (当前距离 + 0.5 * 步长) * 太阳方向
+        高度 = f长度(中点) - 地球半径
+        如果 高度 < 0: 返回 (被地球遮挡, 0, 0)
+        光路瑞利深度 += f指数(-高度 / 7994) * 步长
+        光路米氏深度 += f指数(-高度 / 1200) * 步长
+        当前距离 += 步长
+    返回 (未遮挡, 光路瑞利深度, 光路米氏深度)
+
+函数 f积分大气单散射(观察射线):
+    [2] 如果 f求射线与大气球交点(观察射线) 未命中: 返回 黑色
+    步长 = 大气出口距离 / 16
+    视线瑞利深度 = 0; 视线米氏深度 = 0
+    瑞利和 = 0; 米氏和 = 0
+    [3] 相位R = f瑞利相位(f点积(观察方向, 太阳方向))
+    相位M = f亨耶格林斯坦相位(f点积(观察方向, 太阳方向), 0.76)
+    循环 16 次:
+        样本点 = 观察起点 + (当前距离 + 0.5 * 步长) * 观察方向
+        高度 = f长度(样本点) - 地球半径
+        本段R = f指数(-高度 / 7994) * 步长
+        本段M = f指数(-高度 / 1200) * 步长
+        视线瑞利深度 += 本段R; 视线米氏深度 += 本段M
+        [4] (被遮挡, 光路R, 光路M) = f积分采样点到太阳(样本点, 太阳方向)
+        如果 未被遮挡:
+            光学厚度 = betaR * (视线瑞利深度 + 光路R)
+                       + 1.1 * betaM * (视线米氏深度 + 光路M)
+            透射率 = f指数(-光学厚度)
+            瑞利和 += 本段R * 透射率
+            米氏和 += 本段M * 透射率
+        当前距离 += 步长
+    [5] 返回 20 * (瑞利和 * 相位R * betaR + 米氏和 * 相位M * betaM)
+
+函数 f主图像(像素):
+    太阳方向 = f绕X轴旋转((0,1,0), -|sin(时间/2)| * 90度)
+    如果 鼠标未按下:
+        观察射线 = f把屏幕点映射到上半球方向(地表上方1米)
+        颜色 = f积分大气单散射(观察射线)
+    否则:
+        观察射线 = f透视相机射线(地表上方1米, 朝近水平负Z方向)
+        颜色 = 观察方向朝上 ? f积分大气单散射(观察射线) : 灰色地面
+    输出 = (颜色, 1)
+```
+
+#### 逻辑梳理
+
+1. 唯一的 Image Pass 没有纹理或 Buffer 输入。世界原点是地心，地球半径为 6,360,000 m，大气半径为 6,420,000 m，相机位于正 Y 轴地表上方约 1 米。
+2. 每帧把太阳从天顶沿 X 轴旋到最多地平线；默认未按鼠标时，屏幕坐标通过 phi/theta 映射为 sky-dome 方向。按下鼠标后才改用 45 度透视射线，向下像素直接输出灰色地面。
+3. isect_sphere() 求大气球的近远根；由于当前两种相机都在大气内部，get_incident_light() 从射线起点积分到远根，源码虽计算 t0 却不使用它。
+4. 观察路径固定取 16 个中点样本，以真实高度的指数分布分别累计 Rayleigh 与 Mie optical depth；每个样本再向太阳固定取 8 个中点样本。
+5. 太阳路径任一样本落到地球半径以内，就认定该观察样本被行星遮挡而不贡献散射；否则把观察段与光照段的厚度相加，通过 exp(-tau) 得到到达相机的衰减。
+6. Rayleigh 和 Mie 分别乘各自海平面散射系数与角度相函数，再乘 sun_power=20 输出。没有 tone mapping、gamma、地表反照、云或跨帧状态。
+7. plane_t、hit_t 并不存在于这份源码，sphere_t.material 未参与大气计算；schlick_phase_func() 被 #if 1 排除在实际调用链外，当前 Mie 只调用 Henyey-Greenstein 版本。
+
+#### 关键算法
+
+1. 太阳方向的 8 点光学厚度积分同时承担遮挡测试。 get_sun_light() 输入采样点与 sun_dir，输出两种标量 optical depth 和布尔可见性。它将到大气远根的距离均分为 8 段；高度小于零立即返回 false，因此行星遮挡和大气衰减共用同一循环。函数未检查球求交返回值，但采样点位于大气内、太阳射线必有出口，所以当前调用条件下远根有效。
+
+2. 球交区间只取远根，依赖“相机在大气内”的前提。 get_incident_light() 调用 isect_sphere() 后以 t1/16 为步长，从 march_pos=0 开始，不把 t0 钳到零，也不从大气入口偏移。当前相机在壳内时这是正确的内部到出口区间；若直接把相机移到太空，循环会从真空中的相机位置开始并错误积分，必须改成 [max(t0,0),t1]。
+
+3. 两种相函数只控制散射角分布。 mu=dot(viewDir,sunDir) 每像素计算一次；Rayleigh 使用 3(1+mu^2)/(16π)，Mie 实际使用 g=0.76 的 Henyey-Greenstein。它们不改变路径密度，只在最终组合时调制角度亮度。Schlick 近似虽有定义，但预处理分支使其实际调用次数为零。
+
+4. 16×8 双重积分构成单散射成本。 每个像素固定执行 16 个观察样本，并最多执行 16×8=128 个太阳路径样本；太阳路径撞地时可缩短该次 8 步循环，但外层 16 步不早停。观察累计深度代表相机到当前点，光路深度代表当前点到大气出口，二者乘 betaR/betaM 后构成 tau。
+
+5. exp(-tau) 与相函数分工明确。 输出是 20*(sumR*phaseR*betaR + sumM*phaseM*betaM)：sumR/sumM 已包含本段密度与三通道透射率，相函数再决定朝观察方向散出的比例。删除太阳路径厚度后仍会出现随高度变化的天空，但低太阳时暖色路径和行星阴影会明显变弱；令相函数恒定后，光学衰减仍在，太阳附近的前向 Mie 亮区则会消失。
+
+#### 难点效果怎样形成
+
+- 蓝天与暖地平线来自 Rayleigh 的波长相关 betaR、Mie 的中性 betaM、两种尺度高度以及长切线路径共同作用，不是预设渐变。把 betaR 改成等量灰色后，高度亮度仍在，但蓝色选择性会消失。
+- 太阳附近的集中亮区主要由 g=0.76 的 Mie 前向相函数形成；关闭 Mie 项后仍有 Rayleigh 天空，太阳方向附近会更宽、更弱。
+- 地平线以下的黑暗/灰地面分界由太阳路径的 height<0 遮挡与交互分支的向下射线灰色共同决定。删除地球遮挡判断会让穿过行星的太阳光继续照亮背光大气。
+- 当前画面是模型测试而非太空行星图：默认分支在地表执行 sky-dome 映射，鼠标分支也是地表透视相机。若要做太空视角，除了移动相机，还必须修正近根到远根的积分起点。
 
 **独特亮点**
 
@@ -394,7 +1001,7 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **对照阅读**
 
-#759 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#393 Atmospheric Scattering Sample / 大气散射教学样本、#675 The sun, the sky and the clouds / 天空现象混合实验 shader、#287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader
+#287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#759 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#675 The sun, the sky and the clouds / 天空现象混合实验 shader、#224 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...
 
 **边界与注意**
 
@@ -418,7 +1025,88 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **做法拆解**
 
-### 当前代码阅读 这是单 pass 大气散射与云层反射。源码用地球半径 R0、大气半径 Ra、Rayleigh 高度 Hr 和 Mie 高度 Hm 建立球形大气。densities 根据采样点高度计算 Rayleigh/Mie 密度，并在 5km 到 10km 的高度带加入 cloud 噪声，让云成为 Mie 密度的一部分。scatter 沿视线积分 128 步，并在每个采样点沿太阳方向再积分 8 步估计透射。 地面/水面反射很简洁：当视线向下时，代码求与水平面的交点，然后把 D.y 反转，并用噪声扰动反射方向。鼠标可以改变太阳方向 Ds，所以同一套散射积分能产生不同太阳位置下的金色云景。 ### 教学拆解建议 - 教学书中和 Seascape、云层、大气天空条目对照，区分海面几何和天空散射主导的水面错觉。 - 可补 Rayleigh/Mie/云密度三者在 densities 中的分工说明。 - 前端标签建议补 atmospheric-scattering、mie-cloud-layer、water-reflected-sky、cc-by。 ### 学习拆解与改写 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：水体与海面、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：核心样本。 学习说明： 一个球形大气散射和反射云海 shader。它把 Rayleigh/Mie 密度、有限高度云层和太阳方向二次积分组合起来，再用水平面反射与噪声扰动生成金色日落云层在水面上的镜像。 学习要点： - 这篇的核心是球形大气散射，不是海浪；地球半径、大气半径、Rayleigh…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::多频信号叠加
+引用 公共逻辑::解析射线基元求交与最近命中
+引用 公共逻辑::视线样本的光向光学深度单次散射
+
+函数 f云密度(世界点):
+    云坐标 = (世界点 + 固定偏移 + (0, 0, -3000 * 时间)) * 0.0002
+    [1] 噪声 = 0.55*f纹理噪声(云坐标) + 0.225*f纹理噪声(2*云坐标) + 0.125*f纹理噪声(3.99*云坐标) + 0.0625*f纹理噪声(8.9*云坐标)
+    返回 40 * f平滑阈值(噪声, 0.44, 0.64)^2
+
+函数 f介质密度(世界点):
+    高度 = 长度(世界点 - 地心) - 地球半径
+    瑞利密度 = exp(-高度 / 8000)
+    云 = 0
+    如果 5000 < 高度 < 10000:
+        云 = f云密度(世界点) * sin(PI * (高度 - 5000) / 5000)
+    返回 (瑞利密度, exp(-高度 / 1200) + 云)
+
+函数 f到大气外壳出口(起点, 方向):
+    [2] 解 |起点 + 距离*方向 - 地心| = 大气半径 的二次方程
+    判别式为负时返回 -1，否则返回最小非负根；近根为负时改用远根
+
+函数 f散射积分(起点, 方向, 太阳方向):
+    视线长度 = f到大气外壳出口(起点, 方向)
+    按 方向·太阳方向 计算瑞利相函数与 Mie 相函数
+    视线瑞利光深 = 0；视线Mie光深 = 0；瑞利辐射 = 0；Mie辐射 = 0
+    [3] 固定循环 128 次:
+        视线点 = 起点 + (循环号 * 视线长度 / 128) * 方向
+        当前密度 = f介质密度(视线点)
+        累加 当前密度 * 视线步长 到两类视线光深
+        太阳段长 = f到大气外壳出口(视线点, 太阳方向)
+        如果 太阳段长 <= 0: 立即返回黑色
+        太阳瑞利光深 = 0；太阳Mie光深 = 0
+        固定循环 8 次:
+            太阳点 = 视线点 + (循环号 * 太阳段长 / 8) * 太阳方向
+            累加 f介质密度(太阳点) * 太阳步长 到两类太阳光深
+        [4] 透射率 = exp(-(瑞利系数*(太阳瑞利光深+视线瑞利光深) + Mie系数*(太阳Mie光深+视线Mie光深)))
+        瑞利辐射 += 透射率 * 当前瑞利密度 * 视线步长
+        Mie辐射 += 透射率 * 当前Mie密度 * 视线步长
+    [5] 返回 10 * (瑞利辐射*瑞利系数*瑞利相函数 + Mie辐射*Mie系数*Mie相函数)
+
+函数 f主图像(像素):
+    如果鼠标按下，根据鼠标位置更新太阳方向
+    构造位于地表上方 2500 米的相机射线
+    如果射线方向.y < -0.02:
+        [6] 把起点推进到 y=0 平面，翻转方向.y，以噪声纹理轻扰方向并把亮度权重设为 0.6
+    颜色 = 亮度权重 * f散射积分(起点, 方向, 太阳方向)
+    输出 = 径向暗角 * pow(颜色, 0.4)，Alpha = 1
+```
+
+#### 逻辑梳理
+
+1. Image 是唯一 Pass，iChannel0 是 256 尺寸、repeat + mipmap 的噪声纹理；没有 Buffer 或上一帧反馈。
+2. 像素先变成带宽高比修正的相机射线；鼠标按下时会覆盖全局太阳方向。
+3. 向下射线先与 y=0 平面求交，再翻转 y 分量并加入一次二维纹理扰动，因此下半屏仍调用同一套天空散射。
+4. 大气区间由半径 6380 km 的球面出口根给出；视线固定 128 段，循环不会因透射率耗尽提前结束。
+5. 每个视线点都读取局部 Rayleigh/Mie 密度，并固定做 8 个太阳方向样本；单像素最多调用 densities() 1152 次。
+6. 5 至 10 km 高度带才计算四频纹理云，云密度加入 Mie 通道，共同影响太阳遮光、相机透射和 Mie 散射。
+7. 两类累积辐射乘各自相函数与散射系数，随后经过 pow(color, 0.4) 和径向暗角输出金色高对比画面。
+
+#### 关键算法
+
+1. 四频纹理噪声构造云密度。 本例符合多频信号叠加的“坐标、频率、权重、单层信号到累积值”骨架，但四层是展开写死的，权重为 0.55/0.225/0.125/0.0625，频率为 1/2/3.99/8.9。ANIMATE_CLOUDS=0 只关闭第二层内部的额外时间偏移；传给 cloud() 的世界点仍带 -3000*iTime，所以云仍沿 z 方向移动。每次 cloud() 恰好读取纹理 4 次。
+
+2. 解析球根只承担大气出口边界。 escape() 使用解析射线基元求交与最近命中中的球体二次根与内部起射根筛选，输出从当前点到大气外壳的正距离；它不生成材质命中，也没有地球表面遮挡测试。相机和太阳样本通常都在外壳内，因此近根为负时选远根。
+
+3. 128×8 的嵌套光深积分决定主要成本。 外层固定 128 次，内层对每个视线点固定 8 次；除非某次 escape(p, Ds, Ra) 返回非正值并让整个 scatter() 立刻返回黑色，否则没有提前终止。外层 128 次加内层 1024 次，共最多 1152 次 densities()；若这些点全落在云高带，最多触发 4608 次三维噪声纹理读取，向下反射分支另有 1 次二维读取。
+
+4. 联合光深给出从太阳到样本再到相机的透射。 公式属于视线样本的光向光学深度单次散射的球形大气变体。A=exp(-(bR*(depthRs+depthR)+bM*(depthMs+depthM))) 将太阳段与已走过的相机段相加，再分别按 RGB Rayleigh 系数和灰色 Mie 系数消光。输出是单次散射近似：没有多次散射，也没有按透射阈值结束，但云被并入 Mie 后会同时遮光和产生散射。
+
+5. 相函数把方向关系变成颜色与亮度。 Rayleigh 使用与 1+mu^2 成正比的对称项，Mie 使用 g=0.76 的强前向项；二者分别乘累计辐射和系数后再乘光强 10。低太阳角会增加有效光深，短波 Rayleigh 分量衰减更强，留下偏金的 Mie 云层与日落色。
+
+6. 水面观感来自反射天空射线而非水体几何。 D.y<-.02 时只求水平面交点、翻转 y、用噪声扰动约 0.003 并整体乘 0.6；没有波面法线、Fresnel、折射或海面 BRDF。平面交点只用于噪声坐标，最终仍从该点向上积分大气。
+
+#### 难点效果怎样形成
+
+- 球形指数大气先提供随高度和视线长度变化的基础天空；删除 Rayleigh 项后，蓝到金的波长分离会消失，只剩近灰黄的 Mie 雾与云。
+- 5 至 10 km 的正弦高度窗把四频噪声限制成有限云层，云又进入 Mie 光深；把云项设为 0，平滑大气和太阳仍存在，但厚云遮光、云腹暗部与金色边缘会消失。
+- 每个视线样本的 8 步太阳积分制造云内自遮挡；替换为常量透射率后，轮廓仍由密度保留，但云会像均匀自发光纹理，逆光厚度显著变平。
+- 下半屏把同一散射结果镜像并轻扰，让观者读成水面。删除反射分支后，上半屏大气完全保留，下半屏不再形成云海镜像；删除噪声扰动则仍有镜像，但表面变得像理想平镜。
 
 **独特亮点**
 
@@ -456,7 +1144,84 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **做法拆解**
 
-### 当前代码阅读 源码开头明确说是许多 shader 的 mash up，并列出 day/night sky、weather 等感谢来源。它把多套天空技术揉在一个 Image pass 里：scatter/densities 做球形大气和云密度积分，getAtmosphericScattering 是另一套基于屏幕空间的太阳/天空吸收模型，aurora、stars 和 GetDrops 分别处理夜间极光、星空和可选雨滴。 鼠标位置控制太阳。主函数根据视线是否看向地面决定是否反射/扰动方向，从而生成水面倒影。不同功能由宏和条件组合，白天时主要看到大气散射、云层和海面反射；夜晚或鼠标位置变化时会混入星空、极光等组件。 ### 教学拆解建议 - 教学书中和 doski canady 对照：一个更像散射实验，一个是多天气天空系统 mashup。 - 可补“哪些宏默认关闭”的运行能力注释，防止前端误以为雨滴/极光一定显示。 - 前端标签建议补 sky-system-mashup、atmospheric-scattering、aurora-stars-rain-modules、water-reflection-hack。 ### 学习拆解与改写 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分。辅助关联：水体与海面、星空、星云、行星与宇宙尺度、反射、折射、Fresnel 与玻璃/水/晶体。难度 4，定位：参考样本。 学习说明： 一个天空现象混合实验 shader。它把大气散射、云层、太阳吸收、海面反射、星空、极光和雨滴效果放进同一套可鼠标调太阳位置的画面，用来探索一天中不同天空/云/水面光照状…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::多频信号叠加
+引用 公共逻辑::解析射线基元求交与最近命中
+引用 公共逻辑::视线样本的光向光学深度单次散射
+
+函数 f云密度(世界点):
+    云坐标 = (世界点 + (500*时间,0,600*时间)) * 0.0002 * 0.25
+    [1] 用 6 层纹理噪声按权重 1/2,1/4,...,1/64 叠加，层间约放大3倍并给y加入时间偏移
+    阈值化后平方放大，返回云值 + haze
+
+函数 f介质密度(世界点):
+    高度 = 长度(世界点-地心)-地球半径
+    瑞利 = exp(-高度/8000)；云=0
+    如果 5000<高度<8000:
+        云 = f云密度(世界点) * 0.5 * sin(PI*(高度-5000)/5000) * 0.5
+        若水平距离>70000，再按距离衰减云
+    返回 (瑞利, exp(-高度/1200)+云+haze)
+
+函数 f球形大气散射(起点,方向,太阳方向):
+    [2] 解析求射线到大气外壳出口，计算 Rayleigh、Mie 和窄太阳相函数
+    两类视线光深=0；两类辐射=0
+    固定循环 16 次:
+        采样 f介质密度 并累加视线光深
+        解析求当前点沿太阳方向到外壳的长度
+        如果太阳段长>0:
+            固定循环 16 次，累加太阳段两类光深
+            [3] 透射率=exp(-(瑞利系数*两段瑞利光深 + Mie系数*两段Mie光深))
+            累加两类受透射辐射
+    返回 Mie相函数项 + 窄太阳相函数项 + Rayleigh项，并返回 0.1*Mie系数*视线Mie光深
+
+函数 f夜空附加层(起点,方向,鼠标太阳高度):
+    [4] 总是计算4层程序星点；仅当鼠标y<0.5时计算5层极光，每层内部调用5层triNoise
+    按太阳高度得到星点、极光和额外散射的淡入权重
+    返回三类附加颜色
+
+函数 f主图像(像素):
+    鼠标位置构造太阳方向；相机位于地表上方50米
+    如果方向.y < -0.0002:
+        [5] 推进到y=0平面、翻转方向.y、纹理扰动反射方向、亮度设0.6
+    否则构造带强x偏移的独立星空方向
+    夜空层 = f夜空附加层(...)
+    大气层 = f球形大气散射(当前起点,当前方向,太阳方向)
+    [6] 合成 反射权重大气 + Mie光深附加色 + 星点 + 极光；gamma 1/2.2 后输出
+```
+
+#### 逻辑梳理
+
+1. 这是单 Image Pass，iChannel0 是 256 尺寸、repeat + mipmap 的噪声纹理；没有 Buffer 或上一帧依赖。
+2. 当前宏为 ORIG_CLOUD=0、ENABLE_RAIN=0、SIMPLE_SUN=0、NICE_HACK_SUN=1、SOFT_SUN=1；雨滴和第二套屏幕太阳函数不执行。
+3. 鼠标 xy 同时定义太阳方向和昼夜权重；相机射线向下时通过水平面镜像成为水面近似，否则保持天空射线。
+4. 当前方向无论直接或反射都调用一次 scatter()：16 个视线样本，每点最多16个太阳样本，固定预算且无透射率提前终止。
+5. 5至8 km 高度带把六频噪声云加入 Mie 密度，水平距离超过70 km后逐渐淡出。
+6. 星空每像素固定求一次，极光只在鼠标太阳高度低于0.5时求值；二者都是程序层，不受云透射严格遮挡。
+7. 大气、额外Mie光深色、星空和极光直接加色，最后只做 gamma；当前没有启用屏幕雨滴折射或 SIMPLE_SUN 色调映射。
+
+#### 关键算法
+
+1. 六频纹理云是当前最密集的通道读取。 本例符合多频信号叠加：6层权重从 0.5 衰减到 0.015625，坐标每层约乘3，并在前两层对 y 做相反时间漂移。cloud() 还加一次 haze，densities() 又在 Mie 末尾再加 haze；云高度窗内部的 haze 因此经过云分支缩放后与全局 haze 叠加，并非只加一次。
+
+2. 大气边界使用解析球远根。 escape() 匹配解析射线基元求交与最近命中的球根筛选，但只输出到大气外壳的距离。当前相机位于外壳内，通常选择正的远根；它不测试地球遮挡。向下画面先在 y=0 平面反射后再积分，球形大气本身不负责水面。
+
+3. 16×16 双重光深积分是 doski 结构的低采样变体。 它沿用视线样本的光向光学深度单次散射，但把外层和内层都压到 16 步。每像素最多调用 densities() 16+16*16=272 次；若全部进入云高带，每次6个纹理噪声读取，最多1632次，再加主函数方向扰动1次纹理读取。太阳出口无效时本例只跳过当前辐射累加并继续外层，不像 doski canady 那样立即返回黑色。两层循环都不会因透射率变小提前结束。
+
+4. 当前夜空模块的开关并不统一。 stars() 无宏保护，每像素固定遍历4个程序尺度；低太阳时 aurora() 执行5层，每层调用含5次迭代的 triNoise2d()，共25次内部噪声迭代。ENABLE_RAIN=0 使 GetDrops() 完全不参与，SIMPLE_SUN=0 使 getAtmosphericScattering() 及其 tonemap 不参与；报告不能因函数存在就把它们算作当前输出。
+
+5. 水面只是反射射线与一次噪声扰动。 阈值 ts=50/250000=0.0002，向下射线与 y=0 平面求交后翻转 y，并以 0.003*sin(...) 扰动；没有波面、Fresnel和折射。非水面分支为星空另造 normalize(D+(1,smallY,0))，强 x 偏移意味着星点方向不与大气视线完全一致。
+
+6. 最终合成是模块直加而非统一能量模型。 scatter() 返回正常 Mie、s≈0.999 的窄太阳 Mie、Rayleigh三项，还把 0.1*bM*depthM 作为 scat 额外加色；星点和极光再按鼠标高度直接叠加。云参与大气透射，但星空/极光没有按相同透射率递推，因此这是效果 mashup，而非单一闭合散射模型。
+
+#### 难点效果怎样形成
+
+- Rayleigh/Mie 双重光深提供昼间天空和云遮光；删除太阳方向16步后云密度轮廓仍在，但逆光暖边和厚云暗部会变成均匀叠色。
+- 六频云、高度窗和远距衰减共同形成有限云层。把云密度设为0后太阳与纯大气仍保留，画面退化为较干净的渐变天空和镜像。
+- 窄太阳相函数与普通 Mie 共用同一累计 M。关闭 NICE_HACK_SUN 后大气与云仍在，但低角度集中亮斑明显减弱；启用 SIMPLE_SUN 则会额外叠另一套屏幕太阳模型，改变当前能量关系。
+- 星空和极光按鼠标高度淡入，制造昼夜切换。删除这两层不会影响白天散射；夜间则只剩低亮度大气和云，缺少明确星点、绿色/彩色条带。
+- 水面反射复用整套天空方向。删除反射分支后下半屏不再形成倒影；保留翻转但删除纹理扰动时仍是水面构图，却会像平整镜子。
 
 **独特亮点**
 
@@ -470,7 +1235,7 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 **对照阅读**
 
-#224 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#323 doski canady / 球形大气散射和反射云海 shader、#680 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例
+#224 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#287 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#680 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#110 Orbital Flights / 单 Image pass 的地球轨道飞行 shader
 
 **边界与注意**
 

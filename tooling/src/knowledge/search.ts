@@ -29,6 +29,7 @@ export interface KnowledgeRecord {
   original_description: string;
   visual_summary: string;
   code_understanding: string;
+  code_explanation_sections?: Array<{ heading: string; content: string }>;
   rewritten_summary: string;
   reusable_tips: string[];
   limitations: string[];
@@ -353,6 +354,7 @@ function recordSearchText(record: KnowledgeRecord): string {
     record.original_description,
     record.rewritten_summary,
     record.visual_summary,
+    (record.code_explanation_sections ?? []).map((section) => `${section.heading}\n${section.content}`).join('\n'),
     record.code_understanding,
     record.reusable_tips.join(' '),
     record.limitations.join(' '),

@@ -271,6 +271,16 @@ http://127.0.0.1:5177/preview/
 - 支持 `video` 媒体纹理和 Shadertoy BIN `volume` 资源 atlas 采样。
 - 按本地预览能力筛选，并显示完整可预览、视觉可预览、媒体缺失和运行时受限等状态。
 
+## 分发包
+
+生成面向学习者和 AI 的独立工程压缩包：
+
+```powershell
+npm --prefix tooling run distribution:build
+```
+
+输出位于 `artifacts/distribution/shadertoy-learning-kit-v2/` 和同名 `.zip`。分发包包含可直接启动的前端、1000 个本地案例、渲染图、逐篇深读、技术手册、机器索引、无依赖查询器，以及包根目录的 `README.md`、`SKILL.md`、`RIGHTS.md` 和 `PACKAGE-MANIFEST.json`。构建器会先校验 1000 篇报告均具有“整体流程伪代码、逻辑梳理、关键算法、难点效果怎样形成”四段结构。
+
 ## 维护命令
 
 ```powershell
@@ -281,6 +291,7 @@ npm --prefix tooling run curation:review-queue
 npm --prefix tooling run knowledge:related-build
 npm --prefix tooling run knowledge:validate
 npm --prefix tooling run knowledge:smoke
+npm --prefix tooling run distribution:build
 npm --prefix tooling run ingest:shader-json-backfill -- assets/love-top-1000
 npm --prefix tooling run ingest:assets-backfill -- assets/love-top-1000
 npm --prefix tooling run ingest:catalog-rebuild -- assets/love-top-1000

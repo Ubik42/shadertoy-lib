@@ -1,0 +1,1 @@
+node "$PSScriptRoot\serve.mjs"

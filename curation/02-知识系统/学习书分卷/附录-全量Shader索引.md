@@ -361,7 +361,7 @@
 | 355 | Light rays / 非常干净的 2D light rays 函数样本 | 闪电、极光、霓虹与发光能量线 | 2 | tutorial | 90 | [doc](../../01-深读源文档/逐篇分析/lljGDt-Light_rays.md) |
 | 356 | quadtree 3 / 极短的 quadtree 可视化 shader | Quadtree、Octree 与层次格网查询 | 2 | tutorial | 88 | [doc](../../01-深读源文档/逐篇分析/lljSDy-quadtree_3.md) |
 | 357 | Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader | 光学界面、折射、Fresnel 与全反射 | 4 | case-study | 82 | [doc](../../01-深读源文档/逐篇分析/llK3Dy-Rhodium_liquid_carbon.md) |
-| 358 | Goo / 半透明黏液材质 shader | 厚度、背光与次表面散射近似 | 4 | core | 92 | [doc](../../01-深读源文档/逐篇分析/lllBDM-Goo.md) |
+| 358 | Goo / 半透明观感的黏液材质 shader | 厚度、背光与次表面散射近似 | 4 | core | 92 | [doc](../../01-深读源文档/逐篇分析/lllBDM-Goo.md) |
 | 359 | protoplasm / 透明壳层原生质 shader | 扭曲、弯曲、位移与非严格距离场 | 3 | core | 88 | [doc](../../01-深读源文档/逐篇分析/lllSWr-protoplasm.md) |
 | 360 | [2TC 15] Mystery Mountains / 极限压缩的程序化山脉 shader | fBM、Ridged 与多频分形信号 | 4 | case-study | 82 | [doc](../../01-深读源文档/逐篇分析/llsGW7-_2TC_15_Mystery_Mountains.md) |
 | 361 | Soap bubbles 2D / 绿色背景上的多层透明肥皂泡 | Sound Pass、振荡器与程序编曲 | 3 | core | 90 | [doc](../../01-深读源文档/逐篇分析/llsSDf-Soap_bubbles_2D.md) |
@@ -834,7 +834,7 @@
 | 828 | The Eye / 极坐标重复盒子加时间采样模糊的 2D shader | 运动模糊、重投影与时域屏幕效果 | 2 | case-study | 87 | [doc](../../01-深读源文档/逐篇分析/Xd2XDm-The_Eye.md) |
 | 829 | Time Coordinates / Doctor Who 风格的时间坐标线框 shader | 线段、Bezier、曲线距离与描边 | 2 | case-study | 85 | [doc](../../01-深读源文档/逐篇分析/Xd2XWR-Time_Coordinates.md) |
 | 830 | Terrian / 程序雪山峡谷与水面场景 | 波面、海洋、水滴与水面光学 | 4 | core | 94 | [doc](../../01-深读源文档/逐篇分析/Xd3fR7-Terrian.md) |
-| 831 | Transparent Lattice / 透明晶格体积累积 shader | 光学界面、折射、Fresnel 与全反射 | 4 | core | 92 | [doc](../../01-深读源文档/逐篇分析/Xd3SDs-Transparent_Lattice.md) |
+| 831 | Transparent Lattice / 透明晶格表面阈值累积 shader | 光学界面、折射、Fresnel 与全反射 | 4 | core | 92 | [doc](../../01-深读源文档/逐篇分析/Xd3SDs-Transparent_Lattice.md) |
 | 832 | The Popular Shader / demoscene 风格的机器人舞台 shader | 闪电、极光、霓虹与发光能量线 | 5 | reference | 92 | [doc](../../01-深读源文档/逐篇分析/XdB3Dw-The_Popular_Shader.md) |
 | 833 | Sphere - projection / 解析投影教学 shader | 球、平面、盒与解析最近命中 | 3 | tutorial | 94 | [doc](../../01-深读源文档/逐篇分析/XdBGzd-Sphere_-_projection.md) |
 | 834 | Postcard / 动态云层明信片风景 | 波面、海洋、水滴与水面光学 | 4 | core | 91 | [doc](../../01-深读源文档/逐篇分析/XdBSWd-Postcard.md) |

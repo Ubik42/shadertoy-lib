@@ -1,6 +1,6 @@
 # 1000 个 Shader 学习地图与分类树
 
-生成时间：2026-07-15T10:31:11.653Z
+生成时间：2026-07-15T11:07:42.160Z
 
 这是唯一的全量技术学习树：1000 个 Shader 每个只放入一个主学习章节，阶段和章节按技术前置从片元基础排到完整作品。
 主分类来自 GLSL 源码与深读报告中的主导算法；章节内按技术复杂度、Pass 管线和逐篇复核难度从浅入深排序。当前地图记录覆盖：1000/1000。
@@ -814,7 +814,7 @@
 - [`4slGRM` Water](../01-深读源文档/逐篇分析/4slGRM-Water.md)：2D 水波折射 shader。学习序 476，L1，教程
 - [`4ljXDy` Rain Screen](../01-深读源文档/逐篇分析/4ljXDy-Rain_Screen.md)：Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。学习序 477，L2，教程
 - [`wsB3Rz` [twitch] Ink & Silver](../01-深读源文档/逐篇分析/wsB3Rz-_twitch_Ink_Silver.md)：livecoded 黑墨球体与银色 cage 的反射 raym...。学习序 478，L2，案例
-- [`Xd3SDs` Transparent Lattice](../01-深读源文档/逐篇分析/Xd3SDs-Transparent_Lattice.md)：透明晶格体积累积 shader。学习序 479，L3，核心
+- [`Xd3SDs` Transparent Lattice](../01-深读源文档/逐篇分析/Xd3SDs-Transparent_Lattice.md)：透明晶格表面阈值累积 shader。学习序 479，L3，核心
 - [`XcS3zK` Inside the torus](../01-深读源文档/逐篇分析/XcS3zK-Inside_the_torus.md)：从 torus 内壁观察的 gyroid raymarch。学习序 480，L3，核心
 - [`4t2SWW` Ray Marching Experiment n°35](../01-深读源文档/逐篇分析/4t2SWW-Ray_Marching_Experiment_n_35.md)：贴图位移球体 raymarch 实验。学习序 481，L3，核心
 - [`flcSW2` simple refraction test](../01-深读源文档/逐篇分析/flcSW2-simple_refraction_test.md)：SDF 透明折射路径测试。学习序 482，L3，教程
@@ -888,7 +888,7 @@
 - [`lslXRj` Wax (fake subsurface)](../01-深读源文档/逐篇分析/lslXRj-Wax_fake_subsurface_.md)：SDF 蜡质材质演示。学习序 529，L5，进阶
 - [`XsfGWj` Realistic Eye](../01-深读源文档/逐篇分析/XsfGWj-Realistic_Eye.md)：眼球材质 R&D shader。学习序 530，L5，参考
 - [`ttlGR4` Flying Centipede](../01-深读源文档/逐篇分析/ttlGR4-Flying_Centipede.md)：单 pass 程序生物 shader。学习序 531，L5，参考
-- [`lllBDM` Goo](../01-深读源文档/逐篇分析/lllBDM-Goo.md)：半透明黏液材质 shader。学习序 532，L5，核心
+- [`lllBDM` Goo](../01-深读源文档/逐篇分析/lllBDM-Goo.md)：半透明观感的黏液材质 shader。学习序 532，L5，核心
 - [`lldyWn` [SH18] BabyToy](../01-深读源文档/逐篇分析/lldyWn-_SH18_BabyToy.md)：胎儿羊膜 SDF 有机体 shader。学习序 533，L5，参考
 - [`ld3Gz2` Snail](../01-深读源文档/逐篇分析/ld3Gz2-Snail.md)：高度完整的程序化微距自然场景。学习序 534，L5，封顶
 

@@ -96,7 +96,7 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #671 Volumetric lighting / 体积数据光照实验 | 5 | 进阶 | Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿透预计算到体素里，能把最终相机 pass 简化。；三线性插值是体素数据可视化的关键，否… |
-| #658 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader | 5 | 参考 | 生产级天空不要每个像素都完整积分，可以先预计算 transmittance、多重散射和 sky-view LUT。；altitude/azimuth 的非线性映射能给地平线更多 … |
+| #658 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader | 5 | 参考 | 生产天空可以先预计算 transmittance、多重散射和 sky-view LUT，避免最终每像素完整积分。；altitude/azimuth 的非线性映射能给地平线更多 L… |
 
 ## 案例详解
 
@@ -116,11 +116,81 @@ Hillaire 2020 风格生产天空 LUT shader。它把大气渲染拆成 transmitt
 
 **做法拆解**
 
-### 当前代码阅读 这是 Common + Buffer A + Buffer B + Buffer C + Image 的生产级天空近似结构。 关键路径： - Common 定义地球/大气半径、view position、tLUTRes、msLUTRes、skyLUTRes、Rayleigh/Mie/ozone 系数、太阳高度动画和查表函数。 - getScatteringValues() 根据海拔高度计算 Rayleigh scattering、Mie scattering 和 extinction，臭氧吸收在 25km 附近加权。 - Buffer A 生成 Transmittance LUT：getSunTransmittance() 从任意高度/太阳天顶角向太阳方向积分 extinction。 - Buffer B 生成 multiple-scattering LUT：getMulScattValues() 对半球方向做 8x8 采样，并用论文 Eq. 10 风格的 psi = lum / (1 - f_ms) 得到多重散射近似。 - Buffer C 生成 sky-view LUT：raymarchScattering() 从 viewPos 沿 altitude/azimuth 映射的 ray 积分散射，并查 Buffer A/B。 - Image pass 用 getValFromSkyLUT() 根据当前相机 ray 查询 sky LUT，再叠加 sunWithBloom()、transmittance、Jodie Reinhard tonemap 和 gamma。 - 源码明确说明它不实现 a…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::固定步长前到后体积 Alpha 合成
+
+函数 f散射系数(世界点):
+    海拔千米 = (世界点半径 - 6.360兆米)乘1000
+    [1] Rayleigh密度 = exp(-海拔除以8); Mie密度 = exp(-海拔除以1.2)
+    臭氧密度 = 以25千米为中心且15千米宽的三角分布
+    返回 (Rayleigh散射, Mie散射, 三者合计消光)
+
+函数 f生成透射LUT_A(高度索引, 太阳天顶角索引):
+    起点与太阳方向 = f从二维索引还原高度和天顶角()
+    如果 太阳射线先撞地面: 返回 0
+    [2] 沿起点到大气出口固定40步累乘 exp(-消光乘段长)
+    返回 太阳透射率
+
+函数 f生成多重散射LUT_B(高度索引, 太阳天顶角索引, 当前A):
+    总亮度 = 0; 多散射反馈因子 = 0
+    [3] 在对称球面方向上分层采样8乘8条射线
+    每条射线从起点走到地面或大气出口，固定积分20段:
+        查询 f散射系数() 与 当前A太阳透射率
+        [4] 解析积分当前段的单次散射与无相位散射因子并更新视线透射率
+        如果 射线命中受光地面: 加入地表反照率反弹
+    [5] 返回 总亮度除以(1-多散射反馈因子)
+
+函数 f生成天空视图LUT_C(方位索引, 非线性高度角索引, 当前A, 当前B):
+    [6] 把索引还原为围绕固定观察点的方向并确定地面或大气出口距离
+    沿该方向固定32段:
+        查询 当前A太阳透射率与当前B多重散射
+        按Rayleigh_Mie相位解析积分段贡献并更新透射率
+    返回 天空辐亮度
+
+函数 f最终输出(像素, 当前A, 当前C):
+    相机射线 = f构造固定观察方向和视场()
+    天空 = f用相同非线性参数化查询当前C(相机射线, 太阳方向)
+    [7] 太阳 = f太阳盘与Bloom并乘当前A中观察点到太阳的透射率()
+    返回 f伽马校正(fJodieReinhard(f经验曝光(天空 + 太阳)))
+```
+
+#### 逻辑梳理
+
+1. Common 以兆米为世界单位，地面/大气半径为 6.360/6.460 Mm；固定观察点高出地面 0.0002 Mm，即 200 米，并定义 Rayleigh、Mie、臭氧、太阳动画和三种 LUT 寻址。
+2. 逻辑依赖顺序是 Buffer A -> Buffer B -> Buffer C -> Image。各 Buffer 没有自反馈：A 生成 256x64 太阳透射 LUT，B 读取当前 A 生成 32x32 多重散射 LUT。
+3. Buffer B 每个有效纹素分层取 8x8=64 个方向，每方向固定 20 段，累计单次散射 lum 和无相位反馈因子 f_ms，最后计算 psi=lum/(1-f_ms)。
+4. Buffer C 读取当前 A/B，生成 200x200 sky-view LUT；高度角用带符号平方映射，使地平线附近得到更多纹素，每条方向固定积分 32 段。
+5. Image 只读取当前 A 和 C，不直接读取 B；它把相机方向映回 sky-view LUT，另算太阳盘/bloom，并用 A 遮蔽直视太阳。
+6. 最终执行经验曝光、Jodie Reinhard tone mapping 和 1/2.2 伽马。源码明确只实现大气内 sky-view，不含 aerial perspective，也不处理从行星外进入大气的相机射线。
+
+#### 关键算法
+
+1. 高度剖面在一个函数内产出散射与总消光。 getScatteringValues 将海拔换成千米，Rayleigh/Mie 分别按 8 km/1.2 km 指数衰减，臭氧在 10-40 km 形成三角分布；extinction 同时包含 Rayleigh 散射、Mie 散射与吸收、臭氧吸收。源码注释指出论文中的两种尺度高度曾被对调，这里按实现值为准。
+
+2. Transmittance LUT 把“高度+太阳天顶角”到太阳透射率预计算。 A 先检查太阳是否穿地，再沿到大气出口的距离固定 40 步累乘 Beer-Lambert。采样位置使用 (i+0.3)/40，最后停在全长的 39.3/40，并未覆盖最后 0.7/40；这是实现的固定偏置，不是中心采样。
+
+3. 多重散射 LUT 用低维参数化复用昂贵方向积分。 B 的每个 (height,sunCosZenith) 纹素生成 64 条对称方向，每条到地面或大气顶走 20 段，最坏 1280 个 segment。每段都会查询 A；命中受光地面时再加入 groundAlbedo=0.3 的反弹。
+
+4. 每段使用解析散射积分。 它与固定步长前到后体积 Alpha 合成共享“段透射率、前序透射率、近到远累计”的骨架，但贡献写成 (S-S*Tseg)/extinction。B 同时积分带相位太阳入射与无相位 scatteringF，C 则把 A 的太阳透射和 B 的 psiMS 都放入 Rayleigh/Mie 入射源。
+
+5. psi=lum/(1-f_ms) 是无限阶反馈的闭式近似。 lum 表示一阶及地面贡献，f_ms 表示散射后继续留在介质中的比例；按分量相除近似几何级数。源码没有对 1-f_ms 做 epsilon 钳制，参数失控时可能出现极亮值或 NaN。
+
+6. Sky-view LUT 对地平线做非线性加密。 C 把 v 的上下半区分别平方后映射到高度角，再结合观察点的几何地平线偏移；Image 用带符号平方根执行逆映射。C 的每个有效纹素 32 段，每段各查询一次 A/B，因此最终屏幕像素只需一次 C 查表，而不是重新做 32 段积分。
+
+7. 太阳盘与天空 LUT 分离。 sunWithBloom 生成 0.53 度太阳盘及两个经验 bloom 尾，地面遮挡时清零，否则乘 A 中观察点到太阳的透射率。删除 bloom 后大气天空和太阳盘仍在，只会失去盘外辉光；删除 A 的太阳透射则太阳在地平线附近不会正确变暗。
+
+#### 难点效果怎样形成
+
+- 蓝天、夕阳和地平线长路径首先由 A 的太阳透射和 C 的 Rayleigh/Mie 段积分形成；B 的 psiMS 再补回高阶散射能量，避免背光天空过黑。关闭 B 查询后仍有单次散射天空，但暗部与日落过渡会明显变薄。
+- 地平线清晰度依赖 C 的非线性高度角参数化与 Image 的严格逆映射。替换为线性 v 会把大量分辨率浪费在天顶/地面，地平线更易出现条带。
+- LUT 链把高成本从全屏最终像素移到较小参数域：A 40 步，B 每纹素 64x20 段，C 每纹素 32 段，Image 只查表。直接删除 A/B 并在 Image 重算会破坏这套复用结构。
+- 当前实现假设积分从大气内固定观察点开始。把 viewPos 移到大气外而不先求入口，会从真空段错误采样并得到无效 sky-view；这不是调曝光可以修复的问题。
 
 **独特亮点**
 
-生产级天空不要每个像素都完整积分，可以先预计算 transmittance、多重散射和 sky-view LUT。；altitude/azimuth 的非线性映射能给地平线更多 LUT 分辨率。；Rayleigh、Mie、ozone 分开建模，能让物理参数和视觉调参更清楚。；sky-view LUT 与最终 sun bloom/tonemap 分离，便于替换后处理或接入地表渲染。
+生产天空可以先预计算 transmittance、多重散射和 sky-view LUT，避免最终每像素完整积分。；altitude/azimuth 的非线性映射能给地平线更多 LUT 分辨率。；Rayleigh、Mie、ozone 分开建模，能让物理参数和视觉调参更清楚。；sky-view LUT 与最终 sun bloom/tonemap 分离，便于替换后处理或接入地表渲染。
 
 **学习动作**
 
@@ -130,7 +200,7 @@ Hillaire 2020 风格生产天空 LUT shader。它把大气渲染拆成 transmitt
 
 **对照阅读**
 
-#869 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例、#510 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#69 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#212 Terrain Erosion Noise / 多 pass 地形侵蚀噪声示例
+#510 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#869 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例、#69 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#212 Terrain Erosion Noise / 多 pass 地形侵蚀噪声示例
 
 **边界与注意**
 
@@ -154,7 +224,68 @@ The Chaos Factory 是一个 GPU 多 buffer 2D 刚体物理引擎案例。Common 
 
 **做法拆解**
 
-### 当前代码阅读 代码结构初判为 multi-buffer renderer，复杂度为 high。 主要技术归类为：sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：1502 - GLSL 字节数：49739 - 主要函数名：addBody, address, address2D, applyContactImpulse, applyJointImpulse, bodyAddress, bodyMax, bodyStartAddress, bufferAddress, bufferAddress2D, clipSegmentToLine, collide, computeIncidentEdge, computeInvI, computeJointImpu…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::固定纹素结构化反馈状态表
+引用 公共逻辑::多维状态纹理的线性化与分段寻址
+函数 fBufferA积分并生成约束(上一帧D, 像素坐标, 分辨率, 鼠标, 帧号):
+    [1] 线性地址 = f二维纹素转线性地址(像素坐标, 分辨率.x)
+    记录类型, 记录编号, 字段片段 = f按GlobalsBodyJointContact布局解码(线性地址)
+    如果 首帧或旧分辨率大于新分辨率: f初始化70个固定体、60个运动体、30个关节
+    如果 添加模式且冷却结束: 全局body数加1并在鼠标处创建盒子
+    如果 记录类型是Globals: 更新时间、漏斗计数和鼠标模式并写回3个纹素
+    如果 记录类型是Body:
+        [2] 限制速度; 以固定dt=1/60积分位置角度、重力、工厂力和力矩; 写回3个纹素
+    如果 记录类型是Joint:
+        [3] 计算旋转锚点、2×2有效质量逆矩阵、位置bias、softness并清零累计冲量; 写回5个纹素
+    如果 记录类型是Contact:
+        [4] 由记录编号反解物体对和第1/2接触点
+        以四个OBB面轴做分离测试，裁剪入射边，计算接触点、法线和穿透
+        预计算法向/切向有效质量与穿透bias; 写回2个纹素
+
+函数 f冲量迭代(上一阶段状态, 像素坐标):
+    如果 当前记录是Body:
+        [5] 遍历所有其他Body及每对最多2个Contact，应用法向和库仑摩擦冲量
+        遍历全部Joint，应用关节冲量
+        写回本Body的新线速度与角速度
+    如果 当前记录是Joint: 累加一次关节冲量P并写回
+    其他有效记录原样复制
+
+函数 f一帧物理与显示():
+    A = fBufferA积分并生成约束(上一帧D)
+    B = f冲量迭代(A); C = f冲量迭代(B); D = f冲量迭代(C) [6]
+    返回 f用SDF绘制物体关节网格文字与模式图标(D, 字体图集)
+```
+
+#### 逻辑梳理
+
+1. Common 把全屏 RGBA 纹理当作线性内存：Globals 占 3 texel，Body 每个 3 texel，Joint 每个 5 texel，Contact 每个 2 texel。
+2. Buffer A 读取上一帧最终 Buffer D；首帧建立工厂，之后按固定 1/60 秒积分 130 个初始刚体，并响应鼠标 push、pull、add 三种模式。
+3. 每个无序物体对预留两个 Contact 记录，总数由 n_body*(n_body-1) 给出；Buffer A 对旋转盒执行 SAT 早退和参考边/入射边裁剪。
+4. Contact 保存位置、法线、分离量、法向/切向有效质量和 bias；Joint 保存两物体、局部锚点、有效质量矩阵、bias、softness 和累计冲量。
+5. B、C、D 串行调用同一个 physicsIteration，但每个 Pass 内所有 Body 片元并行读取上一阶段完整状态，因此是三轮 Jacobi 风格更新，不是逐约束即时回写的 Gauss-Seidel。
+6. Image 只读取最终 D 和字体图集，逐物体/关节做二维 SDF 绘制；声明的 Buffer A 输入没有被源码使用，视觉层不反馈物理。
+
+#### 关键算法
+
+1. 结构化状态的地址 schema。 复用固定纹素结构化反馈状态表和多维状态纹理的线性化与分段寻址。address=x+y*width 先展平物理纹素，bodyAddress/jointAddress/contactAddress 再按前段数量计算偏移；加载与存储函数必须成对使用同一分辨率。初始 Globals 为 n_body=130,n_joint=30，约需 3+130*3+30*5+130*129*2=34083 个纹素。纹理不足时 bodyMax 用二次方程反推容量；源码只把“旧缓存比新缓存大”视为重置条件，放大分辨率不会重建全部旧记录。
+
+2. 固定步长刚体积分和场景外力。 Buffer A 的 Body 分支先处理速度上限，再按 pos+=vel/60、ang+=ang_vel/60、vel+=force/60、ang_vel+=torque/60 推进；动态体受 (0,-1) 重力，指定机械体还有周期力矩或推力。鼠标 push/pull 使用 dir/dot(dir,dir)，鼠标恰在物体中心时没有 epsilon 保护。速度上限代码实际是 b.vel /= length(b.vel)*MAX_VELOCITY，会把超限速度压到 1/MAX_VELOCITY 的模长，而不是通常预期的 MAX_VELOCITY，这是实现事实。
+
+3. 关节预计算把位置误差转为速度 bias。 preStepJoint 输入两刚体和 dt，把局部锚点旋到世界空间，构造平动质量与两项转动惯量矩阵，加入 softness 后求逆得 M；bias=-bias_factor/dt*(p1-p0)，并把 P 清零。工厂用 30 个关节和按时间变化的 softness 驱动弹簧、夹具与盆体。矩阵接近奇异时 inverse(k) 没有失败分支。
+
+4. OBB SAT、边裁剪和接触预计算。 collide 对两个盒子的四个局部面轴计算 separation，任一轴为正立即无碰撞；否则选最合适参考面，以 clipSegmentToLine 两次裁剪入射边，并用 Contact 编号奇偶选择最多两个点。preStepContact 再计算法向/切向有效质量和 bias=-0.2/dt*min(0,sep+0.0005)。所有物体对都预留并评估，没有空间 broad phase，因此状态容量和碰撞工作量均为二次复杂度。
+
+5. 每轮冲量是并行 Jacobi 近似。 physicsIteration 的每个 Body 片元固定遍历 n_body-1 个伙伴、每对 2 个 Contact，再遍历 n_joint；有效接触先施加非负法向冲量，再把切向冲量钳到 ±sqrt(inv_friction0*inv_friction1)*normalImpulse。关节用 M*(bias-dv-softness*P)。同一 Pass 中对伙伴 Body 的修改只存在局部副本，不能被其他片元看到；成本约为每轮 O(n_body²+n_body*n_joint) 次记录读取，稳定堆叠因此弱于顺序求解器。
+
+6. 三个固定求解阶段取代收敛停止。 B、C、D 各执行一次完全相同的冲量阶段，后一 Pass 读取前一 Pass 已完成的速度和关节累计 P；一帧恰好三轮，没有残差检测、接触收敛阈值或自适应迭代。Image 读取 D，所以删除 C/D 会把求解轮数从 3 降到 1，并需要同步改显示输入；增加轮数会线性增加全屏记录遍历成本。
+
+#### 难点效果怎样形成
+
+“工厂在运转”的观感来自三层：70 个手工布置的墙、传送构件、磨轮和弹簧提供机械路径；60 个初始动态盒及鼠标新增盒提供持续碰撞；Image 的蓝图网格、轮廓、关节虚线、方向箭头和字体图集把裸状态解释成可操作界面。真实运动由 D 中的位置/速度状态决定，SDF 只负责画出这些记录。
+
+删层验证：保留 Buffer A 而绕过 B/C/D 时，重力、机械外力和位置积分仍会让盒子移动，但接触与关节冲量不再修正速度，盒子会穿过结构或迅速散开；保留物理而删除 Image 的箭头、网格和字体采样，碰撞轨迹与机械运动完全不变，只失去蓝图工厂的界面语义。把三轮减为一轮则接触仍存在，但关节误差和重叠更明显，尤其不适合堆叠。
 
 **独特亮点**
 
@@ -168,7 +299,7 @@ The Chaos Factory 是一个 GPU 多 buffer 2D 刚体物理引擎案例。Common 
 
 **对照阅读**
 
-#510 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#458 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#734 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#676 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景
+#510 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#69 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#212 Terrain Erosion Noise / 多 pass 地形侵蚀噪声示例、#671 Volumetric lighting / 体积数据光照实验
 
 **边界与注意**
 
@@ -190,7 +321,92 @@ The Chaos Factory 是一个 GPU 多 buffer 2D 刚体物理引擎案例。Common 
 
 **做法拆解**
 
-### 当前代码阅读 四段结构：Common、Buffer A、Buffer B、Image。Common 定义 Mandalay/Mandelbox 变体距离估计。Map 先做 Mandelbox box fold，再用 DBFoldParallel 对三个轴应用定制折叠，随后进行 sphere fold、scale/shift，并把 orbitTrap 写成颜色依据。 Buffer A 是相机状态缓冲。它在第 0 行少量像素里保存 camera position、rotation、base rotation、velocity 和时间。键盘通道读取 WASD/方向键/Shift/Space，速度带衰减和最大速度限制；相机位移前用 Map(camPos)<0.002 做碰撞回退。鼠标拖拽更新旋转。 Buffer B 是多分辨率加速的关键。它只在屏幕左下 1/4 区域运行，把当前相机和 ray 对应的粗略距离写到 buffer，SphereRadius(t) 随分辨率调整命中半径。Image pass 读取 iChannel1 的低分辨率距离 recDis，把它作为精细 Scene 的起点继续 raymarch，从而减少全分辨率起步距离估计成本。 Image pass 负责最终光照：用 noise texture 生成雾状 sky，Shadow 做少步软阴影，GetNormal 用距离估计法线，DoLighting 混合太阳光、背光、specular 和 ambient。材质颜色由 orbitTrap 的 x/y/z/r2 四个分量加权组合，最后做雾化、太阳散射、gamma、vignette 和开场 fade。 ##…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::反馈状态生命周期
+引用 公共逻辑::SDF光线步进与几何缓冲
+引用 公共逻辑::昂贵场查询的预计算加速层
+
+函数 fMandalay距离(世界点):
+    轨道最小值 = 正无穷；导数尺度 = 1
+    [1] 固定循环6次:
+        执行Mandelbox盒折叠、三轴DBFoldParallel、球折叠和4倍缩放平移
+        把全局轨道最小值更新为(|x|,|y|,|z|,半径平方)的逐分量最小值
+    返回包围球距离/导数尺度
+
+函数 f更新相机状态A(状态纹素, 上一帧A, 键盘, 鼠标):
+    仅第0行x=0..4承载状态，其余像素输出黑色
+    [2] 若x=0: 首帧写位置(3,4.2,1.5)，否则按上一帧速度逐轴移动并用fMandalay距离做碰撞回退
+    若x=1或2: 读取上一帧旋转与基准旋转，按鼠标按下边沿和拖拽更新
+    若x=3: 按上一帧旋转把WASD/方向键变成世界速度，乘0.85并限制长度到0.01
+    若x=4: 写当前时间
+    返回当前A状态
+
+函数 f生成四分之一分辨率粗距离B(像素, 当前A):
+    若像素不在左下半宽半高区域: 丢弃
+    将该区域坐标放大2倍，按当前A的位置和旋转构造全视场射线
+    [3] 从0..0.05随机距离开始，最多80次调用fMandalay距离
+        若距离超过7或|距离估计|<0.1: 停止
+        否则行进距离 += 距离估计
+    返回 max(行进距离,0.01) 到RGBA
+
+函数 f精细命中(射线, 粗距离):
+    行进距离 = 粗距离；上一距离 = 粗距离
+    [4] 最多100次调用fMandalay距离
+        若行进距离>7或|距离估计|<0.002: 停止
+        否则上一距离=行进距离；行进距离 += 0.8*距离估计
+    若行进距离<7: 在当前与上一距离之间固定二分4次
+    返回行进距离
+
+函数 f最终图像(像素, 当前A, 当前B, 噪声纹理):
+    读取A的位置/旋转，并从B的xy*0.5读取同射线粗距离
+    命中距离 = f精细命中(射线, 粗距离)
+    天空 = f四层纹理噪声天空(射线, 时间)
+    [5] 若命中:
+        用6次距离查询求中心差分法线
+        用5次距离查询求软阴影
+        沿太阳方向用3次距离查询求代码实际AO
+        用全局轨道最小值组合材质色，再叠直接光、背光、高光、雾和太阳散射
+    否则输出天空与太阳散射
+    返回平滑曲线、gamma、2倍曝光、暗角和2秒淡入后的颜色
+
+[6] 每帧执行顺序:
+    当前A = f更新相机状态A(上一帧A, 键盘, 鼠标)
+    当前B = f生成四分之一分辨率粗距离B(当前A)
+    Image = f最终图像(当前A, 当前B, 噪声纹理)
+```
+
+#### 逻辑梳理
+
+1. Common 的 Map() 每次固定执行 6 轮分形折叠；返回值用于步进。全局 orbitTrap 在单个像素调用链中从40000开始，对所有 Map() 查询持续累计最小坐标与半径平方。
+2. Buffer A 只有首行 5 个纹素有协议：x0=cameraPos，x1=camRot，x2=baseCamRot，x3=camVel，x4=iTime。它的 iChannel0 是自身上一帧，iChannel3 是键盘。
+3. x0 和 x1 有显式首帧值；x2、x3 没有显式初始化，只依赖运行环境把反馈纹理初值视作零。x4 被持续写入，但当前源码没有消费者。
+4. Buffer B 读取当前帧 A，不读自身历史。它只写左下四分之一面积；Image 用 xy*0.5 恰好只访问这个有效区域，所以这里是同帧低分辨率预通行，不是跨帧缓存。
+5. 粗 pass 以阈值 0.1、最多 80 步和完整距离步长快速接近表面；Image 从 recDis 继续以阈值 0.002、最多 100 步和 0.8 步长细化，再做 4 次二分。
+6. 命中后才计算法线、阴影和 AO；天空固定调用 Noise() 4 次。默认关闭 ANTIALIAS，因此每像素只有一条主射线。
+7. Image 的 iChannel3 musicstream 从未采样；loadValue*、TexCube、rot2D、m/gTime 等也没有进入输出。视觉通道实际是当前 A、当前 B 与 iChannel2 噪声纹理。
+
+#### 关键算法
+
+1. 六轮折叠同时生成形体和轨道信号。 Map() 先做 Mandelbox box fold，再将绝对坐标送入 DBFoldParallel()，恢复符号后执行 t=clamp(1/r²,1,4) 的 sphere fold，最后乘 Scale=4 并加原点齐次项。每次 Map() 固定支付 6 轮；orbitTrap=min(orbitTrap,abs(vec4(p,r²))) 是全局副作用，不是返回结构体。
+
+2. 五纹素相机反馈协议。 本例对应反馈状态生命周期。位置按 x/y/z 分三次尝试移动，每次若 Map(camPos)<0.002 就只撤销该轴；一次移动最多额外调用 3 次 Map()。速度先加入朝向相关的前后/左右加速度，再乘 0.85 并限制到 0.01；Shift 与 Space 只在应用速度时把位移时间倍率从 1 提到 2 或 3。鼠标 alpha 保存按下状态，x2 保存拖拽基准。没有分辨率变化或显式重置路径。
+
+3. 同帧四分之一面积粗 march。 Buffer B 把半宽半高区域重新映射到完整 NDC，因此每个粗纹素代表一个 2x2 全分辨率像素块。起点用 hash12(fragCoord)*0.05 抖动，最多 80 次 Map()，以 abs(de)<0.1 或 t>7 停止。SphereRadius() 和 binarySubdivision() 存在但调用被注释，粗 pass 实际不使用随距离变化的命中半径。
+
+4. 以粗距离为起点的保守细化。 参见SDF 光线步进与几何缓冲和昂贵场查询的预计算加速层。Image 的 Scene() 最多 100 次 Map()，以 0.8*de 推进，命中后固定 4 次二分；粗值若越过真实首表面，细 pass 没有回到相机重新搜索，所以低分辨率误差的边界是穿透或错层。关闭 Buffer B、令 recDis=0 可保持同一几何目标，但主 march 步数显著增加，是直接可测的加速对照。
+
+5. 命中着色的真实调用预算与全局副作用。 单个命中像素在主 march 之外，GetNormal() 6 次 Map()、Shadow() 5 次、calcOcc() 3 次；连同 4 次二分，Image 最坏为 100+4+6+5+3=118 次 Map()，即 708 轮分形折叠。代码把 sunLight 而非法线传给 calcOcc(pos,sunLight)；更关键的是这些后续查询都会继续对全局 orbitTrap 取最小值，材质读取发生在 AO 之后，因此实际材质轨道值是主march、二分、法线、阴影和AO全部采样点的累计最小值，不是单独保存的主命中轨道。这是源码实现事实。
+
+6. 当前帧与上一帧只在 A 中相交。 A 自反馈读取上一帧状态；B 在同帧读取当前 A；Image 再读取当前 A 和当前 B。B 没有自反馈，画面也没有随机积分历史。删除 A 的反馈会让相机每帧失去持续位置/速度；删除 B 只损失加速；断开 musicstream 不改变任何像素。
+
+#### 难点效果怎样形成
+
+- 可探索的分形空间。 六轮 box fold、定制三轴折叠、sphere fold 与包围球距离共同产生建筑般的自相似空腔。把 DBFoldParallel() 替换为原坐标后，raymarch 管线仍工作，但 Mandalay 式柱廊和拉伸结构会退化成更普通的 Mandelbox 形态。
+- 多分辨率加速而非历史降噪。 四分之一面积粗 pass 给每个 2x2 像素块一个起步距离，精细 pass 只负责末段。把 recDis 固定为 0 可验证最终结构仍在，但复杂区域的精细步数上升；把粗阈值继续放宽则会增加错层和穿面。
+- 层次来自距离场后处理。 6 查询法线、5 查询软阴影、3 查询 AO、距离雾和四层噪声天空共同把分形读成立体遗迹。删除阴影只会抬亮遮挡面；删除雾会让远处结构与天空失去深度分离。
+- 材质带有实现偶然性。 orbitTrap 的四色权重把折叠轨迹映成绿褐色层次，但全局最小值还会吸收法线、阴影和AO查询的轨道。若在主命中后立即保存轨道值、随后用局部变量着色，几何不变，表面颜色会更稳定地绑定主射线路径；这是最有价值的修正实验。
 
 **独特亮点**
 
@@ -204,7 +420,7 @@ The Chaos Factory 是一个 GPU 多 buffer 2D 刚体物理引擎案例。Common 
 
 **对照阅读**
 
-#734 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#869 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例、#458 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#212 Terrain Erosion Noise / 多 pass 地形侵蚀噪声示例
+#734 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#671 Volumetric lighting / 体积数据光照实验、#869 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例、#69 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...
 
 **边界与注意**
 
@@ -227,7 +443,93 @@ Desert Passage II 是一个把“昂贵程序表面函数”提前塞进 cubemap
 
 **做法拆解**
 
-### Pass 与数据流 代码结构为 Common + Cube A 预计算 + Image raymarch，复杂度为 high。Cube A 负责把昂贵函数值打包到 cubemap，Image 负责沿通道 raymarch、取样 cubemap、做沙纹 bump、岩壁 grunge、天空和雾。它和 Desert Passage 共享路径通道的场景骨架，但把现场计算的 cellular/Voronoi 表面函数升级成 cubemap 函数缓存，是“用显存换 Image pass 算力”的高阶变体。 主要技术归类为：cubemap precompute、packed voxel/function texture、raymarching、height/SDF hybrid tunnel、Voronoi/cellular surface、procedural sand pattern、manual interpolation、soft shadow/AO、sky/cloud/fog、texture memory tradeoff。 - GLSL 行数：1741 - GLSL 字节数：63199 - 主要函数名：CubeFaceCoords, GrungeTex, Voronoi, bumpSurf3D, calcAO, convert2DTo3D, dist, distMetric, doBumpMap, fBm, funcFace0, funcFace1, getSky, grad, gradN2D, hash, hash21, hash22, hash33, hash33G, hash41, hash41T, m…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::反馈状态生命周期
+引用 公共逻辑::SDF光线步进与几何缓冲
+引用 公共逻辑::立方体贴图中的三维体数据分页
+引用 公共逻辑::昂贵场查询的预计算加速层
+
+函数 f初始化或保持Cube页(面, 像素, 上一帧Cube):
+    [1] 若iFrame<1或反馈cubemap纹理尚未就绪:
+        若面0: 把二维纹素线性编号还原为100x100x100周期体坐标
+            对RGBA四个相邻yz角分别计算3层、每层125单元的三阶Voronoi组合
+        若面1: 对RGBA四个相邻xy点分别计算1层125单元Voronoi与3层值噪声
+        面2..5不写有效数据
+    否则: 从上一帧Cube同面同纹素原样读取
+    返回当前Cube纹素
+
+函数 f读取缓存表面(世界点):
+    [2] 二维场 = 面1一次采样取得RGBA四邻值并手动双线性插值(世界点.xz/64)
+    三维场 = 面0读取相邻x纹素各一次，利用每个RGBA中的yz四角做三线性插值(世界点/8)
+    返回 (二维场, 三维场)
+
+函数 f场景距离(世界点):
+    二维场, 三维场 = f读取缓存表面(世界点)
+    路径中心 = f路径(世界点.z)
+    岩壁 = f平滑最大(地形高度, 2-椭圆通道半径, 3) + 两种缓存扰动
+    沙层 = 世界点.y-路径中心.y-2*二维场+2.65
+    [3] 保存(岩壁距离,沙层距离)，返回二者最小值
+
+函数 f主射线(起点, 方向):
+    距离=0
+    [4] 最多120次:
+        场值=f场景距离(起点+距离*方向)
+        若|场值|<0.001*(0.05*距离+1)或距离>100: 停止
+        距离 += 0.85*场值
+    返回 min(距离,100)
+
+函数 f命中着色(命中点, 射线, 命中距离, 岩壁或沙层):
+    [5] 用6次f场景距离求中心差分法线
+    岩壁用3尺度三维缓存、沙层用程序波纹生成bump；以4次bump查询修正法线
+    软阴影最多48次f场景距离，AO固定5次f场景距离
+    组合岩土/沙色、缓存细节、程序grunge、天空反射、漫反射、高光、AO与衰减
+    返回表面颜色
+
+函数 f最终图像(像素, 当前Cube):
+    相机z=5*iTime；相机与lookAt的xy都加f路径(z)，构造通道内射线
+    [6] 命中距离=f主射线()
+    若命中距离<100: 颜色=f命中着色()
+    天空=f渐变太阳与云层()
+    按smoothstep(0,0.99,命中距离/100)混合距离雾
+    返回暗角和sqrt gamma后的颜色
+
+每帧执行顺序:
+    当前Cube = f初始化或保持Cube页(上一帧Cube)
+    Image = f最终图像(当前Cube)
+```
+
+#### 逻辑梳理
+
+1. 这里只有 Common、Cube A、Image。Cube A 的 iChannel0 是自身上一帧；Image 的 iChannel0 是当前 Cube A，没有 Buffer、键鼠状态或随机积分历史。
+2. Cube A 只在 iFrame<1 或 textureSize(iChannel0,0).x<2 时计算。face 0 保存 dimsVox=100³ 的三维函数，face 1 保存二维周期函数；稳定帧逐纹素回读上一帧，缓存不会随时间更新。
+3. face 0 的每个 RGBA 对应同一 x 与相邻 y/z 四角；face 1 的 RGBA 对应相邻 x/y 四角。face 2..5 首帧的 col 没有赋值，但 Image 从不读取这些页。
+4. surfFunc3D() 每次用2个 cubemap lookup 还原三线性值，surfFunc2D() 每次用1个 lookup 还原双线性值；一次 map() 因而固定读取3次 cubemap。
+5. path(z) 同时移动相机、lookAt 和通道中心。map() 把岩壁/地形距离写到 vRID.x、沙层距离写到 vRID.y，主 trace 结束后立即保存为 svVRID/svRID，避免后续法线、阴影和AO查询覆盖材质身份。
+6. 主射线最多120步；命中后法线6次 map()、阴影最多48次、AO固定5次。沙纹只参与 bump 和材质，岩壁/沙层的主交点仍来自 map()。
+7. 天空、云、太阳和距离雾都在 Image 当前帧完成。没有未接入 Pass 或外部纹理；唯一反馈只用于冻结函数缓存。
+
+#### 关键算法
+
+1. 一次初始化的两页函数数据库。 本例对应立方体贴图中的三维体数据分页、反馈状态生命周期和昂贵场查询的预计算加速层。convert2DTo3D() 把face 0的1024²纹素线性编号映回100³周期坐标；每个纹素的4通道各调用3次 Voronoi()，每次固定遍历 5³=125 个单元，最坏每纹素1500次单元评估。face 1每通道调用1次125单元Voronoi和3次值噪声，即每纹素500次单元评估。昂贵成本只发生在初始化；之后每页每纹素一次回读。重置条件只有首帧或反馈纹理尺寸小于2，没有版本、分辨率哨兵或动态场景失效检查。
+
+2. RGBA邻角打包把8次读取降为2次。 face 1一次读取四个二维角，txFace1()按小数xy混合；face 0的 texMapSmoothCh() 只读相邻x的两个纹素，每个纹素RGBA已装入yz四角，再按x/y/z三次mix。源码顶部所说“8降到2”对应当前活动分支；txFace0()中的单次最近邻路径被 #if 0 关闭。周期 mod/fract 与像素中心对齐避免切片边缝，但也意味着缓存函数每8世界单位或64世界单位重复。
+
+3. 岩壁与沙层共用近似距离协议。 map() 的二维场同时影响地形高度和沙层，三维场只补岩壁粗糙度；smax(ter,tun,3) 从地形中平滑挖出椭圆通道。它不是严格保守SDF，所以 trace 使用 0.85*h 降低越界风险。vRID 是全局材质副作用，但主 trace 后立即保存，后续查询不会改变最终岩/沙选择。
+
+4. 距离相关命中阈值与停止条件。 参见SDF 光线步进与几何缓冲。trace() 最多120次，以 abs(h)<0.001*(0.05*t+1)、t>FAR=100 或预算耗尽停止，返回值钳到100。阈值随距离放宽，减少远景成本但牺牲轮廓精度；没有二分回退。把缓存读取替换为现场Voronoi不会改变停止协议，却会把每个 map() 的3次纹理读取替换成数百次单元评估。
+
+5. 命中像素的真实最坏预算。 主trace 120次、法线6次、软阴影48次、AO5次，共最多179次 map()，对应537次 cubemap lookup。岩壁分支中 bumpSurf3D() 每次读取三种尺度、每种2次lookup；主流程先单独取1次bump，再由 doBumpMap()取4次，额外最多30次，之后材质再取一次 surfFunc3D()的2次，因此岩壁命中最多约569次cubemap读取。阴影以 d<0 或 t>end 早停，主trace以命中/远端早停；AO无早停。沙分支的bump是程序波纹，不支付这30次cubemap读取。
+
+6. 同一路径统一镜头、几何与雾。 ro.z=5*iTime，ro.xy和lookAt.xy分别加各自z处的 path()，射线再按前方路径横移轻微roll；镜头因此始终沿弯曲走廊前进。命中层由岩土/沙色、bump、grunge、反射、阴影和AO组成，未命中层由天空渐变、太阳和云组成，最后按 t/100 做尘雾混合。删除Cube A后Image没有可用表面函数；删除grunge只会让材质变干净，不改变通道几何；删除距离雾会保留所有命中细节但远端层次和沙尘感消失。
+
+#### 难点效果怎样形成
+
+- 岩洞大形来自路径通道与缓存扰动。 path(z) 给弯曲中心，椭圆通道从地形中挖洞，face 0/1的周期函数打碎墙面。把 sf3D 固定为0.5后通道和沙层仍在，但岩壁的三维块状起伏明显减弱。
+- 沙地是几何层加独立高频层。 snd 决定可命中的沙面，sand()/doBumpMap()只改变微法线，并用 1/(1+gT²*0.015)压低远处波纹。删除sand bump不会移除沙地，只会让沙面变平并减少Moire风险。
+- 预计算换取实时预算。 初始化时face 0每纹素1500次Voronoi单元评估，稳定帧的 map()只做3次cubemap读取。把 texMapSmoothCh()换成活动代码里关闭的单采样路径可再省一次读取，但100³格点边界会显著方块化。
+- 空间层次靠遮蔽与大气共同建立。 48步软阴影、5点AO和bump读取近中景凹凸，天空/太阳/云与线性距离雾封住远景。删除AO主要抬亮近处缝隙；删除阴影削弱大尺度遮挡；删除雾则让远端岩壁与天空硬切。
 
 **独特亮点**
 
@@ -241,7 +543,7 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 
 **对照阅读**
 
-#676 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#510 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#458 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#456 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader
+#676 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#510 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#458 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#212 Terrain Erosion Noise / 多 pass 地形侵蚀噪声示例
 
 **边界与注意**
 
@@ -265,7 +567,103 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 
 **做法拆解**
 
-### 当前代码阅读 这是多 pass 4KiB intro 移植。Common 提供旋转、hash、value noise 和 fbm。Buffer A 输出高分辨率 fbm，用于山体高度和法线；Buffer B 输出低分辨率 fbm，用于雪线、内侧发光山体和较粗尺度的折射/透明效果。Image pass 读取两张 fbm 缓存，完成场景时间线和最终合成。 Image 中有明确音乐/part 时间结构：ibpm、per、g_part、g_beat 控制 intro 段落。cam_path(z) 给相机沿 z 方向的路径，导数用于朝向和倾斜。hf(sampler,p) 是高度函数，会根据相机偏移和当前 part 从 fbm 纹理取样，并通过翻转/平铺让有限缓存表现为连续山脉。 地形渲染用 rayMarch 对高度场前进，并在命中附近回退/缩步。skyRender 生成条纹太阳、城市地平线、巨大行星和后段出现的火箭；groundRender 生成霓虹网格、道路、高光和 bike flash。sceneRender 把天空反射、地面、山体、雪线和内侧发光混合到一起。 山体最有意思的部分是透明/内发光处理：外层高分辨率山体给结构和法线，低分辨率 fbm 负责内部山脉的 glow 和吸收色，通过 exp(absorbCol) 近似带颜色的透射/吸收。最后用 tanh/sqrt、fade 和可选 flash 做 demo-scene 风格的强对比输出。 ### 学习拆解与改写 主学习章节：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧。辅助关联：地形、山谷、沙漠与自…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::昂贵场查询的预计算加速层
+引用 公共逻辑::路径函数同步相机与场景局部坐标
+引用 公共逻辑::共享节拍时间轴的音画同步
+
+函数 f构建山体缓存(片元坐标):
+    归一化坐标 = f转换到等比例负一到一坐标(片元坐标)
+    [1] BufferA = f六层值噪声FBM(归一化坐标)
+    [2] BufferB = f四层值噪声FBM(归一化坐标)
+    返回 BufferA, BufferB
+
+函数 f计算演出时钟(宿主时间):
+    循环时间 = 宿主时间 mod 92
+    小节内时间 = (循环时间 + 0.25 * 2/3) mod (32 * 2/3)
+    段落 = floor((循环时间 + 0.25 * 2/3) / (32 * 2/3))
+    [3] 节拍脉冲 = exp(-2 * ((小节内时间 + 2/3) mod (4/3))) * (段落 mod 2)
+    返回 循环时间, 小节内时间, 段落, 节拍脉冲
+
+函数 f构造飞行相机(行程):
+    射线起点 = f相机路径(行程)
+    一阶导数 = f中心差分(f相机路径, 行程, 0.1)
+    二阶导数 = f中心差分(一阶导数, 行程, 0.1)
+    [4] 射线方向 = f由切向与曲率构造相机基(一阶导数, 二阶导数)
+    返回 射线起点, 射线方向
+
+函数 f追踪高度场(缓存, 起点, 方向, 最大轮数, 高度偏移, 符号, 水面返回值):
+    距离 = 初始距离; 步长系数 = 0.9
+    循环 最大轮数 次:
+        如果 距离 > 14: 退出
+        采样点 = 起点 + 距离 * 方向
+        如果 采样点.y < 0.3: 返回 水面返回值
+        高度 = f路径局部化并平铺采样缓存(采样点.xz, 缓存, 段落) - 高度偏移
+        误差 = 符号 * (采样点.y - 高度)
+        如果 误差 < 0.001:
+            如果 步长系数 >= 0.125: 回到上个距离并把步长系数减半
+            否则: 退出
+        距离 += max(步长系数 * 误差, 0.001)
+    [5] 返回 距离
+
+函数 f渲染场景(起点, 方向):
+    天空 = f渲染太阳城市行星火箭与地平线(起点, 方向, 演出时钟)
+    地面距离 = f与水面解析求交(起点, 方向)
+    外山距离 = f追踪高度场(BufferA, 起点, 方向, 90, 0, 正向, 地面距离)
+    如果 地面先命中: 颜色 = f渲染霓虹网格道路机车并加入天空反射()
+    否则如果 外山命中:
+        外法线 = f用BufferA四次差分求法线()
+        雪法线 = f用BufferB四次差分求法线()
+        折射方向 = f折射(方向, 外法线, 0.975)
+        内山入口 = f追踪高度场(BufferB, 命中点, 折射方向, 10, 0.25, 正向, 14)
+        内山出口 = f追踪高度场(BufferB, 入口点, 折射方向, 10, 0.25, 反向, 14)
+        [6] 颜色 = f合成雪面高光内网格吸收内发光与反射(入口, 出口, 节拍脉冲)
+    否则: 颜色 = 天空
+    返回 f按远距雾混合(天空, 颜色)
+
+函数 f主图像(片元坐标, 宿主时间):
+    时钟 = f计算演出时钟(宿主时间)
+    行程 = 时钟.小节内时间 + 66 * 时钟.段落
+    起点, 方向 = f构造飞行相机(行程)
+    颜色 = f渲染场景(起点, 方向)
+    [7] 输出 = f应用段落黑场闪光tanh暗角淡入与平方根编码(颜色, 时钟)
+    返回 输出
+```
+
+#### 逻辑梳理
+
+1. Common 定义值噪声和 fbm；Buffer A 每像素算 6 octave，Buffer B 算 4 octave，两张图每帧内容相同但承担不同频带角色，Image 的 iChannel2 音乐流没有任何采样调用。
+2. Image 把 92 秒循环拆成四个约 21.33 秒段落，并从同一程序时钟生成指数衰减的 g_beat；画面按固定时间运行，不依赖 FFT。
+3. cam_path 给出世界相机位置，其一、二阶中心差分分别决定前向与倾斜；高度函数和地面道路又用同一路径横向偏移把山谷中心锁到镜头轨迹。
+4. hf 把世界 xz 缩放、平铺并交替镜像到有限 FBM 纹理；高频缓存用于外山命中和外法线，低频缓存用于雪面法线与内部轮廓。
+5. 外山最多追踪 90 轮；低频内山的入口和出口各最多 10 轮。命中附近不是直接接受负距离，而是回退并连续减半步长，直到系数小于 0.125。
+6. sceneRender 在解析地面、外山和天空之间选最近可见层；山体分支再组合雪、高光、折射后的内部网格、指数吸收、内发光及天空反射。
+7. 最终段落门控、闪光、tanh、暗角、淡入和平方根把线性合成压成高对比 synthwave 画面。
+
+#### 关键算法
+
+1. 六层 FBM 预计算外山细节。 Buffer A 调用 fbm(p, 6)，每层执行一次 vnoise，频率乘 2.11 并旋转 1 rad，振幅减半。它对应昂贵场查询的预计算加速层中的“缓存函数值”分支：Image 的追踪与法线会反复查表，不再现场展开六层噪声；代价是高度只由线性过滤后的二维缓存近似。
+
+2. 四层 FBM 是独立的低频几何接口。 Buffer B 调用 fbm(p, 4)，不是 Buffer A 的降采样结果。它被 lonormal、两次内部 lorayMarch 使用，单次查询更平滑且便宜；两个 Buffer 都无反馈和首帧构建条件，因此属于每帧重算、内容静态的加速层。
+
+3. 固定节拍来自程序时间。 ibpm=2/3 秒，per=32*ibpm，g_part=floor(lt/per)，g_beat 只在奇数段落产生指数脉冲。它属于共享节拍时间轴的音画同步中的外部音轨分支：音乐资源挂在 iChannel2，但 GLSL 从未读取它，所以这里是约定时间轴而非音频响应；跳播会直接恢复视觉段落。
+
+4. 路径同时接线相机与场景局部横向。 cam_path(z)=(3sin(0.2z), 1-0.4cos(lp*z), -z)；相机用 cam_path(pt)，而 hf 和 groundRender 以世界 z 的反号关系调用路径横移，使当前截面围绕镜头。它是路径函数同步相机与场景局部坐标的符号变体；这里没有完整 Frenet 标架，只用数值一、二阶导数近似朝向和 roll。
+
+5. 高度场追踪带回退细化。 rayMarch 的停止条件依次是 t>14、采样点低于水面、或近表面时步长系数已从 0.9 减半到 <0.125。每轮至少前进 0.001；外山预算 90 轮，内山预算 10 轮。它不是严格 SDF sphere tracing，回退分支专门缓解高度差步进的越界。
+
+6. 双层山体用正反号追踪估计内部厚度。 外表命中后，refract 得到内部方向；低频场先以 sgn=1 找内层入口，再从入口以 sgn=-1 找出口。入口距离控制 exp(nlt*absorbCol) 的有色吸收，出口段长控制 exp(0.25*flt)-1 的混合量，因此透明感来自分层合成，不是物理介质积分。
+
+7. 后期承担演出切段。 g_part>=4 直接清黑；默认分支在段首和段尾增加方向相关闪光，随后 tanh 压高光、径向减亮、按全局时间淡入并开平方。定义 IDONTLIKETHEFLASHING 时闪光会替换成乘法淡入淡出，几何本身不变。
+
+#### 难点效果怎样形成
+
+- 山峰轮廓来自 Buffer A 的六层 FBM 和 90 轮高度追踪；Buffer B 的四层场只负责更平滑的雪法线与内部层。删除 Buffer B 并让所有低频查询改读 Buffer A，外轮廓仍在，但雪面会变碎，内部厚度和发光出现高频抖动。
+- “冰淇淋山体”由外法线反射、折射后的内山入口/出口、地面网格透入、RGB 不同衰减率的指数吸收共同形成。关闭两次 lorayMarch 后只剩普通不透明山面和雪，高亮紫色内部会消失。
+- 飞行稳定性来自路径的三处共用：相机位置、地形横向中心和道路中心。去掉 hf/groundRender 中的路径偏移而保留相机路径，镜头会周期性偏离山谷与道路。
+- 城市、行星、火箭、机车和节拍闪光是时间层，不改变山体求交。只保留 sceneRender 的天空、外山和地面仍能得到完整空间结构，但会失去 4KiB intro 的段落升级与音乐感。
 
 **独特亮点**
 
@@ -279,7 +677,7 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 
 **对照阅读**
 
-#734 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#676 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#69 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#212 Terrain Erosion Noise / 多 pass 地形侵蚀噪声示例
+#734 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#676 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#212 Terrain Erosion Noise / 多 pass 地形侵蚀噪声示例、#510 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器
 
 **边界与注意**
 
@@ -303,7 +701,83 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 
 **做法拆解**
 
-### 当前代码阅读 三 pass：Common 定义 offset hexagon、hash、height map、polygon SDF 和 extrusion 工具；Cube A 预计算 wrapped distance fields 和 height map；Image 用 cubemap 数据 raymarch 挤出的六边形块。Common 中 OFFSET_VERTICES、QUANTIZE_HEIGHT、QUANTIZE_WATER、LEVELS=19、WLEV=7.22 控制地形形态。 Cube A 的 df 每个 repeat cell 内处理 4 个 block center，并用 6 个 offset vertices 构造非对称六边形。它把 face distance 写入 cubemap face 0，把高度图写入 face 5。Image 的 hmBlock 从 face 5 取高度，并沿 path(z) 挖出相机通行谷地；blocks 从 face 0 取四个距离场，对每个六边形块做 extruded pylon 距离比较。map 把地面和 blocks 取 min，trace 96 步 marching，命中后根据 gID/gV/gP/d2D 还原 block ID、顶面/侧面、窗户和水面/建筑/草地材质。 ### 教学拆解建议 - 标签建议：cubemap precompute、offset hexagon、extrusion、height quantization、城市地景、path valley。 - 手册中应画出 Cube A face0/face5 -> blocks ex…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::SDF光线步进与几何缓冲
+引用 公共逻辑::无UV表面的三向纹理投影与差分凹凸
+
+函数 f初始化或保持立方体缓存(面编号, 像素坐标, 上一帧缓存):
+    二维地址 = f按立方体面分辨率归一化并翻转纵轴(像素坐标)
+    如果 上一帧缓存尚未建立 或 当前帧编号 < 1:
+        [1] 四组距离 = f计算四个错位六边形距离(二维地址, 每组6个顶点)
+        高度 = f计算周期梯度噪声高度(二维地址)
+        如果 面编号 == 0: 输出 四组距离
+        如果 面编号 == 5: 输出 (高度, 高度, 高度, 高度)
+    否则:
+        如果 面编号 == 0: 输出 f回读面0同址数据(上一帧缓存)
+        如果 面编号 == 5: 输出 f回读面5同址数据(上一帧缓存)
+
+函数 f查询挤出地景(世界点):
+    二维地景点 = 世界点.xz; 垂直坐标 = 世界点.y
+    面距离组 = f读取面0四通道距离(二维地景点)
+    最近记录 = 无穷远
+    循环 四个错位单元:
+        单元编号, 局部点, 六个偏移顶点 = f还原当前六边形单元(二维地景点)
+        [2] 高度 = f读取面5高度并按相机路径挖谷量化(单元编号)
+        如果 高度处于水位: 高度 += f计算单元水面波动(单元编号, 时间)
+        三维距离 = f挤出二维距离(面距离组[单元], 垂直坐标, 高度)
+        如果 三维距离更近: 保存距离、单元编号、高度、局部点、顶点和二维距离
+    地面距离 = 世界点.y
+    [3] 返回 f取较小距离并更新全局命中属性(地面距离, 最近记录)
+
+函数 f追踪并着色像素(像素坐标):
+    射线起点, 射线方向, 灯位 = f沿路径生成相机射线(像素坐标, 时间)
+    行进距离 = 0
+    最多循环 96 次:
+        场距离 = f查询挤出地景(射线起点 + 行进距离 * 射线方向)
+        如果 f绝对值(场距离) < 0.001 * (1 + 0.1 * 行进距离) 或 行进距离 > 20: 结束循环
+        [4] 行进距离 += 场距离 * (前32步取0.5, 其后取0.75)
+    保存本次追踪留下的全局命中属性
+    如果 行进距离 < 20:
+        命中点 = 射线起点 + 行进距离 * 射线方向
+        法线 = f六次场查询中心差分(命中点)
+        [5] 材质 = f按高度与局部六边形属性生成屋顶侧面水体窗格(命中点, 法线, 已保存属性)
+        材质 *= f三向纹理投影(iChannel1, 命中点 * 4, 法线)
+        阴影 = f最多32步灯向可见度(命中点); 遮蔽 = f五点法线方向遮蔽(命中点)
+        颜色 = f组合漫反射高光菲涅耳环境色(材质, 阴影, 遮蔽)
+    否则: 颜色 = 黑色
+    [6] 输出 f叠加距离雾并做平方根伽马校正(颜色, 行进距离)
+```
+
+#### 逻辑梳理
+
+1. Common 规定 GSCALE=1/8、六边形基准顶点、19 级高度和水位，并提供面 0/5 的自定义 cubemap 寻址；这里的 cubemap 是两张周期二维数据页，不是环境贴图，也不是完整三维体纹理。
+2. Cube A 仅在首帧或输入缓存未建立时计算：每个 texel 对四个错位单元生成共享顶点偏移，逐个收缩六边形的 6 个顶点，再把四个 sdPoly 距离写入 face 0，把单通道噪声高度复制到 face 5 的 RGBA。
+3. 后续帧由 Cube A 从自身 iChannel0 回读 face 0/5，形成静态缓存。源码没有给其余四个 face 的 col 赋初值，因此协议只允许通过 tx0、tx5 访问两个已定义面。
+4. Image 的每次 map 先读取一次 face 0，随后为四个候选块各读取一次 face 5；路径函数在高度读取后挖低相机附近的谷地，再量化高度、叠水面波动并把二维块挤出到三维。
+5. 主射线最多走 96 步，前 32 步只走估计距离的一半、后续走四分之三，并用随距离放宽的误差终止。map 通过 gID/gV/gP/d2D/objID 写全局命中属性，主追踪后必须先保存，避免法线、阴影和 AO 的后续查询覆盖它们。
+6. 命中着色用保存的高度、顶点和局部坐标区分水、草地、建筑、顶面、侧面、边线与窗户；最后加入三向纹理、最多 32 步软阴影、5 点 AO、假环境反射和距离雾。
+
+#### 关键算法
+
+1. 首帧六边形距离缓存。 df(uv) 对四个错位中心执行一次，每个中心先由 hash42B 对共享顶点做可重复偏移，再用 6 次顶点收缩计算圆角预留，最后由 sdPoly 遍历 6 条边得到有符号距离。Cube A 只在 textureSize(iChannel0,0).x<2 || iFrame<1 时生成；之后回读自身。face 0 的 RGBA 对应四个候选块，face 5 的 RGBA 是同一高度值。其余 face 未定义，新增读取必须先补写入协议。
+
+2. 高度缓存与路径挖谷。 hmBlock(idi) 把世界平面单元编号减去 path(z)，缩小 16 倍后用 tx5 最近邻读取高度，再在路径横向距离约 0.75 内把高度混合到较低值，按 LEVELS=19 量化并钳到 WLEV/LEVELS。一次 blocks 固定执行 1 次 face 0 读取和 4 次 face 5 读取；路径随时间移动，所以静态高度缓存仍能产生动态通道。
+
+3. 二维距离挤出与全局属性载荷。 opExtrusion(face1, q.z-h1, h1) 把每个二维六边形变成从地面到 2*h1 的柱体，四个三维候选必须分别比较，不能先对二维距离取最小。胜者把 id/height/gV/gP/d2D 写到全局变量，map 再与 p.y 地面取最小并写 objID。这些变量是隐式返回值；任何额外 map 调用都会覆盖它们。
+
+4. 欠步进的非严格距离场追踪。 本例接入 SDF光线步进与几何缓冲 的命中骨架，但 face1Ext 还叠加屋顶经验项，不再是严格 SDF，所以 trace 前 32 步乘 0.5、之后乘 0.75。停止条件是 abs(d)<.001*(1+t*.1)、t>20 或用完 96 步；耗尽 96 步且 t<20 时仍会进入着色，是需要保留的边界风险。主追踪理论上最多触发 96 次 map，即 480 次 cubemap 数据读取。
+
+5. 局部属性材质与三向纹理。 高度决定建筑、土地和水，d2D 与顶高构造边缘环，六条边逐条建立窗格局部坐标。tex3D 接入 无UV表面的三向纹理投影与差分凹凸 的投影部分：按 max(n*n-.2,.001) 归一化权重，对 YZ/ZX/XY 各采一次 iChannel1，共 3 次纹理读取；本例只调制颜色，没有执行差分凹凸的 12 次采样。
+
+6. 分层光照与雾。 命中后法线固定增加 6 次 map，软阴影最多增加 32 次并在 d<0 或超过灯距时结束，AO 固定 5 次；按每次 map 的 5 次 cubemap 读取计，最坏额外为 215 次数据读取。水面才叠 envMap 的程序噪声反射，所有像素最终按 smoothstep(t/20) 混入天空雾并做 sqrt 近似伽马。
+
+#### 难点效果怎样形成
+
+画面的第一层是 face 0 中连续拼接的非对称六边形距离。偏移来自共享顶点地址而不是每个块独立随机，所以相邻块仍能对接；圆角则在预计算时先收缩顶点再减回距离。第二层是 face 5 的低频高度与 19 级量化，path 只在读取后动态挖谷，让地形既保持缓存效率又给运动相机留出视线。第三层是挤出后保存的局部几何属性，它们把同一柱体细分成顶面、侧面、黑边和逐层窗格。最后三向纹理、阴影、AO、水面假反射和远雾把规则块阵列变成可读的低空地景。
+
+删掉路径挖谷后，几何缓存仍正确，但高块会频繁封住前进镜头；关闭 OFFSET_VERTICES 后接缝保持稳定，轮廓会退化成规整六边形网格；移除窗格循环只会消失建筑尺度线索，不改变 raymarch 轮廓；若用运行时 sdPoly 替换 face 0 缓存，每次 map 都要重算四组六边形边距离，画面接近但主追踪成本会显著上升。
 
 **独特亮点**
 
@@ -341,7 +815,116 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 
 **做法拆解**
 
-### 当前代码阅读 这是一个完整的“屏幕内容模拟 + 三维 CRT 渲染 + 摄影后处理”系统。它没有外部模型；电视外壳、屏幕曲率、玻璃边框、环境、显示像素结构和后处理都在 GLSL 中组合。外部资源主要是纹理、cubemap 和键盘输入。 Common 提供基础设施：Hash、固定 texel 数据存取、相机状态结构、相机加载/存储、世界到屏幕投影、深度编码/解码。这里的相机状态不是临时变量，而是被写进 buffer 的固定像素里，给 TAA 和 motion blur 使用。 Buffer A 是 C64/BASIC 风格的文本屏幕和命令行状态机。它把字符、前景色、背景色和 cursor 写进 RGBA texel，init_screen 生成开机文字，screen_pos 把 40 列文本坐标映射到线性位置，print、list、parse、run、goto 等函数模拟极简 BASIC 命令。键盘输入通过 keyboard texture 读取，回车触发解析，光标用高位字符值闪烁。学习上它展示了“shader buffer 可以像低端电脑内存一样工作”。 Buffer B 生成低分辨率屏幕内容。源码里能看到 Spectrum/C64 风格的多套实现和切换宏。当前主线包含 loading 阶段、像素地址 PixelAddress、属性地址 AttributeAddress、字符字节 GetCharByte、GetCharPixel、loading/program text 和最终运行时的 plasma/crosshatch 图案。也就是说屏幕上显示的不是一张贴图，而是由低分辨率像素坐标、字符 ROM、加载相位…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::昂贵场查询的预计算加速层
+引用 公共逻辑::距离场几何与材质载荷同步合并
+引用 公共逻辑::固定纹素结构化反馈状态表
+
+fBufferBActiveScreen()
+  当前只启用 SHADERTOY 宏；C64、SPECTRUM、ELITE、MANDELBROT 均为编译期关闭分支
+  以 2 x 2 子像素做固定 4 次抗锯齿
+  每 5 秒切换一组 UV 布局和表面风格，并在段首段尾淡入淡出
+  用曲线、三角形和四边形生成 Shadertoy 字标
+  Stamp/Wood 风格读取 iChannel2 纹理
+  输出当前可见的屏幕内容；不读取 Buffer A [1]
+
+fBufferAOptionalC64State()
+  以自反馈纹理保存 40 x 20 字符显存和 y >= 30 的程序行
+  前 3 帧初始化；每帧最多扫描 50 行程序、33 个 PRINT 字符和 64 个键位
+  解析 LIST、RUN、GOTO、PRINT 和带行号程序
+  输出字符/颜色/光标状态
+  当前 SHADERTOY 分支不消费该输出 [2]
+
+fCubeA()
+  读取外部 LDR cubemap
+  color = color * color
+  color = -log2(1 - 0.999 * color)
+  iFrame > 120 时 discard，保留预计算结果 [3]
+
+fBufferCCRTScene(ray)
+  构造桌面、底座、电视外壳、屏幕凹槽、弧面 CRT 和 chrome 球体
+  距离、对象 id、局部 UVW 作为一个 SceneResult 同步做并、差运算
+  最多执行 3 次反射：
+    fTraceScene 最多 128 步
+    abs(dist) < 0.0001 * t 或 t > 10 时停止
+    命中后以 4 次场查询估算法线
+    方向光和点光阴影各最多 16 步，AO 固定 5 次
+    屏幕材质调用 fSampleScreen
+  把首个命中的深度写 alpha
+  将当前相机状态写入输出的 0..2 号 texel [4]
+
+fSampleScreen(screenUVW)
+  读取 Buffer B 的程序屏幕
+  叠加 RGB Bayer 子像素矩阵、扫描线、逐行干扰、黑电平和 emissive
+  仅在 CRT 局部 UV 边界内发光 [5]
+
+fBufferDTAA()
+  从 Buffer C 的 0..2 texel 读当前相机，从自身 0..2 texel 读上一帧相机
+  去掉当前 jitter，按当前深度重建世界位置，并投影到历史 UV
+  读取当前 3 x 3 邻域，在 tonemap 空间计算颜色 min/max
+  历史颜色落在包围盒内时：0.9 * history + 0.1 * current
+  否则只用 current；再加幅度 0.03 的时间噪声
+  写回当前相机 0..2 与上一相机 3..5 [6]
+
+fImage()
+  读取 Buffer D 的当前/上一相机和中心颜色深度
+  固定循环 64 taps：
+    第 0 tap 为中心
+    其余 63 tap 按 golden angle 分布
+    由焦外 CoC 决定半径，并沿上一帧投影方向混入运动模糊
+    仅累计 depth > 0 的 tap，权重为 max(0.001, CoC)
+  加暗角并 tonemap [7]
+```
+
+#### 逻辑梳理
+
+1. 当前可见管线不是旧说明中的 C64/BASIC：Buffer B 顶部实际只定义 SHADERTOY，所以它独立生成 Shadertoy 字标；Buffer A 虽持续运行字符状态机，但默认 Buffer B 不读取它。
+2. 默认依赖链为 Buffer B 屏幕内容 + Cube A 环境 -> Buffer C 三维 CRT -> Buffer D TAA -> Image 景深/运动模糊。Buffer D 自反馈保存历史，Buffer C/D 的保留 texel共同传递相机。
+3. Buffer A 的 BASIC 分支仍是完整的可选系统：40 x 20 字符显存、程序区和两个状态 texel共享一张纹理；GOTO 识别条件重复检查 c2 且未检查 c4，因此源码实现会接受比注释预期更宽的 GOT*。
+4. Buffer B 的 Spectrum、C64、Elite 和 Mandelbrot 均为编译期替代分支；其中 Mandelbrot 最多 512 次迭代、Elite 有 30 顶点线框，但默认运行时不承担这些成本。
+5. Buffer C 把距离、对象 id 和局部 UVW 绑在 SceneResult 中传播，确保布尔组合选中几何时也选中对应材质坐标。它最多做 3 次反射，每次均可能触发 128 步主追踪、法线、双阴影和 AO。
+6. Cube A 是有限帧预计算层：前 120 帧将 LDR 环境扩展为 HDR-like 数据，之后 discard 保持反馈结果，供玻璃、chrome 和背景反射采样。
+7. Buffer D 通过世界位置重投影历史，并只在历史颜色落入当前 3 x 3 tonemap 包围盒时采用 0.9 历史权重；这降低鬼影，但保留相机状态的像素必须避开普通画面采样。
+8. 消融时，将 Buffer B 宏改为 C64 才会使 Buffer A 进入可见链路；关闭 SampleScreen 的子像素/扫描线/干扰仍保留弧面 CRT；去掉 Buffer D 历史混合会暴露相机 jitter；去掉 Image 的其余 63 tap 会移除景深和运动模糊。
+
+#### 关键算法
+
+1. 编译期屏幕内容路由 [1]
+
+Buffer B 用互斥宏选择整个屏幕生成器，当前 SHADERTOY 分支以 2 x 2 固定 4 样本绘制程序字标，每 5 秒切换 UV 布局和材质风格。输入只有时间与纹理 iChannel2，输出是低分辨率屏幕内容；它与 Buffer A 没有运行时依赖。边界是切换宏会同时改变资源需求和最坏循环成本，不能把注释中的所有分支当作同帧执行。
+
+2. 反馈纹理中的字符机状态 [2]
+
+Buffer A 把字符、前景色、背景色、光标和程序行编码进 RGBA texel，并用固定坐标保存解释器状态，是固定纹素结构化反馈状态表与二维字符显存共存的版本。每帧只扫描有限数量的程序行、字符串字符和键位，使解释器成本有界。输入是键盘与上一帧显存，输出是更新后的显存；边界包括至少 41 texel 的行宽、首帧初始化和固定地址冲突。默认作品不会显示它，只有启用 C64 分支才形成 A -> B 依赖。
+
+3. 有限帧环境预计算 [3]
+
+Cube A 先平方近似线性化，再用 -log2(1-0.999c) 扩展高光动态范围。前 120 帧输出预处理 cubemap，之后丢弃写入以复用旧结果。输入是外部 LDR cubemap，输出是过滤环境；成本从持续采样降为初始化期成本。边界是反馈内容必须被宿主保留，重置时间或分辨率后需要重新预热。这是昂贵场查询的预计算加速层在环境纹理上的有限帧版本。
+
+4. 几何与材质载荷同步的 CRT 场 [4]
+
+SceneResult 同时携带距离、对象 id 和局部 UVW；并集和差集决定哪个表面获胜时，整份载荷一起替换。输入是世界点，输出可直接进入材质分派和屏幕 UV 计算，避免命中后重新猜测对象。边界是每个组合算子都必须保留同一载荷语义，尤其差集翻转距离时不能丢失 id。该组织直接符合距离场几何与材质载荷同步合并的约束。
+
+5. 曲面 CRT 的显示微结构 [5]
+
+屏幕采样先从 Buffer B 取得内容，再乘 RGB 子像素矩阵和扫描线，并加入逐扫描线干扰与黑电平。CRT 局部 UVW 同时决定曲面位置和有效边界，因此发光内容贴合真实弧面而不是全屏滤镜。输入是局部屏幕坐标与内容纹理，输出是 emissive；边界是高频矩阵在低分辨率或远距离会混叠，依赖 TAA 和最终镜头采样稳定。
+
+6. 颜色包围盒约束的历史重投影 [6]
+
+当前深度经当前相机还原为世界点，再用上一帧相机得到历史 UV。当前 3 x 3 邻域在 tonemap 空间形成颜色包围盒；只有历史颜色位于盒内才以 0.9 权重复用，否则拒绝历史。输入为当前颜色/深度、历史颜色和两帧相机，输出为抗抖动颜色。边界是反遮挡、无效深度、越界 UV 和保留 texel；简单包围盒也可能在细线处过度拒绝历史。
+
+7. 同循环合并景深与运动模糊 [7]
+
+64 个 golden-angle tap 以 CoC 控制空间半径，同时把 UV 沿当前点到上一帧投影的方向偏移。这样同一批采样同时覆盖景深圆盘和相机运动轨迹，成本固定为中心加 63 次邻域读取。输入为颜色深度、焦距参数与前后相机，输出为镜头模糊颜色；边界是无效深度会被跳过，CoC 权重下限 0.001 防止零权重，但大模糊半径仍可能跨越前后景边缘。
+
+#### 难点效果怎样形成
+
+- 内容层： 默认 Buffer B 用解析字形、4-tap AA 和每 5 秒风格切换生成屏幕；Buffer A 的 BASIC 机是编译期备用内容。切换到 C64 宏可验证 A 到 B 的显存链路，默认画面则应在断开 A 后保持不变。
+- 物体层： 弧面 CRT、外壳凹槽、底座和 chrome 球由带 id/UVW 的场记录组合，屏幕 emissive 再叠子像素、扫描线和干扰。关闭微结构会留下完整电视白模和屏幕内容，便于区分几何错误与显示材质错误。
+- 环境层： Cube A 前 120 帧扩展 cubemap 动态范围，之后复用结果。替换为直接 LDR cubemap 不改变反射方向，却会压缩玻璃与 chrome 高光，可单独验证预计算贡献。
+- 时域与镜头层： Buffer D 的 3 x 3 clamp 稳定相机 jitter，Image 的 64 taps 再合并 CoC 和运动方向。先关闭 Image 模糊可检查 TAA，再关闭历史混合可暴露 jitter，按层消融才能定位黑屏、鬼影或过度模糊来自哪一段。
 
 **独特亮点**
 
@@ -355,7 +938,7 @@ CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/�
 
 **对照阅读**
 
-#458 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#456 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#869 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例、#510 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器
+#458 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#510 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#869 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例、#671 Volumetric lighting / 体积数据光照实验
 
 **边界与注意**
 
@@ -379,7 +962,115 @@ CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/�
 
 **做法拆解**
 
-### 当前代码阅读 这是 Buffer A、Buffer B、Common、Image 四段结构。Common 定义 noised、相机、天空、BRDF、Rayleigh/Mie 相函数和 ACES tonemap。Buffer B 生成基础多 octave 噪声；Buffer A 的 Erosion 在邻域采样中沿方向累积分支侵蚀，Heightmap 同时返回高度和梯度/派生量。 Image pass 用 GetChannel0/1 读取预计算纹理，march 对高度场做 32 步求交，命中后根据高度、坡度和 breakup texture 区分水、岩石、草地、雪/沉积层。最终通过 Shade、GetReflection、大气散射和 Tonemap_ACES 完成自然光照。 ### 学习拆解与改写 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、PBR、BRDF、粗糙度与金属度。难度 4，定位：核心样本。 学习说明： 一个多 pass 地形侵蚀噪声示例。它先在 buffer 中预计算基础噪声和方向性侵蚀高度图，再在 Image pass 里对高度场 raymarch，并用坡度、反射、天空散射和 ACES 色调映射生成完整地貌截块。 学习要点： - 把昂贵的地形噪声和侵蚀放到 buffer，主图像 pass 只负责采样和着色。 - Heightmap 同时输出高度与导数，可直接服务法线、坡度材质和侵蚀方向。 - 地形展示用切块侧面能解释高度场层理，比单纯飞行视角更适合知识库。 - 程…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::多频信号叠加
+引用 公共逻辑::二维标量场差分法线与曲率
+
+函数 f基础高度与坡度(地图坐标):
+    [1] 值与导数 = 0
+    频率, 振幅 = 1, 0.25
+    固定循环 3 次:
+        值与导数 += f梯度噪声及解析导数(地图坐标 * 频率) * (振幅, 振幅*频率, 振幅*频率)
+        频率 *= 2
+        振幅 *= 0.1
+    返回 值与导数
+
+函数 f方向侵蚀高度(地图坐标):
+    基础 = f基础高度与坡度(地图坐标)
+    下坡方向 = 基础.zy * (1, -1) * 3
+    侵蚀值与导数 = 0
+    如果 f比较滑块判定为原始区域: 侵蚀层数 = 0
+    否则: 侵蚀层数 = 5
+    [2] 循环 侵蚀层数 次:
+        当前方向 = 下坡方向 + 侵蚀值.zy * (1, -1) * 3
+        层 = f十六邻域方向余弦噪声(地图坐标 * 当前频率, 当前方向)
+        侵蚀值与导数 += 层 * (当前振幅, 当前振幅*当前频率, 当前振幅*当前频率)
+        当前振幅 *= 0.5
+        当前频率 *= 2
+    返回 基础高度 + (侵蚀值 - 0.5) * 0.04, 侵蚀值
+
+函数 f写BufferA(像素):
+    中心 = f方向侵蚀高度(地图UV)
+    横向邻点 = f方向侵蚀高度(地图UV + (1,0)/512)
+    纵向邻点 = f方向侵蚀高度(地图UV + (0,1)/512)
+    [3] 法线 = f由三个高度点叉乘构造(中心, 横向邻点, 纵向邻点)
+    返回 (中心高度, 法线.x, 法线.z, 中心侵蚀值)
+
+函数 f写BufferB(像素):
+    [4] 细节值与导数 = f八层梯度噪声叠加(地图UV, 振幅衰减0.95, 频率倍率2)
+    返回 (细节值与导数, 1)
+
+函数 f追踪切块地形(射线):
+    求射线与尺寸(0.5,1,0.5)盒子的进出距离
+    [5] 距离 = 进入距离 + 0.01
+    步长倍率 = 1
+    固定循环 32 次:
+        高度法线侵蚀 = f采样BufferA(f世界点转地图UV(射线点))
+        高度差 = 射线点.y - 高度法线侵蚀.x
+        更新 阴影近似 = f最小值(阴影近似, 高度差 / 距离)
+        如果 高度差 < 0:
+            如果 首步进入侧壁: 返回 侧壁或开放底部
+            步长倍率 *= 0.5
+            距离 -= 上次步长 * 步长倍率
+        否则:
+            上次步长 = f绝对值(高度差) + 0.01
+            距离 += 上次步长 * 步长倍率
+    如果 水平水面更近: 返回 水材质
+    如果 越过盒子: 返回 未命中
+    返回 命中
+
+函数 f命中着色(命中, BufferA, BufferB):
+    [6] 几何法线与侵蚀 = f采样BufferA(命中UV)
+    细节值与导数 = f采样BufferB(命中UV)
+    法线 = f合并预计算法线与细节导数(几何法线, 细节值与导数)
+    材质 = f按地面侧壁水面分层(高度, 法线, 侵蚀, 细节)
+    阴影 = f再次追踪切块地形(太阳射线)
+    反射 = f再次追踪切块地形(反射射线)
+    返回 f环境直射反弹反射BRDF(材质, 阴影, 反射)
+
+函数 f最终图像(像素):
+    相机 = f轨道相机或鼠标固定视角()
+    命中 = f追踪切块地形(相机射线)
+    颜色 = 命中 ? f命中着色(命中, BufferA, BufferB) : f天空颜色()
+    [7] 颜色 = f十六步盒内RayleighMie散射(颜色, 相机射线, 命中距离)
+    返回 fACES伽马与ch2抖动(颜色)
+```
+
+#### 逻辑梳理
+
+1. Common 定义 768 上限的方形工作区、3 层基础高度、5 层侵蚀、盒体/水面材质、BRDF 和大气；比较滑块宏默认开启。
+2. Buffer A 没有输入，每个像素分别在中心和两个邻点重算 Heightmap，把最终高度、法线 xz 和侵蚀值写入 RGBA。
+3. Buffer B 的 shader.json 声明 ch0=Buffer A、ch1=自身、ch2=纹理，但 buffer_b.glsl 完全不读取任何 iChannel；它只是生成 8 层程序细节值与导数，无反馈依赖。
+4. Image 的 ch0/ch1 读取当前 Buffer A/B，ch2 是真实绑定的 mipmap repeat 抖动纹理；map() 从 Buffer A 直接恢复高度、法线 y 和侵蚀值。
+5. march() 在有限盒内固定走 32 次，进入地面后反复减半步长回退；首步负高度解释为侧壁，水面以独立盒交点覆盖地形。
+6. 主命中后按侵蚀、坡度、海拔和 Buffer B breakup 混合岩石/草/雪/沙/水；阴影和反射各再调用一次 32 步 march。
+7. 最终沿盒内可见段固定 16 步积累 Rayleigh/Mie，执行 ACES、伽马和 ch2 抖动；这是每帧重算的预计算管线，不是反馈模拟。
+
+#### 关键算法
+
+1. 基础高度及解析坡度。 Heightmap() 先用 noised() 叠 3 层，频率乘 2、振幅乘 0.1，并把导数按频率同步缩放。输出 n.x 从约 [-1,1] 映射到 [0,1]，n.yz 直接定义后续下坡方向。它是多频信号叠加的值+导数版本。
+
+2. 坡向反馈的五层侵蚀噪声。 Erosion() 在 4x4 共 16 个邻域 cell 上按距离加权 cos(dot(pp,dir)*2π)，同时输出沿 dir 的解析导数。Heightmap() 默认叠 5 层，每层把之前 h.zy 乘 3 反馈到下一层方向，频率乘 2、振幅乘 0.5。单次完整 Heightmap 是 80 个 cell 评估；Buffer A 为中心和两邻点调用三次，最坏每像素 240 个 cell。它是方向性程序滤镜，不含水量和泥沙守恒。
+
+3. Buffer 预算法线。 Buffer A 用固定 1/512 的两个正向邻点重算完整 Heightmap，再叉乘构造法线，只保存 x/z；Image 用 sqrt(1-dot(xz,xz)) 恢复正 y。该过程对应二维标量场差分法线与曲率的三点前向差分。BUFFER_SIZE 可到 768，却仍固定 1/512，因此法线强度和过滤尺度不完全随实际 Buffer 分辨率变化。
+
+4. 无输入的高频细节场。 Buffer B 固定 8 层 noised()，频率乘 2，振幅只乘 0.95，输出 x 为 breakup 值、yz 为导数、w=1。Image 通过 breakupTex.zyw 再重排为法线扰动；这层不改求交高度。shader.json 中 Buffer B 的三条输入是死协议，删除这些绑定不会改变源码结果。
+
+5. 固定预算的前进/回退求交。 march() 先与地形盒求区间，固定 32 步。高度差为正时前进 abs(altitude)+0.01；为负时将 stepScale 减半并按上一正步回退，没有误差阈值或命中提前退出。首步负高度成为 M_STRATA 侧壁，y<0.35 则开放底部；随后独立水盒可改写为 M_WATER。它与 Advanced Terrain Erosion Filter 的 96 步版本同源，但预算和步长不同。
+
+6. 预计算地貌语义到材质。 Buffer A 的 A 不是 ridge map，而是侵蚀累积 h.x；Image 用 sq(saturate(erosion+0.5)) 做遮蔽，并与 Buffer B breakup、预计算法线和海拔共同分层。主光阴影、GetReflection() 都重跑 march；即使地面 smoothness=0 令最终反射权重为零，GetReflection() 仍无条件执行一次 32 步追踪，是可确认的死成本。局部变量 reflAmount 和 fog 也计算后未进入输出。
+
+7. 盒内固定步大气。 Image 沿 box.x 到地形命中或 box.y 的段取 16 个中点，密度只存在 0.35 到 0.55 高度带，累计 Rayleigh/Mie optical depth 后以 color*tsm+sct*10 合成。ch2 在 shader.json 中已绑定，最后平铺采样并只加 1/255 抖动；与 Advanced 版本的未绑定 iChannel2 不同。
+
+#### 难点效果怎样形成
+
+- 分支沟蚀来自基础坡度定向、每层 Erosion 导数回馈和五个尺度。只留第一层时主沟方向仍在，但树枝状支流与细小排水纹明显减少。
+- 教学切块由有限盒顶面、侧壁 strata、水面和开放底部共同形成。移除 M_STRATA 分支，顶面侵蚀还在，但无法从侧面读出高度和沉积层尺度。
+- 材质可信度来自侵蚀遮蔽、预计算坡度、Buffer B 高频 breakup、海拔色带和水岸泡沫。将 Buffer B 置零不会改变几何，只会让草雪边界和微法线变平。
+- 空间层次由二次 shadow march、环境/反弹光、反射和 16 步低空散射建立。删除大气循环后近景切块不变，远侧边与天空的融合变硬。
+- 具体删层验证：把 EROSION_OCTAVES 设为 0 且 h.x=0.5，最终高度正好退回基础 n.x，法线和切块仍可渲染，但沟蚀与侵蚀材质遮蔽消失；这直接隔离了“基础山体”和“方向侵蚀滤镜”。
 
 **独特亮点**
 
@@ -393,7 +1084,7 @@ CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/�
 
 **对照阅读**
 
-#676 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#458 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#510 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#734 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...
+#676 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#510 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#734 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#458 Fidget Cube / 环境光驱动的 SDF 折叠玩具
 
 **边界与注意**
 
@@ -417,7 +1108,94 @@ CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/�
 
 **做法拆解**
 
-### 当前代码阅读 三 pass 结构。Common 放 ACES tonemap、Fresnel、天空大面积灯、随机半球采样、矩阵变换和基础 SDF。Cubemap pass 预计算环境光：对每个 cubemap 方向采样 512 个半球方向得到 diffuse，并把 sky(rayDir) 的强度写进 alpha 作为 specular 近似。它还在前几帧后复用旧 cubemap，避免预览黑屏。 Image pass 把玩具拆成 8 个小 cube。cubeTransforms 根据 beat() 生成一组折叠矩阵：先绕 x/z 分几步展开，再折回，最后每四拍旋转。每个 cube 的局部形状在 sdTriBox 和 sdCircleBox 之间按 shapeFactor morph。sceneSDF 遍历 8 个 transform，取最近距离并把 cube index 当材质 id。 渲染先用 AABB 做早退，再 raymarch。命中后根据 cube id 取局部坐标做 box mapping，外侧面和内侧面用不同颜色，并在接近边缘处加浅色 outline。照明完全依赖 cubemap：法线方向取 diffuse，反射方向取 alpha 做 specular，再乘 8 次半球 AO。未命中时显示 procedural sky。 ### 教学拆解建议 - 给手册补“世界点 -> 部件局部空间 -> 最近距离/id -> 局部材质”的流程图。 - 在前端 pass 视图里明确 cubemap pass 对最终光照的作用。 - 后续和机械折叠、SDF 角色、rig-like transform shader …
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::SDF光线步进与几何缓冲
+
+函数 f预积分天空立方体贴图(方向, 上一帧缓存):
+    如果 当前帧编号 > 4: 输出 f采样上一帧立方体贴图(方向)
+    否则:
+        漫反射 = 0
+        [1] 循环 512 次:
+            半球方向 = f生成确定性半球方向(方向, 样本编号)
+            漫反射 += f点积(方向, 半球方向) * f程序天空(半球方向)
+        漫反射 = 漫反射 / 512 * 2
+        镜面标量 = f程序天空(方向)的RGB平均值
+        输出 (漫反射.rgb, 镜面标量)
+
+函数 f生成八部件变换(时间):
+    拍点 = f取模(时间 * 2, 8)
+    初始化上下两组各四个方块变换
+    [2] 依次计算六段卡点曲线并把对应x或z铰链旋转乘到八个部件
+    在拍点3到4及7到8之间给全部部件追加四分之一圈y旋转
+    返回 八个变换矩阵
+
+函数 f查询玩具距离(世界点):
+    最近距离 = 8; 最近编号 = 0
+    循环 八个部件:
+        局部点 = f右乘部件变换(世界点, 部件变换[编号])
+        三角切角距离 = f三角切盒距离(局部点)
+        圆切角距离 = f圆切盒距离(局部点)
+        [3] 当前距离 = f线性混合(三角切角距离, 圆切角距离, 形状因子)
+        如果 当前距离 < 最近距离: 更新最近距离与部件编号
+    返回 (最近距离, 最近编号)
+
+函数 f追踪玩具(射线起点, 射线方向):
+    包围盒区间 = f射线与固定包围盒求交(射线起点, 射线方向)
+    如果 区间为空: 返回 未命中
+    深度 = 包围盒近端; 外层距离标量 = 0.0001
+    [4] 最多循环40次，且 深度 < 8:
+        内层距离记录 = f查询玩具距离(射线起点 + 深度 * 射线方向)
+        深度 += 内层距离记录.距离
+        材质编号 = 内层距离记录.编号
+    返回 (f最小值(深度, 8), 材质编号)
+
+函数 f渲染像素(像素坐标):
+    时间 = f由鼠标或iChannel3噪声时间偏移决定时间(像素坐标)
+    形状因子 = f由拍点计算三角切盒与圆切盒的往返混合()
+    部件变换 = f生成八部件变换(时间)
+    射线 = f生成固定倾斜相机射线(像素坐标)
+    命中 = f追踪玩具(射线.起点, 射线.方向)
+    如果 玩具未命中: 尝试 f解析求交地面平面()
+    如果 命中玩具或地面:
+        [5] 法线与底色 = f由四次距离查询或地面常量求法线并按局部盒映射着色(命中)
+        漫反射 = f采样预积分立方体贴图(法线).rgb
+        镜面 = f采样预积分立方体贴图(f反射(射线方向, 法线)).a
+        遮蔽 = f八次半球距离查询(命中点, 法线)
+        颜色 = f组合底色漫反射菲涅耳镜面和遮蔽(漫反射, 镜面, 遮蔽)
+    否则: 颜色 = f程序天空(射线方向)
+    [6] 输出 fACES映射后平方根校正(颜色)
+```
+
+#### 逻辑梳理
+
+1. Common 提供程序天空、确定性半球采样、矩阵构造、盒与切角盒 SDF；输入资源中 Cube A 自反馈到自身和 Image 的 iChannel0，Image 的 iChannel3 是一张重复噪声纹理，用于给时间加入亚帧抖动。
+2. Cube A 在 iFrame=0..4 每个方向各做 512 个半球样本，RGB 保存天空漫反射积分；alpha 只保存该方向天空 RGB 的均值。第 5 帧以后原样回读自身，不再更新。
+3. Image 用 beat=mod(time*2,8) 驱动六段 snapping，构造八个刚体局部变换；第 3/7 拍附近再整体旋转，shapeFactor 同时让每个部件在三角切角盒与圆切角盒之间往返。
+4. sceneSDF 对八个矩阵逐一把世界点变到部件局部空间，每个部件计算两个 SDF 并混合，返回最近距离及部件编号。固定 AABB 先裁掉不可能命中的射线。
+5. 源码的主 march 名义上检查 sdf >= matchEps，但循环体声明了同名局部 vec2 sdf，外层 float sdf 永远保持 0.0001；实际停止只剩 40 步或深度达到 8。步数耗尽且深度仍小于 8 时仍会当成命中。
+6. 真命中或上述假命中进入材质阶段：四面体差分法线、部件局部 box mapping、内外配色与边缘线，再以 cubemap 的法线 RGB 和反射 alpha 各采一次，并乘 8 次随机半球 AO；未命中玩具时还会解析测试地面。
+
+#### 关键算法
+
+1. 天空漫反射预积分与近似镜面页。 mainCubemap 对每个 rayDir 固定调用 512 次 randomHemisphereDir 和 sky，以 dot(rayDir,dir) 加权，除以 512 后经验性乘 2。RGB 是可按表面法线查询的漫反射辐照近似；alpha 只是 sky(rayDir) 的 RGB 平均，不是粗糙度卷积。前 5 帧重复全量计算，第 5 帧后自反馈冻结，所以动态天空不会自动更新。
+
+2. 卡点曲线与刚体矩阵链。 snapping(a,b,t) 把每段一拍区间压到 0..1，前半用二次加速、后半用平方根减速，在中点连续但速度突变明显。cubeTransforms 依次把六组平移后铰链旋转左乘到八个部件，并在第 4、8 拍整体转 90 度。部件数量和父子分组是展开写死的，TODO 也承认后半折叠存在重复结构。
+
+3. 局部 SDF 与材质编号。 sceneSDF 每次固定处理 8 个部件，每个部件各调用一次 sdTriBox 和 sdCircleBox，即 16 次局部形状距离。最近编号随后用于 getTexCoords 和法线变换，使 box mapping、内外面和边缘线随刚体运动。sdCapsule、sdfMin、minDepth 等定义在当前路径中未被调用。
+
+4. 主追踪的变量遮蔽缺陷。 本例形式上接入 SDF光线步进与几何缓冲：AABB 近端起步，最多 40 次按距离推进，最大深度 8。然而 for 条件读取外层 float sdf，循环体的 vec2 sdf 只在内部作用域，故 sdf>=matchEps 恒真。它没有有效的命中阈值、没有步耗尽后的复核；最坏 40 次场查询即 640 次部件形状 SDF 计算，报告或移植不能把它描述为“命中即停止”。
+
+5. 法线、局部盒映射与环境查询。 玩具法线用四面体差分，固定再调用 4 次 sceneSDF；textureAt 把命中点和法线都右乘同一部件矩阵，再按法线绝对分量混合 xz/zy/xy 三组坐标，但最终没有采 iChannel3，只用坐标和部件奇偶生成颜色及边缘。环境光仅需 texture(iChannel0,norm).rgb 和 texture(iChannel0,reflect(dir,norm)).a 两次 cubemap 读取。
+
+6. 随机半球 AO 与最终色调。 occ 固定 8 次选择半球方向和距离，每次调用 sceneSDF，即再做 128 次局部形状距离；它不沿方向继续步进，而以 l-max(distance,0) 估计近场遮蔽。AO 平方后乘到漫反射与镜面混合结果，最后执行 ACES 近似与 sqrt；地面也共享环境与 AO，但底色固定白色。
+
+#### 难点效果怎样形成
+
+机械感首先来自八个独立刚体而不是形变：每段铰链矩阵只作用于指定部件组，卡点时间曲线让展开动作在半拍处切换速度。其次，三角切角盒与圆切角盒同步 morph，使折叠周期中轮廓也发生阶段性变化。局部材质坐标把内外面、奇偶色和边缘线牢牢绑定到部件。最后，预积分天空提供大面积柔光，反射方向 alpha 给出亮面，8 点 AO 压暗接缝和地面接触区。
+
+关闭 snapping 并改用线性角度后，折叠关系不变但机械卡点感消失；只保留 sdBox 会得到普通八块方盒，动画骨架仍可验证；移除 AO 后部件接缝和落地关系明显变平；用 sky(norm) 替换预积分 RGB 后会变成方向性更强且不再近似半球积分的照明。修复变量遮蔽并在 distance<0.0001 时退出可显著减少近表面查询，同时还应把 40 步耗尽明确判为未命中。
 
 **独特亮点**
 
@@ -431,7 +1209,7 @@ CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/�
 
 **对照阅读**
 
-#734 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#676 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#69 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#869 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例
+#69 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#734 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#676 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#510 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器
 
 **边界与注意**
 
@@ -455,7 +1233,101 @@ CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/�
 
 **做法拆解**
 
-### Pass 与数据流 这个 shader 的重点是把体积数据和光照预计算到 cubemap。它和 Isosurface with SSS 共享“128^3 density/light-penetration page”的骨架，但最后一步不同：本例不先找等值面，而是沿相机 ray 穿过整个体积盒，把每个 sample 的密度和透射光前向合成。 | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:cubemap Cube A<br>1:texture random/noise<br>2:keyboard /presets/tex00.jpg | 0:4dfGRr | | Common | common | common.glsl | - | - | | Cube A | cubemap | cubemap.glsl | 0:cubemap self-feedback/previz cubemap<br>1:texture random/noise | 0:4dX3Rr | 数据流可以按四段读： 1. Common 定义 128^3 体数据地址。体积盒是 [-1,1]^3，BOX_N=128；lmnFromWorldPos() / worldPosFromLMN() 在世界坐标和 voxel 坐标之间转换；vcubeFromLMN(page,lmn) / lmnFromVCube() 把一个 volume page 铺到 cubemap 的两个 face 上。 2. Cube…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::固定步长前到后体积 Alpha 合成
+
+函数 f体素到Cubemap方向(页号, lmn):
+    [1] 把 128 个 x 切片分成两组 64，每组铺为 8×8 张 128² 切片
+    Page 1 使用 cubemap ±X 面，Page 2 使用 ±Y 面，Page 3 使用 ±Z 面
+    返回 对应 cubemap 采样方向
+
+函数 f程序密度(lmn, 时间):
+    把 lmn 转成盒内归一化坐标
+    [2] 两次调用三层纹理场：低频值扭曲主场，盒子 xz 边缘提高幂指数
+    返回 三段 smoothstep 塑形后的密度，最小值为 0.02
+
+函数 fCubeA_Page1(lmn):
+    返回 (f程序密度(iChannel1,lmn,当前时间), 1,1,1)
+
+函数 f读取Page1(lmn):
+    [3] 若 iFrame < 5: 现场调用 fCubeA_Page1
+    否则: 从 iChannel0 自反馈 cubemap 的 Page 1 读取上一帧密度
+
+函数 f光线透射(体素世界点, 朝光方向):
+    求射线与 [-1,1]^3 盒的区间并抖动首样本
+    透射率=1
+    [4] 最多循环 150 次:
+        若走出盒子或透射率<0.05: 结束
+        密度=f读取Page1(当前体素)
+        样本Alpha=clamp(密度×10×0.025,0,1)
+        透射率 *= 1-样本Alpha; 距离 += 0.025
+    返回 透射率
+
+函数 fCubeA主过程(cubemap方向):
+    反解目标页号和 lmn
+    若 Page 1: 写当前程序密度
+    若 Page 2: [5] 写 (f读取Page1(lmn).密度, f光线透射(该体素, LIGHT_POS方向),1,1)
+    若 Page 3: discard
+
+函数 f三线性读取Page2(lmn):
+    从 Cube A Page 2 读取相邻 8 个体素的 (密度,透射光) 并三线性插值
+    S 键按下时把透射光改为 1；始终向 1 混入 2.5%
+    返回 (密度,透射光)
+
+函数 f相机体积合成(相机射线):
+    求射线与体积盒区间并抖动首样本
+    累计RGBA=0
+    [6] 最多循环 150 次:
+        若走出盒子或 累计Alpha>0.99: 结束
+        密度,透射光=f三线性读取Page2(当前点)
+        A键可改白色，D键可把密度固定为0.1
+        样本Alpha=密度×10×0.025
+        前到后合成 预乘(调色×透射光, 样本Alpha)
+        距离 += 0.025
+    F键按下则输出 步数/150，否则归一化末端 alpha 后返回体积色
+
+函数 fImage主过程(像素):
+    [7] 由自动轨道或按下鼠标建立相机，读取 Cube A 与键盘
+    前景=f相机体积合成(); 背景=灰色天空
+    前景按 alpha 覆盖背景，乘暗角并输出不透明像素
+```
+
+#### 逻辑梳理
+
+1. Common 不输出图像，只向 Cube A 与 Image 提供盒求交、体素地址、噪声密度、调色和 alpha 合成函数。
+2. Cube A 的 iChannel0 是自身上一帧、iChannel1 是随机纹理；它在 ±X 面写 Page 1 密度，在 ±Y 面写 Page 2 的密度与朝光透射率，±Z 面丢弃。
+3. 前 5 帧 Page 2 所需的每个密度样本都直接重算 fDensity；第 5 帧后改读上一帧 Page 1，因此动态密度有一帧延迟，但避免光线每步重复噪声生成。
+4. 每个 Page 2 体素最多沿光方向走 150 步，走出盒或剩余光低于 0.05 时停止，结果 .s/.t 分别存密度和 lightAmount。
+5. Image 只从 Cube A Page 2 读体数据；默认开启 SMOOTHING，每个相机样本读取 8 个体素做三线性插值，最多 150 样本即最多 1200 次 cubemap 读取。
+6. 相机积分使用固定 0.025 步长和前到后预乘 alpha，走出盒、alpha 超过 0.99 或预算耗尽时停止；A/S/D/F 键分别隔离颜色、光照、密度和步数。
+7. 最终体积前景覆盖灰色天空并加暗角；Image 的随机纹理 iChannel1 在当前执行路径未使用，键盘 iChannel2 只控制调试。
+
+#### 关键算法
+
+1. Cubemap 分页体素地址。 对应 [1]，vcubeFromLMN() 与 lmnFromVCube() 在 128³ lmn 坐标和 cubemap 方向之间双向映射。每页占两个 1024² face，每面 8×8 个 128² 切片；x 切片 <64 用正面，其他用负面。nearest/clamp 的 Cube A 通道保证地址读取不跨切片，平滑由 Image 自己完成。
+
+2. 程序密度生成。 对应 [2]，fDensity() 每次调用两次 fbm()，每个 fbm 做 3 次噪声纹理读取，共 6 次。其尺度是 0.6→0.18→0.054 的降频递归混合，不是常见升频 octave；第一场 d2 通过三角函数扭曲第二场坐标，盒边 len2Inf(uvw.xz) 再把指数从 4 提到 12。
+
+3. 自反馈初始化协议。 对应 [3]，getPage1() 的分支以 iFrame<5 为准。初始化阶段 Page 2 每个光线样本现场重算当前帧密度；稳定阶段读取上一帧 Page 1。Page 1 本身每帧仍写当前 iTime 密度，Image 则始终消费本帧生成的 Page 2；这不是只初始化一次的静态 volume。
+
+4. 每体素朝光透射预计算。 对应 [4]，cubemap.glsl::march() 输入体素世界点和归一化光向，输出剩余光。固定步长为 0.025，样本 alpha 是 clamp(density×10×step,0,1)，以乘法递推透射率；盒外、透射低于 5% 或 150 次预算是三类停止。
+
+5. Page 2 数据契约。 对应 [5]，doPage2() 把当前体素的密度放 .s、光线透射放 .t；.p/.q 固定为 1。Page 2 后续读取的是 Page 1 数据，因此 Page 1 和 Page 2 不可交换；Page 3 没有消费者且直接 discard。
+
+6. 相机前到后体积合成。 对应 [6]，流程匹配固定步长前到后体积 Alpha 合成：盒求交限制区间，首样本按像素哈希抖动，颜色先乘样本 alpha，再由 blendOnto(front,behind) 使用剩余透明度累积。相机步长与光步长都为 0.025；改 PERFORMANCE_MODE 后分别变为 0.035/0.05，且关闭八角插值。
+
+7. 相机、调试与最终合成。 对应 [7]，未按鼠标时相机方位由时间决定，按下时用鼠标角度；A/S/D/F 都通过 keyboard texture 第 0 行读取。march 末尾把 alpha 相对 QUIT_ALPHA 归一，再将前景覆盖不透明天空，所以最终输出 alpha 恒为 1。
+
+#### 难点效果怎样形成
+
+- 把 3D 数据塞进 cubemap： 两个 face 存满一个 128³ page，Page 1/2 分离密度和光照缓存。把 Page 2 改成直接复制 Page 1 密度后，体积形状仍在，但所有体素 lightAmount 相同，朝光吸收形成的内部阴影消失。
+- 体积自遮挡： 每个 voxel 预先朝 LIGHT_POS 积分剩余光，Image 只做一次查表。按 S 键把光量固定为 1 后密度轮廓不变，暗团和由光路厚度造成的层次明显消失。
+- 体素不显块： Image 对 Page 2 做 8 角三线性插值。启用 PERFORMANCE_MODE 后改为单次 nearest 读取，速度提高，但旋转镜头时 128³ 网格台阶和块状边界更容易显现。
+- 稳定的前后遮挡： 相机 march 用预乘 alpha 与 (1-A) 合成。删掉剩余透明度后烟团会随样本数过曝，远层穿过近层；只把步长增大却不重调 alpha 时消光也会改变。
+- 初始化与反馈： 前 5 帧重算密度保证 Page 2 不依赖尚未可靠的历史页；强制从第 0 帧读取反馈时，首帧 Page 2 可能读到预览 cubemap 或空数据，最终 Image 会暗、空或带错误页内容。
+- 调试闭环： A/S/D/F 分别固定颜色、光量、密度和步数，能区分“页地址错、密度空、光全灭、步进未入盒”。删掉这些分支不改变默认美术结果，但会显著降低多 Pass 管线的可诊断性。
 
 **独特亮点**
 
@@ -469,7 +1341,7 @@ Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿�
 
 **对照阅读**
 
-#869 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例、#510 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#734 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#456 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader
+#510 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#734 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#869 The Chaos Factory / GPU 多 buffer 2D 刚体物理引擎案例、#676 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景
 
 **边界与注意**
 

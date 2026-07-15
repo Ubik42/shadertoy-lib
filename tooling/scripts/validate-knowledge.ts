@@ -176,6 +176,7 @@ function warnCondition(condition: boolean, message: string): void {
 
 function validateRecords(records: KnowledgeRecord[]): Set<string> {
   const seen = new Set<string>();
+  const expectedCodeHeadings = ['整体流程伪代码', '逻辑梳理', '关键算法', '难点效果怎样形成'];
 
   records.forEach((record, index) => {
     const prefix = `${record.id || `record#${index}`}`;
@@ -191,6 +192,14 @@ function validateRecords(records: KnowledgeRecord[]): Set<string> {
     requireCondition(Boolean(record.zh_subtitle), `${prefix}: missing zh_subtitle`);
     requireCondition(Boolean(record.rewritten_summary || record.visual_summary || record.original_description), `${prefix}: missing summary text`);
     requireCondition(Boolean(record.ai_context), `${prefix}: missing ai_context`);
+    const codeHeadings = (record.code_explanation_sections ?? []).map((section) => section.heading);
+    requireCondition(
+      JSON.stringify(codeHeadings) === JSON.stringify(expectedCodeHeadings),
+      `${prefix}: code explanation headings must match the canonical four-section order`,
+    );
+    for (const section of record.code_explanation_sections ?? []) {
+      requireCondition(Boolean(section.content.trim()), `${prefix}: empty code explanation section ${section.heading}`);
+    }
     requireCondition(existsRepo(record.document_path), `${prefix}: document_path missing on disk`);
     requireCondition(existsRepo(record.local_folder), `${prefix}: local_folder missing on disk`);
 

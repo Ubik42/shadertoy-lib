@@ -365,7 +365,7 @@ let sourceCopyStateId = 0;
 let sourceCopyTimer: number | undefined;
 const collapsedLearningStages = new Set<string>();
 const collapsedLearningChapters = new Set<string>();
-const codeTeachingHeadings = ['整体流程伪代码', '逻辑梳理', '关键算法'];
+const codeTeachingHeadings = ['整体流程伪代码', '逻辑梳理', '关键算法', '难点效果怎样形成'];
 const soundPlayer = new ShaderSoundPlayer({
   durationSeconds: 30,
   mediaMapping: mapMedia,
@@ -2048,6 +2048,14 @@ function addCodeTeachingSection(
   parent: HTMLElement,
   record: KnowledgeRecord,
 ): void {
+  const explanations = record.code_explanation_sections ?? [];
+
+  const explanationByHeading = new Map(explanations.map((explanation) => [explanation.heading.trim(), explanation]));
+  const codeExplanations = codeTeachingHeadings
+    .map((heading) => explanationByHeading.get(heading))
+    .filter((explanation): explanation is { heading: string; content: string } => Boolean(explanation));
+  if (codeExplanations.length === 0) return;
+
   const section = document.createElement('section');
   section.className = 'analysis-section code-teaching-section';
 
@@ -2055,17 +2063,6 @@ function addCodeTeachingSection(
   titleElement.textContent = '代码理解';
   section.appendChild(titleElement);
 
-  const explanations = record.code_explanation_sections?.length
-    ? record.code_explanation_sections
-    : record.code_understanding ? [{ heading: '代码理解', content: record.code_understanding }] : [];
-
-  const explanationByHeading = new Map(explanations.map((explanation) => [explanation.heading.trim(), explanation]));
-  const standardExplanations = codeTeachingHeadings
-    .map((heading) => explanationByHeading.get(heading))
-    .filter((explanation): explanation is { heading: string; content: string } => Boolean(explanation));
-  const codeExplanations = standardExplanations.length > 0
-    ? standardExplanations
-    : explanations.filter((explanation) => !/(学习|练习|前置|教学|改写|复用|局限)/.test(explanation.heading));
   for (const explanation of codeExplanations) {
     const block = document.createElement('div');
     block.className = 'code-explanation-block';

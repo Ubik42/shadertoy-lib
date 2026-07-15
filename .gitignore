@@ -5,6 +5,8 @@ dist/
 .chrome-profile/
 assets/love-top-1000/
 artifacts/scratch-shaders/
+artifacts/distribution/shadertoy-learning-kit-v2/
+artifacts/distribution/shadertoy-learning-kit-v2.zip
 data/*
 !data/README.md
 

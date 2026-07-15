@@ -27,6 +27,10 @@ interface KnowledgeRecord {
   rights_flags?: string[];
   visual_summary: string;
   code_understanding: string;
+  code_explanation_sections?: Array<{
+    heading: string;
+    content: string;
+  }>;
   rewritten_summary: string;
   reusable_tips: string[];
   limitations: string[];
@@ -289,6 +293,7 @@ function buildCaseChunk(record: KnowledgeRecord, learning?: LearningRecord): AiL
       learning?.key_takeaways,
       record.rewritten_summary,
       record.visual_summary,
+      record.code_explanation_sections?.map((section) => `${section.heading} ${section.content}`),
       record.code_understanding,
       record.reusable_tips,
       record.limitations,
@@ -324,6 +329,10 @@ function buildCaseChunk(record: KnowledgeRecord, learning?: LearningRecord): AiL
       implementation: {
         summary: truncate(record.rewritten_summary || record.visual_summary, 800),
         code_understanding: truncate(record.code_understanding, 1000),
+        code_explanation_sections: (record.code_explanation_sections ?? []).map((section) => ({
+          heading: section.heading,
+          content: truncate(section.content, section.heading === '整体流程伪代码' ? 2400 : 3200),
+        })),
         reusable_tips: trimItems(record.reusable_tips, 8, 260),
         limitations: trimItems(record.limitations, 8, 260),
         pass_types: record.pass_types ?? {},

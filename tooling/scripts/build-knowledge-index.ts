@@ -49,7 +49,7 @@ interface CodeExplanationSection {
   content: string;
 }
 
-const codeTeachingHeadings = ['整体流程伪代码', '逻辑梳理', '关键算法'];
+const codeTeachingHeadings = ['整体流程伪代码', '逻辑梳理', '关键算法', '难点效果怎样形成'];
 
 type PreviewCapabilityStatus =
   | 'complete'
@@ -423,6 +423,18 @@ function cleanText(value: string): string {
     .trim();
 }
 
+function cleanTeachingText(value: string): string {
+  return value
+    .replace(/\r/g, '')
+    .replace(/^```[^\n]*$/gm, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 function cleanPseudocode(value: string): string {
   return value
     .replace(/\r/g, '')
@@ -505,7 +517,7 @@ function parseSubsections(markdown: string, parentHeading: string): CodeExplanat
       heading: section.heading,
       content: section.heading === '整体流程伪代码'
         ? cleanPseudocode(section.lines.join('\n'))
-        : cleanText(section.lines.join('\n')),
+        : cleanTeachingText(section.lines.join('\n')),
     }))
     .filter((section) => section.content.length > 0);
 }
@@ -1375,6 +1387,7 @@ function renderAiContextPack(records: KnowledgeRecord[], topics: TopicRecord[]):
     '- `source_files`：`local_folder` 下的本地 GLSL 文件。',
     '- `topics`：宽泛检索主题，只能用来召回候选，不能替代人工学习分类。',
     '- `preview_capability`, `preview_capability_label`, `preview_capability_notes`：当前本地预览支持状态。',
+    '- `code_explanation_sections`：按固定顺序保存“整体流程伪代码、逻辑梳理、关键算法、难点效果怎样形成”，是代码教学和 AI 取证的权威结构。',
     '- `rewritten_summary`, `visual_summary`, `code_understanding`, `reusable_tips`, `limitations`, `second_pass_review`, `quality_audit`：整理后的分析段落。',
     '- `rights_flags`：从深读状态提取的本地复用和署名风险标记。',
     '',

@@ -27,10 +27,16 @@ interface KnowledgeRecord {
   second_pass_review?: string;
   visual_summary: string;
   code_understanding: string;
+  code_explanation_sections?: Array<{
+    heading: string;
+    content: string;
+  }>;
   rewritten_summary: string;
   reusable_tips: string[];
   limitations: string[];
 }
+
+const codeTeachingHeadings = ['整体流程伪代码', '逻辑梳理', '关键算法', '难点效果怎样形成'];
 
 interface TaxonomyChapter {
   id: string;
@@ -1847,7 +1853,7 @@ function renderManualRecord(
     '',
     '**做法拆解**',
     '',
-    implementationForManual(record, source),
+    teachingBreakdownForManual(record, source),
     '',
     '**独特亮点**',
     '',
@@ -2351,6 +2357,24 @@ function implementationForManual(record: LearningRecord, source: KnowledgeRecord
   const base = firstNonEmpty(source?.code_understanding, source?.rewritten_summary, record.evidence.summary_excerpt);
   if (!source || isReviewedKnowledgeRecord(source)) return compact(base, 720);
   return compact(`${base} ${draftReviewFocus(record, source)}`, 820);
+}
+
+function teachingBreakdownForManual(record: LearningRecord, source: KnowledgeRecord | undefined): string {
+  const byHeading = new Map(
+    (source?.code_explanation_sections ?? []).map((section) => [section.heading.trim(), section.content.trim()]),
+  );
+  const sections = codeTeachingHeadings
+    .map((heading) => ({ heading, content: byHeading.get(heading) ?? '' }))
+    .filter((section) => section.content.length > 0);
+
+  if (sections.length === 0) return implementationForManual(record, source);
+
+  return sections.map((section) => {
+    const content = section.heading === '整体流程伪代码'
+      ? `\`\`\`text\n${section.content}\n\`\`\``
+      : section.content;
+    return `#### ${section.heading}\n\n${content}`;
+  }).join('\n\n');
 }
 
 function draftReviewFocus(record: LearningRecord, source: KnowledgeRecord | undefined): string {

@@ -44,6 +44,7 @@
     "learning:build": "npm run learning:mechanisms && npm run learning:path && npm run learning:curriculum",
     "learning:tree": "tsx run-tool.mjs scripts/build-learning-tree.ts",
     "learning:all": "npm run learning:build && npm run learning:tree",
+    "distribution:build": "tsx run-tool.mjs scripts/build-distribution.ts",
     "render:samples": "tsx run-tool.mjs scripts/render-samples.ts",
     "preview:render-samples": "npm run render:samples --",
     "scrape": "npm run ingest:scrape --",

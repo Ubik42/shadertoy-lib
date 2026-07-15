@@ -21,6 +21,7 @@
 - `source_files`：`local_folder` 下的本地 GLSL 文件。
 - `topics`：宽泛检索主题，只能用来召回候选，不能替代人工学习分类。
 - `preview_capability`, `preview_capability_label`, `preview_capability_notes`：当前本地预览支持状态。
+- `code_explanation_sections`：按固定顺序保存“整体流程伪代码、逻辑梳理、关键算法、难点效果怎样形成”，是代码教学和 AI 取证的权威结构。
 - `rewritten_summary`, `visual_summary`, `code_understanding`, `reusable_tips`, `limitations`, `second_pass_review`, `quality_audit`：整理后的分析段落。
 - `rights_flags`：从深读状态提取的本地复用和署名风险标记。
 
@@ -50,23 +51,23 @@ npm run knowledge:chunk-query -- --q="oilArt 黑屏" --type=risk --context
 
 ## 检索主题（非分类）
 
-- `shader-fundamentals` (809): Shader 基础与坐标系统
-- `raymarching-sdf` (824): 光线步进 / 距离场 SDF
-- `procedural-noise` (624): 程序噪声 / fBM
-- `fractal-folding` (362): 分形 / 空间折叠
-- `volumetric-clouds` (501): 体积渲染 / 云 / 大气
-- `water-terrain-nature` (368): 水体 / 地形 / 自然
-- `lighting-materials` (834): 光照 / 材质
-- `path-tracing` (86): 路径追踪 / 光线追踪
-- `postprocessing` (587): 后处理 / 图像滤镜
-- `multi-pass-feedback` (479): 多 Pass / 反馈
-- `simulation-fluid` (350): 模拟 / 流体状态
-- `patterns-geometry` (567): 图案 / 几何 / 平铺
-- `space-energy` (501): 太空 / 火焰 / 能量
-- `audio-sound` (92): 音频 / 声音
-- `interaction-game-ui` (612): 交互 / 游戏 / UI
-- `texture-media` (512): 纹理 / 媒体采样
-- `optimization-code-golf` (244): 优化 / 短代码
-- `visual-composition` (852): 视觉构图 / 风格
+- `shader-fundamentals` (929): Shader 基础与坐标系统
+- `raymarching-sdf` (803): 光线步进 / 距离场 SDF
+- `procedural-noise` (579): 程序噪声 / fBM
+- `fractal-folding` (258): 分形 / 空间折叠
+- `volumetric-clouds` (455): 体积渲染 / 云 / 大气
+- `water-terrain-nature` (287): 水体 / 地形 / 自然
+- `lighting-materials` (821): 光照 / 材质
+- `path-tracing` (71): 路径追踪 / 光线追踪
+- `postprocessing` (575): 后处理 / 图像滤镜
+- `multi-pass-feedback` (553): 多 Pass / 反馈
+- `simulation-fluid` (254): 模拟 / 流体状态
+- `patterns-geometry` (523): 图案 / 几何 / 平铺
+- `space-energy` (376): 太空 / 火焰 / 能量
+- `audio-sound` (83): 音频 / 声音
+- `interaction-game-ui` (438): 交互 / 游戏 / UI
+- `texture-media` (590): 纹理 / 媒体采样
+- `optimization-code-golf` (206): 优化 / 短代码
+- `visual-composition` (769): 视觉构图 / 风格
 
 已索引 shader 数量：1000

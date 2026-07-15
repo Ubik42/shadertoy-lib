@@ -32,13 +32,13 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #75 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程 | 已深读，已有二次复查记录（reviewed_visual_and_code_raymarching_courseware_cc_by_nc_sa） | 一个完全用 Shadertoy 实现的 raymarching 交互教程。它用 buffer 保存幻灯片状态和相机，用多个 scene mode 分阶段展示 SDF、ray、march step、交点、法线和光照，再用字体 pass 叠加… | [doc](../../../01-深读源文档/逐篇分析/4dSfRc-_SH17C_Raymarching_tutorial.md) |
-| #344 SDF Texture Font / 高价值的 SDF 字体参考 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_texture_font_cc0） | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学… | [doc](../../../01-深读源文档/逐篇分析/llcXRl-SDF_Texture_Font.md) |
+| #344 SDF Texture Font / 高价值的 SDF 字体参考 | 已深读，可直接学习（reviewed_visual_and_code_sdf_texture_font_cc0） | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学… | [doc](../../../01-深读源文档/逐篇分析/llcXRl-SDF_Texture_Font.md) |
 | #386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We... | 已深读，已有二次复查记录（reviewed_visual_and_code_quake_shader_engine_deep） | 一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它用多 buffer 模拟小型游戏引擎：Common 提供资源表和状态编码，Buffer A 管理程序纹理、mipmap、输入、碰撞和玩家状态… | [doc](../../../01-深读源文档/逐篇分析/lsKfWd-Quake_Introduction.md) |
 | #913 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | 已深读，已有二次复查记录（reviewed_visual_and_code_c64_basic_keyboard） | 一个在 Shadertoy buffer 中实现的简化 Commodore 64 BASIC。Buffer A 同时保存字符屏幕、光标、程序行、解析状态和键盘输入；Image pass 用内置 8x8 字模和 C64 调色板渲染蓝底终端。 | [doc](../../../01-深读源文档/逐篇分析/Xs3XW4-Commodore_64.md) |
 | #370 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板 | 已深读，已有二次复查记录（reviewed_visual_and_code_input_debug_hud） | 一个 Shadertoy 调试与工具面板。它用字体纹理打印分辨率、鼠标、时间、日期、音频、键盘和通道尺寸，并附带抗锯齿线段、圆形、颜色和纹理访问示例，适合作为 shader 输入变量和小型 UI 绘制的参考。 | [doc](../../../01-深读源文档/逐篇分析/llySRh-iResolution_iMouse_iDate_etc.md) |
 | #613 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_bitpacked_font_8x12_deep） | 一个无纹理 8x12 位图字体 shader。它把每个 8x12 字符的 96 个像素位拆成四个 24-bit 整数，存入 vec4 常量；渲染时通过 extract_bit 从对应 chunk 取出字符像素，再用 char、print_… | [doc](../../../01-深读源文档/逐篇分析/Mt2GWD-96-bit_8x12_Font.md) |
-| #252 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架 | 已深读，建议二次审计（reviewed_visual_and_code_macro_text_framework_deep） | 一个面向 shader 调试和 UI 的宏式文本框架。它把 ASCII 字符图集采样封装成 _A _b _0 _EXC 等宏，再用 makeStr 生成可调用的字符串函数；动态数字、动态字符和小数打印通过参数化宏进入字符串定义。Image… | [doc](../../../01-深读源文档/逐篇分析/dsGXDt-Easy_Text_in_Shaders.md) |
-| #418 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果 | 已深读，建议二次审计（reviewed_visual_and_code_matrix_video_overlay） | Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用哈希生成伪字符块，按列滚动两层雨幕，再用输入视频亮度调制数字雨强度，让人物剪影隐藏在代码雨后。适合作为“Matrix 数字雨”“视频亮度遮罩”“程序字符方块”的… | [doc](../../../01-深读源文档/逐篇分析/lsXSDn-Matrix_Rain_Shader.md) |
+| #252 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架 | 已深读，可直接学习（reviewed_visual_and_code_macro_text_framework_deep） | 一个面向 shader 调试和 UI 的宏式文本框架。它把 ASCII 字符图集采样封装成 _A _b _0 _EXC 等宏，再用 makeStr 生成可调用的字符串函数；动态数字、动态字符和小数打印通过参数化宏进入字符串定义。Image… | [doc](../../../01-深读源文档/逐篇分析/dsGXDt-Easy_Text_in_Shaders.md) |
+| #418 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果 | 已深读，可直接学习（reviewed_visual_and_code_matrix_video_overlay） | Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用哈希生成伪字符块，按列滚动两层雨幕，再用输入视频亮度调制数字雨强度，让人物剪影隐藏在代码雨后。适合作为“Matrix 数字雨”“视频亮度遮罩”“程序字符方块”的… | [doc](../../../01-深读源文档/逐篇分析/lsXSDn-Matrix_Rain_Shader.md) |
 
 ### 横向比较顺序
 
@@ -52,12 +52,7 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #344 SDF Texture Font / 高价值的 SDF 字体参考 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_texture_font_cc0） | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学… | [doc](../../../01-深读源文档/逐篇分析/llcXRl-SDF_Texture_Font.md) |
-| #418 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果 | 已深读，建议二次审计（reviewed_visual_and_code_matrix_video_overlay） | Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用哈希生成伪字符块，按列滚动两层雨幕，再用输入视频亮度调制数字雨强度，让人物剪影隐藏在代码雨后。适合作为“Matrix 数字雨”“视频亮度遮罩”“程序字符方块”的… | [doc](../../../01-深读源文档/逐篇分析/lsXSDn-Matrix_Rain_Shader.md) |
-| #252 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架 | 已深读，建议二次审计（reviewed_visual_and_code_macro_text_framework_deep） | 一个面向 shader 调试和 UI 的宏式文本框架。它把 ASCII 字符图集采样封装成 _A _b _0 _EXC 等宏，再用 makeStr 生成可调用的字符串函数；动态数字、动态字符和小数打印通过参数化宏进入字符串定义。Image… | [doc](../../../01-深读源文档/逐篇分析/dsGXDt-Easy_Text_in_Shaders.md) |
-| #973 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader | 已深读，建议二次审计（reviewed_visual_and_code_encoded_sprite_text_sdf_deep） | 一个面向大块文本的编码式 SDF 字体渲染 shader。它把段落文本离线编码成 uint 表，每个整数存 4 个 ASCII 字符；运行时根据当前片元所属字符 cell 取出字符编号，再从 16x16 SDF 字体图集中采样一次距离值，… | [doc](../../../01-深读源文档/逐篇分析/XtfyRS-_Sprite_Sheet_Text_Rendering.md) |
-| #432 font morph / SDF 字体 morph 小品 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_font_morph_deep） | 一个 SDF 字体 morph 小品。它从 16x16 ASCII 字体图集中采样当前字符和下一个字符，对字体纹理返回值做线性插值，再用距离场阈值生成字形 mask，从而让字符随时间在 ASCII 表中连续变形。附加的 pInt 和手写字… | [doc](../../../01-深读源文档/逐篇分析/ltcXzs-font_morph.md) |
-| #223 Decodering / 透视字体图集数据墙 shader | 已深读，建议二次审计（reviewed_visual_and_code_perspective_font_atlas_code_wall_deep） | 一个透视字体图集数据墙 shader。它把屏幕投影到倾斜平面，按 16x16 网格划分字符格；每个格子用 hash 选择字体图集中的字符，每列有独立的跳动式滚动速度；少量格子根据随机值变成高饱和色块，其余格子保持白色字符。textureL… | [doc](../../../01-深读源文档/逐篇分析/cdKBWG-Decodering.md) |
+| #302 Digital Rain / 最小 Matrix 数字雨 shader | 已深读，建议二次审计（reviewed_visual_and_code_matrix_font_atlas_rain_deep） | 一个最小 Matrix 数字雨 shader。它用 16 像素网格采样字体图集，每个字符格从噪声纹理中选择随机字形；同时按列计算独立速度、相位和纵向亮度衰减。字体遮罩与绿色雨列亮度相乘，形成黑底上不断下落的字符雨。 在学习地图里，它是“文… | [doc](../../../01-深读源文档/逐篇分析/ldccW4-Digital_Rain.md) |
 
 本章学习目标：理解字形编码、字符寻址、覆盖率和低分辨率逻辑画布。
 
@@ -67,7 +62,7 @@
 - 难度范围：1-5
 - 角色结构：教程 8，案例 7，参考 5，核心 2，封顶 1
 - 预览能力：完整可预览 19，视觉可预览 4
-- 整理质量：初次深读 23，二次复查 16，二次审计候选 23
+- 整理质量：初次深读 23，二次复查 16，二次审计候选 11
 
 高频辅助技术：
 
@@ -96,12 +91,12 @@
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #302 Digital Rain / 最小 Matrix 数字雨 shader | 1 | 案例 | 数字雨可以拆成“字体遮罩”和“列亮度函数”。；用噪声纹理选择字体 tile，比手写字符生成更短。；每列独立速度和相位能快速避免同步感。；反比亮度衰减能做出亮头和尾巴。；先锁定 x… |
-| #432 font morph / SDF 字体 morph 小品 | 1 | 案例 | SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变感的过渡。；textureGrad 适合图集采样和自定义坐标变换，能保留更可靠的纹理导数。；先混… |
+| #302 Digital Rain / 最小 Matrix 数字雨 shader | 1 | 案例 | 固定字符格可把局部字形采样与按 block 选择字符彻底分离。；同列共享解析速度和相位即可构造无状态数字雨。；字形寻址、位图数据与 Shader 排版：理解字形编码、字符寻址、覆… |
+| #432 font morph / SDF 字体 morph 小品 | 1 | 案例 | 字体 atlas 的距离通道可先插值再阈值，形成轻量字形 morph。；同一 atlas 采样函数可服务主字形、数字和固定标题。；字形寻址、位图数据与 Shader 排版：理解字… |
 | #400 Ascii Art / 经典 bitmap-to-ASCII shader | 2 | 教程 | 小字号字符可以用整数 bitmask 表示，比纹理字体更轻。；对源图先按字符块采样，可以让每个字符区域稳定对应一个灰度级。；鼠标切换彩色/黑白模式，是调试 ASCII 转换效果的… |
 | #973 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader | 1 | 教程 | 固定大段文本适合离线编码，避免在 shader 里维护冗长字符宏。；每个 uint 打包 4 个 ASCII 字符，是 shader 端文本存储的实用折中。；SDF 字体图集只需… |
-| #346 A quine / 在黑底左上角显示一大块细小灰白文字 | 3 | 案例 | 小字体可把每个字符压缩成 bitfield，片元着色时按局部像素坐标取 bit。；Quine 类 shader 的难点不在视觉，而在源码文本、编码表和绘制逻辑互相一致。；固定字符… |
-| #650 The Typist / 紧凑的字符散景 shader | 3 | 案例 | 字体纹理可以当作符号 atlas，通过随机偏移选择字符格。；多次旋转偏移采样能在单 pass 中模拟 bokeh/景深模糊。；RGB 通道微偏移和 LCD 正弦条纹能快速营造屏幕… |
+| #346 A quine / 在黑底左上角显示一大块细小灰白文字 | 3 | 案例 | 5x6 单色字形可压入一个32位整数，5个字符码可再压入一个32位数据字。；固定格式数据段可以直接从其自身位模式展开为十六进制源码文本。；字形寻址、位图数据与 Shader 排版… |
+| #650 The Typist / 紧凑的字符散景 shader | 3 | 案例 | 旋转方向序列加递增半径可在单 pass 内形成结构化散景采样。；字体 atlas 的三点错位、LCD 条纹和非线性累积可组合成屏幕近摄质感。；字形寻址、位图数据与 Shader … |
 
 ### SDF 表面查询与光线步进（3）
 
@@ -141,7 +136,71 @@
 
 **做法拆解**
 
-### 当前代码阅读 多 pass 结构很像小型课件引擎。Buffer A 保存 slide 状态、相机、当前页和用户交互；createSlideData 定义每张幻灯片的标题、正文、代码范围、相机和场景模式。Buffer B 渲染三维场景和教程示意：map_0 到 map_6 逐步加入 ray origin、screen、intersection、march steps、normal 等教学元素，softshadow、calcAO、render 组成最终示例。 Buffer D 用字体纹理手写 drawStr 渲染标题、正文和代码，Image pass 将上一页、当前三维图和字体层按 slide fade 混合。 ### 学习拆解与改写 主学习章节：基础语言：坐标、形状、随机与读代码 / 读 ShaderToy 工程、拆函数与调试。辅助关联：SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积。难度 3，定位：教程样本。 学习说明： 一个完全用 Shadertoy 实现的 raymarching 交互教程。它用 buffer 保存幻灯片状态和相机，用多个 scene mode 分阶段展示 SDF、ray、march step、交点、法线和光照，再用字体 pass 叠加说明文字和代码片段。 学习要点： - 这篇本身是一个 Shadertoy 课件引擎：Buffer A 管 slide 状态，Buffer B 渲染教学场景，Buffer D 画标题、正文和代码片段。 - createSlideData 把标题、正文、代码…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::反馈状态生命周期
+引用 公共逻辑::SDF光线步进与几何缓冲
+函数 f状态缓冲区A(像素坐标, 上一帧状态, 键盘, 字体图集):
+    如果 首帧 或 字体图集未就绪: 初始化 页码、可见帧数、相机、目标点
+    如果 像素坐标位于 2×6 状态区:
+        [1] 页码, 可见帧数, 场景模式, 距离模式 = f更新幻灯片状态(上一帧状态, 键盘)
+        页面数据 = f查询25页清单(页码)
+        相机, 目标点 = f渐近插值(上一帧相机, 页面数据.相机, 0.055)
+        鼠标交点 = f解析球体或平面交点(相机, 目标点, 鼠标坐标)
+        写出 状态寄存器、文字触发器、相机、目标点、鼠标交点
+    否则: 写出 0
+函数 f场景缓冲区B(像素坐标, 当前帧状态):
+    中心坐标 = (像素坐标 - 0.5 * 分辨率) / 分辨率.y
+    如果 场景模式 == -1: 输出 f最小教程场景(中心坐标, 最多96步)
+    否则:
+        [2] f选择场景距离 = f按模式选择(f场景0 ... f场景6)
+        如果 场景模式 == 5: 生成固定7个步进点, 可见步数 = f限制(可见帧数 / 40 - 1, 0, 6)
+        [3] 命中数据 = f光线步进命中(相机, 射线, f选择场景距离, 64步, 0.00005*行进距离, 20)
+        如果 命中: 计算法线、两路软阴影、5点环境遮蔽、材质与距离场示意
+        输出 线性色彩
+函数 f转场缓冲区C(像素坐标, 当前帧状态, 当前场景, 上一帧转场):
+    [4] 如果 首帧: 输出黑色
+    否则如果 可见帧数 > 60: 输出当前场景
+    否则: 输出上一帧转场
+函数 f文字缓冲区D(像素坐标, 当前帧状态, 上一帧文字, 字体图集):
+    [5] 如果页面刚切换则清空文字, 否则继承上一帧文字
+    按标题、正文、代码触发器解包字符, 从16×16字体图集采样并覆盖
+函数 f图像输出(像素坐标, 状态, 当前场景, 转场缓存, 文字层):
+    [6] 场景颜色 = f线性插值(转场缓存, 当前场景, f限制(可见帧数 / 60, 0, 1))
+    输出颜色 = f线性插值(0.75 * 场景颜色, 文字层, 文字层.a)
+```
+
+#### 逻辑梳理
+
+1. Buffer A 把自身上一帧当作少量状态寄存器，只在左下 2×6 个 texel 中维护页码、页内时间、场景模式、相机和鼠标交点；键盘 Space/Right/D 前进，Left/W 后退。
+2. getSlideData() 把 25 张 slide 的标题、正文、代码段、相机和模式绑定起来，因此翻页不是换纹理，而是切换同一套渲染器的参数和可视层。
+3. Buffer B 读取本帧 Buffer A。map_0 到 map_6 逐层加入真实场景、射线起点、投影屏、交点、7 个步进点和法线，让同一算法按课程节奏被拆开显示。
+4. 当前模式的三维场景最多执行 64 轮 sphere tracing；命中后才做法线、阴影、AO 和材质。模式 -1 则运行单独的最小教程版本，最多 96 步。
+5. Buffer C 保存场景切页前的画面：过渡前 60 帧持续输出自身上一帧，过渡完成后才接收 Buffer B，形成可供 Image 混合的旧页底图。
+6. Buffer D 同样反馈自身上一帧，按延迟触发器逐段加入标题、正文和代码，并从字体 atlas 取得字形 alpha。
+7. Image 最后按页内时间混合 Buffer C 与 Buffer B，再以字体 alpha 盖上 Buffer D，所以读者看到的是“旧页淡出、三维示意变化、文字分段出现”的完整课件。
+
+#### 关键算法
+
+1. 少量 texel 充当课件状态机。 Buffer A 的 iChannel0 是自身上一帧；(0,0) 保存 (SLIDE, SLIDE_STEPS_VISIBLE, sceneMode, distMode)，(0,3) 到 (0,5) 保存相机、目标点和鼠标交点。其生命周期属于反馈状态生命周期，但本例只更新 2×6 状态区而把其余像素清零。翻页后 SLIDE_STEPS_VISIBLE=0，相机在超过 45 帧后以 mix(old,target,0.055) 逐帧靠近新机位；分辨率变化也会重置页内时间。
+
+2. 同一场景按教学概念改写距离函数。 map_0 是地面加三个球；map_1 加射线起点；map_2 再加投影屏；map_3 加鼠标交点与射线；map_4 只保留一个讲解球；map_5 加步进路径；map_6 加命中法线。每个函数返回 (距离, 材质编号)，用 opU 取较小距离。它们不是七套独立渲染器，而是七个教学阶段对同一世界空间 SDF 的增量描述。
+
+3. 可变阈值的 sphere tracing。 castRay() 对当前 SCENE_MODE 选择的 map_n 最多查询 64 次，更新式为 t += res.x，命中条件为 res.x < 0.00005*t，越过 tmax=20 也停止。它接入了SDF光线步进与几何缓冲的共同骨架，本例差异是阈值随距离增大，返回值还携带材质号。一次命中着色另外最多调用 4 次场景距离估计法线、两组各 16 步软阴影和 5 点 AO；模式 5 的每次 map_5 还固定检查 7 个教学步进球，因此“显示算法过程”本身显著增加了距离函数成本。
+
+4. Buffer C 保存的是切页前场景，不是普通后处理历史。 SLIDE_STEPS_VISIBLE<=60 时它从自己的 iChannel2 读取上一帧，保持旧页；大于 60 后才复制本帧 Buffer B。Image 同时读取当前 B 和缓存 C，以 visible/60 混合。这样页码切换造成 B 立即改变时，C 仍提供稳定旧画面，过渡不会反向污染场景模拟。
+
+5. Buffer D 用反馈累积“已经出现的文字”。 页面刚切换时 text1.x==1 清空，否则从自身上一帧 iChannel1 继承。Buffer A 分别在标题、正文、代码延迟到达时写触发编号，D 再把硬编码 uint 字符串映射到 16×16 字体图集。每个片元最终至多采样一个字形，但大量分支负责选择当前文本片段；这也是课件内容与排版高度耦合的来源。
+
+6. 最终合成把两个时间系统叠在一起。 Image 先用 60 帧权重混合旧场景与新场景，再执行 mix(scene*0.75, font, font.a)。乘 0.75 专门给白色/彩色文字留亮度对比；字体 alpha 同时决定遮盖强度。去掉第一层混合只会失去换页淡变，去掉第二层则三维课程演示仍运行，但标题、正文和代码全部不可见。
+
+#### 难点效果怎样形成
+
+- 课件感来自“Buffer A 的数据驱动页表 + Buffer B 的概念分层场景 + C/D 两条反馈历史 + Image 合成”，并非单个 raymarch 画面。删掉 Buffer A 的 25 页清单后，B 仍能渲染默认球体，但相机、文字和概念层不再随课程推进。
+- 步进教学页把 initIntersections() 得到的 7 个位置重新做成小球和胶囊线段，SLIDE_STEPS_VISIBLE/40 决定逐个显露。删掉 map_5 中这 7 个球，真实三个球和地板仍保留，读者却看不到 t += distance 的离散推进过程。
+- 光照层由四面体法线、两路软阴影、5 点 AO、漫反射、背光、天光、高光和 Fresnel 共同组成。关闭 AO 只会让接触区变平；把 castRay 换成固定步长则会改变命中成本与漏交行为，已经不是同一种 sphere tracing 教程。
+- Buffer C 与 Buffer D 都有反馈，但语义不同：C 冻结旧场景供转场，D 累积已经触发的文字。把任一条反馈误接到当前帧都会分别造成旧页无法保留，或文字每帧只闪现触发片段。
 
 **独特亮点**
 
@@ -155,7 +214,7 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 
 **对照阅读**
 
-#400 Ascii Art / 经典 bitmap-to-ASCII shader、#913 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#135 TextCandy / 文字特效 shader、#949 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...
+#913 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#400 Ascii Art / 经典 bitmap-to-ASCII shader、#386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#859 vt220 coding at night edition / 复古 VT220 夜间编码 shader
 
 **边界与注意**
 
@@ -169,7 +228,7 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 - 深读：[doc](../../../01-深读源文档/逐篇分析/llcXRl-SDF_Texture_Font.md)
 - 学习位置：01 片元语言与二维构造 / 字形寻址、位图数据与 Shader 排版
 - 难度与角色：3 / 教程，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sdf_texture_font_cc0）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_texture_font_cc0）
 - 技术标签：Cubemap、视频、体纹理与外部数据解码
 - Pass/Input：pass image 1；input cubemap 1，texture 1；预览 完整可预览
 
@@ -179,7 +238,69 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 
 **做法拆解**
 
-### 当前代码阅读 这是单 Image pass。iChannel0 是字体纹理，iChannel1 是 cubemap 反射环境。源码注释明确说明字体纹理通道含义：R 是普通抗锯齿字体，G/B 是距离场梯度，A 是 distance field。 核心路径是 SampleFontTex()、DistanceToObject() 和 RayTrace()。SampleFontTex() 把局部字符格坐标映射到 16x16 字体 atlas，并特殊替换中间一行字符来拼出 TexFont。DistanceToObject() 读取 alpha 距离场，并与一个厚度 box 做 matmax 交集，形成可 raymarch 的挤出文字。RayTrace() 建立绕场景缓慢摆动的相机，最多 march 160 步；命中后用 SDF 差分法估 normal，但在字体边缘会改用纹理 G/B 梯度来获得更平滑的侧面法线。 材质很直接：普通字体是偏蓝灰色，中间 TexFont 字样是黄色；反射来自 cubemap，最后 sqrt() 做近似 gamma。作者还在注释里说明，因为每个字符格之间的距离场不连续，斜视角下边缘可能有瑕疵，要彻底修复需要在字符边界暂停 raymarch。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b90…
+#### 整体流程伪代码
+
+```text
+函数 f采样字体距离图集(局部字符坐标):
+    字符格 = f取整(局部字符坐标 + 0.5)
+    如果 字符格位于中央行负3到正3:
+        字符格 = f改写为拼出TexFont的七个图集地址()
+    图集坐标 = f把字符格与格内小数映射到16乘16图集()
+    [1] 返回 f以强负LOD偏置采样RGBA字体纹理(图集坐标)
+
+函数 f场景距离(世界点):
+    字体距离 = f采样字体距离图集(世界点.xy).alpha - 0.5 + 1/256
+    厚度裁剪距离 = f盒SDF(世界点, 半径=(5.5,3.5,0.25))
+    [2] 返回 f取两距离较大者并携带来源材质(字体距离, 厚度裁剪距离)
+
+函数 f渲染字体像素(像素, 字体图集, 环境立方体, 时间):
+    相机 = f在半径6.25上按sin(0.5*时间)摆动并看向原点()
+    射线 = f由屏幕坐标与四面三维相机基建立()
+    行进距离 = 0.05
+    [3] 最多循环160次:
+        采样点 = 相机位置 + 行进距离 * 射线方向
+        距离材质 = f场景距离(采样点)
+        行进距离 += 距离材质.距离
+        如果 行进距离大于16 或 距离绝对值小于1/16384: 结束循环
+    如果 行进距离不大于16:
+        [4] 法线 = f用场景距离六次中心差分(采样点)
+        如果 材质来自字体边缘:
+            法线 = f用字体图集GB梯度替换xy并加微小z()
+        颜色 = f按普通字符或中央TexFont选择蓝灰或黄色()
+        颜色 = f乘天光并叠加一次立方体反射(颜色, 法线, 射线)
+    否则:
+        颜色 = f采样一次立方体背景(射线)
+    [5] 图集预览 = f采样字体纹理R通道(像素/分辨率)
+    颜色 = f按钳制(0.9-0.3*时间)混合图集预览(颜色, 图集预览)
+    返回 (f平方根伽马(颜色), 1)
+```
+
+#### 逻辑梳理
+
+1. 唯一的 Image pass 使用 iChannel0 的 16×16 字体 atlas 和 iChannel1 cubemap。字体资源的 R 是抗锯齿 coverage，G/B 是距离场 x/y 梯度，A 是低精度 distance field。
+2. SampleFontTex() 先把世界 xy 解释为字符格和格内坐标；中央 y=0、x=-3..3 的七格被重映射到 T/e/x/F/o/n/t，其他格直接对应 Latin-1 图集位置。
+3. DistanceToObject() 把 alpha 减 0.5 得到二维字形距离，再与半尺寸 (5.5,3.5,0.25) 的 box 取最大值，相当于字形柱与厚盒求交，既裁出字墙范围也给它 z 厚度。
+4. 相机在 xz 平面小幅摆动，每像素最多 160 次 sphere tracing；行进超过 16 或当前距离绝对值小于 1/16384 时停止，命中后再恢复表面法线和材质。
+5. 普通中心差分法线用于正背面和盒边；当较大距离来自字体场时，代码改用 atlas 的 G/B 梯度，让低精度 alpha 距离场的字形侧边高光更平滑。
+6. 命中材质用蓝灰或中央黄色，天光按法线 y 调制，再叠 cubemap 反射；开头约 3 秒把 R coverage 的整张 atlas 渐隐叠在三维结果上，最后以平方根做近似 gamma。
+
+#### 关键算法
+
+1. 一张 RGBA atlas 同时提供显示、距离和导数。 SampleFontTex() 对目标纹理使用 texture(...,-100.0)，意图强制高分辨率层，随后加 1e-9 到 alpha 规避部分 GPU 的零值问题。R 只用于结尾二维预览，A 进入每次场查询，G/B 只在字体边缘命中后读取。中央七格的 UV 改写只改变字符选择，不改变格内局部坐标。
+
+2. max 交集把二维字形变成有限厚度几何。 字体场是 A-0.5+1/256，盒场是标准 sdBox(p,(5.5,3.5,0.25))；max(letter,box) 同时要求点位于字形和盒内部。返回的 y 分量记录哪个距离占主导：0 表示字体轮廓，1 表示盒面。该 alpha 场精度有限，且字符 tile 之间不连续，所以它不是跨整面字墙严格连续的高精度 SDF。
+
+3. 主追踪的预算和命中复核存在边界。 循环最多调用 DistanceToObject() 160 次，从 t=0.05 开始，先记录 pos 再执行 t+=distance；abs(distance)<1/16384 或 t>16 退出。循环后只检查 t<=16 就进入着色，若恰好耗尽 160 步但未达到阈值，源码没有最终命中复核，会把最后采样当作表面。由于 atlas tile 边界不连续，斜射线也可能跨过字形边缘并产生作者注释所述伪影。
+
+4. 空间差分与纹理梯度按表面来源切换。 默认法线对 x/y/z 各做正负偏移，共 6 次 DistanceToObject()。当 distAndMat.y==0 时再采样一次字体纹理，以 -vec3(-G,B,0.0001) 替换梯度；微小 z 和 1e-9 防止归一化零向量。这样侧边轮廓直接使用预计算导数，正背面和裁剪盒仍保留三维差分法线。
+
+5. 启动预览是独立教学层。 最终还采样一次字体 R 通道，并以 saturate(0.9-0.3*iTime) 混合：0 秒权重 0.9，3 秒后归零。它不参与几何、材质或法线。每个命中像素另有一次 cubemap 反射采样，未命中像素则只用 cubemap 背景；删除启动预览不会改变三维字墙。
+
+#### 难点效果怎样形成
+
+三维字体并非网格挤出：alpha distance field 给 xy 轮廓，z 向薄盒给厚度，max 把两者交成有限字柱；材质来源又决定使用六次空间差分还是预存 G/B 梯度。相机斜摆与暖色 cubemap 反射把法线质量暴露出来，中央 UV 重映射和黄色前后面让 “TexFont” 从整面字符墙中可读。
+
+可验证地把 cropBox 的 z 半径从 0.25 改大，字形平面轮廓与图集梯度不变，只会加厚侧壁并延长斜射线行程；把边缘法线分支删除，几何和材质仍在，但字形侧边高光更容易显出 alpha 精度和过滤噪声；删掉末尾 R 通道混合，首帧立即显示完整三维场景，160 步追踪、反射和黄色 “TexFont” 均不受影响。
 
 **独特亮点**
 
@@ -193,7 +314,7 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 
 **对照阅读**
 
-#650 The Typist / 紧凑的字符散景 shader、#400 Ascii Art / 经典 bitmap-to-ASCII shader、#613 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#252 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架
+#650 The Typist / 紧凑的字符散景 shader、#75 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程、#386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#370 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
 
 **边界与注意**
 
@@ -217,11 +338,164 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 
 **做法拆解**
 
-### 当前代码阅读 这是本库里最适合当“多 pass shader 工程课”的条目之一。源码要求 WebGL2，分为 Common、Buffer A、Buffer B、Buffer C、Buffer D 和 Image。它不是把一个 raymarch 场景拆成几个后处理 pass，而是把资源生成、输入状态、玩家物理、地图追踪、lightmap、材质映射、粒子、UI 和最终 present 都塞进 Shadertoy 的 buffer 体系。 Common 是全局定义层。这里能看到材质编号、atlas 尺寸、mipmap 布局、Quake 风格材质标志、液体/天空材质判断、投影和编码工具。get_tile 通过压缩整数解出 atlas tile 信息，说明作者把“资源表”也当作 shader 数据结构来维护。Common 后半还定义了大量状态结构和 pack/unpack 逻辑，让 buffer 像内存地址空间一样使用。 Buffer A 是持久状态和资源初始化层。文件开头直接写明它负责 procedural texture generation、mipmap generation、player input/physics、partial map data serialization 和 perf stats。这里有键盘映射、鼠标滤波、Quake 风格移动参数、跳跃、重力、地面摩擦、后坐力和菜单控制。slide_move 一类函数用 collision brush plane 做碰撞和滑动，解决玩家在台阶、斜面和墙面上的移动状态。它还会生成材质 atlas 和 mip chain，并把地图/状态写入固定地址。 Bu…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::固定纹素结构化反馈状态表
+引用 公共逻辑::多维状态纹理的线性化与分段寻址
+引用 公共逻辑::键盘纹理三行状态与边沿事件
+引用 公共逻辑::异构求交模块的深度上界调度
+引用 公共逻辑::解析射线基元求交与最近命中
+引用 公共逻辑::着色器端字形寻址覆盖与排版
+
+函数 f执行BufferA(当前纹素, 帧号, 键盘纹理, 上一帧A, 当前帧B):
+    当前值 = 帧号为0 ? 0 : f精确读取(上一帧A, 当前纹素)
+    [1] 如果 帧号为0:
+        f把压缩平面、光源、lightmap图块和碰撞平面写入固定地址(当前值)
+        f按材质编号生成20种程序纹理图块(当前值)
+    否则:
+        f每帧从上一层四个纹素生成一个新的图集mipmap层(当前值)
+    f用分辨率、图集层数和哨兵纹素维护资源就绪状态(当前值)
+
+    [2] 持续输入 = f读取键盘第0行与鼠标位移(键盘纹理)
+    边沿输入 = f读取键盘第1行(键盘纹理)
+    玩家状态 = f读取位置速度相机菜单选项(上一帧A)
+    如果 菜单关闭且启动控制台已结束:
+        玩家状态 = f施加摩擦加速度重力与跳跃(玩家状态, 持续输入)
+        玩家状态 = f两阶段凸brush碰撞与滑动(玩家状态, 28个碰撞brush, 167个平面)
+        如果 开火成立:
+            f从当前帧B的GBuffer反投影24个弹丸命中并写入弹丸槽()
+    f更新目标命中、关卡计时、菜单、选项和192格性能历史(当前值)
+    f把状态字段写回固定纹素并输出A
+
+函数 f执行BufferB(当前纹素, 帧号, A, 上一帧C, 蓝噪声):
+    [3] 如果 帧号 < 32:
+        区域编号 = 帧号 mod 4
+        抗锯齿样本编号 = floor(帧号 / 4)
+        lightmap位置 = f由当前纹素与区域编号还原180x256逻辑地址()
+        表面编号 = f查询lightmap图块表(lightmap位置, A)
+        如果 表面编号无效: 输出无效样本并返回
+        世界点 = f从平面和Hammersley偏移还原世界位置(表面编号, 抗锯齿样本编号)
+        对 A中的61个光源:
+            如果 光源衰减 <= 0: 继续
+            遮挡命中 = f追踪brush世界(世界点, 指向光源的射线)
+            如果 光源之前无实体brush遮挡或只命中液体: 累加光源贡献
+        输出本次lightmap样本并返回
+
+    相机射线 = f由低分辨率像素、视场角和A中的相机姿态生成射线()
+    [4] 最近命中 = f追踪brush世界(相机射线, 深度上界=1)
+    实体命中 = f在最近brush深度之前步进SDF实体(相机射线, 最多96步)
+    最近命中 = f提交更近命中(最近命中, 实体命中)
+    如果 未命中: 最近命中 = 天空命中
+    静态光 = f从上一帧C的lightmap四邻域采样(最近命中)
+    动态光 = f计算火球光与枪口闪光(最近命中)
+    [5] 输出B = f打包GBuffer(八面体法线, 静态光+动态光, 深度, 材质与UV轴)
+
+函数 f执行BufferC(当前纹素, 帧号, 当前帧B, 上一帧C):
+    当前值 = 帧号为0 ? 0 : f精确读取(上一帧C, 当前纹素)
+    [6] 如果 帧号 < 32 且 当前纹素属于lightmap区:
+        四个新样本 = f读取当前帧B中纵向连续的四个逻辑lightmap值()
+        旧累计 = f解码整数权重与小数亮度(当前值)
+        当前值 = f按有效样本权重更新四通道均值(旧累计, 四个新样本)
+    否则如果 帧号为32:
+        当前值 = f用上下左右有效邻居填充无样本纹素(上一帧C)
+    如果 帧号为0:
+        f生成Options与Quake面板程序纹理(当前值, 每像素4个Hammersley样本)
+        f把56个8x8压缩字形烘焙到字体图集(当前值)
+    输出C
+
+函数 f执行BufferD(当前纹素, 当前帧A, 当前帧B, 蓝噪声):
+    GBuffer = f解包当前帧B(当前纹素)
+    如果 GBuffer深度无效: 输出启动占位色
+    世界点, 世界法线, 观察方向 = f由深度与相机矩阵重建表面()
+    [7] 如果 命中世界brush: 纹理坐标 = f按主法线轴投影(世界点)
+    否则如果 命中SDF实体: 纹理坐标 = f三平面投影并按法线绝对值混合(世界点)
+    颜色 = f按深度斜率选择程序图集mipmap并应用材质(纹理坐标, GBuffer)
+    颜色 = f叠加弹丸、火球尾迹和传送粒子(颜色, GBuffer深度)
+    颜色 *= f合成lightmap与动态光(GBuffer光照, 材质遮蔽)
+    如果 光柱开关开启:
+        光柱区间 = f用7个平面裁剪相机射线到最近表面之前()
+        对 8个蓝噪声抖动样本:
+            颜色 += f采样窗格图案与程序密度(光柱区间中的样本点)
+    输出D = (线性颜色, 世界深度；武器像素深度写为-1)
+
+函数 f执行Image(当前像素, A, C, D, 蓝噪声):
+    当前颜色深度 = f按渲染降采样比例读取D()
+    [8] 如果 运动模糊开启且不是传送帧、武器或低运动像素:
+        上一帧屏幕位置 = f用A中的上一帧相机重投影当前世界点()
+        沿当前位置到上一帧位置采样D共9次
+        忽略深度为负的武器样本并归一化颜色
+    f从C的字体图集绘制控制台、HUD、菜单、性能图和阶段文字()
+    f叠加受伤与熔岩颜色, gamma校正, 蓝噪声抖动和可选CRT扫描线()
+    输出最终颜色
+```
+
+#### 逻辑梳理
+
+1. Common 不产生像素，而是定义整套内存协议：Buffer A 的固定纹素保存玩家、相机、菜单、计时和选项，大块范围保存性能历史、弹丸、目标、61 个光源、碰撞平面、非轴向平面、lightmap 图块表和程序材质图集。
+2. Buffer A 读取键盘和自身上一帧，首帧展开地图常量并生成程序纹理，之后逐帧补 mip；同一 Pass 还更新输入、移动、碰撞、开火、关卡和菜单。开火命中读取当前 Buffer B 的 GBuffer，所以 A 与 B 并非简单单向链路。
+3. 前 32 帧中 Buffer B 不渲染普通视图，而把 180×256 lightmap 按四个纵向区域、八个 Hammersley 子样本展开。每个有效 texel 最多遍历 61 个光源，并对有贡献的光源执行 brush 遮挡查询。
+4. 正常阶段，Buffer B 先对 88 个轴对齐 brush 和 89 个非轴 brush 做分区裁剪与凸多面体求交，再只在最近 brush 深度前对火把、火球、气球和武器做最多 96 步 SDF march。
+5. B 把法线、光照、深度、材质、UV 轴和 mip 连续性打包成 GBuffer。D 从中重建世界点，选择轴投影、三平面投影或天空映射，采样 A 中的程序 atlas，并叠加粒子与可选体积光。
+6. C 既是跨帧 lightmap 缓存，也是静态 UI 资源页。它把四个逻辑 lightmap 行压进 RGBA，以整数部分保存权重、小数部分保存亮度；首帧还生成面板和 56 个 8×8 字形，第 32 帧做一次边缘膨胀。
+7. D 的体积光先用七平面求出光柱凸区间，把远端裁到最近表面，然后固定采 8 次窗格 mask、程序密度和玩家遮挡。元数据虽给 D 绑定自身历史 iChannel2，当前 GLSL 没有读取它。
+8. Image 用 D 的颜色/深度和 A 的前后相机做 9 样本运动模糊，从 C 读取字体资源，再合成 HUD、菜单、控制台、受伤层、gamma、抖动与 CRT。唯一外部资源是蓝噪声纹理，没有传统 Quake 模型或贴图包。
+
+#### 关键算法
+
+1. 固定纹素既是状态表，也是运行时资源地址空间。 这一层对应固定纹素结构化反馈状态表和多维状态纹理的线性化与分段寻址。例如 (0,0) 是位置、(0,1) 是速度与跳跃锁、(1,0) 是相机位置、(6,1) 是关卡状态、(7,2) 是选项；范围地址承载 192 格性能历史、24 个弹丸和资源表。store() 只让负责该地址的片元覆盖值，其余先复制上一帧 A；同一 Pass 当前帧的新槽彼此不可见。首帧、分辨率变化和 atlas 末端洋红哨兵共同处理冷启动与 resize 失效。
+
+程序 atlas 的 mip 也由反馈生成：Buffer A 每帧把可用层数增加 1，从上一帧 A 的上一层取 2×2 texel，在近似线性空间平均后写下一层。删除 A 的自反馈会同时破坏游戏状态、atlas 历史和 mip 生成，并非只让交互停止。
+
+2. 输入事件和 Quake 式碰撞是两套协议。 输入遵循键盘纹理三行状态与边沿事件：移动与攻击读取第 0 行持续值，菜单、重生和选项读取第 1 行按下脉冲。菜单打开时 update_input() 返回，动画计时也暂停。
+
+玩家以水平半径 16、垂直半径 48 的方向相关凸体参与平面测试。对平面 P=(n,w)：
+
+d = dot(玩家位置, n) + w - 玩家半径(n)
+t = -d / dot(n, 位移)
+
+每个 convex brush 取所有入射 t 的最大值、出射 t 的最小值，要求 t_leave > max(t_enter,0)。slide_move() 固定执行两轮扫描，每轮最多检查 28 个 brush、167 个平面；第一轮还找 18 单位内的水平顶面上台阶，第二轮裁剪剩余滑动并求地面。连续撞两面时只保留沿 cross(n1,n2) 棱线的速度。删掉第二轮会使墙角和台阶处的剩余位移未经再次裁剪。
+
+3. Lightmap 按固定帧数完成，不依赖数值收敛。 LIGHTMAP_AA_SAMPLES=8，每帧处理四个区域之一，所以 B 严格烘焙 8×4=32 帧：region=iFrame&3、sample=iFrame>>2。每个表面 texel 以 Hammersley 偏移重建世界点，遍历最多 61 个光；有贡献时向光源追踪 brush，无遮挡或只命中液体才加光。
+
+Common 的加载协议等待 32+4=36 帧，但当前 C 配置实际是一轮 dilation、零轮 blur，仅第 32 帧后处理。这是保守等待与实际配置的差异。A 又要求至少经过 2.5 秒，progress=min(iFrame/36,iTime/2.5) 满足后才记录烘焙结束时间并启动世界时间。
+
+4. Brush 与 SDF 共享最近深度，求交器却不同。 调度对应异构求交模块的深度上界调度，AABB 粗裁剪与命中记录可对照解析射线基元求交与最近命中。轴向 brush 用 slab 盒求交；非轴 brush 对每个平面计算 t=-(dot(n,ro)+w)/dot(n,rd)，再求 t_enter=max(入射t)、t_leave=min(出射t)。轴向和非轴向各 10 个 BVL 节点先裁候选。
+
+世界命中先收紧 result.t，实体 marcher 最多 96 步；当 SDF距离 < t×屏幕容差+0.015 命中，或 t>=result.t 时停止。法线还额外调用 map_entities() 三次。取消世界深度上界会让墙后实体继续 march，并可能错误覆盖前景。
+
+5. GBuffer 四通道是跨 Pass 契约。 法线经八面体映射后把两个 8-bit 分量压成 y×256+x；属性整数为 props=(material<<3)|(axis<<1)|edge。布局是 R=压缩法线，G=光照，B=归一化深度，A=props。前 32 帧 B 输出的是 lightmap 样本，D 以 current.z<=0 显示占位色。开火时 A 又从 B 反投影 24 个 GBuffer 深度，所以深度错误不只影响画面，还会破坏命中规则。
+
+6. C 用 RGBA 压缩四个逻辑行和累计统计。 逻辑 y 的低两位选 RGBA，物理地址使用 y>>2，属于多维状态纹理的线性化与分段寻址的分段实例：
+
+权重 = floor(编码值)
+亮度 = fract(编码值) * 2
+新亮度 = (旧亮度*旧权重 + 样本亮度*样本权重) / max(旧权重+样本权重, 1)
+新编码 = floor(总权重) + clamp(新亮度/2, 0, 1-1/1024)
+
+负样本权重为 0。第 32 帧 dilation 只为零权重纹素填上下左右有效邻居；删除它会在 lightmap 图块边缘留下黑缝。若改用线性过滤读取编码纹理，整数权重和小数亮度会先混合，解码立即失真。
+
+7. 材质、粒子和光柱共享深度，却使用不同坐标。 世界 brush 按主法线轴选 yz/xz/xy，液体增加时间正弦位移；SDF 实体做三平面采样，以 abs(normal) 归一化混合；天空使用压扁的观察方向和两层滚动纹理。LOD 由 depth×2048×FOV比例/(分辨率×视线法线夹角) 估算，再限制到 A 已生成的 mip。
+
+光柱先用七平面把射线裁成凸区间，远端初值就是表面深度；固定 8 个蓝噪声抖动样本沿太阳方向投回窗格，乘窗格 mask、距离衰减、程序噪声和玩家胶囊/球遮挡。删掉 mask 仍有亮雾但失去彩窗形状；删掉深度裁剪则墙后光会穿到前景。D 的自反馈绑定当前是死通道，不能据元数据把它描述为时间累积。
+
+8. 运动模糊与文字属于呈现层。 Image 从当前深度重建世界点，用 A 的上一帧相机得到 prevCoord。低分辨率运动小于 4 像素、深度非正或传送当帧会提前返回；否则固定采 D 九次，快门比例为 clamp((0.5/60)/iTimeDelta,0,1)。D 把武器深度写为 -1，Image 对负深度样本给零权重，避免枪体拖影。
+
+字体路径对应着色器端字形寻址覆盖与排版：C 首帧从每字形两个 32-bit 整数解出 64 位 8×8 bitmap，烘焙到 64×56 图集；Image 再把固定文本四字符压进整数，按字符格取 coverage。删除字体烘焙只让 UI 文字消失，不改变三维渲染。
+
+#### 难点效果怎样形成
+
+- 完整关卡来自数据压缩与运行时资源生成。 轴向 brush 用压缩端点，非轴 brush 用 502 个平面，材质按每六个面压进整数；20 个材质、UI 和字体在启动阶段程序生成。删地图表会保留纹理但没有世界，删 atlas 则保留几何与光照却失去墙面材质。
+- 稳定室内层次来自 32 帧 lightmap。 八个 Hammersley 样本减少边缘走样，61 个光源通过 brush 遮挡形成阴影，C 的累计和 dilation 形成可采样缓存。把 C 替成常量 1 会得到 fullbright 场景，动态火球与枪口光无法恢复静态阴影。
+- 第一人称可玩感来自物理与相机共同更新。 摩擦、空气加速、重力、跳跃锁、两阶段滑动、上台阶、bob、roll、后坐力和自动俯仰都在 A。删除 slide_move() 会穿墙；只删 bob/roll 则碰撞仍正确，但运动观感变成普通自由相机。
+- 异构几何正确遮挡靠共享深度。 brush 先给出上界，SDF 只走到该深度；武器也走实体 SDF，但用独立相机偏移与光照。让实体结果按调用顺序无条件覆盖，会让墙后的火焰和气球破坏最近表面。
+- 复古纹理不完全闪烁，靠 mip 与量化协作。 程序纹理保持粗像素，远处按深度和斜率选 mip，关闭过滤时再量化 lightmap、动态光和颜色。删 mip 会强化锐利感，但斜视砖墙和屋顶产生明显摩尔纹。
+- 彩窗光柱是局部加色近似。 它由七平面凸体、八样本、窗格 mask、噪声动画和玩家遮挡构成，不是通用多次散射。删程序密度后光柱静止均匀；删玩家遮挡后没有身体投影；删整层仍保留 lightmap 与窗户材质。
+- 最终游戏感由 Image 包装。 控制台按时间展开打字，HUD 读 A 的关卡槽，受伤层由火球和熔岩距离驱动，最后才做 gamma、抖动与 CRT。直接显示 D 可检查干净的线性场景，但会失去启动流程和交互反馈。
 
 **独特亮点**
 
-大型 Shadertoy 游戏可把资源生成、持久状态、几何/GBuffer、光照贴图、后处理 UI 分层到不同 pass。；传统 BSP/brush 思路可以转成 plane 数据和 ray tracing，在无模型数据下重建关卡。；程序 atlas/font/lightmap 能绕过外部纹理限制，但需要大量编码和初始化状态。；Buffer 可以被当作小型数据库：固定地址存状态、历史、选项、性能统计和烘焙资源。；复杂交互 shader 要把“渲染帧”和“游戏状态帧”分开思考，菜单暂停、输入滤波、低分辨率加载都属于状态系统问题。；自动预览器应兼容 Shadertoy 常用 uniform；本批新增的 iFrameRate 补丁就是为了这类大型旧 shader。
+大型 Shadertoy 游戏可把资源生成、持久状态、几何/GBuffer、光照贴图、后处理 UI 分层到不同 pass。；传统 BSP/brush 思路可以转成 plane 数据和 ray tracing，在无模型数据下重建关卡。；程序 atlas/font/lightmap 能绕过外部纹理限制，但需要明确初始化、地址和过滤协议。；Buffer 可以作为固定地址数据库，保存状态、历史、选项、性能统计和烘焙资源。；异构几何模块可以共享最近深度，而各自保留解析求交或 SDF march 的停止条件。
 
 **学习动作**
 
@@ -231,13 +505,13 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 
 **对照阅读**
 
-#370 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#913 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#613 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#863 Pangram / 无纹理的程序线段字体 shader
+#913 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#370 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#859 vt220 coding at night edition / 复古 VT220 夜间编码 shader、#863 Pangram / 无纹理的程序线段字体 shader
 
 **边界与注意**
 
-- 这是对 Quake 的 tribute/recreation，版权和商用复用边界要单独审查；本地文档只作为技术理解。
-- 代码规模非常大，单篇报告只能概括架构，后续应拆出“brush ray tracing”“lightmap baking”“程序纹理/字体”“Quake 物理”独立文档。
-- 自动截图仍只是启动区静态帧，不能覆盖菜单、战斗、不同 skill hall 和调试视图。
+- 这是 Quake tribute/recreation，版权和商用复用边界需要单独审查。
+- 自动截图只覆盖启动区静态帧，不能证明菜单、战斗、skill hall、传送和 lightmap 收敛的全部状态。
+- 碰撞只把完全水平顶面识别为可上台阶地面，源码明确指出 Normal hallway 斜坡与渲染几何并不完全匹配。
 
 ### #913 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...
 
@@ -255,7 +529,85 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 
 **做法拆解**
 
-### 当前代码阅读 这是 Buffer A + Image 的键盘交互模拟器。Buffer A 是核心状态机和字符显存。每个屏幕字符 texel 存 vec4(char, fg, bg, extra)；第 0 行 40 以后的位置存 CURSOR 和 STATE 等元数据。init_screen() 初始化 C64 标题和 RAM 文本；putc()、NL()、copy()、memcpy() 管理字符写入、换行、滚动和复制。 解析器支持极简 BASIC：parse() 识别 LIST、RUN、GOTO、PRINT、行号存储、空行删除和语法错误。STATE_LISTING 逐行输出存储程序；STATE_RUNNING 逐行执行并支持 ESC break；普通 ready 状态读取 keyboard texture，把按键转为 C64 字符，Enter 后解析当前行，Backspace 做行内删除。Buffer A 还处理光标闪烁和滚动。 Image pass 是显示层。font2() 把 0..126 字符的 8x8 bitmap 写成十六进制字模，font() 支持反色字符，colors() 给出 C64 palette。mainImage() 把屏幕映射成 40x20 字符网格，再按当前像素所在的 8x8 字模位选择前景/背景色。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer Buffer A | 0:4dfGRr | | Buf…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::固定纹素结构化反馈状态表
+引用 公共逻辑::反馈状态生命周期
+fBufferA(像素, 上一帧A, 键盘纹理):
+  若前3帧：初始化光标、解释器状态与20行启动屏 [1]
+  否则从(40,0)、(41,0)恢复光标和解释器状态
+  先把当前片元默认设为上一帧同地址
+
+  若状态是LISTING：
+    在最多50个后续行号中找第一个非空程序行
+    找到则 f登记复制(程序行 -> 当前屏幕行)，推进待查行号；否则转READY
+  否则若状态是RUNNING：
+    若Esc按下：转BREAK
+    否则在最多50个后续行号中找第一个非空程序行
+    找到则跳过最多3位行号并 f解析语句；否则转READY [2]
+  否则若状态是BREAK/PRINT_READY/PRINT_READY_NL：
+    登记BREAK或READY消息复制并推进状态
+  否则：
+    扫描64个键位，把按键映射为C64字符并推进光标 [3]
+    Enter时 f解析(当前40字符输入行)
+    Backspace时登记左移复制并回退光标
+
+f解析(位置):
+  最多跳过3个空格
+  若前缀是LIST：转LISTING
+  若前缀是RUN：读取最多3位起始行号并转RUNNING
+  若前缀匹配源码的GOTO条件：读取目标行并转RUNNING
+  若前缀是PRINT：在后续33字符内找第一个引号，登记字符串复制 [4]
+  若输入以行号开头：把整行登记复制到纹理行 LINE_ZERO+行号；仅空内容时登记清零
+  否则登记“?SYNTAX ERROR”并转PRINT_READY
+
+f提交当前片元(像素):
+  若在40×20字符屏：按scroll读取上一帧字符，应用新按键、光标反相和已登记复制 [5]
+  若在状态地址：写回光标/解释器状态
+  若在程序区：仅当落入登记复制区间时覆盖，否则保留上一帧
+
+fImage(当前A):
+  把屏幕UV映射到40×20字符格，再映射到格内8×8位图坐标
+  从内置字符表取8行bit mask；字符码>=128时反相字形
+  按bit选择字符前景色或背景色，并经16色C64调色板输出 [6]
+
+f帧循环():
+  每帧执行 Buffer A -> Image
+  LIST/RUN每帧最多执行或列出一条程序行；未结束时依靠A反馈进入下一帧
+  找不到后续行、收到Esc或语句改变状态时停止本轮运行推进
+```
+
+#### 逻辑梳理
+
+1. Buffer A 的 iChannel0 指向自身反馈，iChannel1 是键盘纹理。可见屏幕占 40×20 个字符纹素，(40,0) 与 (41,0) 分别保存光标和解释器状态，程序行从纹理第 LINE_ZERO + 行号 行开始。
+2. 前两帧由 init_screen 写入 C64 BASIC 标题和 RAM 信息，前三帧设置光标与 STATE_PRINT_READY；之后所有字符、程序和状态都从上一帧恢复。
+3. READY 状态读取键盘：循环 64 个字符键并处理 Shift 映射，另行检测 Enter、Backspace；字符写入只推进光标，真正的当前字符由目标片元在提交阶段覆盖。
+4. 解析器支持 LIST、RUN、GOTO、PRINT 与带行号的程序录入。行号转换最多读 3 位，skipwhite 最多跳 3 个空格，PRINT 最多检查 33 个位置。
+5. LIST 和 RUN 都是逐帧解释：每帧从当前行号起最多搜索 50 行，找到第一条非空行后列出或执行一条并保存下一行号；搜索失败就进入 READY。Esc 把 RUNNING 转成 BREAK，并在下一帧打印 BREAK IN <line>。
+6. 所谓 memcpy 只记录源、目标和长度；每个片元最后调用 copy，若自身线性地址落在目标区间才从反馈纹理取对应源字符。这是 fragment shader 中实现区间复制的关键。
+7. Image 不依赖外部字体：它把 A 的字符码、前景色号和背景色号解码为内置 8×8 bit mask，再从 16 色表选择输出；字符码加 128 用于闪烁光标反相。
+
+#### 关键算法
+
+1. 同纹理承载屏幕、状态和程序内存。 固定纹素结构化反馈状态表 与 反馈状态生命周期 在本例中扩展为稀疏地址空间：可见屏幕、两枚状态纹素和按行号寻址的程序区共享 Buffer A。MAX_LINES=200 虽被声明，但录入路径没有用它做边界检查；真正可用范围还受 Buffer 尺寸约束。
+
+2. 每帧一语句的 BASIC 状态机。 STATE_LISTING/STATE_RUNNING/STATE_BREAK/STATE_PRINT_READY 决定下一帧动作。LIST/RUN 的 50 次固定搜索遇到首个非空行就 break，因此一帧至多推进一行；无匹配则回到 READY。RUN 遇 Esc 先转 BREAK，下一帧再格式化消息，属于明确的反馈生命周期。
+
+3. 键盘纹理到字符码。 Buffer A 从键盘纹理读取按住态：64 次循环覆盖 ASCII 区间映射，Shift 改变字母/符号区；Enter 与 Backspace用独立键位检测。光标坐标保存在反馈纹素，行宽超过 40 或换行到第 20 行时增加 scroll，并把可见窗口向上取样一行。
+
+4. 极小命令解析器。 parse 只比较开头 3到4个字符，不做完整 token 化；数字解析最多 3 位。PRINT 从 pos+7 起扫描 33 次找引号并复制引号前内容。源码的 GOTO 分支条件写成 c1==7 && c2==15 && c3==20 && c2==15，最后重复检查 c2 而没有检查 c4，因此教学时应按实际的三字符 GOT 前缀行为理解。
+
+5. 延迟区间复制。 memcpy(dst,src,len) 只设置三个全局变量；copy(pos,tmp) 根据 pos-copy_to 判断当前片元是否命中，并从 A 反馈读取源地址。消息使用负源地址分支现场生成。一次 invocation 只保留最后登记的一次复制操作，这是它能用 SIMD 片元执行模拟内存搬运的边界。
+
+6. 内置字模与调色板。 font2 用一串 mix/step 选择 0..127 的 8×8 字模，font 对 128..255 返回按位反相效果。Image 将每个字符格拆成 8×8，选定字模行并测试对应 bit，最后用 Buffer A 的 y/z 分量索引 16 色 C64 调色板；没有外部纹理采样或迭代停止问题。
+
+#### 难点效果怎样形成
+
+- 终端“活着”的原因： 屏幕字符、光标与解释器状态都在反馈纹理中延续，READY、RUN、BREAK 不是预录动画，而是每帧执行一步的状态机。
+- 程序即纹理行： BASIC 行号直接映射到 LINE_ZERO+行号，LIST/RUN 通过纹理地址搜索代码；字符屏与程序存储共用同一复制原语。
+- C64 观感： 40×20 布局、8×8 字模、字符高位反相和固定 16 色表共同形成机器特征，Image 本身只是确定性位图解码。
+- 删层验证： 将 Buffer A 的自反馈替换为零后，启动帧结束即丢失屏幕、程序和状态，无法形成 READY 交互；保留反馈但删除字符码 +128 的反相分支，BASIC 仍能输入运行，闪烁块光标会失去可见反相效果。
 
 **独特亮点**
 
@@ -269,7 +621,7 @@ shader buffer 可以当字符显存和状态内存使用，不只是图像历史
 
 **对照阅读**
 
-#386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#370 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#859 vt220 coding at night edition / 复古 VT220 夜间编码 shader、#124 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader
+#386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#75 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程、#370 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#859 vt220 coding at night edition / 复古 VT220 夜间编码 shader
 
 **边界与注意**
 
@@ -293,11 +645,73 @@ shader buffer 可以当字符显存和状态内存使用，不只是图像历史
 
 **做法拆解**
 
-### 当前代码阅读 这是教学/工具 shader。Image pass 用字体纹理打印数值，Buffer A 是拷贝示例，Cube A 是 cubemap 访问示例。char/draw_char 实现延迟字符绘制：先记录当前像素所在字符，再在末尾统一采样字体 atlas，避免每次打印都采样纹理。 pInt 和 pFloat 把整数/浮点拆成字符，宏 C(...) 用类似打字机的方式输出标签。键盘部分通过 keyboard texture 的三行读取 down/click/toggle 状态。line/line0、圆和 disc 示例展示抗锯齿线段/圆形绘制。mainImage 把 iResolution、iChannelResolution、iTime、iFrame、FPS、iDate、iMouse 和键值逐项打印出来。 ### 学习拆解与改写 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试。难度 3，定位：参考样本。 学习说明： 一个 Shadertoy 调试与工具面板。它用字体纹理打印分辨率、鼠标、时间、日期、音频、键盘和通道尺寸，并附带抗锯齿线段、圆形、颜色和纹理访问示例，适合作为 shader 输入变量和小型 UI 绘制的参考。 学习要点： - 这是 Shadertoy API 和调试 HUD 样本，核心价值在输入 uniform、channel metadata、字体打印和小型 UI 绘制。 - 延迟字符绘制先记录当前像素…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::二维SDF组合与覆盖率
+
+函数 f延迟登记字符(字符局部坐标, ASCII编号):
+    如果 当前像素落在压缩后的字符有效框:
+        [1] 覆盖全局字符编号、局部坐标与纹理梯度
+
+函数 f最终采样字符(字体图集):
+    如果 没有登记字符: 返回 空覆盖
+    [2] 返回 f带显式梯度采样字体图集一次(登记的字符与局部坐标)
+
+函数 f绘制API面板(像素坐标):
+    uv = 像素坐标 / 分辨率.y
+    [3] 用 f整数格式化、f浮点格式化 与 f延迟登记字符排版四列标签和数值
+    输出 分辨率、鼠标、video尺寸/LOD/时间、iTime、iFrame、FPS、日期、音频尺寸/采样率
+    对 键码 = 0 到 255:
+        [4] 从键盘纹理三行读取 down、click、toggle，并累加状态标记
+    文字覆盖 += f最终采样字符(iChannel0)
+    [5] 用有限线段距离、圆距离、色相和hash绘制右侧图形示例
+    输出 f伽马编码(文字覆盖 + 图形覆盖)
+
+函数 f独立Buffer示例(像素坐标, 外部纹理):
+    返回 f整数纹素读取(外部纹理, 像素坐标)
+
+函数 f独立Cube示例(立方体方向, 面坐标):
+    清零输出
+    [6] 如果 当前方向不属于正Z主导面: 提前返回
+    翻转固定1024尺寸的面坐标y
+    返回 零
+```
+
+#### 逻辑梳理
+
+1. shader.json 有 Image、Buffer A、Cube A 三个 Pass；Image 直接绑定字体图集、video、music、keyboard，既不读取 Buffer A，也不读取 Cube A。
+2. Image 把 fragCoord 除以屏幕高度建立纵向归一化布局，再为每一块标签和数值反复设置字符局部坐标 U。
+3. 延迟文字路径让所有 char 调用只登记“当前像素最后命中的字符”，末尾 draw_char 才真正采样一次字体图集；重叠字符会由最后一次登记覆盖。
+4. 数值格式化固定输出 4 位整数与 4 位小数，面板读取 Shadertoy uniforms、通道尺寸/时间与纹理 LOD 尺寸；video/music 内容本身没有被采样。
+5. 键盘扫描固定循环 256 次，每次分别读取 down/click/toggle 三个 texel；t、c 在源码中未初始化便被翻转，结果依赖未定义初值。
+6. 非文字区域用线段、严格线段、圆/圆盘、色相条和 hash 噪声演示小型 HUD primitive，最后整体做 1/2.2 幂。
+7. Buffer A 只是外部纹理的逐纹素拷贝，Cube A 只保留正 Z 主导面并仍输出零；两者是独立 API 样板，不进入最终画面。
+
+#### 关键算法
+
+1. 延迟字符登记把纹理成本固定为每个 Image 片元至多一次。 IMMEDIATE_DRAW=0 时，char 只更新全局 char_id/char_pos/dfdx/dfdy；所有标签、pInt、pFloat 执行完后，draw_char 才调用一次 textureGrad(iChannel0,...)。代价是同一像素的多个字形不能自然叠加或各自着色。
+
+2. 字体 atlas 地址由 ASCII 与 16x16 网格共同确定。 字符局部坐标先除以 16，字符编号以 (c,15-c/16)/16 定位图块，并复用登记时的显式梯度防止图块边界 mip 污染。没有命中时返回超大距离式空值。
+
+3. 数值面板是固定宽度的 shader 端格式化。 pInt 固定循环 4 次，通过反复除以近似 9.999999 取位；pFloat 拆出整数和四位小数并处理舍入进位。它适合范围受控的 HUD，不是完整 IEEE 浮点打印器。
+
+4. 键盘纹理扫描成本明确且含未定义行为。 循环严格执行 256 次，每个键调用 keyDown/keyToggle/keyClick，合计 768 次 texelFetch(iChannel3,...)。b 初始化为 false，但 bool t,c 没有初始化，第一次 t=!t 或 c=!c 已不可移植；可靠版本应显式设为 false。
+
+5. 线段与覆盖率共享二维距离骨架。 本例的 line 对投影参数钳制，得到带圆端帽有限线段；line0 在投影超出 [0,1] 时返回 1e5，得到无端帽严格线段，对应二维 SDF 组合与覆盖率的最近点与覆盖核。S 用 pix 把距离转换成约 1 像素过渡。
+
+6. Cube A 是面筛选模板而非有效 cubemap 渲染。 输出先清零，方向测试只允许 D.z >= max(abs(D.x),abs(D.y)) 的正 Z 主导面继续；之后仅翻转 U.y，没有写入新颜色，且宏 T 从未调用。因此六个面最终都为零，停止条件是方向测试的提前返回。
+
+#### 难点效果怎样形成
+
+- 密集文字仍只发生一次 atlas 采样，是因为每个片元只可能显示一个最终字符；CPU 式“打印很多字符串”在这里实际是反复做命中测试。
+- 面板的稳定列布局来自固定字符缩放与固定 4+4 位格式，而非动态文本测量。
+- AA 线、圆盘和透明混合被安排在文字之后，并共享纵向归一化坐标，因此能与不同宽高比下的 HUD 对齐。
+- 删除末尾 draw_char() 会保留色条、线段、圆和噪声，却让所有文字消失；把延迟模式换成即时模式会允许叠色，但每次命中的 char 都可能采样 atlas，成本随打印调用数上升。
 
 **独特亮点**
 
-延迟字符绘制能减少字体纹理采样次数，适合 shader 内调试文字。；键盘 texture 的 down/click/toggle 三种行语义可以直接做交互工具。；抗锯齿线段/圆的距离函数适合构建 HUD、雷达、仪表盘等 2D UI。
+延迟登记字符可把字体图集读取限制为每片元一次。；键盘 texture 的 down/click/toggle 三行可直接构造输入状态面板。；line 与 line0 展示带端帽和无端帽线段的差异。
 
 **学习动作**
 
@@ -307,13 +721,12 @@ shader buffer 可以当字符显存和状态内存使用，不只是图像历史
 
 **对照阅读**
 
-#386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#650 The Typist / 紧凑的字符散景 shader、#613 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#913 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...
+#386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#650 The Typist / 紧凑的字符散景 shader、#913 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#344 SDF Texture Font / 高价值的 SDF 字体参考
 
 **边界与注意**
 
-- 这是工具型 shader，不应按视觉风格或风景画面分类。
-- 布局是手写坐标，换分辨率或字体时需要重新调。
-- 教学价值高，但对“根据描述生成艺术 shader”的训练样本价值主要在 API/调试技能。
+- t、c 未初始化，键盘 toggle/click 汇总存在未定义行为。
+- Buffer A 与 Cube A 不被 Image 消费，不能误读成最终画面的多 Pass 依赖。
 
 ### #613 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader
 
@@ -331,11 +744,73 @@ shader buffer 可以当字符显存和状态内存使用，不只是图像历史
 
 **做法拆解**
 
-### 当前代码阅读 源码是单 Image pass，但包含一整套位图字体系统。开头定义 CHAR_SIZE vec2(8, 12) 和 CHAR_SPACING vec2(8, 12)，表示每个字符是 8x12 像素，共 96 bit。由于一个浮点分量可靠保存 24 bit 整数，作者把一个字符拆成四个 24-bit chunk，存进一个 vec4。 源码注释用 & 字符举例：先写出 8x12 的 0/1 图案，再每 3 行合成 24 bit，最后得到： 后面大量 ch_A、ch_B、ch_0、ch_exc 等常量就是这样的字形表。它们来自一个 8x12 font sheet，被自动转换成 GLSL 常量。 核心取位函数是： 它通过 floor(n / pow(2.0, b)) 右移，再用 mod(..., 2.0) 取最低位。sprite(vec4 spr, vec2 size, vec2 uv) 会先把当前局部像素坐标转成 bit index：bit = (size.x-uv.x-1.0) + uv.y * size.x，然后分别从 spr.x/y/z/w 中提取对应位。因为四个分量分别保存 24 bit，所以取位时使用 bit - 72、bit - 48、bit - 24、bit - 0 的偏移。 char(vec4 ch, vec2 uv) 是字符打印函数。它读取当前 TEXT_MODE，支持三种模式： - NORMAL：直接显示字形。 - INVERT：用 pow(2.0,24.0)-1.0-ch 反转每个 24-bit chunk。 - UNDERLINE：把底部一行的 8 bit 强制设为 1。 打…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::着色器端字形寻址覆盖与排版
+函数 f提取位(24位数值, 位编号):
+    位编号 = f钳制(位编号, -1, 24)
+    [1] 返回 floor(mod(floor(数值 / 2^floor(位编号)), 2))
+
+函数 f读取96位字形像素(四段字形, 字形尺寸, 局部像素):
+    整数像素 = floor(局部像素)
+    bit = (宽度 - x - 1) + y * 宽度
+    [2] 像素 = 对四个24位分段分别调用 f提取位(bit-72, bit-48, bit-24, bit)
+    如果 整数像素在 8x12 内: 返回 像素
+    返回 0
+
+函数 f打印字符(字形, 像素坐标):
+    如果 模式为反色: 翻转四个24位分段
+    如果 模式为下划线: 把最后分段最低8位置1
+    覆盖 = f读取96位字形像素(字形, 8x12, 像素坐标-打印光标)
+    [3] 打印光标.x += 8
+    返回 覆盖
+
+函数 f排版文字(整数像素坐标):
+    [4] 在画面中心顺序打印 17 个字符的问候语
+    计算 iDate.w 对应的时、分、秒
+    在左下三行设置光标与文本模式
+    依次打印日期、时间、分辨率标签，并用 f打印整数逐位输出数值
+    返回 累加覆盖
+
+函数 f输出像素(像素坐标):
+    按 DOWN_SCALE 得到逻辑分辨率、连续坐标和取整坐标
+    文字覆盖 = f排版文字(取整坐标)
+    [5] 用单元格内距离调制亮度，并在暗灰背景与绿色文字间混合
+    输出 不透明颜色
+```
+
+#### 逻辑梳理
+
+1. 单 Image Pass 没有输入通道或外部资源，全部 ASCII 字形以 vec4 常量内嵌。
+2. 每个 8x12 字形有 96 bit，按从上到下每三行一组拆成四个 24-bit 数，恰好落在 float 可精确表示的整数范围内。
+3. sprite 把当前字符局部像素转成横向翻转的线性 bit 地址，并固定调用四次 extract_bit；越界结果最后归零。
+4. char 可先修改字形分段实现反色或下划线，再调用一次 sprite，随后无条件把全局光标右移 8 像素。
+5. text 每个片元都重新执行完整排版：中心问候语固定 17 个字符，左下输出日期、时间、分辨率；数字循环只在满足位数/补零条件时真正调用 char。
+6. mainImage 没有循环采样和帧间状态；它把文字覆盖映射为绿色，并以像素单元内部距离形成轻微凸亮的 CRT 像素感。
+
+#### 关键算法
+
+1. 24-bit 分段利用 float 的精确整数区间。 extract_bit 用除以 2^b、两次 floor 与 mod 2 模拟右移和按位与。参数被钳制到 [-1,24]；越界分段通常取到 0，但 b=-1 的数学行为并非真正位运算，因此正确性还依赖最终 sprite 边界与四段中仅一段命中。
+
+2. 纹理地址被替换为四段常量地址。 sprite 每次调用固定执行四次 extract_bit，分别测试 spr.x/y/z/w；对一个有效 bit，只有对应 24-bit 分段贡献 1。这里没有任何纹理采样，成本主要是每个已排版字符的四组幂、除法、取整和取模。
+
+3. 字符 API 通过全局副作用推进光标。 本例属于着色器端字形寻址、覆盖与排版的压缩位段路线。char 每次调用一次 sprite、四次 extract_bit，无论当前片元是否落在该字符内都推进 print_pos.x。这让源码能像立即模式打印，但调用顺序变成排版协议，不能并行重排字符调用。
+
+4. 数字输出是有界循环而非通用格式化。 print_integer 固定循环 MAX_INT_DIGITS+1=5 次，从万位到个位，根据数值大小和 zeros 决定是否调用 char；print_number 固定循环 5 次并在小数位前额外打印句点。当前画面只调用 print_integer。
+
+5. 像素质感来自连续坐标与取整坐标分工。 字形查询使用 floor(fragCoord/DOWN_SCALE) 保持硬边；亮度项使用连续 uv 在每个 1x1 单元内到 (0.65,0.65) 的距离调制。文字颜色只是 mix(0.2, green, pixel)，没有抗锯齿或反馈。
+
+#### 难点效果怎样形成
+
+- 复古字形的清晰边界来自整数像素寻址，而非字体纹理过滤；四个 float 恢复的是精确开关 mask。
+- 反色直接翻转全部 96 bit，下划线只重写最后 24-bit 分段的最低 8 bit，因此两种状态不需要第二套字形。
+- 日期和时间能保持列宽，是因为 print_integer 的 zeros 参数强制输出指定位数；分辨率则允许裁掉前导零。
+- 删除单元格距离调制后，字形内容和布局完全不变，只会失去每个像素块内部的明暗起伏；把任一分段扩到超过 24 bit 会因 float 整数精度不足出现随机缺笔或连笔。
 
 **独特亮点**
 
-每个 8x12 字符可压缩成四个 24-bit 数字，避免外部字体纹理。；extract_bit + sprite 是很多无纹理像素图标系统的基础模式。；把 char 设计成会推进 print_pos，可以用很少代码写顺序文本。；TEXT_MODE 这种全局模式适合快速实现反色、下划线、强调状态。；日期、时间和分辨率输出展示了 shader 调试 HUD 的基本组件。
+四个 24-bit float 分量可保存一个 8x12 二值字形。；char 的光标副作用适合紧凑的立即模式 HUD 排版。；反色和下划线可直接改写 bit 分段，无需复制 glyph 表。
 
 **学习动作**
 
@@ -345,13 +820,12 @@ shader buffer 可以当字符显存和状态内存使用，不只是图像历史
 
 **对照阅读**
 
-#386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#400 Ascii Art / 经典 bitmap-to-ASCII shader、#370 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#346 A quine / 在黑底左上角显示一大块细小灰白文字
+#386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#370 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#418 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#650 The Typist / 紧凑的字符散景 shader
 
 **边界与注意**
 
-- 源码未看到明确许可声明，且字形表来源链接需要单独审查授权。
-- 字符集是固定的 8x12 ASCII 风格，不适合中文或复杂排版。
-- 字形查表使用大量 if 和常量，扩展字符集会让源码变长。
+- 固定 ASCII 8x12，不支持复杂排版、Unicode 或抗锯齿字体。
+- 字形表扩展会线性增加源码体积，并受每分量 24-bit 精度约束。
 
 ### #252 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架
 
@@ -359,7 +833,7 @@ shader buffer 可以当字符显存和状态内存使用，不只是图像历史
 - 深读：[doc](../../../01-深读源文档/逐篇分析/dsGXDt-Easy_Text_in_Shaders.md)
 - 学习位置：01 片元语言与二维构造 / 字形寻址、位图数据与 Shader 排版
 - 难度与角色：2 / 教程，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_macro_text_framework_deep）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_macro_text_framework_deep）
 - 技术标签：本章核心技术
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 
@@ -369,11 +843,69 @@ shader buffer 可以当字符显存和状态内存使用，不只是图像历史
 
 **做法拆解**
 
-### 当前代码阅读 Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开成一个函数声明： 写在源码里的： 会被宏系统展开成一个返回灰度 mask 的函数 printStr1(uv)。每个 _A、_b、_0 之类的宏最终都会调用 _char，并把当前 u.x 向左推进一个 CHAR_SPACING。__ 代表空格，只移动光标不采样字符。 字符采样函数很短： 它把 ASCII id 映射到 16x16 字体图集中的格子。id%16 是列，15 - floor(id/16) 是行；(u+p)/16 把局部字符坐标变成整张字体图集的 UV；step(abs(u-.5), vec2(.5)) 用来裁掉字符格子外的像素。最终返回字体纹理红色通道的值。 框架还提供了参数化字符串版本。makeStr1i 能生成带一个 int 参数的文字函数，makeStr1f 能生成带 float 参数的函数，makeStr2f 能带两个 float 参数。动态数字通过 _dig(i) 把参数转成 48+int(i)，动态大写字母通过 _ch(i) 把参数转成 65+int(i)。 浮点打印 _decimal 是最重的部分。它先处理负号，再通过循环估算小数点前的位数，然后逐位计算 pow(10., ...)、floor 和余数，最后再打印小数点后的若干位。作者也在注释里说明它偏调试用途，性能和舍入都不是最优。 Image pass 的主函数只负责展示：先把 fragCoord / iResolution.y 转成以屏幕高度归一化的坐标，再乘 font_size 控制字高；每打印一行就调整 uv.y，并用…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::着色器端字形寻址覆盖与排版
+函数 f采样字符(字体图集, 字符局部坐标, ASCII编号):
+    图块坐标 = (编号 mod 16, 15-floor(编号/16))
+    atlasUV = (局部坐标 + 图块坐标) / 16
+    字符框遮罩 = f判断局部坐标位于0到1方格()
+    [1] 返回 f采样字体红通道一次(atlasUV) * 字符框遮罩
+
+函数 f宏生成的字符串(输入坐标, 可选动态参数):
+    覆盖 = 0; 光标.x += 字距
+    对 每个字符token:
+        光标.x -= 字距
+        [2] 覆盖 += f采样字符(字体图集, 光标, token对应ASCII)
+    对 每个空格token: 光标.x -= 字距
+    返回 覆盖
+
+函数 f打印小数(光标, 数值, 小数位数):
+    如果 数值 < 0: 打印负号并取绝对值
+    [3] 循环除以10直到小于10，得到整数位数
+    循环 整数位数 次: 由高到低打印数字
+    打印小数点
+    循环 小数位数 次: 逐位打印小数
+    返回 覆盖并更新光标
+
+函数 f展示文本(像素坐标):
+    uv = 像素坐标 / 分辨率.y * 9，并移到顶部
+    [4] 依次调用七个宏字符串函数，传入时间数字、时间小数和动态字母
+    每行调整uv.y并按红绿蓝或彩虹色累加mask
+    最后一行把uv再放大2倍以显示更小文字
+    输出 不透明颜色
+```
+
+#### 逻辑梳理
+
+1. Common + Image 共享源码；Image 通道 0 是 16x16 ASCII atlas，没有 Buffer、反馈或其他资源。
+2. makeStr/makeStr1i/makeStr1f/makeStr2f 把 token 序列展开成普通 float 函数，_print 初始化累积值，_end 返回。
+3. 每个 _A/_b/_0 最终展开为光标左移与一次 _char 调用；__ 只左移形成空格，动态 token 通过 ASCII 基址加参数生成编号。
+4. _char 把 ASCII 映射到 atlas 图块，并以局部方格 mask 裁切；采样表达式先执行再乘 mask，因此每个字符调用在语义上都有一次纹理读取。
+5. _decimal 按数值大小动态计算整数位数，再逐位打印整数、小数点和指定小数位；当前演示固定打印 iTime 的 3 位小数。
+6. Image 每个片元都调用全部七行字符串函数，位置、字号与颜色完全由调用前的 uv 变换控制。
+
+#### 关键算法
+
+1. 字符图集是唯一渲染资源。 本例复用着色器端字形寻址、覆盖与排版的 atlas 路线。_char 每次调用一次 texture(iChannel0,...)，红通道作为 glyph mask；16 列由 id%16 得到，行用 15-floor(id/16) 翻转。repeat+mipmap sampler 允许缩放，但字符框裁切仍是硬 step。
+
+2. 宏 token 构成编译期字符串 DSL。 每个非空格 token 都生成一次 _char 调用和一次全局式光标更新，调用顺序就是排版顺序。运行时没有字符数组或字符串循环，成本与源码中的字符 token 数线性增长。
+
+3. 小数格式化包含两个动态循环。 第一循环在 x<10 时停止，次数约为十进制位数减一；第二循环执行 N 次打印整数；第三循环严格执行调用参数 decimals 次。当前 _dec(i,3) 还额外打印小数点，使用 pow/floor 且不做可靠舍入，源码注释也明确它只适合调试。
+
+4. 同一 mask API 支持动态内容与任意颜色。 Image 固定调用七个字符串函数各一次；动态数字用 int(iTime)%10，动态大写字母用 mod(iTime,26) 和 mod(iTime*2,26)。函数只返回标量覆盖，因此颜色、行距与二次 uv*=2 缩放都留在调用侧。
+
+#### 难点效果怎样形成
+
+- 可读源码来自预处理器把 _H _e _l _l _o 映射到 ASCII，而不是 GLSL 获得了真正字符串类型。
+- 多色文本不需要改字体函数：每行 mask 乘不同 RGB，特殊字符行再用 cos(uv.x+offset) 生成横向彩虹。
+- 小字号来自最后一行调用前继续放大坐标；atlas 的 mipmap 过滤承担缩小时的细节整合。
+- 删除 _decimal 行只移除时间小数展示，其他静态/动态字符不受影响；把 atlas 通道移除则所有非空格 token 都返回无有效字形，整页文字消失。
 
 **独特亮点**
 
-用宏把字符 id 包装成可读 token，可以显著提升 shader 文本的可维护性。；字符函数返回 mask，颜色、位置、缩放都留给调用方处理，复用性更好。；通过调用前变换 uv 做排版，比在字体函数内部塞位置参数更简单。；动态字符可以通过 ASCII 编号偏移实现，不需要真正的字符串类型。；小数打印适合调试，但应控制位数和调用次数，避免性能开销失控。
+预处理 token 可把 ASCII 编号包装成可维护的短文本 DSL。；文本函数只返回 mask，颜色、位置和缩放由调用方组合。；动态数字和字母可用 ASCII 基址偏移嵌入静态 token 序列。
 
 **学习动作**
 
@@ -383,13 +915,12 @@ shader buffer 可以当字符显存和状态内存使用，不只是图像历史
 
 **对照阅读**
 
-#344 SDF Texture Font / 高价值的 SDF 字体参考、#613 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#400 Ascii Art / 经典 bitmap-to-ASCII shader、#973 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader
+#973 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader、#370 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#432 font morph / SDF 字体 morph 小品、#75 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程
 
 **边界与注意**
 
-- 依赖 ASCII 字体纹理，前端预览和本地渲染必须正确绑定 iChannel0。
-- 宏 DSL 可读性比数字数组强，但仍然不是普通字符串，编辑长文会比较笨重。
-- _decimal 使用循环、pow 和逐位计算，适合少量调试文本，不适合大量实时表格。
+- 每个字符 token 都触发 atlas 采样，长文成本与源码体积线性增长。
+- _decimal 动态循环、pow 和截断会带来高成本及舍入错误。
 
 ### #418 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果
 
@@ -397,7 +928,7 @@ shader buffer 可以当字符显存和状态内存使用，不只是图像历史
 - 深读：[doc](../../../01-深读源文档/逐篇分析/lsXSDn-Matrix_Rain_Shader.md)
 - 学习位置：01 片元语言与二维构造 / 字形寻址、位图数据与 Shader 排版
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_matrix_video_overlay）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_matrix_video_overlay）
 - 技术标签：Shaping、阈值、Mask 与图层混合
 - Pass/Input：pass image 1；input video 1；预览 完整可预览
 
@@ -407,11 +938,64 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **做法拆解**
 
-### 当前代码阅读 代码只有 Image pass，输入是视频 iChannel0。RAIN_SPEED 控制下落速度，DROP_SIZE 控制字符块尺度。rand(co) 是基于 dot-sin 的哈希，rchar(outer, inner, globalTime) 根据列、字符内部坐标和时间决定某个小格是否发亮。 主函数把屏幕分成纵向列。第一层雨通过 rx、mx 和 ry 计算列号、字符内部 x/y 与滚动位置，mod(ry,15.0) 决定是否落在字符单元内。col = max(mod(-y,24.0)-4.0,0.0)/20.0 让每列头部更亮，颜色从绿色过渡到白色。随后把 position.x += 0.05 再做第二层雨，形成错位叠加。 最后，数字雨强度乘以 length(texture(iChannel0,uv).rgb)，并额外叠加视频的绿色通道 0.22 * vec4(0., texture(...).g, 0., 1.)。因此背景视频越亮，数字雨越明显，人物剪影能影响雨幕密度。 Pass 结构： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0: video e81e...303.webm | - | ### 教学拆解建议 - 可作为 video runtime 和 Matrix rain 查询的代表样本。 - 如果要做人类学习页，建议补一张列/字符单元划分示意。 - 本地预览重点确认视频输入播放后人物轮廓能调制雨幕。 ### 学习拆解与改写 主学习章…
+#### 整体流程伪代码
+
+```text
+函数 f伪字符像素(列行标识, 字符内坐标, 全局时间):
+    [1] seed = floor(字符内坐标 * 4) + 列行标识.y
+    如果 f列随机值(列行标识.y) > 0.98:
+        seed += floor((全局时间 + f随机相位()) * 3)
+    返回 f随机(seed) > 0.5
+
+函数 f雨层(屏幕坐标, 等比坐标, 横向错位, 纵向尺度, 列速度尺度):
+    按 DROP_SIZE 计算列内x坐标
+    如果 x 超出字符宽度: 返回 0
+    [2] ry = 等比坐标.y*纵向尺度 + 列随机大相位 + 时间*列随机速度
+    如果 mod(ry,15) 超出字符高度: 返回 0
+    字符位 = f伪字符像素(列行标识, 字符内坐标, 时间)
+    [3] 尾迹 = max(mod(-floor(ry/15),24)-4,0)/20
+    返回 字符位 * f由绿到白映射(尾迹)
+
+函数 f输出数字雨(像素坐标, 视频):
+    uv = 像素坐标 / 分辨率
+    第一层 = f雨层(像素坐标, uv, 0, 600, 15)
+    第二层 = f雨层(像素坐标, uv.x+0.05, 0.05, 700, 12)
+    雨幕 = 第一层 + 第二层
+    [4] 视频色 = f采样视频(uv)
+    结果 = 雨幕 * length(视频色.rgb) + 0.22*(0,视频色.g,0,1)
+    如果 结果.b < 0.5: 结果.b = 0.5*结果.g
+    输出 结果
+```
+
+#### 逻辑梳理
+
+1. 单 Image Pass 只有通道 0 的 linear+clamp 视频，没有 Buffer、字体纹理、反馈或循环。
+2. 屏幕 x 被分成列，列内仅前 12*DROP_SIZE 的范围允许发光；y 方向以 15 为字符节距分格。
+3. 每列由 hash 获得极大的初始相位和独立时间速度，因此相邻列不会同步滚动。
+4. rchar 再把字符单元切成 4x4 随机块；仅约 2% 的列会随时间改变 seed，其余伪字形保持稳定下落。
+5. 同一算法执行两次，第二层只改变横向格内相位、纵向尺度和速度 seed 尺度，形成错位密度。
+6. 两层雨相加后乘视频 RGB 长度，并另加视频绿色通道；最终蓝色补偿把纯绿推向青绿，而非做真实 CRT 或 bloom。
+
+#### 关键算法
+
+1. 伪字形是 4x4 hash mask。 floor(inner*4) 产生小格地址，最终一次 rand(seed)>0.5 决定亮灭。稀有动态列额外做两次随机查询和时间量化更新；它不编码任何 ASCII 或字形方向。
+
+2. 列相位把静态网格变成下落雨幕。 每层直接计算当前 ry，没有历史纹理；第一层使用纵向系数 600 和 r1x=fragCoord.x/15，第二层使用 700 和 /12。所以“拖尾”完全可由当前时间重建，不需要每帧耗散。
+
+3. 24格周期同时定义亮头与尾迹。 col=max(mod(-y,24)-4,0)/20 令前四格为零，其后从暗绿升到亮绿，超过 0.8 时再混入白色。它是周期强度包络，不是 alpha 历史残留。
+
+4. 视频是强度场而非背景贴图。 源码在同一 uv 语义上采样两次通道 0：一次取 RGB 长度乘雨幕，一次取绿色通道追加 0.22。可合并成一次采样而不改变结果；视频越暗，程序雨越接近消失。
+
+#### 难点效果怎样形成
+
+- Matrix 识别度由纵列、离散字符格、亮头/尾迹和绿白色阶共同形成，真实字符内容并非必要条件。
+- 人物轮廓来自视频亮度调制雨幕，再叠少量绿色原视频；画面主体实际上由输入视频提供低频结构。
+- 双层并没有不同深度或模糊，只是格内 x 相位与 y 尺度错开，因此以低成本增加视觉密度。
+- 删除第二层后视频轮廓和第一层雨仍成立，但列间空隙更明显；把视频亮度替换为常数 1 会保留完整雨幕，却完全失去人物剪影。
 
 **独特亮点**
 
-不使用字体纹理时，也可以用小格随机点阵模拟字符。；每列单独随机速度和相位，数字雨会更自然。；用视频亮度调制雨幕强度，可以把人物/物体轮廓嵌进效果里。；叠两层略微错位的雨幕，比单层更有密度。
+列随机相位与速度可无反馈生成稳定数字雨。；4x4 hash mask 能低成本近似远景字符。；视频亮度可作为程序覆盖层的低频主体遮罩。
 
 **学习动作**
 
@@ -421,13 +1005,12 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **对照阅读**
 
-#400 Ascii Art / 经典 bitmap-to-ASCII shader、#302 Digital Rain / 最小 Matrix 数字雨 shader、#228 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#650 The Typist / 紧凑的字符散景 shader
+#650 The Typist / 紧凑的字符散景 shader、#432 font morph / SDF 字体 morph 小品、#302 Digital Rain / 最小 Matrix 数字雨 shader、#400 Ascii Art / 经典 bitmap-to-ASCII shader
 
 **边界与注意**
 
-- 伪字符不是实际字形，近看会暴露为随机小块。
-- 没有 feedback 或 trailing buffer，拖尾依靠列亮度渐变近似。
-- metadata 里没有显式 output id，但作为 Image pass 最终画面可正常显示。
+- 伪字形没有可读字符语义，近看会显露随机方块。
+- 同一视频 UV 重复采样两次，可直接合并优化。
 
 ### #859 vt220 coding at night edition / 复古 VT220 夜间编码 shader
 
@@ -445,11 +1028,68 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **做法拆解**
 
-### 当前代码阅读 这是一个终端怀旧场景。Buffer B 负责生成屏幕内容：vt220Font、textLines 和 somePlasma 一类函数把字符、文本行和背景动态写到纹理里。Image pass 再把这张屏幕内容贴到一个曲面 CRT 表面上。 Image 里 CurvedSurface 和 crtCurve 负责屏幕弯曲，后续分层处理屏幕玻璃、边框、机身外壳、反光和 glow。它不是简单的 2D 文本 shader，而是先做终端内容，再通过几何/光学层把内容“装进”一台老显示器。 ### 学习拆解与改写 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积。难度 4，定位：参考样本。 学习说明： 一个复古 VT220 夜间编码 shader。它先在缓冲里生成字符屏幕和动态内容，再在 Image pass 中把屏幕贴到弯曲 CRT 表面，并叠加外壳、反射、边缘和暗光，形成老式终端的实体感。 学习要点： - 文字内容和显示器外观应拆成不同 pass，Buffer B 生成屏幕内容，Image 再把内容贴进 CRT 外壳。 - CRT 质感可由曲面坐标、屏幕边缘衰减、玻璃反射、mip blur 和轻微 phosphor glow 组合。 - 自定义 bitmap font 函数能在无字体资源的 shader 中生成终端文本，适合复古屏幕和内置代码文本。 - 低亮度场景要在本地预览时多采样不同时间点或裁切屏幕区域，避免把暗场误判为空画面。…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::当前帧屏幕空间加权邻域Bloom
+
+函数 f生成终端内容(像素坐标, 时间):
+    翻转y并映射到 80x24 字符网格与 10x20 字符局部坐标
+    程序选择 = sin(时间*0.5)
+    如果 程序选择 < -0.1: 字符编号 = f按字符格量化的plasma()
+    否则如果 程序选择 < 0.1: 字符编号 = f随机字符格(时间)
+    否则: [1] 字符编号 = f滚动代码行与光标(字符格, 摇摆时间)
+    [2] 字符mask = fVT220分段横线字体(字符局部坐标, 字符编号)
+    输出 字符mask * 绿色磷光色
+
+函数 f弯曲CRT坐标(像素坐标, 曲率, 内容层, 高光层):
+    转成等比中心坐标
+    [3] uv = 曲率*uv/sqrt(曲率^2-dot(uv,uv))
+    如果 内容层: 按屏幕宽高缩放
+    映回0到1，并按鼠标调整曲率或横向偏移
+    返回 uv
+
+函数 f合成终端实体(像素坐标, 当前内容纹理):
+    分别计算内容、屏幕、外壳三套曲面UV
+    如果 f灯光状态(时间) 为开:
+        叠加玻璃高光、环境光、12次随机外壳平均、内外边框和桌面
+    否则:
+        叠加暗环境与边框
+        [4] 循环5次扰动反射坐标并采样内容纹理
+        采样LOD 3、4、5合成bloom
+    如果 内容UV在0到1: 再采样一次清晰屏幕内容
+    输出 累加颜色
+```
+
+#### 逻辑梳理
+
+1. Common 仅定义绿色磷光色与 hash；Buffer B 没有输入或反馈，每帧从时间直接生成 80x24 终端内容。
+2. 内容 Pass 在 plasma、随机字符、滚动代码行三种程序间按 sin(iTime*0.5) 切换；代码模式用摇摆时间推进整行并在倒数第二行画逐列光标。
+3. vt220Font 不是 atlas：它按字符局部 y 的九个横带和字符编号阈值选择一到两条圆端横线，字符编号实际只覆盖约 0-17 的自定义集合。
+4. Image 当前帧读取 Buffer B 的 mipmap 纹理，分别对内容、屏幕和外壳计算不同曲率/尺度 UV，再用圆角矩形距离分层构造玻璃与机壳。
+5. LIGHTS_ON 是时间函数，不是用户开关；亮分支以 12 次 hash 平均生成外壳纹理，暗分支做 5 次内容反射采样和 3 个 mip LOD bloom。
+6. 两个分支最后都在有效内容 UV 内叠加一次清晰屏幕采样，因此文字内容始终是当前帧程序纹理，不存在跨帧拖尾。
+
+#### 关键算法
+
+1. 终端内容是离散字符网格。 uvG=floor(80x24*uv) 给字符地址，uvT-uvG*FONT_SIZE 给 10x20 局部坐标。textLines 以行 hash 决定长度和空洞，摇摆时间的整数部分滚动行，分数部分推进底部光标；每片元只调用一次 vt220Font。
+
+2. 字体由解析横线分段组成。 vt220Font 先按局部 y 选择区间，再按连续字符编号阈值返回最多两次 roundLine 之和。roundLine 是有限线段最近距离与分辨率相关 smoothstep；无纹理采样，但字符集和笔画完全硬编码。
+
+3. 曲面 UV 来自径向透视式膨胀。 CurvedSurface=r*uv/sqrt(r^2-dot(uv,uv)) 让边缘坐标扩张，内容层再按 WIDTH=0.48/HEIGHT=0.3 缩放。若根号参数为负会产生无效 UV，后续边界 mask 和内容范围检查承担裁切。
+
+4. 暗场分支最多读取内容纹理9次。 五次反射循环各采样一次，LOD 3/4/5 各一次，最后有效屏幕区域再采样一次；亮场分支没有反射/bloom，只在末尾最多采一次。它对应当前帧屏幕空间加权邻域 Bloom的多 mip 扩散变体：只读当前 Buffer B，没有时间积分；反射坐标则由圆角矩形距离的有限差分法线与随机扰动生成。
+
+#### 难点效果怎样形成
+
+- 复古感先由低分辨率自定义线段字形和滚动程序内容成立，再由曲面 UV 把平面内容装进凸屏。
+- 实体感来自三套不同曲率/尺度的坐标层，以及内外边框、玻璃高光、环境光和桌面 mask 的固定覆盖顺序。
+- 夜间磷光主要由暗分支的边框反射、三个高 mip 内容和最后清晰内容叠加；没有 temporal bloom 或反馈。
+- 删除 Image 的反射与 mip bloom 后，弯曲屏幕、机壳和清晰文字仍存在，但夜间光晕与边框染色明显减弱；直接显示 Buffer B 则会得到平面 80x24 绿色字符页，完全失去 CRT 实体感。
 
 **独特亮点**
 
-文字内容和显示器外观应拆成不同 pass，便于分别控制排版与材质。；CRT 质感可由曲面坐标、屏幕边缘衰减、反射和轻微 glow 组合。；自定义 bitmap font 函数能在无字体资源的 shader 中生成终端文本。；低亮度场景要在本地预览时多采样不同时间点，避免误判为空画面。
+程序内容纹理与显示设备材质分 Pass，便于独立调试。；自定义少量线段字形适合固定复古终端字符集。；多套曲面 UV 可分别承载内容、玻璃和外壳。
 
 **学习动作**
 
@@ -459,13 +1099,12 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **对照阅读**
 
-#135 TextCandy / 文字特效 shader、#863 Pangram / 无纹理的程序线段字体 shader、#386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#913 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...
+#386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#135 TextCandy / 文字特效 shader、#75 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程、#863 Pangram / 无纹理的程序线段字体 shader
 
 **边界与注意**
 
-- 当前本地截图内容偏暗，文档对屏幕文字的判断主要来自源码结构。
-- 作品围绕固定终端构图，不是通用终端模拟器。
-- 字体和文本布局硬编码，扩展内容需要改 GLSL。
+- Buffer B 无反馈也无交互输入，不是终端模拟器或编辑器。
+- 字符集、80x24 布局和 CRT 外壳参数均硬编码。
 
 ### #124 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader
 
@@ -483,7 +1122,70 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **做法拆解**
 
-### 当前代码阅读 源码开头用宏定义六行文本： 每个 a_、B_、_dot 都是宏，展开后调用对应字符距离函数并推进当前光标。BOLD、ITAL、RED、GREEN、BLUE 是内联 markup，会修改当前样式状态。 底层字形由大量函数组成，如 aa、bb、AA、_11、question 等。每个函数接收局部坐标 uv，返回到该字形笔画的距离。笔画主要由几类 primitive 组合： - line(uv,a,b)：直线段。 - _o、_u、_i、_j：复用的曲线/竖线/弯钩组件。 - length(vec2(...)) 与 min：组合多个笔画。 - atan 条件：裁剪部分圆弧，形成 S、C、问号等开放曲线。 比例间距由 ch(l,w) 和 hit 实现： cp 是当前光标位置，w 是字符 advance width。比如 i_、l_ 宽度 0.33，m_ 宽度 0.9，普通字母多为 0.7。hit 还能跳过离当前像素太远的字符函数，减少无意义计算。clc 把当前像素坐标转换到字符局部空间，并加入 uv.y*ital 形成斜体倾斜。 mainImage 根据鼠标状态实现缩放/平移预览：按住鼠标时 ms=1，会改变 scale 和 mouseOffs。然后把屏幕坐标转成文本坐标，按行号 lnr 选择展开 line1 到 line6。最终 x 是当前像素到最近字形笔画的距离，us 保存命中的样式颜色和粗细。 文字渲染使用： 其中 weight 受 us.w 控制，BOLD 会改变粗细；us.rgb 控制颜色。按住鼠标时还会显示距离场条纹，用于调试字形距离。 ### 教学拆解 建议按六步读： 1. 先读 line…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::二维SDF组合与覆盖率
+引用 公共逻辑::着色器端字形寻址覆盖与排版
+
+函数 f字形距离(字符类型, 字形局部坐标):
+    [1] 距离 = f组合圆弧线段与轴对齐笔画(字符类型, 字形局部坐标)
+    返回 距离
+
+函数 f尝试绘制字符(字符类型, 字宽, 文本坐标, 当前笔位置, 样式):
+    当前笔位置 += 字宽
+    [2] 如果 abs(当前笔位置 - 文本坐标.x) < 字宽 + 0.2:
+        局部坐标 = 文本坐标 - (当前笔位置 - 字宽/2 + 文本坐标.y*斜体量, 0)
+        距离 = f字形距离(字符类型, 局部坐标)
+        返回 min(旧距离, 距离), 当前样式
+    返回 旧距离, 旧样式
+
+函数 f展开当前文本行(行号, 文本坐标):
+    笔位置 = 0; 距离 = 100; 样式 = 默认黑色常规体
+    [3] 按行号展开对应宏中的字符空格与样式开关:
+        字符 = f尝试绘制字符(字符类型, 比例字宽, 文本坐标, 笔位置, 样式)
+        空格使笔位置增加0.5
+        粗体斜体红绿蓝标记切换样式字段
+    返回 距离与命中字形样式
+
+函数 f主图像(像素坐标, 鼠标, 时间):
+    [4] 文本坐标 = f按分辨率宽度缩放并应用鼠标缩放平移(像素坐标)
+    行号 = 2 - floor(文本坐标.y / 2)
+    行内坐标.y = mod(文本坐标.y, 2) - 1
+    距离, 样式 = f展开当前文本行(行号, 行内坐标)
+    像素宽度 = 42 / 分辨率.x * scale^1.3
+    如果 鼠标按下: 返回 f显示距离等值带与命中样式(距离, 样式)
+    [5] 笔画宽度 = 0.01 + 样式.粗细 * min(时间*0.02-0.05, 0.05)
+    返回 f平滑阶跃覆盖白底文字(距离, 笔画宽度, 像素宽度, 样式)
+```
+
+#### 逻辑梳理
+
+1. 单 Image pass、无纹理通道；小写、大写、数字和符号都由解析距离函数组成。
+2. 六个行宏是源码内文本，字符宏同时携带比例字宽；i/l 为 0.33，m/M 为 0.9，普通字母多为 0.7。
+3. 每帧只展开当前 lnr 对应的一行；hit() 无论命中与否都推进 cp，仅让当前 x 附近的字形函数参与距离求值。
+4. BOLD、ITAL、RED、GREEN、BLUE 宏通过再次出现来切换样式，命中字形把当时的 cur 保存到 us。
+5. MOVE 默认为 0，时间旋转和平移代码不编译；鼠标按下改用缩放、平移和距离带调试输出。
+6. 正常模式用固定解析距离加显式像素宽度生成白底彩色文字，粗细在前 5 秒左右逐渐增长并封顶。
+
+#### 关键算法
+
+1. 解析字形组合。 这对应二维 SDF 组合与覆盖率。字母函数用 min 合并笔画、用 abs 取圆弧描边、用 line() 求有限线段距离；部分分支只保证零等值线近似正确，并非全局严格 SDF。
+
+2. 比例笔位置与局部裁剪。 本例对应着色器端字形寻址、覆盖与排版的解析比例字体路线。hit() 先执行 cp+=w，再以 abs(cp-uv.x)<w+0.2 判断是否调用字形。整行所有宏仍会推进笔位置，但昂贵字形距离通常只计算当前字符，字格交界可能同时命中相邻字符。
+
+3. 宏式文本与样式状态。 line1 至 line6 在预处理期展开，没有运行时字符串、数组或循环。样式标记是切换而非设置；漏掉闭合标记会污染后续字符。
+
+4. 坐标和鼠标调试模式。 正常 scale=1.1；按下鼠标后 scale=0.1，并按鼠标相对中心平移。调试输出用 mod(x,0.1) 显示距离带，不是最终字形覆盖率。
+
+5. 覆盖率与时间字重。 正常输出为 smoothstep(weight-px,weight+px,x)，其中 px 取决于横向分辨率和 scale。删除 px 过渡会得到硬边；删除时间项则字重从首帧固定。
+
+#### 难点效果怎样形成
+
+- 比例排版来自每个字符宏独立字宽。把所有宽度改成 0.7 后文字仍可读，但 i/l/m/w 周围空隙明显失衡。
+- 粗斜彩色样式来自文本流中的状态切换。删除样式宏只会变成同色正体，不改变字形几何和换行。
+- 运行成本控制来自 hit() 的 x 裁剪。删除判断后每片元会计算当前行所有字形距离，画面基本不变但成本大增。
+- 边缘清晰度来自距离与 px 的平滑覆盖。调试模式删掉最终 smoothstep，故意显露粗糙等值带。
 
 **独特亮点**
 
@@ -497,7 +1199,7 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **对照阅读**
 
-#613 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#370 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#949 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...、#913 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...
+#370 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#949 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...、#252 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架、#973 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader
 
 **边界与注意**
 
@@ -521,7 +1223,65 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **做法拆解**
 
-### 当前代码阅读 数字字符有两套实现。默认实现使用矩形组合，备用的 BITMAP_VERSION 使用 4x5 位图编码。默认 SampleDigit 先把字符格子分成 4 列 5 行，再为每个数字设置最多三个矩形： 0 的写法很典型：先画一个大实心矩形，再画内部小矩形，最后用 mod(fResult, 2.0) 做 XOR，得到中空数字。8、6、9 等也通过几个矩形相加再取奇偶来挖洞。小数点和负号则是非常小的矩形块。 备用 BITMAP_VERSION 则把每个 4x5 字符打包进一个 float。代码根据 vPixel = floor(vUV * vec2(4.0, 5.0)) 得到像素索引，再用 floor(fDigitBinary / pow(2.0, fIndex)) 取出某一位。这种版本更像传统像素字体，形状更硬，但逻辑更直接。 PrintValue 是数值到字符的转换器。它先计算绝对值和当前像素所在字符格： 然后根据当前字符位置决定要显示空白、负号、小数点还是某一位数字。整数位和小数位都通过 pow(10.0, fDigitIndex)、floor、mod 算出来。注释里提到逐位独立处理会有精度误差，后来用 floor(0.0001+fDigitValue) 做了一个偏移修正。 主函数先画背景图表：水平中线、红色正弦曲线、鼠标点和曲线上的对应点。曲线距离使用了带导数的距离公式： 这样比只比较 y 差更接近曲线真实屏幕距离，线宽在斜率较大的地方不会变得太粗。 后半段才是文字用途展示。它在固定像素位置打印 iTime、iDate 的年月日和时分秒；当鼠标有输入时，在鼠标附近打印归一化 x/y 坐标；还…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::二维曲线距离的核心与外晕分层
+
+函数 f矩形数字遮罩(字符, 字格坐标):
+    [1] 按0到9小数点负号选择最多三个矩形
+    覆盖次数 = f矩形命中(矩形0) + f矩形命中(矩形1) + f矩形命中(矩形2)
+    返回 覆盖次数 mod 2
+
+函数 f打印数值(字符坐标, 数值, 最大位数, 小数位数):
+    绝对值 = abs(数值)
+    [2] 最高十进制位 = max(floor(log10(绝对值)), 0)
+    当前数位 = 最大位数 - floor(字符坐标.x)
+    字符 = 空白
+    如果 当前数位在输出范围:
+        如果 位于最高位左侧且数值为负: 字符 = 负号
+        否则如果 当前数位 == -1且需要小数: 字符 = 小数点
+        否则: 字符 = floor(0.0001 + 绝对值 / 10^当前数位) mod 10
+    [3] 返回 f矩形数字遮罩(字符, (fract(字符坐标.x), 字符坐标.y))
+
+函数 f主图像(像素坐标, 时间日期鼠标):
+    颜色 = f绘制黑底与水平中线()
+    曲线y = f把正弦值映射到屏幕高度(像素坐标.x)
+    曲线斜率 = f把正弦导数换算到像素空间(像素坐标.x)
+    [4] 曲线距离 = abs(像素坐标.y - 曲线y) / sqrt(1 + 曲线斜率^2)
+    颜色 = f绘制一像素红色曲线与两个交互点(颜色, 曲线距离, 鼠标)
+    [5] 依次打印曲线值时间年月日时分秒共8组数值
+    如果 鼠标.x > 0: 再打印归一化鼠标x与y
+    返回 颜色
+```
+
+#### 逻辑梳理
+
+1. 单 Image pass、无通道资源；字形、图表和输入值都由程序生成。
+2. 默认 SampleDigit() 用最多 3 个矩形的奇偶覆盖构造数字、小数点和负号；BITMAP_VERSION 可切到 4×5 位图取位。
+3. PrintValue() 让每个片元按自身字符列决定空白、符号、小数点或数字，再调用一次 SampleDigit()。
+4. 正弦曲线使用解析导数换算到屏幕像素空间，以斜率修正垂直距离。
+5. 主图固定打印曲线值、shader 时间、年月日和时分秒共 8 组；鼠标有效时再打印 x/y 两组。
+6. 图层按中线、曲线、蓝点、绿点、数字顺序反复 mix，后画内容覆盖前层。
+
+#### 关键算法
+
+1. 矩形 XOR 字形。 InRect() 给出硬二值覆盖，最多三矩形相加后取模 2，重叠区被挖空。把取模改成钳制后，0/6/8/9 内部会被填实。备选位图版把 20 位字形存入 float，再按 x+4y 取位；两版都没有导数 AA。
+
+2. 逐片元十进制拆位。 PrintValue() 以 log2(abs(v))/log2(10) 找最高位，以 pow(10,digitIndex) 取当前位。0.0001 只缓解部分误差；输入 0 仍会先求 log2(0)，移植时应显式处理，源码也声明读数不总准确。
+
+3. 调用成本随标签数增长。 每个 PrintValue() 都调用一次 SampleDigit()，且没有按矩形边界提前裁剪。主图每片元固定 8 次，iMouse.x>0 时 10 次。
+
+4. 斜率修正曲线距离。 这对应二维曲线距离的核心与外晕分层的一阶补偿：abs(y-f(x))/sqrt(1+f'(x)^2)。本例只有一像素红色核心，没有外晕；删除分母后正弦斜坡会显得更粗。
+
+5. 调试 HUD 覆盖协议。 日期 3 次、时钟 3 次、曲线值与 iTime 各 1 次。删除全部 PrintValue 后仍保留交互正弦图，但失去数值诊断用途。
+
+#### 难点效果怎样形成
+
+- 零贴图数字来自矩形奇偶填充，不是字体图集。非整数字号会直接暴露硬边锯齿。
+- 均匀曲线线宽来自解析导数分母；删掉它不会改变路径，只改变斜坡处粗细。
+- 跟随曲线的标签来自按鼠标 x 第二次求 GetCurve()，与整屏逐 x 绘制是独立调用。
+- 调试感来自固定像素字号 (8,15) 和绝对位置，不提供通用排版或精确十进制格式化。
 
 **独特亮点**
 
@@ -535,7 +1295,7 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **对照阅读**
 
-#863 Pangram / 无纹理的程序线段字体 shader、#223 Decodering / 透视字体图集数据墙 shader、#302 Digital Rain / 最小 Matrix 数字雨 shader、#344 SDF Texture Font / 高价值的 SDF 字体参考
+#863 Pangram / 无纹理的程序线段字体 shader、#344 SDF Texture Font / 高价值的 SDF 字体参考、#973 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader、#386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...
 
 **边界与注意**
 
@@ -559,7 +1319,70 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **做法拆解**
 
-### 当前代码阅读 单 Image pass。cpu(p) 用三个字符格绘制 C/P/U：r 是矩形距离，rr 是圆角矩形距离，通过 min/max 布尔组合得到三个字母。dp 和 pw 控制边缘硬度与厚度。 main_ 是 55 秒循环的关键帧控制器，把 vr1..vr10 和颜色 co 在多个 5 秒阶段之间插值。它控制缩放、透视、颜色、火焰显隐、体积背景和字形边缘参数。flx 用 3D value noise fBm 和调色向量生成流动纹理；sk 给文字做水平折线扭曲。 主函数先加入微小镜头抖动和镜头透视缩放，再调用 cpu 得到字形 mask；通过邻域差分估计字形法线，做简单光照和边缘高光。随后用字形法线扰动后的坐标采样 flx，形成糖果/火焰质感。末尾还有 64 步体积循环，沿视线穿过噪声球壳，按时间参数叠加橙蓝火焰或烟雾背景。 ### 教学拆解建议 - 标签建议：text SDF、logo shader、rounded rectangle、pseudo normal、timeline control、volumetric flame。 - 手册中建议把 cpu mask -> normal -> flx material -> volume background 画成层级图。 - 前端可提示“只支持 CPU 字样”，避免被误解成任意中文/英文字体系统。 ### 学习拆解与改写 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照。难度…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::SDF光线步进与几何缓冲
+
+函数 f选择五秒效果段(时间):
+    局部时间 = 时间 mod 55
+    [1] 依次检查11个五秒区间并在命中后返回:
+        缓动 = f平滑三次曲线(区间进度)
+        更新形变字重颜色噪声辉光与体积参数
+    返回 当前参数组
+
+函数 fCPU文字距离(二维坐标, 字重参数):
+    [2] 把x放大3倍并按floor(x)选择C、P或U
+    用圆角盒距离与盒差集构造该字母
+    返回 pow(clamp(距离 * dp, 0, 1), pw)
+
+函数 f主图像(像素坐标):
+    参数 = f选择五秒效果段(时间)
+    [3] 坐标 = f应用微抖动鱼眼径向缩放纵横比与波形扭曲(像素坐标, 参数)
+    低频文字 = fCPU文字距离(坐标)
+    高频文字 = fCPU文字距离(坐标, 新dp与pw)
+    梯度 = f用四次额外CPU文字距离做中心差分(坐标)
+    法线 = normalize(梯度.x, 梯度.y, 0.06)
+    纹理色 = f三频程序噪声两次相乘(变形坐标, 时间)
+    [4] 表面色 = f按法线光照边缘遮罩纹理色与指数颜色参数合成()
+
+    射线位置 = (0,0,4); 步编号 = 1
+    [5] 最多循环 64 次:
+        椭球距离 = f有噪声扰动的长椭球距离(射线位置)
+        字体耦合距离 = abs(低频文字 * 参数 - 偏移 + 椭球距离)
+        步长 = min(100 - length(位置), 字体耦合距离) + 0.02
+        射线位置 += 步长 * 射线方向
+        如果 步长 < 0.02: 记录步编号并结束
+    返回 表面色 + f按步编号和位置添加体积辉光(参数)
+```
+
+#### 逻辑梳理
+
+1. 单 Image pass、无通道输入；噪声、CPU 字样、光照、镜头和体积层均为程序计算。
+2. main_() 用 mod(iTime,55) 选择 11 个五秒段，每段设置 vr1..vr10 与 co 后立即 return。
+3. cpu() 将横向分成三格，用圆角盒、盒差集和幂次阈值绘制 C/P/U；主函数每片元固定调用 6 次。
+4. 坐标经历相机微抖动、两次径向形变、纵横比修正和 sk() 波形扭曲；四次邻域 cpu() 形成伪法线。
+5. flx() 每次叠加 3 个频率的程序噪声，主函数调用两次并相乘形成彩色糖果纹理。
+6. 最后沿视线最多 64 步推进噪声椭球与文字耦合场，名义命中阈值为 0.02，以步编号控制附加辉光。
+
+#### 关键算法
+
+1. 55 秒键控参数轨道。 11 段均为 5 秒，scv() 使用 t²(3-2t) 缓动。de=2 时有效过渡分母为 3，区间后部参数保持端值。删除某段会让对应五秒沿用全局默认参数，并非自动衔接相邻段。
+
+2. 三字母距离与六次调用。 cpu() 通过 floor(q.x) 选择 C、P、U 之一，字母由 min/max 和取负盒距离组合。主函数先求 ll、lc，随后 x/y 差分各两次，共 6 次；dp、pw 是全局副作用，第二次前被改写。
+
+3. 级联坐标形变。 两个径向乘法、vr8 缩放、纵横比和波形偏移都发生在字形查询前，所以轮廓、法线和纹理一起变形。删除 sk() 项会去掉横向波浪，但鱼眼和脉冲缩放仍保留。
+
+4. 三频噪声糖果材质。 每次 flx() 调用 pn() 3 次，两个 flx() 共 6 次程序噪声查询；相位生成 RGB 权重，再由 vr1/vr3/co 调节。删除第二个乘法噪声后细碎交叉调制消失。
+
+5. 直接体积步进。 它借用SDF 光线步进与几何缓冲的距离推进，但不输出几何缓冲，也不检查最大射程。每个活动步骤调用 pn() 2 次，最多 64 步；d 总加 e=0.02，严格的 d<e 只可能受负场或数值误差影响，实际常耗尽预算。
+
+#### 难点效果怎样形成
+
+- 连续广告式变形由 11 段参数轨道驱动。固定 vr8/vr9/vr10 后字样仍在，但缩放、鱼眼与镜头节奏消失。
+- 糖果浮雕来自文字距离差分法线、固定光向和边缘遮罩；删掉四次差分后只剩平面纹理字。
+- 流动彩色表面来自两组多频噪声相乘。删除 co 指数只会变得平淡，不改变字形轮廓。
+- 后方能量雾来自 64 步耦合场。删除循环可显著降成本，保留清晰 CPU 文字与糖果材质，但空间辉光消失。
 
 **独特亮点**
 
@@ -573,7 +1396,7 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **对照阅读**
 
-#859 vt220 coding at night edition / 复古 VT220 夜间编码 shader、#228 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#650 The Typist / 紧凑的字符散景 shader、#863 Pangram / 无纹理的程序线段字体 shader
+#859 vt220 coding at night edition / 复古 VT220 夜间编码 shader、#75 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程、#386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#228 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道
 
 **边界与注意**
 
@@ -596,7 +1419,58 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **做法拆解**
 
-### 当前代码阅读 单 Image pass。character(n, p) 把一个整数 n 当作 5x5 字符位图，先把局部坐标量化到 0..4，再通过 bit shift 测某一位是否为 1。这样一个字符只需一个整数常量。 主函数按 8 像素块采样输入视频：floor(pix/8.0)*8.0/iResolution.xy 让同一字符块使用同一个源颜色。灰度用标准近似权重 0.3R + 0.59G + 0.11B，再通过阈值选择 :、*、o、&、8、@、# 等有限字符。源码里还保留了更完整的 A-Z/0-9 字符表阈值，但被注释掉。 局部字符坐标 mod(pix/4.0, 2.0)-1.0 决定当前像素在字形内部的位置。鼠标按下时输出黑白字符，不按时输出源颜色乘以字符 mask，形成彩色 ASCII。 ### 学习拆解与改写 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期。难度 2，定位：教程样本。 学习说明： 一个经典 bitmap-to-ASCII shader。它把输入视频按 8 像素块降采样，根据灰度选择整数编码的 5x5 字符，再用字符 mask 决定输出彩色或黑白像素。 学习要点： - ASCII 后处理的核心是“块采样源图 -> 灰度选字符 -> 字符 bitmask 输出像素”，不是普通像素化滤镜。 - 5x5 小字号字符可以用整数 bitmask 表示，按位测试比采样字体纹理更轻、更适合 shader 内部演示。 - 源图要先按字…
+#### 整体流程伪代码
+
+```text
+函数 f读取字符位(字符整数, 局部坐标):
+    [1] 位图坐标 = floor(局部坐标 * (-4,4) + (2.5,2.5))
+    如果 位图坐标任一分量不在0到4: 返回 0
+    位索引 = round(位图坐标.x) + 5 * round(位图坐标.y)
+    返回 (字符整数右移位索引) 按位与 1
+
+函数 f按灰度选字符(源颜色):
+    [2] 灰度 = 0.3 * R + 0.59 * G + 0.11 * B
+    字符 = 最暗字符4096
+    依次检查0.2到0.8的7个阈值:
+        如果 灰度超过阈值: 字符 = 当前更密字符
+    返回 字符
+
+函数 f主图像(像素坐标, 视频, 鼠标):
+    [3] 块起点 = floor(像素坐标 / 8) * 8
+    源颜色 = f线性采样视频(块起点 / 分辨率)
+    字符整数 = f按灰度选字符(源颜色)
+    局部坐标 = mod(像素坐标 / 4, 2) - 1
+    遮罩 = f读取字符位(字符整数, 局部坐标)
+    [4] 如果 鼠标按下: 输出颜色 = (遮罩,遮罩,遮罩)
+    否则: 输出颜色 = 源颜色 * 遮罩
+    返回 输出颜色与alpha1
+```
+
+#### 逻辑梳理
+
+1. 单 Image pass 的 iChannel0 是 linear、clamp 的 .webm 视频，无 Buffer、反馈或 warm-up。
+2. 每个片元把坐标对齐到 8 像素块起点，同块使用同一个视频 UV 和源颜色。
+3. 固定亮度权重得到灰度，7 个递增 if 依次覆盖字符编号，最终选择 8 个密度等级之一。
+4. mod(pix/4,2)-1 建立 8×8 块内坐标，character() 再量化并读取整数编码的一个 5×5 bit。
+5. 每片元恰好采样视频 1 次、调用 character() 1 次，无循环；注释中的完整字符表不参与运行。
+6. iMouse.z>0.5 时输出黑白遮罩，否则保留块颜色并乘字符遮罩。
+
+#### 关键算法
+
+1. 单整数 5×5 位图。 character(n,p) 用索引 x+5y 从 25 位中取字形。x 乘 -4 会横向翻转；越过 0 至 4 的坐标返回 0。输入块是 8×8，但点亮模式来自 5×5 量化位。
+
+2. 亮度到字符密度阶梯。 灰度权重为 0.3/0.59/0.11，阈值为 0.2 至 0.8。独立 if 让高阈值覆盖低阈值，所以亮部最终使用更密的 #。它是亮度量化，不是字符识别；当前运行版只有 8 级。
+
+3. 块起点单点采样。 UV 是 floor(pix/8)*8/iResolution，不是块平均。每片元仍做 1 次 texture，只是同块 UV 相同；改成块平均可减轻高频闪烁，但采样数会增加。
+
+4. 彩色与黑白只改合成层。 鼠标分支不重算灰度或字符。固定彩色不会改变字形；视频缺失时源色为黑，彩色输出接近黑，而算法没有跨帧收敛条件。
+
+#### 难点效果怎样形成
+
+- ASCII 观感由 8 像素块采样、8 级选字、5×5 位图重绘三层离散化叠加；只保留第一层会退化成普通像素化。
+- 字形稳定依赖同块共享源色和字符。去掉块对齐后，同一字符内部会按不同源像素选字并碎裂。
+- 终端式黑白模式只替换末端颜色，因此按下鼠标时轮廓不变，可用于核对字符密度。
+- 本地黑屏来自视频资源。把 iChannel0 换成有效静态图可首帧显示；给定常色则整屏选择同一密度字符。
 
 **独特亮点**
 
@@ -610,7 +1484,7 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **对照阅读**
 
-#302 Digital Rain / 最小 Matrix 数字雨 shader、#418 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#344 SDF Texture Font / 高价值的 SDF 字体参考、#613 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader
+#75 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程、#418 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#432 font morph / SDF 字体 morph 小品、#302 Digital Rain / 最小 Matrix 数字雨 shader
 
 **边界与注意**
 
@@ -634,7 +1508,78 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **做法拆解**
 
-### 当前代码阅读 这个 shader 把字体纹理当作距离场来做 3D 化。font_from_screen 把局部屏幕坐标映射到 16x16 glyph atlas，sample_dist_gaussian 从纹理中采样近似字体距离。approx_font_dist 用 glyph atlas 和一个矩形外框估计字符距离，map 会在当前字母和相邻字母之间根据时间插值，形成从 A 到 Z 的旋转/切换。 castRay 是 IQ 风格的距离 marcher，用 map(ro+rd*t) 追踪字形表面。shade 对命中处上色，scribble 则生成背景手绘符号/涂鸦纹理。鼠标可沿字母表 zig-zag，左下点击回到自动动画。 ### 教学拆解建议 - 教学书中和 text/glyph atlas、SDF font、distance-field typography 放在同一小节。 - 可补“两个正交 2D 字形距离场求交得到 3D 字母”的示意。 - 前端标签建议补 glyph-distance-field、typography-raymarch、atlas-texture-input、cc-by-nc-sa。 ### 学习拆解与改写 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching。难度 4，定位：参考样本。 学习说明： 一个基于 glyph atlas 距离采样的 3D 字体旋转 shader。它把 2D 字形近似成可 raymarch 的距离场…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::SDF光线步进与几何缓冲
+
+函数 f高斯采样字形距离(图集UV):
+    加权和 = 0
+    [1] 对3乘3邻域循环:
+        距离 = f采样字体Alpha(图集UV - 邻域偏移) - 127/255
+        以(1,2,1)外积权重累加
+    返回 加权平均
+
+函数 f三维字形场(位置, 字母时间):
+    当前字母, 下一字母, 下下字母 = f从时间取连续三个大写字母()
+    [2] xy距离 = f高斯字形距离(位置.xy, 当前与下下字母末段过渡)
+    zy距离 = f高斯字形距离(位置.zy, 下一字母)
+    返回 max(xy距离, zy距离), xy距离, zy距离
+
+函数 f追踪字形(射线):
+    距离 = 0.002; 行进 = 0
+    [3] 最多循环80次:
+        如果 abs(距离) < 0.001 或 行进 > 8: 跳过本轮
+        行进 += min(0.25, 距离)
+        距离组 = f三维字形场(射线点)
+    如果 行进>8 或 abs(距离)>0.004: 返回 未命中
+    返回 行进与两个分量距离
+
+函数 f涂鸦背景(像素坐标):
+    [4] 对当前随机格周围3乘3邻域循环:
+        随机量 = f采样噪声纹理(格中心)
+        图元距离 = f按随机w选择方框斜线圆或三角()
+        累计最近距离
+    返回 f硬阈值涂鸦遮罩()
+
+函数 f主图像(像素坐标, 鼠标, 时间):
+    字母时间 = 0.45 * max(0, 时间-2)
+    如果 鼠标位置越过复位区: 字母时间 = f按四行蛇形路径换算鼠标位置()
+    背景 = f涂鸦背景(像素坐标)
+    [5] 视图旋转 = f按字母小数进度构造Y轴四分之一转与中段X抬升()
+    如果 点击起点有效: 背景 = f叠加蛇形交互路径(背景)
+    命中 = f追踪字形(旋转后的正交射线)
+    如果 命中: 颜色 = f按两个分量距离分区并绘制交线描边()
+    返回 f伽马校正(颜色)
+```
+
+#### 逻辑梳理
+
+1. 单 Image pass；iChannel0 是 1024²、16×16 字符的 SDF 字体图，iChannel1 是重复噪声纹理。
+2. sample_dist_gaussian() 对每个字形查询固定采 3×3 共 9 次，approx_font_dist() 再与字符外框相交。
+3. map() 无条件查询 xy 平面的当前/下下字母和 zy 平面的下一字母，共 3 个字形，即每次 map() 27 次字体采样。
+4. 两个字形距离取 max 形成三维交集；小数进度 0.9 至 1.0 期间，xy 字形经当前与下下字母的并集过渡。
+5. castRay() 最多 80 步，单步封顶 0.25，停止查询条件是 abs(h)<0.001 或距离超过 8，循环后再要求 abs(h)<=0.004。
+6. 背景另做 3×3 共 9 次噪声采样；鼠标把四行蛇形路径映射为字母时间，并在有效点击时绘制路径提示。
+
+#### 关键算法
+
+1. 3×3 字体距离滤波。 权重是 (1,2,1) 的二维外积，总权重 16，每次查询 9 次 textureLod(...,0)。它平滑 uint8 SDF 量化，但固定一个纹素偏移，不随投影导数变化。
+
+2. 两个正交字形的三维交集。 da 来自 pos.xy，db 来自 pos.zy，max(da,db) 要求点同时位于两种二维字形内部。末段先以 min(da,dc) 扩张，再混到 dc，让旋转换字不完全断裂。
+
+3. 高成本有限步进。 这对应SDF 光线步进与几何缓冲的命中骨架，但直接着色、不写 G-buffer。80 次 map() 加命中后一次复查的理论上限是 81×27=2187 次字体采样；shade() 再次 map(pos) 决定双色分区和交线。
+
+4. 程序涂鸦背景。 scribble() 对 9 个随机格各采一次 iChannel1，按随机 alpha 选方框、斜线、圆或三角轮廓，最后用硬 step。删除它不影响字形追踪。
+
+5. 时间与鼠标共用字母参数。 自动时间在两秒后开始；保存的 iMouse.xy 越过阈值就覆盖自动时间，四行奇偶反转构成蛇形索引。左下区域不覆盖，因而可恢复动画。
+
+#### 难点效果怎样形成
+
+- 立体转牌来自 xy/zy 两个字形交集和视图四分之一转。删除任一分量后只剩沿第三轴延伸的二维字形板。
+- 连续换字来自最后 10% 进度的当前/下下字母并集过渡；删掉该分支会在边界瞬间跳变。
+- 红色交线来自 abs(da-db) 的窄平滑带。删除描边只保留橙紫两区，几何不变。
+- 背景和字形滤波相互独立。 关背景可省 9 次噪声采样；字体改单点后每次 map() 从 27 降到 3，但字缘更粗糙。
 
 **独特亮点**
 
@@ -648,7 +1593,7 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **对照阅读**
 
-#370 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#613 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#346 A quine / 在黑底左上角显示一大块细小灰白文字、#650 The Typist / 紧凑的字符散景 shader
+#913 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#370 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#973 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader、#75 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程
 
 **边界与注意**
 
@@ -662,7 +1607,7 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 - 深读：[doc](../../../01-深读源文档/逐篇分析/XtfyRS-_Sprite_Sheet_Text_Rendering.md)
 - 学习位置：01 片元语言与二维构造 / 字形寻址、位图数据与 Shader 排版
 - 难度与角色：1 / 教程，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_encoded_sprite_text_sdf_deep）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_encoded_sprite_text_sdf_deep）
 - 技术标签：本章核心技术
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -672,7 +1617,64 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **做法拆解**
 
-### 当前代码阅读 GlyphSDF 负责从 16x16 字体图集中取某个 ASCII 字符的距离值： p 是当前字符格内的 0..1 坐标；char 是 ASCII 编号；fract(vec2(char, 15-floor(char/16))/16) 算出字符在图集中的格子偏移。采样 .w 通道并减去 127/255，说明字体纹理的 alpha 通道存的是 signed distance field 中心值。乘 2 后把距离范围放大，便于后面做边缘 smoothstep。 Text 函数先定义字符比例和格子大小： t 是当前像素落在哪个字符 cell。接下来大量 v = t.y == ... ? ... : v; 代码就是编码后的文本数据。每一行根据 t.y 选择段落行，再根据 t.x 的范围选择某个 uint。注释说明每个 uint 存 4 个字符，因此这是一个把二维文本表压缩到 shader 代码里的方案。 取字符时使用： 概念上这是从选中的 uint 里按 byte offset 取出一个 ASCII 编号。更可移植的写法通常会显式使用当前 4 字符块内的局部索引；这个示例来自编码器输出，依赖目标环境对整数移位的行为，移植到不同 GLSL/HLSL 管线时要重新检查。 拿到 char 后，代码把当前像素转换到字符 cell 内： 因为 glyphRatio 为 2，x 坐标要向中心压缩，避免字符横向过宽。GlyphSDF(posInCell, char) 得到距离值后，smoothstep(-.04, +.04, sdf) 用来抗锯齿混合背景和文字颜色。空字符 char == 0 时不绘制。 主函数只是构…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::着色器端字形寻址覆盖与排版
+函数 f解码字符(字符格):
+    [1] 按字符格.y从13行编码数据中选行
+    按字符格.x所在的4字符块选择32位整数
+    如果 字符格.x不在[0,48): 返回 空字符
+    返回 f右移并截取低8位(整数, 8 * 字符格.x)
+
+函数 f采样字形距离(格内坐标, ASCII):
+    如果 格内坐标超出0到1: 格内坐标 = (0,0)
+    [2] 图集格 = (ASCII mod 16, 15 - floor(ASCII / 16))
+    图集UV = 格内坐标 / 16 + 图集格 / 16
+    返回 2 * (f采样字体Alpha(图集UV) - 127/255)
+
+函数 f绘制段落(文本坐标, 背景色):
+    字格尺寸 = (6,12)
+    字符格 = floor(文本坐标 / 字格尺寸 + 1e-6)
+    ASCII = f解码字符(字符格)
+    格内坐标 = f转换到字格0到1(文本坐标, 字符格)
+    格内坐标.x = f按2比1比例向中心压缩(格内坐标.x)
+    距离 = f采样字形距离(格内坐标, ASCII)
+    [3] 如果 ASCII != 0:
+        背景色 = f混合(深灰, 背景色, f平滑阶跃(-0.04, 0.04, 距离))
+    返回 背景色
+
+函数 f主图像(像素坐标):
+    文本坐标 = f保持纵横比后缩放100并平移(像素坐标)
+    [4] 背景色 = f生成垂直灰度渐变()
+    返回 f绘制段落(文本坐标, 背景色)
+```
+
+#### 逻辑梳理
+
+1. 单 Image pass 只绑定一张 mipmap、repeat 的 16×16 SDF 字体图集。
+2. 屏幕坐标保持纵横比后放大 100 并平移，Text() 再用 (6,12) 逻辑字格求当前列和行。
+3. 13 条行选择表达式保存离线编码文本；每个 uint 打包 4 个 ASCII，空行或范围外返回 0。
+4. 当前片元只选择一个整数并取一个 byte，然后把字格内坐标按 glyphRatio=2 横向压缩。
+5. GlyphSDF() 把 ASCII 映射到 y 翻转的图集格，每片元恰好采样字体纹理 1 次。
+6. 非空字符以固定 [-0.04,0.04] 阈值混合深灰文字；空字符不混色，但纹理采样已经发生。
+
+#### 关键算法
+
+1. 四字符整数打包。 每行以 t.x<4、<8 等边界选 32 位块。源码实际右移 uint(8.0*t.x)，没有显式取 t.x mod 4；列号大于等于 4 时移位量达到 32，跨 GLSL/驱动移植存在语义风险，稳妥写法应使用块内索引。
+
+2. 单次 SDF 图集采样。 本例沿用着色器端字形寻址、覆盖与排版，字符编号来自打包长文本。GlyphSDF() 输入字格内坐标和 ASCII，输出以 127/255 为零点、放大 2 倍的有符号距离。图集 y 为 15-floor(char/16)；越界坐标被改成 (0,0) 而非提前返回，所以成本恒为一次 texture。
+
+3. 固定宽度覆盖率。 smoothstep(-0.04,+0.04,sdf) 生成字缘过渡，但不是导数自适应宽度。换缩放或图集后字重可能变化；横向中心压缩负责窄体等宽观感。
+
+4. 主函数只做构图。 背景渐变、*100 缩放和平移不参与字符解码。删除背景渐变后文本完全保留；删除平移只会让段落离开当前画面位置。
+
+#### 难点效果怎样形成
+
+- 长段落效率来自离线整数表：每片元只定位一个字格、选一个整数、解一个 byte、采样一次图集。
+- 平滑字缘来自 SDF 零线和双边 smoothstep；替换为 step 后内容不变，但斜线与曲线出现硬锯齿。
+- 窄体排版由固定字格与 x 压缩共同形成；删除压缩后字形横向撑满，视觉字距明显减小。
+- 维护边界是固定文本和固定换行。删除任一行的编码只会清空该行，shader 不会解析字符串或自动重排。
 
 **独特亮点**
 
@@ -686,7 +1688,7 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **对照阅读**
 
-#252 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架、#400 Ascii Art / 经典 bitmap-to-ASCII shader、#344 SDF Texture Font / 高价值的 SDF 字体参考、#613 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader
+#432 font morph / SDF 字体 morph 小品、#252 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架、#400 Ascii Art / 经典 bitmap-to-ASCII shader、#863 Pangram / 无纹理的程序线段字体 shader
 
 **边界与注意**
 
@@ -710,7 +1712,73 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **做法拆解**
 
-### 当前代码阅读 字母基于 3 列 x 7 行的点阵网格。源码先把一批网格点命名为 A_、B_、C_、G_、H_ 等： grid(vec2 letterspace) 把这些网格点映射到字母局部空间。字母笔画由 t(from,to,p) 画线段，实际距离计算在 minimum_distance 和 textColor 中。 minimum_distance(vec2 v, vec2 w, vec2 p) 是标准点到线段距离。它先把点投影到线段所在直线，再 clamp 到线段范围内，最后返回距离。textColor 用距离生成两层墨迹： 第一层是较实的笔画，第二层是更宽的 glow。这样线段字体天然带发光边。 每个字母是宏。例如 A(p) 由五条线段组成，画完后 caret.x += 1.0，让后续字母向右移动： 这种写法很手工，但好处是每个字母的结构清晰。_( ) 用于空格，newline() 把 caret 重置到行首并向下移动。 r() 根据当前 coord、分辨率和 caret 位置计算当前字母的局部坐标： 主函数每一帧都从 caret_origin 开始，按顺序调用字母宏： 因此这不是字符串解析器，而是手工排版的函数调用序列。 打字动画来自全局 count 和 gtime。每调用一次 t，count++；如果当前笔画编号大于 gtime*20.0，就返回 0： 这意味着时间越往后，越多笔画被允许显示。time=mod(iTime,11.0) 让整段文字循环出现。 最终 d 被横向 sin 调制，再加到背景绿色上。暗角由 xy.x*xy.y*(1-xy.x)*(1-xy.y) 形成，背景里还有随 y 和时间…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::二维SDF组合与覆盖率
+
+函数 f线段距离(起点, 终点, 点):
+    长度平方 = dot(终点-起点, 终点-起点)
+    如果 长度平方 == 0: 返回 length(点-起点)
+    [1] 投影 = dot(点-起点, 终点-起点) / 长度平方
+    如果 投影 < 0: 返回 length(点-起点)
+    如果 投影 > 1: 返回 length(点-终点)
+    返回 length(点 - (起点 + 投影*(终点-起点)))
+
+函数 f线段墨迹(网格起点, 网格终点, 字形局部点):
+    [2] 距离 = f线段距离(f映射3乘7网格(起点), f映射3乘7网格(终点), 字形局部点*20)
+    核心 = f平滑阶跃变换(距离, 笔画宽度)
+    外晕 = f更宽平滑阶跃变换(距离, 笔画宽度)
+    返回 核心 + 外晕
+
+函数 f受时间限制的线段(起点, 终点, 点, 时间):
+    全局线段计数 += 1
+    [3] 如果 全局线段计数 > 时间 * 20: 返回 0
+    返回 f线段墨迹(起点, 终点, 点)
+
+函数 f绘制短句(像素坐标):
+    caret = (2.4,0.7); 累计墨迹 = 0
+    [4] 按宏顺序展开三行The quick brown fox jumps over the lazy dog...
+        字母宏累加1到5条f受时间限制的线段并使caret.x增加1
+        空格使caret.x增加1.5; 换行重置x并使y减0.18
+    返回 累计墨迹
+
+函数 f主图像(像素坐标, 时间):
+    局部时间 = 时间 mod 11
+    背景 = f生成两层纵向正弦暗纹()
+    墨迹 = f绘制短句(像素坐标)
+    [5] 墨迹 = clamp(墨迹 * 横向移动脉冲, 0, 1)
+    颜色 = 背景 + (0.5,1,0.85) * 墨迹
+    返回 f乘四边暗角(颜色)
+```
+
+#### 逻辑梳理
+
+1. 单 Image pass、无纹理和循环；3×7 网格点、26 个字母与句子都由预处理宏展开。
+2. 每个字母由 1 至 5 条有限线段组成，字母宏结束时把全局 caret.x 增加 1；空格和换行单独推进排版。
+3. r() 用当前 caret 把屏幕像素转成当前字母局部坐标，grid() 再把网格点映射到字形空间。
+4. t() 每遇到一条线先增加全局 count，仅当 count<=mod(iTime,11)*20 时才求线段墨迹。
+5. 完整 pangram 共展开 120 次 t()；每个 11 秒周期前 6 秒逐段显现，后约 5 秒保持完整，然后瞬间重置。
+6. 核心与外晕相加后还乘横向时间脉冲，最终叠加到动态暗背景并乘四边暗角。
+
+#### 关键算法
+
+1. 带退化保护的有限线段距离。 这对应二维 SDF 组合与覆盖率的线段骨架。源码先检查长度平方为零，字母 I 和句点可安全使用同点线段；投影落在区间外时显式返回端点距离。
+
+2. 核心与外晕双层墨迹。 textColor() 对同一 nearLine 加两条 smoothstep：第一条较窄且强，第二条更宽，形成发光。删除外晕后骨架仍完整但失去柔光；删除核心后只剩模糊细线。
+
+3. 全局计数驱动逐笔显现。 count 是片元内全局变量，每个 t() 都递增，即使超过阈值也继续执行后续宏，只是不再求 textColor()。最大实际线段距离调用数从周期开始的 0 线性增加到 120。
+
+4. 宏排版与副作用。 字母宏既返回线段和又修改 caret.x，执行顺序是语义的一部分。第三行源码写成 d += d += T(r())，会让此前累计值在右结合复合赋值中被重复放大；它不是普通的一次 T 累加。
+
+5. 横向闪烁与暗角包装。 墨迹乘 0.75+0.5*sin(...) 后钳制，产生沿 x 移动的亮度波；暗角使用 pow(100*x*y*(1-x)*(1-y),0.4)。删除两者仍保留完整文字与逐笔动画。
+
+#### 难点效果怎样形成
+
+- 手写线框字来自 3×7 节点之间的有限线段，不依赖字体贴图。把线段距离换成无限直线会在端点外产生多余笔画。
+- 逐笔输入感来自 120 个固定调用的全局序号阈值。删除 count 分支后整句从首帧完整出现。
+- 霓虹感来自核心加外晕，再叠加青绿色通道比例。只保留核心会更像普通矢量描边。
+- 老显示器氛围来自背景正弦、横向脉冲和暗角，三者都不参与字形几何，可独立删除验证。
 
 **独特亮点**
 
@@ -724,7 +1792,7 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **对照阅读**
 
-#611 runes / 程序符文生成 shader、#132 Numbers / 无贴图数字打印和调试图表 shader、#386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#859 vt220 coding at night edition / 复古 VT220 夜间编码 shader
+#386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#132 Numbers / 无贴图数字打印和调试图表 shader、#611 runes / 程序符文生成 shader、#859 vt220 coding at night edition / 复古 VT220 夜间编码 shader
 
 **边界与注意**
 
@@ -748,7 +1816,58 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **做法拆解**
 
-### 当前代码阅读 单 Image pass，核心是极短代码压缩。片元坐标先经旋转矩阵和时间驱动的正弦角度变换成射线方向，p.z += T 让采样空间持续向前推进，p.y = abs(abs(p.y)-1.) 把空间折叠成上下对称的通道。 主循环 R++ < 66. 负责沿射线累积颜色。每一步用 ceil(p*4.) 取得离散格点，再通过 fract(dot(..., sin(...)) + X) 构造伪随机值。X.g += 4. 把颜色压到绿色字符主题上。 字符形状来自纹理 alpha：texture(iChannel0, (p.xz+ceil(T+X.x))/4.).a 被 smoothstep 和高次幂放大成 glyph mask。变量 M 同时影响距离步进和亮度分母；当采样点靠近字符笔画时，I += ... / M/M / exp(A*.1) 会产生强烈的荧光累积。 原作注释里还保留了 499 字符的展开版，方便看出它是随机格点、纹理字符、指数雾化和短 raymarch 的组合，而不是复杂场景建模。 ### 教学拆解建议 - 标签建议：code golf、Matrix tunnel、glyph texture、discrete grid、short raymarch、emissive accumulation。 - 手册中建议把 399 字符版和注释中的 499 字符展开版一起讲。 - 前端可标注“依赖 iChannel0 字符纹理”，用于解释本地预览差异。 ### 学习拆解与改写 主学习章节：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧。辅助…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::压缩GLSL中的未初始化状态与循环求值顺序
+引用 公共逻辑::固定深度层程序场累积
+函数 f渲染像素(像素坐标, 时间, 字形纹理):
+    [1] 按目标运行环境的零寄存器假设初始化输出循环计数和沿程状态
+    固定循环 66 次:
+        分辨率向量 = (宽, 高, 高, 高)
+        射线方向 = f按沿程状态和时间摆动屏幕方向(像素坐标, 分辨率向量)
+        采样点 = 沿程状态 * 射线方向
+        采样点.z += 时间
+        采样点.y = f双重绝对值折叠(采样点.y)
+
+        [2] 格元坐标 = f向上取整(4 * 采样点)
+        格元随机量 = f按格元与分辨率生成四通道哈希(格元坐标)
+        格元随机量.g += 4
+        字形UV = (采样点.xz + f向上取整(时间 + 格元随机量.x)) / 4
+        字形Alpha = f采样通道0(字形UV).a
+        字形变量 = 4 * f八次幂阈值(字形Alpha) - 5
+
+        [3] 沿程状态 += 0.6 * 采样点.y - (字形变量 + 2 * 沿程状态 + 3) / 67
+        [4] 输出 += f格元绿色与沿程状态着色(格元随机量, 沿程状态, 采样点.y)
+                   / (200 * 字形变量平方 * f指数(0.1 * 沿程状态))
+    返回 输出
+```
+
+#### 逻辑梳理
+
+1. 单 Image Pass；通道 0 是 repeat/linear PNG，alpha 被当作字形 atlas。资源只以 /media/a/...png 记录在 shader.json，本地 shader 目录没有该 PNG 文件。
+2. 若按原作者目标环境把 I/R/A 视作零，循环固定执行 66 次；R 仅是 post-increment 循环计数，真正决定沿射线采样距离的是 A。
+3. 每轮以 A 乘屏幕方向构点，p.z+=iTime 让字形场向前滚动，p.y=abs(abs(p.y)-1) 把上下空间折叠成对称通道。
+4. ceil(p*4) 将连续空间离散为格元，四通道 hash 决定颜色和字形偏移；每轮采样一次字形 alpha，满循环 66 次纹理读取。
+5. M 同时进入沿程状态更新与 1/M^2 亮度，A 也同时控制下一轮采样位置和指数衰减；输出是纯加法，没有表面命中、Alpha/透射率或提前停止。
+6. 短码含未初始化读取、带赋值的函数实参和反向 smoothstep(1,.5,alpha)，在 GLSL 规范层面都有可移植性边界，教学展开版应显式定义顺序和反向阈值函数。
+
+#### 关键算法
+
+1. 未初始化零值是假设而非 GLSL 保证。 按压缩 GLSL 中的未初始化状态与循环求值顺序展开，for(I*=R;R++<66.) 试图同时清输出和计数，A 也在首次构点前读取。只有假定相关寄存器初值为零时才得到 66 次稳定循环。工程改写应显式 I=0; A=0 并使用整数循环，否则可能从随机值、NaN 或错误步数开始。
+
+2. 离散格元 hash 存在表达式求值顺序依赖。 X=fract(dot(X=ceil(p*4.),sin(X))+X) 在 dot 的第一个实参里改写 X，第二个实参又读取 X；GLSL 不承诺函数实参求值顺序。预期语义应拆成“保存分辨率种子、计算 cell、再 hash”，否则不同编译器可能让 sin(X) 读取旧分辨率或新格元。空间折叠与 hash 本身没有停止条件。
+
+3. 字形变量把 atlas、步进和亮度耦合。 每轮一次 texture(iChannel0,...).a，再用反向边缘 smoothstep(1,.5,alpha) 的八次幂把结果压到 M∈[-5,-1] 的意图区间。规范规定 edge0>=edge1 时 smoothstep 结果未定义；可移植改写应写 1-smoothstep(.5,1,alpha)。M 不会在预期区间内过零，所以 1/M^2 有界，但字形与推进速度无法独立调参。
+
+4. 沿程状态是反馈递推而非距离场 march。 它接近固定深度层程序场累积的固定预算/直接加色骨架，但深度由状态 A 递推而非预设等距层。A += .6*p.y-(M+2A+3)/67 同时受折叠高度、字形和阻尼影响，下一轮位置再用新 A。颜色乘 (1.4-p.y)，远离通道时甚至可产生负贡献，再由 exp(.1A) 调节纵深。把字形纹理替换为常量 alpha 后，绿色格元、折叠隧道和 hash 闪动仍在，但所有格元共享同一 M，可辨认字符消失并退化为抽象发光网格。
+
+#### 难点效果怎样形成
+
+- 透视通道层：A*normalize(...) 给出深度，时间推进 z，双绝对值折叠把上下空间压成连续隧道壁。
+- 字符离散层：四倍格元化保证同一小体积共享 hash 与 atlas 偏移，纹理 alpha 才提供真正的 glyph 轮廓。
+- 绿色发光层：X.g+=4 直接偏置绿色，1/M^2 放大选定 alpha 区域，66 次加法再由 exp(.1A) 拉开纵深。
+- 删层验证：删除通道 0采样并固定 M=-3 后，隧道运动和绿色格元噪声继续运行，但字符笔画层完全消失，画面只剩体积化网格光点。
 
 **独特亮点**
 
@@ -762,7 +1881,7 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **对照阅读**
 
-#302 Digital Rain / 最小 Matrix 数字雨 shader、#650 The Typist / 紧凑的字符散景 shader、#418 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#400 Ascii Art / 经典 bitmap-to-ASCII shader
+#418 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#650 The Typist / 紧凑的字符散景 shader、#432 font morph / SDF 字体 morph 小品、#302 Digital Rain / 最小 Matrix 数字雨 shader
 
 **边界与注意**
 
@@ -785,11 +1904,71 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **做法拆解**
 
-### 当前代码阅读 单 Image pass，代码被压缩到很短。核心数据是 uint[] c，前半存 5x8 字符字形或字形索引，后半存被编码后的源码文本。全局 d 是当前像素在字形内部的局部坐标，y 是由屏幕坐标映射出的字符/源码位置。 e(b) 从 c[b] 中按 d.x*6+d.y 取一个 bit，判断当前像素是否属于字形。v(a,b,f) 用于从编码表中取某段文字或字符，n() 则负责中间长源码区域的布局：按 12 列模式输出标点、空白和编码数据。mainImage 翻转 y 后，把屏幕切成 5x8 字符格，只在左侧 480 像素范围内绘制 v(0,35,56)+n()+v(1847,431,64) 的组合。 ### 教学拆解建议 - 标签建议：quine、bitfield font、uint packing、code golf、fixed grid text、self-referential program。 - 手册中建议作为技巧附录，而不是放进材质或几何主线章节。 - 前端可标注“视觉弱、概念强”，帮助学习者理解它为什么值得收录。 ### 学习拆解与改写 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统。辅助关联：读 ShaderToy 工程、拆函数与调试、性能、压缩表达、Code Golf 与 Demoscene 技巧。难度 3，定位：案例样本。 学习说明： 一个 shader quine。它把字符字形和源码文本压缩进 uint 数组，再用位提取和固定字符网格把自己的源码画到屏幕上。 学习要点： - 小像素字体可把 5x8 字形压缩成…
+#### 整体流程伪代码
+
+```text
+函数 f读取字形位(字形位图):
+    位序 = 字符内坐标.x * 6 + 字符内坐标.y
+    [1] 返回 (字形位图 >> 位序) 与 1
+
+函数 f读取压缩文本片段(全局字符序号, 起点, 末偏移, 数据起始索引):
+    片段序号 = 全局字符序号 - 起点
+    如果 片段序号不在0到末偏移: 返回 0
+    六位字符码 = (数组[片段序号/5 + 数据起始索引] >> ((片段序号%5)*6)) 与 0x3f
+    [2] 返回 f读取字形位(数组[六位字符码])
+
+函数 f绘制数组正文(全局字符序号):
+    正文序号 = 全局字符序号 - 36
+    如果 正文序号不在0到1810: 返回 0
+    列内序号 = 正文序号 % 12
+    [3] 按列内序号输出空格、0x、数组字的8个十六进制半字节以及u逗号
+
+函数 f主图像(片元坐标, 分辨率):
+    翻转坐标.y = 分辨率.y - 片元坐标.y
+    整数像素 = f转整数(翻转坐标)
+    [4] 全局字符序号 = 整数像素.x/5 + (整数像素.y/8)*96
+    字符内坐标 = 整数像素 % (5,8)
+    如果 字符内坐标.y > 5 或 片元坐标.x > 480: 输出黑色
+    否则:
+        [5] 像素位 = f读取压缩文本片段(全局字符序号,0,35,56)
+                   + f绘制数组正文(全局字符序号)
+                   + f读取压缩文本片段(全局字符序号,1847,431,64)
+        输出 = (像素位, 像素位, 像素位, 像素位)
+```
+
+#### 逻辑梳理
+
+1. 唯一 Image pass 无纹理、交互、时间或反馈。全部字形与源码编码都存放在 151 个 uint 常量数组 c 中。
+2. 屏幕 y 先翻转，随后用 5x8 像素字符格、每行 96 字符布局；只使用格内前 6 行，所以真实字形是 5x6，另两行充当行距。y 与 d 是全局可变临时量，mainImage 必须先赋值，之后 e/v/n 才能隐式读取正确的字符序号和格内坐标。
+3. e(b) 以 d.x*6+d.y 的列优先位序读取一个字形像素。数组前部保存可由 6 位字符码索引的字形位图。
+4. v(a,b,f) 每个 32 位字打包 5 个 6 位字符码，用于绘制长度 36 的前缀和长度 432 的后缀。
+5. n() 覆盖中间 1811 个字符位置，把 151 个数组字逐个展开成固定 12 字符记录：布局列输出前后标点，中央 8 列输出每个 uint 的十六进制半字节。
+6. 三段函数每片元都会被调用，但各自范围互斥，实际可见字符只会从其中一段取到一个 bit；没有运行时循环，索引与位移均为常数成本。
+7. 右侧 480 像素外和每格第 6、7 行被清零。文本共使用全局字符序号 0..2278，约占 24 行即 192 像素高度。
+
+#### 关键算法
+
+1. 5x6 字形压进一个 uint 的低30位。 e 输入字形位图与全局字符内坐标，输出 0/1 覆盖；最大位序为 29。它没有抗锯齿和缩放，任何非整数倍率都需要另加采样策略。
+
+2. 五个 6 位字符码共享一个32位数据字。 v 用 i/5 选数据、i%5*6 选字段，再以 0x3f 截取字形索引。每字只支持 64 个码位，但足够覆盖这段压缩 GLSL 所需字符。
+
+3. 数组正文直接从数组自身拆十六进制数字。 n 每 12 个屏幕字符消费一个 c[i/12]，中间 8 位每次右移 4 bit 并查 0..15 字形，首尾列用固定字形索引拼出源码标点。这是自指闭环最关键的一段：数据既是待打印数组，也是其余文本的编码载体。
+
+4. 固定字符网格把一维源码序号映射到屏幕。 x/5+(y/8)*96 产生行优先文本位置，d%=ivec2(5,8) 留下字形内像素。翻转 y 被删除后，源码会垂直倒置；改变每行 96 字符则必须同步调整布局宽度与截断条件。
+
+5. 前缀、数组正文、后缀三段相加完成 quine。 三段区间是 0..35、36..1846、1847..2278，没有重叠。删除 n() 后仍能看到两段固定压缩文本，但数组声明消失，输出不再是自身完整源码。
+
+#### 难点效果怎样形成
+
+- 自打印而非普通文本： 字形表、压缩源码和数组十六进制展开共用 c，修改代码结构通常要求重新编码数据；普通源码查看器没有这项自一致约束。
+- 极短位图字体： 5x6 单色字形牺牲可读性换取一个整数一个 glyph。把格子放大只会得到清晰像素块，不会自动获得曲线字体质量。
+- 源码排版： 96 列、三段字符区间和 12 字符数组记录共同固定换行。任意改变数组长度、标点或前后缀都会破坏 quine 闭环。
+- 分支裁切： 每格底部两行和 480 像素右界制造规则留白。删掉 d.y>5 后会把未用位解释为额外笔画噪点。
+- 概念边界： 画面没有输入法、Unicode、自动换行或文本缓存；价值是位打包和自指编码，不是通用字体系统。
 
 **独特亮点**
 
-小字体可把每个字符压缩成 bitfield，片元着色时按局部像素坐标取 bit。；Quine 类 shader 的难点不在视觉，而在源码文本、编码表和绘制逻辑互相一致。；固定字符网格比 SDF 字体更适合极短代码和自打印实验。
+5x6 单色字形可压入一个32位整数，5个字符码可再压入一个32位数据字。；固定格式数据段可以直接从其自身位模式展开为十六进制源码文本。；字形寻址、位图数据与 Shader 排版：理解字形编码、字符寻址、覆盖率和低分辨率逻辑画布。
 
 **学习动作**
 
@@ -799,12 +1978,12 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **对照阅读**
 
-#613 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#650 The Typist / 紧凑的字符散景 shader、#252 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架、#400 Ascii Art / 经典 bitmap-to-ASCII shader
+#611 runes / 程序符文生成 shader、#75 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程、#344 SDF Texture Font / 高价值的 SDF 字体参考、#859 vt220 coding at night edition / 复古 VT220 夜间编码 shader
 
 **边界与注意**
 
-- 可读性极低，源码主要是压缩编码，适合作为技巧收藏而不是通用文本渲染模板。
-- 本地截图受分辨率影响，文字较小，人工阅读不方便。
+- 所有源码区间、行宽和数组长度紧密耦合，普通维护会破坏 quine 自一致性。
+- 字体无抗锯齿且仅有 64 个字符码，不适合作为应用文本渲染器。
 
 ### #611 runes / 程序符文生成 shader
 
@@ -822,7 +2001,80 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **做法拆解**
 
-### 当前代码阅读 ThickLine 是基础笔画函数。它计算点 uv 到线段 posA-posB 的最近距离，并用 radiusInv 转成线宽遮罩： 函数返回 vec3(finalGray, derivative * finalGray)。x 是线条灰度，yz 是到线段投影点的方向导数，后面用于制造刻痕光照。也就是说它不仅告诉你“哪里有线”，还保留了线边缘的局部方向。 Rune(vec2 uv, vec2 seed) 每个字符画 4 条笔画。每条笔画从纹理中取两个随机端点： 为了让符文像字而不是杂线，代码做了三件约束： 1. 把随机端点 fract(pos*128) 扩散到 0..1。 2. 第 0/1/2/3 条线分别强制端点触碰下、右、左、上边界。 3. 把端点吸附到 2x3 网格中心。 这套规则保证每个字符格大概率有上下左右的结构支撑，视觉上更像古文字。每条线调用 ThickLine，并保留灰度最高的那条线： 主函数里先采样背景纹理并平方做 gamma/对比调整。随后采样 iChannel0 噪声，让 uv 轻微扰动，使符文不那么机械。字符网格为 uv*=16.0; uv.y*=0.8，seed 是 floor(uv)。mod(newSeed.y,2.0) 会杀掉隔行符文，形成更有节奏的行距。 最终刻痕感来自： finalLine.x 把笔画区域压暗，finalLine.z 的负方向被放大成高光，形成凹刻线条一侧亮、一侧暗的假法线效果。最后 sqrt(finalColor) 做输出 gamma。 ### 教学拆解 建议按六步读： 1. 先读 ThickLine。点到线段距离是所有笔画的基础。 2. 再读…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::二维SDF组合与覆盖率
+
+函数 f粗线笔画(字符内坐标, 端点甲, 端点乙, 线宽倒数):
+    方向 = 端点甲 - 端点乙
+    单位方向 = f归一化(方向)
+    [1] 投影长度 = f钳制(f点积(字符内坐标 - 端点乙, 单位方向), 0, f长度(方向))
+    最近点 = 端点乙 + 投影长度 * 单位方向
+    到线距离向量 = 字符内坐标 - 最近点
+    [2] 笔画覆盖率 = f钳制(1 - f长度(到线距离向量) * 线宽倒数, 0, 1)
+    返回 (笔画覆盖率, 到线距离向量 * 笔画覆盖率)
+
+函数 f生成符文(字符内坐标, 字符种子):
+    最强笔画 = (0,0,0)
+    对 笔画号 = 0 到 3:
+        [3] 两个端点 = f从背景纹理采样两个伪随机值(字符种子)
+        字符种子 += (2,2)
+        两个端点 = f取小数(两个端点 * 128)
+        按笔画号把端点甲依次约束到下右左上边界
+        [4] 两个端点 = f吸附到2乘3网格中心(两个端点)
+        当前笔画 = f粗线笔画(字符内坐标, 端点甲, 端点乙 + 0.001, 10)
+        如果 当前笔画覆盖率 > 最强笔画覆盖率: 最强笔画 = 当前笔画
+    返回 最强笔画
+
+函数 f主图像(片元坐标, 分辨率, 时间):
+    坐标 = 片元坐标 / 分辨率
+    坐标.x *= 分辨率.x / 分辨率.y
+    坐标.x += 0.03 * 时间
+    [5] 背景 = f采样重复金属纹理(坐标.x, -坐标.y)^2
+    坐标 += 0.003 * f采样重复噪声纹理(3 * 坐标).xy
+    字符网格坐标 = 坐标 * (16, 12.8)
+    字符编号 = f向下取整(字符网格坐标)
+    [6] 符文 = f生成符文(f取小数(字符网格坐标), 字符编号 - 0.41)
+    符文 *= f取模(字符编号.y, 2)
+    [7] 暗刻背景 = f钳制(背景 * (1 - 符文.mask^0.55 * 0.97), 0, 1)
+    刻痕高光 = 1 + 128 * f钳制(-符文.y方向距离, 0, 1)
+    输出 = (f平方根(暗刻背景 * 刻痕高光), 1)
+```
+
+#### 逻辑梳理
+
+1. 唯一 Image pass 读取两张重复、mipmap 过滤、非 sRGB 的 byte 纹理：iChannel1 是锈蚀金属背景，同时充当端点随机表；iChannel0 是彩色噪声，只取 XY 微扰坐标。
+2. 屏幕坐标先按高度保持比例，再以每秒 0.03 向右平移采样域，视觉上形成符文向左滚动；金属纹理先采样并平方压暗中间调。
+3. 噪声坐标扰动发生在字符网格化之前，随后坐标乘 (16,12.8)。floor 给字符种子，fract 给单字符 0..1 局部坐标。
+4. Rune 固定循环 4 次，每次从 iChannel1 读取 2 个端点，总计 8 次随机表采样；连同背景和噪声，每像素固定 10 次纹理采样。
+5. 四个端点甲分别被推到下、右、左、上边界，再与端点乙一起吸附到 2x3 格心；posB+0.001 避免退化线段归一化除零。
+6. 每条线调用一次 ThickLine。四条笔画不是相加，而是按覆盖率 tl.x 选择最强的一条，并把该笔画的距离向量一起保留。
+7. mod(row,2) 在生成完整符文后才清掉偶数行，因此空行仍支付 4 次笔画和 8 次纹理采样。最终 mask 压暗底色，负 Y 距离分量产生单侧强高光，平方根完成显示编码。
+
+#### 关键算法
+
+1. 有限线段最近点把随机端点变成稳定笔画。 投影长度限制在 0..dirLen，在线段中部使用垂足、端点外使用端点距离。它对应二维 SDF 组合与覆盖率的有限线段骨架，但源码先归一化方向、再投影实际长度，并用 posB+0.001 规避零长度，而不是显式分支处理退化边。
+
+2. 线性覆盖核同时输出 mask 和局部方向。 saturate(1-d*10) 给半径约 0.1 的软笔画；(uv-proj)*mask 不是解析导数，而是到最近点的未归一化方向向量。每个符文调用 4 次，边界由线性核硬钳制，未使用 fwidth，缩放时线宽和抗锯齿不会自动适配。
+
+3. 纹理随机表每笔读取两个二维端点。 采样坐标是 floor(seed+0.5) 与 floor(seed+1.5) 除以纹理尺寸，之后 seed+=2。背景金属图并非白噪声，但 fract(sample*128) 扩散其通道值；作者仍明确提示跨 GPU 一致性只有近似保证。
+
+4. 触边和网格吸附把随机线段约束成字形。 四笔分别接触字符盒四边，2x3 snaps 把所有端点限制在少量骨架位置。删掉触边约束后，线段会聚在盒内并更像随机划痕；删掉 snaps 后轮廓仍有四边支撑，但字形家族的一致性明显下降。
+
+5. 背景与噪声资源承担不同职责。 iChannel1 每像素采样 9 次，既给可见锈蚀底材又给符文种子；iChannel0 只采样 1 次，以 0.003 幅度扭曲排版。删除噪声后字形规则不变，只会更整齐；替换背景纹理会同时改变材质和端点序列。
+
+6. 网格、隔行和滚动构成无状态排版。 字符列密度为每高度单位 16，行密度为 12.8；时间只平移坐标，没有上一帧状态。隔行乘法应提前到 Rune 调用前分支，才能真正节省偶数行成本。
+
+7. 凹刻着色由暗 mask 和单侧方向高光相乘。 pow(mask,.55)*.97 几乎压黑笔画中心，saturate(-finalLine.z)*128 只放大距离向量 Y 为负的一侧；最后 sqrt 提亮显示。去掉高光乘子后文字仍清楚，但会退化成平面的深色印刷线。
+
+#### 难点效果怎样形成
+
+- 像文字的随机性： 固定四笔、四边触点和 2x3 骨架共同限制形状空间。把四笔改为完全随机端点，视觉会从符文系统退化为无组织划痕。
+- 笔画并集： 源码用最大 mask 选择一条笔画的完整 (mask,方向)，避免相交处方向相加失真；代价是相等覆盖率处会离散切换高光方向。
+- 石刻深度： mask 负责压暗沟槽，最近点 Y 方向负责只提亮一侧，金属纹理提供粗糙底材。删掉任一材质层仍有字形，但不再像凿刻表面。
+- 自然排版： 小幅噪声在网格化前扭曲字格，横向时间平移让碑文连续滚动，隔行留白降低密度；去掉隔行后会成为更密集的符号墙。
+- 资源耦合： 同一张金属纹理既可见又供随机种子，替换材质会重排全部字符。工程复用时应拆成稳定随机表与独立背景，以免美术换图改变文本外观。
 
 **独特亮点**
 
@@ -836,7 +2088,7 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **对照阅读**
 
-#863 Pangram / 无纹理的程序线段字体 shader、#223 Decodering / 透视字体图集数据墙 shader、#650 The Typist / 紧凑的字符散景 shader、#400 Ascii Art / 经典 bitmap-to-ASCII shader
+#223 Decodering / 透视字体图集数据墙 shader、#386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#863 Pangram / 无纹理的程序线段字体 shader、#75 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程
 
 **边界与注意**
 
@@ -860,11 +2112,64 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **做法拆解**
 
-### 当前代码阅读 实际效果在单 Image pass 中完成。Common 里保留了旧版两 pass 写法，但当前主要代码是一个紧凑的一页版本。输入 0 是字体纹理，输入 1 是蓝噪声/随机纹理。 Image pass 用宏 T 采样字体纹理。主循环从 i=1. 开始，以 i += 1./i 递增，形成约两百多次采样；每次用旋转矩阵更新 bokeh 偏移 b，相当于围绕像素做一圈近似随机的散景采样。坐标经过透视、旋转、滚动和随机字符偏移后，从 font texture 中取字符形状。 色彩部分同时做 chromatic aberration 和 LCD 子像素调制：RGB 通道采样位置略有偏移，并叠加 sin 条纹，最后用幂次和 gamma 压出高亮彩色字符。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Common | common | common.glsl | archived older implementation notes | - | | Image | image | image.glsl | 0:texture font atlas; 1:texture blue/noise texture | 0:4dfGRr | ### 教学拆解建议 - 在前端查看器里确认字体 atlas 和噪声纹理路径都能正确加载。 - 拆出“随机字符选择”“散景采样”“LCD 色散”三个可学习片段。 - 记录 Common 中旧版两 pass 写法是否还有文档价值。 ### 学习拆解与改写 主学习章节：状态系…
+#### 整体流程伪代码
+
+```text
+函数 f主图像(片元坐标, 分辨率, 时间):
+    输出累积 = (0,0,0,0)
+    散景向量 = (2 * 片元坐标 - 分辨率) * 方向投影矩阵 / 5000
+    色差偏移 = (0.002, 0)
+    采样参数 = 1
+
+    当 采样参数 < 16:
+        [1] 散景向量 = f近单位黄金角旋转(散景向量)
+        采样坐标 = 片元坐标 + 散景向量 * 采样参数
+        [2] 采样坐标 = f旋转透视滚动变换(采样坐标, 分辨率, 0.03 * 时间)
+        [3] 随机格偏移 = f向上取整(f采样蓝噪声(采样坐标/64).rg * 16 + 时间*0.15) / 16
+        采样坐标 += 随机格偏移
+        [4] 色差字形 = f从字体图集在负偏移原位正偏移采样三个颜色通道(采样坐标, 色差偏移)
+        LCD遮罩 = f钳制(f正弦(1600*采样坐标.y) * f四色错相正弦(1600*采样坐标.x), 0, 正无穷)
+        [5] 输出累积 += (色差字形 * LCD遮罩 + 0.001)^3
+        采样参数 += 1 / 采样参数
+
+    [6] 输出 = 0.6 * 输出累积^0.15
+```
+
+#### 逻辑梳理
+
+1. shader.json 列出 Image 与 Common；Common 文件全部是注释中的旧两 pass 版本，不执行代码，也不提供共享符号。当前效果实际是单 Image pass。
+2. iChannel0 是 1024x1024 线性过滤、repeat、vflip 的彩色字体 atlas；iChannel1 是 1024x1024 nearest、repeat、vflip 的蓝噪声纹理。
+3. d=vec2(2e-3,O-=O) 利用构造表达式副作用清零输出，并把约 0.002 设为色差偏移。初始散景向量把屏幕位置投影到方向 (1,-5)。
+4. 浮点循环从 1 开始，以 i+=1/i 增长，到 16 前恰好执行 126 次；旋转矩阵近似单位长度，每次改变采样方向，偏移半径再乘当前 i 逐渐扩大。
+5. 每次先对偏移像素做旋转、透视除法和时间滚动，再采样一次蓝噪声并量化到 1/16 格，选择随机 atlas 单元。
+6. 每次迭代从字体 atlas 采样 3 次以制造 RGB 色差，再乘二维 LCD 正弦条纹并立方后累加。总成本固定为 126 次噪声和 378 次字体采样，即每像素 504 次纹理采样。
+7. 最终不按样本数归一化，而用 pow(O,0.15)*0.6 强压动态范围；画面亮度依赖固定循环次数。O-O 只是 code-golf 形式的零指数偏移，非有限值时仍可能传播。
+
+#### 关键算法
+
+1. 近单位旋转产生均匀散景方向序列。 mat2(0,.061,1.413,0)-.737 的列近似组成长度 1 的旋转，输入上一轮 b、输出新方向。循环固定 126 次，不以误差收敛；停止条件只有 i>=16。
+
+2. 每个散景样本重新做投影和滚动。 p=I+b*i 后经 mat2(9,-1,1,9)、分辨率高度偏置以及 (5*r-p).y 透视除法，最后同时给 xy 加 t=.03*iTime。分母接近零时没有保护，可能把纹理坐标推到极大值，再由 repeat wrap 折回。
+
+3. 蓝噪声把连续坐标量化到随机字符格。 每轮 1 次 nearest 采样，RG 经 ceil(noise*16+t/.2)/16 形成离散二维偏移。时间跨过量化边界时字符跳变；删除该层后仍有散景和 LCD，但会重复采同一组 atlas 区域。
+
+4. 三次字体采样直接构造色差字形。 宏 T 在 p-d、p、p+d.yx 处读取 atlas，分别供向量通道组合；线性过滤让字形边缘可平滑。色差偏移固定在 atlas UV 中，换 atlas 单元尺度时不会自动适配。
+
+5. LCD 条纹、立方和加法形成高亮字符散景。 sin(p*=1600) 把采样坐标同时放大，四通道再加相位 (0,2,4,6)；正值遮罩与字形相乘后立方，使亮子像素主导累积。删除 LCD 遮罩后仍是彩色失焦字形，但近距离屏幕栅格感消失。
+
+6. 低指数显示压缩代替显式平均。 pow(O,.15)*.6 抬高暗部并压缩峰值，让大量立方样本形成发光团。若把循环减少到少量样本却保留相同指数，结果会更稀疏且亮度统计改变，应同时重标曝光。
+
+#### 难点效果怎样形成
+
+- 散景云： 黄金角式旋转与逐渐增大的 b*i 覆盖多个方向和半径。把 b 置零后 126 轮会重复同一位置，失焦光团消失并严重过曝。
+- 随机字符： 每个散景位置都重新采蓝噪声、量化字符偏移，而不是先生成一张字符图再模糊；因此散景中仍保留不同符号结构。
+- 屏幕近摄： 三点色差采样提供 RGB 边缘，1600 频率的错相正弦提供子像素条纹。去掉色差只剩同色字符，去掉条纹则更像普通 bloom。
+- 亮度塑形： 单样本先立方，整组累积后取 0.15 次幂，亮点竞争而非线性平均；替换为算术平均会更接近普通模糊，霓虹峰值显著减弱。
+- 历史代码边界： Common 中的 Buffer A/Image 仅是注释档案。把它误记为当前多 Pass 会错误推断通道、归一化方式和每帧执行顺序。
 
 **独特亮点**
 
-字体纹理可以当作符号 atlas，通过随机偏移选择字符格。；多次旋转偏移采样能在单 pass 中模拟 bokeh/景深模糊。；RGB 通道微偏移和 LCD 正弦条纹能快速营造屏幕近摄质感。；极简代码可作为 shader golf 参考，但知识库应额外补结构化解释。
+旋转方向序列加递增半径可在单 pass 内形成结构化散景采样。；字体 atlas 的三点错位、LCD 条纹和非线性累积可组合成屏幕近摄质感。；字形寻址、位图数据与 Shader 排版：理解字形编码、字符寻址、覆盖率和低分辨率逻辑画布。；Cubemap、视频、体纹理与外部数据解码
 
 **学习动作**
 
@@ -874,13 +2179,12 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **对照阅读**
 
-#344 SDF Texture Font / 高价值的 SDF 字体参考、#370 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#228 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#611 runes / 程序符文生成 shader
+#370 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#418 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#344 SDF Texture Font / 高价值的 SDF 字体参考、#386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...
 
 **边界与注意**
 
-- 依赖字体纹理和噪声纹理，本地资源缺失时视觉会直接失效。
-- 代码高度压缩，变量语义不直观，不适合作为初学者直接改造的版本。
-- 源码中未看到明确授权；字体/噪声资源也要单独确认复用范围。
+- 当前每像素固定 504 次纹理采样，移动端和高分辨率实时渲染成本很高。
+- 透视分母与非线性累积没有非有限值保护，且亮度依赖固定样本数。
 
 ### #432 font morph / SDF 字体 morph 小品
 
@@ -888,7 +2192,7 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 - 深读：[doc](../../../01-深读源文档/逐篇分析/ltcXzs-font_morph.md)
 - 学习位置：01 片元语言与二维构造 / 字形寻址、位图数据与 Shader 排版
 - 难度与角色：1 / 案例，优先级 85
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sdf_font_morph_deep）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_font_morph_deep）
 - 技术标签：Shaping、阈值、Mask 与图层混合
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -898,11 +2202,71 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **做法拆解**
 
-### 当前代码阅读 char(vec2 p, int C) 是核心函数。它先判断 p 是否在 0..1 的字符局部坐标内，越界就返回一个带大距离值的空结果。有效区域内使用： 和常见字体图集一样，C 是 ASCII 编号，图集被看作 16x16 网格。这里特意使用 textureGrad 并传入 dFdx/dFdy，目的是在手动拼接图集 UV 时仍然保留合理的导数信息，减少缩放和 morph 时的采样模糊或错误 mip 选择。 主函数先把屏幕坐标按高度归一化： 随后采样当前字符和下一个字符： 这里的 ++t 会让第二次采样使用下一个 ASCII 编号，同时 fract(t) 作为两个字符之间的插值权重。注意插值发生在字体纹理返回的多通道值上，其中 .w 被当作距离场使用。后面： 通过反向 smoothstep 把距离场转成字形 mask。因为边界阈值是 .5 附近，.w 小于阈值的区域会显示出来；乘上 O.yzww 则把字体纹理的其他通道也带进颜色，形成缩略图里带一点彩边的 morph 字形。 pInt 是一个小型整数显示函数。它循环 4 位数字，把当前 ASCII 编号显示在左下角。逻辑很直接：如果负数先画负号，然后从高位到低位用 char 采样数字字符。主函数后半段把 U *= 8.，显示编号；再不断 U.x -= .5，手动采样字符 M o r p h i n g，把标题显示在右下角。 这个 shader 的美感来自距离场插值本身。两个字母的 SDF 混合后再阈值化，中间形态会产生断裂、收缩、彩色残影和有机碎片感，看起来不像普通文本，而像形状正在被重拓扑。 ### 教学拆解 建议按五步读： 1. 先读 cha…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::二维SDF组合与覆盖率
+引用 公共逻辑::着色器端字形寻址覆盖与排版
+
+函数 f采样字符(字符局部坐标, 字符码):
+    如果 局部坐标不在0到1: 返回 (0,0,0,极大距离)
+    [1] 图集格偏移 = f取小数((字符码, 15 - 字符码/16) / 16)
+    图集坐标 = 字符局部坐标 / 16 + 图集格偏移
+    [2] 返回 f带显式坐标导数采样字体图集(图集坐标, dFdx(局部坐标/16), dFdy(局部坐标/16))
+
+函数 f绘制四位整数(局部坐标, 数值):
+    如果 数值为负: 绘制负号并取绝对值
+    对 位号 = 3 到 0:
+        数值 /= 10
+        累加 f采样字符(局部坐标 - (0.5*位号,0), 48 + 当前十进制位)
+    返回累加值
+
+函数 f主图像(片元坐标, 分辨率, 时间):
+    坐标 = 片元坐标 / 分辨率.y
+    字符时间 = 3 * 时间
+    当前字符 = f采样字符(坐标, f转整数(字符时间))
+    字符时间 += 1
+    下一字符 = f采样字符(坐标, f转整数(字符时间))
+    [3] 混合距离与颜色 = f线性插值(当前字符, 下一字符, f取小数(字符时间))
+    [4] 主字形 = f反向阈值(混合距离与颜色.w, 0.5附近) * 混合距离与颜色.yzww
+    坐标 *= 8
+    [5] 主字形 += f绘制四位整数(坐标, 字符时间) 和 8次字符采样拼出的Morphing标题
+    输出 = 主字形
+```
+
+#### 逻辑梳理
+
+1. 唯一 Image pass 读取一张 1024x1024、mipmap、clamp、vflip 的彩色距离场字体 atlas；无反馈、鼠标或键盘。
+2. char 把字符码按 16x16 图集寻址：x 取码值低4位，y 由 15-C/16 翻转行号，外层 fract 使码值每 256 个字符循环。
+3. 局部坐标以画布高度归一化，主字形占左下方 1x1 正方形。越界时返回 alpha=1e5 的空距离，避免图集采样。
+4. 时间以每秒 3 个码推进；第一次采当前整数码，++t 后采下一个码，而 fract(t) 与加一前相同，作为连续插值权重。
+5. 整个纹理向量先 mix，随后以 .w 在 0.5 附近阈值化，.yzw 同时参与颜色，因此既有距离形变也保留 atlas 的彩色通道。
+6. pInt 固定循环 4 次显示带前导零的下一字符码；主函数另手写 8 次 char 拼出 Morphing。总计每片元调用 char 14 次，但越界调用在采样前返回。
+7. 没有迭代收敛或跨帧状态，唯一固定循环是四位数字。输出直接相加，标签与主字形重叠时可超过 1。
+
+#### 关键算法
+
+1. 16x16 atlas 寻址把整数码映射到字格。 本例复用着色器端字形寻址、覆盖与排版的图集寻址层。fract(vec2(C,15-C/16)/16) 输出 tile 原点，整数除法决定行，fract 提供 256 码回绕。输入码随时间无限增长，但实际字形每 256/3 秒重复。
+
+2. textureGrad 显式保留局部坐标导数。 图集坐标由 p/16+tileOffset 构造，偏移在单次调用内对屏幕恒定，导数只取 p/16。这让 mip 选择不必依赖编译器对动态 atlas 表达式的推导；clamp 也防止图集外读取，但 tile 内仍要依赖字体自身边距避免串格。
+
+3. 混合完整距离场向量后再取等值线。 当前与下一 glyph 各采一次，mix(O,O2,fract(t)) 给中间场。它不是点对应或拓扑保持的几何 morph；差异大的字符会断裂、粘连，但比直接混合最终二值 mask 更像轮廓重组。
+
+4. 距离转覆盖率复用阈值层。 这对应二维 SDF 组合与覆盖率的“距离与覆盖核分离”，但本例距离来自纹理 .w，并写成 smoothstep(.5,.49,...) 的递减边界。严格 GLSL 规定 edge0>=edge1 时结果未定义，稳健写法应改为 1-smoothstep(.49,.5,d)。
+
+5. 同一采样入口复用到主视觉与标签。 pInt 4 次、标题 8 次、morph 2 次，共 14 次函数调用；字盒越界判断减少实际纹理访问。删除数字和标题不会改变 morph，只会失去当前码与示例文本的教学参照。
+
+#### 难点效果怎样形成
+
+- 连续变形： 两个 glyph 的距离值线性插值，再重新阈值化。删除 mix 并只取当前字后会变成每三分之一秒硬切字符。
+- 彩色残影： 阈值 mask 乘混合后的 O.yzww，不同 atlas 通道在过渡中保留差异；改成纯 mask.xxxx 会得到更清楚但失去彩边的黑白 morph。
+- 边缘尺度： 显式导数选择 mip，阈值宽度却固定为 0.01 且采用反向 smoothstep；大幅缩放时仍可能需要基于 fwidth(distance) 的覆盖宽度。
+- 拓扑变化： SDF 插值能让轮廓收缩和合并，但不理解笔画语义。空格到复杂字符会像整体生长，差异字形之间可能出现孤岛。
+- 信息叠加： 四位码与 Morphing 都调用同一 atlas 函数，说明形变采样和普通标签可共用资源；去掉标签后算法不变，只降低可解释性。
 
 **独特亮点**
 
-SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变感的过渡。；textureGrad 适合图集采样和自定义坐标变换，能保留更可靠的纹理导数。；先混合距离场、再阈值化，是许多 SDF morph 和 boolean 动画的通用思路。；同一个字符采样函数可以同时服务主视觉、数字显示和标题文字。；反向 smoothstep 可以直接把距离场中心值转成清晰 mask。
+字体 atlas 的距离通道可先插值再阈值，形成轻量字形 morph。；同一 atlas 采样函数可服务主字形、数字和固定标题。；字形寻址、位图数据与 Shader 排版：理解字形编码、字符寻址、覆盖率和低分辨率逻辑画布。；Shaping、阈值、Mask 与图层混合
 
 **学习动作**
 
@@ -912,13 +2276,12 @@ SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变�
 
 **对照阅读**
 
-#302 Digital Rain / 最小 Matrix 数字雨 shader、#228 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#400 Ascii Art / 经典 bitmap-to-ASCII shader、#252 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架
+#302 Digital Rain / 最小 Matrix 数字雨 shader、#418 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#400 Ascii Art / 经典 bitmap-to-ASCII shader、#228 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道
 
 **边界与注意**
 
-- 字形 morph 只是距离场插值，不保证拓扑合理；中间形态会出现断裂和残影。
-- 依赖特定字体图集及其通道约定，换字体纹理后阈值和颜色可能都要重调。
-- 当前示例只演示单字符区域和少量手写标题，不是完整文本排版系统。
+- 距离场线性插值不保证笔画对应或拓扑合理，复杂字符对会断裂和粘连。
+- 反向 smoothstep 依赖未定义边界顺序，应在移植时改写为正向阶跃的补集。
 
 ### #223 Decodering / 透视字体图集数据墙 shader
 
@@ -926,7 +2289,7 @@ SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变�
 - 深读：[doc](../../../01-深读源文档/逐篇分析/cdKBWG-Decodering.md)
 - 学习位置：01 片元语言与二维构造 / 字形寻址、位图数据与 Shader 排版
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_perspective_font_atlas_code_wall_deep）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_perspective_font_atlas_code_wall_deep）
 - 技术标签：纹理坐标、过滤、LOD 与重采样、Hash、伪随机与采样序列
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -936,11 +2299,69 @@ SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变�
 
 **做法拆解**
 
-### 当前代码阅读 坐标先从像素变成以屏幕中心为原点的归一化平面： 然后把它升成 vec3 q=vec3(p,1)，用 erot 绕 (1,1,1) 轴旋转，再做透视除法： 这一步把普通二维字符平面变成倾斜空间面。q.z 后面还用于 textureLod，让远处/近处选择不同 mip 层，避免透视下字符过度闪烁。 网格大小固定为 16： cell 是当前字符格坐标。画面整体向上滚动： 每一列还有独立动画。hash11(cell.x) 决定这一列是否启用滚动遮罩，speed=40.*hash11(cell.x+75.) 决定列速度： 这样不同列会以不同节奏跳动，避免整面墙同步滚动。 字符选择使用 hash22(cell)。rng.x 和时间相乘后转成整数，再映射到图集中 145..194 这一段字符： 当前格子内部 uv 用 mod(p,1./grid) 得到，再加上图集偏移： 最后有两种着色。普通格子直接输出 map.r 的灰度。彩色格子由 rng.y 和时间决定，颜色来自余弦调色板，再乘 1.0-map.r，因此在彩色块里字形和背景形成反相关系。 ### 教学拆解 建议按五步读： 1. 先读 erot 和 p=q.xy/q.z。理解二维网格如何被倾斜成透视平面。 2. 再读 floor(p*grid)。字符墙的基本单位是 cell。 3. 再读列滚动。每列用 hash 得到独立速度和开关。 4. 再读字体图集采样。字符 id 被换算成图集偏移。 5. 最后读配色。彩色块不是随机噪点，而是和字符格绑定的强调层。 练习时可以把 grid 改成 8 或 32，观察信息密度；把 erot 关闭，比较平面墙和透视墙；也可…
+#### 整体流程伪代码
+
+```text
+引用 公共逻辑::余弦调色板
+
+函数 f主图像(片元坐标, 分辨率, 时间):
+    颜色 = (0,0,0,1)
+    平面坐标 = (片元坐标 - 分辨率/2) / 分辨率.y
+    三维坐标 = (平面坐标.x, 平面坐标.y, 1)
+    [1] 三维坐标 = f轴向混合变换(三维坐标, (1,1,1), -0.5)
+    平面坐标 = 三维坐标.xy / 三维坐标.z
+    平面坐标.y += 0.1 * 时间
+
+    [2] 字符格 = f向下取整(16 * 平面坐标)
+    刷新开关 = f阶跃(0.5, f正弦(f向下取整(时间 * f哈希(字符格.x))))
+    列速度 = 40 * f哈希(字符格.x + 75)
+    [3] 字符格.y += f向下取整(时间 * 列速度) * 刷新开关
+    格随机 = f二维哈希(字符格)
+
+    字符码 = (f转整数(时间 * 格随机.x) % 50) + 145
+    字格偏移 = (字符码 % 16, 字符码 / 16)
+    图集坐标 = f取模(平面坐标, 1/16) + 字格偏移/16
+    [4] 字形 = f指定LOD采样字体图集(图集坐标, 1.5 / 三维坐标.z)
+
+    如果 f正弦(6*格随机.y + 时间) > 0.5:
+        [5] 颜色.rgb = f本例余弦色带(f向下取整(字符格.y*0.1)) * (1 - 字形.r)
+    否则: 颜色.rgb = 字形.r
+    输出 = 颜色
+```
+
+#### 逻辑梳理
+
+1. 唯一 Image pass 读取与 font morph 相同的 1024x1024 彩色字体 atlas，采样器为 mipmap、repeat、vflip；无反馈和交互。
+2. 屏幕先按高度中心归一化，再把 (p,1) 送入 Rodrigues 形式的 erot，最后做 q.xy/q.z。传入轴 (1,1,1) 没有归一化，所以实际包含缩放/剪切，不是严格纯旋转。
+3. 透视后 y 每秒增加 0.1，整个 16x16 字符网格连续滚动。cell=floor(p*16) 给当前格，mod(p,1/16) 给格内 atlas 坐标。
+4. 每列调用两次 hash11：一项按离散时间产生开关，一项给 0..40 的刷新速度。附加到 cell.y 的整数偏移只改变后续 hash、字符和颜色，不回写 p，因此是列式内容刷新而非额外几何位移。
+5. hash22(cell) 的 x 控制字符更新率，码值限制在 145..194；y 控制彩色块开关。每像素只执行一次 atlas 采样。
+6. textureLod 的显式层级是 1.5/q.z。源码未限制 q.z，接近零会同时放大透视坐标和 LOD，负值则请求负 LOD 后由纹理实现钳制。
+7. 彩色格使用 (0,2,4) 弧度错相的余弦色带乘 1-map.r，普通格直接输出 map.r；两类格的字形正负关系相反。
+
+#### 关键算法
+
+1. 非单位轴的轴向公式制造倾斜透视面。 erot 形式在单位轴时是 Rodrigues 旋转，本例 A=(1,1,1) 长度为 sqrt(3)，所以 dot(A,p)*A 被额外放大。输出再除以 q.z 形成远小近大；删除该层后仍是随机字符网格，但空间数据墙感消失。
+
+2. 连续平面坐标拆成稳定 cell 与格内 UV。 floor(p*16) 决定离散内容，mod(p,1/16) 保留单格采样。repeat wrap 允许负透视坐标回绕 atlas；字符边界质量依赖图集 padding 和 mip。
+
+3. 列刷新只修改离散索引。 floor(time*speed)*mask 加到 cell.y，使整列在某些时间跳到另一组哈希种子。每像素成本固定为 2 次一维 hash、1 次二维 hash；没有循环或状态，刷新历史由当前时间解析重建。
+
+4. 字符范围和透视 LOD共同控制信息密度。 int(time*rng.x)%50+145 选择 50 个码，tile 由 %16 与 /16 得到。textureLod(...,1.5/q.z) 试图让深度参与 mip，但它不是基于屏幕导数的标准 LOD，q.z 奇点和符号都需要工程版本保护。
+
+5. 离散相位余弦色带提供视觉标点。 它与余弦调色板共享“同一标量进入 RGB 错相余弦”的骨架，但本例直接使用弧度 cos((0,2,4)+floor(cell.y*.1))，没有公共式中的 2π 参数化。删掉彩色分支后字符刷新与透视仍完整，只剩统一灰白信息墙。
+
+#### 难点效果怎样形成
+
+- 倾斜空间： 非正交轴向变换加透视除法，把等大格子变成有方向的远近梯度。只关闭除法会留下二维仿射倾斜，不再有透视缩放。
+- 刷新节奏： 全局连续 y 滚动负责网格运动，列整数偏移负责内容跳变，两者叠加才像不断解码的数据面板。
+- 信息噪声： 50 个 atlas 字符按 cell 哈希和时间变化，不承载文本语义。冻结时间后每格固定，仍保留高密度字符墙。
+- 彩色锚点： 周期条件只让部分 cell 反相显示彩色背景/字形，打破白字均匀密度。删除它不会影响结构，但视觉焦点显著减少。
+- 远景稳定： 显式 LOD 试图压低远处闪烁；固定 LOD 0 会让高密度远端字形更锐也更易 alias，过高 LOD 则会糊成色块。
 
 **独特亮点**
 
-字体图集适合做高密度信息墙，shader 只负责选择和排布字符。；用 cell 坐标 hash 可以让每列或每格有稳定随机行为。；透视变换后的 q.z 可用于控制 textureLod，降低远处闪烁。；高饱和色块和白色字符混排，能快速建立数据界面节奏。；字符动画可用离散跳动而不是连续滑动，更像屏幕刷新。
+连续格内 UV 与离散 cell hash 分离，可独立控制几何滚动和内容刷新。；透视深度可参与 atlas mip 选择，但应对分母与 LOD 范围做保护。；字形寻址、位图数据与 Shader 排版：理解字形编码、字符寻址、覆盖率和低分辨率逻辑画布。；纹理坐标、过滤、LOD 与重采样
 
 **学习动作**
 
@@ -950,13 +2371,12 @@ SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变�
 
 **对照阅读**
 
-#611 runes / 程序符文生成 shader、#650 The Typist / 紧凑的字符散景 shader、#302 Digital Rain / 最小 Matrix 数字雨 shader、#228 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道
+#611 runes / 程序符文生成 shader、#650 The Typist / 紧凑的字符散景 shader、#302 Digital Rain / 最小 Matrix 数字雨 shader、#386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...
 
 **边界与注意**
 
-- 字形依赖外部图集，换资源会改变可用字符范围。
-- 字符选择不是语义文本，只是随机符号墙。
-- 透视是单平面投影，没有真实 3D 几何或遮挡。
+- erot 使用未归一化轴，且 q.z 与显式 LOD 都没有奇点或符号保护。
+- 字符与彩色块都是程序信息噪声，不表达可读文本或真实数据。
 
 ### #302 Digital Rain / 最小 Matrix 数字雨 shader
 
@@ -974,11 +2394,64 @@ SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变�
 
 **做法拆解**
 
-### 当前代码阅读 text(vec2 fragCoord) 先把屏幕像素划成 16x16 的字符格： uv 是当前像素在字符格内部的 0..1 坐标，block 是格子位置。uv = uv*.8+.1 会把字符放大一点并留出边距，让每个字符不完全贴满格子。 字符随机选择来自 iChannel1： 随机纹理输出的 xy 被乘 16 再 floor，得到字体图集中某个 16x16 tile 的坐标。加到格内 uv 后再乘 .0625，就变成图集采样坐标。uv.x=-uv.x 用来水平翻转字形，匹配图集朝向或营造镜像字符感。 rain(vec2 fragCoord) 只关心列。先把 x 锁到 16 像素列宽： 每列的相位和速度都来自 x 的 sin/cos： y 是这一列当前像素在下落周期中的位置。颜色为： 当 y 很小，亮度很高，形成雨滴头部；随着 y 增大，亮度按反比衰减，形成尾迹。最终： 字符笔画遮罩乘绿色列亮度，就得到数字雨。 ### 教学拆解 建议按四步读： 1. 先读 text 里的 16 像素格。字符显示就是格内 uv 加图集 tile 偏移。 2. 再读随机纹理。它为每个 block 提供稳定但随时间慢变的字符 id。 3. 再读 rain。列相位、列速度和 1/y 亮度衰减制造下落。 4. 最后读乘法合成。字符形状和雨列亮度是两个独立控制层。 练习时可以把字符格从 16 改成 12 或 24，观察密度；把 1/(y*20) 改成 exp(-y*8)，比较尾迹；也可以给不同列加入深度权重，让背景列更暗。 ### 学习拆解与改写 主学习章节：状态系统：多 Pass、反馈、模拟、音频与交互 / Shade…
+#### 整体流程伪代码
+
+```text
+函数 f字符遮罩(片元像素坐标, 时间):
+    [1] 格内坐标 = f取模(片元坐标, 16) / 16
+    字符格编号 = 片元坐标 / 16 - 格内坐标
+    格内坐标 = 0.8 * 格内坐标 + 0.1
+    [2] 随机tile = f向下取整(f采样噪声纹理(字符格编号/噪声分辨率 + 0.002*时间).xy * 16)
+    图集坐标 = (格内坐标 + 随机tile) / 16
+    图集坐标.x = -图集坐标.x
+    [3] 返回 f采样字体图集(图集坐标).r
+
+函数 f雨列亮度(片元像素坐标, 分辨率, 时间):
+    列坐标 = 片元坐标.x - f取模(片元坐标.x,16)
+    [4] 列相位 = f正弦(15 * 列坐标)
+    列速度 = 0.7 + 0.3 * f余弦(3 * 列坐标)
+    周期位置 = f取小数(片元坐标.y/分辨率.y + 时间*列速度 + 列相位)
+    [5] 返回 (0.1,1,0.35) / (20 * 周期位置)
+
+函数 f主图像(片元坐标, 分辨率, 时间):
+    [6] 输出 = (f字符遮罩(片元坐标,时间) * f雨列亮度(片元坐标,分辨率,时间), 1)
+```
+
+#### 逻辑梳理
+
+1. 唯一 Image pass 无反馈。iChannel0 是 1024x1024 字体 atlas，iChannel1 是 256x256 彩色噪声；两者均为 mipmap、repeat、vflip。
+2. 屏幕以固定 16 像素划分字符格。mod(fragCoord,16)/16 是格内 UV，fragCoord/16-uv 精确还原整数 block 编号。
+3. 格内 UV 缩到 0.8 并加 0.1 边距；噪声纹理 RG 量化为 0..15 的 tile xy，时间以每秒 0.002 个噪声 UV 沿对角线缓慢移动，使字符偶尔更换。
+4. tile 与格内 UV 合并后再除以16进入 atlas，x 取负并依赖 repeat wrap 完成水平镜像。text 固定采样一次噪声和一次字体。
+5. rain 把 x 锁到每列左边界，同列共享相位与速度；速度范围为 0.4..1.0 个纵向周期每秒，y 仍按连续像素高度变化。
+6. fract(y/resY+t*speed+offset) 在 0..1 周期循环，绿色亮度按 1/y 衰减，周期起点是极亮雨头，后方形成长尾。
+7. 字符 mask 与列亮度直接相乘，每像素无循环、共 2 次纹理采样。没有 bloom、跨帧轨迹或真实文本数据，所有历史都由当前时间解析重建。
+
+#### 关键算法
+
+1. 固定像素格同时给出局部坐标与整数 block。 uv=mod(fragCoord,16)/16，block=fragCoord/16-uv；输入是像素坐标，输出分别服务字形内部采样和随机字符选择。改变格宽时所有 .0625 与列锁定常量必须同步修改。
+
+2. 噪声纹理承担慢变 tile 索引。 每 block 采样相同噪声坐标，RG 经 floor(*16) 选择 16x16 atlas 单元；时间平移会在噪声值越过量化边界时跳字符。删除时间项后雨仍下落，但每个格子的字符永久固定。
+
+3. repeat wrap 使负 x 图集坐标成为镜像寻址。 合并后的 UV 本在正 atlas 范围，uv.x=-uv.x 后靠 repeat 回绕。换成 clamp 会把大部分采样压到边缘，字形失效；资源采样模式是算法协议的一部分。
+
+4. 列相位与速度由锁定后的像素 x 解析生成。 每列只做一组 sin/cos，offset 在 -1..1，speed 在 0.4..1.0，所以相邻列不会同步。它不是随机 hash，像素列编号直接进入高频三角函数，分辨率和列宽变化会重新排列节奏。
+
+5. 反比核形成亮头但含零点奇异。 green/(20*y) 在 y 接近0时无上界，恰好为0会除零；显示端通常把它截成白绿亮头。工程版本应使用 max(y,epsilon) 或有限指数核，删除奇点后尾迹结构仍可保留。
+
+6. mask 与亮度乘法保持职责分离。 字体只决定哪些像素可见，雨列只决定颜色能量。删掉 text 会得到连续绿色竖向亮度带；把 rain 改成常量则只剩全屏随机字符墙。
+
+#### 难点效果怎样形成
+
+- 字符雨骨架： 16像素字符 mask 乘按列变化的亮度，是全部视觉的最小闭环；没有多 Pass 或反馈尾迹。
+- 不同步下落： 同列共享速度和相位，不同列由 x 的 sin/cos 分离。把列锁定删除后速度会逐像素变化，字符内部出现扭曲亮度而不再像整列雨。
+- 慢变字符： 噪声 tile 随很慢的纹理坐标平移而跳变，速度远低于雨列运动；提高到与雨速相近会造成强烈闪烁。
+- 亮头长尾： 1/y 在周期头部过曝、随后缓慢下降。替换成 exp(-k*y) 可得到有限、可控的尾长，但源作的尖锐亮头会变柔和。
+- 资源边界： 字体 atlas 决定 glyph，噪声图决定 tile 序列，repeat 与 vflip 决定方向。任一资源或 sampler 改变都可能让字符寻址错误。
 
 **独特亮点**
 
-数字雨可以拆成“字体遮罩”和“列亮度函数”。；用噪声纹理选择字体 tile，比手写字符生成更短。；每列独立速度和相位能快速避免同步感。；反比亮度衰减能做出亮头和尾巴。；先锁定 x 到列宽，再计算动画，是列式 UI 效果的常见模式。
+固定字符格可把局部字形采样与按 block 选择字符彻底分离。；同列共享解析速度和相位即可构造无状态数字雨。；字形寻址、位图数据与 Shader 排版：理解字形编码、字符寻址、覆盖率和低分辨率逻辑画布。；Shaping、阈值、Mask 与图层混合
 
 **学习动作**
 
@@ -988,10 +2461,9 @@ SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变�
 
 **对照阅读**
 
-#400 Ascii Art / 经典 bitmap-to-ASCII shader、#228 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#418 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#432 font morph / SDF 字体 morph 小品
+#432 font morph / SDF 字体 morph 小品、#418 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#400 Ascii Art / 经典 bitmap-to-ASCII shader、#650 The Typist / 紧凑的字符散景 shader
 
 **边界与注意**
 
-- 字符完全依赖字体图集和随机纹理。
-- 没有多层景深、模糊、bloom 或屏幕后处理。
-- 亮度函数在 y 接近 0 时可能非常亮，依赖显示范围裁剪。
+- 反比亮度在周期位置为零时除零，且没有曝光或色调映射保护。
+- 字符是随机 atlas tile，不含可读文本、层次景深或跨帧轨迹。
