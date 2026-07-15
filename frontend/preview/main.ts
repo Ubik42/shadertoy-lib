@@ -365,7 +365,12 @@ let sourceCopyStateId = 0;
 let sourceCopyTimer: number | undefined;
 const collapsedLearningStages = new Set<string>();
 const collapsedLearningChapters = new Set<string>();
-const codeTeachingHeadings = ['整体流程伪代码', '逻辑梳理', '关键算法', '难点效果怎样形成'];
+const codeTeachingHeadings = ['整体流程伪代码', '逻辑梳理', '关键算法', '难点&效果点解析'];
+
+function normalizedCodeTeachingHeading(heading: string): string {
+  const trimmed = heading.trim();
+  return trimmed === '难点效果怎样形成' ? '难点&效果点解析' : trimmed;
+}
 const soundPlayer = new ShaderSoundPlayer({
   durationSeconds: 30,
   mediaMapping: mapMedia,
@@ -427,6 +432,22 @@ const fallbackCapability: PreviewCapabilityRecord = {
 };
 
 const runtimeMediaTypes = new Set<string>(['music', 'musicstream', 'mic', 'video', 'webcam', 'volume']);
+const runtimeMediaTypeLabels: Record<RuntimeMediaInputType, string> = {
+  music: '音频',
+  musicstream: '流媒体音频',
+  mic: '麦克风',
+  video: '视频',
+  webcam: '摄像头',
+  volume: '体纹理',
+};
+const runtimeMediaStateLabels: Record<RuntimeMediaStatus['state'], string> = {
+  idle: '待机',
+  loading: '加载中',
+  ready: '待启用',
+  active: '运行中',
+  fallback: '兼容回退',
+  error: '不可用',
+};
 
 function capabilityFor(entry: CatalogEntry): PreviewCapabilityRecord {
   const fromMatrix = capabilityById.get(entry.id);
@@ -698,8 +719,12 @@ async function loadText(path: string): Promise<string> {
 }
 
 function mediaUrl(value: string | string[]): string | string[] {
-  if (Array.isArray(value)) return value.map((item) => `${dataRoot}/${item}`);
-  return `${dataRoot}/${value}`;
+  const toLocalUrl = (item: string): string => {
+    const compatiblePath = item.replace(/\.ogv$/i, '.webm');
+    return `${dataRoot}/${compatiblePath}`;
+  };
+  if (Array.isArray(value)) return value.map(toLocalUrl);
+  return toLocalUrl(value);
 }
 
 function mapMedia(source: string): string | string[] | undefined {
@@ -2113,7 +2138,7 @@ function addCodeTeachingSection(
 ): void {
   const explanations = record.code_explanation_sections ?? [];
 
-  const explanationByHeading = new Map(explanations.map((explanation) => [explanation.heading.trim(), explanation]));
+  const explanationByHeading = new Map(explanations.map((explanation) => [normalizedCodeTeachingHeading(explanation.heading), explanation]));
   const codeExplanations = codeTeachingHeadings
     .map((heading) => explanationByHeading.get(heading))
     .filter((explanation): explanation is { heading: string; content: string } => Boolean(explanation));
@@ -2130,10 +2155,11 @@ function addCodeTeachingSection(
     const block = document.createElement('div');
     block.className = 'code-explanation-block';
     const heading = document.createElement('h5');
-    heading.textContent = explanation.heading;
+    const normalizedHeading = normalizedCodeTeachingHeading(explanation.heading);
+    heading.textContent = normalizedHeading;
     block.appendChild(heading);
-    const isPseudocode = explanation.heading.trim() === '整体流程伪代码';
-    const isAlgorithm = explanation.heading.trim() === '关键算法';
+    const isPseudocode = normalizedHeading === '整体流程伪代码';
+    const isAlgorithm = normalizedHeading === '关键算法';
     if (isAlgorithm) {
       addAlgorithmList(block, explanation.content);
     } else {
@@ -2174,23 +2200,37 @@ function runtimeMediaInputs(shader: PreviewShader | null): Array<{ channel: numb
 function updateMediaControls(shader: PreviewShader | null, states: RuntimeMediaStatus[] = []): void {
   const inputs = runtimeMediaInputs(shader);
   mediaControls.hidden = inputs.length === 0;
-  mediaEnable.disabled = inputs.length === 0;
-  mediaStop.disabled = !states.some((state) => state.state === 'active');
+  const hasActiveInput = states.some((state) => state.state === 'active');
+  const hasResumableInput = states.some((state) => state.state === 'idle' || state.state === 'ready');
+  const hasLoadingInput = states.some((state) => state.state === 'loading');
+  mediaStop.disabled = !hasActiveInput;
 
   if (inputs.length === 0) {
+    mediaEnable.disabled = true;
+    mediaEnable.textContent = '启用媒体输入';
     mediaStatus.textContent = '';
     return;
   }
 
   if (states.length > 0) {
+    mediaEnable.disabled = !hasResumableInput;
+    mediaEnable.textContent = hasResumableInput
+      ? (hasActiveInput ? '启用待机媒体' : '启用媒体输入')
+      : hasLoadingInput
+        ? '媒体加载中'
+        : hasActiveInput
+          ? '媒体运行中'
+          : '媒体不可用';
     mediaStatus.textContent = states
-      .map((state) => `ch${state.channel} ${state.type} ${state.state}`)
+      .map((state) => `通道 ${state.channel} · ${runtimeMediaTypeLabels[state.type as RuntimeMediaInputType] ?? state.type} · ${runtimeMediaStateLabels[state.state]}`)
       .join(' · ');
     return;
   }
 
+  mediaEnable.disabled = true;
+  mediaEnable.textContent = '媒体准备中';
   mediaStatus.textContent = inputs
-    .map((input) => `ch${input.channel} ${input.type}`)
+    .map((input) => `通道 ${input.channel} · ${runtimeMediaTypeLabels[input.type]} · 准备中`)
     .join(' · ');
 }
 
@@ -2223,7 +2263,7 @@ async function enableCurrentMedia(): Promise<void> {
     const message = err instanceof Error ? err.message : String(err);
     mediaStatus.textContent = `媒体启用失败: ${message}`;
   } finally {
-    mediaEnable.disabled = false;
+    updateMediaControls(currentShader, currentRenderer?.getMediaInputStates() ?? []);
   }
 }
 

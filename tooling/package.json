@@ -22,6 +22,7 @@
     "corpus:analyze": "tsx run-tool.mjs scripts/analyze-shader-corpus.ts",
     "corpus:refresh-love-top-1000": "powershell -ExecutionPolicy Bypass -File scripts/refresh-love-top-1000.ps1",
     "media:gaps": "tsx run-tool.mjs scripts/report-media-gaps.ts",
+    "media:video-compat": "tsx run-tool.mjs scripts/prepare-video-media.ts",
     "curation:initial-analysis-queue": "tsx run-tool.mjs scripts/report-initial-analysis-queue.ts",
     "curation:review-queue": "tsx run-tool.mjs scripts/report-review-queue.ts",
     "curation:batch": "tsx run-tool.mjs scripts/curate-shader-corpus.ts",
@@ -44,7 +45,7 @@
     "learning:build": "npm run learning:mechanisms && npm run learning:path && npm run learning:curriculum",
     "learning:tree": "tsx run-tool.mjs scripts/build-learning-tree.ts",
     "learning:all": "npm run learning:build && npm run learning:tree",
-    "distribution:build": "tsx run-tool.mjs scripts/build-distribution.ts",
+    "distribution:build": "npm run media:video-compat && tsx run-tool.mjs scripts/build-distribution.ts",
     "render:samples": "tsx run-tool.mjs scripts/render-samples.ts",
     "preview:render-samples": "npm run render:samples --",
     "scrape": "npm run ingest:scrape --",
@@ -58,6 +59,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "ffmpeg-static": "^5.3.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"
   }
