@@ -14,9 +14,7 @@ interface LearningRecord {
   priority: number;
   sequence: number;
   learning_order: number;
-  primary_mechanism: string;
-  primary_mechanism_title: string;
-  primary_mechanism_order: number;
+  complexity?: { lesson_level: number; score: number };
 }
 
 interface LearningMap {
@@ -30,6 +28,7 @@ interface TaxonomyChapter {
   id: string;
   title: string;
   goal: string;
+  prerequisites?: string[];
 }
 
 interface TaxonomyStage {
@@ -45,7 +44,7 @@ interface LearningTaxonomy {
 }
 
 const repoRoot = resolve(import.meta.dirname, '..', '..');
-const taxonomyPath = join(repoRoot, 'curation', '02-知识系统', 'learning-taxonomy-v1.json');
+const taxonomyPath = join(repoRoot, 'curation', '02-知识系统', 'learning-path-taxonomy-v2.json');
 const learningMapPath = join(repoRoot, 'curation', '02-知识系统', '机器索引', 'shader-learning-map.json');
 const outputPath = join(repoRoot, 'curation', '02-知识系统', '1000个Shader学习地图与分类树.md');
 
@@ -76,6 +75,10 @@ function sortChapter(records: LearningRecord[]): LearningRecord[] {
 
 function renderTree(taxonomy: LearningTaxonomy, learningMap: LearningMap): string {
   const recordsByChapter = new Map<string, LearningRecord[]>();
+  const chapterTitleByPath = new Map<string, string>();
+  for (const stage of taxonomy.stages) {
+    for (const chapter of stage.chapters) chapterTitleByPath.set(`${stage.id}.${chapter.id}`, chapter.title);
+  }
   for (const record of learningMap.records) {
     const records = recordsByChapter.get(record.primary_chapter) ?? [];
     records.push(record);
@@ -87,8 +90,8 @@ function renderTree(taxonomy: LearningTaxonomy, learningMap: LearningMap): strin
     '',
     `生成时间：${learningMap.generated_at}`,
     '',
-    `这是唯一的全量学习树：${learningMap.total} 个 Shader 每个只放入一个主学习章节，按学习前置关系从基础语言走到完整作品。`,
-    `章节内再按主代码机制分组，机制回答“画面如何被计算”，叶子按难度、学习定位、优先级和原始热度生成独立学习顺序。当前地图记录覆盖：${learningMap.reviewed_count}/${learningMap.total}。`,
+    `这是唯一的全量技术学习树：${learningMap.total} 个 Shader 每个只放入一个主学习章节，阶段和章节按技术前置从片元基础排到完整作品。`,
+    `主分类来自 GLSL 源码与深读报告中的主导算法；章节内按技术复杂度、Pass 管线和逐篇复核难度从浅入深排序。当前地图记录覆盖：${learningMap.reviewed_count}/${learningMap.total}。`,
     '',
     '## 阅读顺序',
     '',
@@ -106,26 +109,15 @@ function renderTree(taxonomy: LearningTaxonomy, learningMap: LearningMap): strin
       const chapterPath = `${stage.id}.${chapter.id}`;
       const records = sortChapter(recordsByChapter.get(chapterPath) ?? []);
       lines.push(`### ${stage.order}.${stage.chapters.indexOf(chapter) + 1} ${chapter.title}（${records.length}）`, '', chapter.goal, '');
-
-      const mechanismGroups = new Map<string, LearningRecord[]>();
+      const prerequisiteTitles = (chapter.prerequisites ?? []).map((path) => chapterTitleByPath.get(path) ?? path);
+      if (prerequisiteTitles.length > 0) lines.push(`前置：${prerequisiteTitles.join(' -> ')}`, '');
       for (const record of records) {
-        const group = mechanismGroups.get(record.primary_mechanism) ?? [];
-        group.push(record);
-        mechanismGroups.set(record.primary_mechanism, group);
+        const title = escapeMarkdown(record.name);
+        const subtitle = escapeMarkdown(record.zh_subtitle);
+        const lessonLevel = record.complexity?.lesson_level ?? record.difficulty;
+        lines.push(`- [\`${record.id}\` ${title}](${reportLink(record)})：${subtitle}。学习序 ${record.learning_order}，L${lessonLevel}，${roleLabel[record.role]}`);
       }
-      const orderedMechanisms = [...mechanismGroups.values()]
-        .sort((a, b) => a[0].primary_mechanism_order - b[0].primary_mechanism_order || a[0].learning_order - b[0].learning_order);
-
-      for (const [mechanismIndex, mechanismRecords] of orderedMechanisms.entries()) {
-        const mechanismTitle = mechanismRecords[0].primary_mechanism_title;
-        lines.push(`#### ${stage.order}.${stage.chapters.indexOf(chapter) + 1}.${mechanismIndex + 1} ${mechanismTitle}（${mechanismRecords.length}）`, '');
-        for (const record of mechanismRecords) {
-          const title = escapeMarkdown(record.name);
-          const subtitle = escapeMarkdown(record.zh_subtitle);
-          lines.push(`- [\`${record.id}\` ${title}](${reportLink(record)})：${subtitle}。学习序 ${record.learning_order}，难度 ${record.difficulty}，${roleLabel[record.role]}`);
-        }
-        lines.push('');
-      }
+      lines.push('');
     }
   }
 

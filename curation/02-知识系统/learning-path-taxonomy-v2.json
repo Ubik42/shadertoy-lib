@@ -1,0 +1,190 @@
+{
+  "schema_version": 2,
+  "name": "Shadertoy 1000 技术学习路径 v2",
+  "description": "以源码中的主导算法和深读报告中的关键算法为依据组织 1000 个 Shader。先按技术前置关系划分学习阶段，再按同构实现归入细粒度章节，章节内部按代码与管线复杂度从浅入深排列。",
+  "classification_principles": [
+    "主分类回答这个 Shader 最适合用来学习哪项主导技术，不按画面题材、作者标签或热度分类。",
+    "源码证据和深读报告的整体流程、逻辑梳理、关键算法是主证据；公共逻辑引用用于识别同构实现。",
+    "每篇 Shader 只进入一个主章节，同时保留次要章节和机制标签，避免同一作品在主路径重复出现。",
+    "同一章节内部先比较前置知识深度，再比较 pass、源码规模、循环与分支、纹理访问、状态依赖和算法耦合度。",
+    "均匀度通过拆分过大的技术簇实现，不为追求数量平均而把技术上不相似的 Shader 强行移动。",
+    "完整作品只有在主要学习价值确实是跨模块组织时才进入综合案例，不能作为无法分类时的兜底项。"
+  ],
+  "stages": [
+    {
+      "id": "pixel-foundations",
+      "order": 1,
+      "title": "01 片元语言与二维构造",
+      "goal": "从像素坐标、标量函数和覆盖率开始，建立不依赖三维场景的 Shader 阅读与构造能力。",
+      "chapters": [
+        { "id": "coordinates-time-color", "order": 1, "title": "坐标归一化、时间动画与程序调色", "goal": "掌握 fragCoord、宽高比、局部坐标、周期动画和调色板。", "prerequisites": [] },
+        { "id": "shaping-masks-blending", "order": 2, "title": "Shaping、阈值、Mask 与图层混合", "goal": "用 step、smoothstep、mix 和标量曲线控制覆盖率与层间合成。", "prerequisites": ["pixel-foundations.coordinates-time-color"] },
+        { "id": "sdf-primitives-2d", "order": 3, "title": "二维 SDF 基元、布尔组合与轮廓", "goal": "用圆、盒、多边形和距离布尔构造可组合二维形状。", "prerequisites": ["pixel-foundations.shaping-masks-blending"] },
+        { "id": "curves-strokes-2d", "order": 4, "title": "线段、Bezier、曲线距离与描边", "goal": "从点线距离进入曲线求最近点、内外核和矢量描边。", "prerequisites": ["pixel-foundations.sdf-primitives-2d"] },
+        { "id": "distance-glow-2d", "order": 5, "title": "距离倒数、Glow 与二维发光轮廓", "goal": "把距离或曲线核映射为光晕、霓虹描边和可控高亮。", "prerequisites": ["pixel-foundations.curves-strokes-2d"] },
+        { "id": "derivatives-antialiasing", "order": 6, "title": "屏幕导数、像素覆盖率与抗锯齿", "goal": "理解 fwidth、dFdx/dFdy、像素锥和解析带限。", "prerequisites": ["pixel-foundations.sdf-primitives-2d"] },
+        { "id": "tiling-polar-symmetry", "order": 7, "title": "平铺、极坐标、对称与重复图案", "goal": "用 fract、mod、atan、镜像和局部格元生成规则图案。", "prerequisites": ["pixel-foundations.coordinates-time-color"] },
+        { "id": "layered-composition-npr", "order": 8, "title": "显式图层、插画构图与 NPR 合成", "goal": "按稳定层序组织背景、主体、描边、阴影和风格化笔触。", "prerequisites": ["pixel-foundations.shaping-masks-blending"] },
+        { "id": "procedural-sprites-icons", "order": 9, "title": "程序 Sprite、图标与像素资产生成", "goal": "用对称 Mask、形态规则、调色板和像素层序生成可复用二维资产。", "prerequisites": ["pixel-foundations.layered-composition-npr"] },
+        { "id": "typography-glyphs", "order": 10, "title": "字形寻址、位图数据与 Shader 排版", "goal": "理解字形编码、字符寻址、覆盖率和低分辨率逻辑画布。", "prerequisites": ["pixel-foundations.curves-strokes-2d"] }
+      ]
+    },
+    {
+      "id": "procedural-signals",
+      "order": 2,
+      "title": "02 随机信号与程序纹理",
+      "goal": "从确定性 Hash 到多尺度随机场，掌握无贴图生成纹理与结构的方法。",
+      "chapters": [
+        { "id": "hash-random", "order": 1, "title": "Hash、伪随机与采样序列", "goal": "理解整数/浮点 Hash、随机种子、维度扩展和分布质量。", "prerequisites": ["pixel-foundations.coordinates-time-color"] },
+        { "id": "lattice-noise", "order": 2, "title": "Value、Gradient、Perlin 与 Simplex Noise", "goal": "理解格点随机值、插值核、梯度点积和连续噪声重建。", "prerequisites": ["procedural-signals.hash-random"] },
+        { "id": "fbm-multifractal", "order": 3, "title": "fBM、Ridged 与多频分形信号", "goal": "掌握频率、振幅、octave、粗糙度和频谱控制。", "prerequisites": ["procedural-signals.lattice-noise"] },
+        { "id": "domain-warp", "order": 4, "title": "Domain Warp、湍流与嵌套噪声", "goal": "用噪声驱动采样域，构造流动、侵蚀和复杂自然纹理。", "prerequisites": ["procedural-signals.fbm-multifractal"] },
+        { "id": "voronoi-cellular", "order": 5, "title": "Voronoi、Worley 与最近特征点搜索", "goal": "学习邻域候选、最近/次近特征点、边界距离和 Cellular Noise。", "prerequisites": ["procedural-signals.hash-random", "pixel-foundations.tiling-polar-symmetry"] },
+        { "id": "truchet-structured-grids", "order": 6, "title": "Truchet、六边形与结构化格网", "goal": "用格元语义坐标、局部朝向和连通协议构造重复结构。", "prerequisites": ["procedural-signals.hash-random", "pixel-foundations.tiling-polar-symmetry"] },
+        { "id": "stateless-particle-fields", "order": 7, "title": "无状态粒子场、视差层与程序星点", "goal": "用 Hash、格元和深度层直接重建雪、星点、尘埃等粒子外观。", "prerequisites": ["procedural-signals.hash-random", "pixel-foundations.tiling-polar-symmetry"] },
+        { "id": "complex-plane-fractals", "order": 8, "title": "复平面迭代、Mandelbrot 与 Julia 集", "goal": "理解逃逸时间、平滑迭代值、导数和二维轨道着色。", "prerequisites": ["pixel-foundations.coordinates-time-color"] }
+      ]
+    },
+    {
+      "id": "ray-geometry",
+      "order": 3,
+      "title": "03 相机射线与直接几何查询",
+      "goal": "建立从屏幕射线到几何命中的最短三维渲染链路。",
+      "chapters": [
+        { "id": "camera-rays", "order": 1, "title": "相机基底、视锥与射线生成", "goal": "掌握 ray origin/direction、look-at 基底、FOV 和屏幕到世界变换。", "prerequisites": ["pixel-foundations.coordinates-time-color"] },
+        { "id": "analytic-primitives", "order": 2, "title": "球、平面、盒与解析最近命中", "goal": "用闭式方程求交并比较最近正根、法线和材质。", "prerequisites": ["ray-geometry.camera-rays"] },
+        { "id": "implicit-curves-polynomials", "order": 3, "title": "曲线、多项式与特殊隐式面求交", "goal": "处理胶囊、圆环、Bezier、二次曲面和高阶多项式根。", "prerequisites": ["ray-geometry.analytic-primitives"] },
+        { "id": "heightfield-intersection", "order": 4, "title": "高度场步进、割线与单值表面求根", "goal": "用区间、松弛步进和割线法命中地形、海面等单值表面。", "prerequisites": ["ray-geometry.camera-rays", "procedural-signals.fbm-multifractal"] },
+        { "id": "voxel-dda", "order": 5, "title": "规则网格 DDA、体素与单元内求交", "goal": "理解边界时间、步进轴、格元 ID、占据查询和体素表面。", "prerequisites": ["ray-geometry.camera-rays", "pixel-foundations.tiling-polar-symmetry"] },
+        { "id": "hierarchical-grid-trees", "order": 6, "title": "Quadtree、Octree 与层次格网查询", "goal": "学习递归格元、层级编码、粗到细查询和边界感知推进。", "prerequisites": ["ray-geometry.voxel-dda"] }
+      ]
+    },
+    {
+      "id": "sdf-rendering",
+      "order": 4,
+      "title": "04 距离场建模与 Raymarching",
+      "goal": "从距离基元到可维护的程序三维场景，逐步掌握建模、追踪、可见度和加速。",
+      "chapters": [
+        { "id": "sdf-primitives", "order": 1, "title": "SDF 基元与距离函数语义", "goal": "理解有符号距离、基元公式、尺度和 Lipschitz 直觉。", "prerequisites": ["ray-geometry.camera-rays"] },
+        { "id": "sdf-csg-materials", "order": 2, "title": "CSG、Smooth Blend 与距离布尔", "goal": "组合 union、subtract、intersect、smooth min，并理解距离语义变化。", "prerequisites": ["sdf-rendering.sdf-primitives"] },
+        { "id": "sdf-material-payload-assembly", "order": 3, "title": "材质载荷、对象装配与复杂 Map 查询", "goal": "让距离、材质 ID、局部参数和对象身份在组合查询中保持同步。", "prerequisites": ["sdf-rendering.sdf-csg-materials"] },
+        { "id": "sphere-tracing-normals", "order": 4, "title": "Sphere Tracing、命中条件与法线估计", "goal": "掌握步长、epsilon、最大距离、有限差分法线和漏步风险。", "prerequisites": ["sdf-rendering.sdf-primitives"] },
+        { "id": "sdf-repetition-instancing", "order": 5, "title": "距离场重复、格元实例化与局部坐标", "goal": "用 mod、cell id、有限重复和局部变换生成大规模结构。", "prerequisites": ["sdf-rendering.sdf-csg-materials", "pixel-foundations.tiling-polar-symmetry"] },
+        { "id": "sdf-deformation-displacement", "order": 6, "title": "扭曲、弯曲、位移与非严格距离场", "goal": "理解空间变形、噪声位移、步长收缩和距离误差。", "prerequisites": ["sdf-rendering.sphere-tracing-normals", "procedural-signals.fbm-multifractal"] },
+        { "id": "raymarch-visibility", "order": 7, "title": "Soft Shadow 与方向可见度步进", "goal": "沿光源或目标方向复用距离查询，估计阴影、透光和遮挡。", "prerequisites": ["sdf-rendering.sphere-tracing-normals"] },
+        { "id": "ambient-occlusion-probes", "order": 8, "title": "环境遮蔽、接触探针与步进派生轮廓", "goal": "沿法线、局部方向或步进历史复查距离场，估计接触遮蔽、厚度和擦边轮廓。", "prerequisites": ["sdf-rendering.sphere-tracing-normals"] },
+        { "id": "hybrid-acceleration", "order": 9, "title": "包围代理、分层查询与混合加速", "goal": "用解析包围体、粗场和局部高精度查询削减昂贵距离计算。", "prerequisites": ["ray-geometry.analytic-primitives", "sdf-rendering.sphere-tracing-normals"] },
+        { "id": "modular-sdf-scenes", "order": 10, "title": "模块化 SDF 场景、材质 ID 与镜头组织", "goal": "阅读多物体、多材质、大型 map/shade 管线和完整场景模块。", "prerequisites": ["sdf-rendering.sdf-material-payload-assembly", "sdf-rendering.raymarch-visibility"] }
+      ]
+    },
+    {
+      "id": "folding-fractals",
+      "order": 5,
+      "title": "05 空间折叠与分形距离估计",
+      "goal": "从有限对称变换进入迭代折叠、轨道统计和解析距离估计。",
+      "chapters": [
+        { "id": "symmetry-kaleidoscope", "order": 1, "title": "镜像、极坐标折叠与万花筒对称", "goal": "用有限折叠和反射把局部几何复制成对称结构。", "prerequisites": ["pixel-foundations.tiling-polar-symmetry"] },
+        { "id": "ifs-kifs", "order": 2, "title": "IFS、KIFS 与固定轮数仿射折叠", "goal": "理解重复 abs/sort/scale/translate 形成的自相似结构。", "prerequisites": ["folding-fractals.symmetry-kaleidoscope", "sdf-rendering.sdf-primitives"] },
+        { "id": "distance-estimation", "order": 3, "title": "Mandelbox、Mandelbulb 与分形距离估计", "goal": "掌握导数尺度、逃逸半径、反演和保守步进。", "prerequisites": ["folding-fractals.ifs-kifs", "sdf-rendering.sphere-tracing-normals"] },
+        { "id": "orbit-traps-shading", "order": 4, "title": "轨道陷阱、迭代统计与分形材质", "goal": "把迭代轨道中的最小值、次数和方向转成颜色与结构。", "prerequisites": ["folding-fractals.distance-estimation"] }
+      ]
+    },
+    {
+      "id": "lighting-materials",
+      "order": 6,
+      "title": "06 光照、材质与透明介质",
+      "goal": "在几何命中基础上逐步加入可见度、纹理、反射、折射和微表面材质。",
+      "chapters": [
+        { "id": "empirical-lighting", "order": 1, "title": "Diffuse、Specular、Rim 与经验补光", "goal": "用法线、光向和视向组织基础直射光与艺术补光。", "prerequisites": ["ray-geometry.analytic-primitives"] },
+        { "id": "normal-bump-projection", "order": 2, "title": "差分凹凸、Triplanar 与无 UV 纹理投影", "goal": "从标量场或纹理恢复法线，并在程序表面稳定映射细节。", "prerequisites": ["lighting-materials.empirical-lighting", "procedural-signals.lattice-noise"] },
+        { "id": "reflection-environment", "order": 3, "title": "镜面反射、环境贴图与二次射线", "goal": "理解 reflect、环境采样、粗糙反射和有限反弹。", "prerequisites": ["lighting-materials.empirical-lighting"] },
+        { "id": "refraction-fresnel-absorption", "order": 4, "title": "光学界面、折射、Fresnel 与全反射", "goal": "掌握 IOR、反射/折射分流、内外法线和全反射。", "prerequisites": ["lighting-materials.reflection-environment"] },
+        { "id": "solid-dielectric-glass", "order": 5, "title": "实体玻璃、内部追踪、Beer 吸收与色散", "goal": "处理介质内部路径、出射、路径长度吸收、晶体与多波长方向。", "prerequisites": ["lighting-materials.refraction-fresnel-absorption"] },
+        { "id": "transparency-layering", "order": 6, "title": "多层透明、Alpha 顺序与薄表面合成", "goal": "处理多个透明命中、预乘 Alpha、层序和内部体积。", "prerequisites": ["lighting-materials.refraction-fresnel-absorption"] },
+        { "id": "thickness-sss", "order": 7, "title": "厚度、背光与次表面散射近似", "goal": "用内部探针、厚度和吸收近似蜡、皮肤、玉石与有机材质。", "prerequisites": ["lighting-materials.refraction-fresnel-absorption"] },
+        { "id": "microfacet-pbr-ibl", "order": 8, "title": "GGX 微表面、PBR 与环境光照", "goal": "理解 D/G/F、roughness、metallic、能量守恒和 IBL。", "prerequisites": ["lighting-materials.reflection-environment"] }
+      ]
+    },
+    {
+      "id": "volume-natural",
+      "order": 7,
+      "title": "07 体积场与自然现象",
+      "goal": "学习沿射线采样密度、光学深度和程序场，并把这些方法应用到云雾、能量、水和地形。",
+      "chapters": [
+        { "id": "volume-compositing", "order": 1, "title": "密度采样、吸收与前到后体积合成", "goal": "掌握固定步长、alpha/transmittance、提前终止和步长依赖。", "prerequisites": ["ray-geometry.camera-rays", "procedural-signals.fbm-multifractal"] },
+        { "id": "volumetric-lighting", "order": 2, "title": "体积受光、阴影密度与发光载荷", "goal": "在主射线样本上估计光向密度、散射和程序载荷。", "prerequisites": ["volume-natural.volume-compositing", "lighting-materials.empirical-lighting"] },
+        { "id": "cloud-smoke-fog", "order": 3, "title": "云、烟、雾的多尺度密度场", "goal": "组织边界、LOD、fBM 密度、风场和平流外观。", "prerequisites": ["volume-natural.volumetric-lighting", "procedural-signals.domain-warp"] },
+        { "id": "atmospheric-scattering", "order": 4, "title": "光学深度、大气散射与行星天空", "goal": "理解视线/光线双积分、Rayleigh/Mie 和行星壳层。", "prerequisites": ["volume-natural.volume-compositing"] },
+        { "id": "fire-plasma-combustion", "order": 5, "title": "火焰、等离子与燃烧密度场", "goal": "用密度、温度、黑体色和沿程累积组织火焰、爆炸、太阳表面与等离子体。", "prerequisites": ["volume-natural.volume-compositing", "procedural-signals.domain-warp"] },
+        { "id": "lightning-aurora-neon-fields", "order": 6, "title": "闪电、极光、霓虹与发光能量线", "goal": "用曲线邻近度、程序电弧、分层光带和 glow 载荷制造细长自发光现象。", "prerequisites": ["volume-natural.volumetric-lighting", "pixel-foundations.distance-glow-2d"] },
+        { "id": "terrain-landscape", "order": 7, "title": "程序地形、LOD 与大尺度景观", "goal": "组合高度场、分形噪声、远近层级、雾和植被代理。", "prerequisites": ["ray-geometry.heightfield-intersection", "procedural-signals.fbm-multifractal"] },
+        { "id": "water-wave-surfaces", "order": 8, "title": "波面、海洋、水滴与水面光学", "goal": "学习波谱/多频波、高度求交、法线、Fresnel 和水下吸收。", "prerequisites": ["ray-geometry.heightfield-intersection", "lighting-materials.refraction-fresnel-absorption"] },
+        { "id": "celestial-relativistic", "order": 9, "title": "星空、星云、行星与弯曲射线路径", "goal": "组织大尺度程序场、星体层次、吸积盘和非直线射线近似。", "prerequisites": ["volume-natural.volumetric-lighting", "lighting-materials.reflection-environment"] }
+      ]
+    },
+    {
+      "id": "screen-processing",
+      "order": 8,
+      "title": "08 纹理采样与屏幕空间处理",
+      "goal": "从一次纹理读取进入邻域过滤、镜头效果、时域重建和显示风格。",
+      "chapters": [
+        { "id": "texture-sampling-filtering", "order": 1, "title": "纹理坐标、过滤、LOD 与重采样", "goal": "理解 sampler、UV、mipmap、textureGrad/Lod 和采样域变换。", "prerequisites": ["pixel-foundations.coordinates-time-color"] },
+        { "id": "gaussian-splats-point-rendering", "order": 2, "title": "Gaussian Splat、点基重构与椭圆核", "goal": "理解点/椭圆基元、协方差或轴向参数、排序近似和加权重构。", "prerequisites": ["screen-processing.texture-sampling-filtering"] },
+        { "id": "blur-bloom-convolution", "order": 3, "title": "卷积、模糊、Bloom 与邻域核", "goal": "掌握 separable blur、权重核、半径、降采样和高亮提取。", "prerequisites": ["screen-processing.texture-sampling-filtering"] },
+        { "id": "screen-distortion-refraction", "order": 4, "title": "屏幕空间扭曲、折射与法线偏移", "goal": "用标量场或法线重映射背景采样坐标。", "prerequisites": ["screen-processing.texture-sampling-filtering", "procedural-signals.lattice-noise"] },
+        { "id": "npr-image-stylization", "order": 5, "title": "梯度导向滤镜、轮廓扩散与图像 NPR", "goal": "根据亮度梯度、边缘和方向场对图像或视频进行水彩、油画和卡通化。", "prerequisites": ["screen-processing.texture-sampling-filtering", "pixel-foundations.derivatives-antialiasing"] },
+        { "id": "dof-bokeh", "order": 6, "title": "景深、CoC、Bokeh 与镜头采样", "goal": "理解焦平面、弥散圈、孔径采样和前后景遮挡。", "prerequisites": ["screen-processing.blur-bloom-convolution"] },
+        { "id": "motion-blur-reprojection", "order": 7, "title": "运动模糊、重投影与时域屏幕效果", "goal": "根据运动代理、相机路径或历史 UV 聚合时间样本。", "prerequisites": ["screen-processing.texture-sampling-filtering", "ray-geometry.camera-rays"] },
+        { "id": "tone-mapping-color-grade", "order": 8, "title": "曝光、Tone Mapping、Gamma 与调色", "goal": "建立从 HDR 线性颜色到显示颜色的稳定链路。", "prerequisites": ["pixel-foundations.coordinates-time-color"] },
+        { "id": "dithering-quantization", "order": 9, "title": "Dithering、量化与抗色带噪声", "goal": "比较 ordered、hash、blue-noise、误差扩散与不同 PDF 的量化误差分布。", "prerequisites": ["screen-processing.tone-mapping-color-grade", "procedural-signals.hash-random"] },
+        { "id": "crt-glitch-pixel", "order": 10, "title": "CRT、Glitch、像素化与显示设备模拟", "goal": "用扫描线、色散、量化、反馈破坏和低分辨率画布模拟显示风格。", "prerequisites": ["screen-processing.texture-sampling-filtering"] }
+      ]
+    },
+    {
+      "id": "state-simulation",
+      "order": 9,
+      "title": "09 多 Pass、反馈状态与模拟",
+      "goal": "把纹理从图像资源提升为跨帧状态容器，学习迭代求解和数据生命周期。",
+      "chapters": [
+        { "id": "multipass-feedback", "order": 1, "title": "Buffer 管线、反馈初始化与状态生命周期", "goal": "掌握 pass 依赖、首帧初始化、ping-pong 和历史有效性。", "prerequisites": ["screen-processing.texture-sampling-filtering"] },
+        { "id": "state-texture-layout", "order": 2, "title": "状态纹理布局、寻址与紧凑数据结构", "goal": "用固定纹素、线性化索引和分段区域存储结构化状态。", "prerequisites": ["state-simulation.multipass-feedback"] },
+        { "id": "advection-trails", "order": 3, "title": "反向平流、反馈拖尾与自平流场", "goal": "从速度场回采样上一帧，理解耗散、注入和数值扩散。", "prerequisites": ["state-simulation.multipass-feedback", "procedural-signals.domain-warp"] },
+        { "id": "fluid-pressure-vorticity", "order": 4, "title": "流体压力、散度、旋度与固定子步", "goal": "理解 advection、divergence、pressure projection、vorticity confinement。", "prerequisites": ["state-simulation.advection-trails"] },
+        { "id": "reaction-diffusion-cellular", "order": 5, "title": "反应扩散、元胞自动机与邻域迭代", "goal": "用局部邻域规则迭代标量/离散状态并控制稳定性。", "prerequisites": ["state-simulation.multipass-feedback"] },
+        { "id": "particle-state", "order": 6, "title": "粒子状态更新、邻域与屏幕贡献", "goal": "学习粒子位置/速度打包、更新、碰撞、排序替代和拖尾。", "prerequisites": ["state-simulation.state-texture-layout"] },
+        { "id": "grid-physics-waves-cloth", "order": 7, "title": "网格波、布料与约束物理", "goal": "用固定网格和多子步更新位移、速度、弹簧或波动状态。", "prerequisites": ["state-simulation.state-texture-layout"] },
+        { "id": "jump-flood-distance-transform", "order": 8, "title": "Jump Flood、距离变换与并行图像算法", "goal": "理解步幅递减、邻域传播、最近种子和 GPU 并行图算法。", "prerequisites": ["state-simulation.multipass-feedback"] }
+      ]
+    },
+    {
+      "id": "interaction-media",
+      "order": 10,
+      "title": "10 交互、音频与 Shader 应用",
+      "goal": "学习输入、媒体和状态如何把纯画面变成可操作工具、游戏或音画系统。",
+      "chapters": [
+        { "id": "mouse-keyboard-control", "order": 1, "title": "鼠标、键盘与交互状态", "goal": "正确解释 iMouse、键盘纹理、按下/边沿/切换状态和输入注入。", "prerequisites": ["pixel-foundations.coordinates-time-color"] },
+        { "id": "shader-ui-tools", "order": 2, "title": "Shader GUI、编辑器与可视化工具", "goal": "组织控件命中、布局、文字、参数编辑和工具状态。", "prerequisites": ["interaction-media.mouse-keyboard-control", "pixel-foundations.typography-glyphs"] },
+        { "id": "shader-games-state-machines", "order": 3, "title": "小游戏、规则系统与状态机", "goal": "在有限纹理状态中实现游戏规则、碰撞、实体和关卡更新。", "prerequisites": ["interaction-media.mouse-keyboard-control", "state-simulation.state-texture-layout"] },
+        { "id": "audio-analysis-visualization", "order": 4, "title": "音频纹理、频谱分析与音画映射", "goal": "读取频谱/波形，把频段、包络和节拍稳定映射到视觉参数。", "prerequisites": ["screen-processing.texture-sampling-filtering"] },
+        { "id": "procedural-audio", "order": 5, "title": "Sound Pass、振荡器与程序编曲", "goal": "按采样时间合成振荡器、包络、节拍、小节和多声部。", "prerequisites": ["pixel-foundations.coordinates-time-color"] },
+        { "id": "data-driven-character-animation", "order": 6, "title": "姿态数据、程序角色与 Shader 动画", "goal": "解码关键点或姿态数据，用胶囊/曲线重建角色并组织时间动画。", "prerequisites": ["state-simulation.state-texture-layout", "sdf-rendering.sdf-material-payload-assembly"] },
+        { "id": "external-media-data", "order": 7, "title": "Cubemap、视频、体纹理与外部数据解码", "goal": "理解外部资源的坐标、颜色空间、分页、紧凑静态数据和依赖边界。", "prerequisites": ["screen-processing.texture-sampling-filtering"] }
+      ]
+    },
+    {
+      "id": "advanced-production",
+      "order": 11,
+      "title": "11 随机积分、优化与完整作品",
+      "goal": "在已有几何、材质、状态知识上学习随机光传输、缓存、性能预算和跨模块作品组织。",
+      "chapters": [
+        { "id": "temporal-accumulation", "order": 1, "title": "随机采样、跨帧累积与历史有效性", "goal": "理解采样抖动、运行平均、重置条件、重投影和方差。", "prerequisites": ["state-simulation.multipass-feedback", "procedural-signals.hash-random"] },
+        { "id": "monte-carlo-sampling", "order": 2, "title": "Monte Carlo 方向采样与重要性分布", "goal": "掌握半球/球面采样、PDF、吞吐量和无偏估计。", "prerequisites": ["advanced-production.temporal-accumulation", "lighting-materials.empirical-lighting"] },
+        { "id": "path-tracing", "order": 3, "title": "固定反弹路径追踪与材质散射", "goal": "组织最近命中、BSDF 采样、吞吐量、俄罗斯轮盘赌和环境贡献。", "prerequisites": ["advanced-production.monte-carlo-sampling", "lighting-materials.microfacet-pbr-ibl"] },
+        { "id": "mis-spectral-transport", "order": 4, "title": "MIS、显式光源采样与光谱传输", "goal": "理解多策略权重、直接光、波长采样、色散和显示重建。", "prerequisites": ["advanced-production.path-tracing"] },
+        { "id": "precompute-caching", "order": 5, "title": "预计算缓存、昂贵查询复用与加速层", "goal": "识别可缓存的场、查找表、代理数据和空间/时间复用。", "prerequisites": ["state-simulation.state-texture-layout", "sdf-rendering.hybrid-acceleration"] },
+        { "id": "performance-codegolf", "order": 6, "title": "性能预算、压缩表达与 Demoscene", "goal": "理解循环预算、分支、采样数、精度、未初始化状态和短代码取舍。", "prerequisites": ["sdf-rendering.sphere-tracing-normals", "screen-processing.texture-sampling-filtering"] },
+        { "id": "complete-demo-integration", "order": 7, "title": "完整 Demo 的模块、镜头与叙事组织", "goal": "综合相机、几何、材质、体积、后期、时间轴和性能预算。", "prerequisites": ["advanced-production.performance-codegolf"] }
+      ]
+    }
+  ]
+}

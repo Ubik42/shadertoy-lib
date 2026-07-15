@@ -182,10 +182,14 @@ npm --prefix tooling run knowledge:serve
 - `curation/02-知识系统/机器索引/preview-capabilities.json`
 - `curation/02-知识系统/机器索引/topics.json`，只作为宽泛检索召回词，不承担主分类。
 
-`npm --prefix tooling run learning:build` 会从知识索引和人工学习分类覆盖生成：
+`npm --prefix tooling run learning:build` 会读取 1000 篇深读报告和 1812 个本地 GLSL Pass，并结合逐篇复核生成：
 
 - `curation/02-知识系统/机器索引/shader-mechanism-map.json`：按代码机制、空间表示、查询方式、状态模型、着色模型、稳定手段和引擎落点组织的机器索引。
 - `curation/02-知识系统/机器索引/shader-mechanism-map.jsonl`
+- `curation/02-知识系统/learning-path-taxonomy-v2.json`：按技术前置关系定义 11 个阶段和细分技术章节。
+- `curation/02-知识系统/learning-path-overrides.json`：只记录需要人工裁决的主技术边界案例。
+- `curation/02-知识系统/机器索引/shader-learning-path-map.json`：以源码主线、深读关键算法和复杂度为依据的权威学习顺序。
+- `curation/02-知识系统/机器索引/shader-learning-path-map.jsonl`
 - `curation/02-知识系统/机器索引/shader-learning-map.json`
 - `curation/02-知识系统/机器索引/shader-learning-map.jsonl`
 - `curation/02-知识系统/机器索引/深度教学手册-manifest.json`
@@ -195,10 +199,11 @@ npm --prefix tooling run knowledge:serve
 - `curation/02-知识系统/深度教学手册/01-整理质量与审计路线.md`
 - `curation/02-知识系统/深度教学手册/**/*.md`
 - `artifacts/reports/shader-mechanism-audit.json` 与 `docs/生成报告/Shader机制分类审计.md`
+- `artifacts/reports/shader-learning-path-audit.json` 与 `docs/生成报告/Shader技术学习路径审计.md`
 
-`learning:build` 会先执行 `learning:mechanisms`，再生成课程与手册。`npm --prefix tooling run learning:all` 还会生成 `curation/02-知识系统/1000个Shader学习地图与分类树.md`。
+`learning:build` 依次执行 `learning:mechanisms`、`learning:path` 和 `learning:curriculum`。`npm --prefix tooling run learning:all` 还会生成 `curation/02-知识系统/1000个Shader学习地图与分类树.md`。
 
-其中原有 6 阶段学习章节回答“先学什么”，新增代码机制分类回答“画面如何计算、状态如何推进、迁移到引擎的哪个环节”。前端与分类树按“阶段 → 章节 → 主代码机制 → Shader”展示，并使用独立的 `learning_order`；语料原始 `sequence` 继续只表示 Shader 编号。`Shader学习书` 是轻量学习路线索引，`深度教学手册` 是面向人类学习的深度手册。
+学习路径的首要标准是技术从浅入深：先看 GLSL 源码和深读报告中的主导算法，再把相似实现合并到同一细分章节，最后按前置依赖、源码规模、Pass 管线、控制流和逐篇复核难度排序。视觉主题、热度和横向机制标签只作为辅助证据。每个 Shader 只有一个主学习章节；前端与分类树按“阶段 → 细分技术章节 → Shader”展示。横向机制分类继续回答“画面如何计算、状态如何推进、迁移到引擎的哪个环节”，但不再打断主学习路径。
 
 常用检索方式：
 

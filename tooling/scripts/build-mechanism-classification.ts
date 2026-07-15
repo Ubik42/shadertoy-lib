@@ -831,7 +831,7 @@ async function main(): Promise<void> {
     writeJson(outputJsonPath, mechanismMap),
     writeText(outputJsonlPath, `${records.map((record) => JSON.stringify(record)).join('\n')}\n`),
     writeJson(auditJsonPath, { schema_version: 1, generated_at: generatedAt, ...audit }),
-    writeText(auditMarkdownPath, `${renderAuditMarkdown(mechanismMap, mechanismTaxonomy, audit)}\n`),
+    writeText(auditMarkdownPath, `${renderAuditMarkdown(mechanismMap, mechanismTaxonomy, audit).trimEnd()}\n`),
   ]);
 
   console.log(`[learning:mechanisms] classified=${records.length} with_public_logic=${audit.with_public_logic_refs}`);

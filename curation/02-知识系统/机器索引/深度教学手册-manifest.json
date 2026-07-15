@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-15T08:59:25.829Z",
+  "generated_at": "2026-07-15T10:31:11.653Z",
   "source": {
     "learning_map": "curation/02-知识系统/机器索引/shader-learning-map.json",
     "shader_index": "curation/02-知识系统/机器索引/shader-index.json",
-    "taxonomy": "curation/02-知识系统/learning-taxonomy-v1.json"
+    "taxonomy": "curation/02-知识系统/learning-path-taxonomy-v2.json"
   },
   "totals": {
     "shaders": 1000,
     "reviewed": 1000,
-    "stages": 6,
-    "chapters": 28,
-    "files": 31
+    "stages": 11,
+    "chapters": 87,
+    "files": 90
   },
   "quality": {
     "total": 1000,
@@ -44,116 +44,352 @@
       "title": "整理质量与二次审计路线"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/01-基础语言/01-坐标时间与调色.md",
-      "title": "1.1 坐标系统、时间驱动与调色"
+      "path": "curation/02-知识系统/深度教学手册/01-pixel-foundations/01-coordinates-time-color.md",
+      "title": "1.1 坐标归一化、时间动画与程序调色"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/01-基础语言/02-二维形状Mask与抗锯齿.md",
-      "title": "1.2 2D 形状函数、mask 与抗锯齿"
+      "path": "curation/02-知识系统/深度教学手册/01-pixel-foundations/02-shaping-masks-blending.md",
+      "title": "1.2 Shaping、阈值、Mask 与图层混合"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/01-基础语言/03-Hash随机噪声与fBM.md",
-      "title": "1.3 Hash、随机、噪声与 fBM"
+      "path": "curation/02-知识系统/深度教学手册/01-pixel-foundations/03-sdf-primitives-2d.md",
+      "title": "1.3 二维 SDF 基元、布尔组合与轮廓"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/01-基础语言/04-读代码与调试.md",
-      "title": "1.4 读 ShaderToy 工程、拆函数与调试"
+      "path": "curation/02-知识系统/深度教学手册/01-pixel-foundations/04-curves-strokes-2d.md",
+      "title": "1.4 线段、Bezier、曲线距离与描边"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/02-程序几何/01-相机射线与解析求交.md",
-      "title": "2.1 相机射线与解析几何求交"
+      "path": "curation/02-知识系统/深度教学手册/01-pixel-foundations/05-distance-glow-2d.md",
+      "title": "1.5 距离倒数、Glow 与二维发光轮廓"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/02-程序几何/02-SDF基元组合与Raymarching.md",
-      "title": "2.2 SDF 基元、布尔组合与 Raymarching"
+      "path": "curation/02-知识系统/深度教学手册/01-pixel-foundations/06-derivatives-antialiasing.md",
+      "title": "1.6 屏幕导数、像素覆盖率与抗锯齿"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/02-程序几何/03-空间重复折叠与分形.md",
-      "title": "2.3 空间重复、镜像、折叠与分形距离估计"
+      "path": "curation/02-知识系统/深度教学手册/01-pixel-foundations/07-tiling-polar-symmetry.md",
+      "title": "1.7 平铺、极坐标、对称与重复图案"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/02-程序几何/04-高度场追踪.md",
-      "title": "2.4 高度场追踪：海面、地形与单值表面"
+      "path": "curation/02-知识系统/深度教学手册/01-pixel-foundations/08-layered-composition-npr.md",
+      "title": "1.8 显式图层、插画构图与 NPR 合成"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/02-程序几何/05-体素与网格遍历.md",
-      "title": "2.5 体素、网格遍历与离散空间"
+      "path": "curation/02-知识系统/深度教学手册/01-pixel-foundations/09-procedural-sprites-icons.md",
+      "title": "1.9 程序 Sprite、图标与像素资产生成"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/03-材质与后处理/01-法线阴影与AO.md",
-      "title": "3.1 法线、阴影、AO 与基础光照"
+      "path": "curation/02-知识系统/深度教学手册/01-pixel-foundations/10-typography-glyphs.md",
+      "title": "1.10 字形寻址、位图数据与 Shader 排版"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/03-材质与后处理/02-反射折射与Fresnel.md",
-      "title": "3.2 反射、折射、Fresnel 与玻璃/水/晶体"
+      "path": "curation/02-知识系统/深度教学手册/02-procedural-signals/01-hash-random.md",
+      "title": "2.1 Hash、伪随机与采样序列"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/03-材质与后处理/03-PBR与BRDF.md",
-      "title": "3.3 PBR、BRDF、粗糙度与金属度"
+      "path": "curation/02-知识系统/深度教学手册/02-procedural-signals/02-lattice-noise.md",
+      "title": "2.2 Value、Gradient、Perlin 与 Simplex Noise"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/03-材质与后处理/04-透明次表面与有机材质.md",
-      "title": "3.4 半透明、次表面散射与有机材质"
+      "path": "curation/02-知识系统/深度教学手册/02-procedural-signals/03-fbm-multifractal.md",
+      "title": "2.3 fBM、Ridged 与多频分形信号"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/03-材质与后处理/05-后处理色彩与镜头.md",
-      "title": "3.5 Bloom、景深、运动模糊、色调映射与风格化后期"
+      "path": "curation/02-知识系统/深度教学手册/02-procedural-signals/04-domain-warp.md",
+      "title": "2.4 Domain Warp、湍流与嵌套噪声"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/04-自然与能量现象/01-水体与海面.md",
-      "title": "4.1 水体与海面"
+      "path": "curation/02-知识系统/深度教学手册/02-procedural-signals/05-voronoi-cellular.md",
+      "title": "2.5 Voronoi、Worley 与最近特征点搜索"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/04-自然与能量现象/02-地形与自然场景.md",
-      "title": "4.2 地形、山谷、沙漠与自然场景"
+      "path": "curation/02-知识系统/深度教学手册/02-procedural-signals/06-truchet-structured-grids.md",
+      "title": "2.6 Truchet、六边形与结构化格网"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/04-自然与能量现象/03-云雾烟与体积积分.md",
-      "title": "4.3 云、雾、烟与体积积分"
+      "path": "curation/02-知识系统/深度教学手册/02-procedural-signals/07-stateless-particle-fields.md",
+      "title": "2.7 无状态粒子场、视差层与程序星点"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/04-自然与能量现象/04-火焰极光与能量线.md",
-      "title": "4.4 火焰、极光、闪电、等离子与能量线"
+      "path": "curation/02-知识系统/深度教学手册/02-procedural-signals/08-complex-plane-fractals.md",
+      "title": "2.8 复平面迭代、Mandelbrot 与 Julia 集"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/04-自然与能量现象/05-星空星云与行星.md",
-      "title": "4.5 星空、星云、行星与宇宙尺度"
+      "path": "curation/02-知识系统/深度教学手册/03-ray-geometry/01-camera-rays.md",
+      "title": "3.1 相机基底、视锥与射线生成"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/05-状态系统/01-多Pass反馈与时间累积.md",
-      "title": "5.1 多 Pass 管线、反馈 Buffer 与时间累积"
+      "path": "curation/02-知识系统/深度教学手册/03-ray-geometry/02-analytic-primitives.md",
+      "title": "3.2 球、平面、盒与解析最近命中"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/05-状态系统/02-流体粒子与模拟.md",
-      "title": "5.2 流体、粒子、反应扩散与元胞自动机"
+      "path": "curation/02-知识系统/深度教学手册/03-ray-geometry/03-implicit-curves-polynomials.md",
+      "title": "3.3 曲线、多项式与特殊隐式面求交"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/05-状态系统/03-音频交互与输入.md",
-      "title": "5.3 音频、鼠标、键盘与交互控制"
+      "path": "curation/02-知识系统/深度教学手册/03-ray-geometry/04-heightfield-intersection.md",
+      "title": "3.4 高度场步进、割线与单值表面求根"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/05-状态系统/04-纹理媒体与外部资源.md",
-      "title": "5.4 纹理、Cubemap、视频与外部媒体"
+      "path": "curation/02-知识系统/深度教学手册/03-ray-geometry/05-voxel-dda.md",
+      "title": "3.5 规则网格 DDA、体素与单元内求交"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/05-状态系统/05-Shader应用游戏与文字系统.md",
-      "title": "5.5 Shader 内应用、小游戏、GUI 与文字系统"
+      "path": "curation/02-知识系统/深度教学手册/03-ray-geometry/06-hierarchical-grid-trees.md",
+      "title": "3.6 Quadtree、Octree 与层次格网查询"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/06-完整作品/01-风格化插画与非真实感.md",
-      "title": "6.1 风格化插画、海报、笔触与非真实感渲染"
+      "path": "curation/02-知识系统/深度教学手册/04-sdf-rendering/01-sdf-primitives.md",
+      "title": "4.1 SDF 基元与距离函数语义"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/06-完整作品/02-大型场景组织.md",
-      "title": "6.2 大型场景组织、材质 ID、模块化与镜头"
+      "path": "curation/02-知识系统/深度教学手册/04-sdf-rendering/02-sdf-csg-materials.md",
+      "title": "4.2 CSG、Smooth Blend 与距离布尔"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/06-完整作品/03-性能压缩与Demoscene.md",
-      "title": "6.3 性能、压缩表达、Code Golf 与 Demoscene 技巧"
+      "path": "curation/02-知识系统/深度教学手册/04-sdf-rendering/03-sdf-material-payload-assembly.md",
+      "title": "4.3 材质载荷、对象装配与复杂 Map 查询"
     },
     {
-      "path": "curation/02-知识系统/深度教学手册/06-完整作品/04-复刻致敬与完整Demo.md",
-      "title": "6.4 复刻、致敬、完整 demo 与工程案例"
+      "path": "curation/02-知识系统/深度教学手册/04-sdf-rendering/04-sphere-tracing-normals.md",
+      "title": "4.4 Sphere Tracing、命中条件与法线估计"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/04-sdf-rendering/05-sdf-repetition-instancing.md",
+      "title": "4.5 距离场重复、格元实例化与局部坐标"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/04-sdf-rendering/06-sdf-deformation-displacement.md",
+      "title": "4.6 扭曲、弯曲、位移与非严格距离场"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/04-sdf-rendering/07-raymarch-visibility.md",
+      "title": "4.7 Soft Shadow 与方向可见度步进"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/04-sdf-rendering/08-ambient-occlusion-probes.md",
+      "title": "4.8 环境遮蔽、接触探针与步进派生轮廓"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/04-sdf-rendering/09-hybrid-acceleration.md",
+      "title": "4.9 包围代理、分层查询与混合加速"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/04-sdf-rendering/10-modular-sdf-scenes.md",
+      "title": "4.10 模块化 SDF 场景、材质 ID 与镜头组织"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/05-folding-fractals/01-symmetry-kaleidoscope.md",
+      "title": "5.1 镜像、极坐标折叠与万花筒对称"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/05-folding-fractals/02-ifs-kifs.md",
+      "title": "5.2 IFS、KIFS 与固定轮数仿射折叠"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/05-folding-fractals/03-distance-estimation.md",
+      "title": "5.3 Mandelbox、Mandelbulb 与分形距离估计"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/05-folding-fractals/04-orbit-traps-shading.md",
+      "title": "5.4 轨道陷阱、迭代统计与分形材质"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/06-lighting-materials/01-empirical-lighting.md",
+      "title": "6.1 Diffuse、Specular、Rim 与经验补光"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/06-lighting-materials/02-normal-bump-projection.md",
+      "title": "6.2 差分凹凸、Triplanar 与无 UV 纹理投影"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/06-lighting-materials/03-reflection-environment.md",
+      "title": "6.3 镜面反射、环境贴图与二次射线"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/06-lighting-materials/04-refraction-fresnel-absorption.md",
+      "title": "6.4 光学界面、折射、Fresnel 与全反射"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/06-lighting-materials/05-solid-dielectric-glass.md",
+      "title": "6.5 实体玻璃、内部追踪、Beer 吸收与色散"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/06-lighting-materials/06-transparency-layering.md",
+      "title": "6.6 多层透明、Alpha 顺序与薄表面合成"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/06-lighting-materials/07-thickness-sss.md",
+      "title": "6.7 厚度、背光与次表面散射近似"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/06-lighting-materials/08-microfacet-pbr-ibl.md",
+      "title": "6.8 GGX 微表面、PBR 与环境光照"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/07-volume-natural/01-volume-compositing.md",
+      "title": "7.1 密度采样、吸收与前到后体积合成"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/07-volume-natural/02-volumetric-lighting.md",
+      "title": "7.2 体积受光、阴影密度与发光载荷"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/07-volume-natural/03-cloud-smoke-fog.md",
+      "title": "7.3 云、烟、雾的多尺度密度场"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/07-volume-natural/04-atmospheric-scattering.md",
+      "title": "7.4 光学深度、大气散射与行星天空"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/07-volume-natural/05-fire-plasma-combustion.md",
+      "title": "7.5 火焰、等离子与燃烧密度场"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/07-volume-natural/06-lightning-aurora-neon-fields.md",
+      "title": "7.6 闪电、极光、霓虹与发光能量线"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/07-volume-natural/07-terrain-landscape.md",
+      "title": "7.7 程序地形、LOD 与大尺度景观"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/07-volume-natural/08-water-wave-surfaces.md",
+      "title": "7.8 波面、海洋、水滴与水面光学"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/07-volume-natural/09-celestial-relativistic.md",
+      "title": "7.9 星空、星云、行星与弯曲射线路径"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/08-screen-processing/01-texture-sampling-filtering.md",
+      "title": "8.1 纹理坐标、过滤、LOD 与重采样"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/08-screen-processing/02-gaussian-splats-point-rendering.md",
+      "title": "8.2 Gaussian Splat、点基重构与椭圆核"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/08-screen-processing/03-blur-bloom-convolution.md",
+      "title": "8.3 卷积、模糊、Bloom 与邻域核"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/08-screen-processing/04-screen-distortion-refraction.md",
+      "title": "8.4 屏幕空间扭曲、折射与法线偏移"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/08-screen-processing/05-npr-image-stylization.md",
+      "title": "8.5 梯度导向滤镜、轮廓扩散与图像 NPR"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/08-screen-processing/06-dof-bokeh.md",
+      "title": "8.6 景深、CoC、Bokeh 与镜头采样"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/08-screen-processing/07-motion-blur-reprojection.md",
+      "title": "8.7 运动模糊、重投影与时域屏幕效果"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/08-screen-processing/08-tone-mapping-color-grade.md",
+      "title": "8.8 曝光、Tone Mapping、Gamma 与调色"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/08-screen-processing/09-dithering-quantization.md",
+      "title": "8.9 Dithering、量化与抗色带噪声"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/08-screen-processing/10-crt-glitch-pixel.md",
+      "title": "8.10 CRT、Glitch、像素化与显示设备模拟"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/09-state-simulation/01-multipass-feedback.md",
+      "title": "9.1 Buffer 管线、反馈初始化与状态生命周期"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/09-state-simulation/02-state-texture-layout.md",
+      "title": "9.2 状态纹理布局、寻址与紧凑数据结构"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/09-state-simulation/03-advection-trails.md",
+      "title": "9.3 反向平流、反馈拖尾与自平流场"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/09-state-simulation/04-fluid-pressure-vorticity.md",
+      "title": "9.4 流体压力、散度、旋度与固定子步"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/09-state-simulation/05-reaction-diffusion-cellular.md",
+      "title": "9.5 反应扩散、元胞自动机与邻域迭代"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/09-state-simulation/06-particle-state.md",
+      "title": "9.6 粒子状态更新、邻域与屏幕贡献"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/09-state-simulation/07-grid-physics-waves-cloth.md",
+      "title": "9.7 网格波、布料与约束物理"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/09-state-simulation/08-jump-flood-distance-transform.md",
+      "title": "9.8 Jump Flood、距离变换与并行图像算法"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/10-interaction-media/01-mouse-keyboard-control.md",
+      "title": "10.1 鼠标、键盘与交互状态"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/10-interaction-media/02-shader-ui-tools.md",
+      "title": "10.2 Shader GUI、编辑器与可视化工具"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/10-interaction-media/03-shader-games-state-machines.md",
+      "title": "10.3 小游戏、规则系统与状态机"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/10-interaction-media/04-audio-analysis-visualization.md",
+      "title": "10.4 音频纹理、频谱分析与音画映射"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/10-interaction-media/05-procedural-audio.md",
+      "title": "10.5 Sound Pass、振荡器与程序编曲"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/10-interaction-media/06-data-driven-character-animation.md",
+      "title": "10.6 姿态数据、程序角色与 Shader 动画"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/10-interaction-media/07-external-media-data.md",
+      "title": "10.7 Cubemap、视频、体纹理与外部数据解码"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/11-advanced-production/01-temporal-accumulation.md",
+      "title": "11.1 随机采样、跨帧累积与历史有效性"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/11-advanced-production/02-monte-carlo-sampling.md",
+      "title": "11.2 Monte Carlo 方向采样与重要性分布"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/11-advanced-production/03-path-tracing.md",
+      "title": "11.3 固定反弹路径追踪与材质散射"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/11-advanced-production/04-mis-spectral-transport.md",
+      "title": "11.4 MIS、显式光源采样与光谱传输"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/11-advanced-production/05-precompute-caching.md",
+      "title": "11.5 预计算缓存、昂贵查询复用与加速层"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/11-advanced-production/06-performance-codegolf.md",
+      "title": "11.6 性能预算、压缩表达与 Demoscene"
+    },
+    {
+      "path": "curation/02-知识系统/深度教学手册/11-advanced-production/07-complete-demo-integration.md",
+      "title": "11.7 完整 Demo 的模块、镜头与叙事组织"
     }
   ]
 }

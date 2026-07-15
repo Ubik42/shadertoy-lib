@@ -100,15 +100,57 @@ interface MechanismMapFile {
 
 interface LearningMapFile {
   total: number;
+  taxonomy_source?: string;
   mechanism_taxonomy_source?: string;
   mechanism_map_source?: string;
+  path_map_source?: string;
   records: Array<{
     id: string;
     learning_order: number;
+    primary_chapter: string;
+    classification_confidence: number;
+    prerequisite_chapters: string[];
+    complexity: { score: number; lesson_level: number };
     primary_mechanism: string;
     mechanism_confidence: number;
     public_logic_refs: string[];
   }>;
+}
+
+interface LearningPathTaxonomyFile {
+  schema_version: 2;
+  stages: Array<{
+    id: string;
+    order: number;
+    chapters: Array<{
+      id: string;
+      title: string;
+      prerequisites?: string[];
+    }>;
+  }>;
+}
+
+interface LearningPathMapRecord {
+  id: string;
+  source_sequence: number;
+  learning_order: number;
+  primary_stage: string;
+  primary_chapter: string;
+  secondary_chapters: string[];
+  prerequisites: string[];
+  classification_confidence: number;
+  source_profile: { pass_count: number; source_line_count: number };
+  complexity: { score: number; lesson_level: number };
+}
+
+interface LearningPathMapFile {
+  schema_version: 2;
+  total: number;
+  taxonomy_source: string;
+  shader_index_source: string;
+  mechanism_map_source: string;
+  override_source: string;
+  records: LearningPathMapRecord[];
 }
 
 const repoRoot = resolve(process.cwd());
@@ -257,8 +299,8 @@ function validateTeachingManual(file: TeachingManualManifestFile | undefined, re
 
   requireCondition(file.schema_version === 1, '深度教学手册: unsupported schema_version');
   requireCondition(file.totals.shaders === recordCount, `深度教学手册: shader total ${file.totals.shaders} != ${recordCount}`);
-  requireCondition(file.totals.stages === 6, `深度教学手册: stages ${file.totals.stages} != 6`);
-  requireCondition(file.totals.chapters === 28, `深度教学手册: chapters ${file.totals.chapters} != 28`);
+  requireCondition(file.totals.stages === 11, `深度教学手册: stages ${file.totals.stages} != 11`);
+  requireCondition(file.totals.chapters === 87, `深度教学手册: chapters ${file.totals.chapters} != 87`);
   requireCondition(file.totals.files === file.files.length, `深度教学手册: files ${file.totals.files} != ${file.files.length}`);
   requireCondition(file.quality?.total === recordCount, `深度教学手册: quality total ${file.quality?.total} != ${recordCount}`);
   if (file.quality) {
@@ -360,10 +402,95 @@ function validateMechanismClassification(
     const mechanism = mechanismByShader.get(record.id);
     requireCondition(Boolean(mechanism), `shader-learning-map: ${record.id} missing mechanism record`);
     if (!mechanism) continue;
-    requireCondition(record.learning_order === mechanism.learning_order, `shader-learning-map: ${record.id} learning_order mismatch`);
     requireCondition(record.primary_mechanism === mechanism.primary_mechanism, `shader-learning-map: ${record.id} primary mechanism mismatch`);
     requireCondition(record.mechanism_confidence === mechanism.confidence, `shader-learning-map: ${record.id} confidence mismatch`);
     requireCondition(JSON.stringify(record.public_logic_refs) === JSON.stringify(mechanism.public_logic_refs), `shader-learning-map: ${record.id} public logic mismatch`);
+  }
+}
+
+function validateTechnicalLearningPath(
+  taxonomy: LearningPathTaxonomyFile,
+  pathMap: LearningPathMapFile,
+  learningMap: LearningMapFile,
+  records: KnowledgeRecord[],
+  recordIds: Set<string>,
+): void {
+  requireCondition(taxonomy.schema_version === 2, 'learning-path-taxonomy: unsupported schema_version');
+  const chapterIds = new Set<string>();
+  const chapterPrerequisites = new Map<string, string[]>();
+  const stageIds = new Set<string>();
+  const stageOrders = new Set<number>();
+
+  for (const stage of taxonomy.stages) {
+    requireCondition(!stageIds.has(stage.id), `learning-path-taxonomy: duplicate stage ${stage.id}`);
+    requireCondition(!stageOrders.has(stage.order), `learning-path-taxonomy: duplicate stage order ${stage.order}`);
+    stageIds.add(stage.id);
+    stageOrders.add(stage.order);
+    requireCondition(stage.chapters.length > 0, `learning-path-taxonomy: ${stage.id} has no chapters`);
+    for (const chapter of stage.chapters) {
+      const path = `${stage.id}.${chapter.id}`;
+      requireCondition(!chapterIds.has(path), `learning-path-taxonomy: duplicate chapter ${path}`);
+      requireCondition(Boolean(chapter.title), `learning-path-taxonomy: ${path} missing title`);
+      chapterIds.add(path);
+      chapterPrerequisites.set(path, chapter.prerequisites ?? []);
+    }
+  }
+
+  for (const [chapter, prerequisites] of chapterPrerequisites) {
+    for (const prerequisite of prerequisites) {
+      requireCondition(chapterIds.has(prerequisite), `learning-path-taxonomy: ${chapter} has unknown prerequisite ${prerequisite}`);
+      requireCondition(prerequisite !== chapter, `learning-path-taxonomy: ${chapter} depends on itself`);
+    }
+  }
+
+  requireCondition(pathMap.schema_version === 2, 'shader-learning-path-map: unsupported schema_version');
+  requireCondition(pathMap.total === records.length, `shader-learning-path-map: total ${pathMap.total} != ${records.length}`);
+  requireCondition(pathMap.records.length === records.length, `shader-learning-path-map: records ${pathMap.records.length} != ${records.length}`);
+  requireCondition(existsRepo(pathMap.taxonomy_source), 'shader-learning-path-map: taxonomy source missing');
+  requireCondition(existsRepo(pathMap.shader_index_source), 'shader-learning-path-map: shader index source missing');
+  requireCondition(existsRepo(pathMap.mechanism_map_source), 'shader-learning-path-map: mechanism map source missing');
+  requireCondition(existsRepo(pathMap.override_source), 'shader-learning-path-map: override source missing');
+
+  const pathById = new Map<string, LearningPathMapRecord>();
+  const learningOrders = new Set<number>();
+  let sourcePasses = 0;
+  for (const [index, record] of pathMap.records.entries()) {
+    const prefix = `shader-learning-path-map: ${record.id}`;
+    requireCondition(recordIds.has(record.id), `${prefix} unknown shader id`);
+    requireCondition(!pathById.has(record.id), `${prefix} duplicate shader id`);
+    pathById.set(record.id, record);
+    requireCondition(record.learning_order === index + 1, `${prefix} learning_order ${record.learning_order} is not contiguous`);
+    requireCondition(!learningOrders.has(record.learning_order), `${prefix} duplicate learning_order ${record.learning_order}`);
+    learningOrders.add(record.learning_order);
+    requireCondition(chapterIds.has(record.primary_chapter), `${prefix} unknown primary chapter ${record.primary_chapter}`);
+    requireCondition(record.primary_chapter.startsWith(`${record.primary_stage}.`), `${prefix} primary stage/chapter mismatch`);
+    requireCondition(record.secondary_chapters.every((chapter) => chapterIds.has(chapter)), `${prefix} has unknown secondary chapter`);
+    requireCondition(record.prerequisites.every((chapter) => chapterIds.has(chapter)), `${prefix} has unknown prerequisite`);
+    requireCondition(
+      JSON.stringify(record.prerequisites) === JSON.stringify(chapterPrerequisites.get(record.primary_chapter) ?? []),
+      `${prefix} prerequisites differ from taxonomy`,
+    );
+    requireCondition(record.classification_confidence >= 0.5 && record.classification_confidence <= 1, `${prefix} confidence outside [0.5, 1]`);
+    requireCondition(record.source_profile.pass_count > 0, `${prefix} has no source pass`);
+    requireCondition(record.source_profile.source_line_count > 0, `${prefix} has no source lines`);
+    requireCondition(record.complexity.lesson_level >= 1 && record.complexity.lesson_level <= 5, `${prefix} invalid lesson level`);
+    requireCondition(record.complexity.score >= 0 && record.complexity.score <= 100, `${prefix} invalid complexity score`);
+    sourcePasses += record.source_profile.pass_count;
+  }
+
+  const indexedSourcePasses = records.reduce((sum, record) => sum + (record.source_files?.length ?? 0), 0);
+  requireCondition(sourcePasses === indexedSourcePasses, `shader-learning-path-map: source passes ${sourcePasses} != index ${indexedSourcePasses}`);
+  requireCondition(existsRepo(learningMap.taxonomy_source), 'shader-learning-map: taxonomy source missing');
+  requireCondition(existsRepo(learningMap.path_map_source), 'shader-learning-map: path map source missing');
+  for (const record of learningMap.records) {
+    const path = pathById.get(record.id);
+    requireCondition(Boolean(path), `shader-learning-map: ${record.id} missing technical path record`);
+    if (!path) continue;
+    requireCondition(record.learning_order === path.learning_order, `shader-learning-map: ${record.id} learning_order differs from technical path`);
+    requireCondition(record.primary_chapter === path.primary_chapter, `shader-learning-map: ${record.id} primary chapter differs from technical path`);
+    requireCondition(record.classification_confidence === path.classification_confidence, `shader-learning-map: ${record.id} confidence differs from technical path`);
+    requireCondition(JSON.stringify(record.prerequisite_chapters) === JSON.stringify(path.prerequisites), `shader-learning-map: ${record.id} prerequisites differ from technical path`);
+    requireCondition(record.complexity.lesson_level === path.complexity.lesson_level, `shader-learning-map: ${record.id} lesson level differs from technical path`);
   }
 }
 
@@ -381,6 +508,8 @@ function main(): void {
     : undefined;
   const mechanismTaxonomy = readJson<MechanismTaxonomyFile>('curation/02-知识系统/mechanism-taxonomy-v1.json');
   const mechanismMap = readJson<MechanismMapFile>(`${generatedDir}/shader-mechanism-map.json`);
+  const learningPathTaxonomy = readJson<LearningPathTaxonomyFile>('curation/02-知识系统/learning-path-taxonomy-v2.json');
+  const learningPathMap = readJson<LearningPathMapFile>(`${generatedDir}/shader-learning-path-map.json`);
   const learningMap = readJson<LearningMapFile>(`${generatedDir}/shader-learning-map.json`);
 
   const recordIds = validateRecords(records);
@@ -391,6 +520,7 @@ function main(): void {
   validateManifest(manifest, records);
   validateTeachingManual(teachingManual, records.length);
   validateMechanismClassification(mechanismTaxonomy, mechanismMap, learningMap, recordIds, records.length);
+  validateTechnicalLearningPath(learningPathTaxonomy, learningPathMap, learningMap, records, recordIds);
 
   console.log(`[knowledge:validate] records=${records.length} topics=${topics.length} warnings=${warnings.length}`);
   for (const warning of warnings.slice(0, 20)) console.warn(`[knowledge:validate:warn] ${warning}`);

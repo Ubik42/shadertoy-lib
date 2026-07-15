@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
 interface KnowledgeRecord {
@@ -36,8 +36,9 @@ interface TaxonomyChapter {
   id: string;
   title: string;
   goal: string;
-  concepts: string[];
-  practice: string[];
+  concepts?: string[];
+  practice?: string[];
+  prerequisites?: string[];
 }
 
 interface TaxonomyStage {
@@ -49,10 +50,68 @@ interface TaxonomyStage {
 }
 
 interface LearningTaxonomy {
-  schema_version: 1;
+  schema_version: number;
   name: string;
   description: string;
+  principles?: string[];
   stages: TaxonomyStage[];
+}
+
+interface PathEvidence {
+  chapter: string;
+  score: number;
+  kind: string;
+  reason: string;
+}
+
+interface SourceProfile {
+  pass_count: number;
+  source_line_count: number;
+  token_count: number;
+  function_count: number;
+  loop_count: number;
+  branch_count: number;
+  texture_read_count: number;
+  derivative_op_count: number;
+  channel_count: number;
+  source_bytes: number;
+}
+
+interface ComplexityProfile {
+  score: number;
+  lesson_level: number;
+  reviewed_difficulty: number;
+  components: Record<string, number>;
+}
+
+interface LearningPathRecord {
+  source_sequence: number;
+  learning_order: number;
+  id: string;
+  primary_chapter: string;
+  primary_chapter_title: string;
+  primary_stage: string;
+  primary_stage_title: string;
+  secondary_chapters: string[];
+  secondary_chapter_titles: string[];
+  prerequisites: string[];
+  classification_confidence: number;
+  classification_basis: string;
+  source_profile: SourceProfile;
+  complexity: ComplexityProfile;
+  difficulty: number;
+  role: LearningRole;
+  priority: number;
+  review_status: string;
+  evidence: PathEvidence[];
+}
+
+interface LearningPathMapFile {
+  schema_version: 2;
+  taxonomy_source: string;
+  override_source: string;
+  total: number;
+  records: LearningPathRecord[];
 }
 
 interface LearningOverride {
@@ -84,7 +143,7 @@ interface ScoreSignal {
 }
 
 interface LearningRecord {
-  schema_version: 1;
+  schema_version: 2;
   sequence: number;
   learning_order: number;
   id: string;
@@ -121,8 +180,14 @@ interface LearningRecord {
   priority: number;
   why_learn: string;
   key_takeaways: string[];
+  prerequisite_chapters: string[];
   prerequisites: string[];
   practice_prompts: string[];
+  classification_confidence: number;
+  classification_basis: string;
+  path_review_status: string;
+  source_profile: SourceProfile;
+  complexity: ComplexityProfile;
   preview_capability?: string;
   review_status: ReviewStatus;
   evidence: {
@@ -133,13 +198,15 @@ interface LearningRecord {
 }
 
 interface LearningMapFile {
-  schema_version: 1;
+  schema_version: 2;
   generated_at: string;
   taxonomy_source: string;
   override_source: string;
   shader_index_source: string;
   mechanism_taxonomy_source: string;
   mechanism_map_source: string;
+  path_map_source: string;
+  path_override_source: string;
   total: number;
   reviewed_count: number;
   reviewed_until_sequence: number;
@@ -178,10 +245,11 @@ interface MechanismMapFile {
 }
 
 const repoRoot = resolve(process.cwd());
-const taxonomyPath = resolve(repoRoot, 'curation/02-知识系统/learning-taxonomy-v1.json');
+const taxonomyPath = resolve(repoRoot, 'curation/02-知识系统/learning-path-taxonomy-v2.json');
 const overridesPath = resolve(repoRoot, 'curation/02-知识系统/learning-overrides.json');
 const shaderIndexPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-index.json');
 const mechanismMapPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-mechanism-map.json');
+const learningPathMapPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-learning-path-map.json');
 const outJsonPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-learning-map.json');
 const outJsonlPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-learning-map.jsonl');
 const outTeachingManifestPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/深度教学手册-manifest.json');
@@ -191,7 +259,7 @@ const outTeachingDir = resolve(repoRoot, 'curation/02-知识系统/深度教学�
 const outProgressPath = resolve(repoRoot, 'curation/02-知识系统/学习分类进度.md');
 
 const chapterStudySupplements: Record<string, string[]> = {
-  'systems.audio-interaction': [
+  'interaction-media.audio-analysis-visualization': [
     '### 音频案例分层读法',
     '',
     '本章不要把所有“有声音”的 shader 混成一类。先按声音来源和声音进入画面的层级分开读：',
@@ -206,7 +274,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '对初学者，顺序建议是 #305 -> #973 -> #993 -> #949 -> #996。这样能从“输入数据长什么样”逐步走到“声音如何改变数学系统”和“shader 自己合成声音”。#977 Submerge 和 #980 Pistons with Motion Blur 也应作为 Sound pass 辅助案例阅读：它们的声音服务氛围或机械节奏，不是完整音乐系统。',
   ],
-  'systems.shader-app-game-ui': [
+  'interaction-media.shader-ui-tools': [
     '### 字体与工具系统分层读法',
     '',
     '文字系统要先按目标分开，不要只看“有没有字体纹理”：',
@@ -241,7 +309,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '学习路线可以先写 #986 的数字 HUD，再用 #998 打印一行短文本；需要展示段落时转向 #994；想把文字参与 3D 几何或材质时再看 #985。这样能避免一开始就把字体、排版、状态和 3D 几何混成一个大问题。',
   ],
-  'geometry.voxel-grid': [
+  'ray-geometry.voxel-dda': [
     '### Traversal 案例分层读法',
     '',
     '本章的主线不是“体素外观”，而是射线如何在离散或半离散空间里安全前进：',
@@ -257,7 +325,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '读 #969 和 #999 时尤其要注意：它们不是普通“后处理”或“城市外观”条目，真正的教学价值在于 traversal。#969 用极坐标网格与 SDF raymarch 结合，#999 用 snub 多边形 cell 边界距离 `gCD` 限制步长；两者都说明 `t += distance` 在复杂 cell 空间里不一定足够安全。',
   ],
-  'material.reflection-refraction-fresnel': [
+  'lighting-materials.refraction-fresnel-absorption': [
     '### 透明材质分层读法',
     '',
     '透明材质不要一上来就追完整 path tracer。先按“视觉成立需要哪些路径”分层学习：',
@@ -291,7 +359,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '边界判断：看起来像玻璃不等于真的追踪了透明光路；Fresnel 不是边缘高光；RGB 色偏不是光谱色散；屏幕水膜不是三维液体；反射-only 案例要作为镜面边界课而不是折射课来读。',
   ],
-  'material.pbr-brdf': [
+  'lighting-materials.microfacet-pbr-ibl': [
     '### BRDF 与面积光分层读法',
     '',
     'PBR 章节里要区分三类问题：材质响应、光源采样和完整路径积分。',
@@ -306,7 +374,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '#972 Area lights 应放在点光源与完整 path tracing 之间。它的价值是解释“光源有尺寸后，高光形状为什么变宽、为什么不再只指向光源中心”，而不是宣称它已经解决完整面积光积分。',
   ],
-  'systems.texture-media': [
+  'interaction-media.external-media-data': [
     '### 纹理作为数据的分层读法',
     '',
     '本章的主线是“纹理不只是颜色贴图”，而是可以承担采样、几何、缓存和数据传输：',
@@ -321,7 +389,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '#989 和 #988 可以连读：前者说明“同一张纹理如何更聪明地采样”，后者说明“纹理值如何影响真实 raymarch 几何”。这两者正好对应材质系统里最常见的两条工程路线。',
   ],
-  'geometry.sdf-primitives-composition': [
+  'sdf-rendering.sdf-csg-materials': [
     '### 组合几何的分层读法',
     '',
     '本章样本很多，建议按“几何复杂度来自哪里”来读：',
@@ -355,7 +423,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '#976、#982、#984 很适合一起读：它们都说明复杂造型往往来自“先建立稳定局部坐标，再在局部域里放细节”。#978 则说明只改距离度量也能显著改变风格。#980 用来单独学习时间维度：同一个 SDF 在快门期间不断变化，才能得到真正的几何运动模糊。',
   ],
-  'natural.water-ocean': [
+  'volume-natural.water-wave-surfaces': [
     '### 水体案例分层读法',
     '',
     '水体 shader 要先分清“看到的是水面、水体内部，还是水主题场景”：',
@@ -370,7 +438,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '#977 Submerge 适合放在水下氛围与后处理交叉处：主水面形体很简化，但多级 `fibonacci_blur()` 和 Sound pass 共同建立沉浸感。#981 Storm in a teacup 则不应当只按“水”学习，它更像微缩场景组织案例。',
   ],
-  'natural.clouds-fog-volume': [
+  'volume-natural.cloud-smoke-fog': [
     '### 体积与雾的分层读法',
     '',
     '云雾案例跨度很大，学习时先按“密度从哪里来、光怎么走”区分：',
@@ -405,7 +473,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '#1000 Nox 应作为短代码云雾骨架读：基础空间距离 -> sine/fbm 扰动 -> 亮度累积 -> 动态范围压缩。不要把它和 #770 这种生产型体积云混在一个复杂度层级里。',
   ],
-  'foundation.hash-random-noise': [
+  'procedural-signals.lattice-noise': [
     '### 噪声到视觉语义的分层读法',
     '',
     '噪声本身不是目标。真正要学的是噪声经过哪些变换后变成可识别对象：',
@@ -440,7 +508,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '#974 Noise Holes 是本章很好的“噪声后处理链”样本：simplex noise 只是原料，真正的视觉来自阈值、重映射、层级量化、配色和偏移阴影。#987 Just snow 则展示 hash 如何替代粒子状态。',
   ],
-  'material.postprocess-color': [
+  'screen-processing.tone-mapping-color-grade': [
     '### 后处理问题分层读法',
     '',
     '后处理要按输入和采样方向分开，不要只按视觉名词分类：',
@@ -475,7 +543,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '#995 应作为 god rays 的最小屏幕空间近似学习：它不是真实体积散射，而是“光源减遮挡 mask 的径向 blur”。读懂这一点后，再把 `BA()` 换成真实场景 buffer，就能理解 demo 与工程后处理的差别。',
   ],
-  'foundation.shaping-2d': [
+  'pixel-foundations.sdf-primitives-2d': [
     '### 2D 形状到工具的分层读法',
     '',
     '本章的重点是“稳定地画出可控图形”，从基础 mask 逐步走到动画、图案和调试工具：',
@@ -507,7 +575,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '#967 适合和 #790 连读：#790 看函数本身，#967 看平滑速度积分后如何变成位移。#979 则是 2D 形状函数进入 VFX 的好例子，它的“机械裂缝”来自三角 cell、内心 wedge 和局部开合，而不是真正 3D 装甲。',
   ],
-  'composition.style-illustration': [
+  'pixel-foundations.layered-composition-npr': [
     '### 风格化案例分层读法',
     '',
     '风格化不是“画面好看”的笼统标签。先判断风格来自哪里：',
@@ -522,7 +590,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '#990 Ink & Silver 应作为 livecoding 风格化材质读，而不是流体模拟。它的墨滴感来自周期 sphere field 和 `smin`，银色来自 cage 约束与反射循环；重点是风格取舍，不是物理准确。',
   ],
-  'composition.performance-codegolf': [
+  'advanced-production.performance-codegolf': [
     '### 短代码与可读版分层读法',
     '',
     '短代码 shader 的学习目标不是照抄，而是把压缩表达恢复成可迁移结构：',
@@ -537,7 +605,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '#970 Phosphor 2 和 #1000 Nox 可以作为一对短代码体积案例：前者偏金色发光体积，后者偏灰白月夜雾洞；共同骨架都是基础距离/扰动、沿 ray 累积亮度、最后用 tone map 压缩高动态范围。学习时先写展开版，再考虑压缩。',
   ],
-  'natural.space-planet-nebula': [
+  'volume-natural.celestial-relativistic': [
     '### 宇宙类视觉分层读法',
     '',
     '宇宙类 shader 很容易被“星云/太空”视觉混在一起，学习时先拆成尺度和密度来源：',
@@ -552,7 +620,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '#991 Fur Space 3 应作为“space-fur/细线体积”学习，不要当成真实星云。它没有封闭表面，靠 ray 穿过重复线芯时的透明亮度累积形成空间深度。',
   ],
-  'foundation.coordinates-color': [
+  'pixel-foundations.coordinates-time-color': [
     '### 坐标与调色分层读法',
     '',
     '基础章节的目标不是背公式，而是建立“片元坐标 -> 形状/时间 -> 颜色”的最短闭环：',
@@ -567,7 +635,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '建议先让 #9 跑出可控的 uv/time/color，再用 #43 单独练调色板。#951 不应当只当“贴图技巧”，它是理解从屏幕空间进入物体参数空间的早期桥梁。',
   ],
-  'foundation.reading-debugging': [
+  'ray-geometry.camera-rays': [
     '### 读代码与可视化调试分层读法',
     '',
     '这一章专门训练“看懂 shader 怎么工作”。读法要把算法过程可视化，而不是只盯最终图：',
@@ -581,7 +649,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '这章的练习不是复刻画面，而是给任意复杂 shader 加 debug view：显示 uv、法线、步数、材质 ID、深度、密度或速度。先学会看中间量，后面才容易改 shader。',
   ],
-  'geometry.ray-setup-intersections': [
+  'ray-geometry.analytic-primitives': [
     '### 解析求交分层读法',
     '',
     '解析求交章节要和 SDF 区分开：这里的重点是直接算命中，而不是靠距离场一步步逼近。',
@@ -596,7 +664,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '学习顺序建议是 #654 -> #314 -> #755，再进入高阶曲面。解析求交的优势是稳定和精确，但扩展到复杂布尔或有机形体时通常不如 SDF 灵活。',
   ],
-  'geometry.space-repetition-folding': [
+  'sdf-rendering.sdf-repetition-instancing': [
     '### 折叠与分形分层读法',
     '',
     '这章的核心不是“奇怪形状”，而是空间变换如何重复使用同一小段几何或距离估计：',
@@ -628,7 +696,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '读这章时先把每次迭代前后的坐标画出来。很多案例的“空间视差感”来自重复域和相机运动共同作用，不是普通 2D parallax。',
   ],
-  'geometry.heightfield-tracing': [
+  'ray-geometry.heightfield-intersection': [
     '### 高度场追踪分层读法',
     '',
     '高度场是介于解析几何和 SDF 之间的实用路线：几何通常写成 `y = h(x,z)`，难点是如何稳定找到交点。',
@@ -643,7 +711,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '高度场适合海面、地形、沙丘和地板浮雕；它不适合多层悬垂结构。遇到洞穴、树枝、桥梁或封闭物体时，应转向 SDF、体素或解析网格。',
   ],
-  'material.normals-shadows-ao': [
+  'sdf-rendering.raymarch-visibility': [
     '### 光照可信度分层读法',
     '',
     '这章不是“加一盏灯”，而是学习表面方向、遮蔽和采样如何让几何读得出来：',
@@ -658,7 +726,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '初学者先从 #263 的 soft shadow 参数开始调，再读 #823 的解析遮蔽。路径追踪案例用来解释极限方向，不要一开始就把所有光照问题都搬到 Monte Carlo。',
   ],
-  'material.transparency-sss': [
+  'lighting-materials.thickness-sss': [
     '### 半透明与 SSS 分层读法',
     '',
     '半透明材质要先区分“看穿表面”“光在内部走了一段”和“只是柔化高光/背光”的不同层级：',
@@ -674,7 +742,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '#15 Snail 的价值在“材质服务场景”：壳、身体、黏液和微距光照一起成立。读它时不要只抽 SSS 公式，也要看相机、景深和湿润高光。',
   ],
-  'natural.terrain-landscape': [
+  'volume-natural.terrain-landscape': [
     '### 地形自然场景分层读法',
     '',
     '地形类 shader 要分清高度函数、侵蚀细节、植被/水体、天空大气和镜头组织五件事：',
@@ -691,7 +759,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '自然场景的难点常常不是单个 noise，而是尺度管理：近景要有法线/细节，远景要有剪影/雾，天空和地形颜色要互相统一。',
   ],
-  'natural.fire-energy': [
+  'volume-natural.fire-plasma-combustion': [
     '### 火焰与能量分层读法',
     '',
     '火焰、极光、雷电和爆炸都可以看成“场 + 累积 + 调色”的不同组合：',
@@ -725,7 +793,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '边界判断：`Campfire at night` 是 SDF 场景与参与介质共 march，`Fire!Fire!` 是 force-field feedback，`LIGHTNING` 是事件型曲线 SDF 加雷云局部光，`Auroras` 是无状态的薄层远景光幕。四者都发光，但其数据、空间关系和可改写入口完全不同。',
   ],
-  'systems.multipass-feedback': [
+  'state-simulation.multipass-feedback': [
     '### 多 Pass 与反馈分层读法',
     '',
     '多 pass 章节必须先画 pass 图。先确认每个 buffer 存什么，再看最终画面如何消费这些状态：',
@@ -740,7 +808,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '一个多 pass shader 的学习记录应该写清楚：pass 名称、分辨率、输入输出、初始化条件、是否读取上一帧、哪些像素是状态、哪些像素只是颜色。',
   ],
-  'systems.simulation-fluid-particles': [
+  'state-simulation.fluid-pressure-vorticity': [
     '### 模拟系统分层读法',
     '',
     '模拟章节要按“状态变量是什么”来读，而不是按最终画面像水、烟还是生态系统来读：',
@@ -775,7 +843,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '读模拟 shader 时先列状态纹理通道：RGBA 分别存什么、每帧怎么更新、哪里注入外力、哪里做边界处理。最终渲染通常只是把状态翻译成颜色或几何。',
   ],
-  'composition.large-scene-organization': [
+  'sdf-rendering.modular-sdf-scenes': [
     '### 完整场景组织分层读法',
     '',
     '大型作品不是把很多函数堆一起，而是有清晰的模块边界、预算分配和镜头叙事：',
@@ -810,7 +878,7 @@ const chapterStudySupplements: Record<string, string[]> = {
     '',
     '读完整作品时要写一张“模块表”：相机、几何、材质、光照、体积、后期、输入/状态。然后再看作者如何用材质 ID、包围体和 pass 拆分控制复杂度。',
   ],
-  'composition.remake-demoscene': [
+  'advanced-production.complete-demo-integration': [
     '### 复刻与 Demoscene 工程分层读法',
     '',
     '复刻和 demoscene 案例的学习价值在“限制内重建系统”，不是只看它像不像原作：',
@@ -945,7 +1013,7 @@ function hasActiveAudioInput(record: KnowledgeRecord, text: string): boolean {
 }
 
 async function main(): Promise<void> {
-  const [taxonomy, records, overrides, mechanismMap] = await Promise.all([
+  const [taxonomy, records, overrides, mechanismMap, learningPathMap] = await Promise.all([
     readJson<LearningTaxonomy>(taxonomyPath),
     readJson<KnowledgeRecord[]>(shaderIndexPath),
     readJson<LearningOverrideFile>(overridesPath).catch(() => ({
@@ -954,6 +1022,7 @@ async function main(): Promise<void> {
       entries: [],
     })),
     readJson<MechanismMapFile>(mechanismMapPath),
+    readJson<LearningPathMapFile>(learningPathMapPath),
   ]);
 
   const chapterByPath = flattenChapters(taxonomy);
@@ -961,14 +1030,17 @@ async function main(): Promise<void> {
   const overrideById = new Map(overrides.entries.map((entry): [string, LearningOverride] => [entry.id, entry]));
   const knowledgeById = new Map(records.map((record): [string, KnowledgeRecord] => [record.id, record]));
   const mechanismById = new Map(mechanismMap.records.map((record): [string, MechanismRecord] => [record.id, record]));
+  const pathById = new Map(learningPathMap.records.map((record): [string, LearningPathRecord] => [record.id, record]));
 
   const learningRecords = records.map((record) => {
-    const classified = classifyRecord(record, overrideById.get(record.id), chapterByPath, stageByChapter);
+    const path = pathById.get(record.id);
+    if (!path) throw new Error(`technical learning path missing: ${record.id}`);
+    const classified = buildLearningRecord(record, overrideById.get(record.id), path, chapterByPath, stageByChapter);
     const mechanism = mechanismById.get(record.id);
     if (!mechanism) throw new Error(`mechanism classification missing: ${record.id}`);
     return {
       ...classified,
-      learning_order: mechanism.learning_order,
+      learning_order: path.learning_order,
       primary_mechanism: mechanism.primary_mechanism,
       primary_mechanism_title: mechanism.primary_mechanism_title,
       primary_mechanism_group: mechanism.primary_mechanism_group,
@@ -989,13 +1061,15 @@ async function main(): Promise<void> {
   learningRecords.sort((a, b) => a.learning_order - b.learning_order);
 
   const learningMap: LearningMapFile = {
-    schema_version: 1,
+    schema_version: 2,
     generated_at: new Date().toISOString(),
-    taxonomy_source: 'curation/02-知识系统/learning-taxonomy-v1.json',
+    taxonomy_source: 'curation/02-知识系统/learning-path-taxonomy-v2.json',
     override_source: 'curation/02-知识系统/learning-overrides.json',
     shader_index_source: 'curation/02-知识系统/机器索引/shader-index.json',
     mechanism_taxonomy_source: 'curation/02-知识系统/mechanism-taxonomy-v1.json',
     mechanism_map_source: 'curation/02-知识系统/机器索引/shader-mechanism-map.json',
+    path_map_source: 'curation/02-知识系统/机器索引/shader-learning-path-map.json',
+    path_override_source: learningPathMap.override_source,
     total: learningRecords.length,
     reviewed_count: learningRecords.filter((record) => record.review_status === 'manual_deep_read').length,
     reviewed_until_sequence: overrides.reviewed_until_sequence ?? 0,
@@ -1006,10 +1080,11 @@ async function main(): Promise<void> {
   await writeJson(outJsonPath, learningMap);
   await writeText(outJsonlPath, `${learningRecords.map((record) => JSON.stringify(record)).join('\n')}\n`);
   const bookFiles = renderBookFiles(taxonomy, learningMap);
+  const teachingFiles = renderTeachingManualFiles(taxonomy, learningMap, knowledgeById);
+  await pruneGeneratedCurriculumFiles(taxonomy, bookFiles, teachingFiles);
   for (const file of bookFiles) {
     await writeText(resolve(repoRoot, file.path), file.content);
   }
-  const teachingFiles = renderTeachingManualFiles(taxonomy, learningMap, knowledgeById);
   for (const file of teachingFiles) {
     await writeText(resolve(repoRoot, file.path), file.content);
   }
@@ -1023,12 +1098,85 @@ async function main(): Promise<void> {
   console.log(`[learning:build] wrote ${repoRelative(outProgressPath)}`);
 }
 
+function buildLearningRecord(
+  record: KnowledgeRecord,
+  legacyReview: LearningOverride | undefined,
+  path: LearningPathRecord,
+  chapterByPath: Map<string, TaxonomyChapter>,
+  stageByChapter: Map<string, TaxonomyStage>,
+): LearningRecord {
+  const chapter = chapterByPath.get(path.primary_chapter);
+  const stage = stageByChapter.get(path.primary_chapter);
+  if (!chapter || !stage) throw new Error(`invalid technical chapter path: ${path.primary_chapter}`);
+  const summary = firstNonEmpty(record.rewritten_summary, record.visual_summary, record.code_understanding);
+  const prerequisiteTitles = path.prerequisites.map((chapterPath) => chapterByPath.get(chapterPath)?.title ?? chapterPath);
+
+  return {
+    schema_version: 2,
+    sequence: record.sequence,
+    learning_order: path.learning_order,
+    id: record.id,
+    name: record.name,
+    zh_subtitle: record.zh_subtitle ?? '',
+    author: record.author,
+    source_url: record.source_url,
+    document_path: record.document_path,
+    likes: record.likes,
+    topics: record.topics ?? [],
+    primary_chapter: path.primary_chapter,
+    primary_chapter_title: path.primary_chapter_title,
+    primary_stage: path.primary_stage,
+    primary_stage_title: path.primary_stage_title,
+    secondary_chapters: path.secondary_chapters,
+    secondary_chapter_titles: path.secondary_chapter_titles,
+    primary_mechanism: 'complete-scene',
+    primary_mechanism_title: '完整场景与异构模块组织',
+    primary_mechanism_group: 'application-engineering',
+    primary_mechanism_group_title: '输入、应用与工程组织',
+    primary_mechanism_order: 604,
+    secondary_mechanisms: [],
+    secondary_mechanism_titles: [],
+    mechanism_confidence: 0,
+    public_logic_refs: [],
+    representations: [],
+    queries: [],
+    state_models: [],
+    shading_models: [],
+    stability_methods: [],
+    engine_targets: [],
+    difficulty: path.difficulty,
+    role: path.role,
+    priority: path.priority,
+    why_learn: compact(summary, 180),
+    key_takeaways: takeawaysFor(record, chapter, path.secondary_chapter_titles),
+    prerequisite_chapters: path.prerequisites,
+    prerequisites: prerequisiteTitles,
+    practice_prompts: chapterPractice(chapter).slice(0, 3),
+    classification_confidence: path.classification_confidence,
+    classification_basis: path.classification_basis,
+    path_review_status: path.review_status,
+    source_profile: path.source_profile,
+    complexity: path.complexity,
+    preview_capability: record.preview_capability,
+    review_status: legacyReview?.review_status ?? 'auto_from_deep_analysis',
+    evidence: {
+      score_signals: path.evidence.slice(0, 16).map((item) => ({
+        chapter: item.chapter,
+        score: item.score,
+        reason: `${item.kind}: ${item.reason}`,
+      })),
+      manual_reasons: unique([...(legacyReview?.reasons ?? []), path.classification_basis]),
+      summary_excerpt: compact(summary, 360),
+    },
+  };
+}
+
 function classifyRecord(
   record: KnowledgeRecord,
   override: LearningOverride | undefined,
   chapterByPath: Map<string, TaxonomyChapter>,
   stageByChapter: Map<string, TaxonomyStage>,
-): LearningRecord {
+): Omit<LearningRecord, 'prerequisite_chapters' | 'classification_confidence' | 'classification_basis' | 'path_review_status' | 'source_profile' | 'complexity'> {
   const scoreMap = new Map<string, { score: number; signals: ScoreSignal[] }>();
   const add = (signal: ScoreSignal) => {
     if (!chapterByPath.has(signal.chapter)) return;
@@ -1089,7 +1237,7 @@ function classifyRecord(
   const summary = firstNonEmpty(record.rewritten_summary, record.visual_summary, record.code_understanding);
 
   return {
-    schema_version: 1,
+    schema_version: 2,
     sequence: record.sequence,
     learning_order: record.sequence,
     id: record.id,
@@ -1127,7 +1275,7 @@ function classifyRecord(
     why_learn: compact(summary, 180),
     key_takeaways: takeawaysFor(record, chapter, secondary.map((path) => chapterByPath.get(path)?.title ?? path)),
     prerequisites: prerequisitesFor(primary),
-    practice_prompts: chapter.practice.slice(0, 3),
+    practice_prompts: chapterPractice(chapter).slice(0, 3),
     preview_capability: record.preview_capability,
     review_status: override?.review_status ?? 'auto_from_deep_analysis',
     evidence: {
@@ -1185,6 +1333,20 @@ function takeawaysFor(record: KnowledgeRecord, chapter: TaxonomyChapter, seconda
   return unique([...tips, ...additions]).slice(0, 4);
 }
 
+function chapterConcepts(chapter: TaxonomyChapter): string[] {
+  if (chapter.concepts && chapter.concepts.length > 0) return chapter.concepts;
+  return [chapter.title, chapter.goal];
+}
+
+function chapterPractice(chapter: TaxonomyChapter): string[] {
+  if (chapter.practice && chapter.practice.length > 0) return chapter.practice;
+  return [
+    `在源码中定位“${chapter.title}”对应的核心函数、输入和输出。`,
+    '保留主算法，删去场景装饰与调色，做一个最小可运行版本。',
+    '只改变一个关键参数，比较稳定性、性能和视觉结果。',
+  ];
+}
+
 function prerequisitesFor(chapterPath: string): string[] {
   const stage = chapterPath.split('.')[0];
   if (stage === 'foundation') return ['会打开 ShaderToy 代码', '理解 fragment shader 每像素执行'];
@@ -1209,14 +1371,14 @@ function renderBookFiles(taxonomy: LearningTaxonomy, map: LearningMapFile): Book
     '',
     `生成时间：${map.generated_at}`,
     '',
-    '这份书不是按“画面像什么”浏览，而是按“学习者应该拿它学什么”组织 1000 个 shader。每个 shader 只有一个主学习章节，另有若干辅助章节；主章节用于安排学习路线，辅助章节用于交叉索引。',
+    '这份书按源码中的主导算法和深读报告中的关键算法组织 1000 个 shader。每个 shader 只有一个主学习章节，另有若干辅助章节；主章节用于安排技术前置和学习顺序，辅助章节用于交叉索引。',
     '',
     '## 使用方法',
     '',
-    '1. 先按阶段阅读：基础语言 -> 程序几何 -> 材质 -> 自然现象 -> 状态系统 -> 完整作品。',
+    '1. 先按阶段阅读：片元与二维构造 -> 程序信号 -> 射线与 SDF -> 光照体积 -> 屏幕处理 -> 状态模拟 -> 高级积分与完整作品。',
     '2. 每章先看“核心样本”，再看“进阶/案例/封顶样本”。',
     '3. 遇到大型 shader，不要从第一行开始硬读；先定位 pass、相机、几何、材质、后处理，再回到章节练习。',
-    '4. 当前 1000 篇主章节、辅助章节、难度与角色均已完成人工深读校正；分类判断以人工覆盖记录为准。',
+    '4. 分类以本地 GLSL 源码、深读报告的简介/关键算法/效果形成和逐篇复核共同判定；人工覆盖只处理边界案例。',
     '',
     '## 全书状态',
     '',
@@ -1254,7 +1416,7 @@ function renderBookFiles(taxonomy: LearningTaxonomy, map: LearningMapFile): Book
 
   indexLines.push('## 深度教学手册', '');
   indexLines.push('轻量分卷用于快速浏览；真正的学习与拆解入口在 [深度教学手册](深度教学手册/说明.md)。');
-  indexLines.push('这套手册按 28 个学习章节拆分，每章包含技术分布、同类 shader 合并阅读、案例做法拆解、独特亮点和对照阅读。');
+  indexLines.push(`这套手册按 ${taxonomy.stages.reduce((sum, stage) => sum + stage.chapters.length, 0)} 个学习章节拆分，每章包含技术分布、同类 shader 合并阅读、案例做法拆解、独特亮点和对照阅读。`);
   indexLines.push('');
 
   indexLines.push('## 人工阅读校正样本', '');
@@ -1280,9 +1442,9 @@ function renderBookFiles(taxonomy: LearningTaxonomy, map: LearningMapFile): Book
       const records = [...(byChapter.get(chapterPath) ?? [])].sort((a, b) => b.priority - a.priority || a.difficulty - b.difficulty || a.sequence - b.sequence);
       lines.push(`## ${stage.order}.${index + 1} ${chapter.title}`, '', chapter.goal, '');
       lines.push('### 要掌握的概念', '');
-      lines.push(...chapter.concepts.map((concept) => `- ${concept}`), '');
+      lines.push(...chapterConcepts(chapter).map((concept) => `- ${concept}`), '');
       lines.push('### 练习目标', '');
-      lines.push(...chapter.practice.map((item) => `- ${item}`), '');
+      lines.push(...chapterPractice(chapter).map((item) => `- ${item}`), '');
       lines.push('### 读法', '');
       lines.push(readingAdviceFor(chapterPath), '');
       lines.push('### 核心阅读顺序', '');
@@ -1456,7 +1618,7 @@ function buildTeachingManualManifest(
     source: {
       learning_map: 'curation/02-知识系统/机器索引/shader-learning-map.json',
       shader_index: 'curation/02-知识系统/机器索引/shader-index.json',
-      taxonomy: 'curation/02-知识系统/learning-taxonomy-v1.json',
+      taxonomy: 'curation/02-知识系统/learning-path-taxonomy-v2.json',
     },
     totals: {
       shaders: map.total,
@@ -1605,11 +1767,11 @@ function renderChapterTeachingManual(
     '',
     '### 要掌握的概念',
     '',
-    ...ref.chapter.concepts.map((concept) => `- ${concept}`),
+    ...chapterConcepts(ref.chapter).map((concept) => `- ${concept}`),
     '',
     '### 练习目标',
     '',
-    ...ref.chapter.practice.map((item) => `- ${item}`),
+    ...chapterPractice(ref.chapter).map((item) => `- ${item}`),
     '',
     '### 读法',
     '',
@@ -1962,12 +2124,17 @@ const chapterManualPathById: Record<string, string> = {
 };
 
 const bookVolumeFileByStage: Record<string, string> = {
-  foundation: '01-基础语言.md',
-  geometry: '02-程序几何.md',
-  material: '03-材质与后处理.md',
-  natural: '04-自然与能量现象.md',
-  systems: '05-状态系统.md',
-  composition: '06-完整作品.md',
+  'pixel-foundations': '01-片元语言与二维构造.md',
+  'procedural-signals': '02-随机信号与程序纹理.md',
+  'ray-geometry': '03-相机射线与直接几何查询.md',
+  'sdf-rendering': '04-距离场建模与Raymarching.md',
+  'folding-fractals': '05-空间折叠与分形距离估计.md',
+  'lighting-materials': '06-光照材质与透明介质.md',
+  'volume-natural': '07-体积场与自然现象.md',
+  'screen-processing': '08-纹理采样与屏幕空间处理.md',
+  'state-simulation': '09-多Pass反馈状态与模拟.md',
+  'interaction-media': '10-交互音频与Shader应用.md',
+  'advanced-production': '11-随机积分优化与完整作品.md',
 };
 
 function chapterManualPath(ref: ChapterRef): string {
@@ -2329,11 +2496,11 @@ function bookVolumeFileName(stage: TaxonomyStage): string {
 }
 
 function readingAdviceFor(chapterPath: string): string {
-  if (chapterPath.startsWith('foundation.')) return '先看最终画面和 `mainImage`，再找坐标变换、mask、调色函数。不要急着读所有宏，先把每个像素如何变色讲清楚。';
-  if (chapterPath.startsWith('geometry.')) return '先找 ray setup 和求交函数，再看 `map` 或 traversal 如何返回距离/材质。读几何类 shader 时，把空间变换画出来比逐行抄公式更重要。';
-  if (chapterPath.startsWith('material.')) return '先固定几何，只观察材质函数：normal、shadow、Fresnel、BRDF、透明和后期。适合做 A/B 截图比较每个项打开前后的变化。';
-  if (chapterPath.startsWith('natural.')) return '先分清主体来自几何、噪声还是体积积分，再看光照和雾如何把效果读成自然现象。自然类 shader 的相机和调色通常也是算法的一部分。';
-  if (chapterPath.startsWith('systems.')) return '先画 pass 数据流：每个 buffer 存什么、读哪一帧、Image pass 如何显示。状态系统不要只看最终画面，要看初始化、更新、衰减和交互输入。';
+  if (chapterPath.startsWith('pixel-foundations.') || chapterPath.startsWith('procedural-signals.')) return '先看最终画面和 `mainImage`，再找坐标变换、距离/遮罩和信号函数。先把单像素的数据流讲清楚，再比较频率、层数和抗锯齿。';
+  if (chapterPath.startsWith('ray-geometry.') || chapterPath.startsWith('sdf-rendering.') || chapterPath.startsWith('folding-fractals.')) return '先找 ray setup 和几何查询函数，再看命中条件、距离语义、空间变换和法线。把查询路径画出来比逐行抄公式更重要。';
+  if (chapterPath.startsWith('lighting-materials.') || chapterPath.startsWith('screen-processing.')) return '先固定几何，只观察材质或屏幕处理函数，分别比较 normal、visibility、Fresnel、BRDF、采样核和颜色变换的贡献。';
+  if (chapterPath.startsWith('volume-natural.')) return '先分清主体来自表面、噪声还是体积积分，再看光照、消光和步长如何形成自然现象；相机、曝光和调色通常也是算法的一部分。';
+  if (chapterPath.startsWith('state-simulation.') || chapterPath.startsWith('interaction-media.')) return '先画 pass 数据流：每个 buffer 存什么、读哪一帧、如何初始化和更新，再追踪输入、衰减、约束和最终显示。';
   return '先把 shader 拆成模块，再看作者如何压缩表达、安排镜头、隐藏瑕疵和组织完整效果。';
 }
 
@@ -2415,6 +2582,52 @@ function unique<T>(items: T[]): T[] {
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
+}
+
+async function pruneGeneratedCurriculumFiles(
+  taxonomy: LearningTaxonomy,
+  bookFiles: BookFile[],
+  teachingFiles: BookFile[],
+): Promise<void> {
+  const expectedBookFiles = new Set(
+    bookFiles
+      .map((file) => resolve(repoRoot, file.path))
+      .filter((path) => dirname(path) === outBookDir),
+  );
+  let removed = await pruneFlatMarkdownFiles(outBookDir, expectedBookFiles);
+
+  await mkdir(outTeachingDir, { recursive: true });
+  const expectedStageDirectories = new Set(
+    taxonomy.stages.map((stage) => resolve(outTeachingDir, `${String(stage.order).padStart(2, '0')}-${stage.id}`)),
+  );
+  const teachingEntries = await readdir(outTeachingDir, { withFileTypes: true });
+  for (const entry of teachingEntries) {
+    if (!entry.isDirectory() || !/^\d{2}-/.test(entry.name) || entry.name === '00-GLSL零基础') continue;
+    const directory = resolve(outTeachingDir, entry.name);
+    if (expectedStageDirectories.has(directory)) continue;
+    await rm(directory, { recursive: true, force: true });
+    removed += 1;
+  }
+
+  const expectedTeachingFiles = new Set(teachingFiles.map((file) => resolve(repoRoot, file.path)));
+  for (const directory of expectedStageDirectories) {
+    removed += await pruneFlatMarkdownFiles(directory, expectedTeachingFiles);
+  }
+  if (removed > 0) console.log(`[learning:build] removed obsolete generated files=${removed}`);
+}
+
+async function pruneFlatMarkdownFiles(directory: string, expectedFiles: Set<string>): Promise<number> {
+  await mkdir(directory, { recursive: true });
+  const entries = await readdir(directory, { withFileTypes: true });
+  let removed = 0;
+  for (const entry of entries) {
+    if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
+    const path = resolve(directory, entry.name);
+    if (expectedFiles.has(path)) continue;
+    await rm(path, { force: true });
+    removed += 1;
+  }
+  return removed;
 }
 
 async function readJson<T>(path: string): Promise<T> {

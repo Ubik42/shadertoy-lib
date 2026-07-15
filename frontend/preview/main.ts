@@ -194,7 +194,7 @@ interface TechnicalClusterLink extends ManualLink {
 }
 
 interface LearningRecord {
-  schema_version: 1;
+  schema_version: 2;
   sequence: number;
   learning_order: number;
   id: string;
@@ -233,6 +233,17 @@ interface LearningRecord {
   key_takeaways: string[];
   prerequisites: string[];
   practice_prompts: string[];
+  prerequisite_chapters?: string[];
+  classification_confidence?: number;
+  classification_basis?: string;
+  source_profile?: {
+    pass_count: number;
+    source_line_count: number;
+  };
+  complexity?: {
+    score: number;
+    lesson_level: number;
+  };
   preview_capability?: string;
   review_status: string;
   evidence?: {
@@ -243,7 +254,7 @@ interface LearningRecord {
 }
 
 interface LearningMapFile {
-  schema_version: 1;
+  schema_version: 2;
   generated_at: string;
   taxonomy_source: string;
   override_source: string;
@@ -354,7 +365,6 @@ let sourceCopyStateId = 0;
 let sourceCopyTimer: number | undefined;
 const collapsedLearningStages = new Set<string>();
 const collapsedLearningChapters = new Set<string>();
-const collapsedLearningMechanisms = new Set<string>();
 const codeTeachingHeadings = ['整体流程伪代码', '逻辑梳理', '关键算法'];
 const soundPlayer = new ShaderSoundPlayer({
   durationSeconds: 30,
@@ -733,36 +743,17 @@ function roleLabel(role: LearningRole | string): string {
   return labels[role] ?? role;
 }
 
-const chapterManualPaths: Record<string, string> = {
-  'foundation.coordinates-color': '/curation/02-知识系统/深度教学手册/01-基础语言/01-坐标时间与调色.md',
-  'foundation.shaping-2d': '/curation/02-知识系统/深度教学手册/01-基础语言/02-二维形状Mask与抗锯齿.md',
-  'foundation.hash-random-noise': '/curation/02-知识系统/深度教学手册/01-基础语言/03-Hash随机噪声与fBM.md',
-  'foundation.reading-debugging': '/curation/02-知识系统/深度教学手册/01-基础语言/04-读代码与调试.md',
-  'geometry.ray-setup-intersections': '/curation/02-知识系统/深度教学手册/02-程序几何/01-相机射线与解析求交.md',
-  'geometry.sdf-primitives-composition': '/curation/02-知识系统/深度教学手册/02-程序几何/02-SDF基元组合与Raymarching.md',
-  'geometry.space-repetition-folding': '/curation/02-知识系统/深度教学手册/02-程序几何/03-空间重复折叠与分形.md',
-  'geometry.heightfield-tracing': '/curation/02-知识系统/深度教学手册/02-程序几何/04-高度场追踪.md',
-  'geometry.voxel-grid': '/curation/02-知识系统/深度教学手册/02-程序几何/05-体素与网格遍历.md',
-  'material.normals-shadows-ao': '/curation/02-知识系统/深度教学手册/03-材质与后处理/01-法线阴影与AO.md',
-  'material.reflection-refraction-fresnel': '/curation/02-知识系统/深度教学手册/03-材质与后处理/02-反射折射与Fresnel.md',
-  'material.pbr-brdf': '/curation/02-知识系统/深度教学手册/03-材质与后处理/03-PBR与BRDF.md',
-  'material.transparency-sss': '/curation/02-知识系统/深度教学手册/03-材质与后处理/04-透明次表面与有机材质.md',
-  'material.postprocess-color': '/curation/02-知识系统/深度教学手册/03-材质与后处理/05-后处理色彩与镜头.md',
-  'natural.water-ocean': '/curation/02-知识系统/深度教学手册/04-自然与能量现象/01-水体与海面.md',
-  'natural.terrain-landscape': '/curation/02-知识系统/深度教学手册/04-自然与能量现象/02-地形与自然场景.md',
-  'natural.clouds-fog-volume': '/curation/02-知识系统/深度教学手册/04-自然与能量现象/03-云雾烟与体积积分.md',
-  'natural.fire-energy': '/curation/02-知识系统/深度教学手册/04-自然与能量现象/04-火焰极光与能量线.md',
-  'natural.space-planet-nebula': '/curation/02-知识系统/深度教学手册/04-自然与能量现象/05-星空星云与行星.md',
-  'systems.multipass-feedback': '/curation/02-知识系统/深度教学手册/05-状态系统/01-多Pass反馈与时间累积.md',
-  'systems.simulation-fluid-particles': '/curation/02-知识系统/深度教学手册/05-状态系统/02-流体粒子与模拟.md',
-  'systems.audio-interaction': '/curation/02-知识系统/深度教学手册/05-状态系统/03-音频交互与输入.md',
-  'systems.texture-media': '/curation/02-知识系统/深度教学手册/05-状态系统/04-纹理媒体与外部资源.md',
-  'systems.shader-app-game-ui': '/curation/02-知识系统/深度教学手册/05-状态系统/05-Shader应用游戏与文字系统.md',
-  'composition.style-illustration': '/curation/02-知识系统/深度教学手册/06-完整作品/01-风格化插画与非真实感.md',
-  'composition.large-scene-organization': '/curation/02-知识系统/深度教学手册/06-完整作品/02-大型场景组织.md',
-  'composition.performance-codegolf': '/curation/02-知识系统/深度教学手册/06-完整作品/03-性能压缩与Demoscene.md',
-  'composition.remake-demoscene': '/curation/02-知识系统/深度教学手册/06-完整作品/04-复刻致敬与完整Demo.md',
-};
+const chapterManualPaths: Record<string, string> = {};
+
+function rebuildChapterManualPaths(stages: LearningMapFile['stages']): void {
+  for (const [stageIndex, stage] of stages.entries()) {
+    const stageDirectory = `${String(stageIndex + 1).padStart(2, '0')}-${stage.id}`;
+    for (const [chapterIndex, chapter] of stage.chapters.entries()) {
+      const chapterId = chapter.id.startsWith(`${stage.id}.`) ? chapter.id.slice(stage.id.length + 1) : chapter.id;
+      chapterManualPaths[chapter.id] = `/curation/02-知识系统/深度教学手册/${stageDirectory}/${String(chapterIndex + 1).padStart(2, '0')}-${chapterId}.md`;
+    }
+  }
+}
 
 const technicalClusterLinks: TechnicalClusterLink[] = [
   {
@@ -2540,14 +2531,6 @@ function createShaderCard(entry: CatalogEntry): HTMLElement {
 interface LearningListChapter {
   id: string;
   title: string;
-  mechanisms: Map<string, LearningListMechanism>;
-  firstSequence: number;
-}
-
-interface LearningListMechanism {
-  id: string;
-  title: string;
-  order: number;
   entries: CatalogEntry[];
   firstSequence: number;
 }
@@ -2569,9 +2552,6 @@ function renderLearningMapList(): void {
     const chapterId = learning?.primary_chapter ?? 'other';
     const chapterTitle = learning?.primary_chapter_title ?? '其他';
     const sequence = learningOrderFor(entry);
-    const mechanismId = learning?.primary_mechanism ?? 'other';
-    const mechanismTitle = learning?.primary_mechanism_title ?? '其他代码机制';
-    const mechanismOrder = learning?.primary_mechanism_order ?? Number.MAX_SAFE_INTEGER;
     let stage = stages.get(stageId);
 
     if (!stage) {
@@ -2590,26 +2570,14 @@ function renderLearningMapList(): void {
       chapter = {
         id: chapterId,
         title: chapterTitle,
-        mechanisms: new Map(),
+        entries: [],
         firstSequence: sequence,
       };
       stage.chapters.set(chapterId, chapter);
     }
 
     chapter.firstSequence = Math.min(chapter.firstSequence, sequence);
-    let mechanism = chapter.mechanisms.get(mechanismId);
-    if (!mechanism) {
-      mechanism = {
-        id: mechanismId,
-        title: mechanismTitle,
-        order: mechanismOrder,
-        entries: [],
-        firstSequence: sequence,
-      };
-      chapter.mechanisms.set(mechanismId, mechanism);
-    }
-    mechanism.firstSequence = Math.min(mechanism.firstSequence, sequence);
-    mechanism.entries.push(entry);
+    chapter.entries.push(entry);
   }
 
   for (const stage of [...stages.values()].sort((a, b) => {
@@ -2630,10 +2598,7 @@ function renderLearningMapList(): void {
     stageName.textContent = stage.title;
     const stageCount = document.createElement('span');
     stageCount.className = 'learning-map-group-count';
-    stageCount.textContent = String([...stage.chapters.values()].reduce(
-      (count, chapter) => count + [...chapter.mechanisms.values()].reduce((sum, mechanism) => sum + mechanism.entries.length, 0),
-      0,
-    ));
+    stageCount.textContent = String([...stage.chapters.values()].reduce((count, chapter) => count + chapter.entries.length, 0));
     const stageIndicator = document.createElement('span');
     stageIndicator.className = 'learning-map-toggle-indicator';
     stageToggle.append(stageName, stageCount, stageIndicator);
@@ -2673,7 +2638,7 @@ function renderLearningMapList(): void {
       chapterLabel.textContent = chapter.title;
       const chapterCount = document.createElement('span');
       chapterCount.className = 'learning-map-group-count';
-      chapterCount.textContent = String([...chapter.mechanisms.values()].reduce((count, mechanism) => count + mechanism.entries.length, 0));
+      chapterCount.textContent = String(chapter.entries.length);
       const chapterIndicator = document.createElement('span');
       chapterIndicator.className = 'learning-map-toggle-indicator';
       chapterToggle.append(chapterLabel, chapterCount, chapterIndicator);
@@ -2696,46 +2661,12 @@ function renderLearningMapList(): void {
         else collapsedLearningChapters.delete(chapterKey);
       });
 
-      const mechanisms = [...chapter.mechanisms.values()].sort((a, b) => a.order - b.order || a.firstSequence - b.firstSequence);
-      for (const mechanism of mechanisms) {
-        const mechanismSection = document.createElement('section');
-        mechanismSection.className = 'learning-map-mechanism';
-        const mechanismHeading = document.createElement('h5');
-        mechanismHeading.className = 'learning-map-mechanism-title';
-        const mechanismToggle = document.createElement('button');
-        mechanismToggle.type = 'button';
-        mechanismToggle.className = 'learning-map-mechanism-toggle';
-        const mechanismLabel = document.createElement('span');
-        mechanismLabel.textContent = mechanism.title;
-        const mechanismCount = document.createElement('span');
-        mechanismCount.className = 'learning-map-group-count';
-        mechanismCount.textContent = String(mechanism.entries.length);
-        const mechanismIndicator = document.createElement('span');
-        mechanismIndicator.className = 'learning-map-toggle-indicator';
-        mechanismToggle.append(mechanismLabel, mechanismCount, mechanismIndicator);
-        mechanismHeading.appendChild(mechanismToggle);
-
-        const cards = document.createElement('div');
-        cards.className = 'learning-map-card-grid';
-        const mechanismKey = `${chapterKey}:${mechanism.id}`;
-        const mechanismCollapsed = collapsedLearningMechanisms.has(mechanismKey);
-        cards.hidden = mechanismCollapsed;
-        mechanismToggle.setAttribute('aria-expanded', String(!mechanismCollapsed));
-        mechanismIndicator.textContent = mechanismCollapsed ? '+' : '-';
-        mechanismToggle.addEventListener('click', () => {
-          const collapsed = !collapsedLearningMechanisms.has(mechanismKey);
-          cards.hidden = collapsed;
-          mechanismToggle.setAttribute('aria-expanded', String(!collapsed));
-          mechanismIndicator.textContent = collapsed ? '+' : '-';
-          if (collapsed) collapsedLearningMechanisms.add(mechanismKey);
-          else collapsedLearningMechanisms.delete(mechanismKey);
-        });
-        for (const chapterEntry of mechanism.entries.sort((a, b) => learningOrderFor(a) - learningOrderFor(b))) {
-          cards.appendChild(createShaderCard(chapterEntry));
-        }
-        mechanismSection.append(mechanismHeading, cards);
-        chapterContent.appendChild(mechanismSection);
+      const cards = document.createElement('div');
+      cards.className = 'learning-map-card-grid';
+      for (const chapterEntry of chapter.entries.sort((a, b) => learningOrderFor(a) - learningOrderFor(b))) {
+        cards.appendChild(createShaderCard(chapterEntry));
       }
+      chapterContent.appendChild(cards);
 
       chapterSection.append(chapterHeading, chapterContent);
       stageContent.appendChild(chapterSection);
@@ -2927,7 +2858,7 @@ async function main(): Promise<void> {
       capabilities: [],
     })),
     loadJson<RelatedIndexFile>(relatedIndexUrl).catch(() => ({
-      schema_version: 1,
+      schema_version: 2,
       generated_at: '',
       total: 0,
       related_per_shader: 0,
@@ -2965,6 +2896,7 @@ async function main(): Promise<void> {
   learningChapterOrderById = new Map(learningMap.stages.flatMap((stage, stageIndex) =>
     stage.chapters.map((chapter, chapterIndex): [string, number] => [chapter.id, stageIndex * 100 + chapterIndex]),
   ));
+  rebuildChapterManualPaths(learningMap.stages);
   setupFilterOptions(capabilities);
   summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读 | ${learningMap.reviewed_count}/${learningMap.total} 条学习分类 | ${countsText(capabilities.counts)}`;
   renderShaderList();
