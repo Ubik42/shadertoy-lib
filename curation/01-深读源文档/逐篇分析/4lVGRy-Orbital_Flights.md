@@ -25,32 +25,93 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-代码结构初判为 single image pass，复杂度为 high。
+```text
+引用 公共逻辑::解析射线基元求交与最近命中
+引用 公共逻辑::多频信号叠加
 
-主要技术归类为：planet-atmosphere: analytic sphere / atmosphere scattering；volumetric-rendering: cloud layer / atmospheric integration；lighting-materials: Rayleigh/Mie phase functions, shadowing and exposure；camera-paths: Kepler orbit and cinematic path scheduling；texture-sampling: cloud/noise texture sampling；interaction: keyboard fast-forward and mouse look offset。
+函数 f选择轨道镜头(时间, 鼠标, 右方向键):
+    有效时间 = 时间 * (右方向键按下 ? 5 : 1)
+    镜头编号 = f取模(f向下取整(有效时间 / 30秒), 8)
+    [1] 按镜头编号生成Kepler轨道或手写近景位置、切点朝向、滚转、视场角、曝光和云流参数
+    返回 相机矩阵与材质参数
 
-- GLSL 行数：1342
-- GLSL 字节数：45786
-- 主要函数名：`CornetteSingleScatteringPhaseFunction`, `HenyeyGreensteinPhaseFunction`, `Ie_ie_params_init`, `RayleighScattering`, `add_vec6`, `bounce_time`, `calcFallOff`, `calc_Fr_m`, `calc_Fr_r`, `calc_Ie_shaderfunc`, `calc_Iv`, `calc_angle`, `calc_rho`, `cloudMap`, `cloudSphereMap`, `contrast`, `earthShader`, `fbm5_tiled_clouds`, `get_earth_camera`, `get_earth_camera_path_iss`, `get_tangent_point`, `grid3`, `hash11`, `hash32`, `ie_approx_S`, `in_earth_shadow`, `in_moon_shadow`, `kepler_eq_solve`, `kepler_orbit`, `kepler_orbit_calc_p`, `key_state`, `key_toggle`, `lensqr`, `lookat`, `mainImage`, `myreflect`, `noise1s`, `perp`, `pow2`, `pow3`, `pow4`, `powerful_scurve`, `project_on_line1`, `remap`, `rotate_around`, `rotate_with_angle`, `rotate_with_unit_vector`, `saturate`
+函数 f积分大气(视线):
+    [2] f解析求交地球球与大气球，裁出视线在大气内且位于地表之前的区间
+    如果 未命中大气、交点全在身后或相机位于地球内部: 提前返回背景或调试色
+    对 51个梯形积分端点:
+        f计算当前高度的Rayleigh与Mie密度
+        如果 当前点不在地影中:
+            f沿太阳方向解析求交大气出口
+            [3] 用21个端点积分当前点到太阳的大气光学深度
+            累积视线散射
+        累积当前点到相机的光学深度
+    f按Rayleigh和Cornette相位函数合成大气颜色
+    返回 散射颜色、地表命中、视线透射
 
-- bufferReads: 0
-- textureSamples: 6
-- loops: 10
-- noiseMentions: 1
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 5
-- derivativeMentions: 0
+函数 f采样云壳(视线, 相机参数):
+    f解析求交两层云壳得到采样区间
+    对 8个固定步:
+        f把球面法线映射到经纬坐标并施加地球旋转
+        [4] f叠加5频贴图云与两组涡旋扰动，沿高度函数寻找云面
+    返回 云密度与云法线
 
-Pass 结构如下：
+函数 f着色像素(像素):
+    相机 = f选择轨道镜头(时间, 鼠标, 键盘)
+    视线 = f从像素生成世界射线(相机)
+    大气结果 = f积分大气(视线)
+    如果 命中地表: f额外采样3条云影射线并计算地表镜面项
+    云结果 = f采样云壳(视线, 相机参数)
+    [5] f合成地表、云、云影、Rayleigh/Mie散射、月球、太阳辉光与曝光
+    输出 颜色 * 镜头切换淡入淡出
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 1:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg<br>0:keyboard /presets/tex00.jpg | 0:4dfGRr |
+### 逻辑梳理
 
-### 学习拆解与改写
+1. 这是单 Image pass；`iChannel0` 是键盘纹理，`iChannel1` 是 repeat+mipmap 的蘑菇纹理。没有 Buffer、上一帧依赖或跨帧累积，每帧都从当前时间完整重算。
+2. `get_earth_camera()`以 30 秒为一段在 8 个镜头间切换，右方向键把时间乘 5，鼠标只修改相机朝向。源码定义了 `get_earth_camera_path_iss()`，但当前八分支没有调用它；真正使用 Kepler 解算的是远近轨道分支。
+3. 地球、大气、云层与月球都用 `sphere_trace()`解析二次方程得到近远根。函数名虽含 trace，它没有循环推进，也不是 SDF sphere tracing。
+4. `calc_Iv()`在裁好的大气段上固定取 51 个梯形积分端点；每个受太阳照明的端点再调用一次 `opticalDepth()`，后者固定取 21 个端点，因此最坏有 `51×21=1071` 次太阳路径密度采样，另加 51 次视线路径密度采样。
+5. 云不是物理体积积分：`cloudTrace()`在两层云壳间固定走 8 步，用程序高度 `hc`与采样点高度差判断命中；命中地表时另用 3 次 `cloudTraceFlat()`估算软云影。
+6. `cloudMap()`把球面法线转为经纬 UV，组合涡旋 bombing 与两次五频纹理云。定义的 `HenyeyGreensteinPhaseFunction()`和 `key_toggle()`当前未调用；Mie 分支实际使用 `CornetteSingleScatteringPhaseFunction(g=0.8)`。
+7. `earthShader()`把大气散射、地表漫反射/高光、云、云影、月面、太阳辉光和指数曝光一次性合成。默认 `SUPER_SAMPLE_HORIZON`关闭，所以每像素只调用一次 `earthShader()`。
+
+### 关键算法
+
+**1. 八段镜头调度把算法变成轨道叙事。** 镜头编号由 `floor(time/30) mod 8`决定，每个分支输出眼点、观察点、up、滚转、视场和材质调节；Kepler 分支用 3 次 Newton 迭代解偏近点角。`bounce_time()`在路径端部反射时间并压暗切换区，停止条件是固定三次求解而非误差收敛；偏心率若提高到源码注释所说的 0.8 以上，三次迭代可能不足。
+
+**2. 球壳区间来自解析根筛选。** 对应公共逻辑[解析射线基元求交与最近命中](../公共逻辑/解析射线基元求交与最近命中.md)。`sphere_trace()`输入射线、球心和半径，输出近远根或 `FLT_MAX`；调用者根据相机在球壳外、壳内或地表下的位置选择积分区间。它保留负近根以支持内部起射，边界风险是调用者必须自行判断根在射线前方。
+
+**3. 单次散射采用嵌套固定步梯形积分。** 外层 51 点累积观察方向密度与入射太阳光，内层每次 21 点求太阳到大气出口的光学深度；密度为 `exp(-h/H0)`，透射为指数衰减，最后乘 Rayleigh 和 Cornette 相位。成本上限超过一千次密度计算/像素，且源码明确物理常量经过艺术化修改；`HenyeyGreensteinPhaseFunction()`虽存在但不参与当前输出。
+
+**4. 云层使用多频贴图高度，不维护透射率。** 对应公共逻辑[多频信号叠加](../公共逻辑/多频信号叠加.md)。每次 `cloudMap()`执行两组五频 `fbm5_tiled_clouds()`，每个频率的 `tile_tex()`取 4 次纹理来补接缝，因此单次云查询为 40 次纹理采样；视线云固定 8 查询即 320 次，地表像素的三条云影再增加 120 次。五频的频率翻倍、振幅减半，涡旋 bombing 负责大尺度旋卷，边界是它生成的是云面高度与经验亮度，不是 Beer-Lambert 体积云。
+
+**5. 地表、遮挡和散射在 `earthShader()`中汇合。** 地表命中时用三条略微偏转的太阳射线平均云影，再算 75 次幂镜面；未命中地表时可解析命中月球。太阳耀斑固定 6 条长射线和 5 条细射线，最终用 `1-exp(-exposure*color)`压缩。`in_moon_shadow()`当前没有接入大气积分，所以源码描述中的月影能力并未完整进入主散射路径。
+
+### 难点效果怎样形成
+
+- **尺度层：** 6378.15 km 地球半径、20 km 大气、云高、月球距离和太阳方向共用一个坐标尺度，地平线薄边才不会失真。
+- **散射层：** 高度指数密度、双程光学深度、Rayleigh 波长色与 Cornette 前向峰共同形成蓝边、晨昏线和太阳附近白亮辉光。
+- **云与阴影层：** 球面贴图云经五频叠加和涡旋变形获得细节，三条偏转光线把云投到地表，避免云只是没有光照关系的白色贴花。
+- **镜头层：** 30 秒路径、视场角、滚转和曝光联动，使同一物理模型依次展示近云、镜面海面、远轨道、日出和月球方向。
+- **删层验证：** 关闭大气散射并将 `calc_Iv()`返回值暂时置零，地球球面、云纹理和太阳/月球解析轮廓仍在，但大气薄边与晨昏渐变消失；保留散射而删除云层、让 `cloudMap()`返回 0，则蓝边与日辉仍在，云团和地表云影同时消失，能验证散射层与云遮挡层彼此独立。
+
+## 其他信息
+
+### 可复用技巧
+
+- 用解析球体交点、大气层高度和云层高度组织行星级空间尺度。
+- 把 Rayleigh/Mie 相位函数、地影/月影和云影拆开，分别控制蓝边大气、日辉和云层遮挡。
+- 用 Kepler orbit 和手写 look-at path 生成慢速轨道镜头，比自由相机更适合展示大尺度景观。
+- 用键盘快进只改变时间推进，不破坏慢速镜头本身的构图节奏。
+- 单 Image pass brute force 可以保留清晰结构，但如果工程化应考虑把大气或云层缓存到 buffer。
+
+### 局限
+
+- 源码体量较大，教学阅读应按场景层、状态层、材质层和后处理分段，不适合从 `mainImage` 线性阅读。
+
++### 历史学习拆解与改写
 
 主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度。辅助关联：云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：参考样本。
 
@@ -82,21 +143,7 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 - 做尺度破坏对照。提供云层高度错误、大气半径错误、太阳方向错误、月球距离错误和正常值对比，帮助建立行星 shader 的单位感。
 - 前端展示建议：提供 planetary shell viewer、scattering-phase graphs、earth/cloud/shadow layer toggles、camera-path keyframe strip、fast-forward/mouse state panel 和“轨道行星大气场景非抽象星云/分形图案”提示。
 
-## 其他信息
-
-### 可复用技巧
-
-- 用解析球体交点、大气层高度和云层高度组织行星级空间尺度。
-- 把 Rayleigh/Mie 相位函数、地影/月影和云影拆开，分别控制蓝边大气、日辉和云层遮挡。
-- 用 Kepler orbit 和手写 look-at path 生成慢速轨道镜头，比自由相机更适合展示大尺度景观。
-- 用键盘快进只改变时间推进，不破坏慢速镜头本身的构图节奏。
-- 单 Image pass brute force 可以保留清晰结构，但如果工程化应考虑把大气或云层缓存到 buffer。
-
-### 局限
-
-- 源码体量较大，教学阅读应按场景层、状态层、材质层和后处理分段，不适合从 `mainImage` 线性阅读。
-
-### 二次复查记录
++### 二次复查记录
 
 复查日期：2026-07-03
 
