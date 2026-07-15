@@ -20,135 +20,107 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
-### Pass 与数据流
+### 整体流程伪代码
 
-这是一个完整多 pass 山景/云层系统。Common 里有相机、太阳、Bayer/blue-noise 相关 helper、atmospheric scattering、value/Worley/Perlin 噪声。Buffer A 保存交互/分辨率相关状态。Buffer B 用 `terrainFbm` 生成山体高度，`raymarchTerrain` 追地形，命中后用法线、阴影和天空环境给山体着色，同时处理星空和远雾。
+```text
+引用 公共逻辑::多频信号叠加
+引用 公共逻辑::反馈状态生命周期
 
-Buffer C 是体积云核心。`cloudBase` 和 `getCloudDensity` 把 Perlin/Worley 噪声映射到云层高度分布，`marchToLight` 沿太阳方向估计云内透光，主循环沿相机射线积累散射和透射，并使用蓝噪声 offset 减少条纹。Buffer D 实现 Marco Salvi/Chris Wyman 风格的邻域裁剪抗闪烁/时间稳定处理。Image pass 再做高斯 blur、lens flare、light scattering 和 tone mapping。
+函数 f生成云噪声缓存(像素, 当前分辨率, 上一帧云噪声, BufferB历史):
+    [1] 如果 BufferB历史左下角记录的宽度 != 当前分辨率.x:
+        红 = f组合15层Perlin与Worley(像素归一化坐标)
+        绿 = f组合3层Worley(像素归一化坐标)
+        返回 (红, 绿, 1 - 绿, 0)
+    返回 上一帧云噪声[像素]
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Buffer A | buffer | `buffer_a.glsl` | 0:self history, 1:Buffer B history/state | Perlin-Worley base noise and Worley detail/inverse detail |
-| Buffer B | buffer | `buffer_b.glsl` | 0:texture noise, 1:self history | terrain color + terrain distance, updated through 4x4 Bayer pattern |
-| Buffer C | buffer | `buffer_c.glsl` | 0:Buffer B terrain distance, 1:self history, 2:Buffer A cloud noise, 3:blue-noise texture | cloud scattering/transmittance, updated through 4x4 Bayer pattern |
-| Buffer D | buffer | `buffer_d.glsl` | 0:Buffer C current clouds, 1:self history | TXAA neighborhood-clamped cloud history |
-| Image | image | `image.glsl` | 0:Buffer B terrain, 1:Buffer D stabilized clouds | cloud blur, terrain/cloud composite, light scattering, lens flare, Reinhard tone mapping |
-| Common | common | `common.glsl` | - | terrain/cloud constants, camera, Bayer matrix, noise, atmosphere helpers |
+函数 f地形高度(世界xz, 层数, 噪声纹理):
+    [2] 累积高度, 累积导数, 振幅 = 0, (0, 0), 1
+    循环 层数 次:
+        值与导数 = f采样带导数ValueNoise(世界xz)
+        累积导数 += 值与导数.yz
+        累积高度 += 振幅 * 值与导数.x / (1 + f点积(累积导数, 累积导数))
+        世界xz = f旋转并放大(世界xz)
+        振幅 *= 0.5
+    返回 f重映射山高(累积高度)
 
-和 `Himalayas` 相比，Swiss Alps 的独特亮点不是尺度参照，而是低采样预算管理：Buffer B 和 Buffer C 每帧只更新 4x4 Bayer 网格中的 1/16 像素，其余像素复用历史；Buffer D 再把云的历史颜色 clamp 回当前 3x3 邻域统计范围，减少蓝噪声和 ghosting。读者应把它当“低采样体积云如何稳定”的高阶变体。
+函数 f追踪地形(射线):
+    [3] 距离 = 近端距离
+    最多循环 200 次:
+        高度差 = 射线点.y - f地形高度(射线点.xz, 7, 噪声纹理)
+        如果 f绝对值(高度差) < 距离 * 0.002 或 距离 > 200: 结束循环
+        距离 += 高度差 * 0.5
+    返回 距离
 
-### 核心函数与带注释代码
+函数 f更新地形BufferB(像素, BufferB历史):
+    [4] 如果 f属于本帧Bayer槽位(像素, 帧号):
+        距离 = f追踪地形(f构造相机射线(像素))
+        颜色 = f着色地形或天空(距离)
+        返回 (颜色, 距离)
+    返回 BufferB历史[像素]
 
-Common 的 `writeToPixel()` 是整条管线的性能开关。它用 4x4 Bayer 序列决定当前帧只更新哪些像素，地形和云都依赖这个函数。改写时先把更新 mask 可视化，否则很难判断历史复用和闪烁来自哪里。
+函数 f积分云层(像素, 地形距离, 云噪声, BufferC历史, 蓝噪声):
+    如果 地形距离 <= 200: 返回 (0, 0, 0, 0)
+    求射线与半径 6381300、6382900 的两个球壳交点
+    [5] 步长 = (云层出口 - 云层入口) / 18
+    距离 = 云层入口 + 步长 * f蓝噪声偏移(像素, 帧号)
+    散射透射 = (0, 0, 0, 1)
+    最多循环 18 次:
+        密度 = f云密度(射线点, 高度比例, 启用边缘细节)
+        如果 密度 > 0:
+            向光密度 = f六步锥形向光采样(射线点)
+            散射透射 = f前向积分散射与透射(散射透射, 密度, 向光密度, 步长)
+        如果 散射透射.a < 0.05: 结束循环
+        距离 += 步长
+    返回 f线性混合(BufferC历史[像素], 散射透射, 0.5)
 
-```glsl
-bool writeToPixel(vec2 fragCoord, int iFrame)
-{
-    ivec2 iFragCoord = ivec2(fragCoord);
-    int index = iFrame % BAYER_LIMIT;
-    return (((iFragCoord.x + BAYER_LIMIT_H * iFragCoord.y) % BAYER_LIMIT)
-            == bayerFilter[index]);
-}
+函数 f稳定云历史(像素, 当前BufferC, BufferD历史):
+    [6] 当前3x3均值与方差 = f统计九点邻域(当前BufferC, 像素)
+    合法下界, 合法上界 = 均值 - 0.75 * 标准差, 均值 + 0.75 * 标准差
+    裁剪历史 = f钳制(BufferD历史[像素], 合法下界, 合法上界)
+    返回 f线性混合(当前BufferC[像素], 裁剪历史, 0.95)
+
+函数 f最终合成(像素, 当前BufferB, 当前BufferD):
+    [7] 地形 = 当前BufferB[像素向下偏移1像素]
+    云 = f九点高斯模糊(当前BufferD, 像素)
+    颜色 = 云.rgb + 地形.rgb * f云地形遮挡因子(云.a, 地形.a)
+    颜色 += f四十八步屏幕光散射(当前BufferD.a, 太阳屏幕位置)
+    颜色 += f镜头光晕(太阳屏幕位置, 当前BufferD.a)
+    返回 fReinhard与伽马处理(颜色) + 微量哈希噪声
 ```
 
-Buffer A 生成云噪声 LUT。红通道把 Perlin fBM 通过 Worley 重新映射，绿通道保存 Worley fBM 细节，蓝通道保存反向细节；Buffer C 会把这些通道解释为云大形和边缘刻蚀。
+### 逻辑梳理
 
-```glsl
-col.r += perlinFbm(vec3(uv, .4), 4., 15) * .5;
-col.r = abs(col.r * 2. - 1.);
-col.r = remap(col.r, worleyFbm(vec3(uv, .2), 4., true) - 1., 1., 0., 1.);
-col.g += worleyFbm(vec3(uv, .5), 8., true) * .625
-       + worleyFbm(vec3(uv, .5), 16., true) * .25
-       + worleyFbm(vec3(uv, .5), 32., true) * .125;
-col.b = 1. - col.g;
-```
+1. Common 统一地形、球壳云层、太阳、相机、Bayer 序列和噪声函数；鼠标位于底边时，getSun() 才切换为自动昼夜轨迹。
+2. Buffer A 的 iChannel0 是自身上一帧，iChannel1 是 Buffer B；它借 Buffer B 左下角写入的分辨率宽度判断是否重建云噪声，否则逐像素原样保留缓存。
+3. Buffer B 从外部噪声纹理读取带导数 value noise，用 7 层高度追踪、按距离变化的 5 至 12 层法线和最多 80 步阴影追踪生成山体；A 通道保存命中距离。
+4. Buffer B 与 Buffer C 都用同一 4x4 Bayer 序列，每帧只更新 1/16 像素；未命中当前槽位的像素读取各自上一帧同坐标值，并没有速度矢量或坐标重投影。
+5. Buffer C 只在 Buffer B 判定天空时进入云球壳，读取 Buffer A 的 RGB 云噪声和外部蓝噪声；主视线最多 18 步，每个有效密度点最多再做 6 步向光采样。
+6. Buffer D 读取当前 Buffer C 和自身上一帧，以当前 3x3 邻域统计范围裁剪历史，再保留 95% 历史，压制稀疏更新和蓝噪声造成的闪烁。
+7. Image 读取当前 Buffer B 与当前 Buffer D，依次做 9 点云模糊、48 步屏幕光散射、镜头光晕、Reinhard/伽马和微噪声，输出最终日夜山景。
 
-Buffer B 的 `terrainFbm()` 和基础高度场路线相同：value noise 带导数，`d` 累积后抑制高频；`raymarchTerrain()` 用高度误差推进，命中后 alpha 写入 terrain distance，供云和 Image 判断遮挡。
+### 关键算法
 
-```glsl
-float terrainFbm(vec2 uv, int octaves, sampler2D smp)
-{
-    vec2 p = uv * TERRAIN_FREQ;
-    float a = 0.0;
-    float b = 1.0;
-    vec2 d = vec2(0.0);
-    for (int i = 0; i < octaves; ++i) {
-        vec3 n = valueNoiseDerivative(p, smp);
-        d += n.yz;
-        a += b * n.x / (1.0 + dot(d, d));
-        b *= 0.5;
-        p = m2 * p * 2.0;
-    }
-    return smoothstep(-.95, .5, abs(a) * 2.0 - 1.0) * a * TERRAIN_HEIGHT;
-}
-```
+**1. 分辨率驱动的静态云噪声生命周期。** Buffer A 的协议是 ch0=自身历史、ch1=Buffer B，输出 RGB 分别为 Perlin-Worley 大形、Worley 细节及其反相。resolutionChanged() 只比较 Buffer B 左下角 R 与当前宽度；Buffer B 每帧在该像素写宽度，因此稳定分辨率下 Buffer A 复制历史。首次执行和改分辨率时才承担 15 层 Perlin 及多组 Worley 的高成本。其骨架对应[反馈状态生命周期](../公共逻辑/反馈状态生命周期.md)，但缓存的是静态 LUT，不是流体演化。
 
-Buffer C 的云密度先从 Buffer A 读 Perlin-Worley 大形，再用高度梯度和 coverage 限制云层，只有在边缘密度区才调用昂贵的 `cloudDetail()`。主积分维护 `intScatterTrans.rgb` 和 `intScatterTrans.a`，这和 `Himalayas` 的体积积分思想一致。
+**2. 带导数抑坡的多频高度。** terrainFbm() 输入世界 xz、层数和外部 256 纹理，输出标量山高。每层 valueNoiseDerivative() 返回值与二维导数，a += b*n.x/(1+dot(d,d)) 会压低持续陡坡上的后续能量；坐标每层旋转并放大 2 倍，振幅减半。追踪固定 7 层，法线层数随距离从约 12 降到 5。它是[多频信号叠加](../公共逻辑/多频信号叠加.md)的带解析导数变体。
 
-```glsl
-float getCloudDensity(vec3 p, float y, bool detail)
-{
-    p.xz -= WIND_DIR.xz * y * CLOUD_TOP_OFFSET;
-    float d = cloudBase(p, y);
-    d = remap01(d, CLOUD_COVERAGE, 1.0) * CLOUD_COVERAGE;
-    d *= cloudGradient(y);
-    bool edge = (d > 0.0 && d < 0.3) && detail;
-    return edge ? cloudDetail(p, d, y) : d;
-}
+**3. 非严格距离的高度场推进。** raymarchTerrain() 计算 h=p.y-terrainFbm(p.xz)，最多 200 次，以 0.5*h 前进；当 abs(h)<0.002*t 或 t>200 时停止。阴影另做最多 80 次 t+=h，在阴影低于 0.001 或 p.z>200 时退出。这里没有夹根区间，也不是严格 SDF；掠射角和高频山脊可能破坏保守推进。
 
-for (int i = 0; i < CLOUD_STEPS; ++i) {
-    float density = getCloudDensity(p, heightFract, true);
-    float transmittance = exp(-density * cameraRayStepSize);
-    intScatterTrans.rgb += intScatterTrans.a * integScatter;
-    intScatterTrans.a *= transmittance;
-    if (intScatterTrans.a < .05) break;
-}
-```
+**4. Bayer 稀疏更新与同像素历史复用。** writeToPixel() 用帧号选择 16 个 Bayer 槽之一，Buffer B/C 每帧只重算一个槽，理论上 16 帧覆盖全像素。其余像素读取自身历史同一 UV；Buffer C 的新结果还与旧值各 50% 混合。源码注释中的 “reprojected” 没有对应运动矢量实现，快速交互会产生最长约 16 帧的陈旧数据。
 
-Buffer D 是本例最值得单独练的部分。它用当前云图的 3x3 邻域求均值和方差，构造 min/max color box，把历史帧 clamp 到当前邻域允许范围内，再以 0.95 复用历史。这样可以保留跨帧低采样收益，同时减少历史拖影。
+**5. 球壳体积云与嵌套向光积分。** 主循环最多 18 步，并以蓝噪声抖动起点。getCloudDensity() 先采 Buffer A 大形，仅在 0<d<0.3 的边缘调用三组非平铺 3D Worley 细节。每个有密度的主步调用 marchToLight()，最多 6 次密度查询，在高度比例大于 0.95 或累计密度大于 0.95 时停止；主循环在透射率小于 0.05 时停止。最坏是 18 次带细节主查询加 108 次无细节向光查询。
 
-```glsl
-vec4 colorAvg = currentBuffer;
-vec4 colorVar = currentBuffer * currentBuffer;
-for (int i = 0; i < 8; i++) {
-    vec4 n = texelFetch(iChannel0, ivec2(fragCoord.xy) + offsets[i], 0);
-    colorAvg += n;
-    colorVar += n * n;
-}
-colorAvg /= 9.0;
-colorVar /= 9.0;
-vec4 sigma = sqrt(max(vec4(0), colorVar - colorAvg * colorAvg));
-historyBuffer = clamp(historyBuffer, colorAvg - .75 * sigma, colorAvg + .75 * sigma);
-fragColor = mix(currentBuffer, historyBuffer, 0.95);
-```
+**6. 方差盒历史裁剪。** Buffer D 的 ch0 是当前 Buffer C，ch1 是自身历史。它用中心加八邻域求 RGBA 均值和方差，以均值±0.75σ裁剪历史，再输出 5% 当前 + 95% 历史。这一步不移动历史，只限制历史颜色落在当前邻域可信范围内。
 
-Image pass 负责收尾：云先 3x3 高斯模糊，alpha 与 terrain distance 一起决定合成遮挡，再叠 screen-space light scattering、lens flare 和 luminance Reinhard。这里的后处理服务于隐藏低采样云和夜景噪声，不只是风格化滤镜。
+**7. 后处理承担低采样遮掩与光学风格。** Image 的 ch0 是地形、ch1 是稳定云。云固定 9 次采样模糊；屏幕光散射沿太阳方向读取云 A 48 次；lens flare 由解析函数生成。地形采样故意向下偏移 1 像素，云 A 与地形距离共同控制合成。删除光散射和 flare 只损失逆光氛围；删除 Buffer D 会暴露 1/16 更新与蓝噪声闪烁。
 
-### 教学拆解与改写
+### 难点效果怎样形成
 
-主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期。难度 5，定位：综合案例。
-
-学习说明：
-
-一个多 pass 阿尔卑斯山体与体积云 shader。它用 fBm 高度场渲染山脉，用 Perlin/Worley 噪声和光照积分生成可昼夜变化的厚云层，再通过时间稳定、镜头光晕和 tone mapping 合成夜空或日照山景。
-
-学习要点：
-- 山体和云层分 buffer 渲染，能分别控制地形 march 和体积 march 成本。
-- Perlin/Worley 组合适合做 Horizon Zero Dawn 式的云体密度。
-- 云层 raymarch 中加入蓝噪声起点，可以减少固定步长 banding。
-- 时间稳定/邻域裁剪对体积云非常关键，否则噪声在运动时会闪。
-- 4x4 Bayer 跨帧更新和 temporal clamp 是这条的核心工程价值，它不是普通全分辨率云 raymarch。
-- Buffer A/B/C/D/Image 构成完整环境渲染管线：云噪声、地形、云积分、历史稳定、后期合成各有职责。
-
-练习方向：
-- 第一阶段先画完整数据流图。标出 Buffer A 云噪声 LUT、Buffer B 地形、Buffer C 云积分、Buffer D temporal clamp、Image 后期合成的输入输出、分辨率、历史依赖和通道含义；这篇必须按管线读。
-- 第二阶段单独实现地形 pass。Buffer B 用 fBM 高度场渲染山脉，输出高度、法线、shadow march、材质色和 depth；先确保山体在无云状态下稳定。
-- 第三阶段实现 4x4 Bayer 跨帧更新。每帧只更新 1/16 像素，并可视化当前更新格、复用历史像素和最终重建结果；学习低采样环境渲染如何把成本摊到时间上。
-- 第四阶段生成 Perlin-Worley 云密度。Buffer A 输出 base density、Worley detail、combined density 和高度 fade；单独截取切片或平面投影，确认云噪声不是最终光照。
-- 第五阶段实现云 raymarch 与蓝噪声起点。Buffer C 用球壳/高度范围 march 云体，加入蓝噪声 offset 后对比 banding、低步数层状纹和时间闪烁；记录主步数与 light march 步数的成本。
-- 第六阶段做历史稳定。Buffer D 实现邻域均值/方差或 min-max clamp，把历史云颜色夹回当前邻域范围；比较无历史、简单历史、clamp 历史下的 ghosting、闪烁和拖影。
-- 第七阶段补 Image 后期。加入云高斯模糊、light scattering、lens flare、Reinhard/tone mapping，并保存白天、黄昏、夜景三个固定时间点，避免单张暗夜样张误导。
-- 最后把它作为环境渲染 capstone：地形、体积云、跨帧更新、reprojection/clamp、后期合成各有职责；源码授权未明时只做本地学习拆解，不抽成可复用代码模板。
+- **山体可读性**来自低频山形、导数抑坡、距离相关法线预算、80 步软阴影和草/岩/雪海拔混合。把 terrainFbm() 替换成单层 noise 后，山脊尺度层次与雪线连续性会一起消失。
+- **厚云轮廓**来自 Perlin-Worley 大形、球壳高度梯度、只在边缘启用的 3D Worley 刻蚀，以及视线/太阳双重积分。关闭 cloudDetail() 仍保留云团和光照，但边缘会变成平滑团块。
+- **低步数仍稳定**依赖蓝噪声起点、16 相 Bayer 更新和 Buffer D 方差盒裁剪。只保留简单历史混合会拖影；只保留当前帧会看到稀疏网格和闪烁。
+- **昼夜氛围**由 getSun() 同时驱动天空散射、星点显隐、山体光照、云相函数和雾色。删除 Image 的 flare/48 步光散射后构图仍成立，只少了太阳附近辉光。
+- **具体删层验证**：让 Image 直接读取 Buffer C 并跳过 Buffer D，云形仍存在，但历史噪声、蓝噪声颗粒和 16 帧更新差异直接暴露；Buffer D 是稳定性结构层，flare 则可独立删除。
 
 ## 其他信息
 

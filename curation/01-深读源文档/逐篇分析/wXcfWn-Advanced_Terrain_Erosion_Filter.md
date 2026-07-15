@@ -27,122 +27,112 @@ Advanced Terrain Erosion Filter 是一个程序地形侵蚀滤镜。它先用基
 
 ## 代码理解与教学拆解
 
-### Pass 与数据流
+### 整体流程伪代码
 
-代码结构初判为 buffer + image，复杂度为 high。
+```text
+引用 公共逻辑::多频信号叠加
+引用 公共逻辑::二维标量场差分法线与曲率
 
-主要技术归类为：height-field / terrain tracing；procedural noise / FBM；Phacelle Noise；多 octave faded gullies；ridge map；PBR-ish terrain shading；sky / fog / tonemapping；keyboard 对比切换。它不是 path tracing，也不是体积云/体积渲染；`FractalNoise` 是多层噪声函数名，不是分形折叠几何。
+函数 f生成基础高度与坡度(地图坐标):
+    [1] 值与二维导数 = f三层梯度噪声叠加(地图坐标, 频率3, 增益0.1)
+    返回 0.5 * 值与二维导数 + (0.5, 0, 0)
 
-数据流分成三层。Buffer A 是地形数据层：`Heightmap()` 先生成基础 fBM 高度，再调用 `ErosionFilter()` 得到高度偏移、侵蚀强度、ridge map、树木权重和 debug 值，并用 `pack4()` 把多个标量压进输出通道。Buffer B 提供补充噪声/detail texture。Image pass 是渲染层：marching 过程中只调用便宜的 `mapHeight()` 取高度，命中后才调用完整 `map()` 解包法线、侵蚀量、ridge、树木和调试数据，最后交给天空、雾和 BRDF 材质。
+函数 f侵蚀滤镜(地图坐标, 高度与坡度, 淡化目标):
+    [2] 沟壑方向 = f混合真实坡向与假定坡度(高度与坡度.yz)
+    组合掩码 = f由初始坡度计算起效范围()
+    最多循环 5 个 octave:
+        相位波与导数 = f采样Phacelle四乘四邻域(地图坐标, 沟壑方向)
+        沟壑方向 += f更新后续层方向(相位波与导数)
+        淡化沟壑 = f按组合掩码混合(淡化目标, 相位波)
+        高度与坡度 += 淡化沟壑 * 当前强度
+        更新 淡化目标、组合掩码、ridgeMap掩码
+        当前强度 *= 0.5
+        当前频率 *= 2
+    返回 高度坡度增量、累计幅度、ridgeMap、debug
 
-- GLSL 行数：1411
-- GLSL 字节数：52544
-- 主要函数名：`AnimateLoHi`, `AnimateTo`, `AnimateWaveTo`, `CameraRay`, `CameraRotation`, `D_GGX`, `ErosionFilter`, `F_Schlick`, `Fd_Burley`, `Fd_Lambert`, `FractalNoise`, `GetChannel0`, `GetChannel0Data`, `GetChannel1`, `GetMouseWorldPos`, `GetRay`, `GetReflection`, `GetTreesAmount`, `GetUV`, `Heightmap`, `PhacelleNoise`, `PhaseMie`, `PhaseRayleigh`, `Shade`, `SkyColor`, `Tonemap_ACES`, `V_SmithGGXCorrelated`, `boxIntersection`, `ease_out`, `hash`, `mainImage`, `map`, `mapHeight`, `march`, `noised`, `pack4`, `pow5`, `pow_inv`, `safe_normalize`, `smooth_start`, `unpack4`
+函数 f写BufferA(像素, 键盘):
+    基础 = f生成基础高度与坡度(地图坐标)
+    侵蚀增量 = f侵蚀滤镜(地图坐标, 基础, 淡化目标)
+    如果 Enter切换开启: 清零侵蚀增量
+    高度 = 基础.x + 侵蚀增量.x + f高度偏置(侵蚀累计幅度)
+    树权重 = f根据高度坡度侵蚀与ridge生成树分布()
+    [3] packed = f打包四个8位量(侵蚀偏移, ridgeMap, 树权重, debug)
+    返回 (高度, 0, 0, packed)
 
-- bufferReads: 5
-- textureSamples: 3
-- loops: 7
-- noiseMentions: 23
-- raymarchMentions: 5
-- sdfMentions: 3
-- lightingMentions: 42
-- derivativeMentions: 8
+函数 f写BufferB(像素):
+    [4] 值与导数 = f八层梯度噪声叠加(地图坐标)
+    返回 (值与导数, 1)
 
-Pass 结构如下：
+函数 f追踪高度场(射线):
+    求射线与地形包围盒的进入和离开距离
+    [5] 距离 = 进入距离 + 0.01
+    步长倍率 = 0.5
+    最多循环 96 次:
+        高度差 = 射线点.y - f采样BufferA高度(f世界点转地图UV(射线点))
+        更新 阴影近似量 = f最小值(阴影近似量, 高度差 / 距离)
+        如果 高度差 < 0:
+            如果 是首步且命中侧壁: 返回 侧壁命中或未命中底部
+            步长倍率 *= 0.5
+            距离 -= 上次步长 * 步长倍率
+        否则:
+            上次步长 = f绝对值(高度差) + f微小安全增量(高度差)
+            距离 += 上次步长 * 步长倍率
+    如果 水平面更近: 返回 水材质命中
+    如果 距离越过包围盒: 返回 未命中
+    返回 地形命中
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 1:keyboard /presets/tex00.jpg | 0:4dXGR8 |
-| Buffer B | buffer | `buffer_b.glsl` | - | 0:XsXGR8 |
-| Common | common | `common.glsl` | - | - |
+函数 f解码并着色命中点(命中点, 材质):
+    [6] 四邻纹素 = f读取BufferA四个原始纹素()
+    高度 = f双线性插值(四邻高度)
+    侵蚀、ridge、树、debug = f分别解包后双线性插值(四邻packed)
+    法线 = f由中心高度和两个正向邻点构造()
+    细节 = f采样BufferB(地图UV)
+    返回 f按地面侧壁水面分层并计算BRDF(法线, 侵蚀, ridge, 树, 细节)
 
-### 核心函数与带注释代码
-
-`Heightmap()` 是读这篇的入口。它先用 `FractalNoise()` 建基础山体，再把高度归一到 `n.x`，随后把基础高度、fade target 和一组侵蚀参数交给 `ErosionFilter()`。教学时应先看关闭侵蚀的 `n.x`，再看 `h.x` 如何改变坡面。
-
-```glsl
-vec4 Heightmap(vec2 p, bool erosion)
-{
-    vec3 n = FractalNoise(pHeight, HEIGHT_FREQUENCY, HEIGHT_OCTAVES,
-                          HEIGHT_LACUNARITY, HEIGHT_GAIN)
-             * HEIGHT_AMP * vec3(heightFunctionScale, 1.0, 1.0);
-
-    float fadeTarget = clamp(n.x / (HEIGHT_AMP * 0.6), -1.0, 1.0);
-    n = n * 0.5 + vec3(0.5, 0, 0);
-
-    vec4 h = ErosionFilter(p, n, fadeTarget, ..., ridgeMap, debug);
-    if (!erosion) {
-        h = vec4(0.0);       // Enter 对比开关：只看原始高度
-        ridgeMap = 1.0;
-    }
-}
+函数 f最终图像(像素):
+    射线 = f构造轨道相机射线(像素)
+    命中 = f追踪高度场(射线)
+    颜色 = f解码并着色命中点(命中)
+    颜色 += f阴影与反射再追踪(命中点)
+    [7] 颜色 = f十六步大气散射(射线, 命中距离, 颜色)
+    颜色 = fACES与伽马(颜色)
+    如果 抖动纹理已绑定: 颜色 += f采样抖动纹理(像素) / 255
+    返回 颜色
 ```
 
-`ErosionFilter()` 不是水量/泥沙守恒的物理模拟，而是一个视觉地貌滤镜：多层 faded gullies 按坡向、cell scale、strength、ridge rounding、crease rounding 等参数叠加，输出“看起来像被侵蚀”的高度偏移和 ridge 数据。它最适合教可控地貌生成，而不是教完整 hydraulic erosion。
+### 逻辑梳理
 
-`Heightmap()` 最后把侵蚀结果和材质辅助量打包。`eroded` 是真正被 Image pass 用来求交的高度；packed 通道同时保存侵蚀量、ridge map、trees 和 debug。这里展示了一个重要工程习惯：把昂贵的地貌分析放到预计算 buffer，渲染 pass 只读取结果。
+1. Common 定义侵蚀演示动画、1080 上限的方形 Buffer 工作区、相机、材质、BRDF 和大气函数；Buffer A 的 ch1 是键盘，Enter 的 toggle texel 可关闭侵蚀。
+2. Buffer A 每帧为工作区内像素重算 3 层带解析导数的基础高度，再运行 5 层侵蚀滤镜；它没有自身历史，参数和地图滚动随时间直接变化。
+3. 每个侵蚀 octave 调用一次 PhacelleNoise，而每次 PhacelleNoise 固定遍历 4x4 共 16 个 cell，把坡向条纹的值和导数反馈到下一层沟壑方向。
+4. Buffer A 的 R 保存最终高度，A 用 pack4 保存侵蚀偏移、ridge map、树权重和 debug；Buffer B 独立生成 8 层值/导数细节，Image 的 ch0/ch1 分别读取这两个 Buffer。
+5. Image 先与有限地形盒求交，再以最多 96 次的前进/回退追踪高度场；水面和剖面侧壁是独立材质分支。
+6. 命中后才解包完整数据并用三个高度点构造法线；主射线、太阳阴影和反射各会调用 march，最坏可达三次 96 步追踪。
+7. 最终材质叠加固定 16 步低空 Rayleigh/Mie 散射、ACES、伽马和抖动；但 shader.json 的 Image 只绑定 ch0/ch1，源码读取的 iChannel2 抖动纹理没有通道协议。
 
-```glsl
-float offset = mix(TERRAIN_HEIGHT_OFFSET.x, -fadeTarget,
-                   TERRAIN_HEIGHT_OFFSET.y) * h.w;
-float eroded = n.x + h.x + offset;
+### 关键算法
 
-float packed = pack4(vec4(
-    clamp01(h.x / h.w * 0.5 + 0.5),      // erosion delta
-    clamp01(ridgeMap * 0.5 + 0.5),       // ridge / drainage mask
-    clamp01(trees * 0.5 + 0.5),          // vegetation weight
-    clamp01(debug * 0.5 + 0.5)           // debug view
-));
-return vec4(eroded, 0.0, 0.0, packed);
-```
+**1. 带解析导数的基础 fBM。** FractalNoise() 输入二维地图坐标并输出高度及坡度，默认 3 层，频率乘 2、振幅乘 0.1；每层导数还乘当前频率。它符合[多频信号叠加](../公共逻辑/多频信号叠加.md)骨架，但输出不只是标量，高度和坡向在后续侵蚀中必须保持同一坐标尺度。时间滚动拆成整数纹素偏移和小数 UV 偏移，Buffer 生成与 Image 采样由两部分共同对齐。
 
-Image pass 把“找表面”和“解释表面”分开。`march()` 每一步只取 `mapHeight()`，命中后才调用 `map()` 解包完整数据并求法线、材质、树木和调试值。改写时如果把 `map()` 放进每一步 marching，画面可能相同，但成本会明显上升。
+**2. 沿坡组织的多层 faded gullies。** ErosionFilter() 输入基础 height+slope、fadeTarget 和风格参数，输出 height/slope delta、累计幅度，并通过 out 参数给 ridgeMap/debug。每层 PhacelleNoise 在 16 个随机 cell 上加权正弦/余弦相位，导数决定条纹坡向；当前层再更新 gullySlope、组合起效掩码和下一层 fadeTarget。默认 5 层，所以每个 Buffer A 像素仅侵蚀核心就访问 80 个 cell。它是视觉滤镜，没有水量、泥沙或守恒时间步。
 
-```glsl
-float mapHeight(vec2 uv)
-{
-    return GetChannel0(uv).x;            // marching 阶段只读高度
-}
+**3. 多语义量压入单通道。** Buffer A 只把最终高度放 R，其 A 通道通过 pack4 压入四个归一化 8 位量。Image 不能直接线性过滤 packed 标量，否则位段会互相污染；GetChannel0Data() 因而先 texelFetch 四邻纹素、分别 unpack4，再对四组数据做双线性插值。代价是一次完整数据读取含 4 次 Buffer A fetch，另加两个邻点高度采样构造法线。
 
-vec4 map(vec2 uv, out float erosion,
-         out float ridgemap, out float trees, out float debug)
-{
-    vec4 data;
-    vec3 tex = GetChannel0Data(uv, data); // 命中后解包完整地貌数据
-    erosion = data.x * 2.0 - 1.0;
-    ridgemap = data.y;
-    trees = data.z;
-    debug = data.w;
-    return vec4(tex.x, normal);
-}
-```
+**4. 独立的着色细节 Buffer。** Buffer B 没有输入和历史，每帧为同一工作区生成 8 层 noised() 累积，振幅仅乘 0.95 而频率乘 2，高频能量很强。它只在命中后提供 breakup 和水面法线扰动，不改变地形求交。删除 Buffer B 后山体轮廓、沟壑和 ridge 仍在，但草雪边界、水纹和局部颜色会更平滑。
 
-### 教学拆解与改写
+**5. 有限盒内的前进/回退追踪。** march() 先取 AABB 区间，RAYMARCH_QUALITY=2 令上限为 96。高度差为正时按 abs(altitude)+微增量前进；一旦进入地面，步长倍率持续减半并回退，但没有误差阈值或命中 break，通常会耗尽循环预算。首步进入地形被解释为剖面侧壁，低于 0.35 的侧壁则当作开放底部。该策略是数值接触细化，不是标准 sphere tracing。
 
-主学习章节：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景。辅助关联：高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、云、雾、烟与体积积分。难度 5，定位：参考样本。
+**6. 命中后再做高成本解释。** mapHeight() 在每个追踪步只采高度；map() 仅在主命中后解包侵蚀、ridge、树和 debug，并按 1/BUFFER_SIZE 的两个正向邻点构造法线。这对应[二维标量场差分法线与曲率](../公共逻辑/二维标量场差分法线与曲率.md)的前向差分边界：三次高度查询得到法线，采样间距固定在 Buffer 纹素尺度。地面材质再用 ridge 生成排水、用坡度/高度生成植被雪沙；阴影和反射各自重跑 march，但只需要便宜高度。
 
-学习说明：
+**7. 大气与未绑定抖动通道。** Image 在可见盒段上固定取 16 个中点，累计 Rayleigh/Mie optical depth 后以 color*transmittance+scattering 合成。随后执行 ACES 和伽马。源码最后访问 iChannel2 作为 1/255 抖动，但 shader.json 的 Image 输入只有 Buffer A、Buffer B；iChannel2Resolution 可能为零，mod 和采样结果依宿主而定。这是实际通道缺口，不应把抖动写成稳定可用功能。
 
-Advanced Terrain Erosion Filter 是一个程序地形侵蚀滤镜。它先用基础 FBM 高度场生成山体，再用 `ErosionFilter()` 叠加多层沿坡向组织的 faded gullies，输出高度偏移、坡度变化、侵蚀强度和 ridge map。Image pass 读取这些 packed 数据做高度场 ray marching、树木/排水纹理、天空雾化和材质光照。它适合放入“地形生成 / 侵蚀地貌 / 高度场渲染”的核心教材，而不是水面或 path tracing 样本。
+### 难点效果怎样形成
 
-学习要点：
-- 用 Buffer A 预计算高度、侵蚀量、ridge map 和树木分布，再让 Image pass 专注渲染。
-- 沿坡向叠加多 octave gullies，比单纯 height noise 更像真实侵蚀沟和排水纹。
-- ridge map 可以同时服务排水、植被、材质分层和调试视图。
-- 高度场 ray marching 只需要快速 mapHeight()，命中后再读取完整 packed 数据，可降低渲染成本。
-- `ErosionFilter()` 是主线，`FractalNoise`、天空散射和 BRDF 都是辅助；分类和学习都应围绕侵蚀滤镜展开。
-- 它是视觉近似侵蚀，不是完整水力侵蚀模拟；学习目标是可控地貌滤镜和数据打包。
-
-练习方向：
-- 先生成基础 fBM heightmap，并显示原始高度、坡度和法线三张 debug 图；没有侵蚀前的基线，无法判断沟蚀滤镜到底改变了什么。
-- 实现一层 faded gully：沿坡向生成沟线并控制 onset、cell scale、gully weight；先只输出单层沟线 mask，确认沟线跟随坡向而不是随机贴在地形上。
-- 叠加多 octave gullies，逐项调 strength、detail、ridge rounding、crease rounding；每个参数单独截图，建立“沟更深、脊更圆、细节更多”的视觉词汇。
-- 输出 ridge map、erosion magnitude、tree weight 和 debug 值，验证它们如何被材质、排水纹理、植被分布和调试视图复用；这些 packed 数据是多 pass 架构的核心。
-- Buffer A 负责预计算高度、侵蚀量、ridge 和植被权重，Image pass 用快速 `mapHeight()` 求交，命中后读取 packed 数据做地形材质；练习时要保持这两层职责分离。
-- 对比关闭侵蚀、只开单层 gully、全量多层侵蚀三张地形图，观察山体从噪声坡面变成有排水沟和山脊逻辑的地貌。
-- 加入天空雾、BRDF、树木和排水纹理前，先完成纯地形 shaded view；附加材质不能掩盖侵蚀滤镜本身的结构质量。
-- 文档中标清它是视觉近似侵蚀滤镜，不是完整水力侵蚀模拟；学习目标是可控地貌滤镜、数据打包和高度场渲染流程。
+- **沟蚀方向感**来自基础坡度、假定坡度、Phacelle 条纹导数和跨 octave 的 gullySlope 更新。把 ErosionFilter() 替换为普通 fBM，仍有山体，但沟线不再顺坡汇聚，ridge map 也失去排水语义。
+- **脊与沟可控性**来自 ridge/crease rounding、onset、detail 和 fadeTarget 的分层掩码，而不是简单提高噪声对比度。关闭后续四层只留第一层，主沟仍可辨认但支流与细脊消失。
+- **剖面模型可读性**由有限盒、侧壁 M_STRATA、水位和顶面材质共同形成。删除侧壁材质后高度场仍能渲染，但“切开的地形样本”会退化成悬浮顶面。
+- **材质语义复用**依赖 packed 侵蚀/ridge/树数据：同一地貌分析同时驱动排水亮线、植被、遮蔽和调试。将 packed A 直接硬件线性过滤会产生位段串扰，应保留“先解包再插值”。
+- **具体删层验证**：关闭 DETAIL_TEXTURE 或令 Buffer B 为零，求交、沟壑、脊线和剖面保持不变，只损失 breakup、水面扰动和细碎材质；关闭 ErosionFilter 则地形变回平滑 fBM，证明侵蚀 Buffer A 是结构层，Buffer B 是着色层。
 
 ## 其他信息
 
